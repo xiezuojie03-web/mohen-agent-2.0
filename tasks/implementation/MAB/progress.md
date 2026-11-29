@@ -402,3 +402,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计划同步：** PLAN V1.15 §6 PDW-01条目更新至入口V1.4及V0.3唯一原型路径/提交/状态；PDW-01入口升至V1.4并新增§27收口及Owner签收待确认记录；CURRENT更新唯一预览基线、状态和下一步；本progress追加本记录。
 - **阶段门：** Owner明确最终签收后，才允许PDW-01进入`DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`并启动PDW-02 Studio设计。PDW-01签收不授权HOME施工；PDW-00至PDW-05全部签收后才进入阶段B；阶段B由Owner签署统一工程实施基线后，阶段C仍须另行明确授权才可施工。
 - **唯一下一步：** 等待Owner对PDW-01五层交接包作明确最终签收。未签收前不关闭PDW-01、不启动PDW-02，不启动HOME或全局组件施工。
+
+
+---
+
+## 2026-11-29｜PDW-01正式关闭及Owner验收职责澄清
+
+- **Owner验收职责：** Owner只对可操作HTML原型的实际效果、视觉呈现和体验方向作出判断。Owner已明确认可V0.3原型效果；不要求Owner审阅或签收技术文件、五层映射、版本记录或测试报告。
+- **执行方自检：** PDW-01五层交付材料、设计—工程映射、版本/路径/提交一致性、工程边界和NOT_RUN真实性均由执行方负责；本轮自检PASS，未发现需要重新设计或修改V0.3的明确交付缺陷。
+- **唯一原型：** `tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html`；commit `86a7567e2e19575753589ac6bea6b1b4d6d567d4`；Blob SHA `77738a04b25a8364194adddf17a571eaefe88ce3`。V0.1/V0.2仅保留历史记录。
+- **正式状态：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。其中OWNER_APPROVED表示Owner已认可原型效果、执行方自检已通过；不表示Owner审核技术文件，也不表示运行验证PASS。
+- **NOT_RUN：** 浏览器真实运行/交互、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时变化；真实EXP/Agent/账户权限/生产数据为NOT_RUN或OUT_OF_SCOPE。保持原状态，不虚报。
+- **文档同步：** PDW-01入口升至V1.5并以§27记录正式关闭；PLAN V1.15、CURRENT、progress同步关闭状态、V0.3唯一原型和下游依赖。
+- **下游：** PDW-00已签收、PDW-01已关闭，PDW-02启动前置条件满足；PDW-02状态改为`NOT_STARTED / READY_TO_START`。PDW-02设计完成仍需Owner体验验收；PDW-01关闭不授权HOME施工。
+- **施工门禁：** PDW-00至PDW-05全部签收后进入阶段B；阶段B统一工程交接审查通过、Owner签署统一实施基线并另行明确授权后，方进入阶段C施工。
