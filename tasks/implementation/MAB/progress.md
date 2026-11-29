@@ -443,3 +443,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **静态复核：** 父页面脚本V8静态编译PASS；HOME srcdoc内嵌脚本独立提取后V8静态编译PASS；识别27条HOME数据、六种发现视角及单一iframe/全局nav/Footer/外层Agent anchor。真实浏览器、DOM渲染、点击、多视口及辅助技术验证仍NOT_RUN。
 - **同步：** PDW-02入口补充最新Blob SHA与双脚本静态检查，入口提交 `003b374415a9afc91f7f47752c7c33d94a431582`；CURRENT固定最新原型Blob SHA及修订提交，CURRENT提交 `67a1c22948854b1583504114d357fbc19bc0041b`。
 - **状态不变：** `DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`；Owner仍需体验唯一整合原型。未修改业务代码或启动阶段C施工。
+
+
+## 2026-11-29｜PDW-02历史索引与现行交付入口一致性修订
+
+- **修订内容：** 将正式入口§11.12明确标为历史交付索引，清除其与现行V0.6及全平台整合原型V0.1之间的版本/路径歧义；旧Studio独立HTML和历史概念图明确降为参考档案，当前Owner体验入口唯一指向§18.1整合原型。
+- **正式入口提交：** `93ae8bfdcef1a3b44b9919a9630fc17a1be2c3e7`。
+- **状态：** 不改变PDW-02 `DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`；不启动PDW-03或任何业务代码施工。
