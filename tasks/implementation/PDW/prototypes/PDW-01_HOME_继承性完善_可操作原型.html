@@ -264,6 +264,125 @@ main{min-height:60vh}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* PDW-01 owner direction update: adaptive fixed discovery stage */
+html,body{height:100%;overflow:hidden}
+body{min-height:0}
+main{height:calc(100dvh - 70px);min-height:0;overflow:hidden}
+.container{height:100%;max-width:none;padding:0 clamp(20px,3.2vw,52px);display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.intro{flex:0 0 auto;padding:13px 0 5px;align-items:center}
+.intro h1{font-size:clamp(25px,2.7vw,36px);margin:4px 0 3px}
+.intro p{font-size:12px;line-height:1.65}
+.intro-aside{font-size:11px;padding:8px 12px}
+.lineage-note{flex:0 0 auto;margin:0 0 2px;font-size:9px;line-height:1.5}
+.stage-nav{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:5px 0;border-bottom:1px solid #dfe8e1}
+.stage-nav button{display:flex;align-items:center;gap:9px;border:1px solid transparent;border-radius:22px;background:transparent;color:#718178;padding:8px 13px;font-size:11px;white-space:nowrap}
+.stage-nav button small{font-size:9px;color:#99a59d}
+.stage-nav button.active{background:#eaf1eb;border-color:#d5e2d8;color:#294c40;font-weight:650}
+.stage-nav button.active small{color:#668174}
+.stage-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(12px,1.7vw,24px);flex:1 1 auto;min-height:0;overflow:hidden;padding:8px 0 12px}
+.stage-primary,.stage-secondary{min-width:0;min-height:0;display:flex;flex-direction:column}
+.stage-primary>.section,.stage-secondary>.section{display:flex;flex:1;min-height:0;flex-direction:column;padding:0;overflow:hidden}
+.stage-primary .section-head,.stage-secondary .section-head{margin-bottom:10px;flex:0 0 auto}
+.stage-primary .section-title,.stage-secondary .section-title{font-size:clamp(18px,1.7vw,24px);margin:3px 0}
+.stage-primary .section-desc,.stage-secondary .section-desc{font-size:10px;line-height:1.55}
+.lead-scene{flex:1;min-height:0;grid-template-columns:minmax(0,1.05fr) minmax(180px,.95fr);gap:12px;padding:15px;border-radius:22px}
+.lead-copy{padding:5px}
+.lead-copy h2{font-size:clamp(24px,2.5vw,37px);line-height:1.28}
+.lead-copy .question{font-size:13px;line-height:1.65}
+.lead-copy .body{font-size:10px;line-height:1.7}
+.lead-copy .meta-row{margin-bottom:9px}
+.lead-facts{gap:9px;margin:12px 0;padding-top:9px}
+.lead-facts .fact small{font-size:8px}
+.lead-facts .fact strong{font-size:9px}
+.lead-copy .actions{gap:6px;flex-wrap:wrap}
+.lead-copy .btn-primary,.lead-copy .btn-secondary{font-size:9px;padding:8px 10px}
+.identity-note{font-size:8px;line-height:1.45;margin-top:7px}
+.lead-visual{min-height:0;height:100%;display:flex;flex-direction:column}
+.map-figure{inset:38px 5px 40px}
+.visual-label{font-size:8px}
+.visual-bottom{font-size:9px}
+.stage-secondary .rail-wrap{display:flex;flex:1;min-height:0;flex-direction:column}
+.stage-secondary .discovery-rail{grid-auto-columns:minmax(190px,47%);height:100%;min-height:0;flex:1;align-content:stretch;overflow-x:auto;overflow-y:hidden;padding:3px 2px 12px}
+.stage-secondary .discovery-card{min-height:0;height:100%;max-height:100%;padding:14px;border-radius:17px}
+.stage-secondary .discovery-card.wide{min-height:0}
+.stage-secondary .card-visual{height:clamp(62px,10vh,105px);flex:0 0 auto}
+.stage-secondary .card-content h3{font-size:15px}
+.stage-secondary .card-content p{font-size:10px;line-height:1.6}
+.stage-secondary .card-bottom{font-size:9px}
+.stage-secondary .card-status,.stage-secondary .card-kind{font-size:8px}
+.stage-secondary .discovery-operations{flex:0 0 auto;gap:7px;padding-top:5px}
+.stage-secondary .groupdock{gap:3px}
+.stage-secondary .groupdock button{font-size:8px;padding:5px 8px}
+.stage-secondary .rail-operations{gap:6px}
+.stage-secondary .rail-controls button{width:29px;height:29px}
+.stage-secondary .loop-toggle{font-size:8px;padding:6px 9px}
+.stage-detail{display:none;height:100%;min-height:0;overflow:auto;padding:12px 0 18px}
+.stage-detail.active{display:block}
+.stage-detail .section-head{margin-bottom:16px}
+.stage-detail .section-title{font-size:clamp(22px,2.4vw,32px)}
+.stage-detail .relation-panel,.stage-detail .material-grid,.stage-detail .life-panel{max-width:1160px;margin:0 auto}
+#home-06,#home-08{display:none}
+.footer{display:none}
+.preview-flag{top:76px;right:14px;font-size:8px;opacity:.8}
+.agent-anchor{z-index:30}
+@media(max-width:900px){
+ .stage-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ .lead-scene{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(120px,.75fr)}
+ .lead-visual{grid-row:1;min-height:120px}
+ .lead-copy{overflow:auto}
+ .intro-aside{display:none}
+}
+@media(max-width:680px){
+ html,body{height:100%;overflow:hidden}
+ main{height:calc(100dvh - 62px);overflow:hidden}
+ .container{padding:0 14px;gap:5px}
+ .intro{padding:8px 0 3px}
+ .intro h1{font-size:24px}
+ .intro p{font-size:10px;line-height:1.5}
+ .lineage-note{font-size:8px;max-height:30px;overflow:hidden}
+ .stage-nav{gap:3px;overflow-x:auto;scrollbar-width:none}
+ .stage-nav button{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 10px;font-size:10px}
+ .stage-nav button small{font-size:8px}
+ .stage-grid{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:5px 0 12px}
+ .stage-primary,.stage-secondary{flex:0 0 auto}
+ .stage-primary>.section{overflow:visible}
+ .stage-primary .section-head{margin-bottom:7px}
+ .stage-primary .section-title,.stage-secondary .section-title{font-size:18px}
+ .lead-scene{display:flex;flex-direction:column;padding:10px;gap:7px}
+ .lead-visual{order:-1;height:150px;min-height:150px}
+ .lead-copy{overflow:visible;padding:4px}
+ .lead-copy h2{font-size:26px}
+ .lead-copy .body{font-size:10px}
+ .lead-facts{margin:8px 0}
+ .stage-secondary>.section{overflow:visible}
+ .stage-secondary .section-head{margin:4px 0 7px}
+ .stage-secondary .rail-wrap{min-height:0}
+ .stage-secondary .discovery-rail{grid-auto-columns:minmax(230px,76vw);height:235px;min-height:235px;flex:none}
+ .stage-secondary .discovery-card{height:220px}
+ .stage-secondary .card-visual{height:55px}
+ .stage-secondary .discovery-operations{align-items:flex-start}
+ .stage-secondary .discovery-operations{flex-direction:column}
+ .stage-secondary .rail-operations{justify-content:flex-start}
+ .stage-detail{overflow:auto;padding:8px 0 20px}
+ .stage-detail .relation-panel{grid-template-columns:1fr;gap:8px;padding:12px}
+ .stage-detail .relation-center{min-height:70px}
+ .stage-detail .material-grid,.stage-detail .life-panel{grid-template-columns:1fr}
+ .stage-detail .material-copy{padding:12px 3px}
+ .stage-detail .life-panel{padding:16px}
+ .stage-detail .life-questions{grid-template-columns:1fr 1fr}
+ .agent-anchor{right:12px;bottom:calc(14px + env(safe-area-inset-bottom))}
+ .agent-panel{max-height:78dvh}
+ .preview-flag{top:65px;right:7px;font-size:7px}
+}
+@media(max-height:720px) and (min-width:681px){
+ .intro{padding-top:7px}
+ .lead-copy .body{display:none}
+ .lead-facts{margin:7px 0}
+ .stage-secondary .discovery-card{padding:10px}
+ .stage-secondary .card-visual{height:58px}
+}
+
 </style>
 </head>
 <body>
@@ -305,6 +424,14 @@ main{min-height:60vh}
   </section>
   <p class="lineage-note">设计继承说明：保留V1.8.3的策展卡片流、六组发现视角、悬停/焦点聚焦、左下操作组和无缝循环；全局导航、Agent与Footer继承PDW-00 V0.9。本页以R1六组代表样本验证整页组织，不替代原始27条演示数据基线。</p>
 
+  <nav class="stage-nav" aria-label="HOME发现舞台视图">
+   <button class="active" type="button" data-stage="discover" aria-pressed="true">发现世界 <small>主导发现 · 次级发现</small></button>
+   <button type="button" data-stage="relations" aria-pressed="false">关系与比较 <small>条件出现</small></button>
+   <button type="button" data-stage="materials" aria-pressed="false">材料观察 <small>条件出现</small></button>
+   <button type="button" data-stage="life" aria-pressed="false">时空与生活 <small>连接当下</small></button>
+  </nav>
+  <div class="stage-grid" id="stageGrid" data-stage="discover">
+   <div class="stage-primary">
   <section class="section" id="home-01" data-module="HOME-01" data-perspective="city" aria-labelledby="lead-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-01 · 主导发现</div><h2 class="section-title">先从一个值得追问的问题开始</h2><p class="section-desc">主导发现不是固定栏目。它应由材料准备度、发现价值与策展判断决定。</p></div>
@@ -334,6 +461,8 @@ main{min-height:60vh}
    </article>
   </section>
 
+   </div>
+   <div class="stage-secondary">
   <section class="section" id="home-02" data-module="HOME-02" aria-labelledby="discovery-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-02 · 次级发现</div><h2 class="section-title" id="discovery-title">世界还有许多入口</h2><p class="section-desc">不同内容以不同方式出现：有的需要读一段文字，有的需要观察器物，有的需要回到街巷与遗址。它们不是同一种卡片的重复。</p></div>
@@ -385,7 +514,9 @@ main{min-height:60vh}
    <p class="identity-note">保留V1.8.3的组别文字、悬停/焦点聚焦、左下发现视角与无缝循环浏览；循环只响应用户滚动、拖动和方向按钮，不自动播放。组别是观察视角，不是固定知识分类。卡片示意图均不是历史原件或正式发布媒资。</p>
   </section>
 
-  <section class="section" id="home-03" data-module="HOME-03" data-perspective="cross" aria-labelledby="relation-title">
+   </div>
+  </div>
+  <section class="section stage-detail" id="home-03" data-stage-panel="relations" data-module="HOME-03" data-perspective="cross" aria-labelledby="relation-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-03 · 关系与比较（条件出现）</div><h2 class="section-title" id="relation-title">把不同地方放在同一个问题下观察</h2><p class="section-desc">比较可以形成发现，但并置不等于存在直接历史联系。先明确共同维度，再保留各自语境与材料不对称。</p></div>
    </div>
@@ -403,7 +534,7 @@ main{min-height:60vh}
    <div class="actions"><button class="btn-secondary" type="button" data-exp="comparison">带着比较问题进入EXP ↗</button></div>
   </section>
 
-  <section class="section" id="home-04" data-module="HOME-04" aria-labelledby="material-title">
+  <section class="section stage-detail" id="home-04" data-stage-panel="materials" data-module="HOME-04" aria-labelledby="material-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-04 · 材料观察（条件出现）</div><h2 class="section-title" id="material-title">看见材料，才知道理解从哪里开始</h2><p class="section-desc">首页只呈现足以引起观察兴趣的线索；原件、出处、权利、解释与未知边界在深入阅读时完整展开。</p></div>
    </div>
@@ -425,7 +556,7 @@ main{min-height:60vh}
    </div>
   </section>
 
-  <section class="section" id="home-05" data-module="HOME-05" aria-labelledby="life-title">
+  <section class="section stage-detail" id="home-05" data-stage-panel="life" data-module="HOME-05" aria-labelledby="life-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-05 · 时空与生活延展</div><h2 class="section-title" id="life-title">从过去走回今天，发现熟悉生活里的陌生历史</h2><p class="section-desc">这不是一句收尾口号，而是可以继续追问的具体入口。地方经验需要回到地志、档案、考古与可靠研究，不以想象填补证据空白。</p></div>
    </div>
@@ -577,6 +708,51 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("modal
 const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
 function applyMotionPreference(){document.documentElement.dataset.reducedMotion=mq.matches?"true":"false"}
 applyMotionPreference();if(mq.addEventListener)mq.addEventListener("change",applyMotionPreference);
+
+/* Fixed-stage selective browsing */
+const stageButtons=Array.from(document.querySelectorAll("[data-stage]")).filter(el=>el.tagName==="BUTTON");
+const stageGrid=document.getElementById("stageGrid");
+const stagePanels={relations:document.getElementById("home-03"),materials:document.getElementById("home-04"),life:document.getElementById("home-05")};
+function activateStage(name){
+ stageButtons.forEach(function(button){const active=button.dataset.stage===name;button.classList.toggle("active",active);button.setAttribute("aria-pressed",active?"true":"false")});
+ if(stageGrid)stageGrid.hidden=name!=="discover";
+ Object.keys(stagePanels).forEach(function(key){const panel=stagePanels[key];if(panel){panel.classList.toggle("active",key===name);panel.hidden=key!==name}});
+ if(name==="discover"&&stageGrid)stageGrid.hidden=false;
+}
+stageButtons.forEach(function(button){button.addEventListener("click",function(){activateStage(button.dataset.stage)})});
+activateStage("discover");
+
+/* Gentle rail movement is optional, pauses on attention/input and respects reduced motion. */
+let autoFlowEnabled=true,autoFlowPaused=false,lastFrame=0,autoFlowFrame=0;
+function railCanMove(){return autoFlowEnabled&&!autoFlowPaused&&!mq.matches&&!document.hidden}
+function autoFlowTick(now){
+ if(lastFrame&&railCanMove()&&railLoopWidth>0){const delta=Math.min(40,now-lastFrame);rail.scrollLeft+=delta*0.010}
+ lastFrame=now;autoFlowFrame=requestAnimationFrame(autoFlowTick);
+}
+function pauseRail(){autoFlowPaused=true}
+function resumeRail(){autoFlowPaused=false}
+rail.addEventListener("pointerenter",pauseRail);
+rail.addEventListener("pointerleave",resumeRail);
+rail.addEventListener("focusin",pauseRail);
+rail.addEventListener("focusout",function(){setTimeout(function(){if(!rail.matches(":hover")&&!rail.contains(document.activeElement))resumeRail()},80)});
+rail.addEventListener("pointerdown",pauseRail);
+document.addEventListener("visibilitychange",function(){lastFrame=0});
+if(mq.matches)autoFlowEnabled=false;
+autoFlowFrame=requestAnimationFrame(autoFlowTick);
+const loopButton=document.getElementById("loopToggle");
+if(loopButton){
+ loopButton.setAttribute("aria-pressed",autoFlowEnabled?"true":"false");
+ loopButton.textContent=autoFlowEnabled?"缓慢流动 · 开启":"自动流动 · 关闭";
+ loopButton.addEventListener("click",function(){
+  autoFlowEnabled=!autoFlowEnabled;
+  if(!autoFlowEnabled)autoFlowPaused=true;
+  else autoFlowPaused=false;
+  loopButton.setAttribute("aria-pressed",autoFlowEnabled?"true":"false");
+  loopButton.textContent=autoFlowEnabled?"缓慢流动 · 开启":"自动流动 · 关闭";
+  toast(autoFlowEnabled?"已开启低速自动流动；悬停或操作时暂停。":"已关闭自动流动；仍可手动浏览。");
+ });
+}
+
 })();
 </script>
 </body>
