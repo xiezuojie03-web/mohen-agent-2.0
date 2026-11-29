@@ -637,14 +637,14 @@ function p2SourceDetail(src){
  '<div class="p2-meta-cell"><small>权利状态</small><strong>'+src.rights_status+'</strong></div></div>'+
  '<p>版本：'+p2Esc(src.version)+'。定位Schema：'+p2Esc(src.locator_schema)+'。定位：'+p2Esc(JSON.stringify(src.locator))+'</p>'+
  '<h3>rights_by_action</h3><div class="p2-ref-list">'+Object.keys(src.rights_by_action).map(k=>'<span class="p2-ref">'+k+': '+src.rights_by_action[k]+'</span>').join("")+'</div>'+
- '<p class="p2-muted">登记BOUND只表示原件与来源版本关系已绑定，不代表quote/display/download/adapt/external_processing均获许可。当前演示状态为DECLARED_UNVERIFIED。</p>'+
+ '<p class="p2-muted">登记BOUND只表示原件与来源版本关系已绑定，不代表quote/display/download/adapt/external_processing均获许可。当前权利状态：'+p2Esc(src.rights_status)+'；各用途仍须逐项核验。</p>'+
  '<button class="p2-button secondary" data-action="back-sources">返回来源列表</button>';
 }
 function p2EvidenceDetail(e){
  const p=p2Active(),src=p.sources.find(s=>s.id===e.sourceId);
  return '<div class="p2-card-kicker">CLAIM → EVIDENCE → SOURCE VERSION → LOCATOR</div><h3>'+p2Esc(e.title)+'</h3><span class="p2-pill">'+p2Esc(e.epistemic)+'</span><span class="p2-pill">'+p2Esc(e.qualification)+'</span><blockquote style="margin:14px 0;padding:12px 14px;border-left:2px solid #9ab8a6;background:#f4f7f3;font:15px/1.8 var(--serif)">'+p2Esc(e.text)+'</blockquote>'+
  '<div class="p2-meta-grid"><div class="p2-meta-cell"><small>来源</small><strong>'+p2Esc(src?.title||"待核")+'</strong></div><div class="p2-meta-cell"><small>版本</small><strong>'+p2Esc(src?.version||"待核")+'</strong></div><div class="p2-meta-cell"><small>source_version_id</small><strong>'+p2Esc(src?.source_version_id||"")+'</strong></div><div class="p2-meta-cell"><small>原文定位</small><strong>'+p2Esc(e.locator)+'</strong></div></div>'+
- '<p>关系类型：'+p2Esc(e.relationLabel)+'。这是一条研究解释层关系示例，不等同于现有数据库已经持久化的typed relation。</p><p>权利：access_view='+p2Esc(src?.rights_by_action.access_view)+'；machine_read="+p2Esc(src?.rights_by_action.machine_read)+"；retain="+p2Esc(src?.rights_by_action.retain)+"；quote='+p2Esc(src?.rights_by_action.quote)+'；display='+p2Esc(src?.rights_by_action.display)+'；download='+p2Esc(src?.rights_by_action.download)+'；adapt='+p2Esc(src?.rights_by_action.adapt)+'；redistribute="+p2Esc(src?.rights_by_action.redistribute)+"；external_processing='+p2Esc(src?.rights_by_action.external_processing)+'</p>'+
+ '<p>权利：access_view='+p2Esc(src?.rights_by_action.access_view)+'；machine_read='+p2Esc(src?.rights_by_action.machine_read)+'；retain='+p2Esc(src?.rights_by_action.retain)+'；quote='+p2Esc(src?.rights_by_action.quote)+'；display='+p2Esc(src?.rights_by_action.display)+'；download='+p2Esc(src?.rights_by_action.download)+'；adapt='+p2Esc(src?.rights_by_action.adapt)+'；redistribute='+p2Esc(src?.rights_by_action.redistribute)+'；external_processing='+p2Esc(src?.rights_by_action.external_processing)+'</p>'+
  '<p class="p2-muted">当前证据资格：UNASSESSED。原件字节、版本、locator与逐字证据链必须一致；不能把L1定位候选当作L2已核验事实。</p><button class="p2-button secondary" data-action="back-evidence">返回证据列表</button>';
 }
 function p2AssetDetail(asset){
