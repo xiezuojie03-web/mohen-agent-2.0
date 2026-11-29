@@ -369,7 +369,7 @@ PDW关闭只代表该工作面的设计交付与工程衔接完成，不代表�
 
 ### PDW-01｜HOME CEI继承性完善（详细继承性执行标准见PDW-01正式入口第12节）
 
-既有HOME专项设计交付保持CLOSED / OWNER_APPROVED，不重做。PDW-00完成后，仅补充全局墨痕、导航、视觉系统和组件规范在HOME中的适配、冲突消解及工程映射，保留已签收的HOME内容组织、发现情境、原型和设计裁决。唯一入口：[PDW-01正式入口V0.5](../PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)。继承性完善经Owner确认后方可启动PDW-02设计；PDW-01单包签收不构成HOME工程施工授权。
+既有HOME专项设计交付保持CLOSED / OWNER_APPROVED，不重做。PDW-00完成后，仅补充全局墨痕、导航、视觉系统和组件规范在HOME中的适配、冲突消解及工程映射，保留已签收的HOME内容组织、发现情境、原型和设计裁决。当前PDW-01继承性完善已完成S1—S6五层设计交接，状态为DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED；真实浏览器、真实L5/G5/rights、EXP往返、Agent和多视口/辅助技术测试仍按入口记录为NOT_RUN。唯一入口：[PDW-01正式入口V0.6](../PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)。只有Owner明确签收本轮继承性完善后，才可启动PDW-02设计；PDW-01单包签收不构成HOME工程施工授权。
 
 ### PDW-02｜Studio工作空间结构重构
 
