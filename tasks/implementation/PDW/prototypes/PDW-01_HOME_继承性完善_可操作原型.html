@@ -99,7 +99,7 @@ main{min-height:60vh}
 .rail-wrap{position:relative}
 .discovery-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,30%);gap:16px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:5px 2px 17px;scrollbar-color:#b8c9bd transparent;scrollbar-width:thin}
 .discovery-card{scroll-snap-align:start;position:relative;min-height:290px;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:border-color .18s,transform .18s}
-.discovery-card:hover{border-color:#a8c2b0;transform:translateY(-2px)}
+.discovery-card:hover,.discovery-card:focus-within{border-color:#8eaf9a;box-shadow:0 12px 28px rgba(31,70,56,.10);transform:translateY(-2px)}
 .discovery-card.wide{grid-row:span 1;min-height:320px;background:linear-gradient(140deg,#f8faf6,#eaf1eb)}
 .discovery-card.document{background:#fbf8f0}
 .discovery-card.object{background:linear-gradient(155deg,#f5f7f1,#e9eee7)}
@@ -120,6 +120,14 @@ main{min-height:60vh}
 .card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
 .card-bottom button{border:0;background:transparent;color:var(--teal);font-size:11px;padding:5px 0}
 .card-bottom small{font-size:9px;color:#89988f}
+.discovery-operations{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:3px}
+.groupdock{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:900px}
+.groupdock button{border:1px solid transparent;background:transparent;border-radius:18px;padding:7px 11px;color:#77877e;font-size:10px;white-space:nowrap}
+.groupdock button:hover{background:#f1f5f0;color:var(--teal)}
+.groupdock button.active{background:var(--teal-soft);border-color:#d4e3d8;color:var(--deep);font-weight:650}
+.rail-operations{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.loop-toggle{border:1px solid var(--line);background:var(--surface);color:#64796d;border-radius:18px;padding:8px 11px;font-size:9px;white-space:nowrap}
+.loop-toggle[aria-pressed="false"]{background:#f6f0e9;color:#8a7458}
 .rail-controls{display:flex;gap:7px}
 .rail-controls button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink-2)}
 .rail-controls button:hover{background:var(--teal-soft)}
@@ -231,7 +239,7 @@ main{min-height:60vh}
  .lead-facts{gap:13px;margin:15px 0}.discovery-rail{grid-auto-columns:minmax(245px,82%);padding-bottom:13px}
  .relation-panel{grid-template-columns:1fr;gap:10px;padding:13px}.relation-center{min-height:90px}
  .material-grid,.life-panel{grid-template-columns:1fr}.life-questions{grid-template-columns:1fr 1fr}
- .continue-panel{align-items:start;flex-direction:column}.footer{padding:30px 18px calc(100px + env(safe-area-inset-bottom))}
+ .continue-panel{align-items:start;flex-direction:column}.discovery-operations{flex-direction:column;align-items:stretch}.rail-operations{justify-content:flex-start}.groupdock{max-width:none}.footer{padding:30px 18px calc(100px + env(safe-area-inset-bottom))}
  .footer-inner{grid-template-columns:1fr;gap:22px}.footer-inner .footer-col:last-child{grid-column:auto}
  .footer-bottom{flex-direction:column;gap:5px}
  .preview-flag{top:68px;right:9px;font-size:8px}
@@ -328,23 +336,23 @@ main{min-height:60vh}
   <section class="section" id="home-02" data-module="HOME-02" aria-labelledby="discovery-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-02 · 次级发现</div><h2 class="section-title" id="discovery-title">世界还有许多入口</h2><p class="section-desc">不同内容以不同方式出现：有的需要读一段文字，有的需要观察器物，有的需要回到街巷与遗址。它们不是同一种卡片的重复。</p></div>
-    <div class="rail-controls"><button type="button" id="railPrev" aria-label="向左浏览发现">‹</button><button type="button" id="railNext" aria-label="向右浏览发现">›</button></div>
+
    </div>
    <div class="rail-wrap">
     <div class="discovery-rail" id="discoveryRail" aria-label="横向浏览不同发现情境">
-     <article class="discovery-card document">
+     <article class="discovery-card document" id="card-humen" data-group="art">
       <div class="card-top"><span class="card-kind">档案 · 人物与事件</span><span class="card-status">来源/图像权利待核</span></div>
       <div class="card-visual"><div class="document-lines">奏折 · 批示 · 现场遗存<i></i>事件如何被记录？<i></i>哪些内容仍需回到原件？</div></div>
       <div class="card-content"><h3>一场事件，怎样成为历史记忆？</h3><p>从林则徐与虎门销烟的档案和现场遗存出发，区分原文、机构阐释与后世记忆。</p></div>
       <div class="card-bottom"><small>R1-02 · 真实题材设计测试</small><button type="button" data-open="humen">查看发现情境 →</button></div>
      </article>
-     <article class="discovery-card object">
+     <article class="discovery-card object" id="card-mask" data-group="object">
       <div class="card-top"><span class="card-kind">器物 · 考古</span><span class="card-status">图像使用权待核</span></div>
       <div class="card-visual"><div class="artifact-shape" aria-label="器物轮廓示意，非文物图像"></div></div>
       <div class="card-content"><h3>一件青铜面具，能告诉我们什么？</h3><p>观察器物整体、局部构造与出土语境；用途和象征解释必须保留推断边界。</p></div>
       <div class="card-bottom"><small>R1-03 · 器物观察</small><button type="button" data-open="mask">查看发现情境 →</button></div>
      </article>
-     <article class="discovery-card wide">
+     <article class="discovery-card wide" id="card-pompeii" data-group="civil">
       <div class="card-top"><span class="card-kind">日常生活 · 遗址</span><span class="card-status">研究来源可追溯 · 图像权待核</span></div>
       <div class="card-visual"><div class="arch-shape" aria-label="建筑结构示意，非庞贝遗址照片"></div></div>
       <div class="card-content"><h3>庞贝街巷里，普通人的一天是什么样？</h3><p>从商铺、热食铺、面包房、洗衣作坊与街道遗存理解活动和劳动，而不是把策展路线冒充某个真实居民的一天。</p></div>
@@ -473,7 +481,7 @@ const railOriginal=Array.from(rail.children);
 railOriginal.forEach(function(card){const clone=card.cloneNode(true);clone.setAttribute("aria-hidden","true");clone.querySelectorAll("button").forEach(function(b){b.tabIndex=-1;b.setAttribute("aria-hidden","true")});rail.appendChild(clone)});
 let railLoopWidth=0;
 function measureRailLoop(){const secondStart=rail.children[railOriginal.length];railLoopWidth=secondStart?secondStart.offsetLeft-railOriginal[0].offsetLeft:rail.scrollWidth/2;if(railLoopWidth>0&&rail.scrollLeft===0)rail.scrollLeft=railLoopWidth}
-rail.addEventListener("scroll",function(){if(!railLoopWidth)return;if(rail.scrollLeft<railLoopWidth*.35)rail.scrollLeft+=railLoopWidth;else if(rail.scrollLeft>railLoopWidth*1.65)rail.scrollLeft-=railLoopWidth});
+rail.addEventListener("scroll",function(){if(!railLoopWidth||!loopEnabled)return;if(rail.scrollLeft<railLoopWidth*.35)rail.scrollLeft+=railLoopWidth;else if(rail.scrollLeft>railLoopWidth*1.65)rail.scrollLeft-=railLoopWidth});
 window.addEventListener("load",measureRailLoop);window.addEventListener("resize",measureRailLoop);measureRailLoop();
 const samples={
  shanghai:{title:"黄浦江畔的两张城市地图",question:"两幅地图如何呈现黄浦江与沿岸城市？图面差异能否直接证明城市变化？",source:"美国国会图书馆 LOC 2011589777 / 2007628710",identity:"真实题材设计样例；非G5公开消费资产",limit:"尚未完成同址配准或实地变化验证；1923地图图像权利须独立核验。",ref:"MAT-SH-1904 / MAT-SH-1923",purpose:"HOME发现 → EXP对象观察"},
