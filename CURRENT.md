@@ -43,7 +43,7 @@
 
 ### PDW-03—PDW-05
 
-- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / R1_READY`。已完成权威输入、CEI→PDW继承映射、PDW-00/01/02基线核对、既有原型源码核验及 EXP 真实工程能力盘点；正式记录见 [PDW-03入口V0.1](tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md)。G0通过但保留CEI原始规格/UXD3/Owner依据/统一原型未全部归档main的追溯限制；不代表EXP整体设计完成或Owner签收。下一步唯一任务为R1用户旅程与探索行为研究。
+- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / R2_READY / G1_PENDING`。已完成权威输入、CEI→PDW继承映射、PDW-00/01/02基线核对、既有原型源码核验及 EXP 真实工程能力盘点；正式记录见 [PDW-03入口V0.1](tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md)。G0通过但保留CEI原始规格/UXD3/Owner依据/统一原型未全部归档main的追溯限制；不代表EXP整体设计完成或Owner签收。R1用户旅程与探索行为研究已完成并自检通过；G1等待R2探索生命周期与信息架构完成后再判定。下一步唯一任务为R2。
 - **PDW-04 Admin、PDW-05个人空间：** `NOT_STARTED`。继续严格按PDW-03→PDW-04→PDW-05顺序推进。
 
 ## 2. PDW统一施工阶段门与M5独立边界
@@ -64,7 +64,7 @@
 
 ## 4. 下一步唯一任务
 
-**当前唯一任务：继续执行PDW-03 R1｜EXP用户旅程与探索行为研究。**
+**当前唯一任务：继续执行PDW-03 R2｜EXP探索生命周期与信息架构。**
 
 - **前置条件：** PDW-00、PDW-01、PDW-02均已完成设计签收；PDW-02正式入口V1.1 §31为关闭依据。
 - **上位标准：** [MAB施工计划V1.19](tasks/implementation/MAB/PLAN.md) §6.1.1五层交付契约、§6.1.2阶段A/B/C门禁及§6中PDW-03工作包定义。
@@ -82,5 +82,5 @@
 
 ## PDW-01正式关闭状态（2026-11-29）
 
-PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交付材料由执行方自检PASS。V0.3为唯一交付原型，V0.1/V0.2仅作历史。浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细记录见PDW-01正式入口V1.5 §27。PDW-02现已正式关闭；PDW-03 EXP当前为IN_PROGRESS / R0_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / R1_READY；下一步唯一任务为R1用户旅程与探索行为研究；HOME施工仍冻结。
+PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交付材料由执行方自检PASS。V0.3为唯一交付原型，V0.1/V0.2仅作历史。浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细记录见PDW-01正式入口V1.5 §27。PDW-02现已正式关闭；PDW-03 EXP当前为IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / R2_READY / G1_PENDING；下一步唯一任务为R2探索生命周期与信息架构；HOME施工仍冻结。
 
