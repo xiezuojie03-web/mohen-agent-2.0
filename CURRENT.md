@@ -77,3 +77,9 @@ PDW-02仅承担Studio工作空间结构重构。其前置为PDW-00完成及PDW-0
 - 当前预览基线改为V0.2：`tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.2.html`。
 - V0.2保留CEI V1.8.3横向策展结构与EXP上下文交接；统一HOME舞台、卡片、浮层、控件和全局框架的浅纸/浅青灰/青绿视觉语言，并隐藏重复的内嵌导航及墨痕入口。
 - 状态：`V0.2_SOURCE_UPDATED / STATIC_SOURCE_CHECK_PASS / OWNER_VISUAL_REVIEW_REQUIRED / BROWSER_VALIDATION_NOT_RUN`。尚未完成真实浏览器、多视口及辅助技术验收；不代表生产页面集成或施工授权。
+
+## PDW-01 HOME V0.3装载修复（2026-11-29）
+- V0.2空白主体根因为内嵌HOME HTML字符串含未转义`</script>`，导致外层初始化脚本被浏览器提前截断。
+- 已修复并提交V0.3：`tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html`。
+- 静态源码核验确认外层script完整、iframe srcdoc赋值存在、内嵌script结束标签正确转义。真实浏览器渲染验证仍未执行。
+- 状态：`EMBEDDED_SCRIPT_TERMINATION_FIXED / STATIC_SOURCE_CHECK_PASS / BROWSER_RENDER_VALIDATION_NOT_RUN`。
