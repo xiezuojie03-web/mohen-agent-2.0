@@ -556,3 +556,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 最终原型Blob SHA：5e6654cbfb11573c431741591c925fae82795252；对应文件提交：7979b6e7328e378adf5fd50cfefe7914dd10e10a。
 - 结构检查：五阶段决策模型、每阶段三类清单、交付HOLD禁用模拟提交、全局视野先于当前页面情境、固定并列模式、自由拖动pointer交互、窄屏并列降级、唯一墨痕入口、唯一Studio工作区均存在。
 - 真实浏览器渲染/点击/拖动/视口仍NOT_RUN；不得把静态PASS表述为体验PASS。
+
+
+### 2026-11-29｜最终编号与全局视野优先级修正
+
+- 为避免Creator人工决策关口与既有技术G0—G5资格链编号冲突，将用户体验关口统一改为U0—U4（User Checkpoints），同步PDW-02入口V1.0、PLAN V1.18、CURRENT与HTML显示。
+- 修正墨痕情境更新目标：Studio当前情境只更新次级说明节点agentRoleNote，不得覆盖全局视野卡片正文。全局视野摘要保持面板首层。
+- 固定并列模式仅在Studio启用；从浮动模式切换并列时清除旧定位样式，避免右侧固定面板位置偏移。
+- 最终原型Blob SHA：5d5befb2c47039f3b83c3fbc31f49d3553db78b1；文件内容提交：7aef47b42efb31e6a93022ff96ca59adf713ab42。
+- 最终全量内联JavaScript语法解析PASS；静态结构检查：U0—U4编号完整、无G0—G4旧编号、全局视野优先且不会被局部情境覆盖、并列仅Studio、自由拖动事件存在、交付HOLD禁用提交。真实浏览器仍NOT_RUN。
