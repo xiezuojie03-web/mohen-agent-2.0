@@ -28,17 +28,20 @@
 
 ### PDW-02｜Studio工作空间重构与工程能力匹配
 
-状态：DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。2026-11-29已完成基于main真实源码的Studio工程能力事实基线、用户旅程与差距审查、KEEP/REORGANIZE/ADAPT/REBUILD/ADD裁决、设计—工程双向映射；Owner新增三项体验要求已正式写入PDW-02入口V0.9和MAB PLAN V1.17，并落实到唯一整合HTML的V0.2体验修订。Owner尚未体验签收，因此PDW-02未关闭。
+状态：DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。2026-11-29已完成真实工程能力基线、用户旅程、设计—工程映射和双空间初步修订。Owner新增四项要求已写入PDW-02正式入口V1.0与MAB PLAN V1.18，并落实到唯一整合HTML的V0.3体验原型。Owner尚未体验签收，PDW-02未关闭。
 
-- **唯一正式入口：** [PDW-02 Studio工作空间重构正式入口V0.9](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
-- **唯一Owner体验原型：** [PDW-00—PDW-02全平台整合原型V0.2体验修订](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)。
-- **当前原型Blob SHA：** ebeaa4c972c6f1e3dcaf99c61f32ca51ed5e0757；原型最新提交：8136141d27247bee9cc4c3bdc950868dafec93ea。
-- **设计补强：** 视口优先与稳定舞台；用户必须看到/按需查看/幕后执行三级可见性；墨痕对话历史与创作舞台职责分离；结构化决策摘要关联；安静在场/轻提示/展开对话；新增Owner验收O10—O13。
-- **原型交互：** 桌面视口固定舞台布局、阶段切换不再调用scrollIntoView；墨痕面板显示项目情境和本地演示对话历史；舞台关键操作形成按Project隔离的对话历史决策摘要；项目切换不串用对话历史；响应式规则已补入。全部为本地演示，不调用真实Agent/API/数据库/Provider/D-L-G。
-- **原有能力继承：** 两个独立项目夹具、五阶段旅程、来源/证据/权利追溯、13类资产、作品编辑/差异/恢复、状态情境、媒资HOLD、交付HOLD/PASS及HOME V1.8.3继承继续保留。
-- **验证边界：** 已完成原型源码定向修改与GitHub提交；真实浏览器渲染/点击、多视口截图、键盘全流程、读屏、触屏、真实Studio API、Supabase实际数据、Agent Runtime、Admin/M5/WATCH端到端及生产资格仍为NOT_RUN。静态检查不冒充运行验收。
+- **唯一正式入口：** [PDW-02 Studio工作空间重构正式入口V1.0](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
+- **唯一Owner体验原型：** [PDW-00—PDW-02全平台整合原型V0.3](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)。
+- **当前原型Blob SHA：** cb5bf670bdb50042def8946f9f29b81193646493；原型最新提交：0d57c3ecdab1ad4adc5140c47c00a834dd62fa49。
+- **五阶段管控：** 保留委托、研究、认识、创作、交付；新增G0—G4 Creator人工决策关口、准入/退出条件与回退关系。G0—G4是用户体验关口，不得与D/L/G内部生产流水线编号混淆。交付HOLD/UNKNOWN不得提交。
+- **用户决策清单：** 五阶段均可展开查看“必须看到、必须决定、幕后执行”；阶段关口允许本地演示选择，不签发真实Gate或修改真实任务状态。
+- **舞台信息密度：** 新增紧凑阶段关口条，决策清单默认收敛；主舞台强调当前成果、关键依据/风险和下一步动作，完整详情按需展开。
+- **墨痕全局优先：** 全局跨页面/跨项目目标、持续探索脉络和未竟事项为第一层；当前页面/Project/Stage为次级情境输入。沿用PDW-00三轴状态模型。
+- **墨痕空间模式：** 原有浮层展开保留；新增桌面固定右侧并列和自由拖动浮动模式供Owner比较。窄屏退化为浮层；位置模式不另造Agent身份/状态轴。历史PDW-00原型仅证实入口、轻提示和浮层面板，不把并列/拖动说成既有已实现能力。
 - **工程边界：** 未修改Studio业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/Admin/WATCH/CI/部署/生产资格；未启动PDW-03或阶段B/C。
-- **下一步：** Owner打开唯一V0.2原型，重点体验O10—O13：视口稳定、前台可见性分级、墨痕与舞台职责分工、幕后与异常边界。Owner签收前保持当前状态，不启动PDW-03或Studio业务施工。
+- **验证边界：** 原型本地演示交互；本轮静态语法与结构检查待最终复核。真实浏览器、多视口截图、键盘/读屏/触屏、真实Agent/API/DB/资格仍为NOT_RUN。
+- **新增Owner验收：** O14五阶段管控；O15逐阶段用户决策清单；O16舞台视域与信息密度；O17墨痕全局优先与浮层/固定并列/自由拖动。
+- **下一步：** Owner体验唯一V0.3原型，判断五阶段管控是否自然、每阶段决策是否准确、舞台是否足够直观、墨痕全局视野是否始终优先，以及右侧固定并列/自由拖动是否真正改善体验。签收前不启动PDW-03或Studio业务施工。
 
 ### PDW-03—PDW-05
 均为NOT_STARTED。必须等待PDW-02 CLOSED / OWNER_APPROVED后，才可启动PDW-03 EXP；不得提前设计EXP、Admin或个人空间。
