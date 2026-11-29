@@ -1646,3 +1646,66 @@ V1.8.3的核心不是泛指“横向卡片流”，而是完整的策展漫游�
 **下一步唯一任务：** 按本节24.3—24.4制作“CEI HOME V1.8.3 × PDW-00 V0.9继承校准HTML原型”，不得另起布局或重做HOME。原型完成后先做静态检查，再交Owner体验；仍服从PLAN V1.15 §6.1.2统一阶段门，Owner签收本工作包不授权页面业务代码施工。
 
 **当前状态：** `SOURCE_AUDIT_COMPLETE / INHERITANCE_MAPPING_COMPLETE / HTML_ADAPTATION_PENDING / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`。
+
+
+---
+
+## 25. 继承校准HTML原型交付（2026-11-29）
+
+### 25.1 正式交付物
+
+**文件：** `tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00继承校准_可操作原型_V0.1.html`
+
+**GitHub：** https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/main/tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00继承校准_可操作原型_V0.1.html
+
+**提交：** 初次创建 `6cff7564ee6dd5d918314ad648f17eae6f572957`；交互接线修正 `46165525900a1e7896dba893f101ed9c4f068048`。
+
+**原型性质：** 独立可操作HTML预览；内嵌CEI HOME V1.8.3完整源码（解码后64,142字符），外层增加PDW-00全局承载壳。不是生产页面集成，不调用真实EXP、Agent、账户或其他工作面业务服务。
+
+### 25.2 本次实际完成的继承适配
+
+| 继承项 | 本原型实现 | 保留/边界 |
+|---|---|---|
+| HOME主体 | 内嵌CEI HOME V1.8.3原始HOME源；保留六种视角、总览、27条数据、连续横向轨道、多尺度卡片、自动流动/暂停、左右浏览、附近线索浮层 | 不重排卡片、不改视角、不改信息架构 |
+| 全局导航 | 外层统一承载桌面导航与HOME当前态；隐藏HOME内部重复导航 | 其他工作面入口仅展示导航交接预览，不冒充其业务页面 |
+| 移动端主导航 | 390px及窄屏布局中使用外层五项底栏：首页/探索/观看/创作/我的；管理入口保留桌面导航，窄屏暂不单列 | HOME横向轨道本身保持触控横向滚动；实际设备测试仍待执行 |
+| GlobalFooter | 外层共享页尾承载墨痕使命及关于/来源/隐私入口 | 页尾位于HOME主体之外，不插入卡片轨道 |
+| 唯一可见墨痕服务主体 | 外层唯一可见Agent印记、轻提示与面板；HOME局部墨痕锚点/面板由适配CSS隐藏 | HOME局部旧DOM/原型脚本仍作为内嵌源的一部分存在但不可见；不得在生产集成时双挂载 |
+| 视觉Token | 外层采用PDW-00浅纸、浅青灰、深青绿、统一边线/圆角/焦点Token；HOME策展舞台保留深青绿沉浸底色，卡片保留原纸面材质 | 本轮不改卡片尺寸、布局、字体层级或策展节奏；暖金保留于V1.8.3局部卡片/控件作为既有设计细节，未做全局扩张 |
+| HOME→EXP | 接收V1.8.3的`CEI_NAV_EXP`消息，捕获group/phase/focus/question并暂停漫游；显示上下文交接预览 | 交接预览不等于真实EXP执行 |
+| 返回锚点 | 恢复group、phase，并补齐focus/question；焦点对象仍存在时恢复视觉聚焦 | 不恢复失效对象或权限；真实EXP往返仍待真实页面联测 |
+| 墨痕提问 | 全局面板提交问题后调用HOME原型的外部提问入口，沿既有HOME→EXP交接 | 明确标注为模拟交互，不宣称真实Agent回答 |
+
+### 25.3 静态交付自检
+
+本次已重新读取GitHub main上的最终HTML，并从外层JavaScript字符串实际解析出内嵌HOME源码，核验：
+
+- 内嵌源标题为“墨痕 · HOME V1.8.3｜策展世界与墨痕在场”，解码后64,142字符。
+- 六种发现视角名称均存在；`allOrder`数组解析得到27个对象ID。
+- 原始附近线索浮层及选择容器存在。
+- 原始自动流动`requestAnimationFrame(flowFrame)`、暂停控件、循环轨道逻辑存在。
+- 全局桌面导航、移动端底栏、共享页尾和全局Agent面板存在。
+- HOME交接消息由外层window接收，且校验消息来源为HOME iframe。
+- HOME恢复函数包含focus/question补齐逻辑。
+- 全局墨痕面板问题提交可调用HOME外部提问入口。
+- 原型明确标注EXP及其他工作面仅为交接预览，不连接生产服务。
+
+**静态检查结果：PASS（结构/源码/接线核验）**。该PASS仅表示最终HTML的静态内容与关键消息接线符合本轮原型要求，不代表浏览器运行或视觉体验验收通过。
+
+### 25.4 尚未执行的验收
+
+以下全部保持`NOT_RUN`，不得推定通过：
+
+1. 桌面真实浏览器加载、控制台错误、卡片渲染和自动流动运行。
+2. 1440×900、1024×768、768×1024、390×844、320×720多视口实测。
+3. iOS/Android真实触屏拖动、横向滚动、底栏安全区和浮层遮挡。
+4. 键盘Tab/Enter/Space、焦点返回、屏幕阅读器语义。
+5. 系统减少动态偏好在运行时切换的实际行为。
+6. HOME→真实EXP→HOME的生产上下文、权限和锚点往返。
+7. 真实墨痕Agent、账户、角色权限、任务状态及其他工作面导航。
+
+### 25.5 本阶段状态与下一步
+
+**当前状态：** `HTML_ADAPTATION_COMPLETE / STATIC_SOURCE_CHECK_PASS / OWNER_PREVIEW_REQUIRED / BROWSER_VALIDATION_NOT_RUN / IMPLEMENTATION_NOT_STARTED`。
+
+**下一步：** Owner直接体验本HTML原型。反馈只针对V1.8.3完整性、PDW-00继承正确性、交互可用性和视觉适配；不重新开启HOME信息架构或六种发现视角设计。Owner签收本原型不等于页面业务代码施工授权，仍服从PLAN V1.15统一阶段门。
