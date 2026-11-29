@@ -386,3 +386,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 已修复并提交V0.3，保留V0.2视觉统一样式；静态核验确认script未截断且iframe srcdoc赋值存在。
 - 浏览器渲染与交互验证尚未执行，不标记BROWSER_PASS。
 - V0.3 commit：`86a7567e2e19575753589ac6bea6b1b4d6d567d4`。
+
+
+---
+
+## 2026-11-29｜PDW-01最终交付收口与Owner签收待确认
+
+- **执行基线：** 仓库`xiezuojie03-web/mohen-agent-2.0`，唯一分支`main`；PLAN V1.15；PDW-00正式入口V0.9及其Owner签收继续有效。收口前main HEAD：`fd011d39d49d9826b2bc6b0b053649114b162f04`。
+- **范围冻结：** 本轮仅对PDW-01交付治理文件作最终收口；不重新设计HOME、不修改V0.3视觉/布局、不新增原型，不修改任何业务代码/API/数据库/Schema/数据/RLS/Agent Runtime/D-L-G/Runner/Registry/CI/部署/生产资格。
+- **唯一原型基线：** `tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html`；commit `86a7567e2e19575753589ac6bea6b1b4d6d567d4`；Blob SHA `77738a04b25a8364194adddf17a571eaefe88ce3`。V0.1/V0.2只保留历史记录，不再作为预览或验收版本。
+- **五层交付自检：** 设计规范层（PDW-01入口§15、§23—§24）、组件/行为契约层（§16、§24.3—§24.5）、设计—工程映射层（§17、§24.3）、可操作HTML原型层（§25—§27.1）、工程实施与验收层（§18.2—§18.6、§24.6、§27.3）均已具备并相互可追溯。旧§19—§22架构重整/双区方案已被Owner后续§23裁决明确取代；旧V0.1/V0.2只作历史。没有发现需要重新设计或修改V0.3的明确交付缺陷。
+- **Owner意见：** Owner已明确“原型效果阶段性认可”。如实记录为`OWNER_STAGE_ACCEPTED`，不等同整个五层交接包最终签收。
+- **当前状态：** `V0.3_PREVIEW_BASELINE / FIVE_LAYER_HANDOFF_SELF_CHECK_COMPLETE / OWNER_STAGE_ACCEPTED / OWNER_FINAL_SIGNOFF_PENDING / IMPLEMENTATION_NOT_STARTED`。尚未标记`DESIGN_COMPLETE`、`HANDOFF_READY`、`OWNER_APPROVED`或`CLOSED`。
+- **NOT_RUN边界：** 真实浏览器加载/控制台/渲染与交互、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时变化均为NOT_RUN；真实EXP往返、Agent、账户/角色/权限、生产服务为NOT_RUN或OUT_OF_SCOPE。源码静态检查PASS不升级为运行PASS。
+- **计划同步：** PLAN V1.15 §6 PDW-01条目更新至入口V1.4及V0.3唯一原型路径/提交/状态；PDW-01入口升至V1.4并新增§27收口及Owner签收待确认记录；CURRENT更新唯一预览基线、状态和下一步；本progress追加本记录。
+- **阶段门：** Owner明确最终签收后，才允许PDW-01进入`DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`并启动PDW-02 Studio设计。PDW-01签收不授权HOME施工；PDW-00至PDW-05全部签收后才进入阶段B；阶段B由Owner签署统一工程实施基线后，阶段C仍须另行明确授权才可施工。
+- **唯一下一步：** 等待Owner对PDW-01五层交接包作明确最终签收。未签收前不关闭PDW-01、不启动PDW-02，不启动HOME或全局组件施工。
