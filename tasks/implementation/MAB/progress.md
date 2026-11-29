@@ -523,3 +523,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **验证边界：** 本轮未取得真实浏览器渲染/点击和1440×900、768px、390px、320px多视口证据；键盘、读屏、触屏、Agent Runtime和真实服务均NOT_RUN。原型静态结构/脚本需继续自检；不得将本地模拟交互称为真实运行PASS。
 - **修改范围：** 仅更新PDW-02正式入口、PLAN、唯一整合HTML、CURRENT和progress文档；未修改Studio业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/Admin/WATCH/CI/部署/生产资格。
 - **状态与下一步：** PDW-02保持DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。Owner体验O10—O13后再决定设计是否签收；不启动PDW-03、阶段B或阶段C。
+
+
+### 2026-11-29｜PDW-02 V0.2原型复核与Project对话隔离补记
+
+- V0.2原型再次补强：墨痕对话历史按当前Project分别保存，切换项目时切换对应对话脉络，避免不同项目对话混合；项目标题/阶段/舞台布局允许项目菜单浮层显示，不被工作面容器裁切。
+- 最终唯一原型Blob SHA：ebeaa4c972c6f1e3dcaf99c61f32ca51ed5e0757；对应原型内容提交：8136141d27247bee9cc4c3bdc950868dafec93ea。
+- V8脚本静态解析PASS；结构检查PASS：固定Studio视口规则存在、阶段切换不再调用scrollIntoView、辅助区局部滚动、移动断点、对话历史容器、按Project隔离对话、舞台决策摘要回写、唯一全局墨痕宿主和唯一Studio工作区。
+- 真实浏览器自动化未启动：外部浏览器自动化服务返回钱包余额不足（-USD 0.04），本轮不重试、不要求Owner为本次设计审阅充值。真实浏览器、多视口和触屏/键盘仍NOT_RUN。
+- 后续文档已同步：PDW-02入口V0.9、CURRENT.md均更新为上述最终Blob/提交；PLAN保持V1.17。
