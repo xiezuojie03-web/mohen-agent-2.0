@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-28（PDW-00五层交接审计与Owner体验准备）  
+> 当前核验日期：2026-11-29（PDW-01 HOME继承性完善设计交接）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > Studio业务代码审查基线：2388af125300efb73e27b3c3804982a56f5a9d36；其后main提交仅新增/修订PDW-02设计原型与概念图，未修改Studio业务代码。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.15 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -8,12 +8,17 @@
 ## 1. 当前产品深化状态
 
 ### PDW-00｜全平台统一体验底座设计补强
-状态：DESIGN_REFINEMENT_IN_PROGRESS / OWNER_REVIEW_REQUIRED。正式入口V0.9已完成五层交接补强：新增当前main逐项工程映射、规范组件命名与行为契约、三状态轴/任务生命周期规则、工程实施与验收清单、未决事项责任及Owner体验任务。HTML原型在原有基线上修正草拟→等待确认→执行、等待输入/阻塞/恢复、完成/停止/取消/失败/授权撤回等状态保留，并补充账户菜单Admin预览入口与焦点返回。已核对根布局、GlobalNav、Token/CSS、Session/认证/角色、Admin/Studio入口及墨痕问答/材料API。最新HTML JavaScript V8静态编译PASS、DOM引用PASS、关键状态入口静态检查PASS；真实浏览器交互、多视口、键盘/屏幕阅读器及真实服务验收仍NOT_RUN。模拟身份/任务不代表工程实现。六页面内部仍为中性占位。Owner已于2026-11-28正式签收PDW-00五层设计交接成果，确认HTML原型维持此前暂时认可版本；当前状态为DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。PLAN V1.15的PDW-00入口版本已同步更新为V0.9。PDW-01入口§12.1仍引用PLAN V1.14，须在PDW-01启动前校正为V1.15。真实浏览器、键盘/屏幕阅读器、多视口和真实服务验收仍NOT_RUN，不属于本次Owner设计签收的已通过项目。唯一入口：[PDW-00正式入口V0.1](tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md)。Owner签收后仅允许启动PDW-01 HOME继承性完善设计；PDW-00全局组件及HOME均不得提前施工。PDW-00至PDW-05全部设计与五层交接完成并经Owner签收后，统一执行全平台交接审查；Owner签署统一实施基线并另行授权后，才启动PDW专项施工。
+状态：DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。Owner已于2026-11-28正式签收PDW-00五层设计交接成果，确认HTML原型维持此前暂时认可版本。签收仅代表设计与工程交接，不代表真实浏览器、多视口、键盘/屏幕阅读器、Agent Runtime、真实服务或权限运行验收通过；相关NOT_RUN状态继续有效。PDW-00唯一入口：[PDW-00正式入口V0.9](tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md)。签收只允许启动PDW-01设计，不授权全局组件或任何PDW页面代码施工。
 
 ### PDW-01｜HOME CEI工程衔接
-状态：既有HOME专项设计交付CLOSED / OWNER_APPROVED；等待PDW-00完成后进行继承性完善，不重做。Owner已接受整体明亮化、深青绿局部沉浸、弱化暖金的视觉方向。关闭仅代表设计交付和工程衔接规范完成，不代表HOME代码施工或运行验收完成。
-
-唯一入口：[PDW-01正式入口V0.5](tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)。
+既有HOME专项设计交付CLOSED / OWNER_APPROVED历史签收继续有效，不重做。本轮PDW-00签收后的HOME继承性完善已按PLAN V1.15完成S1—S6五层设计交接，当前状态：DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。Owner尚未签收本轮继承性完善，不能标记OWNER_APPROVED或CLOSED。
+- 正式入口：[PDW-01入口V0.6](tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)
+- 可操作原型：[PDW-01 HOME继承性完善HTML原型](tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html)
+- 五层交接：设计规范、组件/行为契约、设计—工程映射、HTML原型、工程实施与验收标准均已归档。
+- 技术自检：HTML脚本编译、DOM ID、主要标签配对、模块ID、手动无缝循环、组别视角、reduced-motion及原型模拟边界静态检查PASS。
+- NOT_RUN：真实浏览器、多视口、触屏、键盘/屏幕阅读器、真实L5/G5/rights、HOME→EXP往返、真实Agent/任务/权限。
+- Owner需重点审查V1.8.3的最小动效调整：保留组别文字、悬停聚焦、左下操作组和无缝循环，将默认自动流动改为手动循环；该项登记为OWNER_REVIEW_REQUIRED。
+- 本轮未修改业务页面、API、数据库、Schema、权限/RLS、Agent Runtime、D/L/G、CI或部署。Owner签收后仅允许启动PDW-02设计，不授权HOME或PDW-00代码施工。
 
 ### PDW-02｜Studio工作空间结构重构
 状态：NOT_STARTED / WAITING_PDW00_AND_PDW01。原自检和设计交付作为历史输入；新结构重构尚未启动。
