@@ -434,3 +434,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **自检：** 父页面脚本V8静态编译PASS；从HOME srcdoc提取的内嵌脚本V8静态编译PASS；原型结构静态核验：一个HOME iframe、一个全局nav、一个Footer、一个外层Agent anchor、Studio阶段与抽屉控件齐备。未执行DOM浏览器解析、真实浏览器点击、视觉截图、多视口、键盘/触屏/屏幕阅读器测试，均NOT_RUN。模拟数据/交互不连接真实Agent、Project、Storage、D/L/G、Admin或WATCH。
 - **工程边界：** 本轮未修改Studio业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH、CI、部署或生产资格；未取得阶段C授权，也未启动PDW页面专项施工。
 - **下一动作：** Owner只体验上述唯一整合HTML原型，反馈明确的视觉/结构/交互问题；执行方负责技术材料和工程映射自检。Owner签收前保持DESIGN_REVIEW / OWNER_REVIEW_REQUIRED；签收后才可按PLAN V1.15启动PDW-03设计，仍不得开展Studio业务代码施工。
+
+
+## 2026-11-29｜PDW-02整合原型交互复核与版本冻结
+
+- **原型最新版本：** `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html`；Blob SHA `b5d45f6877dc9631f445c9755a96af4f6e532512`；交互修订提交 `af250579088dab3f6b8e56c34358751b200ad8b3`。
+- **复核修订：** 调整五阶段旅程显示顺序；当前阶段标记随切换更新；项目资料抽屉和新建项目弹窗增加Escape关闭与焦点返回；本地资料选择明确提示不上传；版本列表采用事件委托，恢复最近保存版本；Studio情境下全局墨痕面板说明同步为项目/研究/证据/作品语境。
+- **静态复核：** 父页面脚本V8静态编译PASS；HOME srcdoc内嵌脚本独立提取后V8静态编译PASS；识别27条HOME数据、六种发现视角及单一iframe/全局nav/Footer/外层Agent anchor。真实浏览器、DOM渲染、点击、多视口及辅助技术验证仍NOT_RUN。
+- **同步：** PDW-02入口补充最新Blob SHA与双脚本静态检查，入口提交 `003b374415a9afc91f7f47752c7c33d94a431582`；CURRENT固定最新原型Blob SHA及修订提交，CURRENT提交 `67a1c22948854b1583504114d357fbc19bc0041b`。
+- **状态不变：** `DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`；Owner仍需体验唯一整合原型。未修改业务代码或启动阶段C施工。
