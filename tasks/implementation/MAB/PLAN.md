@@ -367,9 +367,9 @@ PDW关闭只代表该工作面的设计交付与工程衔接完成，不代表�
 
 状态：DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。Owner已于2026-11-28正式签收PDW-00设计与五层交接材料；唯一入口：[PDW-00正式入口V0.9](../PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md)。签收仅允许启动PDW-01 HOME继承性完善设计，不构成PDW专项代码施工授权。PDW-00全局组件及其他页面专项施工仍须等待PDW-00至PDW-05全部签收、阶段B全局交接审查通过及Owner统一实施授权。范围仅包括：同一个墨痕Agent的全局统一身份与服务入口/面板/用户控制/上下文与权限边界；六个工作面共用的桌面顶部导航、账户/角色入口、全局页尾和移动端底部导航；全站基础视觉Token与共用组件规则；六个页面的中性占位；完整可操作HTML交互原型及全局层设计—工程映射。明确排除六个页面的专属设计继承研究、页面内部布局/信息架构/业务组件/业务流程设计。不得修改业务代码、API、数据库、权限/RLS、CI或部署。PDW-00经Owner签收后方可启动PDW-01设计；任何PDW页面/全局专项施工均须等待PDW-00至PDW-05全部完成并签收、阶段B全局交接审查通过及Owner统一实施授权。
 
-### PDW-01｜HOME CEI继承性完善（详细执行与交接标准见PDW-01正式入口V1.4 §27）
+### PDW-01｜HOME CEI继承性完善（详细执行与交接标准见PDW-01正式入口V1.5 §27）
 
-既有CEI HOME专项设计交付保持`CLOSED / OWNER_APPROVED`，不重做。本轮PDW-01已完成V1.8.3主体恢复、PDW-00 V0.9全局继承映射、最小适配可操作HTML原型及五层交付材料自检。唯一当前预览原型为[PDW-01 HOME V0.3](../PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html)，Git提交`86a7567e2e19575753589ac6bea6b1b4d6d567d4`，Blob SHA`77738a04b25a8364194adddf17a571eaefe88ce3`；V0.1/V0.2仅作历史记录，不再作为验收版本。Owner已阶段性认可V0.3原型效果，但PDW-01最终Owner签收仍待明确确认，当前状态为`V0.3_PREVIEW_BASELINE / FIVE_LAYER_HANDOFF_SELF_CHECK_COMPLETE / OWNER_STAGE_ACCEPTED / OWNER_FINAL_SIGNOFF_PENDING / IMPLEMENTATION_NOT_STARTED`。浏览器真实加载/交互、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时变化、真实EXP/Agent/权限均保持`NOT_RUN`或`OUT_OF_SCOPE`，不得由静态检查或阶段性认可推定通过。唯一入口：[PDW-01正式入口V1.4](../PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)。只有Owner明确最终签收本轮五层交接包后，才可启动PDW-02 Studio设计；PDW-01单包签收不构成HOME工程施工授权。
+既有CEI HOME专项设计交付保持`CLOSED / OWNER_APPROVED`，不重做。本轮PDW-01已完成V1.8.3主体恢复、PDW-00 V0.9全局继承映射、V0.3可操作HTML原型及五层交付材料执行方自检，正式关闭。唯一交付原型为[PDW-01 HOME V0.3](../PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html)，提交`86a7567e2e19575753589ac6bea6b1b4d6d567d4`，Blob SHA`77738a04b25a8364194adddf17a571eaefe88ce3`；V0.1/V0.2仅作历史记录，不再作为验收版本。Owner仅验收原型效果，已认可V0.3；技术文件、五层映射、版本/路径/提交、工程边界及验证记录由执行方自检，结果`FIVE_LAYER_HANDOFF_SELF_CHECK_PASS`。工作包状态：`CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。浏览器真实运行、多视口、触屏、键盘/屏幕阅读器及减少动态偏好运行时验证仍为`NOT_RUN`；真实EXP/Agent/权限为`NOT_RUN / OUT_OF_SCOPE`，不得宣称运行PASS。唯一入口：[PDW-01正式入口V1.5](../PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)。PDW-01关闭允许启动PDW-02 Studio设计，不构成HOME代码施工授权；仍须等待PDW-00至PDW-05全部签收、阶段B统一工程交接审查及阶段C Owner明确施工授权后才能施工。
 
 ### PDW-02｜Studio工作空间结构重构
 
