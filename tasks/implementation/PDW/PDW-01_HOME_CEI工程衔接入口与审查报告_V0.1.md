@@ -1750,3 +1750,24 @@ Blob SHA: `123e3d05ae534a5739eeb2d99826ac5d0dd236d7`
 当前状态：`V0.2_SOURCE_UPDATED / STATIC_SOURCE_CHECK_PASS / OWNER_VISUAL_REVIEW_REQUIRED / BROWSER_VALIDATION_NOT_RUN`。
 
 V0.1保留为历史交付记录，不再作为当前视觉预览基线。V0.2仍是独立可操作HTML原型，不是生产页面集成，也不构成业务代码施工授权。
+
+
+## V0.3原型装载故障修复（2026-11-29）
+
+Owner反馈V0.2仅显示外层顶部与底部，HOME主体未出现。根因已定位：内嵌HOME HTML作为JavaScript字符串写入外层HTML时，内含的`</script>`未进行HTML解析层转义，导致浏览器提前终止外层script元素，后续iframe初始化代码未执行。
+
+修复版本：
+- 文件：`tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html`
+- GitHub：https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/main/tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00%E8%A7%86%E8%A7%89%E7%BB%9F%E4%B8%80%E6%A0%A1%E5%87%86_%E5%8F%AF%E6%93%8D%E4%BD%9C%E5%8E%9F%E5%9E%8B_V0.3.html
+- Commit：`86a7567e2e19575753589ac6bea6b1b4d6d567d4`
+- Blob SHA：`77738a04b25a8364194adddf17a571eaefe88ce3`
+- 文件大小：85,026 bytes。
+
+源码核验：
+- [x] 外层HTML仅保留唯一真实script结束标签；
+- [x] 内嵌HOME脚本结束标签已进行HTML解析层转义；
+- [x] 外层script完整包含iframe获取、`frame.srcdoc=homeSource`装载和后续事件监听；
+- [x] V0.2视觉统一样式补丁仍在；
+- [x] iframe标题与CEI HOME V1.8.3标识仍在。
+
+状态：`EMBEDDED_SCRIPT_TERMINATION_FIXED / STATIC_SOURCE_CHECK_PASS / BROWSER_RENDER_VALIDATION_NOT_RUN`。本次修复已解决可确定的装载阻断根因，但尚未在真实浏览器中确认最终画面和交互，不能声称浏览器验收通过。
