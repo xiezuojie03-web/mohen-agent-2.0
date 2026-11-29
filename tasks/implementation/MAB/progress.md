@@ -371,3 +371,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Owner预览：** 待体验/审查。
 - **NOT_RUN：** 真实浏览器、多视口、触屏、键盘/屏幕阅读器、系统减少动态偏好运行时变化、真实EXP/Agent/权限联测。
 - **施工边界：** 未修改业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、CI或部署；仍为`IMPLEMENTATION_NOT_STARTED`。
+
+
+### 2026-11-29｜PDW-01 HOME V0.2视觉统一纠正
+- Owner指出V0.1外层PDW-00与内嵌V1.8.3主体视觉断层；确认该问题成立，V0.1不再作为视觉统一完成稿。
+- 新增V0.2原型：`tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.2.html`。
+- 保留V1.8.3横向策展结构与EXP交接；将HOME舞台、卡片、控件、浮层统一至PDW-00浅纸/浅青灰/青绿视觉语言，并移除重复内嵌导航和墨痕入口。
+- 静态源码核验通过；浏览器、多视口、触屏、键盘与辅助技术验证未执行。生产集成未启动。
+- 关联提交：`aed5a86c091c820581c83b4bc14dd31e3b809f9c`（原型）、`910ff0809496f61112b975a4df323bc5f24c660b`（PDW-01入口）、`88cf216d63cbcc21009751cc0e7b81e91ab8d153`（CURRENT）。
