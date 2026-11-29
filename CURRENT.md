@@ -24,7 +24,7 @@
 - Owner原型效果验收：认可。五层交付材料、技术文件、工程映射、版本路径与验证边界：执行方自检PASS。
 - 浏览器真实运行/交互、多视口、触屏、键盘/屏幕阅读器、系统减少动态偏好运行时变化：NOT_RUN；真实EXP、Agent、账户/角色/权限及生产数据：NOT_RUN / OUT_OF_SCOPE。
 - 未修改HOME或其他业务页面代码、API、数据库、Schema、数据、RLS/权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产资格。
-- **下一步：** PDW-01已关闭，PDW-02 Studio设计前置条件已满足，可按PLAN V1.15启动。不得启动HOME施工；PDW-00至PDW-05全部签收后仍须阶段B统一工程交接审查及阶段C Owner明确施工授权。
+- **下一步：** PDW-01已关闭，PDW-02 Studio设计前置条件已满足，可按PLAN V1.16启动。不得启动HOME施工；PDW-00至PDW-05全部签收后仍须阶段B统一工程交接审查及阶段C Owner明确施工授权。
 
 ### PDW-02｜Studio工作空间结构重构
 状态：DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。2026-11-29已完成规定文件读取、PDW-00/PDW-01继承性审查、Studio结构方案比较、工作空间设计及五层交接首版；唯一全平台整合HTML原型V0.1已形成。Owner尚未完成原型体验验收，因此本工作包未关闭。
@@ -69,7 +69,7 @@
 
 - [MAB工程全面审计报告 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_工程全面审计报告_20261126_V1.0.md)。
 - [MAB UI反向工程审计与产品完整性评估 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_UI反向工程审计与产品完整性评估_20261126_V1.0.md)。
-- [MAB施工计划 V1.15](tasks/implementation/MAB/PLAN.md)是唯一施工计划；tasks/implementation/MAB/progress.md记录追加式执行证据。
+- [MAB施工计划 V1.16](tasks/implementation/MAB/PLAN.md)是唯一施工计划；tasks/implementation/MAB/progress.md记录追加式执行证据。
 - 2026-11-28 Owner反馈后补强：修复全局导航事件绑定；移除顶部“体验轻提示”，将其归位为墨痕呈现状态；把墨痕状态分为呈现、交互、任务三个独立状态轴及用户控制偏好。最新原型与正式入口已更新，等待Owner复验；真实浏览器验收仍NOT_RUN。
 
 
