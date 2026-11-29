@@ -580,3 +580,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **工程范围：** 仅更新PLAN、PDW-02正式入口、CURRENT和本progress；未修改Studio业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/Admin/WATCH实现、CI、部署或生产资格。
 - **正式状态：** PDW-02 = `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。关闭仅代表设计交付与工程交接准备完成，不代表真实运行、M5生产闭环或生产发布验收通过。
 - **下一步：** PDW-03 EXP设计研究依赖已满足，状态为`NOT_STARTED / READY_TO_START`；可按PLAN V1.19 §6唯一顺序启动。PDW-04/05仍须等待前序签收；PDW全工作面仍须阶段B统一工程交接审查及阶段C Owner明确授权后才能施工。
+
+
+---
+
+## 2026-11-30｜PDW-03 R0基线核验、CEI继承审查与工程能力盘点
+
+- **执行基线：** 仓库 xiezuojie03-web/mohen-agent-2.0；唯一分支 main；起始 HEAD 9116c635e64b00bbcb3bd676fb0f2c5c2669a38d；唯一施工计划 PLAN V1.19。未修改 PLAN。
+- **权威输入：** 直接读取 PLAN、CURRENT、progress、PDW-00 V0.9、PDW-01 V1.5/V0.3、PDW-02 V1.1/V0.2、CEI-01 Taskbook V4.1、CEI D_EXP现行报告及 CEI 原型归档说明；读取并核对 CEI-4-4 EXP规格 V0.1、UXD3现行版、Owner关键设计依据和 CEI-4 统一原型资料库原件。
+- **CEI继承结论：** HOME V1.8.3正式签收基线KEEP；CEI-4-4单一ExplorationSession、舞台主位、双组件独立状态、证据焦点绑定、非线性分支/回退、观察历史与认识轨迹分离等KEEP/ADAPT；CEI D步D-EXP-01—09全部纳入PDW-03关闭目标。未把CEI D步OWNER_REVIEW_PENDING或原型归档状态改写为整体签收。
+- **原型核验：** CEI-4统一原型资料库原件外层SHA256 a5ee9c7db5304080520bd13cbc600ce8e22acfb64532672ace92e1d2f398f6aa、内嵌EXP SHA256 1f46f1d2d66943d08faabe3d97e4f6e081c0d2ca61c17bc8066da30d7f025688、内嵌HOME SHA256 48a75691a5a7d55cefda42a3978067e7659c473e188758ccba9aad7139e95056均已复核。GitHub main的整合HTML归档仍为ARCHIVED_SOURCE_ONLY / OWNER_REVIEW_PENDING / NOT_VERIFIED，不作为最终EXP原型。
+- **工程盘点：** 读取 /explore 页面、ExploreWorkbench、ExplorePresentation、EXP API、会话迁移、read-model-bridge、Agent research、Jinze ExperienceShell、ExperienceEngine、Surface Registry、全局layout/nav及相关测试。确认现有生产EXP UI、主题化Experience、Agent决策、G5读模型、Owner会话保护和Evidence-aware Surface能力；同时确认探索路径/焦点/分支持久化、HOME原锚点恢复、全局墨痕宿主生产接入、自由探索动态舞台等尚未形成完整闭环。
+- **R0自检：** 权威输入与继承映射PASS；源码盘点PASS；浏览器/真实数据库/RLS/Agent/端到端运行NOT_RUN。G0裁决为PASS_WITH_TRACEABILITY_LIMITS，限制与原因见PDW-03入口§7。
+- **归档：** PDW-03入口首次写入提交 52a448ed8f7e183929cf1648e89c52b175512b3c；文件路径 tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md。
+- **修改范围：** 本轮仅新增PDW-03正式入口并同步状态文档；未修改任何业务代码、API、数据库Schema、RLS/权限、Agent Runtime、D/L/G、CI、部署或生产资格；未启动阶段B/C、PDW-04/05。
+- **当前状态：** PDW-03 = IN_PROGRESS / R0_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / R1_READY；Owner未签收。下一步唯一任务：R1用户旅程与探索行为研究。

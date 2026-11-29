@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-29（PDW-02正式收口；PDW-03设计研究准入）  
+> 当前核验日期：2026-11-30（PDW-03 R0完成；G0通过；R1待执行）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -43,7 +43,7 @@
 
 ### PDW-03—PDW-05
 
-- **PDW-03 EXP：** `NOT_STARTED / READY_TO_START`。PDW-02已正式关闭，PDW-03设计研究前置依赖满足，可按PLAN V1.19 §6启动；尚未开始，不代表已完成任何EXP设计交付。
+- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / R1_READY`。已完成权威输入、CEI→PDW继承映射、PDW-00/01/02基线核对、既有原型源码核验及 EXP 真实工程能力盘点；正式记录见 [PDW-03入口V0.1](tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md)。G0通过但保留CEI原始规格/UXD3/Owner依据/统一原型未全部归档main的追溯限制；不代表EXP整体设计完成或Owner签收。下一步唯一任务为R1用户旅程与探索行为研究。
 - **PDW-04 Admin、PDW-05个人空间：** `NOT_STARTED`。继续严格按PDW-03→PDW-04→PDW-05顺序推进。
 
 ## 2. PDW统一施工阶段门与M5独立边界
@@ -64,7 +64,7 @@
 
 ## 4. 下一步唯一任务
 
-**当前唯一任务：启动PDW-03｜EXP完整探索体验设计与真实主题双组件验证的设计研究。**
+**当前唯一任务：继续执行PDW-03 R1｜EXP用户旅程与探索行为研究。**
 
 - **前置条件：** PDW-00、PDW-01、PDW-02均已完成设计签收；PDW-02正式入口V1.1 §31为关闭依据。
 - **上位标准：** [MAB施工计划V1.19](tasks/implementation/MAB/PLAN.md) §6.1.1五层交付契约、§6.1.2阶段A/B/C门禁及§6中PDW-03工作包定义。
@@ -82,5 +82,5 @@
 
 ## PDW-01正式关闭状态（2026-11-29）
 
-PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交付材料由执行方自检PASS。V0.3为唯一交付原型，V0.1/V0.2仅作历史。浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细记录见PDW-01正式入口V1.5 §27。PDW-02现已正式关闭；PDW-03 EXP设计研究状态为NOT_STARTED / READY_TO_START，可按PLAN V1.19启动设计研究；HOME施工仍冻结。
+PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交付材料由执行方自检PASS。V0.3为唯一交付原型，V0.1/V0.2仅作历史。浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细记录见PDW-01正式入口V1.5 §27。PDW-02现已正式关闭；PDW-03 EXP当前为IN_PROGRESS / R0_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / R1_READY；下一步唯一任务为R1用户旅程与探索行为研究；HOME施工仍冻结。
 
