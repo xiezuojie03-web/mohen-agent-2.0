@@ -2,7 +2,7 @@
 
 > **工作包**：PLAN V1.15 §6 PDW-01  
 > **文档版本**：V1.5（PDW-01正式关闭；Owner验收原型效果，技术交付由执行方自检）  
-> **既有HOME专项设计状态**：`CLOSED / OWNER_APPROVED`（仅指既有成果的历史签收；本轮架构重整与新原型仍待Owner复审）  
+> **既有HOME专项设计状态**：`CLOSED / OWNER_APPROVED`（既有成果历史签收继续有效；本轮继承性完善已按§27正式关闭）  
 > **PDW-01继承性完善状态**：`DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`  
 > **审查日期**：2026-11-29  
 > **本轮S1起始基线**：`xiezuojie03-web/mohen-agent-2.0`，`main@85d6b89d286f3323acefc4e36f194d56b8ea8c12`；最终交付以S6 main回读为准。  
