@@ -325,32 +325,54 @@ const statusInfo={
 function p2uid(n){return "00000000-0000-4000-8000-"+String(n).padStart(12,"0");}
 function p2clone(value){return JSON.parse(JSON.stringify(value));}
 function p2Source(base,offset,title,version,locator,rights){
- return {id:p2uid(base+offset),original_id:p2uid(base+offset+1),asset_revision_id:p2uid(base+offset+2),
- source_id:p2uid(base+offset+3),source_version_id:p2uid(base+offset+4),raw_item_id:p2uid(base+offset+5),
- title,version,locator_schema:"utf8_byte_range/v1",locator:{source_version_id:p2uid(base+offset+4),start_byte:locator[0],end_byte:locator[1],page_label:locator[2]},
- registration_state:"BOUND",rights_status:Object.values(rights).every(v=>v==="allowed")?"VERIFIED_BY_DEMO_FIXTURE":"DECLARED_UNVERIFIED",rights_by_action:rights,
- byte_verification:"VERIFIED · 演示回执",sha256:"a4d7e91c"+String(base+offset).padStart(8,"0")+"b18e6a2f".repeat(6)};
+ const originalId=p2uid(base+offset+1),assetRevisionId=p2uid(base+offset+2);
+ const sourceId=p2uid(base+offset+3),sourceVersionId=p2uid(base+offset+4),rawItemId=p2uid(base+offset+5);
+ const checksum="a4d7e91c"+String(base+offset).padStart(8,"0")+"b18e6a2f".repeat(6);
+ const sourceReadUnitId=p2uid(base+offset+6),materialEvidenceId=p2uid(base+offset+7);
+ const verified=Object.values(rights).every(v=>v==="allowed");
+ return {id:sourceId,source_id:sourceId,original_id:originalId,asset_revision_id:assetRevisionId,
+  source_version_id:sourceVersionId,raw_item_id:rawItemId,source_read_unit_id:sourceReadUnitId,
+  material_evidence_id:materialEvidenceId,title,version,
+  private_original:{original_id:originalId,asset_revision_id:assetRevisionId,state:"STORED_VERIFIED",checksum_sha256:checksum},
+  source_version:{source_version_id:sourceVersionId,source_id:sourceId,version_no:1,checksum_sha256:checksum},
+  raw_item:{raw_item_id:rawItemId,source_version_id:sourceVersionId,checksum_sha256:checksum},
+  locator_schema:"utf8_byte_range/v1",
+  locator:{source_version_id:sourceVersionId,start_byte:locator[0],end_byte:locator[1],page_label:locator[2]},
+  registration_state:"BOUND",rights_status:verified?"VERIFIED_BY_DEMO_FIXTURE":"DECLARED_UNVERIFIED",
+  rights_by_action:rights,byte_verification:"VERIFIED · 演示回执",sha256:checksum,checksum_sha256:checksum};
 }
 function p2Asset(base,index,kind,title,source,dependency,extra){
  const assetId=p2uid(base+200+index*3),revisionId=p2uid(base+201+index*3);
- return {asset_id:assetId,revision_id:revisionId,revision_no:index%3+1,asset_kind:kind,title,
- epistemic_class:kindEpistemic[kind],content_state:index%4===0?"SNAPSHOTTED":"WORKING",
- access_state:Object.values(source?.rights_by_action||{}).every(v=>v==="allowed")?"AUTHORIZED":"RESTRICTED",freshness_state:Object.values(source?.rights_by_action||{}).every(v=>v==="allowed")?"CURRENT":(index%5===0?"STALE":"UNKNOWN_DEPENDENCY"),
- validation:{status:Object.values(source?.rights_by_action||{}).every(v=>v==="allowed")?"PASS":"UNASSESSED",rule_version:null,findings:[]},
- source_refs:source?[{type:"private_original",id:source.original_id},
- {type:"source_version",id:source.source_version_id,revision:source.sha256}]:[],
- dependency_refs:dependency?[{type:"asset_revision",id:dependency.revision_id}]:[],
- rights_by_action:{...(source?.rights_by_action||{})},
- permission_scope:{project_id:"DEMO_PROJECT_SCOPE",purpose:"studio_research_context"},
- use_events:[{consumer:"agent",purpose:"studio_research_context",requested_action:"read",rights_decision_ref:"studio_rights_by_action_v1:read"}],
- payload_summary:extra||"项目内工作记录；正式资格和复用状态仍以服务端当前回执为准。",
- canonical_binding:["director_plan","media_selection","work_revision"].includes(kind)
- ?(kind==="work_revision"?"publication.work_revisions":"既有正式导演/媒资对象"):"studio.asset_heads + studio.asset_revisions",
- consent:kind==="consented_feedback"?{consent:true,withdrawal_allowed:true}:null
- };
+ const projectId=p2uid(base+50),ownerId=p2uid(base+51),taskId=p2uid(base+70);
+ const rights={...(source?.rights_by_action||{})};
+ const allAllowed=Object.keys(rights).length===9&&Object.values(rights).every(v=>v==="allowed");
+ const payload={schema:"mohen.studio-asset.v1",title,summary:extra||"项目内工作记录；正式资格与复用状态以服务端回执为准.",
+  consent:kind==="consented_feedback"?true:undefined,withdrawal_allowed:kind==="consented_feedback"?true:undefined};
+ return {asset_id:assetId,project_id:projectId,asset_kind:kind,current_revision_id:revisionId,
+  revision_id:revisionId,revision_no:1,supersedes_revision_id:null,actor_id:ownerId,workspace_id:"studio",origin_kind:"human",
+  epistemic_class:kindEpistemic[kind],payload,payload_storage_ref:null,payload_format:"application/json",
+  content_hash:"cafe"+String(base+index).padStart(12,"0")+"babe".repeat(12),
+  content_state:index%4===0?"SNAPSHOTTED":"WORKING",
+  access_state:rights.access_view==="allowed"?"AUTHORIZED":"RESTRICTED",
+  freshness_state:allAllowed?"CURRENT":(index%5===0?"STALE":"UNKNOWN_DEPENDENCY"),
+  validation:{status:allAllowed?"PASS":"UNASSESSED",rule_version:null,findings:[]},
+  source_refs:source?[{type:"private_original",id:source.original_id},
+   {type:"source_version",id:source.source_version_id,revision:source.checksum_sha256}]:[],
+  formal_l_refs:[],dependency_refs:dependency?[{type:"asset_revision",id:dependency.revision_id}]:[],
+  rights_by_action:rights,permission_scope:{project_id:projectId,purpose:"studio_research_context"},
+  origin_task_id:taskId,origin_task_snapshot:{task_id:taskId,checkpoint:{studio:{project_id:projectId}}},
+  provenance:{origin_kind:"human",fixture:"PDW-02-local-demo"},delegation_id:null,external_receipt_id:null,tool_model_version:null,
+  idempotency_key:p2uid(base+800+index),correlation_id:p2uid(base+900+index),
+  use_events:[{project_id:projectId,asset_revision_id:revisionId,actor_id:ownerId,consumer:"agent",
+   purpose:"studio_research_context",requested_action:"access_view",rights_decision_ref:"demo:rights-decision",
+   created_at:"2026-11-29T09:00:00.000Z"}],
+  payload_summary:extra||"项目内工作记录；正式资格和复用状态仍以服务端当前回执为准。",
+  canonical_binding:["director_plan","media_selection","work_revision"].includes(kind)
+   ?(kind==="work_revision"?"publication.work_revisions":"既有正式导演/媒资对象"):"studio.asset_heads + studio.asset_revisions",
+  consent:kind==="consented_feedback"?{consent:true,withdrawal_allowed:true}:null};
 }
 function p2MakeProject(config){
- const base=config.base;
+ const base=config.base,projectId=p2uid(base+50),ownerId=p2uid(base+51),taskId=p2uid(base+70),workId=p2uid(base+90),directorPlanId=p2uid(base+120),delegationId=p2uid(base+130);
  const rightsA=config.delivery==="PASS"?{access_view:"allowed",machine_read:"allowed",retain:"allowed",download:"allowed",quote:"allowed",display:"allowed",adapt:"allowed",redistribute:"allowed",external_processing:"allowed"}:{access_view:"allowed",machine_read:"unknown",retain:"unknown",download:"denied",quote:"unknown",display:"unknown",adapt:"unknown",redistribute:"denied",external_processing:"denied"};
  const rightsB=config.delivery==="PASS"?{...rightsA}:{access_view:"allowed",machine_read:"unknown",retain:"unknown",download:"denied",quote:"unknown",display:"unknown",adapt:"unknown",redistribute:"denied",external_processing:"denied"};
  const sources=[
@@ -362,11 +384,13 @@ function p2MakeProject(config){
   {id:"E-02",title:config.evidenceB,text:config.quoteB,sourceId:sources[1].id,relation:"LIMITS",relationLabel:"限制解释",locator:"图版 03 · 地名/河道定位 · UTF-8字节范围 340–418",qualification:"UNASSESSED",epistemic:"定位候选"},
   {id:"E-03",title:config.evidenceC,text:config.quoteC,sourceId:sources[0].id,relation:"CONTRADICTS",relationLabel:"不同解释 / 反向线索",locator:"卷七 · 同卷异条 · 需核对版本",qualification:"UNASSESSED",epistemic:"待核对线索"}
  ];
+ evidence.forEach((e,i)=>{e.evidence_id=e.id==="E-03"?p2uid(base+44):sources[i].material_evidence_id;e.material_evidence_id=e.evidence_id;e.source_read_unit_id=sources[i===1?1:0].source_read_unit_id;});
  const claims=[
   {id:"C-01",title:config.claimA,text:config.claimTextA,epistemic:"解释",status:"待补强",evidenceIds:["E-01","E-02","E-03"]},
   {id:"C-02",title:config.claimB,text:config.claimTextB,epistemic:"推断",status:"需比较",evidenceIds:["E-02"]},
   {id:"C-03",title:config.claimC,text:config.claimTextC,epistemic:"未知 / 待核",status:"待核实",evidenceIds:["E-03"]}
  ];
+ claims.forEach((claim,i)=>{claim.claim_revision_id=p2uid(base+600+i);claim.representation="evidence_note.payload / relation_hypothesis";});
  const kindRows=[
   ["research_brief","委托与研究范围"],["source_anchor","原件/来源版本锚点"],["reading_note","原件阅读定位与不确定性"],
   ["evidence_note","逐字证据与主张引用"],["spacetime_candidate","时间/空间候选"],["relation_hypothesis","对象关系假说"],
@@ -388,15 +412,21 @@ function p2MakeProject(config){
   {id:"REV-01",revision_no:1,label:"V1 · 初稿",created:"演示时间 · 09:20",segments:older},
   {id:"REV-02",revision_no:2,label:"V2 · 修订",created:"演示时间 · 10:45",segments:p2clone(segments)}
  ];
- return {id:config.id,title:config.title,subtitle:config.subtitle,goal:config.goal,brief:config.brief,
-  stage:config.stage,research:{status:config.status,reason:config.reason,events:config.events.slice(),sourceCount:2},
-  sources,evidence,claims,assets,plans:[
-   {id:"PLAN-A",name:"方案 A",angle:config.planA,summary:config.planASummary,selected:true},
-   {id:"PLAN-B",name:"方案 B",angle:config.planB,summary:config.planBSummary,selected:false}
+ versions.forEach((v,i)=>{v.revision_id=p2uid(base+150+i);v.work_id=workId;v.title=config.workTitle;v.description=config.goal;v.status="draft";v.created_at=i===0?"2026-11-29T09:20:00.000Z":"2026-11-29T10:45:00.000Z";v.content={director_source:{plan_id:directorPlanId,selected:"A",project_id:projectId,delegation_id:delegationId,root_task_ref:"task:"+taskId,research_snapshot_hash:"a1b2c3d4".repeat(8)},beats:v.segments.map((s,j)=>({kind:"narration",title:s.title,narration:s.text,visual:"",directorTimecodeMs:j*30000,source_refs:s.refs}))};});
+ const persistedStatus=config.status==="RUNNING"?"running":config.status==="WAITING_USER"?"hold":"hold";
+ const eventRows=config.events.map((ev,i)=>({event_id:p2uid(base+80+i),task_id:taskId,stage:"D0"+(i+1),event:"research_progress",payload:{title:ev.title,detail:ev.detail},created_at:"2026-11-29T09:"+String(12+i*8).padStart(2,"0")+":00.000Z",time:ev.time,title:ev.title,detail:ev.detail}));
+ const directorPlan={plan_id:directorPlanId,owner_user_id:ownerId,project_id:projectId,delegation_id:delegationId,root_task_ref:"task:"+taskId,research_snapshot_hash:"a1b2c3d4".repeat(8),research_source_refs:sources.map(s=>({type:"source_version",id:s.source_version_id,revision:s.checksum_sha256})),brief:config.brief,finding:{historicalQuestion:config.brief,understandingDelta:config.goal},plan_a:{angle:config.planA,points:[config.planASummary]},plan_b:{angle:config.planB,points:[config.planBSummary]},selected:"A"};
+ const research={task_id:taskId,owner_user_id:ownerId,work_id:workId,topic:config.title,prompt:config.brief,status:config.status,persisted_status:persistedStatus,hold_reason:config.status==="WAITING_USER"?"OWNER_CONFIRMATION_REQUIRED":null,checkpoint:{studio:{project_id:projectId,project_title:config.title},materialRead:{state:config.status==="WAITING_USER"?"HOLD":"CURRENT"}},events:eventRows,sourceCount:2,brief_asset_ref:{type:"asset_revision",id:assets[0].revision_id}};
+ const links=evidence.map((ev,i)=>({link_id:p2uid(base+1000+i),source_revision_id:assets[3].revision_id,project_id:projectId,target_kind:"claim_revision",target_ref:claims[Math.min(i,2)].claim_revision_id,target_revision_ref:"demo-claim-revision-1",link_role:ev.relation.toLowerCase(),rights_decision_ref:"demo:rights-decision"}));
+ return {id:projectId,project_id:projectId,owner_user_id:ownerId,project_title:config.title,title:config.title,subtitle:config.subtitle,goal:config.goal,brief:config.brief,
+  stage:config.stage,research:{...research,reason:config.reason},research_scope:{topic:config.title,goal:config.goal,brief:config.brief,expected_output:"证据可回查的历史人文作品"},lifecycle_status:"ACTIVE",created_at:"2026-11-29T09:00:00.000Z",demo_seed:base,
+  sources,evidence,claims,assets,links,director_plan:directorPlan,plans:[
+   {id:"PLAN-A",plan_id:directorPlanId,project_id:projectId,owner_user_id:ownerId,delegation_id:delegationId,root_task_ref:"task:"+taskId,research_snapshot_hash:directorPlan.research_snapshot_hash,research_source_refs:directorPlan.research_source_refs,side:"A",name:"方案 A",angle:config.planA,summary:config.planASummary,selected:true},
+   {id:"PLAN-B",plan_id:directorPlanId,project_id:projectId,owner_user_id:ownerId,delegation_id:delegationId,root_task_ref:"task:"+taskId,research_snapshot_hash:directorPlan.research_snapshot_hash,research_source_refs:directorPlan.research_source_refs,side:"B",name:"方案 B",angle:config.planB,summary:config.planBSummary,selected:false}
   ],
   selectedPlan:"PLAN-A",selectedClaim:"C-01",selectedEvidence:"E-01",selectedAsset:null,selectedSegment:0,
-  work:{title:config.workTitle,segments:p2clone(segments),versions,compareVersion:"REV-01"},
-  delivery:{branch:config.delivery,workRevision:"REV-02"}
+  work:{work_id:workId,project_id:projectId,owner_user_id:ownerId,title:config.workTitle,description:config.goal,segments:p2clone(segments),versions,compareVersion:"REV-01"},
+  delivery:{branch:config.delivery,workRevision:"REV-02",work_id:workId,revision_id:versions[1].revision_id}
  };
 }
 const p2Projects={
@@ -657,7 +687,10 @@ function p2OpenModal(){
 }
 function p2CloseModal(){document.getElementById("p2ModalScrim").hidden=true;if(studioModalReturn&&studioModalReturn.focus)studioModalReturn.focus();}
 function p2AddEvent(title,detail){
- const p=p2Active();p.research.events.unshift({time:"刚刚",title,detail});
+ const p=p2Active(),n=p.research.events.length;
+ p.research.events.unshift({event_id:p2uid(p.demo_seed+1100+n),task_id:p.research.task_id,stage:"STUDIO_UI",
+  event:"owner_interaction",payload:{title,detail},created_at:"2026-11-29T18:00:00.000Z",
+  time:"刚刚",title,detail});
 }
 function p2SwitchProject(key){
  if(!p2Projects[key]||key===studioProject)return;
@@ -673,7 +706,7 @@ function p2SaveVersion(){
  const previous=p.work.versions[p.work.versions.length-1];
  if(p2WorkText(previous.segments)===p2WorkText(p.work.draftSegments)){p2Toast("内容没有变化，无需生成新版本。");return;}
  const nextNo=previous.revision_no+1;
- const version={id:"REV-"+String(nextNo).padStart(2,"0"),revision_no:nextNo,label:"V"+nextNo+" · 本地保存",created:"刚刚 · 本地演示",segments:p2clone(p.work.draftSegments)};
+ const version={id:"REV-"+String(nextNo).padStart(2,"0"),revision_id:p2uid(p.demo_seed+500+nextNo),work_id:p.work.work_id,revision_no:nextNo,title:p.work.title,description:p.work.description,status:"draft",content:{director_source:{plan_id:p.director_plan.plan_id,selected:p.director_plan.selected,project_id:p.project_id},beats:p.work.draftSegments.map((s,i)=>({kind:"narration",title:s.title,narration:s.text,source_refs:s.refs}))},created_at:"2026-11-29T18:00:00.000Z",label:"V"+nextNo+" · 本地保存",created:"刚刚 · 本地演示",segments:p2clone(p.work.draftSegments)};
  p.work.versions.push(version);p.work.segments=p2clone(version.segments);studioDiffVersion=previous.id;
  p2AddEvent("作品保存为V"+nextNo,"本地模拟保存；未创建publication.work_revisions。");
  p2RenderStage();p2Toast("已保存为本地演示版本 V"+nextNo+"；正式服务未写入。");
@@ -681,7 +714,7 @@ function p2SaveVersion(){
 function p2RestoreVersion(id){
  const p=p2Active(),v=p.work.versions.find(x=>x.id===id);if(!v)return;
  const latest=p.work.versions[p.work.versions.length-1],nextNo=latest.revision_no+1;
- const version={id:"REV-"+String(nextNo).padStart(2,"0"),revision_no:nextNo,label:"V"+nextNo+" · 从"+v.label+"恢复",created:"刚刚 · 本地演示",segments:p2clone(v.segments)};
+ const version={id:"REV-"+String(nextNo).padStart(2,"0"),revision_id:p2uid(p.demo_seed+500+nextNo),work_id:p.work.work_id,revision_no:nextNo,title:p.work.title,description:p.work.description,status:"draft",content:{director_source:{plan_id:p.director_plan.plan_id,selected:p.director_plan.selected,project_id:p.project_id},beats:v.segments.map((s,i)=>({kind:"narration",title:s.title,narration:s.text,source_refs:s.refs}))},created_at:"2026-11-29T18:00:00.000Z",label:"V"+nextNo+" · 从"+v.label+"恢复",created:"刚刚 · 本地演示",segments:p2clone(v.segments)};
  p.work.versions.push(version);p.work.segments=p2clone(version.segments);p.work.draftSegments=p2clone(version.segments);studioSelectedSegment=0;studioDiffVersion=latest.id;
  p2AddEvent("从历史版本恢复为新草稿","保留历史版本，新增一个恢复后的演示修订。");
  p2RenderStage();p2Toast("已从"+v.label+"恢复为新演示版本V"+nextNo+"，历史版本未覆盖。");
@@ -692,11 +725,11 @@ function p2HandleAction(action,button){
  if(action==="ask-mohen"){studioOpenAgent();return;}
  if(action==="save-brief"){p.brief=document.getElementById("p2BriefInput")?.value||p.brief;p2Toast("委托说明已保存到本地演示夹具。");return;}
  if(action==="begin-research"){studioStep="research";p.research.status="RUNNING";p2AddEvent("研究阶段开始","演示状态变更，不调用真实Research Task或Runner。");p2RenderStage();return;}
- if(action==="pause"){p.research.status="PAUSED";p2AddEvent("用户暂停任务","仅本地演示；当前工程尚无研究任务pause端点。");p2RenderStage();return;}
- if(action==="continue"){p.research.status="RUNNING";p2AddEvent("任务继续","演示恢复；真实hold恢复须调用resume并满足服务端条件。");p2RenderStage();return;}
- if(action==="stop"||action==="cancel"){if(!window.confirm(action==="stop"?"确认停止这项演示任务？已形成内容将保留。":"确认取消这项演示委托？"))return;p.research.status=action==="stop"?"STOPPED":"CANCELLED";p2AddEvent(action==="stop"?"用户停止任务":"用户取消委托","本地模拟终态；不调用真实任务控制服务。");p2RenderStage();return;}
- if(action==="set-status-scenario"){const val=document.getElementById("p2StatusScenario")?.value;if(statusInfo[val]){p.research.status=val;p2AddEvent("切换研究状态情境",statusInfo[val][1]+"（本地演示）");p2RenderStage();}return;}
- if(action==="choose-plan"){p.selectedPlan=button.dataset.id;p.plans.forEach(x=>x.selected=x.id===p.selectedPlan);p2Toast("已选择"+button.dataset.id+"；没有更新正式DirectorPlan。");p2RenderStage();return;}
+ if(action==="pause"){p.research.status="PAUSED";p.research.persisted_status=null;p2AddEvent("用户暂停任务","仅本地演示；当前工程尚无研究任务pause端点。");p2RenderStage();return;}
+ if(action==="continue"){p.research.status="RUNNING";p.research.persisted_status="running";p2AddEvent("任务继续","演示恢复；真实hold恢复须调用resume并满足服务端条件。");p2RenderStage();return;}
+ if(action==="stop"||action==="cancel"){if(!window.confirm(action==="stop"?"确认停止这项演示任务？已形成内容将保留。":"确认取消这项演示委托？"))return;p.research.status=action==="stop"?"STOPPED":"CANCELLED";p.research.persisted_status=null;p2AddEvent(action==="stop"?"用户停止任务":"用户取消委托","本地模拟终态；不调用真实任务控制服务。");p2RenderStage();return;}
+ if(action==="set-status-scenario"){const val=document.getElementById("p2StatusScenario")?.value;if(statusInfo[val]){p.research.status=val;p.research.persisted_status=({QUEUED:"created",WAITING_USER:"hold",RUNNING:"running",PARTIAL:"hold",HOLD:"hold",COMPLETED:"done",FAILED:"hold"})[val]||null;p.research.hold_reason=val==="WAITING_USER"?"OWNER_CONFIRMATION_REQUIRED":val==="HOLD"?"PREREQUISITE_HOLD":val==="FAILED"?"EXECUTION_FAILED":null;p2AddEvent("切换研究状态情境",statusInfo[val][1]+"（本地演示）");p2RenderStage();}return;}
+ if(action==="choose-plan"){p.selectedPlan=button.dataset.id;p.director_plan.selected=button.dataset.id==="PLAN-B"?"B":"A";p.plans.forEach(x=>x.selected=x.id===p.selectedPlan);p2Toast("已选择"+button.dataset.id+"；没有更新正式DirectorPlan。");p2RenderStage();return;}
  if(action==="delivery-branch"){p.delivery.branch=button.dataset.branch;p2RenderStage();return;}
  if(action==="return-research"){p2SetStep("research");return;}
  if(action==="open-handoff"){p2OpenModal();return;}
