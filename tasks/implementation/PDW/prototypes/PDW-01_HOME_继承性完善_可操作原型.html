@@ -268,7 +268,7 @@ main{min-height:60vh}
   <button type="button" data-nav="watch">WATCH</button>
  </nav>
  <div class="nav-tools">
-  <button class="tool" type="button" id="searchPreview" aria-label="搜索预览">搜索</button>
+  <button class="tool" type="button" id="searchPreview" aria-label="搜索">搜</button><button class="tool" type="button" id="notifyPreview" aria-label="通知">讯</button>
   <div class="account-wrap">
    <button class="avatar" id="accountButton" type="button" aria-label="账户与个人空间" aria-expanded="false">用</button>
    <section class="account-menu" id="accountMenu" aria-label="账户菜单">
@@ -278,7 +278,7 @@ main{min-height:60vh}
     <button type="button" data-role="creator">创作者情境</button>
     <button type="button" data-role="reviewer">审核者情境</button>
     <button type="button" data-role="operator">运营者情境</button>
-    <button type="button" data-role="personal">个人空间（PDW-05后续设计占位）</button>
+    <button type="button" data-role="personal">个人空间（PDW-05后续设计占位）</button><button type="button" id="adminPreview" hidden>进入治理工作面（Reviewer / Operator预览）</button>
    </section>
   </div>
  </div>
@@ -450,7 +450,7 @@ main{min-height:60vh}
   <div class="agent-context"><span>当前页面：HOME</span><span id="agentFocus">焦点：上海地图</span><span>模拟上下文</span></div>
   <div class="agent-state" aria-live="polite"><div><small>呈现状态</small><b id="presentationState">安静在场</b></div><div><small>交互状态</small><b id="interactionState">待命</b></div><div><small>任务生命周期</small><b id="taskState">无活动任务</b></div></div>
   <div class="agent-copy" id="agentCopy">我可以帮助你观察地图、辨认材料身份、解释关系类型，或把当前问题带入EXP。是否继续，由你决定。</div>
-  <div class="agent-actions"><button class="primary" id="agentHint">预览轻提示</button><button id="agentDialog">围绕当前主题提问</button><button id="agentTask">查看委托边界</button></div>
+  <div class="agent-actions"><button class="primary" id="agentHintTrigger">预览轻提示</button><button id="agentDialog">围绕当前主题提问</button><button id="agentTask">查看委托边界</button></div>
  </div>
  <form class="agent-input" id="agentForm"><input id="agentQuestion" aria-label="向墨痕提问" placeholder="围绕当前发现继续提问…"><button type="submit">发送</button></form>
 </section>
@@ -516,10 +516,11 @@ document.querySelectorAll("[data-dimension]").forEach(function(b){b.addEventList
 document.querySelectorAll("[data-life]").forEach(function(b){b.addEventListener("click",function(){lastQuestion=b.textContent;toast("已选定生活问题："+lastQuestion+"（原型演示，未发起真实检索）");$("agentFocus").textContent="焦点："+lastQuestion})});
 document.querySelectorAll("[data-footer]").forEach(function(b){b.addEventListener("click",function(){toast(b.dataset.footer+"：正式链接由内容治理确认；当前为占位。")})});
 document.querySelectorAll("[data-nav]").forEach(function(b){b.addEventListener("click",function(){const k=b.dataset.nav;if(k==="home"){window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}toast("全局导航预览："+k+"。本原型不切换其他工作面，也不代表真实路由。")})});
-$("searchPreview").addEventListener("click",function(){toast("全局搜索沿用既有导航服务；HOME不另建搜索系统。")});
+$("searchPreview").addEventListener("click",function(){toast("搜索沿用全局 /api/search 服务；本原型不执行真实检索。")});$("notifyPreview").addEventListener("click",function(){toast("通知沿用全局通知服务；本原型不读取账户通知。")});
 $("accountButton").addEventListener("click",function(){const open=$("accountMenu").classList.toggle("open");$("accountButton").setAttribute("aria-expanded",open?"true":"false");if(open)$("accountMenu").querySelector("button").focus()});
 document.addEventListener("click",function(e){if(!$("accountMenu").contains(e.target)&&e.target!==$("accountButton")){$("accountMenu").classList.remove("open");$("accountButton").setAttribute("aria-expanded","false")}});
-document.querySelectorAll("[data-role]").forEach(function(b){b.addEventListener("click",function(){role=b.dataset.role;$("accountTitle").textContent=b.textContent+" · 模拟身份";toast("身份情境已切换，仅用于预览，不改变真实权限。");$("accountMenu").classList.remove("open");$("accountButton").setAttribute("aria-expanded","false");$("accountButton").focus()})});
+document.querySelectorAll("[data-role]").forEach(function(b){b.addEventListener("click",function(){role=b.dataset.role;$("accountTitle").textContent=b.textContent+" · 模拟身份";$("adminPreview").hidden=!(role==="reviewer"||role==="operator");toast("身份情境已切换，仅用于预览，不改变真实权限。");$("accountMenu").classList.remove("open");$("accountButton").setAttribute("aria-expanded","false");$("accountButton").focus()})});
+$("adminPreview").addEventListener("click",function(){toast("Admin由全局账户/角色入口控制；本原型不切换治理工作面。");$("accountMenu").classList.remove("open")});
 function updateAgentState(presentation,interaction,task){$("presentationState").textContent=presentation;$("interactionState").textContent=interaction;$("taskState").textContent=task;$("agentStatus").textContent=presentation+" · "+interaction}
 function openAgent(){returnFocus=document.activeElement;agentOpen=true;$("agentPanel").classList.add("open");$("agentAnchor").setAttribute("aria-expanded","true");updateAgentState("面板展开","对话","无活动任务");$("agentQuestion").focus()}
 function closeAgent(){agentOpen=false;$("agentPanel").classList.remove("open");$("agentAnchor").setAttribute("aria-expanded","false");if(returnFocus&&returnFocus.focus)returnFocus.focus();$("agentAnchor").focus()}
@@ -528,7 +529,7 @@ $("collapseButton").addEventListener("click",closeAgent);
 $("muteButton").addEventListener("click",function(){muted=!muted;$("muteButton").textContent=muted?"恢复轻提示":"静音提示";if(muted)hideHint();toast(muted?"轻提示已静音；主动提问仍可使用。":"轻提示已恢复。")});
 function showHint(){if(muted)return;$("agentHint").classList.add("open");$("agentAnchor").classList.add("has-hint");updateAgentState("轻提示","待命","无活动任务")}
 function hideHint(){$("agentHint").classList.remove("open");$("agentAnchor").classList.remove("has-hint")}
-$("agentHint").addEventListener("click",showHint);
+$("agentHintTrigger").addEventListener("click",showHint);
 $("hintAsk").addEventListener("click",function(){hideHint();openAgent()});
 $("hintDismiss").addEventListener("click",hideHint);
 $("agentDialog").addEventListener("click",function(){updateAgentState("面板展开","对话","无活动任务");$("agentCopy").textContent="围绕当前HOME发现，你可以询问地图图例、档案原文、器物结构或比较边界。当前回答为原型说明，不调用真实Agent。";});
