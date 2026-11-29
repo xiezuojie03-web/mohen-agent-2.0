@@ -384,6 +384,160 @@ main{height:calc(100dvh - 70px);min-height:0;overflow:hidden}
  .stage-secondary .card-visual{height:58px}
 }
 
+
+/* PDW-01 feedback round 2: visual-first discovery stage */
+html,body{scroll-behavior:auto}
+.stage-primary .section-head,.stage-secondary .section-head{margin-bottom:6px}
+.stage-primary .section-desc,.stage-secondary .section-desc{display:none}
+.stage-primary .section-title,.stage-secondary .section-title{font-size:clamp(15px,1.35vw,20px);margin:1px 0}
+.stage-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(14px,2vw,30px)}
+.lead-scene{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:8px;padding:10px}
+.lead-copy{padding:5px 4px;justify-content:flex-start}
+.lead-copy .meta-row{margin-bottom:7px;gap:5px}
+.lead-copy .meta,.lead-copy .status-chip{font-size:8px}
+.lead-copy .status-chip{padding:3px 6px}
+.lead-copy h2{font-size:clamp(21px,2vw,31px);line-height:1.25;margin:0 0 8px}
+.lead-copy .question{font-size:clamp(11px,1vw,14px);line-height:1.55;margin:0 0 5px}
+.lead-copy .body,.lead-copy .identity-note{display:none}
+.lead-facts{gap:7px;margin:8px 0;padding-top:7px}
+.lead-facts .fact{gap:1px}
+.lead-facts .fact small{font-size:7px}
+.lead-facts .fact strong{font-size:8px}
+.lead-copy .actions{gap:5px;margin-top:auto}
+.lead-copy .btn-primary,.lead-copy .btn-secondary{font-size:8px;padding:7px 9px}
+.lead-visual{min-height:0;padding:13px;border-radius:18px}
+.lead-visual .visual-label span,.lead-visual .visual-label b{font-size:7px}
+.map-figure{inset:30px 2px 30px}
+.visual-bottom{font-size:8px}
+.visual-bottom small{font-size:7px}
+.stage-secondary .section-title{font-size:clamp(15px,1.35vw,20px)}
+.stage-secondary .discovery-rail{grid-auto-columns:minmax(185px,42%);scroll-snap-type:x proximity;scroll-behavior:auto;gap:12px}
+.stage-secondary .discovery-card{padding:10px}
+.stage-secondary .card-top{gap:4px}
+.stage-secondary .card-visual{height:clamp(90px,18vh,180px);margin:4px 0}
+.stage-secondary .card-content h3{font-size:clamp(13px,1.2vw,17px);line-height:1.35}
+.stage-secondary .card-content p{font-size:9px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stage-secondary .card-bottom{margin-top:5px}
+.stage-secondary .card-bottom small{font-size:7px}
+.stage-secondary .card-bottom button{font-size:8px}
+.stage-secondary .groupdock{max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+.stage-secondary .groupdock button{flex:0 0 auto}
+.stage-secondary .discovery-operations{gap:4px}
+.stage-secondary .rail-operations{justify-content:space-between}
+.stage-secondary .loop-toggle{font-size:8px}
+.stage-detail{padding:4px 0 10px;overflow:auto}
+.stage-detail .section-head{margin-bottom:8px}
+.stage-detail .section-desc{display:none}
+.stage-detail .section-title{font-size:clamp(18px,1.7vw,24px);margin:2px 0}
+.stage-detail .section-kicker{font-size:8px}
+.relation-atlas{display:grid;grid-template-columns:minmax(0,1fr) 118px minmax(0,1fr);gap:10px;align-items:stretch}
+.atlas-city{min-width:0;padding:10px;border:1px solid #dce5dc;border-radius:17px;background:linear-gradient(145deg,#fffefa,#f0f4ed);overflow:hidden}
+.atlas-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.atlas-top span{font-size:7px;letter-spacing:.12em;color:#819188}
+.atlas-top b{font:600 17px var(--serif);color:#355b4d}
+.city-map{display:block;width:100%;height:clamp(130px,25vh,230px);margin:5px 0}
+.atlas-legend{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:7px;color:#819188}
+.atlas-legend i{display:inline-block;width:12px;height:3px;margin-right:3px;vertical-align:middle}
+.legend-street{background:#789686}.legend-node{width:7px!important;height:7px!important;border-radius:50%;background:#b58d58}
+.atlas-city>p{font-size:9px;color:#647a6d;margin:5px 0 0}
+.atlas-bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 3px}
+.atlas-bridge>span{font-size:7px;color:#8a998e;letter-spacing:.06em}
+.bridge-mark{display:flex;align-items:center;width:100%;gap:3px;margin:9px 0}
+.bridge-mark i{height:1px;background:#b6c9bb;flex:1}
+.bridge-mark b{font-size:24px;color:#4d7968;font-weight:400}
+.atlas-bridge>strong{font:600 13px var(--serif);color:#355b4d}
+.atlas-bridge>small{font-size:8px;line-height:1.7;color:#718278;margin:5px 0}
+.atlas-bridge>em{font-size:7px;line-height:1.5;color:#9a8662;font-style:normal}
+.comparison-matrix{margin-top:8px;border:1px solid #dce5dc;border-radius:12px;overflow:hidden;background:#fffefa}
+.matrix-head,.comparison-matrix>div:not(.matrix-head){display:grid;grid-template-columns:.8fr 1fr 1fr 1.2fr;gap:8px;padding:7px 10px;border-bottom:1px solid #edf1ec}
+.matrix-head{background:#edf3ed;color:#557064;font-size:8px}
+.comparison-matrix>div:not(.matrix-head){font-size:8px;color:#74847a}
+.comparison-matrix>div:last-child{border-bottom:0}
+.comparison-matrix>div>b{font-weight:650;color:#4b685a}
+.dimension-tabs{margin-top:7px;gap:5px}
+.dimension-tabs button{font-size:8px;padding:5px 9px}
+.dimension-result{font-size:9px;line-height:1.5;min-height:20px;margin-top:4px}
+.stage-detail .actions{margin-top:6px}
+.stage-detail .actions button{font-size:8px;padding:6px 9px}
+.material-stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:12px;align-items:stretch}
+.document-observatory{position:relative;min-height:0;padding:10px;border-radius:17px;background:linear-gradient(145deg,#214c44,#37685b);overflow:hidden;color:#f8f7ed}
+.document-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.document-toolbar span{font-size:7px;letter-spacing:.15em;color:#d5e5d8}
+.document-toolbar b{font:600 13px var(--serif);color:#fffdf5}
+.document-toolbar small{font-size:7px;color:#b9d0c1;margin-left:auto}
+.document-sheet{position:relative;width:84%;height:clamp(190px,38vh,350px);margin:8px auto 2px;padding:8px 11px;background:#eee7d2;box-shadow:0 10px 24px #102e2a55;transform:rotate(-1deg);color:#6f6249}
+.sheet-stamp{position:absolute;left:18px;top:15px;z-index:2;font:600 8px/1.3 var(--serif);letter-spacing:.12em;color:#8d7956;border:1px solid #ad9c7b;padding:4px}
+.archive-map{width:100%;height:calc(100% - 22px);margin-top:14px}
+.sheet-caption{display:flex;justify-content:space-between;font-size:7px;color:#887957;border-top:1px solid #cfc3a5;padding-top:5px}
+.document-lens{position:absolute;right:10px;bottom:18px;width:110px;padding:8px;border-radius:50% 50% 12px 12px;background:#f7f2e4;color:#516b5d;box-shadow:0 6px 20px #153a3455;border:1px solid #c9b995;text-align:center}
+.document-lens span,.document-lens small{display:block;font-size:6px;color:#8b7b5b}
+.document-lens b{font:600 9px var(--serif)}
+.material-evidence{padding:10px;border:1px solid #dce5dc;border-radius:16px;background:#fffefa;display:flex;flex-direction:column;gap:7px}
+.evidence-heading{display:flex;flex-direction:column;gap:2px;padding-bottom:5px;border-bottom:1px solid #edf1ec}
+.evidence-heading span{font-size:7px;color:#87958c}
+.evidence-heading b{font-size:10px;color:#4e6b5e}
+.evidence-stack{display:grid;gap:5px}
+.evidence-item{padding:6px 8px;border-radius:9px;background:#f4f7f2;display:grid;gap:2px}
+.evidence-item small{font-size:7px;color:#8a998e}
+.evidence-item strong{font-size:8px;color:#49675a}
+.evidence-item em{font-size:7px;color:#91a096;font-style:normal}
+.evidence-item.caution{background:#f6f1e7}
+.evidence-item.caution strong{color:#806e4d}
+.material-evidence .source-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
+.material-evidence .source-actions a,.material-evidence .source-actions button{font-size:7px;padding:6px 7px}
+.life-atlas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:10px;align-items:stretch}
+.life-river-stage{padding:12px;border-radius:17px;background:linear-gradient(140deg,#eaf1eb,#f9f8ef);border:1px solid #dce6dc;overflow:hidden}
+.life-river-head{display:flex;flex-direction:column;gap:2px}
+.life-river-head span{font-size:7px;letter-spacing:.14em;color:#82958a}
+.life-river-head b{font:600 16px var(--serif);color:#355b4d}
+.life-river-head small{font-size:7px;color:#87958b}
+.life-river-map{width:100%;height:clamp(140px,26vh,240px);display:block}
+.life-timeband{display:flex;align-items:center;gap:6px;font-size:7px;color:#627b6d;white-space:nowrap}
+.life-timeband i{height:1px;background:#b7cabb;flex:1;min-width:8px}
+.life-discovery-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.life-discovery-grid button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:10px;border:1px solid #dce5dc;border-radius:13px;background:#fffefa;text-align:left;min-height:75px}
+.life-discovery-grid button:hover{background:#f1f6f1;border-color:#9eb8a5}
+.life-discovery-grid button span{font-size:7px;color:#8b9b90;letter-spacing:.06em}
+.life-discovery-grid button b{font:600 11px/1.4 var(--serif);color:#456657}
+.life-discovery-grid button small{font-size:7px;color:#91a096}
+@media(max-width:900px){
+ .stage-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+ .relation-atlas{grid-template-columns:1fr 86px 1fr}
+ .material-stage{grid-template-columns:1.05fr .95fr}
+ .life-atlas{grid-template-columns:1fr}
+ .life-river-map{height:150px}
+}
+@media(max-width:680px){
+ .stage-grid{display:flex;flex-direction:column}
+ .stage-primary,.stage-secondary{flex:0 0 auto}
+ .lead-scene{display:flex;flex-direction:column}
+ .lead-visual{height:210px;min-height:210px;order:-1}
+ .lead-copy{padding:4px}
+ .lead-copy h2{font-size:25px}
+ .stage-secondary .discovery-rail{grid-auto-columns:minmax(220px,78vw);height:215px;min-height:215px;flex:none}
+ .stage-secondary .card-visual{height:85px}
+ .relation-atlas{grid-template-columns:1fr}
+ .atlas-bridge{padding:5px 20px}
+ .bridge-mark{max-width:220px}
+ .city-map{height:170px}
+ .comparison-matrix{overflow-x:auto}
+ .comparison-matrix>div{min-width:520px}
+ .material-stage{grid-template-columns:1fr}
+ .document-sheet{height:210px;width:90%}
+ .material-evidence{display:grid;grid-template-columns:1fr 1fr}
+ .evidence-heading,.material-evidence .source-actions{grid-column:1/-1}
+ .life-atlas{grid-template-columns:1fr}
+ .life-river-map{height:145px}
+ .life-discovery-grid{grid-template-columns:1fr 1fr}
+ .life-discovery-grid button{min-height:78px}
+}
+@media(max-height:720px) and (min-width:681px){
+ .lead-copy .question{display:none}
+ .lead-facts{margin:5px 0}
+ .document-sheet{height:clamp(150px,32vh,230px)}
+ .life-river-map{height:clamp(110px,20vh,165px)}
+}
+
 </style>
 </head>
 <body>
@@ -521,10 +675,55 @@ main{height:calc(100dvh - 70px);min-height:0;overflow:hidden}
    <div class="section-head">
     <div><div class="section-kicker">HOME-03 · 关系与比较（条件出现）</div><h2 class="section-title" id="relation-title">把不同地方放在同一个问题下观察</h2><p class="section-desc">比较可以形成发现，但并置不等于存在直接历史联系。先明确共同维度，再保留各自语境与材料不对称。</p></div>
    </div>
-   <div class="relation-panel">
-    <article class="city-card"><span class="period">公元1世纪 · 意大利</span><h3>庞贝</h3><p>从街巷、商铺、公共建筑与生活遗存观察城市公共空间。具体功能与社会代表性需要逐项回到考古资料。</p></article>
-    <div class="relation-center"><span>同时代跨地域比较</span><strong>共同问题</strong><small>不是直接联系<br>不是城市排名</small></div>
-    <article class="city-card"><span class="period">东汉时期 · 中国</span><h3>洛阳</h3><p>从宫城、内城、太学及公共设施等遗址线索观察都城空间。材料类型与保存条件并不完全对称。</p></article>
+   <div class="relation-atlas">
+    <article class="atlas-city pompeii-city">
+     <div class="atlas-top"><span>ITALY · 1ST CENTURY</span><b>庞贝</b></div>
+     <svg class="city-map" viewBox="0 0 520 300" role="img" aria-label="庞贝街区空间结构概念示意，并非考古测绘图">
+      <defs><pattern id="pompeiiGrid" width="54" height="42" patternUnits="userSpaceOnUse"><path d="M0 0H54V42H0Z" fill="none" stroke="#6d8778" stroke-width="2"/><path d="M10 0V42M0 12H54" stroke="#a8b8a8" stroke-width="1" opacity=".5"/></pattern></defs>
+      <rect x="10" y="10" width="500" height="280" rx="14" fill="#e9eee4"/>
+      <path d="M26 42H493M26 106H493M26 178H493M26 250H493M84 24V274M166 24V274M258 24V274M352 24V274M438 24V274" stroke="#b8c6b8" stroke-width="12" opacity=".72"/>
+      <path d="M26 42H493M26 106H493M26 178H493M26 250H493M84 24V274M166 24V274M258 24V274M352 24V274M438 24V274" stroke="#fffdf5" stroke-width="5"/>
+      <rect x="184" y="119" width="62" height="48" rx="4" fill="#bdcbb8" stroke="#668573" stroke-width="2"/>
+      <rect x="270" y="190" width="70" height="50" rx="4" fill="#d8cdb3" stroke="#9a8969" stroke-width="2"/>
+      <circle cx="166" cy="106" r="8" fill="#b58d58"/><circle cx="352" cy="178" r="8" fill="#b58d58"/>
+      <path d="M84 106L166 106L258 178L352 178L438 250" fill="none" stroke="#2d6b5d" stroke-width="4" stroke-dasharray="7 6"/>
+      <text x="215" y="148" font-size="12" fill="#355c4d" text-anchor="middle">公共空间</text><text x="305" y="219" font-size="12" fill="#725f43" text-anchor="middle">街区节点</text>
+     </svg>
+     <div class="atlas-legend"><span><i class="legend-street"></i>街巷网格</span><span><i class="legend-node"></i>观察节点</span><span>概念示意 · 非测绘图</span></div>
+     <p>街巷、商铺、公共建筑与生活遗存</p>
+    </article>
+    <div class="atlas-bridge">
+     <span>同一时代 · 不同城市</span>
+     <div class="bridge-mark"><i></i><b>↔</b><i></i></div>
+     <strong>比较维度</strong>
+     <small>空间组织<br>公共生活<br>材料与保存</small>
+     <em>并置比较，不推定直接联系</em>
+    </div>
+    <article class="atlas-city luoyang-city">
+     <div class="atlas-top"><span>CHINA · EASTERN HAN</span><b>洛阳</b></div>
+     <svg class="city-map" viewBox="0 0 520 300" role="img" aria-label="东汉洛阳都城空间结构概念示意，并非考古测绘图">
+      <rect x="10" y="10" width="500" height="280" rx="14" fill="#e9eee4"/>
+      <path d="M58 46H458V254H58Z" fill="none" stroke="#7d9987" stroke-width="5"/>
+      <path d="M98 76H418V224H98Z" fill="none" stroke="#9daf9e" stroke-width="3" stroke-dasharray="8 5"/>
+      <path d="M258 46V254M58 150H458" stroke="#c1cdbf" stroke-width="11"/>
+      <path d="M258 46V254M58 150H458" stroke="#fffdf5" stroke-width="4"/>
+      <rect x="192" y="88" width="132" height="54" rx="5" fill="#d6c8a9" stroke="#9b8968" stroke-width="2"/>
+      <rect x="126" y="170" width="86" height="38" rx="4" fill="#c1d0c1" stroke="#6d8b79" stroke-width="2"/>
+      <rect x="308" y="170" width="86" height="38" rx="4" fill="#c1d0c1" stroke="#6d8b79" stroke-width="2"/>
+      <path d="M258 142V170" stroke="#2d6b5d" stroke-width="4" stroke-dasharray="5 4"/>
+      <text x="258" y="120" font-size="13" fill="#705d3d" text-anchor="middle">宫城区域</text>
+      <text x="169" y="194" font-size="12" fill="#355c4d" text-anchor="middle">城市设施</text>
+      <text x="351" y="194" font-size="12" fill="#355c4d" text-anchor="middle">公共空间</text>
+     </svg>
+     <div class="atlas-legend"><span><i class="legend-street"></i>城郭与道路</span><span><i class="legend-node"></i>空间节点</span><span>概念示意 · 非测绘图</span></div>
+     <p>宫城、内城、太学及公共设施线索</p>
+    </article>
+   </div>
+   <div class="comparison-matrix">
+    <div class="matrix-head"><b>观察维度</b><b>庞贝</b><b>洛阳</b><b>比较提醒</b></div>
+    <div><b>城市空间</b><span>街巷与街区节点</span><span>城郭、宫城与内城</span><span>组织尺度与形态不同</span></div>
+    <div><b>公共生活</b><span>商铺、浴场、广场等遗存</span><span>礼制、教育与公共设施线索</span><span>功能定义须回到各自材料</span></div>
+    <div><b>证据条件</b><span>建筑、铭文、器物</span><span>城址、文献与考古</span><span>保存和研究体系不对称</span></div>
    </div>
    <div class="dimension-tabs" role="group" aria-label="选择比较观察维度">
     <button class="active" type="button" data-dimension="space">城市空间</button>
@@ -539,19 +738,35 @@ main{height:calc(100dvh - 70px);min-height:0;overflow:hidden}
    <div class="section-head">
     <div><div class="section-kicker">HOME-04 · 材料观察（条件出现）</div><h2 class="section-title" id="material-title">看见材料，才知道理解从哪里开始</h2><p class="section-desc">首页只呈现足以引起观察兴趣的线索；原件、出处、权利、解释与未知边界在深入阅读时完整展开。</p></div>
    </div>
-   <div class="material-grid">
-    <div class="material-copy">
-     <div class="meta-row"><span class="meta">1904 · 上海西区道路系统插图</span><span class="status-chip">馆藏目录可回查 · 非G5资产</span></div>
-     <h3>一张地图中的道路系统，能告诉我们什么？</h3>
-     <p>美国国会图书馆1904年《Plan of Shanghai》目录说明中，明确提到西区公共道路系统插图。它提供了可回查的观察入口，但具体图像局部、道路今址和历史地理配准仍需独立核验。</p>
-     <button class="btn-secondary" type="button" data-material="western">查看来源与证据边界</button>
+   <div class="material-stage">
+    <div class="document-observatory">
+     <div class="document-toolbar"><span>MAP ARCHIVE · 1904</span><b>上海西区道路系统</b><small>目录信息驱动的版面示意 · 非原件复制</small></div>
+     <div class="document-sheet">
+      <div class="sheet-stamp">PLAN<br>OF<br>SHANGHAI</div>
+      <svg class="archive-map" viewBox="0 0 640 390" role="img" aria-label="1904年上海地图道路系统观察示意，并非历史地图原件">
+       <rect x="8" y="8" width="624" height="374" fill="#f5f0df" stroke="#c9bea2" stroke-width="2"/>
+       <path d="M28 60L610 44M24 112L616 98M30 176L615 160M24 238L615 224M30 306L610 292M78 20L92 368M164 18L177 370M252 18L263 370M344 18L357 370M438 18L450 370M532 18L545 370" stroke="#b6aa8d" stroke-width="2" opacity=".7"/>
+       <path d="M22 268C132 232 166 292 264 252S423 204 617 246" fill="none" stroke="#779c9b" stroke-width="27" opacity=".72"/>
+       <path d="M22 268C132 232 166 292 264 252S423 204 617 246" fill="none" stroke="#e2e8dc" stroke-width="2" stroke-dasharray="5 7"/>
+       <path d="M92 24L130 358M184 20L218 362M274 18L306 364M370 18L394 366M468 18L492 365" stroke="#9b8968" stroke-width="5" opacity=".65"/>
+       <path d="M84 84L560 330M42 190L550 40" stroke="#a58c62" stroke-width="2" stroke-dasharray="8 6"/>
+       <circle cx="360" cy="246" r="36" fill="none" stroke="#a96f45" stroke-width="3"/><circle cx="360" cy="246" r="7" fill="#a96f45"/>
+       <path d="M397 226L500 132" stroke="#a96f45" stroke-width="2"/>
+       <rect x="452" y="92" width="150" height="54" rx="5" fill="#fffaf0" stroke="#cdbd9b"/>
+       <text x="527" y="114" text-anchor="middle" font-size="12" fill="#705e40">道路节点</text><text x="527" y="132" text-anchor="middle" font-size="10" fill="#8b7b5d">观察热点示意</text>
+      </svg>
+      <div class="sheet-caption"><span>图面结构观察</span><span>河道 · 道路 · 图例 · 节点</span></div>
+     </div>
+     <div class="document-lens"><span>局部观察</span><b>道路符号与图例</b><small>局部放大为概念表达，非馆藏图像裁切</small></div>
     </div>
-    <div class="source-box">
-     <div class="source-row"><span>来源机构</span><strong>Library of Congress</strong></div>
-     <div class="source-row"><span>目录对象</span><strong>Plan of Shanghai · 1904</strong></div>
-     <div class="source-row"><span>目录标注</span><strong>Western District · Public Road System</strong></div>
-     <div class="source-row"><span>可观察内容</span><strong>图例、道路符号、图面组织</strong></div>
-     <div class="source-row"><span>尚未证明</span><strong>现代街道对应、同址配准、实际变化</strong></div>
+    <div class="material-evidence">
+     <div class="evidence-heading"><span>材料身份</span><b>可回查目录 · 仍待原件核验</b></div>
+     <div class="evidence-stack">
+      <div class="evidence-item"><small>来源机构</small><strong>Library of Congress</strong><em>美国国会图书馆</em></div>
+      <div class="evidence-item"><small>目录对象</small><strong>Plan of Shanghai · 1904</strong><em>Western District · Public Road System</em></div>
+      <div class="evidence-item"><small>可以观察</small><strong>图例、道路符号、图面组织</strong><em>目录说明提供的观察线索</em></div>
+      <div class="evidence-item caution"><small>尚未证明</small><strong>现代街道对应、同址配准、实际变化</strong><em>不可由概念示意代替历史地图证据</em></div>
+     </div>
      <div class="source-actions"><a href="https://www.loc.gov/item/2011589777/" target="_blank" rel="noopener noreferrer">打开LOC原始目录 ↗</a><button type="button" data-material="rights">查看权利提示</button><button type="button" id="statePreview">预览内容状态</button></div>
     </div>
    </div>
@@ -561,13 +776,24 @@ main{height:calc(100dvh - 70px);min-height:0;overflow:hidden}
    <div class="section-head">
     <div><div class="section-kicker">HOME-05 · 时空与生活延展</div><h2 class="section-title" id="life-title">从过去走回今天，发现熟悉生活里的陌生历史</h2><p class="section-desc">这不是一句收尾口号，而是可以继续追问的具体入口。地方经验需要回到地志、档案、考古与可靠研究，不以想象填补证据空白。</p></div>
    </div>
-   <div class="life-panel">
-    <div><h3>你每天经过的地方，曾经是什么样？</h3><p>一条河、一座桥、一条老街、一种食物或一件常用器物，都可能连接着不同年代的人、制度、技艺与城市空间。选择一个熟悉的日常问题，沿着有依据的线索回到历史。</p></div>
-    <div class="life-questions">
-     <button type="button" data-life="river">一条河，怎样塑造今天的城市？</button>
-     <button type="button" data-life="street">一条老街，为什么会在这里形成？</button>
-     <button type="button" data-life="food">一道地方菜，连接过哪些人和地方？</button>
-     <button type="button" data-life="object">一件日常器物，留下了怎样的生活痕迹？</button>
+   <div class="life-atlas">
+    <div class="life-river-stage">
+     <div class="life-river-head"><span>FROM THEN TO NOW</span><b>一条河，怎样成为今天的城市生活？</b><small>以江南水网为例 · 关系示意，非具体河道复原</small></div>
+     <svg class="life-river-map" viewBox="0 0 900 270" role="img" aria-label="河流、聚落、交通和当代生活之间的时空关系示意">
+      <path d="M-10 188C110 110 170 220 280 152S430 60 530 132S690 228 910 88" fill="none" stroke="#b8d0c2" stroke-width="66" stroke-linecap="round"/>
+      <path d="M-10 188C110 110 170 220 280 152S430 60 530 132S690 228 910 88" fill="none" stroke="#5b8b7d" stroke-width="3" stroke-dasharray="10 9"/>
+      <path d="M80 48L200 106L340 54L475 105L620 42L790 112" fill="none" stroke="#b49a70" stroke-width="3" stroke-dasharray="5 7"/>
+      <g fill="#fffdf7" stroke="#4d7968" stroke-width="3"><circle cx="100" cy="155" r="15"/><circle cx="280" cy="152" r="15"/><circle cx="470" cy="105" r="15"/><circle cx="670" cy="183" r="15"/><circle cx="820" cy="122" r="15"/></g>
+      <g fill="#31594d" font-size="14" font-weight="600" text-anchor="middle"><text x="100" y="118">水网</text><text x="280" y="112">聚落</text><text x="470" y="65">市镇</text><text x="670" y="224">交通</text><text x="820" y="80">今天</text></g>
+      <g stroke="#fffdf7" stroke-width="3"><path d="M100 170V193"/><path d="M280 167V193"/><path d="M470 120V143"/><path d="M670 198V218"/><path d="M820 137V160"/></g>
+     </svg>
+     <div class="life-timeband"><span>自然水系</span><i></i><span>聚落形成</span><i></i><span>区域贸易</span><i></i><span>现代城市</span><i></i><span>日常生活</span></div>
+    </div>
+    <div class="life-discovery-grid">
+     <button type="button" data-life="river"><span>01 · 水与城市</span><b>一条河，怎样塑造城市？</b><small>河道 · 聚落 · 交通</small></button>
+     <button type="button" data-life="street"><span>02 · 街巷与地方</span><b>一条老街，为何在这里形成？</b><small>地形 · 市场 · 街区</small></button>
+     <button type="button" data-life="food"><span>03 · 饮食与交流</span><b>一道地方菜，连接过哪些地方？</b><small>物产 · 迁徙 · 技艺</small></button>
+     <button type="button" data-life="object"><span>04 · 器物与日常</span><b>一件器物，留下怎样的生活痕迹？</b><small>材料 · 制作 · 使用</small></button>
     </div>
    </div>
   </section>
@@ -727,7 +953,7 @@ activateStage("discover");
 let autoFlowEnabled=true,autoFlowPaused=false,lastFrame=0,autoFlowFrame=0;
 function railCanMove(){return autoFlowEnabled&&!autoFlowPaused&&!mq.matches&&!document.hidden}
 function autoFlowTick(now){
- if(lastFrame&&railCanMove()&&railLoopWidth>0){const delta=Math.min(40,now-lastFrame);rail.scrollLeft+=delta*0.010}
+ if(lastFrame&&railCanMove()&&railLoopWidth>0){const delta=Math.min(40,now-lastFrame);rail.scrollLeft+=delta*0.034}
  lastFrame=now;autoFlowFrame=requestAnimationFrame(autoFlowTick);
 }
 function pauseRail(){autoFlowPaused=true}
@@ -739,6 +965,8 @@ rail.addEventListener("focusout",function(){setTimeout(function(){if(!rail.match
 rail.addEventListener("pointerdown",pauseRail);
 document.addEventListener("visibilitychange",function(){lastFrame=0});
 if(mq.matches)autoFlowEnabled=false;
+rail.style.scrollSnapType=autoFlowEnabled?"none":"x proximity";
+rail.style.scrollBehavior="auto";
 autoFlowFrame=requestAnimationFrame(autoFlowTick);
 const loopButton=document.getElementById("loopToggle");
 if(loopButton){
@@ -750,6 +978,7 @@ if(loopButton){
   if(!autoFlowEnabled)autoFlowPaused=true;
   else autoFlowPaused=false;
   loopButton.setAttribute("aria-pressed",autoFlowEnabled?"true":"false");
+  rail.style.scrollSnapType=autoFlowEnabled?"none":"x proximity";
   loopButton.textContent=autoFlowEnabled?"缓慢流动 · 开启":"自动流动 · 关闭";
   toast(autoFlowEnabled?"已开启低速自动流动；悬停或操作时暂停。":"已关闭自动流动；仍可手动浏览。");
  });
