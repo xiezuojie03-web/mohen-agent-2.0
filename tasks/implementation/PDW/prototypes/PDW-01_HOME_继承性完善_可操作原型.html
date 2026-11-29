@@ -358,7 +358,7 @@ main{min-height:60vh}
      </article>
     </div>
    </div>
-   <p class="identity-note">横向漫游保留为局部发现方式，默认静止、由用户控制；卡片中的示意图均不是历史原件或正式发布媒资。</p>
+   <p class="identity-note">横向漫游保留V1.8.3的无缝循环浏览能力，但只响应用户滚动、拖动和方向按钮，不自动播放；卡片中的示意图均不是历史原件或正式发布媒资。</p>
   </section>
 
   <section class="section" id="home-03" data-module="editorial-relation" aria-labelledby="relation-title">
@@ -468,6 +468,13 @@ main{min-height:60vh}
 (function(){
 "use strict";
 const $=function(id){return document.getElementById(id)};
+const rail=$("discoveryRail");
+const railOriginal=Array.from(rail.children);
+railOriginal.forEach(function(card){const clone=card.cloneNode(true);clone.setAttribute("aria-hidden","true");clone.querySelectorAll("button").forEach(function(b){b.tabIndex=-1;b.setAttribute("aria-hidden","true")});rail.appendChild(clone)});
+let railLoopWidth=0;
+function measureRailLoop(){railLoopWidth=rail.scrollWidth/2;if(railLoopWidth>0&&rail.scrollLeft===0)rail.scrollLeft=railLoopWidth}
+rail.addEventListener("scroll",function(){if(!railLoopWidth)return;if(rail.scrollLeft<railLoopWidth*.35)rail.scrollLeft+=railLoopWidth;else if(rail.scrollLeft>railLoopWidth*1.65)rail.scrollLeft-=railLoopWidth});
+window.addEventListener("load",measureRailLoop);window.addEventListener("resize",measureRailLoop);measureRailLoop();
 const samples={
  shanghai:{title:"黄浦江畔的两张城市地图",question:"两幅地图如何呈现黄浦江与沿岸城市？图面差异能否直接证明城市变化？",source:"美国国会图书馆 LOC 2011589777 / 2007628710",identity:"真实题材设计样例；非G5公开消费资产",limit:"尚未完成同址配准或实地变化验证；1923地图图像权利须独立核验。",ref:"MAT-SH-1904 / MAT-SH-1923",purpose:"HOME发现 → EXP对象观察"},
  western:{title:"1904年上海地图中的西区道路系统插图",question:"这幅插图怎样表达道路系统？哪些信息不能直接转成今天的地理位置？",source:"美国国会图书馆 LOC 2011589777 · Western District",identity:"具名馆藏目录设计样例；非G5资产",limit:"具体像素热点、街道今址和历史地理配准未证。",ref:"MAT-SH-1904",purpose:"地图局部观察"},
@@ -501,12 +508,13 @@ function openModal(sampleId,kind){
 }
 function closeModal(){$("modalBackdrop").classList.remove("open");if(returnFocus&&returnFocus.focus)returnFocus.focus()}
 document.querySelectorAll("[data-exp]").forEach(function(b){b.addEventListener("click",function(){openModal(b.dataset.exp==="comparison"?"comparison":b.dataset.exp==="lead"?"shanghai":b.dataset.exp,"handoff")})});
-document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){openModal(b.dataset.open,"detail")})});
+$("discoveryRail").addEventListener("click",function(e){const b=e.target.closest("[data-open]");if(b)openModal(b.dataset.open,"detail")});
 document.querySelectorAll("[data-material]").forEach(function(b){b.addEventListener("click",function(){openModal(b.dataset.material==="western"?"western":b.dataset.material==="rights"?"shanghai":b.dataset.material,"material")})});
 $("modalClose").addEventListener("click",closeModal);
 $("modalBackdrop").addEventListener("click",function(e){if(e.target===$("modalBackdrop"))closeModal()});
-$("railPrev").addEventListener("click",function(){$("discoveryRail").scrollBy({left:-360,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
-$("railNext").addEventListener("click",function(){$("discoveryRail").scrollBy({left:360,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+function stepRail(direction){const first=rail.querySelector(".discovery-card");const step=first?first.getBoundingClientRect().width+16:320;rail.scrollBy({left:direction*step,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+$("railPrev").addEventListener("click",function(){stepRail(-1)});
+$("railNext").addEventListener("click",function(){stepRail(1)});
 const dimensions={
  space:"比较两座城市的空间组织与可定位设施；只有口径一致的材料才可并置，不把不同时期或不同尺度的地图直接当作同尺度数据。",
  public:"从公共建筑、商铺、街巷与公共活动观察城市生活；同时保留社会阶层、劳动分工与材料保存差异。",
