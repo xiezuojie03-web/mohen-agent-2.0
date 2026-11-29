@@ -603,20 +603,22 @@ function p2Delivery(){
  const checks=hold?[
   ["来源版本与L0登记","原件登记回读与来源版本绑定尚需确认。",false],
   ["权利用途","quote/display/adapt等动作仍有UNKNOWN或未核验项。",false],
+  ["媒资选择","如作品引用已登记媒资候选，正式media-selection当前仍HOLD。",false],
   ["研究资格 / G5","独立资格链尚未对精确修订形成当前PASS回执。",false],
   ["作品修订","精确作品修订可识别，但不能据此推定可发布。",true]
  ]:[
   ["来源版本与L0登记","演示夹具显示原件与来源版本已绑定。",true],
-  ["权利用途","演示夹具显示当前用途范围已核验。",true],
+  ["权利用途","演示夹具显示当前作品所需用途范围已核验。",true],
+  ["媒资选择","当前作品未引用候选媒资；如后续引用，必须先完成正式选择与权利绑定。",true],
   ["研究资格 / G5","演示夹具显示精确修订资格预检PASS。",true],
   ["作品修订","已绑定精确publication.work_revisions修订。",true]
  ];
  const rows=checks.map(c=>'<div class="p2-check '+(c[2]?"":"is-blocked")+'"><span class="p2-check-icon">'+(c[2]?"✓":"!")+'</span><div><strong>'+p2Esc(c[0])+'</strong><small>'+p2Esc(c[1])+'</small></div></div>').join("");
  return p2StageHead(4,"交付前先确认：这份作品现在具备什么条件？","Studio负责解释预检结果与缺口；正式提交、独立审核、发布和WATCH消费仍是不同业务动作。")+
- '<section class="p2-card"><div class="p2-card-kicker">DELIVERY PREFLIGHT · '+p2Esc(p.work.title)+'</div><div class="p2-branch-switch"><button data-action="delivery-branch" data-branch="HOLD" class="'+(hold?"is-active":"")+'">A · 条件不满足 / HOLD</button><button data-action="delivery-branch" data-branch="PASS" class="'+(!hold?"is-active":"")+'">B · 条件满足 / PASS</button></div><div style="margin-top:16px" class="p2-status-line">'+(hold?p2Status("HOLD"):'<span class="p2-status good">资格预检 PASS · 演示夹具</span>')+'<span class="p2-muted">本地模拟，不调用G5/Admin/M5</span></div><div class="p2-check-list">'+rows+'</div>'+
- (hold?'<div class="p2-card" style="background:#fbf4ef;border-color:#edd9d0;box-shadow:none"><h3>当前阻断</h3><p>来源权利与独立资格未满足，交付必须保持HOLD。不能通过前端勾选、切换标签或选择方案解除。</p><div class="p2-actions"><button class="p2-button secondary" data-action="return-research">返回研究处理缺口</button><button class="p2-button secondary" data-action="open-drawer" data-tab="sources">查看来源登记与权利</button></div></div>':
+ '<section class="p2-card"><div class="p2-card-kicker">DELIVERY PREFLIGHT · '+p2Esc(p.work.title)+' · work '+p.work.work_id.slice(0,8)+'… · revision '+p.work.versions[p.work.versions.length-1].revision_id.slice(0,8)+'…</div><div class="p2-branch-switch"><button data-action="delivery-branch" data-branch="HOLD" class="'+(hold?"is-active":"")+'">A · 条件不满足 / HOLD</button><button data-action="delivery-branch" data-branch="PASS" class="'+(!hold?"is-active":"")+'">B · 条件满足 / PASS</button></div><div style="margin-top:16px" class="p2-status-line">'+(hold?p2Status("HOLD"):'<span class="p2-status good">资格预检 PASS · 演示夹具</span>')+'<span class="p2-muted">本地模拟，不调用G5/Admin/M5</span></div><div class="p2-check-list">'+rows+'</div>'+
+ (hold?'<div class="p2-card" style="background:#fbf4ef;border-color:#edd9d0;box-shadow:none"><h3>当前阻断</h3><p>来源权利、媒资选择（如被引用）与独立资格未满足，交付必须保持HOLD。不能通过前端勾选、切换标签或选择方案解除。</p><div class="p2-actions"><button class="p2-button secondary" data-action="return-research">返回研究处理缺口</button><button class="p2-button secondary" data-action="open-drawer" data-tab="sources">查看来源登记与权利</button></div></div>':
  '<div class="p2-card" style="background:#f0f6f0;border-color:#d7e6d9;box-shadow:none"><h3>预检通过后的受控下一步</h3><p>用户确认后，正式工程应对精确作品修订调用既有投稿服务；随后由Admin独立审核及资格流程决定是否通过。只有正式发布指针与消费资格成立，WATCH才可消费该修订。</p><div class="p2-actions"><button class="p2-button" data-action="open-handoff">查看正式交接下一步</button></div></div>')+
- '<p class="p2-muted">PASS ≠ Admin审核通过 ≠ 正式发布成功。预检结果只描述本次精确对象、权利、资格和用途范围的检查结果。</p></section>';
+ '<p class="p2-muted">PASS ≠ Admin审核通过 ≠ 正式发布成功。预检结果只描述本次精确对象、权利、资格和用途范围的检查结果；PASS分支的媒资前提是当前作品没有引用尚未完成选择的候选媒资。</p></section>';
 }
 function p2RenderStage(){
  p2RenderHeader();
@@ -631,13 +633,13 @@ function p2SetStep(step){
  document.getElementById("p2StageRoot").scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 function p2OpenDrawer(tab){
- studioDrawerReturn=document.activeElement;studioDrawerTab=tab||"assets";studioSelectedAsset=null;studioSelectedEvidence=null;studioSelectedSource=null;studioSelectedEvidence=null;studioSelectedSource=null;
+ studioDrawerReturn=document.activeElement;studioDrawerTab=tab||"assets";studioSelectedAsset=null;studioSelectedEvidence=null;studioSelectedSource=null;
  const drawer=document.getElementById("p2Drawer"),scrim=document.getElementById("p2DrawerScrim");
  p2RenderDrawer();drawer.inert=false;drawer.classList.add("is-open");drawer.setAttribute("aria-hidden","false");scrim.classList.add("is-open");
  document.getElementById("p2DrawerClose").focus();
 }
 function p2CloseDrawer(){
- const drawer=document.getElementById("p2Drawer");drawer.classList.remove("is-open");drawer.setAttribute("aria-hidden","true");drawer.inert=true;drawer.inert=true;
+ const drawer=document.getElementById("p2Drawer");drawer.classList.remove("is-open");drawer.setAttribute("aria-hidden","true");drawer.inert=true;
  document.getElementById("p2DrawerScrim").classList.remove("is-open");
  if(studioDrawerReturn&&studioDrawerReturn.focus)studioDrawerReturn.focus();
 }
