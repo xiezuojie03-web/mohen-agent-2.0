@@ -24,24 +24,21 @@
 - Owner原型效果验收：认可。五层交付材料、技术文件、工程映射、版本路径与验证边界：执行方自检PASS。
 - 浏览器真实运行/交互、多视口、触屏、键盘/屏幕阅读器、系统减少动态偏好运行时变化：NOT_RUN；真实EXP、Agent、账户/角色/权限及生产数据：NOT_RUN / OUT_OF_SCOPE。
 - 未修改HOME或其他业务页面代码、API、数据库、Schema、数据、RLS/权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产资格。
-- **下一步：** PDW-01已关闭，PDW-02 Studio设计前置条件已满足，可按PLAN V1.16启动。不得启动HOME施工；PDW-00至PDW-05全部签收后仍须阶段B统一工程交接审查及阶段C Owner明确施工授权。
+- **下一步：** PDW-01已关闭，PDW-02 Studio设计前置条件已满足，可按PLAN V1.17启动。不得启动HOME施工；PDW-00至PDW-05全部签收后仍须阶段B统一工程交接审查及阶段C Owner明确施工授权。
 
 ### PDW-02｜Studio工作空间重构与工程能力匹配
 
-状态：DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。2026-11-29已完成基于main真实源码的Studio工程能力事实基线、用户旅程与差距审查、KEEP/REORGANIZE/ADAPT/REBUILD/ADD裁决、设计—工程双向映射、唯一整合HTML原型定向补强及执行方自检。Owner尚未体验签收，因此PDW-02未关闭。
+状态：DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。2026-11-29已完成基于main真实源码的Studio工程能力事实基线、用户旅程与差距审查、KEEP/REORGANIZE/ADAPT/REBUILD/ADD裁决、设计—工程双向映射；Owner新增三项体验要求已正式写入PDW-02入口V0.9和MAB PLAN V1.17，并落实到唯一整合HTML的V0.2体验修订。Owner尚未体验签收，因此PDW-02未关闭。
 
-- **唯一正式入口：** [PDW-02 Studio工作空间重构正式入口V0.8](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
-- **唯一Owner体验原型：** [PDW-00—PDW-02全平台整合原型V0.1](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)。
-- **当前原型Blob SHA：** 8e533306cf298bb7c040c29a9fafa8148da7f8eb；最新原型提交：6138b4ea4bad0938054468447cf7f1a2502565f1。
-- **基线：** 本轮执行起始main HEAD为d28b3f98c622fa84a7bf15f7f50f1db469ba9045；PLAN V1.16、PDW-00 V0.9、PDW-01 V1.5及V0.3均已核对。
-- **工程事实：** 已确认项目、研究任务、事件、来源/权利、13类知识资产、H1/H2/H3、作品修订、恢复、Admin和WATCH等能力真实存在；同时确认媒资选择仍HOLD、完整修订正文读取接口不足、任务持久状态有限、asset_links应用层语义不完整、生产根布局尚未挂载全局墨痕宿主。
-- **五类裁决：** KEEP既有业务能力；REORGANIZE项目上下文和五阶段工作旅程；ADAPT证据关系、作品编辑、状态映射、全局墨痕和WATCH正文投影；REBUILD当前Studio UI组织；ADD精确修订正文读取、正式媒资选择及Owner确认后必要的任务控制能力。具体理由和代码落点见入口§22—§26。
-- **HOME继承：** PDW-02内嵌HOME srcdoc与PDW-01 V0.3逐字一致；27条DATA、六种发现视角、nearPanel、自动流动/暂停、HOME→EXP交接保留。全局导航、Footer、Tokens和外层唯一墨痕宿主均完成静态继承核对。
-- **原型能力：** 两个独立项目夹具、五阶段旅程、来源/证据/权利追溯、13类资产及专属持久化模式、作品编辑/差异/恢复、状态情境、媒资HOLD、交付HOLD/PASS及唯一全局墨痕入口。
-- **自检：** HTML标签结构、JavaScript静态解析、23个动作处理器、项目/Owner/Task隔离、13类资产、九项权利、来源哈希、关系引用、导演方案、作品修订、研究事件、HOME继承、全局Shell、响应式和焦点/Escape代码检查PASS。
-- **NOT_RUN：** 真实浏览器渲染与点击、多视口截图、键盘全流程、读屏、触屏、真实Studio API、Supabase实际数据、Agent Runtime、Admin/M5/WATCH端到端及生产资格。静态检查不冒充运行验收。
-- **工程边界：** 本轮没有修改Studio业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/Admin/WATCH/CI/部署/生产资格；没有启动PDW-03或阶段B/C。
-- **下一步：** Owner只需打开唯一整合HTML，体验项目切换、五阶段旅程、证据追溯、13类资产、作品编辑diff/恢复、状态恢复和HOLD/PASS。Owner签收前保持当前状态，不启动PDW-03或Studio业务施工。
+- **唯一正式入口：** [PDW-02 Studio工作空间重构正式入口V0.9](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
+- **唯一Owner体验原型：** [PDW-00—PDW-02全平台整合原型V0.2体验修订](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)。
+- **当前原型Blob SHA：** bd765fd84c4fea275d6fd96a7b9a1b06d7c581d6；原型最新提交：76c5540144c1588cd7e897165fc779e4f3c96bfe。
+- **设计补强：** 视口优先与稳定舞台；用户必须看到/按需查看/幕后执行三级可见性；墨痕对话历史与创作舞台职责分离；结构化决策摘要关联；安静在场/轻提示/展开对话；新增Owner验收O10—O13。
+- **原型交互：** 桌面视口固定舞台布局、阶段切换不再调用scrollIntoView；墨痕面板显示项目情境和本地演示对话历史；舞台关键操作形成对话历史中的决策摘要；响应式规则已补入。全部为本地演示，不调用真实Agent/API/数据库/Provider/D-L-G。
+- **原有能力继承：** 两个独立项目夹具、五阶段旅程、来源/证据/权利追溯、13类资产、作品编辑/差异/恢复、状态情境、媒资HOLD、交付HOLD/PASS及HOME V1.8.3继承继续保留。
+- **验证边界：** 已完成原型源码定向修改与GitHub提交；真实浏览器渲染/点击、多视口截图、键盘全流程、读屏、触屏、真实Studio API、Supabase实际数据、Agent Runtime、Admin/M5/WATCH端到端及生产资格仍为NOT_RUN。静态检查不冒充运行验收。
+- **工程边界：** 未修改Studio业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/Admin/WATCH/CI/部署/生产资格；未启动PDW-03或阶段B/C。
+- **下一步：** Owner打开唯一V0.2原型，重点体验O10—O13：视口稳定、前台可见性分级、墨痕与舞台职责分工、幕后与异常边界。Owner签收前保持当前状态，不启动PDW-03或Studio业务施工。
 
 ### PDW-03—PDW-05
 均为NOT_STARTED。必须等待PDW-02 CLOSED / OWNER_APPROVED后，才可启动PDW-03 EXP；不得提前设计EXP、Admin或个人空间。
