@@ -745,6 +745,7 @@ if(loopButton){
  loopButton.setAttribute("aria-pressed",autoFlowEnabled?"true":"false");
  loopButton.textContent=autoFlowEnabled?"缓慢流动 · 开启":"自动流动 · 关闭";
  loopButton.addEventListener("click",function(){
+  if(mq.matches){autoFlowEnabled=false;autoFlowPaused=true;loopButton.setAttribute("aria-pressed","false");loopButton.textContent="减少动态效果 · 已静止";toast("系统已启用减少动态效果；仍可手动浏览。");return}
   autoFlowEnabled=!autoFlowEnabled;
   if(!autoFlowEnabled)autoFlowPaused=true;
   else autoFlowPaused=false;
