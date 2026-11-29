@@ -520,13 +520,15 @@ ALTER TABLE "publication"."withdrawals" ENABLE ROW LEVEL SECURITY;
 4. Owner未签收前，PDW-02保持DESIGN_REVIEW / OWNER_REVIEW_REQUIRED；PDW-03/04/05保持NOT_STARTED。
 5. 后续工程施工应以本入口第11.8映射为接续依据，先处理M5 P0依赖，再按Project/来源→Agent/事件→知识资产→导演方案→作品编辑/恢复→投稿交接→响应式的顺序接线；不得另建第二套D/L/G生产链。
 
-### 11.12 交付文件索引
+### 11.12 历史交付文件索引（已由§14—§18更新）
 
-- 唯一正式入口：本文件 `tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md`（现行内容版本V0.4）。原自检报告路径已废止；本文件第1—10节保留其诊断内容。
-- 完整概念图：tasks/implementation/PDW/concepts/PDW-02_Studio整体工作面概念图.svg。
-- 完整可操作HTML原型：tasks/implementation/PDW/prototypes/PDW-02_Studio_完整创作工作空间_可操作原型.html。
-- 原自检诊断证据：本文件第1—10节，保持历史内容，不另复制成第二份报告。
-- 全站视觉上位输入：PDW-01正式入口第11.7节（Owner视觉裁决）及第12节（PDW-00完成后的HOME继承性完善）；PDW-00完成后还必须读取其最终签收规范。
+本节仅记录原Studio设计阶段的历史材料，不再作为当前Owner交付入口。现行内容版本为V0.6；当前五层交付、整合原型和Owner验收标准以本文件§14—§18为准。
+
+- 唯一正式入口仍为本文件：tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md。
+- 历史概念图：tasks/implementation/PDW/concepts/PDW-02_Studio整体工作面概念图.svg；依§12.6仅保留历史档案身份，不作为交付或验收条件。
+- 历史Studio独立HTML：tasks/implementation/PDW/prototypes/PDW-02_Studio_完整创作工作空间_可操作原型.html；仅供设计回溯，不是本轮Owner体验入口。
+- 当前唯一Owner体验原型见§18.1：tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html。
+- 原自检诊断证据仍保留在本文件第1—10节；当前设计裁决与交接结果以§14—§18为准。
 
 ### 11.13 原Studio设计阶段结论快照（历史状态，不代表现行任务状态）
 
