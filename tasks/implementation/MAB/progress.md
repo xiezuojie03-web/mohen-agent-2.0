@@ -548,3 +548,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **验证边界：** 本地原型静态脚本解析和DOM/CSS结构检查待最终复核；真实浏览器渲染、点击、并列宽度、多视口、拖动、键盘/读屏/触屏、真实Agent/API/DB/权限/Gate仍NOT_RUN。本地演示选择不代表正式业务决策或资格状态。
 - **工程边界：** 未修改Studio业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/Admin/WATCH/CI/部署/生产资格；未启动PDW-03或阶段B/C。
 - **新增Owner验收：** O14五阶段管控；O15用户决策清单；O16舞台视域/信息密度；O17墨痕全局优先及浮层/并列/拖动模式。
+
+
+### 2026-11-29｜V0.3原型语法修复与最终静态复核
+
+- 定向修复阶段关口模型对象闭合符号；全量父页面内联JavaScript使用V8 Function parser验证PASS（脚本长度142,917字符）。此前第一次静态抽取误把HOME srcdoc字符串中的</script>当成外层脚本终点，故重新按外层最后一个script闭合标签抽取后验证；当前全量脚本语法结果PASS。
+- 最终原型Blob SHA：5e6654cbfb11573c431741591c925fae82795252；对应文件提交：7979b6e7328e378adf5fd50cfefe7914dd10e10a。
+- 结构检查：五阶段决策模型、每阶段三类清单、交付HOLD禁用模拟提交、全局视野先于当前页面情境、固定并列模式、自由拖动pointer交互、窄屏并列降级、唯一墨痕入口、唯一Studio工作区均存在。
+- 真实浏览器渲染/点击/拖动/视口仍NOT_RUN；不得把静态PASS表述为体验PASS。
