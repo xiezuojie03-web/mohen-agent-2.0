@@ -323,3 +323,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **文件更新提交：** 本条所述PLAN、PDW-00入口、CURRENT和progress的实际提交SHA及回读结果，以本次更新完成后的GitHub main记录为准。
 
 - **正式签收提交与最终文档一致性复核：** PLAN V1.15签收状态提交 `0d8cf58dddc08843a0047b37e5d0f8b0524d3ed4`；PDW-00入口签收状态提交 `93afa16544afa4a8aefca395f7f6decb0b5b1db3`，随后将§9.10旧待签收交付索引同步为签收回执，提交 `eed300f954d0d6bc2e82bf09afe670c3a89da42f`；CURRENT提交 `bacb14d946b65aed9404e22cb96304a32ed303ad`；progress当前记录提交以本次最终main HEAD为准。已回读确认PLAN入口V0.9、PDW-00入口正式Owner签收、U-01/U-08关闭、U-09保持OPEN；阶段A禁止专项施工、阶段B统一审查门、阶段C统一授权门均未改变。
+
+
+## 2026-11-29｜PDW-01 HOME继承性完善设计 S1—S6 五层交接完成
+
+- **执行基线：** 仓库 xiezuojie03-web/mohen-agent-2.0，main。S1起始HEAD：85d6b89d286f3323acefc4e36f194d56b8ea8c12；PLAN V1.15；PDW-00 V0.9于2026-11-28正式Owner签收。执行严格遵守PLAN V1.15 §6.1.1五层交接和§6.1.2阶段A/B/C门禁。
+- **S1基线核验：** 直接读取PLAN、CURRENT、progress、PDW-00/PDW-01入口、CEI-01任务书V4.1、发现情境V0.2、C步、R1—R5、R1—R4综合修订、公众体验视觉规范、用户指定整合HTML、PDW-00 HTML及真实HOME/全局/读模型源码。U-09已将PDW-01入口§12.1从PLAN V1.14校正为V1.15 §6.1.1。核心材料齐备；PDW-00文件末尾存在旧待签收文字与正式签收回执矛盾，未擅自修改已签收文件，登记为PDW01-U02最小勘误。
+- **S2继承审查：** 逐项审查V1.8.3及当前main代码。确认保留策展世界、错落卡片、横向无缝循环、六组组别文字、悬停聚焦和左下操作组；关系ID无类型/证据、缺连接时随机推荐、非S1身份徽标过度合并、HOME内部导航/墨痕重复、EXP消息通配postMessage及焦点恢复不完整均需调整。当前app/page.tsx仍是门户式页面；GlobalNav在HOME隐藏主导航；根布局只挂GlobalNav；HOME无真实策展Feed。
+- **S3整体设计：** 建立HOME-00—08职责；形成主导发现、次级发现、条件关系/比较、材料观察、时空与当下生活延展、EXP交接/返回、全局墨痕继承和全局Footer的整页组织。以R1六组样本作为代表性设计测试，不把它们误作固定栏目或正式发布资产。
+- **S4组件/行为契约：** 定义全局导航/搜索/通知/账户、全局Agent、Footer唯一归属；定义HOME页面组件、关系类型、材料身份、内容资格、空/候选/撤权/素材缺失/请求失败、HOME→EXP对象/来源/焦点/返回锚点等契约。
+- **S5工程映射：** 逐项映射layout.tsx、GlobalNav.tsx、page.tsx、ModeEntryCard、five-ui.css、styles.css、ExplorePage、read-model-bridge.ts、read-model-repository.mjs及api/search。明确readProductionRelationSummary是受G5约束的摘要，不是完整HOME Feed；不新增Schema、数据库、第二知识库、第二Agent Runtime或平行资格系统。所有未实现能力标记NOT_IMPLEMENTED/NOT_RUN并注明PDW-00、PDW-03、PDW-05或阶段C责任。
+- **S6交付：** PDW-01入口升级V0.6，集中归档S1—S6、设计规范、组件/行为契约、工程映射、工程实施/验收清单、Owner体验任务、未决事项；新增唯一可操作HTML原型：tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html。原型包含完整HOME整页、全局壳层继承、发现视角组别、左下操作组、手动无缝循环、主导发现、材料状态、比较、生活延展、EXP语义预览和全局Agent情境面板。研究样例、身份、EXP和Agent模拟均有明确标识。
+- **V1.8.3交互裁决：** 保留组别文字、悬停/焦点聚焦、左下操作组、无缝循环；根据R3动效规则，将默认自动流动调整为默认静止、用户手动循环。该项作为PDW01-U09提交Owner体验审查，不擅自恢复自动播放。
+- **HTML静态自检：** main回读原型Blob SHA b8b7e3c306d09656d055bd9e573e2f5a24a137eb；内嵌JavaScript V8编译PASS；58个DOM ID无重复；JS DOM引用无缺失；主要HTML标签开闭计数一致；HOME-00—08模块ID齐备；组别视角、左下方向操作、手动无缝循环、reduced-motion变化监听、移动底栏、Admin角色预览、内容状态预览及EXP模拟标记静态检查PASS；无通配postMessage、无外部脚本/样式/图像CDN。真实浏览器、视口截图、触屏、键盘/读屏、真实L5/G5/rights、EXP往返和Agent/权限运行均NOT_RUN。
+- **状态同步：** CURRENT已更新至2026-11-29，PDW-00改为正式OWNER_APPROVED，PDW-01改为DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED；PLAN V1.15的PDW-01入口链接和状态同步至V0.6；PDW-01入口头部升级V0.6，历史章节保留并声明现行覆盖关系；progress追加本记录。
+- **关键提交：** U-09入口校正85d6b89d286f3323acefc4e36f194d56b8ea8c12；HOME原型最终版本提交35cf3404bf7282da1c69427f4063508d7023f872；PDW-01入口V0.6提交a67e93d5c82388f0597026f833dc2c7cd8093bc5；PLAN入口/状态同步提交31bbc5ae6ee4390b67ad63ab87d3eb0465c36ff4；CURRENT状态同步提交f88981b7897d652cc888863abcdaf4c42970e704。最终main回读SHA以本记录提交完成后的GitHub main为准。
+- **范围与限制：** 仅修改PDW-01入口、PDW-01 HTML原型、PLAN PDW-01引用、CURRENT和progress；未修改PDW-00已签收成果、HOME/其他业务页面代码、API、数据库、Schema、数据、RLS/权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产资格。未启动PDW-02，未启动任何PDW代码施工。
+- **未决事项：** PDW01-U02为PDW-00文档末尾旧待签收文字勘误；PDW01-U03为HOME完整L5策展Feed未实现；U04为样本素材权利逐项核验；U05依赖PDW-03 EXP合同；U06依赖PDW-00阶段C；U07依赖PDW-05；U08浏览器/服务测试NOT_RUN；U09 V1.8.3自动流动调整待Owner体验签收。CURRENT/入口状态同步U01已关闭。
+- **最终状态：** DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。五层交接文件和静态自检已完成；Owner尚未签收本轮继承性完善。Owner签收后仅允许启动PDW-02设计；PDW-01单包签收不授权HOME代码施工。PDW-00至PDW-05全部签收后才进入阶段B；阶段C须另经Owner签署统一实施基线和施工授权。
