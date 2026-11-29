@@ -341,3 +341,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **范围与限制：** 仅修改PDW-01入口、PDW-01 HTML原型、PLAN PDW-01引用、CURRENT和progress；未修改PDW-00已签收成果、HOME/其他业务页面代码、API、数据库、Schema、数据、RLS/权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产资格。未启动PDW-02，未启动任何PDW代码施工。
 - **未决事项：** PDW01-U02为PDW-00文档末尾旧待签收文字勘误；PDW01-U03为HOME完整L5策展Feed未实现；U04为样本素材权利逐项核验；U05依赖PDW-03 EXP合同；U06依赖PDW-00阶段C；U07依赖PDW-05；U08浏览器/服务测试NOT_RUN；U09 V1.8.3自动流动调整待Owner体验签收。CURRENT/入口状态同步U01已关闭。
 - **最终状态：** DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。五层交接文件和静态自检已完成；Owner尚未签收本轮继承性完善。Owner签收后仅允许启动PDW-02设计；PDW-01单包签收不授权HOME代码施工。PDW-00至PDW-05全部签收后才进入阶段B；阶段C须另经Owner签署统一实施基线和施工授权。
+
+
+---
+
+## 2026-11-29｜PDW-01恢复CEI HOME V1.8.3并完成PDW-00继承映射（源码静态审查）
+
+- **正式基线：** `tasks/research/CEI-01/prototypes/墨痕_全工作面继承整合_HTML原型_明亮雅致版.html`，Blob SHA `52334737b590d2cb0b7068b1c45d9ad0e144bbfa`；已读取完整Git Blob并解码内嵌HOME源，确认标题为HOME V1.8.3。
+- **全局约束：** PDW-00正式入口V0.9，Blob SHA `6c57bc7d605e864ad00d0e1519a9608b71764472`；唯一施工计划PLAN V1.15 §6。
+- **源码核实：** 六种发现视角（另有“漫游全部”总览）、27条设计数据、三段循环横向轨道、多尺度错落卡片、requestAnimationFrame自动流动/显式暂停、附近线索浮层、HOME→EXP交接及返回锚点均在V1.8.3源码中确认。
+- **关键差异：** `CEI_HOME_CAPTURE`已捕获group/phase/focus/question，但`CEI_HOME_RESTORE`当前只恢复group/phase；继承校准原型需最小补齐focus/question恢复。
+- **继承裁决：** HOME主体KEEP；PDW-00 GlobalNav、MobilePrimaryNav、GlobalFooter、唯一MohenHost、Visual Tokens、状态/响应式/A11y作为共享层承载；只做去重、色彩Token适配、移动安全区和键盘/焦点补强，不改变HOME信息架构与横向策展体验。
+- **文档更新：** PDW-01入口更新至V1.3（§24精确映射）；CURRENT.md已同步当前唯一设计断点。
+- **当前状态：** `SOURCE_AUDIT_COMPLETE / INHERITANCE_MAPPING_COMPLETE / HTML_ADAPTATION_PENDING / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`。
+- **NOT_RUN：** 浏览器真实运行、多视口/触屏/键盘/屏幕阅读器、真实L5/G5/rights、Agent/任务/权限及生产EXP往返。
+- **边界：** 本批仅更新设计治理文档；未修改业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、CI或部署。不得视为PDW页面施工授权。
