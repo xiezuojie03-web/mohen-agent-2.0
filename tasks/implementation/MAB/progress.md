@@ -510,3 +510,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **修改范围：** 仅修改唯一整合HTML原型、PDW-02正式入口、CURRENT.md和progress.md；未修改PLAN V1.16、Studio业务代码/API/数据库/Schema/RLS、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH业务实现、CI、部署或生产资格。
 - **当前状态：** PDW-02仍为DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。Owner尚未体验签收。不得启动PDW-03、阶段B或阶段C。
 - **唯一下一步：** Owner打开唯一整合HTML体验项目切换、五阶段旅程、证据追溯、13类资产、作品编辑diff/恢复、状态恢复和HOLD/PASS；反馈明确的视觉/交互问题或签收。技术材料和工程映射由执行方负责，不要求Owner审阅源码。
+
+
+## 2026-11-29｜PDW-02双空间交互与视口稳定性设计补强
+
+- **Owner反馈：** 创作舞台需适配设备视口，不应整页滚动或无故跳位；用户只需看到必要过程与决策，模型/Agent常规执行尽量幕后；明确墨痕对话历史与视觉舞台的职责边界。
+- **正式设计落文：** PDW-02正式入口升级至V0.9，新增§12，形成视口优先与稳定舞台、用户可见性A/B/C三级、墨痕对话与创作舞台职责分工、结构化决策事件同步、墨痕三种呈现状态及Owner验收O10—O13。若与§11旧版固定三栏/滚动描述冲突，以§12为准。
+- **施工计划：** MAB PLAN升级至V1.17，在PDW-02工作包执行摘要中纳入三项强制设计约束、文档—原型对应要求及不得进入阶段B/C的边界。
+- **唯一原型：** 继续修改原有文件 tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html，不建立平行原型。体验内容版本标识升级为V0.2；Blob SHA bd765fd84c4fea275d6fd96a7b9a1b06d7c581d6；最新原型文件提交76c5540144c1588cd7e897165fc779e4f3c96bfe。
+- **原型改动：** 桌面视口固定Studio工作面、阶段切换取消scrollIntoView跳转、辅助内容局部滚动、移动端响应式收敛；墨痕面板显示本项目对话历史；舞台中的委托保存、研究控制、方案选择、版本保存/恢复和交付检查以决策摘要形式回写到对话历史。全部为浏览器本地模拟，不连接真实Agent/API/DB/Provider/D-L-G。
+- **文档同步：** CURRENT.md更新为PDW-02唯一Owner体验任务及V0.2原型；PLAN V1.17、PDW-02入口V0.9、CURRENT和本progress保持同一状态口径。
+- **验证边界：** 本轮未取得真实浏览器渲染/点击和1440×900、768px、390px、320px多视口证据；键盘、读屏、触屏、Agent Runtime和真实服务均NOT_RUN。原型静态结构/脚本需继续自检；不得将本地模拟交互称为真实运行PASS。
+- **修改范围：** 仅更新PDW-02正式入口、PLAN、唯一整合HTML、CURRENT和progress文档；未修改Studio业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/Admin/WATCH/CI/部署/生产资格。
+- **状态与下一步：** PDW-02保持DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。Owner体验O10—O13后再决定设计是否签收；不启动PDW-03、阶段B或阶段C。
