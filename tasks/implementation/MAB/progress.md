@@ -419,3 +419,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 > **状态沿革说明：** 紧邻本记录之前的“PDW-01最终交付收口与Owner签收待确认”是当时的中间状态，已被本记录“PDW-01正式关闭及Owner验收职责澄清”取代。当前唯一有效状态以PDW-01正式入口V1.5 §27、PLAN V1.15及CURRENT为准：PDW-01 CLOSED / OWNER_APPROVED；PDW-02 NOT_STARTED / READY_TO_START。
+
+
+## 2026-11-29｜PDW-02 Studio结构重构首轮设计交付与Owner原型体验待验
+
+- **工作包状态：** `DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`；PDW-02未关闭，PDW-03不得启动，Studio业务代码施工仍冻结。
+- **启动核验：** main启动HEAD `99f004c99cff2003917f6321061b68d38cd8d486`；PLAN V1.15 §6.1.1/§6.1.2、CURRENT、progress、PDW-00 V0.9、PDW-01 V1.5 §27、PDW-02 V0.5及指定HTML原型均已读取。PDW-00已签收、PDW-01已正式关闭，启动条件满足。
+- **HOME继承核验：** PDW-01 V0.3 Blob SHA `77738a04b25a8364194adddf17a571eaefe88ce3`；CEI HOME主体Blob SHA `52334737b590d2cb0b7068b1c45d9ad0e144bbfa`，完整Blob约2,399,164字符。本轮实际解码V0.3内嵌HOME srcdoc，识别27条story数据、六种发现视角（另含“漫游全部”总览）、错落多尺度卡片、自动流动/显式暂停、附近线索浮层、HOME→EXP postMessage及capture/pause/restore返回锚点。新原型保留原HOME iframe/srcdoc，不重写主体。
+- **全局继承核验：** 保留V0.3桌面导航、Footer、移动端导航、EXP浮层和外层墨痕宿主；Studio不新增Agent。HOME内部原有墨痕入口保留；HOME状态隐藏外层入口以避免双重可见，Studio状态使用外层全局入口。
+- **Studio方案裁决：** 比较固定多工作区并列与项目驱动的阶段焦点工作台；采用“委托—研究—认识—创作—交付”五阶段单主舞台，资料/证据/知识资产/导演方案通过同一项目资料抽屉按需回查；不采用固定三栏，不把D/L/G内部流水线直接暴露给普通创作者。
+- **真实main源码只读核验：** apps/web/app/studio/page.tsx SHA `4cb36fc1f8cfa9b3e30ef12ae37b3ebb1fbb5530`；StudioWorkbench.tsx SHA `9150a48d4988681172c45d3452444659ef061cb4`；studio.css SHA `7764393532d2d9a9e9962285c4033b5c16b5b638`；studio/desk/page.tsx SHA `c9c1bed0f2db170f98d68125397b887c37f86c8f`；GlobalNav.tsx SHA `758c0fb9f25c8f2807a1ff26290095f2aa64d6a5`；layout.tsx SHA `837c8451e905cdc110343a2fdfe2902e0dec3d5d`。从既有Studio业务代码审查基线2388af125300efb73e27b3c3804982a56f5a9d36至启动HEAD比较229个提交、18个文件，未发现Studio业务源码变更；本轮只读复核，不修改代码。
+- **唯一整合原型：** `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html`。首建提交 `00cad971d926b01a68650482da9b15a0b9b72faf`；交互修订提交 `f3474b35a86ffdb7aead038883eb2645b9062a8d`。单一HTML包含V0.3 HOME和Studio；一个HOME iframe、一个Studio section、一个外层导航体系、一个Footer、一个外层墨痕入口；Studio交互包括项目切换/新建、委托输入、研究事件、暂停/继续/结束、资料抽屉、本地文件选择提示、证据/资产/导演方案视图、A/B选择、段落编辑、版本保存/恢复及交付HOLD预检。
+- **五层材料：** 已集中写入PDW-02唯一入口V0.6第14—18节，涵盖继承审查、方案比较与空间架构、组件/行为契约、设计—工程映射、HTML原型、执行方自检及Owner体验任务。入口更新提交 `d2d8c93b3240271a7e45ca6e122c01da5b865881`；CURRENT同步提交 `d1cacd5654e4fb20c9ffb2cab1e6787b636f84b3`。
+- **自检：** 父页面脚本V8静态编译PASS；从HOME srcdoc提取的内嵌脚本V8静态编译PASS；原型结构静态核验：一个HOME iframe、一个全局nav、一个Footer、一个外层Agent anchor、Studio阶段与抽屉控件齐备。未执行DOM浏览器解析、真实浏览器点击、视觉截图、多视口、键盘/触屏/屏幕阅读器测试，均NOT_RUN。模拟数据/交互不连接真实Agent、Project、Storage、D/L/G、Admin或WATCH。
+- **工程边界：** 本轮未修改Studio业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH、CI、部署或生产资格；未取得阶段C授权，也未启动PDW页面专项施工。
+- **下一动作：** Owner只体验上述唯一整合HTML原型，反馈明确的视觉/结构/交互问题；执行方负责技术材料和工程映射自检。Owner签收前保持DESIGN_REVIEW / OWNER_REVIEW_REQUIRED；签收后才可按PLAN V1.15启动PDW-03设计，仍不得开展Studio业务代码施工。
