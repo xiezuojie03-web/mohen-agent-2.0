@@ -1709,3 +1709,44 @@ V1.8.3的核心不是泛指“横向卡片流”，而是完整的策展漫游�
 **当前状态：** `HTML_ADAPTATION_COMPLETE / STATIC_SOURCE_CHECK_PASS / OWNER_PREVIEW_REQUIRED / BROWSER_VALIDATION_NOT_RUN / IMPLEMENTATION_NOT_STARTED`。
 
 **下一步：** Owner直接体验本HTML原型。反馈只针对V1.8.3完整性、PDW-00继承正确性、交互可用性和视觉适配；不重新开启HOME信息架构或六种发现视角设计。Owner签收本原型不等于页面业务代码施工授权，仍服从PLAN V1.15统一阶段门。
+
+
+---
+
+## 26. V0.1视觉统一问题纠正与V0.2原型
+
+2026-11-29 Owner指出V0.1存在明确视觉断层：PDW-00外层导航/页尾为明亮浅色体系，而内嵌HOME主体仍保留V1.8.3旧版深色舞台与暖金控件，整体看起来像两套产品拼接。该反馈成立，V0.1不得作为视觉统一完成稿。
+
+### 26.1 纠正原则
+
+- 保留CEI V1.8.3的横向策展漫游、六种发现视角、内容数据、卡片尺度关系、自动流动/暂停、附近线索及EXP上下文交接。
+- PDW-00是全站视觉与全局承载上位规范；HOME主体必须采用同一套明亮清润、中式雅致视觉语言。
+- 不再把内嵌HOME旧版顶部导航和墨痕入口与PDW-00外层重复叠加。全局导航、页尾和唯一墨痕服务主体由外层统一承载。
+- HOME专属内容舞台可以保留沉浸感，但不得另起一套深色+暖金主题；卡片、浮层、控件、文字、边界、阴影、圆角和状态均须与全局Token协调。
+
+### 26.2 V0.2交付
+
+新原型：
+`tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.2.html`
+
+GitHub：
+https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/main/tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00%E8%A7%86%E8%A7%89%E7%BB%9F%E4%B8%80%E6%A0%A1%E5%87%86_%E5%8F%AF%E6%93%8D%E4%BD%9C%E5%8E%9F%E5%9E%8B_V0.2.html
+
+Commit: `aed5a86c091c820581c83b4bc14dd31e3b809f9c`  
+Blob SHA: `123e3d05ae534a5739eeb2d99826ac5d0dd236d7`  
+文件大小：85,025 bytes。
+
+### 26.3 本轮源码核验
+
+- [x] 内嵌V1.8.3源保留；横向viewport/track结构存在；
+- [x] CEI_NAV_EXP上下文交接入口保留；
+- [x] 内嵌旧topbar和旧墨痕入口/面板隐藏，避免重复呈现；
+- [x] HOME舞台背景、文字、卡片、卡片纸面、分组导航、控制按钮、附近线索浮层统一为浅纸/浅青灰/青绿体系；
+- [x] 外层舞台与iframe底色统一；
+- [x] reduced-motion原有逻辑仍在源代码中；
+- [ ] 未进行真实浏览器视觉验收，不能标记BROWSER_VISUAL_PASS；
+- [ ] 未进行多视口、触屏、键盘和屏幕阅读器验收。
+
+当前状态：`V0.2_SOURCE_UPDATED / STATIC_SOURCE_CHECK_PASS / OWNER_VISUAL_REVIEW_REQUIRED / BROWSER_VALIDATION_NOT_RUN`。
+
+V0.1保留为历史交付记录，不再作为当前视觉预览基线。V0.2仍是独立可操作HTML原型，不是生产页面集成，也不构成业务代码施工授权。
