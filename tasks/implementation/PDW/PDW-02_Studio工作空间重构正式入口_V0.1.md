@@ -5,7 +5,7 @@
 > 审查基线：GitHub main 7ebacda9a9c3f718778462b87c2d8fad21006e5f  
 > 审查日期：2026-11-27  
 > 原自检诊断状态：**PASS_WITH_GAPS / OWNER_REVIEW_REQUIRED**  
-> PDW-02整体状态：**NOT_STARTED / WAITING_PDW00_AND_PDW01**  
+> PDW-02整体状态：**NOT_STARTED / READY_TO_START**  
 > 范围：设计与工程只读自检；未修改业务代码、数据库、API、权限、CI或部署。
 
 ## 1. 既有自检诊断结论（保留为设计输入）
