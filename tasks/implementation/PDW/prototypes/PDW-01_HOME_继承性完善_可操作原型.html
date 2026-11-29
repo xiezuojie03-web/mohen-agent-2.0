@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f4">
+<title>墨痕 MoHen｜HOME 继承性完善原型 V0.1</title>
+<style>
+:root{
+ --paper:#f7f8f4;--paper-2:#eef3ef;--surface:#fffefa;--surface-2:#f5f7f2;
+ --ink:#203b39;--ink-2:#49625d;--muted:#71817b;--line:#dce5de;
+ --teal:#2c665e;--teal-soft:#e3eee8;--deep:#174640;--sage:#789487;
+ --gold:#b49a70;--gold-soft:#f1eadc;--red:#9b5a4d;--red-soft:#f7ece8;
+ --serif:"Noto Serif SC","Songti SC","STSong",serif;
+ --sans:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+ --shadow:0 18px 54px rgba(25,58,48,.10);--radius:22px;--content:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
+button,a,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #78a99a;outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.55}
+.top{height:72px;position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:34px;padding:0 clamp(18px,4vw,64px);background:rgba(255,254,250,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand strong{font:600 25px var(--serif);letter-spacing:.08em}
+.brand span{font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
+.nav button{border:0;background:transparent;white-space:nowrap;padding:10px 15px;border-radius:22px;color:#61746d;font-size:13px}
+.nav button:hover{background:var(--surface-2)}
+.nav button.active{background:var(--teal-soft);color:var(--deep);font-weight:650}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.tool{border:0;background:transparent;color:var(--ink-2);padding:9px 11px;border-radius:22px;font-size:12px}
+.tool:hover{background:var(--surface-2)}
+.account-wrap{position:relative}
+.avatar{width:37px;height:37px;border-radius:50%;border:1px solid #d2e0d7;background:#e8f0eb;color:var(--deep);font:600 14px var(--serif)}
+.account-menu{display:none;position:absolute;right:0;top:48px;width:286px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);z-index:50}
+.account-menu.open{display:block}
+.account-menu h3{font:600 16px var(--serif);margin:0 0 5px}
+.account-menu p{font-size:11px;line-height:1.8;color:var(--muted);margin:0 0 12px}
+.account-menu button{display:block;width:100%;text-align:left;padding:9px 10px;border:0;border-radius:9px;background:transparent;color:var(--ink-2);font-size:12px}
+.account-menu button:hover{background:var(--surface-2)}
+.preview-flag{position:fixed;top:82px;right:18px;z-index:5;padding:6px 10px;border:1px solid var(--line);border-radius:20px;background:rgba(255,254,250,.94);color:var(--muted);font-size:10px;box-shadow:0 3px 12px rgba(27,62,53,.06)}
+main{min-height:60vh}
+.container{max-width:var(--content);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.intro{padding:42px 0 20px;display:flex;justify-content:space-between;align-items:end;gap:30px}
+.eyebrow{font-size:10px;letter-spacing:.19em;color:#718d80;text-transform:uppercase}
+.intro h1{font:600 clamp(30px,4vw,45px)/1.3 var(--serif);letter-spacing:.025em;margin:9px 0 8px}
+.intro p{max-width:620px;margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+.intro-aside{max-width:245px;padding:13px 16px;border-left:2px solid #c8d8ce;color:#74847b;font:13px/1.8 var(--serif)}
+.section{padding:46px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:20px}
+.section-kicker{font-size:10px;letter-spacing:.16em;color:#809188}
+.section-title{font:600 clamp(23px,3vw,31px)/1.35 var(--serif);margin:5px 0 6px}
+.section-desc{font-size:13px;line-height:1.8;color:var(--muted);max-width:650px;margin:0}
+.text-link{border:0;background:transparent;color:var(--teal);font-size:12px;padding:8px 0;white-space:nowrap}
+.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.lead-scene{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(340px,.97fr);gap:24px;padding:24px;border:1px solid #dce6df;border-radius:28px;background:linear-gradient(120deg,#fffefa 0%,#f2f6f1 100%);box-shadow:0 10px 34px rgba(34,66,53,.045);overflow:hidden}
+.lead-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(8px,2vw,24px)}
+.meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.meta{font-size:10px;color:#75857d;letter-spacing:.04em}
+.dot{width:3px;height:3px;border-radius:50%;background:#aab9af}
+.status-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:18px;background:#f2eee4;color:#796b52;font-size:10px}
+.status-chip:before{content:"";width:6px;height:6px;border-radius:50%;background:#b49a70}
+.lead-copy h2{font:600 clamp(30px,4vw,48px)/1.35 var(--serif);letter-spacing:.015em;margin:0 0 13px;color:#203b39}
+.lead-copy .question{font:17px/1.85 var(--serif);color:#49645b;margin:0 0 13px}
+.lead-copy .body{font-size:13px;line-height:2;color:#718078;max-width:550px;margin:0}
+.lead-facts{display:flex;gap:18px;flex-wrap:wrap;margin:21px 0 22px;padding-top:14px;border-top:1px solid #e1e9e2}
+.fact{display:grid;gap:3px}
+.fact small{font-size:9px;color:#91a096;letter-spacing:.08em}
+.fact strong{font:13px var(--serif);color:#49645b}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:22px;padding:11px 18px;font-size:12px;border:1px solid transparent}
+.btn-primary{background:var(--deep);color:white}
+.btn-primary:hover{background:#245b52}
+.btn-secondary{background:#fffefa;border-color:#d7e2da;color:#4e6b60}
+.btn-secondary:hover{background:#f2f6f1}
+.lead-visual{position:relative;min-height:380px;border-radius:21px;overflow:hidden;background:linear-gradient(145deg,#1c4a44,#2d655b 55%,#789487);color:#f7f8f4;padding:23px;display:flex;flex-direction:column;justify-content:space-between}
+.visual-label{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:2}
+.visual-label span{font-size:9px;letter-spacing:.12em;color:#d6e4da}
+.visual-label b{font-size:9px;font-weight:500;color:#d6e4da;border:1px solid rgba(238,246,238,.3);padding:5px 8px;border-radius:15px}
+.map-figure{position:absolute;inset:58px 12px 58px;opacity:.78;overflow:hidden}
+.map-figure:before,.map-figure:after{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(18deg,transparent 0 28px,rgba(230,242,232,.18) 29px 30px,transparent 31px 58px),
+ repeating-linear-gradient(102deg,transparent 0 43px,rgba(230,242,232,.13) 44px 45px,transparent 46px 82px);
+ transform:rotate(-8deg) scale(1.15)}
+.map-river{position:absolute;left:-8%;top:34%;width:120%;height:27%;border:3px solid rgba(208,231,218,.75);border-left:0;border-right:0;border-radius:48% 32% 44% 35%;transform:rotate(-17deg);box-shadow:0 0 0 8px rgba(208,231,218,.08),0 0 0 18px rgba(208,231,218,.05)}
+.map-road{position:absolute;width:120%;height:2px;background:rgba(239,222,182,.68);left:-10%;top:59%;transform:rotate(12deg)}
+.map-road.two{top:24%;transform:rotate(-27deg);background:rgba(239,222,182,.4)}
+.map-mark{position:absolute;left:54%;top:44%;width:13px;height:13px;border:2px solid #f7f4e7;border-radius:50%;box-shadow:0 0 0 7px rgba(242,235,207,.17)}
+.map-caption{position:absolute;left:14px;bottom:14px;font:12px/1.8 var(--serif);color:#dce9df}
+.visual-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:15px}
+.visual-bottom strong{font:18px var(--serif);letter-spacing:.04em}
+.visual-bottom small{display:block;font-size:9px;color:#c4d9cd;margin-top:4px}
+.map-stamp{border:1px solid rgba(241,230,201,.5);color:#f1e6c9;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;font:13px var(--serif);transform:rotate(-8deg)}
+.identity-note{margin-top:12px;font-size:10px;color:#7d8e83;line-height:1.7}
+.rail-wrap{position:relative}
+.discovery-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,30%);gap:16px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:5px 2px 17px;scrollbar-color:#b8c9bd transparent;scrollbar-width:thin}
+.discovery-card{scroll-snap-align:start;position:relative;min-height:290px;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:border-color .18s,transform .18s}
+.discovery-card:hover{border-color:#a8c2b0;transform:translateY(-2px)}
+.discovery-card.wide{grid-row:span 1;min-height:320px;background:linear-gradient(140deg,#f8faf6,#eaf1eb)}
+.discovery-card.document{background:#fbf8f0}
+.discovery-card.object{background:linear-gradient(155deg,#f5f7f1,#e9eee7)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card-kind{font-size:9px;letter-spacing:.1em;color:#84958b}
+.card-status{font-size:9px;color:#8a7959;background:#f3eee3;padding:5px 8px;border-radius:14px}
+.card-visual{height:92px;display:flex;align-items:center;justify-content:center;margin:12px 0}
+.document-lines{width:78%;padding:13px 16px;background:#fffdf7;border:1px solid #e9e0cc;box-shadow:0 5px 16px rgba(80,64,35,.07);transform:rotate(-2deg);font:12px/2 var(--serif);color:#756d5d}
+.document-lines i{display:block;height:1px;background:#ded6c7;margin:6px 0}
+.artifact-shape{width:76px;height:88px;border-radius:48% 48% 18% 18%;background:linear-gradient(135deg,#6d8274,#c0c7b4);position:relative;box-shadow:inset -9px -8px 0 rgba(40,62,52,.14),0 12px 22px rgba(37,62,50,.1)}
+.artifact-shape:before{content:"";position:absolute;left:17px;top:14px;width:42px;height:31px;border:2px solid rgba(245,245,226,.72);border-radius:50% 50% 38% 38%}
+.artifact-shape:after{content:"";position:absolute;left:31px;top:44px;width:14px;height:25px;border-left:2px solid rgba(245,245,226,.65);border-right:2px solid rgba(245,245,226,.65)}
+.arch-shape{height:90px;width:160px;position:relative;border-bottom:2px solid #aab7a8;background:repeating-linear-gradient(90deg,transparent 0 23px,rgba(91,120,102,.16) 24px 25px)}
+.arch-shape:before{content:"";position:absolute;left:14px;right:14px;top:20px;height:48px;border:7px solid #9aac9b;border-bottom:0;border-radius:70px 70px 0 0}
+.arch-shape:after{content:"示意 · 非遗址照片";position:absolute;bottom:-20px;right:0;font-size:8px;color:#87968b}
+.card-content h3{font:600 20px/1.45 var(--serif);margin:7px 0;color:#29463f}
+.card-content p{font-size:12px;line-height:1.85;color:#718078;margin:0}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.card-bottom button{border:0;background:transparent;color:var(--teal);font-size:11px;padding:5px 0}
+.card-bottom small{font-size:9px;color:#89988f}
+.rail-controls{display:flex;gap:7px}
+.rail-controls button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink-2)}
+.rail-controls button:hover{background:var(--teal-soft)}
+.relation-panel{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:16px;padding:23px;border-radius:24px;background:#edf3ed;border:1px solid #dce7dd}
+.city-card{padding:20px;border-radius:18px;background:#fffefa;border:1px solid #dce5de;min-height:190px}
+.city-card .period{font-size:9px;letter-spacing:.12em;color:#8b9b90}
+.city-card h3{font:600 22px var(--serif);margin:10px 0 7px}
+.city-card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.relation-center{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:150px;text-align:center}
+.relation-center span{font-size:9px;color:#7b8e82;letter-spacing:.12em}
+.relation-center strong{font:17px var(--serif);color:var(--deep);margin:7px 0}
+.relation-center small{font-size:9px;color:#87968c;line-height:1.7;max-width:150px}
+.dimension-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.dimension-tabs button{border:1px solid #d5e1d7;background:#fffefa;color:#64796d;border-radius:18px;padding:7px 11px;font-size:10px}
+.dimension-tabs button.active{background:var(--deep);border-color:var(--deep);color:#fff}
+.dimension-result{font-size:11px;color:#738279;margin-top:10px;min-height:36px;line-height:1.8}
+.material-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
+.material-copy{padding:24px 6px}
+.material-copy h3{font:600 25px/1.5 var(--serif);margin:5px 0 12px}
+.material-copy p{font-size:13px;line-height:1.95;color:var(--muted);margin:0 0 13px}
+.source-box{padding:23px;border:1px solid var(--line);border-radius:20px;background:#fffefa}
+.source-row{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #edf1ec}
+.source-row:last-child{border-bottom:0}
+.source-row span{font-size:11px;color:#839188}
+.source-row strong{font-size:11px;font-weight:550;color:#4e665b;text-align:right}
+.source-box .source-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.source-actions a,.source-actions button{font-size:10px;padding:8px 12px;border-radius:18px;border:1px solid #dbe5dd;background:#f7f9f5;color:#557064}
+.life-panel{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;padding:26px;border-radius:25px;background:linear-gradient(120deg,#fffefa,#eef3ed);border:1px solid var(--line)}
+.life-panel h3{font:600 25px/1.5 var(--serif);margin:4px 0 12px}
+.life-panel p{font-size:13px;line-height:1.95;color:var(--muted);margin:0}
+.life-questions{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:center}
+.life-questions button{min-height:56px;text-align:left;padding:12px 14px;border:1px solid #dce5de;border-radius:14px;background:#fffefa;color:#4d685b;font-size:11px;line-height:1.6}
+.life-questions button:hover{border-color:#9cb9a6;background:#f6faf5}
+.continue-panel{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 25px;border-radius:22px;background:var(--deep);color:#f7f8f4}
+.continue-panel h3{font:600 21px var(--serif);margin:0 0 5px}
+.continue-panel p{font-size:11px;line-height:1.8;color:#c8d8cf;margin:0}
+.continue-panel button{border:1px solid rgba(255,255,255,.35);background:transparent;color:white;border-radius:20px;padding:10px 15px;font-size:11px;white-space:nowrap}
+.continue-panel button:hover{background:rgba(255,255,255,.1)}
+.footer{margin-top:48px;background:#eef3ee;border-top:1px solid var(--line);padding:40px clamp(20px,5vw,72px) 22px}
+.footer-inner{max-width:var(--content);margin:auto;display:grid;grid-template-columns:minmax(260px,1.2fr) 1fr 1fr;gap:38px}
+.footer-brand{font:600 24px var(--serif);letter-spacing:.08em}
+.footer-brand small{display:block;margin-top:8px;font:12px/1.9 var(--sans);letter-spacing:0;color:var(--muted);max-width:390px}
+.footer-col h3{margin:2px 0 14px;font-size:11px;letter-spacing:.12em;color:#829188;font-weight:600}
+.footer-col button{display:block;margin:10px 0;border:0;background:transparent;text-align:left;font-size:12px;color:#536c63;padding:0}
+.footer-col button:hover{text-decoration:underline;text-underline-offset:4px}
+.footer-bottom{max-width:var(--content);margin:28px auto 0;padding-top:15px;border-top:1px solid #d8e2da;display:flex;justify-content:space-between;gap:16px;color:#829188;font-size:10px;line-height:1.7}
+.modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(20,43,37,.34);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(650px,100%);max-height:min(82vh,760px);overflow:auto;background:#fffefa;border:1px solid #dce5de;border-radius:22px;box-shadow:0 24px 80px rgba(18,48,39,.2);padding:23px}
+.modal-head{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.modal-head h2{font:600 23px var(--serif);margin:0 0 7px}
+.modal-head p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+.modal-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.modal-body{margin-top:17px;font-size:12px;line-height:1.9;color:#60736a}
+.modal-body .payload{padding:13px;border-radius:12px;background:#f3f6f1;border:1px solid #e1e9e2;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.8 ui-monospace,monospace}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:18px}
+.modal-actions button{border:1px solid #dbe5dd;background:#f7f9f5;color:#557064;border-radius:18px;padding:9px 14px;font-size:11px}
+.modal-actions .primary{background:var(--deep);border-color:var(--deep);color:white}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:120;padding:10px 15px;border-radius:20px;background:#203b39;color:#fff;font-size:11px;box-shadow:var(--shadow);display:none;max-width:calc(100vw - 30px)}
+.toast.show{display:block}
+.agent-anchor{position:fixed;right:28px;bottom:28px;z-index:60;width:58px;height:58px;border-radius:50%;border:1px solid #ffffffd9;background:var(--deep);color:#f7faf5;box-shadow:0 10px 28px rgba(22,61,53,.22);display:grid;place-items:center}
+.agent-anchor:hover{transform:translateY(-2px)}
+.seal{width:33px;height:33px;border:1px solid #c4d7cb;border-radius:45% 55% 48% 52%;display:grid;place-items:center;font:600 19px var(--serif);transform:rotate(-5deg)}
+.agent-dot{position:absolute;right:1px;top:1px;width:10px;height:10px;border:2px solid var(--deep);border-radius:50%;background:#9fc7ad;display:none}
+.agent-anchor.has-hint .agent-dot{display:block}
+.hint{display:none;position:fixed;right:98px;bottom:34px;z-index:59;width:min(310px,calc(100vw - 130px));padding:14px 16px;border:1px solid #d9e5dc;border-radius:15px;background:#fffefa;box-shadow:var(--shadow)}
+.hint.open{display:block}
+.hint small{font-size:10px;color:#789084;letter-spacing:.08em}
+.hint p{font:14px/1.8 var(--serif);margin:6px 0 11px}
+.hint-actions{display:flex;gap:8px}
+.hint-actions button{border:1px solid var(--line);background:var(--surface-2);border-radius:18px;padding:7px 11px;color:var(--ink-2);font-size:11px}
+.hint-actions .primary{background:var(--teal);color:white;border-color:var(--teal)}
+.agent-panel{display:none;position:fixed;right:24px;bottom:100px;z-index:70;width:min(420px,calc(100vw - 28px));max-height:min(76vh,700px);border:1px solid #d7e2d9;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden;flex-direction:column}
+.agent-panel.open{display:flex}
+.agent-head{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;background:#eff4ef;border-bottom:1px solid var(--line)}
+.agent-name{display:flex;align-items:center;gap:10px}
+.agent-name strong{font:600 17px var(--serif)}
+.agent-name small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+.agent-head-actions{display:flex;gap:4px}
+.agent-head-actions button{border:0;background:transparent;border-radius:18px;padding:7px 9px;color:#61766c;font-size:10px}
+.agent-body{padding:16px 18px;overflow:auto}
+.agent-context{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.agent-context span{border-radius:18px;background:#edf3ee;padding:6px 9px;color:#718078;font-size:9px}
+.agent-state{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 14px}
+.agent-state div{padding:8px;border-radius:10px;background:#f4f7f2;border:1px solid #e5ece5}
+.agent-state small{display:block;color:#91a096;font-size:8px}
+.agent-state b{display:block;font-size:10px;color:#50685c;margin-top:3px;font-weight:600}
+.agent-copy{font-size:11px;line-height:1.9;color:#63776b}
+.agent-actions{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.agent-actions button{border:1px solid #dbe5dd;background:#fff;border-radius:17px;padding:8px 11px;color:#557064;font-size:10px}
+.agent-actions .primary{background:var(--teal);color:white;border-color:var(--teal)}
+.agent-input{display:flex;gap:7px;border-top:1px solid var(--line);padding:10px}
+.agent-input input{flex:1;min-width:0;border:1px solid var(--line);border-radius:20px;padding:9px 12px;font-size:11px}
+.agent-input button{border:0;border-radius:20px;background:var(--teal);color:white;padding:0 14px;font-size:10px}
+.mobilebar{display:none}
+@media(max-width:900px){
+ .top{gap:15px;padding:0 18px}.nav button{padding:9px 10px;font-size:12px}
+ .intro{align-items:start}.intro-aside{display:none}
+ .lead-scene{grid-template-columns:1fr 1fr}.discovery-rail{grid-auto-columns:minmax(250px,42%)}
+ .footer-inner{grid-template-columns:1.1fr 1fr}.footer-inner .footer-col:last-child{grid-column:2}
+}
+@media(max-width:680px){
+ html{scroll-padding-top:72px}
+ .top{height:62px;padding:0 14px;gap:10px}.brand strong{font-size:21px}.brand span{display:none}.nav{display:none}.nav-tools{margin-left:auto}
+ .container{padding:0 18px}.intro{padding:30px 0 10px;display:block}.intro h1{font-size:31px}.intro p{font-size:12px}
+ .section{padding:34px 0}.section-head{align-items:start}
+ .lead-scene{grid-template-columns:1fr;padding:13px;gap:12px}.lead-copy{padding:14px 9px 10px}.lead-copy h2{font-size:31px}.lead-copy .question{font-size:15px}
+ .lead-visual{min-height:260px;grid-row:1}.map-figure{inset:50px 5px 50px}
+ .lead-facts{gap:13px;margin:15px 0}.discovery-rail{grid-auto-columns:minmax(245px,82%);padding-bottom:13px}
+ .relation-panel{grid-template-columns:1fr;gap:10px;padding:13px}.relation-center{min-height:90px}
+ .material-grid,.life-panel{grid-template-columns:1fr}.life-questions{grid-template-columns:1fr 1fr}
+ .continue-panel{align-items:start;flex-direction:column}.footer{padding:30px 18px calc(100px + env(safe-area-inset-bottom))}
+ .footer-inner{grid-template-columns:1fr;gap:22px}.footer-inner .footer-col:last-child{grid-column:auto}
+ .footer-bottom{flex-direction:column;gap:5px}
+ .preview-flag{top:68px;right:9px;font-size:8px}
+ .agent-anchor{right:14px;bottom:calc(76px + env(safe-area-inset-bottom));width:49px;height:49px}
+ .hint{right:74px;bottom:calc(82px + env(safe-area-inset-bottom));width:min(275px,calc(100vw - 92px))}
+ .agent-panel{right:9px;bottom:calc(133px + env(safe-area-inset-bottom));width:calc(100vw - 18px);max-height:64vh}
+ .mobilebar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:rgba(255,254,250,.94);border-top:1px solid var(--line);backdrop-filter:blur(16px)}
+ .mobilebar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:5px 1px;border:0;border-radius:10px;background:transparent;color:#728179;font-size:9px}
+ .mobilebar button b{font-size:11px;font-weight:600}.mobilebar button.active{background:var(--teal-soft);color:var(--deep)}
+}
+@media(max-width:390px){
+ .container{padding:0 14px}.lead-copy h2{font-size:28px}.lead-visual{min-height:230px}
+ .discovery-rail{grid-auto-columns:minmax(225px,88%)}
+ .life-questions{grid-template-columns:1fr}
+ .agent-state{grid-template-columns:1fr 1fr}
+}
+@media(max-width:320px){
+ .container{padding:0 12px}.lead-scene{padding:9px}.lead-copy h2{font-size:25px}
+ .btn-primary,.btn-secondary{padding:10px 12px;font-size:10px}
+ .meta-row{gap:5px}.meta{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="#home" aria-label="墨痕首页"><strong>墨痕</strong><span>MOHEN 2.0</span></a>
+ <nav class="nav" aria-label="全局主导航">
+  <button class="active" type="button" data-nav="home">HOME</button>
+  <button type="button" data-nav="exp">EXP</button>
+  <button type="button" data-nav="studio">Studio</button>
+  <button type="button" data-nav="watch">WATCH</button>
+ </nav>
+ <div class="nav-tools">
+  <button class="tool" type="button" id="searchPreview" aria-label="搜索预览">搜索</button>
+  <div class="account-wrap">
+   <button class="avatar" id="accountButton" type="button" aria-label="账户与个人空间" aria-expanded="false">用</button>
+   <section class="account-menu" id="accountMenu" aria-label="账户菜单">
+    <h3 id="accountTitle">普通成员 · 预览身份</h3>
+    <p>身份切换仅用于原型演示，不代表真实登录、角色授权或服务端权限。</p>
+    <button type="button" data-role="member">普通成员情境</button>
+    <button type="button" data-role="creator">创作者情境</button>
+    <button type="button" data-role="reviewer">审核者情境</button>
+    <button type="button" data-role="operator">运营者情境</button>
+    <button type="button" data-role="personal">个人空间（PDW-05后续设计占位）</button>
+   </section>
+  </div>
+ </div>
+</header>
+<div class="preview-flag">设计原型 · 内容/身份/Agent/EXP均为演示</div>
+
+<main id="home">
+ <div class="container">
+  <section class="intro" aria-labelledby="home-title">
+   <div>
+    <div class="eyebrow">MOHEN 2.0 · HOME / 发现世界</div>
+    <h1 id="home-title">从一处地方，读懂更大的世界。</h1>
+    <p>从地图、器物、档案、遗址与普通人的日常出发，让历史不只停留在过去，也重新照亮今天的城市、地方与生活。</p>
+   </div>
+   <aside class="intro-aside">时间、空间、关系与比较，是理解历史的方法；真正值得发现的，是过去如何仍在今天留下痕迹。</aside>
+  </section>
+
+  <section class="section" id="home-01" data-module="lead-discovery" aria-labelledby="lead-title">
+   <div class="section-head">
+    <div><div class="section-kicker">HOME-01 · 主导发现</div><h2 class="section-title">先从一个值得追问的问题开始</h2><p class="section-desc">主导发现不是固定栏目。它应由材料准备度、发现价值与策展判断决定。</p></div>
+   </div>
+   <article class="lead-scene">
+    <div class="lead-copy">
+     <div class="meta-row"><span class="meta">20世纪初 · 中国上海</span><i class="dot"></i><span class="meta">地图与城市</span><span class="status-chip">设计测试样例 · 非G5资产</span></div>
+     <h2 id="lead-title">一座城市，如何在地图里留下变化？</h2>
+     <p class="question">黄浦江畔的两张城市地图，能让我们看见什么？又有哪些变化，不能只凭图面就下结论？</p>
+     <p class="body">先观察地图如何记录河道、道路与城市空间，再比较图幅、方向、比例和图例。地图是历史材料，不是自动给出答案的窗口；同址配准与真实城市变化仍需其他证据支持。</p>
+     <div class="lead-facts">
+      <div class="fact"><small>观察对象</small><strong>1904 / 1923 两份地图目录</strong></div>
+      <div class="fact"><small>观察重点</small><strong>图面表达与可比条件</strong></div>
+      <div class="fact"><small>尚待核验</small><strong>同址配准、媒资权利与G5</strong></div>
+     </div>
+     <div class="actions">
+      <button class="btn-primary" type="button" data-exp="shanghai">带着问题继续探索 ↗</button>
+      <button class="btn-secondary" type="button" data-material="shanghai">先看材料依据</button>
+     </div>
+     <div class="identity-note">原型内容来自R1设计测试样本；不是已发布知识资产。1923地图的图像权利状态仍须独立核验。</div>
+    </div>
+    <div class="lead-visual" aria-label="地图空间关系示意，非历史地图原件">
+     <div class="visual-label"><span>MAP STUDY / SHANGHAI</span><b>空间关系示意 · 非历史原件</b></div>
+     <div class="map-figure" aria-hidden="true"><div class="map-river"></div><div class="map-road"></div><div class="map-road two"></div><div class="map-mark"></div><div class="map-caption">河流 · 道路 · 城市边界<br>需要回到原始地图逐项观察</div></div>
+     <div class="visual-bottom"><div><strong>地图，是一种观察方式</strong><small>图面不同，不等于现实变化已经被证明</small></div><div class="map-stamp">沪<br>图</div></div>
+    </div>
+   </article>
+  </section>
+
+  <section class="section" id="home-02" data-module="discovery-field" aria-labelledby="discovery-title">
+   <div class="section-head">
+    <div><div class="section-kicker">HOME-02 · 次级发现</div><h2 class="section-title" id="discovery-title">世界还有许多入口</h2><p class="section-desc">不同内容以不同方式出现：有的需要读一段文字，有的需要观察器物，有的需要回到街巷与遗址。它们不是同一种卡片的重复。</p></div>
+    <div class="rail-controls"><button type="button" id="railPrev" aria-label="向左浏览发现">‹</button><button type="button" id="railNext" aria-label="向右浏览发现">›</button></div>
+   </div>
+   <div class="rail-wrap">
+    <div class="discovery-rail" id="discoveryRail" aria-label="横向浏览不同发现情境">
+     <article class="discovery-card document">
+      <div class="card-top"><span class="card-kind">档案 · 人物与事件</span><span class="card-status">来源/图像权利待核</span></div>
+      <div class="card-visual"><div class="document-lines">奏折 · 批示 · 现场遗存<i></i>事件如何被记录？<i></i>哪些内容仍需回到原件？</div></div>
+      <div class="card-content"><h3>一场事件，怎样成为历史记忆？</h3><p>从林则徐与虎门销烟的档案和现场遗存出发，区分原文、机构阐释与后世记忆。</p></div>
+      <div class="card-bottom"><small>R1-02 · 真实题材设计测试</small><button type="button" data-open="humen">查看发现情境 →</button></div>
+     </article>
+     <article class="discovery-card object">
+      <div class="card-top"><span class="card-kind">器物 · 考古</span><span class="card-status">图像使用权待核</span></div>
+      <div class="card-visual"><div class="artifact-shape" aria-label="器物轮廓示意，非文物图像"></div></div>
+      <div class="card-content"><h3>一件青铜面具，能告诉我们什么？</h3><p>观察器物整体、局部构造与出土语境；用途和象征解释必须保留推断边界。</p></div>
+      <div class="card-bottom"><small>R1-03 · 器物观察</small><button type="button" data-open="mask">查看发现情境 →</button></div>
+     </article>
+     <article class="discovery-card wide">
+      <div class="card-top"><span class="card-kind">日常生活 · 遗址</span><span class="card-status">研究来源可追溯 · 图像权待核</span></div>
+      <div class="card-visual"><div class="arch-shape" aria-label="建筑结构示意，非庞贝遗址照片"></div></div>
+      <div class="card-content"><h3>庞贝街巷里，普通人的一天是什么样？</h3><p>从商铺、热食铺、面包房、洗衣作坊与街道遗存理解活动和劳动，而不是把策展路线冒充某个真实居民的一天。</p></div>
+      <div class="card-bottom"><small>R1-04 · 活动—遗址—物证</small><button type="button" data-open="pompeii">查看发现情境 →</button></div>
+     </article>
+     <article class="discovery-card">
+      <div class="card-top"><span class="card-kind">制度 · 社会生活</span><span class="card-status">学术解释需区分</span></div>
+      <div class="card-visual"><div class="document-lines">制度节点<br>规则如何变化？<i></i>谁能参与？谁被排除？</div></div>
+      <div class="card-content"><h3>科举制度，怎样改变人的道路？</h3><p>从规则、阶段、参与者与社会后果理解制度演变，不把复杂过程压缩成装饰性时间轴。</p></div>
+      <div class="card-bottom"><small>R1-05 · 非图片主导内容</small><button type="button" data-open="exams">查看发现情境 →</button></div>
+     </article>
+    </div>
+   </div>
+   <p class="identity-note">横向漫游保留为局部发现方式，默认静止、由用户控制；卡片中的示意图均不是历史原件或正式发布媒资。</p>
+  </section>
+
+  <section class="section" id="home-03" data-module="editorial-relation" aria-labelledby="relation-title">
+   <div class="section-head">
+    <div><div class="section-kicker">HOME-03 · 关系与比较（条件出现）</div><h2 class="section-title" id="relation-title">把不同地方放在同一个问题下观察</h2><p class="section-desc">比较可以形成发现，但并置不等于存在直接历史联系。先明确共同维度，再保留各自语境与材料不对称。</p></div>
+   </div>
+   <div class="relation-panel">
+    <article class="city-card"><span class="period">公元1世纪 · 意大利</span><h3>庞贝</h3><p>从街巷、商铺、公共建筑与生活遗存观察城市公共空间。具体功能与社会代表性需要逐项回到考古资料。</p></article>
+    <div class="relation-center"><span>同时代跨地域比较</span><strong>共同问题</strong><small>不是直接联系<br>不是城市排名</small></div>
+    <article class="city-card"><span class="period">东汉时期 · 中国</span><h3>洛阳</h3><p>从宫城、内城、太学及公共设施等遗址线索观察都城空间。材料类型与保存条件并不完全对称。</p></article>
+   </div>
+   <div class="dimension-tabs" role="group" aria-label="选择比较观察维度">
+    <button class="active" type="button" data-dimension="space">城市空间</button>
+    <button type="button" data-dimension="public">公共生活</button>
+    <button type="button" data-dimension="evidence">证据与不可比项</button>
+   </div>
+   <div class="dimension-result" id="dimensionResult" aria-live="polite">先比较城市空间的组织方式；不把不同材料的数量、尺度和保存状况强行换算成排名。</div>
+   <div class="actions"><button class="btn-secondary" type="button" data-exp="comparison">带着比较问题进入EXP ↗</button></div>
+  </section>
+
+  <section class="section" id="home-04" data-module="material-observation" aria-labelledby="material-title">
+   <div class="section-head">
+    <div><div class="section-kicker">HOME-04 · 材料观察（条件出现）</div><h2 class="section-title" id="material-title">看见材料，才知道理解从哪里开始</h2><p class="section-desc">首页只呈现足以引起观察兴趣的线索；原件、出处、权利、解释与未知边界在深入阅读时完整展开。</p></div>
+   </div>
+   <div class="material-grid">
+    <div class="material-copy">
+     <div class="meta-row"><span class="meta">1904 · 上海西区道路系统插图</span><span class="status-chip">馆藏目录可回查 · 非G5资产</span></div>
+     <h3>一张地图中的道路系统，能告诉我们什么？</h3>
+     <p>美国国会图书馆1904年《Plan of Shanghai》目录说明中，明确提到西区公共道路系统插图。它提供了可回查的观察入口，但具体图像局部、道路今址和历史地理配准仍需独立核验。</p>
+     <button class="btn-secondary" type="button" data-material="western">查看来源与证据边界</button>
+    </div>
+    <div class="source-box">
+     <div class="source-row"><span>来源机构</span><strong>Library of Congress</strong></div>
+     <div class="source-row"><span>目录对象</span><strong>Plan of Shanghai · 1904</strong></div>
+     <div class="source-row"><span>目录标注</span><strong>Western District · Public Road System</strong></div>
+     <div class="source-row"><span>可观察内容</span><strong>图例、道路符号、图面组织</strong></div>
+     <div class="source-row"><span>尚未证明</span><strong>现代街道对应、同址配准、实际变化</strong></div>
+     <div class="source-actions"><a href="https://www.loc.gov/item/2011589777/" target="_blank" rel="noopener noreferrer">打开LOC原始目录 ↗</a><button type="button" data-material="rights">查看权利提示</button></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="section" id="home-05" data-module="contextual-expansion" aria-labelledby="life-title">
+   <div class="section-head">
+    <div><div class="section-kicker">HOME-05 · 时空与生活延展</div><h2 class="section-title" id="life-title">从过去走回今天，发现熟悉生活里的陌生历史</h2><p class="section-desc">这不是一句收尾口号，而是可以继续追问的具体入口。地方经验需要回到地志、档案、考古与可靠研究，不以想象填补证据空白。</p></div>
+   </div>
+   <div class="life-panel">
+    <div><h3>你每天经过的地方，曾经是什么样？</h3><p>一条河、一座桥、一条老街、一种食物或一件常用器物，都可能连接着不同年代的人、制度、技艺与城市空间。选择一个熟悉的日常问题，沿着有依据的线索回到历史。</p></div>
+    <div class="life-questions">
+     <button type="button" data-life="river">一条河，怎样塑造今天的城市？</button>
+     <button type="button" data-life="street">一条老街，为什么会在这里形成？</button>
+     <button type="button" data-life="food">一道地方菜，连接过哪些人和地方？</button>
+     <button type="button" data-life="object">一件日常器物，留下了怎样的生活痕迹？</button>
+    </div>
+   </div>
+  </section>
+
+  <section class="section" id="home-06" data-module="continue-discovery">
+   <div class="continue-panel">
+    <div><h3>发现可以停在这里，也可以继续深入。</h3><p>从当前主题、对象、问题和材料焦点进入EXP；返回时应恢复HOME原来的浏览位置。此处交接仅作原型演示。</p></div>
+    <button type="button" data-exp="lead">继续这次发现 ↗</button>
+   </div>
+  </section>
+ </div>
+</main>
+
+<footer class="footer" id="home-08" data-module="global-footer">
+ <div class="footer-inner">
+  <div><div class="footer-brand">墨痕 MoHen</div><small>在广阔的历史知识中，探寻当下生活的乐趣与意义。<br>从过去理解今天，在今天重新发现历史。</small></div>
+  <div class="footer-col"><h3>认识墨痕</h3><button type="button" data-footer="产品理念">从历史中发现与今天的连接</button><button type="button" data-footer="探索方法">时间 · 空间 · 关系 · 比较</button><button type="button" data-footer="帮助与使用">帮助与使用说明（占位）</button></div>
+  <div class="footer-col"><h3>来源与信任</h3><button type="button" data-footer="内容来源">内容来源与证据说明（占位）</button><button type="button" data-footer="材料权利">材料来源与使用权利（占位）</button><button type="button" data-footer="隐私与授权">个人隐私与授权（占位）</button></div>
+ </div>
+ <div class="footer-bottom"><span>墨痕 MoHen 2.0 · 历史文化与当下生活的连接</span><span>来源透明 · 权利清晰 · 用户可控</span></div>
+</footer>
+
+<nav class="mobilebar" id="mobilebar" aria-label="移动端全局导航">
+ <button class="active" type="button" data-nav="home"><b>HOME</b><span>发现</span></button>
+ <button type="button" data-nav="exp"><b>EXP</b><span>探索</span></button>
+ <button type="button" data-nav="studio"><b>Studio</b><span>创作</span></button>
+ <button type="button" data-nav="watch"><b>WATCH</b><span>观看</span></button>
+ <button type="button" data-nav="personal"><b>我</b><span>个人</span></button>
+</nav>
+
+<button class="agent-anchor" id="agentAnchor" type="button" aria-label="唤起墨痕" aria-controls="agentPanel" aria-expanded="false"><span class="seal">墨</span><i class="agent-dot"></i></button>
+<div class="hint" id="agentHint" role="status" aria-live="polite"><small>墨痕 · 情境提示（原型演示）</small><p>这两份地图的图面差异值得观察，但它们是否能直接比较，还需要先核对图幅、方向与比例。</p><div class="hint-actions"><button class="primary" id="hintAsk" type="button">一起观察</button><button id="hintDismiss" type="button">暂不需要</button></div></div>
+<section class="agent-panel" id="agentPanel" aria-label="墨痕全局智能服务面板">
+ <header class="agent-head"><div class="agent-name"><span class="seal">墨</span><div><strong>墨痕</strong><small id="agentStatus">安静在场 · 随时可唤起</small></div></div><div class="agent-head-actions"><button id="muteButton" type="button">静音提示</button><button id="collapseButton" type="button">收起</button></div></header>
+ <div class="agent-body">
+  <div class="agent-context"><span>当前页面：HOME</span><span id="agentFocus">焦点：上海地图</span><span>模拟上下文</span></div>
+  <div class="agent-state" aria-live="polite"><div><small>呈现状态</small><b id="presentationState">安静在场</b></div><div><small>交互状态</small><b id="interactionState">待命</b></div><div><small>任务生命周期</small><b id="taskState">无活动任务</b></div></div>
+  <div class="agent-copy" id="agentCopy">我可以帮助你观察地图、辨认材料身份、解释关系类型，或把当前问题带入EXP。是否继续，由你决定。</div>
+  <div class="agent-actions"><button class="primary" id="agentHint">预览轻提示</button><button id="agentDialog">围绕当前主题提问</button><button id="agentTask">查看委托边界</button></div>
+ </div>
+ <form class="agent-input" id="agentForm"><input id="agentQuestion" aria-label="向墨痕提问" placeholder="围绕当前发现继续提问…"><button type="submit">发送</button></form>
+</section>
+
+<div class="modal-backdrop" id="modalBackdrop" role="presentation">
+ <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" tabindex="-1">
+  <div class="modal-head"><div><h2 id="modalTitle">发现情境</h2><p id="modalDesc">本地原型演示，不调用真实服务。</p></div><button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button></div>
+  <div class="modal-body" id="modalBody"></div>
+  <div class="modal-actions"><button id="modalSecondary" type="button">查看来源</button><button class="primary" id="modalPrimary" type="button">生成EXP交接预览</button></div>
+ </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+const $=function(id){return document.getElementById(id)};
+const samples={
+ shanghai:{title:"黄浦江畔的两张城市地图",question:"两幅地图如何呈现黄浦江与沿岸城市？图面差异能否直接证明城市变化？",source:"美国国会图书馆 LOC 2011589777 / 2007628710",identity:"真实题材设计样例；非G5公开消费资产",limit:"尚未完成同址配准或实地变化验证；1923地图图像权利须独立核验。",ref:"MAT-SH-1904 / MAT-SH-1923",purpose:"HOME发现 → EXP对象观察"},
+ western:{title:"1904年上海地图中的西区道路系统插图",question:"这幅插图怎样表达道路系统？哪些信息不能直接转成今天的地理位置？",source:"美国国会图书馆 LOC 2011589777 · Western District",identity:"具名馆藏目录设计样例；非G5资产",limit:"具体像素热点、街道今址和历史地理配准未证。",ref:"MAT-SH-1904",purpose:"地图局部观察"},
+ humen:{title:"林则徐与虎门销烟：事件如何成为档案",question:"奏折、朱批与现场遗存分别记录了什么？哪些内容需要回到原文？",source:"中国国家博物馆公开目录与相关历史研究",identity:"真实题材设计测试样本；图像不在本原型展示",limit:"国博内容版权归属机构；本原型不复制藏品图像，事件解释须与原文及多方档案区分。",ref:"R1-02",purpose:"人物/事件档案观察"},
+ mask:{title:"三星堆青铜面具：一件器物能告诉我们什么",question:"器物构造和出土语境如何限制或支持功能推断？",source:"香港故宫博物馆展览目录；对象标注©三星堆博物馆",identity:"真实题材设计测试样本；轮廓仅为示意",limit:"图像使用须另行许可；用途、承载方式和象征含义仍需保持推断身份。",ref:"R1-03",purpose:"器物整体与局部观察"},
+ pompeii:{title:"庞贝街巷的一天：普通人的吃、做工与公共生活",question:"日常生活如何从建筑、工具、铭文和遗址位置中被重建？",source:"庞贝考古公园、UNESCO遗址资料",identity:"真实题材设计测试样本；非正式发布资产",limit:"图像权利未逐张确认；不能把策展路线误写成某个真实居民的一天。",ref:"R1-04",purpose:"活动—遗址—物证"},
+ exams:{title:"科举制度：一套选官制度如何逐步形成和改变",question:"规则如何变化？谁能参与？谁被排除？社会后果有哪些不同解释？",source:"Cambridge学术出版物及Oxford Bibliographies公开条目",identity:"真实题材设计测试样本；非正式发布资产",limit:"社会流动、公平和政治稳定等因果解释仍有学术争论；图表/数据再利用许可另核。",ref:"R1-05",purpose:"制度机制与阶段变化"},
+ comparison:{title:"庞贝与东汉洛阳：公元一世纪的两座城市",question:"在共同观察维度下，两座城市的公共空间怎样组织权力与生活？",source:"Cambridge东汉史章节、国家发展改革委汉魏洛阳故城资料、UNESCO庞贝资料",identity:"跨地域比较设计测试样本；非直接历史联系",limit:"人口、面积、设施功能与材料保存条件不完全可比；不得作简单规模排名。",ref:"R1-06",purpose:"同时代跨地域比较"}
+};
+let currentSample="shanghai",returnFocus=null,muted=false,agentOpen=false,role="member",lastQuestion="";
+let comparisonMode="space",toastTimer=null;
+function toast(message){$("toast").textContent=message;$("toast").classList.add("show");if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){$("toast").classList.remove("show")},2600)}
+function openModal(sampleId,kind){
+ const s=samples[sampleId]||samples.shanghai;currentSample=sampleId||"shanghai";returnFocus=document.activeElement;
+ $("modalTitle").textContent=kind==="material"?"材料来源与证据边界":kind==="handoff"?"HOME → EXP 交接预览":s.title;
+ $("modalDesc").textContent="原型演示 · 不调用真实知识服务、Agent Runtime、数据库或EXP路由。";
+ let body="";
+ if(kind==="handoff"){
+  const payload={entry:"HOME",object_ref:"DESIGN_SAMPLE_ONLY / NO_FORMAL_ARTIFACT_REF",sample:s.ref,question:s.question,source:s.source,focus:"当前发现对象/观察问题",purpose:s.purpose,return_anchor:{module:"HOME-01",sample:sampleId,scroll_position:"模拟记录"},qualification:"NOT_CHECKED_IN_PROTOTYPE",rights:"NOT_CHECKED_IN_PROTOTYPE"};
+  body="<p>以下仅展示交接所需语义，不是生产API载荷，也不表示对象已取得EXP消费资格。</p><div class=\"payload\">"+JSON.stringify(payload,null,2)+"</div><p>生产实施必须使用正式artifact_ref及版本、来源/证据定位、当前用途和权限资格；返回HOME应恢复模块、对象焦点和浏览位置。对象撤权后不得复活旧材料。</p>";
+ }else{
+  body="<p><strong>发现问题：</strong>"+s.question+"</p><p><strong>来源：</strong>"+s.source+"</p><p><strong>内容身份：</strong>"+s.identity+"</p><p><strong>证据/权利限制：</strong>"+s.limit+"</p><p><strong>对象引用：</strong>"+s.ref+"</p>";
+  if(kind==="material")body+="<p>首页只提供轻量来源提示；深入阅读时应回到原件或权威目录，保留版本、定位、署名、许可与认识状态。</p>";
+ }
+ $("modalBody").innerHTML=body;
+ $("modalSecondary").textContent=kind==="handoff"?"关闭":"查看来源说明";
+ $("modalPrimary").textContent=kind==="handoff"?"确认这是模拟交接":"生成EXP交接预览";
+ $("modalBackdrop").classList.add("open");$("modal").focus();
+ $("modalSecondary").onclick=function(){if(kind==="handoff"){closeModal();return}openModal(sampleId,"material")};
+ $("modalPrimary").onclick=function(){if(kind==="handoff"){toast("交接语义预览完成；未调用真实EXP服务。");return}openModal(sampleId,"handoff")};
+}
+function closeModal(){$("modalBackdrop").classList.remove("open");if(returnFocus&&returnFocus.focus)returnFocus.focus()}
+document.querySelectorAll("[data-exp]").forEach(function(b){b.addEventListener("click",function(){openModal(b.dataset.exp==="comparison"?"comparison":b.dataset.exp==="lead"?"shanghai":b.dataset.exp,"handoff")})});
+document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){openModal(b.dataset.open,"detail")})});
+document.querySelectorAll("[data-material]").forEach(function(b){b.addEventListener("click",function(){openModal(b.dataset.material==="western"?"western":b.dataset.material==="rights"?"shanghai":b.dataset.material,"material")})});
+$("modalClose").addEventListener("click",closeModal);
+$("modalBackdrop").addEventListener("click",function(e){if(e.target===$("modalBackdrop"))closeModal()});
+$("railPrev").addEventListener("click",function(){$("discoveryRail").scrollBy({left:-360,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+$("railNext").addEventListener("click",function(){$("discoveryRail").scrollBy({left:360,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+const dimensions={
+ space:"比较两座城市的空间组织与可定位设施；只有口径一致的材料才可并置，不把不同时期或不同尺度的地图直接当作同尺度数据。",
+ public:"从公共建筑、商铺、街巷与公共活动观察城市生活；同时保留社会阶层、劳动分工与材料保存差异。",
+ evidence:"庞贝与洛阳的资料类型、保存状况和研究问题并不对称。差异与不可比项本身也是比较结果，不能强行补成相同字段。"
+};
+document.querySelectorAll("[data-dimension]").forEach(function(b){b.addEventListener("click",function(){comparisonMode=b.dataset.dimension;document.querySelectorAll("[data-dimension]").forEach(x=>x.classList.toggle("active",x===b));$("dimensionResult").textContent=dimensions[comparisonMode]})});
+document.querySelectorAll("[data-life]").forEach(function(b){b.addEventListener("click",function(){lastQuestion=b.textContent;toast("已选定生活问题："+lastQuestion+"（原型演示，未发起真实检索）");$("agentFocus").textContent="焦点："+lastQuestion})});
+document.querySelectorAll("[data-footer]").forEach(function(b){b.addEventListener("click",function(){toast(b.dataset.footer+"：正式链接由内容治理确认；当前为占位。")})});
+document.querySelectorAll("[data-nav]").forEach(function(b){b.addEventListener("click",function(){const k=b.dataset.nav;if(k==="home"){window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}toast("全局导航预览："+k+"。本原型不切换其他工作面，也不代表真实路由。")})});
+$("searchPreview").addEventListener("click",function(){toast("全局搜索沿用既有导航服务；HOME不另建搜索系统。")});
+$("accountButton").addEventListener("click",function(){const open=$("accountMenu").classList.toggle("open");$("accountButton").setAttribute("aria-expanded",open?"true":"false");if(open)$("accountMenu").querySelector("button").focus()});
+document.addEventListener("click",function(e){if(!$("accountMenu").contains(e.target)&&e.target!==$("accountButton")){$("accountMenu").classList.remove("open");$("accountButton").setAttribute("aria-expanded","false")}});
+document.querySelectorAll("[data-role]").forEach(function(b){b.addEventListener("click",function(){role=b.dataset.role;$("accountTitle").textContent=b.textContent+" · 模拟身份";toast("身份情境已切换，仅用于预览，不改变真实权限。");$("accountMenu").classList.remove("open");$("accountButton").setAttribute("aria-expanded","false");$("accountButton").focus()})});
+function updateAgentState(presentation,interaction,task){$("presentationState").textContent=presentation;$("interactionState").textContent=interaction;$("taskState").textContent=task;$("agentStatus").textContent=presentation+" · "+interaction}
+function openAgent(){returnFocus=document.activeElement;agentOpen=true;$("agentPanel").classList.add("open");$("agentAnchor").setAttribute("aria-expanded","true");updateAgentState("面板展开","对话","无活动任务");$("agentQuestion").focus()}
+function closeAgent(){agentOpen=false;$("agentPanel").classList.remove("open");$("agentAnchor").setAttribute("aria-expanded","false");if(returnFocus&&returnFocus.focus)returnFocus.focus();$("agentAnchor").focus()}
+$("agentAnchor").addEventListener("click",function(){agentOpen?closeAgent():openAgent()});
+$("collapseButton").addEventListener("click",closeAgent);
+$("muteButton").addEventListener("click",function(){muted=!muted;$("muteButton").textContent=muted?"恢复轻提示":"静音提示";if(muted)hideHint();toast(muted?"轻提示已静音；主动提问仍可使用。":"轻提示已恢复。")});
+function showHint(){if(muted)return;$("agentHint").classList.add("open");$("agentAnchor").classList.add("has-hint");updateAgentState("轻提示","待命","无活动任务")}
+function hideHint(){$("agentHint").classList.remove("open");$("agentAnchor").classList.remove("has-hint")}
+$("agentHint").addEventListener("click",showHint);
+$("hintAsk").addEventListener("click",function(){hideHint();openAgent()});
+$("hintDismiss").addEventListener("click",hideHint);
+$("agentDialog").addEventListener("click",function(){updateAgentState("面板展开","对话","无活动任务");$("agentCopy").textContent="围绕当前HOME发现，你可以询问地图图例、档案原文、器物结构或比较边界。当前回答为原型说明，不调用真实Agent。";});
+$("agentTask").addEventListener("click",function(){updateAgentState("面板展开","任务协作","草拟");$("agentCopy").textContent="正式委托必须先展示任务草案、范围、来源/权利限制和预计动作，再由用户明确确认。此处只说明授权边界，不执行任务。";});
+$("agentForm").addEventListener("submit",function(e){e.preventDefault();const q=$("agentQuestion").value.trim();if(!q)return;updateAgentState("面板展开","对话","无活动任务");$("agentCopy").textContent="已记录你的问题："+q+"。本原型不连接真实Agent；正式回答必须依据当前授权上下文并显示来源与不确定性。";$("agentQuestion").value=""});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("modalBackdrop").classList.contains("open"))closeModal();else if(agentOpen)closeAgent();else if($("agentHint").classList.contains("open"))hideHint();else if($("accountMenu").classList.contains("open")){$("accountMenu").classList.remove("open");$("accountButton").setAttribute("aria-expanded","false");$("accountButton").focus()}}});
+const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
+function applyMotionPreference(){document.documentElement.dataset.reducedMotion=mq.matches?"true":"false"}
+applyMotionPreference();if(mq.addEventListener)mq.addEventListener("change",applyMotionPreference);
+})();
+</script>
+</body>
+</html>
