@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-29（PDW-01 HOME继承性完善设计交接）  
+> 当前核验日期：2026-11-29（PDW-02 Studio结构重构首轮设计交付）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > Studio业务代码审查基线：2388af125300efb73e27b3c3804982a56f5a9d36；其后main提交仅新增/修订PDW-02设计原型与概念图，未修改Studio业务代码。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.15 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -27,10 +27,12 @@
 - **下一步：** PDW-01已关闭，PDW-02 Studio设计前置条件已满足，可按PLAN V1.15启动。不得启动HOME施工；PDW-00至PDW-05全部签收后仍须阶段B统一工程交接审查及阶段C Owner明确施工授权。
 
 ### PDW-02｜Studio工作空间结构重构
-状态：NOT_STARTED / READY_TO_START。PDW-00已签收，PDW-01已正式关闭；设计启动前置条件满足。按唯一入口V0.5执行，不得预设旧三栏布局，不得施工业务代码。
+状态：DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。2026-11-29已完成规定文件读取、PDW-00/PDW-01继承性审查、Studio结构方案比较、工作空间设计及五层交接首版；唯一全平台整合HTML原型V0.1已形成。Owner尚未完成原型体验验收，因此本工作包未关闭。
 
-唯一入口：[PDW-02 Studio工作空间重构正式入口V0.5](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
-
+唯一入口：[PDW-02 Studio工作空间重构正式入口V0.6](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
+唯一Owner体验原型：[PDW-00—PDW-02全平台整合原型V0.1](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)。
+本轮仅新增设计原型与交接材料；未修改Studio业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH、CI或部署。父页面与HOME srcdoc脚本静态语法检查PASS；真实浏览器、HOME/Studio切换点击、多视口、键盘/触屏/辅助技术验证NOT_RUN。
+下一步：Owner体验唯一整合原型并反馈明确的视觉/交互问题；未签收前不得启动PDW-03，也不得启动Studio业务代码施工。
 ### PDW-03—PDW-05
 均为NOT_STARTED。必须等待PDW-02 CLOSED / OWNER_APPROVED后，才可启动PDW-03 EXP；不得提前设计EXP、Admin或个人空间。
 
