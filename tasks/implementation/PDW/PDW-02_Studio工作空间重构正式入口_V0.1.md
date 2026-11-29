@@ -3,7 +3,7 @@
 > 正式入口编号：PDW-02-20261127-01  
 > 现行内容版本：V0.9（新增视口适配、前台可见性分级、墨痕对话与创作舞台双空间职责及原型体验验收合同）  
 > 历史首轮工程只读审查基线：GitHub main 7ebacda9a9c3f718778462b87c2d8fad21006e5f；历史继承核验基线：main@99f004c99cff2003917f6321061b68d38cd8d486
-> 本轮定向补强执行起始基线：main@d28b3f98c622fa84a7bf15f7f50f1db469ba9045；本轮最终原型Blob SHA：8e533306cf298bb7c040c29a9fafa8148da7f8eb；原型最新提交：6138b4ea4bad0938054468447cf7f1a2502565f1  
+> 本轮定向补强执行起始基线：main@d28b3f98c622fa84a7bf15f7f50f1db469ba9045；本轮最终原型Blob SHA：bd765fd84c4fea275d6fd96a7b9a1b06d7c581d6；原型最新提交：76c5540144c1588cd7e897165fc779e4f3c96bfe  
 > 审查日期：2026-11-29（本轮源码复核与原型定向补强）  
 > 原自检诊断状态：**PASS_WITH_GAPS / OWNER_REVIEW_REQUIRED**  
 > PDW-02整体状态：**DESIGN_REVIEW / OWNER_REVIEW_REQUIRED**  
@@ -477,7 +477,7 @@ ALTER TABLE "publication"."withdrawals" ENABLE ROW LEVEL SECURITY;
 
 ### 11.9 原型真实性与可操作范围
 
-**原型源：** [PDW-02 Studio完整创作工作空间HTML原型](prototypes/PDW-02_Studio_完整创作工作空间_可操作原型.html)。
+**历史原型源：** [PDW-02 Studio完整创作工作空间HTML原型](prototypes/PDW-02_Studio_完整创作工作空间_可操作原型.html)，仅作第11节历史交互内容参考。**唯一Owner体验原型：** [PDW-00—PDW-02全平台整合原型](prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)，本轮继续在同一文件上形成V0.2体验修订。
 
 **已实现的本地模拟交互：**
 - 新建项目、项目切换/列表入口；
@@ -495,7 +495,7 @@ ALTER TABLE "publication"."withdrawals" ENABLE ROW LEVEL SECURITY;
 - 项目、材料、证据、资产、研究事件、导演方案、作品正文和资格缺口均为明确的设计夹具。
 - 所有按钮只在浏览器本地改变演示状态，不调用真实Agent、Provider、数据库、D/L/G、Admin或WATCH。
 - HTML的JavaScript语法检查为PASS；结构检查确认核心视图、按钮、移动切换、编辑/恢复、模拟提交和模拟标识均存在。
-- 本轮未在真实浏览器中执行点击/视口验收；浏览器运行状态为NOT_RUN。原型代码已形成可操作交互，但视觉细节、触控/键盘和完整路径仍需Owner体验及后续浏览器自验。
+- 原V0.1未在真实浏览器中执行点击/视口验收。V0.2新增视口优先布局、阶段切换稳定性、墨痕对话历史和舞台决策摘要的本地演示交互；本轮尚未取得真实浏览器点击/多视口证据，浏览器运行状态仍为NOT_RUN。原型不连接真实Agent/API/数据库/Provider/D-L-G/Admin/WATCH。
 
 ### 11.10 Owner体验验收任务与失败判据
 
