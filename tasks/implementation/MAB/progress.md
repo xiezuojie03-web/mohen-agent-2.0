@@ -470,3 +470,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **全局墨痕约束：** 墨痕身份、视觉形象、基础交互、状态体系、全局情境感知标准、权限和用户控制边界保持全平台统一。不同模式提供不同情境输入和职能任务，不得分别定义、覆盖或削弱全局情境感知标准；如未来确需调整全局标准，必须回到全局治理流程，不得在单个模式任务中私自修改。
 - **关联同步：** PDW-02正式入口§19已更新为引用专题V0.2；CURRENT已同步V0.2范围和非权威状态。专题V0.2正文提交`37df694acdaabdb3c392c981b0edb6cbc42800ed`，结构校正提交`7a1252fd01352a4c37f5e898cc621399a21105a8`、`d2aa1836523eeb1af44f4dee3f782f647c596fa5`；PDW-02引用同步提交`de805c893a0c75d410d395679c88650a7bcbc95b`；CURRENT同步提交`7e26de30a4528b81a91e155dd17c28fa40b7f2e4`。
 - **治理边界：** 本次只扩展研究专题并同步引用记录；未修改PLAN V1.15、PDW-00/01已签收规范、PDW-02方案A或HTML原型；未启动WATCH/EXP设计工作包，不修改业务代码/API/数据库/权限/Agent Runtime/D-L/G/CI/部署，不产生施工授权。专题仍为`PROPOSAL / OWNER_REVIEW_REQUIRED / NOT_A_DESIGN_AUTHORITY`。
+
+
+## 2026-11-29｜三模式双组件体验架构审阅、PLAN V1.16与PDW-02下一任务明确
+
+- **Owner任务顺序：** 先审阅专题V0.2概念边界；再审查施工计划与概念约束的匹配并作必要修订；最后明确唯一下一任务。执行基线为GitHub仓库`xiezuojie03-web/mohen-agent-2.0`、唯一分支`main`。
+- **V0.2概念审阅结论：** 核心层级准确：墨痕是全平台统一体验组件；双组件仅是EXP、Studio、WATCH三种模式的体验组织形式；三种舞台及其二级组件按各自职能独立设计；HOME、ADMIN、个人空间不采用双组件但仍使用全局墨痕。墨痕全局情境感知标准统一，模式只提供情境输入与服务任务，不得局部改写全局规则。
+- **发现并纠正的专题缺口：** V0.2原§8.4/§11.2将WATCH误写成“对应工作包”，与PLAN/M5归属不符；§7.4将WATCH响应式设计泛称由PDW负责；§8.6原先禁止同步PLAN，与Owner本轮授权不符。已在专题中改为：WATCH无独立PDW，继续归M5既有合同和授权；PDW-00全局墨痕宿主统一覆盖WATCH；WATCH模式内超出M5既有授权的设计缺口须提交Owner裁决；EXP/Studio响应式分别归PDW-03/PDW-02，WATCH按M5职责处理。专题仍是解释性参考，不单独成为页面设计定稿或施工授权。
+- **代码事实核对：** 当前main的`apps/web/app/watch/page.tsx`由`WatchGallery`承载；`WatchGallery.tsx`具备正式发布作品体验舞台、章节推进、作品信息/引用/证据视图，并以精确work_id/revision_id重验作品可消费性；当前未发现该组件直接接入全局墨痕组件的证据。该源码核对不等于运行验收；全局墨痕接入仍按PDW-00全局底座及阶段C授权实施。
+- **PLAN升级V1.16：** 在§6.1.1新增全平台体验架构约束和六工作面责任矩阵，明确墨痕全局标准、三模式双组件、舞台/二级组件职能隔离、HOME/ADMIN/个人空间非双组件边界、WATCH归M5无独立PDW，以及PDW-00全局宿主覆盖六工作面。§6.1.2阶段B增加WATCH跨工作面一致性核对；阶段C明确PDW全局宿主可接入WATCH，但不授权重做WATCH内部舞台或修改M5业务合同。PDW-02状态与唯一入口V0.7同步；PDW-03至PDW-05仍按既定顺序，阶段A/B/C门禁不变。
+- **PDW-02入口V0.7：** 新增§15.4.1，明确Studio采用“研究/创作视觉舞台+全局墨痕”，保持方案A阶段焦点工作台、不固定双栏、不新增Agent、只使用Studio专属二级组件、按PDW-00 Context Envelope提供情境输入；§16/§17同步全局墨痕和双组件映射约束；新增§20唯一下一任务。
+- **唯一下一任务：** PDW-02设计交付定向补强与整合原型完善。重点包括两个项目完整夹具切换、主张到原件/来源/版本/定位/权利的证据追溯、13类知识资产身份与revision/资格、作品编辑及真实内容diff/恢复、研究状态与失败恢复、交付HOLD/PASS预检双分支、移动端和可访问性验证、§17五层工程映射补齐。只修改既有唯一全平台整合HTML原型；不重做HOME、不新建Studio原型、不启动业务代码、不提前启动PDW-03。
+- **当前状态：** PDW-02仍为`DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`；Owner尚未签收唯一整合原型。PDW-00、PDW-01已签收状态不变；M5既有主线和WATCH合同独立继续，不被PDW阶段A冻结。
+- **文件提交：** PLAN V1.16正文提交`684ed68119bcd15c74f365a34e64933eab4637af`，PDW-02状态同步提交`704d1211f89af1bfc95cfe792e94585f5c1df735`；专题WATCH归属/职责修正提交`ed862888fc124f8c92ce3e3a959b28cbe8781352`，专题PLAN/PDW-02版本引用同步提交`7ff6ea24ee88b6b136c781f6b5a98dccd39b6802`；PDW-02 V0.7架构约束提交`97085ab774f74b41ac8ebd6dcd975d1cff496547`，§20下一任务提交`537b9fcabdcedf6370c59358d27bcd6eea2a9dac`；CURRENT同步提交`c84c645dedfd342f2919208726e6d6f314f401c3`。
+- **边界声明：** 本轮仅更新PLAN、PDW-02正式入口、架构专题、CURRENT和progress；未修改任何业务代码、API、数据库、Schema、RLS/权限、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH业务实现、CI、部署或生产资格。未进行真实浏览器、数据库或生产服务测试；相关NOT_RUN状态不变。
