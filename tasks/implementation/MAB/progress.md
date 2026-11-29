@@ -623,3 +623,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **阶段自检：** R2 COMPLETE / SELF_CHECK_PASS；G1 PASS。G1通过仅代表探索模型成立，不代表视觉舞台、双组件、真实主题、工程实现或Owner签收通过。
 - **工程边界：** 未修改业务代码/API/数据库Schema/RLS/权限/Agent Runtime/D-L/G/CI/部署；未启动PDW-04/05、阶段B/C。
 - **下一步：** R3｜EXP视觉舞台与二级组件设计。
+
+
+---
+
+## 2026-11-30｜PDW-03 R3视觉舞台与二级组件设计
+
+- **设计输入：** R1用户旅程、R2探索生命周期与信息架构、CEI-4-4四种组合布局、PDW-00全局体验底座、PDW-01 HOME和PDW-02 Studio共享视觉语言。
+- **舞台结论：** 单一主舞台 + 按需辅助组件 + PDW-00全局墨痕宿主；不使用永久左/中/右三栏，不把关系/时间/空间/故事固定成四个标签页。
+- **组件合同：** 定义EXP-C01—C07（StageShell、FocusHeader、DynamicSurfaceCanvas、DiscoveryCueSet、EvidenceDrawer、ExplorationPathNavigator、InsightCapture）及EXP-S01—S06（关系、时间、空间、比较、当下联系、未知留白Surface）；明确输入输出、用户操作、状态、墨痕协同、响应式与验收表现。
+- **视觉规范：** 继承PDW-00/01/02明亮雅致设计语言；纸白/浅灰绿为主，深青绿仅局部沉浸，暖金弱化；舞台对象和关系为视觉主体，说明文字和面板按需展开。
+- **响应式：** 桌面舞台主位、平板覆盖抽屉、手机单舞台与底部面板；明确320—390px安全区、触控、键盘、焦点恢复和减少动态效果要求。
+- **阶段自检：** R3 COMPLETE / SELF_CHECK_PASS。G2保持PENDING，等待R4完成全局墨痕与EXP双组件协同契约。
+- **工程边界：** 未修改业务代码/API/数据库Schema/RLS/权限/Agent Runtime/D-L/G/CI/部署；未启动PDW-04/05、阶段B/C。
+- **下一步：** R4｜全局墨痕与EXP双组件协同设计。
