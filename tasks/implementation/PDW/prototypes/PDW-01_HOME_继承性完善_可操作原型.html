@@ -259,7 +259,7 @@ main{min-height:60vh}
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top" data-module="HOME-00">
  <a class="brand" href="#home" aria-label="墨痕首页"><strong>墨痕</strong><span>MOHEN 2.0</span></a>
  <nav class="nav" aria-label="全局主导航">
   <button class="active" type="button" data-nav="home">HOME</button>
@@ -296,7 +296,7 @@ main{min-height:60vh}
    <aside class="intro-aside">时间、空间、关系与比较，是理解历史的方法；真正值得发现的，是过去如何仍在今天留下痕迹。</aside>
   </section>
 
-  <section class="section" id="home-01" data-module="lead-discovery" aria-labelledby="lead-title">
+  <section class="section" id="home-01" data-module="HOME-01" aria-labelledby="lead-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-01 · 主导发现</div><h2 class="section-title">先从一个值得追问的问题开始</h2><p class="section-desc">主导发现不是固定栏目。它应由材料准备度、发现价值与策展判断决定。</p></div>
    </div>
@@ -325,7 +325,7 @@ main{min-height:60vh}
    </article>
   </section>
 
-  <section class="section" id="home-02" data-module="discovery-field" aria-labelledby="discovery-title">
+  <section class="section" id="home-02" data-module="HOME-02" aria-labelledby="discovery-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-02 · 次级发现</div><h2 class="section-title" id="discovery-title">世界还有许多入口</h2><p class="section-desc">不同内容以不同方式出现：有的需要读一段文字，有的需要观察器物，有的需要回到街巷与遗址。它们不是同一种卡片的重复。</p></div>
     <div class="rail-controls"><button type="button" id="railPrev" aria-label="向左浏览发现">‹</button><button type="button" id="railNext" aria-label="向右浏览发现">›</button></div>
@@ -361,7 +361,7 @@ main{min-height:60vh}
    <p class="identity-note">横向漫游保留V1.8.3的无缝循环浏览能力，但只响应用户滚动、拖动和方向按钮，不自动播放；卡片中的示意图均不是历史原件或正式发布媒资。</p>
   </section>
 
-  <section class="section" id="home-03" data-module="editorial-relation" aria-labelledby="relation-title">
+  <section class="section" id="home-03" data-module="HOME-03" aria-labelledby="relation-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-03 · 关系与比较（条件出现）</div><h2 class="section-title" id="relation-title">把不同地方放在同一个问题下观察</h2><p class="section-desc">比较可以形成发现，但并置不等于存在直接历史联系。先明确共同维度，再保留各自语境与材料不对称。</p></div>
    </div>
@@ -379,7 +379,7 @@ main{min-height:60vh}
    <div class="actions"><button class="btn-secondary" type="button" data-exp="comparison">带着比较问题进入EXP ↗</button></div>
   </section>
 
-  <section class="section" id="home-04" data-module="material-observation" aria-labelledby="material-title">
+  <section class="section" id="home-04" data-module="HOME-04" aria-labelledby="material-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-04 · 材料观察（条件出现）</div><h2 class="section-title" id="material-title">看见材料，才知道理解从哪里开始</h2><p class="section-desc">首页只呈现足以引起观察兴趣的线索；原件、出处、权利、解释与未知边界在深入阅读时完整展开。</p></div>
    </div>
@@ -396,12 +396,12 @@ main{min-height:60vh}
      <div class="source-row"><span>目录标注</span><strong>Western District · Public Road System</strong></div>
      <div class="source-row"><span>可观察内容</span><strong>图例、道路符号、图面组织</strong></div>
      <div class="source-row"><span>尚未证明</span><strong>现代街道对应、同址配准、实际变化</strong></div>
-     <div class="source-actions"><a href="https://www.loc.gov/item/2011589777/" target="_blank" rel="noopener noreferrer">打开LOC原始目录 ↗</a><button type="button" data-material="rights">查看权利提示</button></div>
+     <div class="source-actions"><a href="https://www.loc.gov/item/2011589777/" target="_blank" rel="noopener noreferrer">打开LOC原始目录 ↗</a><button type="button" data-material="rights">查看权利提示</button><button type="button" id="statePreview">预览内容状态</button></div>
     </div>
    </div>
   </section>
 
-  <section class="section" id="home-05" data-module="contextual-expansion" aria-labelledby="life-title">
+  <section class="section" id="home-05" data-module="HOME-05" aria-labelledby="life-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-05 · 时空与生活延展</div><h2 class="section-title" id="life-title">从过去走回今天，发现熟悉生活里的陌生历史</h2><p class="section-desc">这不是一句收尾口号，而是可以继续追问的具体入口。地方经验需要回到地志、档案、考古与可靠研究，不以想象填补证据空白。</p></div>
    </div>
@@ -416,7 +416,7 @@ main{min-height:60vh}
    </div>
   </section>
 
-  <section class="section" id="home-06" data-module="continue-discovery">
+  <section class="section" id="home-06" data-module="HOME-06">
    <div class="continue-panel">
     <div><h3>发现可以停在这里，也可以继续深入。</h3><p>从当前主题、对象、问题和材料焦点进入EXP；返回时应恢复HOME原来的浏览位置。此处交接仅作原型演示。</p></div>
     <button type="button" data-exp="lead">继续这次发现 ↗</button>
@@ -425,7 +425,7 @@ main{min-height:60vh}
  </div>
 </main>
 
-<footer class="footer" id="home-08" data-module="global-footer">
+<footer class="footer" id="home-08" data-module="HOME-08">
  <div class="footer-inner">
   <div><div class="footer-brand">墨痕 MoHen</div><small>在广阔的历史知识中，探寻当下生活的乐趣与意义。<br>从过去理解今天，在今天重新发现历史。</small></div>
   <div class="footer-col"><h3>认识墨痕</h3><button type="button" data-footer="产品理念">从历史中发现与今天的连接</button><button type="button" data-footer="探索方法">时间 · 空间 · 关系 · 比较</button><button type="button" data-footer="帮助与使用">帮助与使用说明（占位）</button></div>
@@ -444,7 +444,7 @@ main{min-height:60vh}
 
 <button class="agent-anchor" id="agentAnchor" type="button" aria-label="唤起墨痕" aria-controls="agentPanel" aria-expanded="false"><span class="seal">墨</span><i class="agent-dot"></i></button>
 <div class="hint" id="agentHint" role="status" aria-live="polite"><small>墨痕 · 情境提示（原型演示）</small><p>这两份地图的图面差异值得观察，但它们是否能直接比较，还需要先核对图幅、方向与比例。</p><div class="hint-actions"><button class="primary" id="hintAsk" type="button">一起观察</button><button id="hintDismiss" type="button">暂不需要</button></div></div>
-<section class="agent-panel" id="agentPanel" aria-label="墨痕全局智能服务面板">
+<section class="agent-panel" id="agentPanel" data-module="HOME-07" aria-label="墨痕全局智能服务面板">
  <header class="agent-head"><div class="agent-name"><span class="seal">墨</span><div><strong>墨痕</strong><small id="agentStatus">安静在场 · 随时可唤起</small></div></div><div class="agent-head-actions"><button id="muteButton" type="button">静音提示</button><button id="collapseButton" type="button">收起</button></div></header>
  <div class="agent-body">
   <div class="agent-context"><span>当前页面：HOME</span><span id="agentFocus">焦点：上海地图</span><span>模拟上下文</span></div>
@@ -492,7 +492,9 @@ function openModal(sampleId,kind){
  $("modalTitle").textContent=kind==="material"?"材料来源与证据边界":kind==="handoff"?"HOME → EXP 交接预览":s.title;
  $("modalDesc").textContent="原型演示 · 不调用真实知识服务、Agent Runtime、数据库或EXP路由。";
  let body="";
- if(kind==="handoff"){
+ if(kind==="state"){
+  body="<p>以下状态只用于检查HOME对不同内容资格与服务结果的表达；不会把候选、无权或失败内容伪装成正常卡片。</p><div class=\"payload\">加载中：正在读取当前合格策展内容；不显示旧缓存冒充最新结果。\n无内容：当前没有可公开展示的发现；不等于加载失败。\n候选内容：仅供编辑/研究核验，不进入公众发现流。\n权利失效/撤权：停止展示对应媒资，保留安全的文字说明和来源状态。\n素材缺失：保留可用的对象身份与说明，不显示破图或伪造替代图。\n请求失败：明确告知读取失败，并提供重试；不把错误显示为空内容。</div>";
+ }else if(kind==="handoff"){
   const payload={entry:"HOME",object_ref:"DESIGN_SAMPLE_ONLY / NO_FORMAL_ARTIFACT_REF",sample:s.ref,question:s.question,source:s.source,focus:"当前发现对象/观察问题",purpose:s.purpose,return_anchor:{module:"HOME-01",sample:sampleId,scroll_position:"模拟记录"},qualification:"NOT_CHECKED_IN_PROTOTYPE",rights:"NOT_CHECKED_IN_PROTOTYPE"};
   body="<p>以下仅展示交接所需语义，不是生产API载荷，也不表示对象已取得EXP消费资格。</p><div class=\"payload\">"+JSON.stringify(payload,null,2)+"</div><p>生产实施必须使用正式artifact_ref及版本、来源/证据定位、当前用途和权限资格；返回HOME应恢复模块、对象焦点和浏览位置。对象撤权后不得复活旧材料。</p>";
  }else{
@@ -500,17 +502,18 @@ function openModal(sampleId,kind){
   if(kind==="material")body+="<p>首页只提供轻量来源提示；深入阅读时应回到原件或权威目录，保留版本、定位、署名、许可与认识状态。</p>";
  }
  $("modalBody").innerHTML=body;
- $("modalSecondary").textContent=kind==="handoff"?"关闭":"查看来源说明";
- $("modalPrimary").textContent=kind==="handoff"?"确认这是模拟交接":"生成EXP交接预览";
+ $("modalSecondary").textContent=(kind==="handoff"||kind==="state")?"关闭":"查看来源说明";
+ $("modalPrimary").textContent=kind==="handoff"?"确认这是模拟交接":kind==="state"?"返回材料说明":"生成EXP交接预览";
  $("modalBackdrop").classList.add("open");$("modal").focus();
- $("modalSecondary").onclick=function(){if(kind==="handoff"){closeModal();return}openModal(sampleId,"material")};
- $("modalPrimary").onclick=function(){if(kind==="handoff"){toast("交接语义预览完成；未调用真实EXP服务。");return}openModal(sampleId,"handoff")};
+ $("modalSecondary").onclick=function(){if(kind==="handoff"||kind==="state"){closeModal();return}openModal(sampleId,"material")};
+ $("modalPrimary").onclick=function(){if(kind==="handoff"){toast("交接语义预览完成；未调用真实EXP服务。");return}if(kind==="state"){openModal(sampleId,"material");return}openModal(sampleId,"handoff")};
 }
 function closeModal(){$("modalBackdrop").classList.remove("open");if(returnFocus&&returnFocus.focus)returnFocus.focus()}
 document.querySelectorAll("[data-exp]").forEach(function(b){b.addEventListener("click",function(){openModal(b.dataset.exp==="comparison"?"comparison":b.dataset.exp==="lead"?"shanghai":b.dataset.exp,"handoff")})});
 $("discoveryRail").addEventListener("click",function(e){const b=e.target.closest("[data-open]");if(b)openModal(b.dataset.open,"detail")});
 document.querySelectorAll("[data-material]").forEach(function(b){b.addEventListener("click",function(){openModal(b.dataset.material==="western"?"western":b.dataset.material==="rights"?"shanghai":b.dataset.material,"material")})});
 $("modalClose").addEventListener("click",closeModal);
+ $("statePreview").addEventListener("click",function(){openModal("shanghai","state")});
 $("modalBackdrop").addEventListener("click",function(e){if(e.target===$("modalBackdrop"))closeModal()});
 function stepRail(direction){const first=rail.querySelector(".discovery-card");const step=first?first.getBoundingClientRect().width+16:320;rail.scrollBy({left:direction*step,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 $("railPrev").addEventListener("click",function(){stepRail(-1)});
