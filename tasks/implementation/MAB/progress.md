@@ -379,3 +379,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 保留V1.8.3横向策展结构与EXP交接；将HOME舞台、卡片、控件、浮层统一至PDW-00浅纸/浅青灰/青绿视觉语言，并移除重复内嵌导航和墨痕入口。
 - 静态源码核验通过；浏览器、多视口、触屏、键盘与辅助技术验证未执行。生产集成未启动。
 - 关联提交：`aed5a86c091c820581c83b4bc14dd31e3b809f9c`（原型）、`910ff0809496f61112b975a4df323bc5f24c660b`（PDW-01入口）、`88cf216d63cbcc21009751cc0e7b81e91ab8d153`（CURRENT）。
+
+ 
+### 2026-11-29｜PDW-01 V0.3 iframe装载修复
+- V0.2只显示外层顶部/底部。根因：内嵌HOME HTML中的`</script>`未在外层HTML解析层转义，外层script提前终止，iframe初始化未执行。
+- 已修复并提交V0.3，保留V0.2视觉统一样式；静态核验确认script未截断且iframe srcdoc赋值存在。
+- 浏览器渲染与交互验证尚未执行，不标记BROWSER_PASS。
+- V0.3 commit：`86a7567e2e19575753589ac6bea6b1b4d6d567d4`。
