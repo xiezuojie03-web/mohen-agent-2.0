@@ -30,7 +30,7 @@
 状态：DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。2026-11-29已完成规定文件读取、PDW-00/PDW-01继承性审查、Studio结构方案比较、工作空间设计及五层交接首版；唯一全平台整合HTML原型V0.1已形成。Owner尚未完成原型体验验收，因此本工作包未关闭。
 
 唯一入口：[PDW-02 Studio工作空间重构正式入口V0.6](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
-唯一Owner体验原型：[PDW-00—PDW-02全平台整合原型V0.1](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)。
+唯一Owner体验原型：[PDW-00—PDW-02全平台整合原型V0.1](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)，当前Blob SHA：b5d45f6877dc9631f445c9755a96af4f6e532512，最近原型修订提交：af250579088dab3f6b8e56c34358751b200ad8b3。
 本轮仅新增设计原型与交接材料；未修改Studio业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH、CI或部署。父页面与HOME srcdoc脚本静态语法检查PASS；真实浏览器、HOME/Studio切换点击、多视口、键盘/触屏/辅助技术验证NOT_RUN。
 下一步：Owner体验唯一整合原型并反馈明确的视觉/交互问题；未签收前不得启动PDW-03，也不得启动Studio业务代码施工。
 ### PDW-03—PDW-05
