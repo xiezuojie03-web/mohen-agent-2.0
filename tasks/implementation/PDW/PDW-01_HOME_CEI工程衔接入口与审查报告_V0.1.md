@@ -1,7 +1,7 @@
 # PDW-01｜HOME CEI 工程衔接入口与审查报告
 
 > **工作包**：PLAN V1.15 §6 PDW-01  
-> **文档版本**：V1.0（架构自检与发现舞台原型交付）  
+> **文档版本**：V1.1（恢复原横向卡片流并明确PDW-00继承约束）  
 > **既有HOME专项设计状态**：`CLOSED / OWNER_APPROVED`（仅指既有成果的历史签收；本轮架构重整与新原型仍待Owner复审）  
 > **PDW-01继承性完善状态**：`DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`  
 > **审查日期**：2026-11-29  
@@ -1474,6 +1474,69 @@ Owner明确要求由执行方自行完成架构自检，并直接制作HTML原�
 
 ### 22.5 当前状态与下一步
 
-**当前状态：** `ARCHITECTURE_SELF_CHECKED / PROTOTYPE_V0.1_DELIVERED / OWNER_REVIEW_REQUIRED / BROWSER_RUNTIME_NOT_RUN / IMPLEMENTATION_NOT_STARTED`。
+**第22节交付状态已被Owner后续决策调整。** 发现舞台双区新原型不再作为PDW-01后续基线；详见第23节。
 
 下一步是Owner直接体验本节原型并提出体验反馈。本轮不要求Owner先审阅技术文档，也不将本轮静态自检冒充正式签收。根据反馈进行必要的原型修订与可用环境浏览器验证；PDW-01最终签收后，按PLAN V1.15进入PDW-02设计。全局阶段C统一实施授权之前，禁止启动HOME业务代码施工。
+
+
+---
+
+## 23. Owner方向调整｜恢复原横向卡片流，PDW-00全局底座保持上位约束（2026-11-29）
+
+### 23.1 Owner明确决定
+
+Owner明确要求停止本轮HOME整体架构重整，恢复原有横向卡片流体验，不再继续纠结左右双区发现舞台方案。
+
+**本节决策取代第21节提出的双区发现舞台方案，以及第22节V0.1双区原型的后续设计效力。** 第22节原型仅保留为过程记录，不得继续作为HOME基线、不得据此进入下一轮深化。
+
+### 23.2 HOME设计基线恢复
+
+恢复以下既有原型作为PDW-01后续HOME设计基线：
+
+- 原型文件：`tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html`
+- 原型访问：[原横向卡片流HOME原型](https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/main/tasks/implementation/PDW/prototypes/PDW-01_HOME_%E7%BB%A7%E6%89%BF%E6%80%A7%E5%AE%8C%E5%96%84_%E5%8F%AF%E6%93%8D%E4%BD%9C%E5%8E%9F%E5%9E%8B.html)
+- 保留原有发现卡片横向浏览、组别/观察视角、卡片内容差异、手动滚动与方向控制、无缝循环浏览，以及关系比较、材料观察、时空生活等既有视图。
+- 不再采用左侧卡片轨道 + 右侧固定选中详情的双区结构。
+- 不重新设计HOME的内容分类和主题入口；除Owner明确指出的问题外，优先继承既有设计和已认可内容。
+
+### 23.3 PDW-00全局设计继承是强制约束
+
+恢复HOME横向卡片流，不意味着恢复或复制旧版全局框架。PDW-00 V0.9已由Owner正式签收，其全局体验规范、组件行为契约和视觉Token仍为所有页面的上位约束。PDW-01必须继承，不得自行定义冲突的全局组件。
+
+| PDW-00继承对象 | HOME必须遵守的规则 | HOME页面边界 |
+|---|---|---|
+| G00 RootLayout / G01 GlobalNav | 共享根级装配、品牌和工作面导航一致、账户与角色可见性一致 | HOME不得自建第二套全局导航；只提供当前路由和页面内容 |
+| G05 MobilePrimaryNav | 移动端固定五项导航、安全区和触控目标规则一致；Admin不挤入底栏 | HOME不得用横向滚动导航替代全局移动底栏 |
+| G06 GlobalFooter | 使用统一页尾、品牌使命、来源/权利/隐私/帮助信息 | HOME不另造第二套Footer；页面专属内容结束后接入统一页尾 |
+| G07 MohenHost | 全站唯一墨痕服务主体和生命周期 | HOME不得创建第二个Agent实例或独立服务状态 |
+| G08 MohenMark | 右下/移动底栏上方的统一墨痕印记、低干扰唤起、键盘可达 | HOME只提供当前页面情境，不改变印记外观和全局位置规则 |
+| G09 MohenHint | 有依据、可忽略、可关闭/静音的全局轻提示 | HOME不得擅自增加自动弹出、悬停触发或重复提示 |
+| G10 MohenPanel | 统一面板承载对话、任务、结果、依据与限制 | HOME不得另造局部聊天面板 |
+| G11 TaskStatus / TaskConfirmation | 任务状态与确认必须来自真实全局任务事件；草拟不等于授权 | HOME仅提供上下文，不得模拟真实任务完成 |
+| G12 ContextEnvelope | HOME到EXP等页面交接使用合法对象/修订/返回锚点等上下文引用，目标端重新核权 | HOME只传递必要情境，不传递权限Token或完整私聊历史 |
+| G13 Visual Tokens | 浅纸/浅青灰为主、深青绿局部沉浸、弱化暖金；共享Token唯一 | HOME不得引入第二套主色、字体、间距和状态语义 |
+| G14 Shared Primitives | 菜单、抽屉、按钮、输入、状态、证据标签等共享交互语法 | HOME优先复用共享组件，不复制同义组件 |
+| G15 Responsive & A11y | 桌面/平板/移动、键盘、焦点、读屏、AA对比度、减少动态、44px触控目标 | 横向卡片流必须适配触屏、键盘与减少动态偏好，不得与全局导航/墨痕入口冲突 |
+
+### 23.4 对原横向卡片流原型的继承审查
+
+当前原横向卡片流HTML已包含与PDW-00相近的浅纸/青绿Token、桌面导航、账户预览、页尾、墨痕印记/轻提示/面板、呈现/交互/任务三轴及减少动态样式；但它仍是HOME专项独立HTML原型，不应被误认为已完整实现PDW-00全局根级组件。
+
+初步差异必须在后续原型修订中关闭：
+
+1. **移动导航：** 当前HOME原型尚未证明完整继承PDW-00固定五项MobilePrimaryNav及安全区行为。
+2. **全局导航/角色：** 当前HOME原型的导航与账户预览是本地演示结构；最终应与PDW-00的工作面顺序、Admin可见性和真实角色边界一致。
+3. **Footer：** 当前HOME页尾是页面内演示结构；最终应使用统一GlobalFooter，不得与根级页尾重复。
+4. **墨痕唯一宿主：** 当前独立HTML中的墨痕组件只用于体验预览；工程实现必须由PDW-00定义的唯一MohenHost/MohenMark/MohenHint/MohenPanel负责，HOME只提供合法情境上下文。
+5. **三轴与任务语义：** 既有HOME原型已有三轴演示，但最终状态必须遵循PDW-00任务事件、确认和Receipt契约，不得把本地模拟当成真实Agent能力。
+6. **Token与响应式：** 保留原HOME视觉内容，同时统一使用PDW-00共享Token、断点、安全区、焦点和减少动态行为；不得由HOME覆写全局样式。
+
+### 23.5 后续执行原则
+
+- 不再开展HOME信息架构重构，不再制作双区发现舞台版本。
+- 下一轮只做“原横向卡片流与PDW-00全局体验底座的继承性校准”：保留HOME内容和卡片流，在全局壳、移动导航、Footer、墨痕组件、Token、响应式和无障碍规则上逐项对齐。
+- 原型可以为独立预览复制全局组件的视觉/交互表现，但必须标注其为PDW-00共享底座的预览适配；不得将独立副本误认为第二套生产组件。
+- HOME页面代码不得自行挂载GlobalNav、MobilePrimaryNav、GlobalFooter或MohenHost；生产实现由PDW-00统一根布局装配。
+- 本轮只恢复设计基线并明确继承合同，不修改业务代码/API/数据库/Agent Runtime/D-L-G/Runner/Registry/CI/部署，不产生业务施工授权。
+
+**当前状态：** `HOME_HORIZONTAL_RAIL_RETAINED / PDW00_INHERITANCE_REQUIRED / DUAL_PANE_PROTOTYPE_SUPERSEDED / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`。
