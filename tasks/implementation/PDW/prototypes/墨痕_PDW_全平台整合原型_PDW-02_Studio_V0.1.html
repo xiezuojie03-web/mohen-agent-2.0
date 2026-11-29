@@ -339,8 +339,8 @@ function p2Asset(base,index,kind,title,source,dependency,extra){
  validation:{status:"UNASSESSED",rule_version:null,findings:[]},
  source_refs:source?[{type:"private_original",id:source.original_id,revision:source.asset_revision_id},
  {type:"source_version",id:source.source_version_id,revision:"sha256:"+source.sha256}]:[],
- dependency_refs:dependency?[{type:"studio_asset",id:dependency.asset_id,revision:dependency.revision_id}]:[],
- rights_by_action:{read:"allowed",quote:index%3===0?"unknown":"allowed",display:"unknown",download:"denied",adapt:"unknown",external_processing:"denied"},
+ dependency_refs:dependency?[{type:"asset_revision",id:dependency.revision_id,revision:dependency.revision_id}]:[],
+ rights_by_action:{access_view:"allowed",machine_read:"unknown",retain:"unknown",download:"denied",quote:index%3===0?"unknown":"allowed",display:"unknown",adapt:"unknown",redistribute:"denied",external_processing:"denied"},
  permission_scope:{project_id:"DEMO_PROJECT_SCOPE",purpose:"studio_research_context"},
  use_events:[{consumer:"agent",purpose:"studio_research_context",requested_action:"read",rights_decision_ref:"studio_rights_by_action_v1:read"}],
  payload_summary:extra||"项目内工作记录；正式资格和复用状态仍以服务端当前回执为准。",
@@ -351,8 +351,8 @@ function p2Asset(base,index,kind,title,source,dependency,extra){
 }
 function p2MakeProject(config){
  const base=config.base;
- const rightsA={read:"allowed",quote:"unknown",display:"unknown",download:"denied",adapt:"unknown",external_processing:"denied"};
- const rightsB={read:"allowed",quote:"allowed",display:"unknown",download:"denied",adapt:"unknown",external_processing:"denied"};
+ const rightsA={access_view:"allowed",machine_read:"unknown",retain:"unknown",download:"denied",quote:"unknown",display:"unknown",adapt:"unknown",redistribute:"denied",external_processing:"denied"};
+ const rightsB={access_view:"allowed",machine_read:"unknown",retain:"unknown",download:"denied",quote:"allowed",display:"unknown",adapt:"unknown",redistribute:"denied",external_processing:"denied"};
  const sources=[
   p2Source(base,1,config.sourceA,config.versionA,[120,186,"卷七·河道条目"],rightsA),
   p2Source(base,20,config.sourceB,config.versionB,[340,418,"图版/地名定位"],rightsB)
@@ -588,13 +588,13 @@ function p2SetStep(step){
  document.getElementById("p2StageRoot").scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 function p2OpenDrawer(tab){
- studioDrawerReturn=document.activeElement;studioDrawerTab=tab||"assets";studioSelectedAsset=null;
+ studioDrawerReturn=document.activeElement;studioDrawerTab=tab||"assets";studioSelectedAsset=null;studioSelectedEvidence=null;studioSelectedSource=null;
  const drawer=document.getElementById("p2Drawer"),scrim=document.getElementById("p2DrawerScrim");
- p2RenderDrawer();drawer.classList.add("is-open");drawer.setAttribute("aria-hidden","false");scrim.classList.add("is-open");
+ p2RenderDrawer();drawer.inert=false;drawer.classList.add("is-open");drawer.setAttribute("aria-hidden","false");scrim.classList.add("is-open");
  document.getElementById("p2DrawerClose").focus();
 }
 function p2CloseDrawer(){
- const drawer=document.getElementById("p2Drawer");drawer.classList.remove("is-open");drawer.setAttribute("aria-hidden","true");
+ const drawer=document.getElementById("p2Drawer");drawer.classList.remove("is-open");drawer.setAttribute("aria-hidden","true");drawer.inert=true;
  document.getElementById("p2DrawerScrim").classList.remove("is-open");
  if(studioDrawerReturn&&studioDrawerReturn.focus)studioDrawerReturn.focus();
 }
@@ -630,8 +630,9 @@ function p2RenderDrawer(){
  const titles={sources:"来源资料与原件",evidence:"证据追溯",assets:"13类知识资产",plans:"导演方案"};
  document.getElementById("p2DrawerTitle").textContent=titles[studioDrawerTab]||"项目资料";
  document.querySelectorAll("[data-dtab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.dtab===studioDrawerTab?"true":"false"));
- if(studioSelectedAsset){const asset=p.assets.find(a=>a.asset_id===studioSelectedAsset);if(asset){content.innerHTML=p2AssetDetail(asset);return;}}
- if(studioSelectedEvidence){const ev=p.evidence.find(e=>e.id===studioSelectedEvidence);if(ev&&studioDrawerTab==="evidence"){content.innerHTML=p2EvidenceDetail(ev);return;}}
+ if(studioSelectedAsset&&studioDrawerTab==="assets"){const asset=p.assets.find(a=>a.asset_id===studioSelectedAsset);if(asset){content.innerHTML=p2AssetDetail(asset);return;}}
+ if(studioSelectedSource&&studioDrawerTab==="sources"){const src=p.sources.find(s=>s.id===studioSelectedSource);if(src){content.innerHTML=p2SourceDetail(src);return;}}
+ if(studioSelectedEvidence&&studioDrawerTab==="evidence"){const ev=p.evidence.find(e=>e.id===studioSelectedEvidence);if(ev&&studioDrawerTab==="evidence"){content.innerHTML=p2EvidenceDetail(ev);return;}}
  if(studioDrawerTab==="sources"){
   content.innerHTML=p.sources.map(src=>'<article class="p2-card" style="margin-bottom:10px;box-shadow:none"><div class="p2-card-kicker">PRIVATE ORIGINAL · '+p2Esc(src.registration_state)+'</div><h3>'+p2Esc(src.title)+'</h3><p>'+p2Esc(src.version)+' · source_version '+src.source_version_id.slice(0,8)+'…</p><div class="p2-status-line"><span class="p2-status warn">权利 '+src.rights_status+'</span><span class="p2-status neutral">原件登记 '+src.registration_state+'</span></div><p class="p2-muted">Locator: '+p2Esc(src.locator_schema)+' · '+p2Esc(JSON.stringify(src.locator))+'</p><button class="p2-button secondary" data-action="open-source" data-id="'+src.id+'">查看来源版本、定位与逐项权利</button></article>').join("")+
   '<p class="p2-muted">真实工程：附件上传/私有保存、private_source_registration、source_version、raw_item、byte verification与rights_by_action；登记绑定不等于所有用途许可。</p>';
@@ -662,7 +663,7 @@ function p2SwitchProject(key){
  if(!p2Projects[key]||key===studioProject)return;
  studioProject=key;studioStep=p2Active().stage||"brief";studioSelectedClaim=p2Active().selectedClaim;
  studioSelectedEvidence=p2Active().selectedEvidence;studioSelectedAsset=null;studioSelectedSegment=0;studioDiffVersion="REV-01";
- document.getElementById("p2ProjectMenu").hidden=true;document.getElementById("p2ProjectToggle").setAttribute("aria-expanded","false");
+ document.getElementById("p2ProjectMenu").hidden=true;document.getElementById("p2ProjectToggle").setAttribute("aria-expanded","false");document.getElementById("p2ProjectToggle").focus();
  p2RenderStage();p2Toast("已切换项目：研究事件、证据、13类资产、导演方案、作品版本和交付状态已整体切换。");
 }
 function p2SaveVersion(){
@@ -703,10 +704,10 @@ function p2HandleAction(action,button){
  if(action==="save-version"){p2SaveVersion();return;}
  if(action==="compare-version"){studioDiffVersion=button.dataset.id;p2RenderStage();return;}
  if(action==="restore-version"){p2RestoreVersion(button.dataset.id);return;}
- if(action==="open-source"){studioDrawerTab="sources";studioSelectedAsset=null;const src=p.sources.find(x=>x.id===button.dataset.id);if(src){document.getElementById("p2DrawerTitle").textContent="来源版本与定位";document.getElementById("p2DrawerContent").innerHTML=p2SourceDetail(src);if(!document.getElementById("p2Drawer").classList.contains("is-open"))p2OpenDrawer("sources");else p2RenderDrawer();}return;}
- if(action==="open-evidence"){studioSelectedEvidence=button.dataset.id;studioSelectedAsset=null;studioDrawerTab="evidence";if(!document.getElementById("p2Drawer").classList.contains("is-open"))p2OpenDrawer("evidence");else p2RenderDrawer();return;}
- if(action==="open-asset"){studioSelectedAsset=button.dataset.id;studioSelectedEvidence=null;studioDrawerTab="assets";if(!document.getElementById("p2Drawer").classList.contains("is-open"))p2OpenDrawer("assets");else p2RenderDrawer();return;}
- if(action==="back-sources"){studioSelectedAsset=null;studioSelectedEvidence=null;studioDrawerTab="sources";p2RenderDrawer();return;}
+ if(action==="open-source"){if(!document.getElementById("p2Drawer").classList.contains("is-open"))p2OpenDrawer("sources");studioDrawerTab="sources";studioSelectedAsset=null;studioSelectedEvidence=null;studioSelectedSource=button.dataset.id;p2RenderDrawer();return;}
+ if(action==="open-evidence"){if(!document.getElementById("p2Drawer").classList.contains("is-open"))p2OpenDrawer("evidence");studioSelectedEvidence=button.dataset.id;studioSelectedAsset=null;studioSelectedSource=null;studioDrawerTab="evidence";p2RenderDrawer();return;}
+ if(action==="open-asset"){if(!document.getElementById("p2Drawer").classList.contains("is-open"))p2OpenDrawer("assets");studioSelectedAsset=button.dataset.id;studioSelectedEvidence=null;studioSelectedSource=null;studioDrawerTab="assets";p2RenderDrawer();return;}
+ if(action==="back-sources"){studioSelectedAsset=null;studioSelectedEvidence=null;studioSelectedSource=null;studioDrawerTab="sources";p2RenderDrawer();return;}
  if(action==="back-evidence"){studioSelectedEvidence=null;p2RenderDrawer();return;}
  if(action==="back-assets"){studioSelectedAsset=null;p2RenderDrawer();return;}
 }
@@ -718,7 +719,7 @@ document.getElementById("p2DrawerClose").addEventListener("click",p2CloseDrawer)
 document.getElementById("p2DrawerScrim").addEventListener("click",p2CloseDrawer);
 document.getElementById("p2Journey").addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b)p2SetStep(b.dataset.step);});
 document.getElementById("p2Drawer").addEventListener("click",e=>{
- const tab=e.target.closest("[data-dtab]");if(tab){studioDrawerTab=tab.dataset.dtab;studioSelectedAsset=null;studioSelectedEvidence=null;p2RenderDrawer();return;}
+ const tab=e.target.closest("[data-dtab]");if(tab){studioDrawerTab=tab.dataset.dtab;studioSelectedAsset=null;studioSelectedEvidence=null;studioSelectedSource=null;p2RenderDrawer();return;}
  const b=e.target.closest("[data-action]");if(b)p2HandleAction(b.dataset.action,b);
 });
 document.getElementById("studioWorkspace").addEventListener("click",e=>{
@@ -739,6 +740,7 @@ document.addEventListener("keydown",e=>{
   if(drawer.classList.contains("is-open")){p2CloseDrawer();return;}
   const menu=document.getElementById("p2ProjectMenu");if(!menu.hidden){menu.hidden=true;document.getElementById("p2ProjectToggle").setAttribute("aria-expanded","false");document.getElementById("p2ProjectToggle").focus();}
  }
+ if(!document.getElementById("p2ModalScrim").hidden&&e.key==="Tab"){const modal=document.querySelector("#p2ModalScrim .p2-modal");const fs=[...modal.querySelectorAll("button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex=\"-1\"])")];if(fs.length){const first=fs[0],last=fs[fs.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
  if(drawer.classList.contains("is-open")&&e.key==="Tab"){
   const focusable=[...drawer.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);
   if(focusable.length){const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
