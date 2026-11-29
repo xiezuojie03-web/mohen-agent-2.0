@@ -11,16 +11,17 @@
 状态：DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。Owner已于2026-11-28正式签收PDW-00五层设计交接成果，确认HTML原型维持此前暂时认可版本。签收仅代表设计与工程交接，不代表真实浏览器、多视口、键盘/屏幕阅读器、Agent Runtime、真实服务或权限运行验收通过；相关NOT_RUN状态继续有效。PDW-00唯一入口：[PDW-00正式入口V0.9](tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md)。签收只允许启动PDW-01设计，不授权全局组件或任何PDW页面代码施工。
 
 ### PDW-01｜HOME CEI工程衔接
-既有CEI HOME专项设计交付`CLOSED / OWNER_APPROVED`历史签收继续有效，不重做。Owner于2026-11-29明确恢复CEI整合原型内嵌的HOME V1.8.3为唯一主体基线；PDW-01旧独立原型与双区架构原型均不得作为恢复目标。本轮已完成V1.8.3源码解码核验及PDW-00 V0.9精确继承映射，当前状态：`SOURCE_AUDIT_COMPLETE / INHERITANCE_MAPPING_COMPLETE / HTML_ADAPTATION_PENDING / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`。
-- 唯一正式入口：[PDW-01入口V1.3](tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)
+既有CEI HOME专项设计交付`CLOSED / OWNER_APPROVED`历史签收继续有效，不重做。Owner于2026-11-29明确恢复CEI整合原型内嵌的HOME V1.8.3为唯一主体基线；PDW-01旧独立原型与双区架构原型均不得作为恢复目标。本轮已完成V1.8.3源码核验、PDW-00 V0.9精确继承映射及继承校准可操作HTML原型，当前状态：`HTML_ADAPTATION_COMPLETE / STATIC_SOURCE_CHECK_PASS / OWNER_PREVIEW_REQUIRED / BROWSER_VALIDATION_NOT_RUN / IMPLEMENTATION_NOT_STARTED`。
+- 唯一正式入口：[PDW-01入口V1.4](tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)
 - 唯一HOME主体基线：[CEI全工作面继承整合原型（内嵌HOME V1.8.3）](tasks/research/CEI-01/prototypes/墨痕_全工作面继承整合_HTML原型_明亮雅致版.html)
 - PDW-00全局约束：[PDW-00正式入口V0.9](tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md)
-- 本轮已核实：六种发现视角（另有“漫游全部”总览）、27条设计数据、横向连续轨道、多尺度卡片、自动流动/暂停、附近线索浮层、HOME→EXP交接及返回锚点。
-- 已识别的最小修复：HOME恢复函数当前恢复group/phase，但未恢复已捕获的focus/question；继承校准原型须补齐。全局导航、页尾、移动底栏、唯一MohenHost及视觉Token只做共享层继承，不改变HOME主体。
+- **本轮交付原型：** [CEI HOME V1.8.3 × PDW-00 V0.9继承校准可操作HTML V0.1](tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00继承校准_可操作原型_V0.1.html)
+- 已核实并保留：六种发现视角（另有“漫游全部”总览）、27条设计数据、横向连续轨道、多尺度卡片、自动流动/暂停、附近线索浮层、HOME→EXP交接与返回锚点。
+- 已适配：统一桌面导航、移动端五项底栏、共享页尾、唯一可见墨痕面板、PDW-00浅纸/浅青灰/深青绿全局Token；HOME策展舞台仍保留深青绿沉浸底色和原有卡片节奏。
+- 返回恢复已补齐focus/question，保留group/phase；HOME提问从唯一全局墨痕面板进入原有HOME→EXP预览链路。
+- 静态源码核验PASS；真实浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行测试、真实Agent/权限及生产EXP往返均为NOT_RUN。
 - 旧原型[PDW-01 HOME继承性完善HTML原型](tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html)不再是V1.8.3基线；双区架构原型明确废弃。
-- 下一步：按入口§24.3—§24.4制作“CEI HOME V1.8.3 × PDW-00 V0.9继承校准HTML原型”。
-- NOT_RUN：真实浏览器、多视口、触屏、键盘/屏幕阅读器、真实L5/G5/rights、真实Agent/任务/权限及生产EXP往返；静态原型不得冒充运行PASS。
-- 本轮未修改业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/CI/部署；Owner签收设计交接不授权页面代码施工。
+- 本轮未修改业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/CI/部署；Owner签收原型不授权页面代码施工。
 
 ### PDW-02｜Studio工作空间结构重构
 状态：NOT_STARTED / WAITING_PDW00_AND_PDW01。原自检和设计交付作为历史输入；新结构重构尚未启动。
