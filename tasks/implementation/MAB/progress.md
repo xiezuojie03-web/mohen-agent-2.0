@@ -450,3 +450,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **修订内容：** 将正式入口§11.12明确标为历史交付索引，清除其与现行V0.6及全平台整合原型V0.1之间的版本/路径歧义；旧Studio独立HTML和历史概念图明确降为参考档案，当前Owner体验入口唯一指向§18.1整合原型。
 - **正式入口提交：** `93ae8bfdcef1a3b44b9919a9630fc17a1be2c3e7`。
 - **状态：** 不改变PDW-02 `DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`；不启动PDW-03或任何业务代码施工。
+
+
+## 2026-11-29｜双组件体验范式专题提案归档
+
+- **Owner提出的体验构想：** EXP与Studio可采用共同的双组件体验范式，以视觉舞台呈现用户当前核心活动，以墨痕作为全局智能支持与服务主体；EXP舞台呈现探索过程，Studio舞台呈现研究与创作过程。该构想仅进入评估和文档化，尚未形成Owner正式设计决策。
+- **文件归属裁决：** 不修改唯一施工计划PLAN V1.15，不新建MHKA-06，避免将待验证提案升级为上位治理合同。独立归档于`tasks/research/PDW/墨痕双组件体验范式与跨工作面体验架构专题_V0.1.md`，编号`PDW-EXPERIENCE-ARCH-01`，状态`PROPOSAL / OWNER_REVIEW_REQUIRED / NOT_A_DESIGN_AUTHORITY`。
+- **专题内容：** 完整记录双组件定义、产品价值、EXP与Studio舞台差异、舞台/墨痕职责、Studio五阶段动态演进假设、EXP↔Studio上下文交接、视觉交互原则、与PDW-00/01/02/03的关系、设计风险及后续验证问题。
+- **PDW-02关联：** 在PDW-02正式入口新增§19作为参考链接，明确该提案不是强制设计标准；当前方案A及§15—18继续有效。专题文件创建提交：`df9bb99391ee162fea7b093dac08fd911ba8e6ae`；PDW-02入口关联提交：`2f35fd1aa5c051687c77943dfe4de2895364dd43`。
+- **CURRENT同步：** 增加专题提案链接及其非权威状态说明。未修改PLAN、PDW-00、PDW-01；未修改任何业务代码/API/数据库/权限/Agent Runtime/D/L/G/CI/部署；未启动PDW-03或阶段C施工。
+- **当前状态：** PDW-02仍为`DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`；双组件体验范式仍待Owner审阅，不作为已决策设计要求。
