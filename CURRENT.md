@@ -1,9 +1,9 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-29（PDW-02基于真实工程能力的Studio体验定向补强）  
+> 当前核验日期：2026-11-29（PDW-02正式收口；PDW-03设计研究准入）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
-> 本轮PDW-02执行起始HEAD：main@d28b3f98c622fa84a7bf15f7f50f1db469ba9045；本轮只修改唯一整合HTML原型及设计治理文件，未修改Studio业务代码。源码证据按本轮main逐文件读取，见PDW-02入口V0.8 §21.4。  
-> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.16 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
+> PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
+> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
 
 ## 1. 当前产品深化状态
 
@@ -28,23 +28,23 @@
 
 ### PDW-02｜Studio工作空间重构与工程能力匹配
 
-状态：DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。2026-11-29已完成真实工程能力基线、用户旅程、设计—工程映射和双空间初步修订。Owner新增四项要求已写入PDW-02正式入口V1.0与MAB PLAN V1.18，并落实到唯一整合HTML的V0.3体验原型。Owner尚未体验签收，PDW-02未关闭。
+**正式状态：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。Owner于2026-11-29确认Studio V0.2原型暂时认可，并要求执行方按施工计划完成技术交付自检与任务收口。五层交付自检完成；不代表真实浏览器、真实服务或生产运行通过。
 
-- **唯一正式入口：** [PDW-02 Studio工作空间重构正式入口V1.0](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
-- **唯一Owner体验原型：** [PDW-00—PDW-02全平台整合原型V0.3](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)。
-- **当前原型Blob SHA：** 5d5befb2c47039f3b83c3fbc31f49d3553db78b1；原型最新提交：7aef47b42efb31e6a93022ff96ca59adf713ab42。
-- **五阶段管控：** 保留委托、研究、认识、创作、交付；新增U0—U4 Creator人工决策关口、准入/退出条件与回退关系。U0—U4是用户体验关口，不得与D/L/G内部生产流水线编号混淆。交付HOLD/UNKNOWN不得提交。
-- **用户决策清单：** 五阶段均可展开查看“必须看到、必须决定、幕后执行”；阶段关口允许本地演示选择，不签发真实Gate或修改真实任务状态。
-- **舞台信息密度：** 新增紧凑阶段关口条，决策清单默认收敛；主舞台强调当前成果、关键依据/风险和下一步动作，完整详情按需展开。
-- **墨痕全局优先：** 全局跨页面/跨项目目标、持续探索脉络和未竟事项为第一层；当前页面/Project/Stage为次级情境输入。沿用PDW-00三轴状态模型；局部情境更新不得覆盖全局视野摘要。
-- **墨痕空间模式：** 原有浮层展开保留；新增桌面固定右侧并列和自由拖动浮动模式供Owner比较。窄屏退化为浮层；位置模式不另造Agent身份/状态轴。历史PDW-00原型仅证实入口、轻提示和浮层面板，不把并列/拖动说成既有已实现能力。
-- **工程边界：** 未修改Studio业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/Admin/WATCH/CI/部署/生产资格；未启动PDW-03或阶段B/C。
-- **验证边界：** 全量内联JavaScript语法解析PASS，静态结构检查PASS；真实浏览器、多视口截图、键盘/读屏/触屏、真实Agent/API/DB/资格仍为NOT_RUN。
-- **新增Owner验收：** O14五阶段管控；O15逐阶段用户决策清单；O16舞台视域与信息密度；O17墨痕全局优先与浮层/固定并列/自由拖动。
-- **下一步：** Owner体验唯一V0.3原型，判断五阶段管控是否自然、每阶段决策是否准确、舞台是否足够直观、墨痕全局视野是否始终优先，以及右侧固定并列/自由拖动是否真正改善体验。签收前不启动PDW-03或Studio业务施工。
+- **唯一正式入口：** [PDW-02 Studio工作空间重构正式入口V1.1](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
+- **唯一Owner体验原型：** [PDW-02 Studio V0.2整合HTML原型](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html)。
+- **原型Blob SHA：** `3034b6964a0c03da6c737ab2dbff96793e5a963a`；**提交：** `104f890ae72e176327f405e35c220c62a0b3df4d`。文件名版本为Studio V0.2，HTML标题中的全平台整合外壳标记为V0.4。
+- **五阶段与人工关口：** 委托、研究、认识、创作、交付；U0—U4分别承担委托确认、研究充分性、认识/方向确认、作品版本确认、交付授权。U0—U4不替代D/L/G或Admin独立审核。
+- **双组件：** Studio研究/创作视觉舞台 + PDW-00全局墨痕体验组件；不新增Studio Agent。墨痕全局视野优先于当前页面/项目情境。
+- **五层交付：** 设计规范§24；组件/行为契约§25；工程映射§22/§26；唯一HTML原型§27；实施与验收§28—§30。五层一致性自检PASS。
+- **静态验证：** V0.2文件核验、HTML标签栈、完整内联JavaScript语法、五阶段渲染入口、唯一全局墨痕宿主、HOLD保护及响应式/减少动态效果静态规则PASS。
+- **NOT_RUN：** 浏览器渲染/点击、多视口、键盘/读屏/触屏、真实API/Agent/DB/权限、Admin/M5/WATCH端到端。未将静态检查或本地演示冒充运行PASS。
+- **工程边界：** 未修改Studio业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH业务实现、CI、部署或生产资格。
+- **正式关闭范围：** 仅表示Studio设计交付和工程交接准备完成；不授权Studio业务代码施工，不代表M5生产闭环通过。后续若工程映射要求改变已认可原型效果，必须退回本入口并提交Owner审核。
 
 ### PDW-03—PDW-05
-均为NOT_STARTED。必须等待PDW-02 CLOSED / OWNER_APPROVED后，才可启动PDW-03 EXP；不得提前设计EXP、Admin或个人空间。
+
+- **PDW-03 EXP：** `NOT_STARTED / READY_TO_START`。PDW-02已正式关闭，PDW-03设计研究前置依赖满足，可按PLAN V1.19 §6启动；尚未开始，不代表已完成任何EXP设计交付。
+- **PDW-04 Admin、PDW-05个人空间：** `NOT_STARTED`。继续严格按PDW-03→PDW-04→PDW-05顺序推进。
 
 ## 2. PDW统一施工阶段门与M5独立边界
 
@@ -64,21 +64,19 @@
 
 ## 4. 下一步唯一任务
 
-**当前唯一任务：Owner体验验收PDW-02唯一整合HTML原型V0.3。**
+**当前唯一任务：启动PDW-03｜EXP完整探索体验设计与真实主题双组件验证的设计研究。**
 
-- **正式入口：** [PDW-02 Studio工作空间重构正式入口V1.0](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
-- **唯一原型：** [PDW-00—PDW-02全平台整合原型V0.3](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)。原型标题版本标记已与正式入口及本文件统一；本次只修正版本标记，不改变视觉、交互或业务内容。
-- **继承关系：** 原型必须保留PDW-00全局框架（统一导航、页尾、移动端导航、全局墨痕组件）及PDW-01 HOME V1.8.3主体；Studio作为同一整合原型中的工作面，不得另起孤立页面替代整合原型。
-- **五阶段正式名称：** 委托 → 研究 → 认识 → 创作 → 交付。名称及顺序保持不变；U0—U4仅为用户人工决策关口，不替代或重命名五阶段，也不得与D/L/G内部生产编号混淆。
-- **Owner验收职责：** 体验五阶段自然性、用户决策是否准确、主舞台视域与信息密度、墨痕全局视野优先及浮层/固定并列/自由拖动模式。技术文件、源码证据、工程映射和验证报告由执行方负责。
-- **状态与门禁：** PDW-02继续保持DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。Owner签收前不得启动PDW-03，不得启动Studio业务代码施工；PDW-03至PDW-05仍须依序完成，之后才进入阶段B。
-- **M5并行边界：** M5既有授权工作继续独立推进；PDW设计阶段门不冻结M5，也不改变WATCH既有发布/消费合同。
+- **前置条件：** PDW-00、PDW-01、PDW-02均已完成设计签收；PDW-02正式入口V1.1 §31为关闭依据。
+- **上位标准：** [MAB施工计划V1.19](tasks/implementation/MAB/PLAN.md) §6.1.1五层交付契约、§6.1.2阶段A/B/C门禁及§6中PDW-03工作包定义。
+- **PDW-03责任边界：** EXP采用“探索视觉舞台 + 全局墨痕体验组件”双组件；舞台及二级组件必须围绕探索过程独立设计，不移植Studio创作流程，不新增EXP专属Agent，不修改全局墨痕标准。
+- **阶段门：** 本轮只启动PDW-03设计研究和五层交接准备；不得启动EXP业务代码施工。PDW-04、PDW-05仍按顺序等待前序工作包签收；全部PDW完成后才进入阶段B。
+- **M5边界：** WATCH仍归M5既有合同和授权，不新增WATCH工作包；PDW-03不得改变WATCH或Studio既有业务合同。
 
 ## 5. 既有历史审计入口
 
 - [MAB工程全面审计报告 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_工程全面审计报告_20261126_V1.0.md)。
 - [MAB UI反向工程审计与产品完整性评估 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_UI反向工程审计与产品完整性评估_20261126_V1.0.md)。
-- [MAB施工计划 V1.16](tasks/implementation/MAB/PLAN.md)是唯一施工计划；tasks/implementation/MAB/progress.md记录追加式执行证据。
+- [MAB施工计划 V1.19](tasks/implementation/MAB/PLAN.md)是唯一施工计划；tasks/implementation/MAB/progress.md记录追加式执行证据。
 - 2026-11-28 Owner反馈后补强：修复全局导航事件绑定；移除顶部“体验轻提示”，将其归位为墨痕呈现状态；把墨痕状态分为呈现、交互、任务三个独立状态轴及用户控制偏好。最新原型与正式入口已更新，等待Owner复验；真实浏览器验收仍NOT_RUN。
 
 
