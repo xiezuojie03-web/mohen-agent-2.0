@@ -472,7 +472,7 @@ const rail=$("discoveryRail");
 const railOriginal=Array.from(rail.children);
 railOriginal.forEach(function(card){const clone=card.cloneNode(true);clone.setAttribute("aria-hidden","true");clone.querySelectorAll("button").forEach(function(b){b.tabIndex=-1;b.setAttribute("aria-hidden","true")});rail.appendChild(clone)});
 let railLoopWidth=0;
-function measureRailLoop(){railLoopWidth=rail.scrollWidth/2;if(railLoopWidth>0&&rail.scrollLeft===0)rail.scrollLeft=railLoopWidth}
+function measureRailLoop(){const secondStart=rail.children[railOriginal.length];railLoopWidth=secondStart?secondStart.offsetLeft-railOriginal[0].offsetLeft:rail.scrollWidth/2;if(railLoopWidth>0&&rail.scrollLeft===0)rail.scrollLeft=railLoopWidth}
 rail.addEventListener("scroll",function(){if(!railLoopWidth)return;if(rail.scrollLeft<railLoopWidth*.35)rail.scrollLeft+=railLoopWidth;else if(rail.scrollLeft>railLoopWidth*1.65)rail.scrollLeft-=railLoopWidth});
 window.addEventListener("load",measureRailLoop);window.addEventListener("resize",measureRailLoop);measureRailLoop();
 const samples={
