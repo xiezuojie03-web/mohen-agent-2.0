@@ -416,3 +416,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **文档同步：** PDW-01入口升至V1.5并以§27记录正式关闭；PLAN V1.15、CURRENT、progress同步关闭状态、V0.3唯一原型和下游依赖。
 - **下游：** PDW-00已签收、PDW-01已关闭，PDW-02启动前置条件满足；PDW-02状态改为`NOT_STARTED / READY_TO_START`。PDW-02设计完成仍需Owner体验验收；PDW-01关闭不授权HOME施工。
 - **施工门禁：** PDW-00至PDW-05全部签收后进入阶段B；阶段B统一工程交接审查通过、Owner签署统一实施基线并另行明确授权后，方进入阶段C施工。
+
+
+> **状态沿革说明：** 紧邻本记录之前的“PDW-01最终交付收口与Owner签收待确认”是当时的中间状态，已被本记录“PDW-01正式关闭及Owner验收职责澄清”取代。当前唯一有效状态以PDW-01正式入口V1.5 §27、PLAN V1.15及CURRENT为准：PDW-01 CLOSED / OWNER_APPROVED；PDW-02 NOT_STARTED / READY_TO_START。
