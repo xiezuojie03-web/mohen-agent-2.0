@@ -484,3 +484,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **当前状态：** PDW-02仍为`DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`；Owner尚未签收唯一整合原型。PDW-00、PDW-01已签收状态不变；M5既有主线和WATCH合同独立继续，不被PDW阶段A冻结。
 - **文件提交：** PLAN V1.16正文提交`684ed68119bcd15c74f365a34e64933eab4637af`，PDW-02状态同步提交`704d1211f89af1bfc95cfe792e94585f5c1df735`；专题WATCH归属/职责修正提交`ed862888fc124f8c92ce3e3a959b28cbe8781352`，专题PLAN/PDW-02版本引用同步提交`7ff6ea24ee88b6b136c781f6b5a98dccd39b6802`；PDW-02 V0.7架构约束提交`97085ab774f74b41ac8ebd6dcd975d1cff496547`，§20下一任务提交`537b9fcabdcedf6370c59358d27bcd6eea2a9dac`；CURRENT同步提交`c84c645dedfd342f2919208726e6d6f314f401c3`。
 - **边界声明：** 本轮仅更新PLAN、PDW-02正式入口、架构专题、CURRENT和progress；未修改任何业务代码、API、数据库、Schema、RLS/权限、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH业务实现、CI、部署或生产资格。未进行真实浏览器、数据库或生产服务测试；相关NOT_RUN状态不变。
+
+
+### 2026-11-29｜V1.16引用与历史状态快照收尾校正
+
+- CURRENT中两处活动引用已从PLAN V1.15校正为V1.16，提交`931456920c88a6335b38f274765bf5e442465f12`。
+- PDW-02入口§12.7明确标记为2026-11-28阶段门历史快照；旧的`NOT_STARTED / WAITING_PDW00_AND_PDW01`不再作为当前状态，现行状态以入口顶部、§19—§20、PLAN V1.16和CURRENT为准；阶段门权威统一指向PLAN V1.16 §6.1.2，提交`f193d11b2d42c7fc386187114e9047f88a03dbdc`。
+- 回读检查：PLAN为V1.16；PDW-02入口为V0.7；CURRENT的唯一下一任务为PDW-02定向补强；专题WATCH归属已明确为M5，无“对应WATCH工作包”旧表述；四份现行文件无重复标题或未登记的冲突状态。progress历史记录中的V1.15/V0.6仅保留为当时真实版本证据，不作当前引用。
