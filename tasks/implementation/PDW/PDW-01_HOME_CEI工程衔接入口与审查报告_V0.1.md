@@ -1451,7 +1451,7 @@ Owner明确要求由执行方自行完成架构自检，并直接制作HTML原�
 
 - 原型名称：PDW-01 HOME发现舞台与主题探索架构重整原型 V0.1
 - GitHub路径：`tasks/implementation/PDW/prototypes/PDW-01_HOME_发现舞台与主题探索_架构重整原型_V0.1.html`
-- 原型提交：`c982512a8719a45dc6654d98074a8ae70e6610e0`
+- 原型提交：`2fced2eb6b0418bb6833221883f4ca1020e3276c`
 - 原型访问： [GitHub HTML源码](https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/main/tasks/implementation/PDW/prototypes/PDW-01_HOME_%E5%8F%91%E7%8E%B0%E8%88%9E%E5%8F%B0%E4%B8%8E%E4%B8%BB%E9%A2%98%E6%8E%A2%E7%B4%A2_%E6%9E%B6%E6%9E%84%E9%87%8D%E6%95%B4%E5%8E%9F%E5%9E%8B_V0.1.html)
 - HOME交互：左侧主题卡片横向流动；右侧显示当前选中主题；点击卡片只更新右侧；提供暂停、前后切换；自动流动不自动改变主题。
 - Explore交互：从当前主题进入，展示主题问题、关系线索及按主题组合的探索路径；返回HOME时保留当前选中主题。
