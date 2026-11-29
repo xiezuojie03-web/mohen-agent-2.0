@@ -690,6 +690,7 @@ function setAgentPanelPresentation(mode){
  const panel=document.getElementById("agentPanel");if(!panel)return;
  agentPanelPresentation=mode;
  panel.classList.remove("docked","floating");
+ if(mode==="docked"){panel.style.left="";panel.style.top="";panel.style.right="";panel.style.bottom="";}
  document.body.classList.remove("studio-agent-docked");
  if(mode==="docked"){
   if(window.innerWidth<1100){agentPanelPresentation="overlay";panel.classList.add("open");p2Toast("固定并列模式建议在宽度≥1100px的桌面视口使用；当前设备保留浮层，不挤压舞台。");return;}
@@ -705,7 +706,7 @@ function setAgentPanelPresentation(mode){
 }
 function initAgentPanelModes(){
  const dock=document.getElementById("agentDockToggle"),floating=document.getElementById("agentFloatToggle"),handle=document.getElementById("agentDragHandle"),panel=document.getElementById("agentPanel");
- dock?.addEventListener("click",()=>setAgentPanelPresentation(agentPanelPresentation==="docked"?"overlay":"docked"));
+ dock?.addEventListener("click",()=>{if(document.body.dataset.surface!=="studio"){p2Toast("固定并列模式当前仅在Studio体验；其他工作面保持全局浮层。");return;}setAgentPanelPresentation(agentPanelPresentation==="docked"?"overlay":"docked");});
  floating?.addEventListener("click",()=>setAgentPanelPresentation(agentPanelPresentation==="floating"?"overlay":"floating"));
  handle?.addEventListener("pointerdown",e=>{
   if(agentPanelPresentation!=="floating"||e.target.closest("button"))return;
@@ -725,7 +726,7 @@ function initAgentPanelModes(){
 }
 
 function studioSetAgentContext(){
- const small=document.querySelector("#agentPanel .agent-head small"),ctx=document.getElementById("agentContext"),desc=document.querySelector("#agentPanel .agent-body p");
+ const small=document.querySelector("#agentPanel .agent-head small"),ctx=document.getElementById("agentContext"),desc=document.getElementById("agentRoleNote");
  if(small)small.textContent="全局智能伙伴 · 全局视野优先";
  if(desc)desc.textContent="全局视野持续关注跨页面、跨项目的主题联系、长期目标与重要未竟问题；当前Studio项目和阶段只是次级情境输入。对话保留讨论与决定，资料、证据、资产和作品由舞台管理。此处为本地演示，不连接真实Agent Runtime。";
  const panel=document.getElementById("agentPanel");if(panel)panel.classList.add("studio-mode");
@@ -832,11 +833,11 @@ function p2Delivery(){
 }
 
 const p2GateModel={
- brief:{code:"G0 · 委托确认",title:"这项任务的边界是否清楚？",summary:"目标 · 范围 · 成果形式",see:["当前问题与目标摘要","研究范围、材料边界与预期作品","委托状态及待补充条件"],decide:["确认研究问题与范围","确认预期成果与验收标准","决定是否开始研究"],behind:["模型理解与澄清建议生成","任务结构化、上下文准备与内部路由"],choices:[["confirm","确认委托"],["revise","继续补充"]]},
- research:{code:"G1 · 研究充分性判断",title:"现有依据是否足以进入认识阶段？",summary:"关键发现 · 证据缺口 · 争议",see:["关键研究发现与证据覆盖","重要矛盾、缺口和不确定性","来源权利或事实冲突等阻断"],decide:["是否继续扩展研究","是否接受当前证据边界","是否暂停/停止或补充材料"],behind:["模型/Agent协作、检索与工具调用","数据清洗、证据解析和内部质量检查"],choices:[["advance","依据足够，进入认识"],["continue","继续研究"],["hold","需要处理阻断"]]},
- insight:{code:"G2 · 认识与方向确认",title:"你是否认可当前解释与叙事方向？",summary:"核心认识 · 解释边界 · 导演方案",see:["事实、证据、推断与观点的区分","时间/空间/关系/比较形成的核心认识","备选解释及各自依据和局限"],decide:["选择或修改核心主张","选择导演方案/叙事角度","决定是否退回研究补证"],behind:["方案生成与内部比较评分","素材关联、结构推演和模型协同"],choices:[["adopt","采用当前方向"],["compare","比较其他方案"],["back","退回研究补证"]]},
- create:{code:"G3 · 作品版本确认",title:"当前作品是否准确表达了已确认的认识？",summary:"作品结构 · 关键段落 · 引用 · 版本",see:["作品整体结构与当前编辑位置","关键内容及对应来源/证据","当前修订状态、版本差异与恢复入口"],decide:["接受/拒绝关键修改建议","确认作品结构与表达","保存或恢复精确版本"],behind:["模型改写候选、排版和一致性检查","引用解析、版本差异计算和自动校验"],choices:[["approve","确认当前作品版本"],["edit","继续修改"],["back","返回认识调整方向"]]},
- deliver:{code:"G4 · 交付授权",title:"是否将这个精确版本交付后续审核？",summary:"精确版本 · 资格缺口 · 权利状态",see:["交付对象的精确WorkRevision","来源、引用、媒资与用途权利检查","HOLD/PASS及每项阻断原因"],decide:["是否授权提交审核","是否返回补齐权利/证据/媒资","确认交付对象和用途范围"],behind:["自动资格预检、引用完整性和格式检查","内部Gate与服务端交付请求准备"],choices:[["submit","授权提交审核"],["return","返回补齐条件"]]}};
+ brief:{code:"U0 · 委托确认",title:"这项任务的边界是否清楚？",summary:"目标 · 范围 · 成果形式",see:["当前问题与目标摘要","研究范围、材料边界与预期作品","委托状态及待补充条件"],decide:["确认研究问题与范围","确认预期成果与验收标准","决定是否开始研究"],behind:["模型理解与澄清建议生成","任务结构化、上下文准备与内部路由"],choices:[["confirm","确认委托"],["revise","继续补充"]]},
+ research:{code:"U1 · 研究充分性判断",title:"现有依据是否足以进入认识阶段？",summary:"关键发现 · 证据缺口 · 争议",see:["关键研究发现与证据覆盖","重要矛盾、缺口和不确定性","来源权利或事实冲突等阻断"],decide:["是否继续扩展研究","是否接受当前证据边界","是否暂停/停止或补充材料"],behind:["模型/Agent协作、检索与工具调用","数据清洗、证据解析和内部质量检查"],choices:[["advance","依据足够，进入认识"],["continue","继续研究"],["hold","需要处理阻断"]]},
+ insight:{code:"U2 · 认识与方向确认",title:"你是否认可当前解释与叙事方向？",summary:"核心认识 · 解释边界 · 导演方案",see:["事实、证据、推断与观点的区分","时间/空间/关系/比较形成的核心认识","备选解释及各自依据和局限"],decide:["选择或修改核心主张","选择导演方案/叙事角度","决定是否退回研究补证"],behind:["方案生成与内部比较评分","素材关联、结构推演和模型协同"],choices:[["adopt","采用当前方向"],["compare","比较其他方案"],["back","退回研究补证"]]},
+ create:{code:"U3 · 作品版本确认",title:"当前作品是否准确表达了已确认的认识？",summary:"作品结构 · 关键段落 · 引用 · 版本",see:["作品整体结构与当前编辑位置","关键内容及对应来源/证据","当前修订状态、版本差异与恢复入口"],decide:["接受/拒绝关键修改建议","确认作品结构与表达","保存或恢复精确版本"],behind:["模型改写候选、排版和一致性检查","引用解析、版本差异计算和自动校验"],choices:[["approve","确认当前作品版本"],["edit","继续修改"],["back","返回认识调整方向"]]},
+ deliver:{code:"U4 · 交付授权",title:"是否将这个精确版本交付后续审核？",summary:"精确版本 · 资格缺口 · 权利状态",see:["交付对象的精确WorkRevision","来源、引用、媒资与用途权利检查","HOLD/PASS及每项阻断原因"],decide:["是否授权提交审核","是否返回补齐权利/证据/媒资","确认交付对象和用途范围"],behind:["自动资格预检、引用完整性和格式检查","内部Gate与服务端交付请求准备"],choices:[["submit","授权提交审核"],["return","返回补齐条件"]]}};
 function p2GatePanel(){
  const p=p2Active(),m=p2GateModel[studioStep],saved=p.gateDecisions?.[studioStep]||"";
  const blocked=studioStep==="deliver"&&p.delivery.branch==="HOLD";
