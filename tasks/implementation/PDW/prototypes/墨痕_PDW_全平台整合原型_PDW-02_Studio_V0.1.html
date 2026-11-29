@@ -226,13 +226,13 @@
    </div>
   </header>
   <nav class="p2-journey" id="p2Journey" role="tablist" aria-label="Studio五阶段工作旅程">
-   <button class="p2-step" role="tab" data-step="brief" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">01</span><span class="p2-step-text"><strong>委托</strong><small>目标与范围</small></span></button>
-   <button class="p2-step" role="tab" data-step="research" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">02</span><span class="p2-step-text"><strong>研究</strong><small>过程与证据</small></span></button>
-   <button class="p2-step" role="tab" data-step="insight" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">03</span><span class="p2-step-text"><strong>认识</strong><small>解释与方向</small></span></button>
-   <button class="p2-step" role="tab" data-step="create" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">04</span><span class="p2-step-text"><strong>创作</strong><small>结构与修订</small></span></button>
-   <button class="p2-step" role="tab" data-step="deliver" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">05</span><span class="p2-step-text"><strong>交付</strong><small>预检与交接</small></span></button>
+   <button class="p2-step" id="p2Step-brief" role="tab" data-step="brief" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">01</span><span class="p2-step-text"><strong>委托</strong><small>目标与范围</small></span></button>
+   <button class="p2-step" id="p2Step-research" role="tab" data-step="research" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">02</span><span class="p2-step-text"><strong>研究</strong><small>过程与证据</small></span></button>
+   <button class="p2-step" id="p2Step-insight" role="tab" data-step="insight" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">03</span><span class="p2-step-text"><strong>认识</strong><small>解释与方向</small></span></button>
+   <button class="p2-step" id="p2Step-create" role="tab" data-step="create" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">04</span><span class="p2-step-text"><strong>创作</strong><small>结构与修订</small></span></button>
+   <button class="p2-step" id="p2Step-deliver" role="tab" data-step="deliver" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">05</span><span class="p2-step-text"><strong>交付</strong><small>预检与交接</small></span></button>
   </nav>
-  <main id="p2StageRoot" class="p2-stage-root" aria-live="polite"></main>
+  <main id="p2StageRoot" class="p2-stage-root" role="tabpanel" tabindex="0" aria-labelledby="p2Step-research" aria-live="polite"></main>
   <div class="p2-stage-foot">
    <span class="p2-muted" id="p2ProjectFoot">项目上下文独立 · 所有演示数据均为本地夹具</span>
    <div class="p2-actions" style="margin:0">
@@ -245,12 +245,12 @@
  <aside class="p2-drawer" id="p2Drawer" role="dialog" aria-modal="true" aria-labelledby="p2DrawerTitle" aria-hidden="true" tabindex="-1" inert>
   <header class="p2-drawer-head"><div><small id="p2DrawerKicker">PROJECT MATERIALS</small><h2 id="p2DrawerTitle">项目资料</h2></div><button class="p2-drawer-close" id="p2DrawerClose" aria-label="关闭项目资料抽屉">×</button></header>
   <div class="p2-drawer-tabs" role="tablist" aria-label="项目资料类别">
-   <button class="p2-drawer-tab" role="tab" data-dtab="sources" aria-selected="false">来源资料</button>
-   <button class="p2-drawer-tab" role="tab" data-dtab="evidence" aria-selected="false">证据追溯</button>
-   <button class="p2-drawer-tab" role="tab" data-dtab="assets" aria-selected="false">13类知识资产</button>
-   <button class="p2-drawer-tab" role="tab" data-dtab="plans" aria-selected="false">导演方案</button>
+   <button class="p2-drawer-tab" id="p2DrawerTab-sources" role="tab" data-dtab="sources" aria-selected="false">来源资料</button>
+   <button class="p2-drawer-tab" id="p2DrawerTab-evidence" role="tab" data-dtab="evidence" aria-selected="false">证据追溯</button>
+   <button class="p2-drawer-tab" id="p2DrawerTab-assets" role="tab" data-dtab="assets" aria-selected="false">13类知识资产</button>
+   <button class="p2-drawer-tab" id="p2DrawerTab-plans" role="tab" data-dtab="plans" aria-selected="false">导演方案</button>
   </div>
-  <div class="p2-drawer-content" id="p2DrawerContent"></div>
+  <div class="p2-drawer-content" id="p2DrawerContent" role="tabpanel" aria-labelledby="p2DrawerTab-assets" tabindex="0"></div>
  </aside>
  <div class="p2-modal-scrim" id="p2ModalScrim" hidden>
   <section class="p2-modal" role="dialog" aria-modal="true" aria-labelledby="p2ModalTitle">
@@ -519,6 +519,7 @@ function p2RenderHeader(){
  const p=p2Active();document.getElementById("p2ProjectName").textContent=p.title;
  document.getElementById("p2ProjectFoot").textContent=p.id+" · 项目数据隔离演示 · 13类资产";
  p2ProjectMenu();
+ const stageRoot=document.getElementById("p2StageRoot");if(stageRoot)stageRoot.setAttribute("aria-labelledby","p2Step-"+studioStep);
  document.querySelectorAll("#p2Journey [data-step]").forEach((b)=>{
   const active=b.dataset.step===studioStep;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",active?"true":"false");b.tabIndex=active?0:-1;
   const order=studioSteps.findIndex(x=>x[0]===b.dataset.step);
@@ -660,6 +661,7 @@ function p2RenderDrawer(){
  const titles={sources:"来源资料与原件",evidence:"证据追溯",assets:"13类知识资产",plans:"导演方案"};
  document.getElementById("p2DrawerTitle").textContent=titles[studioDrawerTab]||"项目资料";
  document.querySelectorAll("[data-dtab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.dtab===studioDrawerTab?"true":"false"));
+ document.getElementById("p2DrawerContent").setAttribute("aria-labelledby","p2DrawerTab-"+studioDrawerTab);
  if(studioSelectedAsset&&studioDrawerTab==="assets"){const asset=p.assets.find(a=>a.asset_id===studioSelectedAsset);if(asset){content.innerHTML=p2AssetDetail(asset);return;}}
  if(studioSelectedSource&&studioDrawerTab==="sources"){const src=p.sources.find(s=>s.id===studioSelectedSource);if(src){content.innerHTML=p2SourceDetail(src);return;}}
  if(studioSelectedEvidence&&studioDrawerTab==="evidence"){const ev=p.evidence.find(e=>e.id===studioSelectedEvidence);if(ev&&studioDrawerTab==="evidence"){content.innerHTML=p2EvidenceDetail(ev);return;}}
