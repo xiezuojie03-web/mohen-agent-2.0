@@ -356,3 +356,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **当前状态：** `SOURCE_AUDIT_COMPLETE / INHERITANCE_MAPPING_COMPLETE / HTML_ADAPTATION_PENDING / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`。
 - **NOT_RUN：** 浏览器真实运行、多视口/触屏/键盘/屏幕阅读器、真实L5/G5/rights、Agent/任务/权限及生产EXP往返。
 - **边界：** 本批仅更新设计治理文档；未修改业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、CI或部署。不得视为PDW页面施工授权。
+
+
+---
+
+## 2026-11-29｜PDW-01继承校准HTML原型交付
+
+- **原型文件：** `tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00继承校准_可操作原型_V0.1.html`
+- **Git提交：** `6cff7564ee6dd5d918314ad648f17eae6f572957`（创建）；`46165525900a1e7896dba893f101ed9c4f068048`（修正HOME→EXP消息接收与全局导航返回）。
+- **原型内容：** 内嵌CEI HOME V1.8.3完整HOME源；外层承载PDW-00桌面导航、移动底栏、页尾、唯一可见墨痕面板和浅纸视觉Token。HOME主体仍为原连续横向策展漫游。
+- **静态核验：** 最终HTML重新读取并解析内嵌HOME源码；标题匹配V1.8.3；六种视角存在；`allOrder`解析为27条；附近线索浮层、自动流动/暂停、消息交接、focus/question返回恢复均存在。结果：`STATIC_SOURCE_CHECK_PASS`。
+- **交互边界：** EXP、Agent、其他工作面均为可操作预览/模拟，不连接生产服务；本原型不是业务代码实现。
+- **文档：** PDW-01入口V1.4 §25已归档交付范围、自检和NOT_RUN边界；CURRENT.md已同步。
+- **Owner预览：** 待体验/审查。
+- **NOT_RUN：** 真实浏览器、多视口、触屏、键盘/屏幕阅读器、系统减少动态偏好运行时变化、真实EXP/Agent/权限联测。
+- **施工边界：** 未修改业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、CI或部署；仍为`IMPLEMENTATION_NOT_STARTED`。
