@@ -304,7 +304,7 @@ main{min-height:60vh}
    <aside class="intro-aside">时间、空间、关系与比较，是理解历史的方法；真正值得发现的，是过去如何仍在今天留下痕迹。</aside>
   </section>
 
-  <section class="section" id="home-01" data-module="HOME-01" aria-labelledby="lead-title">
+  <section class="section" id="home-01" data-module="HOME-01" data-perspective="city" aria-labelledby="lead-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-01 · 主导发现</div><h2 class="section-title">先从一个值得追问的问题开始</h2><p class="section-desc">主导发现不是固定栏目。它应由材料准备度、发现价值与策展判断决定。</p></div>
    </div>
@@ -358,7 +358,7 @@ main{min-height:60vh}
       <div class="card-content"><h3>庞贝街巷里，普通人的一天是什么样？</h3><p>从商铺、热食铺、面包房、洗衣作坊与街道遗存理解活动和劳动，而不是把策展路线冒充某个真实居民的一天。</p></div>
       <div class="card-bottom"><small>R1-04 · 活动—遗址—物证</small><button type="button" data-open="pompeii">查看发现情境 →</button></div>
      </article>
-     <article class="discovery-card">
+     <article class="discovery-card" id="card-exams" data-group="words">
       <div class="card-top"><span class="card-kind">制度 · 社会生活</span><span class="card-status">学术解释需区分</span></div>
       <div class="card-visual"><div class="document-lines">制度节点<br>规则如何变化？<i></i>谁能参与？谁被排除？</div></div>
       <div class="card-content"><h3>科举制度，怎样改变人的道路？</h3><p>从规则、阶段、参与者与社会后果理解制度演变，不把复杂过程压缩成装饰性时间轴。</p></div>
@@ -366,10 +366,25 @@ main{min-height:60vh}
      </article>
     </div>
    </div>
-   <p class="identity-note">横向漫游保留V1.8.3的无缝循环浏览能力，但只响应用户滚动、拖动和方向按钮，不自动播放；卡片中的示意图均不是历史原件或正式发布媒资。</p>
+   <div class="discovery-operations">
+    <div class="groupdock" role="group" aria-label="发现视角">
+     <button class="active" type="button" data-perspective-group="all">漫游全部</button>
+     <button type="button" data-perspective-group="city">江河与城市</button>
+     <button type="button" data-perspective-group="object">器物与生活</button>
+     <button type="button" data-perspective-group="civil">文明与遗迹</button>
+     <button type="button" data-perspective-group="words">文字与思想</button>
+     <button type="button" data-perspective-group="art">艺术与人物</button>
+     <button type="button" data-perspective-group="cross">交流与远行</button>
+    </div>
+    <div class="rail-operations">
+     <div class="rail-controls"><button type="button" id="railPrev" aria-label="向左浏览发现">‹</button><button type="button" id="railNext" aria-label="向右浏览发现">›</button></div>
+     <button class="loop-toggle" id="loopToggle" type="button" aria-pressed="true">无缝循环 · 开启（手动）</button>
+    </div>
+   </div>
+   <p class="identity-note">保留V1.8.3的组别文字、悬停/焦点聚焦、左下发现视角与无缝循环浏览；循环只响应用户滚动、拖动和方向按钮，不自动播放。组别是观察视角，不是固定知识分类。卡片示意图均不是历史原件或正式发布媒资。</p>
   </section>
 
-  <section class="section" id="home-03" data-module="HOME-03" aria-labelledby="relation-title">
+  <section class="section" id="home-03" data-module="HOME-03" data-perspective="cross" aria-labelledby="relation-title">
    <div class="section-head">
     <div><div class="section-kicker">HOME-03 · 关系与比较（条件出现）</div><h2 class="section-title" id="relation-title">把不同地方放在同一个问题下观察</h2><p class="section-desc">比较可以形成发现，但并置不等于存在直接历史联系。先明确共同维度，再保留各自语境与材料不对称。</p></div>
    </div>
@@ -479,7 +494,7 @@ const $=function(id){return document.getElementById(id)};
 const rail=$("discoveryRail");
 const railOriginal=Array.from(rail.children);
 railOriginal.forEach(function(card){const clone=card.cloneNode(true);clone.setAttribute("aria-hidden","true");clone.querySelectorAll("button").forEach(function(b){b.tabIndex=-1;b.setAttribute("aria-hidden","true")});rail.appendChild(clone)});
-let railLoopWidth=0;
+let railLoopWidth=0,loopEnabled=true;
 function measureRailLoop(){const secondStart=rail.children[railOriginal.length];railLoopWidth=secondStart?secondStart.offsetLeft-railOriginal[0].offsetLeft:rail.scrollWidth/2;if(railLoopWidth>0&&rail.scrollLeft===0)rail.scrollLeft=railLoopWidth}
 rail.addEventListener("scroll",function(){if(!railLoopWidth||!loopEnabled)return;if(rail.scrollLeft<railLoopWidth*.35)rail.scrollLeft+=railLoopWidth;else if(rail.scrollLeft>railLoopWidth*1.65)rail.scrollLeft-=railLoopWidth});
 window.addEventListener("load",measureRailLoop);window.addEventListener("resize",measureRailLoop);measureRailLoop();
@@ -526,6 +541,9 @@ $("modalBackdrop").addEventListener("click",function(e){if(e.target===$("modalBa
 function stepRail(direction){const first=rail.querySelector(".discovery-card");const step=first?first.getBoundingClientRect().width+16:320;rail.scrollBy({left:direction*step,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 $("railPrev").addEventListener("click",function(){stepRail(-1)});
 $("railNext").addEventListener("click",function(){stepRail(1)});
+$("loopToggle").addEventListener("click",function(){loopEnabled=!loopEnabled;$("loopToggle").setAttribute("aria-pressed",loopEnabled?"true":"false");$("loopToggle").textContent=loopEnabled?"无缝循环 · 开启（手动）":"循环边界 · 停止";toast(loopEnabled?"已开启手动无缝循环。":"已停止循环，仍可手动浏览。")});
+const perspectiveTargets={all:"discoveryRail",city:"home-01",object:"card-mask",civil:"card-pompeii",words:"card-exams",art:"card-humen",cross:"home-03"};
+document.querySelectorAll("[data-perspective-group]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("[data-perspective-group]").forEach(x=>x.classList.toggle("active",x===b));const target=$(perspectiveTargets[b.dataset.perspectiveGroup]);if(!target)return;if(target===rail){rail.scrollTo({left:railLoopWidth,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}if(target.classList.contains("discovery-card")){rail.scrollTo({left:target.offsetLeft-rail.offsetLeft,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})})});
 const dimensions={
  space:"比较两座城市的空间组织与可定位设施；只有口径一致的材料才可并置，不把不同时期或不同尺度的地图直接当作同尺度数据。",
  public:"从公共建筑、商铺、街巷与公共活动观察城市生活；同时保留社会阶层、劳动分工与材料保存差异。",
