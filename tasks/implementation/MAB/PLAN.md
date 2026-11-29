@@ -398,7 +398,7 @@ PDW关闭只代表该工作面的设计交付与工程衔接完成，不代表�
 
 ### PDW-02｜Studio工作空间结构重构
 
-状态：NOT_STARTED / READY_TO_START（PDW-00已签收、PDW-01已正式关闭，启动前置条件满足）。唯一入口：[PDW-02正式入口V0.5](../PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。完整执行标准、继承边界、方案比较、创作旅程、可操作HTML交互原型、工程映射和Owner验收集中于该入口。原Studio自检、旧三栏方案及既有原型只作为历史诊断输入，不构成固定布局答案。
+状态：DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED（PDW-00已签收、PDW-01已正式关闭；首轮Studio设计交付与整合原型已形成，当前执行定向补强，Owner尚未签收）。唯一入口：[PDW-02正式入口V0.7](../PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。完整执行标准、继承边界、方案比较、三模式双组件架构中的Studio职责、创作旅程、可操作HTML交互原型、工程映射和Owner验收集中于该入口。方案A“项目驱动的阶段焦点工作台”继续有效；不恢复固定三栏，不新增Studio Agent。
 
 ### PDW-03｜EXP完整探索体验设计与真实主题双组件验证
 
