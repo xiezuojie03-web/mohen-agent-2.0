@@ -755,10 +755,10 @@ document.getElementById("p2ProjectToggle").addEventListener("click",()=>{
 });
 document.getElementById("p2DrawerClose").addEventListener("click",p2CloseDrawer);
 document.getElementById("p2DrawerScrim").addEventListener("click",p2CloseDrawer);
-document.getElementById("p2Journey").addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b)p2SetStep(b.dataset.step);});
+document.getElementById("p2Journey").addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b){e.stopPropagation();p2SetStep(b.dataset.step);}});
 document.getElementById("p2Drawer").addEventListener("click",e=>{
  const tab=e.target.closest("[data-dtab]");if(tab){studioDrawerTab=tab.dataset.dtab;studioSelectedAsset=null;studioSelectedEvidence=null;studioSelectedSource=null;p2RenderDrawer();return;}
- const b=e.target.closest("[data-action]");if(b)p2HandleAction(b.dataset.action,b);
+ const b=e.target.closest("[data-action]");if(b){e.stopPropagation();p2HandleAction(b.dataset.action,b);}
 });
 document.getElementById("studioWorkspace").addEventListener("click",e=>{
  const project=e.target.closest("[data-project]");if(project){p2SwitchProject(project.dataset.project);return;}
