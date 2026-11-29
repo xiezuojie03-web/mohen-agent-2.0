@@ -12,34 +12,24 @@
 
 ### PDW-01｜HOME CEI工程衔接
 
-既有CEI HOME专项设计`CLOSED / OWNER_APPROVED`历史签收继续有效，不重做。本轮PDW-01唯一主体基线为CEI整合原型内嵌HOME V1.8.3；PDW-00 V0.9作为全局共享承载规范。五层交付材料自检已完成，Owner已对V0.3原型效果作阶段性认可，但尚未对整个PDW-01交接包作最终签收。
+既有CEI HOME专项设计`CLOSED / OWNER_APPROVED`历史签收继续有效，不重做。本轮PDW-01已正式关闭。唯一主体基线为CEI整合原型内嵌HOME V1.8.3；PDW-00 V0.9为全局共享承载规范。Owner仅验收原型效果，已认可V0.3；技术文件和五层交接材料由执行方自检，结果PASS。
 
-**当前状态：** `V0.3_PREVIEW_BASELINE / FIVE_LAYER_HANDOFF_SELF_CHECK_COMPLETE / OWNER_STAGE_ACCEPTED / OWNER_FINAL_SIGNOFF_PENDING / IMPLEMENTATION_NOT_STARTED`。
+**正式状态：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。
 
-- 唯一正式入口：[PDW-01入口V1.4](tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)
+- 唯一正式入口：[PDW-01入口V1.5](tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)
 - 唯一HOME主体基线：[CEI全工作面继承整合原型（内嵌HOME V1.8.3）](tasks/research/CEI-01/prototypes/墨痕_全工作面继承整合_HTML原型_明亮雅致版.html)
 - PDW-00全局约束：[PDW-00正式入口V0.9](tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md)
-- **唯一当前交付预览/最终验收对象：** [PDW-01 HOME V0.3可操作HTML](tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html)
-- V0.3提交：`86a7567e2e19575753589ac6bea6b1b4d6d567d4`；Blob SHA：`77738a04b25a8364194adddf17a571eaefe88ce3`。
-- V0.1/V0.2保留为历史迭代记录，不再作为当前预览、交付或验收版本。
-- V1.8.3主体保留六种发现视角（另有“漫游全部”总览）、27条设计数据、横向连续轨道、多尺度卡片、自动流动/暂停、附近线索浮层、HOME→EXP交接及返回锚点；全局导航、移动端底栏、页尾和唯一墨痕服务主体由PDW-00统一承载。
-- 静态源码与iframe装载修复核验：PASS。Owner原型体验：阶段性认可，非最终签收。
-- 浏览器真实加载/控制台/渲染与交互、多视口、触屏、键盘/屏幕阅读器、系统减少动态偏好运行时变化：均为NOT_RUN；真实EXP、Agent、账户/角色/权限及生产数据：NOT_RUN / OUT_OF_SCOPE。
-- 本轮未修改HOME或其他业务页面代码、API、数据库、Schema、数据、RLS/权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产资格；未启动任何页面施工。
-- **唯一下一步：** 等待Owner对PDW-01五层交接包作明确最终签收。签收后仅启动PDW-02 Studio设计；不得启动HOME施工。PDW-00至PDW-05全部签收后仍须经过阶段B统一工程交接审查及阶段C Owner明确施工授权。
+- **唯一交付及Owner体验验收原型：** [PDW-01 HOME V0.3可操作HTML](tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html)
+- V0.3提交：`86a7567e2e19575753589ac6bea6b1b4d6d567d4`；Blob SHA：`77738a04b25a8364194adddf17a571eaefe88ce3`。V0.1/V0.2仅作历史记录。
+- Owner原型效果验收：认可。五层交付材料、技术文件、工程映射、版本路径与验证边界：执行方自检PASS。
+- 浏览器真实运行/交互、多视口、触屏、键盘/屏幕阅读器、系统减少动态偏好运行时变化：NOT_RUN；真实EXP、Agent、账户/角色/权限及生产数据：NOT_RUN / OUT_OF_SCOPE。
+- 未修改HOME或其他业务页面代码、API、数据库、Schema、数据、RLS/权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产资格。
+- **下一步：** PDW-01已关闭，PDW-02 Studio设计前置条件已满足，可按PLAN V1.15启动。不得启动HOME施工；PDW-00至PDW-05全部签收后仍须阶段B统一工程交接审查及阶段C Owner明确施工授权。
 
 ### PDW-02｜Studio工作空间结构重构
-状态：NOT_STARTED / WAITING_PDW00_AND_PDW01。原自检和设计交付作为历史输入；新结构重构尚未启动。
+状态：NOT_STARTED / READY_TO_START。PDW-00已签收，PDW-01已正式关闭；设计启动前置条件满足。按唯一入口V0.5执行，不得预设旧三栏布局，不得施工业务代码。
 
 唯一入口：[PDW-02 Studio工作空间重构正式入口V0.5](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
-
-PDW-00正式入口保留既有Agent专项和沪上经纬研究依据，不再另设并列方向裁决文件。
-
-PDW-02仅承担Studio工作空间结构重构。其前置为PDW-00完成及PDW-01继承性完善签收；不再包含全局体验底座设计。详细标准见PDW-02正式入口和PLAN V1.15 §6。
-
-原型：[完整可操作Studio工作空间](tasks/implementation/PDW/prototypes/PDW-02_Studio_完整创作工作空间_可操作原型.html)。历史SVG概念图仅作归档，不再更新或验收。
-
-等待Owner实际体验与签收；未签收前不得标记CLOSED / OWNER_APPROVED。
 
 ### PDW-03—PDW-05
 均为NOT_STARTED。必须等待PDW-02 CLOSED / OWNER_APPROVED后，才可启动PDW-03 EXP；不得提前设计EXP、Admin或个人空间。
@@ -62,11 +52,11 @@ PDW-02仅承担Studio工作空间结构重构。其前置为PDW-00完成及PDW-0
 
 ## 4. 下一步
 
-- **当前唯一断点：PDW-01最终Owner签收待确认。** V0.3是唯一当前预览和验收对象；五层交付材料自检完成，Owner已阶段性认可原型效果。执行方已将版本、路径、状态和提交引用同步至PLAN V1.15、PDW-01正式入口及progress。等待Owner明确最终签收，不将阶段性认可提前记为OWNER_APPROVED。
-- **Owner最终签收后：** 将PDW-01更新为`DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`，随后依据PLAN V1.15 §6.1.2启动PDW-02 Studio设计。
-- **施工阶段门保持不变：** PDW-01签收不授权HOME施工。PDW-00至PDW-05全部逐包签收后进入阶段B全平台统一工程交接审查；Owner签署统一工程实施基线并另行明确授权后，才进入阶段C PDW专项施工。
-- **未执行验证：** 浏览器、多视口、触屏、键盘/屏幕阅读器及减少动态偏好运行时测试保持NOT_RUN；真实Agent、EXP、权限和生产服务测试不属于本轮原型交付PASS。
-- P0/P1业务和Schema问题继续归M5原施工主线，需按其自身授权处理；PDW-01收口不修改业务代码、数据库、RLS、CI、部署或生产资格。
+- **PDW-01：** 已正式关闭。Owner仅对V0.3原型效果验收并已认可；五层技术交付材料由执行方自检PASS，不再要求Owner审阅技术文件。
+- **当前下一工作包：PDW-02 Studio工作空间结构重构设计。** PDW-00与PDW-01前置条件均已满足；PDW-02状态为`NOT_STARTED / READY_TO_START`，按其唯一正式入口V0.5启动。
+- **施工阶段门保持不变：** PDW-01签收/关闭不授权HOME施工。PDW-00至PDW-05全部逐包签收后进入阶段B全平台统一工程交接审查；Owner签署统一工程实施基线并另行明确授权后，才进入阶段C PDW专项施工。
+- **未执行验证：** PDW-01浏览器、多视口、触屏、键盘/屏幕阅读器及减少动态偏好运行时测试保持NOT_RUN；真实Agent、EXP、权限和生产服务测试不属于本轮原型交付PASS。
+- P0/P1业务和Schema问题继续归M5原施工主线，PDW-01关闭不修改业务代码、数据库、RLS、CI、部署或生产资格。
 
 ## 5. 既有历史审计入口
 
@@ -76,7 +66,7 @@ PDW-02仅承担Studio工作空间结构重构。其前置为PDW-00完成及PDW-0
 - 2026-11-28 Owner反馈后补强：修复全局导航事件绑定；移除顶部“体验轻提示”，将其归位为墨痕呈现状态；把墨痕状态分为呈现、交互、任务三个独立状态轴及用户控制偏好。最新原型与正式入口已更新，等待Owner复验；真实浏览器验收仍NOT_RUN。
 
 
-## PDW-01最终交付收口状态（2026-11-29）
+## PDW-01正式关闭状态（2026-11-29）
 
-V0.3是唯一当前预览及验收对象；V0.1/V0.2仅作历史迭代记录。Owner已阶段性认可V0.3原型效果，PDW-01最终Owner签收待明确确认。静态源码/iframe装载修复核验PASS；浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细交付、五层一致性自检及签收记录见PDW-01正式入口V1.4 §27。不得提前关闭PDW-01或启动PDW-02；不得启动HOME施工。
+PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交付材料由执行方自检PASS。V0.3为唯一交付原型，V0.1/V0.2仅作历史。浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细记录见PDW-01正式入口V1.5 §27。PDW-02设计前置条件满足，当前状态NOT_STARTED / READY_TO_START；HOME施工仍冻结。
 
