@@ -1031,7 +1031,7 @@ EXP必须按自身consumer/purpose/scope/action重新核验资格；HOME视觉�
 | 设计规范层 | HOME定位、用户旅程、HOME-00—08、内容关系、视觉、响应式与无障碍 | 本入口§15 |
 | 组件与行为契约层 | 全局继承、页面组件职责、交互、Agent、EXP、异常状态 | 本入口§16 |
 | 设计—工程映射层 | 真实main源码、现有能力、差距、KEEP/ADAPT/REPLACE/ADD/DEFER和验收条件 | 本入口§17 |
-| 可操作HTML原型层 | 完整HOME整页、全局壳层继承、交互、状态、桌面/移动布局；Blob SHA `b8b7e3c306d09656d055bd9e573e2f5a24a137eb` | tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html |
+| 可操作HTML原型层 | 完整HOME整页、全局壳层继承、交互、状态、桌面/移动布局；Blob SHA `22c6fd6cf1bb8ac864d1fd2f30023129f4016b9e` | tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html |
 | 工程实施与验收层 | 施工边界、实施顺序、正反向验收、Owner体验任务和失败判据 | 本入口§18.2—18.5 |
 
 本轮只新增一份完整HOME HTML原型；设计规范、组件契约、映射、验收和状态均集中在本唯一入口，不另建重复文档。
