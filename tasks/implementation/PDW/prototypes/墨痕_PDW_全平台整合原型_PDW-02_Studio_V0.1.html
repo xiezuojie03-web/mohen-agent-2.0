@@ -346,29 +346,38 @@ function p2Asset(base,index,kind,title,source,dependency,extra){
  const projectId=p2uid(base+50),ownerId=p2uid(base+51),taskId=p2uid(base+70);
  const rights={...(source?.rights_by_action||{})};
  const allAllowed=Object.keys(rights).length===9&&Object.values(rights).every(v=>v==="allowed");
+ const persistenceMode=kind==="director_plan"?"DIRECTOR_PLAN_SERVICE":kind==="work_revision"?"PUBLICATION_WORK_REVISION":kind==="media_selection"?"MEDIA_CANDIDATE_CATALOGUE":"STUDIO_ASSET_REGISTRY";
+ const registryBacked=persistenceMode==="STUDIO_ASSET_REGISTRY";
  const payload={schema:"mohen.studio-asset.v1",title,summary:extra||"项目内工作记录；正式资格与复用状态以服务端回执为准.",
   consent:kind==="consented_feedback"?true:undefined,withdrawal_allowed:kind==="consented_feedback"?true:undefined};
- return {asset_id:assetId,project_id:projectId,asset_kind:kind,current_revision_id:revisionId,
+ const canonicalBinding=kind==="director_plan"?"public.director_plans + /api/studio/director-plans":
+  kind==="work_revision"?"publication.work_revisions（正式正文唯一权威）":
+  kind==="media_selection"?"public.assets媒资候选 + media-candidates；media-selection POST 当前返回HOLD":
+  "studio.asset_heads + studio.asset_revisions";
+ return {demo_only:true,registry_backed:registryBacked,persistence_mode:persistenceMode,
+  asset_id:assetId,project_id:projectId,asset_kind:kind,current_revision_id:revisionId,
   revision_id:revisionId,revision_no:1,supersedes_revision_id:null,actor_id:ownerId,workspace_id:"studio",origin_kind:"human",
   epistemic_class:kindEpistemic[kind],payload,payload_storage_ref:null,payload_format:"application/json",
   content_hash:"cafe"+String(base+index).padStart(12,"0")+"babe".repeat(12),
-  content_state:index%4===0?"SNAPSHOTTED":"WORKING",
-  access_state:rights.access_view==="allowed"?"AUTHORIZED":"RESTRICTED",
-  freshness_state:allAllowed?"CURRENT":(index%5===0?"STALE":"UNKNOWN_DEPENDENCY"),
-  validation:{status:allAllowed?"PASS":"UNASSESSED",rule_version:null,findings:[]},
-  source_refs:source?[{type:"private_original",id:source.original_id},
+  content_state:registryBacked?(index%4===0?"SNAPSHOTTED":"WORKING"):"CANONICAL_REFERENCE",
+  access_state:registryBacked?(rights.access_view==="allowed"?"AUTHORIZED":"RESTRICTED"):"NOT_APPLICABLE",
+  freshness_state:registryBacked?(allAllowed?"CURRENT":(index%5===0?"STALE":"UNKNOWN_DEPENDENCY")):"NOT_APPLICABLE",
+  validation:{status:kind==="media_selection"?"HOLD":registryBacked?(allAllowed?"PASS":"UNASSESSED"):"NOT_APPLICABLE",rule_version:null,findings:[]},
+  source_refs:registryBacked&&source?[{type:"private_original",id:source.original_id},
    {type:"source_version",id:source.source_version_id,revision:source.checksum_sha256}]:[],
-  formal_l_refs:[],dependency_refs:dependency?[{type:"asset_revision",id:dependency.revision_id}]:[],
+  formal_l_refs:[],dependency_refs:registryBacked&&dependency?[{type:"asset_revision",id:dependency.revision_id}]:[],
   rights_by_action:rights,permission_scope:{project_id:projectId,purpose:"studio_research_context"},
   origin_task_id:taskId,origin_task_snapshot:{task_id:taskId,checkpoint:{studio:{project_id:projectId}}},
   provenance:{origin_kind:"human",fixture:"PDW-02-local-demo"},delegation_id:null,external_receipt_id:null,tool_model_version:null,
   idempotency_key:p2uid(base+800+index),correlation_id:p2uid(base+900+index),
-  use_events:[{project_id:projectId,asset_revision_id:revisionId,actor_id:ownerId,consumer:"agent",
+  use_events:registryBacked?[{project_id:projectId,asset_revision_id:revisionId,actor_id:ownerId,consumer:"agent",
    purpose:"studio_research_context",requested_action:"access_view",rights_decision_ref:"demo:rights-decision",
-   created_at:"2026-11-29T09:00:00.000Z"}],
-  payload_summary:extra||"项目内工作记录；正式资格和复用状态仍以服务端当前回执为准。",
-  canonical_binding:["director_plan","media_selection","work_revision"].includes(kind)
-   ?(kind==="work_revision"?"publication.work_revisions":"既有正式导演/媒资对象"):"studio.asset_heads + studio.asset_revisions",
+   created_at:"2026-11-29T09:00:00.000Z"}]:[],
+  payload_summary:extra||"项目内工作记录；正式资格和复用状态仍以服务端当前回执为准.",
+  canonical_binding:canonicalBinding,
+  selection_state:kind==="media_selection"?"HOLD":null,
+  selection_reason:kind==="media_selection"?"media_selection_requires_current_rights_and_revision_binding":null,
+  catalogue_state:kind==="media_selection"?"REGISTERED_CANDIDATES":null,
   consent:kind==="consented_feedback"?{consent:true,withdrawal_allowed:true}:null};
 }
 function p2MakeProject(config){
@@ -413,6 +422,9 @@ function p2MakeProject(config){
   {id:"REV-02",revision_no:2,label:"V2 · 修订",created:"演示时间 · 10:45",segments:p2clone(segments)}
  ];
  versions.forEach((v,i)=>{v.revision_id=p2uid(base+150+i);v.work_id=workId;v.title=config.workTitle;v.description=config.goal;v.status="draft";v.created_at=i===0?"2026-11-29T09:20:00.000Z":"2026-11-29T10:45:00.000Z";v.content={director_source:{plan_id:directorPlanId,selected:"A",project_id:projectId,delegation_id:delegationId,root_task_ref:"task:"+taskId,research_snapshot_hash:"a1b2c3d4".repeat(8)},beats:v.segments.map((s,j)=>({kind:"narration",title:s.title,narration:s.text,visual:"",directorTimecodeMs:j*30000,source_refs:s.refs}))};});
+ const planAsset=assets.find(a=>a.asset_kind==="director_plan");if(planAsset)planAsset.canonical_plan_id=directorPlanId;
+ const workAsset=assets.find(a=>a.asset_kind==="work_revision");if(workAsset){workAsset.canonical_work_id=workId;workAsset.canonical_revision_id=versions[1].revision_id;}
+ const mediaAsset=assets.find(a=>a.asset_kind==="media_selection");if(mediaAsset){mediaAsset.catalogue_state="REGISTERED_CANDIDATES";mediaAsset.selection_state="HOLD";mediaAsset.selection_reason="media_selection_requires_current_rights_and_revision_binding";}
  const persistedStatus=config.status==="RUNNING"?"running":config.status==="WAITING_USER"?"hold":"hold";
  const eventRows=config.events.map((ev,i)=>({event_id:p2uid(base+80+i),task_id:taskId,stage:"D0"+(i+1),event:"research_progress",payload:{title:ev.title,detail:ev.detail},created_at:"2026-11-29T09:"+String(12+i*8).padStart(2,"0")+":00.000Z",time:ev.time,title:ev.title,detail:ev.detail}));
  const directorPlan={plan_id:directorPlanId,owner_user_id:ownerId,project_id:projectId,delegation_id:delegationId,root_task_ref:"task:"+taskId,research_snapshot_hash:"a1b2c3d4".repeat(8),research_source_refs:sources.map(s=>({type:"source_version",id:s.source_version_id,revision:s.checksum_sha256})),brief:config.brief,finding:{historicalQuestion:config.brief,understandingDelta:config.goal},plan_a:{angle:config.planA,points:[config.planASummary]},plan_b:{angle:config.planB,points:[config.planBSummary]},selected:"A"};
@@ -651,13 +663,15 @@ function p2EvidenceDetail(e){
  '<p class="p2-muted">当前证据资格：UNASSESSED。原件字节、版本、locator与逐字证据链必须一致；不能把L1定位候选当作L2已核验事实。</p><button class="p2-button secondary" data-action="back-evidence">返回证据列表</button>';
 }
 function p2AssetDetail(asset){
- return '<div class="p2-card-kicker">STUDIO ASSET · '+p2Esc(asset.asset_kind)+'</div><h3>'+p2Esc(asset.title)+'</h3><span class="p2-pill">revision '+asset.revision_no+'</span><span class="p2-pill">'+p2Esc(asset.epistemic_class)+'</span>'+
- '<div class="p2-meta-grid"><div class="p2-meta-cell"><small>project_id</small><strong>'+asset.project_id+'</strong></div><div class="p2-meta-cell"><small>asset_id</small><strong>'+asset.asset_id+'</strong></div><div class="p2-meta-cell"><small>revision_id</small><strong>'+asset.revision_id+'</strong></div><div class="p2-meta-cell"><small>origin_task_id</small><strong>'+asset.origin_task_id+'</strong></div><div class="p2-meta-cell"><small>actor_id</small><strong>'+asset.actor_id+'</strong></div><div class="p2-meta-cell"><small>content_hash</small><strong>'+asset.content_hash+'</strong></div><div class="p2-meta-cell"><small>content_state</small><strong>'+asset.content_state+'</strong></div><div class="p2-meta-cell"><small>access_state</small><strong>'+asset.access_state+'</strong></div><div class="p2-meta-cell"><small>freshness_state</small><strong>'+asset.freshness_state+'</strong></div><div class="p2-meta-cell"><small>validation.status</small><strong>'+asset.validation.status+'</strong></div></div>'+
+ const useEvent=asset.use_events?.[0];
+ return '<div class="p2-card-kicker">STUDIO ASSET TYPE · '+p2Esc(asset.asset_kind)+'</div><h3>'+p2Esc(asset.title)+'</h3><span class="p2-pill">'+p2Esc(asset.persistence_mode)+'</span><span class="p2-pill">'+p2Esc(asset.epistemic_class)+'</span>'+
+ '<div class="p2-meta-grid"><div class="p2-meta-cell"><small>project_id</small><strong>'+asset.project_id+'</strong></div><div class="p2-meta-cell"><small>演示引用 asset_id</small><strong>'+asset.asset_id+'</strong></div><div class="p2-meta-cell"><small>演示引用 revision_id</small><strong>'+asset.revision_id+'</strong></div><div class="p2-meta-cell"><small>origin_task_id</small><strong>'+asset.origin_task_id+'</strong></div><div class="p2-meta-cell"><small>actor_id</small><strong>'+asset.actor_id+'</strong></div><div class="p2-meta-cell"><small>content_hash</small><strong>'+asset.content_hash+'</strong></div><div class="p2-meta-cell"><small>content_state</small><strong>'+asset.content_state+'</strong></div><div class="p2-meta-cell"><small>access_state</small><strong>'+asset.access_state+'</strong></div><div class="p2-meta-cell"><small>freshness_state</small><strong>'+asset.freshness_state+'</strong></div><div class="p2-meta-cell"><small>validation.status</small><strong>'+asset.validation.status+'</strong></div></div>'+
  '<h3>source_refs</h3><div class="p2-ref-list">'+asset.source_refs.map(r=>'<span class="p2-ref">'+p2Esc(r.type)+' · '+p2Esc(r.id)+(r.revision?' @ '+p2Esc(r.revision):'')+'</span>').join("")+'</div>'+
  '<h3>dependency_refs</h3><div class="p2-ref-list">'+asset.dependency_refs.map(r=>'<span class="p2-ref">'+p2Esc(r.type)+' · '+p2Esc(r.id)+'</span>').join("")+'</div>'+
  '<h3>rights_by_action</h3><div class="p2-ref-list">'+Object.keys(asset.rights_by_action).map(k=>'<span class="p2-ref">'+k+': '+asset.rights_by_action[k]+'</span>').join("")+'</div>'+
- '<p>'+p2Esc(asset.payload_summary)+'</p><p class="p2-muted">最近用途回执（演示）：'+asset.use_events[0].consumer+' / '+asset.use_events[0].purpose+' / '+asset.use_events[0].requested_action+'。真实用途记录为append-only use_events，空记录不代表自动获准复用。</p>'+
- '<p class="p2-muted">正式绑定：'+p2Esc(asset.canonical_binding)+'。这些演示ID不对应生产数据库记录。</p><button class="p2-button secondary" data-action="back-assets">返回13类资产</button>';
+ (asset.selection_state?'<p class="p2-warning">媒资状态：'+p2Esc(asset.catalogue_state)+' / '+p2Esc(asset.selection_state)+'。原因：'+p2Esc(asset.selection_reason)+'。当前候选登记不等于正式选择。</p>':'')+
+ '<p>'+p2Esc(asset.payload_summary)+'</p><p class="p2-muted">'+(useEvent?'最近用途回执（演示）：'+useEvent.consumer+' / '+useEvent.purpose+' / '+useEvent.requested_action+'。':'该对象走专属正式服务/目录路径，不伪造studio.use_events记录。')+'</p>'+
+ '<p class="p2-muted">正式绑定：'+p2Esc(asset.canonical_binding)+'。演示引用ID不对应生产数据库记录。'+(asset.canonical_plan_id?' canonical plan_id: '+p2Esc(asset.canonical_plan_id):'')+(asset.canonical_work_id?' canonical work_id: '+p2Esc(asset.canonical_work_id):'')+(asset.canonical_revision_id?' canonical revision_id: '+p2Esc(asset.canonical_revision_id):'')+'</p><button class="p2-button secondary" data-action="back-assets">返回13类资产</button>';
 }
 function p2RenderDrawer(){
  const p=p2Active(),content=document.getElementById("p2DrawerContent");
