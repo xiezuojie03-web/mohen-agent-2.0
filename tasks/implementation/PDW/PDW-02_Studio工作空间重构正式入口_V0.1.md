@@ -806,6 +806,8 @@ V0.3采用单一父HTML外壳，HOME内容通过iframe的srcdoc载入；父页�
 
 tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html
 
+当前Blob SHA：b5d45f6877dc9631f445c9755a96af4f6e532512；最近交互修订提交：af250579088dab3f6b8e56c34358751b200ad8b3。
+
 该文件由PDW-01 V0.3直接继承形成，包含HOME和Studio两个工作面，使用同一全局导航切换。不得另将旧Studio独立原型作为本轮Owner交付入口。
 
 旧Studio独立原型 PDW-02_Studio_完整创作工作空间_可操作原型.html 降为历史设计参考，不再作为本轮交付或Owner体验入口。
@@ -835,6 +837,7 @@ tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Stud
 | Studio无独立Agent | STATIC PASS | Studio不新增Agent组件；使用外层全局Agent入口 |
 | 关键交互结构 | STATIC PASS | 项目、委托、研究、抽屉、导演方案、编辑、版本、预检等控件存在 |
 | 父页面JavaScript语法 | PASS | V8 Function构造静态编译通过；未执行浏览器交互 |
+| HOME srcdoc内嵌JavaScript语法 | PASS | 从继承的homeSource提取后独立静态编译通过；未改变HOME脚本内容 |
 | HTML DOM完整性/浏览器渲染 | NOT_RUN | 未运行真实浏览器DOM解析与视觉检查 |
 | HOME/Studio导航点击与状态保持 | NOT_RUN | 未进行浏览器实际点击 |
 | 桌面/平板/移动端视口 | NOT_RUN | 仅完成响应式CSS静态检查 |
