@@ -32,7 +32,7 @@
 
 - **唯一正式入口：** [PDW-02 Studio工作空间重构正式入口V0.9](tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md)。
 - **唯一Owner体验原型：** [PDW-00—PDW-02全平台整合原型V0.2体验修订](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html)。
-- **当前原型Blob SHA：** bd765fd84c4fea275d6fd96a7b9a1b06d7c581d6；原型最新提交：76c5540144c1588cd7e897165fc779e4f3c96bfe。
+- **当前原型Blob SHA：** ebeaa4c972c6f1e3dcaf99c61f32ca51ed5e0757；原型最新提交：8136141d27247bee9cc4c3bdc950868dafec93ea。
 - **设计补强：** 视口优先与稳定舞台；用户必须看到/按需查看/幕后执行三级可见性；墨痕对话历史与创作舞台职责分离；结构化决策摘要关联；安静在场/轻提示/展开对话；新增Owner验收O10—O13。
 - **原型交互：** 桌面视口固定舞台布局、阶段切换不再调用scrollIntoView；墨痕面板显示项目情境和本地演示对话历史；舞台关键操作形成按Project隔离的对话历史决策摘要；项目切换不串用对话历史；响应式规则已补入。全部为本地演示，不调用真实Agent/API/数据库/Provider/D-L-G。
 - **原有能力继承：** 两个独立项目夹具、五阶段旅程、来源/证据/权利追溯、13类资产、作品编辑/差异/恢复、状态情境、媒资HOLD、交付HOLD/PASS及HOME V1.8.3继承继续保留。
