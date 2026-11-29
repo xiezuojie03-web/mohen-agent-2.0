@@ -3,7 +3,7 @@
 > 正式入口编号：PDW-02-20261127-01  
 > 现行内容版本：V1.0（新增五阶段创作管控关口、用户决策清单、舞台信息密度与墨痕全局优先/并列浮动模式）  
 > 历史首轮工程只读审查基线：GitHub main 7ebacda9a9c3f718778462b87c2d8fad21006e5f；历史继承核验基线：main@99f004c99cff2003917f6321061b68d38cd8d486
-> 本轮定向补强执行起始基线：main@d28b3f98c622fa84a7bf15f7f50f1db469ba9045；本轮最终原型Blob SHA：5e6654cbfb11573c431741591c925fae82795252；原型最新提交：7979b6e7328e378adf5fd50cfefe7914dd10e10a  
+> 本轮定向补强执行起始基线：main@d28b3f98c622fa84a7bf15f7f50f1db469ba9045；本轮最终原型Blob SHA：5d5befb2c47039f3b83c3fbc31f49d3553db78b1；原型最新提交：7aef47b42efb31e6a93022ff96ca59adf713ab42  
 > 审查日期：2026-11-29（本轮源码复核与原型定向补强）  
 > 原自检诊断状态：**PASS_WITH_GAPS / OWNER_REVIEW_REQUIRED**  
 > PDW-02整体状态：**DESIGN_REVIEW / OWNER_REVIEW_REQUIRED**  
