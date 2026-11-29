@@ -565,3 +565,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 固定并列模式仅在Studio启用；从浮动模式切换并列时清除旧定位样式，避免右侧固定面板位置偏移。
 - 最终原型Blob SHA：5d5befb2c47039f3b83c3fbc31f49d3553db78b1；文件内容提交：7aef47b42efb31e6a93022ff96ca59adf713ab42。
 - 最终全量内联JavaScript语法解析PASS；静态结构检查：U0—U4编号完整、无G0—G4旧编号、全局视野优先且不会被局部情境覆盖、并列仅Studio、自由拖动事件存在、交付HOLD禁用提交。真实浏览器仍NOT_RUN。
+
+
+---
+
+## 2026-11-29｜PDW-02正式收口与PDW-03准入
+
+- **Owner指示：** Owner确认Studio原型暂时认可，要求按MAB施工计划完成PDW-02任务收口；技术文档与工程映射由执行方全面自检，若需要改变原型效果须先提交Owner审核。
+- **现行计划：** MAB PLAN由V1.18升级V1.19。未修改§6.1.1五层交付契约及§6.1.2阶段A/B/C门禁；只同步PDW-02正式状态、有效原型基线和PDW-03准入状态。
+- **唯一原型基线：** `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html`；Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`；提交 `104f890ae72e176327f405e35c220c62a0b3df4d`。Studio文件版本V0.2，整合外壳标题版本V0.4。
+- **技术自检：** 设计规范§24、组件/行为契约§25、工程映射§22/§26、HTML原型§27、工程实施与验收§28—§30五层材料齐备；与PLAN V1.19 §6.1.1、PDW-00 V0.9及PDW-01 V1.5继承边界核对一致。V0.2文件SHA复核、HTML标签栈、内联JavaScript语法、五阶段渲染入口、全局墨痕唯一宿主、交付HOLD保护、响应式/减少动态效果静态规则PASS。
+- **NOT_RUN：** 真实浏览器渲染/DOM/点击、多视口、键盘、读屏、触屏、真实Agent/API/DB/权限及Admin/M5/WATCH端到端均未执行；已明确保留，不将静态检查冒充运行PASS。
+- **原型效果处理：** 本轮未修改V0.2原型，不改变Owner暂时认可的视觉与交互效果；未发现需要提交Owner审阅的原型修改项。
+- **工程范围：** 仅更新PLAN、PDW-02正式入口、CURRENT和本progress；未修改Studio业务代码/API/数据库/Schema/RLS/Agent Runtime/D-L-G/Runner/Registry/Admin/WATCH实现、CI、部署或生产资格。
+- **正式状态：** PDW-02 = `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。关闭仅代表设计交付与工程交接准备完成，不代表真实运行、M5生产闭环或生产发布验收通过。
+- **下一步：** PDW-03 EXP设计研究依赖已满足，状态为`NOT_STARTED / READY_TO_START`；可按PLAN V1.19 §6唯一顺序启动。PDW-04/05仍须等待前序签收；PDW全工作面仍须阶段B统一工程交接审查及阶段C Owner明确授权后才能施工。
