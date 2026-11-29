@@ -278,8 +278,9 @@
 .agent-context-label{font-size:9px;color:#8b9991;letter-spacing:.08em;margin:10px 1px 0}
 #agentPanel .context{margin:5px 0 9px}
 #agentPanel #agentRoleNote{margin:5px 1px 10px;font-size:10px;line-height:1.55;color:#89968e}
-#agentDragHandle{cursor:grab;touch-action:none}
-#agentDragHandle:active{cursor:grabbing}
+#agentDragHandle{cursor:default;touch-action:pan-y}
+#agentPanel.floating #agentDragHandle{cursor:grab;touch-action:none}
+#agentPanel.floating #agentDragHandle:active{cursor:grabbing}
 #agentPanel.docked{display:none;position:fixed;top:72px;right:0;bottom:46px;left:auto;width:var(--agent-dock-width,380px);max-height:none;height:auto;border-radius:16px 0 0 16px;z-index:55;box-shadow:-12px 0 32px #193e3518}
 #agentPanel.docked.open{display:flex}
 #agentPanel.docked .agent-body{flex:1;min-height:0}
