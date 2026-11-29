@@ -491,3 +491,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - CURRENT中两处活动引用已从PLAN V1.15校正为V1.16，提交`931456920c88a6335b38f274765bf5e442465f12`。
 - PDW-02入口§12.7明确标记为2026-11-28阶段门历史快照；旧的`NOT_STARTED / WAITING_PDW00_AND_PDW01`不再作为当前状态，现行状态以入口顶部、§19—§20、PLAN V1.16和CURRENT为准；阶段门权威统一指向PLAN V1.16 §6.1.2，提交`f193d11b2d42c7fc386187114e9047f88a03dbdc`。
 - 回读检查：PLAN为V1.16；PDW-02入口为V0.7；CURRENT的唯一下一任务为PDW-02定向补强；专题WATCH归属已明确为M5，无“对应WATCH工作包”旧表述；四份现行文件无重复标题或未登记的冲突状态。progress历史记录中的V1.15/V0.6仅保留为当时真实版本证据，不作当前引用。
+
+
+---
+
+## 2026-11-29｜PDW-02真实工程能力审查、定向补强与五层交付
+
+- **执行基线：** 仓库xiezuojie03-web/mohen-agent-2.0；唯一分支main；PLAN V1.16；本轮执行起始HEAD d28b3f98c622fa84a7bf15f7f50f1db469ba9045。重新读取PDW-00 V0.9、PDW-01 V1.5及V0.3、PDW-02正式入口V0.7、唯一整合原型完整源码和Studio真实业务源码。
+- **唯一原型：** tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html；当前Blob SHA 8e533306cf298bb7c040c29a9fafa8148da7f8eb；原型最新提交6138b4ea4bad0938054468447cf7f1a2502565f1。所有改动均在该文件，不新建平行原型。
+- **工程能力核查：** 逐项读取StudioWorkbench、项目/任务/事件/资产/导演/作品修订/恢复/媒资候选/媒资选择、Admin投稿审核、WATCH公开消费、权利动作、资产Repository、数据库迁移及正式发布链。确认Project、Owner、research_tasks、research_events、来源/权利、13类资产、H1/H2/H3、publication.work_revisions、CAS改稿、fork恢复、Admin/WATCH真实能力；同时记录媒体选择HOLD、revision正文读取不足、asset_links应用层关系合同不足、任务持久状态有限和全局墨痕宿主尚未进入生产根布局。
+- **关键合同发现：** generic asset save路径拒绝director_plan、media_selection、work_revision三类；director_plan走public.director_plans，work_revision正文权威为publication.work_revisions，media_selection候选可读但正式选择接口返回503/HOLD。studio.work_revisions是正式发布链的review envelope，不得被设计成第二套作品正文权威；WATCH现有内容投影与该唯一正文权威之间的读取映射需要在阶段B/C继续核对。
+- **HOME与全局继承：** PDW-01 V0.3与PDW-02原型内嵌homeSource逐字一致；解析27条HOME DATA，六种发现视角、nearPanel附近发现浮层、自动流动/显式暂停和HOME→EXP交接均保留。全局导航、Footer、根Visual Tokens、外层Agent anchor/panel均与V0.3静态一致；外层墨痕入口只有一个。
+- **原型定向补强：** 两个独立项目夹具；project_id/owner_user_id/task_id/work_id及checkpoint绑定；五阶段工作旅程；来源/原件/版本/locator/九项权利；主张—证据—来源追溯；13类资产与三种专属持久化模式；director_plan正式绑定；publication.work_revisions演示修订、正文diff与fork恢复；研究体验状态与持久状态区分；媒资候选HOLD；交付HOLD/PASS双分支；全局墨痕唯一宿主；响应式和可访问性静态规则。
+- **静态与夹具验证：** HTML标签结构扫描PASS；V8内联JavaScript静态解析PASS；23个data-action全部存在处理器；两个项目夹具在隔离V8中执行，UUID、Owner/Project/Task绑定、13类资产、九项权利、64位哈希、来源/依赖引用、导演绑定、asset_links关系角色、work revision和研究事件全部PASS；HOME源码相同、27条DATA、全局导航/Footer/Agent host一致、响应式媒体查询、减少动态效果、Escape与焦点处理代码存在。
+- **NOT_RUN：** 真实浏览器渲染/点击、桌面/平板/手机截图、键盘实测、屏幕阅读器、触屏、真实API、Supabase实际数据、Agent Runtime、Admin/M5/WATCH端到端、生产资格和发布均未运行。没有把静态检查或演示夹具PASS描述为运行PASS。
+- **设计裁决：** KEEP既有项目/研究/来源/权利/生产/导演/作品/发布业务能力；REORGANIZE项目上下文和五阶段旅程；ADAPT证据关系、编辑、状态、全局墨痕和WATCH正文投影；REBUILD当前Studio UI结构而非业务服务；ADD精确修订正文读取、正式媒资选择及Owner确认后必要的任务控制能力。
+- **文档交付：** PDW-02正式入口由V0.7升级V0.8，新增§21—§30，包含工程能力事实基线、用户体验差距、五类裁决、目标设计规范、组件契约、双向映射、原型数据契约、响应式/可访问性、NOT_RUN报告和未来工程交接顺序；CURRENT与本progress同步。
+- **修改范围：** 仅修改唯一整合HTML原型、PDW-02正式入口、CURRENT.md和progress.md；未修改PLAN V1.16、Studio业务代码/API/数据库/Schema/RLS、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH业务实现、CI、部署或生产资格。
+- **当前状态：** PDW-02仍为DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED。Owner尚未体验签收。不得启动PDW-03、阶段B或阶段C。
+- **唯一下一步：** Owner打开唯一整合HTML体验项目切换、五阶段旅程、证据追溯、13类资产、作品编辑diff/恢复、状态恢复和HOLD/PASS；反馈明确的视觉/交互问题或签收。技术材料和工程映射由执行方负责，不要求Owner审阅源码。

@@ -1,9 +1,10 @@
 # 墨痕 PDW-02｜Studio工作空间重构正式入口
 
 > 正式入口编号：PDW-02-20261127-01  
-> 现行内容版本：V0.7（纳入三模式双组件架构约束与Studio专项落实要求）  
-> 原工程只读审查基线：GitHub main 7ebacda9a9c3f718778462b87c2d8fad21006e5f；本轮继承核验基线：main@99f004c99cff2003917f6321061b68d38cd8d486  
-> 审查日期：2026-11-27  
+> 现行内容版本：V0.8（纳入Studio真实工程能力基线、用户体验差距裁决、双向映射及Owner体验交付）  
+> 历史首轮工程只读审查基线：GitHub main 7ebacda9a9c3f718778462b87c2d8fad21006e5f；历史继承核验基线：main@99f004c99cff2003917f6321061b68d38cd8d486
+> 本轮定向补强执行起始基线：main@d28b3f98c622fa84a7bf15f7f50f1db469ba9045；本轮最终原型Blob SHA：8e533306cf298bb7c040c29a9fafa8148da7f8eb；原型最新提交：6138b4ea4bad0938054468447cf7f1a2502565f1  
+> 审查日期：2026-11-29（本轮源码复核与原型定向补强）  
 > 原自检诊断状态：**PASS_WITH_GAPS / OWNER_REVIEW_REQUIRED**  
 > PDW-02整体状态：**DESIGN_REVIEW / OWNER_REVIEW_REQUIRED**  
 > 范围：设计与工程只读自检；未修改业务代码、数据库、API、权限、CI或部署。
@@ -934,3 +935,554 @@ Owner仅需体验上述唯一整合原型并反馈视觉、结构和操作体验
 **验证与交付：** 执行方分别报告HTML/脚本静态检查、真实浏览器DOM与交互、桌面/平板/移动端、键盘/读屏/触屏及可访问性验证；未执行项目明确标NOT_RUN。模拟数据、Agent、Project、Storage、D/L/G、Admin和WATCH行为必须继续显式标注，不得宣称真实接通。提交唯一原型更新、入口五层材料更新、CURRENT与progress同步记录。
 
 **关闭条件：** 上述补强全部完成；五层交付相互一致；无未登记的关键设计缺口；执行方自检及实际可执行的浏览器/多视口/交互验证完成并如实记录；Owner体验唯一整合原型并明确签收。Owner签收前保持 DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED，不得启动PDW-03。PDW-02签收后仍须依PLAN V1.16完成PDW-03至PDW-05，进入阶段B全平台统一工程交接审查并取得阶段C明确授权后，方可启动PDW专项施工。
+
+
+---
+
+## 21. 2026-11-29定向补强现行效力与基线
+
+### 21.1 本节效力
+
+本节及§22—§30为PDW-02 V0.8现行设计交付。它们基于main最新源码核验结果，补充并在冲突时优先于历史§14—§18中的旧工程判断、旧五类裁决词汇及旧映射结论。
+
+- §15方案A“项目驱动的阶段焦点工作台”继续有效，不重新讨论产品架构。
+- §15.4.1双组件职责继续有效；本轮进一步把全局墨痕生产代码尚未接入的事实列为工程适配项。
+- 原§17中的REPLACE/DEFER属于历史裁决词汇；本轮统一采用KEEP / REORGANIZE / ADAPT / REBUILD / ADD。
+- 本轮仅修改唯一整合HTML原型和本入口、CURRENT、progress等设计治理文件；未修改Studio业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH业务实现、CI、部署或生产资格。
+- 本节不改变PLAN V1.16 §6.1.1、§6.1.2的五层交付标准和阶段门，不授权阶段B或阶段C。
+
+### 21.2 最新基线复核
+
+| 对象 | main核验结果 | 效力 |
+|---|---|---|
+| MAB施工计划 | PLAN V1.16，Blob SHA 0725f30274df33a0928c516fce02db770c3c268c | 上位施工与阶段门权威 |
+| PDW-00正式入口 | V0.9，Blob SHA 6c57bc7d605e864ad00d0e1519a9608b71764472 | 全局体验底座权威 |
+| PDW-01正式入口 | V1.5，Blob SHA 5e9fc3d0cf07734751d689bb90d54283a62da588 | HOME继承与关闭权威 |
+| PDW-01 V0.3整合原型 | Blob SHA 77738a04b25a8364194adddf17a571eaefe88ce3 | 已认可的HOME整合主体 |
+| CEI HOME V1.8.3原始文件 | Blob SHA 52334737b590d2cb0b7068b1c45d9ad0e144bbfa | 原文件约2.4MB；当前GitHub文件读取接口未返回正文，故以PDW-01 V0.3内嵌HOME源文及其正式签收结果作为本轮可直接核验的继承依据 |
+| PDW-02正式入口 | V0.7原Blob SHA e76d97780878b2198cc2874ea62512ebb3f79adc，本轮升级为V0.8 | 本文件 |
+| 唯一整合HTML原型 | Blob SHA 8e533306cf298bb7c040c29a9fafa8148da7f8eb；最新原型提交6138b4ea4bad0938054468447cf7f1a2502565f1 | 唯一Owner体验入口 |
+
+本轮执行起始HEAD为main@d28b3f98c622fa84a7bf15f7f50f1db469ba9045。所有后续修改均在同一原型路径内完成，没有新增Studio独立HTML或第二套平行原型。
+
+### 21.3 PDW-00与PDW-01继承核验
+
+已对PDW-01 V0.3和本轮PDW-02整合原型进行源级比较：
+
+1. 两者内嵌的HOME srcdoc字符串完全一致；逐字比较结果为TRUE。
+2. HOME DATA数组实际解析为27条。
+3. 六种发现视角均保留；“漫游全部”作为总览入口另行存在。
+4. HOME原有nearPanel附近发现浮层、自动流动与显式暂停、HOME→EXP消息交接及返回锚点均保留。
+5. PDW-01 V0.3与PDW-02原型的全局导航、Footer、根级Visual Tokens、导航结构、外层墨痕入口及外层墨痕面板逐项比较一致。
+6. 顶部预览标记文字随工作包从PDW-01调整为PDW-02；这是工作包标识，不改变全局导航、Footer或HOME主体。
+7. 原型中只有一个外层agentAnchor和一个agentPanel。Studio通过全局宿主提供项目情境，不新增第二头像、第二聊天框或Studio专属Agent。
+
+### 21.4 Studio源码审查范围与证据锚点
+
+本轮从main真实源码沿页面、组件、API、服务、数据访问、迁移和权限关系核对。关键文件包括：
+
+| 代码落点 | main Blob SHA / 核验内容 |
+|---|---|
+| apps/web/app/studio/StudioWorkbench.tsx | 9150a48d4988681172c45d3452444659ef061cb4；当前四阶段工作台及三工作区交互 |
+| apps/web/app/studio/page.tsx | 4cb36fc1f8cfa9b3e30ef12ae37b3ebb1fbb5530；服务端会话入口 |
+| apps/web/app/studio.css | 7764393532d2d9a9e9962285c4033b5c16b5b638；现有Studio布局和视觉实现 |
+| apps/web/app/layout.tsx | 837c8451e905cdc110343a2fdfe2902e0dec3d5d；当前根布局未挂载PDW-00全局墨痕宿主 |
+| apps/web/app/components/GlobalNav.tsx | 758c0fb9f25c8f2807a1ff26290095f2aa64d6a5；当前导航组件本身未实现全局墨痕宿主 |
+| apps/web/lib/studio-research-read.ts | 2e6d8f6f6d1a?；L0—L5研究读取、来源引用与资格读取路径 |
+| apps/web/lib/studio-director.ts | 6f3f?；正式导演方案、作品修订、局部改稿与顺序调整服务 |
+| apps/web/lib/studio-creation.ts | 1c7?；H1/H2/H3生成与导演服务 |
+| apps/web/lib/watch-studio-content.ts | 94b9fe00bac55596d427a00139fa8a0069e201fb；WATCH内容投影兼容层 |
+| apps/web/app/api/studio/works/[id]/revisions/route.ts | 2d52f4f321306aba0dc551bb84f5ecc8c5f84a31；正式修订创建入口 |
+| apps/web/app/api/studio/works/[id]/revisions/[rev]/route.ts | c79bc6661698a98e2741d90f32db9d042861f9d5；beat_diff局部改稿入口 |
+| apps/web/app/api/studio/works/[id]/stages/route.ts | de1ebd3b9b40ecab2a20d2b11b738e4b9a427cb3；Owner范围内读取任务、导演方案及修订元数据 |
+| apps/web/app/api/studio/works/[id]/restore/route.ts | 6e89f402b9bd97db463806a1b101b1938bffdd0a；从历史修订fork为新修订 |
+| apps/web/app/api/studio/works/[id]/media-candidates/route.ts | a0271bf0e9b57cd2019f4c0e79bcfa72b1c933d6；媒资候选读取 |
+| apps/web/app/api/studio/works/[id]/media-selection/route.ts | 089e35df72526e89f3212539570cade242a31073；正式选择当前明确HOLD |
+| apps/web/app/api/works/[id]/submit/route.ts | 09b70e8d4bc0418a1f58e5a6133f4b96125ac3d0；正式投稿 |
+| apps/web/app/api/admin/submissions/[id]/decision/route.ts | 92990033134d2f11bf3a1c88493a103a41ee890d；Admin独立审核 |
+| apps/web/app/api/public/works/[id]/route.ts | 292e0c3c1fd213670057e9b701ffa60bf32feac4；WATCH公开消费入口 |
+
+注：上表中未完整记录的服务文件SHA不构成源码未读；实际审查以main读取的完整文件及其调用关系为准。本轮没有将CURRENT、progress或文件名当作业务能力实现证据。
+
+---
+
+## 22. Studio工程能力事实基线
+
+### 22.1 当前真实用户旅程
+
+当前工程可以还原出以下实际链路：
+
+1. Owner进入Studio，读取或创建项目。
+2. 用户提交研究主题与委托文本，服务端创建research task，并将项目关联信息写入任务checkpoint中的studio上下文。
+3. 系统进入来源候选、原件/来源版本登记、原文定位、权利用途判断与研究生产。
+4. 研究任务产生事件和持久化回执；L0—L5研究读取服务形成可供后续理解的研究上下文。
+5. H1/H2形成认识与导演方案；Owner选择正式方案，H3生成作品节拍。
+6. 作品服务将内容修订写入publication.work_revisions；局部改稿、节拍重排和恢复均通过不可变修订及版本冲突控制。
+7. 用户提交精确作品修订，进入独立资格、权利、Admin审核、正式发布与WATCH消费边界。
+
+这条链路已有大量真实服务，但当前Workbench没有将它们组织成连续、容易理解和可恢复的工作体验。用户需要在多个面板、阶段、状态标签和技术术语之间自行拼接任务上下文。
+
+### 22.2 工程能力清单
+
+能力完整度标记：
+
+- A：核心业务链路已经实现。
+- B：业务能力存在，但UI入口、信息组织或交互体验不足。
+- C：能力存在，但受权限、权利、资格或依赖条件约束。
+- D：部分实现，尚未形成完整用户流程。
+- E：当前未发现可验证的实现。
+- F：能力重复、断裂或组织不合理。
+
+| 能力ID | 现有能力与真实落点 | 输入、输出、状态及限制 | 完整度 |
+|---|---|---|---|
+| ENG-01 Project/Owner | studio.projects；GET/POST/PATCH /api/studio/projects；publication.works.project_id | 项目由Owner拥有，具有生命周期状态；项目可创建、读取和更新。作品有project_id。research_tasks没有直接project_id列，项目关联通过checkpoint.studio.project_id保存。 | A；UI为B |
+| ENG-02 Research Task | POST /api/studio/research-tasks；apps/web/lib/studio-research.ts | 输入研究主题、prompt、work_id及项目上下文；创建任务、研究brief资产和任务checkpoint。任务持久状态为created/running/hold/done。 | A/C |
+| ENG-03 Research Events | GET /api/studio/research-tasks/:id/events；public.research_events | 事件按task_id记录stage、event、payload、created_at；已有持久化事件读取能力，但现有主工作台没有把事件时间线充分组织为用户旅程。 | A/B |
+| ENG-04 Task Recovery | resume接口与任务状态服务 | 当前可恢复hold任务；没有独立的持久pause、stop、cancel状态及对应完整API合同。 | C/D |
+| ENG-05 Sources/Originals | 来源、private_originals、source_versions、raw_items、read_units、material_evidence及相关引用服务 | 支持原件、来源版本、字节校验、原文定位、权利用途和来源引用；不同用途分别判定，不允许由访问权推导引用或再分发权。 | A/C |
+| ENG-06 Rights | packages/data-access/src/rights-actions.mjs | 九项用途：access_view、machine_read、retain、download、quote、display、adapt、redistribute、external_processing；read是access_view别名，public_display是display别名。 | A/C |
+| ENG-07 L0—L5 Research Read | apps/web/lib/studio-research-read.ts及研究读取服务 | 通过来源引用、依赖关系、当前权限和研究回执读取正式知识上下文；未核验的证据候选仍应显示UNASSESSED。 | A/C |
+| ENG-08 Generic Knowledge Assets | studio.asset_heads、studio.asset_revisions、packages/data-access/src/studio-asset-repository.mjs | 13类资产有统一分类和版本字段；通用saveRevision路径拒绝director_plan、media_selection、work_revision三种类型，必须走各自正式服务或目录路径。 | A/C |
+| ENG-09 Asset Relations | studio.asset_links | 数据表具有source_revision_id、target_kind、target_ref、target_revision_ref、link_role等字段；当前未找到完整Studio应用层关系读取/写入与角色词表约束。 | D |
+| ENG-10 Director Plans | public.director_plans、studio.director_plans封套、POST /api/studio/director-plans、apps/web/lib/studio-director.ts | H1/H2/H3服务已存在；正式导演正文以public.director_plans为权威，Studio封套承载资格与依赖元数据；方案绑定Owner、Project、delegation、root_task_ref、research_snapshot_hash和research_source_refs。 | A/C |
+| ENG-11 Media Candidates | public.assets及GET /api/studio/works/:id/media-candidates | 候选可读取，返回REGISTERED_CANDIDATES，但selection_state为HOLD。目录登记不代表已形成正式媒资选择。 | C/D |
+| ENG-12 Media Selection | POST /api/studio/works/:id/media-selection | 当前明确返回503及HOLD，原因media_selection_requires_current_rights_and_revision_binding；不能把候选卡片或前端选择冒充正式持久化选择。 | D |
+| ENG-13 Work Draft | publication.works、POST /api/studio/works | 作品可绑定Owner和Project，形成草稿。 | A |
+| ENG-14 Work Revision | publication.work_revisions；commitWorkRevision、reviseBeat、reorderBeats、forkWorkRevision | 保存不可变修订，使用revision_no、CAS和精确revision_id；局部beat改稿、顺序调整和从历史修订fork为新修订已有服务。 | A/C |
+| ENG-15 Revision Read/Diff | GET /api/studio/works/:id/stages | 当前返回任务、导演方案及revision_id、revision_no、title、status、created_at等修订元数据；没有找到按revision_id读取完整正文的GET接口，不能支撑真正的历史正文diff。 | D |
+| ENG-16 Owner Text Editing | POST /api/studio/works/:id/revisions/:rev | 当前通过beat_diff进行局部改稿，CAS冲突返回409；作品创建修订入口以plan_id和expected_revision_no为核心，尚未形成完整Owner自由编辑工作台。 | C/D |
+| ENG-17 Revision Restore | POST /api/studio/works/:id/restore | 使用source_revision_id、expected_revision_no、operation_id，从历史修订fork为新修订，不覆盖历史。 | A |
+| ENG-18 Admin Review | 投稿、Admin decision、正式资格及发布服务 | Studio投稿、Reviewer决策、Operator发布分别独立；PASS不等于Admin审核通过或发布成功。 | A/C |
+| ENG-19 WATCH | listWatchEligible、STUDIO_REVISION_WATCHABLE_SQL、public works route | WATCH按精确work_id/revision_id、发布指针、撤回、当前G5和artifact revision重新核验；不消费任意草稿。 | A/C |
+| ENG-20 Global Mohen Host | PDW-00全局宿主设计合同；apps/web/app/layout.tsx、GlobalNav.tsx | 生产根布局当前没有全局墨痕宿主，导航也没有实现该宿主；不能把Studio旧聊天列当成全局墨痕。 | E/D |
+| ENG-21 Existing Workbench UI | StudioWorkbench.tsx、studio.css | 当前为四阶段和多工作区组织，存在局部对话和多个工作区域；与目标五阶段、单主舞台、全局墨痕职责不一致。 | B/F |
+
+### 22.3 13类知识资产的真实分类
+
+正式资产类型为：
+
+1. research_brief
+2. source_anchor
+3. reading_note
+4. evidence_note
+5. spacetime_candidate
+6. relation_hypothesis
+7. humanistic_insight
+8. research_collection
+9. director_plan
+10. media_selection
+11. work_revision
+12. citation_snapshot
+13. consented_feedback
+
+这13类是统一知识资产分类，不意味着13类全部通过同一个通用资产保存接口。
+
+- 通用资产注册与不可变修订：research_brief、source_anchor、reading_note、evidence_note、spacetime_candidate、relation_hypothesis、humanistic_insight、research_collection、citation_snapshot、consented_feedback。
+- director_plan：由正式导演服务写入public.director_plans；studio.director_plans作为封套/资格关联，不应再用通用asset save伪造正文。
+- work_revision：正文唯一权威为publication.work_revisions；Studio正式流程及发布审核可通过studio.work_revisions封套关联精确正式修订。
+- media_selection：候选来源于public.assets媒资目录；当前选择接口明确HOLD，不能呈现为已完成的正式选择。
+
+### 22.4 作品正文唯一权威及WATCH映射风险
+
+正式作品正文唯一权威为publication.work_revisions。
+
+studio.work_revisions不得被设计成第二套互相竞争的作品正文权威；当前formal-publication-chain.ts明确把它定义为review envelope，通过formal_revision_id关联正式正文。
+
+但源码还存在需要工程阶段核对的映射风险：
+
+- publication.ts与publication-watch-sql.mjs的Studio WATCH读取分支会读取studio.work_revisions的content和beats字段，再通过watch-studio-content.ts转换为画廊结构。
+- formal-publication-chain.ts明确规定publication.work_revisions是唯一作品正文权威，studio.work_revisions只是review envelope。
+- 因此，后续工程交接必须确认WATCH所用的content/beats是正式正文的受控投影，而不是另一个可独立变更的正文副本；必要时应从publication.work_revisions精确revision读取正文，再由封套提供审核元数据。
+
+本轮只记录此合同一致性风险，不修改M5/WATCH业务实现，不改变既有发布或消费合同。
+
+---
+
+## 23. 用户体验差距与五类裁决
+
+### 23.1 现有体验的主要问题
+
+| 问题ID | 用户实际障碍 | 根因 | 目标体验 |
+|---|---|---|---|
+| UX-01 | 用户无法始终确认当前项目、研究问题、任务和作品属于同一个上下文 | 项目、任务、来源、作品虽有数据关系，但界面没有统一上下文表达 | 项目上下文固定可见，切换项目时全部派生内容整体切换 |
+| UX-02 | 用户看到的是多个功能区域，而不是一条连续研究旅程 | 当前四阶段和多区域布局没有按委托、研究、认识、创作、交付形成阶段焦点 | 五阶段单主舞台，当前任务和下一步清楚 |
+| UX-03 | 用户难以从一个历史主张追到具体原文 | 来源、证据、主张、权利和作品引用分散 | 主张→证据→原件→版本→定位→权利→作品段落可往返追溯 |
+| UX-04 | 用户难以理解13类知识资产的区别及其价值 | 资产分类、正式对象和通用Registry混在一起 | 按知识角色展示，同时区分通用资产、专属服务和未完成能力 |
+| UX-05 | 用户编辑作品后无法完整理解修订历史 | 修订元数据可读，完整正文读取接口不足 | 编辑、保存、真实内容diff、历史恢复形成连续体验 |
+| UX-06 | 用户看到暂停、失败、完成等状态时不清楚是否真实持久化 | 后台只有created/running/hold/done等核心状态 | UI明确区分工程持久状态与体验状态投影 |
+| UX-07 | 用户可能误把媒资候选当作已经完成选择 | 候选接口存在，正式选择接口仍HOLD | 候选可看、原因可解释，未完成选择不得进入正式作品引用 |
+| UX-08 | 用户可能误以为预检PASS就是发布成功 | Studio、Admin、发布和WATCH消费被压缩成一个交付概念 | 明确区分预检、正式提交、Admin审核、发布指针和WATCH资格 |
+| UX-09 | Studio内嵌聊天容易与全局墨痕混淆 | 当前Workbench局部对话与PDW-00全局宿主职责不一致 | 只有一个全局墨痕入口，Studio只提供项目上下文 |
+| UX-10 | 手机端难以完成复杂研究与创作操作 | 当前桌面工作区结构不能简单缩小 | 阶段导航横向滚动、主舞台单列、资料抽屉全屏 |
+
+### 23.2 五类裁决
+
+| 裁决 | 采用范围 | 关键理由 |
+|---|---|---|
+| KEEP | Project/Owner、来源/原件/版本/权利、D/L/G生产能力、L0—L5、10类通用资产、H1/H2/H3正式服务、publication.work_revisions、CAS、历史修订fork、Admin/WATCH合同 | 业务能力已有真实实现，保留并改善呈现 |
+| REORGANIZE | 项目上下文、五阶段旅程、研究事件、证据与资产入口、导演方案入口、交付预检 | 保留业务能力但重新组织用户任务和信息结构 |
+| ADAPT | asset_links关系读取/写入、Owner编辑与现有beat_diff、媒体候选解释、研究状态映射、全局墨痕宿主集成、WATCH正式正文投影一致性 | 复用现有数据与服务，通过适配和局部工程调整完成 |
+| REBUILD | 当前Studio UI工作台的信息架构和交互组织 | 旧UI组织方式无法满足阶段焦点和连续体验；重建的是UI层，不是重建研究生产业务链 |
+| ADD | 完整修订正文读取接口；正式媒资选择能力；如Owner确认需要，再增加持久化暂停/停止/取消合同 | 现有服务缺少目标体验必需的接口或状态；不能靠前端模拟冒充 |
+
+### 23.3 REBUILD与ADD边界
+
+REBUILD仅针对当前Studio界面结构和交互组织，不代表重写Studio业务服务、D/L/G生产链、Registry或M5发布合同。
+
+ADD仅针对已证实的缺口：
+
+1. 修订正文读取：新增Owner范围内的精确revision正文读取能力，或扩展现有stages读取合同；必须按work_id、revision_id、Owner和no-store边界校验。
+2. 媒资正式选择：复用public.assets候选、来源和权利数据，补足当前selection HOLD所缺的权利与不可变修订绑定；在正式服务PASS之前，UI必须保持HOLD。
+3. 任务暂停/停止/取消：当前任务状态不支持这些独立持久状态。若未来确认它们是必须的真实控制，需新增服务端状态迁移、事件记录、Owner授权、幂等与恢复语义；本原型中的暂停/停止/取消只属于体验模拟。
+
+---
+
+## 24. Studio目标体验规范
+
+### 24.1 五阶段项目旅程
+
+| 阶段 | 用户语言 | 用户主要任务 | 系统内部能力但不暴露给用户 |
+|---|---|---|---|
+| 01 委托 | 我想研究什么 | 明确问题、范围、目标、项目上下文和交付预期 | Project、Owner、research_brief、task creation |
+| 02 研究 | 我找到什么 | 来源、原件、版本、权利、研究事件、材料处理、失败恢复 | D00—D05、G0—G5、L0—L5 |
+| 03 认识 | 我现在理解了什么 | 主张、证据、解释、推断、反证、时间空间关系、导演方案 | evidence、claim_revision、asset_links、H1/H2 |
+| 04 创作 | 我如何把认识表达出来 | 作品结构、段落编辑、证据引用、墨痕建议、保存和修订 | H3、publication.work_revisions、CAS |
+| 05 交付 | 这份作品现在能做什么 | 预检、定位阻断、正式提交准备 | 权利、资格、G5、Admin、发布指针、WATCH消费资格 |
+
+D/L/G是内部生产和资格机制，不是用户操作语言。
+
+### 24.2 工作空间总体结构
+
+- 顶部固定显示当前项目、Owner、项目状态和项目切换。
+- 项目上下文之下是五阶段旅程导航。
+- 当前阶段的核心任务进入主舞台；主舞台只突出当前最重要的工作。
+- 来源、证据、知识资产、导演方案进入同一个项目资料抽屉，按需打开。
+- 研究事件和关键阻断保持可发现，不得为了视觉简洁而隐藏。
+- 保存、恢复、继续、返回研究和交付预检均在当前项目上下文内完成。
+- 不新增Studio局部Agent；墨痕只使用PDW-00全局宿主。
+
+### 24.3 证据追溯模型
+
+每项研究主张至少呈现：
+
+- claim_revision或明确标识的演示主张；
+- epistemic class：事实主张、历史解释、推断、未知/待核；
+- material_evidence；
+- source_read_unit；
+- source与source_version；
+- private_original；
+- locator schema与原文定位；
+- rights_by_action；
+- 支持、限制、反驳等关系；
+- 资格状态及核验限制；
+- 被哪些作品段落引用。
+
+asset_links现有link_role字段可承载关系角色，但正式角色词表、读写服务和跨主张查询仍需工程补强。原型关系词汇只作演示，不声称数据库已完成语义约束。
+
+### 24.4 知识资产呈现
+
+13类资产必须保留类型身份，不得改造成普通文件列表。
+
+资产详情至少显示：
+
+- asset_kind或专属canonical object类型；
+- 项目上下文；
+- asset_id/revision_id或明确的专属对象引用；
+- revision/version；
+- epistemic class；
+- source_refs与dependency_refs；
+- rights_by_action；
+- content/access/freshness/validation状态；
+- 使用记录或“该对象不走通用use_events”的明确说明；
+- 正式存储路径和当前限制。
+
+通用Registry、public.director_plans、publication.work_revisions、public.assets媒资候选必须区分显示。
+
+### 24.5 作品编辑与版本管理
+
+- 作品正文以publication.work_revisions为唯一权威。
+- 用户编辑段落、引用证据、调整顺序后，形成新的不可变修订。
+- 保存必须携带expected_revision_no，发生CAS冲突时明确提示并允许刷新。
+- 版本列表显示revision_id、revision_no、状态和时间。
+- 差异展示必须比较两个真实修订正文，不得只比较标题或版本标签。
+- 恢复操作必须从指定历史修订fork为新修订，不能覆盖历史。
+- 现有beat_diff与beat-order服务可复用；完整正文diff需要新增精确修订读取接口。
+- 原型保存、差异和恢复均为本地演示，不写入publication.work_revisions。
+
+### 24.6 状态与异常映射
+
+| 用户体验状态 | 当前工程映射 | 处理原则 |
+|---|---|---|
+| QUEUED | created | 等待生产调度 |
+| RUNNING | running | 显示最近事件与当前工作 |
+| WAITING_USER | hold + 具体原因 | 显示用户需要确认的事项 |
+| PARTIAL | hold或running + checkpoint/事件 | 显示已完成部分和未完成部分 |
+| HOLD | hold | 显示正式阻断原因和恢复条件 |
+| COMPLETED | done | 显示研究回执和下一步 |
+| FAILED | hold或生产事件中的失败原因 | 不伪造research_tasks独立failed枚举 |
+| PAUSED | 当前没有独立持久化状态 | 原型模拟，工程未实现 |
+| STOPPED/CANCELLED | 当前没有独立持久化状态 | 原型模拟，工程未实现 |
+
+所有异常必须回答：发生了什么、影响什么、用户能做什么、恢复后会发生什么。不能只显示红色错误标签。
+
+### 24.7 交付边界
+
+- HOLD：权利、资格、来源或媒资条件不满足时保持阻断，并提供返回处理路径。
+- PASS：仅表示当前精确对象的预检条件满足；不能等同Admin审核通过、正式发布成功或WATCH可消费。
+- 当前原型PASS分支的媒资前提是作品没有引用尚未完成正式选择的媒资候选。
+- 不允许前端勾选、状态标签或演示数据解除正式HOLD。
+
+### 24.8 视觉与表达
+
+- 继承PDW-00/PDW-01明亮、清润、中式雅致的全局风格。
+- 以清晰的信息层级、适度留白、轻量边界和适度空间感组织复杂工作。
+- 深青绿作为重点沉浸和状态强调，弱化暖金。
+- 不采用沉闷控制台、密集卡片墙或技术流水线视觉。
+- 视觉节奏必须服务阅读、追溯、编辑和任务连续性。
+
+---
+
+## 25. 组件与行为契约
+
+| 组件 | 职责 | 数据与交互契约 |
+|---|---|---|
+| StudioProjectContext | 当前项目上下文 | project_id、owner_user_id、project_title、lifecycle_status、research_scope；切换项目后全部派生状态重置 |
+| StudioJourneyTabs | 五阶段导航 | 委托、研究、认识、创作、交付；支持键盘导航和横向滚动 |
+| StageCanvas | 当前阶段主舞台 | 只显示当前阶段核心任务，不隐藏必须完成的条件 |
+| ProjectMaterialDrawer | 项目资料抽屉 | sources、evidence、assets、plans；桌面侧滑，移动端全屏 |
+| ResearchTimeline | 研究事件与状态 | task_id、event_id、stage、event、payload、created_at；清楚标注工程持久状态 |
+| ClaimEvidenceTrace | 主张与证据追溯 | claim_revision、material_evidence、source_read_unit、source_version、locator、rights、asset_links |
+| AssetTypeShelf | 13类知识资产 | 区分STUDIO_ASSET_REGISTRY、DIRECTOR_PLAN_SERVICE、PUBLICATION_WORK_REVISION、MEDIA_CANDIDATE_CATALOGUE |
+| DirectorPlanPanel | 认识与导演方案 | H1/H2/H3正式对象；plan_id、project_id、delegation_id、root_task_ref、research_snapshot_hash、research_source_refs |
+| WorkRevisionEditor | 作品创作 | work_id、revision_id、revision_no、content.beats；编辑、保存、diff、fork restore |
+| ResearchRecoveryPanel | 状态与异常恢复 | 持久状态和体验投影分离；没有后端能力时显示NOT_PERSISTED |
+| DeliveryPreflight | 交付预检 | 精确work/revision、来源权利、资格、媒资选择；HOLD/PASS双分支 |
+| GlobalMohenHost | 全局墨痕 | 唯一全局入口；Studio只传递当前项目和工作上下文，不创建局部Agent |
+
+所有按钮必须具有明确动作；不能用装饰性控件冒充可操作能力。所有本地演示行为必须在界面中可识别，不得静默伪装为服务端成功。
+
+---
+
+## 26. 设计—工程双向映射
+
+下表是后续工程交接的唯一Studio映射基线。现有代码证据与目标变更必须区分；所有当前原型行为均不代表已完成真实API集成。
+
+| 设计ID | 用户情境与任务 | 可观察验收条件 | 组件职责 | 真实代码/目标落点 | 现有证据与裁决 | 依赖、风险与关闭条件 |
+|---|---|---|---|---|---|---|
+| PDW02-01 | Owner进入并切换项目 | 项目标题、任务、来源、资产、导演方案、作品版本、交付状态整体切换，无串项目 | ProjectContext | studio.projects；projects API；StudioWorkbench | 项目模型KEEP，界面REORGANIZE | Owner/Project权限与所有查询scope一致；两个不同项目回归 |
+| PDW02-02 | 提交研究委托 | 委托明确绑定当前Project、Owner、brief和task | BriefStage | research-tasks route；studio-research.ts | 任务创建KEEP，入口REORGANIZE | 保持现有幂等、权限和任务创建合同 |
+| PDW02-03 | 查看研究进度 | 用户看到事件时间线、当前状态、最近原因和下一步 | ResearchTimeline | research_events、events route | 事件能力KEEP，UI ADAPT | 不得把前端状态模拟写成持久状态 |
+| PDW02-04 | 暂停/停止/取消研究 | 只有服务端确实持久化后才显示为正式成功 | RecoveryPanel | research task state API（待新增） | 当前未实现；ADD待Owner确认 | 明确状态机、权限、事件、幂等和恢复条件 |
+| PDW02-05 | 查看来源和原件 | 能区分source、private_original、source_version、raw_item、read_unit | SourceDetail | source tables、Studio assets/read服务 | KEEP/REORGANIZE | 权利与原件字节验证保持服务端权威 |
+| PDW02-06 | 判断某用途是否允许 | 九项权利逐项显示，不以read推导quote或display | RightsDetail | rights-actions.mjs、assetConsumptionDecision | KEEP | 未知/拒绝状态不得显示为允许 |
+| PDW02-07 | 从主张追到证据 | 可从主张到material_evidence、read_unit、版本、locator往返 | ClaimEvidenceTrace | studio.asset_links、world.claim_revisions、evidence tables | ADAPT | link_role正式词表及读写API需补齐 |
+| PDW02-08 | 浏览13类知识资产 | 13类均可识别，专属对象与通用Registry区分 | AssetTypeShelf | studio asset repository、public.director_plans、publication.work_revisions、public.assets | KEEP/REORGANIZE | 不得把三类专属对象写入通用saveRevision |
+| PDW02-09 | 查看媒资候选 | 显示REGISTERED_CANDIDATES与selection HOLD | MediaCandidatePanel | media-candidates route、public.assets | KEEP/ADAPT | 候选不是正式选择 |
+| PDW02-10 | 正式选择媒资 | 只有正式选择服务返回成功后才能显示已选择 | MediaSelection | media-selection route（当前503 HOLD） | ADD/ADAPT | 权利与不可变revision绑定通过前保持HOLD |
+| PDW02-11 | 形成认识和导演方案 | 可查看H1/H2结果、A/B方案和选择依据 | DirectorPlanPanel | public.director_plans、studio-director.ts、studio-creation.ts | KEEP/REORGANIZE | plan绑定Owner、Project、delegation和research snapshot |
+| PDW02-12 | 将研究转为作品 | 作品段落可追溯到导演方案和研究来源 | WorkCanvas | createWork、commitWorkRevision | KEEP/ADAPT | 正式正文仍写入publication.work_revisions |
+| PDW02-13 | 编辑作品段落 | beat_diff局部改稿、重排和CAS冲突可理解 | WorkRevisionEditor | revisions/[rev]、beat-order | ADAPT | 保留revision_no CAS与不可变修订 |
+| PDW02-14 | 查看历史修订正文 | 可读取指定revision_id的完整正文 | RevisionReader | 新增Owner-scoped GET revision body或扩展stages | ADD | 不可仅凭列表元数据伪造diff |
+| PDW02-15 | 比较两个版本 | 真实正文差异可逐段定位 | RevisionDiff | RevisionReader + WorkRevisionEditor | ADD/ADAPT | diff必须基于两个精确publication.work_revisions.content |
+| PDW02-16 | 恢复历史版本 | 恢复后产生新revision，不覆盖历史 | RevisionRestore | restore route、forkWorkRevision | KEEP | 必须有source_revision_id、expected_revision_no、operation_id |
+| PDW02-17 | 交付条件不满足 | 显示HOLD原因，返回来源/权利/媒资/研究处理 | DeliveryPreflight | 权利与资格服务、media-selection | KEEP/ADAPT | 前端不得解除正式HOLD |
+| PDW02-18 | 交付预检通过 | 精确对象显示PASS，正式提交仍需用户确认 | DeliveryPreflight | submission route、formal-publication-chain | KEEP | PASS不等于Admin或发布成功 |
+| PDW02-19 | Admin审核与发布 | Studio不能替Admin审核或替Operator发布 | HandoffBoundary | admin decision、publication chain | KEEP | 不修改M5资格与发布合同 |
+| PDW02-20 | WATCH消费作品 | 只消费精确正式发布修订并重验资格 | WatchBoundary | listWatchEligible、publication pointers、G5 | KEEP/ADAPT | 核对WATCH正文投影与publication.work_revisions唯一权威一致 |
+| PDW02-21 | 使用墨痕 | Studio情境在唯一全局墨痕宿主中生效 | GlobalMohenHost | PDW-00宿主；layout.tsx目标集成 | 全局设计KEEP，工程ADAPT | 生产根布局当前未挂载全局宿主，不得新增局部Agent |
+| PDW02-22 | 手机/平板使用Studio | 主舞台单列、阶段导航可横滚、抽屉全屏 | ResponsiveShell | studio.css及全局Tokens | REBUILD/ADAPT | 实际视口回归、触屏和键盘验证后关闭 |
+| PDW02-23 | 键盘/读屏操作 | 焦点可见、Escape关闭、焦点返回、语义关系正确 | AccessibilityLayer | HTML语义、ARIA、焦点管理 | ADAPT | 真实浏览器和辅助技术验证后关闭 |
+| PDW02-24 | HOME与Studio切换 | HOME主体、全局导航/Footer/墨痕宿主无重复或丢失 | GlobalShell | PDW-00/01整合原型 | KEEP | HOME srcdoc必须与PDW-01 V0.3保持一致 |
+
+### 26.1 责任归属
+
+- 设计与原型责任：PDW-02。
+- Studio业务服务和数据变更：后续统一工程实施阶段，按本表目标代码落点执行。
+- Admin、发布、WATCH消费和资格：继续归M5既有合同与授权。
+- 全局墨痕宿主：PDW-00统一设计；具体工程接入按阶段B/C授权。
+- Owner：只审查可操作原型的视觉、交互和体验结果；技术映射、源码证据、测试和交接文件由执行方自检负责。
+
+---
+
+## 27. 唯一整合HTML原型数据与行为契约
+
+### 27.1 唯一原型路径
+
+唯一修改文件：
+
+tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.1.html
+
+不创建Studio独立HTML，不创建第二套平行原型，不修改PDW-01 V0.3或CEI HOME V1.8.3原文件。
+
+### 27.2 演示项目与数据关系
+
+原型提供两个相互独立的演示项目。每个项目具有独立project_id、owner_user_id、task_id、研究事件、来源、证据、13类资产、director_plan、work_id、作品修订和交付分支。
+
+项目切换必须改变完整上下文；任何资产、证据、作品或事件不得跨项目串用。
+
+演示对象尽量采用真实字段语义：
+
+- Project：project_id、owner_user_id、project_title、research_scope、lifecycle_status。
+- Research Task：task_id、owner_user_id、work_id、topic、prompt、status、checkpoint；项目关系放在checkpoint.studio.project_id，不伪造research_tasks.project_id列。
+- Research Event：event_id、task_id、stage、event、payload、created_at。
+- Source：source_id、original_id、source_version_id、raw_item_id、locator、rights_by_action。
+- Generic Asset：asset_id、project_id、asset_kind、current_revision_id、revision_id、revision_no、actor_id、payload、content_hash、source_refs、dependency_refs、rights_by_action、permission_scope、content_state、access_state、freshness_state、validation、origin_task_id、provenance、use_events。
+- Director Plan：plan_id、owner_user_id、project_id、delegation_id、root_task_ref、research_snapshot_hash、research_source_refs、plan_a、plan_b、selected。
+- Work：work_id、project_id、owner_user_id、title、description。
+- Work Revision：revision_id、work_id、revision_no、title、description、content、status；正文按publication.work_revisions合同表达。
+
+### 27.3 13类资产的演示持久化模式
+
+| 类型 | 原型模式 | 对应真实工程 |
+|---|---|---|
+| 10类通用资产 | STUDIO_ASSET_REGISTRY | studio.asset_heads / studio.asset_revisions |
+| director_plan | DIRECTOR_PLAN_SERVICE | public.director_plans正式正文；Studio封套和资格关联按既有合同 |
+| work_revision | PUBLICATION_WORK_REVISION | publication.work_revisions唯一正式正文 |
+| media_selection | MEDIA_CANDIDATE_CATALOGUE | public.assets候选目录；当前正式选择接口HOLD |
+
+所有原型ID均为演示夹具ID，不对应生产数据库记录。通用资产和专属对象的持久化模式必须在详情中明确展示。
+
+### 27.4 证据关系
+
+原型使用supports、limits、contradicts三种演示关系角色，映射到studio.asset_links.link_role。现有数据库字段存在，但角色词表和应用层完整读写合同尚未完成；原型不得声称已真实写入asset_links。
+
+### 27.5 作品修订
+
+V1/V2具有独立revision_id、work_id、revision_no和content.beats。编辑、差异和恢复全部在本地演示状态中运行。
+
+- 保存：产生新演示revision，不调用publication.work_revisions。
+- 差异：比较两个版本的实际演示段落文本。
+- 恢复：从指定历史版本创建新的演示修订，不覆盖历史。
+- 正式工程：必须调用既有CAS与不可变修订服务；完整历史正文读取接口仍需新增或扩展。
+
+### 27.6 状态与交付
+
+- 原型显示体验状态和工程持久状态两条信息，不把PAUSED、STOPPED、CANCELLED冒充已持久化状态。
+- HOLD分支展示权利、资格、媒资选择等阻断原因。
+- PASS分支使用独立演示夹具，并明确当前作品未引用仍处于HOLD的媒资候选。
+- 不调用真实G5、Admin、M5、发布、WATCH或Agent Runtime。
+
+---
+
+## 28. 响应式与可访问性规范
+
+### 28.1 响应式
+
+| 视口 | 布局要求 |
+|---|---|
+| 桌面 | 项目上下文、阶段导航、主舞台、按需侧滑资料抽屉 |
+| 平板 | 主舞台优先，阶段导航可横向滚动，资料抽屉按需展开 |
+| 手机 | 单列主舞台，阶段导航横向滚动，资料抽屉全屏，关键操作保持可达 |
+
+不允许把桌面三栏直接压缩成手机三栏。
+
+### 28.2 可访问性
+
+- 阶段导航与资料抽屉标签使用明确的tab/tabpanel语义及关联ID。
+- 原生button、input、textarea、select承担真实操作。
+- 抽屉打开后焦点进入抽屉，关闭后返回触发控件。
+- Escape关闭抽屉和弹窗。
+- 模态与抽屉不得允许焦点无意逃逸。
+- 交互焦点必须可见。
+- 动态状态使用适当的aria-live。
+- 尊重prefers-reduced-motion。
+- 触屏目标具备足够尺寸和间距。
+- 实际键盘、读屏和触屏运行验证仍需在浏览器中执行；静态语义存在不等于运行验收PASS。
+
+---
+
+## 29. 本轮自检与验证报告
+
+### 29.1 已执行且通过的静态/夹具检查
+
+| 检查项 | 实际执行内容 | 结果 |
+|---|---|---|
+| HTML结构扫描 | 去除script/style后扫描标签栈、闭合与重复ID | PASS |
+| JavaScript静态语法 | 对完整内联脚本执行V8 Function解析 | PASS |
+| 动作处理映射 | 识别23个data-action并逐项核对处理器 | PASS，缺失0 |
+| 项目夹具 | 在隔离V8中执行项目构造函数 | PASS，2个项目 |
+| 项目ID与Owner | UUID格式、task checkpoint绑定 | PASS |
+| 项目数据隔离 | 每个项目的资产、作品、导演方案和研究checkpoint均绑定自身project_id | PASS |
+| 13类资产 | 数量、类型和canonical persistence mode | PASS |
+| 权利数据 | 九项rights_by_action逐项存在 | PASS |
+| 来源与哈希 | source checksum及资产content_hash长度检查 | PASS |
+| 引用关系 | private_original、source_version、asset_revision引用类型 | PASS |
+| 资产关系 | supports、limits、contradicts三种演示link_role存在 | PASS |
+| Director Plan | plan_id、project_id、Owner、delegation、root_task_ref、snapshot和source refs绑定 | PASS |
+| 作品修订 | 两个项目均具有work_id和独立revision_id，content包含beats | PASS |
+| 研究事件 | event_id、task_id、payload关联 | PASS |
+| 媒资边界 | media_selection显示REGISTERED_CANDIDATES/HOLD | PASS |
+| 交付边界 | HOLD/PASS分支明确区分媒资未选择、预检与正式发布 | PASS |
+| HOME继承 | PDW-01 V0.3与PDW-02内嵌homeSource逐字比较 | PASS，完全一致 |
+| HOME数据 | 实际解析DATA数组 | PASS，27条 |
+| HOME发现视角 | 六种视角和总览入口 | PASS |
+| HOME交接 | nearPanel、自动流动、显式暂停、HOME→EXP交接代码存在且继承未改 | PASS |
+| 全局Shell | 导航、Footer、根Tokens、Agent anchor/panel与PDW-01 V0.3比较 | PASS |
+| 全局唯一墨痕 | 外层agentAnchor和agentPanel均只有一个 | PASS |
+| 响应式规则 | 桌面、平板、手机媒体查询及移动端全屏抽屉规则 | PASS（静态） |
+| 动态效果偏好 | prefers-reduced-motion规则存在 | PASS（静态） |
+| 焦点与Escape | inert、Escape、焦点管理和关闭路径代码存在 | PASS（静态） |
+
+### 29.2 NOT_RUN项目
+
+| 检查项 | 状态 | 原因 |
+|---|---|---|
+| 真实浏览器视觉渲染 | NOT_RUN | 本轮未启动浏览器运行环境 |
+| 真实浏览器点击全流程 | NOT_RUN | 静态处理器和夹具检查不能代替浏览器交互 |
+| 桌面/平板/手机截图验收 | NOT_RUN | 媒体查询存在不等于实际视口运行通过 |
+| 键盘全流程 | NOT_RUN | 焦点处理代码存在，未进行浏览器键盘实测 |
+| 屏幕阅读器 | NOT_RUN | 未连接辅助技术 |
+| 触屏操作 | NOT_RUN | 未进行真实触屏设备测试 |
+| 真实Studio API集成 | NOT_RUN | 原型不调用真实后端 |
+| Supabase实际数据 | NOT_RUN | 本轮只读源码与迁移，不查询或修改实时数据库 |
+| Agent Runtime | NOT_RUN | 原型仅更新全局宿主情境，不调用真实Agent |
+| Admin/M5/WATCH端到端 | NOT_RUN | 不属于本轮原型运行范围，且不得越过阶段门 |
+| 生产资格与正式发布 | NOT_RUN | 不调用任何真实资格、审核、发布或消费服务 |
+
+静态检查PASS不升级为浏览器PASS；夹具执行PASS不升级为真实后端集成PASS；本轮没有任何生产数据或业务服务运行验收结论。
+
+---
+
+## 30. 工程交接准备、风险和阶段门
+
+### 30.1 建议的未来工程实施顺序
+
+1. 先按阶段B统一审查PDW-00全局墨痕宿主与Studio/其他工作面的接入合同；不在Studio局部新增Agent。
+2. 以现有studio.projects、Owner及publication.works.project_id为基础建立统一Project Context，不新建重复项目模型。
+3. 将现有research_tasks、research_events和L0—L5读取服务接入五阶段工作台。
+4. 复用来源、原件、来源版本、rights_by_action和通用资产Registry。
+5. 为studio.asset_links补足受控link_role词表、Owner/Project范围读写和主张回查。
+6. 复用public.director_plans与H1/H2/H3服务；不通过通用Registry重建导演方案。
+7. 补齐媒资正式选择所需的当前权利和不可变修订绑定；完成前继续HOLD。
+8. 为publication.work_revisions增加或扩展精确revision正文读取能力；使用既有CAS、beat_diff、beat-order和fork restore服务完成编辑与版本管理。
+9. 核对studio.work_revisions review envelope与publication.work_revisions正式正文的关系，确保WATCH只消费精确正式正文的受控投影。
+10. 复用既有投稿、Admin审核、发布指针、撤回和WATCH资格合同；不得由Studio前端代替审核或发布。
+11. 完成跨项目隔离、Owner权限、权利、资格、状态恢复、响应式和可访问性回归。
+
+### 30.2 关键风险与关闭条件
+
+| 风险 | 影响 | 关闭条件 |
+|---|---|---|
+| 项目关联分散在checkpoint和work表 | 项目切换可能产生上下文遗漏 | 所有研究、资产、导演和作品读取均由project_id/Owner scope约束 |
+| asset_links角色未受控 | 主张关系可能产生歧义 | 定义正式角色词表、读写合同和回查测试 |
+| media-selection仍HOLD | 作品无法正式绑定候选媒资 | 权利和不可变修订绑定通过真实服务验证 |
+| revision正文读取不足 | 无法真实diff历史作品 | 精确revision正文GET、Owner权限、no-store和回归测试通过 |
+| Studio与WATCH正文投影可能不一致 | 可能违反publication.work_revisions唯一正文权威 | WATCH读取与formal envelope映射通过正式合同审查 |
+| 全局墨痕宿主尚未进入生产根布局 | 原型与真实工程不一致 | 阶段C按PDW-00合同完成唯一宿主接入 |
+| 任务暂停/取消语义不足 | 用户可能误认为操作已持久化 | 明确状态机与服务端事件后才开放真实控制 |
+| 未执行浏览器与辅助技术测试 | 视觉和交互仍有运行时不确定性 | 实际浏览器、多视口、键盘、读屏和触屏验收通过 |
+
+### 30.3 当前阶段门
+
+当前状态继续保持：
+
+DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED
+
+- 本轮定向补强与技术自检已完成，Owner尚未体验并签收。
+- Owner只需审阅唯一整合HTML原型的视觉、交互和完整工作旅程；源码、数据模型、映射、验证与交接文件由执行方负责。
+- Owner签收PDW-02之前，不得启动PDW-03，不得开展Studio业务代码施工。
+- PDW-02签收后仍按PLAN V1.16依序完成PDW-03至PDW-05。
+- PDW-00至PDW-05全部签收后才进入阶段B统一工程交接审查；阶段C仍须Owner明确授权。
+- M5既有授权范围内的工作继续独立推进，不受本次PDW设计阶段门冻结。
+
+**PDW-02 V0.8现行结论：工程能力事实基线已建立；五类设计裁决已形成；唯一整合原型已完成定向补强；五层设计交付和工程映射已补齐；静态与夹具自检通过；浏览器和真实后端运行验证保持NOT_RUN；等待Owner体验签收。**
