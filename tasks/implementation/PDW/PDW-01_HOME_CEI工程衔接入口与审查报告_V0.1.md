@@ -1,13 +1,13 @@
 # PDW-01｜HOME CEI 工程衔接入口与审查报告
 
 > **工作包**：PLAN V1.15 §6 PDW-01  
-> **文档版本**：V0.5（补充PDW全局统一施工阶段门）  
+> **文档版本**：V0.6（完成S1—S6继承性完善设计交接）  
 > **既有HOME专项设计状态**：`CLOSED / OWNER_APPROVED`（历史签收继续有效）  
-> **PDW-01继承性完善状态**：`WAITING_PDW00_OWNER_SIGNOFF / DESIGN_NOT_STARTED`  
-> **审查日期**：2026-11-26  
-> **审查基线**：`xiezuojie03-web/mohen-agent-2.0`，`main@a6c409d2cf682dd66db90f5a21d0a947ef66ce8c`  
-> **文件职责**：PDW-01唯一工作入口、材料索引、设计质量审查、当前HOME代码继承审查、正式交付边界和关闭条件。  
-> **重要边界**：本文件不是HOME页面施工授权；本轮未修改业务代码、数据库、API、权限、CI或部署。此入口当前用于约束和接续审查，不代表已具备无条件施工条件。
+> **PDW-01继承性完善状态**：`DESIGN_REVIEW / OWNER_REVIEW_REQUIRED / IMPLEMENTATION_NOT_STARTED`  
+> **审查日期**：2026-11-29  
+> **本轮S1起始基线**：`xiezuojie03-web/mohen-agent-2.0`，`main@85d6b89d286f3323acefc4e36f194d56b8ea8c12`；最终交付以S6 main回读为准。  
+> **文件职责**：PDW-01唯一工作入口、材料索引、继承性审查、HOME设计规范、组件/行为契约、设计—工程映射、HTML原型及工程验收边界。  
+> **重要边界**：本文件及HTML原型均为设计交付，不是HOME页面施工授权；本轮未修改业务代码、API、数据库、Schema、权限/RLS、Agent Runtime、D/L/G、CI或部署。
 
 ---
 
@@ -1031,7 +1031,7 @@ EXP必须按自身consumer/purpose/scope/action重新核验资格；HOME视觉�
 | 设计规范层 | HOME定位、用户旅程、HOME-00—08、内容关系、视觉、响应式与无障碍 | 本入口§15 |
 | 组件与行为契约层 | 全局继承、页面组件职责、交互、Agent、EXP、异常状态 | 本入口§16 |
 | 设计—工程映射层 | 真实main源码、现有能力、差距、KEEP/ADAPT/REPLACE/ADD/DEFER和验收条件 | 本入口§17 |
-| 可操作HTML原型层 | 完整HOME整页、全局壳层继承、交互、状态、桌面/移动布局 | tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html |
+| 可操作HTML原型层 | 完整HOME整页、全局壳层继承、交互、状态、桌面/移动布局；Blob SHA `b8b7e3c306d09656d055bd9e573e2f5a24a137eb` | tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html |
 | 工程实施与验收层 | 施工边界、实施顺序、正反向验收、Owner体验任务和失败判据 | 本入口§18.2—18.5 |
 
 本轮只新增一份完整HOME HTML原型；设计规范、组件契约、映射、验收和状态均集中在本唯一入口，不另建重复文档。
@@ -1105,7 +1105,7 @@ Owner只需体验设计方向和实际操作，不承担源码、数据Schema、
 |---|---|---|
 | 原型文件main回读 | PASS | 已从main重新读取最终原型 |
 | HTML内嵌JavaScript语法编译 | PASS | 使用V8 Function编译检查 |
-| DOM ID唯一性 | PASS | 53个ID，无重复 |
+| DOM ID唯一性 | PASS | 58个ID，无重复 |
 | JS直接引用DOM ID | PASS | 未发现缺失引用 |
 | HTML主要标签配对静态计数 | PASS | html/head/body/header/nav/main/section/article/div/button/form/footer/script/style开闭数量一致 |
 | 稳定模块ID | PASS | HOME-00至HOME-08均有明确模块落点 |
@@ -1126,7 +1126,7 @@ Owner只需体验设计方向和实际操作，不承担源码、数据Schema、
 
 | 编号 | 状态 | 事项 | 责任/关闭条件 |
 |---|---|---|---|
-| PDW01-U01 | OPEN / DOC_SYNC | CURRENT和入口头部旧状态 | 本轮S6同步CURRENT、入口和progress后关闭 |
+| PDW01-U01 | CLOSED / DOC_SYNC | CURRENT和入口头部旧状态 | 本轮S6同步CURRENT、入口和progress并回读确认 |
 | PDW01-U02 | OPEN / DOC_ERRATUM | PDW-00 §10.19末尾残留旧待签收语句 | PDW-00文档责任人按正式变更程序做最小勘误；不得擅改已签收设计 |
 | PDW01-U03 | DEFERRED / L5_DATA | 当前无HOME完整策展Feed | 阶段B核验真实L5 payload；阶段C在现有受控读模型内实现 |
 | PDW01-U04 | DEFERRED / RIGHTS | 六组样本图像权利并非全部已清 | 内容治理/媒资责任人逐对象核对来源、许可、署名和展示动作 |
