@@ -197,6 +197,8 @@
 
 
 /* PDW-02 V0.2：视口优先、稳定舞台与局部溢出 */
+.studio-chat-history[hidden]{display:none!important}
+
 #studioWorkspace{overflow:hidden!important}
 #studioWorkspace .p2-wrap{height:100%;max-width:none;margin:0;padding:clamp(10px,1.35vh,16px) clamp(12px,2vw,30px);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:clamp(7px,1vh,12px);overflow:hidden}
 #studioWorkspace .p2-head{margin:0;min-height:0;gap:14px}
@@ -361,6 +363,7 @@ function setContext(){const a=captureAnchor();const card=currentCard(a);$('agent
 function openExp(query=''){returnAnchor=captureAnchor();try{homeWindow().CEI_HOME_PAUSE?.()}catch(e){};const params=new URLSearchParams(query);const title=params.get('title')||params.get('question')||'继续深入这条历史线索';$('expTitle').textContent=title;lastHandoff={anchor:returnAnchor,query,cardId:params.get('id')||returnAnchor?.focus||null,question:params.get('question')||returnAnchor?.question||''};$('handoffSummary').textContent='发现视角：'+(returnAnchor?.group||'all')+'；聚焦对象：'+(lastHandoff.cardId||'未指定')+'；问题：'+(lastHandoff.question||'尚未提出')+'；横向位置：'+(Math.round(returnAnchor?.phase||0))+'px。';$('expOverlay').classList.add('open');}
 function closeExp(restore=true){$('expOverlay')?.classList.remove('open');if(restore&&returnAnchor){try{homeWindow().CEI_HOME_RESTORE?.(returnAnchor)}catch(e){}}}
 function nav(target){
+ if(target!=="studio")$("agentPanel")?.classList.remove("studio-mode");
  document.querySelectorAll("[data-nav]").forEach(x=>{const active=x.dataset.nav===target;x.classList.toggle("active",active);if(active)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
  const studio=$("studioWorkspace"),home=$("homeFrame"),overlay=$("expOverlay");
  if(target==="home"){closeExp(true);$("agentPanel")?.classList.remove("open");document.body.dataset.surface="home";home?.classList.remove("is-hidden");studio?.classList.remove("is-active");return;}
