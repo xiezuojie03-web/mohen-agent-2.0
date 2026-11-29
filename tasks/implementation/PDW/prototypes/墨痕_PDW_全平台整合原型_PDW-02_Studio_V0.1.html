@@ -21,87 +21,177 @@
 </style>
 <style id="pdw02-studio-integration">
 
-#studioWorkspace{display:none;position:absolute;inset:0;overflow:auto;background:var(--paper);color:var(--ink);font-family:var(--sans);padding:24px clamp(18px,3vw,42px) 20px;scrollbar-color:#c9d8cf transparent}
+#studioWorkspace{display:none;position:absolute;inset:0;overflow:auto;background:var(--paper);color:var(--ink);font-family:var(--sans);padding:0;scrollbar-color:#c9d8cf transparent}
 #studioWorkspace.is-active{display:block}
 #studioWorkspace *{box-sizing:border-box}
-#studioWorkspace button,#studioWorkspace input,#studioWorkspace textarea{font:inherit}
+#studioWorkspace button,#studioWorkspace input,#studioWorkspace textarea,#studioWorkspace select{font:inherit}
 #studioWorkspace button{cursor:pointer}
-#studioWorkspace button:focus-visible,#studioWorkspace input:focus-visible,#studioWorkspace textarea:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-.studio-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;max-width:1500px;margin:0 auto 18px}
-.studio-kicker,.studio-eyebrow,.studio-stage-label,.studio-section-heading>div>span,.studio-drawer-head small{font-size:10px;letter-spacing:.13em;color:#71817b;font-weight:700}
-.studio-demo-tag{display:inline-flex;align-items:center;border:1px solid #d9e5dc;border-radius:20px;padding:4px 8px;color:#688078;background:#f0f5f0;font-size:10px;letter-spacing:0;font-weight:500;margin-left:8px}
-.studio-branding h1{font:600 clamp(23px,2.2vw,31px)/1.35 var(--serif);color:#203b39;margin:7px 0 3px;letter-spacing:.02em}
-.studio-branding p{margin:0;color:#71817b;font-size:12px}
-.studio-project-tools{display:flex;align-items:center;gap:12px;position:relative}
-.studio-project-switch{display:flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid var(--line);border-radius:13px;background:#fffefa;color:var(--ink);min-width:250px;text-align:left}
-.studio-project-mark{width:32px;height:32px;border-radius:10px;background:#e3eee8;color:#2c665e;display:grid;place-items:center;font:600 15px var(--serif)}
-.studio-project-label{display:flex;flex-direction:column;gap:3px;min-width:0}.studio-project-label small{font-size:9px;color:#87948e}.studio-project-label strong{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}.studio-chevron{margin-left:auto;color:#81918a}
-.studio-project-menu{position:absolute;top:calc(100% + 7px);left:0;z-index:30;width:290px;background:#fffefa;border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 35px #193e3518;padding:6px}
-.studio-project-menu button{display:flex;flex-direction:column;gap:4px;width:100%;border:0;background:transparent;text-align:left;padding:10px;border-radius:9px;color:var(--ink)}.studio-project-menu button:hover{background:#eef3ef}.studio-project-menu small{font-size:10px;color:#7a8982}
-.studio-local-status{font-size:10px;color:#7b8c84;white-space:nowrap}.studio-local-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#bd9a62;margin-right:5px}
-.studio-new-project{border:1px solid #2c665e;border-radius:22px;padding:10px 15px;color:#2c665e;background:transparent;font-size:11px;white-space:nowrap}
-.studio-journey{max-width:1500px;margin:0 auto 16px;display:flex;align-items:stretch;gap:7px;padding:6px;background:#edf2ee;border:1px solid #e1e9e2;border-radius:15px}
-.studio-journey button{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:transparent;border-radius:11px;padding:9px 13px;color:#71817b}
-.studio-journey button.is-active{background:#fffefa;border-color:#dce5de;box-shadow:0 3px 12px #193e350a;color:#203b39}
-.journey-no{width:27px;height:27px;flex:0 0 27px;border-radius:50%;background:#e3eae4;color:#75867e;display:grid;place-items:center;font-size:10px;font-weight:700}
-.studio-journey button.is-active .journey-no{background:#2c665e;color:#fff}
-.studio-journey button>span:nth-child(2){display:flex;flex-direction:column;gap:2px;min-width:0}.studio-journey strong{font-size:12px;font-weight:650}.studio-journey small{font-size:9px;color:#8a9891;white-space:nowrap}.journey-state{font-size:9px;font-style:normal;color:#2c665e;margin-left:auto;white-space:nowrap}
-.studio-work-area{max-width:1500px;margin:0 auto;background:#fffefa;border:1px solid #dce5de;border-radius:18px;min-height:600px;box-shadow:0 8px 30px #193e3508;overflow:hidden}
-.studio-work-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 22px;border-bottom:1px solid #e7ece7;background:#fbfcf8}
-.studio-stage-label{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-weight:500}.studio-stage-dot{width:7px;height:7px;border-radius:50%;background:#2c665e}.studio-stage-separator{color:#c0cbc3}
-.studio-toolbar-actions{display:flex;gap:8px}.studio-tool-button{border:1px solid #dce5de;border-radius:20px;background:#fffefa;padding:8px 13px;color:#49625d;font-size:10px}.studio-tool-button span{margin-right:4px;color:#2c665e}
-.studio-stage-content{padding:clamp(18px,2.4vw,34px);min-height:470px}
-.studio-view{display:none;max-width:1320px;margin:0 auto}.studio-view.is-active{display:block}
-.studio-research-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:27px}
-.studio-research-intro h2,.studio-brief-main h2,.studio-view>h2,.studio-create-heading h2,.studio-deliver-heading h2{font:600 clamp(21px,2vw,28px)/1.45 var(--serif);color:#203b39;margin:8px 0}
-.studio-research-intro p,.studio-lead,.studio-create-heading p,.studio-deliver-heading p{font-size:12px;line-height:1.8;color:#6f8078;margin:0;max-width:720px}
-.studio-progress-card{width:270px;flex:0 0 270px;border:1px solid #e1e9e2;border-radius:13px;background:#f7faf6;padding:13px 15px}
-.studio-progress-head,.studio-progress-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.studio-progress-head strong{font-size:11px}.studio-live-dot{font-size:9px;color:#9a7a49}.studio-progress-track{height:5px;border-radius:5px;background:#e2eae3;margin:13px 0 9px;overflow:hidden}.studio-progress-track i{display:block;width:58%;height:100%;border-radius:5px;background:#4b8273;transition:width .2s}.studio-progress-foot strong{font-size:10px;color:#49625d}.studio-progress-foot span{font-size:9px;color:#89978f}
-.studio-research-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:24px}
-.studio-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:15px}.studio-section-heading h3{font:600 18px var(--serif);margin:5px 0 0;color:#203b39}
-.studio-inline-link{border:0;background:transparent;color:#2c665e;font-size:10px;padding:5px 0}
-.studio-event-list{position:relative;padding-left:14px}.studio-event-list:before{content:"";position:absolute;left:25px;top:20px;bottom:20px;width:1px;background:#dce7df}
-.studio-event{display:flex;gap:15px;position:relative;padding:0 0 20px}.studio-event-icon{position:relative;z-index:1;width:25px;height:25px;flex:0 0 25px;border-radius:50%;display:grid;place-items:center;background:#e7eee8;color:#648076;font-size:11px;border:2px solid #fff}
-.studio-event.is-current .studio-event-icon{background:#2c665e;color:white;box-shadow:0 0 0 4px #e3eee8}.studio-event.is-pending .studio-event-icon{background:#f2f4ef;color:#9ba69f;border:1px dashed #bfcac1}
-.studio-event>div{padding-top:1px}.studio-event small{font-size:9px;color:#7c8e84}.studio-event h4{font-size:13px;font-weight:650;color:#2d4540;margin:5px 0}.studio-event p{font-size:11px;line-height:1.75;color:#71817b;margin:0 0 5px;max-width:720px}.studio-event time{font-size:9px;color:#9aa69f}
-.studio-observation{border:1px solid #e2e9e2;border-radius:15px;background:linear-gradient(160deg,#f4f8f3,#fbfcf8);padding:19px 20px;align-self:start}
-.studio-observation-top{display:flex;align-items:center;gap:10px}.studio-observation-seal{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#2c665e;color:#f7f8f4;font:600 18px var(--serif)}
-.studio-observation-top div{display:flex;flex-direction:column;gap:4px}.studio-observation-top small{font-size:9px;color:#7d8c84}.studio-observation-top strong{font-size:12px;color:#2d4540}
-.studio-observation blockquote{margin:17px 0 15px;padding-left:13px;border-left:2px solid #a7c3b1;color:#385c51;font:500 15px/1.8 var(--serif)}
-.studio-observation-rule{height:1px;background:#e1e9e2;margin:12px 0}.studio-observation-item{margin:12px 0}.studio-observation-item small{font-size:9px;color:#87958e}.studio-observation-item strong{display:block;font-size:11px;margin:4px 0;color:#425e54}.studio-observation-item p{font-size:10px;line-height:1.6;color:#7d8d85;margin:0}
-.studio-observation-action{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:14px;border:1px solid #d6e3d9;border-radius:10px;padding:10px 12px;background:#fffefa;color:#2c665e;font-size:10px}
-.studio-research-controls{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #e7ece7;padding:15px 0 0;margin-top:5px}.studio-control-note{font-size:9px;color:#9aa69f}.studio-research-controls>div{display:flex;gap:7px}.studio-research-controls button{border:1px solid #dce5de;border-radius:20px;background:#fffefa;color:#49625d;padding:8px 12px;font-size:10px}.studio-research-controls button.is-muted{color:#8b9891}
-.studio-bottom-prompt{display:flex;align-items:center;gap:12px;margin-top:23px;padding:13px 15px;background:#f6f9f5;border:1px solid #e5ece5;border-radius:12px}.studio-prompt-icon{width:25px;height:25px;border-radius:50%;background:#e3eee8;color:#2c665e;display:grid;place-items:center}.studio-bottom-prompt>div{display:flex;flex-direction:column;gap:3px;flex:1}.studio-bottom-prompt strong{font-size:11px}.studio-bottom-prompt small{font-size:9px;color:#84938b}.studio-bottom-prompt button{border:0;background:transparent;color:#2c665e;font-size:10px}
-.studio-brief-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.75fr);gap:30px;max-width:1100px;margin:15px auto}.studio-brief-main h2{margin-top:9px}.studio-lead{margin-bottom:25px}.studio-field-label{display:block;font-size:11px;font-weight:650;color:#49625d;margin:0 0 8px}.studio-brief-main textarea{width:100%;border:1px solid #dce5de;border-radius:13px;padding:15px;background:#fbfcf8;color:#2a403b;line-height:1.8;resize:vertical;min-height:140px;font-size:13px}
-.studio-example-prompts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.studio-example-prompts button{border:1px solid #dce5de;background:#fffefa;border-radius:20px;padding:7px 11px;font-size:10px;color:#688078}
-.studio-brief-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.studio-brief-actions>span{font-size:10px;color:#87958e}
-.studio-primary-button{border:1px solid #2c665e;border-radius:22px;background:#2c665e;color:white;padding:10px 16px;font-size:11px}.studio-primary-button span{margin-left:9px}
-.studio-brief-side{border:1px solid #e1e9e2;border-radius:15px;padding:18px;background:#f8faf6;align-self:start}.studio-brief-side-head{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#45665b}.studio-brief-side h3{font:600 17px var(--serif);margin:14px 0}.studio-brief-side ul{list-style:none;margin:0;padding:0}.studio-brief-side li{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-top:1px solid #e5ece5}.studio-brief-side li b{font-size:10px;color:#47665a}.studio-brief-side li span{font-size:10px;line-height:1.5;color:#7d8c84}.studio-brief-note{font-size:9px;line-height:1.65;color:#8c9992;background:#eff4ef;padding:10px;border-radius:9px;margin-top:10px}
-.studio-insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px 0}.studio-insight-card{border:1px solid #e1e9e2;border-radius:13px;padding:17px;background:#fbfcf8}.studio-insight-card>span{font-size:10px;color:#638276}.studio-insight-card h3{font:600 16px/1.5 var(--serif);margin:9px 0 6px;color:#38574e}.studio-insight-card p{font-size:11px;line-height:1.75;color:#77877f;margin:0 0 9px}.studio-insight-card small{font-size:9px;color:#9b865f}
-.studio-today-connection{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#edf4ef;border:1px solid #dce8df;border-radius:15px;padding:20px 24px;margin:18px 0}.studio-today-connection span{font-size:9px;letter-spacing:.1em;color:#638276}.studio-today-connection h3{font:600 18px var(--serif);color:#34584c;margin:8px 0}.studio-today-connection p{font-size:11px;line-height:1.8;color:#6d8176;margin:0;max-width:850px}.studio-today-mark{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;text-align:center;background:#dbe9df;color:#2c665e;font:600 16px/1.3 var(--serif)}
-.studio-plan-choice{margin-top:24px}.studio-plan-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;border:1px solid #e1e9e2;border-radius:12px;background:#fffefa;padding:13px 15px;margin:8px 0;color:#38574e}.studio-plan-card.is-selected{border-color:#80a897;background:#f3f8f3}.studio-plan-id{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#e8eee8;font:600 13px var(--serif)}.studio-plan-card>span:nth-child(2){display:flex;flex-direction:column;gap:4px;flex:1}.studio-plan-card strong{font-size:11px}.studio-plan-card small{font-size:10px;color:#7f8f86}.studio-plan-card i{font-size:9px;color:#2c665e;font-style:normal}
-.studio-create-heading,.studio-deliver-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.studio-create-heading h2,.studio-deliver-heading h2{margin:8px 0 4px}.studio-version-badge,.studio-blocked-badge{white-space:nowrap;border:1px solid #dce5de;background:#f3f7f2;border-radius:20px;padding:7px 11px;color:#6b8278;font-size:10px}
-.studio-editor{display:grid;grid-template-columns:220px minmax(0,1fr);gap:15px;margin-top:23px}.studio-editor-outline,.studio-editor-main{border:1px solid #e1e9e2;border-radius:13px;background:#fffefa}.studio-editor-outline{padding:13px}.studio-editor-outline-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.studio-editor-outline-head strong{font-size:11px}.studio-editor-outline-head small{font-size:9px;color:#8b9991}.studio-editor-outline button{display:block;width:100%;border:0;border-radius:8px;text-align:left;padding:10px 8px;margin:4px 0;background:transparent;color:#6f8178;font-size:10px}.studio-editor-outline button.is-active{background:#edf4ef;color:#315b4f;font-weight:650}.studio-editor-outline-foot{font-size:9px;line-height:1.6;color:#99a49e;margin-top:12px;border-top:1px solid #e7ece7;padding-top:10px}
-.studio-editor-main{padding:17px 19px}.studio-editor-main-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.studio-editor-main-head small{font-size:9px;color:#8a9991}.studio-editor-main-head h3{font:600 17px var(--serif);margin:5px 0 13px;color:#36584e}.studio-editor-main textarea{width:100%;border:1px solid #e0e8e0;border-radius:10px;padding:14px;background:#fbfcf8;color:#40564d;font-size:12px;line-height:1.9;resize:vertical;min-height:200px}
-.studio-editor-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.studio-editor-actions>span{font-size:9px;color:#98a39c}.studio-editor-actions>div{display:flex;gap:7px}.studio-editor-actions button,.studio-version-row button{border:1px solid #dce5de;border-radius:20px;background:#fffefa;color:#567168;padding:8px 11px;font-size:10px}
-.studio-version-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding:11px 13px;background:#f7faf6;border:1px solid #e4ebe4;border-radius:10px}.studio-version-row>span{font-size:10px;color:#63786e;margin-right:5px}.studio-version-row button.is-active{background:#e4eee7;border-color:#b9d0c0;color:#315d50}.studio-version-row small{margin-left:auto;font-size:9px;color:#96a39b}
-.studio-checklist{max-width:920px;margin:23px auto 16px;border:1px solid #e1e9e2;border-radius:14px;overflow:hidden}.studio-checklist article{display:flex;align-items:center;gap:13px;padding:15px 17px;border-bottom:1px solid #e8eee8}.studio-checklist article:last-child{border-bottom:0}.studio-check-icon{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:50%;font-size:11px}.studio-check-icon.is-ok{background:#e4f0e7;color:#34775f}.studio-check-icon.is-warn{background:#fbf1df;color:#a97836}.studio-checklist article div{flex:1}.studio-checklist strong{font-size:11px;color:#3d574c}.studio-checklist p{font-size:10px;color:#819087;margin:4px 0 0}.studio-checklist em{font-size:9px;font-style:normal;color:#9a865e}
-.studio-deliver-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;max-width:920px;margin:0 auto;background:#f6f9f5;border:1px solid #e3ebe3;border-radius:12px;padding:15px 17px}.studio-deliver-footer strong{font-size:11px;color:#456458}.studio-deliver-footer p{font-size:9px;color:#89978f;margin:5px 0 0}.studio-preflight-result{max-width:920px;margin:13px auto;border:1px solid #eadfc9;background:#fcf8ef;border-radius:12px;padding:14px 17px;color:#8a7048}.studio-preflight-result strong{font-size:11px}.studio-preflight-result p,.studio-preflight-result li{font-size:10px;line-height:1.7}.studio-preflight-result ul{margin:8px 0 0;padding-left:18px}
-.studio-work-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 22px;border-top:1px solid #e7ece7;background:#fbfcf8}.studio-work-footer span{font-size:9px;color:#98a39c;line-height:1.6}.studio-work-footer button{border:0;background:transparent;color:#5b796c;font-size:10px;white-space:nowrap}
-.studio-drawer{position:absolute;z-index:48;right:0;top:0;bottom:0;width:min(440px,94vw);background:#fffefa;border-left:1px solid #dce5de;box-shadow:-18px 0 50px #1b39301a;transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column;padding:23px 22px 18px}
-.studio-drawer.is-open{transform:translateX(0)}.studio-drawer-head{display:flex;justify-content:space-between;gap:15px}.studio-drawer-head h2{font:600 22px var(--serif);color:#284a40;margin:7px 0}.studio-drawer-head p{font-size:10px;color:#829188;margin:0}.studio-drawer-head>button{align-self:flex-start;border:0;background:transparent;color:#74867c;font-size:24px}
-.studio-drawer-tabs{display:flex;gap:5px;border-bottom:1px solid #e3eae3;margin:21px 0 12px}.studio-drawer-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:9px 10px;color:#839188;font-size:10px}.studio-drawer-tabs button.is-active{border-color:#2c665e;color:#2c665e;font-weight:650}
-.studio-drawer-content{overflow:auto;flex:1}.studio-drawer-view{display:none}.studio-drawer-view.is-active{display:block}.studio-drawer-summary{display:flex;flex-direction:column;gap:5px;margin:8px 0 13px}.studio-drawer-summary strong{font-size:11px;color:#49625d}.studio-drawer-summary span{font-size:9px;color:#9a865e}
-.studio-material-row,.studio-asset-row,.studio-director-row,.studio-evidence-row{border:1px solid #e4ebe4;border-radius:11px;padding:12px;margin:9px 0;background:#fbfcf8}.studio-material-row{display:flex;align-items:center;gap:10px}.studio-material-icon{width:29px;height:29px;border-radius:9px;background:#e5eee7;color:#477262;display:grid;place-items:center;font:600 13px var(--serif)}.studio-material-row>div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.studio-material-row strong,.studio-asset-row strong,.studio-director-row strong,.studio-evidence-row strong{font-size:10px;color:#3f5c50}.studio-material-row small,.studio-asset-row small,.studio-director-row small,.studio-evidence-row small{font-size:9px;color:#89978f}.studio-material-row em{font-size:9px;font-style:normal;color:#a17d4d}.studio-evidence-row>b,.studio-asset-row>span{font-size:9px;color:#6e8a7c}.studio-evidence-row strong{display:block;margin:6px 0}.studio-evidence-row p,.studio-director-row p{font-size:10px;line-height:1.6;color:#7d8c84;margin:5px 0}.studio-asset-row{display:flex;flex-direction:column;gap:6px}.studio-director-row{padding:14px}
-.studio-drawer-scrim{position:absolute;inset:0;background:#18352b28;z-index:47;display:none}.studio-drawer-scrim.is-open{display:block}
-.studio-modal-scrim{position:absolute;z-index:60;inset:0;background:#203b3944;display:grid;place-items:center;padding:18px}.studio-modal-scrim[hidden]{display:none}.studio-modal{width:min(440px,100%);background:#fffefa;border:1px solid #dce5de;border-radius:17px;padding:25px;box-shadow:0 22px 60px #163a2f24;position:relative}.studio-modal>small{font-size:9px;letter-spacing:.12em;color:#829188}.studio-modal h2{font:600 21px var(--serif);color:#294d42;margin:10px 0}.studio-modal p{font-size:11px;line-height:1.7;color:#7d8c84}.studio-modal label{display:block;font-size:10px;color:#536c61;margin:16px 0 6px}.studio-modal input{width:100%;border:1px solid #dce5de;border-radius:9px;padding:11px;background:#fbfcf8;color:#2d4540}.studio-modal-close{position:absolute;right:17px;top:14px;border:0;background:transparent;font-size:22px;color:#84938b}.studio-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:19px}.studio-modal-actions button:not(.studio-primary-button){border:1px solid #dce5de;border-radius:20px;background:#fffefa;color:#687b71;padding:9px 14px;font-size:10px}
-.studio-toast{position:fixed;z-index:90;left:50%;bottom:94px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#294f45;color:white;border-radius:20px;padding:9px 15px;font-size:10px;transition:opacity .18s,transform .18s;max-width:min(90vw,520px);text-align:center}.studio-toast.is-visible{opacity:1;transform:translate(-50%,0)}
-body[data-surface="home"] .agent-anchor,body[data-surface="home"] .agent-hint,body[data-surface="home"] .agent-panel{display:none!important}
-.home-frame.is-hidden{display:none}
-@media(max-width:1050px){#studioWorkspace{padding:19px 18px}.studio-head{align-items:flex-start;flex-direction:column;gap:14px}.studio-project-tools{flex-wrap:wrap}.studio-research-grid{grid-template-columns:minmax(0,1.3fr) minmax(240px,.8fr)}}
-@media(max-width:760px){#studioWorkspace{padding:15px 12px 18px}.studio-project-tools{width:100%;gap:7px}.studio-project-switch{min-width:0;max-width:100%}.studio-local-status{font-size:9px}.studio-journey{overflow-x:auto;scroll-snap-type:x proximity}.studio-journey button{min-width:128px;flex:0 0 128px;scroll-snap-align:start;padding:8px}.studio-journey small{display:none}.studio-work-toolbar{align-items:flex-start;flex-direction:column;padding:12px 15px}.studio-stage-content{padding:17px 14px}.studio-research-intro{flex-direction:column;align-items:stretch}.studio-progress-card{width:100%;flex:auto}.studio-research-grid,.studio-brief-layout{grid-template-columns:1fr}.studio-observation{margin-top:5px}.studio-brief-layout{gap:18px}.studio-insight-grid{grid-template-columns:1fr}.studio-editor{grid-template-columns:1fr}.studio-editor-outline{display:flex;flex-wrap:wrap;gap:5px}.studio-editor-outline-head{width:100%}.studio-editor-outline button{width:auto;flex:1}.studio-editor-actions,.studio-brief-actions,.studio-deliver-footer{align-items:flex-start;flex-direction:column}.studio-version-row small{width:100%;margin:0}.studio-work-footer{padding:12px 14px;align-items:flex-start;flex-direction:column}.studio-drawer{top:0;bottom:0;width:100%;padding:20px 17px}.studio-drawer-tabs{overflow-x:auto}.studio-drawer-tabs button{white-space:nowrap}.studio-journey{margin-bottom:10px}}
-@media(max-width:420px){.studio-branding h1{font-size:22px}.studio-project-switch{flex:1}.studio-new-project{font-size:9px;padding:9px 11px}.studio-local-status{order:3;width:100%}.studio-journey button{min-width:112px;flex-basis:112px}.studio-journey strong{font-size:11px}.studio-research-controls{align-items:flex-start;flex-direction:column}.studio-toolbar-actions{width:100%;flex-wrap:wrap}.studio-editor-main{padding:13px}.studio-deliver-heading{flex-direction:column}.studio-checklist article{align-items:flex-start}.studio-checklist em{display:none}}
-@media(prefers-reduced-motion:reduce){#studioWorkspace *,#studioWorkspace *:before,#studioWorkspace *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#studioWorkspace button:focus-visible,#studioWorkspace input:focus-visible,#studioWorkspace textarea:focus-visible,#studioWorkspace select:focus-visible{outline:3px solid #78a99a;outline-offset:3px}
+#studioWorkspace [hidden]{display:none!important}
+.p2-wrap{max-width:1480px;margin:0 auto;padding:24px clamp(16px,3.2vw,48px) 32px}
+.p2-head{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 auto 18px}
+.p2-brand{min-width:0}.p2-kicker{font-size:10px;letter-spacing:.16em;color:#71817b;font-weight:750;text-transform:uppercase}
+.p2-brand h1{font:600 clamp(24px,2.6vw,34px)/1.25 var(--serif);letter-spacing:.025em;margin:7px 0 5px;color:#203b39}
+.p2-brand p{font-size:13px;color:#71817b;margin:0;line-height:1.7}
+.p2-head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.p2-project-wrap{position:relative}
+.p2-project-trigger{display:flex;align-items:center;gap:12px;min-width:250px;max-width:390px;padding:10px 14px;border:1px solid #dce5de;border-radius:14px;background:#fffefa;color:#203b39;text-align:left;box-shadow:0 4px 16px #193e3508}
+.p2-project-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#e3eee8;color:#174640;font:600 17px var(--serif);flex:none}
+.p2-project-label{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1}
+.p2-project-label small{font-size:10px;color:#7a8982;letter-spacing:.08em}
+.p2-project-label strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p2-chevron{color:#71817b;font-size:16px}
+.p2-project-menu{position:absolute;z-index:35;top:calc(100% + 8px);right:0;width:min(390px,calc(100vw - 32px));padding:7px;background:#fffefa;border:1px solid #dce5de;border-radius:14px;box-shadow:0 18px 48px #193e3520}
+.p2-project-option{display:flex;flex-direction:column;gap:5px;width:100%;padding:12px;border:0;border-radius:10px;background:transparent;text-align:left;color:#203b39}
+.p2-project-option:hover,.p2-project-option[aria-selected=true]{background:#eef3ef}
+.p2-project-option strong{font-size:13px}.p2-project-option small{font-size:11px;color:#71817b}
+.p2-open-drawer,.p2-quiet-button{min-height:42px;padding:9px 14px;border-radius:22px;border:1px solid #dce5de;background:#fffefa;color:#2c665e;font-size:12px;font-weight:650}
+.p2-open-drawer:hover,.p2-quiet-button:hover{background:#eef3ef}
+.p2-journey{display:flex;align-items:stretch;gap:7px;padding:7px;margin:0 auto 18px;border:1px solid #e0e8e1;border-radius:16px;background:#f0f4f0;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
+.p2-step{display:flex;align-items:center;gap:10px;min-width:130px;flex:1;padding:10px 13px;border:1px solid transparent;border-radius:11px;background:transparent;color:#687a72;text-align:left;white-space:nowrap;scroll-snap-align:start}
+.p2-step-no{display:grid;place-items:center;width:27px;height:27px;border:1px solid #d7e2da;border-radius:50%;font-size:11px;color:#72847b;flex:none}
+.p2-step-text{display:flex;flex-direction:column;gap:2px}
+.p2-step-text strong{font-size:12px;font-weight:650}
+.p2-step-text small{font-size:10px;color:#89968f}
+.p2-step.is-active{background:#fffefa;border-color:#d7e3da;color:#174640;box-shadow:0 3px 12px #193e350a}
+.p2-step.is-active .p2-step-no{background:#174640;color:#fff;border-color:#174640}
+.p2-step.is-done .p2-step-no{background:#e1eee6;color:#2c665e;border-color:#c9ddd0}
+.p2-stage-root{min-height:520px}
+.p2-stage-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 auto 18px;padding:4px 2px 14px;border-bottom:1px solid #dce5de}
+.p2-stage-head h2{font:600 clamp(22px,2.2vw,29px)/1.35 var(--serif);margin:4px 0;color:#203b39}
+.p2-stage-head p{margin:0;color:#71817b;font-size:13px;line-height:1.7}
+.p2-stage-index{font-size:10px;letter-spacing:.12em;color:#829088;font-weight:700}
+.p2-demo-note{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:20px;background:#f0f5f0;border:1px solid #dce8df;color:#71877b;font-size:10px;white-space:nowrap}
+.p2-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:16px}
+.p2-card{background:#fffefa;border:1px solid #dce5de;border-radius:17px;padding:20px;box-shadow:0 7px 24px #193e3508;min-width:0}
+.p2-card + .p2-card{margin-top:0}
+.p2-card h3{font:600 17px/1.45 var(--serif);margin:0 0 9px;color:#294b45}
+.p2-card p{font-size:13px;line-height:1.8;color:#687a72;margin:7px 0}
+.p2-card-kicker{font-size:10px;letter-spacing:.12em;color:#829088;font-weight:750;margin-bottom:9px}
+.p2-question{font:500 19px/1.7 var(--serif);color:#294b45;margin:10px 0 16px}
+.p2-field-label{display:block;font-size:11px;color:#71817b;font-weight:700;margin:12px 0 7px}
+.p2-input,.p2-textarea,.p2-select{width:100%;border:1px solid #d5e0d8;border-radius:10px;background:#fff;color:#29443f;padding:11px 12px;font-size:13px;line-height:1.7}
+.p2-textarea{min-height:118px;resize:vertical}
+.p2-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;padding:10px 16px;border:1px solid #2c665e;border-radius:24px;background:#2c665e;color:#fff;font-size:12px;font-weight:700}
+.p2-button:hover{background:#174640}
+.p2-button:disabled{opacity:.45;cursor:not-allowed}
+.p2-button.secondary{background:#fffefa;color:#2c665e;border-color:#cbdcd1}
+.p2-button.secondary:hover{background:#eef3ef}
+.p2-button.subtle{background:#f4f7f3;color:#49625d;border-color:#e0e8e1}
+.p2-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:15px}
+.p2-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px}
+.p2-fact{padding:12px;border-radius:12px;background:#f4f7f3;border:1px solid #e6ede7}
+.p2-fact small{display:block;font-size:10px;color:#839087;margin-bottom:5px}.p2-fact strong{font-size:13px;color:#36564f}
+.p2-note-list{padding-left:18px;margin:10px 0;color:#687a72;font-size:12px;line-height:1.9}
+.p2-status-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.p2-status{display:inline-flex;align-items:center;gap:7px;border-radius:20px;padding:6px 10px;background:#edf3ee;color:#476a5d;font-size:11px;font-weight:750}
+.p2-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p2-status.warn{background:#f7f1e6;color:#927449}.p2-status.bad{background:#f8ece8;color:#a45d4f}.p2-status.good{background:#e7f2e9;color:#3e7452}.p2-status.neutral{background:#eef1ef;color:#6d7a73}
+.p2-muted{color:#829088;font-size:11px}
+.p2-timeline{display:grid;gap:0;margin:10px 0 0;padding:0;list-style:none}
+.p2-event{position:relative;display:grid;grid-template-columns:84px 18px minmax(0,1fr);gap:10px;padding:0 0 18px}
+.p2-event:not(:last-child):after{content:"";position:absolute;left:102px;top:17px;bottom:0;width:1px;background:#dce5de}
+.p2-event time{font-size:10px;color:#8a9790;padding-top:4px}
+.p2-event-dot{position:relative;z-index:1;width:9px;height:9px;margin:5px auto 0;border:2px solid #fffefa;border-radius:50%;background:#75a08e;box-shadow:0 0 0 1px #c8d8cd}
+.p2-event h4{font-size:13px;color:#36564f;margin:0 0 4px}.p2-event p{margin:0;font-size:12px;color:#71817b;line-height:1.7}
+.p2-source-row,.p2-claim-row,.p2-asset-row,.p2-version-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #edf1ed}
+.p2-source-row:last-child,.p2-claim-row:last-child,.p2-asset-row:last-child,.p2-version-row:last-child{border-bottom:0}
+.p2-row-main{min-width:0;flex:1}
+.p2-row-main strong{display:block;font-size:13px;color:#36564f;line-height:1.5}
+.p2-row-main small{display:block;margin-top:4px;font-size:11px;color:#829088;line-height:1.65}
+.p2-link{border:0;background:transparent;color:#2c665e;font-size:11px;font-weight:750;padding:5px 0;white-space:nowrap}
+.p2-link:hover{text-decoration:underline}
+.p2-pill{display:inline-flex;padding:4px 8px;border-radius:20px;background:#f1f5f1;color:#71817b;font-size:10px;font-weight:650;margin:3px 4px 0 0}
+.p2-claim-layout{display:grid;grid-template-columns:minmax(240px,.72fr) minmax(0,1.28fr);gap:16px}
+.p2-claim-list{display:grid;gap:8px;align-content:start}
+.p2-claim-choice{width:100%;text-align:left;padding:13px;border:1px solid #dce5de;border-radius:12px;background:#fffefa;color:#36564f}
+.p2-claim-choice.is-active{border-color:#8fb5a0;background:#f1f6f1}
+.p2-claim-choice strong{display:block;font-size:13px;line-height:1.6}
+.p2-claim-choice small{display:block;color:#829088;font-size:10px;margin-top:5px}
+.p2-evidence{padding:13px;border:1px solid #e1e9e2;border-radius:12px;background:#fbfcf9;margin:9px 0}
+.p2-evidence-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.p2-evidence-head strong{font-size:12px;color:#36564f}
+.p2-evidence blockquote{margin:9px 0 7px;padding-left:12px;border-left:2px solid #9ab8a6;font:14px/1.8 var(--serif);color:#435f56}
+.p2-relation{font-size:10px;border-radius:20px;padding:4px 8px;background:#edf3ee;color:#557466;white-space:nowrap}
+.p2-relation.limit{background:#f7f1e6;color:#927449}.p2-relation.contradict{background:#f8ece8;color:#a45d4f}
+.p2-work-layout{display:grid;grid-template-columns:minmax(180px,.52fr) minmax(0,1.48fr);gap:14px}
+.p2-segment-list{display:grid;gap:7px;align-content:start}
+.p2-segment-choice{padding:11px;border:1px solid #dce5de;border-radius:11px;background:#fffefa;text-align:left;color:#36564f}
+.p2-segment-choice.is-active{border-color:#8fb5a0;background:#f1f6f1}
+.p2-segment-choice strong{display:block;font-size:12px}.p2-segment-choice small{display:block;font-size:10px;color:#829088;margin-top:4px}
+.p2-editor-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.p2-version-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.p2-version-chip{border:1px solid #dce5de;border-radius:20px;padding:7px 11px;background:#fffefa;color:#49625d;font-size:11px}
+.p2-version-chip.is-active{background:#e3eee8;border-color:#bfd5c6;color:#174640}
+.p2-diff{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.p2-diff-col{padding:12px;border-radius:11px;background:#f6f7f3;border:1px solid #e6ece6;min-width:0}
+.p2-diff-col h4{font-size:10px;letter-spacing:.08em;color:#829088;margin:0 0 8px}
+.p2-diff-col p{font-size:12px;line-height:1.75;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.p2-diff-col.removed{background:#fbf3ef}.p2-diff-col.added{background:#eef6ef}
+.p2-check-list{display:grid;gap:9px;margin:12px 0}
+.p2-check{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid #e2e9e2;border-radius:11px;background:#fbfcf9}
+.p2-check-icon{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#e7f2e9;color:#3e7452;font-size:11px;flex:none}
+.p2-check.is-blocked .p2-check-icon{background:#f8ece8;color:#a45d4f}
+.p2-check strong{display:block;font-size:12px;color:#36564f}.p2-check small{display:block;margin-top:3px;color:#829088;font-size:11px;line-height:1.6}
+.p2-branch-switch{display:flex;gap:7px;flex-wrap:wrap}
+.p2-branch-switch button{border:1px solid #dce5de;background:#fffefa;color:#62756d;border-radius:20px;padding:8px 12px;font-size:11px}
+.p2-branch-switch button.is-active{background:#e3eee8;color:#174640;border-color:#bfd5c6;font-weight:750}
+.p2-stage-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding:14px 2px 0;border-top:1px solid #e0e8e1}
+.p2-drawer-scrim{position:fixed;inset:0;background:#183b3438;z-index:80;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.p2-drawer-scrim.is-open{opacity:1;pointer-events:auto}
+.p2-drawer{position:fixed;z-index:81;right:0;top:0;height:100dvh;width:min(600px,92vw);background:#f8faf6;border-left:1px solid #dce5de;box-shadow:-18px 0 50px #193e351b;transform:translateX(102%);transition:transform .22s ease;display:flex;flex-direction:column;min-height:0}
+.p2-drawer.is-open{transform:translateX(0)}
+.p2-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 22px 15px;border-bottom:1px solid #dce5de;background:#fffefa}
+.p2-drawer-head h2{font:600 21px var(--serif);margin:3px 0;color:#294b45}
+.p2-drawer-head small{font-size:10px;color:#829088;letter-spacing:.1em}
+.p2-drawer-close{width:40px;height:40px;border-radius:50%;border:1px solid #dce5de;background:#fffefa;color:#49625d;font-size:19px}
+.p2-drawer-tabs{display:flex;gap:6px;padding:12px 18px;border-bottom:1px solid #e1e8e1;overflow-x:auto;background:#f8faf6}
+.p2-drawer-tab{white-space:nowrap;border:1px solid transparent;border-radius:20px;padding:8px 12px;background:transparent;color:#71817b;font-size:11px}
+.p2-drawer-tab[aria-selected=true]{background:#e3eee8;color:#174640;border-color:#cbded0;font-weight:750}
+.p2-drawer-content{overflow:auto;padding:18px 22px 32px;min-height:0}
+.p2-asset-card{width:100%;display:block;text-align:left;border:1px solid #dce5de;border-radius:12px;background:#fffefa;padding:13px;margin:0 0 9px;color:#36564f}
+.p2-asset-card:hover{border-color:#a8c5b2;background:#fbfdf9}
+.p2-asset-card strong{display:block;font-size:12px}.p2-asset-card small{display:block;font-size:10px;color:#829088;margin-top:5px;line-height:1.6}
+.p2-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.p2-meta-cell{padding:10px;border-radius:10px;background:#eef3ef;border:1px solid #e1e9e2;min-width:0}
+.p2-meta-cell small{display:block;font-size:9px;color:#829088;margin-bottom:5px}.p2-meta-cell strong{font-size:11px;color:#49625d;overflow-wrap:anywhere}
+.p2-ref-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.p2-ref{font:10px/1.5 ui-monospace,monospace;padding:5px 7px;border-radius:7px;background:#eef3ef;color:#49625d;overflow-wrap:anywhere}
+.p2-modal-scrim{position:fixed;inset:0;z-index:90;background:#183b3448;display:grid;place-items:center;padding:18px}
+.p2-modal{width:min(520px,100%);padding:22px;border:1px solid #dce5de;border-radius:18px;background:#fffefa;box-shadow:0 24px 70px #193e3530}
+.p2-modal h2{font:600 22px var(--serif);color:#294b45;margin:4px 0 10px}
+.p2-modal p,.p2-modal li{font-size:13px;line-height:1.8;color:#687a72}
+.p2-toast{position:fixed;z-index:100;left:50%;bottom:66px;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:11px 16px;border-radius:24px;background:#244c43;color:#fffefa;font-size:12px;box-shadow:0 10px 28px #193e3525;transition:opacity .18s ease,transform .18s ease;max-width:min(90vw,560px);text-align:center}
+.p2-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.p2-empty{padding:18px;border:1px dashed #cbd9ce;border-radius:12px;color:#829088;font-size:12px;line-height:1.8;background:#fbfcf9}
+.p2-context-hint{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;margin-top:14px;border-radius:13px;background:#eef3ef;border:1px solid #e0e8e1}
+.p2-context-hint p{font-size:11px;line-height:1.7;color:#657970;margin:0}
+.p2-context-hint button{border:0;background:transparent;color:#2c665e;font-size:11px;font-weight:750;white-space:nowrap}
+@media(max-width:900px){
+ .p2-head{align-items:flex-start;flex-direction:column}.p2-head-actions{width:100%;justify-content:space-between}
+ .p2-project-trigger{min-width:min(260px,65vw)}.p2-grid{grid-template-columns:1fr}
+ .p2-stage-root{min-height:460px}.p2-wrap{padding-top:18px}
+}
+@media(max-width:640px){
+ .p2-wrap{padding:15px 13px 26px}.p2-brand h1{font-size:25px}.p2-brand p{font-size:12px}
+ .p2-head-actions{align-items:stretch}.p2-project-wrap{flex:1;min-width:0}.p2-project-trigger{width:100%;min-width:0}
+ .p2-open-drawer{white-space:nowrap}.p2-journey{margin-left:-13px;margin-right:-13px;border-radius:0;padding:7px 13px;border-left:0;border-right:0}
+ .p2-step{min-width:116px;flex:none;padding:9px 10px}.p2-step-text small{display:none}
+ .p2-stage-head{align-items:flex-start;flex-direction:column}.p2-stage-head h2{font-size:24px}
+ .p2-card{padding:16px;border-radius:14px}.p2-facts{grid-template-columns:1fr 1fr}
+ .p2-claim-layout,.p2-work-layout{grid-template-columns:1fr}
+ .p2-claim-list{grid-template-columns:1fr 1fr}
+ .p2-diff{grid-template-columns:1fr}
+ .p2-event{grid-template-columns:58px 16px minmax(0,1fr);gap:7px}
+ .p2-event:not(:last-child):after{left:73px}
+ .p2-drawer{width:100vw;max-width:none;border:0;transform:translateY(102%)}
+ .p2-drawer.is-open{transform:translateY(0)}
+ .p2-drawer-head{padding:16px 16px 12px}.p2-drawer-content{padding:14px 15px 28px}
+ .p2-context-hint{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ #studioWorkspace *,#studioWorkspace *:before,#studioWorkspace *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
 
 </style>
 </head><body data-surface="home">
@@ -116,150 +206,62 @@ body[data-surface="home"] .agent-anchor,body[data-surface="home"] .agent-hint,bo
 <main class="stage">
  <iframe class="home-frame" id="homeFrame" title="CEI HOME V1.8.3 横向策展漫游"></iframe>
 
-<section id="studioWorkspace" aria-label="Studio创作工作空间">
-  <div class="studio-head">
-    <div class="studio-branding">
-      <div class="studio-kicker">墨痕 · 研究与创作编辑部 <span class="studio-demo-tag">可操作演示原型</span></div>
-      <h1>让一个问题，逐渐成为一件作品。</h1>
-      <p>从提出问题、发现线索，到形成认识、组织叙事与交付成果。</p>
-    </div>
-    <div class="studio-project-tools">
-      <div class="studio-project-switch-wrap">
-        <button class="studio-project-switch" id="studioProjectToggle" aria-expanded="false" aria-controls="studioProjectMenu">
-          <span class="studio-project-mark">研</span><span class="studio-project-label"><small>当前项目</small><strong id="studioProjectName">江南运河城镇与日常生活</strong></span><span class="studio-chevron">⌄</span>
-        </button>
-        <div class="studio-project-menu" id="studioProjectMenu" hidden>
-          <button data-project="江南运河城镇与日常生活"><strong>江南运河城镇与日常生活</strong><small>最近编辑 · 研究进行中</small></button>
-          <button data-project="一座古桥与两座寺院"><strong>一座古桥与两座寺院</strong><small>草稿 · 等待继续</small></button>
-        </div>
-      </div>
-      <span class="studio-local-status"><i></i> 本地模拟 · 不连接真实服务</span>
-      <button class="studio-new-project" id="studioNewProject">＋ 新建项目</button>
-    </div>
-  </div>
 
-  <nav class="studio-journey" aria-label="创作旅程">
-    <button data-studio-step="brief"><span class="journey-no">01</span><span><strong>委托</strong><small>明确问题与方向</small></span></button>
-    <button class="is-active" data-studio-step="research" aria-current="step"><span class="journey-no">02</span><span><strong>研究</strong><small>寻找资料与线索</small></span><i class="journey-state">进行中</i></button>
-    <button data-studio-step="insight"><span class="journey-no">03</span><span><strong>认识</strong><small>形成理解与主线</small></span></button>
-    <button data-studio-step="create"><span class="journey-no">04</span><span><strong>创作</strong><small>组织叙事与作品</small></span></button>
-    <button data-studio-step="deliver"><span class="journey-no">05</span><span><strong>交付</strong><small>检查依据与资格</small></span></button>
+<section id="studioWorkspace" aria-label="Studio研究与创作工作空间">
+ <div class="p2-wrap">
+  <header class="p2-head">
+   <div class="p2-brand">
+    <div class="p2-kicker">MOHEN · RESEARCH & CREATION STUDIO <span class="p2-demo-note">可操作演示 · 本地夹具</span></div>
+    <h1>让研究逐渐成为一件有依据的作品。</h1>
+    <p>项目承载完整过程；舞台聚焦当下工作，资料与依据随时回查。</p>
+   </div>
+   <div class="p2-head-actions">
+    <div class="p2-project-wrap">
+     <button class="p2-project-trigger" id="p2ProjectToggle" aria-expanded="false" aria-haspopup="listbox" aria-controls="p2ProjectMenu">
+      <span class="p2-project-mark">研</span><span class="p2-project-label"><small>当前项目 · 演示夹具</small><strong id="p2ProjectName">江南运河城镇与日常生活</strong></span><span class="p2-chevron" aria-hidden="true">⌄</span>
+     </button>
+     <div class="p2-project-menu" id="p2ProjectMenu" role="listbox" aria-label="切换演示项目" hidden></div>
+    </div>
+    <button class="p2-open-drawer" data-action="open-drawer" data-tab="assets">项目资料与知识资产 ↗</button>
+   </div>
+  </header>
+  <nav class="p2-journey" id="p2Journey" role="tablist" aria-label="Studio五阶段工作旅程">
+   <button class="p2-step" role="tab" data-step="brief" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">01</span><span class="p2-step-text"><strong>委托</strong><small>目标与范围</small></span></button>
+   <button class="p2-step" role="tab" data-step="research" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">02</span><span class="p2-step-text"><strong>研究</strong><small>过程与证据</small></span></button>
+   <button class="p2-step" role="tab" data-step="insight" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">03</span><span class="p2-step-text"><strong>认识</strong><small>解释与方向</small></span></button>
+   <button class="p2-step" role="tab" data-step="create" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">04</span><span class="p2-step-text"><strong>创作</strong><small>结构与修订</small></span></button>
+   <button class="p2-step" role="tab" data-step="deliver" aria-controls="p2StageRoot" aria-selected="false"><span class="p2-step-no">05</span><span class="p2-step-text"><strong>交付</strong><small>预检与交接</small></span></button>
   </nav>
-
-  <div class="studio-work-area">
-    <div class="studio-work-toolbar">
-      <div class="studio-stage-label"><span class="studio-stage-dot"></span><span id="studioStageEyebrow">当前工作 · 研究</span><span class="studio-stage-separator">/</span><span id="studioStageMeta">研究任务 R-演示-01</span></div>
-      <div class="studio-toolbar-actions">
-        <button class="studio-tool-button" id="studioOpenDrawer"><span>▤</span> 项目资料与依据</button>
-        <button class="studio-tool-button" id="studioAskMohen"><span>✳</span> 与墨痕讨论</button>
-      </div>
-    </div>
-
-    <div class="studio-stage-content" id="studioStageContent">
-      <section class="studio-view is-active" data-studio-view="research">
-        <div class="studio-research-intro">
-          <div><div class="studio-eyebrow">RESEARCH IN PROGRESS · 研究进行中</div><h2>这条运河，如何塑造沿岸城镇的日常生活？</h2><p>研究不只是搜集材料，而是逐步确认：哪些事情有证据支持，哪些关系仍值得追问。</p></div>
-          <div class="studio-progress-card"><div class="studio-progress-head"><strong>研究进展</strong><span class="studio-live-dot">演示状态</span></div><div class="studio-progress-track"><i id="studioProgressBar"></i></div><div class="studio-progress-foot"><strong id="studioProgressLabel">已整理 3 组线索</strong><span id="studioResearchState">等待进一步核验</span></div></div>
-        </div>
-        <div class="studio-research-grid">
-          <div class="studio-event-column">
-            <div class="studio-section-heading"><div><span>01 / RESEARCH TRACE</span><h3>研究过程</h3></div><button class="studio-inline-link" data-open-drawer="evidence">查看证据依据 →</button></div>
-            <div class="studio-event-list" id="studioEventList">
-              <article class="studio-event is-done"><span class="studio-event-icon">✓</span><div><small>已完成 · 问题收敛</small><h4>明确研究对象与核心问题</h4><p>以运河沿岸城镇为对象，关注水路、街市、居住与日常生计之间的关系。</p><time>研究起点 · 演示记录</time></div></article>
-              <article class="studio-event is-done"><span class="studio-event-icon">✓</span><div><small>已完成 · 资料初筛</small><h4>建立地图、地方文献与图像的资料线索</h4><p>区分可定位的原始资料、研究转引与尚待核验的候选材料。</p><time>资料整理 · 演示记录</time></div></article>
-              <article class="studio-event is-current"><span class="studio-event-icon">↗</span><div><small>正在整理 · 时空关系</small><h4>对照河道、街市与聚落的空间关系</h4><p>目前形成三条待进一步核对的线索，尚不能将地图差异直接解释为历史事实。</p><time>当前工作 · 演示状态</time></div></article>
-              <article class="studio-event is-pending"><span class="studio-event-icon">○</span><div><small>待开展 · 认识形成</small><h4>梳理历史变化与今天的地方生活</h4><p>将有证据支持的变化与研究者解释分开表达。</p><time>下一步 · 尚未执行</time></div></article>
-            </div>
-            <div class="studio-research-controls"><span class="studio-control-note">任务状态仅为原型模拟，不代表真实Runner或Agent回执</span><div><button id="studioPauseResearch">暂停研究</button><button id="studioContinueResearch" hidden>继续研究</button><button id="studioCancelResearch" class="is-muted">结束演示任务</button></div></div>
-          </div>
-          <aside class="studio-observation">
-            <div class="studio-observation-top"><span class="studio-observation-seal">墨</span><div><small>墨痕的阶段性观察 · 演示</small><strong>目前值得留意的关系</strong></div></div>
-            <blockquote>运河不只是交通线。它可能同时影响城镇的空间组织、商品流动与沿岸居民的生活节奏。</blockquote>
-            <div class="studio-observation-rule"></div>
-            <div class="studio-observation-item"><small>已有线索</small><strong>水路 · 街市 · 聚落</strong><p>不同材料之间出现了可以继续比较的关系。</p></div>
-            <div class="studio-observation-item"><small>仍需核验</small><strong>具体年代与变化原因</strong><p>不能仅凭示意地图或模型生成内容作出历史判断。</p></div>
-            <button class="studio-observation-action" id="studioAskObservation">围绕这条线索继续讨论 <span>↗</span></button>
-          </aside>
-        </div>
-        <div class="studio-bottom-prompt"><span class="studio-prompt-icon">＋</span><div><strong>你可以随时补充问题或材料</strong><small>项目、研究记录与已保存成果会留在同一工作空间中；资料权利与使用范围仍需逐项核验。</small></div><button data-studio-step="brief">补充研究要求</button></div>
-      </section>
-
-      <section class="studio-view" data-studio-view="brief">
-        <div class="studio-brief-layout">
-          <div class="studio-brief-main">
-            <div class="studio-eyebrow">01 / CREATIVE BRIEF</div><h2>先从一个真正想弄明白的问题开始。</h2><p class="studio-lead">不必先学会专业术语。告诉墨痕你关心什么、为什么关心，以及希望最后形成怎样的内容。</p>
-            <label class="studio-field-label" for="studioBriefInput">你想研究或创作什么？</label>
-            <textarea id="studioBriefInput" rows="5" placeholder="例如：我想了解江南运河沿岸的城镇为什么会形成这样的空间格局？它与过去人们的谋生方式有什么关系？今天还能在哪里看到这些历史痕迹？"></textarea>
-            <div class="studio-example-prompts"><button data-fill-brief="一条河流如何影响沿岸城镇的形成与日常生活？">河流与城镇</button><button data-fill-brief="同一座城市在不同时期的地图中发生了哪些变化？">城市与地图</button><button data-fill-brief="一件博物馆器物与今天普通人的生活有什么联系？">器物与生活</button></div>
-            <div class="studio-brief-actions"><span>你可以随时修改，不需要一次说清楚。</span><button class="studio-primary-button" id="studioSubmitBrief">整理委托并开始研究 <span>→</span></button></div>
-          </div>
-          <aside class="studio-brief-side"><div class="studio-brief-side-head"><span>墨痕先理解，再行动</span><span class="studio-demo-tag">模拟协作</span></div><h3>这次委托将关注什么？</h3><ul><li><b>研究对象</b><span>地方、人物、器物、事件或一种生活现象</span></li><li><b>核心问题</b><span>从事实描述走向原因、关系与变化</span></li><li><b>资料边界</b><span>来源、原件、引用与公开使用许可</span></li><li><b>希望形成的成果</b><span>一篇文章、一段叙事或一件可继续编辑的作品</span></li></ul><div class="studio-brief-note">确认委托后，墨痕才会按当前项目与授权范围组织研究任务。原型中不会真实创建Project或启动D/L/G。</div></aside>
-        </div>
-      </section>
-
-      <section class="studio-view" data-studio-view="insight">
-        <div class="studio-eyebrow">03 / HUMANISTIC INSIGHT</div><h2>从资料线索，走向对历史的理解。</h2><p class="studio-lead">把时间、空间、关系、比较与当下生活放在一起，形成可以回到依据核查的认识主线。</p>
-        <div class="studio-insight-grid">
-          <article class="studio-insight-card"><span>时间 · 变化</span><h3>河道与城镇不是同时静止的</h3><p>不同历史阶段的水系、交通方式和城镇功能可能发生变化。需要以可定位的历史资料建立时间顺序。</p><small>认识状态：待证据补强</small></article>
-          <article class="studio-insight-card"><span>空间 · 地方</span><h3>沿河空间连接了生产与生活</h3><p>河埠、街市、桥梁和居住空间可能构成相互依赖的地方网络，不能只把它们看成孤立景点。</p><small>认识状态：研究解释 · 待核</small></article>
-          <article class="studio-insight-card"><span>关系 · 人群</span><h3>交通条件影响人们如何谋生</h3><p>商贸、手工业、运输与日常服务可能共同塑造沿岸社会生活，需区分史料记载与因果推断。</p><small>认识状态：待补充来源</small></article>
-          <article class="studio-insight-card"><span>比较 · 同时代</span><h3>把江南运河放回更大的世界</h3><p>可以与同时期其他水运城市比较，观察相似条件下不同地方为何形成不同路径。</p><small>认识状态：后续发现方向</small></article>
-        </div>
-        <div class="studio-today-connection"><div><span>HUMANISTIC CONNECTION · 与今天的生活相连</span><h3>今天我们为什么还值得沿着这条河走一走？</h3><p>一条熟悉的河、一个每天经过的街口，可能仍保留着旧时交通、交易与生活方式留下的空间痕迹。历史认识最终可以转化为一次更有发现感的地方体验。</p></div><div class="studio-today-mark">今<br>日</div></div>
-        <div class="studio-plan-choice"><div class="studio-section-heading"><div><span>DIRECTOR OPTIONS · 叙事方向</span><h3>选择一种更适合的表达路径</h3></div><span class="studio-demo-tag">演示方案</span></div>
-          <button class="studio-plan-card is-selected" data-plan="A"><span class="studio-plan-id">A</span><span><strong>沿着一条河，读懂一座城</strong><small>以空间漫游串联河道、街市、桥梁与生活场景。</small></span><i>已选择</i></button>
-          <button class="studio-plan-card" data-plan="B"><span class="studio-plan-id">B</span><span><strong>从一张旧地图，发现城市的时间</strong><small>以地图比较和历史阶段变化组织叙事。</small></span><i>选择此方案</i></button>
-        </div>
-      </section>
-
-      <section class="studio-view" data-studio-view="create">
-        <div class="studio-create-heading"><div><div class="studio-eyebrow">04 / CREATION STUDIO</div><h2>让认识逐渐成为一件作品。</h2><p>作品可以持续编辑；每次保存形成新的演示版本，原有内容不会被静默覆盖。</p></div><span class="studio-version-badge" id="studioVersionBadge">草稿 · V1</span></div>
-        <div class="studio-editor">
-          <div class="studio-editor-outline"><div class="studio-editor-outline-head"><strong>作品结构</strong><small>3个段落</small></div><button class="is-active" data-segment="0">01　河流与城镇的相遇</button><button data-segment="1">02　沿河而生的日常</button><button data-segment="2">03　今天仍然看得见</button><div class="studio-editor-outline-foot">结构基于当前选择的导演方案 A · 演示</div></div>
-          <div class="studio-editor-main"><div class="studio-editor-main-head"><div><small>正在编辑 · 段落 <span id="studioSegmentNo">01</span></small><h3 id="studioSegmentTitle">河流与城镇的相遇</h3></div><button class="studio-inline-link" id="studioOpenEvidence">回查本段依据 ↗</button></div><textarea id="studioSegmentText" rows="10">一座沿河而生的城镇，并不是简单地把房屋排列在水边。河道提供了交通与交换的条件，河埠连接货物与街市，桥梁把两岸的生活联系起来。要理解城镇为何形成这样的空间格局，还需要把地图、地方文献与考古材料放回各自的年代和地点。</textarea><div class="studio-editor-actions"><span id="studioSaveMessage">所有内容均为演示文本，不能作为史实结论。</span><div><button id="studioRestoreVersion">恢复最近保存</button><button class="studio-primary-button" id="studioSaveVersion">保存为新版本</button></div></div></div>
-        </div>
-        <div class="studio-version-row"><span>版本记录</span><button data-version="V1" class="is-active">V1 · 初稿</button><button data-version="V0">V0 · 初始文本</button><small id="studioVersionDiff">当前版本：V1 · 尚无真实WorkRevision</small></div>
-      </section>
-
-      <section class="studio-view" data-studio-view="deliver">
-        <div class="studio-deliver-heading"><div><div class="studio-eyebrow">05 / REVIEW & HANDOFF</div><h2>交付之前，先确认作品站得住脚。</h2><p>作品完成不等于可以发布。来源、知识资格、媒资权利与独立审核必须分别满足。</p></div><span class="studio-blocked-badge">演示：尚不可提交</span></div>
-        <div class="studio-checklist">
-          <article><span class="studio-check-icon is-ok">✓</span><div><strong>作品草稿与版本</strong><p>本地演示文本已保存；真实WorkRevision未创建。</p></div><em>演示完成</em></article>
-          <article><span class="studio-check-icon is-warn">!</span><div><strong>来源与证据链</strong><p>部分候选资料仍需核对原件版本、定位和引用关系。</p></div><em>待核验</em></article>
-          <article><span class="studio-check-icon is-warn">!</span><div><strong>知识资格与独立审核</strong><p>不得由Creator自行签发专业Gate或替代独立Reviewer。</p></div><em>未通过</em></article>
-          <article><span class="studio-check-icon is-warn">!</span><div><strong>媒资权利与发布用途</strong><p>每项图像、音频和原件均须按具体用途核验授权。</p></div><em>待核验</em></article>
-        </div>
-        <div class="studio-deliver-footer"><div><strong>当前交付判断：需要补充依据与资格审查</strong><p>本原型只模拟阻断提示，不调用Admin、Reviewer、G5或WATCH。</p></div><button class="studio-primary-button" id="studioPreflight">模拟交付预检</button></div>
-        <div class="studio-preflight-result" id="studioPreflightResult" hidden><strong>预检结果：HOLD</strong><p>发现3项尚未满足的交付前置条件。作品仍保留在当前项目中；没有发生真实投稿、审核、发布或WATCH消费。</p><ul><li>来源定位与权利证据待补齐</li><li>独立知识资格与作品审核未完成</li><li>媒资用途许可尚未逐项确认</li></ul></div>
-      </section>
-    </div>
-
-    <div class="studio-work-footer"><span>项目内容、研究记录、知识资产、作品正文与正式修订在真实系统中具有不同身份；此处仅展示它们之间的工作关系。</span><button id="studioBackToResearch">返回研究过程 ↑</button></div>
+  <main id="p2StageRoot" class="p2-stage-root" aria-live="polite"></main>
+  <div class="p2-stage-foot">
+   <span class="p2-muted" id="p2ProjectFoot">项目上下文独立 · 所有演示数据均为本地夹具</span>
+   <div class="p2-actions" style="margin:0">
+    <button class="p2-quiet-button" data-action="open-drawer" data-tab="evidence">回查证据</button>
+    <button class="p2-quiet-button" data-action="ask-mohen">向墨痕询问当前情境</button>
+   </div>
   </div>
-
-  <aside class="studio-drawer" id="studioDrawer" aria-hidden="true">
-    <div class="studio-drawer-head"><div><small>PROJECT MATERIALS</small><h2>项目资料与依据</h2><p>材料、证据、知识资产与导演方案的回查入口</p></div><button id="studioCloseDrawer" aria-label="关闭资料抽屉">×</button></div>
-    <div class="studio-drawer-tabs" role="tablist">
-      <button class="is-active" data-drawer-tab="materials" role="tab" aria-selected="true">资料</button><button data-drawer-tab="evidence" role="tab" aria-selected="false">证据</button><button data-drawer-tab="assets" role="tab" aria-selected="false">知识资产</button><button data-drawer-tab="director" role="tab" aria-selected="false">导演方案</button>
-    </div>
-    <div class="studio-drawer-content">
-      <section class="studio-drawer-view is-active" data-drawer-view="materials"><div class="studio-drawer-summary"><strong>资料来源与原件状态</strong><span>演示夹具 · 非真实来源登记</span><button class="studio-inline-link" id="studioAddMaterial">＋ 选择本地资料（不上传）</button><input id="studioMaterialFile" type="file" multiple hidden></div><article class="studio-material-row"><span class="studio-material-icon">图</span><div><strong>历史水系与城镇地图</strong><small>地图候选 · 原件定位待核 · 不可公开引用</small></div><em>候选</em></article><article class="studio-material-row"><span class="studio-material-icon">志</span><div><strong>地方志与城镇沿革摘录</strong><small>转引线索 · 版本与页码待确认</small></div><em>待核</em></article><article class="studio-material-row"><span class="studio-material-icon">影</span><div><strong>沿河街市历史影像</strong><small>影像候选 · 权利与使用目的待核</small></div><em>待核</em></article></section>
-      <section class="studio-drawer-view" data-drawer-view="evidence"><div class="studio-drawer-summary"><strong>证据与认识状态</strong><span>不将候选材料视为已通过Gate</span></div><article class="studio-evidence-row"><b>事实线索</b><strong>河道与聚落位置的对应关系</strong><p>需要可定位地图与考古/地方文献互证。</p><small>证据状态：待补强</small></article><article class="studio-evidence-row"><b>研究解释</b><strong>水路促进沿岸交换与城镇发展</strong><p>需要区分史料陈述、研究解释与因果推断。</p><small>认识状态：待核验</small></article><article class="studio-evidence-row"><b>尚未确认</b><strong>具体河段改道的时间与原因</strong><p>现有示意资料不足以形成确定结论。</p><small>缺口：年代、定位、来源</small></article></section>
-      <section class="studio-drawer-view" data-drawer-view="assets"><div class="studio-drawer-summary"><strong>项目知识资产</strong><span>仅展示资产身份示意，不创建真实资产</span></div><article class="studio-asset-row"><span>研究笔记</span><strong>沿河城镇空间线索</strong><small>工作资产 · 本地演示 · 未形成正式Truth</small></article><article class="studio-asset-row"><span>关系线索</span><strong>河道—河埠—街市—聚落</strong><small>关系候选 · 来源关联待核</small></article><article class="studio-asset-row"><span>作品草稿</span><strong>运河之上，烟火人间</strong><small>草稿演示 · 不等同publication.work_revisions</small></article></section>
-      <section class="studio-drawer-view" data-drawer-view="director"><div class="studio-drawer-summary"><strong>导演方案与选择</strong><span>H1/H2/H3内部方法不作为普通用户操作术语</span></div><article class="studio-director-row"><strong>A · 沿着一条河，读懂一座城</strong><p>以空间漫游串联河道、街市、桥梁与生活场景。</p><small>叙事结构：地方空间 → 日常生活 → 当下体验</small></article><article class="studio-director-row"><strong>B · 从一张旧地图，发现城市的时间</strong><p>以地图比较和历史阶段变化组织叙事。</p><small>叙事结构：地图线索 → 历史变化 → 证据回查</small></article></section>
-    </div>
-  </aside>
-  <div class="studio-drawer-scrim" id="studioDrawerScrim"></div>
-  <div class="studio-modal-scrim" id="studioNewProjectModal" hidden>
-    <div class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="studioNewProjectTitle">
-      <button class="studio-modal-close" id="studioCloseNewProject" aria-label="关闭">×</button><small>NEW PROJECT · 新建项目</small><h2 id="studioNewProjectTitle">开启一段新的研究与创作</h2><p>先为项目取一个便于继续工作的名字。正式系统还会校验当前用户身份与项目权限。</p><label for="studioNewProjectName">项目名称</label><input id="studioNewProjectName" placeholder="例如：一条河与一座城"><div class="studio-modal-actions"><button id="studioCancelNewProject">取消</button><button class="studio-primary-button" id="studioCreateProject">创建演示项目</button></div>
-    </div>
+ </div>
+ <div class="p2-drawer-scrim" id="p2DrawerScrim"></div>
+ <aside class="p2-drawer" id="p2Drawer" role="dialog" aria-modal="true" aria-labelledby="p2DrawerTitle" aria-hidden="true" tabindex="-1">
+  <header class="p2-drawer-head"><div><small id="p2DrawerKicker">PROJECT MATERIALS</small><h2 id="p2DrawerTitle">项目资料</h2></div><button class="p2-drawer-close" id="p2DrawerClose" aria-label="关闭项目资料抽屉">×</button></header>
+  <div class="p2-drawer-tabs" role="tablist" aria-label="项目资料类别">
+   <button class="p2-drawer-tab" role="tab" data-dtab="sources" aria-selected="false">来源资料</button>
+   <button class="p2-drawer-tab" role="tab" data-dtab="evidence" aria-selected="false">证据追溯</button>
+   <button class="p2-drawer-tab" role="tab" data-dtab="assets" aria-selected="false">13类知识资产</button>
+   <button class="p2-drawer-tab" role="tab" data-dtab="plans" aria-selected="false">导演方案</button>
   </div>
-  <div class="studio-toast" id="studioToast" role="status" aria-live="polite"></div>
+  <div class="p2-drawer-content" id="p2DrawerContent"></div>
+ </aside>
+ <div class="p2-modal-scrim" id="p2ModalScrim" hidden>
+  <section class="p2-modal" role="dialog" aria-modal="true" aria-labelledby="p2ModalTitle">
+   <div class="p2-card-kicker">CONTROLLED HANDOFF · DEMO ONLY</div><h2 id="p2ModalTitle">正式交接的下一步</h2><div id="p2ModalBody"></div>
+   <div class="p2-actions"><button class="p2-button secondary" data-action="close-modal">返回工作台</button><button class="p2-button" data-action="close-modal">我已了解</button></div>
+  </section>
+ </div>
+ <div class="p2-toast" id="p2Toast" role="status" aria-live="polite"></div>
+ <span id="studioResearchState" hidden>Studio演示情境</span>
 </section>
- <section class="overlay" id="expOverlay" aria-label="EXP交接预览">
-  <div class="overlay-card"><div class="eyebrow">HOME → EXP · CONTEXT HANDOFF PREVIEW</div><h1 id="expTitle">继续深入这条历史线索</h1><p>这里模拟HOME向EXP交接的上下文边界。它保留进入时的主题、对象、问题和返回位置；本原型不连接真实EXP服务或生产权限。</p><div class="handoff" id="handoffSummary">等待交接上下文</div><div class="overlay-actions"><button class="primary" id="returnHome">返回刚才的发现位置</button><button id="newHome">回到HOME总览</button></div></div>
- </section>
+
 </main>
 <footer class="global-footer"><strong>墨痕</strong><span>在广阔的历史知识中，探寻当下生活的乐趣与意义</span><div class="footer-links"><a href="#about">关于墨痕</a><a href="#sources">来源与使用说明</a><a href="#privacy">隐私说明</a></div></footer>
 <nav class="mobile-nav" aria-label="移动端主导航"><button class="active" data-nav="home"><span>⌂</span>首页</button><button data-nav="explore"><span>⌕</span>探索</button><button data-nav="watch"><span>▷</span>观看</button><button data-nav="studio"><span>✎</span>创作</button><button data-nav="my"><span>◉</span>我的</button></nav>
@@ -294,57 +296,460 @@ $('agentClose').onclick=()=>$('agentPanel').classList.remove('open');
 $('hintDismiss').onclick=()=>$('agentHint').classList.remove('open');
 $('agentForm').onsubmit=e=>{e.preventDefault();const q=$('agentQuestion').value.trim();if(!q)return;if(document.body.dataset.surface==='studio'){studioToast('墨痕已收到你的演示问题：'+q+'。未调用真实Agent服务。');$('studioResearchState').textContent='收到一条新的演示讨论';}else{try{homeWindow().CEI_HOME_EXTERNAL_QUESTION?.(q)}catch(err){}}$('agentPanel').classList.remove('open');$('agentQuestion').value='';};
 
-let studioStep="research",studioDrawerTab="materials",studioProject="江南运河城镇与日常生活",studioResearchPaused=false,studioResearchCancelled=false,studioPlan="A",studioSegment=0,studioVersion="V1",studioLastSavedVersion="V1",studioSavedText="",studioFocusReturn=null,studioModalFocusReturn=null,studioVersions={V1:"一座沿河而生的城镇，并不是简单地把房屋排列在水边。河道提供了交通与交换的条件，河埠连接货物与街市，桥梁把两岸的生活联系起来。要理解城镇为何形成这样的空间格局，还需要把地图、地方文献与考古材料放回各自的年代和地点。",V0:"一条河流与一座城镇之间，可能存在着交通、交换与日常生活的联系。具体关系需要回到史料与地点中核对。"},studioSegmentTexts={0:"一座沿河而生的城镇，并不是简单地把房屋排列在水边。河道提供了交通与交换的条件，河埠连接货物与街市，桥梁把两岸的生活联系起来。要理解城镇为何形成这样的空间格局，还需要把地图、地方文献与考古材料放回各自的年代和地点。",1:"河边的生活由许多具体的人与事构成。船只运输、街市交易、手工业和日常服务可能彼此联系，但每一条关系都需要找到相应的地方记录、图像或实物证据。",2:"今天沿河行走时，桥梁、街巷、河埠和旧地名仍可能留下历史空间的线索。理解这些线索，不是把过去浪漫化，而是让一次普通的地方体验多出一层发现。"};
-const studioSegmentTitles=["河流与城镇的相遇","沿河而生的日常","今天仍然看得见"];
-function studioToast(message){const el=document.getElementById("studioToast");if(!el)return;el.textContent=message;el.classList.add("is-visible");clearTimeout(window.__studioToastTimer);window.__studioToastTimer=setTimeout(()=>el.classList.remove("is-visible"),2400);}
-function studioSetStep(step){studioStep=step;document.querySelectorAll("[data-studio-step]").forEach(b=>{const active=b.dataset.studioStep===step;b.classList.toggle("is-active",active);if(active){b.setAttribute("aria-current","step");if(!b.querySelector(".journey-state")){const marker=document.createElement("i");marker.className="journey-state";marker.textContent="当前";b.appendChild(marker);}}else{b.removeAttribute("aria-current");const marker=b.querySelector(".journey-state");if(marker)marker.remove();}});document.querySelectorAll("[data-studio-view]").forEach(v=>v.classList.toggle("is-active",v.dataset.studioView===step));const labels={brief:["委托","项目委托 · 演示"],research:["研究","研究任务 R-演示-01"],insight:["认识","认识主线 · 演示"],create:["创作","作品草稿 · 演示 V1"],deliver:["交付","交付预检 · 模拟"]};const v=labels[step]||labels.research;document.getElementById("studioStageEyebrow").textContent="当前工作 · "+v[0];document.getElementById("studioStageMeta").textContent=v[1];document.getElementById("studioWorkspace").scrollTop=0;}
-function studioOpenDrawer(tab){studioFocusReturn=document.activeElement;document.getElementById("studioWorkspace").scrollTop=0;studioDrawerTab=tab||studioDrawerTab;const drawer=document.getElementById("studioDrawer"),scrim=document.getElementById("studioDrawerScrim");drawer.classList.add("is-open");drawer.setAttribute("aria-hidden","false");scrim.classList.add("is-open");document.querySelectorAll("[data-drawer-tab]").forEach(b=>{const active=b.dataset.drawerTab===studioDrawerTab;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",active?"true":"false")});document.querySelectorAll("[data-drawer-view]").forEach(v=>v.classList.toggle("is-active",v.dataset.drawerView===studioDrawerTab));}
-function studioCloseDrawer(){document.getElementById("studioDrawer").classList.remove("is-open");document.getElementById("studioDrawer").setAttribute("aria-hidden","true");document.getElementById("studioDrawerScrim").classList.remove("is-open");if(studioFocusReturn&&studioFocusReturn.focus)studioFocusReturn.focus();}
-function studioShowProjectMenu(){const m=document.getElementById("studioProjectMenu"),b=document.getElementById("studioProjectToggle");m.hidden=!m.hidden;b.setAttribute("aria-expanded",m.hidden?"false":"true");}
-function studioSetProject(name){studioProject=name;document.getElementById("studioProjectName").textContent=name;document.getElementById("studioProjectMenu").hidden=true;document.getElementById("studioProjectToggle").setAttribute("aria-expanded","false");studioToast("已切换到演示项目："+name+"。没有读取或修改真实项目数据。");}
-function studioCloseNewProjectModal(){document.getElementById("studioNewProjectModal").hidden=true;if(studioModalFocusReturn&&studioModalFocusReturn.focus)studioModalFocusReturn.focus();}
-function studioCreateProject(){const input=document.getElementById("studioNewProjectName"),name=input.value.trim();if(!name){input.focus();studioToast("请先填写项目名称。");return;}studioSetProject(name);studioCloseNewProjectModal();studioSetStep("brief");document.getElementById("studioBriefInput").value="";studioToast("演示项目已创建。正式系统中的Project创建与Owner校验尚未执行。");}
-function studioSubmitBrief(){const q=document.getElementById("studioBriefInput").value.trim();if(!q){document.getElementById("studioBriefInput").focus();studioToast("先写下你想弄明白的问题。");return;}document.getElementById("studioResearchState").textContent="已收到新的演示委托";document.getElementById("studioProgressLabel").textContent="新增 1 条研究任务";document.getElementById("studioEventList").insertAdjacentHTML("afterbegin",'<article class="studio-event is-current"><span class="studio-event-icon">↗</span><div><small>刚刚 · 演示委托</small><h4>收到新的研究问题</h4><p>'+studioEscape(q)+'</p><time>本地模拟记录 · 未创建真实Research Task</time></div></article>');studioSetStep("research");studioToast("委托已加入演示流程，没有启动真实Agent或D/L/G。");}
-function studioEscape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function studioSaveVersion(){const text=document.getElementById("studioSegmentText").value;const next=studioVersion==="V1"?"V2":"V"+(Number(studioVersion.slice(1))+1);studioVersions[next]=text;studioSavedText=text;studioVersion=next;studioLastSavedVersion=next;document.getElementById("studioVersionBadge").textContent="草稿 · "+next;document.getElementById("studioVersionDiff").textContent="当前版本："+next+" · 本地演示版本，不是WorkRevision";document.getElementById("studioSaveMessage").textContent="已保存为本地演示版本 "+next+"；真实服务未写入。";document.querySelectorAll("[data-version]").forEach(b=>b.classList.remove("is-active"));const row=document.querySelector(".studio-version-row");const button=document.createElement("button");button.dataset.version=next;button.textContent=next+" · 本地保存";button.className="is-active";row.insertBefore(button,row.querySelector("small"));studioToast("本地演示版本已保存："+next);}
-function studioSelectVersion(version){const text=studioVersions[version];if(!text)return;studioVersion=version;document.getElementById("studioSegmentText").value=text;document.getElementById("studioVersionBadge").textContent="草稿 · "+version;document.getElementById("studioVersionDiff").textContent="已切换至 "+version+" · 仅演示文本";document.querySelectorAll("[data-version]").forEach(b=>b.classList.toggle("is-active",b.dataset.version===version));}
-function studioSelectSegment(index){studioSegment=index;document.querySelectorAll("[data-segment]").forEach(b=>b.classList.toggle("is-active",Number(b.dataset.segment)===index));document.getElementById("studioSegmentNo").textContent=String(index+1).padStart(2,"0");document.getElementById("studioSegmentTitle").textContent=studioSegmentTitles[index];document.getElementById("studioSegmentText").value=studioSegmentTexts[index];document.getElementById("studioSaveMessage").textContent="正在编辑段落 "+(index+1)+" · 演示内容";studioSavedText=studioSegmentTexts[index];}
-function studioToggleResearch(){studioResearchPaused=!studioResearchPaused;document.getElementById("studioPauseResearch").hidden=studioResearchPaused;document.getElementById("studioContinueResearch").hidden=!studioResearchPaused;document.getElementById("studioResearchState").textContent=studioResearchPaused?"已暂停 · 演示状态":"研究进行中 · 演示状态";studioToast(studioResearchPaused?"演示研究已暂停；已保存内容保持不变。":"演示研究已继续；没有真实后台任务。");}
-function studioCancelResearch(){studioResearchCancelled=true;studioResearchPaused=false;document.getElementById("studioResearchState").textContent="演示任务已结束";document.getElementById("studioPauseResearch").disabled=true;document.getElementById("studioContinueResearch").hidden=true;document.getElementById("studioCancelResearch").disabled=true;studioToast("演示任务已结束。项目和已展示资料未删除。");}
-function studioPreflight(){const box=document.getElementById("studioPreflightResult");box.hidden=false;box.scrollIntoView({behavior:"smooth",block:"nearest"});studioToast("预检发现资格、来源与媒资缺口；状态保持HOLD。");}
-function studioSetAgentContext(){const small=document.querySelector("#agentPanel .agent-head small"),ctx=document.getElementById("agentContext"),desc=document.querySelector("#agentPanel .agent-body p");if(small)small.textContent="历史文化发现与创作伙伴 · Studio情境";if(desc)desc.textContent="你可以围绕当前项目、研究任务、证据或作品继续讨论。这里是全局服务主体的交互原型，不代表真实Agent已接入。";if(ctx)ctx.textContent="当前情境：Studio · "+studioProject+" · "+({brief:"委托",research:"研究",insight:"认识",create:"创作",deliver:"交付"}[studioStep]||"研究");}
-function studioOpenAgent(){studioSetAgentContext();document.getElementById("agentAnchor").click();}
-document.querySelectorAll("[data-studio-step]").forEach(b=>b.addEventListener("click",()=>studioSetStep(b.dataset.studioStep)));
-document.getElementById("studioOpenDrawer").addEventListener("click",()=>studioOpenDrawer("materials"));
-document.querySelectorAll("[data-open-drawer]").forEach(b=>b.addEventListener("click",()=>studioOpenDrawer(b.dataset.openDrawer)));
-document.getElementById("studioCloseDrawer").addEventListener("click",studioCloseDrawer);
-document.getElementById("studioDrawerScrim").addEventListener("click",studioCloseDrawer);
-document.querySelectorAll("[data-drawer-tab]").forEach(b=>b.addEventListener("click",()=>studioOpenDrawer(b.dataset.drawerTab)));
-document.getElementById("studioProjectToggle").addEventListener("click",studioShowProjectMenu);
-document.querySelectorAll("[data-project]").forEach(b=>b.addEventListener("click",()=>studioSetProject(b.dataset.project)));
-document.getElementById("studioNewProject").addEventListener("click",()=>{studioModalFocusReturn=document.activeElement;document.getElementById("studioWorkspace").scrollTop=0;document.getElementById("studioNewProjectModal").hidden=false;document.getElementById("studioNewProjectName").focus()});
-document.getElementById("studioCloseNewProject").addEventListener("click",studioCloseNewProjectModal);
-document.getElementById("studioCancelNewProject").addEventListener("click",studioCloseNewProjectModal);
-document.getElementById("studioCreateProject").addEventListener("click",studioCreateProject);
-document.getElementById("studioSubmitBrief").addEventListener("click",studioSubmitBrief);
-document.querySelectorAll("[data-fill-brief]").forEach(b=>b.addEventListener("click",()=>document.getElementById("studioBriefInput").value=b.dataset.fillBrief));
-document.getElementById("studioPauseResearch").addEventListener("click",studioToggleResearch);
-document.getElementById("studioContinueResearch").addEventListener("click",studioToggleResearch);
-document.getElementById("studioCancelResearch").addEventListener("click",studioCancelResearch);
-document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{studioPlan=b.dataset.plan;document.querySelectorAll("[data-plan]").forEach(x=>{const selected=x.dataset.plan===studioPlan;x.classList.toggle("is-selected",selected);x.querySelector("i").textContent=selected?"已选择":"选择此方案";});studioToast("已选择叙事方向 "+studioPlan+" · 本地演示");}));
-document.querySelectorAll("[data-segment]").forEach(b=>b.addEventListener("click",()=>studioSelectSegment(Number(b.dataset.segment))));
-document.getElementById("studioSaveVersion").addEventListener("click",studioSaveVersion);
-document.getElementById("studioRestoreVersion").addEventListener("click",()=>studioSelectVersion(studioLastSavedVersion));
-document.querySelector(".studio-version-row").addEventListener("click",e=>{const b=e.target.closest("[data-version]");if(b)studioSelectVersion(b.dataset.version)});
-document.getElementById("studioAddMaterial").addEventListener("click",()=>document.getElementById("studioMaterialFile").click());
-document.getElementById("studioMaterialFile").addEventListener("change",e=>{const files=[...(e.target.files||[])];if(files.length)studioToast("已在本地选择 "+files.length+" 个文件；未上传、未保存到项目或发送给Agent。");});
-document.querySelectorAll("[data-version]").forEach(b=>b.addEventListener("click",()=>studioSelectVersion(b.dataset.version)));
-document.getElementById("studioOpenEvidence").addEventListener("click",()=>studioOpenDrawer("evidence"));
-document.getElementById("studioPreflight").addEventListener("click",studioPreflight);
-document.getElementById("studioAskMohen").addEventListener("click",studioOpenAgent);
-document.getElementById("studioAskObservation").addEventListener("click",studioOpenAgent);
-document.getElementById("studioBackToResearch").addEventListener("click",()=>studioSetStep("research"));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){const modal=document.getElementById("studioNewProjectModal");if(!modal.hidden)studioCloseNewProjectModal();else if(document.getElementById("studioDrawer").classList.contains("is-open"))studioCloseDrawer();}});
+
+const studioSteps=[["brief","委托"],["research","研究"],["insight","认识"],["create","创作"],["deliver","交付"]];
+const kindNames={
+ research_brief:"研究委托",source_anchor:"来源锚点",reading_note:"阅读笔记",evidence_note:"证据笔记",
+ spacetime_candidate:"时空候选",relation_hypothesis:"关系假说",humanistic_insight:"人文洞察",
+ research_collection:"研究集合",director_plan:"导演方案",media_selection:"媒体选择",
+ work_revision:"作品修订",citation_snapshot:"引用快照",consented_feedback:"经同意的反馈"
+};
+const kindEpistemic={
+ research_brief:"editorial",source_anchor:"original_material",reading_note:"observation",evidence_note:"observation",
+ spacetime_candidate:"hypothesis",relation_hypothesis:"hypothesis",humanistic_insight:"editorial",
+ research_collection:"editorial",director_plan:"editorial",media_selection:"editorial",work_revision:"editorial",
+ citation_snapshot:"editorial",consented_feedback:"editorial"
+};
+const statusInfo={
+ QUEUED:["已排队","委托已登记，尚未获得执行窗口。","等待真实Runner/Registry事件确认开始。","neutral"],
+ WAITING_USER:["等待你输入","当前步骤需要你确认来源版本、用途或补充材料。","补充所需信息并重新核验后继续。","warn"],
+ RUNNING:["进行中","研究任务正在执行；当前显示的是演示事件，不是真实后台进度。","可查看事件、依据与已完成部分。","good"],
+ PAUSED:["已暂停","用户已暂停本地演示任务；真实工程尚无同等的研究任务暂停接口。","继续演示，或查看未来工程补充要求。","warn"],
+ PARTIAL:["部分完成","部分研究步骤已有回执，仍有材料或定位缺口。","保留已完成成果，继续补足缺口。","warn"],
+ HOLD:["阻断 / HOLD","前置条件、权利、来源登记或独立资格未满足。","定位具体阻断，返回来源/证据处理；不可跳过。","bad"],
+ COMPLETED:["已完成","本次委托范围已完成；仍需单独检查未解决问题。","查看结果与依据，不自动等同知识资格通过。","good"],
+ STOPPED:["已停止","已明确停止当前演示任务；停止前成果仍保留。","可查看停止前成果，另行创建新委托。","neutral"],
+ CANCELLED:["已取消","委托已取消；保留取消记录，不把它写成失败或完成。","如需继续，应重新确认一份委托。","neutral"],
+ FAILED:["执行失败","执行失败或回执未知；不能盲目重复可能产生副作用的请求。","先核对原请求与回执，再决定是否重试。","bad"]
+};
+function p2uid(n){return "00000000-0000-4000-8000-"+String(n).padStart(12,"0");}
+function p2clone(value){return JSON.parse(JSON.stringify(value));}
+function p2Source(base,offset,title,version,locator,rights){
+ return {id:p2uid(base+offset),original_id:p2uid(base+offset+1),asset_revision_id:p2uid(base+offset+2),
+ source_id:p2uid(base+offset+3),source_version_id:p2uid(base+offset+4),raw_item_id:p2uid(base+offset+5),
+ title,version,locator_schema:"utf8_byte_range/v1",locator:{source_version_id:p2uid(base+offset+4),start_byte:locator[0],end_byte:locator[1],page_label:locator[2]},
+ registration_state:"BOUND",rights_status:"DECLARED_UNVERIFIED",rights_by_action:rights,
+ byte_verification:"VERIFIED · 演示回执",sha256:"a4d7e91c"+String(base+offset).padStart(8,"0")+"b18e6a2f"};
+}
+function p2Asset(base,index,kind,title,source,dependency,extra){
+ const assetId=p2uid(base+200+index*3),revisionId=p2uid(base+201+index*3);
+ return {asset_id:assetId,revision_id:revisionId,revision_no:index%3+1,asset_kind:kind,title,
+ epistemic_class:kindEpistemic[kind],content_state:index%4===0?"SNAPSHOTTED":"WORKING",
+ access_state:index%4===0?"AUTHORIZED":"RESTRICTED",freshness_state:index%5===0?"STALE":"UNKNOWN_DEPENDENCY",
+ validation:{status:"UNASSESSED",rule_version:null,findings:[]},
+ source_refs:source?[{type:"private_original",id:source.original_id,revision:source.asset_revision_id},
+ {type:"source_version",id:source.source_version_id,revision:"sha256:"+source.sha256}]:[],
+ dependency_refs:dependency?[{type:"studio_asset",id:dependency.asset_id,revision:dependency.revision_id}]:[],
+ rights_by_action:{read:"allowed",quote:index%3===0?"unknown":"allowed",display:"unknown",download:"denied",adapt:"unknown",external_processing:"denied"},
+ permission_scope:{project_id:"DEMO_PROJECT_SCOPE",purpose:"studio_research_context"},
+ use_events:[{consumer:"agent",purpose:"studio_research_context",requested_action:"read",rights_decision_ref:"studio_rights_by_action_v1:read"}],
+ payload_summary:extra||"项目内工作记录；正式资格和复用状态仍以服务端当前回执为准。",
+ canonical_binding:["director_plan","media_selection","work_revision"].includes(kind)
+ ?(kind==="work_revision"?"publication.work_revisions":"既有正式导演/媒资对象"):"studio.asset_heads + studio.asset_revisions",
+ consent:kind==="consented_feedback"?{consent:true,withdrawal_allowed:true}:null
+ };
+}
+function p2MakeProject(config){
+ const base=config.base;
+ const rightsA={read:"allowed",quote:"unknown",display:"unknown",download:"denied",adapt:"unknown",external_processing:"denied"};
+ const rightsB={read:"allowed",quote:"allowed",display:"unknown",download:"denied",adapt:"unknown",external_processing:"denied"};
+ const sources=[
+  p2Source(base,1,config.sourceA,config.versionA,[120,186,"卷七·河道条目"],rightsA),
+  p2Source(base,20,config.sourceB,config.versionB,[340,418,"图版/地名定位"],rightsB)
+ ];
+ const evidence=[
+  {id:"E-01",title:config.evidenceA,text:config.quoteA,sourceId:sources[0].id,relation:"SUPPORTS",relationLabel:"支持主张",locator:"卷七 · 第12叶正面 · UTF-8字节范围 120–186",qualification:"UNASSESSED",epistemic:"原文摘录候选"},
+  {id:"E-02",title:config.evidenceB,text:config.quoteB,sourceId:sources[1].id,relation:"LIMITS",relationLabel:"限制解释",locator:"图版 03 · 地名/河道定位 · UTF-8字节范围 340–418",qualification:"UNASSESSED",epistemic:"定位候选"},
+  {id:"E-03",title:config.evidenceC,text:config.quoteC,sourceId:sources[0].id,relation:"CONTRADICTS",relationLabel:"不同解释 / 反向线索",locator:"卷七 · 同卷异条 · 需核对版本",qualification:"UNASSESSED",epistemic:"待核对线索"}
+ ];
+ const claims=[
+  {id:"C-01",title:config.claimA,text:config.claimTextA,epistemic:"解释",status:"待补强",evidenceIds:["E-01","E-02","E-03"]},
+  {id:"C-02",title:config.claimB,text:config.claimTextB,epistemic:"推断",status:"需比较",evidenceIds:["E-02"]},
+  {id:"C-03",title:config.claimC,text:config.claimTextC,epistemic:"未知 / 待核",status:"待核实",evidenceIds:["E-03"]}
+ ];
+ const kindRows=[
+  ["research_brief","委托与研究范围"],["source_anchor","原件/来源版本锚点"],["reading_note","原件阅读定位与不确定性"],
+  ["evidence_note","逐字证据与主张引用"],["spacetime_candidate","时间/空间候选"],["relation_hypothesis","对象关系假说"],
+  ["humanistic_insight","历史解释与当下连接"],["research_collection","本项目资料集合"],["director_plan","H1/H2导演方案"],
+  ["media_selection","正式媒资选择对象"],["work_revision","正式作品修订引用"],["citation_snapshot","引用时点快照"],["consented_feedback","经同意的反馈记录"]
+ ];
+ const assets=[];
+ kindRows.forEach((row,i)=>{
+  const dep=i===0?null:assets[Math.max(0,i-1)];
+  assets.push(p2Asset(base,i,row[0],config.assetTitles[i],sources[i%2],dep,config.assetSummaries[i]));
+ });
+ const segments=[
+  {id:"B-01",title:config.segmentA,text:config.textA,refs:["E-01","E-02"]},
+  {id:"B-02",title:config.segmentB,text:config.textB,refs:["E-02"]},
+  {id:"B-03",title:config.segmentC,text:config.textC,refs:["E-03"]}
+ ];
+ const older=p2clone(segments);older[0].text=older[0].text.replace(config.replaceFrom,config.replaceTo);
+ const versions=[
+  {id:"REV-01",revision_no:1,label:"V1 · 初稿",created:"演示时间 · 09:20",segments:older},
+  {id:"REV-02",revision_no:2,label:"V2 · 修订",created:"演示时间 · 10:45",segments:p2clone(segments)}
+ ];
+ return {id:config.id,title:config.title,subtitle:config.subtitle,goal:config.goal,brief:config.brief,
+  stage:config.stage,research:{status:config.status,reason:config.reason,events:config.events.slice(),sourceCount:2},
+  sources,evidence,claims,assets,plans:[
+   {id:"PLAN-A",name:"方案 A",angle:config.planA,summary:config.planASummary,selected:true},
+   {id:"PLAN-B",name:"方案 B",angle:config.planB,summary:config.planBSummary,selected:false}
+  ],
+  selectedPlan:"PLAN-A",selectedClaim:"C-01",selectedEvidence:"E-01",selectedAsset:null,selectedSegment:0,
+  work:{title:config.workTitle,segments:p2clone(segments),versions,compareVersion:"REV-01"},
+  delivery:{branch:config.delivery,workRevision:"REV-02"}
+ };
+}
+const p2Projects={
+ canal:p2MakeProject({
+  id:"DEMO-PROJECT-CANAL",base:1000,title:"江南运河城镇与日常生活",subtitle:"河道、河埠、桥梁与街市的空间关系",
+  goal:"理解水网交通如何与城镇形态、商业交换及日常生活相互塑造。",
+  brief:"为什么沿河城镇会形成河埠、桥梁与街市相互依存的空间结构？",
+  stage:"research",status:"RUNNING",reason:"研究任务正在整理两类来源候选；L2证据链接与权利用途仍需核对。",
+  sourceA:"地方志节录（演示原件）",versionA:"版本 1 · 演示馆藏本",sourceB:"历史水系图版（演示）",versionB:"图版修订 2",
+  evidenceA:"河埠与市镇条目",evidenceB:"河道与街巷空间定位",evidenceC:"同卷异条中的另一种空间解释",
+  quoteA:"“沿河设埠，商旅舟楫由此集散……”（演示摘录，未经史料资格核验）",
+  quoteB:"图版将河埠、桥梁与街巷标注在相邻空间单元。（演示定位，不等于历史因果证明）",
+  quoteC:"另一条目将市集位置与桥梁距离作不同描述，需核对版本和年代。（演示线索）",
+  claimA:"河埠不仅是装卸点，也可能连接街市与居民日常活动。",
+  claimTextA:"目前可提出“交通节点—货物交换—街市活动”这一解释路径，但尚不能仅凭一条地方志摘录证明其普遍性。",
+  claimB:"桥梁可能同时承担跨水通行与街巷组织作用。",
+  claimTextB:"空间邻接关系可形成研究假说；还需要地图年代、桥梁修建记录与考古材料交叉验证。",
+  claimC:"不同年代的河道与街市关系是否发生过迁移？",
+  claimTextC:"当前材料不足以判断；应补充不同时期地图和地方记录。",
+  assetTitles:["运河城镇研究委托","地方志原件来源锚点","卷七河埠条目阅读定位","河埠与市镇证据笔记","河埠—街市时空候选","桥梁与街巷关系假说","水网交通与日常生活洞察","运河城镇来源资料集合","方案A/B导演方案","历史地图媒资选择","《沿河而生的城镇》作品修订","地方志引文时点快照","Owner研究反馈（已同意）"],
+  assetSummaries:["研究目标、范围和预期作品类型。","绑定原件、来源版本与登记回执；权利仍待核。","L1定位记录与阅读不确定性；不自动形成L2资格。","证据摘录候选；source_refs可回查，资格未签发。","时间/地点候选，尚未成为正式L3知识。","关系假说依赖两条材料，不能当作既成事实。","把历史认识连接到今天沿河行走的体验。","聚合本项目材料，保留各自revision身份。","导演服务的正式对象；不能走通用资产保存入口。","正式媒资选择对象；受许可与用途限制。","正式作品正文仍以publication.work_revisions为唯一权威。","固定引用时点，避免后续版本变化造成引用漂移。","必须保留consent与withdrawal_allowed；撤回后正文应受限。"],
+  segmentA:"河流与城镇的相遇",segmentB:"沿河而生的日常",segmentC:"今天仍然看得见",
+  textA:"一座沿河而生的城镇，并不是简单地把房屋排列在水边。河道提供交通与交换条件，河埠连接货物与街市。要理解这种空间关系，还需要把地方文献、历史地图和具体地点放回各自年代。",
+  textB:"河边的生活由许多具体的人与事构成。船只运输、街市交易、手工业与日常服务可能彼此联系，但每一条关系都需要相应记录、图像或实物证据。",
+  textC:"今天沿河行走时，桥梁、街巷、河埠和旧地名仍可能留下历史空间线索。理解这些线索，可以让一次普通的地方体验多出一层发现。",
+  replaceFrom:"河埠连接货物与街市。",replaceTo:"河埠把货物交换与街市活动联系起来。",
+  planA:"从河埠出发：交通节点如何组织城镇日常",planASummary:"以河埠为线索，沿交通、交换、街市和日常生活逐层展开。",
+  planB:"桥与街巷：水网城镇的空间秩序",planBSummary:"以桥梁和街巷的空间关系为主线，比较不同年代的城市结构。",
+  workTitle:"沿河而生的城镇：水网、交换与日常生活",delivery:"HOLD",
+  events:[
+   {time:"09:12",title:"研究委托已保存",detail:"项目与研究问题已绑定；本条为演示事件。"},
+   {time:"09:18",title:"来源候选已整理",detail:"地方志与历史水系图版进入候选清单，尚未等同正式来源资格。"},
+   {time:"09:26",title:"原件版本与定位待核",detail:"已显示来源版本和定位线索；L2逐字证据资格仍为UNASSESSED。"},
+   {time:"09:34",title:"研究解释形成中",detail:"交通节点与日常生活关系仍需跨材料比较。"}
+  ]
+ }),
+ estuary:p2MakeProject({
+  id:"DEMO-PROJECT-ESTUARY",base:3000,title:"长江口沙洲聚落与水网变迁",subtitle:"沙洲形成、围垦、水系调整与聚落迁移",
+  goal:"比较自然水动力与人类活动如何共同改变江口沙洲和聚落空间。",
+  brief:"长江口沙洲如何在水动力、围垦与聚落迁移中演变？",
+  stage:"insight",status:"WAITING_USER",reason:"现有材料已形成阶段性认识，但需要你确认研究时间窗与地图版本。",
+  sourceA:"江口水系档案摘录（演示）",versionA:"档案影印版 2",sourceB:"沙洲历史地形图（演示）",versionB:"地图校订版 3",
+  evidenceA:"沙洲与潮汐水道记录",evidenceB:"围垦边界与聚落位置",evidenceC:"聚落迁移年代线索",
+  quoteA:"“潮汐往复，洲滩涨坍无常……”（演示摘录，未经史料资格核验）",
+  quoteB:"不同年代图版的洲滩边界与聚落标注存在差异。（演示定位，需统一坐标基准）",
+  quoteC:"一条后期记录所载聚落位置与早期图版并不完全重合。（演示线索，年代待核）",
+  claimA:"沙洲形态变化与聚落位置变化可能存在时间上的关联。",
+  claimTextA:"目前可建立“洲滩涨坍—水道调整—聚落迁移”的比较框架；关联关系仍需年代和地点证据支撑。",
+  claimB:"围垦活动可能改变原有水网和生产空间。",
+  claimTextB:"围垦边界与水系变化可以并置比较，但不能把空间重叠直接解释为因果。",
+  claimC:"不同聚落是否沿同一水道连续迁移？",
+  claimTextC:"现有材料无法确认连续迁移路径，需要更精确的地名、年代与地形定位。",
+  assetTitles:["长江口沙洲研究委托","江口档案原件来源锚点","潮汐与洲滩阅读定位","沙洲变化证据笔记","洲滩涨坍时空候选","围垦与水道关系假说","自然过程与聚落生活洞察","江口水系资料集合","沙洲聚落导演方案","历史地形图媒资选择","《沙洲与人居》作品修订","地形图引用时点快照","Owner时间窗确认反馈"],
+  assetSummaries:["明确自然过程与人类活动的比较问题。","绑定档案原件与版本；权利用途仍需独立确认。","L1阅读定位与不确定性记录。","证据候选已回链原件，但资格仍未签发。","沙洲位置与年代候选，不是正式历史结论。","围垦与水道变化的关系假说。","把自然地理过程连接到聚落生活与地方体验。","汇集地图、档案和考古线索，保留revision。","导演服务正式对象，绑定研究快照和委托。","媒资选择对象；不得默认允许展示或改编。","正式作品正文以publication.work_revisions为准。","保存引用时点与版本摘要。","同意范围仅限本项目时间窗讨论，可按合同撤回。"],
+  segmentA:"沙洲如何形成",segmentB:"水网与围垦",segmentC:"聚落如何回应变化",
+  textA:"长江口的沙洲并不是静止的地貌单元。潮汐、径流和泥沙输运不断改变洲滩边界，历史地图记录了不同时点的空间状态，但每张地图都需要核对测绘年代与坐标基准。",
+  textB:"围垦、堤岸和水道调整可能重新组织生产空间。把不同年代的水系图与地方记录并置，能够提出变化线索，但不能仅凭图面差异直接推断因果。",
+  textC:"聚落可能随着水道、土地利用和交通条件改变而调整位置。理解迁移，需要把地名、年代、家族记录与考古遗存放在同一时间空间框架中比较。",
+  replaceFrom:"潮汐、径流和泥沙输运不断改变洲滩边界",replaceTo:"潮汐、径流和泥沙输运持续塑造洲滩边界",
+  planA:"水动力与人居：从洲滩变化读聚落",planASummary:"从自然地理过程出发，追踪水道、土地与聚落的联动。",
+  planB:"围垦与地方社会：生产空间如何重组",planBSummary:"以围垦与治理活动为主线，比较制度、生产和聚落空间。",
+  workTitle:"长江口沙洲：水网变迁与聚落回应",delivery:"PASS",
+  events:[
+   {time:"08:40",title:"研究委托与时间窗已记录",detail:"项目目标和比较方向已绑定。"},
+   {time:"08:56",title:"两组地图版本已对齐",detail:"版本摘要已记录；坐标基准仍需Owner确认。"},
+   {time:"09:20",title:"阶段性认识已形成",detail:"已形成三条主张和待核问题。"},
+   {time:"09:42",title:"等待Owner确认",detail:"请确认是否以清代至近现代为本轮比较时间窗。"}
+  ]
+ })
+};
+let studioProject="canal",studioStep="research",studioDrawerTab="assets",studioDrawerReturn=null,studioModalReturn=null,studioSelectedClaim="C-01",studioSelectedEvidence="E-01",studioSelectedAsset=null,studioSelectedSegment=0,studioDiffVersion="REV-01";
+function p2Active(){return p2Projects[studioProject];}
+function p2Esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function p2Status(status){const s=statusInfo[status]||statusInfo.HOLD;return '<span class="p2-status '+s[3]+'">'+s[0]+'</span>';}
+function p2Toast(message){const el=document.getElementById("p2Toast");if(!el)return;el.textContent=message;el.classList.add("is-visible");window.clearTimeout(window.__p2ToastTimer);window.__p2ToastTimer=window.setTimeout(()=>el.classList.remove("is-visible"),2500);}
+function studioToast(message){p2Toast(message);}
+function p2Context(){const p=p2Active(),stepName=studioSteps.find(x=>x[0]===studioStep)?.[1]||"研究";return "当前情境：Studio · "+p.title+" · "+stepName+" · "+(p.research.status||"项目");}
+function studioSetAgentContext(){
+ const small=document.querySelector("#agentPanel .agent-head small"),ctx=document.getElementById("agentContext"),desc=document.querySelector("#agentPanel .agent-body p");
+ if(small)small.textContent="全平台统一墨痕 · Studio项目情境";
+ if(desc)desc.textContent="当前项目、阶段、主张、来源与作品上下文由Studio提供最小情境输入；本原型不连接真实Agent Runtime。";
+ if(ctx)ctx.textContent=p2Context();
+}
+function studioOpenAgent(){studioSetAgentContext();const anchor=document.getElementById("agentAnchor");if(anchor)anchor.click();}
+function p2ProjectMenu(){
+ const menu=document.getElementById("p2ProjectMenu"),button=document.getElementById("p2ProjectToggle");
+ menu.innerHTML=Object.keys(p2Projects).map(key=>{const p=p2Projects[key];return '<button class="p2-project-option" role="option" aria-selected="'+(key===studioProject)+'" data-project="'+key+'"><strong>'+p2Esc(p.title)+'</strong><small>'+p2Esc(p.subtitle)+' · '+p2Esc(statusInfo[p.research.status]?.[0]||"研究中")+'</small></button>';}).join("");
+}
+function p2RenderHeader(){
+ const p=p2Active();document.getElementById("p2ProjectName").textContent=p.title;
+ document.getElementById("p2ProjectFoot").textContent=p.id+" · 项目数据隔离演示 · 13类资产";
+ p2ProjectMenu();
+ document.querySelectorAll("#p2Journey [data-step]").forEach((b)=>{
+  const active=b.dataset.step===studioStep;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",active?"true":"false");b.tabIndex=active?0:-1;
+  const order=studioSteps.findIndex(x=>x[0]===b.dataset.step);
+  b.classList.toggle("is-done",order<studioSteps.findIndex(x=>x[0]===studioStep));
+ });
+}
+function p2StageHead(index,title,description){
+ return '<div class="p2-stage-head"><div><div class="p2-stage-index">STUDIO JOURNEY · 0'+(index+1)+'</div><h2>'+title+'</h2><p>'+description+'</p></div><span class="p2-demo-note">项目情境 · 本地演示夹具</span></div>';
+}
+function p2Brief(){
+ const p=p2Active();
+ return p2StageHead(0,"先把问题说清楚","委托是一个可持续的项目上下文，不是一次性聊天。")+
+ '<div class="p2-grid"><section class="p2-card"><div class="p2-card-kicker">PROJECT BRIEF · '+p2Esc(p.id)+'</div><h3>这项研究想弄明白什么？</h3><div class="p2-question">'+p2Esc(p.brief)+'</div><label class="p2-field-label" for="p2BriefInput">研究问题与委托说明</label><textarea class="p2-textarea" id="p2BriefInput">'+p2Esc(p.brief)+'</textarea><div class="p2-actions"><button class="p2-button" data-action="save-brief">保存委托（本地演示）</button><button class="p2-button secondary" data-action="begin-research">进入研究阶段</button></div></section>'+
+ '<aside class="p2-card"><div class="p2-card-kicker">PROJECT CONTEXT</div><h3>'+p2Esc(p.title)+'</h3><p>'+p2Esc(p.goal)+'</p><div class="p2-facts"><div class="p2-fact"><small>来源候选</small><strong>'+p.sources.length+' 组</strong></div><div class="p2-fact"><small>知识资产类型</small><strong>13 类</strong></div><div class="p2-fact"><small>研究事件</small><strong>'+p.research.events.length+' 条</strong></div></div><p>项目身份、任务、来源、资产、导演方案、作品修订与交付状态均属于本项目。切换项目会整体切换这些对象，不只改变项目名称。</p><ul class="p2-note-list"><li>研究范围：'+p2Esc(p.goal)+'</li><li>预期成果：一份有证据回链的历史人文作品</li><li>权限边界：Owner与Project访问由服务端核验</li></ul></aside></div>'+
+ '<div class="p2-context-hint"><p>墨痕可以协助澄清研究问题、比较解释路径；具体委托和外部动作仍须用户确认。</p><button data-action="ask-mohen">在全局墨痕面板中讨论 ↗</button></div>';
+}
+function p2Research(){
+ const p=p2Active(),s=p.research.status,info=statusInfo[s]||statusInfo.HOLD;
+ const actions=s==="RUNNING"?'<button class="p2-button secondary" data-action="pause">暂停演示任务</button><button class="p2-button subtle" data-action="stop">停止演示任务</button>':
+ s==="PAUSED"?'<button class="p2-button" data-action="continue">继续演示任务</button><button class="p2-button subtle" data-action="stop">停止演示任务</button>':
+ s==="HOLD"||s==="FAILED"||s==="PARTIAL"||s==="WAITING_USER"?'<button class="p2-button" data-action="continue">模拟补齐条件后继续</button><button class="p2-button secondary" data-action="open-drawer" data-tab="sources">查看来源与权利</button>':
+ s==="QUEUED"?'<button class="p2-button secondary" data-action="continue">模拟进入执行</button><button class="p2-button subtle" data-action="cancel">取消演示委托</button>':
+ s==="COMPLETED"||s==="STOPPED"||s==="CANCELLED"?'<button class="p2-button secondary" data-action="open-drawer" data-tab="evidence">查看已形成依据</button>':'<button class="p2-button secondary" data-action="open-drawer" data-tab="evidence">查看证据</button>';
+ const statusOptions=Object.keys(statusInfo).map(k=>'<option value="'+k+'" '+(s===k?"selected":"")+'>'+statusInfo[k][0]+'</option>').join("");
+ const events=p.research.events.map(ev=>'<li class="p2-event"><time>'+p2Esc(ev.time)+'</time><span class="p2-event-dot"></span><div><h4>'+p2Esc(ev.title)+'</h4><p>'+p2Esc(ev.detail)+'</p></div></li>').join("");
+ const sources=p.sources.map(src=>'<div class="p2-source-row"><div class="p2-row-main"><strong>'+p2Esc(src.title)+'</strong><small>'+p2Esc(src.version)+' · 来源版本 '+src.source_version_id.slice(0,8)+'… · 登记 '+src.registration_state+' · 权利 '+src.rights_status+'</small></div><button class="p2-link" data-action="open-source" data-id="'+src.id+'">查看版本与定位</button></div>').join("");
+ return p2StageHead(1,"研究正在发生什么","让进展、事件、材料状态与下一步恢复路径可理解；不把内部D/L/G当作用户操作语言。")+
+ '<div class="p2-grid"><section class="p2-card"><div class="p2-card-kicker">RESEARCH TASK · '+p2Esc(p.id)+'</div><div class="p2-status-line">'+p2Status(s)+'<span class="p2-muted">演示任务状态 · 非真实research_tasks回执</span></div><h3 style="margin-top:14px">'+p2Esc(info[1])+'</h3><p>'+p2Esc(info[2])+'</p><div class="p2-actions">'+actions+'</div><label class="p2-field-label" for="p2StatusScenario">切换状态情境（仅用于体验异常与恢复表达）</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select class="p2-select" id="p2StatusScenario" style="max-width:260px">'+statusOptions+'</select><button class="p2-button subtle" data-action="set-status-scenario">应用演示情境</button></div><p class="p2-muted">工程事实：public.research_tasks当前持久状态为created / running / hold / done；排队、等待输入、部分完成、暂停、停止/取消等需从真实事件/回执映射或补充任务控制合同，不能由前端标签伪造。</p></section>'+
+ '<section class="p2-card"><div class="p2-card-kicker">PROJECT MATERIALS</div><h3>本项目的来源候选</h3>'+sources+'<div class="p2-actions"><button class="p2-button secondary" data-action="open-drawer" data-tab="sources">打开来源资料</button><button class="p2-button secondary" data-action="open-drawer" data-tab="evidence">追溯研究主张</button></div></section></div>'+
+ '<section class="p2-card" style="margin-top:16px"><div class="p2-card-kicker">RESEARCH EVENT STREAM · '+p.research.events.length+' EVENTS</div><h3>研究过程记录</h3><ol class="p2-timeline">'+events+'</ol></section>'+
+ '<div class="p2-context-hint"><p>已保存的项目资产、原件与任务不会因为关闭墨痕面板而停止或删除。当前演示的暂停/停止按钮不调用真实服务。</p><button data-action="ask-mohen">请墨痕解释当前缺口 ↗</button></div>';
+}
+function p2Insight(){
+ const p=p2Active(),claim=p.claims.find(x=>x.id===studioSelectedClaim)||p.claims[0];
+ const claimButtons=p.claims.map(c=>'<button class="p2-claim-choice '+(c.id===claim.id?"is-active":"")+'" data-claim="'+c.id+'"><strong>'+p2Esc(c.title)+'</strong><small>'+p2Esc(c.epistemic)+' · '+p2Esc(c.status)+'</small></button>').join("");
+ const evidence=claim.evidenceIds.map(id=>p.evidence.find(e=>e.id===id)).filter(Boolean).map(e=>{
+  const relClass=e.relation==="LIMITS"?"limit":e.relation==="CONTRADICTS"?"contradict":"";
+  const src=p.sources.find(s=>s.id===e.sourceId);
+  return '<article class="p2-evidence"><div class="p2-evidence-head"><strong>'+p2Esc(e.title)+'</strong><span class="p2-relation '+relClass+'">'+p2Esc(e.relationLabel)+'</span></div><blockquote>'+p2Esc(e.text)+'</blockquote><div class="p2-muted">'+p2Esc(src?.title||"来源待核")+' · '+p2Esc(src?.version||"")+' · '+p2Esc(e.locator)+'</div><div class="p2-actions"><button class="p2-link" data-action="open-evidence" data-id="'+e.id+'">打开原件定位与权利 ↗</button></div><p class="p2-muted">资格：'+e.qualification+' · 关系语义为本原型演示；现有资产合同主要提供source_refs/dependency_refs，尚未确认统一的支持/限制/反驳关系枚举。</p></article>';
+ }).join("");
+ const plans=p.plans.map(plan=>'<article class="p2-card" style="box-shadow:none;border-color:'+(p.selectedPlan===plan.id?"#8fb5a0":"#e1e9e2")+';background:'+(p.selectedPlan===plan.id?"#f1f6f1":"#fffefa")+'"><div class="p2-card-kicker">'+plan.name+' '+(p.selectedPlan===plan.id?"· 当前选择":"")+'</div><h3>'+p2Esc(plan.angle)+'</h3><p>'+p2Esc(plan.summary)+'</p><button class="p2-button '+(p.selectedPlan===plan.id?"":"secondary")+'" data-action="choose-plan" data-id="'+plan.id+'">'+(p.selectedPlan===plan.id?"已选择":"选择此方向")+'</button></article>').join("");
+ return p2StageHead(2,"把材料变成可以讨论的认识","主张、原文、证据限制与解释分层呈现；任何推断都能回到材料与定位。")+
+ '<div class="p2-claim-layout"><section class="p2-card"><div class="p2-card-kicker">CLAIMS · '+p.claims.length+' ITEMS</div><h3>当前研究主张</h3><div class="p2-claim-list">'+claimButtons+'</div></section><section class="p2-card"><div class="p2-card-kicker">SELECTED CLAIM · '+p2Esc(claim.id)+'</div><div class="p2-status-line"><span class="p2-pill">'+p2Esc(claim.epistemic)+'</span><span class="p2-pill">'+p2Esc(claim.status)+'</span></div><h3 style="margin-top:10px">'+p2Esc(claim.title)+'</h3><p>'+p2Esc(claim.text)+'</p><h3 style="margin-top:18px">相关证据与不同解释</h3>'+evidence+'<div class="p2-actions"><button class="p2-button secondary" data-action="open-drawer" data-tab="evidence">在证据抽屉中查看全部关系</button><button class="p2-button secondary" data-action="ask-mohen">请墨痕比较解释</button></div></section></div>'+
+ '<section class="p2-card" style="margin-top:16px"><div class="p2-card-kicker">DIRECTOR PLANS · H1/H2/H3 SERVICE</div><h3>从认识走向叙事方向</h3><div class="p2-grid">'+plans+'</div><p class="p2-muted">导演方案复用既有director_plans与项目/委托/研究快照绑定；本原型的方案选择不写入正式对象。</p></section>';
+}
+function p2Diff(a,b){
+ a=String(a||"");b=String(b||"");let start=0;
+ while(start<a.length&&start<b.length&&a[start]===b[start])start++;
+ let endA=a.length,endB=b.length;
+ while(endA>start&&endB>start&&a[endA-1]===b[endB-1]){endA--;endB--;}
+ return {removed:a.slice(start,endA),added:b.slice(start,endB)};
+}
+function p2WorkText(segments){return segments.map(s=>s.title+"\n"+s.text).join("\n\n");}
+function p2Create(){
+ const p=p2Active(),segments=p.work.draftSegments||p.work.segments;
+ const selected=segments[studioSelectedSegment]||segments[0];
+ const latest=p.work.versions[p.work.versions.length-1];
+ const compare=p.work.versions.find(v=>v.id===studioDiffVersion)||p.work.versions[0];
+ const d=p2Diff(p2WorkText(compare.segments),p2WorkText(latest.segments));
+ const segButtons=segments.map((s,i)=>'<button class="p2-segment-choice '+(i===studioSelectedSegment?"is-active":"")+'" data-segment="'+i+'"><strong>'+String(i+1).padStart(2,"0")+' · '+p2Esc(s.title)+'</strong><small>'+s.refs.length+' 条引用 · 段落编辑</small></button>').join("");
+ const versions=p.work.versions.map(v=>'<div class="p2-version-row"><div class="p2-row-main"><strong>'+p2Esc(v.label)+'</strong><small>'+p2Esc(v.created)+' · publication.work_revisions（原型映射）</small></div><div style="display:flex;gap:9px"><button class="p2-link" data-action="compare-version" data-id="'+v.id+'">比较</button><button class="p2-link" data-action="restore-version" data-id="'+v.id+'">恢复为新草稿</button></div></div>').join("");
+ const refs=selected.refs.map(id=>'<button class="p2-pill" data-action="open-evidence" data-id="'+id+'">'+id+' · 回查证据</button>').join("");
+ return p2StageHead(3,"让作品在依据之上逐渐成形","段落编辑、材料引用、保存、版本差异与恢复集中在当前创作舞台；恢复采用新修订，不覆盖历史版本。")+
+ '<section class="p2-card"><div class="p2-editor-meta"><div><div class="p2-card-kicker">WORK · '+p2Esc(p.work.title)+'</div><h3>'+p2Esc(p.work.title)+'</h3></div><span class="p2-demo-note">本地编辑夹具 · 非真实WorkRevision</span></div><div class="p2-work-layout"><div class="p2-segment-list">'+segButtons+'</div><div><label class="p2-field-label" for="p2Editor">正在编辑 · '+p2Esc(selected.title)+'</label><textarea class="p2-textarea" id="p2Editor" data-segment-index="'+studioSelectedSegment+'" style="min-height:260px">'+p2Esc(selected.text)+'</textarea><div class="p2-field-label">本段引用</div><div>'+refs+'</div><div class="p2-actions"><button class="p2-button" data-action="save-version">保存为新版本</button><button class="p2-button secondary" data-action="ask-mohen">请墨痕提出修改建议</button></div><p class="p2-muted">墨痕建议只作为可接受/拒绝的候选；当前编辑文本仅存在浏览器内存中。</p></div></div></section>'+
+ '<section class="p2-card" style="margin-top:16px"><div class="p2-card-kicker">IMMUTABLE REVISION HISTORY</div><h3>版本列表与真实内容差异（演示）</h3>'+versions+'<div class="p2-diff"><div class="p2-diff-col removed"><h4>所选比较版本 · '+p2Esc(compare.label)+'</h4><p>'+p2Esc(d.removed||"无删除内容")+'</p></div><div class="p2-diff-col added"><h4>当前最新版本 · '+p2Esc(latest.label)+'</h4><p>'+p2Esc(d.added||"无新增内容")+'</p></div></div><p class="p2-muted">正式正文唯一权威：publication.work_revisions。现有工程有不可变修订、CAS保存、局部改稿和fork恢复；完整历史列表/跨版本比较仍需补齐读接口与编辑体验。studio.asset_revisions中的work_revision资产类型不能替代正式作品正文。</p></section>';
+}
+function p2Delivery(){
+ const p=p2Active(),hold=p.delivery.branch==="HOLD";
+ const checks=hold?[
+  ["来源版本与L0登记","原件登记回读与来源版本绑定尚需确认。",false],
+  ["权利用途","quote/display/adapt等动作仍有UNKNOWN或未核验项。",false],
+  ["研究资格 / G5","独立资格链尚未对精确修订形成当前PASS回执。",false],
+  ["作品修订","精确作品修订可识别，但不能据此推定可发布。",true]
+ ]:[
+  ["来源版本与L0登记","演示夹具显示原件与来源版本已绑定。",true],
+  ["权利用途","演示夹具显示当前用途范围已核验。",true],
+  ["研究资格 / G5","演示夹具显示精确修订资格预检PASS。",true],
+  ["作品修订","已绑定精确publication.work_revisions修订。",true]
+ ];
+ const rows=checks.map(c=>'<div class="p2-check '+(c[2]?"":"is-blocked")+'"><span class="p2-check-icon">'+(c[2]?"✓":"!")+'</span><div><strong>'+p2Esc(c[0])+'</strong><small>'+p2Esc(c[1])+'</small></div></div>').join("");
+ return p2StageHead(4,"交付前先确认：这份作品现在具备什么条件？","Studio负责解释预检结果与缺口；正式提交、独立审核、发布和WATCH消费仍是不同业务动作。")+
+ '<section class="p2-card"><div class="p2-card-kicker">DELIVERY PREFLIGHT · '+p2Esc(p.work.title)+'</div><div class="p2-branch-switch"><button data-action="delivery-branch" data-branch="HOLD" class="'+(hold?"is-active":"")+'">A · 条件不满足 / HOLD</button><button data-action="delivery-branch" data-branch="PASS" class="'+(!hold?"is-active":"")+'">B · 条件满足 / PASS</button></div><div style="margin-top:16px" class="p2-status-line">'+(hold?p2Status("HOLD"):'<span class="p2-status good">资格预检 PASS · 演示夹具</span>')+'<span class="p2-muted">本地模拟，不调用G5/Admin/M5</span></div><div class="p2-check-list">'+rows+'</div>'+
+ (hold?'<div class="p2-card" style="background:#fbf4ef;border-color:#edd9d0;box-shadow:none"><h3>当前阻断</h3><p>来源权利与独立资格未满足，交付必须保持HOLD。不能通过前端勾选、切换标签或选择方案解除。</p><div class="p2-actions"><button class="p2-button secondary" data-action="return-research">返回研究处理缺口</button><button class="p2-button secondary" data-action="open-drawer" data-tab="sources">查看来源登记与权利</button></div></div>':
+ '<div class="p2-card" style="background:#f0f6f0;border-color:#d7e6d9;box-shadow:none"><h3>预检通过后的受控下一步</h3><p>用户确认后，正式工程应对精确作品修订调用既有投稿服务；随后由Admin独立审核及资格流程决定是否通过。只有正式发布指针与消费资格成立，WATCH才可消费该修订。</p><div class="p2-actions"><button class="p2-button" data-action="open-handoff">查看正式交接下一步</button></div></div>')+
+ '<p class="p2-muted">PASS ≠ Admin审核通过 ≠ 正式发布成功。预检结果只描述本次精确对象、权利、资格和用途范围的检查结果。</p></section>';
+}
+function p2RenderStage(){
+ p2RenderHeader();
+ const root=document.getElementById("p2StageRoot");
+ const renderers={brief:p2Brief,research:p2Research,insight:p2Insight,create:p2Create,deliver:p2Delivery};
+ root.innerHTML=(renderers[studioStep]||p2Research)();
+ studioSetAgentContext();
+}
+function p2SetStep(step){
+ if(!studioSteps.some(x=>x[0]===step))return;
+ studioStep=step;p2RenderStage();
+ document.getElementById("p2StageRoot").scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+function p2OpenDrawer(tab){
+ studioDrawerReturn=document.activeElement;studioDrawerTab=tab||"assets";studioSelectedAsset=null;
+ const drawer=document.getElementById("p2Drawer"),scrim=document.getElementById("p2DrawerScrim");
+ p2RenderDrawer();drawer.classList.add("is-open");drawer.setAttribute("aria-hidden","false");scrim.classList.add("is-open");
+ document.getElementById("p2DrawerClose").focus();
+}
+function p2CloseDrawer(){
+ const drawer=document.getElementById("p2Drawer");drawer.classList.remove("is-open");drawer.setAttribute("aria-hidden","true");
+ document.getElementById("p2DrawerScrim").classList.remove("is-open");
+ if(studioDrawerReturn&&studioDrawerReturn.focus)studioDrawerReturn.focus();
+}
+function p2SourceDetail(src){
+ return '<div class="p2-card-kicker">SOURCE / ORIGINAL / VERSION</div><h3>'+p2Esc(src.title)+'</h3><div class="p2-meta-grid">'+
+ '<div class="p2-meta-cell"><small>原件 original_id</small><strong>'+src.original_id+'</strong></div>'+
+ '<div class="p2-meta-cell"><small>source_version_id</small><strong>'+src.source_version_id+'</strong></div>'+
+ '<div class="p2-meta-cell"><small>登记状态</small><strong>'+src.registration_state+'</strong></div>'+
+ '<div class="p2-meta-cell"><small>权利状态</small><strong>'+src.rights_status+'</strong></div></div>'+
+ '<p>版本：'+p2Esc(src.version)+'。定位Schema：'+p2Esc(src.locator_schema)+'。定位：'+p2Esc(JSON.stringify(src.locator))+'</p>'+
+ '<h3>rights_by_action</h3><div class="p2-ref-list">'+Object.keys(src.rights_by_action).map(k=>'<span class="p2-ref">'+k+': '+src.rights_by_action[k]+'</span>').join("")+'</div>'+
+ '<p class="p2-muted">登记BOUND只表示原件与来源版本关系已绑定，不代表quote/display/download/adapt/external_processing均获许可。当前演示状态为DECLARED_UNVERIFIED。</p>'+
+ '<button class="p2-button secondary" data-action="back-sources">返回来源列表</button>';
+}
+function p2EvidenceDetail(e){
+ const p=p2Active(),src=p.sources.find(s=>s.id===e.sourceId);
+ return '<div class="p2-card-kicker">CLAIM → EVIDENCE → SOURCE VERSION → LOCATOR</div><h3>'+p2Esc(e.title)+'</h3><span class="p2-pill">'+p2Esc(e.epistemic)+'</span><span class="p2-pill">'+p2Esc(e.qualification)+'</span><blockquote style="margin:14px 0;padding:12px 14px;border-left:2px solid #9ab8a6;background:#f4f7f3;font:15px/1.8 var(--serif)">'+p2Esc(e.text)+'</blockquote>'+
+ '<div class="p2-meta-grid"><div class="p2-meta-cell"><small>来源</small><strong>'+p2Esc(src?.title||"待核")+'</strong></div><div class="p2-meta-cell"><small>版本</small><strong>'+p2Esc(src?.version||"待核")+'</strong></div><div class="p2-meta-cell"><small>source_version_id</small><strong>'+p2Esc(src?.source_version_id||"")+'</strong></div><div class="p2-meta-cell"><small>原文定位</small><strong>'+p2Esc(e.locator)+'</strong></div></div>'+
+ '<p>关系类型：'+p2Esc(e.relationLabel)+'。这是一条研究解释层关系示例，不等同于现有数据库已经持久化的typed relation。</p><p>权利：read='+p2Esc(src?.rights_by_action.read)+'；quote='+p2Esc(src?.rights_by_action.quote)+'；display='+p2Esc(src?.rights_by_action.display)+'；download='+p2Esc(src?.rights_by_action.download)+'；adapt='+p2Esc(src?.rights_by_action.adapt)+'；external_processing='+p2Esc(src?.rights_by_action.external_processing)+'</p>'+
+ '<p class="p2-muted">当前证据资格：UNASSESSED。原件字节、版本、locator与逐字证据链必须一致；不能把L1定位候选当作L2已核验事实。</p><button class="p2-button secondary" data-action="back-evidence">返回证据列表</button>';
+}
+function p2AssetDetail(asset){
+ return '<div class="p2-card-kicker">STUDIO ASSET · '+p2Esc(asset.asset_kind)+'</div><h3>'+p2Esc(asset.title)+'</h3><span class="p2-pill">revision '+asset.revision_no+'</span><span class="p2-pill">'+p2Esc(asset.epistemic_class)+'</span>'+
+ '<div class="p2-meta-grid"><div class="p2-meta-cell"><small>asset_id</small><strong>'+asset.asset_id+'</strong></div><div class="p2-meta-cell"><small>revision_id</small><strong>'+asset.revision_id+'</strong></div><div class="p2-meta-cell"><small>content_state</small><strong>'+asset.content_state+'</strong></div><div class="p2-meta-cell"><small>access_state</small><strong>'+asset.access_state+'</strong></div><div class="p2-meta-cell"><small>freshness_state</small><strong>'+asset.freshness_state+'</strong></div><div class="p2-meta-cell"><small>validation.status</small><strong>'+asset.validation.status+'</strong></div></div>'+
+ '<h3>source_refs</h3><div class="p2-ref-list">'+asset.source_refs.map(r=>'<span class="p2-ref">'+p2Esc(r.type)+' · '+p2Esc(r.id)+' @ '+p2Esc(r.revision)+'</span>').join("")+'</div>'+
+ '<h3>dependency_refs</h3><div class="p2-ref-list">'+asset.dependency_refs.map(r=>'<span class="p2-ref">'+p2Esc(r.type)+' · '+p2Esc(r.id)+' @ '+p2Esc(r.revision)+'</span>').join("")+'</div>'+
+ '<h3>rights_by_action</h3><div class="p2-ref-list">'+Object.keys(asset.rights_by_action).map(k=>'<span class="p2-ref">'+k+': '+asset.rights_by_action[k]+'</span>').join("")+'</div>'+
+ '<p>'+p2Esc(asset.payload_summary)+'</p><p class="p2-muted">最近用途回执（演示）：'+asset.use_events[0].consumer+' / '+asset.use_events[0].purpose+' / '+asset.use_events[0].requested_action+'。真实用途记录为append-only use_events，空记录不代表自动获准复用。</p>'+
+ '<p class="p2-muted">正式绑定：'+p2Esc(asset.canonical_binding)+'。这些演示ID不对应生产数据库记录。</p><button class="p2-button secondary" data-action="back-assets">返回13类资产</button>';
+}
+function p2RenderDrawer(){
+ const p=p2Active(),content=document.getElementById("p2DrawerContent");
+ const titles={sources:"来源资料与原件",evidence:"证据追溯",assets:"13类知识资产",plans:"导演方案"};
+ document.getElementById("p2DrawerTitle").textContent=titles[studioDrawerTab]||"项目资料";
+ document.querySelectorAll("[data-dtab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.dtab===studioDrawerTab?"true":"false"));
+ if(studioSelectedAsset){const asset=p.assets.find(a=>a.asset_id===studioSelectedAsset);if(asset){content.innerHTML=p2AssetDetail(asset);return;}}
+ if(studioSelectedEvidence){const ev=p.evidence.find(e=>e.id===studioSelectedEvidence);if(ev&&studioDrawerTab==="evidence"){content.innerHTML=p2EvidenceDetail(ev);return;}}
+ if(studioDrawerTab==="sources"){
+  content.innerHTML=p.sources.map(src=>'<article class="p2-card" style="margin-bottom:10px;box-shadow:none"><div class="p2-card-kicker">PRIVATE ORIGINAL · '+p2Esc(src.registration_state)+'</div><h3>'+p2Esc(src.title)+'</h3><p>'+p2Esc(src.version)+' · source_version '+src.source_version_id.slice(0,8)+'…</p><div class="p2-status-line"><span class="p2-status warn">权利 '+src.rights_status+'</span><span class="p2-status neutral">原件登记 '+src.registration_state+'</span></div><p class="p2-muted">Locator: '+p2Esc(src.locator_schema)+' · '+p2Esc(JSON.stringify(src.locator))+'</p><button class="p2-button secondary" data-action="open-source" data-id="'+src.id+'">查看来源版本、定位与逐项权利</button></article>').join("")+
+  '<p class="p2-muted">真实工程：附件上传/私有保存、private_source_registration、source_version、raw_item、byte verification与rights_by_action；登记绑定不等于所有用途许可。</p>';
+ }else if(studioDrawerTab==="evidence"){
+  content.innerHTML='<div class="p2-card-kicker">CLAIM / EVIDENCE / LOCATOR</div><p>先选主张，再看支持、限制和不同解释。所有证据均保留UNASSESSED标识。</p>'+
+  p.claims.map(c=>'<article class="p2-card" style="margin:10px 0;box-shadow:none"><h3>'+p2Esc(c.title)+'</h3><p>'+p2Esc(c.text)+'</p>'+c.evidenceIds.map(id=>{const e=p.evidence.find(x=>x.id===id);return e?'<button class="p2-asset-card" data-action="open-evidence" data-id="'+e.id+'"><strong>'+p2Esc(e.title)+' · '+p2Esc(e.relationLabel)+'</strong><small>'+p2Esc(e.qualification)+' · '+p2Esc(e.locator)+'</small></button>':""}).join("")+'</article>').join("")+
+  '<p class="p2-muted">关系类型为设计演示；现有工程具备source_refs、dependency_refs、reference resolution与use_events，但需要补充明确的支持/限制/反驳语义合同。</p>';
+ }else if(studioDrawerTab==="assets"){
+  content.innerHTML='<div class="p2-card-kicker">ASSET REGISTRY · 13 KINDS</div><p>按真实asset_kind展示项目资产身份；每项均有revision、认识类型、来源回链、依赖、权利、访问、时效与验证状态。</p>'+
+  p.assets.map(a=>'<button class="p2-asset-card" data-action="open-asset" data-id="'+a.asset_id+'"><strong>'+p2Esc(kindNames[a.asset_kind])+' · '+p2Esc(a.title)+'</strong><small>'+p2Esc(a.asset_kind)+' · r'+a.revision_no+' · '+p2Esc(a.epistemic_class)+' · '+p2Esc(a.content_state)+' / '+p2Esc(a.access_state)+' / '+p2Esc(a.freshness_state)+'</small></button>').join("")+
+  '<p class="p2-muted">director_plan / media_selection / work_revision属于受正式对象绑定约束的类型；不得通过通用saveRevision随意写入。publication.work_revisions仍是作品正文权威。</p>';
+ }else{
+  content.innerHTML=p.plans.map(plan=>'<article class="p2-card" style="margin-bottom:10px;box-shadow:none"><div class="p2-card-kicker">'+p2Esc(plan.name)+'</div><h3>'+p2Esc(plan.angle)+'</h3><p>'+p2Esc(plan.summary)+'</p><button class="p2-button secondary" data-action="choose-plan" data-id="'+plan.id+'">选择此方向</button></article>').join("")+
+  '<p class="p2-muted">真实DirectorPlan绑定Owner、ACTIVE Project、Delegation、RootTask与research snapshot hash/source refs。当前演示不创建或修改正式导演方案。</p>';
+ }
+}
+function p2OpenModal(){
+ studioModalReturn=document.activeElement;
+ document.getElementById("p2ModalBody").innerHTML='<p>当前演示分支显示预检PASS。正式工程的下一步应由Owner针对精确作品修订确认投稿动作，并调用既有受控服务。</p><ol><li>确认精确的 <strong>publication.work_revisions</strong> revision_id。</li><li>经既有 <strong>POST /api/works/:id/submit</strong> 提交审核；Owner/权限由服务端复核。</li><li>Admin与独立Reviewer/G5分别执行审核和资格流程。</li><li>正式发布指针及consumer资格成立后，WATCH才可消费该修订。</li></ol><p><strong>本原型不会调用上述接口。</strong> PASS不代表Admin审核通过或正式发布成功。</p>';
+ document.getElementById("p2ModalScrim").hidden=false;
+ const first=document.querySelector("#p2ModalScrim button");if(first)first.focus();
+}
+function p2CloseModal(){document.getElementById("p2ModalScrim").hidden=true;if(studioModalReturn&&studioModalReturn.focus)studioModalReturn.focus();}
+function p2AddEvent(title,detail){
+ const p=p2Active();p.research.events.unshift({time:"刚刚",title,detail});
+}
+function p2SwitchProject(key){
+ if(!p2Projects[key]||key===studioProject)return;
+ studioProject=key;studioStep=p2Active().stage||"brief";studioSelectedClaim=p2Active().selectedClaim;
+ studioSelectedEvidence=p2Active().selectedEvidence;studioSelectedAsset=null;studioSelectedSegment=0;studioDiffVersion="REV-01";
+ document.getElementById("p2ProjectMenu").hidden=true;document.getElementById("p2ProjectToggle").setAttribute("aria-expanded","false");
+ p2RenderStage();p2Toast("已切换项目：研究事件、证据、13类资产、导演方案、作品版本和交付状态已整体切换。");
+}
+function p2SaveVersion(){
+ const p=p2Active(),editor=document.getElementById("p2Editor");if(!editor)return;
+ const idx=Number(editor.dataset.segmentIndex);p.work.draftSegments=p.work.draftSegments||p2clone(p.work.segments);
+ p.work.draftSegments[idx].text=editor.value;
+ const previous=p.work.versions[p.work.versions.length-1];
+ if(p2WorkText(previous.segments)===p2WorkText(p.work.draftSegments)){p2Toast("内容没有变化，无需生成新版本。");return;}
+ const nextNo=previous.revision_no+1;
+ const version={id:"REV-"+String(nextNo).padStart(2,"0"),revision_no:nextNo,label:"V"+nextNo+" · 本地保存",created:"刚刚 · 本地演示",segments:p2clone(p.work.draftSegments)};
+ p.work.versions.push(version);p.work.segments=p2clone(version.segments);studioDiffVersion=previous.id;
+ p2AddEvent("作品保存为V"+nextNo,"本地模拟保存；未创建publication.work_revisions。");
+ p2RenderStage();p2Toast("已保存为本地演示版本 V"+nextNo+"；正式服务未写入。");
+}
+function p2RestoreVersion(id){
+ const p=p2Active(),v=p.work.versions.find(x=>x.id===id);if(!v)return;
+ const latest=p.work.versions[p.work.versions.length-1],nextNo=latest.revision_no+1;
+ const version={id:"REV-"+String(nextNo).padStart(2,"0"),revision_no:nextNo,label:"V"+nextNo+" · 从"+v.label+"恢复",created:"刚刚 · 本地演示",segments:p2clone(v.segments)};
+ p.work.versions.push(version);p.work.segments=p2clone(version.segments);p.work.draftSegments=p2clone(version.segments);studioSelectedSegment=0;studioDiffVersion=latest.id;
+ p2AddEvent("从历史版本恢复为新草稿","保留历史版本，新增一个恢复后的演示修订。");
+ p2RenderStage();p2Toast("已从"+v.label+"恢复为新演示版本V"+nextNo+"，历史版本未覆盖。");
+}
+function p2HandleAction(action,button){
+ const p=p2Active();
+ if(action==="open-drawer"){p2OpenDrawer(button.dataset.tab||"assets");return;}
+ if(action==="ask-mohen"){studioOpenAgent();return;}
+ if(action==="save-brief"){p.brief=document.getElementById("p2BriefInput")?.value||p.brief;p2Toast("委托说明已保存到本地演示夹具。");return;}
+ if(action==="begin-research"){studioStep="research";p.research.status="RUNNING";p2AddEvent("研究阶段开始","演示状态变更，不调用真实Research Task或Runner。");p2RenderStage();return;}
+ if(action==="pause"){p.research.status="PAUSED";p2AddEvent("用户暂停任务","仅本地演示；当前工程尚无研究任务pause端点。");p2RenderStage();return;}
+ if(action==="continue"){p.research.status="RUNNING";p2AddEvent("任务继续","演示恢复；真实hold恢复须调用resume并满足服务端条件。");p2RenderStage();return;}
+ if(action==="stop"||action==="cancel"){if(!window.confirm(action==="stop"?"确认停止这项演示任务？已形成内容将保留。":"确认取消这项演示委托？"))return;p.research.status=action==="stop"?"STOPPED":"CANCELLED";p2AddEvent(action==="stop"?"用户停止任务":"用户取消委托","本地模拟终态；不调用真实任务控制服务。");p2RenderStage();return;}
+ if(action==="set-status-scenario"){const val=document.getElementById("p2StatusScenario")?.value;if(statusInfo[val]){p.research.status=val;p2AddEvent("切换研究状态情境",statusInfo[val][1]+"（本地演示）");p2RenderStage();}return;}
+ if(action==="choose-plan"){p.selectedPlan=button.dataset.id;p.plans.forEach(x=>x.selected=x.id===p.selectedPlan);p2Toast("已选择"+button.dataset.id+"；没有更新正式DirectorPlan。");p2RenderStage();return;}
+ if(action==="delivery-branch"){p.delivery.branch=button.dataset.branch;p2RenderStage();return;}
+ if(action==="return-research"){p2SetStep("research");return;}
+ if(action==="open-handoff"){p2OpenModal();return;}
+ if(action==="close-modal"){p2CloseModal();return;}
+ if(action==="save-version"){p2SaveVersion();return;}
+ if(action==="compare-version"){studioDiffVersion=button.dataset.id;p2RenderStage();return;}
+ if(action==="restore-version"){p2RestoreVersion(button.dataset.id);return;}
+ if(action==="open-source"){studioDrawerTab="sources";studioSelectedAsset=null;const src=p.sources.find(x=>x.id===button.dataset.id);if(src){document.getElementById("p2DrawerTitle").textContent="来源版本与定位";document.getElementById("p2DrawerContent").innerHTML=p2SourceDetail(src);if(!document.getElementById("p2Drawer").classList.contains("is-open"))p2OpenDrawer("sources");else p2RenderDrawer();}return;}
+ if(action==="open-evidence"){studioSelectedEvidence=button.dataset.id;studioSelectedAsset=null;studioDrawerTab="evidence";if(!document.getElementById("p2Drawer").classList.contains("is-open"))p2OpenDrawer("evidence");else p2RenderDrawer();return;}
+ if(action==="open-asset"){studioSelectedAsset=button.dataset.id;studioSelectedEvidence=null;studioDrawerTab="assets";if(!document.getElementById("p2Drawer").classList.contains("is-open"))p2OpenDrawer("assets");else p2RenderDrawer();return;}
+ if(action==="back-sources"){studioSelectedAsset=null;studioSelectedEvidence=null;studioDrawerTab="sources";p2RenderDrawer();return;}
+ if(action==="back-evidence"){studioSelectedEvidence=null;p2RenderDrawer();return;}
+ if(action==="back-assets"){studioSelectedAsset=null;p2RenderDrawer();return;}
+}
+document.getElementById("p2ProjectToggle").addEventListener("click",()=>{
+ const menu=document.getElementById("p2ProjectMenu"),button=document.getElementById("p2ProjectToggle");menu.hidden=!menu.hidden;button.setAttribute("aria-expanded",menu.hidden?"false":"true");
+ if(!menu.hidden){const first=menu.querySelector("button");if(first)first.focus();}
+});
+document.getElementById("p2DrawerClose").addEventListener("click",p2CloseDrawer);
+document.getElementById("p2DrawerScrim").addEventListener("click",p2CloseDrawer);
+document.getElementById("p2Journey").addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b)p2SetStep(b.dataset.step);});
+document.getElementById("p2Drawer").addEventListener("click",e=>{
+ const tab=e.target.closest("[data-dtab]");if(tab){studioDrawerTab=tab.dataset.dtab;studioSelectedAsset=null;studioSelectedEvidence=null;p2RenderDrawer();return;}
+ const b=e.target.closest("[data-action]");if(b)p2HandleAction(b.dataset.action,b);
+});
+document.getElementById("studioWorkspace").addEventListener("click",e=>{
+ const project=e.target.closest("[data-project]");if(project){p2SwitchProject(project.dataset.project);return;}
+ const step=e.target.closest("[data-step]");if(step){p2SetStep(step.dataset.step);return;}
+ const segment=e.target.closest("[data-segment]");if(segment){studioSelectedSegment=Number(segment.dataset.segment);p2RenderStage();return;}
+ const claim=e.target.closest("[data-claim]");if(claim){studioSelectedClaim=claim.dataset.claim;p2RenderStage();return;}
+ const action=e.target.closest("[data-action]");if(action)p2HandleAction(action.dataset.action,action);
+});
+document.getElementById("studioWorkspace").addEventListener("input",e=>{
+ if(e.target.id==="p2Editor"){const p=p2Active(),i=Number(e.target.dataset.segmentIndex);p.work.draftSegments=p.work.draftSegments||p2clone(p.work.segments);p.work.draftSegments[i].text=e.target.value;}
+});
+document.getElementById("p2ModalScrim").addEventListener("click",e=>{if(e.target.id==="p2ModalScrim")p2CloseModal();});
+document.addEventListener("keydown",e=>{
+ const drawer=document.getElementById("p2Drawer");
+ if(e.key==="Escape"){
+  if(!document.getElementById("p2ModalScrim").hidden){p2CloseModal();return;}
+  if(drawer.classList.contains("is-open")){p2CloseDrawer();return;}
+  const menu=document.getElementById("p2ProjectMenu");if(!menu.hidden){menu.hidden=true;document.getElementById("p2ProjectToggle").setAttribute("aria-expanded","false");document.getElementById("p2ProjectToggle").focus();}
+ }
+ if(drawer.classList.contains("is-open")&&e.key==="Tab"){
+  const focusable=[...drawer.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);
+  if(focusable.length){const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+ }
+ if(e.target.closest&&e.target.closest("#p2Journey")&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){
+  const buttons=[...document.querySelectorAll("#p2Journey [data-step]")],index=buttons.indexOf(document.activeElement),next=Math.max(0,Math.min(buttons.length-1,index+(e.key==="ArrowRight"?1:-1)));
+  if(index>=0){e.preventDefault();buttons[next].focus();}
+ }
+});
+p2RenderStage();
+
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('agentPanel').classList.remove('open');$('agentHint').classList.remove('open');if($('expOverlay').classList.contains('open'))closeExp(true)}});
 </script></body></html>
