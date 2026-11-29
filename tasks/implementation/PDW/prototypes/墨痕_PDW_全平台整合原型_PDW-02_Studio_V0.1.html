@@ -714,7 +714,7 @@ function p2SaveVersion(){
 function p2RestoreVersion(id){
  const p=p2Active(),v=p.work.versions.find(x=>x.id===id);if(!v)return;
  const latest=p.work.versions[p.work.versions.length-1],nextNo=latest.revision_no+1;
- const version={id:"REV-"+String(nextNo).padStart(2,"0"),revision_id:p2uid(p.demo_seed+500+nextNo),work_id:p.work.work_id,revision_no:nextNo,title:p.work.title,description:p.work.description,status:"draft",content:{director_source:{plan_id:p.director_plan.plan_id,selected:p.director_plan.selected,project_id:p.project_id},beats:v.segments.map((s,i)=>({kind:"narration",title:s.title,narration:s.text,source_refs:s.refs}))},created_at:"2026-11-29T18:00:00.000Z",label:"V"+nextNo+" · 从"+v.label+"恢复",created:"刚刚 · 本地演示",segments:p2clone(v.segments)};
+ const version={id:"REV-"+String(nextNo).padStart(2,"0"),revision_id:p2uid(p.demo_seed+500+nextNo),work_id:p.work.work_id,revision_no:nextNo,title:p.work.title,description:p.work.description,status:"draft",content:p2clone(v.content),created_at:"2026-11-29T18:00:00.000Z",label:"V"+nextNo+" · 从"+v.label+"恢复",created:"刚刚 · 本地演示",segments:p2clone(v.segments)};
  p.work.versions.push(version);p.work.segments=p2clone(version.segments);p.work.draftSegments=p2clone(version.segments);studioSelectedSegment=0;studioDiffVersion=latest.id;
  p2AddEvent("从历史版本恢复为新草稿","保留历史版本，新增一个恢复后的演示修订。");
  p2RenderStage();p2Toast("已从"+v.label+"恢复为新演示版本V"+nextNo+"，历史版本未覆盖。");
@@ -724,7 +724,7 @@ function p2HandleAction(action,button){
  if(action==="open-drawer"){p2OpenDrawer(button.dataset.tab||"assets");return;}
  if(action==="ask-mohen"){studioOpenAgent();return;}
  if(action==="save-brief"){p.brief=document.getElementById("p2BriefInput")?.value||p.brief;p2Toast("委托说明已保存到本地演示夹具。");return;}
- if(action==="begin-research"){studioStep="research";p.research.status="RUNNING";p2AddEvent("研究阶段开始","演示状态变更，不调用真实Research Task或Runner。");p2RenderStage();return;}
+ if(action==="begin-research"){studioStep="research";p.research.status="RUNNING";p.research.persisted_status="running";p2AddEvent("研究阶段开始","演示状态变更，不调用真实Research Task或Runner。");p2RenderStage();return;}
  if(action==="pause"){p.research.status="PAUSED";p.research.persisted_status=null;p2AddEvent("用户暂停任务","仅本地演示；当前工程尚无研究任务pause端点。");p2RenderStage();return;}
  if(action==="continue"){p.research.status="RUNNING";p.research.persisted_status="running";p2AddEvent("任务继续","演示恢复；真实hold恢复须调用resume并满足服务端条件。");p2RenderStage();return;}
  if(action==="stop"||action==="cancel"){if(!window.confirm(action==="stop"?"确认停止这项演示任务？已形成内容将保留。":"确认取消这项演示委托？"))return;p.research.status=action==="stop"?"STOPPED":"CANCELLED";p.research.persisted_status=null;p2AddEvent(action==="stop"?"用户停止任务":"用户取消委托","本地模拟终态；不调用真实任务控制服务。");p2RenderStage();return;}
