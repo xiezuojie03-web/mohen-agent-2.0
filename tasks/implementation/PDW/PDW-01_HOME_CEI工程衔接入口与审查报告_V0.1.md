@@ -1031,7 +1031,7 @@ EXP必须按自身consumer/purpose/scope/action重新核验资格；HOME视觉�
 | 设计规范层 | HOME定位、用户旅程、HOME-00—08、内容关系、视觉、响应式与无障碍 | 本入口§15 |
 | 组件与行为契约层 | 全局继承、页面组件职责、交互、Agent、EXP、异常状态 | 本入口§16 |
 | 设计—工程映射层 | 真实main源码、现有能力、差距、KEEP/ADAPT/REPLACE/ADD/DEFER和验收条件 | 本入口§17 |
-| 可操作HTML原型层 | 完整HOME整页、全局壳层继承、交互、状态、桌面/移动布局；Blob SHA `09c60141cdc6be5673ad9466f1d99e7d3084b874` | tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html |
+| 可操作HTML原型层 | 完整HOME整页、全局壳层继承、交互、状态、桌面/移动布局；Blob SHA `69cc6d181483744bff9921f2186d7caf52fa2802` | tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html |
 | 工程实施与验收层 | 施工边界、实施顺序、正反向验收、Owner体验任务和失败判据 | 本入口§18.2—18.5 |
 
 本轮只新增一份完整HOME HTML原型；设计规范、组件契约、映射、验收和状态均集中在本唯一入口，不另建重复文档。
@@ -1196,8 +1196,8 @@ HOME-05既承接当前主导发现，也可提供独立的当下生活发现入�
 当前更新原型已将HOME-01与HOME-02组织为默认发现舞台，将HOME-03、HOME-04、HOME-05组织为可选择的独立观察视图，并增加桌面/平板/手机适配规则。原型内的主题、身份、内容资格、Agent与EXP仍为演示数据/模拟交互。
 
 - 原型路径：tasks/implementation/PDW/prototypes/PDW-01_HOME_继承性完善_可操作原型.html
-- 当前Git Blob SHA：09c60141cdc6be5673ad9466f1d99e7d3084b874
-- 更新后的Git提交：afbafda691185c87124b366c369c42a97c450415
+- 当前Git Blob SHA：69cc6d181483744bff9921f2186d7caf52fa2802
+- 更新后的Git提交：b36ebb63dfd7f591593413103db593b8447155aa
 - 本轮仅修改设计文档与HTML原型；未修改业务源码、API、数据库/Schema/RLS、Agent Runtime、D/L/G、CI或部署。
 - 源码静态检查确认舞台视图控制器、五模块DOM落点、横向自动流动控制、交互暂停、手动控制、reduced-motion分支和窄屏CSS规则存在。
 - 真实浏览器桌面/平板/手机视口、触屏、键盘/读屏、自动流动舒适度及真实内容/EXP/Agent服务仍为NOT_RUN，不得标记PASS。
