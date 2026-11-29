@@ -525,10 +525,10 @@ function openModal(sampleId,kind){
   if(kind==="material")body+="<p>首页只提供轻量来源提示；深入阅读时应回到原件或权威目录，保留版本、定位、署名、许可与认识状态。</p>";
  }
  $("modalBody").innerHTML=body;
- $("modalSecondary").textContent=(kind==="handoff"||kind==="state")?"关闭":"查看来源说明";
+ $("modalSecondary").textContent=(kind==="handoff"||kind==="state"||kind==="material")?"关闭":"查看来源说明";
  $("modalPrimary").textContent=kind==="handoff"?"确认这是模拟交接":kind==="state"?"返回材料说明":"生成EXP交接预览";
  $("modalBackdrop").classList.add("open");$("modal").focus();
- $("modalSecondary").onclick=function(){if(kind==="handoff"||kind==="state"){closeModal();return}openModal(sampleId,"material")};
+ $("modalSecondary").onclick=function(){if(kind==="handoff"||kind==="state"||kind==="material"){closeModal();return}openModal(sampleId,"material")};
  $("modalPrimary").onclick=function(){if(kind==="handoff"){toast("交接语义预览完成；未调用真实EXP服务。");return}if(kind==="state"){openModal(sampleId,"material");return}openModal(sampleId,"handoff")};
 }
 function closeModal(){$("modalBackdrop").classList.remove("open");if(returnFocus&&returnFocus.focus)returnFocus.focus()}
