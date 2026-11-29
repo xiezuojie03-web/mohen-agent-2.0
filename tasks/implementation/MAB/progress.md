@@ -608,3 +608,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **阶段自检：** R1 COMPLETE / SELF_CHECK_PASS。G1保持PENDING，因为G1还要求R2完成探索生命周期、信息架构、对象关系模型和交接契约。
 - **工程边界：** 未修改业务代码/API/数据库Schema/RLS/权限/Agent Runtime/D-L/G/CI/部署；未启动PDW-04/05、阶段B/C。
 - **下一步：** R2｜EXP探索生命周期与信息架构。
+
+
+---
+
+## 2026-11-30｜PDW-03 R2探索生命周期与信息架构
+
+- **设计输入：** R1用户旅程与行为模型、CEI-4-4单一ExplorationSession与非线性探索合同、PDW-00全局墨痕状态轴、PDW-01 HOME交接与返回锚点、PDW-02共享外壳和工作面边界。
+- **生命周期结论：** 分离会话生命周期（NEW/ACTIVE/PAUSED/ENDED）、探索焦点与路径、单次探索动作三层；返回来源不等于结束会话；保存不是探索阶段；观察状态不计入探索发现；权限/权利始终优先。
+- **信息架构：** 定义 EntryContext、CurrentFocus、IntentContext、KnowledgeContext、MediumContext、ExplorationPath、ObservationState、PresentationState、RightsAndPrivacy、UserInsight 十个语义域；明确它们是设计合同，不是新增数据库Schema。
+- **关系模型：** 区分历史知识关系与用户探索路径；定义 Topic/Question/HistoricalEntity/Claim/Source/Relation/Interpretation/OpenQuestion/ComparisonSet/PresentConnection/ExplorationNode/UserInsight等核心对象及边界。
+- **工作面交接：** 明确 HOME→EXP上下文、EXP→Studio显式受控转化、WATCH仍归M5合同、个人空间只保留未来私人保存语义。
+- **异常恢复：** 覆盖Agent不可用、证据不足、来源冲突、权利撤销、网络/保存失败、会话过期、来源版本更新和移动端面板冲突。
+- **阶段自检：** R2 COMPLETE / SELF_CHECK_PASS；G1 PASS。G1通过仅代表探索模型成立，不代表视觉舞台、双组件、真实主题、工程实现或Owner签收通过。
+- **工程边界：** 未修改业务代码/API/数据库Schema/RLS/权限/Agent Runtime/D-L/G/CI/部署；未启动PDW-04/05、阶段B/C。
+- **下一步：** R3｜EXP视觉舞台与二级组件设计。
