@@ -242,7 +242,7 @@
   </div>
  </div>
  <div class="p2-drawer-scrim" id="p2DrawerScrim"></div>
- <aside class="p2-drawer" id="p2Drawer" role="dialog" aria-modal="true" aria-labelledby="p2DrawerTitle" aria-hidden="true" tabindex="-1">
+ <aside class="p2-drawer" id="p2Drawer" role="dialog" aria-modal="true" aria-labelledby="p2DrawerTitle" aria-hidden="true" tabindex="-1" inert>
   <header class="p2-drawer-head"><div><small id="p2DrawerKicker">PROJECT MATERIALS</small><h2 id="p2DrawerTitle">项目资料</h2></div><button class="p2-drawer-close" id="p2DrawerClose" aria-label="关闭项目资料抽屉">×</button></header>
   <div class="p2-drawer-tabs" role="tablist" aria-label="项目资料类别">
    <button class="p2-drawer-tab" role="tab" data-dtab="sources" aria-selected="false">来源资料</button>
@@ -328,19 +328,19 @@ function p2Source(base,offset,title,version,locator,rights){
  return {id:p2uid(base+offset),original_id:p2uid(base+offset+1),asset_revision_id:p2uid(base+offset+2),
  source_id:p2uid(base+offset+3),source_version_id:p2uid(base+offset+4),raw_item_id:p2uid(base+offset+5),
  title,version,locator_schema:"utf8_byte_range/v1",locator:{source_version_id:p2uid(base+offset+4),start_byte:locator[0],end_byte:locator[1],page_label:locator[2]},
- registration_state:"BOUND",rights_status:"DECLARED_UNVERIFIED",rights_by_action:rights,
- byte_verification:"VERIFIED · 演示回执",sha256:"a4d7e91c"+String(base+offset).padStart(8,"0")+"b18e6a2f"};
+ registration_state:"BOUND",rights_status:Object.values(rights).every(v=>v==="allowed")?"VERIFIED_BY_DEMO_FIXTURE":"DECLARED_UNVERIFIED",rights_by_action:rights,
+ byte_verification:"VERIFIED · 演示回执",sha256:"a4d7e91c"+String(base+offset).padStart(8,"0")+"b18e6a2f".repeat(6)};
 }
 function p2Asset(base,index,kind,title,source,dependency,extra){
  const assetId=p2uid(base+200+index*3),revisionId=p2uid(base+201+index*3);
  return {asset_id:assetId,revision_id:revisionId,revision_no:index%3+1,asset_kind:kind,title,
  epistemic_class:kindEpistemic[kind],content_state:index%4===0?"SNAPSHOTTED":"WORKING",
- access_state:index%4===0?"AUTHORIZED":"RESTRICTED",freshness_state:index%5===0?"STALE":"UNKNOWN_DEPENDENCY",
- validation:{status:"UNASSESSED",rule_version:null,findings:[]},
- source_refs:source?[{type:"private_original",id:source.original_id,revision:source.asset_revision_id},
- {type:"source_version",id:source.source_version_id,revision:"sha256:"+source.sha256}]:[],
- dependency_refs:dependency?[{type:"asset_revision",id:dependency.revision_id,revision:dependency.revision_id}]:[],
- rights_by_action:{access_view:"allowed",machine_read:"unknown",retain:"unknown",download:"denied",quote:index%3===0?"unknown":"allowed",display:"unknown",adapt:"unknown",redistribute:"denied",external_processing:"denied"},
+ access_state:Object.values(source?.rights_by_action||{}).every(v=>v==="allowed")?"AUTHORIZED":"RESTRICTED",freshness_state:Object.values(source?.rights_by_action||{}).every(v=>v==="allowed")?"CURRENT":(index%5===0?"STALE":"UNKNOWN_DEPENDENCY"),
+ validation:{status:Object.values(source?.rights_by_action||{}).every(v=>v==="allowed")?"PASS":"UNASSESSED",rule_version:null,findings:[]},
+ source_refs:source?[{type:"private_original",id:source.original_id},
+ {type:"source_version",id:source.source_version_id,revision:source.sha256}]:[],
+ dependency_refs:dependency?[{type:"asset_revision",id:dependency.revision_id}]:[],
+ rights_by_action:{...(source?.rights_by_action||{})},
  permission_scope:{project_id:"DEMO_PROJECT_SCOPE",purpose:"studio_research_context"},
  use_events:[{consumer:"agent",purpose:"studio_research_context",requested_action:"read",rights_decision_ref:"studio_rights_by_action_v1:read"}],
  payload_summary:extra||"项目内工作记录；正式资格和复用状态仍以服务端当前回执为准。",
@@ -351,8 +351,8 @@ function p2Asset(base,index,kind,title,source,dependency,extra){
 }
 function p2MakeProject(config){
  const base=config.base;
- const rightsA={access_view:"allowed",machine_read:"unknown",retain:"unknown",download:"denied",quote:"unknown",display:"unknown",adapt:"unknown",redistribute:"denied",external_processing:"denied"};
- const rightsB={access_view:"allowed",machine_read:"unknown",retain:"unknown",download:"denied",quote:"allowed",display:"unknown",adapt:"unknown",redistribute:"denied",external_processing:"denied"};
+ const rightsA=config.delivery==="PASS"?{access_view:"allowed",machine_read:"allowed",retain:"allowed",download:"allowed",quote:"allowed",display:"allowed",adapt:"allowed",redistribute:"allowed",external_processing:"allowed"}:{access_view:"allowed",machine_read:"unknown",retain:"unknown",download:"denied",quote:"unknown",display:"unknown",adapt:"unknown",redistribute:"denied",external_processing:"denied"};
+ const rightsB=config.delivery==="PASS"?{...rightsA}:{access_view:"allowed",machine_read:"unknown",retain:"unknown",download:"denied",quote:"unknown",display:"unknown",adapt:"unknown",redistribute:"denied",external_processing:"denied"};
  const sources=[
   p2Source(base,1,config.sourceA,config.versionA,[120,186,"卷七·河道条目"],rightsA),
   p2Source(base,20,config.sourceB,config.versionB,[340,418,"图版/地名定位"],rightsB)
@@ -467,7 +467,7 @@ const p2Projects={
   ]
  })
 };
-let studioProject="canal",studioStep="research",studioDrawerTab="assets",studioDrawerReturn=null,studioModalReturn=null,studioSelectedClaim="C-01",studioSelectedEvidence="E-01",studioSelectedAsset=null,studioSelectedSegment=0,studioDiffVersion="REV-01";
+let studioProject="canal",studioStep="research",studioDrawerTab="assets",studioDrawerReturn=null,studioModalReturn=null,studioSelectedClaim="C-01",studioSelectedEvidence="E-01",studioSelectedAsset=null,studioSelectedSource=null,studioSelectedSegment=0,studioDiffVersion="REV-01";
 function p2Active(){return p2Projects[studioProject];}
 function p2Esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function p2Status(status){const s=statusInfo[status]||statusInfo.HOLD;return '<span class="p2-status '+s[3]+'">'+s[0]+'</span>';}
@@ -527,7 +527,7 @@ function p2Insight(){
  const evidence=claim.evidenceIds.map(id=>p.evidence.find(e=>e.id===id)).filter(Boolean).map(e=>{
   const relClass=e.relation==="LIMITS"?"limit":e.relation==="CONTRADICTS"?"contradict":"";
   const src=p.sources.find(s=>s.id===e.sourceId);
-  return '<article class="p2-evidence"><div class="p2-evidence-head"><strong>'+p2Esc(e.title)+'</strong><span class="p2-relation '+relClass+'">'+p2Esc(e.relationLabel)+'</span></div><blockquote>'+p2Esc(e.text)+'</blockquote><div class="p2-muted">'+p2Esc(src?.title||"来源待核")+' · '+p2Esc(src?.version||"")+' · '+p2Esc(e.locator)+'</div><div class="p2-actions"><button class="p2-link" data-action="open-evidence" data-id="'+e.id+'">打开原件定位与权利 ↗</button></div><p class="p2-muted">资格：'+e.qualification+' · 关系语义为本原型演示；现有资产合同主要提供source_refs/dependency_refs，尚未确认统一的支持/限制/反驳关系枚举。</p></article>';
+  return '<article class="p2-evidence"><div class="p2-evidence-head"><strong>'+p2Esc(e.title)+'</strong><span class="p2-relation '+relClass+'">'+p2Esc(e.relationLabel)+'</span></div><blockquote>'+p2Esc(e.text)+'</blockquote><div class="p2-muted">'+p2Esc(src?.title||"来源待核")+' · '+p2Esc(src?.version||"")+' · '+p2Esc(e.locator)+'</div><div class="p2-actions"><button class="p2-link" data-action="open-evidence" data-id="'+e.id+'">打开原件定位与权利 ↗</button></div><p class="p2-muted">资格：'+e.qualification+' · 关系语义为本原型演示；现有studio.asset_links具备link_role字段，但数据库未约束角色词表，尚需正式定义支持/限制/反驳等语义并打通主张回查。</p></article>';
  }).join("");
  const plans=p.plans.map(plan=>'<article class="p2-card" style="box-shadow:none;border-color:'+(p.selectedPlan===plan.id?"#8fb5a0":"#e1e9e2")+';background:'+(p.selectedPlan===plan.id?"#f1f6f1":"#fffefa")+'"><div class="p2-card-kicker">'+plan.name+' '+(p.selectedPlan===plan.id?"· 当前选择":"")+'</div><h3>'+p2Esc(plan.angle)+'</h3><p>'+p2Esc(plan.summary)+'</p><button class="p2-button '+(p.selectedPlan===plan.id?"":"secondary")+'" data-action="choose-plan" data-id="'+plan.id+'">'+(p.selectedPlan===plan.id?"已选择":"选择此方向")+'</button></article>').join("");
  return p2StageHead(2,"把材料变成可以讨论的认识","主张、原文、证据限制与解释分层呈现；任何推断都能回到材料与定位。")+
@@ -588,13 +588,13 @@ function p2SetStep(step){
  document.getElementById("p2StageRoot").scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 function p2OpenDrawer(tab){
- studioDrawerReturn=document.activeElement;studioDrawerTab=tab||"assets";studioSelectedAsset=null;studioSelectedEvidence=null;studioSelectedSource=null;
+ studioDrawerReturn=document.activeElement;studioDrawerTab=tab||"assets";studioSelectedAsset=null;studioSelectedEvidence=null;studioSelectedSource=null;studioSelectedEvidence=null;studioSelectedSource=null;
  const drawer=document.getElementById("p2Drawer"),scrim=document.getElementById("p2DrawerScrim");
  p2RenderDrawer();drawer.inert=false;drawer.classList.add("is-open");drawer.setAttribute("aria-hidden","false");scrim.classList.add("is-open");
  document.getElementById("p2DrawerClose").focus();
 }
 function p2CloseDrawer(){
- const drawer=document.getElementById("p2Drawer");drawer.classList.remove("is-open");drawer.setAttribute("aria-hidden","true");drawer.inert=true;
+ const drawer=document.getElementById("p2Drawer");drawer.classList.remove("is-open");drawer.setAttribute("aria-hidden","true");drawer.inert=true;drawer.inert=true;
  document.getElementById("p2DrawerScrim").classList.remove("is-open");
  if(studioDrawerReturn&&studioDrawerReturn.focus)studioDrawerReturn.focus();
 }
@@ -613,7 +613,7 @@ function p2EvidenceDetail(e){
  const p=p2Active(),src=p.sources.find(s=>s.id===e.sourceId);
  return '<div class="p2-card-kicker">CLAIM → EVIDENCE → SOURCE VERSION → LOCATOR</div><h3>'+p2Esc(e.title)+'</h3><span class="p2-pill">'+p2Esc(e.epistemic)+'</span><span class="p2-pill">'+p2Esc(e.qualification)+'</span><blockquote style="margin:14px 0;padding:12px 14px;border-left:2px solid #9ab8a6;background:#f4f7f3;font:15px/1.8 var(--serif)">'+p2Esc(e.text)+'</blockquote>'+
  '<div class="p2-meta-grid"><div class="p2-meta-cell"><small>来源</small><strong>'+p2Esc(src?.title||"待核")+'</strong></div><div class="p2-meta-cell"><small>版本</small><strong>'+p2Esc(src?.version||"待核")+'</strong></div><div class="p2-meta-cell"><small>source_version_id</small><strong>'+p2Esc(src?.source_version_id||"")+'</strong></div><div class="p2-meta-cell"><small>原文定位</small><strong>'+p2Esc(e.locator)+'</strong></div></div>'+
- '<p>关系类型：'+p2Esc(e.relationLabel)+'。这是一条研究解释层关系示例，不等同于现有数据库已经持久化的typed relation。</p><p>权利：read='+p2Esc(src?.rights_by_action.read)+'；quote='+p2Esc(src?.rights_by_action.quote)+'；display='+p2Esc(src?.rights_by_action.display)+'；download='+p2Esc(src?.rights_by_action.download)+'；adapt='+p2Esc(src?.rights_by_action.adapt)+'；external_processing='+p2Esc(src?.rights_by_action.external_processing)+'</p>'+
+ '<p>关系类型：'+p2Esc(e.relationLabel)+'。这是一条研究解释层关系示例，不等同于现有数据库已经持久化的typed relation。</p><p>权利：access_view='+p2Esc(src?.rights_by_action.access_view)+'；machine_read="+p2Esc(src?.rights_by_action.machine_read)+"；retain="+p2Esc(src?.rights_by_action.retain)+"；quote='+p2Esc(src?.rights_by_action.quote)+'；display='+p2Esc(src?.rights_by_action.display)+'；download='+p2Esc(src?.rights_by_action.download)+'；adapt='+p2Esc(src?.rights_by_action.adapt)+'；redistribute="+p2Esc(src?.rights_by_action.redistribute)+"；external_processing='+p2Esc(src?.rights_by_action.external_processing)+'</p>'+
  '<p class="p2-muted">当前证据资格：UNASSESSED。原件字节、版本、locator与逐字证据链必须一致；不能把L1定位候选当作L2已核验事实。</p><button class="p2-button secondary" data-action="back-evidence">返回证据列表</button>';
 }
 function p2AssetDetail(asset){
@@ -639,7 +639,7 @@ function p2RenderDrawer(){
  }else if(studioDrawerTab==="evidence"){
   content.innerHTML='<div class="p2-card-kicker">CLAIM / EVIDENCE / LOCATOR</div><p>先选主张，再看支持、限制和不同解释。所有证据均保留UNASSESSED标识。</p>'+
   p.claims.map(c=>'<article class="p2-card" style="margin:10px 0;box-shadow:none"><h3>'+p2Esc(c.title)+'</h3><p>'+p2Esc(c.text)+'</p>'+c.evidenceIds.map(id=>{const e=p.evidence.find(x=>x.id===id);return e?'<button class="p2-asset-card" data-action="open-evidence" data-id="'+e.id+'"><strong>'+p2Esc(e.title)+' · '+p2Esc(e.relationLabel)+'</strong><small>'+p2Esc(e.qualification)+' · '+p2Esc(e.locator)+'</small></button>':""}).join("")+'</article>').join("")+
-  '<p class="p2-muted">关系类型为设计演示；现有工程具备source_refs、dependency_refs、reference resolution与use_events，但需要补充明确的支持/限制/反驳语义合同。</p>';
+  '<p class="p2-muted">关系类型为设计演示；现有工程具备source_refs、dependency_refs、reference resolution、asset_links.link_role与use_events；后续应复用asset_links并约束关系角色词表。</p>';
  }else if(studioDrawerTab==="assets"){
   content.innerHTML='<div class="p2-card-kicker">ASSET REGISTRY · 13 KINDS</div><p>按真实asset_kind展示项目资产身份；每项均有revision、认识类型、来源回链、依赖、权利、访问、时效与验证状态。</p>'+
   p.assets.map(a=>'<button class="p2-asset-card" data-action="open-asset" data-id="'+a.asset_id+'"><strong>'+p2Esc(kindNames[a.asset_kind])+' · '+p2Esc(a.title)+'</strong><small>'+p2Esc(a.asset_kind)+' · r'+a.revision_no+' · '+p2Esc(a.epistemic_class)+' · '+p2Esc(a.content_state)+' / '+p2Esc(a.access_state)+' / '+p2Esc(a.freshness_state)+'</small></button>').join("")+
@@ -740,6 +740,7 @@ document.addEventListener("keydown",e=>{
   if(drawer.classList.contains("is-open")){p2CloseDrawer();return;}
   const menu=document.getElementById("p2ProjectMenu");if(!menu.hidden){menu.hidden=true;document.getElementById("p2ProjectToggle").setAttribute("aria-expanded","false");document.getElementById("p2ProjectToggle").focus();}
  }
+ if(!document.getElementById("p2ModalScrim").hidden&&e.key==="Tab"){const modal=document.querySelector("#p2ModalScrim .p2-modal");const fs=[...modal.querySelectorAll("button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex=\"-1\"])")];if(fs.length){const first=fs[0],last=fs[fs.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
  if(!document.getElementById("p2ModalScrim").hidden&&e.key==="Tab"){const modal=document.querySelector("#p2ModalScrim .p2-modal");const fs=[...modal.querySelectorAll("button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex=\"-1\"])")];if(fs.length){const first=fs[0],last=fs[fs.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
  if(drawer.classList.contains("is-open")&&e.key==="Tab"){
   const focusable=[...drawer.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);
