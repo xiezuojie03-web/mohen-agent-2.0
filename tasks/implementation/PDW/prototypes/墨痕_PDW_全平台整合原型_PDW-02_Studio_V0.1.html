@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f8f4"><title>墨痕｜PDW-00—PDW-02 全平台整合原型 V0.1</title>
+<meta name="theme-color" content="#f7f8f4"><title>墨痕｜PDW-00—PDW-02 全平台整合原型 V0.2 · Studio双空间体验</title>
 <style>
 :root{color-scheme:light;--paper:#f7f8f4;--surface:#fffefa;--surface2:#eef3ef;--ink:#203b39;--ink2:#49625d;--muted:#71817b;--line:#dce5de;--teal:#2c665e;--teal2:#e3eee8;--deep:#174640;--gold:#b49a70;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--shadow:0 18px 54px #193e351c}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans)}button,input{font:inherit}button,a{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #78a99a;outline-offset:3px}
@@ -195,6 +195,75 @@
  #studioWorkspace *,#studioWorkspace *:before,#studioWorkspace *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 
+
+/* PDW-02 V0.2：视口优先、稳定舞台与局部溢出 */
+#studioWorkspace{overflow:hidden!important}
+#studioWorkspace .p2-wrap{height:100%;max-width:none;margin:0;padding:clamp(10px,1.35vh,16px) clamp(12px,2vw,30px);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:clamp(7px,1vh,12px);overflow:hidden}
+#studioWorkspace .p2-head{margin:0;min-height:0;gap:14px}
+#studioWorkspace .p2-brand h1{font-size:clamp(20px,1.9vw,28px);line-height:1.2;margin:4px 0}
+#studioWorkspace .p2-brand p{font-size:11px;line-height:1.45}
+#studioWorkspace .p2-journey{margin:0;min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#studioWorkspace .p2-journey::-webkit-scrollbar{display:none}
+#studioWorkspace .p2-step{padding:7px 10px;min-width:112px}
+#studioWorkspace .p2-stage-root{height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column;overscroll-behavior:contain}
+#studioWorkspace .p2-stage-head{flex:0 0 auto;margin:0 0 9px;padding:2px 2px 9px;gap:12px}
+#studioWorkspace .p2-stage-head h2{font-size:clamp(19px,1.7vw,25px);margin:2px 0}
+#studioWorkspace .p2-stage-head p{font-size:11px;line-height:1.45}
+#studioWorkspace .p2-grid{flex:1 1 auto;min-height:0;overflow:hidden;gap:12px}
+#studioWorkspace .p2-grid>*{min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9d8cf transparent}
+#studioWorkspace .p2-card{padding:clamp(12px,1.25vw,18px);border-radius:14px}
+#studioWorkspace .p2-card p{font-size:12px;line-height:1.65}
+#studioWorkspace .p2-card h3{font-size:16px}
+#studioWorkspace .p2-question{font-size:16px;line-height:1.5;margin:6px 0 10px}
+#studioWorkspace .p2-textarea{min-height:72px;max-height:140px}
+#studioWorkspace .p2-drawer{max-height:100%;overflow:hidden}
+#studioWorkspace .p2-drawer-content{min-height:0;overflow:auto}
+#studioWorkspace .p2-modal-scrim{overflow:auto}
+.studio-chat-history{display:flex;flex-direction:column;gap:9px;margin-top:15px;max-height:min(36vh,260px);overflow:auto;padding:2px 3px 8px}
+.studio-chat-message{max-width:94%;padding:10px 12px;border-radius:13px;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.studio-chat-message.user{align-self:flex-end;background:#e5efe8;color:#294b45;border:1px solid #d6e5da}
+.studio-chat-message.assistant{align-self:flex-start;background:#f5f6f1;color:#52665e;border:1px solid #e2e8e1}
+.studio-chat-message.decision{align-self:flex-start;background:#f1f4ed;color:#31574d;border-left:3px solid #5c8a75;border-radius:5px 12px 12px 5px}
+#agentPanel.studio-mode{width:min(390px,calc(100vw - 28px));max-height:min(76dvh,690px)}
+#agentPanel.studio-mode .agent-body{min-height:0;overflow:auto}
+#agentPanel.studio-mode .agent-head{background:#edf4ee}
+#agentPanel.studio-mode .agent-head small{max-width:260px;line-height:1.4}
+#agentPanel.studio-mode .agent-input{flex:none}
+@media(max-width:1050px){
+ #studioWorkspace .p2-wrap{padding:10px 14px}
+ #studioWorkspace .p2-head{align-items:flex-start}
+ #studioWorkspace .p2-project-trigger{min-width:190px}
+ #studioWorkspace .p2-grid{grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr)}
+}
+@media(max-width:760px){
+ #studioWorkspace .p2-wrap{padding:8px 10px;gap:7px}
+ #studioWorkspace .p2-head{align-items:center}
+ #studioWorkspace .p2-brand h1{font-size:19px}
+ #studioWorkspace .p2-brand p{display:none}
+ #studioWorkspace .p2-kicker{font-size:8px}
+ #studioWorkspace .p2-head-actions{gap:5px}
+ #studioWorkspace .p2-project-trigger{min-width:0;max-width:46vw;padding:7px 9px;gap:7px}
+ #studioWorkspace .p2-project-mark{width:28px;height:28px}
+ #studioWorkspace .p2-project-label strong{font-size:11px;max-width:29vw}
+ #studioWorkspace .p2-open-drawer{font-size:10px;padding:8px 9px}
+ #studioWorkspace .p2-step{min-width:88px;padding:7px 8px;gap:6px}
+ #studioWorkspace .p2-step-no{width:23px;height:23px}
+ #studioWorkspace .p2-step-text strong{font-size:11px}
+ #studioWorkspace .p2-step-text small{display:none}
+ #studioWorkspace .p2-stage-root{overflow:auto}
+ #studioWorkspace .p2-grid{display:grid;grid-template-columns:1fr;overflow:visible}
+ #studioWorkspace .p2-grid>*{max-height:none;overflow:visible}
+ #studioWorkspace .p2-stage-head{align-items:flex-start}
+ #studioWorkspace .p2-stage-head .p2-demo-note{display:none}
+}
+@media(max-width:420px){
+ #studioWorkspace .p2-brand h1{font-size:17px}
+ #studioWorkspace .p2-project-label small{display:none}
+ #studioWorkspace .p2-open-drawer{max-width:100px;white-space:normal;line-height:1.25}
+ #studioWorkspace .p2-stage-head p{font-size:10px}
+ #agentPanel.studio-mode{right:8px;bottom:130px;width:calc(100vw - 16px);max-height:68dvh}
+}
+
 </style>
 </head><body data-surface="home">
 <div class="shell">
@@ -276,7 +345,7 @@
 <div class="agent-hint" id="agentHint"><small>墨痕 · 轻提示</small><p>沿着眼前的线索，我们还可以发现更多。</p><button id="hintDismiss">先不打扰</button></div>
 <section class="agent-panel" id="agentPanel" aria-label="墨痕智能伙伴面板">
  <header class="agent-head"><div><strong>墨痕</strong><small>历史文化发现与创作伙伴 · HOME情境</small></div><button id="agentClose" aria-label="关闭">×</button></header>
- <div class="agent-body"><p>你可以围绕当前策展视角、聚焦卡片或某个问题继续探索。这里是全局服务主体的交互原型，不代表真实Agent已接入。</p><div class="context" id="agentContext">当前情境：HOME · 漫游全部</div></div>
+ <div class="agent-body"><p>你可以围绕当前策展视角、聚焦卡片或某个问题继续探索。这里是全局服务主体的交互原型，不代表真实Agent已接入。</p><div class="context" id="agentContext">当前情境：HOME · 漫游全部</div><div class="studio-chat-history" id="studioChatHistory" aria-label="当前项目的墨痕对话历史" hidden></div></div>
  <form class="agent-input" id="agentForm"><input id="agentQuestion" placeholder="你想从哪里继续？" autocomplete="off"><button type="submit">开始探索</button></form>
 </section>
 <script>
@@ -305,10 +374,10 @@ $('brandHome').onclick=e=>{e.preventDefault();nav('home')};
 $('returnHome').onclick=()=>nav('home');
 
 window.addEventListener('message',e=>{if(e.source!==homeWindow())return;if(e.data?.type==='CEI_NAV_EXP')openExp(e.data.query||'')});
-$('agentAnchor').onclick=()=>{$('agentPanel').classList.toggle('open');$('agentHint').classList.remove('open');setContext();if($('agentPanel').classList.contains('open'))$('agentQuestion').focus()};
+$('agentAnchor').onclick=()=>{$('agentPanel').classList.toggle('open');$('agentHint').classList.remove('open');if(document.body.dataset.surface==='studio')studioSetAgentContext();else setContext();if($('agentPanel').classList.contains('open'))$('agentQuestion').focus()};
 $('agentClose').onclick=()=>$('agentPanel').classList.remove('open');
 $('hintDismiss').onclick=()=>$('agentHint').classList.remove('open');
-$('agentForm').onsubmit=e=>{e.preventDefault();const q=$('agentQuestion').value.trim();if(!q)return;if(document.body.dataset.surface==='studio'){studioToast('墨痕已收到你的演示问题：'+q+'。未调用真实Agent服务。');$('studioResearchState').textContent='收到一条新的演示讨论';}else{try{homeWindow().CEI_HOME_EXTERNAL_QUESTION?.(q)}catch(err){}}$('agentPanel').classList.remove('open');$('agentQuestion').value='';};
+$('agentForm').onsubmit=e=>{e.preventDefault();const q=$('agentQuestion').value.trim();if(!q)return;if(document.body.dataset.surface==='studio'){studioAppendConversation("user",q);studioAppendConversation("assistant","已把这条补充纳入当前项目的演示对话脉络。实际模型分析与研究执行属于幕后能力；本原型只验证对话与舞台的职责分工，不调用真实Agent。");$('studioResearchState').textContent='收到一条新的演示讨论';}else{try{homeWindow().CEI_HOME_EXTERNAL_QUESTION?.(q)}catch(err){}}$('agentPanel').classList.remove('open');$('agentQuestion').value='';};
 
 
 const studioSteps=[["brief","委托"],["research","研究"],["insight","认识"],["create","创作"],["deliver","交付"]];
@@ -527,13 +596,31 @@ let studioProject="canal",studioStep="research",studioDrawerTab="assets",studioD
 function p2Active(){return p2Projects[studioProject];}
 function p2Esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function p2Status(status){const s=statusInfo[status]||statusInfo.HOLD;return '<span class="p2-status '+s[3]+'">'+s[0]+'</span>';}
+
+const studioConversationEntries=[{role:"assistant",kind:"assistant",text:"这里保留你的目标补充、澄清、讨论和重要决定。资料、证据、知识资产与作品正文由创作舞台管理。"}];
+function studioRenderConversation(){
+ const root=document.getElementById("studioChatHistory");if(!root)return;
+ root.innerHTML="";
+ studioConversationEntries.forEach(entry=>{const item=document.createElement("div");item.className="studio-chat-message "+(entry.kind||entry.role);item.textContent=entry.text;root.appendChild(item);});
+ root.scrollTop=root.scrollHeight;
+}
+function studioAppendConversation(role,text){
+ studioConversationEntries.push({role,kind:role,text});studioRenderConversation();
+}
+function studioRecordStageAction(action){
+ const labels={"save-brief":"你在创作舞台更新并保存了当前研究委托摘要。","begin-research":"你确认从当前委托进入研究阶段。","pause":"你在舞台暂停了当前演示研究任务。","continue":"你在舞台继续了当前演示研究任务。","cancel":"你在舞台取消了当前演示委托；已有成果仍保留。","choose-plan":"你在舞台选择了一个导演方案。","save-version":"你在舞台保存了一个新的演示作品修订。","restore-version":"你在舞台恢复到一个历史演示版本。","delivery-branch":"你在舞台检查了当前作品的交付资格分支。","return-research":"你决定返回研究阶段补充依据。"};
+ if(labels[action])studioAppendConversation("decision",labels[action]);
+}
+
 function p2Toast(message){const el=document.getElementById("p2Toast");if(!el)return;el.textContent=message;el.classList.add("is-visible");window.clearTimeout(window.__p2ToastTimer);window.__p2ToastTimer=window.setTimeout(()=>el.classList.remove("is-visible"),2500);}
 function studioToast(message){p2Toast(message);}
 function p2Context(){const p=p2Active(),stepName=studioSteps.find(x=>x[0]===studioStep)?.[1]||"研究";return "当前情境：Studio · "+p.title+" · "+stepName+" · "+(p.research.status||"项目");}
 function studioSetAgentContext(){
  const small=document.querySelector("#agentPanel .agent-head small"),ctx=document.getElementById("agentContext"),desc=document.querySelector("#agentPanel .agent-body p");
  if(small)small.textContent="全平台统一墨痕 · Studio项目情境";
- if(desc)desc.textContent="当前项目、阶段、主张、来源与作品上下文由Studio提供最小情境输入；本原型不连接真实Agent Runtime。";
+ if(desc)desc.textContent="对话用于目标补充、澄清、讨论与重要决定；项目资料、证据、资产和作品仍在创作舞台中查看与操作。此处为本地演示，不连接真实Agent Runtime。";
+ const panel=document.getElementById("agentPanel");if(panel)panel.classList.add("studio-mode");
+ const history=document.getElementById("studioChatHistory");if(history){history.hidden=false;studioRenderConversation();}
  if(ctx)ctx.textContent=p2Context();
 }
 function studioOpenAgent(){studioSetAgentContext();const anchor=document.getElementById("agentAnchor");if(anchor)anchor.click();}
@@ -644,7 +731,7 @@ function p2RenderStage(){
 function p2SetStep(step){
  if(!studioSteps.some(x=>x[0]===step))return;
  studioStep=step;p2RenderStage();
- document.getElementById("p2StageRoot").scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ document.getElementById("p2StageRoot").scrollTop=0;
 }
 function p2OpenDrawer(tab){
  studioDrawerReturn=document.activeElement;studioDrawerTab=tab||"assets";studioSelectedAsset=null;studioSelectedEvidence=null;studioSelectedSource=null;
@@ -795,7 +882,7 @@ document.getElementById("studioWorkspace").addEventListener("click",e=>{
  const step=e.target.closest("[data-step]");if(step){p2SetStep(step.dataset.step);return;}
  const segment=e.target.closest("[data-segment]");if(segment){studioSelectedSegment=Number(segment.dataset.segment);p2RenderStage();return;}
  const claim=e.target.closest("[data-claim]");if(claim){studioSelectedClaim=claim.dataset.claim;p2RenderStage();return;}
- const action=e.target.closest("[data-action]");if(action)p2HandleAction(action.dataset.action,action);
+ const action=e.target.closest("[data-action]");if(action){studioRecordStageAction(action.dataset.action);p2HandleAction(action.dataset.action,action);}
 });
 document.getElementById("studioWorkspace").addEventListener("input",e=>{
  if(e.target.id==="p2Editor"){const p=p2Active(),i=Number(e.target.dataset.segmentIndex);p.work.draftSegments=p.work.draftSegments||p2clone(p.work.segments);p.work.draftSegments[i].text=e.target.value;}
