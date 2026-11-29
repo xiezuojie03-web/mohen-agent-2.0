@@ -70,3 +70,10 @@ PDW-02仅承担Studio工作空间结构重构。其前置为PDW-00完成及PDW-0
 - [MAB UI反向工程审计与产品完整性评估 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_UI反向工程审计与产品完整性评估_20261126_V1.0.md)。
 - [MAB施工计划 V1.15](tasks/implementation/MAB/PLAN.md)是唯一施工计划；tasks/implementation/MAB/progress.md记录追加式执行证据。
 - 2026-11-28 Owner反馈后补强：修复全局导航事件绑定；移除顶部“体验轻提示”，将其归位为墨痕呈现状态；把墨痕状态分为呈现、交互、任务三个独立状态轴及用户控制偏好。最新原型与正式入口已更新，等待Owner复验；真实浏览器验收仍NOT_RUN。
+
+
+## PDW-01 HOME视觉统一校准（2026-11-29）
+- V0.1被Owner指出存在外层全局导航/页尾与内嵌HOME深色旧视觉两套风格断层，不作为视觉统一完成稿。
+- 当前预览基线改为V0.2：`tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.2.html`。
+- V0.2保留CEI V1.8.3横向策展结构与EXP上下文交接；统一HOME舞台、卡片、浮层、控件和全局框架的浅纸/浅青灰/青绿视觉语言，并隐藏重复的内嵌导航及墨痕入口。
+- 状态：`V0.2_SOURCE_UPDATED / STATIC_SOURCE_CHECK_PASS / OWNER_VISUAL_REVIEW_REQUIRED / BROWSER_VALIDATION_NOT_RUN`。尚未完成真实浏览器、多视口及辅助技术验收；不代表生产页面集成或施工授权。
