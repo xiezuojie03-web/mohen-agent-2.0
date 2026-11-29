@@ -262,6 +262,10 @@
  <span id="studioResearchState" hidden>Studio演示情境</span>
 </section>
 
+<section class="exp-overlay" id="expOverlay" aria-label="探索与其他工作面" aria-modal="true" role="dialog">
+ <div class="exp-card"><div class="exp-kicker">MOHEN · DISCOVERY SPACE</div><h2 id="expTitle">继续发现</h2><p id="handoffSummary">从HOME的历史线索继续探索。</p><div class="exp-actions"><button class="p2-button secondary" id="returnHome" type="button">返回首页</button></div></div>
+</section>
+
 </main>
 <footer class="global-footer"><strong>墨痕</strong><span>在广阔的历史知识中，探寻当下生活的乐趣与意义</span><div class="footer-links"><a href="#about">关于墨痕</a><a href="#sources">来源与使用说明</a><a href="#privacy">隐私说明</a></div></footer>
 <nav class="mobile-nav" aria-label="移动端主导航"><button class="active" data-nav="home"><span>⌂</span>首页</button><button data-nav="explore"><span>⌕</span>探索</button><button data-nav="watch"><span>▷</span>观看</button><button data-nav="studio"><span>✎</span>创作</button><button data-nav="my"><span>◉</span>我的</button></nav>
@@ -284,12 +288,20 @@ function captureAnchor(){try{return homeWindow().CEI_HOME_CAPTURE?.()||null}catc
 function currentCard(anchor){if(!anchor?.focus)return null;try{return homeWindow().document.querySelector('.story[data-id="'+CSS.escape(anchor.focus)+'"]')}catch(e){return null}}
 function setContext(){const a=captureAnchor();const card=currentCard(a);$('agentContext').textContent='当前情境：HOME · '+(a?.group||'漫游全部')+(card?' · '+(card.querySelector('h3')?.textContent||a.focus):'');}
 function openExp(query=''){returnAnchor=captureAnchor();try{homeWindow().CEI_HOME_PAUSE?.()}catch(e){};const params=new URLSearchParams(query);const title=params.get('title')||params.get('question')||'继续深入这条历史线索';$('expTitle').textContent=title;lastHandoff={anchor:returnAnchor,query,cardId:params.get('id')||returnAnchor?.focus||null,question:params.get('question')||returnAnchor?.question||''};$('handoffSummary').textContent='发现视角：'+(returnAnchor?.group||'all')+'；聚焦对象：'+(lastHandoff.cardId||'未指定')+'；问题：'+(lastHandoff.question||'尚未提出')+'；横向位置：'+(Math.round(returnAnchor?.phase||0))+'px。';$('expOverlay').classList.add('open');}
-function closeExp(restore=true){$('expOverlay').classList.remove('open');if(restore&&returnAnchor){try{homeWindow().CEI_HOME_RESTORE?.(returnAnchor)}catch(e){}}}
-function nav(target){document.querySelectorAll("[data-nav]").forEach(x=>{const active=x.dataset.nav===target;x.classList.toggle("active",active);if(active)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});if(target==='home'){closeExp(true);$('agentPanel').classList.remove('open');$('newHome').style.display='';document.body.dataset.surface='home';$('homeFrame').classList.remove('is-hidden');$('studioWorkspace').classList.remove('is-active');return}if(target==='studio'){closeExp(false);$('expOverlay').classList.remove('open');$('newHome').style.display='';document.body.dataset.surface='studio';$('homeFrame').classList.add('is-hidden');$('studioWorkspace').classList.add('is-active');studioSetAgentContext();return}if(target==='explore'){document.body.dataset.surface='home';$('homeFrame').classList.remove('is-hidden');$('studioWorkspace').classList.remove('is-active');openExp('entry=free');return}document.body.dataset.surface='home';$('homeFrame').classList.remove('is-hidden');$('studioWorkspace').classList.remove('is-active');const names={watch:'观看',admin:'管理',my:'我的墨痕'};$('expTitle').textContent=names[target]||'全局工作面';$('handoffSummary').textContent='此工作面在本次PDW-02原型中保留统一导航入口，不模拟其业务功能。';$('returnHome').textContent='返回HOME';$('newHome').style.display='none';$('expOverlay').classList.add('open');}
+function closeExp(restore=true){$('expOverlay')?.classList.remove('open');if(restore&&returnAnchor){try{homeWindow().CEI_HOME_RESTORE?.(returnAnchor)}catch(e){}}}
+function nav(target){
+ document.querySelectorAll("[data-nav]").forEach(x=>{const active=x.dataset.nav===target;x.classList.toggle("active",active);if(active)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
+ const studio=$("studioWorkspace"),home=$("homeFrame"),overlay=$("expOverlay");
+ if(target==="home"){closeExp(true);$("agentPanel")?.classList.remove("open");document.body.dataset.surface="home";home?.classList.remove("is-hidden");studio?.classList.remove("is-active");return;}
+ if(target==="studio"){closeExp(false);$("agentPanel")?.classList.remove("open");document.body.dataset.surface="studio";home?.classList.add("is-hidden");studio?.classList.add("is-active");studioSetAgentContext();return;}
+ if(target==="explore"){document.body.dataset.surface="explore";home?.classList.remove("is-hidden");studio?.classList.remove("is-active");openExp("entry=free");return;}
+ document.body.dataset.surface=target;home?.classList.add("is-hidden");studio?.classList.remove("is-active");
+ const names={watch:"观看",admin:"管理",my:"我的墨痕"};$("expTitle").textContent=names[target]||"全局工作面";$("handoffSummary").textContent="此工作面在本次PDW-02原型中保留统一导航入口，不模拟其业务功能。";overlay?.classList.add("open");
+}
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(x=>{x.classList.toggle('active',x.dataset.nav===b.dataset.nav);if(x.dataset.nav===b.dataset.nav)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});nav(b.dataset.nav)}));
 $('brandHome').onclick=e=>{e.preventDefault();nav('home')};
-$('returnHome').onclick=()=>{closeExp(true);$('newHome').style.display='';document.querySelectorAll('[data-nav]').forEach(x=>{x.classList.toggle('active',x.dataset.nav==='home');if(x.dataset.nav==='home')x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})};
-$('newHome').onclick=()=>{closeExp(false);try{homeWindow().CEI_HOME_RESTORE?.({group:'all',phase:0,focus:null,question:''})}catch(e){}};
+$('returnHome').onclick=()=>nav('home');
+
 window.addEventListener('message',e=>{if(e.source!==homeWindow())return;if(e.data?.type==='CEI_NAV_EXP')openExp(e.data.query||'')});
 $('agentAnchor').onclick=()=>{$('agentPanel').classList.toggle('open');$('agentHint').classList.remove('open');setContext();if($('agentPanel').classList.contains('open'))$('agentQuestion').focus()};
 $('agentClose').onclick=()=>$('agentPanel').classList.remove('open');
