@@ -809,3 +809,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **文件更新：** R2报告Owner审阅与自检收口记录提交 `81492b4d1273525e2cbd0487c928db6a19c0a053`；PDW-04入口§15.5提交 `1d4f0822b6bd1c16b66ea8ebe8fc55fa950c8662`；CURRENT同步提交 `f11375508d354bba5e1a3ebbfc032de2e99b4978`。
 - **最终状态：** `R2_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_ACCEPTED / CLOSED`。
 - **阶段门：** R3/R4/R5继续保持 `NOT_STARTED`。本次未启动后续任务、未制作原型、未修改生产工程。等待Owner另行明确授权。
+
+
+---
+
+## 2026-11-30｜PDW-04 R3 Admin治理工作面信息架构与功能组织设计完成
+
+- **执行基线：** xiezuojie03-web/mohen-agent-2.0 main；起始HEAD `f39b4321a8a438ae09e7a249a6abbc4a0bd2f5eb`；MAB PLAN V1.19；R2已由Owner审核签收。
+- **R3盘查：** 以AdminWorkbench当前main源码为基线，完整盘查九个既有工作区；核验KnowledgeAssetInspector、knowledge-asset-view、ExecutionReadiness、用户/状态/ACL/撤权/发布/metrics API和相关Reviewer/发布/会话服务。区分已实现、部分实现、仅占位、未发现和未验证。
+- **架构成果：** 完成Admin治理总览、统一待治理工作、作品治理、知识资产治理、用户与权限治理、质控与治理规则、治理记录、平台运行的整体信息架构；建立对象/任务/规则/记录四类身份、模块职责和跨域导航跳转关系。
+- **三域组织：** 作品治理整合原资格审核、作品审核和发布管理；知识资产治理独立保留并补足资产审核/存档、来源证据、权利、引用与影响复核；用户与权限治理整合账号、角色、项目授权、会话和审计。
+- **治理边界：** 明确机器硬约束阻断与语义/史实风险提示；机器检查不等于事实正确、专业资格或发布授权；Reviewer与专业Gate分离；Owner决策与日常Admin权限分离；跨项目访问必须显式授权。
+- **六条路径：** 完成作品投稿审核、退回修订复审、资产独立审核存档、资产变更影响复核、角色/项目权限变更、治理记录追溯六条路径及异常处理。
+- **可视化需求：** 完成治理态势、任务积压、机器Finding、人工决定、作品版本/资产依赖、权利范围、权限变更、审计时间线和未知风险的信息需求表。
+- **交付文件：** 新增 `tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md`，提交 `1c59b1aecabcae05abedc23efc57e5e58a43e68b`。
+- **自检：** `R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。浏览器、数据库函数/RLS和生产端到端未运行；统一治理队列、机器质控报告、资产审核/存档、完整影响分析、项目Grant和统一审计等尚未实现或未证实。
+- **状态同步：** PDW-04正式入口§16、CURRENT.md及本progress同步R3实际完成状态。R4/R5保持NOT_STARTED。
+- **范围保护：** 未制作HTML原型；未修改生产代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/专业Gate/Runner/Registry/CI/部署；未修改PDW-00至PDW-03签收成果。
+- **下一步：** 等待Owner审核R3，不自动启动R4/R5。
