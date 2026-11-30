@@ -732,6 +732,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **全局依赖：** 当前main根布局只挂GlobalNav；GlobalFooter、MobilePrimaryNav、MohenHost尚未实现，GlobalNav的HOME显示/导航顺序仍与PDW-00最终规范有差异。列为PDW-00阶段B/C依赖，不由EXP另建。
 - **EXP实际缺口：** ExploreWorkbench只在本地持有sessionId/question/answer；query API只调用runResearch(question)，没有连续focus/trail/branch上下文和路径receipt；session schema/API不能恢复完整Focus/Trail/Branch；return API只识别WATCH work_id，HOME return anchor未实现；ExplorePresentation是局部叙事/提问呈现，不是全局墨痕宿主。
 - **可复用能力：** research/runResearch、read-model-bridge、四类evidence-aware-replan、冻结主题experience-runtime、surface-eligibility/composition-recipes均保留为局部能力；不将其夸大为通用探索导演。
+- **补充发现H13：** /api/explore/sessions/[id]/insight-views调用generateInsightView，以检索材料驱动LLM生成关系图；当前edge.source仅为文本，缺少稳定evidence/source ID回链和端点/出处校验。仅作为候选预览，不得作为已核验历史关系；阶段B/C补齐证据链与测试。
 - **五层最终自检：** 设计规范PASS；组件/行为契约PASS；设计—工程映射PASS_WITH_LIMITATIONS；唯一HTML原型PASS（未修改）；工程实施与验收PASS_WITH_LIMITATIONS。14项方法论一致性PASS_WITH_LIMITATIONS。
 - **未运行/未实施：** 23项验收规格已完成但执行NOT_RUN；Vitest/Playwright、浏览器/多视口/键盘/读屏、真实Agent/ContextEnvelope/数据库/RLS/权利端到端NOT_RUN；Candidate服务、完整路径持久化、receipt/checkpoint、全局MohenHost NOT_IMPLEMENTED。
 - **范围保护：** 未修改PLAN、PDW-00/01/02正式成果、唯一EXP原型、业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未启动阶段B/C、PDW-04/05。
