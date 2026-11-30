@@ -53,7 +53,7 @@
 - **生产缺口：** 全局MohenHost/ContextEnvelope、Candidate服务、完整Focus/Transition/Trail/Branch持久化、焦点证据原子同步、幂等receipt、恢复checkpoint及HOME生产return anchor尚未实现或验证；既有Jinze Runtime/四类意图不等同开放式探索导演。
 - **NOT_RUN：** 本轮未运行Vitest/Playwright、新增23项验收用例、真实浏览器、多视口、键盘/读屏、真实Agent、数据库/RLS/权利及端到端。未把这些标记为PASS。
 - **PDW-03关闭批次工程边界（历史记录）：** 当时未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格，且未启动PDW-04/05；PDW-04随后已按PLAN顺序启动R0/R1，当前状态见下方PDW-04条目。
-- **PDW-04 Admin：** `R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_ACCEPTED / CLOSED / R3_NOT_STARTED / IMPLEMENTATION_NOT_STARTED`。R2治理对象与业务关系报告已写入 `tasks/implementation/PDW/PDW-04_R2_治理对象与业务关系梳理_V0.1.md`；完成三域对象盘查、机器/人工/Gate/Reviewer/Operator/Owner责任边界、治理关系图、六个场景及可视化信息需求。仅静态源码核验，数据库/RLS/浏览器运行仍NOT_RUN/NOT_VERIFIED。R3未启动，等待Owner审核R2。唯一正式入口见 `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md` §15。
+- **PDW-04 Admin：** `R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING / R4_NOT_STARTED / R5_NOT_STARTED / IMPLEMENTATION_NOT_STARTED`。R2已完成并经Owner审核签收；R3正式报告 `tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md` 已提交main，完成九工作区功能盘查、整体信息架构、三域功能架构、机器/人工治理组织、角色权限矩阵、六条治理路径及可视化信息需求。R3仅完成信息架构设计，不含HTML原型或工程施工；真实浏览器、数据库/RLS及生产端到端仍NOT_RUN/NOT_VERIFIED。唯一正式入口见 `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md` §16。
 - **PDW-05个人空间：** `NOT_STARTED`。依赖PDW-04 CLOSED / OWNER_APPROVED，继续等待。
 ## 2. PDW统一施工阶段门与M5独立边界
 
