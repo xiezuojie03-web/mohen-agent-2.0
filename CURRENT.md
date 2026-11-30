@@ -270,7 +270,7 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 
 ## PDW-04｜Admin完整治理工作面设计（2026-11-30最新状态）
 
-**当前状态：** R5_OWNER_ACCEPTED / R5_CLOSED / R6_COMPLETE / R7_IN_PROGRESS / ADMIN_IMPLEMENTATION_NOT_STARTED。
+**当前状态：** CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED。
 
 - 唯一正式入口：`tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`。
 - R3正式报告：`tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md` V0.5。
@@ -278,8 +278,21 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - R5正式报告：`tasks/implementation/PDW/PDW-04_R5_Admin完整HTML交互原型制作与体验验收报告_V0.1.md`；Owner签收状态R5_CLOSED。
 - R5唯一HTML：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`；Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`。
 - R6报告：`tasks/implementation/PDW/PDW-04_R6_Admin设计工程映射与技术差距审查报告_V0.1.md`；自检`TECHNICAL_SELF_CHECK_PASS_WITH_LIMITATIONS`；提交`93da4b40871a5efdce62f5686aaf1eec622cde98`。
-- R7：尚未完成；不得提前标记PDW-04 CLOSED。
+- R7报告：`tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`；R7_COMPLETE / FIVE_LAYER_SELF_CHECK_PASS_WITH_LIMITATIONS；提交`f93c77fe07088ee6b3381e3cdaf60e00c415c023`。
 - 浏览器验收：`NOT_TESTED`，按Owner裁决不执行。
 - 生产Admin UI/API/Schema/RLS/权限/Agent Runtime未修改；阶段B/C、PDW-05均未启动。
 
-下一步唯一任务：完成R7五层交付自检、同步正式入口/CURRENT/progress并回读main后，关闭PDW-04并停止等待Owner指令。
+**最终状态：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`。R5已签收，R6/R7完成，五层交付全部通过（第三/第五层保留已披露工程限制）。浏览器NOT_TESTED；生产Admin工程未启动。PDW-04正式关闭后停止，等待Owner指令；不得自动启动PDW-05、阶段B或阶段C。
+
+
+## PDW-04｜最终关闭状态（2026-11-30）
+
+**正式状态：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`。
+
+- R5：`R5_OWNER_ACCEPTED / R5_CLOSED`；唯一HTML Blob `1479f99adb2ef4eb880804d30a13a026b1b309c5`。
+- R6：`R6_COMPLETE / TECHNICAL_SELF_CHECK_PASS_WITH_LIMITATIONS`；报告`tasks/implementation/PDW/PDW-04_R6_Admin设计工程映射与技术差距审查报告_V0.1.md`。
+- R7：`R7_COMPLETE / FIVE_LAYER_SELF_CHECK_PASS_WITH_LIMITATIONS`；报告`tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`。
+- 五层交付：全部完成；真实浏览器验收`NOT_TESTED`，按Owner裁决不执行。
+- 生产Admin工程：未启动；无生产UI/API/Schema/RLS/权限/Agent Runtime变更。
+- 下一工作包顺序按PLAN为PDW-05，但本次未授权启动；阶段B需PDW-00至PDW-05全部签收，阶段C另需Owner明确授权。
+- **停止点：PDW-04正式收口，等待Owner下一步指令。**
