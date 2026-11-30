@@ -3,7 +3,7 @@
 > 正式入口编号：PDW-04-20261130-01  
 > 文件版本：V0.1  
 > 核验日期：2026-11-30  
-> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_ACCEPTED / R3-S1_COMPLETED / R3-S2_COMPLETED / R3-S3_COMPLETED / R3-S4_COMPLETED / R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_NOT_REQUIRED / R4_NOT_STARTED / R5_NOT_STARTED / IMPLEMENTATION_NOT_STARTED  
+> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_ACCEPTED / R3-S1_COMPLETED / R3-S2_COMPLETED / R3-S3_COMPLETED / R3-S4_COMPLETED / R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_NOT_REQUIRED / R4_COMPLETED / R5_EXECUTION_COMPLETE / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19  
 > 适用仓库：xiezuojie03-web/mohen-agent-2.0，唯一分支 main  
 > 本文件效力：PDW-04唯一正式入口，连续记录R0—R3正式状态与交付索引。各阶段具体成果以对应报告为准；后续阶段必须服从PLAN §6.1.1—§6.1.2及Owner阶段门。
@@ -772,3 +772,17 @@ Owner要求进一步调整顶部导航左侧“墨痕”品牌字标颜色，使
 - 继承范围：HOME、Studio、EXP、Admin、WATCH、个人空间及后续页面共享同一全局规则；页面专项不得各自复制或覆盖全局底座。
 - 当前R5整合原型已更新共享Header品牌字标颜色；本次未修改PDW-00原始可操作HTML或生产工程。
 - 验收边界：源码静态检查可执行；真实浏览器视觉验证按Owner裁决不执行，实际渲染标记 NOT_TESTED。
+
+
+### 19.8 R5最终执行收口与Owner审核门（2026-11-30）
+
+- **最新唯一原型：** `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`。
+- **最新原型提交：** `9cd7c757f69570f9fc718304e87722d695c29ba1`；**Blob SHA：** `e78af753f66d48291e10652d1c95914d3ac56e61`。
+- **本轮完成：** Owner Release Confirmation独立记录（绑定精确作品修订/快照、证据/资产引用、Owner、时间和权利范围，且不生成ReviewerDecision）；发布前置复核门；已发布精确修订撤回及撤回记录；任务状态/创建时间/更新时间/协作者；QualityReport聚合展示；治理记录原始来源与载荷回查。
+- **模拟交互回归：** 六条核心治理路径在模拟DOM宿主中6/6完成；Owner自创作品路径先形成独立责任记录，再完成发布前置复核，最后生成模拟发布回执；普通Creator不能使用Owner自创作品确认路径；未发布作品撤回被阻断。
+- **静态自检：** Admin内联脚本语法PASS；八工作区、四队列、六路径、全局父壳与唯一墨痕宿主、桌面/平板/手机CSS空间规则、品牌字标Token与无下划线规则、减少动态偏好规则均PASS。详细检查结果见R5报告§18。
+- **范围保护：** 本轮只修改R5唯一HTML原型和正式报告/入口/CURRENT状态记录；未修改生产Admin UI/API、Schema/RLS、权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署及PDW-00至PDW-03已签收原始资产。
+- **浏览器边界：** 按Owner裁决不执行真实浏览器验收。真实渲染、触屏、实际键盘焦点、浏览器控制台保持`NOT_TESTED`，不宣称运行PASS。
+- **当前状态：** `R5_EXECUTION_COMPLETE / STATIC_AND_SIMULATION_CHECK_PASS / OWNER_REVIEW_PENDING`。R5尚未由Owner签收，不能标记CLOSED。
+- **下一步唯一动作：** Owner审核最新整合HTML原型。审核签收前停止，不启动R6、PDW-05、阶段B、阶段C或Admin生产工程施工。
+- **正式报告：** `tasks/implementation/PDW/PDW-04_R5_Admin完整HTML交互原型制作与体验验收报告_V0.1.md` §18。
