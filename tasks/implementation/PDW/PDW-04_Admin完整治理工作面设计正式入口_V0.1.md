@@ -3,7 +3,7 @@
 > 正式入口编号：PDW-04-20261130-01  
 > 文件版本：V0.1  
 > 核验日期：2026-11-30  
-> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_ACCEPTED / R3_COMPLETE / R4_COMPLETED / R5_OWNER_ACCEPTED / R5_CLOSED / R6_COMPLETE / R7_IN_PROGRESS / IMPLEMENTATION_NOT_STARTED  
+> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_ACCEPTED / R3_COMPLETE / R4_COMPLETED / R5_OWNER_ACCEPTED / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19  
 > 适用仓库：xiezuojie03-web/mohen-agent-2.0，唯一分支 main  
 > 本文件效力：PDW-04唯一正式入口，连续记录R0—R3正式状态与交付索引。各阶段具体成果以对应报告为准；后续阶段必须服从PLAN §6.1.1—§6.1.2及Owner阶段门。
@@ -830,3 +830,38 @@ Owner已明确签收R5最新整合HTML交互原型，当前状态正式修正为
 ### 20.3 当前阶段门
 
 R5已关闭；R6已完成；R7五层交付自检进行中。R7完成后才可将PDW-04整体标记`CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS`。本阶段不授权Admin生产施工，不启动PDW-05、阶段B或阶段C。
+
+
+---
+
+## 21｜R7五层交付自检与PDW-04正式关闭回执（2026-11-30）
+
+### 21.1 R7交付
+
+- 唯一R7报告：`tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`。
+- R7报告创建提交：`f93c77fe07088ee6b3381e3cdaf60e00c415c023`。
+- 五层结果：第一层设计规范PASS；第二层组件与行为契约PASS；第三层设计—工程映射PASS_WITH_LIMITATIONS；第四层可操作HTML原型PASS（真实浏览器NOT_TESTED）；第五层工程实施与验收准备PASS_WITH_LIMITATIONS。
+- 全局一致性、R3—R6成果追溯、范围保护和未验证事项披露均通过执行方自检。
+- R7状态：`R7_COMPLETE / FIVE_LAYER_SELF_CHECK_PASS_WITH_LIMITATIONS`。
+
+### 21.2 PDW-04最终状态
+
+**PDW-04正式关闭。**
+
+`CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`
+
+- R5：`R5_OWNER_ACCEPTED / R5_CLOSED`。
+- R6：`R6_COMPLETE / TECHNICAL_SELF_CHECK_PASS_WITH_LIMITATIONS`。
+- R7：`R7_COMPLETE / FIVE_LAYER_SELF_CHECK_PASS_WITH_LIMITATIONS`。
+- R5唯一HTML Blob SHA：`1479f99adb2ef4eb880804d30a13a026b1b309c5`。
+- 真实浏览器：`NOT_TESTED`，按Owner裁决不执行。
+- 生产Admin工程：未启动；未修改生产UI/API/Schema/RLS/权限/Agent Runtime/生产数据。
+- 未启动PDW-05、阶段B或阶段C。
+
+### 21.3 遗留项和后续阶段门
+
+统一GovernanceTask、Owner Release Confirmation正式服务、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、完整Membership/Grant/Invite、跨域AuditEvent、全局墨痕生产Host及平台健康监控等工程差距已在R6/R7报告登记，归入未来阶段B统一工程交接审查与阶段C经授权后的施工范围；它们不构成PDW-04设计关闭阻塞。
+
+按PLAN V1.19 §6.1.2，PDW-04关闭后下一工作包顺序为PDW-05，但本次授权不包含PDW-05。阶段B须等待PDW-00至PDW-05全部完成并逐包签收；阶段C须阶段B完成、Owner签署统一实施基线并另行明确授权。
+
+**最终停止：** PDW-04已正式收口。执行方停止，不自动启动PDW-05、阶段B或阶段C，等待Owner下一步指令。
