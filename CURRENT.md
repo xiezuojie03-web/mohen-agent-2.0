@@ -43,9 +43,17 @@
 
 ### PDW-03—PDW-05
 
-- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / R4_COMPLETE / G2_PASS / R5_IN_PROGRESS / V0.2_WITHDRAWN_FROM_REVIEW / INTEGRATED_PARENT_SHELL / V0.1_READY_FOR_OWNER_REVIEW / STATIC_DESIGN_CHECK_PASS / G3_PENDING`。R0—R4及G0—G2保持原完成状态。旧独立V0.2已撤回验收；最新原型已在PDW-02已签收统一父壳内增量加入EXP，原样保留HOME srcdoc和Studio工作面，复用唯一全局墨痕宿主。Owner真实浏览器体验验收待进行；G3保持PENDING。详见PDW-03正式入口§17.12。
-- **PDW-04 Admin、PDW-05个人空间：** `NOT_STARTED`。继续严格按PDW-03→PDW-04→PDW-05顺序推进。
-
+- **PDW-03 EXP：** \`R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED\`。R5效果由Owner验收通过、执行方自检通过、G3 PASS；R6探索导演设计—工程映射完成；R7按PLAN V1.19 §6.1.1完成五层交付自检，整体为PASS_WITH_LIMITATIONS。Owner最终签收尚未取得，因此PDW-03整体尚未CLOSED。
+- **唯一正式入口：** [PDW-03 EXP正式入口](tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md)，最新状态与R6/R7结果见§17.20。
+- **R6/R7正式报告：** [探索导演设计—工程映射与五层交付自检报告V0.1](tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md)。
+- **唯一EXP原型：** [PDW-03统一父壳EXP整合HTML](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html)，Blob SHA \`011c60885544429c822c7e52d212a1feeb2087f9\`。本轮未修改、不创建平行原型。
+- **方法论：** EXP探索导演机制（Exploration Direction Framework）；技术实现层为动态探索路径编排器（Exploration Orchestrator）。采用当前情境、机会识别、路径编排、舞台响应四层协同；不复制Studio五阶段、不新增EXP专属Agent。
+- **R6交付：** ContextEnvelope/ExplorationContext、12元素×10意图矩阵、候选生成/排序/去重/UNKNOWN/冲突规则、八类状态对象与持久化边界、证据同步、事件/幂等/恢复、双组件职责、15项设计—工程映射、23项验收规格。
+- **R7自检：** 五层交付分别为PASS、PASS、PASS_WITH_LIMITATIONS、PASS（原型基线保持）、PASS_WITH_LIMITATIONS；方法论14项一致性审查PASS_WITH_LIMITATIONS。
+- **生产缺口：** 全局MohenHost/ContextEnvelope、Candidate服务、完整Focus/Transition/Trail/Branch持久化、焦点证据原子同步、幂等receipt、恢复checkpoint及HOME生产return anchor尚未实现或验证；既有Jinze Runtime/四类意图不等同开放式探索导演。
+- **NOT_RUN：** 本轮未运行Vitest/Playwright、新增23项验收用例、真实浏览器、多视口、键盘/读屏、真实Agent、数据库/RLS/权利及端到端。未把这些标记为PASS。
+- **工程边界：** 未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格；未启动阶段B/C、PDW-04/05。
+- **PDW-04 Admin、PDW-05个人空间：** \`NOT_STARTED\`。仍须等待PDW-03 Owner最终签收，按PLAN §6唯一顺序推进。
 ## 2. PDW统一施工阶段门与M5独立边界
 
 - **阶段A（当前）：** PDW-00至PDW-05按顺序完成设计和五层交接准备；单包状态达到`DESIGN_COMPLETE / HANDOFF_READY / IMPLEMENTATION_NOT_STARTED`后继续下一包设计，不启动对应专项代码施工。
@@ -64,14 +72,12 @@
 
 ## 4. 下一步唯一任务
 
-**当前唯一任务：PDW-03 R5｜Owner真实浏览器体验验收与集中反馈。**
+**当前任务：Owner审阅PDW-03 R6/R7设计交接成果并作最终签收。**
 
-- **前置条件：** PDW-00、PDW-01、PDW-02均已完成设计签收；PDW-02正式入口V1.1 §31为关闭依据。
-- **上位标准：** [MAB施工计划V1.19](tasks/implementation/MAB/PLAN.md) §6.1.1五层交付契约、§6.1.2阶段A/B/C门禁及§6中PDW-03工作包定义。
-- **PDW-03责任边界：** EXP采用“探索视觉舞台 + 全局墨痕体验组件”双组件；舞台及二级组件必须围绕探索过程独立设计，不移植Studio创作流程，不新增EXP专属Agent，不修改全局墨痕标准。
-- **当前原型：** [PDW-03 EXP统一父壳整合原型V0.1](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html)，正式入口§17.12为当前依据。
-- **M5边界：** WATCH仍归M5既有合同和授权，不新增WATCH工作包；PDW-03不得改变WATCH或Studio既有业务合同。
-
+- R6/R7执行方自检已完成；正式报告见PDW-03入口§17.20及专项报告。
+- Owner签收前，PDW-03状态保持\`DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED\`，不得标记CLOSED或OWNER_APPROVED。
+- Owner签收后，按PLAN V1.19 §6.1.2进入PDW-04设计；仍不得直接进入阶段B/C。阶段B须等待PDW-00至PDW-05全部逐包签收，阶段C须另行取得Owner统一施工授权。
+- M5既有业务合同及必要阻断修复继续按其原授权执行；本次PDW-03不改变其范围。
 ## 5. 既有历史审计入口
 
 - [MAB工程全面审计报告 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_工程全面审计报告_20261126_V1.0.md)。
