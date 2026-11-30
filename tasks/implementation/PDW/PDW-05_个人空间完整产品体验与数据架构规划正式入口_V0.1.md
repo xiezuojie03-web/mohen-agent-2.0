@@ -121,3 +121,22 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 - **当前状态：** `R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED`。R3原型交付后停止，等待Owner浏览器验收；未启动设计—工程映射、阶段B或阶段C。
 
 - **R3交付映射与原型自检报告：** [PDW-05 R3交付映射与原型自检报告V0.1](PDW-05_R3_交付映射与原型自检报告_V0.1.md)，提交 `7822cbbf8e5b3e04858b78b9124f0e66ec597080`。包含设计要求—页面—交互映射、模拟与真实能力差异、运行说明、静态自检和Owner停止点。
+
+
+## 8. R3正式交付文件与直接下载索引（2026-12-01补齐）
+
+R3全部正式交付物统一以GitHub main为唯一归档位置。以下Raw链接直接返回文件原文，可用于下载；GitHub文件页用于在线查看。文件位置不再作为唯一交付方式。
+
+| R3交付物 | GitHub文件页（查看） | Raw（直接下载） |
+|---|---|---|
+| R3第一步：GitHub main正式基线核验报告V0.1 | [查看报告](https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/main/tasks/implementation/PDW/PDW-05_R3_GitHub_main正式基线核验报告_V0.1.md) | [直接下载Markdown](https://raw.githubusercontent.com/xiezuojie03-web/mohen-agent-2.0/main/tasks/implementation/PDW/PDW-05_R3_GitHub_main正式基线核验报告_V0.1.md) |
+| R3第二步：个人空间视觉信息表达设计报告V0.1 | [查看报告](https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/main/tasks/implementation/PDW/PDW-05_R3_个人空间视觉信息表达设计报告_V0.1.md) | [直接下载Markdown](https://raw.githubusercontent.com/xiezuojie03-web/mohen-agent-2.0/main/tasks/implementation/PDW/PDW-05_R3_个人空间视觉信息表达设计报告_V0.1.md) |
+| R3唯一HTML交互原型V0.1 | [查看原型源码](https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/main/tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-05_个人空间_R3_V0.1.html) | [直接下载HTML](https://raw.githubusercontent.com/xiezuojie03-web/mohen-agent-2.0/main/tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-05_个人空间_R3_V0.1.html) |
+| R3交付映射与原型自检报告V0.1 | [查看报告](https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/main/tasks/implementation/PDW/PDW-05_R3_交付映射与原型自检报告_V0.1.md) | [直接下载Markdown](https://raw.githubusercontent.com/xiezuojie03-web/mohen-agent-2.0/main/tasks/implementation/PDW/PDW-05_R3_交付映射与原型自检报告_V0.1.md) |
+
+### 8.1 R3交付完整性与验证边界
+
+- R3第一步基线核验报告此前仅存在于对话，本次已补齐为正式Markdown文件并提交main；报告保留当时HEAD `c3ae42be96449dff6c63efb64288912d3a7a04bc` 与原始核验限制，不以当前HEAD替换历史基线。
+- 视觉设计报告、HTML原型、交付映射与自检报告均为独立正式文件，以上链接均指向main。
+- HTML原型已完成静态自检，但真实浏览器验收仍为 `NOT_TESTED`；不得将Raw下载可用或静态检查通过解释为浏览器验收通过。
+- 当前唯一停止点仍为Owner浏览器体验与签收。签收前不得启动设计—工程映射、PDW-05后续阶段、阶段B或阶段C。
