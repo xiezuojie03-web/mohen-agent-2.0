@@ -119,3 +119,5 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 - **浏览器验收：** NOT_TESTED。浏览器自动化未能启动（执行服务额度不足），未因此重试；当前不能声称实际浏览器渲染、点击、多视口、键盘或触屏验收通过。Owner仍需在浏览器实际体验并签收。
 - **工程边界：** 未修改生产UI/API/数据库Schema/RLS/权限/Agent Runtime/生产数据；未实施真实跨模块恢复；WATCH进度API接线、EXP跨用户隔离、真实授权执行仍按R2差距记录。
 - **当前状态：** `R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED`。R3原型交付后停止，等待Owner浏览器验收；未启动设计—工程映射、阶段B或阶段C。
+
+- **R3交付映射与原型自检报告：** [PDW-05 R3交付映射与原型自检报告V0.1](PDW-05_R3_交付映射与原型自检报告_V0.1.md)，提交 `7822cbbf8e5b3e04858b78b9124f0e66ec597080`。包含设计要求—页面—交互映射、模拟与真实能力差异、运行说明、静态自检和Owner停止点。
