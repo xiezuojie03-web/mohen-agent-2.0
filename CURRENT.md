@@ -82,5 +82,12 @@
 
 ## PDW-01正式关闭状态（2026-11-29）
 
-PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交付材料由执行方自检PASS。V0.3为唯一交付原型，V0.1/V0.2仅作历史。浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细记录见PDW-01正式入口V1.5 §27。PDW-02现已正式关闭；PDW-03 EXP当前为IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_READY；R4双组件协同合同已归档，下一步唯一任务为R5真实主题双组件验证与唯一完整HTML原型制作；HOME施工仍冻结。
+PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交付材料由执行方自检PASS。V0.3为唯一交付原型，V0.1/V0.2仅作历史。浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细记录见PDW-01正式入口V1.5 §27。PDW-02现已正式关闭；PDW-03 EXP当前为IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_IN_PROGRESS / THEME_SELECTED / PROTOTYPE_V0.1_CREATED / STATIC_VALIDATION_PASS / BROWSER_VALIDATION_NOT_RUN / G3_PENDING；唯一任务为完成R5真实浏览器与多视口验收，取得真实运行证据前不得关闭G3或进入R6；HOME施工仍冻结。
 
+
+
+## PDW-03 R5最新执行断点（2026-11-30）
+
+- 唯一原型：`tasks/implementation/PDW/prototypes/PDW-03_EXP_金泽水乡双组件自由探索原型_V0.1.html`，Blob SHA `93affe3ffe53bc72841cf7f118047ecb6f2cc726`。
+- R5浏览器验收仍未运行：外部运行器此前余额错误未创建run；本地Chromium加载GitHub raw地址被`ERR_BLOCKED_BY_ADMINISTRATOR`阻断。无真实渲染、交互或多视口证据。
+- 源码级风险点已补记PDW-03正式入口§17.8；这些核对不构成运行PASS。G3保持PENDING，R6不得启动。
