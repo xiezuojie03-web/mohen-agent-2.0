@@ -11,7 +11,7 @@
 
 本报告将§17.17探索导演方法论转化为输入合同、元素—意图规则、候选生成与排序、八类状态对象、持久化边界、事件/恢复合同、证据同步、系统职责、映射矩阵及23项验收用例；随后依据PLAN V1.19 §6.1.1对五层交付进行自检。
 
-**初始执行结论：R6设计合同完成；R7五层交付自检完成，结果为PASS_WITH_LIMITATIONS。最新技术复核及正式关闭状态见§16。** 限制不是设计工作未完成，而是当前生产实现尚未具备或尚未验证探索导演闭环。设计交接可以提交Owner审阅；不得将本报告解释为生产能力验收通过。
+**初始执行结论：R6设计合同完成；R7五层交付自检完成，结果为PASS_WITH_LIMITATIONS。最新技术复核及正式关闭状态见§16。** 限制不是设计工作未完成，而是当前生产实现尚未具备或尚未验证探索导演闭环。R5原型效果已由Owner验收；技术交接由执行方自检，不要求Owner审阅技术文档；不得将本报告解释为生产能力验收通过。
 
 建议状态：
 `CLOSED / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`
@@ -101,10 +101,10 @@ EXP不创建平行ContextEnvelope，不把EXP会话当权限Token。PDW-00 Conte
 | 时空情境 | temporal_scope、temporal_precision、spatial_scope、spatial_authority、comparison_scope | 证据/来源域及当前任务 | 精度未知保留UNKNOWN；不得用现代坐标替代历史位置 |
 | 观察状态 | medium、viewport、zoom、pan、selected_region、open_local_ref、observation_version | EXP舞台客户端状态 | 默认临时；不计入Trail；只有显式保存观察书签时才持久化 |
 | 路径情境 | active_branch_id、trail_head_transition_id、accepted_transition_refs、candidate_set_ref | EXP路径对象 | 实际路径与候选集分开存储 |
-| 证据情境 | claim_refs、source_refs@revision、evidence_refs、epistemic_status、conflict_group_refs、explanation_boundary、rights_refs、qualification_refs | 证据/来源域 | 引用为主，不复制证据原件；焦点改变时整体刷新 |
+| 证据情境 | claim_refs、source_refs@revision、evidence_refs、epistemic_status、conflict_group_refs、explanation_boundary、rights_refs、qualification_refs、authorization_check_ref | 证据/来源域 | 引用为主，不复制证据原件；焦点改变时整体刷新 |
 | 当前认识 | confirmed_findings_refs、interpretation_refs、open_questions_refs、unknowns、user_insight_refs | 用户明确保存/证据域 | 区分事实、来源记载、解释、推论、候选和未知 |
 | 当前操作 | event_id、event_type、idempotency_key、expected_session_version、payload_ref | 用户事件命令 | 所有会改变持久状态的命令带幂等键与版本条件 |
-| 授权与权利 | purpose、scope、rights_status、qualification_status、consent_ref、checked_at | 服务端权利/权限合同 | 权利或资格失效时阻断呈现/继续使用并清除不再合法的缓存引用 |
+| 授权与权利 | purpose、scope、action、rights_status、qualification_status、consent_ref、authorization_check_ref、checked_at | 服务端权利/权限合同 | 权利或资格失效时阻断呈现/继续使用并清除不再合法的缓存引用 |
 | 恢复 | checkpoint_id、last_committed_event_id、saved_at、resume_reason | 服务端会话/事件账本 | 恢复时重新验权、重新核对来源修订与证据可用性 |
 
 ### 2.3 字段分层与边界
@@ -232,7 +232,7 @@ O观察识别；Q追问解释；T时间变化；S空间关系；R关系发现；
 | ExplorationTrail | trail_id、session_id、branch_id、ordered_transition_refs、head_transition_id、version | ACTIVE/PAUSED/ARCHIVED | 由已提交Transition追加；回退移动head或产生明确回退事件，不删除审计历史 | 服务端持久化；候选和观察操作不进入Trail |
 | ExplorationBranch | branch_id、session_id、parent_branch_id、fork_transition_id、head_transition_id、status、label、version | ACTIVE/PAUSED/ARCHIVED | 用户明确“另开分支”或从既有焦点分叉时创建；切换分支更新active_branch | 服务端持久化；分叉点和各支线独立保留 |
 | ObservationState | observation_id、focus_id、medium、zoom、pan、viewport、selected_region、open_local_ref、local_stage_view_state、updated_at | EPHEMERAL；显式保存后BOOKMARKED | 舞台观察、缩放、平移、展开局部、布局变化时更新 | 默认客户端临时状态；可选保存书签；不形成Transition/Trail |
-| EvidenceContext | evidence_context_id、focus_id/version、claim_refs、source_refs@revision、evidence_refs、epistemic_status、conflict_refs、boundary、rights_refs、qualification_refs、checked_at | CURRENT→STALE/INVALIDATED/REPLACED | 每次焦点提交或来源修订/权利变化时重建或失效 | 持久化引用/版本快照，不复制原件字节；每次读取重新核权 |
+| EvidenceContext | evidence_context_id、focus_id/version、claim_refs、source_refs@revision、evidence_refs、epistemic_status、conflict_refs、boundary、rights_refs、qualification_refs、authorization_check_ref、checked_at | CURRENT→STALE/INVALIDATED/REPLACED | 每次焦点提交或来源修订/权利变化时重建或失效 | 持久化引用/版本快照，不复制原件字节；每次读取重新核权 |
 
 ### 5.2 三类记录不可混淆
 
@@ -630,7 +630,7 @@ R6准出：设计合同已足以进入R7五层一致性自检；不代表生产�
 
 ### 15.3 最终状态
 
-`R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED`
+`CLOSED / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`
 
 本节记录的是初始报告形成时的待签收建议，已由§16.7最新关闭裁决取代。PDW-03现已按Owner原型效果验收及执行方技术自检职责正式关闭；PDW-04设计成为下一工作包，但尚未启动。阶段B/C仍须等待全部PDW工作包完成签收及后续授权。
 
