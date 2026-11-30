@@ -929,3 +929,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - CURRENT补入R2明确状态码及Owner审核停止点，提交 `32313e80ee917ebca48e0d5b75d19e81db0aa7e4`。
 - 最终回读：R2报告、PDW-05正式入口、CURRENT和progress均从main读取成功；报告必需章节、入口引用、R1 Owner认可状态、R2当前状态及停止点检查通过。
 - 最终main HEAD以本条追加提交后的远端main为准；本轮所有写入仅涉及R2报告、PDW-05正式入口、CURRENT和progress四份文档，没有生产代码/数据变更。
+
+
+---
+
+## 2026-12-01｜PDW-05 R3个人空间视觉信息表达与HTML交互原型交付
+
+- **Owner授权：** Owner认可R3第一步GitHub main正式基线核验结果，授权进入第二步个人空间视觉信息表达设计；明确先完成视觉设计和内部自检，再制作HTML原型。
+- **执行基线：** 仓库 `xiezuojie03-web/mohen-agent-2.0`；唯一分支 `main`；继承PDW-00至PDW-04签收成果、PDW-05 R0/R1/R2及MAB PLAN V1.19 §6。
+- **视觉信息表达：** 完成报告 `tasks/implementation/PDW/PDW-05_R3_个人空间视觉信息表达设计报告_V0.1.md`，提交 `47a0e89f077e92c91a0d30da593b617849b6e605`。确立「个人探索图谱 × 时间脉络 × 旅程路径」；保留R1五区正式名称与职责；兴趣脉络为聚焦主题关系地图/演变时间线；旅程为多旅程目录/主干与并行分支/Checkpoint；个人札记与Studio正式研究笔记分离。
+- **视觉设计自检：** PASS。检查R1五区、R2兴趣来源分层、Agent候选确认、跨模块恢复、Checkpoint、旅程多分支、真实探索成就、隐私授权、Owner/Operator私人数据边界及PDW-00父壳继承。
+- **唯一HTML原型：** `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-05_个人空间_R3_V0.1.html`；最新Blob SHA `a7c3a4b1644ff43cfce17088e11ad345d0521916`；最新交互修复提交 `d922e8674efc4961734db7787723192bf67abfe6`。初始提交 `9a20e863f6c1440760035fc4c3ca13a6a1ea0928`。
+- **原型能力：** 五区切换；兴趣关系地图/时间线、主题详情、候选依据/确认/忽略/隐藏；EXP/WATCH/Studio/个人旅程恢复详情与模拟恢复；多旅程切换、分支、暂停/恢复/归档/重开；个人札记查看编辑；个人资料、Agent授权切换/撤回、隐私、导出/删除说明；全局工作面跳转/返回示意。
+- **静态自检：** HTML开闭结构PASS；单一内联JavaScript脚本语法解析PASS；静态ID重复检查PASS；五区及四类恢复场景存在PASS；候选、旅程、授权关键操作处理器覆盖PASS；桌面/平板/手机响应式断点及prefers-reduced-motion规则存在PASS；未发现生产API/数据库/持久化调用。
+- **浏览器验收：** NOT_TESTED。浏览器自动化执行服务未能启动（服务额度不足）；没有真实渲染、点击、多视口、键盘或触屏证据，不得宣称浏览器验收通过。等待Owner直接浏览器体验。
+- **能力边界：** 全部对象与交互为演示数据和本地模拟状态；未调用生产API，不写生产数据库，不实施真实EXP/WATCH/Studio跨模块恢复、Agent授权或数据导出/删除。R2中WATCH UI接线、EXP Operator跨所有者访问风险仍是后续工程映射事项。
+- **范围保护：** 未修改PDW-00至PDW-04签收成果、PLAN、生产UI/API/Schema/RLS/权限/Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产数据；未启动PDW-05设计—工程映射、阶段B或阶段C。
+- **正式状态：** `R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED`。PDW-05仍IN_PROGRESS；当前唯一下一步为Owner浏览器验收R3 HTML原型，签收前不得启动下一阶段。
