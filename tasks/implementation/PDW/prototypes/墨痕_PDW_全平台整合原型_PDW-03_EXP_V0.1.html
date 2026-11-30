@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f8f4"><title>墨痕｜PDW-00—PDW-03 全平台整合原型 · EXP增量设计 V0.1</title>
+<meta name="theme-color" content="#f7f8f4"><title>墨痕｜PDW-00—PDW-03 全平台整合原型 · EXP动态舞台 V0.2</title>
 <style>
 :root{color-scheme:light;--paper:#f7f8f4;--surface:#fffefa;--surface2:#eef3ef;--ink:#203b39;--ink2:#49625d;--muted:#71817b;--line:#dce5de;--teal:#2c665e;--teal2:#e3eee8;--deep:#174640;--gold:#b49a70;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--shadow:0 18px 54px #193e351c}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans)}button,input{font:inherit}button,a{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #78a99a;outline-offset:3px}
@@ -527,6 +527,33 @@ body.studio-agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) 
 @media(max-width:900px){.exp-overview{grid-template-columns:minmax(0,1.25fr) minmax(210px,.8fr)}.exp-stage-tools .exp-layout-label{display:none}.exp-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.exp-space-grid{grid-template-columns:1fr;overflow:auto}.exp-space-card{min-height:210px}.exp-space-art{height:100px;min-height:100px}.exp-relations{grid-template-columns:1fr;overflow:auto}.exp-relation-graph{min-height:240px}.exp-relation-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.exp-topline{height:48px;padding:0 12px}.exp-identity small{display:none}.exp-identity strong{font-size:15px}.exp-state{display:none}.exp-workarea{padding:8px}.exp-stage{border-radius:13px}.exp-stage-head{align-items:flex-start;padding:10px;flex-direction:column}.exp-stage-heading h1{font-size:18px}.exp-stage-tools{width:100%;overflow:auto;flex-wrap:nowrap;padding-bottom:2px}.exp-stage-content{padding:9px}.exp-overview{display:flex;flex-direction:column;overflow:auto}.exp-map-card{min-height:340px;flex:none}.exp-map-visual{min-height:220px}.exp-focus-card{flex:none}.exp-timeline{grid-template-columns:1fr 1fr}.exp-era{min-height:100px;padding:9px}.exp-detail-grid{grid-template-columns:1fr}.exp-relations{display:flex;flex-direction:column}.exp-relation-graph{min-height:230px;flex:none}.exp-relation-list{grid-template-columns:1fr 1fr}.exp-originals{grid-template-columns:1fr}.exp-stage-foot{padding:8px 10px}.exp-stage-foot span:last-child{display:none}.exp-evidence-drawer{right:6px;top:6px;bottom:6px;width:calc(100% - 12px)}.exp-mobile-hint{display:block;font-size:9px;color:#87958d}.exp-layout-btn{padding:6px 8px;font-size:9px}}
 
+
+/* PDW-03 V0.2 dynamic object-led scene */
+.exp-stage-content{overflow:auto;padding:clamp(12px,1.8vw,22px);background:radial-gradient(ellipse at 48% 38%,#f7faf5 0,#fffefa 68%)}
+.exp-dynamic-stage{min-height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:13px}
+.exp-scene-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(245px,.72fr);gap:14px;min-height:420px}
+.exp-scene-main{min-width:0;min-height:390px;overflow:hidden;border:1px solid #dce7de;border-radius:16px;background:linear-gradient(145deg,#f1f6f0,#fbfcf8);display:flex;flex-direction:column}
+.exp-scene-main-head{padding:15px 17px 8px}.exp-scene-main-head small{display:block;color:#87958b;font-size:9px;letter-spacing:.13em}
+.exp-scene-main-head h2{margin:4px 0 0;font:600 clamp(18px,2vw,25px)/1.35 "Songti SC",serif;color:#31564b}.exp-scene-main-head p{margin:5px 0 0;color:#819087;font-size:10px;line-height:1.6;max-width:620px}
+.exp-scene-visual{position:relative;flex:1;min-height:270px;margin:8px 13px 13px;border-radius:12px;overflow:hidden;background:#e9f1ea;border:1px solid #dce7de}.exp-scene-visual svg{display:block;width:100%;height:100%;min-height:270px}
+.exp-scene-aside{min-width:0;display:flex;flex-direction:column;gap:10px}.exp-insight-card{border:1px solid #e0e9e1;border-radius:14px;background:#fffefa;padding:14px}
+.exp-insight-kicker{font-size:9px;letter-spacing:.13em;color:#89968d;font-weight:700}.exp-insight-card h3{font:600 17px/1.4 "Songti SC",serif;color:#34584d;margin:5px 0 7px}.exp-insight-card p{font-size:10px;line-height:1.75;color:#71847a;margin:0}
+.exp-focus-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.exp-focus-tags span{padding:4px 7px;border-radius:12px;background:#edf4ee;color:#668072;font-size:8px}
+.exp-cue-list{display:grid;gap:7px;margin-top:auto}.exp-cue-list>small{font-size:9px;color:#84938a;letter-spacing:.1em}
+.exp-cue{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid #dce7de;border-radius:11px;background:#fffefa;color:#48665a;padding:10px 12px;font-size:10px;line-height:1.5}.exp-cue:hover{border-color:#9ebba7;background:#f5f9f4}.exp-cue span:last-child{font-size:14px;color:#8aa394;flex:none}
+.exp-era-strip{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 13px}.exp-era-chip{border:1px solid #dce7de;border-radius:20px;background:#fffefa;color:#60796d;padding:6px 9px;font-size:9px}.exp-era-chip[aria-pressed=true]{background:#e6f0e7;border-color:#9fbea8;color:#315d50;font-weight:700}
+.exp-object-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;height:100%;min-height:270px}.exp-object-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #dbe5dc;border-radius:12px;background:#fff}
+.exp-object-image{flex:1;min-height:180px;background:linear-gradient(145deg,#e5eee7,#f7f8f2);overflow:hidden}.exp-object-image img{width:100%;height:100%;min-height:180px;display:block;object-fit:cover}
+.exp-object-meta{padding:11px 12px}.exp-object-meta small{font-size:8px;color:#8a988e}.exp-object-meta strong{display:block;margin:4px 0;font:600 15px "Songti SC",serif;color:#35594e}.exp-object-meta p{font-size:9px;line-height:1.6;color:#7d8c82;margin:0}.exp-object-meta button{margin-top:8px;border:1px solid #dce6de;border-radius:18px;background:#f7faf6;color:#4d6c5f;padding:6px 10px;font-size:9px}
+.exp-single-object{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(190px,.75fr);gap:0;height:100%;min-height:270px}.exp-single-object .exp-object-image{min-height:270px}.exp-single-object .exp-object-meta{align-self:center;padding:18px}
+.exp-unknown-field{height:100%;min-height:270px;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 50%,#f9fbf8,#e9f0e9)}.exp-unknown-core{width:min(74%,420px);padding:26px;border:1px dashed #9fb5a4;border-radius:18px;text-align:center;background:#ffffffb8}.exp-unknown-core strong{display:block;font:600 20px "Songti SC",serif;color:#4b6b5c}.exp-unknown-core p{font-size:10px;line-height:1.8;color:#7b8b80;margin:8px 0 0}
+.exp-life-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px;height:100%;min-height:270px}.exp-life-gallery .exp-object-card{min-height:250px}
+.exp-path-controls{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.exp-path-back,.exp-path-root{border:1px solid #dce6de;border-radius:18px;background:#fffefa;color:#5e796d;padding:6px 10px;font-size:9px;white-space:nowrap}.exp-path-back:disabled{opacity:.35;cursor:not-allowed}
+.exp-path-nav{display:flex;align-items:center;gap:5px;min-width:0;overflow:auto;scrollbar-width:thin}.exp-path-item{border:0;background:transparent;color:#819087;padding:4px 5px;font-size:9px;white-space:nowrap}.exp-path-item[aria-current=step]{color:#315d50;font-weight:750}.exp-path-item:after{content:"›";padding-left:8px;color:#b0beb4}.exp-path-item:last-child:after{content:""}
+.exp-branch-nav{display:flex;gap:4px;max-width:100%;overflow:auto}.exp-branch-chip{border:1px solid #e0e8e0;border-radius:15px;background:#fffefa;color:#849188;padding:5px 8px;font-size:8px;white-space:nowrap}.exp-branch-chip[aria-pressed=true]{background:#e6f0e7;border-color:#a5c1ad;color:#315d50;font-weight:700}
+.exp-stage-foot-note{font-size:9px;color:#89968d;white-space:nowrap}.exp-evidence-head small{display:block;color:#8b998f;font-size:8px;letter-spacing:.14em;margin-bottom:4px}.exp-evidence-card a{color:#3d7565;text-decoration:underline;text-underline-offset:2px;font-size:9px}
+@media(max-width:900px){.exp-scene-layout{grid-template-columns:minmax(0,1.3fr) minmax(220px,.8fr)}.exp-stage-foot-note{display:none}}
+@media(max-width:640px){.exp-workarea{padding:7px}.exp-stage-head{align-items:flex-start;flex-direction:column;padding:10px}.exp-stage-tools{width:100%;overflow:auto;flex-wrap:nowrap}.exp-scene-layout{display:flex;flex-direction:column;min-height:0}.exp-scene-main{min-height:390px;flex:none}.exp-scene-aside{display:grid;grid-template-columns:1fr;gap:8px}.exp-cue-list{margin-top:0}.exp-object-pair{grid-template-columns:1fr;min-height:0}.exp-object-card{min-height:230px}.exp-object-image,.exp-object-image img{min-height:150px}.exp-single-object{grid-template-columns:1fr;min-height:0}.exp-single-object .exp-object-image{min-height:220px}.exp-life-gallery{grid-template-columns:1fr;min-height:0}.exp-life-gallery .exp-object-card{min-height:220px}.exp-stage-foot{align-items:flex-start;flex-direction:column;gap:5px}.exp-path-controls{width:100%}.exp-path-nav{flex:1}.exp-path-item{font-size:8px;padding:4px 2px}.exp-era-strip{gap:5px}.exp-era-chip{font-size:8px;padding:5px 7px}}
 </style>
 </head><body data-surface="home">
 <div class="shell">
@@ -598,118 +625,23 @@ body.studio-agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) 
 
 <section id="expWorkspace" aria-label="EXP历史文化探索工作面">
  <header class="exp-topline">
-  <div class="exp-identity"><span class="exp-mark">探</span><div><strong>探索现场</strong><small>MOHEN · DISCOVERY EXPERIENCE</small></div></div>
+  <div class="exp-identity"><span class="exp-mark">探</span><div><strong>探索现场</strong><small>MOHEN · DYNAMIC EXPLORATION / V0.2</small></div></div>
   <div class="exp-top-actions"><span class="exp-state" id="expOriginLabel">起点：自由探索</span><button class="exp-tool-btn" type="button" id="expReturnOrigin">返回来处</button></div>
  </header>
  <div class="exp-workarea">
   <section class="exp-stage" aria-label="持续探索视觉舞台">
    <header class="exp-stage-head">
-    <div class="exp-stage-heading"><small>金泽水乡 · 探索现场 / 当前焦点</small><h1 id="expStageTitle">从两座宋桥、一处寺址与水道关系理解金泽</h1></div>
+    <div class="exp-stage-heading"><small id="expStageKicker">金泽水乡 · 当前探索对象</small><h1 id="expStageTitle">从两座宋桥、一处寺址与水道关系理解金泽</h1></div>
     <div class="exp-stage-tools" role="group" aria-label="探索布局">
-     <span class="exp-layout-label" style="font-size:9px;color:#87958d">视域</span>
+     <span class="exp-layout-label" style="font-size:9px;color:#87958d">视域</span><button class="exp-tool-btn" type="button" id="expOpenEvidence">回查依据</button>
      <button class="exp-layout-btn" type="button" data-exp-layout="L-ALL" aria-pressed="true">全览</button>
      <button class="exp-layout-btn" type="button" data-exp-layout="L-WM" aria-pressed="false">舞台＋墨痕</button>
      <button class="exp-layout-btn" type="button" data-exp-layout="L-WE" aria-pressed="false">舞台＋证据</button>
      <button class="exp-layout-btn" type="button" data-exp-layout="L-W" aria-pressed="false">仅舞台</button>
     </div>
    </header>
-   <div class="exp-stage-content">
-    <div class="exp-view-tabs" role="tablist" aria-label="舞台观察视角">
-     <button type="button" data-exp-view="overview" aria-pressed="true">整体观察</button>
-     <button type="button" data-exp-view="time" aria-pressed="false">时间变化</button>
-     <button type="button" data-exp-view="relations" aria-pressed="false">关系发现</button>
-     <button type="button" data-exp-view="space" aria-pressed="false">空间体验</button>
-     <button type="button" data-exp-view="originals" aria-pressed="false">原件与线索</button>
-    </div>
-    <section class="exp-view is-active" data-exp-panel="overview">
-     <div class="exp-overview">
-      <article class="exp-map-card">
-       <div class="exp-card-kicker">SPATIAL FIELD · 空间关系示意</div><h2 class="exp-map-title">一座水乡，不只是几条河与几座桥</h2><p class="exp-map-caption">点选对象，改变舞台焦点；图面为关系结构示意，不作为测绘底图或史实复原。</p>
-       <div class="exp-map-visual">
-        <svg viewBox="0 0 760 420" role="img" aria-label="水网与街巷关系示意图">
-         <defs><pattern id="expGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#d4e3d7" stroke-width="1"/></pattern></defs>
-         <rect width="760" height="420" fill="url(#expGrid)"/>
-         <path d="M-20 90 C120 30 155 170 280 120 S475 30 790 115 M-30 285 C110 210 200 360 340 285 S565 210 790 300 M190 -20 C250 90 170 180 260 440 M520 -20 C460 80 600 180 510 440" fill="none" stroke="#8db8a4" stroke-width="25" opacity=".72"/>
-         <path d="M-20 90 C120 30 155 170 280 120 S475 30 790 115 M-30 285 C110 210 200 360 340 285 S565 210 790 300 M190 -20 C250 90 170 180 260 440 M520 -20 C460 80 600 180 510 440" fill="none" stroke="#f7fbf6" stroke-width="2" stroke-dasharray="5 9"/>
-         <g fill="#c7d9c8" stroke="#91ad99" stroke-width="1"><rect x="90" y="145" width="92" height="54" rx="7"/><rect x="330" y="165" width="110" height="64" rx="7"/><rect x="560" y="145" width="92" height="58" rx="7"/><rect x="360" y="330" width="120" height="50" rx="7"/></g>
-         <g stroke="#6f9882" stroke-width="3" fill="none"><path d="M135 172L235 130L385 196L590 174"/><path d="M385 196L420 350"/><path d="M135 172L190 300L420 350"/></g>
-         <g fill="#426f5d"><circle cx="135" cy="172" r="7"/><circle cx="385" cy="196" r="7"/><circle cx="590" cy="174" r="7"/><circle cx="420" cy="350" r="7"/></g>
-        </svg>
-        <button class="exp-map-node n1" type="button" data-exp-focus="water">金泽塘/水道</button>
-        <button class="exp-map-node n2" type="button" data-exp-focus="bridge">万安桥/普济桥</button>
-        <button class="exp-map-node n3" type="button" data-exp-focus="street">颐浩禅寺遗址</button>
-        <button class="exp-map-node n4" type="button" data-exp-focus="life">当代生活</button>
-       </div>
-       <div class="exp-map-legend"><span>水系联系</span><span>聚落节点</span><span>交通与生活联系</span></div>
-      </article>
-      <aside class="exp-focus-card">
-       <div class="exp-card-kicker">CURRENT FOCUS · 当前焦点</div><div class="exp-focus-meta"><span class="exp-tag" id="expFocusType">空间对象</span><span class="exp-tag pending">史实与年代待逐项核验</span></div>
-       <h2 id="expFocusTitle">水网与河道</h2><p id="expFocusText">从金泽塘名称记录与两桥跨水关系切入，观察水系如何影响聚落位置、交通方式和日常生活。当前内容是研究问题，不预设单一结论。</p>
-       <div class="exp-focus-meta"><span class="exp-tag" id="expFocusQuestion">问题：水系如何组织城镇空间？</span></div>
-       <div class="exp-focus-actions"><button type="button" data-exp-view="relations">追踪相关关系</button><button type="button" data-exp-view="time">观察时间变化</button><button type="button" id="expOpenEvidence">回查依据</button></div>
-      </aside>
-     </div>
-    </section>
-    <section class="exp-view" data-exp-panel="time">
-     <div class="exp-card-kicker">TEMPORAL LAYERS · 时间不是静态标签</div><h2 class="exp-map-title">把水乡放回变化过程</h2><p class="exp-map-caption">选择一个观察层次，舞台内容随之切换；具体年代与事件须由可追溯史料逐项确认。</p>
-     <div class="exp-timeline">
-      <button class="exp-era" type="button" data-exp-era="early" aria-pressed="true"><small>1260—1264</small><strong>桥寺建置</strong><span>颐浩禅寺始建；万安桥始建</span></button>
-      <button class="exp-era" type="button" data-exp-era="town" aria-pressed="false"><small>1267（异文1265）</small><strong>普济桥建置</strong><span>官方年代与图片说明异文并列</span></button>
-      <button class="exp-era" type="button" data-exp-era="modern" aria-pressed="false"><small>1342—1938</small><strong>廊亭与寺院毁损</strong><span>万安桥加建廊亭；寺院大部毁损</span></button>
-      <button class="exp-era" type="button" data-exp-era="today" aria-pressed="false"><small>1992—当代</small><strong>原址重建与生活</strong><span>当代空间体验与历史边界</span></button>
-     </div>
-     <div class="exp-detail-grid" id="expEraDetails">
-      <article class="exp-detail"><h3>观察重点</h3><p>水系与聚落之间可能存在的相互塑造关系，需结合地形、水文与历史文献进行交叉核对。</p></article>
-      <article class="exp-detail"><h3>尚待回答</h3><p>现有阶段划分仅为探索组织方式，不代表已经确认的金泽地方史分期。</p></article>
-     </div>
-    </section>
-    <section class="exp-view" data-exp-panel="relations">
-     <div class="exp-relations">
-      <div class="exp-relation-graph">
-       <svg viewBox="0 0 700 390" role="img" aria-label="水乡要素关系示意">
-        <g stroke="#a6c1ad" stroke-width="2" fill="none"><path d="M350 185L155 95M350 185L540 95M350 185L155 295M350 185L540 295M155 95L155 295M540 95L540 295"/></g>
-        <g fill="#e6efe6" stroke="#9bb8a4" stroke-width="2"><rect x="265" y="145" width="170" height="80" rx="18"/><rect x="75" y="55" width="160" height="75" rx="15"/><rect x="460" y="55" width="160" height="75" rx="15"/><rect x="75" y="255" width="160" height="75" rx="15"/><rect x="460" y="255" width="160" height="75" rx="15"/></g>
-        <g fill="#345a4d" font-family="sans-serif" font-size="18" text-anchor="middle"><text x="350" y="190">金泽水乡</text><text x="155" y="100">水道名称</text><text x="540" y="100">两座宋桥</text><text x="155" y="300">颐浩寺址</text><text x="540" y="300">当代生活</text></g>
-       </svg>
-      </div>
-      <div class="exp-relation-list">
-       <button class="exp-relation-item" type="button" data-exp-focus="water" aria-pressed="true"><strong>金泽塘 ↔ 两座宋桥</strong><small>官方来源均记两桥跨金泽塘；名称异文与历史几何仍待核</small></button>
-       <button class="exp-relation-item" type="button" data-exp-focus="bridge" aria-pressed="false"><strong>万安桥 ↔ 普济桥</strong><small>建置年代、形制与同跨一河的官方记录</small></button>
-       <button class="exp-relation-item" type="button" data-exp-focus="street" aria-pressed="false"><strong>颐浩禅寺 ↔ 吕颐浩</strong><small>HR-4仅为方志转述候选，等待S1原文</small></button>
-       <button class="exp-relation-item" type="button" data-exp-focus="life" aria-pressed="false"><strong>当代空间 ↔ 历史关系</strong><small>同街/复合POI不证明历史功能关系（U5）</small></button>
-      </div>
-     </div>
-    </section>
-    <section class="exp-view" data-exp-panel="space">
-     <div class="exp-space-grid">
-      <article class="exp-space-card"><div class="exp-space-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wan%27anqiao.jpg" alt="万安桥当代实景照片，作者Fayhoo，CC BY-SA 3.0" loading="lazy"></div><h3>万安桥｜当代实景</h3><p>今天仍可见的桥体与水岸空间。历史建置记录另见青浦区文旅局来源，不从照片推导历史位置。</p><button type="button" data-exp-focus="water">聚焦水网</button></article>
-      <article class="exp-space-card"><div class="exp-space-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pujiqiao_(Jinze).jpg" alt="普济桥当代实景照片，作者Fayhoo，CC BY-SA 3.0" loading="lazy"></div><h3>普济桥｜当代实景</h3><p>当代桥梁照片不替代历史影像；1267官方建置记录与1265图片说明异文分别回查。</p><button type="button" data-exp-focus="bridge">聚焦桥梁</button></article>
-      <article class="exp-space-card"><div class="exp-space-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yihaosi_Yizhi.jpg" alt="颐浩寺遗址当代实景照片，作者Fayhoo，CC BY-SA 3.0" loading="lazy"></div><h3>颐浩寺遗址｜当代实景</h3><p>今天的遗址、碑与石刻是当代可见材料；寺院建置、毁损与原址重建另按来源核对。</p><button type="button" data-exp-focus="life">聚焦日常</button></article>
-     </div>
-     <p class="exp-photo-credit">当代实景照片：Fayhoo / Wikimedia Commons / CC BY-SA 3.0。查看原图与许可：<a href="https://commons.wikimedia.org/wiki/File:Wan%27anqiao.jpg" target="_blank" rel="noopener">万安桥</a> · <a href="https://commons.wikimedia.org/wiki/File:Pujiqiao_(Jinze).jpg" target="_blank" rel="noopener">普济桥</a> · <a href="https://commons.wikimedia.org/wiki/File:Yihaosi_Yizhi.jpg" target="_blank" rel="noopener">颐浩寺遗址</a>。照片不是历史影像，不用于复原历史几何。</p>
-    </section>
-    <section class="exp-view" data-exp-panel="originals">
-     <div class="exp-originals">
-      <div><div class="exp-card-kicker">SOURCE TRAIL · 证据回查入口</div><h2 class="exp-map-title">从解释返回材料</h2><p class="exp-map-caption">这里展示的是需要查找与核验的材料类型，不伪装成已取得的地方志、地图或原件。</p>
-       <article class="exp-source-row"><strong>青浦区文旅局｜《万安桥》（2023-07-06）</strong><small>官方来源 · 景定年间（1260—1264）始建；1342年加建廊亭</small><p>记载万安桥跨金泽塘。<a href="https://www.shqp.gov.cn/tv/wwgj/20230706/1124867.html" target="_blank" rel="noopener">打开来源原文 ↗</a></p></article>
-       <article class="exp-source-row"><strong>青浦区文旅局｜《普济桥》（2025-02-04）</strong><small>官方来源 · 南宋咸淳三年（1267）建</small><p>记载普济桥跨金泽塘；1265异文仍保留。<a href="https://www.shqp.gov.cn/tv/wwgj/20250204/1226216.html" target="_blank" rel="noopener">打开来源原文 ↗</a></p></article>
-       <article class="exp-source-row"><strong>青浦博物馆｜《颐浩禅寺》</strong><small>官方博物馆来源 · 1260年始建；1938年大部分建筑毁于轰炸</small><p>涉及现存遗址、碑与石刻。<a href="https://museum.shqp.gov.cn/museum/sm/20190304/479097.html" target="_blank" rel="noopener">打开来源原文 ↗</a></p></article>
-       <article class="exp-source-row"><strong>青浦文明网｜《品读金泽之金泽古韵》（2025-04-14）</strong><small>官方来源 · 1992年在颐浩寺中心原址重建寺院</small><p>仅采用“原址重建”表述，不推导开放为宗教活动场所。<a href="https://wm.shqp.gov.cn/wm/lhx/20250414/1277229.html" target="_blank" rel="noopener">打开来源原文 ↗</a></p></article>
-       <article class="exp-source-row"><strong>当代实景照片｜Fayhoo / CC BY-SA 3.0</strong><small>万安桥、普济桥、颐浩寺遗址；均为当代照片</small><p><a href="https://commons.wikimedia.org/wiki/File:Wan%27anqiao.jpg" target="_blank" rel="noopener">万安桥照片</a> · <a href="https://commons.wikimedia.org/wiki/File:Pujiqiao_(Jinze).jpg" target="_blank" rel="noopener">普济桥照片</a> · <a href="https://commons.wikimedia.org/wiki/File:Yihaosi_Yizhi.jpg" target="_blank" rel="noopener">颐浩寺遗址照片</a>。须保留作者、许可与来源链接；不可作为历史影像。</p></article>
-      </div>
-      <aside class="exp-info-card"><div class="exp-card-kicker">EVIDENCE RULE</div><h3 class="exp-map-title">证据先于结论</h3><p class="exp-map-caption">每条材料必须保留来源版本、原件定位、权利状态与支持/限制/冲突关系。当前为体验设计原型，尚未连接真实史料库。</p><button class="exp-tool-btn" type="button" id="expOpenEvidence2">打开证据面板</button></aside>
-     </div>
-    </section>
-   </div>
-   <footer class="exp-stage-foot"><span>当前会话 <strong id="expSessionLabel">EXP-金泽水乡 · 探索中</strong></span><span id="expTrailLabel">探索路径：水乡整体 → 水网与河道</span><span>舞台固定 · 内容在内部切换</span></footer>
-   <aside class="exp-evidence-drawer" id="expEvidenceDrawer" aria-label="当前焦点证据面板" aria-hidden="true">
-    <div class="exp-evidence-head"><strong>证据与来源回查</strong><button type="button" id="expEvidenceClose" aria-label="关闭证据面板">×</button></div>
-    <div class="exp-evidence-note">当前显示的是证据结构占位与待核材料类型，不代表已完成史料核验或取得使用许可。</div>
-    <article class="exp-evidence-card"><strong id="expEvidenceClaim">当前问题：水系如何组织城镇空间？</strong><p>待关联具体史料原文、历史地图、考古/建筑记录及可复核定位。</p><small>资格状态：UNASSESSED · 不得作为已证实结论</small></article>
-    <article class="exp-evidence-card"><strong>已核验的官方记录</strong><p>万安桥：景定年间（1260—1264）始建，1342年加建廊亭。普济桥：官方来源记南宋咸淳三年（1267）建。颐浩禅寺：1260年始建，1938年大部分建筑毁于轰炸；1992年中心原址重建见另一官方来源。</p><small>OFFICIAL SOURCES · 可回查原文</small></article>
-    <article class="exp-evidence-card"><strong>冲突、限制与未知</strong><p>普济桥图片说明有1265异文；河道名称有“金泽塘/市河”与“秀州塘”差异；寺址与普济桥当前同街/复合POI关系不证明历史关系（U5）；金泽塘历史几何缺少可归因图籍证据（U7）。</p><small>CONFLICT / UNKNOWN · 不得升级为确定史实</small></article>
-    <article class="exp-evidence-card"><strong>人物命名线索 HR-4</strong><p>吕颐浩故宅与颐浩禅寺创建/命名关系仍需《松江府志》S1原文。当前只能保留“据方志记载”候选，不作无条件史实叙述。</p><small>CANDIDATE · S1原文待取得</small></article>
-   </aside>
+   <div class="exp-stage-content"><div class="exp-dynamic-stage" id="expDynamicStage" aria-live="polite"></div></div><footer class="exp-stage-foot"><div class="exp-path-controls"><button type="button" class="exp-path-back" id="expBackButton" data-exp-back disabled>上一步</button><nav class="exp-path-nav" id="expTrailNav" aria-label="当前探索路径"></nav><button type="button" class="exp-path-root" id="expRootButton" data-exp-root>回到起点</button></div><nav class="exp-branch-nav" id="expBranchNav" aria-label="探索分支"></nav><span id="expTrailLabel" hidden></span><strong id="expSessionLabel" hidden>EXP-金泽水乡 · 探索中</strong><span class="exp-stage-foot-note">同一探索会话 · 舞台随对象与问题变化</span></footer>
+   <aside class="exp-evidence-drawer" id="expEvidenceDrawer" aria-label="当前焦点证据面板" aria-hidden="true"><div class="exp-evidence-head"><div><small>EXP · EVIDENCE</small><strong>当前对象的依据与边界</strong></div><button type="button" id="expEvidenceClose" aria-label="关闭证据面板">×</button></div><div id="expEvidenceContent"></div></aside>
   </section>
  </div>
 </section>
@@ -755,8 +687,8 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()
 $('brandHome').onclick=e=>{e.preventDefault();nav('home')};
 $('returnHome').onclick=()=>nav('home');
 $('expReturnOrigin').onclick=()=>expReturnToOrigin();
-$('expOpenEvidence').onclick=()=>{expEvidenceOpen(true);expSyncLayout()};
-$('expOpenEvidence2').onclick=()=>{expEvidenceOpen(true);expSyncLayout()};
+if($('expOpenEvidence'))$('expOpenEvidence').onclick=()=>{expEvidenceOpen(true);expSyncLayout()};
+if($('expOpenEvidence2'))$('expOpenEvidence2').onclick=()=>{expEvidenceOpen(true);expSyncLayout()};
 $('expEvidenceClose').onclick=()=>{expEvidenceOpen(false);expSyncLayout()};
 
 window.addEventListener('message',e=>{if(e.source!==homeWindow())return;if(e.data?.type==='CEI_NAV_EXP')nav('explore',e.data.query||'')});
@@ -768,100 +700,120 @@ $('agentForm').onsubmit=e=>{e.preventDefault();const q=$('agentQuestion').value.
 
 
 
-/* PDW-03 EXP · one session, one fixed stage, shared global Mohen host */
+/* PDW-03 EXP V0.2 · object-driven dynamic stage */
 const expFocusData={
- water:{title:"金泽塘与水道名称",type:"水系关系",question:"金泽塘在不同时期的名称、走向与几何能否被可靠确认？",text:"官方文物资料称两桥跨金泽塘；上图地名库万安桥条目另作“秀州塘”，既有研究认为可能跨镇误配。历史名称连续性、走向与几何目前没有可归因的历史图籍证据，因此只呈现名称冲突与待核关系，不绘制历史河线。"},
- bridge:{title:"万安桥与普济桥",type:"桥梁对象",question:"两座宋桥如何跨越同一水道，又有哪些建置记录与异文？",text:"万安桥：景定年间（1260—1264）始建，1342年加建廊亭。普济桥：官方来源记为南宋咸淳三年（1267）建；Commons图片说明出现1265异文。两桥同跨一河的官方描述可保留，但不从当前坐标反推历史位置，也不裁决异文。"},
- street:{title:"颐浩禅寺遗址",type:"寺址与人物线索",question:"寺院建置、毁损与原址重建如何被不同材料记录？",text:"青浦博物馆资料记颐浩禅寺始建于1260年、大部分建筑于1938年毁于轰炸；青浦文明网记1992年在寺院中心原址重建。吕颐浩故宅与寺名关系仍是HR-4候选，需取得《松江府志》原文后才能进一步判断。"},
- life:{title:"当代空间与日常",type:"当代生活",question:"今天的桥、寺址与街巷体验，怎样与历史建立可靠联系？",text:"可以从今天跨桥、沿水行走、在遗址与街巷之间往返的体验重新发现地方感；但当代同街或复合POI关系不等于历史功能关系。现存实景照片是当代影像，不是历史影像或历史几何。"}
+ water:{title:"金泽塘与水道名称",type:"水系关系",question:"金泽塘在不同时期的名称、走向与几何能否被可靠确认？",text:"官方文物资料称两桥跨金泽塘；上图地名库万安桥条目另作“秀州塘”。历史名称连续性、走向与几何目前没有可归因历史图籍证据，因此只呈现关系线索，不绘制历史河线。",status:"CONFLICT / UNKNOWN"},
+ bridge:{title:"万安桥与普济桥",type:"桥梁对象",question:"两座宋桥如何跨越同一水道，又有哪些建置记录与异文？",text:"万安桥：景定年间（1260—1264）始建，1342年加建廊亭。普济桥：官方来源记1267年建；Commons图片说明出现1265异文。",status:"SOURCE-SUPPORTED / DATE CONFLICT"},
+ wanan:{title:"万安桥",type:"桥梁对象",question:"万安桥的建置记录与廊亭变化有哪些可核节点？",text:"青浦区文旅局记载万安桥始建于景定年间（1260—1264），1342年加建廊亭。现有材料没有提供廊亭废毁年份。",status:"SOURCE-SUPPORTED / PARTIAL"},
+ puji:{title:"普济桥",type:"桥梁对象",question:"普济桥建造年代为何出现1265与1267两种记录？",text:"青浦区文旅局记普济桥建于南宋咸淳三年（1267）；Wikimedia Commons图片说明出现1265异文。两者并列呈现，不静默裁决。",status:"SOURCE-SUPPORTED / DATE CONFLICT"},
+ temple:{title:"颐浩禅寺遗址",type:"寺址与人物线索",question:"寺院建置、毁损与原址重建如何被不同材料记录？",text:"青浦博物馆资料记颐浩禅寺始建于1260年、大部分建筑于1938年毁于轰炸；青浦文明网记1992年在寺院中心原址重建。吕颐浩故宅与寺名关系仍是HR-4候选。",status:"SOURCE-SUPPORTED / HR-4 CANDIDATE"},
+ life:{title:"当代空间与日常",type:"当代生活",question:"今天的桥、寺址与街巷体验，怎样与历史建立可靠联系？",text:"可以从今天跨桥、沿水行走、在遗址与街巷之间往返的体验重新发现地方感；当代同街关系不等于历史功能关系。",status:"PRESENT-DAY MATERIAL"},
+ unknown:{title:"尚未证实的关系",type:"未知与待证",question:"今天看起来相邻的桥与寺址，历史上是否存在功能联系？",text:"当前同街或复合POI关系只说明当代空间共存，不能证明历史功能关系。颐浩寺历史位置仍未解决；HR-4人物命名线索也未取得所需方志原文。",status:"UNKNOWN / NOT ESTABLISHED"}
 };
 const expEraData={
- early:["1260—1264 · 桥寺建置","颐浩禅寺始建于1260年；万安桥始建于景定年间（1260—1264）。两项记录分别来自青浦博物馆与青浦区文旅局。","待核：桥与寺址在当时的空间关系，不能由今天的邻近位置推导。"],
- town:["1267 · 普济桥建置","青浦区文旅局记普济桥建于南宋咸淳三年（1267），跨金泽塘。Commons图片说明另有1265异文，需并列保留。","冲突：1265为图片说明异文；不以图片说明覆盖官方文物资料，也不把咸淳误标为北宋。"],
- modern:["1342—1938 · 建置与毁损","万安桥于1342年加建廊亭；颐浩禅寺大部分建筑于1938年毁于轰炸。","未知：不推定万安桥廊亭废毁年份；不把今天寺址位置当作历史几何。"],
- today:["1992—当代 · 原址重建与生活","青浦文明网记载1992年在颐浩寺中心原址重建寺院；当代实景可用于连接今天的空间体验。","边界：只表述“原址重建”，不写“1992年开放为宗教活动场所”；当代影像不是历史影像。"]
+ early:"1260—1264 · 桥寺建置",town:"1267（异文1265）· 普济桥建置",modern:"1342—1938 · 建置与毁损",today:"1992—当代 · 原址重建与生活"
 };
-let expSession={origin:"home",homeAnchor:null,query:"",focus:"water",view:"overview",era:"early",layout:"L-W",trail:["水乡整体","水网与河道"],proposal:null};
+const expSources={
+ water:[["青浦区文旅局 · 万安桥 / 普济桥","官方文物记录称两桥跨金泽塘；河道历史名称连续性与几何仍缺少可归因历史图籍证据。","https://www.shqp.gov.cn/tv/wwgj/20230706/1124867.html"],["青浦区文旅局 · 普济桥","官方来源记南宋咸淳三年（1267）建。","https://www.shqp.gov.cn/tv/wwgj/20250204/1226216.html"]],
+ bridge:[["青浦区文旅局 · 万安桥","景定年间（1260—1264）始建；1342年加建廊亭。","https://www.shqp.gov.cn/tv/wwgj/20230706/1124867.html"],["青浦区文旅局 · 普济桥","官方来源记南宋咸淳三年（1267）建。","https://www.shqp.gov.cn/tv/wwgj/20250204/1226216.html"]],
+ wanan:[["青浦区文旅局 · 万安桥","景定年间（1260—1264）始建；1342年加建廊亭。","https://www.shqp.gov.cn/tv/wwgj/20230706/1124867.html"],["Wikimedia Commons · Wan'anqiao","Fayhoo上传；CC BY-SA 3.0，当代实景照片。","https://commons.wikimedia.org/wiki/File:Wan%27anqiao.jpg"]],
+ puji:[["青浦区文旅局 · 普济桥","官方来源记南宋咸淳三年（1267）建。","https://www.shqp.gov.cn/tv/wwgj/20250204/1226216.html"],["Wikimedia Commons · Pujiqiao (Jinze)","Fayhoo上传；CC BY-SA 3.0。图片说明的1265异文不覆盖官方记录。","https://commons.wikimedia.org/wiki/File:Pujiqiao_(Jinze).jpg"]],
+ temple:[["青浦博物馆 · 颐浩禅寺","1260年始建；1938年大部分建筑毁于轰炸。","https://museum.shqp.gov.cn/museum/sm/20190304/479097.html"],["青浦文明网 · 品读金泽之金泽古韵","记载1992年在颐浩寺中心原址重建。","https://wm.shqp.gov.cn/wm/lhx/20250414/1277229.html"]],
+ life:[["Wikimedia Commons · 当代实景照片","Fayhoo上传；CC BY-SA 3.0。照片只呈现当代实景，不作为历史影像或历史几何。","https://commons.wikimedia.org/wiki/File:Wan%27anqiao.jpg"],["Wikimedia Commons · 普济桥","Fayhoo上传；CC BY-SA 3.0。","https://commons.wikimedia.org/wiki/File:Pujiqiao_(Jinze).jpg"],["Wikimedia Commons · 颐浩寺遗址","Fayhoo上传；CC BY-SA 3.0。","https://commons.wikimedia.org/wiki/File:Yihaosi_Yizhi.jpg"]],
+ unknown:[["当前证据缺口 · U5 / U8 / HR-4","当代同街关系不证明历史功能关系；寺址历史位置未解决；人物命名关系等待《松江府志》S1原文。","https://museum.shqp.gov.cn/museum/sm/20190304/479097.html"]]
+};
+const expImages={wanan:"https://commons.wikimedia.org/wiki/Special:FilePath/Wan%27anqiao.jpg",puji:"https://commons.wikimedia.org/wiki/Special:FilePath/Pujiqiao_(Jinze).jpg",temple:"https://commons.wikimedia.org/wiki/Special:FilePath/Yihaosi_Yizhi.jpg"};
+const expCues={
+ water:[["两座桥如何跨水","bridge"],["看看寺址建置","temple"],["走到今天的水乡","life"]],
+ bridge:[["分别观察万安桥","wanan"],["查看普济桥年代异文","puji"],["回到水道关系","water"]],
+ wanan:[["与普济桥并置比较","puji"],["回到两桥与水道","water"],["看看今天的桥","life"]],
+ puji:[["与万安桥并置比较","wanan"],["回到两桥与水道","water"],["查看尚未证实的关系","unknown"]],
+ temple:[["追问寺名与人物线索","unknown"],["观察今天的遗址","life"],["回到水乡关系","water"]],
+ life:[["回到两座桥","bridge"],["看看寺址时间","temple"],["哪些关系仍未证","unknown"]],
+ unknown:[["查看两桥可证记录","bridge"],["回到颐浩寺遗址","temple"],["回到水道问题","water"]]
+};
+let expSession={origin:"home",homeAnchor:null,query:"",focus:"water",era:"early",layout:"L-W",branches:[{id:1,label:"主线",trail:[{focus:"water",label:"金泽塘与水道名称"}]}],activeBranch:1,proposal:null};
+const expEsc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function expActiveBranch(){return expSession.branches.find(b=>b.id===expSession.activeBranch)||expSession.branches[0];}
 function expSetAgentContext(){
- const a=$("agentContext");if(a)a.textContent="当前情境：EXP · 金泽水乡 · "+(expFocusData[expSession.focus]?.title||"探索现场")+" · "+expSession.view;
- const role=$("agentRoleNote");if(role)role.textContent="墨痕保留全局视野；当前探索焦点只是辅助情境。建议先提出候选与依据，由你确认后再改变舞台。";
- const proposal=$("expAgentProposal");if(proposal){proposal.classList.toggle("is-visible",!!expSession.proposal);if(expSession.proposal){$("expProposalText").textContent=expSession.proposal.text;$("expProposalApply").textContent="确认并切换舞台焦点："+expFocusData[expSession.proposal.focus].title;}}
+ const a=$("agentContext");if(a)a.textContent="当前情境：EXP · 金泽水乡 · "+expFocusData[expSession.focus].title;
+ const role=$("agentRoleNote");if(role)role.textContent="墨痕保留全局视野；当前EXP对象是辅助情境。建议应说明依据和限制，先由你决定是否让舞台转向。";
+ const proposal=$("expAgentProposal");if(proposal){proposal.classList.toggle("is-visible",!!expSession.proposal);if(expSession.proposal){$("expProposalText").textContent=expSession.proposal.text;$("expProposalApply").textContent="确认并转向："+expFocusData[expSession.proposal.focus].title;}}
 }
 function expCreateProposal(question){
- const q=question.trim();let focus="water";
- if(/桥|渡|交通|通行/.test(q))focus="bridge";else if(/街|巷|聚落|建筑/.test(q))focus="street";else if(/生活|饮食|市场|居民|旅游|今天|当下/.test(q))focus="life";
- expSession.proposal={question:q,focus,text:"我建议把这个问题先转成一个可检查的探索焦点。依据是问题中的关键词与当前水乡空间线索；这只是候选，不会自动改变舞台。你可以确认，也可以先不采纳。"};
- expSetAgentContext();
+ let focus="water",why="问题涉及水道名称与历史空间证据。";
+ if(/万安桥|万安/.test(question)){focus="wanan";why="问题明确指向万安桥的建置记录。";}
+ else if(/普济桥|普济|1265|1267/.test(question)){focus="puji";why="问题涉及普济桥及1265/1267年代异文。";}
+ else if(/桥|渡|交通|通行/.test(question)){focus="bridge";why="问题涉及两座桥及其跨水关系。";}
+ else if(/寺|颐浩|吕颐浩|人物|命名/.test(question)){focus="temple";why="问题涉及颐浩寺的建置或人物命名线索。";}
+ else if(/街|巷|聚落|建筑|未证|是否有关系/.test(question)){focus="unknown";why="问题需要先辨认哪些历史关系尚未得到证明。";}
+ else if(/生活|饮食|市场|居民|旅游|今天|当下/.test(question)){focus="life";why="问题指向今天的地方体验与日常生活。";}
+ expSession.proposal={question:question,focus:focus,text:"这是一个待你决定的探索候选。"+why+"当前为本地规则夹具模拟，不代表真实Agent已经完成语义理解或证据推理。"};expSetAgentContext();
 }
-function expApplyFocus(id,source="user"){
- if(!expFocusData[id])return;
- expSession.focus=id;expSession.trail.push(expFocusData[id].title);if(expSession.trail.length>6)expSession.trail.shift();
- $("expFocusTitle").textContent=expFocusData[id].title;$("expFocusType").textContent=expFocusData[id].type;
- $("expFocusText").textContent=expFocusData[id].text;$("expFocusQuestion").textContent="问题："+expFocusData[id].question;
- $("expEvidenceClaim").textContent="当前问题："+expFocusData[id].question;
- $("expTrailLabel").textContent="探索路径："+expSession.trail.join(" → ");
- document.querySelectorAll("[data-exp-focus]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.expFocus===id?"true":"false"));
- document.querySelectorAll(".exp-relation-item").forEach(b=>b.setAttribute("aria-pressed",b.dataset.expFocus===id?"true":"false"));
- expSetAgentContext();
+function expRenderPath(){
+ const b=expActiveBranch();$("expTrailNav").innerHTML=b.trail.map((x,i)=>'<button type="button" class="exp-path-item" data-exp-path-index="'+i+'" '+(i===b.trail.length-1?'aria-current="step"':'')+'>'+expEsc(x.label)+'</button>').join("");
+ $("expBranchNav").innerHTML=expSession.branches.map(x=>'<button type="button" class="exp-branch-chip" data-exp-branch-id="'+x.id+'" aria-pressed="'+(x.id===expSession.activeBranch)+'">'+expEsc(x.label)+'</button>').join("");
+ $("expBackButton").disabled=b.trail.length<2;$("expTrailLabel").textContent="探索路径："+b.trail.map(x=>x.label).join(" → ");
 }
-function expSetView(view){
- if(!["overview","time","relations","space","originals"].includes(view))return;
- expSession.view=view;
- document.querySelectorAll("[data-exp-view]").forEach(b=>{if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",b.dataset.expView===view?"true":"false")});
- document.querySelectorAll("[data-exp-panel]").forEach(p=>p.classList.toggle("is-active",p.dataset.expPanel===view));
- expSetAgentContext();
+function expRenderEvidence(){
+ const d=expFocusData[expSession.focus],sources=expSources[expSession.focus]||expSources.water;
+ $("expEvidenceContent").innerHTML='<div class="exp-evidence-note">当前焦点：'+expEsc(d.title)+' · '+expEsc(d.status)+'。本面板只呈现已登记来源及认识边界；不代表正式G5资格或媒体授权。</div>'+sources.map(x=>'<article class="exp-evidence-card"><strong>'+expEsc(x[0])+'</strong><p>'+expEsc(x[1])+'</p><a href="'+expEsc(x[2])+'" target="_blank" rel="noopener noreferrer">回查原始来源 ↗</a></article>').join("")+'<article class="exp-evidence-card"><strong>当前认识限制</strong><p>'+expEsc(d.text)+'</p><small>'+expEsc(d.status)+'</small></article>';
 }
-function expSetEra(era){
- const d=expEraData[era];if(!d)return;expSession.era=era;
- document.querySelectorAll("[data-exp-era]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.expEra===era?"true":"false"));
- $("expEraDetails").innerHTML='<article class="exp-detail"><h3>观察重点</h3><p>'+d[1]+'</p></article><article class="exp-detail"><h3>本层关键问题</h3><p>'+d[2]+'</p></article>';
+function expCueHTML(id){return '<div class="exp-cue-list"><small>从这里，还可以继续发现</small>'+(expCues[id]||[]).map(c=>'<button type="button" class="exp-cue" data-exp-cue="'+c[1]+'"><span>'+expEsc(c[0])+'</span><span>↗</span></button>').join("")+'</div>';}
+function expEraHTML(keys){return '<div class="exp-era-strip">'+keys.map(k=>'<button class="exp-era-chip" type="button" data-exp-era="'+k+'" aria-pressed="'+(expSession.era===k)+'">'+expEsc(expEraData[k])+'</button>').join("")+'</div>';}
+function expWaterScene(){
+ return '<div class="exp-scene-layout"><div class="exp-scene-main"><div class="exp-scene-main-head"><small>SPATIAL RELATION · 空间关系</small><h2>水道、桥与聚落的关系线索</h2><p>先看可证的跨水关系，再辨认名称与历史几何的缺口。</p></div><div class="exp-scene-visual"><svg viewBox="0 0 820 430" role="img" aria-label="关系结构示意，非历史地图"><defs><pattern id="relGridV2" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#b9cdbd" stroke-width="1" opacity=".45"/></pattern></defs><rect width="820" height="430" fill="url(#relGridV2)"/><path d="M40 210 C180 160 260 250 390 210 S620 155 780 220" fill="none" stroke="#9bbda8" stroke-width="46" stroke-linecap="round" opacity=".55"/><path d="M40 210 C180 160 260 250 390 210 S620 155 780 220" fill="none" stroke="#fffefa" stroke-width="2" stroke-dasharray="7 11"/><g stroke="#567f6b" stroke-width="4" fill="none"><path d="M205 135L205 275"/><path d="M600 125L600 285"/></g><g fill="#fffefa" stroke="#6e9a7e" stroke-width="3"><circle cx="205" cy="135" r="13"/><circle cx="600" cy="125" r="13"/></g><g fill="#355d4e" font-size="18" text-anchor="middle"><text x="205" y="90">万安桥</text><text x="600" y="80">普济桥</text><text x="390" y="265">金泽塘 / 水道</text></g><text x="30" y="380" fill="#789184" font-size="12">关系示意 · 非历史地图 · 不表达精确河道、距离或坐标</text></svg><button class="exp-map-node n1" style="left:25%;top:34%" data-exp-focus="wanan">万安桥</button><button class="exp-map-node n2" style="left:73%;top:33%" data-exp-focus="puji">普济桥</button><button class="exp-map-node n3" style="left:48%;top:68%" data-exp-focus="unknown">未证关系</button></div>'+expEraHTML(["early","town","modern","today"])+'</div><aside class="exp-scene-aside"><article class="exp-insight-card"><div class="exp-insight-kicker">当前问题</div><h3>'+expEsc(expFocusData.water.question)+'</h3><p>'+expEsc(expFocusData.water.text)+'</p><div class="exp-focus-tags"><span>名称冲突</span><span>历史几何缺失</span><span>不画伪地图</span></div></article>'+expCueHTML("water")+'</aside></div>';
 }
-function expEvidenceOpen(open){
- const drawer=$("expEvidenceDrawer");if(!drawer)return;
- drawer.classList.toggle("is-open",!!open);drawer.setAttribute("aria-hidden",open?"false":"true");
+function expBridgeScene(id){
+ const pair=id==="bridge",cards=pair?[["wanan","万安桥",expImages.wanan,"景定年间（1260—1264）始建；1342年加建廊亭。"],["puji","普济桥",expImages.puji,"官方记1267年建；图片说明另有1265异文。"]]:[[id,expFocusData[id].title,expImages[id],expFocusData[id].text]];
+ return '<div class="exp-scene-layout"><div class="exp-scene-main"><div class="exp-scene-main-head"><small>OBJECT OBSERVATION · 对象观察</small><h2>'+(pair?"两座桥，同跨一条水道":expEsc(expFocusData[id].title))+'</h2><p>当代实景用于认识现存对象，不作为历史影像或历史几何。</p></div><div class="'+(pair?"exp-object-pair":"exp-single-object")+'">'+cards.map(c=>'<article class="exp-object-card"><div class="exp-object-image"><img loading="lazy" src="'+expEsc(c[2])+'" alt="'+expEsc(c[1])+'当代实景照片"/></div><div class="exp-object-meta"><small>CONTEMPORARY PHOTO · 当代实景</small><strong>'+expEsc(c[1])+'</strong><p>'+expEsc(c[3])+'</p><button type="button" data-exp-focus="'+c[0]+'">以此对象继续探索</button></div></article>').join("")+'</div></div><aside class="exp-scene-aside"><article class="exp-insight-card"><div class="exp-insight-kicker">当前历史判断</div><h3>'+expEsc(expFocusData[id].question)+'</h3><p>'+expEsc(expFocusData[id].text)+'</p><div class="exp-focus-tags"><span>'+expEsc(expFocusData[id].status)+'</span><span>来源可回查</span></div></article>'+expCueHTML(id)+'</aside></div>';
 }
-function expSyncLayout(){
- const m=$("agentPanel")?.classList.contains("open"),e=$("expEvidenceDrawer")?.classList.contains("is-open");
- const layout=m&&e?"L-ALL":m?"L-WM":e?"L-WE":"L-W";expSession.layout=layout;
- document.querySelectorAll("[data-exp-layout]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.expLayout===layout?"true":"false"));
+function expTempleScene(){
+ return '<div class="exp-scene-layout"><div class="exp-scene-main"><div class="exp-scene-main-head"><small>PLACE & TIME · 遗址与时间</small><h2>一处寺址的建置、毁损与原址重建</h2><p>今天的遗址影像可以连接现场体验，但不能反推未解决的历史位置。</p></div><div class="exp-single-object"><div class="exp-object-image"><img loading="lazy" src="'+expImages.temple+'" alt="颐浩寺遗址当代实景"/></div><div class="exp-object-meta"><small>CONTEMPORARY PHOTO · 当代实景</small><strong>颐浩禅寺遗址</strong><p>1260年始建；1938年大部分建筑毁于轰炸；1992年中心原址重建。吕颐浩命名线索仍待《松江府志》原文。</p>'+expEraHTML(["early","modern","today"])+'</div></div></div><aside class="exp-scene-aside"><article class="exp-insight-card"><div class="exp-insight-kicker">当前问题</div><h3>'+expEsc(expFocusData.temple.question)+'</h3><p>'+expEsc(expFocusData.temple.text)+'</p><div class="exp-focus-tags"><span>HR-4候选</span><span>历史位置未决</span></div></article>'+expCueHTML("temple")+'</aside></div>';
 }
-function expSetLayout(layout){
- expSession.layout=layout;
- document.querySelectorAll("[data-exp-layout]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.expLayout===layout?"true":"false"));
- const panel=$("agentPanel");
- if(layout==="L-ALL"){expEvidenceOpen(true);panel.classList.add("open");if(agentPanelPresentation==="docked")setAgentPanelPresentation("docked");}
- if(layout==="L-WM"){expEvidenceOpen(false);panel.classList.add("open");}
- if(layout==="L-WE"){panel.classList.remove("open");expEvidenceOpen(true);}
- if(layout==="L-W"){panel.classList.remove("open");expEvidenceOpen(false);}
- expSyncLayout();if(document.body.dataset.surface==="explore")expSetAgentContext();
+function expLifeScene(){
+ const photos=[["wanan","万安桥",expImages.wanan],["puji","普济桥",expImages.puji],["temple","颐浩寺遗址",expImages.temple]];
+ return '<div class="exp-scene-layout"><div class="exp-scene-main"><div class="exp-scene-main-head"><small>PRESENT CONNECTION · 当代生活</small><h2>站在今天的金泽，怎样重新看见历史？</h2><p>跨桥、沿水行走、在遗址与街巷之间往返，是今天可以亲自观察的生活经验。</p></div><div class="exp-life-gallery">'+photos.map(p=>'<article class="exp-object-card"><div class="exp-object-image"><img loading="lazy" src="'+p[2]+'" alt="'+p[1]+'当代实景"/></div><div class="exp-object-meta"><small>当代实景 · Fayhoo · CC BY-SA 3.0</small><strong>'+p[1]+'</strong><button type="button" data-exp-focus="'+p[0]+'">回到这个对象</button></div></article>').join("")+'</div></div><aside class="exp-scene-aside"><article class="exp-insight-card"><div class="exp-insight-kicker">把历史连接到今天</div><h3>一次旅行为什么值得在这里停留？</h3><p>可以观察桥如何被今天的人使用、沿水步行如何组织街巷体验、遗址如何进入日常生活。它们是当代观察，不是历史功能的直接证据。</p><div class="exp-focus-tags"><span>旅行体验</span><span>地方感</span><span>当代观察</span></div></article>'+expCueHTML("life")+'</aside></div>';
 }
-function expReturnToOrigin(){
- expEvidenceOpen(false);$("agentPanel").classList.remove("open");
- if(expSession.origin==="home"){nav("home");}
- else if(expSession.origin==="studio"){nav("studio");}
- else nav("home");
+function expUnknownScene(){
+ return '<div class="exp-scene-layout"><div class="exp-scene-main"><div class="exp-scene-main-head"><small>UNKNOWN GAP · 未证关系</small><h2>相邻，不等于曾经有联系</h2><p>把证据没有覆盖的地方留出来，而不是用想象补齐。</p></div><div class="exp-unknown-field"><div class="exp-unknown-core"><strong>历史关系尚未建立</strong><p>颐浩寺遗址与普济桥当前同街/复合POI关系，只能说明当代空间共存。现有材料不能证明二者历史上的功能关系或具体空间联系。</p></div></div></div><aside class="exp-scene-aside"><article class="exp-insight-card"><div class="exp-insight-kicker">认识边界</div><h3>'+expEsc(expFocusData.unknown.question)+'</h3><p>'+expEsc(expFocusData.unknown.text)+'</p><div class="exp-focus-tags"><span>U5 · 当代关系</span><span>U8 · 历史位置未决</span><span>HR-4 · 候选</span></div></article>'+expCueHTML("unknown")+'</aside></div>';
 }
+function expRenderStage(){
+ const d=expFocusData[expSession.focus];$("expStageKicker").textContent="金泽水乡 · "+d.type+" · "+d.status;$("expStageTitle").textContent=d.title;
+ const html=expSession.focus==="water"?expWaterScene():["bridge","wanan","puji"].includes(expSession.focus)?expBridgeScene(expSession.focus):expSession.focus==="temple"?expTempleScene():expSession.focus==="life"?expLifeScene():expUnknownScene();
+ $("expDynamicStage").innerHTML=html;expRenderPath();expRenderEvidence();expSetAgentContext();
+}
+function expApplyFocus(id,source="user",newBranch=false){
+ if(!expFocusData[id]||id===expSession.focus)return;
+ if(newBranch){const old=expActiveBranch(),nextId=Math.max(...expSession.branches.map(b=>b.id))+1;expSession.branches.push({id:nextId,label:"分支 "+nextId,trail:old.trail.slice()});expSession.activeBranch=nextId;}
+ const b=expActiveBranch();b.trail.push({focus:id,label:expFocusData[id].title,source});if(b.trail.length>30)b.trail.shift();expSession.focus=id;expRenderStage();
+}
+function expGoBack(){const b=expActiveBranch();if(b.trail.length<2)return;b.trail.pop();expSession.focus=b.trail[b.trail.length-1].focus;expRenderStage();}
+function expGoToPath(i){const b=expActiveBranch();if(!Number.isInteger(i)||i<0||i>=b.trail.length)return;b.trail=b.trail.slice(0,i+1);expSession.focus=b.trail[b.trail.length-1].focus;expRenderStage();}
+function expSwitchBranch(id){const b=expSession.branches.find(x=>x.id===id);if(!b)return;expSession.activeBranch=id;expSession.focus=b.trail[b.trail.length-1].focus;expRenderStage();}
+function expSetEra(era){if(!expEraData[era])return;expSession.era=era;expRenderStage();}
+function expEvidenceOpen(open){const d=$("expEvidenceDrawer");if(!d)return;d.classList.toggle("is-open",!!open);d.setAttribute("aria-hidden",open?"false":"true");}
+function expSyncLayout(){const m=$("agentPanel")?.classList.contains("open"),e=$("expEvidenceDrawer")?.classList.contains("is-open"),layout=m&&e?"L-ALL":m?"L-WM":e?"L-WE":"L-W";expSession.layout=layout;document.querySelectorAll("[data-exp-layout]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.expLayout===layout?"true":"false"));}
+function expSetLayout(layout){expSession.layout=layout;const p=$("agentPanel");if(layout==="L-ALL"){expEvidenceOpen(true);p.classList.add("open");if(agentPanelPresentation==="docked")setAgentPanelPresentation("docked");}if(layout==="L-WM"){expEvidenceOpen(false);p.classList.add("open");}if(layout==="L-WE"){p.classList.remove("open");expEvidenceOpen(true);}if(layout==="L-W"){p.classList.remove("open");expEvidenceOpen(false);}expSyncLayout();expSetAgentContext();}
+function expReturnToOrigin(){expEvidenceOpen(false);$("agentPanel").classList.remove("open");if(expSession.origin==="home")nav("home");else if(expSession.origin==="studio")nav("studio");else nav("home");}
 function enterExplore(query=""){
- const params=new URLSearchParams(query||"");
- returnAnchor=expSession.homeAnchor;
- expSession.query=params.get("question")||params.get("title")||"";
- $("expOriginLabel").textContent="起点："+(expSession.origin==="home"?"HOME策展漫游":expSession.origin==="studio"?"Studio工作面":"自由探索");
- $("expSessionLabel").textContent="EXP-金泽水乡 · "+(expSession.query?"承接问题":"自由探索");
- if(expSession.query){expCreateProposal(expSession.query);}
- else{expSession.proposal=null;expSetAgentContext();}
- expApplyFocus(expSession.focus,"entry");expSetView("overview");expSetEra(expSession.era);expSetLayout("L-W");
+ const p=new URLSearchParams(query||"");returnAnchor=expSession.homeAnchor;expSession.query=p.get("question")||p.get("title")||"";
+ expSession.focus="water";expSession.era="early";expSession.branches=[{id:1,label:"主线",trail:[{focus:"water",label:"金泽塘与水道名称"}]}];expSession.activeBranch=1;expSession.proposal=null;
+ $("expOriginLabel").textContent="起点："+(expSession.origin==="home"?"HOME策展漫游":expSession.origin==="studio"?"Studio工作面":"自由探索");$("expSessionLabel").textContent="EXP-金泽水乡 · "+(expSession.query?"承接问题":"自由探索");
+ if(expSession.query)expCreateProposal(expSession.query);expRenderStage();expSetLayout("L-W");
 }
 function expClickHandler(e){
- const focus=e.target.closest("[data-exp-focus]");if(focus){expApplyFocus(focus.dataset.expFocus);return;}
- const view=e.target.closest("[data-exp-view]");if(view){expSetView(view.dataset.expView);return;}
+ const f=e.target.closest("[data-exp-focus]");if(f){expApplyFocus(f.dataset.expFocus,"user",true);return;}
+ const c=e.target.closest("[data-exp-cue]");if(c){expApplyFocus(c.dataset.expCue,"cue",true);return;}
  const era=e.target.closest("[data-exp-era]");if(era){expSetEra(era.dataset.expEra);return;}
+ const path=e.target.closest("[data-exp-path-index]");if(path){expGoToPath(Number(path.dataset.expPathIndex));return;}
+ const branch=e.target.closest("[data-exp-branch-id]");if(branch){expSwitchBranch(Number(branch.dataset.expBranchId));return;}
+ if(e.target.closest("[data-exp-back]")){expGoBack();return;}if(e.target.closest("[data-exp-root]")){expGoToPath(0);return;}
  const layout=e.target.closest("[data-exp-layout]");if(layout){expSetLayout(layout.dataset.expLayout);return;}
- if(e.target.closest("#expProposalApply")){if(expSession.proposal){expApplyFocus(expSession.proposal.focus,"mohen-confirmed");expSession.proposal=null;expSetAgentContext();}return;}
 }
 $("expWorkspace").addEventListener("click",expClickHandler);
-$("expAgentProposal").addEventListener("click",e=>{if(e.target.closest("#expProposalApply")&&expSession.proposal){expApplyFocus(expSession.proposal.focus,"mohen-confirmed");expSession.proposal=null;expSetAgentContext();}else if(e.target.closest("#expProposalDismiss")){expSession.proposal=null;expSetAgentContext();}});
+$("expAgentProposal").addEventListener("click",e=>{if(e.target.closest("#expProposalApply")&&expSession.proposal){const p=expSession.proposal;expSession.proposal=null;expApplyFocus(p.focus,"mohen-confirmed",true);expSetAgentContext();}else if(e.target.closest("#expProposalDismiss")){expSession.proposal=null;expSetAgentContext();}});
 $("agentAnchor").addEventListener("click",()=>{if(document.body.dataset.surface==="explore"){expSetAgentContext();expSyncLayout();}});
-
 const studioSteps=[["brief","委托"],["research","研究"],["insight","认识"],["create","创作"],["deliver","交付"]];
 const kindNames={
  research_brief:"研究委托",source_anchor:"来源锚点",reading_note:"阅读笔记",evidence_note:"证据笔记",
