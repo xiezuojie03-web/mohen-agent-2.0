@@ -920,3 +920,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **当前状态：** `R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`；PDW-05仍IN_PROGRESS；后续阶段NOT_STARTED。
 - **下一步唯一动作：** 等待Owner审核R2报告并明确是否授权后续个人空间视觉表达与HTML原型阶段；未经授权不自动启动。
 
+
+
+### R2交付文档状态一致性补正与最终回读（2026-11-30）
+
+- R2报告状态头统一为 `R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`，提交 `ad5c4af79b530b502e3063b423a3869237a82454`。
+- PDW-05正式入口V0.3修正R1历史审核状态说明、消除重复章节标题并保留R2停止点，提交 `5741315de0e208304f8469b352642c28f1b330ff`。
+- CURRENT补入R2明确状态码及Owner审核停止点，提交 `32313e80ee917ebca48e0d5b75d19e81db0aa7e4`。
+- 最终回读：R2报告、PDW-05正式入口、CURRENT和progress均从main读取成功；报告必需章节、入口引用、R1 Owner认可状态、R2当前状态及停止点检查通过。
+- 最终main HEAD以本条追加提交后的远端main为准；本轮所有写入仅涉及R2报告、PDW-05正式入口、CURRENT和progress四份文档，没有生产代码/数据变更。
