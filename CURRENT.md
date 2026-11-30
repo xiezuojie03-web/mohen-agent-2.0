@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-03 R0补正及R1—R4完成；R5进行中）  
+> 当前核验日期：2026-11-30（PDW-03已完成R0—R7并正式关闭；PDW-04为下一工作包，尚未启动）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -43,17 +43,17 @@
 
 ### PDW-03—PDW-05
 
-- **PDW-03 EXP：** \`R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED\`。R5效果由Owner验收通过、执行方自检通过、G3 PASS；R6探索导演设计—工程映射完成；R7按PLAN V1.19 §6.1.1完成五层交付自检，整体为PASS_WITH_LIMITATIONS。Owner最终签收尚未取得，因此PDW-03整体尚未CLOSED。
+- **PDW-03 EXP：** `CLOSED / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。Owner已验收R5唯一原型效果；R6/R7技术合同、工程映射和五层交付由执行方全面自检通过（PASS_WITH_LIMITATIONS），不再要求Owner审阅技术文件。生产探索导演能力仍按NOT_IMPLEMENTED / NOT_VERIFIED / NOT_RUN保留，不代表生产通过。最新关闭记录见PDW-03入口§17.21及R6/R7报告§16。
 - **唯一正式入口：** [PDW-03 EXP正式入口](tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md)，最新状态与R6/R7结果见§17.20。
 - **R6/R7正式报告：** [探索导演设计—工程映射与五层交付自检报告V0.1](tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md)。
-- **唯一EXP原型：** [PDW-03统一父壳EXP整合HTML](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html)，Blob SHA \`011c60885544429c822c7e52d212a1feeb2087f9\`。本轮未修改、不创建平行原型。
+- **唯一EXP原型：** [PDW-03统一父壳EXP整合HTML](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html)，Blob SHA `011c60885544429c822c7e52d212a1feeb2087f9`。本轮未修改、不创建平行原型。
 - **方法论：** EXP探索导演机制（Exploration Direction Framework）；技术实现层为动态探索路径编排器（Exploration Orchestrator）。采用当前情境、机会识别、路径编排、舞台响应四层协同；不复制Studio五阶段、不新增EXP专属Agent。
 - **R6交付：** ContextEnvelope/ExplorationContext、12元素×10意图矩阵、候选生成/排序/去重/UNKNOWN/冲突规则、八类状态对象与持久化边界、证据同步、事件/幂等/恢复、双组件职责、15项设计—工程映射、23项验收规格。
 - **R7自检：** 五层交付分别为PASS、PASS、PASS_WITH_LIMITATIONS、PASS（原型基线保持）、PASS_WITH_LIMITATIONS；方法论14项一致性审查PASS_WITH_LIMITATIONS。
 - **生产缺口：** 全局MohenHost/ContextEnvelope、Candidate服务、完整Focus/Transition/Trail/Branch持久化、焦点证据原子同步、幂等receipt、恢复checkpoint及HOME生产return anchor尚未实现或验证；既有Jinze Runtime/四类意图不等同开放式探索导演。
 - **NOT_RUN：** 本轮未运行Vitest/Playwright、新增23项验收用例、真实浏览器、多视口、键盘/读屏、真实Agent、数据库/RLS/权利及端到端。未把这些标记为PASS。
 - **工程边界：** 未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格；未启动阶段B/C、PDW-04/05。
-- **PDW-04 Admin、PDW-05个人空间：** \`NOT_STARTED\`。仍须等待PDW-03 Owner最终签收，按PLAN §6唯一顺序推进。
+- **PDW-04 Admin、PDW-05个人空间：** `NOT_STARTED`。仍须等待PDW-03 Owner最终签收，按PLAN §6唯一顺序推进。
 ## 2. PDW统一施工阶段门与M5独立边界
 
 - **阶段A（当前）：** PDW-00至PDW-05按顺序完成设计和五层交接准备；单包状态达到`DESIGN_COMPLETE / HANDOFF_READY / IMPLEMENTATION_NOT_STARTED`后继续下一包设计，不启动对应专项代码施工。
@@ -72,11 +72,11 @@
 
 ## 4. 下一步唯一任务
 
-**当前任务：Owner审阅PDW-03 R6/R7设计交接成果并作最终签收。**
+**下一工作包：PDW-04｜Admin完整治理工作面设计（NOT_STARTED）。**
 
-- R6/R7执行方自检已完成；正式报告见PDW-03入口§17.20及专项报告。
-- Owner签收前，PDW-03状态保持\`DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED\`，不得标记CLOSED或OWNER_APPROVED。
-- Owner签收后，按PLAN V1.19 §6.1.2进入PDW-04设计；仍不得直接进入阶段B/C。阶段B须等待PDW-00至PDW-05全部逐包签收，阶段C须另行取得Owner统一施工授权。
+- PDW-03已正式关闭；技术自检和Owner职责校准见唯一入口§17.21及R6/R7报告§16。
+- 本轮不启动PDW-04；后续启动时严格按PLAN V1.19 §6读取正式入口、继承PDW-00全局底座并完成五层交付。
+- PDW-04签收后才可启动PDW-05；全部PDW-00至PDW-05逐包签收后才进入阶段B全局工程交接审查，阶段C仍须另行取得Owner统一施工授权。
 - M5既有业务合同及必要阻断修复继续按其原授权执行；本次PDW-03不改变其范围。
 ## 5. 既有历史审计入口
 
@@ -86,27 +86,29 @@
 - 2026-11-28 Owner反馈后补强：修复全局导航事件绑定；移除顶部“体验轻提示”，将其归位为墨痕呈现状态；把墨痕状态分为呈现、交互、任务三个独立状态轴及用户控制偏好。最新原型与正式入口已更新，等待Owner复验；真实浏览器验收仍NOT_RUN。
 
 
-## PDW-01正式关闭状态（2026-11-29）
+## 6. 历史执行记录（以下条目仅供追溯，不代表当前断点）
+
+### 历史记录｜PDW-01正式关闭状态（2026-11-29）
 
 PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交付材料由执行方自检PASS。V0.3为唯一交付原型，V0.1/V0.2仅作历史。浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细记录见PDW-01正式入口V1.5 §27。PDW-02现已正式关闭；PDW-03 EXP当前为IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_IN_PROGRESS / THEME_SELECTED / PROTOTYPE_V0.1_CREATED / STATIC_VALIDATION_PASS / BROWSER_VALIDATION_NOT_RUN / G3_PENDING；唯一任务为完成R5真实浏览器与多视口验收，取得真实运行证据前不得关闭G3或进入R6；HOME施工仍冻结。
 
 
 
-## PDW-03 R5最新执行断点（2026-11-30）
+### 历史记录｜PDW-03 R5最新执行断点（2026-11-30）
 
 - 唯一原型：`tasks/implementation/PDW/prototypes/PDW-03_EXP_金泽水乡双组件自由探索原型_V0.1.html`，Blob SHA `93affe3ffe53bc72841cf7f118047ecb6f2cc726`。
 - R5浏览器验收仍未运行：外部运行器此前余额错误未创建run；本地Chromium加载GitHub raw地址被`ERR_BLOCKED_BY_ADMINISTRATOR`阻断。无真实渲染、交互或多视口证据。
 - 源码级风险点已补记PDW-03正式入口§17.8；这些核对不构成运行PASS。G3保持PENDING，R6不得启动。
 
 
-## PDW-03 R5浏览器通道复核（2026-11-30）
+### 历史记录｜PDW-03 R5浏览器通道复核（2026-11-30）
 
 - 正式入口§17.9记录了本轮实际通道核验：TinyFish余额为-$0.04，未启动运行；本地Chromium/Playwright已安装，但GitHub Raw DNS解析失败；Vercel Sandbox Desktop会产生团队计费，本轮未授权启动。
 - 桌面宽屏、平板、390px、320px视口及A—E核心交互均保持`NOT_RUN`；环境阻断记为`BLOCKED`，不等于原型运行FAIL。
 - R5保持`IN_PROGRESS`，G3保持`PENDING`；不得进入R6/R7。唯一下一步：Owner提供可用且获授权的真实浏览器通道，恢复后完成真实运行验收。
 
 
-## PDW-03 R5最新状态（2026-11-30，继承式EXP统一父壳原型已交付）
+### 历史记录｜PDW-03 R5最新状态（2026-11-30，继承式EXP统一父壳原型已交付）
 
 - **唯一当前Owner体验验收原型：** tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html。
 - **最新原型Blob SHA：** 78ac82eb3e22b5e40622bc392558e722c047015f；**最新提交：** fdc55350d010dbbb6a2cb56541608c48cbbb7490。
@@ -120,14 +122,14 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - **下一步唯一任务：** Owner在真实浏览器检查唯一原型并集中反馈；执行方按反馈修订后提交G3。正式记录见PDW-03入口§17.12。
 
  
-## PDW-03 EXP V0.3更新（2026-11-30）
+### 历史记录｜PDW-03 EXP V0.3更新（2026-11-30）
 - 唯一整合原型路径不变：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；本次在main上将EXP工作面更新为V0.3，保留PDW-02整合父壳、HOME srcdoc、Studio工作面和唯一全局墨痕宿主。
 - 本轮重构移除EXP头部四种视域布局按钮，将对象热点、年代节点、发现线索和当代对象影像组织进同一持续舞台；证据回查继续按当前焦点生成，探索路径/分支/回退继续使用原有会话状态。
 - 本轮只完成源码更新，真实浏览器及多视口验收仍为`NOT_RUN`；G3保持`PENDING`，R5保持`IN_PROGRESS`，不启动R6/R7。
 - 本轮未修改PDW-00全局底座、HOME、Studio、生产业务代码、API、数据库、权限或Agent Runtime。详见PDW-03正式入口§17.15。
 
 
-## PDW-03 EXP V0.4更新（2026-11-30，Owner两项优化反馈）
+### 历史记录｜PDW-03 EXP V0.4更新（2026-11-30，Owner两项优化反馈）
 
 - **唯一整合原型路径不变：** tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html；页面内部版本更新为V0.4。
 - **V0.4原型提交：** 6cc9099c118984a9f76abed56aec6a44455b93cf；**Blob SHA：** b62424f6695aa1cf71ca31b3d30616a2ed95484b。
@@ -139,7 +141,7 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - **下一步唯一任务：** 在真实浏览器集中验收V0.4，覆盖点/面/线兴趣探索、按需信息与证据、时间节点、路径回退、HOME/EXP/Studio并列停靠和小屏降级；问题在同一稳定路径修复复验。详见PDW-03正式入口§17.16。
 
 
-## PDW-03 Owner设计裁决补记（2026-11-30）
+### 历史记录｜PDW-03 Owner设计裁决补记（2026-11-30）
 
 - **EXP方法论：** Owner认可“EXP探索导演机制（Exploration Direction Framework）”，技术能力层称“动态探索路径编排器（Exploration Orchestrator）”。其核心是基于当前情境、用户意图、探索元素和证据条件动态识别候选方向；用户选择后才形成实际路径。EXP允许自由分叉、回退、暂停、UNKNOWN与无结论，不复制Studio五阶段创作导演流程。
 - **后续合同要求：** R6/R7必须将探索情境、候选方向、转换、实际路径/分支、观察历史、证据上下文分离建模；明确不同元素与不同用户意图的路径规则、证据同步、用户确认、异常恢复及跨元素正反向测试。单一主题HTML原型不能替代规则矩阵与状态转换合同。
@@ -151,7 +153,7 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - **R5收口顺序补充：** G3关闭前，先完成PDW-00顶部/底部全局壳定向差异矩阵；必要时仅在现有EXP唯一整合HTML路径内做最小父壳继承修正，保护HOME/Studio及墨痕唯一宿主；随后对同一原型完成真实浏览器、多视口与关键交互验收。全局壳继承与全局墨痕继承分别判定，任一关键HOLD未关闭不得关闭G3。详见PDW-03正式入口§17.17.9。
 
 
-## PDW-03 R5最新执行状态（2026-11-30｜全局壳源码修复完成，交Owner验收）
+### 历史记录｜PDW-03 R5最新执行状态（2026-11-30｜全局壳源码修复完成，交Owner验收）
 
 - **唯一原型：** `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`。
 - **最新原型Blob SHA：** `011c60885544429c822c7e52d212a1feeb2087f9`；最新提交：`ee807d4301386ade7225469dfd9703a05c9f1319`。
@@ -163,7 +165,7 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - **R6/R7具体要求：** 以PDW-03入口§17.17.6为强制依据：R6完成探索导演规则、状态模型、输入输出、接口/权限/持久化/异常恢复和跨元素跨意图测试矩阵的设计—工程映射；R7完成五层交付自检、唯一原型与行为契约/工程落点的一致性核验、正反向验收清单和实施收口准备。详见正式入口§17.17.6。
 
 
-## PDW-03 R5/G3正式收口（2026-11-30｜Owner确认通过）
+### 历史记录｜PDW-03 R5/G3正式收口（2026-11-30｜Owner确认通过）
 
 - **Owner裁决：** Owner已明确确认EXP原型阶段性效果验收通过，并授权执行方完成其余自检后收口。
 - **R5：** `CLOSED / OWNER_EXPERIENCE_ACCEPTED / SOURCE_SELF_CHECK_PASS`。
