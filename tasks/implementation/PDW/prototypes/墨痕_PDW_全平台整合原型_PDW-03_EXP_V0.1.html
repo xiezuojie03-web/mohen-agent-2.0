@@ -764,7 +764,7 @@ $('agentAnchor').onclick=()=>{if(!$('agentPanel').classList.contains('open')){if
 $('agentClose').onclick=()=>{$('agentPanel').classList.remove('open');document.body.classList.remove('studio-agent-docked');if(document.body.dataset.surface==='explore')expSyncLayout();};
 initAgentPanelModes();
 $('hintDismiss').onclick=()=>$('agentHint').classList.remove('open');
-$('agentForm').onsubmit=e=>{e.preventDefault();const q=$('agentQuestion').value.trim();if(!q)return;if(document.body.dataset.surface==='studio'){studioAppendConversation("user",q);studioAppendConversation("assistant","已把这条补充纳入当前项目的演示对话脉络。实际模型分析与研究执行属于幕后能力；本原型只验证对话与舞台的职责分工，不调用真实Agent。");$('studioResearchState').textContent='收到一条新的演示讨论';}else if(document.body.dataset.surface==='explore'){expCreateProposal(q);$('agentPanel').classList.add('open');}else{try{homeWindow().CEI_HOME_EXTERNAL_QUESTION?.(q)}catch(err){}}$('agentQuestion').value='';};
+$('agentForm').onsubmit=e=>{e.preventDefault();const q=$('agentQuestion').value.trim();if(!q)return;if(document.body.dataset.surface==='studio'){studioAppendConversation("user",q);studioAppendConversation("assistant","已把这条补充纳入当前项目的演示对话脉络。实际模型分析与研究执行属于幕后能力；本原型只验证对话与舞台的职责分工，不调用真实Agent。");$('studioResearchState').textContent='收到一条新的演示讨论';}else if(document.body.dataset.surface==='explore'){expCreateProposal(q);$('agentPanel').classList.add('open');expSyncLayout();}else{try{homeWindow().CEI_HOME_EXTERNAL_QUESTION?.(q)}catch(err){}}$('agentQuestion').value='';};
 
 
 
