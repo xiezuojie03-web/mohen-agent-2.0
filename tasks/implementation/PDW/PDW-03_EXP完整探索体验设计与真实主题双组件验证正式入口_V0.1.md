@@ -1795,7 +1795,8 @@ R6：`COMPLETE / SELF_CHECK_PASS`。上述合同为设计交接，不是生产�
 3. 对R6合同作纯技术纠偏：补齐ContextEnvelope action；分离EXIT_TO_ORIGIN与END_SESSION；隔离EXP局部观察状态与PDW-00全局呈现轴；将跨域权利校验明确为带核验引用/时间戳的快照，避免误称分布式原子事务。
 4. 重新核验EXP页面、会话API、研究服务、read-model桥、Experience Runtime、Evidence-aware Replan、Surface/Composition、Jinze局部Presence、根布局和GlobalNav实际main源码。
 5. 将全局Footer、移动导航、MohenHost及GlobalNav差异明确列为PDW-00阶段B/C依赖；EXP不得自行新增平行组件。
-6. 核正R6/R7报告中的EXP源码路径；补充说明Jinze MohenPresence是页面局部组件，不是全局MohenHost。
+6. 核验insight-views关系图生成链路：当前LLM边关系仅带文本出处，未绑定稳定evidence/source ID，未校验端点与出处归属；已登记为PDW03-H13，正式历史关系表达前必须增加证据回链与校验。
+7. 核正R6/R7报告中的EXP源码路径；补充说明Jinze MohenPresence是页面局部组件，不是全局MohenHost。
 
 详细证据、代码路径、状态及五层复核见R6/R7报告§16。
 
