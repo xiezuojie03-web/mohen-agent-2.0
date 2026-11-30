@@ -840,3 +840,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **范围保护：** 未修改生产Admin UI/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署或生产数据。
 - **当前状态：** R5_CLOSED / R6_COMPLETE / R7_IN_PROGRESS / ADMIN_IMPLEMENTATION_NOT_STARTED。
 - **下一步：** R7五层交付自检与正式收口；不启动PDW-05、阶段B或阶段C。
+
+
+## 2026-11-30｜PDW-04 R7五层交付自检通过并正式关闭
+
+- **R7正式报告：** `tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`；创建提交`f93c77fe07088ee6b3381e3cdaf60e00c415c023`。
+- **五层最终结果：** 设计规范PASS；组件与行为契约PASS；设计—工程映射PASS_WITH_LIMITATIONS；可操作HTML原型PASS（浏览器NOT_TESTED）；工程实施与验收准备PASS_WITH_LIMITATIONS。
+- **全局一致性：** PDW-00至PDW-04继承关系、八工作区/四队列/六路径、Owner自创作品责任确认、Reviewer/Gate独立性、SIMULATED标识和生产工程边界均通过执行方自检。
+- **最终状态：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`。
+- **R5：** Owner已签收并关闭；唯一HTML Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`；浏览器真实验收保持`NOT_TESTED`。
+- **R6：** `R6_COMPLETE / TECHNICAL_SELF_CHECK_PASS_WITH_LIMITATIONS`。
+- **R7：** `R7_COMPLETE / FIVE_LAYER_SELF_CHECK_PASS_WITH_LIMITATIONS`。
+- **关键工程差距：** 统一治理队列、Owner Release Confirmation正式服务、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、Membership/Grant/Invite、跨域AuditEvent、全局墨痕生产Host和平台健康监控等未实现或未验证，已登记于R6/R7报告，转未来阶段B/C处理。
+- **范围保护：** 未修改生产Admin UI/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署或生产数据；未启动PDW-05、阶段B、阶段C。
+- **正式停止点：** PDW-04关闭后停止，等待Owner下一步指令；不得自动进入PDW-05、阶段B或阶段C。
