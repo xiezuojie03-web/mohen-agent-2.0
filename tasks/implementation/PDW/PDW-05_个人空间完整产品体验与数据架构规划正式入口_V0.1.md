@@ -1,12 +1,12 @@
 # 墨痕 PDW-05｜个人空间完整产品体验与数据架构规划正式入口
 
 > 正式入口：PDW-05-20261130-01  
-> 当前版本：V0.3（R2交互模型与数据对象边界设计已交付，等待Owner审核）  
+> 当前版本：V0.4（R3视觉信息表达与HTML交互原型已交付，等待Owner浏览器验收）  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6  
 > 仓库：xiezuojie03-web/mohen-agent-2.0  
 > 分支：main  
-> 当前阶段：R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING  
-> 工作包状态：PDW-05_IN_PROGRESS（R0/R1已完成并获Owner认可；R2已交付；后续阶段未启动）
+> 当前阶段：R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED  
+> 工作包状态：PDW-05_IN_PROGRESS（R0/R1/R2已完成并获Owner认可；R3原型已交付；设计—工程映射及阶段B/C未启动）
 
 ## 0. 文件职责与权威关系
 
@@ -105,3 +105,17 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 - 报告创建提交：b9af7d4dc48ff293f73ba83a3a2a271c349d587c。
 - R2范围：交互模型与数据对象边界设计；不含HTML原型、详细Schema/API/RLS、生产代码或数据变更。
 - 当前停止状态：R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING；等待Owner审核，不自动进入下一阶段。
+
+
+## 7. R3视觉信息表达与HTML交互原型交付（2026-12-01）
+
+- **Owner授权：** Owner认可R3第一步GitHub main基线核验结果，正式授权视觉信息表达设计；并明确要求先完成视觉设计与内部自检，再制作HTML原型。
+- **视觉设计报告：** [PDW-05 R3个人空间视觉信息表达设计报告V0.1](PDW-05_R3_个人空间视觉信息表达设计报告_V0.1.md)；提交 `47a0e89f077e92c91a0d30da593b617849b6e605`。
+- **视觉设计结论：** 采用「个人探索图谱 × 时间脉络 × 旅程路径」复合表达；完整保留探索概览、兴趣脉络、继续体验、我的旅程、个人资料与控制五区。兴趣脉络采用聚焦式关系地图/演变时间线双视图；我的旅程采用多旅程目录/主干与分支路径/Checkpoint回顾。个人笔记与Studio正式研究笔记保持独立。
+- **内部设计自检：** PASS。五区结构、Agent候选确认、四类恢复场景、多分支旅程、真实探索成就、默认私有、Agent授权和全局父壳继承均通过设计一致性检查。
+- **唯一R3 HTML原型：** [墨痕 PDW-05 个人空间 R3 V0.1](prototypes/墨痕_PDW_全平台整合原型_PDW-05_个人空间_R3_V0.1.html)；原型最新Blob SHA `a7c3a4b1644ff43cfce17088e11ad345d0521916`；最新修复提交 `d922e8674efc4961734db7787723192bf67abfe6`。初始原型提交 `9a20e863f6c1440760035fc4c3ca13a6a1ea0928`。
+- **原型覆盖：** 五区切换；兴趣关系地图/时间线、主题详情、候选依据/确认/忽略/隐藏；EXP/WATCH/Studio/个人旅程恢复详情与模拟恢复；多旅程切换、分支、暂停/恢复/归档/重开；个人笔记编辑；个人资料、授权切换/撤回、隐私/导出/删除说明；全局工作面交接示意。
+- **静态自检：** HTML结构闭合PASS；单一内联脚本语法解析PASS；静态ID重复检查PASS；五区及四类恢复场景覆盖PASS；候选/旅程/授权关键操作处理器覆盖PASS；响应式断点与减少动态规则存在PASS；未发现生产API/数据库/本地持久化调用。原型数据与交互均为本地演示状态。
+- **浏览器验收：** NOT_TESTED。浏览器自动化未能启动（执行服务额度不足），未因此重试；当前不能声称实际浏览器渲染、点击、多视口、键盘或触屏验收通过。Owner仍需在浏览器实际体验并签收。
+- **工程边界：** 未修改生产UI/API/数据库Schema/RLS/权限/Agent Runtime/生产数据；未实施真实跨模块恢复；WATCH进度API接线、EXP跨用户隔离、真实授权执行仍按R2差距记录。
+- **当前状态：** `R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED`。R3原型交付后停止，等待Owner浏览器验收；未启动设计—工程映射、阶段B或阶段C。
