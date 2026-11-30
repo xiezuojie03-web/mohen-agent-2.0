@@ -3,7 +3,7 @@
 **报告版本：** V0.1  
 **核验日期：** 2026-11-30  
 **执行分支：** \`main\`  
-**当前状态：** \`R5_IN_PROGRESS / SELF_CHECK_PARTIAL / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REVIEW_PENDING\`
+**当前状态：** \`R5_OWNER_ACCEPTED / R5_CLOSED / STATIC_AND_SIMULATION_CHECK_PASS / BROWSER_NOT_TESTED\`
 
 ---
 
@@ -233,7 +233,7 @@ PDW-03整合父壳源文件Blob SHA：
 
 **当前状态：**
 
-\`R5_IN_PROGRESS / SELF_CHECK_PARTIAL / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REVIEW_PENDING\`
+\`R5_OWNER_ACCEPTED / R5_CLOSED / STATIC_AND_SIMULATION_CHECK_PASS / BROWSER_NOT_TESTED\`
 
 R5-S1基线继承核验完成；R5-S2整合式原型初版已提交；R5-S3六路径模拟联调通过；R5-S4按Owner裁决取消真实浏览器执行验收，改为静态布局规则与模拟交互检查；R5-S5整体自检仍为部分通过。
 
@@ -287,7 +287,7 @@ Owner指出全局顶部和底部占据页面高度比例过大，尤其底部，
 
 当前R5状态继续为：
 
-R5_IN_PROGRESS / SELF_CHECK_PARTIAL / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REVIEW_PENDING
+R5_OWNER_ACCEPTED / R5_CLOSED / STATIC_AND_SIMULATION_CHECK_PASS / BROWSER_NOT_TESTED
 
 真实浏览器验收不再是待办事项。作品治理责任记录、任务详情字段、质控/审计细项和跨工作区状态回归仍须按R5范围处理。R5最终完成后仍须停止并等待Owner体验与审核。
 
@@ -367,7 +367,7 @@ R5_IN_PROGRESS / SELF_CHECK_PARTIAL / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REV
 
 **执行方结论：**
 
-`R5_EXECUTION_COMPLETE / STATIC_AND_SIMULATION_CHECK_PASS / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REVIEW_PENDING`
+`R5_OWNER_ACCEPTED / R5_CLOSED / STATIC_AND_SIMULATION_CHECK_PASS / BROWSER_NOT_TESTED`
 
 R5执行范围内的HTML原型、治理交互补齐、六路径模拟回归及静态自检已完成。真实浏览器验收按Owner裁决不执行，相关体验项目保持`NOT_TESTED`，不作为待恢复资源的阻塞项。
 
@@ -414,3 +414,20 @@ R5执行范围内的HTML原型、治理交互补齐、六路径模拟回归及�
 此前将基线已有能力描述为“本轮补齐”的措辞不准确，以本节§19.1—19.4的基线对照、真实增量和故障说明为准。
 
 当前状态仍为`R5_EXECUTION_COMPLETE / STATIC_CHECK_PASS / OWNER_REVIEW_PENDING`。最新修复尚未经过Owner真实体验审核；R5不得标记CLOSED，也不得启动后续阶段。
+
+
+## 20. Owner正式签收回执（2026-11-30）
+
+Owner已明确签收本报告对应的最新整合HTML原型，并授权执行方继续完成R6、R7及PDW-04后续设计交接准备，直至PDW-04正式关闭。
+
+- 签收对象：本报告§19.4修复后的唯一R5 HTML原型。
+- 唯一原型路径：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`。
+- 签收Blob SHA：`1479f99adb2ef4eb880804d30a13a026b1b309c5`。
+- 修复提交：`117d586748e7d08400765c00be8130ac85c80e33`。
+- Owner状态：`R5_OWNER_ACCEPTED / R5_CLOSED`。
+- 静态/模拟自检：保持§18—§19所述结论；修复后两段内联脚本语法解析PASS，HTML页面源码与工作面切换结构静态存在。
+- 浏览器边界：按Owner裁决不执行真实浏览器验收；实际浏览器渲染、多视口、触屏、键盘体验和控制台继续为`NOT_TESTED`。
+- 签收效力：仅表示Owner接受该HTML设计原型效果，不表示生产Admin UI/API/数据库/RLS/权限/Agent Runtime已实现或运行通过。
+- 后续授权：R6设计—工程映射、R7五层交付自检及PDW-04文档/状态收口已获连续授权；不包含Admin生产工程施工、阶段B、阶段C或PDW-05。
+
+本节优先于此前等待Owner审核的历史状态；历史记录保留作为过程证据，不再作为当前状态。
