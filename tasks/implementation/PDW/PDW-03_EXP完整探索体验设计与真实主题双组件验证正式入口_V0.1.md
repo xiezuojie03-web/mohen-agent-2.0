@@ -1172,7 +1172,7 @@ Owner对V0.2原型提出两项正式否定意见：①原型没有在PDW-00全�
 **一、唯一当前原型**
 
 - **唯一当前Owner体验验收原型：** [墨痕 PDW-00—PDW-03 全平台整合原型｜EXP增量设计 V0.1](prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html)。
-- GitHub main最新提交：52ac4548f9a6e095b39ac6155e60198311a7c1e7；Blob SHA：48bf1a86b9c311b8dc9df6ce53b6a69473123c7e。
+- GitHub main最新提交：fdc55350d010dbbb6a2cb56541608c48cbbb7490；Blob SHA：78ac82eb3e22b5e40622bc392558e722c047015f。
 - **唯一结构父级：** PDW-02已签收整合原型 prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html，Blob SHA 3034b6964a0c03da6c737ab2dbff96793e5a963a。
 - 旧独立EXP原型及其内部V0.2继续保留为撤回验收的历史迭代，不再作为当前验收对象；不另建并行有效原型。
 
