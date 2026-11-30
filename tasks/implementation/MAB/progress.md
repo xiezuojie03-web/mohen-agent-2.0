@@ -870,3 +870,26 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **范围保护：** 仅新增R0报告、PDW-05正式入口并同步CURRENT/progress；未修改PLAN、AGENTS、生产UI/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署或生产数据；未制作原型；未进入阶段B/C。
 - **当前状态：** PDW-05仅R0完成，等待Owner审核；体验架构、数据架构、关键交互、HTML原型、设计—工程映射均NOT_STARTED。
 - **下一步唯一动作：** Owner审核R0报告并明确是否授权下一阶段。授权前立即停止，不自动继续。
+
+
+---
+
+## 2026-11-30｜PDW-05 R1个人空间产品体验架构设计交付
+
+- **执行授权：** Owner已审核认可R0，并以本轮正式指令授权启动R1；本轮指令取代此前R1启动指令。执行边界为产品体验架构，不制作HTML原型，不开展详细数据库Schema/API/RLS和生产UI实施。
+- **执行基线：** 仓库 `xiezuojie03-web/mohen-agent-2.0`，分支main；R1启动时递归Git树HEAD `dd369342c1203ecd6fbf049107910ae54aafea7b`；唯一施工计划 `tasks/implementation/MAB/PLAN.md` V1.19 §6。
+- **权威输入：** 读取PLAN V1.19、CURRENT、progress、PDW-05正式入口与R0报告、PDW-00—04正式入口及相关关闭成果、PDW-04 R7、WATCH结果与当前main中的WATCH阅读进度组件/API、账户角色与认证源码。PDW-00—04均按正式入口及R7关闭记录继承；WATCH仍归M5既有合同，不新增PDW工作包。
+- **产品定位：** 个人空间定位为“用户在墨痕中的个人探索世界”，以“兴趣脉络—继续体验—探索成长”三条主轴形成循环；不是传统个人中心、收藏夹或行为仪表盘。
+- **兴趣脉络：** 区分用户主动表达、主动整理、有意义行为证据和Agent候选推测；候选须解释来源、可撤回，用户确认后才进入正式兴趣脉络；不以单次点击/停留/滚动推断永久兴趣。
+- **继续体验：** 建立HOME发现、EXP探索会话/路径/焦点、WATCH精确WorkRevision与playhead、Studio项目/任务/资产/作品修订的接续关系；恢复问题、上下文和进度，目标模块重新核验权限、资格、权利和撤权状态。
+- **成长与游戏化：** 推荐用户主导、可分叉/暂停的个人探索旅程、真实发现关系、阶段回顾和可选Agent挑战；暂缓通用XP/账户等级；不采用签到、连续登录惩罚、排行榜、虚假稀缺和使用时长任务。
+- **信息架构：** 形成探索概览、兴趣脉络、继续体验、我的旅程、个人资料与控制五个一级区域及二级模块。
+- **跨模块与权限：** 明确业务真源、个人体验记录、正式知识成果三层边界；继承member/creator/operator/reviewer及Owner/Reviewer/Operator/专业Gate分责，不新增用户等级/角色，不因Operator/Owner称谓扩大私有项目读取。
+- **用户旅程：** 完成10条完整旅程，覆盖新用户、HOME发现、EXP深入、中断恢复、WATCH继续、EXP→Studio、兴趣发现、探索成就、Agent建议和长期成长回顾。
+- **正式报告：** `tasks/implementation/PDW/PDW-05_R1_个人空间产品体验架构设计报告_V0.1.md`，创建提交 `98eb4c886a5db834962aa6773377f5978d274771`。
+- **正式入口：** `tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md` 更新为V0.2，提交 `b33eb9bce5f2e426f4750afeedabf46542b00039`。
+- **状态同步：** CURRENT更新PDW-05为R1交付待Owner审核，提交 `9ce0c46fb2642b4a42d20d514d4db33618dcb0e1`；本progress追加本记录。
+- **自检：** 三个体验体系、游戏化机制、五区IA、跨模块关系、角色/权限映射、10条旅程及响应式原则均完成。限制为真实浏览器、数据库/RLS、Agent Runtime和生产端到端未运行验证；未制作HTML原型为Owner本轮明确排除。
+- **范围保护：** 未修改PLAN、PDW-00—04签收成果、业务代码、API、Schema、RLS、权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产数据；未启动R2、阶段B或阶段C。
+- **当前状态：** `R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED`。PDW-05仍IN_PROGRESS，等待Owner审核R1；R2保持NOT_STARTED。
+- **唯一下一步：** Owner审核R1报告与正式入口，给出签收或修订意见。不得自动启动R2。
