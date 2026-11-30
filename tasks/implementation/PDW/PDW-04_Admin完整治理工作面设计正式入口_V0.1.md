@@ -3,7 +3,7 @@
 > 正式入口编号：PDW-04-20261130-01  
 > 文件版本：V0.1  
 > 核验日期：2026-11-30  
-> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_ACCEPTED / R3-S1_COMPLETED / R3-S2_COMPLETED / R3-S3_COMPLETED / R3-S4_COMPLETED / R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_NOT_REQUIRED / R4_COMPLETED / R5_EXECUTION_COMPLETE / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED  
+> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_ACCEPTED / R3_COMPLETE / R4_COMPLETED / R5_OWNER_ACCEPTED / R5_CLOSED / R6_COMPLETE / R7_IN_PROGRESS / IMPLEMENTATION_NOT_STARTED  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19  
 > 适用仓库：xiezuojie03-web/mohen-agent-2.0，唯一分支 main  
 > 本文件效力：PDW-04唯一正式入口，连续记录R0—R3正式状态与交付索引。各阶段具体成果以对应报告为准；后续阶段必须服从PLAN §6.1.1—§6.1.2及Owner阶段门。
@@ -796,3 +796,37 @@ Owner要求进一步调整顶部导航左侧“墨痕”品牌字标颜色，使
 - 修复后两段内联脚本语法解析PASS；不代表真实浏览器视觉和交互验收通过。
 - 与R5基线`4f1a204ac8a64818d94eea2adb3fa5ce4ac7482b`对照，Owner Release Confirmation、发布门、撤回记录、任务元数据、QualityReport、Audit回查等原型能力均已存在于基线，不应记为本轮新增。真实增量主要是补回缺失的`advancePath()`路径推进控制器并校准路径步骤索引。
 - 纠偏与修复详情见R5报告§19。当前仍等待Owner审核，不能关闭R5或启动后续阶段。
+
+
+---
+
+## 20｜R5 Owner正式签收与R6设计—工程映射完成记录（2026-11-30）
+
+### 20.1 R5 Owner签收
+
+Owner已明确签收R5最新整合HTML交互原型，当前状态正式修正为：
+
+`R5_OWNER_ACCEPTED / R5_CLOSED`。
+
+- 唯一原型：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`。
+- 最新Blob SHA：`1479f99adb2ef4eb880804d30a13a026b1b309c5`。
+- 修复提交：`117d586748e7d08400765c00be8130ac85c80e33`。
+- Owner签收对象是上述最新HTML设计原型及R5交付报告，不是生产Admin工程运行能力。
+- 真实浏览器验收按Owner裁决维持`NOT_TESTED`，不再执行，不作为R5或PDW-04关闭阻塞。
+
+本节优先于此前等待Owner审核的历史状态；旧记录不删除，作为历史过程证据保留。
+
+### 20.2 R6设计—工程映射审查
+
+- R6唯一报告：`tasks/implementation/PDW/PDW-04_R6_Admin设计工程映射与技术差距审查报告_V0.1.md`。
+- 报告版本：V0.1。
+- R6报告创建提交：`93da4b40871a5efdce62f5686aaf1eec622cde98`。
+- 核验main HEAD：`ad5d18dd96e707c019390de99d26c67760a709ed`。
+- 覆盖：全局父壳继承、八工作区/九入口重组、四类唯一主队列、六条治理路径、治理对象与数据模型、角色权限/单人运营、Agent治理辅助、API/服务/Schema/RLS/审计及未来工程依赖。
+- 关键结论：当前生产Admin仍是旧九入口与分散API/数据服务；统一GovernanceTask、Owner Release Confirmation、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、完整Membership/Grant/Invite和跨域AuditEvent等目标能力未实现或未证实。所有差距均在R6报告中逐项列明。
+- 自检：`R6_COMPLETE / TECHNICAL_SELF_CHECK_PASS_WITH_LIMITATIONS`。
+- 未修改任何生产Admin UI/API/Schema/RLS/权限/Agent Runtime/D-L-G/Runner/Registry/CI/部署或生产数据。
+
+### 20.3 当前阶段门
+
+R5已关闭；R6已完成；R7五层交付自检进行中。R7完成后才可将PDW-04整体标记`CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS`。本阶段不授权Admin生产施工，不启动PDW-05、阶段B或阶段C。
