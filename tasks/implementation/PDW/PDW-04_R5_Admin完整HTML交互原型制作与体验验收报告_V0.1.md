@@ -1,0 +1,257 @@
+# 墨痕 PDW-04｜R5 Admin完整HTML交互原型制作与体验验收报告
+
+**报告版本：** V0.1  
+**核验日期：** 2026-11-30  
+**执行分支：** \`main\`  
+**当前状态：** \`R5_IN_PROGRESS / SELF_CHECK_PARTIAL / BROWSER_VERIFICATION_BLOCKED / OWNER_REVIEW_PENDING\`
+
+---
+
+## 1. R5执行摘要
+
+R5已完成基线继承核验、整合式Admin HTML原型初版制作、八工作区/四队列/六路径的模拟交互烟测，并将原型写入GitHub main。
+
+本次原型不是独立后台。它以PDW-03现有全平台整合HTML为父壳，在其副本中增加Admin工作面，保留原有HOME、Studio、EXP、全局导航、全局页尾和唯一全局墨痕组件。PDW-03原文件未覆盖。
+
+**R5尚不能标记完成。** 主要原因是本轮未能启动真实浏览器会话，桌面/平板/手机实际视口、视觉质量、触屏、键盘与临时层关闭行为尚未经过浏览器实测；同时仍有若干R4细项需要继续补齐。不得将模拟DOM烟测或静态代码检查表述为浏览器验收通过。
+
+## 2. 正式基线与继承核验
+
+### 2.1 已读取的正式文件
+
+- \`CURRENT.md\`
+- \`tasks/implementation/MAB/PLAN.md\`（V1.19）
+- \`tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md\`
+- \`tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md\`
+- \`tasks/implementation/PDW/PDW-04_R4_Admin治理信息可视化与交互表达架构设计_V0.1.md\`
+- PDW-00全局体验底座正式入口
+- PDW-01 HOME正式入口
+- PDW-02 Studio正式入口
+- PDW-03 EXP正式入口
+
+### 2.2 已核对的原型与工程文件
+
+- PDW-03全平台整合原型：\`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html\`
+- PDW-01 HOME原型：\`tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html\`
+- PDW-02 Studio原型：\`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html\`
+- \`apps/web/app/admin/page.tsx\`
+- \`apps/web/app/admin/AdminWorkbench.tsx\`
+
+PDW-03整合父壳源文件Blob SHA：
+
+\`011c60885544429c822c7e52d212a1feeb2087f9\`
+
+### 2.3 继承裁决
+
+- 继承PDW-00全局导航、账户/角色入口、全局页尾、移动端底部导航和唯一全局墨痕。
+- 保留HOME横向策展体验、Studio五阶段创作工作面、EXP关系/证据驱动视觉舞台。
+- Admin作为同一产品世界的新工作面接入，不复制Studio流程，不复制EXP舞台，不新增Admin专属Agent。
+- 为使Admin在手机端可进入，在本次原型副本的全局移动导航中增加“管理”入口，并将五列调整为六列；未修改PDW-03原始文件。
+- WATCH仍保留父壳原有占位/既有合同边界，不改造为Admin工作区。
+- 生产Admin源码仅用于核对既有对象与能力边界，未修改生产页面或服务。
+
+## 3. 原型交付位置
+
+唯一R5 HTML原型：
+
+\`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html\`
+
+当前Blob SHA：
+
+\`025289e8b92a555e8149229a23411ffe4f982c5c\`
+
+父壳来源Blob SHA：
+
+\`011c60885544429c822c7e52d212a1feeb2087f9\`
+
+原型为单文件HTML，包含父壳、CSS、模拟数据和JavaScript交互；不依赖生产数据库、生产API或外部Agent Runtime。
+
+## 4. 八个治理工作区完成情况
+
+| 工作区 | 原型实现 | 自检结论 |
+|---|---|---|
+| 01 治理总览 | 四队列摘要、Owner关注、风险提示、近期治理变化、运行摘要、六路径演练入口 | PASS（模拟交互） |
+| 02 待治理工作 | 四队列切换、任务选择、对象/责任/等待/风险/下一步、迁移轨迹、模拟迁移 | PASS（模拟交互）；任务创建/更新时间字段仍需进一步完善 |
+| 03 作品治理 | 作品列表、修订、快照、版本比较、Finding、Reviewer/Owner责任区分、发布演练 | PARTIAL；独立Owner责任记录对象、证据引用细节、撤回记录/前置条件仍需补强 |
+| 04 知识资产治理 | 资产列表、AssetRevision、来源、Evidence、Claim、Finding、认识状态、权利矩阵、影响候选 | PASS_WITH_LIMITATIONS；ImpactAssessment为候选模拟，不是完整影响闭包 |
+| 05 用户与权限 | 用户、账户状态、平台角色、User Level、Membership、Grant、Invite、授权/撤权确认 | PASS_WITH_LIMITATIONS；Invite完整生命周期和授权生效均为模拟 |
+| 06 质控与治理规则 | CheckRun、Finding、规则版本、机器检查/人工处置边界 | PARTIAL；完整QualityReport聚合与真实覆盖率未接入 |
+| 07 治理记录 | 多类型模拟事件、筛选、对象回查 | PARTIAL；统一AuditEvent索引与完整原始记录来源未接入 |
+| 08 平台运行 | 配置、探活、执行状态区分、Runner异常、诊断、恢复/阻断确认 | PASS_WITH_LIMITATIONS；真实探活、Runner和Gate审计未接入 |
+
+## 5. 四类唯一主队列
+
+已建立四类队列：
+
+1. Agent自动处理队列
+2. Owner待决策队列
+3. 独立审核/专业Gate等待队列
+4. 异常与风险处理队列
+
+任务详情显示唯一primary_queue、责任主体、等待原因、风险/阻断、下一动作和历史迁移。协作者通过责任/协作字段表达，不构成第五类队列。
+
+本地模拟迁移会更新队列、责任主体和轨迹。统一GovernanceTask服务与持久化迁移账本未实现，因此不能将原型队列称为生产治理队列。
+
+**自检：** 四队列语义与切换 PASS；完整任务状态字段、时间戳和持久化迁移账本仍需补齐。
+
+## 6. 六条核心治理路径模拟联调
+
+六条路径均已在模拟运行环境中逐步操作，确认路径步骤能够推进、Owner确认步骤会打开确认层、完成后会产生本地模拟状态变化。
+
+| 路径 | 模拟步骤数 | Owner确认步骤 | 烟测 |
+|---|---:|---:|---|
+| 作品提交→质检→Owner责任确认→发布 | 7 | 2 | PASS |
+| 新知识资产→来源核验→用途分级→存档 | 7 | 2 | PASS |
+| 资产版本变化→影响识别→Owner复核 | 6 | 2 | PASS |
+| 邀请申请→Agent检查→Owner授权→撤权 | 8 | 3 | PASS |
+| 执行异常→Agent诊断→Owner恢复/阻断 | 6 | 2 | PASS |
+| Owner与墨痕跨域协作治理 | 7 | 2 | PASS |
+
+以上PASS指**模拟DOM运行烟测**，不等于真实浏览器端到端验收，也不代表生产API、数据库、权限或Agent执行能力已经实现。
+
+## 7. 全局墨痕协作
+
+- 复用父壳既有全局Agent面板和全局锚点。
+- Admin情境通过当前工作区、任务和对象上下文补充给全局墨痕。
+- 支持展示当前观察、责任解释和模拟建议。
+- 提供采纳、忽略和模拟执行入口。
+- 高风险动作仍需Owner确认。
+- 不创建第二个Agent，不伪造ReviewerDecision或专业Gate决定。
+
+自检：组件唯一性和情境接线静态核验 PASS；真实Agent推理、权限感知和生产工具执行 NOT_RUN / NOT_CONNECTED。
+
+## 8. 模拟数据与真实工程能力边界
+
+所有治理样例均在原型中以SIMULATED语义表达。原型不包含生产API调用或生产数据库写入。
+
+以下能力仍不能视为已实现：
+
+- 统一GovernanceTask及四类队列迁移账本；
+- 完整CheckRun/QualityReport聚合；
+- Owner Release Confirmation独立持久化记录；
+- AssetReviewDecision完整工作流；
+- 完整ImpactAssessment和受影响作品清单；
+- User Level、完整Project Membership、Governance Grant、Invite生命周期；
+- 跨域AuditEvent统一索引；
+- 真实平台健康探活、Runner恢复回执和Gate审计。
+
+原型中的模拟状态、Receipt、授权和治理记录不产生任何真实发布、撤回、授权、撤权或平台运行副作用。
+
+## 9. 静态与模拟运行自检
+
+### 9.1 静态检查
+
+- 两段内联JavaScript均通过语法解析。
+- 八个Admin工作区导航入口存在。
+- 四类队列语义存在。
+- 六条治理路径定义存在。
+- HOME、Studio、EXP父壳节点存在。
+- Admin使用父壳唯一全局Agent。
+- 移动端全局导航包含Admin入口。
+- 存在平板/手机断点CSS与减少动态偏好CSS。
+- Admin原型脚本未发现生产fetch调用。
+- 主DOM静态ID重复数为0。
+
+### 9.2 模拟DOM运行烟测
+
+- 八个工作区均可渲染。
+- 队列切换与任务选择可执行。
+- Grant确认和撤权确认可执行。
+- 六条治理路径均可逐步完成。
+- 模拟路径完成后，相关工作区可观察到对应的模拟状态变化。
+
+该测试使用模拟DOM宿主，不具备真实浏览器布局、CSS渲染、触屏、键盘焦点、iframe行为或浏览器控制台验证能力。
+
+## 10. 桌面、平板、手机及浏览器验收
+
+**真实浏览器运行：NOT_RUN。**
+
+本轮远程浏览器执行服务余额为负（-USD 0.04），无法启动浏览器会话。未擅自创建可能产生额外团队费用的替代桌面环境。
+
+因此以下项目均不得标记PASS：
+
+- 桌面宽屏与普通桌面真实布局；
+- 平板视口与导航折叠；
+- 手机视口、六项底部导航、列表/详情降级；
+- 触屏操作；
+- 关系展开、版本比较和弹窗的真实渲染；
+- 键盘焦点顺序、Escape关闭与焦点恢复；
+- 减少动态偏好下的真实运行表现；
+- 浏览器控制台错误与资源加载。
+
+原型代码已定义相应响应式CSS、焦点可见样式和Escape关闭逻辑，但尚未进行真实浏览器验收。
+
+## 11. 发现问题与处理
+
+- 首轮原型发现一处JavaScript语法错误，已修复并重新通过脚本解析。
+- 初版路径状态反馈不足，已补充路径步骤推进与相关模拟状态同步。
+- 手机端增加Admin全局导航入口，并将底部导航调整为六列。
+- 增加Admin工作区响应式断点、减少动态偏好样式及全局Agent的Admin情境展示。
+- 真实浏览器验收无法执行，未将该限制伪装为通过。
+
+## 12. R4规格覆盖矩阵
+
+| R4规格 | R5状态 | 说明 |
+|---|---|---|
+| 全局父壳继承 | PASS（静态） | 继承PDW-03整合原型副本 |
+| HOME/Studio/EXP继承 | PASS（静态） | 原有工作面代码保留在父壳副本中 |
+| 八工作区 | PASS_WITH_LIMITATIONS | 八入口及主要内容已实现，部分业务细项仍需补强 |
+| 四类唯一主队列 | PASS_WITH_LIMITATIONS | 模拟迁移可操作；生产账本未接入 |
+| 作品治理 | PARTIAL | Owner独立记录、证据引用、发布/撤回前置条件需补强 |
+| 知识资产治理 | PASS_WITH_LIMITATIONS | 关系和权利状态可查看；完整影响闭包未接入 |
+| 用户与权限 | PASS_WITH_LIMITATIONS | 身份分层及高风险确认已模拟 |
+| 质控与规则 | PARTIAL | QualityReport完整聚合未实现 |
+| 治理记录 | PARTIAL | 聚合筛选已模拟；统一审计真源未实现 |
+| 平台运行 | PASS_WITH_LIMITATIONS | 运行状态语义已表达；真实探活未接入 |
+| 全局墨痕 | PASS（模拟接线） | 复用唯一组件；真实Agent NOT_RUN |
+| 六条治理路径 | PASS（模拟DOM烟测） | 不等于浏览器端到端 |
+| 桌面/平板/手机 | NOT_RUN | 仅完成响应式CSS定义 |
+| 浏览器运行 | NOT_RUN | 远程浏览器会话无法启动 |
+| 生产能力真实性 | PASS | 模拟数据和未接入能力未冒充生产成功 |
+
+## 13. 尚未完成事项
+
+1. 启动真实浏览器，完成桌面宽屏、普通桌面、平板和手机视口验收。
+2. 修复浏览器实测发现的布局、遮挡、溢出、触屏、焦点和临时层问题。
+3. 补强作品治理：Owner Release Confirmation独立记录表达、证据/资产引用、发布前置条件及撤回记录。
+4. 补强任务详情：任务状态、创建/更新时间和协作者信息。
+5. 补强质控与治理记录：QualityReport展示、原始事件来源与回查。
+6. 重新执行六条路径及跨工作区状态同步回归。
+7. 完成后再形成R5最终自检与Owner体验验收版本。
+
+## 14. GitHub提交与回读
+
+原型创建及迭代提交：
+
+- 初版创建：\`db9a0a5a8d16042f7997e7e18ef0d51e3b7d43cb\`
+- JavaScript语法修复：\`d042a92f6a20ad88414f86cbbe162b8956cd5af8\`
+- 路径反馈、移动端入口和情境样式迭代：\`6a81cdfc651983c5f2eff8ceb47dc06e53f3848a\`
+- 六列移动导航修复：\`b3e882c099a1b53bb308059ee4c82859cfa49d03\`
+
+最新原型Blob SHA：\`025289e8b92a555e8149229a23411ffe4f982c5c\`。
+
+已在main重新读取原型，确认文件存在且Blob SHA与交付版本一致。main分支搜索仅返回main；本报告之后的文档提交SHA以最终交付回读记录为准。
+
+## 15. R5最终自检结论
+
+**当前状态：**
+
+\`R5_IN_PROGRESS / SELF_CHECK_PARTIAL / BROWSER_VERIFICATION_BLOCKED / OWNER_REVIEW_PENDING\`
+
+R5-S1基线继承核验完成；R5-S2整合式原型初版已提交；R5-S3六路径模拟联调通过；R5-S4真实浏览器验收未完成；R5-S5整体自检只能判定部分通过。
+
+本报告和原型是阶段性成果，不代表R5正式完成，不请求Owner签收为最终版本。
+
+## 16. 下一步建议与授权边界
+
+建议先恢复真实浏览器验收条件，再继续R5-S4和R5-S5；同时补齐第13节列出的作品治理、任务详情、质控与审计细项。
+
+本报告不授权以下工作：
+
+- R6；
+- PDW-05；
+- PDW阶段B或阶段C；
+- Admin生产工程施工；
+- 任何生产API、数据库、Schema、RLS、权限、Agent Runtime、D/L/G、Runner、Registry或WATCH合同修改。
+
+**R5完成后仍须停止，等待Owner体验与审核。**
