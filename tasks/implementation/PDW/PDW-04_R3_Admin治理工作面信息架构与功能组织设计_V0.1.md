@@ -4,7 +4,7 @@
 > 核验日期：2026-11-30  
 > 仓库：xiezuojie03-web/mohen-agent-2.0  
 > 分支：main  
-> 本轮修订基线：1fb48214e144a0998a7712ce79fc77c4f5a65230  
+> R3-S4修订基线：11c4b87a6366aafe74a55d36a6ac48137ec604a3  
 > 正式依据：MAB PLAN V1.19；PDW-04正式入口V0.1；R2治理对象与业务关系梳理V0.1（Owner已审核签收）；CURRENT；MAB progress  
 > 当前阶段：R3整体设计收口｜R3-S4成果整合与最终交付核验已完成  
 > 阶段状态：R3-S1_COMPLETED / R3-S2_COMPLETED / R3-S3_COMPLETED / R3-S4_COMPLETED / R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS  
