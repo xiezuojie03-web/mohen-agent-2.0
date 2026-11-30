@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-03 R0补正完成；R1—R3已完成；R4待执行）  
+> 当前核验日期：2026-11-30（PDW-03 R0补正及R1—R4完成；R5待执行）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -82,5 +82,5 @@
 
 ## PDW-01正式关闭状态（2026-11-29）
 
-PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交付材料由执行方自检PASS。V0.3为唯一交付原型，V0.1/V0.2仅作历史。浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细记录见PDW-01正式入口V1.5 §27。PDW-02现已正式关闭；PDW-03 EXP当前为IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / R4_READY / G2_PENDING；下一步唯一任务为R4全局墨痕与EXP双组件协同设计；HOME施工仍冻结。
+PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交付材料由执行方自检PASS。V0.3为唯一交付原型，V0.1/V0.2仅作历史。浏览器、多视口、触屏、键盘/屏幕阅读器、减少动态偏好运行时验证NOT_RUN。详细记录见PDW-01正式入口V1.5 §27。PDW-02现已正式关闭；PDW-03 EXP当前为IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_READY；R4双组件协同合同已归档，下一步唯一任务为R5真实主题双组件验证与唯一完整HTML原型制作；HOME施工仍冻结。
 
