@@ -1,14 +1,14 @@
 # 墨痕 PDW-04｜R3 Admin治理工作面信息架构与功能组织设计
 
-> 文档版本：V0.4（R3-S2正式收口 + R3-S3普通用户与邀请注册体系设计）  
+> 文档版本：V0.5（R3-S4成果整合与最终交付核验）  
 > 核验日期：2026-11-30  
 > 仓库：xiezuojie03-web/mohen-agent-2.0  
 > 分支：main  
 > 本轮修订基线：1fb48214e144a0998a7712ce79fc77c4f5a65230  
 > 正式依据：MAB PLAN V1.19；PDW-04正式入口V0.1；R2治理对象与业务关系梳理V0.1（Owner已审核签收）；CURRENT；MAB progress  
-> 当前阶段：R3-S3｜普通用户与邀请注册体系设计（S2已正式收口）  
-> 阶段状态：R3-S1_OWNER_APPROVED / R3-S2_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_APPROVAL_RECORDED / OWNER_REVIEW_NOT_REQUIRED  
-> R3-S3：COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS；R3-S4：NOT_STARTED；R4、R5：NOT_STARTED  
+> 当前阶段：R3整体设计收口｜R3-S4成果整合与最终交付核验已完成  
+> 阶段状态：R3-S1_COMPLETED / R3-S2_COMPLETED / R3-S3_COMPLETED / R3-S4_COMPLETED / R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS  
+> R3-S3：COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS；R3-S4：COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_NOT_REQUIRED；R4、R5：NOT_STARTED  
 > 本文件性质：Admin治理工作面信息架构、功能组织、角色权限和治理旅程设计；不是视觉稿、HTML原型或工程实施授权。
 
 ---
@@ -2147,3 +2147,444 @@ S3未改变R3-S2已批准的Owner超级管理员、单人运营、Agent代理边
 **阶段状态：** R3-S3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS。
 **下一阶段：** R3-S4_NOT_STARTED。R3-S4负责R2/R3成果整合、PDW-04入口同步、文档一致性和最终交付核验；本阶段不提前启动。
 **停止声明：** 本次仅更新PDW-04唯一正式设计文档；未修改生产UI、API、Schema、RLS、权限代码、认证Runtime、D/L/G、专业Gate、Runner、Registry、CI或部署配置；未启动R4/R5。
+
+
+---
+
+# R3-S4正式整合｜成果整合与最终交付核验
+
+> 阶段日期：2026-11-30  
+> 基线：GitHub main@11c4b87a6366aafe74a55d36a6ac48137ec604a3；本阶段从该提交读取本文件及R2、PDW-04入口、PLAN、CURRENT和PDW-00至PDW-03正式成果。  
+> 本节效力：将R2、R3-S1、R3-S2、R3-S3整合为唯一Admin治理工作面设计结论；如与前文历史阶段快照存在表述差异，以本节最终整合定义为准。历史阶段记录保留，不回写伪造当时状态。  
+> 工程边界：仅修改本设计文档及必要正式入口/状态索引；不修改生产UI、API、Schema、RLS、权限实现、Agent Runtime、D/L/G、专业Gate、Runner、Registry、CI、部署或生产数据。
+
+## 36. R3-S4任务范围、权威基线与整合结论
+
+### 36.1 权威基线与成果继承
+
+| 成果 | 正式来源 | R3-S4继承结论 |
+|---|---|---|
+| R2治理对象与业务关系 | `PDW-04_R2_治理对象与业务关系梳理_V0.1.md` §1—§14 | 继承治理对象、三大业务域、对象关系、机器/人工/Gate边界、六个关键场景及Owner已批准原则 |
+| R3-S1信息架构 | 本文件§1—§15 | 继承八个一级工作区、六条核心路径、统一任务入口、对象工作区、Finding与审计组织 |
+| R3-S2主体与权限 | 本文件§16—§24 | 继承Owner唯一最高治理身份、单人运营、Agent授权代理、七类职责、Reviewer独立性、Owner自创作品发布责任确认机制 |
+| R3-S3普通用户体系 | 本文件§25—§35 | 继承Visitor、Account/Principal、OPEN/INVITE/CLOSED、Invite生命周期、L1/L2/L3、Project Membership与Governance Grant分离 |
+| PDW-00 | 全平台统一体验底座正式入口V0.9 | 继承唯一全局墨痕、统一导航/账户/页尾/移动端规则、全局视觉Token、情境/权限/隐私约束 |
+| PDW-01 | HOME正式入口V1.5 | 继承已签收视觉语言与全局底座适配；不复制HOME横向策展与发现内容结构 |
+| PDW-02 | Studio正式入口V1.1 | 继承Studio五阶段创作旅程、项目/作品/修订/投稿快照身份及交付边界；Admin不复制Studio五阶段 |
+| PDW-03 | EXP正式入口§17.21及R6/R7报告 | 继承证据回查、来源版本、权利、UNKNOWN/冲突/推断边界；Admin不复制EXP探索舞台、导演机制或双组件布局 |
+| MAB PLAN | PLAN V1.19 §6、§6.1.1—§6.1.2 | 继承PDW唯一顺序、五层交接标准和阶段A/B/C门禁；R3完成不授权Admin原型或工程施工 |
+
+R2、S1、S2、S3均已进入正式文档；S4不重做其研究，也不改变Owner已经批准的产品方向。旧章节中“R3等待Owner审核”“S3未开始”等均是当时有效的历史记录，不再作为当前状态。
+
+### 36.2 R3整体最终结论
+
+R3形成的Admin不是传统后台菜单集合，而是一个围绕治理对象、治理任务、证据、责任决策和审计追溯组织的治理工作面：
+
+**治理态势 → 治理任务 → 专业对象 → 机器质检/人工判断/独立审核 → 执行结果 → 治理记录。**
+
+三大业务域保持稳定：作品治理、知识资产治理、用户与平台治理。八个一级工作区承载全部治理工作；六条业务路径贯穿工作区；四类治理任务队列负责统一调度。Owner是唯一最高治理身份，Agent是受控智能协作者，普通用户等级、项目成员角色和治理协作者Grant相互独立。
+
+R3完成的是治理信息架构、对象关系、责任权限、工作流程和工程差距的正式设计，不代表Admin视觉设计、HTML原型、生产工程实现或真实运行验收完成。
+
+## 37. 治理对象体系与关系定义
+
+### 37.1 治理对象总表
+
+| 对象类别 | 正式对象 | 身份与关系 | 主要治理归属 |
+|---|---|---|---|
+| 身份与账户 | Principal、Account、Session、User Level | Principal是稳定身份锚点；Account承载登录凭据/状态；Session证明当前会话；Level表达产品能力 | 05 用户与权限治理 |
+| 项目与成员 | Project、Project Membership、Project Role | Project是研究/创作容器；Membership将Principal绑定到指定Project及项目角色 | 05 用户与权限治理 |
+| 治理授权 | Governance Grant、Responsibility Identity | Grant限定治理职责、业务域、项目/对象、动作、数据范围、用途和期限；责任身份不等于实际执行人 | 05 用户与权限治理 |
+| 邀请 | Invite、Invitation Redemption | Invite有独立Token摘要、类型、次数、有效期、绑定范围和生命周期；兑换记录绑定真实Principal | 05 用户与权限治理 |
+| 作品 | Work、WorkRevision、SubmissionSnapshot | Work是稳定作品身份；WorkRevision是精确正文版本；SubmissionSnapshot冻结提交时的审核材料 | 03 作品治理 |
+| 作品审核与发布 | ReviewerDecision、Owner Release Confirmation、PublishedPointer、PublicationEvent | ReviewerDecision只记录真实Reviewer对精确修订的审核；Owner自创发布责任确认是独立决定类型；PublishedPointer指向精确获准修订 | 03 作品治理；记录进入07 |
+| 知识资产 | Asset、AssetRevision、SourceRef、DependencyRef | Asset是知识单元；AssetRevision是精确版本；来源和依赖必须可回查，不可解析不得推断无依赖 | 04 知识资产治理 |
+| 权利与许可 | Rights、License Evidence、Permission Scope、UseEvent | 按动作、用途、主体、范围、期限和证据判断；UseEvent记录实际使用及对应权利决定 | 04 知识资产治理 |
+| 质控 | CheckRun、QualityReport、Finding、Rule、RuleVersion | 检查绑定精确对象版本和规则版本；Finding保留证据、不确定性、冲突和处置历史 | 06 质控与治理规则 |
+| 人工/专业审核 | AssetReviewDecision、ReviewerDecision、Professional Gate Qualification/Decision | 资产审核、作品Reviewer、专业Gate是不同责任和决定类型；不得合并或伪造 | 03/04专业对象工作区；07记录索引 |
+| 任务 | GovernanceTask、ImpactAssessment | Task代表需要谁完成什么；ImpactAssessment记录资产变化可能影响的作品范围和复核要求 | 02待治理工作；源对象分别归03/04/05 |
+| 规则 | Governance Rule、RuleVersion、Policy Version | 规则版本化并限定适用范围；新规则不得覆盖历史检查和历史决定 | 06质控与治理规则 |
+| 审计 | AuditEvent、GovernanceRecord | 记录真实执行主体、责任身份、授权依据、对象版本、动作、理由、结果和时间；跨域索引不替代业务真源 | 07治理记录 |
+
+以上是产品治理对象模型，不等同于已经创建同名数据库表或Schema。具体工程落表、读模型和服务合同留待后续设计—工程映射及实施阶段核验。
+
+### 37.2 对象关系与唯一身份原则
+
+1. Principal与Account分离：邮箱、用户名、登录凭据不能代替稳定Principal ID；邮箱变更不应创建新用户身份。
+2. User Level、Project Membership、Governance Grant分离：任何一项均不隐式继承另外两项。
+3. Project与Project Membership分离：Project Owner是项目角色，不是平台Owner；项目角色只在指定项目内生效。
+4. Work与Asset分离：作品是面向用户的创作成果；知识资产是研究形成、可被引用和复用的知识单元。
+5. Work与WorkRevision分离：审核、退回、复审和发布都锚定精确WorkRevision；投稿快照不能被后续正文覆盖。
+6. Asset与AssetRevision分离：来源、权利、依赖、使用事件和引用必须锚定精确资产修订。
+7. ReviewerDecision与Professional Gate Decision分离：Reviewer审核作品发布条件，不签发G0—G5专业资格。
+8. AssetReviewDecision与ReviewerDecision分离：资产审核/存档是独立业务责任，不因同一Owner兼任而合并决定记录。
+9. Agent CheckRun/Finding与人工Decision分离：机器结果不能被人工决定覆盖或改写；人工处置必须追加记录。
+10. GovernanceTask与被治理对象分离：任务关闭不等于对象被删除；对象状态变化不应静默关闭所有相关任务。
+11. PublishedPointer与Work正文/审核决定分离：公开消费指针必须指向精确获准修订。
+12. AuditEvent是不可静默覆盖的追加式记录；跨域审计工作面是聚合索引，不是第二套业务真源。
+
+### 37.3 统一对象关联链
+
+`Principal → Account/Session → User Level`
+
+`Principal → Project Membership → Project → Work/Asset`
+
+`Principal → Governance Grant → Responsibility Identity → Allowed Action/Scope`
+
+`Work → WorkRevision → SubmissionSnapshot → CheckRun/Finding → ReviewerDecision 或 Owner Release Confirmation → PublicationEvent → PublishedPointer → WATCH`
+
+`Asset → AssetRevision → SourceRef/DependencyRef/Rights → UseEvent → WorkRevision 引用关系`
+
+`AssetRevision 变化 → ImpactAssessment → 受影响 WorkRevision → GovernanceTask → 人工复核/修订/发布后处置`
+
+`GovernanceRule/RuleVersion → CheckRun/Finding → 人工处置/决定 → AuditEvent`
+
+所有关系均须保留项目范围、精确版本、来源证据和访问依据。未知、候选、冲突和推断关系不得伪装为已确认关系。
+
+## 38. 治理主体、身份和权限最终模型
+
+### 38.1 主体与责任分层
+
+| 主体/身份 | 核心职责 | 权限来源 | 不得越过的边界 |
+|---|---|---|---|
+| Owner | 唯一最高治理身份；直接承担全部必须由人类完成的治理判断、确认、授权和重大处置 | Owner最高治理身份 | 不得绕过硬性权利、真实独立审核、专业Gate或法定限制；不得伪造其他主体回执 |
+| MoHen Agent | 情境感知、材料准备、结构检查、风险识别、关系分析、任务编排、授权范围内自动执行 | Owner批准的Agent授权合同、工具与数据范围 | 不是Reviewer、专业Gate、法律责任主体或最终人类决策者；不得自行扩权 |
+| 普通用户 | 阅读、探索、研究协作、正式创作，依L1/L2/L3开放产品能力 | 普通User Principal + User Level | 不因等级或活跃度获得治理权 |
+| 项目成员 | 在指定Project中按Project Role参与研究/创作 | 有效Project Membership | 不跨项目继承权限；Project Owner不等于平台Owner |
+| 治理协作者 | 在获批业务域/项目/对象/动作/用途/期限内承担特定治理职责 | Owner签发的Governance Grant | 不可转授权（除非另有明确批准）；不能继承Owner身份或其他Grant |
+| Reviewer | 对精确WorkRevision作作品发布审核决定 | 真实Reviewer Principal + 有效Grant/责任授权 | 不得审核本人创作；不能替代专业Gate或权利许可 |
+| 资产审核责任人 | 对精确AssetRevision作独立于作品Reviewer的资产人工审核/存档决定 | Owner责任或有效资产审核Grant | 不等于专业Gate；不与ReviewerDecision合并 |
+| 专业Gate主体 | 按G0—G5合同对专业资格/专业判断负责 | 当前有效的独立专业资格和Gate授权 | Agent、Owner、Creator、Operator不得伪造或代签 |
+
+### 38.2 Owner单人运营模型
+
+- Owner是唯一最高治理身份，拥有全部必须由人类承担的普通治理职责直接处理权；不要求七类治理职责对应七个独立人员、账户或角色切换。
+- Agent承担可可靠自动化的任务；已完成且无异常的自动任务不进入Owner人工待办。
+- Owner可以兼任Admin日常治理、Operator、非利益冲突作品Reviewer和资产审核责任，但不同责任必须分别留痕。
+- 未来治理协作者按最小Grant加入；缺席、到期或撤权时，普通人类治理任务由Owner接管，不形成角色缺席死锁。
+- 真实独立Reviewer要求、实质利益冲突、专业Gate、权利许可和法定限制是硬边界；缺少合格主体时保持明确等待/阻断，不由Owner或Agent补造通过。
+- Owner无需切换多个账号。实际执行人、责任身份、操作模式和授权依据分开记录。
+
+### 38.3 权限判定顺序
+
+每次受控请求均按以下逻辑分别验证，前端标签不构成授权：
+
+1. Principal与Account是否有效，账户状态是否允许；
+2. Session是否有效、未撤销；
+3. 当前主体是否为Owner，或具有有效普通用户身份；
+4. 普通产品功能是否符合L1/L2/L3能力；
+5. 如涉及项目，是否有该Project有效Membership及所需Project Role；
+6. 如涉及治理动作，是否有有效Governance Grant及责任身份；
+7. 对象、动作、用途、项目范围、权利许可、精确版本、Reviewer独立性和专业Gate是否满足；
+8. 记录真实Principal/Agent、责任身份、授权依据、策略版本和结果。
+
+任何校验失败均按失败关闭处理。权限撤销必须阻止新的受控动作并检查相关会话/授权缓存；历史决定和贡献记录不得因此删除。
+
+## 39. 八个一级工作区最终职责与对象归属
+
+R3正式确认八个一级工作区，不新增第九个。每个治理对象只有一个主责工作区；总览、任务和记录可以跨域聚合，但不能复制业务真源。
+
+| 一级工作区 | 唯一职责定位 | 主要对象/内容 | Owner与Agent分工 | 入口与结束 |
+|---|---|---|---|---|
+| 01 治理总览 | 全局治理态势与优先级判断 | 跨域任务摘要、硬阻断、风险、积压、待决策、近期变化 | Agent汇总并标注数据新鲜度/缺口；Owner确定处理重点 | 进入任务或对象；不在总览直接替代专业审批 |
+| 02 待治理工作 | 跨域治理任务的统一检索、分流、责任与状态管理 | GovernanceTask、任务关联、责任人、当前队列、下一动作 | Agent分类/去重/排序/自动任务跟踪；Owner接管需要人类判断的任务 | 从事件/Finding/请求进入；完成、转交、等待或关闭 |
+| 03 作品治理 | Work从投稿、修订、审核到发布/撤回/发布后复核的连续治理 | Work、WorkRevision、SubmissionSnapshot、ReviewerDecision、Owner Release Confirmation、PublishedPointer、PublicationEvent | Agent质检、版本差异、证据和风险整理；Owner或独立Reviewer按规则决策 | 从Studio投稿/复审进入；精确修订发布、退回或明确阻断 |
+| 04 知识资产治理 | Asset从创建、版本、来源/权利、人工审核存档到影响复核 | Asset、AssetRevision、SourceRef、DependencyRef、Rights、UseEvent、AssetReviewDecision、ImpactAssessment | Agent来源/结构/权利线索检查和影响清单；Owner完成人工资产确认/存档及争议判断 | 从Studio资产/变化事件进入；存档、退回、限制用途或创建复核任务 |
+| 05 用户与权限治理 | 账户、邀请、等级、项目成员和治理授权的分层治理 | Principal、Account、Session、Invite、User Level、Project Membership/Role、Governance Grant、安全/申诉 | Agent检查异常、到期、范围冲突并准备材料；Owner决定等级例外、账户处置和所有新/扩大Grant | 从注册、申请、邀请、授权或安全事件进入；授权、撤销、暂停、恢复并留痕 |
+| 06 质控与治理规则 | 跨域机器质检、Finding、规则版本和阻断/提示条件管理 | CheckRun、QualityReport、Finding、GovernanceRule、RuleVersion、检查批次 | Agent执行授权检查并解释覆盖范围；Owner批准规则、风险例外和高风险处置 | 从对象/事件触发；形成机器结果、人工任务或规则变更 |
+| 07 治理记录 | 跨域决策与操作审计的统一检索和时间线 | AuditEvent、GovernanceRecord及Reviewer/资产审核/发布/授权等业务记录引用 | Agent聚合关联、完整性检查和异常提示；Owner处理审计缺口与重大追溯 | 从任一对象/任务进入；返回精确原始业务记录，不建立第二真源 |
+| 08 平台运行 | 平台运行就绪、服务状态和治理相关运行异常 | ExecutionReadiness、服务/任务回执、配置状态、运行告警 | Agent采集状态、诊断、提示和授权范围内恢复；Owner确认关键/不可逆操作 | 从运行告警或治理总览进入；状态恢复、风险处置或明确保持HOLD |
+
+### 39.1 工作区边界与重复功能处理
+
+- 治理总览只负责态势聚合；待治理工作负责任务；业务域工作区负责对象专业处置；治理记录负责跨域追溯；质控与规则负责机器检查及规则。五者不得重复成为同一审批入口。
+- 作品治理中的Reviewer决定和发布记录以作品业务真源为准；07只聚合索引和回查。
+- 知识资产治理中的AssetReviewDecision和资产状态以资产业务真源为准；07不另存一份可编辑副本。
+- 用户与权限治理管理用户、邀请、等级、Membership和Grant；项目角色不出现在平台治理角色字段中。
+- 机器Finding不等于人工任务；只有需要人类判断、异常处置或专业审核时才创建/升级相应GovernanceTask。
+- 平台运行中的“已配置”“探测成功”“任务真实执行成功”分开显示；配置就绪不得伪装服务运行PASS。
+- 所有跨工作区跳转保留task_id、object_ref、精确revision、project_scope、访问依据、来源和返回锚点。
+
+## 40. 六条核心治理业务路径最终闭环
+
+### 40.1 路径一：作品投稿、审核与发布
+
+- **起点/触发：** Creator在Studio对精确WorkRevision发起正式投稿，形成SubmissionSnapshot。
+- **Agent：** 验证版本/快照绑定、结构、来源、引用、权利线索、既有Finding和质检覆盖范围；机器结果通过不代表史实正确或发布授权。
+- **分流：** 识别真实Creator Principal；Owner自创作品进入§19.4发布责任确认路径；非Owner创作作品由无冲突Owner承担Reviewer职责，或由有效独立Reviewer处理。
+- **人工/独立责任：** Reviewer对精确修订作作品发布审核；Owner自创路径由Owner以最高治理身份确认发布责任，不生成ReviewerDecision；需要独立审核/专业Gate时必须等待真实主体。
+- **发布前置：** 重新核验精确WorkRevision、质检有效性、权利许可、专业Gate、独立审核条件和发布指针目标。
+- **结束：** 获准发布后生成PublicationEvent/PublishedPointer并进入WATCH合法消费；否则退回、拒绝、暂缓或阻断。
+- **异常/回退：** 版本变化、质检过期、快照不一致、权利未知/受限、Gate缺失、独立审核未完成或发布失败均不得放行；修订后重新质检/复审。
+- **审计：** Creator、Agent质检主体、Reviewer（如适用）、Owner责任人、精确版本、决定、前置校验和发布结果分别留痕。
+
+### 40.2 路径二：作品退回、修订与复审
+
+- **起点/触发：** Reviewer对精确WorkRevision作出CHANGES_REQUESTED或REJECTED，或Owner在自创作品路径要求修改。
+- **Agent：** 将意见锚定原修订，提取需修改项；新版本生成后比较差异、核验原Finding处理情况和质检有效性。
+- **人工：** Creator在Studio修订；Owner/Reviewer按原责任分流复审。Owner自创作品仍走发布责任确认，不转入Reviewer自审。
+- **状态：** CHANGES_REQUESTED表示允许修订后重新提交；REJECTED表示本次投稿被拒绝，不等同普通修改请求；两者不得合并成含糊的“退回”状态。
+- **结束：** 新修订通过复审并满足发布前置，或投稿被拒绝/撤回/关闭；每轮审核绑定对应修订和快照。
+- **异常/回退：** 复审对象版本不匹配、旧意见未处理、质检失效、Creator身份冲突时停止；不得把新版本套用旧版本审核结论。
+- **审计：** 原决定、新修订、差异、处理意见、复审主体、决定与发布链逐轮关联。
+
+### 40.3 路径三：知识资产审核与存档
+
+- **起点/触发：** Studio提交新AssetRevision或资产修订进入治理。
+- **Agent：** 检查资产身份、修订、来源版本与locator、主张/证据/解释关系、权利/用途、依赖、未知/冲突和结构完整性。
+- **人工：** Owner作为当前单人运营模式下的资产审核责任人，独立于作品Reviewer作出资产确认、风险分级、用途限制和存档决定；未来可由有效资产审核协作者承担。
+- **专业条件：** 需要G0—G5资格或其他专业审查时，必须由真实合格主体完成；Agent和Owner不能伪造资格。
+- **结束：** 存档、退回补证、限制用途、标记争议/未知或保持待专业审核。
+- **异常/回退：** 来源不可回查、权利不明、版本错配、依赖断链、专业资格失效时限制对应用途；不能因资产被存档就推断所有动作均获许可。
+- **审计：** AssetRevision、检查结果、资产审核责任人、用途范围、决定理由、规则版本和存档状态留痕。
+
+### 40.4 路径四：资产变化及影响作品复核
+
+- **起点/触发：** AssetRevision、来源、权利、专业资格、依赖或访问状态发生变化。
+- **Agent：** 计算直接/间接/候选引用关系，生成受影响作品与修订清单、影响依据和未知范围；不自动下架作品。
+- **人工：** Owner判断影响是否成立、需要补证/修订/复审/限制用途/撤回候选；作品Reviewer按职责复核作品发布质量，专业Gate处理资格问题。
+- **结束：** 影响清单逐项处置、创建作品复核任务、修订/复审或保留有理由的未解决状态。
+- **异常/回退：** 依赖闭包不完整、关系未知或权利状态不清时标为未解决风险；不得将“未找到引用”写成“无影响”。
+- **审计：** 资产变化前后版本、影响分析版本、引用证据、人工范围确认、后续任务和发布/撤回结果关联。
+
+### 40.5 路径五：用户、角色与项目权限管理
+
+- **起点/触发：** 注册/邀请兑换、用户等级申请、项目加入/退出/移交、治理Grant签发/变更/撤销、账户安全事件。
+- **Agent：** 检查注册模式、Invite有效性、等级规则、Membership范围、Grant冲突、期限、撤权影响和会话状态；准备最小授权建议。
+- **人工：** Owner确认注册模式、L3首次授予、等级例外、账户重大处置、项目Owner移交、所有新建/扩大治理Grant及高风险撤权。
+- **权限分层：** L1/L2/L3决定产品能力；Project Role决定单个项目内操作；Governance Grant决定治理动作；Owner身份独立于三者。
+- **结束：** 创建/变更/撤销相应对象，执行服务端权限生效与会话失效检查，并写审计。
+- **异常/回退：** 邀请过期/撤销、邮箱不匹配、并发兑换、跨项目访问无Grant、Grant过期、撤权缓存未失效、项目Owner离开未移交时失败关闭或进入异常处理。
+- **审计：** Principal、Account、Invite、Level、Membership、Grant、Session的前后状态、授权人、理由、范围和结果分别留痕。
+
+### 40.6 路径六：治理记录与审计追溯
+
+- **起点/触发：** Owner/授权治理人员从对象、任务、决定、发布、授权或异常事件进入追溯。
+- **Agent：** 按Principal、责任身份、对象ID/精确修订、项目、动作、时间和授权依据聚合业务记录；检测缺失、重复、顺序异常和无法关联事件。
+- **人工：** Owner核对责任链、处理审计异常，必要时发起补充调查或新治理任务；不能补造原始事件。
+- **结束：** 形成可回查时间线，或将缺失/不完整证据登记为异常并保持开放。
+- **异常/回退：** 业务真源不可读、记录缺失、主体身份冲突或权限不允许时明确显示缺口；更正只能追加更正事件，不能覆盖原始记录。
+- **审计：** 每条事件至少保留真实actor、actor_type、responsibility_identity、authorization_grant_id（适用时）、operation_mode、target_ref、target_revision、reason、policy_version、timestamp和result。
+
+## 41. 四类治理任务队列与唯一分流规则
+
+### 41.1 四类队列正式定义
+
+| 队列 | 进入条件 | 责任主体 | 是否进入Owner人工待办 | 离开条件 |
+|---|---|---|---|---|
+| Agent自动处理队列 | 有明确规则、输入/对象范围和有效授权，机器可可靠执行的任务 | MoHen Agent | 否；仅异常、需判断或授权不足时升级 | 自动任务完成并记录；异常转异常与风险队列 |
+| Owner待决策队列 | 机器已完成材料准备，且存在明确需要Owner承担的人类判断、授权或责任确认 | Owner | 是 | Owner决定、授权委派给合格协作者、退回补证或明确暂缓 |
+| 独立审核/专业Gate等待队列 | 规则、合同或风险条件明确要求真实独立Reviewer或专业Gate主体，且当前回执尚缺 | 有效独立Reviewer/专业Gate主体 | 以硬性等待状态展示，不伪装成Owner可完成的普通待办 | 收到有效、当前、与精确对象版本匹配的独立回执；否则保持等待/阻断 |
+| 异常与风险处理队列 | 机器执行失败/超时/结果未知、对象/版本不一致、权利/来源/依赖不明、权限异常、质检过期、冲突/重大风险或任务无法正常推进 | Agent负责诊断与材料；Owner负责风险处置；需要时转独立主体 | 需要Owner判断时进入Owner待决策；纯技术/数据异常由Agent在授权范围修复，否则Owner处置 | 风险被补证/修复/确认、转入正确队列、明确阻断或按规则关闭 |
+
+### 41.2 可选治理协作者的定位
+
+可选协作者不构成第五类队列，也不改变四类队列的业务含义。它是任务的责任分派方式：
+
+- Owner可将符合Grant范围的Reviewer、资产审核、Operator或审计只读任务分派给协作者。
+- 协作者缺席、Grant到期或撤权时，普通人类治理事项回到Owner待决策/处理路径；不因协作者缺席死锁。
+- 需要真实独立Reviewer或专业Gate的事项不能回退为Owner代签；只允许转交其他合格且独立的主体。
+- 委派不扩大Grant范围，不允许转授权；任务分派记录必须绑定有效Grant和项目/对象范围。
+- Owner接管不改变历史任务的真实责任主体，不覆盖已形成的审核/执行记录。
+
+### 41.3 任务唯一主队列与路由优先级
+
+每条处于活动状态的GovernanceTask必须且只能有一个`primary_queue`，并记录当前责任主体、下一动作和转队列原因。对象可以关联多条不同任务，但不得为同一任务在多个队列生成重复活动副本。
+
+统一路由规则：
+
+1. **Agent预处理优先。** 先执行有明确合同且授权有效的机器任务；无需人类判断的任务完成后直接关闭/观察，不进入Owner待办。
+2. **独立性硬门优先。** 如业务条件要求独立Reviewer或专业Gate，任务进入独立审核/专业Gate等待队列；Owner/Agent不得代签或绕过。
+3. **异常风险先分类。** 执行失败、结果未知、版本过期、权利/证据缺口、权限冲突等进入异常与风险处理队列；风险处理后再转Owner决策或独立审核等待。
+4. **普通人类决定进入Owner队列。** 不存在独立性硬门且机器已完成可完成的准备工作时，将明确的决定问题送入Owner待决策队列。
+5. **协作者只改变assignee，不改变队列语义。** 委派、接管、到期和撤权都记录队列迁移与责任变化。
+
+每次队列迁移必须追加记录：原队列、新队列、触发事件、操作者/Agent、时间、理由、当前责任人、下一动作和关联对象版本。不得把任务“转走”后丢失原始责任。
+
+### 41.4 队列关闭与异常恢复
+
+- 成功：必须有对应业务决定/执行回执，且对象状态与结果一致。
+- 退回：必须明确退回对象、补充内容、责任人和再次进入条件。
+- 暂缓：保留精确版本、风险快照、暂缓理由和重新触发条件。
+- 失败：记录真实错误、已执行动作、是否部分成功及安全恢复步骤。
+- 超时/未知响应：先核对外部真实结果和幂等回执，不得盲目重放可能造成重复发布、重复授权或重复消耗。
+- 撤回/撤权：阻止新的受控动作，处理在途任务，保留既有决定与审计。
+- 循环退回：同一任务必须记录退回次数、未解决项和升级条件；达到规则阈值后进入异常与风险处理，不无限往返。
+- 无责任人：显式显示未分派异常；Agent可建议责任人，Owner确认或接管；不能隐藏在“处理中”。
+
+## 42. Owner自创作品发布路径最终确认
+
+本路径完整继承§19.4 Owner已批准机制，R3-S4只做跨章节一致性核验，不改变已批准原则。
+
+`Creator真实Principal识别 → Owner自创自动分流 → Agent机器质检/内容评估 → Finding与风险处理 → 独立审核/专业Gate条件检查 → Owner超级管理员发布责任确认 → 现有发布前置校验与发布管线 → 审计留痕`
+
+强制规则：
+
+1. Creator身份来自真实Principal与作品归属关系，不能由界面标签或当前登录账户临时改写。
+2. Agent质检主体、Creator、Owner发布责任人是三个独立审计角色/主体；Agent不能伪装为Reviewer。
+3. Owner自创作品不得进入Owner以Reviewer身份审核自己的路径，不得生成虚假ReviewerDecision。
+4. Owner发布责任确认使用独立决定类型/操作模式，例如`owner_release_confirmation`；不得复用ReviewerDecision字段伪造Reviewer回执。
+5. 发布确认绑定精确WorkRevision、适用的SubmissionSnapshot、最新CheckRun/Finding、规则版本、权利状态、专业Gate状态和独立审核要求。
+6. 作品版本发生变化、质检过期、规则要求重检或前置状态改变时，旧确认不能自动沿用；必须重新检查。
+7. 明确要求独立审核、存在实质利益冲突、专业Gate缺失、权利许可不允许/未知或其他硬阻断未满足时，Owner不能强制通过。
+8. Owner确认后仍由现有发布管线执行并二次校验；发布失败必须保留确认记录与失败原因，不得报告发布成功。
+9. Creator、Agent质检主体、Owner责任人、独立审核主体（如适用）、Gate回执和发布事件分别留痕。
+
+## 43. R2待决策事项与跨阶段冲突清理
+
+| 原问题 | R3-S4整合处理 | 最终状态 |
+|---|---|---|
+| OQ-01 资产是否需要独立于作品Reviewer的人工审核/存档责任 | Owner已批准；独立的是业务责任和决定记录，不强制要求不同自然人。当前Owner可承担，未来可由有效资产审核Grant承担 | CLOSED |
+| OQ-02 机器质控硬阻断与风险提示边界 | 确定性结构/身份/版本/权利/权限/资格硬约束可阻断；语义/史实/解释质量默认提示人工；机器PASS不代表事实正确 | CLOSED |
+| OQ-03 是否允许跨项目协作授权 | S3定义Project Membership与Governance Grant；默认拒绝跨项目访问，必须明确项目/对象/动作/目的/期限授权并审计 | CLOSED_BY_DESIGN |
+| OQ-04 资产变化是否自动下架 | 先形成影响清单与复核任务；机器不自动下架；Owner/Reviewer按各自职责处置 | CLOSED |
+| OQ-05 是否允许人工标记误报/接受风险 | 允许对Finding追加确认问题、误报、要求补证、暂接受风险等处置；硬性权利/身份/版本/权限/专业Gate/独立审核条件不可被普通override。风险接受必须由Owner对明确对象、范围、期限、理由和策略版本确认并留痕；不构成法律许可或Gate替代 | CLOSED_BY_CONSERVATIVE_RULE |
+| OQ-06 是否建立统一Admin审计视图 | 由07治理记录提供跨域检索/时间线；业务真源保留在作品、资产、权限等各自领域，聚合视图不复制真源 | CLOSED_BY_DESIGN |
+| OQ-07 Reviewer是否区分要求修改与拒绝 | 采用CHANGES_REQUESTED与REJECTED两个不同决定语义，均锚定精确WorkRevision；修订后生成新版本并重新质检/复审 | CLOSED_BY_DESIGN |
+| OQ-08 是否新增内容编辑/人文审读角色 | R3不新增必需角色。作品Reviewer审核发布所需的作品整体内容质量、证据支撑和表达效果；专业史学/法律/媒资等资格仍由对应Gate/权利合同承担。Owner可承担无冲突的普通Reviewer职责；未来若需专业分工，作为可选Grant而非默认新增岗位 | CLOSED_BY_DESIGN |
+| OQ-09 Owner重大授权如何显式留痕 | 采用§17.3、§19.1和§19.4字段：真实执行人、责任身份、对象/版本、范围、理由、确认、时间、策略版本、执行结果和关联回执 | CLOSED |
+
+以上处理不改变已批准的Owner身份、单人运营、Reviewer独立性、专业Gate和Owner自创作品机制。后续若出现新法规、新合同或新的独立性要求，应按新的真实依据重新评估，不以本表覆盖外部硬约束。
+
+## 44. PDW-00至PDW-03体验继承与Admin产品关系
+
+### 44.1 全局体验底座继承
+
+- Admin使用PDW-00唯一全局墨痕组件、全局导航、账户/角色入口、Footer、移动端导航、安全区、视觉Token和统一状态/隐私/权限规则。
+- Admin不创建Admin专属Agent，不创建第二套墨痕，不把墨痕做成传统后台聊天框或独立审批主体。
+- 墨痕在Admin中可以解释治理状态、定位Finding、汇总证据、提示风险、准备Owner决策材料和执行授权范围内的任务；不能代替Owner决定、Reviewer审核、资产审核责任或专业Gate。
+- Admin是治理管理工作面，不采用EXP/Studio/WATCH的双组件模式；不将墨痕和Admin治理舞台并列为两个独立Agent。
+- 页面情境可以向全局墨痕提供合法、最小化的治理上下文；不得因Admin身份自动扩大用户私有项目访问范围。
+
+### 44.2 HOME、Studio、EXP与WATCH的上下游关系
+
+- HOME是用户发现历史文化与当下生活连接的入口；Admin不复制HOME策展内容结构。
+- Studio是研究与创作生产入口；Admin承接其正式投稿、作品修订、知识资产和治理请求，不复制Studio五阶段，也不接管D/L/G内部生产步骤。
+- EXP是用户探索、关系发现和证据回查工作面；Admin继承其来源、证据、权利、UNKNOWN/冲突/推断边界，但不复制EXP舞台、自由分支或探索导演机制。
+- WATCH只消费合法发布的精确WorkRevision；Admin发布/撤回必须通过既有发布管线与资格/权利校验。WATCH不是PDW-04子工作区，也不由Admin改变M5消费合同。
+- 全局墨痕在各工作面保持唯一身份；页面局部情境不得形成相互独立的Agent主体。
+
+### 44.3 产品体验一致性原则
+
+Admin应延续墨痕“历史文化研究与创作产品”的整体气质，治理工作应围绕作品质量、知识资产可信度、来源权利、用户协作与平台安全组织。界面应优先让Owner理解“正在治理什么、为什么进入治理、依据是什么、谁承担责任、下一步是什么”，避免传统后台式功能堆积、无意义KPI和不可解释的AI通过标签。
+
+本节只定义继承与边界，不设计Admin视觉布局、HTML原型、像素尺寸或交互动画。
+
+## 45. 当前工程实现映射与真实性边界
+
+### 45.1 工程状态分类
+
+- **已有实现（源码可证）：** 页面/API/服务存在明确代码路径；不等于生产运行PASS。
+- **部分实现：** 有局部对象、API或UI，但缺少完整状态机、权限闭环、数据覆盖或端到端体验。
+- **接口存在/未验证：** 调用或类型存在，但数据库函数、RLS、生产配置或真实执行未核验。
+- **目标设计/未证实：** R3设计明确要求，但当前main证据不足以认定已经实现。
+- **NOT_RUN/NOT_VERIFIED：** 本阶段没有运行真实浏览器、数据库/RLS、生产服务或安全攻击验收。
+
+### 45.2 关键能力映射
+
+| 能力 | 当前main可确认事实 | R3目标 | 状态 |
+|---|---|---|---|
+| Admin基础工作台 | Admin页面与AdminWorkbench存在，原有九入口承载真实与部分真实能力 | 重组为八个一级工作区 | 已有基础/目标重组未施工 |
+| 作品投稿/修订/快照 | Work、WorkRevision、SubmissionSnapshot及正式投稿适配存在源码路径 | 以精确修订、快照和质检结果组织连续治理 | 已有实现/数据库运行未验证 |
+| Reviewer作品审核 | Reviewer队列和决定API存在；Reviewer与专业Gate在代码/合同中区分 | 精确版本审核、CHANGES_REQUESTED/REJECTED、独立性分流 | 部分实现/目标表达待工程承接 |
+| 发布/撤回 | 发布列表、发布和撤回API存在；服务层有资格/权利前置校验路径 | 复用现有发布链并提供发布后复核 | 已有基础/端到端未验证 |
+| 知识资产检查 | 项目范围内资产、修订、来源/依赖、权利、Validation、UseEvent和回链读取存在 | 平台治理视角、独立资产审核/存档和影响复核 | 部分实现 |
+| 用户账号 | 用户列表、启用/禁用API存在；列表最多200条 | 完整用户目录、状态、等级、邀请、申诉和审计 | 部分实现 |
+| ACL角色接口 | /api/admin/acl角色变更入口存在；UI未完整接线，DB函数/RLS未运行验证 | 分层权限与Grant治理 | 接口存在/未验证 |
+| 注册/邀请 | OPEN/INVITE/CLOSED环境变量和静态邀请码路径存在；注册UI未提交邀请码 | Invite对象、Token摘要、次数/有效期/撤销/兑换审计 | 部分实现/目标扩展 |
+| L1/L2/L3 | 未发现可证实的等级模型 | Reader/Explorer/Creator三层产品能力 | 目标设计/未证实 |
+| Project Membership | 项目创建和所有者绑定基础存在；完整成员邀请/加入/移交闭环未证实 | Project Owner/Manager/Editor/Contributor/Viewer | 目标设计/待工程核验 |
+| Governance Grant | 当前roles数组和ACL接口存在；独立限域Grant未证实 | 独立、限域、可到期、可撤销的治理授权 | 目标设计/未证实 |
+| Agent治理质检 | 有局部确定性校验/Validation；未证实Admin统一Agent质检台 | CheckRun、QualityReport、Finding及授权自动处理队列 | 目标设计/未证实 |
+| 资产人工审核/存档 | 未发现完整Admin人工资产审核/存档工作流 | AssetReviewDecision、用途分级和存档生命周期 | 目标设计/未证实 |
+| 资产影响复核 | 有部分引用回链/UseEvent | ImpactAssessment、受影响作品清单和人工复核任务 | 部分基础/目标闭环未证实 |
+| 统一治理任务 | 当前未发现完整跨域GovernanceTask聚合/分派服务 | 四类唯一主队列、任务迁移、责任和恢复 | 目标设计/未证实 |
+| 统一治理记录 | 业务决定/发布/使用记录分散存在 | 07跨域审计索引和对象时间线 | 部分基础/统一视图未证实 |
+| 平台运行 | ExecutionReadiness只读配置检查、metrics部分计数存在 | 配置就绪、实际探活、任务执行和异常分开表达 | 部分实现/运行探测待验证 |
+
+### 45.3 工程真实性限制
+
+1. R3-S4没有重新运行生产代码、数据库、RLS、浏览器或端到端流程；沿用R2/S3的静态源码证据与限制声明。
+2. 页面、API、服务函数存在不等于数据库函数/RLS/生产凭据/运行链通过。
+3. 统一治理任务、机器质检报告、资产人工审核/存档、ImpactAssessment、Invite对象、L1/L2/L3、完整Project Membership、Governance Grant和跨域审计均不得写成已实现。
+4. 真实浏览器、多视口、键盘/屏幕阅读器、触屏、数据库/RLS、注册并发兑换、权限攻击、真实Agent和生产端到端均未在R3-S4执行，保持NOT_RUN/NOT_VERIFIED。
+5. 本阶段不改变任何生产工程实现；目标设计的技术合同、Schema/API/RLS及运行时实现必须在后续正式授权阶段逐项映射和验收。
+
+## 46. R3-S4最终自检与阶段收口
+
+### 46.1 设计完整性
+
+| 核验项 | 结果 | 说明 |
+|---|---|---|
+| R2、S1、S2、S3成果完整继承 | PASS | 正式来源和章节位置可追溯，无需重复研究 |
+| 治理对象体系 | PASS | 身份、账户、项目、成员、Grant、作品、资产、权利、质检、决定、任务、规则、审计均有定义 |
+| 主体与权限分层 | PASS | Owner、Agent、普通等级、项目角色、治理Grant、Reviewer、专业Gate分离 |
+| 单人运营模式 | PASS | Owner可接管普通人类治理任务；Agent承担可靠自动化；硬性独立条件保留 |
+| Owner自创作品发布路径 | PASS | 真实Creator识别、Agent质检、Owner责任确认、精确版本前置和审计闭环 |
+| 八个一级工作区 | PASS | 八项齐全、职责唯一，不新增第九项 |
+| 六条核心业务路径 | PASS | 每条包含起点、触发、Agent、Owner/独立责任、结束、异常和审计 |
+| 四类治理队列 | PASS | Agent、Owner、独立审核/Gate、异常风险四类明确；协作者是分派方式 |
+| 队列唯一性与恢复 | PASS | 单任务单主队列，队列迁移可追溯，失败/超时/撤权/循环退回有规则 |
+| R2待决策问题 | PASS | OQ-01至OQ-09均有已批准依据或保守设计结论，无遗留结构性冲突 |
+| PDW-00至PDW-03继承 | PASS | 全局底座、HOME、Studio、EXP及WATCH上下游关系清晰 |
+| 工程事实真实性 | PASS_WITH_LIMITATIONS | 已有、部分、接口未验证、目标设计和NOT_RUN明确区分 |
+
+### 46.2 治理安全性
+
+| 核验项 | 结果 |
+|---|---|
+| Owner唯一最高治理身份，非普通用户等级/Grant | PASS |
+| Agent不能代签Reviewer、专业Gate或Owner责任 | PASS |
+| Reviewer不能审核本人创作或实质利益冲突作品 | PASS |
+| 专业Gate与独立审核硬条件不可被Owner超级管理员绕过 | PASS |
+| Owner自创作品不产生ReviewerDecision | PASS |
+| Creator、Agent质检主体、Owner责任人分别留痕 | PASS |
+| 普通L1/L2/L3不隐式获得治理权 | PASS |
+| 项目角色不跨项目继承 | PASS |
+| Governance Grant必须限域、限动作、限目的、限期限且可撤销 | PASS |
+| 撤权后阻止新动作并保留历史决定/审计 | PASS |
+| UNKNOWN、冲突、推断、未检查不被自动消解 | PASS |
+| 机器Finding不被人工处置覆盖或删除 | PASS |
+
+### 46.3 单人运营可执行性
+
+- 无独立Reviewer时，Owner可审核非本人创作且无利益冲突的普通作品；Owner自创作品走独立发布责任确认路径。
+- 无独立资产审核协作者时，Owner可履行资产人工审核/存档责任；专业Gate仍独立。
+- 无Operator、Admin日常协作者或普通用户时，Owner仍可完成相应人类治理任务。
+- Agent可靠自动任务不全部转成Owner待办；异常与风险任务有明确升级路径。
+- 可选协作者缺席时Owner接管，不形成等待死锁；真实独立Reviewer/专业Gate缺席时则按硬性条件等待。
+- 没有发现必须依赖多个治理人员同时在线、但又不属于真实独立性要求的流程死锁。
+
+**结论：PASS。** 单人运营成立的含义是日常治理不依赖组织化多人值守，不是取消必要的独立审核或专业资格。
+
+### 46.4 产品体验一致性
+
+- Admin继承PDW-00全局体验底座和唯一墨痕主体，不创建专属Agent。
+- Admin不采用双组件工作面，不复制Studio五阶段或EXP探索舞台。
+- HOME负责发现，Studio负责研究与创作，EXP负责探索与证据发现，Admin负责治理，WATCH负责合法作品消费；上下游对象和精确版本保持一致。
+- 治理信息以对象、证据、风险、责任和下一步组织，避免传统后台功能堆积和虚构KPI。
+- 设计保留历史文化产品的人文内容判断，不把机器评分等同作品价值、史实正确或用户体验质量。
+
+**结论：PASS。**
+
+### 46.5 工程真实性与范围保护
+
+- 已有工程能力没有被夸大为完整治理闭环。
+- 目标新增能力均标记为目标设计/未证实，后续工程必须逐项验证。
+- 未运行的浏览器、数据库/RLS、Agent和生产验收没有标记PASS。
+- 未修改生产UI、API、Schema、RLS、权限、Agent Runtime、D/L/G、专业Gate、Runner、Registry、CI或部署。
+- 未制作Admin HTML原型，未启动R4/R5或阶段B/C。
+
+**结论：PASS_WITH_LIMITATIONS。** 限制项均属于后续工程映射、视觉原型和真实运行验证范围，不构成R3内部设计冲突。
+
+### 46.6 R3-S4正式收口记录
+
+**R3-S4：COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_NOT_REQUIRED。**
+
+**R3整体：COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS。**
+
+R3-S4已将R2、R3-S1、R3-S2、R3-S3正式成果整合为本文件唯一最终设计依据。八个一级工作区、六条核心治理路径、四类治理任务队列、Owner与Agent单人运营、Owner自创作品发布责任确认、普通用户与治理协作者权限分离、PDW-00至PDW-03体验继承及工程真实性边界均通过自检。
+
+R3整体完成只表示Admin治理信息架构与功能组织设计收口，不代表PDW-04完整工作包已完成；R4可视化/信息表达设计、R5唯一HTML原型与五层交付尚未启动。R3-S4不授权启动R4/R5，不授权Admin生产UI/API/Schema/RLS/权限/Agent Runtime或其他工程施工。
+
+**下一阶段边界：** 由Owner依据PLAN V1.19 §6和PDW-04正式入口另行授权后再确定；本阶段停止，不自动启动R4、R5、PDW-05、阶段B或阶段C。
