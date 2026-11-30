@@ -755,13 +755,13 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()
 $('brandHome').onclick=e=>{e.preventDefault();nav('home')};
 $('returnHome').onclick=()=>nav('home');
 $('expReturnOrigin').onclick=()=>expReturnToOrigin();
-$('expOpenEvidence').onclick=()=>expEvidenceOpen(true);
-$('expOpenEvidence2').onclick=()=>expEvidenceOpen(true);
-$('expEvidenceClose').onclick=()=>expEvidenceOpen(false);
+$('expOpenEvidence').onclick=()=>{expEvidenceOpen(true);expSyncLayout()};
+$('expOpenEvidence2').onclick=()=>{expEvidenceOpen(true);expSyncLayout()};
+$('expEvidenceClose').onclick=()=>{expEvidenceOpen(false);expSyncLayout()};
 
 window.addEventListener('message',e=>{if(e.source!==homeWindow())return;if(e.data?.type==='CEI_NAV_EXP')nav('explore',e.data.query||'')});
 $('agentAnchor').onclick=()=>{if(!$('agentPanel').classList.contains('open')){if(agentPanelPresentation==='docked')setAgentPanelPresentation('docked');else if(agentPanelPresentation==='floating')setAgentPanelPresentation('floating');else $('agentPanel').classList.add('open');}else $('agentPanel').classList.remove('open');$('agentHint').classList.remove('open');if(document.body.dataset.surface==='studio')studioSetAgentContext();else setContext();if($('agentPanel').classList.contains('open'))$('agentQuestion').focus()};
-$('agentClose').onclick=()=>{$('agentPanel').classList.remove('open');document.body.classList.remove('studio-agent-docked');};
+$('agentClose').onclick=()=>{$('agentPanel').classList.remove('open');document.body.classList.remove('studio-agent-docked');if(document.body.dataset.surface==='explore')expSyncLayout();};
 initAgentPanelModes();
 $('hintDismiss').onclick=()=>$('agentHint').classList.remove('open');
 $('agentForm').onsubmit=e=>{e.preventDefault();const q=$('agentQuestion').value.trim();if(!q)return;if(document.body.dataset.surface==='studio'){studioAppendConversation("user",q);studioAppendConversation("assistant","已把这条补充纳入当前项目的演示对话脉络。实际模型分析与研究执行属于幕后能力；本原型只验证对话与舞台的职责分工，不调用真实Agent。");$('studioResearchState').textContent='收到一条新的演示讨论';}else if(document.body.dataset.surface==='explore'){expCreateProposal(q);$('agentPanel').classList.add('open');}else{try{homeWindow().CEI_HOME_EXTERNAL_QUESTION?.(q)}catch(err){}}$('agentQuestion').value='';};
@@ -820,6 +820,11 @@ function expEvidenceOpen(open){
  const drawer=$("expEvidenceDrawer");if(!drawer)return;
  drawer.classList.toggle("is-open",!!open);drawer.setAttribute("aria-hidden",open?"false":"true");
 }
+function expSyncLayout(){
+ const m=$("agentPanel")?.classList.contains("open"),e=$("expEvidenceDrawer")?.classList.contains("is-open");
+ const layout=m&&e?"L-ALL":m?"L-WM":e?"L-WE":"L-W";expSession.layout=layout;
+ document.querySelectorAll("[data-exp-layout]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.expLayout===layout?"true":"false"));
+}
 function expSetLayout(layout){
  expSession.layout=layout;
  document.querySelectorAll("[data-exp-layout]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.expLayout===layout?"true":"false"));
@@ -828,7 +833,7 @@ function expSetLayout(layout){
  if(layout==="L-WM"){expEvidenceOpen(false);panel.classList.add("open");}
  if(layout==="L-WE"){panel.classList.remove("open");expEvidenceOpen(true);}
  if(layout==="L-W"){panel.classList.remove("open");expEvidenceOpen(false);}
- if(document.body.dataset.surface==="explore")expSetAgentContext();
+ expSyncLayout();if(document.body.dataset.surface==="explore")expSetAgentContext();
 }
 function expReturnToOrigin(){
  expEvidenceOpen(false);$("agentPanel").classList.remove("open");
@@ -855,7 +860,7 @@ function expClickHandler(e){
 }
 $("expWorkspace").addEventListener("click",expClickHandler);
 $("expAgentProposal").addEventListener("click",e=>{if(e.target.closest("#expProposalApply")&&expSession.proposal){expApplyFocus(expSession.proposal.focus,"mohen-confirmed");expSession.proposal=null;expSetAgentContext();}else if(e.target.closest("#expProposalDismiss")){expSession.proposal=null;expSetAgentContext();}});
-$("agentAnchor").addEventListener("click",()=>{if(document.body.dataset.surface==="explore")expSetAgentContext();});
+$("agentAnchor").addEventListener("click",()=>{if(document.body.dataset.surface==="explore"){expSetAgentContext();expSyncLayout();}});
 
 const studioSteps=[["brief","委托"],["research","研究"],["insight","认识"],["create","创作"],["deliver","交付"]];
 const kindNames={
@@ -1497,5 +1502,5 @@ document.addEventListener("keydown",e=>{
 p2RenderStage();
 
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('agentPanel').classList.remove('open');$('agentHint').classList.remove('open');if($('expOverlay').classList.contains('open'))closeExp(true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.dataset.surface==='explore'&&$('expEvidenceDrawer').classList.contains('is-open')){expEvidenceOpen(false);expSyncLayout();return;}if($('agentPanel').classList.contains('open')){$('agentPanel').classList.remove('open');if(document.body.dataset.surface==='explore')expSyncLayout();return;}$('agentHint').classList.remove('open');if($('expOverlay').classList.contains('open'))closeExp(true)}});
 </script></body></html>
