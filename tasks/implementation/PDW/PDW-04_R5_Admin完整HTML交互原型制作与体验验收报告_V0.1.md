@@ -203,8 +203,8 @@ PDW-03整合父壳源文件Blob SHA：
 | 平台运行 | PASS_WITH_LIMITATIONS | 运行状态语义已表达；真实探活未接入 |
 | 全局墨痕 | PASS（模拟接线） | 复用唯一组件；真实Agent NOT_RUN |
 | 六条治理路径 | PASS（模拟DOM烟测） | 不等于浏览器端到端 |
-| 桌面/平板/手机 | NOT_RUN | 仅完成响应式CSS定义 |
-| 浏览器运行 | NOT_RUN | 远程浏览器会话无法启动 |
+| 桌面/平板/手机 | STATIC_RULES_CHECKED / VISUAL_NOT_TESTED | 已核对CSS断点与空间分配；未做真实渲染验收 |
+| 浏览器运行 | OWNER_DIRECTED_NOT_REQUIRED | Owner明确取消后续浏览器执行验收，不再消耗额度 |
 | 生产能力真实性 | PASS | 模拟数据和未接入能力未冒充生产成功 |
 
 ## 13. 尚未完成事项
