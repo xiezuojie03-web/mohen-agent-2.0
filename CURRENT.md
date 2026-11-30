@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-03已正式关闭；PDW-04 R0-R4已完成，R5已授权并进行中；Admin整合式HTML原型V0.1已提交；Owner裁决不再执行真实浏览器验收，正在优化全局父壳视域；Admin生产工程未启动）  
+> 当前核验日期：2026-11-30（PDW-00—PDW-04均已正式关闭；PDW-05已启动并完成R0个人空间现状盘查与设计边界报告，当前等待Owner审核；PDW-05后续设计、HTML原型及工程映射未启动；阶段B/C未启动）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -53,8 +53,8 @@
 - **生产缺口：** 全局MohenHost/ContextEnvelope、Candidate服务、完整Focus/Transition/Trail/Branch持久化、焦点证据原子同步、幂等receipt、恢复checkpoint及HOME生产return anchor尚未实现或验证；既有Jinze Runtime/四类意图不等同开放式探索导演。
 - **NOT_RUN：** 本轮未运行Vitest/Playwright、新增23项验收用例、真实浏览器、多视口、键盘/读屏、真实Agent、数据库/RLS/权利及端到端。未把这些标记为PASS。
 - **PDW-03关闭批次工程边界（历史记录）：** 当时未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格，且未启动PDW-04/05；PDW-04随后已按PLAN顺序启动R0/R1，当前状态见下方PDW-04条目。
-- **PDW-04 Admin：** `R3_COMPLETED / R4_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING / R5_NOT_STARTED / ADMIN_IMPLEMENTATION_NOT_STARTED`。R3唯一正式治理业务基线为 `tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md` V0.5，Blob SHA `aebd270ab1bd4033e609479db23dad75bd6b77b1`。R4唯一正式设计报告为 `tasks/implementation/PDW/PDW-04_R4_Admin治理信息可视化与交互表达架构设计_V0.1.md` V0.1，提交 `ae501c870accb830859030cd1bd5445c9cb267fb`，Blob SHA `c7c0c6cc7e7c236f6da7b819e09b3521bdf139d9`。R4已完成数据可用性与工程约束矩阵、整体信息表达架构、八工作区深化、四类队列表达、六条核心治理路径、视觉与交互契约、全局墨痕协作、设计—工程映射及R5唯一HTML原型任务书。统一GovernanceTask、CheckRun/QualityReport、Owner Release Confirmation、AssetReviewDecision、ImpactAssessment、Level/Membership/Grant/Invite、跨域AuditEvent和完整平台探活等仍未实现或未证实；真实数据库/RLS、Agent和生产端到端仍NOT_RUN/NOT_VERIFIED。R4未制作HTML原型，未修改生产工程。唯一正式入口见 `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md` §18。
-- **PDW-05个人空间：** `NOT_STARTED`。依赖PDW-04 CLOSED / OWNER_APPROVED，继续等待。
+- **PDW-04 Admin：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`。R5已由Owner签收，R6/R7已完成；唯一HTML Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`；R7报告 `tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`。真实浏览器按Owner裁决 `NOT_TESTED`；生产Admin工程未启动。正式入口§21为最终关闭回执。
+- **PDW-05个人空间：** `R0_COMPLETE_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。R0报告：`tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md`；正式入口：`tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`。本轮仅完成现状盘查与边界确认；个人空间体验架构、数据架构、关键交互、HTML原型和设计—工程映射均未启动。等待Owner审核R0并明确授权下一阶段。
 ## 2. PDW统一施工阶段门与M5独立边界
 
 - **阶段A（当前）：** PDW-00至PDW-05按顺序完成设计和五层交接准备；单包状态达到`DESIGN_COMPLETE / HANDOFF_READY / IMPLEMENTATION_NOT_STARTED`后继续下一包设计，不启动对应专项代码施工。
@@ -73,14 +73,15 @@
 
 ## 4. 下一步唯一任务
 
-**当前状态：PDW-04 R4已完成并正式停止，等待Owner审核；R5未启动。** R4报告与R5任务书已写入main，但不构成R5或生产工程施工授权。
+**PDW-05 R0已完成，当前唯一下一步是Owner审核R0报告并决定是否授权后续阶段。**
 
-- PDW-04 R4正式报告：`tasks/implementation/PDW/PDW-04_R4_Admin治理信息可视化与交互表达架构设计_V0.1.md` V0.1；提交 `ae501c870accb830859030cd1bd5445c9cb267fb`；Blob SHA `c7c0c6cc7e7c236f6da7b819e09b3521bdf139d9`。
-- PDW-04正式入口§18已同步R4状态、交付路径、SHA、数据缺口和R5边界；R4状态为 `R4_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。
-- **下一步唯一动作：** 等待Owner审核或明确授权启动R5。R5只能依据R4报告§12制作一份继承PDW全局父壳的Admin完整HTML交互原型；所有未实现数据/操作必须标记SIMULATED。
-- PDW-05继续等待PDW-04完整工作包关闭及Owner批准。全部PDW-00至PDW-05逐包签收后才进入阶段B全局工程交接审查；阶段C仍须Owner另行签署统一实施基线并明确授权。
-- 本阶段未启动阶段B/C，未修改生产UI、API、Schema、RLS、权限、Agent Runtime、D/L/G、Runner/Registry、专业Gate、HOME、Studio、EXP、WATCH或部署。
-- M5既有业务合同及必要阻断修复继续按其原授权执行；本次R4不改变其范围。
+- R0报告：`tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md`。
+- PDW-05正式入口：`tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`。
+- 当前状态：`R0_COMPLETE_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。
+- R0限制：未连接数据库，RLS/生产权限未运行验证；未执行浏览器测试；全仓库绝对不存在性判断NOT_VERIFIED。
+- 未授权事项：个人空间体验架构、数据架构、交互设计、HTML原型、设计—工程映射、阶段B和阶段C。
+- **停止点：** 等待Owner审核与下一阶段明确授权。PDW-05阶段A仍按PLAN V1.19 §6执行；不得越过阶段B/C门禁。
+- 本轮未修改生产UI/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署或生产数据。
 
 ## 5. 既有历史审计入口
 
