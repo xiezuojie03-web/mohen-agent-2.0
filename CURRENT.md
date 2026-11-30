@@ -43,7 +43,7 @@
 
 ### PDW-03—PDW-05
 
-- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / R4_READY / G2_PENDING`。断点核验已确认：CEI-4-4取得的是`OWNER_APPROVED_BOUNDED_HANDOFF`，并非整体L2/EXP体验签收；CEI整体质量仍为`OVERALL_REWORK / OWNER_REVIEW_REQUIRED`，D_EXP仍`OWNER_REVIEW_PENDING`。原始规格、UXD3、Owner依据和统一原型的资料库来源及main归档/权利边界已补入正式入口§15。R1用户旅程、R2探索生命周期与信息架构、R3视觉舞台与二级组件设计均已完成并自检通过；G1通过，G2等待R4双组件协同设计。下一步唯一任务为R4。
+- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / R4_COMPLETE / G2_PASS / R5_READY`。断点核验已确认：CEI-4-4取得的是`OWNER_APPROVED_BOUNDED_HANDOFF`，并非整体L2/EXP体验签收；CEI整体质量仍为`OVERALL_REWORK / OWNER_REVIEW_REQUIRED`，D_EXP仍`OWNER_REVIEW_PENDING`。原始规格、UXD3、Owner依据和统一原型的资料库来源及main归档/权利边界已补入正式入口§15。R1用户旅程、R2探索生命周期与信息架构、R3视觉舞台与二级组件设计均已完成并自检通过；G1通过，G2已通过；R4全局墨痕与EXP双组件协同设计已完成并归档。下一步唯一任务为R5真实主题双组件验证与唯一完整HTML原型制作。
 - **PDW-04 Admin、PDW-05个人空间：** `NOT_STARTED`。继续严格按PDW-03→PDW-04→PDW-05顺序推进。
 
 ## 2. PDW统一施工阶段门与M5独立边界
@@ -64,7 +64,7 @@
 
 ## 4. 下一步唯一任务
 
-**当前唯一任务：继续执行PDW-03 R4｜全局墨痕与EXP双组件协同设计。**
+**当前唯一任务：继续执行PDW-03 R5｜真实主题双组件验证与唯一完整HTML原型制作。**
 
 - **前置条件：** PDW-00、PDW-01、PDW-02均已完成设计签收；PDW-02正式入口V1.1 §31为关闭依据。
 - **上位标准：** [MAB施工计划V1.19](tasks/implementation/MAB/PLAN.md) §6.1.1五层交付契约、§6.1.2阶段A/B/C门禁及§6中PDW-03工作包定义。
