@@ -3,7 +3,7 @@
 > 正式入口编号：PDW-04-20261130-01  
 > 文件版本：V0.1  
 > 核验日期：2026-11-30  
-> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / OWNER_CONFIRMATION_PENDING / DESIGN_NOT_STARTED / IMPLEMENTATION_NOT_STARTED  
+> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_PENDING / R3_NOT_STARTED / IMPLEMENTATION_NOT_STARTED  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19  
 > 适用仓库：xiezuojie03-web/mohen-agent-2.0，唯一分支 main  
 > 本文件效力：PDW-04唯一正式入口；当前仅记录R0—R1基线盘查。后续阶段必须服从PLAN §6.1.1—§6.1.2及Owner阶段门。
@@ -417,3 +417,52 @@ Owner明确指出，原Admin可视化表达不足，这是本轮PDW-04必须解�
 Owner已明确Admin的三域管理范围、机器前置质量控制与人工效果审核的责任分工，以及可视化不足是本轮核心改进目标。上述方向已记录为第二阶段的设计输入。
 
 当前仍不启动第二阶段：需将本补充与第8节原有继承判断一并作为Owner确认记录；未明确改变的既有权限边界继续有效。未经明确授权，不得进入体验架构、视觉方案或原型制作。
+
+
+---
+
+## 15｜R2治理对象与业务关系梳理（2026-11-30）
+
+### 15.1 Owner阶段门确认
+
+Owner已通过本轮正式启动指令确认R1第8节四项继承判断，作为R2及后续设计的正式约束：
+
+1. 保留现有九个Admin工作区的业务职责基础，允许后续重组分组、层级、命名和视觉表达，不机械保留九个独立菜单，也不推倒重建。
+2. 保留项目内知识资产检查能力；跨用户/跨项目访问必须独立授权、权限校验和审计。
+3. Owner继续作为产品与项目治理责任主体，不新增为普通账户角色；产品决策责任与日常Admin操作权限分离。
+4. Reviewer负责作品发布审核；专业G0—G5资格由专业Gate负责；Operator不得替代Reviewer或专业资格签发。
+
+Owner同时确认三域治理、机器前置质控与人工治理双层职责、可视化为核心改进目标。R2以此为输入，不再将这些产品方向列为待讨论事项。
+
+### 15.2 R2交付
+
+正式报告：[PDW-04_R2_治理对象与业务关系梳理_V0.1.md](PDW-04_R2_治理对象与业务关系梳理_V0.1.md)。
+
+报告完成：
+- 当前main治理对象及其实现状态盘查；
+- Work/WorkRevision/SubmissionSnapshot/ReviewerDecision/PublishedPointer与Asset/AssetRevision/Source/Dependency/Rights/UseEvent/Gate等对象身份分离；
+- 作品、知识资产、用户与平台三个治理业务域；
+- 机器检查、人工审核、专业Gate、Reviewer、Operator和Owner的职责边界；
+- Mermaid治理对象关系图；
+- 六个关键治理场景及其现有工程支持判断；
+- 权限边界、可视化信息需求、后续R3/R4/R5输入和待Owner决策问题。
+
+### 15.3 关键工程结论
+
+- 作品投稿、精确修订、Reviewer决定、发布和撤回存在不同程度的真实源码实现；正式链包含投稿快照和资格/权利前置校验适配，但数据库当前环境与生产运行未验证。
+- 项目内资产检查器已有资产修订、来源/依赖、权利、验证、引用回链和使用事件读取；尚无证据证明Admin已有完整人工资产审核/存档工作流或平台级跨用户资产目录。
+- 账户启停和角色变更API存在，但用户UI未接入角色编辑；ACL数据库函数约束和RLS未在本轮运行验证。
+- 当前有局部确定性结构/引用/权利/资格检查；未发现Admin统一Agent前置质控报告、精选风险队列和人工处置回写闭环。
+- Reviewer作品发布审核与专业G0—G5资格严格分离；Operator撤权兼容API当前失败关闭，不能标记为已具备专业Gate撤销能力。
+- 作品/资产反向引用和使用事件有局部基础，但完整依赖闭包、资产变更影响作品清单和处置闭环未验证。
+
+### 15.4 自检与阶段门
+
+- R2：COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING。
+- R3：NOT_STARTED。
+- R4、R5：NOT_STARTED。
+- 本轮仅静态读取main源码与正式文件；未进行浏览器、数据库、RLS或生产端到端运行验收。
+- 未修改PLAN、生产代码、API、Schema、RLS、权限配置、Agent Runtime、专业Gate、D/L/G、Runner/Registry、CI、部署或生产资格。
+- R2报告提交：`389dbd30d4005cce5647bbc914348d496aa1f8a7`。
+
+**阶段门裁决：R2已交付，等待Owner审阅。R3保持NOT_STARTED；未经Owner明确授权不得继续。**
