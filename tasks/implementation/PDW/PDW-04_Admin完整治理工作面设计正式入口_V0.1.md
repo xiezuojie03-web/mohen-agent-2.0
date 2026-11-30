@@ -456,7 +456,9 @@ Owner同时确认三域治理、机器前置质控与人工治理双层职责、
 - Reviewer作品发布审核与专业G0—G5资格严格分离；Operator撤权兼容API当前失败关闭，不能标记为已具备专业Gate撤销能力。
 - 作品/资产反向引用和使用事件有局部基础，但完整依赖闭包、资产变更影响作品清单和处置闭环未验证。
 
-### 15.4 自检与阶段门
+### 15.4 自检与阶段门（R2收口时历史快照）
+
+以下阶段状态仅记录R2于2026-11-30完成收口时的历史状态；当前阶段状态以本入口§16为准。
 
 - R2：COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_ACCEPTED / CLOSED。
 - R3：NOT_STARTED。
