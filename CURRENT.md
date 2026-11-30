@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-03已正式关闭；PDW-04 R0/R1完成，R2已通过Owner审核并正式收口；R3未启动）  
+> 当前核验日期：2026-11-30（PDW-03已正式关闭；PDW-04 R0/R1完成、R2已通过Owner审核收口、R3已完成并等待Owner审核；R4/R5未启动）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -196,3 +196,17 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - 最终状态：`R2_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_ACCEPTED / CLOSED`。
 - R3/R4/R5均保持`NOT_STARTED`。没有制作原型或修改生产工程；运行验收限制维持原报告声明。
 - 下一步：停止，等待Owner另行明确授权。
+
+
+## 2026-11-30｜PDW-04 R3 Admin治理工作面信息架构与功能组织设计完成
+
+- **起始基线：** xiezuojie03-web/mohen-agent-2.0 main；起始HEAD `f39b4321a8a438ae09e7a249a6abbc4a0bd2f5eb`；PLAN V1.19；R2已由Owner审核签收。
+- **源码盘查：** 逐项核验AdminWorkbench九工作区及相关知识资产检查器、运行就绪组件、用户/状态/ACL/撤权/发布/metrics API和Reviewer/发布/会话服务。
+- **组织结论：** 作品治理整合资格审核、作品审核、发布管理；知识资产治理保持独立并补充资产审核/存档；用户管理与权限/撤权合并为用户与权限治理；运行概览升级治理总览；数据统计归入总览/业务域分析；系统设置改为平台运行就绪；统一任务、质控Finding、影响复核和跨域审计作为建议新增能力。
+- **信息架构：** 形成治理总览、统一待治理工作、三大业务域、质控与治理规则、治理记录、平台运行的导航和模块关系；明确对象、任务、规则、记录四类身份及跨域跳转上下文。
+- **治理责任：** 明确机器硬约束阻断/语义史实提示；Reviewer与专业Gate分离；知识资产独立审核责任；Owner决策与日常Admin操作分离；跨项目访问须独立授权。
+- **路径与信息：** 完成六条关键治理路径、异常处理、角色—责任—权限—可见范围矩阵和可视化信息需求清单。
+- **自检：** `R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。限制项为浏览器、数据库/RLS、生产运行未验证，以及统一治理队列、机器质控、资产审核/存档、项目授权和统一审计等尚未实现或未证实能力。
+- **正式报告：** `tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md`；报告提交 `1c59b1aecabcae05abedc23efc57e5e58a43e68b`。
+- **范围保护：** 未制作Admin HTML原型；未修改生产代码、API、Schema、RLS、权限配置、Agent Runtime、D/L/G、专业Gate、Runner/Registry、CI或部署；未改动PDW-00至PDW-03签收成果。
+- **下一步：** 等待Owner审核R3；R4/R5保持NOT_STARTED，不自动进入后续阶段。
