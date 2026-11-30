@@ -739,3 +739,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **关闭裁决：** 无未登记关键技术HOLD，无待Owner决定的产品方向或重大成本事项。PDW-03正式状态：CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。OWNER_APPROVED仅代表R5原型效果已认可、执行方技术自检完成，不代表生产实现通过。
 - **正式文件：** PDW-03入口§17.21；R6/R7报告§16；CURRENT已同步。PLAN未修改。
 - **下一工作包：** PDW-04 Admin设计，NOT_STARTED；本轮不启动。
+
+
+---
+
+## 2026-11-30｜PDW-04 R0/R1 Admin现状与设计基线继承盘查
+
+- **起始基线：** xiezuojie03-web/mohen-agent-2.0 main；起始HEAD d6ed56230e9d5eb4cdd26e14bf9872724edd9905；PLAN V1.19 §6.1.1—§6.1.2；PDW-03已CLOSED / OWNER_APPROVED。
+- **R0：** 核验仓库、main、HEAD、PLAN V1.19、PDW-03关闭状态和PDW-04前置依赖；原无PDW-04独立正式入口，按PLAN建立唯一入口及R0/R1盘查报告。
+- **R1源码范围：** 实际读取Admin page/AdminWorkbench/KnowledgeAssetInspector/knowledge-asset-view/ExecutionReadiness/admin.css/layout；认证、Reviewer Gate、publication/formal-publication链；users/status/acl/rights-invalidate/publications/metrics API；PDW-00/01/02/03入口与R6/R7报告；CEI E专项报告。
+- **Admin事实：** main中存在九个工作区；作品审核、Reviewer签核、发布/撤回、私有项目资产检查、用户启停、生产配置就绪检查已有不同程度实现；权限与撤权、统计、定时发布列表、撤回历史等仍有占位或接线缺口。用户角色编辑API存在但当前UI未接入。
+- **关键边界：** Reviewer作品发布审核不等于专业G0—G5资格；Operator发布须依赖独立审核、当前资格和媒体权利；知识资产检查器仅读取当前账号有权访问项目，不等于平台级跨用户私有资产治理；当前运行角色模型无owner角色。
+- **继承结论：** 保留当前Admin业务骨架；继承PDW-00全局墨痕/导航/视觉约束（Admin不采用双组件）；继承PDW-01视觉语言、PDW-02 Studio投稿交接、PDW-03证据可信度原则；CEI早期五工作区和“缺少知识资产/用户管理入口”的判断不作为当前GitHub事实。
+- **浏览器/运行边界：** 按仓库筛选Vercel项目返回0，未取得可验证的当前main部署URL；未猜测URL。真实浏览器、数据库函数/生产RLS运行验证NOT_RUN/NOT_VERIFIED。
+- **R0/R1结论：** R0 PASS；R1 COMPLETE_WITH_LIMITATIONS。详细证据、源码Blob SHA、继承分类和Owner确认项见唯一入口：tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md。
+- **范围保护：** 未修改Admin生产代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未制作Admin原型；未启动PDW-04第二阶段或PDW-05。
+- **当前状态：** R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / OWNER_CONFIRMATION_PENDING / DESIGN_NOT_STARTED / IMPLEMENTATION_NOT_STARTED。
+- **下一步唯一动作：** 等待Owner确认PDW-04入口§8继承判断；未确认前停止，不启动第二阶段。

@@ -1,0 +1,377 @@
+# 墨痕 PDW-04｜Admin完整治理工作面设计正式入口与R0—R1基线继承盘查报告
+
+> 正式入口编号：PDW-04-20261130-01  
+> 文件版本：V0.1  
+> 核验日期：2026-11-30  
+> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / OWNER_CONFIRMATION_PENDING / DESIGN_NOT_STARTED / IMPLEMENTATION_NOT_STARTED  
+> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19  
+> 适用仓库：xiezuojie03-web/mohen-agent-2.0，唯一分支 main  
+> 本文件效力：PDW-04唯一正式入口；当前仅记录R0—R1基线盘查。后续阶段必须服从PLAN §6.1.1—§6.1.2及Owner阶段门。
+
+---
+
+## 0｜任务效力与当前授权
+
+PDW-04的直接设计对象是GitHub main中当前存在的Admin页面、导航、功能和工程业务能力；PDW-00至PDW-03已签收成果构成全局体验继承约束；CEI Admin材料仅作为历史参考。
+
+**当前授权仅限R0启动核验与R1基线继承盘查。** 本报告不是Admin完整体验架构、视觉方案或交互原型，不构成任何新功能、权限、业务流程或工程实施授权。
+
+R0/R1报告后进入Owner确认门。未经Owner确认，不得启动第二阶段。
+
+## 1｜R0 启动核验
+
+### 1.1 GitHub与施工状态
+
+| 核验项 | main实证 | 结论 |
+|---|---|---|
+| 仓库 | xiezuojie03-web/mohen-agent-2.0 | PASS |
+| 唯一工作分支 | main | PASS |
+| 本轮起始HEAD | d6ed56230e9d5eb4cdd26e14bf9872724edd9905 | 与Owner指令提交一致 |
+| 施工计划 | tasks/implementation/MAB/PLAN.md，V1.19 | PASS |
+| PDW-03正式入口 | tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md | 已关闭 |
+| PDW-03 R6/R7报告 | tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md | 已提交并完成执行方自检 |
+| PDW-04前置依赖 | PLAN §6：依赖PDW-03 CLOSED / OWNER_APPROVED | 满足 |
+| PDW-04原状态 | CURRENT中为NOT_STARTED | 本轮正式启动R0/R1 |
+| PDW-04原正式入口 | 在main中未找到独立入口文件 | 需建立，本文件即唯一入口 |
+
+PDW-03最新关闭状态经CURRENT及progress末尾正式记录复核为：
+CLOSED / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。
+
+### 1.2 计划约束
+
+PLAN V1.19 §6.1.1要求PDW工作包形成设计规范、组件与行为契约、设计—工程映射、可操作HTML原型、工程实施与验收五层交付。§6.1.2规定阶段A逐包设计并签收，全部PDW完成后才进入阶段B统一工程交接审查，阶段C另需Owner明确授权。
+
+PDW-04在PLAN中的专属要求为：完整治理旅程、角色权限、审核/退回/发布/撤回状态、Agent辅助边界、可操作HTML原型和工程映射。
+
+### 1.3 浏览器与运行证据边界
+
+本轮已通过GitHub main直接读取Admin页面、组件、样式、API与服务层源码。尝试按仓库筛选Vercel项目，返回项目数为0，未取得可验证的当前main部署URL。因此未使用猜测URL进入浏览器。
+
+- 源码静态核验：完成。
+- 当前线上Admin实际渲染、登录后角色视图、真实多视口交互：NOT_RUN。
+- 数据库函数实现、生产RLS/权限策略及当前线上角色配置：本轮未直接运行验证，NOT_VERIFIED。
+- 不把源码存在、API存在或历史原型测试当作当前生产运行PASS。
+
+**R0结论：PASS。** 正式入口缺失已通过本文件补齐；R0启动核验及施工范围确认完成。
+
+## 2｜R1-A：GitHub当前Admin页面与功能全景
+
+### 2.1 页面入口与总体结构
+
+当前Admin入口为：
+
+- 页面：apps/web/app/admin/page.tsx
+- 主工作台：apps/web/app/admin/AdminWorkbench.tsx
+- 样式：apps/web/app/admin.css
+- 根布局：apps/web/app/layout.tsx
+
+Admin页面由服务端读取readProductionRelationSummary，再将摘要传给AdminWorkbench。页面顶部另有“来源健康”链接，目标为 /admin/sources；本轮未定位到 apps/web/app/admin/sources/page.tsx，故该链接对应页面的实际路由落点仍待核，不据此认定其已失效。
+
+AdminWorkbench使用本地active状态组织九个一级工作区；作品审核和发布管理各有内部子标签。页面不是九个独立路由，而是同一工作台内切换面板。
+
+### 2.2 九个现有工作区
+
+| 当前导航 | 实际承担的职责 | 当前实现情况 | 初步判断 |
+|---|---|---|---|
+| 运行概览 | 待审作品、待签核作品、公开知识投影、用户数量的摘要；说明Reviewer、Operator、G资格和权利边界 | 有真实队列/知识摘要计数；用户数依赖用户列表状态，首次进入概览时未主动加载用户列表，可能显示0而非真实总数 | 已实现但数据完整性和待办组织需优化 |
+| 资格审核 | Reviewer查看待签核作品，对指定作品修订作通过/拒绝决定 | Reviewer专属队列与决策API已接入；不是专业G0—G5签发界面 | 业务边界应保留，名称与资格语义需澄清 |
+| 作品审核 | Operator查看投稿、待修改、已通过、已拒绝状态；已通过项可执行发布 | 作品列表与裁决状态已接入；待审项显示“等待独立审核者签核”，Operator并不代替Reviewer签核 | 已实现核心队列，需优化角色与状态表达 |
+| 发布管理 | 已发布作品、定时发布、下架撤回 | 已发布列表与下架动作已接入；“定时发布”与“下架记录”子页明确显示尚未配置可用列表数据源 | 部分实现 |
+| 知识资产 | 当前账号有权访问的Studio私有项目资产、修订、来源/依赖、权利、验证、使用记录；另显示合格公开知识投影 | 私有资产检查器真实调用Studio项目/资产接口；公开知识摘要只读。私有检查器按当前账号Owner可访问项目限定，不是全平台跨用户资产目录 | 有价值的现有能力，必须保留其权限边界并明确资产范围 |
+| 权限与撤权 | 说明角色管理在用户管理、知识资格撤权走独立审核链 | 当前面板只有说明文字，没有实际操作控件；角色ACL和定向撤权API存在，但未接入本面板 | 占位工作区，需整合调整 |
+| 用户管理 | Operator查看用户账号、角色、状态、创建时间；启用/禁用账号 | 用户列表API与状态变更API已接入；页面没有角色编辑控件，虽存在ACL角色变更API | 已实现基础账号管理，角色治理UI不完整 |
+| 数据统计 | 观看、收藏、评论等数据观察 | 当前页面仅显示“发布后开始积累”的占位说明；/api/admin/metrics已提供作品、发布指针、资产、研究任务计数，但此面板未消费这些metrics | 页面占位，已有基础数据接口未被呈现 |
+| 系统设置 | 生产执行配置检查 | 实际呈现ExecutionReadiness，只读检查执行授权、身份隔离、Producer、私有Worker、独立Gate、私有存储配置；不是系统配置编辑器 | 保留配置就绪检查职责，名称/信息组织需优化 |
+
+### 2.3 主要交互关系
+
+1. 登录通过全局认证API完成，AdminWorkbench读取当前会话用户及角色。
+2. Operator进入工作台后读取投稿与已裁决作品；Reviewer进入资格审核队列读取待签核修订。
+3. Reviewer对具体work_id + revision_id作独立作品发布审核决定。
+4. Operator在作品审核的“已通过”列表发起发布；发布服务再次核验资格与权利，不以UI状态作为最终准入。
+5. Operator在发布管理查看已发布条目并执行下架/撤回。
+6. 知识资产工作区读取当前用户有权访问的项目和资产，不应把Operator身份等同于跨用户私有资料读取授权。
+7. 用户管理执行账号启用/禁用；角色修改后端接口存在，但当前页面未接线。
+8. 系统设置调用Admin metrics API读取生产配置就绪报告；页面不提供修改配置的能力。
+
+### 2.4 当前UI结构与视觉表现
+
+源码可确认的结构特征：
+
+- 传统左侧固定侧栏 + 右侧内容工作区；侧栏宽200px。
+- 内容区以白色面板、卡片、标签、状态徽标和列表为主。
+- 运行概览KPI使用六列网格；作品/资产主要采用纵向条目卡片。
+- Admin使用全局视觉Token，但另有独立admin.css；标题区域带局部渐变背景，选中导航使用深色底。
+- CSS仅明确设置max-width:900px断点；小屏将侧栏改为顶部横向换行导航，KPI改为两列。没有本轮真实浏览器证据证明九个导航项在窄屏的可用性。
+
+初步优点：
+- 业务工作区已有清楚的基本分区，不是单一万能列表。
+- 状态、角色和权限提示有一定可读性。
+- 作品审核、发布、私有资产检查器使用了真实服务接口，而非全部静态演示。
+- 视觉基础已使用全局Token，浅纸色和白色内容面板与PDW-01的明亮方向存在衔接基础。
+
+主要体验问题：
+- 九个一级入口并列，治理主线与平台配置/观察类功能没有明显层级。
+- 概览主要是计数，不是跨域风险、待办和下一步工作面；用户数KPI还有未加载即显示0的风险。
+- Reviewer审核与Operator作品运营的命名容易让人把“作品发布审核”“专业知识资格”和“运营发布”混为一谈。
+- 权限与撤权、数据统计以及发布管理中的部分子页仍是说明/空占位。
+- 用户管理目前只有账号状态操作，缺少角色变更交互；页面未使用已存在的ACL API。
+- 知识资产检查器虽有较丰富的来源、版本、权利和使用记录，但范围是当前账号有权访问的项目，不是全平台资产治理。
+- 系统设置实际只做配置就绪检查；Agent没有在Admin中形成可识别的治理辅助能力。
+- 本轮未取得真实页面渲染和浏览器交互证据，视觉结论仅限源码与CSS结构判断。
+
+## 3｜R1-D：业务与工程能力核验
+
+### 3.1 角色模型与实际权限边界
+
+apps/web/lib/auth.ts中可见的账户角色为：
+member、creator、operator、reviewer。
+
+当前AdminWorkbench根据当前会话roles分别判断isOperator与isReviewer。服务端API也独立检查会话角色；不能把前端隐藏按钮视为权限控制。
+
+| 身份/能力 | 当前代码可证实的职责 | 不得混淆的边界 |
+|---|---|---|
+| Reviewer | 读取待签核作品；对具体修订作通过/拒绝决定 | 作品发布Reviewer决定不等于独立专业G0—G5资格签发 |
+| Operator | 运营队列、发布/下架、用户列表与账号状态、Admin指标、权限/撤权相关API | Operator不得代签独立Reviewer或专业Gate |
+| Creator | Studio创作与投稿链的业务身份 | Creator不因创作身份自动获得Reviewer或Operator权限 |
+| Owner | PLAN及治理语境中的产品/项目责任主体 | 当前应用角色数组中没有owner角色；不得自行把Owner等同Operator、Reviewer或专业Gate。Owner与Creator同一人的特定签收例外不意味着可自审或代签专业Gate |
+
+### 3.2 Reviewer、Gate与Operator
+
+- GET /api/governance/gates/pending 使用verifyReviewer校验Reviewer角色。
+- POST /api/governance/gates/decisions再次校验Reviewer，并记录真实Reviewer身份。
+- apps/web/lib/gate-review.ts明确：作品发布Reviewer签核“知识引用 + 媒体权利”，不是独立专业G5签发。
+- 作品发布服务对正式Studio修订走formal publication chain；formalPublish调用数据库发布函数，由该函数重新核验当前独立G5、编辑裁决和逐动作媒体权利。
+- Operator发布与Reviewer签核分离；发布成功不应仅依赖前端按钮状态。
+- /api/admin/rights/invalidate由Operator调用revokeGate进行定向撤权；若需要独立Gate撤权而当前调用不满足条件，会失败关闭。当前Admin“权限与撤权”面板未接入该API。
+
+数据库函数的实际定义、生产库迁移状态和当前RLS策略未在本轮运行验证，不能仅凭TypeScript调用或注释宣称数据库层已通过。
+
+### 3.3 证据、来源、权利与知识资产
+
+KnowledgeAssetInspector当前读取：
+
+- 项目列表与当前账号Owner可访问的项目；
+- 项目内资产列表、分页和检索；
+- 资产当前修订、历史修订与内容预览；
+- 保存的来源引用、依赖引用；
+- 引用回链、使用事件、消费者和用途；
+- 按动作记录的权利状态、权限范围、验证信息、freshness状态；
+- consented_feedback类型资产的撤回操作。
+
+组件自身明确提示：私有资产存在不等于独立G0—G5资格；来源引用记录存在也不等于已验证或已获授权；没有使用记录不能推断已获得复用许可。
+
+Admin页面另有合格公开知识投影只读展示。两者目前是不同数据分面，不应合并成“运营可查看所有私有资产”的宽泛权限。
+
+### 3.4 用户与角色治理
+
+- GET /api/admin/users仅Operator可访问，返回最近创建的最多200个用户。
+- POST /api/admin/users/:id/status允许Operator启用/禁用账号。
+- POST /api/admin/acl允许Operator设置member、creator、operator、reviewer角色。
+- 当前Admin用户管理UI只显示账号状态并提供启用/禁用；没有调用ACL角色变更API，也没有完整的角色变更审计展示。
+- ACL路由注释声明角色变更由数据库函数统一执行，包括动作者身份绑定、自改限制、Reviewer双钥匙和末位保护；本轮未读取该数据库函数定义或运行验证，以上属于源码声明的约束，不能升级为数据库运行PASS。
+
+### 3.5 Agent辅助治理
+
+当前Admin源码没有发现全局MohenHost或Admin专属Agent Runtime接入。ExecutionReadiness只读检查运行配置，不是Agent治理能力；知识资产检查器是数据读取与呈现组件，也不代表Agent已完成证据分析。
+
+因此当前可确认的是：Admin已有若干受控业务API和真实数据面，但没有证据证明Agent已在Admin中执行内容风险识别、证据缺口分析、权利疑点汇总或审核辅助。后续设计必须继承全局墨痕身份，不另造Admin聊天Agent；Agent的判断、建议、用户授权和人工审批必须分别表达。
+
+## 4｜R1-B：PDW-00至PDW-03继承关系
+
+### 4.1 PDW-00｜全平台统一体验底座
+
+**必须继承的全局约束：**
+- 全局墨痕身份、视觉形象、唤起位置、基础交互和状态体系统一。
+- 墨痕应识别当前页面、用户角色/权限、当前对象与任务，只使用合法上下文；低干扰、可忽略、可静音/收起，不强制弹窗。
+- 全局导航、账户/角色入口、Footer、移动端导航、安全区和全局视觉Token应保持全平台一致。
+- Admin是治理管理工作面，不采用EXP/Studio/WATCH的双组件组织形式，但必须使用唯一全局墨痕组件。
+- Admin可定义治理情境下的墨痕服务方式，但不得另造Admin专属Agent或改变全局状态、隐私和权限标准。
+
+**工程事实差异：**
+apps/web/app/layout.tsx当前挂载GlobalNav并引入admin.css等样式；本轮源码未发现GlobalFooter、MobilePrimaryNav、MohenHost的根布局挂载。PDW-00设计合同已定义这些全局能力，但源码实现与设计合同不能混为一谈。其全局组件接入属于PDW-00阶段B/C依赖，不由PDW-04自行补做。
+
+### 4.2 PDW-01｜HOME继承
+
+继承PDW-01已签收的温润浅纸/浅青灰视觉基调、深青绿局部焦点表达、弱化暖金、全局导航和墨痕识别原则。
+
+Admin不复制HOME的横向策展漫游、发现卡片、六种发现视角或内容组织方式。继承的是视觉语言和全局体验规则，不是页面布局。
+
+### 4.3 PDW-02｜Studio继承
+
+- Studio负责创作者委托、研究、知识形成、作品编导与修订；Admin承接其正式投稿/修订进入审核与发布治理的后续节点。
+- 保留项目、研究资产、作品修订、投稿快照、审核决定、公开指针等对象身份分离。
+- 不把Studio五阶段复制为Admin工作流，也不要求治理者直接操作D00—D05、L0—L8或G0—G5内部生产步骤。
+- Studio的Agent协作原则可作为治理辅助的体验参考，但Admin必须围绕治理者的审核、授权、风险处理和追溯任务组织。
+
+### 4.4 PDW-03｜EXP继承
+
+- 继承证据身份、来源回查、主张与证据关系、UNKNOWN/冲突/推断边界、来源版本和权利状态不可混淆的原则。
+- Admin需要将这些可信度信息用于治理判断，但不照搬EXP的探索舞台、自由分支、探索导演方法或二级组件。
+- PDW-03双组件只适用于EXP、Studio、WATCH；Admin不是双组件工作面。Admin使用全局墨痕，但不以墨痕取代治理者的专业判断和审批权。
+
+## 5｜R1-C：CEI Admin参考盘查
+
+### 5.1 参考材料
+
+主要参考：
+- tasks/research/CEI-01/reports/CEI_E_Studio与Admin专项_现行.md，CEI E现行评估报告。
+- 该报告引用的CEI统一HTML、CEI-4-5 Admin规格和UI-A测试材料属于历史研究证据；报告明确其性质不是GitHub UI继承审查、工程审计或实施授权。统一HTML及部分规格仍是资料库副本，不能替代当前main源码。
+
+### 5.2 可吸收的设计意图
+
+1. 将知识资产治理与作品审核/发布分开组织，逐条查看来源、证据、时地、关系、认识状态、权利/资格、版本、研究使用和补证缺口。
+2. 将用户/平台治理纳入Admin，但与“我的墨痕”个人空间分开；Admin管理平台账号、角色、权限、贡献、安全与审计，不默认浏览用户私人项目。
+3. 清晰区分知识专业Gate、作品Reviewer、媒体权利核验和Operator发布。
+4. 总览应汇总真实风险与下一步，不用虚构KPI代替逐条治理。
+5. 保留空态、失败关闭和精确修订身份，不把模拟角色按钮当真实ACL。
+
+### 5.3 已过时或不能作为当前基线的内容
+
+CEI E报告所评估的早期统一HTML Admin只有五个模拟工作区，未呈现知识资产目录和用户管理。该报告因此提出补充两个业务域。
+
+**当前GitHub Admin已经有九个工作区，并已实现知识资产检查器和基础用户管理。** 因此CEI中“缺少知识资产与用户管理入口”的结论对当前GitHub UI已过时，不能照搬为当前事实。
+
+CEI对知识资产治理深度、用户平台治理、角色分责和风险总览的建议仍有参考价值，但必须以当前真实工程能力为约束重新判断。
+
+### 5.4 冲突处理
+
+- CEI五工作区模拟结构不能替代当前GitHub九工作区结构。
+- CEI早期用户/知识资产入口缺失判断不能作为当前缺口事实。
+- CEI建议的跨用户平台治理不能被理解为Operator默认拥有全部用户私有项目读取权。
+- CEI的模拟Reviewer/Operator按钮不证明真实身份和数据库权限。
+- CEI Admin不属于PDW正式主基线；与PDW-00至PDW-03冲突时，以PDW已签收成果为准。
+
+## 6｜R1-E：现有功能继承判断
+
+以下是基线判断，不是已批准的最终设计变更：
+
+| 对象 | 继承判断 | 依据与处理边界 |
+|---|---|---|
+| Admin现有主工作台与九个导航入口 | 继承并优化 | 已形成治理工作面骨架；先保留职责和已接入业务，不推倒重做。后续可依据完整治理旅程调整层级、分组和命名 |
+| 运行概览 | 继承并优化 | 保留真实队列与知识摘要；解决用户计数未加载、跨域风险/待办不足和空态误读 |
+| 资格审核 | 继承并优化 | 保留独立Reviewer队列与决定；明确它是作品发布审核，不是专业G0—G5资格签发 |
+| 作品审核 | 继承并优化 | 保留投稿/退回/通过/拒绝状态与精确修订；澄清Operator运营处理与Reviewer签核的分工 |
+| 发布管理 | 继承并优化 | 保留已发布列表、发布和撤回；定时发布列表、撤回历史仍属未实现/未接线范围 |
+| 知识资产 | 继承并优化 | 保留当前账号有权访问项目内的资产、版本、来源、权利和使用记录；不能将此视为全平台跨Owner治理已实现 |
+| 权限与撤权 | 整合调整 | 当前面板是说明占位；ACL与定向撤权API存在但未接UI。后续需统一表达角色授权、独立Gate撤权和操作审计，同时保留服务端分权 |
+| 用户管理 | 继承并优化 | 保留账号列表和启用/禁用；补齐角色治理UI前须核对ACL数据库约束与审计能力，不可只增加前端按钮 |
+| 数据统计 | 暂不处理 | 当前UI为占位，已有基础metrics API；后续按真实业务指标和数据可用性决定是否接入 |
+| 系统设置 | 继承并优化 | 保留生产执行配置就绪检查；不把只读Readiness误称为完整系统设置或配置写入能力 |
+| 来源健康入口 | 暂不处理 | 页面链接存在，但本轮未确认对应页面实际路由落点 |
+| Admin Agent辅助能力 | 暂不处理 | 当前没有Agent接入证据；后续设计需定义治理辅助任务和人工控制，不在本阶段虚构现有能力 |
+
+## 7｜主要问题清单
+
+| ID | 问题 | 当前证据 | 后续归属 |
+|---|---|---|---|
+| A01 | 九个入口并列，治理主线与平台管理/观察层级不清 | AdminWorkbench NAV_ITEMS | 第二阶段信息架构判断 |
+| A02 | Reviewer作品发布审核容易与专业知识资格混淆 | 资格审核UI、gate-review.ts | 第二阶段术语与状态表达 |
+| A03 | 权限与撤权面板无实际操作控件 | AdminWorkbench active=5；ACL/rights API存在 | 第二阶段架构与后续工程映射 |
+| A04 | 用户角色编辑API未接入当前UI | /api/admin/acl存在，AdminWorkbench未调用 | 执行方技术映射 |
+| A05 | 知识资产检查器只读当前账号有权访问的项目 | KnowledgeAssetInspector调用/api/studio/projects与/api/studio/assets | 明确私有资产与平台治理边界 |
+| A06 | 定时发布、撤回历史为占位 | 发布管理子标签 | 需先核业务合同和历史数据源 |
+| A07 | 数据统计页面占位，metrics API未被该面板消费 | AdminWorkbench active=7；/api/admin/metrics | 技术映射与数据可用性核验 |
+| A08 | 系统设置实为只读执行配置检查 | ExecutionReadiness.tsx | 命名/信息架构优化 |
+| A09 | 来源健康页面路由未确认 | page.tsx链接与本轮路径查找 | 待核，不认定功能已实现 |
+| A10 | Admin没有可验证的Agent治理辅助接入 | Admin源码与根布局 | 后续设计定义，不冒充现有能力 |
+| A11 | 当前main实际浏览器页面未验收 | 无可验证部署URL；浏览器NOT_RUN | 后续原型与统一工程阶段分别验证 |
+| A12 | 数据库角色变更与Gate约束未做本轮数据库运行验证 | 仅核API调用和源码注释 | 后续工程映射与运行验收 |
+
+## 8｜需要Owner确认的产品判断
+
+执行方建议以下基线作为第二阶段输入，请Owner确认或修正：
+
+1. **保留当前九个Admin工作区作为既有业务骨架，不从零重建。** 后续可以优化导航分组、名称、信息层级和入口关系，但不因视觉偏好删除已有业务职责。
+2. **知识资产检查器继续保留“当前用户有权访问的私有研究资产”这一范围。** 若未来需要平台级跨用户知识治理，必须另行定义明确的授权、最小访问、审计和私有数据隔离，不能把Operator角色直接等同全局私有资料访问权。
+3. **Owner不新增为普通账户角色。** 当前代码角色模型没有owner；建议继续把Owner作为产品/项目治理责任主体，与Creator、Reviewer、Operator和专业Gate分开。若确需Owner在Admin内执行专属操作，再依据具体业务合同定义，不预先增加泛化Owner权限。
+4. **“资格审核”应明确为独立Reviewer的作品发布审核。** 它不等于G0—G5专业资格签发；建议后续在名称或界面说明中消除歧义，同时保留Reviewer与Operator分权。
+
+以上四项是产品语义与体验边界确认，不要求Owner审阅技术合同、API、数据库或权限实现细节。
+
+## 9｜执行方可自行解决的技术问题
+
+以下事项不改变产品方向，后续由执行方负责技术核验与映射，不需要Owner审阅技术文件：
+
+- 用户列表KPI在未加载用户列表时可能显示0的问题。
+- 现有ACL角色变更API与用户管理UI的接线差距。
+- 权限/撤权API与当前占位工作区的映射差距。
+- metrics API与数据统计UI的接线差距。
+- 定时发布列表、撤回历史的数据源与接口状态核验。
+- 来源健康链接对应路由的准确定位。
+- 数据库角色变更函数、Reviewer双钥匙和末位保护的实际定义与测试证据。
+- 当前Admin响应式布局、键盘可达性、焦点管理和真实浏览器状态验收。
+
+这些是问题登记，不代表本阶段授权修改代码或API。
+
+## 10｜R0/R1结论与阶段门
+
+| 阶段 | 结论 | 说明 |
+|---|---|---|
+| R0启动核验 | PASS | main、HEAD、PLAN V1.19、PDW-03关闭及PDW-04依赖已核验；正式入口已建立 |
+| R1 Admin现状与继承盘查 | COMPLETE_WITH_LIMITATIONS | 九工作区、源码、API、服务层、角色分责、PDW继承和CEI参考已完成静态核验；线上浏览器和数据库运行证据未取得 |
+| Owner继承判断确认 | PENDING | 等待Owner确认第8节产品判断 |
+| 第二阶段完整治理体验架构 | NOT_STARTED | 当前未授权 |
+
+**阶段结论：R0通过；R1静态基线盘查完成，但真实浏览器与数据库运行验证保持NOT_RUN/NOT_VERIFIED。** 这不阻止Owner审阅继承判断，但不得把本轮报告升级为运行验收PASS。
+
+## 11｜Owner确认后的下一阶段建议
+
+待Owner确认本报告第8节后，按PLAN V1.19 §6.1.1—§6.1.2进入第二阶段：Admin完整治理体验架构。
+
+该阶段应基于已确认的继承判断，组织治理者的完整任务旅程、信息架构、角色与人工控制点、内容状态与证据风险呈现、治理辅助边界。具体步骤和交付深度服从PLAN及Owner确认结果。
+
+当前不预先冻结页面布局、视觉方案、组件体系或新增功能清单。
+
+## 12｜严格停止声明
+
+本轮未修改Admin生产代码、API、数据库Schema、RLS、权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产资格；未制作或修改Admin HTML原型；未启动PDW-05；未进入PDW-04第二阶段。
+
+**本报告提交后，执行方停止PDW-04后续工作，等待Owner确认。**
+
+---
+
+## 附录A｜本轮实际读取的关键文件与源码SHA
+
+### 施工与状态
+- tasks/implementation/MAB/PLAN.md V1.19
+- CURRENT.md
+- tasks/implementation/MAB/progress.md
+- AGENTS.md
+- tasks/implementation/MAB/OWNER_WORKING_AGREEMENT.md
+
+### Admin页面与组件
+| 文件 | main Blob SHA |
+|---|---|
+| apps/web/app/admin/page.tsx | b182ab4bc141d9d40acfdd10af54fcd32888fd88 |
+| apps/web/app/admin/AdminWorkbench.tsx | 9acf3f1728efce66210de17252c4389651cf2f29 |
+| apps/web/app/admin/KnowledgeAssetInspector.tsx | dbfa76f0589dff5d9e8bbdd07e584744b6b81464 |
+| apps/web/app/admin/knowledge-asset-view.ts | 8d0ecf69224b05ad21247a753c5a185bf2c89200 |
+| apps/web/app/admin/ExecutionReadiness.tsx | c09366b95b60871805990ea77cbf6d7d003c8019 |
+| apps/web/app/admin.css | 53cf37efc5ccf2c732613968397a5a1ced5bcc17 |
+| apps/web/app/layout.tsx | 837c8451e905cdc110343a2fdfe2902e0dec3d5d |
+
+### 业务与API
+| 文件 | main Blob SHA |
+|---|---|
+| apps/web/lib/auth.ts | 1d774d82cbe3fd8919125783f417d4663281b5f8 |
+| apps/web/lib/gate-review.ts | 287b7a3a363892150454408e225d6b4a51103859 |
+| apps/web/lib/publication.ts | 08e0085fdc72b1ba24cef38426ccf9e6e5210666 |
+| apps/web/lib/formal-publication-chain.ts | 4962b42216ca79705d8a575953745875937ab527 |
+| apps/web/app/api/governance/gates/pending/route.ts | 689014135ec8bfa421d3d209a24007e82b57b9ad |
+| apps/web/app/api/governance/gates/decisions/route.ts | 9a62d5dbb80a61467c3ce78c791025b41481ab3d |
+| apps/web/app/api/admin/users/route.ts | bd278771905323ba6d96916a90ab550da04fde7f |
+| apps/web/app/api/admin/users/[id]/status/route.ts | 699fad492e6d5f570ceb5fa9e4bf3c3f8b11cba6 |
+| apps/web/app/api/admin/acl/route.ts | 9dc3a14e135d2d3fe39c605ea22cf5027700716f |
+| apps/web/app/api/admin/rights/invalidate/route.ts | 31ed334f976e107d0308de9d63e2aa5656713cb8 |
+| apps/web/app/api/admin/publications/route.ts | 4704373c011f4c4ab3f5c9a302b7262bdc260c84 |
+| apps/web/app/api/admin/metrics/route.ts | 2eb60f6a048a9e2ecf9e54887eaa9968caf48c9b |
+
+### 设计参考
+- PDW-00：tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md
+- PDW-01：tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md
+- PDW-02：tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md
+- PDW-03：tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md
+- PDW-03 R6/R7：tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md
+- CEI参考：tasks/research/CEI-01/reports/CEI_E_Studio与Admin专项_现行.md
+

@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-03已完成R0—R7并正式关闭；PDW-04为下一工作包，尚未启动）  
+> 当前核验日期：2026-11-30（PDW-03已正式关闭；PDW-04已完成R0/R1静态基线盘查，等待Owner确认；未启动第二阶段）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -53,7 +53,8 @@
 - **生产缺口：** 全局MohenHost/ContextEnvelope、Candidate服务、完整Focus/Transition/Trail/Branch持久化、焦点证据原子同步、幂等receipt、恢复checkpoint及HOME生产return anchor尚未实现或验证；既有Jinze Runtime/四类意图不等同开放式探索导演。
 - **NOT_RUN：** 本轮未运行Vitest/Playwright、新增23项验收用例、真实浏览器、多视口、键盘/读屏、真实Agent、数据库/RLS/权利及端到端。未把这些标记为PASS。
 - **工程边界：** 未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格；未启动阶段B/C、PDW-04/05。
-- **PDW-04 Admin、PDW-05个人空间：** `NOT_STARTED`。仍须等待PDW-03 Owner最终签收，按PLAN §6唯一顺序推进。
+- **PDW-04 Admin：** `R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / OWNER_CONFIRMATION_PENDING / DESIGN_NOT_STARTED / IMPLEMENTATION_NOT_STARTED`。九工作区、业务源码/API及PDW/CEI继承关系已完成静态盘查；浏览器与数据库运行证据NOT_RUN/NOT_VERIFIED。唯一入口与报告：[PDW-04正式入口及R0—R1盘查报告](tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md)。等待Owner确认第8节产品判断，不启动第二阶段。
+- **PDW-05个人空间：** `NOT_STARTED`。依赖PDW-04 CLOSED / OWNER_APPROVED，继续等待。
 ## 2. PDW统一施工阶段门与M5独立边界
 
 - **阶段A（当前）：** PDW-00至PDW-05按顺序完成设计和五层交接准备；单包状态达到`DESIGN_COMPLETE / HANDOFF_READY / IMPLEMENTATION_NOT_STARTED`后继续下一包设计，不启动对应专项代码施工。
@@ -72,10 +73,10 @@
 
 ## 4. 下一步唯一任务
 
-**下一工作包：PDW-04｜Admin完整治理工作面设计（NOT_STARTED）。**
+**当前工作包：PDW-04｜Admin完整治理工作面设计（R0/R1已完成，等待Owner确认）。**
 
 - PDW-03已正式关闭；技术自检和Owner职责校准见唯一入口§17.21及R6/R7报告§16。
-- 本轮不启动PDW-04；后续启动时严格按PLAN V1.19 §6读取正式入口、继承PDW-00全局底座并完成五层交付。
+- R0/R1静态基线盘查已保存于PDW-04唯一正式入口；当前停止在Owner继承确认门。Owner确认后，才按PLAN V1.19 §6进入第二阶段。
 - PDW-04签收后才可启动PDW-05；全部PDW-00至PDW-05逐包签收后才进入阶段B全局工程交接审查，阶段C仍须另行取得Owner统一施工授权。
 - M5既有业务合同及必要阻断修复继续按其原授权执行；本次PDW-03不改变其范围。
 ## 5. 既有历史审计入口
