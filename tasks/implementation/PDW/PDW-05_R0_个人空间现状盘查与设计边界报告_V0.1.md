@@ -54,7 +54,7 @@ R0已完成PDW-05启动前置核验、PDW-00—04设计继承盘查、个人空�
 - CURRENT.md顶部和较早章节仍残留R5审核中、R6/R7未完成等旧文字；文件后部另有PDW-04关闭状态。CURRENT因此存在同一文件内部状态冲突。
 - AGENTS.md仍写PLAN V1.11，而当前唯一计划是V1.19。
 
-本报告以PLAN V1.19、PDW-04入口§21、R7报告和progress末尾关闭回执作为PDW-04实际关闭依据；不以CURRENT旧段落或AGENTS旧版本号否定已完成事实。该文档治理问题在本轮同步时作最小修正，保留历史执行记录，不重写M5状态和历史证据。
+本报告以PLAN V1.19、PDW-04入口§21、R7报告和progress末尾关闭回执作为PDW-04实际关闭依据；不以CURRENT旧段落或AGENTS旧版本号否定已完成事实。CURRENT.md中的PDW-04当前状态和下一步任务已按最终关闭回执校正，并更新为PDW-05 R0等待Owner审核；历史执行记录与M5当前阻断未重写。AGENTS.md的V1.11旧版本引用本轮仅登记为文档治理遗留，不作仓库级规则修改。
 
 ### 1.4 PLAN对PDW-05的正式要求
 
@@ -411,3 +411,15 @@ PDW-04 R6/R7确认：
 - 阶段C：NOT_AUTHORIZED
 
 本轮只完成R0盘查和文档同步。未经Owner审核与下一阶段明确授权，不得启动后续设计、原型、工程映射或生产施工。
+
+
+## 11. R0提交记录与回读要求
+
+| 交付项 | 路径 | 提交SHA |
+|---|---|---|
+| R0盘查报告 | tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md | 9d13b0a451a36c8d968b868aba5ea712441c80e9（初始创建；本报告随后补充本节） |
+| PDW-05正式入口 | tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md | 9dd7f0dc033c0b226aeb5eb2b808ff304ab388d4 |
+| CURRENT状态同步 | CURRENT.md | 0528b6080fc0611906aff39f584e2789e6b861ee |
+| progress证据追加 | tasks/implementation/MAB/progress.md | 7756eb97936399027430d89436d54425a700ffd3 |
+
+本报告本次更新提交后，须从main回读本报告、正式入口、CURRENT和progress，核对路径、状态、提交记录与R0停止声明。最终HEAD以提交与回读核验报告为准。
