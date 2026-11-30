@@ -61,7 +61,7 @@
 本轮定向读取main源码与既有测试文件，重点包括：
 
 - EXP页面：`apps/web/app/explore/page.tsx`、`apps/web/app/explore/ExploreWorkbench.tsx`、`apps/web/app/explore/ExplorePresentation.tsx`、`apps/web/app/explore.css`。
-- EXP会话接口：`apps/web/app/api/explore/sessions/route.ts`、`[id]/route.ts`、`[id]/query/route.ts`、`[id]/return/route.ts`。
+- EXP会话接口：`apps/web/app/api/explore/sessions/route.ts`、`[id]/route.ts`、`[id]/query/route.ts`、`[id]/insight-views/route.ts`、`[id]/return/route.ts`；图见生成逻辑位于`apps/web/lib/studio-creation.ts`的`generateInsightView`。
 - Agent与知识读取：`apps/web/lib/mohen-agent/research.ts`、`apps/web/app/api/mohen/ask/route.ts`、`apps/web/lib/read-model-bridge.ts`。
 - 可复用体验引擎：`packages/experience-engine/src/experience-runtime.ts`、`evidence-aware-replan.ts`、`surface-eligibility.ts`、`composition-recipes.ts`、`index.ts`。
 - Jinze主题实现：`apps/web/app/experience/jinze-water-net/ExperienceShell.tsx`、`apps/web/app/experience/jinze-water-net/surfaceRegistry.tsx`、`apps/web/app/experience/jinze-water-net/MohenPresence.tsx`（页面局部Presence，不是全局MohenHost）。
@@ -599,9 +599,12 @@ R6准出：设计合同已足以进入R7五层一致性自检；不代表生产�
 | PDW03-H07 | 真实Agent动态探索判断未验证 | NOT_RUN | Agent Runtime Owner | 使用真实授权数据和全局Host完成正反向测试 |
 | PDW03-H08 | 云端RLS/rights/qualification实际策略未验证 | NOT_RUN | MAB权限/数据Owner | 获授权环境执行POS/NEG/AUTH验证 |
 | PDW03-H09 | 23项新测试矩阵未运行 | NOT_RUN | 测试/工程实现方 | 阶段C后单元、集成、E2E逐项出证 |
-| PDW03-H10 | 真实浏览器/多视口/键盘/读屏未在本轮重跑 | NOT_RUN | Owner体验验收 + 工程测试方 | 按阶段验收安排执行；R5签收不被重开 |
+| PDW03-H10 | 真实浏览器/多视口/键盘/读屏未在本轮重跑 | NOT_RUN | 工程测试/无障碍验收方 | 按阶段验收安排执行；R5签收不被重开 |
+| PDW03-H11 | PDW-00全局Footer、MobilePrimaryNav、MohenHost生产接入缺失；GlobalNav顺序/HOME显示与最终规范有差异 | NOT_IMPLEMENTED / PARTIAL | PDW-00全局实现方；阶段B/C | 统一根布局装配；不由EXP另建平行组件；按PDW-00 G00—G15验收 |
+| PDW03-H12 | EXP ExplorePresentation仍有局部narrative/提问面板且默认OPEN；不是全局MohenHost | PARTIAL | PDW统一前端实现方；阶段B/C | 按已签收原型适配唯一全局Host；保留舞台局部表达，不形成第二墨痕身份 |
+| PDW03-H13 | insight-views关系图由LLM从材料生成，但edge.source为普通文本，未绑定稳定evidence/source ID，也未校验edge端点和出处归属 | NOT_VERIFIED | EXP/Agent Runtime实现方；阶段B/C | 关系仅作为候选/预览；正式呈现事实关系前，须校验节点、claim、evidence/source版本与rights引用，增加正反向测试 |
 
-以上均有责任和关闭条件。它们不要求本轮修改生产实现，也不隐藏为“已完成”。
+以上均有责任和关闭条件。它们不要求本轮修改生产实现，也不隐藏为“已完成”。H11—H13是本轮源码复核补充发现，纳入后续统一工程交接，不改变当前已签收原型。
 
 ## 15. R7最终准出与PDW-03状态建议
 
@@ -685,6 +688,7 @@ R6准出：设计合同已足以进入R7五层一致性自检；不代表生产�
 | apps/web/app/explore/ExplorePresentation.tsx | EXP局部呈现组件；narrative默认OPEN，负责局部叙事/提问面板与布局状态，不是全局MohenHost | PARTIAL；未来须按签收原型接入全局Host，避免局部面板冒充全局墨痕 |
 | apps/web/app/api/explore/sessions/route.ts及[id]/route.ts | 会话创建、读取/归档及登录/所有权控制；字段不足以恢复完整探索路径 | PARTIAL |
 | apps/web/app/api/explore/sessions/[id]/query/route.ts | 单次问题调用runResearch(question)，未传递连续focus/trail/branch上下文，也未形成路径receipt | NOT_IMPLEMENTED（导演闭环） |
+| apps/web/app/api/explore/sessions/[id]/insight-views/route.ts、apps/web/lib/studio-creation.ts#generateInsightView | 单次问题触发runResearch后由LLM提取节点/关系；edge.source为文本字段，未与稳定证据ID绑定，也未校验edge端点与材料归属 | PARTIAL；只能作为关系候选/预览，不能直接视为已核验历史关系 |
 | apps/web/app/api/explore/sessions/[id]/return/route.ts | 仅识别origin_snapshot中的work_id并返回WATCH来源；不构成HOME卡片/轨道位置恢复 | NOT_IMPLEMENTED（HOME return anchor） |
 | apps/web/lib/mohen-agent/research.ts、apps/web/app/api/mohen/ask/route.ts | 可复用研究问答/检索决策能力，不是EXP候选编排与长期探索状态服务 | KEEP/ADAPT |
 | apps/web/lib/read-model-bridge.ts | 只读已发布visual_stage知识投影及其证据/时间/冲突/未决摘要 | KEEP；不能替代通用Candidate服务 |
@@ -704,6 +708,7 @@ R6准出：设计合同已足以进入R7五层一致性自检；不代表生产�
 - 用户拒绝不改Focus；面板/布局/证据开合/缩放不增加Trail。
 - 焦点切换后主张、来源版本、证据、认识状态、解释边界和权利核验快照同步；失效时降级并重新核权。
 - EXP的局部叙事/问答UI不得被当作全局墨痕宿主；全局墨痕三状态轴不得被EXP局部呈现状态覆盖。
+- 现有insight-views图见是检索材料基础上的LLM候选关系表达，但当前仅有文本出处，不具备完整claim/evidence/source版本回链；未补齐稳定证据引用及边校验前不得把图边作为已验证历史关系。
 - EXIT_TO_ORIGIN与END_SESSION分离；PAUSE/RESUME不等同停止或取消全局Agent任务。
 - UNKNOWN、冲突、无候选停留、跨地域/同时代可比性及当代生活联系均有明确规则。
 
