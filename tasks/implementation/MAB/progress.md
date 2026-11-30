@@ -948,3 +948,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **正式状态：** `R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED`。PDW-05仍IN_PROGRESS；当前唯一下一步为Owner浏览器验收R3 HTML原型，签收前不得启动下一阶段。
 
 - **R3交付映射与自检报告：** `tasks/implementation/PDW/PDW-05_R3_交付映射与原型自检报告_V0.1.md`，创建提交 `7822cbbf8e5b3e04858b78b9124f0e66ec597080`；已回读核验并纳入PDW-05正式入口与CURRENT索引。
+
+
+---
+
+## 2026-12-01｜PDW-05 R3第一步基线核验报告归档补齐与全成果下载索引
+
+- **补齐原因：** R3第一步GitHub main基线核验曾在对话中形成完整反馈，但此前未创建独立Markdown报告。该缺口经Owner指出后，本轮补齐正式文件；不重新执行基线核验，不改变历史结论。
+- **历史报告：** `tasks/implementation/PDW/PDW-05_R3_GitHub_main正式基线核验报告_V0.1.md`；创建提交 `9c4a51abe02f074c201c3a0b34dc196ed66542f8`。完整保留历史HEAD `c3ae42be96449dff6c63efb64288912d3a7a04bc`、`PASS_WITH_LIMITATIONS`、当时正式文件/Blob SHA、实际代码核验范围、继承判断、工程风险、NOT_RUN/NOT_VERIFIED事项和当时停止点。
+- **历史真实性：** 本次归档没有用当前main HEAD替换历史HEAD；没有把后续视觉设计、原型制作或静态自检倒填为第一步工作；没有将定向代码检查扩大表述为完整仓库搜索。
+- **正式入口：** PDW-05正式入口已更新为V0.5索引内容，追加R3四项正式交付物的GitHub文件页和Raw直接下载链接；提交 `4731ac58ffd7e54f2ded1780c9ac814a73890aa4`。
+- **R3全部正式成果：**
+  1. 基线核验报告：`PDW-05_R3_GitHub_main正式基线核验报告_V0.1.md`；
+  2. 视觉信息表达设计报告：`PDW-05_R3_个人空间视觉信息表达设计报告_V0.1.md`；
+  3. 唯一HTML交互原型：`prototypes/墨痕_PDW_全平台整合原型_PDW-05_个人空间_R3_V0.1.html`；
+  4. 交付映射与原型自检报告：`PDW-05_R3_交付映射与原型自检报告_V0.1.md`。
+- **Raw直接下载规则：** 上述四项均在PDW-05正式入口§8提供Raw链接；以后R3正式交付不能只报仓库路径，必须同时给出可直接下载的GitHub Raw链接。
+- **验证边界：** 本轮新增的是报告归档和文档索引，不是浏览器验收。原型真实浏览器验收仍为 `NOT_TESTED`，Owner体验签收仍未完成。
+- **当前状态与停止点：** `R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED`。唯一下一步仍为Owner浏览器体验和签收；不得启动设计—工程映射、PDW-05后续阶段、阶段B或阶段C。
