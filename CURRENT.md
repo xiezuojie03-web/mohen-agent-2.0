@@ -155,3 +155,16 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - **当前状态：** `R5_EXECUTION_COMPLETE / GLOBAL_SHELL_SOURCE_REPAIR_COMPLETE / STATIC_INHERITANCE_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / G3_PENDING`。此前浏览器工具余额/DNS/网络问题不再阻断执行方源码交付；真实浏览器体验由Owner自行验收。Owner签收仍是PDW-03正式关闭及进入R6的必要门。
 - **下一步：** Owner按PDW-03入口§17.18.4检查桌面、平板、390px/320px、账户/角色菜单、Footer、移动导航、HOME/EXP/Studio衔接、墨痕及EXP核心探索路径；若无修改意见即可签收R5并启动R6。若有问题，执行方只在同一原型路径定向修复。
 - **R6/R7具体要求：** 以PDW-03入口§17.17.6为强制依据：R6完成探索导演规则、状态模型、输入输出、接口/权限/持久化/异常恢复和跨元素跨意图测试矩阵的设计—工程映射；R7完成五层交付自检、唯一原型与行为契约/工程落点的一致性核验、正反向验收清单和实施收口准备。详见正式入口§17.17.6。
+
+
+## PDW-03 R5/G3正式收口（2026-11-30｜Owner确认通过）
+
+- **Owner裁决：** Owner已明确确认EXP原型阶段性效果验收通过，并授权执行方完成其余自检后收口。
+- **R5：** `CLOSED / OWNER_EXPERIENCE_ACCEPTED / SOURCE_SELF_CHECK_PASS`。
+- **G3：** `PASS`。
+- **R6：** `READY_TO_START`；**R7：** `NOT_STARTED`。
+- **唯一原型：** `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；最新Blob SHA `011c60885544429c822c7e52d212a1feeb2087f9`；Footer修复提交 `ee807d4301386ade7225469dfd9703a05c9f1319`。
+- **执行方自检：** 全局壳继承、全局墨痕唯一宿主、HOME srcdoc、Studio工作面、EXP舞台、账户/Footer/移动导航结构与静态ID唯一性均PASS；未发现阻止R5关闭的关键HOLD。
+- **未运行边界：** 自动化浏览器、真实Agent/ContextEnvelope、生产服务/数据/权限仍NOT_RUN，不伪装成运行PASS；不阻断Owner已确认的设计原型效果验收。
+- **下一步：** 启动R6设计—工程映射审查，随后R7五层交付自检与实施收口准备。R6/R7均属于PDW阶段A，不授权业务代码施工，不启动阶段B/C。
+- **正式依据：** PDW-03正式入口§17.19及§17.17.6；统一标准依据PLAN V1.19 §6.1.1—§6.1.2。
