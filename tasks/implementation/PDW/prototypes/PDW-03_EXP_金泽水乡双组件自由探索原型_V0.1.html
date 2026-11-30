@@ -162,17 +162,20 @@ button,input{font:inherit}button{cursor:pointer}a{color:var(--pine);text-decorat
     water:{title:"金泽塘 / 水道关系",stage:"两座桥跨越同一水道，但水道名称仍有异文",subtitle:"可以表达有据的关系拓扑，不能绘制未经证实的历史河线。",copy:"青浦区政府来源记载两桥跨金泽塘；青浦博物馆/地方志材料出现“市河”，上海图书馆地名志万安桥条出现“秀州塘”。名称差异并列保留。",surface:"RELATIONAL SPACE",note:"本切片没有可用历史河道几何；不画河道线，不给历史坐标。",status:'<span class="status">跨水道关系有据</span><span class="status limited">名称冲突保留</span>'},
     unknown:{title:"寺与桥：历史功能关系未证",stage:"把未知保留下来，也是一次发现",subtitle:"今天的空间邻近不等于历史上的功能联系。",copy:"现有材料只支持颐浩寺遗址与普济桥今天同街的E2关联。尚未找到前现代文献证明寺与桥存在历史功能联系；不能把同一POI或当前距离升级为历史事实。",surface:"UNKNOWN / EVIDENCE GAP",note:"下一步研究线索：地方志寺观、津梁卷及寺志原文；本原型不虚构答案。",status:'<span class="status unknown">UNKNOWN</span><span class="status limited">当前关联 E2</span>'}
   };
-  var state={focus:"wanan",trail:["从今天进入","桥与水"],branch:"主线",branchKey:"main",muted:false,history:["从今天进入","桥与水","万安桥"]};
+  var state={focus:"wanan",branch:"主线",branchKey:"main",muted:false,history:[{focus:"wanan",branch:"main",label:"万安桥"}],fixture:null,pendingSuggestion:null,agentUnavailable:false};
   function el(id){return document.getElementById(id)}
   window.toast=function(msg){var t=el("toast");t.textContent=msg;t.classList.add("show");clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(function(){t.classList.remove("show")},2200)};
-  window.setFocus=function(key){if(!focusData[key])return;state.focus=key;var d=focusData[key];el("stageTitle").textContent=d.stage;el("stageSubtitle").textContent=d.subtitle;el("focusTitle").textContent=d.title;el("focusCopy").textContent=d.copy;el("surfaceLabel").textContent=d.surface;el("focusNote").textContent=d.note;el("focusStatus").innerHTML=d.status;el("contextChip").textContent="当前情境：金泽 · "+d.title;
+  function updatePath(){var current=focusData[state.focus].title;el("path2").textContent=current;el("branchLabel").textContent=state.branch+" · "+(state.branchKey==="main"?"主线可继续探索":"分支探索中");el("backStep").disabled=state.history.length<2;}
+  window.setFocus=function(key,options){if(!focusData[key])return;options=options||{};state.focus=key;if(options.branch){state.branchKey=options.branch;state.branch=options.branch==="main"?"主线":options.branch==="water"?"桥与水分支":options.branch==="temple"?"寺与人物分支":"未证关系分支"};var d=focusData[key];el("stageTitle").textContent=d.stage;el("stageSubtitle").textContent=d.subtitle;el("focusTitle").textContent=d.title;el("focusCopy").textContent=d.copy;el("surfaceLabel").textContent=d.surface;el("focusNote").textContent=d.note;el("focusStatus").innerHTML=d.status;el("contextChip").textContent="当前情境：金泽 · "+d.title;
     ["Wan","Pu","Temple"].forEach(function(x){var n=el("node"+x);if(n){n.classList.remove("active");n.setAttribute("aria-pressed","false")}});
-    var target=key==="wanan"?"nodeWan":key==="puji"?"nodePu":key==="temple"?"nodeTemple":null;if(target){el(target).classList.add("active");el(target).setAttribute("aria-pressed","true")}
-    el("path2").textContent=d.title;el("path2").classList.add("current");if(state.history[state.history.length-1]!==d.title)state.history.push(d.title);if(el("evidenceDrawer").classList.contains("open")){el("evidenceTitle").textContent="当前焦点："+d.title;renderEvidence("focus")}toast("舞台焦点已切换；探索路径保留。");
+    var targets=key==="wanan"?["nodeWan"]:key==="puji"?["nodePu"]:key==="temple"?["nodeTemple"]:key==="water"?["nodeWan","nodePu"]:["nodeTemple","nodePu"];targets.forEach(function(id){el(id).classList.add("active");el(id).setAttribute("aria-pressed","true")});
+    if(options.record!==false){var last=state.history[state.history.length-1];if(!last||last.focus!==key||last.branch!==state.branchKey)state.history.push({focus:key,branch:state.branchKey,label:d.title})}
+    updatePath();if(el("evidenceDrawer").classList.contains("open")){el("evidenceTitle").textContent="当前焦点："+d.title;el("evidenceIntro").textContent="当前焦点："+d.title+"。证据回查只支持其明确主张，不自动证明其他关系。";renderEvidence("focus")}toast("舞台焦点已切换；证据与路径已同步。");
   };
-  window.chooseBranch=function(key){state.branchKey=key;state.branch=key==="water"?"桥与水分支":key==="temple"?"寺与人物分支":"未证关系分支";el("branchLabel").textContent=state.branch+" · 主线保留";setFocus(key==="water"?"water":key==="temple"?"temple":"unknown");toast("已另开探索分支；原主线仍保留。")};
-  window.goPath=function(i){if(i===0){state.branch="主线";el("branchLabel").textContent="主线 · 可另开分支";setFocus("wanan")}else if(i===1){setFocus("water")}else{toast("当前焦点已保留。")}};
-  window.goHome=function(){toast("原型模拟：返回HOME策展主题“金泽水乡”，原卡片锚点 HOME/JZ-01 保留；真实跨页恢复未连接。")};
+  window.chooseBranch=function(key){var focus=key==="water"?"water":key==="temple"?"temple":"unknown";state.branchKey=key;state.branch=key==="water"?"桥与水分支":key==="temple"?"寺与人物分支":"未证关系分支";setFocus(focus,{branch:key});toast("已另开探索分支；原有路径可通过“上一步”回退。")};
+  window.goPath=function(i){if(i===0){goHome()}else if(i===1){state.branchKey="main";state.branch="主线";setFocus("water",{branch:"main"})}};
+  window.goBack=function(){if(state.history.length<2){toast("当前已在本次探索起点。");return}state.history.pop();var previous=state.history[state.history.length-1];state.branchKey=previous.branch;setFocus(previous.focus,{record:false,branch:previous.branch});toast("已回到上一步探索焦点。")};
+  window.goHome=function(){toast("原型模拟：返回HOME策展主题“金泽水乡”，来源锚点 HOME/JZ-01 保留；真实跨页恢复需工程接入。")};
   var evidenceSets={
     overview:[
       {title:"普济桥｜青浦区文旅局（2025）",text:"官方条目记载普济桥位于金泽镇中部、跨金泽塘，建于南宋咸淳三年（1267）。",meta:"官方文物条目 · 年代与跨水道",url:"https://www.shqp.gov.cn/tv/wwgj/20250204/1226216.html"},
@@ -206,12 +209,15 @@ button,input{font:inherit}button{cursor:pointer}a{color:var(--pine);text-decorat
       {title:"下一步研究线索",text:"可继续查地方志寺观、津梁卷、寺志原文和碑刻题记；在原始来源到位前不补写答案。",meta:"Research lead · 未执行",url:"https://www.shqp.gov.cn/shqp/ggfw/bmts/20250116/1224818.html"}
     ]
   };
-  function renderEvidence(kind){var key=kind==="focus"?state.focus:(kind==="temple-bridge"?"unknown":kind);var items=evidenceSets[key]||evidenceSets.overview;el("evidenceList").innerHTML=items.map(function(item){return '<article class="evidence-item"><b>'+item.title+'</b><p>'+item.text+'</p><small>'+item.meta+'</small><div style="margin-top:7px"><a href="'+item.url+'" target="_blank" rel="noopener">打开来源</a></div></article>'}).join("")}
+  function fixtureMessage(){if(state.fixture==="agent-unavailable")return "Agent不可用：保留已加载证据，停止生成新解释。";if(state.fixture==="insufficient-evidence")return "证据不足：当前主张保持待证/UNKNOWN，不生成补全关系。";if(state.fixture==="source-revoked")return "来源撤权：模拟撤销首条来源的引用资格，相关主张不得继续依赖该来源。";if(state.fixture==="unknown-relation")return "历史关系未证：保留UNKNOWN，不把当代邻近关系升级为历史事实。";return "未启用异常演练。"}
+  function renderEvidence(kind){var key=kind==="focus"?state.focus:(kind==="temple-bridge"?"unknown":kind);var items=evidenceSets[key]||evidenceSets.overview;var status=el("fixtureStatus");if(status)status.textContent=fixtureMessage();el("evidenceList").innerHTML=items.map(function(item,index){var revoked=state.fixture==="source-revoked"&&index===0;return '<article class="evidence-item"><b>'+item.title+'</b><p>'+item.text+'</p><small>'+(revoked?"REVOKED · 本地模拟撤权":item.meta)+'</small><div style="margin-top:7px">'+(revoked?'<span class="status unknown">来源不可用 · 不再引用</span>':'<a href="'+item.url+'" target="_blank" rel="noopener">打开来源</a>')+'</div></article>'}).join("")}
   window.openEvidence=function(kind){var title=kind==="temple-bridge"?"寺与桥：为什么目前仍是未知？":kind==="focus"?("当前焦点："+focusData[state.focus].title):"金泽主题：来源与认识边界";el("evidenceTitle").textContent=title;el("evidenceIntro").textContent="当前焦点："+focusData[state.focus].title+"。证据回查只支持其明确主张，不自动证明其他关系。";renderEvidence(kind);el("evidenceDrawer").classList.add("open");el("evidenceDrawer").setAttribute("aria-hidden","false");el("evidenceBackdrop").classList.add("show");if(window.matchMedia("(max-width:640px)").matches)toggleMohen(false)};
   window.closeEvidence=function(){el("evidenceDrawer").classList.remove("open");el("evidenceDrawer").setAttribute("aria-hidden","true");el("evidenceBackdrop").classList.remove("show")};
   window.toggleMohen=function(open){var panel=el("mohenPanel"),back=el("panelBackdrop");if(open){panel.classList.add("open");panel.setAttribute("aria-hidden","false");back.classList.add("show");if(window.matchMedia("(max-width:640px)").matches)closeEvidence();setTimeout(function(){el("askInput").focus()},80)}else{panel.classList.remove("open");panel.setAttribute("aria-hidden","true");back.classList.remove("show")}};
-  window.askMohen=function(q){toggleMohen(true);el("askInput").value=q;sendQuestion(q)};
-  window.applyStageSuggestion=function(key){if(key==="water")chooseBranch("water");toggleMohen(false);toast("已按你的确认把建议转为舞台焦点；墨痕没有自动改动舞台。")};
+  window.askMohen=function(q){toggleMohen(true);if(!state.agentUnavailable){el("askInput").value=q;sendQuestion(q)}};
+  window.proposeStageSuggestion=function(key){state.pendingSuggestion=key;el("proposalCard").hidden=false;toast("墨痕提出建议，等待你的决定；舞台尚未改变。")};
+  window.cancelStageSuggestion=function(){state.pendingSuggestion=null;el("proposalCard").hidden=true;toast("已暂不采纳建议；当前舞台与探索路径保持不变。")};
+  window.applyStageSuggestion=function(key){if(!state.pendingSuggestion||state.pendingSuggestion!==key){toast("请先查看并确认墨痕建议。");return}state.pendingSuggestion=null;el("proposalCard").hidden=true;if(key==="water")chooseBranch("water");toggleMohen(false);toast("已按你的明确确认切换舞台。")};
   window.toggleMute=function(){state.muted=!state.muted;el("muteBtn").textContent=state.muted?"恢复提示":"静音提示";toast(state.muted?"主动提示已静音；主动提问仍可用。":"主动提示已恢复。")};
   function reply(q){if(/寺.*桥|桥.*寺|功能联系|关系/.test(q))return "目前不能证明颐浩寺与普济桥在历史上存在功能联系。现有材料只能支持今天的同街/邻近关联（E2），不能把当代POI关系升级成历史事实。你可以把它保留为研究问题，下一步查地方志寺观、津梁卷或寺志原文。";
     if(/河|水道|金泽塘|地图|河道/.test(q))return "两座桥跨越同一水道的关系有官方资料支持；但水道名称存在“金泽塘 / 市河 / 秀州塘”异文，历史河线几何没有来源。现在可以展示关系拓扑，不能画古河道或标历史坐标。";
@@ -220,9 +226,12 @@ button,input{font:inherit}button{cursor:pointer}a{color:var(--pine);text-decorat
     return "我会先区分来源明确支持的事实、有限解释和未知。当前可回查的重点是两桥跨水道关系、颐浩寺的历史节点，以及寺—桥历史功能关系尚未得到证明。你可以继续指定一个对象或问题。";
   }
   function addMsg(text,cls,note){var box=el("messages"),m=document.createElement("div");m.className="msg "+cls;m.textContent=text;if(note){var s=document.createElement("small");s.textContent=note;m.appendChild(s)}box.appendChild(m);box.scrollTop=box.scrollHeight}
-  function sendQuestion(q){q=(q||"").trim();if(!q)return;addMsg(q,"user");el("askInput").value="";setTimeout(function(){addMsg(reply(q),"agent","原型模拟回应 · 引用范围仅限当前夹具；非真实Agent调用")},180)}
+  function sendQuestion(q){q=(q||"").trim();if(!q)return;if(state.agentUnavailable){addMsg("墨痕当前不可用。你仍可直接查看已载入的证据与未知边界；请稍后重试。","agent","Agent不可用 · 本地异常夹具");return}addMsg(q,"user");el("askInput").value="";setTimeout(function(){addMsg(reply(q),"agent","原型模拟回应 · 引用范围仅限当前夹具；非真实Agent调用")},180)}
+  window.simulateException=function(type){state.fixture=type;state.agentUnavailable=type==="agent-unavailable";el("askInput").disabled=state.agentUnavailable;el("askForm").querySelector("button[type=submit]").disabled=state.agentUnavailable;el("askInput").placeholder=state.agentUnavailable?"Agent不可用：可继续回查已载入证据":"继续提问，或改变探索方向…";if(type==="unknown-relation"){state.branchKey="unknown";state.branch="未证关系分支";setFocus("unknown",{branch:"unknown"})}if(type==="agent-unavailable"){toggleMohen(true);addMsg("墨痕当前不可用。本次不生成新的解释或建议；你仍可查看已载入证据、关闭面板或稍后重试。","agent","Agent不可用 · 本地异常夹具")}else{openEvidence(type==="unknown-relation"?"temple-bridge":"focus")}if(el("fixtureStatus"))el("fixtureStatus").textContent=fixtureMessage();renderEvidence(type==="unknown-relation"?"temple-bridge":"focus")};
+  window.clearException=function(){state.fixture=null;state.agentUnavailable=false;el("askInput").disabled=false;el("askForm").querySelector("button[type=submit]").disabled=false;el("askInput").placeholder="继续提问，或改变探索方向…";if(el("fixtureStatus"))el("fixtureStatus").textContent=fixtureMessage();renderEvidence("focus");toast("异常演练已清除；没有修改任何真实来源或知识数据。")};
   el("askForm").addEventListener("submit",function(e){e.preventDefault();sendQuestion(el("askInput").value)});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"){toggleMohen(false);closeEvidence()}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(el("evidenceDrawer").classList.contains("open"))closeEvidence();else if(el("mohenPanel").classList.contains("open"))toggleMohen(false)}});
+  updatePath();
 })();
 </script>
 </body>
