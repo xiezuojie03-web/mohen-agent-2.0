@@ -790,3 +790,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **范围保护：** 未修改PLAN、PDW-00/01/02/03签收成果、Admin生产代码/API/Schema/RLS/权限、Agent Runtime、专业Gate、D/L/G、Runner/Registry、CI、部署或生产资格；未制作原型。
 - **当前状态：** `R2_COMPLETED / OWNER_REVIEW_PENDING`；R3/R4/R5均`NOT_STARTED`。
 - **下一步唯一动作：** 等待Owner审核R2；未经Owner明确授权，不启动R3。
+
+
+- **文档状态一致性补正：** 将PDW-04入口§14明确标记为R1阶段门历史状态、以§15 R2状态为准（提交 `e2bd328903e0a2e563019211b24c0fbb775e862c`）；将CURRENT顶部当前断点同步为R2已交付、Owner审核中、R3未启动（提交 `2d334bef7a5dc4bc883672ef5686ce6f16e7de97`）。
