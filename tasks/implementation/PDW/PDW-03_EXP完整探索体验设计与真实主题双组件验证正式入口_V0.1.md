@@ -2,7 +2,7 @@
 
 > 正式入口 V0.1｜R0 基线核验记录
 >
-> 当前状态：IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_IN_PROGRESS
+> 当前状态：IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_IN_PROGRESS / THEME_SELECTED / PROTOTYPE_V0.1_CREATED / STATIC_VALIDATION_PASS / BROWSER_VALIDATION_NOT_RUN / G3_PENDING
 >
 > 目标收口状态：CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED
 >
@@ -233,10 +233,10 @@ G0 不代表 EXP 方案定型，不代表 CEI 整体专项质量 PASS，不代�
 
 | 阶段 | 任务 | 进入条件 | 当前状态 |
 |---|---|---|---|
-| R1 | EXP 用户旅程与探索行为研究 | G0 通过 | READY |
-| R2 | EXP 探索生命周期与信息架构 | R1 自检通过 | NOT_STARTED |
-| R3 | 视觉舞台与二级组件设计 | R2 自检通过 | NOT_STARTED |
-| R4 | 全局墨痕与 EXP 双组件协同 | R3 自检通过 | NOT_STARTED |
+| R1 | EXP 用户旅程与探索行为研究 | G0 通过 | COMPLETE / SELF_CHECK_PASS |
+| R2 | EXP 探索生命周期与信息架构 | R1 自检通过 | COMPLETE / G1_PASS |
+| R3 | 视觉舞台与二级组件设计 | R2 自检通过 | COMPLETE / SELF_CHECK_PASS |
+| R4 | 全局墨痕与 EXP 双组件协同 | R3 自检通过 | COMPLETE / G2_PASS |
 | R5 | 真实主题双组件验证与唯一完整 HTML 原型 | R4 自检通过 | IN_PROGRESS / STATIC_VALIDATION_PASS / BROWSER_NOT_RUN |
 | R6 | 设计—工程映射审查 | R5 原型与交互稳定 | NOT_STARTED |
 | R7 | 五层交付自检、实施标准与收口准备 | R0—R6 完成 | NOT_STARTED |
@@ -256,7 +256,7 @@ G0 不代表 EXP 方案定型，不代表 CEI 整体专项质量 PASS，不代�
 
 **继续完成 R5｜真实主题双组件验证、唯一HTML原型的浏览器与多视口验收，并关闭G3。**
 
-R3 已定义舞台结构、动态视觉表达、二级组件和响应式行为。R4 应进一步明确 PDW-00 全局墨痕如何理解 EXP 当前情境、保持全局视野、提出有依据的线索、接受用户决策并与舞台对象协同；不得新增 EXP 专属 Agent。
+R0—R4均已完成；R5已选定金泽水乡主题并形成唯一V0.1 HTML原型，静态结构/脚本/元素引用/交互处理器/来源标识检查通过。当前R5仍未关闭：真实浏览器渲染、键盘/触屏及390px/320px多视口验收为NOT_RUN，G3保持PENDING。不得把静态检查写成浏览器PASS，不得越过R5启动R6。
 
 
 ## 11. R0 GitHub 归档记录
