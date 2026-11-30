@@ -102,7 +102,7 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 
 ## PDW-03 R5最新状态（2026-11-30，Owner验收交付）
 
-- 唯一正式原型稳定路径：tasks/implementation/PDW/prototypes/PDW-03_EXP_金泽水乡双组件自由探索原型_V0.1.html；文件内部版本V0.2；Blob SHA 7a0b5b4082d12ddbf39e692dd68727d012c1e1b8；提交 af10ebba0f92d1e55b402cbf37a6308ffd6e0d29。
+- 唯一正式原型稳定路径：tasks/implementation/PDW/prototypes/PDW-03_EXP_金泽水乡双组件自由探索原型_V0.1.html；文件内部版本V0.2；Blob SHA 7e57efcecb03e534b4b6301dc28dddcd6f74daf4；最终提交 d4cc5827106d80c89e37108903bcdde101c965fc。
 - AI技术设计静态自检PASS：脚本语法解析、31个DOM ID唯一且引用齐全、内联事件处理器齐全；焦点/证据同步、建议确认与取消、路径历史回退、双组件开合与四类异常夹具的逻辑检查通过。
 - Owner实际浏览器/多视口/交互体验验收待进行；浏览器自动化NOT_RUN，不再作为AI原型设计交付阻断条件。HOME真实跨页恢复仍为MOCK_ONLY/NOT_RUN。
 - R5保持IN_PROGRESS / V0.2_READY_FOR_OWNER_REVIEW；G3保持PENDING；R6/R7均NOT_STARTED。未授权工程施工。
