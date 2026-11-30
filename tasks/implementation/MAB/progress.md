@@ -770,3 +770,23 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - Owner提出机器/墨痕负责前置数据质量控制与精选交付，人工治理负责人负责效果类审核和最终判断；自动检查不等于事实正确、专业资格或发布授权。
 - Owner明确原Admin可视化不足是本轮PDW-04核心改进目标；第二阶段应重点研究治理对象、作品效果、知识资产、证据、风险和人工决策依据的可视化组织。
 - 已将补充判断写入PDW-04唯一正式入口§13，并同步CURRENT。当前仍停留Owner确认阶段门，不启动体验架构、视觉方案或原型。
+
+
+---
+
+## 2026-11-30｜PDW-04 R2治理对象与业务关系梳理完成
+
+- **基线：** xiezuojie03-web/mohen-agent-2.0 main；PLAN V1.19；PDW-04 R0/R1正式入口及盘查报告；Owner已明确确认四项继承判断和三域/机器人工/可视化产品方向。
+- **执行范围：** 仅执行R2；复用R0/R1盘查，不重复全量九工作区审计；读取AdminWorkbench、KnowledgeAssetInspector、knowledge-asset-view、auth、gate-review、publication、formal-publication-chain、studio-assets及对应API。
+- **治理对象：** 梳理Project、Work、WorkRevision、SubmissionSnapshot、ReviewerDecision、PublishedPointer、Asset/AssetRevision、SourceRef、DependencyRef、Rights、Validation、UseEvent、专业Gate资格、User/Role、ProjectScope、Session、AuditEvent及机器质控发现。
+- **三域关系：** 分别形成作品治理、知识资产治理、用户与平台治理对象/生命周期/责任边界；明确作品质量与资产质量分别判断，Reviewer作品发布审核不等于专业G0—G5资格，Operator只执行获准运营动作，Owner不新增为普通角色。
+- **机器与人工：** 识别现有局部确定性校验、引用/权利/资格准入检查；未发现Admin统一Agent质控报告、精选风险队列和人工处置回写闭环。机器通过不等于事实正确、专业资格或发布授权。
+- **关系图：** 在R2报告§5形成Mermaid治理对象关系图，覆盖三域、Studio到Admin交接、机器检查、Reviewer/Gate/Operator/Owner、资产引用和WATCH消费。
+- **关键场景：** 完成六个指定场景，逐项记录触发、对象、机器、人工、责任角色、证据、结果和当前工程支持状态。
+- **可视化需求：** 明确作品结构/知识引用网络、资产来源证据链、资产反向引用与影响范围、机器检查风险、人机判断关系、角色授权范围、权限变更和对象状态历史等信息问题；未指定页面或图表形式。
+- **工程真实边界：** 资产检查器支持项目内资产版本、来源/依赖、权利、验证、引用回链和使用事件读取；人工资产审核/存档流程、跨项目授权工作流、完整影响闭环、统一机器质控工作流未证实。ACL/状态API存在但数据库函数/RLS运行未验证；Gate撤销兼容包装器当前明确失败关闭。
+- **交付文件：** 新增 `tasks/implementation/PDW/PDW-04_R2_治理对象与业务关系梳理_V0.1.md`，报告提交 `389dbd30d4005cce5647bbc914348d496aa1f8a7`；PDW-04正式入口§15更新提交 `8bb5b2ebc50f33ddf7151fb71c8342464e4b99bb`；CURRENT同步提交 `b849c4a266d22902604e7ea46d3de08dedb76272`。
+- **自检：** R2_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS；数据库函数/RLS、真实浏览器、生产服务及端到端均未运行验证，保持NOT_RUN/NOT_VERIFIED。
+- **范围保护：** 未修改PLAN、PDW-00/01/02/03签收成果、Admin生产代码/API/Schema/RLS/权限、Agent Runtime、专业Gate、D/L/G、Runner/Registry、CI、部署或生产资格；未制作原型。
+- **当前状态：** `R2_COMPLETED / OWNER_REVIEW_PENDING`；R3/R4/R5均`NOT_STARTED`。
+- **下一步唯一动作：** 等待Owner审核R2；未经Owner明确授权，不启动R3。
