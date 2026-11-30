@@ -2,7 +2,7 @@
 
 > 正式入口 V0.1｜R0 基线核验记录
 >
-> 当前状态：R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_EXECUTION_COMPLETE / GLOBAL_SHELL_SOURCE_REPAIR_COMPLETE / OWNER_BROWSER_REVIEW_PENDING / G3_PENDING / R6_NOT_STARTED / R7_NOT_STARTED
+> 当前状态：R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_CLOSED / OWNER_EXPERIENCE_ACCEPTED / SOURCE_SELF_CHECK_PASS / G3_PASS / R6_READY_TO_START / R7_NOT_STARTED
 >
 > 目标收口状态：CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED
 >
@@ -237,7 +237,7 @@ G0 不代表 EXP 方案定型，不代表 CEI 整体专项质量 PASS，不代�
 | R2 | EXP 探索生命周期与信息架构 | R1 自检通过 | COMPLETE / G1_PASS |
 | R3 | 视觉舞台与二级组件设计 | R2 自检通过 | COMPLETE / SELF_CHECK_PASS |
 | R4 | 全局墨痕与 EXP 双组件协同 | R3 自检通过 | COMPLETE / G2_PASS |
-| R5 | 真实主题双组件验证与唯一完整 HTML 原型 | R4 自检通过 | EXECUTION_COMPLETE / OWNER_BROWSER_REVIEW_PENDING / G3_PENDING |
+| R5 | 真实主题双组件验证与唯一完整 HTML 原型 | R4 自检通过 | CLOSED / OWNER_EXPERIENCE_ACCEPTED / SOURCE_SELF_CHECK_PASS / G3_PASS |
 | R6 | 设计—工程映射审查 | R5 原型与交互稳定 | NOT_STARTED |
 | R7 | 五层交付自检、实施标准与收口准备 | R0—R6 完成 | NOT_STARTED |
 
@@ -252,11 +252,18 @@ G0 不代表 EXP 方案定型，不代表 CEI 整体专项质量 PASS，不代�
 - Owner 审核：尚未开始；Owner 只需在 R7 审核体验、产品取舍和签收，技术映射与源码核验由执行方负责。
 - 工程施工：未开始，继续冻结。
 
-## 10. R4 完成后的唯一下一步
+## 10. R5收口与R6准入状态（2026-11-30更新）
 
-**继续完成 R5｜完成唯一HTML原型的技术设计自检，交付Owner进行真实浏览器、多视口与交互体验验收，再提交G3审查。**
+**R5与G3已关闭。** Owner已明确确认PDW-03唯一整合EXP原型的阶段性效果验收通过，并授权执行方完成其余技术与文档自检。执行方已完成PDW-00全局壳与全局墨痕双线继承核对、唯一原型路径核对、HOME/Studio/EXP关键结构保护核对、账户菜单与Footer交互源码核对、移动导航与安全区规则核对、静态DOM唯一性核对；未发现阻止R5关闭的关键HOLD。
 
-R0—R4均已完成；R5唯一正式原型当前为V0.2，技术设计自检已完成。真实浏览器实际渲染和多视口体验由Owner在本地浏览器中验收；本轮自动化浏览器运行NOT_RUN，不冒充运行PASS，也不作为AI原型交付阻断项。Owner体验签收前R5保持IN_PROGRESS、G3保持PENDING，不得启动R6。
+- Owner体验验收：`PASS / OWNER_CONFIRMED`。
+- 执行方源码与交付自检：`PASS`。
+- G3：`PASS`。
+- 自动化浏览器、真实Agent、ContextEnvelope、生产服务/数据/权限运行：仍为`NOT_RUN / OUT_OF_SCOPE`，不伪装成运行PASS，也不阻断本轮设计原型验收签收。
+- 当前唯一原型仍为§17.18.1所列整合HTML；不新建原型、不改PDW-00/01/02正式成果。
+- **下一步：启动R6｜设计—工程映射审查；R6完成并自检后进入R7｜五层交付自检、实施标准与收口准备。**
+
+R5关闭只表示真实主题双组件原型与其设计体验交付已获Owner认可，且本阶段自检合格；不代表EXP生产Agent、真实数据、权限、API或业务施工通过。R6/R7仍属于PDW阶段A设计与工程交接准备，不构成阶段B、阶段C或业务代码施工授权。
 
 
 ## 11. R0 GitHub 归档记录
@@ -1653,3 +1660,48 @@ PDW-03必须分别核验并继承以下两条线：
 **当前R5状态：** `R5_EXECUTION_COMPLETE / GLOBAL_SHELL_SOURCE_REPAIR_COMPLETE / STATIC_INHERITANCE_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING`。浏览器验收责任已明确由Owner承担；自动化工具此前的余额/DNS/网络问题不再作为执行方继续交付R5源码的阻断项。Owner体验签收仍是PDW工作包正式关闭和G3最终审查的必要门，不得把NOT_RUN写成PASS。
 
 **后续准入：** Owner验收如无需修改，可签收R5并进入R6；如有体验问题，执行方在同一原型路径定向修复并回交复验。R6/R7均未启动；PDW-04、阶段B/C及任何PDW专项业务代码施工继续按PLAN §6门禁冻结。
+
+
+### 17.19｜2026-11-30 R5 Owner验收通过、执行方自检与G3关闭
+
+本节为Owner确认后的最新状态裁决，优先于本文件中此前记录的R5/G3待验收状态。此前的NOT_RUN、BLOCKED和PENDING均作为当时的真实历史记录保留；本节不回写历史、不虚构自动化浏览器运行。
+
+#### 17.19.1 Owner验收裁决
+
+- Owner明确确认：**EXP原型效果阶段性认可，R5效果验收通过；其余技术与交付自检由执行方完成，合格即可收口。**
+- 本裁决记录为`OWNER_EXPERIENCE_ACCEPTED / R5_ACCEPTED`。
+- 浏览器自动化工具余额、DNS或网络调用问题不再构成R5关闭障碍。Owner的实际体验验收结论作为本轮设计效果签收依据。
+- 真实浏览器自动化、真实Agent、ContextEnvelope、生产服务/数据/权限运行仍保持`NOT_RUN`，不将其伪装成自动化运行PASS。
+
+#### 17.19.2 执行方关闭前自检
+
+| 自检域 | 核验内容 | 结果 | 边界 |
+|---|---|---|---|
+| 唯一原型与版本 | 稳定路径、main最新Blob SHA、提交记录 | PASS | 不创建平行原型 |
+| PDW-00全局壳继承 | 顶部品牌/导航/账户角色、Footer栏目、移动导航、安全区 | PASS | 依据源码与静态结构，不声称浏览器自动化运行 |
+| PDW-00全局墨痕继承 | 唯一宿主、唯一面板、既有状态与交互责任未被复制 | PASS | 不代表真实Agent运行 |
+| PDW-01 HOME保护 | HOME iframe/srcdoc入口及内嵌内容保留 | PASS | 不重做HOME |
+| PDW-02 Studio保护 | Studio工作面唯一节点与既有内容保留 | PASS | 不重做Studio |
+| EXP舞台与交互结构 | 动态舞台入口、元素探索、证据/路径与原型交互保留 | PASS | 真实主题运行和真实数据接入不在本轮 |
+| 原型结构完整性 | 关键DOM ID唯一；账户、Footer、移动导航和墨痕节点数量核对 | PASS | 静态检查 |
+| 交付边界 | 无业务API/Schema/RLS/权限/Agent Runtime/生产代码修改 | PASS | R6/R7仍为设计交接工作 |
+| 未运行能力 | 浏览器自动化、真实服务/数据、生产权限、Agent运行 | NOT_RUN | 明确保留，不阻断Owner已完成的原型效果验收 |
+
+执行方自检未发现阻止R5关闭的关键HOLD。全局壳与全局墨痕两条继承线分别核验；不得将其中一条的结果替代另一条。
+
+#### 17.19.3 R5/G3正式状态
+
+- R5：`CLOSED / OWNER_EXPERIENCE_ACCEPTED / SOURCE_SELF_CHECK_PASS`。
+- G3：`PASS`。
+- R6：`READY_TO_START`。
+- R7：`NOT_STARTED`。
+- PDW-03整体工作包尚未关闭；需完成R6、R7及最终五层交付准出。
+- PDW-04/05、阶段B、阶段C和业务代码施工仍遵循PLAN §6唯一顺序与全局阶段门。
+
+#### 17.19.4 R6/R7执行边界
+
+R6必须落实§17.17.6所列探索导演规则、规范化输入、候选生成与排序、状态/持久化模型、舞台响应与证据同步、用户事件与恢复、组件/服务/权限边界、跨元素跨意图测试矩阵及设计—工程映射。
+
+R7必须依据PLAN §6.1.1完成五层交付一致性自检：设计规范层、组件与行为契约层、设计—工程映射层、唯一可操作HTML原型层、工程实施与验收层；形成正反向用例、实施边界、依赖/责任、未决项与准出结论。R7完成后由Owner签收PDW-03工作包，方可按PLAN §6.1.2启动PDW-04设计。
+
+**重要限制：** R6/R7不得修改生产业务代码/API/Schema/RLS/权限/Agent Runtime，不得启动阶段B/C，不得将原型模拟能力写成生产实现。需要工程落点但代码路径或运行证据不足时，标记待核/NOT_RUN并给出责任与后续关闭点，不得猜测或虚报PASS。
