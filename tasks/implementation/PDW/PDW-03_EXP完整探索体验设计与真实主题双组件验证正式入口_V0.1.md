@@ -1038,3 +1038,19 @@ R4只完成协同合同，不在本阶段提前制作R5唯一完整HTML。R5必�
   6. 源码中存在“寺与桥历史功能关系未证”的UNKNOWN证据内容，但未发现Agent不可用、证据不足的独立异常状态夹具，也未发现来源撤权/撤销状态处理。上述负例尚未得到验证，需补充可操作负例或明确列为原型范围外并由Owner裁决，不能假定已通过。
 - **本轮视口与操作结果：** 桌面、平板、390px、320px；焦点—证据联动；墨痕/证据抽屉开合；建议确认；分支/回退/HOME；Agent不可用、证据不足、来源撤权——全部`NOT_RUN`（浏览器未能加载）。
 - **裁决：** R5仍为`IN_PROGRESS / STATIC_VALIDATION_PASS / BROWSER_VALIDATION_NOT_RUN`；G3保持`PENDING`。不进入R6，不修改业务代码，不将源码级核对冒充浏览器证据。
+
+
+### 17.9｜2026-11-30 浏览器通道再次核验与R5阻断责任
+
+本轮按最小断点范围读取PLAN V1.19、CURRENT、PDW-03正式入口及唯一原型；未重读R0—R4基线，未修改原型或业务代码。
+
+- **main基线：** PLAN Blob `ba772c17d3a107ef151ddcf8c537bc32a622de9c`（V1.19）；本入口Blob `3dff211740e50f1daca484182b15e7ad929613fb`；CURRENT Blob `e775fafc96f74567013b23e230d2afe991d74ef6`；唯一原型Blob `93affe3ffe53bc72841cf7f118047ecb6f2cc726`。与本次断点线索一致，未发现原型版本变化。
+- **TinyFish运行器：** 本轮只读检查账户余额，返回可用余额 `-$0.04`；服务明确提示余额补足前新运行不会启动。未调用run_web_automation，未产生run_id或后台任务；未充值、未开启自动充值。
+- **本地浏览器执行环境：** 当前执行容器存在Chromium（`/usr/bin/chromium`）和Python Playwright安装，但对GitHub Raw原型URL的网络探测返回DNS错误 `Could not resolve host: raw.githubusercontent.com`。页面未加载，未产生浏览器渲染、截图、DOM或交互证据。此前用户环境的 `ERR_BLOCKED_BY_ADMINISTRATOR` 仍是独立的历史阻断证据，不与本轮DNS错误混为一谈。
+- **替代通道：** 当前可发现Vercel Sandbox Desktop真实桌面/浏览器工具，但创建新桌面会产生团队计费。本轮未在未取得费用授权的情况下创建付费桌面。
+- **通道裁决：** TinyFish为`BLOCKED`（余额不足）；本地Chromium/Playwright页面访问为`BLOCKED`（DNS不可达）；Vercel Sandbox Desktop为`NOT_RUN`（需Owner确认是否授权团队计费）。这些均是执行环境阻断，不是原型运行FAIL。
+- **视口验收：** 桌面宽屏、平板、390px手机、320px窄屏均为`NOT_RUN`；没有截图或实际视口运行证据。
+- **核心交互A—E：** 舞台焦点/证据同步、墨痕与证据抽屉独立开合、建议确认与取消、探索分支/回退/HOME锚点、Agent不可用/证据不足/来源撤权/历史关系未证等，均为`NOT_RUN`。已有源码级风险点只作待测定位，不计运行结果。
+- **R5与G3裁决：** R5继续`IN_PROGRESS`，浏览器验收`BLOCKED`，尚未达到R5关闭条件；G3继续`PENDING`。不进入R6/R7，不修改HTML，不修改PLAN阶段门。
+- **Owner恢复动作：** 其一，为TinyFish补足余额后由执行方再启动真实浏览器运行；其二，明确授权创建Vercel Sandbox Desktop并承担团队计费。恢复后必须先确认原型可实际加载，再按四类视口及A—E逐项执行，保存截图/运行日志和复测证据。
+- **下一步唯一任务：** Owner提供一个可用且获授权的真实浏览器运行通道；在此之前保持R5/G3状态，不以静态检查替代验收。
