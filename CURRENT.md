@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-03已正式关闭；PDW-04 R0/R1完成、R2已通过Owner审核收口、R3已完成并等待Owner审核；R4/R5未启动）  
+> 当前核验日期：2026-11-30（PDW-03已正式关闭；PDW-04 R0/R1/R2完成，R3-S1至R3-S4已完成并自检收口；R4/R5未启动；Admin原型与生产工程未启动）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -53,7 +53,7 @@
 - **生产缺口：** 全局MohenHost/ContextEnvelope、Candidate服务、完整Focus/Transition/Trail/Branch持久化、焦点证据原子同步、幂等receipt、恢复checkpoint及HOME生产return anchor尚未实现或验证；既有Jinze Runtime/四类意图不等同开放式探索导演。
 - **NOT_RUN：** 本轮未运行Vitest/Playwright、新增23项验收用例、真实浏览器、多视口、键盘/读屏、真实Agent、数据库/RLS/权利及端到端。未把这些标记为PASS。
 - **PDW-03关闭批次工程边界（历史记录）：** 当时未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格，且未启动PDW-04/05；PDW-04随后已按PLAN顺序启动R0/R1，当前状态见下方PDW-04条目。
-- **PDW-04 Admin：** `R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING / R4_NOT_STARTED / R5_NOT_STARTED / IMPLEMENTATION_NOT_STARTED`。R2已完成并经Owner审核签收；R3正式报告 `tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md` 已提交main，完成九工作区功能盘查、整体信息架构、三域功能架构、机器/人工治理组织、角色权限矩阵、六条治理路径及可视化信息需求。R3仅完成信息架构设计，不含HTML原型或工程施工；真实浏览器、数据库/RLS及生产端到端仍NOT_RUN/NOT_VERIFIED。唯一正式入口见 `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md` §16。
+- **PDW-04 Admin：** `R3-S1_COMPLETED / R3-S2_COMPLETED / R3-S3_COMPLETED / R3-S4_COMPLETED / R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_NOT_REQUIRED / R4_NOT_STARTED / R5_NOT_STARTED / IMPLEMENTATION_NOT_STARTED`。唯一正式设计文档 `tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md` 已更新至V0.5，R3-S4提交 `052df6ebee3a7b451261ac8cd105acdad4baa6b6`，Blob SHA `bb652253a93566c1c7343a83430e3a824d9c5d08`。R2/S1/S2/S3成果已整合；八个一级工作区、六条治理路径、四类唯一主队列、Owner/Agent单人运营、Owner自创作品发布责任确认、普通用户与治理Grant分离、PDW-00至PDW-03继承及工程差距均已完成自检。R3完成仅表示治理信息架构与功能组织设计收口，不代表PDW-04完整工作包关闭；R4/R5、Admin HTML原型及生产工程均未启动。浏览器、数据库/RLS、真实Agent和生产端到端仍NOT_RUN/NOT_VERIFIED。唯一正式入口见 `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md` §17。
 - **PDW-05个人空间：** `NOT_STARTED`。依赖PDW-04 CLOSED / OWNER_APPROVED，继续等待。
 ## 2. PDW统一施工阶段门与M5独立边界
 
@@ -73,11 +73,11 @@
 
 ## 4. 下一步唯一任务
 
-**当前工作包：PDW-04｜Admin完整治理工作面设计（R0/R1已完成，等待Owner确认）。**
+**当前状态：PDW-04 R3治理信息架构阶段已正式完成并停止。** 后续R4/R5不自动启动，须由Owner依据PLAN V1.19 §6及PDW-04正式入口另行授权。
 
 - PDW-03已正式关闭；技术自检和Owner职责校准见唯一入口§17.21及R6/R7报告§16。
-- R0/R1静态基线已继承；R2已完成并提交正式报告。R2已完成Owner审核与自检收口。当前无自动后续任务；只有Owner另行明确授权后才可启动R3。
-- PDW-04签收后才可启动PDW-05；全部PDW-00至PDW-05逐包签收后才进入阶段B全局工程交接审查，阶段C仍须另行取得Owner统一施工授权。
+- R2及R3-S1至R3-S4均已按各自阶段完成；R3-S4仅整合设计文档与正式入口/CURRENT状态索引，没有启动视觉原型或生产工程。
+- PDW-04完整工作包仍需按PLAN要求完成后续R4/R5及Owner相应阶段门；PDW-05继续等待PDW-04完整工作包关闭/Owner批准。全部PDW-00至PDW-05逐包签收后才进入阶段B全局工程交接审查，阶段C仍须另行取得Owner统一施工授权。
 - M5既有业务合同及必要阻断修复继续按其原授权执行；本次PDW-03不改变其范围。
 ## 5. 既有历史审计入口
 
