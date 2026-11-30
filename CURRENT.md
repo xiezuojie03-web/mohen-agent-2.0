@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-00—PDW-04均已正式关闭；PDW-05 R0已由Owner审核认可，R1个人空间产品体验架构设计已交付，当前等待Owner审核；R2未启动；阶段B/C未启动）  
+> 当前核验日期：2026-11-30（PDW-00—PDW-04均已正式关闭；PDW-05 R0/R1已完成并获Owner认可；R2交互模型与数据对象边界设计已交付，等待Owner审核；后续阶段未启动；阶段B/C未启动）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -73,16 +73,18 @@
 
 ## 4. 下一步唯一任务
 
-**PDW-05 R1已完成并提交，当前唯一下一步是Owner审核R1报告与正式入口。**
+**PDW-05 R2已完成并提交，当前唯一下一步是Owner审核R2报告。**
 
-- R1报告：`tasks/implementation/PDW/PDW-05_R1_个人空间产品体验架构设计报告_V0.1.md`。
-- R0报告：`tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md`，Owner已审核认可。
-- PDW-05正式入口：`tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md` V0.2。
-- 当前状态：`R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED`；R2未启动。
-- R1限制：按Owner指令未制作HTML原型；未设计详细Schema/API/RLS；浏览器、数据库/RLS、Agent Runtime和生产端到端未运行验证。
-- R1已完成：个人空间定位、兴趣脉络/继续体验/探索成长三主轴、游戏化机制建议、五区IA、跨模块关系、全局墨痕与权限映射、10条用户旅程、响应式原则和差距登记。
-- **停止点：** 等待Owner审核R1并签收或提出修订。不得自动启动R2；不得越过PLAN V1.19 §6阶段B/C门禁。
-- 本轮未修改生产UI/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署或生产数据。
+- R0报告：`tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md`，Owner已认可。
+- R1报告：`tasks/implementation/PDW/PDW-05_R1_个人空间产品体验架构设计报告_V0.1.md`，Owner已审核通过。
+- R2报告：`tasks/implementation/PDW/PDW-05_R2_个人空间交互模型与数据对象边界设计报告_V0.1.md`。
+- PDW-05正式入口：`tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md` V0.3。
+- R2报告创建提交：`b9af7d4dc48ff293f73ba83a3a2a271c349d587c`；正式入口和本CURRENT/progress随后同步提交，最终SHA以回读记录为准。
+- R2交付：五区交互模型、兴趣脉络对象与生命周期、跨模块恢复/Checkpoint、个人探索旅程与成长成就、资料隐私与授权、A—H八类数据对象、跨模块关系图、角色/Agent权限矩阵、九类状态机、异常恢复规则及工程映射。
+- R2限制：数据库/RLS、真实浏览器、Agent Runtime、跨模块恢复和生产端到端均未运行验证；本轮未制作HTML原型、未设计详细Schema/API/RLS、未修改生产代码/数据/权限。
+- 关键工程差距：EXP会话访问辅助当前允许Operator跨所有者访问；个人空间不得继承该默认授权。WATCH进度API存在，但WatchGallery接线未确认。详见R2报告§13。
+- **停止点：** 等待Owner审核R2并决定是否授权下一阶段。不得自动启动原型阶段、阶段B或阶段C。
+- PDW-00至PDW-05全部逐包完成并签收后，仍须按PLAN V1.19 §6完成阶段B全平台统一工程交接审查；阶段C须Owner签署统一实施基线并另行授权。
 
 ## 5. 既有历史审计入口
 
