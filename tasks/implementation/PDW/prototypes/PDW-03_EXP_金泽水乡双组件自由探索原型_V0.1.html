@@ -130,10 +130,10 @@ button,input{font:inherit}button{cursor:pointer}a{color:var(--pine);text-decorat
 <button class="mohen-mark" id="mohenMark" type="button" aria-label="打开全局墨痕" onclick="toggleMohen(true)">墨<span class="dot"></span></button>
 <div class="panel-backdrop" id="panelBackdrop" onclick="toggleMohen(false)"></div>
 <aside class="mohen-panel" id="mohenPanel" aria-label="全局墨痕面板" aria-hidden="true">
-  <div class="panel-head"><div class="panel-brand"><span class="panel-seal">墨</span><div><strong>墨痕 · 全局智能伙伴</strong><small>全局视野优先 · EXP只是当前情境</small></div></div><button class="iconbtn" type="button" aria-label="关闭墨痕面板" onclick="toggleMohen(false)">×</button></div>
+  <div class="panel-head"><div class="panel-brand"><span class="panel-seal">墨</span><div><strong>墨痕 · 全局智能伙伴</strong><small>全局视野优先 · EXP只是当前情境</small></div></div><div style="display:flex;align-items:center;gap:9px"><button class="softbtn" style="padding:6px 8px;font-size:9px" id="muteBtn" type="button" onclick="toggleMute()">静音提示</button><button class="iconbtn" type="button" aria-label="关闭墨痕面板" onclick="toggleMohen(false)">×</button></div></div>
   <div class="global-context"><b>全局视野 / 当前情境</b><p>从历史文化中发现与当下生活的连接；当前EXP问题是“桥、水与寺的关系能被证明到哪一步”。</p><span class="context-chip" id="contextChip">当前情境：金泽 · 万安桥</span></div>
   <div class="messages" id="messages"><div class="msg agent">我先保留一个重要边界：两座桥跨越同一水道的关系有来源支持；颐浩寺与桥的历史功能关联，目前没有证据。你可以从桥、水、寺或这条未知关系继续。<small>原型预置回应 · 非真实Agent调用</small></div></div>
-  <div class="suggestions"><button onclick="askMohen('两座桥与水道的关系有哪些证据？')">桥与水的证据</button><button onclick="askMohen('颐浩寺和普济桥以前有功能联系吗？')">寺与桥是否有关</button><button onclick="askMohen('为什么不能画出古河道地图？')">为什么不画古地图</button></div>
+  <div class="suggestions"><button onclick="askMohen('两座桥与水道的关系有哪些证据？')">桥与水的证据</button><button onclick="askMohen('颐浩寺和普济桥以前有功能联系吗？')">寺与桥是否有关</button><button onclick="askMohen('为什么不能画出古河道地图？')">为什么不画古地图</button><button onclick="applyStageSuggestion('water')">把桥—水关系放入舞台</button></div>
   <form class="panel-input" id="askForm"><input id="askInput" autocomplete="off" placeholder="继续提问，或改变探索方向…" aria-label="向墨痕提问"><button type="submit">发送</button></form>
 </aside>
 <div class="evidence-backdrop" id="evidenceBackdrop" onclick="closeEvidence()"></div>
@@ -157,7 +157,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:var(--pine);text-decorat
     water:{title:"金泽塘 / 水道关系",stage:"两座桥跨越同一水道，但水道名称仍有异文",subtitle:"可以表达有据的关系拓扑，不能绘制未经证实的历史河线。",copy:"青浦区政府来源记载两桥跨金泽塘；青浦博物馆/地方志材料出现“市河”，上海图书馆地名志万安桥条出现“秀州塘”。名称差异并列保留。",surface:"RELATIONAL SPACE",note:"本切片没有可用历史河道几何；不画河道线，不给历史坐标。",status:'<span class="status">跨水道关系有据</span><span class="status limited">名称冲突保留</span>'},
     unknown:{title:"寺与桥：历史功能关系未证",stage:"把未知保留下来，也是一次发现",subtitle:"今天的空间邻近不等于历史上的功能联系。",copy:"现有材料只支持颐浩寺遗址与普济桥今天同街/邻近的E2关联。尚未找到前现代文献证明寺与桥存在历史功能联系；不能把同一POI或当前距离升级为历史事实。",surface:"UNKNOWN / EVIDENCE GAP",note:"下一步研究线索：地方志寺观、津梁卷及寺志原文；本原型不虚构答案。",status:'<span class="status unknown">UNKNOWN</span><span class="status limited">当前关联 E2</span>'}
   };
-  var state={focus:"wanan",trail:["从今天进入","桥与水"],branch:"主线",muted:false,history:["从今天进入","桥与水","万安桥"]};
+  var state={focus:"wanan",trail:["从今天进入","桥与水"],branch:"主线",branchKey:"main",muted:false,history:["从今天进入","桥与水","万安桥"]};
   function el(id){return document.getElementById(id)}
   window.toast=function(msg){var t=el("toast");t.textContent=msg;t.classList.add("show");clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(function(){t.classList.remove("show")},2200)};
   window.setFocus=function(key){if(!focusData[key])return;state.focus=key;var d=focusData[key];el("stageTitle").textContent=d.stage;el("stageSubtitle").textContent=d.subtitle;el("focusTitle").textContent=d.title;el("focusCopy").textContent=d.copy;el("surfaceLabel").textContent=d.surface;el("focusNote").textContent=d.note;el("focusStatus").innerHTML=d.status;el("contextChip").textContent="当前情境：金泽 · "+d.title;
@@ -165,13 +165,15 @@ button,input{font:inherit}button{cursor:pointer}a{color:var(--pine);text-decorat
     var target=key==="wanan"?"nodeWan":key==="puji"?"nodePu":key==="temple"?"nodeTemple":null;if(target){el(target).classList.add("active");el(target).setAttribute("aria-pressed","true")}
     el("path2").textContent=d.title;el("path2").classList.add("current");if(state.history[state.history.length-1]!==d.title)state.history.push(d.title);toast("舞台焦点已切换；探索路径保留。");
   };
-  window.chooseBranch=function(key){state.branch=key==="water"?"桥与水分支":key==="temple"?"寺与人物分支":"未证关系分支";el("branchLabel").textContent=state.branch;setFocus(key==="water"?"water":key==="temple"?"temple":"unknown");toast("已另开探索分支；原主线仍保留。")};
+  window.chooseBranch=function(key){state.branchKey=key;state.branch=key==="water"?"桥与水分支":key==="temple"?"寺与人物分支":"未证关系分支";el("branchLabel").textContent=state.branch+" · 主线保留";setFocus(key==="water"?"water":key==="temple"?"temple":"unknown");toast("已另开探索分支；原主线仍保留。")};
   window.goPath=function(i){if(i===0){state.branch="主线";el("branchLabel").textContent="主线 · 可另开分支";setFocus("wanan")}else if(i===1){setFocus("water")}else{toast("当前焦点已保留。")}};
   window.goHome=function(){toast("原型模拟：HOME返回锚点已保留；真实跨页恢复未连接。")};
   window.openEvidence=function(kind){var title=kind==="temple-bridge"?"寺与桥：为什么目前仍是未知？":kind==="focus"?"当前焦点的证据与限制":"金泽主题：来源与认识边界";el("evidenceTitle").textContent=title;el("evidenceIntro").textContent="当前焦点："+focusData[state.focus].title+"。证据回查只支持其明确主张，不自动证明其他关系。";el("evidenceDrawer").classList.add("open");el("evidenceDrawer").setAttribute("aria-hidden","false");el("evidenceBackdrop").classList.add("show");if(window.matchMedia("(max-width:640px)").matches)toggleMohen(false)};
   window.closeEvidence=function(){el("evidenceDrawer").classList.remove("open");el("evidenceDrawer").setAttribute("aria-hidden","true");el("evidenceBackdrop").classList.remove("show")};
   window.toggleMohen=function(open){var panel=el("mohenPanel"),back=el("panelBackdrop");if(open){panel.classList.add("open");panel.setAttribute("aria-hidden","false");back.classList.add("show");if(window.matchMedia("(max-width:640px)").matches)closeEvidence();setTimeout(function(){el("askInput").focus()},80)}else{panel.classList.remove("open");panel.setAttribute("aria-hidden","true");back.classList.remove("show")}};
   window.askMohen=function(q){toggleMohen(true);el("askInput").value=q;sendQuestion(q)};
+  window.applyStageSuggestion=function(key){if(key==="water")chooseBranch("water");toggleMohen(false);toast("已按你的确认把建议转为舞台焦点；墨痕没有自动改动舞台。")};
+  window.toggleMute=function(){state.muted=!state.muted;el("muteBtn").textContent=state.muted?"恢复提示":"静音提示";toast(state.muted?"主动提示已静音；主动提问仍可用。":"主动提示已恢复。")};
   function reply(q){if(/寺.*桥|桥.*寺|功能联系|关系/.test(q))return "目前不能证明颐浩寺与普济桥在历史上存在功能联系。现有材料只能支持今天的同街/邻近关联（E2），不能把当代POI关系升级成历史事实。你可以把它保留为研究问题，下一步查地方志寺观、津梁卷或寺志原文。";
     if(/河|水道|金泽塘|地图|河道/.test(q))return "两座桥跨越同一水道的关系有官方资料支持；但水道名称存在“金泽塘 / 市河 / 秀州塘”异文，历史河线几何没有来源。现在可以展示关系拓扑，不能画古河道或标历史坐标。";
     if(/1265|1267|年代|时间/.test(q))return "青浦区文旅资料将普济桥建造年代记为1267年；Wikimedia Commons图片说明出现1265年，但同一说明把咸淳标作北宋，内部有矛盾。原型保留这条异文，不替用户静默裁决。";
