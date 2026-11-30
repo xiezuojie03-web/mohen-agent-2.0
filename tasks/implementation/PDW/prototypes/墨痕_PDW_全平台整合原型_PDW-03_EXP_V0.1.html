@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f8f4"><title>墨痕｜PDW-00—PDW-03 全平台整合原型 · EXP动态舞台 V0.2</title>
+<meta name="theme-color" content="#f7f8f4"><title>墨痕｜PDW-00—PDW-03 全平台整合原型 · EXP沉浸式视觉舞台 V0.3</title>
 <style>
 :root{color-scheme:light;--paper:#f7f8f4;--surface:#fffefa;--surface2:#eef3ef;--ink:#203b39;--ink2:#49625d;--muted:#71817b;--line:#dce5de;--teal:#2c665e;--teal2:#e3eee8;--deep:#174640;--gold:#b49a70;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--shadow:0 18px 54px #193e351c}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans)}button,input{font:inherit}button,a{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #78a99a;outline-offset:3px}
@@ -186,6 +186,63 @@
  #studioWorkspace .p2-visual-card{padding:10px}
 }
 
+
+/* PDW-03 V0.3 · stage-first immersive exploration; scoped to EXP only */
+#expWorkspace{height:100%;min-height:0;display:flex;flex-direction:column;background:linear-gradient(145deg,#f7f8f4 0%,#eef3ec 55%,#e7efea 100%);color:#203b39;overflow:hidden}
+#expWorkspace .exp-topline{flex:0 0 auto}
+#expWorkspace .exp-workarea{flex:1;min-height:0;padding:clamp(8px,1.1vw,16px) clamp(10px,1.5vw,22px) 12px;display:flex}
+#expWorkspace .exp-stage{width:100%;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;border:1px solid #d9e4dc;border-radius:22px;background:rgba(255,254,250,.82);box-shadow:0 14px 44px rgba(33,67,54,.08);overflow:hidden}
+#expWorkspace .exp-stage-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px clamp(14px,2vw,28px);border-bottom:1px solid #e1e9e2;background:rgba(255,254,250,.9)}
+#expWorkspace .exp-stage-heading{min-width:0}
+#expWorkspace .exp-stage-heading small{display:block;color:#6d8778;font-size:10px;letter-spacing:.12em}
+#expWorkspace .exp-stage-heading h1{margin:3px 0 0;font:600 clamp(17px,1.8vw,23px)/1.35 'Songti SC','Noto Serif SC',serif;color:#24483e}
+#expWorkspace .exp-stage-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+#expWorkspace .exp-evidence-trigger{border:1px solid #cbdcd0;border-radius:18px;background:#f7faf6;color:#426653;padding:8px 13px;font-size:11px}
+#expWorkspace .exp-stage-content{flex:1;min-height:0;overflow:hidden;padding:0}
+#expWorkspace .exp-dynamic-stage{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
+#expWorkspace .exp-world{min-height:100%;display:flex;flex-direction:column;gap:0;background:#f7f8f2}
+#expWorkspace .exp-world-hero{position:relative;min-height:430px;flex:1 0 430px;overflow:hidden;background:linear-gradient(135deg,#eaf1e9 0%,#dfece3 46%,#f4f0e4 100%);isolation:isolate}
+#expWorkspace .exp-world-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 18%,rgba(255,255,255,.82),transparent 42%),linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.12));z-index:1;pointer-events:none}
+#expWorkspace .exp-world-art{position:absolute;inset:0;z-index:0}
+#expWorkspace .exp-world-art svg{width:100%;height:100%;display:block}
+#expWorkspace .exp-world-hotspots{position:absolute;inset:0;z-index:3;pointer-events:none}
+#expWorkspace .exp-hotspot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:1px solid rgba(255,255,255,.92);border-radius:999px;padding:8px 13px;background:rgba(255,254,249,.94);color:#315b49;box-shadow:0 5px 18px rgba(33,67,54,.16);font:600 12px/1.2 'Microsoft YaHei',sans-serif;white-space:nowrap;backdrop-filter:blur(8px);transition:transform .2s,background .2s}
+#expWorkspace .exp-hotspot:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#4d8767;margin-right:7px;vertical-align:1px}
+#expWorkspace .exp-hotspot[aria-current="true"]{background:#174c42;color:#fff;transform:translate(-50%,-50%) scale(1.06);box-shadow:0 8px 24px rgba(20,69,58,.25)}
+#expWorkspace .exp-hotspot[aria-current="true"]:before{background:#dce9c9}
+#expWorkspace .exp-world-caption{position:absolute;z-index:4;left:clamp(16px,2.4vw,34px);bottom:clamp(16px,2.5vw,34px);width:min(390px,42%);padding:17px 19px;border:1px solid rgba(255,255,255,.88);border-radius:17px;background:rgba(255,254,249,.9);box-shadow:0 10px 30px rgba(34,65,54,.12);backdrop-filter:blur(14px)}
+#expWorkspace .exp-world-caption small{display:block;color:#7c8f7e;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+#expWorkspace .exp-world-caption h2{font:600 clamp(20px,2vw,27px)/1.35 'Songti SC','Noto Serif SC',serif;color:#23483d;margin:6px 0}
+#expWorkspace .exp-world-caption p{font-size:12px;line-height:1.75;color:#5f7168;margin:0}
+#expWorkspace .exp-world-objects{position:absolute;z-index:4;right:clamp(14px,2vw,28px);top:clamp(14px,2vw,28px);width:min(390px,38%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#expWorkspace .exp-world-object{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:15px;background:rgba(255,254,249,.94);box-shadow:0 8px 24px rgba(34,65,54,.13);cursor:pointer;text-align:left;padding:0;color:#294a3e}
+#expWorkspace .exp-world-object img{display:block;width:100%;height:112px;object-fit:cover;background:#dce7df}
+#expWorkspace .exp-world-object span{display:block;padding:8px 10px 9px;font-size:11px;font-weight:650}
+#expWorkspace .exp-world-object small{display:block;padding:0 10px 8px;font-size:9px;color:#7c8d82;font-weight:400}
+#expWorkspace .exp-world-object.single{grid-column:1/-1;max-width:330px;margin-left:auto}
+#expWorkspace .exp-world-object.single img{height:190px}
+#expWorkspace .exp-world-unknown{position:absolute;z-index:4;right:clamp(14px,2vw,28px);top:clamp(14px,2vw,28px);width:min(350px,36%);padding:18px;border:1px dashed #9bb6a4;border-radius:16px;background:rgba(250,251,245,.9);color:#456353;box-shadow:0 8px 22px rgba(34,65,54,.08)}
+#expWorkspace .exp-world-unknown strong{display:block;font:600 19px 'Songti SC','Noto Serif SC',serif;margin-bottom:8px}
+#expWorkspace .exp-world-unknown p{font-size:11px;line-height:1.8;margin:0;color:#68796f}
+#expWorkspace .exp-world-bottom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:16px;padding:14px clamp(14px,2vw,28px);background:#fffefa;border-top:1px solid #e2e9e1}
+#expWorkspace .exp-world-time-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#678071;font-size:10px;letter-spacing:.08em}
+#expWorkspace .exp-world-time-label strong{color:#315846;font-size:11px;letter-spacing:0}
+#expWorkspace .exp-time-nodes{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin}
+#expWorkspace .exp-time-node{flex:0 0 auto;border:1px solid #dbe5dc;border-radius:18px;background:#f7f9f4;color:#607568;padding:7px 11px;font-size:10px;white-space:nowrap}
+#expWorkspace .exp-time-node[aria-pressed="true"]{background:#e3eee5;border-color:#8eae98;color:#285442;font-weight:700}
+#expWorkspace .exp-world-time-detail{font-size:10px;line-height:1.65;color:#718177;margin-top:4px}
+#expWorkspace .exp-world-discover{border-left:1px solid #e2e9e1;padding-left:16px;min-width:0}
+#expWorkspace .exp-world-discover small{display:block;font-size:9px;letter-spacing:.14em;color:#849388;margin-bottom:7px}
+#expWorkspace .exp-world-discover-list{display:flex;flex-wrap:wrap;gap:7px}
+#expWorkspace .exp-world-discover-list button{border:1px solid #d9e5db;border-radius:18px;background:#f9faf6;color:#426451;padding:7px 10px;font-size:10px}
+#expWorkspace .exp-world-discover-list button:hover{background:#e8f0e8}
+#expWorkspace .exp-path-controls{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+#expWorkspace .exp-stage-foot{flex:0 0 auto;background:#f7f8f3;border-top:1px solid #e1e9e1;padding:9px clamp(12px,1.8vw,22px)}
+#expWorkspace .exp-stage-foot-note{font-size:9px;color:#849187}
+#expWorkspace .exp-evidence-drawer{z-index:30;max-height:min(76%,680px);box-shadow:0 18px 48px rgba(22,58,45,.18)}
+@media(max-width:900px){#expWorkspace .exp-world-hero{min-height:400px;flex-basis:400px}#expWorkspace .exp-world-caption{width:min(350px,48%)}#expWorkspace .exp-world-objects{width:min(330px,42%)}#expWorkspace .exp-world-object img{height:90px}#expWorkspace .exp-world-object.single img{height:145px}}
+@media(max-width:680px){#expWorkspace .exp-topline{padding:8px 12px}#expWorkspace .exp-workarea{padding:6px 7px 8px}#expWorkspace .exp-stage{border-radius:15px}#expWorkspace .exp-stage-head{padding:9px 12px;gap:8px}#expWorkspace .exp-stage-heading h1{font-size:16px}#expWorkspace .exp-evidence-trigger{font-size:10px;padding:7px 9px}#expWorkspace .exp-world-hero{min-height:520px;flex-basis:520px}#expWorkspace .exp-world-caption{left:12px;right:12px;bottom:12px;width:auto;padding:12px 14px}#expWorkspace .exp-world-caption h2{font-size:20px}#expWorkspace .exp-world-caption p{font-size:11px}#expWorkspace .exp-world-objects{top:12px;left:12px;right:12px;width:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#expWorkspace .exp-world-object img{height:88px}#expWorkspace .exp-world-object.single{max-width:none}#expWorkspace .exp-world-object.single img{height:145px}#expWorkspace .exp-world-unknown{top:12px;left:12px;right:12px;width:auto;padding:13px}#expWorkspace .exp-world-bottom{grid-template-columns:1fr;gap:10px;padding:10px 12px}#expWorkspace .exp-world-discover{border-left:0;border-top:1px solid #e5ebe4;padding:9px 0 0}#expWorkspace .exp-stage-foot{padding:8px 10px}#expWorkspace .exp-stage-foot-note{display:none}#expWorkspace .exp-path-nav{max-width:100%;overflow-x:auto}}
+@media(max-width:360px){#expWorkspace .exp-world-hero{min-height:555px;flex-basis:555px}#expWorkspace .exp-hotspot{font-size:10px;padding:7px 9px}#expWorkspace .exp-world-object img{height:78px}#expWorkspace .exp-world-object span{font-size:10px;padding:6px 7px}#expWorkspace .exp-world-caption h2{font-size:18px}}
 </style>
 <style id="pdw02-studio-integration">
 
@@ -627,20 +684,14 @@ body.studio-agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) 
 
 <section id="expWorkspace" aria-label="EXP历史文化探索工作面">
  <header class="exp-topline">
-  <div class="exp-identity"><span class="exp-mark">探</span><div><strong>探索现场</strong><small>MOHEN · DYNAMIC EXPLORATION / V0.2</small></div></div>
+  <div class="exp-identity"><span class="exp-mark">探</span><div><strong>探索现场</strong><small>MOHEN · DYNAMIC EXPLORATION / V0.3</small></div></div>
   <div class="exp-top-actions"><span class="exp-state" id="expOriginLabel">起点：自由探索</span><button class="exp-tool-btn" type="button" id="expReturnOrigin">返回来处</button></div>
  </header>
  <div class="exp-workarea">
   <section class="exp-stage" aria-label="持续探索视觉舞台">
    <header class="exp-stage-head">
     <div class="exp-stage-heading"><small id="expStageKicker">金泽水乡 · 当前探索对象</small><h1 id="expStageTitle">从两座宋桥、一处寺址与水道关系理解金泽</h1></div>
-    <div class="exp-stage-tools" role="group" aria-label="探索布局">
-     <span class="exp-layout-label" style="font-size:9px;color:#87958d">视域</span><button class="exp-tool-btn" type="button" id="expOpenEvidence">回查依据</button>
-     <button class="exp-layout-btn" type="button" data-exp-layout="L-ALL" aria-pressed="true">全览</button>
-     <button class="exp-layout-btn" type="button" data-exp-layout="L-WM" aria-pressed="false">舞台＋墨痕</button>
-     <button class="exp-layout-btn" type="button" data-exp-layout="L-WE" aria-pressed="false">舞台＋证据</button>
-     <button class="exp-layout-btn" type="button" data-exp-layout="L-W" aria-pressed="false">仅舞台</button>
-    </div>
+    <div class="exp-stage-tools"><button class="exp-tool-btn exp-evidence-trigger" type="button" id="expOpenEvidence" aria-controls="expEvidenceDrawer">依据与原件 <span aria-hidden="true">↗</span></button></div>
    </header>
    <div class="exp-stage-content"><div class="exp-dynamic-stage" id="expDynamicStage" aria-live="polite"></div></div><footer class="exp-stage-foot"><div class="exp-path-controls"><button type="button" class="exp-path-back" id="expBackButton" data-exp-back disabled>上一步</button><nav class="exp-path-nav" id="expTrailNav" aria-label="当前探索路径"></nav><button type="button" class="exp-path-root" id="expRootButton" data-exp-root>回到起点</button></div><nav class="exp-branch-nav" id="expBranchNav" aria-label="探索分支"></nav><span id="expTrailLabel" hidden></span><strong id="expSessionLabel" hidden>EXP-金泽水乡 · 探索中</strong><span class="exp-stage-foot-note">同一探索会话 · 舞台随对象与问题变化</span></footer>
    <aside class="exp-evidence-drawer" id="expEvidenceDrawer" aria-label="当前焦点证据面板" aria-hidden="true"><div class="exp-evidence-head"><div><small>EXP · EVIDENCE</small><strong>当前对象的依据与边界</strong></div><button type="button" id="expEvidenceClose" aria-label="关闭证据面板">×</button></div><div id="expEvidenceContent"></div></aside>
@@ -1460,4 +1511,31 @@ p2RenderStage();
 
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.dataset.surface==='explore'&&$('expEvidenceDrawer').classList.contains('is-open')){expEvidenceOpen(false);expSyncLayout();return;}if($('agentPanel').classList.contains('open')){$('agentPanel').classList.remove('open');if(document.body.dataset.surface==='explore')expSyncLayout();return;}$('agentHint').classList.remove('open');if($('expOverlay').classList.contains('open'))closeExp(true)}});
-</script></body></html>
+</script><script>
+/* PDW-03 V0.3 · dynamic object-led world stage */
+function expWorldSvg(){return `<svg viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" role="img" aria-label="金泽水乡关系空间示意，不是历史地图或精确测绘"><defs><linearGradient id="pdwRiver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb8b0"/><stop offset=".55" stop-color="#6f9e98"/><stop offset="1" stop-color="#a7c8bc"/></linearGradient><linearGradient id="pdwLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edda"/><stop offset="1" stop-color="#d7e4d4"/></linearGradient><filter id="pdwSoft"><feGaussianBlur stdDeviation="18"/></filter></defs><rect width="1200" height="650" fill="#e8efe4"/><ellipse cx="170" cy="130" rx="260" ry="130" fill="#fffefa" opacity=".52" filter="url(#pdwSoft)"/><path d="M0 0H1200V650H0Z" fill="url(#pdwLand)"/><path d="M-70 390C120 280 235 330 360 390S610 520 780 420 1040 270 1280 390V700H-70Z" fill="#c5d8c8" opacity=".78"/><path d="M-50 360C120 255 260 310 390 375S650 500 810 405 1060 270 1260 365" fill="none" stroke="url(#pdwRiver)" stroke-width="150" stroke-linecap="round"/><path d="M-50 360C120 255 260 310 390 375S650 500 810 405 1060 270 1260 365" fill="none" stroke="#d7e8df" stroke-width="2" stroke-dasharray="5 14" opacity=".9"/><g opacity=".9"><path d="M65 135l70-48 75 48v70H65z" fill="#c9bba1"/><path d="M50 139l85-60 90 60-90 15z" fill="#8a9b7d"/><path d="M910 90l76-48 78 48v78H910z" fill="#d1c4aa"/><path d="M894 94l92-62 94 62-94 16z" fill="#8d9e7f"/><path d="M1000 205l58-38 60 38v55h-118z" fill="#c9b99c"/><path d="M988 208l70-48 72 48-72 14z" fill="#84987a"/><path d="M230 70l45-30 46 30v48h-91z" fill="#d5c8ad"/><path d="M220 73l55-39 58 39-58 12z" fill="#94a486"/></g><g fill="#719178" opacity=".78"><circle cx="85" cy="250" r="33"/><circle cx="130" cy="235" r="26"/><circle cx="1080" cy="310" r="35"/><circle cx="1125" cy="295" r="28"/><circle cx="820" cy="115" r="26"/><circle cx="855" cy="100" r="21"/></g><g fill="none" stroke="#f8f5e9" stroke-width="20" stroke-linecap="round" opacity=".95"><path d="M170 325Q255 235 340 335"/><path d="M720 430Q810 325 900 385"/></g><g fill="none" stroke="#6d806e" stroke-width="8"><path d="M170 325Q255 235 340 335"/><path d="M720 430Q810 325 900 385"/></g><g fill="#54765f" font-size="18" font-family="serif"><text x="220" y="220">万安桥 · 对象位置示意</text><text x="755" y="305">普济桥 · 对象位置示意</text><text x="955" y="500">颐浩寺址 · 当代POI线索</text></g><path d="M255 330C450 250 570 520 805 405" stroke="#315d4d" stroke-width="3" stroke-dasharray="7 10" fill="none" opacity=".55"/><text x="42" y="612" fill="#557164" font-size="14" font-family="sans-serif">关系空间示意 · 非历史地图 · 不表达精确河道、距离、坐标或历史位置</text></svg>`}
+function expWorldHotspot(id,label,x,y){return `<button type="button" class="exp-hotspot" style="left:${x}%;top:${y}%" data-exp-focus="${id}" aria-current="${expSession.focus===id?"true":"false"}">${label}</button>`}
+function expWorldPhoto(id,label,url,note,single=false){return `<button type="button" class="exp-world-object ${single?"single":""}" data-exp-focus="${id}"><img src="${expEsc(url)}" alt="${expEsc(label)}当代实景照片" loading="lazy" onerror="this.style.display='none'"><span>${expEsc(label)}</span><small>${expEsc(note)}</small></button>`}
+function expRenderStage(){
+ const id=expSession.focus,d=expFocusData[id]||expFocusData.water,era=expEraData[expSession.era]||expEraData.early;
+ const timeline=Object.entries(expEraData).map(([key,v])=>`<button type="button" class="exp-time-node" data-exp-era="${key}" aria-pressed="${expSession.era===key?"true":"false"}">${expEsc(v.label)}</button>`).join("");
+ const cues=(expCues[id]||expCues.water).map(([label,target])=>`<button type="button" data-exp-focus="${target}">${expEsc(label)} ↗</button>`).join("");
+ let objects="";
+ if(id==="bridge")objects=expWorldPhoto("wanan","万安桥",expImages.wanan,"当代实景 · 建置记录可回查")+expWorldPhoto("puji","普济桥",expImages.puji,"当代实景 · 1265/1267异文");
+ else if(id==="wanan")objects=expWorldPhoto("wanan","万安桥",expImages.wanan,"当代实景 · 景定年间始建",true);
+ else if(id==="puji")objects=expWorldPhoto("puji","普济桥",expImages.puji,"当代实景 · 官方记录1267年",true);
+ else if(id==="temple")objects=expWorldPhoto("temple","颐浩禅寺遗址",expImages.temple,"当代实景 · 1992年中心原址重建",true);
+ else if(id==="life")objects=expWorldPhoto("wanan","万安桥",expImages.wanan,"今天可以走过的桥")+expWorldPhoto("puji","普济桥",expImages.puji,"当代空间观察")+expWorldPhoto("temple","颐浩寺遗址",expImages.temple,"今天的遗址现场");
+ const unknown=id==="unknown"?`<div class="exp-world-unknown"><strong>关系尚未建立</strong><p>今天的同街或复合POI关系，只能说明当代空间共存。现有材料不能证明桥与寺址之间的历史功能联系，也不能补画未证的历史位置。</p></div>`:"";
+ const art=id==="unknown"?`<svg viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" role="img" aria-label="未证关系留白示意"><rect width="1200" height="650" fill="#edf1e8"/><path d="M140 320H1060" stroke="#a9bcae" stroke-width="3" stroke-dasharray="8 14"/><circle cx="260" cy="320" r="92" fill="#dce8dd" stroke="#6e947b" stroke-width="3"/><circle cx="940" cy="320" r="92" fill="#e8e5d7" stroke="#9d9277" stroke-width="3"/><text x="260" y="330" font-size="28" text-anchor="middle" fill="#315b49">桥梁对象</text><text x="940" y="330" font-size="28" text-anchor="middle" fill="#6c604c">寺址对象</text><text x="600" y="285" font-size="20" text-anchor="middle" fill="#8a7e66">历史联系：证据不足</text><text x="600" y="370" font-size="15" text-anchor="middle" fill="#78877d">不以空间相邻替代历史证明</text></svg>`:expWorldSvg();
+ const hotspot=id==="water"?expWorldHotspot("wanan","万安桥",24,48)+expWorldHotspot("puji","普济桥",65,44)+expWorldHotspot("temple","颐浩寺址",82,70)+expWorldHotspot("unknown","未证关系",49,79):id==="bridge"?expWorldHotspot("wanan","万安桥",30,58)+expWorldHotspot("puji","普济桥",70,58)+expWorldHotspot("water","回看水道",50,25):id==="temple"?expWorldHotspot("unknown","命名线索待证",76,68)+expWorldHotspot("life","今天的现场",25,70):id==="unknown"?expWorldHotspot("bridge","回查两桥记录",50,77):expWorldHotspot("water","回到水道关系",50,22)+expWorldHotspot(id==="wanan"?"puji":"wanan",id==="wanan"?"普济桥":"万安桥",76,72);
+ $("expStageKicker").textContent="金泽水乡 · "+d.type+" · "+d.status;$("expStageTitle").textContent=d.title;
+ $("expDynamicStage").innerHTML=`<div class="exp-world"><div class="exp-world-hero"><div class="exp-world-art">${art}</div><div class="exp-world-hotspots">${hotspot}</div>${objects?`<div class="exp-world-objects">${objects}</div>`:""}${unknown}<div class="exp-world-caption"><small>MOHEN · FIELD NOTES / ${expEsc(d.type)}</small><h2>${expEsc(d.title)}</h2><p>${expEsc(d.text)}</p></div></div><div class="exp-world-bottom"><div class="exp-world-time"><div class="exp-world-time-label"><span>时间层 · 在对象内部观察变化</span><strong>${expEsc(era.label)}</strong></div><div class="exp-time-nodes">${timeline}</div><div class="exp-world-time-detail">${expEsc(era.detail)}</div></div><div class="exp-world-discover"><small>从当前对象继续发现</small><div class="exp-world-discover-list">${cues}</div></div></div></div>`;
+ expRenderPath();expRenderEvidence();expSetAgentContext();
+}
+function expSetEra(era){if(!expEraData[era])return;expSession.era=era;expRenderStage();}
+const expEvidenceButton=$("expOpenEvidence");if(expEvidenceButton)expEvidenceButton.addEventListener("click",()=>expEvidenceOpen(true));
+const expEvidenceCloseButton=$("expEvidenceClose");if(expEvidenceCloseButton)expEvidenceCloseButton.addEventListener("click",()=>expEvidenceOpen(false));
+expRenderStage();
+</script>
+</body></html>

@@ -112,3 +112,10 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - **NOT_RUN：** 真实浏览器渲染、桌面/平板/390px/320px多视口、键盘/触屏、真实Agent/ContextEnvelope和生产路由。自动化NOT_RUN不阻断本轮设计原型交付，也不代表运行PASS。
 - **正式状态：** R5_IN_PROGRESS / INTEGRATED_PARENT_SHELL / V0.1_READY_FOR_OWNER_REVIEW / STATIC_DESIGN_CHECK_PASS / G3_PENDING；R6/R7 NOT_STARTED；未授权工程施工。
 - **下一步唯一任务：** Owner在真实浏览器检查唯一原型并集中反馈；执行方按反馈修订后提交G3。正式记录见PDW-03入口§17.12。
+
+ 
+## PDW-03 EXP V0.3更新（2026-11-30）
+- 唯一整合原型路径不变：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；本次在main上将EXP工作面更新为V0.3，保留PDW-02整合父壳、HOME srcdoc、Studio工作面和唯一全局墨痕宿主。
+- 本轮重构移除EXP头部四种视域布局按钮，将对象热点、年代节点、发现线索和当代对象影像组织进同一持续舞台；证据回查继续按当前焦点生成，探索路径/分支/回退继续使用原有会话状态。
+- 本轮只完成源码更新，真实浏览器及多视口验收仍为`NOT_RUN`；G3保持`PENDING`，R5保持`IN_PROGRESS`，不启动R6/R7。
+- 本轮未修改PDW-00全局底座、HOME、Studio、生产业务代码、API、数据库、权限或Agent Runtime。详见PDW-03正式入口§17.15。
