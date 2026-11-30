@@ -2,7 +2,7 @@
 
 > 正式入口 V0.1｜R0 基线核验记录
 >
-> 当前状态：IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_IN_PROGRESS / THEME_SELECTED / PROTOTYPE_V0.2_CREATED / AI_TECHNICAL_REVIEW_PASS / OWNER_EXPERIENCE_REVIEW_PENDING / BROWSER_AUTOMATION_NOT_RUN_NON_BLOCKING / G3_PENDING
+> 当前状态：IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_IN_PROGRESS / THEME_SELECTED / PROTOTYPE_V0.2_WITHDRAWN_FROM_REVIEW / DESIGN_INHERITANCE_REWORK_REQUIRED / R5_IN_PROGRESS / G3_PENDING
 >
 > 目标收口状态：CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED
 >
@@ -1120,3 +1120,47 @@ R4只完成协同合同，不在本阶段提前制作R5唯一完整HTML。R5必�
 - R6/R7：NOT_STARTED；不得提前启动。PDW统一工程交接授权仍未取得。
 
 **下一步唯一任务：** Owner直接打开GitHub main上的唯一HTML原型进行体验验收，集中反馈需要修改之处；执行方据此在同一路径修订并复核，再提交G3。
+
+### 17.11｜2026-11-30 Owner指出继承链与EXP形态偏差：V0.2撤回验收、R5设计返工
+
+Owner对V0.2原型提出两项正式否定意见：①原型没有在PDW-00全局底座、PDW-01 HOME、PDW-02 Studio已签收成果上连续继承，尤其全局墨痕没有继承既有宿主和Studio已校准的全局视野优先、情境从属及面板行为；②EXP被做成独立网页式内容页，视觉舞台未作为持续存在的固定主容器，探索变化没有在同一舞台内部发生，舞台与全局墨痕也没有形成CEI规定的协同关系。
+
+**正式裁决：** 撤回§17.10所述V0.2“READY_FOR_OWNER_REVIEW”交付状态。V0.2仅保留为失败迭代的历史记录，不作为R5验收原型、不请求Owner继续验收；此前静态代码检查结果只对该失败原型的源码成立，不证明设计合同满足。R5仍为IN_PROGRESS，G3保持PENDING。
+
+**一、对照PLAN V1.19后的强制继承要求**
+
+1. PLAN §6.1.1：PDW-00至PDW-05必须遵循同一全局墨痕主体、统一身份/视觉/状态/情境感知/用户控制及权限边界；EXP、Studio、WATCH的双组件均为“本模式视觉舞台＋全局墨痕体验组件”，不是独立Agent、固定双栏或两个并列常驻面板。
+2. PLAN §6.1.1第4—5层：每个工作包须映射组件继承/新增、交互行为、状态一致性、响应式与可访问性；对已由上位工作包确定的全局规则明确继承，不得重复定义或擅自改写。
+3. PLAN §6.1.2：按PDW-00→01→02→03→04→05唯一顺序推进；PDW-02已签收成果是PDW-03当前输入，不得另起独立页面并行形成第二套全局体验。
+4. CEI-4-4与PDW-03 R0 §2—3：EXP只拥有一个ExplorationSession语义内核；舞台为视觉主位；墨痕HIDDEN/HINT/OPEN与证据CLOSED/PEEK/OPEN/DETAIL独立；焦点、来源、问题、trail和originReturn在布局变化中保持。四种布局L-ALL/L-WM/L-WE/L-W是同一焦点下的可组合视图，不是四张网页或四个模式。
+5. UXD3 §00—03：双组件核心是墨痕叙事与视觉舞台；证据是独立按需辅助域。三域是可组合空间组织，不是永久固定三栏；舞台始终最大，墨痕/证据可隐藏、停靠、浮层或抽屉化；两者都隐藏时舞台扩展占据可用空间。
+6. PDW-02正式入口§14.2、§14.4、§21.3、§31：已签收整合原型将PDW-00外层导航、Footer、移动导航、全局墨痕宿主与HOME V1.8.3 iframe/srcdoc置于同一父级壳；Studio在同一父级stage中作为并列工作面；墨痕只有一个全局入口和面板，Studio仅向其提供局部情境。Studio工作流程本身不移植到EXP。
+
+**二、继承审查发现：R0列入输入，不等于R5实际继承**
+
+| 上位成果 | 已核验的有效基线 | V0.2实际偏差 | 后续处理 |
+|---|---|---|---|
+| PDW-00 V0.9 | 全局导航、Footer、移动导航、唯一全局墨痕入口/面板、视觉Token、三轴状态及全局视野优先 | 自建topbar和局部面板；未复用同一外壳/宿主结构 | 以PDW-00正式合同及PDW-02当前整合父壳为继承基线 |
+| PDW-01 V1.5 / V0.3 | CEI HOME V1.8.3主体、27条策展数据、六种视角、漫游/暂停、HOME→EXP上下文和返回锚点 | 只有文本模拟HOME/JZ-01锚点，没有同一HOME iframe实例及真实设计级交接接口 | 在同一父壳保留HOME srcdoc实例与capture/pause/restore/postMessage接口 |
+| PDW-02 V1.1 / 全平台整合原型V0.2 | PDW-00/01共享外壳；同一全局墨痕；Studio工作面与全局墨痕通过情境输入协同；明亮清润统一视觉Token | 未在同一整合父页面中加入EXP工作面；全局视野、面板呈现和Studio已校准结构未继承 | 以PDW-02整合原型作为当前统一父壳和组件/视觉行为参照；不复制Studio五阶段 |
+| CEI-4-4 / UXD3 | 固定主舞台、双组件协同、证据独立按需、四种可组合布局、同一焦点动态视觉变化 | 页面式纵向内容区；舞台与墨痕各自独立，缺少共同焦点驱动 | 重建EXP固定主舞台及双组件状态/焦点协同 |
+| PDW-03 R3/R4 | 舞台主位、当前焦点、动态表达、证据随焦点、用户主导、未知可见；全局墨痕统一主体/ContextEnvelope/三状态轴 | V0.2实现了局部焦点和证据列表，但未满足共享宿主和舞台容器关系 | 保留R3/R4合同，重新落入正确整合原型结构 |
+
+**三、后续唯一原型的结构裁决**
+
+- 不再以独立EXP HTML作为Owner验收原型。
+- 以PDW-02已签收的全平台整合父级HTML为唯一结构基线，增量加入EXP工作面；同一HTML内保留HOME、EXP、Studio的工作面切换和返回。当前EXP只作为统一导航进入的一个工作面，不另建第二套站点壳。
+- 全局顶部导航、Footer、移动导航、品牌识别、全局墨痕入口/面板及共享Token保持单份、同一来源；HOME V1.8.3 iframe/srcdoc与Studio工作面保持原样，不为EXP重写或复制。
+- EXP舞台采用持续存在的固定容器/稳定视域：舞台外壳、当前焦点和基础控制保持稳定；内部Surface随用户观察、提问、比较、关系/时间/空间/原件切换而更新。禁止以纵向网页滚动串联多个内容章节替代舞台内变化。
+- 墨痕使用同一全局宿主与同一全局视野优先原则；EXP只提交最小ContextEnvelope（当前EXP会话、问题、对象/局部、来源/修订、焦点、当前可用操作和权利状态），不得新建EXP专属墨痕主体或把全局视野降为当前主题聊天。
+- 墨痕建议必须先呈现候选及依据，由用户确认后才改变舞台；用户直接点选舞台对象/关系也可驱动舞台变化，不要求先聊天。
+- 证据为独立按需辅助域，默认关闭；随舞台焦点/具体主张更新，但不成为第三个主体验组件。墨痕和证据开合独立保存；窄屏可物理互斥呈现，但不能互相改写逻辑状态。
+- 不复制Studio五阶段、Project/WorkRevision/交付关口；只继承共享外壳、视觉语言、全局墨痕与响应式行为。
+- 金泽主题内容、来源冲突、未知和当代生活连接继续使用§17.1—17.3的已核验材料边界，不重新编造知识内容。
+
+**四、当前阶段与工作状态**
+
+- R0—R4研究和设计合同继续有效；本次否定的是R5原型实现对上位合同的落实，不推翻已完成研究。
+- R5：`IN_PROGRESS / V0.2_WITHDRAWN_FROM_REVIEW / DESIGN_INHERITANCE_REWORK_REQUIRED`。
+- G3：`PENDING`。不得请求Owner验收V0.2，不得启动R6/R7或阶段B/C。
+- 唯一下一任务：在同一PDW整合父壳内重构EXP固定舞台与全局墨痕双组件协同，完成源码级继承对照和技术自检后，再交Owner体验验收。
