@@ -756,3 +756,9 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **范围保护：** 未修改Admin生产代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未制作Admin原型；未启动PDW-04第二阶段或PDW-05。
 - **当前状态：** R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / OWNER_CONFIRMATION_PENDING / DESIGN_NOT_STARTED / IMPLEMENTATION_NOT_STARTED。
 - **下一步唯一动作：** 等待Owner确认PDW-04入口§8继承判断；未确认前停止，不启动第二阶段。
+
+
+## 2026-11-30｜CURRENT同步文字校正
+
+- 将CURRENT中PDW-03关闭批次的“未启动PDW-04/05”明确标注为PDW-03关闭时的历史事实，避免与当前PDW-04 R0/R1已启动状态产生歧义。
+- 未改变PDW-04阶段状态、继承判断或任何施工授权；唯一当前状态仍为OWNER_CONFIRMATION_PENDING。
