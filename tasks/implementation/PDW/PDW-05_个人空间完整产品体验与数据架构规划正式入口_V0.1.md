@@ -1,12 +1,12 @@
 # 墨痕 PDW-05｜个人空间完整产品体验与数据架构规划正式入口
 
 > 正式入口：PDW-05-20261130-01  
-> 当前版本：V0.2（R1产品体验架构设计已交付，等待Owner审核）  
+> 当前版本：V0.3（R2交互模型与数据对象边界设计已交付，等待Owner审核）  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6  
 > 仓库：xiezuojie03-web/mohen-agent-2.0  
 > 分支：main  
-> 当前阶段：R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED  
-> 工作包状态：PDW-05_IN_PROGRESS（R0已完成；R1已交付；R2未启动）
+> 当前阶段：R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING  
+> 工作包状态：PDW-05_IN_PROGRESS（R0/R1已完成并获Owner认可；R2已交付；后续阶段未启动）
 
 ## 0. 文件职责与权威关系
 
@@ -19,7 +19,7 @@
 - 历史执行证据：追加记录至tasks/implementation/MAB/progress.md。
 - 当前任务状态：同步至根目录CURRENT.md。
 
-PDW-05负责个人空间产品体验、个人数据与知识组织规划、关键交互和后续设计—工程交接准备；不授权生产代码、API、数据库、Schema、RLS、权限、Agent Runtime或生产数据变更。R1按Owner明确指令仅完成产品体验架构，不制作HTML原型，不开展详细Schema/API/RLS设计。
+PDW-05负责个人空间产品体验、个人数据与知识组织规划、关键交互和后续设计—工程交接准备；不授权生产代码、API、数据库、Schema、RLS、权限、Agent Runtime或生产数据变更。R2按Owner明确指令仅完成交互模型与数据对象边界，不制作HTML原型，不开展详细Schema/API/RLS设计，不修改生产工程。
 
 ## 1. 权威基线
 
@@ -47,7 +47,9 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 
 ### R1｜个人空间产品体验架构设计
 
-**状态：** R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED
+**状态：** R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_ACCEPTED
+
+- Owner于2026-11-30审核通过R1报告，并正式授权启动R2。R1产品定位、三条体验主轴和五区信息架构作为R2唯一产品基线。
 
 - 正式报告：tasks/implementation/PDW/PDW-05_R1_个人空间产品体验架构设计报告_V0.1.md
 - 报告提交：98eb4c886a5db834962aa6773377f5978d274771
@@ -69,12 +71,20 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 7. 普通member拥有完整个人空间基础体验；creator/reviewer/operator等角色不因角色身份扩大私有数据读取范围。Owner仍是治理责任主体，不新增为普通账户角色。
 8. 个人旅程与笔记默认私有；分享/公开、数据导出删除、授权期限与精细数据模型留后续设计。
 
-## 4. 后续阶段与停止点
+## 4. R2交付与后续阶段
 
-- **R1当前停止点：** 正式报告已写入main，等待Owner审核与签收。
-- **R2建议：** 个人空间交互模型与数据对象边界设计；细化五个区域的关键状态、保存/恢复、兴趣确认、旅程节点、Agent授权和权限语义。不得在未授权时直接进入R2。
-- R2之后的任务编号、交付范围和启动门槛以PLAN V1.19、Owner后续授权及本入口更新为准。
-- PDW-05逐包完成并签收后，才可按PLAN进入阶段B；阶段C仍须阶段B完成、Owner签署统一工程实施基线并另行明确授权。
+- **R2状态：** R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING。
+- **R2正式报告：** [PDW-05 R2个人空间交互模型与数据对象边界设计报告V0.1](PDW-05_R2_个人空间交互模型与数据对象边界设计报告_V0.1.md)。
+- **R2启动main HEAD：** 40adb90b8035f9e5b12caa93733ce32ff7c1510a。
+- **R2报告创建提交：** b9af7d4dc48ff293f73ba83a3a2a271c349d587c。
+- **主要交付：** 五区交互模型；兴趣线索/主题/关系生命周期；跨模块恢复与Checkpoint；个人探索旅程/阶段/成就；资料、隐私、Agent授权；A—H八类数据对象目录；跨模块关系图；角色与Agent权限矩阵；九类核心状态机；异常、失败和恢复规则；当前main工程路径与差距映射。
+- **关键安全发现：** EXP现有canAccess允许Operator跨所有者读取会话；个人空间不得继承此默认访问方式。WATCH服务端进度API存在，但WatchGallery调用接线未确认。均登记为后续工程映射事项，本轮未改代码。
+- **自检：** R2主体设计PASS_WITH_LIMITATIONS；限制为数据库/RLS、浏览器、Agent Runtime、跨模块恢复和生产端到端未运行验证。
+- **Owner待决：** 无阻断R2主体完成的即时决策项；报告列出四项建议审核关注点。
+- **下一阶段建议：** 个人空间视觉信息表达与唯一可操作HTML原型制作；覆盖关键正常/空/异常/权限/恢复状态。原型完成后由Owner审核，再进入设计—工程映射与五层整合。
+- **停止点：** R2完成后停止，等待Owner审核和授权。不得自动启动后续阶段、阶段B或阶段C。
+
+## 5. R1自检结果（历史）
 
 ## 5. R1自检结果
 
@@ -89,3 +99,11 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 - CURRENT、progress和本入口同步后须从main回读复核。
 
 **最终状态：R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED。等待Owner审核，不自动启动R2。**
+
+
+## 6. R2交付索引与停止记录
+
+- R2正式报告：tasks/implementation/PDW/PDW-05_R2_个人空间交互模型与数据对象边界设计报告_V0.1.md。
+- 报告创建提交：b9af7d4dc48ff293f73ba83a3a2a271c349d587c。
+- R2范围：交互模型与数据对象边界设计；不含HTML原型、详细Schema/API/RLS、生产代码或数据变更。
+- 当前停止状态：R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING；等待Owner审核，不自动进入下一阶段。
