@@ -661,3 +661,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **阶段自检：** R4 COMPLETE / SELF_CHECK_PASS；G2 PASS。真实Agent、跨页上下文、服务端权限和浏览器运行仍NOT_RUN；留待R5原型及统一工程实施阶段分别验证。
 - **工程边界：** 未修改业务代码/API/数据库Schema/RLS/权限/Agent Runtime/D-L-G/CI/部署或生产资格；未启动PDW-04/05或阶段B/C。
 - **下一步：** R5真实主题双组件验证与唯一完整HTML原型制作。
+
+
+## 2026-11-30｜PDW-03 R5金泽真实主题双组件验证（原型静态验收阶段）
+
+- **主题裁决：** 选用金泽水乡“两座宋桥与一处寺址”。理由是已有真实历史空间切片、文化世界证据、官方文物来源和CC BY-SA当代照片，同时存在可验证的关系/时间/未知/当下生活结构，且历史几何与历史影像缺失，可检验EXP是否诚实处理证据边界。
+- **数据权威：** `jinze-minimum-slice-001`历史空间JSON为PostgreSQL投影而非真源；`jinze-cultural-world-008.json`为008只读投影而非事实库。切片门`HISTORICAL_SPATIAL_SLICE_READY=YES`，但`HISTORICAL_MAP_READY=PARTIAL`、`SPATIOTEMPORAL_OVERLAY_SUBSTRATE=NO`、`historical_geometry_status=absent_no_source`、historical_visual_evidence=0。
+- **真实来源：** 青浦区文旅局普济桥（2025）、万安桥（2023）、青浦博物馆颐浩禅寺、青浦文明网1992原址重建资料；Fayhoo三张Wikimedia Commons照片均为CC BY-SA 3.0，原型署名并链接许可。
+- **保留边界：** T11-C1普济桥绝对方位冲突、T11-C2水道名称冲突、U4 1265/1267年代异文、U5寺—桥历史功能关系仅E2当代同街、HR-4人物/寺名关系candidate、HR-MAP-01 PARTIAL_CONFIRM、U7/U8历史几何/位置缺失、U10“1992开放”无官方证据、U11引文原文未取得、T11-C5不对金泽塘作年代主张，全部保留。
+- **唯一原型：** `tasks/implementation/PDW/prototypes/PDW-03_EXP_金泽水乡双组件自由探索原型_V0.1.html`。包含关系拓扑、时间表达、当代生活、三张实景照片、动态EvidenceDrawer、全局墨痕面板、用户确认后舞台动作、分支/返回、HOME锚点模拟、移动端CSS；不复制TASK-0012的8场景/5Beat线性脚本。
+- **CEI D_EXP修复追踪：** D-EXP-01本主题无历史原件/影像，不伪造；D-EXP-02证据焦点联动；D-EXP-03 HOME锚点模拟但真实恢复NOT_RUN；D-EXP-04真实Agent NOT_RUN；D-EXP-05窄屏CSS完成但真实视口NOT_RUN；D-EXP-06非线性分支；D-EXP-07关系示意非历史地图；D-EXP-08当下生活具体化；D-EXP-09不显示点击数/发现数。
+- **静态验证：** HTML结构/闭合、JS语法、28个唯一DOM ID、33处元素引用、11类事件处理器、焦点—证据联动、HOME锚点、HR-4/E2/历史几何边界、照片署名、响应式断点均PASS。
+- **运行边界：** 浏览器自动化工具在创建run前返回非重试型余额错误，没有run_id、无后台任务；未重试、未充值。真实浏览器渲染、点击、键盘、触屏和390/320视口均NOT_RUN；真实Agent、数据库、权限/G5及HOME跨页恢复NOT_RUN/OUT_OF_SCOPE。
+- **当前阶段裁决：** R5 IN_PROGRESS / STATIC_VALIDATION_PASS / BROWSER_VALIDATION_NOT_RUN；G3 PENDING。R5未关闭前不进入R6，不启动阶段B/C，不修改业务代码/API/DB/RLS/Agent Runtime。

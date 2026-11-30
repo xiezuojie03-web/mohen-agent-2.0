@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-03 R0补正及R1—R4完成；R5待执行）  
+> 当前核验日期：2026-11-30（PDW-03 R0补正及R1—R4完成；R5进行中）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -43,7 +43,7 @@
 
 ### PDW-03—PDW-05
 
-- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / R4_COMPLETE / G2_PASS / R5_READY`。断点核验已确认：CEI-4-4取得的是`OWNER_APPROVED_BOUNDED_HANDOFF`，并非整体L2/EXP体验签收；CEI整体质量仍为`OVERALL_REWORK / OWNER_REVIEW_REQUIRED`，D_EXP仍`OWNER_REVIEW_PENDING`。原始规格、UXD3、Owner依据和统一原型的资料库来源及main归档/权利边界已补入正式入口§15。R1用户旅程、R2探索生命周期与信息架构、R3视觉舞台与二级组件设计均已完成并自检通过；G1通过，G2已通过；R4全局墨痕与EXP双组件协同设计已完成并归档。下一步唯一任务为R5真实主题双组件验证与唯一完整HTML原型制作。
+- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / R4_COMPLETE / G2_PASS / R5_IN_PROGRESS / THEME_SELECTED / PROTOTYPE_V0.1_CREATED / STATIC_VALIDATION_PASS / BROWSER_VALIDATION_NOT_RUN / G3_PENDING`。断点核验已确认：CEI-4-4取得的是`OWNER_APPROVED_BOUNDED_HANDOFF`，并非整体L2/EXP体验签收；CEI整体质量仍为`OVERALL_REWORK / OWNER_REVIEW_REQUIRED`，D_EXP仍`OWNER_REVIEW_PENDING`。原始规格、UXD3、Owner依据和统一原型的资料库来源及main归档/权利边界已补入正式入口§15。R1用户旅程、R2探索生命周期与信息架构、R3视觉舞台与二级组件设计均已完成并自检通过；G1通过，G2已通过；R4全局墨痕与EXP双组件协同设计已完成并归档。下一步唯一任务为完成R5唯一HTML原型的浏览器/多视口验收并关闭G3；浏览器真实运行目前NOT_RUN。
 - **PDW-04 Admin、PDW-05个人空间：** `NOT_STARTED`。继续严格按PDW-03→PDW-04→PDW-05顺序推进。
 
 ## 2. PDW统一施工阶段门与M5独立边界
@@ -64,7 +64,7 @@
 
 ## 4. 下一步唯一任务
 
-**当前唯一任务：继续执行PDW-03 R5｜真实主题双组件验证与唯一完整HTML原型制作。**
+**当前唯一任务：继续完成PDW-03 R5｜唯一HTML原型浏览器/多视口验收并关闭G3。**
 
 - **前置条件：** PDW-00、PDW-01、PDW-02均已完成设计签收；PDW-02正式入口V1.1 §31为关闭依据。
 - **上位标准：** [MAB施工计划V1.19](tasks/implementation/MAB/PLAN.md) §6.1.1五层交付契约、§6.1.2阶段A/B/C门禁及§6中PDW-03工作包定义。
