@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-00—PDW-04均已正式关闭；PDW-05已启动并完成R0个人空间现状盘查与设计边界报告，当前等待Owner审核；PDW-05后续设计、HTML原型及工程映射未启动；阶段B/C未启动）  
+> 当前核验日期：2026-11-30（PDW-00—PDW-04均已正式关闭；PDW-05 R0已由Owner审核认可，R1个人空间产品体验架构设计已交付，当前等待Owner审核；R2未启动；阶段B/C未启动）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -54,7 +54,7 @@
 - **NOT_RUN：** 本轮未运行Vitest/Playwright、新增23项验收用例、真实浏览器、多视口、键盘/读屏、真实Agent、数据库/RLS/权利及端到端。未把这些标记为PASS。
 - **PDW-03关闭批次工程边界（历史记录）：** 当时未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格，且未启动PDW-04/05；PDW-04随后已按PLAN顺序启动R0/R1，当前状态见下方PDW-04条目。
 - **PDW-04 Admin：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`。R5已由Owner签收，R6/R7已完成；唯一HTML Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`；R7报告 `tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`。真实浏览器按Owner裁决 `NOT_TESTED`；生产Admin工程未启动。正式入口§21为最终关闭回执。
-- **PDW-05个人空间：** `R0_COMPLETE_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。R0报告：`tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md`；正式入口：`tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`。本轮仅完成现状盘查与边界确认；个人空间体验架构、数据架构、关键交互、HTML原型和设计—工程映射均未启动。等待Owner审核R0并明确授权下一阶段。
+- **PDW-05个人空间：** `R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED`。R0报告：`tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md`（Owner已审核认可）；R1正式报告：`tasks/implementation/PDW/PDW-05_R1_个人空间产品体验架构设计报告_V0.1.md`；正式入口：`tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md` V0.2。R1定位个人空间为“个人探索世界”，以兴趣脉络、继续体验、探索成长三主轴组织，完成五区IA、跨模块关系、Agent与权限映射、10条用户旅程及游戏化推荐。按Owner指令未制作HTML原型，未设计详细Schema/API/RLS，未修改生产工程。当前等待Owner审核R1；R2未启动。
 ## 2. PDW统一施工阶段门与M5独立边界
 
 - **阶段A（当前）：** PDW-00至PDW-05按顺序完成设计和五层交接准备；单包状态达到`DESIGN_COMPLETE / HANDOFF_READY / IMPLEMENTATION_NOT_STARTED`后继续下一包设计，不启动对应专项代码施工。
