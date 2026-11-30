@@ -1,10 +1,10 @@
 # 墨痕 PDW-04｜R3 Admin治理工作面信息架构与功能组织设计
 
-> 文档版本：V0.2（R3-S2主体与权限模型修订稿）  
+> 文档版本：V0.3（R3-S2 Owner自创作品发布确认机制修订稿）  
 > 核验日期：2026-11-30  
 > 仓库：xiezuojie03-web/mohen-agent-2.0  
 > 分支：main  
-> 本轮起始HEAD：f39b4321a8a438ae09e7a249a6abbc4a0bd2f5eb  
+> 本轮修订基线：1fb48214e144a0998a7712ce79fc77c4f5a65230  
 > 正式依据：MAB PLAN V1.19；PDW-04正式入口V0.1；R2治理对象与业务关系梳理V0.1（Owner已审核签收）；CURRENT；MAB progress  
 > 当前阶段：R3-S2｜单人可运营治理主体与权限模型修订  
 > 阶段状态：R3-S1_OWNER_APPROVED / R3-S2_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING  
@@ -347,7 +347,6 @@ flowchart TD
 - 一个对象可以同时关联多个任务；不能把“对象”本身当成“待办任务”。
 
 **建议新增：** 统一GovernanceTask聚合读模型/任务服务及跨域任务分派、状态和审计关联。现有源码未发现完整统一队列数据模型；本报告不要求新增第二套业务真源表。
-
 ### 4.3 优先级与风险表达
 
 建议采用四种不同含义，不合并为单一“AI评分”：
@@ -698,7 +697,6 @@ flowchart TD
 - **现有支持：** 项目内资产检查器、版本/来源/权利/验证/使用事件读取存在；独立人工资产审核与存档工作流未实现/未证实。
 
 ### 9.4 路径四：资产变化后识别受影响作品并形成复核任务
-
 ```mermaid
 flowchart TD
   A[AssetRevision/权利/资格/来源变化] --> B[记录资产变更事件]
@@ -1048,7 +1046,6 @@ R4应在Owner审核R3后，围绕信息表达与可视化组织继续深化，�
 一个自然人可以兼任多个责任职责；一个账户可以持有多个权限集合。责任职责不等于独立人员，也不自动产生其他职责权限。
 
 ### 16.2 单人运营的基本结构
-
 ```mermaid
 flowchart TB
   O["Owner｜唯一最高治理身份
@@ -1230,15 +1227,93 @@ Owner以Reviewer职责完成审核时，记录真实Owner身份及Reviewer责任
 
 - Owner兼任Admin、Operator、Reviewer和知识资产审核责任，表示同一自然人可以承担不同业务职责，不表示这些职责的审核标准、决定记录或权限边界可以合并。
 - 知识资产审核责任独立于作品Reviewer，是资产治理与作品发布审核两种不同责任；Owner可分别承担，但必须分别形成资产审核决定和作品审核决定。
-- 对作品审核，Creator与Reviewer不得为同一实际自然人；系统必须依据真实Principal/Creator关系识别自审冲突，不能只比较界面显示的角色名称。
+- 对独立Reviewer审核，Creator与Reviewer不得为同一实际自然人；系统必须依据真实Principal/Creator关系识别自审冲突，不能只比较界面显示的角色名称。
+- Owner自创作品可采用Owner发布责任确认路径：Owner不以Reviewer身份审核自己，而是在Agent机器质检与内容评估完成后，以Owner超级管理员身份确认发布责任并决定是否发布；该确认不得生成独立Reviewer审核回执。
 - 对明确要求独立复核、回避或专业资格的事项，按相应规则处理；Owner接管机制不能消除这些要求。
+
+
+### 19.4 Owner自创作品发布责任确认机制（Owner-Created Work Release）
+
+**Owner已于2026-11-30批准本机制。** 本机制是现有Studio创作、Agent质检、Admin治理与发布管线中的一条治理分流路径，不是独立系统、独立用户角色或独立Reviewer审核流程。
+
+#### 19.4.1 适用条件与核心原则
+
+- 当作品的真实Creator为Owner本人，且不存在需要回避的实质利益冲突、明确独立审核要求或专业Gate硬性要求时，进入本路径。
+- Owner使用既有超级管理员身份和权限完成发布责任确认，不切换账户，不额外授予Reviewer身份。
+- Owner的确认对象是“是否在已知质量与风险条件下承担发布责任”，不是对自己作品作独立Reviewer审核。
+- Agent机器质检、内容评估和风险提示是发布决策输入，不构成人类审核回执，也不自动证明史实正确、权利合法或专业资格合格。
+- 依法、依合同或依明确政策必须由独立主体审核的作品，仍须等待合格主体；Owner超级管理员权限不得覆盖此类硬约束。
+
+#### 19.4.2 端到端路径
+
+1. **Creator识别与路径分流：** 系统依据不可由界面改写的真实Creator/Principal关系识别Owner自创作品；不能只依据当前登录账户或用户手动选择。
+2. **Agent质检与评估：** 对适用项目执行结构完整性、来源/证据、版本一致性、史实疑点、权利线索、内容质量和发布条件检查，形成Finding、风险等级、规则版本和证据引用。
+3. **问题处理：** Owner查看问题清单，可返回Studio修改、补充材料、说明处理结果；不得删除或覆盖原始Finding与历史结果。
+4. **发布责任确认：** Owner查看最新修订版本、质检结果、未解决问题、权利状态、硬性Gate状态及发布影响，明确选择确认发布、退回修改或暂缓。
+5. **发布前置校验：** 系统重新校验精确WorkRevision、质检结果是否仍对应当前版本、必要权利许可、专业Gate及其他硬性条件；版本变化或检查过期时必须重新检查。
+6. **执行与留痕：** 只有前置条件满足且Owner明确确认后，才调用现有发布链；记录Owner为发布责任人，不生成ReviewerDecision或独立Reviewer回执。
+
+#### 19.4.3 权限与动作边界
+
+| 动作 | Owner自创作品路径 |
+|---|---|
+| 查看完整质检、Finding、证据与风险 | 允许 |
+| 修改作品、补充来源和处理问题 | 允许 |
+| 要求Agent重新质检/评估 | 允许 |
+| 确认发布责任并发起现有发布流程 | 允许 |
+| 以Reviewer身份审核自己的作品 | 禁止 |
+| 创建/伪造独立Reviewer决定或回执 | 禁止 |
+| 覆盖、删除机器Finding或审计记录 | 禁止 |
+| 绕过硬性权利、专业Gate或明确独立审核条件 | 禁止 |
+
+#### 19.4.4 建议的状态机
+
+`OWNER_CREATED_DRAFT → AGENT_QC_PENDING → AGENT_QC_COMPLETED → OWNER_RELEASE_REVIEW → OWNER_RELEASE_CONFIRMED → PUBLICATION_PREREQUISITES_CHECK → RELEASED`
+
+分支与回退：
+- `AGENT_QC_FAILED`：存在确定性阻断项，返回Studio处理；修订后重新质检。
+- `OWNER_REVISION_REQUIRED`：Owner要求修改，返回Studio；新版本重新质检。
+- `OWNER_RELEASE_DEFERRED`：Owner暂缓，保留当前版本与风险快照，不进入发布。
+- `HARD_GATE_BLOCKED`：权利、专业Gate或明确独立审核条件未满足，保持阻断/等待，不提供Owner强制通过。
+- `QC_STALE`：被检查版本发生变化或规则要求重检，撤销本轮确认资格并重新质检。
+- `RELEASE_FAILED`：发布执行失败，保留确认记录和失败原因；修复后按策略重新执行前置检查。
+
+状态不得混用：`OWNER_RELEASE_CONFIRMED`不等于`REVIEWER_APPROVED)，`AGENT_QC_COMPLETED`不等于内容事实正确或权利合法，`RELEASED`仅表示现有发布链已成功完成。
+
+#### 19.4.5 界面组织要求（复用现有Admin/Studio）
+
+- Studio作品详情保留创作与修订工作；Admin作品治理对象详情呈现发布治理状态与风险。
+- Owner自创作品在治理对象头部明确显示“Owner自创｜发布责任确认”，不得显示“待Reviewer审核”或“Reviewer已通过”。
+- 以同一工作区呈现：精确作品版本、Creator身份、Agent质检状态、Finding/证据、未解决风险、权利/Gate前置、Owner处理记录和发布动作。
+- 提供明确动作：返回修改、重新质检、暂缓发布、确认发布责任并继续。
+- 硬性阻断项显示原因、依据和解除条件；不出现绕过按钮。
+- 普通作品Reviewer审核界面与本路径保持责任语义区分，但复用相同对象详情、证据查看、风险呈现和治理记录组件。
+
+#### 19.4.6 建议审计字段
+
+每次发布责任确认至少记录：
+- `work_id`、`work_revision_id`、`submission_snapshot_id`（适用时）；
+- `creator_principal_id`、`creator_type`；
+- `actor_principal_id`、`actor_type`；
+- `responsibility_identity=owner`、`operation_mode=owner_release_confirmation`；
+- `agent_qc_run_id`、`finding_refs`、`qc_rule_version`、`model_or_tool_version`；
+- `unresolved_risks`、`rights_status`、`professional_gate_status`、`independent_review_requirement`；
+- `owner_decision`、`owner_reason_or_acknowledgement`、`confirmed_at`；
+- `publication_preflight_result`、`publication_event_id`、`result`；
+- `policy_version`、`correlation_id`及必要的失败/重试关联。
+
+审计记录必须能够区分Creator、Agent质检主体、Owner发布责任人和独立Reviewer；本路径不得生成Reviewer身份、ReviewerDecision或独立审核回执。原始质检结果和审计记录只追加，不允许由Owner或Agent静默覆盖。
+
+#### 19.4.7 目标设计与工程边界
+
+以上权限、界面、状态机和审计字段是本轮批准后的目标设计，不代表当前工程已经实现。后续工程映射必须检查真实Creator绑定、Owner权限校验、精确版本锁定、质检过期检测、硬性Gate阻断、发布前置和不可篡改审计；不得仅凭前端隐藏按钮实现权限控制。
 
 ## 20. 防止职责死循环：规则、流程与验证
 
 ### 20.1 全局防死循环规则
 
 1. 所有需要普通人类判断的治理任务，始终存在Owner直接接手并完成的路径。
-2. 没有独立Reviewer时，Owner可审核非本人创作且无利益冲突的普通作品；Owner本人创作或存在利益冲突时不得自审，必须等待合格Reviewer。
+2. 没有独立Reviewer时，Owner可审核非本人创作且无利益冲突的普通作品；Owner本人创作的普通作品不进入Reviewer自审路径，改走§19.4定义的Owner自创作品发布确认路径；存在实质利益冲突或明确要求独立审核的，必须等待合格独立主体。
 3. 没有独立资产审核人员，不得阻断Owner完成普通资产人工确认。
 4. 没有Operator，不得阻断Owner执行其有权完成的平台操作。
 5. 没有普通用户，不得影响Owner使用Studio和Admin。
@@ -1247,7 +1322,7 @@ Owner以Reviewer职责完成审核时，记录真实Owner身份及Reviewer责任
 8. 不允许因等待不存在角色、账户或人员而无限期停留。
 9. 不允许同一自然人因多个角色标签被要求进行没有实际独立性的循环审批。
 10. 如果存在必须独立的利益冲突或专业资格条件，系统明确标记硬性阻断原因，不提供“Owner强行通过”按钮。
-11. Owner兼任Reviewer时，必须校验Owner与作品Creator是否为同一实际自然人；自审冲突不得通过切换责任身份、账户显示名称或Agent代操作规避。
+11. Owner兼任Reviewer时，必须校验Owner与作品Creator是否为同一实际自然人；自审冲突不得通过切换责任身份、账户显示名称或Agent代操作规避。Owner为Creator时，不得生成Reviewer审核记录，但可按§19.4完成独立的Owner发布责任确认。
 
 ### 20.2 统一队列的四种任务归属
 
@@ -1269,13 +1344,16 @@ flowchart TD
   E -->|"否"| F["完成，更新对象/任务状态"]
   E -->|"是"| G["生成结构化Finding/治理任务"]
   C -->|"否"| G
-  G --> H{"是否要求专业资格、独立审核，或触发Creator/Reviewer自审冲突？"}
-  H -->|"是"| I["等待符合条件的独立主体
-不允许Owner/Agent伪造"]
+  G --> H{"是否要求专业资格或明确独立审核？"}
+  H -->|"是"| I["等待符合条件的独立主体\n不允许Owner/Agent伪造"]
   I --> J["有效专业/独立回执"]
-  H -->|"否"| K["Owner直接接手"]
-  K --> L["Owner判断/确认/处置"]
+  H -->|"否"| K{"Owner是否为作品Creator？"}
+  K -->|"是"| O["Owner自创作品发布确认路径\n不生成Reviewer回执"]
+  K -->|"否"| P["Owner以真实身份承担Reviewer职责"]
+  O --> Q["检查质检结果、风险与发布前置\nOwner确认发布责任"]
+  P --> L["Owner审核非本人作品"]
   J --> M["检查全部前置条件"]
+  Q --> M
   L --> M
   M --> N["执行获准动作并记录真实身份"]
 ```
@@ -1284,8 +1362,8 @@ flowchart TD
 
 | 案例 | Agent完成 | Owner直接处理 | 不存在角色时的结果 | 硬性阻断 |
 |---|---|---|---|---|
-| 作品首次投稿 | 检查结构、来源引用、版本、权利线索，整理审核包 | Owner不是Creator且无利益冲突时，可承担普通审核；若Owner是Creator，则不得自审 | 没有独立Reviewer且不触发独立性要求时，Owner可处理；Owner本人为Creator或必须独立审核时，等待合格Reviewer | 若政策/合同要求独立Reviewer或专业Gate，等待相应主体；不得以Owner超级管理员权限绕过 |
-| 作品修订复审 | 对比前后版本、列出变更、核对原问题是否处理 | Owner非Creator且无利益冲突时可复审；Owner为Creator时不得自审 | 无需独立复核时Owner可接手；触发自审冲突或独立复核要求时等待合格Reviewer | 需要独立复核的事项须满足独立性规则 |
+| 作品首次投稿 | 检查结构、来源引用、版本、权利线索，整理审核包 | Owner非Creator且无利益冲突时可承担Reviewer审核；Owner为Creator时走Owner自创作品发布确认路径，确认机器质检结果、风险处置和发布责任，不生成Reviewer回执 | 无独立Reviewer时，Owner自创普通作品仍可按专门路径完成发布确认；其他非本人作品由Owner承担普通Reviewer职责 | 明确要求独立审核/专业Gate、存在实质利益冲突或权利条件未满足时等待/阻断，不得由Owner权限绕过 |
+| 作品修订复审 | 对比前后版本、列出变更、核对原问题是否处理 | Owner非Creator且无利益冲突时可承担Reviewer复审；Owner为Creator时按自创作品发布确认路径重新检查修订结果并承担发布责任 | 无需独立复核时Owner可接手；Owner自创作品走专门确认路径；必须独立复核时等待合格Reviewer | 需要独立复核、专业Gate或存在实质利益冲突的事项须满足独立性规则 |
 | 新知识资产入库 | 接收登记、元数据、来源与版本整理、机器预检、风险提示 | Owner人工确认、用途分级、决定内部研究/存档 | 没有独立资产审核人员时Owner直接确认 | 专业认证、权利许可或受限用途条件未满足时保持相应限制 |
 | 资产争议/变更 | 识别争议、版本差异、引用关系和受影响作品清单 | Owner判断资产状态及影响作品是否需要复核/修订/撤回 | 无Reviewer/资产协作者时Owner接手普通判断 | 未解决权利/专业问题不得授权受限用途或正式发布 |
 | 用户与项目授权 | 汇总请求、检查现有授权冲突、准备最小授权建议 | Owner确认等级、项目范围、期限、暂停/撤销及治理授权 | 没有Operator或权限管理员时Owner直接处理 | Agent不得自行扩权；身份验证和安全要求必须满足 |
@@ -1295,13 +1373,13 @@ flowchart TD
 
 | 验证问题 | 通过标准 | 设计结论 |
 |---|---|---|
-| 独立Reviewer缺席是否导致普通作品审核死锁？ | Owner对非本人创作且无利益冲突的普通作品有直接审核路径 | PASS；Owner本人创作/利益冲突/独立审核硬要求为明确例外 |
+| 独立Reviewer缺席是否导致普通作品审核死锁？ | Owner对非本人创作且无利益冲突的普通作品有直接审核路径 | PASS；Owner本人创作改走§19.4发布责任确认路径；实质利益冲突/独立审核硬要求为明确例外 |
 | 独立资产审核人员缺席是否导致普通资产确认死锁？ | Owner可完成人工确认与存档决策 | PASS；专业Gate不被替代 |
 | Operator缺席是否导致平台管理死锁？ | Owner可执行其有权操作 | PASS |
 | 普通用户缺席是否影响Owner使用Studio/Admin？ | Owner不依赖普通用户账户 | PASS |
 | Agent是否把机械工作全部转给Owner？ | 可靠自动任务可自动完成并记录 | PASS（设计要求；工程待实现） |
 | Agent是否越权作出重大决定？ | 权限合同与拒绝动作明确 | PASS（设计要求；工程待实现） |
-| 同一自然人是否被要求自我独立审批？ | 识别真实自然人和责任身份；Owner作为Creator时禁止自审 | PASS（设计要求；工程待实现） |
+| Owner自创作品是否能在不伪造独立审核的前提下完成发布？ | Agent机器质检/评估→Owner发布责任确认；记录Creator、质检主体、发布责任人；硬性独立审核保持阻断 | PASS（设计要求；工程待实现） |
 | 专业Gate缺席是否可被Owner绕过？ | 不可绕过，保持专业等待状态 | PASS |
 
 ## 21. 对R3既有八工作区与六条业务路径的S2修订影响
@@ -1312,7 +1390,7 @@ flowchart TD
 |---|---|
 | 01 治理总览 | 默认Owner个人治理视角；区分Agent执行中、Agent异常、Owner待决策、可选协作者和专业硬性等待；不制造无意义待办 |
 | 02 待治理工作 | Owner可直接接手普通人类任务；协作者缺席不形成等待；专业等待独立显示 |
-| 03 作品治理 | Owner可审核非本人创作且无利益冲突的普通作品；Owner本人创作/利益冲突时不得自审；独立Reviewer作为可授权职责 |
+| 03 作品治理 | Owner可审核非本人创作且无利益冲突的普通作品；Owner自创作品走发布责任确认路径而非Reviewer自审；实质利益冲突或硬性独立审核仍须等待独立主体 |
 | 04 知识资产治理 | Owner直接完成人工确认/存档；Agent机器预检；专业Gate与权利许可不被覆盖 |
 | 05 用户与权限治理 | Owner管理用户和全部授权；协作者权限按业务域/项目/对象/动作/期限独立授予和撤销；用户等级详见S3 |
 | 06 质控与治理规则 | 规则标注可自动执行、建议、需Owner判断、需独立审核、需专业Gate；硬阻断不可被普通override |
@@ -1323,8 +1401,8 @@ flowchart TD
 
 | 路径 | 单人模式完整路径 | 可选协作者加入方式 | 必须停止的情况 |
 |---|---|---|---|
-| ① 作品投稿审核与发布 | Agent预检→Owner非创作者且无利益冲突时审核；否则由合格独立Reviewer审核→检查发布前置→获准发布→记录 | 独立Reviewer可受限授权 | Owner自审冲突、必须独立审核/Gate/权利许可未满足时停止等待 |
-| ② 作品退回、修订与复审 | Owner非Creator且无利益冲突时可退回/复审→Creator修订→Agent差异预检→Owner复审；Owner为Creator时交由合格Reviewer | Reviewer可承担独立复审 | 触发自审冲突或规则要求独立复审而当前无合格主体 |
+| ① 作品投稿审核与发布 | Agent预检→按Creator身份分流：Owner自创作品进入Agent质检/内容评估→Owner发布责任确认；非Owner创作且无利益冲突时由Owner承担Reviewer审核→检查发布前置→获准发布→记录 | 独立Reviewer可受限授权；Owner自创确认权来自Owner超级管理员身份，不是Reviewer授权 | 明确要求独立审核/Gate、实质利益冲突或权利许可未满足时停止等待 |
+| ② 作品退回、修订与复审 | Creator修订→Agent差异预检→按Creator身份分流：Owner自创作品由Owner确认修订处理与发布责任；其他作品由无冲突Owner或独立Reviewer复审 | Reviewer可承担独立复审；Owner自创作品不产生Reviewer回执 | 明确要求独立复核、专业Gate或实质利益冲突而当前无合格主体 |
 | ③ 知识资产审核与存档 | Agent登记/预检→Owner人工确认→风险分级→按用途存档 | 资产审核协作者可被授权 | 专业认证或权利条件未满足的用途 |
 | ④ 资产变化与影响作品复核 | Agent识别变化/影响→Owner判断→生成作品复核任务→Owner处置 | Reviewer/资产协作者分担各自职责 | 权利/专业争议未解决时受限用途停止 |
 | ⑤ 用户、角色与项目权限管理 | Agent整理请求→Owner审查范围→授权/撤销→审计 | Operator或权限协作者按最小权限授权 | 身份、安全或法定条件未满足 |
@@ -1349,6 +1427,7 @@ flowchart TD
 - 八个一级工作区；
 - 六条核心业务路径；
 - Reviewer与专业Gate的独立边界；
+- Owner自创作品发布责任确认与独立Reviewer审核的区别；
 - 知识资产独立于作品审核的治理对象属性；
 - 机器检查不等于史实正确或专业认证；
 - 资产变更不由机器自动决定下架；
@@ -1376,8 +1455,8 @@ flowchart TD
 | 七类治理职责类别的一人兼任映射 | PASS | 七类职责保留，不要求七个独立人员/账户 |
 | 实际执行人和责任身份分开记录 | PASS | 明确审计字段建议 |
 | 未来协作者最小授权与撤权 | PASS | 业务域、项目、对象、动作、目的、期限 |
-| Reviewer与专业Gate独立性 | PASS | 不伪造、不由Owner超级管理员绕过 |
-| 普通人类治理任务Owner接管路径 | PASS | 六个典型案例逐项验证 |
+| Reviewer与专业Gate独立性 | PASS | 不伪造Reviewer回执；Owner自创作品另走发布责任确认，专业Gate和硬性独立审核不可绕过 |
+| 普通人类治理任务Owner接管路径 | PASS | 六个典型案例逐项验证，包含Owner自创作品发布确认路径 |
 | 角色缺席死循环 | PASS | 无普通角色缺席死锁；硬性专业条件明确等待 |
 | 八个工作区继承 | PASS | 未更改一级工作区结构 |
 | 六条业务路径继承 | PASS | 增加单人路径，不改变业务语义 |
@@ -1386,6 +1465,8 @@ flowchart TD
 | R4原型/生产工程修改 | NOT_PERFORMED | 符合执行边界 |
 
 **S2自检结论：PASS_WITH_LIMITATIONS。**
+
+Owner于2026-11-30明确批准§19.4 Owner自创作品发布责任确认原则。本次修订将其纳入S2设计基线；权限字段、界面、状态机与审计建议均为设计要求，仍需后续工程验证。
 
 限制项：
 1. 权限矩阵、授权合同、审计字段和四类任务队列属于目标设计，尚未在工程实现中验证。
