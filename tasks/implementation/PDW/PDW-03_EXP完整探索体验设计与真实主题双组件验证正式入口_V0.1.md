@@ -751,3 +751,50 @@ EXP 采用“单一主舞台 + 按需辅助组件 + 全局墨痕宿主”的结�
 
 原因：G2 要求全局墨痕与 EXP 的职责、协同、状态、上下文和异常降级合同成立；这由 R4 完成。R3 只确定舞台与二级组件规范，不提前代替 R4 的双组件协同设计。
 
+
+## 15. 断点核验补正｜CEI正式签态与R0继承裁决（2026-11-30）
+
+本节是对R0既有核验结果的定点补正，不重复读取PDW-00/01/02、工程源码或已完成的R1—R3，不重开既有阶段。核验对象仅为CEI-4-4正式签态、CEI整体产品质量状态、EXP基线来源与归档边界。
+
+### 15.1 断点核验结果
+
+- **当前实际执行位置：** main HEAD `ee9bcee5e2b8b98ff1af3f32b127c015074dcce1`，最近真实完成步骤为R3（2026-11-29 23:34:35Z，提交 `ee9bcee`）。R0、R1、R2、R3均已有main提交；R3自检完成，G2保持PENDING；下一步唯一任务是R4。CURRENT中旧有“R1待执行”属于未随阶段推进同步的过期状态，不能作为实际进度。
+- **工具状态：** 本轮所有GitHub与Files调用均为同步调用，均已返回；没有仍在等待的异步工具调用或后台操作。部分历史猜测路径/未提交Blob尝试不构成main文件；当前main以已核验HEAD和Tree为准。没有正在执行的业务代码、API、数据库、RLS、Agent Runtime、部署或CI操作。
+- **已完成且不重复：** PLAN V1.19、PDW-00/01/02正式入口与原型、PDW-03 R0/R1/R2/R3、CEI Taskbook V4.1、CEI D_EXP现行报告、CEI原型归档README、CEI-4-4规格/核验回执、UXD3及Owner关键设计依据均已定位并完成本次针对签态的定点复核。R1—R3既有正文及提交保持有效，不重做。
+
+### 15.2 CEI正式签收状态：必须区分三个层次
+
+| 层次 | 现行可证状态 | 正确解释 | 不可推导 |
+|---|---|---|---|
+| CEI-4-3 HOME入口 | `4-3_HOME_V183_OWNER_APPROVED / 4-3_DESIGN_HANDOFF_COMPLETE` | HOME V1.8.3及进入EXP的入口/返回合同获Owner认可 | 不代表EXP内部或整体CEI签收 |
+| CEI-4-4 EXP阶段 | `4-4_SPEC_PASS_WITH_EXPLICIT_LIMITS / 4-4_OWNER_APPROVED_BOUNDED_HANDOFF` | 2026-11-16 Owner明确允许按原任务书进入4-5，认可的是有界设计级交接 | 不代表4-4全部L2闭合、4-7整体人文L3、真实G5/Agent/媒体权利/持久化或工程通过 |
+| CEI整体产品质量与EXP当前整体体验 | `CEI_PRODUCT_QUALITY_AUDIT_COMPLETE / OVERALL_REWORK / OWNER_REVIEW_REQUIRED`；D_EXP为`D_EXP_REVIEW_COMPLETE / TARGETED_REDESIGN_RECOMMENDED / OWNER_REVIEW_PENDING` | Owner已接受整体六项定向返工方向；EXP整体体验仍待Owner审阅/接受，尚未取得整体质量准出 | 不得把4-4有界交接升级为CEI整体`DESIGN_PASS`或EXP当前整体体验签收 |
+
+**4-4的证据依据：**《CEI-4-4_统一原型核验与阶段裁决_现行.md》2026-11-16记录Owner原话“暂时这样吧，下一项按V3.8直接进入CEI-4-5……”，并将状态更新为`4-4_SPEC_PASS_WITH_EXPLICIT_LIMITS / 4-4_OWNER_APPROVED_BOUNDED_HANDOFF`。CEI-01 Taskbook V4.1 §0、§6、§7继续把“EXP有界交接”作为既有证据保留；它没有追认整体产品质量PASS。规格/核验报告中更早的`SPEC_PASS_NOT_SIGNED`是Owner有界裁决之前的历史状态，不能覆盖后续明确的有界交接回执；但原有L2限制也不能因有界交接而消失。
+
+**4-4尚存限制：** `4-4_L1_TRACEABILITY_RECHECK_COMPLETE / 4-4_L2_PARTIAL_WITH_EXPLICIT_LIMITS`。至少T44-02精确原件局部定位、T44-05—07真实历史图像/摄影呈现、T44-09提示/静音组合等保留原限制；4-4原型的定向浏览器交互通过只证明对应设计交互，不等于真实史料/媒体/知识消费通过。4-5、4-6正式Owner签认仍未取得；4-7仅SC01—SC03有局部L1/L2部分证据、Owner整体L3待审；SC04/SC05按V4.1暂停；CEI-4-8整体终审未完成。
+
+### 15.3 CEI设计基线继承复核：有效资产、边界与缺口
+
+| 基线 | 证据来源及状态 | PDW-03继承裁决 |
+|---|---|---|
+| HOME V1.8.3与A/B同一EXP入口 | CEI-01 V4.1 §3.4.3.4—5记录Owner认可及设计交接；PDW-01 V1.5 / V0.3已Owner签收 | KEEP。EXP必须接收原主题、对象/问题、发现视角、来源和HOME返回锚点；不得重启或另造A/B模式 |
+| EXP双组件与连续探索 | CEI-4-4规格现行V0.1（2026-11-16 05:56:54）；Owner有界交接回执 | KEEP + ADAPT。单一探索语义、舞台主位、全局墨痕、独立证据、四种组合布局、焦点/路径/观察历史分离、自由分支和三类返回均是有效基线；具体L2限制继续标注 |
+| UXD3三域协同 | UXD3（2026-10-31）`THREE_REGION_HTML_IMPLEMENTED / INTERACTIVE_DOM_SMOKE_PASS / UXD7_INCREMENT_HANDOFF_READY / CODEX_ENGINEERING_NOT_RUN` | KEEP + ADAPT。双组件是产品核心；三域是舞台/墨痕/证据的空间组织，不是三个平级主角或永久三栏；四视图改为同一舞台的可组合表达资源 |
+| Owner关键设计依据 | 2026-11-15完整原文存档 | KEEP。不得预设第二幕/第三幕；用户意图、合格知识关系、认识增量和视觉表达共同决定下一状态；墨痕提出有依据的可选方向，由用户决定 |
+| CEI统一HTML原型 | 2026-11-20资料库原件；外层SHA256 `a5ee9c7db5304080520bd13cbc600ce8e22acfb64532672ace92e1d2f398f6aa`，内嵌EXP SHA256 `1f46f1d2d66943d08faabe3d97e4f6e081c0d2ca61c17bc8066da30d7f025688` | REFERENCE / ADAPT。保留其HOME/EXP跨页、古信多焦点与分支行为的可追溯设计证据；不作为PDW-03最终原型或整体Owner签收 |
+| CEI D_EXP九项缺陷 | GitHub main现行报告 | KEEP AS ACCEPTANCE TARGET。D-EXP-01—09逐项进入PDW-03设计修复和R5验证，不以摘要性文字替代真实原型验证 |
+| PDW-00/01/02 | GitHub main对应Owner签收正式入口及唯一原型 | KEEP。R4必须由PDW-00全局墨痕宿主承载，不另建EXP Agent；继承HOME交接与Studio共享外壳/视觉语言，但不复制Studio五阶段 |
+
+### 15.4 CEI正式资料的归档与权限边界
+
+- GitHub main现行：`tasks/research/CEI-01/CEI-01_Taskbook.md` V4.1、`reports/CEI_D_EXP探索体验专项_现行.md`、`prototypes/README.md`。D_EXP报告明确记录CEI-4-4规格、UXD3、Owner原文、4-4详细核验回执及统一HTML原型当时均来自资料库副本，未在CEI-01目录形成对应归档。
+- 资料库已定位的现行原件：`CEI-4-4_EXP双组件与连续探索设计规格_现行V0.1(20261116-055654).md`、`CEI-4-4_统一原型核验与阶段裁决_现行.md`、`UXD3_EXP连续探索体验深化_现行.md`、`CEI-4-4_EXP自由探索与双组件呈现_关键设计依据_原文完整存档.md`、`CEI-4_墨痕统一交互原型_HOME_EXP_现行V0.1.html`。其来源、版本和状态可回读，但资料库与GitHub main必须分别报告。
+- 统一HTML含历史原件/馆藏图像及版权状态未完全闭合的内容。CEI Taskbook V4.1 §4和D_EXP报告明确要求先核权利，不直接公开复制该HTML。PDW-03只在继承矩阵引用其身份/哈希/设计行为，不把含权利风险的原型整体上传到GitHub；PDW-03最终原型使用有权素材或清晰标记的夹具/占位。
+- CEI V4.1整体审查阶段曾明确`GITHUB_INHERITANCE_NOT_STARTED / ENGINEERING_NOT_AUTHORIZED`。这限制的是CEI自身第二轮UI继承评估及CEI工程施工；PDW-03当前的设计基线继承审查是独立PDW任务，不得宣称CEI已经完成第二轮GitHub继承审查，也不得借此启动业务施工。
+
+### 15.5 R0补正后的阶段裁决
+
+**R0：COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS。** 本次补齐此前未显式写明的CEI-4-4 Owner有界签收证据、L2限制、CEI整体Owner审阅状态及原始资料归档/权利边界。R0不再存在“CEI-4-4是否签收”这一未裁决项：答案是有界设计级签收已取得，整体EXP体验/CEI质量签收未取得。
+
+保留的追溯限制是：CEI原始规格、UXD3、Owner原文和统一原型仍未全部归档GitHub main；统一原型公开归档还受原件/媒资权利限制。该限制已明确记录，不伪装成归档完成，也不阻止PDW-03在现有可回读原件基础上继续设计。G0不代表R4双组件协同、R5主题原型、浏览器/Agent/真实数据或工程实现已通过。

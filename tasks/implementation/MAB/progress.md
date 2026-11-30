@@ -637,3 +637,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **阶段自检：** R3 COMPLETE / SELF_CHECK_PASS。G2保持PENDING，等待R4完成全局墨痕与EXP双组件协同契约。
 - **工程边界：** 未修改业务代码/API/数据库Schema/RLS/权限/Agent Runtime/D-L/G/CI/部署；未启动PDW-04/05、阶段B/C。
 - **下一步：** R4｜全局墨痕与EXP双组件协同设计。
+
+
+## 2026-11-30｜PDW-03执行断点核验与R0 CEI签态补正
+
+- **核验时点与实际进度：** main HEAD ee9bcee5e2b8b98ff1af3f32b127c015074dcce1；最近真实完成提交为`ee9bcee5e2b8b98ff1af3f32b127c015074dcce1`（R3 COMPLETE）。main已有R0/R1/R2/R3四阶段正式提交；CURRENT中“R1待执行”是过期同步内容，已纠正。当前真实位置为R4_READY / G2_PENDING。
+- **读取范围：** 本轮仅针对断点核验读取main分支CURRENT、progress、PLAN V1.19 §6、PDW-03正式入口、CEI-01 Taskbook V4.1、CEI D_EXP现行报告、CEI prototypes README；并定点读取资料库CEI-4-4现行规格、统一原型核验与阶段裁决、UXD3、Owner关键设计依据和CEI-4统一HTML原型。PDW-00/01/02、EXP业务源码及R1—R3没有重复盘点。
+- **正式签态纠正：** CEI-4-4于2026-11-16取得`4-4_SPEC_PASS_WITH_EXPLICIT_LIMITS / 4-4_OWNER_APPROVED_BOUNDED_HANDOFF`，即有界设计级交接；`4-4_L2_PARTIAL_WITH_EXPLICIT_LIMITS`的原限制继续有效。CEI整体仍`OVERALL_REWORK / OWNER_REVIEW_REQUIRED`；D_EXP为`TARGETED_REDESIGN_RECOMMENDED / OWNER_REVIEW_PENDING`；4-5/4-6正式Owner签认未取得，4-7整体L3未取得，SC04/05暂停，未完成4-8。不得混写为整体EXP已签收。
+- **基线继承补正：** 明确HOME V1.8.3、CEI-4-4双组件/自由探索、UXD3三域协同、Owner关键设计依据、CEI统一HTML和D_EXP九项缺陷的来源版本、继承裁决和归档边界；CEI原始规格/UXD3/Owner原文/统一HTML当前为资料库可回读副本，未全部归档GitHub main；统一HTML受原件/媒资权利限制，不直接公开复制。
+- **工具/操作状态：** 所有工具调用同步返回，无等待中的异步调用；没有业务施工、API/Schema/RLS/权限/Agent Runtime/CI/部署操作。任何历史未提交Blob不计入main交付。
+- **阶段裁决：** R0断点补正完成，`R0_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS`维持。R1—R3保持已完成，不重做。下一步唯一任务R4；不授权业务代码施工。
+- **交付：** 本补正写入PDW-03唯一正式入口§15；CURRENT与progress同步。

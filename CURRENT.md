@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-03 R0完成；G0通过；R1待执行）  
+> 当前核验日期：2026-11-30（PDW-03 R0补正完成；R1—R3已完成；R4待执行）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -43,7 +43,7 @@
 
 ### PDW-03—PDW-05
 
-- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / R4_READY / G2_PENDING`。已完成权威输入、CEI→PDW继承映射、PDW-00/01/02基线核对、既有原型源码核验及 EXP 真实工程能力盘点；正式记录见 [PDW-03入口V0.1](tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md)。G0通过但保留CEI原始规格/UXD3/Owner依据/统一原型未全部归档main的追溯限制；不代表EXP整体设计完成或Owner签收。R1用户旅程、R2探索生命周期与信息架构、R3视觉舞台与二级组件设计均已完成并自检通过；G1通过，G2等待R4双组件协同设计。下一步唯一任务为R4。
+- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / R4_READY / G2_PENDING`。断点核验已确认：CEI-4-4取得的是`OWNER_APPROVED_BOUNDED_HANDOFF`，并非整体L2/EXP体验签收；CEI整体质量仍为`OVERALL_REWORK / OWNER_REVIEW_REQUIRED`，D_EXP仍`OWNER_REVIEW_PENDING`。原始规格、UXD3、Owner依据和统一原型的资料库来源及main归档/权利边界已补入正式入口§15。R1用户旅程、R2探索生命周期与信息架构、R3视觉舞台与二级组件设计均已完成并自检通过；G1通过，G2等待R4双组件协同设计。下一步唯一任务为R4。
 - **PDW-04 Admin、PDW-05个人空间：** `NOT_STARTED`。继续严格按PDW-03→PDW-04→PDW-05顺序推进。
 
 ## 2. PDW统一施工阶段门与M5独立边界
