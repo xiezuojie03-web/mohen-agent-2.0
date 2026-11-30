@@ -7,7 +7,7 @@
 > R2启动核验HEAD：40adb90b8035f9e5b12caa93733ce32ff7c1510a  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6  
 > 前置：R0已由Owner认可；R1已由Owner审核通过；本轮Owner正式授权R2  
-> 阶段状态：R2_DESIGN_COMPLETE / SELF_CHECK_PENDING / OWNER_REVIEW_PENDING  
+> 阶段状态：R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING  
 > 工作包状态：PDW-05_IN_PROGRESS  
 > 执行边界：交互模型、产品语义对象、关系、状态与权限边界设计；不包含详细数据库Schema、API、RLS、HTML原型、生产代码或数据变更。
 
