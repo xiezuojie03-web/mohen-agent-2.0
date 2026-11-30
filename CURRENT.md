@@ -266,3 +266,20 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - 已修复并提交：`117d586748e7d08400765c00be8130ac85c80e33`；原型最新Blob SHA：`1479f99adb2ef4eb880804d30a13a026b1b309c5`。两段内联脚本语法解析PASS；真实浏览器显示仍未测试。
 - 与R5对照基线比较，Owner Release Confirmation、发布/撤回治理门、任务元数据、QualityReport、Audit来源回查均已存在于基线；本轮真实功能增量是补回`advancePath()`并校准路径步骤索引。此前报告对增量的表述已纠正，见R5报告§19。
 - **当前状态：** 等待Owner重新审核修复后的最新HTML；不得标记R5 CLOSED，不得启动R6、PDW-05或后续施工阶段。
+
+
+## PDW-04｜Admin完整治理工作面设计（2026-11-30最新状态）
+
+**当前状态：** R5_OWNER_ACCEPTED / R5_CLOSED / R6_COMPLETE / R7_IN_PROGRESS / ADMIN_IMPLEMENTATION_NOT_STARTED。
+
+- 唯一正式入口：`tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`。
+- R3正式报告：`tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md` V0.5。
+- R4正式报告：`tasks/implementation/PDW/PDW-04_R4_Admin治理信息可视化与交互表达架构设计_V0.1.md` V0.1。
+- R5正式报告：`tasks/implementation/PDW/PDW-04_R5_Admin完整HTML交互原型制作与体验验收报告_V0.1.md`；Owner签收状态R5_CLOSED。
+- R5唯一HTML：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`；Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`。
+- R6报告：`tasks/implementation/PDW/PDW-04_R6_Admin设计工程映射与技术差距审查报告_V0.1.md`；自检`TECHNICAL_SELF_CHECK_PASS_WITH_LIMITATIONS`；提交`93da4b40871a5efdce62f5686aaf1eec622cde98`。
+- R7：尚未完成；不得提前标记PDW-04 CLOSED。
+- 浏览器验收：`NOT_TESTED`，按Owner裁决不执行。
+- 生产Admin UI/API/Schema/RLS/权限/Agent Runtime未修改；阶段B/C、PDW-05均未启动。
+
+下一步唯一任务：完成R7五层交付自检、同步正式入口/CURRENT/progress并回读main后，关闭PDW-04并停止等待Owner指令。
