@@ -243,6 +243,53 @@
 @media(max-width:900px){#expWorkspace .exp-world-hero{min-height:400px;flex-basis:400px}#expWorkspace .exp-world-caption{width:min(350px,48%)}#expWorkspace .exp-world-objects{width:min(330px,42%)}#expWorkspace .exp-world-object img{height:90px}#expWorkspace .exp-world-object.single img{height:145px}}
 @media(max-width:680px){#expWorkspace .exp-topline{padding:8px 12px}#expWorkspace .exp-workarea{padding:6px 7px 8px}#expWorkspace .exp-stage{border-radius:15px}#expWorkspace .exp-stage-head{padding:9px 12px;gap:8px}#expWorkspace .exp-stage-heading h1{font-size:16px}#expWorkspace .exp-evidence-trigger{font-size:10px;padding:7px 9px}#expWorkspace .exp-world-hero{min-height:520px;flex-basis:520px}#expWorkspace .exp-world-caption{left:12px;right:12px;bottom:12px;width:auto;padding:12px 14px}#expWorkspace .exp-world-caption h2{font-size:20px}#expWorkspace .exp-world-caption p{font-size:11px}#expWorkspace .exp-world-objects{top:12px;left:12px;right:12px;width:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#expWorkspace .exp-world-object img{height:88px}#expWorkspace .exp-world-object.single{max-width:none}#expWorkspace .exp-world-object.single img{height:145px}#expWorkspace .exp-world-unknown{top:12px;left:12px;right:12px;width:auto;padding:13px}#expWorkspace .exp-world-bottom{grid-template-columns:1fr;gap:10px;padding:10px 12px}#expWorkspace .exp-world-discover{border-left:0;border-top:1px solid #e5ebe4;padding:9px 0 0}#expWorkspace .exp-stage-foot{padding:8px 10px}#expWorkspace .exp-stage-foot-note{display:none}#expWorkspace .exp-path-nav{max-width:100%;overflow-x:auto}}
 @media(max-width:360px){#expWorkspace .exp-world-hero{min-height:555px;flex-basis:555px}#expWorkspace .exp-hotspot{font-size:10px;padding:7px 9px}#expWorkspace .exp-world-object img{height:78px}#expWorkspace .exp-world-object span{font-size:10px;padding:6px 7px}#expWorkspace .exp-world-caption h2{font-size:18px}}
+
+/* PDW-00 V0.9 global-shell inheritance repair · EXP only */
+.account-wrap{position:relative}
+.avatar{width:36px;height:36px;border-radius:50%;border:1px solid #d2e0d7;background:#e8f0eb;color:var(--deep);font:600 14px var(--serif);display:grid;place-items:center}
+.account-menu{display:none;position:absolute;right:0;top:48px;width:min(290px,calc(100vw - 28px));padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);z-index:90}
+.account-menu.open{display:block}
+.account-menu h3{font:600 16px var(--serif);margin:0 0 5px}
+.account-menu p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 12px}
+.account-role-group{padding-top:10px;border-top:1px solid var(--line)}
+.account-role-group>span{display:block;font-size:10px;color:#87958d;margin-bottom:7px}
+.account-role-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.account-role-options button,.account-personal{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink2);padding:9px 10px;font-size:11px;text-align:left}
+.account-role-options button.selected{background:var(--teal2);border-color:#b8d0c2;color:var(--deep);font-weight:650}
+.account-personal{width:100%;margin-top:10px;background:#f2f6f2}
+.global-footer{display:block;padding:28px clamp(16px,4vw,58px) 18px;border-top:1px solid var(--line);background:#eef3ee;color:#74847c;font-size:10px;line-height:1.7}
+.global-footer .footer-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,1.25fr) 1fr 1fr;gap:38px}
+.global-footer .footer-brand{font:600 24px var(--serif);letter-spacing:.08em;color:#38594f}
+.global-footer .footer-brand-block p{font:12px/1.9 var(--sans);color:var(--muted);max-width:400px;margin:8px 0 0}
+.global-footer .footer-col h3{margin:2px 0 14px;font-size:11px;letter-spacing:.12em;color:#829188;font-weight:600}
+.global-footer .footer-col a{display:block;margin:10px 0;font-size:12px;color:#536c63;text-decoration:none}
+.global-footer .footer-col a:hover{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.global-footer .footer-bottom{max-width:1240px;margin:24px auto 0;padding-top:13px;border-top:1px solid #d8e2da;display:flex;justify-content:space-between;gap:16px;color:#829188;font-size:10px;line-height:1.7}
+.mobile-nav{display:none}
+@media(max-width:900px){.global-footer .footer-inner{grid-template-columns:1.2fr 1fr;gap:24px}.global-footer .footer-col:last-child{grid-column:2}}
+@media(max-width:680px){
+ .shell{grid-template-rows:58px minmax(0,1fr) auto}
+ .global-header{padding:0 14px;gap:8px}
+ .brand strong{font-size:21px}.brand small{display:none}
+ .nav{display:none}.header-tools{margin-left:auto}
+ .global-footer{max-height:34vh;overflow:auto;padding:18px 14px 78px 14px;scrollbar-width:thin}
+ .global-footer .footer-inner{grid-template-columns:1fr 1fr;gap:14px 16px}
+ .global-footer .footer-brand-block{grid-column:1/-1}
+ .global-footer .footer-brand{font-size:18px}
+ .global-footer .footer-brand-block p{font-size:10px;line-height:1.6}
+ .global-footer .footer-col h3{font-size:10px;margin-bottom:8px}
+ .global-footer .footer-col a{font-size:10px;line-height:1.5;margin:7px 0}
+ .global-footer .footer-col:last-child{grid-column:auto}
+ .global-footer .footer-bottom{margin-top:12px;padding-top:9px;flex-direction:column;gap:3px;font-size:9px}
+ .mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:85;padding:6px 5px calc(6px + env(safe-area-inset-bottom));background:#fffefaed;border-top:1px solid var(--line);backdrop-filter:blur(16px)}
+ .mobile-nav button{border:0;background:transparent;color:#71817b;border-radius:10px;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:5px 1px}
+ .mobile-nav button span{font-size:17px;line-height:1}
+ .mobile-nav button.active{background:var(--teal2);color:var(--deep);font-weight:650}
+ .agent-anchor{right:14px;bottom:calc(76px + env(safe-area-inset-bottom))}
+ .agent-panel{right:10px;bottom:calc(138px + env(safe-area-inset-bottom));width:calc(100vw - 20px)}
+ .agent-hint{right:73px;bottom:calc(89px + env(safe-area-inset-bottom))}
+ .account-menu{right:0;top:44px}
+}
 </style>
 <style id="pdw02-studio-integration">
 
@@ -721,9 +768,26 @@ body.agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) + 14px)
 <header class="global-header">
  <a class="brand" href="#" id="brandHome"><strong>墨痕</strong><small>历史文化 · 当下发现</small></a>
  <nav class="nav" aria-label="全局导航">
-  <button class="active" aria-current="page" data-nav="home">首页</button><button data-nav="explore">探索</button><button data-nav="watch">观看</button><button data-nav="studio">创作</button><button data-nav="admin">管理</button>
+  <button class="active" aria-current="page" data-nav="home">首页</button><button data-nav="explore">探索</button><button data-nav="studio">创作</button><button data-nav="watch">观看</button><button data-nav="admin">管理</button>
  </nav>
- <div class="header-tools"><span class="preview-tag">PDW-00—PDW-03 全平台整合体验原型</span><button class="top-action" data-nav="my">我的墨痕</button></div>
+ <div class="header-tools">
+  <div class="account-wrap">
+   <button class="avatar" id="globalAccountButton" type="button" aria-label="账户与角色情境" aria-expanded="false" aria-controls="globalAccountMenu">访</button>
+   <section class="account-menu" id="globalAccountMenu" aria-label="账户与角色菜单">
+    <h3 id="globalAccountName">体验访问者</h3>
+    <p id="globalAccountSummary">此处展示全局账户与角色情境入口。身份和权限均为原型预览，不代表真实登录或授权。</p>
+    <div class="account-role-group"><span>角色情境 · 预览</span>
+     <div class="account-role-options">
+      <button type="button" data-preview-role="member" class="selected">普通成员</button>
+      <button type="button" data-preview-role="creator">创作者</button>
+      <button type="button" data-preview-role="reviewer">审核者</button>
+      <button type="button" data-preview-role="operator">管理员</button>
+     </div>
+    </div>
+    <button class="account-personal" type="button" data-nav="my">进入个人空间 ↗</button>
+   </section>
+  </div>
+ </div>
 </header>
 <main class="stage">
  <iframe class="home-frame" id="homeFrame" title="CEI HOME V1.8.3 横向策展漫游"></iframe>
@@ -806,8 +870,17 @@ body.agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) + 14px)
 </section>
 
 </main>
-<footer class="global-footer"><strong>墨痕</strong><span>在广阔的历史知识中，探寻当下生活的乐趣与意义</span><div class="footer-links"><a href="#about">关于墨痕</a><a href="#sources">来源与使用说明</a><a href="#privacy">隐私说明</a></div></footer>
-<nav class="mobile-nav" aria-label="移动端主导航"><button class="active" data-nav="home"><span>⌂</span>首页</button><button data-nav="explore"><span>⌕</span>探索</button><button data-nav="watch"><span>▷</span>观看</button><button data-nav="studio"><span>✎</span>创作</button><button data-nav="my"><span>◉</span>我的</button></nav>
+<footer class="global-footer">
+ <div class="footer-inner">
+  <div class="footer-brand-block"><div class="footer-brand">墨痕 MoHen</div><p>在广阔的历史知识中，探寻当下生活的乐趣与意义。</p></div>
+  <div class="footer-col"><h3>认识墨痕</h3><a href="#about" data-footer-info="从历史中发现与今天的连接">从历史中发现与今天的连接</a><a href="#methods" data-footer-info="时间 · 空间 · 关系 · 比较">时间 · 空间 · 关系 · 比较</a><a href="#help" data-footer-info="帮助与使用说明">帮助与使用说明</a></div>
+  <div class="footer-col"><h3>来源与信任</h3><a href="#sources" data-footer-info="内容来源与证据说明">内容来源与证据说明</a><a href="#rights" data-footer-info="材料来源与使用权利">材料来源与使用权利</a><a href="#privacy" data-footer-info="个人隐私与授权">个人隐私与授权</a></div>
+ </div>
+ <div class="footer-bottom"><span>墨痕 MoHen 2.0 · 历史文化与当下生活的连接</span><span>来源透明 · 权利清晰 · 用户可控</span></div>
+</footer>
+<nav class="mobile-nav" id="globalMobileNav" aria-label="移动端全局导航">
+ <button class="active" aria-current="page" data-nav="home"><span>⌂</span>首页</button><button data-nav="explore"><span>⌕</span>探索</button><button data-nav="studio"><span>✎</span>创作</button><button data-nav="watch"><span>▷</span>观看</button><button data-nav="my"><span>◉</span>我的</button>
+</nav>
 </div>
 <button class="agent-anchor" id="agentAnchor" aria-label="打开墨痕智能伙伴"><span class="seal">墨</span><i class="agent-dot"></i></button>
 <div class="agent-hint" id="agentHint"><small>墨痕 · 轻提示</small><p>沿着眼前的线索，我们还可以发现更多。</p><button id="hintDismiss">先不打扰</button></div>
@@ -838,6 +911,19 @@ function nav(target,query=''){
  $("expWorkspace")?.classList.remove("is-active");document.body.dataset.surface=target;home?.classList.add("is-hidden");studio?.classList.remove("is-active");
  const names={watch:"观看",admin:"管理",my:"我的墨痕"};$("expTitle").textContent=names[target]||"全局工作面";$("handoffSummary").textContent="此工作面在本次PDW-02原型中保留统一导航入口，不模拟其业务功能。";overlay?.classList.add("open");
 }
+
+// PDW-00 global account/role entry: preview-only state, never an authorization source.
+const globalAccountButton=$("globalAccountButton"),globalAccountMenu=$("globalAccountMenu");
+let globalPreviewRole="member";
+const globalPreviewRoles={member:{label:"普通成员",avatar:"用"},creator:{label:"创作者",avatar:"创"},reviewer:{label:"审核者",avatar:"审"},operator:{label:"管理员",avatar:"管"}};
+function setGlobalPreviewRole(role){if(!globalPreviewRoles[role])return;globalPreviewRole=role;const item=globalPreviewRoles[role];globalAccountButton.textContent=item.avatar;$("globalAccountName").textContent=item.label+" · 体验预览";$("globalAccountSummary").textContent="当前为"+item.label+"情境。此处仅验证账户与角色入口的交互呈现；真实登录身份、角色授权及页面访问必须由服务端确认。";document.querySelectorAll("[data-preview-role]").forEach(b=>b.classList.toggle("selected",b.dataset.previewRole===role));}
+globalAccountButton?.addEventListener("click",()=>{const open=!globalAccountMenu.classList.contains("open");globalAccountMenu.classList.toggle("open",open);globalAccountButton.setAttribute("aria-expanded",String(open));});
+document.querySelectorAll("[data-preview-role]").forEach(b=>b.addEventListener("click",()=>setGlobalPreviewRole(b.dataset.previewRole)));
+document.addEventListener("click",e=>{if(globalAccountMenu?.classList.contains("open")&&!e.target.closest(".account-wrap")){globalAccountMenu.classList.remove("open");globalAccountButton?.setAttribute("aria-expanded","false");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&globalAccountMenu?.classList.contains("open")){globalAccountMenu.classList.remove("open");globalAccountButton?.setAttribute("aria-expanded","false");globalAccountButton?.focus();}});
+document.querySelectorAll("[data-footer-info]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();toast(a.dataset.footerInfo+"：全局说明入口预览，正式内容待产品接入。");}));
+setGlobalPreviewRole("member");
+
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(x=>{x.classList.toggle('active',x.dataset.nav===b.dataset.nav);if(x.dataset.nav===b.dataset.nav)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});nav(b.dataset.nav)}));
 $('brandHome').onclick=e=>{e.preventDefault();nav('home')};
 $('returnHome').onclick=()=>nav('home');
