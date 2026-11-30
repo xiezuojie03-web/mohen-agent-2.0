@@ -591,3 +591,93 @@ S2原“四种任务归属”中的“可选协作者事项”不再作为独立
 R3完成表示Admin治理信息架构与功能组织设计正式收口，不表示PDW-04完整工作包关闭。R4可视化/信息表达设计、R5唯一HTML原型及五层交付仍须按PLAN V1.19 §6和Owner后续授权执行。
 
 **本阶段停止。不得自动启动R4、R5、PDW-05、阶段B或阶段C。**
+
+
+---
+
+## 18｜R4 Admin治理信息可视化与交互表达架构设计（2026-11-30）
+
+### 18.1 阶段授权与基线
+
+- Owner于2026-11-30正式授权启动R4。
+- R4以R3 V0.5为唯一治理业务基线，不重做R3对象、八工作区、六条路径、四类队列和责任模型。
+- 启动时核验main HEAD：5baccb9ea824e5867efb706dbae7b287535eb5f9；PLAN V1.19。
+- R3 V0.5 Blob SHA：aebd270ab1bd4033e609479db23dad75bd6b77b1。
+- R4执行顺序：基线继承 → 数据可用性盘查 → 整体信息表达架构 → 八工作区及关键场景深化 → 一致性自检。
+- 本阶段未制作HTML原型；R5负责唯一完整Admin HTML交互原型。
+
+### 18.2 R4正式交付
+
+唯一正式R4报告：
+
+**tasks/implementation/PDW/PDW-04_R4_Admin治理信息可视化与交互表达架构设计_V0.1.md**
+
+报告版本V0.1，提交：
+
+**ae501c870accb830859030cd1bd5445c9cb267fb**
+
+Blob SHA：
+
+**c7c0c6cc7e7c236f6da7b819e09b3521bdf139d9**
+
+报告包含：
+- R4数据可用性与工程约束矩阵；
+- Admin整体信息表达架构；
+- 八个工作区的用户目标、对象、信息层级、视觉、交互、状态、异常、数据来源、权限和跨区交接；
+- 四类唯一主队列及任务详情/迁移/操作契约；
+- 视觉表达规范、认识状态、证据/关系、风险和数据可用性语义；
+- 组件与交互行为契约；
+- 六条核心治理路径端到端表达规格；
+- PDW-00唯一全局墨痕协作契约；
+- 设计—工程映射；
+- R5唯一HTML原型制作任务书；
+- R4整体自检报告。
+
+### 18.3 数据可用性核验结论
+
+当前main存在作品修订、投稿快照、作品Reviewer决定、发布指针、Gate审计、Studio资产修订、来源/依赖引用解析、UseEvent、Finding、生产运行记录、用户角色/状态及配置检查等局部真实工程基础。
+
+以下目标能力未找到足以证明其完整实现的正式代码/数据合同，必须保留为目标设计或工程缺口：
+- 统一GovernanceTask及四类队列/迁移账本；
+- 完整CheckRun/QualityReport聚合；
+- Owner Release Confirmation独立记录；
+- AssetReviewDecision完整工作流；
+- ImpactAssessment及受影响作品清单；
+- User Level、完整Project Membership、Governance Grant和Invite生命周期；
+- 跨域AuditEvent统一索引；
+- 完整平台服务健康探活和运行监控。
+
+所有静态源码证据不等于云端数据库/RLS/生产运行PASS；本轮未运行真实数据库、浏览器、权限、Agent或端到端。
+
+### 18.4 继承与范围保护
+
+- PDW-00唯一全局墨痕、导航、Token、三状态轴、Context Envelope、隐私/权限边界：KEEP。
+- PDW-01 HOME发现体验、PDW-02 Studio创作工作空间、PDW-03 EXP证据/关系体验：KEEP，不复制其页面专属工作流。
+- WATCH继续遵循M5既有合同，不改造成Admin子工作区。
+- Admin不采用双组件模式，不新增Admin专属Agent。
+- 未修改PLAN V1.19、生产UI/CSS/API、数据库Schema/RLS/权限、Agent Runtime、D/L/G、Runner/Registry、专业Gate、HOME/Studio/EXP/WATCH或部署配置。
+- 未启动PDW-05、阶段B、阶段C或任何生产工程施工。
+
+### 18.5 自检与阶段状态
+
+- R3治理对象覆盖：PASS。
+- 八工作区完整性：PASS。
+- 四队列唯一性与状态契约：PASS_WITH_LIMITATIONS（统一任务服务未实现）。
+- 六条核心治理路径：PASS。
+- Owner/Agent/Reviewer/专业Gate责任：PASS。
+- Owner自创发布责任确认：PASS_WITH_LIMITATIONS（独立记录/API未实现）。
+- 证据、认识状态、权限、审计和平台运行：PASS_WITH_LIMITATIONS（部分读模型/服务未实现或未验证）。
+- PDW-00至PDW-03继承：PASS。
+- R5可继承性：PASS。
+
+**R4正式状态：**
+
+R4_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING
+
+R5_NOT_STARTED / ADMIN_IMPLEMENTATION_NOT_STARTED
+
+### 18.6 下一阶段与停止点
+
+R5唯一任务为制作继承PDW全局父壳的Admin完整HTML交互原型，依据R4报告§12任务书执行。原型中的未实现数据和操作必须标记SIMULATED，不得冒充真实生产能力。
+
+**R4至此停止。** 等待Owner审核或明确授权后再启动R5。不得自动启动R5、PDW-05、阶段B、阶段C或Admin生产工程施工。
