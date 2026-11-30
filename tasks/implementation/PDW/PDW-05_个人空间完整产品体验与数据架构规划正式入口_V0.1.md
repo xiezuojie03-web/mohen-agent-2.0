@@ -86,8 +86,6 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 
 ## 5. R1自检结果（历史）
 
-## 5. R1自检结果
-
 - 三个核心体验体系完整：PASS。
 - 游戏化机制比较、推荐与禁止项：PASS。
 - HOME/EXP/WATCH/Studio跨模块关系：PASS_WITH_LIMITATIONS（源模块真实运行未验证）。
@@ -98,7 +96,7 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 - 未越过HTML、Schema/API/RLS和生产工程边界：PASS。
 - CURRENT、progress和本入口同步后须从main回读复核。
 
-**最终状态：R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED。等待Owner审核，不自动启动R2。**
+**历史交付自检状态：R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS。Owner已于2026-11-30审核通过R1并授权R2；本行仅记录R1交付时状态，不代表当前停止点。**
 
 
 ## 6. R2交付索引与停止记录
