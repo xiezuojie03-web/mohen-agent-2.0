@@ -312,3 +312,63 @@ R5_IN_PROGRESS / SELF_CHECK_PARTIAL / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REV
 - 未修改生产工程、PDW-00原始可操作HTML、API、数据库、权限或Agent Runtime。
 
 最新R5整合HTML Blob SHA：27335b6a4d9a72b104ddf14984e53522925e7537。
+
+
+## 18. R5最终执行收口与自检补充（2026-11-30）
+
+### 18.1 最新原型与提交
+
+- 唯一原型路径保持不变：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`。
+- 最新提交：`9cd7c757f69570f9fc718304e87722d695c29ba1`。
+- 最新Blob SHA：`e78af753f66d48291e10652d1c95914d3ac56e61`。
+- GitHub main回读已确认最新Blob SHA与提交版本一致。
+- 本轮只修改上述Admin整合原型HTML；未修改PDW-00至PDW-03原始交付、生产Admin代码、API、数据库Schema/RLS、权限、Agent Runtime、D/L/G、Runner/Registry、CI或部署。
+
+### 18.2 R5剩余交互细项完成
+
+1. **Owner Release Confirmation独立记录：** 增加独立模拟记录对象，绑定精确work、revision与SubmissionSnapshot，保存Owner身份、时间、状态、证据/资产引用及权利范围；明确`reviewerDecisionRef=null`，不生成或替代ReviewerDecision。
+2. **发布前置条件：** 增加独立前置复核步骤。发布动作必须同时满足当前精确修订对应的Owner Release Confirmation（Owner自创作品路径）和前置复核记录；未满足时阻断。前置复核不会自动清除Finding或把UNKNOWN改成PASS。
+3. **撤回记录：** 只有存在已发布的精确修订时才开放撤回；记录绑定修订、原因、操作者、时间和影响范围。未发布作品的撤回请求被阻断。
+4. **任务详情：** 增加任务状态、创建时间、最近更新时间及协作者字段；任务迁移时更新本地模拟更新时间。
+5. **QualityReport：** 增加`QR-026-011`示例，聚合CheckRun、精确作品修订、SubmissionSnapshot、规则集版本、逐项检查结果及Finding引用；明确其为模拟报告，不表示生产覆盖率或史实正确性。
+6. **治理记录回查：** 增加事件来源类型、来源对象引用与模拟原始载荷展开；强调Audit索引不能替代Owner确认、ReviewerDecision、CheckRun或Receipt等业务真源。
+7. **六条核心治理路径：** 校准Owner确认、发布前置复核及后续模拟回执的步骤索引；作品发布路径的Owner确认发生在发布前置复核之前，避免确认顺序错位。
+
+### 18.3 最新静态与模拟交互回归
+
+- Admin内联脚本语法解析：PASS。
+- 八个工作区、四类唯一主队列、六条治理路径：静态结构检查PASS。
+- Owner Release Confirmation精确修订/快照绑定及与ReviewerDecision分离：PASS。
+- 发布前置条件门、未发布作品撤回阻断、撤回记录字段：PASS。
+- 任务状态/时间/协作者、QualityReport聚合、Audit原始来源回查：PASS。
+- 六条治理路径在模拟DOM宿主中逐步执行：6/6完成，Owner确认弹层均能完成并关闭。
+- 作品发布路径：独立Owner责任记录生成、发布前置复核通过后生成模拟发布回执。
+- 普通Creator作品：Owner自创作品责任确认路径不适用；未发布作品撤回被阻断。
+- 质控报告与审计来源面板：模拟DOM渲染检查PASS。
+- Admin脚本不调用生产网络接口；所有状态变化均为本地模拟。
+
+### 18.4 全局父壳与空间规则静态核对
+
+- 桌面顶部56px/底部30px；平板顶部54px/底部28px；手机顶部50px、页尾不占主布局高度。
+- 手机端六入口底部导航为六列布局。
+- 全局品牌字标使用PDW-00既有`--teal` Token；顶部品牌链接无浏览器默认下划线。
+- 减少动态偏好CSS规则存在。
+- HOME、Studio、EXP、Admin继续位于同一整合父壳；全局墨痕入口与面板各只有一个宿主。
+- 以上均为源码/CSS规则静态核对，不代表真实浏览器渲染结果。
+
+### 18.5 未运行与未接入边界
+
+- 按Owner明确裁决，不执行真实浏览器验收；桌面/平板/手机真实渲染、触屏操作、实际键盘焦点与Escape体验、浏览器控制台均为`NOT_TESTED`。
+- 真实Agent、生产治理任务、QualityReport服务、AuditEvent持久化、Reviewer/Gate、发布/撤回API、数据库/RLS、真实权限及Runner均未接入。
+- 模拟记录不持久化，不产生真实发布、撤回、授权、撤权或平台运行副作用。
+- 本次静态和模拟回归不能证明生产系统具备上述能力。
+
+### 18.6 R5最终状态与停止边界
+
+**执行方结论：**
+
+`R5_EXECUTION_COMPLETE / STATIC_AND_SIMULATION_CHECK_PASS / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REVIEW_PENDING`
+
+R5执行范围内的HTML原型、治理交互补齐、六路径模拟回归及静态自检已完成。真实浏览器验收按Owner裁决不执行，相关体验项目保持`NOT_TESTED`，不作为待恢复资源的阻塞项。
+
+**当前唯一下一步：** 提交Owner审核最新整合HTML原型。Owner审核与签收完成前，R5不得标记CLOSED；不得启动R6、PDW-05、阶段B、阶段C或Admin生产工程施工。
