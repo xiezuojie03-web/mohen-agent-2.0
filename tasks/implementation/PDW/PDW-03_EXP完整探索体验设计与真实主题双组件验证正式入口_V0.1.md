@@ -6,7 +6,7 @@
 >
 > 目标收口状态：CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED
 >
-> Owner 尚未签收。本文件的 R0 完成不代表 PDW-03 整体完成，也不构成任何业务代码施工授权。
+> R5唯一EXP原型效果已获Owner验收；R6/R7技术合同由执行方自检。PDW-03现已正式关闭，但不构成任何业务代码施工授权。
 
 ## 0. 任务边界与唯一权威
 
@@ -1768,10 +1768,10 @@ R6：`COMPLETE / SELF_CHECK_PASS`。上述合同为设计交接，不是生产�
 
 #### 17.20.6 最终状态与后续阶段门
 
-当前建议状态：
+当时建议状态（历史记录，已由§17.21正式关闭回执取代）：
 `R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED`
 
-PDW-03整体尚未CLOSED，Owner最终签收尚未取得。Owner签收前不得写`OWNER_APPROVED`或`CLOSED`。后续PDW-04设计仍须遵守PLAN §6唯一顺序；阶段B/C必须等待全部PDW工作包签收及Owner另行授权。本次R6/R7不构成任何业务代码施工授权。
+本段记录R6/R7初次提交时的待校准状态；当前有效状态以§17.21为准。
 
 
 ---
