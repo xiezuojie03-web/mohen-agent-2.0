@@ -946,3 +946,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **能力边界：** 全部对象与交互为演示数据和本地模拟状态；未调用生产API，不写生产数据库，不实施真实EXP/WATCH/Studio跨模块恢复、Agent授权或数据导出/删除。R2中WATCH UI接线、EXP Operator跨所有者访问风险仍是后续工程映射事项。
 - **范围保护：** 未修改PDW-00至PDW-04签收成果、PLAN、生产UI/API/Schema/RLS/权限/Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产数据；未启动PDW-05设计—工程映射、阶段B或阶段C。
 - **正式状态：** `R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED`。PDW-05仍IN_PROGRESS；当前唯一下一步为Owner浏览器验收R3 HTML原型，签收前不得启动下一阶段。
+
+- **R3交付映射与自检报告：** `tasks/implementation/PDW/PDW-05_R3_交付映射与原型自检报告_V0.1.md`，创建提交 `7822cbbf8e5b3e04858b78b9124f0e66ec597080`；已回读核验并纳入PDW-05正式入口与CURRENT索引。
