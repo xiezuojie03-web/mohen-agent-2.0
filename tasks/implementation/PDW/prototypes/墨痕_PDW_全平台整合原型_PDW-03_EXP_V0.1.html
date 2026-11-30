@@ -725,7 +725,7 @@ body.studio-agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) 
 <div class="agent-hint" id="agentHint"><small>墨痕 · 轻提示</small><p>沿着眼前的线索，我们还可以发现更多。</p><button id="hintDismiss">先不打扰</button></div>
 <section class="agent-panel" id="agentPanel" aria-label="墨痕智能伙伴面板">
  <header class="agent-head" id="agentDragHandle"><div><strong>墨痕</strong><small>全局智能伙伴 · 全局视野优先</small></div><div class="agent-panel-tools"><button type="button" id="agentDockToggle" title="固定并列在视觉舞台右侧">并列</button><button type="button" id="agentFloatToggle" title="自由拖动墨痕面板">浮动</button><button id="agentClose" aria-label="关闭">×</button></div></header>
- <div class="agent-body"><section class="agent-global-view" id="agentGlobalView"><small>全局视野 · 第一优先级</small><strong>我关注的是你在墨痕中的整体探索与创作脉络。</strong><p>跨项目的主题联系、长期目标、已形成的认识与仍待解决的问题，构成持续理解的主线。</p></section><div class="agent-context-label">当前页面情境 · 辅助上下文</div><div class="context" id="agentContext">当前情境：HOME · 漫游全部</div><p id="agentRoleNote">当前页面只补充局部工作情境，不替代墨痕的全局视野。</p><div class="exp-agent-proposal" id="expAgentProposal"><small>墨痕 · 探索建议（等待确认）</small><p id="expProposalText"></p><button type="button" id="expProposalApply">确认并切换舞台焦点</button></div><div class="studio-chat-history" id="studioChatHistory" aria-label="当前项目的墨痕对话历史" hidden></div></div>
+ <div class="agent-body"><section class="agent-global-view" id="agentGlobalView"><small>全局视野 · 第一优先级</small><strong>我关注的是你在墨痕中的整体探索与创作脉络。</strong><p>跨项目的主题联系、长期目标、已形成的认识与仍待解决的问题，构成持续理解的主线。</p></section><div class="agent-context-label">当前页面情境 · 辅助上下文</div><div class="context" id="agentContext">当前情境：HOME · 漫游全部</div><p id="agentRoleNote">当前页面只补充局部工作情境，不替代墨痕的全局视野。</p><div class="exp-agent-proposal" id="expAgentProposal"><small>墨痕 · 探索建议（本地交互夹具 · 等待确认）</small><p id="expProposalText"></p><div style="display:flex;gap:7px;flex-wrap:wrap"><button type="button" id="expProposalApply">确认并切换舞台焦点</button><button type="button" id="expProposalDismiss" style="background:#fff;color:#587568;border:1px solid #d4e2d8">暂不采纳</button></div></div><div class="studio-chat-history" id="studioChatHistory" aria-label="当前项目的墨痕对话历史" hidden></div></div>
  <form class="agent-input" id="agentForm"><input id="agentQuestion" placeholder="你想从哪里继续？" autocomplete="off"><button type="submit">开始探索</button></form>
 </section>
 <script>
@@ -853,7 +853,7 @@ function expClickHandler(e){
  if(e.target.closest("#expProposalApply")){if(expSession.proposal){expApplyFocus(expSession.proposal.focus,"mohen-confirmed");expSession.proposal=null;expSetAgentContext();}return;}
 }
 $("expWorkspace").addEventListener("click",expClickHandler);
-$("expAgentProposal").addEventListener("click",e=>{if(e.target.closest("#expProposalApply")&&expSession.proposal){expApplyFocus(expSession.proposal.focus,"mohen-confirmed");expSession.proposal=null;expSetAgentContext();}});
+$("expAgentProposal").addEventListener("click",e=>{if(e.target.closest("#expProposalApply")&&expSession.proposal){expApplyFocus(expSession.proposal.focus,"mohen-confirmed");expSession.proposal=null;expSetAgentContext();}else if(e.target.closest("#expProposalDismiss")){expSession.proposal=null;expSetAgentContext();}});
 $("agentAnchor").addEventListener("click",()=>{if(document.body.dataset.surface==="explore")expSetAgentContext();});
 
 const studioSteps=[["brief","委托"],["research","研究"],["insight","认识"],["create","创作"],["deliver","交付"]];
