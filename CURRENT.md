@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-11-30（PDW-03已正式关闭；PDW-04 R0/R1/R2完成，R3-S1至R3-S4已完成并自检收口；R4/R5未启动；Admin原型与生产工程未启动）  
+> 当前核验日期：2026-11-30（PDW-03已正式关闭；PDW-04 R0-R4已完成，R5已授权并进行中；Admin整合式HTML原型V0.1已提交，真实浏览器验收阻塞；Admin生产工程未启动）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -213,3 +213,17 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - **正式报告：** `tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md`；报告提交 `1c59b1aecabcae05abedc23efc57e5e58a43e68b`。
 - **范围保护：** 未制作Admin HTML原型；未修改生产代码、API、Schema、RLS、权限配置、Agent Runtime、D/L/G、专业Gate、Runner/Registry、CI或部署；未改动PDW-00至PDW-03签收成果。
 - **下一步：** 等待Owner审核R3；R4/R5保持NOT_STARTED，不自动进入后续阶段。
+
+
+## 2026-11-30｜PDW-04 R5 Admin整合式HTML原型阶段性交付
+
+- **正式状态：** R5_IN_PROGRESS / SELF_CHECK_PARTIAL / BROWSER_VERIFICATION_BLOCKED / OWNER_REVIEW_PENDING。
+- **S1基线继承：** 已核验CURRENT、PLAN V1.19、PDW-04入口、R3/R4报告、PDW-00至PDW-03正式入口/原型，以及生产Admin关键源码。未发现阻止制作的重大基线问题。
+- **父壳来源：** PDW-03全平台整合原型，Blob SHA 011c60885544429c822c7e52d212a1feeb2087f9。R5在该文件副本中增加Admin，没有覆盖PDW-03原文件。
+- **HTML原型：** tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html；Blob SHA 025289e8b92a555e8149229a23411ffe4f982c5c。
+- **阶段报告：** tasks/implementation/PDW/PDW-04_R5_Admin完整HTML交互原型制作与体验验收报告_V0.1.md。
+- **已完成：** 八工作区模拟结构、四类唯一主队列、六条核心治理路径、全局唯一墨痕情境连接；两段内联JS语法解析通过；模拟DOM烟测确认八工作区渲染、队列切换、Grant确认/撤权和六条路径逐步执行通过。
+- **浏览器限制：** 真实浏览器会话未启动，远程浏览器执行服务余额为负（-USD 0.04）；桌面/平板/手机实际视口、触屏、键盘焦点、Escape、减少动态偏好和浏览器控制台均NOT_RUN。响应式CSS已定义，但不能将其等同于浏览器验收。
+- **剩余缺口：** 作品治理的Owner Release Confirmation独立记录表达、证据/资产引用、发布/撤回前置条件与记录；任务状态和时间字段；QualityReport与统一审计来源；真实浏览器多视口验收。
+- **范围保护：** 未修改生产Admin UI/API、数据库Schema/RLS/权限、Agent Runtime、D/L/G、Runner/Registry、专业Gate、HOME/Studio/EXP/WATCH生产能力；未启动PDW-05、阶段B或阶段C。
+- **下一步唯一任务：** 继续R5-S4真实浏览器验收，并补齐R5报告列出的交互细项；完成R5最终自检后交Owner体验验收。不得自动启动R6、PDW-05、阶段B、阶段C或Admin生产工程。
