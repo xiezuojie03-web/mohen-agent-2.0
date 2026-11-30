@@ -79,7 +79,7 @@
 - R1报告：`tasks/implementation/PDW/PDW-05_R1_个人空间产品体验架构设计报告_V0.1.md`，Owner已审核通过。
 - R2报告：`tasks/implementation/PDW/PDW-05_R2_个人空间交互模型与数据对象边界设计报告_V0.1.md`。
 - PDW-05正式入口：`tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md` V0.3。
-- R2报告创建提交：`b9af7d4dc48ff293f73ba83a3a2a271c349d587c`；正式入口和本CURRENT/progress随后同步提交，最终SHA以回读记录为准。
+- R2报告创建提交：`b9af7d4dc48ff293f73ba83a3a2a271c349d587c`；当前状态：`R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。正式入口和本CURRENT/progress已同步。
 - R2交付：五区交互模型、兴趣脉络对象与生命周期、跨模块恢复/Checkpoint、个人探索旅程与成长成就、资料隐私与授权、A—H八类数据对象、跨模块关系图、角色/Agent权限矩阵、九类状态机、异常恢复规则及工程映射。
 - R2限制：数据库/RLS、真实浏览器、Agent Runtime、跨模块恢复和生产端到端均未运行验证；本轮未制作HTML原型、未设计详细Schema/API/RLS、未修改生产代码/数据/权限。
 - 关键工程差距：EXP会话访问辅助当前允许Operator跨所有者访问；个人空间不得继承该默认授权。WATCH进度API存在，但WatchGallery接线未确认。详见R2报告§13。
