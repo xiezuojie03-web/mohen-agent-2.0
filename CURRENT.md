@@ -43,7 +43,7 @@
 
 ### PDW-03—PDW-05
 
-- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / R4_COMPLETE / G2_PASS / R5_IN_PROGRESS / THEME_SELECTED / PROTOTYPE_V0.2_WITHDRAWN_FROM_REVIEW / DESIGN_INHERITANCE_REWORK_REQUIRED / G3_PENDING`。CEI-4-4边界、CEI整体质量及D_EXP历史状态仍按正式入口记录，不因本轮原型迭代改判。R1—R4及G0—G2均保持已完成状态。Owner已否定V0.2：其未继承PDW-00/01/02统一父壳与全局墨痕宿主，EXP也未实现固定视觉舞台内的动态变化及双组件协同。V0.2撤回Owner验收，不作为有效R5交付；此前静态代码PASS仅对失败源码成立。R0—R4研究合同保留，R5须基于PDW-02全平台整合父壳重构，G3保持PENDING。详见PDW-03正式入口§17.11。
+- **PDW-03 EXP：** `IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / R4_COMPLETE / G2_PASS / R5_IN_PROGRESS / V0.2_WITHDRAWN_FROM_REVIEW / INTEGRATED_PARENT_SHELL / V0.1_READY_FOR_OWNER_REVIEW / STATIC_DESIGN_CHECK_PASS / G3_PENDING`。R0—R4及G0—G2保持原完成状态。旧独立V0.2已撤回验收；最新原型已在PDW-02已签收统一父壳内增量加入EXP，原样保留HOME srcdoc和Studio工作面，复用唯一全局墨痕宿主。Owner真实浏览器体验验收待进行；G3保持PENDING。详见PDW-03正式入口§17.12。
 - **PDW-04 Admin、PDW-05个人空间：** `NOT_STARTED`。继续严格按PDW-03→PDW-04→PDW-05顺序推进。
 
 ## 2. PDW统一施工阶段门与M5独立边界
@@ -64,12 +64,12 @@
 
 ## 4. 下一步唯一任务
 
-**当前唯一任务：继续完成PDW-03 R5｜唯一HTML原型浏览器/多视口验收并关闭G3。**
+**当前唯一任务：PDW-03 R5｜Owner真实浏览器体验验收与集中反馈。**
 
 - **前置条件：** PDW-00、PDW-01、PDW-02均已完成设计签收；PDW-02正式入口V1.1 §31为关闭依据。
 - **上位标准：** [MAB施工计划V1.19](tasks/implementation/MAB/PLAN.md) §6.1.1五层交付契约、§6.1.2阶段A/B/C门禁及§6中PDW-03工作包定义。
 - **PDW-03责任边界：** EXP采用“探索视觉舞台 + 全局墨痕体验组件”双组件；舞台及二级组件必须围绕探索过程独立设计，不移植Studio创作流程，不新增EXP专属Agent，不修改全局墨痕标准。
-- **阶段门：** 本轮只启动PDW-03设计研究和五层交接准备；不得启动EXP业务代码施工。PDW-04、PDW-05仍按顺序等待前序工作包签收；全部PDW完成后才进入阶段B。
+- **当前原型：** [PDW-03 EXP统一父壳整合原型V0.1](tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html)，正式入口§17.12为当前依据。
 - **M5边界：** WATCH仍归M5既有合同和授权，不新增WATCH工作包；PDW-03不得改变WATCH或Studio既有业务合同。
 
 ## 5. 既有历史审计入口
@@ -100,11 +100,15 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - R5保持`IN_PROGRESS`，G3保持`PENDING`；不得进入R6/R7。唯一下一步：Owner提供可用且获授权的真实浏览器通道，恢复后完成真实运行验收。
 
 
-## PDW-03 R5最新状态（2026-11-30，Owner验收交付）
+## PDW-03 R5最新状态（2026-11-30，继承式EXP统一父壳原型已交付）
 
-- 唯一正式原型稳定路径：tasks/implementation/PDW/prototypes/PDW-03_EXP_金泽水乡双组件自由探索原型_V0.1.html；文件内部版本V0.2；Blob SHA 7e57efcecb03e534b4b6301dc28dddcd6f74daf4；最终提交 d4cc5827106d80c89e37108903bcdde101c965fc。
-- AI技术设计静态自检PASS：脚本语法解析、31个DOM ID唯一且引用齐全、内联事件处理器齐全；焦点/证据同步、建议确认与取消、路径历史回退、双组件开合与四类异常夹具的逻辑检查通过。
-- Owner实际浏览器/多视口/交互体验验收待进行；浏览器自动化NOT_RUN，不再作为AI原型设计交付阻断条件。HOME真实跨页恢复仍为MOCK_ONLY/NOT_RUN。
-- R5保持IN_PROGRESS / V0.2_READY_FOR_OWNER_REVIEW；G3保持PENDING；R6/R7均NOT_STARTED。未授权工程施工。
-- 下一步唯一任务：Owner直接验收GitHub main唯一HTML原型并集中反馈；按反馈修订后提交G3。
-- 正式依据及Owner验收清单见PDW-03正式入口§17.10。
+- **唯一当前Owner体验验收原型：** tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html。
+- **最新原型Blob SHA：** 5a76dafe33a9271dc429e9f4511c47a707e223c4；**最新提交：** 6951ec296d09c64f20a1c5d7957c06ae86c1fc7b。
+- **结构父级：** PDW-02已签收整合原型，Blob SHA 3034b6964a0c03da6c737ab2dbff96793e5a963a。
+- HOME srcdoc与PDW-02父级逐字节一致；Studio工作面完整HTML与父级逐字节一致；全局导航、Footer、移动导航和唯一全局墨痕宿主保留。EXP为同一stage内的固定舞台工作面。
+- EXP包含整体观察、时间变化、关系发现、空间体验、原件与线索五类Surface；同一探索会话支持L-ALL/L-WM/L-WE/L-W四种布局。默认L-W，墨痕安静、证据关闭；建议需用户确认才改变舞台，并提供“暂不采纳”。
+- 金泽主题落入已核验的万安桥、普济桥、颐浩禅寺与1992原址重建材料；保留1265/1267异文、河道名称冲突、HR-4候选、U5/U7/U8未知边界；不绘制无来源历史河线或伪历史地图。
+- **AI源码级静态设计自检PASS：** 外层HTML标签栈闭合；JavaScript语法解析通过；68个静态DOM ID无重复；HOME srcdoc和Studio工作面继承对照通过；全局墨痕入口/面板各一份；四种布局、五类Surface、证据默认关闭、建议确认/暂不采纳逻辑均已核对。
+- **NOT_RUN：** 真实浏览器渲染、桌面/平板/390px/320px多视口、键盘/触屏、真实Agent/ContextEnvelope和生产路由。自动化NOT_RUN不阻断本轮设计原型交付，也不代表运行PASS。
+- **正式状态：** R5_IN_PROGRESS / INTEGRATED_PARENT_SHELL / V0.1_READY_FOR_OWNER_REVIEW / STATIC_DESIGN_CHECK_PASS / G3_PENDING；R6/R7 NOT_STARTED；未授权工程施工。
+- **下一步唯一任务：** Owner在真实浏览器检查唯一原型并集中反馈；执行方按反馈修订后提交G3。正式记录见PDW-03入口§17.12。
