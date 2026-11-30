@@ -679,7 +679,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 ## 2026-11-30｜PDW-03 R5继承式EXP统一父壳原型重构
 
 - **纠偏依据：** 按Owner明确纠正，撤回独立EXP页面式原型的验收资格；以PDW-02已签收全平台整合原型为唯一结构父级。R0—R4研究合同继续有效，不重复研究，不修改PLAN阶段门。
-- **唯一当前原型：** tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html；最新Blob SHA 48bf1a86b9c311b8dc9df6ce53b6a69473123c7e；最新提交 52ac4548f9a6e095b39ac6155e60198311a7c1e7。
+- **唯一当前原型：** tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html；最新Blob SHA 78ac82eb3e22b5e40622bc392558e722c047015f；最新提交 fdc55350d010dbbb6a2cb56541608c48cbbb7490。
 - **父级继承证据：** HOME iframe srcdoc与PDW-02父级逐字节一致；Studio工作面完整HTML片段逐字节一致；全局顶部导航、Footer、移动导航与共享舞台结构保留；全局墨痕入口/面板各仅一份。EXP作为同一main.stage内部工作面增量加入。
 - **EXP形态：** 固定舞台外壳，五类内部Surface（整体观察、时间变化、关系发现、空间体验、原件与线索）；同一探索会话支持L-ALL/L-WM/L-WE/L-W。默认L-W，墨痕安静、证据关闭。直接点选对象可改焦点；墨痕建议必须经用户确认，另有暂不采纳动作。
 - **真实主题：** 落实§17.1—17.3已核验的万安桥、普济桥、颐浩禅寺和1992原址重建来源；保留1265/1267年代异文、水道名称差异、HR-4候选、U5/U7/U8边界；不绘制无来源历史河线/历史坐标，不伪造历史影像；三张Fayhoo/CC BY-SA 3.0当代实景照片已进入空间Surface并标明许可。
