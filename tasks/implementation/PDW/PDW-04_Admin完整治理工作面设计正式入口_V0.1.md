@@ -786,3 +786,13 @@ Owner要求进一步调整顶部导航左侧“墨痕”品牌字标颜色，使
 - **当前状态：** `R5_EXECUTION_COMPLETE / STATIC_AND_SIMULATION_CHECK_PASS / OWNER_REVIEW_PENDING`。R5尚未由Owner签收，不能标记CLOSED。
 - **下一步唯一动作：** Owner审核最新整合HTML原型。审核签收前停止，不启动R6、PDW-05、阶段B、阶段C或Admin生产工程施工。
 - **正式报告：** `tasks/implementation/PDW/PDW-04_R5_Admin完整HTML交互原型制作与体验验收报告_V0.1.md` §18。
+
+
+### 19.9 页面初始化故障修复及R5基线差异纠偏（2026-11-30）
+
+- Owner指出最新原型只显示全局底座。复核确认HOME、Studio、EXP、Admin源码仍在HTML中，但HOME初始化与全局导航脚本语法失败，导致iframe未加载、工作面无法切换。
+- 根因是此前全局品牌样式修改将未转义的多行CSS插入HOME的`homeSource`双引号字符串。该缺陷在R5对照基线中已存在，是此前修改引入且未被发现的交付缺陷。
+- 已修复：移除HOME字符串中的错误插入，将品牌样式放回外层全局样式，并修正外层CSS中的字面量换行符。修复提交`117d586748e7d08400765c00be8130ac85c80e33`；最新原型Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`。
+- 修复后两段内联脚本语法解析PASS；不代表真实浏览器视觉和交互验收通过。
+- 与R5基线`4f1a204ac8a64818d94eea2adb3fa5ce4ac7482b`对照，Owner Release Confirmation、发布门、撤回记录、任务元数据、QualityReport、Audit回查等原型能力均已存在于基线，不应记为本轮新增。真实增量主要是补回缺失的`advancePath()`路径推进控制器并校准路径步骤索引。
+- 纠偏与修复详情见R5报告§19。当前仍等待Owner审核，不能关闭R5或启动后续阶段。
