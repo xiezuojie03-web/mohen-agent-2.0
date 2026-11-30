@@ -1465,7 +1465,7 @@ CEI D_EXP报告已指出：真实原件未始终成为首屏主视觉；五个�
 
 - 原型唯一路径：tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html。
 - 本轮页面内部版本：V0.4；稳定文件名不变。
-- 本节对应提交以GitHub main最终提交记录为准。
+- 原型最终V0.4提交：6cc9099c118984a9f76abed56aec6a44455b93cf；原型Blob SHA：b62424f6695aa1cf71ca31b3d30616a2ed95484b。
 - R5：IN_PROGRESS / V0.4_SOURCE_UPDATED / SOURCE_INHERITANCE_RECHECKED / BROWSER_VALIDATION_NOT_RUN / OWNER_REVIEW_REQUIRED。
 - G3：PENDING；R6/R7继续NOT_STARTED。
 - 不修改PDW-00/01/02正式设计文件，不启动生产业务代码、API、数据库、权限或Agent Runtime施工。
