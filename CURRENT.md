@@ -103,7 +103,7 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 ## PDW-03 R5最新状态（2026-11-30，继承式EXP统一父壳原型已交付）
 
 - **唯一当前Owner体验验收原型：** tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html。
-- **最新原型Blob SHA：** 48bf1a86b9c311b8dc9df6ce53b6a69473123c7e；**最新提交：** 52ac4548f9a6e095b39ac6155e60198311a7c1e7。
+- **最新原型Blob SHA：** 78ac82eb3e22b5e40622bc392558e722c047015f；**最新提交：** fdc55350d010dbbb6a2cb56541608c48cbbb7490。
 - **结构父级：** PDW-02已签收整合原型，Blob SHA 3034b6964a0c03da6c737ab2dbff96793e5a963a。
 - HOME srcdoc与PDW-02父级逐字节一致；Studio工作面完整HTML与父级逐字节一致；全局导航、Footer、移动导航和唯一全局墨痕宿主保留。EXP为同一stage内的固定舞台工作面。
 - EXP包含整体观察、时间变化、关系发现、空间体验、原件与线索五类Surface；同一探索会话支持L-ALL/L-WM/L-WE/L-W四种布局。默认L-W，墨痕安静、证据关闭；建议需用户确认才改变舞台，并提供“暂不采纳”。
