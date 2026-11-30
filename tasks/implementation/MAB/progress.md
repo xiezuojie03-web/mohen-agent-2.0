@@ -827,3 +827,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态同步：** PDW-04正式入口§16、CURRENT.md及本progress同步R3实际完成状态。R4/R5保持NOT_STARTED。
 - **范围保护：** 未制作HTML原型；未修改生产代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/专业Gate/Runner/Registry/CI/部署；未修改PDW-00至PDW-03签收成果。
 - **下一步：** 等待Owner审核R3，不自动启动R4/R5。
+
+
+## 2026-11-30｜PDW-04 R5 Owner签收与R6设计—工程映射完成
+
+- **R5 Owner签收：** Owner已签收最新R5整合HTML原型；正式状态`R5_OWNER_ACCEPTED / R5_CLOSED`。
+- **唯一原型：** `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`；Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`；修复提交`117d586748e7d08400765c00be8130ac85c80e33`。
+- **浏览器边界：** 按Owner裁决真实浏览器验收保持`NOT_TESTED`，不重新执行，不作为R5/PDW-04阻塞。
+- **R6报告：** `tasks/implementation/PDW/PDW-04_R6_Admin设计工程映射与技术差距审查报告_V0.1.md`；创建提交`93da4b40871a5efdce62f5686aaf1eec622cde98`。
+- **R6状态：** `R6_COMPLETE / TECHNICAL_SELF_CHECK_PASS_WITH_LIMITATIONS`。已完成八工作区、四队列、六路径、对象模型、角色权限、Agent边界、API/服务/Schema/RLS/审计及未来工程依赖映射。
+- **关键差距：** 统一GovernanceTask、Owner Release Confirmation、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、完整Membership/Grant/Invite、跨域AuditEvent等未实现或未证实；不冒充生产能力。
+- **范围保护：** 未修改生产Admin UI/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署或生产数据。
+- **当前状态：** R5_CLOSED / R6_COMPLETE / R7_IN_PROGRESS / ADMIN_IMPLEMENTATION_NOT_STARTED。
+- **下一步：** R7五层交付自检与正式收口；不启动PDW-05、阶段B或阶段C。
