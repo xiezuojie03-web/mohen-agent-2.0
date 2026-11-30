@@ -687,3 +687,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **NOT_RUN：** 真实浏览器渲染、桌面/平板/390px/320px视口、键盘/触屏、真实Agent/ContextEnvelope和生产路由。浏览器自动化NOT_RUN不阻断本轮设计原型交付，不得记为运行PASS。
 - **正式状态：** R5 IN_PROGRESS / INTEGRATED_PARENT_SHELL / V0.1_READY_FOR_OWNER_REVIEW / STATIC_DESIGN_CHECK_PASS；G3 PENDING；R6/R7 NOT_STARTED。无业务代码、API、数据库、权限或Agent Runtime施工。
 - **下一步唯一任务：** Owner真实浏览器体验验收并集中反馈；执行方按反馈修订后提交G3。正式依据见PDW-03入口§17.12。
+
+
+## 2026-11-30｜PDW-03 R5/G3 Owner验收通过与收口
+
+- Owner明确确认EXP原型效果验收通过，并授权执行方完成其余技术/文档自检后收口。
+- 执行方复核唯一EXP整合原型、PDW-00全局壳/全局墨痕双线继承、HOME srcdoc、Studio工作面、EXP舞台、账户菜单/Footer/移动导航及静态DOM唯一性；未发现阻止R5关闭的关键HOLD。
+- **R5：** CLOSED / OWNER_EXPERIENCE_ACCEPTED / SOURCE_SELF_CHECK_PASS。
+- **G3：** PASS。
+- **R6：** READY_TO_START；**R7：** NOT_STARTED。
+- 自动化浏览器、真实Agent/ContextEnvelope、生产服务/数据/权限仍NOT_RUN；未将其伪装成运行PASS，且不再作为本轮R5原型效果验收的阻断项。
+- 唯一原型路径不变：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`。最新Blob SHA：`011c60885544429c822c7e52d212a1feeb2087f9`。
+- 正式状态与自检依据已写入PDW-03入口§17.19；CURRENT.md同步。
+- 下一步按PLAN V1.19 §6.1.1—§6.1.2及PDW-03入口§17.17.6启动R6，再执行R7。PDW阶段A期间继续冻结新专项业务代码施工，阶段B/C须等待PDW-00至PDW-05全部签收及Owner统一授权。
