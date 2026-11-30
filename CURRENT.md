@@ -53,7 +53,7 @@
 - **生产缺口：** 全局MohenHost/ContextEnvelope、Candidate服务、完整Focus/Transition/Trail/Branch持久化、焦点证据原子同步、幂等receipt、恢复checkpoint及HOME生产return anchor尚未实现或验证；既有Jinze Runtime/四类意图不等同开放式探索导演。
 - **NOT_RUN：** 本轮未运行Vitest/Playwright、新增23项验收用例、真实浏览器、多视口、键盘/读屏、真实Agent、数据库/RLS/权利及端到端。未把这些标记为PASS。
 - **PDW-03关闭批次工程边界（历史记录）：** 当时未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格，且未启动PDW-04/05；PDW-04随后已按PLAN顺序启动R0/R1，当前状态见下方PDW-04条目。
-- **PDW-04 Admin：** `R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / OWNER_CONFIRMATION_PENDING / DESIGN_NOT_STARTED / IMPLEMENTATION_NOT_STARTED`。九工作区、业务源码/API及PDW/CEI继承关系已完成静态盘查；浏览器与数据库运行证据NOT_RUN/NOT_VERIFIED。唯一入口与报告：[PDW-04正式入口及R0—R1盘查报告](tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md)。等待Owner确认第8节产品判断，不启动第二阶段。
+- **PDW-04 Admin：** `R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / OWNER_CONFIRMATION_PENDING / DESIGN_NOT_STARTED / IMPLEMENTATION_NOT_STARTED`。九工作区、业务源码/API及PDW/CEI继承关系已完成静态盘查；浏览器与数据库运行证据NOT_RUN/NOT_VERIFIED。唯一入口与报告：[PDW-04正式入口及R0—R1盘查报告](tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md)。等待Owner确认第8节产品判断，不启动第二阶段。 Owner补充明确Admin三域治理（Studio作品、知识资产、用户平台）、墨痕机器前置质量控制+人工可视化效果审核，以及可视化不足为本轮核心改进目标；详见入口§13。
 - **PDW-05个人空间：** `NOT_STARTED`。依赖PDW-04 CLOSED / OWNER_APPROVED，继续等待。
 ## 2. PDW统一施工阶段门与M5独立边界
 
