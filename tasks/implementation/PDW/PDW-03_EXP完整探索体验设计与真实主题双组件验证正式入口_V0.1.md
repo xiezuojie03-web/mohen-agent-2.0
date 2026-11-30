@@ -2,7 +2,7 @@
 
 > 正式入口 V0.1｜R0 基线核验记录
 >
-> 当前状态：IN_PROGRESS / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_IN_PROGRESS / THEME_SELECTED / PROTOTYPE_V0.2_WITHDRAWN_FROM_REVIEW / DESIGN_INHERITANCE_REWORK_REQUIRED / R5_IN_PROGRESS / G3_PENDING
+> 当前状态：R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_EXECUTION_COMPLETE / GLOBAL_SHELL_SOURCE_REPAIR_COMPLETE / OWNER_BROWSER_REVIEW_PENDING / G3_PENDING / R6_NOT_STARTED / R7_NOT_STARTED
 >
 > 目标收口状态：CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED
 >
@@ -237,7 +237,7 @@ G0 不代表 EXP 方案定型，不代表 CEI 整体专项质量 PASS，不代�
 | R2 | EXP 探索生命周期与信息架构 | R1 自检通过 | COMPLETE / G1_PASS |
 | R3 | 视觉舞台与二级组件设计 | R2 自检通过 | COMPLETE / SELF_CHECK_PASS |
 | R4 | 全局墨痕与 EXP 双组件协同 | R3 自检通过 | COMPLETE / G2_PASS |
-| R5 | 真实主题双组件验证与唯一完整 HTML 原型 | R4 自检通过 | IN_PROGRESS / V0.2 / AI_TECHNICAL_REVIEW_PASS / OWNER_REVIEW_PENDING |
+| R5 | 真实主题双组件验证与唯一完整 HTML 原型 | R4 自检通过 | EXECUTION_COMPLETE / OWNER_BROWSER_REVIEW_PENDING / G3_PENDING |
 | R6 | 设计—工程映射审查 | R5 原型与交互稳定 | NOT_STARTED |
 | R7 | 五层交付自检、实施标准与收口准备 | R0—R6 完成 | NOT_STARTED |
 
@@ -1595,3 +1595,61 @@ PDW-03必须分别核验并继承以下两条线：
 2. 由差异矩阵决定当前稳定EXP整合原型是否需要父壳适配；如需修改，只在现有唯一HTML路径内做最小继承修正，保护HOME srcdoc、Studio工作面及墨痕唯一宿主，不另建原型版本，不修改PDW-00/01/02正式签收文件。
 3. 顶部/底部壳的源码继承差异关闭后，再对同一稳定原型进行真实浏览器、多视口和关键交互验收。真实浏览器未运行前仍记NOT_RUN；源码差异关闭不能替代浏览器验收。
 4. 全局壳继承与全局墨痕继承分别判定；任何一条仍有关键HOLD，G3均不得关闭。R6/R7再将本节探索导演机制和双线继承合同深化为完整五层交付。
+
+
+### 17.18｜2026-11-30 R5全局壳继承修复完成与Owner验收交接
+
+本节更新§17.17.9的执行结果，并明确区分执行方交付责任与Owner体验签收责任。此前浏览器自动化通道余额/DNS/网络阻断，不再作为执行方继续完成R5源码交付的障碍；真实浏览器体验由Owner按本节清单自行验收。未运行的浏览器项目仍保持NOT_RUN，不伪装为PASS。
+
+#### 17.18.1 唯一原型与提交
+
+- 唯一原型路径保持不变：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`。
+- 本轮只在该现有文件内修复PDW-00全局壳继承，不新增原型、不修改PDW-00/01/02正式文件，不改HOME srcdoc、Studio工作面、EXP舞台或墨痕唯一宿主。
+- 全局壳修复提交：`dcf66b71da05ab6d98e13b984350615b3a4310ea`；Footer/外壳行高修正提交：`ee807d4301386ade7225469dfd9703a05c9f1319`。
+- 最新原型Blob SHA：`011c60885544429c822c7e52d212a1feeb2087f9`。
+
+#### 17.18.2 PDW-00全局壳继承矩阵（源码修复结果）
+
+| PDW-00要求 | 原EXP差异 | 本轮裁决 | 当前实现与静态核验 |
+|---|---|---|---|
+| 品牌与顶部主导航 | 原品牌/主导航基本保留，但导航顺序与全局账户入口结构不完整 | KEEP + ADAPT | 保留原品牌及导航功能；顺序调整为首页、探索、创作、观看、管理 |
+| 账户/角色入口与菜单 | 以“我的墨痕”文字按钮及原型标签替代账户/角色入口 | ADAPT | 改为头像式账户入口；增加账户菜单、角色情境预览、个人空间入口；明确标注身份/角色仅为原型预览，不构成真实登录或权限 |
+| Footer品牌与使命 | 缩减为单行品牌/使命 | ADAPT | 恢复品牌说明与使命表达，保留独立Footer信息层级 |
+| “认识墨痕” | 原Footer缺少该栏目及内容层级 | ADD | 增加“从历史中发现与今天的连接”“时间·空间·关系·比较”“帮助与使用说明” |
+| “来源与信任” | 原Footer只有少量平铺链接，无独立栏目与完整信息层级 | ADD | 增加内容来源与证据、材料权利、隐私与授权三个入口 |
+| Footer底部说明 | 原Footer无对应信任说明层 | ADD | 增加“历史文化与当下生活的连接”及“来源透明·权利清晰·用户可控” |
+| 移动端主导航 | 原导航位于Shell网格行，Footer信息被隐藏 | ADAPT | 改为固定底部导航，保留五个主要入口并加入safe-area inset；Footer完整信息结构在窄屏以双列、可滚动方式保留 |
+| 全局尺寸与布局 | 原Footer固定46px，无法承载PDW-00完整信息结构 | ADAPT | 桌面Shell Footer行改为auto；移动端Shell调整为58px顶部/弹性舞台/自适应Footer，避免Footer内容被固定行高裁切 |
+
+**双线继承判定：**
+- 全局壳（顶部/底部/移动导航）：源码差异已修复，静态继承核验完成。
+- 全局墨痕：沿用既有唯一宿主、状态与并列/浮动逻辑；本轮未改墨痕身份、状态轴或宿主。
+- 两条线分别核验，不以全局壳修复替代墨痕运行验收，也不以墨痕此前修复抵消全局壳缺口。
+
+#### 17.18.3 保护范围与执行方静态自检
+
+已核对：
+- HOME iframe/srcdoc入口仍存在，未替换或编辑内嵌HOME内容；
+- Studio工作面仍保留原有唯一节点与完整内容入口；
+- EXP探索舞台及其动态舞台入口仍保留；
+- 全局墨痕入口与面板各一个，未新增第二套墨痕；
+- 账户菜单有展开/收起、Escape关闭、点击外部关闭；角色情境按钮只改变预览显示，不冒充真实授权；
+- Footer各入口有明确的原型反馈，不作为无响应的装饰控件；
+- 移动导航保留固定底部位置与安全区内边距；Footer在窄屏保留栏目内容并可滚动查看。
+
+本轮属于源码与静态结构核验；未运行真实浏览器、真实多视口、键盘/屏幕阅读器或触屏测试。相关状态保持NOT_RUN。
+
+#### 17.18.4 Owner浏览器验收清单与R5状态
+
+请Owner直接打开唯一原型，重点检查：
+1. 桌面宽屏/常规桌面：顶部品牌、主导航、账户头像菜单、Footer三栏与底部说明是否完整，舞台视域是否仍足够。
+2. 平板宽度：导航收缩/隐藏后的可达性、账户入口、Footer两栏布局与舞台空间。
+3. 390px与320px手机宽度：固定底部导航、安全区、账户菜单宽度、Footer双栏内容可读性与内部滚动、墨痕入口/面板是否遮挡关键内容。
+4. 账户菜单：打开/关闭、角色情境预览切换、个人空间入口；确认预览身份未被误认为真实权限。
+5. Footer链接：点击后是否出现对应的原型说明反馈；滚动Footer时不应影响EXP舞台状态。
+6. HOME→EXP→Studio及返回：全局壳保持一致，HOME/Studio既有内容未被破坏；墨痕并列/浮动/窄屏降级继续符合预期。
+7. EXP原有关键路径：点/线/面对象兴趣入口、按需信息、时间节点、证据回查、路径回退/分支和墨痕建议确认。
+
+**当前R5状态：** `R5_EXECUTION_COMPLETE / GLOBAL_SHELL_SOURCE_REPAIR_COMPLETE / STATIC_INHERITANCE_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING`。浏览器验收责任已明确由Owner承担；自动化工具此前的余额/DNS/网络问题不再作为执行方继续交付R5源码的阻断项。Owner体验签收仍是PDW工作包正式关闭和G3最终审查的必要门，不得把NOT_RUN写成PASS。
+
+**后续准入：** Owner验收如无需修改，可签收R5并进入R6；如有体验问题，执行方在同一原型路径定向修复并回交复验。R6/R7均未启动；PDW-04、阶段B/C及任何PDW专项业务代码施工继续按PLAN §6门禁冻结。
