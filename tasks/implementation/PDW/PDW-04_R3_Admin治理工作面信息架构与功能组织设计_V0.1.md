@@ -1278,7 +1278,7 @@ Owner以Reviewer职责完成审核时，记录真实Owner身份及Reviewer责任
 - `QC_STALE`：被检查版本发生变化或规则要求重检，撤销本轮确认资格并重新质检。
 - `RELEASE_FAILED`：发布执行失败，保留确认记录和失败原因；修复后按策略重新执行前置检查。
 
-状态不得混用：`OWNER_RELEASE_CONFIRMED`不等于`REVIEWER_APPROVED)，`AGENT_QC_COMPLETED`不等于内容事实正确或权利合法，`RELEASED`仅表示现有发布链已成功完成。
+状态不得混用：`OWNER_RELEASE_CONFIRMED`不等于`REVIEWER_APPROVED`，`AGENT_QC_COMPLETED`不等于内容事实正确或权利合法，`RELEASED`仅表示现有发布链已成功完成。
 
 #### 19.4.5 界面组织要求（复用现有Admin/Studio）
 
@@ -1344,7 +1344,7 @@ flowchart TD
   E -->|"否"| F["完成，更新对象/任务状态"]
   E -->|"是"| G["生成结构化Finding/治理任务"]
   C -->|"否"| G
-  G --> H{"是否要求专业资格或明确独立审核？"}
+  G --> H{"是否要求专业资格、明确独立审核或存在实质利益冲突？"}
   H -->|"是"| I["等待符合条件的独立主体\n不允许Owner/Agent伪造"]
   I --> J["有效专业/独立回执"]
   H -->|"否"| K{"Owner是否为作品Creator？"}
