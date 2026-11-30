@@ -290,3 +290,25 @@ Owner指出全局顶部和底部占据页面高度比例过大，尤其底部，
 R5_IN_PROGRESS / SELF_CHECK_PARTIAL / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REVIEW_PENDING
 
 真实浏览器验收不再是待办事项。作品治理责任记录、任务详情字段、质控/审计细项和跨工作区状态回归仍须按R5范围处理。R5最终完成后仍须停止并等待Owner体验与审核。
+
+
+## 18. Owner第二轮全局底座优化：顶部导航品牌字标颜色（2026-11-30）
+
+### 18.1 设计处理
+
+- Owner要求顶部导航左侧“墨痕”字体颜色与页面整体风格保持一致。
+- 经对照PDW-00正式视觉Token，采用既有 teal-700（#2C665E），与浅纸背景、深青绿文字和全局主操作色协调。
+- 不新增色彩Token，不改变品牌衬线字体、字距、字号、导航位置及其他工作面结构。
+- CSS作用域为共享全局Header的品牌字标：.global-header .brand strong{color:var(--teal);}。
+
+### 18.2 PDW-00持续继承记录
+
+本轮与上一轮“顶部/底部父壳空间压缩”共同纳入PDW-00持续优化成果。后续HOME、Studio、EXP、Admin、WATCH、个人空间均继承同一品牌字标颜色与父壳响应式高度，不得各自覆盖全局Header/Footer。
+
+### 18.3 静态核对与限制
+
+- 静态源码确认共享Header字标规则存在，且引用既有 --teal（PDW-00 teal-700）Token。
+- 未执行真实浏览器验收；颜色在真实显示器、不同浏览器和系统字体下的最终观感为 NOT_TESTED，不宣称视觉运行验收通过。
+- 未修改生产工程、PDW-00原始可操作HTML、API、数据库、权限或Agent Runtime。
+
+最新R5整合HTML Blob SHA：27335b6a4d9a72b104ddf14984e53522925e7537。
