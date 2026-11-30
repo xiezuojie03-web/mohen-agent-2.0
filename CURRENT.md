@@ -258,3 +258,11 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - **浏览器边界：** 按Owner裁决不执行真实浏览器验收；实际渲染、触屏、键盘焦点及浏览器控制台保持 `NOT_TESTED`。
 - **正式报告：** `tasks/implementation/PDW/PDW-04_R5_Admin完整HTML交互原型制作与体验验收报告_V0.1.md` §18；**正式入口：** `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md` §19.8。
 - **下一步唯一动作：** Owner审核最新HTML原型。审核签收前不启动R6、PDW-05、阶段B、阶段C或Admin生产工程施工。
+
+
+## 2026-11-30｜PDW-04 R5页面初始化故障修复与差异纠偏
+
+- Owner反馈最新原型仅显示全局底座。根因已查明：此前品牌样式被错误插入HOME的`homeSource`双引号字符串，未转义换行使初始化脚本语法失败，HOME iframe与全局导航均未初始化；页面源码本身未被删除。
+- 已修复并提交：`117d586748e7d08400765c00be8130ac85c80e33`；原型最新Blob SHA：`1479f99adb2ef4eb880804d30a13a026b1b309c5`。两段内联脚本语法解析PASS；真实浏览器显示仍未测试。
+- 与R5对照基线比较，Owner Release Confirmation、发布/撤回治理门、任务元数据、QualityReport、Audit来源回查均已存在于基线；本轮真实功能增量是补回`advancePath()`并校准路径步骤索引。此前报告对增量的表述已纠正，见R5报告§19。
+- **当前状态：** 等待Owner重新审核修复后的最新HTML；不得标记R5 CLOSED，不得启动R6、PDW-05或后续施工阶段。
