@@ -91,3 +91,10 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - 唯一原型：`tasks/implementation/PDW/prototypes/PDW-03_EXP_金泽水乡双组件自由探索原型_V0.1.html`，Blob SHA `93affe3ffe53bc72841cf7f118047ecb6f2cc726`。
 - R5浏览器验收仍未运行：外部运行器此前余额错误未创建run；本地Chromium加载GitHub raw地址被`ERR_BLOCKED_BY_ADMINISTRATOR`阻断。无真实渲染、交互或多视口证据。
 - 源码级风险点已补记PDW-03正式入口§17.8；这些核对不构成运行PASS。G3保持PENDING，R6不得启动。
+
+
+## PDW-03 R5浏览器通道复核（2026-11-30）
+
+- 正式入口§17.9记录了本轮实际通道核验：TinyFish余额为-$0.04，未启动运行；本地Chromium/Playwright已安装，但GitHub Raw DNS解析失败；Vercel Sandbox Desktop会产生团队计费，本轮未授权启动。
+- 桌面宽屏、平板、390px、320px视口及A—E核心交互均保持`NOT_RUN`；环境阻断记为`BLOCKED`，不等于原型运行FAIL。
+- R5保持`IN_PROGRESS`，G3保持`PENDING`；不得进入R6/R7。唯一下一步：Owner提供可用且获授权的真实浏览器通道，恢复后完成真实运行验收。
