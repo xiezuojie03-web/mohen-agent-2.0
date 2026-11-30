@@ -59,9 +59,9 @@ button,input{font:inherit}button{cursor:pointer}a{color:var(--pine);text-decorat
   </div>
   <div class="pathline" aria-label="探索路径">
     <span class="path-label">本次探索</span>
-    <button class="pathbtn current" id="path0" onclick="goPath(0)">HOME策展主题</button><span class="pathsep">›</span>
+    <button class="pathbtn" id="path0" onclick="goPath(0)">HOME策展主题</button><span class="pathsep">›</span>
     <button class="pathbtn" id="path1" onclick="goPath(1)">桥与水</button><span class="pathsep">›</span>
-    <button class="pathbtn" id="path2" type="button" aria-current="step" disabled>当前焦点</button><button class="pathbtn" id="backStep" type="button" onclick="goBack()" disabled>上一步</button>
+    <span class="pathbtn current" id="path2" aria-current="step">当前焦点</span><button class="pathbtn" id="backStep" type="button" onclick="goBack()" disabled>上一步</button>
     <span class="path-label" id="branchLabel" style="margin-left:auto">主线 · 可另开分支</span>
   </div>
   <section class="stage-grid" aria-label="探索视觉舞台与当前焦点">
