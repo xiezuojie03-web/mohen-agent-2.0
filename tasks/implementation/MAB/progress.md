@@ -893,3 +893,30 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **范围保护：** 未修改PLAN、PDW-00—04签收成果、业务代码、API、Schema、RLS、权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产数据；未启动R2、阶段B或阶段C。
 - **当前状态：** `R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED`。PDW-05仍IN_PROGRESS，等待Owner审核R1；R2保持NOT_STARTED。
 - **唯一下一步：** Owner审核R1报告与正式入口，给出签收或修订意见。不得自动启动R2。
+
+
+---
+
+## 2026-11-30｜PDW-05 R2个人空间交互模型与数据对象边界设计完成
+
+- **执行授权：** Owner明确R1报告无意见并正式授权R2；本轮按完整启动指令执行R2-A至R2-E、对象目录、跨模块关系、角色/Agent矩阵、状态机、自检和正式交付。
+- **执行基线：** xiezuojie03-web/mohen-agent-2.0；唯一分支main；R2启动HEAD `40adb90b8035f9e5b12caa93733ce32ff7c1510a`；PLAN V1.19 §6。
+- **权威继承：** 读取PLAN V1.19、CURRENT、progress、PDW-05入口V0.2、R0/R1报告、PDW-04正式入口及角色/治理章节、WATCH E1-5结果；继承PDW-00—04签收成果，不重做专项研究。
+- **R2-A：** 完成探索概览、兴趣脉络、继续体验、我的旅程、个人资料与控制五区交互模型；逐区定义目的、对象、操作、系统/Agent响应、状态、空态/异常/失败、撤销/恢复和跨区交接。
+- **R2-B：** 建立主动表达、主动整理、行为兴趣证据、Agent候选、正式兴趣主题、主题关系、演变和隐藏/排除对象；明确行为白名单/黑名单、证据去重、主题关系类型、候选解释、用户确认/撤回/合并/拆分/隐藏/删除与历史处理。
+- **R2-C：** 区分源业务对象、个人体验记录、Checkpoint、Agent建议和正式知识成果；覆盖HOME/EXP/WATCH/Studio/全局墨痕恢复，定义自动保存/主动保存/用户确认、精确修订恢复、失效/撤权/删除处理及返回路径。
+- **R2-D：** 建立用户主导的个人探索旅程、目标、节点、关系边、分支、阶段、回顾与可选挑战；支持并行、分叉、暂停、恢复、合并、重开、完成和归档；成就不依赖登录天数、使用时长或机械任务数量。
+- **R2-E：** 完成默认私有、资料扩展、Agent按数据类别/purpose/scope/期限/动作授权、撤回、分享、导出、删除及源真源保留规则；明确member/creator/reviewer/operator/Owner/独立专业Gate访问边界，不新增角色或等级。
+- **数据对象目录：** 完成A—H八类对象目录，逐对象定义产品语义、来源、创建主体、关联、生命周期、状态、用户控制、隐私/权限、真源/引用、删除失效和Agent动作。
+- **跨模块关系：** 完成HOME→兴趣→EXP、EXP→发现关系→旅程、EXP→Studio、WATCH阅读→兴趣、WATCH作品→EXP、Studio成果→个人成长、旅程→Agent建议及个人空间→源模块恢复关系图与关系契约。
+- **权限/状态机：** 完成角色×对象访问矩阵、Agent动作矩阵及九类状态机（兴趣线索、兴趣确认/撤回、继续体验、Checkpoint有效性、旅程生命周期、阶段完成、成就、Agent建议、数据授权/撤回）。
+- **工程核验：** 当前main确认GlobalNav账户入口、认证角色、EXP会话创建/读取/PATCH、Studio项目/资产API、WATCH进度API和通知接口的代码存在；数据库/RLS、真实浏览器、Agent Runtime及生产运行未验证。
+- **关键工程差距：** `apps/web/lib/ownership.ts` 的`canAccess`允许Operator跨所有者读取EXP会话；个人空间不得继承该默认行为，后续须按Owner-only个人数据边界定向处理。WATCH的`/api/watch/sessions`后端支持精确work/revision playhead，但当前`WatchGallery.tsx`未确认调用接线，不能称续读UI已完成。
+- **正式报告：** `tasks/implementation/PDW/PDW-05_R2_个人空间交互模型与数据对象边界设计报告_V0.1.md`，创建提交 `b9af7d4dc48ff293f73ba83a3a2a271c349d587c`。
+- **正式入口：** V0.3，记录R1 Owner认可、R2成果、下一阶段建议及停止点。
+- **状态同步：** CURRENT已原地更新为R2交付待Owner审核；本progress追加本记录。
+- **自检：** R2主体设计`PASS_WITH_LIMITATIONS`；未发现阻断R2交付的Owner即时决策项。限制为数据库/RLS、浏览器、Agent Runtime、跨模块恢复和生产端到端NOT_RUN/NOT_VERIFIED。
+- **范围保护：** 未修改PLAN、PDW-00—04签收成果、生产UI/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产数据；未制作HTML原型；未启动阶段B/C或后续阶段。
+- **当前状态：** `R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`；PDW-05仍IN_PROGRESS；后续阶段NOT_STARTED。
+- **下一步唯一动作：** 等待Owner审核R2报告并明确是否授权后续个人空间视觉表达与HTML原型阶段；未经授权不自动启动。
+
