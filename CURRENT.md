@@ -73,14 +73,15 @@
 
 ## 4. 下一步唯一任务
 
-**PDW-05 R0已完成，当前唯一下一步是Owner审核R0报告并决定是否授权后续阶段。**
+**PDW-05 R1已完成并提交，当前唯一下一步是Owner审核R1报告与正式入口。**
 
-- R0报告：`tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md`。
-- PDW-05正式入口：`tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`。
-- 当前状态：`R0_COMPLETE_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。
-- R0限制：未连接数据库，RLS/生产权限未运行验证；未执行浏览器测试；全仓库绝对不存在性判断NOT_VERIFIED。
-- 未授权事项：个人空间体验架构、数据架构、交互设计、HTML原型、设计—工程映射、阶段B和阶段C。
-- **停止点：** 等待Owner审核与下一阶段明确授权。PDW-05阶段A仍按PLAN V1.19 §6执行；不得越过阶段B/C门禁。
+- R1报告：`tasks/implementation/PDW/PDW-05_R1_个人空间产品体验架构设计报告_V0.1.md`。
+- R0报告：`tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md`，Owner已审核认可。
+- PDW-05正式入口：`tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md` V0.2。
+- 当前状态：`R1_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED`；R2未启动。
+- R1限制：按Owner指令未制作HTML原型；未设计详细Schema/API/RLS；浏览器、数据库/RLS、Agent Runtime和生产端到端未运行验证。
+- R1已完成：个人空间定位、兴趣脉络/继续体验/探索成长三主轴、游戏化机制建议、五区IA、跨模块关系、全局墨痕与权限映射、10条用户旅程、响应式原则和差距登记。
+- **停止点：** 等待Owner审核R1并签收或提出修订。不得自动启动R2；不得越过PLAN V1.19 §6阶段B/C门禁。
 - 本轮未修改生产UI/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署或生产数据。
 
 ## 5. 既有历史审计入口
