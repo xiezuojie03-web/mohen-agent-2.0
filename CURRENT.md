@@ -238,3 +238,12 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - **原型最新Blob SHA：** 4f618b3f6f91ea90aec8d2ed8e3051d4de824e4b。
 - **当前状态：** R5_IN_PROGRESS / SELF_CHECK_PARTIAL / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REVIEW_PENDING。
 - **后续唯一工作：** 继续按Owner空间要求细化共享父壳，并补齐R5剩余治理交互与模拟回归；不再安排真实浏览器执行验收。R5最终完成后停止等待Owner审核，不自动启动后续阶段或生产施工。
+
+
+## 2026-11-30｜PDW-00持续优化成果：全局品牌字标与父壳空间
+
+- 本轮品牌字标优化：R5整合原型顶部导航左侧“墨痕”采用PDW-00既有 teal-700（#2C665E）；共享Header规则为 .global-header .brand strong{color:var(--teal);}，不新增Token。
+- 上一轮父壳空间优化：桌面顶部56px/底部30px，平板54px/28px，手机顶部50px/页尾不占主布局高度，保留六入口移动导航。
+- 持续继承裁决：两轮均归属PDW-00全局体验底座持续优化成果；HOME、Studio、EXP、Admin、WATCH、个人空间及后续页面统一继承，不得各自覆盖全局底座。
+- 当前R5原型：tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html；Blob SHA 27335b6a4d9a72b104ddf14984e53522925e7537。
+- 验证边界：静态源码规则可核验；真实浏览器视觉呈现按Owner要求不执行，标记 NOT_TESTED。未修改生产工程或PDW-00原始可操作HTML。
