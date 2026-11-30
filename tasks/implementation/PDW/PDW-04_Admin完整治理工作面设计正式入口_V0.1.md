@@ -736,7 +736,7 @@ ba7fc5b6c99ff51d944f93b401e29d7066aeb7d3
 
 当前正式状态：
 
-R5_IN_PROGRESS / SELF_CHECK_PARTIAL / BROWSER_VERIFICATION_BLOCKED / OWNER_REVIEW_PENDING
+R5_IN_PROGRESS / SELF_CHECK_PARTIAL / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REVIEW_PENDING
 
 下一步仍属于R5：
 1. 恢复真实浏览器验收条件，完成桌面宽屏、普通桌面、平板和手机运行验收。
@@ -748,3 +748,16 @@ R5_IN_PROGRESS / SELF_CHECK_PARTIAL / BROWSER_VERIFICATION_BLOCKED / OWNER_REVIE
 不得将当前阶段性成果签收为R5最终完成。
 
 R5完成后仍须停止，等待Owner审核与后续授权。不得自动启动R6、PDW-05、阶段B、阶段C或Admin生产工程施工。
+
+
+### 19.6 Owner裁决补充（2026-11-30）
+
+1. Owner明确要求后续不再执行真实浏览器执行验收，不再消耗浏览器额度。该项从R5待办中移除，不再作为等待资源恢复的阻塞；未获得浏览器实测的视觉/触屏/键盘项目必须如实标记NOT_TESTED。
+2. Owner要求优化全局父壳垂直空间，尤其压缩底部页尾，把视域优先留给各工作面的实际展示内容。
+3. R5 HTML原型已追加全局父壳压缩规则：桌面顶部56px/底部30px；平板顶部54px/底部28px；手机顶部50px/页尾不占布局高度；手机底部导航保留并适配六个入口。
+4. 该父壳优化作用于整合原型内HOME、Studio、EXP、Admin共同外壳，不为Admin另建独立壳层。
+5. 后续自检仅使用静态代码/布局规则核对及模拟交互测试，不得宣称真实浏览器验收通过。
+
+当前状态：
+
+R5_IN_PROGRESS / SELF_CHECK_PARTIAL / OWNER_DIRECTED_NO_BROWSER_TEST / OWNER_REVIEW_PENDING
