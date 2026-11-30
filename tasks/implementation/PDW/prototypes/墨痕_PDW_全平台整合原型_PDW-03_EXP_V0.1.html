@@ -743,7 +743,7 @@ function nav(target,query=''){
  const studio=$("studioWorkspace"),home=$("homeFrame"),overlay=$("expOverlay");
  if(target==="home"){closeExp(true);$("agentPanel")?.classList.remove("open");$("expWorkspace")?.classList.remove("is-active");$("expOverlay")?.classList.remove("open");document.body.dataset.surface="home";home?.classList.remove("is-hidden");studio?.classList.remove("is-active");return;}
  if(target==="studio"){closeExp(false);$("expWorkspace")?.classList.remove("is-active");$("expOverlay")?.classList.remove("open");$("agentPanel")?.classList.remove("open");document.body.dataset.surface="studio";home?.classList.add("is-hidden");studio?.classList.add("is-active");studioSetAgentContext();return;}
- if(target==="explore"){document.body.dataset.surface="explore";home?.classList.add("is-hidden");studio?.classList.remove("is-active");$("expWorkspace")?.classList.add("is-active");$("expOverlay")?.classList.remove("open");enterExplore(query||"");return;}
+ if(target==="explore"){const previousSurface=document.body.dataset.surface;if(previousSurface!=="explore"){expSession.origin=previousSurface==="studio"?"studio":"home";expSession.homeAnchor=expSession.origin==="home"?captureAnchor():null;returnAnchor=expSession.homeAnchor;}document.body.dataset.surface="explore";home?.classList.add("is-hidden");studio?.classList.remove("is-active");$("expWorkspace")?.classList.add("is-active");$("expOverlay")?.classList.remove("open");enterExplore(query||"");return;}
  $("expWorkspace")?.classList.remove("is-active");document.body.dataset.surface=target;home?.classList.add("is-hidden");studio?.classList.remove("is-active");
  const names={watch:"观看",admin:"管理",my:"我的墨痕"};$("expTitle").textContent=names[target]||"全局工作面";$("handoffSummary").textContent="此工作面在本次PDW-02原型中保留统一导航入口，不模拟其业务功能。";overlay?.classList.add("open");
 }
@@ -777,7 +777,7 @@ const expEraData={
  modern:["近现代空间调整","关注交通方式转换、岸线功能调整和城镇边界变化。","哪些空间变化有地图、测绘或档案证据支持？"],
  today:["当代保护与生活","关注遗产保护、居民日常、旅游体验与地方认同之间的张力。","保护如何与真实的日常生活保持联系？"]
 };
-let expSession={origin:"home",homeAnchor:null,query:"",focus:"water",view:"overview",era:"early",layout:"L-ALL",trail:["水乡整体","水网与河道"],proposal:null};
+let expSession={origin:"home",homeAnchor:null,query:"",focus:"water",view:"overview",era:"early",layout:"L-W",trail:["水乡整体","水网与河道"],proposal:null};
 function expSetAgentContext(){
  const a=$("agentContext");if(a)a.textContent="当前情境：EXP · 金泽水乡 · "+(expFocusData[expSession.focus]?.title||"探索现场")+" · "+expSession.view;
  const role=$("agentRoleNote");if(role)role.textContent="墨痕保留全局视野；当前探索焦点只是辅助情境。建议先提出候选与依据，由你确认后再改变舞台。";
@@ -834,16 +834,13 @@ function expReturnToOrigin(){
 }
 function enterExplore(query=""){
  const params=new URLSearchParams(query||"");
- if(document.body.dataset.surface!=="explore"){
-  expSession.origin=document.body.dataset.surface==="studio"?"studio":"home";
-  expSession.homeAnchor=expSession.origin==="home"?captureAnchor():null;
- }
+ returnAnchor=expSession.homeAnchor;
  expSession.query=params.get("question")||params.get("title")||"";
  $("expOriginLabel").textContent="起点："+(expSession.origin==="home"?"HOME策展漫游":expSession.origin==="studio"?"Studio工作面":"自由探索");
  $("expSessionLabel").textContent="EXP-金泽水乡 · "+(expSession.query?"承接问题":"自由探索");
  if(expSession.query){expCreateProposal(expSession.query);}
  else{expSession.proposal=null;expSetAgentContext();}
- expApplyFocus(expSession.focus,"entry");expSetView("overview");expSetLayout("L-ALL");
+ expApplyFocus(expSession.focus,"entry");expSetView("overview");expSetLayout("L-W");
 }
 function expClickHandler(e){
  const focus=e.target.closest("[data-exp-focus]");if(focus){expApplyFocus(focus.dataset.expFocus);return;}
