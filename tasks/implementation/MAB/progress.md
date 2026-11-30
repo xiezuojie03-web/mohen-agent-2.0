@@ -854,3 +854,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **关键工程差距：** 统一治理队列、Owner Release Confirmation正式服务、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、Membership/Grant/Invite、跨域AuditEvent、全局墨痕生产Host和平台健康监控等未实现或未验证，已登记于R6/R7报告，转未来阶段B/C处理。
 - **范围保护：** 未修改生产Admin UI/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署或生产数据；未启动PDW-05、阶段B、阶段C。
 - **正式停止点：** PDW-04关闭后停止，等待Owner下一步指令；不得自动进入PDW-05、阶段B或阶段C。
+
+
+## 2026-11-30｜PDW-05 R0个人空间现状盘查与设计边界确认
+
+- **执行基线：** 仓库 `xiezuojie03-web/mohen-agent-2.0`，唯一分支main；启动核验HEAD `e1341bbac0da4b6a8b4a4f9066624f864ee1db77`；唯一施工计划 `tasks/implementation/MAB/PLAN.md` V1.19 §6。
+- **前置依赖：** 复核PDW-04正式入口§21、R7五层交付报告及本progress最终关闭回执，确认PDW-04已 `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`；满足PDW-05启动依赖。
+- **设计继承盘查：** 读取PDW-00 V0.9、PDW-01 V1.5、PDW-02 V1.1、PDW-03正式入口及R6/R7关闭回执、PDW-04正式入口§21及R6/R7报告。明确个人空间不采用双组件主组织、不新增Agent、不进入四个主要工作面主导航；复用唯一全局墨痕和最小Context Envelope；不复制Studio项目/资产、EXP探索舞台、WATCH消费舞台、Admin治理职责。
+- **工程代码盘查：** 读取auth/session/login/register/me/logout/password-setup、GlobalNav、Studio projects/assets API与资产迁移、publication work revisions迁移、EXP Workbench与sessions create/get/PATCH/query API、WATCH Gallery与published API、notifications API。关键Blob SHA及状态见R0报告§9。
+- **工程事实：** 已有用户身份/角色/登录注册/退出/会话撤销局部能力；Studio项目、13类项目研究资产与不可变修订；EXP探索会话创建/读取/重命名/归档；正式作品修订与发布指针；WATCH消费状态只在已检查组件本地维护；通知读取接口存在但API注释称当前无产生源。未在已检查范围发现个人空间路由、收藏/关注/稍后阅读、个人偏好编辑、持久化WATCH阅读进度、个人导出/注销和Agent个人授权面板。
+- **数据边界：** Studio私有项目与资产具有owner_user_id/项目归属及RLS迁移定义，但数据库应用与真实RLS运行未验证；作品修订、知识资产、EXP会话、用户账户、通知和治理记录分别保留各自身份与生命周期。项目内reading_note/research_collection不等同个人跨模块笔记/收藏。
+- **重要风险：** 注册路由实际默认MOHEN_REGISTRATION_MODE=open，与auth.ts顶部“邀请制”注释不一致；CURRENT顶部旧状态已纠正；AGENTS.md仍保留PLAN V1.11旧版本引用，作为文档治理遗留记录，不改变PLAN V1.19权威性。
+- **交付文件：** R0报告 `tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md`，创建提交 `9d13b0a451a36c8d968b868aba5ea712441c80e9`；正式入口 `tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`，创建提交 `9dd7f0dc033c0b226aeb5eb2b808ff304ab388d4`；CURRENT同步提交 `0528b6080fc0611906aff39f584e2789e6b861ee`。
+- **自检限制：** `R0_COMPLETE_WITH_LIMITATIONS / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。未取得可靠完整仓库文件树与代码搜索索引；NOT_FOUND均限定于已检查范围。数据库/RLS/浏览器/生产端到端均NOT_RUN或NOT_VERIFIED。
+- **范围保护：** 仅新增R0报告、PDW-05正式入口并同步CURRENT/progress；未修改PLAN、AGENTS、生产UI/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署或生产数据；未制作原型；未进入阶段B/C。
+- **当前状态：** PDW-05仅R0完成，等待Owner审核；体验架构、数据架构、关键交互、HTML原型、设计—工程映射均NOT_STARTED。
+- **下一步唯一动作：** Owner审核R0报告并明确是否授权下一阶段。授权前立即停止，不自动继续。
