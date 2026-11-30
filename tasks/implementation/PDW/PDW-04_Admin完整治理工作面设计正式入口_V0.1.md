@@ -458,11 +458,26 @@ Owner同时确认三域治理、机器前置质控与人工治理双层职责、
 
 ### 15.4 自检与阶段门
 
-- R2：COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING。
+- R2：COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_ACCEPTED / CLOSED。
 - R3：NOT_STARTED。
 - R4、R5：NOT_STARTED。
 - 本轮仅静态读取main源码与正式文件；未进行浏览器、数据库、RLS或生产端到端运行验收。
 - 未修改PLAN、生产代码、API、Schema、RLS、权限配置、Agent Runtime、专业Gate、D/L/G、Runner/Registry、CI、部署或生产资格。
 - R2报告提交：`389dbd30d4005cce5647bbc914348d496aa1f8a7`。
 
-**阶段门裁决：R2已交付，等待Owner审阅。R3保持NOT_STARTED；未经Owner明确授权不得继续。**
+**阶段门裁决：R2已通过Owner审阅并正式收口。R3保持NOT_STARTED；未经Owner另行明确授权不得继续。**
+
+
+### 15.5 Owner审阅结论与R2收口（2026-11-30）
+
+Owner已完成R2报告审核并明确同意三项优先治理建议，正式确认以下后续设计约束：
+
+1. 知识资产需要独立于作品Reviewer的人工审核/存档责任；具体责任角色和授权在后续设计中定义。
+2. 确定性结构/权利硬约束可阻断；语义、史实判断默认提示人工，不以机器通过替代专业判断。
+3. 资产变更应先形成受影响作品清单和人工复核任务；机器不得自动决定下架。
+
+OQ-03、OQ-05至OQ-09留待相应设计阶段按需确认，不阻断R2收口。
+
+R2报告已更新Owner审阅结论和最终自检：`81492b4d1273525e2cbd0487c928db6a19c0a053`。
+
+**当前状态：R2_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_ACCEPTED / CLOSED；R3_NOT_STARTED。**
