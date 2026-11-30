@@ -34,7 +34,7 @@ PDW-05只负责个人空间产品体验、个人数据与知识组织规划、�
 
 ### R0｜个人空间现状盘查与设计边界确认
 
-<badge>COMPLETE_WITH_LIMITATIONS</badge>
+**状态：** COMPLETE_WITH_LIMITATIONS
 
 - 报告：tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md
 - 报告创建提交：9d13b0a451a36c8d968b868aba5ea712441c80e9
