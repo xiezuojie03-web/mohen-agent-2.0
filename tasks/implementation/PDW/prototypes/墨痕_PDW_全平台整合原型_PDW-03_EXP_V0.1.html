@@ -604,7 +604,7 @@ body.studio-agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) 
  <div class="exp-workarea">
   <section class="exp-stage" aria-label="持续探索视觉舞台">
    <header class="exp-stage-head">
-    <div class="exp-stage-heading"><small>金泽水乡 · 探索现场 / 当前焦点</small><h1 id="expStageTitle">从水网、街巷与日常生活理解一座水乡</h1></div>
+    <div class="exp-stage-heading"><small>金泽水乡 · 探索现场 / 当前焦点</small><h1 id="expStageTitle">从两座宋桥、一处寺址与水道关系理解金泽</h1></div>
     <div class="exp-stage-tools" role="group" aria-label="探索布局">
      <span class="exp-layout-label" style="font-size:9px;color:#87958d">视域</span>
      <button class="exp-layout-btn" type="button" data-exp-layout="L-ALL" aria-pressed="true">全览</button>
@@ -635,16 +635,16 @@ body.studio-agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) 
          <g stroke="#6f9882" stroke-width="3" fill="none"><path d="M135 172L235 130L385 196L590 174"/><path d="M385 196L420 350"/><path d="M135 172L190 300L420 350"/></g>
          <g fill="#426f5d"><circle cx="135" cy="172" r="7"/><circle cx="385" cy="196" r="7"/><circle cx="590" cy="174" r="7"/><circle cx="420" cy="350" r="7"/></g>
         </svg>
-        <button class="exp-map-node n1" type="button" data-exp-focus="water">水网与河道</button>
-        <button class="exp-map-node n2" type="button" data-exp-focus="bridge">桥梁与渡口</button>
-        <button class="exp-map-node n3" type="button" data-exp-focus="street">街巷与聚落</button>
-        <button class="exp-map-node n4" type="button" data-exp-focus="life">市镇与日常</button>
+        <button class="exp-map-node n1" type="button" data-exp-focus="water">金泽塘/水道</button>
+        <button class="exp-map-node n2" type="button" data-exp-focus="bridge">万安桥/普济桥</button>
+        <button class="exp-map-node n3" type="button" data-exp-focus="street">颐浩禅寺遗址</button>
+        <button class="exp-map-node n4" type="button" data-exp-focus="life">当代生活</button>
        </div>
        <div class="exp-map-legend"><span>水系联系</span><span>聚落节点</span><span>交通与生活联系</span></div>
       </article>
       <aside class="exp-focus-card">
        <div class="exp-card-kicker">CURRENT FOCUS · 当前焦点</div><div class="exp-focus-meta"><span class="exp-tag" id="expFocusType">空间对象</span><span class="exp-tag pending">史实与年代待逐项核验</span></div>
-       <h2 id="expFocusTitle">水网与河道</h2><p id="expFocusText">从河道走向、支流汇合与水岸使用切入，观察水系如何影响聚落位置、交通方式和日常生活。当前内容是研究问题，不预设单一结论。</p>
+       <h2 id="expFocusTitle">水网与河道</h2><p id="expFocusText">从金泽塘名称记录与两桥跨水关系切入，观察水系如何影响聚落位置、交通方式和日常生活。当前内容是研究问题，不预设单一结论。</p>
        <div class="exp-focus-meta"><span class="exp-tag" id="expFocusQuestion">问题：水系如何组织城镇空间？</span></div>
        <div class="exp-focus-actions"><button type="button" data-exp-view="relations">追踪相关关系</button><button type="button" data-exp-view="time">观察时间变化</button><button type="button" id="expOpenEvidence">回查依据</button></div>
       </aside>
@@ -653,10 +653,10 @@ body.studio-agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) 
     <section class="exp-view" data-exp-panel="time">
      <div class="exp-card-kicker">TEMPORAL LAYERS · 时间不是静态标签</div><h2 class="exp-map-title">把水乡放回变化过程</h2><p class="exp-map-caption">选择一个观察层次，舞台内容随之切换；具体年代与事件须由可追溯史料逐项确认。</p>
      <div class="exp-timeline">
-      <button class="exp-era" type="button" data-exp-era="early" aria-pressed="true"><small>观察层 01</small><strong>水网与聚落形成</strong><span>水系条件、聚落选址与早期联系</span></button>
-      <button class="exp-era" type="button" data-exp-era="town" aria-pressed="false"><small>观察层 02</small><strong>市镇结构发展</strong><span>桥梁、街巷、市场与区域交通</span></button>
-      <button class="exp-era" type="button" data-exp-era="modern" aria-pressed="false"><small>观察层 03</small><strong>近现代空间调整</strong><span>交通方式、水岸功能与城镇边界变化</span></button>
-      <button class="exp-era" type="button" data-exp-era="today" aria-pressed="false"><small>观察层 04</small><strong>当代保护与生活</strong><span>遗产保护、旅游体验与居民日常</span></button>
+      <button class="exp-era" type="button" data-exp-era="early" aria-pressed="true"><small>1260—1264</small><strong>桥寺建置</strong><span>颐浩禅寺始建；万安桥始建</span></button>
+      <button class="exp-era" type="button" data-exp-era="town" aria-pressed="false"><small>1267（异文1265）</small><strong>普济桥建置</strong><span>官方年代与图片说明异文并列</span></button>
+      <button class="exp-era" type="button" data-exp-era="modern" aria-pressed="false"><small>1342—1938</small><strong>廊亭与寺院毁损</strong><span>万安桥加建廊亭；寺院大部毁损</span></button>
+      <button class="exp-era" type="button" data-exp-era="today" aria-pressed="false"><small>1992—当代</small><strong>原址重建与生活</strong><span>当代空间体验与历史边界</span></button>
      </div>
      <div class="exp-detail-grid" id="expEraDetails">
       <article class="exp-detail"><h3>观察重点</h3><p>水系与聚落之间可能存在的相互塑造关系，需结合地形、水文与历史文献进行交叉核对。</p></article>
@@ -669,14 +669,14 @@ body.studio-agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) 
        <svg viewBox="0 0 700 390" role="img" aria-label="水乡要素关系示意">
         <g stroke="#a6c1ad" stroke-width="2" fill="none"><path d="M350 185L155 95M350 185L540 95M350 185L155 295M350 185L540 295M155 95L155 295M540 95L540 295"/></g>
         <g fill="#e6efe6" stroke="#9bb8a4" stroke-width="2"><rect x="265" y="145" width="170" height="80" rx="18"/><rect x="75" y="55" width="160" height="75" rx="15"/><rect x="460" y="55" width="160" height="75" rx="15"/><rect x="75" y="255" width="160" height="75" rx="15"/><rect x="460" y="255" width="160" height="75" rx="15"/></g>
-        <g fill="#345a4d" font-family="sans-serif" font-size="18" text-anchor="middle"><text x="350" y="190">水乡空间</text><text x="155" y="100">水系</text><text x="540" y="100">交通</text><text x="155" y="300">聚落</text><text x="540" y="300">日常生活</text></g>
+        <g fill="#345a4d" font-family="sans-serif" font-size="18" text-anchor="middle"><text x="350" y="190">金泽水乡</text><text x="155" y="100">水道名称</text><text x="540" y="100">两座宋桥</text><text x="155" y="300">颐浩寺址</text><text x="540" y="300">当代生活</text></g>
        </svg>
       </div>
       <div class="exp-relation-list">
-       <button class="exp-relation-item" type="button" data-exp-focus="water" aria-pressed="true"><strong>水系 ↔ 聚落</strong><small>水岸条件、选址、生产与居住之间的关系</small></button>
-       <button class="exp-relation-item" type="button" data-exp-focus="bridge" aria-pressed="false"><strong>桥梁 ↔ 交通</strong><small>跨水通行、路线组织与节点集聚</small></button>
-       <button class="exp-relation-item" type="button" data-exp-focus="street" aria-pressed="false"><strong>街巷 ↔ 市场</strong><small>空间可达性、交易活动与公共生活</small></button>
-       <button class="exp-relation-item" type="button" data-exp-focus="life" aria-pressed="false"><strong>遗产 ↔ 当下生活</strong><small>保护方式如何影响居民、访客与地方感</small></button>
+       <button class="exp-relation-item" type="button" data-exp-focus="water" aria-pressed="true"><strong>金泽塘 ↔ 两座宋桥</strong><small>官方来源均记两桥跨金泽塘；名称异文与历史几何仍待核</small></button>
+       <button class="exp-relation-item" type="button" data-exp-focus="bridge" aria-pressed="false"><strong>万安桥 ↔ 普济桥</strong><small>建置年代、形制与同跨一河的官方记录</small></button>
+       <button class="exp-relation-item" type="button" data-exp-focus="street" aria-pressed="false"><strong>颐浩禅寺 ↔ 吕颐浩</strong><small>HR-4仅为方志转述候选，等待S1原文</small></button>
+       <button class="exp-relation-item" type="button" data-exp-focus="life" aria-pressed="false"><strong>当代空间 ↔ 历史关系</strong><small>同街/复合POI不证明历史功能关系（U5）</small></button>
       </div>
      </div>
     </section>
@@ -690,9 +690,11 @@ body.studio-agent-docked .agent-anchor{right:calc(var(--agent-dock-width,380px) 
     <section class="exp-view" data-exp-panel="originals">
      <div class="exp-originals">
       <div><div class="exp-card-kicker">SOURCE TRAIL · 证据回查入口</div><h2 class="exp-map-title">从解释返回材料</h2><p class="exp-map-caption">这里展示的是需要查找与核验的材料类型，不伪装成已取得的地方志、地图或原件。</p>
-       <article class="exp-source-row"><strong>地方志与舆图版本</strong><small>待定位具体书名、版本、卷页与馆藏来源</small><p>用于核对地名沿革、河道记载、桥梁建置与市镇空间描述。</p></article>
-       <article class="exp-source-row"><strong>历史地图与测绘资料</strong><small>待确认测绘年代、比例尺、图幅与坐标参考</small><p>用于比较水网、岸线、街巷和聚落边界在不同时期的变化。</p></article>
-       <article class="exp-source-row"><strong>考古、建筑与口述材料</strong><small>待建立遗址、建筑年代、访谈授权及引用定位</small><p>用于补足文献记载之外的物质空间与日常生活线索。</p></article>
+       <article class="exp-source-row"><strong>青浦区文旅局｜《万安桥》（2023-07-06）</strong><small>官方来源 · 景定年间（1260—1264）始建；1342年加建廊亭</small><p>记载万安桥跨金泽塘。<a href="https://www.shqp.gov.cn/tv/wwgj/20230706/1124867.html" target="_blank" rel="noopener">打开来源原文 ↗</a></p></article>
+       <article class="exp-source-row"><strong>青浦区文旅局｜《普济桥》（2025-02-04）</strong><small>官方来源 · 南宋咸淳三年（1267）建</small><p>记载普济桥跨金泽塘；1265异文仍保留。<a href="https://www.shqp.gov.cn/tv/wwgj/20250204/1226216.html" target="_blank" rel="noopener">打开来源原文 ↗</a></p></article>
+       <article class="exp-source-row"><strong>青浦博物馆｜《颐浩禅寺》</strong><small>官方博物馆来源 · 1260年始建；1938年大部分建筑毁于轰炸</small><p>涉及现存遗址、碑与石刻。<a href="https://museum.shqp.gov.cn/museum/sm/20190304/479097.html" target="_blank" rel="noopener">打开来源原文 ↗</a></p></article>
+       <article class="exp-source-row"><strong>青浦文明网｜《品读金泽之金泽古韵》（2025-04-14）</strong><small>官方来源 · 1992年在颐浩寺中心原址重建寺院</small><p>仅采用“原址重建”表述，不推导开放为宗教活动场所。<a href="https://wm.shqp.gov.cn/wm/lhx/20250414/1277229.html" target="_blank" rel="noopener">打开来源原文 ↗</a></p></article>
+       <article class="exp-source-row"><strong>当代实景照片｜Fayhoo / CC BY-SA 3.0</strong><small>万安桥、普济桥、颐浩寺遗址；均为当代照片</small><p><a href="https://commons.wikimedia.org/wiki/File:Wan%27anqiao.jpg" target="_blank" rel="noopener">万安桥照片</a> · <a href="https://commons.wikimedia.org/wiki/File:Pujiqiao_(Jinze).jpg" target="_blank" rel="noopener">普济桥照片</a> · <a href="https://commons.wikimedia.org/wiki/File:Yihaosi_Yizhi.jpg" target="_blank" rel="noopener">颐浩寺遗址照片</a>。须保留作者、许可与来源链接；不可作为历史影像。</p></article>
       </div>
       <aside class="exp-info-card"><div class="exp-card-kicker">EVIDENCE RULE</div><h3 class="exp-map-title">证据先于结论</h3><p class="exp-map-caption">每条材料必须保留来源版本、原件定位、权利状态与支持/限制/冲突关系。当前为体验设计原型，尚未连接真实史料库。</p><button class="exp-tool-btn" type="button" id="expOpenEvidence2">打开证据面板</button></aside>
      </div>
@@ -766,16 +768,16 @@ $('agentForm').onsubmit=e=>{e.preventDefault();const q=$('agentQuestion').value.
 
 /* PDW-03 EXP · one session, one fixed stage, shared global Mohen host */
 const expFocusData={
- water:{title:"水网与河道",type:"空间对象",question:"水系如何组织城镇空间？",text:"从河道走向、支流汇合与水岸使用切入，观察水系如何影响聚落位置、交通方式和日常生活。当前内容是研究问题，不预设单一结论。"},
- bridge:{title:"桥梁与渡口",type:"交通节点",question:"跨水通行如何连接街巷、市场与周边聚落？",text:"桥梁与渡口既可能是交通设施，也可能成为空间节点。需要把桥梁建置年代、道路网络和周边活动放回同一时空关系中核对。"},
- street:{title:"街巷与聚落",type:"聚落空间",question:"街巷格局如何回应水岸、地形与市镇活动？",text:"观察街巷走向、临水界面、建筑密度和公共节点，比较不同时期空间组织是否发生改变。具体形态和年代需由地图、测绘与地方文献确认。"},
- life:{title:"市镇与日常",type:"生活场景",question:"历史空间如何继续影响今天的地方生活？",text:"从居住、交易、饮食、节庆和旅游体验切入，把历史空间重新连接到今天的人与生活；避免把当代体验直接当作历史事实。"}
+ water:{title:"金泽塘与水道名称",type:"水系关系",question:"金泽塘在不同时期的名称、走向与几何能否被可靠确认？",text:"官方文物资料称两桥跨金泽塘；上图地名库万安桥条目另作“秀州塘”，既有研究认为可能跨镇误配。历史名称连续性、走向与几何目前没有可归因的历史图籍证据，因此只呈现名称冲突与待核关系，不绘制历史河线。"},
+ bridge:{title:"万安桥与普济桥",type:"桥梁对象",question:"两座宋桥如何跨越同一水道，又有哪些建置记录与异文？",text:"万安桥：景定年间（1260—1264）始建，1342年加建廊亭。普济桥：官方来源记为南宋咸淳三年（1267）建；Commons图片说明出现1265异文。两桥同跨一河的官方描述可保留，但不从当前坐标反推历史位置，也不裁决异文。"},
+ street:{title:"颐浩禅寺遗址",type:"寺址与人物线索",question:"寺院建置、毁损与原址重建如何被不同材料记录？",text:"青浦博物馆资料记颐浩禅寺始建于1260年、大部分建筑于1938年毁于轰炸；青浦文明网记1992年在寺院中心原址重建。吕颐浩故宅与寺名关系仍是HR-4候选，需取得《松江府志》原文后才能进一步判断。"},
+ life:{title:"当代空间与日常",type:"当代生活",question:"今天的桥、寺址与街巷体验，怎样与历史建立可靠联系？",text:"可以从今天跨桥、沿水行走、在遗址与街巷之间往返的体验重新发现地方感；但当代同街或复合POI关系不等于历史功能关系。现存实景照片是当代影像，不是历史影像或历史几何。"}
 };
 const expEraData={
- early:["水系与聚落形成","关注河网条件、聚落选址和早期交通联系。需用地形、水文与早期文献交叉核验。","哪些自然与人工水系条件影响聚落形成？"],
- town:["市镇结构发展","关注桥梁、街巷、市场和区域交通节点之间的关系。","水上交通与陆路节点如何共同塑造市镇结构？"],
- modern:["近现代空间调整","关注交通方式转换、岸线功能调整和城镇边界变化。","哪些空间变化有地图、测绘或档案证据支持？"],
- today:["当代保护与生活","关注遗产保护、居民日常、旅游体验与地方认同之间的张力。","保护如何与真实的日常生活保持联系？"]
+ early:["1260—1264 · 桥寺建置","颐浩禅寺始建于1260年；万安桥始建于景定年间（1260—1264）。两项记录分别来自青浦博物馆与青浦区文旅局。","待核：桥与寺址在当时的空间关系，不能由今天的邻近位置推导。"],
+ town:["1267 · 普济桥建置","青浦区文旅局记普济桥建于南宋咸淳三年（1267），跨金泽塘。Commons图片说明另有1265异文，需并列保留。","冲突：1265为图片说明异文；不以图片说明覆盖官方文物资料，也不把咸淳误标为北宋。"],
+ modern:["1342—1938 · 建置与毁损","万安桥于1342年加建廊亭；颐浩禅寺大部分建筑于1938年毁于轰炸。","未知：不推定万安桥廊亭废毁年份；不把今天寺址位置当作历史几何。"],
+ today:["1992—当代 · 原址重建与生活","青浦文明网记载1992年在颐浩寺中心原址重建寺院；当代实景可用于连接今天的空间体验。","边界：只表述“原址重建”，不写“1992年开放为宗教活动场所”；当代影像不是历史影像。"]
 };
 let expSession={origin:"home",homeAnchor:null,query:"",focus:"water",view:"overview",era:"early",layout:"L-W",trail:["水乡整体","水网与河道"],proposal:null};
 function expSetAgentContext(){
