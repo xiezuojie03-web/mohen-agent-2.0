@@ -89,7 +89,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:var(--pine);text-decorat
         <p class="mini-note" id="focusNote">当前坐标或今日POI不能反推历史位置。</p>
       </section>
       <section class="side-card">
-        <div class="kicker">尚未解决的问题</div><h3>近邻不等于历史关联</h3>
+        <div class="kicker">尚未解决的问题</div><h3>同街不等于历史关联</h3>
         <p class="focus-copy">现有POI/地址信息只支持颐浩寺遗址与普济桥今天同街的当代关联（E2），不能证明历史上存在寺—桥功能联系。</p>
         <div class="status-row"><span class="status unknown">UNKNOWN / 未证</span><span class="status limited">不自动连线</span></div>
         <div class="divider"></div>
@@ -156,7 +156,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:var(--pine);text-decorat
     puji:{title:"普济桥",stage:"普济桥：年代有据，异文仍要保留",subtitle:"青浦区文旅资料记载1267年建；另一图像说明出现1265异文。",copy:"官方文旅资料作南宋咸淳三年（1267）建。Wikimedia Commons图片说明作1265，但其朝代标注自相矛盾；原型保留异文，不静默择一。",surface:"TIME + EVIDENCE",note:"普济桥方位记录有南市、中部等差异，不用单一标签伪装精确定位。",status:'<span class="status">官方资料：1267</span><span class="status limited">1265异文保留</span>'},
     temple:{title:"颐浩寺遗址",stage:"颐浩寺：从故宅与命名线索进入",subtitle:"寺始建于1260年；1938年大部分建筑毁于轰炸，1992年原址重建。",copy:"青浦博物馆记录颐浩寺始建于宋景定元年（1260），相传因吕颐浩故宅得名；人物—寺名关系按HR-4保持“据方志记载”候选，尚未取得S1原文。博物馆资料列明现存遗址、碑和石刻。",surface:"SOURCE + TIMELINE",note:"寺址历史位置仍未精确定位；现今POI范围不是历史边界。",status:'<span class="status">历史节点有来源</span><span class="status limited">HR-4候选</span><span class="status unknown">历史精确位置未证</span>'},
     water:{title:"金泽塘 / 水道关系",stage:"两座桥跨越同一水道，但水道名称仍有异文",subtitle:"可以表达有据的关系拓扑，不能绘制未经证实的历史河线。",copy:"青浦区政府来源记载两桥跨金泽塘；青浦博物馆/地方志材料出现“市河”，上海图书馆地名志万安桥条出现“秀州塘”。名称差异并列保留。",surface:"RELATIONAL SPACE",note:"本切片没有可用历史河道几何；不画河道线，不给历史坐标。",status:'<span class="status">跨水道关系有据</span><span class="status limited">名称冲突保留</span>'},
-    unknown:{title:"寺与桥：历史功能关系未证",stage:"把未知保留下来，也是一次发现",subtitle:"今天的空间邻近不等于历史上的功能联系。",copy:"现有材料只支持颐浩寺遗址与普济桥今天同街/邻近的E2关联。尚未找到前现代文献证明寺与桥存在历史功能联系；不能把同一POI或当前距离升级为历史事实。",surface:"UNKNOWN / EVIDENCE GAP",note:"下一步研究线索：地方志寺观、津梁卷及寺志原文；本原型不虚构答案。",status:'<span class="status unknown">UNKNOWN</span><span class="status limited">当前关联 E2</span>'}
+    unknown:{title:"寺与桥：历史功能关系未证",stage:"把未知保留下来，也是一次发现",subtitle:"今天的空间邻近不等于历史上的功能联系。",copy:"现有材料只支持颐浩寺遗址与普济桥今天同街的E2关联。尚未找到前现代文献证明寺与桥存在历史功能联系；不能把同一POI或当前距离升级为历史事实。",surface:"UNKNOWN / EVIDENCE GAP",note:"下一步研究线索：地方志寺观、津梁卷及寺志原文；本原型不虚构答案。",status:'<span class="status unknown">UNKNOWN</span><span class="status limited">当前关联 E2</span>'}
   };
   var state={focus:"wanan",trail:["从今天进入","桥与水"],branch:"主线",branchKey:"main",muted:false,history:["从今天进入","桥与水","万安桥"]};
   function el(id){return document.getElementById(id)}
@@ -198,7 +198,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:var(--pine);text-decorat
     ],
     unknown:[
       {title:"目前能证明什么",text:"官方资料支持两桥跨同一水道；博物馆资料支持颐浩寺的历史沿革。",meta:"分别成立的主张",url:"https://www.shqp.gov.cn/tv/wwgj/20230706/1124867.html"},
-      {title:"目前不能证明什么",text:"尚无前现代来源证明颐浩寺与普济桥之间存在历史功能关系。今天的街区邻近只作为E2当代关联。",meta:"UNKNOWN · 不生成历史关系边",url:"https://museum.shqp.gov.cn/museum/sm/20190304/479097.html"},
+      {title:"目前不能证明什么",text:"尚无前现代来源证明颐浩寺与普济桥之间存在历史功能关系。今天同街的地址关系仅作E2当代关联。",meta:"UNKNOWN · 不生成历史关系边",url:"https://museum.shqp.gov.cn/museum/sm/20190304/479097.html"},
       {title:"下一步研究线索",text:"可继续查地方志寺观、津梁卷、寺志原文和碑刻题记；在原始来源到位前不补写答案。",meta:"Research lead · 未执行",url:"https://www.shqp.gov.cn/shqp/ggfw/bmts/20250116/1224818.html"}
     ]
   };
