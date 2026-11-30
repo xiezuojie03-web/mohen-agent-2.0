@@ -3,7 +3,7 @@
 > 正式入口编号：PDW-04-20261130-01  
 > 文件版本：V0.1  
 > 核验日期：2026-11-30  
-> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_ACCEPTED / R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING / R4_NOT_STARTED / R5_NOT_STARTED / IMPLEMENTATION_NOT_STARTED  
+> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_ACCEPTED / R3-S1_COMPLETED / R3-S2_COMPLETED / R3-S3_COMPLETED / R3-S4_COMPLETED / R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_NOT_REQUIRED / R4_NOT_STARTED / R5_NOT_STARTED / IMPLEMENTATION_NOT_STARTED  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19  
 > 适用仓库：xiezuojie03-web/mohen-agent-2.0，唯一分支 main  
 > 本文件效力：PDW-04唯一正式入口，连续记录R0—R3正式状态与交付索引。各阶段具体成果以对应报告为准；后续阶段必须服从PLAN §6.1.1—§6.1.2及Owner阶段门。
@@ -534,3 +534,60 @@ R2报告已更新Owner审阅结论和最终自检：`81492b4d1273525e2cbd0487c92
 - R4：`NOT_STARTED`。
 - R5：`NOT_STARTED`。
 - 本报告提交并回读后停止，等待Owner审核；不得自动启动R4/R5。
+
+
+---
+
+## 17｜R3-S4成果整合与R3整体正式收口（2026-11-30）
+
+### 17.1 阶段基线与正式交付
+
+- R3-S4启动基线：main HEAD `11c4b87a6366aafe74a55d36a6ac48137ec604a3`。
+- R3-S4唯一正式设计文档：`tasks/implementation/PDW/PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md`。
+- 整合前文档版本V0.4，Blob SHA `cf7b53765e10dda275d88f171e41d71c46790517`。
+- R3-S4完成后文档版本V0.5，提交 `052df6ebee3a7b451261ac8cd105acdad4baa6b6`，Blob SHA `bb652253a93566c1c7343a83430e3a824d9c5d08`。
+- R3-S4直接核验R2正式报告、本文件R0—R3阶段记录、MAB PLAN V1.19、CURRENT及PDW-00/01/02/03正式入口；没有用历史摘要替代正式文件。
+
+### 17.2 R3-S4整合结果
+
+正式文档新增§36—§46，完成：
+- R2、R3-S1、R3-S2、R3-S3成果继承与唯一最终定义；
+- Principal、Account、Project、Membership、Grant、Invite、Work/Revision、Asset/Revision、Rights、Finding、Decision、Gate、GovernanceTask、Rule、AuditEvent对象体系及关系；
+- Owner、Agent、普通用户等级、项目角色、治理协作者、Reviewer和专业Gate的职责/权限分层；
+- 八个一级工作区的唯一职责、对象归属和跨域关系；
+- 六条核心治理业务路径的起点、触发、Agent、Owner/独立责任、终点、异常与审计；
+- 四类治理队列的定义、唯一主队列、路由优先级、协作者委派、失败/超时/撤权/恢复规则；
+- Owner自创作品发布责任确认路径的完整复核；
+- PDW-00至PDW-03继承关系及WATCH/M5边界；
+- 当前工程实现映射和NOT_RUN/NOT_VERIFIED限制；
+- R2 OQ-01至OQ-09的处理结论与R3最终自检。
+
+### 17.3 关键整合修正
+
+S2原“四种任务归属”中的“可选协作者事项”不再作为独立队列。最终统一为：
+1. Agent自动处理队列；
+2. Owner待决策队列；
+3. 独立审核/专业Gate等待队列；
+4. 异常与风险处理队列。
+
+可选协作者作为Owner待决策或其他可委派任务的责任分派方式，不构成第五类队列；协作者缺席时Owner接管普通人类任务。每条活动GovernanceTask只有一个primary_queue，队列迁移必须留痕。真实独立Reviewer/专业Gate条件仍不可由Owner或Agent绕过。
+
+### 17.4 最终自检与限制
+
+- 治理对象、身份权限、八工作区、六路径、四队列、单人运营、Owner自创作品发布路径：PASS。
+- PDW-00至PDW-03体验继承：PASS。
+- 工程事实与目标设计边界：PASS_WITH_LIMITATIONS。
+- 真实浏览器、数据库/RLS、注册并发、权限攻击、真实Agent和生产端到端：NOT_RUN / NOT_VERIFIED；没有将静态设计自检升级为运行PASS。
+- 未修改生产UI、API、Schema、RLS、权限实现、Agent Runtime、D/L/G、专业Gate、Runner、Registry、CI、部署或生产数据。
+- 未制作Admin HTML原型；未启动R4/R5、PDW-05、阶段B或阶段C。
+
+### 17.5 R3最终状态与后续阶段门
+
+**R3-S4：** `COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_NOT_REQUIRED`。  
+**R3整体：** `COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS`。  
+**R4、R5：** `NOT_STARTED`。  
+**Admin原型/生产工程：** `NOT_STARTED`。
+
+R3完成表示Admin治理信息架构与功能组织设计正式收口，不表示PDW-04完整工作包关闭。R4可视化/信息表达设计、R5唯一HTML原型及五层交付仍须按PLAN V1.19 §6和Owner后续授权执行。
+
+**本阶段停止。不得自动启动R4、R5、PDW-05、阶段B或阶段C。**
