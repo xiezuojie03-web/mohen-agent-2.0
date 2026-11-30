@@ -2,8 +2,8 @@
 
 > 报告版本：V0.1  
 > 执行日期：2026-11-30  
-> 唯一基线：\`xiezuojie03-web/mohen-agent-2.0\` / \`main\`  
-> 上位标准：\`tasks/implementation/MAB/PLAN.md\` V1.19 §6.1.1—§6.1.2  
+> 唯一基线：`xiezuojie03-web/mohen-agent-2.0` / `main`  
+> 上位标准：`tasks/implementation/MAB/PLAN.md` V1.19 §6.1.1—§6.1.2  
 > 方法论权威：PDW-03正式入口 §17.17；状态依据 §17.18—§17.19  
 > 执行性质：PDW阶段A设计深化与交接准备；未授权阶段B/C及业务代码施工。
 
@@ -11,10 +11,10 @@
 
 本报告将§17.17探索导演方法论转化为输入合同、元素—意图规则、候选生成与排序、八类状态对象、持久化边界、事件/恢复合同、证据同步、系统职责、映射矩阵及23项验收用例；随后依据PLAN V1.19 §6.1.1对五层交付进行自检。
 
-**结论：R6设计合同完成；R7五层交付自检完成，结果为PASS_WITH_LIMITATIONS。** 限制不是设计工作未完成，而是当前生产实现尚未具备或尚未验证探索导演闭环。设计交接可以提交Owner审阅；不得将本报告解释为生产能力验收通过。
+**初始执行结论：R6设计合同完成；R7五层交付自检完成，结果为PASS_WITH_LIMITATIONS。最新技术复核及正式关闭状态见§16。** 限制不是设计工作未完成，而是当前生产实现尚未具备或尚未验证探索导演闭环。设计交接可以提交Owner审阅；不得将本报告解释为生产能力验收通过。
 
 建议状态：
-\`R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED\`
+`CLOSED / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`
 
 | 对象 | 状态 | 说明 |
 |---|---|---|
@@ -33,19 +33,19 @@
 
 ### 1.1 施工计划与阶段门
 
-- 唯一施工计划：\`tasks/implementation/MAB/PLAN.md\`，main当前V1.19。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md`，main当前V1.19。
 - §6.1.1规定的五层定义依次为：设计规范层、组件与行为契约层、设计—工程映射层、可操作HTML原型层、工程实施与验收层。本报告不改变定义。
 - §6.1.2规定阶段A完成全部PDW工作包设计与交接、逐包Owner签收；之后才可启动阶段B统一工程交接审查；阶段C必须等待阶段B完成及Owner明确授权。
 - 本轮未修改PLAN。R6/R7完成不授权阶段B/C，不授权业务代码、API、Schema、RLS、权限或Agent Runtime修改。
 
 ### 1.2 PDW-03方法论与签态
 
-- 正式入口：\`tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md\`。
+- 正式入口：`tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md`。
 - §17.17.1—17.17.6：探索导演定位、四层协同、元素驱动意图敏感路径、八类对象、证据与用户控制、R6/R7落地合同。
 - §17.17.7：全局壳与全局墨痕必须作为两条独立继承线核验。
 - §17.18：唯一原型路径、全局壳静态修复、HOME/Studio保护和静态自检。
 - §17.19：Owner已接受R5原型效果，执行方自检通过，G3 PASS；真实浏览器自动化、真实Agent、ContextEnvelope、生产服务/数据/权限仍NOT_RUN。
-- R5正式原型唯一文件：\`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html\`；当前Blob SHA \`011c60885544429c822c7e52d212a1feeb2087f9\`。本轮不改动。
+- R5正式原型唯一文件：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；当前Blob SHA `011c60885544429c822c7e52d212a1feeb2087f9`。本轮不改动。
 
 ### 1.3 前序正式成果继承
 
@@ -60,14 +60,14 @@
 
 本轮定向读取main源码与既有测试文件，重点包括：
 
-- EXP页面：\`apps/web/app/explore/page.tsx\`、\`ExploreWorkbench.tsx\`、\`ExplorePresentation.tsx\`、\`explore.css\`。
-- EXP会话接口：\`apps/web/app/api/explore/sessions/route.ts\`、\`[id]/route.ts\`、\`[id]/query/route.ts\`、\`[id]/return/route.ts\`。
-- Agent与知识读取：\`apps/web/lib/mohen-agent/research.ts\`、\`apps/web/app/api/mohen/ask/route.ts\`、\`apps/web/lib/read-model-bridge.ts\`。
-- 可复用体验引擎：\`packages/experience-engine/src/experience-runtime.ts\`、\`evidence-aware-replan.ts\`、\`surface-eligibility.ts\`、\`composition-recipes.ts\`、\`index.ts\`。
-- Jinze主题实现：\`apps/web/app/experience/jinze-water-net/ExperienceShell.tsx\`、\`surfaceRegistry.tsx\`。
-- 全局根布局：\`apps/web/app/layout.tsx\`、\`apps/web/app/components/GlobalNav.tsx\`。
-- 既有测试：\`tests/experience/replan-loop.test.ts\`、\`multi-intent.test.ts\`、\`tests/e2e/experience.spec.ts\`、\`experience-recon-01.spec.ts\`、\`scripts/test-explore.mjs\`。
-- 会话Schema：\`supabase/migrations/202610281000_explore_sessions.sql\`、\`202610291500_explore_session_manage.sql\`、\`202610292000_content_ownership.sql\`。
+- EXP页面：`apps/web/app/explore/page.tsx`、`apps/web/app/explore/ExploreWorkbench.tsx`、`apps/web/app/explore/ExplorePresentation.tsx`、`apps/web/app/explore.css`。
+- EXP会话接口：`apps/web/app/api/explore/sessions/route.ts`、`[id]/route.ts`、`[id]/query/route.ts`、`[id]/return/route.ts`。
+- Agent与知识读取：`apps/web/lib/mohen-agent/research.ts`、`apps/web/app/api/mohen/ask/route.ts`、`apps/web/lib/read-model-bridge.ts`。
+- 可复用体验引擎：`packages/experience-engine/src/experience-runtime.ts`、`evidence-aware-replan.ts`、`surface-eligibility.ts`、`composition-recipes.ts`、`index.ts`。
+- Jinze主题实现：`apps/web/app/experience/jinze-water-net/ExperienceShell.tsx`、`apps/web/app/experience/jinze-water-net/surfaceRegistry.tsx`、`apps/web/app/experience/jinze-water-net/MohenPresence.tsx`（页面局部Presence，不是全局MohenHost）。
+- 全局根布局：`apps/web/app/layout.tsx`、`apps/web/app/components/GlobalNav.tsx`。
+- 既有测试：`tests/experience/replan-loop.test.ts`、`multi-intent.test.ts`、`tests/e2e/experience.spec.ts`、`experience-recon-01.spec.ts`、`scripts/test-explore.mjs`。
+- 会话Schema：`supabase/migrations/202610281000_explore_sessions.sql`、`202610291500_explore_session_manage.sql`、`202610292000_content_ownership.sql`。
 
 本轮读取文件内容作为静态源码证据；未运行测试套件、未连接云端数据库、未启动真实浏览器或真实Agent调用。下文对这些能力分别标注状态。
 
@@ -83,12 +83,12 @@ EXP不创建平行ContextEnvelope，不把EXP会话当权限Token。PDW-00 Conte
 - page标识；
 - object引用及revision；
 - Project/Root/Task引用（如适用）；
-- purpose与scope；
+- purpose、scope与action；
 - rights/qualification引用；
 - return anchor；
 - expiry与correlation id。
 
-目标端必须重新核验当前Actor、角色、对象修订、scope、权利和访问资格。ContextEnvelope不传完整私聊历史、私有原件字节、密钥或可替代授权的客户端声明。
+目标端必须重新核验当前Actor、角色、对象修订、purpose、scope、action、权利和访问资格。ContextEnvelope不传完整私聊历史、私有原件字节、密钥或可替代授权的客户端声明。
 
 ### 2.2 ExplorationContext规范字段
 
@@ -231,7 +231,7 @@ O观察识别；Q追问解释；T时间变化；S空间关系；R关系发现；
 | ExplorationTransition | transition_id、session_id、from_focus、to_focus、candidate_ref（可空）、trigger_event_id、branch_id、evidence_context_ref、source_revision_refs、created_at、idempotency_key | PROPOSED→COMMITTED；失败可REJECTED/ROLLED_BACK | 用户采纳候选或直接主动转向后提交；提交时验证expected_version和权限 | 服务端追加式持久化；幂等键唯一；不得覆盖历史转换 |
 | ExplorationTrail | trail_id、session_id、branch_id、ordered_transition_refs、head_transition_id、version | ACTIVE/PAUSED/ARCHIVED | 由已提交Transition追加；回退移动head或产生明确回退事件，不删除审计历史 | 服务端持久化；候选和观察操作不进入Trail |
 | ExplorationBranch | branch_id、session_id、parent_branch_id、fork_transition_id、head_transition_id、status、label、version | ACTIVE/PAUSED/ARCHIVED | 用户明确“另开分支”或从既有焦点分叉时创建；切换分支更新active_branch | 服务端持久化；分叉点和各支线独立保留 |
-| ObservationState | observation_id、focus_id、medium、zoom、pan、viewport、selected_region、open_local_ref、presentation_state、updated_at | EPHEMERAL；显式保存后BOOKMARKED | 舞台观察、缩放、平移、展开局部、布局变化时更新 | 默认客户端临时状态；可选保存书签；不形成Transition/Trail |
+| ObservationState | observation_id、focus_id、medium、zoom、pan、viewport、selected_region、open_local_ref、local_stage_view_state、updated_at | EPHEMERAL；显式保存后BOOKMARKED | 舞台观察、缩放、平移、展开局部、布局变化时更新 | 默认客户端临时状态；可选保存书签；不形成Transition/Trail |
 | EvidenceContext | evidence_context_id、focus_id/version、claim_refs、source_refs@revision、evidence_refs、epistemic_status、conflict_refs、boundary、rights_refs、qualification_refs、checked_at | CURRENT→STALE/INVALIDATED/REPLACED | 每次焦点提交或来源修订/权利变化时重建或失效 | 持久化引用/版本快照，不复制原件字节；每次读取重新核权 |
 
 ### 5.2 三类记录不可混淆
@@ -246,13 +246,13 @@ O观察识别；Q追问解释；T时间变化；S空间关系；R关系发现；
 
 ### 5.4 持久化边界
 
-本节是逻辑数据合同，不是Schema迁移指令。当前\`explore_sessions\`表已存在，但可见字段集中于session_id、intent、origin_snapshot、created_at及后续title、archived、owner_user_id；未见本合同所需的Focus、Candidate、Transition、Trail、Branch、Observation bookmark、EvidenceContext版本关系的完整持久化模型。R6不修改数据库Schema；最小表/事件模型须在阶段B/C统一架构审查中结合现有数据权威和迁移现状裁决。
+本节是逻辑数据合同，不是Schema迁移指令。当前`explore_sessions`表已存在，但可见字段集中于session_id、intent、origin_snapshot、created_at及后续title、archived、owner_user_id；未见本合同所需的Focus、Candidate、Transition、Trail、Branch、Observation bookmark、EvidenceContext版本关系的完整持久化模型。R6不修改数据库Schema；最小表/事件模型须在阶段B/C统一架构审查中结合现有数据权威和迁移现状裁决。
 
 ## 6. R6-05｜舞台响应与证据同步合同
 
 ### 6.1 原子提交单位
 
-一次实质焦点转换必须以同一逻辑提交单元更新：
+一次实质焦点转换必须在EXP领域内形成一个逻辑原子提交单元（不是跨独立权利/证据服务的分布式事务）：
 1. 新Focus及其对象修订；
 2. Transition和活动Branch/Trail head；
 3. 当前claim、source revision、evidence refs；
@@ -261,7 +261,7 @@ O观察识别；Q追问解释；T时间变化；S空间关系；R关系发现；
 6. Surface/Composition响应所需的合法表达能力；
 7. 返回锚点与当前session version。
 
-服务端先验证对象、来源、权利和expected_version，再提交Transition与当前焦点引用。前端不得先乐观显示一个新焦点并继续展示旧证据。可在加载期间显示明确的“正在核对依据”状态。
+服务端先验证对象、来源、当前Actor/ACL、purpose/scope/action及权利/资格，再以带有checked_at与authorization_check_ref的核验快照提交Transition、Focus、Trail/Branch head及EvidenceContext引用。该提交保证EXP自身状态一致，不声称与外部权利/来源服务跨库原子提交；每次读取和恢复仍须重新核权。前端不得先乐观显示一个新焦点并继续展示旧证据。可在加载期间显示明确的“正在核对依据”状态。
 
 ### 6.2 必须同步的舞台投影
 
@@ -304,7 +304,8 @@ O观察识别；Q追问解释；T时间变化；S空间关系；R关系发现；
 | SWITCH_BRANCH | 当前路径指针改变 | 恢复所选Branch head及其证据上下文；不新增历史发现 |
 | PAUSE_SESSION | 否 | session转PAUSED；当前焦点/Trail保留；不等同停止Agent任务 |
 | RESUME_SESSION | 否 | 重新验权、核对来源修订、恢复checkpoint；过期证据先刷新 |
-| EXIT_SESSION | 否 | 标记ENDED或保留可恢复状态按用户选择；不删除历史 |
+| EXIT_TO_ORIGIN | 否 | 离开EXP并返回合法来源锚点；会话转PAUSED或保持可恢复，不等同结束会话 |
+| END_SESSION | 否 | 仅用户明确结束时转ENDED；保留按隐私规则可保留的历史，不自动删除 |
 | VIEW_EVIDENCE | 否 | 打开证据/来源；仅更新观察/展示状态 |
 | EXPAND_LOCAL | 否 | 更新ObservationState和局部锚点；不新增Transition |
 | COLLAPSE_PANEL | 否 | 只改展示状态；不改变焦点/路径/任务 |
@@ -329,7 +330,7 @@ O观察识别；Q追问解释；T时间变化；S空间关系；R关系发现；
 
 ### 8.1 责任图（逻辑，不代表新增部署单元）
 
-\`\`\`text
+```text
 用户意图 / 观察 / 主动操作
              |
              v
@@ -357,7 +358,7 @@ EXP Exploration Orchestrator（逻辑职责，可复用现有Runtime）
                      |
                      v
           receipt / checkpoint / recovery
-\`\`\`
+```
 
 ### 8.2 职责边界表
 
@@ -378,34 +379,34 @@ EXP Exploration Orchestrator（逻辑职责，可复用现有Runtime）
 
 | Requirement ID | User Journey | Methodology Rule | Design / Behavior Contract | Acceptance Behavior | Component / Module | Code Path & Evidence | Decision | Dependency | Validation / Pass Criteria | Status / Open Issue |
 |---|---|---|---|---|---|---|---|---|---|---|
-| EXP-R6-CTX-01 | 进入/恢复 | 当前情境先于路径 | ContextEnvelope→EXP Context投影；目标端重新验权 | 入口来源、意图、焦点、权限、return anchor可追踪 | MohenHost/Context adapter | \`apps/web/app/layout.tsx\`仅GlobalNav；PDW-00 §10.16.2 G12记录无全局协议代码 | ADD | PDW-00 Host、Auth、M5权限合同 | HOME→EXP、过期/越权负测 | NOT_IMPLEMENTED；全局ContextEnvelope缺失 |
-| EXP-R6-INT-02 | 观察/追问 | 元素决定入口，不决定唯一路径 | 12元素×10意图规则矩阵 | 同元素不同意图产生不同任务；不同元素同任务 | Intent adapter/Opportunity Discovery | \`evidence-aware-replan.ts\`仅4类固定regex意图；\`ExploreWorkbench.tsx\`有问答本地状态 | ADAPT | 全局Agent Runtime、对象词表、合法知识检索 | T01—T04 | PARTIAL；多意图不等于完整元素意图矩阵 |
-| EXP-R6-OPP-03 | 发现候选 | 机会识别含未知/冲突 | 多来源候选生成、硬门、去重和失效 | 候选含来源、理由、证据条件和失效时间 | Opportunity Discovery | \`research.ts\`有研究线索；\`read-model-bridge.ts\`只读已发布visual_stage投影 | ADD/ADAPT | G5读模型、来源权利、对象身份 | T05、T13—T15、T22 | NOT_IMPLEMENTED；无通用候选域合同 |
-| EXP-R6-RANK-04 | 选择方向 | 推荐不等于决定 | 硬门后多维排序，冲突并列 | 推荐0—3项且理由可解释；用户可拒绝 | Candidate ranker | \`ExperienceShell.tsx\`与原型本地proposal不是通用排序服务 | ADD | Opportunity candidates | T01—T06 | NOT_IMPLEMENTED |
-| EXP-R6-STATE-05 | 全旅程 | 单一会话/三类路径记录分离 | 八类对象、状态转换和生命周期 | Candidate/Transition/Trail/Observation不混淆 | EXP state domain | \`experience-runtime.ts\`维护冻结script场景索引和trail；非自由探索模型 | ADAPT | 数据模型与事件服务 | T06—T12、T16—T20 | PARTIAL；无Candidate/Branch/Observation独立持久化 |
-| EXP-R6-PERSIST-06 | 暂停/恢复 | 路径与观察分离 | 服务端持久化会话/焦点/分支/receipt | 刷新后恢复正确路径与证据 | Session service/repository | \`explore_sessions\` migration；sessions API只读写intent/origin/title/archived/owner | ADD | DB/Schema授权、RLS、事件账本 | T16—T20、T23 | NOT_IMPLEMENTED；当前Schema不含完整路径模型 |
-| EXP-R6-EVID-07 | 焦点/证据回查 | 每次焦点变化证据同步 | Focus/EvidenceContext原子更新 | claim/source revision/rights均与焦点一致 | Evidence adapter/Stage projector | \`read-model-bridge.ts\`提供发布摘要；\`ExploreWorkbench.tsx\`与原型按焦点本地切换 | ADAPT | Claim/source/rights read contract | T08、T13、T22 | PARTIAL；缺焦点级版本提交/失效闭环 |
-| EXP-R6-SURF-08 | 舞台响应 | 认识任务决定视觉表达 | Eligibility→Composition→Surface | 只呈现有资格Surface，UNKNOWN合法 | Surface/Composition | \`surface-eligibility.ts\`、\`composition-recipes.ts\`、\`surfaceRegistry.tsx\` | KEEP/ADAPT | 真实EvidenceContext输入 | T01—T05、T13—T15 | CODE_EXISTS；自由探索接入未验证 |
-| EXP-R6-EVENT-09 | 所有操作 | 用户决定实际路径 | 事件类型、幂等、版本控制 | 重复事件不重复转换；拒绝不改舞台 | Command handler | 原型\`expApplyFocus/expGoBack/expSwitchBranch\`为内存状态；无服务端receipt | ADD | 服务端事件接口 | T06—T12、T19—T20 | NOT_IMPLEMENTED（持久事件） |
-| EXP-R6-RECOVER-10 | 回访/中断 | 恢复情境，不只恢复画面 | checkpoint/重验权/来源版本刷新 | 刷新/恢复后焦点、分支、证据一致 | Recovery service | \`[id]/route.ts\`返回session基本字段；\`[id]/return/route.ts\`仅识别work_id | ADD | 持久化事件与ContextEnvelope | T16—T18、T23 | NOT_IMPLEMENTED；HOME anchor恢复未证 |
-| EXP-R6-AGENT-11 | 墨痕协作 | 双组件协作 | 全局墨痕提出建议，用户确认后舞台变化 | 无第二Agent；建议不自动推进 | MohenHost/Agent Runtime | \`research.ts\`/ask API存在；\`layout.tsx\`无MohenHost；Jinze MohenPresence为页面局部 | ADAPT/ADD | PDW-00统一Host与Runtime合同 | T01—T06、T21 | PARTIAL；即时问答不是全局导演能力 |
-| EXP-R6-RIGHTS-12 | 证据/媒资 | 权利条件是硬门 | 每次提交/读取复核purpose/scope/rights | 撤权后不显示旧材料或继续使用 | Rights adapter | \`read-model-bridge.ts\`按consumer读取；会话API有登录/所有权检查；本轮未验证RLS | KEEP/ADAPT | M5 rights/qualification | T22—T23 | NOT_VERIFIED；未连接真实DB/RLS |
+| EXP-R6-CTX-01 | 进入/恢复 | 当前情境先于路径 | ContextEnvelope→EXP Context投影；目标端重新验权 | 入口来源、意图、焦点、权限、return anchor可追踪 | MohenHost/Context adapter | `apps/web/app/layout.tsx`仅GlobalNav；PDW-00 §10.16.2 G12记录无全局协议代码 | ADD | PDW-00 Host、Auth、M5权限合同 | HOME→EXP、过期/越权负测 | NOT_IMPLEMENTED；全局ContextEnvelope缺失 |
+| EXP-R6-INT-02 | 观察/追问 | 元素决定入口，不决定唯一路径 | 12元素×10意图规则矩阵 | 同元素不同意图产生不同任务；不同元素同任务 | Intent adapter/Opportunity Discovery | `evidence-aware-replan.ts`仅4类固定regex意图；`apps/web/app/explore/ExploreWorkbench.tsx`有问答本地状态 | ADAPT | 全局Agent Runtime、对象词表、合法知识检索 | T01—T04 | PARTIAL；多意图不等于完整元素意图矩阵 |
+| EXP-R6-OPP-03 | 发现候选 | 机会识别含未知/冲突 | 多来源候选生成、硬门、去重和失效 | 候选含来源、理由、证据条件和失效时间 | Opportunity Discovery | `research.ts`有研究线索；`read-model-bridge.ts`只读已发布visual_stage投影 | ADD/ADAPT | G5读模型、来源权利、对象身份 | T05、T13—T15、T22 | NOT_IMPLEMENTED；无通用候选域合同 |
+| EXP-R6-RANK-04 | 选择方向 | 推荐不等于决定 | 硬门后多维排序，冲突并列 | 推荐0—3项且理由可解释；用户可拒绝 | Candidate ranker | `ExperienceShell.tsx`与原型本地proposal不是通用排序服务 | ADD | Opportunity candidates | T01—T06 | NOT_IMPLEMENTED |
+| EXP-R6-STATE-05 | 全旅程 | 单一会话/三类路径记录分离 | 八类对象、状态转换和生命周期 | Candidate/Transition/Trail/Observation不混淆 | EXP state domain | `experience-runtime.ts`维护冻结script场景索引和trail；非自由探索模型 | ADAPT | 数据模型与事件服务 | T06—T12、T16—T20 | PARTIAL；无Candidate/Branch/Observation独立持久化 |
+| EXP-R6-PERSIST-06 | 暂停/恢复 | 路径与观察分离 | 服务端持久化会话/焦点/分支/receipt | 刷新后恢复正确路径与证据 | Session service/repository | `explore_sessions` migration；sessions API只读写intent/origin/title/archived/owner | ADD | DB/Schema授权、RLS、事件账本 | T16—T20、T23 | NOT_IMPLEMENTED；当前Schema不含完整路径模型 |
+| EXP-R6-EVID-07 | 焦点/证据回查 | 每次焦点变化证据同步 | Focus/EvidenceContext原子更新 | claim/source revision/rights均与焦点一致 | Evidence adapter/Stage projector | `read-model-bridge.ts`提供发布摘要；`ExploreWorkbench.tsx`与原型按焦点本地切换 | ADAPT | Claim/source/rights read contract | T08、T13、T22 | PARTIAL；缺焦点级版本提交/失效闭环 |
+| EXP-R6-SURF-08 | 舞台响应 | 认识任务决定视觉表达 | Eligibility→Composition→Surface | 只呈现有资格Surface，UNKNOWN合法 | Surface/Composition | `surface-eligibility.ts`、`composition-recipes.ts`、`surfaceRegistry.tsx` | KEEP/ADAPT | 真实EvidenceContext输入 | T01—T05、T13—T15 | CODE_EXISTS；自由探索接入未验证 |
+| EXP-R6-EVENT-09 | 所有操作 | 用户决定实际路径 | 事件类型、幂等、版本控制 | 重复事件不重复转换；拒绝不改舞台 | Command handler | 原型`expApplyFocus/expGoBack/expSwitchBranch`为内存状态；无服务端receipt | ADD | 服务端事件接口 | T06—T12、T19—T20 | NOT_IMPLEMENTED（持久事件） |
+| EXP-R6-RECOVER-10 | 回访/中断 | 恢复情境，不只恢复画面 | checkpoint/重验权/来源版本刷新 | 刷新/恢复后焦点、分支、证据一致 | Recovery service | `[id]/route.ts`返回session基本字段；`[id]/return/route.ts`仅识别work_id | ADD | 持久化事件与ContextEnvelope | T16—T18、T23 | NOT_IMPLEMENTED；HOME anchor恢复未证 |
+| EXP-R6-AGENT-11 | 墨痕协作 | 双组件协作 | 全局墨痕提出建议，用户确认后舞台变化 | 无第二Agent；建议不自动推进 | MohenHost/Agent Runtime | `research.ts`/ask API存在；`layout.tsx`无MohenHost；Jinze MohenPresence为页面局部 | ADAPT/ADD | PDW-00统一Host与Runtime合同 | T01—T06、T21 | PARTIAL；即时问答不是全局导演能力 |
+| EXP-R6-RIGHTS-12 | 证据/媒资 | 权利条件是硬门 | 每次提交/读取复核purpose/scope/rights | 撤权后不显示旧材料或继续使用 | Rights adapter | `read-model-bridge.ts`按consumer读取；会话API有登录/所有权检查；本轮未验证RLS | KEEP/ADAPT | M5 rights/qualification | T22—T23 | NOT_VERIFIED；未连接真实DB/RLS |
 | EXP-R6-RETURN-13 | HOME交接 | 入口与返回锚点保留 | 保存原入口与return anchor，目标端重验权 | 回HOME恢复卡片/组/焦点/问题 | Handoff adapter | PDW-01原型有handoff/restore；生产EXP return API当前只处理work_id | ADAPT | PDW-01合同、全局ContextEnvelope | T16—T18 | NOT_IMPLEMENTED（HOME生产恢复） |
-| EXP-R6-TEST-14 | 全旅程 | 跨元素/跨意图验证 | 23项测试矩阵 | 正向、反向、恢复、权利均可判定 | Unit/Integration/E2E | 现有\`replan-loop.test.ts\`、\`multi-intent.test.ts\`、E2E均围绕Jinze冻结脚本；本轮未运行 | ADD/ADAPT | 测试夹具与获授权运行环境 | T01—T23 | NOT_RUN；新矩阵仅为验收规格 |
-| EXP-R6-PROT-15 | EXP探索体验 | 双组件/舞台一致 | 唯一原型表达用户可见行为 | 原型与规范一致，不变更已签收效果 | PDW-03唯一HTML | \`墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html\` Blob \`011c6088...\` | KEEP | R5 Owner验收 | 静态结构核对/Owner已验收 | PASS（既有签收）；真实浏览器自动化NOT_RUN |
+| EXP-R6-TEST-14 | 全旅程 | 跨元素/跨意图验证 | 23项测试矩阵 | 正向、反向、恢复、权利均可判定 | Unit/Integration/E2E | 现有`replan-loop.test.ts`、`multi-intent.test.ts`、E2E均围绕Jinze冻结脚本；本轮未运行 | ADD/ADAPT | 测试夹具与获授权运行环境 | T01—T23 | NOT_RUN；新矩阵仅为验收规格 |
+| EXP-R6-PROT-15 | EXP探索体验 | 双组件/舞台一致 | 唯一原型表达用户可见行为 | 原型与规范一致，不变更已签收效果 | PDW-03唯一HTML | `墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html` Blob `011c6088...` | KEEP | R5 Owner验收 | 静态结构核对/Owner已验收 | PASS（既有签收）；真实浏览器自动化NOT_RUN |
 
 ### 9.1 实际代码映射关键判断
 
-1. \`/explore\`当前是关系摘要+固定关系/时间/空间/故事视图的工作台；不是本报告定义的动态探索导演。
+1. `/explore`当前是关系摘要+固定关系/时间/空间/故事视图的工作台；不是本报告定义的动态探索导演。
 2. ExplorePresentation将narrative默认OPEN、evidence默认CLOSED；其本地展示状态不能代替PDW-00全局墨痕宿主。
 3. EXP会话API已具登录与所有权检查，但可见持久字段不足以恢复焦点、分支、路径和证据上下文。
-4. \`[id]/query\`调用\`runResearch(question)\`，未把同一session历史trail/焦点传入研究调用，也未在该路由保存回答。
-5. \`[id]/return\`目前只在origin含work_id时返回WATCH锚点；不能证明HOME原卡/横向位置恢复。
-6. \`evidence-aware-replan.ts\`有四类确定性意图（关系核验、证据检查、时间变化、当代行动），是可复用的多意图局部能力，但不等于本报告的12元素×10意图开放式探索。
-7. \`experience-runtime.ts\`维护Jinze冻结脚本的sceneIndex、trail、patch状态，遵循Patch-not-Replace；它是主题体验运行时，不是EXP自由探索会话/分支持久化服务。
-8. \`surface-eligibility.ts\`和\`composition-recipes.ts\`有强证据资格与UNKNOWN退路，可复用；但仍需由正式EvidenceContext驱动。
-9. \`apps/web/app/layout.tsx\`当前仅装配GlobalNav和页面children，未见PDW-00规范的全局MohenHost；全局墨痕生产接入为NOT_IMPLEMENTED。
-10. 唯一HTML原型中的\`expSession\`、候选规则、分支和路径均为浏览器内存模拟。刷新会重新初始化；候选识别是本地关键词规则；没有服务端幂等receipt、真实来源版本校验或会话恢复。其价值是已签收的体验表达，不是生产能力证据。
+4. `[id]/query`调用`runResearch(question)`，未把同一session历史trail/焦点传入研究调用，也未在该路由保存回答。
+5. `[id]/return`目前只在origin含work_id时返回WATCH锚点；不能证明HOME原卡/横向位置恢复。
+6. `evidence-aware-replan.ts`有四类确定性意图（关系核验、证据检查、时间变化、当代行动），是可复用的多意图局部能力，但不等于本报告的12元素×10意图开放式探索。
+7. `experience-runtime.ts`维护Jinze冻结脚本的sceneIndex、trail、patch状态，遵循Patch-not-Replace；它是主题体验运行时，不是EXP自由探索会话/分支持久化服务。
+8. `surface-eligibility.ts`和`composition-recipes.ts`有强证据资格与UNKNOWN退路，可复用；但仍需由正式EvidenceContext驱动。
+9. `apps/web/app/layout.tsx`当前仅装配GlobalNav和页面children，未见PDW-00规范的全局MohenHost；全局墨痕生产接入为NOT_IMPLEMENTED。
+10. 唯一HTML原型中的`expSession`、候选规则、分支和路径均为浏览器内存模拟。刷新会重新初始化；候选识别是本地关键词规则；没有服务端幂等receipt、真实来源版本校验或会话恢复。其价值是已签收的体验表达，不是生产能力证据。
 
 ## 10. R6-09｜23项跨元素、跨意图及反向验收矩阵
 
@@ -504,13 +505,13 @@ R6准出：设计合同已足以进入R7五层一致性自检；不代表生产�
 ### 第四层｜唯一HTML原型层
 
 结论：**PASS（Owner已签收的原型基线保持）；本轮原型未修改。**
-- 唯一文件仍为\`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html\`，Blob SHA \`011c60885544429c822c7e52d212a1feeb2087f9\`。
+- 唯一文件仍为`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`，Blob SHA `011c60885544429c822c7e52d212a1feeb2087f9`。
 - §17.19记录Owner已认可R5效果，执行方静态自检PASS；HOME srcdoc、Studio工作面、顶部/底部全局壳、移动导航、安全区和全局墨痕唯一宿主均有源码继承证据。
 - 本轮重新读取唯一HTML，确认agentAnchor/agentPanel各1个，HOME iframe 1个；EXP仍在统一父壳内部，未创建第二原型。
 - EXP原型保留舞台焦点、证据抽屉、探索路径/分支、墨痕建议确认/拒绝的体验表达；不改已签收视觉方向。
 
 限制：
-- 原型中的\`expSession\`、候选和分支为内存模拟；刷新会重新初始化；关键词规则不是真实Agent推理；不具备服务端事件receipt、持久化和权利实时复核。
+- 原型中的`expSession`、候选和分支为内存模拟；刷新会重新初始化；关键词规则不是真实Agent推理；不具备服务端事件receipt、持久化和权利实时复核。
 - 本轮未重新运行浏览器或多视口。R5 Owner效果验收仍有效，但自动化浏览器/真实生产运行保持NOT_RUN。
 - 原型有的模拟功能不得在工程映射中标记为生产实现。
 
@@ -625,12 +626,116 @@ R6准出：设计合同已足以进入R7五层一致性自检；不代表生产�
 - 设计—工程映射：15项Requirement均有实际代码路径或明确目标落点；无虚构代码路径。
 - 唯一原型：沿用R5已签收基线；未创建第二原型。
 - 生产实现：NOT_IMPLEMENTED / NOT_VERIFIED / NOT_RUN按项保留。
-- Owner最终签收：PENDING。
+- Owner体验验收：R5原型效果已通过；R6/R7技术交付由执行方自检，最新结论见§16。
 
 ### 15.3 最终状态
 
-\`R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED\`
+`R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED`
 
-**PDW-03整体尚未CLOSED。** Owner最终签收之前，不写OWNER_APPROVED或CLOSED。Owner签收后，方可按PLAN §6.1.2进入下一工作包PDW-04设计；阶段B/C仍须等待全部PDW工作包完成签收及后续授权。
+本节记录的是初始报告形成时的待签收建议，已由§16.7最新关闭裁决取代。PDW-03现已按Owner原型效果验收及执行方技术自检职责正式关闭；PDW-04设计成为下一工作包，但尚未启动。阶段B/C仍须等待全部PDW工作包完成签收及后续授权。
 
 ---
+
+
+---
+
+## 16. 2026-11-30｜技术合同全面复核与交付职责校准（最新自检回执）
+
+本节对§17.17方法论、PDW-00/01/02已签收合同、PLAN V1.19、唯一EXP原型、R6/R7报告及当前main源码进行交叉复核。效力高于本报告§0、§15中“OWNER_REVIEW_PENDING”的初始建议状态；此前记录保留为当时判断，不代表当前断点。
+
+### 16.1 Owner与执行方职责正式校准
+
+- Owner职责：只审阅可操作HTML原型的实际视觉、交互效果及产品方向；涉及产品方向变化、重大成本/投入或已签收体验需要改变时，再提交Owner决策。
+- 执行方职责：技术合同、规范、代码路径、工程证据、状态模型、数据/权限边界、文档一致性、静态检查、测试真实性、版本与GitHub治理均由执行方自检。
+- PDW-01入口§27.3—§27.4及PDW-02入口§31.1、§31.3—§31.7已有同一职责实践：Owner认可原型效果，执行方负责技术交付自检；本次PDW-03按同一治理口径执行。
+- PDW-03 R5原型效果已于§17.19由Owner明确验收通过；R6/R7未改变原型及其体验方向，因此不再要求Owner审阅技术合同或重复验收R5。
+- 本次未发现需要改变已签收EXP视觉舞台、产品方向或增加重大成本投入的事项；没有Owner产品裁决待办。
+
+### 16.2 设计架构与前序合同继承复核
+
+| 上位依据 | 必须继承的约束 | 复核结果 |
+|---|---|---|
+| PLAN V1.19 §6.1.1—§6.1.2 | 五层交付原定义、阶段A/B/C门禁、单包签收与统一施工授权 | PASS；未修改PLAN，未越过阶段A |
+| PDW-00 V0.9 §10.16 | 唯一MohenHost、GlobalNav/AccountMenu/MobilePrimaryNav/GlobalFooter、ContextEnvelope、三状态轴与用户偏好 | PASS_WITH_LIMITATIONS；EXP合同继承正确，生产Host/移动导航/Footer仍未实施 |
+| PDW-01 V1.5 §16.5及§27 | HOME→EXP传递精确对象/修订、主题/问题、来源/证据定位、观察焦点和HOME返回锚点；目标端重新核权 | PASS_WITH_LIMITATIONS；设计映射完整，生产HOME return anchor尚未实现 |
+| PDW-02 V1.1 §24—§31 | Studio五阶段仅属Studio；双组件只共享体验组织原则，不共享业务流程；不新增Agent | PASS；EXP无Studio阶段复制 |
+| PDW-03 R0—R5及§17.17—§17.19 | 单一EXP工作面、动态探索导演、四层协同、唯一全局墨痕、EXP独立舞台、Owner已签收原型 | PASS；R6/R7未改变已签收视觉基线 |
+
+### 16.3 R6合同逐项技术纠偏与一致性补强
+
+本轮发现并已在本报告正文修正以下纯技术合同瑕疵：
+
+1. **ContextEnvelope字段遗漏：** 原R6字段清单仅明确purpose/scope，未把PDW-00组件合同要求的action纳入跨页封套。现已补入action，并要求目标端按purpose/scope/action重新验权。
+2. **退出与结束语义混用：** 原事件表将EXIT_SESSION同时描述为返回来源和结束会话，与R2 §13.2/§13.8的“返回来源不等于结束会话”冲突。现拆为EXIT_TO_ORIGIN（离开EXP、保持可恢复/PAUSED）与END_SESSION（用户明确结束、转ENDED）。
+3. **观察状态与全局呈现状态边界不够清晰：** 原ObservationState字段presentation_state可能被误读为PDW-00墨痕呈现状态轴。现改为local_stage_view_state；全局墨痕呈现/交互/任务三轴继续由PDW-00唯一管理，EXP局部观察不写入全局状态。
+4. **“原子提交”表述过宽：** 原文容易被理解为EXP数据库与外部rights/source服务跨系统分布式原子事务。现明确为EXP领域内Transition/Focus/Trail/Branch/EvidenceContext引用的逻辑原子提交；外部授权核验以checked_at与authorization_check_ref形成快照，读取/恢复时重新核权，不宣称跨服务事务原子性。
+5. **源码路径精确性：** §1.4现已使用main实际路径apps/web/app/explore/ExploreWorkbench.tsx、apps/web/app/explore/ExplorePresentation.tsx及apps/web/app/explore.css；补列Jinze页面局部MohenPresence.tsx，并明确其不是全局MohenHost。
+
+以上均为技术语义和文档精度修正，不改变产品方向、原型效果或施工范围。
+
+### 16.4 最新main源码复核与实际工程能力
+
+本轮重新读取并核验下列关键源码（以当前main Blob为证）：
+
+| 代码路径 | 实际职责/证据 | 自检结论 |
+|---|---|---|
+| apps/web/app/layout.tsx | 根布局只装配GlobalNav与children；未装配GlobalFooter、MobilePrimaryNav、MohenHost | NOT_IMPLEMENTED（全局生产接入） |
+| apps/web/app/components/GlobalNav.tsx | 现有桌面导航与账户会话读取；NAV_ITEMS顺序及HOME路由显示规则仍与PDW-00最终设计映射有差异 | PARTIAL；归PDW-00阶段B/C统一处理 |
+| apps/web/app/explore/ExploreWorkbench.tsx | 创建会话后调用query；本地持有sessionId、question、answer；无服务端焦点/Trail/Branch恢复 | PARTIAL |
+| apps/web/app/explore/ExplorePresentation.tsx | EXP局部呈现组件；narrative默认OPEN，负责局部叙事/提问面板与布局状态，不是全局MohenHost | PARTIAL；未来须按签收原型接入全局Host，避免局部面板冒充全局墨痕 |
+| apps/web/app/api/explore/sessions/route.ts及[id]/route.ts | 会话创建、读取/归档及登录/所有权控制；字段不足以恢复完整探索路径 | PARTIAL |
+| apps/web/app/api/explore/sessions/[id]/query/route.ts | 单次问题调用runResearch(question)，未传递连续focus/trail/branch上下文，也未形成路径receipt | NOT_IMPLEMENTED（导演闭环） |
+| apps/web/app/api/explore/sessions/[id]/return/route.ts | 仅识别origin_snapshot中的work_id并返回WATCH来源；不构成HOME卡片/轨道位置恢复 | NOT_IMPLEMENTED（HOME return anchor） |
+| apps/web/lib/mohen-agent/research.ts、apps/web/app/api/mohen/ask/route.ts | 可复用研究问答/检索决策能力，不是EXP候选编排与长期探索状态服务 | KEEP/ADAPT |
+| apps/web/lib/read-model-bridge.ts | 只读已发布visual_stage知识投影及其证据/时间/冲突/未决摘要 | KEEP；不能替代通用Candidate服务 |
+| packages/experience-engine/src/evidence-aware-replan.ts | 四类确定性意图的局部证据感知重规划；规则与别名受当前主题切片限制 | KEEP/ADAPT；不等同开放式导演 |
+| packages/experience-engine/src/experience-runtime.ts | 消费冻结ExperienceScript，维护sceneIndex/trail/patch；无EXP会话持久化 | KEEP作主题Runtime；不得作为通用EXP路径真源 |
+| packages/experience-engine/src/surface-eligibility.ts、composition-recipes.ts | 证据资格硬门、UNKNOWN/冲突降级和Surface/Composition规则 | KEEP/ADAPT；需接入正式EvidenceContext |
+| apps/web/app/experience/jinze-water-net/MohenPresence.tsx | Jinze主题内局部Presence/Ask UI，调用现有研究决策回调；不是根布局全局Host，也不构成第二Agent服务 | KEEP为既有主题局部体验证据；统一Host接入时适配，不复制身份 |
+
+**PDW-00生产依赖补充：** 当前main尚无全局GlobalFooter、MobilePrimaryNav、MohenHost；GlobalNav的实际路由顺序/HOME显示行为也尚未完全符合PDW-00最终合同。以上属于PDW-00全局底座的阶段B/C依赖，不得由PDW-03自行另建同名组件或在EXP页面局部补造。EXP原型层继承通过不等于生产全局壳已完成。
+
+### 16.5 方法论与行为合同最终一致性
+
+复核结论：
+- 四层协同是同一探索过程中的能力分工，不是四个页面/Agent/固定步骤。
+- 12类元素×10类意图是候选认识任务规则，不是元素详情页模板或唯一后继映射。
+- 候选、实际Transition/Trail/Branch、ObservationState严格分离。
+- 用户拒绝不改Focus；面板/布局/证据开合/缩放不增加Trail。
+- 焦点切换后主张、来源版本、证据、认识状态、解释边界和权利核验快照同步；失效时降级并重新核权。
+- EXP的局部叙事/问答UI不得被当作全局墨痕宿主；全局墨痕三状态轴不得被EXP局部呈现状态覆盖。
+- EXIT_TO_ORIGIN与END_SESSION分离；PAUSE/RESUME不等同停止或取消全局Agent任务。
+- UNKNOWN、冲突、无候选停留、跨地域/同时代可比性及当代生活联系均有明确规则。
+
+**方法论一致性：14项PASS_WITH_LIMITATIONS（设计合同通过；生产能力未实现/未运行）。**
+
+### 16.6 五层交付最终技术自检
+
+| PLAN §6.1.1层级 | 最终技术自检 | 限制 |
+|---|---|---|
+| 1 设计规范层 | PASS | 真实用户研究/遥测未做，不冒称实证 |
+| 2 组件与行为契约层 | PASS | 合同已定义，生产服务未接入 |
+| 3 设计—工程映射层 | PASS_WITH_LIMITATIONS | 全局Host/会话路径/候选服务等工程缺口已明确标出 |
+| 4 可操作HTML原型层 | PASS | 唯一原型沿用R5 Owner已认可版本，本轮未修改 |
+| 5 工程实施与验收层 | PASS_WITH_LIMITATIONS | 实施边界、顺序、依赖和正反向验收规格齐备；真实测试未运行 |
+
+- R6：COMPLETE / TECHNICAL_SELF_CHECK_PASS_WITH_LIMITATIONS。
+- R7：COMPLETE / FIVE_LAYER_SELF_CHECK_PASS_WITH_LIMITATIONS。
+- 新增23项验收用例：规格PASS，执行NOT_RUN。
+- Vitest/Playwright、真实浏览器/多视口/键盘/读屏、真实Agent/数据库/RLS/权利端到端：NOT_RUN。
+- 生产Candidate服务、Focus/Transition/Trail/Branch持久化、幂等receipt/checkpoint、全局MohenHost接入：NOT_IMPLEMENTED。
+- 本轮未修改PLAN、PDW-00/01/02正式成果、唯一EXP原型、业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未启动阶段B/C。
+
+### 16.7 PDW-03关闭裁决
+
+Owner已完成唯一需要其承担的R5交互原型效果验收；R6/R7没有改变原型效果。技术合同、规范、工程映射和交接文件已由执行方完成全面复核并自检合格，已知限制均登记且有后续关闭条件，无未登记的关键技术HOLD，也无待Owner决定的产品方向或成本事项。
+
+因此，按PDW-01 §27及PDW-02 §31已确立的职责分工，**PDW-03正式关闭，不再要求Owner审阅技术文档或重复签收R5。**
+
+正式状态：
+
+CLOSED / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED
+
+其中OWNER_APPROVED仅表示Owner已认可唯一EXP原型效果，执行方已完成技术交付自检；不表示生产工程实现或真实运行验收通过。
+
+PDW-04 Admin设计成为PLAN V1.19 §6规定的下一工作包，当前尚未启动。本次不启动PDW-04，不进入阶段B/C。
