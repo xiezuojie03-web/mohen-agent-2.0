@@ -3,10 +3,10 @@
 > 正式入口编号：PDW-04-20261130-01  
 > 文件版本：V0.1  
 > 核验日期：2026-11-30  
-> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_PENDING / R3_NOT_STARTED / IMPLEMENTATION_NOT_STARTED  
+> 当前状态：R0_COMPLETE / R1_COMPLETE_WITH_LIMITATIONS / R2_COMPLETED / OWNER_REVIEW_ACCEPTED / R3_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING / R4_NOT_STARTED / R5_NOT_STARTED / IMPLEMENTATION_NOT_STARTED  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19  
 > 适用仓库：xiezuojie03-web/mohen-agent-2.0，唯一分支 main  
-> 本文件效力：PDW-04唯一正式入口；当前仅记录R0—R1基线盘查。后续阶段必须服从PLAN §6.1.1—§6.1.2及Owner阶段门。
+> 本文件效力：PDW-04唯一正式入口，连续记录R0—R3正式状态与交付索引。各阶段具体成果以对应报告为准；后续阶段必须服从PLAN §6.1.1—§6.1.2及Owner阶段门。
 
 ---
 
@@ -481,3 +481,54 @@ OQ-03、OQ-05至OQ-09留待相应设计阶段按需确认，不阻断R2收口。
 R2报告已更新Owner审阅结论和最终自检：`81492b4d1273525e2cbd0487c928db6a19c0a053`。
 
 **当前状态：R2_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_ACCEPTED / CLOSED；R3_NOT_STARTED。**
+
+---
+
+## 16｜R3 Admin治理工作面信息架构与功能组织设计（2026-11-30）
+
+### 16.1 阶段授权与基线
+
+- Owner已正式授权R3；本轮唯一任务为Admin治理工作面信息架构与功能组织设计。
+- 起始main HEAD：`f39b4321a8a438ae09e7a249a6abbc4a0bd2f5eb`；施工计划：MAB PLAN V1.19。
+- R2：`R2_COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_ACCEPTED / CLOSED`，不重做R2。
+- 本轮读取并核验PLAN V1.19、PDW-04入口、CURRENT、progress、R2报告，以及Admin页面/组件/API和相关服务源码。
+
+### 16.2 R3交付
+
+正式报告：[PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md](PDW-04_R3_Admin治理工作面信息架构与功能组织设计_V0.1.md)。
+
+报告完成：
+- 当前main九个Admin工作区逐项功能盘查、实现状态、问题和重组建议；
+- Admin整体导航/信息架构、模块职责和跨域跳转关系；
+- 治理总览、统一待治理工作入口、对象工作区、机器Finding与人工处置、治理记录组织；
+- 作品治理、知识资产治理、用户与平台治理三域功能架构；
+- Owner、Admin日常治理人员、Reviewer、资产审核责任人、Operator、普通项目用户和专业Gate主体的责任/权限/可见范围矩阵；
+- 六条关键治理路径及异常处理；
+- 可视化信息需求、现有能力继承/重组/新增清单、R4输入建议。
+
+### 16.3 九工作区重组结论
+
+- 运行概览：保留并升级为治理总览。
+- 资格审核：并入作品治理，明确为Reviewer作品发布审核；不得与专业G0—G5资格混淆。
+- 作品审核：保留投稿/修订/审核状态，合并进入作品治理。
+- 发布管理：保留发布/撤回能力，归入作品治理。
+- 知识资产：保留为独立业务域，扩展独立人工审核/存档与影响复核。
+- 权限与撤权 + 用户管理：合并为用户与权限治理，分别组织账户、角色、项目授权、会话和审计。
+- 数据统计：取消独立一级入口，按真实数据源迁入总览/业务域分析。
+- 系统设置：改组为平台运行就绪检查；保留只读能力，不误称配置编辑或真实服务探活。
+
+现有真实功能予以继承；统一治理队列、机器质控报告、独立资产审核/存档、完整资产影响复核、项目授权工作流和跨域审计均明确标记为建议新增或待验证。
+
+### 16.4 自检与限制
+
+- R3自检：`PASS_WITH_LIMITATIONS`。
+- 九工作区源码盘查、整体信息架构、三大业务域、角色矩阵、六条治理路径、信息需求及阶段范围保护均完成。
+- 真实浏览器、数据库函数/RLS、生产API和端到端运行未执行；机器质控/统一任务/资产审核/项目授权/统一审计等未实现或未证实能力未冒充已实现。
+- 未制作HTML原型；未修改生产代码、API、Schema、RLS、权限、Agent Runtime、D/L/G、专业Gate、Runner/Registry、CI或部署。
+
+### 16.5 阶段门
+
+- R3：`COMPLETED / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。
+- R4：`NOT_STARTED`。
+- R5：`NOT_STARTED`。
+- 本报告提交并回读后停止，等待Owner审核；不得自动启动R4/R5。
