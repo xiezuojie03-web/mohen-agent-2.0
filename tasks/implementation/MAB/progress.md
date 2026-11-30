@@ -706,16 +706,35 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 ## 2026-11-30｜PDW-03 R6探索导演设计—工程映射与R7五层交付自检
 
-- **执行基线：** 仓库 \`xiezuojie03-web/mohen-agent-2.0\`，唯一分支main；施工计划 \`tasks/implementation/MAB/PLAN.md\` V1.19 §6.1.1—§6.1.2。R5/G3依据PDW-03入口§17.19；探索导演方法论依据§17.17。未修改PLAN。
+- **执行基线：** 仓库 `xiezuojie03-web/mohen-agent-2.0`，唯一分支main；施工计划 `tasks/implementation/MAB/PLAN.md` V1.19 §6.1.1—§6.1.2。R5/G3依据PDW-03入口§17.19；探索导演方法论依据§17.17。未修改PLAN。
 - **R6方法论落地：** 完成PDW-00 ContextEnvelope与EXP ExplorationContext输入合同；12类元素×10类用户意图矩阵；候选来源、硬门、排序、去重、冲突、UNKNOWN、失效规则；八类核心对象的字段、生命周期、状态和持久化边界；舞台焦点/主张/来源版本/证据/解释边界/权利同步；用户事件、幂等、并发、暂停/恢复、回退和异常恢复；双组件/证据域/前后端/Agent Runtime/持久化职责。
 - **设计—工程映射：** 建立15项唯一Requirement映射，包含用户旅程、方法论、行为契约、验收表现、组件、实际代码路径或目标落点、KEEP/ADAPT/REPLACE/ADD/DEFER、依赖、验证、状态和问题。读取实际main源码：EXP页面/会话API、research/ask、read-model-bridge、experience-runtime、evidence-aware-replan、surface-eligibility、composition-recipes、Jinze Surface Registry、GlobalNav/layout、既有测试及explore_sessions迁移。
 - **工程真实结论：** 现有多意图Runtime仅覆盖四类固定意图，Jinze ExperienceRuntime围绕冻结脚本场景与Patch-not-Replace；可复用证据资格/Surface选择。当前根布局未装配全局MohenHost/ContextEnvelope；Candidate服务、完整Focus/Transition/Trail/Branch持久化、焦点证据版本原子同步、幂等receipt/checkpoint、HOME生产return anchor均未实现或未验证。没有把主题Runtime或HTML本地状态写成生产探索导演能力。
 - **测试规格：** 完成23项跨元素/跨意图正反向验收用例，覆盖同元素不同意图、不同元素同任务、候选/实际路径分离、观察不增路径、焦点证据同步、拒绝/主动转向、分支/回退、UNKNOWN/冲突/无候选、暂停恢复、刷新、布局、幂等、权限/权利、网络异常。
 - **R6自检：** COMPLETE / SELF_CHECK_PASS；设计合同完整。逻辑持久化模型不等于Schema已实施。
 - **R7五层自检：** 第一层设计规范PASS；第二层组件/行为契约PASS；第三层设计—工程映射PASS_WITH_LIMITATIONS；第四层唯一HTML原型PASS（沿用R5 Owner已签收基线，不改原型）；第五层工程实施与验收PASS_WITH_LIMITATIONS（范围/顺序/依赖/验收规格齐备，实施未开始）。方法论14项一致性审查PASS_WITH_LIMITATIONS。
-- **唯一原型：** \`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html\`，Blob SHA \`011c60885544429c822c7e52d212a1feeb2087f9\`；未修改、未创建第二原型。
+- **唯一原型：** `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`，Blob SHA `011c60885544429c822c7e52d212a1feeb2087f9`；未修改、未创建第二原型。
 - **运行边界：** 本轮未运行Vitest/Playwright、新增23项测试、真实浏览器/多视口/键盘/读屏、真实Agent/ContextEnvelope、数据库/RLS/权利/端到端。均保持NOT_RUN/NOT_VERIFIED；不把静态读取或既有Owner体验签收冒充自动化运行PASS。
-- **文件交付：** 新增 \`tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md\`；更新PDW-03正式入口§17.20；更新CURRENT；追加本记录。报告提交 \`d88bca220d86e76f693cc38c4f0344468e2446c0\`；入口更新提交 \`be9d288975ca607eba92aa9cc57bb258ee8790da\`；CURRENT同步提交 \`8277abfde14575a34a5aa00343f4e28326df6e6e\`。
+- **文件交付：** 新增 `tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md`；更新PDW-03正式入口§17.20；更新CURRENT；追加本记录。报告提交 `d88bca220d86e76f693cc38c4f0344468e2446c0`；入口更新提交 `be9d288975ca607eba92aa9cc57bb258ee8790da`；CURRENT同步提交 `8277abfde14575a34a5aa00343f4e28326df6e6e`。
 - **范围保护：** 未修改PLAN、PDW-00/01/02正式成果、EXP唯一原型、业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格；未启动阶段B/C、PDW-04/05。
-- **当前状态：** \`R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED\`。PDW-03整体尚未CLOSED；Owner最终签收待完成。
+- **当前状态：** `R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED`。PDW-03整体尚未CLOSED；Owner最终签收待完成。
 - **下一步：** Owner审阅R6/R7交接成果并作PDW-03最终签收。签收后按PLAN V1.19 §6.1.2顺序启动PDW-04设计；阶段B/C仍须等待全部PDW逐包签收及统一授权。
+
+
+---
+
+## 2026-11-30｜PDW-03 R6/R7技术合同全面复核与正式关闭
+
+- **基线：** xiezuojie03-web/mohen-agent-2.0 main；PLAN V1.19 §6.1.1—§6.1.2；PDW-03唯一正式入口§17.17—§17.21；PDW-00 V0.9、PDW-01 V1.5、PDW-02 V1.1。
+- **职责校准：** Owner只审阅唯一HTML原型效果及产品方向；技术合同、工程映射、数据/权限边界、测试真实性和文档治理由执行方自检。PDW-03 R5效果已由Owner签收，R6/R7未改变原型，无需重复体验验收或要求Owner审阅技术文档。
+- **合同纠偏：** ContextEnvelope补齐action；退出来源与结束会话拆为EXIT_TO_ORIGIN/END_SESSION；ObservationState不再混入PDW-00全局呈现轴；焦点切换改为EXP领域逻辑原子提交，外部rights/source授权以带时间戳与引用的核验快照处理，读取/恢复重新核权。
+- **源码路径校正：** EXP实际页面路径为apps/web/app/explore/ExploreWorkbench.tsx、ExplorePresentation.tsx和apps/web/app/explore.css；补充Jinze局部MohenPresence.tsx并明确不是全局MohenHost。
+- **全局依赖：** 当前main根布局只挂GlobalNav；GlobalFooter、MobilePrimaryNav、MohenHost尚未实现，GlobalNav的HOME显示/导航顺序仍与PDW-00最终规范有差异。列为PDW-00阶段B/C依赖，不由EXP另建。
+- **EXP实际缺口：** ExploreWorkbench只在本地持有sessionId/question/answer；query API只调用runResearch(question)，没有连续focus/trail/branch上下文和路径receipt；session schema/API不能恢复完整Focus/Trail/Branch；return API只识别WATCH work_id，HOME return anchor未实现；ExplorePresentation是局部叙事/提问呈现，不是全局墨痕宿主。
+- **可复用能力：** research/runResearch、read-model-bridge、四类evidence-aware-replan、冻结主题experience-runtime、surface-eligibility/composition-recipes均保留为局部能力；不将其夸大为通用探索导演。
+- **五层最终自检：** 设计规范PASS；组件/行为契约PASS；设计—工程映射PASS_WITH_LIMITATIONS；唯一HTML原型PASS（未修改）；工程实施与验收PASS_WITH_LIMITATIONS。14项方法论一致性PASS_WITH_LIMITATIONS。
+- **未运行/未实施：** 23项验收规格已完成但执行NOT_RUN；Vitest/Playwright、浏览器/多视口/键盘/读屏、真实Agent/ContextEnvelope/数据库/RLS/权利端到端NOT_RUN；Candidate服务、完整路径持久化、receipt/checkpoint、全局MohenHost NOT_IMPLEMENTED。
+- **范围保护：** 未修改PLAN、PDW-00/01/02正式成果、唯一EXP原型、业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未启动阶段B/C、PDW-04/05。
+- **关闭裁决：** 无未登记关键技术HOLD，无待Owner决定的产品方向或重大成本事项。PDW-03正式状态：CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。OWNER_APPROVED仅代表R5原型效果已认可、执行方技术自检完成，不代表生产实现通过。
+- **正式文件：** PDW-03入口§17.21；R6/R7报告§16；CURRENT已同步。PLAN未修改。
+- **下一工作包：** PDW-04 Admin设计，NOT_STARTED；本轮不启动。
