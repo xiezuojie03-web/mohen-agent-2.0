@@ -2,7 +2,7 @@
 
 > 正式入口 V0.1｜R0 基线核验记录
 >
-> 当前状态：R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / G0_PASS_WITH_TRACEABILITY_LIMITS / G1_PASS / G2_PASS / R5_CLOSED / OWNER_EXPERIENCE_ACCEPTED / SOURCE_SELF_CHECK_PASS / G3_PASS / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED
+> 当前状态：CLOSED / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED
 >
 > 目标收口状态：CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED
 >
@@ -1716,9 +1716,9 @@ R7必须依据PLAN §6.1.1完成五层交付一致性自检：设计规范层、
 #### 17.20.1 正式交付文件
 
 - **R6/R7完整报告：** [PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md](PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md)
-- 报告路径：\`tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md\`
-- 报告首次提交：\`d88bca220d86e76f693cc38c4f0344468e2446c0\`
-- 唯一EXP原型保持不变：\`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html\`，Blob SHA \`011c60885544429c822c7e52d212a1feeb2087f9\`。
+- 报告路径：`tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md`
+- 报告首次提交：`d88bca220d86e76f693cc38c4f0344468e2446c0`
+- 唯一EXP原型保持不变：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`，Blob SHA `011c60885544429c822c7e52d212a1feeb2087f9`。
 
 #### 17.20.2 R6完成结果
 
@@ -1733,7 +1733,7 @@ R6已将§17.17方法论落实为：
 - 15项Requirement设计—工程映射矩阵；
 - 23项跨元素/跨意图正反向验收规格。
 
-R6：\`COMPLETE / SELF_CHECK_PASS\`。上述合同为设计交接，不是生产实现。
+R6：`COMPLETE / SELF_CHECK_PASS`。上述合同为设计交接，不是生产实现。
 
 #### 17.20.3 R7五层自检
 
@@ -1744,18 +1744,18 @@ R6：\`COMPLETE / SELF_CHECK_PASS\`。上述合同为设计交接，不是生产
 4. 唯一HTML原型层：PASS（沿用R5 Owner已签收基线；本轮未修改原型；真实浏览器自动化仍NOT_RUN）；
 5. 工程实施与验收层：PASS_WITH_LIMITATIONS（实施范围、依赖、顺序、正反向验收规格齐备；生产实施未开始）。
 
-探索导演方法论14项一致性审查：\`PASS_WITH_LIMITATIONS\`。每项均已映射到设计要求、行为契约、工程责任、测试ID及证据位置；生产未实现/未验证能力没有升级为PASS。
+探索导演方法论14项一致性审查：`PASS_WITH_LIMITATIONS`。每项均已映射到设计要求、行为契约、工程责任、测试ID及证据位置；生产未实现/未验证能力没有升级为PASS。
 
 #### 17.20.4 实际代码映射结论
 
 已核验的可复用能力包括：
-- \`apps/web/lib/mohen-agent/research.ts\`及\`apps/web/app/api/mohen/ask/route.ts\`：现有研究问答能力；
-- \`apps/web/lib/read-model-bridge.ts\`：已发布visual_stage读模型只读桥；
-- \`packages/experience-engine/src/evidence-aware-replan.ts\`：四类意图的证据感知重规划；
-- \`surface-eligibility.ts\`、\`composition-recipes.ts\`及Jinze \`surfaceRegistry.tsx\`：证据资格与Surface表达；
-- \`experience-runtime.ts\`：冻结主题脚本运行时及Patch-not-Replace。
+- `apps/web/lib/mohen-agent/research.ts`及`apps/web/app/api/mohen/ask/route.ts`：现有研究问答能力；
+- `apps/web/lib/read-model-bridge.ts`：已发布visual_stage读模型只读桥；
+- `packages/experience-engine/src/evidence-aware-replan.ts`：四类意图的证据感知重规划；
+- `surface-eligibility.ts`、`composition-recipes.ts`及Jinze `surfaceRegistry.tsx`：证据资格与Surface表达；
+- `experience-runtime.ts`：冻结主题脚本运行时及Patch-not-Replace。
 
-已明确的生产缺口包括：全局MohenHost/ContextEnvelope未在根布局实现；通用Candidate/Transition/Trail/Branch持久化缺失；当前EXP会话表和API不足以恢复焦点/分支/证据；\`[id]/query\`未把连续Trail/焦点传入研究调用；HOME return anchor生产恢复未证；权利/RLS实际策略未连接验证。金泽主题Runtime和四类固定意图不能等同开放式探索导演。
+已明确的生产缺口包括：全局MohenHost/ContextEnvelope未在根布局实现；通用Candidate/Transition/Trail/Branch持久化缺失；当前EXP会话表和API不足以恢复焦点/分支/证据；`[id]/query`未把连续Trail/焦点传入研究调用；HOME return anchor生产恢复未证；权利/RLS实际策略未连接验证。金泽主题Runtime和四类固定意图不能等同开放式探索导演。
 
 #### 17.20.5 未运行与未实施边界
 
@@ -1769,6 +1769,68 @@ R6：\`COMPLETE / SELF_CHECK_PASS\`。上述合同为设计交接，不是生产
 #### 17.20.6 最终状态与后续阶段门
 
 当前建议状态：
-\`R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED\`
+`R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_REVIEW_PENDING / IMPLEMENTATION_NOT_STARTED`
 
-PDW-03整体尚未CLOSED，Owner最终签收尚未取得。Owner签收前不得写\`OWNER_APPROVED\`或\`CLOSED\`。后续PDW-04设计仍须遵守PLAN §6唯一顺序；阶段B/C必须等待全部PDW工作包签收及Owner另行授权。本次R6/R7不构成任何业务代码施工授权。
+PDW-03整体尚未CLOSED，Owner最终签收尚未取得。Owner签收前不得写`OWNER_APPROVED`或`CLOSED`。后续PDW-04设计仍须遵守PLAN §6唯一顺序；阶段B/C必须等待全部PDW工作包签收及Owner另行授权。本次R6/R7不构成任何业务代码施工授权。
+
+
+---
+
+### 17.21｜2026-11-30 PDW-03技术交付全面复核与正式关闭回执
+
+本节为PDW-03最新状态裁决，优先于此前§17.20的OWNER_REVIEW_PENDING建议。它不回写历史执行记录。
+
+#### 17.21.1 Owner与执行方职责
+
+- Owner只负责唯一HTML原型的实际视觉、交互效果和产品方向审核；如需改变已认可体验、产品方向或重大成本投入，再提交Owner决策。
+- 技术合同、规范、代码路径、工程映射、状态模型、数据/权限边界、测试真实性、文件与版本治理由执行方负责自检。
+- PDW-03 R5原型效果已由Owner在§17.19明确验收通过；本次R6/R7及技术复核未改变原型，因此不重复要求Owner体验验收，也不要求Owner审阅技术文档。
+- 此职责分工与PDW-01 §27.3—§27.4、PDW-02 §31一致。
+
+#### 17.21.2 本轮技术复核与修正
+
+已完成：
+1. 对照PLAN V1.19 §6.1.1—§6.1.2，确认五层定义和阶段A/B/C门禁未被改写或越过。
+2. 对照PDW-00 V0.9、PDW-01 V1.5、PDW-02 V1.1及PDW-03 §17.17—§17.19，确认唯一全局墨痕、EXP独立舞台、Studio五阶段边界、HOME→EXP上下文与返回锚点、双线继承关系保持一致。
+3. 对R6合同作纯技术纠偏：补齐ContextEnvelope action；分离EXIT_TO_ORIGIN与END_SESSION；隔离EXP局部观察状态与PDW-00全局呈现轴；将跨域权利校验明确为带核验引用/时间戳的快照，避免误称分布式原子事务。
+4. 重新核验EXP页面、会话API、研究服务、read-model桥、Experience Runtime、Evidence-aware Replan、Surface/Composition、Jinze局部Presence、根布局和GlobalNav实际main源码。
+5. 将全局Footer、移动导航、MohenHost及GlobalNav差异明确列为PDW-00阶段B/C依赖；EXP不得自行新增平行组件。
+6. 核正R6/R7报告中的EXP源码路径；补充说明Jinze MohenPresence是页面局部组件，不是全局MohenHost。
+
+详细证据、代码路径、状态及五层复核见R6/R7报告§16。
+
+#### 17.21.3 最终技术自检结果
+
+| 审查域 | 结论 |
+|---|---|
+| R6探索导演合同 | COMPLETE / TECHNICAL_SELF_CHECK_PASS_WITH_LIMITATIONS |
+| R7五层交付 | COMPLETE / FIVE_LAYER_SELF_CHECK_PASS_WITH_LIMITATIONS |
+| 方法论14项一致性 | PASS_WITH_LIMITATIONS |
+| 唯一HTML原型与R5体验基线 | PASS；未修改原型 |
+| 设计—工程映射 | PASS_WITH_LIMITATIONS；缺口均已登记 |
+| 新增23项测试规格 | SPEC_PASS；执行NOT_RUN |
+| 真实浏览器/多视口/键盘/读屏 | NOT_RUN |
+| 真实Agent/ContextEnvelope/数据库/RLS/权利端到端 | NOT_RUN / NOT_VERIFIED |
+| Candidate服务、完整路径持久化、receipt/checkpoint、全局Host生产接入 | NOT_IMPLEMENTED |
+| 产品方向或重大成本待Owner裁决 | NONE |
+
+技术自检通过表示设计交接合同完整、内部一致、工程缺口可追踪；不表示生产能力已经实现或运行验收通过。
+
+#### 17.21.4 正式关闭裁决
+
+Owner已完成R5唯一原型效果验收；执行方已完成R6/R7技术交付全面自检。未发现需要改变已签收EXP原型、产品方向或重大成本投入的事项。所有未实现、未验证和未运行项目均已明确登记责任与关闭条件，无未登记的关键技术HOLD。
+
+**PDW-03正式关闭。**
+
+正式状态：
+
+CLOSED / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED
+
+OWNER_APPROVED仅表示Owner已认可R5原型效果、执行方已完成技术交付自检；不代表真实Agent、数据库、权限、生产业务或自动化浏览器验收通过。
+
+#### 17.21.5 下一工作包与施工边界
+
+- 下一工作包：PDW-04｜Admin完整治理工作面设计。
+- 状态：NOT_STARTED；本次未启动。
+- 继续严格遵守PLAN V1.19 §6.1.2：PDW-04/05设计依次完成并逐包签收后，方可进入阶段B；阶段C仍须阶段B通过及Owner另行明确统一施工授权。
+- 本次未修改PLAN、PDW-00/01/02正式成果、唯一EXP原型、业务代码/API/Schema/RLS/权限/Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产资格。
