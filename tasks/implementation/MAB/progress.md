@@ -966,3 +966,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Raw直接下载规则：** 上述四项均在PDW-05正式入口§8提供Raw链接；以后R3正式交付不能只报仓库路径，必须同时给出可直接下载的GitHub Raw链接。
 - **验证边界：** 本轮新增的是报告归档和文档索引，不是浏览器验收。原型真实浏览器验收仍为 `NOT_TESTED`，Owner体验签收仍未完成。
 - **当前状态与停止点：** `R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED`。唯一下一步仍为Owner浏览器体验和签收；不得启动设计—工程映射、PDW-05后续阶段、阶段B或阶段C。
+
+
+## 2026-12-01｜PDW-05 R3第二阶段：全局体验底座与墨痕全局伙伴恢复
+
+- **阶段状态：** `STAGE2_PROTOTYPE_DELIVERED / STATIC_SOURCE_CHECK_COMPLETE / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。
+- **正式基线：** 第一阶段盘查报告提交 `be94a734ee8e4f2f18ecd3d6c04f365ec99e1887`；PDW-00 V0.9、PDW-00原型、PDW-04 R5整合父壳及PDW-05 R3个人空间原型均从main回读。
+- **恢复路径：** 以PDW-04 R5作为全局父壳，服从PDW-00正式规范；不修改父壳原件，不移植个人空间五区，不开展第三阶段页面主体恢复。
+- **主要恢复：** 移动端主导航由旧六项修正为PDW-00五项；Admin入口收纳至角色入口并按体验预览角色显隐；保留统一账户菜单、Footer、工作面容器及全局唯一墨痕宿主；增加六种工作面情境夹具、Context Envelope生成/恢复、交接历史、用户主动请求/墨痕建议分区、静音与自动轻提示控制。
+- **唯一HTML原型：** `tasks/implementation/PDW/prototypes/墨痕_PDW-05_R3_第二阶段_全局底座与墨痕全局伙伴_V0.1.html`；Blob SHA `4891bcc0a45af5ca8587dd2fca7fc762237aad77`；创建提交 `0774f20ea59d81162a79d7d0508d68328ad7e3ef`。
+- **正式报告：** `tasks/implementation/PDW/PDW-05_R3_第二阶段全局体验底座与墨痕全局伙伴恢复报告_V0.1.md`；提交 `c415b4cadfb584f842e1c27fd03955f17bfb49d6`。
+- **自检边界：** 已回读main文件并核对关键控件、六种情境、Envelope字段、五项移动导航和Admin角色显隐；未获得真实浏览器执行环境，故桌面/平板/手机真实渲染、点击、键盘、触屏和控制台检查均为 `BROWSER_NOT_TESTED`。未把源码检查描述为浏览器PASS。
+- **生产边界：** 未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/CI/部署；所有情境、角色、交接及任务数据均为本地模拟，不具备生产持久化或真实授权能力。
+- **当前停止点：** 等待Owner体验并审核第二阶段HTML；只有Owner明确认可后才可启动第三阶段“前序页面完整恢复与整合”。
