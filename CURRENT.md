@@ -79,7 +79,7 @@
 
 - PDW-00至PDW-06均已达到设计交接关闭状态；PDW-06最终状态：`CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED`。
 - 唯一施工权威：`tasks/implementation/MAB/PLAN.md` V1.29 §6.1.2。
-- PDW-06正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`（V0.6）。
+- PDW-06正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`（V0.7）。
 - PDW-06 R5最终报告：`tasks/implementation/PDW/PDW-06_R5_五层交付自检与正式收口报告_V0.1.md`。
 - 阶段B范围与方法：以一个完整全平台产品为审查对象，按PDW-00全局底座→PDW-01至PDW-06递进继承关系开展一次统一审查，不做七包并列重审。以PDW-06 R4整合原型作为整体视觉/结构表达基线，以各工作包最新正式入口和最终关闭成果承载独有细节，以M5及专业合同承载业务真源。先建立精简权威资料/继承索引，再按需定向读取；只在冲突、证据缺口或关键依赖不明时回溯历史资料。源码依据既有映射定点核验，禁止无依据全仓库扫描。审查按全局底座、工作面职责、状态/导航、身份/数据/权限、生产发布合同、跨面协作六类关系组织；WATCH与M5合同一致性仍为强制检查点。
 - 阶段B交付：一份《墨痕全平台统一工程交接审查与实施基线》，明确统一架构/工程映射、KEEP/ADAPT/REPLACE/ADD/DEFER、依赖/实施批次、回归验收范围及HOLD/DEFER责任人与关闭条件；仅在必要时附最小证据索引，不形成七份并列报告。阶段B不施工、不改专业合同、不解除HOLD/DEFER/NOT_RUN；由Owner签署统一基线并另行明确授权后，才可进入阶段C。执行方法以PLAN V1.29 §6.1.2为准。
