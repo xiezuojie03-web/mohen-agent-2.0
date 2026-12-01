@@ -2489,7 +2489,7 @@ render();
   if(state.isAuthenticated)return;
   if(state.registrationMode==="CLOSED"){setOverlay("暂未开放注册","当前注册策略为CLOSED。已有用户可按账号状态登录；新注册暂时关闭。");return;}
   if(state.registrationMode==="INVITE"&&$("inviteCode")?.value.trim()!=="DEMO-INVITE-L1"){setOverlay("需要有效邀请","本地演示仅接受DEMO-INVITE-L1；普通注册邀请只创建L1，不授予L2/L3或治理职责。");return;}
-  state.isAuthenticated=true;state.principalId="DEMO-USER-L1-001";state.accountId="reader@example.invalid";state.displayName="演示注册用户";state.level="L1";state.systemRole="none";state.legacyRole="member";state.accountStatus="active";state.ownerIdentity=false;state.levelApplication=null;
+  state.isAuthenticated=true;state.principalId="DEMO-USER-L1-001";state.accountId="reader@example.invalid";state.displayName="演示注册用户";state.level="L1";state.systemRole="none";state.legacyRole="member";state.grantStatus="none";state.grantScope="none";state.accountStatus="active";state.ownerIdentity=false;state.levelApplication=null;
   addAudit("REGISTER_L1","OPEN/INVITE注册成功，创建Principal与Account并默认授予L1");
   if(window.setGlobalPreviewRole)document.querySelectorAll("[data-preview-role]").forEach(el=>el.classList.remove("selected"));updateAccount();
  }
@@ -2499,7 +2499,7 @@ render();
   const snap=state.lastAccountSnapshot;
   if(snap&&["suspended","disabled","deletion_requested","deleted_or_anonymized"].includes(snap.accountStatus)){setOverlay("当前账号无法登录","账号状态为"+(statuses[snap.accountStatus]||snap.accountStatus)+"；请先由Owner完成恢复或申诉处理。");return;}
   if(snap)Object.assign(state,JSON.parse(JSON.stringify(snap)),{isAuthenticated:true});
-  else{state.isAuthenticated=true;state.principalId="DEMO-USER-L1-001";state.accountId="reader@example.invalid";state.displayName="演示登录用户";state.level="L1";state.systemRole="none";state.legacyRole="member";state.accountStatus="active";state.ownerIdentity=false;}
+  else{state.isAuthenticated=true;state.principalId="DEMO-USER-L1-001";state.accountId="reader@example.invalid";state.displayName="演示登录用户";state.level="L1";state.systemRole="none";state.legacyRole="member";state.grantStatus="none";state.grantScope="none";state.accountStatus="active";state.ownerIdentity=false;}
   addAudit("LOGIN_RESTORE","模拟登录，恢复原Principal、Account、有效等级、系统角色和账号状态");if(window.setGlobalPreviewRole&&state.systemRole!=="none")window.setGlobalPreviewRole(state.systemRole);updateAccount();
  });
  $("accountLogout")?.addEventListener("click",()=>{
