@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-01（阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已按PLAN V1.34完成基线与继承锁定，阶段B唯一连续更新的成果权威总报告V1.1已创建并写入B0成果，补充明确PDW递进继承模型后重新自检通过，等待Owner确认；B1尚未启动；阶段B整体未准出、未签署；阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；V1.0审查HEAD至当前main仅有24个提交且差异限于CURRENT/PLAN/progress/V1.0报告四个治理与报告文件，未发现生产源码、PDW设计文件或专业合同变更；浏览器、多视口、键盘/读屏、触屏、当前数据库/RLS、Agent Runtime及E2E仍NOT_RUN/NOT_VERIFIED；M5及个人数据安全HOLD继续有效）
+> 当前核验日期：2026-12-01（阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已按PLAN V1.34完成基线与继承锁定，阶段B唯一连续更新的成果权威总报告V1.1已创建并写入B0成果，补充明确PDW递进继承模型后重新自检通过，等待Owner确认；B1尚未启动；阶段B整体未准出、未签署；阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；B0锁定时V1.0审查HEAD至当时main领先24个提交、差异限于CURRENT/PLAN/progress/V1.0报告四个治理与报告文件；B0补充修订仅新增本报告/CURRENT/progress三项文档提交，未发现生产源码、PDW设计文件或专业合同变更；浏览器、多视口、键盘/读屏、触屏、当前数据库/RLS、Agent Runtime及E2E仍NOT_RUN/NOT_VERIFIED；M5及个人数据安全HOLD继续有效）
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.34 §0、§6、§7；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。唯一main执行。总体路线为“阶段A→PDW-00—PDW-06→阶段B→阶段C”；阶段B/C详细任务分别见PLAN §7.1/§7.2。
