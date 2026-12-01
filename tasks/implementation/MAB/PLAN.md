@@ -422,13 +422,11 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 ### PDW-05｜个人空间完整产品体验与数据架构规划
 
-依赖PDW-04 CLOSED / OWNER_APPROVED。须完成个人探索、收藏、笔记、项目、作品、偏好和隐私控制等完整体验及其数据/权限映射。
+**正式状态：** `CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED`。Owner已明确认可全平台整合原型V1.1；R4设计成果整合、设计—工程映射、工程依赖与实施边界审查及R5最终自检已完成。唯一原型保持不变：`tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html`，Blob SHA `da0fe228dea58b0cd1b6a89664491666a08e49c5`。正式入口：[PDW-05入口](../PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md)；R4映射与依赖：[R4报告](../PDW/PDW-05_R4_设计成果整合与设计—工程映射及依赖清单_V0.1.md)；最终关闭回执：[R5报告](../PDW/PDW-05_R5_最终交付自检与正式收口报告_V0.1.md)。
 
-**当前状态：** `PROTOTYPE_V1.1_DELIVERED / STATIC_SOURCE_CHECK_PASS / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。PDW-05既有设计继承核验、正式设计修订和全平台整合原型已交付；唯一停止点为Owner审核V1.1。Owner签收前不进入设计—工程映射、API/Schema/RLS/权限/Agent Runtime设计或生产实施。真实浏览器与多视口未测试，不得宣称PASS。Owner签收V1.1后，仍须完成PDW-05自身的设计—工程映射与五层交接整合、自检及正式收口；该步骤只形成可追溯的工程交接材料，不授权生产代码、API、数据库、Schema、RLS、权限或Agent Runtime施工，也不启动阶段B/C。PDW-05正式关闭后方可启动PDW-06。
+**工程交接边界：** 个人空间设计、数据对象语义、页面/功能/交互/权限/Agent映射和D1—D6实施依赖已明确；个人兴趣、旅程、收藏、札记、Resume Index、完整User Level/Grant/Membership服务、Agent个人数据授权、WATCH页面进度接线、导出/删除等仍待工程实施。EXP Operator跨所有者访问须在个人私有数据功能开放前修正。真实浏览器、数据库/RLS、Agent Runtime和生产端到端未运行验证，均如实保留NOT_RUN / NOT_VERIFIED。
 
-**2026-12-01正式修订状态：** 已完成PDW-00至PDW-05既有成果回读与继承核验，形成PDW-05正式设计修订成果V0.1，并交付全平台整合HTML原型V1.1。修订范围包括既有全局墨痕能力的六工作面继承落实、两种呈现模式、跨工作面ContextEnvelope导航交接、User Level L1/L2/L3与Governance Grant/Project Membership/Account Status/Owner身份分离、注册/申请/审核/登录恢复和个人空间访问门。正式成果索引见PDW-05入口第11节。
-
-**当前停止点：** V1.1已交付，源码静态检查完成；真实浏览器、多视口和点击验收为BROWSER_NOT_TESTED。等待Owner审核完整HTML原型。Owner明确签收之前，不进入设计—工程映射、数据库Schema、接口、权限/RLS、Agent Runtime或生产代码修改。
+**正式关闭范围：** 仅表示个人空间设计交付与工程交接准备完成；不授权生产代码、API、数据库、Schema、RLS、权限或Agent Runtime施工，不代表工程实现或生产验收完成。PDW-05正式关闭后，PDW-06具备按唯一顺序启动的前置条件；阶段B/C仍按§6.1.2执行。
 
 ### PDW-06｜WATCH浏览与内容消费工作面完整继承设计
 

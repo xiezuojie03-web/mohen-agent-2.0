@@ -223,4 +223,28 @@ Owner复验后确认第一次转义修复未解决“只显示全局底座”的
 - 多视口：响应式CSS与窄屏回退规则存在；桌面/平板/手机真实渲染仍为BROWSER_NOT_TESTED。
 - 浏览器：自动化服务未能启动（钱包余额不足-$0.04），未实际执行；真实浏览器、控制台、键盘/触屏验收均为BROWSER_NOT_TESTED。
 - 生产工程：未修改生产UI/API/数据库/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署。
-- **唯一停止点：** 等待Owner审核完整HTML原型V1.1。Owner明确签收之前，不得进入工程架构映射、数据库设计、接口设计、权限/RLS设计或生产代码修改。
+- **历史停止点解除：** Owner已明确认可完整HTML原型V1.1，并授权R4—R5连续执行。R4/R5已完成，PDW-05现正式关闭。V1.1保持原样；真实浏览器与生产运行未验证不被伪报为PASS。
+
+
+## 12. R4设计成果整合与设计—工程映射（2026-12-01）
+
+**状态：** `R4_COMPLETE / DESIGN_MAPPING_COMPLETE / HANDOFF_BASELINE_READY_WITH_ENGINEERING_GAPS`。
+
+- **正式综合报告：** [PDW-05 R4设计成果整合与设计—工程映射及依赖清单V0.1](PDW-05_R4_设计成果整合与设计—工程映射及依赖清单_V0.1.md)。
+- **报告职责：** 同一文件整合《设计成果整合报告》《设计—工程映射与实施依据》《工程依赖与实施边界清单》，避免重复文档。
+- **映射覆盖：** 页面、功能、交互、数据、权限、Agent、工程、验收八层；覆盖六工作面连续旅程、个人空间五区、A—H个人对象、身份/等级/Grant/Membership/账号状态、全局墨痕和ContextEnvelope。
+- **能力分级：** 明确复用、部分已有、需要扩展、新增、未验证；不把模拟数据、API存在或迁移文件存在当作生产能力。
+- **关键依赖：** EXP Operator跨所有者访问必须在个人私有数据功能开放前修正；WATCH API-081与WatchGallery接线待工程验证；User Level/Grant/Membership新模型、个人兴趣/旅程/收藏/札记/Resume Index、Agent授权和数据治理服务仍待工程实施。
+- **工程边界：** 未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/CI/部署；未启动生产实施。
+
+## 13. R5最终交付自检与PDW-05正式关闭（2026-12-01）
+
+**正式状态：** `CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED`。
+
+- **R5最终报告：** [PDW-05 R5最终交付自检与正式收口报告V0.1](PDW-05_R5_最终交付自检与正式收口报告_V0.1.md)。
+- **Owner原型认可：** V1.1已明确获得Owner认可；本轮未修改HTML。
+- **原型唯一基线：** [全平台整合原型V1.1](prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html)，Blob SHA `da0fe228dea58b0cd1b6a89664491666a08e49c5`。
+- **自检结果：** 产品体验、全平台继承、设计/数据/权限/Agent映射、文档/工程交接均通过；真实浏览器、数据库/RLS、Agent Runtime和生产端到端保持NOT_RUN / NOT_VERIFIED。
+- **最终裁决：** 不存在阻碍设计交接的重大设计缺陷，不存在必须由Owner新增决定的产品原则问题。普通工程细节已明确责任和后续实施条件。
+- **后续工作包：** PDW-06 WATCH保持PLAN V1.21登记状态 `PLANNED / NOT_STARTED`；本次仅确认其启动前置条件满足，不自动启动PDW-06。PDW-00至PDW-06全部签收后进入阶段B统一工程交接审查；阶段C仍须Owner另行明确授权。
+

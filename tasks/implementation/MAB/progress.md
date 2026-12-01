@@ -1047,3 +1047,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **当前唯一任务：** Owner审核并签收PDW-05全平台整合原型V1.1。真实浏览器、多视口、键盘/触屏与控制台检查仍为 BROWSER_NOT_TESTED，不伪报运行PASS。
 - **PDW-05收口顺序补充：** V1.1 Owner签收不是PDW-05自动关闭。签收后须完成PDW-05自身的设计—工程映射与五层交接整合、自检及正式收口；该工作仅形成工程交接材料，不授权生产实施、不启动阶段B/C。此后才可启动PDW-06。
 - **CURRENT补充：** 已明确记录Owner签收后先完成PDW-05映射/五层交接收口，再启动PDW-06；CURRENT提交SHA e1906ba12c18d0e4fcf47c3df2894257b73b649c。
+
+
+---
+
+## 2026-12-01｜PDW-05 R4—R5设计交接完成与正式关闭
+
+- **Owner授权：** Owner明确认可《墨痕_PDW-05_全平台整合原型_V1.1》，授权R4设计成果整合、设计—工程映射和R5最终交付自检连续执行；不要求重复审核原型。
+- **执行基线：** 重新核main HEAD；唯一施工计划PLAN V1.21 §6；PDW-05正式入口；R0/R1/R2/R3各报告；全局底座恢复报告；既有设计继承核验；正式设计修订；V1.1交付报告及实际HTML；PDW-00至PDW-04正式入口/签收成果。
+- **原型保护：** 重新读取V1.1实际HTML，Blob SHA仍为 `da0fe228dea58b0cd1b6a89664491666a08e49c5`，文件479,382字符；六工作面均存在，外层唯一agentPanel；本轮未修改原型。
+- **R4交付：** `tasks/implementation/PDW/PDW-05_R4_设计成果整合与设计—工程映射及依赖清单_V0.1.md`。一份综合报告同时承担设计成果整合、八层设计—工程映射、工程依赖与实施边界清单，避免重复文件。
+- **R4关键结论：** 个人空间为跨工作面个人体验索引与个人记录层，不是第二套业务数据库；Studio/EXP/WATCH/Publication等源模块继续维护业务真源。身份/等级/Grant/Membership/账号状态分离；旧roles[]不得作为新授权判据。明确个人兴趣、旅程、收藏、札记、Resume Index、个人数据授权等仍待工程实施。
+- **关键工程依赖：** EXP ownership.ts的canAccess当前允许Operator跨所有者访问；个人私有数据API不得继承该规则，必须在个人私有数据开放前修正并执行跨用户正反测试。WATCH API-081存在但WatchGallery接线未证实；WATCH隔离迁移的实际环境应用状态未验证。当前users表仍为旧roles[]模型，完整User Level/Grant/Membership服务端模型未实施。
+- **R5交付：** `tasks/implementation/PDW/PDW-05_R5_最终交付自检与正式收口报告_V0.1.md`。产品体验、全平台继承、数据/权限/Agent映射、工程交接完整性自检通过；限制均有具名后续工程责任和验收条件。
+- **最终状态：** `CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED`。V1.1保持不变；浏览器、数据库/RLS、Agent Runtime和生产端到端继续NOT_RUN / NOT_VERIFIED。
+- **正式索引：** PDW-05唯一入口已增加R4/R5交付和关闭回执；PLAN V1.21同步PDW-05关闭状态；CURRENT当前断点切换为PDW-06待启动；AGENTS仓库级PDW路线同步至PDW-06。
+- **PDW-06边界：** 当前保持 `PLANNED / NOT_STARTED`。本轮没有启动WATCH研究/设计或修改M5业务合同/生产代码。PDW-06须按PLAN §6正式启动，完成WATCH继承研究、KEEP/ADAPT/REPLACE/ADD/DEFER、五层设计交付及完整父壳原型；M5仍负责发布/权利/资格/撤权业务真源和服务实现。
+- **工程边界：** 本轮仅新增/修订设计交付与状态文档；未修改生产UI/API/数据库/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未执行真实浏览器、数据库或生产端到端测试。
