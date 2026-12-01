@@ -2370,7 +2370,7 @@ render();
   if(!state.isAuthenticated)return;
   state.lastAccountSnapshot={isAuthenticated:true,principalId:state.principalId,accountId:state.accountId,displayName:state.displayName,level:state.level,systemRole:state.systemRole,accountStatus:state.accountStatus,ownerIdentity:state.ownerIdentity,autoUpgradeL2:state.autoUpgradeL2,registrationMode:state.registrationMode,levelApplication:state.levelApplication?JSON.parse(JSON.stringify(state.levelApplication)):null,legacyRole:state.legacyRole};
  }
- const canAdmin=()=>active()&&(state.ownerIdentity||["reviewer","asset_reviewer","operator","admin_daily","audit_reader"].includes(state.systemRole));
+ const canAdmin=()=>active()&&(state.ownerIdentity||(state.systemRole!=="none"&&state.grantStatus==="active"&&state.grantScope!=="none"&&(grantScopesByRole[state.systemRole]||[]).includes(state.grantScope)));
  const levelName=()=>state.level?state.level+" · "+levels[state.level]:"未注册";
  function setOverlay(title,message){
   if($("expTitle"))$("expTitle").textContent=title;
