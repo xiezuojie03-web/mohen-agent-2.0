@@ -2387,7 +2387,7 @@ render();
   if($("levelAgentCheck"))$("levelAgentCheck").disabled=!app||app.status!=="pending";
   if($("levelOwnerApprove"))$("levelOwnerApprove").disabled=!state.ownerIdentity||!app||app.status!=="review_ready";
   if($("levelOwnerReject"))$("levelOwnerReject").disabled=!state.ownerIdentity||!app||!["pending","review_ready"].includes(app.status);
-  if($("levelApplicationNote"))$("levelApplicationNote").textContent=app&&["pending","review_ready"].includes(app.status)?"申请中的"+app.target+"不会提前开放。当前有效等级仍为"+levelName()+"；墨痕只做材料检查，Owner审核通过后才更新等级。":"产品等级只决定产品能力上限，不产生项目Membership或治理Grant。降级/冻结不删除历史作品、项目贡献与个人记录。";
+  if($("levelApplicationNote"))$("levelApplicationNote").textContent=app&&["pending","review_ready"].includes(app.status)?"申请中的"+app.target+"不会提前开放。当前有效等级仍为"+levelName()+"；墨痕只做材料检查，Owner审核通过后才更新等级；若L1→L2规则已由Owner预先批准则可按规则自动升级。":"产品等级只决定产品能力上限，不产生项目Membership或治理Grant。L1→L2可按Owner预先批准的明确规则自动升级；L2→L3默认由Owner确认。降级/冻结不删除历史作品、项目贡献与个人记录。";
  }
  function updateAccount(){
   const identity=state.isAuthenticated?"已登录 · "+state.displayName:"未登录访客";
@@ -2411,7 +2411,7 @@ render();
   if($("accountRegister"))$("accountRegister").hidden=state.isAuthenticated;
   if($("accountLogout"))$("accountLogout").hidden=!state.isAuthenticated;
   if($("registrationMode"))$("registrationMode").disabled=!state.ownerIdentity;
-  updateApplication();updatePersonal();updateAdminVisibility();window.setTimeout(updateAdminVisibility,0);
+  updateApplication();updatePersonal();updateAdminVisibility();renderAdminPreview();window.setTimeout(updateAdminVisibility,0);
  }
  function registerL1(){
   if(state.isAuthenticated)return;
