@@ -394,7 +394,7 @@ PDW关闭只代表该工作面的设计交付与工程衔接完成，不代表�
 
 ### PDW-01｜HOME CEI继承性完善（详细执行与交接标准见PDW-01正式入口V1.5 §27）
 
-既有CEI HOME专项设计交付保持`CLOSED / OWNER_APPROVED`，不重做。本轮PDW-01已完成V1.8.3主体恢复、PDW-00 V0.9全局继承映射、V0.3可操作HTML原型及五层交付材料执行方自检，正式关闭。唯一交付原型为[PDW-01 HOME V0.3](../PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html)，提交`86a7567e2e19575753589ac6bea6b1b4d6d567d4`，Blob SHA`77738a04b25a8364194adddf17a571eaefe88ce3`；V0.1/V0.2仅作历史记录，不再作为验收版本。Owner仅验收原型效果，已认可V0.3；技术文件、五层映射、版本/路径/提交、工程边界及验证记录由执行方自检，结果`FIVE_LAYER_HANDOFF_SELF_CHECK_PASS`。工作包状态：`CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。浏览器真实运行、多视口、触屏、键盘/屏幕阅读器及减少动态偏好运行时验证仍为`NOT_RUN`；真实EXP/Agent/权限为`NOT_RUN / OUT_OF_SCOPE`，不得宣称运行PASS。唯一入口：[PDW-01正式入口V1.5](../PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)。PDW-01关闭允许启动PDW-02 Studio设计，不构成HOME代码施工授权；仍须等待PDW-00至PDW-05全部签收、阶段B统一工程交接审查及阶段C Owner明确施工授权后才能施工。
+既有CEI HOME专项设计交付保持`CLOSED / OWNER_APPROVED`，不重做。本轮PDW-01已完成V1.8.3主体恢复、PDW-00 V0.9全局继承映射、V0.3可操作HTML原型及五层交付材料执行方自检，正式关闭。唯一交付原型为[PDW-01 HOME V0.3](../PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html)，提交`86a7567e2e19575753589ac6bea6b1b4d6d567d4`，Blob SHA`77738a04b25a8364194adddf17a571eaefe88ce3`；V0.1/V0.2仅作历史记录，不再作为验收版本。Owner仅验收原型效果，已认可V0.3；技术文件、五层映射、版本/路径/提交、工程边界及验证记录由执行方自检，结果`FIVE_LAYER_HANDOFF_SELF_CHECK_PASS`。工作包状态：`CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。浏览器真实运行、多视口、触屏、键盘/屏幕阅读器及减少动态偏好运行时验证仍为`NOT_RUN`；真实EXP/Agent/权限为`NOT_RUN / OUT_OF_SCOPE`，不得宣称运行PASS。唯一入口：[PDW-01正式入口V1.5](../PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md)。PDW-01关闭允许启动PDW-02 Studio设计，不构成HOME代码施工授权；仍须等待PDW-00至PDW-06全部签收、阶段B统一工程交接审查及阶段C Owner明确施工授权后才能施工。
 
 ### PDW-02｜Studio工作空间结构重构
 
