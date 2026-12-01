@@ -996,6 +996,8 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
      <div><small>稳定主体 Principal</small><strong id="accountPrincipalValue">DEMO-OWNER-001</strong></div>
      <div><small>认证账户 Account</small><strong id="accountAccountValue">owner@example.invalid</strong></div>
      <div><small>旧roles[]兼容字段</small><strong id="accountLegacyRoleValue">operator</strong></div>
+     <div><small>Governance Grant状态</small><strong id="accountGrantStatusValue">none · 未授予</strong></div>
+     <div><small>Grant业务域范围</small><strong id="accountGrantScopeValue">未配置</strong></div>
     </div>
     <details class="account-controls">
      <summary>身份、等级与账号状态模拟控制</summary>
@@ -1014,6 +1016,12 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
       </label>
       <label class="account-control-field">旧roles[]兼容字段（非授权来源）
        <select id="legacyRoleSelect"><option value="member">member · 普通成员</option><option value="creator">creator · 旧创作者角色</option><option value="operator">operator · 旧运营角色</option><option value="reviewer">reviewer · 旧审核角色</option><option value="none">无旧角色字段</option></select>
+      </label>
+      <label class="account-control-field">Governance Grant状态（Owner签发）
+       <select id="grantStatusSelect"><option value="none">none · 未授予</option><option value="pending">pending · 待生效</option><option value="active">active · 有效</option><option value="suspended">suspended · 暂停</option><option value="expired">expired · 已到期</option><option value="revoked">revoked · 已撤销</option></select>
+      </label>
+      <label class="account-control-field">Grant业务域范围（独立于职责类型）
+       <select id="grantScopeSelect"><option value="none">none · 未配置范围</option></select>
       </label>
       <label class="account-control-field">注册策略（模拟）
        <select id="registrationMode"><option value="OPEN">OPEN · 开放注册</option><option value="INVITE">INVITE · 邀请注册</option><option value="CLOSED">CLOSED · 暂停注册</option></select>
