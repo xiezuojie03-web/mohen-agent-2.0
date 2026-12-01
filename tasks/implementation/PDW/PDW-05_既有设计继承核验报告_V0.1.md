@@ -143,8 +143,8 @@ PDW-00要求用户能够唤起、收起、静音、纠正、拒绝、恢复和�
 | 10 | EXP舞台、全局墨痕、证据域分工清楚 | PDW-03 §16.1—16.8 | EXP不新增局部Agent；证据为按需辅助域 | V1.0保留EXP舞台和全局面板 | INHERITED / SIMULATED | 保留EXP原工作面和全局墨痕；不将证据或墨痕变成第二个独立Agent |
 | 11 | Studio以Project为根、墨痕承接项目/阶段上下文 | PDW-02 §15.4.1、§16 | Studio舞台+全局墨痕，不把全局Agent变为Studio专属 | V1.0保留Studio主工作台和全局面板 | INHERITED / SIMULATED | 保留Studio；补充L2轻量研究准备和L3正式创作入口区分 |
 | 12 | WATCH消费精确发布作品/修订，和Studio创作职责隔离 | PLAN §6.1.1；M5既有合同 | WATCH是EXP/Studio/WATCH三种双组件体验之一，但不并入PDW工作包 | V1.0是本地模拟WATCH | SIMULATED；生产链NOT_VERIFIED | 保留WATCH演示；明确不代表发布指针、权利或撤权生产链已接线 |
-| 13 | Admin按治理对象、审核阶段、风险与Grant协作 | PDW-04 §21；R3报告 §26—35 | Agent负责可自动化前置检查，人类承担必须的人类判断 | V1.0有Admin八工作区和角色预览，缺少完整身份/等级组合 | PARTIAL | V1.1在账户菜单和Admin用户治理页显示Principal、Account、User Level、Grant、Status、Owner身份 |
-| 14 | 用户身份、产品等级、系统角色、账号状态相互独立 | PDW-04 R3 §26—35 | PDW-05 R1/R2要求继承Admin治理模型 | V1.0仅有member/creator/reviewer/operator角色预览 | GAP | V1.1拆分Principal、Account、User Level、Governance Grant、Account Status、Owner身份和旧roles[]兼容字段 |
+| 13 | Admin按治理对象、审核阶段、风险与Grant协作 | PDW-04 §21；R3报告 §26—35 | Agent负责可自动化前置检查，人类承担必须的人类判断 | V1.0有Admin八工作区和角色预览，缺少完整身份/等级组合 | PARTIAL | V1.1在账户菜单和Admin用户治理页显示Principal、Account、User Level、Governance Grant职责类型/状态/业务域、Status、Owner身份和旧roles[]兼容字段；只有Owner身份或Owner签发的active且范围匹配的Grant才可进入Admin，非Owner按业务域过滤Admin子工作区 |
+| 14 | 用户身份、产品等级、系统角色、账号状态相互独立 | PDW-04 R3 §26—35 | PDW-05 R1/R2要求继承Admin治理模型 | V1.0仅有member/creator/reviewer/operator角色预览 | GAP | V1.1拆分Principal、Account、User Level、Governance Grant责任类型/状态/业务域范围、Account Status、Owner身份和旧roles[]兼容字段；Grant角色名称本身不授予Admin访问 |
 | 15 | 正式User Level为L1/L2/L3 | PDW-04 R3 §28—29 | PDW-05 R1/R2曾表述不新增通用账户等级 | V1.0无等级申请/生效流程 | CONFLICT_RESOLVED / GAP | V1.1继承PDW-04的产品能力等级，不引入XP或游戏等级；保留项目Membership和Grant独立 |
 | 16 | 注册、申请、前置检查、人工审核、等级生效和登录恢复 | PDW-04 R3 §31—35 | Admin负责治理记录，Agent负责可自动化前置检查 | V1.0无注册/等级状态链 | GAP | V1.1模拟OPEN/INVITE/CLOSED注册、L1默认、等级申请、前置检查、Owner批准/拒绝、登录快照恢复 |
 | 17 | 个人空间保存兴趣、旅程、继续体验、创作与观看积累 | PDW-05 R1 §3—8、R2 §2—5、R3视觉报告 | 个人空间五区已完成并被嵌入V1.0 | V1.0保留五区，但不区分未登录与已登录数据 | PARTIAL | V1.1增加未登录/账号状态访问门、当前User Level能力说明和模拟登录恢复 |
@@ -188,6 +188,10 @@ PLAN §6.1.1规定，EXP、Studio、WATCH采用“本模式视觉舞台 + 全局
 - 工作面仍占据主要空间，墨痕为辅助协作区；
 - 不新增页面专属Agent，不改变工作面原有信息架构；
 - 平板/移动端回退为适配式浮层，不强行保持桌面双区域。
+
+### 5.5 Governance Grant必须是Owner签发的限域授权
+
+PDW-04 R3 §29明确，Governance Grant不只是角色名称，还必须独立限定业务域、项目、对象、动作、数据可见范围、purpose、期限和审计。V1.1据此增加Grant状态与业务域范围控件，并将非Owner的Admin子工作区限制为已生效且匹配的业务域。原型中的职责域映射仅用于体验演示；完整Grant字段、项目/对象级过滤和服务端授权仍为NOT_VERIFIED。
 
 ### 5.4 情境封套与权限的关系
 
