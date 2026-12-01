@@ -979,6 +979,7 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
      <div><small>治理身份</small><strong id="accountOwnerValue">Owner最高治理身份</strong></div>
      <div><small>稳定主体 Principal</small><strong id="accountPrincipalValue">DEMO-OWNER-001</strong></div>
      <div><small>认证账户 Account</small><strong id="accountAccountValue">owner@example.invalid</strong></div>
+     <div><small>旧roles[]兼容字段</small><strong id="accountLegacyRoleValue">operator</strong></div>
     </div>
     <details class="account-controls">
      <summary>身份、等级与账号状态模拟控制</summary>
@@ -992,8 +993,11 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
         <option value="pending_verification">待验证 pending_verification</option><option value="active">正常 active</option><option value="suspended">暂停 suspended</option><option value="disabled">禁用 disabled</option><option value="deletion_requested">申请删除 deletion_requested</option><option value="deleted_or_anonymized">已删除/匿名化</option>
        </select>
       </label>
-      <label class="account-control-field">系统角色（与产品等级分开）
-       <select id="accountRoleSelect"><option value="member">member · 普通成员</option><option value="creator">creator · 兼容角色字段</option><option value="reviewer">reviewer · 审核职责</option><option value="operator">operator · 运营职责</option><option value="none">无系统角色</option></select>
+      <label class="account-control-field">系统治理职责 / Governance Grant
+       <select id="accountRoleSelect"><option value="none">无治理职责</option><option value="reviewer">reviewer · 作品审核</option><option value="asset_reviewer">asset_reviewer · 知识资产审核</option><option value="operator">operator · 内容运营</option><option value="admin_daily">admin_daily · 日常管理</option><option value="audit_reader">audit_reader · 审计只读</option></select>
+      </label>
+      <label class="account-control-field">旧roles[]兼容字段（非授权来源）
+       <select id="legacyRoleSelect"><option value="member">member · 普通成员</option><option value="creator">creator · 旧创作者角色</option><option value="operator">operator · 旧运营角色</option><option value="reviewer">reviewer · 旧审核角色</option><option value="none">无旧角色字段</option></select>
       </label>
       <label class="account-control-field">注册策略（模拟）
        <select id="registrationMode"><option value="OPEN">OPEN · 开放注册</option><option value="INVITE">INVITE · 邀请注册</option><option value="CLOSED">CLOSED · 暂停注册</option></select>
@@ -1009,14 +1013,15 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
       <div class="account-control-actions"><button type="button" id="levelApplyButton">申请下一等级</button><button type="button" id="levelAgentCheck">墨痕前置检查</button><button type="button" id="levelOwnerApprove">Owner批准</button><button type="button" id="levelOwnerReject">拒绝申请</button></div>
       <p id="levelApplicationNote">申请中的等级不会提前生效。墨痕检查只整理条件与风险；需要人工审核的事项进入Admin，批准后才更新正式等级。</p>
      </div>
-     <p class="account-control-note">本地演示控制，不是真实授权。L3产品等级不等于Reviewer/Operator；旧creator角色字段不等于L3。项目Membership和治理Grant仍须独立授权。</p>
+     <p class="account-control-note">本地演示控制，不是真实授权。L1/L2/L3是产品能力等级；旧roles[]中的member/creator不等于L1/L3。Reviewer、Asset Reviewer、Operator、Admin Daily、Audit Reader属于独立Governance Grant；项目Membership另行授权。</p>
     </details>
-    <div class="account-role-group"><span>系统角色预览 · 独立于L1/L2/L3</span>
+    <div class="account-role-group"><span>治理职责预览 · Grant独立授权</span>
      <div class="account-role-options">
-      <button type="button" data-preview-role="member">member</button>
-      <button type="button" data-preview-role="creator">creator</button>
       <button type="button" data-preview-role="reviewer">reviewer</button>
+      <button type="button" data-preview-role="asset_reviewer">asset_reviewer</button>
       <button type="button" data-preview-role="operator" class="selected">operator</button>
+      <button type="button" data-preview-role="admin_daily">admin_daily</button>
+      <button type="button" data-preview-role="audit_reader">audit_reader</button>
      </div>
     </div>
     <button class="account-personal" type="button" data-nav="my">进入个人空间 ↗</button>
@@ -2327,20 +2332,20 @@ render();
  const $=id=>document.getElementById(id);
  const state=window.MOHEN_ACCOUNT_STATE={
   simulationOnly:true,isAuthenticated:true,principalId:"DEMO-OWNER-001",accountId:"owner@example.invalid",
-  displayName:"Owner演示账号",level:"L3",systemRole:"operator",accountStatus:"active",ownerIdentity:true,autoUpgradeL2:false,
+  displayName:"Owner演示账号",level:"L3",systemRole:"operator",legacyRole:"operator",accountStatus:"active",ownerIdentity:true,autoUpgradeL2:false,
   registrationMode:"OPEN",levelApplication:null,lastAccountSnapshot:null
  };
  const audit=window.MOHEN_ACCOUNT_AUDIT=[];
  const levels={L1:"阅读者 Reader",L2:"探索者 Explorer",L3:"创作者 Creator"};
- const roles={member:"member · 普通成员",creator:"creator · 兼容角色字段",reviewer:"reviewer · 审核职责",operator:"operator · 运营职责",none:"无系统角色"};
+ const roles={reviewer:"reviewer · 作品审核",asset_reviewer:"asset_reviewer · 知识资产审核",operator:"operator · 内容运营",admin_daily:"admin_daily · 日常管理",audit_reader:"audit_reader · 审计只读",none:"无治理职责"};const legacyRoles={member:"member · 普通成员",creator:"creator · 旧创作者角色",operator:"operator · 旧运营角色",reviewer:"reviewer · 旧审核角色",none:"无旧角色字段"};
  const statuses={pending_verification:"待验证 pending_verification",active:"正常 active",suspended:"暂停 suspended",disabled:"禁用 disabled",deletion_requested:"申请删除 deletion_requested",deleted_or_anonymized:"已删除/匿名化"};
  const addAudit=(action,detail)=>audit.unshift({at:new Date().toISOString(),action,detail,simulationOnly:true});
  const active=()=>state.isAuthenticated&&state.accountStatus==="active";
  function saveSnapshot(){
   if(!state.isAuthenticated)return;
-  state.lastAccountSnapshot={isAuthenticated:true,principalId:state.principalId,accountId:state.accountId,displayName:state.displayName,level:state.level,systemRole:state.systemRole,accountStatus:state.accountStatus,ownerIdentity:state.ownerIdentity,autoUpgradeL2:state.autoUpgradeL2,registrationMode:state.registrationMode,levelApplication:state.levelApplication?JSON.parse(JSON.stringify(state.levelApplication)):null};
+  state.lastAccountSnapshot={isAuthenticated:true,principalId:state.principalId,accountId:state.accountId,displayName:state.displayName,level:state.level,systemRole:state.systemRole,accountStatus:state.accountStatus,ownerIdentity:state.ownerIdentity,autoUpgradeL2:state.autoUpgradeL2,registrationMode:state.registrationMode,levelApplication:state.levelApplication?JSON.parse(JSON.stringify(state.levelApplication)):null,legacyRole:state.legacyRole};
  }
- const canAdmin=()=>active()&&(state.ownerIdentity||["reviewer","operator"].includes(state.systemRole));
+ const canAdmin=()=>active()&&(state.ownerIdentity||["reviewer","asset_reviewer","operator","admin_daily","audit_reader"].includes(state.systemRole));
  const levelName=()=>state.level?state.level+" · "+levels[state.level]:"未注册";
  function setOverlay(title,message){
   if($("expTitle"))$("expTitle").textContent=title;
@@ -2402,12 +2407,14 @@ render();
   if($("accountOwnerValue"))$("accountOwnerValue").textContent=state.ownerIdentity?"Owner最高治理身份":"无Owner治理身份";
   if($("accountPrincipalValue"))$("accountPrincipalValue").textContent=state.isAuthenticated?state.principalId:"未创建";
   if($("accountAccountValue"))$("accountAccountValue").textContent=state.isAuthenticated?state.accountId:"未创建";
+  if($("accountLegacyRoleValue"))$("accountLegacyRoleValue").textContent=state.isAuthenticated?(legacyRoles[state.legacyRole]||state.legacyRole):"无";
   if($("globalAccountName"))$("globalAccountName").textContent=state.isAuthenticated?state.displayName:"未登录访客";
   if($("globalAccountSummary"))$("globalAccountSummary").textContent="Principal、Account、L1/L2/L3、系统角色、账号状态和Owner治理身份相互独立。当前为本地演示，不代表真实认证、等级发放或授权。";
   if($("globalAccountButton"))$("globalAccountButton").textContent=!state.isAuthenticated?"访":state.ownerIdentity?"主":state.systemRole==="reviewer"?"审":state.systemRole==="operator"?"管":state.level==="L3"?"创":"用";
   if($("accountLevelSelect")){$("accountLevelSelect").value=state.level||"L1";$("accountLevelSelect").disabled=!state.isAuthenticated;}
   if($("accountStatusSelect")){$("accountStatusSelect").value=state.accountStatus||"active";$("accountStatusSelect").disabled=!state.isAuthenticated;}
   if($("accountRoleSelect")){$("accountRoleSelect").value=state.systemRole||"none";$("accountRoleSelect").disabled=!state.isAuthenticated;}
+  if($("legacyRoleSelect")){$("legacyRoleSelect").value=state.legacyRole||"none";$("legacyRoleSelect").disabled=!state.isAuthenticated;}
   if($("accountOwnerToggle"))$("accountOwnerToggle").checked=state.ownerIdentity;
   if($("autoUpgradeL2")){$("autoUpgradeL2").checked=state.autoUpgradeL2;$("autoUpgradeL2").disabled=!state.ownerIdentity;}
   if($("registrationMode"))$("registrationMode").value=state.registrationMode;
@@ -2421,9 +2428,9 @@ render();
   if(state.isAuthenticated)return;
   if(state.registrationMode==="CLOSED"){setOverlay("暂未开放注册","当前注册策略为CLOSED。已有用户可按账号状态登录；新注册暂时关闭。");return;}
   if(state.registrationMode==="INVITE"&&$("inviteCode")?.value.trim()!=="DEMO-INVITE-L1"){setOverlay("需要有效邀请","本地演示仅接受DEMO-INVITE-L1；普通注册邀请只创建L1，不授予L2/L3或治理职责。");return;}
-  state.isAuthenticated=true;state.principalId="DEMO-USER-L1-001";state.accountId="reader@example.invalid";state.displayName="演示注册用户";state.level="L1";state.systemRole="member";state.accountStatus="active";state.ownerIdentity=false;state.levelApplication=null;
+  state.isAuthenticated=true;state.principalId="DEMO-USER-L1-001";state.accountId="reader@example.invalid";state.displayName="演示注册用户";state.level="L1";state.systemRole="none";state.legacyRole="member";state.accountStatus="active";state.ownerIdentity=false;state.levelApplication=null;
   addAudit("REGISTER_L1","OPEN/INVITE注册成功，创建Principal与Account并默认授予L1");
-  if(window.setGlobalPreviewRole)window.setGlobalPreviewRole("member");updateAccount();
+  if(window.setGlobalPreviewRole)document.querySelectorAll("[data-preview-role]").forEach(el=>el.classList.remove("selected"));updateAccount();
  }
  $("accountRegister")?.addEventListener("click",registerL1);
  $("personalGateRegister")?.addEventListener("click",registerL1);
@@ -2431,7 +2438,7 @@ render();
   const snap=state.lastAccountSnapshot;
   if(snap&&["suspended","disabled","deletion_requested","deleted_or_anonymized"].includes(snap.accountStatus)){setOverlay("当前账号无法登录","账号状态为"+(statuses[snap.accountStatus]||snap.accountStatus)+"；请先由Owner完成恢复或申诉处理。");return;}
   if(snap)Object.assign(state,JSON.parse(JSON.stringify(snap)),{isAuthenticated:true});
-  else{state.isAuthenticated=true;state.principalId="DEMO-USER-L1-001";state.accountId="reader@example.invalid";state.displayName="演示登录用户";state.level="L1";state.systemRole="member";state.accountStatus="active";state.ownerIdentity=false;}
+  else{state.isAuthenticated=true;state.principalId="DEMO-USER-L1-001";state.accountId="reader@example.invalid";state.displayName="演示登录用户";state.level="L1";state.systemRole="none";state.legacyRole="member";state.accountStatus="active";state.ownerIdentity=false;}
   addAudit("LOGIN_RESTORE","模拟登录，恢复原Principal、Account、有效等级、系统角色和账号状态");if(window.setGlobalPreviewRole&&state.systemRole!=="none")window.setGlobalPreviewRole(state.systemRole);updateAccount();
  });
  $("accountLogout")?.addEventListener("click",()=>{
@@ -2440,7 +2447,8 @@ render();
  });
  $("accountStatusSelect")?.addEventListener("change",e=>{state.accountStatus=e.target.value;addAudit("ACCOUNT_STATUS_PREVIEW",state.accountStatus);updateAccount();});
  $("accountLevelSelect")?.addEventListener("change",e=>{state.level=e.target.value;state.levelApplication=null;addAudit("LEVEL_PREVIEW",state.level+"作为当前有效等级预览");updateAccount();});
- $("accountRoleSelect")?.addEventListener("change",e=>{const role=e.target.value;state.systemRole=role;if(window.setGlobalPreviewRole&&role!=="none")window.setGlobalPreviewRole(role);else updateAccount();addAudit("SYSTEM_ROLE_PREVIEW",role);});
+ $("accountRoleSelect")?.addEventListener("change",e=>{const role=e.target.value;state.systemRole=role;if(role!=="none"&&window.setGlobalPreviewRole)window.setGlobalPreviewRole(role);else{document.querySelectorAll("[data-preview-role]").forEach(el=>el.classList.remove("selected"));updateAccount();}addAudit("GOVERNANCE_GRANT_PREVIEW",role);});
+ $("legacyRoleSelect")?.addEventListener("change",e=>{state.legacyRole=e.target.value;addAudit("LEGACY_ROLE_FIELD_PREVIEW",state.legacyRole);updateAccount();});
  $("accountOwnerToggle")?.addEventListener("change",e=>{state.ownerIdentity=e.target.checked;addAudit("OWNER_IDENTITY_PREVIEW",state.ownerIdentity?"Owner身份启用":"Owner身份关闭");updateAccount();});
  $("autoUpgradeL2")?.addEventListener("change",e=>{state.autoUpgradeL2=e.target.checked;addAudit("L1_L2_AUTO_POLICY_PREVIEW",state.autoUpgradeL2?"启用Owner预先批准的L1→L2规则":"关闭自动升级规则");updateAccount();});
  $("registrationMode")?.addEventListener("change",e=>{state.registrationMode=e.target.value;addAudit("REGISTRATION_MODE_PREVIEW",state.registrationMode);updateAccount();});
@@ -2507,7 +2515,7 @@ render();
   if(!panel){panel=document.createElement("section");panel.id="accountLevelAdminPreview";panel.className="panel";main.appendChild(panel);}
   panel.innerHTML='<div class="sect"><div><h3>当前体验账号 · 身份与等级组合</h3><p>与上方用户目录分开显示；用于核验Principal、Account、User Level、账号状态和治理授权是否被混为一谈。</p></div><span class="tag sim">SIMULATED</span></div><div class="account-axis-grid admin-account-axis"></div><p class="small" id="adminLevelApplicationLine"></p>';
   const grid=panel.querySelector(".admin-account-axis");
-  const rows=[["Principal",state.isAuthenticated?state.principalId:"未创建"],["Account",state.isAuthenticated?state.accountId:"未创建"],["User Level",state.isAuthenticated?levelName():"访客无等级"],["Account Status",state.isAuthenticated?(statuses[state.accountStatus]||state.accountStatus):"未登录"],["System Role",state.isAuthenticated?(roles[state.systemRole]||state.systemRole):"无"],["Owner Governance Identity",state.ownerIdentity?"Owner":"无"]];
+  const rows=[["Principal",state.isAuthenticated?state.principalId:"未创建"],["Account",state.isAuthenticated?state.accountId:"未创建"],["User Level",state.isAuthenticated?levelName():"访客无等级"],["Account Status",state.isAuthenticated?(statuses[state.accountStatus]||state.accountStatus):"未登录"],["Governance Grant",state.isAuthenticated?(roles[state.systemRole]||state.systemRole):"无"],["Legacy roles[]",state.isAuthenticated?(legacyRoles[state.legacyRole]||state.legacyRole):"无"],["Owner Governance Identity",state.ownerIdentity?"Owner":"无"]];
   rows.forEach(row=>{const box=document.createElement("div"),small=document.createElement("small"),strong=document.createElement("strong");small.textContent=row[0];strong.textContent=row[1];box.append(small,strong);grid.appendChild(box);});
   const app=state.levelApplication,line=panel.querySelector("#adminLevelApplicationLine");
   line.textContent=app?"等级申请："+app.target+" · "+(app.status==="pending"?"待前置检查":app.status==="review_ready"?"待Owner审核":app.status==="approved"?"已批准":"未通过")+"。申请状态与当前有效等级分别记录。":"当前没有待处理的等级申请。";
