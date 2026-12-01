@@ -210,15 +210,15 @@ Owner复验后确认第一次转义修复未解决“只显示全局底座”的
 ### 11.3 V1.1唯一HTML原型
 
 - **唯一原型：** [墨痕PDW-05全平台整合原型V1.1](prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html)。
-- **Blob SHA：** `b2343fb6e2a232434c35065d56cadbcdb718eb8f`。
-- **原型最新修订提交：** `0e6e16839f2926702b0602834371599b1b8a1a7f`。
+- **Blob SHA：** `da0fe228dea58b0cd1b6a89664491666a08e49c5`。
+- **原型最新修订提交：** `bc2f04f654273d22cb6326594ca30fa767d02696`。
 - **正式交付报告：** [PDW-05全平台整合原型交付报告V1.1](PDW-05_全平台整合原型交付报告_V1.1.md)。
-- **原型覆盖：** HOME、EXP、Studio、WATCH、Admin、个人空间六个工作面；统一全局墨痕；两种呈现模式；六情境；跨工作面Envelope导航交接；Principal/Account/User Level/Governance Grant/Account Status/Owner身份；注册和等级申请；L2研究准备与L3正式Studio门禁；个人空间登录访问门和成长表达。
+- **原型覆盖：** HOME、EXP、Studio、WATCH、Admin、个人空间六个工作面；统一全局墨痕；两种呈现模式；六情境；跨工作面Envelope导航交接；Principal/Account/User Level/Governance Grant职责类型/状态/业务域范围/Account Status/Owner身份；注册和等级申请；L2研究准备与L3正式Studio门禁；个人空间登录访问门和成长表达。
 - **模拟边界：** 原型不连接真实Agent、Auth、数据库、RLS、治理Grant服务、M5发布消费服务或生产权限。所有账号、等级、交接、审核和个人数据均为本地模拟。
 
 ### 11.4 自检与停止点
 
-- 源码静态检查：五段可执行内联脚本语法解析PASS；外层HTML标签栈闭合PASS；外层DOM ID唯一性PASS；六工作面容器、唯一全局墨痕宿主、停靠适配、情境、等级申请、Admin Grant和个人空间访问门PASS。
+- 源码静态检查：五段可执行内联脚本语法解析PASS；外层HTML标签栈闭合PASS；162个外层DOM ID唯一性PASS；六工作面容器、唯一全局墨痕宿主、停靠适配、情境、等级申请、Admin Grant和个人空间访问门PASS。
 - 交互路径：已核对事件处理器和状态流源码；真实浏览器点击尚未执行，不标记运行PASS。
 - 多视口：响应式CSS与窄屏回退规则存在；桌面/平板/手机真实渲染仍为BROWSER_NOT_TESTED。
 - 浏览器：自动化服务未能启动（钱包余额不足-$0.04），未实际执行；真实浏览器、控制台、键盘/触屏验收均为BROWSER_NOT_TESTED。
