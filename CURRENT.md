@@ -302,3 +302,13 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - 生产Admin工程：未启动；无生产UI/API/Schema/RLS/权限/Agent Runtime变更。
 - 下一工作包顺序按PLAN为PDW-05，但本次未授权启动；阶段B需PDW-00至PDW-05全部签收，阶段C另需Owner明确授权。
 - **停止点：PDW-04正式收口，等待Owner下一步指令。**
+
+
+## 2026-12-01｜PDW-05 V1.0结构性故障修复
+
+- Owner复验确认第一次 `</script>` 转义修复无效；重新回读完整HTML后发现父壳第一段脚本报 `SyntaxError: Unexpected identifier 'watchWorkspace'`。
+- **真实根因：** WATCH与个人空间HTML/运行代码被错误插入HOME的 `homeSource` JavaScript字符串，未转义双引号终止字符串，整段父壳脚本无法解析，导致所有工作面初始化未执行。
+- **结构性修复：** 以有效的PDW-05 R3第二阶段底座为父壳基线；WATCH与个人空间DOM移入父壳主DOM；样式移入head；个人空间R3 iframe、WATCH交互和跨工作面消息逻辑独立装载；更新导航与Studio入口。HOME、EXP、Studio、Admin和全局墨痕底座保留。
+- **当前HTML：** `tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.0.html`；Blob SHA `43daea7d1b0df8ca87aa2873a14a9fef3ea61a8b`；结构性修复提交 `2bf762b07b20f81101ede94ae28d7ce066e17307`。
+- **静态检查：** 父壳4段JavaScript语法全部PASS；六工作面DOM容器、导航分支、个人空间iframe与消息桥、WATCH交互处理器存在。
+- **浏览器状态：** `BROWSER_NOT_TESTED`；静态检查不等同浏览器实测。Owner审核仍待完成，未获审核通过前不进入工程衔接。
