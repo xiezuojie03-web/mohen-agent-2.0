@@ -2470,8 +2470,12 @@ render();
   if($("globalAccountButton"))$("globalAccountButton").textContent=!state.isAuthenticated?"访":state.ownerIdentity?"主":["reviewer","asset_reviewer"].includes(state.systemRole)?"审":["operator","admin_daily"].includes(state.systemRole)?"管":state.level==="L3"?"创":"用";
   if($("accountLevelSelect")){$("accountLevelSelect").value=state.level||"L1";$("accountLevelSelect").disabled=!state.isAuthenticated;}
   if($("accountStatusSelect")){$("accountStatusSelect").value=state.accountStatus||"active";$("accountStatusSelect").disabled=!state.isAuthenticated;}
-  if($("accountRoleSelect")){$("accountRoleSelect").value=state.systemRole||"none";$("accountRoleSelect").disabled=!state.isAuthenticated;}
-  if($("legacyRoleSelect")){$("legacyRoleSelect").value=state.legacyRole||"none";$("legacyRoleSelect").disabled=!state.isAuthenticated;}
+  if($("accountRoleSelect")){$("accountRoleSelect").value=state.systemRole||"none";$("accountRoleSelect").disabled=!state.isAuthenticated||!state.ownerIdentity;}
+  if($("legacyRoleSelect")){$("legacyRoleSelect").value=state.legacyRole||"none";$("legacyRoleSelect").disabled=!state.isAuthenticated||!state.ownerIdentity;}
+  syncGrantScopeOptions();
+  if($("grantStatusSelect")){$("grantStatusSelect").value=state.grantStatus||"none";$("grantStatusSelect").disabled=!state.isAuthenticated||!state.ownerIdentity;}
+  if($("grantScopeSelect"))$("grantScopeSelect").disabled=!state.isAuthenticated||!state.ownerIdentity;
+  document.querySelectorAll("[data-preview-role]").forEach(el=>el.disabled=!state.isAuthenticated||!state.ownerIdentity);
   if($("accountOwnerToggle"))$("accountOwnerToggle").checked=state.ownerIdentity;
   if($("autoUpgradeL2")){$("autoUpgradeL2").checked=state.autoUpgradeL2;$("autoUpgradeL2").disabled=!state.ownerIdentity;}
   if($("registrationMode"))$("registrationMode").value=state.registrationMode;
