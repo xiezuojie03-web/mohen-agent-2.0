@@ -1283,3 +1283,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **执行边界：** 未启动B1—B5或阶段C；未修改生产代码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署；未运行单测、构建、CI、浏览器、数据库/RLS、Agent/Provider、HTTP/E2E。工程运行验证保持NOT_RUN/NOT_VERIFIED。
 - **B0自检：** R4路径/SHA PASS；PDW专项正式入口定位PASS_WITH_LIMITATIONS；V1.0继承与失效边界PASS；审查范围有界PASS；关键输入可定位PASS；B1—B5边界与阶段C授权门PASS；HOLD/DEFER/NOT_RUN/NOT_VERIFIED真实保留PASS；生产工程未修改PASS。
 - **最终状态：** `B0_COMPLETE / BASELINE_LOCKED / OWNER_CONFIRMATION_REQUIRED`；B1为`NOT_STARTED`。等待Owner确认B0准出，不自动启动B1。
+
+
+## 2026-12-01｜阶段B B0必要补充修订：报告身份与PDW递进继承模型（B0_SUPPLEMENT_COMPLETE）
+
+- **修订授权与范围：** 按Owner要求，对B0成果作有限补充；不启动B1，不重读PDW-00—PDW-06全部研究过程，不修改PLAN V1.34、V1.0历史报告、PDW设计文件或生产工程。
+- **执行前基线：** main分支；V1.1 Blob SHA `6ef3f49d78a57ace31901f4145bd3a1e0b67fee5`；CURRENT Blob SHA `a40f28526007a0ae1eab957307957b5967ed8aaf`；progress Blob SHA `e408ed26612d1e18982961edac96c2470ae71564`。PLAN V1.34 Blob SHA `364a47896f199906c1722b11e44ed382faa6eb35`保持不变。
+- **报告身份补充：** 在V1.1首页明确：V1.1是阶段B B0—B5唯一连续更新的成果权威总报告；V1.0只读保留为历史宏观审查成果；B0—B5成果持续写入V1.1；B5自检后提交Owner审阅，Owner签署后冻结。当前仅B0完成，B1—B5未启动，阶段B整体未准出/未签署。
+- **PDW递进继承补充：** 在V1.1新增完整定义：七个正式工作包；一条PDW-00→PDW-01→PDW-02→PDW-03→PDW-04→PDW-05→PDW-06递进设计成果链；一个最终整合基线（PDW-06 R4）；七份专项责任成果。增加逐包继承定位表，明确R4统一Mapping主干、专项成果按需挂接、双向追溯、避免七份完整Mapping及冲突提交Owner裁决。
+- **自检结果：** V1.1报告身份与PLAN V1.34 §7.1.1治理规则一致；四项定义层次清楚且无相互替代；七个工作包递进关系及各自专项责任有明确说明；R4唯一整合基线未被弱化；B1执行原则明确为一套统一Mapping主干+专项责任挂接；未引入第二基线/第二总报告；未读取七个PDW完整研究过程；B1仍NOT_STARTED。以上均PASS。
+- **同步与提交：** 先更新V1.1，再同步根目录CURRENT，最后追加本记录。V1.1提交 `7a93de2f2d6670ce14dff6ee167241b301aea6a9`；CURRENT提交 `87f34ff56f9644a151d22e69f4ba19b1dbb18b28`；本progress文件随后提交。
+- **执行边界：** 仅修改阶段B V1.1、根CURRENT和progress；PLAN V1.34、V1.0、PDW-00—06正式成果/R4、源码、测试、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署均未修改；未运行工程测试或生产验证。
+- **状态：** `B0_COMPLETE / BASELINE_LOCKED / OWNER_CONFIRMATION_REQUIRED`；B0补充自检PASS，等待Owner确认；B1 `NOT_STARTED`；阶段B整体未签署；阶段C `NOT_AUTHORIZED / NOT_STARTED`。
