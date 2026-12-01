@@ -1225,3 +1225,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **阶段状态：** STAGE_B_REVIEW_COMPLETE / ENGINEERING_DRAWINGS_SUPPLEMENT_REQUIRED / OWNER_REVIEW_REQUIRED / STAGE_C_NOT_AUTHORIZED。宏观审查完成不再等同阶段B整体准出；施工图册自检完成后再提交Owner审阅签署。阶段C仍未授权。
 - **同步文件：** PLAN V1.32为唯一施工权威；CURRENT同步为工程施工图册待补状态；本记录追加于progress。
 - **本次边界：** 仅修改施工治理文档；未修改生产代码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、Runner/Registry、CI或部署；未运行单测、构建、浏览器、数据库或端到端测试；未执行生产迁移/发布。
+
+## 2026-12-01｜PLAN V1.33阶段B/C结构重排与子阶段分解（PLAN_STRUCTURE_REVISED）
+
+- **修订目标：** 将阶段B、阶段C详细章节后移至PDW-00—PDW-06全部工作包定义之后；在PLAN开篇和PDW总阶段门保留阶段关系概述，避免路线误读。
+- **权威基线：** GitHub `xiezuojie03-web/mohen-agent-2.0` main；修订前PLAN V1.32 Blob SHA `8284302605c7fda2e2559c2c9eb4c24af52596e4`。本次核对CURRENT、progress、阶段B宏观报告V1.0及PDW-06 R4唯一整合HTML；R4 Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。
+- **路线调整：** 明确“阶段A→PDW-00—PDW-06→阶段B→阶段C”。阶段A既有定义/完成状态继承；PDW专项成果不重做；阶段B负责工程交接和施工图册，阶段C负责获批批次实施、验证与正式交付。
+- **阶段B分解：** B0启动与基线锁定；B1全平台设计需求—既有工程能力逐项映射；B2差异裁决与工程分类；B3工程施工图册；B4施工顺序/批次/回归依赖整合；B5唯一报告整合、自检与Owner签署。宏观报告V1.0保留为历史成果，施工图册增量尚未执行，拟在同一报告V1.1修订版中整合，不建立平行权威报告。
+- **阶段C分解：** STC-00启动授权与施工基线冻结；STC-01施工准备与依赖就绪；STC-02按C0—C6分批实施及批次级验收；STC-03跨工作面集成与端到端验证；STC-04缺陷修复与回归；STC-05全平台最终验收与交付包；STC-06 Owner最终体验、正式签收与阶段C关闭。明确批次施工完成、批次验收、跨面集成、执行方最终验收和Owner签收是不同状态。
+- **阶段门：** 阶段B全部子阶段完成并经Owner签署，是阶段C必要前置；阶段C仍需独立授权。每批需独立准入、施工、验收和关闭条件；HOLD/DEFER/NOT_RUN/NOT_VERIFIED按真实证据保留。
+- **同步：** PLAN V1.33为唯一施工权威；CURRENT更新为状态镜像；本记录追加至progress。阶段B报告V1.0历史内容未修改；R4及PDW设计文件未修改。
+- **执行边界：** 本次仅修订计划与状态文档；未启动B0—B5任何实际任务，未启动阶段C；未修改生产代码、API、数据库、Schema、迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署配置；未执行代码/数据库测试（N/A）。
+- **自检：** 待写入后检查路线、章节顺序、阶段门、路径、状态和文档一致性；未通过前不报告完成。
+- **本次状态：** `PLAN_STRUCTURE_REVISED / OWNER_REVIEW_REQUIRED`；阶段B宏观审查完成、施工图册待补、阶段B未签署；阶段C未授权。
+- **新计划唯一下一步：** B0｜阶段B启动与基线锁定；须Owner审阅本次PLAN V1.33后再按新计划正式启动。
