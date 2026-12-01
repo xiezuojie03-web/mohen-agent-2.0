@@ -1298,3 +1298,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **最终措辞校准与回读：** 为避免“唯一整合表达”与“唯一最终整合基线”两种表述产生歧义，V1.1已将该小节标题和正文明确为“PDW-06 R4是唯一最终全平台整合基线”。随后从main回读V1.1、CURRENT、progress及PLAN：报告身份、四项PDW定义、逐包继承定位、R4唯一基线、统一Mapping规则、B0自检PASS、Owner确认门均核验；CURRENT/progress同步；PLAN Blob SHA仍为 `364a47896f199906c1722b11e44ed382faa6eb35`，未修改。
+
+
+## 2026-12-01｜阶段B B1全平台设计需求—既有工程能力统一映射完成（B1_COMPLETE / OWNER_REVIEW_REQUIRED）
+
+- **正式授权与准入：** Owner已确认B0准出，B0状态更新为`B0_COMPLETE / BASELINE_LOCKED / OWNER_APPROVED`；正式授权仅启动B1。施工权威为main分支PLAN V1.34 §0、§7.1 B1、§7.1.1；PLAN未修改。
+- **基线与main变化：** B0锁定HEAD `c5558251d088766c08eace9da9e7398adf832ec1`至本轮main compare ahead 9 / behind 0；差异仅为CURRENT、progress、V1.1报告，无生产源码、测试、迁移、PDW设计文件或专业合同变化。V1.0 E-01—E-26源码结论按原范围继承。发现V1.0附录A的E-06旧SHA与当前main不一致，已在V1.1登记纠正；当前`apps/web/app/explore/page.tsx` SHA为`d83802ee3579acd986857bbf78b4fd5822614aab`，不认定为B0后源码变更。
+- **设计继承：** 以PDW-06 R4唯一全平台整合HTML（Blob `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`）建立统一Mapping主干；按PDW-00→PDW-06递进成果链挂接七份专项责任成果。未重做设计、未建立七套并列Mapping、未重读七包全部研究过程。
+- **定点读取：** 回读PLAN、CURRENT、progress、V1.1、V1.0 §2—§8及附录A；PDW-00 §10.15—§10.20、PDW-01 §24/§27、PDW-02 §31、PDW-03 R6/R7报告、PDW-04 R6报告、PDW-05 R4/R5报告、PDW-06 R4/R5报告；当前main根布局、GlobalNav、HOME page、Studio页面/Workbench/Project API/WorkRevision API、EXP页面/Workbench/session API/ownership helper、Admin页面/Workbench/发布API、WATCH Gallery/作品API/进度API/媒资代理、publication与资格逻辑，以及KALC、Agent、H1/H2/H3、Engineering Handoff合同。无全仓扫描。
+- **统一Mapping：** V1.1 B1.3形成G-01—G-06全局底座、H-01—H-02 HOME、X-01—X-03 EXP、S-01—S-04 Studio、A-01—A-04 Admin、P-01—P-03个人空间、W-01—W-05 WATCH、C-01—C-06跨面旅程、M5-01—M5-03专业生产链及AUTH-01—AUTH-02身份/权限共计39项稳定Mapping ID；每项均含设计出处、工程承载证据、当前实现状态和限制。
+- **核心Mapping结论：** 根布局只挂GlobalNav；MohenHost/GlobalFooter/MobilePrimaryNav未实现；首页仍是门户/占位而非签收HOME发现舞台；Studio生产UI四阶段与U0—U4五阶段设计不一致；Admin仍九入口，目标八工作区/四队列及统一治理对象未实现；EXP局部会话/关系能力存在，但Candidate/Trail/Branch/Checkpoint缺口明显；个人空间仍为设计/原型，没有正式生产路由/个人数据服务；WATCH Gallery/作品读取/媒资代理代码存在，但API-081进度接口仍调用listPublished而非listWatchEligible，watch_sessions迁移明确标注DESIGN TARGET / NOT APPLIED。
+- **权限与M5边界：** EXP `canAccess`明确允许Owner或Operator访问，个人私有数据上线前HOLD；独立G5/Reviewer、Schema差异、watch_sessions迁移/RLS、进度单位/章节映射、同一真实作品Studio→Admin→WATCH、Agent连续上下文/真实双主体Provider及私有Schema RLS继续HOLD/NOT_RUN/NOT_VERIFIED。H-01—H-16及D-01—D-03没有解除。
+- **跨面旅程：** HOME→EXP、HOME→WATCH、EXP↔WATCH、Studio→Admin→WATCH、WATCH↔个人空间、六工作面↔唯一墨痕均已登记必要对象、目标端重新鉴权要求和当前断点；不把导航可达、原型模拟或ContextEnvelope当授权。
+- **附件裁决：** 统一Mapping规模由V1.1正文承载，未创建并列B1报告或附件。E-27—E-39新增证据索引，包含当前首页源码及PDW专项R6/R4/R5关键成果。
+- **B1自检：** 按PLAN §7.1 B1准出条件逐项自检：全平台覆盖PASS；重要设计要求/关键交互唯一Mapping ID PASS_WITH_LIMITATIONS；工程路径可定位PASS_WITH_LIMITATIONS；唯一真源/权限边界PASS_WITH_LIMITATIONS；实现状态区分PASS；跨面断点登记PASS_WITH_LIMITATIONS；未改生产工程PASS；Owner签收门保留PASS。执行方准出判断为`B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED`。
+- **验证边界：** 本轮未运行单测、构建、CI、浏览器、多视口、键盘/读屏/触屏、云端DB/RLS/migration ledger、真实Agent/Provider、HTTP或E2E；不把静态源码和历史报告升级为当前运行PASS。
+- **正式交付：** 唯一阶段B总报告V1.1已更新B1章节与证据索引；根目录CURRENT已同步B1完成、Owner审阅等待；PLAN V1.34保持不变；本记录追加至progress。阶段C及生产工程均未启动/修改。
+- **最终停止点：** B1已满足执行方准出条件，提交Owner审阅确认；等待Owner明确确认B1准出。**不自动启动B2—B5或阶段C。**
