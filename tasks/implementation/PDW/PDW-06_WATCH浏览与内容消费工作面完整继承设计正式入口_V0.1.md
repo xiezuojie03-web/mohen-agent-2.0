@@ -1,9 +1,9 @@
 # 墨痕 PDW-06｜WATCH浏览与内容消费工作面完整继承设计正式入口
 
-版本：V0.4（PLAN V1.26同步版）  
+版本：V0.5（PLAN V1.27同步版）  
 更新日期：2026-12-01  
-状态：IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START  
-**权威关系：** PLAN V1.26 §6为唯一施工权威；本入口仅提供PDW-06基线索引和执行说明，不独立改变任务顺序、阶段准入/准出、交付或关闭条件。若本入口与PLAN不一致，以PLAN为准，并须先修订同步后再执行。  
+状态：IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED  
+**权威关系：** PLAN V1.27 §6为唯一施工权威；本入口仅提供PDW-06基线索引和执行说明，不独立改变任务顺序、阶段准入/准出、交付或关闭条件。若本入口与PLAN不一致，以PLAN为准，并须先修订同步后再执行。  
 仓库：xiezuojie03-web/mohen-agent-2.0  
 分支：main
 
@@ -60,11 +60,11 @@ R2将R1架构落实为两种连续主状态：作品世界/浏览与作品体验
 
 **R3准出状态：** `R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START`。当前main定向源码/测试证据已核验；R3所有未实现能力、M5 HOLD和媒介DEFER均已登记责任及关闭条件，不存在未登记关键设计空白。API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射及生产浏览器/DB/RLS/Agent/E2E仍为原有M5 HOLD，R3不解除。
 
-**下一阶段：R4｜全平台整合HTML交互原型。** R4必须以PDW-05 V1.1为唯一父原型，保留HOME、EXP、Studio、Admin、个人空间、全局导航和全局墨痕唯一宿主，只在同一父壳中加入WATCH；不得另做孤立WATCH原型。原型须表达浏览—选择—沉浸消费—墨痕情境提示—必要返回/个人沉淀的最小完整体验，并明确标识模拟数据/身份/权限/Agent响应。R4交付后由Owner审核完整HTML体验；未签收前不进入R5。
+**R4已完成：全平台整合HTML交互原型已交付，等待Owner体验审核。** 唯一原型：[墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html](prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html)，Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`，提交 `ff54afba317dc829b1b7448374d6c8137f2f039e`。R4交付与自检报告：[PDW-06 R4全平台整合HTML交互原型交付与自检报告V0.1](PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md)。父原型其余内容经逆向还原逐字节一致；静态结构、6段脚本语法、新增ID、跨面交互绑定和响应式规则自检通过。浏览器、多视口、键盘/读屏、触屏和生产运行仍NOT_RUN/NOT_TESTED。当前状态`R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`。Owner体验签收前不进入R5。
 
-Owner完成R4体验签收后，执行方进入R5｜五层交付自检与正式收口。R5须对照PLAN V1.26 §6.1.1核验五层交付及所有附属矩阵，合格后正式关闭PDW-06。
+Owner完成R4体验签收后，执行方进入R5｜五层交付自检与正式收口。R5须对照PLAN V1.27 §6.1.1核验五层交付及所有附属矩阵，合格后正式关闭PDW-06。
 
-本次未制作WATCH HTML原型，不启动PDW专项生产工程施工，不修改API、数据库、Schema、迁移、RLS、权限或Agent Runtime，不改变M5发布、精确修订、G5、rights、consumer、purpose、scope和撤权合同。
+R4仅交付设计级整合HTML原型与自检报告；未启动R5、PDW阶段B/C或PDW专项生产工程施工，未修改API、数据库、Schema、迁移、RLS、权限或Agent Runtime，不改变M5发布、精确修订、G5、rights、consumer、purpose、scope和撤权合同。
 ## 6. 全局阶段门
 
 PDW-00至PDW-06全部完成并逐包签收后，进入阶段B全平台统一工程交接审查；阶段C须Owner另行签署统一实施基线并明确施工授权。PDW-06签收不等于WATCH生产实现或M5验收通过。
