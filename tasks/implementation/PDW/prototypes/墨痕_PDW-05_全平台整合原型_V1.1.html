@@ -2410,7 +2410,7 @@ render();
   if($("accountLegacyRoleValue"))$("accountLegacyRoleValue").textContent=state.isAuthenticated?(legacyRoles[state.legacyRole]||state.legacyRole):"无";
   if($("globalAccountName"))$("globalAccountName").textContent=state.isAuthenticated?state.displayName:"未登录访客";
   if($("globalAccountSummary"))$("globalAccountSummary").textContent="Principal、Account、L1/L2/L3、系统角色、账号状态和Owner治理身份相互独立。当前为本地演示，不代表真实认证、等级发放或授权。";
-  if($("globalAccountButton"))$("globalAccountButton").textContent=!state.isAuthenticated?"访":state.ownerIdentity?"主":state.systemRole==="reviewer"?"审":state.systemRole==="operator"?"管":state.level==="L3"?"创":"用";
+  if($("globalAccountButton"))$("globalAccountButton").textContent=!state.isAuthenticated?"访":state.ownerIdentity?"主":["reviewer","asset_reviewer"].includes(state.systemRole)?"审":["operator","admin_daily"].includes(state.systemRole)?"管":state.level==="L3"?"创":"用";
   if($("accountLevelSelect")){$("accountLevelSelect").value=state.level||"L1";$("accountLevelSelect").disabled=!state.isAuthenticated;}
   if($("accountStatusSelect")){$("accountStatusSelect").value=state.accountStatus||"active";$("accountStatusSelect").disabled=!state.isAuthenticated;}
   if($("accountRoleSelect")){$("accountRoleSelect").value=state.systemRole||"none";$("accountRoleSelect").disabled=!state.isAuthenticated;}
