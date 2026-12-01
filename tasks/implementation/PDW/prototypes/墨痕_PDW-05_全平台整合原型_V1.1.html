@@ -2376,7 +2376,7 @@ render();
   const select=$("grantScopeSelect");if(!select)return;
   const allowed=grantScopesByRole[state.systemRole]||[];
   select.innerHTML='<option value="none">none · 未配置范围</option>'+allowed.map(v=>'<option value="'+v+'">'+v+' · '+grantScopeLabels[v]+'</option>').join("");
-  if(!allowed.includes(state.grantScope))state.grantScope=allowed[0]||"none";
+  if(state.grantScope!=="none"&&!allowed.includes(state.grantScope)){state.grantScope="none";state.grantStatus="pending";}
   select.value=state.grantScope;
  }
  function setOverlay(title,message){
@@ -2508,7 +2508,7 @@ render();
  });
  $("accountStatusSelect")?.addEventListener("change",e=>{state.accountStatus=e.target.value;addAudit("ACCOUNT_STATUS_PREVIEW",state.accountStatus);updateAccount();});
  $("accountLevelSelect")?.addEventListener("change",e=>{state.level=e.target.value;state.levelApplication=null;addAudit("LEVEL_PREVIEW",state.level+"作为当前有效等级预览");updateAccount();});
- $("accountRoleSelect")?.addEventListener("change",e=>{const role=e.target.value;state.systemRole=role;if(role!=="none"&&window.setGlobalPreviewRole)window.setGlobalPreviewRole(role);else{document.querySelectorAll("[data-preview-role]").forEach(el=>el.classList.remove("selected"));updateAccount();}addAudit("GOVERNANCE_GRANT_PREVIEW",role);});
+ $("accountRoleSelect")?.addEventListener("change",e=>{const role=e.target.value;if(state.systemRole!==role){state.grantStatus=role==="none"?"none":"pending";state.grantScope="none";}state.systemRole=role;if(role!=="none"&&window.setGlobalPreviewRole)window.setGlobalPreviewRole(role);else{document.querySelectorAll("[data-preview-role]").forEach(el=>el.classList.remove("selected"));updateAccount();}addAudit("GOVERNANCE_GRANT_PREVIEW",role);});
  $("legacyRoleSelect")?.addEventListener("change",e=>{state.legacyRole=e.target.value;addAudit("LEGACY_ROLE_FIELD_PREVIEW",state.legacyRole);updateAccount();});
  $("grantStatusSelect")?.addEventListener("change",e=>{state.grantStatus=e.target.value;addAudit("GOVERNANCE_GRANT_STATUS_PREVIEW",state.grantStatus);updateAccount();});
  $("grantScopeSelect")?.addEventListener("change",e=>{state.grantScope=e.target.value;addAudit("GOVERNANCE_GRANT_SCOPE_PREVIEW",state.grantScope);updateAccount();});
@@ -2537,7 +2537,7 @@ render();
   state.levelApplication.status="rejected";addAudit("LEVEL_REJECTED","申请未通过；当前有效等级保持不变");updateAccount();
  });
  const oldRoleSetter=window.setGlobalPreviewRole;
- if(oldRoleSetter)window.setGlobalPreviewRole=function(role){oldRoleSetter(role);state.systemRole=role;updateAccount();};
+ if(oldRoleSetter)window.setGlobalPreviewRole=function(role){oldRoleSetter(role);if(state.systemRole!==role){state.systemRole=role;state.grantStatus=role==="none"?"none":"pending";state.grantScope="none";}updateAccount();};
  const oldModeSetter=window.setAgentPanelPresentation;
  let presentationMode="overlay";
  if(oldModeSetter)window.setAgentPanelPresentation=function(mode){presentationMode=mode;const result=oldModeSetter(mode);if(mode==="docked"&&window.innerWidth<1100)presentationMode="overlay";return result;};
@@ -2588,7 +2588,7 @@ render();
   if(!panel){panel=document.createElement("section");panel.id="accountLevelAdminPreview";panel.className="panel";main.appendChild(panel);}
   panel.innerHTML='<div class="sect"><div><h3>当前体验账号 · 身份与等级组合</h3><p>与上方用户目录分开显示；用于核验Principal、Account、User Level、账号状态和治理授权是否被混为一谈。</p></div><span class="tag sim">SIMULATED</span></div><div class="account-axis-grid admin-account-axis"></div><p class="small" id="adminLevelApplicationLine"></p>';
   const grid=panel.querySelector(".admin-account-axis");
-  const rows=[["Principal",state.isAuthenticated?state.principalId:"未创建"],["Account",state.isAuthenticated?state.accountId:"未创建"],["User Level",state.isAuthenticated?levelName():"访客无等级"],["Account Status",state.isAuthenticated?(statuses[state.accountStatus]||state.accountStatus):"未登录"],["Governance Grant",state.isAuthenticated?(roles[state.systemRole]||state.systemRole):"无"],["Legacy roles[]",state.isAuthenticated?(legacyRoles[state.legacyRole]||state.legacyRole):"无"],["Owner Governance Identity",state.ownerIdentity?"Owner":"无"]];
+  const rows=[["Principal",state.isAuthenticated?state.principalId:"未创建"],["Account",state.isAuthenticated?state.accountId:"未创建"],["User Level",state.isAuthenticated?levelName():"访客无等级"],["Account Status",state.isAuthenticated?(statuses[state.accountStatus]||state.accountStatus):"未登录"],["Governance Grant",state.isAuthenticated?(roles[state.systemRole]||state.systemRole):"无"],["Grant Status",state.isAuthenticated?state.grantStatus:"无"],["Grant Scope",state.isAuthenticated?(grantScopeLabels[state.grantScope]||state.grantScope):"无"],["Legacy roles[]",state.isAuthenticated?(legacyRoles[state.legacyRole]||state.legacyRole):"无"],["Owner Governance Identity",state.ownerIdentity?"Owner":"无"]];
   rows.forEach(row=>{const box=document.createElement("div"),small=document.createElement("small"),strong=document.createElement("strong");small.textContent=row[0];strong.textContent=row[1];box.append(small,strong);grid.appendChild(box);});
   const app=state.levelApplication,line=panel.querySelector("#adminLevelApplicationLine");
   line.textContent=app?"等级申请："+app.target+" · "+(app.status==="pending"?"待前置检查":app.status==="review_ready"?"待Owner审核":app.status==="approved"?"已批准":"未通过")+"。申请状态与当前有效等级分别记录。":"当前没有待处理的等级申请。";
