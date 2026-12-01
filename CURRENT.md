@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-01（阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已完成并获Owner确认（B0_COMPLETE / BASELINE_LOCKED / OWNER_APPROVED）；B1已完成全平台统一Mapping并通过执行方自检（PASS_WITH_LIMITATIONS），V1.1已更新，等待Owner审阅确认；B2—B5未启动；阶段B整体未准出、未签署；阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；B0锁定时V1.0审查HEAD至当时main领先24个提交、差异限于CURRENT/PLAN/progress/V1.0报告四个治理与报告文件；B0补充修订仅新增本报告/CURRENT/progress三项文档提交，未发现生产源码、PDW设计文件或专业合同变更；浏览器、多视口、键盘/读屏、触屏、当前数据库/RLS、Agent Runtime及E2E仍NOT_RUN/NOT_VERIFIED；M5及个人数据安全HOLD继续有效）
+> 当前核验日期：2026-12-01（阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已完成并获Owner确认（B0_COMPLETE / BASELINE_LOCKED / OWNER_APPROVED）；B1已完成全平台统一Mapping并通过执行方自检（PASS_WITH_LIMITATIONS），按PLAN准出进入B2_READY；B2尚未启动；阶段B整体未准出、未签署；阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；B0锁定时V1.0审查HEAD至当时main领先24个提交、差异限于CURRENT/PLAN/progress/V1.0报告四个治理与报告文件；B0补充修订仅新增本报告/CURRENT/progress三项文档提交，未发现生产源码、PDW设计文件或专业合同变更；浏览器、多视口、键盘/读屏、触屏、当前数据库/RLS、Agent Runtime及E2E仍NOT_RUN/NOT_VERIFIED；M5及个人数据安全HOLD继续有效）
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.34 §0、§6、§7；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。唯一main执行。总体路线为“阶段A→PDW-00—PDW-06→阶段B→阶段C”；阶段B/C详细任务分别见PLAN §7.1/§7.2。
@@ -79,12 +79,12 @@
 **当前唯一下一步：Owner审阅并确认B1准出。未经Owner确认，不得启动B2。**
 
 - **B0状态：** `B0_COMPLETE / BASELINE_LOCKED / OWNER_APPROVED`。Owner已在B1启动授权中正式确认B0准出。
-- **B1状态：** `B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED`。已按PLAN V1.34 §7.1建立一套以PDW-06 R4为主干的统一Mapping，覆盖全局底座、HOME、EXP、Studio、Admin、WATCH、个人空间、跨面旅程、身份权限及M5生产链。
+- **B1状态：** `B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY`。已按PLAN V1.34 §7.1建立一套以PDW-06 R4为主干的统一Mapping，覆盖全局底座、HOME、EXP、Studio、Admin、WATCH、个人空间、跨面旅程、身份权限及M5生产链。
 - **唯一阶段B成果总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`，已连续写入B1矩阵、专项责任挂接、工程证据、实现状态、跨面断点、风险及准出自检。未建立平行B1报告或附属Mapping附件。
 - **核心工程事实：** 根布局仍只装配GlobalNav；全局MohenHost、GlobalFooter、MobilePrimaryNav未实现；当前HOME生产页仍是门户/占位；Studio UI四阶段与设计U0—U4五阶段不一致；Admin仍九入口而目标为八工作区/四队列；EXP Operator跨Owner访问为HOLD；个人空间生产路由/服务未实现；WATCH进度API-081资格守卫与作品列表不一致。
 - **M5与权限状态：** H-01—H-16、D-01—D-03及相关Schema/RLS/G5/Agent/Provider/端到端限制均未解除；本轮未连接数据库或运行浏览器/HTTP/E2E。
 - **B1执行边界：** 只读源码/设计/合同并更新治理成果；未修改生产代码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署。
-- **B2门禁：** B1满足PLAN准出条件，执行方自检PASS_WITH_LIMITATIONS；Owner签收尚未发生。阶段B整体未签署，阶段C仍NOT_AUTHORIZED / NOT_STARTED。
+- **B2门禁：** B1满足PLAN准出条件，执行方自检PASS_WITH_LIMITATIONS；按Owner本次明确要求由执行方自检准出并进入B2。阶段B整体仍待B5最终Owner签署，阶段C仍NOT_AUTHORIZED / NOT_STARTED。
 
 - **B0正式状态：** `B0_COMPLETE / BASELINE_LOCKED / OWNER_CONFIRMATION_REQUIRED`。B0启动条件、PLAN/CURRENT/progress一致性、V1.0继承有效性、R4与PDW-00—PDW-06两层设计基线、当前main差异影响、工程合同边界及B1—B5工作入口均已核验。
 - **阶段B唯一连续更新的成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`。V1.1已建立并写入B0基线与继承登记；本次B0必要补充已明确报告身份及PDW继承模型；V1.0保持只读，不覆盖、不改写。
@@ -324,3 +324,10 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - 阶段B唯一成果权威总报告V1.1的B1.3矩阵已为38项Mapping逐项增加“证据等级”和“测试证据/验证状态”字段。
 - 38项均明确本轮测试状态为NOT_RUN、E4未验证；未改变Mapping ID、现状结论、HOLD/DEFER或专业合同，不创建B1独立报告/附件。
 - B1字段补强自检PASS；B1仍等待Owner签收，B2未启动；PLAN V1.34未修改。
+
+
+### 2026-12-01｜Owner确认B1采用执行方自检准出，进入B2
+- Owner明确：B1属于工程映射与自检任务，不要求Owner逐项签收；由执行方负责自检，合格后进入B2。
+- 执行方复核PLAN V1.34 §7.1：B1→B2准入条件为覆盖矩阵完成、关键事实有证据、未知项显式登记；B1条款未另设Owner签收门。阶段B整体Owner正式签署按PLAN §7.1的B5阶段门执行。
+- B1自检结论：PASS_WITH_LIMITATIONS；38项Mapping字段补强完成，满足B1准出条件。状态更新为B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY。
+- 下一任务：B2差异裁决与工程实施分类；仅新窗口按Owner授权启动。B2未在本记录更新时启动；阶段C未授权。
