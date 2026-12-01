@@ -193,6 +193,20 @@ User Level决定产品功能资格，不决定用户是否能读取自己的合�
 
 Grant必须包含主体、资源范围、允许动作、purpose、期限、限制和审计记录。单有角色名称不能代替具体授权。
 
+原型与后续权限映射采用以下保守职责域候选；这是Grant签发时的可选范围建议，不是角色名称自动授予权限：
+
+| Governance Grant责任类型 | 默认可申请的业务域范围 | Admin原型可见工作区 |
+|---|---|---|
+| reviewer | 作品治理 works | 治理总览、待治理工作、作品治理 |
+| asset_reviewer | 知识资产治理 assets | 治理总览、待治理工作、知识资产治理 |
+| operator | 作品治理 works | 治理总览、待治理工作、作品治理 |
+| admin_daily | 用户与平台治理 users；平台运行辅助 runtime | 治理总览、待治理工作、用户与权限 / 平台运行 |
+| audit_reader | 治理记录 audit | 治理总览、治理记录（只读） |
+
+授予流程必须由Owner明确选择责任类型、业务域/项目/对象范围、允许/拒绝动作、数据可见范围、purpose和期限；状态为active且范围匹配后，才开放相应治理工作区。pending、suspended、expired、revoked均不授予访问。角色变更不自动继承旧Grant；Grant状态、范围或责任类型变更必须单独审计。Owner身份可访问全部Admin工作区，但不由Grant授予。
+
+V1.1原型只演示责任类型、Grant状态和业务域范围的最小分离，并按业务域过滤Admin子工作区；尚未实现Project/Object/Action/Data Visibility/Purpose/Expiry等完整Grant字段和服务端授权。
+
 旧roles[]中的member、creator、operator、reviewer仅作为兼容字段保留迁移映射：
 
 - 旧member不自动等于L1；
