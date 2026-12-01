@@ -1032,3 +1032,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **浏览器/多视口：** BROWSER_NOT_TESTED。浏览器自动化服务因钱包余额不足（-$0.04）未能启动；本轮未实际执行浏览器渲染/点击。源码静态检查不冒充浏览器PASS。
 - **工程边界：** 未修改生产UI/API/数据库/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未建立临时分支、ZIP或并行权威文档。
 - **最终状态：** `DESIGN_REVISION_COMPLETE / PROTOTYPE_V1.1_DELIVERED / STATIC_SOURCE_CHECK_PASS / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。Owner签收前不进入工程映射、数据库、接口、权限/RLS或生产代码施工。
+---
+
+## 2026-12-01｜PDW施工计划V1.21：正式新增PDW-06 WATCH完整继承设计
+
+- **Owner方向裁决：** 在PDW-05正式收口后新增PDW-06，专门完成WATCH浏览与内容消费工作面的完整继承研究和设计交付；本次只修改施工计划与状态索引，不启动PDW-06研究/设计。
+- **计划变更：** 唯一施工计划由V1.20更新为V1.21，正式将PDW设计路线扩展为PDW-00→PDW-01→PDW-02→PDW-03→PDW-04→PDW-05→PDW-06。
+- **PDW-06定位：** WATCH“正式作品体验舞台 + 全局墨痕”双组件工作面；负责产品体验、现有M5工程继承核验、KEEP / ADAPT / REPLACE / ADD / DEFER裁决、完整五层交付包、M5合同一致性矩阵、跨工作面旅程/交接矩阵、遗留差距责任表及延续现有全平台父壳的可操作HTML原型。
+- **M5边界：** M5继续负责作品/修订真源、Admin发布治理、媒资权利、消费资格、撤权、服务端接口与业务合同实现及运行验收。PDW-06不得复制业务真源、重建消费服务或改写M5合同；WATCH只消费Admin批准发布的精确WorkRevision，并遵循当前资格、权利、purpose、consumer、scope和撤权约束。
+- **顺序与门禁：** PDW-06依赖PDW-05 CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED；PDW-05签收前不得启动。PDW-00至PDW-06全部逐包签收后才启动阶段B全平台统一工程交接审查；阶段C仍须Owner另行签署统一实施基线并明确授权。
+- **PLAN：** tasks/implementation/MAB/PLAN.md V1.21；本轮连续提交后最终提交SHA 76129ffc6a8f5bbf8bc7162aefcbe47ea597431f（含PDW-06范围、阶段门、WATCH与M5责任边界）。
+- **CURRENT：** 已同步PDW-06 PLANNED / NOT_STARTED、PDW-05 V1.1 Owner审核停止点及PLAN V1.21；提交SHA a655d9c48d6acecd90ea73c3e7e459717b4610f1。
+- **本轮边界：** 未创建PDW-06正式执行入口，未启动WATCH研究/设计，未修改WATCH或M5生产代码、API、数据库、Schema、RLS、权限、Agent Runtime、CI或部署；未改变PDW-05当前状态。
+- **当前唯一任务：** Owner审核并签收PDW-05全平台整合原型V1.1。真实浏览器、多视口、键盘/触屏与控制台检查仍为 BROWSER_NOT_TESTED，不伪报运行PASS。
