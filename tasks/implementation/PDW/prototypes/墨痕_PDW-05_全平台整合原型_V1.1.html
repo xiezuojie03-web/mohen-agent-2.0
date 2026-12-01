@@ -2463,6 +2463,8 @@ render();
   if($("accountPrincipalValue"))$("accountPrincipalValue").textContent=state.isAuthenticated?state.principalId:"未创建";
   if($("accountAccountValue"))$("accountAccountValue").textContent=state.isAuthenticated?state.accountId:"未创建";
   if($("accountLegacyRoleValue"))$("accountLegacyRoleValue").textContent=state.isAuthenticated?(legacyRoles[state.legacyRole]||state.legacyRole):"无";
+  if($("accountGrantStatusValue"))$("accountGrantStatusValue").textContent=state.isAuthenticated?state.grantStatus:"无";
+  if($("accountGrantScopeValue"))$("accountGrantScopeValue").textContent=state.isAuthenticated?(grantScopeLabels[state.grantScope]||state.grantScope):"无";
   if($("globalAccountName"))$("globalAccountName").textContent=state.isAuthenticated?state.displayName:"未登录访客";
   if($("globalAccountSummary"))$("globalAccountSummary").textContent="Principal、Account、L1/L2/L3、系统角色、账号状态和Owner治理身份相互独立。当前为本地演示，不代表真实认证、等级发放或授权。";
   if($("globalAccountButton"))$("globalAccountButton").textContent=!state.isAuthenticated?"访":state.ownerIdentity?"主":["reviewer","asset_reviewer"].includes(state.systemRole)?"审":["operator","admin_daily"].includes(state.systemRole)?"管":state.level==="L3"?"创":"用";
