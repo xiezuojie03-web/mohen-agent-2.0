@@ -424,7 +424,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 依赖PDW-04 CLOSED / OWNER_APPROVED。须完成个人探索、收藏、笔记、项目、作品、偏好和隐私控制等完整体验及其数据/权限映射。
 
-**当前状态：** `PROTOTYPE_V1.1_DELIVERED / STATIC_SOURCE_CHECK_PASS / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。PDW-05既有设计继承核验、正式设计修订和全平台整合原型已交付；唯一停止点为Owner审核V1.1。Owner签收前不进入设计—工程映射、API/Schema/RLS/权限/Agent Runtime设计或生产实施。真实浏览器与多视口未测试，不得宣称PASS。
+**当前状态：** `PROTOTYPE_V1.1_DELIVERED / STATIC_SOURCE_CHECK_PASS / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。PDW-05既有设计继承核验、正式设计修订和全平台整合原型已交付；唯一停止点为Owner审核V1.1。Owner签收前不进入设计—工程映射、API/Schema/RLS/权限/Agent Runtime设计或生产实施。真实浏览器与多视口未测试，不得宣称PASS。Owner签收V1.1后，仍须完成PDW-05自身的设计—工程映射与五层交接整合、自检及正式收口；该步骤只形成可追溯的工程交接材料，不授权生产代码、API、数据库、Schema、RLS、权限或Agent Runtime施工，也不启动阶段B/C。PDW-05正式关闭后方可启动PDW-06。
 
 **2026-12-01正式修订状态：** 已完成PDW-00至PDW-05既有成果回读与继承核验，形成PDW-05正式设计修订成果V0.1，并交付全平台整合HTML原型V1.1。修订范围包括既有全局墨痕能力的六工作面继承落实、两种呈现模式、跨工作面ContextEnvelope导航交接、User Level L1/L2/L3与Governance Grant/Project Membership/Account Status/Owner身份分离、注册/申请/审核/登录恢复和个人空间访问门。正式成果索引见PDW-05入口第11节。
 
