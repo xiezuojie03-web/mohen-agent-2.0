@@ -988,7 +988,7 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
 @media(max-width:1050px){.w4-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.w4-reader-layout{grid-template-columns:minmax(0,1fr) 220px;gap:14px}}
 @media(max-width:760px){.w4-shell{padding:18px 14px 32px}.w4-world-head{display:block}.w4-world-head .w4-sim{margin-top:12px}.w4-resume{align-items:flex-start;flex-direction:column;padding:17px}.w4-editorial-row{display:block}.w4-editorial-row p{margin-top:8px}.w4-work-grid{grid-template-columns:1fr}.w4-cover{height:170px}.w4-reader-head{flex-wrap:wrap}.w4-reader-head .w4-sim{margin-left:auto}.w4-reader-layout{grid-template-columns:1fr}.w4-reader-aside{grid-template-columns:1fr}.w4-reading-content{margin:28px auto 22px}.w4-reading-art{height:180px}.w4-reader-actions{gap:6px}.w4-reader-actions button{flex:1 1 42%}.w4-reader-bottom{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.w4-work-card,.w4-toast{transition:none}}
-</style></head><body data-surface="home">
+</style><style>.w4-scenario{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 0;padding:9px 11px;border:1px dashed #dce5dd;border-radius:10px;color:#89968e;font-size:9px}.w4-scenario label{font-size:9px}.w4-scenario select{border:1px solid #dce5dd;border-radius:15px;background:#fffefa;color:#66796f;padding:5px 8px;font-size:9px}.w4-scenario summary{cursor:pointer;color:#70857a}.w4-reader-head .w4-back+.w4-back{margin-left:4px}</style></head><body data-surface="home">
 <div class="shell">
 <header class="global-header">
  <a class="brand" href="#" id="brandHome"><strong>墨痕</strong><small>历史文化 · 当下发现</small></a>
@@ -1186,7 +1186,7 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
    <div class="w4-world-foot"><span>作品只有在正式审核、发布且当前资格与权利有效时，才可进入真实WATCH消费。</span><button data-w4="show-pipeline">作品如何来到这里？</button></div>
   </div>
   <section class="w4-reader" id="w4Reader" hidden>
-   <header class="w4-reader-head"><button class="w4-back" data-w4="world">← 返回作品世界</button><span class="w4-reader-mark">WATCH / 沉浸体验</span><span class="w4-sim">模拟作品 · 非生产发布</span></header>
+   <header class="w4-reader-head"><button class="w4-back" data-w4="world">← 返回作品世界</button><button class="w4-back" data-w4="return-source">返回来处 ↗</button><span class="w4-reader-mark">WATCH / 沉浸体验</span><span class="w4-sim">模拟作品 · 非生产发布</span></header>
    <div class="w4-reader-layout">
     <article class="w4-reading-stage">
      <div class="w4-work-overline"><span id="w4WorkCategory">江南 · 地方空间</span><span id="w4Revision">示例修订 · DEMO-REV-01</span></div>
@@ -1198,7 +1198,7 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
       <div class="w4-reading-body" id="w4ChapterBody"><p>沿着水道、桥梁与聚落的关系，可以从一个具体地方出发，观察交通、贸易、居住与日常生活如何彼此组织。</p><p>但空间相邻本身并不能证明历史联系。桥梁的建置年代、河道变迁与街市活动，仍需要回到各自的来源和具体时段核对。</p><blockquote>把一座桥放回它所在的水网、街巷与生活之中，才有机会理解它为何出现在这里。</blockquote></div>
       <div class="w4-reader-controls"><button data-w4="prev-chapter">上一章</button><span id="w4ChapterPosition">第 02 章 · 08:42</span><button class="w4-primary" data-w4="next-chapter">下一章 →</button></div>
      </div>
-     <div class="w4-reader-actions"><button data-w4="references">查看来源与依据</button><button data-w4="favorite">♡ 收藏</button><button data-w4="later">稍后继续</button><button data-w4="note">写一条个人札记</button><button data-w4="progress">保存当前位置</button></div>
+     <div class="w4-reader-actions"><button data-w4="references">查看来源与依据</button><button data-w4="favorite">♡ 收藏</button><button data-w4="later">稍后继续</button><button data-w4="note">写一条个人札记</button><button data-w4="progress">保存当前位置</button><button data-w4="personal">去个人空间查看</button></div>
     </article>
     <aside class="w4-reader-aside">
      <div class="w4-aside-block"><small>作品目录</small><h3 id="w4OutlineTitle">水巷之间</h3><div class="w4-chapter-list" id="w4ChapterList">
@@ -1294,7 +1294,7 @@ const homeSource="<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"ut
   const gs=window.MOHEN_GLOBAL_STATE;if(gs){gs.context={...(gs.context||{}),label:"WATCH · 作品体验",summary:"正在体验《"+w.title+"》，第 "+(state.chapter+1)+" 章。",object:"作品引用："+w.id+" · 修订："+w.revision,focus:"当前章节："+ch.title,evidence:["本地模拟作品章节","依据尚未绑定真实原件"],task:"继续体验，或由用户主动决定是否沿线索探索",suggestion:hints[state.chapter]};gs.agentSuggestion=hints[state.chapter];}
  }
  function showMode(mode){state.mode=mode;$("w4World").hidden=mode!=="world";$("w4Reader").hidden=mode!=="reader";if(mode==="reader"){renderChapter();$("w4Shell")?.scrollTo(0,0);}}
- function openWork(id){if(!works[id])return;state.work=id;state.chapter=id==="water"?1:0;state.playing=false;showMode("reader");toast("已进入作品体验 · "+current().revision+"（模拟）");}
+ function openWork(id){if(!works[id])return;if(["expired","eligibility","rights"].includes(state.scenario)){const msg={expired:"这件作品当前不可用，可能已撤回或修订失效。",eligibility:"当前账号暂不具备这件作品的消费资格。",rights:"作品所需媒资的使用权利已变化，相关内容已停止展示。"};openModal("暂时无法进入作品","<p>"+msg[state.scenario]+"请返回作品世界，或稍后重新核验。</p><div class=\"w4-modal-actions\"><button data-w4=\"modal-close\">返回</button></div>","访问受限 · 模拟");return;}state.work=id;state.chapter=id==="water"?1:0;state.playing=false;showMode("reader");toast("已进入作品体验 · "+current().revision+"（模拟）");}
  function savePersonal(kind){
   if(state.scenario==="save-fail"){toast("暂时无法保存。你的当前阅读位置仍在本页面，请稍后重试。");return;}
   const w=current(),ch=w.chapters[state.chapter],item={workId:w.id,title:w.title,revision:w.revision,chapter:state.chapter,chapterTitle:ch.title,kind,at:new Date().toISOString(),simulationOnly:true};
@@ -1313,12 +1313,12 @@ const homeSource="<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"ut
  function returnSource(){const a=state.returnAnchor;if(!a){toast("没有可恢复的来源位置。");return;}if(state.scenario==="anchor-invalid"){openModal("原来的返回位置已失效","<p>原页面或对象状态已变化，不能保证恢复到之前的位置。你可以返回HOME重新发现，或留在当前作品世界。</p><div class='w4-modal-actions'><button data-w4='home'>返回HOME</button><button data-w4='modal-close'>留在WATCH</button></div>","返回锚点失效 · 模拟");return;}if(a.surface==="watch"){state.returnToWatch=true;nav("watch");state.mode=a.mode;state.work=a.work;state.chapter=a.chapter;showMode(a.mode);return;}nav(a.surface||"home");toast("已返回原工作面；目标页面仍须重新核验当前权限与对象状态（模拟）。");}
  function enterExplore(){state.returnAnchor=captureAnchor("watch");state.returnToWatch=true;nav("explore","from=watch&work="+encodeURIComponent(current().id)+"&chapter="+state.chapter);toast("已将当前作品与章节引用交给EXP；不携带作品正文或消费资格。");}
  function expandAgent(){if(state.scenario==="agent-offline"){toast("墨痕暂时不可用。作品体验不受影响，你可以继续阅读或稍后重试。");return;}const gs=window.MOHEN_GLOBAL_STATE;if(gs){gs.userRequest="围绕《"+current().title+"》第"+(state.chapter+1)+"章继续解释，并区分事实、解释与推断。";gs.interaction="user_requested";}const hint=$("agentHint");if(hint){hint.querySelector("p").textContent=$("w4AgentHint").textContent;hint.classList.add("open");}const anchor=$("agentAnchor");anchor?.click();$("agentReply").textContent="【原型模拟响应】我会从当前章节出发，先区分作品直接依据、作者解释和仍待验证的推断，再寻找它与今天地方空间或日常生活的联系。这里没有调用真实Agent Runtime。";$("agentContext").textContent="当前情境：WATCH · "+current().title+" · "+current().chapters[state.chapter].title;}
- function showPipeline(){openModal("作品如何来到WATCH","<ol><li>Studio：创作者形成作品修订并正式投稿。</li><li>Admin：按治理职责审核精确修订、知识资格与媒资权利。</li><li>发布：只有完成独立审核并正式发布后，才可能进入WATCH。</li><li>WATCH：每次消费仍须重新核验当前发布指针、资格与权利。</li></ol><p>本原型只表达流程关系，不模拟真实投稿、审核、发布或服务端授权。</p>","Studio → Admin → Publish → WATCH");}
+ function showPipeline(){openModal("作品如何来到WATCH","<ol><li>Studio：创作者形成作品修订并正式投稿。</li><li>Admin：按治理职责审核精确修订、知识资格与媒资权利。</li><li>发布：只有完成独立审核并正式发布后，才可能进入WATCH。</li><li>WATCH：每次消费仍须重新核验当前发布指针、资格与权利。</li></ol><p>本原型只表达流程关系，不模拟真实投稿、审核、发布或服务端授权。</p><div class=\"w4-modal-actions\"><button data-nav=\"studio\">查看Studio</button><button data-nav=\"admin\">查看Admin</button><button data-w4=\"modal-close\">关闭</button></div>","Studio → Admin → Publish → WATCH");}
  function handle(e){
   const b=e.target.closest("[data-w4]");if(!b)return;const a=b.dataset.w4;
   if(a==="open"){openWork(b.dataset.work);return;}if(a==="resume"){openWork("water");return;}if(a==="world"){showMode("world");closeModal();return;}
   if(a==="prev-chapter"||a==="next-chapter"){const n=state.chapter+(a==="next-chapter"?1:-1);if(n<0||n>2){toast("已到达章节边界。");return;}state.chapter=n;renderChapter();return;}
-  if(a==="references"){showReferences();return;}if(a==="modal-close"){closeModal();return;}if(a==="show-pipeline"){showPipeline();return;}
+  if(a==="references"){showReferences();return;}if(a==="return-source"){returnSource();return;}if(a==="personal"){savePersonal("later");window.MOHEN_DEMO_ENTER_PERSONAL?.("resume");toast("正在交接至个人空间；返回时将重新核验作品状态（模拟）。");return;}if(a==="modal-close"){closeModal();return;}if(a==="show-pipeline"){showPipeline();return;}
   if(a==="favorite"||a==="later"||a==="progress"){savePersonal(a);return;}
   if(a==="note"){openModal("写一条个人札记",'<p>这条札记属于你的个人记录，不会自动成为Studio正式研究笔记、证据或知识资产。</p><textarea id="w4NoteText" placeholder="记录你在这一章想到的问题、地方经验或生活联想……"></textarea><div class="w4-modal-actions"><button data-w4="modal-close">取消</button><button data-w4="note-save">保存札记（模拟）</button></div>');return;}
   if(a==="note-save"){const t=$("w4NoteText").value.trim();if(!t){toast("先写下一点想法，再保存。");return;}state.notes.unshift({text:t,work:current().title,chapter:state.chapter,simulationOnly:true});savePersonal("note");closeModal();return;}
@@ -1331,7 +1331,7 @@ const homeSource="<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"ut
  document.addEventListener("click",e=>{const b=e.target.closest("[data-w4-chapter]");if(!b)return;state.chapter=Number(b.dataset.w4Chapter);renderChapter();});
  const readerObserver=new MutationObserver(()=>{if(state.mode==="reader")renderChapter();});readerObserver.observe($("w4Reader"),{attributes:true,attributeFilter:["hidden"]});
  const oldNav=window.nav;
- if(typeof oldNav==="function"){window.nav=function(target,query){const from=document.body.dataset.surface||"home";if(target==="watch"&&from!=="watch"&&!state.returnToWatch)state.returnAnchor=captureAnchor(from);if(target!=="watch"&&from==="watch"&&target!=="explore"&&target!=="my")state.lastWatchAnchor=captureAnchor("watch");const out=oldNav(target,query);if(target==="watch"){if(state.returnToWatch){state.returnToWatch=false;}if(state.mode==="reader")showMode("reader");}return out;};}
+ if(typeof oldNav==="function"){window.nav=function(target,query){const from=document.body.dataset.surface||"home";if(target==="watch"&&from!=="watch"&&from==="explore"&&state.lastWatchAnchor){state.returnToWatch=true;}else if(target==="watch"&&from!=="watch"&&!state.returnToWatch)state.returnAnchor=captureAnchor(from);if(target!=="watch"&&from==="watch")state.lastWatchAnchor=captureAnchor("watch");const out=oldNav(target,query);if(target==="watch"){if(state.returnToWatch&&state.lastWatchAnchor){state.work=state.lastWatchAnchor.work;state.chapter=state.lastWatchAnchor.chapter;state.mode=state.lastWatchAnchor.mode;}state.returnToWatch=false;if(state.mode==="reader")showMode("reader");}return out;};}
  window.MOHEN_WATCH_R4={state,works,openWork,showMode,returnSource,scenarioChange,simulationOnly:true};
  const scenario=document.createElement("div");scenario.className="w4-scenario";scenario.innerHTML='<label for="w4Scenario">体验异常情境</label><select id="w4Scenario"><option value="normal">正常体验</option><option value="expired">作品已失效</option><option value="eligibility">当前资格不满足</option><option value="rights">媒资权利失效</option><option value="save-fail">进度保存失败</option><option value="anchor-invalid">返回位置失效</option><option value="agent-offline">墨痕暂不可用</option></select><span>仅用于验证异常状态 · SIMULATED</span>';
  $("w4World").appendChild(scenario);
