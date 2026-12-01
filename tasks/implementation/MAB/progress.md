@@ -1235,6 +1235,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **阶段C分解：** STC-00启动授权与施工基线冻结；STC-01施工准备与依赖就绪；STC-02按C0—C6分批实施及批次级验收；STC-03跨工作面集成与端到端验证；STC-04缺陷修复与回归；STC-05全平台最终验收与交付包；STC-06 Owner最终体验、正式签收与阶段C关闭。明确批次施工完成、批次验收、跨面集成、执行方最终验收和Owner签收是不同状态。
 - **阶段门：** 阶段B全部子阶段完成并经Owner签署，是阶段C必要前置；阶段C仍需独立授权。每批需独立准入、施工、验收和关闭条件；HOLD/DEFER/NOT_RUN/NOT_VERIFIED按真实证据保留。
 - **同步：** PLAN V1.33为唯一施工权威；CURRENT更新为状态镜像；本记录追加至progress。阶段B报告V1.0历史内容未修改；R4及PDW设计文件未修改。
+- **main提交链：** PLAN V1.33最终提交 `448bbcd84d1c1fa1d68723d753eddfccd7dabf3e`；CURRENT阶段状态同步提交 `415a47c1ba3d29087df9b775b0113bdb28a2b636`，宏观审查/整体准出状态澄清提交 `3262f6b63c6fe3c3bd042a6f78cb074aefa8ccb3`；progress记录此前提交 `65f5799ce7f3ebe74ffcec393ddb8b93d7caa996`。
 - **执行边界：** 本次仅修订计划与状态文档；未启动B0—B5任何实际任务，未启动阶段C；未修改生产代码、API、数据库、Schema、迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署配置；未执行代码/数据库测试（N/A）。
 - **自检：** 写入后复读PLAN/CURRENT/progress并核对章节顺序、B0—B5与STC-00—STC-06完整性、C0—C6/R-01—R-13继承、Owner签署与阶段C独立授权门、状态同步及旧章节残留；检查结果记录于本次执行回执。
 - **本次状态：** `PLAN_STRUCTURE_REVISED / OWNER_REVIEW_REQUIRED`；阶段A前置基础工作按既有状态继承；PDW-00—PDW-06设计阶段全部签收；阶段B宏观审查完成、施工图册待补、阶段B未签署；阶段C未授权。写入后结构检查：PLAN V1.33版本标记PASS；总体路线顺序PASS；阶段B/C详细章节位于PDW-06之后PASS；B0—B5和STC-00—STC-06定义齐备PASS；C0—C6及R-01—R-13继承引用PASS；CURRENT版本/状态/下一步与PLAN一致PASS；阶段B Owner签署和阶段C独立授权分别设置PASS；未启动B0或阶段C、未修改生产工程PASS。
