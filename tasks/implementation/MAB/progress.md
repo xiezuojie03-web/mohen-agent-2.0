@@ -1267,3 +1267,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **验证：** 已复读PLAN并确认阶段B→阶段B成果治理→阶段C→公共治理章节的顺序；六个子条款层级完整；原§7.5标题已不存在；B0—B5、STC-00—STC-06、阶段B Owner签署门和阶段C独立授权门未作实质修改。
 - **执行边界：** 仅调整PLAN章节位置及progress记录；未启动B0—B5或阶段C，未修改V1.0阶段B报告、生产代码或其他工程内容。
 - **状态：** `PLAN_DOCUMENT_GOVERNANCE_REVISED / OWNER_REVIEW_REQUIRED`。
+
+
+---
+
+## 2026-12-01｜阶段B B0启动与基线锁定完成（B0_COMPLETE / OWNER_CONFIRMATION_REQUIRED）
+
+- **执行依据：** main分支PLAN V1.34 §0、§7.1 B0、§7.1.1成果总报告治理；执行前CURRENT与progress均将B0列为唯一下一步。PLAN Blob SHA `364a47896f199906c1722b11e44ed382faa6eb35`。
+- **当前main基线：** B0执行时main HEAD `c5558251d088766c08eace9da9e7398adf832ec1`；V1.0宏观审查HEAD `95c5bb00aaceef56c78eb8906acec4baad36b862`。Git compare显示ahead 24 / behind 0，差异仅为根CURRENT、MAB PLAN、MAB progress、V1.0报告四个治理/报告文件；无生产源码、测试、迁移、PDW设计文件或专业合同变更。V1.0附录A E-01—E-26在源码版本层面可继承，运行结论仍按原范围限制。
+- **设计基线锁定：** PDW-06 R4唯一全平台整合HTML Blob `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`；PDW-00—PDW-06正式入口均从main回读并确认关闭/签收状态，分别承担专项独有责任；不建立与R4并列的第二套全平台基线。
+- **V1.0继承：** V1.0 Blob `64b01b50255edba7cac434e76eb9da21cde87f37`原文未修改。宏观架构、工程映射、KEEP/ADAPT/REPLACE/ADD/DEFER、C0—C6建议批次、R-01—R-13回归范围、H-01—H-16及D-01—D-03继续继承；静态源码存在不等于运行PASS，M5 HOLD/DEFER/NOT_RUN/NOT_VERIFIED未解除。
+- **正式交付：** 创建阶段B唯一后续整合总报告 `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`，已写入B0启动条件、状态一致性、R4/PDW基线、V1.0证据继承/变化影响、当前工程状态分类、专业合同边界、B1—B5工作入口、证据登记和B0自检。创建提交：`4d624eae6c29473f7d292e1eaf72890196a8e846`。
+- **附属文档裁决：** B0未建立附属技术文档；证据登记与范围清单可由V1.1正文承载，未达到独立维护大型矩阵/技术规格的必要条件。
+- **状态同步：** 根目录`CURRENT.md`已同步B0完成、B1等待Owner确认、阶段B未整体签署、阶段C未授权；提交 `a88373ccb87d3cfb7442f26fdab7f3c0298ecdf0`。本文件追加本记录。PLAN保持V1.34，不修改施工规则。
+- **执行边界：** 未启动B1—B5或阶段C；未修改生产代码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署；未运行单测、构建、CI、浏览器、数据库/RLS、Agent/Provider、HTTP/E2E。工程运行验证保持NOT_RUN/NOT_VERIFIED。
+- **B0自检：** R4路径/SHA PASS；PDW专项正式入口定位PASS_WITH_LIMITATIONS；V1.0继承与失效边界PASS；审查范围有界PASS；关键输入可定位PASS；B1—B5边界与阶段C授权门PASS；HOLD/DEFER/NOT_RUN/NOT_VERIFIED真实保留PASS；生产工程未修改PASS。
+- **最终状态：** `B0_COMPLETE / BASELINE_LOCKED / OWNER_CONFIRMATION_REQUIRED`；B1为`NOT_STARTED`。等待Owner确认B0准出，不自动启动B1。
