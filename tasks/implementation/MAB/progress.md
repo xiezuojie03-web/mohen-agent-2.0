@@ -1315,3 +1315,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **验证边界：** 本轮未运行单测、构建、CI、浏览器、多视口、键盘/读屏/触屏、云端DB/RLS/migration ledger、真实Agent/Provider、HTTP或E2E；不把静态源码和历史报告升级为当前运行PASS。
 - **正式交付：** 唯一阶段B总报告V1.1已更新B1章节与证据索引；根目录CURRENT已同步B1完成、Owner审阅等待；PLAN V1.34保持不变；本记录追加至progress。阶段C及生产工程均未启动/修改。
 - **最终停止点：** B1已满足执行方准出条件，提交Owner审阅确认；等待Owner明确确认B1准出。**不自动启动B2—B5或阶段C。**
+
+
+## 2026-12-01｜B1逐项Mapping证据字段有限补强（B1_EVIDENCE_FIELDS_SUPPLEMENTED）
+
+- **授权范围：** 按Owner要求，仅对B1统一Mapping逐项证据字段做有限补强；不重做B1、不启动B2，不修改PLAN V1.34。
+- **执行基线：** main分支；补强前V1.1 Blob SHA `4d679a7a4f423c66df1201c1324e6c7751189b5d`；CURRENT Blob SHA `c71aacc579ff656ab16ca406191e757010c4d589`；progress Blob SHA `ed536a7b347e771f3bbefc6f0888cbbe65756c3e`。
+- **补强内容：** 在V1.1 B1.3现有38项Mapping中新增“证据等级”“测试证据/验证状态”两列。逐项依据B1.2口径标记E1/E2；38项均明确本轮NOT_RUN、无可绑定的当前运行测试回执、E4未验证。历史证据不升级为本轮PASS。
+- **保持不变：** 38个Mapping ID、设计出处、工程承载位置、当前实现状态、跨面依赖、HOLD/DEFER、B1准出状态均不变；不创建B1并列报告或附件；不修改生产代码/API/数据库/迁移/RLS/权限/Agent/D-L-G/Gate/Registry/Runner/CI/部署。
+- **自检：** 38/38行新增字段；ID唯一性与数量保持；证据等级限定于B1.2定义；测试状态明确且未虚构运行结果。补强字段完整性PASS。
+- **同步顺序：** V1.1先更新，CURRENT后同步，本progress记录最后追加；B1仍为B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED，等待Owner签收；B2未启动。
