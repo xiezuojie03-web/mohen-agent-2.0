@@ -1,8 +1,9 @@
 # 墨痕 PDW-06｜WATCH浏览与内容消费工作面完整继承设计正式入口
 
-版本：V0.1  
+版本：V0.2（PLAN V1.24同步版）  
 更新日期：2026-12-01  
 状态：IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_READY_TO_START  
+**权威关系：** PLAN V1.24 §6为唯一施工权威；本入口仅提供PDW-06基线索引和执行说明，不独立改变任务顺序、阶段准入/准出、交付或关闭条件。若本入口与PLAN不一致，以PLAN为准，并须先修订同步后再执行。  
 仓库：xiezuojie03-web/mohen-agent-2.0  
 分支：main
 
