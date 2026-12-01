@@ -992,3 +992,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **WATCH边界：** 本轮WATCH为本地模拟体验，参考既有WatchGallery信息组织及M5消费合同；不代表WATCH生产组件已接线或正式签收。
 - **生产边界：** 未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/CI/部署；未生成ZIP或重复版本包。
 - **状态：** `PROTOTYPE_DELIVERED / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`；等待Owner集中审核，审核通过前不启动工程衔接或生产实施。
+
+
+## 2026-12-01｜PDW-05 V1.0整合脚本截断故障修复
+
+- **Owner反馈：** 下载/打开全平台原型后只显示全局底座，六个工作面均无法打开。
+- **根因：** V1.0父壳初始化脚本内的HOME嵌入字符串含未转义字面量 `</script>`，浏览器提前终止外层脚本，后续srcdoc赋值与工作面初始化未运行。
+- **修复：** 将嵌入字符串内结束标记转义为 `<\/script>`；未重做任何工作面，也未改动原始工作面原型。
+- **修复提交：** `2275219fb31f928fb7035b78c52dac544287c463`；修复后HTML Blob SHA `5f240f5838586b989fe6d9bf64a70ee9dcdeb2e5`。
+- **浏览器复验：** 未执行成功。TinyFish自动化启动因钱包余额不足（-$0.04）失败，任务未启动。修复后的真实渲染/导航仍为 `BROWSER_NOT_TESTED`。
+- **当前状态：** `OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。请Owner重新下载最新main版本复验；不得把单点代码修复等同于六工作面浏览器验收通过。
