@@ -761,7 +761,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 | 所有HOLD/DEFER受限隔离 | PASS | H-01—H-16/D-01—D-03逐项列明 |
 | 责任、依赖、授权、验收与失败处理 | PASS_WITH_LIMITATIONS | 责任到角色；真实运行与专业授权仍未完成 |
 | 无需开发平台猜测关键工程决策 | PASS_WITH_LIMITATIONS | 关键范围与停止条件已确定；合同未批准字段/API不允许自行补造 |
-| 附属文档索引/非独立权威身份 | PENDING_REPORT_INDEX | 需由V1.1 B3章节登记本册 |
+| 附属文档索引/非独立权威身份 | PASS | 已由V1.1 §B3.2登记文档ID、路径、版本、责任边界、状态与Blob SHA |
 | 可作为B4施工批次/回归整合输入 | PASS_WITH_LIMITATIONS | 可映射B4；B4尚未执行 |
 | 未修改生产工程 | PASS | 本轮只新增本册并更新阶段B文档；无生产工程写入 |
 
