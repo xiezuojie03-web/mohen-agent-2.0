@@ -1002,3 +1002,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **修复提交：** `2275219fb31f928fb7035b78c52dac544287c463`；修复后HTML Blob SHA `5f240f5838586b989fe6d9bf64a70ee9dcdeb2e5`。
 - **浏览器复验：** 未执行成功。TinyFish自动化启动因钱包余额不足（-$0.04）失败，任务未启动。修复后的真实渲染/导航仍为 `BROWSER_NOT_TESTED`。
 - **当前状态：** `OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。请Owner重新下载最新main版本复验；不得把单点代码修复等同于六工作面浏览器验收通过。
+
+
+## 2026-12-01｜PDW-05 V1.0结构性故障修复（二次定位）
+
+- **Owner复验：** 第一次转义修复后仍只显示全局底座，故障未解决。
+- **真实根因：** 完整脚本语法解析报 `SyntaxError: Unexpected identifier 'watchWorkspace'`。WATCH与个人空间DOM/运行逻辑被错误插入HOME的 `homeSource` JavaScript字符串，未转义属性引号使父壳第一段脚本整体解析失败。
+- **结构性修复：** 从有效PDW-05 R3第二阶段父壳重建；WATCH和个人空间DOM放回父壳主DOM；样式、个人空间iframe装载、WATCH交互和跨工作面消息桥各归正确层级；更新导航和Studio快捷入口。保留HOME、EXP、Studio、Admin及全局墨痕底座。
+- **提交：** `2bf762b07b20f81101ede94ae28d7ce066e17307`；**HTML Blob：** `43daea7d1b0df8ca87aa2873a14a9fef3ea61a8b`。
+- **静态检查：** 4段父壳脚本语法解析全部PASS；六工作面DOM容器、导航分支、iframe装载及交互入口存在。
+- **浏览器验收：** `BROWSER_NOT_TESTED`；真实渲染、交互和多视口仍未验证。状态为 `PROTOTYPE_REPAIRED / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。
