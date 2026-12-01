@@ -952,6 +952,12 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
  .personal-bridge{align-items:flex-start}
  .personal-bridge>div:last-child{flex-wrap:wrap}
 }
+</style><style id="pdw05-v11-responsive-fix">
+#personalFrame[hidden]{display:none!important}
+#personalFrame{height:calc(100% - 58px)}
+@media(max-width:600px){#personalFrame{height:calc(100% - 82px)}.personal-access-gate{top:82px}}
+#accountLevelAdminPreview{margin-top:12px}
+#accountLevelAdminPreview .account-axis-grid{margin-bottom:8px}
 </style></head><body data-surface="home">
 <div class="shell">
 <header class="global-header">
@@ -972,6 +978,7 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
      <div><small>账号状态</small><strong id="accountStatusValue">正常 · active</strong></div>
      <div><small>治理身份</small><strong id="accountOwnerValue">Owner最高治理身份</strong></div>
      <div><small>稳定主体 Principal</small><strong id="accountPrincipalValue">DEMO-OWNER-001</strong></div>
+     <div><small>认证账户 Account</small><strong id="accountAccountValue">owner@example.invalid</strong></div>
     </div>
     <details class="account-controls">
      <summary>身份、等级与账号状态模拟控制</summary>
@@ -995,6 +1002,7 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
        <input id="inviteCode" type="text" placeholder="输入 DEMO-INVITE-L1" autocomplete="off">
       </label>
       <label class="account-owner-toggle"><input type="checkbox" id="accountOwnerToggle" checked> Owner最高治理身份（独立于普通用户等级和系统角色）</label>
+      <label class="account-owner-toggle"><input type="checkbox" id="autoUpgradeL2"> Owner预先批准L1→L2按规则自动升级</label>
      </div>
      <div class="account-level-application">
       <div><strong>等级申请与审核</strong><span id="levelApplicationStatus">当前L3已生效 · 无待处理申请</span></div>
@@ -2319,7 +2327,7 @@ render();
  const $=id=>document.getElementById(id);
  const state=window.MOHEN_ACCOUNT_STATE={
   simulationOnly:true,isAuthenticated:true,principalId:"DEMO-OWNER-001",accountId:"owner@example.invalid",
-  displayName:"Owner演示账号",level:"L3",systemRole:"operator",accountStatus:"active",ownerIdentity:true,
+  displayName:"Owner演示账号",level:"L3",systemRole:"operator",accountStatus:"active",ownerIdentity:true,autoUpgradeL2:false,
   registrationMode:"OPEN",levelApplication:null
  };
  const audit=window.MOHEN_ACCOUNT_AUDIT=[];
@@ -2389,6 +2397,7 @@ render();
   if($("accountStatusValue"))$("accountStatusValue").textContent=state.isAuthenticated?(statuses[state.accountStatus]||state.accountStatus):"未登录 · 无Account";
   if($("accountOwnerValue"))$("accountOwnerValue").textContent=state.ownerIdentity?"Owner最高治理身份":"无Owner治理身份";
   if($("accountPrincipalValue"))$("accountPrincipalValue").textContent=state.isAuthenticated?state.principalId:"未创建";
+  if($("accountAccountValue"))$("accountAccountValue").textContent=state.isAuthenticated?state.accountId:"未创建";
   if($("globalAccountName"))$("globalAccountName").textContent=state.isAuthenticated?state.displayName:"未登录访客";
   if($("globalAccountSummary"))$("globalAccountSummary").textContent="Principal、Account、L1/L2/L3、系统角色、账号状态和Owner治理身份相互独立。当前为本地演示，不代表真实认证、等级发放或授权。";
   if($("globalAccountButton"))$("globalAccountButton").textContent=!state.isAuthenticated?"访":state.ownerIdentity?"主":state.systemRole==="reviewer"?"审":state.systemRole==="operator"?"管":state.level==="L3"?"创":"用";
@@ -2396,6 +2405,7 @@ render();
   if($("accountStatusSelect")){$("accountStatusSelect").value=state.accountStatus||"active";$("accountStatusSelect").disabled=!state.isAuthenticated;}
   if($("accountRoleSelect")){$("accountRoleSelect").value=state.systemRole||"none";$("accountRoleSelect").disabled=!state.isAuthenticated;}
   if($("accountOwnerToggle"))$("accountOwnerToggle").checked=state.ownerIdentity;
+  if($("autoUpgradeL2")){$("autoUpgradeL2").checked=state.autoUpgradeL2;$("autoUpgradeL2").disabled=!state.ownerIdentity;}
   if($("registrationMode"))$("registrationMode").value=state.registrationMode;
   if($("inviteCodeField"))$("inviteCodeField").hidden=state.registrationMode!=="INVITE";
   if($("accountRegister"))$("accountRegister").hidden=state.isAuthenticated;
@@ -2425,6 +2435,7 @@ render();
  $("accountLevelSelect")?.addEventListener("change",e=>{state.level=e.target.value;state.levelApplication=null;addAudit("LEVEL_PREVIEW",state.level+"作为当前有效等级预览");updateAccount();});
  $("accountRoleSelect")?.addEventListener("change",e=>{const role=e.target.value;state.systemRole=role;if(window.setGlobalPreviewRole&&role!=="none")window.setGlobalPreviewRole(role);else updateAccount();addAudit("SYSTEM_ROLE_PREVIEW",role);});
  $("accountOwnerToggle")?.addEventListener("change",e=>{state.ownerIdentity=e.target.checked;addAudit("OWNER_IDENTITY_PREVIEW",state.ownerIdentity?"Owner身份启用":"Owner身份关闭");updateAccount();});
+ $("autoUpgradeL2")?.addEventListener("change",e=>{state.autoUpgradeL2=e.target.checked;addAudit("L1_L2_AUTO_POLICY_PREVIEW",state.autoUpgradeL2?"启用Owner预先批准的L1→L2规则":"关闭自动升级规则");updateAccount();});
  $("registrationMode")?.addEventListener("change",e=>{state.registrationMode=e.target.value;addAudit("REGISTRATION_MODE_PREVIEW",state.registrationMode);updateAccount();});
  $("levelApplyButton")?.addEventListener("click",()=>{
   if(!active()||!state.level||state.level==="L3")return;
@@ -2433,8 +2444,10 @@ render();
  });
  $("levelAgentCheck")?.addEventListener("click",()=>{
   if(!state.levelApplication||state.levelApplication.status!=="pending")return;
-  state.levelApplication.status="review_ready";state.levelApplication.check={result:"PASS_WITH_LIMITATIONS",checked_by:"MoHen Agent (SIMULATED)",note:"身份/账号状态/基础条件已整理；未授予等级或权限。"};
-  addAudit("LEVEL_PRECHECK",state.levelApplication.target+"前置检查完成，进入Owner待决策");updateAccount();
+  state.levelApplication.check={result:"PASS_WITH_LIMITATIONS",checked_by:"MoHen Agent (SIMULATED)",note:"身份/账号状态/基础条件已整理；未授予超出已批准策略的权限。"};
+  if(state.levelApplication.target==="L2"&&state.autoUpgradeL2&&state.ownerIdentity){state.level="L2";state.levelApplication.status="approved";state.levelApplication.approved_by="Owner预先批准的自动升级策略";addAudit("LEVEL_AUTO_APPROVED_BY_POLICY","L1→L2按Owner预先批准的明确规则自动生效");}
+  else{state.levelApplication.status="review_ready";addAudit("LEVEL_PRECHECK",state.levelApplication.target+"前置检查完成，进入Owner待决策");}
+  updateAccount();
  });
  $("levelOwnerApprove")?.addEventListener("click",()=>{
   if(!state.ownerIdentity||!state.levelApplication||state.levelApplication.status!=="review_ready")return;
@@ -2479,6 +2492,22 @@ render();
   return result;
  };
  $("agentClose")?.addEventListener("click",()=>{presentationMode="overlay";});
+ document.addEventListener("click",e=>{if(e.target.closest("[data-preview-role]"))window.setTimeout(updateAdminVisibility,0);});
+ function renderAdminPreview(){
+  const main=$("adMain"),heading=main?.querySelector("h2");
+  let panel=$("accountLevelAdminPreview");
+  if(heading?.textContent.trim()!=="用户与权限治理"){panel?.remove();return;}
+  if(!panel){panel=document.createElement("section");panel.id="accountLevelAdminPreview";panel.className="panel";main.appendChild(panel);}
+  panel.innerHTML='<div class="sect"><div><h3>当前体验账号 · 身份与等级组合</h3><p>与上方用户目录分开显示；用于核验Principal、Account、User Level、账号状态和治理授权是否被混为一谈。</p></div><span class="tag sim">SIMULATED</span></div><div class="account-axis-grid admin-account-axis"></div><p class="small" id="adminLevelApplicationLine"></p>';
+  const grid=panel.querySelector(".admin-account-axis");
+  const rows=[["Principal",state.isAuthenticated?state.principalId:"未创建"],["Account",state.isAuthenticated?state.accountId:"未创建"],["User Level",state.isAuthenticated?levelName():"访客无等级"],["Account Status",state.isAuthenticated?(statuses[state.accountStatus]||state.accountStatus):"未登录"],["System Role",state.isAuthenticated?(roles[state.systemRole]||state.systemRole):"无"],["Owner Governance Identity",state.ownerIdentity?"Owner":"无"]];
+  rows.forEach(row=>{const box=document.createElement("div"),small=document.createElement("small"),strong=document.createElement("strong");small.textContent=row[0];strong.textContent=row[1];box.append(small,strong);grid.appendChild(box);});
+  const app=state.levelApplication,line=panel.querySelector("#adminLevelApplicationLine");
+  line.textContent=app?"等级申请："+app.target+" · "+(app.status==="pending"?"待前置检查":app.status==="review_ready"?"待Owner审核":app.status==="approved"?"已批准":"未通过")+"。申请状态与当前有效等级分别记录。":"当前没有待处理的等级申请。";
+ }
+ const adMain=$("adMain");
+ if(adMain)new MutationObserver(renderAdminPreview).observe(adMain,{childList:true});
+ $("personalFrame")?.addEventListener("load",()=>{const frame=$("personalFrame");if(frame?.contentDocument?.body)frame.contentDocument.body.dataset.accountLevel=state.level||"visitor";});
  updateAccount();
  if(window.setGlobalPreviewRole)window.setGlobalPreviewRole("operator");
  state.systemRole="operator";state.ownerIdentity=true;state.level="L3";state.accountStatus="active";state.isAuthenticated=true;state.principalId="DEMO-OWNER-001";state.accountId="owner@example.invalid";state.displayName="Owner演示账号";updateAccount();
