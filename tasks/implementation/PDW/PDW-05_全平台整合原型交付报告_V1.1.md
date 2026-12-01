@@ -57,9 +57,9 @@
 - Governance Grant治理职责；
 - Account Status账号状态；
 - Owner Governance Identity最高治理身份；
-- 旧roles[]兼容字段。
+- 旧roles[]兼容字段（独立于正式Governance Grant）。
 
-治理职责预览沿用PDW-04正式模型：reviewer、asset_reviewer、operator、admin_daily、audit_reader。旧member/creator/operator/reviewer字段单独作为兼容字段展示，不再把旧creator等同于L3。
+治理职责预览沿用PDW-04正式Governance Grant模型：reviewer、asset_reviewer、operator、admin_daily、audit_reader。旧roles[]中的member/creator/operator/reviewer字段单独作为兼容字段展示，不再把旧creator等同于L3，也不把旧member等同于L1。Owner Governance Identity独立于User Level和Grant。
 
 ### 3.4 注册、等级申请与登录恢复
 
@@ -82,8 +82,9 @@
 
 - 未登录或账号状态不允许时，不能进入Studio；
 - L1不开放Studio；
-- L2可进入受限的轻量研究准备界面，记录项目目标、来源候选和待核线索的本地演示记录；
+- L2可进入受限的轻量研究准备界面，记录项目目标、来源候选和待核线索的本地演示记录；该界面提供独立的L2权限说明和本地研究准备记录入口，不展示正式D/L/G生产操作；
 - L2不能进入正式作品创作、修订版本、D/L/G生产链和交付；
+- L1→L2可在Owner预先批准的明确规则下自动升级，否则进入Owner审核；
 - L2申请L3并经Owner模拟批准后，正式Studio工作台才开放；
 - L3并不自动获得Admin治理权限或独立专业Gate资格。
 
