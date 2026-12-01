@@ -24,7 +24,7 @@
 - Owner原型效果验收：认可。五层交付材料、技术文件、工程映射、版本路径与验证边界：执行方自检PASS。
 - 浏览器真实运行/交互、多视口、触屏、键盘/屏幕阅读器、系统减少动态偏好运行时变化：NOT_RUN；真实EXP、Agent、账户/角色/权限及生产数据：NOT_RUN / OUT_OF_SCOPE。
 - 未修改HOME或其他业务页面代码、API、数据库、Schema、数据、RLS/权限、Agent Runtime、D/L/G、Runner/Registry、CI、部署或生产资格。
-- **下一步：** PDW-01已关闭；PDW-02现已正式关闭，PDW-03 EXP设计研究依赖已满足。HOME施工仍冻结；PDW-00至PDW-05全部签收后仍须阶段B统一工程交接审查及阶段C Owner明确施工授权。
+- **下一步：** PDW-01已关闭；PDW-02现已正式关闭，PDW-03 EXP设计研究依赖已满足。HOME施工仍冻结；PDW-00至PDW-06全部签收后仍须阶段B统一工程交接审查及阶段C Owner明确施工授权。
 
 ### PDW-02｜Studio工作空间重构与工程能力匹配
 
@@ -41,7 +41,7 @@
 - **工程边界：** 未修改Studio业务代码、API、数据库、Schema、RLS、Agent Runtime、D/L/G、Runner/Registry、Admin/WATCH业务实现、CI、部署或生产资格。
 - **正式关闭范围：** 仅表示Studio设计交付和工程交接准备完成；不授权Studio业务代码施工，不代表M5生产闭环通过。后续若工程映射要求改变已认可原型效果，必须退回本入口并提交Owner审核。
 
-### PDW-03—PDW-05
+### PDW-03—PDW-06
 
 - **PDW-03 EXP：** `CLOSED / R0_COMPLETE / R1_COMPLETE / R2_COMPLETE / R3_COMPLETE / R4_COMPLETE / R5_CLOSED / R6_COMPLETE / R7_COMPLETE / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。Owner已验收R5唯一原型效果；R6/R7技术合同、工程映射和五层交付由执行方全面自检通过（PASS_WITH_LIMITATIONS），不再要求Owner审阅技术文件。生产探索导演能力仍按NOT_IMPLEMENTED / NOT_VERIFIED / NOT_RUN保留，不代表生产通过。最新关闭记录见PDW-03入口§17.21及R6/R7报告§16。
 - **唯一正式入口：** [PDW-03 EXP正式入口](tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md)，最新状态与R6/R7结果见§17.20。
@@ -55,6 +55,7 @@
 - **PDW-03关闭批次工程边界（历史记录）：** 当时未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格，且未启动PDW-04/05；PDW-04随后已按PLAN顺序启动R0/R1，当前状态见下方PDW-04条目。
 - **PDW-04 Admin：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`。R5已由Owner签收，R6/R7已完成；唯一HTML Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`；R7报告 `tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`。真实浏览器按Owner裁决 `NOT_TESTED`；生产Admin工程未启动。正式入口§21为最终关闭回执。
 - **PDW-05个人空间：** `DESIGN_REVISION_COMPLETE / PROTOTYPE_V1.1_DELIVERED / STATIC_SOURCE_CHECK_PASS / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。R0/R1/R2已获Owner认可；本轮完整回读PDW-00至PDW-05正式成果，完成墨痕全局能力继承核验、L1/L2/L3 User Level与Governance Grant职责类型/状态/业务域范围、Project Membership、Account Status和Owner身份分离、注册/申请/审核/登录恢复及个人空间访问状态修订。唯一最新HTML：[PDW-05全平台整合原型V1.1](tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html)，Blob SHA `da0fe228dea58b0cd1b6a89664491666a08e49c5`，最新原型提交 `bc2f04f654273d22cb6326594ca30fa767d02696`。正式报告：[既有设计继承核验报告V0.1](tasks/implementation/PDW/PDW-05_既有设计继承核验报告_V0.1.md)、[正式设计修订V0.1](tasks/implementation/PDW/PDW-05_正式设计修订_全局墨痕继承与用户身份等级体系_V0.1.md)、[V1.1原型交付报告](tasks/implementation/PDW/PDW-05_全平台整合原型交付报告_V1.1.md)。V1.1保留六工作面；全局墨痕两种呈现模式、六情境和导航交接模拟；L2轻量研究准备与L3正式Studio门禁；Owner签发active且范围匹配的Grant后才开放相应Admin子工作区；个人空间登录/账号状态门。源码静态检查PASS；真实浏览器、多视口和点击检查均为 `BROWSER_NOT_TESTED`。原型所有Agent、Auth、等级、Grant、审核、交接和个人数据均为本地模拟。未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/CI/部署。**当前唯一下一步：Owner审核完整HTML原型V1.1；明确签收前不得进入工程映射或任何生产实施。**
+- **PDW-06 WATCH：** `PLANNED / NOT_STARTED`。已由施工计划PLAN V1.21 §6正式登记，定位为WATCH浏览与内容消费工作面完整继承设计；依赖PDW-05正式签收。研究范围、M5继承核验、KEEP/ADAPT/REPLACE/ADD/DEFER裁决、五层交付、全平台整合HTML原型及M5合同边界已写入施工计划；当前不得启动。
 
 ## 2. PDW统一施工阶段门与M5独立边界
 
@@ -92,7 +93,7 @@ PDW-05签收后，按PLAN V1.21 §6启动PDW-06；PDW-00至PDW-06全部签收后
 
 - [MAB工程全面审计报告 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_工程全面审计报告_20261126_V1.0.md)。
 - [MAB UI反向工程审计与产品完整性评估 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_UI反向工程审计与产品完整性评估_20261126_V1.0.md)。
-- [MAB施工计划 V1.19](tasks/implementation/MAB/PLAN.md)是唯一施工计划；tasks/implementation/MAB/progress.md记录追加式执行证据。
+- [MAB施工计划 V1.21](tasks/implementation/MAB/PLAN.md)是唯一施工计划；tasks/implementation/MAB/progress.md记录追加式执行证据。
 - 2026-11-28 Owner反馈后补强：修复全局导航事件绑定；移除顶部“体验轻提示”，将其归位为墨痕呈现状态；把墨痕状态分为呈现、交互、任务三个独立状态轴及用户控制偏好。最新原型与正式入口已更新，等待Owner复验；真实浏览器验收仍NOT_RUN。
 
 
