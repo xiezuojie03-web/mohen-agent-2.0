@@ -1295,3 +1295,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **同步与提交：** 先更新V1.1，再同步根目录CURRENT，最后追加本记录。V1.1提交 `7a93de2f2d6670ce14dff6ee167241b301aea6a9`；CURRENT提交 `87f34ff56f9644a151d22e69f4ba19b1dbb18b28`；本progress文件随后提交。
 - **执行边界：** 仅修改阶段B V1.1、根CURRENT和progress；PLAN V1.34、V1.0、PDW-00—06正式成果/R4、源码、测试、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署均未修改；未运行工程测试或生产验证。
 - **状态：** `B0_COMPLETE / BASELINE_LOCKED / OWNER_CONFIRMATION_REQUIRED`；B0补充自检PASS，等待Owner确认；B1 `NOT_STARTED`；阶段B整体未签署；阶段C `NOT_AUTHORIZED / NOT_STARTED`。
+
+
+- **最终措辞校准与回读：** 为避免“唯一整合表达”与“唯一最终整合基线”两种表述产生歧义，V1.1已将该小节标题和正文明确为“PDW-06 R4是唯一最终全平台整合基线”。随后从main回读V1.1、CURRENT、progress及PLAN：报告身份、四项PDW定义、逐包继承定位、R4唯一基线、统一Mapping规则、B0自检PASS、Owner确认门均核验；CURRENT/progress同步；PLAN Blob SHA仍为 `364a47896f199906c1722b11e44ed382faa6eb35`，未修改。
