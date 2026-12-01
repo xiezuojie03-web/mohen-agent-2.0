@@ -2378,10 +2378,24 @@ render();
   $("expOverlay")?.classList.add("open");
  }
  function updateAdminVisibility(){
-  const allowed=canAdmin();
+  const allowed=canAdmin(),owner=active()&&state.ownerIdentity;
+  const pages=owner?["overview","tasks","works","assets","users","quality","audit","runtime"]:(allowed?(grantPagesByScope[state.grantScope]||[]):[]);
   document.querySelectorAll("[data-admin-nav],[data-admin-account-nav]").forEach(el=>{
    el.hidden=!allowed;el.setAttribute("aria-hidden",allowed?"false":"true");
   });
+  document.querySelectorAll("#adNav [data-ad-ws]").forEach(el=>{
+   const visible=pages.includes(el.dataset.adWs);el.hidden=!visible;el.setAttribute("aria-hidden",visible?"false":"true");
+  });
+  if(document.body.dataset.surface==="admin"){
+   if(!allowed)window.setTimeout(()=>{if(!canAdmin()&&document.body.dataset.surface==="admin")window.nav?.("home");},0);
+   else{
+    const current=document.querySelector("#adNav [data-ad-ws].active");
+    if(current&&!pages.includes(current.dataset.adWs)){
+     const first=Array.from(document.querySelectorAll("#adNav [data-ad-ws]")).find(el=>el.dataset.adWs===pages[0]);
+     first?.click();
+    }
+   }
+  }
  }
  function updateStudioGate(){
   const gate=$("studioL2Gate");if(!gate)return;
