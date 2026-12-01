@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-01（阶段A前置基础工作保持既有完成状态；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B宏观统一工程审查报告V1.0已完成并作为历史成果继承，但工程施工图册增量尚未执行、阶段B整体未准出且未获Owner签署；本次PLAN V1.34阶段B成果文档治理修订状态为PLAN_DOCUMENT_GOVERNANCE_REVISED / OWNER_REVIEW_REQUIRED；阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；浏览器、多视口、键盘/读屏、触屏及生产数据库/RLS、Agent Runtime、E2E仍NOT_RUN；M5及个人数据安全HOLD继续有效）
+> 当前核验日期：2026-12-01（阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已按PLAN V1.34完成基线与继承锁定，阶段B唯一后续整合报告V1.1已创建并写入B0成果，等待Owner确认；B1尚未启动；阶段B整体未准出、未签署；阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；V1.0审查HEAD至当前main仅有24个提交且差异限于CURRENT/PLAN/progress/V1.0报告四个治理与报告文件，未发现生产源码、PDW设计文件或专业合同变更；浏览器、多视口、键盘/读屏、触屏、当前数据库/RLS、Agent Runtime及E2E仍NOT_RUN/NOT_VERIFIED；M5及个人数据安全HOLD继续有效）
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.34 §0、§6、§7；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。唯一main执行。总体路线为“阶段A→PDW-00—PDW-06→阶段B→阶段C”；阶段B/C详细任务分别见PLAN §7.1/§7.2。
@@ -76,16 +76,15 @@
 
 ## 4. 当前下一步唯一任务
 
-**当前唯一下一步：按PLAN V1.34 §7.1启动阶段B子阶段B0（启动与基线锁定）。** 本次PLAN结构修订不等于阶段B任务已启动；B0完成前不得进入B1。阶段B宏观审查V1.0继承有效，施工图册未执行，阶段B整体未准出/未签署；阶段C未授权。
+**当前唯一下一步：等待Owner确认B0准出；确认后方可启动PLAN V1.34 §7.1的B1｜全平台设计需求与既有工程能力逐项映射。**
 
-- PDW-00至PDW-06均已达到设计交接关闭状态；PDW-06最终状态：`CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED`。
-- 阶段B执行依据：`tasks/implementation/MAB/PLAN.md` V1.34 §7.1 B0—B5；成果文档治理依据§7.5。
-- PDW-06正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`（V0.8）。
-- PDW-06 R5最终报告：`tasks/implementation/PDW/PDW-06_R5_五层交付自检与正式收口报告_V0.1.md`。
-- 阶段B宏观审查范围与方法（已执行并继承）：以一个完整全平台产品为审查对象，按PDW-00全局底座→PDW-01至PDW-06递进继承关系开展一次统一审查，不做七包并列重审。以PDW-06 R4整合原型作为包含并优化PDW-00全局体验底座在内的唯一全平台整合基线；PDW-00至PDW-06各自最新最终签收成果仅承载专项细节与独有责任。M5及专业合同是必须遵守的业务/工程约束真源，不构成第三层产品设计基线。先建立精简权威资料/继承索引，再按需定向读取；只在冲突、证据缺口或关键依赖不明时回溯历史资料。源码依据既有映射定点核验，禁止无依据全仓库扫描。审查按全局底座、工作面职责、状态/导航、身份/数据/权限、生产发布合同、跨面协作六类关系组织；WATCH与M5合同一致性仍为强制检查点。
-- 阶段B宏观审查交付：已形成历史报告V1.0 [《墨痕全平台统一工程交接审查与实施基线》](tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.0.md)，包含统一架构/工程映射、KEEP/ADAPT/REPLACE/ADD/DEFER、C0—C6建议批次、R-01—R-13回归范围及宏观HOLD/DEFER责任。该报告不含本版要求的完整逐项工程施工图册，不能作为阶段B整体准出或阶段C自动启动依据。阶段B施工图册完成后，将在同一正式报告体系形成V1.1修订版；V1.0历史内容保持不变。
-- 阶段B宏观审查已完成，但阶段B整体未完成；施工图册增量未执行，Owner未签署，阶段C未授权。不得把PDW设计收口、宏观审查报告或本次PLAN修订视为生产代码施工授权或M5生产验收通过。
-
+- **B0正式状态：** `B0_COMPLETE / BASELINE_LOCKED / OWNER_CONFIRMATION_REQUIRED`。B0启动条件、PLAN/CURRENT/progress一致性、V1.0继承有效性、R4与PDW-00—PDW-06两层设计基线、当前main差异影响、工程合同边界及B1—B5工作入口均已核验。
+- **阶段B唯一后续整合总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`。V1.1已建立并写入B0基线与继承登记；V1.0保持只读，不覆盖、不改写。
+- **B0证据结论：** V1.0宏观审查HEAD `95c5bb00aaceef56c78eb8906acec4baad36b862`至当前main HEAD `c5558251d088766c08eace9da9e7398adf832ec1`领先24个提交、无落后；差异仅涉及CURRENT、PLAN、progress和V1.0报告四个治理/报告文件，未发现生产源码、PDW设计或专业合同变化。V1.0附录A E-01—E-26可在原证据范围内继承，不升级为当前运行PASS。
+- **设计权威：** PDW-06 R4是唯一全平台整合基线（Blob `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`）；PDW-00—PDW-06各自最新正式入口/关闭回执仅补充专项细节和独有责任；M5及D/L/G、身份权限、数据、Gate、Registry、Runner、权利/发布合同继续作为工程约束真源。
+- **附属文档：** B0未创建附属技术文档；证据登记可由V1.1总报告承载。后续B1—B4如形成大型Mapping矩阵或独立技术规格，再按PLAN §7.1.1登记。
+- **当前状态保护：** M5 H-01—H-16及D-01—D-03等HOLD/DEFER/NOT_RUN/NOT_VERIFIED继续有效；本次未修改生产代码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署。阶段B整体未签署；阶段C未授权。
+- **B1启动门：** Owner确认B0准出后，按PLAN V1.34 §7.1 B1启动；B1只做逐项设计—工程映射，不重新设计产品、不提前实施B2—B5裁决或施工图册。
 
 ## 5. 既有历史审计入口
 
