@@ -1200,3 +1200,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **继承与读取：** PDW-05 V1.1定位为R4继承链中的历史父版本，不再作为当前全平台主基线；PDW-00不再与R4并列。已由R4完整表达且未变化的内容不重复审查；专项成果只为细节、独有责任、工程映射、依赖和未关闭事项提供依据。
 - **入口同步：** PDW-06正式入口升级为V0.8，修正旧的“PDW-05 V1.1唯一主原型”表述，明确R4唯一整合基线和两层设计权威。CURRENT同步PLAN V1.30及入口V0.8。
 - **范围与门禁：** 不改变阶段A完成事实、阶段B/C准入准出、M5业务合同或工程授权边界；未启动阶段B，未授权阶段C，未修改生产代码/数据库/API/RLS/Agent/CI/部署。
+
+
+---
+
+## 2026-12-01｜阶段B全平台统一工程交接审查完成与唯一实施基线交付
+
+- **执行依据：** 启动/审查基线为PLAN V1.30 §0、§3.6、§6.1.1、§6.1.2；当前main审查HEAD为`95c5bb00aaceef56c78eb8906acec4baad36b862`。R4唯一全平台整合原型从main回读Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`，505,003 bytes。
+- **权威资料与继承：** 回读PLAN、CURRENT、progress、PDW-06 V0.8正式入口、R4交付报告、R5收口报告；定向读取PDW-00至PDW-05最新正式入口中的关闭状态、最终交付、工程映射和未关闭事项。确认PDW-00至PDW-06全部正式关闭；R4为唯一整合基线，PDW-00不另列并行全局基线，PDW-05 V1.1仅为历史父版本；M5及D/L/G、身份权限、数据合同作为约束真源，不作为第三层产品设计基线。
+- **工程定点核验：** 当前main源码定向核验根布局/GlobalNav、Studio页面/Workbench/项目API/WorkRevision API、EXP页面/Workbench/探索会话/ownership helper、Admin页面/Workbench/发布API、WATCH画廊/作品读取/进度API/媒资代理、publication与qualification逻辑、正式出版链、KALC/Agent能力/H1-H3/Engineering Handoff合同。无全仓库扫描。
+- **核心发现：** 根布局只装配GlobalNav，尚未装配唯一全局MohenHost、GlobalFooter和独立MobilePrimaryNav；Studio现有UI四阶段与PDW-02 U0—U4五阶段不一致；Admin现有九入口组织与PDW-04八工作区/四队列不一致；EXP Operator跨所有者读取由`canAccess`明确允许，个人私有数据开放前必须修正；个人空间服务尚未实现；WATCH API-081进度接口使用`listPublished`而非`listWatchEligible`，且watch_sessions迁移应用状态、进度单位/章节映射仍HOLD。
+- **M5状态保护：** P0云端独立G5资格链、Schema差异；P1连续Agent上下文/研究事件、作品编辑/恢复、10张私有Schema表RLS未启用及服务端Owner/Project作用域；API-081、watch_sessions迁移、章节/时码映射和同一真实作品端到端均保持HOLD/NOT_RUN。未改写M5合同，未解除任何HOLD。
+- **统一裁决：** 已形成KEEP/ADAPT/REPLACE/ADD/DEFER裁决；REPLACE仅限Studio四阶段UI、Admin九入口组织、WATCH局部呈现和根壳装配，不替换M5后端真源。形成C0—C6阶段C建议批次和R-01—R-13回归范围；所有HOLD/DEFER/NOT_RUN/NOT_VERIFIED均有责任归属与关闭条件。
+- **唯一正式交付：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.0.md`；最终Blob SHA `64b01b50255edba7cac434e76eb9da21cde87f37`。创建提交 `a8fb2fc1ba2524447392369465db498dfb356b53`，HOLD清单精度补充提交 `a2050c9f87a195d5d7074fe8c54a8b360e6ae715`。
+- **权威入口同步：** PLAN更新为V1.31，仅登记阶段B正式执行回执和报告路径，提交 `ad01bd0486b1bf68149bc25307e2ad7c2830e61c`，Blob `50c121f82b7c3289f35506f0a71f660cae5b413b`；CURRENT同步阶段B完成、Owner审阅等待及阶段C未授权，提交 `de188db19748ee200f02176ddbbfbace62e59150`，Blob `4e2f55a38f0d463059554901763a4f4d48f15253`。
+- **边界与验证：** 本轮仅读取源码/合同和写入阶段B交接文档；未运行单测、构建、CI、浏览器、数据库/RLS、Agent/Provider、HTTP/E2E；未修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/Runner/Registry/CI/部署；未执行生产迁移/发布。
+- **最终状态：** `STAGE_B_REVIEW_COMPLETE / HANDOFF_BASELINE_READY / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED / STAGE_C_NOT_AUTHORIZED`。阶段B完成后立即停止；等待Owner审阅并签署唯一实施基线，另行授权阶段C。
