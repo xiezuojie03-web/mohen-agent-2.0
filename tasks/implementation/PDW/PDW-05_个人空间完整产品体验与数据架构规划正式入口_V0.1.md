@@ -1,12 +1,12 @@
 # 墨痕 PDW-05｜个人空间完整产品体验与数据架构规划正式入口
 
 > 正式入口：PDW-05-20261130-01  
-> 当前版本：V0.7（PDW-05正式设计修订已完成；全平台整合原型V1.1已交付，等待Owner审核）  
-> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.20 §6  
+> 当前版本：V0.8（PDW-05 R4/R5已完成并正式关闭；V1.1已获Owner认可；工程映射与交接准备完成）  
+> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.21 §6  
 > 仓库：xiezuojie03-web/mohen-agent-2.0  
 > 分支：main  
-> 当前阶段：DESIGN_REVISION_COMPLETE / PROTOTYPE_V1.1_DELIVERED / STATIC_SOURCE_CHECK_PASS / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED  
-> 工作包状态：PDW-05_IN_PROGRESS（R0/R1/R2已完成并获Owner认可；R3及V1.0保留为历史交付；本轮完成既有成果继承核验、用户身份等级正式修订和全平台原型V1.1；等待Owner审核；工程映射及阶段B/C未启动）
+> 当前阶段：CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED  
+> 工作包状态：PDW-05已正式关闭；R0—R4完整交付并通过R5最终自检；V1.1为Owner认可的唯一原型基线；真实浏览器、数据库/RLS、Agent Runtime和生产端到端仍NOT_RUN；阶段B/C未启动
 
 ## 0. 文件职责与权威关系
 
@@ -189,7 +189,7 @@ Owner复验后确认第一次转义修复未解决“只显示全局底座”的
 
 ## 11. 正式设计修订与全平台整合原型V1.1（2026-12-01）
 
-**当前状态：** `DESIGN_REVISION_COMPLETE / PROTOTYPE_V1.1_DELIVERED / STATIC_SOURCE_CHECK_PASS / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。
+**V1.1交付时状态（历史快照）：** `DESIGN_REVISION_COMPLETE / PROTOTYPE_V1.1_DELIVERED / STATIC_SOURCE_CHECK_PASS / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。该历史停止点已由Owner明确认可V1.1及本轮R4/R5授权解除。
 
 ### 11.1 本轮必读与继承核验
 
