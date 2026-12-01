@@ -2328,7 +2328,7 @@ render();
  const state=window.MOHEN_ACCOUNT_STATE={
   simulationOnly:true,isAuthenticated:true,principalId:"DEMO-OWNER-001",accountId:"owner@example.invalid",
   displayName:"Owner演示账号",level:"L3",systemRole:"operator",accountStatus:"active",ownerIdentity:true,autoUpgradeL2:false,
-  registrationMode:"OPEN",levelApplication:null
+  registrationMode:"OPEN",levelApplication:null,lastAccountSnapshot:null
  };
  const audit=window.MOHEN_ACCOUNT_AUDIT=[];
  const levels={L1:"阅读者 Reader",L2:"探索者 Explorer",L3:"创作者 Creator"};
@@ -2336,6 +2336,10 @@ render();
  const statuses={pending_verification:"待验证 pending_verification",active:"正常 active",suspended:"暂停 suspended",disabled:"禁用 disabled",deletion_requested:"申请删除 deletion_requested",deleted_or_anonymized:"已删除/匿名化"};
  const addAudit=(action,detail)=>audit.unshift({at:new Date().toISOString(),action,detail,simulationOnly:true});
  const active=()=>state.isAuthenticated&&state.accountStatus==="active";
+ function saveSnapshot(){
+  if(!state.isAuthenticated)return;
+  state.lastAccountSnapshot={isAuthenticated:true,principalId:state.principalId,accountId:state.accountId,displayName:state.displayName,level:state.level,systemRole:state.systemRole,accountStatus:state.accountStatus,ownerIdentity:state.ownerIdentity,autoUpgradeL2:state.autoUpgradeL2,registrationMode:state.registrationMode,levelApplication:state.levelApplication?JSON.parse(JSON.stringify(state.levelApplication)):null};
+ }
  const canAdmin=()=>active()&&(state.ownerIdentity||["reviewer","operator"].includes(state.systemRole));
  const levelName=()=>state.level?state.level+" · "+levels[state.level]:"未注册";
  function setOverlay(title,message){
@@ -2411,7 +2415,7 @@ render();
   if($("accountRegister"))$("accountRegister").hidden=state.isAuthenticated;
   if($("accountLogout"))$("accountLogout").hidden=!state.isAuthenticated;
   if($("registrationMode"))$("registrationMode").disabled=!state.ownerIdentity;
-  updateApplication();updatePersonal();updateAdminVisibility();renderAdminPreview();window.setTimeout(updateAdminVisibility,0);
+  updateApplication();updatePersonal();updateAdminVisibility();renderAdminPreview();saveSnapshot();window.setTimeout(updateAdminVisibility,0);
  }
  function registerL1(){
   if(state.isAuthenticated)return;
@@ -2424,12 +2428,15 @@ render();
  $("accountRegister")?.addEventListener("click",registerL1);
  $("personalGateRegister")?.addEventListener("click",registerL1);
  $("personalGateLogin")?.addEventListener("click",()=>{
-  state.isAuthenticated=true;state.principalId="DEMO-USER-L1-001";state.accountId="reader@example.invalid";state.displayName="演示登录用户";state.level="L1";state.systemRole="member";state.accountStatus="active";state.ownerIdentity=false;
-  addAudit("LOGIN_RESTORE","模拟登录，恢复账号当前有效L1等级与个人空间入口");if(window.setGlobalPreviewRole)window.setGlobalPreviewRole("member");updateAccount();
+  const snap=state.lastAccountSnapshot;
+  if(snap&&["suspended","disabled","deletion_requested","deleted_or_anonymized"].includes(snap.accountStatus)){setOverlay("当前账号无法登录","账号状态为"+(statuses[snap.accountStatus]||snap.accountStatus)+"；请先由Owner完成恢复或申诉处理。");return;}
+  if(snap)Object.assign(state,JSON.parse(JSON.stringify(snap)),{isAuthenticated:true});
+  else{state.isAuthenticated=true;state.principalId="DEMO-USER-L1-001";state.accountId="reader@example.invalid";state.displayName="演示登录用户";state.level="L1";state.systemRole="member";state.accountStatus="active";state.ownerIdentity=false;}
+  addAudit("LOGIN_RESTORE","模拟登录，恢复原Principal、Account、有效等级、系统角色和账号状态");if(window.setGlobalPreviewRole&&state.systemRole!=="none")window.setGlobalPreviewRole(state.systemRole);updateAccount();
  });
  $("accountLogout")?.addEventListener("click",()=>{
-  state.isAuthenticated=false;state.principalId=null;state.accountId=null;state.displayName="未登录访客";state.level=null;state.systemRole="none";state.ownerIdentity=false;state.accountStatus=null;state.levelApplication=null;
-  addAudit("LOGOUT","清除本地演示身份与私有个人空间可见状态");updateAccount();
+  saveSnapshot();state.isAuthenticated=false;state.principalId=null;state.accountId=null;state.displayName="未登录访客";state.level=null;state.systemRole="none";state.ownerIdentity=false;state.accountStatus=null;state.levelApplication=null;
+  addAudit("LOGOUT","隐藏本地演示私有个人空间；保留内存中的演示账号快照供再次登录恢复");updateAccount();
  });
  $("accountStatusSelect")?.addEventListener("change",e=>{state.accountStatus=e.target.value;addAudit("ACCOUNT_STATUS_PREVIEW",state.accountStatus);updateAccount();});
  $("accountLevelSelect")?.addEventListener("change",e=>{state.level=e.target.value;state.levelApplication=null;addAudit("LEVEL_PREVIEW",state.level+"作为当前有效等级预览");updateAccount();});
