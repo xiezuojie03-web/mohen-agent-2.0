@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.21
+版本：V1.22
+
+本版更新（2026-12-01）：PDW-06 R0基线盘查完成，更新工作包状态、报告入口与Owner审阅停止点；不改变PDW-00至PDW-05既有签收，不改变M5合同及PDW阶段B/C门禁。
 
 本计划落实 MAB-ENG-01、MHKA-00—05 和经授权的专业合同。M5主线见§3.6 B/C/D，同一真实作品最终验收按§3.6 B；产品体验深化与设计工程衔接按§6 PDW-00→PDW-01→PDW-02→PDW-03→PDW-04→PDW-05→PDW-06的唯一顺序执行。
 
@@ -430,11 +432,14 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 ### PDW-06｜WATCH浏览与内容消费工作面完整继承设计
 
-**计划状态：** `PLANNED / NOT_STARTED`。本任务已正式纳入PDW施工路线，但当前仅完成任务定义与前置依赖登记；不得在PDW-05 Owner正式签收前启动研究、代码盘查、设计或原型制作。
+**当前状态：** **IN_PROGRESS / R0_COMPLETE / OWNER_REVIEW_REQUIRED**。Owner已于2026-12-01正式授权启动PDW-06。R0完整基线盘查已完成，正式报告见[PDW-06 R0报告](../PDW/PDW-06_R0_WATCH现状与全平台设计继承基线盘查报告_V0.1.md)。当前只完成R0，不代表WATCH产品体验架构、五层设计交付或全平台原型已完成；R1及后续阶段须在Owner审阅R0后继续。
 
-**依赖：** PDW-05 `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED`。不得提前启动；PDW-05正式收口后，按本计划唯一顺序进入。
+**依赖：** PDW-05 CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED，已于2026-12-01正式关闭，PDW-06启动前置条件满足。R0后暂停点为Owner审阅R0报告；未经审阅确认，不进入R1产品体验架构设计。
 
 **任务定位：** WATCH是“正式发布作品的观看/阅读/聆听/互动体验”核心模式，采用“WATCH作品体验舞台 + 全局墨痕”双组件组织形式。PDW-06负责产品体验设计、既有工程继承研究和完整设计交付；M5继续负责作品/修订真源、Admin发布治理、媒资权利、消费资格、撤权、服务端接口与运行合同。
+
+**R0基线盘查结论：** 当前main已有WATCH正式发布作品读取、精确修订与当前G5消费资格检查、私有原件图片代理、出处/依据呈现及撤权重新核验代码；但WatchGallery尚未接入API-081观看进度，收藏/关注和个人空间记录未接线，相关探索UI处于禁用状态，相关作品API仅按当前合格作品列表取前六件而非语义关系。API-081当前仅通过listPublished检查指针，未调用listWatchEligible复核当前G5；其会话隔离迁移文件明确标注为DESIGN TARGET / NOT APPLIED，数据库实际应用状态未验证。PDW-05 V1.1中的WATCH仍为本地模拟。详见R0报告；PDW-06不修订M5合同、不进行生产工程修复。
+
 
 **研究与设计范围：**
 1. 回读PDW-00至PDW-05正式成果、PDW-06相关上位合同，以及M5中WATCH页面、WatchGallery、消费API/服务、作品发布指针、WorkRevision、媒资代理/权限、阅读/播放进度、收藏/个人空间接线等当前main实现与测试证据；建立代码与合同的继承清单。

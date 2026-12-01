@@ -1064,3 +1064,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **正式索引：** PDW-05唯一入口已增加R4/R5交付和关闭回执；PLAN V1.21同步PDW-05关闭状态；CURRENT当前断点切换为PDW-06待启动；AGENTS仓库级PDW路线同步至PDW-06。
 - **PDW-06边界：** 当前保持 `PLANNED / NOT_STARTED`。本轮没有启动WATCH研究/设计或修改M5业务合同/生产代码。PDW-06须按PLAN §6正式启动，完成WATCH继承研究、KEEP/ADAPT/REPLACE/ADD/DEFER、五层设计交付及完整父壳原型；M5仍负责发布/权利/资格/撤权业务真源和服务实现。
 - **工程边界：** 本轮仅新增/修订设计交付与状态文档；未修改生产UI/API/数据库/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未执行真实浏览器、数据库或生产端到端测试。
+
+
+---
+
+## 2026-12-01｜PDW-06 R0 WATCH现状与全平台设计继承基线盘查
+
+- **正式授权：** Owner在新窗口正式授权启动PDW-06，明确第一阶段只做完整基线盘查，R0完成后提交Owner审阅；不得跳过盘查直接制作原型，不授权修改生产代码、数据库、API、RLS、权限或Agent Runtime。
+- **基线：** 仓库xiezuojie03-web/mohen-agent-2.0，main HEAD 6a9f2507a09415c59ff5ac2303cb0493cb53363e；PLAN V1.21；当前main combined status查询返回空statuses数组，不据此推断CI通过/失败。
+- **设计继承：** 回读PDW-00至PDW-05正式入口/交付成果、PDW-03 R6/R7、PDW-04 R7、PDW-05 R4/R5及各工作面认可HTML原型；PDW-05 V1.1 Blob SHA da0fe228dea58b0cd1b6a89664491666a08e49c5保持不变。
+- **WATCH代码：** 读取watch/page.tsx、WatchGallery.tsx、watch.css、GlobalNav、root layout、published/eligibility/detail/program/related/share/media/sessions API、publication/listWatchEligible/qualification/formal publication/rights SQL及watch_sessions迁移。
+- **M5合同：** 核验统一published_pointers、精确WorkRevision、Studio SubmissionSnapshot/独立编辑审核/精确发布/撤回、当前G5/consumer/purpose/scope/rights、私有原件代理及no-store边界；未改写M5合同。
+- **主要发现：** 当前WatchGallery为作品列表+章节阅读/图文舞台；相关探索按钮禁用；related API仅返回其他合格作品前六件；share只传work_id而WatchGallery不读取查询参数；API-081存在但未接入WatchGallery；收藏/关注/个人空间消费记录未形成真实API/UI闭环；全局墨痕生产宿主未在当前根布局/WatchGallery中得到接线证据。
+- **M5工程HOLD：** API-081当前仅以listPublished检查发布指针，未通过listWatchEligible复核当前G5；watch_sessions修订隔离迁移头部标记DESIGN TARGET / NOT APPLIED，实际数据库应用状态未验证。问题已登记M5责任，不在PDW-06修改。
+- **验证分类：** verify-5m.json为2026-11-12 local-mohen_dev + localhost:3210单作品隔离验证，包含G0—G5/G5-watch、撤权即时拒绝和重新签发恢复；不等于生产验证。现有单测/E2E/隔离脚本均逐项标明模拟、隔离或待运行边界。
+- **正式报告：** tasks/implementation/PDW/PDW-06_R0_WATCH现状与全平台设计继承基线盘查报告_V0.1.md。
+- **计划同步：** PLAN由V1.21更新为V1.22，PDW-06状态更新为IN_PROGRESS / R0_COMPLETE / OWNER_REVIEW_REQUIRED；CURRENT更新唯一当前断点；progress追加本记录；AGENTS未修改（仓库级执行规则未变化）。
+- **边界：** 本轮未修改任何生产UI/API/数据库/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未执行浏览器、真实数据库或生产端到端测试；未制作WATCH原型。
+- **停止点：** R0_COMPLETE / OWNER_REVIEW_REQUIRED。等待Owner审阅R0；未经确认不进入R1产品体验架构设计。
