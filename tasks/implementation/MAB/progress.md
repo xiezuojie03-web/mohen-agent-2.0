@@ -1012,3 +1012,23 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **提交：** `2bf762b07b20f81101ede94ae28d7ce066e17307`；**HTML Blob：** `43daea7d1b0df8ca87aa2873a14a9fef3ea61a8b`。
 - **静态检查：** 4段父壳脚本语法解析全部PASS；六工作面DOM容器、导航分支、iframe装载及交互入口存在。
 - **浏览器验收：** `BROWSER_NOT_TESTED`；真实渲染、交互和多视口仍未验证。状态为 `PROTOTYPE_REPAIRED / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。
+
+
+## 2026-12-01｜PDW-05正式设计修订：全局墨痕继承核验、用户身份等级体系与V1.1整合原型
+
+- **授权任务：** 按Owner完整执行指令，先回读PDW-00至PDW-05正式成果及V1.0实际源码，再完成继承追踪、正式设计修订、全平台HTML V1.1和静态自检；最终停止在Owner原型审核，不进入工程衔接。
+- **原始成果回读：** PDW-00正式入口§2.2/§3.3/§9.2/§9.3/§9.5；PDW-01 HOME发现情境；PDW-02 Studio Project/Root与全局墨痕；PDW-03 EXP舞台/全局墨痕/ContextEnvelope；PDW-04 R3用户等级/治理Grant/账号状态/注册审核；PDW-05 R0/R1/R2/R3及第二阶段全局底座；V1.0实际HTML源码。未以对话摘要或CURRENT替代原始文件。
+- **继承核验结论：** V1.0已经具备唯一全局墨痕宿主、六工作面情境夹具、工作面路由情境同步、手动ContextEnvelope、个人空间五区和Admin工作面。实际缺口是Dock模式不能跨六工作面保持、停靠布局未覆盖WATCH/Admin/个人空间、无宽度调节、普通导航未自动形成Envelope、情境控件拥挤、身份/等级/账号状态不完整。
+- **正式冲突裁决：** PDW-05 R1/R2“不新增通用XP/账户等级”与PDW-04 R3 §28—29正式L1/L2/L3 User Level模型作概念区分。正式采用User Level产品能力等级，不新增XP；Governance Grant、Project Membership、Account Status、Owner Governance Identity和旧roles[]兼容字段独立。
+- **正式报告1：** tasks/implementation/PDW/PDW-05_既有设计继承核验报告_V0.1.md；提交 `ce5ba13e644440ba62c53678b8475d6a13170242`。
+- **正式报告2：** tasks/implementation/PDW/PDW-05_正式设计修订_全局墨痕继承与用户身份等级体系_V0.1.md；提交 `16cc70370b27894b7d3aa6cbac0c564d22243f36`。
+- **唯一HTML原型：** tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html；Blob SHA `b2343fb6e2a232434c35065d56cadbcdb718eb8f`；最新原型提交 `0e6e16839f2926702b0602834371599b1b8a1a7f`。
+- **V1.1修订：** 六工作面统一墨痕停靠/工作面主导两种呈现、320—520px宽度调节、导航后模式保持、紧凑情境控件、导航自动Envelope模拟；Principal/Account/User Level/Governance Grant/Account Status/Owner/legacy roles[]分离；OPEN/INVITE/CLOSED注册、等级申请、Agent前置检查、Owner批准/拒绝、L1→L2预先批准规则、L2轻量研究准备、L3正式Studio门禁、个人空间登录与状态访问门、Admin身份等级预览。
+- **静态自检：** 五段内联JavaScript语法解析PASS；外层HTML标签栈归零；158个外层DOM ID、无重复；六工作面容器存在；唯一全局墨痕宿主；六工作面Dock CSS；六情境；自动Envelope；身份/等级/Grant/账号状态；注册与申请；L2研究准备/L3门禁；个人空间访问门；Admin预览；新增运行脚本未引入生产API调用。完整结果见V1.1交付报告。
+- **正式报告3：** tasks/implementation/PDW/PDW-05_全平台整合原型交付报告_V1.1.md；最终更新提交 `326059b91dc0971517111bb0c21df0b2a5d3399f`。
+- **正式入口：** PDW-05入口更新至V0.7；提交 `1feed95dadf131ae440fe2805b25ba697750f601`。
+- **施工计划：** PLAN更新至V1.20，PDW-05当前停止点明确为Owner审核V1.1；提交 `3e752205ffeadaf7c8763921dba352b7af9e9ea9`。
+- **CURRENT：** 当前唯一断点更新为Owner审核V1.1；提交 `5a8acfbdcfd87b7bed00ba045c5fcae503987aa3`。
+- **浏览器/多视口：** BROWSER_NOT_TESTED。浏览器自动化服务因钱包余额不足（-$0.04）未能启动；本轮未实际执行浏览器渲染/点击。源码静态检查不冒充浏览器PASS。
+- **工程边界：** 未修改生产UI/API/数据库/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未建立临时分支、ZIP或并行权威文档。
+- **最终状态：** `DESIGN_REVISION_COMPLETE / PROTOTYPE_V1.1_DELIVERED / STATIC_SOURCE_CHECK_PASS / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。Owner签收前不进入工程映射、数据库、接口、权限/RLS或生产代码施工。
