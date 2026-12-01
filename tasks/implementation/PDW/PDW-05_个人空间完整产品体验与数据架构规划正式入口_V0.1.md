@@ -1,18 +1,18 @@
 # 墨痕 PDW-05｜个人空间完整产品体验与数据架构规划正式入口
 
 > 正式入口：PDW-05-20261130-01  
-> 当前版本：V0.6（R3全平台整合原型V1.0已交付，等待Owner集中审核）  
-> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6  
+> 当前版本：V0.7（PDW-05正式设计修订已完成；全平台整合原型V1.1已交付，等待Owner审核）  
+> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.20 §6  
 > 仓库：xiezuojie03-web/mohen-agent-2.0  
 > 分支：main  
 > 当前阶段：FULL_PLATFORM_PROTOTYPE_DELIVERED / STATIC_STRUCTURE_CHECK_COMPLETE / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED  
-> 工作包状态：PDW-05_IN_PROGRESS（R0/R1/R2已完成并获Owner认可；R3全平台整合原型V1.0已交付，等待Owner集中审核；工程映射及阶段B/C未启动）
+> 工作包状态：PDW-05_IN_PROGRESS（R0/R1/R2已完成并获Owner认可；R3及V1.0保留为历史交付；本轮完成既有成果继承核验、用户身份等级正式修订和全平台原型V1.1；等待Owner审核；工程映射及阶段B/C未启动）
 
 ## 0. 文件职责与权威关系
 
 本文件是PDW-05正式状态入口与成果索引，不复制施工计划或完整任务报告。
 
-- 施工顺序、五层交付和阶段A/B/C门禁：唯一服从PLAN V1.19 §6。
+- 施工顺序、五层交付和阶段A/B/C门禁：唯一服从PLAN V1.20 §6。
 - Owner本工作包授权与执行边界：以Owner在PDW-05窗口发出的正式指令为准。
 - R0现状盘查：见本入口第1节链接的R0报告。
 - R1产品体验架构：见本入口第2节链接的R1报告。
@@ -23,7 +23,7 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 
 ## 1. 权威基线
 
-- PLAN：tasks/implementation/MAB/PLAN.md V1.19 §6。
+- PLAN：tasks/implementation/MAB/PLAN.md V1.20 §6。
 - PDW-00：全平台统一体验底座，正式入口V0.9，OWNER_APPROVED。
 - PDW-01：HOME继承性完善，正式入口V1.5，CLOSED / OWNER_APPROVED。
 - PDW-02：Studio工作空间重构，正式入口V1.1，CLOSED / OWNER_APPROVED。
@@ -53,7 +53,7 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 
 - 正式报告：tasks/implementation/PDW/PDW-05_R1_个人空间产品体验架构设计报告_V0.1.md
 - 报告提交：98eb4c886a5db834962aa6773377f5978d274771
-- 执行基线：main启动HEAD dd369342c1203ecd6fbf049107910ae54aafea7b；施工计划PLAN V1.19。
+- 执行基线：main启动HEAD dd369342c1203ecd6fbf049107910ae54aafea7b；施工计划PLAN V1.20。
 - 主要结论：个人空间定位为“用户在墨痕中的个人探索世界”，以“兴趣脉络—继续体验—探索成长”三条主轴组织；三者通过个人体验循环相互连接。
 - 交付覆盖：产品定位、兴趣线索分层及用户控制、跨模块体验恢复、探索成长与游戏化机制评估、五区信息架构、HOME/EXP/WATCH/Studio/Admin关系、全局墨痕协作、角色/权限映射、10条用户旅程、响应式原则、现有差距和R2建议。
 - 游戏化建议：采用用户主导、可分叉/暂停的个人探索旅程和成果回顾；暂缓通用XP/账户等级；不采用签到、连续登录惩罚、排行榜、虚假稀缺和使用时长任务。
@@ -73,16 +73,16 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 
 ## 4. R2交付与后续阶段
 
-- **R2状态：** R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING。
+- **R2状态：** R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_ACCEPTED / R3_AUTHORIZED。
 - **R2正式报告：** [PDW-05 R2个人空间交互模型与数据对象边界设计报告V0.1](PDW-05_R2_个人空间交互模型与数据对象边界设计报告_V0.1.md)。
 - **R2启动main HEAD：** 40adb90b8035f9e5b12caa93733ce32ff7c1510a。
 - **R2报告创建提交：** b9af7d4dc48ff293f73ba83a3a2a271c349d587c。
 - **主要交付：** 五区交互模型；兴趣线索/主题/关系生命周期；跨模块恢复与Checkpoint；个人探索旅程/阶段/成就；资料、隐私、Agent授权；A—H八类数据对象目录；跨模块关系图；角色与Agent权限矩阵；九类核心状态机；异常、失败和恢复规则；当前main工程路径与差距映射。
 - **关键安全发现：** EXP现有canAccess允许Operator跨所有者读取会话；个人空间不得继承此默认访问方式。WATCH服务端进度API存在，但WatchGallery调用接线未确认。均登记为后续工程映射事项，本轮未改代码。
 - **自检：** R2主体设计PASS_WITH_LIMITATIONS；限制为数据库/RLS、浏览器、Agent Runtime、跨模块恢复和生产端到端未运行验证。
-- **Owner待决：** 无阻断R2主体完成的即时决策项；报告列出四项建议审核关注点。
+- **Owner决策：** Owner已审核认可R2主体设计并授权启动R3；报告所列四项为后续实现映射关注点，不构成当前阻断。
 - **下一阶段建议：** 个人空间视觉信息表达与唯一可操作HTML原型制作；覆盖关键正常/空/异常/权限/恢复状态。原型完成后由Owner审核，再进入设计—工程映射与五层整合。
-- **停止点：** R2完成后停止，等待Owner审核和授权。不得自动启动后续阶段、阶段B或阶段C。
+- **历史停止点：** R2交付后曾等待Owner审核；Owner审核通过并授权R3后，该停止点解除。不得据此自动启动阶段B或阶段C。
 
 ## 5. R1自检结果（历史）
 
@@ -104,7 +104,7 @@ PDW-05负责个人空间产品体验、个人数据与知识组织规划、关�
 - R2正式报告：tasks/implementation/PDW/PDW-05_R2_个人空间交互模型与数据对象边界设计报告_V0.1.md。
 - 报告创建提交：b9af7d4dc48ff293f73ba83a3a2a271c349d587c。
 - R2范围：交互模型与数据对象边界设计；不含HTML原型、详细Schema/API/RLS、生产代码或数据变更。
-- 当前停止状态：R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING；等待Owner审核，不自动进入下一阶段。
+- 当前停止状态：R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_ACCEPTED / R3_AUTHORIZED；等待Owner审核，不自动进入下一阶段。
 
 
 ## 7. R3视觉信息表达与HTML交互原型交付（2026-12-01）
@@ -185,3 +185,42 @@ Owner复验后确认第一次转义修复未解决“只显示全局底座”的
 - 静态检查：父壳4段JavaScript全部通过语法解析；六工作面容器均在父壳DOM中；WATCH/个人空间导航与iframe装载入口存在。
 - 浏览器实际渲染与多视口验收：仍为 `BROWSER_NOT_TESTED`。
 - 当前状态：`PROTOTYPE_REPAIRED / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。Owner审核通过前，不进入工程衔接。
+
+
+## 11. 正式设计修订与全平台整合原型V1.1（2026-12-01）
+
+**当前状态：** `DESIGN_REVISION_COMPLETE / PROTOTYPE_V1.1_DELIVERED / STATIC_SOURCE_CHECK_PASS / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。
+
+### 11.1 本轮必读与继承核验
+
+- **正式继承核验报告：** [PDW-05既有设计继承核验报告V0.1](PDW-05_既有设计继承核验报告_V0.1.md)。
+- 本轮逐项回读PDW-00至PDW-05正式成果，重点追溯PDW-00 §2.2、§3.3、§9.2、§9.3、§9.5，以及PDW-01 HOME发现情境、PDW-02 Studio项目情境、PDW-03 EXP双组件与ContextEnvelope、PDW-04治理模型、PDW-05 R0—R3和第二阶段墨痕恢复成果。
+- 已回读V1.0实际HTML源码，不以对话摘要或CURRENT简述代替原始设计。
+- 核验结论：V1.0已具备唯一全局墨痕宿主、六情境夹具、工作面路由情境同步、手动ContextEnvelope、个人空间五区和Admin工作面；本轮修复的是停靠模式跨工作面保持、自动导航交接演示、情境控件表达和身份等级状态缺口，不把既有能力描述为本轮新增。
+
+### 11.2 正式设计修订成果
+
+- **正式设计修订：** [PDW-05全局墨痕继承与用户身份等级体系V0.1](PDW-05_正式设计修订_全局墨痕继承与用户身份等级体系_V0.1.md)。
+- 继承统一墨痕主体、全局视野优先、六工作面局部情境、最小ContextEnvelope、用户控制与权限重新核验。
+- 明确工作面主导与全局墨痕并列停靠两种呈现；停靠是全局面板的可选呈现方式，不改变HOME/Admin/个人空间的主信息架构，也不改变EXP/Studio/WATCH既有双组件职责。
+- 正式采用PDW-04 User Level L1/L2/L3产品能力等级，不新增XP/游戏等级；Governance Grant、Project Membership、Account Status、Owner身份、旧roles[]兼容字段和个人空间数据分别处理。
+- 明确OPEN/INVITE/CLOSED注册、L1默认、等级申请、Agent前置检查、Owner审核/预先批准规则、登录恢复及账号状态门。
+- L2可进行受限的轻量研究准备与项目材料整理；L3开放正式Studio创作、作品修订和交付准备；Admin治理权限不由User Level自动获得。
+
+### 11.3 V1.1唯一HTML原型
+
+- **唯一原型：** [墨痕PDW-05全平台整合原型V1.1](prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html)。
+- **Blob SHA：** `b2343fb6e2a232434c35065d56cadbcdb718eb8f`。
+- **原型最新修订提交：** `0e6e16839f2926702b0602834371599b1b8a1a7f`。
+- **正式交付报告：** [PDW-05全平台整合原型交付报告V1.1](PDW-05_全平台整合原型交付报告_V1.1.md)。
+- **原型覆盖：** HOME、EXP、Studio、WATCH、Admin、个人空间六个工作面；统一全局墨痕；两种呈现模式；六情境；跨工作面Envelope导航交接；Principal/Account/User Level/Governance Grant/Account Status/Owner身份；注册和等级申请；L2研究准备与L3正式Studio门禁；个人空间登录访问门和成长表达。
+- **模拟边界：** 原型不连接真实Agent、Auth、数据库、RLS、治理Grant服务、M5发布消费服务或生产权限。所有账号、等级、交接、审核和个人数据均为本地模拟。
+
+### 11.4 自检与停止点
+
+- 源码静态检查：五段可执行内联脚本语法解析PASS；外层HTML标签栈闭合PASS；外层DOM ID唯一性PASS；六工作面容器、唯一全局墨痕宿主、停靠适配、情境、等级申请、Admin Grant和个人空间访问门PASS。
+- 交互路径：已核对事件处理器和状态流源码；真实浏览器点击尚未执行，不标记运行PASS。
+- 多视口：响应式CSS与窄屏回退规则存在；桌面/平板/手机真实渲染仍为BROWSER_NOT_TESTED。
+- 浏览器：自动化服务未能启动（钱包余额不足-$0.04），未实际执行；真实浏览器、控制台、键盘/触屏验收均为BROWSER_NOT_TESTED。
+- 生产工程：未修改生产UI/API/数据库/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署。
+- **唯一停止点：** 等待Owner审核完整HTML原型V1.1。Owner明确签收之前，不得进入工程架构映射、数据库设计、接口设计、权限/RLS设计或生产代码修改。
