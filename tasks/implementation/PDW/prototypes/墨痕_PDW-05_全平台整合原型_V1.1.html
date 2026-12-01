@@ -958,6 +958,22 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
 @media(max-width:600px){#personalFrame{height:calc(100% - 82px)}.personal-access-gate{top:82px}}
 #accountLevelAdminPreview{margin-top:12px}
 #accountLevelAdminPreview .account-axis-grid{margin-bottom:8px}
+</style><style id="pdw05-v11-studio-level-gate">
+#studioL2Gate{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(244,247,242,.96);backdrop-filter:blur(7px)}
+#studioL2Gate[hidden]{display:none!important}
+.studio-level-gate-card{width:min(700px,100%);max-height:88%;overflow:auto;border:1px solid #d9e5db;border-radius:20px;background:#fffefa;padding:clamp(22px,4vw,38px);box-shadow:0 20px 70px #193e3518}
+.studio-level-gate-card>small:first-child{font-size:9px;letter-spacing:.14em;color:#829187}
+.studio-level-gate-card h2{font:600 clamp(24px,3vw,34px)/1.25 var(--serif);color:#254641;margin:12px 0}
+.studio-level-gate-card p{font-size:13px;line-height:1.8;color:#687c72}
+.studio-l2-capabilities{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.studio-l2-capabilities span{border:1px solid #d9e5db;border-radius:20px;background:#f5f8f4;color:#47675b;padding:7px 10px;font-size:10px}
+.studio-l2-capabilities .locked{background:#faf8f4;color:#8a8173;border-style:dashed}
+.studio-level-gate-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.studio-level-gate-actions button{border:1px solid #d2e0d6;border-radius:20px;background:#f5f8f4;color:#3e6255;padding:10px 14px;font-size:11px}
+.studio-level-gate-actions button:first-child{background:#2c665e;border-color:#2c665e;color:white}
+.studio-l2-prep-log{border-top:1px solid #e4ebe4;padding-top:10px;color:#62796e;font-size:10px;line-height:1.7}
+.studio-l2-prep-log small{color:#7b8b82}
+.studio-level-gate-foot{display:block;margin-top:14px;font-size:9px;color:#8a968e}
 </style></head><body data-surface="home">
 <div class="shell">
 <header class="global-header">
@@ -1035,6 +1051,7 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
 
 
 <section id="studioWorkspace" aria-label="Studio研究与创作工作空间">
+ <div id="studioL2Gate" class="studio-level-gate" hidden><div class="studio-level-gate-card"><small>STUDIO ACCESS · USER LEVEL</small><h2 id="studioLevelGateTitle">L2 · 探索者</h2><p id="studioLevelGateText">当前等级仅开放授权范围内的轻量研究准备与项目材料整理；正式作品创作、修订版本和交付链需要L3。</p><div class="studio-l2-capabilities"><span>可用：项目目标整理</span><span>可用：来源与材料登记</span><span>可用：研究问题与线索笔记</span><span class="locked">需L3：正式创作与版本</span><span class="locked">需L3：投稿与交付</span></div><div class="studio-level-gate-actions"><button type="button" id="studioL2CreatePrep">新增研究准备记录</button><button type="button" id="studioL2ApplyL3">申请L3创作者等级</button><button type="button" id="studioL2BackExplore">返回EXP探索</button></div><div id="studioL2PrepLog" class="studio-l2-prep-log"><small>本地研究准备记录 · 暂无记录</small></div><small class="studio-level-gate-foot">SIMULATED · 轻量研究准备为本地演示，不创建真实项目资产；正式生产权限仍由服务端授权。</small></div></div>
  <div class="p2-wrap">
   <header class="p2-head">
    <div class="p2-brand">
@@ -2358,6 +2375,15 @@ render();
    el.hidden=!allowed;el.setAttribute("aria-hidden",allowed?"false":"true");
   });
  }
+ function updateStudioGate(){
+  const gate=$("studioL2Gate");if(!gate)return;
+  const full=active()&&state.level==="L3";gate.hidden=full;
+  if($("studioLevelGateTitle"))$("studioLevelGateTitle").textContent=!active()?"账号状态受限":state.level==="L2"?"L2 · 探索者":"当前等级："+(state.level||"访客");
+  if($("studioLevelGateText"))$("studioLevelGateText").textContent=!active()?"当前账号尚未满足Studio访问条件；请先完成验证或恢复账号状态。":state.level==="L2"?"当前等级开放授权范围内的轻量研究准备与项目材料整理；正式作品创作、修订版本、D/L/G生产链和交付需要L3。申请中的L3不会提前生效。":"L1不开放Studio工作面。可继续使用公开发现、探索和观看；如需项目研究准备，先申请L2。";
+  if($("studioL2CreatePrep"))$("studioL2CreatePrep").disabled=!active()||state.level!=="L2";
+  if($("studioL2ApplyL3"))$("studioL2ApplyL3").hidden=state.level!=="L2";
+  if($("studioL2BackExplore"))$("studioL2BackExplore").hidden=!active()||state.level!=="L2";
+ }
  function updatePersonal(){
   const frame=$("personalFrame"),gate=$("personalAccessGate");
   const canRead=active();
@@ -2422,7 +2448,7 @@ render();
   if($("accountRegister"))$("accountRegister").hidden=state.isAuthenticated;
   if($("accountLogout"))$("accountLogout").hidden=!state.isAuthenticated;
   if($("registrationMode"))$("registrationMode").disabled=!state.ownerIdentity;
-  updateApplication();updatePersonal();updateAdminVisibility();renderAdminPreview();saveSnapshot();window.setTimeout(updateAdminVisibility,0);
+  updateApplication();updatePersonal();updateStudioGate();updateAdminVisibility();renderAdminPreview();saveSnapshot();window.setTimeout(updateAdminVisibility,0);
  }
  function registerL1(){
   if(state.isAuthenticated)return;
@@ -2493,19 +2519,29 @@ render();
  const oldNav=window.nav;
  if(oldNav)window.nav=function(target,query=""){
   if(target==="admin"&&!canAdmin()){setOverlay("需要治理授权","Admin只向当前Owner或具有有效Reviewer/Operator治理职责的账号开放。普通用户等级不自动获得治理权限。");return;}
-  if(target==="studio"&&(!active()||state.level!=="L3")){
-   const why=!state.isAuthenticated?"请先登录并注册":state.level==="L2"?"L2可进行授权范围内的研究整理；正式Studio创作、版本管理与投稿入口由L3开放。":"正式Studio创作入口需要L3创作者等级。";
+  if(target==="studio"&&(!active()||!state.level||state.level==="L1")){
+   const why=!state.isAuthenticated?"请先登录并注册":!active()?"当前账号状态尚未允许进入Studio。":"L1可使用公开发现、探索与观看；Studio轻量研究准备从L2开放，正式创作与版本交付从L3开放。";
    setOverlay("当前等级尚未开放Studio",why+"申请中的等级不会提前生效。");return;
   }
   const from=window.MOHEN_GLOBAL_STATE?.activeSurface||document.body.dataset.surface||"home";
   const wasOpen=$("agentPanel")?.classList.contains("open"),mode=presentationMode;
   recordHandoff(from,target);
   const result=oldNav(target,query);
+  if(target==="studio")updateStudioGate();
   if(mode==="docked")window.setAgentPanelPresentation?.("docked");
   else if(mode==="floating"&&wasOpen)window.setAgentPanelPresentation?.("floating");
   else if(mode==="overlay"&&wasOpen)$("agentPanel")?.classList.add("open");
   return result;
  };
+ $("studioL2CreatePrep")?.addEventListener("click",()=>{
+  if(!active()||state.level!=="L2")return;
+  const logs=window.MOHEN_L2_PREP_LOG||(window.MOHEN_L2_PREP_LOG=[]);
+  logs.unshift({at:new Date().toISOString(),title:"研究准备记录",detail:"已整理当前项目目标、来源候选与待核线索（本地模拟）"});
+  addAudit("L2_RESEARCH_PREP_CREATED","创建一条轻量研究准备记录，不进入正式D/L/G生产链。");
+  const host=$("studioL2PrepLog");if(host)host.innerHTML="<strong>本地研究准备记录 · "+logs.length+"条</strong>"+logs.slice(0,4).map(x=>"<p>"+new Date(x.at).toLocaleString()+" · "+x.title+"<br>"+x.detail+"</p>").join("");
+ });
+ $("studioL2ApplyL3")?.addEventListener("click",()=>{$("levelApplyButton")?.click();$("globalAccountMenu")?.classList.add("open");});
+ $("studioL2BackExplore")?.addEventListener("click",()=>window.nav?.("explore"));
  $("agentClose")?.addEventListener("click",()=>{presentationMode="overlay";});
  document.addEventListener("click",e=>{if(e.target.closest("[data-preview-role]"))window.setTimeout(updateAdminVisibility,0);});
  function renderAdminPreview(){
