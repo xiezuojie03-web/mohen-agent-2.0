@@ -174,6 +174,14 @@ R3全部正式交付物统一以GitHub main为唯一归档位置。以下Raw链�
 
 
 
-### V1.0整合故障修复补记（2026-12-01）
+### V1.0整合故障诊断与结构性修复补记（2026-12-01）
 
-Owner报告整合HTML只显示全局底座。已回读源文件并定位：HOME嵌入字符串中未转义的 `</script>` 提前终止父壳脚本，导致后续srcdoc装载及工作面初始化未执行。现已修复为 `<\/script>` 并提交main：`2275219fb31f928fb7035b78c52dac544287c463`；修复后HTML Blob SHA：`5f240f5838586b989fe6d9bf64a70ee9dcdeb2e5`。浏览器自动化因工具账户余额不足未启动，修复后的真实浏览器验证仍未完成。状态继续保持 `OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`；Owner应使用最新main文件复验，不得以静态修复替代浏览器验收。
+Owner复验后确认第一次转义修复未解决“只显示全局底座”的问题。第二次完整脚本解析确认真实根因：WATCH与个人空间HTML/运行代码被错误插入HOME的 `homeSource` JavaScript字符串，未转义双引号导致父壳主脚本语法错误，初始化无法执行。
+
+现已以通过语法检查的PDW-05 R3第二阶段底座重建父壳结构：WATCH与个人空间HTML移入父壳主DOM，样式移入head，个人空间R3 iframe及WATCH/跨工作面运行逻辑作为独立父壳脚本装载；保留HOME、EXP、Studio、Admin和全局墨痕情境。当前HTML路径不变。
+
+- 结构性修复提交：`2bf762b07b20f81101ede94ae28d7ce066e17307`
+- 当前HTML Blob SHA：`43daea7d1b0df8ca87aa2873a14a9fef3ea61a8b`
+- 静态检查：父壳4段JavaScript全部通过语法解析；六工作面容器均在父壳DOM中；WATCH/个人空间导航与iframe装载入口存在。
+- 浏览器实际渲染与多视口验收：仍为 `BROWSER_NOT_TESTED`。
+- 当前状态：`PROTOTYPE_REPAIRED / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。Owner审核通过前，不进入工程衔接。
