@@ -1,9 +1,9 @@
 # 墨痕 PDW-06｜WATCH浏览与内容消费工作面完整继承设计正式入口
 
-版本：V0.3（PLAN V1.25同步版）  
+版本：V0.4（PLAN V1.26同步版）  
 更新日期：2026-12-01  
-状态：IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_READY_TO_START  
-**权威关系：** PLAN V1.24 §6为唯一施工权威；本入口仅提供PDW-06基线索引和执行说明，不独立改变任务顺序、阶段准入/准出、交付或关闭条件。若本入口与PLAN不一致，以PLAN为准，并须先修订同步后再执行。  
+状态：IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START  
+**权威关系：** PLAN V1.26 §6为唯一施工权威；本入口仅提供PDW-06基线索引和执行说明，不独立改变任务顺序、阶段准入/准出、交付或关闭条件。若本入口与PLAN不一致，以PLAN为准，并须先修订同步后再执行。  
 仓库：xiezuojie03-web/mohen-agent-2.0  
 分支：main
 
@@ -52,17 +52,19 @@ R1确立WATCH是有编辑立场、有作品关系、有个人记忆的历史人�
 
 R2将R1架构落实为两种连续主状态：作品世界/浏览与作品体验/沉浸；作品进入信息保持轻量，不另建复杂详情中心。完成首次/再次进入、浏览/选择/进入、文本与图像适配及视频/音频/地图时间线DEFER、进度保存和修订变化、收藏/稍后继续/笔记与PDW-05交接、全局墨痕情境输入和轻提示门槛、跨工作面进入/返回、组件职责、完整用户旅程、状态转换和异常恢复矩阵。M5精确WorkRevision、published pointer、G5、rights、purpose、consumer、scope及撤权合同不变；API-081、watch_sessions迁移和进度映射继续HOLD。未制作HTML原型，未修改父原型或生产工程。执行方自检通过，R3准入满足；本次停止于R3_READY，不自动启动R3。
 
-## 5. 当前停止点与后续顺序
+## 5. R3正式完成、准出与后续顺序
 
-**R2已完成；当前停止点为R3准入就绪。** R1 V0.2已由Owner正式签收；R2 V0.1已形成完整体验/交互行为契约并通过执行方自检，状态为`R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_READY`。
+**R3已完成并通过执行方独立自检。** 正式报告：[PDW-06 R3跨工作面关系、数据边界与设计—工程映射报告V0.1](PDW-06_R3_跨工作面关系数据边界与设计—工程映射报告_V0.1.md)。
 
-**下一阶段：R3｜跨工作面关系、数据边界与设计—工程映射。** R3须在单独正式启动后，按PLAN V1.25 §6执行：细化HOME→WATCH、EXP↔WATCH、Studio→Admin→WATCH、WATCH↔个人空间及全局墨痕的对象引用、最小ContextEnvelope、返回锚点、用户确认、授权范围和目标端重新鉴权；明确Work、精确WorkRevision、published pointer、Watch Session/Progress、个人关系/兴趣证据的唯一真源与引用边界；对R2每项重要设计要求建立当前main代码/测试证据映射及KEEP / ADAPT / REPLACE / ADD / DEFER裁决；完成M5合同一致性矩阵和HOLD责任核验。R3继承R0已有盘查证据，只定向核验新增要求和当前main变化，不重做无变化范围的全量盘查。
+本阶段完成四组跨工作面旅程及六条连接边；明确页面导航、对象引用、业务交接、Agent情境和用户主动行为的区别；完成Work/WorkRevision/published pointer、Watch Session/Progress、个人关系/兴趣证据、ContextEnvelope、来源引用与返回锚点的唯一真源、生命周期和权限边界；明确全局墨痕最小情境输入、提示门槛、授权和失效规则；对R2重要要求建立当前main代码/测试映射及KEEP / ADAPT / REPLACE / ADD / DEFER裁决；完成M5合同一致性矩阵和HOLD/DEFER责任表。
 
-只有R2与R3均达到PLAN V1.25 §6规定的原型准入条件，才进入R4｜全平台整合HTML交互原型。R4必须以PDW-05 V1.1为唯一父原型，保留所有已完成工作面和全局底座，只在同一整合父壳中加入WATCH。R4交付后由Owner审核完整HTML体验；未签收前不进入R5。
+**R3准出状态：** `R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START`。当前main定向源码/测试证据已核验；R3所有未实现能力、M5 HOLD和媒介DEFER均已登记责任及关闭条件，不存在未登记关键设计空白。API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射及生产浏览器/DB/RLS/Agent/E2E仍为原有M5 HOLD，R3不解除。
 
-Owner完成R4体验签收后，执行方进入R5｜五层交付自检与正式收口。R5须对照PLAN §6.1.1核验五层交付及所有附属矩阵，合格后正式关闭PDW-06。
+**下一阶段：R4｜全平台整合HTML交互原型。** R4必须以PDW-05 V1.1为唯一父原型，保留HOME、EXP、Studio、Admin、个人空间、全局导航和全局墨痕唯一宿主，只在同一父壳中加入WATCH；不得另做孤立WATCH原型。原型须表达浏览—选择—沉浸消费—墨痕情境提示—必要返回/个人沉淀的最小完整体验，并明确标识模拟数据/身份/权限/Agent响应。R4交付后由Owner审核完整HTML体验；未签收前不进入R5。
 
-当前不制作WATCH HTML原型，不启动PDW专项生产工程施工，不修改API、数据库、Schema、迁移、RLS、权限或Agent Runtime，不改变M5发布、精确修订、G5、rights、consumer、purpose、scope和撤权合同。
+Owner完成R4体验签收后，执行方进入R5｜五层交付自检与正式收口。R5须对照PLAN V1.26 §6.1.1核验五层交付及所有附属矩阵，合格后正式关闭PDW-06。
+
+本次未制作WATCH HTML原型，不启动PDW专项生产工程施工，不修改API、数据库、Schema、迁移、RLS、权限或Agent Runtime，不改变M5发布、精确修订、G5、rights、consumer、purpose、scope和撤权合同。
 ## 6. 全局阶段门
 
 PDW-00至PDW-06全部完成并逐包签收后，进入阶段B全平台统一工程交接审查；阶段C须Owner另行签署统一实施基线并明确施工授权。PDW-06签收不等于WATCH生产实现或M5验收通过。
