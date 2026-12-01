@@ -318,3 +318,9 @@ PDW-01已关闭：Owner仅对V0.3原型效果验收并认可；五层技术交�
 - **当前HTML：** `tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.0.html`；Blob SHA `43daea7d1b0df8ca87aa2873a14a9fef3ea61a8b`；结构性修复提交 `2bf762b07b20f81101ede94ae28d7ce066e17307`。
 - **静态检查：** 父壳4段JavaScript语法全部PASS；六工作面DOM容器、导航分支、个人空间iframe与消息桥、WATCH交互处理器存在。
 - **浏览器状态：** `BROWSER_NOT_TESTED`；静态检查不等同浏览器实测。Owner审核仍待完成，未获审核通过前不进入工程衔接。
+
+
+### 2026-12-01｜B1逐项Mapping证据字段有限补强
+- 阶段B唯一成果权威总报告V1.1的B1.3矩阵已为38项Mapping逐项增加“证据等级”和“测试证据/验证状态”字段。
+- 38项均明确本轮测试状态为NOT_RUN、E4未验证；未改变Mapping ID、现状结论、HOLD/DEFER或专业合同，不创建B1独立报告/附件。
+- B1字段补强自检PASS；B1仍等待Owner签收，B2未启动；PLAN V1.34未修改。
