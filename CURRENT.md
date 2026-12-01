@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-01（PDW-00—PDW-04均已正式关闭；PDW-05 R0/R1/R2已获Owner认可；R3第一阶段基线盘查完成；第二阶段全局底座与墨痕原型已交付，等待Owner体验审核；第三阶段、设计—工程映射及阶段B/C未启动）  
+> 当前核验日期：2026-12-01（PDW-00—PDW-04均已正式关闭；PDW-05 R0/R1/R2已获Owner认可；R3全平台整合原型V1.0已提交main，当前等待Owner集中审核；静态结构检查完成，浏览器与多视口检查NOT_TESTED；未启动生产工程衔接、API、数据库、权限或Agent Runtime实施）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -54,7 +54,8 @@
 - **NOT_RUN：** 本轮未运行Vitest/Playwright、新增23项验收用例、真实浏览器、多视口、键盘/读屏、真实Agent、数据库/RLS/权利及端到端。未把这些标记为PASS。
 - **PDW-03关闭批次工程边界（历史记录）：** 当时未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格，且未启动PDW-04/05；PDW-04随后已按PLAN顺序启动R0/R1，当前状态见下方PDW-04条目。
 - **PDW-04 Admin：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`。R5已由Owner签收，R6/R7已完成；唯一HTML Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`；R7报告 `tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`。真实浏览器按Owner裁决 `NOT_TESTED`；生产Admin工程未启动。正式入口§21为最终关闭回执。
-- **PDW-05个人空间：** `R3_STAGE2_PROTOTYPE_DELIVERED / STATIC_SOURCE_CHECK_COMPLETE / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。R0/R1/R2已获Owner认可；R3第一阶段恢复基线盘查已完成；第二阶段已基于PDW-04 R5父壳交付全局底座与墨痕全局伙伴原型。唯一阶段HTML：[R3第二阶段原型](tasks/implementation/PDW/prototypes/墨痕_PDW-05_R3_第二阶段_全局底座与墨痕全局伙伴_V0.1.html)；Blob SHA `4891bcc0a45af5ca8587dd2fca7fc762237aad77`；创建提交 `0774f20ea59d81162a79d7d0508d68328ad7e3ef`。阶段报告：[第二阶段恢复报告](tasks/implementation/PDW/PDW-05_R3_第二阶段全局体验底座与墨痕全局伙伴恢复报告_V0.1.md)，提交 `c415b4cadfb584f842e1c27fd03955f17bfb49d6`。已核对五项移动导航、Admin角色入口、六种情境、Context Envelope字段、静音/自动提示和用户请求/建议分区；真实浏览器、多视口、键盘、触屏与控制台检查均为 `BROWSER_NOT_TESTED`。未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/部署。当前唯一下一步：Owner体验并审核第二阶段HTML；第三阶段前序页面恢复与整合不得提前启动。
+- **PDW-05个人空间：** `PROTOTYPE_DELIVERED / STATIC_STRUCTURE_CHECK_COMPLETE / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。R0/R1/R2已获Owner认可；R3个人空间五区、PDW-04 R5全局父壳及PDW-00统一体验底座已完成全平台整合。六个工作面HOME、EXP、Studio、WATCH、Admin、个人空间均有可进入工作面；全局墨痕保留六种情境。唯一整合HTML：[PDW-05全平台整合原型V1.0](tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.0.html)，Blob SHA `a54608175825677fa7503a6fb88a05ea5daa4d9c`，提交 `4a132fed33c44b8d032cdd82ad6fd4cdb995e0ab`。简要报告：[PDW-05全平台整合原型交付报告V1.0](tasks/implementation/PDW/PDW-05_全平台整合原型交付报告_V1.0.md)。浏览器自动化未能启动，桌面/平板/手机真实渲染与点击检查均为 `BROWSER_NOT_TESTED`；静态检查不等于浏览器验收。未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/部署。当前唯一下一步：Owner集中审核完整HTML原型；审核通过前不进入工程实施衔接。
+
 ## 2. PDW统一施工阶段门与M5独立边界
 
 - **阶段A（当前）：** PDW-00至PDW-05按顺序完成设计和五层交接准备；单包状态达到`DESIGN_COMPLETE / HANDOFF_READY / IMPLEMENTATION_NOT_STARTED`后继续下一包设计，不启动对应专项代码施工。
@@ -73,16 +74,18 @@
 
 ## 4. 当前下一步唯一任务
 
-**等待Owner体验并审核PDW-05 R3第二阶段全局底座与墨痕全局伙伴原型。**
+**等待Owner集中审核PDW-05全平台整合原型V1.0。**
 
-- 唯一HTML：`tasks/implementation/PDW/prototypes/墨痕_PDW-05_R3_第二阶段_全局底座与墨痕全局伙伴_V0.1.html`。
-- 正式报告：`tasks/implementation/PDW/PDW-05_R3_第二阶段全局体验底座与墨痕全局伙伴恢复报告_V0.1.md`。
-- 当前状态：`STAGE2_PROTOTYPE_DELIVERED / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。
-- 已完成：PDW-00规范、PDW-04 R5父壳和R3基线的必要复核；统一全局底座继承；五项移动端主导航；Admin角色入口；墨痕六种情境；Context Envelope本地交接与返回；静音/自动提示控制；源码静态核对。
-- 尚未完成：Owner实际体验与签收；真实浏览器、多视口、键盘/触屏运行验收。
-- **停止点：** Owner认可前不得启动第三阶段“前序页面完整恢复与整合”；不得启动阶段B/C或生产接口接线。
+- 唯一HTML：`tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.0.html`。
+- HTML Blob SHA：`a54608175825677fa7503a6fb88a05ea5daa4d9c`；创建提交：`4a132fed33c44b8d032cdd82ad6fd4cdb995e0ab`。
+- 交付报告：`tasks/implementation/PDW/PDW-05_全平台整合原型交付报告_V1.0.md`（与正式状态同步提交）。
+- 当前状态：`PROTOTYPE_DELIVERED / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。
+- 已完成：以PDW-04 R5及第二阶段全局底座为父壳；保留HOME、EXP、Studio、Admin原工作面；整合R3个人空间五区；补入WATCH本地模拟观看工作面；接入统一墨痕六情境；实现五条跨工作面演示路径的代码入口；完成静态结构检查。
+- 未完成且不作PASS声明：真实浏览器渲染/交互、桌面/平板/移动端实测、控制台错误检查。浏览器自动化运行未能启动。
+- 生产边界：未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/部署；本原型使用本地模拟数据。
+- **停止点：** 等待Owner集中审核完整HTML。Owner审核通过前不启动工程映射、API/数据库/权限/Agent Runtime衔接或生产实施。
 
-PDW-05后续仍服从PLAN V1.19 §6阶段门。第二阶段原型交付不构成生产代码施工授权。
+PDW-05后续仍服从PLAN V1.19 §6的统一工程交接与实施授权门禁；本次Owner授权仅覆盖全平台HTML产品原型整合，不扩大为生产工程授权。
 
 
 ## 5. 既有历史审计入口

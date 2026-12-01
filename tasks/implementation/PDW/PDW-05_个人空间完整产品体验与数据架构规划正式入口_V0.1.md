@@ -1,12 +1,12 @@
 # 墨痕 PDW-05｜个人空间完整产品体验与数据架构规划正式入口
 
 > 正式入口：PDW-05-20261130-01  
-> 当前版本：V0.5（R3第二阶段全局底座与墨痕全局伙伴原型已交付，等待Owner体验审核）  
+> 当前版本：V0.6（R3全平台整合原型V1.0已交付，等待Owner集中审核）  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6  
 > 仓库：xiezuojie03-web/mohen-agent-2.0  
 > 分支：main  
-> 当前阶段：R3_STAGE2_PROTOTYPE_DELIVERED / STATIC_SOURCE_CHECK_COMPLETE / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED  
-> 工作包状态：PDW-05_IN_PROGRESS（R0/R1/R2已完成并获Owner认可；R3第一阶段基线盘查完成；第二阶段全局底座与墨痕恢复原型已交付，等待Owner审核；第三阶段未启动；设计—工程映射及阶段B/C未启动）
+> 当前阶段：FULL_PLATFORM_PROTOTYPE_DELIVERED / STATIC_STRUCTURE_CHECK_COMPLETE / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED  
+> 工作包状态：PDW-05_IN_PROGRESS（R0/R1/R2已完成并获Owner认可；R3全平台整合原型V1.0已交付，等待Owner集中审核；工程映射及阶段B/C未启动）
 
 ## 0. 文件职责与权威关系
 
@@ -154,3 +154,21 @@ R3全部正式交付物统一以GitHub main为唯一归档位置。以下Raw链�
 - **验证边界：** 已完成源码回读和关键结构/状态字段核对；真实浏览器、多视口、键盘/触屏及控制台运行检查为 `BROWSER_NOT_TESTED`。模拟数据不连接生产Runtime、数据库或权限服务。
 - **范围边界：** 未恢复六个页面主体，未移植个人空间五区，未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库；第三阶段未启动。
 - **当前停止点：** 等待Owner体验与审核本阶段HTML。Owner明确认可后，才可启动第三阶段“前序页面完整恢复与整合”。
+
+
+## 10. R3全平台整合原型交付（2026-12-01）
+
+**状态：** `PROTOTYPE_DELIVERED / STATIC_STRUCTURE_CHECK_COMPLETE / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。
+
+- **本轮授权：** Owner正式授权将PDW-04 R5全局父壳、PDW-00全局体验规范、PDW-05 R3个人空间及HOME/EXP/Studio/WATCH/Admin既有成果整合为一个完整HTML原型；本轮只交付原型，不进入生产工程衔接。
+- **实际父壳：** PDW-04 R5整合原型及其第二阶段全局底座/墨痕伙伴恢复版本；保留统一顶部导航、账户/角色菜单、底部与移动端导航、工作面容器、全局墨痕唯一宿主及六种情境。
+- **个人空间来源：** PDW-05 R3个人空间V0.1，保留探索概览、兴趣脉络、继续体验、我的旅程、个人资料与控制五区及原有交互；以嵌入式独立文档方式承载，隐藏其重复的全局Header/Footer/墨痕宿主，使用父壳唯一全局入口。
+- **其他工作面：** HOME、EXP、Studio、Admin沿用既有父壳工作面；WATCH增加原型层观看工作面，按现有WatchGallery结构与M5发布/资格/权利边界进行本地演示，不声称替代或正式签收WATCH生产实现。
+- **跨工作面交互：** 已建立HOME→EXP→个人线索、个人继续体验→EXP/WATCH/Studio、Studio→个人创作/WATCH、WATCH→个人积累、全局墨痕六情境与Context Envelope、Admin治理工作面导航等演示入口。所有对象/修订/播放进度/交接数据均为本地Fixture。
+- **统一墨痕：** 全平台保留唯一全局Agent面板；R3内嵌副本隐藏；导航切换时更新当前情境。保留静音、自动提示、用户主动请求/Agent建议分区及上下文交接演示。
+- **静态检查：** 回读main中的交付HTML；确认六个工作面容器、个人空间五区、六种情境与跨工作面入口存在；新增DOM ID无重复。父壳原有重复ID未由本轮新增或改写。
+- **浏览器限制：** 浏览器自动化未能启动，桌面/平板/手机渲染、点击、键盘/触屏与控制台检查均为 `BROWSER_NOT_TESTED`；不得将静态检查表述为浏览器PASS。
+- **唯一HTML：** `tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.0.html`；Blob SHA `a54608175825677fa7503a6fb88a05ea5daa4d9c`；创建提交 `4a132fed33c44b8d032cdd82ad6fd4cdb995e0ab`。
+- **本轮不做：** 未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/CI/部署；未生成ZIP、截图包或重复版本。
+- **当前停止点：** Owner集中审核V1.0 HTML；审核通过前不进入设计—工程映射或生产实施。
+

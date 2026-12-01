@@ -979,3 +979,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **自检边界：** 已回读main文件并核对关键控件、六种情境、Envelope字段、五项移动导航和Admin角色显隐；未获得真实浏览器执行环境，故桌面/平板/手机真实渲染、点击、键盘、触屏和控制台检查均为 `BROWSER_NOT_TESTED`。未把源码检查描述为浏览器PASS。
 - **生产边界：** 未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/CI/部署；所有情境、角色、交接及任务数据均为本地模拟，不具备生产持久化或真实授权能力。
 - **当前停止点：** 等待Owner体验并审核第二阶段HTML；只有Owner明确认可后才可启动第三阶段“前序页面完整恢复与整合”。
+
+
+## 2026-12-01｜PDW-05 R3全平台整合原型V1.0交付
+
+- **授权与范围：** Owner明确授权以PDW-04 R5为全局父壳，整合PDW-00全局体验、PDW-05 R3个人空间及HOME/EXP/Studio/WATCH/Admin既有工作面；本轮仅交付完整HTML产品原型，不进入生产工程实施。
+- **基线：** PDW-04 R5整合原型Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`；PDW-05 R3个人空间Blob SHA `a7c3a4b1644ff43cfce17088e11ad345d0521916`；PDW-05第二阶段全局底座与墨痕伙伴原型Blob SHA `4891bcc0a45af5ca8587dd2fca7fc762237aad77`；HOME V0.3、Studio V0.2、EXP V0.1及WatchGallery源均从main回读。
+- **整合结果：** 保留HOME、EXP、Studio、Admin原父壳工作面；完整嵌入R3个人空间五区；增加明确标记本地模拟的WATCH观看工作面；统一全局墨痕六情境并隐藏个人空间副本；新增跨工作面导航、线索保存、继续体验消息交接和个人积累入口。
+- **唯一HTML：** `tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.0.html`；Blob SHA `a54608175825677fa7503a6fb88a05ea5daa4d9c`；提交 `4a132fed33c44b8d032cdd82ad6fd4cdb995e0ab`。
+- **静态自检：** 六个工作面容器、个人空间五区、六种墨痕情境及五条路径的关键入口均存在；新增DOM ID无重复；父壳既有重复ID未由本轮引入。
+- **浏览器自检：** 浏览器自动化未能启动；桌面/平板/移动端渲染与点击、键盘/触屏和控制台检查均为 `BROWSER_NOT_TESTED`，未虚报PASS。
+- **WATCH边界：** 本轮WATCH为本地模拟体验，参考既有WatchGallery信息组织及M5消费合同；不代表WATCH生产组件已接线或正式签收。
+- **生产边界：** 未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/CI/部署；未生成ZIP或重复版本包。
+- **状态：** `PROTOTYPE_DELIVERED / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`；等待Owner集中审核，审核通过前不启动工程衔接或生产实施。
