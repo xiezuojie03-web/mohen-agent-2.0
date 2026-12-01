@@ -1,8 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.25
+版本：V1.26
 
-本版更新（2026-12-01）：在V1.24基础上，依据PDW-06 R2完整报告及独立自检结果，登记R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_READY_TO_START；同步正式入口、CURRENT和progress，明确R3为下一阶段且本次不启动R3。仅更新阶段状态与成果索引，不改变R2/R3准入准出标准、M5合同、PDW-00至PDW-05既有签收及PDW阶段B/C门禁。
+本版更新（2026-12-01）：在V1.25基础上，依据PDW-06 R3正式报告与独立自检结果，登记R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START；同步正式入口、CURRENT和progress。仅更新阶段状态与成果索引，不改变R3/R4准入准出标准、M5合同、PDW-00至PDW-05既有签收及PDW阶段B/C门禁。
 
 本计划落实 MAB-ENG-01、MHKA-00—05 和经授权的专业合同。M5主线见§3.6 B/C/D，同一真实作品最终验收按§3.6 B；产品体验深化与设计工程衔接按§6 PDW-00→PDW-01→PDW-02→PDW-03→PDW-04→PDW-05→PDW-06的唯一顺序执行。
 
@@ -436,7 +436,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 ### PDW-06｜WATCH浏览与内容消费工作面完整继承设计
 
-**当前状态：** `IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_READY_TO_START`。R0基线盘查、R1体验架构设计和R2核心体验/交互行为深化均已完成；R1 V0.2已由Owner正式签收，R2报告已完成独立自检。当前唯一下一任务为R3｜跨工作面关系、数据边界与设计—工程映射。R3尚未启动；不得跳过R3直接制作原型。
+**当前状态：** `IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START`。R0基线盘查、R1体验架构、R2核心体验/交互行为深化及R3跨工作面关系、数据边界与设计—工程映射均已完成；R1 V0.2已由Owner正式签收，R2/R3执行方自检通过。R3正式报告：[PDW-06 R3跨工作面关系、数据边界与设计—工程映射报告V0.1](../PDW/PDW-06_R3_跨工作面关系数据边界与设计—工程映射报告_V0.1.md)。当前唯一下一任务为R4｜全平台整合HTML交互原型。R4必须继承PDW-05 V1.1唯一父原型；不得另做孤立WATCH原型。API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射及生产运行验证继续保持M5 HOLD，不因R3完成而解除。
 
 **依赖与权威输入：** PDW-05 `CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED`，前置条件满足。R0报告：[PDW-06 R0｜WATCH现状与全平台设计继承基线盘查](../PDW/PDW-06_R0_WATCH现状与全平台设计继承基线盘查报告_V0.1.md)。R1正式基线：[PDW-06 R1｜WATCH作品世界与沉浸式消费体验架构设计报告V0.2](../PDW/PDW-06_R1_WATCH最小完整体验架构设计报告_V0.2.md)。正式入口：[PDW-06 WATCH浏览与内容消费工作面完整继承设计正式入口](../PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md)。唯一父原型：`tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html`，不得另起孤立WATCH原型或丢失既有工作面。
 
@@ -458,8 +458,8 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 - R1→R2：R1 V0.2已由Owner正式签收；本条件已满足。
 - R2→R3：R2体验结构、组件职责、主要交互和异常状态形成完整契约；关键产品原则无冲突；执行方自检通过。若出现超出R1授权边界、改变M5合同或必须由Owner裁决的关键事项，暂停受影响设计并提交明确选项，不得自行决定。
-- **当前准入核验：** R2 V0.1报告已逐项覆盖本阶段交付要求并完成执行方自检；未发现需Owner追加裁决的关键产品冲突，R3准入满足。R3仍须按本计划单独启动，不因本次R2收口自动执行。
-- R3→R4：跨工作面对象/数据关系、ContextEnvelope边界、M5合同映射和工程依赖均可追溯；当前main代码路径与证据已核验；原型范围和交互准入清楚；不存在未登记的关键设计空白。
+- **R2→R3准入核验：** R2 V0.1报告已逐项覆盖体验结构、组件职责、主要交互和异常状态，并完成执行方自检；未发现需Owner追加裁决的关键产品冲突，R3准入满足。
+- **R3→R4准入核验：** R3 V0.1报告已完成四组旅程/六条连接边、数据对象/权限边界、ContextEnvelope边界、M5合同一致性和R2要求逐项工程映射；当前main代码路径及源码/测试证据已定向核验；全部HOLD/DEFER均登记责任和关闭条件；未发现未登记的关键设计空白。结论`R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START`。R4只可在唯一V1.1父原型中制作完整整合HTML；既有M5 HOLD继续有效。
 - R4→R5：完整全平台HTML原型交付，父壳与全部已签收工作面继承自检通过，核心WATCH体验路径可操作；提交Owner体验审核。Owner反馈在同一唯一原型路径定向修订，不创建平行原型。
 - R5关闭：五层交付一致；所有重要要求有可追溯映射；M5合同无擅改；关键HOLD/DEFER有具名责任和关闭条件；Owner完成原型体验签收；执行方正式自检通过。关闭状态统一为`CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。
 
