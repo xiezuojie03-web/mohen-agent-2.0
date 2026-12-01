@@ -1,12 +1,12 @@
 # 墨痕 PDW-05｜个人空间完整产品体验与数据架构规划正式入口
 
 > 正式入口：PDW-05-20261130-01  
-> 当前版本：V0.4（R3视觉信息表达与HTML交互原型已交付，等待Owner浏览器验收）  
+> 当前版本：V0.5（R3第二阶段全局底座与墨痕全局伙伴原型已交付，等待Owner体验审核）  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6  
 > 仓库：xiezuojie03-web/mohen-agent-2.0  
 > 分支：main  
-> 当前阶段：R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED  
-> 工作包状态：PDW-05_IN_PROGRESS（R0/R1/R2已完成并获Owner认可；R3原型已交付；设计—工程映射及阶段B/C未启动）
+> 当前阶段：R3_STAGE2_PROTOTYPE_DELIVERED / STATIC_SOURCE_CHECK_COMPLETE / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED  
+> 工作包状态：PDW-05_IN_PROGRESS（R0/R1/R2已完成并获Owner认可；R3第一阶段基线盘查完成；第二阶段全局底座与墨痕恢复原型已交付，等待Owner审核；第三阶段未启动；设计—工程映射及阶段B/C未启动）
 
 ## 0. 文件职责与权威关系
 
@@ -140,3 +140,17 @@ R3全部正式交付物统一以GitHub main为唯一归档位置。以下Raw链�
 - 视觉设计报告、HTML原型、交付映射与自检报告均为独立正式文件，以上链接均指向main。
 - HTML原型已完成静态自检，但真实浏览器验收仍为 `NOT_TESTED`；不得将Raw下载可用或静态检查通过解释为浏览器验收通过。
 - 当前唯一停止点仍为Owner浏览器体验与签收。签收前不得启动设计—工程映射、PDW-05后续阶段、阶段B或阶段C。
+
+
+## 9. R3第二阶段｜全局体验底座与墨痕全局伙伴恢复（2026-12-01）
+
+**状态：** `STAGE2_PROTOTYPE_DELIVERED / STATIC_SOURCE_CHECK_COMPLETE / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。
+
+- **阶段正式报告：** [PDW-05 R3第二阶段全局体验底座与墨痕全局伙伴恢复报告V0.1](PDW-05_R3_第二阶段全局体验底座与墨痕全局伙伴恢复报告_V0.1.md)。
+- **唯一阶段HTML：** [R3第二阶段全局底座与墨痕全局伙伴V0.1](prototypes/墨痕_PDW-05_R3_第二阶段_全局底座与墨痕全局伙伴_V0.1.html)。
+- **HTML Blob SHA：** `4891bcc0a45af5ca8587dd2fca7fc762237aad77`；创建提交：`0774f20ea59d81162a79d7d0508d68328ad7e3ef`。
+- **报告提交：** `c415b4cadfb584f842e1c27fd03955f17bfb49d6`。
+- **恢复内容：** 以PDW-04 R5为全局父壳；修正移动端五项主导航；Admin收纳至角色入口；统一墨痕面板补入HOME、EXP、Studio、WATCH、Admin、个人空间六种情境；建立本地Context Envelope交接/恢复、历史交接、用户请求与Agent建议区分、静音和自动提示控制。
+- **验证边界：** 已完成源码回读和关键结构/状态字段核对；真实浏览器、多视口、键盘/触屏及控制台运行检查为 `BROWSER_NOT_TESTED`。模拟数据不连接生产Runtime、数据库或权限服务。
+- **范围边界：** 未恢复六个页面主体，未移植个人空间五区，未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库；第三阶段未启动。
+- **当前停止点：** 等待Owner体验与审核本阶段HTML。Owner明确认可后，才可启动第三阶段“前序页面完整恢复与整合”。
