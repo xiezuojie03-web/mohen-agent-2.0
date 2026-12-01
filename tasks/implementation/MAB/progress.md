@@ -1216,3 +1216,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **权威入口同步：** PLAN更新为V1.31，仅登记阶段B正式执行回执和报告路径，提交 `ad01bd0486b1bf68149bc25307e2ad7c2830e61c`，Blob `50c121f82b7c3289f35506f0a71f660cae5b413b`；CURRENT同步阶段B完成、Owner审阅等待及阶段C未授权，提交 `de188db19748ee200f02176ddbbfbace62e59150`，Blob `4e2f55a38f0d463059554901763a4f4d48f15253`。
 - **边界与验证：** 本轮仅读取源码/合同和写入阶段B交接文档；未运行单测、构建、CI、浏览器、数据库/RLS、Agent/Provider、HTTP/E2E；未修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/Runner/Registry/CI/部署；未执行生产迁移/发布。
 - **最终状态：** `STAGE_B_REVIEW_COMPLETE / HANDOFF_BASELINE_READY / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED / STAGE_C_NOT_AUTHORIZED`。阶段B完成后立即停止；等待Owner审阅并签署唯一实施基线，另行授权阶段C。
+
+## 2026-12-01｜施工计划V1.32：补强阶段B工程施工图册准出标准
+
+- **修订原因：** Owner明确阶段B需要回答的不只是PDW设计与现有工程有哪些差异，还必须把差异转译为开发平台可直接执行的工程图纸，明确哪些仅改UI、哪些需补充技术合同/服务接线、哪些必须新增工程能力。
+- **计划修订：** 唯一施工权威由PLAN V1.31更新为V1.32；在§6.1.2阶段B增加强制工程施工图册标准，规定UI_ONLY / ADAPT_EXTEND / NEW_ENGINEERING / HOLD / DEFER分类、逐项施工图最低字段、复用原则、覆盖完整性、阶段B增量补齐方式和新增准出条件。
+- **既有成果继承：** 阶段B宏观统一审查报告V1.0、既有源码证据、KEEP/ADAPT/REPLACE/ADD/DEFER裁决、C0—C6建议批次及R-01—R-13回归范围全部保留；不重做七个PDW、不全仓扫描、不重开设计。后续仅补齐缺失的实现级映射，并整合进同一阶段B报告修订版，不另立平行施工权威。
+- **阶段状态：** STAGE_B_REVIEW_COMPLETE / ENGINEERING_DRAWINGS_SUPPLEMENT_REQUIRED / OWNER_REVIEW_REQUIRED / STAGE_C_NOT_AUTHORIZED。宏观审查完成不再等同阶段B整体准出；施工图册自检完成后再提交Owner审阅签署。阶段C仍未授权。
+- **同步文件：** PLAN V1.32为唯一施工权威；CURRENT同步为工程施工图册待补状态；本记录追加于progress。
+- **本次边界：** 仅修改施工治理文档；未修改生产代码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、Runner/Registry、CI或部署；未运行单测、构建、浏览器、数据库或端到端测试；未执行生产迁移/发布。
