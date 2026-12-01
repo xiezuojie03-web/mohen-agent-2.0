@@ -1334,3 +1334,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **自检结论：** B1满足准出条件，`PASS_WITH_LIMITATIONS`。38项Mapping唯一ID保留，证据等级/测试状态字段38/38补齐，NOT_RUN/NOT_VERIFIED与既有HOLD/DEFER如实保留；无关键未知项被隐藏。
 - **文档同步：** V1.1 B1状态更新为`B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY`；CURRENT同步；PLAN V1.34不修改。阶段B整体仍未准出、未签署；阶段C仍未授权。
 - **下一步：** B2｜差异裁决与工程实施分类。按Owner要求在新窗口启动；本记录仅更新准出状态，未执行B2。
+
+
+## 2026-12-01｜阶段B B2差异裁决与工程实施分类完成（B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS / B3_READY）
+
+- **执行授权与施工权威：** 按Owner正式指令启动B2；执行依据main分支PLAN V1.34 §0、§7.1 B2及§7.1.1。PLAN Blob SHA `364a47896f199906c1722b11e44ed382faa6eb35`，本轮未修改。唯一仓库`xiezuojie03-web/mohen-agent-2.0`，唯一分支`main`。
+- **执行前基线：** main HEAD `e7165c2f5ea04669ce7bac28ba80e55f1690005b`；V1.1原Blob SHA `42b04bd0efb25e7e1c4316f49d1f1d4073a20a52`；CURRENT原Blob SHA `bedcc1aa2110b0690d206bb053ce744dc0a928c0`；progress原Blob SHA `b65f857e6350f87a56f9594ae328964d83885b04`。B1状态已是`B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY`，无需Owner重复逐项签收。
+- **输入继承：** 深读PLAN §0、§7.1 B2完整条款、§7.1.1.1—§7.1.1.6；回读CURRENT、progress、V1.1 B0/B1全部成果；逐项继承B1.3 38项Mapping、B1.4八类跨面旅程/依赖、B1.5 H-01—H-16及D-01—D-03状态、B1.8 E-27—E-39证据索引、B1.9 38/38证据字段补强。
+- **专业合同核对：** 定点读取PLAN M5/身份/权限/数据/Gate/Registry/Runner边界；核对`specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md`（E-23）、`specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md`（E-24）、`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`（E-25）、`specs/data-production/contracts/ENGINEERING_HANDOFF_CONTRACT.md`（E-26），并沿用V1.0 E-01—E-22源码/迁移证据索引。专业合同的设计目标不被误当作GitHub/生产已激活或运行PASS。
+- **基线与main变化：** 执行前compare确认`e7165c2f5ea04669ce7bac28ba80e55f1690005b...main`为identical、ahead 0/behind 0；无其他并发写入。B2没有修改业务源码、测试、API、Schema、迁移、RLS、权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署。
+- **核心成果：** 在唯一阶段B成果权威总报告V1.1新增B2完整章节B2.1—B2.6，38个Mapping ID逐项形成实施性质与工程处理动作双轴分类，并说明当前事实、目标、复用、局部调整/替换/新增、禁止修改、最小边界、责任、依赖、HOLD解除条件及专业授权门。未创建平行B2报告或附属技术文档。
+- **分类汇总：** `UI_ONLY` 6项；`ADAPT_EXTEND` 12项；`NEW_ENGINEERING` 10项；`HOLD / DEFER` 10项；合计38项。处理动作独立记录，包含KEEP/ADAPT/REPLACE/ADD/DEFER。REPLACE严格限于HOME门户局部页面组织、Studio四阶段局部呈现、Admin九入口局部导航组织，不扩展为整站/后端/M5重建。
+- **关键复用裁决：** 保留唯一D00—D05/L0—L5/G0—G5、唯一Runner/Registry、13类资产合同、不可变Revision/CAS/幂等、WorkRevision/PublicationSnapshot、现有Session/Owner、现有WATCH eligible作品读路径与媒资逐请求守卫、Agent专业能力合同及H1/H2/H3方法合同；不建立第二知识真源、第二生产链、第二Agent调度器或平行Gate。
+- **HOLD/DEFER保护：** H-01—H-10及H-11—H-16现有未实现/未接通/未运行状态继续有效；D-01—D-03继续DEFER。重点保留独立Reviewer/G5、Schema差异、API-081、watch_sessions迁移/RLS、playhead/章节映射、同一真实作品E2E、Agent连续上下文、Studio编辑/恢复、10张私有表RLS、EXP Operator跨Owner访问和个人数据安全阻断；逐项责任、解除条件和后续关闭位置见V1.1 B2.4。
+- **授权边界：** 未授予Schema/数据库/迁移/RLS、身份权限/Grant、Agent Runtime、D/L/G、Gate/Reviewer、Registry/Runner、CI/部署、生产DB/Storage/正式发布或公众开放授权；Owner/Operator身份不等于跨用户私有数据访问授权。Provider授权范围按PLAN/M5原合同继承，不扩大。
+- **Owner决策：** 未发现必须提交Owner新增裁决的产品原则冲突；常规工程分类、复用判断、技术风险及最小实施边界由执行方负责。未虚构Owner决定。
+- **B2自检：** 38/38 Mapping有双轴分类；分类有B1事实和设计/合同依据；动作与性质分离；复用优先；HOLD/DEFER有对象/责任/解除条件；专业合同未弱化；未决项与未授权动作不会被误认为可施工；B2成果可作为B3施工图册决策输入。自检结果`PASS_WITH_LIMITATIONS`，限制为当前运行证据未执行及专业HOLD继续有效。
+- **验证边界：** 未运行浏览器、多视口、键盘/读屏/触屏、云端数据库/migration ledger/RLS、真实Agent/Provider、HTTP/E2E、CI或部署测试；38项B1测试字段仍按原记录保持NOT_RUN/E4未验证，不将静态证据升级为运行PASS。
+- **文档同步与提交：** 先更新V1.1，提交`315856713962e0a128c19dd015d285a09425163d`（新Blob `b5f9212353ff4204b3f7a6ad3238b4e5875f7434`）；再同步CURRENT，提交`b74999041203cbee2db54c3bf6a9034ce35fae67`（新Blob `d8107c374a44ac28155dd269772c8ed4ecf81741`）；本progress追加B2记录后提交。PLAN保持V1.34不变。
+- **B2最终状态：** `B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS / B3_READY`。阶段B整体仍未完成B3—B5、未获Owner签署；阶段C仍`NOT_AUTHORIZED / NOT_STARTED`。B2完成后立即停止，不自动启动B3。
