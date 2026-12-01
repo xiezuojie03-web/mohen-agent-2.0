@@ -1116,3 +1116,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **同步文件：** PLAN由V1.24更新为V1.25（只登记R2完成状态与R3准入，不改变既定任务范围/准入准出标准）；PDW-06正式入口由V0.2更新为V0.3；CURRENT原地更新当前断点与下一任务为R3；本记录追加至progress。AGENTS未修改，因仓库级读取/执行规则未变化。
 - **最终执行边界：** 本批仅修订设计报告和状态/证据文档；未制作原型、未启动R3、未启动PDW阶段B/C或任何生产工程施工。
 - **停止点：** `IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_READY_TO_START`。
+
+
+---
+
+## 2026-12-01｜PDW-06 R3跨工作面关系、数据边界与设计—工程映射完成及状态同步
+
+- **执行基线：** 启动时远端main HEAD `d066731c9e8596d54eb004ea0478bf38d229b530`；PLAN V1.25 Blob SHA `71d5c4135ef40c38fdd3a8e8629bdf61fe287930`。已核对PDW-06正式入口V0.3、R1 V0.2、R2 V0.1、CURRENT和progress。
+- **继承纪律：** R0完整工程盘查不重做；通过R0基线commit `6a9f2507a09415c59ff5ac2303cb0493cb53363e`至启动HEAD的compare确认14个提交仅改动状态/设计文档，没有生产源码、API、迁移或测试变化，因此R0源码/测试证据仍适用。对WATCH页面、进度API、媒资代理、发布资格、全局布局及关键测试作定向回读。
+- **跨工作面关系：** 完成四组旅程、六条连接边（HOME→WATCH、EXP→WATCH、WATCH→EXP、Studio→Admin、Admin→WATCH、WATCH→个人空间）；继承个人空间→WATCH继续体验路径；区分导航、对象引用、业务交接、Agent情境和用户主动行为；定义对象引用、返回锚点、目标端重新鉴权、失效/恢复规则。
+- **数据与权限：** 完成Work/WorkRevision/published pointer、Watch Session/Progress、观看历史引用、收藏、稍后继续、笔记、兴趣证据/候选/确认兴趣、ContextEnvelope、来源引用、ReturnAnchor及PersonalDataGrant的唯一真源、派生/引用关系、生命周期和权限矩阵。明确打开≠阅读、停留≠理解、看过≠喜欢、进度≠认可、Agent推断≠用户确认、历史上下文≠当前授权。
+- **全局墨痕：** 完成WATCH最小ContextEnvelope输入、可读/可推断/不可推断、S0/S1/S2/S3/SX应用、提示时机/用户控制、Grant撤回/修订变化/撤权/退出/切换后的上下文失效与目标端重新鉴权。未创建WATCH专属Agent。
+- **工程映射：** 完成R2重要要求逐项映射，引用当前main源码/测试路径和Blob SHA，形成KEEP/ADAPT/REPLACE/ADD/DEFER裁决、验证方法、依赖与准出条件。确认WatchGallery尚未接API-081；收藏/稍后继续/笔记无完整生产接线；全局墨痕Host未在WATCH生产布局接入；related API不是语义关系。
+- **M5合同：** 完成Work正文、精确WorkRevision、published pointer、独立G5、rights/purpose/consumer/scope、逐动作媒资、撤权、缓存/已交付字节边界和Agent/历史/分享/Resume非授权凭证矩阵；未修改M5合同。
+- **HOLD/DEFER：** API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射、生产浏览器/DB/RLS/Agent/E2E继续保持原HOLD；个人数据Grant/服务与全局Host接线仍待后续统一工程实施；视频/音频/地图时间线复杂交互DEFER。未解除任何HOLD。
+- **正式报告：** `tasks/implementation/PDW/PDW-06_R3_跨工作面关系数据边界与设计—工程映射报告_V0.1.md`，提交 `63bcd0184225b574c5635116a9622388fc9f53a5`。
+- **状态同步：** PLAN更新为V1.26；PDW-06正式入口更新为V0.4；CURRENT同步R3完成/R4准入；本记录追加progress。仅更新状态与成果索引，不改变R3/R4准入准出标准、M5合同、PDW阶段B/C门禁。
+- **验证边界：** 本轮未运行测试、未连接生产/持久集成数据库、未核验云端迁移/RLS、未运行真实浏览器/Agent/E2E；未制作HTML原型，未修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/CI/部署。
+- **停止点：** `R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START`。不自动启动R4；等待下一条正式R4授权。
