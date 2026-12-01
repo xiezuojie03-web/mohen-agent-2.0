@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-01（PDW-00—PDW-04均已正式关闭；PDW-05 R0/R1/R2已获Owner认可；R3视觉设计与HTML原型已交付，等待Owner浏览器验收；设计—工程映射、阶段B/C未启动）  
+> 当前核验日期：2026-12-01（PDW-00—PDW-04均已正式关闭；PDW-05 R0/R1/R2已获Owner认可；R3第一阶段基线盘查完成；第二阶段全局底座与墨痕原型已交付，等待Owner体验审核；第三阶段、设计—工程映射及阶段B/C未启动）  
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.19 §6；唯一main执行。PDW-00至PDW-05采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
@@ -54,7 +54,7 @@
 - **NOT_RUN：** 本轮未运行Vitest/Playwright、新增23项验收用例、真实浏览器、多视口、键盘/读屏、真实Agent、数据库/RLS/权利及端到端。未把这些标记为PASS。
 - **PDW-03关闭批次工程边界（历史记录）：** 当时未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格，且未启动PDW-04/05；PDW-04随后已按PLAN顺序启动R0/R1，当前状态见下方PDW-04条目。
 - **PDW-04 Admin：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`。R5已由Owner签收，R6/R7已完成；唯一HTML Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`；R7报告 `tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`。真实浏览器按Owner裁决 `NOT_TESTED`；生产Admin工程未启动。正式入口§21为最终关闭回执。
-- **PDW-05个人空间：** `R3_PROTOTYPE_COMPLETE / STATIC_SELF_CHECK_PASS / OWNER_BROWSER_REVIEW_PENDING / BROWSER_NOT_TESTED`。R0/R1/R2均已完成并获Owner认可。R3四项正式成果均已归档main，并在[PDW-05正式入口§8](tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md)提供GitHub查看页及Raw直接下载链接：基线核验报告V0.1（[下载](https://raw.githubusercontent.com/xiezuojie03-web/mohen-agent-2.0/main/tasks/implementation/PDW/PDW-05_R3_GitHub_main正式基线核验报告_V0.1.md)）；视觉信息表达设计报告V0.1（[下载](https://raw.githubusercontent.com/xiezuojie03-web/mohen-agent-2.0/main/tasks/implementation/PDW/PDW-05_R3_个人空间视觉信息表达设计报告_V0.1.md)）；唯一R3 HTML原型V0.1（[下载](https://raw.githubusercontent.com/xiezuojie03-web/mohen-agent-2.0/main/tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-05_个人空间_R3_V0.1.html)）；交付映射与原型自检报告V0.1（[下载](https://raw.githubusercontent.com/xiezuojie03-web/mohen-agent-2.0/main/tasks/implementation/PDW/PDW-05_R3_交付映射与原型自检报告_V0.1.md)）。HTML结构、脚本语法、关键交互处理器、响应式规则静态自检PASS；真实浏览器NOT_TESTED，未声称浏览器验收通过。未修改生产UI/API/Schema/RLS/权限/Agent Runtime或生产数据。当前唯一下一步：Owner浏览器体验并签收R3原型；签收前不进入设计—工程映射、阶段B或阶段C。
+- **PDW-05个人空间：** `R3_STAGE2_PROTOTYPE_DELIVERED / STATIC_SOURCE_CHECK_COMPLETE / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。R0/R1/R2已获Owner认可；R3第一阶段恢复基线盘查已完成；第二阶段已基于PDW-04 R5父壳交付全局底座与墨痕全局伙伴原型。唯一阶段HTML：[R3第二阶段原型](tasks/implementation/PDW/prototypes/墨痕_PDW-05_R3_第二阶段_全局底座与墨痕全局伙伴_V0.1.html)；Blob SHA `4891bcc0a45af5ca8587dd2fca7fc762237aad77`；创建提交 `0774f20ea59d81162a79d7d0508d68328ad7e3ef`。阶段报告：[第二阶段恢复报告](tasks/implementation/PDW/PDW-05_R3_第二阶段全局体验底座与墨痕全局伙伴恢复报告_V0.1.md)，提交 `c415b4cadfb584f842e1c27fd03955f17bfb49d6`。已核对五项移动导航、Admin角色入口、六种情境、Context Envelope字段、静音/自动提示和用户请求/建议分区；真实浏览器、多视口、键盘、触屏与控制台检查均为 `BROWSER_NOT_TESTED`。未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/部署。当前唯一下一步：Owner体验并审核第二阶段HTML；第三阶段前序页面恢复与整合不得提前启动。
 ## 2. PDW统一施工阶段门与M5独立边界
 
 - **阶段A（当前）：** PDW-00至PDW-05按顺序完成设计和五层交接准备；单包状态达到`DESIGN_COMPLETE / HANDOFF_READY / IMPLEMENTATION_NOT_STARTED`后继续下一包设计，不启动对应专项代码施工。
@@ -71,20 +71,19 @@
 5. **P1｜数据隔离：** 10张私有Schema表RLS未启用；既有只读检查未发现其向anon/authenticated直接开放Schema/table权限，但部分服务端策略宽泛，需按Owner/Project作用域回归M5补强。
 6. **真实运行验证：** 当前main浏览器登录、Agent真实调用、真实DB权限、同一Project到Admin/WATCH的全链均为NOT_RUN；历史READY Preview不能替代当前main运行证据。
 
-## 4. 下一步唯一任务
+## 4. 当前下一步唯一任务
 
-**PDW-05 R2已完成并提交，当前唯一下一步是Owner审核R2报告。**
+**等待Owner体验并审核PDW-05 R3第二阶段全局底座与墨痕全局伙伴原型。**
 
-- R0报告：`tasks/implementation/PDW/PDW-05_R0_个人空间现状盘查与设计边界报告_V0.1.md`，Owner已认可。
-- R1报告：`tasks/implementation/PDW/PDW-05_R1_个人空间产品体验架构设计报告_V0.1.md`，Owner已审核通过。
-- R2报告：`tasks/implementation/PDW/PDW-05_R2_个人空间交互模型与数据对象边界设计报告_V0.1.md`。
-- PDW-05正式入口：`tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md` V0.3。
-- R2报告创建提交：`b9af7d4dc48ff293f73ba83a3a2a271c349d587c`；当前状态：`R2_DESIGN_COMPLETE / SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_PENDING`。正式入口和本CURRENT/progress已同步。
-- R2交付：五区交互模型、兴趣脉络对象与生命周期、跨模块恢复/Checkpoint、个人探索旅程与成长成就、资料隐私与授权、A—H八类数据对象、跨模块关系图、角色/Agent权限矩阵、九类状态机、异常恢复规则及工程映射。
-- R2限制：数据库/RLS、真实浏览器、Agent Runtime、跨模块恢复和生产端到端均未运行验证；本轮未制作HTML原型、未设计详细Schema/API/RLS、未修改生产代码/数据/权限。
-- 关键工程差距：EXP会话访问辅助当前允许Operator跨所有者访问；个人空间不得继承该默认授权。WATCH进度API存在，但WatchGallery接线未确认。详见R2报告§13。
-- **停止点：** 等待Owner审核R2并决定是否授权下一阶段。不得自动启动原型阶段、阶段B或阶段C。
-- PDW-00至PDW-05全部逐包完成并签收后，仍须按PLAN V1.19 §6完成阶段B全平台统一工程交接审查；阶段C须Owner签署统一实施基线并另行授权。
+- 唯一HTML：`tasks/implementation/PDW/prototypes/墨痕_PDW-05_R3_第二阶段_全局底座与墨痕全局伙伴_V0.1.html`。
+- 正式报告：`tasks/implementation/PDW/PDW-05_R3_第二阶段全局体验底座与墨痕全局伙伴恢复报告_V0.1.md`。
+- 当前状态：`STAGE2_PROTOTYPE_DELIVERED / OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`。
+- 已完成：PDW-00规范、PDW-04 R5父壳和R3基线的必要复核；统一全局底座继承；五项移动端主导航；Admin角色入口；墨痕六种情境；Context Envelope本地交接与返回；静音/自动提示控制；源码静态核对。
+- 尚未完成：Owner实际体验与签收；真实浏览器、多视口、键盘/触屏运行验收。
+- **停止点：** Owner认可前不得启动第三阶段“前序页面完整恢复与整合”；不得启动阶段B/C或生产接口接线。
+
+PDW-05后续仍服从PLAN V1.19 §6阶段门。第二阶段原型交付不构成生产代码施工授权。
+
 
 ## 5. 既有历史审计入口
 
