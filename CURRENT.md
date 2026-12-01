@@ -1,9 +1,9 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-01（PDW-00—PDW-05均已正式关闭；PDW-05 R4设计—工程映射与R5最终自检完成，状态CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED；V1.1保持原Blob SHA；真实浏览器、数据库/RLS、Agent Runtime和生产端到端仍NOT_RUN；PDW-06已完成R0基线盘查与R1 V0.2体验架构设计，Owner已正式签收R1；当前R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_READY_TO_START）
+> 当前核验日期：2026-12-01（PDW-00—PDW-05均已正式关闭；PDW-05 R4设计—工程映射与R5最终自检完成，状态CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED；V1.1保持原Blob SHA；真实浏览器、数据库/RLS、Agent Runtime和生产端到端仍NOT_RUN；PDW-06已完成R0—R3，R1 V0.2已由Owner正式签收，R2/R3执行方自检通过；当前R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START）
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
-> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.25 §6；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。唯一main执行。PDW-00至PDW-06采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
+> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.26 §6；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。唯一main执行。PDW-00至PDW-06采用“全工作面设计与交接准备→全平台统一工程交接审查→统一授权后施工”三阶段门。
 
 ## 1. 当前产品深化状态
 
@@ -75,20 +75,20 @@
 
 ## 4. 当前下一步唯一任务
 
-**PDW-06｜R3 跨工作面关系、数据边界与设计—工程映射。**
+**PDW-06｜R3跨工作面关系、数据边界与设计—工程映射已完成；当前下一阶段为R4全平台整合HTML交互原型。**
 
-- 当前状态：`IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_READY_TO_START`。
-- 前置条件：PDW-05已正式关闭；PDW-06 R0基线盘查完成；R1 V0.2已由Owner正式签收；R2 V0.1完整报告已交付并通过执行方自检。
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.25 §6。
-- 唯一正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`（现行内容V0.3）。
+- 当前状态：`IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START`。
+- 前置继承：PDW-05已正式关闭；PDW-06 R0基线盘查完成；R1 V0.2已由Owner正式签收；R2 V0.1完整报告和R3 V0.1正式报告均已交付并通过执行方自检。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.26 §6。
+- 唯一正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`（现行内容V0.4）。
 - R2正式报告：`tasks/implementation/PDW/PDW-06_R2_WATCH核心体验结构与交互行为深化设计报告_V0.1.md`。
-- R3核心范围：细化HOME→WATCH、EXP↔WATCH、Studio→Admin→WATCH、WATCH↔个人空间及全局墨痕的对象引用、最小ContextEnvelope、返回锚点、用户确认、授权范围和目标端重新鉴权；明确Work、精确WorkRevision、published pointer、Watch Session/Progress、个人关系/兴趣证据的唯一真源与引用边界；对R2每项重要设计要求建立当前main代码路径/源码或测试证据映射，并给出KEEP / ADAPT / REPLACE / ADD / DEFER、依赖/HOLD责任、验证方法与准出条件；完成M5合同一致性矩阵。
-- R3继承R0已完成的源码/测试盘查，只对新增要求、关键缺口和当前main变化定向核验，不重复无变化范围的全量盘查。
-- R3不得修改生产代码、API、数据库、Schema、迁移、RLS、权限、Agent Runtime或部署，不得改变M5业务合同；不得提前制作R4 HTML。
-- R2/R3均达到PLAN规定的原型准入条件后进入R4：以PDW-05 V1.1为唯一父原型制作完整全平台整合HTML，保留所有已签收工作面和全局底座；Owner审核完整原型体验。
-- Owner签收R4后进入R5：执行五层交付自检、附属矩阵核验并正式收口PDW-06。
-- M5边界：M5继续负责作品/修订真源、Admin发布治理、媒资权利、消费资格、撤权及服务端合同实现和运行验收。API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射仍是既有M5 HOLD；PDW-06不修改M5合同。
-- 当前没有进行中的PDW-06生产代码、API、数据库、RLS、权限、Agent Runtime、CI或部署施工。
+- R3正式报告：`tasks/implementation/PDW/PDW-06_R3_跨工作面关系数据边界与设计—工程映射报告_V0.1.md`。
+- R3完成：四组旅程/六条连接边、对象引用/返回锚点、数据对象唯一真源/生命周期/权限矩阵、全局ContextEnvelope边界、R2要求逐项当前main代码/测试映射、KEEP / ADAPT / REPLACE / ADD / DEFER裁决、M5合同一致性矩阵和HOLD/DEFER责任表均已完成。
+- R3工程核验：以R0代码基线`6a9f2507a09415c59ff5ac2303cb0493cb53363e`至当前main `d066731c9e8596d54eb004ea0478bf38d229b530`的compare确认其间14个提交均为文档变化、无生产源码/测试变化；并定向回读WATCH、进度、媒资、发布资格、全局布局及关键测试。生产浏览器/DB/RLS/Agent/E2E未执行，仍NOT_RUN/NOT_VERIFIED。
+- R3→R4准入：对象/数据关系、ContextEnvelope、M5合同映射、当前main证据、原型范围和HOLD责任均可追溯；结论`R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START`。
+- R4必须以PDW-05 V1.1为唯一父原型，保留所有已签收工作面和全局底座，只在同一父壳中加入WATCH；不得制作孤立WATCH原型。Owner审核完整HTML体验后才能进入R5。
+- M5边界：M5继续负责作品/修订真源、Admin发布治理、媒资权利、消费资格、撤权及服务端合同实现和运行验收。API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射和生产运行验证仍是既有HOLD；PDW-06不修改M5合同。
+- 本轮未制作HTML原型，未修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/CI/部署；当前没有进行中的PDW-06生产工程施工。
 ## 5. 既有历史审计入口
 
 - [MAB工程全面审计报告 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_工程全面审计报告_20261126_V1.0.md)。
