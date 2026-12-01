@@ -2510,6 +2510,8 @@ render();
  $("accountLevelSelect")?.addEventListener("change",e=>{state.level=e.target.value;state.levelApplication=null;addAudit("LEVEL_PREVIEW",state.level+"作为当前有效等级预览");updateAccount();});
  $("accountRoleSelect")?.addEventListener("change",e=>{const role=e.target.value;state.systemRole=role;if(role!=="none"&&window.setGlobalPreviewRole)window.setGlobalPreviewRole(role);else{document.querySelectorAll("[data-preview-role]").forEach(el=>el.classList.remove("selected"));updateAccount();}addAudit("GOVERNANCE_GRANT_PREVIEW",role);});
  $("legacyRoleSelect")?.addEventListener("change",e=>{state.legacyRole=e.target.value;addAudit("LEGACY_ROLE_FIELD_PREVIEW",state.legacyRole);updateAccount();});
+ $("grantStatusSelect")?.addEventListener("change",e=>{state.grantStatus=e.target.value;addAudit("GOVERNANCE_GRANT_STATUS_PREVIEW",state.grantStatus);updateAccount();});
+ $("grantScopeSelect")?.addEventListener("change",e=>{state.grantScope=e.target.value;addAudit("GOVERNANCE_GRANT_SCOPE_PREVIEW",state.grantScope);updateAccount();});
  $("accountOwnerToggle")?.addEventListener("change",e=>{state.ownerIdentity=e.target.checked;addAudit("OWNER_IDENTITY_PREVIEW",state.ownerIdentity?"Owner身份启用":"Owner身份关闭");updateAccount();});
  $("autoUpgradeL2")?.addEventListener("change",e=>{state.autoUpgradeL2=e.target.checked;addAudit("L1_L2_AUTO_POLICY_PREVIEW",state.autoUpgradeL2?"启用Owner预先批准的L1→L2规则":"关闭自动升级规则");updateAccount();});
  $("registrationMode")?.addEventListener("change",e=>{state.registrationMode=e.target.value;addAudit("REGISTRATION_MODE_PREVIEW",state.registrationMode);updateAccount();});
