@@ -1,8 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.26
+版本：V1.27
 
-本版更新（2026-12-01）：在V1.25基础上，依据PDW-06 R3正式报告与独立自检结果，登记R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START；同步正式入口、CURRENT和progress。仅更新阶段状态与成果索引，不改变R3/R4准入准出标准、M5合同、PDW-00至PDW-05既有签收及PDW阶段B/C门禁。
+本版更新（2026-12-01）：在V1.26基础上，登记PDW-06 R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED，记录唯一全平台整合HTML原型及R4交付/自检报告；同步正式入口、CURRENT和progress。仅更新R4完成状态与成果索引，不改变R4→R5准入准出标准、M5合同、PDW-00至PDW-05既有签收及PDW阶段B/C门禁。
 
 本计划落实 MAB-ENG-01、MHKA-00—05 和经授权的专业合同。M5主线见§3.6 B/C/D，同一真实作品最终验收按§3.6 B；产品体验深化与设计工程衔接按§6 PDW-00→PDW-01→PDW-02→PDW-03→PDW-04→PDW-05→PDW-06的唯一顺序执行。
 
@@ -436,7 +436,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 ### PDW-06｜WATCH浏览与内容消费工作面完整继承设计
 
-**当前状态：** `IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START`。R0基线盘查、R1体验架构、R2核心体验/交互行为深化及R3跨工作面关系、数据边界与设计—工程映射均已完成；R1 V0.2已由Owner正式签收，R2/R3执行方自检通过。R3正式报告：[PDW-06 R3跨工作面关系、数据边界与设计—工程映射报告V0.1](../PDW/PDW-06_R3_跨工作面关系数据边界与设计—工程映射报告_V0.1.md)。当前唯一下一任务为R4｜全平台整合HTML交互原型。R4必须继承PDW-05 V1.1唯一父原型；不得另做孤立WATCH原型。API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射及生产运行验证继续保持M5 HOLD，不因R3完成而解除。
+**当前状态：** `IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`。R0—R3均已完成；R1 V0.2由Owner正式签收，R2/R3/R4执行方自检通过。R4唯一原型：[PDW-06 R4全平台整合交互原型V0.1](../PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html)，Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`，提交 `ff54afba317dc829b1b7448374d6c8137f2f039e`；R4报告：[全平台整合HTML交互原型交付与自检报告V0.1](../PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md)。当前停止于Owner体验审核，未签收前不得启动R5。API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射及生产运行验证继续保持M5 HOLD。
 
 **依赖与权威输入：** PDW-05 `CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED`，前置条件满足。R0报告：[PDW-06 R0｜WATCH现状与全平台设计继承基线盘查](../PDW/PDW-06_R0_WATCH现状与全平台设计继承基线盘查报告_V0.1.md)。R1正式基线：[PDW-06 R1｜WATCH作品世界与沉浸式消费体验架构设计报告V0.2](../PDW/PDW-06_R1_WATCH最小完整体验架构设计报告_V0.2.md)。正式入口：[PDW-06 WATCH浏览与内容消费工作面完整继承设计正式入口](../PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md)。唯一父原型：`tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html`，不得另起孤立WATCH原型或丢失既有工作面。
 
@@ -451,7 +451,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 1. **R1｜作品世界与沉浸式消费体验架构：已完成并由Owner签收。** 权威成果为R1 V0.2。后续阶段继承其产品定义、边界和M5约束；除非发现实质冲突并经Owner授权，不得无理由推翻。
 2. **R2｜WATCH核心体验结构与交互行为深化（已完成）。** 已形成正式报告：[PDW-06 R2 WATCH核心体验结构与交互行为深化设计报告V0.1](../PDW/PDW-06_R2_WATCH核心体验结构与交互行为深化设计报告_V0.1.md)。报告覆盖作品浏览/选择/进入、沉浸式消费、文本与图像能力边界、进度与个人空间交接、全局墨痕情境输入及提示门槛、跨工作面返回、组件职责、用户旅程、状态/异常/撤权/修订失效与恢复，并保留M5既有HOLD和媒介DEFER。执行方独立自检通过，状态`R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_READY`；未制作HTML原型，未修改父原型或生产工程。
 3. **R3｜跨工作面关系、数据边界与设计—工程映射。** 在R1/R2已确定设计基础上，细化HOME→WATCH、EXP↔WATCH、Studio→Admin→WATCH、WATCH↔个人空间及全局墨痕的对象引用、最小ContextEnvelope、返回锚点、用户确认、授权范围和重新鉴权；明确作品、精确WorkRevision、观看进度、个人关系/兴趣证据的唯一真源与引用边界。对每项设计要求建立设计—工程映射，至少包含要求ID/用户情境、组件职责、当前main代码路径、源码/测试证据、KEEP/ADAPT/REPLACE/ADD/DEFER、依赖/HOLD责任、验证方法与准出条件。继承R0盘查证据，不重做无变化范围；只对新增要求、关键缺口和当前main变化定向核验。完成M5合同一致性矩阵，严格保留精确修订、G5、rights、purpose、consumer、scope和撤权规则。R3不修改生产代码、API、数据库、Schema、迁移、RLS、权限、Agent Runtime或部署。
-4. **R4｜全平台整合HTML交互原型。** 只有R2体验/行为契约与R3跨面关系、数据边界、M5映射全部达到原型准入条件后方可启动。以PDW-05 V1.1为唯一父原型，交付一个完整全平台整合HTML文件；保留HOME、EXP、Studio、Admin、个人空间、全局导航、全局墨痕唯一宿主及既有已签收内容，只在同一父壳中加入WATCH。原型须表达WATCH核心浏览—选择—沉浸消费—墨痕情境提示—必要返回/个人沉淀的完整路径，关键交互可操作，模拟数据/身份/权限/Agent响应明确标识，不得冒充生产能力。执行HTML结构、脚本语法、静态DOM/ID、关键交互模拟、父壳继承和响应式规则自检；浏览器未执行项按真实状态标记NOT_RUN/NOT_TESTED，不得用静态检查冒充浏览器通过。
+4. **R4｜全平台整合HTML交互原型（已完成，待Owner体验审核）。** 以PDW-05 V1.1为唯一父原型，在原父壳内深化WATCH并交付唯一完整全平台HTML文件：[墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html](../PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html)。父原型其余内容经逆向还原核验逐字节一致；HOME、EXP、Studio、Admin、个人空间、全局导航和唯一全局墨痕宿主完整保留。WATCH作品浏览/选择、沉浸体验、章节/依据、全局墨痕情境提示、收藏/稍后继续/札记、个人空间交接、EXP交接/返回及异常情境均已表达，模拟数据/身份/资格/Agent响应明确标识。R4报告：[PDW-06 R4全平台整合HTML交互原型交付与自检报告V0.1](../PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md)。静态结构、6段JavaScript语法、新增ID、父壳继承和响应式规则自检通过；真实浏览器、多视口、键盘/屏幕阅读器、触屏及生产运行均为NOT_RUN/NOT_TESTED，不得冒充通过。状态：`R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`。R4不修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime或M5合同，不解除任何M5 HOLD/DEFER。
 5. **R5｜五层交付自检与PDW-06正式收口。** 对照§6.1.1五层标准逐项核验设计规范、组件与行为契约、设计—工程映射、唯一整合HTML原型、工程实施与验收标准；同步核验M5合同一致性矩阵、跨工作面旅程/交接矩阵、HOLD/DEFER责任表、父壳继承及原型关键交互。执行方完成技术文档和静态/模拟自检；Owner对R4完整HTML体验签收后，执行方完成最终收口。任何未执行项如实标NOT_RUN；未关闭的关键HOLD、五层不一致或Owner未签收不得关闭PDW-06。
 
 **阶段准入与准出：**
