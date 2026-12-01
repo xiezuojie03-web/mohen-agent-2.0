@@ -1379,3 +1379,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **B3最终一致性复核补记：** 回读V1.1、CURRENT、progress及附属施工图册，确认四份文件均在main可读取；附属文档Blob SHA `888ead2bbcc10cc63f3a3042a685be625df3fa46`、V1.1 B3章节与附件索引、CURRENT B4唯一下一步、progress B3执行记录均存在。将V1.1首页状态行从`B3_READY`校准为`B3_COMPLETE / ENGINEERING_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`，对应提交 `7e41a79b31299f506004d7c7db1a3dc67ccdd687`（V1.1新Blob `e61bb60e6aa7eaf672c3054fe0723e89e6c18d45`）。从B3执行前HEAD `b8a6d2a290601ac9085bfb07afd7d0cbb0d7230f`比较至B3当前提交序列，4个提交仅涉及CURRENT、progress、B3附属施工图册和V1.1；无业务源码、API、Schema、迁移、RLS、权限、Runtime、D/L/G、Gate、Registry、Runner、CI或部署文件变化。最终停止点仍为`B3_COMPLETE / ENGINEERING_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`。
+
+
+- **附件索引闭环补记：** 最终回读施工图册时，将其“附属文档索引/非独立权威身份”自检项从待索引状态关闭为PASS；对应附件最终Blob SHA为`13188deff69f177db4bb96edacd757187e2d71e8`。随后同步V1.1附属文档索引SHA，V1.1最终Blob SHA为`e923d99fd33bf5cd3278dc5f9b090bc356eb4668`。本次仅修正文档自检状态与精确索引，不改变38项Mapping施工裁决、HOLD/DEFER、授权边界或B3准出结论。
