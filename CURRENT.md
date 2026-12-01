@@ -82,7 +82,7 @@
 - **B1状态：** `B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY`；38项Mapping ID及逐项证据字段继承，不重做。
 - **B2状态：** `B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS / B3_READY`。38/38 Mapping均完成实施性质与工程处理动作双轴分类；复用、局部替换、新增、HOLD/DEFER及专业授权边界已写入V1.1 B2.1—B2.6。
 - **唯一阶段B成果总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`。B2结果直接写入同一V1.1，无平行B2报告、无附属技术文档。
-- **核心裁决：** 仅H-01首页门户局部组织、S-01 Studio四阶段局部呈现、A-01 Admin九入口局部导航组织允许局部REPLACE；不重建根壳、后端、业务真源或M5生产链。G-04/G-05、X-02、A-02/A-04、P-01/P-03、W-05及跨面上下文接线按缺失能力新增，但不因分类而获运行/Schema/权限授权。
+- **核心裁决：** 仅Mapping H-01首页门户局部组织、Mapping S-01 Studio四阶段局部呈现、Mapping A-01 Admin九入口局部导航组织允许局部REPLACE；不重建根壳、后端、业务真源或M5生产链。G-04/G-05、X-02、A-02/A-04、P-01/P-03、W-05及跨面上下文接线按缺失能力新增，但不因分类而获运行/Schema/权限授权。
 - **持续HOLD：** H-01—H-10等M5/身份/权限风险保持有效；API-081进度资格差异、watch_sessions迁移/RLS、独立Reviewer/Gate、同一真实作品端到端、Agent连续上下文、EXP跨Owner访问及个人数据服务均未解除。H-11—H-15未实现/未接通；H-16仍NOT_RUN；D-01—D-03继续DEFER。
 - **专业授权边界：** 本轮未授权Schema/迁移/RLS、身份权限/Grant、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署、生产DB/Storage、正式发布或Provider扩大。Owner/Operator身份不等于跨用户访问授权。
 - **验证边界：** B2为静态证据/合同裁决；未运行浏览器、多视口、键盘/读屏、触屏、云端DB/migration ledger/RLS、真实Agent/Provider、HTTP/E2E、CI或部署。相关项保持NOT_RUN/NOT_VERIFIED。
