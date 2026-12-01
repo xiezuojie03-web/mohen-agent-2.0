@@ -1041,7 +1041,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PDW-06定位：** WATCH“正式作品体验舞台 + 全局墨痕”双组件工作面；负责产品体验、现有M5工程继承核验、KEEP / ADAPT / REPLACE / ADD / DEFER裁决、完整五层交付包、M5合同一致性矩阵、跨工作面旅程/交接矩阵、遗留差距责任表及延续现有全平台父壳的可操作HTML原型。
 - **M5边界：** M5继续负责作品/修订真源、Admin发布治理、媒资权利、消费资格、撤权、服务端接口与业务合同实现及运行验收。PDW-06不得复制业务真源、重建消费服务或改写M5合同；WATCH只消费Admin批准发布的精确WorkRevision，并遵循当前资格、权利、purpose、consumer、scope和撤权约束。
 - **顺序与门禁：** PDW-06依赖PDW-05 CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED；PDW-05签收前不得启动。PDW-00至PDW-06全部逐包签收后才启动阶段B全平台统一工程交接审查；阶段C仍须Owner另行签署统一实施基线并明确授权。
-- **PLAN：** tasks/implementation/MAB/PLAN.md V1.21；本轮最终提交SHA d4c8647ae960b58fd340ee1f611ee52710384478；PDW-06计划状态明确为 PLANNED / NOT_STARTED（含PDW-06范围、阶段门、WATCH与M5责任边界）。
+- **PLAN：** tasks/implementation/MAB/PLAN.md V1.21；本轮最终提交SHA 63cdf70decd24590e968e26789f4ec7ebab8886a；PDW-06计划状态明确为 PLANNED / NOT_STARTED（含PDW-06范围、阶段门、WATCH与M5责任边界）。
 - **CURRENT：** 已同步PDW-06 PLANNED / NOT_STARTED、PDW-05 V1.1 Owner审核停止点及PLAN V1.21；提交SHA a655d9c48d6acecd90ea73c3e7e459717b4610f1。
 - **本轮边界：** 未创建PDW-06正式执行入口，未启动WATCH研究/设计，未修改WATCH或M5生产代码、API、数据库、Schema、RLS、权限、Agent Runtime、CI或部署；未改变PDW-05当前状态。
 - **当前唯一任务：** Owner审核并签收PDW-05全平台整合原型V1.1。真实浏览器、多视口、键盘/触屏与控制台检查仍为 BROWSER_NOT_TESTED，不伪报运行PASS。
