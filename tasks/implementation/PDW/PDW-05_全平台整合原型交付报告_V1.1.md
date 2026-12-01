@@ -18,10 +18,10 @@
 
 - **文件路径：** tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html
 - **GitHub分支：** main
-- **最新Blob SHA：** b2343fb6e2a232434c35065d56cadbcdb718eb8f
-- **最新修订提交：** 0e6e16839f2926702b0602834371599b1b8a1a7f
+- **最新Blob SHA：** da0fe228dea58b0cd1b6a89664491666a08e49c5
+- **最新修订提交：** bc2f04f654273d22cb6326594ca30fa767d02696
 - **源基线：** V1.0结构性修复版，Blob SHA 43daea7d1b0df8ca87aa2873a14a9fef3ea61a8b，提交2bf762b07b20f81101ede94ae28d7ce066e17307
-- **文件大小：** 约475KB
+- **文件大小：** 约479KB
 - **原型策略：** V1.1由V1.0直接增量修订，V1.0保留为历史版本，不覆盖、不另起工作面原型。
 
 ## 3. 相较V1.0的主要修订
@@ -59,7 +59,7 @@
 - Owner Governance Identity最高治理身份；
 - 旧roles[]兼容字段（独立于正式Governance Grant）。
 
-治理职责预览沿用PDW-04正式Governance Grant模型：reviewer、asset_reviewer、operator、admin_daily、audit_reader。旧roles[]中的member/creator/operator/reviewer字段单独作为兼容字段展示，不再把旧creator等同于L3，也不把旧member等同于L1。Owner Governance Identity独立于User Level和Grant。
+治理职责预览沿用PDW-04正式Governance Grant模型：reviewer、asset_reviewer、operator、admin_daily、audit_reader。Grant状态与业务域范围独立展示；只有Owner签发的active Grant且业务域范围有效时，非Owner才可进入相应Admin子工作区。旧roles[]中的member/creator/operator/reviewer字段单独作为兼容字段展示，不再把旧creator等同于L3，也不把旧member等同于L1。Owner Governance Identity独立于User Level和Grant。
 
 ### 3.4 注册、等级申请与登录恢复
 
@@ -101,8 +101,8 @@
 
 - 保留Admin原有八个治理工作区；
 - 在“用户与权限治理”页增加当前体验账号的身份/等级组合预览；
-- 独立展示Principal、Account、User Level、Account Status、Governance Grant、Legacy roles[]和Owner身份；
-- 细粒度Grant范围和服务端权限仍属于模拟边界，不声称真实授权已经实施。
+- 独立展示Principal、Account、User Level、Account Status、Governance Grant职责类型/状态/业务域、Legacy roles[]和Owner身份；
+- Admin入口和子工作区按Owner身份或有效Grant业务域范围模拟过滤；Grant的项目/对象、动作、数据范围、purpose、期限、撤销和审计字段仍未完整模拟，真实服务端权限也未实施。
 
 ## 4. 源码静态自检
 
@@ -112,7 +112,7 @@
 |---|---|---|
 | 五段内联JavaScript语法解析 | PASS | 五段脚本均通过Function语法解析 |
 | 外层HTML标签栈/闭合检查 | PASS | 外层标签栈归零，无发现错序闭合 |
-| 外层DOM ID唯一性 | PASS | 158个外层DOM ID，无重复 |
+| 外层DOM ID唯一性 | PASS | 162个外层DOM ID，无重复 |
 | 六个工作面容器 | PASS | HOME、EXP、Studio、WATCH、Admin、个人空间均存在 |
 | 全局墨痕宿主唯一性 | PASS | 外层DOM中仅一个agentPanel |
 | 六工作面停靠适配规则 | PASS | 六个工作面均有对应停靠空间适配规则 |
@@ -120,11 +120,11 @@
 | 导航切换保持模式 | PASS（源码） | nav包装逻辑保留停靠/浮动模式 |
 | 六种情境夹具 | PASS（源码） | 六工作面情境键均存在 |
 | 自动ContextEnvelope交接 | PASS（源码） | 用户导航触发本地Envelope演示 |
-| 身份/等级/Grant/状态分离 | PASS（源码） | 独立字段、控件和展示节点存在 |
+| 身份/等级/Grant/状态分离 | PASS（源码） | Principal、Account、L1/L2/L3、Grant职责类型/状态/业务域、legacy roles[]、Owner和Account Status独立展示 |
 | 注册与等级申请流程 | PASS（源码） | OPEN/INVITE/CLOSED、申请、检查、批准/拒绝和快照恢复入口存在 |
 | L2研究准备/L3 Studio门禁 | PASS（源码） | L2轻量准备入口与L3正式Studio门禁存在 |
 | 个人空间访问门 | PASS（源码） | 未登录和受限账号不显示私有个人空间iframe |
-| Admin身份等级预览 | PASS（源码） | 用户治理页存在当前体验账号身份组合卡片 |
+| Admin身份等级预览 | PASS（源码） | 用户治理页显示身份组合和Grant状态/范围；非Owner按业务域过滤子工作区 |
 | 新增运行逻辑的生产API调用 | PASS（静态） | 新增V1.1运行脚本未引入fetch、XHR、WebSocket、Supabase客户端调用 |
 
 说明：上述PASS是源码静态检查，不是浏览器真实运行、真实Agent、真实数据库、真实权限或真实持久化验收。
@@ -147,7 +147,7 @@
 12. L2→L3申请、Owner批准/拒绝；
 13. L2轻量研究准备记录；
 14. L3正式Studio入口；
-15. Admin治理Grant入口；
+15. Owner签发Grant状态/范围后，按业务域进入受限Admin子工作区；
 16. 个人空间访问门与继续体验入口。
 
 这些交互尚未经过真实浏览器点击测试，不能标记为运行PASS。
@@ -173,7 +173,7 @@
 | ContextEnvelope | 本地交接演示，不持久化到服务端 |
 | Agent建议/前置检查 | 本地模拟，不代表真实Agent Runtime |
 | 登录/注册/退出 | 本地模拟，不连接Auth |
-| User Level/Grant/Account Status | 本地模拟，不代表真实权限发放 |
+| User Level/Grant职责/状态/范围/Account Status | 本地模拟，不代表真实权限发放 |
 | Admin审核/等级批准 | 本地模拟，不写入治理审计数据库 |
 | 个人空间记录 | 既有本地iframe演示，不代表真实个人数据恢复 |
 | WATCH观看 | 本地模拟，不代表M5正式消费链 |
