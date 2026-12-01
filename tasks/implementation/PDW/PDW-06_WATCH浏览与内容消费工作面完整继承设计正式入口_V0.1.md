@@ -1,8 +1,8 @@
 # 墨痕 PDW-06｜WATCH浏览与内容消费工作面完整继承设计正式入口
 
-版本：V0.5（PLAN V1.27同步版）  
+版本：V0.6（PLAN V1.28同步版）  
 更新日期：2026-12-01  
-状态：IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED  
+状态：CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED  
 **权威关系：** PLAN V1.27 §6为唯一施工权威；本入口仅提供PDW-06基线索引和执行说明，不独立改变任务顺序、阶段准入/准出、交付或关闭条件。若本入口与PLAN不一致，以PLAN为准，并须先修订同步后再执行。  
 仓库：xiezuojie03-web/mohen-agent-2.0  
 分支：main
@@ -60,11 +60,34 @@ R2将R1架构落实为两种连续主状态：作品世界/浏览与作品体验
 
 **R3准出状态：** `R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START`。当前main定向源码/测试证据已核验；R3所有未实现能力、M5 HOLD和媒介DEFER均已登记责任及关闭条件，不存在未登记关键设计空白。API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射及生产浏览器/DB/RLS/Agent/E2E仍为原有M5 HOLD，R3不解除。
 
-**R4已完成：全平台整合HTML交互原型已交付，等待Owner体验审核。** 唯一原型：[墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html](prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html)，Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`，提交 `ff54afba317dc829b1b7448374d6c8137f2f039e`。R4交付与自检报告：[PDW-06 R4全平台整合HTML交互原型交付与自检报告V0.1](PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md)。父原型其余内容经逆向还原逐字节一致；静态结构、6段脚本语法、新增ID、跨面交互绑定和响应式规则自检通过。浏览器、多视口、键盘/读屏、触屏和生产运行仍NOT_RUN/NOT_TESTED。当前状态`R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`。Owner体验签收前不进入R5。
+**R4已完成并获Owner体验签收（2026-12-01）。** 唯一原型及其Blob SHA保持不变；Owner明确认可该整合原型，R5准入条件满足。 唯一原型：[墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html](prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html)，Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`，提交 `ff54afba317dc829b1b7448374d6c8137f2f039e`。R4交付与自检报告：[PDW-06 R4全平台整合HTML交互原型交付与自检报告V0.1](PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md)。父原型其余内容经逆向还原逐字节一致；静态结构、6段脚本语法、新增ID、跨面交互绑定和响应式规则自检通过。浏览器、多视口、键盘/读屏、触屏和生产运行仍NOT_RUN/NOT_TESTED。当前状态`R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_ACCEPTED`。Owner已签收；R5已按PLAN V1.28完成。
 
-Owner完成R4体验签收后，执行方进入R5｜五层交付自检与正式收口。R5须对照PLAN V1.27 §6.1.1核验五层交付及所有附属矩阵，合格后正式关闭PDW-06。
+Owner完成R4体验签收后，执行方进入R5｜五层交付自检与正式收口。R5已对照PLAN V1.28 §6.1.1核验五层交付及所有附属矩阵，并完成PDW-06正式关闭。
 
 R4仅交付设计级整合HTML原型与自检报告；未启动R5、PDW阶段B/C或PDW专项生产工程施工，未修改API、数据库、Schema、迁移、RLS、权限或Agent Runtime，不改变M5发布、精确修订、G5、rights、consumer、purpose、scope和撤权合同。
+## 7. R5五层交付自检与正式关闭回执
+
+**正式状态：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED`。
+
+**R5最终报告：** [PDW-06 R5五层交付自检与正式收口报告V0.1](PDW-06_R5_五层交付自检与正式收口报告_V0.1.md)。
+
+**五层自检结论：**
+1. 产品设计与体验规范：PASS。R1签收定位、R2双状态连续体验、R3跨面与数据边界、R4原型表达一致；WATCH保持正式发布作品浏览与沉浸消费，不扩展为管理后台、第二HOME或独立Agent。
+2. 组件与行为契约：PASS。浏览/选择/进入/沉浸、章节与依据、进度、个人主动行为、墨痕提示门槛、跨面交接、返回、撤权/失效和异常恢复均有可追溯契约；原型模拟不冒充生产事件。
+3. 设计—工程映射：PASS_WITH_LIMITATIONS。R3的W-01—W-20映射及M5合同矩阵经当前main源码定向回读复核；KEEP / ADAPT / REPLACE / ADD / DEFER均有范围和依赖。生产能力未验证项仍保持HOLD/NOT_VERIFIED。
+4. 全平台整合HTML原型：PASS_WITH_LIMITATIONS。R4唯一原型完整继承PDW-05 V1.1父壳及HOME、EXP、Studio、Admin、个人空间、PDW-00全局底座；Owner已签收。静态检查与R4报告证据继承；真实浏览器、多视口、键盘/读屏、触屏仍NOT_RUN。
+5. 工程实施与验收准备：PASS_WITH_LIMITATIONS。实施边界、依赖、顺序、正反向验收和责任归属已明确；工程尚未实施，M5 HOLD及媒介DEFER保持有效。
+
+**跨工作面核验：** HOME→WATCH、EXP↔WATCH、Studio→Admin→WATCH、WATCH↔个人空间以及全局墨痕情境输入/返回锚点均有正式设计和原型表达；目标端重新鉴权，不把导航、ContextEnvelope、历史或返回锚点当授权凭证。
+
+**M5不变量：** 精确WorkRevision、唯一published pointer、独立G5、rights、purpose、consumer、scope、逐请求媒资核验、撤权失败关闭及已交付字节边界均未修改。H-M5-01至H-M5-04继续由M5负责，不因PDW-06关闭而解除。
+
+**R4原型Owner签收：** 已于2026-12-01明确认可。签收范围为原型体验效果，不代表浏览器运行、真实Agent、数据库/RLS或生产E2E通过。
+
+**正式关闭裁决：** PLAN V1.28规定的R5工作已完成；五层交付一致且关键限制均已登记；不存在阻断PDW-06设计收口的未披露问题。PDW-06正式关闭。关闭仅代表设计交付与工程交接准备完成，不授权阶段C工程施工，不代表WATCH生产能力或M5工程准出。
+
+**下一阶段：** 按PLAN V1.28 §6.1.2，PDW-00至PDW-06阶段A设计交接均已完成，下一项正式任务为阶段B「全平台统一工程交接审查」。本入口不启动阶段B，也不构成阶段C施工授权。
+
 ## 6. 全局阶段门
 
 PDW-00至PDW-06全部完成并逐包签收后，进入阶段B全平台统一工程交接审查；阶段C须Owner另行签署统一实施基线并明确施工授权。PDW-06签收不等于WATCH生产实现或M5验收通过。
