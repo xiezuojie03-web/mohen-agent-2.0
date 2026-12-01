@@ -1356,3 +1356,23 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **B2文档自检格式补强：** 回读V1.1后发现双轴分类虽已按顺序记录，但`HOLD / DEFER`类别自身含斜杠，可能造成与第二组处理动作混读。已将38项统一改为显式字段“实施性质”与“工程处理动作”，不改变任何分类值或裁决。报告更新提交`4bfc8dc34b9b015c01088383a0c7c09c41918341`（Blob `e81177989f1421e208d738fa3576f9764e2fe03d`）。同时将CURRENT中的三个REPLACE对象明确标为“Mapping H-01/S-01/A-01”，避免与M5风险编号H-01混淆；CURRENT提交`f266780ff3cdda5bee3f6617c9e5da0219538641`（Blob `68ee54a5c5f390a90b9c49a4fc6a01de27c2f7a3`）。本次为表达清晰度校准，不改变B2分类、自检或授权边界。
+
+
+## 2026-12-01｜阶段B B3全平台工程施工图册编制完成（B3_COMPLETE / ENGINEERING_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY）
+
+- **正式授权与施工权威：** 按Owner正式指令启动B3；执行依据main分支PLAN V1.34 §0、§7.1 B3及§7.1.1。唯一施工仓库`xiezuojie03-web/mohen-agent-2.0`，唯一分支`main`。PLAN V1.34保持不变。
+- **执行前基线：** main HEAD `b8a6d2a290601ac9085bfb07afd7d0cbb0d7230f`；V1.1报告Blob SHA `e81177989f1421e208d738fa3576f9764e2fe03d`；CURRENT Blob SHA `68ee54a5c5f390a90b9c49a4fc6a01de27c2f7a3`。B0/B1/B2状态均已达到准出；B3只承接，不重做。
+- **输入继承：** 深读PLAN V1.34 §0、§7.1 B3完整条款、§7.1.1.1—§7.1.1.6；回读CURRENT、progress、V1.1 B0/B1/B2成果；继承B1.3全部38项Mapping、B1.4跨面旅程与依赖、B1.5风险/HOLD/DEFER、B1.9逐项证据字段补强及B2.1—B2.6双轴裁决/复用/授权边界；未重做B0/B1/B2，未重读七个PDW全部研究过程。
+- **设计与专业合同继承：** PDW-06 R4唯一全平台整合原型Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`；专项责任按PDW-00—PDW-06正式成果继承。专业约束保留M5、身份权限、KALC、Agent专业能力、H1/H2/H3、ENGINEERING_HANDOFF等既有合同；未将DESIGN_TARGET_NOT_APPLIED写成已激活。
+- **当前main定点证据核验：** 从main回读E-01—E-29相关根布局、GlobalNav、HOME、Studio页面/Workbench/Project API/WorkRevision API、EXP页面/Workbench/Session API/ownership helper、Admin页面/Workbench/发布API、WATCH Gallery/作品列表/进度API/媒资代理、publication/正式出版/资格服务、watch_sessions迁移草案及四份专业合同。Blob SHA与B1登记证据一致；只证明源码版本未变，不代表部署、DB/RLS或运行PASS。未做无依据全仓扫描。
+- **唯一附属文档裁决：** 因38项施工图包含较大规模的工程对象、数据/权限、接口/事件、异常、责任/依赖、授权门及验收细节，符合PLAN §7.1.1.3独立技术交接用途，建立一份附属技术文档，不机械拆分多份、不复制完整Mapping矩阵：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，文档ID `MAB-B3-BLUEPRINT-01`，Blob SHA `888ead2bbcc10cc63f3a3042a685be625df3fa46`。文档明确其非独立施工权威、不授予施工权限。
+- **38项覆盖：** G-01—G-06、H-01—H-02、X-01—X-03、S-01—S-04、A-01—A-04、P-01—P-03、W-01—W-05、C-01—C-06、M5-01—M5-03、AUTH-01—AUTH-02共38项全部覆盖。每项保留原Mapping ID；B3判断现有主单元均为单一逻辑责任/验收边界，未创建子实施ID。
+- **核心工程决策：** 根布局只负责一次性共享壳装配；GlobalNav/MobilePrimaryNav/GlobalFooter属于呈现层；唯一MohenHost与ContextEnvelope/Receipt/Checkpoint分责，Runtime不塞入layout、不建立六套Agent。HOME只REPLACE首页门户局部组织；Studio只REPLACE四阶段UI为U0—U4呈现；Admin只REPLACE九入口导航组织。KEEP唯一D/L/G、Runner/Registry、13类资产合同、不可变Revision/CAS/幂等、WorkRevision/PublicationSnapshot、G5/rights、现有Session/Owner及WATCH eligible/媒资守卫。
+- **身份/私有数据边界：** User/Session、对象Owner、Project、ACTIVE Membership、Grant、Reviewer、Operator分别定义；Owner/Operator身份不自动授予跨用户私有数据权限；所有目标端重新鉴权；导航、URL、ContextEnvelope、Receipt、Checkpoint和返回锚点均不是权限票据。
+- **HOLD/DEFER保护：** H-01—H-16及D-01—D-03全部原样继承。特别是独立Reviewer/G5、Schema差异、API-081、watch_sessions迁移/RLS、playhead映射、同一真实作品E2E、Agent连续上下文、Studio编辑/恢复、10张私有表RLS、EXP Operator跨Owner、个人数据服务均未解除。C-04/C-05保持受限说明；D-01—D-03不纳入最小实施范围。
+- **授权边界：** 未授权Schema/数据库/迁移/RLS、身份权限/Membership/Grant、Agent Runtime/Receipt/Checkpoint生产接入、D/L/G、Gate/Reviewer、Registry/Runner、CI/部署、生产DB/Storage、正式发布、Provider/账号/密钥/费用扩大。施工图列入不等于施工授权。
+- **验收与自检：** 38/38覆盖PASS；源码Blob SHA定点复核PASS_WITH_LIMITATIONS；施工边界/复用/专业合同/授权门/HOLD隔离PASS；页面/API/字段/Runtime中未经批准的目标细节明确标记不得自行补造；Envelope/Receipt/Checkpoint与运行验收保持LIMITATIONS。真实浏览器、多视口、键盘/读屏/触屏、DB/migration ledger/RLS、Agent/Provider、HTTP/E2E、CI、部署均NOT_RUN。最终自检`ENGINEERING_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS`。
+- **文档同步与提交：** 新增施工图册提交 `361f20268cc7cfefde2059e4fee807e8e984a3ef`；更新V1.1整合B3章节及附件索引提交 `4ed89eaa0cb6c7fcbe75a38d4fdbd0016f93ad0c`（新Blob `f614c03bd17ff7c2cf69951ac5cc7141e30383aa`）；更新根目录CURRENT提交 `c1f2c44edbdc440d30ae956e800e6e63ac5b5c40`（新Blob `9145982e2ab644e4d57a13be9905939d3717ba8b`）；本progress追加后提交。未修改PLAN V1.34。
+- **Owner裁决检查：** 未发现R4/PDW专项、B2裁决与专业合同之间需要Owner新增裁决的产品原则冲突；未决事项均为已有专业责任/授权门内的工程阻断，按B2.4继续HOLD/DEFER。
+- **执行边界：** 只新增附属施工图册并更新V1.1、CURRENT、progress；未修改业务源码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署、生产数据或Provider配置。
+- **最终状态：** `B3_COMPLETE / ENGINEERING_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`。阶段B仍须B4、B5及Owner签署；阶段C仍`NOT_AUTHORIZED / NOT_STARTED`。B3完成后立即停止，不自动启动B4。
