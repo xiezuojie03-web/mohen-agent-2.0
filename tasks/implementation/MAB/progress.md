@@ -1353,3 +1353,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **验证边界：** 未运行浏览器、多视口、键盘/读屏/触屏、云端数据库/migration ledger/RLS、真实Agent/Provider、HTTP/E2E、CI或部署测试；38项B1测试字段仍按原记录保持NOT_RUN/E4未验证，不将静态证据升级为运行PASS。
 - **文档同步与提交：** 先更新V1.1，提交`315856713962e0a128c19dd015d285a09425163d`（新Blob `b5f9212353ff4204b3f7a6ad3238b4e5875f7434`）；再同步CURRENT，提交`b74999041203cbee2db54c3bf6a9034ce35fae67`（新Blob `d8107c374a44ac28155dd269772c8ed4ecf81741`）；本progress追加B2记录后提交。PLAN保持V1.34不变。
 - **B2最终状态：** `B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS / B3_READY`。阶段B整体仍未完成B3—B5、未获Owner签署；阶段C仍`NOT_AUTHORIZED / NOT_STARTED`。B2完成后立即停止，不自动启动B3。
+
+
+- **B2文档自检格式补强：** 回读V1.1后发现双轴分类虽已按顺序记录，但`HOLD / DEFER`类别自身含斜杠，可能造成与第二组处理动作混读。已将38项统一改为显式字段“实施性质”与“工程处理动作”，不改变任何分类值或裁决。报告更新提交`4bfc8dc34b9b015c01088383a0c7c09c41918341`（Blob `e81177989f1421e208d738fa3576f9764e2fe03d`）。同时将CURRENT中的三个REPLACE对象明确标为“Mapping H-01/S-01/A-01”，避免与M5风险编号H-01混淆；CURRENT提交`f266780ff3cdda5bee3f6617c9e5da0219538641`（Blob `68ee54a5c5f390a90b9c49a4fc6a01de27c2f7a3`）。本次为表达清晰度校准，不改变B2分类、自检或授权边界。
