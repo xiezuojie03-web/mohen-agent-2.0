@@ -172,3 +172,8 @@ R3全部正式交付物统一以GitHub main为唯一归档位置。以下Raw链�
 - **本轮不做：** 未修改生产UI/API/Schema/RLS/权限/Agent Runtime/数据库/CI/部署；未生成ZIP、截图包或重复版本。
 - **当前停止点：** Owner集中审核V1.0 HTML；审核通过前不进入设计—工程映射或生产实施。
 
+
+
+### V1.0整合故障修复补记（2026-12-01）
+
+Owner报告整合HTML只显示全局底座。已回读源文件并定位：HOME嵌入字符串中未转义的 `</script>` 提前终止父壳脚本，导致后续srcdoc装载及工作面初始化未执行。现已修复为 `<\/script>` 并提交main：`2275219fb31f928fb7035b78c52dac544287c463`；修复后HTML Blob SHA：`5f240f5838586b989fe6d9bf64a70ee9dcdeb2e5`。浏览器自动化因工具账户余额不足未启动，修复后的真实浏览器验证仍未完成。状态继续保持 `OWNER_REVIEW_PENDING / BROWSER_NOT_TESTED`；Owner应使用最新main文件复验，不得以静态修复替代浏览器验收。
