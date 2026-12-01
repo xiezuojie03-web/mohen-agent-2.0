@@ -2362,7 +2362,7 @@ render();
  };
  const audit=window.MOHEN_ACCOUNT_AUDIT=[];
  const levels={L1:"阅读者 Reader",L2:"探索者 Explorer",L3:"创作者 Creator"};
- const roles={reviewer:"reviewer · 作品审核",asset_reviewer:"asset_reviewer · 知识资产审核",operator:"operator · 内容运营",admin_daily:"admin_daily · 日常管理",audit_reader:"audit_reader · 审计只读",none:"无治理职责"};const legacyRoles={member:"member · 普通成员",creator:"creator · 旧创作者角色",operator:"operator · 旧运营角色",reviewer:"reviewer · 旧审核角色",none:"无旧角色字段"};
+ const roles={reviewer:"reviewer · 作品审核",asset_reviewer:"asset_reviewer · 知识资产审核",operator:"operator · 内容运营",admin_daily:"admin_daily · 日常管理",audit_reader:"audit_reader · 审计只读",none:"无治理职责"};const grantScopesByRole={reviewer:["works"],asset_reviewer:["assets"],operator:["works"],admin_daily:["users","runtime"],audit_reader:["audit"],none:[]};const grantScopeLabels={none:"未配置范围",works:"作品治理",assets:"知识资产治理",users:"用户与平台治理",audit:"治理记录只读",runtime:"平台运行辅助"};const grantPagesByScope={works:["overview","tasks","works"],assets:["overview","tasks","assets"],users:["overview","tasks","users"],audit:["overview","audit"],runtime:["overview","runtime"]};const legacyRoles={member:"member · 普通成员",creator:"creator · 旧创作者角色",operator:"operator · 旧运营角色",reviewer:"reviewer · 旧审核角色",none:"无旧角色字段"};
  const statuses={pending_verification:"待验证 pending_verification",active:"正常 active",suspended:"暂停 suspended",disabled:"禁用 disabled",deletion_requested:"申请删除 deletion_requested",deleted_or_anonymized:"已删除/匿名化"};
  const addAudit=(action,detail)=>audit.unshift({at:new Date().toISOString(),action,detail,simulationOnly:true});
  const active=()=>state.isAuthenticated&&state.accountStatus==="active";
