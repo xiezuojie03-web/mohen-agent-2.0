@@ -1153,3 +1153,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **正式报告：** `tasks/implementation/PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md`。
 - **状态同步：** PLAN由V1.26更新为V1.27；PDW-06正式入口由V0.4更新为V0.5；CURRENT同步R4完成/Owner审核等待；本记录追加progress。仅登记R4成果和状态，不改变R4→R5门槛、M5合同或PDW阶段B/C门禁。
 - **停止点：** `R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`。等待Owner审核完整HTML原型；未签收不启动R5。
+
+
+---
+
+## 2026-12-01｜PDW-06 R5五层交付自检完成与正式关闭
+
+- **正式授权与Owner签收：** Owner在本轮明确认可R4唯一全平台整合HTML原型 `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`。R4体验签收条件满足，按PLAN V1.27既定R5范围一次性执行；不设置过程性Owner技术审核停点。
+- **执行基线：** 远端仓库 `xiezuojie03-web/mohen-agent-2.0`，分支main；启动时HEAD `56b10a4389c9129ed0d45eaef37b3d5004c72d4f`；PLAN V1.27 Blob SHA `77dabd2d175c28d0640225f6017462bb4df1588f`；正式入口V0.5 Blob SHA `500ae8034c8a4d3f1f9882f94faf16545a205517`；R4唯一原型Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。
+- **必要成果回读：** 回读R0现状盘查、R1 V0.2产品架构、R2 V0.1交互行为、R3 V0.1跨面/数据/工程映射、R4唯一原型及R4交付报告；继承R3 W-01—W-20、M5合同矩阵、HOLD/DEFER责任表，不重复专项研究。
+- **当前main工程复核：** 定向读取WatchGallery、/watch入口、watch.css、根布局、GlobalNav、published目录、API-081 sessions、媒资代理、publication/watch SQL、正式发布链、资格服务、related/share接口、watch_sessions迁移和关键单测/E2E。相关源码Blob SHA与R3记录的关键证据一致；无须重做全仓库审计。
+- **五层自检：** 产品设计与体验规范PASS；组件与行为契约PASS；设计—工程映射PASS_WITH_LIMITATIONS；全平台整合HTML原型PASS_WITH_LIMITATIONS；工程实施与验收准备PASS_WITH_LIMITATIONS。静态/原型证据与真实运行证据分开记录。
+- **跨工作面核验：** HOME→WATCH、EXP↔WATCH、Studio→Admin→WATCH、WATCH↔个人空间及全局墨痕情境/返回关系清晰；目标端重新鉴权；对象引用、ContextEnvelope、历史与返回锚点不作为授权凭证。
+- **M5合同：** KEEP / ADAPT / REPLACE / ADD / DEFER裁决继承R3并复核；精确WorkRevision、唯一published pointer、独立G5、rights、purpose、consumer、scope、逐请求媒资权利和撤权失败关闭不变。API-081资格复核、watch_sessions迁移应用状态、playhead单位/章节映射、生产浏览器/DB/RLS/Agent/E2E仍HOLD；个人数据服务、全局Host、EXP/HOME交接及复杂媒介继续按各自HOLD/DEFER处理，未擅自解除。
+- **原型核验：** R4 HTML从远端main重新读取，Blob SHA仍为 `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`，约505KB；文件未被修改/覆盖。R4报告的父壳逆向还原、6段脚本语法、WATCH新增ID、交互绑定、响应式和减少动态效果静态自检结果继续有效。真实浏览器、多视口、键盘/读屏、触屏仍NOT_RUN。
+- **边界：** 未修改生产源码、测试、API、数据库、Schema、迁移、RLS、权限、Agent Runtime、CI或部署；本轮未执行自动化单测/E2E/构建/CI、真实浏览器或生产服务验证，不将未执行项目记为PASS。
+- **R5正式报告：** `tasks/implementation/PDW/PDW-06_R5_五层交付自检与正式收口报告_V0.1.md`；创建提交 `6daea389921cb92c8aa89bb9d7f176c2bef2e0d3`；远端回读Blob SHA `195723bf0014dcd12064512e7a1900697612c216`。
+- **状态同步：** PLAN更新V1.28（提交 `a6232e770390f490219067518df9608888052206`；Blob `8d91670b636f9e6cf6dec32f50a2e39f5e12c3f1`）；PDW-06正式入口更新V0.6（最终顺序修订提交 `dce1704ad32c4a56137e47c9a7b4a6fd4e558a8b`；Blob `5c325d52383ee4b713ba2e5230ef46ec69c4f0ee`）；CURRENT同步PDW阶段A完成及阶段B下一任务（提交 `1085e2b150d7b57fe83512c0075ec5271daf5d0d`；Blob `7a194415af5a195849974ea31ea3870e3b9110b1`）。本记录作为最后状态账追加。
+- **最终状态：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED`。PDW-06正式关闭。阶段A PDW-00至PDW-06全部完成；下一项正式任务为PLAN V1.28 §6.1.2阶段B「全平台统一工程交接审查」。本轮未启动阶段B，不授权阶段C。
