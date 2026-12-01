@@ -1134,3 +1134,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态同步：** PLAN更新为V1.26；PDW-06正式入口更新为V0.4；CURRENT同步R3完成/R4准入；本记录追加progress。仅更新状态与成果索引，不改变R3/R4准入准出标准、M5合同、PDW阶段B/C门禁。
 - **验证边界：** 本轮未运行测试、未连接生产/持久集成数据库、未核验云端迁移/RLS、未运行真实浏览器/Agent/E2E；未制作HTML原型，未修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/CI/部署。
 - **停止点：** `R3_COMPLETE / DESIGN_SELF_CHECK_PASS / R4_READY_TO_START`。不自动启动R4；等待下一条正式R4授权。
+
+
+
+---
+
+## 2026-12-01｜PDW-06 R4全平台整合HTML交互原型交付与自检
+
+- **正式授权：** Owner在新窗口正式授权启动R4，要求以PDW-05 V1.1为唯一父原型，完整保留全部已签收工作面与PDW-00全局底座，在同一父壳内完成WATCH整合；Owner审核前不得启动R5。
+- **执行基线：** 远端main启动时PLAN V1.26（Blob SHA `3a39199fc27cae65eade588b5f0d7be80cbfecc0`）；PDW-06正式入口V0.4、R1 V0.2、R2 V0.1、R3 V0.1及CURRENT/progress已核验；唯一父原型PDW-05 V1.1 Blob SHA `da0fe228dea58b0cd1b6a89664491666a08e49c5`。
+- **原型交付：** `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；最终Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`；最终内容提交 `ff54afba317dc829b1b7448374d6c8137f2f039e`。
+- **父壳继承：** HOME、EXP、Studio、Admin、个人空间、全局导航、账户入口、全局唯一墨痕宿主及父原型原有内容全部保留。通过逆向移除R4 WATCH区块/样式/脚本并恢复原始标题，最终HTML与父原型原始内容逐字节一致；未另建孤立WATCH原型。
+- **WATCH体验：** 完成作品世界/编辑策展浏览、三件本地示例作品、文本与抽象图像体验、章节切换、来源/依据分层、全局墨痕情境轻提示与主动展开、收藏/稍后继续/进度/札记、个人空间桥接、WATCH→EXP与EXP→WATCH锚点恢复、Studio→Admin→正式发布→WATCH流程说明，以及失效/资格/媒资权利/保存失败/返回锚点/墨痕不可用异常模拟。
+- **模拟边界：** 作品/修订/发布/资格/媒资/身份/进度/个人行为/Agent响应均为本地模拟。WATCH新增区无远程图片/媒体依赖。未创建WATCH专属Agent；未复制作品真源、发布指针、观看进度或个人数据库。
+- **静态自检：** 最终HTML 6段内联JavaScript语法全部PASS；仅一个watchWorkspace；新增WATCH 24个ID无重复；父壳工作面与全局宿主存在；导航目标齐全；响应式与prefers-reduced-motion规则存在；父原型逆向还原逐字节一致。
+- **浏览器验证：** 自动化浏览器任务未能启动，故真实浏览器渲染/点击/截图、多视口、键盘/屏幕阅读器、触屏均记NOT_RUN/NOT_TESTED。未把静态脚本语法或原型交互代码冒充浏览器PASS。生产服务/DB/RLS/Agent/E2E不属于R4运行验收，仍NOT_RUN。
+- **M5边界：** API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射、生产浏览器/DB/RLS/Agent/E2E继续保持原HOLD；视频/音频/地图/时间线复杂媒介继续DEFER。未修改生产UI/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D-L-G/Runner/Registry/CI/部署；未解除M5 HOLD或改写M5合同。
+- **正式报告：** `tasks/implementation/PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md`。
+- **状态同步：** PLAN由V1.26更新为V1.27；PDW-06正式入口由V0.4更新为V0.5；CURRENT同步R4完成/Owner审核等待；本记录追加progress。仅登记R4成果和状态，不改变R4→R5门槛、M5合同或PDW阶段B/C门禁。
+- **停止点：** `R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`。等待Owner审核完整HTML原型；未签收不启动R5。
