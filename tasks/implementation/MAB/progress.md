@@ -1082,3 +1082,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计划同步：** PLAN由V1.21更新为V1.22，PDW-06状态更新为IN_PROGRESS / R0_COMPLETE / OWNER_REVIEW_REQUIRED；CURRENT更新唯一当前断点；progress追加本记录；AGENTS未修改（仓库级执行规则未变化）。
 - **边界：** 本轮未修改任何生产UI/API/数据库/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署；未执行浏览器、真实数据库或生产端到端测试；未制作WATCH原型。
 - **停止点：** R0_COMPLETE / OWNER_REVIEW_REQUIRED。等待Owner审阅R0；未经确认不进入R1产品体验架构设计。
+
+
+---
+
+## 2026-12-01｜PDW-06 R1 WATCH最小完整体验架构设计完成
+
+- **正式授权：** Owner正式授权进入R1，明确WATCH产品原则、V1.1唯一父壳继承原则和R1六项设计任务；本次授权解除PLAN此前R0审阅后的暂停点。
+- **执行基线：** main起始HEAD 4c0e8fd9763299299fa597d5edead7e4ad42c5cd；核对PDW-06 R0、PDW-05 V1.1实际HTML及交付报告、PDW-05 R1/R2/R4/R5、PDW-00至PDW-04正式成果、PLAN/CURRENT/progress和M5 WATCH源码/合同。
+- **唯一父壳：** PDW-05全平台整合原型V1.1，Blob SHA da0fe228dea58b0cd1b6a89664491666a08e49c5；本轮未修改、不复制、不制作WATCH新原型。
+- **R1设计结论：** WATCH采用作品浏览/作品消费两种主状态；浏览只呈现当前可消费作品和有效继续项；消费页以作品为中心，章节/依据按需展开；墨痕默认S0安静，仅在自然停顿、有依据且用户未静音时S1轻提示，用户主动后进入S2/S3；WATCH行为通过引用/个人关系进入PDW-05兴趣脉络、继续体验、收藏和旅程体系，不复制作品正文/发布指针/进度真源。
+- **跨面交接：** 完成HOME→WATCH、EXP↔WATCH、Studio→WATCH、Admin撤权→WATCH、WATCH↔个人空间交接字段、目标端重新鉴权和返回锚点定义。
+- **早期继承：** 完成PDW-00至PDW-04继承审查；保留全局唯一墨痕、HOME发现情境、Studio生产与人工关口、EXP ContextEnvelope/证据关系、Admin审核发布/撤权治理，不整体回退早期原型。
+- **M5映射：** 保留精确WorkRevision、published pointer、当前G5/rights/purpose/consumer/scope、私有媒资代理、撤权失败关闭。API-081当前资格复核、watch_sessions迁移应用状态、playhead单位映射均登记为M5 HOLD；本轮不修改API/Schema/RLS或生产合同。
+- **正式交付：** tasks/implementation/PDW/PDW-06_R1_WATCH最小完整体验架构设计报告_V0.1.md；新增PDW-06正式入口tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md。
+- **计划/状态：** PLAN由V1.22更新为V1.23；PDW-06更新为IN_PROGRESS / R1_COMPLETE / OWNER_REVIEW_REQUIRED；CURRENT同步当前断点；本记录追加progress。
+- **自检：** 设计覆盖R1-A至R1-F；状态模型、结构图、数据关系、交接关系、继承审查和M5映射齐备；R1不制作原型、不宣称生产实现；自检PASS_WITH_LIMITATIONS。
+- **边界：** 未修改生产UI/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D-L/G/Runner/Registry/CI/部署；未运行真实浏览器、数据库、Agent或生产端到端测试。
+- **停止点：** R1_COMPLETE / DESIGN_SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED。等待Owner审核R1报告；未经审核不制作WATCH原型，不进入工程施工。

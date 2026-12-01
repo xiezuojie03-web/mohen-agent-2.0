@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.22
+版本：V1.23
 
 本版更新（2026-12-01）：PDW-06 R0基线盘查完成，更新工作包状态、报告入口与Owner审阅停止点；不改变PDW-00至PDW-05既有签收，不改变M5合同及PDW阶段B/C门禁。
 
@@ -432,9 +432,9 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 ### PDW-06｜WATCH浏览与内容消费工作面完整继承设计
 
-**当前状态：** **IN_PROGRESS / R0_COMPLETE / OWNER_REVIEW_REQUIRED**。Owner已于2026-12-01正式授权启动PDW-06。R0完整基线盘查已完成，正式报告见[PDW-06 R0报告](../PDW/PDW-06_R0_WATCH现状与全平台设计继承基线盘查报告_V0.1.md)。当前只完成R0，不代表WATCH产品体验架构、五层设计交付或全平台原型已完成；R1及后续阶段须在Owner审阅R0后继续。
+**当前状态：** **IN_PROGRESS / R1_COMPLETE / OWNER_REVIEW_REQUIRED**。R0基线盘查与R1最小完整体验架构设计均已完成。Owner在R1正式执行指令中明确授权进入R1，既有R0审阅暂停点由本次明确授权解除；R1报告已提交，当前等待Owner审核R1，不自动进入后续阶段。
 
-**依赖：** PDW-05 CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED，已于2026-12-01正式关闭，PDW-06启动前置条件满足。R0后暂停点为Owner审阅R0报告；未经审阅确认，不进入R1产品体验架构设计。
+**依赖与授权：** PDW-05 CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED，前置条件满足。R1正式报告：[PDW-06 R1｜WATCH最小完整体验架构设计报告](../PDW/PDW-06_R1_WATCH最小完整体验架构设计报告_V0.1.md)。PDW-06正式入口：[WATCH浏览与内容消费工作面完整继承设计正式入口](../PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md)。R1完成后暂停于Owner审核；未经审核不制作WATCH原型、不进入工程施工。
 
 **任务定位：** WATCH是“正式发布作品的观看/阅读/聆听/互动体验”核心模式，采用“WATCH作品体验舞台 + 全局墨痕”双组件组织形式。PDW-06负责产品体验设计、既有工程继承研究和完整设计交付；M5继续负责作品/修订真源、Admin发布治理、媒资权利、消费资格、撤权、服务端接口与运行合同。
 
