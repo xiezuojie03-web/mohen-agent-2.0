@@ -1325,3 +1325,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **保持不变：** 38个Mapping ID、设计出处、工程承载位置、当前实现状态、跨面依赖、HOLD/DEFER、B1准出状态均不变；不创建B1并列报告或附件；不修改生产代码/API/数据库/迁移/RLS/权限/Agent/D-L-G/Gate/Registry/Runner/CI/部署。
 - **自检：** 38/38行新增字段；ID唯一性与数量保持；证据等级限定于B1.2定义；测试状态明确且未虚构运行结果。补强字段完整性PASS。
 - **同步顺序：** V1.1先更新，CURRENT后同步，本progress记录最后追加；B1仍为B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED，等待Owner签收；B2未启动。
+
+
+## 2026-12-01｜Owner确认B1由执行方自检准出，进入B2_READY
+
+- **Owner决定：** B1不再要求Owner逐项审阅/签收；由执行方承担Mapping完整性、证据质量和PLAN准出条件的自检责任。自检合格即按施工计划进入B2。
+- **计划核对：** PLAN V1.34 §7.1 B1第7项规定进入B2条件为全平台覆盖矩阵完成、关键实现事实有证据、未知项显式登记；B1条款未另设Owner签收门。阶段B整体Owner正式签署属于B5阶段门，仍然保留。
+- **自检结论：** B1满足准出条件，`PASS_WITH_LIMITATIONS`。38项Mapping唯一ID保留，证据等级/测试状态字段38/38补齐，NOT_RUN/NOT_VERIFIED与既有HOLD/DEFER如实保留；无关键未知项被隐藏。
+- **文档同步：** V1.1 B1状态更新为`B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY`；CURRENT同步；PLAN V1.34不修改。阶段B整体仍未准出、未签署；阶段C仍未授权。
+- **下一步：** B2｜差异裁决与工程实施分类。按Owner要求在新窗口启动；本记录仅更新准出状态，未执行B2。
