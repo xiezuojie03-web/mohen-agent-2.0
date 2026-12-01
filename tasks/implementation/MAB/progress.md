@@ -1100,3 +1100,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **自检：** 设计覆盖R1-A至R1-F；状态模型、结构图、数据关系、交接关系、继承审查和M5映射齐备；R1不制作原型、不宣称生产实现；自检PASS_WITH_LIMITATIONS。
 - **边界：** 未修改生产UI/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D-L/G/Runner/Registry/CI/部署；未运行真实浏览器、数据库、Agent或生产端到端测试。
 - **停止点：** R1_COMPLETE / DESIGN_SELF_CHECK_PASS_WITH_LIMITATIONS / OWNER_REVIEW_REQUIRED。等待Owner审核R1报告；未经审核不制作WATCH原型，不进入工程施工。
+
+
+
+---
+
+## 2026-12-01｜PDW-06 R2 WATCH核心体验结构与交互行为深化完成及状态同步
+
+- **接续核验基线：** 本次接续前重新核远端`main` HEAD：`67b8a3a75bb2db431ec6813a4a3555bc7d641aef`。该提交仅新增R2报告文件（742行新增），没有同步修改PLAN、正式入口、CURRENT或progress；确认此前中断点为“R2报告已提交，核心状态同步未完成”，不是报告文件被截断或只写入前半段。
+- **报告完整性：** R2报告实际读取完整，含0—16共17个一级章节编号段（含执行结论），文件完整收尾于正式交付与停止点；包含首次/再次进入、浏览选择、沉浸消费、媒介边界、进度与修订失效、个人空间行为、全局墨痕情境输入/提示门槛、跨工作面返回、组件职责、用户旅程、状态转换、异常/撤权、M5 HOLD、DEFER和R3准入。
+- **独立自检：** 对照PLAN V1.24 §6、§6.1.1、§6.1.2及PDW-06 R2任务要求逐项复核。R2主线与R1签收定位一致；WATCH保持简单的作品浏览/选择与沉浸消费连续体验；全局墨痕为唯一伙伴，轻提示须具备明确关系依据、自然时机和用户控制；个人空间仅接收源引用和用户主动关系；跨面交接要求目标端重新鉴权；未改变M5精确WorkRevision、published pointer、G5、rights、purpose、consumer、scope及撤权合同。
+- **边界复核：** API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射和生产全链验证继续为M5 HOLD；视频/音频/地图时间线复杂交互保持DEFER。R2未制作HTML原型，未修改PDW-05 V1.1父原型、生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/CI/部署或M5合同；未执行浏览器或生产运行验收。
+- **报告纠正：** 修正R2报告§15.1中“必要状态同步已在本轮完成”的不准确表述，明确原提交只包含报告；状态同步由本次接续批次完成。
+- **正式状态：** `R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_READY`。R2未发现需Owner追加裁决的关键产品冲突，R3准入条件满足；本次停止于R3_READY，不自动启动R3。
+- **同步文件：** PLAN由V1.24更新为V1.25（只登记R2完成状态与R3准入，不改变既定任务范围/准入准出标准）；PDW-06正式入口由V0.2更新为V0.3；CURRENT原地更新当前断点与下一任务为R3；本记录追加至progress。AGENTS未修改，因仓库级读取/执行规则未变化。
+- **最终执行边界：** 本批仅修订设计报告和状态/证据文档；未制作原型、未启动R3、未启动PDW阶段B/C或任何生产工程施工。
+- **停止点：** `IN_PROGRESS / R1_COMPLETE / R1_OWNER_ACCEPTED / R2_COMPLETE / DESIGN_SELF_CHECK_PASS / R3_READY_TO_START`。

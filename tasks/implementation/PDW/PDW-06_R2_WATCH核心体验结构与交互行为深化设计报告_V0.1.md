@@ -695,7 +695,7 @@ R2不修复上述问题、不修改API/Schema/RLS/权限，不以产品文案掩
 | 关键状态和异常处理 | PASS | §11—12覆盖加载、空态、失败、撤权、修订、授权和恢复 |
 | M5合同未改变 | PASS | §13复核精确WorkRevision、pointer、G5、rights、purpose、consumer、scope |
 | HOLD/DEFER明确 | PASS | §13—14逐项登记责任和关闭条件 |
-| R2未制作原型/未改生产工程 | PASS | 本轮实际改动仅为设计文档和必要状态同步 |
+| R2未制作原型/未改生产工程 | PASS | 本次正式交付仅为R2设计报告；未制作或修改HTML原型、父原型、生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/CI/部署或M5合同；状态文件同步在本次接续批次完成 |
 | 无未解决Owner关键裁决 | PASS | 未发现需要改变R1或上位合同的关键事项 |
 
 ### 15.2 限制说明
