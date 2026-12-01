@@ -1376,3 +1376,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Owner裁决检查：** 未发现R4/PDW专项、B2裁决与专业合同之间需要Owner新增裁决的产品原则冲突；未决事项均为已有专业责任/授权门内的工程阻断，按B2.4继续HOLD/DEFER。
 - **执行边界：** 只新增附属施工图册并更新V1.1、CURRENT、progress；未修改业务源码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署、生产数据或Provider配置。
 - **最终状态：** `B3_COMPLETE / ENGINEERING_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`。阶段B仍须B4、B5及Owner签署；阶段C仍`NOT_AUTHORIZED / NOT_STARTED`。B3完成后立即停止，不自动启动B4。
+
+
+- **B3最终一致性复核补记：** 回读V1.1、CURRENT、progress及附属施工图册，确认四份文件均在main可读取；附属文档Blob SHA `888ead2bbcc10cc63f3a3042a685be625df3fa46`、V1.1 B3章节与附件索引、CURRENT B4唯一下一步、progress B3执行记录均存在。将V1.1首页状态行从`B3_READY`校准为`B3_COMPLETE / ENGINEERING_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`，对应提交 `7e41a79b31299f506004d7c7db1a3dc67ccdd687`（V1.1新Blob `e61bb60e6aa7eaf672c3054fe0723e89e6c18d45`）。从B3执行前HEAD `b8a6d2a290601ac9085bfb07afd7d0cbb0d7230f`比较至B3当前提交序列，4个提交仅涉及CURRENT、progress、B3附属施工图册和V1.1；无业务源码、API、Schema、迁移、RLS、权限、Runtime、D/L/G、Gate、Registry、Runner、CI或部署文件变化。最终停止点仍为`B3_COMPLETE / ENGINEERING_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`。
