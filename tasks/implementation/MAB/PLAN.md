@@ -1,8 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.40
+版本：V1.41
 
-本版更新（2026-12-02）：修正PDW-06正式入口对PLAN V1.37的过期权威声明；补强B3-R对PDW-00—PDW-06七包最终签收状态与成果身份的完整性核验，并规定Mapping驱动的第二遍专项原文审查不得成为唯一发现来源；明确七包最终签收成果定位以AUTHORITY_INDEX §3.1为导航、回到各正式入口最终关闭回执核验；同步B3-R输入路线和文档状态镜像。另完成一次施工计划及直接治理文件的最终一致性回读。阶段顺序、工作范围和授权边界不变，B3-R仍为唯一下一任务；本轮不启动B3-R、不修订B3施工图、不启动阶段C、不修改生产工程。当前状态：PLAN_V1.40_PDW_AUTHORITY_INHERITANCE_HARDENED / FINAL_GOVERNANCE_READBACK_PASS / B3-R_NEXT / STAGE_C_NOT_AUTHORIZED。
+本版更新（2026-12-02）：同步B3-R第一步B0继承性复核准出状态，并优化阶段B治理文件分工：PLAN记录任务状态与阶段门；AUTHORITY_INDEX只承担权威来源定位和任务输入导航；CURRENT压缩为当前断点摘要；progress保留追加式过程与证据历史。B3-R第一步B0继承性复核已完成并通过，第二步B1继承性复核尚未启动；B3-R整体未准出。未改变任务顺序、范围和授权边界；未修改B3施工图或生产工程。当前状态：PLAN_V1.41_B0_INHERITANCE_STEP1_RECORDED / GOVERNANCE_DOCS_DEDUPLICATED / B3R_STEP2_B1_PENDING_OWNER_START / STAGE_C_NOT_AUTHORIZED。
 
 本版更新（2026-12-02）：在V1.38深度审计基础上修复旧阶段门、旧版本号和章节迁移后的失效引用；将B2准出门明确为进入B3-R，B3-R不再引用PLAN V1.36；将M5相关的§19.1、§6.2、§0.2 E及验证/记录条款改为指向具体专业合同或TASK_EXECUTION_PROTOCOL章节；并补强B3-R专业合同定位和关键输入SHA核验。阶段顺序、任务范围和授权边界不变，B3-R仍为唯一下一任务。本轮仅修订施工治理文件，不启动B3-R、不修订B3施工图、不启动阶段C、不修改生产工程。当前状态：PLAN_V1.39_AUDIT_CORRECTIONS / B3-R_NEXT / STAGE_C_NOT_AUTHORIZED。
 
@@ -481,6 +481,9 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 9. **与阶段C关系：** B2形成工程决策输入，不等于阶段C授权。
 
 #### B3-R｜设计权威一致性审查、必要的设计修订与Owner正式裁决
+
+**当前执行状态（2026-12-02）：** B3-R第一步“B0设计权威基线继承性复核”已完成并通过（`B0_INHERITANCE_PASS / BASELINE_COMPLETE_WITH_TRACEABILITY_SUPPLEMENT`）；正式成果见阶段B总报告V1.1 §B0.9及专项附件`tasks/results/MAB/attachments/MAB-B3R_STEP1_B0_设计权威基线继承性复核_V1.0.md`。第二步“B1设计权威基线继承性复核”尚未启动，须等待Owner正式启动指令。B3-R整体仍为`IN_PROGRESS`，未准出；本状态只记录任务进度，不改变下列工作范围、准出条件或授权边界。
+
 
 1. **目的：** 在原B3施工图册最终交付之前，按当前有效设计权威重新收敛MHKA、PDW、专业合同、B0—B2成果与M5工程事实之间的关系；完成必要修订和Owner正式裁决，形成唯一、可锁定的B3输入基线。
 2. **输入/前置：** B0、B1、B2原成果及其当前版本；MHKA-00—05；PDW-00—06正式签收成果及PDW-06 R4唯一整合HTML；现行专业合同/工程规范；M5当前真实工程证据；GitHub main中已正式纳入的现行专业合同、工程规范及相关治理记录。仓库内`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md`仅为2026-11-02历史增量交接快照，不是受控任务书，不提供当前工程状态或独立施工约束；原ChatGPT资料库中的同名/近似任务书及路径不属于GitHub正式施工依据，不得作为本阶段输入。本PLAN为唯一施工顺序和准出权威。
