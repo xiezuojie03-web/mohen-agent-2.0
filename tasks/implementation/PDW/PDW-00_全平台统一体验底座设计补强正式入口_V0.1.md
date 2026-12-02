@@ -1445,3 +1445,12 @@ PDW-00已签收成果进入持续继承维护。本节记录Owner在PDW-04 R5整
 - 当前R5整合HTML已在共享全局Header追加 .global-header .brand strong{color:var(--teal);}，引用PDW-00既有 teal-700 Token。
 - 本次仅更新R5设计原型及正式文档；不修改生产业务代码、设计系统工程Token、API、数据库、权限或Agent Runtime。
 - 静态源码可核验规则存在；真实浏览器视觉呈现不执行，按Owner裁决标记 NOT_TESTED。
+
+
+## 10.21｜最终签收状态与历史条件语句效力澄清（2026-12-02）
+
+**最终状态确认：** PDW-00已于2026-11-28由Owner正式签收五层设计与工程交接成果，当前状态为`CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED`。唯一可操作HTML原型为`tasks/implementation/PDW/prototypes/PDW-00_全平台统一体验底座可操作原型.html`，当前main Blob SHA为`4bb03f7365d5e1d5ff8aa536dbb3d44820c0fec9`。
+
+**历史语句澄清：** §10.19中“Owner未明确确认前，不得标记OWNER_APPROVED、CLOSED或DESIGN_COMPLETE”的条件性提示，是签收发生前的通用门禁文本；Owner于2026-11-28完成正式签收后，该条件已满足，不再构成当前待签收状态。§10.19所载Owner签收日期及签收事实继续有效。本节仅澄清状态效力，不改变已签收设计、原型或实施边界。
+
+**签收边界：** Owner签收仅代表PDW-00设计与工程交接准备完成；真实浏览器、多视口、键盘/屏幕阅读器、Agent Runtime、真实服务及权限运行验证仍按各自证据状态保留，不因设计签收而转为PASS。任何生产工程施工仍须遵循PLAN阶段B/阶段C阶段门和独立授权。
