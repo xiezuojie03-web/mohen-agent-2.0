@@ -35,12 +35,12 @@
 
 | 规范 | 包内相对路径 | 新Blob SHA | 补齐内容 |
 |---|---|---|---|
-| 全局底座 | `技术规范/全局底座/全局体验底座与墨痕行为技术规范_V1.1.md` | `053a52da5b17aa59144c355a8e7d23bc60df4409` | 全局壳、导航、Token、唯一墨痕、三状态轴、ContextEnvelope、异常/验收 |
-| HOME | `技术规范/HOME/HOME发现舞台与主题交接技术规范_V1.1.md` | `7d346036d0c6503c29a04e41403c498d0e068bb5` | 六视角、27条数据身份、HOME-00—08、漫游/关系/EXP交接 |
-| EXP | `技术规范/EXP/EXP探索导演与探索对象状态技术规范_V1.1.md` | `c09d28e4865a300296d873a2e8f693d0bce00383` | 四层导演、12×10矩阵、八类对象、事件、23项验收 |
-| Studio | `技术规范/Studio/Studio研究创作与作品交付技术规范_V1.1.md` | `45ffc6e05eee841cf32069fb74422895501b39db` | 五阶段、U0—U4、13类资产、WorkRevision、交付边界 |
-| Admin | `技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md` | `0d37c4944790bc2b70dc24308f077dedc04fa75b` | 八工作区、四队列、六路径、对象与责任边界 |
-| Personal Space | `技术规范/Personal Space/PersonalSpace个人兴趣脉络与继续体验技术规范_V1.1.md` | `9882bfade8cc88150dcfc3286d165722e9fea3c0` | 五区域、A—H对象、L1/L2/L3、隐私与授权 |
+| 全局底座 | `技术规范/全局底座/全局体验底座与墨痕行为技术规范_V1.1.md` | `f43b32204439a646a025a6d816047aef9f821dc0` | 全局壳、导航、Token、唯一墨痕、三状态轴、ContextEnvelope、异常/验收 |
+| HOME | `技术规范/HOME/HOME发现舞台与主题交接技术规范_V1.1.md` | `3b547f57952cb9bf028a15120a88713ace5f2e6e` | 六视角、27条数据身份、HOME-00—08、漫游/关系/EXP交接 |
+| EXP | `技术规范/EXP/EXP探索导演与探索对象状态技术规范_V1.1.md` | `fba5ec29070130716a563b613bbd1ba5d2a8b278` | 四层导演、12×10矩阵、八类对象、事件、23项验收 |
+| Studio | `技术规范/Studio/Studio研究创作与作品交付技术规范_V1.1.md` | `05abd72e0cb17e479d9637c03a45f7c352a9a206` | 五阶段、U0—U4、13类资产、WorkRevision、交付边界 |
+| Admin | `技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md` | `8d450b80587941fea26168f36cf63142d85b8a8a` | 八工作区、四队列、六路径、对象与责任边界 |
+| Personal Space | `技术规范/Personal Space/PersonalSpace个人兴趣脉络与继续体验技术规范_V1.1.md` | `715b6381b6eb4c0c55ed24ab32928431156370ad` | 五区域、A—H对象、L1/L2/L3、隐私与授权 |
 | WATCH | `技术规范/WATCH/WATCH作品浏览沉浸消费与跨面交接技术规范_V1.1.md` | `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e` | 作品浏览/沉浸、精确修订、资格/权利、跨面交接 |
 
 HOME动效按PDW-01后续Owner签收的CEI V1.8.3继承裁决，明确保留自动流动与暂停/手动控制，并尊重用户操作及减少动态偏好。

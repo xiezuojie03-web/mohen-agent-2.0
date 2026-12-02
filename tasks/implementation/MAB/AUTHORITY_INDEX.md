@@ -147,13 +147,13 @@
 
 ## 8. PDW唯一设计初稿交付包
 
-**唯一正式入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；正文内容版本V1.1；Blob SHA `aaa0005adddf81631b627d379cad7d3e40960527`。本入口登记唯一R4实体、七份V1.1技术规范、全面自检报告及外部技术合同依赖。
+**唯一正式入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；正文内容版本V1.1；Blob SHA `f0c5c7d462e9ff32e4cef982d3ea8cf589d9384a`。本入口登记唯一R4实体、七份V1.1技术规范、全面自检报告及外部技术合同依赖。
 
 **唯一全平台HTML：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。由原路径Git移动，Blob保持不变；原路径已删除，不存在复制件。
 
-**七份专项技术规范：** 全局底座 `053a52da5b17aa59144c355a8e7d23bc60df4409`；HOME `7d346036d0c6503c29a04e41403c498d0e068bb5`；EXP `c09d28e4865a300296d873a2e8f693d0bce00383`；Studio `45ffc6e05eee841cf32069fb74422895501b39db`；Admin `0d37c4944790bc2b70dc24308f077dedc04fa75b`；Personal Space `9882bfade8cc88150dcfc3286d165722e9fea3c0`；WATCH `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`。均为V1.1。
+**七份专项技术规范：** 全局底座 `f43b32204439a646a025a6d816047aef9f821dc0`；HOME `3b547f57952cb9bf028a15120a88713ace5f2e6e`；EXP `fba5ec29070130716a563b613bbd1ba5d2a8b278`；Studio `05abd72e0cb17e479d9637c03a45f7c352a9a206`；Admin `8d450b80587941fea26168f36cf63142d85b8a8a`；Personal Space `715b6381b6eb4c0c55ed24ab32928431156370ad`；WATCH `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`。均为V1.1。
 
-**全面自检报告：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`；Blob SHA `e155e5510bdef7fa4aa4da7cc2bfe6a13c9cb1d2`；结论 `SELF_CHECK_PASS_WITH_BOUNDARIES`。
+**全面自检报告：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`；Blob SHA `4d43190601f2e4c4552e6ad79c180da3d68046f3`；结论 `SELF_CHECK_PASS_WITH_BOUNDARIES`。
 
 **使用边界：** PDW历史正式入口/关闭报告仅作来源追溯，不是理解设计的前置依赖。实现底层能力时按总索引定点读取适用专业合同；MHKA仍是更高层架构权威，须按后续任务路线核验。本轮不改变B0.1的`EXECUTOR_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`状态，不启动B0.2/B0.3/B1，不修改PLAN或生产工程。
 
