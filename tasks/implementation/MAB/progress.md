@@ -1772,4 +1772,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **AGENTS.md：** 将旧PLAN V1.44/B0下一任务状态同步为PLAN V1.45、B0准出、B1唯一下一任务；明确B1输入边界以AUTHORITY_INDEX §5为准。提交：`fa9bc382e2e2faa73787a45778392cddec512cb0`；Blob：`d01e5bf0a1a44fb891ad5d304083cd83f957aca4`。
 - **AUTHORITY_INDEX.md：** 将B1任务路线合并为唯一条目，删除重复/过时B1输入描述；明确原38项Mapping继承、PDW唯一设计初稿交付包、B0.3最新MHKA/合同、B0.2差异定点输入、工程证据读取边界、G02/G03/API-081/Personal Space/PDW03-H13重点，以及不修改生产工程、不重复B0.2、不做全仓扫描；同步旧PLAN V1.44引用至V1.45。提交：`0375aff37a368ed1f5c64f5dfdef6bf13c4ca390`；Blob：`b211c7bc3b00c7d5d08807003afc3b7bfb13b2d4`。
 - **执行边界：** PLAN V1.45未修改；CURRENT原有B1 READY_FOR_START状态与本次修复一致；PDW签收成果、MHKA/专业合同正文、生产代码/API/DB/RLS/权限/Agent Runtime/CI/部署均未修改。
-- **自检：** 后续回读AGENTS、AUTHORITY_INDEX并核对B1条目唯一性、PLAN版本引用、输入文件身份与B1禁止事项；本记录提交后main HEAD以GitHub最新回读为准。
+- **自检：** 已回读AGENTS、AUTHORITY_INDEX、阶段B总报告V1.1及B0.2专属报告；确认AGENTS指向PLAN V1.45/B1，AUTHORITY_INDEX仅保留一条B1路线，清除旧V1.44引用，B0.2报告SHA更新为当前main实际Blob；B1输入不再依赖PDW历史过程文件，生产修改与B2裁决均明确禁止。自检PASS；未运行CI/浏览器/生产验证（本次仅为文档治理修复）。
