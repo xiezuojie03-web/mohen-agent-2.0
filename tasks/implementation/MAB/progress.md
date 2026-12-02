@@ -1619,3 +1619,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - 最终回读补充：清理AUTHORITY_INDEX中残留的旧版重复B0任务路线，确保B0输入路线唯一；最终同步提交（本条追加前）`df8ea7442634dd97679110e2c57a86490b6c0e94`。回读确认PLAN V1.44含B0.1/B0.2/B0.3完整阶段门；AUTHORITY_INDEX仅保留一条现行B0路线；AGENTS/CURRENT均指向PLAN V1.44；B0仍为唯一下一任务。
+
+## 2026-12-02｜PLAN V1.44 B0.1｜PDW设计权威基线审核定稿
+
+- **任务授权：** 仅执行PLAN V1.44 §7.1 B0.1。B0.2、B0.3、B1及后续任务未启动；Owner审核通过前不得将B0.1标记正式准出。
+- **起始main HEAD：** \`d6c960e131341a9044fe10102e6e24c5135361cc\`。本轮直接从GitHub main读取，无旧窗口摘要或资料库副本作为当前事实来源。
+- **固定入口与SHA：** AGENTS \`111e3953539818c2100bc7b8a18013939a335b69\`；PLAN V1.44 \`b8a869dee3525ab99cee22f4fc71e3425a8aa439\`；AUTHORITY_INDEX \`12bdf561de5e9a1d311fcc8385045689f54e5aab\`；CURRENT \`d5eaa1994f6f30305edc2bfcde50fcf6c76aa88a\`；TASK_EXECUTION_PROTOCOL \`2fad741a4d465a086d997f2d2c88cd656d64a7ae\`；STAGE_B_REPORT_GOVERNANCE_STANDARD \`e27930112a54243ef43881eb0e345a5f0f900823\`。
+- **PDW核验：** 逐包回读PDW-00—PDW-06当前正式入口、最终关闭/Owner签收依据及七个唯一最终签收HTML实体。七包入口SHA及实体SHA均与main一致。PDW-04 R5 Owner签收及R7正式关闭回执均已核验；PDW-06 R4 Owner签收及R5正式关闭报告均已核验。
+- **R4完整实体核验：** \`tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html\`，Blob \`aa2a31a6238d42d793a75d6bb1fdffce8104e00a\`。完整读取并清点结构：约505,003字符/2,752行；70 sections、24 articles、11 nav、4 footer、2 iframe、332 buttons、8 scripts、12 styles。确认全局导航、移动端导航、Footer、全局Agent anchor/panel，以及HOME、EXP、Studio、Admin、个人空间、WATCH六工作面结构；静态核验不代表浏览器/生产运行通过。
+- **唯一基线成果：** 在阶段B唯一总报告V1.1新增§B0.10《B0.1 PDW设计权威基线审核定稿》，建立七包正式入口版本/Blob SHA、签收回执位置、最终签收成果路径/Blob SHA、R4承载与专项独有责任表；明确R4唯一全平台整合基准、七包递进链和专项责任保留规则。未另建附件或第二份总报告。
+- **发现与裁决：** 未发现足以否定R4唯一整合身份、使正式签收成果失效或必须由Owner先行裁决才能成立本轮基线的PDW实质冲突。各包工程未实现/未验证、浏览器NOT_RUN/NOT_TESTED等原有边界继续保留，不升级为PASS。PDW-06入口中的PLAN V1.42同步文字及R4交付报告历史OWNER_REVIEW_REQUIRED状态均按历史时间边界处理，不覆盖当前PLAN V1.44或后续R5关闭事实。
+- **报告写入：** 阶段B总报告V1.1原Blob \`7815144972533251ea9dc46f493882851ee4446b\`；首次更新提交 \`d5e032249a136ca036c89ba76a4439c2eeb3bb4f\`，随后纠正PDW-05 R4报告Blob SHA的提交 \`b4c3e1957633febfe662bded56f393292b5c9d06\`；最终报告Blob SHA \`9fb50a5b7d22f39fee5c12a4c226a93bf1228f80\`。
+- **AUTHORITY_INDEX同步：** 更新阶段B报告当前Blob SHA、B0.1成果定位至V1.1 §B0.10；修正PDW-04最终实体SHA已登记但旧注释仍称“未固化”的过期说明。提交 \`6a942b33825c267eca1d1e721493355028d20d41\`；最终Blob SHA \`6205b132ccffc618b5814d88f99b727509624b5c\`。
+- **CURRENT同步：** 更新B0.1执行方自检通过/等待Owner审核状态；明确B0.2/B0.3未启动且Owner审核通过前不得启动B0.2。提交 \`35089abe40549503bf342cce4e413a7941bad572\`；最终Blob SHA \`823ff2bb60de441cd89707dcc0baf63e5e07a9b8\`。
+- **最终自检：** 回读阶段B总报告、AUTHORITY_INDEX、CURRENT和PLAN V1.44；确认B0.10存在、无占位SHA、索引报告SHA准确、PDW-04过期提示已修正、CURRENT只指向Owner审核，PLAN未修改。最终结果：\`B0.1_EXECUTOR_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED\`。
+- **工程/设计边界：** 未修改PLAN、任何PDW正式成果、MHKA-00—05、专业合同/工程规范、生产源码/API、数据库/Schema/迁移/RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署；未执行浏览器、数据库、RLS、Agent/Provider、HTTP/E2E、CI或部署验证。
+- **正式停止点：** 等待Owner审核阶段B总报告V1.1 §B0.10。Owner审核通过前不准出B0.1，不启动B0.2、B0.3、B1或其他阶段。
+- **本条progress提交后：** 以GitHub main回读得到的最新HEAD和本文件Blob SHA作为本轮最终证据。
+
