@@ -18,33 +18,32 @@
 
 **总体路线：** 阶段A → PDW-00—PDW-06 → 阶段B（B0 → B1 → B2 → B3 → B4 → B5）→ 阶段C。
 
-**阶段B治理调整：** 原独立B3-R已取消；其设计权威一致性审查、必要修订/Owner裁决、B0/B1/B2继承性审核及B3施工图继承修订责任，已分别并入B0、B1、B2、B3。原阶段成果保留，当前复核状态统一为ISSUED_PENDING_REVIEW；原历史签收/自检结论不自动构成本轮复核准出。
+**阶段B治理调整：** 原独立B3-R已取消；其设计权威一致性审查、必要修订/Owner裁决、B0/B1/B2继承性审核及B3施工图继承修订责任，已分别并入B0、B1、B2、B3。原阶段成果保留，当前复核状态以本轮正式准出记录为准。
 
 | 阶段/任务 | 当前状态 |
 |---|---|
 | PDW-00—PDW-06 | 全部正式关闭并完成Owner签收；设计交接完成不等于工程运行验收 |
-| B0 | B0.1_OWNER_APPROVED；B0.2_OWNER_APPROVED；B0.3_SELF_CHECK_PASS_WITH_BOUNDARIES；B0_REVIEW_ACCEPTED。G02/G03工程Mapping转入B1 |
-| B1 | ISSUED_PENDING_REVIEW / READY_FOR_START；继承复核原38项Mapping及工程证据 |
-| B2 | ISSUED_PENDING_REVIEW / WAITING_B1；继承复核原38项差异分类、工程处理动作和授权边界 |
-| B3 | ISSUED_PENDING_REVIEW / WAITING_B0_B1_B2；继承复核并实际修订B3施工图册V1.0 |
+| B0 | B0.1_OWNER_APPROVED；B0.2_OWNER_APPROVED；B0.3_SELF_CHECK_PASS_WITH_BOUNDARIES；B0_REVIEW_ACCEPTED |
+| B1 | B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY |
+| B2 | READY_FOR_START；等待按PLAN V1.45执行差异裁决、工程实施分类与授权边界继承性复核 |
+| B3 | ISSUED_PENDING_REVIEW / WAITING_B0_B1_B2 |
 | B4 / B5 | NOT_STARTED；分别等待最终B3及前序阶段准出 |
 | 阶段C | NOT_AUTHORIZED / NOT_STARTED；阶段B签署后仍须Owner独立授权 |
 
 ## 3. 当前唯一下一动作
 
-**B0已按PLAN V1.45完成准出；下一任务为B1｜设计—工程逐项映射继承性复核。**
+**B1已按PLAN V1.45完成本轮继承性复核并通过执行方自检；下一任务为B2｜差异裁决、工程实施分类与授权边界继承性复核。**
 
-- B0.1：OWNER_APPROVED；PDW-06 R4为唯一全平台整合基线，七份专项成果继续承担独有责任。
-- B0.2：OWNER_APPROVED；56项双向矩阵及11项差异/待补证由B0.2专属报告V1.0承载，Owner批准回执与授权范围记录于报告末尾。
-- B0.3：已修改MHKA-02及八份专业合同，完成B01—B07、DE01、G01设计合同处理；自检结论SELF_CHECK_PASS_WITH_BOUNDARIES。G02/G03的逐项工程Mapping与服务等价性核验进入B1。
-- 阶段B总报告V1.1 §B0.11为B0.3阶段级修改摘要；B0.2专属报告V1.0末尾登记差异处理状态。详细正文以MHKA/专业合同现行main为准。
-- 生产代码、数据库DDL/RLS、API运行、Agent Runtime、D/L/G、Gate、Registry、Runner、CI和部署均未获本轮授权，保持既有HOLD/NOT_RUN/NOT_VERIFIED。
-
-本轮B0.3仅修改架构/专业合同及必要治理/成果记录，没有修改PDW签收基线或生产工程。
+- 唯一阶段成果：阶段B总报告V1.1，已更新原38项Mapping及本轮证据字段；当前Blob SHA：9b061f3493787cfa509f45f04bc4f65b2888ddb7。
+- B1结论：38/38复核完成；G02/G03、API-081、Personal Space、PDW03-H13已形成明确结论；HOLD/DEFER/NOT_RUN/NOT_VERIFIED均保留。
+- 关键HOLD：API-081真实Schema/迁移/RLS/资格守卫不一致；10张业务表RLS关闭；EXP跨Owner授权缺口；HOME 27项夹具未映射至G5 visual_stage；WATCH策展/关系发现未证；Personal Space领域服务缺失；PDW03-H13证据边未验证。
+- 本轮没有修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D/L/G/CI/部署；没有修改PDW签收成果、MHKA或专业合同。
+- 测试/运行：本轮NOT_RUN；Supabase只读数据库观察不等于HTTP/浏览器/Agent运行通过。
+- 阶段C仍未授权。
 
 ## 4. 持续有效的工程限制
 
 - H-01—H-16、D-01—D-03及M5/个人数据安全相关HOLD，按各自正式责任和关闭条件继续有效；不得因文档治理调整而解除。
 - B0.3已修改MHKA-02及八份专业合同，并同步阶段报告、B0.2差异索引、AUTHORITY_INDEX、CURRENT和progress；未修改PDW签收基线及生产工程。
 - 未运行浏览器、数据库/RLS、Agent/Provider、HTTP/E2E、CI或部署验证。
-- 详细问题、证据、责任与关闭条件以阶段B总报告、对应专项成果及progress中的原始记录为准；CURRENT不复制这些内容。
+- 详细问题、证据、责任与关闭条件以阶段B总报告V1.1 B1.5/B1.8及progress原始记录为准；CURRENT不复制这些内容。
