@@ -1442,3 +1442,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **自检状态：** 待本轮五份文件最终回读、链接路径与历史声明核验后确认；未提前标记SELF_CHECK_PASS。
 
 - **路径自检修正：** 首轮写入后检查历史manifest内新增相对链接，发现其所在目录比README多一层；已将PLAN链接修正为`../../../PLAN.md`、根目录AGENTS/CURRENT链接修正为`../../../../../../AGENTS.md`与`../../../../../../CURRENT.md`。manifest路径修正提交：dfbe9d63ab8dfb9c35322f7145e984745a7db713。最终以本轮回读结果为准。
+
+- **最终回读与一致性自检（2026-12-02）：** 五份目标文件均从GitHub `main`重新读取。历史README、历史manifest、历史平台交接记录均存在明确历史效力声明，原有正文/旧路径/旧SHA保留；manifest新增PLAN、AGENTS、CURRENT相对链接逐一核对正确；当前平台交接页已列出PDW-06并链接正式入口、R4唯一原型及R4/R5报告，明确PDW签收不等于运行/生产验收，当前施工前沿指向B3-R；progress追加记录包含全部相关提交回执和资料库不变更边界。**五份文件回读及交叉引用自检：PASS。**
+- **最终文件Blob：** 历史README `3db28fd1116db171fb9cedeaa5f59c74eed39b23`；历史manifest `28b4fb1897f7a5f8c38feb384d78230f20ed4b3d`；历史平台交接记录 `ee39043099b1c78bfbc8fa7b962a962c17a8d40e`；当前平台交接页 `7c43a51aab9a157e9c0c2248e550eafa1d981ee4`。本条追加前progress Blob为`61b557debd1a4197826353bac5e6869fe8405d85`，本条随本次main提交。
+- **最终状态：** `GITHUB_MAIN_DOC_GOVERNANCE_CORRECTED / FIVE_FILE_READBACK_PASS / CHATGPT_LIBRARY_UNCHANGED / B3-R_REMAINS_NEXT / STAGE_C_NOT_AUTHORIZED`。
