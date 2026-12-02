@@ -57,7 +57,7 @@
 | PDW-05 | `tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`；`13a0781652de2763830bc5fda5a5f9c67d8faddb` | §13｜R5最终交付自检与PDW-05正式关闭 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html`；`da0fe228dea58b0cd1b6a89664491666a08e49c5` |
 | PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；`ee2d945552bbcecb1096c1c780236369334836e5` | §7｜R5五层交付自检与正式关闭回执；R4 Owner签收记录见§5 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；`aa2a31a6238d42d793a75d6bb1fdffce8104e00a` |
 
-**核验约束：** 上表Blob SHA是本次建立索引时的定位值；B0启动时必须重新从main读取并核对入口与实体SHA。若路径、版本、SHA或回执状态不一致，先确认是否为正常版本更新、修正本索引，再判断是否HOLD；不得以旧SHA直接认定来源失效。PDW-04当前表中未固化原型实体SHA，必须在B0读取实体并补录实际SHA后，方可完成该行实体身份核验。
+**核验约束：** 上表Blob SHA是本次建立索引时的定位值；B0启动时必须重新从main读取并核对入口与实体SHA。若路径、版本、SHA或回执状态不一致，先确认是否为正常版本更新、修正本索引，再判断是否HOLD；不得以旧SHA直接认定来源失效。PDW-04 R5原型实体SHA已登记为`1479f99adb2ef4eb880804d30a13a026b1b309c5`；本轮B0.1已从main重新读取并核验该实体及Owner签收/关闭回执，原“未固化SHA”提示已失效。
 
 
 **全平台原型实体（必须核验，不得只读报告）：**
@@ -77,7 +77,7 @@
 **阶段B唯一成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（V1.1持续更新；启动时复核main Blob SHA）。
 
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
-- 阶段B总报告V1.1（含B2/B3后续阶段门补充说明、B3图册SHA纠错及B0.9.2状态纠正）：Blob SHA `5ea363f7280de82d274dde87352608137372224b`。
+- 阶段B总报告V1.1（含B2/B3后续阶段门补充说明、B3图册SHA纠错及B0.9.2状态纠正）：Blob SHA `9fb50a5b7d22f39fee5c12a4c226a93bf1228f80`。
 - B3初版施工图册V1.0：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `c1534f2f6202eaadb6afa6d862966efe730a2a76`。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
@@ -89,7 +89,7 @@
 - **B0.2｜架构/合同反向核对及Owner审核：** 以B0.1定稿表为唯一PDW设计输入，核对GitHub main现行MHKA-00—05及直接适用的专业合同/工程规范。按条款逐项记录已承接、缺失、冲突、重复、不适用、工程未实现和证据不足；形成差异、影响、拟修改文件/章节及解决方案，写入阶段B唯一总报告V1.1，提交Owner审核。不得在Owner明确通过前修改架构或合同正文。
 - **B0.3｜获批方案定向修订：** 仅在Owner明确审核通过后，按批准的差异ID/方案/文件/章节范围，定向修改现有MHKA及专业合同/工程规范；保留前后版本/SHA、批准依据和影响记录，完整回读并核验跨文件一致性，更新AUTHORITY_INDEX/CURRENT/progress。未批准或附带条件未满足的项目保持原状并HOLD/DEFER。
 - 专业合同输入：以阶段B总报告附录A、B0.2差异对象和历史审查矩阵定位相关合同；只读取直接适用合同的完整相关条款、定义、例外、责任、授权和验收，不无差别全读所有合同。
-- 输出：B0.1 PDW权威基线表；B0.2差异审查及解决方案报告（总报告V1.1对应章节/登记附件）；B0.3经Owner批准的现有架构/合同文件定向修订及版本核验记录。不得建立平行总报告。
+- 输出：B0.1 PDW权威基线表（阶段B总报告V1.1 §B0.10）；B0.2差异审查及解决方案报告（总报告V1.1对应章节/登记附件）；B0.3经Owner批准的现有架构/合同文件定向修订及版本核验记录。不得建立平行总报告。
 - 准出：B0.1基线定稿；B0.2报告经Owner明确审核通过；B0.3获批修改完成并自检；总报告/索引/状态/过程证据同步。任一环节未通过，B0保持HOLD，不得启动B1。
 
 **B1｜设计—工程逐项映射**
