@@ -4,7 +4,7 @@
 
 ## 1. 当前权威入口
 
-- **唯一施工计划：** [MAB PLAN V1.44](tasks/implementation/MAB/PLAN.md)，施工顺序、范围、依赖、准入/准出及验收均以PLAN为准。
+- **唯一施工计划：** [MAB PLAN V1.45](tasks/implementation/MAB/PLAN.md)，施工顺序、范围、依赖、准入/准出及验收均以PLAN为准。
 - **权威来源与任务输入导航：** [AUTHORITY_INDEX](tasks/implementation/MAB/AUTHORITY_INDEX.md)。
 - **任务读取、执行与证据标准：** [TASK_EXECUTION_PROTOCOL](tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md)。
 - **阶段B阶段级总报告：** [阶段B总报告V1.1](tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md)，只承载阶段摘要、状态与成果导航。
