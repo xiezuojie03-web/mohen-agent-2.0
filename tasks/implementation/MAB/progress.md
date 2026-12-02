@@ -1764,3 +1764,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **治理同步：** B0.2专属报告追加Owner正式批准回执及差异处理结果索引（最终Blob 0b3648d1af69c78863795cb373e5971b57ab1b16）；阶段B总报告V1.1追加§B0.11（当前Blob ac09423d233469f7bfe09c04351b776f3b493d29）；AUTHORITY_INDEX最终Blob 8f912b3447bcba3f61ae71d8cf105396d262bb90；CURRENT最终Blob 21f40fef398de51f6ada0951a8cd2099baca4d4d。B07/API-081资格守卫及迁移应用状态保持ENGINEERING_HOLD，由B1/M0/M5继续核验。
 - **本轮提交：** 以GitHub contents API逐文件顺序提交main；本轮后续源码定点核验及结果同步已追加至本记录；本记录更新前main HEAD为2925a80fc5409d8b4947f104c7f5c9f764b3e96a；本progress更新提交为本轮最后一项B0.3治理提交，提交后main HEAD以GitHub回读为准。无分支、PR、force-push或生产部署。
 - **下一步：** 按PLAN V1.45及AUTHORITY_INDEX B1路线启动B1；优先逐项复核38项Mapping、G02/G03 HOME/WATCH读模型与服务映射及其真实main证据。B1不得把设计合同目标写成已实现。
+
+## 2026-12-02｜B1启动前权威入口与任务输入路线修复
+
+- **任务性质：** 按Owner要求，仅修复B1启动前发现的治理入口不同步与输入路线不精确；不修改PLAN V1.45，不启动B1实质Mapping复核，不修改生产工程。
+- **起始main HEAD：** `71365b64b0f6a06abe4aa8f890d44caf37a85b5d`。
+- **AGENTS.md：** 将旧PLAN V1.44/B0下一任务状态同步为PLAN V1.45、B0准出、B1唯一下一任务；明确B1输入边界以AUTHORITY_INDEX §5为准。提交：`fa9bc382e2e2faa73787a45778392cddec512cb0`；Blob：`d01e5bf0a1a44fb891ad5d304083cd83f957aca4`。
+- **AUTHORITY_INDEX.md：** 将B1任务路线合并为唯一条目，删除重复/过时B1输入描述；明确原38项Mapping继承、PDW唯一设计初稿交付包、B0.3最新MHKA/合同、B0.2差异定点输入、工程证据读取边界、G02/G03/API-081/Personal Space/PDW03-H13重点，以及不修改生产工程、不重复B0.2、不做全仓扫描；同步旧PLAN V1.44引用至V1.45。提交：`0375aff37a368ed1f5c64f5dfdef6bf13c4ca390`；Blob：`b211c7bc3b00c7d5d08807003afc3b7bfb13b2d4`。
+- **执行边界：** PLAN V1.45未修改；CURRENT原有B1 READY_FOR_START状态与本次修复一致；PDW签收成果、MHKA/专业合同正文、生产代码/API/DB/RLS/权限/Agent Runtime/CI/部署均未修改。
+- **自检：** 后续回读AGENTS、AUTHORITY_INDEX并核对B1条目唯一性、PLAN版本引用、输入文件身份与B1禁止事项；本记录提交后main HEAD以GitHub最新回读为准。
