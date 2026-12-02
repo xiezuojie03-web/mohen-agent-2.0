@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.38）；阶段B顺序为B0→B1→B2→B3-R→B3→B4→B5，当前下一任务为B3-R；阶段C未授权。PDW-00—PDW-06均已正式关闭并完成Owner签收；PDW-06是在PDW-05推进过程中后续增补；PDW-00—PDW-06构成递进设计成果链，PDW-06 R4是唯一当前全平台整合HTML原型，七份专项成果继续承担各自责任。
+> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.38）；阶段B顺序为B0→B1→B2→B3-R→B3→B4→B5，当前下一任务为B3-R；阶段C未授权。PDW-00—PDW-06均已正式关闭并完成Owner签收；PDW-06是在PDW-05推进过程中后续增补；PDW-00—PDW-06构成递进设计成果链，PDW-06 R4是唯一当前全平台整合HTML原型，七份专项成果继续承担各自责任。
 
 ## 1. 权威分工
 
@@ -14,17 +14,17 @@
 
 ## 2. 每次任务强制完整读取
 
-每次任务均从GitHub `main` 最新HEAD开始，随后完整读取以下五份文件，不得只读片段或依赖上个窗口摘要：
+每次任务均从GitHub `main` 最新HEAD开始，随后按下列深度读取五份固定入口，不得依赖上个窗口摘要：
 
 1. 本文件 `AGENTS.md`；
 2. `tasks/implementation/MAB/PLAN.md`；
-3. `CURRENT.md`；
+3. `CURRENT.md`顶部状态摘要及当前活动阶段/任务状态块；
 4. `tasks/implementation/MAB/AUTHORITY_INDEX.md`；
 5. `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md`。
 
 完成五份入口读取后，必须按AUTHORITY_INDEX中当前任务路线读取原始正式来源指定的完整章节和必要实体。任务未登记输入路线、来源缺失、SHA/版本变化尚未核清或权威相互冲突时，不得开始实质工作；先修复索引/权威文档并记录HOLD。
 
-读取深度、全读/定向读规则、原型/代码实体核验方式及任务记录要求，以TASK_EXECUTION_PROTOCOL为准。progress只回查当前任务相关记录，不要求每次通读历史账本。
+AGENTS、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL每次完整读取；CURRENT只读顶部摘要及当前活动阶段/任务状态块。其余全读/定向读规则、原型/代码实体核验方式及任务记录要求，以TASK_EXECUTION_PROTOCOL为准。progress只回查当前任务相关记录，不要求每次通读历史账本。
 
 ## 3. 权威来源导航
 
