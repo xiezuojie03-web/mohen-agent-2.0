@@ -23,6 +23,8 @@ EXP是用户主导的非线性探索舞台。页面舞台负责对象观察、�
 | ExplorationTransition | 用户确认后的焦点转换，关联触发事件、来源修订、幂等键 |
 | ExplorationTrail | 已提交转换形成的有序探索轨迹 |
 | ExplorationBranch | 用户明确分叉形成的独立探索支线 |
+| ObservationState | 舞台观察/缩放/平移/局部视图状态；默认临时，不自动形成路径 |
+| EvidenceContext | 当前焦点对应的主张、来源修订、证据、认识状态、冲突、权利/资格核验引用 |
 
 Candidate、Transition、Trail/Branch、ObservationState必须分离；候选不进入已提交Trail，观察/布局变化不自动构成路径变化。
 
