@@ -3,7 +3,7 @@
 > 当前核验日期：2026-12-02（阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已完成并获Owner确认，B1/B2已完成执行方自检；原B3施工图册V1.0属于初版成果，待B3-R继承性审查，最终B3尚未完成；当前唯一下一任务为B3-R；B4/B5未启动，阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；本轮未执行B3-R审查、未修订B3施工图、未运行浏览器/数据库/RLS/Agent/Provider/HTTP/E2E/CI/部署；H-01—H-16及D-01—D-03继续有效，M5及个人数据安全HOLD未解除）
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
-> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.36 §0、§6、§7；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。 MAB-ENG-01文件治理已校正：GitHub main中仅有2026-11-02历史增量交接书，不存在已核实的受控任务书V1.1正式文件；资料库路径/副本不作为当前施工输入或独立权威。唯一main执行。总体路线为“阶段A→PDW-00—PDW-06→阶段B（B0→B1→B2→B3-R→B3→B4→B5）→阶段C”；阶段B/C详细任务分别见PLAN §7.1/§7.2。
+> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.37 §0、§6、§7；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。 MAB-ENG-01文件治理已校正：GitHub main中仅有2026-11-02历史增量交接书，不存在已核实的受控任务书V1.1正式文件；资料库路径/副本不作为当前施工输入或独立权威。唯一main执行。总体路线为“阶段A→PDW-00—PDW-06→阶段B（B0→B1→B2→B3-R→B3→B4→B5）→阶段C”；阶段B/C详细任务分别见PLAN §7.1/§7.2。
 
 ## 1. 当前产品深化状态
 
@@ -55,7 +55,7 @@
 - **PDW-03关闭批次工程边界（历史记录）：** 当时未修改业务代码/API/Schema/RLS/权限/Agent Runtime/D/L/G/Runner/Registry/CI/部署/生产资格，且未启动PDW-04/05；PDW-04随后已按PLAN顺序启动R0/R1，当前状态见下方PDW-04条目。
 - **PDW-04 Admin：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / IMPLEMENTATION_NOT_STARTED`。R5已由Owner签收，R6/R7已完成；唯一HTML Blob SHA `1479f99adb2ef4eb880804d30a13a026b1b309c5`；R7报告 `tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`。真实浏览器按Owner裁决 `NOT_TESTED`；生产Admin工程未启动。正式入口§21为最终关闭回执。
 - **PDW-05个人空间：** `CLOSED / DESIGN_COMPLETE / ENGINEERING_HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED`。Owner已明确认可V1.1；本轮连续完成R4设计成果整合、八层设计—工程映射、工程依赖/实施边界审查及R5最终自检，正式关闭PDW-05。唯一原型仍为 [V1.1](tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html)，Blob SHA `da0fe228dea58b0cd1b6a89664491666a08e49c5`，本轮未修改。R4综合报告：[设计成果整合与设计—工程映射及依赖清单V0.1](tasks/implementation/PDW/PDW-05_R4_设计成果整合与设计—工程映射及依赖清单_V0.1.md)；R5最终报告：[最终交付自检与正式收口报告V0.1](tasks/implementation/PDW/PDW-05_R5_最终交付自检与正式收口报告_V0.1.md)。个人兴趣/旅程/收藏/笔记/Resume Index、完整User Level/Grant/Membership服务、Agent个人数据授权、WATCH页面进度接线、导出/删除等仍待后续工程实施；EXP Operator跨所有者访问为私有数据上线前必须修正的工程安全依赖。真实浏览器、数据库/RLS、Agent Runtime和生产端到端仍NOT_RUN，不影响本次设计专项关闭。未修改生产代码/API/Schema/RLS/权限/Agent Runtime/CI/部署。
-- **PDW-06 WATCH：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED`。R0—R5全部完成；Owner已于2026-12-01签收R4唯一全平台整合原型，执行方完成R5五层交付自检。唯一原型：[PDW-06 R4全平台整合交互原型V0.1](tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html)，Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`，提交 `ff54afba317dc829b1b7448374d6c8137f2f039e`；R4报告：[全平台整合HTML交互原型交付与自检报告V0.1](tasks/implementation/PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md)；R5报告：[五层交付自检与正式收口报告V0.1](tasks/implementation/PDW/PDW-06_R5_五层交付自检与正式收口报告_V0.1.md)。五层核验完成，产品/行为契约PASS，工程映射与原型层PASS_WITH_LIMITATIONS；R4父壳及HOME、EXP、Studio、Admin、个人空间、PDW-00全局底座完整继承。浏览器、多视口、键盘/读屏、触屏及生产服务仍NOT_RUN/NOT_TESTED；API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射、个人数据服务、全局Host、跨面交接等HOLD/DEFER继续有效。未修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/CI/部署。PDW-06正式关闭仅表示设计交付与工程交接准备完成。
+- **PDW-06 WATCH：** `CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED`。PDW-06是在PDW-05推进过程中后续增补并正式纳入的第七个工作包；R0—R5全部完成；Owner已于2026-12-01签收R4唯一全平台整合原型，执行方完成R5五层交付自检。PDW-00—PDW-06的HTML原型属于递进式继承、叠加和校准成果链；前序HTML仅作阶段参考与溯源，PDW-06 R4是唯一当前全平台整合HTML原型。唯一原型：[PDW-06 R4全平台整合交互原型V0.1](tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html)，Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`，提交 `ff54afba317dc829b1b7448374d6c8137f2f039e`；R4报告：[全平台整合HTML交互原型交付与自检报告V0.1](tasks/implementation/PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md)；R5报告：[五层交付自检与正式收口报告V0.1](tasks/implementation/PDW/PDW-06_R5_五层交付自检与正式收口报告_V0.1.md)。五层核验完成，产品/行为契约PASS，工程映射与原型层PASS_WITH_LIMITATIONS；R4父壳及HOME、EXP、Studio、Admin、个人空间、PDW-00全局底座完整继承。浏览器、多视口、键盘/读屏、触屏及生产服务仍NOT_RUN/NOT_TESTED；API-081资格复核、watch_sessions迁移应用状态、进度单位/章节映射、个人数据服务、全局Host、跨面交接等HOLD/DEFER继续有效。未修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/CI/部署。PDW-06正式关闭仅表示设计交付与工程交接准备完成。
 
 ## 2. PDW统一施工阶段门与M5独立边界
 
@@ -76,7 +76,7 @@
 
 ## 4. 阶段B当前状态与下一步唯一任务
 
-**本轮治理修订状态：** PLAN_V1.35_UPDATED / GOVERNANCE_DOCS_SYNCED / SELF_CHECK_PASS；该状态仅表示计划与配套文档同步自检通过，不表示B3-R已启动或阶段B准出。
+**本轮治理修订状态：** PLAN_V1.37_UPDATED / PDW_CUMULATIVE_DESIGN_AND_PROTOTYPE_AUTHORITY_CORRECTED；本轮完成计划与配套文档修订后，以progress记录的最终回读结果作为自检结论；该状态不表示B3-R已启动或阶段B准出。
 
 **当前阶段：** B0_COMPLETE / B1_COMPLETE / B2_COMPLETE / B3_INITIAL_COMPLETE / B3-R_NOT_STARTED / B3_FINAL_NOT_STARTED / B4_BLOCKED_PENDING_FINAL_B3 / B5_NOT_STARTED / STAGE_C_NOT_AUTHORIZED。
 
@@ -84,7 +84,7 @@
 - **B1：** 38项Mapping及证据字段补强已完成执行方自检；须在B3-R中复核MHKA目标识别、PDW承接、专业合同映射及工程未实现导致的目标弱化风险。
 - **B2：** 38项差异分类及工程处理动作已完成执行方自检；须在B3-R中复核分类、裁决和HOLD/DEFER边界。
 - **原B3初版：** 施工图册V1.0已交付并完成原标准自检，保留为初版成果；不直接作废，但不再自动作为最终施工基线。
-- **B3-R：** PLAN V1.35新增的B3前置阶段，尚未启动；负责设计权威一致性审查、B0/B1/B2继承性审核、必要修订与Owner正式裁决。
+- **B3-R：** PLAN V1.35新增并由PLAN V1.37继续保留的B3前置阶段，尚未启动；负责设计权威一致性审查、B0/B1/B2继承性审核、必要修订与Owner正式裁决。
 - **最终B3：** B3-R准出后，继承最终批准依据重新核验38项Mapping、修订受影响施工图并形成最终交付；尚未启动。
 - **B4/B5：** 等待最终B3准出；不得以B3初版启动。
 - **阶段C：** NOT_AUTHORIZED / NOT_STARTED；阶段B签署后仍须另行取得Owner独立启动授权。
