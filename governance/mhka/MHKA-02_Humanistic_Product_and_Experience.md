@@ -179,4 +179,4 @@ WATCH作品世界复用既有Work、不可变WorkRevision、SubmissionSnapshot�
 
 ### 13.5 产品语义与工程能力边界
 
-本章对六工作面、双组件、HOME历史世界和WATCH作品世界的产品职责作规范性承接；不定义个人数据Schema、EXP物理表、治理队列数据库、API最终路径、RLS策略或生产Agent Runtime。个人数据由SECURITY/API/PERSISTENCE下位合同分工；EXP由EXPERIENCE定义语义；治理身份与权限由SECURITY定义；物理持久化和运行安全由MHKA-05及其合同定义。任何设计目标都不自动证明工程已实现或运行验证通过。
+本章对六工作面、双组件、HOME历史世界和WATCH作品世界的产品职责作规范性承接。产品等级采用Reader、Explorer、Creator三个名称：Reader以合法阅读/观看为基础；Explorer增加受限探索、发现和个人材料整理能力；Creator开放正式Studio研究创作、作品修订与交付准备。产品等级只表示产品能力上限，不是系统角色、项目成员资格、GovernanceGrant、数据库权限或G0—G5资格；具体授权仍由SECURITY_ACCESS_CONTRACT判定。本章不定义个人数据Schema、EXP物理表、治理队列数据库、API最终路径、RLS策略或生产Agent Runtime。个人数据由SECURITY/API/PERSISTENCE下位合同分工；EXP由EXPERIENCE定义语义；治理身份与权限由SECURITY定义；物理持久化和运行安全由MHKA-05及其合同定义。任何设计目标都不自动证明工程已实现或运行验证通过。
