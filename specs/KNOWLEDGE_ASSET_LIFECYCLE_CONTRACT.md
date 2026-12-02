@@ -271,3 +271,16 @@ WorkRevision.content新增可选panels与director_plan_ref，由提交动作保�
 KAD5双题（第二题必须引用第一题修订）统一以 **A“隋唐大运河及江南水路连接”→B“宋代江南运河城镇与日常生活”** 作为真实研究测试计划；KAD2的上海苏州河两题仅为早期备选样例，不作为另一个强制工程验收方案。B必须真实`A_asset_id@A_revision`有权引用，形成`B_reuse_event_id`和新增来源/读取/关系/人文发现至少一类，重复摘要不能记知识增长。每项工作/正式知识/出版/媒资许可四轴独立，发生撤权则对受影响分面立即Guard阻断，已签短URL的失效窗口需另外保护。
 
 **设计验收**：KA-19-P1同项目重试同一key不重复修订；KA-19-N1删除task后仍能从合法资产追溯脱敏任务；KA-19-N2跨项目无授权不得命中原件；KA-19-N3旧rev已撤权不能从缓存复活；KA-19-N4旧合格G5、运营批准或重复摘要均不能替代B的新增有据知识。DB/Storage真实回归仍标`NOT_RUN`。
+
+
+## 20｜B0.3 Admin治理对象与知识资产生命周期的引用边界（2026-12-02）
+
+本合同继续唯一拥有13类Studio资产、Asset/AssetRevision、来源/依赖/权利/UseEvent、不可变版本及其资格/消费约束；不接管Admin整体治理任务、用户授权或Owner发布责任。
+
+Admin治理对象与本合同对象的关系如下：
+- AssetReviewDecision仅针对精确AssetRevision的资产治理审核；不等同G0—G5专业资格决定，也不替代作品ReviewerDecision。
+- ImpactAssessment引用发生变化的AssetRevision、SourceRef、DependencyRef、Rights或资格状态，并关联受影响的WorkRevision/PublishedPointer及后续治理任务；本合同提供资产依赖和失效事实，不拥有最终运营处置决定。
+- GovernanceTask、队列、ReviewerDecision、OwnerReleaseConfirmation、Membership、GovernanceGrant、CheckRun/QualityReport与跨域AuditEvent的治理语义由Admin产品规范及API/SECURITY合同承接；本合同只提供资产对象引用、修订、权利/依赖和UseEvent证据。
+- 资产版本、作品版本、治理决定和公开指针必须分离。任何治理队列投影不得成为Asset/Work/WorkRevision的替代真源；任何作品运营审核不得写入或覆盖专业Gate审计。
+
+所有Admin关联必须指向精确对象和修订，保留actor、authority、decision、reason、evidence refs及时间；资产依赖或权利变化时先执行现有失效/阻断规则，治理队列不能延迟非法消费的停止。上述为设计合同，不代表Admin服务、治理数据库或审计API已在生产实现。
