@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-02（PLAN V1.38已完成施工计划结构重构，正式任务启动改为完整读取AGENTS、PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL四份固定入口，并读取CURRENT顶部状态摘要及当前活动阶段/任务状态块，并按权威索引定向读取原始来源；阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已完成并获Owner确认，B1/B2已完成执行方自检；原B3施工图册V1.0属于初版成果，待B3-R继承性审查，最终B3尚未完成；当前唯一下一任务为B3-R；B4/B5未启动，阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；本轮未执行B3-R审查、未修订B3施工图、未运行浏览器/数据库/RLS/Agent/Provider/HTTP/E2E/CI/部署；H-01—H-16及D-01—D-03继续有效，M5及个人数据安全HOLD未解除）
+> 当前核验日期：2026-12-02（PLAN V1.39已完成施工计划重构及深度审计纠错，正式任务启动改为完整读取AGENTS、PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL四份固定入口，并读取CURRENT顶部状态摘要及当前活动阶段/任务状态块，并按权威索引定向读取原始来源；阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已完成并获Owner确认，B1/B2已完成执行方自检；原B3施工图册V1.0属于初版成果，待B3-R继承性审查，最终B3尚未完成；当前唯一下一任务为B3-R；B4/B5未启动，阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；本轮未执行B3-R审查、未修订B3施工图、未运行浏览器/数据库/RLS/Agent/Provider/HTTP/E2E/CI/部署；H-01—H-16及D-01—D-03继续有效，M5及个人数据安全HOLD未解除）
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.38 §0、§6、§7；强制任务读取入口：AGENTS.md、PLAN.md、CURRENT.md、AUTHORITY_INDEX.md、TASK_EXECUTION_PROTOCOL.md；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。 MAB-ENG-01文件治理已校正：GitHub main中仅有2026-11-02历史增量交接书，不存在已核实的受控任务书V1.1正式文件；资料库路径/副本不作为当前施工输入或独立权威。唯一main执行。总体路线为“阶段A→PDW-00—PDW-06→阶段B（B0→B1→B2→B3-R→B3→B4→B5）→阶段C”；阶段B/C详细任务分别见PLAN §7.1/§7.2。
@@ -76,9 +76,9 @@
 
 ## 4. 阶段B当前状态与下一步唯一任务
 
-**文档治理机制：** PLAN V1.38已将施工路线与通用执行标准分层；任务读取机制见AGENTS.md和TASK_EXECUTION_PROTOCOL.md，权威决策及任务输入路线见AUTHORITY_INDEX.md。此次治理修订不改变B0→B1→B2→B3-R→B3→B4→B5顺序，也不构成B3-R启动授权。
+**文档治理机制：** PLAN V1.39已完成施工计划分层重构及深度审计纠错；任务读取机制见AGENTS.md和TASK_EXECUTION_PROTOCOL.md，权威决策及任务输入路线见AUTHORITY_INDEX.md。此次治理修订不改变B0→B1→B2→B3-R→B3→B4→B5顺序，也不构成B3-R启动授权。
 
-**本轮治理修订状态：** PLAN_V1.38_RESTRUCTURED / TASK_READ_PROTOCOL_ESTABLISHED / AUTHORITY_INDEX_ESTABLISHED / PDW_CUMULATIVE_DESIGN_AND_PROTOTYPE_AUTHORITY_CORRECTED；本轮完成计划与配套文档修订后，以progress记录的最终回读结果作为自检结论；该状态不表示B3-R已启动或阶段B准出。
+**本轮治理修订状态：** PLAN_V1.39_AUDIT_CORRECTIONS / TASK_READ_PROTOCOL_ESTABLISHED / AUTHORITY_INDEX_ESTABLISHED / PDW_CUMULATIVE_DESIGN_AND_PROTOTYPE_AUTHORITY_CORRECTED；本轮完成计划与配套文档修订后，以progress记录的最终回读结果作为自检结论；该状态不表示B3-R已启动或阶段B准出。
 
 **当前阶段：** B0_COMPLETE / B1_COMPLETE / B2_COMPLETE / B3_INITIAL_COMPLETE / B3-R_NOT_STARTED / B3_FINAL_NOT_STARTED / B4_BLOCKED_PENDING_FINAL_B3 / B5_NOT_STARTED / STAGE_C_NOT_AUTHORIZED。
 
@@ -86,7 +86,7 @@
 - **B1：** 38项Mapping及证据字段补强已完成执行方自检；须在B3-R中复核MHKA目标识别、PDW承接、专业合同映射及工程未实现导致的目标弱化风险。
 - **B2：** 38项差异分类及工程处理动作已完成执行方自检；须在B3-R中复核分类、裁决和HOLD/DEFER边界。
 - **原B3初版：** 施工图册V1.0已交付并完成原标准自检，保留为初版成果；不直接作废，但不再自动作为最终施工基线。
-- **B3-R：** PLAN V1.35新增并由PLAN V1.38继续保留的B3前置阶段，尚未启动；负责设计权威一致性审查、B0/B1/B2继承性审核、必要修订与Owner正式裁决。
+- **B3-R：** PLAN V1.35新增并由PLAN V1.39继续保留的B3前置阶段，尚未启动；负责设计权威一致性审查、B0/B1/B2继承性审核、必要修订与Owner正式裁决。
 - **最终B3：** B3-R准出后，继承最终批准依据重新核验38项Mapping、修订受影响施工图并形成最终交付；尚未启动。
 - **B4/B5：** 等待最终B3准出；不得以B3初版启动。
 - **阶段C：** NOT_AUTHORIZED / NOT_STARTED；阶段B签署后仍须另行取得Owner独立启动授权。
