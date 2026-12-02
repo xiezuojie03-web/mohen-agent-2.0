@@ -1591,3 +1591,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **原B3-R成果继承边界：** 原B3-R B0基础核验附件、实质性审查矩阵和五批记录均保留，不删除、不伪造签收、不继续作为独立阶段；其待决事项按设计权威/Owner裁决归B0、Mapping归B1、分类归B2、施工图归B3。原矩阵中User Level/个人数据合同承接及User Level标识命名两项待决事项，要求本轮B0重新核实。
 - **最终路线与状态：** B0为唯一下一任务；B1/B2/B3均为ISSUED_PENDING_REVIEW并等待前序准出；B4/B5未启动；阶段C仍`NOT_AUTHORIZED`。本轮未执行B0实质审查、未修改MHKA/PDW/专业合同正文、未修改B3施工图具体方案、未修改生产源码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D-L-G/Gate/Registry/Runner/CI/部署，未运行浏览器/DB/RLS/Agent/Provider/HTTP/E2E/CI/部署验证。
 - **提交纪律：** 所有修改均直接写入main并使用逐文件当前Blob SHA约束；未创建分支/PR，未进行force-push。后续回读与链接/状态一致性核验在本轮收尾执行。
+
+
+- **最终一致性补正：** 收尾回读发现AGENTS顶部历史规则段仍残留“B3-R必须先……”旧执行指令，与PLAN V1.43不一致。已立即修正为B0核验七包签收成果并继承原审查证据、B1—B3依次复核Mapping/分类/施工图。AGENTS最终Blob SHA：`7259e1360727cf604a06c92062c73acf6cae3452`；修正提交：`07acc4880a21e681cfde79bc412e1f3bc1c6f648`。
