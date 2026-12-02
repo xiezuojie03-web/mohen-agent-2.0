@@ -36,12 +36,12 @@ R4是全平台视觉、页面结构和交互体验基准。PDW-00—PDW-05最终
 | 功能归档 | 规范名称与路径 | 版本 | Blob SHA | 功能责任与适用范围 |
 |---|---|---:|---|---|
 | 全局底座 | `技术规范/全局底座/全局体验底座与墨痕行为技术规范_V1.0.md` | V1.0 | `7efa81025c68ae153403a8eed620c868a071b4a4` | 全局壳、导航/页尾、移动端、共享组件、墨痕三状态轴、ContextEnvelope、提示、任务生命周期、异常降级与Token继承 |
-| HOME | `技术规范/HOME/HOME发现舞台与主题交接技术规范_V1.0.md` | V1.0 | `e2c0297ebf0457f74b30f6640d21967165e71c7d` | CEI HOME V1.8.3继承、策展舞台、横向卡片流、内容资格/证据表达、HOME→EXP与返回恢复 |
-| EXP | `技术规范/EXP/EXP探索导演与探索对象状态技术规范_V1.0.md` | V1.0 | `cc537c7f5277186f2d8b7391cffc48c360c5bfae` | 探索导演、Session/Focus/Candidate/Transition/Trail/Branch、用户确认、证据/权利同步、持久化/幂等/恢复与跨面交接 |
-| Studio | `技术规范/Studio/Studio研究创作与作品交付技术规范_V1.0.md` | V1.0 | `4036a2a9f5d3f03c81f485bdbc92842287847ecf` | 委托→研究→认识→创作→交付、项目舞台、证据/资产、作品修订、人工确认点及Studio→Admin交接 |
-| Admin | `技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.0.md` | V1.0 | `c01f4c88920e5849cf47013371f6ccfc1738d74a` | 治理队列、治理对象、角色分离、ReviewerDecision、Owner Release Confirmation、专业Gate、Grant/撤权、发布/撤回与审计 |
-| Personal Space | `技术规范/Personal Space/PersonalSpace个人兴趣脉络与继续体验技术规范_V1.0.md` | V1.0 | `14f9ba1238ee05a537887b9620360baee3e346a5` | 兴趣脉络、继续体验、个人旅程、收藏/稍后继续/札记/Resume、私有数据授权与身份等级表达 |
-| WATCH | `技术规范/WATCH/WATCH作品浏览沉浸消费与跨面交接技术规范_V1.0.md` | V1.0 | `d3312b7a808737ee5d3da1b190cbcb7894063cec` | 已发布作品浏览、沉浸消费、章节/依据、进度、个人主动行为、墨痕提示、撤权/失效及跨面返回 |
+| HOME | `技术规范/HOME/HOME发现舞台与主题交接技术规范_V1.0.md` | V1.0 | `3c4035d1d074d35dfacb09be737406a022b07b19` | CEI HOME V1.8.3继承、策展舞台、横向卡片流、内容资格/证据表达、HOME→EXP与返回恢复 |
+| EXP | `技术规范/EXP/EXP探索导演与探索对象状态技术规范_V1.0.md` | V1.0 | `d138d66d8d2d43b0baefc443a10c47309871586b` | 探索导演、Session/Focus/Candidate/Transition/Trail/Branch、用户确认、证据/权利同步、持久化/幂等/恢复与跨面交接 |
+| Studio | `技术规范/Studio/Studio研究创作与作品交付技术规范_V1.0.md` | V1.0 | `ddd11233eec0ad6d87101d6a07fd4270875c23b7` | 委托→研究→认识→创作→交付、项目舞台、证据/资产、作品修订、人工确认点及Studio→Admin交接 |
+| Admin | `技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.0.md` | V1.0 | `689c1dd537da4e7277ac0bb5738bfe1b7be6a3b2` | 治理队列、治理对象、角色分离、ReviewerDecision、Owner Release Confirmation、专业Gate、Grant/撤权、发布/撤回与审计 |
+| Personal Space | `技术规范/Personal Space/PersonalSpace个人兴趣脉络与继续体验技术规范_V1.0.md` | V1.0 | `76e6146da8666daff84ade15d044d24ebefc0f53` | 兴趣脉络、继续体验、个人旅程、收藏/稍后继续/札记/Resume、私有数据授权与身份等级表达 |
+| WATCH | `技术规范/WATCH/WATCH作品浏览沉浸消费与跨面交接技术规范_V1.0.md` | V1.0 | `bd55d2e202c8eacc97ba2f7a96a4d874e3b102da` | 已发布作品浏览、沉浸消费、章节/依据、进度、个人主动行为、墨痕提示、撤权/失效及跨面返回 |
 
 上述七份规范均为依据已签收成果整理的工程继承文件。它们将已确认的设计合同集中呈现，不创建未经研究或确认的新产品能力；遇到未定义字段、Schema、接口或状态转换，必须回到原始来源/现行专业合同核验，不得按本整理件推演补造。
 
@@ -50,12 +50,12 @@ R4是全平台视觉、页面结构和交互体验基准。PDW-00—PDW-05最终
 | 工作包 | 正式入口（Blob SHA） | 最终签收/关闭依据 | 最终专项签收实体（只作溯源，不纳入本包） | 本交付包承载位置 |
 |---|---|---|---|---|
 | PDW-00 | `PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md`；`07b72d3ec958c2b569450212c8c51a65f88c142d` | §10.21；CLOSED / OWNER_APPROVED | `PDW-00_全平台统一体验底座可操作原型.html`；`4bb03f7365d5e1d5ff8aa536dbb3d44820c0fec9` | 全局底座规范 |
-| PDW-01 | `PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md`；`5e9fc3d0cf07734751d689bb90d54283a62da588` | §27.4；CLOSED / OWNER_APPROVED | `PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html`；`77738a04b25a8364194adddf17a571eaefe88ce3` | HOME规范 |
-| PDW-02 | `PDW-02_Studio工作空间重构正式入口_V0.1.md`；`d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7` | §31.7；CLOSED / OWNER_APPROVED | `墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html`；`3034b6964a0c03da6c737ab2dbff96793e5a963a` | Studio规范 |
-| PDW-03 | `PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md`；`f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | §17.21.4及R6/R7报告§16.7；CLOSED / OWNER_APPROVED | `墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；`011c60885544429c822c7e52d212a1feeb2087f9` | EXP规范 |
-| PDW-04 | `PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`；`841610e20373b23a7762ec84bdbd3e26e6ea4a0e` | §21.2及R7报告§10；R5 OWNER_ACCEPTED、R7关闭 | `墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`；`1479f99adb2ef4eb880804d30a13a026b1b309c5` | Admin规范 |
-| PDW-05 | `PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`；`13a0781652de2763830bc5fda5a5f9c67d8faddb` | §13及R5报告§7；CLOSED / OWNER_APPROVED | `墨痕_PDW-05_全平台整合原型_V1.1.html`；`da0fe228dea58b0cd1b6a89664491666a08e49c5` | Personal Space规范 |
-| PDW-06 | `PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；`ee2d945552bbcecb1096c1c780236369334836e5` | §7及R5报告§A—§I；CLOSED / OWNER_APPROVED | 唯一R4全平台整合HTML；`aa2a31a6238d42d793a75d6bb1fdffce8104e00a` | WATCH规范；同时作为唯一全平台原型 |
+| PDW-01 | `PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md`；`5e9fc3d0cf07734751d689bb90d54283a62da588` | §27.4；CLOSED / OWNER_APPROVED | `PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html`；`77738a04b25a8364194adddf17a571eaefe88ce3` | HOME规范（六个观察视图、27项设计数据、策展漫游与主题返回） |
+| PDW-02 | `PDW-02_Studio工作空间重构正式入口_V0.1.md`；`d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7` | §31.7；CLOSED / OWNER_APPROVED | `墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html`；`3034b6964a0c03da6c737ab2dbff96793e5a963a` | Studio规范（U0—U4、13类资产、WorkRevision-CAS-diff-fork修订控制） |
+| PDW-03 | `PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md`；`f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | §17.21.4及R6/R7报告§16.7；CLOSED / OWNER_APPROVED | `墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；`011c60885544429c822c7e52d212a1feeb2087f9` | EXP规范（四层探索导演、12×10元素/意图矩阵、八类对象、23项验收规格） |
+| PDW-04 | `PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`；`841610e20373b23a7762ec84bdbd3e26e6ea4a0e` | §21.2及R7报告§10；R5 OWNER_ACCEPTED、R7关闭 | `墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`；`1479f99adb2ef4eb880804d30a13a026b1b309c5` | Admin规范（八工作区、四类队列、六条治理路径、Owner/Reviewer/专业Gate分离） |
+| PDW-05 | `PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`；`13a0781652de2763830bc5fda5a5f9c67d8faddb` | §13及R5报告§7；CLOSED / OWNER_APPROVED | `墨痕_PDW-05_全平台整合原型_V1.1.html`；`da0fe228dea58b0cd1b6a89664491666a08e49c5` | Personal Space规范（五个功能区、A—H对象组、身份等级/Grant/Membership/Account Status分层） |
+| PDW-06 | `PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；`ee2d945552bbcecb1096c1c780236369334836e5` | §7及R5报告§A—§I；CLOSED / OWNER_APPROVED | 唯一R4全平台整合HTML；`aa2a31a6238d42d793a75d6bb1fdffce8104e00a` | WATCH规范（精确WorkRevision及rights/purpose/consumer/scope/撤权边界）；同时作为唯一全平台原型 |
 
 **覆盖核验结论：** 七个工作包各自独有责任均有对应规范承载；R4承载全平台视觉/结构/交互统一表达，专项规范保留R4不宜吞并的对象、状态、权限、流程、异常、跨面交接、映射和HOLD/DEFER责任。不存在以R4替代专项责任，也不存在七份并列全平台原型。
 
@@ -100,6 +100,8 @@ R4是全平台视觉、页面结构和交互体验基准。PDW-00—PDW-05最终
 - Admin治理服务、Grant/Invite、AuditEvent、专业Gate与发布服务仍按PDW-04/R7和现行专业合同记录的状态处理。
 - 本整理任务没有审核MHKA/专业合同实质一致性，没有启动B0.2/B0.3/B1，没有修改PLAN V1.44、PDW签收源文件、MHKA、专业合同、生产代码、API、数据库、权限或Agent Runtime。
 - CURRENT中B0.1仍为`EXECUTOR_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`；本交付包整理不改变该状态，不构成B0.1正式准出或B0.2授权。
+
+**B0.1权威基线来源：** 阶段B唯一成果总报告 `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`，当前Blob SHA `f8c6bca210403862b207c3e548e5296563aecbd3`，PDW权威基线见§B0.10。该节当前执行方自检通过、等待Owner审核；本交付包不替代其Owner审核门。
 
 ## 9. 版本与完整性核验记录
 
