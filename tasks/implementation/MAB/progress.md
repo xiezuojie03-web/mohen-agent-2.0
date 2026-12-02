@@ -1727,3 +1727,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **产品层权威优先级补充校准：** 明确在工作面身份、产品功能范围、用户体验、交互和视觉结构等产品层面，以已签收PDW成果为准；若MHKA-02旧产品定义与PDW冲突，原则上由架构/合同按职责调整或补充承接PDW。MHKA-03/04/05或专业合同如存在更优技术方案，应评估提出，但不得未经Owner批准改变已认可PDW。该精确表述已同步阶段B总报告V1.1及AUTHORITY_INDEX。
 - **本次补充提交：** 阶段B总报告更新提交 5694652abffaaee64f9ae5bab36b02e982ff43ee，Blob SHA 74e924b1e7d3e5044bc51a0cb8dc9b308328a914；AUTHORITY_INDEX同步提交 1e4f84e5950f84842a4623c4a0ee62975843039d，Blob SHA 92ac76aa0013c43e1aeb97b6a94f0e92cb9aff82。
 
+
+
+## 2026-12-02｜B0.2专属报告独立归档与B0.3依据锁定
+
+- Owner决定：B0.2双向多维度核查矩阵及完整差异解决方案独立建立B0.2专属报告，作为B0.2唯一详细成果和B0.3直接执行依据。阶段B总报告V1.1调整为阶段级摘要、状态和成果导航。
+- 任务性质：文档结构与权威关系调整；保留既有B0.2核查内容、56项矩阵、11项差异/待补证、四方向结论、Owner待审状态及执行方自检结论，不重新研究、不改变任何技术判断。
+- 新建专属报告：tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md，版本V1.0；完整承接原总报告B0.2章节（原1—10节）。
+- 阶段B总报告：原B0.2完整章节替换为阶段级摘要和专属报告链接；保留B0.1及历史继承内容。
+- 施工计划：PLAN更新为V1.45，明确B0.2专属报告的交付身份、B0.3直接继承关系、总报告阶段级职责及文档治理边界。
+- 治理同步：更新STAGE_B_REPORT_GOVERNANCE_STANDARD、AUTHORITY_INDEX、根AGENTS、根CURRENT；建立稳定决策ID MAB-B0.2-REPORT-01。
+- 自检：专属报告保留原B0.2章节全部内容；总报告不再包含56项矩阵/逐项差异；PLAN与治理标准明确B0.2/B0.3输入关系；AUTHORITY_INDEX和AGENTS可定位专属报告；CURRENT保持简明状态。
+- 未执行：未修改PDW、MHKA-00—05、九份专业合同正文、生产代码、API、数据库、权限、Agent Runtime或部署；未启动B0.3、B1及后续阶段；未改变Owner审核门。
+- 最终状态：B0.2_DEDICATED_REPORT_CREATED / MATRIX_AND_SOLUTIONS_PRESERVED / OWNER_REVIEW_REQUIRED / B0.3_NOT_STARTED。
