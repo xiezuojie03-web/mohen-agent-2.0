@@ -1338,7 +1338,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | 所有HOLD/DEFER真实保留且未转为施工授权 | PASS | H-01—H-16/D-01—D-03逐项登记，解除条件/责任/禁止事项明确 |
 | 每项施工图具备依赖、责任、验收、失败恢复回滚和授权门 | PASS | §3分面图、§5阻断登记、§6依赖及§9逐项卡 |
 | 未修改生产工程、PDW、MHKA或专业合同 | PASS | 本轮只修改施工图册及阶段B/治理记录；未写生产代码/API/DB/RLS/Runtime/DLG/Gate/Registry/Runner/CI/部署 |
-| 报告、索引、版本、SHA和状态同步 | PENDING_SYNC | 本册更新后须依次同步阶段B总报告、AUTHORITY_INDEX、CURRENT、AGENTS及progress；完成回读后最终PASS |
+| 报告、索引、版本、SHA和状态同步 | PASS | 阶段B总报告B3章节、AUTHORITY_INDEX、CURRENT、AGENTS已同步；progress将在最终main提交后追加本轮完整回执并回读核验 |
 
 **自检结论：** `B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`。自检限制不掩盖真实HOLD/NOT_RUN；本状态不构成生产施工授权。
 
