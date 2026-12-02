@@ -1486,3 +1486,23 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **结构与链接自检：** PLAN保留完整M0—M8、PDW-00—06、阶段B B0—B5及阶段C STC-00—06路线、范围、依赖、交付和准出；通用执行标准、PDW统一交接标准、阶段B报告治理和状态术语已分层引用。PLAN至四份新标准/索引的相对链接均指向存在文件；AUTHORITY_INDEX包含PDW、M0—M8、B0—B5和阶段C任务输入路线，B3-R明确要求读取B0/B1/B2完整成果、B3初版图册、PDW-06入口/R4/R5、R4实体、按Mapping定向读取其余专项来源及相关专业合同/Owner原始裁决。未发现虚构的B3-R报告章节引用。
 - **读取深度最终裁定：** AGENTS、PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL每次完整读取；CURRENT每次读取顶部状态摘要及当前活动阶段/任务状态块；任务来源按AUTHORITY_INDEX指定的完整章节定向读取；progress只回查当前任务相关回执。该规则已同步PLAN、AGENTS、协议、索引和CURRENT。
 - **最终结论：** 文档分层、读取入口、B3-R任务输入路线及相关实体SHA核验通过。阶段顺序保持B0→B1→B2→B3-R→B3→B4→B5；B3-R尚未启动，B3最终图册未完成，B4/B5未启动，阶段C未授权。未修改生产源码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D-L/G/Gate/Registry/Runner/CI/部署。
+
+
+## 2026-12-02｜PLAN V1.38深度审计、V1.39纠错及B3-R权威输入补强
+
+- **审计起点与原则：** 从GitHub `main`最新HEAD `2ed477a93d2c90bc01d95e011927009b4f60526e`开始，对PLAN V1.38及其全部直接治理文件、B3-R必读来源进行深度审计。审计对象以main真实文件和Blob SHA为准；不以历史对话摘要代替原文。审计期间未启动B3-R。
+- **审计范围：** 完整读取PLAN、AGENTS、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL、STAGE_B_REPORT_GOVERNANCE_STANDARD、PDW统一设计—工程交接标准；读取CURRENT顶部状态及当前活动阶段/任务状态块；读取阶段B总报告B0/B1/B2完整章节、B3初版章节及附录A；读取B3初版施工图册V1.0；核验PDW-00—PDW-06七份正式入口、PDW-06 R4/R5报告及R4 HTML实体。阶段B报告B2.2的38项Mapping逐项结构和B3施工图册38项Mapping追溯表逐项核对；B1.3为38项Mapping主干。
+- **发现一｜PLAN旧阶段门和版本残留：** PLAN V1.38的B2条款仍写“进入B3条件”，与B3-R是B3前置的现行顺序冲突；B3-R输入仍将PLAN V1.36称为唯一施工权威。已将B2准出改为“进入B3-R条件”，B3-R改为引用“本PLAN”，避免固定旧版本。
+- **发现二｜章节迁移后失效/不明确的交叉引用：** M5条款中`§19.1`未指明知识资产生命周期合同；`§6.2`未给出专业合同路径；`§0.2 E`及若干`§6/§6.2`验证、记录引用在拆分标准后已不再准确。已将其改为指向`specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md §19.1`、`specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md §6.2`及`TASK_EXECUTION_PROTOCOL.md §5—§7`的明确路径/章节。
+- **发现三｜B3-R交付物标准不够具体：** 原计划仅写“形成B3最终输入清单”，未规定清单必须包含什么及由哪份文件承载。现明确清单至少列出来源文件、章节、版本或Blob SHA、批准状态；默认写入阶段B总报告V1.1的B3-R章节，只有体量或机器可读需要时才建立已登记附属文档，不另建第二套索引/平行总报告。
+- **发现四｜B2/B3历史准出状态可能被误读：** 阶段B总报告B2.6保留当时PLAN V1.34下的`B3_READY`；原B3初版保留`B4_READY`。二者都是历史执行快照，不得删除历史，但必须标明不构成当前授权。已在阶段B总报告B2.6后追加B2阶段门补充说明，在B3.7后追加B3初版阶段门补充说明，明确当前顺序为B0→B1→B2→B3-R→B3→B4→B5；B3-R完成并Owner正式裁决后，B3方可形成最终施工图，B4只能继承最终B3成果。
+- **发现五｜索引及状态镜像不完整：** B3-R输入索引此前未明确要求读取阶段B总报告附录A以获取精确专业合同路径/SHA，也未登记阶段B总报告与B3初版图册的关键输入SHA；CURRENT仍残留V1.37/V1.38现行版本字样；AGENTS将MAB-ENG-01历史效力错误指向AUTHORITY_INDEX §6（实际在§7）。现已补强B3-R路线：读取B0/B1/B2完整章节、B2后续阶段门补充、B3初版章节、附录A、Mapping相关专业合同完整条款和原始Owner裁决；登记阶段B总报告与B3初版图册SHA；修正AGENTS指向§7及CURRENT现行版本/读取说明。
+- **B3初版实体同步：** B3施工图册V1.0保持初版、非最终、非授权身份，不改38项施工内容；仅将当前施工计划引用同步至PLAN V1.39。阶段B总报告B3.2附属文档登记同步当前图册Blob SHA。原始B3施工图基线HEAD和历史施工内容保留。
+- **版本结果：** PLAN升级为V1.39；阶段B总报告继续唯一V1.1；B3施工图册继续V1.0初版；未新建平行总报告或第二套Mapping/决策索引。
+- **最终关键文件Blob SHA：** PLAN V1.39 `41e73084d6a03c188877c9d1186c82dde8bdd577`；AUTHORITY_INDEX `a36dd0273e8c42bb5511c77807b5db87e07cf4b6`；AGENTS `fe3c71140b074f390fd76f360e57eb2f98163844`；CURRENT `3db9451dcbbd82a200cfa138f84d937c9a44af89`；TASK_EXECUTION_PROTOCOL `2fad741a4d465a086d997f2d2c88cd656d64a7ae`；阶段B报告治理标准 `e27930112a54243ef43881eb0e345a5f0f900823`；PDW统一交接标准 `a82870e31024ba1b465b766f46e6e51750718e06`；阶段B总报告V1.1 `218c8cef55cfb634c670c9651d0ae2ff142fc89c`；B3初版施工图册V1.0 `b5d865f5f692098dfa49f12df6fa973bd9990b87`；PDW-06 R4 HTML `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`；PDW-06入口 `af3a35324ba0b9f3c6fbe413da0e9851040a33ca`；R4报告 `552a55cb689955ec2b1f84bd2c4144391fccecbf`；R5报告 `6b3451b5ce1e4d388a754fb833f9d4c2f28759ba`。
+- **结构/实体核验：** 阶段B报告B2.2有38项Mapping，B3初版施工图册追溯表覆盖38项；R4 HTML完整实体为505,003字符/2,752行，实际Blob SHA与PDW-06入口及索引一致。PDW-00—PDW-06七份正式入口SHA均与索引登记一致。阶段B总报告与B3初版图册的当前SHA已同步进入AUTHORITY_INDEX。
+- **链接核验：** 对PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL、两份专业治理标准、AGENTS、CURRENT的本地Markdown相对链接进行解析，65个链接目标全部存在，无断链。
+- **此前V1.38自检结论的修正说明：** V1.38交付时的结构/路径自检没有覆盖所有语义级章节引用及历史阶段门快照，因此此前的“自检PASS”范围不足，不能作为完整审计结论。本次发现的问题已按上列修复；V1.39才是本轮深度审计后的当前施工计划。
+- **执行边界与当前状态：** 本轮只修改施工治理、索引、状态及阶段B历史状态说明；未修改生产源码、API、数据库、Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。未执行B3-R审查、未完成B3最终施工图、未启动B4/B5或阶段C。当前唯一下一任务仍为B3-R；阶段C仍未授权。
+- **本轮审计结论：** 文档分层、任务必读入口、B3-R权威输入路线、B2/B3历史状态边界、PDW-06 R4唯一整合原型及关键Blob SHA相互一致；文档相对链接核验PASS。后续B3-R必须按PLAN V1.39和AUTHORITY_INDEX逐项执行，不能把本次审计视为B3-R本身。
+- **本条追加前main HEAD：** `6e2b0364437a3801e272695778175a473cb0fce1`。本progress追加提交后，以GitHub main最终回读SHA为准。
