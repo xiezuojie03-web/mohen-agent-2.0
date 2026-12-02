@@ -53,9 +53,9 @@
 | PDW-01 | `tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md`；`5e9fc3d0cf07734751d689bb90d54283a62da588` | §27.4｜正式关闭裁决与下游阶段门 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html`；`77738a04b25a8364194adddf17a571eaefe88ce3` |
 | PDW-02 | `tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md`；`d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7` | §31.7｜正式关闭状态与下一工作包 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html`；`3034b6964a0c03da6c737ab2dbff96793e5a963a` |
 | PDW-03 | `tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md`；`f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | §17.21.4｜正式关闭裁决 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；`011c60885544429c822c7e52d212a1feeb2087f9` |
-| PDW-04 | `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`；`841610e20373b23a7762ec84bdbd3e26e6ea4a0e` | §21.2｜PDW-04最终状态及正式关闭裁决 | CLOSED / SELF_CHECK_PASS / OWNER_APPROVED（R5原型签收，R7关闭） | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`；实体SHA须在B3-R启动时从main复核 |
+| PDW-04 | `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`；`841610e20373b23a7762ec84bdbd3e26e6ea4a0e` | §21.2｜PDW-04最终状态及正式关闭裁决 | CLOSED / SELF_CHECK_PASS / OWNER_APPROVED（R5原型签收，R7关闭） | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`；`1479f99adb2ef4eb880804d30a13a026b1b309c5` |
 | PDW-05 | `tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`；`13a0781652de2763830bc5fda5a5f9c67d8faddb` | §13｜R5最终交付自检与PDW-05正式关闭 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html`；`da0fe228dea58b0cd1b6a89664491666a08e49c5` |
-| PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；本次同步后SHA启动时复核 | §7｜R5五层交付自检与正式关闭回执；R4 Owner签收记录见§5 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；`aa2a31a6238d42d793a75d6bb1fdffce8104e00a` |
+| PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；`b399e034f095a74177c6833892ba9b67b47631cd` | §7｜R5五层交付自检与正式关闭回执；R4 Owner签收记录见§5 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；`aa2a31a6238d42d793a75d6bb1fdffce8104e00a` |
 
 **核验约束：** 上表Blob SHA是本次建立索引时的定位值；B3-R启动时必须重新从main读取并核对入口与实体SHA。若路径、版本、SHA或回执状态不一致，先确认是否为正常版本更新、修正本索引，再判断是否HOLD；不得以旧SHA直接认定来源失效。PDW-04当前表中未固化原型实体SHA，必须在B3-R第一遍核验时读取实体并补录实际SHA后，方可完成该行实体身份核验。
 
@@ -100,7 +100,7 @@
 
 **B3-R｜设计权威一致性审查、必要设计修订与Owner正式裁决（当前下一任务）**
 - PLAN：完整§7.1，尤其B3-R与B3任务条款；本轮如发现PLAN门禁/顺序/输入定义缺失，先修订PLAN再审查。
-- 阶段B总报告：完整B0、B1、B2章节（B0.1—B0.8、B1.1—B1.9、B2.1—B2.6）及紧随B2.6的“B2后续阶段门补充说明”；特别注意B2.6的`B3_READY`仅为PLAN V1.34时期的历史快照，当前必须先执行B3-R。B3现有初版章节用于识别受影响施工图内容，不作为最终权威。另完整读取附录A《最小源码与合同证据索引》，用其路径和Blob SHA定位本轮涉及的真实专业合同/工程证据；不得仅凭B2.2的Mapping编号猜测合同文件。 B0/B1/B2正文中保留的旧PLAN版本号及当时的B1_READY/B2_READY等阶段状态均为历史执行快照，不得覆盖当前PLAN V1.39的现行阶段顺序或形成越级授权。
+- 阶段B总报告：完整B0、B1、B2章节（B0.1—B0.8、B1.1—B1.9、B2.1—B2.6）及紧随B2.6的“B2后续阶段门补充说明”；特别注意B2.6的`B3_READY`仅为PLAN V1.34时期的历史快照，当前必须先执行B3-R。B3现有初版章节用于识别受影响施工图内容，不作为最终权威。另完整读取附录A《最小源码与合同证据索引》，用其路径和Blob SHA定位本轮涉及的真实专业合同/工程证据；不得仅凭B2.2的Mapping编号猜测合同文件。 B0/B1/B2正文中保留的旧PLAN版本号及当时的B1_READY/B2_READY等阶段状态均为历史执行快照，不得覆盖当前PLAN V1.40的现行阶段顺序或形成越级授权。
 - B3初版施工图册：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`完整读取；身份为初版、待B3-R继承性复核。
 - **PDW权威第一遍｜七包最终签收完整性核验（不得由Mapping筛选）：** 依据本索引§3及§3.1，逐一读取PDW-00—PDW-06七份正式入口的最终关闭/签收回执定位，核对每包当前入口Blob SHA、最终状态、Owner签收依据、唯一最终交付物路径及实体Blob SHA；回执定位不清、入口内部历史状态冲突或实体无法确认时，先查明并记录，不得直接跳过。PDW-06入口§1—§8完整读取；R4/R5报告完整读取；R4 HTML实体核验SHA并检查全平台结构。
 - **PDW权威第二遍｜Mapping与裁决驱动的专项原文核验：** 在第一遍完整性核验后，再依据B0/B1/B2 Mapping、Owner原始裁决、专业合同关联及第一遍发现的缺口，定向读取七包相关原始设计章节/关闭报告。Mapping是定位工具而非唯一发现来源；若Mapping未引用但第一遍显示该包有与当前争议相关的独有责任，仍须读取对应原文。不得将七包入口全文无差别重读，也不得只用B0.3摘要替代原始来源。
