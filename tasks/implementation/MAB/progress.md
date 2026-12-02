@@ -1637,3 +1637,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **正式停止点：** 等待Owner审核阶段B总报告V1.1 §B0.10。Owner审核通过前不准出B0.1，不启动B0.2、B0.3、B1或其他阶段。
 - **本条progress提交后：** 以GitHub main回读得到的最新HEAD和本文件Blob SHA作为本轮最终证据。
 
+### B0.1补充核验与报告最终校准（2026-12-02）
+
+- **最终签发内容补充阅读：** PDW-00 §9.11、§10.15—§10.21；PDW-01 §23—§27；PDW-02 §24—§31；PDW-03 §17.17—§17.21及R6/R7正式报告；PDW-04 §16—§21及R7正式报告；PDW-05 §11—§13及R4/R5正式报告；PDW-06 §1—§8及R4/R5正式报告。读取范围聚焦最终签发规范、原型交付与关闭回执，不把各包历史过程稿纳入审核。
+- **专项责任精确化：** 报告表补充PDW-00三状态轴/ContextEnvelope；PDW-01六视角/27项数据/漫游与返回锚点；PDW-02 U0—U4/13类资产/WorkRevision-CAS-diff-fork；PDW-03四层探索导演/12×10规则矩阵/八类对象/23项验收规格；PDW-04八工作区/四队列/六路径及Owner Release Confirmation；PDW-05五区/A—H对象/身份等级与Grant、Membership、Account Status分层；PDW-06精确WorkRevision与rights/purpose/consumer/scope/撤权边界。
+- **版本核验：** PDW-02 §31.2明确文件名Studio版本V0.2与HTML标题全平台整合壳版本V0.4属于不同版本维度，不构成冲突。PDW-03 R6/R7报告Blob SHA：\`f0b6c6d9edaa2983e3257244eb1f897e18771b1d\`。
+- **报告最终校准：** 修正B0.10内联代码标记格式；补齐PDW-03 R6/R7正式报告引用；进一步精确化七包专项责任表。最终报告Blob SHA更新为\`f8c6bca210403862b207c3e548e5296563aecbd3\`。
+- **AUTHORITY_INDEX最终同步：** 阶段B总报告当前Blob SHA已更新为\`f8c6bca210403862b207c3e548e5296563aecbd3\`；提交\`f935a45858d6d3c0b81ddb1c257ad5e5d78032c4\`；Blob SHA\`cfeebc70d4810cac150a55c97c4aace7dae42bc1\`。
+- **最终结论未改变：** 未发现影响七包权威层级或R4唯一整合身份的实质冲突；无B0.1基线成立前必须由Owner先行裁决的事项。执行方自检通过，等待Owner审核；B0.2仍未启动。
