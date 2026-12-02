@@ -143,3 +143,14 @@
 
 - `tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md`是2026-11-02历史交接快照，不是当前受控任务书或独立权威；其旧状态、路径和指令不得覆盖当前main、PLAN、CURRENT或真实证据。
 - 任何历史资料/对话/Library副本只有在其具体约束被正式写入当前main中的Owner裁决、MHKA、专业合同或PLAN后，才按该正式归属生效。
+
+
+## 8. PDW唯一设计初稿交付包
+
+**唯一正式入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；本轮写入后Blob SHA待最终回读登记。该入口统一指向PDW-06 R4原始HTML实体，并索引全局底座及HOME、EXP、Studio、Admin、Personal Space、WATCH七份功能技术规范。
+
+**唯一全平台HTML：** `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。只引用原实体，不复制。
+
+**整理件身份：** 七份V1.0技术规范是依据PDW-00—PDW-06已签收成果形成的工程继承整理件；原始PDW正式入口、最终签收回执和专业合同继续保持各自权威身份。该交付包不是第二套PDW设计权威，也不改变PLAN或B0.1阶段门。
+
+**任务使用路线：** 全平台体验以R4为准；专项技术责任按本交付包对应页面规范读取；对象Schema、API、权限、数据持久化、Agent、Gate、Registry及运行约束回到原始PDW来源和现行专业合同核验。入口及七份规范的路径、版本、Blob SHA、来源关系和限制见总索引。
