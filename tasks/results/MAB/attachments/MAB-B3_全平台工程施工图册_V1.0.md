@@ -1402,7 +1402,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | B0/B1/B2正式准出及Owner裁决准确继承 | PASS | B0.10/B0.11、B1.1—B1.9、B2.1—B2.6及Owner回执 |
 | 原38项施工图与Mapping ID完整保留 | PASS | 38/38；无新增/删除/合并/重编号；§9逐项责任卡 |
 | B2双轴分类准确继承 | PASS | 性质UI_ONLY=5/ADAPT_EXTEND=13/NEW_ENGINEERING=10/HOLD=10；动作KEEP=5/ADAPT=17/REPLACE=3/ADD=12/DEFER=1 |
-| 受B0—B2影响的施工图已实际修订 | PASS | G-02/G-03/G-04/G-05、X-01/X-02/X-03、A-02/A-03/A-04、W-01/W-02/W-03、P-01/P-02/P-03、C-03/C-04/C-05/C-06、M5/AUTH边界及§5/§6/§9均有正文变更 |
+| 受B0—B2影响的施工图已实际修订 | PASS | G-02/G-03/G-04/G-05、X-01/X-02/X-03、A-02/A-03/A-04、W-01—W-05、P-01/P-02/P-03、C-03/C-04/C-05/C-06、M5/AUTH边界及§5/§6/§9均有正文变更 |
 | PDW03-H13逐边证据校验已落实 | PASS_WITH_LIMITATIONS | X-01/X-02/C-03及§9明确source/evidence ID、两端typed refs/revision、relation type/direction、provenance owner、认识/冲突状态和资格/权利快照；真实逐边运行测试NOT_RUN |
 | PDW05 U-006样例等级映射已纠正 | PASS_WITH_LIMITATIONS | B3施工图目标数据改为product_level=creator/显示Creator；R4签收HTML未修改，其模拟样例仍保留历史不一致，未来工程不得照抄 |
 | G-02 HOME六视角/27项数据/G5资格接入边界明确 | PASS_WITH_LIMITATIONS | 六类L5模型存在，但visual_stage=0、27键精确匹配0、Bridge四类且无topicKey；不宣称生产Feed完成 |
