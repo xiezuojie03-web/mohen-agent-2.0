@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-02（PLAN V1.40已完成PDW设计权威继承补强及最终治理一致性核查，正式任务启动改为完整读取AGENTS、PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL四份固定入口，并读取CURRENT顶部状态摘要及当前活动阶段/任务状态块，并按权威索引定向读取原始来源；阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已完成并获Owner确认，B1/B2已完成执行方自检；原B3施工图册V1.0属于初版成果，待B3-R继承性审查，最终B3尚未完成；B3-R启动前必须执行AUTHORITY_INDEX §3.1及§5规定的PDW七包两遍权威继承核验；当前唯一下一任务为B3-R；B4/B5未启动，阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；本轮未执行B3-R审查、未修订B3施工图、未运行浏览器/数据库/RLS/Agent/Provider/HTTP/E2E/CI/部署；H-01—H-16及D-01—D-03继续有效，M5及个人数据安全HOLD未解除）
+> 当前核验日期：2026-12-02（PLAN V1.40为唯一施工权威；AGENTS、PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL固定入口已按本轮main重新读取，CURRENT已读取顶部摘要及当前活动阶段块；PDW-00—PDW-06均已正式关闭，PDW-06 R4仍为唯一全平台整合HTML原型；阶段B B0/B1/B2原有成果已完成，B0于2026-12-01获Owner确认；B3-R现处于执行中，第一步B0设计权威基线继承性复核已于2026-12-02完成并通过，第二步B1继承性复核尚未启动；本轮已核验MHKA-00—05、PDW七包最终入口/实体、现行专业合同及B0原始成果，并修复PDW-00入口、阶段B总报告和B3初版图册的SHA索引漂移；B3初版施工图册V1.0仍为初版、非最终、非授权，未修改其内容；B3最终图册尚未完成，B4/B5未启动，阶段C未授权；H-01—H-16及D-01—D-03、M5及个人数据安全HOLD均继续有效；本轮未运行浏览器、数据库/RLS、Agent/Provider、HTTP/E2E、CI或部署，未修改生产工程）
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
 > 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.40 §0、§6、§7；强制任务读取入口：AGENTS.md、PLAN.md、CURRENT.md、AUTHORITY_INDEX.md、TASK_EXECUTION_PROTOCOL.md；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。 MAB-ENG-01文件治理已校正：GitHub main中仅有2026-11-02历史增量交接书，不存在已核实的受控任务书V1.1正式文件；资料库路径/副本不作为当前施工输入或独立权威。唯一main执行。总体路线为“阶段A→PDW-00—PDW-06→阶段B（B0→B1→B2→B3-R→B3→B4→B5）→阶段C”；阶段B/C详细任务分别见PLAN §7.1/§7.2。
@@ -80,21 +80,22 @@
 
 **本轮治理修订状态：** PLAN_V1.39_AUDIT_CORRECTIONS / TASK_READ_PROTOCOL_ESTABLISHED / AUTHORITY_INDEX_ESTABLISHED / PDW_CUMULATIVE_DESIGN_AND_PROTOTYPE_AUTHORITY_CORRECTED；本轮完成计划与配套文档修订后，以progress记录的最终回读结果作为自检结论；该状态不表示B3-R已启动或阶段B准出。
 
-**当前阶段：** B0_COMPLETE / B1_COMPLETE / B2_COMPLETE / B3_INITIAL_COMPLETE / B3-R_NOT_STARTED / B3_FINAL_NOT_STARTED / B4_BLOCKED_PENDING_FINAL_B3 / B5_NOT_STARTED / STAGE_C_NOT_AUTHORIZED。
+**当前阶段：** B0_COMPLETE / B0_INHERITANCE_PASS / B1_COMPLETE / B2_COMPLETE / B3_INITIAL_COMPLETE / B3-R_IN_PROGRESS_STEP1_COMPLETE_STEP2_B1_NOT_STARTED / B3_FINAL_NOT_STARTED / B4_BLOCKED_PENDING_FINAL_B3 / B5_NOT_STARTED / STAGE_C_NOT_AUTHORIZED。
 
-- **B0：** 已完成并获Owner确认；须在B3-R中按五层设计权威模型继承性复核。
+- **B0：** 原B0已完成并获Owner确认；B3-R第一步B0设计权威基线继承性复核已完成并合格，原B0准出确认继续有效。成果见阶段B总报告B0.9及附件`tasks/results/MAB/attachments/MAB-B3R_STEP1_B0_设计权威基线继承性复核_V1.0.md`。
 - **B1：** 38项Mapping及证据字段补强已完成执行方自检；须在B3-R中复核MHKA目标识别、PDW承接、专业合同映射及工程未实现导致的目标弱化风险。
 - **B2：** 38项差异分类及工程处理动作已完成执行方自检；须在B3-R中复核分类、裁决和HOLD/DEFER边界。
 - **原B3初版：** 施工图册V1.0已交付并完成原标准自检，保留为初版成果；不直接作废，但不再自动作为最终施工基线。
-- **B3-R：** PLAN新增并由PLAN V1.40继续保留的B3前置阶段，尚未启动；负责设计权威一致性审查、B0/B1/B2继承性审核、必要修订与Owner正式裁决。
+- **B3-R：** 当前执行中。第一步B0继承性复核已完成并通过；第二步B1继承性复核尚未启动。B3-R整体尚未准出；仍须按PLAN V1.40完成B1、B2继承性复核、必要修订及真正涉及上位设计的Owner正式裁决。
 - **最终B3：** B3-R准出后，继承最终批准依据重新核验38项Mapping、修订受影响施工图并形成最终交付；尚未启动。
 - **B4/B5：** 等待最终B3准出；不得以B3初版启动。
 - **阶段C：** NOT_AUTHORIZED / NOT_STARTED；阶段B签署后仍须另行取得Owner独立启动授权。
 
-**唯一下一步：B3-R｜设计权威一致性审查、必要的设计修订与Owner正式裁决。** 本次PLAN及治理文档修订不等于B3-R实际审查启动。
+**当前B3-R后续步骤：第二步B1继承性复核。** 本步尚未启动，等待Owner下一条正式启动指令；本次不自动开展B1。
 
-- **唯一阶段B成果权威总报告：** tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md，保持V1.1唯一身份；已追加B3-R阶段门、原B3初版状态和最终B3/B4/B5/阶段C衔接说明。
-- **原B3附属施工图册：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前状态为初版成果/待B3-R继承性复核/非最终基线。
+- **唯一阶段B成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`，保持V1.1唯一身份；已追加B0.9继承性复核结论及附件索引，当前Blob SHA `8aedaf7b2aca3f10d1f099507654bf53d13c4b37`。
+- **B0继承性复核成果：** `tasks/results/MAB/attachments/MAB-B3R_STEP1_B0_设计权威基线继承性复核_V1.0.md`，Blob SHA `95a485d747ed70a66a50916135c4beb105a4aea4`，状态`ACCEPTED / B0_INHERITANCE_PASS`。
+- **原B3附属施工图册：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `e732a8ac0d3e6ea628bbd3f25e49af04a6834e5b`；仍为初版成果/待B3-R后续整体复核/非最终基线，未修改内容。
 - **设计基线：** PDW-06 R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a；PDW-00—06正式入口及签收成果作为专项责任输入继承。
 - **持续阻断：** H-01—H-16及D-01—D-03均未解除；独立Reviewer/Gate、Schema/RLS、API-081、watch_sessions、Agent Runtime、同一真实作品E2E、EXP跨Owner和个人私有数据均按原责任与授权门处理。
 - **验证边界：** 本次仅修改施工计划及治理文档；未运行浏览器、多视口、辅助技术、云端DB/migration ledger/RLS、真实Agent/Provider、HTTP/E2E、CI或部署。源码Blob SHA复核不等于运行PASS。
