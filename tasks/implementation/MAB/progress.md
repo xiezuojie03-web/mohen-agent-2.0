@@ -1382,3 +1382,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **附件索引闭环补记：** 最终回读施工图册时，将其“附属文档索引/非独立权威身份”自检项从待索引状态关闭为PASS；对应附件最终Blob SHA为`13188deff69f177db4bb96edacd757187e2d71e8`。随后同步V1.1附属文档索引SHA，V1.1最终Blob SHA为`e923d99fd33bf5cd3278dc5f9b090bc356eb4668`。本次仅修正文档自检状态与精确索引，不改变38项Mapping施工裁决、HOLD/DEFER、授权边界或B3准出结论。
+
+
+## 2026-12-02｜PLAN V1.35与阶段B治理文档同步（B3-R前置阶段建立）
+
+- **执行依据与基线：** 按Owner已明确的设计治理决策修订唯一施工权威 tasks/implementation/MAB/PLAN.md，从V1.34升级为V1.35。修订前main HEAD为 c29b3fcd047e68e7ef6c655256cd9341c3b65658；本轮只使用main，不创建分支。
+- **必要输入核验：** 已读取根目录AGENTS.md；PLAN V1.34完整内容；阶段B唯一成果权威总报告V1.1；原B3施工图册V1.0；根CURRENT.md；本progress；MHKA-00—05六份现行章程；PDW-00—06七份正式入口及其R4/R5签收状态；现行M5/资产/Agent/H1-H3/工程衔接专业合同相关索引；MAB-ENG-01受控任务书V1.1（Library受控文件，路径为 /墨痕/产品知识体系与工程治理重建_专项/04_工程规范与Codex接入/01_MAB工程接续施工_受控子任务/）。仓库内 tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md 是增量交接说明V1.0，不冒充受控任务书。受控任务书V1.1状态是其2026-11-06工程状态快照；当前施工事实仍以GitHub PLAN/CURRENT/progress和实时证据为准。
+- **权威模型写入PLAN：** 明确Owner/MHKA、PDW正式签收成果、专业合同/工程规范、M5工程事实、MAB施工方案五层职责；写入RUNTIME_NOT_ATTESTED不等于设计无效或已实现、PDW不能自动改写MHKA、工程未实现不等于设计冲突、工程能力不得裁剪批准目标及权威变更留痕规则。
+- **阶段顺序调整：** 正式增加B3-R｜设计权威一致性审查、必要的设计修订与Owner正式裁决，位于B3之前。B3-R按B0→B1→B2递进审核并记录原样继承/补充完善/局部修订/重新打开四类处理结果；必要修订必须实际写入文件，实质性上位设计变化须Owner正式裁决。
+- **B3最终交付规则：** 原B3施工图册V1.0保留为初版，不作废但不再视为最终施工基线。B3-R准出后，B3须继承最终批准依据重新核验38项Mapping、实际修订受影响施工图并形成最终交付。B4只继承最终B3；B5自检覆盖B3-R和最终B3；阶段C仍须阶段B Owner签署及独立启动授权。
+- **文档同步：** 同步更新阶段B唯一成果权威总报告V1.1的状态、B3初版身份和B3-R/B3/B4/B5/阶段C阶段门；更新原B3附属施工图册V1.0的入口/状态说明，不改具体施工方案；更新根CURRENT唯一当前断点；更新AGENTS过期PLAN版本/PDW-06状态/下一任务入口；progress追加本记录。未创建平行总报告、独立B3-R报告或临时ZIP。
+- **执行边界：** 本轮不启动B3-R实际审查，不启动B3施工图继承性修订，不启动B4/B5/阶段C；未修改生产代码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。
+- **当前状态：** PLAN_V1.35_UPDATED / GOVERNANCE_DOCS_SYNCED / B3-R_READY / SELF_CHECK_PENDING。本记录只登记文档修订事实，不宣称B3-R已执行或阶段B整体准出。
