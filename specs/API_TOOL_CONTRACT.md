@@ -1,4 +1,4 @@
-# MoHen｜API / Tool 集成与安全机器合同（K3目标候选）
+# MoHen｜API / Tool 集成与安全机器合同（B0.3增量修订）
 
 > 2026-10-31：随Owner批准的K3本地施工接入的技术设计要求；本文设计状态和历史源码证据不等于当前运行准出。首批工程范围、已测结果及剩余HOLD见 `tasks/results/K3_C1_LOCAL_CONSTRUCTION_20261031.md`。MHKA与生产权限未激活（2026-10-31历史状态）。2026-12-02状态澄清：MHKA-00至05现为当前设计权威；本合同仍为DESIGN_CANDIDATE_NOT_APPLIED，生产权限与数据库策略仍未激活。
 
@@ -199,3 +199,46 @@ API-043、API-044 的目标 GET 不存在（同路径现有 POST 继续保留）
 本合同在K3中的交接基线为现有`specs/requirements/api-route-contracts.csv`85项，不以旧K3审查报告的通用字符串替代真实Runtime。`K3_wire_compatibility_authority`字段定义：**既有Route/Service实证的请求、成功字段、HTTP码是默认兼容基线**；目标可增加严格身份/资源/用途/资格检查，但涉及破坏性响应改变必须记录具体API ID、前端消费者及兼容迁移。泛化列中对GET附加POST请求体、对普通Help施加专业G5等模板错误一律不作为生效合同。
 
 10项专项纠偏：`API-021/022/043/044/062/065/080/081/X01/X04`，以机器表`K3_specific_authoritative_delta`的明文要求为准。尤其`API-062`当前是**作品发布审核**，不可冒充知识G0—G5独立签发；`API-X01`要求不可变版本化只读而非调用导演生成POST；`API-065`须保留`plan_id, planA, planB, facts, finding`原成功形状。所有85项均要求Codex在隔离云端以实际本次HEAD复核请求响应与低权限数据调用；普通源码差异在工程阶段按明确设计验收消解，只有真实设计权威冲突才退回K4。
+
+
+## 10｜B0.3 Personal Space、EXP、Admin与WATCH机器接口增量合同（2026-12-02）
+
+本节定义逻辑操作、请求/响应语义和授权前置条件；不虚构当前Route已存在，也不授权新增生产Route。具体HTTP路径必须优先绑定现有等价服务，避免重复接口。
+
+### 10.1 Personal Space操作合同
+
+逻辑操作组：PersonalProfile/Preference读写、InterestCandidate呈现与用户确认/拒绝、InterestRelation维护、PersonalExperience/Resume读取与恢复申请、PersonalJourney编辑、PersonalSave/Collection/ActionNote管理、PersonalDataGrant申请/查询/撤回、AgentSuggestion与AgentActionReceipt查询。
+
+每个请求必须包含可信会话主体；客户端不得提交或覆盖principal_ref/owner_user_id作为归属依据。所有个人对象按Principal Owner隔离，源业务引用必须包含source_type、source_id及适用的source_revision/WorkRevision/ExploreSession版本。跨面恢复只传引用和最小恢复摘要，目标工作面重新核权。AgentSuggestion为候选，必须用户确认才成为正式兴趣/旅程节点；AgentActionReceipt记录受托动作，不代表用户同意或授权。个人数据默认私有；分享是单独、明确、可撤销的动作。
+
+### 10.2 ProductLevel机器语义
+
+ProductLevel枚举为reader、explorer、creator，语义为产品能力上限。API响应可返回current_product_level、level_status及申请/审核回执；不得返回或解释为数据库role、ProjectMembership、GovernanceGrant、Operator/Reviewer或Gate资格。资源访问仍由SECURITY_ACCESS合同所列身份、对象Owner、项目、动作、purpose/scope和权利/资格策略判定。旧L1/L2/L3文案不得继续作为机器枚举；兼容层只允许显式映射和迁移，不能把旧值直接解释为知识层或授权。
+
+### 10.3 EXP对象与事件接口
+
+EXP服务操作必须覆盖ExplorationSession创建/读取/暂停/恢复/结束、Focus读取/采纳、Candidate呈现/接受/拒绝、Transition提交/回退、Trail/Branch读取与切换、ObservationState书签、EvidenceContext刷新。写请求携event_id、session_id、actor_ref、idempotency_key、expected_session_version、authorization_refs和payload；成功响应返回COMMITTED receipt、最新session_version和受影响对象引用。拒绝/冲突返回稳定reason_code、retryable、next_allowed_action及必要证据引用。API-059必须显式绑定session主体、EXP consumer和探索purpose；仅有explore_sessions登录守卫不证明知识来源具备合法资格。不得把API-059当前请求未传session_id/consumer/purpose的历史事实写成已修复。
+
+### 10.4 ContextEnvelope与TaskReceipt传输
+
+API层只负责ContextEnvelope、TaskReceipt的序列化、校验、鉴权和跨服务传输，不拥有其语义。ContextEnvelope必须有schema_version、context_id、actor/session ref、source_surface、target_surface、typed object@revision refs、intent、purpose、scope、rights/qualification refs、return_anchor、issued_at、expires_at及invalidity marker。不得把封套作为权限凭据。TaskReceipt包含task_id、task_type、origin_surface、target refs、status、progress/blocked reason、next_allowed_action、execution_receipt refs、checkpoint ref和result refs；每次状态变化由有权服务端写入并返回版本化回执。幂等重试不得重复创建副作用。
+
+### 10.5 Admin治理接口
+
+Admin逻辑操作覆盖GovernanceTask创建/分派/领取/转队列/暂停/恢复/关闭、治理对象详情与精确修订读取、ReviewerDecision、OwnerReleaseConfirmation、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、AuditEvent检索及Membership/Grant/Invite授权变更。每个决策记录actor、authority_ref、target object@revision、decision、reason、evidence_refs、policy_version、idempotency_key和时间。队列状态与业务对象状态分离；机器Finding不等于人工Decision；运营作品审核不等于知识Gate；Owner发布责任确认不等于ReviewerDecision。接口必须按对象Owner/项目/角色/Grant授权，审计追加不可覆盖。
+
+### 10.6 WATCH进度API-081目标修订
+
+API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作用域区分，不再以work_id作为唯一身份。请求/响应最低语义：
+- owner/principal ref由认证上下文确定，禁止客户端指定他人Owner；
+- work_id与revision_id必须同时存在并指向当前合法PublishedPointer对应的精确WorkRevision；
+- session_id或device_scope用于区分设备/匿名会话；游客不写入共享登录用户进度；
+- chapter_ref/segment_ref与playhead_value/playhead_unit明确章节定位和单位，禁止把历史时间当播放器时码；
+- updated_at、expected_version、idempotency_key支持并发控制和幂等；
+- 每次读取/恢复重新核验consumer、purpose、scope、媒体权利、知识资格和撤权状态。
+
+历史watch_sessions中缺少owner_user_id或revision_id的行属于身份不完整记录，必须隔离为LEGACY_UNATTRIBUTED并保留审计，不得自动归属用户、作品修订或迁移为有效进度。API-081仍为目标合同，未证明现有Route/DB已具备上述字段或行为。
+
+### 10.7 错误与状态一致性
+
+个人数据、EXP、治理和WATCH操作统一区分AUTH_REQUIRED、FORBIDDEN、OWNER_MISMATCH、GRANT_REQUIRED、GRANT_REVOKED、REVISION_STALE、RIGHTS_REVOKED、QUALIFICATION_INVALID、VERSION_CONFLICT、NOT_FOUND、RETRYABLE_FAILURE和UNKNOWN_COMMIT_RESULT。UNKNOWN_COMMIT_RESULT不得当作失败或成功；必须按幂等键查询原回执后决定是否重试。
