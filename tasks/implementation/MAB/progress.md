@@ -1616,3 +1616,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 治理同步：AUTHORITY_INDEX更新B0任务输入路线；AGENTS更新B0总规则；CURRENT更新B0唯一下一动作及三段式顺序。阶段B总报告不提前写入B0结论，B0实质工作尚未启动。
 - 自检：本轮仅修订施工计划和必要导航/状态文件；未审核任何PDW最终成果，未审核MHKA或专业合同实质内容，未修改MHKA/专业合同正文、生产代码、API、数据库、权限、Agent Runtime、CI或部署；B1—B5及阶段C均未启动/授权。
 - 状态：B0仍为ISSUED_PENDING_REVIEW / NEXT_TASK；B0.1为唯一首个待执行子阶段。B0.2必须等待B0.1定稿，B0.3必须等待Owner明确审核通过B0.2报告。
+
+
+- 最终回读补充：清理AUTHORITY_INDEX中残留的旧版重复B0任务路线，确保B0输入路线唯一；最终同步提交（本条追加前）`df8ea7442634dd97679110e2c57a86490b6c0e94`。回读确认PLAN V1.44含B0.1/B0.2/B0.3完整阶段门；AUTHORITY_INDEX仅保留一条现行B0路线；AGENTS/CURRENT均指向PLAN V1.44；B0仍为唯一下一任务。
