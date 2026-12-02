@@ -49,7 +49,7 @@
 
 | 工作包 | 正式入口及当前Blob SHA | 最终签收/关闭回执（原文定位） | Owner签收状态 | 唯一最终交付物及实体Blob SHA |
 |---|---|---|---|---|
-| PDW-00 | `tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md`；`6a7d81f45c8b31e2eedbfcd23e3c2304c537abf3` | §10.19｜当前交接状态与阶段门确认；Owner正式签收日期2026-11-28 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/PDW-00_全平台统一体验底座可操作原型.html`；`4bb03f7365d5e1d5ff8aa536dbb3d44820c0fec9` |
+| PDW-00 | `tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md`；`6a7d81f45c8b31e2eedbfcd23e3c2304c537abf3` | §10.21｜最终签收状态与历史条件语句效力澄清（并回读§10.19签收事实）；Owner正式签收日期2026-11-28 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/PDW-00_全平台统一体验底座可操作原型.html`；`4bb03f7365d5e1d5ff8aa536dbb3d44820c0fec9` |
 | PDW-01 | `tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md`；`5e9fc3d0cf07734751d689bb90d54283a62da588` | §27.4｜正式关闭裁决与下游阶段门 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html`；`77738a04b25a8364194adddf17a571eaefe88ce3` |
 | PDW-02 | `tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md`；`d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7` | §31.7｜正式关闭状态与下一工作包 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html`；`3034b6964a0c03da6c737ab2dbff96793e5a963a` |
 | PDW-03 | `tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md`；`f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | §17.21.4｜正式关闭裁决 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；`011c60885544429c822c7e52d212a1feeb2087f9` |
