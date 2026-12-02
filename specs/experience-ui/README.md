@@ -13,7 +13,7 @@
 | **施工图** | `specs/experience-ui/施工图/` | **CURRENT 施工依据（第 3 代，拥有者 2026-10-02 确认）** | 逐帧施工以它为准；尚未接入代码。 |
 | **canonical** | `specs/experience-ui/canonical/` | CANONICAL REFERENCE | 体验基线 2 张 + 原型图谱 8 张（C4 §1/§2 与 PART IV 引用）。 |
 | **规范** | `specs/experience-ui/source/两个组件_尺寸与母题叙事规范- 墨痕 V0.9.1.md`、`specs/experience-ui/source/交互原型- 墨痕 V0.9.1.html` | 有效规范 / 样册 | 双组件、构图、空间与逐帧规范。 |
-| **source** | `specs/experience-ui/source/`（其余） | TRACE / SOURCE ARCHIVE | 历史设计意图；**不得作为当前实现依据**（**注意：与 C4 §11/§15 的表述存在未决矛盾**，见 `CURRENT.md` §9）。 |
+| **source** | `specs/experience-ui/source/`（其余） | TRACE / SOURCE ARCHIVE | 历史设计意图；**不得作为当前实现依据**（历史C4表述仅作追溯；当前以MHKA-02与H1/H2/H3为准）。 |
 | **evidence** | `specs/experience-ui/evidence/` | VALIDATION / FAILURE EVIDENCE | 用于证明体验结果与漂移；不得作为未来 UI 设计模板。 |
 | **archive** | `specs/archive/MOHEN_EXPERIENCE_UI_BASELINE_V1.0.md` | SOURCE ARCHIVE / TRACE | 历史参考；已不再是 Implementation Authority。 |
 
@@ -62,4 +62,4 @@
 
 ## 3. 目录结构变更治理
 
-本目录结构原由历史 Baseline §1.3 / §25 冻结，现由 **C4 §25** 承接。开发总工程师**无自主权**新增、移动、重命名或重组 `specs/experience-ui/` 及其子目录；任何目录结构变化须经**项目拥有者确认**（2026-10-02 的 docs/+prototypes/ 并入即属此类），并在 Result 中报告 Directory Structure Change，同步根目录 `OWNERSHIP_MAP.md`。
+本目录结构由当前OWNERSHIP_MAP与Owner授权共同治理；C4 §25仅保留历史来源身份。开发总工程师**无自主权**新增、移动、重命名或重组 `specs/experience-ui/` 及其子目录；任何目录结构变化须经**项目拥有者确认**（2026-10-02 的 docs/+prototypes/ 并入即属此类），并在 Result 中报告 Directory Structure Change，同步根目录 `OWNERSHIP_MAP.md`。

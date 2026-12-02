@@ -1565,3 +1565,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **权威分工：** PLAN仍是唯一施工顺序、范围、准入/准出及验收权威；AUTHORITY_INDEX负责来源与任务输入导航；CURRENT只镜像当前断点；阶段B总报告保留成果与当前状态纠正；附件只承担基础核验专项责任；progress追加本轮过程与提交证据。
 - **本轮边界：** 仅同步上述四份配套文件并追加本记录；未修改MHKA、PDW、专业合同正文、B3初版施工图或生产工程；未启动B3-R B0实质性审查，未启动B3-R内部B1/B2、B3最终图册、B4/B5或阶段C。
 - **当前正式状态：** `PLAN_V1.42 / B3R_B0_CONTENT_REVIEW_PENDING / B3R_B1_B2_NOT_STARTED / STAGE_C_NOT_AUTHORIZED`。
+
+
+## 2026-12-02｜B3-R/B0五批实质性继承审查与权威校准
+
+- **执行依据：** PLAN V1.42；本轮审查输入main HEAD：c82e31cd77b48add9fc6848b22a15fb879d3f3b1。未改变任务顺序、范围或阶段门。
+- **分批读取：** 完成基线定位、MHKA-00—05六章、PDW-00—06七包最终签收成果、专业合同/D00-D05主规及关键交接标准、三层交叉审查五批工作；完成PDW正式入口、Owner签收依据、最终原型实体和Blob SHA登记。
+- **审查矩阵：** 新增附件 tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md，Blob SHA 4c04778c1e072a2f904b2cec3cdd004c981db346。该矩阵为阶段B总报告V1.1的详细证据附件，不取代施工计划或成果权威总报告。
+- **明确文档校准：** AGENT_CONTRACT、EXPERIENCE_CONTRACT、KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT、SECURITY_ACCESS_CONTRACT、API_TOOL_CONTRACT、FOUNDATION、SYSTEM_RUNTIME_ARCHITECTURE、L5_L8_CONSUMPTION_FEEDBACK_CONTRACT、五母题深化、MoHen_Narrative_Motif_Framework及experience-ui/README完成权威身份、代际映射、状态或历史引用校准；详细旧/新Blob SHA见B0矩阵。
+- **当前发现：** User Level与个人数据专业合同覆盖不足，需Owner裁决；User Level内部L1/L2/L3标识与知识层重号，需Owner裁决；PDW03-H13证据边校验要求需在B3补入；PDW05 U-006等级样例需在B3修正；Registry旧C2/C3路径留待后续受控兼容处理。
+- **指针同步：** AUTHORITY_INDEX与阶段B总报告中的PDW-06当前入口SHA同步为ee2d945552bbcecb1096c1c780236369334836e5；B3施工图册当前SHA同步为c1534f2f6202eaadb6afa6d862966efe730a2a76；历史章节的旧SHA保留为历史快照。
+- **状态：** B3-R/B0 IN_PROGRESS / OWNER_DECISION_REQUIRED；未输出B0整体准出标识；B3-R内部B1/B2未启动；B3最终施工图未启动；阶段C未授权。
+- **工程边界：** 未修改生产源码、API实现、DB/Schema/迁移/RLS、Agent Runtime、D00-D05运行器、Gate运行、Registry、Runner、CI或部署；未执行浏览器/DB/RLS/Agent/Provider/HTTP/E2E/CI/部署验证。
+- **提交回执：** 本条与本轮矩阵、报告、索引及文档校准随同一main提交；具体commit SHA由GitHub提交记录确认。

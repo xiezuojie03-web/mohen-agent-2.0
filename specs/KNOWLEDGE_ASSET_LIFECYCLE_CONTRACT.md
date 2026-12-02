@@ -181,7 +181,7 @@
 
 1. 既有`source/evidence/world/meaning/read_model/control`数据和D Stage/Registry/P08/Agent/Studio优先REUSE，唯一的工程真相以锁定SHA和实际数据库验证为准；不创建与正式L层竞争的Knowledge Truth库。R4.3长期Studio存储如当前代码不可保障不可变修订，则在KAD4以最小增量ADAPT。
 2. 外部AI交接不能将未经独立G审定的候选直接写正式world/meaning/qualification；来源许可未知时不设为`clear`。当前Studio导入来源在源码曾出现`rights_clear=clear`默认以及Admin G5汇总代替条目管理，两者属于**待KAD4实码和KAD3体验整改的已定位风险，不是已修复**。
-3. `AGENTS.md`旧C0—C4仍active；MHKA六章和本合同是Library设计权威，不得因本轮文档修订宣称GitHub已激活。真实DB独立G reviewer/policy/迁移执行与SEC-01 RLS、手工/外部成果上传权利、长期资产恢复均待受控验证；无授权不得写生产库。
+3. 当前AGENTS.md以MHKA-00至05为现行设计权威；旧C0—C4已归档，仅保留历史研究与代码兼容参照，不再作为当前设计权威；MHKA六章和本合同是Library设计权威，不得因本轮文档修订宣称GitHub已激活。真实DB独立G reviewer/policy/迁移执行与SEC-01 RLS、手工/外部成果上传权利、长期资产恢复均待受控验证；无授权不得写生产库。
 4. 工程交接须注明`DESIGN_READY / CODE_PRESENT / VERIFIED_ISOLATED / VERIFIED_LIVE / OWNER_ACCEPTED / HOLD`五类以上不同状态；KAD4精确绑定接口、表、角色、正反测试及回滚；KAD5真实双题验证。
 
 ## 15｜与KAD1-A/B/C/D的唯一新架构依赖

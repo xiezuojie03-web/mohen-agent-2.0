@@ -1,6 +1,6 @@
 # MoHen｜API / Tool 集成与安全机器合同（K3目标候选）
 
-> 2026-10-31：随Owner批准的K3本地施工接入的技术设计要求；本文设计状态和历史源码证据不等于当前运行准出。首批工程范围、已测结果及剩余HOLD见 `tasks/results/K3_C1_LOCAL_CONSTRUCTION_20261031.md`。MHKA与生产权限未激活。
+> 2026-10-31：随Owner批准的K3本地施工接入的技术设计要求；本文设计状态和历史源码证据不等于当前运行准出。首批工程范围、已测结果及剩余HOLD见 `tasks/results/K3_C1_LOCAL_CONSTRUCTION_20261031.md`。MHKA与生产权限未激活（2026-10-31历史状态）。2026-12-02状态澄清：MHKA-00至05现为当前设计权威；本合同仍为DESIGN_CANDIDATE_NOT_APPLIED，生产权限与数据库策略仍未激活。
 
 > `status: DESIGN_CANDIDATE_NOT_APPLIED` · `owner: MHKA-05`。
 > 本文件针对现有真实API和Tool职责给出**最小统一约束**，不声称下列目标请求字段或错误枚举已在现有代码实现。未来可以生成OpenAPI，但不必同时维护人工合同和一份冲突的OpenAPI作为双重权威。

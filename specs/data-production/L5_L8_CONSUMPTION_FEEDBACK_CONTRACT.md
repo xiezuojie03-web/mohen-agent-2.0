@@ -10,7 +10,7 @@ L5六类发布修订→按消费者资格形成L6体验；L7参与、L8文化新
 
 视觉舞台与Agent共享同一内容身份/修订/事实/证据/限制，许可按purpose/scope/consumer分别检查。图像展示、文本引用、下载、局部裁剪、时空变换和路线可达不能互相继承。资格变化应影响两端真正使用的分面；独立有效分面保留。
 
-视觉资产（world.visual_objects）经 G3 用途 + 当前 G5 投影为 L5 的 world_projections.payload.visuals 与 evidence_pointers（today_photo）：visual_stage 分面消费其展示权，agent 分面只消费文字引用与来源，二者许可分离。V1–V5 视觉层按 C4 §16 分级约束，重建（V5）不得与史料图（V1/V2）同级呈现。
+视觉资产（world.visual_objects）经 G3 用途 + 当前 G5 投影为 L5 的 world_projections.payload.visuals 与 evidence_pointers（today_photo）：visual_stage 分面消费其展示权，agent 分面只消费文字引用与来源，二者许可分离。V1–V5视觉层级可沿用C4 §16作为历史设计来源，重建（V5）不得与史料图（V1/V2）同级呈现；当前视觉与体验权威为MHKA-02及H1/H2/H3组件合同，若有冲突以现行权威为准。C4 §16不再具有现行权威。
 
 ## 3｜返证
 

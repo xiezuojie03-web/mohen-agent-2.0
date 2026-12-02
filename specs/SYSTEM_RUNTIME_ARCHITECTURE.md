@@ -1,5 +1,8 @@
 # 墨痕系统运行与调用架构合同
 
+> **状态澄清（2026-12-02）**：本文件仍为DESIGN_TARGET_NOT_APPLIED的运行架构目标稿。MHKA-00至05已是当前设计权威；旧C0—C4运行时代码在M8授权迁移前可以作为兼容运行代际存在，但不再是当前设计权威，也不得据此发布新的设计或工程指令。
+
+
 **身份：** DESIGN_TARGET_NOT_APPLIED；软件拓扑Owner=MHKA-05，专业语义引用MHKA-02/03/04。基于main@db21cefcc09c6bcb5d7e3fca16d100cc0accd13d，不声明真实部署或DB迁移完成。
 
 ## 1｜实际模块与调用
@@ -15,7 +18,7 @@
 
 ## 2｜规则路由与身份
 
-根AGENTS→六MHKA→专业规范→机器合同→源码/测试。生产规范`specs/data-production/MoHen_Data_Production_Protocol.md`、资格`specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`、资产`specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md`、能力`specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md`、人文`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`各守唯一Owner。六MHKA镜像落governance/mhka；新旧代际必须原子切换，切换前工程C0—C4保持现行身份。
+根AGENTS→六MHKA→专业规范→机器合同→源码/测试。生产规范`specs/data-production/MoHen_Data_Production_Protocol.md`、资格`specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`、资产`specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md`、能力`specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md`、人文`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`各守唯一Owner。六MHKA镜像落governance/mhka；新旧代际必须原子切换，切换前，旧C0—C4运行时实现可作为兼容运行代际继续存在；但其设计权威已由MHKA-00至05取代，不再作为新设计或工程指令来源。
 生产代际mohen.six-stage.v1与治理mhka.v1分开。根任务/子任务/run/executor/模型工具版本、输入输出修订、来源/权利/费用/交接回执和幂等键沿调用链保留；未知如实unknown。内部职责与外部成果同一课题追踪，不建立第二Truth链。
 
 ## 3｜持久化与服务边界

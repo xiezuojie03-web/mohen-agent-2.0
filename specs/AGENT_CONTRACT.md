@@ -1,7 +1,18 @@
-# MoHen Agent Contract V2.0
+# MoHen Agent Contract V2.1
 
-**Status:** TARGET · Phase F
-**Authority:** C1 + C2 + C3 + C4
+**Status:** TARGET_NOT_APPLIED · Phase F retained as historical roadmap label
+**Authority:** MHKA-00 / MHKA-03 / MHKA-04 / MHKA-05
+
+> **MHKA代际映射校准（2026-12-02）**：本合同仍是未应用的Agent接口目标合同。原C1-C4 authority引用属于历史代际；当前设计权威为MHKA-00/03/04/05。正文中的旧层号必须按下表解释，不得将旧L4/L5/L6/L7误读为当前同号层。此说明只校准设计语义，不代表运行时已激活。
+>
+> | 正文旧代际语义 | 当前MHKA层 |
+> |---|---|
+> | 旧L4 Trusted Read Model | 新L5六类可信读模型 |
+> | 旧L5 Experience Runtime | 新L6体验运行状态 |
+> | 旧L6 Participation | 新L7参与贡献 |
+> | 旧L7 Living Culture | 新L8当代文化新痕迹候选 |
+>
+> 旧C1-C4仅保留历史研究与代码兼容参照，不再作为当前设计权威。
 **Default data boundary:** L4 Trusted Read Model
 
 # 1｜Agent 的默认读取边界

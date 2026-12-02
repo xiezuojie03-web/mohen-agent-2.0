@@ -1,5 +1,8 @@
 # FOUNDATION
 
+> **状态：HISTORICAL_NON_NORMATIVE_REFERENCE（前MHKA三层概念草案）**。本文件保留早期概念来源，不定义当前产品范围、数据层级、Agent架构或主界面规则。当前上位设计权威为MHKA-00至05；体验与双组件以MHKA-02及H1/H2/H3合同为准；知识层级以MHKA-03及D/L/G专业合同为准。正文中的“三层架构”和“单一Primary Surface”均为历史表述，不得覆盖现行设计。
+
+
 ## 1. 产品定义
 墨痕 Agent 2.0 是“证据驱动的人文时空探索 Agent”。核心循环：
 
