@@ -104,7 +104,7 @@ MHKA-00—05仍是更高层架构权威，但不是理解本包PDW产品设计�
 1. **OWNER_DECISION_REQUIRED / HOLD：** PDW-00 §10.6五项移动主导航与§10.20“六入口移动导航”表述不一致。规范保留五项详细定义并披露冲突；不得由工程执行者自行添加第六项或将Admin塞入底栏，须Owner裁决。
 2. **待工程裁决：** EXP物理Schema/事件服务；Admin治理对象与队列服务；Personal Space User Level/Membership/Governance Grant/PersonalDataGrant及私有数据服务；WATCH API-081/WatchGallery和进度映射。产品语义已纳入本包，物理实现不得由执行者猜测。
 3. **外部合同依赖：** API、数据、权限/RLS、Agent Runtime、知识资产生命周期和持久化绑定细节仍受第7节约束。
-4. **NOT_RUN/NOT_VERIFIED：** 浏览器、多视口、键盘/读屏、触屏、DB/RLS、API、Agent/Provider、HTTP/E2E、CI、部署本轮均未运行；既有HOLD/DEFER保持。
+4. **NOT_RUN/NOT_VERIFIED：** 浏览器、多视口、键盘/读屏、触屏、DB/RLS、API、Agent/Provider、HTTP/E2E和部署未运行。GitHub Actions build run `46829735881` / job `143283535870`已触发，但在`MHKA engineering authority routing guard`失败，报告`NO_CROSS_TOOL_AUTHORITY`、`NO_M8_RUNTIME_BOUNDARY`、`PLAN_RUNTIME_SCOPE_MISSING`，其后类型检查、测试和Build均跳过。对起始main HEAD `d7ca318d272311c96dd613fbaede7bbf4250d603`的基线run `46826414781` / job `143272491903`复核，出现相同失败步骤和相同三项错误，故确认是本任务开始前已存在的仓库门禁失败，不是本次文档包改动新引入。既有HOLD/DEFER保持。
 5. 未修复以上事项是因为需要Owner或后续工程阶段裁决，不属于本次可直接补写的交付缺陷。
 
 ## 9. 治理与工程边界
@@ -114,7 +114,7 @@ MHKA-00—05仍是更高层架构权威，但不是理解本包PDW产品设计�
 - MHKA、专业合同正文、生产代码/API/Schema/RLS/权限/Agent Runtime/CI/部署未修改。
 - R4 HTML仅Git移动，Blob SHA不变；无第二份HTML。
 - AUTHORITY_INDEX、CURRENT、progress同步新入口、路径、报告和边界；历史progress不改写。
-- 本轮不运行浏览器、数据库、Agent、Provider、HTTP/E2E或生产验收。
+- 本轮未运行浏览器、数据库、Agent、Provider、HTTP/E2E或生产验收。GitHub Actions build已触发但因基线已存在的MHKA authority routing guard失败；其余自动检查跳过，不能标记CI_GREEN。
 
 ## 10. 最终结论
 

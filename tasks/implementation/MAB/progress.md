@@ -1669,15 +1669,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **成果主提交：** `bffb315f924f7b7bcffb726edfad35ac95f3d4d0`。
 - **唯一HTML：** 原路径`tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`以Git移动方式纳入`tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA保持`aa2a31a6238d42d793a75d6bb1fdffce8104e00a`，HTML内容未改、无复制件。
 - **七份规范：** 全局底座V1.1 `f43b32204439a646a025a6d816047aef9f821dc0`；HOME V1.1 `3b547f57952cb9bf028a15120a88713ace5f2e6e`；EXP V1.1 `fba5ec29070130716a563b613bbd1ba5d2a8b278`；Studio V1.1 `05abd72e0cb17e479d9637c03a45f7c352a9a206`；Admin V1.1 `8d450b80587941fea26168f36cf63142d85b8a8a`；Personal Space V1.1 `715b6381b6eb4c0c55ed24ab32928431156370ad`；WATCH V1.1 `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`。原七份V1.0路径已删除，未保留并列旧版本。
-- **正式报告：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`；Blob SHA `4d43190601f2e4c4552e6ad79c180da3d68046f3`。
-- **唯一入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；正文版本V1.1；Blob SHA `f0c5c7d462e9ff32e4cef982d3ea8cf589d9384a`。
+- **正式报告：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`；Blob SHA `5246a993b6ccf82a2ab767bc4a8fdf8cb46990f7`。
+- **唯一入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；正文版本V1.1；Blob SHA `1d84be4b551019437d9f7ce8e2dd864cc8f4f64e`。
 - **来源引用同步：** PDW-06正式入口、R4/R5报告、阶段B总报告V1.1的R4路径均更新；PDW-06入口新Blob SHA `a9a54092144b9d5d6c81d5b3d750c39eaee27ab1`；R4报告SHA `bda3ed44157decb0104cb56e5747b026bddd87f3`；R5报告SHA `2d24ac3765e69dd85e65fcb66ca52c04d4d1a6c5`；阶段B总报告新SHA `8b4aa63c6bb005a618969475bcfbefe9bad8ed41`，只更新R4路径和PDW-06入口SHA，不改B0.1结论/状态。
-- **治理同步：** AUTHORITY_INDEX已更新新入口/报告/HTML/七份规范SHA及阶段B报告SHA；本次治理同步后Blob SHA `c83e97f9bba00527b41d479f708c88579f2ce7eb`。CURRENT更新交付包入口与自检状态，Blob SHA `a4c02d6f055bebe7e6a9d4fdc45850497655ca2f`。PLAN V1.44未修改。
+- **治理同步：** AUTHORITY_INDEX已更新新入口/报告/HTML/七份规范SHA及阶段B报告SHA；本次治理同步后Blob SHA `8430c93002e569b95295245d43b2a1c990950113`。CURRENT更新交付包入口与自检状态，Blob SHA `a4c02d6f055bebe7e6a9d4fdc45850497655ca2f`。PLAN V1.44未修改。
 - **专项覆盖：** HOME六视角/27条数据身份/HOME-00—08；Studio五阶段/U0—U4/13类资产/WorkRevision；EXP四层导演/12×10矩阵/八类对象/23项验收；Admin八工作区/四队列/六路径；Personal Space五区/A—H对象/L1—L3；WATCH精确WorkRevision/rights/purpose/consumer/scope/撤权边界，均已写入包内。
 - **外部依赖与未决：** 九份底层专业技术合同按文件自身状态列明为实施时按需读取，不要求用来理解PDW设计；MHKA仍为更高层架构权威，留待后续任务路线核验。PDW-00移动导航“五项/六入口”文字冲突标记`OWNER_DECISION_REQUIRED / HOLD`；部分物理Schema、API、RLS、Agent Runtime待工程裁决。
-- **未运行状态：** 浏览器、多视口、键盘/读屏、触屏、DB/RLS、API、Agent/Provider、HTTP/E2E、CI、部署均未运行；R4源文本ID token中存在不同模板/替代视图片段的重复项，活动DOM状态NOT_RUN，不作PASS。
+- **验证状态：** 浏览器、多视口、键盘/读屏、触屏、DB/RLS、API、Agent/Provider、HTTP/E2E、部署未运行。GitHub Actions build run 46829735881/job 143283535870在MHKA authority routing guard失败，错误为NO_CROSS_TOOL_AUTHORITY、NO_M8_RUNTIME_BOUNDARY、PLAN_RUNTIME_SCOPE_MISSING；起始main HEAD的基线run 46826414781/job 143272491903同样失败，确认是既有门禁问题，后续类型检查/测试/Build跳过，不能标CI_GREEN。R4源文本ID token中有不同模板/替代视图片段的重复项，活动DOM状态NOT_RUN，不作PASS。
 - **最终结论：** `SELF_CHECK_PASS_WITH_BOUNDARIES`。交付包已可独立理解已签收PDW设计，但保留明确的外部技术合同依赖、Owner移动导航裁决和后续工程实现边界。
 - **停止点：** 本任务完成即停止；不启动任何下一阶段，不修改施工计划，不改变B0.1 `EXECUTOR_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`。
 
 
 - **补充校准：** 最终回读发现若干V1.1正文仍保留“具体定义回到PDW最终签收章节”的旧指引；已改为直接指向本包对应章节，确保来源文件只作追溯，不再构成理解前置。更新后的七份规范Blob SHA以总索引V1.1及AUTHORITY_INDEX §8为准。
+
+- **CI基线核验：** 已读取失败job步骤和日志，并与本任务起始main HEAD的同一build job对照，确认同一guard和三项错误在本任务前已存在；本任务未修改相关guard、MHKA或PLAN以绕过该门禁。

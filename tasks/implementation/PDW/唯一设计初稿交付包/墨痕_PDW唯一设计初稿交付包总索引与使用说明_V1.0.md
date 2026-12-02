@@ -41,7 +41,7 @@ PDW-00—PDW-06是七个正式工作包、一条递进设计成果链、一个�
 
 | 文件 | 包内路径 | Blob SHA |
 |---|---|---|
-| 全面自检与独立工程衔接验证报告V1.0 | `墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md` | `4d43190601f2e4c4552e6ad79c180da3d68046f3` |
+| 全面自检与独立工程衔接验证报告V1.0 | `墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md` | `5246a993b6ccf82a2ab767bc4a8fdf8cb46990f7` |
 
 ## 3. 唯一使用顺序
 
@@ -112,7 +112,7 @@ EXP物理Schema/事件服务；Admin统一治理对象/队列服务；Personal S
 
 ### 7.3 未运行/未验证
 
-真实浏览器、多视口、键盘/读屏、触屏、数据库/RLS、API、Agent/Provider、HTTP/E2E、CI和部署本轮均未执行。既有HOLD、DEFER、NOT_RUN、NOT_VERIFIED保持原状态。
+真实浏览器、多视口、键盘/读屏、触屏、数据库/RLS、API、Agent/Provider、HTTP/E2E和部署本轮未执行。GitHub Actions build已触发，但在MHKA authority routing guard失败；同一失败和三项错误在本任务起始main HEAD上已存在，后续类型检查/测试/Build被跳过，不得标记CI_GREEN。既有HOLD、DEFER、NOT_RUN、NOT_VERIFIED保持原状态。
 
 ## 8. 最终状态与使用边界
 
