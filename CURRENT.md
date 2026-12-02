@@ -25,20 +25,20 @@
 | PDW-00—PDW-06 | 全部正式关闭并完成Owner签收；设计交接完成不等于工程运行验收 |
 | B0 | B0.1_OWNER_APPROVED；B0.2_OWNER_APPROVED；B0.3_SELF_CHECK_PASS_WITH_BOUNDARIES；B0_REVIEW_ACCEPTED |
 | B1 | B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY |
-| B2 | READY_FOR_START；等待按PLAN V1.45执行差异裁决、工程实施分类与授权边界继承性复核 |
-| B3 | ISSUED_PENDING_REVIEW / WAITING_B0_B1_B2 |
+| B2 | B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS / B3_READY |
+| B3 | READY_FOR_START；等待按PLAN V1.45继承B0/B1/B2最终准出结果，修订唯一施工图册 |
 | B4 / B5 | NOT_STARTED；分别等待最终B3及前序阶段准出 |
 | 阶段C | NOT_AUTHORIZED / NOT_STARTED；阶段B签署后仍须Owner独立授权 |
 
 ## 3. 当前唯一下一动作
 
-**B1已按PLAN V1.45完成本轮继承性复核并通过执行方自检；下一任务为B2｜差异裁决、工程实施分类与授权边界继承性复核。**
+**B2已按PLAN V1.45完成38项差异裁决、双轴工程实施分类与授权边界继承性复核并通过执行方自检；当前唯一下一任务为B3｜跨层最终一致性复核与工程施工图册继承性修订交付。**
 
-- 唯一阶段成果：阶段B总报告V1.1，已更新原38项Mapping及本轮证据字段；当前Blob SHA：abbc8a5980ec3404ac70c0cdfb8c107a60549899。
-- B1结论：38/38复核完成；G02/G03、API-081、Personal Space、PDW03-H13已形成明确结论；HOLD/DEFER/NOT_RUN/NOT_VERIFIED均保留。
+- 唯一阶段成果：阶段B总报告V1.1，已更新原38项Mapping及本轮证据字段；当前Blob SHA：98234d03880b15cbcc71c5d3f66b1c8dc34adf3d。
+- B2结论：38/38双轴裁决完成；性质UI_ONLY=5、ADAPT_EXTEND=13、NEW_ENGINEERING=10、HOLD=10；动作KEEP=5、ADAPT=17、REPLACE=3、ADD=12、DEFER=1。G02/HOME、WATCH策展/关系发现、API-081、Personal Space A—H及PDW03-H13均已裁决；HOLD/DEFER未解除。
 - 关键HOLD：API-081真实Schema/迁移/RLS/资格守卫不一致；10张业务表RLS关闭；EXP跨Owner授权缺口；HOME 27项夹具未映射至G5 visual_stage；WATCH策展/关系发现未证；Personal Space领域服务缺失；PDW03-H13证据边未验证。
-- 本轮没有修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D/L/G/CI/部署；没有修改PDW签收成果、MHKA或专业合同。
-- 测试/运行：本轮NOT_RUN；Supabase只读数据库观察不等于HTTP/浏览器/Agent运行通过。
+- B2仅修改阶段B总报告及治理同步文件；没有修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D/L/G/CI/部署；没有修改PDW签收成果、MHKA或专业合同。
+- 测试/运行：浏览器、多视口、HTTP/E2E、PG/RLS写入验证、Agent/Provider、CI和部署均NOT_RUN/NOT_VERIFIED；Supabase只读数据库观察不等于运行通过。
 - 阶段C仍未授权。
 
 ## 4. 持续有效的工程限制
@@ -46,4 +46,4 @@
 - H-01—H-16、D-01—D-03及M5/个人数据安全相关HOLD，按各自正式责任和关闭条件继续有效；不得因文档治理调整而解除。
 - B0.3已修改MHKA-02及八份专业合同，并同步阶段报告、B0.2差异索引、AUTHORITY_INDEX、CURRENT和progress；未修改PDW签收基线及生产工程。
 - 未运行浏览器、数据库/RLS、Agent/Provider、HTTP/E2E、CI或部署验证。
-- 详细问题、证据、责任与关闭条件以阶段B总报告V1.1 B1.5/B1.8及progress原始记录为准；CURRENT不复制这些内容。
+- 详细问题、证据、责任与关闭条件以阶段B总报告V1.1 B2.2.1—B2.6及progress原始记录为准；CURRENT不复制这些内容。
