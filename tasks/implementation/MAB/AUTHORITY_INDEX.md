@@ -40,7 +40,7 @@
 | PDW-03 | `tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md` | `f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | 探索导演、Candidate、Focus/Claim/Source、Trail/Branch、UNKNOWN、持久化和返回锚点 |
 | PDW-04 | `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md` | `841610e20373b23a7762ec84bdbd3e26e6ea4a0e` | Admin工作区、队列、治理任务、质控、Grant与审计 |
 | PDW-05 | `tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md` | `13a0781652de2763830bc5fda5a5f9c67d8faddb` | 兴趣脉络、继续体验、个人旅程、收藏/札记/Resume、私有数据授权 |
-| PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md` | `af3a35324ba0b9f3c6fbe413da0e9851040a33ca` | WATCH作品世界、沉浸消费、进度、个人关系和跨面交接 |
+| PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md` | `b399e034f095a74177c6833892ba9b67b47631cd` | WATCH作品世界、沉浸消费、进度、个人关系和跨面交接 |
 
 
 ### 3.1 七个PDW工作包最终签收成果定位（B3-R第一遍必核）
