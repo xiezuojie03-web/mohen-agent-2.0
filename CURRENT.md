@@ -98,7 +98,7 @@
 - **原B3附属施工图册：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `e732a8ac0d3e6ea628bbd3f25e49af04a6834e5b`；仍为初版成果/待B3-R后续整体复核/非最终基线，未修改内容。
 - **设计基线：** PDW-06 R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a；PDW-00—06正式入口及签收成果作为专项责任输入继承。
 - **持续阻断：** H-01—H-16及D-01—D-03均未解除；独立Reviewer/Gate、Schema/RLS、API-081、watch_sessions、Agent Runtime、同一真实作品E2E、EXP跨Owner和个人私有数据均按原责任与授权门处理。
-- **验证边界：** 本次仅修改施工计划及治理文档；未运行浏览器、多视口、辅助技术、云端DB/migration ledger/RLS、真实Agent/Provider、HTTP/E2E、CI或部署。源码Blob SHA复核不等于运行PASS。
+- **验证边界：** 本次仅新增B0专项复核附件，并更新阶段B总报告V1.1、AUTHORITY_INDEX、CURRENT和progress；未修改PLAN、B3施工图册内容、MHKA/PDW/专业合同正文或生产工程。未运行浏览器、多视口、辅助技术、云端DB/migration ledger/RLS、真实Agent/Provider、HTTP/E2E、CI或部署。源码Blob SHA复核不等于运行PASS。
 ## 5. 既有历史审计入口
 
 - [MAB工程全面审计报告 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_工程全面审计报告_20261126_V1.0.md)。
