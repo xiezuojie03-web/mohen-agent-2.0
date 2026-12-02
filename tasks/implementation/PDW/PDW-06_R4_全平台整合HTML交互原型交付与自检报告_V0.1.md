@@ -1,8 +1,9 @@
 # 墨痕 PDW-06｜R4 全平台整合HTML交互原型交付与自检报告
 
-版本：V0.1  
+版本：V0.2（2026-12-02权威状态补充）  
 日期：2026-12-01  
-执行状态：`R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`  
+执行状态：`R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`（R4交付时点历史状态）  
+**状态沿革说明（2026-12-02）：** 本报告记录R4交付时的阶段快照；Owner随后于2026-12-01明确签收R4原型，R5已完成并正式关闭PDW-06。当前关闭状态以PDW-06正式入口及R5正式收口报告为准。本报告中的`OWNER_REVIEW_REQUIRED`和“Owner尚未体验签收，不启动R5”不得解释为当前状态。  
 仓库：`xiezuojie03-web/mohen-agent-2.0`  
 分支：`main`
 
@@ -12,7 +13,7 @@ R4已完成。以PDW-05 V1.1为唯一父原型，在原父壳内替换原有早�
 
 本次没有重建全平台，没有另做孤立WATCH页面，没有删除或重新制作HOME、EXP、Studio、Admin、个人空间及PDW-00全局底座。通过逆向剥离R4新增WATCH区块、样式、脚本和标题后，最终HTML可以与原始PDW-05 V1.1逐字节还原一致；父壳其余内容未发生变化。
 
-**正式停止点：** `R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`。Owner尚未体验签收，不启动R5。
+**R4交付时正式停止点（历史快照）：** `R4_COMPLETE / DESIGN_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`。当时等待Owner体验签收；该停止点随后已解除，R5现已完成并正式关闭PDW-06。
 
 ## 1. 权威基线与交付物
 
