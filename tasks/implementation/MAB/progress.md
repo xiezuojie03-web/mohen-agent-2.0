@@ -1474,8 +1474,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **重构目标：** 不再把任务启动机制、详细执行标准、专项交接规范和阶段报告治理细则全部堆积在PLAN；保留PLAN作为唯一施工权威，同时建立每次任务必然读取原始决策来源的机制。
 - **新增文件：** `tasks/implementation/MAB/AUTHORITY_INDEX.md`（权威决策与任务输入索引）；`tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md`（正式任务启动、读取与执行协议）；`tasks/implementation/PDW/PDW统一设计—工程交接标准.md`；`tasks/implementation/MAB/STAGE_B_REPORT_GOVERNANCE_STANDARD.md`。
 - **PLAN V1.38重构：** 保留总体施工路线、M0—M8/PDW/阶段B/阶段C任务定义、范围、依赖、交付、准入/准出和阶段门；将原§0.2通用执行细则移至TASK_EXECUTION_PROTOCOL；将原§6.1.1共同PDW交接细则移至PDW统一标准；将原§7.1.1阶段B报告治理细则移至独立标准；将原§7.3状态术语移至执行协议；MAB-ENG-01历史文件效力改为引用AUTHORITY_INDEX。PLAN升级V1.38。
-- **强制读取机制：** 每次任务必须从main最新HEAD起，完整读取AGENTS、PLAN、CURRENT、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；之后按AUTHORITY_INDEX当前任务路线读取原始正式来源指定的完整章节和必要实体。索引只负责定位，不替代原文。无任务路线、来源缺失、版本冲突或权威冲突时先HOLD，修复文档后再启动。
+- **强制读取机制：** 每次任务必须从main最新HEAD起，完整读取AGENTS、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部状态摘要及当前活动阶段/任务状态块。之后按AUTHORITY_INDEX当前任务路线读取原始正式来源指定的完整章节和必要实体。索引只负责定位，不替代原文。无任务路线、来源缺失、版本冲突或权威冲突时先HOLD，修复文档后再启动。
 - **当前任务路线：** AUTHORITY_INDEX已明确B0—B5及阶段C任务输入路线；B3-R列明阶段B报告B0/B1/B2完整章节、B3初版施工图册、PDW-06入口/R4/R5及R4 HTML实体、七份PDW专项成果按Mapping定向回读、相关MHKA/专业合同和Owner原始裁决。B3初版明确为审查输入而非最终施工基线。
 - **配套状态：** AGENTS改为强制读取入口；CURRENT同步PLAN V1.38和新机制；未修改阶段B总报告V1.1的内容及B3图册V1.0的施工内容。
 - **执行边界：** 本轮仅重构治理文档；未启动B3-R实际审查，未修订B3施工图，未启动B4/B5或阶段C；未修改生产源码、API、数据库、Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。
 - **写入回执：** 新增文件、PLAN、AGENTS、CURRENT及progress的提交SHA和Blob SHA以本条后续最终回读索引为准；当前阶段顺序保持B0→B1→B2→B3-R→B3→B4→B5，B3-R仍为唯一下一任务，阶段C仍未授权。
+
+
+- **最终远端回读与核验（2026-12-02）：** 本轮最终回读起始HEAD为 `55183bfb925f77e95dea5d11157ac63b05fcc874`。PLAN V1.38 Blob `4cc494e86da8fa9407c320dfded85123c49949d1`（662行、50,653字符；相较V1.37的807行、60,008字符减少145行、9,355字符，约15.6%）；AGENTS `d1215ab6297bf6ba8d579095ae91cc6202a10b83`；CURRENT `ed3a0b98bdae57f01e7841ab1b65a57a0d7c3146`；AUTHORITY_INDEX `92b04a2e9218a76fe271a2088b7a0ca05e67ff78`；TASK_EXECUTION_PROTOCOL `2fad741a4d465a086d997f2d2c88cd656d64a7ae`；PDW统一交接标准 `a82870e31024ba1b465b766f46e6e51750718e06`；阶段B报告治理标准 `e27930112a54243ef43881eb0e345a5f0f900823`。
+- **索引源文件核验：** PDW-00—PDW-06七份正式入口的Blob SHA与AUTHORITY_INDEX逐项一致；PDW-06 R4 HTML实际Blob SHA为 `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`（完整文件已读取核验，505,003字符/2,752行）；R4报告 `552a55cb689955ec2b1f84bd2c4144391fccecbf`；R5收口报告 `6b3451b5ce1e4d388a754fb833f9d4c2f28759ba`；阶段B总报告V1.1 `2ea08128db9465282ffdef3066c66c60fae3c63e`；B3初版施工图册V1.0 `eccff8359281ffc2b445f6804250c3931034b8a8`；MAB-ENG-01历史交接书 `dce2fff12ce1190dd93371ea1c956f62fe877484`。相关路径均可从main读取。
+- **结构与链接自检：** PLAN保留完整M0—M8、PDW-00—06、阶段B B0—B5及阶段C STC-00—06路线、范围、依赖、交付和准出；通用执行标准、PDW统一交接标准、阶段B报告治理和状态术语已分层引用。PLAN至四份新标准/索引的相对链接均指向存在文件；AUTHORITY_INDEX包含PDW、M0—M8、B0—B5和阶段C任务输入路线，B3-R明确要求读取B0/B1/B2完整成果、B3初版图册、PDW-06入口/R4/R5、R4实体、按Mapping定向读取其余专项来源及相关专业合同/Owner原始裁决。未发现虚构的B3-R报告章节引用。
+- **读取深度最终裁定：** AGENTS、PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL每次完整读取；CURRENT每次读取顶部状态摘要及当前活动阶段/任务状态块；任务来源按AUTHORITY_INDEX指定的完整章节定向读取；progress只回查当前任务相关回执。该规则已同步PLAN、AGENTS、协议、索引和CURRENT。
+- **最终结论：** 文档分层、读取入口、B3-R任务输入路线及相关实体SHA核验通过。阶段顺序保持B0→B1→B2→B3-R→B3→B4→B5；B3-R尚未启动，B3最终图册未完成，B4/B5未启动，阶段C未授权。未修改生产源码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D-L/G/Gate/Registry/Runner/CI/部署。
