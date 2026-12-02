@@ -584,13 +584,19 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **异常：** 未登录不可写私有行为；跨Owner拒绝；Revision变化后行为仍指向原精确对象并可显示失效；撤权后不可继续读。
 - **验收：** 用户主动点击才写入；取消收藏/撤回札记有回执；幂等；目标端重验权限；无隐式兴趣推断。
 
-### P-01｜个人空间五区与路由（受限）
+### P-01｜Personal Space五个体验区域与路由（受限）
 
-- **Mapping/分类：** P-01；`NEW_ENGINEERING + ADD`；H-14。
-- **目标行为：** 兴趣脉络、继续体验、旅程/成长、收藏/札记、个人控制五区；沿R4父壳，不复制内容库。
-- **当前事实：** 当前main无正式个人空间路由/聚合服务；原型模块不是生产实现。
-- **受限施工图：** 可编制页面/导航/空态的UI结构；任何私有数据聚合默认关闭，直到P-02、AUTH-01/02及H-09/H-10解除。
-- **验收：** 匿名仅可见安全登录入口；本人仅见本人数据；无授权Operator/其他用户拒绝；五区空态和无数据状态可观察；不生成虚假个人记录。
+- **Mapping/最终裁决：** P-01；`NEW_ENGINEERING + ADD`；H-14。
+- **设计来源：** R4 Personal Space；Personal Space规范V1.1 §8.1—§8.5；MHKA-02 F06。
+- **专业合同：** SECURITY §12、API §10.1—§10.2、PERSISTENCE §6.1、EXPERIENCE。
+- **当前工程事实：** 当前main无正式Personal Space专属Route/聚合服务；auth/me与session/me仅提供认证/身份展示，不等于个人领域API。
+- **施工处理：** 未来可建立五个体验区域：兴趣脉络、继续体验、旅程/成长、收藏/札记、个人控制；沿R4共享父壳，不复制作品/知识库；可先定义安全空态和无私有数据的UI结构。
+- **数据/API/事件/权限：** A—H八类个人数据对象按领域聚合边界组织，不机械创建八张表；源对象只保存typed ref与精确Revision；个人数据读取默认DENY，所有读写由P-02唯一Grant语义控制。
+- **依赖/责任：** Personal Space Owner、Identity/Security、API/Persistence；依赖P-02/AUTH-01/AUTH-02及H-09/H-10/H-14。
+- **验收/回归：** 匿名只见安全登录入口；登录本人仅见本人数据；无授权Operator/其他用户拒绝；五区空态/无数据状态可观察；不生成虚假兴趣/进度；R-11。
+- **失败/恢复/回滚：** 个人服务不可用显示安全空态；恢复重新核验Principal/Grant；回滚只撤销页面结构，不删除源业务对象。
+- **HOLD/DEFER：** H-14/H-09/H-10保持；P-02未关闭前不得开放私有聚合。
+- **专业授权门：** 不新增Schema/Route/API、不读取私有数据；需Personal Space/API/Security/Persistence及阶段C授权。
 
 ### P-02｜个人数据Owner、PersonalDataGrant唯一真源、RLS与撤回（HOLD）
 
@@ -605,6 +611,20 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **失败/恢复/回滚：** Grant读取/策略异常时失败关闭；恢复后重新校验Principal/Grant/对象Revision；回滚关闭个人数据入口，不恢复旧授权或旧缓存。
 - **HOLD/DEFER：** H-09/H-10/H-14保持HOLD；未获授权不得开放任何个人私有聚合或Agent读取。
 - **专业授权门：** 本轮不新增Grant表/Route、不修改Schema/RLS/身份权限/Agent Runtime；后续需Security/API/Persistence/DB和Owner单独授权。
+
+### P-03｜兴趣证据、Resume、Journey、收藏与札记（受限）
+
+- **Mapping/最终裁决：** P-03；`NEW_ENGINEERING + ADD`；H-14/H-15。
+- **设计来源：** R4 Personal Space；Personal Space规范V1.1 §8.2—§8.5；WATCH规范V1.1 §9.3。
+- **专业合同：** SECURITY §12.2、API §10.1、PERSISTENCE §6.1/§6.4、EXPERIENCE、AGENT。
+- **当前工程事实：** A—H为目标对象；无等价Personal Space Repository/Service/Route/表；D01—D05 resume grant journal不等价个人Resume；WatchSession不等价个人收藏/札记/兴趣。
+- **施工处理：** ADD未来个人域服务，但只记录用户主动确认/主动操作；兴趣证据、Journey、收藏/札记引用源对象typed ref和精确Revision；Resume只引用源模块Checkpoint及最小摘要，不复制作品正文/EXP Trail/Watch进度。
+- **数据/API/事件/权限：** PersonalDataGrant由SECURITY唯一拥有；默认DENY；API只传申请/查询/撤回；PERSISTENCE只负责物理绑定。观看/停留/曝光不能自动形成兴趣；候选建议须用户确认。
+- **依赖/责任：** Personal Space/WATCH/EXP Owner、Identity/Security/API/Persistence/Agent；依赖P-02及H-14/H-15。
+- **验收/回归：** 用户确认后兴趣生效；自动停留不写兴趣；Resume恢复精确对象/Revision/Checkpoint并重验权；撤回/删除/对象失效后不可读；跨Owner拒绝；R-10/R-11。
+- **失败/恢复/回滚：** 对象/Revision/授权失效时不恢复旧内容；兴趣可撤回；回滚关闭个人域新增接线，不删除源对象和审计。
+- **HOLD/DEFER：** H-14/H-15保持；W-02/W-03前置未关闭时不接Watch进度。
+- **专业授权门：** 不新增Schema/服务/Agent个人读取；需Security/API/Persistence/WATCH/EXP及阶段C独立授权。
 
 ## 3.7 跨工作面旅程与唯一墨痕（C-01—C-06）
 
