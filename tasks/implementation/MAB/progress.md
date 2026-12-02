@@ -1544,3 +1544,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **提交回执：** 新增附件提交 `bab49d0bcf19720f953dd172718b6d9edbf0e029`；附件修订提交 `060a4929f29244769b1399b568c6d048950c5bcc`；阶段B总报告提交 `f4e57541dc7004ecde50987db7bc4a16cd1eee91`；AUTHORITY_INDEX提交 `c18be854a33fdc3e96abce183913d00044540818`；CURRENT提交 `1397c276d280e4e40cecb2b828c93eaedd994754`。本条progress提交回执作为本轮最终main HEAD。
 - **最终自检：** `B0_INHERITANCE_PASS / BASELINE_COMPLETE_WITH_TRACEABILITY_SUPPLEMENT`。无Owner待裁决事项。B0原Owner确认保留；B1继承性复核未启动；B3-R整体未准出；B3最终施工图未启动；B4/B5未启动；阶段C未授权。
 - **工程边界：** 未修改MHKA、PDW、专业合同、B3施工图内容、生产源码/API、数据库/Schema/迁移/RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产数据；未运行浏览器/DB/RLS/Agent/Provider/HTTP/E2E/CI/部署。
+## 2026-12-02｜B3-R第一步完成后的施工计划与治理文件去重同步
+
+- **修订依据：** B3-R第一步B0继承性复核已通过；按Owner要求，补齐唯一施工计划的任务状态，并消除PLAN、AUTHORITY_INDEX、CURRENT与progress之间不必要的重复维护。
+- **PLAN V1.41：** 在B3-R任务条款中明确第一步B0复核已完成并通过、第二步B1继承性复核待Owner正式启动、B3-R整体仍未准出；不改变任务范围、顺序、准入/准出及授权边界。Blob SHA：`680993d3c5a19ed27017559e89386d8407f51976`。
+- **AUTHORITY_INDEX：** 移除稳定决策条目对CURRENT动态状态段的依赖；将B3-R标识改为任务路线名称，不再标注易过期的“当前下一任务”。索引继续承担来源定位、稳定决策和任务输入导航，不复制执行状态。Blob SHA：`78876b66d8721ce81beff12eeec359d38088996e`。
+- **CURRENT：** 从339行压缩为45行，仅保留权威入口、当前阶段状态、唯一下一动作和持续有效的工程限制；删除PDW各工作包的长篇过程说明及历史执行记录，相关事实回归正式入口/成果报告，历史证据回归progress。Blob SHA：`7f35d04c961c2d0dc5b32ff0976b7daeb17d1abf`。
+- **progress：** 保留既有追加式历史，不回写或删除旧记录；本条只记录本次治理修订的变更与回执。
+- **职责边界：** PLAN=唯一施工计划与任务状态；AUTHORITY_INDEX=权威来源和任务输入导航；CURRENT=当前断点镜像；progress=过程历史与证据。阶段B总报告仍是阶段B成果权威总报告，未复制其内容。
+- **变更范围：** 仅修改PLAN、AUTHORITY_INDEX、CURRENT和progress；未修改阶段B总报告、B0专项附件、B3初版施工图册、PDW/MHKA/专业合同或生产工程。
+- **自检要求：** 以本条提交后main回读为准，检查四份文件职责是否清晰、B3-R状态是否一致、CURRENT是否不含历史过程、索引是否不再把动态状态作为稳定决策、相对链接是否有效。
