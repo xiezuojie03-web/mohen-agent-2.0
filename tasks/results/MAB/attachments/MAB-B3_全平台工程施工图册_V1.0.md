@@ -2,8 +2,8 @@
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`
 - 版本：V1.0
-- 状态：`B3_INITIAL_DELIVERABLE / SELF_CHECK_PASS_WITH_LIMITATIONS / INHERITANCE_REVIEW_REQUIRED / NON_FINAL / NON_AUTHORIZING`
-- 对应唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.42 §0、§6、§7.1 B3-R/B3、§7.1.1
+- 状态：`ISSUED_PENDING_REVIEW / INITIAL_BLUEPRINT / HISTORICAL_SELF_CHECK_PASS_WITH_LIMITATIONS / NON_FINAL / NON_AUTHORIZING`
+- 对应唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.43 §0、§6、§7.1 B3、§7.1.1
 - 对应唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - 编制基线HEAD：`b8a6d2a290601ac9085bfb07afd7d0cbb0d7230f`
@@ -16,7 +16,7 @@
 
 ## 0. 阅读与执行规则
 
-> **当前身份补充（2026-12-02）：** 本册V1.0是原B3初版施工图成果，原始Mapping与自检记录继续保留，不直接作废；但根据现行PLAN V1.42（继承V1.35确立的阶段顺序），B3-R是B3前置阶段；MAB-ENG-01资料库任务书不构成当前施工输入或独立权威。本册必须在B3-R完成后由B3继承性复核，重新检查38项Mapping并实际修订受影响施工图，之后形成最终施工图版本。本册当前不是最终施工基线，不得据此启动B4或阶段C。此次状态补充不代表已执行B3-R或B3最终修订。
+> **当前身份补充（PLAN V1.43）：** 本册V1.0是原B3初版施工图成果，原始38项Mapping与历史自检记录继续保留，不直接作废；本轮统一状态为ISSUED_PENDING_REVIEW。原B3-R独立阶段已取消：设计权威审查和B0/B1/B2继承复核分别在B0、B1、B2完成；本册由本轮B3在B0—B2准出后继承复核，实际修订受影响的Mapping/施工内容并形成最终施工图版本。本册当前不是最终施工基线，不得据此启动B4或阶段C。MAB-ENG-01资料库任务书不构成当前施工输入或独立权威。
 
 ### 0.1 继承关系
 
@@ -783,4 +783,4 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 完成V1.1索引、CURRENT和progress同步并核验main提交后，B3立即停止。不得自动启动B4、B5或阶段C。
 
 
-**PLAN V1.42当前阶段门补充：** 上述原B3停止点仅记录原施工图册V1.0形成时的历史状态，不再表示当前B4_READY。当前下一待执行阶段为B3-R；B3-R准出后，才由B3继承性修订本册并形成最终施工图交付。
+**PLAN V1.43当前阶段门补充：** 原B3-R独立阶段已取消，当前阶段B顺序为B0→B1→B2→B3→B4→B5。原B3施工图册V1.0继续作为已签发初版成果及本轮B3复核输入；当前下一任务为B0。只有本轮B0/B1/B2依次准出后，B3方可修订本册并形成最终施工图交付。
