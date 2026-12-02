@@ -58,6 +58,11 @@
 
 **阶段B唯一成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（V1.1持续更新；启动时复核main Blob SHA）。
 
+**当前阶段B关键输入实体基线（2026-12-02核验）：**
+- 阶段B总报告V1.1：Blob SHA `2ea08128db9465282ffdef3066c66c60fae3c63e`。
+- B3初版施工图册V1.0：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，Blob SHA `eccff8359281ffc2b445f6804250c3931034b8a8`。
+- 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
+
 **B0｜基线锁定**
 - PLAN：完整§7.1及B0任务条款。
 - 阶段B总报告：完整B0章节（§B0.1—B0.8）；B0.3及§2的PDW权威索引。
@@ -77,10 +82,18 @@
 
 **B3-R｜设计权威一致性审查、必要设计修订与Owner正式裁决（当前下一任务）**
 - PLAN：完整§7.1，尤其B3-R与B3任务条款；本轮如发现PLAN门禁/顺序/输入定义缺失，先修订PLAN再审查。
-- 阶段B总报告：完整B0、B1、B2章节（B0.1—B0.8、B1.1—B1.9、B2.1—B2.6）；B3现有初版章节用于识别受影响施工图内容，不作为最终权威。
+- 阶段B总报告：完整B0、B1、B2章节（B0.1—B0.8、B1.1—B1.9、B2.1—B2.6）；B3现有初版章节用于识别受影响施工图内容，不作为最终权威。另完整读取附录A《最小源码与合同证据索引》，用其路径和Blob SHA定位本轮涉及的真实专业合同/工程证据；不得仅凭B2.2的Mapping编号猜测合同文件。
 - B3初版施工图册：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`完整读取；身份为初版、待B3-R继承性复核。
 - PDW权威：B0.3和阶段B报告§2完整读取；PDW-06正式入口§1—§7、R4交付报告、R5收口报告完整读取；R4 HTML实体必须核验SHA并完整检查全平台结构。其余六个PDW专项入口/关闭报告按B0/B1/B2中的设计来源及Mapping ID定向读取原始相关章节，不可只用B0.3摘要代替专项来源。
-- 专业合同：按B2.2中的Mapping及专业索引，读取MHKA-00—05中与争议/修订相关的正式章节，以及M5、D/L/G、身份/权限、数据真源、发布/媒资权利等现行专业合同完整相关条款。
+- 专业合同：先以B2.2 Mapping及其“M5与身份权限专业索引”确定争议对象，再以总报告附录A及仓库现行合同目录确定原始文件路径、版本和SHA；读取MHKA-00—05中与争议/修订相关的正式章节，以及M5、D/L/G、身份/权限、数据真源、发布/媒资权利等现行专业合同的完整相关条款。常用正式来源包括：
+  - `specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md`
+  - `specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md`
+  - `specs/AGENT_CONTRACT.md`、`specs/DATA_CONTRACT.md`
+  - `specs/SECURITY_ACCESS_CONTRACT.md`
+  - `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`
+  - `specs/data-production/contracts/ENGINEERING_HANDOFF_CONTRACT.md`
+  - `specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`
+  上述文件不是要求无差别全读；只读取Mapping/争议明确涉及的完整条款，并核对main实际SHA。若附录A或Mapping指出其他现行合同，以其正式来源为准。
 - Owner裁决：逐项读取已有正式Owner决策的原始记录及当前承接条款；需要改变上位设计时，明确提出差异、影响、选项和建议，等待Owner正式裁决。
 - 准出：B0/B1/B2继承关系与权威一致性完成；设计冲突、必要修订和Owner裁决全部闭环；受影响Mapping及HOLD/DEFER责任同步更新；形成可供B3继承的唯一批准依据。未获Owner裁决的实质设计变化不得带入B3。
 
