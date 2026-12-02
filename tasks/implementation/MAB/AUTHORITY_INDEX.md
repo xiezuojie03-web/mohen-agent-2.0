@@ -49,7 +49,7 @@
 
 | 工作包 | 正式入口及当前Blob SHA | 最终签收/关闭回执（原文定位） | Owner签收状态 | 唯一最终交付物及实体Blob SHA |
 |---|---|---|---|---|
-| PDW-00 | `tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md`；`6a7d81f45c8b31e2eedbfcd23e3c2304c537abf3` | §10.21｜最终签收状态与历史条件语句效力澄清（并回读§10.19签收事实）；Owner正式签收日期2026-11-28 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/PDW-00_全平台统一体验底座可操作原型.html`；`4bb03f7365d5e1d5ff8aa536dbb3d44820c0fec9` |
+| PDW-00 | `tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md`；`07b72d3ec958c2b569450212c8c51a65f88c142d` | §10.21｜最终签收状态与历史条件语句效力澄清（并回读§10.19签收事实）；Owner正式签收日期2026-11-28 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/PDW-00_全平台统一体验底座可操作原型.html`；`4bb03f7365d5e1d5ff8aa536dbb3d44820c0fec9` |
 | PDW-01 | `tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md`；`5e9fc3d0cf07734751d689bb90d54283a62da588` | §27.4｜正式关闭裁决与下游阶段门 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html`；`77738a04b25a8364194adddf17a571eaefe88ce3` |
 | PDW-02 | `tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md`；`d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7` | §31.7｜正式关闭状态与下一工作包 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html`；`3034b6964a0c03da6c737ab2dbff96793e5a963a` |
 | PDW-03 | `tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md`；`f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | §17.21.4｜正式关闭裁决 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；`011c60885544429c822c7e52d212a1feeb2087f9` |
@@ -77,13 +77,14 @@
 **阶段B唯一成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（V1.1持续更新；启动时复核main Blob SHA）。
 
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
-- 阶段B总报告V1.1（含B2/B3后续阶段门补充说明及B3图册SHA纠错）：Blob SHA `218c8cef55cfb634c670c9651d0ae2ff142fc89c`。
-- B3初版施工图册V1.0：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，Blob SHA `b5d865f5f692098dfa49f12df6fa973bd9990b87`。
+- 阶段B总报告V1.1（含B2/B3后续阶段门补充说明及B3图册SHA纠错）：Blob SHA `8aedaf7b2aca3f10d1f099507654bf53d13c4b37`。
+- B3初版施工图册V1.0：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，Blob SHA `e732a8ac0d3e6ea628bbd3f25e49af04a6834e5b`。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
 
 **B0｜基线锁定**
 - PLAN：完整§7.1及B0任务条款。
 - 阶段B总报告：完整B0章节（§B0.1—B0.8）；B0.3及§2的PDW权威索引。
+- **B3-R第一步正式成果：** `tasks/results/MAB/attachments/MAB-B3R_STEP1_B0_设计权威基线继承性复核_V1.0.md`（文档ID `MAB-B3R-B0-INHERITANCE-01`；Blob SHA `95a485d747ed70a66a50916135c4beb105a4aea4`）。B1继承性复核启动前必须读取该成果及总报告B0.9；本成果不自动启动B1。
 - PDW：R4实体及R4/R5报告；七份专项入口先读各自定位信息，按B0范围逐项核实正式身份和签收状态。
 - 工程事实：只读取B0明确纳入继承/核验的main、CI、合同和环境证据。
 
