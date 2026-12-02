@@ -22,7 +22,7 @@
 | 阶段/任务 | 当前状态 |
 |---|---|
 | PDW-00—PDW-06 | 全部正式关闭并完成Owner签收；设计交接完成不等于工程运行验收 |
-| B0 | ISSUED_PENDING_REVIEW；B0.1执行方自检通过、等待Owner审核；B0.2/B0.3未启动，Owner审核通过前不得启动B0.2 |
+| B0 | B0.1_OWNER_APPROVED；B0.2_ACTIVE；B0.3_NOT_STARTED_WAITING_B0.2_OWNER_APPROVAL |
 | B1 | ISSUED_PENDING_REVIEW / WAITING_B0；继承复核原38项Mapping及工程证据 |
 | B2 | ISSUED_PENDING_REVIEW / WAITING_B1；继承复核原38项差异分类、工程处理动作和授权边界 |
 | B3 | ISSUED_PENDING_REVIEW / WAITING_B0_B1_B2；继承复核并实际修订B3施工图册V1.0 |
@@ -31,14 +31,14 @@
 
 ## 3. 当前唯一下一动作
 
-**B0.1已完成执行方审核与自检，当前唯一动作是Owner审核，不是继续执行B0.2。**
+**B0.1已获Owner正式批准；当前唯一活动任务为B0.2双向核查。**
 
-- 正式成果：阶段B唯一总报告V1.1 §B0.10《B0.1 PDW设计权威基线审核定稿》。
-- 执行方自检：`B0.1_EXECUTOR_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`。
-- Owner审核通过前：不得将B0.1标记为正式准出；不得启动B0.2、B0.3或B1。
-- Owner审核通过后，才可依据PLAN V1.44另行启动B0.2；B0.3仍须等待B0.2方案获得Owner明确批准。
+- 正式Owner回执：阶段B唯一总报告V1.1《B0.1 Owner正式审核回执（2026-12-02）》，决定为正式批准，审核意见无。
+- B0.1状态：`OWNER_APPROVED`；PDW唯一设计权威基线为V1.1 §B0.10。
+- B0.2状态：`ACTIVE`；以批准后的B0.1基线为唯一产品设计输入，核对MHKA-00—05及九份适用专业合同，分别完成PDW→技术权威、技术权威→PDW两个方向。
+- B0.3仍未启动；B0.2报告须经Owner明确审核通过后，才允许按批准方案定向修订架构/合同正文。
 
-本轮已完成PDW唯一设计初稿交付包全面自检与最小修复：R4 HTML实体Git移动纳入包内，七份规范升级V1.1，索引和报告更新；结论SELF_CHECK_PASS_WITH_BOUNDARIES。该任务不改变B0.1的Owner审核门。未审核MHKA或专业合同实质内容，未执行B0.2/B0.3，也未修改生产工程。
+本轮B0.2不得修改PDW、MHKA、专业合同正文或生产工程；差异方案及Owner待裁决事项必须写入阶段B唯一总报告V1.1。
 
 ## 4. 持续有效的工程限制
 
