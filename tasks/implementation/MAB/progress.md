@@ -1683,3 +1683,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **补充校准：** 最终回读发现若干V1.1正文仍保留“具体定义回到PDW最终签收章节”的旧指引；已改为直接指向本包对应章节，确保来源文件只作追溯，不再构成理解前置。更新后的七份规范Blob SHA以总索引V1.1及AUTHORITY_INDEX §8为准。
 
 - **CI基线核验：** 已读取失败job步骤和日志，并与本任务起始main HEAD的同一build job对照，确认同一guard和三项错误在本任务前已存在；本任务未修改相关guard、MHKA或PLAN以绕过该门禁。
+
+
+## 2026-12-02｜MAB阶段B B0.2架构/合同双向核查及Owner审核提交
+
+- **Owner准入决定：** Owner正式批准B0.1 PDW设计权威基线，审核意见“无”，允许进入B0.2。该决定已先行写入阶段B唯一总报告V1.1并同步CURRENT；不授权B0.3或生产工程。
+- **B0.2起始main HEAD：** 71d7c3a08e759133108342e1c88aa00991369d51（已包含Owner批准及B0.2启动状态）。
+- **唯一施工权威：** PLAN V1.44，未修改。执行范围依据§7.1 B0.2。
+- **唯一PDW设计输入：** tasks/implementation/PDW/唯一设计初稿交付包/。总索引正文V1.1 Blob 1d84be4b551019437d9f7ce8e2dd864cc8f4f64e；R4 HTML Blob aa2a31a6238d42d793a75d6bb1fdffce8104e00a；七份规范V1.1：全局底座f43b32204439a646a025a6d816047aef9f821dc0、HOME 3b547f57952cb9bf028a15120a88713ace5f2e6e、EXP fba5ec29070130716a563b613bbd1ba5d2a8b278、Studio 05abd72e0cb17e479d9637c03a45f7c352a9a206、Admin 8d450b80587941fea26168f36cf63142d85b8a8a、Personal Space 715b6381b6eb4c0c55ed24ab32928431156370ad、WATCH f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e。未读取PDW历史过程研究材料作为设计输入。
+- **MHKA-00—05实际读取与SHA：** MHKA-00 d318d9b6bcfdd51cb49acd322269f0809bcb4aaa；MHKA-01 2fe9641cdfb0d354300c2cc464e893ebddf21b74；MHKA-02 92caa84b3622cfb1d8f6bc61baab649bc27c340a；MHKA-03 33444c93f6e95106a091fd07748a31c4ab36cada；MHKA-04 1adfc849a2643deea5bf4bbf6c76464808df9a83；MHKA-05 1c2d1c685ffcd308417423114e391c60f96e1138。六份均为ENGINEERING_DESIGN_AUTHORITY_ACTIVE / RUNTIME_NOT_ATTESTED。
+- **九份专业合同实际读取与SHA：** AGENT_CONTRACT 1591661080b6d828f366d96325d92ca520685ad7；AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT 5fea854f0a1f99d69274ce2a0be652ae7d8911aa；EXPERIENCE_CONTRACT dfc25759805ca7e2d8acb1e47cc2597a82df9d87；API_TOOL_CONTRACT 3c14765ca7f764985913d94dba2ce95e781f48f7；DATA_CONTRACT 7b2eba44ddcfc31ab7355396a59447eefd3e885a；KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT 16c69c1ed7d5cacf7dca02667b31fa4bde52dde7；SECURITY_ACCESS_CONTRACT 2c5db495c5a89f8a202249d32439e781c3c75a76；H1_H2_H3_AND_COMPONENTS_CONTRACT fe8cfd73f65fe79fd77c689aa0743db4b3a0186a；PERSISTENCE_BINDING_CONTRACT 9eae212d4f09a92b0f8bd48a110bbb0f262cda16。八份为目标/候选/设计镜像且未应用；PERSISTENCE_BINDING为现行工程设计规范但运行资格HOLD。未将任何目标内容写成生产已实现。
+- **双向核查完成：** 分别完成PDW→MHKA、PDW→九份合同、MHKA→PDW、九份合同→PDW四个方向；逐份检查文件身份、上位关系、适用范围、条款承接和未应用状态。
+- **四方向结论：** PDW→MHKA = HOLD；PDW→九份专业合同 = HOLD；MHKA→PDW = PASS_WITH_BOUNDARIES；九份合同→PDW = PASS_WITH_BOUNDARIES。
+- **差异数量：** 共9项实质差异/冲突/待裁决：B类7项（Personal Space上位工作面、个人数据语义/权限/API/持久化、UserLevel命名及权限语义、EXP对象/事件/持久化、全局ContextEnvelope/TaskReceipt映射、Admin治理对象/队列合同、WATCH API-081用户/修订隔离）；D/E交叉冲突1项（双组件适用范围）；G类1项（移动端五项/六入口Owner裁决）。另记录A类一致项3组、F类保留现状项3组；无独立C类问题，未发现其他可证技术合同冲突。
+- **正向核查结论：** MHKA-01战略与PDW总体一致；MHKA-03知识/证据/时空/资格/权利语义已有正确产品表达；MHKA-00角色分责已被Admin/Studio承接；Studio13类资产/WorkRevision由KALC承接；H1/H2/H3与19 I组件已有独立专业合同；Skill、模型路由、SQL、RLS、Gate算法等底层约束无需复制到用户界面。
+- **唯一成果更新：** 阶段B唯一总报告V1.1已追加B0.2完整成果：六份MHKA身份表、九份合同状态表、四方向总览、四组承接矩阵、逐项差异方案、Owner决策选项、B0.3条件与自检。总报告Blob SHA 006495f00d7891d11f8fc057c56d07067a9f4fc1；成果提交7d8e71299f6785ac88dfa0f710a215346a142639。
+- **治理同步：** 根CURRENT已更新B0.2执行方自检完成/等待Owner审核，Blob SHA 9b1e0c5da2e714c5c5cf348c651bb196c2b166cc；AUTHORITY_INDEX已更新B0.2导航、报告SHA及差异摘要，Blob SHA 6af232c2f9dd5be937fc56de94334d50b1e29a6d。PLAN V1.44未修改。
+- **本轮边界：** 未修改PDW、MHKA正文、九份专业合同正文、生产代码、数据库/DDL、API、RLS、权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署；未启动B0.3、B1、B2、B3-R或B3。
+- **执行方自检：** B0.2_EXECUTOR_SELF_CHECK_PASS_WITH_BOUNDARIES / OWNER_REVIEW_REQUIRED。四方向结论独立、9项差异均有来源/事实/影响/处理方案/目标文件章节/Owner/HOLD；合同状态与生产实现状态区分；未发现越权修改。
+- **最终停止点：** 提交Owner审核。必须由Owner对差异事实、解决方案、目标文件/章节和范围明确批准后，才可启动B0.3；未批准事项继续HOLD。B0.2自检通过不等于Owner准出，不等于架构/合同已修订或生产能力已实施。
