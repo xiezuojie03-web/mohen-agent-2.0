@@ -155,6 +155,8 @@
 
 **全面自检报告：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`；Blob SHA `5246a993b6ccf82a2ab767bc4a8fdf8cb46990f7`；结论 `SELF_CHECK_PASS_WITH_BOUNDARIES`。
 
-**使用边界：** PDW历史正式入口/关闭报告仅作来源追溯，不是理解设计的前置依赖。实现底层能力时按总索引定点读取适用专业合同；MHKA仍是更高层架构权威，须按后续任务路线核验。本轮不改变B0.1的`EXECUTOR_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`状态，不启动B0.2/B0.3/B1，不修改PLAN或生产工程。
+**使用边界：** PDW历史正式入口/关闭报告仅作来源追溯，不是理解设计的前置依赖。实现底层能力时按总索引定点读取适用专业合同；MHKA仍是更高层架构权威。B0.1已获Owner正式批准；B0.2已完成执行方自检并提交Owner审核，尚未Owner准出；B0.3/B1均未启动，PLAN V1.44未修改。
 
-**当前未决边界：** PDW-00移动导航存在“五项/六入口”签收文字不一致，标记`OWNER_DECISION_REQUIRED / HOLD`；EXP/Admin/Personal Space/WATCH部分物理Schema、权限与服务实现仍待后续工程裁决；浏览器/DB/RLS/Agent/E2E等均未在本轮验证。
+**B0.2核查结论导航：** 阶段B总报告V1.1 B0.2章节含MHKA-00—05权威身份表、九份专业合同状态表、四方向独立结论、四组承接矩阵、B01—B07/DE01/G01差异方案及Owner审核事项。当前差异共9项（B类7、D/E交叉1、G类1）；建议与拟修改文件/章节均已列明。
+
+**当前未决边界：** Owner须审核Personal Space上位身份、双组件适用范围、UserLevel命名/权限边界、PersonalDataGrant与个人数据合同分工、EXP对象/事件/持久化、全局ContextEnvelope/TaskReceipt映射、Admin治理对象、WATCH API-081隔离及移动导航五项/六入口。未批准前保持对应HOLD；不得启动B0.3或B1。
