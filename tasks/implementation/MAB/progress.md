@@ -1697,8 +1697,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **四方向结论：** PDW→MHKA = HOLD；PDW→九份专业合同 = HOLD；MHKA→PDW = PASS_WITH_BOUNDARIES；九份合同→PDW = PASS_WITH_BOUNDARIES。
 - **差异数量：** 共9项实质差异/冲突/待裁决：B类7项（Personal Space上位工作面、个人数据语义/权限/API/持久化、UserLevel命名及权限语义、EXP对象/事件/持久化、全局ContextEnvelope/TaskReceipt映射、Admin治理对象/队列合同、WATCH API-081用户/修订隔离）；D/E交叉冲突1项（双组件适用范围）；G类1项（移动端五项/六入口Owner裁决）。另记录A类一致项3组、F类保留现状项3组；无独立C类问题，未发现其他可证技术合同冲突。
 - **正向核查结论：** MHKA-01战略与PDW总体一致；MHKA-03知识/证据/时空/资格/权利语义已有正确产品表达；MHKA-00角色分责已被Admin/Studio承接；Studio13类资产/WorkRevision由KALC承接；H1/H2/H3与19 I组件已有独立专业合同；Skill、模型路由、SQL、RLS、Gate算法等底层约束无需复制到用户界面。
-- **唯一成果更新：** 阶段B唯一总报告V1.1已追加B0.2完整成果：六份MHKA身份表、九份合同状态表、四方向总览、四组承接矩阵、逐项差异方案、Owner决策选项、B0.3条件与自检。总报告Blob SHA 006495f00d7891d11f8fc057c56d07067a9f4fc1；成果提交7d8e71299f6785ac88dfa0f710a215346a142639。
+- **唯一成果更新：** 阶段B唯一总报告V1.1已追加B0.2完整成果：六份MHKA身份表、九份合同状态表、四方向总览、四组承接矩阵、逐项差异方案、Owner决策选项、B0.3条件与自检。总报告Blob SHA a821866b8d081f358ba0662b18123f48388f1e45；成果提交7d8e71299f6785ac88dfa0f710a215346a142639。
 - **治理同步：** 根CURRENT已更新B0.2执行方自检完成/等待Owner审核，Blob SHA 9b1e0c5da2e714c5c5cf348c651bb196c2b166cc；AUTHORITY_INDEX已更新B0.2导航、报告SHA及差异摘要，Blob SHA 6af232c2f9dd5be937fc56de94334d50b1e29a6d。PLAN V1.44未修改。
 - **本轮边界：** 未修改PDW、MHKA正文、九份专业合同正文、生产代码、数据库/DDL、API、RLS、权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署；未启动B0.3、B1、B2、B3-R或B3。
 - **执行方自检：** B0.2_EXECUTOR_SELF_CHECK_PASS_WITH_BOUNDARIES / OWNER_REVIEW_REQUIRED。四方向结论独立、9项差异均有来源/事实/影响/处理方案/目标文件章节/Owner/HOLD；合同状态与生产实现状态区分；未发现越权修改。
 - **最终停止点：** 提交Owner审核。必须由Owner对差异事实、解决方案、目标文件/章节和范围明确批准后，才可启动B0.3；未批准事项继续HOLD。B0.2自检通过不等于Owner准出，不等于架构/合同已修订或生产能力已实施。
+
+- **精确章节引用补强：** B0.2-B05将AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT的委托/回执来源精确定位为§6.3与§KAD6；阶段B总报告Blob SHA更新为a821866b8d081f358ba0662b18123f48388f1e45；AUTHORITY_INDEX已同步其新SHA。此为证据定位精确化，不改变差异事实、Owner建议或阶段门。
