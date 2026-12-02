@@ -1796,3 +1796,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **提交记录：** B1主成果提交0f28ddf1fc51e52a4c1e6d8f3c694a1a33947d4f；核验维度/状态摘要同步提交6a694e078ab073adcd0bd45d649bf834037ac3df；progress本轮追加提交由GitHub main最终回读确认。
 - **执行方自检：** 38/38映射、设计/架构/合同追溯、代码路径/SHA、实现状态、跨面旅程、重点事项、稳定问题ID/责任、测试状态和范围边界均完成自检。结论PASS_WITH_LIMITATIONS；B2准入条件满足。
 - **下一步：** B2｜差异裁决、工程实施分类与授权边界继承性复核。B2只更新原38项Mapping，不修改生产工程；阶段C仍NOT_AUTHORIZED。
+
+- **AUTHORITY_INDEX最终收口：** B1完成后将原索引中重复的B2摘要/执行入口合并为一个B2权威路线，保留B1唯一入口；最终AUTHORITY_INDEX Blob SHA 4583cf970b1ed87f6ca729d174aff108f844a2b6；索引收口提交92dcf901aa767c97f9e831a27845157fde44b99b。B2当前状态仍为READY_FOR_START。
