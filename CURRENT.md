@@ -34,7 +34,7 @@
 
 **B1已按PLAN V1.45完成本轮继承性复核并通过执行方自检；下一任务为B2｜差异裁决、工程实施分类与授权边界继承性复核。**
 
-- 唯一阶段成果：阶段B总报告V1.1，已更新原38项Mapping及本轮证据字段；当前Blob SHA：9b061f3493787cfa509f45f04bc4f65b2888ddb7。
+- 唯一阶段成果：阶段B总报告V1.1，已更新原38项Mapping及本轮证据字段；当前Blob SHA：abbc8a5980ec3404ac70c0cdfb8c107a60549899。
 - B1结论：38/38复核完成；G02/G03、API-081、Personal Space、PDW03-H13已形成明确结论；HOLD/DEFER/NOT_RUN/NOT_VERIFIED均保留。
 - 关键HOLD：API-081真实Schema/迁移/RLS/资格守卫不一致；10张业务表RLS关闭；EXP跨Owner授权缺口；HOME 27项夹具未映射至G5 visual_stage；WATCH策展/关系发现未证；Personal Space领域服务缺失；PDW03-H13证据边未验证。
 - 本轮没有修改生产代码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D/L/G/CI/部署；没有修改PDW签收成果、MHKA或专业合同。

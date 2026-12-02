@@ -100,7 +100,7 @@
 - 准出：B0.1基线定稿；B0.2报告经Owner明确审核通过；B0.3获批修改完成并自检；总报告/索引/状态/过程证据同步。任一环节未通过，B0保持HOLD，不得启动B1。
 
 **B1｜全平台设计需求与既有工程能力逐项映射继承性复核**
-- **当前状态：** B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY；唯一成果为阶段B总报告V1.1，当前Blob SHA 9b061f3493787cfa509f45f04bc4f65b2888ddb7。
+- **当前状态：** B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY；唯一成果为阶段B总报告V1.1，当前Blob SHA abbc8a5980ec3404ac70c0cdfb8c107a60549899。
 - **本轮执行基线：** 起始main HEAD cd2c5f66ba7a98341aad67f53712bdc98d8f89b9；PLAN V1.45；B0_REVIEW_ACCEPTED；原38项Mapping逐项复核完成。
 - **设计输入：** PDW唯一设计初稿交付包总索引正文V1.1、唯一R4 HTML和七份V1.1专项规范；不依赖PDW-00—06历史过程文件。
 - **架构/合同输入：** 当前main MHKA-00—05、B0.3实际修订MHKA-02及八份修订合同；设计合同不等于生产实现。
@@ -110,7 +110,7 @@
 - **准出：** 38/38复核；所有未知项有稳定ID、责任和处理建议；测试/运行边界真实；B2可启动。
 
 **B2｜差异裁决与实施分类**
-- **当前状态：** READY_FOR_START；前置B1已准出，唯一成果为阶段B总报告V1.1（Blob SHA 9b061f3493787cfa509f45f04bc4f65b2888ddb7）。
+- **当前状态：** READY_FOR_START；前置B1已准出，唯一成果为阶段B总报告V1.1（Blob SHA abbc8a5980ec3404ac70c0cdfb8c107a60549899）。
 - PLAN：完整§7.1 B2及阶段B报告治理标准。
 - 阶段B总报告：B0、B1、B2完整章节；相关HOLD/DEFER及专业合同索引。
 - 设计/工程输入：沿用B1 Mapping逐项回查R4/专项来源和当前main证据；只对裁决缺口定点补读。
