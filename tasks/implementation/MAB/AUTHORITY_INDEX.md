@@ -8,7 +8,7 @@
 |---|---|---|
 | 施工顺序、范围、依赖、阶段门、准入/准出与验收 | `tasks/implementation/MAB/PLAN.md` | 每次任务完整读取 |
 | 仓库规则与强制读取顺序 | `AGENTS.md` | 每次任务完整读取 |
-| 当前真实状态 | `CURRENT.md` | 每次任务完整读取；状态以最新实证核验 |
+| 当前真实状态 | `CURRENT.md` | 每次读取顶部状态摘要及当前活动阶段/任务状态块；其他专项状态按任务路线定向读取 |
 | 读取、执行、冲突与证据标准 | `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` | 每次任务完整读取 |
 | 过程回执 | `tasks/implementation/MAB/progress.md` | 只回查当前任务相关记录 |
 | 专业设计权威 | `governance/mhka/MHKA-00_Governance_Charter.md` 至 `MHKA-05_Software_Engineering_and_Operations.md` | 按当前任务路线指定主题/章节读取，不默认通读六份 |
@@ -23,7 +23,7 @@
 | PDW-R4-01 | PDW-06 R4是唯一当前完整全平台整合HTML原型；PDW-05 V1.1仅为其直接历史父原型 | 阶段B总报告V1.1 §B0.3；PDW-06正式入口§2/§4—§7；R4/R5报告 | 所有阶段B/C；涉及全平台设计基线的任务 |
 | PDW-SPECIAL-01 | 七个工作包各自最新正式签收成果继续承担专项独有行为、状态、数据/权限、跨面交接、工程映射、依赖和HOLD/DEFER责任；R4不取代专项成果 | 阶段B总报告V1.1 §B0.3及§2；各PDW正式入口/关闭报告 | 所有阶段B/C；涉及对应工作面的任务 |
 | MAB-REPORT-01 | 阶段B唯一连续更新成果权威总报告为《墨痕_全平台统一工程交接审查与实施基线》V1.1；B0—B5成果连续回写该报告，不另建平行子阶段总报告 | PLAN §7.1.1；阶段B总报告V1.1；阶段B报告治理标准 | B0—B5 |
-| MAB-B3R-01 | B3-R是B3前置阶段，负责设计权威一致性审查、必要设计修订和Owner正式裁决；B3必须继承B3-R最终批准依据重新完成施工图交付 | PLAN §7.1 B3-R/B3；PLAN §7.1 B3-R/B3条款及CURRENT §4 | B3-R、B3、B4、B5 |
+| MAB-B3R-01 | B3-R是B3前置阶段，负责设计权威一致性审查、必要设计修订和Owner正式裁决；B3必须继承B3-R最终批准依据重新完成施工图交付 | PLAN §7.1 B3-R/B3条款；CURRENT §4 | B3-R、B3、B4、B5 |
 | MAB-B3-DRAFT-01 | 现有B3施工图册V1.0是初版成果和B3-R审查输入，不是最终施工基线；B3-R后由B3继承性修订并形成最终施工图册 | PLAN §7.1 B3-R/B3；B3施工图册V1.0 §0/§10；CURRENT §4 | B3-R、B3、B4、B5 |
 | MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
 | MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §3；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B3-R/B3 |
