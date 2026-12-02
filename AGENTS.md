@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.38）；阶段B顺序为B0→B1→B2→B3-R→B3→B4→B5，当前下一任务为B3-R；阶段C未授权。PDW-00—PDW-06均已正式关闭并完成Owner签收；PDW-06是在PDW-05推进过程中后续增补；PDW-00—PDW-06构成递进设计成果链，PDW-06 R4是唯一当前全平台整合HTML原型，七份专项成果继续承担各自责任。
+> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.39）；阶段B顺序为B0→B1→B2→B3-R→B3→B4→B5，当前下一任务为B3-R；阶段C未授权。PDW-00—PDW-06均已正式关闭并完成Owner签收；PDW-06是在PDW-05推进过程中后续增补；PDW-00—PDW-06构成递进设计成果链，PDW-06 R4是唯一当前全平台整合HTML原型，七份专项成果继续承担各自责任。
 
 ## 1. 权威分工
 
