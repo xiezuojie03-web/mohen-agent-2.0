@@ -34,11 +34,11 @@
 
 ### 0.3 任务启动必读与权威继承
 
-每次正式任务必须完整读取AGENTS、PLAN（本文件）、CURRENT、[权威决策与任务输入索引](AUTHORITY_INDEX.md)及[TASK_EXECUTION_PROTOCOL.md](TASK_EXECUTION_PROTOCOL.md)。随后按索引中当前任务的输入路线，读取原始正式来源指定的完整章节和必要实体；索引摘要不能替代原始来源。PLAN每个工作包的详细范围、交付和准出仍以本文件为准；任务输入未在索引中登记、来源缺失或权威冲突时，先补齐/修复权威文件并HOLD，不得凭记忆或对话摘要开工。
+每次正式任务必须完整读取AGENTS、PLAN（本文件）、CURRENT顶部状态摘要及当前活动阶段/任务状态块、[权威决策与任务输入索引](AUTHORITY_INDEX.md)及[TASK_EXECUTION_PROTOCOL.md](TASK_EXECUTION_PROTOCOL.md)，并读取CURRENT顶部状态摘要及当前活动阶段/任务状态块。随后按索引中当前任务的输入路线，读取原始正式来源指定的完整章节和必要实体；索引摘要不能替代原始来源。PLAN每个工作包的详细范围、交付和准出仍以本文件为准；任务输入未在索引中登记、来源缺失或权威冲突时，先补齐/修复权威文件并HOLD，不得凭记忆或对话摘要开工。
 
 ### 0.4 历史文件效力
 
-MAB-ENG-01历史增量交接书的身份、效力及旧资料库副本的处理规则，统一登记于[AUTHORITY_INDEX.md](AUTHORITY_INDEX.md) §6。历史文件不构成当前独立任务书或权威层级；未被现行main正式来源承接的旧约束不自动生效。
+MAB-ENG-01历史增量交接书的身份、效力及旧资料库副本的处理规则，统一登记于[AUTHORITY_INDEX.md](AUTHORITY_INDEX.md) §7。历史文件不构成当前独立任务书或权威层级；未被现行main正式来源承接的旧约束不自动生效。
 
 ## 1. 施工目标与总边界
 
