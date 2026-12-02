@@ -225,7 +225,7 @@ API层只负责ContextEnvelope、TaskReceipt的序列化、校验、鉴权和跨
 
 ### 10.5 Admin治理接口
 
-Admin逻辑操作覆盖GovernanceTask创建/分派/领取/转队列/暂停/恢复/关闭、治理对象详情与精确修订读取、ReviewerDecision、OwnerReleaseConfirmation、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、AuditEvent检索及Membership/Grant/Invite授权变更。每个决策记录actor、authority_ref、target object@revision、decision、reason、evidence_refs、policy_version、idempotency_key和时间。队列状态与业务对象状态分离；机器Finding不等于人工Decision；运营作品审核不等于知识Gate；Owner发布责任确认不等于ReviewerDecision。接口必须按对象Owner/项目/角色/Grant授权，审计追加不可覆盖。
+Admin逻辑操作覆盖GovernanceTask创建/分派/领取/转队列/暂停/恢复/关闭、治理对象详情与精确修订读取、ReviewerDecision、OwnerReleaseConfirmation、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、AuditEvent检索及Membership/Grant/Invite授权变更。GovernanceTask状态至少区分OPEN、TRIAGED、ASSIGNED、IN_PROGRESS、WAITING_OWNER、WAITING_INDEPENDENT_REVIEW、BLOCKED、COMPLETED、REJECTED、DEFERRED、CANCELLED；四类主队列（Agent自动、Owner待决策、独立审核/专业Gate等待、异常与风险）是责任分流投影，不是另一套业务对象状态。状态转换必须记录Actor、授权、原因、证据和版本。每个决策记录actor、authority_ref、target object@revision、decision、reason、evidence_refs、policy_version、idempotency_key和时间。队列状态与业务对象状态分离；机器Finding不等于人工Decision；运营作品审核不等于知识Gate；Owner发布责任确认不等于ReviewerDecision。接口必须按对象Owner/项目/角色/Grant授权，审计追加不可覆盖。
 
 ### 10.6 WATCH进度API-081目标修订
 
