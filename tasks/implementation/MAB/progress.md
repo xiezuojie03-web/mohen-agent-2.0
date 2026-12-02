@@ -1704,3 +1704,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **最终停止点：** 提交Owner审核。必须由Owner对差异事实、解决方案、目标文件/章节和范围明确批准后，才可启动B0.3；未批准事项继续HOLD。B0.2自检通过不等于Owner准出，不等于架构/合同已修订或生产能力已实施。
 
 - **精确章节引用补强：** B0.2-B05将AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT的委托/回执来源精确定位为§6.3与§KAD6；阶段B总报告Blob SHA更新为a821866b8d081f358ba0662b18123f48388f1e45；AUTHORITY_INDEX已同步其新SHA。此为证据定位精确化，不改变差异事实、Owner建议或阶段门。
+
+
+## 2026-12-02｜B0.2 Owner原则澄清、双向多维度核查矩阵重构与自检
+
+- **起始main HEAD：** 0e2816824a59082adf73234491be6cacc4ec4c8e。从最新main重新读取AGENTS、PLAN V1.44、CURRENT、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL及阶段B唯一总报告V1.1；PLAN V1.44未修改。
+- **Owner正式补充原则：** 已写入阶段B总报告V1.1 §B0.2.1.1：MHKA-00—05及专业合同构成完整系统架构/技术体系，PDW是其中的产品层；双方进行双向多维度核查；PDW认可的产品呈现优先实现，现有架构及多轮开发形成的有效能力优先继承；墨痕全局能力综合评估；双组件仅适用于Studio/EXP/WATCH；HOME/Admin/Personal Space不强制视觉舞台容器；WATCH作品世界属于观看舞台的发现/组织状态。
+- **来源复核：** 回读MHKA-00—05六份当前main正文；PDW唯一设计包总索引、R4及七份V1.1规范；九份现行专业技术合同。重点复核MHKA-02 F01—F05、MHKA-03 L0—L8/D/L/G、MHKA-04 D00—D05/63方法/19 Skill、API-025/026及API-081、KALC WorkRevision/PublicationSnapshot、EXPERIENCE状态/动作、SECURITY/PERSISTENCE职责。
+- **矩阵成果：** 将原四组宏观承接矩阵重构为一张56项核查矩阵；纵向覆盖战略/权威层级、六工作面、墨痕全局能力、情境上下文、HOME/EXP/Studio/Admin/Personal Space/WATCH、知识数据、D/L/G、Agent/Professional、Experience/API/Data/Persistence、身份安全、组件导航、既有M5能力继承及运行验证；横向采用“MHKA/合同、PDW、两者差异、差异处理方案”四个分析栏，另设领域/核查项定位列。
+- **新增待补证：** G02 HOME历史世界的六视角/27数据身份至既有L3/L4/L5读模型/API映射；G03 WATCH作品世界的精选合集/关系发现至既有published pointer、WorkRevision、L5 read-model/API映射。两者标记G类证据待补，不预先判定技术缺失、不改变已签收产品方向。
+- **差异更新：** 当前登记11项：B01—B07七项技术承接缺口、DE01双组件范围冲突、G01移动端五项/六入口Owner裁决、G02/G03产品新增体验的服务映射待证。Owner已明确B01的F06产品身份及DE01双组件适用原则；O-B02-03—08仍待审核。
+- **唯一报告更新：** 阶段B总报告V1.1新增/重构§B0.2.1.1、§B0.2.4—§B0.2.10；报告更新提交 394b101581921f8093d75987f8b25ac9dcc2dea1，Blob SHA e0d4c4249b464237f55947706fb94e812de5d15b。
+- **CURRENT同步：** 当前状态改为B0.2矩阵重构完成、执行方自检通过/等待Owner审核；提交 5004ad9f5db7f7875002150fa2ba70635b57f663，Blob SHA ce815769b1c1309c3764559ea49f6dc9521eb035。
+- **AUTHORITY_INDEX同步：** 新增MAB-B0.2-OWNER-CLARIFICATION-01稳定决策索引；更新阶段B报告Blob SHA、矩阵导航及当前Owner待决边界；提交 1520ee4d96734b4af4a122461e59c725a6e778d8，Blob SHA a479e714ba88bd58574f36998cc5a3254ba9baed。
+- **自检结论：** B0.2_MATRIX_REBUILT / EXECUTOR_SELF_CHECK_PASS_WITH_BOUNDARIES / OWNER_REVIEW_REQUIRED。56项矩阵覆盖完整体系并保留MHKA/合同与PDW的层级；11项差异/待补证有来源、处理方向和边界；生产实现未被设计证据冒充；B0.3/B1均未启动。
+- **未修改/未执行：** 未修改PLAN、PDW正式成果、MHKA正文、九份专业合同正文、生产代码、DB/DDL、API运行、RLS、权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI或部署；未运行浏览器、DB/RLS、Agent/Provider、HTTP/E2E或部署验证。
+- **成果同步后main HEAD：** 1520ee4d96734b4af4a122461e59c725a6e778d8（报告、CURRENT、AUTHORITY_INDEX三项主成果/治理更新后的HEAD；progress过程记录随后追加）。
+- **最终停止点：** 提交Owner审核B0.2最终矩阵。Owner明确审核通过前不得启动B0.3或B1；G02/G03的服务映射待证继续保留，不得写成已实现。
+
