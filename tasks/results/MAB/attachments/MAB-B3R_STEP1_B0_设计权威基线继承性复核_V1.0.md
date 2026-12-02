@@ -75,13 +75,13 @@
 
 | 工作包 | 正式入口及当前版本 | 入口Blob SHA | 最终关闭/签收原文 | 唯一最终交付物 | 交付物Blob SHA | 核验状态 |
 |---|---|---|---|---|---|---|
-| PDW-00 | `PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md`，内容V0.9 | `07b72d3ec958c2b569450212c8c51a65f88c142d` | §10.21；Owner 2026-11-28签收 | `prototypes/PDW-00_全平台统一体验底座可操作原型.html` | `4bb03f7365d5e1d5ff8aa536dbb3d44820c0fec9` | CLOSED / OWNER_APPROVED |
-| PDW-01 | `PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md`，V1.5 | `5e9fc3d0cf07734751d689bb90d54283a62da588` | §27.4 | `prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html` | `77738a04b25a8364194adddf17a571eaefe88ce3` | CLOSED / OWNER_APPROVED |
-| PDW-02 | `PDW-02_Studio工作空间重构正式入口_V0.1.md`，V1.1 | `d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7` | §31.7 | `prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html` | `3034b6964a0c03da6c737ab2dbff96793e5a963a` | CLOSED / OWNER_APPROVED |
-| PDW-03 | `PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md` | `f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | §17.21.4 | `prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html` | `011c60885544429c822c7e52d212a1feeb2087f9` | CLOSED / OWNER_APPROVED |
-| PDW-04 | `PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`，V0.1 | `841610e20373b23a7762ec84bdbd3e26e6ea4a0e` | §21.2；R5_OWNER_ACCEPTED，R7关闭 | `prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html` | `1479f99adb2ef4eb880804d30a13a026b1b309c5` | CLOSED / SELF_CHECK_PASS；R5 Owner签收 |
-| PDW-05 | `PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`，V0.8 | `13a0781652de2763830bc5fda5a5f9c67d8faddb` | §13 | `prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html` | `da0fe228dea58b0cd1b6a89664491666a08e49c5` | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS |
-| PDW-06 | `PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`，V1.0 | `b399e034f095a74177c6833892ba9b67b47631cd` | §7；R4签收记录见§5 | `prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | `aa2a31a6238d42d793a75d6bb1fdffce8104e00a` | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS |
+| PDW-00 | `PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md`，内容V0.9 | `07b72d3ec958c2b569450212c8c51a65f88c142d` | §10.21；Owner 2026-11-28签收 | `tasks/implementation/PDW/prototypes/PDW-00_全平台统一体验底座可操作原型.html` | `4bb03f7365d5e1d5ff8aa536dbb3d44820c0fec9` | CLOSED / OWNER_APPROVED |
+| PDW-01 | `PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md`，V1.5 | `5e9fc3d0cf07734751d689bb90d54283a62da588` | §27.4 | `tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html` | `77738a04b25a8364194adddf17a571eaefe88ce3` | CLOSED / OWNER_APPROVED |
+| PDW-02 | `PDW-02_Studio工作空间重构正式入口_V0.1.md`，V1.1 | `d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7` | §31.7 | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html` | `3034b6964a0c03da6c737ab2dbff96793e5a963a` | CLOSED / OWNER_APPROVED |
+| PDW-03 | `PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md` | `f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | §17.21.4 | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html` | `011c60885544429c822c7e52d212a1feeb2087f9` | CLOSED / OWNER_APPROVED |
+| PDW-04 | `PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`，V0.1 | `841610e20373b23a7762ec84bdbd3e26e6ea4a0e` | §21.2；R5_OWNER_ACCEPTED，R7关闭 | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html` | `1479f99adb2ef4eb880804d30a13a026b1b309c5` | CLOSED / SELF_CHECK_PASS；R5 Owner签收 |
+| PDW-05 | `PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`，V0.8 | `13a0781652de2763830bc5fda5a5f9c67d8faddb` | §13 | `tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html` | `da0fe228dea58b0cd1b6a89664491666a08e49c5` | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS |
+| PDW-06 | `PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`，V1.0 | `b399e034f095a74177c6833892ba9b67b47631cd` | §7；R4签收记录见§5 | `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | `aa2a31a6238d42d793a75d6bb1fdffce8104e00a` | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS |
 
 **状态标签差异说明：** PDW-04正式入口的最终关闭状态使用`SELF_CHECK_PASS`，R5章节明确为`R5_OWNER_ACCEPTED / R5_CLOSED`，Owner已签收唯一R5原型，R7完成并正式关闭。它与其他工作包使用`OWNER_APPROVED`的字段写法不同，但原始签收事实和关闭状态明确，不构成缺少Owner签收或未关闭。不得仅因状态字符串不完全相同而误判为待签收。
 
@@ -208,7 +208,7 @@
 
 ### 7.1 最终结论
 
-<badge>**B0继承性复核合格**</badge>
+**B0继承性复核合格**
 
 **正式状态：** `B0_INHERITANCE_PASS / BASELINE_COMPLETE_WITH_TRACEABILITY_SUPPLEMENT / OWNER_APPROVED_B0_RETAINED`
 
