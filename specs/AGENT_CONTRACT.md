@@ -1,4 +1,4 @@
-# MoHen Agent Contract V2.1
+# MoHen Agent Contract V2.2
 
 **Status:** TARGET_NOT_APPLIED · Phase F retained as historical roadmap label
 **Authority:** MHKA-00 / MHKA-03 / MHKA-04 / MHKA-05
@@ -145,3 +145,14 @@ L7 → L2
 ```
 
 Feedback 是新的文化资料线索，不是既成事实。
+
+
+# 7｜B0.3全局Agent上下文投影与工作面连续协作
+
+Agent是全局唯一的情境感知、人文发现与智能创作伙伴，不按工作面拆分为六个独立Agent。当前工作面、对象、用户意图、任务状态和授权范围改变其情境重点，但不改变Agent自身唯一身份。
+
+Agent Runtime只接收由Experience Contract定义的ContextEnvelope经过权限过滤后的Agent Context Projection。投影至少包含当前surface、typed object@revision、task/project refs（适用时）、intent、purpose/scope、return anchor、有效期和失效标记；仅传递完成当前受托任务所需的最小内容，不默认传完整聊天历史或跨用户数据。投影不是授权凭据，任何工具/数据读取仍须重新按SECURITY_ACCESS与对应知识权利/资格合同校验。
+
+Agent输出仍限于ExperienceAction、AgentMessage、Proposal和ContextPatch；不得直接改写ContextEnvelope语义真源、TaskReceipt、专业ExecutionReceipt、Checkpoint、知识Truth、作品修订或治理决定。Agent建议与执行状态分离；任务回执由Experience维护，方法执行回执由专业能力合同维护。无回执、超时或未知提交结果不得表达为完成。
+
+墨痕在HOME承担发现引导，在EXP承担探索导演/解释与连续追问，在Studio承担委托研究/创作协作，在WATCH承担低干扰作品理解/依据说明/相关发现，在Personal Space承担个人兴趣与恢复建议，在Admin承担治理信息解释和有权操作的受控协作。Admin动作必须经过独立角色/Grant及必要的人类确认；Agent不得成为Owner、Operator、Reviewer或Gate签发者。
