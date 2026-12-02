@@ -1446,3 +1446,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **最终回读与一致性自检（2026-12-02）：** 五份目标文件均从GitHub `main`重新读取。历史README、历史manifest、历史平台交接记录均存在明确历史效力声明，原有正文/旧路径/旧SHA保留；manifest新增PLAN、AGENTS、CURRENT相对链接逐一核对正确；当前平台交接页已列出PDW-06并链接正式入口、R4唯一原型及R4/R5报告，明确PDW签收不等于运行/生产验收，当前施工前沿指向B3-R；progress追加记录包含全部相关提交回执和资料库不变更边界。**五份文件回读及交叉引用自检：PASS。**
 - **最终文件Blob：** 历史README `3db28fd1116db171fb9cedeaa5f59c74eed39b23`；历史manifest `28b4fb1897f7a5f8c38feb384d78230f20ed4b3d`；历史平台交接记录 `ee39043099b1c78bfbc8fa7b962a962c17a8d40e`；当前平台交接页 `7c43a51aab9a157e9c0c2248e550eafa1d981ee4`。本条追加前progress Blob为`61b557debd1a4197826353bac5e6869fe8405d85`，本条随本次main提交。
 - **最终状态：** `GITHUB_MAIN_DOC_GOVERNANCE_CORRECTED / FIVE_FILE_READBACK_PASS / CHATGPT_LIBRARY_UNCHANGED / B3-R_REMAINS_NEXT / STAGE_C_NOT_AUTHORIZED`。
+
+
+## 2026-12-02｜PDW递进设计成果与最终原型权威关系纠偏（PLAN V1.37）
+
+- **核查起点：** 起始main HEAD：`c1a93899834358b5804b652e3fc4aa4c6f9146a9`。重新读取PLAN V1.36、AGENTS、CURRENT、progress、ENGINEERING_HANDOFF_CURRENT、PDW-06正式入口、R4/R5报告、阶段B唯一成果权威总报告V1.1、B3初版施工图册V1.0及PDW原型目录。未依据历史摘要直接写入。
+- **问题与根因：** PLAN虽已列出PDW-00—PDW-06，但PDW-06作为PDW-05推进过程中后续增补的WATCH工作包，其历史纳入事实未被明确记录；PDW-00—PDW-06的递进式HTML原型演进关系也未在PLAN中形成强制规则。PDW-06完成后，R4交付报告中的`OWNER_REVIEW_REQUIRED`阶段快照仍可能被误读为当前状态；PDW-06入口的R4 Blob SHA还存在误录。上述问题使唯一最终原型、前序原型历史参考身份、专项责任成果和当前关闭状态存在误读风险。
+- **Owner补充事实纳入：** 明确PDW-06不是最初规划即存在的工作包，而是在PDW-05推进过程中后续增补；增补后正式纳入PDW唯一顺序，位于PDW-05之后。保留早期计划的历史身份，不倒改早期记录。
+- **设计与原型权威纠偏：** PDW-00—PDW-06定义为一条递进设计成果链；HTML原型随阶段继承、叠加、校准和深化。PDW-00—PDW-05阶段原型只作阶段参考、演进理解和溯源，不构成当前并列全平台原型。PDW-06 R4 HTML是唯一当前完整全平台整合原型；PDW-05 V1.1仅是R4直接历史父原型。七个工作包各自最新正式签收成果仍承担专项规则、行为/数据/权限边界、工程映射、依赖、HOLD/DEFER和验收责任。
+- **PDW-06状态纠偏：** R4报告V0.2明确其`OWNER_REVIEW_REQUIRED`仅是R4交付时点快照；R5报告V0.2追加递进设计与原型权威补充，不改变Owner签收及PDW-06关闭事实。PDW-06正式入口升级V0.9，引用PLAN V1.37，并明确两层权威和原型递进关系。
+- **实体SHA核验与纠错：** R4 HTML当前main Blob SHA核验为`aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。发现PDW-06正式入口原记SHA有误，已修正；最终入口Blob SHA为`af3a35324ba0b9f3c6fbe413da0e9851040a33ca`。R4交付报告Blob SHA：`552a55cb689955ec2b1f84bd2c4144391fccecbf`；R5收口报告Blob SHA：`6b3451b5ce1e4d388a754fb833f9d4c2f28759ba`。
+- **PLAN及配套文件修订：** PLAN升级V1.37；阶段B唯一成果权威总报告V1.1补充PDW-06历史纳入和原型递进规则并更新入口/报告Blob索引；B3初版施工图册V1.0同步当前PLAN版本及R4唯一基线说明；AGENTS、CURRENT和ENGINEERING_HANDOFF_CURRENT同步七包递进关系、PDW-06增补历史及R4唯一全平台原型规则。
+- **提交回执：** PLAN `711587f6c47b7576e1467aa379cbe7b0902d3efe`；PDW-06入口初次修订 `b91f7da51267aba3cd3179580027d6ec1b07269f`，R4 SHA及日期纠错 `8e9aac34edd5aaa985cb5cdc3b171b936a136261`；R4报告 `18ffd0282f9f75c38fbedbb3308151c5d726b3c1`；R5报告 `9609efc139ab4c195fd09111d81b85a59965c0b4`；阶段B总报告V1.1首次同步 `ac18d5dcc7a01e6eef2d2a231d513cdaece6ab0b`，入口SHA最终同步 `07fe3eab773f838e89edc7483d2b5b75a08ee7c3`；B3初版施工图册 `da84b0f0c50cb022fe9ac62cd940ad749703c1cc`；AGENTS `c202d1371cc709f2f193a63a7a0b60084c58c5f5`；CURRENT `043bbc819b8163576a4401bfff3c7175085046d0`；ENGINEERING_HANDOFF_CURRENT `6bb15355a23a563a8218eea449bf7811707d2f28`。
+- **最终Blob索引：** PLAN `8a7e7e2de8251a30e2cf2863322168ff2701f989`；PDW-06入口 `af3a35324ba0b9f3c6fbe413da0e9851040a33ca`；R4报告 `552a55cb689955ec2b1f84bd2c4144391fccecbf`；R5报告 `6b3451b5ce1e4d388a754fb833f9d4c2f28759ba`；阶段B总报告V1.1 `2ea08128db9465282ffdef3066c66c60fae3c63e`；B3初版施工图册V1.0 `eccff8359281ffc2b445f6804250c3931034b8a8`；AGENTS `9e26afec9ca42a2911e842961c1db98cd3853115`；CURRENT `0191d58c59c9dcdb6df0481a1ec21a00bf0dc1b5`；ENGINEERING_HANDOFF_CURRENT `704f7dbc6bd375cc7c9916b3a8a26a7dcd19ec91`。
+- **执行边界：** 只修改施工计划、设计入口/交付报告、阶段B治理报告、B3初版图册及状态/交接/进度文档。未修改PDW任何HTML原型实体（包括R4最终HTML）、生产源码、API、数据库、Schema、迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。未重新执行B0/B1/B2；未启动B3-R；未修订B3施工图具体方案；未启动B4/B5或阶段C；阶段C仍未授权。
+- **自检范围：** 计划中的PDW-06旧待审状态已移除当前效力并被明确标记为历史快照；七包顺序、PDW-06后续增补历史、原型递进关系、R4唯一全平台原型、PDW-05 V1.1直接父原型身份、七份专项责任成果、PDW-06关闭状态和B3-R下一任务均已同步。所有引用Blob SHA已记录，最终整体自检结果以本记录之后的远端main全量目标文件回读为准。
