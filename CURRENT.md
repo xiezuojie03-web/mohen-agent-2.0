@@ -76,6 +76,8 @@
 
 ## 4. 阶段B当前状态与下一步唯一任务
 
+**本轮治理修订状态：** PLAN_V1.35_UPDATED / GOVERNANCE_DOCS_SYNCED / SELF_CHECK_PASS；该状态仅表示计划与配套文档同步自检通过，不表示B3-R已启动或阶段B准出。
+
 **当前阶段：** B0_COMPLETE / B1_COMPLETE / B2_COMPLETE / B3_INITIAL_COMPLETE / B3-R_NOT_STARTED / B3_FINAL_NOT_STARTED / B4_BLOCKED_PENDING_FINAL_B3 / B5_NOT_STARTED / STAGE_C_NOT_AUTHORIZED。
 
 - **B0：** 已完成并获Owner确认；须在B3-R中按五层设计权威模型继承性复核。
