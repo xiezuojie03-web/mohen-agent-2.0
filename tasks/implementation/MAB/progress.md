@@ -1773,3 +1773,26 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **AUTHORITY_INDEX.md：** 将B1任务路线合并为唯一条目，删除重复/过时B1输入描述；明确原38项Mapping继承、PDW唯一设计初稿交付包、B0.3最新MHKA/合同、B0.2差异定点输入、工程证据读取边界、G02/G03/API-081/Personal Space/PDW03-H13重点，以及不修改生产工程、不重复B0.2、不做全仓扫描；同步旧PLAN V1.44引用至V1.45。提交：`0375aff37a368ed1f5c64f5dfdef6bf13c4ca390`；Blob：`b211c7bc3b00c7d5d08807003afc3b7bfb13b2d4`。
 - **执行边界：** PLAN V1.45未修改；CURRENT原有B1 READY_FOR_START状态与本次修复一致；PDW签收成果、MHKA/专业合同正文、生产代码/API/DB/RLS/权限/Agent Runtime/CI/部署均未修改。
 - **自检：** 已回读AGENTS、AUTHORITY_INDEX、阶段B总报告V1.1及B0.2专属报告；确认AGENTS指向PLAN V1.45/B1，AUTHORITY_INDEX仅保留一条B1路线，清除旧V1.44引用，B0.2报告SHA更新为当前main实际Blob；B1输入不再依赖PDW历史过程文件，生产修改与B2裁决均明确禁止。自检PASS；未运行CI/浏览器/生产验证（本次仅为文档治理修复）。
+
+
+## 2026-12-02｜MAB阶段B B1设计—工程逐项映射继承性复核完成
+
+- **任务状态：** B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY。
+- **执行基线：** 仓库xiezuojie03-web/mohen-agent-2.0，唯一分支main；B1起始HEAD cd2c5f66ba7a98341aad67f53712bdc98d8f89b9；起始main tree c824a81eacd8ba03df12ccb2fc3f79cd6c251fbf；PLAN V1.45 Blob 2883ba5d322cf73d7456c2d4148446c46c7fd799。
+- **启动准入：** 完整读取AGENTS、PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL；读取CURRENT顶部和活动任务块；确认B0已正式准出、B1为Owner明确启动的唯一下一任务、阶段C未授权。PLAN §7.1 B1仍有WAITING_B0状态文字和V1.0证据索引旧引用；实际B0前置已满足，AUTHORITY_INDEX/CURRENT/Owner启动指令一致指向B1，V1.1是当前唯一总报告且保留附录A，故按当前V1.1执行并登记该治理文字差异，未修改PLAN。
+- **起始HEAD差异核验：** 从B0.3完成基线2925a80fc5409d8b4947f104c7f5c9f764b3e96a比较至起始HEAD cd2c5f66ba7a98341aad67f53712bdc98d8f89b9，ahead 7；仅AGENTS.md、AUTHORITY_INDEX.md、progress.md有变更，无生产源码、测试、迁移、PDW或专业合同变更。B0.3实际修订的MHKA-02及八份合同仍按当前main SHA读取。
+- **唯一设计输入：** PDW唯一设计初稿交付包总索引正文V1.1 Blob 1d84be4b551019437d9f7ce8e2dd864cc8f4f64e；R4 HTML Blob aa2a31a6238d42d793a75d6bb1fdffce8104e00a；七份V1.1专项规范均按AUTHORITY_INDEX §5读取。未读取PDW-00—06历史过程报告、旧原型或旧CURRENT。
+- **B0输入：** B0.2专属报告V1.0 Blob 0b3648d1af69c78863795cb373e5971b57ab1b16；仅定点读取B0.3差异处理索引和B1待核事项。MHKA-00—05及B0.3修订MHKA-02、八份专业合同均按当前main读取。原B3-R矩阵Blob 4c04778c1e072a2f904b2cec3cdd004c981db346，仅定点读取F06/PDW03-H13。
+- **Mapping复核：** 原38个稳定Mapping ID逐项复核，全部保留，无删除、合并或重编号。每项完成12项强制核验（压缩为10个记录域），补充设计来源/专项责任、用户旅程、对象/真源、UI状态、MHKA/合同、API/事件/服务、Owner/Project/权限、Agent、跨面交接、异常/撤权/恢复、验收和证据字段。总体状态：部分实现22项、未实现12项、证据不足4项；无整体已实现或不适用项。
+- **G02/HOME：** R4内嵌27条稳定数据身份；六视角为江河与城市、器物与生活、文明与遗迹、文字与思想、艺术与人物、交流与远行；“漫游全部”是总览。分组为4条具名馆藏目录设计样例、2条未审查外链、1条研究夹具、20条未绑定来源主题。当前L5六类读模型行数为19/44/46/63/9/132；G5 visual_stage当前0条；27个ID在projection_key/seed_key/path_key精确匹配0；Bridge只消费四类读模型且surfaces未传topicKey。结论：读模型基础存在，但HOME六视角/27夹具未接入生产Feed。
+- **G03/WATCH：** 当前published_pointers 6行、publication.work_revisions 24行、studio.work_revisions 5行、publication_snapshots 3行、editorial_decisions 5行；watch G5当前有1条world_projection及1条story_seed资格。API-025/026具目录/详情基础；API-029 related仅从合格目录取前六项，不等于策展或语义关系发现。结论：部分目录/消费能力成立，策展精选与关系发现未证。
+- **B07/API-081：** 当前Route调用listPublished而非listWatchEligible/requireCurrentWorkConsumerQualification；Route使用owner_user_id/revision_id，但真实public.watch_sessions只有work_id、playhead、updated_at三列，当前2行；RLS=true但0策略。数据库迁移账本最新版本20261120045054、共46条，202611020900_kad1_watch_revision_isolation未应用。确认ENGINEERING_HOLD；不得猜测归属两条旧记录。
+- **Personal Space：** API目录/当前main代码搜索及真实数据库表名检索未发现等价个人领域Route/Repository/Service/表。auth/me、session/me、register只属身份/账户；control.d00_execution_grant_journal、d01—d05_resume_grant_journal和mab_backup.m1_grants_20261102不等价Personal Resume/PersonalDataGrant。结论：A—H仍是目标合同，生产领域能力未实现。
+- **PDW03-H13：** 原B3-R矩阵F06要求关系证据边具稳定source/evidence身份、两端typed refs、revision及provenance ownership。当前relation detail Route返回423 fail-closed；Bridge仅输出关系摘要，未证明逐边校验。归入原X-01/X-02，不新建Mapping。
+- **实时安全证据：** 当前PG有10张业务表RLS关闭：control.artifact_content_columns；publication.editorial_decisions、publication.publication_schedules、publication.publication_snapshots、publication.withdrawals；studio.director_plans、studio.execution_control_events、studio.execution_controls、studio.submission_snapshots、studio.work_revisions。另public.watch_sessions与public.explore_sessions均RLS开启但未发现策略；studio.projects有Owner策略，不能推定子表继承保护。仅执行Supabase只读Catalog/Schema/行数/RLS/迁移查询，无DDL、数据或策略写入。
+- **测试与运行边界：** 定点读取read-model-qualification、cultural-world-projection、WATCH revalidation、watch-studio-content、publication-watch-schema-fallback、db-security、admin-authorization、publication-atomic等测试源码；本轮全部NOT_RUN。GitHub combined status对起始HEAD无status contexts，不表述为CI通过或失败。浏览器、HTTP/E2E、隔离PG、Agent/Provider及生产运行均NOT_RUN/NOT_VERIFIED。
+- **执行边界：** 未修改生产代码、API、前端、DDL、Schema、迁移、数据、RLS、权限、Agent Runtime/Provider、D/L/G、Gate、Registry、Runner、CI或部署；未修改PDW签收成果、MHKA和专业合同；未启动B2或阶段C；未新建B1专属报告或第二套Mapping。
+- **唯一成果：** 阶段B总报告V1.1已更新原38项Mapping及证据字段，Blob SHA abbc8a5980ec3404ac70c0cdfb8c107a60549899。AUTHORITY_INDEX Blob SHA a05cd7a026a80982a802622ac5aebb7bfa800631；CURRENT Blob SHA 4d76139478daabb7e0b6b22322f2d420bdfa59bc。
+- **提交记录：** B1主成果提交0f28ddf1fc51e52a4c1e6d8f3c694a1a33947d4f；核验维度/状态摘要同步提交6a694e078ab073adcd0bd45d649bf834037ac3df；progress本轮追加提交由GitHub main最终回读确认。
+- **执行方自检：** 38/38映射、设计/架构/合同追溯、代码路径/SHA、实现状态、跨面旅程、重点事项、稳定问题ID/责任、测试状态和范围边界均完成自检。结论PASS_WITH_LIMITATIONS；B2准入条件满足。
+- **下一步：** B2｜差异裁决、工程实施分类与授权边界继承性复核。B2只更新原38项Mapping，不修改生产工程；阶段C仍NOT_AUTHORIZED。
