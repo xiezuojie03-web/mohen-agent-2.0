@@ -1429,3 +1429,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **最终回读与一致性自检补记（2026-12-02）：** 已回读PLAN V1.36、AGENTS、CURRENT、阶段B总报告V1.1、B3附属施工图册V1.0、MAB-ENG-01历史增量交接书及本progress。确认PLAN B3-R输入不再依赖Library任务书；AGENTS权威链不再包含MAB-ENG-01独立层级；总报告记录本次校正；CURRENT指向PLAN V1.36；B3图册仍明确是初版且同步引用PLAN V1.36；历史交接书明确其2026-11-02快照身份，旧开工指令不可直接执行。阶段顺序、B3-R下一任务和阶段C未授权状态未改变。文档交叉一致性自检PASS；本次未改生产工程。
+
+ 
+## 2026-12-02｜GitHub历史文件效力边界与当前交接入口校正
+
+- **执行范围与起点：** 本轮仅针对GitHub仓库`main`中的文件修正；起始HEAD为`7dbcb0317a012f2e3aa57427a803f81081ac839a`。ChatGPT资料库文件全部作为历史存档，本轮未读取、修改、搬迁、删除或同步任何资料库文件。
+- **核查原则：** 当前正式文件、有效版本、施工计划和过程证据以GitHub `main`为唯一权威位置。PLAN规定施工顺序、准入/准出；根目录AGENTS规定仓库级权威路由；CURRENT反映当前状态；progress保留追加式历史回执。历史包内文件、外部路径、旧SHA和旧状态不得形成第二套现行入口或授权。
+- **历史文件修正：** 为`tasks/implementation/MAB/inputs/mab-package-20261102/00_README_交接指引.md`补充2026-11-02历史交接指引身份及效力声明，明确包内`repo_target/AGENTS.md`、manifest、base SHA、任务顺序仅供追溯；为`tasks/implementation/MAB/inputs/mab-package-20261102/manifest/MAB_墨痕新架构设计基线_总索引与准出控制_现行.md`补充历史设计快照声明，明确文件名中的“现行”是历史命名，资料库路径、外部任务书路径、旧SHA、旧状态及旧指令不构成当前权威；为`tasks/implementation/MAB/PLATFORM_HANDOFF_20261103.md`补充历史平台交接声明，明确其任务顺序、PDW范围、CI/数据库/部署状态、权限与授权描述均为2026-11-03历史记录。三份文件原始正文、历史路径、SHA和证据均保留。
+- **当前交接入口修正：** 更新`tasks/implementation/MAB/ENGINEERING_HANDOFF_CURRENT.md`，将PDW读取顺序补齐PDW-06；记录PDW-00—PDW-06截至2026-12-02均已正式关闭并获Owner签收；链接PDW-06正式入口、R4唯一全平台原型及R4/R5收口报告，并明确设计签收不等于运行/生产验收；当前MAB施工前沿指向PLAN §7.1的B3-R，实际状态仍以CURRENT/PLAN为准。
+- **写入回执：** 历史README提交`65694520c3c0621733a68945527d16941a8d5923`；历史manifest提交`e95623fd529ca86656668d0fe29411cad0dc82bb`；历史平台交接记录提交`33f21814a756b53c4591cd9b7f272ee453090f83`；当前平台交接页提交`64c8393582d2dbee5be2cf1e101b0c82a874b2b2`。本progress追加提交后补齐本行记录所需的最终SHA。
+- **执行边界：** 未修改PLAN、AGENTS、CURRENT、阶段B总报告、B3施工图册、任何生产源码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D-L-G/Gate/Registry/Runner/CI/部署或生产运行状态；未改变B0→B1→B2→B3-R→B3→B4→B5顺序，不启动B3-R实际审查，不授权阶段C。
+- **自检状态：** 待本轮五份文件最终回读、链接路径与历史声明核验后确认；未提前标记SELF_CHECK_PASS。
