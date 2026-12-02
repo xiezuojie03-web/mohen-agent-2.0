@@ -1594,3 +1594,9 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **最终一致性补正：** 收尾回读发现AGENTS顶部历史规则段仍残留“B3-R必须先……”旧执行指令，与PLAN V1.43不一致。已立即修正为B0核验七包签收成果并继承原审查证据、B1—B3依次复核Mapping/分类/施工图。AGENTS最终Blob SHA：`7259e1360727cf604a06c92062c73acf6cae3452`；修正提交：`07acc4880a21e681cfde79bc412e1f3bc1c6f648`。
+
+
+- **最终回读与一致性自检（2026-12-02）：** 从main重新读取AGENTS、PLAN V1.43、AUTHORITY_INDEX、CURRENT、阶段B总报告V1.1、B3施工图册V1.0及progress。确认阶段B现行顺序均为B0→B1→B2→B3→B4→B5；CURRENT唯一下一动作是B0；AGENTS不再保留B3-R作为当前任务指令；AUTHORITY_INDEX不再存在B3-R独立任务输入路线；报告和B3初版图册均标记ISSUED_PENDING_REVIEW；原B3-R矩阵/基础核验记录均被明确标记为历史继承输入；阶段C保持NOT_AUTHORIZED。历史B3-R字样仅保留在版本沿革、历史审查记录和明确的继承说明中，不构成现行阶段门。
+- **最终文件Blob：** PLAN `782a82674cc7fc3a14fffda5e3b8dcbd989bbf21`；AGENTS `7259e1360727cf604a06c92062c73acf6cae3452`；AUTHORITY_INDEX `bc0de75418a8e77a6751c129d5ec8c8167525cba`；CURRENT `75fe588335b2bcc0fb1388b81009534c5ecd3469`；阶段B总报告 `7815144972533251ea9dc46f493882851ee4446b`；B3施工图册 `9f2302c644d79124c417726b61ea0c660df5a10b`。本次progress在最终回读时Blob SHA为`2c7089a15f4df4846071bc66fc3cb023d39c6474`。
+- **自检结论：** 计划/治理入口/状态镜像/成果状态之间的现行顺序与任务归属一致；未发现仍将B3-R作为当前阶段或B3准入前置的活动指令。历史文件未删除，历史签收事实未改写。未执行B0实质审查或工程施工；阶段C未授权。
+- **回读起点main HEAD：** `4eeb3a6465d511945f4c85fa1570931027821ed7`。本条progress追加提交后，以GitHub main最终回读SHA为准。
