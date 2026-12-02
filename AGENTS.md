@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.43）；阶段B顺序为B0→B1→B2→B3→B4→B5，当前下一任务为B0；原B3-R独立阶段已取消，其审查责任已分配至B0—B3；B0/B1/B2/B3既有成果状态为ISSUED_PENDING_REVIEW；阶段C未授权。PDW-00—PDW-06均已正式关闭并完成Owner签收；PDW-06是在PDW-05推进过程中后续增补；PDW-00—PDW-06构成递进设计成果链，PDW-06 R4是唯一当前全平台整合HTML原型，七份专项成果继续承担各自责任。B3-R必须先逐包核验七份入口的最终签收回执与唯一最终成果，再依据Mapping、Owner裁决及缺口定向读取专项原文；Mapping不得成为唯一发现来源，具体规则见AUTHORITY_INDEX §3.1、§5。
+> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.43）；阶段B顺序为B0→B1→B2→B3→B4→B5，当前下一任务为B0；原B3-R独立阶段已取消，其审查责任已分配至B0—B3；B0/B1/B2/B3既有成果状态为ISSUED_PENDING_REVIEW；阶段C未授权。PDW-00—PDW-06均已正式关闭并完成Owner签收；PDW-06是在PDW-05推进过程中后续增补；PDW-00—PDW-06构成递进设计成果链，PDW-06 R4是唯一当前全平台整合HTML原型，七份专项成果继续承担各自责任。B0必须逐包核验PDW-00—06七份入口的最终签收回执与唯一最终成果，并继承原B3-R已形成的实质审查矩阵/基础核验记录；B1—B3依次复核Mapping、差异分类及施工图。Mapping不得成为发现专项遗漏的唯一来源，具体规则见AUTHORITY_INDEX §3.1、§5。
 
 ## 1. 权威分工
 
