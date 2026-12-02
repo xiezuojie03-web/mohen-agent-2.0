@@ -1740,3 +1740,27 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 自检：专属报告保留原B0.2章节全部内容；总报告不再包含56项矩阵/逐项差异；PLAN与治理标准明确B0.2/B0.3输入关系；AUTHORITY_INDEX和AGENTS可定位专属报告；CURRENT保持简明状态。
 - 未执行：未修改PDW、MHKA-00—05、九份专业合同正文、生产代码、API、数据库、权限、Agent Runtime或部署；未启动B0.3、B1及后续阶段；未改变Owner审核门。
 - 最终状态：B0.2_DEDICATED_REPORT_CREATED / MATRIX_AND_SOLUTIONS_PRESERVED / OWNER_REVIEW_REQUIRED / B0.3_NOT_STARTED。
+
+
+## 2026-12-02｜B0.3设计差异处理与架构、专业合同增量修订
+
+- **任务状态：** B0.3已完成；执行方自检SELF_CHECK_PASS_WITH_BOUNDARIES；B0整体按PLAN V1.45准出；B1为下一任务。阶段C仍NOT_AUTHORIZED。
+- **起始main HEAD：** 975a1fb745ac46a8ba4e0d47ef9000c500ab9e8e（B0.3首个文件提交的直接父提交，已由GitHub commit记录核验）。
+- **Owner批准依据：** B0.2唯一专属报告V1.0末尾《B0.2 Owner正式审核回执与B0.3授权》（提交f221faee87e6c029458f401ea9c8617d9b981cc0）；批准B01—B07、DE01、G01及执行方对B02—B07技术分工的专业判断；G02/G03工程Mapping转入B1。
+- **读取决策与权威输入：** AGENTS.md；PLAN V1.45；CURRENT；AUTHORITY_INDEX；TASK_EXECUTION_PROTOCOL；阶段B总报告V1.1；B0.2专属报告V1.0；MHKA-00—05中直接相关章节；九份专业合同中与B01—B07/DE01直接相关条款；PDW唯一设计初稿交付包中HOME、EXP、Admin、Personal Space、WATCH、全局底座V1.1技术规范的相关章节。未遍历PDW历史过程文件。
+- **实际修改文件：**
+  - governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md（F01—F06、双组件、导航、HOME/WATCH产品映射；最终Blob 4205b55d943ebe0369c271e760643b05e2e49e53）
+  - specs/EXPERIENCE_CONTRACT.md（EXP八对象/事件、ContextEnvelope/TaskReceipt；Blob 599b0572002ef2fae1344ed26f74c04a7f4d221c）
+  - specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md（F01—F06、双组件边界；Blob 2f92da3bbdce5ae98fdd53980eb719e1bca25afb）
+  - specs/SECURITY_ACCESS_CONTRACT.md（Principal/Account、产品等级、PersonalDataGrant、会话授权；Blob 8b5cbadf7b1f2bd64ad500dcfb215bcb59b6b77a）
+  - specs/API_TOOL_CONTRACT.md（Personal Space、EXP、Context/Task、Admin、API-081；Blob a515f32e9c217cd2fbb38e638b8aa2124a974625）
+  - specs/data-production/PERSISTENCE_BINDING_CONTRACT.md（A—H个人对象、EXP/Admin/WatchSession物理映射；Blob 63316f07e9c87c81d75a51967468cdf74b95d413）
+  - specs/AGENT_CONTRACT.md（全局Agent与Context Projection；Blob b1e135c383f428cd83394ecb6120e2761966f6cf）
+  - specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md（DelegationEnvelope/ExecutionReceipt/Checkpoint层级；Blob 1d7a3fdb46302a3c6607bc47ced424a6c1f347e3）
+  - specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md（Admin与Asset生命周期边界；Blob ea96bd0c5519e2f2dd0470f67daf841489ea44d7）
+- **未修改文件及理由：** DATA_CONTRACT继续唯一拥有L0—L5知识生产对象/资格语义，个人数据不属于其范围；MHKA-00/01/03/04/05现有上位职责无须改写，本轮通过MHKA-02和下位专业合同补齐承接。PDW签收基线不修改。
+- **差异处理：** B01、DE01、G01已解决；B02—B07设计合同已闭合，生产Schema/API/RLS/Runtime未实施；G02/G03完成架构/服务语义映射，逐项工程Mapping和真实服务等价性留B1。
+- **验证与自检：** 已回读九份变更正文及B0.2报告、阶段B总报告；检查六工作面身份、双组件适用范围、等级/权限分离、个人数据真源、EXP八对象与事件、Context/Task/ExecutionReceipt/Checkpoint层级、Admin决策/队列/审计、WatchSession隔离和跨合同引用。文档静态一致性自检PASS_WITH_BOUNDARIES。未执行Markdown lint/自动化CI、浏览器、HTTP、PG/Schema、RLS、Agent Runtime、Provider、D/L/G、Gate、Registry、Runner、部署或数据迁移；均记NOT_RUN/NOT_VERIFIED，不宣称生产PASS。
+- **治理同步：** B0.2专属报告追加Owner正式批准回执及差异处理结果索引；阶段B总报告V1.1追加§B0.11；AUTHORITY_INDEX/CURRENT同步B0准出与B1下一任务。
+- **本轮提交：** 以GitHub contents API逐文件顺序提交main；最后提交为本记录更新提交，最终main HEAD以本记录提交回读值为准。无分支、PR、force-push或生产部署。
+- **下一步：** 按PLAN V1.45及AUTHORITY_INDEX B1路线启动B1；优先逐项复核38项Mapping、G02/G03 HOME/WATCH读模型与服务映射及其真实main证据。B1不得把设计合同目标写成已实现。
