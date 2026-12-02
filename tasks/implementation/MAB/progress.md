@@ -1394,3 +1394,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **文档同步：** 同步更新阶段B唯一成果权威总报告V1.1的状态、B3初版身份和B3-R/B3/B4/B5/阶段C阶段门；更新原B3附属施工图册V1.0的入口/状态说明，不改具体施工方案；更新根CURRENT唯一当前断点；更新AGENTS过期PLAN版本/PDW-06状态/下一任务入口；progress追加本记录。未创建平行总报告、独立B3-R报告或临时ZIP。
 - **执行边界：** 本轮不启动B3-R实际审查，不启动B3施工图继承性修订，不启动B4/B5/阶段C；未修改生产代码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。
 - **当前状态：** PLAN_V1.35_UPDATED / GOVERNANCE_DOCS_SYNCED / B3-R_READY / SELF_CHECK_PENDING。本记录只登记文档修订事实，不宣称B3-R已执行或阶段B整体准出。
+
+### 2026-12-02｜V1.35文档一致性自检与正式收口
+
+- **PLAN自检：** 版本标记V1.35；阶段顺序B0→B1→B2→B3-R→B3→B4→B5；五层设计权威/工程依据模型完整；B3-R正式名称、位置、范围、B0/B1/B2递进审核、四类成果处理结果、必要修订和Owner裁决门完整；B3继承性复核38项Mapping并形成最终施工图；B4只接收最终B3；B5覆盖B3-R和最终B3；阶段C仍要求阶段B完整签署及独立授权。PASS。
+- **报告自检：** 阶段B唯一总报告仍为V1.1；未创建平行报告；首页状态、B3初版身份、B3-R/B3/B4/B5/阶段C衔接、附属图册索引及Blob SHA已同步。PASS。
+- **附件自检：** 原B3施工图册V1.0保留为初版材料；已更新PLAN V1.35入口、B3-R前置关系、非最终状态和历史停止点说明；具体38项施工图内容未改。PASS。
+- **状态镜像自检：** CURRENT只记录当前阶段、B3-R下一任务和未授权状态；AGENTS仅同步PLAN版本、PDW-06已关闭及B3-R入口，不承载第二套施工计划。PASS。
+- **输入核查边界：** 已读取六份MHKA章程、七份PDW正式入口、相关现行专业合同与MAB-ENG-01受控任务书V1.1。受控任务书为Library受控文件，路径见本记录前文；仓库内同编号增量交接说明不是受控任务书。专业合同中标注DESIGN_TARGET_NOT_APPLIED或RUNTIME_NOT_ATTESTED的内容仍按设计目标/运行未证明处理，没有升级为已实施。
+- **版本/历史保护：** PLAN V1.34历史修订记录已恢复为原始历史表述；V1.1原B3完成记录保留为初版历史事实，并在当前状态与附件索引中明确不代表V1.35下最终B3准出。V1.0历史总报告未修改。
+- **提交序列：** PLAN V1.35初次提交 a55972e84f4df67a6e4b34311ac441d629d39f0f；V1.1状态同步 80ee8d371110c28e44d490d779a5353d5e29d030；CURRENT同步 ed881e66897ecd67c201e65e8f4a042fca27c3b5；AGENTS同步 f8a031e510b980f6773a6ec6edeeec1ed1ee2905；progress初次同步 02dd9c64083cc71124494d4976df35714f973727；B3附件状态同步 c39d381510b4105a8affd2c10cdf62216f047d6a；PLAN历史说明校正 934be6c750eefbbeb1d5a288a12f7215feef7acb；V1.1附件索引校正 5116ea12f14bd9bd1af211592d49fa2250c27187；PLAN五层模型补齐 06c85e6e934b7868ea841baf75618e82eff4b7f8；CURRENT自检状态同步提交号见本记录所在提交。
+- **最终Blob核验：** PLAN ce995496d217982c38a5d3bb9a6077fa964e8118；阶段B总报告V1.1 5c2ee84e1433a1bcdf8642c12a99e4b1dd614e01；B3附件V1.0 d01f6aa407101b6ceeb0d1aa7b35d3a05c0bac79；CURRENT最终Blob以本记录提交后回读为准；AGENTS 4d0d69bdb97a4515edcfb0e86e6034666a7b3dea。
+- **最终结论：** 文档一致性自检PASS。生产代码、API、数据库、Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署和生产运行状态均未修改；B3-R实际审查、B3最终施工图修订、B4/B5及阶段C均未启动。
+- **当前状态：** PLAN_V1.35_UPDATED / GOVERNANCE_DOCS_SYNCED / SELF_CHECK_PASS / B3-R_READY / STAGE_C_NOT_AUTHORIZED。
