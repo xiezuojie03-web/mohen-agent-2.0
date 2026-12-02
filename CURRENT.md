@@ -24,7 +24,7 @@
 |---|---|
 | PDW-00—PDW-06 | 全部正式关闭并完成Owner签收；设计交接完成不等于工程运行验收 |
 | B0 | B0.1_OWNER_APPROVED；B0.2_OWNER_APPROVED；B0.3_SELF_CHECK_PASS_WITH_BOUNDARIES；B0_REVIEW_ACCEPTED。G02/G03工程Mapping转入B1 |
-| B1 | ISSUED_PENDING_REVIEW / WAITING_B0；继承复核原38项Mapping及工程证据 |
+| B1 | ISSUED_PENDING_REVIEW / READY_FOR_START；继承复核原38项Mapping及工程证据 |
 | B2 | ISSUED_PENDING_REVIEW / WAITING_B1；继承复核原38项差异分类、工程处理动作和授权边界 |
 | B3 | ISSUED_PENDING_REVIEW / WAITING_B0_B1_B2；继承复核并实际修订B3施工图册V1.0 |
 | B4 / B5 | NOT_STARTED；分别等待最终B3及前序阶段准出 |
@@ -45,5 +45,6 @@
 ## 4. 持续有效的工程限制
 
 - H-01—H-16、D-01—D-03及M5/个人数据安全相关HOLD，按各自正式责任和关闭条件继续有效；不得因文档治理调整而解除。
-- 本轮仅修订施工治理与状态入口，未修改生产工程，未运行浏览器、数据库/RLS、Agent/Provider、HTTP/E2E、CI或部署验证。
+- B0.3已修改MHKA-02及八份专业合同，并同步阶段报告、B0.2差异索引、AUTHORITY_INDEX、CURRENT和progress；未修改PDW签收基线及生产工程。
+- 未运行浏览器、数据库/RLS、Agent/Provider、HTTP/E2E、CI或部署验证。
 - 详细问题、证据、责任与关闭条件以阶段B总报告、对应专项成果及progress中的原始记录为准；CURRENT不复制这些内容。
