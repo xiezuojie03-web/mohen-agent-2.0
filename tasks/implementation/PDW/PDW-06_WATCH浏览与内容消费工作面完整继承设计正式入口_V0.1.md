@@ -1,7 +1,7 @@
 # 墨痕 PDW-06｜WATCH浏览与内容消费工作面完整继承设计正式入口
 
 版本：V0.9（PLAN V1.37同步版）  
-更新日期：2026-12-01  
+更新日期：2026-12-02  
 状态：CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS / IMPLEMENTATION_NOT_STARTED  
 **权威关系：** PLAN V1.37 §6为唯一施工权威；本入口仅提供PDW-06基线索引和执行说明，不独立改变任务顺序、阶段准入/准出、交付或关闭条件。若本入口与PLAN不一致，以PLAN为准，并须先修订同步后再执行。  
 仓库：xiezuojie03-web/mohen-agent-2.0  
@@ -19,7 +19,7 @@ M5继续负责作品/修订真源、Admin发布治理、媒资权利、消费资
 
 **第一层｜唯一全平台整合基线**
 - 唯一全平台整合原型：tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html。
-- Blob SHA：aa2a31a6238d42d793a75ab2db1fdce8104e00a。
+- Blob SHA：aa2a31a6238d42d793a75d6bb1fdffce8104e00a。
 - R4在PDW-05全平台整合父壳基础上继续整合WATCH，完整包含、继承并优化PDW-00全局体验底座；全局墨痕、导航、页尾、移动端承载、视觉表达及全部工作面共存关系，均以R4作为当前唯一整合表达基线。PDW-05 V1.1仅是原型递进链中的直接历史父版本，不再作为当前全平台主基线；PDW-00至PDW-05各阶段HTML均保留为相应阶段的演进快照、参考和溯源材料，不与R4并列；不得另将PDW-00或任何前序原型列为与R4并列的全平台基线。
 
 **第二层｜各工作包专项细节与独有责任**
