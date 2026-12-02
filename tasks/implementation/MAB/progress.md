@@ -1820,3 +1820,24 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **执行边界：** 只修改阶段B总报告及治理入口/状态/进度文件；未修改生产代码、前端/API、数据库DDL/Schema/迁移/数据/RLS、身份权限、Agent Runtime/Provider、D/L/G、Gate、Registry、Runner、CI或部署；未修改PDW签收文件、MHKA和专业合同；未启动阶段C。
 - **B2准出：** 未决事项已隔离；B3可以启动跨层一致性复核和施工图继承性修订，但HOLD/DEFER只能作为施工前置、禁止事项、待授权依赖或验收门，不得成为已授权施工指令。阶段C仍NOT_AUTHORIZED。
 - **下一任务：** B3｜跨层最终一致性复核与工程施工图册继承性修订交付，按PLAN V1.45及AUTHORITY_INDEX §5执行。
+
+## 2026-12-03｜MAB阶段B B3跨层最终一致性复核与工程施工图册继承性修订完成
+
+- **任务状态：** B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY / NON_AUTHORIZING。
+- **起始main HEAD：** `d687e2ec743f8177b4116ea83ae2322e2d9baf0e`。唯一分支main；唯一施工计划PLAN V1.45，Blob SHA `2883ba5d322cf73d7456c2d4148446c46c7fd799`；PLAN未修改。
+- **强制入口：** 完整读取AGENTS.md、PLAN V1.45、AUTHORITY_INDEX §5、TASK_EXECUTION_PROTOCOL.md及CURRENT顶部/当前活动任务块；按AUTHORITY_INDEX §5唯一B3路线读取B0/B1/B2/PDW/专业合同。
+- **B0/B1/B2继承：** B0.10/B0.11、MHKA-00—05、B0.2 Owner批准回执；B1.1—B1.9及原38项Mapping/E-01—E-65/全部HOLD；B2.1—B2.6，B2最终报告输入Blob SHA `98234d03880b15cbcc71c5d3f66b1c8dc34adf3d`。未重做B0/B1/B2，未重裁已通过事项。
+- **初版Blob差异核验：** 用户指定原始初版Blob `c1534f2f6202eaadb6afa6d862966efe730a2a76`；本轮main起始文件Blob `9f2302c644d79124c417726b61ea0c660df5a10b`。两者均786行，逐行差异仅4处状态/PLAN版本/历史阶段门说明；原38项Mapping和施工图主体一致。本轮从main实际文件继承并原位修订。
+- **唯一成果：** 原文档ID `MAB-B3-BLUEPRINT-01`、原路径 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，内容版本V1.1；最终Blob SHA `5a3a2dd5f290d026c8a5db190b7616af714f1f4c`；最终施工图册提交 `728f5862f54adba85ca57c9515d770c2a0bd9911`。未建立平行施工图册或第二套Mapping。
+- **38项Mapping：** 38/38全部保留、逐项复核，无新增/删除/合并/重编号；性质UI_ONLY=5、ADAPT_EXTEND=13、NEW_ENGINEERING=10、HOLD=10；动作KEEP=5、ADAPT=17、REPLACE=3、ADD=12、DEFER=1。每项均补齐设计来源、专业合同、当前工程事实、双轴裁决、数据/API/事件/权限边界、依赖/责任、验收/回归、失败/恢复/回滚、HOLD/DEFER解除条件及专业授权门。
+- **实际修订条目：** G-02/G-03、G-04/G-05；X-01/X-02/X-03；S-01—S-04关联边界；A-02/A-03/A-04；P-01/P-02/P-03；W-01/W-02/W-03；C-03/C-04/C-05/C-06；M5-01—M5-03；AUTH-01/AUTH-02；以及HOLD/DEFER、依赖、验收和38项唯一施工图责任登记。
+- **重点落地：** G-02 HOME六视角/27项设计数据/L5/G5合法读模型；G-03五项移动导航、账户/授权入口及页尾；G-04/G-05唯一Host与TaskReceipt/ExecutionReceipt/Checkpoint分层；PDW03-H13逐边source/evidence/typed refs/revision/provenance/资格权利校验；PDW05 U-006施工图目标映射改为product_level=creator/Creator（不修改R4）；Admin治理对象与独立Reviewer/Gate；PersonalDataGrant唯一语义Owner、默认DENY、A—H不等于八张表；WATCH PublishedPointer/WorkRevision、API-081/真实Schema/RLS/迁移/历史孤儿；M5唯一D/L/G/Gate/Registry/Runner及双主体Agent边界。
+- **HOLD/DEFER完整继承：** H-01—H-16、D-01—D-03全部保留；10张业务表RLS关闭；watch_sessions RLS开启但0策略；explore_sessions RLS开启但无policy；API-081 Route与真实Schema不一致；两条历史WatchSession记录为LEGACY_UNATTRIBUTED且不得猜测归属；EXP Operator跨Owner风险；PersonalDataGrant默认DENY；Owner/独立Reviewer/Gate职责分离。
+- **未修改/未执行：** 未修改生产代码、前端、API、DDL、Schema、迁移、数据、RLS、身份权限、Grant、Agent Runtime/Provider、D/L/G、Gate、Registry、Runner、CI、部署或发布；未修改PDW签收成果、MHKA或八份专业合同；未启动阶段C。浏览器、多视口、键盘/读屏/触屏、HTTP/E2E、真实PG/RLS写入、Agent/Provider、CI和部署均NOT_RUN/NOT_VERIFIED。
+- **阶段B总报告同步：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`，最终Blob SHA `6428f6997c3103ffee303deeec882cf6402d6e36`；提交 `1e827a7650ba18d37917512676b6a3bf415c8632`。更新B3最终结果/B4_READY及现行B0—B5状态镜像；历史宏观章节改标历史基线；权威摘要更新PLAN V1.45。
+- **AUTHORITY_INDEX同步：** 最终Blob SHA `7278d02baaadd06b85e3f51e42b160192fe85414`；提交 `3317e12cee95564d329d03db8fec4daca3c7fcaf`。更新B3最终状态、唯一施工图册SHA、B4准入、阶段B报告SHA和B3稳定决策ID；原B3初版降为历史记录。
+- **CURRENT同步：** 最终Blob SHA `ec52c2634577cfe47355675649220bbbd5e7c6cd`；提交 `ec256de4066262857ae63a0507d5f90ed0c28de5`。B3标记完成，B4为唯一下一任务，HOLD/NOT_RUN及阶段C未授权如实保留。
+- **AGENTS同步：** 最终Blob SHA `95b34530cebbdf87cffa52e861dc4641b528aea6`；提交 `4977349d37ababd7ead7844580f27764fff399df`。仓库级当前任务指针由B3更新为B4。
+- **自检：** 38项ID数量/唯一性/逐项字段检查通过；HOLD/DEFER与Owner/专业授权门检查通过；B3文档、总报告、索引、CURRENT、AGENTS版本/SHA回读一致。B3自检PASS_WITH_LIMITATIONS；运行验证保持NOT_RUN/NOT_VERIFIED。
+- **下一任务：** B4｜批次、依赖与R-01—R-13回归整合，READY_FOR_START；本记录追加完成后回读main最终HEAD。B4不得启动阶段C或视为生产施工授权。
+
