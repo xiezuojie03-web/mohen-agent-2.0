@@ -8,6 +8,7 @@
 - **权威来源与任务输入导航：** [AUTHORITY_INDEX](tasks/implementation/MAB/AUTHORITY_INDEX.md)。
 - **任务读取、执行与证据标准：** [TASK_EXECUTION_PROTOCOL](tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md)。
 - **阶段B成果权威总报告：** [阶段B总报告V1.1](tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md)。
+- **PDW唯一设计初稿交付包：** [总索引与使用说明V1.0](tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md)；唯一全平台HTML仍为PDW-06 R4原实体，七份技术规范按功能归档。
 - **原B3-R实质性审查矩阵：** [历史审查矩阵V1.0](tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md)；作为原B3-R已形成的分析证据及本轮B0待继承输入，原记录中的Owner待裁决事项须在本轮B0重新核实，不再作为独立阶段状态。
 - **原B3-R基础核验附件：** [历史基础核验V1.0](tasks/results/MAB/attachments/MAB-B3R_STEP1_B0_设计权威基线继承性复核_V1.0.md)；仅证明基础身份/版本/层级及证据可追溯性核验。
 - **过程与历史证据：** [progress.md](tasks/implementation/MAB/progress.md)，仅按需回查相关任务记录。
@@ -37,7 +38,7 @@
 - Owner审核通过前：不得将B0.1标记为正式准出；不得启动B0.2、B0.3或B1。
 - Owner审核通过后，才可依据PLAN V1.44另行启动B0.2；B0.3仍须等待B0.2方案获得Owner明确批准。
 
-本轮已核验PDW-00—PDW-06正式关闭/签收成果及PDW-06 R4完整HTML实体。未审核MHKA或专业合同实质内容，未执行B0.2/B0.3，也未修改任何已签收PDW成果或生产工程。
+本轮已核验PDW-00—PDW-06正式关闭/签收成果及PDW-06 R4完整HTML实体；已建立PDW唯一设计初稿交付包并更新权威索引。交付包整理不改变B0.1的Owner审核门。未审核MHKA或专业合同实质内容，未执行B0.2/B0.3，也未修改任何已签收PDW成果或生产工程。
 
 ## 4. 持续有效的工程限制
 
