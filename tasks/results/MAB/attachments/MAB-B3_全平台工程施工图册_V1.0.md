@@ -3,7 +3,7 @@
 - 文档ID：`MAB-B3-BLUEPRINT-01`
 - 版本：V1.0
 - 状态：`B3_INITIAL_DELIVERABLE / SELF_CHECK_PASS_WITH_LIMITATIONS / INHERITANCE_REVIEW_REQUIRED / NON_FINAL / NON_AUTHORIZING`
-- 对应唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.39 §0、§6、§7.1 B3-R/B3、§7.1.1
+- 对应唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.40 §0、§6、§7.1 B3-R/B3、§7.1.1
 - 对应唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - 编制基线HEAD：`b8a6d2a290601ac9085bfb07afd7d0cbb0d7230f`
