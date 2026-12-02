@@ -1600,3 +1600,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **最终文件Blob：** PLAN `782a82674cc7fc3a14fffda5e3b8dcbd989bbf21`；AGENTS `7259e1360727cf604a06c92062c73acf6cae3452`；AUTHORITY_INDEX `bc0de75418a8e77a6751c129d5ec8c8167525cba`；CURRENT `75fe588335b2bcc0fb1388b81009534c5ecd3469`；阶段B总报告 `7815144972533251ea9dc46f493882851ee4446b`；B3施工图册 `9f2302c644d79124c417726b61ea0c660df5a10b`。本次progress在最终回读时Blob SHA为`2c7089a15f4df4846071bc66fc3cb023d39c6474`。
 - **自检结论：** 计划/治理入口/状态镜像/成果状态之间的现行顺序与任务归属一致；未发现仍将B3-R作为当前阶段或B3准入前置的活动指令。历史文件未删除，历史签收事实未改写。未执行B0实质审查或工程施工；阶段C未授权。
 - **回读起点main HEAD：** `4eeb3a6465d511945f4c85fa1570931027821ed7`。本条progress追加提交后，以GitHub main最终回读SHA为准。
+
+
+- **PLAN残留章节清理：** 最终结构核验发现，V1.43正文中因章节替换边界问题仍残留一份完整的旧B3-R章节，虽然CURRENT/索引已取消该路线，但这会让PLAN内部继续存在独立阶段定义。已从PLAN正文删除该旧章节，仅保留版本沿革和B0—B3对旧审查成果的继承引用。PLAN最终Blob SHA：`f6b43a780626fb26cea3dfeeabcd4b3a847ee98a`；修正提交：`0895f7f329a9b08842008bbd2904e8f4be6431b5`。后续阶段B唯一顺序仍为B0→B1→B2→B3→B4→B5。
