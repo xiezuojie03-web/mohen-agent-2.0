@@ -34,7 +34,7 @@
 
 | 工作包 | 当前正式入口 | 记录Blob SHA（涉及该来源时复核） | 专项责任摘要 |
 |---|---|---|---|
-| PDW-00 | `tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md` | `6a7d81f45c8b31e2eedbfcd23e3c2304c537abf3` | 全局墨痕、导航、页尾、移动端、Token、用户控制 |
+| PDW-00 | `tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md` | `07b72d3ec958c2b569450212c8c51a65f88c142d` | 全局墨痕、导航、页尾、移动端、Token、用户控制 |
 | PDW-01 | `tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md` | `5e9fc3d0cf07734751d689bb90d54283a62da588` | HOME发现、策展、数据资格、EXP交接和返回锚点 |
 | PDW-02 | `tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md` | `d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7` | Studio U0—U4、双组件、研究/证据/资产/作品修订 |
 | PDW-03 | `tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md` | `f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | 探索导演、Candidate、Focus/Claim/Source、Trail/Branch、UNKNOWN、持久化和返回锚点 |
