@@ -1554,3 +1554,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **职责边界：** PLAN=唯一施工计划与任务状态；AUTHORITY_INDEX=权威来源和任务输入导航；CURRENT=当前断点镜像；progress=过程历史与证据。阶段B总报告仍是阶段B成果权威总报告，未复制其内容。
 - **变更范围：** 仅修改PLAN、AUTHORITY_INDEX、CURRENT和progress；未修改阶段B总报告、B0专项附件、B3初版施工图册、PDW/MHKA/专业合同或生产工程。
 - **有限同步自检：** 提交后从main重新读取四份治理文件及B0总报告/专项附件；PLAN版本和B0/B1/B3-R状态、CURRENT下一动作、索引稳定性及成果引用全部一致。CURRENT从339行缩减为45行，6个相对链接目标全部存在；未发现状态冲突或断链。
+
+## 2026-12-02｜PLAN V1.42配套文件状态纠正与正式施工入口同步
+
+- **修订依据：** PLAN V1.42。此前B0专项附件及阶段B总报告B0.9记录的B0继承性复核，实际只证明基础权威身份、版本、层级、基线登记和证据可追溯性核验；不证明PDW→MHKA、PDW→专业合同及MHKA/PDW/合同横向一致性实质审查完成。
+- **B0专项附件：** 保留原始核验记录，增加范围限定和当前效力说明；当前状态改为 `ACCEPTED / BASELINE_IDENTITY_REVIEW_ONLY / B3R_B0_CONTENT_REVIEW_PENDING`。Blob SHA：`4d32353a3c51c1bd7b0ebb87fb525b2483927e50`；提交：`f355a5428d05b29b1fac5f49c8b4e6bb038db9e4`。
+- **阶段B总报告V1.1：** 保留原B0/B1/B2历史成果及原阶段B B0 Owner确认；修正报告顶部当前阶段状态，增加B0.9范围限定及B0.9.2当前状态纠正，明确B3-R B0实质性审查待完成。Blob SHA：`5ea363f7280de82d274dde87352608137372224b`；提交：`ba65f38908cc3601cb35c30e47a3bc8ce1924ddb`。
+- **AUTHORITY_INDEX：** 将B3-R现行施工输入更新为PLAN V1.42；明确B0必须完整审查七份PDW最终正式成果、六份MHKA原件及相关专业合同；将附件V1.0限定为基础核验成果，并更新报告/附件定位SHA。Blob SHA：`332ab8aa07d86553c023a67527586ec86ed22542`；提交：`5065429fb1edb771c8c4243ec2177e807c320c28`。
+- **CURRENT：** 更新为PLAN V1.42；当前唯一下一动作改为B3-R第一步B0实质性设计权威一致性审查；明确B3-R内部B1/B2不得提前启动。Blob SHA：`eef9c0b7cb224ca378e94f33034dcd43f9312c52`；提交：`683df8ab5250fee41a84b6978ef7d102568600bc`。
+- **权威分工：** PLAN仍是唯一施工顺序、范围、准入/准出及验收权威；AUTHORITY_INDEX负责来源与任务输入导航；CURRENT只镜像当前断点；阶段B总报告保留成果与当前状态纠正；附件只承担基础核验专项责任；progress追加本轮过程与提交证据。
+- **本轮边界：** 仅同步上述四份配套文件并追加本记录；未修改MHKA、PDW、专业合同正文、B3初版施工图或生产工程；未启动B3-R B0实质性审查，未启动B3-R内部B1/B2、B3最终图册、B4/B5或阶段C。
+- **当前正式状态：** `PLAN_V1.42 / B3R_B0_CONTENT_REVIEW_PENDING / B3R_B1_B2_NOT_STARTED / STAGE_C_NOT_AUTHORIZED`。
