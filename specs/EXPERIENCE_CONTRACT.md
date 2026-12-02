@@ -1,4 +1,4 @@
-# MoHen Experience Contract V2.1
+# MoHen Experience Contract V2.2
 
 **Status:** TARGET_NOT_APPLIED · Phase F retained as historical roadmap label
 **Authority:** MHKA-02 / MHKA-03 / MHKA-04 / MHKA-05
@@ -154,16 +154,9 @@ Evidence 默认第二层。
 
 这些事件首先属于 L6，不反向修改 L4。
 
-# 7｜Two-primary-component rule
+# 7｜双组件原则：仅Studio、EXP、WATCH
 
-Human-facing 一级组件只保持：
-
-```text
-Visual Stage
-Mohen Narrative
-```
-
-Map / Timeline / Evidence / Trail / Route / Proposal 是职责与 Surface，不强制成为常驻一级栏。
+Visual Stage与Mohen Narrative构成Studio、EXP、WATCH三个工作面的双组件协作原则，不构成全平台固定布局法令。Studio的Visual Stage是创作舞台，EXP是探索舞台，WATCH是观看舞台；三者的内容、状态和用户目标分别由对应产品合同定义。Map / Timeline / Evidence / Trail / Route / Proposal是职责与Surface，不自动成为常驻一级栏。HOME、Admin、Personal Space不强制使用舞台容器、双栏或双组件布局。WATCH作品世界是观看舞台内的发现/组织状态，不是第三组件或第二个HOME。
 
 # 8｜Runtime honesty
 
@@ -178,3 +171,46 @@ UI 必须能表达：
 - unknown
 
 表达规则来自 L4，不由 Renderer 自行推断。
+
+
+## 9｜B0.3 EXP领域对象、全局情境与任务回执映射（2026-12-02）
+
+本节是Experience语义Owner的规范性补充。对象字段的详细产品验收来源为PDW已签收EXP技术规范；本合同定义机器语义层级，不定义SQL物理Schema。
+
+### 9.1 EXP八类领域对象
+
+| 领域对象 | 唯一语义与生命周期 | 持久化/引用边界 |
+|---|---|---|
+| ExplorationSession | EXP会话根对象，包含主体、入口情境、意图、状态、焦点、活动分支、版本和返回锚点；NEW→ACTIVE↔PAUSED→ENDED，异常可进入RECOVERY_REQUIRED | 会话唯一事实源；按主体Owner隔离 |
+| ExplorationFocus | 当前采纳的探索焦点，绑定typed object@revision及局部/时间/空间锚点；PROPOSED→ACTIVE→SUPERSEDED/INVALIDATED | 用户采纳后版本化保存 |
+| ExplorationCandidate | 可选探索方向，绑定来源焦点、意图、目标、理由、证据/权利快照；GENERATED→PRESENTED→ACCEPTED/REJECTED/EXPIRED/STALE | 候选不自动进入实际探索路径 |
+| ExplorationTransition | 焦点之间的已提议/已提交转移，携触发事件、分支、证据引用和幂等键；PROPOSED→COMMITTED/REJECTED/ROLLED_BACK | 追加式，expected_version并幂等 |
+| ExplorationTrail | 由实际提交Transition组成的有序路径，具有head/version；ACTIVE/PAUSED/ARCHIVED | 不收录被拒绝候选或单纯观察 |
+| ExplorationBranch | 用户明确分叉的独立路径，引用parent/fork/head；ACTIVE/PAUSED/ARCHIVED | 分支有独立head，不覆盖主线 |
+| ObservationState | 地图/舞台的viewport、zoom/pan、选区和局部视角；EPHEMERAL/BOOKMARKED | 默认临时UI/观察状态，不自动创建Transition |
+| EvidenceContext | 当前焦点所依赖的主张/来源/证据/冲突/认识状态/权利/资格及核验时点；CURRENT→STALE/INVALIDATED/REPLACED | 保存精确引用与版本快照，不复制原件字节；每次消费重新核权 |
+
+候选路径、实际路径和观察历史必须分离。回退保留原Transition审计；恢复分支时恢复对应head/focus/evidence；来源修订、权利变化或资格撤销后，旧EvidenceContext失效并重新核验。
+
+### 9.2 事件合同
+
+写事件统一携带event_id、session_id、actor_ref、event_type、idempotency_key、expected_session_version、payload、authorization_refs、occurred_at。规范事件包括ACCEPT_CANDIDATE、REJECT_CANDIDATE、CONTINUE_CURRENT、DIRECT_TURN、BACKTRACK、CREATE_BRANCH、SWITCH_BRANCH、PAUSE_SESSION、RESUME_SESSION、EXIT_TO_ORIGIN、END_SESSION、VIEW_EVIDENCE、EXPAND_LOCAL、COLLAPSE_PANEL、CHANGE_LAYOUT、ZOOM_STAGE、PAN_STAGE、CHANGE_TIME_LENS、REFRESH和RECOVER。写事件必须返回COMMITTED receipt；无回执不得视为成功。相同幂等键返回原回执，并发版本冲突不得覆盖已提交状态。
+
+焦点转换必须同步Focus、Claim、Source revision、Evidence、认识/冲突状态、rights/qualification、舞台表达、Trail/Branch head和return anchor。证据或权限检查失败时保持旧焦点或明确恢复状态，不得先显示新焦点再沿用旧证据。
+
+### 9.3 ContextEnvelope、TaskReceipt与执行回执的层级
+
+| 对象 | 唯一语义Owner | 负责内容 | 不得混同 |
+|---|---|---|---|
+| ContextEnvelope | 本合同（Experience） | 用户授权触发的跨工作面最小情境封套：主体/会话引用、当前工作面、对象@修订、项目/任务引用、意图、purpose/scope、权利/资格引用、返回锚点、过期/失效标记 | 不是角色授权、数据Grant、完整聊天记录或权限凭据 |
+| TaskReceipt | 本合同（Experience） | 用户可理解的任务回执：task_id、发起工作面、目标对象@修订、状态、当前进展、阻塞原因、下一允许动作、关联execution_receipt refs、checkpoint ref、最终结果引用 | 不是专业方法执行Receipt、Gate决定、作品发布决定或数据库事务回执 |
+| Agent Context Projection | AGENT_CONTRACT | Agent实际接收的最小上下文投影；从ContextEnvelope按Agent任务权限过滤 | 不拥有产品上下文真源，不扩大授权 |
+| DelegationEnvelope / ExecutionReceipt / Checkpoint | AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT | 专业方法委托、执行级结果回执及断点恢复信息；可被TaskReceipt引用 | 不代表用户任务完成，不代表G资格或发布 |
+| API transport | API_TOOL_CONTRACT | 跨服务传递、幂等、鉴权、错误和响应 | 不重新定义上述领域对象 |
+| Physical binding | PERSISTENCE_BINDING_CONTRACT | 需要恢复的L6状态、事件和checkpoint的物理持久化映射 | 不拥有体验对象语义或权限授予 |
+
+TaskReceipt状态至少区分DRAFT、AWAITING_USER_CONFIRMATION、QUEUED、RUNNING、WAITING_INPUT、BLOCKED、PARTIAL、COMPLETED、STOPPED、CANCELLED、FAILED、AUTHORIZATION_REVOKED。只有有权服务端提交的回执可改变状态；任务完成不自动意味着作品已保存、Gate通过或公开发布。
+
+### 9.4 工程真实性边界
+
+上述对象、事件和回执是设计合同，不证明当前explore_sessions、API-059或任何数据库已实现八类对象、事件幂等、Owner隔离、ContextEnvelope/TaskReceipt连续性或Checkpoint恢复。所有23项EXP验收仍按实际环境证据标记NOT_RUN，生产Schema/API/RLS/Agent Runtime变更不属于本次B0.3。
