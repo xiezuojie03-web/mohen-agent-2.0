@@ -7,7 +7,8 @@
 - **唯一施工计划：** [MAB PLAN V1.44](tasks/implementation/MAB/PLAN.md)，施工顺序、范围、依赖、准入/准出及验收均以PLAN为准。
 - **权威来源与任务输入导航：** [AUTHORITY_INDEX](tasks/implementation/MAB/AUTHORITY_INDEX.md)。
 - **任务读取、执行与证据标准：** [TASK_EXECUTION_PROTOCOL](tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md)。
-- **阶段B成果权威总报告：** [阶段B总报告V1.1](tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md)。
+- **阶段B阶段级总报告：** [阶段B总报告V1.1](tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md)，只承载阶段摘要、状态与成果导航。
+- **B0.2唯一专属报告：** [B0.2双向核查与差异解决方案报告V1.0](tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md)，完整承载56项矩阵、11项差异/待补证、处理方案和Owner审核事项，是B0.3直接执行依据。
 - **PDW唯一设计初稿交付包：** [总索引与使用说明V1.1](tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md)；唯一R4 HTML实体已Git移动纳入包内（Blob不变），七份V1.1技术规范及全面自检报告均已登记；结论SELF_CHECK_PASS_WITH_BOUNDARIES。
 - **原B3-R实质性审查矩阵：** [历史审查矩阵V1.0](tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md)；作为原B3-R已形成的分析证据及本轮B0待继承输入，原记录中的Owner待裁决事项须在本轮B0重新核实，不再作为独立阶段状态。
 - **原B3-R基础核验附件：** [历史基础核验V1.0](tasks/results/MAB/attachments/MAB-B3R_STEP1_B0_设计权威基线继承性复核_V1.0.md)；仅证明基础身份/版本/层级及证据可追溯性核验。
@@ -31,14 +32,14 @@
 
 ## 3. 当前唯一下一动作
 
-**B0.1已获Owner正式批准；B0.2已按Owner连续补充原则重构为56项双向多维度核查矩阵并完成执行方自检，当前唯一动作是Owner审核。**
+**B0.1已获Owner正式批准；B0.2专属报告已独立成文并完成执行方自检，当前唯一动作仍是Owner审核。**
 
 - 正式Owner回执：阶段B唯一总报告V1.1《B0.1 Owner正式审核回执（2026-12-02）》，决定为正式批准，审核意见无。
 - B0.1状态：`OWNER_APPROVED`；PDW唯一设计权威基线为V1.1 §B0.10。
-- B0.2状态：`MATRIX_REBUILT / EXECUTOR_SELF_CHECK_PASS_WITH_BOUNDARIES / OWNER_REVIEW_REQUIRED`；阶段B总报告V1.1已形成56项完整体系领域矩阵，横向四列为MHKA/合同、PDW、两者差异、差异处理方案；登记B01—B07、DE01、G01—G03共11项。Owner已明确F06及双组件原则；G02/G03继续补证，其他待决策项保持HOLD。四方向结果：PDW→MHKA `HOLD`；PDW→九份合同 `HOLD`；MHKA→PDW `PASS_WITH_BOUNDARIES`；九份合同→PDW `PASS_WITH_BOUNDARIES`。
+- B0.2状态：`MATRIX_REBUILT / EXECUTOR_SELF_CHECK_PASS_WITH_BOUNDARIES / OWNER_REVIEW_REQUIRED`；B0.2专属报告V1.0完整承载56项完整体系领域矩阵（横向四列为MHKA/合同、PDW、两者差异、差异处理方案）及B01—B07、DE01、G01—G03共11项差异/待补证。阶段B总报告V1.1仅保留摘要和专属报告导航。Owner已明确F06及双组件原则；G02/G03继续补证，其他待决策项保持HOLD。四方向结果：PDW→MHKA `HOLD`；PDW→九份合同 `HOLD`；MHKA→PDW `PASS_WITH_BOUNDARIES`；九份合同→PDW `PASS_WITH_BOUNDARIES`。
 - B0.3仍未启动；必须由Owner对差异事实、解决方案、目标文件/章节及范围明确审核通过后，才允许按批准方案定向修订架构/合同正文。
 
-本轮B0.2矩阵重构未修改PDW、MHKA、专业合同正文或生产工程；Owner连续补充的审查原则、56项核查矩阵、11项差异/待补证事项及处理方案已写入阶段B唯一总报告V1.1。当前停止于Owner审核，不得启动B0.3或B1。
+本轮仅将既有B0.2完整成果从阶段B总报告独立整理为专属报告，并同步调整PLAN与治理导航；未改变核查事实、56项矩阵、11项差异/待补证事项、处理方案或Owner审核状态，未修改PDW、MHKA、专业合同正文或生产工程。当前停止于Owner审核，不得启动B0.3或B1。
 
 ## 4. 持续有效的工程限制
 
