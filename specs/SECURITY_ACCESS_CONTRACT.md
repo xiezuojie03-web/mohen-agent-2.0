@@ -1,4 +1,4 @@
-# MoHen｜软件安全、身份与专业签发权限合同（K3目标候选）
+# MoHen｜软件安全、身份与专业签发权限合同（B0.3增量修订）
 
 > 2026-10-31：随Owner批准的K3本地施工接入的技术设计要求；本文设计状态和历史源码证据不等于当前运行准出。首批工程范围、已测结果及剩余HOLD见 `tasks/results/K3_C1_LOCAL_CONSTRUCTION_20261031.md`。MHKA与生产权限未激活（2026-10-31历史状态）。2026-12-02状态澄清：MHKA-00至05现为当前设计权威；本合同仍为DESIGN_CANDIDATE_NOT_APPLIED，生产权限与数据库策略仍未激活。
 
@@ -223,3 +223,33 @@ Studio写入时，对work_id路由guard之外，应对plan_id与work_id、Owner�
 ### K3精确修正｜通知直接归属字段及WATCH遗留主键
 
 已由云端目录只读确认`public.notifications`使用`user_ref text`，不是`owner_user_id`。API-022目标代码已直接复用原字段、对话仍由新`owner_user_id uuid`实现。`watch_sessions(work_id PRIMARY KEY)`无法支持用户/修订隔离，必须先变更主键与Owner/Revision字段，游客不使用共享表。所有改变都是Library设计，不是Supabase实际DDL。
+
+
+## 12｜B0.3 Personal Space、产品等级与治理身份授权语义（2026-12-02）
+
+本节定义授权语义，不表示Supabase角色、RLS、API守卫或生产权限已经应用。
+
+### 12.1 主体、账户与产品等级
+
+- Principal是稳定的个人数据主体；Account是认证/登录账户；二者分离。一个Principal可关联经验证的AccountIdentityRef，但不得仅凭旧user_id、email或roles数组推定主体关系。
+- ProductLevel采用reader、explorer、creator三个无层号枚举；展示名称为Reader、Explorer、Creator。它只表示产品能力开放上限，不是身份、系统角色、资源授权或独立写入凭据。
+- ProductLevel不得映射到MHKA-03的L0—L8知识层，不得替代AccountStatus、ProjectMembership、ProjectRole、GovernanceGrant、对象Owner、作品Reviewer身份或G0—G5独立资格。
+- 默认等级、申请、审核、生效、降级和撤回均须有明确Actor、Decision、Reason、时间和审计；申请中/待审批状态不得提前获得目标等级能力。
+
+### 12.2 PersonalDataGrant唯一授权语义
+
+PersonalDataGrant是个人数据读取/处理授权对象，唯一授权Owner为SECURITY_ACCESS_CONTRACT；API负责传递授权申请/查询/撤回操作，PERSISTENCE负责授权状态和审计的物理映射。最低语义为grant_id、principal_ref、grantee_ref、data_scope、purpose、allowed_actions、consent_basis、status、issued_by、issued_at、expires_at、revoked_at、revocation_reason、policy_version及审计引用。
+
+状态至少为REQUESTED、ACTIVE、SUSPENDED、REVOKED、EXPIRED、REJECTED。默认DENY；授权必须限定主体、受托方、数据范围、用途、动作和期限。撤回后阻止后续读取、推断、外传和缓存复用；撤回前已产生的合法审计记录按保留政策处理，不自动删除源业务对象。PersonalDataGrant不授予D/L/G写入、项目Membership、作品发布、Gate签发或第三方Provider外传许可；外传另按来源权利、项目授权和Provider政策校验。
+
+### 12.3 治理权限与产品等级隔离
+
+治理主体授权继续使用Principal/Account、活跃会话、当前账户状态、项目范围、对象Owner、ProjectMembership/Role和GovernanceGrant组合判断。Operator、Reviewer、Owner Release Confirmation、AssetReviewDecision及独立专业Gate身份分别校验；任何前端入口、ProductLevel或Agent建议都不能代替服务端授权。账户停用、角色撤回、Grant到期或项目成员关系变化必须使相关会话/Context授权即时失效。
+
+### 12.4 EXP与WATCH对象级安全
+
+EXP ExplorationSession及其Focus/Candidate/Transition/Trail/Branch/ObservationState/EvidenceContext均按主体Owner、session、用途和当前授权隔离；不能以登录状态或session UUID可猜测性作为授权。WATCH进度属于用户私有关系数据，按主体、精确WorkRevision、session/device scope隔离；游客只能使用明确匿名会话或本地状态，不得共享登录用户的WatchSession。历史上缺少Owner或revision身份的观看记录不得自动归属任何用户/作品版本。
+
+### 12.5 机器验证与生效边界
+
+所有以上条款为设计合同。生产权限、RLS、会话即时失效、PersonalDataGrant撤回、跨用户EXP拒绝、WATCH历史孤儿隔离仍需在获授权工程批次通过真实PG/API/浏览器正反测试；本次B0.3不执行DDL、策略变更或用户数据迁移。
