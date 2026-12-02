@@ -23,7 +23,7 @@
 | 阶段/任务 | 当前状态 |
 |---|---|
 | PDW-00—PDW-06 | 全部正式关闭并完成Owner签收；设计交接完成不等于工程运行验收 |
-| B0 | B0.1_OWNER_APPROVED；B0.2_MATRIX_REBUILT_EXECUTOR_SELF_CHECK_PASS_WITH_BOUNDARIES / OWNER_REVIEW_REQUIRED；B0.3_NOT_STARTED_WAITING_B0.2_OWNER_APPROVAL |
+| B0 | B0.1_OWNER_APPROVED；B0.2_OWNER_APPROVED；B0.3_SELF_CHECK_PASS_WITH_BOUNDARIES；B0_REVIEW_ACCEPTED。G02/G03工程Mapping转入B1 |
 | B1 | ISSUED_PENDING_REVIEW / WAITING_B0；继承复核原38项Mapping及工程证据 |
 | B2 | ISSUED_PENDING_REVIEW / WAITING_B1；继承复核原38项差异分类、工程处理动作和授权边界 |
 | B3 | ISSUED_PENDING_REVIEW / WAITING_B0_B1_B2；继承复核并实际修订B3施工图册V1.0 |
@@ -32,14 +32,15 @@
 
 ## 3. 当前唯一下一动作
 
-**B0.1已获Owner正式批准；B0.2专属报告已独立成文并完成执行方自检，当前唯一动作仍是Owner审核。**
+**B0已按PLAN V1.45完成准出；下一任务为B1｜设计—工程逐项映射继承性复核。**
 
-- 正式Owner回执：阶段B唯一总报告V1.1《B0.1 Owner正式审核回执（2026-12-02）》，决定为正式批准，审核意见无。
-- B0.1状态：`OWNER_APPROVED`；PDW唯一设计权威基线为V1.1 §B0.10。
-- B0.2状态：`MATRIX_REBUILT / EXECUTOR_SELF_CHECK_PASS_WITH_BOUNDARIES / OWNER_REVIEW_REQUIRED`；B0.2专属报告V1.0完整承载56项完整体系领域矩阵（横向四列为MHKA/合同、PDW、两者差异、差异处理方案）及B01—B07、DE01、G01—G03共11项差异/待补证。阶段B总报告V1.1仅保留摘要和专属报告导航。Owner已明确F06及双组件原则；G02/G03继续补证，其他待决策项保持HOLD。四方向结果：PDW→MHKA `HOLD`；PDW→九份合同 `HOLD`；MHKA→PDW `PASS_WITH_BOUNDARIES`；九份合同→PDW `PASS_WITH_BOUNDARIES`。
-- B0.3仍未启动；必须由Owner对差异事实、解决方案、目标文件/章节及范围明确审核通过后，才允许按批准方案定向修订架构/合同正文。
+- B0.1：OWNER_APPROVED；PDW-06 R4为唯一全平台整合基线，七份专项成果继续承担独有责任。
+- B0.2：OWNER_APPROVED；56项双向矩阵及11项差异/待补证由B0.2专属报告V1.0承载，Owner批准回执与授权范围记录于报告末尾。
+- B0.3：已修改MHKA-02及八份专业合同，完成B01—B07、DE01、G01设计合同处理；自检结论SELF_CHECK_PASS_WITH_BOUNDARIES。G02/G03的逐项工程Mapping与服务等价性核验进入B1。
+- 阶段B总报告V1.1 §B0.11为B0.3阶段级修改摘要；B0.2专属报告V1.0末尾登记差异处理状态。详细正文以MHKA/专业合同现行main为准。
+- 生产代码、数据库DDL/RLS、API运行、Agent Runtime、D/L/G、Gate、Registry、Runner、CI和部署均未获本轮授权，保持既有HOLD/NOT_RUN/NOT_VERIFIED。
 
-本轮仅将既有B0.2完整成果从阶段B总报告独立整理为专属报告，并同步调整PLAN与治理导航；未改变核查事实、56项矩阵、11项差异/待补证事项、处理方案或Owner审核状态，未修改PDW、MHKA、专业合同正文或生产工程。当前停止于Owner审核，不得启动B0.3或B1。
+本轮B0.3仅修改架构/专业合同及必要治理/成果记录，没有修改PDW签收基线或生产工程。
 
 ## 4. 持续有效的工程限制
 
