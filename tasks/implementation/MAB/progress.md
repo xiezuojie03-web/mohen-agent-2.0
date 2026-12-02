@@ -1440,3 +1440,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入回执：** 历史README提交`65694520c3c0621733a68945527d16941a8d5923`；历史manifest提交`e95623fd529ca86656668d0fe29411cad0dc82bb`；历史平台交接记录提交`33f21814a756b53c4591cd9b7f272ee453090f83`；当前平台交接页提交`64c8393582d2dbee5be2cf1e101b0c82a874b2b2`。本progress追加提交后补齐本行记录所需的最终SHA。
 - **执行边界：** 未修改PLAN、AGENTS、CURRENT、阶段B总报告、B3施工图册、任何生产源码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D-L-G/Gate/Registry/Runner/CI/部署或生产运行状态；未改变B0→B1→B2→B3-R→B3→B4→B5顺序，不启动B3-R实际审查，不授权阶段C。
 - **自检状态：** 待本轮五份文件最终回读、链接路径与历史声明核验后确认；未提前标记SELF_CHECK_PASS。
+
+- **路径自检修正：** 首轮写入后检查历史manifest内新增相对链接，发现其所在目录比README多一层；已将PLAN链接修正为`../../../PLAN.md`、根目录AGENTS/CURRENT链接修正为`../../../../../../AGENTS.md`与`../../../../../../CURRENT.md`。manifest路径修正提交：dfbe9d63ab8dfb9c35322f7145e984745a7db713。最终以本轮回读结果为准。
