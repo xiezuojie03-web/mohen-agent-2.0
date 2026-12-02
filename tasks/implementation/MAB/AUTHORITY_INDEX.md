@@ -40,7 +40,7 @@
 | PDW-03 | `tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md` | `f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | 探索导演、Candidate、Focus/Claim/Source、Trail/Branch、UNKNOWN、持久化和返回锚点 |
 | PDW-04 | `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md` | `841610e20373b23a7762ec84bdbd3e26e6ea4a0e` | Admin工作区、队列、治理任务、质控、Grant与审计 |
 | PDW-05 | `tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md` | `13a0781652de2763830bc5fda5a5f9c67d8faddb` | 兴趣脉络、继续体验、个人旅程、收藏/札记/Resume、私有数据授权 |
-| PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md` | `ee2d945552bbcecb1096c1c780236369334836e5` | WATCH作品世界、沉浸消费、进度、个人关系和跨面交接 |
+| PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md` | `a9a54092144b9d5d6c81d5b3d750c39eaee27ab1` | WATCH作品世界、沉浸消费、进度、个人关系和跨面交接 |
 
 
 ### 3.1 七个PDW工作包最终签收成果定位（B0必核）
@@ -55,16 +55,16 @@
 | PDW-03 | `tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md`；`f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | §17.21.4｜正式关闭裁决 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；`011c60885544429c822c7e52d212a1feeb2087f9` |
 | PDW-04 | `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`；`841610e20373b23a7762ec84bdbd3e26e6ea4a0e` | §21.2｜PDW-04最终状态及正式关闭裁决 | CLOSED / SELF_CHECK_PASS / OWNER_APPROVED（R5原型签收，R7关闭） | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`；`1479f99adb2ef4eb880804d30a13a026b1b309c5` |
 | PDW-05 | `tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`；`13a0781652de2763830bc5fda5a5f9c67d8faddb` | §13｜R5最终交付自检与PDW-05正式关闭 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html`；`da0fe228dea58b0cd1b6a89664491666a08e49c5` |
-| PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；`ee2d945552bbcecb1096c1c780236369334836e5` | §7｜R5五层交付自检与正式关闭回执；R4 Owner签收记录见§5 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；`aa2a31a6238d42d793a75d6bb1fdffce8104e00a` |
+| PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；`a9a54092144b9d5d6c81d5b3d750c39eaee27ab1` | §7｜R5五层交付自检与正式关闭回执；R4 Owner签收记录见§5 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；`aa2a31a6238d42d793a75d6bb1fdffce8104e00a` |
 
 **核验约束：** 上表Blob SHA是本次建立索引时的定位值；B0启动时必须重新从main读取并核对入口与实体SHA。若路径、版本、SHA或回执状态不一致，先确认是否为正常版本更新、修正本索引，再判断是否HOLD；不得以旧SHA直接认定来源失效。PDW-04 R5原型实体SHA已登记为`1479f99adb2ef4eb880804d30a13a026b1b309c5`；本轮B0.1已从main重新读取并核验该实体及Owner签收/关闭回执，原“未固化SHA”提示已失效。
 
 
 **全平台原型实体（必须核验，不得只读报告）：**
-- 唯一R4 HTML：`tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。
+- 唯一R4 HTML：`tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。
 - R4交付报告：`tasks/implementation/PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md`；当前main Blob SHA `552a55cb689955ec2b1f84bd2c4144391fccecbf`（启动时仍须重新读取main并核对）。
 - R5正式收口报告：`tasks/implementation/PDW/PDW-06_R5_五层交付自检与正式收口报告_V0.1.md`；Blob SHA `6b3451b5ce1e4d388a754fb833f9d4c2f28759ba`。
-- PDW-06正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；Blob SHA `ee2d945552bbcecb1096c1c780236369334836e5`。
+- PDW-06正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；Blob SHA `a9a54092144b9d5d6c81d5b3d750c39eaee27ab1`。
 
 ## 4. PDW与M阶段任务输入路线
 
@@ -77,7 +77,7 @@
 **阶段B唯一成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（V1.1持续更新；启动时复核main Blob SHA）。
 
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
-- 阶段B总报告V1.1（含B2/B3后续阶段门补充说明、B3图册SHA纠错及B0.9.2状态纠正）：Blob SHA `f8c6bca210403862b207c3e548e5296563aecbd3`。
+- 阶段B总报告V1.1（含B2/B3后续阶段门补充说明、B3图册SHA纠错及B0.9.2状态纠正）：Blob SHA `8b4aa63c6bb005a618969475bcfbefe9bad8ed41`。
 - B3初版施工图册V1.0：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `c1534f2f6202eaadb6afa6d862966efe730a2a76`。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
@@ -147,10 +147,14 @@
 
 ## 8. PDW唯一设计初稿交付包
 
-**唯一正式入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；Blob SHA `e35cc546c8bbd5ecd2d904bddf373e10ec9659e7`。该入口统一指向PDW-06 R4原始HTML实体，并索引全局底座及HOME、EXP、Studio、Admin、Personal Space、WATCH七份功能技术规范。
+**唯一正式入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；正文内容版本V1.1；Blob SHA `aaa0005adddf81631b627d379cad7d3e40960527`。本入口登记唯一R4实体、七份V1.1技术规范、全面自检报告及外部技术合同依赖。
 
-**唯一全平台HTML：** `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。只引用原实体，不复制。
+**唯一全平台HTML：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。由原路径Git移动，Blob保持不变；原路径已删除，不存在复制件。
 
-**整理件身份：** 七份V1.0技术规范是依据PDW-00—PDW-06已签收成果形成的工程继承整理件；原始PDW正式入口、最终签收回执和专业合同继续保持各自权威身份。该交付包不是第二套PDW设计权威，也不改变PLAN或B0.1阶段门。
+**七份专项技术规范：** 全局底座 `053a52da5b17aa59144c355a8e7d23bc60df4409`；HOME `7d346036d0c6503c29a04e41403c498d0e068bb5`；EXP `c09d28e4865a300296d873a2e8f693d0bce00383`；Studio `45ffc6e05eee841cf32069fb74422895501b39db`；Admin `0d37c4944790bc2b70dc24308f077dedc04fa75b`；Personal Space `9882bfade8cc88150dcfc3286d165722e9fea3c0`；WATCH `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`。均为V1.1。
 
-**任务使用路线：** 全平台体验以R4为准；专项技术责任按本交付包对应页面规范读取；对象Schema、API、权限、数据持久化、Agent、Gate、Registry及运行约束回到原始PDW来源和现行专业合同核验。入口及七份规范的路径、版本、Blob SHA、来源关系和限制见总索引。
+**全面自检报告：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`；Blob SHA `2a055e1123b0041cf6d3dd5349a2602c5c51c6b9`；结论 `SELF_CHECK_PASS_WITH_BOUNDARIES`。
+
+**使用边界：** PDW历史正式入口/关闭报告仅作来源追溯，不是理解设计的前置依赖。实现底层能力时按总索引定点读取适用专业合同；MHKA仍是更高层架构权威，须按后续任务路线核验。本轮不改变B0.1的`EXECUTOR_SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED`状态，不启动B0.2/B0.3/B1，不修改PLAN或生产工程。
+
+**当前未决边界：** PDW-00移动导航存在“五项/六入口”签收文字不一致，标记`OWNER_DECISION_REQUIRED / HOLD`；EXP/Admin/Personal Space/WATCH部分物理Schema、权限与服务实现仍待后续工程裁决；浏览器/DB/RLS/Agent/E2E等均未在本轮验证。

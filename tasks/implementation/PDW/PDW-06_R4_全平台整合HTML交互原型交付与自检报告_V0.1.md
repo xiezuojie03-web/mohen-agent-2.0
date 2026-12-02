@@ -21,7 +21,7 @@ R4已完成。以PDW-05 V1.1为唯一父原型，在原父壳内替换原有早�
 |---|---|
 | 唯一父原型 | `tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html` |
 | 父原型Blob SHA | `da0fe228dea58b0cd1b6a89664491666a08e49c5` |
-| 最终R4原型 | `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` |
+| 最终R4原型 | `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` |
 | 最终R4 Blob SHA | `aa2a31a6238d42d793a75d6bb1fdffce8104e00a` |
 | 最终原型提交 | `ff54afba317dc829b1b7448374d6c8137f2f039e` |
 | 本报告 | `tasks/implementation/PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md` |

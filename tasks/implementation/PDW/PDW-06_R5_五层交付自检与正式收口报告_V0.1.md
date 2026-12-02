@@ -7,7 +7,7 @@
 仓库：`xiezuojie03-web/mohen-agent-2.0`  
 分支：`main`  
 唯一施工权威：`tasks/implementation/MAB/PLAN.md` V1.28 §6  
-唯一R4整合原型：`tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`
+唯一R4整合原型：`tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`
 
 ---
 
@@ -50,7 +50,7 @@
 ### 1. R4最终基线
 
 唯一原型：
-`tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`
+`tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`
 
 - Blob SHA：`aa2a31a6238d42d793a75d6bb1fdffce8104e00a`
 - 原型提交：`ff54afba317dc829b1b7448374d6c8137f2f039e`
@@ -141,7 +141,7 @@ R3映射W-01—W-20、M5合同矩阵及其测试证据索引继续有效；本�
 
 | 成果 | 仓库路径 | 版本/基线 | 说明 |
 |---|---|---|---|
-| 唯一R4全平台整合原型 | `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | V0.1；Blob `aa2a31a6238d42d793a75d6bb1fdffce8104e00a` | Owner已签收；唯一原型。 |
+| 唯一R4全平台整合原型 | `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | V0.1；Blob `aa2a31a6238d42d793a75d6bb1fdffce8104e00a` | Owner已签收；唯一原型。 |
 | R4交付与自检报告 | `tasks/implementation/PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md` | V0.1 | 原型结构、继承、交互及静态检查证据。 |
 | R3跨工作面关系/数据/工程映射 | `tasks/implementation/PDW/PDW-06_R3_跨工作面关系数据边界与设计—工程映射报告_V0.1.md` | V0.1 | W-01—W-20、M5矩阵、HOLD/DEFER责任表。 |
 | R2体验结构与行为契约 | `tasks/implementation/PDW/PDW-06_R2_WATCH核心体验结构与交互行为深化设计报告_V0.1.md` | V0.1 | 核心结构、行为、异常与恢复契约。 |
