@@ -1,5 +1,7 @@
 # 墨痕｜MAB 新架构设计基线——总索引、真实工程差分与准出控制（现行）
 
+> **历史效力声明（2026-12-02）**：本文件是2026-11-02 KAD6设计准出时形成的原始总索引与状态快照。文件名及原题名中的“现行”仅反映其形成时的命名，不表示其在当前日期仍为现行施工基线。本文所列资料库存放路径、外部专项任务书路径、旧main SHA、旧分支/代码状态、历史工程差分、KAD状态及旧施工指令均为历史来源证据，只用于追溯原始设计包，不构成当前GitHub施工入口、现行授权、当前工程事实或独立权威层级。不得据此替代或覆盖当前main文件，也不得据此推定当前数据库、部署、CI或工程状态。当前唯一正式施工文件、有效版本、施工计划及过程证据均以本仓库`main`为准；施工顺序、准入/准出以[`tasks/implementation/MAB/PLAN.md`](../../PLAN.md)为准，仓库级权威路由以根目录[`AGENTS.md`](../../../../../AGENTS.md)为准，当前状态以根目录[`CURRENT.md`](../../../../../CURRENT.md)和最新可核验证据为准。原始资料库路径、外部任务书名称、旧SHA及历史内容均保留，不再作为当前施工输入或独立约束。**
+
 **版本：** MAB-DESIGN-2026-11-02-D（KAD6全量静态设计准出，未工程激活）  
 **唯一身份：** MoHen Architecture Baseline（MAB）；六份 MHKA 是架构权威，MAB 不是第七份 MHKA。  
 **状态：** `MAB_DESIGN_BASELINE_EXIT_PASS / KAD6_DESIGN_BIDIRECTIONAL_STATIC_PASS / ENGINEERING_IMPLEMENTATION_HOLD / KAD5_REAL_RUN_HOLD / KAD3_UI_DEFERRED`。**设计目标已经定稿并可交给Owner备存；工程写入、部署与真实验证仍须独立授权。**  
