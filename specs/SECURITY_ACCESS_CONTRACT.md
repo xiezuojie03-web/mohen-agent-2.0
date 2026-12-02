@@ -248,7 +248,7 @@ PersonalDataGrant是个人数据读取/处理授权对象，唯一授权Owner为
 
 ### 12.4 EXP与WATCH对象级安全
 
-EXP ExplorationSession及其Focus/Candidate/Transition/Trail/Branch/ObservationState/EvidenceContext均按主体Owner、session、用途和当前授权隔离；不能以登录状态或session UUID可猜测性作为授权。WATCH进度属于用户私有关系数据，按主体、精确WorkRevision、session/device scope隔离；游客只能使用明确匿名会话或本地状态，不得共享登录用户的WatchSession。历史上缺少Owner或revision身份的观看记录不得自动归属任何用户/作品版本。
+EXP ExplorationSession及其Focus/Candidate/Transition/Trail/Branch/ObservationState/EvidenceContext均按主体Owner、session、用途和当前授权隔离；不能以登录状态或session UUID可猜测性作为授权。WATCH进度属于用户私有关系数据，按主体、精确WorkRevision、session/device scope隔离；游客只能使用明确匿名会话或本地状态，不得共享登录用户的WatchSession。现有API-081 Route虽按登录主体写入Owner和revision，但当前用listPublished()检查作品指针，尚未证明逐请求执行watch consumer资格/权利撤权校验；该项继续保持ENGINEERING_HOLD。历史上缺少Owner或revision身份的观看记录不得自动归属任何用户/作品版本。
 
 ### 12.5 机器验证与生效边界
 
