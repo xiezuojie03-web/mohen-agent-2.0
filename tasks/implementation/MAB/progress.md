@@ -1798,3 +1798,25 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **下一步：** B2｜差异裁决、工程实施分类与授权边界继承性复核。B2只更新原38项Mapping，不修改生产工程；阶段C仍NOT_AUTHORIZED。
 
 - **AUTHORITY_INDEX最终收口：** B1完成后将原索引中重复的B2摘要/执行入口合并为一个B2权威路线，保留B1唯一入口；最终AUTHORITY_INDEX Blob SHA 4583cf970b1ed87f6ca729d174aff108f844a2b6；索引收口提交92dcf901aa767c97f9e831a27845157fde44b99b。B2当前状态仍为READY_FOR_START。
+
+
+## 2026-12-02｜MAB阶段B B2差异裁决、工程实施分类与授权边界继承性复核完成
+
+- **任务状态：** B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS / B3_READY。
+- **起始main HEAD：** 4b529444fd559d81595b51535d12b44fe840f708（完成AGENTS入口修复后的准入HEAD）。本轮无分支、PR、force-push或生产部署。
+- **唯一施工计划：** PLAN V1.45，Blob 2883ba5d322cf73d7456c2d4148446c46c7fd799；未修改PLAN。
+- **强制入口读取：** AGENTS.md（B2起始Blob 6688dd9d5ae8f158bb89283df7b0512e9fb2fe10）、PLAN（上述Blob）、CURRENT（起始Blob 4d76139478daabb7e0b6b22322f2d420bdfa59bc）、AUTHORITY_INDEX（起始Blob 4583cf970b1ed87f6ca729d174aff108f844a2b6）、TASK_EXECUTION_PROTOCOL（Blob 2fad741a4d465a086d997f2d2c88cd656d64a7ae）。确认B0准出、B1准出、唯一B2路线及阶段C未授权。
+- **B0输入继承：** 阶段B总报告B0.10/B0.11；B0.2 Owner批准差异方案及B0.3实际修订摘要。当前MHKA-00—05均定点读取，Blob分别为d318d9b6bcfdd51cb49acd322269f0809bcb4aaa、2fe9641cdfb0d354300c2cc464e893ebddf21b74、9aec1d5f9eaf1b4119071ca83bae417e7c9c6aaa、33444c93f6e95106a091fd07748a31c4ab36cada、1adfc849a2643deea5bf4bbf6c76464808df9a83、1c2d1c685ffcd308417423114e391c60f96e1138。
+- **B1唯一事实基线：** 阶段B总报告V1.1起始Blob abbc8a5980ec3404ac70c0cdfb8c107a60549899；完整继承B1.1—B1.9、原38项稳定Mapping、证据索引及HOLD/DEFER/NOT_RUN/NOT_VERIFIED。未重新执行B1全仓扫描。
+- **专业合同定点读取：** KALC ea96bd0c5519e2f2dd0470f67daf841489ea44d7；SECURITY_ACCESS e0fb7f835c944f639060f7e236019e3f7316a989；EXPERIENCE_CONTRACT 599b0572002ef2fae1344ed26f74c04a7f4d221c；API_TOOL_CONTRACT 5c9410dd7a7886b300392c68ad7e267ac00c13f5；PERSISTENCE_BINDING 93cd1ae8a6b952cac5371d901f8293da69e5009b；AGENT_CONTRACT b1e135c383f428cd83394ecb6120e2761966f6cf；AGENT_PROFESSIONAL_CAPABILITIES 1d7a3fdb46302a3c6607bc47ced424a6c1f347e3；H1_H2_H3_AND_COMPONENTS 2f92da3bbdce5ae98fdd53980eb719e1bca25afb。并定点读取PDW唯一R4及七份V1.1规范、MHKA-01战略约束；未依赖PDW-00—06历史过程文件。
+- **38项Mapping：** B2.2.1按原38个稳定ID逐项形成当前事实、历史/新双轴分类、复用/适配/替换/新增边界、最小范围/禁止事项、依赖、责任、解除条件、关闭证据、专业授权门、Owner判断及B3影响。ID无新增、删除、合并或重编号。
+- **分类汇总：** 实施性质UI_ONLY=5、ADAPT_EXTEND=13、NEW_ENGINEERING=10、HOLD=10、DEFER=0；工程处理动作KEEP=5、ADAPT=17、REPLACE=3、ADD=12、DEFER=1。性质与动作严格分轴，分类不构成施工授权。
+- **变化事项：** G-02按B1.3当前语义校准为HOME数据/读模型接入，原导航职责并入G-03；G-03覆盖桌面/移动导航/账户/页尾；X-03/A-03/W-02/W-03/P-02/C-04/AUTH-02将历史HOLD/DEFER混合性质明确收敛为HOLD；W-03/P-02/C-04/AUTH-02的工程动作从历史DEFER调整为受授权门约束的ADAPT/ADD。所有HOLD未解除。
+- **重点裁决：** G02/HOME复用L5六类读模型但G5 visual_stage=0、27项精确键匹配0；WATCH复用PublishedPointer/WorkRevision和目录详情，但API-029前六项不等于策展或语义关系发现；API-081 listPublished/listWatchEligible、真实watch_sessions三列Schema、迁移未应用、RLS零策略和两条LEGACY_UNATTRIBUTED历史行均保持HOLD；10张业务表RLS关闭，explore_sessions RLS开启但无policy；Personal Space A—H缺少领域服务，PersonalDataGrant唯一语义Owner与Principal/Account/Membership/Grant分离；PDW03-H13保留于X-01/X-02/C-03并要求逐边source/evidence、typed refs、revision和provenance ownership校验。
+- **HOLD/DEFER继承：** H-01—H-16、D-01—D-03逐项更新责任、解除/重启条件、关闭证据及B3隔离要求；PDW03-H13与B2 H-13（Admin治理对象）明确区分。没有解除安全、数据库、Gate、Runtime、Provider或生产发布限制。
+- **Owner事项：** 本轮未发现新增产品原则冲突或必须由Owner裁决的分类事项；任何数据库、RLS、身份权限、PersonalDataGrant、Agent Runtime、D/L/G、Gate、Registry/Runner、CI、部署及生产发布仍须相应独立授权。
+- **唯一成果：** 阶段B总报告V1.1；最终报告Blob SHA 98234d03880b15cbcc71c5d3f66b1c8dc34adf3d。B2报告更新提交：074de2a2113f246e704a2f0c0d307c5d1b0d26bf、e6e2c852fda1d35ec882eedeb270e95a53e2338c、7d47de637c3b225b97be3426215c2e92cb68a8af。
+- **自检与验证边界：** 38/38 Mapping及分类计数回读核对；H-01—H-16/D-01—D-03、授权门、Owner事项、B3影响和报告结构完成静态自检。浏览器、多视口、HTTP/E2E、PG/RLS写入、Agent/Provider、CI、部署均NOT_RUN/NOT_VERIFIED；仅继承B1实时PG只读观察，不将其升级为运行PASS。
+- **执行边界：** 只修改阶段B总报告及治理入口/状态/进度文件；未修改生产代码、前端/API、数据库DDL/Schema/迁移/数据/RLS、身份权限、Agent Runtime/Provider、D/L/G、Gate、Registry、Runner、CI或部署；未修改PDW签收文件、MHKA和专业合同；未启动阶段C。
+- **B2准出：** 未决事项已隔离；B3可以启动跨层一致性复核和施工图继承性修订，但HOLD/DEFER只能作为施工前置、禁止事项、待授权依赖或验收门，不得成为已授权施工指令。阶段C仍NOT_AUTHORIZED。
+- **下一任务：** B3｜跨层最终一致性复核与工程施工图册继承性修订交付，按PLAN V1.45及AUTHORITY_INDEX §5执行。
