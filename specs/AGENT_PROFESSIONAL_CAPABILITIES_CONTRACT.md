@@ -432,3 +432,19 @@ R0—R4.9及CAP-D01—05有效规则已经按MHKA-00/03/04/05重新分层并写�
 - `ReceiveCandidate`强制七关：T1结构/身份/幂等，T2实际取得范围/原文定位，T3权利/第三方发送，T4原文/识读候选/解释分声部，T5转引及证据独立性，T6时空及语义不越界，T7已存在资格按用途/消费者/修订/策略只读核验。每item独立`accept/quarantine/reject/request_stage/hold`，不得以回包整体SUCCESS代史学资格。
 - 失败与恢复至少`DELEGATION_REVOKED / BUDGET_EXHAUSTED / EXECUTOR_TIMEOUT / CHECKPOINT_STALE / TRANSFER_DENIED / METHOD_BINDING_UNAVAILABLE / WAITING_GATE`；恢复重新审核Actor、项目、源权利、预算、policy、依赖、版本与lease，不能重复外发/重复计费或凭旧快照恢复撤权许可。真实首题Agent与外部AI各有可观察子任务事件、回执及转交，缺席一方即`MIXED_NOT_VERIFIED`。
 - 专业方法权威仍在原六阶段Protocol及各Stage标准，H1/H2/H3在原体验专业合同。这里仅规定跨方法Agent编排/工具路由、预算及候选校验，不重写Method业务规则。
+
+
+## KAD6.1｜B0.3执行级委托、Receipt与Checkpoint的唯一层级映射（2026-12-02）
+
+本节只澄清本合同已有R4.7/KAD6对象与Experience产品任务对象的映射，不另建第二套调度或回执体系。
+
+| 对象 | 本合同责任 | 上游/下游关系 | 明确禁止的混同 |
+|---|---|---|---|
+| DelegationEnvelope | 专业方法/子任务执行委托，约束受托能力、输入、权限、预算、输出和回执要求 | 接收Agent Contract提供的最小上下文投影；可由Experience TaskReceipt引用其执行ID | 不等同产品ContextEnvelope，也不授予数据权限 |
+| ExecutionReceipt | 单次专业方法/工具执行的结果、证据、费用、状态和失败信息 | 归属于DelegationEnvelope及具体方法/Tool版本；由TaskReceipt引用 | 不等同用户任务已完成、作品保存、G资格或发布 |
+| Checkpoint | 执行链可恢复的断点、输入/输出引用、版本和续跑条件 | 由专业执行链产生，Persistence负责必要的物理持久化；Experience TaskReceipt可引用 | 不等同EXP ExplorationTrail/Branch，也不等同个人ResumeItem |
+| TaskReceipt | 不由本合同定义；由EXPERIENCE_CONTRACT拥有产品层用户任务状态 | 聚合/引用一个或多个ExecutionReceipt及Checkpoint | 本合同不得另建同名产品回执或将单次执行成功升级为整体任务完成 |
+
+统一引用关系为：ContextEnvelope → Agent Context Projection → DelegationEnvelope → ExecutionReceipt / Checkpoint → Experience TaskReceipt。箭头表示经授权的引用/派生，不表示权限继承或对象合并。每一层保留自己的ID、版本、Actor、状态和审计。
+
+本合同现有63项专业方法、19个Skill、预算/工具路由及T1—T7候选验证职责继续有效；本次仅补齐对象层级映射。任何执行服务、Registry、Skill、Provider、费用或生产权限未通过真实环境验证时，仍保持原有HOLD/NOT_VERIFIED/NOT_RUN，不因本条款而激活。
