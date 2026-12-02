@@ -1606,3 +1606,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **清理后最终回读（2026-12-02）：** 再次读取PLAN、AGENTS、AUTHORITY_INDEX、CURRENT、阶段B总报告、B3施工图册和progress。PLAN V1.43正文已不存在B3-R独立阶段章节；正文现行顺序为B0→B1→B2→B3→B4→B5，B3-R仅保留在历史版本沿革及B0—B3对既有成果的继承说明中。AGENTS、AUTHORITY_INDEX、CURRENT、报告及B3附件的当前路线/状态一致；B0为唯一下一任务，B0—B3均ISSUED_PENDING_REVIEW，阶段C仍NOT_AUTHORIZED。最终PLAN Blob SHA：`f6b43a780626fb26cea3dfeeabcd4b3a847ee98a`。本次回读起点main HEAD：`c1a3ae2cf9f9f9df777769ee963af427ddcaeb3f`。
+
+
+## 2026-12-02｜B0三段式任务重构（PLAN V1.44）
+
+- 起始main HEAD：5cf9a4489079c695dea575bda39cdd37e6551655（本轮读取时的当前main基线）。
+- 修订目的：按Owner新要求，将B0拆分为PDW设计权威基线定稿、现行架构/合同反向差异审查及Owner审核、获批后定向修订三个严格串行子阶段。
+- PLAN：升级为V1.44。B0.1以PDW-06 R4为整合基准，只审核PDW-00—PDW-05最终正式签发成果和正式签收回执，明确排除过程稿、过程报告、中间原型、推进记录及未签发材料；B0.2反向核对现行MHKA和适用专业合同/工程规范，形成差异与解决方案报告提交Owner审核，明确审核通过前禁止修改架构/合同正文；B0.3仅按Owner明确批准的差异ID、方案、文件和章节定向修改，并完成版本/SHA、回读和一致性自检。
+- 治理同步：AUTHORITY_INDEX更新B0任务输入路线；AGENTS更新B0总规则；CURRENT更新B0唯一下一动作及三段式顺序。阶段B总报告不提前写入B0结论，B0实质工作尚未启动。
+- 自检：本轮仅修订施工计划和必要导航/状态文件；未审核任何PDW最终成果，未审核MHKA或专业合同实质内容，未修改MHKA/专业合同正文、生产代码、API、数据库、权限、Agent Runtime、CI或部署；B1—B5及阶段C均未启动/授权。
+- 状态：B0仍为ISSUED_PENDING_REVIEW / NEXT_TASK；B0.1为唯一首个待执行子阶段。B0.2必须等待B0.1定稿，B0.3必须等待Owner明确审核通过B0.2报告。
