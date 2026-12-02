@@ -1466,3 +1466,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **最终远端回读与交叉核验（2026-12-02）：** 在main HEAD `e9b03bba6f205717458abcd9b24d801940ffe9b8`上重新回读PLAN、PDW-06正式入口、R4报告、R5报告、阶段B总报告V1.1、B3初版施工图册、AGENTS、CURRENT、ENGINEERING_HANDOFF_CURRENT、progress及R4 HTML实体。确认PLAN为V1.37；PDW-06正式入口为V0.9并引用PLAN V1.37；入口记录的R4 Blob SHA与R4 HTML实体实际Blob SHA完全一致（`aa2a31a6238d42d793a75d6bb1fdffce8104e00a`）；R4交付报告将Owner待审状态明确限定为历史快照；R5报告保留原正式关闭结论并追加递进权威说明；阶段B总报告已更新PDW-06入口、R4/R5报告的当前Blob索引；B3初版图册、AGENTS、CURRENT和平台交接页均指向V1.37与R4唯一原型。对PDW-06正式入口及平台交接页的相对链接逐项解析，均指向main中存在的目标文件；本次修改的六份核心入口/报告/施工图文档相对链接核验无断链。
 - **最终自检结论：** PDW-06后续增补历史、PDW-00—PDW-06递进设计链、HTML原型逐阶段继承叠加、前序原型仅供参考溯源、R4唯一最终全平台原型、PDW-05 V1.1直接父原型、七份专项责任成果继续有效、PDW-06正式关闭及MAB当前B3-R断点，已在PLAN及配套权威文件中一致表达。**文档与实体引用自检PASS。**
 - **最终main HEAD（本条写入前）：** `e9b03bba6f205717458abcd9b24d801940ffe9b8`。本条为最终回读记录；其自身提交SHA以随后GitHub回读为准。
+
+
+## 2026-12-02｜PLAN V1.38施工计划重构与强制决策继承机制建立
+
+- **核验起点：** GitHub main起始HEAD `beaf9ef413da38d26e986c6c7324904790225fc6`；起始读取PLAN V1.37、AGENTS、CURRENT、阶段B唯一成果权威总报告V1.1、B3初版施工图册V1.0及PDW-06正式入口/R5收口报告。ChatGPT资料库未读取、修改或同步。
+- **重构目标：** 不再把任务启动机制、详细执行标准、专项交接规范和阶段报告治理细则全部堆积在PLAN；保留PLAN作为唯一施工权威，同时建立每次任务必然读取原始决策来源的机制。
+- **新增文件：** `tasks/implementation/MAB/AUTHORITY_INDEX.md`（权威决策与任务输入索引）；`tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md`（正式任务启动、读取与执行协议）；`tasks/implementation/PDW/PDW统一设计—工程交接标准.md`；`tasks/implementation/MAB/STAGE_B_REPORT_GOVERNANCE_STANDARD.md`。
+- **PLAN V1.38重构：** 保留总体施工路线、M0—M8/PDW/阶段B/阶段C任务定义、范围、依赖、交付、准入/准出和阶段门；将原§0.2通用执行细则移至TASK_EXECUTION_PROTOCOL；将原§6.1.1共同PDW交接细则移至PDW统一标准；将原§7.1.1阶段B报告治理细则移至独立标准；将原§7.3状态术语移至执行协议；MAB-ENG-01历史文件效力改为引用AUTHORITY_INDEX。PLAN升级V1.38。
+- **强制读取机制：** 每次任务必须从main最新HEAD起，完整读取AGENTS、PLAN、CURRENT、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；之后按AUTHORITY_INDEX当前任务路线读取原始正式来源指定的完整章节和必要实体。索引只负责定位，不替代原文。无任务路线、来源缺失、版本冲突或权威冲突时先HOLD，修复文档后再启动。
+- **当前任务路线：** AUTHORITY_INDEX已明确B0—B5及阶段C任务输入路线；B3-R列明阶段B报告B0/B1/B2完整章节、B3初版施工图册、PDW-06入口/R4/R5及R4 HTML实体、七份PDW专项成果按Mapping定向回读、相关MHKA/专业合同和Owner原始裁决。B3初版明确为审查输入而非最终施工基线。
+- **配套状态：** AGENTS改为强制读取入口；CURRENT同步PLAN V1.38和新机制；未修改阶段B总报告V1.1的内容及B3图册V1.0的施工内容。
+- **执行边界：** 本轮仅重构治理文档；未启动B3-R实际审查，未修订B3施工图，未启动B4/B5或阶段C；未修改生产源码、API、数据库、Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。
+- **写入回执：** 新增文件、PLAN、AGENTS、CURRENT及progress的提交SHA和Blob SHA以本条后续最终回读索引为准；当前阶段顺序保持B0→B1→B2→B3-R→B3→B4→B5，B3-R仍为唯一下一任务，阶段C仍未授权。
