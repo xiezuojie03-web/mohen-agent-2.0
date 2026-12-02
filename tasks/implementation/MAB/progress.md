@@ -1578,3 +1578,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** B3-R/B0 IN_PROGRESS / OWNER_DECISION_REQUIRED；未输出B0整体准出标识；B3-R内部B1/B2未启动；B3最终施工图未启动；阶段C未授权。
 - **工程边界：** 未修改生产源码、API实现、DB/Schema/迁移/RLS、Agent Runtime、D00-D05运行器、Gate运行、Registry、Runner、CI或部署；未执行浏览器/DB/RLS/Agent/Provider/HTTP/E2E/CI/部署验证。
 - **提交回执：** 本条与本轮矩阵、报告、索引及文档校准随同一main提交；具体commit SHA由GitHub提交记录确认。
+
+
+## 2026-12-02｜PLAN V1.43取消B3-R并将阶段B重新设为B0起始继承性复核
+
+- **任务授权与核验起点：** 按Owner本轮明确要求修订唯一施工计划。起始main HEAD：`02992daaa79c75f087288a4bdd3b9cc52d12d7fe`。完整读取AGENTS、PLAN V1.42、CURRENT、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL及相关阶段B报告/施工图册。未执行B0实质审查或任何工程施工。
+- **施工路线调整：** PLAN升级为V1.43，正式取消独立B3-R；阶段B顺序改为B0→B1→B2→B3→B4→B5。原B3-R全部目标分配为：B0设计权威继承、PDW→MHKA/专业合同及横向一致性实质审查、必要修订与Owner裁决；B1原38项Mapping和工程证据继承复核；B2差异裁决、双轴分类及授权边界继承复核；B3跨层最终一致性复核和B3施工图册实际继承修订。
+- **既有成果状态：** 原B0/B1/B2/B3成果全部保留；当前复核状态统一为`ISSUED_PENDING_REVIEW`。历史Owner签收、执行方自检及阶段准出记录仅保留为历史事实，不自动构成本轮复核准出。B0是当前唯一下一任务；B1/B2/B3依次等待前序本轮准出。
+- **PLAN：** `tasks/implementation/MAB/PLAN.md` V1.43，Blob SHA `782a82674cc7fc3a14fffda5e3b8dcbd989bbf21`；提交 `a907bd3ea760300f75aaab7c109df6195ec019e5`。B0—B3重新定义目标、输入、步骤、范围、交付、自检和准出；B4/B5/阶段C门禁同步移除B3-R依赖。
+- **治理入口同步：** AGENTS更新为V1.43和B0当前任务（Blob `d9460061eeaeb867839436c5ae4f759eac0409ea`；提交 `b381cd5facd5eceae67596d814e19e12f922d2fc`）；AUTHORITY_INDEX删除B3-R独立任务路线，登记B0—B3新输入路线，并将旧矩阵/附件标为历史继承输入（Blob `bc0de75418a8e77a6751c129d5ec8c8167525cba`；提交 `a24489520a6022be5a34ea641d6c3b073ea6face`）；CURRENT更新为B0唯一下一动作（Blob `75fe588335b2bcc0fb1388b81009534c5ecd3469`；提交 `9dd8973a4a29203790f32e88fd196c00eda74b7b`）。
+- **成果状态同步：** 阶段B唯一总报告V1.1顶部及B0/B1/B2/B3章节新增本轮`ISSUED_PENDING_REVIEW`状态说明；保留原签收、自检和历史阶段门记录，并将原B3-R审查记录明确标注为历史输入（最近Blob SHA `7815144972533251ea9dc46f493882851ee4446b`；提交 `f0f7c5da8eb303bff494d3c85bac7493768c5d52`；前一同步提交 `2a61c7d02cd21dfe1007dc47f6e0a8088c6625d6`）。B3施工图册V1.0状态更新为`ISSUED_PENDING_REVIEW / INITIAL_BLUEPRINT / HISTORICAL_SELF_CHECK_PASS_WITH_LIMITATIONS / NON_FINAL / NON_AUTHORIZING`，并指向PLAN V1.43（Blob SHA `9f2302c644d79124c417726b61ea0c660df5a10b`；提交 `e16e52727e8cc628ccc797bf38f6c0f41d6c4c82`）。
+- **原B3-R成果继承边界：** 原B3-R B0基础核验附件、实质性审查矩阵和五批记录均保留，不删除、不伪造签收、不继续作为独立阶段；其待决事项按设计权威/Owner裁决归B0、Mapping归B1、分类归B2、施工图归B3。原矩阵中User Level/个人数据合同承接及User Level标识命名两项待决事项，要求本轮B0重新核实。
+- **最终路线与状态：** B0为唯一下一任务；B1/B2/B3均为ISSUED_PENDING_REVIEW并等待前序准出；B4/B5未启动；阶段C仍`NOT_AUTHORIZED`。本轮未执行B0实质审查、未修改MHKA/PDW/专业合同正文、未修改B3施工图具体方案、未修改生产源码/API/数据库/Schema/迁移/RLS/权限/Agent Runtime/D-L-G/Gate/Registry/Runner/CI/部署，未运行浏览器/DB/RLS/Agent/Provider/HTTP/E2E/CI/部署验证。
+- **提交纪律：** 所有修改均直接写入main并使用逐文件当前Blob SHA约束；未创建分支/PR，未进行force-push。后续回读与链接/状态一致性核验在本轮收尾执行。
