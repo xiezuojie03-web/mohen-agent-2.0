@@ -39,7 +39,7 @@ AGENTS、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL每次完整读取；CU
 | PDW专项 | `tasks/implementation/PDW/`各正式入口及关闭报告 | 以AUTHORITY_INDEX和阶段B Mapping指定章节为准；R4唯一整合HTML必须核验实际实体 |
 | 阶段B成果 | `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md` | 按当前B子阶段读取完整对应章节；不得只读总摘要 |
 
-MAB-ENG-01历史交接书仅作为2026-11-02历史材料，效力见AUTHORITY_INDEX §6；ChatGPT资料库副本、旧压缩包和对话附件不构成当前施工权威。
+MAB-ENG-01历史交接书仅作为2026-11-02历史材料，效力见AUTHORITY_INDEX §7；ChatGPT资料库副本、旧压缩包和对话附件不构成当前施工权威。
 
 ## 4. 文件同步与维护责任
 
