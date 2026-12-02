@@ -1540,7 +1540,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **B0原始成果复核：** 回读B0.1—B0.8。B0.3的PDW递进关系补充准确；B0.4/B0.5证据状态及HOLD/DEFER继承正确；B0.6原证据登记缺少MHKA六份文件和专业合同身份/应用状态的完整清单，已补充；B0.8 Owner对B0的正式确认继续有效。
 - **发现并修复：** (1) AUTHORITY_INDEX §3.1的PDW-00入口SHA由错误的`6a7d81...`纠正为`07b72d...`；(2) AUTHORITY_INDEX §5阶段B总报告V1.1 SHA同步为本次更新后的`8aedaf7b2aca3f10d1f099507654bf53d13c4b37`；(3) AUTHORITY_INDEX §5及阶段B总报告B3.2的B3初版图册SHA由错误的`b5d865...`纠正为实际`e732a8ac0d3e6ea628bbd3f25e49af04a6834e5b`；(4) B0专业权威身份登记不完整由专项附件补足。以上为文件指纹/证据登记问题，非Owner设计冲突。
 - **成果文件：** 新增`tasks/results/MAB/attachments/MAB-B3R_STEP1_B0_设计权威基线继承性复核_V1.0.md`，文档ID `MAB-B3R-B0-INHERITANCE-01`，Blob SHA `95a485d747ed70a66a50916135c4beb105a4aea4`；阶段B唯一总报告仍为V1.1，更新后Blob SHA `8aedaf7b2aca3f10d1f099507654bf53d13c4b37`。
-- **同步文件：** AUTHORITY_INDEX更新后Blob SHA `424fa66c29cd637dd817f8fd2fca95cbac639223`；CURRENT更新后Blob SHA `4014eb970b71999d89830c60d45e6962fdc38dae`。B3图册实体未修改。
+- **同步文件：** AUTHORITY_INDEX更新后Blob SHA `424fa66c29cd637dd817f8fd2fca95cbac639223`；CURRENT更新后Blob SHA `0a8197209f19430eca54864861bc8bcd2ec9c888`（本轮最终范围说明同步修订）。B3图册实体未修改。
 - **提交回执：** 新增附件提交 `bab49d0bcf19720f953dd172718b6d9edbf0e029`；附件修订提交 `060a4929f29244769b1399b568c6d048950c5bcc`；阶段B总报告提交 `f4e57541dc7004ecde50987db7bc4a16cd1eee91`；AUTHORITY_INDEX提交 `c18be854a33fdc3e96abce183913d00044540818`；CURRENT提交 `1397c276d280e4e40cecb2b828c93eaedd994754`。本条progress提交回执作为本轮最终main HEAD。
 - **最终自检：** `B0_INHERITANCE_PASS / BASELINE_COMPLETE_WITH_TRACEABILITY_SUPPLEMENT`。无Owner待裁决事项。B0原Owner确认保留；B1继承性复核未启动；B3-R整体未准出；B3最终施工图未启动；B4/B5未启动；阶段C未授权。
 - **工程边界：** 未修改MHKA、PDW、专业合同、B3施工图内容、生产源码/API、数据库/Schema/迁移/RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产数据；未运行浏览器/DB/RLS/Agent/Provider/HTTP/E2E/CI/部署。
