@@ -79,12 +79,12 @@
 
 ## 5. 阶段B唯一成果与任务输入路线
 
-**阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `e09c22fee97435bb06117254605fc91a8a4e78d3`。
+**阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `920c8f2490d0e175b800880c26c7b5497159284b`。
 
 **B0.2唯一专属报告：** `tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md`（完整矩阵与差异方案；B0.2/B0.3必读，B0.3直接依据）。
 
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
-- 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `e09c22fee97435bb06117254605fc91a8a4e78d3`。
+- 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `920c8f2490d0e175b800880c26c7b5497159284b`。
 - B0.2专属报告V1.0（56项矩阵、11项差异/待补证及逐项处理方案）：路径见上方；当前Blob SHA `0b3648d1af69c78863795cb373e5971b57ab1b16`（含Owner正式批准回执及B0.3差异处理结果索引）。
 - B3唯一施工图册V1.1：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `95a20087d09dfc83f9dcca7522c10334fdf91f26`；原始初版Blob SHA `c1534f2f6202eaadb6afa6d862966efe730a2a76`仅作历史记录。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
@@ -124,10 +124,10 @@
 - **输入：** B0.10/B0.11、MHKA-00—05、B1.1—B1.9、B2.1—B2.6、原38项Mapping及B2最终HOLD/DEFER；PDW-06 R4及七份V1.1专项规范；原B3 V1.0历史Blob。
 - **执行结果：** 原38项Mapping完整保留；G-02/G-03、G-04/G-05、X-01/X-02/C-03、A-02/A-03/A-04、P-01/P-02/P-03、W-01/W-02/W-03、C-04/C-05/C-06及M5/AUTH边界已实际修订；PDW03-H13逐边证据字段和PDW05 U-006产品等级样例语义校正已写入施工图。
 - **授权边界：** H-01—H-16/D-01—D-03全部继承；10张RLS关闭业务表、watch_sessions RLS开但0策略、explore_sessions RLS开但无policy、API-081/Schema不一致、2条LEGACY_UNATTRIBUTED记录、EXP Operator跨Owner、PersonalDataGrant默认DENY及独立Reviewer/Gate均保持；无生产施工授权。
-- **准出：** 38/38逐项卡完整；文档/报告/索引/状态/版本/SHA同步后B3正式关闭；下一任务B4。B3不自动启动B4，不授权阶段C。
+- **准出：** 38/38逐项卡完整；施工图册、阶段B报告、索引、CURRENT、AGENTS及progress完成同步；B3正式关闭，B4_READY。B3不自动启动B4，不授权阶段C。
 
 **B4｜批次、依赖与回归整合**
-- 输入：本轮B3正式准出及最终施工图册；总报告V1.0 §10—§11的C0—C6批次建议和R-01—R-13回归范围。
+- **当前状态：** READY_FOR_START；B3已正式准出。输入：本轮B3最终施工图册；阶段B总报告V1.1 §10—§11的C0—C6批次建议和R-01—R-13回归范围。
 - 输出：唯一批次/依赖/回归矩阵及阶段C交接清单；B4不授权阶段C施工。
 
 **B5｜阶段B整合、自检与Owner签署**
