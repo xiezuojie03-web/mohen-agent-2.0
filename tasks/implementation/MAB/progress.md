@@ -1722,3 +1722,8 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **成果同步后main HEAD：** 1520ee4d96734b4af4a122461e59c725a6e778d8（报告、CURRENT、AUTHORITY_INDEX三项主成果/治理更新后的HEAD；progress过程记录随后追加）。
 - **最终停止点：** 提交Owner审核B0.2最终矩阵。Owner明确审核通过前不得启动B0.3或B1；G02/G03的服务映射待证继续保留，不得写成已实现。
 
+
+
+- **产品层权威优先级补充校准：** 明确在工作面身份、产品功能范围、用户体验、交互和视觉结构等产品层面，以已签收PDW成果为准；若MHKA-02旧产品定义与PDW冲突，原则上由架构/合同按职责调整或补充承接PDW。MHKA-03/04/05或专业合同如存在更优技术方案，应评估提出，但不得未经Owner批准改变已认可PDW。该精确表述已同步阶段B总报告V1.1及AUTHORITY_INDEX。
+- **本次补充提交：** 阶段B总报告更新提交 5694652abffaaee64f9ae5bab36b02e982ff43ee，Blob SHA 74e924b1e7d3e5044bc51a0cb8dc9b308328a914；AUTHORITY_INDEX同步提交 1e4f84e5950f84842a4623c4a0ee62975843039d，Blob SHA 92ac76aa0013c43e1aeb97b6a94f0e92cb9aff82。
+
