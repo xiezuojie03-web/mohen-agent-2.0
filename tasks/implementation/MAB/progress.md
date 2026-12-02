@@ -1752,14 +1752,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
   - governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md（F01—F06、双组件、导航、HOME/WATCH产品映射；最终Blob 9aec1d5f9eaf1b4119071ca83bae417e7c9c6aaa）
   - specs/EXPERIENCE_CONTRACT.md（EXP八对象/事件、ContextEnvelope/TaskReceipt；Blob 599b0572002ef2fae1344ed26f74c04a7f4d221c）
   - specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md（F01—F06、双组件边界；Blob 2f92da3bbdce5ae98fdd53980eb719e1bca25afb）
-  - specs/SECURITY_ACCESS_CONTRACT.md（Principal/Account、产品等级、PersonalDataGrant、会话授权；Blob 8b5cbadf7b1f2bd64ad500dcfb215bcb59b6b77a）
-  - specs/API_TOOL_CONTRACT.md（Personal Space、EXP、Context/Task、Admin、API-081；Blob a515f32e9c217cd2fbb38e638b8aa2124a974625）
-  - specs/data-production/PERSISTENCE_BINDING_CONTRACT.md（A—H个人对象、EXP/Admin/WatchSession物理映射；Blob 63316f07e9c87c81d75a51967468cdf74b95d413）
+  - specs/SECURITY_ACCESS_CONTRACT.md（Principal/Account、产品等级、PersonalDataGrant、会话授权；Blob e0fb7f835c944f639060f7e236019e3f7316a989）
+  - specs/API_TOOL_CONTRACT.md（Personal Space、EXP、Context/Task、Admin、API-081；Blob 8f4fe6d402d09c2725ad848ec52ea0619a9c7965）
+  - specs/data-production/PERSISTENCE_BINDING_CONTRACT.md（A—H个人对象、EXP/Admin/WatchSession物理映射；Blob 93cd1ae8a6b952cac5371d901f8293da69e5009b）
   - specs/AGENT_CONTRACT.md（全局Agent与Context Projection；Blob b1e135c383f428cd83394ecb6120e2761966f6cf）
   - specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md（DelegationEnvelope/ExecutionReceipt/Checkpoint层级；Blob 1d7a3fdb46302a3c6607bc47ced424a6c1f347e3）
   - specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md（Admin与Asset生命周期边界；Blob ea96bd0c5519e2f2dd0470f67daf841489ea44d7）
 - **未修改文件及理由：** DATA_CONTRACT继续唯一拥有L0—L5知识生产对象/资格语义，个人数据不属于其范围；MHKA-00/01/03/04/05现有上位职责无须改写，本轮通过MHKA-02和下位专业合同补齐承接。PDW签收基线不修改。
-- **差异处理：** B01、DE01、G01已解决；B02—B07设计合同已闭合，生产Schema/API/RLS/Runtime未实施。G02静态源码确认read-model-bridge/read-model-repository已有部分L5能力，但EXP surfaces调用未传topicKey，不能证明HOME六视角和27项夹具已接线；G03静态源码确认API-025/026及listWatchEligible提供作品目录/详情基础，但API-029 related只是其他已发布作品前六项，不能证明语义关系发现。G02/G03的完整工程Mapping和服务等价性留B1。
+- **差异处理：** B01、DE01、G01已解决；B02—B07设计合同已闭合，生产Schema/API/RLS/Runtime未实施。G02静态源码确认read-model-bridge/read-model-repository已有部分L5能力，但EXP surfaces调用未传topicKey，不能证明HOME六视角和27项夹具已接线；G03静态源码确认API-025/026及listWatchEligible提供作品目录/详情基础，但API-029 related只是其他已发布作品前六项，不能证明语义关系发现。G02/G03的完整工程Mapping和服务等价性留B1。B07/API-081源码Route已按登录主体绑定Owner/Revision，但仍使用listPublished()而非已证明的watch consumer资格守卫；初始迁移文件只定义work_id主键/playhead，与Route当前字段引用不一致，当前PG状态未知，保持ENGINEERING_HOLD并由B1/M0/M5继续核验。
 - **验证与自检：** 已回读九份变更正文及B0.2报告、阶段B总报告；检查六工作面身份、双组件适用范围、等级/权限分离、个人数据真源、EXP八对象与事件、Context/Task/ExecutionReceipt/Checkpoint层级、Admin决策/队列/审计、WatchSession隔离和跨合同引用。文档静态一致性自检PASS_WITH_BOUNDARIES。未执行Markdown lint/自动化CI、浏览器、HTTP、PG/Schema、RLS、Agent Runtime、Provider、D/L/G、Gate、Registry、Runner、部署或数据迁移；均记NOT_RUN/NOT_VERIFIED，不宣称生产PASS。
 - **治理同步：** B0.2专属报告追加Owner正式批准回执及差异处理结果索引；阶段B总报告V1.1追加§B0.11；AUTHORITY_INDEX/CURRENT同步B0准出与B1下一任务。
 - **本轮提交：** 以GitHub contents API逐文件顺序提交main；本轮后续源码定点核验及结果同步已追加至本记录；本progress更新提交为本轮最后一项B0.3治理提交，提交后main HEAD以GitHub回读为准。无分支、PR、force-push或生产部署。
