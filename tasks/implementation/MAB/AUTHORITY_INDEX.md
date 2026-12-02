@@ -79,14 +79,14 @@
 
 ## 5. 阶段B唯一成果与任务输入路线
 
-**阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `a45469873245b9ec94210c4976213887e9ef77c3`。
+**阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `102a65d0f702a6cc533e611feda6bb693672d839`。
 
 **B0.2唯一专属报告：** `tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md`（完整矩阵与差异方案；B0.2/B0.3必读，B0.3直接依据）。
 
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
-- 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `a45469873245b9ec94210c4976213887e9ef77c3`。
+- 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `102a65d0f702a6cc533e611feda6bb693672d839`。
 - B0.2专属报告V1.0（56项矩阵、11项差异/待补证及逐项处理方案）：路径见上方；当前Blob SHA `0b3648d1af69c78863795cb373e5971b57ab1b16`（含Owner正式批准回执及B0.3差异处理结果索引）。
-- B3唯一施工图册V1.1：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `34ef5db4b4443ba347780cc137705845005f5390`；原始初版Blob SHA `c1534f2f6202eaadb6afa6d862966efe730a2a76`仅作历史记录。
+- B3唯一施工图册V1.1：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `105841ed92de78745e87cd382e0a61c4bc2db6b7`；原始初版Blob SHA `c1534f2f6202eaadb6afa6d862966efe730a2a76`仅作历史记录。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
 
@@ -119,7 +119,7 @@
 - **准出：** 38项均有依据和责任；复用/新增/替换边界清楚；HOLD/DEFER未被隐性解除；未决事项不会被误当作可施工授权。
 
 **B3｜跨层最终一致性复核与工程施工图册继承性修订交付**
-- **当前状态：** B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY；唯一成果为原MAB-B3-BLUEPRINT-01文档V1.1，路径 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `34ef5db4b4443ba347780cc137705845005f5390`。
+- **当前状态：** B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY；唯一成果为原MAB-B3-BLUEPRINT-01文档V1.1，路径 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `105841ed92de78745e87cd382e0a61c4bc2db6b7`。
 - **PLAN：** 完整§7.1 B3及阶段B报告治理标准；不得修改PLAN。
 - **输入：** B0.10/B0.11、MHKA-00—05、B1.1—B1.9、B2.1—B2.6、原38项Mapping及B2最终HOLD/DEFER；PDW-06 R4及七份V1.1专项规范；原B3 V1.0历史Blob。
 - **执行结果：** 原38项Mapping完整保留；G-02/G-03、G-04/G-05、X-01/X-02/C-03、A-02/A-03/A-04、P-01/P-02/P-03、W-01—W-05、C-04/C-05/C-06及M5/AUTH边界已实际修订；PDW03-H13逐边证据字段和PDW05 U-006产品等级样例语义校正已写入施工图。
