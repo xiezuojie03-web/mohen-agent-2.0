@@ -26,13 +26,13 @@
 | MAB-B3R-01 | B3-R是B3前置阶段，负责设计权威一致性审查、必要设计修订和Owner正式裁决；B3必须继承B3-R最终批准依据重新完成施工图交付 | PLAN §7.1 B3-R/B3；PLAN §7.1 B3-R/B3条款及CURRENT §4 | B3-R、B3、B4、B5 |
 | MAB-B3-DRAFT-01 | 现有B3施工图册V1.0是初版成果和B3-R审查输入，不是最终施工基线；B3-R后由B3继承性修订并形成最终施工图册 | PLAN §7.1 B3-R/B3；B3施工图册V1.0 §0/§10；CURRENT §4 | B3-R、B3、B4、B5 |
 | MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
-| MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §1；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B3-R/B3 |
+| MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §3；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B3-R/B3 |
 
 ## 3. PDW专项责任来源目录
 
 以下来源用于定位专项责任，不构成七套并列全平台原型。实际任务只读取本轮Mapping/决策所涉及的专项章节；若索引或Mapping未指出章节，先回到阶段B报告对应Mapping行定位，再读取原文。
 
-| 工作包 | 当前正式入口 | 当前Blob SHA（启动时必须复核） | 专项责任摘要 |
+| 工作包 | 当前正式入口 | 记录Blob SHA（涉及该来源时复核） | 专项责任摘要 |
 |---|---|---|---|
 | PDW-00 | `tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md` | `6a7d81f45c8b31e2eedbfcd23e3c2304c537abf3` | 全局墨痕、导航、页尾、移动端、Token、用户控制 |
 | PDW-01 | `tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md` | `5e9fc3d0cf07734751d689bb90d54283a62da588` | HOME发现、策展、数据资格、EXP交接和返回锚点 |
@@ -48,7 +48,13 @@
 - R5正式收口报告：`tasks/implementation/PDW/PDW-06_R5_五层交付自检与正式收口报告_V0.1.md`；Blob SHA `6b3451b5ce1e4d388a754fb833f9d4c2f28759ba`。
 - PDW-06正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；Blob SHA `af3a35324ba0b9f3c6fbe413da0e9851040a33ca`。
 
-## 4. 阶段B唯一成果与任务输入路线
+## 4. PDW与M阶段任务输入路线
+
+**PDW-00—PDW-06：** 启动某一PDW工作包时，读取PLAN §6中该工作包完整条目、对应正式入口的当前有效章节、前序工作包的最终签收成果（仅限本包明确继承部分）、本标准，以及本轮涉及的原型父实体。只对本包明确继承或新增的决策读取原始章节；不通读无关历史研究，也不把前序HTML当作并列原型。制作/审查全平台整合原型时，按PDW-BASE-01至PDW-SPECIAL-01读取R4唯一原型及专项责任来源。
+
+**M0—M8：** 读取PLAN §3/§5中当前M阶段完整任务条款、对应MHKA-05及M5/D-L-G/身份权限/数据/发布等专业合同的相关完整条款；再按任务涉及的Mapping ID读取当前main代码、调用链、测试及适用运行证据。M5任务不得只读UI或阶段摘要，必须按专业合同确认数据真源、Owner/Project作用域、D/L/G、Gate、Registry、Runner和发布/撤权边界。
+
+## 5. 阶段B唯一成果与任务输入路线
 
 **阶段B唯一成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（V1.1持续更新；启动时复核main Blob SHA）。
 
@@ -91,13 +97,13 @@
 - 输入：B0—B4全部准出成果、唯一阶段B总报告V1.1及其登记附件。
 - 输出：检查设计权威/专业合同一致性、B3-R裁决继承、最终B3图册、Mapping/批次/回归关系、所有HOLD/DEFER/NOT_RUN、版本与链接；执行方自检后提交Owner正式签署。Owner签署前阶段B不关闭。
 
-## 5. 阶段C输入路线（当前未授权）
+## 6. 阶段C输入路线（当前未授权）
 
 - 阶段C各STC任务启动前，完整读取PLAN §7.2及当前STC任务条款、B5签署版阶段B总报告、最终B3施工图册、B4批次/依赖/回归标准、对应专业合同和本轮授权范围。
 - 只读取本轮授权批次对应的Mapping、代码、测试、数据、权限和环境证据；不因进入阶段C而默认全量施工。
 - 未完成B5、未获得Owner独立阶段C授权、施工图/基线无法锁定时，阶段C保持NOT_AUTHORIZED，不得启动。
 
-## 6. 历史文件效力登记
+## 7. 历史文件效力登记
 
 - `tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md`是2026-11-02历史交接快照，不是当前受控任务书或独立权威；其旧状态、路径和指令不得覆盖当前main、PLAN、CURRENT或真实证据。
 - 任何历史资料/对话/Library副本只有在其具体约束被正式写入当前main中的Owner裁决、MHKA、专业合同或PLAN后，才按该正式归属生效。
