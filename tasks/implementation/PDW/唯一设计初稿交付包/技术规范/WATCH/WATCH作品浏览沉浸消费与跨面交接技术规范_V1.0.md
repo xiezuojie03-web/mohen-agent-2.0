@@ -10,6 +10,8 @@ WATCH是已发布作品的策展浏览与沉浸消费空间，不是第二HOME�
 
 ## 2. 作品身份与消费资格
 
+消费判断必须以精确WorkRevision及当前published pointer为对象身份，并同时核验rights、purpose、consumer、scope及撤权状态；这些条件是相互关联但不可互相替代的服务端判断。跨面引用不得将一个场景下的消费许可自动扩展为其他purpose、consumer或scope。
+
 作品消费必须绑定精确WorkRevision及正式published pointer。页面不能以作品标题、列表缓存或旧修订代替唯一发布真源。访问资格、媒资权利、身份和撤权状态必须由服务端重新核验；审核通过不等于发布，未发布或已撤权内容必须失败关闭。
 
 ## 3. 沉浸消费结构
