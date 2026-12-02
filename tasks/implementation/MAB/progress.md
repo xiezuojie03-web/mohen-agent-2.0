@@ -1603,3 +1603,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **PLAN残留章节清理：** 最终结构核验发现，V1.43正文中因章节替换边界问题仍残留一份完整的旧B3-R章节，虽然CURRENT/索引已取消该路线，但这会让PLAN内部继续存在独立阶段定义。已从PLAN正文删除该旧章节，仅保留版本沿革和B0—B3对旧审查成果的继承引用。PLAN最终Blob SHA：`f6b43a780626fb26cea3dfeeabcd4b3a847ee98a`；修正提交：`0895f7f329a9b08842008bbd2904e8f4be6431b5`。后续阶段B唯一顺序仍为B0→B1→B2→B3→B4→B5。
+
+
+- **清理后最终回读（2026-12-02）：** 再次读取PLAN、AGENTS、AUTHORITY_INDEX、CURRENT、阶段B总报告、B3施工图册和progress。PLAN V1.43正文已不存在B3-R独立阶段章节；正文现行顺序为B0→B1→B2→B3→B4→B5，B3-R仅保留在历史版本沿革及B0—B3对既有成果的继承说明中。AGENTS、AUTHORITY_INDEX、CURRENT、报告及B3附件的当前路线/状态一致；B0为唯一下一任务，B0—B3均ISSUED_PENDING_REVIEW，阶段C仍NOT_AUTHORIZED。最终PLAN Blob SHA：`f6b43a780626fb26cea3dfeeabcd4b3a847ee98a`。本次回读起点main HEAD：`c1a3ae2cf9f9f9df777769ee963af427ddcaeb3f`。
