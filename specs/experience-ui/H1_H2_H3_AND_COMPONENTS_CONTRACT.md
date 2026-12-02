@@ -1,4 +1,4 @@
-# 墨痕H1/H2/H3历史叙事与I组件专业执行合同
+# 墨痕H1/H2/H3历史叙事与I组件专业执行合同（B0.3增量修订）
 
 > 设计镜像声明：本文件是可交付的**完整目标规范正文**，仅当经Owner授权的工程原子切换及测试通过后在仓库生效。Library状态不等于GitHub/生产已生效；任何未授权操作继续HOLD。
 
@@ -162,13 +162,13 @@ H3样板只证明有限范围的方法可用。不得把M2短篇外推为五母�
 
 三种顺序必须区分：长期价值层级、当前建设优先顺序、用户进入路径。Studio优先施工不代表墨痕最终是视频内容工厂；WATCH可消费Studio作品，但不是EXP的必经入口。
 
-### 4.6 双组件表达合同
+### 4.6 双组件表达合同（适用范围限定）
 
-视觉舞台呈现当前历史场景、原件、时间/空间关系、对照或作品画面；墨痕叙事承担发现讲述、导演意图、必要前提、条件化引导、疑问和下一步探索。两者可随模式/屏幕宽度改变位置和状态，但不能退化成只有聊天框或只有图文排版；必须保持上下文、当前位置和返回连续性。证据/返查可作为可控信息面，不改变双组件的核心职责。
+双组件仅适用于Studio、EXP、WATCH。视觉舞台分别为创作舞台、探索舞台、观看舞台；墨痕叙事承担对应工作面的情境理解、协作/发现讲述、必要前提、条件化引导、疑问和下一步动作。两者可随工作面和屏幕宽度改变位置与状态，但不能退化成只有聊天框或只有静态图文排版；必须保持上下文、当前位置和返回连续性。证据/返查可作为可控信息面，不改变双组件核心职责。HOME、Admin、Personal Space不强制舞台容器、双栏或双组件布局。WATCH作品世界是观看舞台内的发现/组织状态，不是第三组件或第二个HOME。
 
-## 5｜F01—F05、62模块、152动作与工程映射边界
+## 5｜F01—F06、62模块、152动作与工程映射边界
 
-- F01—F05是当前唯一认可的五页视觉目标；其页面身份为HOME、STUDIO、WATCH、EXP、ADMIN。
+- F01—F06是当前六工作面产品目标：F01 HOME、F02 Studio、F03 WATCH、F04 EXP、F05 Admin、F06 Personal Space。六工作面不等于六个内容模式；普通用户移动端主导航仍为HOME、EXP、Studio、WATCH、Personal Space五项，Admin经账户/授权入口进入。
 - 19组件是可复用交互能力目录；62模块是五页的业务模块组合；152动作是具体用户触发→服务/事件→数据Owner→成功/失败结果的动作合同；85候选API/事件是接口候选。四者不能互相替代。
 - U07中152动作必须逐项保留`action_id,screen,module_id,ui_trigger,role,permission_guard,input,expected_output,service/event,data_owner,denied/failure,positive_assertion,negative_assertion,runtime_status`；当前U07标记`NOT_RUN`的动作不得写成真实运行通过。
 - 页面状态共用`INITIAL_LOADING,READY,EMPTY,PARTIAL_COVERAGE,ERROR_RETRYABLE,ERROR_FINAL,AUTH_REQUIRED,ROLE_FORBIDDEN,STALE_REVISION,SAVE_PENDING,SAVE_SUCCEEDED,SAVE_FAILED,RIGHTS_REVOKED,QUALIFICATION_INVALIDATED`等；具体页面转换、守卫顺序和异常关闭按U07状态机，KAD4绑定真实代码。
@@ -191,3 +191,8 @@ Owner主要判断：作品是否愿意继续读、记住什么、哪里无聊/�
 - H1叙事判断/五母题、H2七导演决策与H3联合节拍谱在Studio可以使用**合法研究候选**组织私人WorkDraft，但需显示认识身份、来源/版本、可追溯D阶段及G缺口；作品表达的流畅不允许凭空升级史实或替代实际Source/ReadUnit/MaterialEvidence。知识史实修改必须回原D/G，纯表现节奏修改才只在H2/H3及作品rev发生。
 - Studio首次对话可见真实Agent检索、内外派工和成果回流，不可把固定文案/假回执当`RESEARCH_DONE`。右侧作品可逐步成形，保存/局部修改/退修遵守版本CAS和媒资操作权；F05 Admin知识业务是运营Admin内部子功能，旧独立平台HTML不得进入正式施工。
 - KAD5两题A→B的知识增量以**具体A修订→B合法使用事件→新有据L3/L4主张或新来源/读取**可反查，不能靠两部叙事图册完成证明。WATCH轻阅读沿作品同一已发布rev及当前合法知识/媒体使用，EXP完整探索设计保留但后置工程实施。Owner验收文化表达与生活连接，不签数据库或G权限。
+
+
+## 10｜B0.3六工作面与三工作面双组件边界（2026-12-02）
+
+本节仅校准本专业合同中的产品模式引用，不重定义MHKA-02的产品职责或PDW交付细节。Studio、EXP、WATCH分别保留创作、探索、观看舞台；全局墨痕唯一，按当前工作面情境承担不同协作职责。HOME、Admin、Personal Space不强制舞台容器、双栏或双组件布局。Personal Space为F06正式工作面，不是普通账户设置页；账户入口只承担身份/导航，不吞并个人兴趣脉络、继续体验、旅程、收藏、札记与个人数据控制。移动端五项主导航和Admin账户/授权入口按MHKA-02 §13.1执行。
