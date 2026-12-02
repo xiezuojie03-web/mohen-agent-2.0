@@ -147,7 +147,7 @@
 
 ## 8. PDW唯一设计初稿交付包
 
-**唯一正式入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；本轮写入后Blob SHA待最终回读登记。该入口统一指向PDW-06 R4原始HTML实体，并索引全局底座及HOME、EXP、Studio、Admin、Personal Space、WATCH七份功能技术规范。
+**唯一正式入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；Blob SHA `e35cc546c8bbd5ecd2d904bddf373e10ec9659e7`。该入口统一指向PDW-06 R4原始HTML实体，并索引全局底座及HOME、EXP、Studio、Admin、Personal Space、WATCH七份功能技术规范。
 
 **唯一全平台HTML：** `tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。只引用原实体，不复制。
 
