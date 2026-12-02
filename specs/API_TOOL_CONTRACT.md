@@ -209,7 +209,7 @@ API-043、API-044 的目标 GET 不存在（同路径现有 POST 继续保留）
 
 逻辑操作组：PersonalProfile/Preference读写、InterestCandidate呈现与用户确认/拒绝、InterestRelation维护、PersonalExperience/Resume读取与恢复申请、PersonalJourney编辑、PersonalSave/Collection/ActionNote管理、PersonalDataGrant申请/查询/撤回、AgentSuggestion与AgentActionReceipt查询。
 
-每个请求必须包含可信会话主体；客户端不得提交或覆盖principal_ref/owner_user_id作为归属依据。所有个人对象按Principal Owner隔离，源业务引用必须包含source_type、source_id及适用的source_revision/WorkRevision/ExploreSession版本。跨面恢复只传引用和最小恢复摘要，目标工作面重新核权。AgentSuggestion为候选，必须用户确认才成为正式兴趣/旅程节点；AgentActionReceipt记录受托动作，不代表用户同意或授权。个人数据默认私有；分享是单独、明确、可撤销的动作。
+当前API目录中GET /api/auth/me与GET /api/session/me仅返回认证账户、角色和会话状态；POST /api/auth/register仅创建认证账户；这些接口不是Personal Space个人资料/兴趣/旅程/收藏/Resume API。当前仓库未发现专属Personal Space领域Route。故本节列出的操作组是本代目标API合同，B1须先核验既有服务/Repository等价性；只有不存在等价能力时才冻结唯一HTTP路径并新增Route，不得为界面按钮机械地一项一接口。每个请求必须包含可信会话主体；客户端不得提交或覆盖principal_ref/owner_user_id作为归属依据。所有个人对象按Principal Owner隔离，源业务引用必须包含source_type、source_id及适用的source_revision/WorkRevision/ExploreSession版本。跨面恢复只传引用和最小恢复摘要，目标工作面重新核权。AgentSuggestion为候选，必须用户确认才成为正式兴趣/旅程节点；AgentActionReceipt记录受托动作，不代表用户同意或授权。个人数据默认私有；分享是单独、明确、可撤销的动作。
 
 ### 10.2 ProductLevel机器语义
 
