@@ -24,6 +24,7 @@
 | PDW-SPECIAL-01 | 七个工作包各自最新正式签收成果继续承担专项独有行为、状态、数据/权限、跨面交接、工程映射、依赖和HOLD/DEFER责任；R4不取代专项成果 | 阶段B总报告V1.1 §B0.3及§2；各PDW正式入口/关闭报告 | 所有阶段B/C；涉及对应工作面的任务 |
 | MAB-REPORT-01 | 阶段B唯一连续更新成果权威总报告为《墨痕_全平台统一工程交接审查与实施基线》V1.1；B0—B5成果连续回写该报告，不另建平行子阶段总报告 | PLAN §7.1.1；阶段B总报告V1.1；阶段B报告治理标准 | B0—B5 |
 | MAB-B-REVIEW-01 | 取消独立B3-R阶段；其设计权威一致性审查、必要修订/Owner裁决、B0/B1/B2继承性审核和B3施工图继承修订责任分别纳入B0、B1、B2、B3 | PLAN V1.44 §7.1 B0—B3；阶段B总报告V1.1及原B3-R历史附件 | B0、B1、B2、B3、B4、B5 |
+| MAB-B0.2-OWNER-CLARIFICATION-01 | MHKA/合同是完整架构体系，PDW是其中的产品层；双方须双向、多维度核查。PDW认可的全平台产品体验优先实现，现有架构和多轮开发形成的有效系统能力优先继承；墨痕全局能力综合评估；双组件仅适用于Studio/EXP/WATCH，HOME/Admin/Personal Space不强制舞台容器，WATCH作品世界属于观看舞台的发现/组织状态。 | 阶段B总报告V1.1 §B0.2.1.1（Owner连续补充说明）；§B0.2.4—§B0.2.10矩阵与差异 | B0.2、B0.3、B1—B3 |
 | MAB-B3-DRAFT-01 | 现有B3施工图册V1.0是已签发初版成果，当前状态ISSUED_PENDING_REVIEW；由本轮B3继承B0—B2复核结论并修订为最终施工图册 | PLAN V1.44 §7.1 B3；B3施工图册V1.0 §0/§10 | B3、B4、B5 |
 | MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
 | MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §3；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B0—B3 |
@@ -77,7 +78,7 @@
 **阶段B唯一成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（V1.1持续更新；启动时复核main Blob SHA）。
 
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
-- 阶段B总报告V1.1（持续更新；已含B0.1 Owner正式批准回执及B0.2双向核查/差异方案）：Blob SHA `a821866b8d081f358ba0662b18123f48388f1e45`。
+- 阶段B总报告V1.1（持续更新；已含B0.1 Owner正式批准回执及B0.2 56项双向多维度核查矩阵/差异方案）：Blob SHA `e0d4c4249b464237f55947706fb94e812de5d15b`。
 - B3初版施工图册V1.0：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `c1534f2f6202eaadb6afa6d862966efe730a2a76`。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
@@ -157,6 +158,6 @@
 
 **使用边界：** PDW历史正式入口/关闭报告仅作来源追溯，不是理解设计的前置依赖。实现底层能力时按总索引定点读取适用专业合同；MHKA仍是更高层架构权威。B0.1已获Owner正式批准；B0.2已完成执行方自检并提交Owner审核，尚未Owner准出；B0.3/B1均未启动，PLAN V1.44未修改。
 
-**B0.2核查结论导航：** 阶段B总报告V1.1 B0.2章节含MHKA-00—05权威身份表、九份专业合同状态表、四方向独立结论、四组承接矩阵、B01—B07/DE01/G01差异方案及Owner审核事项。当前差异共9项（B类7、D/E交叉1、G类1）；建议与拟修改文件/章节均已列明。
+**B0.2核查矩阵导航：** 阶段B总报告V1.1 §B0.2.1.1记录Owner连续补充原则；§B0.2.4—§B0.2.5为唯一56项双向多维度核查矩阵及四方向结论；§B0.2.6—§B0.2.10登记B01—B07、DE01、G01—G03共11项差异/冲突/待补证及处理方案、Owner状态和B0.3边界。Owner已明确F06和双组件原则；G02/G03为HOME历史世界/WATCH作品世界的服务映射待证，不预先认定技术缺失。
 
-**当前未决边界：** Owner须审核Personal Space上位身份、双组件适用范围、UserLevel命名/权限边界、PersonalDataGrant与个人数据合同分工、EXP对象/事件/持久化、全局ContextEnvelope/TaskReceipt映射、Admin治理对象、WATCH API-081隔离及移动导航五项/六入口。未批准前保持对应HOLD；不得启动B0.3或B1。
+**当前未决边界：** Personal Space F06身份和双组件适用范围已由Owner明确；仍待Owner审核UserLevel命名/权限边界、PersonalDataGrant与个人数据合同分工、EXP对象/事件/持久化、全局ContextEnvelope/TaskReceipt映射、Admin治理对象、WATCH API-081隔离及移动导航五项/六入口。G02/G03由执行方补齐HOME/WATCH现有服务映射证据。未完成B0.2 Owner审核前不得启动B0.3或B1。
