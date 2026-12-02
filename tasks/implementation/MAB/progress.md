@@ -1414,3 +1414,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 同步明确阶段C使命：依据最终获批MHKA设计权威、PDW-00—06正式产品设计、现行专业合同和最终B3施工图，将M5建设到获批产品目标；当前工程能力不得成为产品目标上限。实施中出现设计/合同/施工图冲突或必须改变上位设计时，暂停受影响单元，进入正式变更审查和Owner裁决，工程团队不得自行决定产品方向或裁剪目标。
 - 本轮追加修订仅涉及PLAN文档治理条款，提交 0147aef403db9538f3ff008b2f0ee6c6e06413b7；最终PLAN Blob SHA dafa67d4716c4823d10d8092a4eca9d2876ddb66。
 - 对PLAN、V1.1总报告、B3附件、CURRENT、AGENTS及progress再次回读；五层模型、阶段顺序、B3-R准出、B3最终交付、B4/B5/阶段C阶段门、版本/索引及状态镜像全部PASS。最终状态维持 PLAN_V1.35_UPDATED / GOVERNANCE_DOCS_SYNCED / SELF_CHECK_PASS / B3-R_READY / STAGE_C_NOT_AUTHORIZED。
+
+## 2026-12-02｜MAB-ENG-01文件权威位置核验与治理修正
+
+- **核验起点：** 从GitHub `main`读取仓库，起始HEAD为`215fa986c5c71dfc87b97fb278883abcbeed908f`。核查PLAN V1.35、AGENTS、CURRENT、阶段B唯一成果权威总报告V1.1、B3施工图册V1.0及MAB-ENG-01仓库内输入文件。
+- **文件事实：** 仓库中存在`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md`，正文身份明确为历史增量交接说明、非设计权威、非新专项任务书；其HEAD、CI、数据库、部署及M0—M8内容均为2026-11-02历史快照。未在main中核实《MAB-ENG-01_墨痕新架构工程接续施工与体验保全_受控任务书_V1.0/V1.1.md》或此前所称Library受控路径。
+- **问题确认：** PLAN V1.35 B3-R输入清单仍把“受控任务书V1.1（Library受控文件）”列为必读输入；AGENTS仍把MAB-ENG-01受控任务书列入权威顺序；progress既有V1.35修订记录亦将Library副本称为受控文件。这与“GitHub main为唯一正式施工文件权威”的治理原则不一致。
+- **修订结果：** PLAN升级V1.36，新增MAB-ENG-01历史文件身份、效力及约束继承规则，删除B3-R对Library任务书的输入依赖；AGENTS移除其独立权威层级并增加历史材料读取边界；仓库内增量交接书增加当前效力声明并将资料库任务书引用降为历史说明；阶段B总报告V1.1追加文件身份/权威位置校正章节；根CURRENT同步PLAN V1.36及文件治理状态。
+- **版本治理：** 阶段B总报告继续使用唯一连续更新文件V1.1，不另建平行报告；原B3施工图册V1.0没有引用该任务书，38项施工内容不受本次文件身份校正影响，因此未修改附件。
+- **提交：** PLAN `ba4c649120c8052c264a43442b11d4cd07d784b6`；AGENTS `609d2db3a8418f6c8c4c3b8ec20806418674eada`；历史增量交接书 `aea1480facbf0001c38c46b945c15e09ee75d06b`；阶段B总报告 `22c37be07403be13ddabc2050170d08108881586`；CURRENT `749456949abb618271696730ed8411660ab86626`。均写入main，未创建分支。
+- **执行边界：** 本轮仅修改治理文档；未启动B3-R实际审查、未修订B3施工图、未启动B4/B5或阶段C；未修改生产代码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。
+- **当前施工位置：** B3-R仍为PLAN规定的下一阶段；阶段C仍未获授权。本次文件治理修正不构成B3-R启动授权，也不改变阶段B工作顺序。
+- **自检状态：** 已完成定点文本替换与GitHub写入回执；最终全文件回读及交叉引用复核待本轮末尾完成，未提前标记最终SELF_CHECK_PASS。
