@@ -1510,3 +1510,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 - **补充最终回读（2026-12-02）：** 再次核对阶段B总报告B3.2附属文档登记中的B3初版施工图册Blob SHA，与当前main实际SHA `b5d865f5f692098dfa49f12df6fa973bd9990b87`一致；B2.6的历史`B3_READY`与原B3初版的历史`B4_READY`均有后续阶段门补充说明。ENGINEERING_HANDOFF_CURRENT的11个相对链接逐一解析均存在；与此前核心治理文件65个相对链接合计76个链接目标，未发现断链。阶段B总报告和B3施工图册本身无Markdown相对链接。当前PLAN V1.39、AGENTS、CURRENT、AUTHORITY_INDEX、阶段B总报告V1.1及B3初版图册的版本/Blob SHA相互一致。此补充不改变当前唯一下一任务B3-R，也不表示B3-R已启动。
 - **补充核验起点main HEAD：** `7020ccdbcb5810893cb61849ff5b0200dce09fcc`。
+
+
+## 2026-12-02｜PLAN V1.40与PDW权威继承机制补强及最终一致性核查
+
+- **核验起点：** 本轮从GitHub main现行文件读取开始；全部修改均以逐次回读的当前Blob SHA更新，未使用资料库副本或对话中的旧文件作为写入源。最终治理文档更新前main HEAD：`cdadd3e86c94fd765d296e4fafe98c0c68822e56`。
+- **本轮授权范围：** 修复前轮已明确的四项问题：PDW-06入口过期PLAN权威声明；B3-R依赖Mapping定向读取造成的七包遗漏风险；七包最终签收成果缺少直接定位；施工计划/索引/状态及相关文件的版本和引用同步。未启动B3-R实质审查。
+- **修订一｜PLAN V1.40：** 将PDW七包最终签收完整性核验和Mapping/Owner裁决驱动的专项原文核验明确为两遍流程；Mapping不再是唯一发现来源。PLAN仍为唯一施工权威，B0→B1→B2→B3-R→B3→B4→B5顺序、工作范围和授权边界不变。PLAN Blob SHA：`28fd830f9c3486b3bb2118aa3d0f667e32d5fa01`。
+- **修订二｜PDW-06正式入口V1.0：** 开篇现行权威改为PLAN V1.40；V1.37只保留为历史执行依据；补充版本效力说明。最终入口Blob SHA：`b399e034f095a74177c6833892ba9b67b47631cd`。
+- **修订三｜AUTHORITY_INDEX：** 新增§3.1七包最终签收成果定位表，列明七份正式入口、当前入口SHA、最终关闭/Owner签收回执章节、状态、唯一最终交付物路径和实体SHA；B3-R路线规定第一遍不按Mapping筛选，第二遍再按Mapping、Owner裁决和发现缺口定向读原文。七份正式入口Blob SHA与main逐项回读全部匹配；七个最终HTML实体均存在，实体SHA与索引登记一致。AUTHORITY_INDEX最终Blob SHA：`8a0c102a160fc105138e9ddcf26edae4c3dae36c`。
+- **修订四｜签收状态澄清：** PDW-00入口新增§10.21，明确2026-11-28 Owner签收事实，并将§10.19中签收前条件性提示标注为已满足的历史条件，消除“已签收”与“等待Owner确认”并存造成的歧义。PDW-00入口Blob SHA：`07b72d3ec958c2b569450212c8c51a65f88c142d`。
+- **配套同步：** 已同步AGENTS、CURRENT、ENGINEERING_HANDOFF_CURRENT、阶段B唯一成果总报告V1.1及B3初版施工图册V1.0。阶段B总报告继续保持唯一V1.1身份；B3施工图册继续保持V1.0初版、非最终、非授权身份。未创建平行总报告、第二套Mapping或第二份施工计划。
+- **最终核查范围：** 回读PLAN、AUTHORITY_INDEX、AGENTS、CURRENT、TASK_EXECUTION_PROTOCOL、PDW统一设计—工程交接标准、阶段B报告治理标准、PDW-00/PDW-06正式入口、阶段B总报告V1.1、B3初版施工图册及平台交接页；逐项核验七个PDW入口SHA和七个最终原型实体；核对PDW-06 R4唯一全平台整合原型身份及专项责任关系；检查B0/B1/B2/B3-R/B3/B4/B5顺序、Owner签收状态、当前授权边界和历史版本声明。
+- **链接核验：** 对PLAN、AUTHORITY_INDEX、PDW-00入口、PDW-06入口、AGENTS、CURRENT、ENGINEERING_HANDOFF_CURRENT、阶段B总报告V1.1、B3初版图册执行Markdown相对链接检查；共检查链接目标，未发现断链（各文件检查数：43、0、1、5、0、21、11、0、0）。
+- **一致性结论：** 当前PLAN V1.40；PDW-06入口V1.0；PDW-00—PDW-06七份入口与七个唯一最终原型实体路径均可读取；七包入口SHA、最终交付物实体SHA和签收回执定位已形成闭环导航。R4仍为唯一当前全平台整合HTML原型，七包专项签收成果继续承担各自独有责任。未发现会阻断B3-R启动的未修复文档权威冲突。
+- **执行边界：** 未启动B3-R实质审查；未修订38项Mapping或B3施工图内容；未启动B4/B5或阶段C；未修改生产源码、API、数据库、Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。
+- **最终状态：** `PLAN_V1.40_PDW_AUTHORITY_INHERITANCE_HARDENED / FINAL_GOVERNANCE_READBACK_PASS / B3-R_NEXT / STAGE_C_NOT_AUTHORIZED`。B3-R仍是唯一下一任务；正式启动时仍须按PLAN V1.40、AUTHORITY_INDEX §3.1/§5和固定入口读取规则执行。
