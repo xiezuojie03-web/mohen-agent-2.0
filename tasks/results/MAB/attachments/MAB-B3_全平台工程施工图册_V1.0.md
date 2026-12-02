@@ -504,6 +504,82 @@ Creator / authenticated Session
 - **HOLD/DEFER：** H-14及H-09保持；U-006样例语义已按Owner批准纠正，不再作为未决Owner事项。
 - **专业授权门：** 不新增表/API、不改身份权限/RLS；须Security/API/Persistence和阶段C批次授权。
 
+## 3.6 WATCH与个人空间（W-01—W-05、P-01—P-03）
+
+### WATCH总体原则
+
+WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费是连续体验。作品正文、PublishedPointer、G5、rights、purpose、consumer、scope沿M5唯一真源。WatchSession只负责WATCH进度，不等价Personal Resume/收藏/札记/兴趣。个人进度不能成为第二作品库或第二资格源。
+
+### W-01｜WATCH作品策展、PublishedPointer与沉浸消费
+
+- **Mapping/最终裁决：** W-01；`ADAPT_EXTEND + ADAPT`。
+- **设计来源：** R4 WATCH作品世界；WATCH规范V1.1 §9.1—§9.5；Owner批准的B0.2产品原则。
+- **专业合同：** KALC、API §10.6、PERSISTENCE §6.4、SECURITY §12.4、EXPERIENCE。
+- **当前工程事实：** WatchGallery、API-025/026及listWatchEligible目录/详情基础存在；PublishedPointer、WorkRevision和局部G5资格存在；API-029 related仅取合格目录前六项，不是策展或语义关系发现。
+- **施工处理：** KEEP合法目录/详情、PublishedPointer、精确WorkRevision及逐请求资格基础；ADAPT R4作品世界策展、作品选择、章节/依据、沉浸舞台和返回呈现；不建第二作品库、不复制Work正文。
+- **数据/API/事件/权限：** 每个作品绑定published pointer当前指向的精确WorkRevision；读取/媒资按purpose、consumer、scope、rights及当前G5资格逐请求检查；API-029不能作为历史关系或自动推荐证据；观看/停留不等于喜欢。
+- **依赖/责任：** WATCH/Publication/M5 Owner、媒资/权利Owner；依赖合法PublishedPointer、WorkRevision、G5及rights。
+- **验收/回归：** 仅展示当前合格作品；进入时Revision一致；撤回/资格失效后新请求拒绝；章节/依据引用合法；返回锚点不携带权限；R-09/R-10。
+- **失败/恢复/回滚：** 作品撤回或Revision失效时关闭进入并显示不可用；恢复时重新读指针/资格；回滚仅回退Gallery呈现，不恢复撤回作品。
+- **HOLD/DEFER：** D-01复杂媒介保持DEFER；D-02无证据语义推荐保持DEFER。
+- **专业授权门：** 不改发布真源、G5、API、媒资代理或rights；未来适配须M5/WATCH/API授权。
+
+### W-02｜观看进度与API-081资格（HOLD）
+
+- **Mapping/最终裁决：** W-02；`HOLD + ADAPT`；H-03/H-04/H-05。
+- **设计来源：** R4 WATCH进度/章节/个人继续体验；WATCH规范V1.1 §2—§6/§9。
+- **专业合同：** API §10.6、SECURITY §12.4、PERSISTENCE §6.4、KALC。
+- **当前工程事实：** API-081 Route调用listPublished而非listWatchEligible；Route读写owner_user_id/revision_id，但真实public.watch_sessions仅work_id、playhead、updated_at三列；RLS=true但policy_count=0；迁移202611020900_kad1_watch_revision_isolation未应用；当前2条历史行缺Owner/Revision。
+- **施工处理：** 保留API-081业务意图和现有Route作为未来最小适配入口；仅在授权后对齐当前G5/consumer/rights、主体、精确Revision及进度单位；不得写成已修复或可用。
+- **数据/API/事件/权限：** WatchSession逻辑作用域至少包括Principal/Owner、work_id、revision_id和session/device scope；playhead_value与playhead_unit分离，并保留chapter_ref/segment_ref；游客状态只可本地或明确匿名会话；不能共享登录用户进度。
+- **依赖/责任：** WATCH/API、Persistence/DB、Security、Studio内容映射Owner；依赖H-03/H-04/H-05全部关闭。
+- **验收/回归：** GET/POST逐请求重验主体、精确WorkRevision、G5/consumer/purpose/scope/rights；跨用户/跨设备/旧Revision/撤权拒绝；单位、章节映射、幂等、并发和恢复实测；历史孤儿隔离。
+- **失败/恢复/回滚：** 资格/Schema/策略不满足时拒绝进度读写；恢复重新核权；回滚关闭API-081新写入并保留审计，不回填猜测归属。
+- **HOLD/DEFER：** H-03/H-04/H-05均保持HOLD。
+- **专业授权门：** 本轮不改API、Schema、迁移、RLS、数据或权限；任何实施需M5/WATCH/API/Persistence/Security独立授权。
+
+### W-03｜watch_sessions迁移、RLS与历史孤儿隔离（HOLD）
+
+- **Mapping/最终裁决：** W-03；`HOLD + ADAPT`；H-04/H-05。
+- **设计来源：** WATCH规范V1.1 §2/§4/§6/§9；PERSISTENCE §6.4；SECURITY §12.4。
+- **专业合同：** PERSISTENCE、SECURITY、API。
+- **当前工程事实：** 目标迁移202611020900_kad1_watch_revision_isolation未应用；真实表只有work_id/playhead/updated_at；RLS开启但0策略；2条历史行缺Owner/Revision。不得假设GitHub migration等于云端已应用。
+- **施工处理：** ADAPT方向仅是未来对齐真实Schema、Route和隔离策略；先只读核对迁移账、表结构、约束、行数、备份与调用方，再提交最小迁移候选；本轮不执行。
+- **数据/API/事件/权限：** 两条历史记录一律隔离为`LEGACY_UNATTRIBUTED`；不得推测用户、作品、Revision、设备或时码单位；Owner/Revision/device scope必须由可信服务端确定。
+- **依赖/责任：** Persistence/DB Owner、WATCH/API Owner、Security Owner；依赖H-04/H-05及H-09相关权限门。
+- **验收/回归：** 迁移账/Schema/约束/RLS策略与Route字段逐列一致；旧行隔离；匿名/跨用户/跨Project拒绝；迁移前后对账、备份恢复和回滚实测；playhead/章节/Revision准确。
+- **失败/恢复/回滚：** 迁移预检或回填证据不完整即STOP；回滚按经演练的兼容方案恢复结构/写入入口；不删除历史行、不赋予猜测归属。
+- **HOLD/DEFER：** H-04/H-05保持HOLD。
+- **专业授权门：** 不应用迁移、不改DDL/Schema/RLS/数据；需Persistence/DB/Security/M5授权及阶段C明确批次。
+
+### W-04｜私有媒资代理与逐请求rights
+
+- **Mapping/最终裁决：** W-04；`ADAPT_EXTEND + KEEP`。
+- **设计来源：** R4 WATCH媒资呈现；WATCH规范V1.1 §2/§6/§9.2。
+- **专业合同：** KALC、API、SECURITY、PERSISTENCE。
+- **当前工程事实：** 当前服务端代理存在listWatchEligible、资产/原件/权利/hash守卫；真实云端Storage撤权/缓存行为未运行验证。
+- **施工处理：** KEEP服务端代理和逐请求守卫；仅在获授权真实测试发现具体缺口时，局部ADAPT存储适配/cache/no-store行为。
+- **数据/API/事件/权限：** 不直接暴露私有Storage URL；每次请求重验当前资格、用途、consumer、scope、rights和原件hash；短签URL不能替代撤权；不跨consumer借资格。
+- **依赖/责任：** WATCH/M5媒资/Storage Owner；依赖G5资格、rights和原件Hash。
+- **验收/回归：** 每请求资格/用途/rights/hash；撤权后新请求拒绝；缓存不可复活旧字节；Storage失败失败关闭；R-09/R-10。
+- **失败/恢复/回滚：** Storage/资格失败拒绝媒资；恢复重新核验；回滚关闭媒资入口，不公开原始URL。
+- **HOLD/DEFER：** 云端Storage/HTTP撤权保持NOT_RUN；D-01复杂媒介DEFER。
+- **专业授权门：** 不改Storage配置、公开URL或权限；需M5/WATCH/Storage授权。
+
+### W-05｜用户主动收藏、札记与继续体验
+
+- **Mapping/最终裁决：** W-05；`NEW_ENGINEERING + ADD`；H-14/H-15。
+- **设计来源：** R4 WATCH；WATCH规范V1.1 §4/§9.3；Personal Space规范V1.1 §8。
+- **专业合同：** SECURITY §12.2、API §10.1/§10.6、PERSISTENCE §6.1/§6.4、EXPERIENCE。
+- **当前工程事实：** WatchSession局部存在；Personal Space收藏/札记/Resume领域API与服务未证明。
+- **施工处理：** 只记录用户明确收藏、主动札记、显式继续体验；复用WorkRevision引用及个人空间唯一数据合同；新增服务只能在P-02/H-09授权后接线，不复制正文/进度真源。
+- **数据/API/事件/权限：** 用户主动行为必须有明确事件/回执；观看/停留本身不等于兴趣；保存源对象typed ref和精确Revision；PersonalDataGrant默认DENY。
+- **依赖/责任：** WATCH/Personal Space Owner；依赖P-02/P-03/H-14/H-15。
+- **验收/回归：** 用户主动点击才写入；取消收藏/撤回札记有回执；幂等；目标端重验权限；无隐式兴趣推断；R-10/R-11。
+- **失败/恢复/回滚：** 未登录/无Grant不写；跨Owner拒绝；Revision变化后指向原精确对象并可显示失效；撤权后不可继续读；回滚关闭个人行为接线。
+- **HOLD/DEFER：** H-14/H-15保持HOLD。
+- **专业授权门：** 不新增个人API/表/权限；需Personal Space/Security/API/Persistence及阶段C授权。
+
 ### P-01｜Personal Space五个体验区域与路由（受限）
 
 - **Mapping/最终裁决：** P-01；`NEW_ENGINEERING + ADD`；H-14。
