@@ -229,7 +229,7 @@ Admin逻辑操作覆盖GovernanceTask创建/分派/领取/转队列/暂停/恢�
 
 ### 10.6 WATCH进度API-081目标修订
 
-API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作用域区分，不再以work_id作为唯一身份。请求/响应最低语义：
+API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作用域区分，不再以work_id作为唯一身份。兼容边界：现有POST/GET /api/watch/sessions路径、work_id、revision_id、playhead字段及当前成功响应顶层ok/playhead形状应先保持兼容；新增chapter_ref、playhead_unit、device_scope、expected_version、idempotency_key采用显式可选扩展或版本化迁移，不得静默破坏旧客户端。请求/响应最低语义：
 - owner/principal ref由认证上下文确定，禁止客户端指定他人Owner；
 - work_id与revision_id必须同时存在并指向当前合法PublishedPointer对应的精确WorkRevision；
 - session_id或device_scope用于区分设备/匿名会话；游客不写入共享登录用户进度；
@@ -237,7 +237,7 @@ API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作�
 - updated_at、expected_version、idempotency_key支持并发控制和幂等；
 - 每次读取/恢复重新核验consumer、purpose、scope、媒体权利、知识资格和撤权状态。
 
-历史watch_sessions中缺少owner_user_id或revision_id的行属于身份不完整记录，必须隔离为LEGACY_UNATTRIBUTED并保留审计，不得自动归属用户、作品修订或迁移为有效进度。API-081仍为目标合同，未证明现有Route/DB已具备上述字段或行为。
+当前Route apps/web/app/api/watch/sessions/route.ts（Blob bacbfd73ff4af3a0118d7ab9e1aca0a85075d8f7）已按登录主体写入owner_user_id并携work_id/revision_id，GET/POST保留playhead；但它以listPublished()检查发布指针，尚不能据此证明每次进度读写都经过当前watch consumer G5/rights撤权守卫。初始迁移supabase/migrations/202610280950_watch_sessions.sql（Blob 7d422bab498a70b5f4cbc468d8e2c1cd0c4d8b71）仅定义work_id主键和playhead，未包含Route当前引用的owner_user_id/revision_id；不能把单个旧迁移文件当作当前真实Schema，必须在M0/M5只读核实后再提出增量迁移。历史watch_sessions中缺少owner_user_id或revision_id的行属于身份不完整记录，必须隔离为LEGACY_UNATTRIBUTED并保留审计，不得自动归属用户、作品修订或迁移为有效进度。API-081的Owner/Revision/设备隔离、当前资格校验及迁移应用状态均保持ENGINEERING_HOLD/NOT_VERIFIED。
 
 ### 10.7 错误与状态一致性
 
