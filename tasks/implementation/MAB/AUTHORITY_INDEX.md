@@ -109,19 +109,13 @@
 - **重点结论：** G02/HOME、G03/WATCH、B07/API-081、Personal Space和PDW03-H13均已在原Mapping内形成结论；具体HOLD及责任见总报告B1.5。
 - **准出：** 38/38复核；所有未知项有稳定ID、责任和处理建议；测试/运行边界真实；B2可启动。
 
-**B2｜差异裁决与实施分类**
-- **当前状态：** READY_FOR_START；前置B1已准出，唯一成果为阶段B总报告V1.1（Blob SHA abbc8a5980ec3404ac70c0cdfb8c107a60549899）。
-- PLAN：完整§7.1 B2及阶段B报告治理标准。
-- 阶段B总报告：B0、B1、B2完整章节；相关HOLD/DEFER及专业合同索引。
-- 设计/工程输入：沿用B1 Mapping逐项回查R4/专项来源和当前main证据；只对裁决缺口定点补读。
-
 **B2｜差异裁决、工程实施分类与授权边界继承性复核**
-- **当前状态：** READY_FOR_START；B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS。
-- PLAN：完整§7.1 B2及阶段B报告治理标准。
-- 输入：本轮B1准出；原B2.1—B2.6及38项分类；B0最终权威清单；现行专业合同和HOLD/DEFER记录。
-- 执行：逐项复核实施性质UI_ONLY/ADAPT_EXTEND/NEW_ENGINEERING/HOLD/DEFER与工程处理动作KEEP/ADAPT/REPLACE/ADD/DEFER双轴分类；对照B0/B1更新后的设计、合同和工程证据，更新最小实现边界、依赖、责任、关闭条件、专业授权门和Owner裁决；继承H-01—H-16、D-01—D-03及个人数据/权限相关限制。
-- 输出：总报告V1.1差异裁决与实施分类表的逐项更新，继续使用原38项Mapping ID。
-- 准出：38项均有依据和责任；复用/新增/替换边界清楚；HOLD/DEFER未被隐性解除；未决事项不会被误当作可施工授权。
+- **当前状态：** READY_FOR_START；前置B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS；唯一成果为阶段B总报告V1.1（Blob SHA abbc8a5980ec3404ac70c0cdfb8c107a60549899）。
+- **PLAN：** 完整§7.1 B2及阶段B报告治理标准。
+- **输入：** 本轮B1准出；原B2.1—B2.6及38项分类；B0最终权威清单；本轮B1更新的38项Mapping、证据索引和HOLD/DEFER/NOT_RUN/NOT_VERIFIED；现行MHKA/专业合同及当前main证据。
+- **执行：** 逐项复核实施性质UI_ONLY/ADAPT_EXTEND/NEW_ENGINEERING/HOLD/DEFER与工程处理动作KEEP/ADAPT/REPLACE/ADD/DEFER双轴分类；对照B0/B1更新后的设计、合同和工程证据，更新最小实现边界、依赖、责任、批次、关闭条件、专业授权门和Owner裁决；继承H-01—H-16、D-01—D-03及个人数据/权限相关限制。不得修改生产工程或把B2分类当作施工授权。
+- **输出：** 阶段B总报告V1.1差异裁决与实施分类表的逐项更新，继续使用原38项Mapping ID；不建并列报告或第二套Mapping。
+- **准出：** 38项均有依据和责任；复用/新增/替换边界清楚；HOLD/DEFER未被隐性解除；未决事项不会被误当作可施工授权。
 
 **B3｜跨层最终一致性复核与工程施工图册继承性修订交付**
 - PLAN：完整§7.1 B3及阶段B报告治理标准。
