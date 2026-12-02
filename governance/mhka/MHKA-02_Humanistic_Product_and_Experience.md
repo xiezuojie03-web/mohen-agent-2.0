@@ -171,7 +171,7 @@ H1五母题各有九项认知检查，共45项；H2有七类导演判断，必�
 
 HOME六种发现视角为“江河与城市、器物与生活、文明与遗迹、文字与思想、艺术与人物、交流与远行”。六视角是对同一历史知识世界的策展入口，不是六套独立领域模型。27条V1.8.3设计数据按对象/修订/来源/资格逐项绑定，作为原型设计夹具的身份必须保留；不得直接转成27张表或将夹具升级为真实内容。
 
-HOME的语义供给优先复用MHKA-03既有L5六类可信读模型：world_projections、story_seeds、discovery_paths、map_timeline_projections、evidence_pointers及其合法关联；历史实体、事件、关系和主张继续归L3/L4真源。API层复用现有材料/证据/空间/比较/公开作品读取能力及其等价服务，不新建HOME专属Truth或复制历史对象。每个HOME内容项必须携带typed object reference、适用revision、关系类型/比较口径、来源/证据引用、认识状态、G5 visual_stage资格、purpose、consumer、scope、rights和有效性；缺少证据或服务等价性时标记NOT_VERIFIED/HOLD，不把存在L5模型等同HOME完整策展服务已实现。六视角到27项设计夹具的逐项代码/API映射由B1工程Mapping复核，不在本架构章程虚构一对一映射。
+HOME的语义供给优先复用MHKA-03既有L5六类可信读模型中适用的公开/视觉分面，主要包括world_projections、story_seeds、discovery_paths、map_timeline_projections、evidence_pointers及其合法关联；agent_contexts是Agent受限上下文，不是HOME公开展示读模型。历史实体、事件、关系和主张继续归L3/L4真源。API层复用现有材料/证据/空间/比较/公开作品读取能力及其等价服务，不新建HOME专属Truth或复制历史对象。每个HOME内容项必须携带typed object reference、适用revision、关系类型/比较口径、来源/证据引用、认识状态、G5 visual_stage资格、purpose、consumer、scope、rights和有效性；缺少证据或服务等价性时标记NOT_VERIFIED/HOLD，不把存在L5模型等同HOME完整策展服务已实现。六视角到27项设计夹具的逐项代码/API映射由B1工程Mapping复核，不在本架构章程虚构一对一映射。
 
 ### 13.4 WATCH作品世界与现有发布/读模型的语义映射
 
