@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜工程入口与权威导航
 
-> 本文件只定义仓库级权威路由、AI施工必读顺序和通用执行纪律；不另立施工计划、验收标准、执行平台或生产授权。现行施工计划为 tasks/implementation/MAB/PLAN.md（当前版本V1.21）；产品体验深化与设计工程衔接的唯一顺序见PLAN §6 PDW-00—PDW-06；PDW顺序为PDW-00→PDW-01→PDW-02→PDW-03→PDW-04→PDW-05→PDW-06。PDW-00建立全平台统一体验底座，PDW-01继承性完善HOME，PDW-02独立重构Studio，其余工作包范围以PLAN和各正式入口为准。PDW-00唯一入口：tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md；PDW-02唯一入口：tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md。PDW-05已正式关闭；PDW-06为下一待启动工作包。
+> 本文件只定义仓库级权威路由、AI施工必读顺序和通用执行纪律；不另立施工计划、验收标准、执行平台或生产授权。现行施工计划为 tasks/implementation/MAB/PLAN.md（当前版本V1.35）；阶段B顺序为B0→B1→B2→B3-R→B3→B4→B5，当前下一待执行阶段为B3-R；PDW-00—PDW-06均已正式关闭并完成Owner签收，PDW-06 R4为唯一全平台整合基线。各阶段范围、依赖、准入/准出及成果继承关系以PLAN §7为准。
 
 ## 1. 权威顺序与不可越界的底线
 
