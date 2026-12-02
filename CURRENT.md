@@ -1,9 +1,9 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-01（阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已完成并获Owner确认，B1/B2/B3均已完成执行方自检，当前B3_COMPLETE / ENGINEERING_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY；阶段B整体仍须完成B4、B5并经Owner签署，阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；B3编制时main HEAD b8a6d2a290601ac9085bfb07afd7d0cbb0d7230f，E-01—E-29定点源码/合同Blob SHA已复核；本轮未运行浏览器、多视口、键盘/读屏、触屏、当前数据库/RLS、Agent Runtime、Provider、HTTP/E2E、CI或部署，相关证据仍NOT_RUN/NOT_VERIFIED；H-01—H-16及D-01—D-03继续有效，M5及个人数据安全HOLD未解除）
+> 当前核验日期：2026-12-02（阶段A前置基础工作按既有状态继承；PDW-00—PDW-06均已正式关闭并完成Owner签收；阶段B B0已完成并获Owner确认，B1/B2已完成执行方自检；原B3施工图册V1.0属于初版成果，待B3-R继承性审查，最终B3尚未完成；当前唯一下一任务为B3-R；B4/B5未启动，阶段C未授权、未启动；R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a保持不变；本轮未执行B3-R审查、未修订B3施工图、未运行浏览器/数据库/RLS/Agent/Provider/HTTP/E2E/CI/部署；H-01—H-16及D-01—D-03继续有效，M5及个人数据安全HOLD未解除）
 > PDW-00范围按Owner最新裁决收敛为全局体验底座：统一墨痕Agent、顶部导航、全局页尾、移动端底部导航；六个页面仅保留中性占位，不开展页面专属继承研究。  
 > PDW-02唯一有效原型：Studio V0.2，Blob SHA `3034b6964a0c03da6c737ab2dbff96793e5a963a`，提交 `104f890ae72e176327f405e35c220c62a0b3df4d`；五层技术交付自检及正式收口见PDW-02入口V1.1 §31。  
-> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.34 §0、§6、§7；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。唯一main执行。总体路线为“阶段A→PDW-00—PDW-06→阶段B→阶段C”；阶段B/C详细任务分别见PLAN §7.1/§7.2。
+> 唯一施工计划：tasks/implementation/MAB/PLAN.md V1.35 §0、§6、§7；CURRENT仅为状态镜像，不定义或替代任务顺序、准入/准出和验收条件。唯一main执行。总体路线为“阶段A→PDW-00—PDW-06→阶段B（B0→B1→B2→B3-R→B3→B4→B5）→阶段C”；阶段B/C详细任务分别见PLAN §7.1/§7.2。
 
 ## 1. 当前产品深化状态
 
@@ -76,17 +76,24 @@
 
 ## 4. 阶段B当前状态与下一步唯一任务
 
-**B3已完成：** `B3_COMPLETE / ENGINEERING_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`。本轮按PLAN V1.34 §7.1 B3完成全平台工程施工图册编制，38/38 Mapping均有施工图或受限施工说明；未重做B0/B1/B2，未修改生产工程。
+**当前阶段：** B0_COMPLETE / B1_COMPLETE / B2_COMPLETE / B3_INITIAL_COMPLETE / B3-R_NOT_STARTED / B3_FINAL_NOT_STARTED / B4_BLOCKED_PENDING_FINAL_B3 / B5_NOT_STARTED / STAGE_C_NOT_AUTHORIZED。
 
-- **唯一阶段B成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`，已新增B3章节并登记唯一附属技术文档。
-- **B3附属施工图册：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，文档ID `MAB-B3-BLUEPRINT-01`；覆盖G/H/X/S/A/P/W/C及M5/身份权限38项Mapping，详列当前main证据、施工边界、数据/权限、接口交接、异常、依赖、授权和验收。
-- **关键复用裁决：** 唯一D00—D05/L0—L5/G0—G5、Runner/Registry、资产/WorkRevision/PublicationSnapshot、G5/rights及现有Session/Owner机制继续复用；仅H-01首页门户局部组织、S-01 Studio阶段呈现、A-01 Admin九入口导航组织保留REPLACE。
+- **B0：** 已完成并获Owner确认；须在B3-R中按五层设计权威模型继承性复核。
+- **B1：** 38项Mapping及证据字段补强已完成执行方自检；须在B3-R中复核MHKA目标识别、PDW承接、专业合同映射及工程未实现导致的目标弱化风险。
+- **B2：** 38项差异分类及工程处理动作已完成执行方自检；须在B3-R中复核分类、裁决和HOLD/DEFER边界。
+- **原B3初版：** 施工图册V1.0已交付并完成原标准自检，保留为初版成果；不直接作废，但不再自动作为最终施工基线。
+- **B3-R：** PLAN V1.35新增的B3前置阶段，尚未启动；负责设计权威一致性审查、B0/B1/B2继承性审核、必要修订与Owner正式裁决。
+- **最终B3：** B3-R准出后，继承最终批准依据重新核验38项Mapping、修订受影响施工图并形成最终交付；尚未启动。
+- **B4/B5：** 等待最终B3准出；不得以B3初版启动。
+- **阶段C：** NOT_AUTHORIZED / NOT_STARTED；阶段B签署后仍须另行取得Owner独立启动授权。
+
+**唯一下一步：B3-R｜设计权威一致性审查、必要的设计修订与Owner正式裁决。** 本次PLAN及治理文档修订不等于B3-R实际审查启动。
+
+- **唯一阶段B成果权威总报告：** tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md，保持V1.1唯一身份；已追加B3-R阶段门、原B3初版状态和最终B3/B4/B5/阶段C衔接说明。
+- **原B3附属施工图册：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前状态为初版成果/待B3-R继承性复核/非最终基线。
+- **设计基线：** PDW-06 R4唯一全平台原型Blob SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a；PDW-00—06正式入口及签收成果作为专项责任输入继承。
 - **持续阻断：** H-01—H-16及D-01—D-03均未解除；独立Reviewer/Gate、Schema/RLS、API-081、watch_sessions、Agent Runtime、同一真实作品E2E、EXP跨Owner和个人私有数据均按原责任与授权门处理。
-- **验证边界：** 本轮未运行浏览器、多视口、辅助技术、云端DB/migration ledger/RLS、真实Agent/Provider、HTTP/E2E、CI或部署。源码Blob SHA复核不等于运行PASS。
-- **文档同步：** PLAN V1.34未修改；V1.1、根CURRENT与progress同步记录B3；本轮只新增施工图册及更新阶段B治理文档。
-
-**当前唯一下一步：B4｜施工顺序、批次与回归依赖整合。** 只有Owner明确下达新任务后才启动；B3完成不自动启动B4。B4仍须继承C0—C6及R-01—R-13，按PLAN V1.34 §7.1 B4执行。阶段C仍未授权，任何生产施工均不得开始。
-
+- **验证边界：** 本次仅修改施工计划及治理文档；未运行浏览器、多视口、辅助技术、云端DB/migration ledger/RLS、真实Agent/Provider、HTTP/E2E、CI或部署。源码Blob SHA复核不等于运行PASS。
 ## 5. 既有历史审计入口
 
 - [MAB工程全面审计报告 2026-11-26 V1.0](tasks/results/MAB/audits/MAB_工程全面审计报告_20261126_V1.0.md)。
