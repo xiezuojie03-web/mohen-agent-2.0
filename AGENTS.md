@@ -37,7 +37,7 @@ AGENTS、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL每次完整读取；CU
 | Agent、方法、Skill、混合AI | `governance/mhka/MHKA-04_Agent_and_Professional_Capabilities.md` | 按任务涉及能力读取相关章节 |
 | 工程、安全与运维 | `governance/mhka/MHKA-05_Software_Engineering_and_Operations.md` | 按任务涉及工程/安全事项读取相关章节 |
 | PDW专项 | `tasks/implementation/PDW/`各正式入口及关闭报告 | 以AUTHORITY_INDEX和阶段B Mapping指定章节为准；R4唯一整合HTML必须核验实际实体 |
-| 阶段B成果 | `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md` | 按当前B子阶段读取完整对应章节；不得只读总摘要 |
+| 阶段B成果 | 阶段级总报告 `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`；B0.2专属报告 `tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md` | 总报告读取阶段级摘要/状态/导航；B0.2/B0.3必须完整读取专属报告 |
 
 MAB-ENG-01历史交接书仅作为2026-11-02历史材料，效力见AUTHORITY_INDEX §7；ChatGPT资料库副本、旧压缩包和对话附件不构成当前施工权威。
 
