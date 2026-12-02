@@ -1407,3 +1407,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **最终Blob核验：** PLAN ce995496d217982c38a5d3bb9a6077fa964e8118；阶段B总报告V1.1 5c2ee84e1433a1bcdf8642c12a99e4b1dd614e01；B3附件V1.0 d01f6aa407101b6ceeb0d1aa7b35d3a05c0bac79；CURRENT最终Blob以本记录提交后回读为准；AGENTS 4d0d69bdb97a4515edcfb0e86e6034666a7b3dea。
 - **最终结论：** 文档一致性自检PASS。生产代码、API、数据库、Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署和生产运行状态均未修改；B3-R实际审查、B3最终施工图修订、B4/B5及阶段C均未启动。
 - **当前状态：** PLAN_V1.35_UPDATED / GOVERNANCE_DOCS_SYNCED / SELF_CHECK_PASS / B3-R_READY / STAGE_C_NOT_AUTHORIZED。
+
+### 2026-12-02｜B5与阶段C条款专项复核补记
+
+- 回读PLAN V1.35 §7.1 B5及§7.2后，补强B5明确自检项：五层依据、MHKA/PDW/专业合同一致性、B0—B3-R—最终B3继承链、最终B3/38项Mapping完整性、B4批次/依赖/回归可执行性、Owner裁决及文档版本状态。
+- 同步明确阶段C使命：依据最终获批MHKA设计权威、PDW-00—06正式产品设计、现行专业合同和最终B3施工图，将M5建设到获批产品目标；当前工程能力不得成为产品目标上限。实施中出现设计/合同/施工图冲突或必须改变上位设计时，暂停受影响单元，进入正式变更审查和Owner裁决，工程团队不得自行决定产品方向或裁剪目标。
+- 本轮追加修订仅涉及PLAN文档治理条款，提交 0147aef403db9538f3ff008b2f0ee6c6e06413b7；最终PLAN Blob SHA dafa67d4716c4823d10d8092a4eca9d2876ddb66。
+- 对PLAN、V1.1总报告、B3附件、CURRENT、AGENTS及progress再次回读；五层模型、阶段顺序、B3-R准出、B3最终交付、B4/B5/阶段C阶段门、版本/索引及状态镜像全部PASS。最终状态维持 PLAN_V1.35_UPDATED / GOVERNANCE_DOCS_SYNCED / SELF_CHECK_PASS / B3-R_READY / STAGE_C_NOT_AUTHORIZED。
