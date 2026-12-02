@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.38
+版本：V1.39
+
+本版更新（2026-12-02）：在V1.38深度审计基础上修复旧阶段门、旧版本号和章节迁移后的失效引用；将B2准出门明确为进入B3-R，B3-R不再引用PLAN V1.36；将M5相关的§19.1、§6.2、§0.2 E及验证/记录条款改为指向具体专业合同或TASK_EXECUTION_PROTOCOL章节；并补强B3-R专业合同定位和关键输入SHA核验。阶段顺序、任务范围和授权边界不变，B3-R仍为唯一下一任务。本轮仅修订施工治理文件，不启动B3-R、不修订B3施工图、不启动阶段C、不修改生产工程。当前状态：PLAN_V1.39_AUDIT_CORRECTIONS / B3-R_NEXT / STAGE_C_NOT_AUTHORIZED。
 
 本版更新（2026-12-02）：在V1.37基础上重构施工计划的信息架构，建立“AGENTS固定入口—PLAN完整施工权威—CURRENT状态镜像—AUTHORITY_INDEX决策与任务输入索引—TASK_EXECUTION_PROTOCOL执行标准—专项正式来源”的分层文档体系。将通用任务读取/执行纪律、PDW统一设计—工程交接细则、阶段B报告与附件治理细则、阶段状态术语从PLAN中分离为独立标准文件；PLAN保留路线、任务、范围、依赖、交付、准入/准出及关键阶段门，并为每个任务提供权威输入索引入口。明确每次任务完整读取AGENTS、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL，并读取CURRENT顶部状态摘要及当前活动阶段/任务状态块，随后按索引读取原始决策来源及必要实体。阶段B顺序不变，B3-R仍为唯一下一任务；本轮仅重构治理文档，不启动B3-R、不修订B3施工图、不启动阶段C、不修改生产工程。当前状态：PLAN_V1.38_RESTRUCTURED / TASK_READ_PROTOCOL_ESTABLISHED / AUTHORITY_INDEX_ESTABLISHED / B3-R_NEXT / STAGE_C_NOT_AUTHORIZED。
 
