@@ -1426,3 +1426,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **执行边界：** 本轮仅修改治理文档；未启动B3-R实际审查、未修订B3施工图、未启动B4/B5或阶段C；未修改生产代码、API、数据库/Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。
 - **当前施工位置：** B3-R仍为PLAN规定的下一阶段；阶段C仍未获授权。本次文件治理修正不构成B3-R启动授权，也不改变阶段B工作顺序。
 - **自检状态：** 已完成定点文本替换与GitHub写入回执；最终全文件回读及交叉引用复核待本轮末尾完成，未提前标记最终SELF_CHECK_PASS。
+
+
+- **最终回读与一致性自检补记（2026-12-02）：** 已回读PLAN V1.36、AGENTS、CURRENT、阶段B总报告V1.1、B3附属施工图册V1.0、MAB-ENG-01历史增量交接书及本progress。确认PLAN B3-R输入不再依赖Library任务书；AGENTS权威链不再包含MAB-ENG-01独立层级；总报告记录本次校正；CURRENT指向PLAN V1.36；B3图册仍明确是初版且同步引用PLAN V1.36；历史交接书明确其2026-11-02快照身份，旧开工指令不可直接执行。阶段顺序、B3-R下一任务和阶段C未授权状态未改变。文档交叉一致性自检PASS；本次未改生产工程。
