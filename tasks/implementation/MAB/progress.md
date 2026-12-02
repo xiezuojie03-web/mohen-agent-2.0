@@ -1506,3 +1506,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **执行边界与当前状态：** 本轮只修改施工治理、索引、状态及阶段B历史状态说明；未修改生产源码、API、数据库、Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。未执行B3-R审查、未完成B3最终施工图、未启动B4/B5或阶段C。当前唯一下一任务仍为B3-R；阶段C仍未授权。
 - **本轮审计结论：** 文档分层、任务必读入口、B3-R权威输入路线、B2/B3历史状态边界、PDW-06 R4唯一整合原型及关键Blob SHA相互一致；文档相对链接核验PASS。后续B3-R必须按PLAN V1.39和AUTHORITY_INDEX逐项执行，不能把本次审计视为B3-R本身。
 - **本条追加前main HEAD：** `6e2b0364437a3801e272695778175a473cb0fce1`。本progress追加提交后，以GitHub main最终回读SHA为准。
+
+
+- **补充最终回读（2026-12-02）：** 再次核对阶段B总报告B3.2附属文档登记中的B3初版施工图册Blob SHA，与当前main实际SHA `b5d865f5f692098dfa49f12df6fa973bd9990b87`一致；B2.6的历史`B3_READY`与原B3初版的历史`B4_READY`均有后续阶段门补充说明。ENGINEERING_HANDOFF_CURRENT的11个相对链接逐一解析均存在；与此前核心治理文件65个相对链接合计76个链接目标，未发现断链。阶段B总报告和B3施工图册本身无Markdown相对链接。当前PLAN V1.39、AGENTS、CURRENT、AUTHORITY_INDEX、阶段B总报告V1.1及B3初版图册的版本/Blob SHA相互一致。此补充不改变当前唯一下一任务B3-R，也不表示B3-R已启动。
+- **补充核验起点main HEAD：** `7020ccdbcb5810893cb61849ff5b0200dce09fcc`。
