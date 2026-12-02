@@ -64,7 +64,7 @@
 - 唯一R4 HTML：`tasks/implementation/PDW/prototypes/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。
 - R4交付报告：`tasks/implementation/PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md`；当前main Blob SHA `552a55cb689955ec2b1f84bd2c4144391fccecbf`（启动时仍须重新读取main并核对）。
 - R5正式收口报告：`tasks/implementation/PDW/PDW-06_R5_五层交付自检与正式收口报告_V0.1.md`；Blob SHA `6b3451b5ce1e4d388a754fb833f9d4c2f28759ba`。
-- PDW-06正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；Blob SHA `af3a35324ba0b9f3c6fbe413da0e9851040a33ca`。
+- PDW-06正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；Blob SHA `b399e034f095a74177c6833892ba9b67b47631cd`。
 
 ## 4. PDW与M阶段任务输入路线
 
