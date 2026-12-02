@@ -1,4 +1,4 @@
-# Persistence Binding Contract V2.0（目标）
+# Persistence Binding Contract V2.1（目标，B0.3增量修订）
 
 > **2026-11-06 数据生产继承补核／工程设计规范现行、运行资格HOLD。** 本文件在MHKA现行工程设计权威下约束候选、Gate、存储和权利；2026-10-15与旧工程文件仅作为历史设计来源。新架构设计现已指导工程，不等于数据库DDL/Storage/Reviewer已实装；M5施工按Owner暂停。第1—5节原有实现保护约束继续有效；具体数据库物理差异仍须按最新main与真实Schema核定，禁止把旧设计快照当当前实库事实。
 
@@ -65,3 +65,37 @@ Stage Executor只控制本成果写入与资格请求，不拥有独立Gate。�
 | L5 | 既有六类`read_model.*` | G3事实/ G4解释可合法分路，G5按消费者/动作/版本签发；P08只写失效控制记录，不造第七L5 | M4/M5 |
 
 DB与对象存储不共享事务：先元数据`PENDING`→上传不可变对象→服务端回读比对SHA及许可→`STORED_VERIFIED`→提交合法候选；失败留补偿、不可变尝试、孤儿回收与审计，不能让`memory://`或公开照片目录充当私有原件。备份恢复同时恢复数据库快照、对象清单/字节、政策与权限版本；恢复后默认不开G或公众读取。已施工Schema/权限/私有Storage真相必须以Owner授权后的当前DB只读回执和隔离正反测试判定；本节不新增无证据的SQL表、不执行迁移、不覆盖2026-11真实工程。
+
+
+## 6｜B0.3 Personal Space、EXP、Admin与WATCH物理持久化绑定（DESIGN_ONLY）
+
+本节只定义逻辑对象到物理持久化的约束，不提供DDL、不声明当前Schema已具备对应字段，也不授权执行迁移。物理结构必须先经M0/M5当前main源码与真实PG/Storage只读核验；优先复用现有表、视图、Repository和事件账，只有证明无法承载生命周期时才提出最小迁移。
+
+### 6.1 Personal Space A—H对象持久化责任
+
+- A身份与控制：Principal/Account引用真实认证主体；PersonalProfile、Preference、PrivacySetting属于个人域。认证真源不复制到个人资料表。
+- B兴趣脉络：InterestTopic/Expression/Relation/EvolutionEvent为用户确认的个人记录；InterestCandidate与AgentSuggestion保持候选态，用户确认前不得并入正式兴趣。
+- C体验与收藏：PersonalExperienceRef、PersonalActionNote、PersonalSave、PersonalCollection只保存源对象typed ref及精确revision/必要摘要，不复制作品、知识或治理正文。
+- D恢复：ResumeItem/RecoveryContext只索引源模块Checkpoint和最小恢复摘要；源模块继续拥有其真实状态，目标端恢复时重新核权。
+- E旅程：ExplorationJourney及Goal/Node/Edge/Branch/Stage属于用户主导的个人旅程，不替代EXP ExplorationTrail/Branch。
+- F成长：AchievementDefinition/Evidence、PersonalMilestone和GrowthReview必须可追溯真实行为/成果；不得以访问次数或时长自动授予虚假成就。
+- G收藏札记：PersonalSave/Collection/ActionNote/Tag属于个人域；Studio Project内research_collection/reading_note仍属项目资产，不能共用真源。
+- H Agent与授权：AgentSuggestion、AgentActionReceipt、PersonalDataGrant、ConsentRevocation分属建议/受托回执/授权/撤回语义；授权唯一语义由SECURITY_ACCESS定义，持久化层只绑定字段、版本、审计和撤回状态。
+
+不得因为A—H对象目录而创建八张表或将个人对象写入L0—L5知识层、13类Studio资产或Admin治理记录。可按聚合边界存储，但每类对象须保持Owner、生命周期、隐私和删除/导出策略可区分。
+
+### 6.2 EXP八类对象与事件
+
+Experience Contract拥有ExplorationSession、ExplorationFocus、ExplorationCandidate、ExplorationTransition、ExplorationTrail、ExplorationBranch、ObservationState、EvidenceContext的唯一语义。Persistence负责L6状态、版本、事件、checkpoint和恢复投影的物理映射。会话及其子对象必须按可信Principal/Actor Owner隔离；Transition追加写，带event_id、idempotency_key、expected_session_version；Candidate与实际Trail分离；ObservationState默认临时，只有用户书签/恢复需求才持久化；EvidenceContext仅保存来源/修订/资格引用和核验快照，不复制原件字节。恢复后重新核权。
+
+### 6.3 Admin治理对象与审计
+
+治理对象持久化不得把不同决定合并为一个status字段。GovernanceTask、ReviewerDecision、OwnerReleaseConfirmation、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、AuditEvent及队列投影保持各自身份；业务决策/审计记录追加不可覆盖，队列是可重建投影。对象Owner/项目/授权引用必须可追溯。具体表名和DDL由后续工程批次依据真实Schema核定，不在本合同猜测表结构。
+
+### 6.4 WATCH WatchSession唯一键与历史数据
+
+WatchSession的逻辑唯一作用域至少包括principal/owner、work_id、revision_id及session/device scope；同一作品不同修订不得共享playhead，同一用户不同设备可有独立或明确合并策略。播放位置需同时保存chapter/segment定位、playhead_value和playhead_unit，并区分播放器时码与历史时间。游客状态仅限本地或明确匿名会话，不得写入共享登录用户记录。历史缺Owner或revision的行标记LEGACY_UNATTRIBUTED并隔离；不得猜测归属或自动迁移。撤权后保留必要审计但停止恢复和消费失效作品。
+
+### 6.5 通用事务、恢复和未验证边界
+
+所有新增或变更对象需定义唯一Owner、PK/关联键、版本、幂等、删除/匿名化、审计、备份/恢复和负例。DB与对象存储不共享事务，遵循本合同既有PENDING→STORED_VERIFIED及补偿/孤儿回收规则。当前所有新增字段、索引、表、RLS和迁移应用状态均NOT_VERIFIED；EXP 23项、Personal Space A—H、Admin治理对象和WATCH隔离仍需后续授权工程批次验证。
