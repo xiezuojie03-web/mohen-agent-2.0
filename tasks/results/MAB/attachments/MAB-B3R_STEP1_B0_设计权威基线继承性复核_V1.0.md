@@ -2,11 +2,12 @@
 
 - **文档ID：** MAB-B3R-B0-INHERITANCE-01
 - **版本：** V1.0
-- **状态：** `ACCEPTED / B0_INHERITANCE_PASS / B1_REVIEW_NOT_STARTED`
+- **当前状态：** `ACCEPTED / BASELINE_IDENTITY_REVIEW_ONLY / B3R_B0_CONTENT_REVIEW_PENDING`
+- **历史状态说明：** 文内原 B0_INHERITANCE_PASS 仅记录当时基础继承性核验的历史标签，不代表PLAN V1.42规定的B3-R B0实质性审查整体准出。
 - **核验日期：** 2026-12-02
 - **仓库/分支：** `xiezuojie03-web/mohen-agent-2.0` / `main`
 - **本轮起始HEAD：** `66f714a791321c0cd679db99e65273e0c5b05d85`
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V1.40
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V1.42
 - **唯一阶段B成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`
 - **成果性质：** B3-R第一步的独立专项责任成果；本文件只承载B0设计权威基线继承复核，不替代阶段B总报告，不构成B3-R整体准出，不启动B1。
 
@@ -25,7 +26,7 @@
 | 必读文件 | main实际Blob SHA | 读取结论 |
 |---|---|---|
 | `AGENTS.md` | `a4224d0a0574e7148d69dc8da0607899f908b614` | 已完整读取；确认权威分工、强制读取和main唯一规则 |
-| `tasks/implementation/MAB/PLAN.md` | `28fd830f9c3486b3bb2118aa3d0f667e32d5fa01` | 已完整读取；当前V1.40，B3-R是B3前置阶段 |
+| `tasks/implementation/MAB/PLAN.md` | `672fa37ef0f423fa2827abfabf4a9ea8c94c9c8c` | 已完整读取；当前V1.40，B3-R是B3前置阶段 |
 | `tasks/implementation/MAB/AUTHORITY_INDEX.md` | `8a0c102a160fc105138e9ddcf26edae4c3dae36c` | 已完整读取；按§3.1、§5定位PDW、合同和B3-R输入 |
 | `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` | `2fad741a4d465a086d997f2d2c88cd656d64a7ae` | 已完整读取；遵循任务读取、证据、冲突和提交规则 |
 | `tasks/implementation/MAB/STAGE_B_REPORT_GOVERNANCE_STANDARD.md` | `e27930112a54243ef43881eb0e345a5f0f900823` | 已完整读取；遵循V1.1持续更新及附件登记规则 |
@@ -231,7 +232,7 @@
 
 ### 7.3 B1继承性复核输入条件
 
-B1继承性复核可以在下一步独立启动。启动时应：
+B1继承性复核不得因本附件的基础身份核验而启动；必须等待PLAN V1.42规定的B3-R B0实质性审查整体准出。整体准出后，启动时应：
 
 1. 以PLAN V1.40为唯一施工权威，重新读取固定入口并确认main最新HEAD。
 2. 读取阶段B总报告V1.1的B0.1—B0.9完整章节；读取本附件作为B0继承性复核的正式责任成果。
@@ -250,4 +251,14 @@ B1继承性复核可以在下一步独立启动。启动时应：
 - 阶段C：`NOT_AUTHORIZED / NOT_STARTED`。
 - 生产代码、数据库、Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署及生产数据：本轮均未修改。
 
-本步交付仅完成B0设计权威基线继承性复核。下一步必须按Owner新的任务指令启动B3-R第二步，不得自动推进。
+本附件的实际交付范围仅为：基础权威身份、版本、层级、既有基线登记及证据可追溯性核验。它不包含、也不能证明：以PDW-00—06最终正式成果为依据，对MHKA-00—05开展逐项实质性反向一致性审查；对PDW与全部相关专业合同开展实质性承接/冲突审查；MHKA、PDW与专业合同之间的横向一致性审查；必要修订判断、Owner裁决及其正式回写。因此，本附件不得单独作为B3-R B0整体准出依据。
+
+### 8. PLAN V1.42范围限定与当前效力（2026-12-02）
+
+PLAN V1.42已将B3-R B0明确为实质性设计权威一致性审查任务。为避免本附件历史结论被扩大解释，现作如下正式限定：
+
+1. 本附件保留其已完成的基础核验事实与原始证据，不撤销、不伪造或改写当时的执行记录。
+2. 本附件中原 B0_INHERITANCE_PASS 只适用于身份、版本、层级、基线完整性及证据可追溯性核验；不等于B3-R B0整体通过。
+3. PDW→MHKA、PDW→专业合同、MHKA/PDW/合同横向一致性及必要修订/Owner裁决，均属于尚待完成的实质性审查范围。
+4. 当前B3-R状态为 B3R_B0_CONTENT_REVIEW_PENDING；B3-R内部B1、B2继承性审核不得提前启动。
+5. 本附件是B3-R B0的基础核验补充材料，不替代PLAN V1.42、阶段B总报告的当前状态说明或后续B3-R B0实质性审查成果。
