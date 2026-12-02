@@ -1526,3 +1526,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **一致性结论：** 当前PLAN V1.40；PDW-06入口V1.0；PDW-00—PDW-06七份入口与七个唯一最终原型实体路径均可读取；七包入口SHA、最终交付物实体SHA和签收回执定位已形成闭环导航。R4仍为唯一当前全平台整合HTML原型，七包专项签收成果继续承担各自独有责任。未发现会阻断B3-R启动的未修复文档权威冲突。
 - **执行边界：** 未启动B3-R实质审查；未修订38项Mapping或B3施工图内容；未启动B4/B5或阶段C；未修改生产源码、API、数据库、Schema/迁移、RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产运行状态。
 - **最终状态：** `PLAN_V1.40_PDW_AUTHORITY_INHERITANCE_HARDENED / FINAL_GOVERNANCE_READBACK_PASS / B3-R_NEXT / STAGE_C_NOT_AUTHORIZED`。B3-R仍是唯一下一任务；正式启动时仍须按PLAN V1.40、AUTHORITY_INDEX §3.1/§5和固定入口读取规则执行。
+
+
+## 2026-12-02｜B3-R第一步：B0设计权威基线继承性复核
+
+- **任务定位：** B3-R第一步；只复核B0设计权威基线，不重新执行B0，不启动B1 Mapping或B1继承性复核，不修改B3施工图和生产工程。
+- **核验起点：** main HEAD `66f714a791321c0cd679db99e65273e0c5b05d85`。
+- **固定入口读取：** 完整读取AGENTS（`a4224d0a0574e7148d69dc8da0607899f908b614`）、PLAN V1.40（`28fd830f9c3486b3bb2118aa3d0f667e32d5fa01`）、AUTHORITY_INDEX（`8a0c102a160fc105138e9ddcf26edae4c3dae36c`）、TASK_EXECUTION_PROTOCOL（`2fad741a4d465a086d997f2d2c88cd656d64a7ae`）、STAGE_B_REPORT_GOVERNANCE_STANDARD（`e27930112a54243ef43881eb0e345a5f0f900823`）；读取CURRENT顶部摘要及活动阶段块（`642a05ec518abf69ee12dcc76c8f836c7996b50f`）；完整读取阶段B总报告B0.1—B0.8及相关B1/B2/附录A/B3章节（起始Blob `9083f1df813cd18d64bb310d163e16d32ece3ec8`）；读取B3初版施工图册V1.0（实际Blob `e732a8ac0d3e6ea628bbd3f25e49af04a6834e5b`）。
+- **MHKA核验：** 回读MHKA-00—05六份原始文件。六份均为`ENGINEERING_DESIGN_AUTHORITY_ACTIVE / RUNTIME_NOT_ATTESTED`，Owner于2026-11-05采用为当前工程设计权威；职责、路径、Blob SHA及层级已登记至B0专项成果。
+- **PDW核验：** 逐一核对PDW-00—06正式入口、最终关闭/Owner签收回执和唯一最终交付实体。PDW-06 R4唯一全平台整合原型及PDW-05 V1.1直接父原型关系成立；七份专项责任成果继续有效。PDW-04状态标签差异已按R5签收原文核准，不误判为待Owner签收。
+- **专业合同核验：** 按AUTHORITY_INDEX、阶段B附录A及main现行specs目录定点读取知识资产、Agent专业能力、D/L/G/Gate、数据持久化、身份权限、API/Tool、H1/H2/H3和工程交接合同。补充区分设计权威、目标/候选未应用合同和真实工程运行证据；确认当前main无单一M5_CONTRACT.md替代各专业合同。
+- **五层关系：** Owner/MHKA上位裁决→PDW正式签收成果→专业合同/工程规范→M5真实工程事实→MAB施工方案/计划，职责关系正确。未发现下层覆盖上位设计或工程未实现被误判为设计冲突。
+- **B0原始成果复核：** 回读B0.1—B0.8。B0.3的PDW递进关系补充准确；B0.4/B0.5证据状态及HOLD/DEFER继承正确；B0.6原证据登记缺少MHKA六份文件和专业合同身份/应用状态的完整清单，已补充；B0.8 Owner对B0的正式确认继续有效。
+- **发现并修复：** (1) AUTHORITY_INDEX §3.1的PDW-00入口SHA由错误的`6a7d81...`纠正为`07b72d...`；(2) AUTHORITY_INDEX §5阶段B总报告V1.1 SHA同步为本次更新后的`8aedaf7b2aca3f10d1f099507654bf53d13c4b37`；(3) AUTHORITY_INDEX §5及阶段B总报告B3.2的B3初版图册SHA由错误的`b5d865...`纠正为实际`e732a8ac0d3e6ea628bbd3f25e49af04a6834e5b`；(4) B0专业权威身份登记不完整由专项附件补足。以上为文件指纹/证据登记问题，非Owner设计冲突。
+- **成果文件：** 新增`tasks/results/MAB/attachments/MAB-B3R_STEP1_B0_设计权威基线继承性复核_V1.0.md`，文档ID `MAB-B3R-B0-INHERITANCE-01`，Blob SHA `95a485d747ed70a66a50916135c4beb105a4aea4`；阶段B唯一总报告仍为V1.1，更新后Blob SHA `8aedaf7b2aca3f10d1f099507654bf53d13c4b37`。
+- **同步文件：** AUTHORITY_INDEX更新后Blob SHA `424fa66c29cd637dd817f8fd2fca95cbac639223`；CURRENT更新后Blob SHA `4014eb970b71999d89830c60d45e6962fdc38dae`。B3图册实体未修改。
+- **提交回执：** 新增附件提交 `bab49d0bcf19720f953dd172718b6d9edbf0e029`；附件修订提交 `060a4929f29244769b1399b568c6d048950c5bcc`；阶段B总报告提交 `f4e57541dc7004ecde50987db7bc4a16cd1eee91`；AUTHORITY_INDEX提交 `c18be854a33fdc3e96abce183913d00044540818`；CURRENT提交 `1397c276d280e4e40cecb2b828c93eaedd994754`。本条progress提交回执作为本轮最终main HEAD。
+- **最终自检：** `B0_INHERITANCE_PASS / BASELINE_COMPLETE_WITH_TRACEABILITY_SUPPLEMENT`。无Owner待裁决事项。B0原Owner确认保留；B1继承性复核未启动；B3-R整体未准出；B3最终施工图未启动；B4/B5未启动；阶段C未授权。
+- **工程边界：** 未修改MHKA、PDW、专业合同、B3施工图内容、生产源码/API、数据库/Schema/迁移/RLS/权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或生产数据；未运行浏览器/DB/RLS/Agent/Provider/HTTP/E2E/CI/部署。
