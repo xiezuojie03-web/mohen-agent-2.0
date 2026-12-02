@@ -94,7 +94,7 @@ Experience Contract拥有ExplorationSession、ExplorationFocus、ExplorationCand
 
 ### 6.4 WATCH WatchSession唯一键与历史数据
 
-WatchSession的逻辑唯一作用域至少包括principal/owner、work_id、revision_id及session/device scope；同一作品不同修订不得共享playhead，同一用户不同设备可有独立或明确合并策略。播放位置需同时保存chapter/segment定位、playhead_value和playhead_unit，并区分播放器时码与历史时间。游客状态仅限本地或明确匿名会话，不得写入共享登录用户记录。历史缺Owner或revision的行标记LEGACY_UNATTRIBUTED并隔离；不得猜测归属或自动迁移。撤权后保留必要审计但停止恢复和消费失效作品。
+WatchSession的逻辑唯一作用域至少包括principal/owner、work_id、revision_id及session/device scope；同一作品不同修订不得共享playhead，同一用户不同设备可有独立或明确合并策略。播放位置需同时保存chapter/segment定位、playhead_value和playhead_unit，并区分播放器时码与历史时间。游客状态仅限本地或明确匿名会话，不得写入共享登录用户记录。历史缺Owner或revision的行标记LEGACY_UNATTRIBUTED并隔离；不得猜测归属或自动迁移。当前仓库初始迁移202610280950_watch_sessions.sql仅含work_id主键/playhead，而apps/web/app/api/watch/sessions/route.ts已引用owner_user_id、revision_id和组合冲突键；两者存在版本/迁移证据差异，不能据单一迁移文件推断真实PG状态。后续M0/M5必须先核全部迁移、当前PG目录、Route与实际调用方，再决定最小兼容迁移及回填；不得重放旧DDL或猜测回填。撤权后保留必要审计但停止恢复和消费失效作品。
 
 ### 6.5 通用事务、恢复和未验证边界
 
