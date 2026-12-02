@@ -59,7 +59,7 @@
 **阶段B唯一成果权威总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（V1.1持续更新；启动时复核main Blob SHA）。
 
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
-- 阶段B总报告V1.1：Blob SHA `2ea08128db9465282ffdef3066c66c60fae3c63e`。
+- 阶段B总报告V1.1（含B2后续阶段门补充说明）：Blob SHA `c8f9c831a3ce4f652ac5b4af42205fb04cb9c723`。
 - B3初版施工图册V1.0：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，Blob SHA `eccff8359281ffc2b445f6804250c3931034b8a8`。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
 
