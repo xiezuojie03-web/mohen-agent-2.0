@@ -260,7 +260,46 @@
 .account-role-options button,.account-personal{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink2);padding:9px 10px;font-size:11px;text-align:left}
 .account-role-options button.selected{background:var(--teal2);border-color:#b8d0c2;color:var(--deep);font-weight:650}
 .account-personal{width:100%;margin-top:10px;background:#f2f6f2}
-.global-footer{display:block;padding:28px clamp(16px,4vw,58px) 18px;border-top:1px solid var(--line);background:#eef3ee;color:#74847c;font-size:10px;line-height:1.7}
+.header-tools{position:relative}
+.global-tool-wrap{display:flex;align-items:center}
+.global-tool-button{position:relative;display:flex;align-items:center;gap:7px;min-height:36px;padding:8px 11px;border:0;border-radius:22px;background:transparent;color:#61746d;font-size:12px;white-space:nowrap}
+.global-tool-button:hover,.global-tool-button[aria-expanded="true"]{background:var(--surface2);color:var(--deep)}
+.global-tool-button svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.notification-count{position:absolute;top:0;right:1px;min-width:15px;height:15px;padding:0 4px;border:1.5px solid var(--surface);border-radius:10px;background:#a85e50;color:#fff;font-size:9px;line-height:12px;text-align:center}
+.global-popover{position:fixed;top:76px;right:clamp(10px,4vw,58px);z-index:120;width:min(410px,calc(100vw - 28px));max-height:min(72vh,620px);overflow:auto;padding:17px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink)}
+.global-popover[hidden]{display:none}
+.global-popover-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:13px}
+.global-popover-head strong{display:block;font:600 17px var(--serif);color:var(--deep)}
+.global-popover-head small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
+.global-popover-close{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:#f7f9f5;color:var(--ink2);font-size:19px;line-height:1}
+.global-search-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+.global-search-input input{width:100%;min-width:0;min-height:40px;padding:9px 12px;border:1px solid #d5e0d8;border-radius:10px;background:#fff;color:var(--ink);font-size:12px}
+.global-search-form select{max-width:104px;min-width:78px;padding:7px;border:1px solid #d5e0d8;border-radius:10px;background:#fff;color:var(--ink2);font-size:11px}
+.global-search-form>button{padding:0 14px;border:1px solid var(--teal);border-radius:10px;background:var(--teal);color:#fff;font-size:11px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.global-demo-note{margin:10px 0;padding:8px 10px;border-radius:9px;background:#f1f5f0;color:#7a8a80;font-size:10px;line-height:1.6}
+.global-panel-status{padding:11px 2px;color:#6c7d74;font-size:11px;line-height:1.7}
+.global-search-results,.global-notification-list{display:grid;gap:7px}
+.global-search-result,.global-notification-item{width:100%;padding:11px 12px;border:1px solid #e1e9e2;border-radius:11px;background:#fff;text-align:left;color:var(--ink)}
+.global-search-result:hover,.global-notification-item:hover{border-color:#b8cec0;background:#f8faf6}
+.global-search-result strong,.global-notification-item strong{display:block;font-size:12px;line-height:1.5;color:#36564f}
+.global-search-result small,.global-notification-item small{display:block;margin-top:4px;font-size:10px;line-height:1.6;color:#829088}
+.global-notification-item{position:relative;padding-left:27px}
+.global-notification-item:before{content:"";position:absolute;left:12px;top:17px;width:7px;height:7px;border-radius:50%;background:#a5b2a9}
+.global-notification-item.unread:before{background:#a85e50}
+.global-notification-item.unread{background:#f8faf6}
+.global-panel-foot{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #e7ede7}
+.global-panel-foot button{padding:7px 10px;border:1px solid #dce5de;border-radius:18px;background:#f7f9f5;color:#62766d;font-size:10px}
+.global-panel-foot button[hidden]{display:none}
+@media(max-width:680px){
+ .global-tool-button{width:34px;height:34px;min-height:34px;justify-content:center;padding:7px}
+ .global-tool-label{display:none}
+ .global-tool-button svg{width:18px;height:18px}
+ .global-popover{top:64px;right:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 82px);padding:14px}
+ .global-search-form{grid-template-columns:minmax(0,1fr) auto}
+ .global-search-form select{grid-column:1}
+ .global-search-form>button{grid-column:2;grid-row:1 / span 2}
+}.global-footer{display:block;padding:28px clamp(16px,4vw,58px) 18px;border-top:1px solid var(--line);background:#eef3ee;color:#74847c;font-size:10px;line-height:1.7}
 .global-footer .footer-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,1.25fr) 1fr 1fr;gap:38px}
 .global-footer .footer-brand{font:600 24px var(--serif);letter-spacing:.08em;color:#38594f}
 .global-footer .footer-brand-block p{font:12px/1.9 var(--sans);color:var(--muted);max-width:400px;margin:8px 0 0}
@@ -996,6 +1035,37 @@ body.agent-docked #studioWorkspace,body.agent-docked #expWorkspace{right:var(--a
   <button class="active" aria-current="page" data-nav="home">首页</button><button data-nav="explore">探索</button><button data-nav="studio">创作</button><button data-nav="watch">观看</button><button data-nav="admin" data-admin-nav hidden>管理</button>
  </nav>
  <div class="header-tools">
+  <div class="global-tool-wrap">
+   <button class="global-tool-button" id="globalSearchButton" type="button" aria-label="全局搜索" aria-expanded="false" aria-controls="globalSearchPanel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span class="global-tool-label">搜索</span>
+   </button>
+  </div>
+  <div class="global-tool-wrap">
+   <button class="global-tool-button" id="globalNotificationButton" type="button" aria-label="个人通知，2条未读" aria-expanded="false" aria-controls="globalNotificationPanel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span class="global-tool-label">通知</span><span class="notification-count" id="globalNotificationCount">2</span>
+   </button>
+  </div>
+  <div class="global-tool-wrap">
+   <section class="global-popover" id="globalSearchPanel" hidden aria-label="全局搜索面板">
+    <div class="global-popover-head"><div><strong>全局搜索</strong><small>跨工作面查找已发布的公开内容</small></div><button type="button" class="global-popover-close" data-global-close aria-label="关闭搜索">×</button></div>
+    <form id="globalSearchForm" class="global-search-form">
+     <label class="global-search-input"><span class="sr-only">搜索关键词</span><input id="globalSearchInput" type="search" maxlength="120" placeholder="搜索作品、地点、人物或历史线索" autocomplete="off"></label>
+     <select id="globalSearchFilter" aria-label="内容类型"><option value="all">全部</option><option value="work">作品</option><option value="place">地点与线索</option></select>
+     <button type="submit">搜索</button>
+    </form>
+    <p class="global-demo-note">本地演示索引，仅展示模拟的已发布公开条目；不连接生产搜索服务。</p>
+    <div id="globalSearchStatus" class="global-panel-status" role="status" aria-live="polite">输入关键词开始搜索。未发布草稿和私有材料不属于公开搜索范围。</div>
+    <div id="globalSearchResults" class="global-search-results"></div>
+    <div class="global-panel-foot"><button type="button" id="globalSearchSimulateError">模拟可重试错误</button><button type="button" id="globalSearchRetry" hidden>重试</button></div>
+   </section>
+   <section class="global-popover" id="globalNotificationPanel" hidden aria-label="个人通知面板">
+    <div class="global-popover-head"><div><strong>个人通知</strong><small>仅当前账户本人可见的事件</small></div><button type="button" class="global-popover-close" data-global-close aria-label="关闭通知">×</button></div>
+    <p class="global-demo-note">本地模拟通知，不代表真实账户事件或通知服务。</p>
+    <div id="globalNotificationStatus" class="global-panel-status" role="status" aria-live="polite"></div>
+    <div id="globalNotificationList" class="global-notification-list"></div>
+    <div class="global-panel-foot"><button type="button" id="globalNotificationMarkAll">全部标为已读</button><button type="button" id="globalNotificationSimulateError">模拟暂时不可用</button><button type="button" id="globalNotificationRetry" hidden>重试</button></div>
+   </section>
+  </div>
   <div class="account-wrap">
    <button class="avatar" id="globalAccountButton" type="button" aria-label="账户与角色情境" aria-expanded="false" aria-controls="globalAccountMenu">访</button>
    <section class="account-menu" id="globalAccountMenu" aria-label="账户身份、等级与角色">
@@ -1294,12 +1364,87 @@ const globalAccountButton=$("globalAccountButton"),globalAccountMenu=$("globalAc
 let globalPreviewRole="member";
 const globalPreviewRoles={member:{label:"普通成员",avatar:"用"},creator:{label:"创作者",avatar:"创"},reviewer:{label:"审核者",avatar:"审"},operator:{label:"管理员",avatar:"管"}};
 function setGlobalPreviewRole(role){if(!globalPreviewRoles[role])return;globalPreviewRole=role;const item=globalPreviewRoles[role];globalAccountButton.textContent=item.avatar;$("globalAccountName").textContent=item.label+" · 体验预览";$("globalAccountSummary").textContent="当前为"+item.label+"情境。此处仅验证账户与角色入口的交互呈现；真实登录身份、角色授权及页面访问必须由服务端确认。";document.querySelectorAll("[data-preview-role]").forEach(b=>b.classList.toggle("selected",b.dataset.previewRole===role));}
-globalAccountButton?.addEventListener("click",()=>{const open=!globalAccountMenu.classList.contains("open");globalAccountMenu.classList.toggle("open",open);globalAccountButton.setAttribute("aria-expanded",String(open));});
+globalAccountButton?.addEventListener("click",()=>{closeGlobalPanels(false);const open=!globalAccountMenu.classList.contains("open");globalAccountMenu.classList.toggle("open",open);globalAccountButton.setAttribute("aria-expanded",String(open));});
 document.querySelectorAll("[data-preview-role]").forEach(b=>b.addEventListener("click",()=>setGlobalPreviewRole(b.dataset.previewRole)));
 document.addEventListener("click",e=>{if(globalAccountMenu?.classList.contains("open")&&!e.target.closest(".account-wrap")){globalAccountMenu.classList.remove("open");globalAccountButton?.setAttribute("aria-expanded","false");}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&globalAccountMenu?.classList.contains("open")){globalAccountMenu.classList.remove("open");globalAccountButton?.setAttribute("aria-expanded","false");globalAccountButton?.focus();}});
 document.querySelectorAll("[data-footer-info]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();toast(a.dataset.footerInfo+"：全局说明入口预览，正式内容待产品接入。");}));
 setGlobalPreviewRole("member");
+
+// PDW-U07 B-01: local prototype behavior for public global search and private personal notifications.
+const globalSearchButton=$("globalSearchButton"),globalNotificationButton=$("globalNotificationButton");
+const globalSearchPanel=$("globalSearchPanel"),globalNotificationPanel=$("globalNotificationPanel");
+const globalDemoSearchIndex=[
+ {type:"work",title:"水巷之间：桥、河道与江南日常",summary:"已发布作品 · 江南地方空间",keywords:"金泽 水乡 桥 河道 运河 聚落"},
+ {type:"place",title:"金泽古镇与水网聚落",summary:"公开地点线索 · 江南水乡",keywords:"金泽 水乡 桥 河道 聚落"},
+ {type:"work",title:"一条运河与沿线城镇的生活",summary:"已发布作品 · 中国城市与交通",keywords:"运河 城镇 交通 水路 生活"}
+];
+const globalDemoNotifications=[
+ {id:"notice-001",title:"你的作品《水巷之间》发布状态已更新",body:"演示事件：对应公开修订已进入可观看状态。",time:"刚刚",read:false},
+ {id:"notice-002",title:"研究任务等待补充一项来源材料",body:"演示事件：补充材料后可继续核验。",time:"今天 09:10",read:false},
+ {id:"notice-003",title:"你的收藏线索已整理完成",body:"演示事件：本地整理结果已生成。",time:"昨天",read:true}
+];
+let globalNotificationError=false,globalSearchError=false;
+function setGlobalPopoverState(button,panel,open){
+ if(!button||!panel)return;
+ panel.hidden=!open;panel.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));
+}
+function closeGlobalPanels(returnFocus=true){
+ const active=document.querySelector(".global-popover.open");
+ if(active===globalSearchPanel)setGlobalPopoverState(globalSearchButton,globalSearchPanel,false);
+ if(active===globalNotificationPanel)setGlobalPopoverState(globalNotificationButton,globalNotificationPanel,false);
+ if(returnFocus&&active){(active===globalSearchPanel?globalSearchButton:globalNotificationButton)?.focus();}
+}
+function openGlobalPanel(which){
+ globalAccountMenu?.classList.remove("open");globalAccountButton?.setAttribute("aria-expanded","false");
+ closeGlobalPanels(false);
+ if(which==="search"){setGlobalPopoverState(globalSearchButton,globalSearchPanel,true);$("globalSearchInput")?.focus();}
+ else{setGlobalPopoverState(globalNotificationButton,globalNotificationPanel,true);renderGlobalNotifications();}
+}
+function renderGlobalSearch(query){
+ const status=$("globalSearchStatus"),results=$("globalSearchResults"),retry=$("globalSearchRetry");
+ results.innerHTML="";retry.hidden=true;
+ if(globalSearchError){status.textContent="ERROR_RETRYABLE · 搜索暂时不可用，请重试。";retry.hidden=false;return;}
+ const q=(query||"").trim();
+ if(!q){status.textContent="QUERY_INVALID · 请输入搜索关键词。";return;}
+ if(q.length>120){status.textContent="QUERY_INVALID · 搜索关键词超出允许长度。";return;}
+ const filter=$("globalSearchFilter").value;
+ const matches=globalDemoSearchIndex.filter(item=>(filter==="all"||item.type===filter)&&(item.title+" "+item.summary+" "+item.keywords).toLowerCase().includes(q.toLowerCase()));
+ if(!matches.length){status.textContent="EMPTY_RESULTS · 没有找到符合条件的公开内容。";return;}
+ status.textContent="找到 "+matches.length+" 条公开演示结果。正式服务只返回当前有效发布且获授权的公共索引内容。";
+ results.innerHTML=matches.map((item,i)=>'<button type="button" class="global-search-result" data-global-result="'+i+'"><strong>'+item.title+'</strong><small>'+item.summary+' · 公开演示条目</small></button>').join("");
+ results.querySelectorAll("[data-global-result]").forEach((button,i)=>button.addEventListener("click",()=>{$("globalSearchStatus").textContent="已选择："+matches[i].title+"。正式详情跳转由对应内容路由接入。";results.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));}));
+}
+function renderGlobalNotifications(){
+ const status=$("globalNotificationStatus"),list=$("globalNotificationList"),markAll=$("globalNotificationMarkAll"),retry=$("globalNotificationRetry");
+ list.innerHTML="";retry.hidden=true;
+ if(window.MOHEN_ACCOUNT_STATE?.isAuthenticated===false){status.textContent="AUTH_REQUIRED · 登录后才能查看个人通知。";markAll.hidden=true;return;}
+ markAll.hidden=false;
+ if(globalNotificationError){status.textContent="ERROR_RETRYABLE · 通知服务暂时不可用，请重试。";retry.hidden=false;return;}
+ const unread=globalDemoNotifications.filter(n=>!n.read).length;
+ status.textContent=unread?unread+" 条未读 · 仅属于当前账户的演示事件":"暂无未读通知。";
+ if(!globalDemoNotifications.length){status.textContent="EMPTY · 暂无个人通知。";return;}
+ list.innerHTML=globalDemoNotifications.map(n=>'<button type="button" class="global-notification-item '+(n.read?"":"unread")+'" data-notification-id="'+n.id+'" aria-label="'+(n.read?"已读":"未读")+"："+n.title+'"><strong>'+n.title+'</strong><small>'+n.body+' · '+n.time+' · '+(n.read?"已读":"未读")+'</small></button>').join("");
+ list.querySelectorAll("[data-notification-id]").forEach(button=>button.addEventListener("click",()=>{const item=globalDemoNotifications.find(n=>n.id===button.dataset.notificationId);if(item)item.read=true;renderGlobalNotifications();updateGlobalNotificationCount();}));
+}
+function updateGlobalNotificationCount(){
+ const count=window.MOHEN_ACCOUNT_STATE?.isAuthenticated===false?0:globalDemoNotifications.filter(n=>!n.read).length;
+ $("globalNotificationCount").textContent=count?String(count):"";globalNotificationButton?.setAttribute("aria-label",count?"个人通知，"+count+"条未读":"个人通知，无未读消息");
+}
+globalSearchButton?.addEventListener("click",()=>{const open=globalSearchPanel.hidden; if(open)openGlobalPanel("search");else closeGlobalPanels();});
+globalNotificationButton?.addEventListener("click",()=>{const open=globalNotificationPanel.hidden;if(open)openGlobalPanel("notifications");else closeGlobalPanels();});
+$("globalSearchForm")?.addEventListener("submit",e=>{e.preventDefault();globalSearchError=false;renderGlobalSearch($("globalSearchInput").value);});
+$("globalSearchFilter")?.addEventListener("change",()=>{if($("globalSearchInput").value.trim())renderGlobalSearch($("globalSearchInput").value);});
+$("globalSearchSimulateError")?.addEventListener("click",()=>{globalSearchError=true;renderGlobalSearch($("globalSearchInput").value);});
+$("globalSearchRetry")?.addEventListener("click",()=>{globalSearchError=false;renderGlobalSearch($("globalSearchInput").value);});
+$("globalNotificationMarkAll")?.addEventListener("click",()=>{if(window.MOHEN_ACCOUNT_STATE?.isAuthenticated===false)return;globalDemoNotifications.forEach(n=>n.read=true);renderGlobalNotifications();updateGlobalNotificationCount();});
+$("globalNotificationSimulateError")?.addEventListener("click",()=>{globalNotificationError=true;renderGlobalNotifications();});
+$("globalNotificationRetry")?.addEventListener("click",()=>{globalNotificationError=false;renderGlobalNotifications();});
+document.querySelectorAll("[data-global-close]").forEach(button=>button.addEventListener("click",()=>closeGlobalPanels()));
+document.addEventListener("click",e=>{if(document.querySelector(".global-popover.open")&&!e.target.closest(".global-popover")&&!e.target.closest("#globalSearchButton")&&!e.target.closest("#globalNotificationButton"))closeGlobalPanels(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".global-popover.open")){e.preventDefault();closeGlobalPanels();}});
+updateGlobalNotificationCount();
+
 
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(x=>{x.classList.toggle('active',x.dataset.nav===b.dataset.nav);if(x.dataset.nav===b.dataset.nav)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});nav(b.dataset.nav)}));
 $('brandHome').onclick=e=>{e.preventDefault();nav('home')};
