@@ -44,7 +44,8 @@ try {
     studioMigration,'20261108090000_director_plans_source_ids.sql','20261108100000_mab_m5_director_plan_project_binding.sql',
     '20261102140000_mab_m2_private_originals.sql','20261109130000_mab_cp2f_asset_backlink.sql',
     '20261104013351_mab_m4_execution_controls.sql',
-    '20261102145410_mab_m2_evidence_bridge.sql','20261103143451_mab_m2_private_text_reading.sql','20261103234154_mab_m3_gate_service_auth.sql',
+    '20261102145410_mab_m2_evidence_bridge.sql','20261203093956_h1_notifications_spatial_evidence.sql',
+    '20261103143451_mab_m2_private_text_reading.sql','20261103234154_mab_m3_gate_service_auth.sql',
     '20261105110000_mab_m5_studio_research_read.sql',
      '20261115130000_mab_m5_private_text_read_context_consistency.sql',
      '20261107120000_mab_m2_private_scanned_page.sql',
@@ -78,7 +79,6 @@ try {
     '20261123120000_mab_m5_st05_st07_project_and_body_authority.sql',
     '20261123130000_mab_m5_director_plan_formal_body_authority.sql'];
   names.push('20261103095024_mab_web_session_revocation.sql','20261117080000_mab_web_password_recovery.sql');
-  names.push('20261203093956_h1_notifications_spatial_evidence.sql');
   for(const name of names)execFileSync(psql,[...base,'-d',database,'-f',path.join(migrations,name)],{stdio:['ignore','pipe','pipe']});
 
   const h1Probe=query(database, `select concat_ws('|',
