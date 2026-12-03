@@ -3,7 +3,7 @@
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
 - 内容版本：**V1.2**
 - 正式状态：`B3_PARTIAL / SEVEN_CRITERIA_RECHECK_PARTIAL / B4_HOLD / NON_AUTHORIZING`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.47
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.48
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - B3起始main HEAD：`d687e2ec743f8177b4116ea83ae2322e2d9baf0e`
@@ -54,7 +54,9 @@
 - NOT_RUN：本轮没有实际执行。
 - NOT_VERIFIED：当前证据不足，不能推定通过。
 
-本轮B2最终分类不新增、不删除、不合并、不重编号任何Mapping。所有HOLD/DEFER均作为前置条件、禁止事项、待授权依赖或验收门进入施工图；不得将其转化为已授权施工指令。
+本轮B2最终分类不新增、不删除、不合并、不重编号任何Mapping。
+
+**本轮新增分类裁决：** 原38项B2分类统计保持历史。新增G-07为ADAPT_EXTEND+ADAPT，X-04为NEW_ENGINEERING+ADD。当前40项合计：实施性质UI_ONLY 5、ADAPT_EXTEND 14、NEW_ENGINEERING 11、HOLD 10、DEFER 0；工程动作KEEP 5、ADAPT 18、REPLACE 3、ADD 13、DEFER 1。所有HOLD/DEFER均作为前置条件、禁止事项、待授权依赖或验收门进入施工图；不得将其转化为已授权施工指令。
 
 ### 0.3 开发平台接手纪律
 
@@ -71,7 +73,7 @@
 
 ### 1.1 本轮定点回读结论
 
-当前main HEAD：`b8a6d2a290601ac9085bfb07afd7d0cbb0d7230f`。以下文件均从main重新读取，Blob SHA与B1既有证据一致；未发现B0/B1/B2之后生产源码、迁移或专业合同变化。SHA一致只证明源码版本继承，不证明运行环境、数据库或部署状态。
+本轮增量核验以各源码文件的main Blob SHA为证据，不以旧main HEAD快照代替当前事实。原E-01—E-29记录保留其形成时的精确SHA；本轮补充E-30—E-33核验B-01/B-02关键路径。文档规范提交未修改生产源码；SHA一致只证明源码版本继承，不证明运行环境、数据库或部署状态。
 
 | 证据ID | 当前main路径 | Blob SHA | 本册用途/当前事实 |
 |---|---|---|---|
@@ -104,6 +106,10 @@
 | E-27 | `apps/web/app/page.tsx` | `4dfb221898b49e5b48eb54948c0344a6150995d1` | 当前首页为门户Hero/模式入口卡/占位内容，不是签收HOME发现舞台 |
 | E-28 | `apps/web/lib/mohen-agent/research.ts` | `a797c16c9af86324aa2e99eb1e9a6525a4b408fe` | 既有问答研究核心链路；只提供检索材料驱动回答，不是全局Agent Host |
 | E-29 | `apps/web/app/api/mohen/ask/route.ts` | `0fd4c7a3a240be869c2abd3b60201d0d6f8c30fd` | 即时问答API入口；不可包装为全局Context/任务Runtime |
+| E-30 | `apps/web/app/api/search/route.ts` | `889350f839b7a98a459ead813aeb2c7274087c63` | API-031；使用retrieveMaterials/listWatchEligible，已有部分公开合格内容检索 |
+| E-31 | `apps/web/app/api/notifications/route.ts` | `a05823b58c050aa1bd18e897a8b5efcec0a6d834` | API-022；guardRoute后查询public.notifications，未见显式Principal/Owner过滤 |
+| E-32 | `apps/web/lib/guard.ts` | `1c0e00e2cb3d8158858366ed94c515df4625314f` | guardRoute(null,null)仅检查当前Session，不执行资源Owner核验 |
+| E-33 | `apps/web/lib/read-model-bridge.ts` | `1243e3f470ae554ac763a814b4bc83e4e3f30ee3` | ProductionVisual为影像/出处/许可等元数据，TimelineEvent含年代/precision；未证明配准/几何控制依据 |
 
 ### 1.2 工程状态的准确解释
 
@@ -119,6 +125,32 @@
 本轮没有查询云端数据库migration ledger、RLS状态、Storage真实对象、生产部署SHA、浏览器运行、真实Provider/Agent事件、HTTP/E2E或当前CI。以上一律保持NOT_RUN/NOT_VERIFIED。不得从源码、旧CI或旧Preview推断当前运行事实。
 
 ---
+
+### 1.5 本轮PDW融合后现行规范与治理入口SHA冻结
+
+以下为本轮正式规范融合后从main回读的当前Blob SHA；如后续提交修改任何文件，必须同步重新读取并更新索引，不得沿用旧SHA。
+
+| 文件 | 当前Blob SHA |
+|---|---|
+| `AGENTS.md` | `046de932395f7e429f808f443a797bcfc6d79f71` |
+| `OWNERSHIP_MAP.md` | `5532a40c1af330c9b7f8ac51a40ccfc4b8c6558e` |
+| `tasks/implementation/MAB/PLAN.md` V1.48 | `a108fa132aabd01a66f7f387ef5736ecb15f3847` |
+| `tasks/implementation/MAB/AUTHORITY_INDEX.md` | `f5d8233b0fb96279160eb8feba8a429d2a116074` |
+| `CURRENT.md` | `c2271905b978aa502f20b4e05a6d06d15e2415f6` |
+| `governance/mhka/MHKA-00_Governance_Charter.md` | `be31cdadb3233ed8d6a3c7fc4a0be39ccf0db3e7` |
+| `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | `0ddf569f9d38164d95401e6d9be3c67748fffa8d` |
+| `governance/mhka/MHKA-03_Knowledge_World_and_Data_Architecture.md` | `337647e00de9d1e7927eb130bc16e4465eb3d4b3` |
+| `governance/mhka/MHKA-05_Software_Engineering_and_Operations.md` | `c8b179659ff983a1bb0c4069dbfc4e61e246cb49` |
+| `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | `cb096f2affd53a99f8ce0c07334acae794c9638e` |
+| `specs/DATA_CONTRACT.md` | `58f3e6ebd420f4fd734203714976f0b1fc3600eb` |
+| `specs/EXPERIENCE_CONTRACT.md` | `16ecd7c54af27a2a7e38f7932927fce3cde540b7` |
+| `specs/API_TOOL_CONTRACT.md` | `41f3fb939b30bdaaab68f62609d896c9b379d4a2` |
+| `specs/SECURITY_ACCESS_CONTRACT.md` | `7861dd346780c15267f486d95b5ad071d36bd4b0` |
+| `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` | `7b4ac4de3db4f92bd0fbd84a462f5ba7fb8de57f` |
+| `specs/AGENT_CONTRACT.md` | `55acae846b894bedd1337c51e7bf698f04bb3610` |
+| `tasks/results/MAB/墨痕_PDW实质融合与B0-B3接续复核报告_20261203_V1.0.md` | `73e48f001738091fb77ad6b8e5a887a4328cbc7c` |
+
+B3施工图册自身Blob SHA、阶段B总报告Blob SHA和索引最终SHA在最后一次提交后由AUTHORITY_INDEX及progress最终回读登记；不得在本表预写自引用SHA。
 
 ### 1.4 B3跨层权威、专业合同与证据SHA冻结
 
