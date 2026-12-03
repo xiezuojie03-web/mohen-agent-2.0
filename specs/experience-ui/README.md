@@ -1,6 +1,6 @@
 # specs/experience-ui — 目录治理说明（EXP-UI-GOV-01 登记；2026-10-02 修订）
 
-本目录是 **Experience / UI 的唯一归属地**（2026-10-02 项目拥有者决定：docs/ 与 prototypes/ 退役，其 UI 内容全部并入此处）。它保存规范、施工图、Canonical 参考与验证证据。
+本目录是 **Experience / UI 历史材料、辅助专业规范与验证证据的归档/归属目录**（2026-10-02项目拥有者决定：docs/与prototypes/退役，其UI内容并入此处）；该目录归属不代表它是当前UI设计权威。当前唯一UI/UX设计权威为PDW交付包。
 
 > **Authority归属（2026-12-03更新）**：全平台唯一UI/UX设计权威为GitHub main中的PDW唯一设计初稿交付包，唯一R4 HTML与七份专项规范由PDW包总索引统一登记。MHKA-02仍是产品行为、工作面身份/职责、功能语义和体验验收的上位权威；MHKA-03—05及其专业合同分别约束知识/数据、Agent/专业能力和软件/接口/权限/持久化/运行。**本目录仅为Experience/UI历史资料、辅助规范及验证证据的目录归属地，不是并列UI设计权威，也不取代PDW。** 原C4已于2026-11-05归档至governance/archive；旧材料按下文范围保留追溯，不因目录存在而自动取得现行施工效力。
 >
@@ -21,10 +21,10 @@
 | **产品语义上位：MHKA-02** | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | **产品行为/工作面/功能语义权威** | 定义六工作面身份、职责、功能范围、体验模式与验收；PDW不得改变这些产品语义。详细UI视觉/结构/交互以PDW唯一设计权威为准。 |
 | **唯一UI/UX设计：PDW** | `tasks/implementation/PDW/唯一设计初稿交付包/` | **全平台唯一详细UI设计权威** | 唯一R4 HTML及七份专项规范共同构成完整PDW权威；本目录不得产生并列设计或施工定义。 |
 | **架构与专业约束：MHKA-03—05及合同** | `governance/mhka/MHKA-03...05`及对应`specs/`合同 | **专业语义/技术约束权威** | 分别约束知识数据、Agent能力、软件接口、权限、持久化、运行与验收；PDW不得越权改变。 |
-| **施工图** | `specs/experience-ui/施工图/` | **有限范围施工材料：M1第一批** | 当前可见文件是五母题M1第一批施工规格与交互图册，仅对其明确覆盖的M1内容有效；不得据此推定它已完整替代MHKA-02 §11引用的全套`UI_五图前端施工规范_V1.0`，也不得泛化为F01—F06全工作面UI施工权威。 |
+| **历史施工图** | `specs/experience-ui/施工图/` | **历史/局部施工参考** | 当前可见文件是五母题M1第一批施工规格与交互图册，仅作其明确覆盖范围内的历史参考；不得作为PDW的替代件或并列施工权威。 |
 | **canonical** | `specs/experience-ui/canonical/` | CANONICAL REFERENCE | 体验基线 2 张 + 原型图谱 8 张（C4 §1/§2 与 PART IV 引用）。 |
-| **规范** | `specs/experience-ui/source/两个组件_尺寸与母题叙事规范- 墨痕 V0.9.1.md`、`specs/experience-ui/source/交互原型- 墨痕 V0.9.1.html` | **有限范围有效规范 / 样册** | 仅约束双组件、构图、空间与逐帧方法；不得替代完整五图/六工作面UI设计规范。 |
-| **source** | `specs/experience-ui/source/`（其余） | TRACE / SOURCE ARCHIVE | 历史设计意图；**不得作为当前实现依据**（历史C4表述仅作追溯；当前以MHKA-02与H1/H2/H3为准）。 |
+| **历史规范/样册** | `specs/experience-ui/source/两个组件_尺寸与母题叙事规范- 墨痕 V0.9.1.md`、`specs/experience-ui/source/交互原型- 墨痕 V0.9.1.html` | **TRACE / HISTORICAL REFERENCE** | 双组件等仍有效原则以MHKA-02与EXPERIENCE_CONTRACT中的现行条款为准；V0.9.1文件不再独立约束当前UI布局/组件设计。 |
+| **source** | `specs/experience-ui/source/`（其余） | TRACE / SOURCE ARCHIVE | 历史设计意图与专业方法来源；**不得作为当前UI设计/施工指令**。专业方法/组件约束仅按MHKA-04及现行H1/H2/H3专业合同适用条款执行。 |
 | **evidence** | `specs/experience-ui/evidence/` | VALIDATION / FAILURE EVIDENCE | 用于证明体验结果与漂移；不得作为未来 UI 设计模板。 |
 | **archive** | `specs/archive/MOHEN_EXPERIENCE_UI_BASELINE_V1.0.md` | SOURCE ARCHIVE / TRACE | 历史参考；已不再是 Implementation Authority。 |
 
