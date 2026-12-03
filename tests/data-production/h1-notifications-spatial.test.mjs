@@ -10,7 +10,7 @@ import {
 } from '../../packages/data-access/src/historical-space-evidence-repository.mjs';
 
 const migration = fs.readFileSync(
-  new URL('../../supabase/migrations/20261203172500_h1_notifications_spatial_evidence.sql', import.meta.url),
+  new URL('../../supabase/migrations/20261203093956_h1_notifications_spatial_evidence.sql', import.meta.url),
   'utf8',
 );
 
