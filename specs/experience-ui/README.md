@@ -2,19 +2,25 @@
 
 本目录是 **Experience / UI 的唯一归属地**（2026-10-02 项目拥有者决定：docs/ 与 prototypes/ 退役，其 UI 内容全部并入此处）。它保存规范、施工图、Canonical 参考与验证证据。
 
-> **Authority 归属（2026-11-05 修订）**：Human-facing Experience / UI 的**上位权威是 MHKA-02**（`governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md`），**本目录为施工规范层**（施工图/组件/方法合同的归属地），不是上位权威。原 C4 已于 2026-11-05 归档至 `governance/archive/`，不再作为新工程 Authority（见根目录 `OWNERSHIP_MAP.md` 与 `governance/archive/C0_C4_TO_MHKA_ARCHIVAL_20261105.md`）。`specs/archive/MOHEN_EXPERIENCE_UI_BASELINE_V1.0.md` 已降为 **SOURCE ARCHIVE / TRACE**。
-> 本目录由项目拥有者人工放置；EXP-UI-GOV-01 仅做治理登记与纳入 Git，不搬运、不重命名、不转换、不重建、不改写资产。
+> **Authority归属（2026-12-03更新）**：全平台唯一UI/UX设计权威为GitHub main中的PDW唯一设计初稿交付包，唯一R4 HTML与七份专项规范由PDW包总索引统一登记。MHKA-02仍是产品行为、工作面身份/职责、功能语义和体验验收的上位权威；MHKA-03—05及其专业合同分别约束知识/数据、Agent/专业能力和软件/接口/权限/持久化/运行。**本目录仅为Experience/UI历史资料、辅助规范及验证证据的目录归属地，不是并列UI设计权威，也不取代PDW。** 原C4已于2026-11-05归档至governance/archive；旧材料按下文范围保留追溯，不因目录存在而自动取得现行施工效力。
+>
+> 本目录由项目拥有者人工放置；目录治理与资产迁移遵循本README及OWNERSHIP_MAP。
 
+## 0.1｜旧五图UI定义的替代状态
 
-## 0.1｜现行UI权威引用缺口（阻断性说明）
+原U07 V4 F01—F05原图及UI_五图前端施工规范V1.0曾被历史治理记录标记为UI设计/施工权威；但对应完整原件并未纳入当前GitHub main，不能作为本仓库可直接读取、核验和执行的现行规范。自2026-12-03 PDW权威融合生效后，该旧五图材料不再与PDW并列拥有全平台UI视觉、布局、结构或交互设计权威，也不要求为建立PDW权威而从外部资料库恢复旧包。
 
-**五图UI规范原件已在ChatGPT资料库定位，但尚未写入GitHub main。**唯一已确认来源为`/墨痕/数据生产与人文体验融合_专项/05_五图技术反推与工程交付_现行/U07_唯一工程交付候选_20261028/墨痕_五图技术设计_U07_唯一工程设计交付候选_V4_全功能最终收口_20261028.zip`，SHA-256=`32a39e1c0acaebc93a913b9a05e793bd976a16539f2e4a5575bf12c83e046915`。其包内`01_五图与任务权威/`包含F01—F05原图及V4版`UI_五图前端施工规范_V1.0.md/json`；包内清单逐项SHA校验一致。**当前状态应记为`SOURCE_FOUND_IN_LIBRARY / REPO_COPY_MISSING / RESTORE_REQUIRED`，不是“来源未找到”。**单独存放在资料库的同名MD/JSON并非V4包内字节版本：独立MD缺少V4末尾30项补充说明，禁止拿它替代V4包内版本。按Owner本轮确认，五图原图+该V4施工规范是唯一UI视觉/施工设计权威；M1局部施工图、V0.9.1双组件规范、canonical图像、历史source、U07动作CSV及`five-ui.css`均不是并列UI设计权威。CEI-01文件仅为研究归档，不属于当前UI设计权威路径。
+旧五图材料中若存在仍有效的非UI架构/专业约束，仅当该约束已明确写入当前main的MHKA-00—05或适用专业合同，才按其正式归属继续有效。不得仅凭旧五图原图、旧规范文件名、历史Owner状态或CSS实现推断未见条款仍有效。PDW与MHKA/专业合同之间的当前约束关系，以MHKA-00 §1、§5、MHKA-02 §14、AUTHORITY_INDEX §9为准。
+
+因此，原记录中的SOURCE_FOUND_IN_LIBRARY / REPO_COPY_MISSING / RESTORE_REQUIRED不再构成UI施工阻断；当前唯一UI设计入口是PDW包总索引。旧五图源包及其缺失字节只保留为历史溯源，不作为本轮审查或后续施工输入。
 
 ## 1. Authority 关系
 
 | 层 | 路径 | Authority 等级 | 规则 |
 |---|---|---|---|
-| **上位：MHKA-02** | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | **上位权威（体验价值与模式归属）** | 六工作面（F01–F06）及Studio/WATCH/EXP体验目标、产品职责和体验验收以上位为准；本目录只承载经明确标注范围的体验/UI施工材料，服从MHKA-02。 |
+| **产品语义上位：MHKA-02** | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | **产品行为/工作面/功能语义权威** | 定义六工作面身份、职责、功能范围、体验模式与验收；PDW不得改变这些产品语义。详细UI视觉/结构/交互以PDW唯一设计权威为准。 |
+| **唯一UI/UX设计：PDW** | `tasks/implementation/PDW/唯一设计初稿交付包/` | **全平台唯一详细UI设计权威** | 唯一R4 HTML及七份专项规范共同构成完整PDW权威；本目录不得产生并列设计或施工定义。 |
+| **架构与专业约束：MHKA-03—05及合同** | `governance/mhka/MHKA-03...05`及对应`specs/`合同 | **专业语义/技术约束权威** | 分别约束知识数据、Agent能力、软件接口、权限、持久化、运行与验收；PDW不得越权改变。 |
 | **施工图** | `specs/experience-ui/施工图/` | **有限范围施工材料：M1第一批** | 当前可见文件是五母题M1第一批施工规格与交互图册，仅对其明确覆盖的M1内容有效；不得据此推定它已完整替代MHKA-02 §11引用的全套`UI_五图前端施工规范_V1.0`，也不得泛化为F01—F06全工作面UI施工权威。 |
 | **canonical** | `specs/experience-ui/canonical/` | CANONICAL REFERENCE | 体验基线 2 张 + 原型图谱 8 张（C4 §1/§2 与 PART IV 引用）。 |
 | **规范** | `specs/experience-ui/source/两个组件_尺寸与母题叙事规范- 墨痕 V0.9.1.md`、`specs/experience-ui/source/交互原型- 墨痕 V0.9.1.html` | **有限范围有效规范 / 样册** | 仅约束双组件、构图、空间与逐帧方法；不得替代完整五图/六工作面UI设计规范。 |
@@ -22,7 +28,7 @@
 | **evidence** | `specs/experience-ui/evidence/` | VALIDATION / FAILURE EVIDENCE | 用于证明体验结果与漂移；不得作为未来 UI 设计模板。 |
 | **archive** | `specs/archive/MOHEN_EXPERIENCE_UI_BASELINE_V1.0.md` | SOURCE ARCHIVE / TRACE | 历史参考；已不再是 Implementation Authority。 |
 
-**Context Gate 顺序**：① 先读上位 **MHKA-02**（`governance/mhka/`）→ ② 核对本README声明的具体适用范围，再读取`施工图/`中与任务匹配的M1第一批材料 → ③ 相关时读`canonical/` → ④ `source/`与`specs/archive/`、`governance/archive/`仅用于追溯。任何材料未明确标记为当前有效、适用工作面和范围时，不得作为施工指令。
+**Context Gate 顺序**：① 先读AUTHORITY_INDEX登记的PDW包总索引、唯一R4及对应专项规范；② 读取MHKA-02产品语义及本README中的历史材料状态；③ 涉及底层能力时读取MHKA-03—05和对应专业合同；④ 本目录施工图/、canonical/、source/及archive仅按明确登记范围作辅助参考或历史追溯，不得形成并列UI设计指令。任何材料未明确标记为当前有效、适用工作面和范围时，不得作为施工指令。
 
 ## 2. 当前真实资产清单（实际 Repo 文件名，禁止改名）
 
