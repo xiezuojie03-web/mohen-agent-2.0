@@ -253,3 +253,18 @@ EXP ExplorationSession及其Focus/Candidate/Transition/Trail/Branch/ObservationS
 ### 12.5 机器验证与生效边界
 
 所有以上条款为设计合同。生产权限、RLS、会话即时失效、PersonalDataGrant撤回、跨用户EXP拒绝、WATCH历史孤儿隔离仍需在获授权工程批次通过真实PG/API/浏览器正反测试；本次B0.3不执行DDL、策略变更或用户数据迁移。
+
+
+## 13｜GlobalSearch、NotificationCenter与产品体验入口的安全边界（2026-12-03）
+
+### 13.1 GlobalSearch公开结果守卫
+
+GlobalSearch只允许返回当前主体可合法公开消费的PublishedWork或明确获准进入公共索引的内容。不得将未发布草稿、私有研究材料、私有项目、未获公开资格资产或已撤权媒资暴露为搜索结果。索引命中不等于当前访问授权；打开结果时仍须按当前主体、consumer、purpose、scope、rights、qualification和撤权状态重新核验。筛选、游标、缓存和搜索建议不得扩大权限范围。
+
+### 13.2 NotificationCenter本人隔离
+
+NotificationCenter必须从可信Session解析当前Principal/Account，不接受客户端提交的owner/principal覆盖值。通知列表、未读数、已读/全部已读和分页游标均按当前账户隔离；跨账户读取、猜测ID读取和过期Session必须拒绝。未读数以服务端当前账户结果为准；前端缓存不得在登出、会话失效或账户切换后复用。
+
+### 13.3 与个人数据授权和审计的边界
+
+普通账户通知不自动授予读取源业务对象的权限；点击通知进入对象时，目标服务仍须执行独立对象授权。个人数据通知/兴趣推断如涉及受托Agent读取或处理，另受PersonalDataGrant默认DENY及其data_scope/purpose/allowed_actions/expiry/revocation约束。通知已读回执不代表用户同意、批准作品、签发Gate或授予权限。相关真实API、Session失效、跨用户负测和RLS证据未执行时保持NOT_RUN/NOT_VERIFIED/HOLD。
