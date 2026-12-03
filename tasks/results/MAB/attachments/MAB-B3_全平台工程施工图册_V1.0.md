@@ -132,11 +132,11 @@
 
 | 文件 | 当前Blob SHA |
 |---|---|
-| `AGENTS.md` | `046de932395f7e429f808f443a797bcfc6d79f71` |
+| `AGENTS.md` | `4834d6b3cf15aebcf7c60465da741e430691bd02` |
 | `OWNERSHIP_MAP.md` | `5532a40c1af330c9b7f8ac51a40ccfc4b8c6558e` |
 | `tasks/implementation/MAB/PLAN.md` V1.48 | `a108fa132aabd01a66f7f387ef5736ecb15f3847` |
 | `tasks/implementation/MAB/AUTHORITY_INDEX.md` | `f5d8233b0fb96279160eb8feba8a429d2a116074` |
-| `CURRENT.md` | `c2271905b978aa502f20b4e05a6d06d15e2415f6` |
+| `CURRENT.md` | `505d6945c1cfa314b8c53d255ae6ba601c889cbc` |
 | `governance/mhka/MHKA-00_Governance_Charter.md` | `be31cdadb3233ed8d6a3c7fc4a0be39ccf0db3e7` |
 | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | `0ddf569f9d38164d95401e6d9be3c67748fffa8d` |
 | `governance/mhka/MHKA-03_Knowledge_World_and_Data_Architecture.md` | `337647e00de9d1e7927eb130bc16e4465eb3d4b3` |
@@ -173,7 +173,7 @@ B3施工图册自身Blob SHA、阶段B总报告Blob SHA和索引最终SHA在最�
 | SECURITY | `specs/SECURITY_ACCESS_CONTRACT.md` | `7861dd346780c15267f486d95b5ad071d36bd4b0` | Principal/Account、ProductLevel、PersonalDataGrant、Reviewer/Operator与撤权 |
 | API | `specs/API_TOOL_CONTRACT.md` | `41f3fb939b30bdaaab68f62609d896c9b379d4a2` | Personal Space/EXP/Admin操作、Context传输、API-081目标合同 |
 | PERSISTENCE | `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` | `7b4ac4de3db4f92bd0fbd84a462f5ba7fb8de57f` | A—H个人对象、EXP/Admin/WATCH物理映射、历史孤儿隔离 |
-| AGENT | `specs/AGENT_CONTRACT.md` | `b1e135c383f428cd83394ecb6120e2761966f6cf` | 全局Agent Context Projection与工作面情境 |
+| AGENT | `specs/AGENT_CONTRACT.md` | `55acae846b894bedd1337c51e7bf698f04bb3610` | 全局Agent Context Projection与工作面情境 |
 | AGENT_PRO | `specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md` | `1d7a3fdb46302a3c6607bc47ced424a6c1f347e3` | DelegationEnvelope、ExecutionReceipt、Checkpoint、63方法/19 Skill |
 | KALC | `specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md` | `ea96bd0c5519e2f2dd0470f67daf841489ea44d7` | 13类资产、WorkRevision、发布/消费与治理对象引用 |
 | H1/H2/H3 | `specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md` | `2f92da3bbdce5ae98fdd53980eb719e1bca25afb` | 五母题、导演判断、19个I组件及三工作面双组件 |
