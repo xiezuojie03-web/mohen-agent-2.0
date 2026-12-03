@@ -6,8 +6,8 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'mohen_app_runtime') THEN
     RAISE EXCEPTION 'H1 requires the existing mohen_app_runtime role';
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'postgres' AND rolsuper) THEN
-    RAISE EXCEPTION 'H1 requires the existing postgres migration owner';
+  IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'postgres' AND rolbypassrls) THEN
+    RAISE EXCEPTION 'H1 requires the existing postgres migration owner with BYPASSRLS';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_proc WHERE oid = pg_catalog.to_regprocedure('control.current_app_user_id()')) THEN
     RAISE EXCEPTION 'H1 requires control.current_app_user_id()';
