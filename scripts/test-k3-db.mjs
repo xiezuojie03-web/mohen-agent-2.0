@@ -124,6 +124,7 @@ try {
     apply('20261104013351_mab_m4_execution_controls.sql');
     apply(fs.readdirSync(directory).find(n => n.endsWith('_mab_m2_evidence_bridge.sql')));
     // H1 follows M2 so all evidence/source version fields are present before its read service is created.
+    // The SECURITY DEFINER owner is the current BYPASSRLS migration executor (postgres in Supabase; k3_admin in this isolated fixture).
     apply('20261203093956_h1_notifications_spatial_evidence.sql');
     apply('20261103143451_mab_m2_private_text_reading.sql');
     // C01 reader test must run after the actual Owner-scoped read view, and
