@@ -272,6 +272,11 @@ NotificationCenter必须从可信Session解析当前Principal/Account，不接�
 
 ### 13.3｜API-022当前权限与云端策略证据（2026-12-03）
 
-Supabase项目\`mohen-cloud\`（ref \`fwrhxddcpkibsnmddcfl\`）当前处于ACTIVE_HEALTHY。只读目录核验结果：\`public.notifications\`有RLS但没有任何RLS Policy；anon、authenticated、service_role均有表级GRANT；表当前0行；\`user_ref\`为text NOT NULL DEFAULT 'public'。API-022路由仅做登录守卫，直接调用queryRows读取通知，SQL未加Owner过滤；queryRows的pg路径使用DATABASE_URL，部署运行角色尚未核实。当前既不能证明低权连接可正常读到本人通知，也不能证明特权连接不会跨账户读取。
+Supabase项目`mohen-cloud`（ref `fwrhxddcpkibsnmddcfl`）当前处于ACTIVE_HEALTHY。只读目录核验结果：`public.notifications`有RLS但没有任何RLS Policy；anon、authenticated、service_role均有表级GRANT；表当前0行；`user_ref`为text NOT NULL DEFAULT 'public'。API-022路由仅做登录守卫，直接调用queryRows读取通知，SQL未加Owner过滤；queryRows的pg路径使用DATABASE_URL，部署运行角色尚未核实。当前既不能证明低权连接可正常读到本人通知，也不能证明特权连接不会跨账户读取。
 
-**H-17维持HOLD。** 不得因RLS已开启就判定安全；不得擅自新增Owner列或猜测字段。先确认运行连接身份，再由身份/安全/API/持久化Owner共同完成最小本人过滤、策略和生命周期设计，另获工程授权后才可实施及运行正负测试。此合同记录是安全证据，不授权本轮修改生产策略。
+**H-17维持HOLD。** 不得因RLS已开启就判定安全；不得擅自新增Owner列或猜测字段。服务端getSession()可返回经验证的当前uid，但API-022尚未把它绑定到SQL。先确认运行连接身份，再由身份/安全/API/持久化Owner共同完成最小本人过滤、策略和生命周期设计，另获工程授权后才可实施及运行正负测试。此合同记录是安全证据，不授权本轮修改生产策略。
+
+
+### 13.4｜Studio私有Schema的RLS关闭状态与当前暴露边界（2026-12-03）
+
+Supabase目录核验发现以下五张Studio表RLS关闭：studio.work_revisions、studio.director_plans、studio.submission_snapshots、studio.execution_controls、studio.execution_control_events。进一步只读检查显示当前studio schema对anon/authenticated/service_role均无USAGE，且上述表对这些角色没有显式table GRANT；因此**当前证据不支持它们可经这些低权Data API角色直接访问**，不能把Supabase通用RLS advisory直接表述成已发生公众数据暴露。但RLS关闭仍是防御纵深缺口，任何未来Schema暴露、GRANT或连接角色变化都可能改变风险。保持现状不变；由DB/Security Owner在后续授权工程批次核验私有连接角色、实际访问路径和最小策略，不在本轮擅自开启RLS（否则可能阻断现有内部访问）。
