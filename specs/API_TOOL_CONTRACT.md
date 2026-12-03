@@ -270,3 +270,26 @@ API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作�
 - 云端`public.notifications`实际列为id、user_ref、type、title、body、read、created_at；user_ref是text、NOT NULL、默认'public'；表0行；仅有主键索引，无触发器；RLS已开启但无任何policy；anon/authenticated/service_role均有表级操作GRANT。RLS无policy时低权角色会被拒绝行访问；若应用连接以绕过RLS的特权角色运行，当前无Owner谓词的查询则可能读到所有账户记录。两种情形都不能证明本人隔离可用。
 - 仓库中目前只定位到通知表迁移和GET路由；未找到独立通知产生入口，云端也无触发器。通知生命周期、写入来源、已读更新、账户切换缓存清理均未证。
 - **结论：API-022/H-17保持HOLD。** 不修改生产代码、GRANT、RLS或Schema。关闭前须核实部署连接角色和Session可信uid，按现有user_ref目标完成Owner过滤/低权策略、事件来源与生命周期，并执行跨用户/匿名/过期会话正负验证。
+
+
+## 11.4｜H1实际工程实现补充（2026-12-03）
+
+本节记录H1已写入的真实实现，不等同于H2专项验收。与§11.3中的H0只读状态不一致时，以本节作为H1实施后的当前状态。
+
+### API-022｜NotificationCenter
+
+- GET /api/notifications：基于服务端Session取得身份并签发数据库Session Token；通过createNotificationRepository和createAppTransaction进入mohen_app_runtime事务边界，支持50条默认分页、1—100条限制、时间/UUID游标及未读数。
+- PATCH /api/notifications：支持单条标记已读和全部标记已读；请求不接受user_ref、owner_user_id或principal_id，身份只由服务端Session解析。
+- Repository对读取、单条更新、全部更新均附加当前Principal条件；数据库RLS再次独立约束。单条更新以通知ID为稳定幂等对象，全部已读以read=false条件实现幂等；成功响应返回持久化记录或更新数。
+- studio.execution_receipts新增真实AFTER INSERT通知事件触发器。收件人由studio.delegations.requester关联public.users.status='active'确定；event_key以receipt ID建立唯一约束。历史receipt不回填。
+- GlobalNav已接入未读数、单条/全部已读、Session刷新及账户切换时清理私有通知缓存。
+
+### API-018｜EXP历史空间证据服务
+
+- GET /api/explore/spatial在服务端Session验证后，通过createHistoricalSpaceEvidenceRepository及应用运行角色读取world.read_historical_space_evidence(text)。
+- spatialEvidence返回主张、实体、证据、来源URI/目录号、原始定位、来源版本、权利元数据、时间范围、精度、不确定性及缺口。
+- 文字位置、空间关系和几何主张分别表达；未验证几何统一geometryRenderable=false。geometryValidationStatus与mapProjectionStatus当前均为NOT_IMPLEMENTED。
+- 当前没有真实历史空间主张记录和空间适用证据关联记录；本API不得被解释为已有可绘制历史边界或坐标。
+
+本节只确认API与服务层实现；跨用户正向HTTP测试、真实事件触发端到端测试及H18真实证据正向测试仍须按H2证据执行。
+

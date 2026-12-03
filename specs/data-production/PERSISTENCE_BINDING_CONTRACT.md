@@ -125,3 +125,41 @@ EXP历史空间S1—S5是呈现选择，不要求新增五类物理对象或五�
 - `world.entities`共106行，99行spatial_scope非NULL、98行非空，其JSON键只有`textual_position`；`evidence.material_evidence`177行，spatial_applicability非NULL为0；`world.visual_objects`14行，未见space_scope结构化键，correspondence_claim当前只含artist/basis/visual_identity/asserts_depicts/commons_title/license等视觉身份/出处键；`read_model.map_timeline_projections`9行，payload键为events/entities/title/time_hint/source_ref，不含几何。
 - 当前数据库未安装PostGIS扩展。上述事实说明已有空间语义/逻辑对象及部分表结构，但没有可证明的历史几何、配准控制点、坐标参考、有效范围或精度数据。旧Jinze静态切片/专用空间组件不构成通用EXP生产能力或当前数据库真源。
 - **结论：H-18保持HOLD。** 先由MHKA-03/05与Data/EXP Owner确定真实对象来源、空间主张数据责任和未来服务落点；有真实证据和授权后再定义物理字段/迁移。不得补造几何、控制点、精度或历史边界。
+
+
+## 7.2｜H1实际持久化绑定补充（2026-12-03）
+
+本节补充H1已落库的物理关系与读取服务；§7.1中的H0只读核验结论作为历史基线保留，不再表示当前尚未建立关联表。
+
+### H-17｜通知持久化
+
+public.notifications新增event_key、source_type、source_ref，建立事件幂等唯一索引、用户时间倒序索引和未读索引；user_ref默认值已移除。事件触发器从真实studio.execution_receipts写入通知，事件键绑定receipt ID。无历史回填。
+
+### H-18｜历史空间主张—证据关联
+
+新增world.historical_space_claim_evidence：
+
+| 字段 | 物理关系/语义 |
+|---|---|
+| claim_id | 外键指向world.historical_space_claims.historical_space_claim_id |
+| evidence_id | 外键指向evidence.material_evidence.evidence_id |
+| support_type | supports、contradicts、contextualizes |
+| note | 关联说明 |
+| created_at | 关联记录创建时间 |
+
+来源、原始URI/目录号、原始定位、版本、校验和、权利元数据继续由evidence.material_evidence、source.sources、source.source_versions持有，不在关联表复制或伪造。新增只读函数world.read_historical_space_evidence(text)提供EXP服务投影；应用运行角色只能执行函数，不能直接读写关联表。
+
+### 当前真实数据覆盖
+
+云端数据库实际查询结果：
+
+- world.entities：106条，其中具有textual_position文字位置描述的实体98条。
+- world.historical_space_claims：0条。
+- world.historical_space_claim_evidence：0条。
+- evidence.material_evidence：177条，其中spatial_applicability非空0条。
+- PostGIS扩展：未安装。
+
+因此当前服务能够真实表达既有字段、来源链及数据缺口，但不能证明已有历史空间证据关联或可绘制几何。以下字段仍缺少物理承载或经过验证的值：method_ref、valid_extent、control_basis、spatial_reference、epistemic_status、rights_and_qualification_refs、claim_provenance。权利元数据仅原样读取，尚未完成权利判断；来源版本存在不等于空间适用性已验证。
+
+当前没有H18写入/采集API，也没有关系创建者、审核者及审批凭据字段。不得以空关联表、文字位置或未验证geometry_claim宣称空间证据能力完整。需要先有真实证据、明确来源授权及数据责任后，才能建设受控写入路径。
+

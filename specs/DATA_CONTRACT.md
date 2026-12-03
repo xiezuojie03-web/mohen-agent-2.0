@@ -75,3 +75,19 @@ L1读取≠L2证据≠L3事实≠L4解释≠L5可消费表达。G3七用途、G4
 S1全局配准必须具有覆盖全图的控制依据和误差/精度描述；S2局部配准必须限定有效窗口；S3锚点关联必须有锚点身份和来源，不得伪装坐标变换；S4空间重建必须说明方法、时间范围和不确定性；S5原图叙事保留原图空间，不强制提供现代坐标。五种呈现子型由MHKA-02下位体验合同定义，数据语义由本节承接。
 
 本节定义逻辑语义和最低证据要求，不规定数据库表、列名、PostGIS类型、坐标转换算法、配准服务、误差模型实现或迁移DDL。物理绑定由PERSISTENCE_BINDING_CONTRACT负责；接口由API_TOOL_CONTRACT负责；权限/权利由SECURITY_ACCESS_CONTRACT与MHKA-03负责。当前代码/数据未能提供上述证据时，状态为UNKNOWN/NOT_VERIFIED/HOLD，不得降格为视觉推测后公开。
+
+
+## 7.1｜H1历史空间证据实际字段映射（2026-12-03）
+
+| 语义对象 | 当前物理来源 | 服务表达边界 |
+|---|---|---|
+| 历史空间实体 | world.entities：canonical_label、entity_type、temporal_scope、spatial_scope、aliases | spatial_scope.textual_position只表示文字位置，不转换为坐标 |
+| 空间主张 | world.historical_space_claims：claim_type、geometry_claim、spatial_relation、time_scope、precision、uncertainty、expression_rule、maturity | 空间关系不等于几何；geometry_claim存在也不代表经过验证 |
+| 证据材料 | evidence.material_evidence：source_id、source_version_id、locator、spatial_applicability、uncertainty、maturity | 未记录空间适用性时必须标记缺失 |
+| 来源及版本 | source.sources、source.source_versions | 提供来源URI/目录号、原始定位、版本标签、校验和、元数据及权利快照 |
+| 主张—证据关系 | world.historical_space_claim_evidence | supports、contradicts、contextualizes；关联不自动证明证据有效 |
+
+H1服务对未记录的认识状态、方法、有效范围、控制依据、空间参考系、权利与资质依据及主张来源链明确返回缺口。几何验证和地图投影均未实现，服务不生成坐标、边界或地图投影。
+
+当前真实数据覆盖为：106个空间实体、98个文字位置描述；历史空间主张0条、主张—证据关联0条、177条材料证据中空间适用性非空0条，PostGIS未安装。此数据状态是实际数据库查询结果，不是测试样例或推测。
+

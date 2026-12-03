@@ -280,3 +280,27 @@ Supabase项目`mohen-cloud`（ref `fwrhxddcpkibsnmddcfl`）当前处于ACTIVE_HE
 ### 13.4｜Studio私有Schema的RLS关闭状态与当前暴露边界（2026-12-03）
 
 Supabase目录核验发现以下五张Studio表RLS关闭：studio.work_revisions、studio.director_plans、studio.submission_snapshots、studio.execution_controls、studio.execution_control_events。进一步只读检查显示当前studio schema对anon/authenticated/service_role均无USAGE，且上述表对这些角色没有显式table GRANT；因此**当前证据不支持它们可经这些低权Data API角色直接访问**，不能把Supabase通用RLS advisory直接表述成已发生公众数据暴露。但RLS关闭仍是防御纵深缺口，任何未来Schema暴露、GRANT或连接角色变化都可能改变风险。保持现状不变；由DB/Security Owner在后续授权工程批次核验私有连接角色、实际访问路径和最小策略，不在本轮擅自开启RLS（否则可能阻断现有内部访问）。
+
+
+## 13.5｜H1实际权限实施记录（2026-12-03）
+
+正式Migration：20261203093956_h1_notifications_spatial_evidence.sql；Supabase项目fwrhxddcpkibsnmddcfl已记录该版本。
+
+### H-17｜通知隔离
+
+- public.notifications已启用并强制RLS。
+- SELECT与UPDATE Policy仅授予mohen_app_runtime，USING与WITH CHECK均以user_ref = control.current_app_user_id()::text为条件。
+- mohen_app_runtime仅获SELECT、UPDATE，不获INSERT；PUBLIC、anon、authenticated、service_role的通知表权限已撤销。
+- 删除user_ref默认值，避免新记录自动成为公共记录。Migration在发现无法映射到现有用户的历史通知时会中止；本次没有历史通知行，没有进行归属回填。
+- 新通知由studio.execution_receipts真实插入事件触发。触发函数使用SECURITY DEFINER，函数所有者为生产Migration执行角色postgres；该角色具有BYPASSRLS，但不是应用运行角色。
+- 实测mohen_app_runtime.rolbypassrls=false；生产postgres.rolbypassrls=true。无有效Session Token时，应用角色的control.current_app_user_id()为NULL、通知可见行数为0、无INSERT权限。
+
+### H-18｜空间证据读取边界
+
+- world.historical_space_claim_evidence已启用并强制RLS；应用运行角色没有直接读取关联表的权限。
+- world.read_historical_space_evidence(text)为只读SECURITY DEFINER函数，由当前具有BYPASSRLS的Migration执行角色拥有；仅向mohen_app_runtime授予EXECUTE。
+- 实测应用角色不能直接SELECT空间关联表，但可以EXECUTE受控空间服务。
+- 本次未授予应用角色对空间主张、证据或来源表的直接写入权限；H18没有未经授权的写入入口。
+
+上述云端角色测试证明权限边界已建立，但不替代两个真实登录用户之间的跨用户越权测试；该项进入H2。
+
