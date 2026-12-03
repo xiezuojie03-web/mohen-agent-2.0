@@ -176,6 +176,18 @@
 
 **专项设计权威：** 同一交付包内七份专项技术规范：全局底座正文V1.2；HOME、EXP、Studio、Admin、Personal Space、WATCH正文V1.1。版本、Blob SHA及路径以包内总索引和main实际内容为准。
 
+| 专项规范 | 当前main路径（交付包内相对路径） | 内容版本 | 当前Blob SHA |
+|---|---|---|---|
+| 全局底座 | 技术规范/全局底座/全局体验底座与墨痕行为技术规范_V1.1.md | V1.2 | 32c45a2efe976a1c924f5008ba0cad66f8c9f120 |
+| HOME | 技术规范/HOME/HOME发现舞台与主题交接技术规范_V1.1.md | V1.1 | 3b547f57952cb9bf028a15120a88713ace5f2e6e |
+| EXP | 技术规范/EXP/EXP探索导演与探索对象状态技术规范_V1.1.md | V1.2 | 1defe6824136befda326052ea08c9e30cb74a288 |
+| Studio | 技术规范/Studio/Studio研究创作与作品交付技术规范_V1.1.md | V1.1 | 05abd72e0cb17e479d9637c03a45f7c352a9a206 |
+| Admin | 技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md | V1.1 | 8d450b80587941fea26168f36cf63142d85b8a8a |
+| Personal Space | 技术规范/Personal Space/PersonalSpace个人兴趣脉络与继续体验技术规范_V1.1.md | V1.1 | 715b6381b6eb4c0c55ed24ab32928431156370ad |
+| WATCH | 技术规范/WATCH/WATCH作品浏览沉浸消费与跨面交接技术规范_V1.1.md | V1.1 | f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e |
+
+**版本身份提示：** 包总索引当前main Blob SHA为7ca868cbd1199b24a7271424051123435ce44197，标题为V1.3；其开篇元数据行仍写“正文内容版本升级为V1.2”，与标题不一致。为避免执行者猜测，本索引以稳定路径、当前Blob SHA、标题V1.3及B-01/B-02吸收标记共同识别当前文件；本任务不修改已签收PDW包。
+
 **职责关系：**
 - Owner裁决高于所有设计文件；MHKA-00管理权威生效和治理。
 - MHKA-01—05分别保持其唯一语义Owner职责；MHKA-02定义产品行为/工作面身份/功能范围/体验语义，PDW在该边界内唯一决定详细UI视觉、布局、交互和体验状态。
