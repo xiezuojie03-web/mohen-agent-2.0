@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.3**
+- 内容版本：**V1.4**
 - 正式状态：`B3_PARTIAL / SEVEN_CRITERIA_RECHECK_PARTIAL / B4_HOLD / NON_AUTHORIZING`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.49
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`
@@ -15,7 +15,9 @@
 
  > **V1.2状态说明：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
 
-> **V1.3状态说明：** H2已完成H-17/H-18专项真实测试。H-17 PASS/CLOSED；H-18隔离Fixture与受控服务验证PASS，但生产真实主张—证据关联数据为0，保持BLOCKED_REAL_DATA。B3整体仍PARTIAL，B4仍HOLD；本次仅更新专项施工证据，不构成B3重新验收。
+> **V1.3状态说明（历史）：** H2已完成H-17/H-18专项真实测试。H-17 PASS/CLOSED；H-18隔离Fixture与受控服务验证通过，但生产真实主张—证据关联数据为0，保持BLOCKED_REAL_DATA。该版本尚未重新验收B3。
+
+> **V1.4最终准出复核（2026-12-03）：** H-17 PASS/CLOSED证据已完整继承；H-18维持PARTIAL/BLOCKED_REAL_DATA，但已将B3必须具备的安全基础能力与依赖未来真实空间数据的高级能力明确分层。七项准出标准逐项复核均PASS（高级能力条件性开放，不代表其已实现或真实数据验收通过）；B3_PASS；B4达到计划准入条件，仍须Owner明确启动。H2总体仍PARTIAL；H-18未关闭；本册不授权代码施工、数据库/权限变更或阶段C。
 
 > **版本继承核验：** 原始初版Blob `c1534f2f6202eaadb6afa6d862966efe730a2a76` 与本轮起始main文件Blob `9f2302c644d79124c417726b61ea0c660df5a10b` 均为786行；逐行差异仅4处，分别为原B3状态快照、PLAN V1.42→V1.43指针、B3-R取消后的身份说明及历史停止点说明。38项Mapping与施工图主体未发生变化。本V1.2直接从V1.1 main文件继承，未重建、未丢弃原38项施工图内容。
 
@@ -844,7 +846,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | H-15 | WATCH进度/个人行为与PS服务未完整接线；NOT_CONNECTED/HOLD | WATCH + Personal Space Owner | H-03—H-05关闭；用户主动行为、精确Revision、Grant授权、撤权及恢复证据 | 不从曝光/停留推断兴趣；依赖P-01—P-03 |
 | H-16 | 全平台真实浏览器、多视口、键盘/读屏/触屏/reduced-motion未运行；NOT_RUN | Frontend/QA | 按R-01—R-13实际执行并留精确构建/浏览器回执 | B3不写PASS；B4/阶段C保留验收门 |
 | H-17 | NotificationCenter本人隔离/事件/生命周期：H2以两个真实注册账户完成Receipt触发、GET/PATCH本人隔离、双向跨用户拒绝、幂等、已读生命周期、GlobalNav切换和失效账户测试；PASS/CLOSED（不等于B3整体PASS） | API/Identity/Security/Persistence Owner | H2报告§4—§6：隔离PG17真实注册账户A/B、真实Receipt表INSERT触发、跨用户PATCH双向404、未读数与已读状态、Session失效401、Chromium账户切换 | 不把登录守卫当本人隔离；保留服务端Principal/RLS双重约束；生产通知表当前0行，未做生产数据回填 |
-| H-18 | 只读证据服务/关联表已实现，H2认证API与隔离Fixture验证PASS；生产历史主张0、关联0、空间适用证据0、PostGIS未安装，真实数据正向验收BLOCKED | EXP/Knowledge/Data/API/Persistence/Security Owner | 需真实来源及精确版本/定位/权利、真实主张—证据关联、空间适用性、方法/有效范围/精度/不确定性；再运行生产数据正向验证 | 不补造坐标/控制点/精度/历史边界；不强制套合；GIS能力另按专业授权 |
+| H-18 | 只读证据服务/关联表及空数据、隔离Fixture、受控读取和topic-scoped覆盖统计验证已完成；生产真实主张0、关联0、空间适用证据0、PostGIS未安装；PARTIAL / BLOCKED_REAL_DATA | EXP/Knowledge/Data/API/Persistence/Security Owner | 真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/有效范围/控制依据/坐标参考/精度/不确定性齐备后，完成生产数据正向验证；高级GIS能力另行评估 | 仅阻断S1—S4及依赖真实空间数据的高级能力；基础空态/受控读取/原图来源展示按合同执行。禁止补造坐标/控制点/精度/历史边界、强制套合、擅装PostGIS或回填生产数据 |
 | D-01 | WATCH复杂视频/音频/地图/时间线交互；DEFER | WATCH产品/媒介Owner | 媒介权利、性能、无障碍和真实内容合同具备后另行评估 | 不阻断轻量WATCH；不纳入当前最小施工图 |
 | D-02 | 缺证据的自动语义相关作品推荐；DEFER | 内容/知识关系Owner | 关系证据边、认识状态和合法消费资格可追溯后再评估 | API-029前六项不构成语义推荐；不纳入当前实现 |
 | D-03 | EXP高级自动分支/复杂多Agent自动导演；DEFER | EXP/Agent Runtime Owner | 基础Candidate/Trail/Receipt/Checkpoint完成且正反恢复通过后再评估 | 当前只保留基础用户确认路径 |
@@ -858,8 +860,8 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | 共享底座 | G-01/G-02/G-03/G-06 | R4/PDW-00；身份展示合同 | UI层可并行；装配整合需统一 | 根壳/Token冲突 |
 | 全局墨痕 | G-04/G-05/C-06 | G-01；M5 Root/Session/Runtime/Receipt合同 | Host呈现与UI壳可并行；Runtime不得先行 | H-07/H-11及Runtime授权 |
 | HOME | H-01/H-02 | G-01/G-02/G-03/G-06；合法内容消费者 | 页面呈现可并行于EXP UI | G5/rights读模型不可用时只做安全空态 |
-| EXP | X-01/X-04 | 全局壳；既有关系/空间读模型；DATA_CONTRACT §7 | 舞台呈现可并行；空间配准依赖真实证据 | H-18几何数据/服务未关闭 |
-| EXP持久化 | X-02/X-03/X-04 | G-05；身份/Grant/RLS及空间证据合同 | 不可越过X-03权限门；空间证据依赖真实来源 | H-10/H-12/H-18；D-03延后 |
+| EXP | X-01/X-04 | 全局壳；既有关系/空间读模型；DATA_CONTRACT §7 | 基础空间观察/空态可施工；S1—S4几何/配准依赖真实证据；S5依赖原图来源与权利 | H-18仅阻断高级空间能力启用 |
+| EXP持久化 | X-02/X-03/X-04 | G-05；身份/Grant/RLS及空间证据合同 | 不可越过X-03权限门；受控读取可复用；真实空间证据写入/高级GIS能力须另行授权 | H-10/H-12；H-18条件性；D-03延后 |
 | Studio | S-01/S-02/S-03/S-04/M5-03 | M5 Project/Root/原件/DLG/WorkRevision合同 | UI阶段呈现可与其他UI并行；生产接线受M5门控 | H-01/H-02/H-06/H-07/H-08 |
 | Admin | A-01/A-02/A-03/A-04 | M5发布/审核/身份合同 | A-01呈现可并行；A-02/04依赖专业对象 | H-01/H-09/H-13 |
 | WATCH | W-01/W-04 | M5发布指针/G5/rights/媒资代理 | Gallery UI可与HOME/Studio UI并行 | W-04云端rights/Storage未验证 |
@@ -1043,13 +1045,13 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 - **设计来源：** PDW全局底座B-01；MHKA-02下位体验合同§10。
 - **专业合同：** API_TOOL_CONTRACT §11、SECURITY_ACCESS_CONTRACT §13、PERSISTENCE_BINDING_CONTRACT §7、EXPERIENCE_CONTRACT §10。
-- **当前工程事实：** GlobalNav已有搜索/通知入口；API-031调用retrieveMaterials/listWatchEligible；API-022调用登录守卫后查询public.notifications，但SQL未见显式Principal/Owner过滤。通知产生源、未读/已读写入和账户切换清理未证。
+- **当前工程事实：** H1已实现通知Repository、API-022 GET/PATCH、Receipt事件触发器及GlobalNav通知入口；H2以两个真实注册账户在隔离PG17/Next.js/Chromium中验证本人隔离、双向跨用户拒绝、幂等、已读生命周期、账户切换和失效账户拒绝。代码落点：`packages/data-access/src/notification-repository.mjs`、`apps/web/app/api/notifications/route.ts`、`apps/web/app/components/GlobalNav.tsx`。
 - **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`。
-- **施工边界与数据/API/事件/权限：** KEEP公开G5搜索链；ADAPT搜索结果精确对象/修订和错误/空态/键盘焦点；ADAPT通知服务为当前Principal隔离，补真实未读/已读回执和通知事件来源。不得把登录守卫视为本人隔离。
+- **施工边界与数据/API/事件/权限：** KEEP API-031公开G5检索链；打开结果时重新核验PublishedPointer/WorkRevision/G5/rights。通知事件由`studio.execution_receipts` INSERT触发，收件人从有效委托请求者解析；事件键唯一；API/Repository按可信Session Principal限定本人，数据库RLS/GRANT作为第二道约束。通知已读回执不代表授权或治理决定。
 - **依赖与责任角色：** Global Experience/Frontend、API、Identity/Security、Persistence Owner；依赖G-01/G-03/AUTH-01。
-- **验收与回归：** 搜索公开资格和精确Revision；通知跨用户拒绝、未登录拒绝、账户切换清缓存、已读/未读持久化、无事件源空态；R-01/R-05/R-12。
-- **HOLD/DEFER及解除条件：** H-17保持HOLD，直至真实通知Owner/Schema、事件来源、已读生命周期和跨用户正反测试闭合。
-- **专业授权门：** 本轮不改GlobalNav、API-031/API-022、Schema/RLS或通知数据。
+- **验收与回归：** H2报告§4—§6及`tests/e2e/h1-notifications-spatial.spec.ts`；主CI 47089622097、隔离PG17 47089622216、HTTP/Chromium 47089622117均有PASS证据。搜索结果对象/修订、键盘焦点和可访问性按原Mapping验收；不把H-17关闭扩大到其他通知类型或API-031权限。
+- **HOLD/DEFER及解除条件：** H-17 PASS/CLOSED；证据只覆盖通知本人隔离与生命周期专项，不代表全平台UI/搜索回归已运行。
+- **专业授权门：** H1/H2已授权的通知Repository/API/Schema/RLS/Policy/GRANT范围已实施并验证；不得扩大到其他通知类型、无关Schema/权限或生产数据回填。
 
 ### H-01｜HOME发现舞台与六视角策展Feed
 
@@ -1119,16 +1121,17 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 ### X-04｜EXP历史空间证据S1—S5（B-02）
 
 - **Mapping/最终裁决：** X-04；`NEW_ENGINEERING + ADD`；本轮新增Mapping。
-- **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4。
-- **专业合同：** MHKA-03 §12、DATA_CONTRACT §7、API_TOOL_CONTRACT、PERSISTENCE_BINDING_CONTRACT、SECURITY_ACCESS_CONTRACT。
-- **当前工程事实：** ExploreWorkbench空间视图只展示summary.visuals图像卡片；read-model-bridge仅提供影像/出处/许可/作者/时间身份和时间精度，未证明存在几何/配准控制依据/误差数据。
-- **目标行为：** 在现有EXP空间观察舞台中按证据支持程度选择S1全局配准、S2局部配准、S3锚点关联、S4解释性空间重建、S5原图叙事；五者是同一SpatialSurface的呈现子型，不新增导航/工作面/Agent/知识真源。
-- **施工处理：** KEEP现有EXP空间观察入口和合格影像/来源展示；ADD证据子型选择与来源/范围/精度/不确定性披露；只有存在对应SpatialEvidenceClaim和合法来源/权利/资格时才启用S1/S2/S3/S4；S5可在原图材料与版权许可充分时保留原图叙事。缺证据降级或UNKNOWN。
-- **数据/API/事件/权限：** 按DATA_CONTRACT §7逻辑语义读取claim/source@revision/claim_kind/method@version/valid_extent/control_basis/spatial_reference/accuracy_uncertainty/temporal_scope/epistemic_status/rights/qualification refs；物理字段和GIS服务未核前不得虚构。
-- **依赖与责任角色：** EXP/Knowledge/Data/API/Persistence/Security Owner；依赖真实L5空间材料、来源权利和证据主张。
-- **验收与回归：** 无控制依据不得S1；局部证据不得外推S2；无身份来源不得S3；无方法/不确定性不得S4；S5不得强制套合；撤权/修订失效后停止展示；R-04/R-05/R-12。
-- **HOLD/DEFER及解除条件：** H-18保持HOLD，直至真实数据/Schema/服务映射及适用证据闭合。
-- **专业授权门：** 本轮不新增GIS服务、Schema、坐标算法或数据库字段。
+- **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4；MHKA-03 §12。
+- **专业合同：** DATA_CONTRACT §7、API_TOOL_CONTRACT §11.4、PERSISTENCE_BINDING_CONTRACT §7.1、SECURITY_ACCESS_CONTRACT §13.3；S1—S5为呈现规则，不新增五类物理对象或五张表。
+- **当前工程事实与落点：** `apps/web/app/api/explore/spatial/route.ts`（API-018）已执行Session校验并并行读取既有EXP摘要与受控空间证据；`packages/data-access/src/historical-space-evidence-repository.mjs`将文字位置、空间关系、几何主张分开表达，当前统一`geometryRenderable=false`，缺失字段/来源版本/权利/资格如实标记；数据库只读函数为`world.read_historical_space_evidence(text)`，关联对象为`world.historical_space_claim_evidence`；H2 Migration为`supabase/migrations/20261203104507_h2_spatial_evidence_coverage_scope.sql`。测试落点：`tests/e2e/h1-notifications-spatial.spec.ts`。生产真实主张0、关联0、空间适用证据0，PostGIS未安装。
+- **目标行为：** 在既有EXP空间观察舞台内按证据支持程度选择S1全局配准、S2局部配准、S3锚点关联、S4解释性空间重建、S5原图叙事；五者是同一SpatialSurface呈现子型，不新增导航、工作面、Agent或知识真源。
+- **B3基础施工范围（可直接接手）：** 保留既有EXP入口、合格影像/来源展示及API-018受控只读调用；实现/保持空数据`NO_SPATIAL_CLAIMS`、缺证据/缺版本/缺空间适用性提示、来源与权利状态披露、文字位置/空间关系/几何主张分型、UNKNOWN/未验证状态，以及几何未验证时不渲染、不套合、不生成坐标的安全降级。无主张时不显示空间叠加；服务不可用时显示明确不可用态，不退回未经验证的地图/几何。
+- **S1—S5启用门：** S1仅在全幅控制依据、坐标参考、方法版本、有效范围及精度/误差资料齐备并经专业验证后开放；S2仅在局部控制依据和有效窗口齐备时开放，不得外推；S3仅在锚点身份、来源及明确关联关系可追溯时开放，不伪装坐标变换；S4仅在真实方法、时间范围、解释性证据及不确定性披露齐备时开放；S5仅在原图材料来源、版本、原始定位及对应展示/使用权利核验通过时开放，保持原图空间，不要求现代坐标。当前数据不足时各子型保持不可用/条件性，不得用Fixture作为生产开放依据。
+- **数据/API/事件/权限：** 按DATA_CONTRACT §7逻辑语义读取claim/source@revision/claim_kind/method@version/valid_extent/control_basis/spatial_reference/accuracy_uncertainty/temporal_scope/epistemic_status/rights/qualification refs；应用角色只能EXECUTE受控只读函数，不能直接读取关联表。现有返回字段/缺失标记不足以支撑的物理语义，不由开发平台猜测或补字段。
+- **依赖与责任角色：** EXP/Knowledge/Data/API/Persistence/Security Owner；真实来源、数据填充与审核责任由Data/Knowledge/EXP专业Owner明确；几何方法、坐标参考、有效范围、精度和验证责任由MHKA-03/05及空间数据专业Owner明确。
+- **验收与回归：** B3基础验收使用H2已通过的空数据/隔离Fixture/权限证据：认证API空数据返回`NO_SPATIAL_CLAIMS`；supports/contradicts/contextualizes关系表达；缺版本/来源URI/空间适用性/权利评估/精度/时间/不确定性时不得升级为已验证；文字位置不转坐标；未验证几何不可渲染；topic无匹配时覆盖计数归零；应用角色不能直接读取关联表。生产真实数据正向验收仍BLOCKED，不得伪称通过。
+- **HOLD/DEFER及解除条件：** H-18保持`PARTIAL / BLOCKED_REAL_DATA`，但仅阻断依赖真实空间数据、几何/配准方法及生产正向证据的高级能力启用，不阻断上述安全基础体验施工图准出。解除H-18须具备真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/有效范围/控制依据/坐标参考/精度与不确定性，并完成生产数据正向验证；PostGIS/几何验证/地图投影另行专业评估。
+- **专业授权门：** 不补造坐标、控制点、精度、历史边界或来源权利；不强制套合；不安装PostGIS、不新增GIS服务/Schema/字段/写入入口、不回填生产数据。任何高级能力实现须另有专业合同明确和Owner独立授权。
 
 ### S-01｜Studio五阶段用户旅程与U0—U4决策关口
 
@@ -1532,7 +1535,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 B3正式准出后，下一任务为B4｜施工顺序、批次与回归依赖整合。B3本身不启动B4，不启动B5或阶段C；B4完成仍不构成阶段C施工授权。
 
-### 10.4 本轮融合后B3七项标准再验收（PLAN V1.48）
+### 10.4 本轮融合后B3七项标准再验收（历史基线；已由§10.9最终复核取代）
 
 | 七项准出标准 | 当前结论 | 证据/限制 |
 |---|---|---|
@@ -1561,7 +1564,7 @@ B3正式准出后，下一任务为B4｜施工顺序、批次与回归依赖整�
 **B4准入：** 当前不具备。先在本轮B3范围内关闭H-17/H-18的只读数据/代码/Schema核验和必要专业责任闭合；如需要新Schema、服务、权限或GIS能力，必须按专业合同和独立授权执行。B3七项标准全部PASS或明确NOT_APPLICABLE后，方可重新评估B4。
 
 
-### 10.5｜H-17/H-18关联Supabase真实Schema只读核验（2026-12-03）
+### 10.5｜H-17/H-18关联Supabase真实Schema只读核验（2026-12-03；历史快照，H-17状态已由H2关闭）
 
 核验项目：`mohen-cloud` / Supabase ref `fwrhxddcpkibsnmddcfl`，项目状态ACTIVE_HEALTHY，PostgreSQL 17.11。仅执行只读Catalog/Schema查询；未运行应用接口、未执行写入、未修改生产Schema/GRANT/RLS/数据。
 
@@ -1635,4 +1638,65 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - B3仍PARTIAL，未进行B3重新验收；H-17专项关闭不自动改变B3七项标准。
 - H3不具备准入条件；不启动H3/H4/B4/B5或阶段C。
 - 完整测试矩阵、命令、运行角色、数据性质、CI链接、生产数据快照及BLOCKED解除条件见`tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md`。
+
+
+
+
+## 10.9｜B3施工图册最终准出复核（2026-12-03）
+
+### 10.9.1 本轮复核基线与范围
+
+- 起始main HEAD：`4aa3b60dbd4f54cc176eed88a3f0e1ac25be7fe3`。
+- 唯一施工图：本文件，文档ID `MAB-B3-BLUEPRINT-01`，沿用原路径；本轮内容版本V1.4。
+- 强制入口：AGENTS、PLAN V1.49、CURRENT、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL已按规定读取；B3输入路线中的阶段B总报告、H2报告、H1报告、MHKA-02/03、DATA/API/SECURITY/PERSISTENCE相关条款及当前main代码/测试实体已定向核验。
+- Mapping：40项施工单元全部保留，未新增、删除、合并或重编号；逐项检查设计来源、专业合同、当前工程事实、依赖/责任、验收/回归、HOLD/DEFER解除条件及专业授权门，40/40均有对应内容。X-04补充基础工程落点和S1—S5条件门。
+- 本轮只修订施工图及必要治理状态文件；未修改生产代码、API实现、数据库/Schema/Migration/RLS/GRANT、权限、Agent Runtime、CI配置或部署；未安装PostGIS，未生成或回填任何空间数据。
+
+### 10.9.2 H-17证据继承与状态统一
+
+**最终状态：PASS / CLOSED。**
+
+H2报告V1.0 §4—§6、§10；测试文件`tests/e2e/h1-notifications-spatial.spec.ts`（Blob SHA `72077917aea8fd44d34c12107f0a6702db7bb60a`）；通知Repository `packages/data-access/src/notification-repository.mjs`（`ac6a24c522a231838e02b7d6fce70d7095c6ddbb`）、API `apps/web/app/api/notifications/route.ts`、GlobalNav `apps/web/app/components/GlobalNav.tsx`；主CI 47089622097、隔离PG17 47089622216、HTTP/Chromium 47089622117均PASS。两个真实注册应用账户、Receipt触发、GET本人隔离、双向跨用户PATCH拒绝、事件幂等、单条/全部已读、未读数、账户A→B→A切换和禁用账户401均已验证。**不重复测试，不再保留H-17旧HOLD状态作为当前结论。** H-17关闭不外推到API-031、其他通知类型或全平台浏览器验收。
+
+### 10.9.3 H-18边界裁决与基础工程支撑
+
+**H-18最终状态：PARTIAL / BLOCKED_REAL_DATA；不关闭。**
+
+H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径、隔离Fixture关系语义、来源/版本/权利/空间适用性缺失表达、精度/时间/不确定性、文字位置不转坐标、几何不可渲染、topic-scoped覆盖统计和运行角色权限均通过。代码落点与Blob SHA见本册X-04条目；生产真实数据仍为historical_space_claims 0、claim_evidence 0、spatial_applicability非空0，PostGIS未安装。Fixture只证明结构/逻辑与安全降级，不证明真实历史空间业务正向成立。
+
+**B3必须具备且已具备的基础支撑：**
+1. 现有EXP入口与合格影像/来源展示可保留；API-018执行Session验证并经受控只读函数读取空间证据。
+2. 空数据明确返回`NO_SPATIAL_CLAIMS`；服务异常明确返回503，不以未经验证数据回退。
+3. claim、evidence、source/version、relation、rights/qualification、spatial applicability及uncertainty的缺失状态可被识别和披露。
+4. textual_position、spatial_relation、geometry_claim严格分型；未验证几何始终`geometryRenderable=false`，不得渲染、推算或套合。
+5. 应用运行角色只可EXECUTE受控函数，不可直接读取主张—证据关联表；按topic过滤的覆盖统计已由H2 Migration修复并回读。
+6. 无真实数据时可安全呈现空态/缺口/UNKNOWN；该能力不依赖PostGIS，也不要求伪造数据。
+
+**S1—S5条件性启用与验收边界：**
+- S1全局配准：全幅控制依据、坐标参考、方法版本、有效范围和精度/误差资料经专业验证前禁止启用。
+- S2局部配准：局部控制依据与有效窗口齐备前禁止启用；不得外推到窗口外。
+- S3锚点关联：锚点身份、来源及明确关系可追溯前禁止启用；不得伪装坐标变换。
+- S4解释性空间重建：真实方法、时间范围、解释证据及不确定性披露齐备前禁止启用。
+- S5原图叙事：只有原图材料来源/版本/原始定位和相应展示使用权利核验通过才可启用；保留原图空间，不强制现代坐标。
+- 任何子型缺少自身证据/权利/资格时均不可用或降级；隔离Fixture不得作为生产启用依据。
+
+**H-18后续责任与关闭条件：** EXP/Knowledge/Data/API/Persistence/Security专业Owner负责真实来源、数据填充、主张—证据关系、空间适用性和权利/资格；MHKA-03/05及空间数据专业Owner负责方法、有效范围、控制依据、空间参考、精度/不确定性和验证责任。真实材料和责任明确后，才评估必要物理字段、写入/采集服务、PostGIS/几何验证/投影需求；每项变更另经专业合同与Owner授权。完成真实数据正向验证后方可解除H-18。禁止补造坐标/控制点/精度/历史边界，禁止强制套合，禁止擅自安装PostGIS、新增Schema/GIS服务或回填生产数据。
+
+### 10.9.4 七项准出标准最终验收
+
+| 七项准出标准 | 最终结果 | 真实证据与判断 |
+|---|---|---|
+| 1. 产品设计完整 | PASS | MHKA-02及唯一详细体验下位合同承载全平台行为；X-04补足S1—S5启用条件、缺失状态和安全降级，不要求开发平台自行设计。 |
+| 2. 新旧设计关系闭合 | PASS | 40项施工单元保留稳定ID；原38项不变，G-07/X-04增量保留；MHKA/专业合同职责边界明确。 |
+| 3. 系统支撑明确 | PASS（基础范围） | API-018、受控只读函数、Repository、关联表、权限限制、空数据/缺口/UNKNOWN和geometryRenderable=false均有当前代码、Migration、合同及H2隔离测试证据；高级几何能力明确不在当前开放范围。 |
+| 4. 工程任务可执行 | PASS（基础范围） | X-04已给出API/Repository/DB函数/关联表/Migration/测试落点、数据与权限合同、空态及错误行为、S1—S5逐项门槛、禁止动作、责任和验收；开发平台不需猜字段、坐标或GIS方法。高级能力需未来数据与独立授权，不属于当前可执行批次。 |
+| 5. 视觉与行为可判定 | PASS | S1—S5条件、无数据/缺字段/未验证几何/服务失败/权利不明时的状态和预期行为明确；H2已覆盖核心负向路径。 |
+| 6. 追溯与文件治理完整 | PASS | 40项Mapping、MHKA、专业合同、代码、测试、H2报告和本册均有稳定路径/版本/证据引用；本册仍是唯一施工图。 |
+| 7. 未决事项真实受控 | PASS | H-17 PASS/CLOSED；H-18仍PARTIAL/BLOCKED_REAL_DATA并具备范围、责任、禁止行为、重启和关闭条件；H-01—H-16/D-01—D-03原状态继续保留。 |
+
+**最终准出结论：** 七项标准均满足B3施工图交付深度，B3正式状态为`B3_PASS / SEVEN_CRITERIA_RECHECK_PASS_WITH_CONDITIONAL_CAPABILITIES / B4_READY_PENDING_OWNER_AUTHORIZATION / NON_AUTHORIZING`。这里的PASS只表示施工图达到开发平台直接接手基础工程任务的深度；不表示H-18真实数据闭合、不表示S1—S4已实现、不表示全平台运行验收完成，也不构成代码/生产施工授权。
+
+### 10.9.5 B4与后续阶段门
+
+按PLAN §7.1，B0 PASS、B1/B2 PASS_WITH_LIMITATIONS及本轮B3 PASS的必要前置已满足，B4具备准入条件。**B4尚未启动**，须等待Owner明确授权；本轮不执行B4/B5/H3/H4或阶段C。H-18真实数据正向验证、空间高级能力专业评估与实现作为后续条件性任务保留；全平台真实浏览器/多视口/无障碍回归按H-16及B4/后续验收安排保持NOT_RUN，不伪装为已运行PASS。
 
