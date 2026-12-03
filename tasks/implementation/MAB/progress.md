@@ -2055,3 +2055,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - CI权威路由检查与Developer Skill规范入口已修复；不删除或降级治理检查。
 - tasks/implementation/MAB/target-diff.csv保持不变：该文件是M5既有目标映射，不是H1变更清单；H1实际文件与提交由H1报告和本记录追踪。
 - B3仍PARTIAL；H1不等于B3 PASS；B4/B5/阶段C未启动。
+
+
+### H1最终自检补记（2026-12-03）
+
+- H1正式报告：tasks/results/MAB/H1_H17_H18工程实施报告_V1.0.md。
+- 主CI最终运行47080913663：PASS；权威路由、Developer Skill、Typecheck、Playwright规格解析、Unit、生产边界回归、K3追踪、Fixture preflight、Build及Auth coverage gate全部通过。
+- MAB M1 isolated HTTP acceptance运行47080174820：PASS；26/26测试通过，其中H1未认证通知GET/PATCH与EXP空间API拒绝测试通过；H1 Migration Fixture ACL探针PASS。
+- MAB isolated PostgreSQL 17运行47080174950：PASS；H1 Migration在隔离PG17执行成功，K3_DB_TEST_PASS，22个基线迁移，711条合成旧数据未变化，Migration可重复执行。
+- H1单元测试9项通过，纳入835项主CI单元测试。
+- H-17具备进入H2条件；有效双用户跨用户测试和真实receipt事件端到端测试仍未执行。
+- H-18仅具备空数据/负向路径测试条件；真实空间主张0、关联0、空间适用证据0，正向测试受真实数据与授权缺口阻断。
+- H1实施阶段收口；B3仍PARTIAL，B4 HOLD，B5/阶段C未启动。

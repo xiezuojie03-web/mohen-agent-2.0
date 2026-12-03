@@ -195,6 +195,6 @@ Owner已单独授权H1。当前执行只使用以下权威来源，不重开B0/B
 - H-18实现：packages/data-access/src/historical-space-evidence-repository.mjs、apps/web/app/api/explore/spatial/route.ts、同一H1 Migration。
 - 测试：tests/unit/h1-notifications-spatial.test.mjs、tests/e2e/h1-notifications-spatial.spec.ts、scripts/test-k3-db.mjs、scripts/test-mab-http.mjs。
 - 合同与施工图：specs/API_TOOL_CONTRACT.md、specs/SECURITY_ACCESS_CONTRACT.md、specs/data-production/PERSISTENCE_BINDING_CONTRACT.md、specs/DATA_CONTRACT.md、specs/EXPERIENCE_CONTRACT.md及B3施工图册§10.6。
-- H1正式报告：tasks/results/MAB/H1_H17_H18工程实施报告_V1.0.md（H1测试与自检完成后签发）。
+- H1正式报告：tasks/results/MAB/H1_H17_H18工程实施报告_V1.0.md（已签发）。
 
-H1只确认工程实现状态。H-17跨用户正向测试及H-18真实证据正向测试由H2完成；B3仍PARTIAL，B4保持HOLD。
+H1已完成工程实施并签发正式报告。H-17进入H2跨用户与真实事件测试；H-18先进行空数据/负向路径测试，真实证据正向测试受数据缺口阻断。B3仍PARTIAL，B4保持HOLD。
