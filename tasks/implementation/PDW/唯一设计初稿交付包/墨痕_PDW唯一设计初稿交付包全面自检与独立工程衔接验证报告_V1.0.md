@@ -2,7 +2,7 @@
 
 - **结论：** `SELF_CHECK_PASS_WITH_BOUNDARIES`
 - **起始main HEAD：** `d7ca318d272311c96dd613fbaede7bbf4250d603`
-- **稳定入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`（正文内容V1.1）
+- **稳定入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`（正文内容V1.2）
 - **唯一R4 HTML Blob：** `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`（Git移动，内容未修改）
 
 ## 1. 自检范围与实际读取
@@ -135,8 +135,8 @@ Owner已明确授权将U07历史设计价值提取报告中的唯一B类建议B-
 | 文件 | 内容版本 | 本轮结果 |
 |---|---|---|
 | `墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | V0.2（稳定文件名不变） | 在现有Header账户入口前加入全局搜索与个人通知入口；增加可操作本地演示浮层、公开搜索样例、个人通知样例、未读数、空态/无效查询/可重试错误/未登录状态；保持既有品牌、工作面导航、账户入口及移动底部五项导航不变。新Blob `263b40a1b87abfd96d8182c4e6f131528b167bc2`。 |
-| `技术规范/全局底座/全局体验底座与墨痕行为技术规范_V1.1.md` | V1.2（稳定文件名不变） | 增补GlobalSearch、NotificationCenter组件责任及§9.8功能合同：搜索q/filters/cursor、PublishedWork/授权公共索引资格、QUERY_INVALID/EMPTY_RESULTS/ERROR_RETRYABLE；个人通知Session/cursor、本人事件/未读数隔离、AUTH_REQUIRED及面板状态。新Blob `8cf2622fab48a3a10dc1a9ee93392317c62538f1`。 |
-| `墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md` | V1.2（待本次索引同步） | 同步唯一R4 HTML与全局底座规范版本、Blob SHA及B-01吸收范围；不新增第二份原型或平行规范。 |
+| `技术规范/全局底座/全局体验底座与墨痕行为技术规范_V1.1.md` | V1.2（稳定文件名不变） | 增补GlobalSearch、NotificationCenter组件责任及§9.8功能合同：搜索q/filters/cursor、PublishedWork/授权公共索引资格、QUERY_INVALID/EMPTY_RESULTS/ERROR_RETRYABLE；个人通知Session/cursor、本人事件/未读数隔离、AUTH_REQUIRED及面板状态。新Blob `32c45a2efe976a1c924f5008ba0cad66f8c9f120`。 |
+| `墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md` | V1.2（已同步） | 同步唯一R4 HTML与全局底座规范版本、Blob SHA及B-01吸收范围；不新增第二份原型或平行规范。 |
 
 ### 11.3 交互与合同边界自检
 
@@ -151,7 +151,7 @@ Owner已明确授权将U07历史设计价值提取报告中的唯一B类建议B-
 
 | 检查 | 结果 | 证据/边界 |
 |---|---|---|
-| R4 HTML完整读取与修改后回读 | PASS | GitHub完整读取；本轮文件519,177字符、2,897行；稳定路径未改变。 |
+| R4 HTML完整读取与修改后回读 | PASS | GitHub完整读取；本轮文件519,177字符、2,898行；稳定路径未改变。 |
 | Header搜索/通知入口 | PASS（静态） | 两入口均在账户入口前；有可访问名称、展开状态和对应面板引用。 |
 | 搜索功能语义 | PASS（静态） | q/筛选、本地公开样例、QUERY_INVALID、EMPTY_RESULTS、ERROR_RETRYABLE和重试入口均存在。 |
 | 通知功能语义 | PASS（静态） | 当前账户样例、未读数、已读操作、AUTH_REQUIRED、ERROR_RETRYABLE及重试入口均存在。 |
