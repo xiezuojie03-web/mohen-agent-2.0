@@ -30,7 +30,7 @@
 | MAB-B0.3-OWNER-APPROVAL-01 | Owner于2026-12-02正式批准B0.2差异矩阵与B01—B07、DE01、G01处理方向，并授权执行方专业判断B02—B07领域模型/事件/API/权限/持久化/跨合同映射；G02/G03逐项工程Mapping进入B1。仅授权设计/合同文档修订，不授权生产工程。 | B0.2专属报告V1.0末尾《B0.2 Owner正式审核回执与B0.3授权》 | B0.3、B1—B3 |
 | MAB-B0.3-OUTCOME-01 | B0.3历史批准的移动五项导航、ProductLevel、PersonalDataGrant、Receipt分层等继续有效；本轮新增MHKA-02下位体验合同、MHKA-03空间证据语义和API/SECURITY/PERSISTENCE/EXPERIENCE/AGENT合同增量。API-081/Schema/RLS及未验证运行能力继续HOLD。 | 阶段B总报告V1.1 §B0.11；本轮PDW实质融合报告V1.0 | B0—B3再核验及后续B4 |
 | MAB-B3-DRAFT-01 | 原B3施工图册V1.0为历史初版；原始Blob SHA c1534f2f6202eaadb6afa6d862966efe730a2a76，已由本轮B3在同一文档ID/路径上继承修订，不再作为当前最终施工图。 | 原B3施工图册V1.0历史Blob；PLAN V1.48 §7.1 B3 | 历史记录 |
-| MAB-B3-FINAL-01 | 原B3 V1.1施工图册及38项Mapping的初次准出结论保留为历史事实；本轮V1.2保留原38项并新增G-07/X-04共40项，七项标准5项PASS/2项PARTIAL，B3_PARTIAL、B4_HOLD。 | 本轮B3施工图V1.2 §9/§10.4；PDW实质融合报告V1.0；PLAN V1.47 | H-17/H-18关闭和后续B3准出 |
+| MAB-B3-FINAL-01 | 原B3 V1.1施工图册及38项Mapping的初次准出结论保留为历史事实；本轮V1.2保留原38项并新增G-07/X-04共40项，七项标准5项PASS/2项PARTIAL，B3_PARTIAL、B4_HOLD。 | 本轮B3施工图V1.2 §9/§10.4；PDW实质融合报告V1.0；PLAN V1.48 | H-17/H-18关闭和后续B3准出 |
 | MAB-PDW-FUSION-01 | PDW有效设计要求已正式进入MHKA-02及其唯一详细体验下位合同，并按专业责任进入MHKA-03/05及EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同；PDW只保留历史来源身份；B0—B2再核验完成，B3因H-17/H-18为PARTIAL，B4保持HOLD。 | 本轮融合报告V1.0；MHKA-02 §14—§16；体验合同V1.0；B3施工图V1.2 | 当前任务、B3继续闭合、B4准入判断 |
 | MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
 | MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §3；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B0—B3 |
