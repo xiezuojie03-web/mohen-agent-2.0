@@ -156,3 +156,10 @@ Agent Runtime只接收由Experience Contract定义的ContextEnvelope经过权限
 Agent输出仍限于ExperienceAction、AgentMessage、Proposal和ContextPatch；不得直接改写ContextEnvelope语义真源、TaskReceipt、专业ExecutionReceipt、Checkpoint、知识Truth、作品修订或治理决定。Agent建议与执行状态分离；任务回执由Experience维护，方法执行回执由专业能力合同维护。无回执、超时或未知提交结果不得表达为完成。
 
 墨痕在HOME承担发现引导，在EXP承担探索导演/解释与连续追问，在Studio承担委托研究/创作协作，在WATCH承担低干扰作品理解/依据说明/相关发现，在Personal Space承担个人兴趣与恢复建议，在Admin承担治理信息解释和有权操作的受控协作。Admin动作必须经过独立角色/Grant及必要的人类确认；Agent不得成为Owner、Operator、Reviewer或Gate签发者。
+
+
+## 8｜唯一全局墨痕与六工作面情境协作（2026-12-03）
+
+墨痕是HOME、EXP、Studio、Admin、Personal Space、WATCH共享的唯一协作主体；不得为每个工作面创建并列全局Agent、重复对话真源或独立全局任务状态。各工作面向全局墨痕提供当前surface、typed object@revision、必要project/task refs、intent、purpose/scope、return anchor和有效期等最小情境；Agent Runtime只消费经Experience Contract过滤后的Agent Context Projection。
+
+工作面内可调用不同专业Skill/Tool，但能力选择不改变Agent主体身份或权限。HOME承担发现引导；EXP承担探索导演/证据解释；Studio承担研究与创作协作；WATCH承担低干扰作品理解/依据说明；Personal Space承担兴趣与恢复建议；Admin承担治理信息解释和授权范围内协作。Admin治理动作、个人数据处理、公开发布、专业Gate和外部Provider调用均须按各自授权合同核验，Agent不得替代用户确认、Owner决定或独立角色签发。
