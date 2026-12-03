@@ -1,10 +1,10 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.46）；阶段B顺序为B0→B1→B2→B3→PDW-MHKA-01→B4→B5。B0（B0.1 Owner批准、B0.2 Owner批准、B0.3执行方自检通过并保留边界）已准出；B1、B2、B3均已完成并通过各自执行方自检；PDW-MHKA-01已完成并通过执行方自检，正式确立PDW唯一UI/UX设计权威；当前唯一下一任务恢复为B4｜批次、依赖与回归整合；B3唯一施工图册及其SHA以AUTHORITY_INDEX §5为准。原B3-R独立阶段已取消，其审查责任已分配至B0—B3；阶段C未授权。PDW-00—PDW-06均已正式关闭并完成Owner签收；PDW-06是在PDW-05推进过程中后续增补；PDW-00—PDW-06构成递进设计成果链，PDW-06 R4是唯一全平台整合HTML原型，七份专项成果继续承担各自责任。B0三个子阶段依序完成并准出；B1—B3依次完成Mapping、差异分类及最终施工图继承修订。PDW是全平台唯一UI/UX设计权威，具体入口和约束关系见AUTHORITY_INDEX §9、MHKA-00及MHKA-02 §14。Mapping不得成为发现专项遗漏的唯一来源，具体规则见AUTHORITY_INDEX §3.1、§5。
+> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.47）；当前任务为PDW成果向MHKA及专业合同体系实质性融合，并依次重新核验B0—B3。上一轮PDW-MHKA-01仅完成有限的UI权威路由校准，不代表正式规范融合完成；本轮已重新打开并扩展范围。B0—B3再核验未全部准出前，B4保持HOLD；阶段C未授权。产品体验唯一上位权威为MHKA-02，唯一详细体验下位合同为`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`；PDW交付包仅保留为设计来源/历史证据，不再是现行规范权威。B3七项施工图标准见阶段B总报告，必须逐项以证据验收，不得预设通过。
 
 ## 1. 权威分工
 
-- **Owner正式裁决、MHKA-00—05、PDW唯一设计初稿交付包、现行专业合同/工程规范**：分别在各自职责范围内构成治理、系统/产品语义、详细UI/UX设计及专业技术约束权威；具体UI唯一依据为PDW，MHKA-02掌管产品语义，MHKA-03—05/合同约束技术边界；不得混为同一层级，也不得由当前代码或局部报告反向改写。
+- **Owner正式裁决、MHKA-00—05、MHKA-02授权下位体验合同及现行专业合同/工程规范**：分别在各自职责范围内构成治理、系统/产品语义、详细体验和专业技术约束权威。产品体验上位权威为MHKA-02，详细体验唯一合同为`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`；PDW交付包仅作设计来源/历史证据，不再是现行规范权威。不得混为同一层级，也不得由当前代码或局部报告反向改写。
 - **PLAN.md**：唯一施工计划，唯一规定任务顺序、范围、依赖、准入/准出、交付和验收。任何任务安排与PLAN冲突，先暂停并修订PLAN，经Owner授权后再执行。
 - **AUTHORITY_INDEX.md**：权威决策与任务输入导航索引，不是新权威，不复制来源全文。它负责把后续任务必须读取的决策来源、章节和实体明确指向。
 - **CURRENT.md**：当前状态镜像；不定义施工顺序或授权。
@@ -32,12 +32,12 @@ AGENTS、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL每次完整读取；CU
 |---|---|---|
 | 治理、Owner裁决 | `governance/mhka/MHKA-00_Governance_Charter.md` | 按索引指定事项读取原始裁决及承接条款 |
 | 核心价值与战略 | `governance/mhka/MHKA-01_Value_and_Strategy.md` | 按任务主题读取相关完整章节 |
-| UI/UX设计权威 | PDW唯一设计初稿交付包（AUTHORITY_INDEX §9）；MHKA-02 §14 | PDW是全平台唯一详细UI/UX设计权威：R4为唯一整合HTML，七份专项规范承担详细设计责任。MHKA-02仍掌管产品行为、工作面身份/功能语义与体验验收；MHKA-03—05及专业合同掌管知识/数据、Agent能力、软件接口/权限/持久化/运行约束。experience-ui README仅目录导航；旧五图/U07、CEI-01、M1、V0.9.1不得与PDW并列生效。 |
+| 产品体验与详细UI/UX规范 | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md`及其唯一授权下位合同`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | MHKA-02唯一掌管产品行为、工作面身份/职责、体验模式和产品验收；下位合同承载全局视觉、布局、交互、跨面体验和可访问性。PDW交付包/R4仅为历史设计来源和视觉参照，不再是现行规范权威；MHKA-03—05及专业合同约束各自技术责任。 |
 | 人文产品、Studio/WATCH/EXP | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | 按Mapping/决策ID读取相关章节 |
 | 知识世界、资产、D/L/G | `governance/mhka/MHKA-03_Knowledge_World_and_Data_Architecture.md` | 按Mapping/合同读取相关章节 |
 | Agent、方法、Skill、混合AI | `governance/mhka/MHKA-04_Agent_and_Professional_Capabilities.md` | 按任务涉及能力读取相关章节 |
 | 工程、安全与运维 | `governance/mhka/MHKA-05_Software_Engineering_and_Operations.md` | 按任务涉及工程/安全事项读取相关章节 |
-| PDW专项 | `tasks/implementation/PDW/`各正式入口及关闭报告 | 以AUTHORITY_INDEX和阶段B Mapping指定章节为准；R4唯一整合HTML必须核验实际实体 |
+| PDW设计来源 | `tasks/implementation/PDW/唯一设计初稿交付包/` | 仅作签收来源、历史证据、R4视觉/结构参照；现行规范读取MHKA-02及其下位体验合同，不要求回读PDW过程文件 |
 | 阶段B成果 | 阶段级总报告 `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`；B0.2专属报告 `tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md` | 总报告读取阶段级摘要/状态/导航；B0.2/B0.3必须完整读取专属报告 |
 
 MAB-ENG-01历史交接书仅作为2026-11-02历史材料，效力见AUTHORITY_INDEX §7；ChatGPT资料库副本、旧压缩包和对话附件不构成当前施工权威。
