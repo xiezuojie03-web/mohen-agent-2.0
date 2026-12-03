@@ -2067,3 +2067,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - H-17具备进入H2条件；有效双用户跨用户测试和真实receipt事件端到端测试仍未执行。
 - H-18仅具备空数据/负向路径测试条件；真实空间主张0、关联0、空间适用证据0，正向测试受真实数据与授权缺口阻断。
 - H1实施阶段收口；B3仍PARTIAL，B4 HOLD，B5/阶段C未启动。
+
+## 2026-12-03｜H2 H-17/H-18专项真实测试、问题修复与闭合验证
+
+- Owner正式授权本轮只执行H2；未启动H3/H4/B3重新验收/B4/B5/阶段C，未修改PLAN V1.49。
+- H2测试提交：`449979ab7688686e527844fa7bc6b0e3bc0d4af3`；Migration文件名与Supabase Ledger版本对齐提交：`4f049ae01712cd7429a59d842c899b0206070d44`。
+- H-17隔离PG17/HTTP/Chromium：两个真实注册应用账户；真实`studio.execution_receipts`表INSERT触发通知；双向GET隔离、双向跨用户PATCH 404、重复Receipt事件唯一、单条/全部已读、未读数一致、GlobalNav账户切换A→B→A、禁用账户401。PASS。
+- H-18隔离PG17/HTTP/Chromium：认证空数据路径、两条主张、三条证据关联、supports/contradicts/contextualizes、来源版本、缺失空间适用性/URI、权利未评估、不确定性、文字位置不转坐标、几何不可渲染、topic无匹配时覆盖统计归零、运行角色直接读取拒绝/受控函数执行允许。PASS（Fixture）。
+- H2发现并修复：`world.read_historical_space_evidence(text)`的空间适用证据数和文字空间实体数原为全库统计，与topic过滤后的claims/evidence不一致；H2 Migration改为按filtered_claims关联范围统计。
+- Migration：`supabase/migrations/20261203104507_h2_spatial_evidence_coverage_scope.sql`，Blob SHA `406fe973405be7ced1d90a798f80f0038a6118ac`；Supabase Ledger版本`20261203104507`，已应用并回读验证。
+- 主CI `47089622097` PASS；隔离PG17 `47089622216` PASS（22 baseline migrations、711 synthetic legacy rows unchanged、repeatable migrations）；HTTP/Chromium `47089622117` PASS（29 tests：28 passed、1 skipped；H2新增两项通过）。
+- 生产数据库只读复核：notifications 0、execution_receipts 27、entities 106、historical_space_claims 0、claim_evidence 0、material_evidence 177、spatial_applicability非空0、PostGIS未安装；H2 Migration前后生产业务数据计数不变。
+- H-17：PASS/CLOSED。H-18：PARTIAL/BLOCKED_REAL_DATA。H2总体：PARTIAL。B3仍PARTIAL。H3不具备准入条件。
+- 未完成：H-18真实生产数据正向验收；PostGIS/几何验证能力需求评估；Vercel生产托管浏览器测试NOT_RUN；本地工作树状态NOT_VERIFIABLE（本会话无本地checkout）。
+- 独立风险：5张RLS未启用表的Supabase安全顾问告警未处理，本轮不在H2范围内。
+- 正式报告：`tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md`。
+

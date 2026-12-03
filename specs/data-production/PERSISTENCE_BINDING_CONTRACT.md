@@ -163,3 +163,11 @@ public.notifications新增event_key、source_type、source_ref，建立事件幂
 
 当前没有H18写入/采集API，也没有关系创建者、审核者及审批凭据字段。不得以空关联表、文字位置或未验证geometry_claim宣称空间证据能力完整。需要先有真实证据、明确来源授权及数据责任后，才能建设受控写入路径。
 
+
+### 7.3｜H2持久化与覆盖统计验证（2026-12-03）
+
+- H-17通知记录由`studio.execution_receipts`事件触发，收件人绑定有效委托请求者；`event_key`唯一，已读/未读状态持久化；隔离PG17测试覆盖两个真实注册账户及双向跨用户拒绝。
+- H-18关联表`world.historical_space_claim_evidence`及受控函数已由H1建立；H2 Migration `20261203104507_h2_spatial_evidence_coverage_scope.sql`使`spatiallyApplicableEvidenceCount`和`textualSpatialEntityCount`按filtered_claims及其关联证据统计，避免topic过滤后混入全库计数。
+- H2 Migration已应用于Supabase项目`fwrhxddcpkibsnmddcfl`，Ledger版本`20261203104507`；函数定义回读确认作用范围修复。
+- 生产数据仍为：notifications 0、execution_receipts 27、entities 106、historical_space_claims 0、claim_evidence 0、material_evidence 177、spatial_applicability非空0；PostGIS未安装。没有生产业务数据写入或回填。
+- H2隔离Fixture仅验证关系映射和缺失元数据表达，不是生产证据。H-18真实数据正向验收保持BLOCKED_REAL_DATA。

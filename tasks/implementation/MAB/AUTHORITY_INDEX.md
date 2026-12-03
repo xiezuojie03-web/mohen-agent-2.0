@@ -187,16 +187,29 @@
 **H-17/H-18云端只读证据入口（2026-12-03）：** 当前Schema/GRANT/RLS/表行数/迁移与空间对象核验结论见B3施工图V1.2 §10.5、阶段B总报告V1.1 §10.1—10.4；专业合同对应API_TOOL_CONTRACT §11.3、SECURITY_ACCESS_CONTRACT §13.3、PERSISTENCE_BINDING_CONTRACT §7.1。上述只读证据不构成生产修改授权，H-17/H-18均保持HOLD。
 
 
-## 11｜H1实施已完成与H2后续路线（2026-12-03）
+## 11｜H1/H2实际工程与验收结果（2026-12-03）
 
-Owner已单独授权H1。当前执行只使用以下权威来源，不重开B0/B1/B2，不以本索引代替原始文件：
+Owner已先后授权H1实际实施及H2专项真实测试。本节只记录当前工程证据，不重开B0/B1/B2，不改变PLAN任务顺序，也不构成H3/H4/阶段C授权。
 
-- 施工计划：tasks/implementation/MAB/PLAN.md V1.49。
-- H1用户授权：本轮Owner正式指令《MAB阶段B｜H1：H-17/H-18实际工程实施》。
-- H-17实现：packages/data-access/src/notification-repository.mjs、apps/web/app/api/notifications/route.ts、apps/web/app/components/GlobalNav.tsx、Migration 20261203093956_h1_notifications_spatial_evidence.sql。
-- H-18实现：packages/data-access/src/historical-space-evidence-repository.mjs、apps/web/app/api/explore/spatial/route.ts、同一H1 Migration。
-- 测试：tests/unit/h1-notifications-spatial.test.mjs、tests/e2e/h1-notifications-spatial.spec.ts、scripts/test-k3-db.mjs、scripts/test-mab-http.mjs。
-- 合同与施工图：specs/API_TOOL_CONTRACT.md、specs/SECURITY_ACCESS_CONTRACT.md、specs/data-production/PERSISTENCE_BINDING_CONTRACT.md、specs/DATA_CONTRACT.md、specs/EXPERIENCE_CONTRACT.md及B3施工图册§10.6。
-- H1正式报告：tasks/results/MAB/H1_H17_H18工程实施报告_V1.0.md（已签发）。
+- 施工计划：`tasks/implementation/MAB/PLAN.md` V1.49（本轮未修改）。
+- H1正式报告：`tasks/results/MAB/H1_H17_H18工程实施报告_V1.0.md`。
+- H2正式报告：`tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md`。
+- H-17实现：`packages/data-access/src/notification-repository.mjs`、`apps/web/app/api/notifications/route.ts`、`apps/web/app/components/GlobalNav.tsx`、H1 Migration。
+- H-18实现：`packages/data-access/src/historical-space-evidence-repository.mjs`、`apps/web/app/api/explore/spatial/route.ts`、`world.read_historical_space_evidence(text)`及主张—证据关联表。
+- H2修复Migration：`supabase/migrations/20261203104507_h2_spatial_evidence_coverage_scope.sql`；生产Migration Ledger版本`20261203104507`，名称`h2_spatial_evidence_coverage_scope`。
+- H2集成测试：`tests/e2e/h1-notifications-spatial.spec.ts`；隔离执行入口`pnpm test:mab:http`、`pnpm test:k3-db`。
+- H2工程提交：`449979ab7688686e527844fa7bc6b0e3bc0d4af3`；Migration文件名对齐提交：`4f049ae01712cd7429a59d842c899b0206070d44`。
+- CI证据：主CI `47089622097` PASS；隔离PG17 `47089622216` PASS；隔离HTTP/Chromium `47089622117` PASS（28 passed、1 skipped，H2新增两项均通过）。
 
-H1已完成工程实施并签发正式报告。H-17进入H2跨用户与真实事件测试；H-18先进行空数据/负向路径测试，真实证据正向测试受数据缺口阻断。B3仍PARTIAL，B4保持HOLD。
+### H2正式结论
+
+- **H-17：PASS / CLOSED。** 两个实际注册账户、有效Session、通知Receipt触发器、GET/PATCH本人隔离、双向跨用户拒绝、幂等、已读生命周期、GlobalNav账户切换及失效账户拒绝均在隔离PG17/真实Next.js HTTP/Chromium环境通过。
+- **H-18：PARTIAL / BLOCKED_REAL_DATA。** 认证API、空数据路径、隔离Fixture关系语义、topic-scoped覆盖统计和运行角色权限通过；生产真实历史空间主张0、关联0、空间适用证据0，PostGIS未安装，真实数据正向验收未执行。
+- **H2总体：PARTIAL。** H-17闭合不抵消H-18数据阻断。
+- **B3：仍PARTIAL，未重新验收。** 本轮只更新H-17/H-18专项证据，不将B3自动改为PASS。
+- **H3：NOT_READY / NOT_AUTHORIZED。** H-18未闭合；不得启动H3、H4、B4、B5或阶段C。
+
+### 生产数据与权限边界
+
+Supabase项目`fwrhxddcpkibsnmddcfl`已登记并应用H2 Migration；只替换受控只读函数定义，未回填、伪造或修改生产业务数据。当前真实数据数量及运行角色探针见H2报告§3、§5。另有5张RLS未启用表的安全顾问告警，属于独立风险，本轮未修改。
+

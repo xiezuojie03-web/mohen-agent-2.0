@@ -304,3 +304,11 @@ Supabase目录核验发现以下五张Studio表RLS关闭：studio.work_revisions
 
 上述云端角色测试证明权限边界已建立，但不替代两个真实登录用户之间的跨用户越权测试；该项进入H2。
 
+
+### 13.6｜H2身份隔离与受控服务验证（2026-12-03）
+
+- H-17在隔离PG17中使用两个通过真实`/api/auth/register`注册的应用用户和有效Session，验证API本人过滤、跨用户PATCH双向404、Receipt事件、幂等、已读生命周期、GlobalNav切换及失效账户401；专项PASS/CLOSED。
+- 生产`mohen_app_runtime`角色`rolbypassrls=false`。无有效Session Token时`control.current_app_user_id()`为NULL，通知可见行数为0；`public.notifications` RLS ENABLED + FORCED，应用角色无INSERT权限。
+- H-18应用运行角色不能直接SELECT `world.historical_space_claim_evidence`，但可EXECUTE `world.read_historical_space_evidence(text)`；函数所有者为postgres，底层关联数据不向应用角色直接开放。
+- 以上真实用户正向测试使用一次性隔离数据库，不使用生产用户或生产通知数据。生产数据库没有通知记录；未执行生产数据回填。
+- H2证据：H2报告§3—§6；隔离HTTP运行47089622117；生产角色只读探针见H2报告§5。

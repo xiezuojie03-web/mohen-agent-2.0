@@ -250,3 +250,10 @@ GlobalSearch是公开内容发现体验，不拥有PublishedWork、WorkRevision�
 
 GET /api/explore/spatial已增加spatialEvidence服务结果。当前只提供证据链、空间主张字段及缺口表达；不将文字位置或未验证几何作为地图对象。EXP前端对该新增证据结构的完整呈现与地图投影尚未验收，不能标记为完成。
 
+
+## 10.6｜H2 GlobalNav真实浏览器验证（2026-12-03）
+
+- NotificationCenter在隔离Next.js/PG17/Chromium环境中由两个真实注册账户完成验证。A账户通知、B账户通知分别展示；跨账户PATCH拒绝；单条/全部已读与未读数同步。
+- 真实浏览器切换Session身份A→B→A后，通知面板只呈现当前身份通知；禁用账户后通知API拒绝访问。H-17 PASS/CLOSED。
+- 测试使用实际GlobalNav、API-022和数据库运行角色，不使用UI Mock；测试用户及事件均位于一次性隔离数据库。未触发Vercel生产部署。
+- 生产通知表当前0行；生产浏览器托管环境未部署H2 SHA，因此生产域名浏览器测试NOT_RUN。隔离真实浏览器集成证据见H2报告§4、§6及运行47089622117。

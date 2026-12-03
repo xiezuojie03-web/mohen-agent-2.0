@@ -293,3 +293,13 @@ API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作�
 
 本节只确认API与服务层实现；跨用户正向HTTP测试、真实事件触发端到端测试及H18真实证据正向测试仍须按H2证据执行。
 
+
+## 11.5｜H2实际API与服务验证（2026-12-03）
+
+- API-022 `GET/PATCH /api/notifications`已在隔离PG17/Next.js/Chromium环境以两个真实注册应用账户执行：本人列表隔离、跨用户PATCH双向404、单条/全部已读、未读数与列表一致、禁用账户401。
+- 通知由实际`studio.execution_receipts`表INSERT触发；事件收件人取有效委托请求者，重复Receipt事件只产生一条通知。该事件数据仅存在于一次性隔离数据库。
+- GlobalNav通知入口已通过真实Chromium测试，账户A→B→A切换后只显示当前身份通知；H-17专项PASS/CLOSED。
+- API-018 `/api/explore/spatial`已通过认证空数据及隔离Fixture测试。Fixture验证三种关系类型、来源版本、缺失元数据、不确定性、文字位置与未验证几何的边界；Fixture不是生产历史证据。
+- H2 Migration `20261203104507_h2_spatial_evidence_coverage_scope.sql`修正`world.read_historical_space_evidence(text)`覆盖统计：空间适用证据与文字空间实体数量均限定在当前filtered_claims关联范围。生产Migration Ledger已登记。
+- 生产真实空间主张/关联/空间适用证据仍为0；H-18真实数据正向验收BLOCKED。不得以空数据或Fixture宣称真实业务通过。
+- 证据：H2报告§4—§8；HTTP/Chromium运行47089622117；主CI运行47089622097。
