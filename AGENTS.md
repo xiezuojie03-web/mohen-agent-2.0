@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.49）；本轮PDW正式规范融合及B0—B3再核验的文档授权范围已完成；H-17/H-18的代码/云端Schema只读核验已完成但两个阻断未关闭，B3仍为PARTIAL，B4保持HOLD。Owner已于2026-12-03明确授权H1实施H-17/H-18必要工程修复；当前H1执行中，B3仍PARTIAL、B4保持HOLD，不得启动B4或阶段C。PDW有效设计已实质吸收进MHKA及专业合同，产品体验唯一上位权威为MHKA-02，唯一详细体验下位合同为`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`；PDW交付包仅保留为设计来源/历史证据，不再是现行规范权威。B0本轮再核验PASS，B1/B2为PASS_WITH_LIMITATIONS，B3为PARTIAL；H-17/H-18保持HOLD，B4为HOLD/NOT_STARTED，阶段C未授权。B3七项施工图标准见阶段B总报告V1.1及当前B3施工图V1.2，必须逐项以证据验收，不得预设通过。
+> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 tasks/implementation/MAB/PLAN.md（V1.49）。PDW有效设计已实质吸收进MHKA及专业合同；产品体验唯一上位权威为MHKA-02，唯一详细体验下位合同为 specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md；PDW交付包仅保留为设计来源/历史证据。Owner已于2026-12-03授权并完成H1实际工程实施：H-17具备进入H2跨用户与真实事件测试的条件，H-18服务已实施但真实证据数据不足，仅具备空数据/负向路径测试条件。B0本轮再核验PASS，B1/B2为PASS_WITH_LIMITATIONS，B3仍PARTIAL；B4为HOLD/NOT_STARTED，H2尚未启动，阶段C未授权。不得将H1实施完成误判为H-17/H-18最终验收或B3 PASS。
 
 ## 1. 权威分工
 
