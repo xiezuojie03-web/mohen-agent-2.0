@@ -1947,7 +1947,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
   1. 唯一整合HTML `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`，内容版本V0.2，Blob `0102249b419409ee6696347db81ce9527b0e9435`。Header新增搜索、通知入口及本地演示交互；搜索具关键词/类型筛选、公开结果样例、QUERY_INVALID/EMPTY_RESULTS/ERROR_RETRYABLE；通知具本人事件样例、未读数、已读操作、AUTH_REQUIRED/ERROR_RETRYABLE；共用浮层互斥、焦点进入/返回、Escape和外部点击关闭。移动底部五项导航未变。
   2. 全局底座规范 `tasks/implementation/PDW/唯一设计初稿交付包/技术规范/全局底座/全局体验底座与墨痕行为技术规范_V1.1.md`，正文内容版本V1.2，Blob `32c45a2efe976a1c924f5008ba0cad66f8c9f120`。新增GlobalSearch、NotificationCenter组件责任及§9.8行为、权限、状态和工程边界。
   3. 唯一交付包总索引 `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`，正文内容版本V1.2，Blob `477038535c47f25582b3b9dff772b62c15af7566`。同步R4、全局底座规范、自检报告版本及Blob SHA。
-  4. 交付包自检报告 `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`，正文内容版本V1.1，Blob `1ed9d207b8d5569c098bbc800649cae189671eac`。记录本次增量、自检结果与NOT_RUN边界。
+  4. 交付包自检报告 `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`，正文内容版本V1.1，Blob `cb36536cfaaa0e6eb647d2bd068ddb1e1c62ddcf`。记录本次增量、自检结果与NOT_RUN边界。
 - **静态自检：** 完整回读R4 HTML，519,182字符、2,898行；6个脚本块全部通过V8语法编译；搜索/通知入口、面板、筛选、未读数、QUERY_INVALID、EMPTY_RESULTS、AUTH_REQUIRED、ERROR_RETRYABLE、Escape关闭及移动端五项导航结构均存在。总索引与自检报告中的最新Blob SHA已同步。
 - **功能与证据边界：** 搜索/通知均为本地模拟数据，不连接生产搜索索引、通知服务、数据库、Session/ACL或真实已读回执；真实浏览器、多视口、键盘、读屏、API/DB/RLS/Agent/Provider/HTTP/E2E均`NOT_RUN`。本轮未运行CI或部署。
 - **权威与范围边界：** 未修改PDW-00原签收入口、PDW-01至PDW-06其他专项规范、MHKA、专业合同、AGENTS、AUTHORITY_INDEX、PLAN、CURRENT及生产代码。仅完善PDW最终交付包，不构成U07现行UI权威身份/权威索引切换，也不授权生产施工。
