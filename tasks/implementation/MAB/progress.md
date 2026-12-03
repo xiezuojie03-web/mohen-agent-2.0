@@ -2083,3 +2083,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 独立风险：5张RLS未启用表的Supabase安全顾问告警未处理，本轮不在H2范围内。
 - 正式报告：`tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md`。
 
+
+
+## 2026-12-03｜B3施工图册定点修订与最终准出复核（H-17/H-18）
+
+- **任务授权/边界：** 依据Owner本轮明确任务书执行B3最终收口；仅修订唯一B3施工图、阶段B总报告及必要治理状态文件。未启动B4/B5/H3/H4/阶段C；未修改生产代码/API实现、数据库Schema/Migration/RLS/GRANT/权限、Agent Runtime、CI配置或部署；未安装PostGIS、未补造/回填空间数据。
+- **起始main HEAD：** `4aa3b60dbd4f54cc176eed88a3f0e1ac25be7fe3`。
+- **强制入口读取：** AGENTS（起始Blob `f807233618aab051661f570bb675c2f94cedd26c`）、PLAN V1.49（`8d60c5a2ed6e46421a51df2b25bbbd5cdcf58ee1`）、CURRENT（`00b586544da56b704bc8a677fe36a8b20d97b310`）、AUTHORITY_INDEX（`998eb536c46935affe0daee55c6c6192c0e3950b`）、TASK_EXECUTION_PROTOCOL（`2fad741a4d465a086d997f2d2c88cd656d64a7ae`）。按索引读取阶段B总报告、B3唯一施工图、H1/H2报告、MHKA-02/03及DATA/API/SECURITY/PERSISTENCE相关合同，并核验当前main代码/测试实体。
+- **H-17继承：** H2报告V1.0 §4—§6、隔离PG17/Next.js/HTTP/Chromium运行证据完整继承；H-17最终PASS/CLOSED。未重复执行已通过测试。
+- **H-18边界裁决：** H-18维持PARTIAL/BLOCKED_REAL_DATA；生产历史主张0、关联0、空间适用证据0、PostGIS未安装。B3基础范围明确为受控只读、空数据/缺口/UNKNOWN、安全降级、文字位置/空间关系/几何主张分型、未验证几何不渲染；S1—S4按真实证据/方法/控制依据/精度条件开放，S5按原图来源/版本/使用权利条件开放。真实数据正向验收及高级GIS能力未宣称通过。
+- **施工图修订：** 唯一文档ID `MAB-B3-BLUEPRINT-01`、唯一原路径，内容版本V1.4，最终Blob SHA `a7ba7d0c0a1161ea66ef1bb3edf847d764a31447`。原40项施工单元全部保留；补齐X-04基础工程落点、S1—S5启用条件、验收与责任；修正G-07旧H-17状态；将H-18从整体阻断调整为高级能力条件性阻断。40/40施工单元字段完整性抽查通过。
+- **七项准出：** 产品设计完整PASS；新旧设计关系闭合PASS；系统支撑明确PASS（基础范围）；工程任务可执行PASS（基础范围）；视觉与行为可判定PASS；追溯与文件治理完整PASS；未决事项真实受控PASS。B3最终状态：`B3_PASS / SEVEN_CRITERIA_RECHECK_PASS_WITH_CONDITIONAL_CAPABILITIES / B4_READY_PENDING_OWNER_AUTHORIZATION / NON_AUTHORIZING`。
+- **治理同步：** PLAN升级V1.50，Blob SHA `42baf3e719b05fe87a320be3c5312d612cee8de2`；阶段B总报告V1.1更新并追加§10.9，Blob SHA `fda71423c7acf94be8af0e596ee025b0910d9f8e`；AGENTS Blob `24595d838c6a3a25c8a64241c599eebb62054d37`；CURRENT Blob `b33fd71e1626c09cad5f17341b5e46e14eb618ec`；AUTHORITY_INDEX Blob `94a0f0eb08491ce3ccd1192faede6ea521005302`。
+- **测试与CI证据：** H2既有主CI 47089622097 PASS、隔离PG17 47089622216 PASS、HTTP/Chromium 47089622117 PASS（29项中28 PASS、1项既有Storage配置测试SKIPPED；H2新增H-17/H-18测试通过）。本轮文档同步触发的main CI需在本条提交后对最终HEAD核验，不将旧H2 CI冒充本轮CI。
+- **最终判定与下一步：** B3施工图达到开发平台直接接手基础工程任务的深度；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA。按PLAN §7.1，B4前置条件满足，但B4未启动，等待Owner明确授权。B5未启动，阶段C NOT_AUTHORIZED。
+- **未运行/未验证：** 全平台浏览器、多视口、键盘/读屏/触屏/reduced-motion、Vercel生产托管浏览器及H-18真实生产数据正向验证仍按各自范围保持NOT_RUN/BLOCKED；不以施工图PASS代替运行PASS。
+- **本条提交后：** 回读main HEAD、B3/总报告/索引SHA与CI结论；若CI未完成或失败，明确记录，不将其写成PASS。
