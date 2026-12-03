@@ -1399,7 +1399,7 @@ function openGlobalPanel(which){
  globalAccountMenu?.classList.remove("open");globalAccountButton?.setAttribute("aria-expanded","false");
  closeGlobalPanels(false);
  if(which==="search"){setGlobalPopoverState(globalSearchButton,globalSearchPanel,true);$("globalSearchInput")?.focus();}
- else{setGlobalPopoverState(globalNotificationButton,globalNotificationPanel,true);renderGlobalNotifications();}
+ else{setGlobalPopoverState(globalNotificationButton,globalNotificationPanel,true);renderGlobalNotifications();(globalNotificationList.querySelector("button")||globalNotificationPanel.querySelector("[data-global-close]"))?.focus();}
 }
 function renderGlobalSearch(query){
  const status=$("globalSearchStatus"),results=$("globalSearchResults"),retry=$("globalSearchRetry");
@@ -1416,6 +1416,7 @@ function renderGlobalSearch(query){
  results.querySelectorAll("[data-global-result]").forEach((button,i)=>button.addEventListener("click",()=>{$("globalSearchStatus").textContent="已选择："+matches[i].title+"。正式详情跳转由对应内容路由接入。";results.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));}));
 }
 function renderGlobalNotifications(){
+ updateGlobalNotificationCount();
  const status=$("globalNotificationStatus"),list=$("globalNotificationList"),markAll=$("globalNotificationMarkAll"),retry=$("globalNotificationRetry");
  list.innerHTML="";retry.hidden=true;
  if(window.MOHEN_ACCOUNT_STATE?.isAuthenticated===false){status.textContent="AUTH_REQUIRED · 登录后才能查看个人通知。";markAll.hidden=true;return;}
