@@ -2140,3 +2140,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 最终状态同步前main HEAD dd2eb83495e8be9b88e5894e95a1a17a1cd5d8e3的CI运行47103750342：COMPLETED / SUCCESS；build job成功，全部步骤成功，无失败步骤。
 - 本次CI覆盖权威路由、Developer Skill、Typecheck、Playwright规格解析、Unit tests、生产边界回归、K3追踪、隔离DB preflight、Build和Auth coverage gate。
 - 该CI通过不改变H-18 BLOCKED_REAL_DATA、ExploreWorkbench UI接线NOT_RUN、全平台浏览器/无障碍回归NOT_RUN等边界；仅确认当前main提交的工程CI成功。
+
+
+---
+
+## B4｜施工顺序、批次与回归依赖整合（2026-12-03）
+
+- **授权与任务边界：** Owner已在本轮明确授权B4。仅完成C0—C6批次继承/映射、R-01—R-13回归矩阵、依赖/阻塞及阶段C交接清单；不启动B5或阶段C，不执行任何C批次施工。
+- **起始main HEAD：** `719da21f39643a6d44317d3f1b9dbeb3d93c0675`。
+- **强制入口：** 完整读取AGENTS（Blob `24595d838c6a3a25c8a64241c599eebb62054d37`）、PLAN V1.50（`42baf3e719b05fe87a320be3c5312d612cee8de2`）、AUTHORITY_INDEX（`b1be73d42381388654db1d07814ff07a575aeb63`）、TASK_EXECUTION_PROTOCOL（`2fad741a4d465a086d997f2d2c88cd656d64a7ae`）；读取CURRENT顶部及当前阶段B状态块（`b33fd71e1626c09cad5f17341b5e46e14eb618ec`）。按B4路线读取阶段B总报告原§10—§11及B3 §5—§7.3、§9、§10.9。
+- **继承的唯一B3输入：** `MAB-B3-BLUEPRINT-01`，路径 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，内容V1.4，Blob `13258f95e23a589c290a7ecbd6f017512e33e905`。B3 PASS、七项PASS直接继承；未重开、未重审、未修改B3。
+- **唯一成果：** 在阶段B总报告V1.1原文件追加§13“B4施工顺序、批次与回归依赖整合”，没有创建平行报告、计划或施工图册。报告Blob SHA：`da5c644a9cd5e48ab52495849fa29b7c212c9251`。
+- **C0—C6映射：** 原顺序和名称全部继承，无证据要求调整。40项Mapping逐一归入主批次/关联批次：G-01—G-07（7）、H-01—H-02（2）、X-01—X-04（4）、S-01—S-04（4）、A-01—A-04（4）、P-01—P-03（3）、W-01—W-05（5）、C-01—C-06（6）、M5-01—M5-03（3）、AUTH-01—AUTH-02（2），40/40。C0仅作为准入门引用；C6为全量集成验收，不复制施工单元。
+- **R-01—R-13：** 13/13逐项映射批次覆盖、批次内/跨批次类型、依赖、验收证据与关闭条件；明确C6集成证据不能由单批PASS替代。B4未执行任何回归；未运行项目继续NOT_RUN/NOT_VERIFIED。
+- **依赖/阻塞：** 主链C0→C1→C2→C3→C4→C5→C6无循环；仅允许批次内独立UI准备有限并行，不改变批次顺序。H-17 PASS/CLOSED继承；H-18 PARTIAL/BLOCKED_REAL_DATA；H-16 NOT_RUN；H-01—H-16/D-01—D-03及专业门按B3原状态、责任和关闭条件保留。
+- **阶段C交接：** 已明确阶段B Owner签署、Owner独立阶段C授权、逐批授权、专业授权、环境/CI/Runner、身份/权限、数据/权利/费用、回滚、批次验收及C6集成回归门。B4 PASS不构成任何阶段C或生产工程授权。
+- **自检：** PLAN V1.50 B4九项准出要求全部PASS；C0—C6、40项Mapping、R-01—R-13、状态/引用/路径完整。未调整PLAN，未修改B3。
+- **本轮未执行：** B5、阶段C、H3/H4、生产代码/API/数据库/Schema/Migration/RLS/GRANT/权限/Agent Runtime/CI配置/部署；未执行R-01—R-13任何新测试。
+- **下一步：** PLAN V1.50 §7.1要求进入B5｜阶段B整合、自检与Owner签署；本轮不启动B5。阶段BOwner签署前保持未签署，阶段C继续NOT_AUTHORIZED。
