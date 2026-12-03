@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.1**
-- 正式状态：`B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY / NON_AUTHORIZING`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.45
+- 内容版本：**V1.2**
+- 正式状态：`B3_PARTIAL / SEVEN_CRITERIA_RECHECK_PARTIAL / B4_HOLD / NON_AUTHORIZING`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.47
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - B3起始main HEAD：`d687e2ec743f8177b4116ea83ae2322e2d9baf0e`
@@ -11,6 +11,9 @@
 - 本轮起始main文件Blob SHA：`9f2302c644d79124c417726b61ea0c660df5a10b`
 - 唯一全平台设计基线：PDW-06 R4 HTML，Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`
 - 本轮修订日期：2026-12-03
+- 本轮融合后再核验输入：PDW实质融合报告V1.0；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`
+
+ > **V1.2状态说明：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
 
 > **版本继承核验：** 原始初版Blob `c1534f2f6202eaadb6afa6d862966efe730a2a76` 与本轮起始main文件Blob `9f2302c644d79124c417726b61ea0c660df5a10b` 均为786行；逐行差异仅4处，分别为原B3状态快照、PLAN V1.42→V1.43指针、B3-R取消后的身份说明及历史停止点说明。38项Mapping与施工图主体未发生变化。本V1.1直接从本轮main文件继承，未重建、未丢弃任何原施工图内容。
 
@@ -227,7 +230,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 
 ## 3. 分工作面施工图
 
-## 3.1 全局体验底座（G-01—G-06）
+## 3.1 全局体验底座（G-01—G-07）
 
 ### G-01｜根级统一父壳与一次性全局装配
 
@@ -307,6 +310,19 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **施工处理：** KEEP可用色彩/字体/布局资产；ADAPT重复Token与状态样式；共享Button/Input/Focus/Loading/Empty/Error/ReducedMotion原语；不全盘替换工作面CSS。
 - **验收：** 颜色对比、焦点顺序、语义标题、读屏标签、键盘操作、触屏命中、320—1440视口、reduced-motion；静态CSS存在不能替代真实验收。
 
+### G-07｜GlobalSearch与NotificationCenter（B-01）
+
+- **Mapping/分类：** G-07；`ADAPT_EXTEND + ADAPT`；本轮新增Mapping。
+- **设计来源：** PDW全局底座B-01；MHKA-02下位体验合同§10。
+- **专业合同：** API_TOOL_CONTRACT §11、SECURITY_ACCESS_CONTRACT §13、PERSISTENCE_BINDING_CONTRACT §7、EXPERIENCE_CONTRACT §10。
+- **当前工程事实：** `apps/web/app/components/GlobalNav.tsx`已有搜索/通知入口与面板；`apps/web/app/api/search/route.ts`（API-031）调用`retrieveMaterials`和`listWatchEligible`；`apps/web/app/api/notifications/route.ts`（API-022）调用登录守卫后查询`public.notifications`，SQL未见显式Principal/Owner过滤。通知产生源、未读/已读写入和账户切换清理未证。
+- **施工处理：** KEEP GlobalNav、API-031及当前G5/公开消费资格检索；ADAPT搜索结果精确对象/修订、错误/空态、键盘焦点和可访问性；ADAPT通知服务为当前Principal隔离，补足真实未读/已读状态、事件来源和会话失效处理。不得因guardRoute登录成功就认为本人隔离完成。
+- **数据/API/事件/权限：** 搜索只返回当前合法公开消费内容；打开结果时重新核验当前PublishedPointer/WorkRevision/G5/rights。通知必须从可信Session解析Principal，服务端按本人过滤；通知已读回执不代表授权或治理决定。真实通知Owner物理绑定须先核Schema/迁移，不得猜列。
+- **依赖与责任角色：** Global Experience/Frontend、API、Identity/Security、Persistence Owner；依赖G-01/G-03/AUTH-01。
+- **验收与回归：** 搜索正反资格、精确对象/修订、空态/错误/分页；通知跨用户拒绝、未登录拒绝、账户切换清缓存、未读数与已读写入回执、无事件源空态；R-01/R-05/R-12。
+- **HOLD/DEFER及解除条件：** H-17保持HOLD，直至通知数据Owner/Schema、产生源、已读生命周期和跨用户PG/HTTP/浏览器负测闭合。
+- **专业授权门：** 本轮仅文档；不修改GlobalNav、API-031/API-022、Schema/RLS或通知数据。
+
 ## 3.2 HOME发现与策展（H-01—H-02）
 
 ### H-01｜HOME发现舞台与六视角策展Feed
@@ -329,7 +345,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **异常：** 目标对象已删除/撤权/Revision变化时，不强行恢复旧卡片；回退至仍可访问的策展组或安全首页。
 - **验收：** 用户暂停后不自动恢复；键盘可操作；返回后焦点精确；失效引用安全降级；拒绝建议不改变舞台。
 
-## 3.3 EXP探索（X-01—X-03）
+## 3.3 EXP探索（X-01—X-04）
 
 ### X-01｜探索舞台与逐边证据/时空/关系表达（PDW03-H13强制继承）
 
@@ -759,7 +775,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 ## 5. HOLD / DEFER / NOT_RUN / NOT_VERIFIED受限施工图登记（逐项继承B2.4）
 
-以下为阶段B总报告V1.1 §B2.4的最终登记。本节不改变状态；B3启动、施工图列入、B4准备或后续排期均不得解除任何一项。
+以下继承阶段B总报告V1.1 §B2.4的H-01—H-16及D-01—D-03，并新增本轮H-17/H-18。B3施工图列入、B4准备或后续排期均不得解除任何一项。
 
 | 稳定问题ID | 阻断对象/当前事实与状态 | 责任角色 | 解除/重启条件及关闭证据 | B3处理要求/当前禁止动作 |
 |---|---|---|---|---|
@@ -779,6 +795,8 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | H-14 | Personal Space A—H领域服务、独立路由、ProductLevel/Membership/PersonalDataGrant及个人数据治理未实现；HOLD | Personal Space + Identity/Security/Persistence/API | Principal/Account、个人对象Owner、唯一Grant真源、导出/删除/撤回、Resume目标端重核及隐私验收 | A—H不等于八张表；身份接口不冒充PS服务 |
 | H-15 | WATCH进度/个人行为与PS服务未完整接线；NOT_CONNECTED/HOLD | WATCH + Personal Space Owner | H-03—H-05关闭；用户主动行为、精确Revision、Grant授权、撤权及恢复证据 | 不从曝光/停留推断兴趣；依赖P-01—P-03 |
 | H-16 | 全平台真实浏览器、多视口、键盘/读屏/触屏/reduced-motion未运行；NOT_RUN | Frontend/QA | 按R-01—R-13实际执行并留精确构建/浏览器回执 | B3不写PASS；B4/阶段C保留验收门 |
+| H-17 | NotificationCenter API-022只有登录守卫，未见显式Principal/Owner过滤；通知产生源、未读/已读写入和账户切换清理未证；HOLD | API/Identity/Security/Persistence Owner | 核真实notifications Schema/迁移和Owner绑定；补本人过滤、事件来源、已读/未读持久化、Session失效及跨用户PG/HTTP/浏览器正反证据 | 不猜Owner列；不把登录守卫当本人隔离；不修改通知表/RLS前须专业授权 |
+| H-18 | EXP现有spatial视图仅有影像卡片；read-model缺可证明的几何/配准控制依据/误差字段；HOLD | EXP/Knowledge/Data/API/Persistence/Security Owner | 核真实L5空间材料及SpatialEvidenceClaim来源；明确方法/范围/精度/不确定性和服务落点；S1/S2/S4按证据开放，S3/S5按规则验收 | 不补造坐标/控制点/精度/历史边界；不强制套合；不新增GIS Schema/服务前置授权 |
 | D-01 | WATCH复杂视频/音频/地图/时间线交互；DEFER | WATCH产品/媒介Owner | 媒介权利、性能、无障碍和真实内容合同具备后另行评估 | 不阻断轻量WATCH；不纳入当前最小施工图 |
 | D-02 | 缺证据的自动语义相关作品推荐；DEFER | 内容/知识关系Owner | 关系证据边、认识状态和合法消费资格可追溯后再评估 | API-029前六项不构成语义推荐；不纳入当前实现 |
 | D-03 | EXP高级自动分支/复杂多Agent自动导演；DEFER | EXP/Agent Runtime Owner | 基础Candidate/Trail/Receipt/Checkpoint完成且正反恢复通过后再评估 | 当前只保留基础用户确认路径 |
@@ -792,8 +810,8 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | 共享底座 | G-01/G-02/G-03/G-06 | R4/PDW-00；身份展示合同 | UI层可并行；装配整合需统一 | 根壳/Token冲突 |
 | 全局墨痕 | G-04/G-05/C-06 | G-01；M5 Root/Session/Runtime/Receipt合同 | Host呈现与UI壳可并行；Runtime不得先行 | H-07/H-11及Runtime授权 |
 | HOME | H-01/H-02 | G-01/G-02/G-03/G-06；合法内容消费者 | 页面呈现可并行于EXP UI | G5/rights读模型不可用时只做安全空态 |
-| EXP | X-01 | 全局壳；既有关系读模型 | 可与HOME UI并行 | 关系证据不足保持UNKNOWN |
-| EXP持久化 | X-02/X-03 | G-05；身份/Grant/RLS合同 | 不可越过X-03权限门 | H-10/H-12；D-03延后 |
+| EXP | X-01/X-04 | 全局壳；既有关系/空间读模型；DATA_CONTRACT §7 | 舞台呈现可并行；空间配准依赖真实证据 | H-18几何数据/服务未关闭 |
+| EXP持久化 | X-02/X-03/X-04 | G-05；身份/Grant/RLS及空间证据合同 | 不可越过X-03权限门；空间证据依赖真实来源 | H-10/H-12/H-18；D-03延后 |
 | Studio | S-01/S-02/S-03/S-04/M5-03 | M5 Project/Root/原件/DLG/WorkRevision合同 | UI阶段呈现可与其他UI并行；生产接线受M5门控 | H-01/H-02/H-06/H-07/H-08 |
 | Admin | A-01/A-02/A-03/A-04 | M5发布/审核/身份合同 | A-01呈现可并行；A-02/04依赖专业对象 | H-01/H-09/H-13 |
 | WATCH | W-01/W-04 | M5发布指针/G5/rights/媒资代理 | Gallery UI可与HOME/Studio UI并行 | W-04云端rights/Storage未验证 |
@@ -891,9 +909,9 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 ---
 
-## 9. 38项Mapping唯一施工图责任与验收登记
+## 9. 40项Mapping唯一施工图责任与验收登记
 
-本节**取代原V1.0 §9摘要表**，是本册唯一38项Mapping索引及逐项施工责任登记；不新增、不拆分、不合并、不重编号任何Mapping。每项均列明设计来源、适用专业合同、当前工程事实、B2双轴裁决、数据/API/事件/权限边界、依赖、责任角色、验收/回归、失败/恢复/回滚、HOLD/DEFER解除条件和专业授权门。§3为分面施工图正文，§5为统一阻断登记，二者通过原Mapping ID回指本节，不形成第二套Mapping。
+本节**取代原V1.0/V1.1 §9摘要表**，是本册唯一40项Mapping索引及逐项施工责任登记。原38项ID全部保留，不拆分、不合并、不重编号；本轮仅新增G-07和X-04以承接B-01/B-02。每项均列明设计来源、适用专业合同、当前工程事实、B2双轴裁决、数据/API/事件/权限边界、依赖、责任角色、验收/回归、失败/恢复/回滚、HOLD/DEFER解除条件和专业授权门。§3为分面施工图正文，§5为统一阻断登记，二者通过原Mapping ID回指本节，不形成第二套Mapping。
 
 ### G-01｜根级统一父壳与一次性全局装配
 
@@ -972,6 +990,18 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 - **失败、恢复与回滚：** 组件失败保留可读内容；恢复共享Token；回滚局部样式。
 - **HOLD/DEFER及解除条件：** H-16 NOT_RUN。
 - **专业授权门：** 只限获授权UI批次；不涉及业务权限/数据。
+
+### G-07｜GlobalSearch与NotificationCenter（B-01）
+
+- **设计来源：** PDW全局底座B-01；MHKA-02下位体验合同§10。
+- **专业合同：** API_TOOL_CONTRACT §11、SECURITY_ACCESS_CONTRACT §13、PERSISTENCE_BINDING_CONTRACT §7、EXPERIENCE_CONTRACT §10。
+- **当前工程事实：** GlobalNav已有搜索/通知入口；API-031调用retrieveMaterials/listWatchEligible；API-022调用登录守卫后查询public.notifications，但SQL未见显式Principal/Owner过滤。通知产生源、未读/已读写入和账户切换清理未证。
+- **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`。
+- **施工边界与数据/API/事件/权限：** KEEP公开G5搜索链；ADAPT搜索结果精确对象/修订和错误/空态/键盘焦点；ADAPT通知服务为当前Principal隔离，补真实未读/已读回执和通知事件来源。不得把登录守卫视为本人隔离。
+- **依赖与责任角色：** Global Experience/Frontend、API、Identity/Security、Persistence Owner；依赖G-01/G-03/AUTH-01。
+- **验收与回归：** 搜索公开资格和精确Revision；通知跨用户拒绝、未登录拒绝、账户切换清缓存、已读/未读持久化、无事件源空态；R-01/R-05/R-12。
+- **HOLD/DEFER及解除条件：** H-17保持HOLD，直至真实通知Owner/Schema、事件来源、已读生命周期和跨用户正反测试闭合。
+- **专业授权门：** 本轮不改GlobalNav、API-031/API-022、Schema/RLS或通知数据。
 
 ### H-01｜HOME发现舞台与六视角策展Feed
 
@@ -1390,11 +1420,11 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 - **专业授权门：** 本轮不DDL/Schema/migration/RLS/data/permission写入。
 
 
-**38项覆盖自检：** G-01—G-06（6）；H-01—H-02（2）；X-01—X-03（3）；S-01—S-04（4）；A-01—A-04（4）；P-01—P-03（3）；W-01—W-05（5）；C-01—C-06（6）；M5-01—M5-03（3）；AUTH-01—AUTH-02（2）；合计38。原ID唯一且未变化。
+**40项覆盖自检：** 原38项全部保留；新增G-07（B-01）与X-04（B-02）。G-01—G-07（7）；H-01—H-02（2）；X-01—X-04（4）；S-01—S-04（4）；A-01—A-04（4）；P-01—P-03（3）；W-01—W-05（5）；C-01—C-06（6）；M5-01—M5-03（3）；AUTH-01—AUTH-02（2）；合计40。
 
 ## 10. 本册自检、限制与停止点
 
-### 10.1 B3最终自检（PLAN V1.45 §7.1 B3）
+### 10.1 B3 V1.1历史自检（只读；旧PDW基线）
 
 | 准出要求 | 结果 | 依据/限制 |
 |---|---|---|
@@ -1418,7 +1448,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 **自检结论：** `B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`。自检限制不掩盖真实HOLD/NOT_RUN；本状态不构成生产施工授权。
 
-### 10.2 限制
+### 10.2 V1.1历史限制（只读）
 
 1. 本轮未运行浏览器、多视口、键盘/读屏/触屏/reduced-motion、HTTP/E2E、真实Agent/Provider、CI、部署或生产环境验证；均保持NOT_RUN/NOT_VERIFIED。
 2. Supabase数据库事实仅继承B1当前只读观察，不在B3重跑或升级为运行PASS；10张业务表RLS关闭、watch_sessions RLS开启但0策略、explore_sessions RLS开启但无policy均保持。
@@ -1428,7 +1458,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 6. H-01—H-16/D-01—D-03均按B2.4状态继承；B3自检不解除任何HOLD/DEFER。
 7. B3完成不等于Owner签署阶段B，不等于阶段C授权，不等于生产运行验收。
 
-### 10.3 原B3初版历史停止点与本轮正式收口
+### 10.3 V1.1历史停止点与原始交付记录（只读）
 
 原V1.0停止点：`B3_INITIAL_COMPLETE / INITIAL_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / INHERITANCE_REVIEW_REQUIRED`，仅是历史初版状态。
 
@@ -1437,3 +1467,31 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 `B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY / NON_AUTHORIZING`
 
 B3正式准出后，下一任务为B4｜施工顺序、批次与回归依赖整合。B3本身不启动B4，不启动B5或阶段C；B4完成仍不构成阶段C施工授权。
+
+### 10.4 本轮融合后B3七项标准再验收（PLAN V1.47）
+
+| 七项准出标准 | 当前结论 | 证据/限制 |
+|---|---|---|
+| 1. 产品设计完整 | PASS | MHKA-02及其唯一详细体验合同已承载全平台和B-01/B-02体验要求 |
+| 2. 新旧设计关系闭合 | PASS | 原38项继承；PDW→MHKA/专业合同双向映射完成；新增G-07/X-04有明确裁决 |
+| 3. 系统支撑明确 | PARTIAL | API/安全/持久化语义已补；通知Owner物理绑定、空间几何/配准数据和服务仍无真实证据 |
+| 4. 工程任务可执行 | PARTIAL | 已定位GlobalNav、API-031、API-022、guard、ExploreWorkbench、read-model-bridge；通知Owner字段/事件源及空间几何数据/服务落点仍待证，不能要求开发平台猜测 |
+| 5. 视觉与行为可判定 | PASS | 搜索/通知状态、用户控制、S1—S5适用条件、失败降级和响应式验收已明确 |
+| 6. 追溯与文件治理完整 | PASS | PDW来源、MHKA、专业合同、Mapping、施工图和现行入口可追溯 |
+| 7. 未决事项真实受控 | PASS | H-17/H-18有责任、影响、关闭条件和禁止动作；原H-01—H-16/D-01—D-03继续保留 |
+
+**本轮自检结论：** `B3_PARTIAL / SEVEN_CRITERIA_RECHECK_PARTIAL / B4_HOLD / NON_AUTHORIZING`。七项中5项PASS、2项PARTIAL；B3不准出，B4不得启动。
+
+**H-17｜B-01通知本人隔离与生命周期**
+- 事实：API-022仅有登录守卫，查询未见显式Principal/Owner过滤；通知产生源、未读/已读写入和账户切换清理未证明。
+- 责任：API/Identity/Security/Persistence Owner。
+- 关闭：核真实notifications Schema/迁移和Owner绑定；补本人过滤、事件来源、未读/已读持久化、Session失效和跨用户PG/HTTP/浏览器证据。
+- 禁止：未核实Schema前猜Owner列；不得把登录守卫当本人隔离；不得将全局公告伪装为个人通知。
+
+**H-18｜B-02空间证据数据支撑**
+- 事实：现有visuals为影像/出处元数据，timeline只有年代/precision；无证据证明配准控制依据、几何有效范围或误差资料。
+- 责任：EXP/Knowledge/Data/API/Persistence/Security Owner。
+- 关闭：核真实L5/read-model；明确空间主张、方法、有效范围、控制依据、精度/不确定性和权利的逻辑数据来源；明确可执行服务/模块落点；S1/S2/S4按证据开放，S3/S5按各自规则验收。
+- 禁止：不得补造控制点/坐标/精度/历史边界；不得强制套合；不得用AI生图或透明叠加冒充配准。
+
+**B4准入：** 当前不具备。先在本轮B3范围内关闭H-17/H-18的只读数据/代码/Schema核验和必要专业责任闭合；如需要新Schema、服务、权限或GIS能力，必须按专业合同和独立授权执行。B3七项标准全部PASS或明确NOT_APPLICABLE后，方可重新评估B4。
