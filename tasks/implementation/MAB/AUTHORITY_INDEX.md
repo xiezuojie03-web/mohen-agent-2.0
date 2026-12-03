@@ -11,7 +11,7 @@
 | 当前真实状态 | `CURRENT.md` | 每次读取顶部状态摘要及当前活动阶段/任务状态块；其他专项状态按任务路线定向读取 |
 | 读取、执行、冲突与证据标准 | `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` | 每次任务完整读取 |
 | 过程回执 | `tasks/implementation/MAB/progress.md` | 只回查当前任务相关记录 |
-| **UI/体验设计权威与施工材料** | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §11；`specs/experience-ui/README.md` | MHKA-02为上位权威；README仅导航。`UI_五图前端施工规范_V1.0`在当前main缺失，状态为`UNRESOLVED_REFERENCE / HOLD`，未确认替代件；CEI-01文件仅为研究归档，M1施工图仅为局部材料，U07动作CSV仅为需求追溯账、five-ui.css仅为代码实现。未闭合前相关全平台UI施工必须HOLD。 |
+| **UI/体验设计权威与施工材料** | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §11；`specs/experience-ui/README.md` | MHKA-02为上位权威；README仅导航。`UI_五图前端施工规范_V1.0`原件已在ChatGPT资料库U07 V4完整交付包中找到（ZIP SHA-256 `32a39e1c0acaebc93a913b9a05e793bd976a16539f2e4a5575bf12c83e046915`），但GitHub main副本缺失，状态为`SOURCE_FOUND_IN_LIBRARY / REPO_COPY_MISSING / RESTORE_REQUIRED`。按Owner确认，F01—F05原图+V4规范是唯一UI视觉/施工设计权威；CEI-01仅为研究归档，M1施工图/V0.9.1仅为历史或局部材料，U07动作CSV仅为需求追溯账、five-ui.css仅为代码实现。完整原件恢复并核验前，全平台UI施工仍HOLD。 |
 | 专业设计权威 | `governance/mhka/MHKA-00_Governance_Charter.md` 至 `MHKA-05_Software_Engineering_and_Operations.md` | 按当前任务路线指定主题/章节读取，不默认通读六份 |
 | M5/D-L-G/身份权限/发布等专业合同 | PLAN、阶段B报告及各合同正式文件 | 按Mapping ID和本索引路线定向读取完整相关条款 |
 
