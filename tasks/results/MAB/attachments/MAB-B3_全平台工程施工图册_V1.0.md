@@ -428,16 +428,18 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 ### X-04｜EXP历史空间证据S1—S5（B-02）
 
 - **Mapping/最终裁决：** X-04；`NEW_ENGINEERING + ADD`；本轮新增Mapping。
-- **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4。
-- **专业合同：** MHKA-03 §12、DATA_CONTRACT §7、API_TOOL_CONTRACT、PERSISTENCE_BINDING_CONTRACT、SECURITY_ACCESS_CONTRACT。
+- **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4；MHKA-03 §12。
+- **专业合同：** DATA_CONTRACT §7、API_TOOL_CONTRACT §11.4、PERSISTENCE_BINDING_CONTRACT §7.1、SECURITY_ACCESS_CONTRACT §13.3；S1—S5是呈现规则，不新增五类物理对象或五张表。
 - **当前工程事实：** H1已新增`world.historical_space_claim_evidence`关联表、`world.read_historical_space_evidence(text)`只读服务及API-018；H2已验证认证API、空数据、隔离Fixture、关系语义、来源版本/权利/不确定性、运行角色权限及topic-scoped覆盖统计。生产主张/关联/空间适用证据均为0，PostGIS未安装。
+- **现有工程落点：** `apps/web/app/api/explore/spatial/route.ts`（API-018）；`packages/data-access/src/historical-space-evidence-repository.mjs`；数据库函数`world.read_historical_space_evidence(text)`及关联表`world.historical_space_claim_evidence`；H2 Migration `supabase/migrations/20261203104507_h2_spatial_evidence_coverage_scope.sql`；测试`tests/e2e/h1-notifications-spatial.spec.ts`。
 - **目标行为：** 在现有EXP空间观察舞台中按证据支持程度选择S1全局配准、S2局部配准、S3锚点关联、S4解释性空间重建、S5原图叙事；五者是同一SpatialSurface的呈现子型，不新增导航/工作面/Agent/知识真源。
-- **施工处理：** KEEP现有EXP空间观察入口和合格影像/来源展示；只读证据服务区分主张、证据、来源、关系、版本、权利、空间适用性和不确定性。文字位置不转坐标；未验证几何不可渲染；没有真实证据时返回空数据/缺口，不得编造。
-- **数据/API/事件/权限：** 按DATA_CONTRACT §7逻辑语义读取claim/source@revision/claim_kind/method@version/valid_extent/control_basis/spatial_reference/accuracy_uncertainty/temporal_scope/epistemic_status/rights/qualification refs；应用角色只能EXECUTE受控只读函数，不可直接读取主张—证据关联表。H2 Migration将空间适用证据数与文字空间实体数限定为当前topic返回主张关联范围。
-- **依赖与责任角色：** EXP/Knowledge/Data/API/Persistence/Security Owner；依赖真实L5空间材料、来源权利和证据主张。
-- **验收与回归：** H2隔离Fixture已验证supports/contradicts/contextualizes、缺失证据/版本/空间适用性、来源URI缺失、权利未评估、精度/时间/不确定性、几何不可渲染和无匹配topic统计归零。真实生产数据正向验收仍BLOCKED。
-- **HOLD/DEFER及解除条件：** H-18保持HOLD，直至真实来源、版本、主张—证据关联、空间适用性、权利及方法/范围/精度/不确定性数据具备，并完成生产数据正向验证。
-- **专业授权门：** H1/H2已授权的关联表、只读函数、API及覆盖统计Migration已实施；不授权新增GIS服务、PostGIS扩展、坐标算法、控制点、几何边界或生产数据回填。
+- **B3基础施工范围：** 保留既有EXP入口、合格影像/来源展示和API-018受控只读调用；安全呈现`NO_SPATIAL_CLAIMS`、缺失信息、UNKNOWN和服务失败状态；区分文字位置/空间关系/几何主张；未验证几何始终`geometryRenderable=false`，不渲染、不推算、不套合、不回退到未经验证地图。该基础范围不依赖PostGIS。
+- **S1—S5条件门：** S1须具备全幅控制依据、坐标参考、方法版本、有效范围和精度/误差资料；S2须具备局部控制依据与有效窗口且不得外推；S3须具备锚点身份、来源和明确关系且不得伪装坐标变换；S4须具备真实方法、时间范围、解释证据和不确定性披露；S5须核验原图材料来源/版本/原始定位及相应展示使用权利，保留原图空间，不强制现代坐标。缺少各自条件时不可启用。
+- **数据/API/事件/权限：** 按DATA_CONTRACT §7读取claim/source@revision/claim_kind/method@version/valid_extent/control_basis/spatial_reference/accuracy_uncertainty/temporal_scope/epistemic_status/rights/qualification refs；应用角色只能EXECUTE受控只读函数，不可直接读取关联表。缺失物理语义不得由开发平台猜测或补字段。
+- **依赖与责任角色：** EXP/Knowledge/Data/API/Persistence/Security Owner；真实来源/数据填充/审核由Data/Knowledge/EXP专业Owner明确；方法、有效范围、控制依据、空间参考、精度/不确定性和验证责任由MHKA-03/05及空间数据专业Owner明确。
+- **验收与回归：** H2隔离Fixture已验证supports/contradicts/contextualizes、缺失证据/版本/空间适用性/来源URI/权利、精度/时间/不确定性、文字位置不转坐标、几何不可渲染、topic无匹配统计归零及应用角色权限边界。Fixture不构成生产真实数据正向验收。
+- **HOLD/DEFER及解除条件：** H-18保持`PARTIAL / BLOCKED_REAL_DATA`，只阻断依赖真实空间数据/几何方法的高级能力启用，不阻断B3基础体验施工图准出。解除须具备真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/范围/控制依据/坐标参考/精度/不确定性，并完成生产数据正向验证。
+- **专业授权门：** 不补造坐标、控制点、精度、历史边界或来源权利；不强制套合；不安装PostGIS、不新增GIS服务/Schema/字段/写入入口、不回填生产数据。高级能力另需专业合同明确和Owner独立授权。
 
 ## 3.4 Studio研究与创作（S-01—S-04、M5-03）
 
