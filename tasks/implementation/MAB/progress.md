@@ -1904,3 +1904,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **迁移清单证据：** 2026-11-02 MAB 74份正式工程目标manifest中，`specs/experience-ui/`仅列出`H1_H2_H3_AND_COMPONENTS_CONTRACT.md`这一项，没有五图施工规范或五张原图；遗漏因此延续至MAB工程目标集。
 - **根因裁定：** 不是五图规范不存在，也不是用户未提供。原U07 V4以ZIP作为外部交付候选，CodeBuddy启动指令要求“按五图+施工规范施工”，E1合同要求按规范实现，但没有形成明确的“将V4规范及F01—F05原图按精确repo路径落盘并纳入提交/后续manifest”的文件级交付项；实际工程提交只落了UI代码和派生追溯CSV，未落设计原件。后续K3/UXD7/MAB目标清单又沿用这一缺口。因此判定为**工程交接与仓库文件治理遗漏，叠加最初UI实现偏离图纸**，不是用户指令本身不清楚。
 - **当前状态：** `SOURCE_FOUND_IN_LIBRARY / REPO_COPY_MISSING / RESTORE_REQUIRED`。本轮仅纠正权威导航中的错误状态并记录根因；尚未把ZIP内二进制原图和V4规范写入GitHub，也未移动specs/experience-ui内其他历史材料。完整恢复与目录清理仍是本问题的后续必要动作。
+
+
+## 2026-12-03｜PDW—U07 V4五图设计差异核对与权威交接审查
+
+- **任务ID/范围：** PDW-U07-01；独立审查任务。以U07 V4指定ZIP为历史基线，以PDW-06 R4为全平台整合对照，逐项核对62模块/152动作、全局状态、跨面交互和PDW七工作包专项责任。未修改MAB PLAN；未执行B0—B3/B3-R/B4或生产工程施工。
+- **起始main HEAD：** `8e7022ebb3eb6dea6a89396a59e0bffc8b2a79ed`。
+- **关键读取来源与SHA：** AGENTS `d28fbed958b293ebc7c981ac1bed1d41a30285bd`；README `e72304a404be94297edf875f1a20374d29d7c8b5`；MHKA-02 `402c3d2ec9c7f63ab57de2e8d5770108492512df`；AUTHORITY_INDEX `6db0f2d9f8c1ffe8652d1df56194f5ac2417d445`；PLAN `b3e0f7764998f7850da765d295d0de3d3cd09ebf`；CURRENT `ada0757f81d87aca220a249c81dcfbf918a31246`；TASK_EXECUTION_PROTOCOL `2fad741a4d465a086d997f2d2c88cd656d64a7ae`。
+- **U07 V4原件核验：** 指定ZIP SHA `32a39e1c0acaebc93a913b9a05e793bd976a16539f2e4a5575bf12c83e046915`；84个内部文件、83项manifest全部大小/SHA匹配。V4 MD SHA `ea77b8f682bf7347f48e7e4f3ff352c808152248f63eaec3941518ced27ed1ef`；JSON SHA `ababf716d32367aaf994078b63f2cd4619594109cdcebc484a67a62a35db628c`。五张原图SHA及FC01/FC03关键原件SHA登记在审查报告。V4包含62模块/122基础动作+30补充动作=152动作、14状态、23迁移；所有运行状态仍NOT_RUN。
+- **PDW基线核验：** PDW-00—PDW-06均正式关闭并Owner签收；R4 HTML Blob `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`；七份V1.1技术规范SHA登记在审查报告。R4交付报告和R5报告在AUTHORITY_INDEX中的SHA与本轮main回读不一致，报告中已标记需后续索引同步。
+- **审查结论：** PDW整体具备接替五图的主体设计基础；发现E-001：PDW-00 §9.3.2要求的全局搜索/通知入口未在R4根Header表达，派生全局V1.1规范亦未列入共享组件责任。移动端五项导航已由MHKA-02 §13.1/B0.3 Owner裁决解决，不再列为Owner待决事项。
+- **交付物：** 本任务提交审查报告、逐项差异裁决台账（62模块+30补充动作+状态/跨面/技术边界项）、现行UI权威与历史归档索引草案、自检报告。
+- **实际治理变更：** 仅新增审查结果文件并追加本记录；未归档/移动U07原件，未修改AGENTS、README、MHKA-02、AUTHORITY_INDEX、PLAN、PDW签收成果、专业合同或生产工程。当前权威保持U07 V4，PDW接替状态HOLD。
+- **测试与自检：** ZIP SHA、manifest 83/83、5 PNG、MD/JSON、62模块/152动作、14状态/23迁移、R4完整HTML根Header/导航/移动断点结构静态核验完成；真实浏览器、键盘、读屏和运行测试NOT_RUN。
+- **HOLD/下一步：** 等待Owner授权是否对已签收PDW-06 R4及全局体验底座V1.1进行最小定向补齐（搜索/通知入口与状态）。通过后再执行U07归档和唯一UI权威索引切换。
