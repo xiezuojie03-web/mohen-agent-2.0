@@ -2031,3 +2031,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **当前授权任务状态：** 本轮PDW正式规范融合、B0 PASS、B1/B2 PASS_WITH_LIMITATIONS、B3施工图V1.2的40项Mapping及七项自检均完成文档级核验。B3七项为5 PASS、2 PARTIAL；H-17/H-18只读核验完成但工程阻断未关闭；B3_PARTIAL，B4_HOLD/NOT_STARTED。**本轮Owner授权的文档工作已完成；B3未通过，不包装为通过。**
 - **后续边界：** H-17需另行授权核实部署DATABASE_URL连接角色、落实可信Session uid到user_ref的查询/低权策略、通知事件源/已读生命周期并做跨账户/匿名/过期Session正负测试；H-18需另行授权明确真实空间主张来源/数据填充责任、配准方法和服务落点。只有完成工程实现与验证、B3七项全部PASS或NOT_APPLICABLE，方可评估B4。未授权前不得修改生产代码、Schema、GRANT、RLS、Agent Runtime、CI或部署。
 - **关键提交（main）：** OWNERSHIP_MAP目录/生命周期规则 3f8321f1ea223a17767ff4461b29b216e37aa7e3；阶段B总报告云端核验 0761041dd986b91988069fe910ca47233bfe97e1；B3图册云端核验/证据快照 d78fc58c7e3e72cf3b76e11389609643c8d57313；API_TOOL合同纠错/Session身份证据 205089329c54768e8dd8485e8004e906eb0b9539；SECURITY合同纠错及附带Studio RLS边界 b9e7b47486ce9b25ab744bd69f3ad10a59c21205；PERSISTENCE合同云端物理现状 18f2cad6a1df4de3b4550bbe6b5b1c4f8638d22a；AGENTS当前任务更新 498647df75bc49d3a85f41ef98c22afaf0f0673f；CURRENT真实断点更新 679c9a5115e1c35f74fbd4403074ac15b20b7e69；PLAN状态补记 d6434a54dbe41ea8527ba5880bbff0b9f02901c2；AUTHORITY_INDEX最终B3 SHA校准 ccff4c1f1d74f29574632ce71a254933434ac817。
+
+
+### 最终一致性回读（2026-12-03）
+
+- 已将B3图册§1.3改为准确记录本轮已完成云端Catalog/Schema/RLS/migration ledger只读核验，当前migration ledger最新返回版本20261120045054；应用运行身份、API/E2E、浏览器、Provider/Agent、CI和部署仍NOT_RUN/NOT_VERIFIED。
+- B3图册§1.4明确为本轮开始时的历史SHA快照；§1.5是融合后的当前规范/入口SHA快照。避免将原B3初始合同SHA误认为当前合同版本。
+- 当前main回读关键Blob：AGENTS c363ebc036672fff0fd3c3eae8a910adfd5cdfd2；OWNERSHIP_MAP 39a1a1553158172ca4655590a439be3323b81d97；CURRENT 155e04737b1f02b9b10d6402f3f6da3df7b52502；PLAN V1.48 8d5e908001c6a6563d8b74c702dd5a3b4d85b80b；AUTHORITY_INDEX 6f6d88c3b1b29fbdd7ba4fc6308568aa3cf3573e；B3施工图V1.2 cd8d0a4f619a84ba0c01412a07eabfff0a9a037a；阶段B总报告V1.1 5f7ccd012e02e6219bb68fb6aa90f3e958777876；专项融合报告V1.0 73e48f001738091fb77ad6b8e5a887a4328cbc7c。
+- 当前产品体验唯一规范链：MHKA-02（a7ecadcfd2c5a7dc5bdab4365733f933eda926ab）→ MOHEN_PRODUCT_EXPERIENCE_CONTRACT（cb096f2affd53a99f8ce0c07334acae794c9638e）；技术专业合同按各自Owner负责。PDW/R4只作设计来源与视觉/结构参照。
+- 专业合同最新Blob：API_TOOL_CONTRACT c9ff0c69b2ad043b739f8a87c48236d0006a8e79；SECURITY_ACCESS_CONTRACT 9ec3e4233035d5d6382714a2ad5898248e52baf4；PERSISTENCE_BINDING_CONTRACT 7a2c840216beea12e868c473e4d75dce3dfaf053。
+- 最终状态：PDW_FORMAL_FUSION_COMPLETE；B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PARTIAL（5 PASS、2 PARTIAL）；H-17/H-18 READONLY_AUDIT_COMPLETE_BUT_HOLD；B4 HOLD/NOT_STARTED；B5 NOT_STARTED；阶段C NOT_AUTHORIZED。文档授权范围已完成；没有把未实现能力或未运行验证包装为PASS。
+- 最后关键提交：B3原始/当前SHA快照边界及云端核验修订 087c211418dbd22a944a0f837154f6fd890bed27；AUTHORITY_INDEX最终B3 SHA同步 c56b59ed8068c0f76b6513d8bd388c0662709c63。
