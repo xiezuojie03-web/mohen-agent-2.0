@@ -53,3 +53,25 @@ L1读取≠L2证据≠L3事实≠L4解释≠L5可消费表达。G3七用途、G4
 
 空输出与失败/未执行区分；局部成功按refs报告，不给整批假PASS。run恢复/重试带不可变快照，失败回责任Owner；回滚不能恢复已撤资格。Machine报告、Human Review schema及场景验收为合同的一部分。Schema形状通过不等于事实正确、算法有效或运行Gate通过。
 
+
+
+## 7｜空间证据主张与配准/重建元数据（2026-12-03）
+
+空间表达必须以可追溯的SpatialEvidenceClaim为语义约束；它是对来源材料和空间主张的描述，不等于已验证几何、不自动构成L3事实或G资格。适用时至少能追溯：
+
+- `claim_ref`：稳定主张身份；
+- `source_ref@revision`：原始地图、测绘、文献、考古或其他来源的精确身份/版本；
+- `claim_kind`：全局配准、局部配准、锚点关联、解释性空间重建或原图叙事；
+- `method_ref@version`：使用的配准/重建/关联方法及版本；无方法时明确不适用；
+- `valid_extent`：主张实际有效的空间范围；S2局部范围不得外推；
+- `control_basis`：控制点、地标、文献依据、考古依据或其他支撑；不得补造；
+- `spatial_reference`：坐标参考/基准，仅在确实适用且有来源时提供；
+- `accuracy_or_uncertainty`：精度、误差范围、置信或不确定性描述；不得以视觉贴合代替；
+- `temporal_scope`：主张适用的历史时期/版本；
+- `epistemic_status`：支持、候选、推测、争议、UNKNOWN等适用认识状态；
+- `rights_and_qualification_refs`：当前动作所需权利和资格引用；
+- `provenance`：创建者、来源链、审核/变更时间和审计引用。
+
+S1全局配准必须具有覆盖全图的控制依据和误差/精度描述；S2局部配准必须限定有效窗口；S3锚点关联必须有锚点身份和来源，不得伪装坐标变换；S4空间重建必须说明方法、时间范围和不确定性；S5原图叙事保留原图空间，不强制提供现代坐标。五种呈现子型由MHKA-02下位体验合同定义，数据语义由本节承接。
+
+本节定义逻辑语义和最低证据要求，不规定数据库表、列名、PostGIS类型、坐标转换算法、配准服务、误差模型实现或迁移DDL。物理绑定由PERSISTENCE_BINDING_CONTRACT负责；接口由API_TOOL_CONTRACT负责；权限/权利由SECURITY_ACCESS_CONTRACT与MHKA-03负责。当前代码/数据未能提供上述证据时，状态为UNKNOWN/NOT_VERIFIED/HOLD，不得降格为视觉推测后公开。
