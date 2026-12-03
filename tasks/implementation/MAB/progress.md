@@ -2009,3 +2009,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **主要提交（main）：** B3图册增量补充 7d671fea339e58b436512013a434584a30db95a4；阶段B总报告当前状态同步 ba71e84fa0847eb516165efc58c827f9c6437bb6，后续顶部状态/映射校正 44c0709954a76041e2c99fab61135afa54c5394d；CURRENT 47dd10026f962be18484dc401fa7d5e72db65ec6；AGENTS 802053b014e9d60888e14311c8c394e1ba3472fe；AUTHORITY_INDEX dc7540ce0d1fdf86501e170197167c6f252ff000；B3图册状态/证据快照校准 8fbfc90a33c018fae5038702cef5aa6c564623c0、50d1cef78814b80650a8602b78da236a3bcde667。以上均写入main；progress本条提交后再做最终回读。
 - **当前唯一下一动作：** 在不修改生产实现的前提下，定点只读核验H-17/H-18的真实Schema、Owner绑定、事件源、生命周期、空间证据对象/几何/精度/配准依据及服务落点；只补足真实证据和专业责任定义，不猜测字段或数据。若必须新增Schema/权限/通知服务/GIS服务，明确提出所需专业决策和独立授权。随后重新执行B3七项标准；七项全部PASS或明确NOT_APPLICABLE前，B4保持HOLD。
 - **未执行/未证明：** 云端数据库当前Schema/RLS/migration ledger、生产部署映射、浏览器、多视口、键盘/读屏/触屏、HTTP/E2E、Agent/Provider、CI与部署未在本轮运行，均保持NOT_RUN/NOT_VERIFIED；不得由静态源码推断通过。
+
+
+### 本轮后续一致性补记（2026-12-03）
+
+- 修复后续复读发现的剩余入口漂移：PLAN V1.48的启动状态已明确标为历史快照；MHKA-02删除U07作为当前细粒度交互证据入口的旧表述，改由MHKA-02及其授权下位合同承接；阶段B总报告将旧B4_READY明确限定为旧B3 V1.1/38项基线的历史准入结论，当前B3_PARTIAL/B4_HOLD。
+- AUTHORITY_INDEX已更新阶段B总报告Blob为7e0a04fc699589d8cc7a11d67f6b1ad7c62f0aaa、B3施工图V1.2 Blob为09655cb826aeed45508eaf502feaebce6a84bb5c，并将R4实体当前Blob校正为0102249b419409ee6696347db81ce9527b0e9435；旧R4 SHA只在历史证据边界内保留。
+- B3施工图V1.2已更新MHKA-02最新Blob、阶段B总报告最新Blob、PLAN V1.48最新Blob及专业合同SHA；AUTHORITY_INDEX自身SHA采用main回读，不在施工图中写入互相引用的循环SHA。
+- **后续提交：** PLAN启动状态快照说明 2d6fc2887c6bf845c46a41ad2453258e9030e1df；B3图册SHA校准 f2b3e262a1d52efdb114edc31212ef46fb9ec600；AUTHORITY_INDEX B3 SHA校准 8c723b6fa14bfec81660a1cea0db10b9cb927726；MHKA-02旧U07入口语句修订 d9758afd12da9e69f4cd04ab6136e318d2d06da1；阶段B总报告旧B4启动语句修订 c9007f309be1a8206b3540fe34770c71422051c5；AUTHORITY_INDEX版本路由修订 eb7dfe32a2586bc839ffe6b9b63e82e701f5b29a；B3图册最终MHKA-02/报告SHA校准 b14bb7ceffcc62278fd7211089ad805da8f04404；AUTHORITY_INDEX总报告/B3 SHA校准 cd9de0e7d9b8ef2b543f74d8855e81da38532ba5；R4当前实体SHA校准 ca525c604c09c640575a3ab9f45e2dddfbf49bb9。
+- **仍未完成：** H-17/H-18真实Schema/数据/服务落点定点只读核验和B3七项标准最终复验；B3/B4状态不变，B4不得启动。
