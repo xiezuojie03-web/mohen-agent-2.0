@@ -134,7 +134,7 @@
 - H-17已PASS/CLOSED；H-18仍PARTIAL/BLOCKED_REAL_DATA，但只阻断高级空间能力启用，不阻断B3基础施工图准出。B4已满足PLAN准入条件但未启动，等待Owner明确授权。H-18真实数据、方法/几何与生产正向验证条件见B3图册V1.4 §10.9、H2报告V1.0 §5—§10及API/DATA/SECURITY/PERSISTENCE合同。
 
 **B4｜批次、依赖与回归整合**
-- **当前状态：** HOLD / NOT_STARTED。PDW正式规范融合及B0—B3文档再核验已完成；H-17/H-18只读代码/云端Schema审查完成但工程阻断未关闭，B3为PARTIAL（两项PARTIAL），不得启动B4。下一步需另行授权H-17/H-18工程闭合及B3复验。输入：本轮B3最终施工图册及阶段B总报告V1.1《B3施工图定义、编制要求与验收标准》审查结论；阶段B总报告V1.1 §10—§11的C0—C6批次建议和R-01—R-13回归范围。
+- **当前状态：** READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED。B3 V1.4七项标准全部PASS，H-17 PASS/CLOSED，H-18 PARTIAL/BLOCKED_REAL_DATA但高级空间能力已条件性隔离；B4仅进行批次/依赖/回归整合，须等待Owner明确授权。输入：B3施工图V1.4及阶段B总报告V1.1 §10.9；本报告所列C0—C6批次建议和R-01—R-13回归范围。
 - 输出：唯一批次/依赖/回归矩阵及阶段C交接清单；B4不授权阶段C施工。
 
 **B5｜阶段B整合、自检与Owner签署**
