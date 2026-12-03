@@ -1,5 +1,7 @@
 # 墨痕全工作面 UI 工程迭代交付包｜CEI-01历史研究归档
 
+> **归档与权威身份声明（2026-12-03）**：本文件由原`tasks/implementation/CEI-UI-ITERATION/`迁入`tasks/research/CEI-01/design-specs/`，仅保留CEI-01历史研究与交接过程证据。原文中“设计输入”“施工要求”“现行”等表述仅反映原专项当时语境，不构成当前MHKA体系下的UI设计权威、当前工程施工输入或实施授权。不得将本文件与MHKA-02、Owner正式签收的PDW成果或当前有效施工依据并列使用；本声明优先于下文全部历史措辞。
+
 > **原专项历史状态（非当前效力）**：`OWNER_DIRECTION_APPROVED / DESIGN_SELECTION_COMPLETE / DESIGN_INPUT_READY / PDW_SEQUENCE_GOVERNED_BY_MAB_PLAN_V1.8`
 > **当前归档状态**：`ARCHIVED_RESEARCH_DESIGN_INPUT / NOT_CURRENT_UI_AUTHORITY / NOT_ENGINEERING_AUTHORIZATION`  
 > **日期**：2026-11-24  
