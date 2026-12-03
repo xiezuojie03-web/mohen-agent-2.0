@@ -185,7 +185,7 @@ AS $function$
       OR e.canonical_label ILIKE '%' || p_topic || '%'
       OR EXISTS (
         SELECT 1
-          FROM unnest(coalesce(e.aliases, ARRAY[]::text[])) AS alias
+          FROM unnest(coalesce(e.aliases, ARRAY[]::text[])) AS aliases(alias)
          WHERE alias ILIKE '%' || p_topic || '%'
       )
   ),
