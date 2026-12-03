@@ -29,8 +29,8 @@
 | B1本轮再核验 | PASS_WITH_LIMITATIONS；原38项保留，新增G-07/X-04，共40项 |
 | B2本轮再核验 | PASS_WITH_LIMITATIONS；新增G-07为ADAPT_EXTEND+ADAPT，X-04为NEW_ENGINEERING+ADD |
 | B3本轮再核验 | PARTIAL；施工图V1.2，七项标准5项PASS、2项PARTIAL |
-| H-17通知本人隔离与生命周期 | HOLD；需核实真实Owner绑定、事件源、已读状态持久化及跨用户隔离 |
-| H-18 EXP空间证据支撑 | HOLD；需核实几何范围、配准依据、精度/不确定性和服务落点 |
+| H-17通知本人隔离与生命周期 | HOLD；只读审查已完成：API-022无user_ref过滤；notifications无RLS policy、0行，DATABASE_URL运行角色未知；通知事件源/已读生命周期未证 |
+| H-18 EXP空间证据支撑 | HOLD；只读审查已完成：historical_space_claims 0行、无PostGIS；177条material_evidence的spatial_applicability全空，空间几何/配准数据与服务未证 |
 | B4 | HOLD / NOT_STARTED；B3七项标准未全部准出 |
 | B5 | NOT_STARTED |
 | 阶段C | NOT_AUTHORIZED / NOT_STARTED |
@@ -45,6 +45,6 @@
 
 - 本轮授权范围为文档、规范、专业合同、索引、状态和施工图修订；不修改生产代码、API实现、数据库Schema/迁移/RLS、权限实现、Agent Runtime、CI或部署。
 - 不启动B4、B5或阶段C；B4保持HOLD，直到B3本轮七项标准准出。
-- 所有未实际执行的浏览器、多视口、键盘/读屏/触屏、HTTP/E2E、数据库/RLS运行、Agent/Provider、CI和部署事项继续保持NOT_RUN/NOT_VERIFIED。
+- 已执行Supabase云端Catalog/Schema/GRANT/RLS策略的只读查询；未执行API/HTTP、低权PostgreSQL连接、跨用户RLS正负测试、浏览器、多视口、键盘/读屏/触屏、E2E、Agent/Provider、CI和部署，均保持NOT_RUN/NOT_VERIFIED。
 - 原H-01—H-16、D-01—D-03及B3施工图中的其他HOLD/DEFER继续有效；不得因本轮文档融合自动解除。
 - Owner仅在存在必须由其裁决的产品方向、业务规则、重大架构边界或权限扩大事项时介入；其他核查、修订、同步和自检由执行方负责。
