@@ -131,10 +131,10 @@
 - 已正式修订MHKA-00/02/03/05、体验下位合同、EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同、OWNERSHIP_MAP、experience-ui README、AGENTS、PLAN和本索引；PDW包不搬迁、不改写。
 - B0：PASS；B1：PASS_WITH_LIMITATIONS；B2：PASS_WITH_LIMITATIONS；B3：PASS。唯一施工图V1.4保留40项施工单元，七项标准全部PASS；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA，基础能力可施工、高级空间能力条件性开放。
 - B3七项标准最终均PASS：系统支撑明确与工程任务可执行均按B3基础空间体验范围验收；S1—S4依赖真实数据/方法，S5依赖原图来源及使用权利，均设条件门。H-17证据见H2报告V1.0 §4—§6；H-18边界及实现证据见B3图册V1.4 §3/§9/§10.9、H2报告V1.0 §5—§10及相关专业合同。
-- H-17已PASS/CLOSED；H-18仍PARTIAL/BLOCKED_REAL_DATA，但只阻断高级空间能力启用，不阻断B3基础施工图准出。B4已PASS，C0—C6与R-01—R-13整合结果见阶段B总报告V1.1 §13；B5未启动。H-18真实数据、方法/几何与生产正向验证条件见B3图册V1.4 §10.9、H2报告V1.0 §5—§10及API/DATA/SECURITY/PERSISTENCE合同。
+- H-17已PASS/CLOSED；H-18仍PARTIAL/BLOCKED_REAL_DATA，但只阻断高级空间能力启用，不阻断B3基础施工图准出。B4已PASS，STC-00—STC-06与R-01—R-13整合结果见阶段B总报告V1.1 §13；B5未启动。H-18真实数据、方法/几何与生产正向验证条件见B3图册V1.4 §10.9、H2报告V1.0 §5—§10及API/DATA/SECURITY/PERSISTENCE合同。
 
 **B4｜批次、依赖与回归整合**
-- **当前状态：** PASS。Owner已授权完成B4；唯一成果见阶段B总报告V1.1 §13，C0—C6原序继承、40项B3 Mapping全覆盖、R-01—R-13逐项完成批次/依赖/证据/关闭条件映射。H-17 PASS/CLOSED、H-18 PARTIAL/BLOCKED_REAL_DATA及其他HOLD/DEFER/NOT_RUN/NOT_VERIFIED均按原状态保留。
+- **当前状态：** PASS。Owner已授权完成B4；唯一成果见阶段B总报告V1.1 §13，STC-00—STC-06原工程范围及顺序继承、40项B3 Mapping全覆盖、R-01—R-13逐项完成批次/依赖/证据/关闭条件映射。H-17 PASS/CLOSED、H-18 PARTIAL/BLOCKED_REAL_DATA及其他HOLD/DEFER/NOT_RUN/NOT_VERIFIED均按原状态保留。
 - **边界：** B4只完成施工组织，不授权阶段C或任一C批次；本轮未执行回归或生产工程。下一任务为B5。
 
 **B5｜阶段B整合、自检与Owner签署**
