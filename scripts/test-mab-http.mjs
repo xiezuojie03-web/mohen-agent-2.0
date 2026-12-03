@@ -78,7 +78,30 @@ try {
     '20261123120000_mab_m5_st05_st07_project_and_body_authority.sql',
     '20261123130000_mab_m5_director_plan_formal_body_authority.sql'];
   names.push('20261103095024_mab_web_session_revocation.sql','20261117080000_mab_web_password_recovery.sql');
+  names.push('20261203093956_h1_notifications_spatial_evidence.sql');
   for(const name of names)execFileSync(psql,[...base,'-d',database,'-f',path.join(migrations,name)],{stdio:['ignore','pipe','pipe']});
+
+  const h1Probe=query(database, `select concat_ws('|',
+    (select relrowsecurity::text from pg_class where oid='public.notifications'::regclass),
+    (select relforcerowsecurity::text from pg_class where oid='public.notifications'::regclass),
+    has_table_privilege('mohen_app_runtime','public.notifications','SELECT')::text,
+    has_table_privilege('mohen_app_runtime','public.notifications','UPDATE')::text,
+    has_table_privilege('mohen_app_runtime','public.notifications','INSERT')::text,
+    has_table_privilege('anon','public.notifications','SELECT')::text,
+    has_table_privilege('authenticated','public.notifications','SELECT')::text,
+    has_table_privilege('service_role','public.notifications','SELECT')::text,
+    has_function_privilege('mohen_app_runtime','world.read_historical_space_evidence(text)','EXECUTE')::text,
+    has_table_privilege('mohen_app_runtime','world.historical_space_claim_evidence','SELECT')::text,
+    (select count(*) from pg_policy where polrelid='public.notifications'::regclass)::text,
+    (select count(*) from pg_trigger where tgrelid='studio.execution_receipts'::regclass and tgname='notifications_from_execution_receipt' and not tgisinternal)::text,
+    (select column_default is null from information_schema.columns where table_schema='public' and table_name='notifications' and column_name='user_ref')::text,
+    (select count(*) from public.notifications)::text,
+    (select rolbypassrls from pg_roles where rolname='mohen_app_runtime')::text,
+    (select rolbypassrls from pg_roles where rolname='postgres')::text
+  )`);
+  const expectedH1Probe='true|true|true|true|false|false|false|false|true|false|2|1|true|0|false|true';
+  if(h1Probe!==expectedH1Probe)throw Error('H1_MIGRATION_FIXTURE_ACL_MISMATCH:'+h1Probe);
+  console.log('H1_MIGRATION_FIXTURE_PASS runtime-acl-rls-trigger-spatial-read-function-no-backfill');
   if(process.env.MOHEN_TEST_STORAGE_CONFIG){
     storageConfig=JSON.parse(fs.readFileSync(process.env.MOHEN_TEST_STORAGE_CONFIG,'utf8'));
     const httpsOrigin=new URL(storageConfig.httpsOrigin),httpOrigin=new URL(storageConfig.origin);

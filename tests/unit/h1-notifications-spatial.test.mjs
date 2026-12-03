@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { it } from 'vitest';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
@@ -29,7 +29,7 @@ function fakePool(handler, actorId = '11111111-1111-4111-8111-111111111111') {
   return { pool: { connect: async () => client }, calls };
 }
 
-test('NotificationCenter list uses signed app transaction and explicit Principal predicate', async () => {
+it('NotificationCenter list uses signed app transaction and explicit Principal predicate', async () => {
   const { pool, calls } = fakePool((sql) => {
     if (/count\(\*\).*unread_count/is.test(sql)) return { rows: [{ unread_count: 2 }] };
     if (/from public\.notifications/is.test(sql)) {
@@ -55,7 +55,7 @@ test('NotificationCenter list uses signed app transaction and explicit Principal
   assert.equal(readQuery.params[0], '11111111-1111-4111-8111-111111111111');
 });
 
-test('NotificationCenter mark-read is owner-scoped and idempotent', async () => {
+it('NotificationCenter mark-read is owner-scoped and idempotent', async () => {
   const { pool, calls } = fakePool((sql) => {
     if (/update public\.notifications/i.test(sql)) {
       return { rows: [{
@@ -82,7 +82,7 @@ test('NotificationCenter mark-read is owner-scoped and idempotent', async () => 
   assert.equal(update.params[1], '11111111-1111-4111-8111-111111111111');
 });
 
-test('H-18 classification never treats textual scope or an unverified geometry claim as renderable', () => {
+it('H-18 classification never treats textual scope or an unverified geometry claim as renderable', () => {
   const item = classifyHistoricalSpaceEvidence({
     claim: { geometryClaim: { coordinates: [121.0, 31.0] }, spatialRelation: { relation: 'near' } },
     entity: { textualSpatialScope: { textual_position: '古城东侧' } },
@@ -101,7 +101,7 @@ test('H-18 classification never treats textual scope or an unverified geometry c
   assert.equal(item.evidence[0].qualificationStatus, 'NOT_VERIFIED');
 });
 
-test('H-18 service executes through verified app runtime and reports empty real coverage honestly', async () => {
+it('H-18 service executes through verified app runtime and reports empty real coverage honestly', async () => {
   const payload = {
     coverage: {
       claimCount: 0,
@@ -127,7 +127,7 @@ test('H-18 service executes through verified app runtime and reports empty real 
   assert.deepEqual(calls.find((call) => /world\.read_historical_space_evidence/i.test(call.sql)).params, ['Jinze']);
 });
 
-test('H-18 summary exposes missing real evidence without synthesizing records', () => {
+it('H-18 summary exposes missing real evidence without synthesizing records', () => {
   const result = summarizeHistoricalSpaceEvidence({
     coverage: { claimCount: 0, spatiallyApplicableEvidenceCount: 0, postgisInstalled: false },
     claims: [],
@@ -138,7 +138,7 @@ test('H-18 summary exposes missing real evidence without synthesizing records', 
   assert.equal(result.mapProjectionStatus, 'NOT_IMPLEMENTED');
 });
 
-test('migration isolates notifications and creates a traceable receipt event without backfill', () => {
+it('migration isolates notifications and creates a traceable receipt event without backfill', () => {
   assert.match(migration, /ALTER COLUMN user_ref DROP DEFAULT/i);
   assert.match(migration, /FORCE ROW LEVEL SECURITY/i);
   assert.match(migration, /TO mohen_app_runtime\s+USING \(user_ref = control\.current_app_user_id\(\)::text\)/i);
@@ -150,7 +150,7 @@ test('migration isolates notifications and creates a traceable receipt event wit
   assert.doesNotMatch(migration, /UPDATE\s+public\.notifications\s+SET\s+user_ref/i);
 });
 
-test('migration links claims to real evidence but does not invent PostGIS or geometry data', () => {
+it('migration links claims to real evidence but does not invent PostGIS or geometry data', () => {
   assert.match(migration, /REFERENCES world\.historical_space_claims/i);
   assert.match(migration, /REFERENCES evidence\.material_evidence/i);
   assert.match(migration, /LEFT JOIN source\.sources/i);
@@ -162,7 +162,7 @@ test('migration links claims to real evidence but does not invent PostGIS or geo
 });
 
 
-test('NotificationCenter HTTP surface binds a verified session and exposes no client-selected owner', () => {
+it('NotificationCenter HTTP surface binds a verified session and exposes no client-selected owner', () => {
   const route = fs.readFileSync(
     new URL('../../apps/web/app/api/notifications/route.ts', import.meta.url),
     'utf8',
@@ -175,7 +175,7 @@ test('NotificationCenter HTTP surface binds a verified session and exposes no cl
   assert.doesNotMatch(route, /input\.user_ref|input\.owner_user_id|input\.principal_id/);
 });
 
-test('EXP spatial route calls the app-runtime evidence repository and keeps the legacy summary separate', () => {
+it('EXP spatial route calls the app-runtime evidence repository and keeps the legacy summary separate', () => {
   const route = fs.readFileSync(
     new URL('../../apps/web/app/api/explore/spatial/route.ts', import.meta.url),
     'utf8',

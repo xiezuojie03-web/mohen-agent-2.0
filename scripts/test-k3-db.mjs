@@ -122,6 +122,8 @@ try {
     apply('20261104013351_mab_m4_execution_controls.sql');
     runTest("STUDIO_EXECUTION_CONTROLS", "tests/data-production/studio-execution.integration.mjs");
     apply('20261104013351_mab_m4_execution_controls.sql');
+    // H1 uses the existing M4 execution-receipt event and the baseline world/evidence/source schemas.
+    apply('20261203093956_h1_notifications_spatial_evidence.sql');
 
     apply(fs.readdirSync(directory).find(n => n.endsWith('_mab_m2_evidence_bridge.sql')));
     apply('20261103143451_mab_m2_private_text_reading.sql');
