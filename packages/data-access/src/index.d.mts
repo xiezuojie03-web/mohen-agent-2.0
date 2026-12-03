@@ -281,3 +281,43 @@ export type {
   RightsAction,RightsValue,RightsIssue,NormalizedRights,RightsDecision,RightsDecisionSet,
   G0RightsDecision,RightsSnapshotInput,
 } from './rights-actions.mjs';
+
+
+export interface NotificationCursor {
+  createdAt: string;
+  id: string;
+}
+export interface NotificationRecord {
+  id: string;
+  type: string;
+  title: string;
+  body: string;
+  read: boolean;
+  created_at: string;
+}
+export interface NotificationRepository {
+  list(sessionToken: string, options?: {limit?: number; cursor?: NotificationCursor | null}): Promise<{
+    notifications: NotificationRecord[];
+    unreadCount: number;
+    nextCursor: NotificationCursor | null;
+  }>;
+  markRead(sessionToken: string, notificationId: string): Promise<{
+    notification: NotificationRecord | null;
+    unreadCount: number;
+  }>;
+  markAllRead(sessionToken: string): Promise<{updatedCount: number; unreadCount: number}>;
+}
+export declare function createNotificationRepository(pool: {connect: Function}): NotificationRepository;
+
+export interface HistoricalSpaceEvidenceResult {
+  status: 'NO_SPATIAL_CLAIMS' | 'CLAIMS_PRESENT_UNVERIFIED';
+  available: boolean;
+  coverage: Record<string, unknown>;
+  gaps: string[];
+  claims: Array<Record<string, unknown>>;
+}
+export declare function classifyHistoricalSpaceEvidence(item: Record<string, unknown>): Record<string, unknown>;
+export declare function summarizeHistoricalSpaceEvidence(payload: unknown): HistoricalSpaceEvidenceResult;
+export declare function createHistoricalSpaceEvidenceRepository(pool: {connect: Function}): {
+  list(sessionToken: string, topic?: string | null): Promise<HistoricalSpaceEvidenceResult>;
+};

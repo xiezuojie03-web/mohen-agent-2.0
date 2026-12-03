@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const NAV_ITEMS = [
   { href: "/", label: "首页" },
@@ -35,14 +35,37 @@ export default function GlobalNav() {
   const [searched, setSearched] = useState(false);
   const [searching, setSearching] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [notificationUnreadCount, setNotificationUnreadCount] = useState(0);
+  const [notificationStatus, setNotificationStatus] = useState<"idle" | "loading" | "ready" | "auth_required" | "error">("idle");
+  const userIdRef = useRef<string | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    fetch("/api/session/me")
-      .then((r) => r.json())
-      .then((j) => setUser(j.authenticated ? j.user : null))
-      .catch(() => {});
+  const refreshSession = useCallback(async () => {
+    try {
+      const response = await fetch("/api/session/me", { cache: "no-store" });
+      if (!response.ok) return;
+      const result = await response.json();
+      const nextUser = result.authenticated ? result.user as SessionUser : null;
+      const nextUserId = nextUser?.user_id ?? null;
+      if (userIdRef.current !== nextUserId) {
+        userIdRef.current = nextUserId;
+        setNotifications([]);
+        setNotificationUnreadCount(0);
+        setNotificationStatus("idle");
+        setOpenMenu((current) => current === "notify" ? "" : current);
+      }
+      setUser(nextUser);
+    } catch {
+      // Keep the current identity display; notification reads still fail closed server-side.
+    }
   }, []);
+
+  useEffect(() => {
+    void refreshSession();
+    const onFocus = () => { void refreshSession(); };
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, [pathname, refreshSession]);
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
@@ -71,14 +94,81 @@ export default function GlobalNav() {
   }
 
   async function openNotify() {
-    setOpenMenu(openMenu === "notify" ? "" : "notify");
-    if (openMenu === "notify") return;
+    if (openMenu === "notify") {
+      setOpenMenu("");
+      return;
+    }
+    await refreshSession();
+    setOpenMenu("notify");
+    if (!userIdRef.current) {
+      setNotificationStatus("auth_required");
+      setNotifications([]);
+      setNotificationUnreadCount(0);
+      return;
+    }
+    setNotificationStatus("loading");
     try {
-      const res = await fetch("/api/notifications");
-      const json = (await res.json()) as { notifications?: Notification[] };
+      const res = await fetch("/api/notifications", { cache: "no-store" });
+      if (res.status === 401) {
+        userIdRef.current = null;
+        setUser(null);
+        setNotifications([]);
+        setNotificationUnreadCount(0);
+        setNotificationStatus("auth_required");
+        return;
+      }
+      if (!res.ok) throw new Error("NOTIFICATION_READ_FAILED");
+      const json = (await res.json()) as { notifications?: Notification[]; unread_count?: number };
       setNotifications(json.notifications ?? []);
+      setNotificationUnreadCount(Number(json.unread_count ?? 0));
+      setNotificationStatus("ready");
     } catch {
       setNotifications([]);
+      setNotificationUnreadCount(0);
+      setNotificationStatus("error");
+    }
+  }
+
+  async function markNotificationRead(notificationId: string) {
+    try {
+      const response = await fetch("/api/notifications", {
+        method: "PATCH",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ notification_id: notificationId, read: true }),
+      });
+      if (response.status === 401) {
+        await refreshSession();
+        return;
+      }
+      if (!response.ok) throw new Error("NOTIFICATION_UPDATE_FAILED");
+      const result = await response.json() as { notification?: Notification; unread_count?: number };
+      if (result.notification) {
+        setNotifications((current) => current.map((item) => item.id === notificationId ? result.notification! : item));
+      }
+      setNotificationUnreadCount(Number(result.unread_count ?? 0));
+    } catch {
+      setNotificationStatus("error");
+    }
+  }
+
+  async function markAllNotificationsRead() {
+    try {
+      const response = await fetch("/api/notifications", {
+        method: "PATCH",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mark_all_read: true }),
+      });
+      if (response.status === 401) {
+        await refreshSession();
+        return;
+      }
+      if (!response.ok) throw new Error("NOTIFICATION_UPDATE_FAILED");
+      setNotifications((current) => current.map((item) => ({ ...item, read: true })));
+      setNotificationUnreadCount(0);
+    } catch {
+      setNotificationStatus("error");
     }
   }
 
@@ -92,7 +182,11 @@ export default function GlobalNav() {
       setLogoutError(true);
       return;
     }
+    userIdRef.current = null;
     setUser(null);
+    setNotifications([]);
+    setNotificationUnreadCount(0);
+    setNotificationStatus("idle");
     setOpenMenu("");
     router.push("/");
     router.refresh();
@@ -138,8 +232,8 @@ export default function GlobalNav() {
           >
             搜
           </button>
-          <button className="mo-nav__tool" title="通知" aria-label="通知" onClick={() => void openNotify()}>
-            讯
+          <button className="mo-nav__tool" title={notificationUnreadCount > 0 ? "通知，" + notificationUnreadCount + "条未读" : "通知"} aria-label={notificationUnreadCount > 0 ? "通知，" + notificationUnreadCount + "条未读" : "通知"} onClick={() => void openNotify()}>
+            讯{notificationUnreadCount > 0 ? " " + (notificationUnreadCount > 99 ? "99+" : String(notificationUnreadCount)) : ""}
           </button>
           <button
             className="mo-nav__tool mo-nav__tool--avatar"
@@ -197,13 +291,28 @@ export default function GlobalNav() {
 
       {openMenu === "notify" && (
         <div className="mo-nav__panel">
-          {notifications.length === 0 ? (
+          <div className="mo-nav__notify-head">
+            <strong>通知{notificationUnreadCount > 0 ? " · " + notificationUnreadCount + "条未读" : ""}</strong>
+            {notificationUnreadCount > 0 && (
+              <button type="button" onClick={() => void markAllNotificationsRead()}>全部已读</button>
+            )}
+          </div>
+          {notificationStatus === "loading" ? (
+            <div className="mo-nav__empty">正在读取通知…</div>
+          ) : notificationStatus === "auth_required" ? (
+            <div className="mo-nav__empty">请先登录后查看通知。</div>
+          ) : notificationStatus === "error" ? (
+            <div className="mo-nav__empty" role="alert">通知暂不可用，请重新打开查看。</div>
+          ) : notifications.length === 0 ? (
             <div className="mo-nav__empty">暂无通知。</div>
           ) : (
             notifications.map((n) => (
-              <div key={n.id} className="mo-nav__notify">
+              <div key={n.id} className={"mo-nav__notify" + (n.read ? " is-read" : "")}>
                 <strong>{n.title}</strong>
                 <span>{n.body}</span>
+                {n.read ? <small>已读</small> : (
+                  <button type="button" onClick={() => void markNotificationRead(n.id)}>标记已读</button>
+                )}
               </div>
             ))
           )}

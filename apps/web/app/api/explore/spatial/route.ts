@@ -1,32 +1,58 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  createHistoricalSpaceEvidenceRepository,
+  getNodePgPool,
+} from "@mohen/data-access";
 import { readProductionRelationSummary } from "../../../../lib/read-model-bridge";
-import { guardRoute } from "../../../../lib/guard";
+import { signDatabaseSessionToken } from "../../../../lib/auth";
+import { getSession } from "../../../../lib/session";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// API-018 GET /api/explore/spatial —— 历史空间投影（对齐 FA-045-01）
-// CR-06/CR-07：不预设单一主题，可选 topic 参数；无作品仍可查合格知识，数据稀疏诚实降级。
+// API-018 GET — historical space and evidence.
+// Textual location descriptions, spatial relations and geometry claims remain separate.
+// This endpoint never turns text into coordinates or presents unvalidated JSON as map geometry.
 export async function GET(req: NextRequest) {
-  const denied = await guardRoute(null, null);
-  if (denied) return denied;
-  const topic = (req.nextUrl.searchParams.get("topic") ?? "").trim();
-  const summary = await readProductionRelationSummary(topic || undefined);
-  return NextResponse.json({
-    ok: true,
-    available: summary.available,
-    // 覆盖描述（CR-07）：实体/关系/时间/证据的真实覆盖量，前端据此诚实呈现稀疏/空态，不捏造几何。
-    coverage: {
-      entityCount: summary.entities.length,
-      relationCount: summary.relations.length,
-      storyCount: summary.storyCount,
-      timelineEventCount: summary.timeline?.events.length ?? 0,
-      visualCount: summary.visuals.length,
-      degraded: !summary.available,
-    },
-    entities: summary.entities,
-    timeline: summary.timeline,
-    relations: summary.relations,
-    visuals: summary.visuals,
-  }, { headers: { 'Cache-Control': 'no-store' } });
+  try {
+    const session = await getSession();
+    if (!session) {
+      return NextResponse.json(
+        { ok: false, reason: "authentication_required" },
+        { status: 401, headers: { "Cache-Control": "private, no-store" } },
+      );
+    }
+
+    const topic = (req.nextUrl.searchParams.get("topic") ?? "").trim().slice(0, 120);
+    const [summary, spatialEvidence] = await Promise.all([
+      readProductionRelationSummary(topic || undefined),
+      createHistoricalSpaceEvidenceRepository(getNodePgPool()).list(
+        signDatabaseSessionToken(session),
+        topic || null,
+      ),
+    ]);
+
+    return NextResponse.json({
+      ok: true,
+      available: summary.available,
+      coverage: {
+        entityCount: summary.entities.length,
+        relationCount: summary.relations.length,
+        storyCount: summary.storyCount,
+        timelineEventCount: summary.timeline?.events.length ?? 0,
+        visualCount: summary.visuals.length,
+        degraded: !summary.available,
+      },
+      entities: summary.entities,
+      timeline: summary.timeline,
+      relations: summary.relations,
+      visuals: summary.visuals,
+      spatialEvidence,
+    }, { headers: { "Cache-Control": "private, no-store, max-age=0" } });
+  } catch {
+    return NextResponse.json(
+      { ok: false, reason: "spatial_evidence_service_unavailable" },
+      { status: 503, headers: { "Cache-Control": "private, no-store, max-age=0" } },
+    );
+  }
 }
