@@ -24,12 +24,12 @@
 | PDW-R4-01 | PDW-06 R4是PDW递进设计链的最终整合视觉/结构参照；仅作为历史来源证据，不再是现行规范或工程执行权威。现行体验规范以MHKA-02及其唯一授权下位合同为准 | PDW交付包总索引V1.3；MHKA-02 §14—§16；本轮融合报告 | 设计溯源、视觉对照；工程执行读取MHKA-02及正式合同 |
 | PDW-SPECIAL-01 | 七个工作包各自最终签收成果作为设计来源和历史追溯证据；其有效规则须按职责吸收到MHKA-02下位体验合同或MHKA-03—05及专业合同，PDW文件本身不再承担现行规范责任 | PDW交付包总索引V1.3；本轮逐项吸收映射报告 | 仅来源追溯；不得作为工程执行规范 |
 | MAB-REPORT-01 | 阶段B总报告V1.1是唯一阶段级汇总与导航文件；B0.2另有PLAN明确授权的唯一专属详细成果报告，承载完整矩阵并作为B0.3直接依据。其他子阶段不得自动仿建专属报告 | PLAN V1.48 §7.1 B0.2/B0.3、§7.1.1；阶段B报告治理标准 | B0—B5，尤其B0.2/B0.3 |
-| MAB-B0.2-REPORT-01 | B0.2唯一专属报告完整承载核查原则、权威身份、56项双向矩阵、11项差异/待补证、Owner审核事项和自检；是B0.2唯一详细成果及B0.3直接执行依据。阶段B总报告V1.1只保留阶段级摘要、状态与成果导航。 | PLAN V1.47 §7.1 B0.2/B0.3、§7.1.1；B0.2专属报告§1—10 | B0.2、B0.3、B1（按B0准出继承） |
-| MAB-B-REVIEW-01 | 取消独立B3-R阶段；其设计权威一致性审查、必要修订/Owner裁决、B0/B1/B2继承性审核和B3施工图继承修订责任分别纳入B0、B1、B2、B3 | PLAN V1.47 §7.1 B0—B3；阶段B总报告V1.1及原B3-R历史附件 | B0、B1、B2、B3、B4、B5 |
+| MAB-B0.2-REPORT-01 | B0.2唯一专属报告完整承载核查原则、权威身份、56项双向矩阵、11项差异/待补证、Owner审核事项和自检；是B0.2唯一详细成果及B0.3直接执行依据。阶段B总报告V1.1只保留阶段级摘要、状态与成果导航。 | PLAN V1.48 §7.1 B0.2/B0.3、§7.1.1；B0.2专属报告§1—10 | B0.2、B0.3、B1（按B0准出继承） |
+| MAB-B-REVIEW-01 | 取消独立B3-R阶段；其设计权威一致性审查、必要修订/Owner裁决、B0/B1/B2继承性审核和B3施工图继承修订责任分别纳入B0、B1、B2、B3 | PLAN V1.48 §7.1 B0—B3；阶段B总报告V1.1及原B3-R历史附件 | B0、B1、B2、B3、B4、B5 |
 | MAB-B0.2-OWNER-CLARIFICATION-01 | 历史Owner决策：MHKA/合同是完整架构体系，PDW是产品设计来源；有效产品范围/用户体验要求须由架构/合同按职责承接，技术层不得未经Owner批准改变已签收设计目标；现有有效系统能力优先继承；双组件仅适用于Studio/EXP/WATCH，HOME/Admin/Personal Space不强制舞台容器。其设计内容继续有效，但现行规范身份已由MHKA-02及其下位体验合同承接，不再以PDW作为现行权威。 | B0.2专属报告V1.0 §1.1及§4—§10；本轮融合报告 | 设计溯源及本轮B0—B3继承核验 |
 | MAB-B0.3-OWNER-APPROVAL-01 | Owner于2026-12-02正式批准B0.2差异矩阵与B01—B07、DE01、G01处理方向，并授权执行方专业判断B02—B07领域模型/事件/API/权限/持久化/跨合同映射；G02/G03逐项工程Mapping进入B1。仅授权设计/合同文档修订，不授权生产工程。 | B0.2专属报告V1.0末尾《B0.2 Owner正式审核回执与B0.3授权》 | B0.3、B1—B3 |
 | MAB-B0.3-OUTCOME-01 | B0.3历史批准的移动五项导航、ProductLevel、PersonalDataGrant、Receipt分层等继续有效；本轮新增MHKA-02下位体验合同、MHKA-03空间证据语义和API/SECURITY/PERSISTENCE/EXPERIENCE/AGENT合同增量。API-081/Schema/RLS及未验证运行能力继续HOLD。 | 阶段B总报告V1.1 §B0.11；本轮PDW实质融合报告V1.0 | B0—B3再核验及后续B4 |
-| MAB-B3-DRAFT-01 | 原B3施工图册V1.0为历史初版；原始Blob SHA c1534f2f6202eaadb6afa6d862966efe730a2a76，已由本轮B3在同一文档ID/路径上继承修订，不再作为当前最终施工图。 | 原B3施工图册V1.0历史Blob；PLAN V1.47 §7.1 B3 | 历史记录 |
+| MAB-B3-DRAFT-01 | 原B3施工图册V1.0为历史初版；原始Blob SHA c1534f2f6202eaadb6afa6d862966efe730a2a76，已由本轮B3在同一文档ID/路径上继承修订，不再作为当前最终施工图。 | 原B3施工图册V1.0历史Blob；PLAN V1.48 §7.1 B3 | 历史记录 |
 | MAB-B3-FINAL-01 | 原B3 V1.1施工图册及38项Mapping的初次准出结论保留为历史事实；本轮V1.2保留原38项并新增G-07/X-04共40项，七项标准5项PASS/2项PARTIAL，B3_PARTIAL、B4_HOLD。 | 本轮B3施工图V1.2 §9/§10.4；PDW实质融合报告V1.0；PLAN V1.47 | H-17/H-18关闭和后续B3准出 |
 | MAB-PDW-FUSION-01 | PDW有效设计要求已正式进入MHKA-02及其唯一详细体验下位合同，并按专业责任进入MHKA-03/05及EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同；PDW只保留历史来源身份；B0—B2再核验完成，B3因H-17/H-18为PARTIAL，B4保持HOLD。 | 本轮融合报告V1.0；MHKA-02 §14—§16；体验合同V1.0；B3施工图V1.2 | 当前任务、B3继续闭合、B4准入判断 |
 | MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
@@ -88,9 +88,11 @@
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
 - 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `b151ac626cb28bc612961d43fce55f6645c9b803`。
 - B0.2专属报告V1.0（56项矩阵、11项差异/待补证及逐项处理方案）：路径见上方；当前Blob SHA `0b3648d1af69c78863795cb373e5971b57ab1b16`（含Owner正式批准回执及B0.3差异处理结果索引）。
-- B3唯一施工图册V1.2：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `698d3d1bc5291a6675ce975b1ec0cb6b69ebd705`；原V1.1和38项初次准出仅作历史记录。
+- B3唯一施工图册V1.2：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `7c9208e381c4f48399eed331754dfff8375353c5`；原V1.1和38项初次准出仅作历史记录。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
+
+**当前再核验结论优先声明：** 本节B0/B1/B2原始任务描述记录首次执行时的输入、范围和准出条件；不得将其历史措辞（例如仅38项、旧R4输入或WAITING状态）当作本轮当前任务状态。本轮状态以本节开头的当前状态、专项融合报告及B3 V1.2为准。
 
 **B0｜PDW设计权威基线定稿、现行架构/合同差异审查与获批定向修订**
 - **本轮融合后再核验：** PASS；原B0.1—B0.3签收事实保留，当前唯一规范层级已由MHKA-02及其下位体验合同承接，OWNERSHIP_MAP已定点修订。
@@ -105,13 +107,13 @@
 
 **B1｜全平台设计需求与既有工程能力逐项映射继承性复核**
 - **原B1历史状态：** B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS（仅对原38项及当时设计基线有效）。**本轮再核验：** PASS_WITH_LIMITATIONS；原38项保留，新增G-07/B-01与X-04/B-02，合计40项；当前代码事实与缺口见融合报告§5。
-- **本轮执行基线：** 起始main HEAD cd2c5f66ba7a98341aad67f53712bdc98d8f89b9；PLAN V1.45；B0_REVIEW_ACCEPTED；原38项Mapping逐项复核完成。
+- **本轮执行基线（历史记录）：** 起始main HEAD cd2c5f66ba7a98341aad67f53712bdc98d8f89b9；PLAN V1.45；B0_REVIEW_ACCEPTED；原38项Mapping逐项复核完成。本轮新增Mapping及最终结论见本节当前状态摘要和专项融合报告。
 - **本轮设计输入：** 融合后的MHKA-02及其唯一详细体验合同、MHKA-03—05和适用专业合同；PDW交付包/R4/七份专项规范仅作来源追溯，不再是现行规范权威。
 - **架构/合同输入：** 当前main MHKA-00—05、B0.3实际修订MHKA-02及八份修订合同；设计合同不等于生产实现。
 - **B0.2输入：** 只读取B0.3差异处理索引和B1待核事项；不重做56项双向核查。
 - **工程输入：** 原38项Mapping指定路径/调用链/测试及受B0.3影响的必要文件；当前Supabase只读Catalog/Schema/RLS/迁移证据。
 - **重点结论：** G02/HOME、G03/WATCH、B07/API-081、Personal Space和PDW03-H13均已在原Mapping内形成结论；具体HOLD及责任见总报告B1.5。
-- **准出：** 38/38复核；所有未知项有稳定ID、责任和处理建议；测试/运行边界真实；B2可启动。
+- **历史准出：** 原38/38复核完成；本轮增量Mapping与状态见当前融合复核结论；不得把原B1准出条件当作本轮40项的完整映射证明。
 
 **B2｜差异裁决、工程实施分类与授权边界继承性复核**
 - **原B2历史状态：** B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS（仅对原38项及当时设计基线有效）。**本轮再核验：** PASS_WITH_LIMITATIONS；G-07为ADAPT_EXTEND+ADAPT，X-04为NEW_ENGINEERING+ADD；原H-01—H-16/D-01—D-03继续有效，新增H-17/H-18保持HOLD。
@@ -119,9 +121,9 @@
 - **输入：** 本轮B1准出；原B2.1—B2.6及38项分类；B0最终权威清单；本轮B1更新的38项Mapping、证据索引和HOLD/DEFER/NOT_RUN/NOT_VERIFIED；现行MHKA/专业合同及当前main证据。
 - **执行：** 逐项复核实施性质UI_ONLY/ADAPT_EXTEND/NEW_ENGINEERING/HOLD/DEFER与工程处理动作KEEP/ADAPT/REPLACE/ADD/DEFER双轴分类；对照B0/B1更新后的设计、合同和工程证据，更新最小实现边界、依赖、责任、批次、关闭条件、专业授权门和Owner裁决；继承H-01—H-16、D-01—D-03及个人数据/权限相关限制。不得修改生产工程或把B2分类当作施工授权。
 - **输出：** 阶段B总报告V1.1差异裁决与实施分类表的逐项更新，继续使用原38项Mapping ID；不建并列报告或第二套Mapping。
-- **准出：** 38项均有依据和责任；复用/新增/替换边界清楚；HOLD/DEFER未被隐性解除；未决事项不会被误当作可施工授权。
+- **历史准出：** 原38项均完成分类；本轮新增G-07/X-04的裁决及H-17/H-18状态以本轮融合复核报告和B3 V1.2为准。
 
-**当前PDW实质融合与B0—B3再核验任务（PLAN V1.47）**
+**当前B3增量闭合任务（PLAN V1.48）**
 - 唯一专项结果：`tasks/results/MAB/墨痕_PDW实质融合与B0-B3接续复核报告_20261203_V1.0.md`。
 - 已正式修订MHKA-00/02/03/05、体验下位合同、EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同、OWNERSHIP_MAP、experience-ui README、AGENTS、PLAN和本索引；PDW包不搬迁、不改写。
 - B0：PASS；B1：PASS_WITH_LIMITATIONS；B2：PASS_WITH_LIMITATIONS；B3：PARTIAL。原38项Mapping保留，新增G-07/B-01与X-04/B-02，B3图册V1.2共40项。
@@ -129,7 +131,7 @@
 - H-17通知本人隔离/生命周期、H-18空间证据数据/服务支撑仍HOLD；B4不得启动。具体关闭条件见B3图册V1.2 §5/§10.4及专项融合报告§6。
 
 **B4｜批次、依赖与回归整合**
-- **当前状态：** HOLD / NOT_STARTED。PDW-MHKA-01扩展实质融合及B0—B3再核验尚未全部准出；B3七项标准有两项PARTIAL，H-17/H-18未关闭。不得启动B4。输入：本轮B3最终施工图册及阶段B总报告V1.1《B3施工图定义、编制要求与验收标准》审查结论；阶段B总报告V1.1 §10—§11的C0—C6批次建议和R-01—R-13回归范围。
+- **当前状态：** HOLD / NOT_STARTED。PDW正式规范融合已完成；B0为PASS，B1/B2为PASS_WITH_LIMITATIONS，B3为PARTIAL。H-17/H-18未关闭，B3七项标准尚有两项PARTIAL，不得启动B4。输入：本轮B3最终施工图册及阶段B总报告V1.1《B3施工图定义、编制要求与验收标准》审查结论；阶段B总报告V1.1 §10—§11的C0—C6批次建议和R-01—R-13回归范围。
 - 输出：唯一批次/依赖/回归矩阵及阶段C交接清单；B4不授权阶段C施工。
 
 **B5｜阶段B整合、自检与Owner签署**
@@ -168,12 +170,12 @@
 
 ## 10. 当前任务输入路线：PDW正式规范实质融合与B0—B3再核验
 
-- **PLAN：** PLAN V1.47中PDW-MHKA-01扩展任务完整条款，以及B0—B3既有任务定义、B3七项施工图标准和§7.1.1报告治理规则。
+- **PLAN：** PLAN V1.48中B3当前闭合任务、B0—B3本轮继承复核路线、B3七项施工图标准和§7.1.1报告治理规则；首次执行B0.1—B0.3/B1/B2/B3详细条款仅作为历史任务定义。
 - **固定入口：** AGENTS.md、OWNERSHIP_MAP.md、PLAN.md、CURRENT.md、AUTHORITY_INDEX.md、TASK_EXECUTION_PROTOCOL.md；按各自规定完整/定向读取。
 - **PDW来源：** 第8节唯一交付包总索引、R4实际HTML、七份专项规范；只作为设计来源，按内容映射读取，不作为现行规范。
 - **现行架构：** MHKA-00—05；必须核对产品体验语义、知识/几何主张、Agent、软件/接口/权限/持久化和运行边界。
 - **专业合同：** EXPERIENCE_CONTRACT、API_TOOL_CONTRACT、SECURITY_ACCESS_CONTRACT、PERSISTENCE_BINDING_CONTRACT、AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT、H1_H2_H3_AND_COMPONENTS_CONTRACT及按映射涉及的其他合同；只读取适用完整条款。
-- **B0—B3成果：** 阶段B总报告V1.1、B0.2专属报告、原38项Mapping、B2差异裁决、B3唯一施工图册及其七项验收标准。保留有效内容，按融合变化定点修订。
+- **B0—B3成果：** 阶段B总报告V1.1（本轮状态摘要）、B0.2专属报告、原38项Mapping及本轮新增G-07/X-04、B2差异裁决、B3唯一施工图册V1.2及其七项验收标准。保留有效内容，按融合变化定点修订。
 - **B-01/B-02特别映射：** GlobalSearch/NotificationCenter进入明确全局Mapping；EXP空间证据S1—S5进入明确EXP Mapping。不得仅凭概念相似宣告覆盖。
 - **交付与准出：** 本轮唯一融合/再核验报告、MHKA/合同正式修订、B0—B3结果、修订B3施工图册和七项自检；更新OWNERSHIP_MAP、AGENTS、AUTHORITY_INDEX、CURRENT及progress。B3未满足七项标准不得进入B4。
 
