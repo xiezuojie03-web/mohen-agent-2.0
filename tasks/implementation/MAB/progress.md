@@ -1937,3 +1937,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Owner边界：** 本轮报告和价值提取不需新增Owner裁决；若后续实际修改已签收R4或PDW-00 V1.1，须另行取得Owner明确授权。本报告不构成修改授权。
 - **自检与未执行事项：** 来源可追溯、ZIP SHA/manifest核验、R4根Header及全局底座静态核验完成；浏览器/多视口/键盘/读屏、生产API/DB/RLS/Agent运行均NOT_RUN。未修改PDW签收成果、MHKA、专业合同、AUTHORITY_INDEX、AGENTS、PLAN、CURRENT；未启动代码/API/数据库/权限/Agent Runtime/CI/部署或MAB B4/阶段C。
 - **本轮文档提交前main HEAD：** `05f4b1d46a807dba96bc997087cd982358c25aca`。本progress追加提交完成后，最终main HEAD以GitHub提交回读为准，并在本轮交付回执中报告。
+
+## 2026-12-03｜PDW-U07 B-01吸收与PDW最终交付包完善
+
+- **任务ID/授权：** PDW-U07-03。Owner明确授权将U07价值提取报告中的唯一B类建议B-01“全局搜索与个人通知的功能级行为合同”补入PDW最终交付包。本轮只做定点增量，不重审七个工作包，不扩展到其他历史差异。
+- **起始main HEAD：** `e797a066d014403d6636f6407ce44ee65f000770`；执行前确认仓库唯一分支为`main`。
+- **设计依据：** U07价值提取报告 `tasks/results/PDW-U07/PDW_U07历史设计价值提取与PDW吸收建议报告_V1.0.md` Blob `501afda3aa2771dfaac605be9a3f8c800defae61`；PDW-00正式签收入口§9.3.2已定义桌面搜索/通知入口与共用浮层、焦点管理、Escape关闭，本轮将既有要求贯通到R4及全局底座规范。
+- **实际修改文件：**
+  1. 唯一整合HTML `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`，内容版本V0.2，Blob `0102249b419409ee6696347db81ce9527b0e9435`。Header新增搜索、通知入口及本地演示交互；搜索具关键词/类型筛选、公开结果样例、QUERY_INVALID/EMPTY_RESULTS/ERROR_RETRYABLE；通知具本人事件样例、未读数、已读操作、AUTH_REQUIRED/ERROR_RETRYABLE；共用浮层互斥、焦点进入/返回、Escape和外部点击关闭。移动底部五项导航未变。
+  2. 全局底座规范 `tasks/implementation/PDW/唯一设计初稿交付包/技术规范/全局底座/全局体验底座与墨痕行为技术规范_V1.1.md`，正文内容版本V1.2，Blob `32c45a2efe976a1c924f5008ba0cad66f8c9f120`。新增GlobalSearch、NotificationCenter组件责任及§9.8行为、权限、状态和工程边界。
+  3. 唯一交付包总索引 `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`，正文内容版本V1.2，Blob `477038535c47f25582b3b9dff772b62c15af7566`。同步R4、全局底座规范、自检报告版本及Blob SHA。
+  4. 交付包自检报告 `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`，正文内容版本V1.1，Blob `1ed9d207b8d5569c098bbc800649cae189671eac`。记录本次增量、自检结果与NOT_RUN边界。
+- **静态自检：** 完整回读R4 HTML，519,182字符、2,898行；6个脚本块全部通过V8语法编译；搜索/通知入口、面板、筛选、未读数、QUERY_INVALID、EMPTY_RESULTS、AUTH_REQUIRED、ERROR_RETRYABLE、Escape关闭及移动端五项导航结构均存在。总索引与自检报告中的最新Blob SHA已同步。
+- **功能与证据边界：** 搜索/通知均为本地模拟数据，不连接生产搜索索引、通知服务、数据库、Session/ACL或真实已读回执；真实浏览器、多视口、键盘、读屏、API/DB/RLS/Agent/Provider/HTTP/E2E均`NOT_RUN`。本轮未运行CI或部署。
+- **权威与范围边界：** 未修改PDW-00原签收入口、PDW-01至PDW-06其他专项规范、MHKA、专业合同、AGENTS、AUTHORITY_INDEX、PLAN、CURRENT及生产代码。仅完善PDW最终交付包，不构成U07现行UI权威身份/权威索引切换，也不授权生产施工。
+- **本轮文件提交序列：** R4增补 `4a5d405bcdc704ce24217cd2f2d8e5699adb5809`；全局规范 `3507b24e76961e436cfdf337baa7929f18c0ea43`；R4交互焦点修正 `d79b638bf07511f31f762d7ee77dbb51241da37b`；组件表修正 `12848769971dd228379900fd5d4d2b762d11292a`；自检报告增补/同步 `9aed2b8e9acf9e7f9faa6c06cbf32e504ef9413c`、`d0155e2523eb8ca0c9b99c2ac1e392e369ba8654`、`92192e94bfc46e2629425a3da5d11b3048665846`、`af2316c3f7eadd2a60681c8a5d9e86db997309cc`；总索引同步 `ebc7bfa3f3ca52ddb94995493285fd8510053820`、`f3232b9e7812d06eb3681c75904a8ddc5ca1c2ae`、`2dff6a693d420c079ce38e5803f1da7fb775a2f6`、`bfbbf328a414cc1ef3201b213a499b9960698525`。最终main HEAD以本条追加提交回读为准。
