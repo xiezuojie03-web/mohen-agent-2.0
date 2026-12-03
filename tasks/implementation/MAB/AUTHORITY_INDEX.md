@@ -121,7 +121,7 @@
 
 **B3｜跨层最终一致性复核与工程施工图册继承性修订交付**
 - **施工图标准：** 阶段B总报告V1.1《B3施工图定义、编制要求与验收标准》；B3及后续经授权的B0—B3定点审查必须读取完整标准章节。该章节是施工图质量标准，不替代PLAN或专业合同。
-- **当前状态：** B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS；B4原始准入条件已满足，但须先完成新增前置任务PDW-MHKA-01；唯一成果为原MAB-B3-BLUEPRINT-01文档V1.1，路径 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `105841ed92de78745e87cd382e0a61c4bc2db6b7`。
+- **当前状态：** B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS；B4原始准入条件已满足，新增前置任务PDW-MHKA-01已CLOSED；唯一成果为原MAB-B3-BLUEPRINT-01文档V1.1，路径 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `105841ed92de78745e87cd382e0a61c4bc2db6b7`。
 - **PLAN：** 完整§7.1 B3及阶段B报告治理标准；不得修改PLAN。
 - **输入：** B0.10/B0.11、MHKA-00—05、B1.1—B1.9、B2.1—B2.6、原38项Mapping及B2最终HOLD/DEFER；PDW-06 R4及七份V1.1专项规范；原B3 V1.0历史Blob。
 - **执行结果：** 原38项Mapping完整保留；G-02/G-03、G-04/G-05、X-01/X-02/C-03、A-02/A-03/A-04、P-01/P-02/P-03、W-01—W-05、C-04/C-05/C-06及M5/AUTH边界已实际修订；PDW03-H13逐边证据字段和PDW05 U-006产品等级样例语义校正已写入施工图。
@@ -130,7 +130,7 @@
 
 - **Owner授权的施工图标准定点审查（作废历史记录）：** 原报告章节及附件 `tasks/results/MAB/attachments/MAB-B0-B3_施工图标准符合性与成果完整性定点审查附件_V1.0.md`（当前Blob SHA `c083b339b8c9b4dd4e76d487b3c23437ff89e0e8`）因UI权威对象识别错误已明确作废；不得使用其PARTIAL结论、38项就绪分类或回补建议。阶段B总报告对应章节已替换为仅含作废记录的说明（当前Blob SHA `411af02873692f8648f6f407d3a962f884930c6c`）。
 - **原B4建议（作废）：** 上述错误审查提出的“先回补再启动B4”建议一并作废；B4状态和准入仅按PLAN及有效阶段成果判断，本次错误审查不改变B4状态。
-- **UI权威指向纠偏（2026-12-03）：** 原定点审查把CEI专项文件误判为本轮既有UI权威，相关发现及B0/B2回补建议已作废，不得作为Owner决策或Codex输入。两份CEI文件已迁入`tasks/research/CEI-01/design-specs/`并标记为历史研究归档。PDW-MHKA-01已依据Owner授权在PLAN V1.46登记为B4前置治理任务；PDW正式融合完成前，本索引不再把旧五图规范列为当前UI权威，也不把其缺失原件作为恢复阻断。
+- **UI权威指向纠偏（2026-12-03）：** 原定点审查把CEI专项文件误判为本轮既有UI权威，相关发现及B0/B2回补建议已作废，不得作为Owner决策或Codex输入。两份CEI文件已迁入`tasks/research/CEI-01/design-specs/`并标记为历史研究归档。PDW-MHKA-01已依据Owner授权在PLAN V1.46登记并完成；PDW唯一UI权威已在MHKA-00/02、AGENTS和本索引正式生效。旧五图规范不再是并列UI权威，其缺失原件不构成恢复阻断。
 
 **B4｜批次、依赖与回归整合**
 - **当前状态：** READY_FOR_START_WITH_B01_B02_HOLD；PDW-MHKA-01已CLOSED / SELF_CHECK_PASS_WITH_LIMITATIONS。B4按原PLAN条款启动，B-01/B-02相关实施单元不得默认已完成映射，保持HOLD直至取得映射证据和授权。输入：本轮B3最终施工图册及阶段B总报告V1.1《B3施工图定义、编制要求与验收标准》审查结论；阶段B总报告V1.1 §10—§11的C0—C6批次建议和R-01—R-13回归范围。
@@ -162,7 +162,7 @@
 
 **全面自检报告：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`；Blob SHA `5246a993b6ccf82a2ab767bc4a8fdf8cb46990f7`；结论 `SELF_CHECK_PASS_WITH_BOUNDARIES`。
 
-**使用边界：** PDW历史正式入口/关闭报告仅作来源追溯，不是理解设计的前置依赖。实现底层能力时按总索引定点读取适用专业合同；PDW是唯一详细UI/UX设计权威，但不替代MHKA及专业合同的语义/技术权威。B0.1/B0.2已获Owner批准，B0.3按批准方案完成MHKA-02及八份专业合同修订；B1/B2已完成38项映射与裁决；B3已形成V1.1最终施工图册并准出。当前新增前置治理任务PDW-MHKA-01，完成后回归B4。不得因本任务修改PDW签收成果或启动生产施工。
+**使用边界：** PDW历史正式入口/关闭报告仅作来源追溯，不是理解设计的前置依赖。实现底层能力时按总索引定点读取适用专业合同；PDW是唯一详细UI/UX设计权威，但不替代MHKA及专业合同的语义/技术权威。B0.1/B0.2已获Owner批准，B0.3按批准方案完成MHKA-02及八份专业合同修订；B1/B2已完成38项映射与裁决；B3已形成V1.1最终施工图册并准出。前置治理任务PDW-MHKA-01已完成，当前回归B4；B-01/B-02相关实施单元仍保持HOLD直至映射证据和授权闭合。不得因本任务修改PDW签收成果或启动生产施工。
 
 **B0.2核查矩阵导航：** 阶段B总报告V1.1 §B0.2.1.1记录Owner连续补充原则；§B0.2.4—§B0.2.5为唯一56项双向多维度核查矩阵及四方向结论；§B0.2.6—§B0.2.10登记B01—B07、DE01、G01—G03共11项差异/冲突/待补证及处理方案、Owner状态和B0.3边界。Owner已明确F06和双组件原则；G02/G03为HOME历史世界/WATCH作品世界的服务映射待证，不预先认定技术缺失。
 
@@ -198,7 +198,7 @@
 
 ## 10. PDW-MHKA-01任务输入路线
 
-- PLAN：PLAN V1.46 §7.1中PDW-MHKA-01完整条款，以及§0、§7.1.1；本任务完成前B4不得启动。
+- PLAN：PLAN V1.46 §7.1中PDW-MHKA-01完整条款，以及§0、§7.1.1；PDW-MHKA-01已CLOSED，当前下一任务为B4。
 - 固定入口：AGENTS.md、CURRENT.md、AUTHORITY_INDEX.md、TASK_EXECUTION_PROTOCOL.md；完整读取。
 - 架构：MHKA-00 §1、§3、§5、§8、§9；MHKA-01相关价值条款；MHKA-02 §1—§14；MHKA-03—05与涉及工作面/对象/能力相关的完整章节。
 - PDW：唯一交付包总索引、R4实际HTML实体、全局底座及六工作面专项规范；核验B-01/B-02吸收状态和当前Blob SHA。不得回到ChatGPT资料库或历史过程研究。
