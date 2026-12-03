@@ -3,7 +3,7 @@
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
 - 内容版本：**V1.4**
 - 正式状态：`B3_PARTIAL / SEVEN_CRITERIA_RECHECK_PARTIAL / B4_HOLD / NON_AUTHORIZING`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.49
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.50
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - B3起始main HEAD：`d687e2ec743f8177b4116ea83ae2322e2d9baf0e`
