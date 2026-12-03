@@ -1894,3 +1894,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **最终治理索引同步：** AUTHORITY_INDEX已将缺失的`UI_五图前端施工规范_V1.0`明确标记为`UNRESOLVED_REFERENCE / HOLD`；当前同步前main HEAD为`2b889f074f99ac9f7908a7bd04ad4c8334c0b988`，索引Blob SHA为`97b88b7a3195946a6d5c9b391e3fcba623a45e44`。
 
 - **U07来源边界补充核验：** `specs/requirements/u07-action-contracts.csv`为62模块/152动作机器追溯账，不是视觉/布局设计规范；`apps/web/app/five-ui.css`是工程实现样式，不是设计权威。历史M0/E1报告提及的U07 V4候选交付包不在当前main。已在`specs/requirements/TRACEABILITY_INDEX.md`、`specs/experience-ui/README.md`、MHKA-02、AGENTS及AUTHORITY_INDEX中明确该边界。同步前main HEAD：`9d6e134ba48beb9b1078fc0f3ded9d5f1c7bc6af`。
+
+
+## 2026-12-03｜五图UI施工规范原件定位与工程漏项根因核查
+
+- **原件定位：** 已在ChatGPT资料库找到U07 V4完整交付包：`/墨痕/数据生产与人文体验融合_专项/05_五图技术反推与工程交付_现行/U07_唯一工程交付候选_20261028/墨痕_五图技术设计_U07_唯一工程设计交付候选_V4_全功能最终收口_20261028.zip`。ZIP SHA-256=`32a39e1c0acaebc93a913b9a05e793bd976a16539f2e4a5575bf12c83e046915`，与资料库sidecar一致；包内manifest对F01—F05、MD/JSON规范逐项SHA核验通过。V4包内MD SHA=`ea77b8f682bf7347f48e7e4f3ff352c808152248f63eaec3941518ced27ed1ef`；V4包内JSON SHA=`ababf716d32367aaf994078b63f2cd4619594109cdcebc484a67a62a35db628c`。资料库单独同名MD/JSON不是包内V4字节版本，独立MD缺少V4末尾30项补充，禁止作为恢复源。
+- **GitHub核查：** 当前main完整文件树无`UI_五图前端施工规范_V1.0.md/json`及F01—F05原图；对规范精确路径和文件名查询Git提交历史均无记录。
+- **工程提交证据：** 2026-10-29 E1施工提交`19dd41461cc5d8ea126b51b6fe879c6f958f6981`新增五工作面页面、`apps/web/app/five-ui.css`及大量API/迁移/测试，但提交文件清单没有五图原图或MD/JSON施工规范。2026-10-31 K3提交`acef1996cb4033601541f67f900188709cf32766`新增`specs/requirements/u07-action-contracts.csv`等需求追溯件，没有五图视觉施工规范；UXD7提交`a4fe4d46999f0d9106aa1ed09ed4f82fc2d6a384`继续修改five-ui.css和页面，也未补入规范原件。
+- **迁移清单证据：** 2026-11-02 MAB 74份正式工程目标manifest中，`specs/experience-ui/`仅列出`H1_H2_H3_AND_COMPONENTS_CONTRACT.md`这一项，没有五图施工规范或五张原图；遗漏因此延续至MAB工程目标集。
+- **根因裁定：** 不是五图规范不存在，也不是用户未提供。原U07 V4以ZIP作为外部交付候选，CodeBuddy启动指令要求“按五图+施工规范施工”，E1合同要求按规范实现，但没有形成明确的“将V4规范及F01—F05原图按精确repo路径落盘并纳入提交/后续manifest”的文件级交付项；实际工程提交只落了UI代码和派生追溯CSV，未落设计原件。后续K3/UXD7/MAB目标清单又沿用这一缺口。因此判定为**工程交接与仓库文件治理遗漏，叠加最初UI实现偏离图纸**，不是用户指令本身不清楚。
+- **当前状态：** `SOURCE_FOUND_IN_LIBRARY / REPO_COPY_MISSING / RESTORE_REQUIRED`。本轮仅纠正权威导航中的错误状态并记录根因；尚未把ZIP内二进制原图和V4规范写入GitHub，也未移动specs/experience-ui内其他历史材料。完整恢复与目录清理仍是本问题的后续必要动作。
