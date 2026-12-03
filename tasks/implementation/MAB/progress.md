@@ -1966,3 +1966,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **唯一报告：** `tasks/results/PDW-HISTORY/PDW历史UI研究成果盘点与PDW增量吸收建议报告_V1.0.md`；Blob SHA `940659b8a7aef61603ab0ef8b27173d3667ceaa7`；报告创建提交 `d37b0579c2a8195ff7ba5058bab3f17b04d0d641`。已从main回读报告，确认正文、B-02结论、分类表、范围限制和未修改边界均存在。
 - **自检结论：** `PASS_WITH_SCOPE_LIMIT / ONE_B_RECOMMENDATION / NO_PDW_MODIFICATION`。目录清点和核心文件对照完成；未逐一全文复读全部历史文件，未重放所有阶段二原型/视频；Library索引不可证明覆盖全部历史对话和未索引附件。真实浏览器、GIS配准、生产API/DB/RLS/Agent运行均NOT_RUN。
 - **提交前progress Blob：** `aa6ce5b3863a699241176b81e9c7b1184ee60188`。本记录追加后回读main并以GitHub最新HEAD为最终状态。
+
+
+## 2026-12-03｜Owner授权吸收历史UI价值B-02并优化PDW最终设计交付包
+
+- **授权：** Owner明确授权将历史UI价值盘点报告中的B-02「历史空间表达的五种证据约束型呈现方式」正式吸收进PDW唯一设计初稿交付包。
+- **执行原则：** 只做EXP专项规范的定点增补和总索引/自检报告同步；不修改R4唯一HTML，不扩展为新页面、导航、Tab、独立组件、Agent、业务对象、API或Schema；不重开PDW七工作包评审。
+- **起始main HEAD：** `1215a461b318e0c4082e78cdaec37c0e00f4dad5`。
+- **正式修改1｜EXP专项规范：** `tasks/implementation/PDW/唯一设计初稿交付包/技术规范/EXP/EXP探索导演与探索对象状态技术规范_V1.1.md`，稳定文件名不变，正文版本V1.2，Blob `1defe6824136befda326052ea08c9e30cb74a288`，提交 `ebadaef74b24db28c64f91ca9288ae28086f5b9b`。新增§9.8，规定S1全局配准、S2局部配准、S3锚点关联、S4空间重建、S5原图叙事；各自的适用条件、视觉呈现、来源/范围/精度/不确定性披露、禁止误导、混合区域规则、失败退路和最低设计验收检查。
+- **正式修改2｜PDW总索引：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`，稳定文件名不变，正文版本V1.3，Blob `7ca868cbd1199b24a7271424051123435ce44197`，提交 `13172bdf236b54b0ef9410ff70629f49b0bd36c9`。同步EXP规范V1.2与Blob、PDW-03责任摘要及B-02吸收记录；包状态更新为`B-01_ABSORBED / B-02_ABSORBED`。
+- **正式修改3｜交付包自检报告：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`，正文版本V1.2，Blob `422d017bfef59f3f03f86fa4e4ceaa4385d4027d`，提交 `4fda1f0c0a7dbb30d86c5648f0f82fbe8fba641b`。新增B-02吸收、范围、自检和NOT_RUN边界记录。
+- **保持不变：** R4唯一HTML Blob `0102249b419409ee6696347db81ce9527b0e9435`；全局底座、HOME、Studio、Admin、Personal Space、WATCH六份规范；MHKA、专业合同、PLAN、AGENTS、AUTHORITY_INDEX、CURRENT及生产工程均未修改。
+- **静态自检：** 五种子型适用条件与表达规则齐全；来源/范围/精度/不确定性披露明确；禁止视觉误导及证据不足退路明确；混合区域分别标识；未新增页面/导航/Agent/Schema/API；总索引版本与Blob同步。自检报告已明确真实GIS配准、浏览器、多视口、生产服务均NOT_RUN。
+- **未执行事项：** 未运行真实历史地图样本适配、GIS算法/坐标转换/误差模型、浏览器、多视口、API/DB/RLS/Agent Runtime、CI或部署；不宣称生产实现或运行验收通过。
+- **本轮结果：** `B-02_ABSORBED / EXP_SPEC_V1.2 / INDEX_V1.3 / R4_UNCHANGED`。progress追加后回读确认，最终main HEAD以GitHub最新提交为准。
