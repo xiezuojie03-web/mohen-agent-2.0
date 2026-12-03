@@ -81,14 +81,14 @@
 
 ## 5. 阶段B唯一成果与任务输入路线
 
-**阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `7e0a04fc699589d8cc7a11d67f6b1ad7c62f0aaa`。
+**阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `6a0fe9f1a0c82c7d132d7a9f70c55aa338643651`。
 
 **B0.2唯一专属报告：** `tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md`（完整矩阵与差异方案；B0.2/B0.3必读，B0.3直接依据）。
 
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
-- 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `7e0a04fc699589d8cc7a11d67f6b1ad7c62f0aaa`。
+- 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `6a0fe9f1a0c82c7d132d7a9f70c55aa338643651`。
 - B0.2专属报告V1.0（56项矩阵、11项差异/待补证及逐项处理方案）：路径见上方；当前Blob SHA `0b3648d1af69c78863795cb373e5971b57ab1b16`（含Owner正式批准回执及B0.3差异处理结果索引）。
-- B3唯一施工图册V1.2：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `09655cb826aeed45508eaf502feaebce6a84bb5c`；原V1.1和38项初次准出仅作历史记录。
+- B3唯一施工图册V1.2：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `24fc4d129337e9d06a376054727a1bfd8366dbb7`；原V1.1和38项初次准出仅作历史记录。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
 
@@ -179,3 +179,6 @@
 - **B-01/B-02特别映射：** GlobalSearch/NotificationCenter进入明确全局Mapping；EXP空间证据S1—S5进入明确EXP Mapping。不得仅凭概念相似宣告覆盖。
 - **交付与准出：** 本轮唯一融合/再核验报告、MHKA/合同正式修订、B0—B3结果、修订B3施工图册和七项自检；更新OWNERSHIP_MAP、AGENTS、AUTHORITY_INDEX、CURRENT及progress。B3未满足七项标准不得进入B4。
 
+
+
+**H-17/H-18云端只读证据入口（2026-12-03）：** 当前Schema/GRANT/RLS/表行数/迁移与空间对象核验结论见B3施工图V1.2 §10.5、阶段B总报告V1.1 §10.1—10.4；专业合同对应API_TOOL_CONTRACT §11.3、SECURITY_ACCESS_CONTRACT §13.3、PERSISTENCE_BINDING_CONTRACT §7.1。上述只读证据不构成生产修改授权，H-17/H-18均保持HOLD。
