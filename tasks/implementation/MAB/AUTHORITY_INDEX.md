@@ -31,9 +31,9 @@
 | MAB-B0.3-OWNER-APPROVAL-01 | Owner于2026-12-02正式批准B0.2差异矩阵与B01—B07、DE01、G01处理方向，并授权执行方专业判断B02—B07领域模型/事件/API/权限/持久化/跨合同映射；G02/G03逐项工程Mapping进入B1。仅授权设计/合同文档修订，不授权生产工程。 | B0.2专属报告V1.0末尾《B0.2 Owner正式审核回执与B0.3授权》 | B0.3、B1—B3 |
 | MAB-B0.3-OUTCOME-01 | B0.3历史批准的移动五项导航、ProductLevel、PersonalDataGrant、Receipt分层等继续有效；本轮新增MHKA-02下位体验合同、MHKA-03空间证据语义和API/SECURITY/PERSISTENCE/EXPERIENCE/AGENT合同增量。API-081/Schema/RLS及未验证运行能力继续HOLD。 | 阶段B总报告V1.1 §B0.11；本轮PDW实质融合报告V1.0 | B0—B3再核验及后续B4 |
 | MAB-B3-DRAFT-01 | 原B3施工图册V1.0为历史初版；原始Blob SHA c1534f2f6202eaadb6afa6d862966efe730a2a76，已由本轮B3在同一文档ID/路径上继承修订，不再作为当前最终施工图。 | 原B3施工图册V1.0历史Blob；PLAN V1.48 §7.1 B3 | 历史记录 |
-| MAB-B3-FINAL-01 | 原B3 V1.1初次准出仅作历史事实；本轮唯一施工图V1.4保留40项施工单元，七项标准全部PASS（系统支撑/工程可执行按基础范围验收）；H-17 PASS/CLOSED；H-18仍PARTIAL/BLOCKED_REAL_DATA但高级空间能力条件性开放；B3_PASS，B4待Owner启动确认。 | 本轮B3施工图V1.4 §3/§5/§9/§10.9；阶段B总报告V1.1 §10.9；PLAN V1.50 | B4准入判断、B5及阶段C交接 |
-| MAB-PDW-FUSION-01 | PDW有效设计要求已正式进入MHKA-02及其唯一详细体验下位合同，并按专业责任进入MHKA-03/05及EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同；PDW只保留历史来源身份；B0—B2再核验完成，B3最终准出PASS；H-18仍PARTIAL/BLOCKED_REAL_DATA，B4待Owner授权。 | 本轮融合报告V1.0；MHKA-02 §14—§16；体验合同V1.0；B3施工图V1.4 §10.9 | B4、B5及阶段C准入判断 |
-| MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
+| MAB-B3-FINAL-01 | 原B3 V1.1初次准出仅作历史事实；本轮唯一施工图V1.4保留40项施工单元，七项标准全部PASS（系统支撑/工程可执行按基础范围验收）；H-17 PASS/CLOSED；H-18仍PARTIAL/BLOCKED_REAL_DATA但高级空间能力条件性开放；B3_PASS，B4直接继承且不重新审查。 | 本轮B3施工图V1.4 §3/§5/§9/§10.9；阶段B总报告V1.1 §10.9；PLAN V1.50 | B4、B5及阶段C交接 |
+| MAB-PDW-FUSION-01 | PDW有效设计要求已正式进入MHKA-02及其唯一详细体验下位合同，并按专业责任进入MHKA-03/05及EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同；PDW只保留历史来源身份；B0—B2再核验完成，B3最终准出PASS；B4已PASS；H-18仍PARTIAL/BLOCKED_REAL_DATA。 | 本轮融合报告V1.0；MHKA-02 §14—§16；体验合同V1.0；B3施工图V1.4 §10.9；阶段B总报告V1.1 §13 | B5及阶段C准入判断 |
+| MAB-B4-BATCH-01 | B4已在阶段B唯一总报告V1.1 §13完成C0—C6批次与40项B3 Mapping映射、R-01—R-13回归矩阵、依赖/阻塞清单和阶段C交接条件；C0—C6原顺序未调整；B4 PASS仅表示施工组织准出，不授权任何C批次。 | PLAN V1.50 §7.1 B4；阶段B总报告V1.1 §13；B3施工图V1.4 §3/§5/§6/§7.3/§9 | B5、阶段C交接 |\n| MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
 | MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §3；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B0—B3 |
 
 ## 3. PDW专项责任来源目录
