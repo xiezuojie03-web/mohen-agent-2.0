@@ -161,3 +161,10 @@ U07 V4 的 442 条基线与 75 条新增设计用例、41 条跨体系断言提�
 - Codex可在受托工程线自主调整与设计等价的API适配、数据库迁移顺序、模块、测试与性能，并写回变更/测试/旧新SHA与回滚；不能自行改动MHKA语义、D/L/G职责、史实资格、公众/私有外发权、五图产品模式或重大成本政策。此类冲突集中提出具名受权裁决，不让Owner逐字段确认。
 - 工程部署与发布必须分别有明确授权范围：向GitHub推送、修改数据库/Storage/Gate策略、Vercel生产发布和外部AI传输真实受限原件不因接收完整ZIP自动获得批准。工程可按依赖分批施工，**一次性交接完整目标≠一次性无审查执行所有生产变更**。
 - 所有专业Gate、权限、文件留存及双题验收的实现状态须逐项`DESIGN_ONLY/CODE_PRESENT/VERIFIED_ISOLATED/VERIFIED_LIVE/HOLD`，旧main/blob和现行数据库差异按三方合并；报告/manifest按同一个MAB版本与Hash复核。
+
+
+## 13｜产品体验下位合同的工程承接与真实性边界（2026-12-03）
+
+全平台产品体验的唯一上位语义来源为MHKA-02；详细视觉、布局、交互、响应式和体验验收由其授权下位合同`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`承载。工程实现必须同时遵守该合同与MHKA-03/04及各自专业合同，不得以当前代码结构或既有组件分布反向裁剪已批准体验目标。
+
+本章不重复视觉Token、页面布局或产品交互定义；工程层负责把已批准体验映射到可替换模块、服务、API、权限、物理数据、测试和运行证据。GlobalSearch、NotificationCenter、EXP空间证据呈现、全局MohenHost、跨面ContextEnvelope等设计目标不代表已有生产服务或运行能力。每项必须在MAB施工图中具有稳定Mapping ID、精确落点、依赖、授权、验收和失败恢复；代码/Schema/API/RLS/Agent Runtime或浏览器未实际验证时保持NOT_RUN/NOT_VERIFIED/HOLD。不得把R4静态演示或本合同存在当作运行PASS。
