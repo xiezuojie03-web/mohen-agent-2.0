@@ -214,3 +214,24 @@ TaskReceipt状态至少区分DRAFT、AWAITING_USER_CONFIRMATION、QUEUED、RUNNI
 ### 9.4 工程真实性边界
 
 上述对象、事件和回执是设计合同，不证明当前explore_sessions、API-059或任何数据库已实现八类对象、事件幂等、Owner隔离、ContextEnvelope/TaskReceipt连续性或Checkpoint恢复。所有23项EXP验收仍按实际环境证据标记NOT_RUN，生产Schema/API/RLS/Agent Runtime变更不属于本次B0.3。
+
+
+## 10｜全局体验状态与六工作面协作表达（2026-12-03）
+
+本合同继续唯一拥有ContextEnvelope、ExperienceState、ExperienceAction、TaskReceipt和跨工作面情境连续性的语义。MHKA-02及其下位体验合同定义用户可见体验；本合同定义体验运行对象、事件、状态与回执，不重复视觉Token或页面布局。
+
+### 10.1 全局墨痕状态投影
+
+全局墨痕为唯一协作主体。呈现轴（安静在场/轻提示/面板展开）、交互轴（待唤起/对话/任务协作/结果查看）和任务轴（草拟/待确认/排队/执行/等待输入/阻塞/部分完成/完成/停止/取消/失败/授权撤回）必须独立存储或投影，不得互相推断。关闭面板、静音和忽略提示不改变任务状态；任务状态只能由有权服务端事件和回执更新。
+
+### 10.2 全局搜索与个人通知的体验事件边界
+
+GlobalSearch是公开内容发现体验，不拥有PublishedWork、WorkRevision或G5资格真源；搜索结果必须由当前公开索引和服务端资格/权利判断提供。NotificationCenter是当前Principal的私有体验投影；通知事件来源于有权业务事件，未读数和已读状态以服务端持久化结果为准。二者均不属于新的工作面或全局Agent会话。
+
+### 10.3 用户主动确认与跨面恢复
+
+跨工作面转换必须由用户明确动作触发，并携带typed refs、精确revision、最小intent、purpose/scope、rights/qualification refs和return anchor。目标端重新核权。EXP候选、Agent兴趣建议、作品提交、治理决策和发布授权分别由各自服务负责；TaskReceipt只汇总用户可理解的任务状态，不替代专业ExecutionReceipt、Checkpoint、ReviewerDecision、Gate或数据库事务回执。
+
+### 10.4 体验运行验收边界
+
+真实任务状态、跨面恢复、全局提示、搜索公开资格、通知本人隔离和已读回执均须由真实服务端/数据库/浏览器证据验证。静态原型、前端本地状态和接口目标合同不得作为运行PASS。浏览器、API、数据库/RLS和Agent Runtime未执行时分别保持NOT_RUN/NOT_VERIFIED。
