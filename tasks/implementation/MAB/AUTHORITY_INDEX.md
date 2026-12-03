@@ -84,7 +84,7 @@
 
 **当前阶段B子阶段状态（2026-12-03）：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED；B5 NOT_STARTED。H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA。阶段C NOT_AUTHORIZED。
 
-**阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `fda71423c7acf94be8af0e596ee025b0910d9f8e`。
+**阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `807ba77efe02fe6893cc834a89c1c1a060f39d5f`。
 
 **B0.2唯一专属报告：** `tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md`（完整矩阵与差异方案；B0.2/B0.3必读，B0.3直接依据）。
 
