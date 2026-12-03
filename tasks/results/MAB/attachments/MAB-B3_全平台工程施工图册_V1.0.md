@@ -9,15 +9,15 @@
 - B3起始main HEAD：`d687e2ec743f8177b4116ea83ae2322e2d9baf0e`
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
 - 本轮起始main文件Blob SHA：`9f2302c644d79124c417726b61ea0c660df5a10b`
-- 唯一全平台设计基线：PDW-06 R4 HTML，Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`
+- PDW-06 R4视觉/结构参照：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；现行规范输入为MHKA-02及其唯一详细体验下位合同
 - 本轮修订日期：2026-12-03
 - 本轮融合后再核验输入：PDW实质融合报告V1.0；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`
 
  > **V1.2状态说明：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
 
-> **版本继承核验：** 原始初版Blob `c1534f2f6202eaadb6afa6d862966efe730a2a76` 与本轮起始main文件Blob `9f2302c644d79124c417726b61ea0c660df5a10b` 均为786行；逐行差异仅4处，分别为原B3状态快照、PLAN V1.42→V1.43指针、B3-R取消后的身份说明及历史停止点说明。38项Mapping与施工图主体未发生变化。本V1.1直接从本轮main文件继承，未重建、未丢弃任何原施工图内容。
+> **版本继承核验：** 原始初版Blob `c1534f2f6202eaadb6afa6d862966efe730a2a76` 与本轮起始main文件Blob `9f2302c644d79124c417726b61ea0c660df5a10b` 均为786行；逐行差异仅4处，分别为原B3状态快照、PLAN V1.42→V1.43指针、B3-R取消后的身份说明及历史停止点说明。38项Mapping与施工图主体未发生变化。本V1.2直接从V1.1 main文件继承，未重建、未丢弃原38项施工图内容。
 
-> **权威与授权声明：** 本册是PLAN V1.45 §7.1 B3登记的唯一B3附属施工图册，沿用文档ID和归档路径；本次在原V1.0基础上实际修订，不创建平行图册、第二套Mapping或第二施工计划。PLAN仍是唯一施工权威；阶段B总报告V1.1仍是唯一阶段级成果总报告。本册不是API/Schema专业合同，不构成生产施工、数据库、权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或发布授权。**施工图列入 ≠ 已取得施工授权。**
+> **权威与授权声明：** 本册是PLAN V1.47 §7.1 B3登记的唯一B3附属施工图册，沿用文档ID和归档路径；本次在原V1.0基础上实际修订，不创建平行图册、第二套Mapping或第二施工计划。PLAN仍是唯一施工权威；阶段B总报告V1.1仍是唯一阶段级成果总报告。本册不是API/Schema专业合同，不构成生产施工、数据库、权限、Agent Runtime、D/L/G、Gate、Registry、Runner、CI、部署或发布授权。**施工图列入 ≠ 已取得施工授权。**
 
 ## 0. 阅读与执行规则
 
@@ -25,11 +25,11 @@
 
 ### 0.1 本轮唯一输入与跨层继承
 
-1. **B0最终权威：** 阶段B总报告V1.1 §B0.10（PDW最终签发成果权威基线）及§B0.11（B0.3架构/八份专业合同增量修订结果）；MHKA-00—05当前版本；Owner于2026-12-02对B0.2差异处理方向的正式批准回执。B0.10锁定PDW-06 R4唯一整合基线和七份专项责任；B0.11锁定产品/架构/合同的已批准修订结果。
+1. **B0现行权威：** 融合后的MHKA-00—05及其授权专业合同；产品体验以MHKA-02及其唯一详细体验下位合同为准。PDW总索引/R4/七份专项规范只作为签收来源和历史追溯证据；原B0.10/B0.11结论保留历史效力，不再作为当前体验规范入口。
 2. **B1最终结果：** 阶段B总报告V1.1 §B1.1—B1.9及附录A，原38项稳定Mapping、当前工程事实、E-01—E-65证据索引、全部HOLD/DEFER/NOT_RUN/NOT_VERIFIED。B1起始HEAD至本轮B3起始HEAD的13个提交仅修改AGENTS、CURRENT、AUTHORITY_INDEX、progress和阶段B总报告，没有生产源码、测试、迁移、PDW或专业合同变化；故B1源码/数据库只读事实按其精确证据范围继承，不升级为运行PASS。
 3. **B2本轮最终结果：** 阶段B总报告V1.1 Blob `98234d03880b15cbcc71c5d3f66b1c8dc34adf3d`中的B2.1—B2.6；尤其B2.2.1原38项最终双轴裁决、B2.3跨面真源、B2.4 H-01—H-16/D-01—D-03、B2.5授权边界、B2.6自检。不得重裁B2已通过事项。
 4. **原B3施工图：** 唯一历史初版为本文件V1.0，原始Blob SHA `c1534f2f6202eaadb6afa6d862966efe730a2a76`；本轮从main实际读取Blob `9f2302c644d79124c417726b61ea0c660df5a10b`并在原文档上修订。原38项Mapping ID及施工图责任全部保留。
-5. **PDW设计输入：** 仅使用PDW唯一设计初稿交付包总索引V1.1、PDW-06 R4唯一全平台整合HTML及七份V1.1专项技术规范。不得依赖PDW-00—PDW-06历史过程文件，不修改任何PDW签收成果。
+5. **PDW来源输入：** 使用当前PDW交付包总索引V1.3、R4 HTML当前Blob及七份专项规范作为设计来源定位/追溯；现行执行输入必须读取MHKA-02及其唯一详细体验合同、MHKA-03—05及适用专业合同。不得依赖PDW-00—PDW-06历史过程文件，不修改任何PDW签收成果。
 6. **原B3-R历史问题：** 只继承仍有效且已归入B3的PDW03-H13证据边补强、PDW05 U-006样例语义校正等事项；不重启B3-R，不把其旧Owner待决状态覆盖本轮Owner正式回执。
 
 ### 0.2 分类、双轴裁决与施工状态
@@ -388,6 +388,20 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **失败/恢复/回滚：** 授权查询失败一律DENY；恢复后重新核验；撤权立即阻断后续请求；回滚不恢复跨Owner旧权限。
 - **HOLD/DEFER：** H-10保持HOLD，直至Owner-only/Grant/RLS/HTTP正反测试有真实回执。
 - **专业授权门：** 本轮不改helper、RLS、Grant、Session或数据库；后续需Security/EXP专业授权。
+
+### X-04｜EXP历史空间证据S1—S5（B-02）
+
+- **Mapping/最终裁决：** X-04；`NEW_ENGINEERING + ADD`；本轮新增Mapping。
+- **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4。
+- **专业合同：** MHKA-03 §12、DATA_CONTRACT §7、API_TOOL_CONTRACT、PERSISTENCE_BINDING_CONTRACT、SECURITY_ACCESS_CONTRACT。
+- **当前工程事实：** ExploreWorkbench空间视图只展示summary.visuals图像卡片；read-model-bridge仅提供影像/出处/许可/作者/时间身份和时间精度，未证明存在几何/配准控制依据/误差数据。
+- **目标行为：** 在现有EXP空间观察舞台中按证据支持程度选择S1全局配准、S2局部配准、S3锚点关联、S4解释性空间重建、S5原图叙事；五者是同一SpatialSurface的呈现子型，不新增导航/工作面/Agent/知识真源。
+- **施工处理：** KEEP现有EXP空间观察入口和合格影像/来源展示；ADD证据子型选择与来源/范围/精度/不确定性披露；只有存在对应SpatialEvidenceClaim和合法来源/权利/资格时才启用S1/S2/S3/S4；S5可在原图材料与版权许可充分时保留原图叙事。缺证据降级或UNKNOWN。
+- **数据/API/事件/权限：** 按DATA_CONTRACT §7逻辑语义读取claim/source@revision/claim_kind/method@version/valid_extent/control_basis/spatial_reference/accuracy_uncertainty/temporal_scope/epistemic_status/rights/qualification refs；物理字段和GIS服务未核前不得虚构。
+- **依赖与责任角色：** EXP/Knowledge/Data/API/Persistence/Security Owner；依赖真实L5空间材料、来源权利和证据主张。
+- **验收与回归：** 无控制依据不得S1；局部证据不得外推S2；无身份来源不得S3；无方法/不确定性不得S4；S5不得强制套合；撤权/修订失效后停止展示；R-04/R-05/R-12。
+- **HOLD/DEFER及解除条件：** H-18保持HOLD，直至真实数据/Schema/服务映射及适用证据闭合。
+- **专业授权门：** 本轮不新增GIS服务、Schema、坐标算法或数据库字段。
 
 ## 3.4 Studio研究与创作（S-01—S-04、M5-03）
 
@@ -1067,6 +1081,20 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 - **失败、恢复与回滚：** 授权查询异常DENY；撤权立即阻断；回滚不恢复跨Owner权限。
 - **HOLD/DEFER及解除条件：** H-10 HOLD。
 - **专业授权门：** 不改helper/RLS/Grant/Session；需Security/EXP授权。
+
+### X-04｜EXP历史空间证据S1—S5（B-02）
+
+- **Mapping/最终裁决：** X-04；`NEW_ENGINEERING + ADD`；本轮新增Mapping。
+- **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4。
+- **专业合同：** MHKA-03 §12、DATA_CONTRACT §7、API_TOOL_CONTRACT、PERSISTENCE_BINDING_CONTRACT、SECURITY_ACCESS_CONTRACT。
+- **当前工程事实：** ExploreWorkbench空间视图只展示summary.visuals图像卡片；read-model-bridge仅提供影像/出处/许可/作者/时间身份和时间精度，未证明存在几何/配准控制依据/误差数据。
+- **目标行为：** 在现有EXP空间观察舞台中按证据支持程度选择S1全局配准、S2局部配准、S3锚点关联、S4解释性空间重建、S5原图叙事；五者是同一SpatialSurface的呈现子型，不新增导航/工作面/Agent/知识真源。
+- **施工处理：** KEEP现有EXP空间观察入口和合格影像/来源展示；ADD证据子型选择与来源/范围/精度/不确定性披露；只有存在对应SpatialEvidenceClaim和合法来源/权利/资格时才启用S1/S2/S3/S4；S5可在原图材料与版权许可充分时保留原图叙事。缺证据降级或UNKNOWN。
+- **数据/API/事件/权限：** 按DATA_CONTRACT §7逻辑语义读取claim/source@revision/claim_kind/method@version/valid_extent/control_basis/spatial_reference/accuracy_uncertainty/temporal_scope/epistemic_status/rights/qualification refs；物理字段和GIS服务未核前不得虚构。
+- **依赖与责任角色：** EXP/Knowledge/Data/API/Persistence/Security Owner；依赖真实L5空间材料、来源权利和证据主张。
+- **验收与回归：** 无控制依据不得S1；局部证据不得外推S2；无身份来源不得S3；无方法/不确定性不得S4；S5不得强制套合；撤权/修订失效后停止展示；R-04/R-05/R-12。
+- **HOLD/DEFER及解除条件：** H-18保持HOLD，直至真实数据/Schema/服务映射及适用证据闭合。
+- **专业授权门：** 本轮不新增GIS服务、Schema、坐标算法或数据库字段。
 
 ### S-01｜Studio五阶段用户旅程与U0—U4决策关口
 
