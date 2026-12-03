@@ -1841,3 +1841,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **自检：** 38项ID数量/唯一性/逐项字段检查通过；HOLD/DEFER与Owner/专业授权门检查通过；B3文档、总报告、索引、CURRENT、AGENTS版本/SHA回读一致。B3自检PASS_WITH_LIMITATIONS；运行验证保持NOT_RUN/NOT_VERIFIED。
 - **下一任务：** B4｜批次、依赖与R-01—R-13回归整合，READY_FOR_START；本记录追加完成后回读main最终HEAD。B4不得启动阶段C或视为生产施工授权。
 
+
+
+## 2026-12-03｜MAB施工图正式定义、编制要求与验收标准建立
+
+- **任务范围：** 按Owner决定，在阶段B唯一成果总报告V1.1中建立《B3施工图定义、编制要求与验收标准》正式章节；PLAN V1.45仅增加必要引用；AUTHORITY_INDEX仅登记读取路线；progress记录本轮证据。未新增独立标准文件或工作阶段。
+- **起始main HEAD：** `2df95bcdcf548d683c7dd00b3a05972f80a15bbe`。仓库 `xiezuojie03-web/mohen-agent-2.0`，唯一分支main。
+- **起始权威输入：** PLAN V1.45 Blob `2883ba5d322cf73d7456c2d4148446c46c7fd799`；阶段B总报告V1.1 Blob `102a65d0f702a6cc533e611feda6bb693672d839`；AUTHORITY_INDEX Blob `695dcc52db691f6cefd1a387997f61e18d24bb58`；TASK_EXECUTION_PROTOCOL Blob `2fad741a4d465a086d997f2d2c88cd656d64a7ae`；AGENTS Blob `95b34530cebbdf87cffa52e861dc4641b528aea6`；阶段B成果治理标准 Blob `8e98511d83733c04df2c29ffeafb71764afa0673`。
+- **标准内容：** 明确“施工=代码实现；施工图=Owner与设计协作方共同形成、直接约束Codex等开发平台的完整开发依据”；明确PDW R4与七份专项成果、MHKA、专业合同和现有工程事实的职责关系；规定KEEP/ADAPT/REPLACE/ADD/DEFER继承裁决；明确产品体验、UI视觉、组件/响应式、交互状态、数据/API/事件/Agent/权限、工程落点、验收/回归、风险状态等施工图最低内容；规定开发平台不可自行改变的设计/合同事项、问题暂停与Owner裁决机制；建立七项施工图准出标准及NOT_RUN/NOT_VERIFIED边界。
+- **历史成果处理：** 标准发布不自动认定现有B3施工图符合或不符合，也不抹除既有B3历史交付/自检状态；后续须经Owner授权的B0—B3定点审查逐项对照并形成证据结论。标准不新增阶段、不改变B0—B5顺序、不授权代码施工或阶段C。
+- **文件更新：** 阶段B总报告V1.1新增标准章节并校正顶部阶段状态镜像；PLAN V1.45仅在B3条款增加标准引用；AUTHORITY_INDEX仅更新B3/B4读取路线；本progress追加本记录。CURRENT、AGENTS、PDW、MHKA、专业合同、B3施工图册及生产工程均未修改。
+- **提交：** 总报告 `2b2813dc3e425b119c2403be3632725e9bc868aa`；PLAN、AUTHORITY_INDEX及本progress后续提交以main回读结果为准。
+- **自检：** 核对标准章节存在且唯一；检查标准定义、内容维度、继承裁决、Codex边界、验收准出和运行验证边界；核对PLAN仅引用而不复制标准；核对AUTHORITY_INDEX仅导航；检查文件链接路径和状态表达。未执行B0—B3定点审查、未修改B3施工图册、未启动B4/B5、未启动任何代码施工、测试、部署或阶段C。
+- **下一步：** 标准文件完成后提交Owner确认；Owner确认标准后，再另行授权启动B0—B3定点完整性/继承性审查。不得因本次文档更新自动启动该审查或B4。
