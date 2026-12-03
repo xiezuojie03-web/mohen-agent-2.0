@@ -2122,3 +2122,9 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - B3 V1.4已补充该组件精确Blob、API-018接线目标、spatialEvidence字段、加载/空数据/401/503/缺失状态、影像与空间主张分离、geometryRenderable=false不渲染，以及UI集成验收步骤。该UI接线尚未实施/运行，明确保持NOT_RUN；不影响施工图设计深度准出。
 - B3施工图最终Blob SHA更新为d956768a029399144359f62a9a1cabd756c15cda；阶段B总报告最终Blob SHA更新为5ea0bd1deda7974a44977d5d2c05bdeed0e604fb；AUTHORITY_INDEX当前Blob SHA为d0646158b2e38e608bcbb8c49ab0c8daf352bbad。
 - B3七项结论保持全部PASS（系统支撑与工程可执行均限定基础范围）；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；B4 READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED。未扩大授权或实施范围。
+
+### B3历史状态清理与最终SHA再同步（2026-12-03）
+
+- B3 V1.4进一步将V1.1旧自检、V1.1历史停止点、V1.2五项PASS/两项PARTIAL及H2执行时点B3 PARTIAL明确标为历史状态；当前唯一结论仍为§10.9的B3_PASS。
+- B3施工图最新Blob SHA：13258f95e23a589c290a7ecbd6f017512e33e905；阶段B总报告最新Blob SHA：807ba77efe02fe6893cc834a89c1c1a060f39d5f；AUTHORITY_INDEX最新Blob SHA：b0dbf8f280c82811db16ac557abfc45bb60f992c。
+- 当前状态不变：H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；B3七项全部PASS（基础施工范围）；B4 READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED；B5/阶段C未启动。
