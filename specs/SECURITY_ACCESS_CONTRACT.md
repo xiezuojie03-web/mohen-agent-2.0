@@ -222,7 +222,7 @@ Studio写入时，对work_id路由guard之外，应对plan_id与work_id、Owner�
 
 ### K3精确修正｜通知直接归属字段及WATCH遗留主键
 
-已由云端目录只读确认`public.notifications`使用`user_ref text`，不是`owner_user_id`。API-022目标代码已直接复用原字段、对话仍由新`owner_user_id uuid`实现。`watch_sessions(work_id PRIMARY KEY)`无法支持用户/修订隔离，必须先变更主键与Owner/Revision字段，游客不使用共享表。所有改变都是Library设计，不是Supabase实际DDL。
+已由云端目录只读确认`public.notifications`使用`user_ref text`，不是`owner_user_id`。但当前main的API-022仍未以可信Session uid过滤user_ref；此前“目标代码已保存”的记录不准确，现撤销。`watch_sessions(work_id PRIMARY KEY)`无法支持用户/修订隔离，必须先变更主键与Owner/Revision字段，游客不使用共享表。所有目标改变都是设计合同，不是Supabase实际DDL。
 
 
 ## 12｜B0.3 Personal Space、产品等级与治理身份授权语义（2026-12-02）
@@ -268,3 +268,10 @@ NotificationCenter必须从可信Session解析当前Principal/Account，不接�
 ### 13.3 与个人数据授权和审计的边界
 
 普通账户通知不自动授予读取源业务对象的权限；点击通知进入对象时，目标服务仍须执行独立对象授权。个人数据通知/兴趣推断如涉及受托Agent读取或处理，另受PersonalDataGrant默认DENY及其data_scope/purpose/allowed_actions/expiry/revocation约束。通知已读回执不代表用户同意、批准作品、签发Gate或授予权限。相关真实API、Session失效、跨用户负测和RLS证据未执行时保持NOT_RUN/NOT_VERIFIED/HOLD。
+
+
+### 13.3｜API-022当前权限与云端策略证据（2026-12-03）
+
+Supabase项目\`mohen-cloud\`（ref \`fwrhxddcpkibsnmddcfl\`）当前处于ACTIVE_HEALTHY。只读目录核验结果：\`public.notifications\`有RLS但没有任何RLS Policy；anon、authenticated、service_role均有表级GRANT；表当前0行；\`user_ref\`为text NOT NULL DEFAULT 'public'。API-022路由仅做登录守卫，直接调用queryRows读取通知，SQL未加Owner过滤；queryRows的pg路径使用DATABASE_URL，部署运行角色尚未核实。当前既不能证明低权连接可正常读到本人通知，也不能证明特权连接不会跨账户读取。
+
+**H-17维持HOLD。** 不得因RLS已开启就判定安全；不得擅自新增Owner列或猜测字段。先确认运行连接身份，再由身份/安全/API/持久化Owner共同完成最小本人过滤、策略和生命周期设计，另获工程授权后才可实施及运行正负测试。此合同记录是安全证据，不授权本轮修改生产策略。
