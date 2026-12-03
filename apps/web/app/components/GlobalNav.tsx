@@ -43,10 +43,26 @@ export default function GlobalNav() {
   const refreshSession = useCallback(async () => {
     try {
       const response = await fetch("/api/session/me", { cache: "no-store" });
-      if (!response.ok) return;
+      if (!response.ok) {
+        userIdRef.current = null;
+        setNotifications([]);
+        setNotificationUnreadCount(0);
+        setNotificationStatus("error");
+        setOpenMenu((current) => current === "notify" ? "" : current);
+        return "unavailable" as const;
+      }
       const result = await response.json();
       const nextUser = result.authenticated ? result.user as SessionUser : null;
       const nextUserId = nextUser?.user_id ?? null;
+      if (!nextUser || !nextUserId) {
+        userIdRef.current = null;
+        setUser(null);
+        setNotifications([]);
+        setNotificationUnreadCount(0);
+        setNotificationStatus("idle");
+        setOpenMenu((current) => current === "notify" ? "" : current);
+        return "unauthenticated" as const;
+      }
       if (userIdRef.current !== nextUserId) {
         userIdRef.current = nextUserId;
         setNotifications([]);
@@ -55,8 +71,15 @@ export default function GlobalNav() {
         setOpenMenu((current) => current === "notify" ? "" : current);
       }
       setUser(nextUser);
+      return "authenticated" as const;
     } catch {
-      // Keep the current identity display; notification reads still fail closed server-side.
+      // If identity cannot be refreshed, discard private notification state rather than reuse it.
+      userIdRef.current = null;
+      setNotifications([]);
+      setNotificationUnreadCount(0);
+      setNotificationStatus("error");
+      setOpenMenu((current) => current === "notify" ? "" : current);
+      return "unavailable" as const;
     }
   }, []);
 
@@ -98,10 +121,10 @@ export default function GlobalNav() {
       setOpenMenu("");
       return;
     }
-    await refreshSession();
+    const sessionState = await refreshSession();
     setOpenMenu("notify");
-    if (!userIdRef.current) {
-      setNotificationStatus("auth_required");
+    if (sessionState !== "authenticated") {
+      setNotificationStatus(sessionState === "unauthenticated" ? "auth_required" : "error");
       setNotifications([]);
       setNotificationUnreadCount(0);
       return;

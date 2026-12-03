@@ -135,6 +135,7 @@ test('H-18 summary exposes missing real evidence without synthesizing records', 
   assert.deepEqual(result.claims, []);
   assert.equal(result.available, false);
   assert.ok(result.gaps.includes('NO_SPATIALLY_APPLICABLE_EVIDENCE'));
+  assert.equal(result.mapProjectionStatus, 'NOT_IMPLEMENTED');
 });
 
 test('migration isolates notifications and creates a traceable receipt event without backfill', () => {
@@ -158,4 +159,28 @@ test('migration links claims to real evidence but does not invent PostGIS or geo
   assert.match(migration, /'geometryRenderable', false/i);
   assert.doesNotMatch(migration, /CREATE EXTENSION[^;]*postgis/i);
   assert.doesNotMatch(migration, /INSERT INTO world\.historical_space_claims/i);
+});
+
+
+test('NotificationCenter HTTP surface binds a verified session and exposes no client-selected owner', () => {
+  const route = fs.readFileSync(
+    new URL('../../apps/web/app/api/notifications/route.ts', import.meta.url),
+    'utf8',
+  );
+  assert.match(route, /getSession\(\)/);
+  assert.match(route, /signDatabaseSessionToken\(session\)/);
+  assert.match(route, /createNotificationRepository/);
+  assert.match(route, /export async function PATCH/);
+  assert.match(route, /mark_all_read/);
+  assert.doesNotMatch(route, /input\.user_ref|input\.owner_user_id|input\.principal_id/);
+});
+
+test('EXP spatial route calls the app-runtime evidence repository and keeps the legacy summary separate', () => {
+  const route = fs.readFileSync(
+    new URL('../../apps/web/app/api/explore/spatial/route.ts', import.meta.url),
+    'utf8',
+  );
+  assert.match(route, /createHistoricalSpaceEvidenceRepository/);
+  assert.match(route, /signDatabaseSessionToken\(session\)/);
+  assert.match(route, /spatialEvidence/);
 });

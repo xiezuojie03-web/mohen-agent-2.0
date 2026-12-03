@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.48）；本轮PDW正式规范融合及B0—B3再核验的文档授权范围已完成；H-17/H-18的代码/云端Schema只读核验已完成但两个阻断未关闭，B3仍为PARTIAL，B4保持HOLD。下一步须另行授权解决通知本人隔离/生命周期与EXP空间证据数据/服务落点，不得启动B4。PDW有效设计已实质吸收进MHKA及专业合同，产品体验唯一上位权威为MHKA-02，唯一详细体验下位合同为`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`；PDW交付包仅保留为设计来源/历史证据，不再是现行规范权威。B0本轮再核验PASS，B1/B2为PASS_WITH_LIMITATIONS，B3为PARTIAL；H-17/H-18保持HOLD，B4为HOLD/NOT_STARTED，阶段C未授权。B3七项施工图标准见阶段B总报告V1.1及当前B3施工图V1.2，必须逐项以证据验收，不得预设通过。
+> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.49）；本轮PDW正式规范融合及B0—B3再核验的文档授权范围已完成；H-17/H-18的代码/云端Schema只读核验已完成但两个阻断未关闭，B3仍为PARTIAL，B4保持HOLD。Owner已于2026-12-03明确授权H1实施H-17/H-18必要工程修复；当前H1执行中，B3仍PARTIAL、B4保持HOLD，不得启动B4或阶段C。PDW有效设计已实质吸收进MHKA及专业合同，产品体验唯一上位权威为MHKA-02，唯一详细体验下位合同为`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`；PDW交付包仅保留为设计来源/历史证据，不再是现行规范权威。B0本轮再核验PASS，B1/B2为PASS_WITH_LIMITATIONS，B3为PARTIAL；H-17/H-18保持HOLD，B4为HOLD/NOT_STARTED，阶段C未授权。B3七项施工图标准见阶段B总报告V1.1及当前B3施工图V1.2，必须逐项以证据验收，不得预设通过。
 
 ## 1. 权威分工
 
@@ -22,7 +22,7 @@
 4. `tasks/implementation/MAB/AUTHORITY_INDEX.md`；
 5. `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md`。
 
-完成五份入口读取后，必须按AUTHORITY_INDEX中当前任务路线读取原始正式来源指定的完整章节和必要实体。任务未登记输入路线、来源缺失、SHA/版本变化尚未核清或权威相互冲突时，不得开始实质工作；先修复索引/权威文档并记录HOLD。
+完成五份入口读取后，必须按AUTHORITY_INDEX中当前任务路线读取原始正式来源指定的完整章节和必要实体。 工程执行工具/环境流程另须遵循 `.agents/skills/mohen-dev-continuation/SKILL.md`（canonical v0.2.1）及其 `references/task-tool-environment-map.json`；该Skill只规定执行方法，不取代本文件、MHKA或PLAN的权威。任务未登记输入路线、来源缺失、SHA/版本变化尚未核清或权威相互冲突时，不得开始实质工作；先修复索引/权威文档并记录HOLD。
 
 AGENTS、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL每次完整读取；CURRENT只读顶部摘要及当前活动阶段/任务状态块。其余全读/定向读规则、原型/代码实体核验方式及任务记录要求，以TASK_EXECUTION_PROTOCOL为准。progress只回查当前任务相关记录，不要求每次通读历史账本。
 

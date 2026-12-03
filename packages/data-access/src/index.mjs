@@ -279,7 +279,7 @@ export default {
 
 export { createImportedMaterialRepository } from './imported-material-repository.mjs';
 export { createNotificationRepository } from './notification-repository.mjs';
-export { createHistoricalSpaceEvidenceRepository } from './historical-space-evidence-repository.mjs';
+export { createHistoricalSpaceEvidenceRepository, classifyHistoricalSpaceEvidence, summarizeHistoricalSpaceEvidence } from './historical-space-evidence-repository.mjs';
 export { getNodePgPool } from './node-pg-client.mjs';
 export { createStudioAssetRepository } from './studio-asset-repository.mjs';
 // Shared trusted app transaction: SET LOCAL mohen_app_runtime, verify signed session.

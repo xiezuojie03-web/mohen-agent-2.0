@@ -83,6 +83,8 @@ export function summarizeHistoricalSpaceEvidence(value) {
     available: claims.length > 0,
     coverage,
     gaps,
+    geometryValidationStatus: 'NOT_IMPLEMENTED',
+    mapProjectionStatus: 'NOT_IMPLEMENTED',
     claims,
   };
 }
