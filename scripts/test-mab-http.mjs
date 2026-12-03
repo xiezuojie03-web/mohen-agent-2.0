@@ -53,6 +53,7 @@ try {
     '20261107210000_mab_m3_private_gate_candidate_submission.sql','20261107211000_mab_m3_local_owner_gate_signer.sql',
     '20261107220000_mab_m5_machine_rule_reviewer.sql','20261107230000_mab_m2_private_source_registration_source_revision.sql',
     '20261107240000_mab_m5_claim_revision_artifact_read_policy.sql','20261108110000_mab_m5_source_rights_actions.sql','20261203093956_h1_notifications_spatial_evidence.sql',
+    '20261203180000_h2_spatial_evidence_coverage_scope.sql',
     '20261109120000_mab_m5_artifact_content_revision.sql','20261110100000_mab_gate_audits_rls.sql',
     '20261110110000_mab_d00c_source_discovery_ledger.sql','20261110120000_mab_d00c4_remaining_stages.sql',
     '20261110150000_mab_d00c5_method_revalidation.sql','20261110160000_mab_d00_y04_original_provider_trace.sql',

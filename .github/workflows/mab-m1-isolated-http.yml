@@ -35,6 +35,7 @@ on:
       - "tests/e2e/mab-browser-request.ts"
       - "tests/e2e/private-original-http.spec.ts"
       - "tests/e2e/mab-m1-session-revocation.spec.ts"
+      - "tests/e2e/h1-notifications-spatial.spec.ts"
       - "apps/web/app/api/auth/**"
       - "apps/web/app/api/studio/**"
       - "apps/web/lib/auth/**"
