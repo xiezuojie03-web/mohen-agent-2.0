@@ -2167,3 +2167,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - AUTHORITY_INDEX新增稳定决策ID `MAB-B4-BATCH-01`，最终状态同步提交：`799b31d91af39f22616e400e30a17940431cfc53`；最终索引Blob SHA `0f9a9bc0772db838336cde088858c33915fa71a7`。当前阶段B状态、B4结果、唯一总报告SHA及B5下一任务已回读一致。
 - 对提交 `4164bbb483183c0664c925c2198c015e4bd4cc7f` 的main CI运行 `47112416897`：COMPLETED / SUCCESS。随后仅对AUTHORITY_INDEX的状态文字与报告Blob指针作最终校正，提交 `799b31d91af39f22616e400e30a17940431cfc53`；该最终校正提交未返回新的workflow run或combined status，因此**不宣称CI已在最终HEAD上重新运行**。
 - 最终校验：B4 PASS；B5 NOT_STARTED；阶段C NOT_AUTHORIZED。B3 V1.4未修改；C0—C6未启动；R-01—R-13未执行。
+
+
+## 2026-12-03｜B5阶段B整合、自检与Owner签署准备
+
+- **授权与边界：** Owner明确授权B5。仅执行B0—B4成果整体继承性、完整性、一致性、可交接性核查；未重做B0—B4，未启动H3/H4或阶段C；未修改B3施工图、B4批次/回归矩阵、生产代码/API/数据库/Schema/Migration/RLS/GRANT/权限/Agent Runtime/CI配置/部署。
+- **起始main HEAD：** 6b73bd56f8f94b8b60366fbc8de8eb970e91a1cc。启动前该HEAD的main CI运行47112719621为COMPLETED/SUCCESS；这只证明B5开始前HEAD的CI，不替代B5后新提交CI。
+- **强制入口：** 完整读取AGENTS（起始Blob 5376d3dfd4fb5d8cf9644d4ac9dd8bd866e35589）、PLAN V1.50（42baf3e719b05fe87a320be3c5312d612cee8de2）、AUTHORITY_INDEX（起始0f9a9bc0772db838336cde088858c33915fa71a7）、TASK_EXECUTION_PROTOCOL（2fad741a4d465a086d997f2d2c88cd656d64a7ae）、CURRENT（起始0e34b48a1f5747b933f7b080eea37bb6964ad114）。
+- **阶段成果输入：** B0.2专属报告V1.0（0b3648d1af69c78863795cb373e5971b57ab1b16）；阶段B唯一总报告V1.1（B5前da5c644a9cd5e48ab52495849fa29b7c212c9251）；B3唯一施工图册V1.4（13258f95e23a589c290a7ecbd6f017512e33e905）；B4成果见总报告§13。
+- **架构/合同输入：** MHKA-00—05、唯一体验下位合同、DATA/EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/AGENT_PRO/KALC/H1-H2-H3合同均从main回读，当前Blob SHA登记于总报告§B5.3。确认MHKA-02为产品体验上位权威、唯一详细体验下位合同受其授权；PDW只保留来源追溯身份。
+- **发现并修复：** 总报告§0.3仍显示B3 PARTIAL/B4 HOLD/B5等待B4；§1.1仍将PDW作为唯一UI/UX权威。AUTHORITY_INDEX仍引用B3 V1.2并保留H2时点“不得启动B5”的过期停止语句。已在B5范围内修复：总报告§0.3/§1.1及历史§14说明、AUTHORITY_INDEX B3版本路由/B5当前输入SHA/H2历史边界、CURRENT状态镜像、AGENTS仓库状态摘要。
+- **继承核查：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS（V1.4）；B4 PASS。未改变任何前序结论。
+- **Mapping/批次/回归核查：** B3 §9有40个唯一Mapping ID；B4 §13.2集合比对40/40，无缺失/额外ID；C0—C6七批次顺序完整；R-01—R-13共13项完整。B4未执行任何回归，B5也未执行R-01—R-13，全部按原状态保留NOT_RUN/NOT_VERIFIED/HOLD。
+- **未决状态：** H-01—H-16按B3 §5状态、责任和关闭条件继承；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；D-01—D-03 DEFER；C0环境/CI/Runner/凭据/费用/权利与W-04 rights/Storage保持NOT_VERIFIED/HOLD。上述事项均作为阶段C准入/特定高级能力条件保留，不被B5解除；不阻断阶段B交接基线提交Owner签署。
+- **B5五类/十项自检：** A权威完整性PASS；B继承完整性PASS；C工程映射完整性PASS；D状态与授权真实性PASS；E交付与治理完整性PASS；十项准出检查全部PASS。具体证据见阶段B总报告V1.1 §B5.8。
+- **B5结论：** B5_PASS / SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED。阶段B尚未OWNER_APPROVED，未写入STAGE_B_SIGNED；阶段C仍NOT_AUTHORIZED。
+- **文档变更：** 仅阶段B总报告V1.1、AUTHORITY_INDEX.md、CURRENT.md、AGENTS.md及本progress追加记录；PLAN V1.50、B3 V1.4、B0.2专属报告、所有生产代码/合同正文均未修改。
+- **前序同步提交：** 总报告6d705536201987360c8a91b766a960eabf1a56c2；AUTHORITY_INDEX 663470a83db2c7fa1c1930a8a460b1c35307ad77；CURRENT 59426329f44cc9a2ad07f87e95e245a76c5bf8c6；AGENTS c61e885525259e07c54cda26fd5578b893a3954a。
+- **本记录提交：** 本progress条目随本文件的main提交写入；最终提交SHA与B5后CI状态以提交后main回读为准。
