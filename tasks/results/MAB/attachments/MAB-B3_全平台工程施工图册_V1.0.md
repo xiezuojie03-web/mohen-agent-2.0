@@ -133,7 +133,7 @@
 | 文件 | 当前Blob SHA |
 |---|---|
 | `AGENTS.md` | `4834d6b3cf15aebcf7c60465da741e430691bd02` |
-| `OWNERSHIP_MAP.md` | `5532a40c1af330c9b7f8ac51a40ccfc4b8c6558e` |
+| `OWNERSHIP_MAP.md` | `39a1a1553158172ca4655590a439be3323b81d97` |
 | `tasks/implementation/MAB/PLAN.md` V1.48 | `250f59456ef640e91fe3ff5712652bae70b8a0d6` |
 | `tasks/implementation/MAB/AUTHORITY_INDEX.md` | 以main当前回读为准（避免本册与权威索引相互引用形成循环SHA） |
 | `CURRENT.md` | `505d6945c1cfa314b8c53d255ae6ba601c889cbc` |
