@@ -8,7 +8,7 @@
 
 ## 0.1｜现行UI权威引用缺口（阻断性说明）
 
-MHKA-02 §11明确引用`UI_五图前端施工规范_V1.0`，但截至2026-12-03，该精确文件名在GitHub `main`完整文件树中不存在；当前仓库尚未提供可核验的正式替代关系或Owner替代裁决。故该引用状态为`UNRESOLVED_REFERENCE / HOLD`。本目录中的M1第一批施工图、V0.9.1双组件规范、canonical图像和历史source各有有限用途，均不得擅自提升为该缺失文件的完整替代品。CEI-01的视觉规范和UI工程迭代交付包已归入`tasks/research/CEI-01/design-specs/`，只保留研究归档身份，不属于本目录，也不属于当前UI设计权威路径。
+MHKA-02 §11明确引用`UI_五图前端施工规范_V1.0`，但截至2026-12-03，该精确文件名在GitHub `main`完整文件树中不存在；当前仓库尚未提供可核验的正式替代关系或Owner替代裁决。故该引用状态为`UNRESOLVED_REFERENCE / HOLD`。本目录中的M1第一批施工图、V0.9.1双组件规范、canonical图像和历史source各有有限用途，均不得擅自提升为该缺失文件的完整替代品。`specs/requirements/u07-action-contracts.csv`是62模块/152动作的需求追溯账，不是视觉设计规范；`apps/web/app/five-ui.css`是工程实现样式，不是设计权威；历史M0/E1报告提及的U07 V4候选交付包不在当前main中。上述文件均不得替代缺失的五图视觉/施工规范。CEI-01的视觉规范和UI工程迭代交付包已归入`tasks/research/CEI-01/design-specs/`，只保留研究归档身份，不属于本目录，也不属于当前UI设计权威路径。
 
 ## 1. Authority 关系
 
