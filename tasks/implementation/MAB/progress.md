@@ -2158,3 +2158,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **自检：** PLAN V1.50 B4九项准出要求全部PASS；C0—C6、40项Mapping、R-01—R-13、状态/引用/路径完整。未调整PLAN，未修改B3。
 - **本轮未执行：** B5、阶段C、H3/H4、生产代码/API/数据库/Schema/Migration/RLS/GRANT/权限/Agent Runtime/CI配置/部署；未执行R-01—R-13任何新测试。
 - **下一步：** PLAN V1.50 §7.1要求进入B5｜阶段B整合、自检与Owner签署；本轮不启动B5。阶段BOwner签署前保持未签署，阶段C继续NOT_AUTHORIZED。
+
+
+### B4成果与状态同步回读（2026-12-03）
+
+- B4唯一总报告提交：`f275b45cada497910ebaa2c97f41149dcc3b47f6`；报告Blob SHA `da5c644a9cd5e48ab52495849fa29b7c212c9251`。
+- B4进度记录提交：`9b34f5c728e0f9cfb4338429ff0109c0507c0b71`；CURRENT状态同步提交：`2c0685ce600e74eb24a9009d8db9370e1c7b5ee5`；AGENTS状态同步提交：`7ea9d2fcd794e9f362c8489eee10721671eeca8d`。
+- AUTHORITY_INDEX新增稳定决策ID `MAB-B4-BATCH-01`，最终状态同步提交：`799b31d91af39f22616e400e30a17940431cfc53`；最终索引Blob SHA `0f9a9bc0772db838336cde088858c33915fa71a7`。当前阶段B状态、B4结果、唯一总报告SHA及B5下一任务已回读一致。
+- 对提交 `4164bbb483183c0664c925c2198c015e4bd4cc7f` 的main CI运行 `47112416897`：COMPLETED / SUCCESS。随后仅对AUTHORITY_INDEX的状态文字与报告Blob指针作最终校正，提交 `799b31d91af39f22616e400e30a17940431cfc53`；该最终校正提交未返回新的workflow run或combined status，因此**不宣称CI已在最终HEAD上重新运行**。
+- 最终校验：B4 PASS；B5 NOT_STARTED；阶段C NOT_AUTHORIZED。B3 V1.4未修改；C0—C6未启动；R-01—R-13未执行。
