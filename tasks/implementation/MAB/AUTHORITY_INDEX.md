@@ -31,8 +31,8 @@
 | MAB-B0.3-OWNER-APPROVAL-01 | Owner于2026-12-02正式批准B0.2差异矩阵与B01—B07、DE01、G01处理方向，并授权执行方专业判断B02—B07领域模型/事件/API/权限/持久化/跨合同映射；G02/G03逐项工程Mapping进入B1。仅授权设计/合同文档修订，不授权生产工程。 | B0.2专属报告V1.0末尾《B0.2 Owner正式审核回执与B0.3授权》 | B0.3、B1—B3 |
 | MAB-B0.3-OUTCOME-01 | B0.3历史批准的移动五项导航、ProductLevel、PersonalDataGrant、Receipt分层等继续有效；本轮新增MHKA-02下位体验合同、MHKA-03空间证据语义和API/SECURITY/PERSISTENCE/EXPERIENCE/AGENT合同增量。API-081/Schema/RLS及未验证运行能力继续HOLD。 | 阶段B总报告V1.1 §B0.11；本轮PDW实质融合报告V1.0 | B0—B3再核验及后续B4 |
 | MAB-B3-DRAFT-01 | 原B3施工图册V1.0为历史初版；原始Blob SHA c1534f2f6202eaadb6afa6d862966efe730a2a76，已由本轮B3在同一文档ID/路径上继承修订，不再作为当前最终施工图。 | 原B3施工图册V1.0历史Blob；PLAN V1.48 §7.1 B3 | 历史记录 |
-| MAB-B3-FINAL-01 | 原B3 V1.1施工图册及38项Mapping的初次准出结论保留为历史事实；本轮V1.2保留原38项并新增G-07/X-04共40项，七项标准5项PASS/2项PARTIAL，B3_PARTIAL、B4_HOLD。 | 本轮B3施工图V1.2 §9/§10.4；PDW实质融合报告V1.0；PLAN V1.48 | H-17/H-18关闭和后续B3准出 |
-| MAB-PDW-FUSION-01 | PDW有效设计要求已正式进入MHKA-02及其唯一详细体验下位合同，并按专业责任进入MHKA-03/05及EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同；PDW只保留历史来源身份；B0—B2再核验完成，B3因H-17/H-18为PARTIAL，B4保持HOLD。 | 本轮融合报告V1.0；MHKA-02 §14—§16；体验合同V1.0；B3施工图V1.2 | 当前任务、B3继续闭合、B4准入判断 |
+| MAB-B3-FINAL-01 | 原B3 V1.1初次准出仅作历史事实；本轮唯一施工图V1.4保留40项施工单元，七项标准全部PASS（系统支撑/工程可执行按基础范围验收）；H-17 PASS/CLOSED；H-18仍PARTIAL/BLOCKED_REAL_DATA但高级空间能力条件性开放；B3_PASS，B4待Owner启动确认。 | 本轮B3施工图V1.4 §3/§5/§9/§10.9；阶段B总报告V1.1 §10.9；PLAN V1.50 | B4准入判断、B5及阶段C交接 |
+| MAB-PDW-FUSION-01 | PDW有效设计要求已正式进入MHKA-02及其唯一详细体验下位合同，并按专业责任进入MHKA-03/05及EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同；PDW只保留历史来源身份；B0—B2再核验完成，B3最终准出PASS；H-18仍PARTIAL/BLOCKED_REAL_DATA，B4待Owner授权。 | 本轮融合报告V1.0；MHKA-02 §14—§16；体验合同V1.0；B3施工图V1.4 §10.9 | B4、B5及阶段C准入判断 |
 | MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
 | MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §3；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B0—B3 |
 
@@ -82,6 +82,8 @@
 
 ## 5. 阶段B唯一成果与任务输入路线
 
+**当前阶段B子阶段状态（2026-12-03）：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED；B5 NOT_STARTED。H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA。阶段C NOT_AUTHORIZED。
+
 **阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `5f7ccd012e02e6219bb68fb6aa90f3e958777876`。
 
 **B0.2唯一专属报告：** `tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md`（完整矩阵与差异方案；B0.2/B0.3必读，B0.3直接依据）。
@@ -89,7 +91,7 @@
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
 - 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `5f7ccd012e02e6219bb68fb6aa90f3e958777876`。
 - B0.2专属报告V1.0（56项矩阵、11项差异/待补证及逐项处理方案）：路径见上方；当前Blob SHA `0b3648d1af69c78863795cb373e5971b57ab1b16`（含Owner正式批准回执及B0.3差异处理结果索引）。
-- B3唯一施工图册V1.2：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `cd8d0a4f619a84ba0c01412a07eabfff0a9a037a`；原V1.1和38项初次准出仅作历史记录。
+- B3唯一施工图册V1.4：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `d1349ac2f8ccc301bf69559be9f1d7f60cd7b35f`；原V1.1及V1.2历史状态仅作形成时证据。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
 
@@ -127,9 +129,9 @@
 **本轮PDW正式规范融合与B0—B3再核验结果 / 当前工程阻断（PLAN V1.48）**
 - 唯一专项结果：`tasks/results/MAB/墨痕_PDW实质融合与B0-B3接续复核报告_20261203_V1.0.md`。
 - 已正式修订MHKA-00/02/03/05、体验下位合同、EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同、OWNERSHIP_MAP、experience-ui README、AGENTS、PLAN和本索引；PDW包不搬迁、不改写。
-- B0：PASS；B1：PASS_WITH_LIMITATIONS；B2：PASS_WITH_LIMITATIONS；B3：PARTIAL。原38项Mapping保留，新增G-07/B-01与X-04/B-02，B3图册V1.2共40项。
-- B3七项标准：产品设计完整PASS；新旧关系闭合PASS；系统支撑PARTIAL；工程任务可执行PARTIAL；视觉/行为可判定PASS；追溯/治理PASS；未决事项受控PASS。H-17/H-18源码及云端Schema只读核验已完成，证据见B3图册V1.2 §10.5、阶段B总报告V1.1 §10.1—10.5和专业合同补充章节。
-- H-17通知本人隔离/生命周期、H-18空间证据数据/服务支撑仍HOLD；本轮只读核验完成不等于工程阻断关闭；B4不得启动。具体云端事实与关闭条件见B3图册V1.2 §5/§10.4—§10.5、阶段B总报告V1.1 §10及API/SECURITY/PERSISTENCE合同。**本轮文档授权范围已完成；下一步须另行授权工程任务解决H-17/H-18并重新验收B3。**
+- B0：PASS；B1：PASS_WITH_LIMITATIONS；B2：PASS_WITH_LIMITATIONS；B3：PASS。唯一施工图V1.4保留40项施工单元，七项标准全部PASS；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA，基础能力可施工、高级空间能力条件性开放。
+- B3七项标准最终均PASS：系统支撑明确与工程任务可执行均按B3基础空间体验范围验收；S1—S4依赖真实数据/方法，S5依赖原图来源及使用权利，均设条件门。H-17证据见H2报告V1.0 §4—§6；H-18边界及实现证据见B3图册V1.4 §3/§9/§10.9、H2报告V1.0 §5—§10及相关专业合同。
+- H-17已PASS/CLOSED；H-18仍PARTIAL/BLOCKED_REAL_DATA，但只阻断高级空间能力启用，不阻断B3基础施工图准出。B4已满足PLAN准入条件但未启动，等待Owner明确授权。H-18真实数据、方法/几何与生产正向验证条件见B3图册V1.4 §10.9、H2报告V1.0 §5—§10及API/DATA/SECURITY/PERSISTENCE合同。
 
 **B4｜批次、依赖与回归整合**
 - **当前状态：** HOLD / NOT_STARTED。PDW正式规范融合及B0—B3文档再核验已完成；H-17/H-18只读代码/云端Schema审查完成但工程阻断未关闭，B3为PARTIAL（两项PARTIAL），不得启动B4。下一步需另行授权H-17/H-18工程闭合及B3复验。输入：本轮B3最终施工图册及阶段B总报告V1.1《B3施工图定义、编制要求与验收标准》审查结论；阶段B总报告V1.1 §10—§11的C0—C6批次建议和R-01—R-13回归范围。
