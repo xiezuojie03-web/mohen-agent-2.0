@@ -1513,7 +1513,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | 未修改生产工程、PDW、MHKA或专业合同 | PASS | 本轮只修改施工图册及阶段B/治理记录；未写生产代码/API/DB/RLS/Runtime/DLG/Gate/Registry/Runner/CI/部署 |
 | 报告、索引、版本、SHA和状态同步 | PASS | 阶段B总报告B3章节、AUTHORITY_INDEX、CURRENT、AGENTS已同步；progress将在最终main提交后追加本轮完整回执并回读核验 |
 
-**自检结论：** `B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`。自检限制不掩盖真实HOLD/NOT_RUN；本状态不构成生产施工授权。
+**V1.1历史自检结论：** `B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`。该结论仅适用于当时PDW设计基线及38项Mapping，不构成当前B3状态或生产施工授权。
 
 ### 10.2 V1.1历史限制（只读）
 
@@ -1527,7 +1527,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 ### 10.3 V1.1历史停止点与原始交付记录（只读）
 
-> 本节所述V1.1状态、B4_READY和“下一任务为B4”均为旧设计基线下的历史记录，已被本册V1.2及§10.4当前复核结论取代。当前B3为PARTIAL，B4为HOLD，不得按本节历史文字启动B4。
+> 本节所述V1.1状态、B4_READY和“下一任务为B4”均为旧设计基线下的历史记录，后续已由V1.2/V1.3及本册V1.4最终复核取代。当前B3为PASS，B4满足准入条件但仍须Owner明确授权；当前状态以§10.9为准，不得按本节历史文字推断已获B4启动授权。
 
 原V1.0停止点：`B3_INITIAL_COMPLETE / INITIAL_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / INHERITANCE_REVIEW_REQUIRED`，仅是历史初版状态。
 
@@ -1539,7 +1539,7 @@ B3正式准出后，下一任务为B4｜施工顺序、批次与回归依赖整�
 
 ### 10.4 本轮融合后B3七项标准再验收（历史基线；已由§10.9最终复核取代）
 
-| 七项准出标准 | 当前结论 | 证据/限制 |
+| 七项准出标准 | 当时结论（历史） | 证据/限制 |
 |---|---|---|
 | 1. 产品设计完整 | PASS | MHKA-02及其唯一详细体验合同已承载全平台和B-01/B-02体验要求 |
 | 2. 新旧设计关系闭合 | PASS | 原38项继承；PDW→MHKA/专业合同双向映射完成；新增G-07/X-04有明确裁决 |
@@ -1549,7 +1549,7 @@ B3正式准出后，下一任务为B4｜施工顺序、批次与回归依赖整�
 | 6. 追溯与文件治理完整 | PASS | PDW来源、MHKA、专业合同、Mapping、施工图和现行入口可追溯 |
 | 7. 未决事项真实受控 | PASS | H-17/H-18有责任、影响、关闭条件和禁止动作；原H-01—H-16/D-01—D-03继续保留 |
 
-**本轮自检结论：** `B3_PARTIAL / SEVEN_CRITERIA_RECHECK_PARTIAL / B4_HOLD / NON_AUTHORIZING`。七项中5项PASS、2项PARTIAL；B3不准出，B4不得启动。
+**V1.2历史自检结论（已由§10.9取代）：** `B3_PARTIAL / SEVEN_CRITERIA_RECHECK_PARTIAL / B4_HOLD / NON_AUTHORIZING`。当时七项中5项PASS、2项PARTIAL；该结论不再代表当前状态。
 
 **H-17｜B-01通知本人隔离与生命周期**
 - 事实：API-022仅有登录守卫，查询未见显式Principal/Owner过滤；通知产生源、未读/已读写入和账户切换清理未证明。
@@ -1621,7 +1621,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - H-18：H1服务实现完成，但真实主张/证据/空间适用数据均为空；H2只可先测空数据与拒绝伪造路径，正向测试BLOCKED。
 - 本节不改变B3总体判定：B3仍PARTIAL，B4仍HOLD，B5/阶段C未启动。
 
-## 10.8｜H2 H-17/H-18专项真实测试与闭合验证（2026-12-03）
+## 10.8｜H2 H-17/H-18专项真实测试与闭合验证（2026-12-03；H2时点历史状态，当前B3结论见§10.9）
 
 ### H-17｜NotificationCenter
 
@@ -1637,7 +1637,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 ### H2与B3判定
 
 - H2总体：PARTIAL；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA。
-- B3仍PARTIAL，未进行B3重新验收；H-17专项关闭不自动改变B3七项标准。
+- H2执行时点B3仍PARTIAL、尚未进行B3重新验收；该历史状态已由本册§10.9最终复核取代。H-17专项关闭不自动改变B3七项标准。
 - H3不具备准入条件；不启动H3/H4/B4/B5或阶段C。
 - 完整测试矩阵、命令、运行角色、数据性质、CI链接、生产数据快照及BLOCKED解除条件见`tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md`。
 
