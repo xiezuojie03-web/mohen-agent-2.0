@@ -1854,3 +1854,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **提交：** 总报告 `2b2813dc3e425b119c2403be3632725e9bc868aa`；PLAN、AUTHORITY_INDEX及本progress后续提交以main回读结果为准。
 - **自检：** 核对标准章节存在且唯一；检查标准定义、内容维度、继承裁决、Codex边界、验收准出和运行验证边界；核对PLAN仅引用而不复制标准；核对AUTHORITY_INDEX仅导航；检查文件链接路径和状态表达。未执行B0—B3定点审查、未修改B3施工图册、未启动B4/B5、未启动任何代码施工、测试、部署或阶段C。
 - **下一步：** 标准文件完成后提交Owner确认；Owner确认标准后，再另行授权启动B0—B3定点完整性/继承性审查。不得因本次文档更新自动启动该审查或B4。
+
+- **最终回读补充（2026-12-03）：** 阶段B总报告V1.1最终Blob SHA为 `d9a27c58c3a7099ae7c7a5c9bffb1e46fde613b2`；PLAN V1.45最终Blob SHA为 `b3e0f7764998f7850da765d295d0de3d3cd09ebf`；AUTHORITY_INDEX最终Blob SHA为 `6ea310bb80ee488febd06edb25cacc667c34080c`。四份文件均从main回读，标准章节唯一、引用与导航存在。
+- **范围内发现的既有状态不一致：** PLAN V1.45 §7.1 B3条款首行仍保留 `ISSUED_PENDING_REVIEW / WAITING_B0_B1_B2`，与阶段B总报告B3章节、AUTHORITY_INDEX §5及2026-12-03 B3完成记录中的 `B3_COMPLETE / B4_READY` 不一致。本轮按Owner限定仅在PLAN增加施工图标准引用，未擅自改写该历史状态字段；此项需在后续获授权的治理修订中定点校正，不影响本轮标准正文及其引用已写入的事实。
+- **本轮最终边界：** 施工图标准已建立并完成文档回读；B0—B3定点审查尚未启动，B4/B5及阶段C均未启动，任何代码施工均未启动。
