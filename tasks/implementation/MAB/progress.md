@@ -1952,3 +1952,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **功能与证据边界：** 搜索/通知均为本地模拟数据，不连接生产搜索索引、通知服务、数据库、Session/ACL或真实已读回执；真实浏览器、多视口、键盘、读屏、API/DB/RLS/Agent/Provider/HTTP/E2E均`NOT_RUN`。本轮未运行CI或部署。
 - **权威与范围边界：** 未修改PDW-00原签收入口、PDW-01至PDW-06其他专项规范、MHKA、专业合同、AGENTS、AUTHORITY_INDEX、PLAN、CURRENT及生产代码。仅完善PDW最终交付包，不构成U07现行UI权威身份/权威索引切换，也不授权生产施工。
 - **本轮文件提交序列：** R4增补 `4a5d405bcdc704ce24217cd2f2d8e5699adb5809`；全局规范 `3507b24e76961e436cfdf337baa7929f18c0ea43`；R4交互焦点修正 `d79b638bf07511f31f762d7ee77dbb51241da37b`；组件表修正 `12848769971dd228379900fd5d4d2b762d11292a`；自检报告增补/同步 `9aed2b8e9acf9e7f9faa6c06cbf32e504ef9413c`、`d0155e2523eb8ca0c9b99c2ac1e392e369ba8654`、`92192e94bfc46e2629425a3da5d11b3048665846`、`af2316c3f7eadd2a60681c8a5d9e86db997309cc`；总索引同步 `ebc7bfa3f3ca52ddb94995493285fd8510053820`、`f3232b9e7812d06eb3681c75904a8ddc5ca1c2ae`、`2dff6a693d420c079ce38e5803f1da7fb775a2f6`、`bfbbf328a414cc1ef3201b213a499b9960698525`。最终main HEAD以本条追加提交回读为准。
+
+## 2026-12-03｜历史UI研究成果价值盘点与PDW增量吸收核查
+
+- **任务范围：** 独立盘点ChatGPT资料库中与墨痕2.0有关的历史UI研究成果；以PDW唯一交付包、R4唯一整合HTML及U07 B-01吸收结果为现行对照；分类A/B/C/D并形成独立报告。未重新评审PDW完整性，未重做U07 96项差异核查。
+- **起始main HEAD：** `62df64abe0489293f3f52f196cdde80632379e52`；执行时仓库唯一正式分支为`main`。
+- **强制入口/基线读取：** AGENTS `d28fbed958b293ebc7c981ac1bed1d41a30285bd`；PLAN V1.45 `b3e0f7764998f7850da765d295d0de3d3cd09ebf`；AUTHORITY_INDEX `6db0f2d9f8c1ffe8652d1df56194f5ac2417d445`；TASK_EXECUTION_PROTOCOL `2fad741a4d465a086d997f2d2c88cd656d64a7ae`；CURRENT `ada0757f81d87aca220a249c81dcfbf918a31246`；UI目录README `e72304a404be94297edf875f1a20374d29d7c8b5`。另读取MHKA-02 §11/§13、PDW总索引V1.2、R4 HTML实体、全局底座规范V1.2、EXP规范V1.1、PDW交付包自检报告及U07历史价值提取报告。
+- **历史资料清点：** 早期UI档案21件（早期Agent体验5、V0.5—V0.9.1演进10、M1局部联动3、旧体验基线/反馈3）；阶段二现行入口11件；阶段二正式成果目录29件；阶段二过程/证据38件（其中26件为同一V0.5任务书历史副本）；另有UI反向审查V0.1/V0.2两份文件，归并为同一修订链。共盘点101个目录记录条目，其中63个非过程类记录、38个过程/证据记录；不将文件条目数等同独立UI方案数。按来源/责任关系归并为10组成果链。
+- **U07 B-01核验：** PDW唯一交付包总索引V1.2明确`B-01_ABSORBED`；R4已包含全局搜索/通知入口和本地演示交互；全局底座规范已补GlobalSearch/NotificationCenter责任。本轮不重复列为新增建议。
+- **价值分类结果：** A类包括双组件协作、用户控制布局、上下文/焦点保持、动态Surface、证据按需呈现、导演确认与作品修订边界等，均已由PDW吸收；C类包括固定五母题线性流程、旧三模式/固定Tab、旧导航和过时布局等，已被新设计替代；D类保留四种叙事呈现方式、旧视觉反馈协议、旧组件/导演案例作历史参考。
+- **唯一新增B类建议：** B-02「历史空间表达的五种证据约束型呈现方式」（全局配准、局部配准、锚点关联、空间重建、原图叙事）。当前EXP规范已定义SpatialSurface的geometry/precision/source/rights及精确/近似/历史图/UNKNOWN边界，但未将证据条件映射为上述五种可选视觉表达子型及各自失败退路。建议仅在EXP技术规范中小范围补充适用条件、必须提示、禁止误导和降级规则；不新增页面、Tab、组件、Agent、数据对象、API或Schema；R4保持不变。
+- **Owner边界：** B-02涉及已签收EXP专项规范，须Owner明确授权后才能修订。本轮不修改PDW R4、EXP规范、交付包总索引、其他PDW成果、MHKA、专业合同、PLAN、AGENTS、AUTHORITY_INDEX、CURRENT或生产工程；不启动代码/API/DB/RLS/Agent Runtime/CI/部署。
+- **唯一报告：** `tasks/results/PDW-HISTORY/PDW历史UI研究成果盘点与PDW增量吸收建议报告_V1.0.md`；Blob SHA `940659b8a7aef61603ab0ef8b27173d3667ceaa7`；报告创建提交 `d37b0579c2a8195ff7ba5058bab3f17b04d0d641`。已从main回读报告，确认正文、B-02结论、分类表、范围限制和未修改边界均存在。
+- **自检结论：** `PASS_WITH_SCOPE_LIMIT / ONE_B_RECOMMENDATION / NO_PDW_MODIFICATION`。目录清点和核心文件对照完成；未逐一全文复读全部历史文件，未重放所有阶段二原型/视频；Library索引不可证明覆盖全部历史对话和未索引附件。真实浏览器、GIS配准、生产API/DB/RLS/Agent运行均NOT_RUN。
+- **提交前progress Blob：** `aa6ce5b3863a699241176b81e9c7b1184ee60188`。本记录追加后回读main并以GitHub最新HEAD为最终状态。
