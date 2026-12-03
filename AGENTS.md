@@ -32,6 +32,7 @@ AGENTS、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL每次完整读取；CU
 |---|---|---|
 | 治理、Owner裁决 | `governance/mhka/MHKA-00_Governance_Charter.md` | 按索引指定事项读取原始裁决及承接条款 |
 | 核心价值与战略 | `governance/mhka/MHKA-01_Value_and_Strategy.md` | 按任务主题读取相关完整章节 |
+| UI/体验设计与施工材料 | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §11；`specs/experience-ui/README.md` | MHKA-02是上位体验权威；README仅为目录导航和范围登记。MHKA-02引用的`UI_五图前端施工规范_V1.0`在当前main未找到，状态为UNRESOLVED_REFERENCE/HOLD；不得用CEI-01归档或M1局部施工材料代替。 |
 | 人文产品、Studio/WATCH/EXP | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | 按Mapping/决策ID读取相关章节 |
 | 知识世界、资产、D/L/G | `governance/mhka/MHKA-03_Knowledge_World_and_Data_Architecture.md` | 按Mapping/合同读取相关章节 |
 | Agent、方法、Skill、混合AI | `governance/mhka/MHKA-04_Agent_and_Professional_Capabilities.md` | 按任务涉及能力读取相关章节 |
