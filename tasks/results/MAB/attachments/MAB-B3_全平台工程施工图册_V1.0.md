@@ -138,7 +138,7 @@
 | `tasks/implementation/MAB/AUTHORITY_INDEX.md` | 以main当前回读为准（避免本册与权威索引相互引用形成循环SHA） |
 | `CURRENT.md` | `505d6945c1cfa314b8c53d255ae6ba601c889cbc` |
 | `governance/mhka/MHKA-00_Governance_Charter.md` | `be31cdadb3233ed8d6a3c7fc4a0be39ccf0db3e7` |
-| `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | `0ddf569f9d38164d95401e6d9be3c67748fffa8d` |
+| `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | `a7ecadcfd2c5a7dc5bdab4365733f933eda926ab` |
 | `governance/mhka/MHKA-03_Knowledge_World_and_Data_Architecture.md` | `337647e00de9d1e7927eb130bc16e4465eb3d4b3` |
 | `governance/mhka/MHKA-05_Software_Engineering_and_Operations.md` | `c8b179659ff983a1bb0c4069dbfc4e61e246cb49` |
 | `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | `cb096f2affd53a99f8ce0c07334acae794c9638e` |
