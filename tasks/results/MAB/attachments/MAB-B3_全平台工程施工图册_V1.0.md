@@ -144,9 +144,9 @@
 | `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | `cb096f2affd53a99f8ce0c07334acae794c9638e` |
 | `specs/DATA_CONTRACT.md` | `58f3e6ebd420f4fd734203714976f0b1fc3600eb` |
 | `specs/EXPERIENCE_CONTRACT.md` | `16ecd7c54af27a2a7e38f7932927fce3cde540b7` |
-| `specs/API_TOOL_CONTRACT.md` | `41f3fb939b30bdaaab68f62609d896c9b379d4a2` |
-| `specs/SECURITY_ACCESS_CONTRACT.md` | `7861dd346780c15267f486d95b5ad071d36bd4b0` |
-| `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` | `7b4ac4de3db4f92bd0fbd84a462f5ba7fb8de57f` |
+| `specs/API_TOOL_CONTRACT.md` | `a6232ff697312481e611dbe1d38bff9ed03e6903` |
+| `specs/SECURITY_ACCESS_CONTRACT.md` | `4bfe71e39a49bef0ccf1841b6262b4dd4396eb4f` |
+| `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` | `e77dbb5f5bdad9d3b0b8ca9d63ce49dcef19dbb6` |
 | `specs/AGENT_CONTRACT.md` | `55acae846b894bedd1337c51e7bf698f04bb3610` |
 | `tasks/results/MAB/墨痕_PDW实质融合与B0-B3接续复核报告_20261203_V1.0.md` | `73e48f001738091fb77ad6b8e5a887a4328cbc7c` |
 
