@@ -48,7 +48,7 @@
 
 | 文件 | Blob SHA | 本轮用途 |
 |---|---|---|
-| `tasks/results/PDW-U07/PDW_U07_V4五图设计差异核对与权威交接审查报告_V1.0.md` | `8e7022ebb3eb6dea6a89396a59e0bffc8b2a79ed`（报告内记录的起始HEAD；本轮另从main回读文件） | 继承既有核对结论与E-001发现 |
+| `tasks/results/PDW-U07/PDW_U07_V4五图设计差异核对与权威交接审查报告_V1.0.md` | `e1dd1a7cade22ab224f1db704947eb66c9e0c76a` | 继承既有核对结论与E-001发现 |
 | `tasks/results/PDW-U07/PDW_U07_V4设计差异逐项裁决台账_V1.0.csv` | `9ebd990aedb715806ac94012287c166de56a196d` | 96行既有差异台账；不重建、不扩大 |
 | `tasks/results/PDW-U07/墨痕现行UI设计权威与历史归档索引_审查草案_V1.0.md` | `3efc7aca06315d9c9aaa66250a2eb67d4d7705f2` | 核实当前权威仍为U07 V4、索引草案未生效 |
 | `tasks/results/PDW-U07/PDW_U07_V4权威交接自检报告_V1.0.md` | `69098b4173d2797b351fff1e11ba9b5372f8e177` | 核实既有交接HOLD及未执行事项 |
