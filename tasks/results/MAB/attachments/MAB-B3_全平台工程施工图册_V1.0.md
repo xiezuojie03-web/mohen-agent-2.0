@@ -27,7 +27,7 @@
 
 1. **B0现行权威：** 融合后的MHKA-00—05及其授权专业合同；产品体验以MHKA-02及其唯一详细体验下位合同为准。PDW总索引/R4/七份专项规范只作为签收来源和历史追溯证据；原B0.10/B0.11结论保留历史效力，不再作为当前体验规范入口。
 2. **B1最终结果：** 阶段B总报告V1.1 §B1.1—B1.9及附录A，原38项稳定Mapping、当前工程事实、E-01—E-65证据索引、全部HOLD/DEFER/NOT_RUN/NOT_VERIFIED。B1起始HEAD至本轮B3起始HEAD的13个提交仅修改AGENTS、CURRENT、AUTHORITY_INDEX、progress和阶段B总报告，没有生产源码、测试、迁移、PDW或专业合同变化；故B1源码/数据库只读事实按其精确证据范围继承，不升级为运行PASS。
-3. **B2本轮最终结果：** 阶段B总报告V1.1 Blob `98234d03880b15cbcc71c5d3f66b1c8dc34adf3d`中的B2.1—B2.6；尤其B2.2.1原38项最终双轴裁决、B2.3跨面真源、B2.4 H-01—H-16/D-01—D-03、B2.5授权边界、B2.6自检。不得重裁B2已通过事项。
+3. **B2本轮最终结果：** 阶段B总报告V1.1 Blob 本轮融合复核章节（以阶段B总报告当前main版本为准）中的B2.1—B2.6；尤其B2.2.1原38项最终双轴裁决、B2.3跨面真源、B2.4 H-01—H-16/D-01—D-03、B2.5授权边界、B2.6自检。不得重裁B2已通过事项。
 4. **原B3施工图：** 唯一历史初版为本文件V1.0，原始Blob SHA `c1534f2f6202eaadb6afa6d862966efe730a2a76`；本轮从main实际读取Blob `9f2302c644d79124c417726b61ea0c660df5a10b`并在原文档上修订。原38项Mapping ID及施工图责任全部保留。
 5. **PDW来源输入：** 使用当前PDW交付包总索引V1.3、R4 HTML当前Blob及七份专项规范作为设计来源定位/追溯；现行执行输入必须读取MHKA-02及其唯一详细体验合同、MHKA-03—05及适用专业合同。不得依赖PDW-00—PDW-06历史过程文件，不修改任何PDW签收成果。
 6. **原B3-R历史问题：** 只继承仍有效且已归入B3的PDW03-H13证据边补强、PDW05 U-006样例语义校正等事项；不重启B3-R，不把其旧Owner待决状态覆盖本轮Owner正式回执。
@@ -36,7 +36,7 @@
 
 实施性质与工程处理动作严格分轴，禁止混写：
 
-| B2最终实施性质 | 数量 | B2最终工程处理动作 | 数量 |
+| 原38项B2历史实施性质 | 数量 | 原38项B2历史工程处理动作 | 数量 |
 |---|---:|---|---:|
 | UI_ONLY | 5 | KEEP | 5 |
 | ADAPT_EXTEND | 13 | ADAPT | 17 |
@@ -54,7 +54,7 @@
 - NOT_RUN：本轮没有实际执行。
 - NOT_VERIFIED：当前证据不足，不能推定通过。
 
-本轮B2最终分类不新增、不删除、不合并、不重编号任何Mapping。
+原38项B2分类统计不新增、不删除、不合并、不重编号任何原Mapping；本轮另新增G-07与X-04两项Mapping。
 
 **本轮新增分类裁决：** 原38项B2分类统计保持历史。新增G-07为ADAPT_EXTEND+ADAPT，X-04为NEW_ENGINEERING+ADD。当前40项合计：实施性质UI_ONLY 5、ADAPT_EXTEND 14、NEW_ENGINEERING 11、HOLD 10、DEFER 0；工程动作KEEP 5、ADAPT 18、REPLACE 3、ADD 13、DEFER 1。所有HOLD/DEFER均作为前置条件、禁止事项、待授权依赖或验收门进入施工图；不得将其转化为已授权施工指令。
 
@@ -158,21 +158,21 @@ B3施工图册自身Blob SHA、阶段B总报告Blob SHA和索引最终SHA在最�
 
 | 文件 | 当前Blob SHA |
 |---|---|
-| MHKA-00 Governance Charter | `d318d9b6bcfdd51cb49acd322269f0809bcb4aaa` |
+| MHKA-00 Governance Charter | `be31cdadb3233ed8d6a3c7fc4a0be39ccf0db3e7` |
 | MHKA-01 Value and Strategy | `2fe9641cdfb0d354300c2cc464e893ebddf21b74` |
-| MHKA-02 Humanistic Product and Experience（B0.3已修订） | `9aec1d5f9eaf1b4119071ca83bae417e7c9c6aaa` |
-| MHKA-03 Knowledge World and Data Architecture | `33444c93f6e95106a091fd07748a31c4ab36cada` |
+| MHKA-02 Humanistic Product and Experience（PDW融合后） | `0ddf569f9d38164d95401e6d9be3c67748fffa8d` |
+| MHKA-03 Knowledge World and Data Architecture（PDW融合后） | `337647e00de9d1e7927eb130bc16e4465eb3d4b3` |
 | MHKA-04 Agent and Professional Capabilities | `1adfc849a2643deea5bf4bbf6c76464808df9a83` |
-| MHKA-05 Software Engineering and Operations | `1c2d1c685ffcd308417423114e391c60f96e1138` |
+| MHKA-05 Software Engineering and Operations（PDW融合后） | `c8b179659ff983a1bb0c4069dbfc4e61e246cb49` |
 
 **B0.3八份现行专业合同：**
 
 | 合同简称 | 文件 | 当前Blob SHA | 本册主要适用范围 |
 |---|---|---|---|
-| EXPERIENCE | `specs/EXPERIENCE_CONTRACT.md` | `599b0572002ef2fae1344ed26f74c04a7f4d221c` | EXP八对象/事件、ContextEnvelope、TaskReceipt、双组件范围 |
-| SECURITY | `specs/SECURITY_ACCESS_CONTRACT.md` | `e0fb7f835c944f639060f7e236019e3f7316a989` | Principal/Account、ProductLevel、PersonalDataGrant、Reviewer/Operator与撤权 |
-| API | `specs/API_TOOL_CONTRACT.md` | `5c9410dd7a7886b300392c68ad7e267ac00c13f5` | Personal Space/EXP/Admin操作、Context传输、API-081目标合同 |
-| PERSISTENCE | `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` | `93cd1ae8a6b952cac5371d901f8293da69e5009b` | A—H个人对象、EXP/Admin/WATCH物理映射、历史孤儿隔离 |
+| EXPERIENCE | `specs/EXPERIENCE_CONTRACT.md` | `16ecd7c54af27a2a7e38f7932927fce3cde540b7` | EXP八对象/事件、ContextEnvelope、TaskReceipt、双组件范围 |
+| SECURITY | `specs/SECURITY_ACCESS_CONTRACT.md` | `7861dd346780c15267f486d95b5ad071d36bd4b0` | Principal/Account、ProductLevel、PersonalDataGrant、Reviewer/Operator与撤权 |
+| API | `specs/API_TOOL_CONTRACT.md` | `41f3fb939b30bdaaab68f62609d896c9b379d4a2` | Personal Space/EXP/Admin操作、Context传输、API-081目标合同 |
+| PERSISTENCE | `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` | `7b4ac4de3db4f92bd0fbd84a462f5ba7fb8de57f` | A—H个人对象、EXP/Admin/WATCH物理映射、历史孤儿隔离 |
 | AGENT | `specs/AGENT_CONTRACT.md` | `b1e135c383f428cd83394ecb6120e2761966f6cf` | 全局Agent Context Projection与工作面情境 |
 | AGENT_PRO | `specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md` | `1d7a3fdb46302a3c6607bc47ced424a6c1f347e3` | DelegationEnvelope、ExecutionReceipt、Checkpoint、63方法/19 Skill |
 | KALC | `specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md` | `ea96bd0c5519e2f2dd0470f67daf841489ea44d7` | 13类资产、WorkRevision、发布/消费与治理对象引用 |
