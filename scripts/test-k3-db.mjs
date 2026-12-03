@@ -127,7 +127,7 @@ try {
     apply('20261108110000_mab_m5_source_rights_actions.sql');
     // H1 follows M2 and the source-rights contract; its SECURITY DEFINER owner is the current BYPASSRLS migration executor.
     apply('20261203093956_h1_notifications_spatial_evidence.sql');
-    apply('20261203180000_h2_spatial_evidence_coverage_scope.sql');
+    apply('20261203104507_h2_spatial_evidence_coverage_scope.sql');
     apply('20261103143451_mab_m2_private_text_reading.sql');
     // C01 reader test must run after the actual Owner-scoped read view, and
     // after the corrective migration aligning read filters with stored receipts.
