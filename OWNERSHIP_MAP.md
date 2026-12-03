@@ -101,7 +101,7 @@ pipelines/data-production/run.mjs
 只放数据；不得承载正式 Contract。
 
 ## tasks/
-只放**未来要执行的任务**。过去 Phase A–G 的施工过程记录不进入正式项目树。
+只放受控任务入口及其必要证据。`tasks/research/CEI-01/`是CEI-01研究成果归档区，包含历史设计规格、原型和证据；其中原标注“现行”的CEI UI文件仅保留历史研究身份，不构成当前UI设计权威或施工输入。CEI UI归档不得放在`tasks/implementation/`下伪装成当前工程实施规范。过去 Phase A–G 的施工过程记录不进入正式项目树。
 
 ## tests/
 合同与行为测试。
