@@ -3,24 +3,27 @@
 更新时间：2026-12-03（UTC+8）
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
-当前施工计划：tasks/implementation/MAB/PLAN.md V1.49（本轮不修改PLAN）
-当前阶段：MAB阶段B｜H2专项测试已执行，结论PARTIAL
+当前施工计划：tasks/implementation/MAB/PLAN.md V1.50
+当前阶段：MAB阶段B｜B3最终准出复核完成，等待Owner决定是否启动B4
 
 ## 1. 当前授权与状态
 
-Owner已明确授权H2仅处理H-17/H-18专项真实测试、直接缺陷修复和必要证据同步。本轮未启动H3、H4、B3重新验收、B4、B5或阶段C。
+本轮Owner授权范围为B3施工图册定点修订与最终准出复核。已完成H-17证据继承、H-18边界裁决、唯一施工图V1.4修订、七项标准验收及必要状态同步。未启动B4/B5/H3/H4或阶段C。
 
 | 工作项 | 当前状态 | 说明 |
 |---|---|---|
-| H1工程实施 | COMPLETE | H1报告V1.0已签发；H1代码和Migration存在于main |
-| H-17通知身份隔离与生命周期 | PASS / CLOSED | 两个真实注册测试账户、实际Session、Receipt触发、GET/PATCH、双向越权拒绝、幂等、已读生命周期、GlobalNav切换与失效账户401均通过隔离PG17/HTTP/Chromium测试 |
-| H-18历史空间证据服务 | PARTIAL / BLOCKED_REAL_DATA | 认证API、空数据、隔离Fixture、证据关系语义和运行角色权限验证通过；生产真实主张0、关联0、空间适用证据0，PostGIS未安装 |
+| H1工程实施 | COMPLETE | H1报告V1.0及代码/Migration存在于main |
+| H-17通知身份隔离与生命周期 | PASS / CLOSED | H2证据完整继承；不重复测试 |
+| H-18历史空间证据服务 | PARTIAL / BLOCKED_REAL_DATA | 受控服务、空数据、隔离Fixture、权限与topic-scoped统计通过；生产真实主张0、关联0、空间适用证据0，PostGIS未安装 |
 | H2总体 | PARTIAL | H-17闭合；H-18真实数据正向验收未满足条件 |
-| H3跨系统回归 | NOT_READY / NOT_AUTHORIZED | H-18未闭合，B3仍PARTIAL；不得启动 |
-| B3 | PARTIAL（未变化） | H-17专项关闭不等于B3七项标准全部通过；本轮未进行B3重新验收 |
-| B4 | HOLD / NOT_STARTED | 不启动 |
-| B5 | NOT_STARTED | 不启动 |
-| 阶段C | NOT_AUTHORIZED | 不启动 |
+| B0 | PASS | 本轮融合后再核验通过 |
+| B1 | PASS_WITH_LIMITATIONS | 原38项继承并增量Mapping，总计40项 |
+| B2 | PASS_WITH_LIMITATIONS | 双轴分类与授权边界已核验 |
+| B3 | PASS | 施工图V1.4；七项标准全部PASS（基础工程范围；高级空间能力条件性开放） |
+| B4 | READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED | PLAN规定的B3准入条件已满足；等待Owner明确启动授权 |
+| H3跨系统回归 | NOT_READY / NOT_AUTHORIZED | H-18真实数据正向验收未完成；不得启动 |
+| B5 | NOT_STARTED | B4尚未启动 |
+| 阶段C | NOT_AUTHORIZED | B5及Owner独立授权尚未完成 |
 
 ## 2. H2工程与CI基线
 
@@ -52,16 +55,17 @@ Supabase项目 `fwrhxddcpkibsnmddcfl` 已应用H1与H2 Migration。H2只修正�
 - 应用角色不能直接SELECT `world.historical_space_claim_evidence`，但可EXECUTE `world.read_historical_space_evidence(text)`。
 - H2 Migration已在生产登记；函数所有者为postgres；生产数据计数与Migration前一致。
 
-## 4. 未完成事项与准入边界
+## 4. B3最终准出证据
 
-1. H-18真实数据正向验收BLOCKED：必须先具备真实历史空间主张、真实证据关联、来源及版本、原始定位、来源权利、空间适用性和不确定性资料；不得以Fixture或推断补造生产数据。
-2. PostGIS未安装；真实数据到位后，仍需独立评估空间扩展、坐标参考、几何验证和地图投影需求，不得把文字位置转为坐标。
-3. Vercel生产托管浏览器测试NOT_RUN：H2测试在隔离Next.js/PG17/Chromium环境完成；本轮未触发生产部署。
-4. 当前会话只有GitHub远端仓库工具，没有本地checkout；本地工作树状态NOT_VERIFIABLE。远端main提交SHA可核验。
-5. 另有5张无RLS表的Supabase安全顾问告警，已作为独立风险记录；本轮未修改其权限。
+- 唯一施工图册：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，内容版本V1.4。
+- 阶段B唯一总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md` §10.9。
+- H-17：PASS/CLOSED；H2隔离PG17/HTTP/Chromium真实双账户证据继承，不重复测试。
+- H-18：PARTIAL/BLOCKED_REAL_DATA；只阻断依赖真实空间数据/几何方法的高级能力启用，不阻断基础空间观察/空态/受控读取/缺失信息披露/未验证几何不渲染。
+- 七项标准：产品设计、设计关系、系统支撑（基础范围）、工程可执行（基础范围）、视觉行为、追溯治理、未决事项受控，全部PASS。
+- H-18条件性责任：真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/有效范围/控制依据/坐标参考/精度/不确定性及生产正向验证；PostGIS/几何验证/地图投影另行评估。禁止补造坐标/控制点/精度/历史边界、强制套合或擅自安装PostGIS/回填生产数据。
 
 ## 5. 下一步边界
 
-下一步不是H3。先解决H-18真实历史空间数据及其来源、权利和数据责任问题；真实数据与必要空间能力条件满足后，再对H-18进行生产数据正向验证。只有H-18闭合且Owner另行授权，才可评估H3。
+B3已通过，B4满足PLAN §7.1准入条件，但本轮未启动B4。**当前唯一下一步是等待Owner明确决定是否启动B4｜施工顺序、批次与回归依赖整合。** 不启动B5、H3/H4或阶段C；阶段C仍须B5完成、Owner签署阶段B并另获独立授权。
 
-**H2结论：PARTIAL。H-17：PASS/CLOSED。H-18：PARTIAL/BLOCKED_REAL_DATA。B3：PARTIAL（未变化）。H3：NOT_READY。**
+**当前结论：B3 PASS；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；H2 PARTIAL；B4 READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED；阶段C NOT_AUTHORIZED。**
