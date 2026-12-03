@@ -1,6 +1,6 @@
 # 墨痕 PDW唯一设计初稿交付包｜全面自检与独立工程衔接验证报告 V1.1
 
-- **结论：** `SELF_CHECK_PASS_WITH_BOUNDARIES`
+- **结论：** `SELF_CHECK_PASS_WITH_BOUNDARIES / B-01_ABSORBED`
 - **起始main HEAD：** `d7ca318d272311c96dd613fbaede7bbf4250d603`
 - **稳定入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`（正文内容V1.2）
 - **唯一R4 HTML Blob：** `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`（Git移动，内容未修改）
