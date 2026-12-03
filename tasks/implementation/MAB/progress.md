@@ -1877,3 +1877,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **准出建议：** B3原有历史状态B3_COMPLETE/B4_READY保持不变；本轮新增质量标准下的独立审查结论为PARTIAL。建议Owner审核并授权最小回补，修订原唯一施工图后复审，再决定全平台B4。B4仍按PLAN为READY_FOR_START，但本轮不建议直接启动全平台批次整合。
 - **停止点：** 审查完成，等待Owner审核和下一步授权。运行测试继续NOT_RUN/NOT_VERIFIED；阶段C仍NOT_AUTHORIZED。
 
+
+
+## 2026-12-03｜UI设计权威指向纠偏与CEI文件归档迁移
+
+- **任务边界：** 仅处理UI设计权威指向、误导性CEI文件归属及错误审查结论的作废标识；不修改PLAN，不启动B0—B3回补、B4/B5、阶段C或任何代码施工。
+- **发现：** `MHKA-02 §11`引用的`UI_五图前端施工规范_V1.0`在当前main完整文件树中未找到；`specs/experience-ui/README.md`此前将M1第一批材料过宽标为第三代CURRENT施工依据；CEI视觉规范与CEI UI交付包位于`tasks/implementation/CEI-UI-ITERATION/`且文件名/正文标注“现行/施工输入”，容易被误认为当前UI权威。
+- **文件归档：** 两份CEI文件已迁至`tasks/research/CEI-01/design-specs/`，重命名为`CEI_公众体验与个人空间视觉设计规范_V1.0_历史研究归档.md`和`CEI_UI工程迭代交付包_历史研究归档.md`；原`tasks/implementation/CEI-UI-ITERATION/`文件已删除。保留内容并加归档声明，明确非当前MHKA UI权威、非工程施工输入、非实施授权。
+- **权威指向修复：** 更新`specs/experience-ui/README.md`，将M1第一批施工图限定为局部材料，明确五图规范引用缺失和替代件未确认；更新MHKA-02 §11状态说明、AGENTS与AUTHORITY_INDEX强制导航，明确CEI归档不具权威效力。
+- **历史审查隔离：** 原B0—B3审查附件及阶段B总报告新增作废声明；其CEI身份判断、差异矩阵、38项就绪分类、回补建议和B4建议不得再被使用。
+- **未处理事项：** 原`UI_五图前端施工规范_V1.0`原件/正式替代件尚未定位；此状态保留为`UNRESOLVED_REFERENCE / HOLD`，不得以CEI或M1局部材料填补。后续若要闭合，必须先找到原件或取得Owner正式替代裁决。
+- **执行边界：** 未修改PDW签收成果、B0/B1/B2/B3正式施工成果、PLAN、生产代码、数据库、API、权限、Agent Runtime、CI或部署。
