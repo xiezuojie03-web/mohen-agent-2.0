@@ -24,7 +24,7 @@ for(const filename of names){
 }
 // Check the actual authority/role semantics, not legacy platform names.
 if(!router.includes('MHKA-00—05') || !authority.includes('MHKA-00—05') ||
-   !protocol.includes('工具只是执行载体') || !protocol.includes('不得并发写main'))errors.push('NO_CROSS_TOOL_AUTHORITY');
+   !protocol.includes('工具只是执行载体') || !protocol.includes('未经受控交接不得并发写main'))errors.push('NO_CROSS_TOOL_AUTHORITY');
 if(!map.includes('M8 只负责运行激活与旧代际退役') ||
    !plan.includes('M8｜生产授权启用、旧运行代际退役与交接'))errors.push('NO_M8_RUNTIME_BOUNDARY');
 if(/\|\s*C[0-4]宪法\s*\|/u.test(router)||router.includes('冲突依C0/C1'))errors.push('OLD_C_AUTHORITY_IN_ROUTER');
