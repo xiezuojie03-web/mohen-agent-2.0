@@ -8,7 +8,7 @@
 
 ## 0.1｜现行UI权威引用缺口（阻断性说明）
 
-MHKA-02 §11明确引用`UI_五图前端施工规范_V1.0`，但截至2026-12-03，该精确文件名在GitHub `main`完整文件树中不存在；当前仓库尚未提供可核验的正式替代关系或Owner替代裁决。故该引用状态为`UNRESOLVED_REFERENCE / HOLD`。本目录中的M1第一批施工图、V0.9.1双组件规范、canonical图像和历史source各有有限用途，均不得擅自提升为该缺失文件的完整替代品。`specs/requirements/u07-action-contracts.csv`是62模块/152动作的需求追溯账，不是视觉设计规范；`apps/web/app/five-ui.css`是工程实现样式，不是设计权威；历史M0/E1报告提及的U07 V4候选交付包不在当前main中。上述文件均不得替代缺失的五图视觉/施工规范。CEI-01的视觉规范和UI工程迭代交付包已归入`tasks/research/CEI-01/design-specs/`，只保留研究归档身份，不属于本目录，也不属于当前UI设计权威路径。
+**五图UI规范原件已在ChatGPT资料库定位，但尚未写入GitHub main。**唯一已确认来源为`/墨痕/数据生产与人文体验融合_专项/05_五图技术反推与工程交付_现行/U07_唯一工程交付候选_20261028/墨痕_五图技术设计_U07_唯一工程设计交付候选_V4_全功能最终收口_20261028.zip`，SHA-256=`32a39e1c0acaebc93a913b9a05e793bd976a16539f2e4a5575bf12c83e046915`。其包内`01_五图与任务权威/`包含F01—F05原图及V4版`UI_五图前端施工规范_V1.0.md/json`；包内清单逐项SHA校验一致。**当前状态应记为`SOURCE_FOUND_IN_LIBRARY / REPO_COPY_MISSING / RESTORE_REQUIRED`，不是“来源未找到”。**单独存放在资料库的同名MD/JSON并非V4包内字节版本：独立MD缺少V4末尾30项补充说明，禁止拿它替代V4包内版本。按Owner本轮确认，五图原图+该V4施工规范是唯一UI视觉/施工设计权威；M1局部施工图、V0.9.1双组件规范、canonical图像、历史source、U07动作CSV及`five-ui.css`均不是并列UI设计权威。CEI-01文件仅为研究归档，不属于当前UI设计权威路径。
 
 ## 1. Authority 关系
 
