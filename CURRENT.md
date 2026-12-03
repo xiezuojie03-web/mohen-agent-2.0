@@ -7,10 +7,11 @@
 - **唯一施工计划：** [MAB PLAN V1.45](tasks/implementation/MAB/PLAN.md)，施工顺序、范围、依赖、准入/准出及验收均以PLAN为准。
 - **权威来源与任务输入导航：** [AUTHORITY_INDEX](tasks/implementation/MAB/AUTHORITY_INDEX.md)。
 - **任务读取、执行与证据标准：** [TASK_EXECUTION_PROTOCOL](tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md)。
-- **阶段B阶段级总报告：** [阶段B总报告V1.1](tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md)，只承载阶段摘要、状态与成果导航；当前Blob SHA `102a65d0f702a6cc533e611feda6bb693672d839`。
+- **阶段B阶段级总报告：** [阶段B总报告V1.1](tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md)，只承载阶段摘要、状态与成果导航；当前Blob SHA `b151ac626cb28bc612961d43fce55f6645c9b803`。
 - **B0.2唯一专属报告：** [B0.2双向核查与差异解决方案报告V1.0](tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md)，完整承载56项矩阵、11项差异/待补证、处理方案和Owner审核事项，是B0.3直接执行依据。
 - **PDW唯一设计初稿交付包：** [总索引与使用说明V1.1](tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md)；唯一R4 HTML实体已Git移动纳入包内（Blob不变），七份V1.1技术规范及全面自检报告均已登记；结论SELF_CHECK_PASS_WITH_BOUNDARIES。
 - **原B3-R实质性审查矩阵：** [历史审查矩阵V1.0](tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md)；仅作历史证据，已核实且归入施工图的PDW03-H13、PDW05 U-006由B3实际承接；不再作为独立阶段或当前下一任务。
+- **B0—B3施工图标准定点审查：** [审查附件V1.0](tasks/results/MAB/attachments/MAB-B0-B3_施工图标准符合性与成果完整性定点审查附件_V1.0.md)，Blob SHA `9710010934617c344376f3d43aa6fa8c38b05666`；结论PARTIAL，38项中READY 0、PARTIAL 14、NOT_READY 24，七项准出标准均PARTIAL。当前等待Owner审核和最小回补授权。
 - **原B3-R基础核验附件：** [历史基础核验V1.0](tasks/results/MAB/attachments/MAB-B3R_STEP1_B0_设计权威基线继承性复核_V1.0.md)；仅证明基础身份/版本/层级及证据可追溯性核验。
 - **过程与历史证据：** [progress.md](tasks/implementation/MAB/progress.md)，仅按需回查相关任务记录。
 
@@ -35,7 +36,7 @@
 
 ## 3. 当前唯一下一动作
 
-**B3已按PLAN V1.45完成跨层最终一致性复核与原38项施工图册继承修订，执行方自检通过并准出；当前唯一下一任务为B4｜批次、依赖与回归整合。**
+**当前唯一下一动作：Owner审核B0—B3施工图标准符合性审查结论，并决定是否授权最小回补。** B4仍按PLAN V1.45记为READY_FOR_START，但本次独立审查未确认全平台施工图达到Codex直接开发标准；在Owner审核及后续回补/复审前，不启动全平台B4。此为审查建议，不修改PLAN或原B3阶段状态。
 
 - B3唯一成果：原路径施工图册内容版本V1.1；38/38 Mapping保留；每项已补齐设计来源、专业合同、工程事实、双轴裁决、数据/API/事件/权限、依赖责任、验收回归、失败恢复回滚、HOLD/DEFER解除条件和专业授权门。
 - B3跨层修订重点：G-02 HOME六视角/27项数据/L5/G5接入；G-03五项移动导航和账户/页尾；G-04/G-05唯一Host及Receipt层级；PDW03-H13逐边证据门；PDW05 U-006等级样例映射；Admin治理对象；PersonalDataGrant唯一真源；WATCH/API-081/Schema/RLS/历史孤儿；M5唯一D/L/G/Registry/Runner及双主体Agent边界。
