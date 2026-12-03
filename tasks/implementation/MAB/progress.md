@@ -1858,3 +1858,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **最终回读补充（2026-12-03）：** 阶段B总报告V1.1最终Blob SHA为 `d9a27c58c3a7099ae7c7a5c9bffb1e46fde613b2`；PLAN V1.45最终Blob SHA为 `b3e0f7764998f7850da765d295d0de3d3cd09ebf`；AUTHORITY_INDEX最终Blob SHA为 `6ea310bb80ee488febd06edb25cacc667c34080c`。四份文件均从main回读，标准章节唯一、引用与导航存在。
 - **范围内发现的既有状态不一致：** PLAN V1.45 §7.1 B3条款首行仍保留 `ISSUED_PENDING_REVIEW / WAITING_B0_B1_B2`，与阶段B总报告B3章节、AUTHORITY_INDEX §5及2026-12-03 B3完成记录中的 `B3_COMPLETE / B4_READY` 不一致。本轮按Owner限定仅在PLAN增加施工图标准引用，未擅自改写该历史状态字段；此项需在后续获授权的治理修订中定点校正，不影响本轮标准正文及其引用已写入的事实。
 - **本轮最终边界：** 施工图标准已建立并完成文档回读；B0—B3定点审查尚未启动，B4/B5及阶段C均未启动，任何代码施工均未启动。
+
+## 2026-12-03｜MAB阶段B B0—B3施工图标准符合性与成果完整性定点审查完成
+
+- **任务身份：** Owner授权的B0—B3既有成果定点审查；依据阶段B总报告V1.1《B3施工图定义、编制要求与验收标准》。不是新阶段，不修改PLAN顺序，不重做PDW/B0/B1/B2/B3。
+- **审查起始main HEAD：** `9a3391f218d6e726865753fc557761e2b8d587dd`。仓库 `xiezuojie03-web/mohen-agent-2.0`，唯一分支main。
+- **强制入口：** 读取AGENTS.md、PLAN V1.45、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL、progress.md、CURRENT及阶段B唯一总报告V1.1；完整读取B3施工图定义/编制要求/七项验收标准。
+- **审查输入：** B0.10/B0.11及B0.2专属报告；B1.1—B1.9和原38项Mapping；B2.1—B2.6及HOLD/DEFER；B3唯一施工图册V1.1；PDW-06 R4唯一整合HTML；PDW-00—PDW-06七份V1.1专项技术规范；CEI视觉规范V1.0及CEI UI工程迭代交付包；相关MHKA/专业合同边界。
+- **原有UI规范发现：** CEI视觉规范V1.0仍标记DESIGN_STANDARD_READY，CEI UI交付包仍列为视觉施工输入，但未进入AUTHORITY_INDEX及B0.10权威基线。CEI与PDW在全局Token、导航顺序、Personal Space六区/五区等方面存在需正式继承裁决的差异；CEI明确不负责Studio/Admin内部布局。此项由B0补齐权威身份及继承关系，B2裁决，B3落实。
+- **R4静态核验：** 唯一R4 HTML包含六工作面及全局Agent区域；12个style块、约177,969 CSS字符、59条media query、17个宽度阈值并含Reduced Motion规则。静态源码不能代替真实浏览器/多视口/键盘/读屏运行验收。
+- **Codex就绪结论：** 38项稳定Mapping全部覆盖；READY 0、PARTIAL 14、NOT_READY 24。七项施工图准出条件全部PARTIAL。部分导航/舞台/空态/只读呈现可拆成受限UI-only子任务，但须在施工图中补精确R4区域、组件、文件落点、验收和授权范围。
+- **主要缺口：** 原CEI规范未登记为旧设计依据；页面级布局/组件输入输出/状态/响应式/无障碍规则未全部转成可定位施工卡；真实数据/API/权限/Agent/跨面服务仍有HOLD/NOT_VERIFIED，不能由Codex推断。
+- **回补责任：** B0登记CEI及新旧权威关系；B1扩展原38项Mapping的细粒度UI需求覆盖；B2逐项裁决KEEP/ADAPT/REPLACE/ADD/DEFER并关联HOLD；B3在原唯一施工图册中定点补齐全局组件、六工作面页面深度、跨面状态及可复现验收。AUD-GOV-02记录PLAN V1.45 §7.1 B3状态文字不一致，本轮未修改PLAN。
+- **唯一审查附件：** `tasks/results/MAB/attachments/MAB-B0-B3_施工图标准符合性与成果完整性定点审查附件_V1.0.md`，文档ID `MAB-B0-B3-AUDIT-01`，Blob SHA `9710010934617c344376f3d43aa6fa8c38b05666`；包含七项标准结论、新旧设计差异矩阵、38项Codex就绪矩阵、页面审查、最小回补任务和B4建议。
+- **阶段B总报告：** 原V1.1报告追加审查结论章节，Blob SHA `b151ac626cb28bc612961d43fce55f6645c9b803`；没有创建第二份阶段B总报告。
+- **治理同步：** AUTHORITY_INDEX更新Blob SHA `87821446070d3c8da984511088d181c277a4c83e`；CURRENT更新Blob SHA `ada0757f81d87aca220a249c81dcfbf918a31246`；本记录追加后回读main。
+- **未修改：** PLAN V1.45、B0/B1/B2/B3既有正式成果、PDW签收成果、MHKA、专业合同、代码、数据库、API、Schema、RLS/权限、Agent Runtime、CI、部署和生产发布均未修改；未启动B0—B3回补、B4/B5、阶段C或代码施工。
+- **准出建议：** B3原有历史状态B3_COMPLETE/B4_READY保持不变；本轮新增质量标准下的独立审查结论为PARTIAL。建议Owner审核并授权最小回补，修订原唯一施工图后复审，再决定全平台B4。B4仍按PLAN为READY_FOR_START，但本轮不建议直接启动全平台批次整合。
+- **停止点：** 审查完成，等待Owner审核和下一步授权。运行测试继续NOT_RUN/NOT_VERIFIED；阶段C仍NOT_AUTHORIZED。
+
