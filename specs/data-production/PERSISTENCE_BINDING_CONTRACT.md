@@ -108,3 +108,20 @@ GlobalSearch索引是可重建的公开内容检索投影，不得成为Work、W
 NotificationCenter通知记录按可信Principal/Account隔离。未读数、已读状态和cursor应由服务端持久化或可重建的权威事件投影提供；不以浏览器local state作为真实状态。账户切换、Session失效和撤权后不得复用其他账户缓存。通知事件可引用源业务对象，但不复制源对象正文，不授予对象访问权限。
 
 EXP历史空间S1—S5是呈现选择，不要求新增五类物理对象或五张表。若未来真实配准/重建服务需要保存控制点、坐标参考、误差模型、有效范围或方法版本，必须先由MHKA-03/05和数据专业Owner明确逻辑语义、物理归属、版本和权限，再制定迁移；本节不预设字段或DDL。当前仅继承已有source/geometry/precision/rights/qualification等语义，缺少证据时保留UNKNOWN/HOLD。
+
+
+### 7.1｜NotificationCenter与历史空间证据的云端物理现状核验（2026-12-03）
+
+以下为关联Supabase项目\`mohen-cloud\`的只读Catalog/Schema核验，不是DDL授权，也不将静态文件或目标设计等同于已部署能力。
+
+**NotificationCenter / H-17：**
+- \`public.notifications\`存在，列为\`id, user_ref, type, title, body, read, created_at\`；\`user_ref text NOT NULL DEFAULT 'public'\`；当前0行，仅主键索引，无触发器。
+- RLS已开启但没有policy；anon/authenticated/service_role均有表级GRANT。应用queryRows使用DATABASE_URL直接PostgreSQL连接，部署运行角色未证。
+- 当前main API-022无user_ref谓词；仓库未定位到独立通知生产入口。本人隔离、通知事件源、已读写入/更新、账户切换失效均未证。H-17保持HOLD；不猜测字段、不改Schema/GRANT/RLS。
+
+**历史空间证据 / H-18：**
+- \`world.historical_space_claims\`存在，字段包括\`geometry_claim\`、\`spatial_relation\`、\`time_scope\`、\`precision\`、\`uncertainty\`、\`expression_rule\`，当前0行；RLS开启，仅见mohen_gate_authority的SELECT policy。
+- 当前项目未检出旧管线的\`historical_spatial_slices\`、\`historical_features\`、\`historical_feature_anchors\`、\`historical_change_records\`、\`historical_spatial_relations\`五张表。
+- \`world.entities\`共106行，99行spatial_scope非NULL、98行非空，其JSON键只有\`textual_position\`；\`evidence.material_evidence\`177行，spatial_applicability非NULL为0；\`world.visual_objects\`14行，未见space_scope结构化键，correspondence_claim当前只含artist/basis/visual_identity/asserts_depicts/commons_title/license等视觉身份/出处键；\`read_model.map_timeline_projections\`9行，payload键为events/entities/title/time_hint/source_ref，不含几何。
+- 当前数据库未安装PostGIS扩展。上述事实说明已有空间语义/逻辑对象及部分表结构，但没有可证明的历史几何、配准控制点、坐标参考、有效范围或精度数据。旧Jinze静态切片/专用空间组件不构成通用EXP生产能力或当前数据库真源。
+- **结论：H-18保持HOLD。** 先由MHKA-03/05与Data/EXP Owner确定真实对象来源、空间主张数据责任和未来服务落点；有真实证据和授权后再定义物理字段/迁移。不得补造几何、控制点、精度或历史边界。
