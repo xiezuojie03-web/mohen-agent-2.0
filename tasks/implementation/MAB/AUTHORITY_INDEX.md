@@ -11,6 +11,7 @@
 | 当前真实状态 | `CURRENT.md` | 每次读取顶部状态摘要及当前活动阶段/任务状态块；其他专项状态按任务路线定向读取 |
 | 读取、执行、冲突与证据标准 | `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` | 每次任务完整读取 |
 | 过程回执 | `tasks/implementation/MAB/progress.md` | 只回查当前任务相关记录 |
+| **UI/体验设计权威与施工材料** | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §11；`specs/experience-ui/README.md` | MHKA-02为上位权威；README仅导航。`UI_五图前端施工规范_V1.0`在当前main缺失，未确认替代件；CEI-01文件仅为研究归档，M1施工图仅为局部材料。未闭合前相关全平台UI施工必须HOLD。 |
 | 专业设计权威 | `governance/mhka/MHKA-00_Governance_Charter.md` 至 `MHKA-05_Software_Engineering_and_Operations.md` | 按当前任务路线指定主题/章节读取，不默认通读六份 |
 | M5/D-L-G/身份权限/发布等专业合同 | PLAN、阶段B报告及各合同正式文件 | 按Mapping ID和本索引路线定向读取完整相关条款 |
 
@@ -127,8 +128,8 @@
 - **授权边界：** H-01—H-16/D-01—D-03全部继承；10张RLS关闭业务表、watch_sessions RLS开但0策略、explore_sessions RLS开但无policy、API-081/Schema不一致、2条LEGACY_UNATTRIBUTED记录、EXP Operator跨Owner、PersonalDataGrant默认DENY及独立Reviewer/Gate均保持；无生产施工授权。
 - **准出：** 38/38逐项卡完整；施工图册、阶段B报告、索引、CURRENT、AGENTS及progress完成同步；B3正式关闭，B4_READY。B3不自动启动B4，不授权阶段C。
 
-- **Owner授权的施工图标准定点审查：** 结果见阶段B总报告V1.1新增章节及唯一审查附件 `tasks/results/MAB/attachments/MAB-B0-B3_施工图标准符合性与成果完整性定点审查附件_V1.0.md`（文档ID MAB-B0-B3-AUDIT-01，Blob SHA `9710010934617c344376f3d43aa6fa8c38b05666`）。结论PARTIAL；38项Mapping中READY 0、PARTIAL 14、NOT_READY 24；七项准出标准均PARTIAL。该审查不修改B0/B1/B2/B3既有成果或PLAN，不改变原B3历史状态。
-- **B4建议边界：** PLAN及原阶段状态仍记B4_READY/READY_FOR_START；但独立审查未确认全平台施工图准出，建议Owner审核并授权最小回补后再启动全平台B4。此为审查建议，不是PLAN状态修改或施工授权。
+- **Owner授权的施工图标准定点审查（作废历史记录）：** 原报告章节及附件 `tasks/results/MAB/attachments/MAB-B0-B3_施工图标准符合性与成果完整性定点审查附件_V1.0.md`（当前Blob SHA `c083b339b8c9b4dd4e76d487b3c23437ff89e0e8`）因UI权威对象识别错误已明确作废；不得使用其PARTIAL结论、38项就绪分类或回补建议。阶段B总报告对应章节亦已加作废声明（当前Blob SHA `0fa309f13eb52a0ade4dcb32e6206f17e4d0ab6c`）。
+- **原B4建议（作废）：** 上述错误审查提出的“先回补再启动B4”建议一并作废；B4状态和准入仅按PLAN及有效阶段成果判断，本次错误审查不改变B4状态。
 - **UI权威指向纠偏（2026-12-03）：** 原定点审查把CEI专项文件误判为本轮既有UI权威，相关发现及B0/B2回补建议已作废，不得作为Owner决策或Codex输入。两份CEI文件已从`tasks/implementation/CEI-UI-ITERATION/`迁至`tasks/research/CEI-01/design-specs/`并标记为历史研究归档。当前唯一已确认的上位体验权威仍为MHKA-02；其引用的`UI_五图前端施工规范_V1.0`在main未找到，替代关系未核实，按HOLD处理。
 
 **B4｜批次、依赖与回归整合**
