@@ -99,3 +99,12 @@ WatchSession的逻辑唯一作用域至少包括principal/owner、work_id、revi
 ### 6.5 通用事务、恢复和未验证边界
 
 所有新增或变更对象需定义唯一Owner、PK/关联键、版本、幂等、删除/匿名化、审计、备份/恢复和负例。DB与对象存储不共享事务，遵循本合同既有PENDING→STORED_VERIFIED及补偿/孤儿回收规则。当前所有新增字段、索引、表、RLS和迁移应用状态均NOT_VERIFIED；EXP 23项、Personal Space A—H、Admin治理对象和WATCH隔离仍需后续授权工程批次验证。
+
+
+## 7｜全局搜索、通知与空间呈现的持久化边界（2026-12-03）
+
+GlobalSearch索引是可重建的公开内容检索投影，不得成为Work、WorkRevision、PublishedPointer、知识资格或来源权利的真源。索引更新应引用精确对象/修订和当前公开资格；来源、权利、资格或发布指针变化时，按既有失效合同更新/移除投影，依赖未知时阻断展示。不得复制私有研究正文进入公共索引。
+
+NotificationCenter通知记录按可信Principal/Account隔离。未读数、已读状态和cursor应由服务端持久化或可重建的权威事件投影提供；不以浏览器local state作为真实状态。账户切换、Session失效和撤权后不得复用其他账户缓存。通知事件可引用源业务对象，但不复制源对象正文，不授予对象访问权限。
+
+EXP历史空间S1—S5是呈现选择，不要求新增五类物理对象或五张表。若未来真实配准/重建服务需要保存控制点、坐标参考、误差模型、有效范围或方法版本，必须先由MHKA-03/05和数据专业Owner明确逻辑语义、物理归属、版本和权限，再制定迁移；本节不预设字段或DDL。当前仅继承已有source/geometry/precision/rights/qualification等语义，缺少证据时保留UNKNOWN/HOLD。
