@@ -1923,3 +1923,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **交付提交与回读：** 审查报告/台账/索引草案/自检文件首轮提交 `eac73131ac5959b8e55a157537ded6a3209dcb2e`；本轮发现并修正台账生成时PDW对应成果列与处理责任列错位，已按62模块对应工作包回填30项FA-X动作的PDW来源；修正后96行台账重新提交并回读。
 
 - **最终main回读：** 差异台账修正与报告交付提交 `ef4aedf1a7e5e969aa47ce3e0edc92952151a7fd` 已在main回读；审查报告、96行裁决台账（62模块+30补充动作+4全局/工程项）、索引草案和自检报告SHA均与提交结果一致。该提交为本轮审查成果最终核验基线；权威交接仍HOLD。
+
+## 2026-12-03｜PDW-U07历史设计价值提取与PDW吸收建议
+
+- **任务ID/范围：** PDW-U07-02。以既有96行差异裁决台账为基础，重点复核49项优化继承及1项设计缺口；定点读取PDW-00签收规范、PDW-06 R4、全局底座V1.1及相关工作面V1.1规范。未重建台账、未扩大至152项动作重审、未开展PDW整体完整性/成熟度审查。
+- **起始main HEAD：** `c57986d2cda10d91cb6c167308bebfbc4de993fb`。仓库唯一分支main。
+- **强制入口：** AGENTS `d28fbed958b293ebc7c981ac1bed1d41a30285bd`；PLAN V1.45 `b3e0f7764998f7850da765d295d0de3d3cd09ebf`；CURRENT `ada0757f81d87aca220a249c81dcfbf918a31246`；AUTHORITY_INDEX `6db0f2d9f8c1ffe8652d1df56194f5ac2417d445`；TASK_EXECUTION_PROTOCOL `2fad741a4d465a086d997f2d2c88cd656d64a7ae`。
+- **主要核查输入：** 既有U07差异审查报告Blob `e1dd1a7cade22ab224f1db704947eb66c9e0c76a`；96行差异台账 `9ebd990aedb715806ac94012287c166de56a196d`；索引草案 `3efc7aca06315d9c9aaa66250a2eb67d4d7705f2`；交接自检报告 `69098b4173d2797b351fff1e11ba9b5372f8e177`；MHKA-02 `402c3d2ec9c7f63ab57de2e8d5770108492512df`；PDW-00正式入口 `07b72d3ec958c2b569450212c8c51a65f88c142d`；R4 HTML `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`；全局底座V1.1 `f43b32204439a646a025a6d816047aef9f821dc0`；Studio `05abd72e0cb17e479d9637c03a45f7c352a9a206`；EXP `fba5ec29070130716a563b613bbd1ba5d2a8b278`；WATCH `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`；PDW交付包总索引 `1d84be4b551019437d9f7ce8e2dd864cc8f4f64e`。
+- **U07 V4原件核验：** 实际取得指定ZIP原件并计算SHA-256=`32a39e1c0acaebc93a913b9a05e793bd976a16539f2e4a5575bf12c83e046915`；与既有声明一致。ZIP共84条目，manifest登记83项，83/83逐项SHA匹配。V4 MD SHA `ea77b8f682bf7347f48e7e4f3ff352c808152248f63eaec3941518ced27ed1ef`；JSON SHA `ababf716d32367aaf994078b63f2cd4619594109cdcebc484a67a62a35db628c`；FC03状态机SHA `4d968ed72d7d135724227d25a8e0ee23804390696a598c91e4a33077e1144741`。本轮只定点读取相关原件，不通读ZIP全部条目；PNG只做manifest完整性核验，未重新视觉评审。
+- **专业结论：** 发现且仅发现1项B类建议：U07全局搜索与个人通知的功能级行为合同。PDW-00 §9.3.2已规定搜索/通知入口及共用浮层、焦点管理、Escape关闭；但R4根Header没有搜索/通知控件，全局底座V1.1也未登记对应共享组件，U07的查询/筛选/cursor、合格公开结果、空态/可重试错误，以及本人通知/未读数/身份隔离/AUTH_REQUIRED语义尚未贯通。建议仅补齐R4 Header与全局底座V1.1的两个组件责任；不复制U07视觉、候选API路径或Schema，不增加移动导航项。
+- **其他结论：** 代表性A类包括Studio导演比较/明确采纳、不可变修订与保存回执、HOME策展漫游、EXP证据/认识状态及WATCH精确修订/撤权边界；代表性C类包括固定聊天历史、EXP固定四Tab/常驻关系图/地图时间轴、Admin批量审核、旧播放器/音轨及候选API路线，均已有PDW替代或明确DEFER，无需恢复。
+- **唯一报告：** `tasks/results/PDW-U07/PDW_U07历史设计价值提取与PDW吸收建议报告_V1.0.md`；最终Blob SHA `501afda3aa2771dfaac605be9a3f8c800defae61`。创建提交 `7a7f39d13c13afb5a688a5996b5c29dbf0317621`；来源Blob引用纠正提交 `05f4b1d46a807dba96bc997087cd982358c25aca`。
+- **Owner边界：** 本轮报告和价值提取不需新增Owner裁决；若后续实际修改已签收R4或PDW-00 V1.1，须另行取得Owner明确授权。本报告不构成修改授权。
+- **自检与未执行事项：** 来源可追溯、ZIP SHA/manifest核验、R4根Header及全局底座静态核验完成；浏览器/多视口/键盘/读屏、生产API/DB/RLS/Agent运行均NOT_RUN。未修改PDW签收成果、MHKA、专业合同、AUTHORITY_INDEX、AGENTS、PLAN、CURRENT；未启动代码/API/数据库/权限/Agent Runtime/CI/部署或MAB B4/阶段C。
+- **本轮文档提交前main HEAD：** `05f4b1d46a807dba96bc997087cd982358c25aca`。本progress追加提交完成后，最终main HEAD以GitHub提交回读为准，并在本轮交付回执中报告。
