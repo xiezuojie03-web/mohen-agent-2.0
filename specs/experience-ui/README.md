@@ -12,7 +12,7 @@
 
 旧五图材料中若存在仍有效的非UI架构/专业约束，仅当该约束已明确写入当前main的MHKA-00—05或适用专业合同，才按其正式归属继续有效。不得仅凭旧五图原图、旧规范文件名、历史Owner状态或CSS实现推断未见条款仍有效。PDW与MHKA/专业合同之间的当前约束关系，以MHKA-00 §1、§5、MHKA-02 §14、AUTHORITY_INDEX §9为准。
 
-因此，原记录中的SOURCE_FOUND_IN_LIBRARY / REPO_COPY_MISSING / RESTORE_REQUIRED不再构成UI施工阻断；当前唯一UI设计入口是PDW包总索引。旧五图源包及其缺失字节只保留为历史溯源，不作为本轮审查或后续施工输入。
+因此，原记录中的SOURCE_FOUND_IN_LIBRARY / REPO_COPY_MISSING / RESTORE_REQUIRED不再构成UI施工阻断；当前唯一产品体验规范入口为MHKA-02及本目录唯一详细体验下位合同。PDW包总索引、R4和七份专项规范只作为签收设计来源和历史溯源，不作为现行工程执行入口。旧五图源包及其缺失字节只保留为历史溯源，不作为本轮审查或后续施工输入。
 
 ## 1. Authority 关系
 
