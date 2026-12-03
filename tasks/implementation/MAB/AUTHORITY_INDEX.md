@@ -128,7 +128,7 @@
 - **授权边界：** H-01—H-16/D-01—D-03全部继承；10张RLS关闭业务表、watch_sessions RLS开但0策略、explore_sessions RLS开但无policy、API-081/Schema不一致、2条LEGACY_UNATTRIBUTED记录、EXP Operator跨Owner、PersonalDataGrant默认DENY及独立Reviewer/Gate均保持；无生产施工授权。
 - **准出：** 38/38逐项卡完整；施工图册、阶段B报告、索引、CURRENT、AGENTS及progress完成同步；B3正式关闭，B4_READY。B3不自动启动B4，不授权阶段C。
 
-- **Owner授权的施工图标准定点审查（作废历史记录）：** 原报告章节及附件 `tasks/results/MAB/attachments/MAB-B0-B3_施工图标准符合性与成果完整性定点审查附件_V1.0.md`（当前Blob SHA `c083b339b8c9b4dd4e76d487b3c23437ff89e0e8`）因UI权威对象识别错误已明确作废；不得使用其PARTIAL结论、38项就绪分类或回补建议。阶段B总报告对应章节亦已加作废声明（当前Blob SHA `0fa309f13eb52a0ade4dcb32e6206f17e4d0ab6c`）。
+- **Owner授权的施工图标准定点审查（作废历史记录）：** 原报告章节及附件 `tasks/results/MAB/attachments/MAB-B0-B3_施工图标准符合性与成果完整性定点审查附件_V1.0.md`（当前Blob SHA `c083b339b8c9b4dd4e76d487b3c23437ff89e0e8`）因UI权威对象识别错误已明确作废；不得使用其PARTIAL结论、38项就绪分类或回补建议。阶段B总报告对应章节已替换为仅含作废记录的说明（当前Blob SHA `411af02873692f8648f6f407d3a962f884930c6c`）。
 - **原B4建议（作废）：** 上述错误审查提出的“先回补再启动B4”建议一并作废；B4状态和准入仅按PLAN及有效阶段成果判断，本次错误审查不改变B4状态。
 - **UI权威指向纠偏（2026-12-03）：** 原定点审查把CEI专项文件误判为本轮既有UI权威，相关发现及B0/B2回补建议已作废，不得作为Owner决策或Codex输入。两份CEI文件已从`tasks/implementation/CEI-UI-ITERATION/`迁至`tasks/research/CEI-01/design-specs/`并标记为历史研究归档。当前唯一已确认的上位体验权威仍为MHKA-02；其引用的`UI_五图前端施工规范_V1.0`在main未找到，替代关系未核实，按HOLD处理。
 
