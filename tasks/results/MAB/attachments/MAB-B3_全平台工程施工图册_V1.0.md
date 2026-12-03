@@ -1561,19 +1561,19 @@ B3正式准出后，下一任务为B4｜施工顺序、批次与回归依赖整�
 
 ### 10.5｜H-17/H-18关联Supabase真实Schema只读核验（2026-12-03）
 
-核验项目：\`mohen-cloud\` / Supabase ref \`fwrhxddcpkibsnmddcfl\`，项目状态ACTIVE_HEALTHY，PostgreSQL 17.11。仅执行只读Catalog/Schema查询；未运行应用接口、未执行写入、未修改生产Schema/GRANT/RLS/数据。
+核验项目：`mohen-cloud` / Supabase ref `fwrhxddcpkibsnmddcfl`，项目状态ACTIVE_HEALTHY，PostgreSQL 17.11。仅执行只读Catalog/Schema查询；未运行应用接口、未执行写入、未修改生产Schema/GRANT/RLS/数据。
 
 **H-17｜NotificationCenter：**
-- 数据库\`public.notifications\`当前0行；字段为\`id, user_ref, type, title, body, read, created_at\`；\`user_ref text NOT NULL DEFAULT 'public'\`；只有主键索引，无触发器。
+- 数据库`public.notifications`当前0行；字段为`id, user_ref, type, title, body, read, created_at`；`user_ref text NOT NULL DEFAULT 'public'`；只有主键索引，无触发器。
 - RLS已开启但无policy；anon/authenticated/service_role均有表级GRANT。RLS无policy时低权访问会被拒绝；若应用DATABASE_URL使用绕过RLS的特权连接，当前路由又没有Owner过滤，则存在跨账户读取风险。部署连接角色未证，不能判断属于哪种实际运行分支。
-- main API-022 route.ts SHA \`a05823b58c050aa1bd18e897a8b5efcec0a6d834\`：\`guardRoute(null,null)\`只检查Session存在；SQL直接读最近50条，无\`WHERE user_ref\`。queryRows的pg路径经DATABASE_URL直连PostgreSQL，运行角色未知。
+- main API-022 route.ts SHA `a05823b58c050aa1bd18e897a8b5efcec0a6d834`：`guardRoute(null,null)`只检查Session存在；SQL直接读最近50条，无`WHERE user_ref`。queryRows的pg路径经DATABASE_URL直连PostgreSQL，运行角色未知。
 - 仓库通知相关文件只有表迁移与GET路由；云端无触发器；独立通知事件源、写入/已读生命周期、账户切换缓存清理未证。
 - **H-17继续HOLD。** 需先确认部署连接角色及可信Session uid映射，再完成Owner过滤、低权RLS策略、通知事件源和生命周期设计，并获得独立工程授权及跨账户/匿名/过期Session正负验证。
 
 **H-18｜EXP历史空间证据：**
-- \`world.historical_space_claims\`已存在，包含geometry_claim/spatial_relation/time_scope/precision/uncertainty/expression_rule等字段，但当前0行；RLS开启，仅见mohen_gate_authority SELECT policy。
+- `world.historical_space_claims`已存在，包含geometry_claim/spatial_relation/time_scope/precision/uncertainty/expression_rule等字段，但当前0行；RLS开启，仅见mohen_gate_authority SELECT policy。
 - 当前数据库未检出旧管线的historical_spatial_slices、historical_features、historical_feature_anchors、historical_change_records、historical_spatial_relations五张表；PostGIS扩展不存在。
-- \`world.entities\` 106行，其中spatial_scope非空98行，其JSON键仅textual_position；\`evidence.material_evidence\` 177行，spatial_applicability全部NULL；\`world.visual_objects\` 14行，space_scope无结构化键，correspondence_claim只见视觉身份/出处元数据；\`read_model.map_timeline_projections\` 9行，payload仅events/entities/title/time_hint/source_ref。
+- `world.entities` 106行，其中spatial_scope非空98行，其JSON键仅textual_position；`evidence.material_evidence` 177行，spatial_applicability全部NULL；`world.visual_objects` 14行，space_scope无结构化键，correspondence_claim只见视觉身份/出处元数据；`read_model.map_timeline_projections` 9行，payload仅events/entities/title/time_hint/source_ref。
 - 当前EXP的ExploreWorkbench空间视图仍是影像卡片展示；API-018/compare返回合格实体/关系/时间/视觉摘要，不提供几何配准结果。另有Jinze专用静态空间切片和SpatialSurfaces组件，其自身声明河道线几何未知、无历史线面几何；它不是通用EXP生产数据或云端数据库真源。
 - **H-18继续HOLD。** 现有逻辑表结构不等于有真实空间证据。需要Data/EXP/MHKA-03/05专业Owner确定来源对象、空间主张填充责任、配准/重建方法及服务落点；只有真实证据支撑时才可另行定义物理字段/迁移，禁止补造坐标、控制点、精度或历史边界。
 
