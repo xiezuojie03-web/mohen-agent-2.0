@@ -122,7 +122,7 @@
 
 ### 1.3 尚未取得的工程证据
 
-本轮没有查询云端数据库migration ledger、RLS状态、Storage真实对象、生产部署SHA、浏览器运行、真实Provider/Agent事件、HTTP/E2E或当前CI。以上一律保持NOT_RUN/NOT_VERIFIED。不得从源码、旧CI或旧Preview推断当前运行事实。
+本轮已对关联Supabase项目执行只读Catalog/Schema/GRANT/RLS policy/表行数及migration ledger核验；当前migration ledger工具返回的最新版本为`20261120045054`（d00_preview_service_login_roles）。未执行应用运行身份验证、Storage真实对象核验、生产部署SHA、浏览器运行、真实Provider/Agent事件、HTTP/E2E或当前CI；以上继续保持NOT_RUN/NOT_VERIFIED。数据库目录核验不等于应用连接角色或API运行通过。
 
 ---
 
@@ -144,15 +144,15 @@
 | `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | `cb096f2affd53a99f8ce0c07334acae794c9638e` |
 | `specs/DATA_CONTRACT.md` | `58f3e6ebd420f4fd734203714976f0b1fc3600eb` |
 | `specs/EXPERIENCE_CONTRACT.md` | `16ecd7c54af27a2a7e38f7932927fce3cde540b7` |
-| `specs/API_TOOL_CONTRACT.md` | `a6232ff697312481e611dbe1d38bff9ed03e6903` |
-| `specs/SECURITY_ACCESS_CONTRACT.md` | `4bfe71e39a49bef0ccf1841b6262b4dd4396eb4f` |
-| `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` | `e77dbb5f5bdad9d3b0b8ca9d63ce49dcef19dbb6` |
+| `specs/API_TOOL_CONTRACT.md` | `c9ff0c69b2ad043b739f8a87c48236d0006a8e79` |
+| `specs/SECURITY_ACCESS_CONTRACT.md` | `9ec3e4233035d5d6382714a2ad5898248e52baf4` |
+| `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` | `7a2c840216beea12e868c473e4d75dce3dfaf053` |
 | `specs/AGENT_CONTRACT.md` | `55acae846b894bedd1337c51e7bf698f04bb3610` |
 | `tasks/results/MAB/墨痕_PDW实质融合与B0-B3接续复核报告_20261203_V1.0.md` | `73e48f001738091fb77ad6b8e5a887a4328cbc7c` |
 
 B3施工图册自身Blob SHA、阶段B总报告Blob SHA和索引最终SHA在最后一次提交后由AUTHORITY_INDEX及progress最终回读登记；不得在本表预写自引用SHA。
 
-### 1.4 B3跨层权威、专业合同与证据SHA冻结
+### 1.4 B3初始核验基线SHA冻结（历史快照；仅对应本轮开始时的源码/合同版本）
 
 **MHKA-00—05当前权威：**
 
