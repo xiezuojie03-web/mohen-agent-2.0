@@ -129,7 +129,7 @@
 
 - **Owner授权的施工图标准定点审查：** 结果见阶段B总报告V1.1新增章节及唯一审查附件 `tasks/results/MAB/attachments/MAB-B0-B3_施工图标准符合性与成果完整性定点审查附件_V1.0.md`（文档ID MAB-B0-B3-AUDIT-01，Blob SHA `9710010934617c344376f3d43aa6fa8c38b05666`）。结论PARTIAL；38项Mapping中READY 0、PARTIAL 14、NOT_READY 24；七项准出标准均PARTIAL。该审查不修改B0/B1/B2/B3既有成果或PLAN，不改变原B3历史状态。
 - **B4建议边界：** PLAN及原阶段状态仍记B4_READY/READY_FOR_START；但独立审查未确认全平台施工图准出，建议Owner审核并授权最小回补后再启动全平台B4。此为审查建议，不是PLAN状态修改或施工授权。
-- **旧UI设计依据发现：** CEI视觉规范V1.0（Blob `6b30160fd3eee159170280c30da1b908cb6d7fb0`）及CEI UI工程迭代交付包V1.0（Blob `389efd58bb72d31bc504daf7cbe74b8f10f7a049`）仍在main且标记现行/交付输入，但未纳入B0.10权威基线；按审查附件AUD-B0-01由B0补齐身份及继承关系。当前不得把CEI当作与R4/PDW并列的全平台基线。
+- **UI权威指向纠偏（2026-12-03）：** 原定点审查把CEI专项文件误判为本轮既有UI权威，相关发现及B0/B2回补建议已作废，不得作为Owner决策或Codex输入。两份CEI文件已从`tasks/implementation/CEI-UI-ITERATION/`迁至`tasks/research/CEI-01/design-specs/`并标记为历史研究归档。当前唯一已确认的上位体验权威仍为MHKA-02；其引用的`UI_五图前端施工规范_V1.0`在main未找到，替代关系未核实，按HOLD处理。
 
 **B4｜批次、依赖与回归整合**
 - **当前状态：** READY_FOR_START；B3已正式准出。输入：本轮B3最终施工图册及阶段B总报告V1.1《B3施工图定义、编制要求与验收标准》审查结论；阶段B总报告V1.1 §10—§11的C0—C6批次建议和R-01—R-13回归范围。
