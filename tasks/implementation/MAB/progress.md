@@ -2115,3 +2115,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 本轮最终状态同步提交 `bec51e39a47cdcd3b28be8449bca3c96c0b62d03` 对应main CI运行 `47100890865`：COMPLETED / SUCCESS；build job成功，无失败步骤。
 - 该CI覆盖权威路由Guard、Developer Skill检查、Typecheck、Playwright规格解析、Unit tests、生产边界回归、K3需求追踪、隔离DB Fixture preflight、Build及Auth coverage gate；全项成功。
 - CI通过仅证明当前main提交的工程检查通过，不替代H-18真实数据正向验收、全平台浏览器/无障碍回归或Owner对B4的启动授权。
+
+### X-04 UI工程落点补充与最终SHA校准（2026-12-03）
+
+- 追加核查发现：apps/web/app/explore/ExploreWorkbench.tsx当前空间面板只展示summary.visuals，尚未调用已存在的API-018或消费spatialEvidence。这是B3基础施工中的真实UI接线任务，不能把受控API存在等同于UI已接通。
+- B3 V1.4已补充该组件精确Blob、API-018接线目标、spatialEvidence字段、加载/空数据/401/503/缺失状态、影像与空间主张分离、geometryRenderable=false不渲染，以及UI集成验收步骤。该UI接线尚未实施/运行，明确保持NOT_RUN；不影响施工图设计深度准出。
+- B3施工图最终Blob SHA更新为d956768a029399144359f62a9a1cabd756c15cda；阶段B总报告最终Blob SHA更新为5ea0bd1deda7974a44977d5d2c05bdeed0e604fb；AUTHORITY_INDEX当前Blob SHA为d0646158b2e38e608bcbb8c49ab0c8daf352bbad。
+- B3七项结论保持全部PASS（系统支撑与工程可执行均限定基础范围）；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；B4 READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED。未扩大授权或实施范围。
