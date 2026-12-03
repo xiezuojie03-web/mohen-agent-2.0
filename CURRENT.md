@@ -8,7 +8,7 @@
 
 ## 1. 当前授权与状态
 
-B4已完成并通过；本轮Owner明确授权B5。B5已在阶段B唯一总报告V1.1 §B5完成整体继承、权威一致性、40项Mapping、C0—C6、R-01—R-13、未决事项及交接完整性自检，结论B5_PASS。当前仅等待Owner正式签署阶段B；未启动H3/H4或阶段C，未执行任何C批次施工或R-01—R-13新测试。
+B4已完成并通过；本轮Owner明确授权B5。B5已在阶段B唯一总报告V1.1 §B5完成整体继承、权威一致性、40项Mapping、STC-00—STC-06、R-01—R-13、未决事项及交接完整性自检，结论B5_PASS。当前仅等待Owner正式签署阶段B；未启动H3/H4或阶段C，未执行任何C批次施工或R-01—R-13新测试。
 
 | 工作项 | 当前状态 | 说明 |
 |---|---|---|
@@ -20,11 +20,11 @@ B4已完成并通过；本轮Owner明确授权B5。B5已在阶段B唯一总报�
 | B1 | PASS_WITH_LIMITATIONS | 原38项继承并增量Mapping，总计40项 |
 | B2 | PASS_WITH_LIMITATIONS | 双轴分类与授权边界已核验 |
 | B3 | PASS | 施工图V1.4；七项标准全部PASS（基础工程范围；高级空间能力条件性开放） |
-| B4 | PASS | 唯一阶段B总报告V1.1 §13；C0—C6与R-01—R-13整合完成；仅施工组织准出 |
+| B4 | PASS | 唯一阶段B总报告V1.1 §13；STC-00—STC-06与R-01—R-13整合完成；仅施工组织准出 |
 | H3跨系统回归 | NOT_READY / NOT_AUTHORIZED | H-18真实数据正向验收未完成；不得启动 |
 | B5 | PASS / SELF_CHECK_PASS | 唯一阶段B总报告V1.1 §B5；等待Owner正式签署 |
 | 阶段B签署 | OWNER_REVIEW_REQUIRED / NOT_SIGNED | B5执行方自检通过；等待Owner审核并签署V1.1唯一基线 |
-| 阶段C | NOT_AUTHORIZED | 阶段B签署后仍须Owner独立启动授权及C0准入核验 |
+| 阶段C | NOT_AUTHORIZED | 阶段B签署后仍须Owner独立启动授权及STC-00准入核验 |
 
 ## 2. H2工程与CI基线
 
