@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 tasks/implementation/MAB/PLAN.md（V1.49）。PDW有效设计已实质吸收进MHKA及专业合同；产品体验唯一上位权威为MHKA-02，唯一详细体验下位合同为 specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md；PDW交付包仅保留为设计来源/历史证据。Owner已于2026-12-03授权并完成H1及H2专项工作：H-17通知身份隔离与生命周期H2 PASS/CLOSED；H-18受控服务及隔离Fixture验证通过，但生产真实历史空间主张/证据关联为0、空间适用证据为0且PostGIS未安装，H-18保持BLOCKED_REAL_DATA。B0本轮再核验PASS，B1/B2为PASS_WITH_LIMITATIONS，B3仍PARTIAL；H3未准入，B4为HOLD/NOT_STARTED，B5未启动，阶段C未授权。H2 PARTIAL不构成B3 PASS，不自动授权H3/H4/阶段C。
+> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 tasks/implementation/MAB/PLAN.md（V1.50）。PDW有效设计已实质吸收进MHKA及专业合同；产品体验唯一上位权威为MHKA-02，唯一详细体验下位合同为 specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md；PDW交付包仅保留为设计来源/历史证据。Owner已于2026-12-03授权并完成H1及H2专项工作：H-17通知身份隔离与生命周期H2 PASS/CLOSED；H-18受控服务、空数据、隔离Fixture、权限与topic-scoped覆盖统计验证通过，但生产真实历史空间主张/证据关联为0、空间适用证据为0且PostGIS未安装，H-18保持PARTIAL/BLOCKED_REAL_DATA。B0本轮再核验PASS，B1/B2为PASS_WITH_LIMITATIONS，B3施工图V1.4七项准出标准全部PASS；B4已满足B3准入条件但仍NOT_STARTED、等待Owner授权；H3仍NOT_READY/NOT_AUTHORIZED，B5未启动，阶段C未授权。B3 PASS仅代表施工图基础工程可直接接手，不代表H-18真实数据闭合或高级空间能力已实现。
 
 ## 1. 权威分工
 
