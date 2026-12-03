@@ -134,7 +134,7 @@
 |---|---|
 | `AGENTS.md` | `4834d6b3cf15aebcf7c60465da741e430691bd02` |
 | `OWNERSHIP_MAP.md` | `39a1a1553158172ca4655590a439be3323b81d97` |
-| `tasks/implementation/MAB/PLAN.md` V1.48 | `250f59456ef640e91fe3ff5712652bae70b8a0d6` |
+| `tasks/implementation/MAB/PLAN.md` V1.48 | `8d5e908001c6a6563d8b74c702dd5a3b4d85b80b` |
 | `tasks/implementation/MAB/AUTHORITY_INDEX.md` | 以main当前回读为准（避免本册与权威索引相互引用形成循环SHA） |
 | `CURRENT.md` | `505d6945c1cfa314b8c53d255ae6ba601c889cbc` |
 | `governance/mhka/MHKA-00_Governance_Charter.md` | `be31cdadb3233ed8d6a3c7fc4a0be39ccf0db3e7` |
