@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-03。本文只记录当前状态、当前断点和下一动作；不承载执行过程、历史状态、详细证据或权威来源清单。当前唯一施工计划为PLAN V1.47。
+> 当前核验日期：2026-12-03。本文只记录当前状态、当前断点和下一动作；不承载执行过程、历史状态、详细证据或权威来源清单。当前唯一施工计划为PLAN V1.48。
 
 ## 1. 当前权威入口
 
@@ -34,7 +34,7 @@
 
 ## 3. 当前唯一下一动作
 
-**继续完成PDW有效设计成果向MHKA及专业合同体系的实质性融合。** 已完成的文档修订包括：新增MHKA-02下位体验合同；MHKA-02权威层级及六工作面产品体验定义更新；MHKA-00权威治理路由更新；MHKA-03空间证据呈现语义补充；MHKA-05工程承接边界补充；EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT专业合同增量；OWNERSHIP_MAP、experience-ui README、AGENTS、AUTHORITY_INDEX和PLAN V1.47更新。
+**继续完成PDW有效设计成果向MHKA及专业合同体系的实质性融合。** 已完成的文档修订包括：新增MHKA-02下位体验合同；MHKA-02权威层级及六工作面产品体验定义更新；MHKA-00权威治理路由更新；MHKA-03空间证据呈现语义补充；MHKA-05工程承接边界补充；EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT专业合同增量；OWNERSHIP_MAP、experience-ui README、AGENTS、AUTHORITY_INDEX和PLAN V1.48更新。
 
 仍需完成：PDW逐项吸收映射和双向核对报告；B0—B3再核验结果；B-01 GlobalSearch/NotificationCenter和B-02 EXP空间证据S1—S5的明确Mapping、差异裁决及施工图条目；B3七项标准完整自检；阶段B总报告和progress同步。
 
