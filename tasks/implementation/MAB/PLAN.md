@@ -2,7 +2,7 @@
 
 版本：V1.46
 
-本版更新（2026-12-03）：依据Owner明确授权，在B3准出后、B4启动前增加独立前置治理任务PDW-MHKA-01｜PDW唯一UI权威确立与现有架构体系融合。任务仅处理UI权威层级、引用路由、旧UI定义替代关系及必要的MHKA/目录治理文件定点修订；不重做B0—B3，不改变B4/B5既有施工内容，不修改PDW已签收交付包或生产工程。PDW-MHKA-01完成并通过执行方自检后，回归原B4→B5路线；阶段C仍须独立授权。当前状态：PLAN_V1.46_PDW_MHKA_AUTHORITY_FUSION_INSERTED / PDW-MHKA-01_NEXT / B4_HELD_PENDING_GOVERNANCE_GATE / STAGE_C_NOT_AUTHORIZED。
+本版更新（2026-12-03）：依据Owner明确授权，在B3准出后、B4启动前增加独立前置治理任务PDW-MHKA-01｜PDW唯一UI权威确立与现有架构体系融合。任务仅处理UI权威层级、引用路由、旧UI定义替代关系及必要的MHKA/目录治理文件定点修订；不重做B0—B3，不改变B4/B5既有施工内容，不修改PDW已签收交付包或生产工程。PDW-MHKA-01完成并通过执行方自检后，回归原B4→B5路线；阶段C仍须独立授权。当前状态：PLAN_V1.46_PDW_MHKA_AUTHORITY_FUSION_INSERTED / PDW-MHKA-01_CLOSED_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_NEXT / STAGE_C_NOT_AUTHORIZED。
 
 本版更新（2026-12-02）：依据Owner决定，将B0.2完整双向核查矩阵及差异解决方案从阶段B总报告独立为B0.2专属报告；阶段B总报告V1.1仅保留阶段级摘要、状态与成果导航。B0.2专属报告成为B0.2唯一详细成果和B0.3直接执行依据；同步调整B0.3输入、阶段B报告治理、权威索引和CURRENT。未改变B0.2核查事实、56项矩阵、11项差异及Owner审核状态；不启动B0.3，不修改MHKA/专业合同正文或生产工程。当前状态：PLAN_V1.45_B0.2_DEDICATED_REPORT / OWNER_REVIEW_REQUIRED / B0.3_NOT_STARTED。
 
@@ -572,7 +572,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 #### PDW-MHKA-01｜PDW唯一UI权威确立与现有架构体系融合（B4前置治理任务）
 
-**当前状态：** OWNER_AUTHORIZED / READY_FOR_START；本任务完成前，B4不得启动。B3既有准出状态不撤销。
+**当前状态：** CLOSED / SELF_CHECK_PASS_WITH_LIMITATIONS（2026-12-03）；唯一融合审查报告及治理文件修订已提交main并回读。B3既有准出状态不撤销；B4可按原条款启动，但B-01/B-02映射未验证的实施单元保持HOLD。
 
 1. **目的：** 以GitHub main当前最新版PDW唯一设计初稿交付包为唯一详细UI设计基准，将PDW正式纳入现行MHKA—专业合同权威体系，建立唯一、可机器读取的UI权威路由，消除PDW、旧五图UI规范及其他历史UI材料之间的并列/冲突权威表述。
 2. **输入/前置：** 根AGENTS、PLAN、CURRENT、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL；MHKA-00—05；PDW交付包总索引、唯一R4 HTML及七份专项技术规范；B0.2唯一报告、B0.3正式修订结果、阶段B总报告及B1—B3最终成果；现行experience-ui目录治理文件和与UI直接相关的专业合同。所有来源必须从main重新读取并核对Blob SHA。
@@ -593,7 +593,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
    6. 同步PLAN、AUTHORITY_INDEX、AGENTS、CURRENT、progress及必要权威入口；逐份从main回读，验证不存在双重UI权威声明、断链或版本错误。
 5. **冲突分类及授权：** A无冲突可直接建立继承；B表述/引用冲突可定点修订；C实质架构/专业合同冲突仅在已有Owner批准范围内处理，否则提出方案并HOLD；D涉及产品方向、业务规则或重大架构取舍，必须提交Owner裁决。不得把未决事项包装成已融合。
 6. **明确不做：** 不重开B0—B3，不重复PDW研究或历史UI盘点；不修改PDW交付包/R4/七份专项规范；不重构MHKA；不修改生产代码、API、数据库、RLS、权限实现、Agent Runtime、CI或部署；不启动阶段C；不修改B4批次内容或B5验收标准。
-7. **交付物：** 唯一权威融合审查报告；必要的MHKA/experience-ui/AGENTS/AUTHORITY_INDEX定点修订；progress追加记录；CURRENT状态更新。除非出现独立且必要的专业合同冲突，不新建合同或第二份PDW设计包。
+7. **交付物：** 唯一权威融合审查报告：tasks/results/MAB/墨痕_PDW-MHKA-01_权威融合审查与执行自检报告_20261203_V1.0.md；必要的MHKA/experience-ui/AGENTS/AUTHORITY_INDEX定点修订；progress追加记录；CURRENT状态更新。除非出现独立且必要的专业合同冲突，不新建合同或第二份PDW设计包。
 8. **自检/准出：** PDW唯一UI权威身份已写入MHKA-02及仓库机器路由；MHKA-00明确治理层级与冲突规则；MHKA-01—05职责不被混淆；R4及七份专项规范版本/路径/SHA准确；五图旧UI定义已明确替代或保留边界；专业合同和生产实现边界未被削弱；全部修改从main回读；无未解决且会使B4无法判断UI依据的权威冲突。Owner待决事项如存在，必须明确列出并阻断受影响范围。
 9. **B4关系：** 本任务是B4的新增前置治理门，不属于B4施工内容，不改变B4原有批次/依赖/回归整合职责。任务准出后，B4按原条款启动；B-01/B-02已纳入当前PDW设计包，但本轮未证明其已进入B3施工图的明确工程映射，B4不得把这两项增量默认为已完成映射或可施工，受影响实施单元须保持HOLD，直至获得明确映射及相应授权；不影响其他已完成Mapping的批次整合。
 10. **状态处理：** OWNER_AUTHORIZED → IN_PROGRESS → SELF_CHECK_PASS → CLOSED；有实质冲突未决时为HOLD_OWNER_DECISION，不得标记关闭。
