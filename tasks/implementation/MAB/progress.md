@@ -1885,6 +1885,8 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **发现：** `MHKA-02 §11`引用的`UI_五图前端施工规范_V1.0`在当前main完整文件树中未找到；`specs/experience-ui/README.md`此前将M1第一批材料过宽标为第三代CURRENT施工依据；CEI视觉规范与CEI UI交付包位于`tasks/implementation/CEI-UI-ITERATION/`且文件名/正文标注“现行/施工输入”，容易被误认为当前UI权威。
 - **文件归档：** 两份CEI文件已迁至`tasks/research/CEI-01/design-specs/`，重命名为`CEI_公众体验与个人空间视觉设计规范_V1.0_历史研究归档.md`和`CEI_UI工程迭代交付包_历史研究归档.md`；原`tasks/implementation/CEI-UI-ITERATION/`文件已删除。保留内容并加归档声明，明确非当前MHKA UI权威、非工程施工输入、非实施授权。
 - **权威指向修复：** 更新`specs/experience-ui/README.md`，将M1第一批施工图限定为局部材料，明确五图规范引用缺失和替代件未确认；更新MHKA-02 §11状态说明、AGENTS与AUTHORITY_INDEX强制导航，明确CEI归档不具权威效力。
-- **历史审查隔离：** 原B0—B3审查附件及阶段B总报告新增作废声明；其CEI身份判断、差异矩阵、38项就绪分类、回补建议和B4建议不得再被使用。
+- **历史审查隔离：** 原B0—B3审查附件已加作废声明；阶段B总报告中的错误审查章节已移除并仅保留作废记录。其CEI身份判断、差异矩阵、38项就绪分类、回补建议和B4建议不得再被使用。
 - **未处理事项：** 原`UI_五图前端施工规范_V1.0`原件/正式替代件尚未定位；此状态保留为`UNRESOLVED_REFERENCE / HOLD`，不得以CEI或M1局部材料填补。后续若要闭合，必须先找到原件或取得Owner正式替代裁决。
 - **执行边界：** 未修改PDW签收成果、B0/B1/B2/B3正式施工成果、PLAN、生产代码、数据库、API、权限、Agent Runtime、CI或部署。
+
+- **最终回读记录：** 本轮开始HEAD为`c00b266272ff77e2ac05291a4b9509c1271c59b9`；已确认原`tasks/implementation/CEI-UI-ITERATION/`路径在main树中为空/不存在，CEI两份文件只存在于`tasks/research/CEI-01/design-specs/`；当前main树中不存在精确文件名`UI_五图前端施工规范_V1.0`，对该精确路径的Git提交历史查询亦无记录。阶段B总报告作废说明Blob SHA为`411af02873692f8648f6f407d3a962f884930c6c`；AUTHORITY_INDEX已同步该SHA。该问题仍保持`UNRESOLVED_REFERENCE / HOLD`，本轮没有擅自指定替代规范。
