@@ -135,7 +135,7 @@
 | `AGENTS.md` | `4834d6b3cf15aebcf7c60465da741e430691bd02` |
 | `OWNERSHIP_MAP.md` | `5532a40c1af330c9b7f8ac51a40ccfc4b8c6558e` |
 | `tasks/implementation/MAB/PLAN.md` V1.48 | `a108fa132aabd01a66f7f387ef5736ecb15f3847` |
-| `tasks/implementation/MAB/AUTHORITY_INDEX.md` | `f5d8233b0fb96279160eb8feba8a429d2a116074` |
+| `tasks/implementation/MAB/AUTHORITY_INDEX.md` | `dc7540ce0d1fdf86501e170197167c6f252ff000` |
 | `CURRENT.md` | `505d6945c1cfa314b8c53d255ae6ba601c889cbc` |
 | `governance/mhka/MHKA-00_Governance_Charter.md` | `be31cdadb3233ed8d6a3c7fc4a0be39ccf0db3e7` |
 | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | `0ddf569f9d38164d95401e6d9be3c67748fffa8d` |
@@ -1520,6 +1520,8 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 ### 10.3 V1.1历史停止点与原始交付记录（只读）
 
+> 本节所述V1.1状态、B4_READY和“下一任务为B4”均为旧设计基线下的历史记录，已被本册V1.2及§10.4当前复核结论取代。当前B3为PARTIAL，B4为HOLD，不得按本节历史文字启动B4。
+
 原V1.0停止点：`B3_INITIAL_COMPLETE / INITIAL_BLUEPRINT_SELF_CHECK_PASS_WITH_LIMITATIONS / INHERITANCE_REVIEW_REQUIRED`，仅是历史初版状态。
 
 本轮V1.1完成实际继承修订、38项逐项登记、跨层核验和自检后，状态更新为：
@@ -1528,7 +1530,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 B3正式准出后，下一任务为B4｜施工顺序、批次与回归依赖整合。B3本身不启动B4，不启动B5或阶段C；B4完成仍不构成阶段C施工授权。
 
-### 10.4 本轮融合后B3七项标准再验收（PLAN V1.47）
+### 10.4 本轮融合后B3七项标准再验收（PLAN V1.48）
 
 | 七项准出标准 | 当前结论 | 证据/限制 |
 |---|---|---|
