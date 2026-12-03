@@ -4,7 +4,7 @@
 
 本版更新（2026-12-03）：在V1.47基础上校准阶段B五层权威模型，明确PDW仅为签收设计来源而非现行权威；将原B0.1—B0.3、B1、B2、B3详细条款标记为首次执行历史定义，避免与本轮已完成的融合及B0—B3再核验状态冲突；同步明确原38项+G-07/X-04共40项、B3_PARTIAL和B4_HOLD。没有改变用户授权范围，不启动B4/阶段C，不修改生产工程。
 
-本版更新（2026-12-03）：依据Owner本轮明确授权，重新打开PDW-MHKA-01并扩展为“PDW成果向MHKA及专业合同体系实质性融合及B0—B3接续复核”。上一轮PDW-MHKA-01仅完成UI权威身份/路由校准，未将PDW有效设计要求写入MHKA及专业合同正文，也未重验B0—B3，故其历史SELF_CHECK_PASS仅对原有限范围有效，不得作为本轮实质融合或B4准出依据。本轮须完成PDW逐项吸收映射、MHKA/专业合同双向核对、正式规范实质修订、OWNERSHIP_MAP及全部现行入口校准，并依次重新核验B0/B1/B2/B3；B3须按阶段B总报告七项标准逐项验收。当前状态：PDW_MHKA_01_REOPENED_SCOPE_EXPANDED / IN_PROGRESS / B0_B1_B2_B3_REVALIDATION_PENDING / B4_HOLD / STAGE_C_NOT_AUTHORIZED。
+本版更新（2026-12-03）：依据Owner本轮明确授权，重新打开PDW-MHKA-01并扩展为“PDW成果向MHKA及专业合同体系实质性融合及B0—B3接续复核”。上一轮PDW-MHKA-01仅完成UI权威身份/路由校准，未将PDW有效设计要求写入MHKA及专业合同正文，也未重验B0—B3，故其历史SELF_CHECK_PASS仅对原有限范围有效，不得作为本轮实质融合或B4准出依据。本轮须完成PDW逐项吸收映射、MHKA/专业合同双向核对、正式规范实质修订、OWNERSHIP_MAP及全部现行入口校准，并依次重新核验B0/B1/B2/B3；B3须按阶段B总报告七项标准逐项验收。版本启动时状态快照：PDW_MHKA_01_REOPENED_SCOPE_EXPANDED / IN_PROGRESS / B0_B1_B2_B3_REVALIDATION_PENDING / B4_HOLD / STAGE_C_NOT_AUTHORIZED；该快照已由本版后续实际执行结果更新，当前状态以CURRENT.md、AUTHORITY_INDEX和阶段B总报告最新状态为准。
 
 本版更新（2026-12-02）：依据Owner决定，将B0.2完整双向核查矩阵及差异解决方案从阶段B总报告独立为B0.2专属报告；阶段B总报告V1.1仅保留阶段级摘要、状态与成果导航。B0.2专属报告成为B0.2唯一详细成果和B0.3直接执行依据；同步调整B0.3输入、阶段B报告治理、权威索引和CURRENT。未改变B0.2核查事实、56项矩阵、11项差异及Owner审核状态；不启动B0.3，不修改MHKA/专业合同正文或生产工程。当前状态：PLAN_V1.45_B0.2_DEDICATED_REPORT / OWNER_REVIEW_REQUIRED / B0.3_NOT_STARTED。
 
