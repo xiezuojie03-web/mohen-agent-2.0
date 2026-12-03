@@ -11,7 +11,7 @@
 | 当前真实状态 | `CURRENT.md` | 每次读取顶部状态摘要及当前活动阶段/任务状态块；其他专项状态按任务路线定向读取 |
 | 读取、执行、冲突与证据标准 | `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` | 每次任务完整读取 |
 | 过程回执 | `tasks/implementation/MAB/progress.md` | 只回查当前任务相关记录 |
-| **UI/体验设计权威与施工材料** | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §11；`specs/experience-ui/README.md` | MHKA-02为上位权威；README仅导航。`UI_五图前端施工规范_V1.0`原件已在ChatGPT资料库U07 V4完整交付包中找到（ZIP SHA-256 `32a39e1c0acaebc93a913b9a05e793bd976a16539f2e4a5575bf12c83e046915`），但GitHub main副本缺失，状态为`SOURCE_FOUND_IN_LIBRARY / REPO_COPY_MISSING / RESTORE_REQUIRED`。按Owner确认，F01—F05原图+V4规范是唯一UI视觉/施工设计权威；CEI-01仅为研究归档，M1施工图/V0.9.1仅为历史或局部材料，U07动作CSV仅为需求追溯账、five-ui.css仅为代码实现。完整原件恢复并核验前，全平台UI施工仍HOLD。 |
+| **唯一UI/UX设计权威** | PDW唯一设计初稿交付包总索引、包内唯一R4 HTML及七份专项技术规范；权威职责由MHKA-02 §14确立 | PDW交付包是全平台唯一UI/UX设计权威；R4是唯一整合视觉/结构/交互原型，七份专项规范（全局底座正文V1.2，其余六份V1.1）承担专项细则。MHKA-02仍是产品行为、工作面身份/功能、体验语义与验收的上位权威；MHKA-03—05及专业合同约束知识/数据、Agent/能力、接口/权限/持久化/运行。experience-ui README仅为目录导航，旧五图/U07、CEI-01、M1、V0.9.1等不得与PDW并列。 |
 | 专业设计权威 | `governance/mhka/MHKA-00_Governance_Charter.md` 至 `MHKA-05_Software_Engineering_and_Operations.md` | 按当前任务路线指定主题/章节读取，不默认通读六份 |
 | M5/D-L-G/身份权限/发布等专业合同 | PLAN、阶段B报告及各合同正式文件 | 按Mapping ID和本索引路线定向读取完整相关条款 |
 
@@ -162,8 +162,34 @@
 
 **全面自检报告：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`；Blob SHA `5246a993b6ccf82a2ab767bc4a8fdf8cb46990f7`；结论 `SELF_CHECK_PASS_WITH_BOUNDARIES`。
 
-**使用边界：** PDW历史正式入口/关闭报告仅作来源追溯，不是理解设计的前置依赖。实现底层能力时按总索引定点读取适用专业合同；MHKA仍是更高层架构权威。B0.1/B0.2已获Owner批准，B0.3按批准方案完成架构/八份专业合同修订；B1/B2已完成38项映射与裁决；B3已形成V1.1最终施工图册并准出，当前下一任务为B4。不得因B3准出修改PDW/MHKA/专业合同或启动生产施工。
+**使用边界：** PDW历史正式入口/关闭报告仅作来源追溯，不是理解设计的前置依赖。实现底层能力时按总索引定点读取适用专业合同；PDW是唯一详细UI/UX设计权威，但不替代MHKA及专业合同的语义/技术权威。B0.1/B0.2已获Owner批准，B0.3按批准方案完成MHKA-02及八份专业合同修订；B1/B2已完成38项映射与裁决；B3已形成V1.1最终施工图册并准出。当前新增前置治理任务PDW-MHKA-01，完成后回归B4。不得因本任务修改PDW签收成果或启动生产施工。
 
 **B0.2核查矩阵导航：** 阶段B总报告V1.1 §B0.2.1.1记录Owner连续补充原则；§B0.2.4—§B0.2.5为唯一56项双向多维度核查矩阵及四方向结论；§B0.2.6—§B0.2.10登记B01—B07、DE01、G01—G03共11项差异/冲突/待补证及处理方案、Owner状态和B0.3边界。Owner已明确F06和双组件原则；G02/G03为HOME历史世界/WATCH作品世界的服务映射待证，不预先认定技术缺失。
 
 **当前未决边界：** B01—B07、DE01、G01已按Owner批准方案完成设计合同修订；G02/G03的逐项工程Mapping、HOME精选/关系服务等价性和WATCH策展/关系发现服务等价性由B1按PLAN继续核验，未验证前不得宣称生产已具备。B0已准出，B1可按PLAN启动；阶段C仍未授权。
+
+## 9. 全平台唯一UI/UX设计权威（PDW-MHKA-01）
+
+**唯一权威入口：** PDW唯一设计初稿交付包总索引（稳定路径：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md；main正文版本V1.3；Blob SHA以main回读为准）。
+
+**唯一整合原型：** 包内PDW-06 R4 HTML；当前核验Blob SHA为0102249b419409ee6696347db81ce9527b0e9435。R4只承担整合视觉/结构/交互表达，不吞并专项责任。
+
+**专项设计权威：** 同一交付包内七份专项技术规范：全局底座正文V1.2；HOME、EXP、Studio、Admin、Personal Space、WATCH正文V1.1。版本、Blob SHA及路径以包内总索引和main实际内容为准。
+
+**职责关系：**
+- Owner裁决高于所有设计文件；MHKA-00管理权威生效和治理。
+- MHKA-01—05分别保持其唯一语义Owner职责；MHKA-02定义产品行为/工作面身份/功能范围/体验语义，PDW在该边界内唯一决定详细UI视觉、布局、交互和体验状态。
+- MHKA-03—05及专业合同分别约束知识/数据、Agent/专业能力、软件/接口/权限/持久化/运行；PDW不得改变其真源、权限、业务规则或技术事实。
+- 旧五图规范、U07材料、CEI-01、M1施工材料、V0.9.1和工程CSS均不构成并列UI设计权威。旧材料中只有已由现行MHKA/专业合同明确承接的非UI专业约束继续有效；缺失于main的旧原件不得推定已逐条审查。
+
+**唯一执行路由：** 任何UI/UX设计、审查、施工图引用和工程实现，先读取PDW总索引及R4；再按工作面读取相应专项规范；涉及底层能力时按PDW总索引§5读取相关专业合同，并读取对应MHKA语义Owner章节。冲突按MHKA-00与MHKA-02 §14处理，不允许执行者在PDW、旧UI规范、MHKA之间自行猜测。
+
+## 10. PDW-MHKA-01任务输入路线
+
+- PLAN：PLAN V1.46 §7.1中PDW-MHKA-01完整条款，以及§0、§7.1.1；本任务完成前B4不得启动。
+- 固定入口：AGENTS.md、CURRENT.md、AUTHORITY_INDEX.md、TASK_EXECUTION_PROTOCOL.md；完整读取。
+- 架构：MHKA-00 §1、§3、§5、§8、§9；MHKA-01相关价值条款；MHKA-02 §1—§14；MHKA-03—05与涉及工作面/对象/能力相关的完整章节。
+- PDW：唯一交付包总索引、R4实际HTML实体、全局底座及六工作面专项规范；核验B-01/B-02吸收状态和当前Blob SHA。不得回到ChatGPT资料库或历史过程研究。
+- 既有融合/工程继承：B0.2唯一报告及Owner批准回执、B0.3差异处理结果索引、阶段B总报告B0—B3阶段结论、B3最终施工图册；仅读取与权威身份/冲突/责任边界直接相关章节，不重做56项矩阵或38项Mapping。
+- 目录及合同：specs/experience-ui/README.md；PDW总索引§5所列适用专业合同；仅检查其权威定位/职责边界，不因本任务重写专业合同。
+- 交付与准出：唯一融合审查报告、必要治理文件修订、main回读及progress证据；Owner待决事项按PLAN冲突分类处理。
