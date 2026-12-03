@@ -62,13 +62,13 @@
 | PDW-03 | `tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md`；`f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | §17.21.4｜正式关闭裁决 | CLOSED / OWNER_APPROVED | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html`；`011c60885544429c822c7e52d212a1feeb2087f9` |
 | PDW-04 | `tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`；`841610e20373b23a7762ec84bdbd3e26e6ea4a0e` | §21.2｜PDW-04最终状态及正式关闭裁决 | CLOSED / SELF_CHECK_PASS / OWNER_APPROVED（R5原型签收，R7关闭） | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`；`1479f99adb2ef4eb880804d30a13a026b1b309c5` |
 | PDW-05 | `tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md`；`13a0781652de2763830bc5fda5a5f9c67d8faddb` | §13｜R5最终交付自检与PDW-05正式关闭 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/prototypes/墨痕_PDW-05_全平台整合原型_V1.1.html`；`da0fe228dea58b0cd1b6a89664491666a08e49c5` |
-| PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；`a9a54092144b9d5d6c81d5b3d750c39eaee27ab1` | §7｜R5五层交付自检与正式关闭回执；R4 Owner签收记录见§5 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；`aa2a31a6238d42d793a75d6bb1fdffce8104e00a` |
+| PDW-06 | `tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；`a9a54092144b9d5d6c81d5b3d750c39eaee27ab1` | §7｜R5五层交付自检与正式关闭回执；R4 Owner签收记录见§5 | CLOSED / OWNER_APPROVED / SELF_CHECK_PASS_WITH_LIMITATIONS | `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；`0102249b419409ee6696347db81ce9527b0e9435` |
 
-**核验约束：** 上表Blob SHA是本次建立索引时的定位值；B0启动时必须重新从main读取并核对入口与实体SHA。若路径、版本、SHA或回执状态不一致，先确认是否为正常版本更新、修正本索引，再判断是否HOLD；不得以旧SHA直接认定来源失效。PDW-04 R5原型实体SHA已登记为`1479f99adb2ef4eb880804d30a13a026b1b309c5`；本轮B0.1已从main重新读取并核验该实体及Owner签收/关闭回执，原“未固化SHA”提示已失效。
+**核验约束：** 上表Blob SHA是本轮融合时从main读取的当前实体定位值；历史B0—B3初始Mapping曾使用R4旧Blob `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`，不得将旧SHA误作当前R4。后续启动任务仍须重新从main读取并核对入口与实体SHA。若路径、版本、SHA或回执状态不一致，先确认是否为正常版本更新、修正本索引，再判断是否HOLD；不得以旧SHA直接认定来源失效。PDW-04 R5原型实体SHA已登记为`1479f99adb2ef4eb880804d30a13a026b1b309c5`；本轮B0.1已从main重新读取并核验该实体及Owner签收/关闭回执，原“未固化SHA”提示已失效。
 
 
 **全平台原型实体（必须核验，不得只读报告）：**
-- 唯一R4 HTML：`tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。
+- 唯一R4 HTML：`tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`。
 - R4交付报告：`tasks/implementation/PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md`；当前main Blob SHA `552a55cb689955ec2b1f84bd2c4144391fccecbf`（启动时仍须重新读取main并核对）。
 - R5正式收口报告：`tasks/implementation/PDW/PDW-06_R5_五层交付自检与正式收口报告_V0.1.md`；Blob SHA `6b3451b5ce1e4d388a754fb833f9d4c2f28759ba`。
 - PDW-06正式入口：`tasks/implementation/PDW/PDW-06_WATCH浏览与内容消费工作面完整继承设计正式入口_V0.1.md`；Blob SHA `a9a54092144b9d5d6c81d5b3d750c39eaee27ab1`。
@@ -154,7 +154,7 @@
 
 **来源入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；正文标题V1.3；当前Blob SHA以main回读为准。包内R4 HTML和七份专项规范保留原路径、版本和Blob，作为设计来源、历史签收证据及视觉/结构对照材料。
 
-**唯一R4实体：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；本轮核验Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`。
+**唯一R4实体（当前main版本）：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；本轮核验Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`。
 
 **七份专项规范：** 全局底座V1.2、HOME V1.1、EXP V1.2、Studio V1.1、Admin V1.1、Personal Space V1.1、WATCH V1.1；具体路径和Blob SHA以包总索引和本轮映射报告记录为准。
 
