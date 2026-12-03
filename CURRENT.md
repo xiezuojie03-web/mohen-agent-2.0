@@ -3,7 +3,7 @@
 更新时间：2026-12-03（UTC+8）
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
-当前施工计划：tasks/implementation/MAB/PLAN.md V1.50
+当前施工计划：tasks/implementation/MAB/PLAN.md V1.51
 当前阶段：MAB阶段B｜B5执行方自检已通过，等待Owner正式签署阶段B
 
 ## 1. 当前授权与状态
