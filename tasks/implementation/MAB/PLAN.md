@@ -576,7 +576,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 #### PDW-MHKA-01｜PDW成果向MHKA及专业合同体系实质性融合及B0—B3接续复核（重新打开/扩展范围）
 
-**当前状态：** DOCUMENT_FUSION_COMPLETE / B0_REVALIDATED_PASS / B1_REVALIDATED_PASS_WITH_LIMITATIONS / B2_REVALIDATED_PASS_WITH_LIMITATIONS / B3_PARTIAL / H-17_H-18_HOLD / B4_HOLD（2026-12-03）。正式规范和权威路由已实质修订；B3尚未满足七项准出标准，故本任务仍在B3增量闭合阶段。上一轮窄范围报告仅保留其历史事实，不作为本轮准出证据。
+**当前状态：** DOCUMENT_FUSION_COMPLETE / B0_REVALIDATED_PASS / B1_REVALIDATED_PASS_WITH_LIMITATIONS / B2_REVALIDATED_PASS_WITH_LIMITATIONS / B3_PARTIAL / H-17_H-18_READONLY_AUDIT_COMPLETE_BUT_HOLD / B4_HOLD（2026-12-03）。本轮文档授权范围已完成：正式规范融合、权威路由校准、B0—B3再核验及H-17/H-18代码/云端Schema只读审查均已完成；B3仍因实际系统支撑与工程实现未闭合而PARTIAL。下一步须另行授权工程任务解决H-17/H-18，不得将本轮只读核验误读为阻断关闭。上一轮窄范围报告仅保留其历史事实，不作为本轮准出证据。
 
 1. **唯一目标：** 将PDW唯一设计初稿交付包中仍有效的设计要求，按MHKA-00—05及专业合同各自职责正式吸收，形成唯一现行规范链；随后依据融合后的正式规范重新核验B0—B3成果。
 2. **输入：** AGENTS、OWNERSHIP_MAP、PLAN、AUTHORITY_INDEX、CURRENT、TASK_EXECUTION_PROTOCOL；MHKA-00—05；PDW交付包总索引、R4 HTML和七份专项规范；现行适用专业合同；阶段B总报告及B0—B3成果/B3七项验收标准。按实际相关性读取，不扩展为无关全仓审计。
