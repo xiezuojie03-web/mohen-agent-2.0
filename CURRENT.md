@@ -4,11 +4,11 @@
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.50
-当前阶段：MAB阶段B｜B3最终准出复核完成，等待Owner决定是否启动B4
+当前阶段：MAB阶段B｜B4已完成，下一任务为B5
 
 ## 1. 当前授权与状态
 
-本轮Owner授权范围为B3施工图册定点修订与最终准出复核。已完成H-17证据继承、H-18边界裁决、唯一施工图V1.4修订、七项标准验收及必要状态同步。未启动B4/B5/H3/H4或阶段C。
+本轮Owner授权范围仅为B4施工顺序、批次与回归依赖整合。B4已在阶段B唯一总报告V1.1 §13完成C0—C6、40项B3 Mapping、R-01—R-13、依赖/阻塞及阶段C交接矩阵，并通过PLAN V1.50 §7.1规定的B4自检。未启动B5、H3/H4或阶段C；未执行任何C批次施工或R-01—R-13新测试。
 
 | 工作项 | 当前状态 | 说明 |
 |---|---|---|
@@ -20,10 +20,10 @@
 | B1 | PASS_WITH_LIMITATIONS | 原38项继承并增量Mapping，总计40项 |
 | B2 | PASS_WITH_LIMITATIONS | 双轴分类与授权边界已核验 |
 | B3 | PASS | 施工图V1.4；七项标准全部PASS（基础工程范围；高级空间能力条件性开放） |
-| B4 | READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED | PLAN规定的B3准入条件已满足；等待Owner明确启动授权 |
+| B4 | PASS | 唯一阶段B总报告V1.1 §13；C0—C6与R-01—R-13整合完成；仅施工组织准出 |
 | H3跨系统回归 | NOT_READY / NOT_AUTHORIZED | H-18真实数据正向验收未完成；不得启动 |
-| B5 | NOT_STARTED | B4尚未启动 |
-| 阶段C | NOT_AUTHORIZED | B5及Owner独立授权尚未完成 |
+| B5 | NOT_STARTED | PLAN V1.50 §7.1下一任务；本轮未启动 |
+| 阶段C | NOT_AUTHORIZED | 须B5完成、Owner签署阶段B，并另获Owner独立启动授权 |
 
 ## 2. H2工程与CI基线
 
@@ -66,6 +66,6 @@ Supabase项目 `fwrhxddcpkibsnmddcfl` 已应用H1与H2 Migration。H2只修正�
 
 ## 5. 下一步边界
 
-B3已通过，B4满足PLAN §7.1准入条件，但本轮未启动B4。**当前唯一下一步是等待Owner明确决定是否启动B4｜施工顺序、批次与回归依赖整合。** 不启动B5、H3/H4或阶段C；阶段C仍须B5完成、Owner签署阶段B并另获独立授权。
+B4已通过，PLAN V1.50 §7.1下一任务为**B5｜阶段B整合、自检与Owner签署**。本轮未启动B5。B5完成执行方自检后提交Owner审核；只有Owner明确签署唯一阶段B工程交接基线，才能标记`STAGE_B_SIGNED / OWNER_APPROVED`。阶段C仍须Owner另行独立授权，B4/B5均不自动启动阶段C。
 
-**当前结论：B3 PASS；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；H2 PARTIAL；B4 READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED；阶段C NOT_AUTHORIZED。**
+**当前结论：B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；H2 PARTIAL；B5 NOT_STARTED；阶段C NOT_AUTHORIZED。**
