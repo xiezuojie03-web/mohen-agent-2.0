@@ -4,7 +4,7 @@
 
 ## 1. 当前权威入口
 
-- **唯一施工计划：** [MAB PLAN V1.45](tasks/implementation/MAB/PLAN.md)，施工顺序、范围、依赖、准入/准出及验收均以PLAN为准。
+- **唯一施工计划：** [MAB PLAN V1.46](tasks/implementation/MAB/PLAN.md)，施工顺序、范围、依赖、准入/准出及验收均以PLAN为准。
 - **权威来源与任务输入导航：** [AUTHORITY_INDEX](tasks/implementation/MAB/AUTHORITY_INDEX.md)。
 - **任务读取、执行与证据标准：** [TASK_EXECUTION_PROTOCOL](tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md)。
 - **阶段B阶段级总报告：** [阶段B总报告V1.1](tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md)，只承载阶段摘要、状态与成果导航；当前Blob SHA `b151ac626cb28bc612961d43fce55f6645c9b803`。
@@ -28,7 +28,8 @@
 | B1 | B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS |
 | B2 | B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS |
 | B3 | B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY |
-| PDW-MHKA-01 | OWNER_AUTHORIZED / READY_FOR_START；B4前置权威融合任务，尚未执行 |\n| B4 | READY_FOR_START / HELD_PENDING_PDW-MHKA-01；尚未启动 |
+| PDW-MHKA-01 | OWNER_AUTHORIZED / READY_FOR_START；B4前置权威融合任务，尚未执行 |
+| B4 | READY_FOR_START / HELD_PENDING_PDW-MHKA-01；尚未启动 |
 | B5 | NOT_STARTED |
 | 阶段C | NOT_AUTHORIZED / NOT_STARTED；阶段B签署后仍须Owner独立授权 |
 
