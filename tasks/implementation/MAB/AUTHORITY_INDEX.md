@@ -88,11 +88,12 @@
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
 - 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `b151ac626cb28bc612961d43fce55f6645c9b803`。
 - B0.2专属报告V1.0（56项矩阵、11项差异/待补证及逐项处理方案）：路径见上方；当前Blob SHA `0b3648d1af69c78863795cb373e5971b57ab1b16`（含Owner正式批准回执及B0.3差异处理结果索引）。
-- B3唯一施工图册V1.1：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前Blob SHA `105841ed92de78745e87cd382e0a61c4bc2db6b7`；原始初版Blob SHA `c1534f2f6202eaadb6afa6d862966efe730a2a76`仅作历史记录。
+- B3唯一施工图册V1.2：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `698d3d1bc5291a6675ce975b1ec0cb6b69ebd705`；原V1.1和38项初次准出仅作历史记录。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
 
 **B0｜PDW设计权威基线定稿、现行架构/合同差异审查与获批定向修订**
+- **本轮融合后再核验：** PASS；原B0.1—B0.3签收事实保留，当前唯一规范层级已由MHKA-02及其下位体验合同承接，OWNERSHIP_MAP已定点修订。
 - PLAN：完整§7.1 B0.1、B0.2、B0.3及§0；严格按三个子阶段顺序执行。
 - 历史继承输入：原B0完整成果及Owner历史确认；原B3-R/B0基础核验、实质审查矩阵和五批记录中与本轮核对直接相关的证据。仅作为历史证据，不构成本轮审核对象或独立阶段。
 - **B0.1｜PDW设计权威基线定稿：** 以PDW-06正式签收成果及R4完整HTML实体为全平台整合基准；逐包审核PDW-00—PDW-05各自最终正式签发成果及其签收/关闭回执。只核验最终签发版本、实体路径/SHA和正式回执；明确禁止审核过程稿、过程报告、中间原型、推进记录、未签发草案及其他过程成果。形成唯一PDW设计权威基线表，明确R4整合基准与各专项最终签发成果的继承关系和专项独有责任。
@@ -103,9 +104,9 @@
 - 准出：B0.1基线定稿；B0.2报告经Owner明确审核通过；B0.3获批修改完成并自检；总报告/索引/状态/过程证据同步。任一环节未通过，B0保持HOLD，不得启动B1。
 
 **B1｜全平台设计需求与既有工程能力逐项映射继承性复核**
-- **当前状态：** B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS / B2_READY；唯一成果为阶段B总报告V1.1，当前Blob SHA abbc8a5980ec3404ac70c0cdfb8c107a60549899。
+- **原B1历史状态：** B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS（仅对原38项及当时设计基线有效）。**本轮再核验：** PASS_WITH_LIMITATIONS；原38项保留，新增G-07/B-01与X-04/B-02，合计40项；当前代码事实与缺口见融合报告§5。
 - **本轮执行基线：** 起始main HEAD cd2c5f66ba7a98341aad67f53712bdc98d8f89b9；PLAN V1.45；B0_REVIEW_ACCEPTED；原38项Mapping逐项复核完成。
-- **设计输入：** PDW唯一设计初稿交付包总索引正文V1.1、唯一R4 HTML和七份V1.1专项规范；不依赖PDW-00—06历史过程文件。
+- **本轮设计输入：** 融合后的MHKA-02及其唯一详细体验合同、MHKA-03—05和适用专业合同；PDW交付包/R4/七份专项规范仅作来源追溯，不再是现行规范权威。
 - **架构/合同输入：** 当前main MHKA-00—05、B0.3实际修订MHKA-02及八份修订合同；设计合同不等于生产实现。
 - **B0.2输入：** 只读取B0.3差异处理索引和B1待核事项；不重做56项双向核查。
 - **工程输入：** 原38项Mapping指定路径/调用链/测试及受B0.3影响的必要文件；当前Supabase只读Catalog/Schema/RLS/迁移证据。
@@ -113,7 +114,7 @@
 - **准出：** 38/38复核；所有未知项有稳定ID、责任和处理建议；测试/运行边界真实；B2可启动。
 
 **B2｜差异裁决、工程实施分类与授权边界继承性复核**
-- **当前状态：** B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS / B3_READY；本轮唯一成果为阶段B总报告V1.1（当前Blob SHA 98234d03880b15cbcc71c5d3f66b1c8dc34adf3d）。B2未授权生产施工或阶段C。
+- **原B2历史状态：** B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS（仅对原38项及当时设计基线有效）。**本轮再核验：** PASS_WITH_LIMITATIONS；G-07为ADAPT_EXTEND+ADAPT，X-04为NEW_ENGINEERING+ADD；原H-01—H-16/D-01—D-03继续有效，新增H-17/H-18保持HOLD。
 - **PLAN：** 完整§7.1 B2及阶段B报告治理标准。
 - **输入：** 本轮B1准出；原B2.1—B2.6及38项分类；B0最终权威清单；本轮B1更新的38项Mapping、证据索引和HOLD/DEFER/NOT_RUN/NOT_VERIFIED；现行MHKA/专业合同及当前main证据。
 - **执行：** 逐项复核实施性质UI_ONLY/ADAPT_EXTEND/NEW_ENGINEERING/HOLD/DEFER与工程处理动作KEEP/ADAPT/REPLACE/ADD/DEFER双轴分类；对照B0/B1更新后的设计、合同和工程证据，更新最小实现边界、依赖、责任、批次、关闭条件、专业授权门和Owner裁决；继承H-01—H-16、D-01—D-03及个人数据/权限相关限制。不得修改生产工程或把B2分类当作施工授权。
@@ -128,11 +129,11 @@
 - H-17通知本人隔离/生命周期、H-18空间证据数据/服务支撑仍HOLD；B4不得启动。具体关闭条件见B3图册V1.2 §5/§10.4及专项融合报告§6。
 
 **B4｜批次、依赖与回归整合**
-- **当前状态：** READY_FOR_START_WITH_B01_B02_HOLD；PDW-MHKA-01已CLOSED / SELF_CHECK_PASS_WITH_LIMITATIONS。B4按原PLAN条款启动，B-01/B-02相关实施单元不得默认已完成映射，保持HOLD直至取得映射证据和授权。输入：本轮B3最终施工图册及阶段B总报告V1.1《B3施工图定义、编制要求与验收标准》审查结论；阶段B总报告V1.1 §10—§11的C0—C6批次建议和R-01—R-13回归范围。
+- **当前状态：** HOLD / NOT_STARTED。PDW-MHKA-01扩展实质融合及B0—B3再核验尚未全部准出；B3七项标准有两项PARTIAL，H-17/H-18未关闭。不得启动B4。输入：本轮B3最终施工图册及阶段B总报告V1.1《B3施工图定义、编制要求与验收标准》审查结论；阶段B总报告V1.1 §10—§11的C0—C6批次建议和R-01—R-13回归范围。
 - 输出：唯一批次/依赖/回归矩阵及阶段C交接清单；B4不授权阶段C施工。
 
 **B5｜阶段B整合、自检与Owner签署**
-- 输入：本轮B0—B4全部准出成果（含B4前置PDW-MHKA-01准出记录）、唯一阶段B总报告V1.1及附件。
+- 输入：本轮本轮融合及B0—B4全部准出成果（含B0—B3再核验和B4前置条件）、唯一阶段B总报告V1.1及附件。
 - 输出：检查设计权威/专业合同一致性、B0—B3继承链、最终施工图、Mapping/批次/回归、HOLD/DEFER/NOT_RUN、版本与链接；执行方自检后提交Owner正式签署。Owner签署前阶段B不关闭。
 
 ## 6. 阶段C输入路线（当前未授权）
