@@ -2203,3 +2203,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 对包含B5总报告、AUTHORITY_INDEX、CURRENT及AGENTS实质更新的main提交 02364ded50e655137d692ae05b8c10ab3db7c1e0，CI运行47117903134已完成：COMPLETED / SUCCESS；Typecheck、Playwright规格解析、Unit tests、Production boundary regression、K3 traceability、DB fixture preflight、Build、Auth coverage gate及MAB 74 informational audit全部成功，无失败步骤。
 - 该CI运行对应的代码/文档状态已包含B5报告及全部治理状态修复。其后仅追加本progress的证据回读提交；该progress-only HEAD未返回新的workflow run，不将上一运行冒称为对该最终progress提交重新运行。
 - CI成功不表示数据库/真实浏览器/Provider/Agent Runtime/R-01—R-13已运行；这些仍按B5及B4既定状态保持NOT_RUN/NOT_VERIFIED/HOLD。
+
+## 2026-12-03｜阶段C唯一编号统一（Owner授权）
+
+- **任务ID：** MAB-STC-NUMBERING-01
+- **起始main HEAD：** `3d6322f93eec47224a807a34e4da455af4637a67`
+- **最终main HEAD（本记录提交前）：** `1c8cc88825bf0e46b6d726812883a7b5245240c4`
+- **依据：** Owner明确要求阶段C统一使用STC编号、取消C编号；PLAN V1.50、AGENTS、AUTHORITY_INDEX、CURRENT、TASK_EXECUTION_PROTOCOL；阶段B总报告V1.1 §13及B5状态。
+- **正式变更：**
+  1. PLAN.md升为V1.51，§7.2将原两套编号合并为唯一STC-00—STC-06：STC-00准入与基线冻结；STC-01全局底座；STC-02 Studio/Admin；STC-03 WATCH；STC-04个人空间；STC-05 HOME/EXP与跨面协作；STC-06全平台集成、回归、最终验收及Owner签收。
+  2. 原施工准备、批次验收、缺陷修复、回归等不再作为第二套编号，统一成为各STC任务内部控制环节；跨工作面集成和最终验收归入STC-06。
+  3. 阶段B总报告V1.1 §13当前映射表及B5引用同步采用STC-00—STC-06；原C0—C6仅保留为早期版本历史旧称。
+  4. AGENTS、AUTHORITY_INDEX、CURRENT同步唯一编号规则与PLAN V1.51版本。
+- **提交链：** `ed526e16ea308e1c212aefae529f37dd87968f42`（PLAN）；`886e5073f4165702ca3e9060db5fd5b90073f17c`（阶段B报告§13）；`73a88224a330611a49ef24785f4d97c0acfaea2c`（AGENTS）；`9fa23c89738de70f553323d65c64ce1f91b92c7d`（CURRENT）；`1c8cc88825bf0e46b6d726812883a7b5245240c4`（AUTHORITY_INDEX）。
+- **范围与状态：** 仅修订施工计划、阶段C交接映射及治理入口；未修改生产代码/API/数据库/Schema/Migration/RLS/GRANT/权限/Agent Runtime/CI配置/部署；未启动STC-00或任何阶段C施工。阶段B仍为OWNER_REVIEW_REQUIRED / NOT_SIGNED；阶段C仍NOT_AUTHORIZED。
+- **验收：** 已按main逐文件回读确认提交；待最终引用与CI状态核验。
