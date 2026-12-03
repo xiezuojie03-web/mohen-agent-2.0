@@ -263,10 +263,10 @@ API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作�
 
 ## 11.3｜API-022当前main与云端数据库只读核验（2026-12-03）
 
-当前main源码SHA：route.ts \`a05823b58c050aa1bd18e897a8b5efcec0a6d834\`；guard.ts \`1c0e00e2cb3d8158858366ed94c515df4625314f\`；data-access index.mjs \`3e03a2b91392e3fd75440e4545fde31783072ae9\`；node-pg-client.mjs \`1a48966e4221d5f1430943b146f8125894e75dd5\`。
+当前main源码SHA：route.ts `a05823b58c050aa1bd18e897a8b5efcec0a6d834`；guard.ts `1c0e00e2cb3d8158858366ed94c515df4625314f`；data-access index.mjs `3e03a2b91392e3fd75440e4545fde31783072ae9`；node-pg-client.mjs `1a48966e4221d5f1430943b146f8125894e75dd5`。
 
-- GET路由执行\`guardRoute(null,null)\`，守卫只确认Session存在；随后SQL没有\`WHERE user_ref\`，直接按created_at倒序读取最多50行。
-- \`queryRows\`在serverless/pg路径使用环境变量\`DATABASE_URL\`建立直接PostgreSQL连接；当前部署该连接的实际数据库角色未从本轮可见证据确认，不得推断为postgres/service_role或低权角色。
-- 云端\`public.notifications\`实际列为id、user_ref、type、title、body、read、created_at；user_ref是text、NOT NULL、默认'public'；表0行；仅有主键索引，无触发器；RLS已开启但无任何policy；anon/authenticated/service_role均有表级操作GRANT。RLS无policy时低权角色会被拒绝行访问；若应用连接以绕过RLS的特权角色运行，当前无Owner谓词的查询则可能读到所有账户记录。两种情形都不能证明本人隔离可用。
+- GET路由执行`guardRoute(null,null)`，守卫只确认Session存在；随后SQL没有`WHERE user_ref`，直接按created_at倒序读取最多50行。 `apps/web/lib/session.ts@getSession`可取得经`apps/web/lib/auth.ts@getSessionUser`校验后的当前Session uid（session.ts SHA `abecfa1bef76245add5c7f6d3721de6f92a04e73`；auth.ts SHA `1d774d82cbe3fd8919125783f417d4663281b5f8`），但API-022当前未把该uid绑定到通知查询。
+- `queryRows`在serverless/pg路径使用环境变量`DATABASE_URL`建立直接PostgreSQL连接；当前部署该连接的实际数据库角色未从本轮可见证据确认，不得推断为postgres/service_role或低权角色。
+- 云端`public.notifications`实际列为id、user_ref、type、title、body、read、created_at；user_ref是text、NOT NULL、默认'public'；表0行；仅有主键索引，无触发器；RLS已开启但无任何policy；anon/authenticated/service_role均有表级操作GRANT。RLS无policy时低权角色会被拒绝行访问；若应用连接以绕过RLS的特权角色运行，当前无Owner谓词的查询则可能读到所有账户记录。两种情形都不能证明本人隔离可用。
 - 仓库中目前只定位到通知表迁移和GET路由；未找到独立通知产生入口，云端也无触发器。通知生命周期、写入来源、已读更新、账户切换缓存清理均未证。
 - **结论：API-022/H-17保持HOLD。** 不修改生产代码、GRANT、RLS或Schema。关闭前须核实部署连接角色和Session可信uid，按现有user_ref目标完成Owner过滤/低权策略、事件来源与生命周期，并执行跨用户/匿名/过期会话正负验证。
