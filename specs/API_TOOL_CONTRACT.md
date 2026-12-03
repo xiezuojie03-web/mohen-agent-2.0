@@ -242,3 +242,20 @@ API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作�
 ### 10.7 错误与状态一致性
 
 个人数据、EXP、治理和WATCH操作统一区分AUTH_REQUIRED、FORBIDDEN、OWNER_MISMATCH、GRANT_REQUIRED、GRANT_REVOKED、REVISION_STALE、RIGHTS_REVOKED、QUALIFICATION_INVALID、VERSION_CONFLICT、NOT_FOUND、RETRYABLE_FAILURE和UNKNOWN_COMMIT_RESULT。UNKNOWN_COMMIT_RESULT不得当作失败或成功；必须按幂等键查询原回执后决定是否重试。
+
+
+## 11｜GlobalSearch与NotificationCenter接口语义（2026-12-03）
+
+本节承接MHKA-02及其下位产品体验合同的B-01要求，补足API/Tool层服务语义。它不冻结未经核验的HTTP URL，不要求一个UI按钮对应一个Route；应优先复用当前有效的公开作品检索、通知事件和账户服务。只有确认不存在等价服务后，才由B1/B2冻结最小接口落点。
+
+### 11.1 GlobalSearch服务
+
+逻辑输入：关键词`q`、内容/范围筛选`filters`、分页游标`cursor`。逻辑输出：符合当前公开资格的结果列表、必要的公开状态摘要、下一游标及可重试错误。服务只检索当前有效PublishedWork及明确获准进入公共索引的内容；不得返回未发布草稿、私有研究材料、私有项目或未获公开资格的资产。每次请求重新核验当前消费者、purpose、scope、rights、qualification和撤权状态。EMPTY与服务失败必须区分；查询无效不得静默扩大检索范围。
+
+### 11.2 NotificationCenter服务
+
+逻辑输入必须来自可信当前Session/Principal及cursor，不接受客户端指定其他用户Owner。逻辑输出包括本人通知事件摘要、时间、已读状态、服务端未读数和下一游标。已读/全部已读属于写操作，必须有服务端授权、幂等键和持久化回执后才可更新UI真实状态。未登录/会话过期返回AUTH_REQUIRED；不得返回缓存中的私有通知或旧未读数。
+
+### 11.3 共用接口约束
+
+搜索和通知均须区分CLOSED、LOADING、READY、EMPTY、ERROR_RETRYABLE等产品面板状态与服务端错误；NotificationCenter另有AUTH_REQUIRED，搜索输入另有QUERY_INVALID。服务端必须失败关闭，不能以HTTP成功但业务失败的模糊响应伪装完成。响应字段、路由、Schema、索引技术和通知存储表由当前代码/合同核验后确定；本节不创建第二搜索索引或通知真源。生产服务和浏览器状态当前均不得标记已实现，须由工程映射和授权批次验证。
