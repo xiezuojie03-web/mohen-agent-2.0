@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.47）；当前任务为PDW成果向MHKA及专业合同体系实质性融合，并依次重新核验B0—B3。上一轮PDW-MHKA-01仅完成有限的UI权威路由校准，不代表正式规范融合完成；本轮已重新打开并扩展范围。B0—B3再核验未全部准出前，B4保持HOLD；阶段C未授权。产品体验唯一上位权威为MHKA-02，唯一详细体验下位合同为`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`；PDW交付包仅保留为设计来源/历史证据，不再是现行规范权威。B3七项施工图标准见阶段B总报告，必须逐项以证据验收，不得预设通过。
+> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.48）；当前任务为完成H-17/H-18定点只读核验并闭合B3七项标准。PDW有效设计已实质吸收进MHKA及专业合同，产品体验唯一上位权威为MHKA-02，唯一详细体验下位合同为`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`；PDW交付包仅保留为设计来源/历史证据，不再是现行规范权威。B0本轮再核验PASS，B1/B2为PASS_WITH_LIMITATIONS，B3为PARTIAL；H-17/H-18保持HOLD，B4为HOLD/NOT_STARTED，阶段C未授权。B3七项施工图标准见阶段B总报告V1.1及当前B3施工图V1.2，必须逐项以证据验收，不得预设通过。
 
 ## 1. 权威分工
 
