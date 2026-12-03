@@ -11,7 +11,7 @@
 | 当前真实状态 | `CURRENT.md` | 每次读取顶部状态摘要及当前活动阶段/任务状态块；其他专项状态按任务路线定向读取 |
 | 读取、执行、冲突与证据标准 | `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` | 每次任务完整读取 |
 | 过程回执 | `tasks/implementation/MAB/progress.md` | 只回查当前任务相关记录 |
-| **唯一UI/UX设计权威** | PDW唯一设计初稿交付包总索引、包内唯一R4 HTML及七份专项技术规范；权威职责由MHKA-02 §14确立 | PDW交付包是全平台唯一UI/UX设计权威；R4是唯一整合视觉/结构/交互原型，七份专项规范（全局底座正文V1.2，其余六份V1.1）承担专项细则。MHKA-02仍是产品行为、工作面身份/功能、体验语义与验收的上位权威；MHKA-03—05及专业合同约束知识/数据、Agent/能力、接口/权限/持久化/运行。experience-ui README仅为目录导航，旧五图/U07、CEI-01、M1、V0.9.1等不得与PDW并列。 |
+| **产品体验唯一规范链** | MHKA-02及其唯一授权下位合同`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | MHKA-02唯一掌管产品行为、工作面身份/职责、功能语义和体验验收；下位合同承载详细视觉/布局/交互/跨面体验。PDW交付包仅为历史设计来源/视觉参照，不再是现行规范权威；MHKA-03—05及专业合同分别约束知识/数据、Agent/能力、接口/权限/持久化/运行。 |
 | 专业设计权威 | `governance/mhka/MHKA-00_Governance_Charter.md` 至 `MHKA-05_Software_Engineering_and_Operations.md` | 按当前任务路线指定主题/章节读取，不默认通读六份 |
 | M5/D-L-G/身份权限/发布等专业合同 | PLAN、阶段B报告及各合同正式文件 | 按Mapping ID和本索引路线定向读取完整相关条款 |
 
@@ -22,7 +22,7 @@
 | PDW-CHAIN-01 | PDW-00—PDW-06为七个正式工作包，按唯一顺序递进；PDW-06是在PDW-05推进过程中后续增补并正式纳入，不是附属任务 | PLAN §6；阶段B总报告V1.1 §B0.3 | 所有阶段B/C；涉及全平台设计的后续任务 |
 | PDW-PROTOTYPE-01 | PDW-00—PDW-06的HTML原型是递进继承、叠加和校准链；前序HTML仅作阶段参考与溯源 | PLAN §6；阶段B总报告V1.1 §B0.3 | 所有阶段B/C及全平台设计/工程映射任务 |
 | PDW-R4-01 | PDW-06 R4是唯一当前完整全平台整合HTML原型；PDW-05 V1.1仅为其直接历史父原型 | 阶段B总报告V1.1 §B0.3；PDW-06正式入口§2/§4—§7；R4/R5报告 | 所有阶段B/C；涉及全平台设计基线的任务 |
-| PDW-SPECIAL-01 | 七个工作包各自最新正式签收成果继续承担专项独有行为、状态、数据/权限、跨面交接、工程映射、依赖和HOLD/DEFER责任；R4不取代专项成果 | 阶段B总报告V1.1 §B0.3及§2；各PDW正式入口/关闭报告 | 所有阶段B/C；涉及对应工作面的任务 |
+| PDW-SPECIAL-01 | 七个工作包各自最终签收成果作为设计来源和历史追溯证据；其有效规则须按职责吸收到MHKA-02下位体验合同或MHKA-03—05及专业合同，PDW文件本身不再承担现行规范责任 | PDW交付包总索引V1.3；本轮逐项吸收映射报告 | 仅来源追溯；不得作为工程执行规范 |
 | MAB-REPORT-01 | 阶段B总报告V1.1是唯一阶段级汇总与导航文件；B0.2另有PLAN明确授权的唯一专属详细成果报告，承载完整矩阵并作为B0.3直接依据。其他子阶段不得自动仿建专属报告 | PLAN V1.46 §7.1 B0.2/B0.3、§7.1.1；阶段B报告治理标准 | B0—B5，尤其B0.2/B0.3 |
 | MAB-B0.2-REPORT-01 | B0.2唯一专属报告完整承载核查原则、权威身份、56项双向矩阵、11项差异/待补证、Owner审核事项和自检；是B0.2唯一详细成果及B0.3直接执行依据。阶段B总报告V1.1只保留阶段级摘要、状态与成果导航。 | PLAN V1.46 §7.1 B0.2/B0.3、§7.1.1；B0.2专属报告§1—10 | B0.2、B0.3、B1（按B0准出继承） |
 | MAB-B-REVIEW-01 | 取消独立B3-R阶段；其设计权威一致性审查、必要修订/Owner裁决、B0/B1/B2继承性审核和B3施工图继承修订责任分别纳入B0、B1、B2、B3 | PLAN V1.46 §7.1 B0—B3；阶段B总报告V1.1及原B3-R历史附件 | B0、B1、B2、B3、B4、B5 |
@@ -30,7 +30,7 @@
 | MAB-B0.3-OWNER-APPROVAL-01 | Owner于2026-12-02正式批准B0.2差异矩阵与B01—B07、DE01、G01处理方向，并授权执行方专业判断B02—B07领域模型/事件/API/权限/持久化/跨合同映射；G02/G03逐项工程Mapping进入B1。仅授权设计/合同文档修订，不授权生产工程。 | B0.2专属报告V1.0末尾《B0.2 Owner正式审核回执与B0.3授权》 | B0.3、B1—B3 |
 | MAB-B0.3-OUTCOME-01 | B0.3已按Owner批准方案修改MHKA-02及八份专业合同；普通用户移动导航为HOME/EXP/Studio/WATCH/Personal Space五项，Admin走账户/工作身份/授权入口；ProductLevel为reader/explorer/creator无层号枚举；PersonalDataGrant语义唯一归SECURITY §12.2；TaskReceipt/ExecutionReceipt/Checkpoint分层。G02/G03工程映射由B1/B2完成；API-081/Schema/RLS仍HOLD。 | 阶段B总报告V1.1 §B0.11；B0.2专属报告Owner回执 | B1—B4 |
 | MAB-B3-DRAFT-01 | 原B3施工图册V1.0为历史初版；原始Blob SHA c1534f2f6202eaadb6afa6d862966efe730a2a76，已由本轮B3在同一文档ID/路径上继承修订，不再作为当前最终施工图。 | 原B3施工图册V1.0历史Blob；PLAN V1.46 §7.1 B3 | 历史记录 |
-| MAB-B3-FINAL-01 | B3已在原MAB-B3-BLUEPRINT-01路径形成V1.1最终施工图册；38项Mapping全部保留并逐项补齐合同/事实/双轴裁决/数据API事件权限/依赖责任/验收回归/失败恢复回滚/HOLD解除/授权门；B3_COMPLETE，PDW-MHKA-01已准出；B4可启动，但B-01/B-02相关实施单元保持HOLD，NON_AUTHORIZING。 | PLAN V1.45 §7.1 B3；阶段B总报告V1.1 §B3；施工图册V1.1 | B4、B5及阶段B签署前的后续任务 |
+| MAB-B3-FINAL-01 | 原B3 V1.1施工图册及38项Mapping的初次准出结论保留为历史事实；因本轮正式规范融合新增/变化要求，必须重新核验和定点修订后才能恢复B4准入。 | 原阶段B总报告V1.1 §B3；原施工图册V1.1；本轮PLAN V1.47 | 本轮B3再核验及后续B4准入 |
 | MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
 | MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §3；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B0—B3 |
 
@@ -152,57 +152,32 @@
 - 任何历史资料/对话/Library副本只有在其具体约束被正式写入当前main中的Owner裁决、MHKA、专业合同或PLAN后，才按该正式归属生效。
 
 
-## 8. PDW唯一设计初稿交付包
+## 8. PDW签收设计来源与历史追溯（非现行规范权威）
 
-**唯一正式入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；正文内容版本V1.1；Blob SHA `1d84be4b551019437d9f7ce8e2dd864cc8f4f64e`。本入口登记唯一R4实体、七份V1.1技术规范、全面自检报告及外部技术合同依赖。
+**来源入口：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md`；正文标题V1.3；当前Blob SHA以main回读为准。包内R4 HTML和七份专项规范保留原路径、版本和Blob，作为设计来源、历史签收证据及视觉/结构对照材料。
 
-**唯一全平台HTML：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；Blob SHA `aa2a31a6238d42d793a75d6bb1fdffce8104e00a`。由原路径Git移动，Blob保持不变；原路径已删除，不存在复制件。
+**唯一R4实体：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`；本轮核验Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`。
 
-**七份专项技术规范：** 全局底座 `f43b32204439a646a025a6d816047aef9f821dc0`；HOME `3b547f57952cb9bf028a15120a88713ace5f2e6e`；EXP `fba5ec29070130716a563b613bbd1ba5d2a8b278`；Studio `05abd72e0cb17e479d9637c03a45f7c352a9a206`；Admin `8d450b80587941fea26168f36cf63142d85b8a8a`；Personal Space `715b6381b6eb4c0c55ed24ab32928431156370ad`；WATCH `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`。均为V1.1。
+**七份专项规范：** 全局底座V1.2、HOME V1.1、EXP V1.2、Studio V1.1、Admin V1.1、Personal Space V1.1、WATCH V1.1；具体路径和Blob SHA以包总索引和本轮映射报告记录为准。
 
-**全面自检报告：** `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包全面自检与独立工程衔接验证报告_V1.0.md`；Blob SHA `5246a993b6ccf82a2ab767bc4a8fdf8cb46990f7`；结论 `SELF_CHECK_PASS_WITH_BOUNDARIES`。
+**当前使用边界：** 不得把PDW包、R4或七份专项规范作为当前工程规范入口；不得要求工程执行者回读PDW历史过程文件。现行规范必须从MHKA-02及其唯一授权下位体验合同读取，技术能力按MHKA-03—05和各专业合同读取。PDW来源材料不迁移、不复制为第二套规范。
 
-**使用边界：** PDW历史正式入口/关闭报告仅作来源追溯，不是理解设计的前置依赖。实现底层能力时按总索引定点读取适用专业合同；PDW是唯一详细UI/UX设计权威，但不替代MHKA及专业合同的语义/技术权威。B0.1/B0.2已获Owner批准，B0.3按批准方案完成MHKA-02及八份专业合同修订；B1/B2已完成38项映射与裁决；B3已形成V1.1最终施工图册并准出。前置治理任务PDW-MHKA-01已完成，当前回归B4；B-01/B-02相关实施单元仍保持HOLD直至映射证据和授权闭合。不得因本任务修改PDW签收成果或启动生产施工。
+## 9. 现行产品体验规范权威链
 
-**B0.2核查矩阵导航：** 阶段B总报告V1.1 §B0.2.1.1记录Owner连续补充原则；§B0.2.4—§B0.2.5为唯一56项双向多维度核查矩阵及四方向结论；§B0.2.6—§B0.2.10登记B01—B07、DE01、G01—G03共11项差异/冲突/待补证及处理方案、Owner状态和B0.3边界。Owner已明确F06和双组件原则；G02/G03为HOME历史世界/WATCH作品世界的服务映射待证，不预先认定技术缺失。
+- **上位产品体验权威：** `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md`；唯一掌管产品行为、工作面身份/职责、功能范围、体验模式、产品语义和体验验收。
+- **唯一详细体验下位合同：** `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`；Blob SHA以main回读为准；受MHKA-02授权，承载全局视觉/布局/组件/交互、六工作面体验、跨面行为和可访问性验收，不与MHKA-02并列。
+- **专业架构与合同：** MHKA-03—05及其专业合同分别约束知识/数据/几何主张、Agent/专业能力、API/接口/身份权限/持久化/运行。详细Owner和文件归属见OWNERSHIP_MAP。
+- **治理与冲突：** MHKA-00负责权威生效、变更和冲突升级；Owner保留产品方向/重大架构取舍最终裁决。
+- **历史材料：** PDW、旧五图/U07、CEI-01、M1、V0.9.1和工程CSS仅在现行MHKA/合同明确承接的范围内继续有效；其余历史视觉/布局/交互规则不再生效。
 
-**当前未决边界：** B01—B07、DE01、G01已按Owner批准方案完成设计合同修订；G02/G03的逐项工程Mapping、HOME精选/关系服务等价性和WATCH策展/关系发现服务等价性由B1按PLAN继续核验，未验证前不得宣称生产已具备。B0已准出，B1可按PLAN启动；阶段C仍未授权。
+## 10. 当前任务输入路线：PDW正式规范实质融合与B0—B3再核验
 
-## 9. 全平台唯一UI/UX设计权威（PDW-MHKA-01）
+- **PLAN：** PLAN V1.47中PDW-MHKA-01扩展任务完整条款，以及B0—B3既有任务定义、B3七项施工图标准和§7.1.1报告治理规则。
+- **固定入口：** AGENTS.md、OWNERSHIP_MAP.md、PLAN.md、CURRENT.md、AUTHORITY_INDEX.md、TASK_EXECUTION_PROTOCOL.md；按各自规定完整/定向读取。
+- **PDW来源：** 第8节唯一交付包总索引、R4实际HTML、七份专项规范；只作为设计来源，按内容映射读取，不作为现行规范。
+- **现行架构：** MHKA-00—05；必须核对产品体验语义、知识/几何主张、Agent、软件/接口/权限/持久化和运行边界。
+- **专业合同：** EXPERIENCE_CONTRACT、API_TOOL_CONTRACT、SECURITY_ACCESS_CONTRACT、PERSISTENCE_BINDING_CONTRACT、AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT、H1_H2_H3_AND_COMPONENTS_CONTRACT及按映射涉及的其他合同；只读取适用完整条款。
+- **B0—B3成果：** 阶段B总报告V1.1、B0.2专属报告、原38项Mapping、B2差异裁决、B3唯一施工图册及其七项验收标准。保留有效内容，按融合变化定点修订。
+- **B-01/B-02特别映射：** GlobalSearch/NotificationCenter进入明确全局Mapping；EXP空间证据S1—S5进入明确EXP Mapping。不得仅凭概念相似宣告覆盖。
+- **交付与准出：** 本轮唯一融合/再核验报告、MHKA/合同正式修订、B0—B3结果、修订B3施工图册和七项自检；更新OWNERSHIP_MAP、AGENTS、AUTHORITY_INDEX、CURRENT及progress。B3未满足七项标准不得进入B4。
 
-**唯一权威入口：** PDW唯一设计初稿交付包总索引（稳定路径：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md；main正文版本V1.3；Blob SHA以main回读为准）。
-
-**唯一整合原型：** 包内PDW-06 R4 HTML；当前核验Blob SHA为0102249b419409ee6696347db81ce9527b0e9435。R4只承担整合视觉/结构/交互表达，不吞并专项责任。
-
-**专项设计权威：** 同一交付包内七份专项技术规范：全局底座正文V1.2；HOME、EXP、Studio、Admin、Personal Space、WATCH正文V1.1。版本、Blob SHA及路径以包内总索引和main实际内容为准。
-
-| 专项规范 | 当前main路径（交付包内相对路径） | 内容版本 | 当前Blob SHA |
-|---|---|---|---|
-| 全局底座 | 技术规范/全局底座/全局体验底座与墨痕行为技术规范_V1.1.md | V1.2 | 32c45a2efe976a1c924f5008ba0cad66f8c9f120 |
-| HOME | 技术规范/HOME/HOME发现舞台与主题交接技术规范_V1.1.md | V1.1 | 3b547f57952cb9bf028a15120a88713ace5f2e6e |
-| EXP | 技术规范/EXP/EXP探索导演与探索对象状态技术规范_V1.1.md | V1.2 | 1defe6824136befda326052ea08c9e30cb74a288 |
-| Studio | 技术规范/Studio/Studio研究创作与作品交付技术规范_V1.1.md | V1.1 | 05abd72e0cb17e479d9637c03a45f7c352a9a206 |
-| Admin | 技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md | V1.1 | 8d450b80587941fea26168f36cf63142d85b8a8a |
-| Personal Space | 技术规范/Personal Space/PersonalSpace个人兴趣脉络与继续体验技术规范_V1.1.md | V1.1 | 715b6381b6eb4c0c55ed24ab32928431156370ad |
-| WATCH | 技术规范/WATCH/WATCH作品浏览沉浸消费与跨面交接技术规范_V1.1.md | V1.1 | f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e |
-
-**版本身份提示：** 包总索引当前main Blob SHA为7ca868cbd1199b24a7271424051123435ce44197，标题为V1.3；其开篇元数据行仍写“正文内容版本升级为V1.2”，与标题不一致。为避免执行者猜测，本索引以稳定路径、当前Blob SHA、标题V1.3及B-01/B-02吸收标记共同识别当前文件；本任务不修改已签收PDW包。
-
-**职责关系：**
-- Owner裁决高于所有设计文件；MHKA-00管理权威生效和治理。
-- MHKA-01—05分别保持其唯一语义Owner职责；MHKA-02定义产品行为/工作面身份/功能范围/体验语义，PDW在该边界内唯一决定详细UI视觉、布局、交互和体验状态。
-- MHKA-03—05及专业合同分别约束知识/数据、Agent/专业能力、软件/接口/权限/持久化/运行；PDW不得改变其真源、权限、业务规则或技术事实。
-- 旧五图规范、U07材料、CEI-01、M1施工材料、V0.9.1和工程CSS均不构成并列UI设计权威。旧材料中只有已由现行MHKA/专业合同明确承接的非UI专业约束继续有效；缺失于main的旧原件不得推定已逐条审查。
-
-**唯一执行路由：** 任何UI/UX设计、审查、施工图引用和工程实现，先读取PDW总索引及R4；再按工作面读取相应专项规范；涉及底层能力时按PDW总索引§5读取相关专业合同，并读取对应MHKA语义Owner章节。冲突按MHKA-00与MHKA-02 §14处理，不允许执行者在PDW、旧UI规范、MHKA之间自行猜测。
-
-## 10. PDW-MHKA-01任务输入路线
-
-- PLAN：PLAN V1.46 §7.1中PDW-MHKA-01完整条款，以及§0、§7.1.1；PDW-MHKA-01已CLOSED，当前下一任务为B4。
-- 固定入口：AGENTS.md、CURRENT.md、AUTHORITY_INDEX.md、TASK_EXECUTION_PROTOCOL.md；完整读取。
-- 架构：MHKA-00 §1、§3、§5、§8、§9；MHKA-01相关价值条款；MHKA-02 §1—§14；MHKA-03—05与涉及工作面/对象/能力相关的完整章节。
-- PDW：唯一交付包总索引、R4实际HTML实体、全局底座及六工作面专项规范；核验B-01/B-02吸收状态和当前Blob SHA。不得回到ChatGPT资料库或历史过程研究。
-- 既有融合/工程继承：B0.2唯一报告及Owner批准回执、B0.3差异处理结果索引、阶段B总报告B0—B3阶段结论、B3最终施工图册；仅读取与权威身份/冲突/责任边界直接相关章节，不重做56项矩阵或38项Mapping。
-- 目录及合同：specs/experience-ui/README.md；PDW总索引§5所列适用专业合同；仅检查其权威定位/职责边界，不因本任务重写专业合同。
-- 交付与准出：唯一融合审查报告、必要治理文件修订、main回读及progress证据；Owner待决事项按PLAN冲突分类处理。
-- **唯一融合审查报告：** `tasks/results/MAB/墨痕_PDW-MHKA-01_权威融合审查与执行自检报告_20261203_V1.0.md`；记录权威层级、双向融合、旧UI定义替代、专业合同核验、B-01/B-02映射HOLD及自检结果。
