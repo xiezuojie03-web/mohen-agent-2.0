@@ -82,9 +82,9 @@
 
 ## 5. 阶段B唯一成果与任务输入路线
 
-**当前阶段B子阶段状态（2026-12-03）：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED；B5 NOT_STARTED。H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA。阶段C NOT_AUTHORIZED。
+**当前阶段B子阶段状态（2026-12-03）：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 NOT_STARTED（PLAN V1.50 §7.1下一任务）。H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA。阶段C NOT_AUTHORIZED。
 
-**阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `807ba77efe02fe6893cc834a89c1c1a060f39d5f`。
+**阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `da5c644a9cd5e48ab52495849fa29b7c212c9251`。
 
 **B0.2唯一专属报告：** `tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md`（完整矩阵与差异方案；B0.2/B0.3必读，B0.3直接依据）。
 
@@ -131,11 +131,11 @@
 - 已正式修订MHKA-00/02/03/05、体验下位合同、EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同、OWNERSHIP_MAP、experience-ui README、AGENTS、PLAN和本索引；PDW包不搬迁、不改写。
 - B0：PASS；B1：PASS_WITH_LIMITATIONS；B2：PASS_WITH_LIMITATIONS；B3：PASS。唯一施工图V1.4保留40项施工单元，七项标准全部PASS；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA，基础能力可施工、高级空间能力条件性开放。
 - B3七项标准最终均PASS：系统支撑明确与工程任务可执行均按B3基础空间体验范围验收；S1—S4依赖真实数据/方法，S5依赖原图来源及使用权利，均设条件门。H-17证据见H2报告V1.0 §4—§6；H-18边界及实现证据见B3图册V1.4 §3/§9/§10.9、H2报告V1.0 §5—§10及相关专业合同。
-- H-17已PASS/CLOSED；H-18仍PARTIAL/BLOCKED_REAL_DATA，但只阻断高级空间能力启用，不阻断B3基础施工图准出。B4已满足PLAN准入条件但未启动，等待Owner明确授权。H-18真实数据、方法/几何与生产正向验证条件见B3图册V1.4 §10.9、H2报告V1.0 §5—§10及API/DATA/SECURITY/PERSISTENCE合同。
+- H-17已PASS/CLOSED；H-18仍PARTIAL/BLOCKED_REAL_DATA，但只阻断高级空间能力启用，不阻断B3基础施工图准出。B4已PASS，C0—C6与R-01—R-13整合结果见阶段B总报告V1.1 §13；B5未启动。H-18真实数据、方法/几何与生产正向验证条件见B3图册V1.4 §10.9、H2报告V1.0 §5—§10及API/DATA/SECURITY/PERSISTENCE合同。
 
 **B4｜批次、依赖与回归整合**
-- **当前状态：** READY_PENDING_OWNER_AUTHORIZATION / NOT_STARTED。B3 V1.4七项标准全部PASS，H-17 PASS/CLOSED，H-18 PARTIAL/BLOCKED_REAL_DATA但高级空间能力已条件性隔离；B4仅进行批次/依赖/回归整合，须等待Owner明确授权。输入：B3施工图V1.4及阶段B总报告V1.1 §10.9；本报告所列C0—C6批次建议和R-01—R-13回归范围。
-- 输出：唯一批次/依赖/回归矩阵及阶段C交接清单；B4不授权阶段C施工。
+- **当前状态：** PASS。Owner已授权完成B4；唯一成果见阶段B总报告V1.1 §13，C0—C6原序继承、40项B3 Mapping全覆盖、R-01—R-13逐项完成批次/依赖/证据/关闭条件映射。H-17 PASS/CLOSED、H-18 PARTIAL/BLOCKED_REAL_DATA及其他HOLD/DEFER/NOT_RUN/NOT_VERIFIED均按原状态保留。
+- **边界：** B4只完成施工组织，不授权阶段C或任一C批次；本轮未执行回归或生产工程。下一任务为B5。
 
 **B5｜阶段B整合、自检与Owner签署**
 - 输入：本轮本轮融合及B0—B4全部准出成果（含B0—B3再核验和B4前置条件）、唯一阶段B总报告V1.1及附件。
