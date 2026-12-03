@@ -132,11 +132,11 @@
 
 | 文件 | 当前Blob SHA |
 |---|---|
-| `AGENTS.md` | `4834d6b3cf15aebcf7c60465da741e430691bd02` |
+| `AGENTS.md` | `c363ebc036672fff0fd3c3eae8a910adfd5cdfd2` |
 | `OWNERSHIP_MAP.md` | `39a1a1553158172ca4655590a439be3323b81d97` |
 | `tasks/implementation/MAB/PLAN.md` V1.48 | `8d5e908001c6a6563d8b74c702dd5a3b4d85b80b` |
 | `tasks/implementation/MAB/AUTHORITY_INDEX.md` | 以main当前回读为准（避免本册与权威索引相互引用形成循环SHA） |
-| `CURRENT.md` | `505d6945c1cfa314b8c53d255ae6ba601c889cbc` |
+| `CURRENT.md` | `155e04737b1f02b9b10d6402f3f6da3df7b52502` |
 | `governance/mhka/MHKA-00_Governance_Charter.md` | `be31cdadb3233ed8d6a3c7fc4a0be39ccf0db3e7` |
 | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | `a7ecadcfd2c5a7dc5bdab4365733f933eda926ab` |
 | `governance/mhka/MHKA-03_Knowledge_World_and_Data_Architecture.md` | `337647e00de9d1e7927eb130bc16e4465eb3d4b3` |
