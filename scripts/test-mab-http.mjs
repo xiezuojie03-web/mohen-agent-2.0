@@ -97,9 +97,11 @@ try {
     (select column_default is null from information_schema.columns where table_schema='public' and table_name='notifications' and column_name='user_ref')::text,
     (select count(*) from public.notifications)::text,
     (select rolbypassrls from pg_roles where rolname='mohen_app_runtime')::text,
-    (select rolbypassrls from pg_roles where rolname='postgres')::text
+    (select rolbypassrls from pg_roles where rolname=current_user)::text,
+    (select pg_get_userbyid(proowner)=current_user from pg_proc where oid='world.read_historical_space_evidence(text)'::regprocedure)::text,
+    (select pg_get_userbyid(proowner)=current_user from pg_proc where oid='control.notify_execution_receipt_requester()'::regprocedure)::text
   )`);
-  const expectedH1Probe='true|true|true|true|false|false|false|false|true|false|2|1|true|0|false|true';
+  const expectedH1Probe='true|true|true|true|false|false|false|false|true|false|2|1|true|0|false|true|true|true';
   if(h1Probe!==expectedH1Probe)throw Error('H1_MIGRATION_FIXTURE_ACL_MISMATCH:'+h1Probe);
   console.log('H1_MIGRATION_FIXTURE_PASS runtime-acl-rls-trigger-spatial-read-function-no-backfill');
   if(process.env.MOHEN_TEST_STORAGE_CONFIG){

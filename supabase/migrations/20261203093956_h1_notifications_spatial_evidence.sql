@@ -6,8 +6,12 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'mohen_app_runtime') THEN
     RAISE EXCEPTION 'H1 requires the existing mohen_app_runtime role';
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'postgres' AND rolbypassrls) THEN
-    RAISE EXCEPTION 'H1 requires the existing postgres migration owner with BYPASSRLS';
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_catalog.pg_roles
+     WHERE rolname = current_user
+       AND rolbypassrls
+  ) THEN
+    RAISE EXCEPTION 'H1 requires the migration executor to have BYPASSRLS; mohen_app_runtime is not an eligible migration owner';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_proc WHERE oid = pg_catalog.to_regprocedure('control.current_app_user_id()')) THEN
     RAISE EXCEPTION 'H1 requires control.current_app_user_id()';
@@ -112,7 +116,6 @@ BEGIN
 END;
 $function$;
 
-ALTER FUNCTION control.notify_execution_receipt_requester() OWNER TO postgres;
 REVOKE ALL ON FUNCTION control.notify_execution_receipt_requester()
   FROM PUBLIC, anon, authenticated, service_role, mohen_app_runtime;
 
@@ -123,7 +126,7 @@ CREATE TRIGGER notifications_from_execution_receipt
   EXECUTE FUNCTION control.notify_execution_receipt_requester();
 
 COMMENT ON FUNCTION control.notify_execution_receipt_requester() IS
-  'Creates one user-scoped NotificationCenter event for a new real execution receipt; no historical backfill.';
+  'Creates one user-scoped NotificationCenter event for a new real execution receipt; no historical backfill. SECURITY DEFINER owner is the BYPASSRLS migration executor.';
 
 -- H-18: a claim-to-evidence relation is the minimum missing physical link.
 -- Evidence provenance/version/rights remain sourced from evidence.material_evidence and source.*.
@@ -314,7 +317,6 @@ AS $function$
   );
 $function$;
 
-ALTER FUNCTION world.read_historical_space_evidence(text) OWNER TO postgres;
 REVOKE ALL ON FUNCTION world.read_historical_space_evidence(text)
   FROM PUBLIC, anon, authenticated, service_role;
 GRANT USAGE ON SCHEMA world TO mohen_app_runtime;
@@ -324,4 +326,4 @@ GRANT EXECUTE ON FUNCTION world.read_historical_space_evidence(text)
 COMMENT ON TABLE world.historical_space_claim_evidence IS
   'Evidence links for historical space claims. Source/version/rights remain owned by evidence.material_evidence and source.*; no geometry is implied by a link.';
 COMMENT ON FUNCTION world.read_historical_space_evidence(text) IS
-  'Read-only EXP service projection. Textual spatial scope, spatial relations and unverified geometry claims remain distinct; missing evidence and metadata are reported, never inferred.';
+  'Read-only EXP service projection. Textual spatial scope, spatial relations and unverified geometry claims remain distinct; missing evidence and metadata are reported, never inferred. SECURITY DEFINER owner is the BYPASSRLS migration executor.';
