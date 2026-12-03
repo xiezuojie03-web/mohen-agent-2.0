@@ -1892,3 +1892,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **最终回读记录：** 本轮开始HEAD为`c00b266272ff77e2ac05291a4b9509c1271c59b9`；已确认原`tasks/implementation/CEI-UI-ITERATION/`路径在main树中为空/不存在，CEI两份文件只存在于`tasks/research/CEI-01/design-specs/`；当前main树中不存在精确文件名`UI_五图前端施工规范_V1.0`，对该精确路径的Git提交历史查询亦无记录。阶段B总报告作废说明Blob SHA为`411af02873692f8648f6f407d3a962f884930c6c`；AUTHORITY_INDEX已同步该SHA。该问题仍保持`UNRESOLVED_REFERENCE / HOLD`，本轮没有擅自指定替代规范。
 
 - **最终治理索引同步：** AUTHORITY_INDEX已将缺失的`UI_五图前端施工规范_V1.0`明确标记为`UNRESOLVED_REFERENCE / HOLD`；当前同步前main HEAD为`2b889f074f99ac9f7908a7bd04ad4c8334c0b988`，索引Blob SHA为`97b88b7a3195946a6d5c9b391e3fcba623a45e44`。
+
+- **U07来源边界补充核验：** `specs/requirements/u07-action-contracts.csv`为62模块/152动作机器追溯账，不是视觉/布局设计规范；`apps/web/app/five-ui.css`是工程实现样式，不是设计权威。历史M0/E1报告提及的U07 V4候选交付包不在当前main。已在`specs/requirements/TRACEABILITY_INDEX.md`、`specs/experience-ui/README.md`、MHKA-02、AGENTS及AUTHORITY_INDEX中明确该边界。同步前main HEAD：`9d6e134ba48beb9b1078fc0f3ded9d5f1c7bc6af`。
