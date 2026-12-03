@@ -1399,7 +1399,7 @@ function openGlobalPanel(which){
  globalAccountMenu?.classList.remove("open");globalAccountButton?.setAttribute("aria-expanded","false");
  closeGlobalPanels(false);
  if(which==="search"){setGlobalPopoverState(globalSearchButton,globalSearchPanel,true);$("globalSearchInput")?.focus();}
- else{setGlobalPopoverState(globalNotificationButton,globalNotificationPanel,true);renderGlobalNotifications();(globalNotificationList.querySelector("button")||globalNotificationPanel.querySelector("[data-global-close]"))?.focus();}
+ else{setGlobalPopoverState(globalNotificationButton,globalNotificationPanel,true);renderGlobalNotifications();($("globalNotificationList").querySelector("button")||globalNotificationPanel.querySelector("[data-global-close]"))?.focus();}
 }
 function renderGlobalSearch(query){
  const status=$("globalSearchStatus"),results=$("globalSearchResults"),retry=$("globalSearchRetry");
