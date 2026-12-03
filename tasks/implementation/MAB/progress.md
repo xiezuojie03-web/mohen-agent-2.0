@@ -1996,3 +1996,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **执行自检：** PDW唯一UI权威治理身份/层级/引用路由/旧UI替代关系PASS；PDW—MHKA—专业合同融合PASS_WITH_LIMITATIONS。真实浏览器、多视口、API/DB/RLS/Agent/Provider、HTTP/E2E、CI、部署均NOT_RUN。Owner待决事项：无。
 - **提交与回读：** 本轮主要最终文件提交包括PLAN 7d1a3ddf4cbadf8ec5099be1b62511cfa630dbfb、AUTHORITY_INDEX 3d165e7a16c778cfeca76c69d880eafac8c3752e、AGENTS 99960d43eacf5e01cea9cf1778252e566a0f5ab1、CURRENT 817016a74aa50003493002883ed9bc913566a608、阶段B总报告 59db61e39342b46f453eea7ad50789d82d085891、融合审查报告 9b3142b16666ebfbdfcff922f75a5f8415420ea2。各文件均已从main回读；progress追加提交后以GitHub main最新HEAD为最终状态。
 - **后续任务：** PDW-MHKA-01已CLOSED / SELF_CHECK_PASS_WITH_LIMITATIONS；按PLAN V1.46恢复B4为唯一下一任务。B-01/B-02相关实施单元在工程映射和授权闭合前继续HOLD；阶段C仍NOT_AUTHORIZED。
+
+
+## 2026-12-03｜PDW正式规范融合及B0—B3接续复核：权威状态同步与当前断点修复
+
+- **任务授权/范围：** 依据Owner本窗口完整指令，在main完成PDW有效设计向MHKA/专业合同的实质融合、B0—B3再核验、必要文档/规范/索引/状态修订及自检。未修改生产代码、API实现、数据库Schema/迁移/RLS、权限实现、Agent Runtime、CI或部署；未启动B4/B5/阶段C。
+- **本轮已完成实质成果：** MHKA-00/02/03/05、MHKA-02唯一详细体验下位合同及EXPERIENCE/DATA/API/SECURITY/PERSISTENCE/AGENT专业合同已承载各自职责范围的PDW有效要求；OWNERSHIP_MAP已定点修订；PDW逐项映射与双向核对报告已建立；B0 PASS、B1 PASS_WITH_LIMITATIONS、B2 PASS_WITH_LIMITATIONS；B3图册V1.2保留原38项并新增G-07/B-01、X-04/B-02，共40项。
+- **B3当前验收：** 七项标准5项PASS、2项PARTIAL（系统支撑明确、工程任务可执行）；H-17通知本人隔离/生命周期、H-18空间几何/配准数据及服务落点仍HOLD；B3_PARTIAL、B4_HOLD。不得把Mapping完成当作工程实现完成。
+- **本轮追加发现并修复的入口状态失真：** AGENTS顶部仍指向PLAN V1.47及任务重开前状态；CURRENT仍显示融合和B0—B3复核待完成；阶段B总报告顶部仍引用PLAN V1.46并保留B-01/B-02未Mapping旧判断；AUTHORITY_INDEX的当前任务摘要仍以“融合未完成”表述。已修复AGENTS、CURRENT、阶段B总报告顶部和AUTHORITY_INDEX当前任务路由；旧历史章节保留其形成时结论并标注历史边界。
+- **B3图册定点校准：** 原38项双轴分类表明确标记为历史统计，新增G-07/X-04及40项总计另列；更新MHKA/专业合同SHA快照；补充V1.1旧B4_READY仅属历史结论的醒目标识；当前七项自检版本指针更新为PLAN V1.48。
+- **治理文件状态：** PLAN V1.48为当前唯一施工计划；产品体验规范唯一入口为MHKA-02 + specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md；PDW交付包/R4仅为签收设计来源、历史证据和视觉参照。未创建平行架构层级或第二套体验权威。
+- **主要提交（main）：** B3图册增量补充 7d671fea339e58b436512013a434584a30db95a4；阶段B总报告当前状态同步 ba71e84fa0847eb516165efc58c827f9c6437bb6，后续顶部状态/映射校正 44c0709954a76041e2c99fab61135afa54c5394d；CURRENT 47dd10026f962be18484dc401fa7d5e72db65ec6；AGENTS 802053b014e9d60888e14311c8c394e1ba3472fe；AUTHORITY_INDEX dc7540ce0d1fdf86501e170197167c6f252ff000；B3图册状态/证据快照校准 8fbfc90a33c018fae5038702cef5aa6c564623c0、50d1cef78814b80650a8602b78da236a3bcde667。以上均写入main；progress本条提交后再做最终回读。
+- **当前唯一下一动作：** 在不修改生产实现的前提下，定点只读核验H-17/H-18的真实Schema、Owner绑定、事件源、生命周期、空间证据对象/几何/精度/配准依据及服务落点；只补足真实证据和专业责任定义，不猜测字段或数据。若必须新增Schema/权限/通知服务/GIS服务，明确提出所需专业决策和独立授权。随后重新执行B3七项标准；七项全部PASS或明确NOT_APPLICABLE前，B4保持HOLD。
+- **未执行/未证明：** 云端数据库当前Schema/RLS/migration ledger、生产部署映射、浏览器、多视口、键盘/读屏/触屏、HTTP/E2E、Agent/Provider、CI与部署未在本轮运行，均保持NOT_RUN/NOT_VERIFIED；不得由静态源码推断通过。
