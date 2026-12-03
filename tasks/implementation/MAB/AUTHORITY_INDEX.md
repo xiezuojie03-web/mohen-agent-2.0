@@ -11,7 +11,7 @@
 | 当前真实状态 | `CURRENT.md` | 每次读取顶部状态摘要及当前活动阶段/任务状态块；其他专项状态按任务路线定向读取 |
 | 读取、执行、冲突与证据标准 | `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` | 每次任务完整读取 |
 | 过程回执 | `tasks/implementation/MAB/progress.md` | 只回查当前任务相关记录 |
-| **UI/体验设计权威与施工材料** | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §11；`specs/experience-ui/README.md` | MHKA-02为上位权威；README仅导航。`UI_五图前端施工规范_V1.0`在当前main缺失，未确认替代件；CEI-01文件仅为研究归档，M1施工图仅为局部材料。未闭合前相关全平台UI施工必须HOLD。 |
+| **UI/体验设计权威与施工材料** | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §11；`specs/experience-ui/README.md` | MHKA-02为上位权威；README仅导航。`UI_五图前端施工规范_V1.0`在当前main缺失，状态为`UNRESOLVED_REFERENCE / HOLD`，未确认替代件；CEI-01文件仅为研究归档，M1施工图仅为局部材料。未闭合前相关全平台UI施工必须HOLD。 |
 | 专业设计权威 | `governance/mhka/MHKA-00_Governance_Charter.md` 至 `MHKA-05_Software_Engineering_and_Operations.md` | 按当前任务路线指定主题/章节读取，不默认通读六份 |
 | M5/D-L-G/身份权限/发布等专业合同 | PLAN、阶段B报告及各合同正式文件 | 按Mapping ID和本索引路线定向读取完整相关条款 |
 
