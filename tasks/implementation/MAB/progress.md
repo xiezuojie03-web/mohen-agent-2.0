@@ -1980,3 +1980,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **静态自检：** 五种子型适用条件与表达规则齐全；来源/范围/精度/不确定性披露明确；禁止视觉误导及证据不足退路明确；混合区域分别标识；未新增页面/导航/Agent/Schema/API；总索引版本与Blob同步。自检报告已明确真实GIS配准、浏览器、多视口、生产服务均NOT_RUN。
 - **未执行事项：** 未运行真实历史地图样本适配、GIS算法/坐标转换/误差模型、浏览器、多视口、API/DB/RLS/Agent Runtime、CI或部署；不宣称生产实现或运行验收通过。
 - **本轮结果：** `B-02_ABSORBED / EXP_SPEC_V1.2 / INDEX_V1.3 / R4_UNCHANGED`。progress追加后回读确认，最终main HEAD以GitHub最新提交为准。
+
+
+## 2026-12-03｜PDW-MHKA-01：PDW唯一UI权威确立与现有架构体系融合
+
+- **Owner授权：** Owner明确授权在B3准出后、B4前增加PDW-MHKA-01独立前置治理任务；PLAN V1.46已登记该任务及其B4前置关系。
+- **任务起始main HEAD：** 9add897680dce8b9c21e084a722c4781af0b3cb9；本轮未使用ChatGPT资料库、未重新开展历史UI研究。
+- **当前PDW设计基线：** PDW包总索引标题V1.3，Blob 7ca868cbd1199b24a7271424051123435ce44197；唯一R4 HTML Blob 0102249b419409ee6696347db81ce9527b0e9435；七份专项规范按总索引当前版本/SHA登记；B-01、B-02均已吸收。
+- **权威结论：** PDW唯一设计初稿交付包正式成为全平台唯一UI/UX设计权威；R4是唯一整合视觉/结构/交互原型，七份专项规范承担各自详细设计责任。MHKA-02仍掌管产品行为、工作面身份/功能语义与体验验收；MHKA-00掌管治理；MHKA-01掌管战略；MHKA-03/04/05及专业合同分别掌管知识数据、Agent专业能力、软件接口/权限/持久化/运行。
+- **旧UI处理：** 旧五图/U07视觉、布局、页面结构和交互定义SUPERSEDE，不再并列生效；缺失于main的旧五图原件不再构成恢复阻断。现行MHKA及专业合同中明确存在的双组件适用范围、唯一全局Agent、证据/认识状态、purpose/consumer/rights、任务回执分层、WorkRevision/PublishedPointer、权限重核及撤权规则继续有效。
+- **专业合同核验：** 核验PDW总索引§5所列九份专业合同；未发现需要在本轮修改的并列UI设计权威。保留合同原有专业职责和文件自身状态；不将目标规范/设计镜像误报为生产已应用。
+- **关键工程边界：** B-01/B-02已进入当前PDW设计包，但B0—B3成果及B3施工图册形成时依据的是旧R4 SHA aa2a31a6238d42d793a75d6bb1fdffce8104e00a。当前B3施工图未找到B-01/B-02或GlobalSearch、NotificationCenter、EXP五种空间证据呈现的明确工程映射标识；是否已由其他Mapping语义覆盖未证明。相关实施单元保持NOT_VERIFIED/HOLD，不得默认为可施工；不影响其他已完成Mapping批次。
+- **正式修订文件：** PLAN V1.46；AUTHORITY_INDEX；AGENTS.md；CURRENT.md；MHKA-00；MHKA-02 §14；specs/experience-ui/README.md；阶段B唯一总报告V1.1；新增唯一融合审查报告 tasks/results/MAB/墨痕_PDW-MHKA-01_权威融合审查与执行自检报告_20261203_V1.0.md（Blob 31b4549d4115dba8d1f92f924ffeca301016d2e6）。
+- **明确未修改：** PDW唯一设计包、R4 HTML、七份专项规范、MHKA-01/03/04/05、九份专业合同正文、生产代码、API实现、数据库、RLS、权限实现、Agent Runtime、CI和部署。
+- **执行自检：** PDW唯一UI权威治理身份/层级/引用路由/旧UI替代关系PASS；PDW—MHKA—专业合同融合PASS_WITH_LIMITATIONS。真实浏览器、多视口、API/DB/RLS/Agent/Provider、HTTP/E2E、CI、部署均NOT_RUN。Owner待决事项：无。
+- **提交与回读：** 本轮主要最终文件提交包括PLAN 7d1a3ddf4cbadf8ec5099be1b62511cfa630dbfb、AUTHORITY_INDEX 3d165e7a16c778cfeca76c69d880eafac8c3752e、AGENTS 99960d43eacf5e01cea9cf1778252e566a0f5ab1、CURRENT 817016a74aa50003493002883ed9bc913566a608、阶段B总报告 59db61e39342b46f453eea7ad50789d82d085891、融合审查报告 9b3142b16666ebfbdfcff922f75a5f8415420ea2。各文件均已从main回读；progress追加提交后以GitHub main最新HEAD为最终状态。
+- **后续任务：** PDW-MHKA-01已CLOSED / SELF_CHECK_PASS_WITH_LIMITATIONS；按PLAN V1.46恢复B4为唯一下一任务。B-01/B-02相关实施单元在工程映射和授权闭合前继续HOLD；阶段C仍NOT_AUTHORIZED。
