@@ -7,7 +7,7 @@
 - **唯一施工计划：** [MAB PLAN V1.46](tasks/implementation/MAB/PLAN.md)，施工顺序、范围、依赖、准入/准出及验收均以PLAN为准。
 - **权威来源与任务输入导航：** [AUTHORITY_INDEX](tasks/implementation/MAB/AUTHORITY_INDEX.md)。
 - **任务读取、执行与证据标准：** [TASK_EXECUTION_PROTOCOL](tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md)。
-- **阶段B阶段级总报告：** [阶段B总报告V1.1](tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md)，只承载阶段摘要、状态与成果导航；当前Blob SHA `b6a2a66edb756472310db6b51a901e228c992284`。
+- **阶段B阶段级总报告：** [阶段B总报告V1.1](tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md)，只承载阶段摘要、状态与成果导航；当前Blob SHA `611585e16c0a85867ec75d44eb0bd4e6a05c7d6a`。
 - **B0.2唯一专属报告：** [B0.2双向核查与差异解决方案报告V1.0](tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md)，完整承载56项矩阵、11项差异/待补证、处理方案和Owner审核事项，是B0.3直接执行依据。
 - **PDW唯一设计初稿交付包：** [总索引与使用说明V1.3](tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md)；唯一R4 HTML当前Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；七份专项规范（全局底座V1.2，其余六份V1.1）及全面自检报告已登记；B-01/B-02均已吸收；结论SELF_CHECK_PASS_WITH_BOUNDARIES。
 - **原B3-R实质性审查矩阵：** [历史审查矩阵V1.0](tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md)；仅作历史证据，已核实且归入施工图的PDW03-H13、PDW05 U-006由B3实际承接；不再作为独立阶段或当前下一任务。
