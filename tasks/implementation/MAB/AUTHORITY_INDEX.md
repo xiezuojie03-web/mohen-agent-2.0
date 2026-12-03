@@ -82,7 +82,7 @@
 
 ## 5. 阶段B唯一成果与任务输入路线
 
-**当前阶段B子阶段状态（2026-12-03）：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 NOT_STARTED（PLAN V1.50 §7.1下一任务）。H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA。阶段C NOT_AUTHORIZED。
+**当前阶段B子阶段状态（2026-12-03）：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 PASS / SELF_CHECK_PASS / OWNER_REVIEW_REQUIRED。阶段B尚未OWNER_APPROVED；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA。阶段C NOT_AUTHORIZED。
 
 **阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `da5c644a9cd5e48ab52495849fa29b7c212c9251`。
 
@@ -95,7 +95,7 @@
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
 
-**当前再核验结论优先声明：** 本节B0/B1/B2原始任务描述记录首次执行时的输入、范围和准出条件；不得将其历史措辞（例如仅38项、旧R4输入或WAITING状态）当作本轮当前任务状态。本轮状态以本节开头的当前状态、专项融合报告及B3 V1.2为准。
+**当前再核验结论优先声明：** 本节B0/B1/B2原始任务描述记录首次执行时的输入、范围和准出条件；不得将其历史措辞（例如仅38项、旧R4输入或WAITING状态）当作本轮当前任务状态。本轮状态以本节开头的当前状态、专项融合报告及B3最终施工图V1.4为准；V1.2仅为历史版本，不作为当前施工输入。
 
 **B0｜PDW设计权威基线定稿、现行架构/合同差异审查与获批定向修订**
 - **本轮融合后再核验：** PASS；原B0.1—B0.3签收事实保留，当前唯一规范层级已由MHKA-02及其下位体验合同承接，OWNERSHIP_MAP已定点修订。
@@ -140,6 +140,14 @@
 **B5｜阶段B整合、自检与Owner签署**
 - 输入：本轮本轮融合及B0—B4全部准出成果（含B0—B3再核验和B4前置条件）、唯一阶段B总报告V1.1及附件。
 - 输出：检查设计权威/专业合同一致性、B0—B3继承链、最终施工图、Mapping/批次/回归、HOLD/DEFER/NOT_RUN、版本与链接；执行方自检后提交Owner正式签署。Owner签署前阶段B不关闭。
+
+**B5本轮输入SHA与当前成果定位（2026-12-03）：**
+- 起始main HEAD：6b73bd56f8f94b8b60366fbc8de8eb970e91a1cc；起始AUTHORITY_INDEX Blob 0f9a9bc0772db838336cde088858c33915fa71a7；起始CURRENT Blob 0e34b48a1f5747b933f7b080eea37bb6964ad114。
+- 固定入口：AGENTS 5376d3dfd4fb5d8cf9644d4ac9dd8bd866e35589；PLAN V1.50 42baf3e719b05fe87a320be3c5312d612cee8de2；TASK_EXECUTION_PROTOCOL 2fad741a4d465a086d997f2d2c88cd656d64a7ae。
+- 唯一总报告V1.1（B5前）da5c644a9cd5e48ab52495849fa29b7c212c9251；B0.2专属报告V1.0 0b3648d1af69c78863795cb373e5971b57ab1b16；B3施工图V1.4 13258f95e23a589c290a7ecbd6f017512e33e905。
+- MHKA-00—05：be31cdadb3233ed8d6a3c7fc4a0be39ccf0db3e7 / 2fe9641cdfb0d354300c2cc464e893ebddf21b74 / a7ecadcfd2c5a7dc5bdab4365733f933eda926ab / 337647e00de9d1e7927eb130bc16e4465eb3d4b3 / 1adfc849a2643deea5bf4bbf6c76464808df9a83 / c8b179659ff983a1bb0c4069dbfc4e61e246cb49。
+- 体验下位合同 cb096f2affd53a99f8ce0c07334acae794c9638e；DATA b6ecd2cd57b3add5bf08e876c03ac79b50330595；EXPERIENCE 9d001366ffaf8a262abc7883cc5885e0e15bc495；API f21fdd2c134726bda7adfae4b25fd6a183438942；SECURITY 98839d2246689c31f6afcf36870119ff75db1802；PERSISTENCE ba9b1ef96a94f10086bb63821dce52d900ac598b；AGENT 55acae846b894bedd1337c51e7bf698f04bb3610；AGENT_PRO 1d7a3fdb46302a3c6607bc47ced424a6c1f347e3；KALC ea96bd0c5519e2f2dd0470f67daf841489ea44d7；H1/H2/H3 2f92da3bbdce5ae98fdd53980eb719e1bca25afb。
+- 本轮B5结果：阶段B总报告V1.1新增§B5；B5执行方自检PASS，阶段B等待Owner签署；阶段C仍NOT_AUTHORIZED。上述SHA是B5启动时输入快照；当前文件SHA以本次提交后main回读为准。
 
 ## 6. 阶段C输入路线（当前未授权）
 
@@ -208,8 +216,8 @@ Owner已先后授权H1实际实施及H2专项真实测试。本节只记录当�
 - **H-17：PASS / CLOSED。** 两个实际注册账户、有效Session、通知Receipt触发器、GET/PATCH本人隔离、双向跨用户拒绝、幂等、已读生命周期、GlobalNav账户切换及失效账户拒绝均在隔离PG17/真实Next.js HTTP/Chromium环境通过。
 - **H-18：PARTIAL / BLOCKED_REAL_DATA。** 认证API、空数据路径、隔离Fixture关系语义、topic-scoped覆盖统计和运行角色权限通过；生产真实历史空间主张0、关联0、空间适用证据0，PostGIS未安装，真实数据正向验收未执行。
 - **H2总体：PARTIAL。** H-17闭合不抵消H-18数据阻断。
-- **B3：仍PARTIAL，未重新验收。** 本轮只更新H-17/H-18专项证据，不将B3自动改为PASS。
-- **H3：NOT_READY / NOT_AUTHORIZED。** H-18未闭合；不得启动H3、H4、B4、B5或阶段C。
+- **B3（H2执行时点）：PARTIAL，未重新验收。** 这是H2当时的历史状态；随后B3已按PLAN重新完成最终准出，当前唯一状态为B3 PASS，施工图V1.4，详见本索引§5及总报告§10.9。
+- **H3（H2执行时点）：NOT_READY / NOT_AUTHORIZED。** H-18未闭合；当时“不得启动H3、H4、B4、B5或阶段C”是H2专项任务边界。其后B3、B4已按PLAN完成，B5现已由Owner另行明确授权并完成执行方自检；H3/H4及阶段C仍未获授权。
 
 ### 生产数据与权限边界
 
