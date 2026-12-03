@@ -181,7 +181,7 @@ API-043、API-044 的目标 GET 不存在（同路径现有 POST 继续保留）
 
 ## K3-C2｜通知归属目标源码与观看进度精确物理差异（2026-10-31）
 
-- `API-022` 源文件`apps/web/app/api/notifications/route.ts@a05823b58c050aa1bd18e897a8b5efcec0a6d834`原先登录后查询全部通知。Supabase只读Catalog证实表含`user_ref text NOT NULL`，无需新建Owner列。本轮已按**原路径保存完整目标代码**：从新鲜session取得`uid`，SQL以`user_ref = :'uid'`筛选，成功200 `{ok:true,notifications:[...]}`；未登录401，跨用户不能查询。未来低权DB连接与正负用例仍需执行。
+- `API-022` 源文件`apps/web/app/api/notifications/route.ts@a05823b58c050aa1bd18e897a8b5efcec0a6d834`当前main仍为登录后无Owner谓词读取最近50条通知；本轮云端只读Catalog确认`public.notifications.user_ref text NOT NULL DEFAULT 'public'`，但当前路由**尚未**按新鲜Session的`uid`筛选。先前“已按原路径保存完整目标代码”的说法错误，撤销该完成性陈述。目标仍为可信Session解析Principal、以`user_ref=verified uid`筛选并对未知Owner失败关闭；当前运行角色、跨用户正负用例尚未验证。
 - `API-081` 源`apps/web/app/api/watch/sessions/route.ts@c63564c5b0df192801a74f2bfddb6206d1b3cb30`按全站`work_id`查/写playhead；只读目录核实`public.watch_sessions PRIMARY KEY (work_id)`、`playhead numeric`及`updated_at`，没有用户/修订列。**不能把该表现在按Owner筛选当作已可用。** 设计迁移顺序：先加`watch_session_id`、`owner_user_id`、`revision_id`，再验证历史旧行无Owner不可归属并变更主键+唯一用户/作品/修订；新的WATCH用户进度用当前用户限定，游客仅客户端本地或显式撤权匿名会话，不触碰全站共享记录。
 
 ### K3源到目标 API-050/X04：运营发布读写副作用隔离（2026-10-31）
@@ -259,3 +259,14 @@ API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作�
 ### 11.3 共用接口约束
 
 搜索和通知均须区分CLOSED、LOADING、READY、EMPTY、ERROR_RETRYABLE等产品面板状态与服务端错误；NotificationCenter另有AUTH_REQUIRED，搜索输入另有QUERY_INVALID。服务端必须失败关闭，不能以HTTP成功但业务失败的模糊响应伪装完成。响应字段、路由、Schema、索引技术和通知存储表由当前代码/合同核验后确定；本节不创建第二搜索索引或通知真源。生产服务和浏览器状态当前均不得标记已实现，须由工程映射和授权批次验证。
+
+
+## 11.3｜API-022当前main与云端数据库只读核验（2026-12-03）
+
+当前main源码SHA：route.ts \`a05823b58c050aa1bd18e897a8b5efcec0a6d834\`；guard.ts \`1c0e00e2cb3d8158858366ed94c515df4625314f\`；data-access index.mjs \`3e03a2b91392e3fd75440e4545fde31783072ae9\`；node-pg-client.mjs \`1a48966e4221d5f1430943b146f8125894e75dd5\`。
+
+- GET路由执行\`guardRoute(null,null)\`，守卫只确认Session存在；随后SQL没有\`WHERE user_ref\`，直接按created_at倒序读取最多50行。
+- \`queryRows\`在serverless/pg路径使用环境变量\`DATABASE_URL\`建立直接PostgreSQL连接；当前部署该连接的实际数据库角色未从本轮可见证据确认，不得推断为postgres/service_role或低权角色。
+- 云端\`public.notifications\`实际列为id、user_ref、type、title、body、read、created_at；user_ref是text、NOT NULL、默认'public'；表0行；仅有主键索引，无触发器；RLS已开启但无任何policy；anon/authenticated/service_role均有表级操作GRANT。RLS无policy时低权角色会被拒绝行访问；若应用连接以绕过RLS的特权角色运行，当前无Owner谓词的查询则可能读到所有账户记录。两种情形都不能证明本人隔离可用。
+- 仓库中目前只定位到通知表迁移和GET路由；未找到独立通知产生入口，云端也无触发器。通知生命周期、写入来源、已读更新、账户切换缓存清理均未证。
+- **结论：API-022/H-17保持HOLD。** 不修改生产代码、GRANT、RLS或Schema。关闭前须核实部署连接角色和Session可信uid，按现有user_ref目标完成Owner过滤/低权策略、事件来源与生命周期，并执行跨用户/匿名/过期会话正负验证。
