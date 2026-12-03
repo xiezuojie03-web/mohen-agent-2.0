@@ -2099,3 +2099,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **最终判定与下一步：** B3施工图达到开发平台直接接手基础工程任务的深度；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA。按PLAN §7.1，B4前置条件满足，但B4未启动，等待Owner明确授权。B5未启动，阶段C NOT_AUTHORIZED。
 - **未运行/未验证：** 全平台浏览器、多视口、键盘/读屏/触屏/reduced-motion、Vercel生产托管浏览器及H-18真实生产数据正向验证仍按各自范围保持NOT_RUN/BLOCKED；不以施工图PASS代替运行PASS。
 - **本条提交后：** 回读main HEAD、B3/总报告/索引SHA与CI结论；若CI未完成或失败，明确记录，不将其写成PASS。
+
+
+### B3最终成果SHA与历史状态边界同步补记（2026-12-03）
+
+- B3施工图V1.4最终Blob SHA：`a7ba7d0c0a1161ea66ef1bb3edf847d764a31447`；40项Mapping逐项结构核验40/40，当前正式状态B3_PASS。
+- 阶段B总报告V1.1最终Blob SHA：`1424bd524c0abb2ef934bbc705fc176fa9f350e7`；历史B3 PARTIAL/B4 HOLD及H2时点结论均明确标注为历史快照，当前状态统一由§10.9承接。
+- PLAN V1.50 Blob SHA：`42baf3e719b05fe87a320be3c5312d612cee8de2`；AGENTS `24595d838c6a3a25c8a64241c599eebb62054d37`；CURRENT `b33fd71e1626c09cad5f17341b5e46e14eb618ec`；AUTHORITY_INDEX `4e5fc17e920fba5df31e1df5500b111c54e29896`。
+- main同步前HEAD：`f29a3369eb37ddf44c85eb34a6864c59dca550d0`。本次只补充最终SHA及历史状态边界，不改变B3结论、H-18条件或B4授权边界。
+- 当前main CI运行：待本补记提交后对最终HEAD回读；不得把此前CI运行中的状态写成PASS。
