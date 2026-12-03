@@ -1,6 +1,6 @@
 # OWNERSHIP_MAP.md
 
-> **2026-11-05 Owner 工程入口纠偏**：现行新架构施工以 `AGENTS.md` 指向的六份 MHKA 为唯一设计规范。原2026-10-18样板试验作为历史证据保留；实时运行状态只看 `CURRENT.md`，不把旧代码或文档当作新架构裁决依据。
+> **2026-12-03 Owner 工程入口纠偏**：现行新架构施工以六份MHKA及其授权的专业合同/稳定规范为依据；产品体验上位权威为MHKA-02，详细体验下位合同为`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`。PDW交付包保留为签收设计来源和历史证据，不再是现行UI/UX权威。原样板试验及旧UI研究作为历史证据保留；实时运行状态只看`CURRENT.md`。
 
 
 
@@ -44,7 +44,7 @@ mohen-agent-2.0/
 # 1｜目录职责
 
 ## governance/
-- `governance/mhka/`：MHKA-00—05 是本轮工程设计的唯一上位权威，专业领域按各自语义 Owner 分工。
+- `governance/mhka/`：MHKA-00—05是现行架构与产品/专业语义上位权威，专业领域按各自语义Owner分工。MHKA-02唯一掌管产品体验语义；其下位详细体验合同位于`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`，不得形成并列产品宪章。
 - C0—C4 的最后版本现已与更早版本一并归入 `governance/archive/`，保持原 Git Blob 与历史替代索引，**不再为新工程下达规范指令**。旧运行代际正式退役、权限/数据切换及最终交接仍保留到 M8。
 - `governance/archive/`：历史证据和替代关系；迁移清单为 `governance/archive/C0_C4_TO_MHKA_ARCHIVAL_20261105.md`，不能因文档存在而自动成为 active Authority。
 
