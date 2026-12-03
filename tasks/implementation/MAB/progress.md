@@ -2218,3 +2218,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **提交链：** `ed526e16ea308e1c212aefae529f37dd87968f42`（PLAN）；`886e5073f4165702ca3e9060db5fd5b90073f17c`（阶段B报告§13）；`73a88224a330611a49ef24785f4d97c0acfaea2c`（AGENTS）；`9fa23c89738de70f553323d65c64ce1f91b92c7d`（CURRENT）；`1c8cc88825bf0e46b6d726812883a7b5245240c4`（AUTHORITY_INDEX）。
 - **范围与状态：** 仅修订施工计划、阶段C交接映射及治理入口；未修改生产代码/API/数据库/Schema/Migration/RLS/GRANT/权限/Agent Runtime/CI配置/部署；未启动STC-00或任何阶段C施工。阶段B仍为OWNER_REVIEW_REQUIRED / NOT_SIGNED；阶段C仍NOT_AUTHORIZED。
 - **验收：** 已按main逐文件回读确认提交；待最终引用与CI状态核验。
+
+- **同步补记：** 后续回读发现并修正了PLAN V1.51更新说明的标题/版本头部排版；同时将AUTHORITY_INDEX中B4当前状态摘要统一为STC编号，并将AGENTS的计划版本引用更新为V1.51。相关提交：`6af333fb9821fff113e874d4a83d751b8cf20eb1`、`9de86ab4db420377246e9f20e7831840311ad280`、`d2404210a5e05037d4e25178c9fa5179f0bd28a2`、`08cf97696fa58c651268618dc30a26a69d7d7415`。最终引用与结构复核后，阶段C仍NOT_AUTHORIZED。
+
