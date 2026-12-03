@@ -1,6 +1,6 @@
 # 墨痕｜当前施工断点
 
-> 当前核验日期：2026-12-03。本文只记录当前状态、当前断点和下一动作；不承载执行过程、历史状态、详细证据或权威来源清单。
+> 当前核验日期：2026-12-03。本文只记录当前状态、当前断点和下一动作；不承载执行过程、历史状态、详细证据或权威来源清单。当前main治理计划已升级为PLAN V1.46。
 
 ## 1. 当前权威入口
 
@@ -17,7 +17,7 @@
 
 ## 2. 当前阶段状态
 
-**总体路线：** 阶段A → PDW-00—PDW-06 → 阶段B（B0 → B1 → B2 → B3 → B4 → B5）→ 阶段C。
+**总体路线：** 阶段A → PDW-00—PDW-06 → 阶段B（B0 → B1 → B2 → B3 → PDW-MHKA-01 → B4 → B5）→ 阶段C。
 
 **阶段B治理调整：** 原独立B3-R已取消；其设计权威一致性审查、必要修订/Owner裁决、B0/B1/B2继承性审核及B3施工图继承修订责任，已分别并入B0、B1、B2、B3。原阶段成果保留，当前复核状态以本轮正式准出记录为准。
 
@@ -28,7 +28,7 @@
 | B1 | B1_COMPLETE / MAPPING_SELF_CHECK_PASS_WITH_LIMITATIONS |
 | B2 | B2_COMPLETE / IMPLEMENTATION_CLASSIFICATION_SELF_CHECK_PASS_WITH_LIMITATIONS |
 | B3 | B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY |
-| B4 | READY_FOR_START；尚未启动 |
+| PDW-MHKA-01 | OWNER_AUTHORIZED / READY_FOR_START；B4前置权威融合任务，尚未执行 |\n| B4 | READY_FOR_START / HELD_PENDING_PDW-MHKA-01；尚未启动 |
 | B5 | NOT_STARTED |
 | 阶段C | NOT_AUTHORIZED / NOT_STARTED；阶段B签署后仍须Owner独立授权 |
 
@@ -36,7 +36,7 @@
 
 ## 3. 当前唯一下一动作
 
-**当前唯一下一动作：Owner审核B0—B3施工图标准符合性审查结论，并决定是否授权最小回补。** B4仍按PLAN V1.45记为READY_FOR_START，但本次独立审查未确认全平台施工图达到Codex直接开发标准；在Owner审核及后续回补/复审前，不启动全平台B4。此为审查建议，不修改PLAN或原B3阶段状态。
+**当前唯一下一动作：执行PDW-MHKA-01｜PDW唯一UI权威确立与现有架构体系融合。** Owner已授权将其作为B4前置治理门；任务完成前不得启动B4。B3既有准出状态保持不变，B4原有施工内容/交付/验收标准不变。
 
 - B3唯一成果：原路径施工图册内容版本V1.1；38/38 Mapping保留；每项已补齐设计来源、专业合同、工程事实、双轴裁决、数据/API/事件/权限、依赖责任、验收回归、失败恢复回滚、HOLD/DEFER解除条件和专业授权门。
 - B3跨层修订重点：G-02 HOME六视角/27项数据/L5/G5接入；G-03五项移动导航和账户/页尾；G-04/G-05唯一Host及Receipt层级；PDW03-H13逐边证据门；PDW05 U-006等级样例映射；Admin治理对象；PersonalDataGrant唯一真源；WATCH/API-081/Schema/RLS/历史孤儿；M5唯一D/L/G/Registry/Runner及双主体Agent边界。
@@ -48,6 +48,6 @@
 ## 4. 持续有效的工程限制
 
 - H-01—H-16、D-01—D-03及M5/个人数据安全相关HOLD，按各自正式责任和关闭条件继续有效；不得因B3准出或文档治理调整而解除。
-- B0.3已修改MHKA-02及八份专业合同；B3未修改PDW签收基线、MHKA或专业合同。
+- B0.3已修改MHKA-02及八份专业合同；PDW-MHKA-01将定点修订UI权威治理入口，不修改PDW签收基线或生产工程。
 - 未运行浏览器、数据库/RLS、Agent/Provider、HTTP/E2E、CI或部署验证。
 - 详细问题、证据、责任与关闭条件以阶段B总报告V1.1 B2.2.1—B2.6、B3章节及施工图册V1.1为准；CURRENT不复制这些内容。
