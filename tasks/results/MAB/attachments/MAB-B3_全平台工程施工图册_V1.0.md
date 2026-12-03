@@ -2,7 +2,7 @@
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
 - 内容版本：**V1.4**
-- 正式状态：`B3_PARTIAL / SEVEN_CRITERIA_RECHECK_PARTIAL / B4_HOLD / NON_AUTHORIZING`
+- 正式状态：`B3_PASS / SEVEN_CRITERIA_RECHECK_PASS_WITH_CONDITIONAL_CAPABILITIES / B4_READY_PENDING_OWNER_AUTHORIZATION / NON_AUTHORIZING`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.50
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
@@ -13,7 +13,7 @@
 - 本轮修订日期：2026-12-03
 - 本轮融合后再核验输入：PDW实质融合报告V1.0；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`
 
- > **V1.2状态说明：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
+ > **V1.2状态说明（历史）：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
 
 > **V1.3状态说明（历史）：** H2已完成H-17/H-18专项真实测试。H-17 PASS/CLOSED；H-18隔离Fixture与受控服务验证通过，但生产真实主张—证据关联数据为0，保持BLOCKED_REAL_DATA。该版本尚未重新验收B3。
 
