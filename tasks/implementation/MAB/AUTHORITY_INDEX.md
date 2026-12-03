@@ -183,3 +183,18 @@
 
 
 **H-17/H-18云端只读证据入口（2026-12-03）：** 当前Schema/GRANT/RLS/表行数/迁移与空间对象核验结论见B3施工图V1.2 §10.5、阶段B总报告V1.1 §10.1—10.4；专业合同对应API_TOOL_CONTRACT §11.3、SECURITY_ACCESS_CONTRACT §13.3、PERSISTENCE_BINDING_CONTRACT §7.1。上述只读证据不构成生产修改授权，H-17/H-18均保持HOLD。
+
+
+## 11｜H1实际工程实施当前路线（2026-12-03）
+
+Owner已单独授权H1。当前执行只使用以下权威来源，不重开B0/B1/B2，不以本索引代替原始文件：
+
+- 施工计划：tasks/implementation/MAB/PLAN.md V1.49。
+- H1用户授权：本轮Owner正式指令《MAB阶段B｜H1：H-17/H-18实际工程实施》。
+- H-17实现：packages/data-access/src/notification-repository.mjs、apps/web/app/api/notifications/route.ts、apps/web/app/components/GlobalNav.tsx、Migration 20261203093956_h1_notifications_spatial_evidence.sql。
+- H-18实现：packages/data-access/src/historical-space-evidence-repository.mjs、apps/web/app/api/explore/spatial/route.ts、同一H1 Migration。
+- 测试：tests/unit/h1-notifications-spatial.test.mjs、tests/e2e/h1-notifications-spatial.spec.ts、scripts/test-k3-db.mjs、scripts/test-mab-http.mjs。
+- 合同与施工图：specs/API_TOOL_CONTRACT.md、specs/SECURITY_ACCESS_CONTRACT.md、specs/data-production/PERSISTENCE_BINDING_CONTRACT.md、specs/DATA_CONTRACT.md、specs/EXPERIENCE_CONTRACT.md及B3施工图册§10.6。
+- H1正式报告：tasks/results/MAB/H1_H17_H18工程实施报告_V1.0.md（H1测试与自检完成后签发）。
+
+H1只确认工程实现状态。H-17跨用户正向测试及H-18真实证据正向测试由H2完成；B3仍PARTIAL，B4保持HOLD。

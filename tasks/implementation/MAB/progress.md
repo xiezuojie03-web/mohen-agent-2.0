@@ -2042,3 +2042,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 专业合同最新Blob：API_TOOL_CONTRACT c9ff0c69b2ad043b739f8a87c48236d0006a8e79；SECURITY_ACCESS_CONTRACT 9ec3e4233035d5d6382714a2ad5898248e52baf4；PERSISTENCE_BINDING_CONTRACT 7a2c840216beea12e868c473e4d75dce3dfaf053。
 - 最终状态：PDW_FORMAL_FUSION_COMPLETE；B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PARTIAL（5 PASS、2 PARTIAL）；H-17/H-18 READONLY_AUDIT_COMPLETE_BUT_HOLD；B4 HOLD/NOT_STARTED；B5 NOT_STARTED；阶段C NOT_AUTHORIZED。文档授权范围已完成；没有把未实现能力或未运行验证包装为PASS。
 - 最后关键提交：B3原始/当前SHA快照边界及云端核验修订 087c211418dbd22a944a0f837154f6fd890bed27；AUTHORITY_INDEX最终B3 SHA同步 c56b59ed8068c0f76b6513d8bd388c0662709c63。
+
+
+## 2026-12-03｜H1 H-17/H-18实际工程实施记录
+
+- Owner明确授权H1；唯一仓库xiezuojie03-web/mohen-agent-2.0，唯一分支main。
+- H-17：新增packages/data-access/src/notification-repository.mjs；新增apps/web/app/api/notifications/route.ts GET/PATCH；更新apps/web/app/components/GlobalNav.tsx；新增event_key/source_type/source_ref、用户级RLS/Policy/GRANT、执行回执事件触发器。无历史通知回填。
+- H-18：新增packages/data-access/src/historical-space-evidence-repository.mjs；更新apps/web/app/api/explore/spatial/route.ts；新增world.historical_space_claim_evidence及只读world.read_historical_space_evidence(text)。不生成坐标或边界。
+- 数据库Migration 20261203093956_h1_notifications_spatial_evidence已在Supabase项目fwrhxddcpkibsnmddcfl执行；生产current_user=postgres且BYPASSRLS，mohen_app_runtime为NOBYPASSRLS。无Token应用角色探针通过。
+- 实际数据：entities=106，textual_position=98，historical_space_claims=0，claim_evidence_links=0，material_evidence=177，spatial_applicability非空=0，PostGIS=0。
+- H1测试已纳入tests/unit/h1-notifications-spatial.test.mjs；另有tests/e2e/h1-notifications-spatial.spec.ts与隔离数据库Migration/ACL探针。测试结论以最终CI运行结果为准。
+- CI权威路由检查与Developer Skill规范入口已修复；不删除或降级治理检查。
+- tasks/implementation/MAB/target-diff.csv保持不变：该文件是M5既有目标映射，不是H1变更清单；H1实际文件与提交由H1报告和本记录追踪。
+- B3仍PARTIAL；H1不等于B3 PASS；B4/B5/阶段C未启动。
