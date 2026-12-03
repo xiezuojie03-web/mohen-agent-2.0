@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.46）；阶段B顺序为B0→B1→B2→B3→PDW-MHKA-01→B4→B5。B0（B0.1 Owner批准、B0.2 Owner批准、B0.3执行方自检通过并保留边界）已准出；B1、B2、B3均已完成并通过各自执行方自检；当前唯一下一任务为PDW-MHKA-01｜PDW唯一UI权威确立与现有架构体系融合，完成前B4不得启动；B3唯一施工图册及其SHA以AUTHORITY_INDEX §5为准。原B3-R独立阶段已取消，其审查责任已分配至B0—B3；阶段C未授权。PDW-00—PDW-06均已正式关闭并完成Owner签收；PDW-06是在PDW-05推进过程中后续增补；PDW-00—PDW-06构成递进设计成果链，PDW-06 R4是唯一全平台整合HTML原型，七份专项成果继续承担各自责任。B0三个子阶段依序完成并准出；B1—B3依次完成Mapping、差异分类及最终施工图继承修订。PDW是全平台唯一UI/UX设计权威，具体入口和约束关系见AUTHORITY_INDEX §9、MHKA-00及MHKA-02 §14。Mapping不得成为发现专项遗漏的唯一来源，具体规则见AUTHORITY_INDEX §3.1、§5。
+> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 `tasks/implementation/MAB/PLAN.md`（V1.46）；阶段B顺序为B0→B1→B2→B3→PDW-MHKA-01→B4→B5。B0（B0.1 Owner批准、B0.2 Owner批准、B0.3执行方自检通过并保留边界）已准出；B1、B2、B3均已完成并通过各自执行方自检；PDW-MHKA-01已完成并通过执行方自检，正式确立PDW唯一UI/UX设计权威；当前唯一下一任务恢复为B4｜批次、依赖与回归整合；B3唯一施工图册及其SHA以AUTHORITY_INDEX §5为准。原B3-R独立阶段已取消，其审查责任已分配至B0—B3；阶段C未授权。PDW-00—PDW-06均已正式关闭并完成Owner签收；PDW-06是在PDW-05推进过程中后续增补；PDW-00—PDW-06构成递进设计成果链，PDW-06 R4是唯一全平台整合HTML原型，七份专项成果继续承担各自责任。B0三个子阶段依序完成并准出；B1—B3依次完成Mapping、差异分类及最终施工图继承修订。PDW是全平台唯一UI/UX设计权威，具体入口和约束关系见AUTHORITY_INDEX §9、MHKA-00及MHKA-02 §14。Mapping不得成为发现专项遗漏的唯一来源，具体规则见AUTHORITY_INDEX §3.1、§5。
 
 ## 1. 权威分工
 
