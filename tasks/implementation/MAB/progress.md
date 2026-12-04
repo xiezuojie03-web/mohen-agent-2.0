@@ -2497,3 +2497,27 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **条件门执行：** P1-02真实Agent Runtime事件接线未启动，保持HOLD/NOT_VERIFIED（watch注册仅声明能力全false，宿主面板零事件零回执，无任何/api/mohen/*请求）；P1-01涉表RLS/GRANT零变更；W-02/W-03到门即停（API-081/进度Schema/迁移/legacy行零变更）；W-04到门即停（媒体代理KEEP零变更、云端Storage撤权NOT_RUN）；C-04零链代码变更；C-05零个人数据写入、按钮禁用+诚实DEFER说明；付费模型调用为零；生产DB/Storage/RLS/部署零触碰；生产数据迁移零；4个禁动未跟踪文件（.mohen/、.trae-html-share-packages/、apps/web/.mohen/、apps/web/.tmp_trigger.ts）未动；单main无新分支、无push/force-push/reset。
 - **批次验收结论：** W-01达成（型化入口白名单解析+逐请求重验+fail-closed撤回拒绝+安全返回锚点，KEEP资格逻辑）；W-02/W-03达成（API-081/迁移零变更、诚实HOLD呈现、到门即停）；W-04达成（媒体代理KEEP、云端撤权NOT_RUN如实登记）；C-02达成（HOME预览+搜索型化链接+目标端重验e2e实测）；C-03达成（chapter参数+双向诚实不连接）；C-04达成（Admin诚实链说明、零链代码变更）；C-05达成（禁用+诚实DEFER、零个人数据写入）；C-06 watch注册达成（宿主面板诚实显示1/6·尚未接线，离开注销实测）。**TASK_ACCEPTED。**
 - **下一动作：** 进入下一已授权批次STC-06（全平台集成、R-01—R-13回归、最终验收报告与Owner签收）。真实Agent Runtime事件接线仍按P1-02门分段（H-07/H-11专业授权，未获准即保持HOLD/NOT_VERIFIED）；涉表RLS/GRANT按P1-01逐表门；付费模型零调用；STC-06 Owner签收须Owner在真实运行产品上最终体验。推送待Owner指示按协议§5.1A批量执行（当前本地领先origin/main 14笔PENDING_PUSH）。
+
+## 2026-12-05｜STC-06批次执行回执（全平台集成/回归/最终验收｜INTEGRATION_ACCEPTED / FINAL_ACCEPTANCE_PASS，OWNER_ACCEPTED待Owner签收）
+
+- **批次：** STC-06（PLAN V1.54 §7.2；唯一全平台集成、R-01—R-13回归、最终验收与Owner签收门；主责40项Mapping全量集成验收引用+J1—J8跨面旅程）。**判定：INTEGRATION_ACCEPTED（J1—J8全部通过）；FINAL_ACCEPTANCE_PASS（执行方R-01—R-13矩阵与全平台回归通过）；OWNER_ACCEPTED待Owner在真实运行产品上最终体验签收（阶段C关闭以Owner签收为最后门槛）。**
+- **起止HEAD：** 起始main HEAD=`7b8e8319`（STC-05批次CURRENT同步提交，本地HEAD，PENDING_PUSH）；结束HEAD=`033b1d4b`（本批次1笔提交：集成旅程spec+最终交付报告V1.0）；origin/main=`ddf73f21`。**PENDING_PUSH计数校准：** 本批次前STC-02/03/04/05回执中「本地领先N笔」为阶段性误计（以`git rev-list --count origin/main..HEAD`为准）；STC-06结束时精确计数=**本地领先origin/main共22笔PENDING_PUSH**（阶段C全部本地提交：授权/准入回执4笔、STC-01六笔、STC-02两笔、STC-03两笔、STC-04三笔、STC-05三笔、STC-06两笔）；推送按协议§5.1A批量执行、推送前重核远端HEAD（本轮未推送）。
+- **决策ID与准入核验：** MAB-STC-02-06-AUTH-01（Owner STC-02—STC-06批次授权，含STC-06）；STC-00准入PASS与STC-01—STC-05验收TASK_ACCEPTED全部继承（progress 2026-12-04/05六笔回执）；PLAN §7.2 STC-06输入前置核验：STC-01—STC-05已验收、集成环境/测试身份/数据可用（本地dev server+隔离库真实注册会话）、B3图册及R-01—R-13标准已读、Owner最终验收权限=签收环节待Owner执行。
+- **读取来源：** AGENTS.md；PLAN.md V1.54 §7.2（STC-06定义与R-01—R-13批次覆盖表）；CURRENT.md顶部与活动状态块；AUTHORITY_INDEX.md（MAB-STC-02-06-AUTH-01、MAB-B4-BATCH-01）；TASK_EXECUTION_PROTOCOL.md（§5.1A推送纪律）；阶段B总报告V1.1 §13（R-01—R-13原主题/标准/关闭条件，本批次不改变定义）；target-diff.csv（核验无阶段C未决差异项，属M0/M5历史跟踪表）。
+- **执行单元（1笔提交 `033b1d4b`，2文件+314行，main、未动Plan/权威文件）：**
+  - U1 R-03工作面职责真源核验（内容级）：`listWatchEligible`单一定义（`apps/web/lib/publication.ts`）被10处消费（/api/works/published、/api/search、媒体代理守卫、公开作品API×5、HOME预览），无第二真源；宿主注册表单例（adapter-contract+host-context）；六工作面组件/服务Owner无重复、无重复Agent。
+  - U2 J1—J8集成旅程（`tests/e2e/stc06-integration-journeys.spec.ts`新增，9项）：J1六路由统一壳（注册会话穿越六面）；J2 HOME→WATCH型化入口精确选中+「来自首页」+返回锚点回首页发现舞台；J2b撤回作品fail-closed+「浏览当前合格作品」继续可用；J3搜索→WATCH型化引用（from=search/return）目标端重验；J4 Studio五阶段→Admin八工作区+「Studio→Admin→WATCH唯一链」诚实说明（先进入作品治理工作区）；J5 EXP匿名登录提示→注册会话真实证据状态（先切「空间」视图）；J6个人空间五区域+Grant默认DENY（在「个人资料与控制」tab内）→WATCH收藏/札记/继续体验禁用+C-05诚实说明；J7宿主全旅程诚实（0/6→1/6→1/6·尚未接线）+全旅程零/api/mohen请求；J8视口矩阵390/768/1440×四公开路由零横向溢出+小屏移动五入口。
+  - U3 R-01—R-13逐项判定（报告V1.0 §4）：R-01/R-03/R-04（获准范围）/R-05（获准范围）/R-06（获准范围）/R-07（获准范围）/R-08（获准范围）/R-10（获准范围）/R-12（获准范围）PASS；R-02 PASS（获准范围，Receipt/真实事件HOLD）；R-09 HOLD（H-03—H-05，诚实呈现PASS）；R-11 HOLD（H-09/H-10/H-14/H-15，呈现PASS）；R-13 PASS_WITH_LIMITATIONS（真实HTTP/浏览器/隔离PG；CI NOT_RUN未推送；真实Agent/Provider HOLD）。
+  - U4 最终交付报告（`tasks/results/MAB/墨痕_全平台工程实施与验收交付报告_V1.0.md`新增）：精确main提交清单22笔、R矩阵、J1—J8、测试证据、缺陷与HOLD/DEFER、条件门执行、回滚说明、Owner签收回执（三选一+体验环境/日期/Owner留白）。
+- **缺陷修复（本批次内）：** stc06 spec首轮3处断言与真实交互不符（Admin发布链说明需先进入作品治理工作区、EXP空间证据需先切「空间」视图、Grant默认DENY文案在「个人资料与控制」tab内）→修正断言后9/9全过（属测试定位问题，非产品缺陷）；control-interaction首轮出现第3败（示例按钮一键提问）=dev server重启窗口环境性失败→单独重跑1/1 PASS、整组复跑2过/2败确认与基线一致。
+- **测试与真实结果（命令+输出）：**
+  - `pnpm -r typecheck`：6/6 workspace项目全部PASS、0错误（agent-runtime/data-access/domain/experience-engine/ui/web）。
+  - 全量单测 `npx vitest run --config vitest.unit.config.ts`：**925过/2败**；2败=已知`mab-m5-formal-chain-wiring.test.ts`第2/3项（本地`.env.local`隔离环回库formal链状态归因，与STC-02—STC-05基线相同2项，非回归；CI无.env.local全SKIP→CI绿）。
+  - `pnpm --filter @mohen/web build`：PASS；六工作面路由全部正常动态渲染。
+  - STC-06定向e2e `stc06-integration-journeys`：**9/9 PASS**（J1—J8，见U2）。
+  - 受影响全量e2e回归（stc01-global-shell+stc02×4+stc03×2+stc04+stc05+stc06+five-pages+foundation，单worker）：**74过/1跳过/0败**；1跳过=stc02-home-discovery卡片链typed refs本地库无合格内容诚实skip（预存）。
+  - `control-interaction`：**2过/2败**（与STC-03/04基线一致；2败=预存：真实LLM无本地付费模型授权NOT_RUN、EXP四视图标题漂移a4fe4d46测试未更新）。
+  - 未执行：control-interaction真实LLM链路、云端Storage撤权、真实读屏/触屏设备、CI（未推送）→全部如实NOT_RUN/NOT_VERIFIED。
+- **条件门执行：** P1-02真实Agent Runtime事件接线未启动，保持HOLD/NOT_VERIFIED（零事件零回执，J7实测全旅程零/api/mohen请求）；P1-01涉表RLS/GRANT零变更（全程STC-01—STC-06）；付费模型调用为零；生产DB/Storage/RLS/部署零触碰；生产数据迁移零；4个禁动未跟踪文件（.mohen/、.trae-html-share-packages/、apps/web/.mohen/、apps/web/.tmp_trigger.ts）未动；单main无新分支、无push/force-push/reset。
+- **批次验收结论：** 跨工作面指定旅程J1—J8全部通过→**INTEGRATION_ACCEPTED**；R-01—R-13逐项判定完成、无未关闭严重缺陷、全平台回归通过→执行方**FINAL_ACCEPTANCE_PASS**；**OWNER_ACCEPTED待Owner在真实运行产品上最终体验后签收**（签收回执见交付报告V1.0 §9，三选一：正式签收/附条件签收/拒绝签收）。阶段C最终状态STAGE_C_COMPLETE / OWNER_ACCEPTED仅在Owner签收后成立，且仅覆盖本轮授权范围。
+- **下一动作：** 向Owner汇报STC-06结果并请Owner在真实运行产品上最终体验签收（交付报告V1.0 §3旅程清单+§9签收回执）；Owner签收后同步CURRENT阶段C最终状态；推送待Owner指示按协议§5.1A批量执行（当前本地领先origin/main 22笔PENDING_PUSH，推送前重核远端HEAD）。
