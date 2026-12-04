@@ -2290,3 +2290,8 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **历史成果边界：** 阶段B总报告V1.1 §13.2—§13.5、B3施工图V1.4、阶段C专项审查报告V1.0均未修改。阶段B报告中的旧批次分配/旧串行图保留为B4签署时历史证据；PLAN V1.54明确后续阶段C施工唯一依据。
 - **提交：** PLAN V1.54提交 6b2a133d85a09a2818b60027f64b5085f6f2736e；AGENTS、CURRENT、AUTHORITY_INDEX分别按后续main顺序同步（各提交SHA以最终回读为准）。
 - **验证边界：** 本轮为文档计划修订；未修改代码/API/Schema/Migration/RLS/GRANT/权限/Agent Runtime/CI配置/部署；未运行R-01—R-13；未进行本地宿主实机验收；未启动STC-00或阶段C。阶段B仍STAGE_B_SIGNED / OWNER_APPROVED；阶段C仍NOT_AUTHORIZED。
+
+
+- **治理同步提交SHA：** AGENTS V1.54指针提交 `eaf8548835b150afd3f1bdaa8d802d69928d1914`；CURRENT V1.54状态镜像提交 `7d754a451f3dd5a2484355fc5c03f83a7d778b87`；AUTHORITY_INDEX决策登记提交 `eb88cc239d6cc0ec91807cfb9dc5d9de98443faf`；本轮progress记录提交 `5fda5a380e529641a680bdcd79e0b8fd2ec1a291`。最终Blob SHA分别为AGENTS `b165a6fcf0118c7538c872ea209df11fbfc3573a`、CURRENT `b6d9cb984afa7019767ffb89a8992b56a9e2bc80`、AUTHORITY_INDEX `c9bf7291dc9e7eb6106fdc6a54ae1e38fec668ba`、PLAN `ae047f88b1db205a4a7a89aba3917ad1d400100c`。
+- **CI结果：** progress同步提交 `5fda5a380e529641a680bdcd79e0b8fd2ec1a291` 对应GitHub Actions CI run `47309231484`，最终 COMPLETED / SUCCESS。该CI通过Typecheck、Playwright规格解析、Unit tests、Production boundary regression、K3 traceability、静态DB fixture preflight、Build、Auth coverage gate及MAB handoff audit；不代表真实数据库/浏览器/Provider/Agent Runtime或R-01—R-13已执行。
+- **回读自检：** 从main重新读取PLAN、AGENTS、CURRENT、AUTHORITY_INDEX及progress；确认PLAN V1.54、STC-02—STC-05新任务定义、40项Mapping分配、C-01—C-06分类、R-01—R-13覆盖表、历史批次覆盖声明及阶段C NOT_AUTHORIZED状态一致。B3/B4/B5历史成果未修改。
