@@ -2269,3 +2269,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **提交记录：** 阶段B总报告 `b22b91a222f4a91400b64735045ce546b7e6df93`；PLAN V1.53 `821d96de349ce948282bcf8a37cf2a2f7aa3a79c`；AUTHORITY_INDEX `abf1ee23f53b9f885cd5f898c299189e6a3596e1`；AGENTS `0dd32d7b36cf5396df5e048ff124b11cda8c0822`；CURRENT `4b6be8541ef3d4e6cb0cf26016c43e411263da93`.
 - **范围声明：** 本轮只更新正式签署与治理状态记录；未修改生产代码、API、数据库、Schema、Migration、RLS、GRANT、权限、Agent Runtime、CI配置或部署。
 - **结果：** `STAGE_B_SIGNED / OWNER_APPROVED`；`STAGE_C_NOT_AUTHORIZED`。阶段B签署障碍已清除。
+
+
+- **签署后权威回读与历史快照校准（2026-12-04）：** 进一步回读发现AGENTS计划版本号和阶段B总报告§14/早期B0状态快照仍残留签署前表述。已将AGENTS计划引用同步为PLAN V1.53；将报告中的早期状态明确标注为形成时历史快照，并把§14当前状态指针改为§0.3及Owner签署回执；AUTHORITY_INDEX中的报告Blob SHA已刷新。报告最新Blob SHA：`b99a10487b7013660d8ed9bfb4a8bc14585c3c39`；对应同步提交：AGENTS `0debefe36bc82b063f707ef61d741831b202a9dd`；阶段B报告 `d14c34a036a7113be9ca2c4e58198d6025059047`；AUTHORITY_INDEX `28e1c1ca475b04daf2274a3e1cd09726f0edae1d`。历史状态保留但已不再具备当前状态效力。
