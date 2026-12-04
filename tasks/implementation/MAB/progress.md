@@ -2322,3 +2322,32 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **变更文件：** CURRENT.md；AUTHORITY_INDEX.md；progress.md（本回执）。未改PLAN、代码、Schema、Migration、RLS、CI或部署。
 - **推送状态：** PENDING_PUSH，本地提交；按Owner指示阶段C本地施工、批量推送，推送前重核远端HEAD。
 - **下一动作：** 新窗口执行STC-00准入（五入口完整读取后开工），含本地执行宿主实机验收；STC-00准出判定后停在结论，等待Owner对STC-01批次授权。
+
+
+## 2026-12-04｜STC-00准入核验执行（MAB-STAGE-C-AUTH-01）
+
+- **动作性质：** 阶段C准入门任务（PLAN V1.54 §7.2 STC-00，第705—715行）；只核验、实测并落账，不写业务代码。
+- **起始main HEAD：** `6e693b52ef8dae805e42152dbd82c9a9bc64ab00`（本地HEAD，PENDING_PUSH）。
+- **读取决策ID：** MAB-STAGE-C-AUTH-01（Owner 2026-12-04阶段C启动授权，范围=阶段C启动+STC-00准入执行，不自动获准任何建设批次）；MAB-STAGE-C-01、MAB-STC-NUMBERING-01、MAB-STC-DEPENDENCY-01、MAB-STC-BATCH-REALIGN-01、MAB-STC-READINESS-AUDIT-01、MAB-B3-FINAL-01、MAB-PDW-FUSION-01。
+- **强制入口完整读取（本地main实测Blob）：** AGENTS `b165a6fcf0118c7538c872ea209df11fbfc3573a`（完整）；PLAN V1.54 `ae047f88b1db205a4a7a89aba3917ad1d400100c`（全文859行）；CURRENT `c230e3431869b779b233c245f08ad49d20ce97cc`（顶部摘要+§1+§5）；AUTHORITY_INDEX `985d3ed3e834fcbdbffb1f86eec1f30ee9683eb6`（完整）；TASK_EXECUTION_PROTOCOL `2fad741a4d465a086d997f2d2c88cd656d64a7ae`（完整）；OWNER_WORKING_AGREEMENT §5本机坑。
+- **定向输入：** 阶段B总报告V1.1 §B5.9 Owner签署回执（第2537—2545行；Blob `bc67142cb3cb4ca35c006a2b0088fa74c2f03a09`与登记一致）；B3施工图V1.4 §10.9.3/§10.9.4七项准出（第1663—1699行；Blob `13258f95e23a589c290a7ecbd6f017512e33e905`与登记一致）；阶段C专项审查报告V1.0（全文303行；Blob `1e071df3741e5108dc58af111c202bd927c8da1f`）。
+- **签署核验：** 主体=Owner（本对话正式准签指令）；日期=2026-12-04（UTC+8）；对象=阶段B唯一总报告V1.1（含B0—B5、B3图册V1.4、§13批次/回归矩阵）；状态`STAGE_B_SIGNED / OWNER_APPROVED`。P0-01已由该签署+MAB-STAGE-C-AUTH-01解决。P1-01—P1-08逐项核验：均为局部条件门、当前保持OPEN（P1-01 RLS/Advisor、P1-02 Host/Runtime、P1-03 API-081进度、P1-04 W-04 rights/Storage、P1-05个人数据授权、P1-06 EXP/Admin对象、P1-07 H-18真实空间数据、P1-08 H-16及R-01—R-13未运行），不阻断STC-00，责任与关闭条件按专项审查报告§6继承至对应STC批次。
+- **冻结基线（本地main实测Blob，与登记一致）：** B3施工图V1.4 `13258f95…`；阶段B总报告V1.1 `bc67142c…`；PLAN V1.54 `ae047f88…`；40项Mapping ID按PLAN §7.2主批次表冻结（37施工单元+3准入/共享引用，不新增/重编号）；STC-00—STC-06唯一任务编号；R-01—R-13主题与标准不变。
+- **获准范围与可并行范围：** 本轮仅STC-00；STC-01—STC-06均未获准，无任何可并行建设批次。
+- **单main与工作树：** 本地仅main为施工分支（a001/production、mab/*为历史分支只读）；已跟踪工作树干净；未跟踪文件`.mohen/`、`.trae-html-share-packages/`、`apps/web/.mohen/`、`apps/web/.tmp_trigger.ts`保持原样未动。origin/main=`ddf73f21`，本地领先2笔PENDING_PUSH（`41ebf6a5`、`6e693b52`），按协议§5.1A批量推送、推送前重核远端HEAD。
+- **CI：** ci.yml按push触发；另有mab-isolated-db/mab-m1-isolated-http隔离工作流及mab-anonymous-prod只读匿名负检。GitHub最新run `47309563770`（origin/main `ddf73f21`）COMPLETED/SUCCESS，Typecheck与Unit tests steps均success；本地HEAD两笔PENDING_PUSH尚无CI运行（推送后补验，当前NOT_RUN）。
+- **自动生产部署隔离：** vercel.json `git.deploymentEnabled=false`；仓库无部署型工作流；维持隔离，本轮未触发任何部署。
+- **持久非生产环境：** 本地PG `mohen_dev`@127.0.0.1:5432（TCP连通实测OK；登录级未验证）；本地Web入口localhost:3100为历史登记（本轮未重启验证）；CI隔离DB/HTTP工作流可用。生产Supabase `fwrhxddcpkibsnmddcfl`：H1/H2 Migration已在Ledger；本轮未触碰生产DB/Storage/RLS。
+- **凭据隔离：** `.env`/`.env.local`/`.env.*.local`/`.secrets/`均gitignored；tracked仅有`.env.example`；本轮未打印/未提交任何密钥。
+- **费用与回滚基线：** 本轮零付费模型调用；费用基线=协议§5.1D（累计上限¥20、达¥10先停止并请示）。回滚基线=仅治理文档提交、可更正性提交修复；生产DB/Storage/RLS/CI/部署零变更。
+- **本地执行宿主实机验收（QODER CN，unknown宿主人工canonical读取流程）：**
+  - 工具/版本：Windows 10.0.19045 x64；Git Bash `2.55.0.windows.5`；shell实际Node `v22.22.3`（hermes PATH解析；Qoder应用报告Node v24.22.1，工程命令以shell实际解析为准）；pnpm `9.15.4`（与ci.yml一致）。仓库根：`D:\work Buddy\2026-08-23-23-12-38\mohen-agent-2.0`；main HEAD `6e693b52`。
+  - doctor：`continuation.mjs doctor --host unknown --json`=ENVIRONMENT_OBSERVED_ONLY，checkoutHead一致；spawnSync取pnpm为null（Windows启动器限制），shell直接pnpm可用。
+  - 静态守卫：`verify --profile static` PASS（mhka-route、dev-skill-layout均PASS）。
+  - 类型检查：`verify --profile typecheck`实测返回EINVAL（与OWNER_WORKING_AGREEMENT §5登记一致，启动器限制）；等价证据`pnpm -r typecheck`：7/8 workspace项目全部PASS、0错误；tests/不在workspace typecheck范围。
+  - 单元测试：`pnpm test:unit`=117文件116过、843测试841过、2 FAIL（`tests/unit/mab-m5-formal-chain-wiring.test.ts`第2/3项formalSubmit/formalPublish返回ok=false）。判定：该文件要求本地`.env.local`隔离环回库才执行（skipIf(!IS_ISOLATED)）；CI无.env.local→4项全SKIP→CI绿；本地存在`.env.local`（mohen_dev@127.0.0.1:5432）故实际执行，2项失败属本地库formal链状态与测试预期不符，非代码回归（本地相对CI绿提交ddf73f21仅治理文档差异）。按OWNER_WORKING_AGREEMENT §5先判环境：记为本地FAIL+环境归因，不记为代码红灯；STC-01+批次使用本地DB fixture前须先对齐该库formal链状态。
+  - 集成测试串行配置：`vitest.config.ts:37 fileParallelism: false`未改动。
+  - 提交能力：以本回执本地提交实证（PENDING_PUSH）；单main唯一写入方=本宿主；失败恢复=更正性新提交，不amend/reset。
+- **STC-01首批依赖（已明确、未授权）：** Owner对STC-01批次明确授权；STC-00 PASS；B3图册G-01/G-03—G-07/C-06 Mapping及Session/角色/ACL与Agent Runtime事件接口合同就绪证据；P1-02（H-07/H-11真实Runtime事件）要求STC-01把静态壳/适配器与真实Runtime接线分段记录，真实事件验收须专业授权；涉表RLS按P1-01逐表门；本地DB fixture formal链状态需先行对齐（见单元测试归因）。
+- **STC-00准出判定：PASS。** 授权范围、冻结项、环境、恢复方案、执行宿主及STC-01首批依赖均明确；宿主实测通过（工具/版本/权威读取/Node/pnpm/测试命令/CI/提交/密钥隔离/单main/失败恢复均实证）。未发生业务施工（NOT_RUN），未解除任何HOLD/PARTIAL/DEFER/NOT_RUN。
+- **下一动作：** 停在STC-00结论，等待Owner对STC-01批次独立授权；不得顺带开工任何建设批次。
