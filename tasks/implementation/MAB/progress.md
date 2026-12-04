@@ -2385,3 +2385,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **门与边界复核：** 涉表RLS/GRANT零变更（P1-01未触发）；生产DB/Storage/RLS/部署零触碰；付费模型调用为零；4个禁动未跟踪文件（.mohen/、.trae-html-share-packages/、apps/web/.mohen/、apps/web/.tmp_trigger.ts）未动；单main无新分支、无push/force-push/reset；vitest fileParallelism:false未改。
 - **批次验收结论：** G-01 KEEP/ADAPT达成（根布局保留、壳装配统一）；G-03 UI_ONLY+ADD达成（GlobalNav保留+移动五入口+全局页尾+授权身份Admin入口规则保留）；G-04 NEW_ENGINEERING+ADD静态蓝图达成（真实Runtime保持HOLD）；G-05 NEW_ENGINEERING+ADD载体达成（未建第二套任务/回执系统）；G-06 UI_ONLY+ADAPT达成（可用资产保留、重复Token对齐、无整页CSS替换）；G-07 ADAPT_EXTEND+ADAPT达成（GlobalNav/API-031保留，H2证据继承）；C-06通用适配基础达成（注册机制就绪，真实接线待各工作面批次）。**TASK_ACCEPTED。**
 - **下一动作：** 停在STC-01结论，等待Owner对下一批次（STC-02—STC-06，未获准）独立授权；推送待Owner指示按协议§5.1A批量执行（当前本地领先origin/main 8笔PENDING_PUSH）。
+
+## 2026-12-04｜Owner STC-02—STC-06批次授权（MAB-STC-02-06-AUTH-01）
+
+- **动作性质：** 记录Owner正式授权STC-02—STC-06全部剩余批次；仅治理状态镜像/索引/progress落账，不启动STC-02施工（新窗口执行）。
+- **起始main HEAD：** `026bb5d3`（STC-01批次执行回执提交，本地HEAD，PENDING_PUSH）。
+- **Owner授权（本对话，2026-12-04 UTC+8）：** 正式授权STC-02—STC-06独立批次（一次下达、逐批执行）。授权范围=PLAN V1.54 §7.2 STC-02—STC-06定义及冻结B3施工图V1.4：STC-02 HOME/EXP（G-02、H-01、H-02、X-01—X-04、C-01）；STC-03 Studio/Admin（S-01—S-04、A-01—A-04、M5-01、M5-03）；STC-04 Personal Space（P-01—P-03、W-05）；STC-05 WATCH（W-01—W-04、C-02—C-05）；STC-06全平台集成、R-01—R-13回归、最终验收与Owner签收。执行顺序按PLAN §7.2依赖规则：STC-02/03/04按自身依赖推进、不强制串行；STC-05真实消费依赖STC-03合法发布链、C-02—C-05逐端点核验；STC-06在STC-01—STC-05批次验收后执行。批次内条件门继续有效：真实Agent Runtime事件接线按P1-02（H-07/H-11）专业授权门分段；涉表RLS/GRANT变更按P1-01逐表门；生产DB/Storage/RLS/部署、生产数据迁移与付费模型调用不随本授权自动获准；H-03—H-05未关闭时WATCH进度正向路径保持HOLD；W-04 rights/Storage未满足保持HOLD；H-18高级空间能力仍受真实来源/专业证据门约束；STC-06 Owner签收须Owner在真实运行产品上最终体验。
+- **决策登记：** 新增MAB-STC-02-06-AUTH-01（AUTHORITY_INDEX §2）；CURRENT顶部状态、§1阶段C行、§5下一步边界及结论行同步；本回执。未改PLAN、代码、Schema、Migration、RLS、CI或部署。
+- **推送状态：** PENDING_PUSH，本地提交；按Owner指示阶段C本地施工、批量推送，推送前重核远端HEAD。
+- **下一动作：** 新窗口按Owner指令执行STC-02—STC-06（五入口完整读取→逐批准入/依赖核验→按Mapping拆可独立验证/提交/回滚的执行单元→实施→批次测试→批次验收→缺陷修复与受影响回归→逐批回执与CURRENT同步）；真实Runtime事件接线分段停在P1-02专业授权门；各批次门（P1-01、H-03—H-05、W-04、H-18）到门即停；STC-06最终验收后由Owner在真实运行产品上签收。
