@@ -8,6 +8,8 @@ import "./auth.css";
 import GlobalNav from "./components/GlobalNav";
 import GlobalFooter from "./components/GlobalFooter";
 import MobilePrimaryNav from "./components/MobilePrimaryNav";
+import MohenHost from "./components/MohenHost";
+import { MohenHostProvider } from "./lib/mohen/host-context";
 
 export const metadata = {
   title: "墨痕 MoHen",
@@ -22,10 +24,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="zh-CN">
       <body>
-        <GlobalNav />
-        <div className="mo-shell-main">{children}</div>
-        <GlobalFooter />
-        <MobilePrimaryNav />
+        <MohenHostProvider>
+          <GlobalNav />
+          <div className="mo-shell-main">{children}</div>
+          <GlobalFooter />
+          <MobilePrimaryNav />
+          <MohenHost />
+        </MohenHostProvider>
       </body>
     </html>
   );

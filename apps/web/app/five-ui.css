@@ -598,6 +598,110 @@ body {
 }
 
 
+/* ---------- 全局墨痕宿主（G-04 静态蓝图）---------- */
+.mohen-host {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.mohen-host__seal {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--mo-warm-accent);
+  background: var(--mo-ink-900);
+  color: #f4efe4;
+  font-family: var(--mo-font-editorial);
+  font-size: 20px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(16, 42, 40, 0.22);
+}
+.mohen-host__panel {
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: var(--mo-surface);
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-panel);
+  box-shadow: 0 16px 40px rgba(16, 42, 40, 0.18);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mohen-host__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mohen-host__head strong {
+  font-family: var(--mo-font-editorial);
+  font-size: 16px;
+  color: var(--mo-ink-900);
+  letter-spacing: 0.04em;
+}
+.mohen-host__status {
+  font-size: 12px;
+  color: var(--mo-warning);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.mohen-host__body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mo-muted);
+}
+.mohen-host__meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--mo-neutral);
+}
+.mohen-host__controls {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.mohen-host__ctrl {
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--mo-line);
+  background: transparent;
+  color: var(--mo-ink-700);
+  cursor: pointer;
+}
+.mohen-host__ctrl:hover {
+  border-color: var(--mo-teal-600);
+  color: var(--mo-teal-700);
+}
+.mohen-host__ctrl[aria-pressed="true"] {
+  background: var(--mo-paper-100);
+  color: var(--mo-teal-700);
+  border-color: var(--mo-teal-600);
+}
+@media (max-width: 767px) {
+  .mohen-host {
+    right: 12px;
+    bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .mohen-host__seal {
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+  }
+}
+
+
 /* ---------- 占位页 ---------- */
 .mo-placeholder {
   max-width: 1200px;
