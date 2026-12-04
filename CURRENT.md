@@ -3,7 +3,7 @@
 更新时间：2026-12-04（UTC+8）
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
-当前施工计划：tasks/implementation/MAB/PLAN.md V1.53
+当前施工计划：tasks/implementation/MAB/PLAN.md V1.54
 当前阶段：MAB阶段B已正式准签关闭｜阶段C尚未独立授权
 
 ## 1. 当前授权与状态
@@ -67,7 +67,7 @@ Supabase项目 `fwrhxddcpkibsnmddcfl` 已应用H1与H2 Migration。H2只修正�
 
 ## 5. 下一步边界
 
-- PLAN V1.53已记录Owner正式准签阶段B；此前PLAN V1.52修订的STC-01—STC-05内部依赖与工作流继续有效：STC-05 HOME/EXP自身能力建设可在STC-01验收后按Mapping条件启动；跨工作面接线按端点就绪推进；STC-04不再依赖STC-05产出才能建设/验收。该计划修订不改变阶段B签署状态，不构成阶段C授权或施工启动。
+- PLAN V1.54已记录Owner正式准签阶段B，并按工作面工程量重排阶段C：STC-02为HOME/EXP自身能力（含C-01）；STC-03为Studio/Admin；STC-04为Personal Space（W-05个人行为服务）；STC-05为WATCH及C-02—C-05跨工作面连接；C-06全局Host/通用适配基础归STC-01，各工作面适配渐进接入。STC-02/03/04在STC-01通过后按各自依赖推进，不强制串行；WATCH真实消费依赖Studio/Admin合法发布链。阶段B签署状态不变，阶段C仍未获独立授权。
 
 阶段B已由Owner于2026-12-04正式签署，唯一阶段B总报告V1.1为签署基线，状态`STAGE_B_SIGNED / OWNER_APPROVED`。任何签署前的OWNER_REVIEW_REQUIRED / NOT_SIGNED记录均为历史状态，不得继续作为当前阻断。阶段C仍须Owner另行独立授权，阶段B签署不自动启动阶段C。
 
