@@ -2274,3 +2274,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **签署后权威回读与历史快照校准（2026-12-04）：** 进一步回读发现AGENTS计划版本号和阶段B总报告§14/早期B0状态快照仍残留签署前表述。已将AGENTS计划引用同步为PLAN V1.53；将报告中的早期状态明确标注为形成时历史快照，并把§14当前状态指针改为§0.3及Owner签署回执；AUTHORITY_INDEX中的报告Blob SHA已刷新。报告最新Blob SHA：`b99a10487b7013660d8ed9bfb4a8bc14585c3c39`；对应同步提交：AGENTS `0debefe36bc82b063f707ef61d741831b202a9dd`；阶段B报告 `d14c34a036a7113be9ca2c4e58198d6025059047`；AUTHORITY_INDEX `28e1c1ca475b04daf2274a3e1cd09726f0edae1d`。历史状态保留但已不再具备当前状态效力。
 
 - **最终状态措辞与SHA复核（2026-12-04）：** 修正阶段B总报告顶部状态解释和B5.9签署前建议，避免已签署后仍显示“仅具备提交条件/建议签署”；将其明确为当前已签署状态及历史建议。AUTHORITY_INDEX阶段B报告SHA同步为最终Blob `bc67142cb3cb4ca35c006a2b0088fa74c2f03a09`。报告提交 `0f01388718643c37a0354e5837e3f6df1d616dc2`；AUTHORITY_INDEX提交 `00ea8e17f5167531bda78e8e318a7b37ae116645`。
+
+
+
+## 2026-12-04｜阶段C施工批次与跨工作面责任重排（MAB-STC-BATCH-REALIGN-01）
+
+- **Owner授权：** Owner明确授权依据工程量影响核查及C-01—C-06分类判断，修订唯一施工计划。授权范围仅为PLAN与必要治理镜像/索引同步；不启动STC-00或任何阶段C施工。
+- **起始main HEAD：** 本轮首个写入前从main回读的计划Blob SHA为 9fd8952c1b122235206456adfab501277b01aa39；AGENTS、CURRENT、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL均从main读取。TASK_EXECUTION_PROTOCOL Blob SHA为2fad741a4d465a086d997f2d2c88cd656d64a7ae。
+- **影响核查依据：** PLAN V1.53 §7.2；阶段B总报告V1.1 §13.2—§13.5；阶段C启动准入与STC施工计划合理性专项审查报告V1.0；B3施工图册V1.4。40项Mapping与R-01—R-13范围逐项继承，不重新研究PDW、不重做B3/B4/B5。
+- **正式修订：** PLAN升为V1.54。STC-02调整为HOME/EXP自身能力及C-01；STC-03调整为Studio/Admin；STC-04调整为Personal Space及W-05个人行为服务/数据合同；STC-05调整为WATCH自身能力及C-02—C-05连接。STC-01承担C-06全局Host/通用适配基础，各工作面适配随对应批次渐进接入。
+- **Mapping主批次：** STC-01 7项；STC-02 8项；STC-03 10项；STC-04 4项；STC-05 8项；AUTH-01、AUTH-02、M5-02共3项为准入/共享引用。合计40项，无增删、重编号或重复主归属。
+- **连接责任：** C-01 HOME→EXP由STC-02；C-02 HOME→WATCH、C-03 EXP↔WATCH、C-04 Studio→Admin→WATCH、C-05 WATCH↔Personal Space均由STC-05承担端到端连接主责，源端/目标端批次提供端点；C-06唯一归STC-01全局Host基础，不重复计入STC-05。
+- **W-05分阶段交付：** STC-04负责个人行为服务、个人数据Owner/Grant、收藏/札记/Resume及数据合同；STC-05负责WATCH交互入口与真实播放行为接线。个人数据核心不等待WATCH。
+- **依赖/回归：** STC-01后STC-02/03/04按自身Mapping和授权条件推进，不强制串行；STC-05真实WATCH消费依赖STC-03合法发布链；C-02—C-05逐端点就绪连接。R-01—R-13测试主题与标准不变，仅更新批次覆盖责任。STC-00增加本地执行宿主实机验收准出项。
+- **历史成果边界：** 阶段B总报告V1.1 §13.2—§13.5、B3施工图V1.4、阶段C专项审查报告V1.0均未修改。阶段B报告中的旧批次分配/旧串行图保留为B4签署时历史证据；PLAN V1.54明确后续阶段C施工唯一依据。
+- **提交：** PLAN V1.54提交 6b2a133d85a09a2818b60027f64b5085f6f2736e；AGENTS、CURRENT、AUTHORITY_INDEX分别按后续main顺序同步（各提交SHA以最终回读为准）。
+- **验证边界：** 本轮为文档计划修订；未修改代码/API/Schema/Migration/RLS/GRANT/权限/Agent Runtime/CI配置/部署；未运行R-01—R-13；未进行本地宿主实机验收；未启动STC-00或阶段C。阶段B仍STAGE_B_SIGNED / OWNER_APPROVED；阶段C仍NOT_AUTHORIZED。
