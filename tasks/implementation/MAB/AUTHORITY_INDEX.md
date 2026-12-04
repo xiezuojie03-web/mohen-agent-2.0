@@ -35,6 +35,7 @@
 | MAB-PDW-FUSION-01 | PDW有效设计要求已正式进入MHKA-02及其唯一详细体验下位合同，并按专业责任进入MHKA-03/05及EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同；PDW只保留历史来源身份；B0—B2再核验完成，B3最终准出PASS；B4已PASS；H-18仍PARTIAL/BLOCKED_REAL_DATA。 | 本轮融合报告V1.0；MHKA-02 §14—§16；体验合同V1.0；B3施工图V1.4 §10.9；阶段B总报告V1.1 §13 | B5及阶段C准入判断 |
 | MAB-B4-BATCH-01 | B4已在阶段B唯一总报告V1.1 §13完成阶段C七项任务与40项B3 Mapping映射、R-01—R-13回归矩阵、依赖/阻塞清单和阶段C交接条件；现行唯一任务编号为STC-00—STC-06；B4 PASS仅表示施工组织准出，不授权任何STC任务。 | PLAN V1.52 §7.1 B4、§7.2；阶段B总报告V1.1 §13；B3施工图V1.4 §3/§5/§6/§7.3/§9 | B5、阶段C交接 |\n| MAB-STC-NUMBERING-01 | 阶段C唯一任务编号为STC-00—STC-06：STC-00准入与基线冻结，STC-01—STC-05五个建设批次，STC-06全平台集成/回归/最终验收/Owner签收；施工准备、批次验收、缺陷修复和回归是任务内部控制环节，不另设编号。原C0—C6仅保留为阶段B历史材料旧称，不得用于当前施工。 | Owner明确决定；PLAN V1.52 §7.2；阶段B总报告V1.1 §13编号统一说明 | 所有阶段C任务 |\n| MAB-STC-DEPENDENCY-01 | 阶段C STC-01—STC-05依赖修订：STC-01为共同底座；STC-02→STC-03生产链保持；STC-04个人数据核心能力不依赖STC-05产出；STC-05区分HOME/EXP自身能力建设与按端点就绪的跨工作面接线；X-01证据规则→X-02对象/事件模型→X-01运行接线；不增加任务编号，不改变40项Mapping及R-01—R-13。PLAN V1.52 §7.2是当前唯一依赖顺序权威，覆盖阶段B总报告§13.3/§13.5形成时的旧依赖图；B4的40项Mapping及R-01—R-13仍有效。 | PLAN V1.52 §7.2；Owner本轮明确授权；阶段C启动准入专项审查报告V1.0 §4 | STC-00—STC-06及阶段C执行顺序/准入/准出 |\n| MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
 | MAB-STC-READINESS-AUDIT-01 | 阶段C启动准入与STC计划专项审查结论为NOT_READY：B5尚未Owner签署、阶段C尚无独立授权；STC计划结构基本合理，但数据库RLS、Runtime、WATCH权利、个人数据、空间数据及本地宿主存在局部条件门。本报告只提供审查事实，不构成施工授权。 | `tasks/results/MAB/墨痕_MAB阶段C启动准入与STC施工计划合理性专项审查报告_V1.0.md` §0、§2—§8；PLAN V1.52 §7.2 | Owner审核及未来STC-00准入 |
+| MAB-STAGE-C-AUTH-01 | Owner于2026-12-04正式授权启动阶段C；本轮授权范围=阶段C启动与STC-00准入核验执行（本地执行宿主实机验收）；不自动获准STC-01—STC-06，各建设批次仍须Owner逐批明确授权。执行宿主=本机本地main，PENDING_PUSH批量推送模式（TASK_EXECUTION_PROTOCOL §5.1A）。 | progress.md 2026-12-04阶段C授权回执；CURRENT.md；PLAN V1.54 §7.2 STC-00 | STC-00准入及所有后续阶段C任务 |
 | MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §3；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B0—B3 |
 
 ## 3. PDW专项责任来源目录
@@ -83,7 +84,7 @@
 
 ## 5. 阶段B唯一成果与任务输入路线
 
-**当前阶段B正式状态（2026-12-04）：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 PASS / SELF_CHECK_PASS；Owner已正式签署阶段B唯一总报告V1.1，阶段B为`STAGE_B_SIGNED / OWNER_APPROVED`。H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA及其他HOLD/DEFER继续按责任和关闭条件管理，不构成阶段B未准签。阶段C仍NOT_AUTHORIZED，须Owner另行独立授权。
+**当前阶段B正式状态（2026-12-04）：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 PASS / SELF_CHECK_PASS；Owner已正式签署阶段B唯一总报告V1.1，阶段B为`STAGE_B_SIGNED / OWNER_APPROVED`。H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA及其他HOLD/DEFER继续按责任和关闭条件管理，不构成阶段B未准签。Owner已于2026-12-04正式授权启动阶段C（MAB-STAGE-C-AUTH-01），当前任务为STC-00准入核验；STC-01—STC-06仍须逐批另行授权。
 
 **阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `bc67142cb3cb4ca35c006a2b0088fa74c2f03a09`（B5新增§B5后）。
 
@@ -148,14 +149,15 @@
 - 唯一总报告V1.1（B5前）da5c644a9cd5e48ab52495849fa29b7c212c9251；B0.2专属报告V1.0 0b3648d1af69c78863795cb373e5971b57ab1b16；B3施工图V1.4 13258f95e23a589c290a7ecbd6f017512e33e905。
 - MHKA-00—05：be31cdadb3233ed8d6a3c7fc4a0be39ccf0db3e7 / 2fe9641cdfb0d354300c2cc464e893ebddf21b74 / a7ecadcfd2c5a7dc5bdab4365733f933eda926ab / 337647e00de9d1e7927eb130bc16e4465eb3d4b3 / 1adfc849a2643deea5bf4bbf6c76464808df9a83 / c8b179659ff983a1bb0c4069dbfc4e61e246cb49。
 - 体验下位合同 cb096f2affd53a99f8ce0c07334acae794c9638e；DATA b6ecd2cd57b3add5bf08e876c03ac79b50330595；EXPERIENCE 9d001366ffaf8a262abc7883cc5885e0e15bc495；API f21fdd2c134726bda7adfae4b25fd6a183438942；SECURITY 98839d2246689c31f6afcf36870119ff75db1802；PERSISTENCE ba9b1ef96a94f10086bb63821dce52d900ac598b；AGENT 55acae846b894bedd1337c51e7bf698f04bb3610；AGENT_PRO 1d7a3fdb46302a3c6607bc47ced424a6c1f347e3；KALC ea96bd0c5519e2f2dd0470f67daf841489ea44d7；H1/H2/H3 2f92da3bbdce5ae98fdd53980eb719e1bca25afb。
-- 本轮B5结果及Owner签署：阶段B总报告V1.1已完成B5自检并由Owner于2026-12-04正式签署；当前Blob SHA `bc67142cb3cb4ca35c006a2b0088fa74c2f03a09`；阶段B为`STAGE_B_SIGNED / OWNER_APPROVED`。阶段C仍NOT_AUTHORIZED，须另行取得Owner独立授权。B5启动时输入SHA仅作历史快照。
+- 本轮B5结果及Owner签署：阶段B总报告V1.1已完成B5自检并由Owner于2026-12-04正式签署；当前Blob SHA `bc67142cb3cb4ca35c006a2b0088fa74c2f03a09`；阶段B为`STAGE_B_SIGNED / OWNER_APPROVED`。阶段C仍NOT_AUTHORIZED，须另行取得Owner独立授权（B5签署时点状态；Owner已于2026-12-04授权启动阶段C，见MAB-STAGE-C-AUTH-01）。B5启动时输入SHA仅作历史快照。
 
-## 6. 阶段C输入路线（当前未授权）
+## 6. 阶段C输入路线（Owner已授权启动，仅限STC-00准入）
 
 - 当前准入审查：`tasks/results/MAB/墨痕_MAB阶段C启动准入与STC施工计划合理性专项审查报告_V1.0.md`，当前结论NOT_READY。它是审查证据，不替代PLAN、Owner签署或授权。
 - 阶段C各STC任务启动前，完整读取PLAN §7.2及当前STC任务条款、B5签署版阶段B总报告、最终B3施工图册、B4批次/依赖/回归标准、对应专业合同和本轮授权范围。阶段C批次归属、连接责任和依赖以当前PLAN V1.54 §7.2为准；阶段B总报告V1.1 §13.2—§13.5保留为B4签署时历史记录，其旧批次分配/串行图不得覆盖V1.54。
 - 只读取本轮授权批次对应的Mapping、代码、测试、数据、权限和环境证据；不因进入阶段C而默认全量施工。
 - 阶段B已完成Owner签署；但未获得Owner独立阶段C授权、施工图/基线无法锁定或STC-00准入条件未满足时，阶段C仍保持NOT_AUTHORIZED，不得启动。
+- **当前状态（2026-12-04）：** Owner已正式授权启动阶段C并执行STC-00准入（MAB-STAGE-C-AUTH-01）。阶段C专项审查报告V1.0的NOT_READY为其成文时历史结论；其P0-01已由阶段B签署解决，P1-01—P1-07条件门由STC-00逐项核验并决定准出或HOLD。
 
 
 ### 6.1｜阶段C批次重排决策（MAB-STC-BATCH-REALIGN-01）

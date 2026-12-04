@@ -2310,3 +2310,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **测试/自检：** 未运行测试、未重启本地3100体验服务器、未应用新增supabase迁移到本地库（DEFERRED_ENV）；CI不回验（本机无gh CLI、API限流），云端记录CI run `47309231484` SUCCESS 等为云端侧证据。
 - **推送状态：** 本回执提交为本地提交，标 `PENDING_PUSH`；按Owner指示阶段C在本地连续施工、批量推送，推送前重核远端HEAD。
 - **下一动作：** 等待Owner阶段C独立启动授权 → STC-00准入（含本地执行宿主实机验收准出项）→ 按五入口完整读取后开工。阶段C仍NOT_AUTHORIZED。
+
+
+## 2026-12-04｜Owner阶段C启动授权（MAB-STAGE-C-AUTH-01）
+
+- **动作性质：** 记录Owner正式授权启动阶段C；仅治理状态镜像/索引/progress落账，不启动STC-00、不写业务代码。
+- **起始main HEAD：** `41ebf6a50da8c0cd8386e5dfabff3ff7f111a042`（本地HEAD，PENDING_PUSH回写回执）。
+- **Owner授权（本对话，2026-12-04 UTC+8）：** 正式授权启动阶段C，并指令准备STC-00准入。授权范围=阶段C启动与STC-00准入核验执行（本地执行宿主实机验收）；不自动获准STC-01—STC-06，各建设批次仍须Owner逐批明确授权。
+- **决策登记：** 新增MAB-STAGE-C-AUTH-01（AUTHORITY_INDEX §2）；CURRENT顶部状态、§1阶段C行、§5下一步边界同步；本回执。
+- **读取来源：** PLAN V1.54 §7.2 STC-00定义（第705—715行，含本地执行宿主实机验收准出项）；阶段B总报告V1.1 §B5.9 Owner签署回执（第2537—2545行）；B3施工图册V1.4 §10.9.4七项准出（第1687—1699行）。
+- **变更文件：** CURRENT.md；AUTHORITY_INDEX.md；progress.md（本回执）。未改PLAN、代码、Schema、Migration、RLS、CI或部署。
+- **推送状态：** PENDING_PUSH，本地提交；按Owner指示阶段C本地施工、批量推送，推送前重核远端HEAD。
+- **下一动作：** 新窗口执行STC-00准入（五入口完整读取后开工），含本地执行宿主实机验收；STC-00准出判定后停在结论，等待Owner对STC-01批次授权。

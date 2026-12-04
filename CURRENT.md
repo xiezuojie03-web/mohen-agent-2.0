@@ -4,11 +4,13 @@
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.54
-当前阶段：MAB阶段B已正式准签关闭｜阶段C尚未独立授权
+当前阶段：MAB阶段B已正式准签关闭｜阶段C已获Owner启动授权（2026-12-04）｜当前任务：STC-00准入核验
 
 ## 1. 当前授权与状态
 
 B0—B5全部完成并达到阶段B交接准出条件。B5在阶段B唯一总报告V1.1 §B5完成整体继承、权威一致性、40项Mapping、STC-00—STC-06、R-01—R-13、未决事项及交接完整性自检，结论B5_PASS。Owner已于2026-12-04正式准签并签署阶段B唯一交接基线，阶段B状态为STAGE_B_SIGNED / OWNER_APPROVED。HOLD/PARTIAL/DEFER/NOT_RUN/NOT_VERIFIED继续按各自责任和关闭条件管理，不构成阶段B未准签。未启动H3/H4或阶段C，未执行任何C批次施工或R-01—R-13新测试。
+
+Owner已于2026-12-04正式授权启动阶段C（决策ID：MAB-STAGE-C-AUTH-01）。本轮授权范围仅覆盖阶段C启动与STC-00准入核验执行（含本地执行宿主实机验收）；STC-01—STC-06建设批次仍须Owner逐批明确授权，本授权不自动获准任何建设批次。
 
 | 工作项 | 当前状态 | 说明 |
 |---|---|---|
@@ -24,7 +26,7 @@ B0—B5全部完成并达到阶段B交接准出条件。B5在阶段B唯一总报
 | H3跨系统回归 | NOT_READY / NOT_AUTHORIZED | H-18真实数据正向验收未完成；不得启动 |
 | B5 | PASS / SELF_CHECK_PASS | 唯一阶段B总报告V1.1 §B5；Owner已签署阶段B基线 |
 | 阶段B签署 | STAGE_B_SIGNED / OWNER_APPROVED | Owner于2026-12-04正式签署V1.1唯一基线；阶段B正式准出 |
-| 阶段C | NOT_AUTHORIZED | 阶段B签署后仍须Owner独立启动授权及STC-00准入核验 |
+| 阶段C | AUTHORIZED_FOR_STC-00 | Owner于2026-12-04授权启动（MAB-STAGE-C-AUTH-01）；当前任务=STC-00准入核验；STC-01—STC-06须逐批另行授权 |
 
 ## 2. H2工程与CI基线
 
@@ -67,8 +69,8 @@ Supabase项目 `fwrhxddcpkibsnmddcfl` 已应用H1与H2 Migration。H2只修正�
 
 ## 5. 下一步边界
 
-- PLAN V1.54已记录Owner正式准签阶段B，并按工作面工程量重排阶段C：STC-02为HOME/EXP自身能力（含C-01）；STC-03为Studio/Admin；STC-04为Personal Space（W-05个人行为服务）；STC-05为WATCH及C-02—C-05跨工作面连接；C-06全局Host/通用适配基础归STC-01，各工作面适配渐进接入。STC-02/03/04在STC-01通过后按各自依赖推进，不强制串行；WATCH真实消费依赖Studio/Admin合法发布链。阶段B签署状态不变，阶段C仍未获独立授权。
+- PLAN V1.54已记录Owner正式准签阶段B，并按工作面工程量重排阶段C：STC-02为HOME/EXP自身能力（含C-01）；STC-03为Studio/Admin；STC-04为Personal Space（W-05个人行为服务）；STC-05为WATCH及C-02—C-05跨工作面连接；C-06全局Host/通用适配基础归STC-01，各工作面适配渐进接入。STC-02/03/04在STC-01通过后按各自依赖推进，不强制串行；WATCH真实消费依赖Studio/Admin合法发布链。阶段B签署状态不变；阶段C已获Owner启动授权（2026-12-04），当前任务为STC-00准入核验（含本地执行宿主实机验收），STC-01—STC-06仍须逐批另行授权。
 
-阶段B已由Owner于2026-12-04正式签署，唯一阶段B总报告V1.1为签署基线，状态`STAGE_B_SIGNED / OWNER_APPROVED`。任何签署前的OWNER_REVIEW_REQUIRED / NOT_SIGNED记录均为历史状态，不得继续作为当前阻断。阶段C仍须Owner另行独立授权，阶段B签署不自动启动阶段C。
+阶段B已由Owner于2026-12-04正式签署，唯一阶段B总报告V1.1为签署基线，状态`STAGE_B_SIGNED / OWNER_APPROVED`。任何签署前的OWNER_REVIEW_REQUIRED / NOT_SIGNED记录均为历史状态，不得继续作为当前阻断。Owner已于2026-12-04正式授权启动阶段C（本轮仅覆盖STC-00准入执行）；阶段B签署本身不自动启动阶段C，STC-01—STC-06建设批次仍须逐批另行授权。
 
-**当前结论：B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 PASS / SELF_CHECK_PASS；阶段B STAGE_B_SIGNED / OWNER_APPROVED；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；H2 PARTIAL；阶段C NOT_AUTHORIZED（等待Owner独立授权）。**
+**当前结论：B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 PASS / SELF_CHECK_PASS；阶段B STAGE_B_SIGNED / OWNER_APPROVED；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；H2 PARTIAL；阶段C已获Owner启动授权（2026-12-04，MAB-STAGE-C-AUTH-01）；当前任务STC-00准入核验；STC-01—STC-06待逐批授权。**
