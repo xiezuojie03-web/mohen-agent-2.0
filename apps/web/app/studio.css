@@ -67,6 +67,54 @@
   background: var(--mo-teal-700);
   color: #fff;
 }
+.studio__stage-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  min-width: 0;
+}
+.studio__stage-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+}
+.studio__stage-gate {
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  line-height: 1.5;
+}
+.studio__stage-gate--pending {
+  color: var(--mo-neutral);
+}
+.studio__stage-gate--confirmed {
+  color: var(--mo-teal-700);
+}
+.studio__stage-gate--rejected {
+  color: var(--mo-warning);
+}
+.studio__stage-gate--hold {
+  color: var(--mo-warning);
+  border-style: dashed;
+}
+.studio__gate-legend {
+  margin: 0;
+  font-size: 12px;
+  color: var(--mo-muted);
+  text-align: right;
+  max-width: 520px;
+}
+.studio__gate-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--mo-teal-700);
+  text-align: right;
+  max-width: 520px;
+}
 
 /* ---- 三栏主体：①对话 ②研究进展 ③作品（MHKA-02 §3） ---- */
 .studio__body {
@@ -703,6 +751,13 @@
   }
   .studio__stage + .studio__stage {
     border-left: none;
+  }
+  .studio__stage-zone {
+    align-items: flex-start;
+  }
+  .studio__gate-legend,
+  .studio__gate-hint {
+    text-align: left;
   }
   .studio__ab {
     grid-template-columns: 1fr;

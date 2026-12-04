@@ -61,6 +61,20 @@ export default function MohenHost() {
             连接状态：{host.connection === "DISCONNECTED" ? "未接入" : host.connection}
             {" · "}已注册工作面 {host.adapters.length}/6
           </p>
+          <ul className="mohen-host__adapters" aria-label="已注册工作面">
+            {host.adapters.length === 0 ? (
+              <li className="mohen-host__adapter">暂无工作面注册</li>
+            ) : (
+              host.adapters.map((adapter) => (
+                <li className="mohen-host__adapter" key={adapter.id}>
+                  {adapter.label} ·{" "}
+                  {adapter.capabilities.context || adapter.capabilities.taskStatus || adapter.capabilities.receipt
+                    ? "已声明能力，事件尚未接线"
+                    : "尚未接线"}
+                </li>
+              ))
+            )}
+          </ul>
           <div className="mohen-host__controls">
             <button
               type="button"

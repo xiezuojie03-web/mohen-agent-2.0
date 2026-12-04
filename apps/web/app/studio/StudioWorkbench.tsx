@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import type { AgentDecision, Material } from "@mohen/agent-runtime";
 import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
 import type { Beat, DirectorPlan, WorkPanels } from "../../lib/studio-creation";
+import { STAGE_LABELS, deriveActiveStage, deriveUGates } from "../../lib/studio-ugates";
+import { registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
 
 type StudioProject = {project_id:string;project_title:string;research_scope?:unknown};
 // The existing Runner writes only bounded terminal diagnostics. A D00
@@ -28,7 +30,6 @@ type Message = {
   taskRef?: string;
 };
 
-const STAGES = ["对话与构思", "受托研究与编导", "预览与修改", "审核与发布"];
 const TABS = ["分镜与脚本", "故事结构", "画面风格", "配音旁白", "背景音乐"];
 const EXAMPLES = [
   "寺和桥真的有关系吗？",
@@ -71,6 +72,14 @@ function ColumnHead({ no, title, desc }: { no: string; title: string; desc: stri
 }
 
 export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = {}) {
+  // C-06 渐进接入：Studio 只向唯一墨痕宿主声明能力（全部未接线），不产生事件/回执。
+  useEffect(() => {
+    registerWorkfaceAdapterIfAbsent({
+      id: "studio",
+      label: "创作 Studio",
+      capabilities: { context: false, taskStatus: false, receipt: false },
+    });
+  }, []);
   // Owner 决定：研究「项目」对用户隐形。页面不再要求选择或命名项目；用户发出第一句话时
   // 由后台自动建立一份研究底稿并绑定本次创作，界面只把它当作「以往研究档案」在抽屉里可见。
   const [projects,setProjects]=useState<StudioProject[]>([]);
@@ -230,6 +239,8 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
   const [generating, setGenerating] = useState(false);
   const [directing, setDirecting] = useState(false);
   const [plansError, setPlansError] = useState<string | null>(null);
+  // S-01：用户在方案比较中「取消比较」= 拒绝该方向并返回（U2 拒绝返回）。
+  const [directionReturned, setDirectionReturned] = useState(false);
   // ST-04 Creator 显式外发授权：委托 id 仅存在于本页面会话，刷新即失效
   const [delegationId, setDelegationId] = useState<string | null>(null);
   const [authorizing, setAuthorizing] = useState(false);
@@ -708,6 +719,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
       };
       if (res.ok && json.ok && json.planA && json.planB && json.plan_id) {
         setNeedsAuthorization(false);
+        setDirectionReturned(false);
         setPlans({ planId: json.plan_id, planA: json.planA, planB: json.planB, facts: json.facts ?? [], brief });
       } else if (json.reason === "external_processing_not_authorized") {
         setNeedsAuthorization(true);
@@ -744,6 +756,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
       if (res.ok && json.ok && Array.isArray(json.beats) && json.beats.length) {
         setSelectedPlan(which);
         setSubmitted(false);
+        setDirectionReturned(false);
         setAdoptedPlanId(plans.planId);
         setAdoptedDefinition(plan);
         setAdoptedBrief(plans.brief);
@@ -882,6 +895,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     setInput("");
     setPlans(null);
     setPreviewPlan(null);
+    setDirectionReturned(false);
     setAdoptedDefinition(null);
     setAdoptedBrief("");
     setAdoptedPlanId(null);
@@ -905,8 +919,30 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     return true;
   }
 
-  // 真实对话、分镜、确认投稿的页面步骤；高亮不代表知识资格通过。
-  const activeStage = submitted ? 3 : beats?.length ? 2 : messages.length > 0 || busy || plans ? 1 : 0;
+  // S-01：五阶段与 U0—U4 全部由真实页面状态派生；页面打开不算确认，高亮不代表知识资格通过。
+  const userSentDelegation = messages.some((m) => m.role === "user");
+  const researchHold = currentResearch?.status === "hold";
+  const gates = deriveUGates({
+    userSentDelegation,
+    researchHold,
+    directionRequested: Boolean(plans) || generating || needsAuthorization,
+    directionAdopted: adoptedPlanId !== null,
+    directionReturned,
+    versionSaved: savedWork !== null,
+    submitted,
+  });
+  const activeStage = deriveActiveStage({
+    userSentDelegation,
+    researchHold,
+    directionRequested: Boolean(plans) || generating || needsAuthorization,
+    directionAdopted: adoptedPlanId !== null,
+    directionReturned,
+    versionSaved: savedWork !== null,
+    submitted,
+    plansExist: Boolean(plans),
+    beatsExist: Boolean(beats?.length),
+  });
+  const nextGate = gates.find((g) => g.status === "pending" || g.status === "rejected") ?? null;
 
   const lastMohen = [...messages].reverse().find((m) => m.role === "mohen");
   const materials = [...new Map(messages.flatMap((message) => message.materials ?? []).map((material) => [material.id, material])).values()];
@@ -975,13 +1011,35 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
           <h1>创作 Studio</h1>
           <p>说一句话，墨痕去查资料、给方向，再写成分镜</p>
         </div>
-        <div className="studio__stages">
-          {STAGES.map((s, i) => (
-            <div className={`studio__stage${i === activeStage ? " is-active" : ""}`} key={s}>
-              <span className="studio__stage-no">{String(i + 1).padStart(2, "0")}</span>
-              <span>{s}</span>
-            </div>
-          ))}
+        <div className="studio__stage-zone">
+          <div className="studio__stages" aria-label="创作五阶段与决策关口">
+            {STAGE_LABELS.map((s, i) => {
+              const gate = gates[i];
+              return (
+                <div className={`studio__stage${i === activeStage ? " is-active" : ""}`} key={s}>
+                  <span className="studio__stage-no">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="studio__stage-body">
+                    <span>{s}</span>
+                    <span
+                      className={`studio__stage-gate studio__stage-gate--${gate.status}`}
+                      title={`${gate.label}：${gate.confirmHint} 回退：${gate.returnHint}`}
+                    >
+                      {gate.key} {gate.statusLabel}
+                    </span>
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <p className="studio__gate-legend">
+            U0—U4 是你亲自确认的五道关口，打开页面不等于确认；正式知识生产走 D00—D05、逐门 G0—G5 独立资格，与本条关口互不代替。
+          </p>
+          {nextGate && (
+            <p className="studio__gate-hint" role="status">
+              下一步关口 {nextGate.label}（{nextGate.statusLabel}）：
+              {nextGate.status === "rejected" ? nextGate.returnHint : nextGate.confirmHint}
+            </p>
+          )}
         </div>
       </header>
 
@@ -1315,8 +1373,21 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
             {previewPlan && plans && <div className="studio__plan-preview" aria-label="方案比较预览">
               <p>正在比较方案 {previewPlan}：{(previewPlan === "A" ? plans.planA : plans.planB).angle}；原作品未改变。</p>
               <button className="studio__action" disabled={submitBusy || directing || generating} onClick={() => void choosePlan(previewPlan)}>采纳方案 {previewPlan}</button>
-              <button className="studio__ghost-btn" disabled={directing} onClick={() => setPreviewPlan(null)}>取消比较</button>
+              <button className="studio__ghost-btn" disabled={directing}
+                onClick={() => { setPreviewPlan(null); setDirectionReturned(true); }}>取消比较</button>
             </div>}
+            {directionReturned && !adoptedPlanId && (
+              <p className="studio__drawer-note" role="status">
+                已返回：本次比较的方案未采用，研究材料与已生成方案不受影响；可继续比较其它方案，或回研究补证。
+              </p>
+            )}
+            {plans && adoptedPlanId && (
+              <button type="button" className="studio__link-btn"
+                disabled={directing || generating || submitBusy}
+                onClick={() => { setPreviewPlan(selectedPlan === "A" ? "B" : "A"); }}>
+                改选方向（比较另一方案）
+              </button>
+            )}
             {directing && <div className="studio__typing">墨痕在写分镜章节…</div>}
           </div>
         </section>

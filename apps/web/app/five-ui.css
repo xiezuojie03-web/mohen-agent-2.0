@@ -756,6 +756,21 @@ body {
   font-size: 12px;
   color: var(--mo-neutral);
 }
+.mohen-host__adapters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mohen-host__adapter {
+  font-size: 12px;
+  color: var(--mo-muted);
+  border: 1px dashed var(--mo-line);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
 .mohen-host__controls {
   display: flex;
   gap: 8px;

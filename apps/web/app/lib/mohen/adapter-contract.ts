@@ -16,6 +16,22 @@ export interface WorkfaceAdapter {
 
 const registry = new Map<WorkfaceId, WorkfaceAdapter>();
 
+// 本地UI同步：工作面注册变化通知宿主面板重读注册表。
+// 只同步注册声明本身，不产生任何事件或回执（C-06契约不变）。
+type RegistryListener = () => void;
+const registryListeners = new Set<RegistryListener>();
+
+export function subscribeWorkfaceRegistry(listener: RegistryListener): () => void {
+  registryListeners.add(listener);
+  return () => {
+    registryListeners.delete(listener);
+  };
+}
+
+function notifyRegistry(): void {
+  for (const listener of [...registryListeners]) listener();
+}
+
 function clone(adapter: WorkfaceAdapter): WorkfaceAdapter {
   return { ...adapter, capabilities: { ...adapter.capabilities } };
 }
@@ -28,10 +44,18 @@ export function registerWorkfaceAdapter(adapter: WorkfaceAdapter): void {
     throw new Error(`WORKFACE_ALREADY_REGISTERED:${adapter.id}`);
   }
   registry.set(adapter.id, clone(adapter));
+  notifyRegistry();
+}
+
+// 工作面页面渐进接入的幂等注册：重复声明（如热更新重载模块）不抛错。
+export function registerWorkfaceAdapterIfAbsent(adapter: WorkfaceAdapter): void {
+  if (registry.has(adapter.id)) return;
+  registerWorkfaceAdapter(adapter);
 }
 
 export function unregisterWorkfaceAdapter(id: WorkfaceId): void {
   registry.delete(id);
+  notifyRegistry();
 }
 
 export function getWorkfaceAdapter(id: WorkfaceId): WorkfaceAdapter | undefined {

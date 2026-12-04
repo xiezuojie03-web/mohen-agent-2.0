@@ -1,3 +1,5 @@
+import {expect} from '@playwright/test';
+import {randomUUID} from 'node:crypto';
 import type {Page} from '@playwright/test';
 
 type Multipart = Record<string, string | {name: string; mimeType: string; buffer: Uint8Array}>;
@@ -40,4 +42,16 @@ export async function browserRequests(page: Page) {
     get: (url: string, options?: {params?: Record<string, string>}) => send('GET',url,options),
     post: (url: string, options?: Options) => send('POST',url,options),
   };
+}
+
+// Real HTTP registration establishes the signed session cookie in the page context,
+// so server-side session gates (/studio, /admin…) render instead of redirecting.
+export async function registerBrowserSession(page: Page, tag: string) {
+  const request = await browserRequests(page);
+  const email = `${tag}-${randomUUID()}@example.invalid`;
+  const registration = await request.post('/api/auth/register', {
+    data: {email, username: `${tag}验收用户`, password: `Synthetic-${randomUUID()}`},
+  });
+  expect(registration.status()).toBe(200);
+  return request;
 }

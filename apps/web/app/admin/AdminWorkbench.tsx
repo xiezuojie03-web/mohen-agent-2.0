@@ -6,6 +6,14 @@ import type { DecidedWork, SubmittedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import KnowledgeAssetInspector from "./KnowledgeAssetInspector";
 import ExecutionReadiness from './ExecutionReadiness';
+import {
+  ADMIN_WORKSPACES,
+  DECISION_IDENTITIES,
+  GOVERNANCE_PATHS,
+  GOVERNANCE_QUEUES,
+  PATH_STATUS_LABELS,
+} from "../../lib/admin-workspaces";
+import { registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
 
 function parseBeats(content: string): Beat[] {
   try {
@@ -15,18 +23,6 @@ function parseBeats(content: string): Beat[] {
     return [];
   }
 }
-
-const NAV_ITEMS = [
-  "运行概览",
-  "资格审核",
-  "作品审核",
-  "发布管理",
-  "知识资产",
-  "权限与撤权",
-  "用户管理",
-  "数据统计",
-  "系统设置",
-];
 
 const REVIEW_TABS = ["待审核", "待修改", "已通过", "已拒绝"];
 const PUBLISH_TABS = ["已发布", "定时发布", "下架撤回"];
@@ -57,6 +53,15 @@ type PublishedWork = {
 };
 
 export default function AdminWorkbench({ summary }: { summary: ProductionRelationSummary }) {
+  // C-06 渐进接入：Admin 只向唯一墨痕宿主声明能力（全部未接线），不产生事件/回执。
+  useEffect(() => {
+    registerWorkfaceAdapterIfAbsent({
+      id: "admin",
+      label: "运营管理 Admin",
+      capabilities: { context: false, taskStatus: false, receipt: false },
+    });
+  }, []);
+
   const [active, setActive] = useState(0);
   const [reviewTab, setReviewTab] = useState(0);
   const [publishTab, setPublishTab] = useState(0);
@@ -209,7 +214,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   }, [isReviewer, refreshPending]);
 
   useEffect(() => {
-    if (active === 3 && isOperator) void refreshPublished();
+    if (active === 2 && isOperator) void refreshPublished();
   }, [active, isOperator, refreshPublished]);
 
   async function unpublish(workId: string, title: string) {
@@ -329,23 +334,29 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
     return !user;
   }
 
+  const legacyChip = (legacy: string[]) =>
+    legacy.length === 0 ? null : (
+      <span className="admin__badge admin__badge--muted">原入口：{legacy.join(" · ")}</span>
+    );
+
   return (
     <div className="admin">
       <div className="admin__body">
         <aside className="admin__sidebar">
           <div className="admin__sidebar-brand">运营管理 · 墨痕</div>
-          <nav className="admin__nav">
-            {NAV_ITEMS.map((item, i) => (
+          <nav className="admin__nav" aria-label="治理工作区">
+            {ADMIN_WORKSPACES.map((item, i) => (
               <button
-                key={item}
+                key={item.key}
                 className={`admin__nav-item${active === i ? " is-active" : ""}`}
                 onClick={() => {
                   setActive(i);
                   setFeedback(null);
-                  if (i === 6 && isOperator) void refreshUsers();
+                  if (i === 4 && isOperator) void refreshUsers();
                 }}
               >
-                {item}
+                {item.label}
+                {item.kind === "hold" && <span className="admin__nav-hold">HOLD</span>}
               </button>
             ))}
           </nav>
@@ -368,8 +379,11 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
 
         <main className="admin__content">
           <div className="admin__header">
-            <h1>{NAV_ITEMS[active]}</h1>
-            <p>运营负责人工作台 · 作品审核、发布与知识资产管理</p>
+            <h1>{ADMIN_WORKSPACES[active].label}</h1>
+            <p>运营负责人工作台 · 八工作区 / 四类队列 / 六条治理路径</p>
+            <p className="admin__migration-note">
+              信息架构已按八工作区重组（体验合同§6）；原「运行概览/资格审核/作品审核/发布管理/知识资产/权限与撤权/用户管理/数据统计/系统设置」入口已全部映射至对应工作区，功能未删除。
+            </p>
           </div>
 
           {feedback && (
@@ -381,7 +395,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
             </div>
           )}
 
-          {/* 运行概览 */}
+          {/* 1 治理总览 */}
           {active === 0 && (
             <>
               <div className="admin__kpis">
@@ -416,284 +430,325 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                   作品发布前还需独立审核知识引用与媒体权利。此处作品签核不等于知识资格签发；知识覆盖只反映当前读取结果。
                 </div>
               </div>
+
+              <div className="admin__panel">
+                <h2>六条核心治理路径（体验合同§6.3）</h2>
+                <ol className="admin__paths">
+                  {GOVERNANCE_PATHS.map((p) => (
+                    <li className="admin__path" key={p.no}>
+                      <span className={`admin__path-status admin__path-status--${p.status}`}>
+                        {PATH_STATUS_LABELS[p.status]}
+                      </span>
+                      <span className="admin__path-title">{p.title}</span>
+                      <span className="admin__path-note">{p.note}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="admin__panel">
+                <h2>决策身份分离（体验合同§6.4）</h2>
+                <ul className="admin__identities">
+                  {DECISION_IDENTITIES.map((d) => (
+                    <li key={d.role}>
+                      <strong>{d.role}</strong>
+                      <span>{d.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </>
           )}
 
-          {/* 资格审核（reviewer） */}
+          {/* 2 待治理工作：四类主队列（责任分流投影，不复制业务真源） */}
           {active === 1 && (
-            <div className="admin__panel">
-              <h2>资格审核 · 待签核作品</h2>
-              {showLogin() ? (
-                <div className="admin__login">
-                  <p className="admin__login-tip">请用审核者账号登录。</p>
-                </div>
-              ) : !isReviewer ? (
-                <div className="admin__empty">
-                  你的账号没有独立审核权限。
-                  <br />
-                  独立审核者负责签核作品的「知识引用 + 媒体权利」，与运营分权，不能互相代签。
-                </div>
-              ) : pendingLoading ? (
-                <div className="admin__empty">加载中…</div>
-              ) : pending.length === 0 ? (
-                <div className="admin__empty">暂无待签核作品。</div>
-              ) : (
-                <div className="admin__assets">
-                  {pending.map((w) => (
-                    <div className="admin__asset" key={w.work_id}>
-                      <div className="admin__asset-head">
-                        <span className="admin__asset-title">{w.title}</span>
-                        <span style={{ display: "flex", gap: 6 }}>
-                          <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "approved")}>
-                            签核通过
-                          </button>
-                          <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "rejected")}>
-                            拒绝
-                          </button>
-                        </span>
-                      </div>
-                      <div className="admin__asset-meta">版本 {w.revision_no} · 提交于 {w.created_at}</div>
-                      {parseBeats(w.content).length > 0 && (
-                        <div className="admin__asset-beats">
-                          {parseBeats(w.content).map((b, i) => (
-                            <div className="admin__asset-beat" key={i}>
-                              <strong>
-                                {String(i + 1).padStart(2, "0")} · {b.title}
-                              </strong>
-                              <span>{b.narration}</span>
+            <>
+              {GOVERNANCE_QUEUES.map((q) => (
+                <div className="admin__panel" key={q.key}>
+                  <h2>{q.label}</h2>
+                  {q.live ? (
+                    <>
+                      {showLogin() ? (
+                        <div className="admin__login">
+                          <p className="admin__login-tip">请用审核者账号登录。</p>
+                        </div>
+                      ) : !isReviewer ? (
+                        <div className="admin__empty">
+                          你的账号没有独立审核权限。
+                          <br />
+                          独立审核者负责签核作品的「知识引用 + 媒体权利」，与运营分权，不能互相代签。
+                        </div>
+                      ) : pendingLoading ? (
+                        <div className="admin__empty">加载中…</div>
+                      ) : pending.length === 0 ? (
+                        <div className="admin__empty">暂无待签核作品。</div>
+                      ) : (
+                        <div className="admin__assets">
+                          {pending.map((w) => (
+                            <div className="admin__asset" key={w.work_id}>
+                              <div className="admin__asset-head">
+                                <span className="admin__asset-title">{w.title}</span>
+                                <span style={{ display: "flex", gap: 6 }}>
+                                  <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "approved")}>
+                                    签核通过
+                                  </button>
+                                  <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "rejected")}>
+                                    拒绝
+                                  </button>
+                                </span>
+                              </div>
+                              <div className="admin__asset-meta">版本 {w.revision_no} · 提交于 {w.created_at}</div>
+                              {parseBeats(w.content).length > 0 && (
+                                <div className="admin__asset-beats">
+                                  {parseBeats(w.content).map((b, i) => (
+                                    <div className="admin__asset-beat" key={i}>
+                                      <strong>
+                                        {String(i + 1).padStart(2, "0")} · {b.title}
+                                      </strong>
+                                      <span>{b.narration}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
                             </div>
                           ))}
                         </div>
                       )}
+                      <p className="admin__hint">{q.note}</p>
+                    </>
+                  ) : (
+                    <div className="admin__empty">
+                      {q.note}
+                      <br />
+                      到门即停：本批次不新增表、Route、RLS 或权限（{q.holdId}/HOLD）。
                     </div>
-                  ))}
+                  )}
                 </div>
-              )}
-            </div>
+              ))}
+            </>
           )}
 
-          {/* 作品审核（operator） */}
+          {/* 3 作品治理：审核队列 + 发布管理 */}
           {active === 2 && (
-            <div className="admin__panel">
-              <h2>作品审核队列</h2>
-              {showLogin() ? (
-                <div className="admin__login">
-                  <p className="admin__login-tip">审核与发布需要运营负责人登录。</p>
-                  <div className="admin__login-row">
-                    <input
-                      className="admin__login-input"
-                      placeholder="邮箱"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
-                    <input
-                      className="admin__login-input"
-                      placeholder="密码"
-                      type="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") void login();
-                      }}
-                    />
-                    <button className="admin__send" disabled={loginBusy} onClick={() => void login()}>
-                      {loginBusy ? "登录中…" : "登录"}
-                    </button>
-                  </div>
-                  {loginError && <p className="admin__login-err">邮箱或密码不对。</p>}
-                </div>
-              ) : !isOperator ? (
-                <div className="admin__empty">你的账号没有运营权限。</div>
-              ) : (
-                <>
-                  <div className="admin__tabs">
-                    {REVIEW_TABS.map((t, i) => (
-                      <button
-                        key={t}
-                        className={`admin__tab${reviewTab === i ? " is-active" : ""}`}
-                        onClick={() => setReviewTab(i)}
-                      >
-                        {t}
+            <>
+              <div className="admin__panel">
+                <h2>作品审核队列 {legacyChip(["作品审核"])}</h2>
+                {showLogin() ? (
+                  <div className="admin__login">
+                    <p className="admin__login-tip">审核与发布需要运营负责人登录。</p>
+                    <div className="admin__login-row">
+                      <input
+                        className="admin__login-input"
+                        placeholder="邮箱"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                      />
+                      <input
+                        className="admin__login-input"
+                        placeholder="密码"
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") void login();
+                        }}
+                      />
+                      <button className="admin__send" disabled={loginBusy} onClick={() => void login()}>
+                        {loginBusy ? "登录中…" : "登录"}
                       </button>
-                    ))}
+                    </div>
+                    {loginError && <p className="admin__login-err">邮箱或密码不对。</p>}
                   </div>
-                  {reviewTab === 0 && (
-                    submittedLoading ? (
-                      <div className="admin__empty">加载中…</div>
-                    ) : submitted.length === 0 ? (
-                      <div className="admin__empty">
-                        暂无投稿作品。
-                        <br />
-                        作品在创作 Studio 里“提交审核”后，会进入这里等待处理。
-                      </div>
-                    ) : (
-                      <div className="admin__assets">
-                        {submitted.map((w) => (
-                          <div className="admin__asset" key={w.work_id}>
-                            <div className="admin__asset-head">
-                              <span className="admin__asset-title">{w.title}</span>
-                              <span className="admin__badge">待独立审核者签核</span>
-                            </div>
-                            <div className="admin__asset-meta">版本 {w.revision_no} · 提交于 {w.created_at}</div>
-                            <p className="admin__asset-text">独立审核者在“资格审核”签核通过后，可到「已通过」子页发布。</p>
-                            {parseBeats(w.content).length > 0 && (
-                              <div className="admin__asset-beats">
-                                {parseBeats(w.content).map((b, i) => (
-                                  <div className="admin__asset-beat" key={i}>
-                                    <strong>
-                                      {String(i + 1).padStart(2, "0")} · {b.title}
-                                    </strong>
-                                    <span>{b.narration}</span>
-                                  </div>
-                                ))}
+                ) : !isOperator ? (
+                  <div className="admin__empty">你的账号没有运营权限。</div>
+                ) : (
+                  <>
+                    <div className="admin__tabs">
+                      {REVIEW_TABS.map((t, i) => (
+                        <button
+                          key={t}
+                          className={`admin__tab${reviewTab === i ? " is-active" : ""}`}
+                          onClick={() => setReviewTab(i)}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                    {reviewTab === 0 && (
+                      submittedLoading ? (
+                        <div className="admin__empty">加载中…</div>
+                      ) : submitted.length === 0 ? (
+                        <div className="admin__empty">
+                          暂无投稿作品。
+                          <br />
+                          作品在创作 Studio 里“提交审核”后，会进入这里等待处理。
+                        </div>
+                      ) : (
+                        <div className="admin__assets">
+                          {submitted.map((w) => (
+                            <div className="admin__asset" key={w.work_id}>
+                              <div className="admin__asset-head">
+                                <span className="admin__asset-title">{w.title}</span>
+                                <span className="admin__badge">待独立审核者签核</span>
                               </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )
-                  )}
-
-                  {reviewTab === 1 && (
-                    decidedLoading ? (
-                      <div className="admin__empty">加载中…</div>
-                    ) : decided.filter((w) => w.decision === "CHANGES_REQUESTED").length === 0 ? (
-                      <div className="admin__empty">暂无退回修改的作品。</div>
-                    ) : (
-                      <div className="admin__assets">
-                        {decided.filter((w) => w.decision === "CHANGES_REQUESTED").map((w) => (
-                          <div className="admin__asset" key={w.work_id}>
-                            <div className="admin__asset-head">
-                              <span className="admin__asset-title">{w.title}</span>
-                              <span className="admin__badge">待修改</span>
-                            </div>
-                            <div className="admin__asset-meta">版本 {w.revision_no} · 裁决于 {w.decision_at}</div>
-                          </div>
-                        ))}
-                      </div>
-                    )
-                  )}
-
-                  {reviewTab === 2 && (
-                    decidedLoading ? (
-                      <div className="admin__empty">加载中…</div>
-                    ) : decided.filter((w) => w.decision === "APPROVED").length === 0 ? (
-                      <div className="admin__empty">暂无已通过签核的作品。</div>
-                    ) : (
-                      <div className="admin__assets">
-                        {decided.filter((w) => w.decision === "APPROVED").map((w) => (
-                          <div className="admin__asset" key={w.work_id}>
-                            <div className="admin__asset-head">
-                              <span className="admin__asset-title">{w.title}</span>
-                              {w.published ? (
-                                <span className="admin__badge">已发布</span>
-                              ) : (
-                                <button className="admin__send" onClick={() => void publish(w.work_id)}>
-                                  发布
-                                </button>
+                              <div className="admin__asset-meta">版本 {w.revision_no} · 提交于 {w.created_at}</div>
+                              <p className="admin__asset-text">独立审核者在“待治理工作”签核通过后，可到「已通过」子页发布。</p>
+                              {parseBeats(w.content).length > 0 && (
+                                <div className="admin__asset-beats">
+                                  {parseBeats(w.content).map((b, i) => (
+                                    <div className="admin__asset-beat" key={i}>
+                                      <strong>
+                                        {String(i + 1).padStart(2, "0")} · {b.title}
+                                      </strong>
+                                      <span>{b.narration}</span>
+                                    </div>
+                                  ))}
+                                </div>
                               )}
                             </div>
-                            <div className="admin__asset-meta">版本 {w.revision_no} · 签核于 {w.decision_at}</div>
-                            {parseBeats(w.content).length > 0 && (
-                              <div className="admin__asset-beats">
-                                {parseBeats(w.content).map((b, i) => (
-                                  <div className="admin__asset-beat" key={i}>
-                                    <strong>
-                                      {String(i + 1).padStart(2, "0")} · {b.title}
-                                    </strong>
-                                    <span>{b.narration}</span>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )
-                  )}
+                          ))}
+                        </div>
+                      )
+                    )}
 
-                  {reviewTab === 3 && (
-                    decidedLoading ? (
-                      <div className="admin__empty">加载中…</div>
-                    ) : decided.filter((w) => w.decision === "REJECTED").length === 0 ? (
-                      <div className="admin__empty">暂无被拒绝的作品。</div>
-                    ) : (
-                      <div className="admin__assets">
-                        {decided.filter((w) => w.decision === "REJECTED").map((w) => (
-                          <div className="admin__asset" key={w.work_id}>
-                            <div className="admin__asset-head">
-                              <span className="admin__asset-title">{w.title}</span>
-                              <span className="admin__badge">已拒绝</span>
+                    {reviewTab === 1 && (
+                      decidedLoading ? (
+                        <div className="admin__empty">加载中…</div>
+                      ) : decided.filter((w) => w.decision === "CHANGES_REQUESTED").length === 0 ? (
+                        <div className="admin__empty">暂无退回修改的作品。</div>
+                      ) : (
+                        <div className="admin__assets">
+                          {decided.filter((w) => w.decision === "CHANGES_REQUESTED").map((w) => (
+                            <div className="admin__asset" key={w.work_id}>
+                              <div className="admin__asset-head">
+                                <span className="admin__asset-title">{w.title}</span>
+                                <span className="admin__badge">待修改</span>
+                              </div>
+                              <div className="admin__asset-meta">版本 {w.revision_no} · 裁决于 {w.decision_at}</div>
                             </div>
-                            <div className="admin__asset-meta">版本 {w.revision_no} · 裁决于 {w.decision_at}</div>
+                          ))}
+                        </div>
+                      )
+                    )}
+
+                    {reviewTab === 2 && (
+                      decidedLoading ? (
+                        <div className="admin__empty">加载中…</div>
+                      ) : decided.filter((w) => w.decision === "APPROVED").length === 0 ? (
+                        <div className="admin__empty">暂无已通过签核的作品。</div>
+                      ) : (
+                        <div className="admin__assets">
+                          {decided.filter((w) => w.decision === "APPROVED").map((w) => (
+                            <div className="admin__asset" key={w.work_id}>
+                              <div className="admin__asset-head">
+                                <span className="admin__asset-title">{w.title}</span>
+                                {w.published ? (
+                                  <span className="admin__badge">已发布</span>
+                                ) : (
+                                  <button className="admin__send" onClick={() => void publish(w.work_id)}>
+                                    发布
+                                  </button>
+                                )}
+                              </div>
+                              <div className="admin__asset-meta">版本 {w.revision_no} · 签核于 {w.decision_at}</div>
+                              {parseBeats(w.content).length > 0 && (
+                                <div className="admin__asset-beats">
+                                  {parseBeats(w.content).map((b, i) => (
+                                    <div className="admin__asset-beat" key={i}>
+                                      <strong>
+                                        {String(i + 1).padStart(2, "0")} · {b.title}
+                                      </strong>
+                                      <span>{b.narration}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )
+                    )}
+
+                    {reviewTab === 3 && (
+                      decidedLoading ? (
+                        <div className="admin__empty">加载中…</div>
+                      ) : decided.filter((w) => w.decision === "REJECTED").length === 0 ? (
+                        <div className="admin__empty">暂无被拒绝的作品。</div>
+                      ) : (
+                        <div className="admin__assets">
+                          {decided.filter((w) => w.decision === "REJECTED").map((w) => (
+                            <div className="admin__asset" key={w.work_id}>
+                              <div className="admin__asset-head">
+                                <span className="admin__asset-title">{w.title}</span>
+                                <span className="admin__badge">已拒绝</span>
+                              </div>
+                              <div className="admin__asset-meta">版本 {w.revision_no} · 裁决于 {w.decision_at}</div>
+                            </div>
+                          ))}
+                        </div>
+                      )
+                    )}
+                  </>
+                )}
+              </div>
+
+              <div className="admin__panel">
+                <h2>发布管理 {legacyChip(["发布管理"])}</h2>
+                <div className="admin__tabs">
+                  {PUBLISH_TABS.map((t, i) => (
+                    <button
+                      key={t}
+                      className={`admin__tab${publishTab === i ? " is-active" : ""}`}
+                      onClick={() => setPublishTab(i)}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+                {publishTab === 0 && (
+                  !isOperator ? (
+                    <div className="admin__empty">需要运营权限才能查看已发布作品。</div>
+                  ) : publishedLoading ? (
+                    <div className="admin__empty">加载中…</div>
+                  ) : published.length === 0 ? (
+                    <div className="admin__empty">暂无已发布作品。作品在“作品审核”里通过后，会显示在这里。</div>
+                  ) : (
+                    <div className="admin__assets">
+                      {published.map((w) => (
+                        <div className="admin__asset" key={w.work_id}>
+                          <div className="admin__asset-head">
+                            <span className="admin__asset-title">{w.title || "未命名作品"}</span>
+                            <span className="admin__badge">已发布 · 版本 {w.revision_no ?? "?"}</span>
                           </div>
-                        ))}
-                      </div>
-                    )
-                  )}
-                </>
-              )}
-            </div>
+                          <p className="admin__asset-text">作品 ID {w.work_id.slice(0, 8)} · 版本 {String(w.revision_id).slice(0, 8)}</p>
+                          {w.published_at && <p className="admin__asset-meta">发布于 {w.published_at}</p>}
+                          <button
+                            className="admin__send"
+                            style={{ borderColor: "#a33", color: "#a33" }}
+                            disabled={unpublishing === w.work_id}
+                            onClick={() => void unpublish(w.work_id, w.title)}
+                          >
+                            {unpublishing === w.work_id ? "下架中…" : "下架撤回"}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )
+                )}
+                {publishTab === 1 && (
+                  <div className="admin__empty">定时发布暂未配置可用的任务列表数据源（NOT_RUN）。</div>
+                )}
+                {publishTab === 2 && (
+                  <div className="admin__empty">下架记录暂未配置可用的历史数据源；下架操作请在“已发布”列表执行。</div>
+                )}
+              </div>
+            </>
           )}
 
-          {/* 发布管理 */}
+          {/* 4 知识资产治理 */}
           {active === 3 && (
             <div className="admin__panel">
-              <h2>发布管理</h2>
-              <div className="admin__tabs">
-                {PUBLISH_TABS.map((t, i) => (
-                  <button
-                    key={t}
-                    className={`admin__tab${publishTab === i ? " is-active" : ""}`}
-                    onClick={() => setPublishTab(i)}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
-              {publishTab === 0 && (
-                !isOperator ? (
-                  <div className="admin__empty">需要运营权限才能查看已发布作品。</div>
-                ) : publishedLoading ? (
-                  <div className="admin__empty">加载中…</div>
-                ) : published.length === 0 ? (
-                  <div className="admin__empty">暂无已发布作品。作品在“作品审核”里通过后，会显示在这里。</div>
-                ) : (
-                  <div className="admin__assets">
-                    {published.map((w) => (
-                      <div className="admin__asset" key={w.work_id}>
-                        <div className="admin__asset-head">
-                          <span className="admin__asset-title">{w.title || "未命名作品"}</span>
-                          <span className="admin__badge">已发布 · 版本 {w.revision_no ?? "?"}</span>
-                        </div>
-                        <p className="admin__asset-text">作品 ID {w.work_id.slice(0, 8)} · 版本 {String(w.revision_id).slice(0, 8)}</p>
-                        {w.published_at && <p className="admin__asset-meta">发布于 {w.published_at}</p>}
-                        <button
-                          className="admin__send"
-                          style={{ borderColor: "#a33", color: "#a33" }}
-                          disabled={unpublishing === w.work_id}
-                          onClick={() => void unpublish(w.work_id, w.title)}
-                        >
-                          {unpublishing === w.work_id ? "下架中…" : "下架撤回"}
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )
-              )}
-              {publishTab === 1 && (
-                <div className="admin__empty">定时发布暂未配置可用的任务列表数据源（NOT_RUN）。</div>
-              )}
-              {publishTab === 2 && (
-                <div className="admin__empty">下架记录暂未配置可用的历史数据源；下架操作请在“已发布”列表执行。</div>
-              )}
-            </div>
-          )}
-
-          {/* 知识资产 */}
-          {active === 4 && (
-            <div className="admin__panel">
-              <h2>知识资产</h2>
+              <h2>知识资产 {legacyChip(["知识资产"])}</h2>
               <p className="admin__hint">私有研究资产与正式G5发布分面分别展示，不能互相替代；运营权限不自动赋予跨用户资料读取权。</p>
               {isOperator && <KnowledgeAssetInspector />}
               <h3>合格公开知识投影（只读）</h3>
@@ -740,66 +795,94 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
             </div>
           )}
 
-          {/* 权限与撤权 */}
+          {/* 5 用户与权限治理 */}
+          {active === 4 && (
+            <>
+              <div className="admin__panel">
+                <h2>用户管理 {legacyChip(["用户管理"])}</h2>
+                {!isOperator ? (
+                  <div className="admin__empty">需要运营权限。</div>
+                ) : usersLoading ? (
+                  <div className="admin__empty">加载中…</div>
+                ) : users.length === 0 ? (
+                  <div className="admin__empty">暂无注册用户。</div>
+                ) : (
+                  <div className="admin__assets">
+                    {users.map((u) => (
+                      <div className="admin__asset" key={u.user_id}>
+                        <div className="admin__asset-head">
+                          <span className="admin__asset-title">{u.username || u.email}</span>
+                          <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                            <span className="admin__badge">{u.status === "active" ? "正常" : "已停用"}</span>
+                            <button
+                              className="admin__send"
+                              onClick={() => void toggleUserStatus(u.user_id, u.status === "active" ? "disabled" : "active")}
+                            >
+                              {u.status === "active" ? "禁用" : "启用"}
+                            </button>
+                          </span>
+                        </div>
+                        <div className="admin__asset-meta">
+                          {u.email} · 角色 {u.roles.join(" / ")}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="admin__panel">
+                <h2>权限与撤权 {legacyChip(["权限与撤权"])}</h2>
+                <div className="admin__empty">
+                  权限与角色管理在“用户管理”中调整；知识资格撤权走独立审核链，避免 Operator 代签。
+                </div>
+              </div>
+
+              <div className="admin__panel">
+                <h2>账户与授权生命周期（A-04 · H-14/HOLD）</h2>
+                <div className="admin__empty">
+                  产品等级（reader/explorer/creator）、Project Membership、GovernanceGrant、PersonalDataGrant 与 Invite 领域服务尚未接入（H-14/HOLD）。
+                  等级不产生治理权限；无 ACTIVE Membership 拒绝 Project 访问；Invite 接受前不授予权限。
+                  到门即停：本批次不新增表/API、不改身份权限/RLS。现有账号启停与角色查看为既有 Operator 路径，不等价上述授权服务。
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* 6 质控与治理规则 */}
           {active === 5 && (
             <div className="admin__panel">
-              <h2>权限与撤权</h2>
+              <h2>质控与治理规则（A-02 · H-13/HOLD）</h2>
               <div className="admin__empty">
-                权限与角色管理在“用户管理”中调整；知识资格撤权走独立审核链，避免 Operator 代签。
+                GovernanceTask、CheckRun/QualityReport、ImpactAssessment 与审计索引尚未接入（H-13 未关闭）。
+                在 H-13 关闭前不创建治理真源、不新增表/Route/RLS/权限；原始证据缺失时显示待补证而非 PASS。
               </div>
             </div>
           )}
 
-          {/* 用户管理 */}
+          {/* 7 治理记录 */}
           {active === 6 && (
             <div className="admin__panel">
-              <h2>用户管理</h2>
-              {!isOperator ? (
-                <div className="admin__empty">需要运营权限。</div>
-              ) : usersLoading ? (
-                <div className="admin__empty">加载中…</div>
-              ) : users.length === 0 ? (
-                <div className="admin__empty">暂无注册用户。</div>
-              ) : (
-                <div className="admin__assets">
-                  {users.map((u) => (
-                    <div className="admin__asset" key={u.user_id}>
-                      <div className="admin__asset-head">
-                        <span className="admin__asset-title">{u.username || u.email}</span>
-                        <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                          <span className="admin__badge">{u.status === "active" ? "正常" : "已停用"}</span>
-                          <button
-                            className="admin__send"
-                            onClick={() => void toggleUserStatus(u.user_id, u.status === "active" ? "disabled" : "active")}
-                          >
-                            {u.status === "active" ? "禁用" : "启用"}
-                          </button>
-                        </span>
-                      </div>
-                      <div className="admin__asset-meta">
-                        {u.email} · 角色 {u.roles.join(" / ")}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <h2>治理记录（A-02 · H-13/HOLD）</h2>
+              <div className="admin__empty">
+                统一审计索引尚未接入（H-13/HOLD）；分域审计保留在原业务真源，不复制 Receipt、不创建第二治理真源。
+                回滚只撤销聚合投影，不删除或覆盖原决策审计。
+              </div>
             </div>
           )}
 
-          {/* 数据统计 */}
+          {/* 8 平台运行 */}
           {active === 7 && (
-            <div className="admin__panel">
-              <h2>数据统计</h2>
-              <div className="admin__empty">观看、收藏、评论等统计，在作品发布后开始积累。</div>
-            </div>
-          )}
-
-          {/* 系统设置 */}
-          {active === 8 && (
-            <div className="admin__panel">
-              <h2>系统设置</h2>
-              <ExecutionReadiness enabled={isOperator} />
-            </div>
+            <>
+              <div className="admin__panel">
+                <h2>数据统计 {legacyChip(["数据统计"])}</h2>
+                <div className="admin__empty">观看、收藏、评论等统计，在作品发布后开始积累。</div>
+              </div>
+              <div className="admin__panel">
+                <h2>系统设置 {legacyChip(["系统设置"])}</h2>
+                <ExecutionReadiness enabled={isOperator} />
+              </div>
+            </>
           )}
         </main>
       </div>

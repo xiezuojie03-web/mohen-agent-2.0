@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { registerBrowserSession } from "./mab-browser-request";
 
 test.describe("WATCH catalogue failures", () => {
   for (const response of [
@@ -36,11 +37,12 @@ test.describe("WATCH catalogue failures", () => {
 });
 
 async function prepareSubmission(page: import("@playwright/test").Page) {
+  await registerBrowserSession(page, "five-pages");
   // 项目对用户隐形：页面不再要求选择/新建项目，第一句话发出时后台自动建立研究底稿。
   await page.route("**/api/studio/projects", route => route.request().method() === "POST"
     ? route.fulfill({ json: { ok: true, project: { project_id: "submission-project", project_title: "投稿测试项目" } } })
     : route.fulfill({ json: { ok: true, projects: [] } }));
-  await page.route("**/api/studio/research-tasks", route => route.fulfill({ json: { ok: true, decision: { mohenLine: "测试发现", materials: [], gaps: [] } } }));
+  await page.route("**/api/studio/research-tasks", route => route.fulfill({ json: { ok: true, task_id: "submission-task", status: "done", decision: { mohenLine: "测试发现", materials: [], gaps: [] } } }));
   await page.route("**/api/studio/director-plans", route => route.fulfill({ json: { ok: true, plan_id: "submission-plan", facts: [], planA: { angle: "观察空间变化", points: ["观察地点"] }, planB: { angle: "观察日常生活", points: ["观察生活"] } } }));
   await page.route("**/api/studio/director-plans/submission-plan/select", route => route.fulfill({ json: { ok: true, beats: [{ title: "首章", visual: "预览画面", narration: "预览旁白", directorTimecodeMs: 0, provenanceRefs: ["test-ref"] }] } }));
   await page.route("**/api/studio/director-plans/submission-plan/panels", route => route.fulfill({ status: 503, json: { ok: false } }));
@@ -162,6 +164,7 @@ test("F01 首页：全局导航 + 品牌/入口渲染", async ({ page }) => {
 });
 
 test("F02 Studio：创作工作台渲染", async ({ page }) => {
+  await registerBrowserSession(page, "five-pages-f02");
   await page.goto("/studio");
   await expect(page.locator("body")).toContainText(/创作|委托|研究|导演/);
 });
@@ -217,6 +220,7 @@ for (const roles of [[], ["creator"], ["operator"], ["reviewer"]]) {
 }
 
 test("UXD7 Studio separates research leads from qualified assets before a work exists", async ({ page }) => {
+  await registerBrowserSession(page, "five-pages-uxd7-leads");
   await page.route("**/api/studio/research-tasks", route => route.fulfill({ json: {
     ok: true, task_id: "fixture-task", production: { ok: false, reason: "independent_gate_required" },
     decision: { mohenLine: "夹具观察：先检查原件中的空间线索。", materials: [
@@ -234,7 +238,8 @@ test("UXD7 Studio separates research leads from qualified assets before a work e
 });
 
 test("UXD7 Studio A/B preview does not adopt and failed adoption keeps the previous work", async ({ page }) => {
-  await page.route("**/api/studio/research-tasks", route => route.fulfill({ json: { ok: true, decision: { mohenLine: "夹具发现", materials: [], gaps: [] } } }));
+  await registerBrowserSession(page, "five-pages-uxd7-ab");
+  await page.route("**/api/studio/research-tasks", route => route.fulfill({ json: { ok: true, task_id: "fixture-ab-task", status: "done", decision: { mohenLine: "夹具发现", materials: [], gaps: [] } } }));
   await page.route("**/api/studio/director-plans", route => route.fulfill({ json: { ok: true, plan_id: "fixture-plan", facts: [],
     planA: { angle: "从空间看变化", points: ["观察地点"] }, planB: { angle: "从日常生活进入", points: ["观察活动"] },
   } }));
@@ -283,7 +288,8 @@ test("UXD7 Admin describes independent G qualification without granting operator
 });
 
 test("UXD7 Studio adopted identity belongs to the exact plan, not the A/B letter", async ({ page }) => {
-  await page.route("**/api/studio/research-tasks", route => route.fulfill({ json: { ok: true, decision: { mohenLine: "夹具发现", materials: [], gaps: [] } } }));
+  await registerBrowserSession(page, "five-pages-uxd7-identity");
+  await page.route("**/api/studio/research-tasks", route => route.fulfill({ json: { ok: true, task_id: "fixture-identity-task", status: "done", decision: { mohenLine: "夹具发现", materials: [], gaps: [] } } }));
   let candidates = 0;
   await page.route("**/api/studio/director-plans", route => route.fulfill({ json: { ok: true, plan_id: `plan-${++candidates}`, facts: [], planA: { angle: `方案组${candidates}的空间观察`, points: [] }, planB: { angle: "生活观察", points: [] } } }));
   let finishAdoption!: () => void;

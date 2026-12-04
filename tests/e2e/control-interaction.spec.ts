@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { registerBrowserSession } from "./mab-browser-request";
 
 // E1-8 前端逐控件交互验收：真实点击/输入，验证「控件 → 服务 → 结果」闭环。
 // 涉及 LLM/外部检索的用例用较长超时，属真实链路（非 mock）。
@@ -6,6 +7,7 @@ import { test, expect } from "@playwright/test";
 test.describe("Studio 创作交互", () => {
   test("自然语言委托 → 墨痕回应", async ({ page }) => {
     test.setTimeout(120000);
+    await registerBrowserSession(page, "control");
     await page.goto("/studio");
     await page.getByLabel("向墨痕委托或提问").fill("万安桥和普济桥是什么关系");
     await page.locator(".studio__send").click();
@@ -15,6 +17,7 @@ test.describe("Studio 创作交互", () => {
 
   test("示例按钮一键提问", async ({ page }) => {
     test.setTimeout(120000);
+    await registerBrowserSession(page, "control");
     await page.goto("/studio");
     await page.getByRole("button", { name: /万安桥和普济桥/ }).first().click();
     await expect(page.locator(".studio__msg--mohen").first()).toBeVisible({ timeout: 90000 });
@@ -22,6 +25,7 @@ test.describe("Studio 创作交互", () => {
 
   test("生成导演方案 A/B（真实 LLM）", async ({ page }) => {
     test.setTimeout(180000);
+    await registerBrowserSession(page, "control");
     await page.goto("/studio");
     // 先发起一次创作委托，让「生成方案」有 brief 可用
     await page.getByRole("button", { name: /金泽古桥与寺院/ }).first().click();

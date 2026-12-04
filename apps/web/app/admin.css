@@ -52,6 +52,94 @@
   background: var(--mo-ink-900);
   color: #fff;
 }
+.admin__nav-hold {
+  float: right;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--mo-warning);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0 6px;
+  margin-left: 8px;
+}
+.admin__nav-item.is-active .admin__nav-hold {
+  color: #ffd9a0;
+}
+
+/* 治理路径与决策身份（A-01/A-03） */
+.admin__migration-note {
+  margin-top: 8px !important;
+  font-size: 12px !important;
+}
+.admin__paths {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin__path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  border-bottom: 1px dashed var(--mo-line);
+  padding-bottom: 8px;
+}
+.admin__path-status {
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.admin__path-status--live {
+  color: var(--mo-teal-700);
+}
+.admin__path-status--partial {
+  color: var(--mo-warning);
+}
+.admin__path-status--hold {
+  color: var(--mo-warning);
+  border-style: dashed;
+}
+.admin__path-title {
+  color: var(--mo-text);
+  line-height: 1.6;
+}
+.admin__path-note {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: var(--mo-muted);
+}
+.admin__identities {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.admin__identities li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px dashed var(--mo-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.admin__identities strong {
+  font-size: 13px;
+  color: var(--mo-ink-900);
+}
+.admin__identities span {
+  font-size: 12px;
+  color: var(--mo-muted);
+  line-height: 1.6;
+}
 
 /* 内容区 */
 .admin__content {
