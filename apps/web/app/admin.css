@@ -394,3 +394,14 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.admin__publish-chain-note {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--mo-ink-700);
+  background: var(--mo-paper-50);
+  border-left: 3px solid var(--mo-warm-accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+}

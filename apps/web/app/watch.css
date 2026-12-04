@@ -399,3 +399,57 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* STC-05：typed ref 入口、失败关闭横幅、来源情境与 C-05 到门即停。 */
+.watch__entry-failed {
+  border: 1px solid var(--mo-line);
+  border-left: 3px solid var(--mo-danger);
+  border-radius: var(--mo-radius-card);
+  background: var(--mo-paper-50);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.watch__entry-failed strong {
+  display: block;
+  font-size: 14px;
+  color: var(--mo-ink-900);
+  margin-bottom: 4px;
+}
+
+.watch__entry-failed p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mo-ink-700);
+  margin: 0 0 10px;
+}
+
+.watch__entry-failed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.watch__entry-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--mo-muted);
+  padding: 6px 12px;
+  margin-bottom: 10px;
+  border: 1px dashed var(--mo-line);
+  border-radius: var(--mo-radius-control);
+}
+
+.watch__entry-context a {
+  color: var(--mo-teal-700);
+}
+
+.watch__personal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 8px;
+}

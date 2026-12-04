@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { buildWatchHref } from "../../lib/watch-entry";
 
 // 桌面主导航顺序（体验合同§1.2）：HOME、EXP、Studio、WATCH；
 // Personal Space经账户入口进入，Admin仅向获授权身份显示入口（显隐不构成授权）。
@@ -20,7 +21,7 @@ const ROLE_LABELS: Record<string, string> = {
   reviewer: "审核",
 };
 
-type SearchWorks = { work_id: string; title: string; revision_no: string }[];
+type SearchWorks = { work_id: string; revision_id: string; title: string; revision_no: string }[];
 type SearchKnowledge = { id: string; kind: string; snippet: string }[];
 type Notification = { id: string; type: string; title: string; body: string; read: boolean; created_at: string };
 type SessionUser = { user_id: string; email: string; username: string; roles: string[] };
@@ -328,7 +329,11 @@ export default function GlobalNav() {
             <div className="mo-nav__result-group">
               <div className="mo-nav__result-label">作品</div>
               {works.map((w) => (
-                <Link key={w.work_id} href="/watch" className="mo-nav__result">
+                <Link
+                  key={w.work_id}
+                  href={buildWatchHref(w, { from: "search", returnAnchor: pathname || "/" })}
+                  className="mo-nav__result"
+                >
                   {w.title}
                 </Link>
               ))}

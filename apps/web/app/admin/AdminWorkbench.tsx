@@ -705,6 +705,12 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                     </button>
                   ))}
                 </div>
+                {/* C-04 Studio→Admin→WATCH 唯一链（HOLD 呈现）：发布后由 WATCH 按 PublishedPointer 精确消费；
+                    同一真实作品八维闭环与独立Reviewer/Owner终签未运行（H-01/H-02/H-06/H-07/H-09），此处不冒充端到端通过。 */}
+                <p className="admin__publish-chain-note">
+                  Studio→Admin→WATCH 唯一链：运营发布后，WATCH 只消费 PublishedPointer 指向的精确版本并逐请求重验资格；
+                  同一作品从创作到观看的八维闭环验证尚未运行（H-01/H-02/H-06/H-07/H-09），发布成功不等于端到端验证通过。
+                </p>
                 {publishTab === 0 && (
                   !isOperator ? (
                     <div className="admin__empty">需要运营权限才能查看已发布作品。</div>

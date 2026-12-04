@@ -348,8 +348,9 @@ body {
   gap: 16px;
 }
 .mo-mode-card {
-  display: block;
-  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
   border-radius: 12px;
   background: var(--mo-white);
   border: 1px solid var(--mo-line);
@@ -361,6 +362,50 @@ body {
 .mo-mode-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(23, 50, 59, 0.08);
+}
+.mo-mode-card__main {
+  display: block;
+  padding: 22px;
+  text-decoration: none;
+  color: var(--mo-text);
+}
+.mo-mode-card__preview {
+  border-top: 1px solid var(--mo-line);
+  padding: 14px 22px 16px;
+  font-size: 13px;
+  color: var(--mo-ink-700);
+}
+.mo-mode-card__preview-head {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mo-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.mo-mode-card__preview-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.mo-mode-card__preview-list a {
+  color: var(--mo-teal-700);
+  text-decoration: none;
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.mo-mode-card__preview-list a:hover {
+  text-decoration: underline;
+}
+.mo-mode-card__preview-meta {
+  font-size: 12px;
+  color: var(--mo-muted);
+}
+.mo-mode-card__preview-empty {
+  font-size: 13px;
+  color: var(--mo-muted);
 }
 .mo-mode-card__badge {
   display: inline-flex;

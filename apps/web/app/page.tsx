@@ -2,6 +2,8 @@ import Link from "next/link";
 import ModeEntryCard, { type ModeVariant } from "./components/ModeEntryCard";
 import HomeDiscoveryStage from "./components/HomeDiscoveryStage";
 import { readProductionRelationSummary } from "../lib/read-model-bridge";
+import { listWatchEligible } from "../lib/publication";
+import { buildWatchHref } from "../lib/watch-entry";
 import {
   derivePerspectiveFeed,
   HOME_PERSPECTIVES,
@@ -58,6 +60,9 @@ export default async function Home({
     readProductionRelationSummary(),
     ...HOME_PERSPECTIVES.map((p) => readProductionRelationSummary(p.topicKey)),
   ]);
+  // C-02 HOME→WATCH：首页 WATCH 策展卡直接引用当前合格作品的精确 WorkRevision（typed ref）。
+  // 只读当前合格目录；任何一条不合格即不出现在这里（资格由 WATCH 目标端逐请求重验）。
+  const watchEligible = await listWatchEligible();
   const feeds: Record<string, PerspectiveFeedState> = {
     [ROAM_ALL_PERSPECTIVE.key]: derivePerspectiveFeed(ROAM_ALL_PERSPECTIVE, roamAllSummary),
   };
@@ -65,6 +70,26 @@ export default async function Home({
     const perspective = HOME_PERSPECTIVES[i];
     feeds[perspective.key] = derivePerspectiveFeed(perspective, perspectiveSummaries[i]);
   }
+
+  const watchPreview = (
+    <>
+      <div className="mo-mode-card__preview-head">已发布作品策展 · {watchEligible.length} 部</div>
+      {watchEligible.length === 0 ? (
+        <p className="mo-mode-card__preview-empty">暂无已发布作品。作品完成创作与审核发布后，会从这里进入 WATCH。</p>
+      ) : (
+        <ul className="mo-mode-card__preview-list">
+          {watchEligible.slice(0, 3).map((work) => (
+            <li key={`${work.work_id}:${work.revision_id}`}>
+              <Link href={buildWatchHref(work, { from: "home", returnAnchor: "/" })}>
+                {work.title}
+                <span className="mo-mode-card__preview-meta">版本 {work.revision_no}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
 
   return (
     <main className="mo-home">
@@ -98,7 +123,7 @@ export default async function Home({
       <section className="mo-section" id="modes">
         <div className="mo-cards">
           {MODES.map((m) => (
-            <ModeEntryCard key={m.href} {...m} />
+            <ModeEntryCard key={m.href} {...m} preview={m.href === "/watch" ? watchPreview : undefined} />
           ))}
         </div>
       </section>

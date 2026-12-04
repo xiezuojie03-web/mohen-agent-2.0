@@ -1,8 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import type { PublishedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
+import { WATCH_ENTRY_FROM_LABELS, type WatchEntry } from "../../lib/watch-entry";
+import { registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
 
 function parseBeats(content: string): Beat[] {
   try {
@@ -81,7 +84,7 @@ function beatDuration(beats: Beat[], index: number): number {
   return 8000;
 }
 
-export default function WatchGallery() {
+export default function WatchGallery({ entry }: { entry?: WatchEntry }) {
   const [works, setWorks] = useState<PublishedWork[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -91,6 +94,21 @@ export default function WatchGallery() {
   const [playing, setPlaying] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const [sidePanel, setSidePanel] = useState<"overview" | "references" | "evidence">("overview");
+  // C-02/C-03 入口引用：URL 参数不是授权凭证。首次合格目录读取后按精确 work/revision 匹配，
+  // 匹配不到即失败关闭；只展示经过安全检查的返回锚点。
+  const [entryFailed, setEntryFailed] = useState(false);
+  const [entryContext, setEntryContext] = useState<{ from: string; returnAnchor: string | null } | null>(null);
+  const entryConsumedRef = useRef(false);
+  const chapterAppliedRef = useRef(false);
+
+  useEffect(() => {
+    registerWorkfaceAdapterIfAbsent({
+      id: "watch",
+      label: "观看 WATCH",
+      capabilities: { context: false, taskStatus: false, receipt: false },
+    });
+    return () => unregisterWorkfaceAdapter("watch");
+  }, []);
 
   const selectedRef = useRef(selected);
   selectedRef.current = selected;
@@ -109,7 +127,20 @@ export default function WatchGallery() {
         typeof work.title !== "string" || typeof work.content !== "string")) throw new Error("catalogue_invalid");
       if (version !== requestVersion.current) return null;
       const previous = target ?? selectedRef.current;
-      const next = previous ? json.works.find(work => work.work_id === previous.work_id && work.revision_id === previous.revision_id) ?? null : json.works[0] ?? null;
+      let next = previous ? json.works.find(work => work.work_id === previous.work_id && work.revision_id === previous.revision_id) ?? null : json.works[0] ?? null;
+      // typed ref 入口：仅在首次读取时匹配一次；参数不得绕过资格（只从合格目录里找）。
+      if (!entryConsumedRef.current && entry?.workId) {
+        entryConsumedRef.current = true;
+        const match = json.works.find(work =>
+          work.work_id === entry.workId && (!entry.revisionId || work.revision_id === entry.revisionId));
+        if (match) {
+          next = match;
+          setEntryContext(entry.from ? { from: WATCH_ENTRY_FROM_LABELS[entry.from], returnAnchor: entry.returnAnchor } : null);
+        } else {
+          setEntryFailed(true);
+          setEntryContext(null);
+        }
+      }
       setWorks(json.works);
       setSelected(next);
       selectedRef.current = next;
@@ -125,7 +156,7 @@ export default function WatchGallery() {
     } finally {
       if (version === requestVersion.current) setLoading(false);
     }
-  }, []);
+  }, [entry]);
 
   useEffect(() => {
     setLoading(true);
@@ -152,7 +183,17 @@ export default function WatchGallery() {
   useEffect(() => {
     setCurrent(0);
     setPlaying(false);
+    chapterAppliedRef.current = false;
   }, [selected?.work_id, selected?.revision_id]);
+
+  // C-03 章节/时码入口：仅在入口引用的作品被选中后应用一次，越界安全降级到末章。
+  useEffect(() => {
+    if (chapterAppliedRef.current || !entry?.chapter || entry.chapter == null || !selected || beats.length === 0) return;
+    if (entryConsumedRef.current && !entryFailed && entry.workId === selected.work_id) {
+      chapterAppliedRef.current = true;
+      setCurrent(Math.min(entry.chapter, beats.length - 1));
+    }
+  }, [beats, entry, entryFailed, selected]);
 
   useEffect(() => { setSidePanel("overview"); }, [selected?.work_id, selected?.revision_id, current]);
 
@@ -259,6 +300,32 @@ export default function WatchGallery() {
       <div className="watch__body watch__body--player">
         {/* 主舞台：沉浸式播放 */}
         <div className="watch__main">
+          {entryFailed && (
+            <div className="watch__entry-failed" role="alert">
+              <strong>指定作品当前不可消费</strong>
+              <p>该作品已被撤回、资格失效或尚未发布；系统已拒绝进入，你仍可在右侧浏览当前合格作品。</p>
+              <div className="watch__entry-failed-actions">
+                {entry?.returnAnchor ? (
+                  <Link className="watch__ctrl" href={entry.returnAnchor}>返回来源页面</Link>
+                ) : null}
+                <button
+                  className="watch__ctrl"
+                  onClick={() => {
+                    setEntryFailed(false);
+                    void revalidate();
+                  }}
+                >
+                  浏览当前合格作品
+                </button>
+              </div>
+            </div>
+          )}
+          {!entryFailed && entryContext && (
+            <div className="watch__entry-context">
+              <span>{entryContext.from}</span>
+              {entryContext.returnAnchor && <Link href={entryContext.returnAnchor}>返回锚点</Link>}
+            </div>
+          )}
           <div className="watch__stage" ref={stageRef}>
             <div className="watch__stage-meta">
               <span className="watch__status">已发布 · 版本 {selected?.revision_no}</span>
@@ -356,9 +423,19 @@ export default function WatchGallery() {
             <button className={`watch__tab${sidePanel === "references" ? " is-active" : ""}`} disabled={!provenance.length} onClick={openReferences} aria-describedby={!provenance.length ? "watch-reference-gap" : undefined}>参考资料</button>
           </div>
 
-          <p id="watch-explore-gap" className="watch__info">相关探索尚未提供可用入口。</p>
+          <p id="watch-explore-gap" className="watch__info">EXP↔WATCH 双向连接尚未接入（C-03）：EXP 暂无合格作品对象可交接；此处不冒充已连接。</p>
           {!media.length && <p id="watch-media-gap" className="watch__info">本作暂未绑定可展示的原件扫描页。</p>}
           {!provenance.length && <p id="watch-reference-gap" className="watch__info">本章未提供可读出处。</p>}
+          {/* C-05 到门即停：收藏/札记/继续体验只经 Personal Space 个人关系体系记录，未接入前保持禁用。 */}
+          <div className="watch__personal" aria-label="个人收藏与继续">
+            <button className="watch__ctrl" disabled aria-describedby="watch-personal-gap">收藏</button>
+            <button className="watch__ctrl" disabled aria-describedby="watch-personal-gap">札记</button>
+            <button className="watch__ctrl" disabled aria-describedby="watch-personal-gap">继续体验</button>
+          </div>
+          <p id="watch-personal-gap" className="watch__info">
+            收藏、札记与继续体验尚未接入（C-05 DEFER：个人数据服务 H-09/H-10/H-14/H-15 未关闭）。
+            观看与停留不会自动形成兴趣或收藏；后续只记录你的明确动作。
+          </p>
           {sidePanel === "evidence" && media.length > 0 ? (
             <section className="watch__info" aria-label="原件依据">
               <strong>{selected?.title} · 版本 {selected?.revision_no} · 原件</strong>
@@ -409,6 +486,7 @@ export default function WatchGallery() {
           <div className="watch__info">
             <strong>观看说明</strong>
             观看消费的是已发布作品；未绑定原件的作品以文字描述呈现，已绑定真实原件的作品同时展示原件扫描页，可在「依据」中核对来源。
+            观看进度与继续观看尚未接入（W-02/W-03 HOLD：H-03—H-05 未关闭）；本页章节位置仅在当前页面内有效，不会被保存或恢复。
           </div>
         </aside>
       </div>
