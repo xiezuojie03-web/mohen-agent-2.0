@@ -1,9 +1,9 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-03（UTC+8）
+更新时间：2026-12-04（UTC+8）
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
-当前施工计划：tasks/implementation/MAB/PLAN.md V1.51
+当前施工计划：tasks/implementation/MAB/PLAN.md V1.52
 当前阶段：MAB阶段B｜B5执行方自检已通过，等待Owner正式签署阶段B
 
 ## 1. 当前授权与状态
@@ -66,6 +66,8 @@ Supabase项目 `fwrhxddcpkibsnmddcfl` 已应用H1与H2 Migration。H2只修正�
 - H-18条件性责任：真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/有效范围/控制依据/坐标参考/精度/不确定性及生产正向验证；PostGIS/几何验证/地图投影另行评估。禁止补造坐标/控制点/精度/历史边界、强制套合或擅自安装PostGIS/回填生产数据。
 
 ## 5. 下一步边界
+
+- PLAN V1.52仅修订STC-01—STC-05内部依赖与工作流：STC-05 HOME/EXP自身能力建设可在STC-01验收后按Mapping条件启动；跨工作面接线按端点就绪推进；STC-04不再依赖STC-05产出才能建设/验收。该计划修订不改变阶段B签署状态，不构成阶段C授权或施工启动。
 
 B5已通过执行方自检，唯一阶段B总报告V1.1 §B5已具备提交Owner正式审核与签署的条件。只有Owner明确签署唯一阶段B工程交接基线，才能标记`STAGE_B_SIGNED / OWNER_APPROVED`。阶段C仍须Owner另行独立授权，B5 PASS不自动启动阶段C。
 
