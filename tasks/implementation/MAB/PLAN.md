@@ -735,7 +735,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 2. **输入/前置/授权：** STC-00通过；STC-01已验收；Owner对STC-05及本轮具体执行范围明确授权。HOME/EXP自身能力建设只须其对应读模型、证据资格、对象/事件、权限、持久化、Agent上下文及专业合同依赖就绪，不以STC-02—STC-04整体验收为准入条件。跨工作面接线须逐条核对源端、目标端、对象/Revision、授权与专业合同：目标端未验收的接线保持HOLD，不阻断已具备独立条件的HOME/EXP自身能力建设。
 3. **执行任务：**
    - **HOME/EXP自身能力建设：** 完成HOME合法读模型与六视角策展、漫游/焦点/返回状态；完成EXP证据表达、探索对象/事件/状态、Owner-only会话边界、空间证据基础读取与安全降级。HOME展示只消费具备资格的真实数据；H-18高级空间能力仍受真实数据和专业证据门约束。
-   - **EXP内部依赖顺序：** 先冻结X-01逐边证据字段、来源/Revision绑定、资格与UNKNOWN判定规则；再按该规则建设X-02 Candidate/Focus/Claim/Source/Trail/Branch/Transition/Checkpoint对象及事件模型；随后完成X-01对对象和证据关系的真实读取、校验与呈现。X-03先落实Owner-only默认拒绝基线；涉及Operator跨Owner或个人数据的例外，只能在STC-04 PersonalDataGrant唯一授权服务/合同就绪后接入。X-04仅按B3基础范围接入空间证据读取和空态/未知状态，高级空间能力不得越过H-18条件门。
+   - **EXP内部依赖顺序：** 先冻结X-01逐边证据字段、来源/Revision绑定、资格与UNKNOWN判定规则；再按该规则建设X-02 Candidate/Focus/Claim/Source/Trail/Branch/Transition/Checkpoint对象及事件模型；随后完成X-01对对象和证据关系的真实读取、校验与呈现。X-03先落实Owner-only默认拒绝基线；涉及个人数据的Operator例外，须在STC-04 PersonalDataGrant唯一授权服务/合同就绪后接入；其他跨Owner例外仍须满足X-03对应SECURITY合同中具名、限定对象/用途/动作/期限、可撤回及可审计的授权要求，不得一概以PersonalDataGrant替代。X-04仅按B3基础范围接入空间证据读取和空态/未知状态，高级空间能力不得越过H-18条件门。
    - **跨工作面接线：** 依赖各端点真实能力逐条完成HOME→EXP、HOME→WATCH、EXP↔WATCH、Studio→Admin→WATCH、WATCH↔Personal Space及六工作面↔唯一墨痕的交接；目标端重新鉴权，只传typed refs、精确Revision、最小情境与ReturnAnchor，不传递或继承资格/权限。每条接线均须以其Mapping和专业合同定义的前置条件为准。
 4. **禁止事项/边界：** 不把未验证关系包装为事实；不绕过证据资格、Owner/Project隔离、PersonalDataGrant或用户确认；不以样例数据冒充生产Feed；不把EXP会话、Candidate或WatchSession混作个人数据真源；不创建第二个全局墨痕宿主；不因某条跨面接线HOLD而擅自降低HOME/EXP自身能力的证据标准。
 5. **批次内控制与交付：** 分别记录自身能力建设和跨面接线的Mapping级准入、实施、测试、验收、缺陷与回归状态；同一STC-05内允许在无共享写入冲突且均获授权时分段/并行推进。自身能力可先行完成并记录分段验收，但STC-05整体TASK_ACCEPTED须覆盖本轮授权范围内全部工作流及其Mapping；依赖未就绪或未获授权的接线明确HOLD/DEFER，不得标记完成。
