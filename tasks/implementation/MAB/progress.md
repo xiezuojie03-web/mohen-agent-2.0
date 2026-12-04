@@ -2351,3 +2351,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **STC-01首批依赖（已明确、未授权）：** Owner对STC-01批次明确授权；STC-00 PASS；B3图册G-01/G-03—G-07/C-06 Mapping及Session/角色/ACL与Agent Runtime事件接口合同就绪证据；P1-02（H-07/H-11真实Runtime事件）要求STC-01把静态壳/适配器与真实Runtime接线分段记录，真实事件验收须专业授权；涉表RLS按P1-01逐表门；本地DB fixture formal链状态需先行对齐（见单元测试归因）。
 - **STC-00准出判定：PASS。** 授权范围、冻结项、环境、恢复方案、执行宿主及STC-01首批依赖均明确；宿主实测通过（工具/版本/权威读取/Node/pnpm/测试命令/CI/提交/密钥隔离/单main/失败恢复均实证）。未发生业务施工（NOT_RUN），未解除任何HOLD/PARTIAL/DEFER/NOT_RUN。
 - **下一动作：** 停在STC-00结论，等待Owner对STC-01批次独立授权；不得顺带开工任何建设批次。
+
+
+## 2026-12-04｜Owner STC-01批次施工授权（MAB-STC-01-AUTH-01）
+
+- **动作性质：** 记录Owner正式授权STC-01建设批次；仅治理状态镜像/索引/progress落账，不启动STC-01施工（新窗口执行）。
+- **起始main HEAD：** `6745e22f`（STC-00执行回执提交，本地HEAD，PENDING_PUSH）。
+- **Owner授权（本对话，2026-12-04 UTC+8）：** 正式授权进入STC-01批次。授权范围=PLAN V1.54 §7.2 STC-01（全局体验底座与唯一墨痕宿主；主责Mapping G-01、G-03—G-07、C-06）按冻结B3施工图V1.4实施与批次验收；STC-02—STC-06未获准。批次内条件门继续有效：真实Agent Runtime事件接线按P1-02（H-07/H-11）专业授权门分段；涉表RLS/GRANT变更按P1-01逐表门；生产DB/Storage/RLS/部署及付费模型调用不随本批次授权自动获准。
+- **决策登记：** 新增MAB-STC-01-AUTH-01（AUTHORITY_INDEX §2）；CURRENT顶部状态、§1阶段C行、§5下一步边界及结论行同步；本回执。
+- **变更文件：** AUTHORITY_INDEX.md；CURRENT.md；progress.md（本回执）。未改PLAN、代码、Schema、Migration、RLS、CI或部署。
+- **推送状态：** PENDING_PUSH，本地提交；按Owner指示阶段C本地施工、批量推送，推送前重核远端HEAD。
+- **下一动作：** 新窗口按Owner指令执行STC-01（五入口完整读取→批次准入/依赖核验→按Mapping拆可独立验证/提交/回滚的执行单元→实施→批次测试→批次验收→缺陷修复与受影响回归），证据写入progress并关联精确commit；真实Runtime事件接线分段停在P1-02专业授权门。
