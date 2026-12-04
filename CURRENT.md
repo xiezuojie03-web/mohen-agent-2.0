@@ -3,12 +3,12 @@
 更新时间：2026-12-04（UTC+8）
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
-当前施工计划：tasks/implementation/MAB/PLAN.md V1.52
-当前阶段：MAB阶段B｜B5执行方自检已通过，等待Owner正式签署阶段B
+当前施工计划：tasks/implementation/MAB/PLAN.md V1.53
+当前阶段：MAB阶段B已正式准签关闭｜阶段C尚未独立授权
 
 ## 1. 当前授权与状态
 
-B4已完成并通过；本轮Owner明确授权B5。B5已在阶段B唯一总报告V1.1 §B5完成整体继承、权威一致性、40项Mapping、STC-00—STC-06、R-01—R-13、未决事项及交接完整性自检，结论B5_PASS。当前仅等待Owner正式签署阶段B；未启动H3/H4或阶段C，未执行任何C批次施工或R-01—R-13新测试。
+B0—B5全部完成并达到阶段B交接准出条件。B5在阶段B唯一总报告V1.1 §B5完成整体继承、权威一致性、40项Mapping、STC-00—STC-06、R-01—R-13、未决事项及交接完整性自检，结论B5_PASS。Owner已于2026-12-04正式准签并签署阶段B唯一交接基线，阶段B状态为STAGE_B_SIGNED / OWNER_APPROVED。HOLD/PARTIAL/DEFER/NOT_RUN/NOT_VERIFIED继续按各自责任和关闭条件管理，不构成阶段B未准签。未启动H3/H4或阶段C，未执行任何C批次施工或R-01—R-13新测试。
 
 | 工作项 | 当前状态 | 说明 |
 |---|---|---|
@@ -22,8 +22,8 @@ B4已完成并通过；本轮Owner明确授权B5。B5已在阶段B唯一总报�
 | B3 | PASS | 施工图V1.4；七项标准全部PASS（基础工程范围；高级空间能力条件性开放） |
 | B4 | PASS | 唯一阶段B总报告V1.1 §13；STC-00—STC-06与R-01—R-13整合完成；仅施工组织准出 |
 | H3跨系统回归 | NOT_READY / NOT_AUTHORIZED | H-18真实数据正向验收未完成；不得启动 |
-| B5 | PASS / SELF_CHECK_PASS | 唯一阶段B总报告V1.1 §B5；等待Owner正式签署 |
-| 阶段B签署 | OWNER_REVIEW_REQUIRED / NOT_SIGNED | B5执行方自检通过；等待Owner审核并签署V1.1唯一基线 |
+| B5 | PASS / SELF_CHECK_PASS | 唯一阶段B总报告V1.1 §B5；Owner已签署阶段B基线 |
+| 阶段B签署 | STAGE_B_SIGNED / OWNER_APPROVED | Owner于2026-12-04正式签署V1.1唯一基线；阶段B正式准出 |
 | 阶段C | NOT_AUTHORIZED | 阶段B签署后仍须Owner独立启动授权及STC-00准入核验 |
 
 ## 2. H2工程与CI基线
@@ -67,8 +67,8 @@ Supabase项目 `fwrhxddcpkibsnmddcfl` 已应用H1与H2 Migration。H2只修正�
 
 ## 5. 下一步边界
 
-- PLAN V1.52仅修订STC-01—STC-05内部依赖与工作流：STC-05 HOME/EXP自身能力建设可在STC-01验收后按Mapping条件启动；跨工作面接线按端点就绪推进；STC-04不再依赖STC-05产出才能建设/验收。该计划修订不改变阶段B签署状态，不构成阶段C授权或施工启动。
+- PLAN V1.53已记录Owner正式准签阶段B；此前PLAN V1.52修订的STC-01—STC-05内部依赖与工作流继续有效：STC-05 HOME/EXP自身能力建设可在STC-01验收后按Mapping条件启动；跨工作面接线按端点就绪推进；STC-04不再依赖STC-05产出才能建设/验收。该计划修订不改变阶段B签署状态，不构成阶段C授权或施工启动。
 
-B5已通过执行方自检，唯一阶段B总报告V1.1 §B5已具备提交Owner正式审核与签署的条件。只有Owner明确签署唯一阶段B工程交接基线，才能标记`STAGE_B_SIGNED / OWNER_APPROVED`。阶段C仍须Owner另行独立授权，B5 PASS不自动启动阶段C。
+阶段B已由Owner于2026-12-04正式签署，唯一阶段B总报告V1.1为签署基线，状态`STAGE_B_SIGNED / OWNER_APPROVED`。任何签署前的OWNER_REVIEW_REQUIRED / NOT_SIGNED记录均为历史状态，不得继续作为当前阻断。阶段C仍须Owner另行独立授权，阶段B签署不自动启动阶段C。
 
-**当前结论：B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 PASS / SELF_CHECK_PASS；阶段B OWNER_REVIEW_REQUIRED / NOT_SIGNED；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；H2 PARTIAL；阶段C NOT_AUTHORIZED。**
+**当前结论：B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 PASS / SELF_CHECK_PASS；阶段B STAGE_B_SIGNED / OWNER_APPROVED；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；H2 PARTIAL；阶段C NOT_AUTHORIZED（等待Owner独立授权）。**
