@@ -2236,3 +2236,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态与边界：** 阶段B仍 `OWNER_REVIEW_REQUIRED / NOT_SIGNED`；阶段C仍 `NOT_AUTHORIZED`；STC-00—STC-06均未启动。不得将本次计划修订视为阶段B签署、阶段C授权或工程施工。
 
 - **接线依赖明细补充：** 对STC-05跨面接线进一步明确端点门槛：HOME→EXP依赖HOME/EXP自身能力；HOME→WATCH依赖HOME来源及STC-03 WATCH合法消费；EXP↔WATCH依赖EXP对象/证据及STC-03消费；Studio→Admin→WATCH依赖STC-02与STC-03；WATCH↔Personal Space依赖STC-03与STC-04的观看进度/PersonalDataGrant/个人Resume等能力；六工作面↔唯一墨痕依赖STC-01宿主及各面适配器合同。该补充只细化现有Mapping的依赖，不新增/重编号Mapping。PLAN补充提交：`c34bdf48335bb41f6e4f9afeb235813c09a474e1`。
+
+
+## 2026-12-04｜MAB阶段C启动准入与STC施工计划合理性专项审查
+
+- **任务ID：** MAB-STC-READINESS-AUDIT-01
+- **授权边界：** Owner授权执行独立阶段C启动前专项审查。只做审查、核验、分析、报告及必要索引/进度同步；未启动STC-00—STC-06，未修改PLAN、代码、API、数据库、Schema、Migration、RLS、GRANT、权限、Agent Runtime、CI配置、部署、PDW、40项Mapping、R-01—R-13或B3/B4/B5成果。
+- **起始main HEAD：** `541696b3454d711cc637d7c1b67e78474743b264`；已从GitHub main branch endpoint回读确认。
+- **强制入口：** AGENTS Blob `29cef86d439442568603f8b77056af92dc756523`；PLAN V1.52 Blob `1ed2bda617a5120a1e11a8100b82763e06d197c0`；CURRENT Blob `e44b6667d53975acbe2846fab97bbd89d553904f`；AUTHORITY_INDEX起始Blob `ef81541f7e95a0cf658100fa183faff906309b61`；TASK_EXECUTION_PROTOCOL Blob `2fad741a4d465a086d997f2d2c88cd656d64a7ae`。
+- **阶段B/施工图输入：** 阶段B唯一总报告V1.1 Blob `bd1f8d08fa35a19a3b117c88f253e644f422edb7`；B3施工图V1.4 Blob `13258f95e23a589c290a7ecbd6f017512e33e905`；H2报告V1.0 Blob `75a72a474ab77b5cf700e92623c9d73dc3bb240d`；MAB-ENG-01历史交接文件已核对其历史身份。
+- **阶段门结论：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3/B4 PASS；B5仅执行方自检PASS，Owner未签署；阶段B为OWNER_REVIEW_REQUIRED / NOT_SIGNED；阶段C NOT_AUTHORIZED。最终结论 `NOT_READY`，原因是阶段BOwner签署和阶段C独立授权均未满足。
+- **Mapping/回归/任务计划：** B3/B4覆盖40/40 Mapping，R-01—R-13计划覆盖13/13；实际回归未执行。V1.52 STC-01—STC-05依赖修订逻辑合理，STC-04/05循环依赖已解除；B4总报告§13.3/§13.5仍保留旧依赖图，已在AUTHORITY_INDEX明确V1.52覆盖范围，B4 Mapping和回归矩阵保持有效。
+- **Supabase只读核验：** 项目mohen-cloud ACTIVE_HEALTHY，PostgreSQL 17.11；Migration Ledger 48条，含H1/H2 Migration；10张业务表RLS未启用，其中9张已有策略但策略未生效，Supabase security check报9项critical及20项mutable search_path warning；受检查表的直接表GRANT仅发现postgres；mohen-private-originals为private bucket，storage.objects RLS开启但policy_count=0；PostGIS未安装。当前数据计数：historical_space_claims=0、historical_space_claim_evidence=0、spatial_applicable_evidence=0、world.entities=106、material_evidence=177、notifications=0、execution_receipts=27。
+- **H-17/H-18及局部限制：** H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA，仅限制高级空间能力；H-07/H-11 Runtime/Host、H-03—H-05 WATCH进度、W-04 rights/Storage、H-09/H-10/H-14个人数据、H-12/H-13 EXP/Admin能力及H-16浏览器/无障碍均按对应Mapping保留局部HOLD/NOT_VERIFIED/NOT_RUN。
+- **CI与部署核验：** 起始HEAD `541696b3454d711cc637d7c1b67e78474743b264`的GitHub Actions CI run `47289220858` COMPLETED/SUCCESS；该CI包含typecheck、unit、production boundary、traceability、静态DB preflight及build，不执行真实DB/浏览器/Provider/Agent。vercel.json为git.deploymentEnabled=false；可见main生产目标最新部署CANCELED、项目live=false；同仓库关联两个Vercel项目。GitHub branch protection读取403，保护状态NOT_VERIFIED。
+- **本地工具交付：** canonical developer Skill v0.2.1、environment map、HOST_ACCEPTANCE和CodeBuddy loader存在；Codex/CodeBuddy均需本机实测；QODER CN/Trae未登记宿主适配，均为HOST_NOT_RUN/NOT_VERIFIED。本轮未运行Owner本机工具、Shell或本地数据库。
+- **唯一专项报告：** `tasks/results/MAB/墨痕_MAB阶段C启动准入与STC施工计划合理性专项审查报告_V1.0.md`；最终Blob SHA `1e071df3741e5108dc58af111c202bd927c8da1f`。报告包含准入矩阵、STC-00—STC-06复核、依赖图结论、P0—P3问题、Owner待决事项及PLAN V1.53最小修订建议。
+- **索引同步：** AUTHORITY_INDEX新增 `MAB-STC-READINESS-AUDIT-01`，并明确PLAN V1.52覆盖B4旧依赖图；AUTHORITY_INDEX提交 `3919010fb0d8febe6cd99d7157aa628b9e4e46e5`，新Blob SHA `e133a5971becf5aa177932f8a620b6b6f31cbaa9`。
+- **报告提交链：** 专项报告创建提交 `78adcd4f17bf5fd80117204348195292b71ce422`；报告格式修订提交 `b59cb0d555cccba8f53699dcca39dc202a973db0`；索引同步提交 `3919010fb0d8febe6cd99d7157aa628b9e4e46e5`。
+- **最终状态：** 本任务只读审查及文档同步完成；未启动STC-00或任何阶段C施工。最终main HEAD、progress Blob SHA及该HEAD CI状态以本记录提交后回读为准。
