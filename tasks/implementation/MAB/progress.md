@@ -2394,3 +2394,29 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **决策登记：** 新增MAB-STC-02-06-AUTH-01（AUTHORITY_INDEX §2）；CURRENT顶部状态、§1阶段C行、§5下一步边界及结论行同步；本回执。未改PLAN、代码、Schema、Migration、RLS、CI或部署。
 - **推送状态：** PENDING_PUSH，本地提交；按Owner指示阶段C本地施工、批量推送，推送前重核远端HEAD。
 - **下一动作：** 新窗口按Owner指令执行STC-02—STC-06（五入口完整读取→逐批准入/依赖核验→按Mapping拆可独立验证/提交/回滚的执行单元→实施→批次测试→批次验收→缺陷修复与受影响回归→逐批回执与CURRENT同步）；真实Runtime事件接线分段停在P1-02专业授权门；各批次门（P1-01、H-03—H-05、W-04、H-18）到门即停；STC-06最终验收后由Owner在真实运行产品上签收。
+
+## 2026-12-04｜STC-02批次执行回执（HOME/EXP｜TASK_ACCEPTED）
+
+- **批次：** STC-02（PLAN V1.54 §7.2；主责Mapping G-02、H-01、H-02、X-01—X-04、C-01，按冻结B3施工图V1.4）。**准出判定：TASK_ACCEPTED。**
+- **起止HEAD：** 起始main HEAD=`6709aaa3`（Owner STC-02—06授权回执提交，本地HEAD，PENDING_PUSH）；结束HEAD=`9f4889be`（本批次1笔提交）；origin/main=`ddf73f21`，本地领先11笔PENDING_PUSH，推送按协议§5.1A批量执行、推送前重核远端HEAD（本轮未推送）。
+- **决策ID与准入核验：** MAB-STC-02-06-AUTH-01（Owner批次授权）；STC-00准入PASS与STC-01验收TASK_ACCEPTED继承（progress 2026-12-04两笔回执）；STC-02内部实施次序按定义冻结：X-01逐边证据规则→X-02对象/事件模型→X-03 Owner-only→X-04基础空间证据读取→C-01 typed refs/最小情境/目标端重新鉴权/ReturnAnchor。全部核验通过，无HOLD触发。
+- **读取来源：** AGENTS.md；PLAN.md V1.54 §7.2（STC-02定义）；CURRENT.md顶部与活动状态块；AUTHORITY_INDEX.md；TASK_EXECUTION_PROTOCOL.md；B3图册对应Mapping（G-02/H-01/H-02/X-01—X-04/C-01）；体验合同§1.2/§4.2及HOME/EXP工作面章节；SECURITY_ACCESS_CONTRACT §12（Owner-only默认拒绝基线）。
+- **执行单元（1笔提交 `9f4889be`，main、未动Plan/权威文件，28文件+2437/-200）：**
+  - U1 X-01 逐边证据（`apps/web/lib/relation-edge-evidence.ts`）：read-model-bridge relations 为纯字符串边（无逐边来源/证据/两端修订/出处/资格字段），一律 classify 为 UNVERIFIED_STRING_EDGE，missingFields=REQUIRED_EDGE_EVIDENCE_FIELDS 8项；RelationGraph 虚线+「未验证」标注+legend 诚实说明。
+  - U2 X-02 探索对象/事件模型（`apps/web/lib/exploration-model.ts`）：八类对象内存模型（session/focus/candidates/transitions/trailHead/branches/observation/evidenceContexts+appliedKeys/audit）；写事件校验（eventId/idempotencyKey/actor/occurredAt）→幂等→版本冲突→commit()；CANDIDATE_ACCEPTED写Transition（committed恒false无回执）、CANDIDATE_REJECTED不改Focus/Trail、OBSERVATION_UPDATED不增版本不写路径；FOCUS_SET要求8字段齐全；H-12未开放持久化，仅本地暂存（工作台明示）。
+  - U3 G-02/H-01/H-02 HOME 六视角发现舞台（`home-perspectives.ts`+`HomeDiscoveryStage.tsx`+`page.tsx`+five-ui.css）：六视角+漫游全部7标签、6s自动漫游（用户暂停不自动恢复、reduced-motion默认不播）、键盘左右+空格、initialPerspective/initialFocus锚点恢复（失效锚点安全降级）、卡片链typed refs（topic/from/return）；feed由readProductionRelationSummary(topicKey)前缀隔离驱动；27设计键生产匹配0→六视角一律诚实空态（绝不填充设计样例）；page.tsx force-dynamic+7路并行读取；删除失效.mo-flow/.mo-home-grid/.mo-panel样式、新增.mo-discovery系列（--mo-teal-50未定义→改用合同Token --mo-teal-100）。
+  - U4 X-03 Owner-only私有会话（`guard.ts`+6个EXP调用点）：guardRoute新增ownerOnly可选参数（默认false不影响既有表）；ownerOnly走isOwnedBy（去operator直通）；GET/PATCH/query/return/share/surfaces/insight-views六路由收紧为`guardRoute(params,"public.explore_sessions",true)`；Operator例外须具名Grant（SECURITY §12，STC-04 PersonalDataGrant，未实现即默认拒绝）。B3门禁遵守：不改ownership.ts/RLS/Grant/Session/数据库。
+  - U5 X-04 空间证据面板（`spatial-evidence-view.ts`+`ExploreSpatialPanel.tsx`）：五态判别联合（loading/login_required/service_unavailable/no_spatial_claims/claims_present_unverified）；人文化映射（7个缺失物理字段、12+状态令牌）；claims_present_unverified渲染claim卡+缺失字段chips+evidence列表；今貌影像标注「仅作视觉参照，不是历史空间主张，也不是几何配准证据」；H-18高级空间能力门未触发（不渲染地图/几何）。
+  - U6 C-01 typed refs入口（`explore/page.tsx`+`ExploreWorkbench.tsx`+`perspectiveByTopicKey`）：searchParams读取topic/from/return；topic透传readProductionRelationSummary前缀隔离；from=home时渲染最小情境条（视角label+返回锚点`/?return=<key>`）；直接访问无情境条；目标端重新鉴权由既有401会话门承担；不接收敏感内容。
+  - U7 e2e验收（`stc02-home-discovery.spec.ts`6项、`stc02-exp-origin-context.spec.ts`4项、`stc02-explore-spatial-evidence.spec.ts`3项、`stc02-exp-session-owner-only.spec.ts`2项；five-pages-ui-acceptance首页断言同步为新发现舞台：.mo-discovery×1、7标签、漫游控制存在）。
+- **缺陷修复与回归（本批次内）：** ①CSS引用未定义Token --mo-teal-50→改--mo-teal-100（合同Token）；②e2e空态断言自相矛盾（诚实文案本身含「设计样例」字样）→删除矛盾断言，改为断言空态文案与卡片二选一；③e2e视角标签与实现不符→按实际六视角标签（江河与城市/器物与生活/文明与遗迹/文字与思想/艺术与人物/交流与远行）修正；④响应式媒体查询引用已删样式（.mo-home-grid/.mo-flow）→同步更新为.mo-discovery__cards。修复后全部相关定向测试重跑通过。
+- **测试与真实结果（命令+输出）：**
+  - `pnpm -r typecheck`：7/7 workspace项目全部PASS、0错误。
+  - STC-02定向单测（5文件）：**39/39 PASS**（spatial-evidence-view 8、relation-edge-evidence 5、exploration-model 11、exp-session-owner-only 8、home-perspectives 7）。
+  - 全量单测 `npx vitest run --config vitest.unit.config.ts`：**890过/2败**；2败=已知`tests/unit/mab-m5-formal-chain-wiring.test.ts`第2/3项（本地`.env.local`隔离环回库formal链状态归因，非代码回归；CI无.env.local全SKIP→CI绿）。另注：`shl-materials.test.ts`、`k7-five-themes.test.ts`在全量并行下因DB重型测试负载超时失败，单独重跑2/2 PASS（并行负载下脆弱，非回归，留STC-03观察）。
+  - `pnpm --filter @mohen/web build`：PASS；`/explore`转动态渲染（ƒ）符合searchParams预期。
+  - 定向e2e（dev server@127.0.0.1:3000）：`stc02-home-discovery` 6过/1跳过（卡片链typed refs在本地库六视角无合格内容时诚实skip，不虚构数据）；`stc02-exp-origin-context` 4/4 PASS（含返回锚点往返恢复「艺术与人物」视角）；`stc02-explore-spatial-evidence` 3/3 PASS（匿名401态+注册用户真实claims态）；`stc02-exp-session-owner-only` 2/2 PASS（越权PATCH被403拒绝）；`five-pages-ui-acceptance` 17过/7败（7败=Studio预存/studio会话重定向→/login，STC-01回执已登记、属STC-03范围，非本批次回归）；回归 `stc01-global-shell` 7/7 PASS（含横向溢出与宿主诚实态）、`foundation` 1/1 PASS。
+  - 真实结果说明：本地隔离库G5(visual_stage)六视角topic前缀生产匹配0→六视角一律诚实空态；漫游全部读全局最新合格投影；空间证据e2e双账户实测（匿名401态、注册用户真实claims态）；X-03越权实测403（PATCH他人会话被拒、字段未变）。
+- **条件门执行：** P1-01涉表RLS/GRANT零变更（isOwnedBy为既有只读函数调用，未改SQL/GRANT/RLS/Session）；P1-02真实Agent Runtime事件接线本批次无需求（HOME/EXP为静态读取与本地内存模型，未构造任何真实事件/Receipt冒充）；付费模型调用为零；生产DB/Storage/RLS/部署零触碰；生产数据迁移零；4个禁动未跟踪文件（.mohen/、.trae-html-share-packages/、apps/web/.mohen/、apps/web/.tmp_trigger.ts）未动；单main无新分支、无push/force-push/reset；H-18高级空间能力未启用（无地图渲染、无几何配准冒充）。
+- **批次验收结论：** G-02/H-01/H-02达成（六视角发现舞台、诚实空态、返回锚点）；X-01达成（逐边证据规则冻结并接线：字符串边一律未验证呈现）；X-02达成（八对象内存模型+幂等+版本冲突+路径纪律）；X-03达成（EXP私有会话默认Owner-only、Operator例外默认拒绝）；X-04达成（空间证据五态诚实呈现、H-18门未触发）；C-01达成（typed refs最小情境、目标端重新鉴权、ReturnAnchor往返实测）。**TASK_ACCEPTED。**
+- **下一动作：** 进入下一已授权批次STC-03（Studio/Admin：S-01—S-04、A-01—A-04、M5-01、M5-03）。STC-03须处理five-pages Studio 7项预存失败（/studio服务端会话门 vs 测试未建立会话，STC-01回执已登记）；真实Agent Runtime事件接线仍按P1-02门分段（H-07/H-11专业授权，未获准即保持HOLD/NOT_VERIFIED）；涉表RLS/GRANT按P1-01逐表门。推送待Owner指示按协议§5.1A批量执行（当前本地领先origin/main 11笔PENDING_PUSH）。
