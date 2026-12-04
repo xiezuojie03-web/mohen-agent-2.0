@@ -2234,3 +2234,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **同步文件：** PLAN V1.52；AGENTS计划版本指针；AUTHORITY_INDEX决策/来源导航；根目录CURRENT状态镜像；本progress追加记录。未修改阶段B总报告、B3施工图、PDW、MHKA/专业合同、代码、API、数据库、权限、Agent Runtime、CI配置或部署。
 - **提交与验证：** PLAN主修订提交 `ceaaa09cb5090517547e14df077c8703a55c72c5`；X-03授权边界精确修订提交 `23f547027ceda67b1f89dc677dd72ec3e81ea08c`。治理镜像提交SHA在本记录最终同步后补齐。计划文本自检确认版本V1.52、STC-04/05循环依赖解除条款、STC-05双工作流及STC-02→STC-03依赖保留；40项Mapping和R-01—R-13未作改写。CI需按最终main SHA另行核验。
 - **状态与边界：** 阶段B仍 `OWNER_REVIEW_REQUIRED / NOT_SIGNED`；阶段C仍 `NOT_AUTHORIZED`；STC-00—STC-06均未启动。不得将本次计划修订视为阶段B签署、阶段C授权或工程施工。
+
+- **接线依赖明细补充：** 对STC-05跨面接线进一步明确端点门槛：HOME→EXP依赖HOME/EXP自身能力；HOME→WATCH依赖HOME来源及STC-03 WATCH合法消费；EXP↔WATCH依赖EXP对象/证据及STC-03消费；Studio→Admin→WATCH依赖STC-02与STC-03；WATCH↔Personal Space依赖STC-03与STC-04的观看进度/PersonalDataGrant/个人Resume等能力；六工作面↔唯一墨痕依赖STC-01宿主及各面适配器合同。该补充只细化现有Mapping的依赖，不新增/重编号Mapping。PLAN补充提交：`c34bdf48335bb41f6e4f9afeb235813c09a474e1`。
