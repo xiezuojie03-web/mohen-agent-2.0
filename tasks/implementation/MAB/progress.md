@@ -2255,3 +2255,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **索引同步：** AUTHORITY_INDEX新增 `MAB-STC-READINESS-AUDIT-01`，并明确PLAN V1.52覆盖B4旧依赖图；AUTHORITY_INDEX提交 `3919010fb0d8febe6cd99d7157aa628b9e4e46e5`，新Blob SHA `e133a5971becf5aa177932f8a620b6b6f31cbaa9`。
 - **报告提交链：** 专项报告创建提交 `78adcd4f17bf5fd80117204348195292b71ce422`；报告格式修订提交 `b59cb0d555cccba8f53699dcca39dc202a973db0`；索引同步提交 `3919010fb0d8febe6cd99d7157aa628b9e4e46e5`。
 - **最终状态：** 本任务只读审查及文档同步完成；未启动STC-00或任何阶段C施工。最终main HEAD、progress Blob SHA及该HEAD CI状态以本记录提交后回读为准。
+
+
+## 2026-12-04｜Owner正式准签阶段B并清理当前状态阻断
+
+- **Owner正式裁决：** Owner通过本对话明确指令正式准签MAB阶段B，并授权清理所有与阶段B未签署状态相关的当前记录障碍。
+- **签署对象：** 阶段B唯一总报告 `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`，含B0—B5成果、B3施工图册V1.4及§13批次/回归矩阵。
+- **技术自检依据：** B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 PASS / SELF_CHECK_PASS。阶段B交接自检已合格；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA及其他HOLD/DEFER/NOT_RUN/NOT_VERIFIED继续按既有责任和关闭条件管理，不作为阶段B未准签理由。
+- **正式签署记录：** 阶段B总报告V1.1追加Owner签署回执，状态为 `STAGE_B_SIGNED / OWNER_APPROVED`。签署主体记录为Owner（本对话明确准签），日期2026-12-04（UTC+8）。
+- **权威状态同步：** PLAN更新至V1.53；阶段B总报告V1.1、AUTHORITY_INDEX、根AGENTS及CURRENT均同步为阶段B已签署。CURRENT唯一阶段状态已清除“等待Owner签署/OWNER_REVIEW_REQUIRED/NOT_SIGNED”当前提示。
+- **阶段C边界：** 阶段B签署不等于阶段C授权。阶段C继续 `NOT_AUTHORIZED`；STC-00—STC-06未启动。须另行取得Owner独立启动授权，并按PLAN V1.53及STC-00准入条件执行。
+- **历史记录治理：** 签署前progress、阶段报告历史快照及旧版PLAN中的未签署状态保留为当时真实记录；不得删除历史证据，但自本回执起一律不得将其解释为当前状态或继续用作阶段B准出阻断。
+- **提交记录：** 阶段B总报告 `b22b91a222f4a91400b64735045ce546b7e6df93`；PLAN V1.53 `821d96de349ce948282bcf8a37cf2a2f7aa3a79c`；AUTHORITY_INDEX `abf1ee23f53b9f885cd5f898c299189e6a3596e1`；AGENTS `0dd32d7b36cf5396df5e048ff124b11cda8c0822`；CURRENT `4b6be8541ef3d4e6cb0cf26016c43e411263da93`.
+- **范围声明：** 本轮只更新正式签署与治理状态记录；未修改生产代码、API、数据库、Schema、Migration、RLS、GRANT、权限、Agent Runtime、CI配置或部署。
+- **结果：** `STAGE_B_SIGNED / OWNER_APPROVED`；`STAGE_C_NOT_AUTHORIZED`。阶段B签署障碍已清除。
