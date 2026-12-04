@@ -2272,3 +2272,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **签署后权威回读与历史快照校准（2026-12-04）：** 进一步回读发现AGENTS计划版本号和阶段B总报告§14/早期B0状态快照仍残留签署前表述。已将AGENTS计划引用同步为PLAN V1.53；将报告中的早期状态明确标注为形成时历史快照，并把§14当前状态指针改为§0.3及Owner签署回执；AUTHORITY_INDEX中的报告Blob SHA已刷新。报告最新Blob SHA：`b99a10487b7013660d8ed9bfb4a8bc14585c3c39`；对应同步提交：AGENTS `0debefe36bc82b063f707ef61d741831b202a9dd`；阶段B报告 `d14c34a036a7113be9ca2c4e58198d6025059047`；AUTHORITY_INDEX `28e1c1ca475b04daf2274a3e1cd09726f0edae1d`。历史状态保留但已不再具备当前状态效力。
+
+- **最终状态措辞与SHA复核（2026-12-04）：** 修正阶段B总报告顶部状态解释和B5.9签署前建议，避免已签署后仍显示“仅具备提交条件/建议签署”；将其明确为当前已签署状态及历史建议。AUTHORITY_INDEX阶段B报告SHA同步为最终Blob `bc67142cb3cb4ca35c006a2b0088fa74c2f03a09`。报告提交 `0f01388718643c37a0354e5837e3f6df1d616dc2`；AUTHORITY_INDEX提交 `00ea8e17f5167531bda78e8e318a7b37ae116645`。
