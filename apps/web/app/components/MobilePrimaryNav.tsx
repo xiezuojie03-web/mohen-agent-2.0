@@ -26,7 +26,7 @@ export default function MobilePrimaryNav() {
             className={`mo-mobile-nav__item${active ? " is-active" : ""}`}
             aria-current={active ? "page" : undefined}
           >
-            <span aria-hidden="true">{item.glyph}</span>
+            <span className="mo-mobile-nav__glyph" aria-hidden="true">{item.glyph}</span>
             {item.label}
           </Link>
         );

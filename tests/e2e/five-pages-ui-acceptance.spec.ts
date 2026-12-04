@@ -185,10 +185,14 @@ test.describe("UXD7 HOME", () => {
   test("one mode group and no public Admin card", async ({ page }) => {
     await page.goto("/");
     for (const href of ["/studio", "/watch", "/explore"]) {
-      await expect(page.locator(`a[href="${href}"]`)).toHaveCount(1);
+      // 体验合同§1.2：桌面导航全路由统一呈现；模式卡组保持唯一一组入口。
+      await expect(page.locator(`.mo-cards a[href="${href}"]`)).toHaveCount(1);
+      await expect(page.locator(`.mo-nav a[href="${href}"]`)).toHaveCount(1);
     }
     await expect(page.locator("a[href='/admin']")).toHaveCount(0);
-    await expect(page.locator(".mo-hero__flow")).toHaveCount(0);
+    // 首页主视觉保留「创作到发布」三步流程（现行首页内容）
+    await expect(page.locator(".mo-hero__flow")).toHaveCount(1);
+    await expect(page.locator(".mo-flow__step")).toHaveCount(3);
     for (const width of [1920, 1680, 1440, 1280, 1199, 1024, 768, 650, 390]) {
       await page.setViewportSize({ width, height: 900 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -203,7 +207,7 @@ for (const roles of [[], ["creator"], ["operator"], ["reviewer"]]) {
       user: { user_id: "ui-fixture", email: "fixture@example.test", username: "测试", roles },
     } }));
     await page.goto("/");
-    await expect(page.locator(".mo-nav a[href='/studio']")).toHaveCount(0);
+    await expect(page.locator(".mo-nav a[href='/studio']")).toHaveCount(1);
     await expect(page.locator("main a[href='/admin']")).toHaveCount(0);
     await expect(page.locator(".mo-nav a[href='/admin']")).toHaveCount(roles.includes("operator") || roles.includes("reviewer") ? 1 : 0);
     await page.goto("/watch");
