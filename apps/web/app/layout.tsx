@@ -5,6 +5,7 @@ import "./explore.css";
 import "./watch.css";
 import "./admin.css";
 import "./auth.css";
+import "./personal.css";
 import GlobalNav from "./components/GlobalNav";
 import GlobalFooter from "./components/GlobalFooter";
 import MobilePrimaryNav from "./components/MobilePrimaryNav";
