@@ -1,4 +1,4 @@
-:root{font-family:Inter,"Microsoft YaHei",system-ui,sans-serif;background:#f3f0e8;color:#17201d}
+:root{font-family:var(--mo-font-ui);background:var(--mo-paper-50);color:var(--mo-ink-900)}
 *{box-sizing:border-box}body{margin:0}.shell{min-height:100vh;padding:7vw;display:grid;align-content:center;gap:48px;
 background:radial-gradient(circle at 75% 25%,rgba(110,128,113,.18),transparent 32%),linear-gradient(135deg,#f5f1e7,#ebe7dc)}
 .hero{max-width:900px}.eyebrow{letter-spacing:.18em;font-size:12px;color:#6b746f}

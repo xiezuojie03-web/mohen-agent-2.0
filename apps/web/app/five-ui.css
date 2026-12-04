@@ -5,27 +5,55 @@ html {
 body {
   background: var(--mo-paper-50);
 }
+/* 共享视觉Token：正式值唯一来源为产品体验合同 §1.3（MHKA-02下位合同）。
+   现有工作面CSS通过同一变量名消费，不得在页面/组件内另设第二套Token值。 */
 :root {
-  --mo-ink-900: #17323B;
-  --mo-ink-800: #24434B;
-  --mo-teal-700: #1A6B70;
-  --mo-teal-600: #267C7C;
-  --mo-paper-50: #FAF9F6;
-  --mo-paper-100: #F2F1EB;
-  --mo-white: #FFFFFF;
-  --mo-line: #D9E2DF;
-  --mo-text: #263F47;
-  --mo-muted: #687B7D;
+  --mo-paper-50: #F7F8F4;
+  --mo-paper-100: #EEF3EF;
+  --mo-surface: #FFFEFA;
+  --mo-ink-900: #203B39;
+  --mo-ink-700: #49625D;
+  --mo-teal-700: #2C665E;
+  --mo-teal-100: #E3EEE8;
+  --mo-line: #DCE5DE;
+  --mo-muted: #71817B;
+  --mo-warm-accent: #B49A70;
+  --mo-success: #34775F;
+  --mo-warning: #A97836;
+  --mo-danger: #A64F4B;
+  /* 历史别名与派生色（非合同Token，仅承接既有消费方） */
+  --mo-white: var(--mo-surface);
+  --mo-text: var(--mo-ink-900);
+  --mo-ink-800: #162826;
+  --mo-teal-600: #3E7E74;
   --mo-studio: #A95E3E;
   --mo-watch: #2F7094;
   --mo-exp: #24786D;
   --mo-admin: #75619A;
-  --mo-success: #2D8A68;
-  --mo-warning: #C58A35;
-  --mo-danger: #B84E4B;
   --mo-neutral: #73858B;
   --mo-font-ui: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --mo-font-editorial: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --mo-radius-control: 8px;
+  --mo-radius-card: 14px;
+  --mo-radius-panel: 20px;
+}
+
+/* 共享可访问性基线：键盘焦点可见、减少动态偏好生效 */
+:focus-visible {
+  outline: 2px solid var(--mo-teal-700);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ---------- 全局导航 ---------- */
