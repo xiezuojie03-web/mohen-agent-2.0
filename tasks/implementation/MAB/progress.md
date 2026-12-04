@@ -2222,3 +2222,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **同步补记：** 后续回读发现并修正了PLAN V1.51更新说明的标题/版本头部排版；同时将AUTHORITY_INDEX中B4当前状态摘要统一为STC编号，并将AGENTS的计划版本引用更新为V1.51。相关提交：`6af333fb9821fff113e874d4a83d751b8cf20eb1`、`9de86ab4db420377246e9f20e7831840311ad280`、`d2404210a5e05037d4e25178c9fa5179f0bd28a2`、`08cf97696fa58c651268618dc30a26a69d7d7415`。最终引用与结构复核后，阶段C仍NOT_AUTHORIZED。
 
 - **最终同步补记：** 回读阶段B总报告后，进一步将§13表头由旧称“C批次”改为“STC任务”，明确原工程范围/Mapping/依赖不变、仅统一编号；更新阶段C交接清单的当前PLAN输入版本为V1.51，并将编号说明放置在当前B4交接章节。CURRENT的唯一施工计划指针同步为PLAN V1.51。相关提交：`64ad2e229cc3f66c74b41affce853831b1b9b1ce`、`4987f3589e2f83c496e623aa228c19c203a72be8`、`ce002b35e912758f098a3d2cfe6dbd1605b52b54`。文档修改不代表阶段C获准启动。
+
+
+## 2026-12-04｜PLAN V1.52阶段C STC-01—STC-05最小依赖修订
+
+- **任务授权：** Owner明确授权仅修订阶段C STC-01—STC-05依赖关系、内部工作流、先后关系、准入/准出及STC-04/05循环依赖；不重新研究PDW，不重做B3/B4/B5，不启动阶段C施工。
+- **起始依据：** 本轮读取main现行PLAN V1.51（Blob `dc9d814444c7f049f675e5bca8d3b99842691b6e`）、AGENTS（`bc480e8003fca0cd72836b2b3aa98f3453dcb54c`）、AUTHORITY_INDEX（`29c2f95a3cbf5e1dcbb153dec6002f7198a9c8da`）、根目录CURRENT（`66de0313451d8a96f5828f058cda395a86e91100`）、TASK_EXECUTION_PROTOCOL（`2fad741a4d465a086d997f2d2c88cd656d64a7ae`）、阶段B总报告V1.1及B3施工图册V1.4。仅核对与STC依赖直接相关章节/Mapping；未重新研究PDW或重做40项Mapping。
+- **核心修订：** STC-01保持共同全局底座；STC-02→STC-03发布/消费依赖保持；STC-04个人数据核心能力不再等待STC-05发现/探索产出，WATCH进度接入仍等待STC-03对应能力；STC-05明确区分HOME/EXP自身能力建设与跨工作面接线，自身能力在STC-01通过且自身Mapping/授权条件满足后可启动，跨面接线按源端/目标端逐条准入；明确X-01证据规则→X-02对象/事件模型→X-01运行接线的内部顺序；X-03 Owner-only默认拒绝可先行，个人数据Operator例外等待PersonalDataGrant，其他跨Owner例外遵循SECURITY合同。
+- **循环依赖裁决：** STC-04负责PersonalDataGrant与个人数据真源/私有服务；STC-05负责EXP发现/探索状态。仅在用户明确确认、授权有效、两端就绪后由STC-05接入STC-04。该消费关系不构成STC-04自身建设前置。
+- **保留项：** STC-00—STC-06仍是阶段C唯一任务编号；40项Mapping及R-01—R-13未改；B3中的C-01—C-06若作为Mapping ID仍保留其原稳定身份，不作为阶段C任务编号；STC-06仍是唯一全平台集成/最终验收/Owner签收门。
+- **同步文件：** PLAN V1.52；AGENTS计划版本指针；AUTHORITY_INDEX决策/来源导航；根目录CURRENT状态镜像；本progress追加记录。未修改阶段B总报告、B3施工图、PDW、MHKA/专业合同、代码、API、数据库、权限、Agent Runtime、CI配置或部署。
+- **提交与验证：** PLAN主修订提交 `ceaaa09cb5090517547e14df077c8703a55c72c5`；X-03授权边界精确修订提交 `23f547027ceda67b1f89dc677dd72ec3e81ea08c`。治理镜像提交SHA在本记录最终同步后补齐。计划文本自检确认版本V1.52、STC-04/05循环依赖解除条款、STC-05双工作流及STC-02→STC-03依赖保留；40项Mapping和R-01—R-13未作改写。CI需按最终main SHA另行核验。
+- **状态与边界：** 阶段B仍 `OWNER_REVIEW_REQUIRED / NOT_SIGNED`；阶段C仍 `NOT_AUTHORIZED`；STC-00—STC-06均未启动。不得将本次计划修订视为阶段B签署、阶段C授权或工程施工。
