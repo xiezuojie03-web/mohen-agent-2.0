@@ -2295,3 +2295,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **治理同步提交SHA：** AGENTS V1.54指针提交 `eaf8548835b150afd3f1bdaa8d802d69928d1914`；CURRENT V1.54状态镜像提交 `7d754a451f3dd5a2484355fc5c03f83a7d778b87`；AUTHORITY_INDEX决策登记提交 `eb88cc239d6cc0ec91807cfb9dc5d9de98443faf`；本轮progress记录提交 `5fda5a380e529641a680bdcd79e0b8fd2ec1a291`。最终Blob SHA分别为AGENTS `b165a6fcf0118c7538c872ea209df11fbfc3573a`、CURRENT `b6d9cb984afa7019767ffb89a8992b56a9e2bc80`、AUTHORITY_INDEX `c9bf7291dc9e7eb6106fdc6a54ae1e38fec668ba`、PLAN `ae047f88b1db205a4a7a89aba3917ad1d400100c`。
 - **CI结果：** progress同步提交 `5fda5a380e529641a680bdcd79e0b8fd2ec1a291` 对应GitHub Actions CI run `47309231484`，最终 COMPLETED / SUCCESS。该CI通过Typecheck、Playwright规格解析、Unit tests、Production boundary regression、K3 traceability、静态DB fixture preflight、Build、Auth coverage gate及MAB handoff audit；不代表真实数据库/浏览器/Provider/Agent Runtime或R-01—R-13已执行。
 - **回读自检：** 从main重新读取PLAN、AGENTS、CURRENT、AUTHORITY_INDEX及progress；确认PLAN V1.54、STC-02—STC-05新任务定义、40项Mapping分配、C-01—C-06分类、R-01—R-13覆盖表、历史批次覆盖声明及阶段C NOT_AUTHORIZED状态一致。B3/B4/B5历史成果未修改。
+
+
+## 2026-12-04｜本地执行宿主回写同步（云端阶段B成果与阶段C计划 → 本地）
+
+- **动作性质：** 执行宿主切换的准备性同步，不是PLAN任务、不启动STC-00或阶段C，不登记新决策ID，不改PLAN/AUTHORITY_INDEX/CURRENT。
+- **起始main HEAD：** `79f6d335dad442d57eafec443bb85c561094c554`（本地，云端1346提交前的共同祖先）。
+- **最终main HEAD：** `ddf73f21823b14e3f257d40399515e816873be13`，与GitHub origin/main一致（fast-forward，本地0个独有提交，无冲突、无历史重写）。差异：136文件，+56386/−458。
+- **环境修复：** 本仓库 `.git/config` 中失效代理 `http.proxy`/`https.proxy`（127.0.0.1:51081）已清除，git 改直连 GitHub（curl 直连实测200）。不涉及全局配置、系统代理或凭据。
+- **强制入口读取（回写后本地Blob核验，与云端记录一致）：** AGENTS `b165a6fcf0118c7538c872ea209df11fbfc3573a`（完整）；PLAN V1.54 `ae047f88b1db205a4a7a89aba3917ad1d400100c`（§0/§6/§7.2及STC定义、40项Mapping表、依赖与STC-00准入/准出，未逐行全读）；CURRENT `b6d9cb984afa7019767ffb89a8992b56a9e2bc80`（完整）；AUTHORITY_INDEX `c9bf7291dc9e7eb6106fdc6a54ae1e38fec668ba`（§1—§3）；TASK_EXECUTION_PROTOCOL `2fad741a4d465a086d997f2d2c88cd656d64a7ae`（完整）；体验合同V1.0 `cb096f2affd53a99f8ce0c07334acae794c9638e`（头部）。
+- **继承核验的决策ID：** MAB-STAGE-C-01（阶段C须Owner独立授权）、MAB-STC-NUMBERING-01、MAB-STC-DEPENDENCY-01、MAB-STC-BATCH-REALIGN-01、MAB-STC-READINESS-AUDIT-01、MAB-PDW-FUSION-01。
+- **设计成果抽查（Blob存在性+抽样内容）：** 17个可操作原型HTML（29KB—549KB，PDW-00抽样确认为完整交互原型）、7份技术规范V1.1、阶段B总报告V1.1（2545行，§13承载STC-00—STC-06与R-01—R-13）；未逐文件解析全部Blob，大型实体完整结构核验留给对应STC任务。
+- **本地未跟踪文件：** `.mohen/`、`.trae-html-share-packages/`、`apps/web/.mohen/`、`apps/web/.tmp_trigger.ts` 与云端树无路径冲突，保持原样未删除。
+- **测试/自检：** 未运行测试、未重启本地3100体验服务器、未应用新增supabase迁移到本地库（DEFERRED_ENV）；CI不回验（本机无gh CLI、API限流），云端记录CI run `47309231484` SUCCESS 等为云端侧证据。
+- **推送状态：** 本回执提交为本地提交，标 `PENDING_PUSH`；按Owner指示阶段C在本地连续施工、批量推送，推送前重核远端HEAD。
+- **下一动作：** 等待Owner阶段C独立启动授权 → STC-00准入（含本地执行宿主实机验收准出项）→ 按五入口完整读取后开工。阶段C仍NOT_AUTHORIZED。
