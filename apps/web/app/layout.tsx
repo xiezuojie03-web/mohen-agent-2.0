@@ -6,10 +6,16 @@ import "./watch.css";
 import "./admin.css";
 import "./auth.css";
 import GlobalNav from "./components/GlobalNav";
+import GlobalFooter from "./components/GlobalFooter";
+import MobilePrimaryNav from "./components/MobilePrimaryNav";
 
 export const metadata = {
   title: "墨痕 MoHen",
   description: "从广阔历史中发现与今天生活的连接",
+};
+
+export const viewport = {
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -17,7 +23,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="zh-CN">
       <body>
         <GlobalNav />
-        {children}
+        <div className="mo-shell-main">{children}</div>
+        <GlobalFooter />
+        <MobilePrimaryNav />
       </body>
     </html>
   );

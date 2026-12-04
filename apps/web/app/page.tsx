@@ -104,16 +104,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <footer className="mo-footer">
-        <span>墨痕 MoHen · 从历史中发现与今天的连接</span>
-        <div className="mo-footer__links">
-          <a href="#">关于我们</a>
-          <a href="#">使用指南</a>
-          <a href="#">联系我们</a>
-          <a href="#">版权与权利</a>
-        </div>
-      </footer>
     </main>
   );
 }

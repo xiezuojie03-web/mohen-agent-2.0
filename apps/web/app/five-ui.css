@@ -486,28 +486,117 @@ body {
   font-size: 16px;
 }
 
-.mo-footer {
+/* ---------- 全局壳（G-01/G-03）---------- */
+.mo-shell-main {
+  min-height: calc(100vh - 64px);
+}
+
+/* ---------- 全局页尾 ---------- */
+.mo-global-footer {
   border-top: 1px solid var(--mo-line);
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  color: var(--mo-muted);
+  background: var(--mo-paper-50);
+  padding: 40px 24px calc(40px + env(safe-area-inset-bottom));
+}
+.mo-global-footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.mo-global-footer__brand strong {
+  display: block;
+  font-family: var(--mo-font-editorial);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--mo-ink-900);
+  letter-spacing: 0.06em;
+}
+.mo-global-footer__brand p {
+  margin: 8px 0 0;
   font-size: 13px;
+  color: var(--mo-muted);
+  line-height: 1.7;
+  max-width: 420px;
 }
-.mo-footer__links {
+.mo-global-footer__links {
   display: flex;
-  gap: 18px;
+  flex-direction: column;
+  gap: 10px;
+  justify-self: end;
+  text-align: right;
 }
-.mo-footer__links a {
+.mo-global-footer__links a {
+  font-size: 13px;
   color: var(--mo-muted);
   text-decoration: none;
 }
-.mo-footer__links a:hover {
+.mo-global-footer__links a:hover,
+.mo-global-footer__links a:focus-visible {
   color: var(--mo-teal-700);
 }
+.mo-global-footer__bottom {
+  max-width: 1200px;
+  margin: 24px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--mo-line);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--mo-muted);
+}
+
+/* ---------- 移动端主导航 ---------- */
+.mo-mobile-nav {
+  display: none;
+}
+@media (max-width: 767px) {
+  .mo-nav__links {
+    display: none;
+  }
+  .mo-mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: var(--mo-surface);
+    border-top: 1px solid var(--mo-line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mo-mobile-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 8px 4px;
+    font-size: 11px;
+    color: var(--mo-muted);
+    text-decoration: none;
+  }
+  .mo-mobile-nav__glyph {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .mo-mobile-nav__item[aria-current="page"] {
+    color: var(--mo-teal-700);
+    font-weight: 600;
+  }
+  .mo-shell-main {
+    min-height: calc(100vh - 64px);
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+  .mo-global-footer {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
 
 /* ---------- 占位页 ---------- */
 .mo-placeholder {
