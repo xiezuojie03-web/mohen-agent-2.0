@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 // POST /api/explore/sessions/:id/query —— 探索会话内自然语言追问（对齐 FA-040-01/041-01/050-02）
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const denied = await guardRoute(params, "public.explore_sessions");
+  const denied = await guardRoute(params, "public.explore_sessions", true);
   if (denied) return denied;
   let question: unknown;
   try {

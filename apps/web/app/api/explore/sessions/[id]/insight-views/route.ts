@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 // API-X02 POST /api/explore/sessions/:id/insight-views —— 生成图见（关系图候选，可溯源）
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const denied = await guardRoute(params, "public.explore_sessions");
+  const denied = await guardRoute(params, "public.explore_sessions", true);
   if (denied) return denied;
   const { id } = await params;
   let question: unknown;

@@ -10,11 +10,12 @@
 // params 为 Next 15 的 Promise<{id}>；无路由参数的 handler 传 null。
 import { NextResponse } from "next/server";
 import { getSession, isOperatorSession } from "./session";
-import { canAccess, type OwnedTable } from "./ownership";
+import { canAccess, isOwnedBy, type OwnedTable } from "./ownership";
 
 export async function guardRoute(
   params: Promise<{ id?: string }> | null,
-  table: OwnedTable | null
+  table: OwnedTable | null,
+  ownerOnly: boolean = false
 ): Promise<NextResponse | null> {
   const session = await getSession();
   if (!session) {
@@ -30,7 +31,11 @@ export async function guardRoute(
   if (!id) {
     return NextResponse.json({ ok: false, reason: "bad_request" }, { status: 400 });
   }
-  const allowed = await canAccess(table, id, session.uid, isOperatorSession(session));
+  // X-03：ownerOnly 用于 EXP 私有会话等默认拒绝基线的资源；
+  // Operator 例外须具名、限定动作且可审计的 Grant（SECURITY §12，STC-04 PersonalDataGrant），未实现即默认拒绝。
+  const allowed = ownerOnly
+    ? await isOwnedBy(table, id, session.uid)
+    : await canAccess(table, id, session.uid, isOperatorSession(session));
   if (!allowed) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }

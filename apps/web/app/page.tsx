@@ -1,12 +1,21 @@
 import Link from "next/link";
 import ModeEntryCard, { type ModeVariant } from "./components/ModeEntryCard";
+import HomeDiscoveryStage from "./components/HomeDiscoveryStage";
+import { readProductionRelationSummary } from "../lib/read-model-bridge";
+import {
+  derivePerspectiveFeed,
+  HOME_PERSPECTIVES,
+  ROAM_ALL_PERSPECTIVE,
+  type PerspectiveFeedState,
+} from "../lib/home-perspectives";
 
 export const metadata = {
   title: "墨痕 MoHen · 从历史中发现与今天的连接",
   description: "用自然语言创作历史作品，沉浸观看，独立探索历史知识库",
 };
 
-const CREATION_STEPS = ["自然语言委托", "研究与创作", "审核与发布"];
+// 首页发现舞台读取真实 G5(visual_stage) 合格读模型；不缓存旧摘要。
+export const dynamic = "force-dynamic";
 
 const MODES: {
   href: string;
@@ -39,7 +48,24 @@ const MODES: {
 
 ];
 
-export default function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ return?: string; focus?: string }>;
+}) {
+  const params = await searchParams;
+  const [roamAllSummary, ...perspectiveSummaries] = await Promise.all([
+    readProductionRelationSummary(),
+    ...HOME_PERSPECTIVES.map((p) => readProductionRelationSummary(p.topicKey)),
+  ]);
+  const feeds: Record<string, PerspectiveFeedState> = {
+    [ROAM_ALL_PERSPECTIVE.key]: derivePerspectiveFeed(ROAM_ALL_PERSPECTIVE, roamAllSummary),
+  };
+  for (let i = 0; i < HOME_PERSPECTIVES.length; i++) {
+    const perspective = HOME_PERSPECTIVES[i];
+    feeds[perspective.key] = derivePerspectiveFeed(perspective, perspectiveSummaries[i]);
+  }
+
   return (
     <main className="mo-home">
       <section className="mo-hero">
@@ -58,17 +84,15 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="mo-hero__flow" aria-label="创作到发布的工作过程；观看与探索也可独立进入">
-            <div className="mo-flow__steps">
-              {CREATION_STEPS.map((step, i) => (
-                <div className="mo-flow__step" key={step}>
-                  <span className="mo-flow__dot">{i + 1}</span>
-                  <span className="mo-flow__label">{step}</span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
+      </section>
+
+      <section className="mo-section" id="discovery">
+        <HomeDiscoveryStage
+          feeds={feeds}
+          initialPerspective={params.return}
+          initialFocus={params.focus}
+        />
       </section>
 
       <section className="mo-section" id="modes">
@@ -76,32 +100,6 @@ export default function Home() {
           {MODES.map((m) => (
             <ModeEntryCard key={m.href} {...m} />
           ))}
-        </div>
-      </section>
-
-      <section className="mo-section">
-        <div className="mo-home-grid">
-          <div className="mo-panel">
-            <h2 className="mo-panel__title">最近发布作品</h2>
-            <div className="mo-empty">
-              <span className="mo-empty__mark">—</span>
-              <span>这里将出现当前可观看的已发布作品</span>
-            </div>
-          </div>
-          <div className="mo-panel">
-            <h2 className="mo-panel__title">我的创作任务</h2>
-            <div className="mo-empty">
-              <span className="mo-empty__mark">—</span>
-              <span>登录后查看你的研究与创作任务</span>
-            </div>
-          </div>
-          <div className="mo-panel">
-            <h2 className="mo-panel__title">知识资产概览</h2>
-            <div className="mo-empty">
-              <span className="mo-empty__mark">—</span>
-              <span>知识覆盖概览暂未接入</span>
-            </div>
-          </div>
         </div>
       </section>
     </main>

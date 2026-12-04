@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { queryRows, queryValue, run } from "@mohen/data-access";
-import { canAccess } from "../../../../../lib/ownership";
-import { getSession, isOperatorSession } from "../../../../../lib/session";
+import { isOwnedBy } from "../../../../../lib/ownership";
+import { getSession } from "../../../../../lib/session";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+// X-03：EXP 私有会话默认 Owner-only；Operator 例外须具名 Grant（SECURITY §12，未实现即默认拒绝）。
 
 // API-016 GET /api/explore/sessions/:id —— 探索会话（对齐 FA-039-02）
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -13,7 +15,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
   }
   const { id } = await params;
-  const allowed = await canAccess("public.explore_sessions", id, session.uid, isOperatorSession(session));
+  const allowed = await isOwnedBy("public.explore_sessions", id, session.uid);
   if (!allowed) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }
@@ -35,7 +37,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
   }
   const { id } = await params;
-  const allowed = await canAccess("public.explore_sessions", id, session.uid, isOperatorSession(session));
+  const allowed = await isOwnedBy("public.explore_sessions", id, session.uid);
   if (!allowed) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }

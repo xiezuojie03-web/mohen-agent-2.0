@@ -1,11 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ExplorePresentation from "./ExplorePresentation";
+import ExploreSpatialPanel from "./ExploreSpatialPanel";
 import type { ProductionRelationSummary } from "../../lib/read-model-bridge";
 import type { AgentDecision } from "@mohen/agent-runtime";
 import type { InsightGraph } from "../../lib/studio-creation";
 import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
+import { deriveSpatialPanelState, type SpatialPanelState } from "../../lib/spatial-evidence-view";
+import { classifyRelationEdges, type RelationEdgeView } from "../../lib/relation-edge-evidence";
+import { applyExplorationEvent, createExplorationModel, type ExplorationModelState } from "../../lib/exploration-model";
 
 class ExplorationRequestError extends Error {}
 
@@ -45,24 +49,9 @@ const PRED_HUMAN: Record<string, string> = {
   renovated: "改造了",
 };
 
-function parseRelations(relations: string[]) {
-  const edges: { a: string; pred: string; b: string }[] = [];
-  for (const r of relations) {
-    const parts = r.split("—");
-    if (parts.length >= 3) {
-      edges.push({
-        a: parts[0].trim(),
-        pred: parts[1].trim(),
-        b: parts.slice(2).join("—").trim(),
-      });
-    }
-  }
-  const nodes = [...new Set(edges.flatMap((e) => [e.a, e.b]))];
-  return { nodes, edges };
-}
-
 function RelationGraph({ relations }: { relations: string[] }) {
-  const { nodes, edges } = parseRelations(relations);
+  const edges = classifyRelationEdges(relations);
+  const nodes = [...new Set(edges.flatMap((e) => [e.a, e.b]))];
   if (nodes.length === 0) {
     return <div className="explore__empty">还没有关系数据。</div>;
   }
@@ -77,31 +66,40 @@ function RelationGraph({ relations }: { relations: string[] }) {
     pos.set(n, { x: cx + R * Math.cos(angle), y: cy + R * Math.sin(angle) });
   });
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: "100%", height: "auto", display: "block" }}>
-      {edges.map((e, i) => {
-        const p1 = pos.get(e.a)!;
-        const p2 = pos.get(e.b)!;
-        return (
-          <g key={i}>
-            <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="#D9E2DF" strokeWidth={1.5} />
-            <text x={(p1.x + p2.x) / 2} y={(p1.y + p2.y) / 2 - 4} textAnchor="middle" fontSize={11} fill="#687B7D">
-              {PRED_HUMAN[e.pred] ?? e.pred}
-            </text>
-          </g>
-        );
-      })}
-      {nodes.map((n) => {
-        const p = pos.get(n)!;
-        return (
-          <g key={n}>
-            <circle cx={p.x} cy={p.y} r={26} fill="#F2F1EB" stroke="#24786D" strokeWidth={1.5} />
-            <text x={p.x} y={p.y} textAnchor="middle" dominantBaseline="middle" fontSize={12} fill="#263F47">
-              {n.length > 6 ? `${n.slice(0, 6)}…` : n}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
+    <div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: "100%", height: "auto", display: "block" }}>
+        {edges.map((e: RelationEdgeView, i: number) => {
+          const p1 = pos.get(e.a)!;
+          const p2 = pos.get(e.b)!;
+          return (
+            <g key={i}>
+              <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="#D9E2DF" strokeWidth={1.5} strokeDasharray="5 4" />
+              <text x={(p1.x + p2.x) / 2} y={(p1.y + p2.y) / 2 - 4} textAnchor="middle" fontSize={11} fill="#687B7D">
+                {PRED_HUMAN[e.pred] ?? e.pred}
+              </text>
+              <text x={(p1.x + p2.x) / 2} y={(p1.y + p2.y) / 2 + 12} textAnchor="middle" fontSize={9.5} fill="#A97836">
+                未验证
+              </text>
+            </g>
+          );
+        })}
+        {nodes.map((n) => {
+          const p = pos.get(n)!;
+          return (
+            <g key={n}>
+              <circle cx={p.x} cy={p.y} r={26} fill="#F2F1EB" stroke="#24786D" strokeWidth={1.5} />
+              <text x={p.x} y={p.y} textAnchor="middle" dominantBaseline="middle" fontSize={12} fill="#263F47">
+                {n.length > 6 ? `${n.slice(0, 6)}…` : n}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <p className="explore__legend" role="note">
+        关系边来自知识库摘要文本，缺少逐边证据（来源/证据/两端修订/出处/资格），
+        按 X-01 全部以「未验证」呈现，不作为已验证历史关系。
+      </p>
+    </div>
   );
 }
 
@@ -159,7 +157,13 @@ function InsightGraphView({ graph }: { graph: InsightGraph }) {
   );
 }
 
-export default function ExploreWorkbench({ summary }: { summary: ProductionRelationSummary }) {
+export default function ExploreWorkbench({
+  summary,
+  origin,
+}: {
+  summary: ProductionRelationSummary;
+  origin?: { from: string; returnKey: string | null; perspectiveLabel: string | null } | null;
+}) {
   const requestVersion = useRef(0);
   const [surfaces, setSurfaces] = useState<View[]>(["relation"]);
 
@@ -171,10 +175,49 @@ export default function ExploreWorkbench({ summary }: { summary: ProductionRelat
   const [askError, setAskError] = useState<string | null>(null);
   const [lastQuestion, setLastQuestion] = useState("");
 
+  // X-02 八类对象内存模型：候选/路径/观察分离；H-12 未开放持久化，仅本地暂存
+  const [model, setModel] = useState<ExplorationModelState | null>(null);
+
   // 动态图见
   const [insightGraph, setInsightGraph] = useState<InsightGraph | null>(null);
   const [insightLoading, setInsightLoading] = useState(false);
   const [insightError, setInsightError] = useState<string | null>(null);
+
+  // X-04 空间证据（API-018）：首次打开空间观察时读取一次，各状态诚实呈现
+  const [spatialState, setSpatialState] = useState<SpatialPanelState>({ kind: "loading" });
+  const spatialFetched = useRef(false);
+
+  function retrySpatialEvidence() {
+    spatialFetched.current = false;
+    setSpatialState({ kind: "loading" });
+  }
+
+  useEffect(() => {
+    if (!surfaces.includes("spatial") || spatialFetched.current) return;
+    spatialFetched.current = true;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/explore/spatial", { cache: "no-store" });
+        if (cancelled) return;
+        if (res.status === 401) {
+          setSpatialState({ kind: "login_required" });
+          return;
+        }
+        if (!res.ok) {
+          setSpatialState({ kind: "service_unavailable" });
+          return;
+        }
+        const json = (await res.json()) as { spatialEvidence?: unknown };
+        setSpatialState(deriveSpatialPanelState(json.spatialEvidence));
+      } catch {
+        if (!cancelled) setSpatialState({ kind: "service_unavailable" });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [surfaces, spatialState]);
 
   async function ask() {
     const q = question.trim();
@@ -197,6 +240,11 @@ export default function ExploreWorkbench({ summary }: { summary: ProductionRelat
         if (typeof json.session_id !== "string" || !json.session_id) throw new ExplorationRequestError("暂时无法建立探索会话。");
         sid = json.session_id;
         setSessionId(sid);
+        setModel(createExplorationModel({
+          sessionId: sid,
+          intent: q,
+          createdAt: new Date().toISOString(),
+        }));
       }
       const res = await fetch(`/api/explore/sessions/${sid}/query`, {
         method: "POST",
@@ -213,6 +261,19 @@ export default function ExploreWorkbench({ summary }: { summary: ProductionRelat
         setAnswer(json.decision);
         setLastQuestion(q);
         setInsightGraph(null);
+        // 提问只更新临时观察状态，不写入采纳路径（体验合同 §4.2）
+        setModel((current) =>
+          current
+            ? applyExplorationEvent(current, {
+                type: "OBSERVATION_UPDATED",
+                eventId: crypto.randomUUID(),
+                idempotencyKey: crypto.randomUUID(),
+                actor: "viewer",
+                occurredAt: new Date().toISOString(),
+                viewState: { question: q },
+              }).state
+            : current,
+        );
       } else {
         setAskError("没有查到相关内容，可以换个问法试试。");
       }
@@ -263,6 +324,22 @@ export default function ExploreWorkbench({ summary }: { summary: ProductionRelat
 
   return (
     <ExplorePresentation narrative={<>
+          {origin && (
+            <div className="explore__origin" role="note">
+              {origin.perspectiveLabel
+                ? <>来自首页「{origin.perspectiveLabel}」视角</>
+                : <>来自首页发现舞台</>}
+              {origin.returnKey && (
+                <a
+                  className="explore__origin-back"
+                  href={`/?return=${encodeURIComponent(origin.returnKey)}`}
+                >
+                  返回发现舞台
+                </a>
+              )}
+            </div>
+          )}
+
           <div className={`explore__status${summary.available ? "" : " is-sparse"}`}>
             <i />
             {summary.available ? "已连上合格历史知识库" : "知识库暂无已发布成果"}
@@ -337,6 +414,22 @@ export default function ExploreWorkbench({ summary }: { summary: ProductionRelat
             <p className="explore__note">还没有登记的对象。</p>
           )}
 
+          {model && (
+            <div className="explore__path">
+              <h2>探索路径</h2>
+              <ul className="explore__path-meta">
+                <li>会话 {model.session.sessionId.slice(0, 8)}</li>
+                <li>采纳路径 {model.transitions.length} 步（已提交 {model.transitions.filter((t) => t.committed).length}）</li>
+                <li>分支 {model.branches.length}</li>
+                <li>观察 {model.observation.lastUpdatedAt ? "有" : "无"}</li>
+              </ul>
+              <p className="explore__note">
+                探索路径仅在本地暂存，尚未持久化（H-12 未开放）：刷新页面后不保留。
+                候选只有经你确认才会进入采纳路径；提问与布局操作只改变观察状态，不写入路径。
+              </p>
+            </div>
+          )}
+
           <p className="explore__note">
             这里展示的是当前合格历史知识库的真实内容——关系、时间、空间与可讲的故事。
             覆盖不足时会如实说明，不会用作品脚本或虚构内容充数。
@@ -394,27 +487,11 @@ export default function ExploreWorkbench({ summary }: { summary: ProductionRelat
             )}
 
             {surfaces.includes("spatial") && (
-              <>
-                <h3>空间观察</h3>
-                {summary.visuals.length ? (
-                  <div className="explore__grid">
-                    {summary.visuals.map((v, i) => (
-                      <div className="explore__card" key={i}>
-                        <img src={v.displayUrl} alt={v.entities.join(" ") || "影像"} />
-                        <div className="explore__card-body">
-                          <p className="explore__card-title">{v.entities.join(" · ") || "今貌影像"}</p>
-                          <p className="explore__card-text">{v.excerpt}</p>
-                          <div className="explore__card-meta">
-                            {v.artist} · {v.license}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="explore__empty">缺少可用的空间定位或影像；可以继续观察人物、关系与时间，不生成精确地图。</div>
-                )}
-              </>
+              <ExploreSpatialPanel
+                state={spatialState}
+                visuals={summary.visuals}
+                onRetry={retrySpatialEvidence}
+              />
             )}
 
             {surfaces.includes("story") && (
