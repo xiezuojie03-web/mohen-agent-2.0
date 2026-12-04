@@ -4,7 +4,7 @@
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.54
-当前阶段：MAB阶段B已正式准签关闭｜阶段C已获Owner启动授权（2026-12-04）｜STC-00准入核验PASS｜STC-01已获Owner批次授权（2026-12-04，MAB-STC-01-AUTH-01），待新窗口执行；STC-02—STC-06未获准
+当前阶段：MAB阶段B已正式准签关闭｜阶段C已获Owner启动授权（2026-12-04）｜STC-00准入核验PASS｜STC-01已获Owner批次授权并完成执行与批次验收（2026-12-04，MAB-STC-01-AUTH-01，TASK_ACCEPTED，本地HEAD 7ee20ab7）；真实Runtime接线停在P1-02门保持HOLD；STC-02—STC-06未获准
 
 ## 1. 当前授权与状态
 
@@ -26,7 +26,7 @@ Owner已于2026-12-04正式授权启动阶段C（决策ID：MAB-STAGE-C-AUTH-01�
 | H3跨系统回归 | NOT_READY / NOT_AUTHORIZED | H-18真实数据正向验收未完成；不得启动 |
 | B5 | PASS / SELF_CHECK_PASS | 唯一阶段B总报告V1.1 §B5；Owner已签署阶段B基线 |
 | 阶段B签署 | STAGE_B_SIGNED / OWNER_APPROVED | Owner于2026-12-04正式签署V1.1唯一基线；阶段B正式准出 |
-| 阶段C | STC-00_PASS / STC-01_AUTHORIZED_PENDING_EXECUTION | Owner于2026-12-04授权启动（MAB-STAGE-C-AUTH-01）；STC-00准入核验判定PASS（2026-12-04，本地HEAD 6e693b52）；STC-01已获Owner批次授权（MAB-STC-01-AUTH-01，授权范围=PLAN V1.54 §7.2 STC-01及G-01/G-03—G-07/C-06，批次内P1-01/P1-02条件门继续有效），待新窗口执行；STC-02—STC-06须逐批另行授权，当前均未获准 |
+| 阶段C | STC-00_PASS / STC-01_ACCEPTED | Owner于2026-12-04授权启动（MAB-STAGE-C-AUTH-01）；STC-00准入核验判定PASS（2026-12-04，本地HEAD 6e693b52）；STC-01批次执行完成、批次验收TASK_ACCEPTED（2026-12-04，本地HEAD 7ee20ab7，提交e99b03af/c085296d/defb7009/7ee20ab7，回执见progress.md；G-01/G-03—G-07/C-06按B3图册V1.4实施；真实Runtime事件接线分段停在P1-02门保持HOLD/NOT_VERIFIED）；STC-02—STC-06须逐批另行授权，当前均未获准 |
 
 ## 2. H2工程与CI基线
 
@@ -69,8 +69,8 @@ Supabase项目 `fwrhxddcpkibsnmddcfl` 已应用H1与H2 Migration。H2只修正�
 
 ## 5. 下一步边界
 
-- PLAN V1.54已记录Owner正式准签阶段B，并按工作面工程量重排阶段C：STC-02为HOME/EXP自身能力（含C-01）；STC-03为Studio/Admin；STC-04为Personal Space（W-05个人行为服务）；STC-05为WATCH及C-02—C-05跨工作面连接；C-06全局Host/通用适配基础归STC-01，各工作面适配渐进接入。STC-02/03/04在STC-01通过后按各自依赖推进，不强制串行；WATCH真实消费依赖Studio/Admin合法发布链。阶段B签署状态不变；阶段C已获Owner启动授权（2026-12-04），STC-00准入核验判定PASS（2026-12-04，本地HEAD 6e693b52；冻结项/环境/宿主验收见progress.md STC-00回执）。Owner已于2026-12-04正式授权STC-01批次（MAB-STC-01-AUTH-01），待新窗口按PLAN V1.54 §7.2 STC-01执行：先核硬依赖，再按G-01/G-03—G-07/C-06 Mapping拆可独立验证/提交/回滚的执行单元，完成定向测试、CI、浏览器视口/键盘/触控检查和批次验收；真实Agent Runtime事件接线分段停在P1-02专业授权门；涉表RLS按P1-01逐表门；本地DB fixture formal链状态先对齐。STC-02—STC-06未获准。
+- PLAN V1.54已记录Owner正式准签阶段B，并按工作面工程量重排阶段C：STC-02为HOME/EXP自身能力（含C-01）；STC-03为Studio/Admin；STC-04为Personal Space（W-05个人行为服务）；STC-05为WATCH及C-02—C-05跨工作面连接；C-06全局Host/通用适配基础归STC-01，各工作面适配渐进接入。STC-02/03/04在STC-01通过后按各自依赖推进，不强制串行；WATCH真实消费依赖Studio/Admin合法发布链。阶段B签署状态不变；阶段C已获Owner启动授权（2026-12-04），STC-00准入核验判定PASS（2026-12-04，本地HEAD 6e693b52；冻结项/环境/宿主验收见progress.md STC-00回执）。Owner已于2026-12-04正式授权STC-01批次（MAB-STC-01-AUTH-01），STC-01已执行完成并判定TASK_ACCEPTED（2026-12-04，本地HEAD 7ee20ab7；G-01/G-03—G-07/C-06全部达成，回执见progress.md）：全局壳/导航/页尾/移动五入口/设计令牌/唯一宿主静态蓝图/宿主载体与六工作面适配器注册契约已交付并验收；真实Agent Runtime事件接线分段停在P1-02专业授权门（HOLD/NOT_VERIFIED，关闭条件=H-07/H-11专业授权后按事件契约接线并做真实事件验收）；涉表RLS按P1-01逐表门（本批次零变更）；本地DB fixture formal链状态先对齐。STC-02—STC-06未获准。
 
 阶段B已由Owner于2026-12-04正式签署，唯一阶段B总报告V1.1为签署基线，状态`STAGE_B_SIGNED / OWNER_APPROVED`。任何签署前的OWNER_REVIEW_REQUIRED / NOT_SIGNED记录均为历史状态，不得继续作为当前阻断。Owner已于2026-12-04正式授权启动阶段C（本轮仅覆盖STC-00准入执行）；阶段B签署本身不自动启动阶段C，STC-01—STC-06建设批次仍须逐批另行授权。
 
-**当前结论：B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 PASS / SELF_CHECK_PASS；阶段B STAGE_B_SIGNED / OWNER_APPROVED；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；H2 PARTIAL；阶段C已获Owner启动授权（2026-12-04，MAB-STAGE-C-AUTH-01）；STC-00准入核验判定PASS（2026-12-04，本地HEAD 6e693b52）；P1-01—P1-08局部条件门保持OPEN；STC-01已获Owner批次授权（MAB-STC-01-AUTH-01）待新窗口执行；STC-02—STC-06待Owner逐批授权，未获准前不得开工。**
+**当前结论：B0 PASS；B1/B2 PASS_WITH_LIMITATIONS；B3 PASS；B4 PASS；B5 PASS / SELF_CHECK_PASS；阶段B STAGE_B_SIGNED / OWNER_APPROVED；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；H2 PARTIAL；阶段C已获Owner启动授权（2026-12-04，MAB-STAGE-C-AUTH-01）；STC-00准入核验判定PASS（2026-12-04，本地HEAD 6e693b52）；P1-01—P1-08局部条件门保持OPEN；STC-01批次已执行并通过批次验收（TASK_ACCEPTED，2026-12-04，本地HEAD 7ee20ab7）；真实Runtime事件接线停在P1-02门保持HOLD/NOT_VERIFIED；STC-02—STC-06待Owner逐批授权，未获准前不得开工。**

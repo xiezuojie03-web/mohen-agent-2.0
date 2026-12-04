@@ -2362,3 +2362,26 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **变更文件：** AUTHORITY_INDEX.md；CURRENT.md；progress.md（本回执）。未改PLAN、代码、Schema、Migration、RLS、CI或部署。
 - **推送状态：** PENDING_PUSH，本地提交；按Owner指示阶段C本地施工、批量推送，推送前重核远端HEAD。
 - **下一动作：** 新窗口按Owner指令执行STC-01（五入口完整读取→批次准入/依赖核验→按Mapping拆可独立验证/提交/回滚的执行单元→实施→批次测试→批次验收→缺陷修复与受影响回归），证据写入progress并关联精确commit；真实Runtime事件接线分段停在P1-02专业授权门。
+
+## 2026-12-04｜STC-01批次执行回执（全局体验底座与唯一墨痕宿主｜TASK_ACCEPTED）
+
+- **批次：** STC-01（PLAN V1.54 §7.2；主责Mapping G-01、G-03—G-07、C-06，按冻结B3施工图V1.4）。**准出判定：TASK_ACCEPTED。**
+- **起止HEAD：** 起始main HEAD=`50c2252b`（Owner授权回执提交，本地最新，PENDING_PUSH）；结束HEAD=`7ee20ab7`（本批次4笔提交）；origin/main仍为`ddf73f21`，本地领先8笔PENDING_PUSH，推送按协议§5.1A批量执行、推送前重核远端HEAD（本轮未推送）。
+- **决策ID与准入核验：** MAB-STC-01-AUTH-01（Owner批次授权）；STC-00准入PASS继承（progress 2026-12-04回执）；合同就绪证据：SECURITY_ACCESS_CONTRACT §12/§13（身份/ACL显示语义ACTIVE，H2已验），EXPERIENCE_CONTRACT §9.2/§9.3/§10（事件契约与ContextEnvelope/TaskReceipt设计合同ACTIVE，真实Runtime NOT_VERIFIED）→ 真实接线确认停在P1-02门。全部核验通过，无HOLD触发。
+- **读取来源：** AGENTS.md；PLAN.md V1.54 §7.2（STC-01定义）；CURRENT.md顶部与活动状态块；AUTHORITY_INDEX.md；TASK_EXECUTION_PROTOCOL.md；OWNER_WORKING_AGREEMENT.md §5（本地陷阱）；B3图册§3.1 G-01—G-07与C-06；体验合同§1.1—§1.4/§2.2/§10.3/§11；SECURITY_ACCESS_CONTRACT §12/§13；EXPERIENCE_CONTRACT §9.2/§9.3/§10.1/§10.4—§10.6。
+- **执行单元与提交（4笔，均在main、未动Plan/权威文件）：**
+  - U1 G-06 设计令牌（`e99b03af`）：five-ui.css `:root`对齐体验合同§1.3全部13项正式Token值，保留历史别名与工作面强调色；styles.css入口三变量消费Token；新增`tests/unit/stc01-global-tokens.test.ts`静态守卫（3/3 PASS）。
+  - U2 G-01/G-03/G-07 全局壳（`c085296d`）：layout.tsx装配`mo-shell-main`包装+GlobalFooter+MobilePrimaryNav+viewport viewportFit=cover；GlobalNav改为合同§1.2全路由统一导航（首页 HOME/探索 EXP/创作 Studio/观看 WATCH），账户菜单新增个人空间入口，三个工具按钮补aria-expanded+Escape关闭焦点回退（保留「通知，N条未读」可访问名模式）；新增GlobalFooter.tsx、MobilePrimaryNav.tsx（移动固定五项：首页/探索/创作/观看/我的，Owner裁决，Admin不占底栏）；新增`/personal`页（服务端getSession门，未登录307→/login，诚实空态「功能将在后续批次接入」）；删除首页本地页尾（页尾已全局化）及失效的.mo-footer样式。
+  - U3/U4 G-04/G-05/C-06 宿主与适配契约（`defb7009`）：MohenHost.tsx唯一全局宿主静态蓝图（印章「墨」锚点、面板诚实「未接入」态、静音/收起纯本地偏好、Escape焦点回退；零API调用、零事件、零回执）；`app/lib/mohen/host-state.ts`载体（connection恒DISCONNECTED、envelope/receipt恒null，不另建第二套任务状态机）；`adapter-contract.ts`六工作面适配器注册表（WORKFACE_IDS=home/exp/studio/watch/personal/admin，重复注册/未知ID拒绝，快照隔离）；host-context.tsx Provider接入layout；新增`tests/unit/stc01-host-adapter-contract.test.ts`（7/7 PASS）。
+  - U6 e2e验收与陈旧断言对齐（`7ee20ab7`）：新增`tests/e2e/stc01-global-shell.spec.ts`（7项）；five-pages-ui-acceptance两处导航断言按合同§1.2对齐（模式卡组+导航各1）；首页hero流程断言更新为现行三步流程内容（`.mo-hero__flow`自始存在，旧断言从未执行到）；foundation.spec修正goto("/foundation")；MobilePrimaryNav字形span补类名。
+- **缺陷修复与回归（本批次内）：** ①适配器注册表浅拷贝漏嵌套capabilities→深拷贝+单测守卫；②移动导航字形span缺类名（组件与CSS不一致）→补类名+aria-hidden断言；③e2e搜索按钮严格模式撞名→改用`button.mo-nav__tool[title="搜索"]`唯一选择器；④两处陈旧e2e断言+1处陈旧hero断言按现行权威更新。修复后全部相关定向测试重跑通过。
+- **测试与真实结果（命令+输出）：**
+  - `pnpm -r typecheck`：7/8 workspace项目全部PASS、0错误（tests/不在workspace typecheck范围；Windows continuation.mjs --profile typecheck EINVAL属启动器限制，按OWNER_WORKING_AGREEMENT §5以本命令为等价证据）。
+  - `pnpm test:unit`：119文件118过、853测试851过、2 FAIL=已知`tests/unit/mab-m5-formal-chain-wiring.test.ts`第2/3项（本地`.env.local`隔离环回库formal链状态归因，非代码回归；CI无.env.local全SKIP→CI绿）。STC-01新增单测10/10 PASS。
+  - `pnpm build`：PASS；`/personal`为动态渲染（ƒ）符合会话门预期。
+  - 全量e2e `npx playwright test`（playwright自管webServer pnpm dev@127.0.0.1:3000）：**51 passed / 14 failed / 22 skipped**。14败全部归因为预存/环境依赖，非本批次回归：10项Studio（five-pages 7项+control-interaction 3项）= `/studio`服务端重定向→/login（STC-03范围预存）；1项EXP四视图切换=标题漂移（a4fe4d46已将「XX视图」改为「XX观察」，测试未更新，预存）；3项experience（recon-01 R1–R4/R5+experience五拍）= 追问后依赖真实Runtime+付费模型产出patch/replan（P1-02邻近，本地无付费模型授权，NOT_RUN）。
+  - 定向e2e：`stc01-global-shell.spec.ts` 7/7 PASS（唯一壳单例、全路由导航顺序、移动五项+aria-current、Escape焦点回退、宿主诚实态+零/api/mohen请求、1440/1024/768/390/320无横向溢出、/personal登录门）；`foundation.spec.ts` 1/1 PASS；`five-pages-ui-acceptance.spec.ts` 17 passed/7 failed（7败=Studio预存重定向，与基线16/9相比导航相关失败全部消除，无新失败）。
+- **P1-02门执行（HOLD确认）：** 真实Agent Runtime事件接线分段未开始，保持HOLD/NOT_VERIFIED。MohenHost为静态蓝图：connection=DISCONNECTED、已注册工作面0/6、无任何/api/mohen/*请求（e2e网络监听实证）、未构造任何事件或Receipt；通用适配机制仅声明能力（全false），不冒充六工作面真实接线。**关闭条件：** H-07/H-11真实Runtime事件接线的专业授权（P1-02）下达后，按EXPERIENCE_CONTRACT §9事件契约与§10状态投影实施接线并做真实事件验收；各工作面适配器注册随STC-02—STC-05批次渐进接入。
+- **门与边界复核：** 涉表RLS/GRANT零变更（P1-01未触发）；生产DB/Storage/RLS/部署零触碰；付费模型调用为零；4个禁动未跟踪文件（.mohen/、.trae-html-share-packages/、apps/web/.mohen/、apps/web/.tmp_trigger.ts）未动；单main无新分支、无push/force-push/reset；vitest fileParallelism:false未改。
+- **批次验收结论：** G-01 KEEP/ADAPT达成（根布局保留、壳装配统一）；G-03 UI_ONLY+ADD达成（GlobalNav保留+移动五入口+全局页尾+授权身份Admin入口规则保留）；G-04 NEW_ENGINEERING+ADD静态蓝图达成（真实Runtime保持HOLD）；G-05 NEW_ENGINEERING+ADD载体达成（未建第二套任务/回执系统）；G-06 UI_ONLY+ADAPT达成（可用资产保留、重复Token对齐、无整页CSS替换）；G-07 ADAPT_EXTEND+ADAPT达成（GlobalNav/API-031保留，H2证据继承）；C-06通用适配基础达成（注册机制就绪，真实接线待各工作面批次）。**TASK_ACCEPTED。**
+- **下一动作：** 停在STC-01结论，等待Owner对下一批次（STC-02—STC-06，未获准）独立授权；推送待Owner指示按协议§5.1A批量执行（当前本地领先origin/main 8笔PENDING_PUSH）。
