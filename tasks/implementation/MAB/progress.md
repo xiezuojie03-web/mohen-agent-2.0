@@ -2521,3 +2521,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **条件门执行：** P1-02真实Agent Runtime事件接线未启动，保持HOLD/NOT_VERIFIED（零事件零回执，J7实测全旅程零/api/mohen请求）；P1-01涉表RLS/GRANT零变更（全程STC-01—STC-06）；付费模型调用为零；生产DB/Storage/RLS/部署零触碰；生产数据迁移零；4个禁动未跟踪文件（.mohen/、.trae-html-share-packages/、apps/web/.mohen/、apps/web/.tmp_trigger.ts）未动；单main无新分支、无push/force-push/reset。
 - **批次验收结论：** 跨工作面指定旅程J1—J8全部通过→**INTEGRATION_ACCEPTED**；R-01—R-13逐项判定完成、无未关闭严重缺陷、全平台回归通过→执行方**FINAL_ACCEPTANCE_PASS**；**OWNER_ACCEPTED待Owner在真实运行产品上最终体验后签收**（签收回执见交付报告V1.0 §9，三选一：正式签收/附条件签收/拒绝签收）。阶段C最终状态STAGE_C_COMPLETE / OWNER_ACCEPTED仅在Owner签收后成立，且仅覆盖本轮授权范围。
 - **下一动作：** 向Owner汇报STC-06结果并请Owner在真实运行产品上最终体验签收（交付报告V1.0 §3旅程清单+§9签收回执）；Owner签收后同步CURRENT阶段C最终状态；推送待Owner指示按协议§5.1A批量执行（当前本地领先origin/main 22笔PENDING_PUSH，推送前重核远端HEAD）。
+
+## 2026-12-04｜阶段C批量推送与生产部署回执（Owner在线体验签收准备）
+
+- **决策：** Owner于2026-12-04明确指示「直接推送并部署，给访问链接在线体验」——即Owner对批量推送（协议§5.1A）与生产部署的正式指示；本回执记录推送、CI、部署与线上验证的精确证据。
+- **推送（协议§5.1A执行）：** 推送前重核远端HEAD=`ddf73f21`（与阶段C基线一致，无并发写入）；`git push origin main`：`ddf73f21..899256c0`快进成功（阶段C全部26笔提交上推）；随后新增`.vercelignore`（排除4个禁动本地未跟踪路径：.mohen/、.trae-html-share-packages/、apps/web/.mohen/、apps/web/.tmp_trigger.ts，不修改这些路径本身）提交`0dfc0924`并推送：`899256c0..0dfc0924`。
+- **CI真实结果：** GitHub Actions check-run「build」对HEAD `0dfc0924`：**status=completed，conclusion=success**（run 47375784831，completed 2026-12-04T16:27:21Z）。已知2项本地单测失败（`.env.local`隔离环回库归因）在CI无.env.local环境不出现，与预期一致。
+- **生产部署：** Vercel项目`mohen-agent-2-0`（projectId `prj_nzfi9XWLJKuIMxWGKmYUrNpcyLtV`，rootDirectory=apps/web，framework=nextjs；`vercel.json`保持git自动部署禁用=协议隔离要求）；`vercel deploy --prod --yes`从已验收提交`0dfc0924`部署成功：部署实例`mohen-agent-2-0-87qpwvtzq-napoles1.vercel.app`，生产别名**https://mohen-agent-2-0.vercel.app**，Ready 2m。
+- **线上验证（真实HTTP）：** `/` `/watch` `/explore` `/login` `/register` → 200（首页渲染墨痕发现舞台）；`/personal` `/studio` → 307跳转/login（服务端会话门生效）；`/admin` → 200（匿名诚实登录提示，与本地一致）；`/api/works/published` → `{"works":[]}`（生产无已发布作品，WATCH诚实空态）；`/api/auth/me` → `{"authenticated":false}`（认证接口正常）。
+- **边界：** 部署仅上线阶段C已验收代码；生产DB/Storage/RLS零变更、生产数据迁移零、付费模型零调用、正式Reviewer/Gate未启用；`vercel.json` git自动部署仍禁用（后续部署走Owner指示的显式流程）。
+- **下一动作：** Owner在https://mohen-agent-2-0.vercel.app在线体验六工作面并签收（交付报告V1.0 §9三选一）；签收后CURRENT同步阶段C最终状态（STAGE_C_COMPLETE / OWNER_ACCEPTED）。
