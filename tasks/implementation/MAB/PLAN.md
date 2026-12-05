@@ -2,7 +2,7 @@
 
 版本：V1.58
 
-本版更新（V1.58 / 2026-12-05）：依据Owner授权完成STC-03（Studio/Admin）页面基线核查、工程差距识别、施工图定点补全及独立技术审查；B3唯一施工图更新为内容版本V1.8，在原§11.5—§11.6下新增Studio §11.5.1—§11.5.10、Admin §11.6.1—§11.6.12，固定R4/PDW-02/PDW-04/PDW-00最小读取路线、当前main代码Blob、页面/组件/状态/交互/对象/Revision/CAS/队列/权限/MoHen/Demo-Live/异常/响应式/跨面责任、工程差距矩阵和验收合同；纠正旧九入口/四阶段等历史代码描述。仅同步施工依据与权威指针，不改变40项Mapping ID、STC编号、批次责任、依赖、准入/准出或Owner/专业授权门；不授权STC-03生产代码、API、Schema/RLS/GRANT、Runtime、Storage、Vercel或部署施工。STC-02本地施工由Owner报告已启动，但当前main未提供其完成/验收证据；该状态不改变STC-03依赖和准入条件。
+本版更新（V1.59 / 2026-12-05）：依据Owner授权完成STC-03（Studio/Admin）页面基线核查、工程差距识别、施工图定点补全及独立技术审查；B3唯一施工图更新为内容版本V1.8，在原§11.5—§11.6下新增Studio §11.5.1—§11.5.10、Admin §11.6.1—§11.6.12，固定R4/PDW-02/PDW-04/PDW-00最小读取路线、当前main代码Blob、页面/组件/状态/交互/对象/Revision/CAS/队列/权限/MoHen/Demo-Live/异常/响应式/跨面责任、工程差距矩阵和验收合同；纠正旧九入口/四阶段等历史代码描述。仅同步施工依据与权威指针，不改变40项Mapping ID、STC编号、批次责任、依赖、准入/准出或Owner/专业授权门；不授权STC-03生产代码、API、Schema/RLS/GRANT、Runtime、Storage、Vercel或部署施工。STC-02代码施工提交序列已进入main，执行方技术自检记录DEMO_PASS；但Owner尚未验收本地运行效果，部署与Owner体验签收均待完成。当前状态为CODE_PUSHED_MAIN / DEMO_TECHNICAL_SELF_CHECK_PASS / LOCAL_UX_ACCEPTANCE_PENDING / DEPLOY_PENDING。Owner明确要求在STC-02本地效果验收前暂不启动STC-03；该等待是当前执行安排，不改变STC-03的技术依赖、Mapping或专业授权门。
 
 本版更新（V1.57 / 2026-12-05）：依据Owner授权完成EXP页面基线核查、工程差距识别与施工图定点补全，将B3唯一施工图更新为内容版本V1.7；在原§11.4内新增§11.4.1—§11.4.13，明确EXP权威来源/最小读取路线、R4屏幕与行为基线、八类状态对象、事件/数据/API/持久化合同、MoHen协作、证据/空间边界、跨面交接、当前main代码差距矩阵及STC-02验收要求。与V1.6 HOME补全共同保留；不改变40项Mapping ID、STC批次编号、施工范围、依赖或专业授权门。更新STC-02—STC-06当前输入指针至B3 V1.7；STC-02按B3 §11.3.1及§11.4.1分别采用HOME/EXP最小来源读取路线。该版本仅同步施工依据与指针，不授权STC-02代码施工、数据库/Schema/RLS/GRANT、Runtime、部署或生产变更。
 
@@ -651,7 +651,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 - 阶段B总报告文件tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md是唯一连续更新的阶段级汇总与导航文件；当前内容版本V1.2，V1.1的Owner正式签署历史保留；B0—B5及签署后专项的结论、状态和成果指针须同步回写。
 - B0.2专属报告是Owner明确批准设立的唯一子阶段详细成果报告，承载完整核查矩阵与差异解决方案，并作为B0.3直接依据；不得另建第二份B0.2矩阵或差异台账。
-- B3唯一施工图继续使用原路径tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前内容版本V1.5；其他专项文档仅承载有独立使用/维护价值且由PLAN或总报告登记的内容；总报告必须登记其路径、版本、责任及状态。
+- B3唯一施工图继续使用原路径tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前内容版本V1.8；其他专项文档仅承载有独立使用/维护价值且由PLAN或总报告登记的内容；总报告必须登记其路径、版本、责任及状态。
 - 子阶段准出必须核验总报告同步、引用有效及结论与证据一致；缺失或冲突时不得准出。
 - PLAN仍唯一规定阶段B施工顺序、范围、准入/准出和验收；总报告及附件不得替代PLAN或改写专业合同。
 
@@ -672,13 +672,13 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 **本阶段唯一产品体验基线：**
 - PDW-00—06最终签收成果是产品体验验收依据；PDW-06 R4是屏幕级布局、视觉层级、工作面关系和交互结构基线。
 - MHKA-00—05及现行专业合同继续约束架构、数据、权限和运行方式；不得以旧代码、旧组件、正式数据为空或专业合同未写明为由缩减PDW体验。
-- B3唯一施工图为原文件路径、当前内容版本V1.6；阶段B唯一总报告为原文件路径、内容版本V1.2；40项Mapping ID和R-01—R-13保持不变。
+- B3唯一施工图为原文件路径、当前内容版本V1.8；阶段B唯一总报告为原文件路径、内容版本V1.2；40项Mapping ID和R-01—R-13保持不变。
 - 本节及B3 V1.8是本轮Stage C的唯一施工组织和工程合同入口。旧STC-00—STC-06执行结果仅是B3 V1.4授权范围的历史证据，不自动构成本轮B3 V1.8范围的准入或验收。
 
 **阶段C重新准入条件：**
 1. 阶段B专项文档修订任务完成，B3 V1.8、阶段B总报告V1.2、PLAN V1.58均已进入main。
-2. Stage C总体重新授权已由Owner 2026-12-05以MAB-STAGE-C-AUTH-02正式下达；各建设批次仍须按Owner批次启动要求取得明确授权。当前STC-00、STC-01已PASS_WITH_LIVE_HOLDS；Owner报告STC-02已在本地启动，当前main尚无完成/验收证据，状态为LOCAL_WORK_STARTED_REPORTED / COMPLETION_NOT_VERIFIED；本轮施工图补全不等于STC-02完成或验收通过。
-3. STC-00已于2026-12-05重新准入PASS（STC-00_PASS_WITH_LIVE_HOLDS），STC-01已于2026-12-05 PASS（STC-01_PASS_WITH_LIVE_HOLDS）；两者只对各自冻结输入/批次范围有效。后续STC-02按本PLAN当前输入、B3 V1.8及Owner已启动的本地施工状态继续；完成/验收仍需实证，不重复启动STC-00。
+2. Stage C总体重新授权已由Owner 2026-12-05以MAB-STAGE-C-AUTH-02正式下达；各建设批次仍须按Owner批次启动要求取得明确授权。当前STC-00、STC-01已PASS_WITH_LIVE_HOLDS；STC-02代码提交已进入main且执行方技术自检记录DEMO_PASS，但Owner尚未验收本地运行效果，部署及Owner体验签收待完成；状态为CODE_PUSHED_MAIN / DEMO_TECHNICAL_SELF_CHECK_PASS / LOCAL_UX_ACCEPTANCE_PENDING / DEPLOY_PENDING。Owner明确要求STC-02本地效果验收前暂不启动STC-03。
+3. STC-00已于2026-12-05重新准入PASS（STC-00_PASS_WITH_LIVE_HOLDS），STC-01已于2026-12-05 PASS（STC-01_PASS_WITH_LIVE_HOLDS）；两者只对各自冻结输入/批次范围有效。STC-02按本PLAN当前输入、B3 V1.8继续完成本地效果验收、部署与Owner签收；在Owner验收STC-02本地效果前，STC-03保持未启动，不重复启动STC-00。
 4. Demo/UI施工与Live服务施工必须分开记录；Demo通过不得替代Live数据、权限、Runtime和生产验收。
 5. 所有Live HOLD必须有明确依赖、责任、解除证据和禁止动作；不得由本地开发平台自行解释或解除。
 
