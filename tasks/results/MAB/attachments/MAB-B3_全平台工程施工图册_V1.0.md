@@ -1,18 +1,20 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.7**
-- 正式状态：`V1.7_HOME_EXP_CONSTRUCTION_BLUEPRINT_COMPLETE / LIVE_TECHNICAL_GATES_HOLD / STC-02_BATCH_AUTHORIZATION_REQUIRED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.57
+- 内容版本：**V1.9**
+- 正式状态：`V1.9_HOME_EXP_STUDIO_ADMIN_PERSONAL_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS / STC-04_CODE_NOT_STARTED`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.60
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
-- B3起始main HEAD：`d687e2ec743f8177b4116ea83ae2322e2d9baf0e`
+- 本轮起始main HEAD：`fb2f7a6906eb320e4d1380d783be807e795b9f86`
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
-- 本轮起始main文件Blob SHA：`9f2302c644d79124c417726b61ea0c660df5a10b`
+- 本轮起始main文件Blob SHA：`75a11a6e69177bda4deaa1b30192806fbce792dc`
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
 - 本轮修订日期：2026-12-05
 - V1.6增量：补全HOME施工依据A—F六项；不改变40项Mapping ID、STC批次范围、专业授权门或生产施工授权。
 - V1.7增量：在原§11.4内新增§11.4.1—§11.4.13，定点补全EXP设计权威/阅读路线、R4屏幕与行为基线、八类状态对象、事件/持久化/接口、MoHen协作、证据/空间边界、跨面交接、异常/响应式、当前main代码差距矩阵及STC-02验收合同；不修改生产代码/API/Schema/RLS/GRANT/Agent Runtime/部署，不改变Mapping或批次责任。
+- V1.8继承校准：main中当前Blob 75a11a6e69177bda4deaa1b30192806fbce792dc已包含Studio §11.5与Admin §11.6施工图，但文件头仍残留V1.7元数据；本版承认PLAN/权威索引已登记的V1.8为该Blob实际内容版本，并修复版本头/状态/计划指针。
+- V1.9增量：在原§11.7内新增STC-04 R4 Personal Space体验施工合同补充，覆盖PDW-05最小读取路线、当前main代码事实、五区屏幕/交互、DemoSession/Fixture/Repository/Host、Demo网络隔离、Live身份/Grant/API/Schema/RLS专业HOLD、失败恢复、施工顺序、验收矩阵及P-01/P-02/P-03/W-05差距映射；不改变40项Mapping、STC批次责任、依赖或授权门，不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署。
 - EXP核验起始main HEAD：`1cf695b02dcc62b080115e01eafa4573b19b9f8e`（代码只读核验基线；后续本轮提交仅文档变更）；PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
 
  > **V1.2状态说明（历史）：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
@@ -645,7 +647,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **Mapping/最终裁决：** W-05；`NEW_ENGINEERING + ADD`；H-14/H-15。
 - **设计来源：** R4 WATCH；WATCH规范V1.1 §4/§9.3；Personal Space规范V1.1 §8。
 - **专业合同：** SECURITY §12.2、API §10.1/§10.6、PERSISTENCE §6.1/§6.4、EXPERIENCE。
-- **当前工程事实：** WatchSession局部存在；Personal Space收藏/札记/Resume领域API与服务未证明。
+- **当前工程事实：** WatchSession仅为WATCH侧局部进度对象；Personal页面只有静态五种行为契约，没有Personal Save/Note/Resume Repository/Service/API。/api/auth/me不是个人领域API。
 - **施工处理：** 只记录用户明确收藏、主动札记、显式继续体验；复用WorkRevision引用及个人空间唯一数据合同；新增服务只能在P-02/H-09授权后接线，不复制正文/进度真源。
 - **数据/API/事件/权限：** 用户主动行为必须有明确事件/回执；观看/停留本身不等于兴趣；保存源对象typed ref和精确Revision；PersonalDataGrant默认DENY。
 - **依赖/责任：** WATCH/Personal Space Owner；依赖P-02/P-03/H-14/H-15。
@@ -659,8 +661,8 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **Mapping/最终裁决：** P-01；`NEW_ENGINEERING + ADD`；H-14。
 - **设计来源：** R4 Personal Space；Personal Space规范V1.1 §8.1—§8.5；MHKA-02 F06。
 - **专业合同：** SECURITY §12、API §10.1—§10.2、PERSISTENCE §6.1、EXPERIENCE。
-- **当前工程事实：** 当前main无正式Personal Space专属Route/聚合服务；auth/me与session/me仅提供认证/身份展示，不等于个人领域API。
-- **施工处理：** 未来可建立五个体验区域：兴趣脉络、继续体验、旅程/成长、收藏/札记、个人控制；沿R4共享父壳，不复制作品/知识库；可先定义安全空态和无私有数据的UI结构。
+- **当前工程事实：** /personal Route与登录门已存在；PersonalSpaceWorkbench.tsx已有五区Tab、静态空态、A—H说明及Personal Host adapter；personal-space.ts/personal-behavior-contract.ts只有领域常量/静态契约。未发现个人聚合Repository/Service/Live API；当前UI不等于R4完整体验。
+- **施工处理：** 保留Route、登录门、Host adapter与领域类型；按§11.7.1补齐R4五区Demo舞台和交互；不得把静态五区/空态视为已完成体验。
 - **数据/API/事件/权限：** A—H八类个人数据对象按领域聚合边界组织，不机械创建八张表；源对象只保存typed ref与精确Revision；个人数据读取默认DENY，所有读写由P-02唯一Grant语义控制。
 - **依赖/责任：** Personal Space Owner、Identity/Security、API/Persistence；依赖P-02/AUTH-01/AUTH-02及H-09/H-10/H-14。
 - **验收/回归：** 匿名只见安全登录入口；登录本人仅见本人数据；无授权Operator/其他用户拒绝；五区空态/无数据状态可观察；不生成虚假兴趣/进度；R-11。
@@ -673,7 +675,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **Mapping/最终裁决：** P-02；`HOLD + ADD`；H-09/H-10/H-14。B2将历史HOLD/DEFER性质统一为HOLD，工程动作从DEFER调整为受授权门约束的ADD。
 - **设计来源：** R4 Personal Space；Personal Space规范V1.1 §3/§8.2—§8.5；B0.11及Owner正式批准回执。
 - **专业合同：** SECURITY §12.1—§12.5（PersonalDataGrant唯一语义Owner）；API §10.1（申请/查询/撤回传输）；PERSISTENCE §6.1（物理映射）；EXPERIENCE/AGENT按需限定上下文。
-- **当前工程事实：** 未发现PersonalDataGrant/个人空间领域服务及对应生产表；10张业务表RLS关闭；explore_sessions RLS开启但无policy；EXP Operator跨Owner风险未关闭。
+- **当前工程事实：** 未发现Principal/Account映射、PersonalDataGrant/个人空间领域服务及对应生产表；2026-12-05只读审计确认无identity/personal独立Schema，9张表存在策略但RLS未启用，explore_sessions/watch_sessions开启RLS但无行策略；EXP Operator跨Owner风险未关闭。
 - **施工处理：** 未来需ADD授权服务和个人数据访问门；不创建八张表、不假定现有D01—D05 resume grant journal等价Personal Resume/PersonalDataGrant；不以auth/me/session/me冒充个人领域服务。
 - **数据/API/事件/权限：** PersonalDataGrant默认DENY，限定principal_ref、grantee_ref、data_scope、purpose、allowed_actions、consent_basis、status、期限、撤回和审计；Security拥有唯一语义，API只传操作，Persistence只绑定物理状态。Principal/Account、ProductLevel、Membership、GovernanceGrant、PersonalDataGrant各自分离；A—H按聚合边界，不机械建表。
 - **依赖/责任：** Identity/Security、Personal Space、API/Persistence、DB/RLS Owner；依赖H-09/H-10/H-14。
@@ -687,7 +689,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **Mapping/最终裁决：** P-03；`NEW_ENGINEERING + ADD`；H-14/H-15。
 - **设计来源：** R4 Personal Space；Personal Space规范V1.1 §8.2—§8.5；WATCH规范V1.1 §9.3。
 - **专业合同：** SECURITY §12.2、API §10.1、PERSISTENCE §6.1/§6.4、EXPERIENCE、AGENT。
-- **当前工程事实：** A—H为目标对象；无等价Personal Space Repository/Service/Route/表；D01—D05 resume grant journal不等价个人Resume；WatchSession不等价个人收藏/札记/兴趣。
+- **当前工程事实：** Route与页面骨架存在，但无等价Personal Space Repository/Service/Live API/表；D01—D05 resume grant journal不等价个人Resume；WatchSession不等价个人收藏/札记/兴趣。
 - **施工处理：** ADD未来个人域服务，但只记录用户主动确认/主动操作；兴趣证据、Journey、收藏/札记引用源对象typed ref和精确Revision；Resume只引用源模块Checkpoint及最小摘要，不复制作品正文/EXP Trail/Watch进度。
 - **数据/API/事件/权限：** PersonalDataGrant由SECURITY唯一拥有；默认DENY；API只传申请/查询/撤回；PERSISTENCE只负责物理绑定。观看/停留/曝光不能自动形成兴趣；候选建议须用户确认。
 - **依赖/责任：** Personal Space/WATCH/EXP Owner、Identity/Security/API/Persistence/Agent；依赖P-02及H-14/H-15。
@@ -2849,22 +2851,70 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 **禁止：** 不把八工作区导航存在等同八区体验完成；不把四个配置项等同四个Live队列；不创建第二GovernanceTask/Gate/WorkRevision/PublishedPointer/Receipt真源；不让Agent/Owner/Operator代替Reviewer或专业Gate；不把静态队列/配置清单冒充Live；不修改数据库/RLS/GRANT/Runtime/部署而不具备单独授权。
 
 
-### 11.7 Personal Space｜个人体验空间
+### 11.7.1 STC-04 Personal Space R4体验施工合同补充（V1.9）
 
-**五区域屏幕合同**
+**正式对象：** P-01 Personal Space五区体验；P-02 Principal/Account映射、PersonalDataGrant及私有数据治理；P-03兴趣确认、Resume、Journey、Save、Note；W-05个人侧收藏/札记/继续体验行为服务。C-05 WATCH↔Personal端到端连接及WATCH进度归STC-05；C-06通用Host底座归STC-01，STC-04只适配现有Host。不得把W-05理解为STC-04可改WatchGallery或watch_sessions。
 
-1. 个人概览：真实身份/账户状态、个人体验摘要、最近活动；Demo身份必须明确标记。
-2. 兴趣脉络：由用户明确确认的兴趣对象、来源证据、时间演变和关联；Agent建议只能进入候选。
-3. 继续过去的体验：精确恢复到工作面、对象、WorkRevision、章节/位置和返回锚点。
-4. 我的旅程：用户主动建立或确认的主题路线、阶段、对象和记录；不得自动把浏览停留变成个人旅程。
-5. 收藏与札记/隐私控制：保存对象、个人札记、授权范围、撤销入口和数据使用记录。
+**最小设计读取集：**
+- PDW-06 R4整合HTML：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html，Blob 0102249b419409ee6696347db81ce9527b0e9435；只核Personal Space嵌入页面、脚本、五区、布局、交互、状态和文案。
+- PDW-05正式入口：tasks/implementation/PDW/PDW-05_个人空间完整产品体验与数据架构规划正式入口_V0.1.md，Blob 13a0781652de2763830bc5fda5a5f9c67d8faddb；只读§11—§13。
+- Personal Space技术规范：tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Personal Space/PersonalSpace个人兴趣脉络与继续体验技术规范_V1.1.md，Blob 715b6381b6eb4c0c55ed24ab32928431156370ad；只读§8.1—§8.5。
+- PDW-05 R5收口：tasks/implementation/PDW/PDW-05_R5_最终交付自检与正式收口报告_V0.1.md，Blob fa5b290986f3a1bc335be2781600fbe2482ebe5b；只读§2—§7。
+- 专业合同：SECURITY_ACCESS_CONTRACT.md §12.1—§12.5；API_TOOL_CONTRACT.md §10.1及Personal Space逻辑操作组；PERSISTENCE_BINDING_CONTRACT.md §6.1；MOHEN_PRODUCT_EXPERIENCE_CONTRACT相关Personal/Host约束。
 
-**强制规则**
+**当前main源码核查基线：** HEAD fb2f7a6906eb320e4d1380d783be807e795b9f86。直接读取：
+- apps/web/app/personal/page.tsx，Blob 24782d41d65d1335d31820953c793738731a348e：Route和getSession登录门存在，未登录转/login。
+- apps/web/app/personal/PersonalSpaceWorkbench.tsx，Blob 93deafa6fd5a7ecd6856e51cf26db78bea971946：五区Tab、静态空态、A—H列表、账户展示和Personal Host adapter存在；R4主体交互未实现，且当前无条件fetch(/api/auth/me)。
+- apps/web/app/personal.css，Blob e886ddef47cca17f8c8997152498afd4a3599895：基础卡片/空态/Tab及640px断点存在；缺R4 Rail+舞台、关系图/时间线、旅程分支和完整控制面板。
+- apps/web/lib/personal-space.ts，Blob 2f8332ff5e699df886883e3310ad13527c57fb96：只有五区/A—H/服务状态静态定义，无Repository/Service。
+- apps/web/lib/personal-behavior-contract.ts，Blob 445fe53256368348ef58789551249008d7c59fda：只有五种行为类型、显式动作/精确引用/Grant默认DENY/Watch端点状态派生。
+- apps/web/app/lib/mohen/demo/demo-session.ts，Blob a7d435541a861fb3a2d215344cc01a74bdc6e44f：已有唯一mohen:demo-session:v1 sessionStorage和DemoSessionV1，当前仅含expState，没有personalState。
+- apps/web/app/lib/mohen/demo/demo-fixtures.ts，Blob da1b43c7918e936d6c8673fd95ea2c82b2af9c41：已有统一DemoActor/TypedRef/Fixture Manifest及Personal建议，没有完整Personal对象Fixture。
+- apps/web/app/components/DemoModeBanner.tsx，Blob 750107b50350c1e33687fe4ce8c0b0a10f3b474a：统一Demo标记已存在。
+- apps/web/app/api/auth/me/route.ts，Blob e9835467ec32c895a3d946ef959d8ab912f10069：只提供认证账户身份/角色，不是个人领域API。
+- tests/unit/stc04-personal-space.test.ts，Blob 412fc8f8d67d662b481fa2593f54f3928cbe9cb2；tests/unit/stc04-personal-behavior-contract.test.ts，Blob 8dff1a6c226d6f53e121242809b3163950ee7c88；tests/e2e/stc04-personal-space.spec.ts，Blob 5a7d903551303c8c3f283a3e966f42b6422c2a20：目前验证结构/静态契约/HOLD/Host，未覆盖R4完整Demo旅程。
+- 当前main树未发现apps/web/app/api/personal/**、Personal Repository/Service或Personal Schema迁移。
 
-- 兴趣、收藏、札记、旅程、观看进度必须由用户明确动作或明确确认产生。
-- 浏览停留、页面打开、Agent建议和Demo模拟不得写入真实个人数据。
-- 个人数据的主权主体是Principal，不得把账户、Principal、Project Owner和当前登录Session混为一体。
-- 当前生产库尚无personal schema；public.work_engagement只有作品聚合计数，不是个人收藏/札记真源；Personal Space当前只读取/api/auth/me。因此Live个人数据能力保持HOLD，Demo必须完整可体验。
+**R4屏幕与交互：**
+1. 桌面采用左侧Personal Rail+右侧主舞台，保留全局主导航/Footer和唯一全局MoHen；移动隐藏Rail、底部固定五区导航。320px起可用，不遮挡滚动/焦点/主要操作。
+2. 五区名称顺序固定：探索概览、兴趣脉络、继续体验、我的旅程、个人资料与控制。现有内部键可保留，但ViewModel必须映射R4语义。
+3. 概览展示用户主动表达/已确认主线、值得继续的Checkpoint、最近兴趣连接、待确认候选、进行中旅程、最近札记；候选明确标注推测/待确认，不能混入正式兴趣。
+4. 兴趣区提供聚焦关系地图/时间演变双视图、主题详情、来源证据和关联；来源区分主动表达、主动整理、合格行为证据、Agent候选。点击/停留/观看/曝光不得自动变成兴趣；候选需查看依据、确认/拒绝/隐藏，只有确认才正式化。
+5. Resume按EXP/WATCH/Studio/个人旅程筛选；每项包含源TypedRef、精确Revision、Checkpoint、焦点/章节位置、下一步、目标工作面。恢复先展示详情；新Revision并列呈现并由用户选择，禁止静默切换。目标端恢复时重新核验Owner、Principal、Revision、ACL/Membership、Grant、资格、rights和撤权。
+6. Journey支持多旅程、主干/分支、节点、阶段、Checkpoint、未解决问题；状态至少草稿/进行中/暂停/归档；支持创建/编辑/分支/接受候选/暂停/恢复/归档/重开/回顾。Agent建议不自动成为正式节点。
+7. 控制区含基本资料、兴趣管理、个人笔记与保存、墨痕授权、隐私/数据管理；Account、Principal、ProductLevel、Membership、GovernanceGrant、PersonalDataGrant、AccountStatus分离。授权按数据类别/用途/对象范围/动作/期限/受托方表达；导出/删除展示范围与保留限制。删除个人记录不得删除源EXP/Studio/WATCH/WorkRevision/治理审计。
+8. 个人札记与Studio research_collection/reading_note分离；public.work_engagement不是个人收藏；D01—D05 Resume Grant Journal不是Personal Resume；WatchSession不是个人Save/Note/Interest。
+
+**组件与Demo施工合同：**
+- 复用apps/web/app/personal/page.tsx登录门；改造PersonalSpaceWorkbench.tsx为五区编排、Demo/Live分流、ViewModel、状态/错误处理和Host适配；重构apps/web/app/personal.css为R4布局；扩展apps/web/lib/personal-space.ts和personal-behavior-contract.ts纯类型/合同，不混React/网络/DB。
+- 仅允许新增Demo专用路径（本轮只冻结职责，不创建代码）：apps/web/app/lib/personal/demo-personal-fixtures.ts、demo-personal-repository.ts、personal-view-model.ts、apps/web/app/personal/components/。组件按Overview/Interest/Resume/Journey/Control分工。
+- 复用apps/web/app/lib/mohen/demo/demo-session.ts唯一DemoSessionV1和sessionStorage键mohen:demo-session:v1；新增可选personalState，通过updateDemoSession读写。保持schemaVersion=1向后兼容；旧Session缺字段时恢复空Personal状态；坏数据只重置Personal子树。复用DEMO_FIXTURE_VERSION和单一Fixture Manifest，Demo ID使用demo:命名空间和dataMode=DEMO TypedRef。退出Demo清除Session；当前面重置只清Personal子树；sessionStorage不可用仅内存存活，不回退localStorage/IndexedDB。
+- Demo身份来自DemoActor，不映射public.users/Account/Principal/真实角色；Personal不得调用/api/auth/me、/api/personal/**、Supabase、Storage、LLM/Provider/邮件或外部服务。当前无条件fetch(/api/auth/me)是明确缺口：DEMO读取DemoActor，LIVE才允许读取认证账户展示。page.tsx的getSession登录门可保留，但不得把该Session身份映射成Demo个人数据主体。
+- Demo兴趣确认/拒绝、Resume模拟恢复、Journey、Save/Note、Grant/撤销、导出/删除预览只写统一DemoSession；持续显示“演示模式｜数据均为模拟｜不会写入真实业务”，不产生真实业务副作用。
+- LIVE无Personal API时只显示LIVE_HOLD/PERSONAL_SERVICE_NOT_CONNECTED，不展示Demo Fixture或伪造个人数据。Host复用registerWorkfaceAdapterIfAbsent/notifyWorkfaceContextChange，Context只传当前区、最小TypedRef、purpose/scope/ReturnAnchor，不传札记正文、个人档案或Grant令牌；LIVE allowedActions保持空，不伪造Runtime Receipt；不创建第二个Agent。
+
+**Live专业HOLD：**
+- B3 §13.3已有未来目标操作GET /api/personal/space、GET/POST/PATCH /api/personal/records、POST /api/personal/grants、POST /api/personal/grants/{grantId}/revoke；这些不是当前Route，本轮不得创建/修改/调用。导出/删除/分享撤回的Live API和保留策略尚无完整可施工合同，不得由前端自行命名。
+- Principal/Account映射由Identity/Security定义；PersonalDataGrant唯一语义Owner为SECURITY_ACCESS_CONTRACT §12.2，默认DENY，限定principal/grantee/data_scope/purpose/allowed_actions/consent_basis/状态/期限/撤回/审计。
+- identity.principals、identity.account_principals、personal.personal_records、personal.personal_data_grants、personal.personal_events仍是B3 §13.4目标候选，不是已落库Schema；A—H不等于八张表。当前无identity/personal独立Schema及Personal服务。2026-12-05只读审计发现9张表存在策略但RLS未启用，explore_sessions/watch_sessions开启RLS但无行策略；Live个人读写保持HOLD。
+- 不得实施Migration/DDL/RLS/GRANT/生产数据回填/Storage/Vercel/Agent个人数据读取，除非专业门逐项通过并另获Owner授权。
+
+**失败恢复与施工顺序：** Fixture不兼容只重置Personal子树；数据损坏拒绝命令；sessionStorage不可用仅内存；Resume缺TypedRef/Revision/Checkpoint/ReturnAnchor标不可恢复；源对象失效/rights/资格变化终止恢复；Grant缺失/过期/撤回/范围不符失败关闭；删除只处理个人关系。顺序为：Demo/Live分流→DemoSession/Fixture/Repository/ViewModel→R4五区舞台→交互闭环→Host ReturnAnchor→单测/E2E/网络拦截/视口键盘回归。Live后续必须等P-02/H-09/H-10/H-14/H-15及API/Persistence/DB/RLS/GRANT专业门和Owner另行授权。
+
+**验收矩阵：** R4视觉与五区完整；兴趣候选确认生命周期；Resume精确对象/修订/Checkpoint及新修订选择；Journey生命周期；Save/Note显式动作和幂等；Grant默认DENY/撤回；Demo无/api/**/Supabase/Storage/LLM/Provider/邮件请求；DemoActor与真实身份隔离；Live诚实HOLD；Host唯一/最小Context；键盘/读屏/减少动态/320px无溢出；Git diff不得触碰WATCH端点、WatchSession、C-05、Schema/RLS/GRANT/Runtime/部署。建议扩展现有两项单测和E2E，新增stc04-personal-demo-repository.test.ts、stc04-personal-view-model.test.ts。运行typecheck/build/单测/全量回归/Playwright并记录CI；未运行标NOT_RUN。
+
+| Mapping | 当前main事实 | 分类/施工动作 | 当前状态 |
+|---|---|---|---|
+| P-01路由/身份门 | /personal登录门存在；/api/auth/me仅账户展示 | 复用登录门，分流Demo/Live | 可施工 |
+| P-01五区 | 五区Tab/空态/A—H静态控制存在；R4主体交互缺失 | UI重构 | 可施工 |
+| P-01 Host | adapter注册/注销和上下文通知存在 | 复用并补最小对象/返回锚点 | 可施工；Runtime HOLD |
+| P-02 | 无Principal映射、PersonalDataGrant服务/表、Personal Live API | 不新增Live代码/DB对象 | HOLD |
+| P-03 | 无个人Repository/Service；仅静态定义/行为契约 | 新增Demo Repository和UI闭环 | Demo可施工；Live HOLD |
+| W-05 | 仅静态五种行为契约；WatchSession不是个人行为服务 | 个人侧Demo动作归STC-04；WATCH C-05归STC-05 | Live/C-05 HOLD |
+| Demo网络隔离 | PersonalWorkbench无条件请求/api/auth/me | Demo读取DemoActor，Live才取账户展示 | 必须修正 |
+| Live导出/删除 | UI有范围预览，API/保留策略未形成完整合同 | 不自行补造API | 专业HOLD |
+
+**本节准出：** Demo/UI工作达到本地开发平台直接施工深度；Live个人数据、Grant、身份映射、Schema/RLS/GRANT、Agent读取与C-05保持独立专业HOLD。施工图通过不等于STC-04代码施工授权或Owner体验签收。
 
 ### 11.8 WATCH｜策展作品世界与沉浸消费
 
