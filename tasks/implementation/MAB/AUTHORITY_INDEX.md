@@ -35,7 +35,7 @@
 | MAB-PDW-FUSION-01 | PDW有效设计要求已正式进入MHKA-02及其唯一详细体验下位合同，并按专业责任进入MHKA-03/05及EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同；PDW只保留历史来源身份；B0—B2再核验完成，B3最终准出PASS；B4已PASS；H-18仍PARTIAL/BLOCKED_REAL_DATA。 | 本轮融合报告V1.0；MHKA-02 §14—§16；体验合同V1.0；B3施工图V1.4 §10.9；阶段B总报告V1.1 §13 | B5及阶段C准入判断 |
 | MAB-B4-BATCH-01 | B4已在阶段B唯一总报告V1.1 §13完成阶段C七项任务与40项B3 Mapping映射、R-01—R-13回归矩阵、依赖/阻塞清单和阶段C交接条件；现行唯一任务编号为STC-00—STC-06；B4 PASS仅表示施工组织准出，不授权任何STC任务。 | PLAN V1.52 §7.1 B4、§7.2；阶段B总报告V1.1 §13；B3施工图V1.4 §3/§5/§6/§7.3/§9 | B5、阶段C交接 |
 | MAB-STC-NUMBERING-01 | 阶段C唯一任务编号为STC-00—STC-06：STC-00准入与基线冻结，STC-01—STC-05五个建设批次，STC-06全平台集成/回归/最终验收/Owner签收；施工准备、批次验收、缺陷修复和回归是任务内部控制环节，不另设编号。原C0—C6仅保留为阶段B历史材料旧称，不得用于当前施工。 | Owner明确决定；PLAN V1.55 §7.2；阶段B总报告V1.2 §14 | 所有阶段C任务 |
-| MAB-STC-DEPENDENCY-01 | 当前阶段C依赖按PLAN V1.55 §7.2：STC-01为共同底座；STC-01通过后STC-02（HOME/EXP）、STC-03（Studio/Admin）、STC-04（Personal）按各自依赖推进，不强制整批串行；STC-05可施工WATCH自身能力，但C-02—C-05按源端/目标端就绪连接；STC-06在本轮获准的STC-01—05批次验收后执行。C-01归STC-02，C-02—C-05归STC-05，C-06通用Host基础归STC-01并由各工作面渐进适配。保留STC-00—STC-06编号、40项Mapping和R-01—R-13，不增加阶段编号。 | PLAN V1.55 §7.2；B3 V1.5 §14—§16；MAB-STC-V15-01 | STC-00—STC-06及阶段C执行顺序/准入/准出 |
+| MAB-STC-DEPENDENCY-01 | 当前阶段C依赖按PLAN V1.56 §7.2：STC-01为共同底座；STC-01通过后STC-02（HOME/EXP）、STC-03（Studio/Admin）、STC-04（Personal）按各自依赖推进，不强制整批串行；STC-05可施工WATCH自身能力，但C-02—C-05按源端/目标端就绪连接；STC-06在本轮获准的STC-01—05批次验收后执行。C-01归STC-02，C-02—C-05归STC-05，C-06通用Host基础归STC-01并由各工作面渐进适配。保留STC-00—STC-06编号、40项Mapping和R-01—R-13，不增加阶段编号。 | PLAN V1.56 §7.2；B3 V1.6 §14—§16；MAB-STC-V16-01 | STC-00—STC-06及阶段C执行顺序/准入/准出 |
 | MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
 | MAB-STC-READINESS-AUDIT-01 | 阶段C启动准入专项审查报告V1.0的NOT_READY是其成文时历史结论（当时B5未签署、阶段C未授权）；随后阶段B V1.1已由Owner签署，旧范围STC-00—STC-06已执行并部署。该报告不能作为B3 V1.5新范围的准入依据；当前新范围以MAB-STC-REENTRY-01、PLAN V1.55 §7.2及B3 V1.5为准。 | `tasks/results/MAB/墨痕_MAB阶段C启动准入与STC施工计划合理性专项审查报告_V1.0.md` §0、§2—§8；PLAN V1.55 §7.2；阶段B总报告V1.2 §14 | 新范围STC-00重新准入 |
 | MAB-STAGE-C-AUTH-01 | Owner于2026-12-04正式授权STC-00准入核验；随后另有MAB-STC-01-AUTH-01和MAB-STC-02-06-AUTH-01授权STC-01—STC-06。以上旧授权均限定B3 V1.4范围，旧批次已执行、CI成功并部署生产，Owner体验签收待完成；不覆盖B3 V1.5新范围。 | progress.md 2026-12-04阶段C授权回执；CURRENT.md；PLAN V1.54 §7.2 STC-00 | STC-00准入及所有后续阶段C任务 |
@@ -43,12 +43,14 @@
 | MAB-STC-02-06-AUTH-01 | Owner于2026-12-04正式授权STC-02—STC-06全部剩余批次（独立批次授权、一次下达）。授权范围=按PLAN V1.54 §7.2 STC-02—STC-06定义及冻结B3施工图V1.4实施、批次验收与阶段C最终验收：STC-02 HOME/EXP（G-02、H-01、H-02、X-01—X-04、C-01）；STC-03 Studio/Admin（S-01—S-04、A-01—A-04、M5-01、M5-03）；STC-04 Personal Space（P-01—P-03、W-05）；STC-05 WATCH（W-01—W-04、C-02—C-05）；STC-06全平台集成、R-01—R-13回归、最终验收与Owner签收。执行顺序按PLAN §7.2依赖规则：STC-02/03/04按自身依赖推进、不强制串行；STC-05真实消费依赖STC-03合法发布链、C-02—C-05逐端点核验；STC-06在STC-01—STC-05批次验收后执行。批次内条件门继续有效：真实Agent Runtime事件接线按P1-02（H-07/H-11）专业授权门分段；涉表RLS/GRANT变更按P1-01逐表门；生产DB/Storage/RLS/部署、生产数据迁移与付费模型调用不随本授权自动获准；H-03—H-05未关闭时WATCH进度正向路径保持HOLD；W-04 rights/Storage未满足保持HOLD；H-18高级空间能力仍受真实来源/专业证据门约束；STC-06 Owner签收须Owner在真实运行产品上最终体验。该授权仅覆盖B3 V1.4旧范围，STC-02—STC-06旧批次已执行；不授权B3 V1.5新范围。 | progress.md 2026-12-04 STC-02—STC-06授权回执；CURRENT.md；PLAN V1.54 §7.2 STC-02—STC-06 | STC-02—STC-06及阶段C最终验收 |
 | MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §3；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B0—B3 |
 
-| MAB-PDW-RETRANSLATION-01 | Owner于2026-12-05明确授权本专项：PDW-00—06最终签收成果作为产品体验验收依据，PDW-06 R4作为屏幕级布局/视觉/交互基线；技术转译、架构一致性、API/Schema/RLS/GRANT/Agent Runtime和工程可实现性由执行方承担。该授权不修改PDW原型或MHKA-00—05，不授权生产代码、数据库、权限、部署或Stage C施工。 | Owner本轮正式任务授权；B3 V1.5 §11—§16；阶段B总报告V1.2 §14 | 本专项及Owner后续明确授权的修订STC范围 |
+| MAB-PDW-RETRANSLATION-01 | Owner于2026-12-05明确授权本专项：PDW-00—06最终签收成果作为产品体验验收依据，PDW-06 R4作为屏幕级布局/视觉/交互基线；技术转译、架构一致性、API/Schema/RLS/GRANT/Agent Runtime和工程可实现性由执行方承担。该授权不修改PDW原型或MHKA-00—05，不授权生产代码、数据库、权限、部署或Stage C施工。 | Owner本轮正式任务授权；B3 V1.5 §11—§16及V1.6 §11.3.1—§11.3.7；阶段B总报告V1.2 §14 | 本专项及Owner后续明确授权的修订STC范围 |
 | MAB-B3-V15-01 | B3唯一施工图原路径不变，当前内容版本V1.5；V1.4 PASS保留为历史结论，V1.5 §11—§16是当前屏幕级/技术施工合同，旧§4“非权威合同”说明由§13实施合同补足。 | B3 V1.5 §4、§11—§16；PLAN V1.55 §7.2 | 新Stage C准入与施工 |
+| MAB-B3-V16-01 | B3唯一施工图原路径与文档ID不变，当前内容版本V1.6；在V1.5基础上仅新增HOME施工依据A—F六项合同（§11.3.1—§11.3.7），不改变40项Mapping ID、STC批次责任/依赖或专业授权门。 | B3 V1.6 §11.3.1—§11.3.7；PLAN V1.56 §7.2 | STC-02 HOME施工与后续全平台验收 |
+| MAB-HOME-BLUEPRINT-01 | HOME施工执行方可直接以B3 V1.6 §11.2、§11.3.1—§11.3.7、§12、§13及G-02/H-01/H-02/C-01为施工合同；设计源核对路线按§11.3.1最小读取R4、PDW-01 §23.2—§24.6/§27、PDW-00 §9.2—§9.6。六项补全覆盖设计权威、视觉、交互、27项Fixture/Live隔离、组件工程映射、STC-02边界及验收；不授权STC-02施工。 | B3 V1.6 §11.3.1—§11.3.7；R4 Blob SHA 0102249b419409ee6696347db81ce9527b0e9435；PDW-01 Blob SHA 5e9fc3d0cf07734751d689bb90d54283a62da588；HOME V0.3 Blob SHA 77738a04b25a8364194adddf17a571eaefe88ce3；PDW-00 Blob SHA 07b72d3ec958c2b569450212c8c51a65f88c142d | STC-02及HOME独立技术审查 |
 | MAB-PROD-DB-AUDIT-01 | 2026-12-05 Supabase只读审计：9张表策略存在但RLS未启用；public.explore_sessions和public.watch_sessions RLS开启但无行策略；watch_sessions缺Owner/Revision；当前无personal/governance/experience独立Schema；20个mutable search_path函数及12组重复宽松策略告警。仅为只读证据，不授权数据库修改。 | Supabase项目fwrhxddcpkibsnmddcfl只读Schema/Policy/GRANT/Issue核验；B3 V1.5 §13.4—§13.5；阶段B总报告V1.2 §14.5 | STC-00及STC-01—05对应安全/数据任务 |
 | MAB-STC-V15-01 | PLAN V1.55 §7.2是STC-00—STC-06当前唯一任务合同；保留原编号、40项Mapping ID和R-01—R-13，重新明确每批输入、工作范围、M5资产、UI替换、API/Schema/权限、Demo/Live验收、回归和准出。V1.54及更早任务分配保留为历史，不作为V1.5新范围执行依据。 | PLAN V1.55 §7.2；B3 V1.5 §16；阶段B总报告V1.2 §14 | Owner新授权后的Stage C施工 |
 | MAB-STC-REENTRY-01 | 2026-12-04对STC-00—STC-06的Owner授权仅覆盖B3 V1.4和当时范围；不自动扩展到B3 V1.5。2026-12-05本任务只授权阶段B文档修订；修订后Stage C新范围仍NOT_AUTHORIZED，必须由Owner另行授权。 | Owner本轮正式任务授权；PLAN V1.55 §7.2；B3 V1.5 §15—§16；阶段B总报告V1.2 §14.8 | 新STC-00及STC-01—STC-06 |
-| MAB-STAGE-C-AUTH-02 | Owner于2026-12-05正式下达《MAB Stage C 正式施工指令》：基于B3 V1.5与PLAN V1.55重新启动阶段C，先执行STC-00，通过后严格按PLAN V1.55推进STC-01—06；所有提交必须推送GitHub main。权限边界：本授权不等于Live生产权限、数据库修改权限、Vercel部署权限或付费服务调用权限自动获批；数据库Migration、生产Schema、RLS/GRANT、Storage、Vercel配置、生产部署、付费模型调用必须逐项核对对应授权条件。验收分层：DEMO_PASS/LIVE_PASS/CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF不得相互替代；Owner最终签收必须建立在真实运行产品上。本授权取代MAB-STC-REENTRY-01中"新范围NOT_AUTHORIZED"的状态，但旧B3 V1.4范围授权（MAB-STAGE-C-AUTH-01等）的效力边界不变。 | Owner 2026-12-05正式施工指令原文；PLAN V1.55 §7.2；B3 V1.5 §15—§16 | STC-00—STC-06全部任务 |
+| MAB-STAGE-C-AUTH-02 | Owner于2026-12-05正式下达《MAB Stage C 正式施工指令》：基于B3 V1.5与PLAN V1.55重新启动阶段C，先执行STC-00，通过后严格按PLAN V1.55推进STC-01—06；所有提交必须推送GitHub main。权限边界：本授权不等于Live生产权限、数据库修改权限、Vercel部署权限或付费服务调用权限自动获批；数据库Migration、生产Schema、RLS/GRANT、Storage、Vercel配置、生产部署、付费模型调用必须逐项核对对应授权条件。验收分层：DEMO_PASS/LIVE_PASS/CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF不得相互替代；Owner最终签收必须建立在真实运行产品上。B3 V1.6/PLAN V1.56是后续施工依据文档补充，不扩大本授权；本授权取代MAB-STC-REENTRY-01中"新范围NOT_AUTHORIZED"的状态，但旧B3 V1.4范围授权（MAB-STAGE-C-AUTH-01等）的效力边界不变。 | Owner 2026-12-05正式施工指令原文；PLAN V1.55 §7.2；B3 V1.5 §15—§16 | STC-00—STC-06全部任务 |
 | MAB-STC-00-V15-01 | STC-00重新准入于2026-12-05判定PASS（STC-00_PASS_WITH_LIVE_HOLDS）：PLAN V1.55 §7.2 STC-00第7条四项准出条件全部满足；施工输入Blob冻结见STC-00报告§2；40项Mapping整改基线冻结为25 PARTIAL/12 FAIL/3 HOLD/0 PASS，处置A=17/B=13/C=8/共享=2；登记D-01—D-06（需Owner决策）与E-01—E-08（继续HOLD，含m1 HTTP红灯run 47375439520、生产HTTP/浏览器NOT_VERIFIED）。允许进入STC-01；Live RLS/GRANT、Personal/WATCH Schema、Runtime接线等HOLD门不因本判定解除。 | `tasks/results/MAB/墨痕_STC-00_StageC重新准入与基线冻结报告_20261205_V1.0.md`；PLAN V1.55 §7.2 STC-00；B3 V1.5 §14 | STC-01—STC-06及40项Mapping整改 |
 | MAB-STC-01-V15-01 | STC-01于2026-12-05判定PASS（STC-01_PASS_WITH_LIVE_HOLDS）：PLAN V1.55 §7.2 STC-01第10条准出条件全部满足。全局底座=唯一统一状态宿主（静态悬浮宿主已替换）+六工作面V2适配合同（getContext/getAllowedActions/getReturnAnchor/subscribeTaskState）+全局AppShell按R4重组；Demo运行底座=进入/退出/重置、确定性模拟任务状态机、Receipt/结果返回（全程simulated标记）、sessionStorage持久化与网络隔离守卫（Demo零/api/**调用）；Live段=Host只呈现QUIET+诚实HOLD态（E-04/P1-02）。API/Schema/RLS/GRANT/Storage/Vercel/部署/付费模型零变更；不创建第二Agent/Runtime/ExecutionReceipt。40项全局计数维持25/12/3/0至STC-06统一复核；本批7项分段状态见报告§3。 | `tasks/results/MAB/墨痕_STC-01_全局体验底座唯一MoHenHost与Demo运行底座交付报告_20261205_V1.0.md`；PLAN V1.55 §7.2 STC-01；B3 V1.5 §11.2/§12/§13.1—§13.3/§13.6/§13.9；PDW-06 R4 | STC-02—STC-05及C-06渐进适配 |
 
@@ -165,22 +167,22 @@
 - 体验下位合同 cb096f2affd53a99f8ce0c07334acae794c9638e；DATA b6ecd2cd57b3add5bf08e876c03ac79b50330595；EXPERIENCE 9d001366ffaf8a262abc7883cc5885e0e15bc495；API f21fdd2c134726bda7adfae4b25fd6a183438942；SECURITY 98839d2246689c31f6afcf36870119ff75db1802；PERSISTENCE ba9b1ef96a94f10086bb63821dce52d900ac598b；AGENT 55acae846b894bedd1337c51e7bf698f04bb3610；AGENT_PRO 1d7a3fdb46302a3c6607bc47ced424a6c1f347e3；KALC ea96bd0c5519e2f2dd0470f67daf841489ea44d7；H1/H2/H3 2f92da3bbdce5ae98fdd53980eb719e1bca25afb。
 - 本轮B5结果及Owner签署：阶段B总报告V1.1已完成B5自检并由Owner于2026-12-04正式签署；当前内容版本V1.2，V1.1签署历史保留。B5签署时阶段C尚未授权；Owner随后于2026-12-04授权并完成B3 V1.4旧范围STC-00—STC-06。当前B3 V1.5新范围未授权，须按MAB-STC-REENTRY-01另行授权。B5启动时输入SHA仅作历史快照。
 
-## 6. 阶段C输入路线（旧范围历史执行记录；V1.5新范围未授权）
+## 6. Stage C输入路线（当前B3 V1.6 / PLAN V1.56；逐批授权）
 
-- 当前准入审查：`tasks/results/MAB/墨痕_MAB阶段C启动准入与STC施工计划合理性专项审查报告_V1.0.md`，当前结论NOT_READY。它是审查证据，不替代PLAN、Owner签署或授权。
-- 阶段C各STC任务启动前，完整读取PLAN §7.2及当前STC任务条款、B5签署版阶段B总报告、最终B3施工图册、B4批次/依赖/回归标准、对应专业合同和本轮授权范围。旧阶段C批次归属、连接责任和依赖曾以PLAN V1.54 §7.2为准；当前V1.5新范围以PLAN V1.55 §7.2、B3 V1.5和阶段B总报告V1.2为准；阶段B总报告V1.1 §13.2—§13.5及V1.54旧批次分配保留为历史，不得覆盖V1.55。
-- 只读取本轮授权批次对应的Mapping、代码、测试、数据、权限和环境证据；不因进入阶段C而默认全量施工。
-- 阶段B已完成Owner签署；但未获得Owner独立阶段C授权、施工图/基线无法锁定或STC-00准入条件未满足时，阶段C仍保持NOT_AUTHORIZED，不得启动。
-- **当前状态（2026-12-05）：** 2026-12-04 Owner授权的旧范围STC-00—STC-06已执行、CI成功并部署；Owner真实体验签收仍待完成。该授权只覆盖B3 V1.4旧范围，不自动扩展至B3 V1.5。新Stage C范围当前NOT_AUTHORIZED；须按MAB-STC-REENTRY-01由Owner另行授权后，重新执行STC-00准入。
+- **当前正式授权：** MAB-STAGE-C-AUTH-02（Owner 2026-12-05正式Stage C重新启动指令）有效；旧B3 V1.4批次的执行/CI/部署结果仅作历史证据，不得代替V1.5/V1.6新范围验收。
+- **当前真实状态：** STC-00重新准入PASS，STC-01全局底座PASS_WITH_LIVE_HOLDS；STC-02为下一任务，但仍须按CURRENT及Owner批次授权要求取得STC-02明确启动授权后方可施工。Stage C总体重新授权不等于所有批次自动开工，也不扩大Live数据库、RLS/GRANT、Storage、Runtime、部署或付费服务权限。
+- **唯一施工依据：** PLAN V1.56 §7.2；B3唯一施工图V1.6；阶段B总报告V1.2；本轮任务对应的Owner授权、Mapping、专业合同和真实工程证据。旧PLAN V1.54/V1.55与B3 V1.4/V1.5仅在对应历史批次/决策形成记录中保留原身份。
+- **STC-02 HOME读取路线：** B3 V1.6 §11.3.1—§11.3.7、§11.4、§11.9、§12.3、§13.1—§13.4及§14的G-02/H-01/H-02/C-01；HOME设计源仅按B3 §11.3.1读取PDW-01 §23.2—§24.6/§27、PDW-00 §9.2—§9.6及R4完整实体。不得重读无关PDW历史，不得以旧代码注释或旧原型代替施工图。
+- **其他STC批次：** 只读取PLAN V1.56对应STC完整条款、B3 V1.6相应工作面/Mapping章节、对应PDW最终签收源及专业合同；按Mapping读取当前main代码、调用链、测试和适用运行证据。
+- **历史审查报告：** tasks/results/MAB/墨痕_MAB阶段C启动准入与STC施工计划合理性专项审查报告_V1.0.md的NOT_READY是成文时历史结论；不覆盖Owner随后MAB-STAGE-C-AUTH-02，也不替代当前STC-02批次授权。
+- **授权边界：** 生产DB/Schema/Migration、RLS/GRANT、Storage、Vercel配置/生产部署、付费模型和真实Agent Runtime接线，均须逐项满足专业Owner/PLAN授权门；不得由B3施工图、STC-00或STC-01 PASS推定获得。
 
+### 6.1｜阶段C批次重排决策（历史来源：MAB-STC-BATCH-REALIGN-01）
 
-### 6.1｜阶段C批次重排决策（MAB-STC-BATCH-REALIGN-01）
-
-- **历史权威来源：** Owner于2026-12-04授权旧范围阶段C施工计划定点修订，历史规则见PLAN V1.54 §7.2；当前新范围唯一执行规则见PLAN V1.55 §7.2（MAB-STC-V15-01）。
-- **批次主归属：** STC-01全局底座/Host/C-06；STC-02 HOME/EXP及C-01；STC-03 Studio/Admin；STC-04 Personal Space及W-05个人行为服务；STC-05 WATCH及C-02—C-05；STC-06唯一全平台集成验收。
-- **编号语义：** C-01—C-05为跨工作面连接Mapping；C-06为全局Host与工作面适配Mapping。均为B3稳定Mapping ID，不是STC任务编号。
-- **历史边界：** 阶段B总报告V1.1 §13.2—§13.5不追溯修改；其批次分配与旧串行依赖图仅作B4形成时历史记录。阶段C后续施工唯一依PLAN V1.54。
-- **保持不变：** 40项Mapping ID、R-01—R-13测试主题/标准、B3施工图V1.4、阶段B签署状态、HOLD/PARTIAL/DEFER状态及阶段C独立授权门。
+- **历史权威来源：** Owner于2026-12-04授权旧范围阶段C施工计划定点修订；历史分配见PLAN V1.54 §7.2。当前任务合同以PLAN V1.56 §7.2及B3 V1.6为准。
+- **当前批次主归属：** STC-01全局底座/Host/C-06；STC-02 HOME/EXP及C-01；STC-03 Studio/Admin；STC-04 Personal Space及W-05个人行为服务；STC-05 WATCH及C-02—C-05；STC-06唯一全平台集成验收。
+- **编号语义：** C-01—C-05为跨工作面连接Mapping；C-06为全局Host与工作面适配Mapping；均为B3稳定Mapping ID，不是STC任务编号。
+- **保持不变：** 40项Mapping ID、R-01—R-13测试主题/标准、STC-00—STC-06编号及现行专业授权门。V1.6仅补充HOME施工依据，不改变批次责任/依赖/准入/准出。
 - **适用任务：** 所有STC-00—STC-06准入、施工、批次验收、回归和阶段C交接。
 
 ## 7. 历史文件效力登记
