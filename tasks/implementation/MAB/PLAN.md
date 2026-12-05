@@ -733,7 +733,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 1. **输入/权威：** B3 V1.5 §11.2、§12、§13.1—§13.3、§13.6、§13.9；PDW-00、PDW-06 R4；MHKA-02/04/05；EXPERIENCE_CONTRACT、AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、SECURITY_ACCESS_CONTRACT。
 2. **工程范围：** 全局AppShell、导航、账户入口、移动导航、页尾、Token/共享组件；唯一MoHenHost；ContextEnvelope/TaskReceipt/ExecutionReceipt/Checkpoint适配；全局DemoSessionProvider、ModeBanner、Demo路由和网络隔离守卫；通用SurfaceAdapter注册。
 3. **保留资产：** 当前layout、GlobalNav、GlobalFooter、MobileNav、design tokens、MohenHost/host-context/adapter-contract、packages/agent-runtime、packages/experience-engine、packages/data-access、M5执行/回执Repository。先评估再改造，不重建同义Runtime。
-4. **必须替换/改造：** 静态悬浮宿主改为统一状态宿主；清除各工作面第二套常驻Agent UI；Adapter从声明式布尔值升级为带getContext/getAllowedActions/getReturnAnchor/subscribeTaskState的适配合同；Host必须能呈现真实状态或明确HOLD。
+4. **必须替换/改造：** 静态悬浮宿主改为统一状态宿主，并支持并列(docked)/浮动(overlay)双呈现模式（桌面端 EXP/Studio/WATCH 并列侧栏让位、HOME/Admin/Personal 低干扰浮层、窄屏自动降级、宽度可调 320—520px）；清除各工作面第二套常驻Agent UI；Adapter从声明式布尔值升级为带getContext/getAllowedActions/getReturnAnchor/subscribeTaskState的适配合同；Host必须能呈现真实状态或明确HOLD。
 5. **API/数据/权限依赖：** 使用B3 §13.1—§13.3公共类型和错误合同；Live请求服务端派生Actor；使用受控M5 Runtime接线；Demo使用单一Fixture graph和sessionStorage，不访问Live API/DB/Provider。
 6. **Demo验收：** 能进入/退出/重置Demo；全局MoHen能展示建议、确认、模拟任务、Receipt、结果返回；页面导航后同一Demo任务和上下文不丢失；网络拦截证明无Live调用。
 7. **Live验收：** Host只有在真实Runtime事件、TaskReceipt和权限接线通过后才可显示RUNNING/COMPLETED；仅静态组件或Adapter注册不能通过。
