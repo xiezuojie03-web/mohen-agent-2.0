@@ -2648,4 +2648,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **验证深度声明：** 浏览器级DOM/交互/网络守卫验证完成；未做真实账户登录、多视口/移动端、键盘/读屏及Owner独立UX体验（NOT_VERIFIED）。Owner最终UX签收仍属STC-06，不因本次部署自动获得。
 - **未解决问题：** E-07（MAB M1 isolated HTTP红灯）维持移交维护批次，本次部署不改变其状态；STC-02待Owner批次授权。
 - **边界遵守：** 未改数据库/Migration/RLS/GRANT/Storage/Vercel配置/付费模型；未开始STC-02；未触碰.vercel/本地凭据文件；未新建分支/PR。
-- **提交回执（推送后回写）：** 占位——见本回执结尾推送记录。
+- **提交回执（推送后回写，2026-12-05）：** 本回执与CURRENT同步提交 `2fecf900` 并推送main fast-forward成功（`439e7d80..2fecf900`，推送前重核origin/main=`439e7d80`无并发写入）；推送后CI回读：ci.yml run 2717（47498615437 @ 2fecf900）SUCCESS（1m23s）。生产验证脚本/截图存本地`test-results/prod-verify/`（gitignored，未提交）。
