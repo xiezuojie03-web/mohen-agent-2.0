@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.58
+版本：V1.59
 
 本版更新（V1.59 / 2026-12-05）：依据Owner授权完成STC-03（Studio/Admin）页面基线核查、工程差距识别、施工图定点补全及独立技术审查；B3唯一施工图更新为内容版本V1.8，在原§11.5—§11.6下新增Studio §11.5.1—§11.5.10、Admin §11.6.1—§11.6.12，固定R4/PDW-02/PDW-04/PDW-00最小读取路线、当前main代码Blob、页面/组件/状态/交互/对象/Revision/CAS/队列/权限/MoHen/Demo-Live/异常/响应式/跨面责任、工程差距矩阵和验收合同；纠正旧九入口/四阶段等历史代码描述。仅同步施工依据与权威指针，不改变40项Mapping ID、STC编号、批次责任、依赖、准入/准出或Owner/专业授权门；不授权STC-03生产代码、API、Schema/RLS/GRANT、Runtime、Storage、Vercel或部署施工。STC-02代码施工提交序列已进入main，执行方技术自检记录DEMO_PASS；但Owner尚未验收本地运行效果，部署与Owner体验签收均待完成。当前状态为CODE_PUSHED_MAIN / DEMO_TECHNICAL_SELF_CHECK_PASS / LOCAL_UX_ACCEPTANCE_PENDING / DEPLOY_PENDING。Owner明确要求在STC-02本地效果验收前暂不启动STC-03；该等待是当前执行安排，不改变STC-03的技术依赖、Mapping或专业授权门。
 
