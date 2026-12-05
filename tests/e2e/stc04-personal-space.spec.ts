@@ -93,9 +93,11 @@ test("C-06 personal registers on the global host and unregisters on leave", asyn
   await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 1/6");
   await expect(page.locator(".mohen-host__adapters")).toContainText("个人空间 Personal Space");
   await expect(page.locator(".mohen-host__adapters")).toContainText("尚未接线");
-  // 收起面板后离开个人空间：adapter 随页面卸载注销，首页宿主回到 0/6。
-  await page.locator(".mohen-host__ctrl", { hasText: "收起" }).click();
+  // 收起面板后离开个人空间：adapter 随页面卸载注销，首页注册自己的 HOME adapter（1/6）。
+  await page.getByRole("button", { name: "收起面板" }).click();
   await page.goto("/");
   await page.locator(".mohen-host__seal").click();
-  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 0/6");
+  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 1/6");
+  await expect(page.locator(".mohen-host__adapters")).toContainText("首页 HOME");
+  await expect(page.locator(".mohen-host__adapters")).not.toContainText("个人空间 Personal Space");
 });

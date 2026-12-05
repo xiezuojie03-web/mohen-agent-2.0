@@ -94,10 +94,13 @@ test("C-06 watch registers on the global host (1/6) and unregisters on leave", a
   await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 1/6");
   await expect(page.locator(".mohen-host__adapters")).toContainText("观看 WATCH");
   await expect(page.locator(".mohen-host__adapters")).toContainText("尚未接线");
-  await page.locator(".mohen-host__ctrl", { hasText: "收起" }).click();
+  await page.getByRole("button", { name: "收起面板" }).click();
   await page.goto("/");
   await page.locator(".mohen-host__seal").click();
-  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 0/6");
+  // WATCH adapter 随页面卸载注销；首页注册自己的 HOME adapter（1/6）。
+  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 1/6");
+  await expect(page.locator(".mohen-host__adapters")).toContainText("首页 HOME");
+  await expect(page.locator(".mohen-host__adapters")).not.toContainText("观看 WATCH");
 });
 
 test("C-02 HOME watch card shows honest curated works preview", async ({ page }) => {

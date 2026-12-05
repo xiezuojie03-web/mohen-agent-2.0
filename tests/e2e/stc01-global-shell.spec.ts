@@ -43,7 +43,7 @@ test.describe("STC-01 global shell", () => {
     await expect(searchBtn).toBeFocused();
   });
 
-  test("MohenHost stays honest: disconnected, zero adapters, no mohen API calls", async ({ page }) => {
+  test("MohenHost stays honest: disconnected, context adapter registered, no mohen API calls", async ({ page }) => {
     const mohenCalls: string[] = [];
     page.on("request", (request) => {
       if (request.url().includes("/api/mohen")) mohenCalls.push(request.url());
@@ -55,8 +55,12 @@ test.describe("STC-01 global shell", () => {
     await seal.click();
     const panel = page.getByRole("dialog", { name: "墨痕助手面板" });
     await expect(panel).toBeVisible();
+    // 未接入 Live Runtime 的诚实态：绝不显示 RUNNING/COMPLETED。
     await expect(panel).toContainText("未接入");
-    await expect(panel).toContainText("已注册工作面 0/6");
+    await expect(panel).toContainText("已注册工作面 1/6");
+    await expect(panel).toContainText("首页 HOME · 情境适配器已注册，事件尚未接线");
+    await expect(panel).toContainText("真实 Agent Runtime 事件接线尚未获得专业授权");
+    await expect(panel).not.toContainText("COMPLETED");
     await expect(seal).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
