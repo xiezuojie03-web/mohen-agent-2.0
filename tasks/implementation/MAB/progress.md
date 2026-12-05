@@ -2866,3 +2866,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **本次只修改文档/状态指针：** PLAN、CURRENT、AGENTS、AUTHORITY_INDEX及本progress回执；未修改生产代码/API/DB/Schema/Migration/RLS/GRANT/Storage/Runtime/Vercel/部署；未启动STC-03。
 - **本次最终权威Blob SHA（progress本文件除外）：** B3 V1.8 `75a11a6e69177bda4deaa1b30192806fbce792dc`；PLAN V1.59 `f639e674a0db596e9ef307fb8370eb05cd6c7fd2`；CURRENT `ad21ca38d6e4e74fca8cce104d9f39bc3e6a2887`；AGENTS `911ff55c77a13d410b33e89a6d88b51f2b012074`；AUTHORITY_INDEX `4bd02cdeef60a1c235b680f67dd4fea780bdc8e8`。
 - **本次文档回写提交：** `3103389aea8aadb855566b1b36444cc294f0517b`；GitHub Actions CI Run `#2786`（run ID `47526343139`）已 `completed / success`。本条更新前progress Blob SHA：`d29aa5d203a0d2aa5ef3dfccde379f90ea57e2eb`。
+
+---
+
+## MAB-STC-02-SKELETON-01｜按R4原型基线补齐HOME/EXP页面骨架（2026-12-05）
+
+- **Owner指令：** Owner明确目标为“按照R4原型基线实现页面骨架，如果图纸有问题就改图纸，图纸没问题就按图施工”，并要求从顶部全局导航往下逐层核对；同时指出HOME/EXP都应是完整宽度、只有上下关系，墨痕默认是浮在页面上的圆圈图案。
+- **图纸判定：** R4原文件`tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`中`#curatedFace`与`#expWorkspace`DOM骨架清晰，且与B3 V1.8 §11.3.2（HOME连续横向轨道、多尺度卡片、六视角+漫游全部、浮层）和§11.4.2（EXP单一主舞台、不可降级、禁止三栏/四Tab、墨痕浮动、证据抽屉按需）一致；判定图纸自洽，无需改图，按图施工。
+- **HOME施工：** `HomeDiscoveryStage.tsx`按R4 curatedFace补齐`curated-intro`策展身份、`group-identity`组别数字、`viewport+track`全宽横向轨道、`nav-rail`播放/前后、`groupdock`七视角、`near-panel`聚焦浮层；轨道容器常驻，Live/Demo空态只在`track`内容区显示。卡片改为R4 `story>thumb/artchar+paper`结构，保留27项Fixture身份/S1-S3资格状态/来源限制和原e2e选择器。`five-ui.css`追加作用域限定`.r4-curated`的骨架样式，不污染共享Token。
+- **EXP施工：** `ExplorePresentation.tsx`按R4 expWorkspace补齐`topline`/`workarea`/`stage-head`/`stage-content`/`stage-foot`/`evidence-drawer`；`ExploreWorkbench.tsx`让Live空态也走`ExplorePresentation`，骨架常驻、只在动态舞台内容区显示“知识库暂无已发布成果”。墨痕继续由根布局唯一`MohenHost`浮动圆圈承载，不在EXP重复实现。`explore.css`追加作用域限定`.r4-exp`的骨架样式。
+- **数据/权限边界：** 本轮只改页面骨架的JSX/CSS；未修改DemoSession、Demo/Live分流数据逻辑、27项HOME Fixture、4项EXP Fixture、G5读模型、API、生产DB/Schema/RLS/GRANT/Storage/Runtime/Vercel配置；未部署、未alias/promote、未启动STC-03。
+- **验证：**
+  - `pnpm --filter @mohen/web typecheck`：PASS（改动后复跑）。
+  - `pnpm build`：PASS（改动后重新构建生产产物）。
+  - `pnpm exec playwright test tests/e2e/stc02-home-discovery.spec.ts tests/e2e/stc02-exp-origin-context.spec.ts tests/e2e/stc06-integration-journeys.spec.ts`：17 passed / 2 failed。
+  - 2项失败已在临时恢复HEAD代码后复跑同样失败，证明为既有问题而非本轮引入：`stc02-exp-origin-context.spec.ts:14`（`return=objects-life`时既有代码解析出“器物与生活”视角，测试期望“来自首页发现舞台”）与`stc06-integration-journeys.spec.ts:136`（`/`既有HOME适配器注册导致`1/6`，测试期望`0/6`）。本轮未修改这两处既有逻辑。
+  - 浏览器渲染核验（本地`next start`，1440×900）：HOME `.r4-curated/.r4-curated-intro/.r4-group-identity/.r4-viewport/.r4-track/.r4-groupdock/.r4-nav-rail/.mo-discovery__empty`均为1，舞台宽度1440；EXP `.r4-exp/.r4-exp-topline/.r4-exp-workarea/.r4-exp-stage/.r4-exp-stage-head/.r4-exp-stage-content/.r4-exp-dynamic-stage/.r4-exp-stage-foot`均为1，舞台宽度1388，证据抽屉默认关闭，两侧墨痕圆圈均为1。截图见`.mohen/skeleton-home.png`与`.mohen/skeleton-exp.png`（辅助证据，不作为验收Pass本身）。
+- **状态分层：** 本轮为STC-02骨架修复的代码施工与本地构建/浏览器结构核验通过；Owner体验签收`OWNER_UX_SIGNOFF`保持未通过，生产部署与Owner验收地址复验待Owner确认；不得把typecheck/build/e2e结构核验写成Owner视觉验收 PASS。

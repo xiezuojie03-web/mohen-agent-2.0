@@ -2,10 +2,13 @@
 
 import { useState, type ReactNode } from "react";
 
-// 单一探索主舞台（B3 V1.7 §11.4.2）：不再使用固定三栏/四 Tab。
-// - 主舞台（stage）居中，承载 Focus 头、动态表面、候选与路径导航；
-// - 探索路径（narrative）为可折叠左栏，默认收起；
-// - 证据抽屉（evidence）由工作台按聚焦对象控制，默认关闭（绑定当前 Focus）。
+// R4 expWorkspace 骨架（B3 V1.8 §11.4.2）：单一探索主舞台 + 按需辅助组件 + 全局MoHen宿主。
+// - topline：探索现场身份、起点状态、返回来处；
+// - stage-head：当前 Focus 头与依据入口（随 Focus 变化）；
+// - stage-content：动态 Surface（由工作台按当前焦点装配，空态也停在舞台内）；
+// - stage-foot：轻量路径导航（上一步/路径/回到起点/分支）；
+// - evidence-drawer：按需右侧抽屉，默认关闭；
+// - 墨痕由全局 MohenHost 浮动圆圈承载，不在此重复实现。
 export default function ExplorePresentation({
   narrative,
   stage,
@@ -22,7 +25,7 @@ export default function ExplorePresentation({
   const [narrativeOpen, setNarrativeOpen] = useState(false);
   return (
     <div
-      className="explore"
+      className="explore r4-exp"
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           if (evidenceOpen) {
@@ -34,53 +37,79 @@ export default function ExplorePresentation({
         }
       }}
     >
-      <div className="explore__presentation-controls" aria-label="探索布局">
-        <button
-          aria-controls="explore-narrative"
-          aria-expanded={narrativeOpen}
-          onClick={() => setNarrativeOpen((v) => !v)}
-        >
-          {narrativeOpen ? "收起路径" : "探索路径"}
-        </button>
-        <button
-          aria-controls="explore-evidence"
-          aria-expanded={evidenceOpen}
-          onClick={() => onToggleEvidence(!evidenceOpen)}
-        >
-          查看依据
-        </button>
-      </div>
-      <div className="explore__body">
-        {narrativeOpen && (
-          <aside
-            id="explore-narrative"
-            aria-label="墨痕叙事与探索路径"
-            className="explore__col explore__side explore__narrative"
+      <header className="r4-exp-topline">
+        <div className="r4-exp-identity">
+          <span className="r4-exp-mark" aria-hidden="true">探</span>
+          <div>
+            <strong>探索现场</strong>
+            <small>MOHEN · DYNAMIC EXPLORATION</small>
+          </div>
+        </div>
+        <div className="r4-exp-top-actions">
+          <button
+            type="button"
+            className="r4-exp-tool-btn"
+            aria-controls="explore-narrative"
+            aria-expanded={narrativeOpen}
+            onClick={() => setNarrativeOpen((v) => !v)}
           >
-            {narrative}
+            {narrativeOpen ? "收起路径" : "探索路径"}
+          </button>
+          <span className="r4-exp-state" role="status">起点：自由探索</span>
+        </div>
+      </header>
+
+      <div className="r4-exp-workarea">
+        <section className="r4-exp-stage" aria-label="持续探索视觉舞台">
+          <header className="r4-exp-stage-head">
+            <div className="r4-exp-stage-heading">
+              <small>FOCUS · 当前探索对象</small>
+              <h1>从具体问题出发，观察一个对象</h1>
+            </div>
+            <div className="r4-exp-stage-tools">
+              <button
+                type="button"
+                className="r4-exp-tool-btn r4-exp-evidence-trigger"
+                aria-controls="explore-evidence"
+                aria-expanded={evidenceOpen}
+                onClick={() => onToggleEvidence(!evidenceOpen)}
+              >
+                依据与原件 ↗
+              </button>
+            </div>
+          </header>
+
+          <div className="r4-exp-stage-content">
+            <div className="r4-exp-dynamic-stage" aria-live="polite">{stage}</div>
+          </div>
+
+          <footer className="r4-exp-stage-foot">
+            <div className="r4-exp-path-controls">
+              <span className="r4-exp-path-note">路径导航 · 仅实质焦点变化入径</span>
+              <nav className="r4-exp-path-nav" aria-label="探索路径">{narrative}</nav>
+            </div>
+            <span className="r4-exp-stage-foot-note">观察与布局不增加路径节点</span>
+          </footer>
+        </section>
+
+        {evidenceOpen && (
+          <aside
+            id="explore-evidence"
+            aria-label="辅助证据"
+            className="r4-exp-evidence-drawer explore__drawer"
+            role="dialog"
+            aria-modal="false"
+          >
+            <div className="r4-exp-evidence-head">
+              <span>依据与原件</span>
+              <button type="button" onClick={() => onToggleEvidence(false)} aria-label="关闭证据">
+                返回舞台
+              </button>
+            </div>
+            {evidence}
           </aside>
         )}
-        <section aria-label="视觉舞台" className="explore__col explore__main">
-          {stage}
-        </section>
       </div>
-      {evidenceOpen && (
-        <aside
-          id="explore-evidence"
-          aria-label="辅助证据"
-          className="explore__drawer"
-          role="dialog"
-          aria-modal="false"
-        >
-          <div className="explore__drawer-head">
-            <span>证据</span>
-            <button type="button" onClick={() => onToggleEvidence(false)} aria-label="关闭证据">
-              返回舞台
-            </button>
-          </div>
-          {evidence}
-        </aside>
-      )}
     </div>
   );
 }

@@ -44,6 +44,30 @@ const CARD_PATTERN = [
 
 const PERSPECTIVES: HomePerspective[] = [ROAM_ALL_PERSPECTIVE, ...HOME_PERSPECTIVES];
 
+// R4 curatedFace 六视角主题映射：只驱动卡片装饰色，不改写 Fixture 的来源/限制/身份。
+const PERSPECTIVE_THEME: Record<string, string> = {
+  "water-city": "city",
+  "objects-life": "object",
+  "ruins-civilization": "civil",
+  "writing-thought": "words",
+  "art-people": "art",
+  "exchange-journey": "cross",
+};
+
+// R4 story 卡片的材料字符与底色（按材料类型，非新增内容事实）。
+const CARD_ART: Record<string, string> = {
+  narrative: "文",
+  object: "器",
+  map: "图",
+  scene: "景",
+};
+const CARD_ART_BG: Record<string, string> = {
+  narrative: "linear-gradient(150deg,#eef1e8,#c4cec0)",
+  object: "linear-gradient(150deg,#f2ece0,#d6c7ad)",
+  map: "linear-gradient(150deg,#e6efe9,#b8cfc2)",
+  scene: "linear-gradient(150deg,#e8eff0,#bccdce)",
+};
+
 function storyQuestion(card: HomeCardViewModel): string {
   return card.question || card.excerpt || "如果从这里开始，还会遇见什么？";
 }
@@ -274,29 +298,150 @@ export default function HomeDiscoveryStage({
   }, []);
 
   const isDemo = dataMode === "DEMO";
+  const theme = PERSPECTIVE_THEME[perspectiveKey] ?? "cross";
+  const activePerspective = PERSPECTIVES.find((p) => p.key === perspectiveKey);
+  const groupNumber = String(Math.max(0, PERSPECTIVES.findIndex((p) => p.key === perspectiveKey))).padStart(2, "0");
 
   return (
-    <section className="mo-discovery" aria-label="发现舞台：连续横向策展漫游" tabIndex={0} onKeyDown={onKeyDown}>
-      <div className="mo-discovery__head">
-        <div>
-          <p className="mo-discovery__eyebrow">墨痕 · 发现舞台</p>
-          <h2 className="mo-section__title">让历史文化，流动起来。</h2>
-        </div>
-        <div className="mo-discovery__controls">
-          <button
-            type="button"
-            className="mo-discovery__play"
-            aria-pressed={playing}
-            aria-label={playing ? "暂停自动漫游" : "开始自动漫游"}
-            onClick={() => setPlaying((v) => !v)}
-          >
-            {playing ? "暂停漫游" : "开始漫游"}
-          </button>
-          <span className="mo-discovery__hint">键盘：左右方向键浏览，空格暂停/继续</span>
+    <section
+      className="mo-discovery r4-curated"
+      data-theme={theme}
+      aria-label="发现舞台：连续横向策展漫游"
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+    >
+      {/* R4 curated-intro：策展世界身份层，常驻于舞台顶部 */}
+      <div className="r4-curated-intro">
+        <p className="r4-micro">CURATED WORLD · 策展世界</p>
+        <h1 className="r4-curated-title">让历史文化，流动起来。</h1>
+        <p className="r4-curated-desc">在一条连续的世界里，遇见具体的人、物与地方；沿线索漫游，而不在入口处停留。</p>
+      </div>
+
+      {/* R4 group-identity：当前组别身份，常驻右上角 */}
+      <div className="r4-group-identity" aria-hidden="true">
+        <div className="r4-number">{groupNumber}</div>
+        <span>{activePerspective?.description ?? "漫游当前全部已通过资格的内容"}</span>
+      </div>
+
+      {isDemo && (
+        <p className="mo-discovery__disclaimer" role="status">
+          演示模式 · 数据均为模拟 · 不会写入真实业务 · {HOME_DEMO_DISCLAIMER}
+        </p>
+      )}
+
+      {/* R4 viewport + track：全宽横向轨道容器始终存在；空态只替换轨道内容 */}
+      <div
+        className="r4-viewport"
+        ref={trackRef}
+        onScroll={onTrackScroll}
+        onPointerDown={onTrackPointerDown}
+        onMouseLeave={() => setHoveredCardId(null)}
+        role="region"
+        aria-label={`${activePerspective?.label ?? ""} 策展轨道`}
+      >
+        <div className="r4-track mo-discovery__track">
+          {cards.length === 0 ? (
+            <div className="r4-track-empty mo-discovery__empty" role="status">
+              <span className="mo-empty__mark">—</span>
+              <p>
+                {isDemo
+                  ? "当前视角暂无演示内容。"
+                  : liveStatus === "error"
+                    ? "读取真实发现内容失败。不会用设计样例或未验证内容充数。"
+                    : "暂无通过资格的内容：没有绑定真实来源、修订与公开展示资格的数据。不会用设计样例或未验证内容充数。"}
+              </p>
+            </div>
+          ) : (
+            <div className="r4-cards mo-discovery__cards">
+              {cards.map((card, i) => {
+                const pattern = CARD_PATTERN[i % CARD_PATTERN.length];
+                return (
+                  <article
+                    key={card.cardId}
+                    id={`discovery-card-${card.cardId}`}
+                    className={`r4-story mo-discovery__card mo-discovery__card--${card.kind} mo-discovery__card--${pattern.scale}`}
+                    style={{
+                      width: pattern.w,
+                      height: pattern.h,
+                      marginTop: Math.max(0, Math.round((TRACK_HEIGHT_PX - pattern.h) * pattern.y)),
+                    }}
+                    tabIndex={0}
+                    onMouseEnter={() => {
+                      setHoveredCardId(card.cardId);
+                      pauseTemporarily();
+                    }}
+                    onMouseLeave={() => setHoveredCardId(null)}
+                    onFocus={() => {
+                      setHoveredCardId(card.cardId);
+                      pauseTemporarily();
+                    }}
+                    onBlur={() => setHoveredCardId(null)}
+                    onClick={() => openFocus(card, null)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openFocus(card, e.currentTarget);
+                      }
+                    }}
+                  >
+                    <div className="r4-thumb" style={{ background: CARD_ART_BG[card.kind] }}>
+                      <span className="r4-artchar" aria-hidden="true">{CARD_ART[card.kind]}</span>
+                      {hoveredCardId === card.cardId && card.connections.length > 0 && (
+                        <span className="r4-near">看看附近线索</span>
+                      )}
+                    </div>
+                    <div className="r4-paper">
+                      <div className="r4-type">{card.era} · {card.category}</div>
+                      <h3>{card.title}</h3>
+                      <p>{storyQuestion(card)}</p>
+                      <span className="mo-discovery__card-badge">{stateBadge(card)}</span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="mo-discovery__dock" role="group" aria-label="发现视角">
+      {/* R4 nav-rail：漫游暂停/继续与前进后退，舞台内部浮层 */}
+      <div className="r4-nav-rail">
+        <button
+          type="button"
+          className="mo-discovery__play r4-flow-toggle"
+          aria-pressed={playing}
+          aria-label={playing ? "暂停自动漫游" : "开始自动漫游"}
+          onClick={() => setPlaying((v) => !v)}
+        >
+          {playing ? "暂停漫游" : "开始漫游"}
+        </button>
+        <button
+          type="button"
+          className="r4-rail-btn"
+          aria-label="向左浏览"
+          onClick={() => {
+            pauseTemporarily();
+            trackRef.current?.scrollBy({ left: -320, behavior: reducedMotion ? "auto" : "smooth" });
+          }}
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          className="r4-rail-btn"
+          aria-label="向右浏览"
+          onClick={() => {
+            pauseTemporarily();
+            trackRef.current?.scrollBy({ left: 320, behavior: reducedMotion ? "auto" : "smooth" });
+          }}
+        >
+          →
+        </button>
+        <span className="mo-discovery__hint" aria-hidden="true">左右方向键浏览 · 空格暂停/继续</span>
+      </div>
+
+      {/* R4 groupdock：六视角 + 漫游全部，舞台内部底部浮层 */}
+      <nav className="r4-groupdock mo-discovery__dock" role="group" aria-label="发现视角">
         {PERSPECTIVES.map((p) => (
           <button
             key={p.key}
@@ -308,129 +453,46 @@ export default function HomeDiscoveryStage({
             {p.label}
           </button>
         ))}
-      </div>
+      </nav>
 
-      {isDemo && (
-        <p className="mo-discovery__disclaimer" role="status">
-          演示模式 · 数据均为模拟 · 不会写入真实业务 · {HOME_DEMO_DISCLAIMER}
-        </p>
-      )}
-
-      {!isDemo && liveStatus === "error" ? (
-        <div className="mo-discovery__empty" role="status">
-          <span className="mo-empty__mark">—</span>
-          <p>读取真实发现内容失败。不会用设计样例或未验证内容充数。</p>
-        </div>
-      ) : cards.length === 0 ? (
-        <div className="mo-discovery__empty" role="status">
-          <span className="mo-empty__mark">—</span>
-          <p>
-            {isDemo
-              ? "当前视角暂无演示内容。"
-              : "暂无通过资格的内容：没有绑定真实来源、修订与公开展示资格的数据。不会用设计样例或未验证内容充数。"}
-          </p>
-        </div>
-      ) : (
-        <div
-          className="mo-discovery__track"
-          ref={trackRef}
-          onScroll={onTrackScroll}
-          onPointerDown={onTrackPointerDown}
-          onMouseLeave={() => setHoveredCardId(null)}
-          role="region"
-          aria-label={`${PERSPECTIVES.find((p) => p.key === perspectiveKey)?.label ?? ""} 策展轨道`}
-        >
-          <div className="mo-discovery__cards">
-            {cards.map((card, i) => {
-              const pattern = CARD_PATTERN[i % CARD_PATTERN.length];
-              return (
-                <article
-                  key={card.cardId}
-                  id={`discovery-card-${card.cardId}`}
-                  className={`mo-discovery__card mo-discovery__card--${card.kind} mo-discovery__card--${pattern.scale}`}
-                  style={{
-                    width: pattern.w,
-                    height: pattern.h,
-                    marginTop: Math.max(0, Math.round((TRACK_HEIGHT_PX - pattern.h) * pattern.y)),
-                  }}
-                  tabIndex={0}
-                  onMouseEnter={() => {
-                    setHoveredCardId(card.cardId);
-                    pauseTemporarily();
-                  }}
-                  onMouseLeave={() => setHoveredCardId(null)}
-                  onFocus={() => {
-                    setHoveredCardId(card.cardId);
-                    pauseTemporarily();
-                  }}
-                  onBlur={() => setHoveredCardId(null)}
-                  onClick={() => openFocus(card, null)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openFocus(card, e.currentTarget);
-                    }
-                  }}
-                >
-                  <div className="mo-discovery__card-type">
-                    {card.era} · {card.category}
-                  </div>
-                  <h3 className="mo-discovery__card-title">{card.title}</h3>
-                  <p className="mo-discovery__card-excerpt">{storyQuestion(card)}</p>
-                  <span className="mo-discovery__card-badge">{stateBadge(card)}</span>
-                  {hoveredCardId === card.cardId && card.connections.length > 0 && (
-                    <span className="mo-discovery__near-hint">看看附近线索</span>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
+      {/* R4 near-panel：聚焦对象后的附近线索浮层，右侧按需展开 */}
       {focused && (
-        <div className="mo-discovery__overlay" role="dialog" aria-modal="true" aria-label={focused.title}>
-          <div className="mo-discovery__overlay-backdrop" onClick={closeFocus} />
-          <div className="mo-discovery__overlay-panel">
-            <button type="button" className="mo-discovery__overlay-close" aria-label="关闭" onClick={closeFocus}>
-              ×
-            </button>
-            <p className="mo-discovery__overlay-type">
-              {focused.era} · {focused.region} · {focused.category}
-            </p>
-            <h3 className="mo-discovery__overlay-title">{focused.title}</h3>
-            <p className="mo-discovery__overlay-question">{focused.question}</p>
-            <p className="mo-discovery__overlay-summary">{focused.excerpt}</p>
-            {focused.sourceRefs.length > 0 && (
-              <p className="mo-discovery__overlay-source">来源：{focused.sourceRefs.join("；")}</p>
-            )}
-            <p className="mo-discovery__overlay-state">资格状态：{stateBadge(focused)}</p>
+        <aside className="r4-near-panel mo-discovery__overlay" role="dialog" aria-modal="true" aria-label={focused.title}>
+          <button type="button" className="r4-panel-close mo-discovery__overlay-close" aria-label="关闭" onClick={closeFocus}>
+            ×
+          </button>
+          <p className="r4-micro">CONTINUE · 继续发现</p>
+          <h2 className="r4-near-title mo-discovery__overlay-title">{focused.title}</h2>
+          <p className="r4-near-desc mo-discovery__overlay-question">{focused.question}</p>
+          <p className="r4-near-desc mo-discovery__overlay-summary">{focused.excerpt}</p>
+          <p className="r4-near-meta mo-discovery__overlay-type">
+            {focused.era} · {focused.region} · {focused.category}
+          </p>
+          {focused.sourceRefs.length > 0 && (
+            <p className="r4-near-meta mo-discovery__overlay-source">来源：{focused.sourceRefs.join("；")}</p>
+          )}
+          <p className="r4-near-meta mo-discovery__overlay-state">资格状态：{stateBadge(focused)}</p>
 
-            {nearby.length > 0 && (
-              <div className="mo-discovery__nearby" aria-label="附近线索">
-                <p className="mo-discovery__nearby-title">继续看看（策展线索）</p>
-                <ul className="mo-discovery__nearby-list">
-                  {nearby.map((n) => (
-                    <li key={n.cardId}>
-                      <button type="button" onClick={() => openFocus(n, null)}>
-                        {n.title}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <div className="mo-discovery__overlay-actions">
-              <Link
-                className="mo-btn mo-btn--primary"
-                href={`/explore?from=home&return=${encodeURIComponent(perspectiveKey)}&card=${encodeURIComponent(focused.cardId)}&question=${encodeURIComponent(focused.question)}`}
-              >
-                进入探索 ↗
-              </Link>
+          {nearby.length > 0 && (
+            <div className="r4-near-choices mo-discovery__nearby" aria-label="附近线索">
+              {nearby.map((n) => (
+                <button type="button" key={n.cardId} className="r4-suggest" onClick={() => openFocus(n, null)}>
+                  {n.title}
+                  <small>{storyQuestion(n)}</small>
+                </button>
+              ))}
             </div>
+          )}
+
+          <div className="r4-near-actions mo-discovery__overlay-actions">
+            <Link
+              className="mo-btn mo-btn--primary"
+              href={`/explore?from=home&return=${encodeURIComponent(perspectiveKey)}&card=${encodeURIComponent(focused.cardId)}&question=${encodeURIComponent(focused.question)}`}
+            >
+              进入探索 ↗
+            </Link>
           </div>
-        </div>
+        </aside>
       )}
     </section>
   );

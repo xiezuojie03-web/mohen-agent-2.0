@@ -226,30 +226,39 @@ export default function ExploreWorkbench({ origin }: { origin: Origin }) {
   }
 
   if (dataMode === "loading") {
-    return <div className="explore" aria-busy="true" />;
+    return <div className="explore r4-exp" aria-busy="true" />;
   }
 
+  // LIVE 空态也保留 R4 expWorkspace 单舞台骨架：骨架常在，只在舞台内容区显示诚实空态。
   if (dataMode === "LIVE") {
     return (
-      <div className="explore">
-        {origin && (
-          <div className="explore__origin" role="note">
-            {origin.perspectiveLabel ? <>来自首页「{origin.perspectiveLabel}」视角</> : <>来自首页发现舞台</>}
-            {origin.returnKey && (
-              <a className="explore__origin-back" href={`/?return=${encodeURIComponent(origin.returnKey)}`}>
-                返回发现舞台
-              </a>
+      <ExplorePresentation
+        evidenceOpen={evidenceOpen}
+        onToggleEvidence={setEvidenceOpen}
+        narrative={<p className="explore__note">当前没有可回放的探索路径。</p>}
+        stage={
+          <>
+            {origin && (
+              <div className="explore__origin" role="note">
+                {origin.perspectiveLabel ? <>来自首页「{origin.perspectiveLabel}」视角</> : <>来自首页发现舞台</>}
+                {origin.returnKey && (
+                  <a className="explore__origin-back" href={`/?return=${encodeURIComponent(origin.returnKey)}`}>
+                    返回发现舞台
+                  </a>
+                )}
+              </div>
             )}
-          </div>
-        )}
-        <div className="explore__status is-sparse">
-          <i />
-          知识库暂无已发布成果
-        </div>
-        <p className="explore__note">
-          探索真实知识库需要已获 G5 资格的内容与已关闭的推理证据门（H-13）。当前不会用演示样例或未验证内容充数。
-        </p>
-      </div>
+            <div className="explore__status is-sparse">
+              <i />
+              知识库暂无已发布成果
+            </div>
+            <p className="explore__note">
+              探索真实知识库需要已获 G5 资格的内容与已关闭的推理证据门（H-13）。当前不会用演示样例或未验证内容充数。
+            </p>
+          </>
+        }
+        evidence={<p className="explore__note">当前没有可展示的依据。</p>}
+      />
     );
   }
 
