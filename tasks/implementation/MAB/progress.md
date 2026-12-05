@@ -2690,4 +2690,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **测试与自检：** `pnpm --filter @mohen/web typecheck` PASS；e2e `stc01-global-shell` 9/9 PASS（含新几何断言）。视觉几何实测证明「并列」在代码层本就生效（面板固定右侧 + 舞台收缩），无需修 CSS；本次补齐的是缺失的施工依据与降维的验收标准。
 - **判定：** 「并列」产品状态经「设计依据补全 + 视觉几何验收」闭环收尾；全局底座无其它断点。
 - **边界：** 零生产代码/API/DB/RLS/GRANT 改动；未新建分支/PR。
-- **提交回执（2026-12-05）：** 测试提交 `715d84a4`（e2e 视觉几何断言）、文档提交 `1359d127`（技术规范 V1.1 + PLAN + progress 回写）；推送范围与 CI 回读见下。
+- **提交回执（2026-12-05）：** 测试提交 `715d84a4`（e2e 视觉几何断言）、文档提交 `1359d127`（技术规范 V1.1 + PLAN + progress 回写）、回执提交 `ba446c1f`；推送范围 `7188d373..ba446c1f` 推送 main fast-forward 成功（推送前无并发写入，`git push origin main` 直接成功）。
