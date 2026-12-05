@@ -2884,3 +2884,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
   - 浏览器渲染核验（本地`next start`，1440×900）：HOME `.r4-curated/.r4-curated-intro/.r4-group-identity/.r4-viewport/.r4-track/.r4-groupdock/.r4-nav-rail/.mo-discovery__empty`均为1，舞台宽度1440；EXP `.r4-exp/.r4-exp-topline/.r4-exp-workarea/.r4-exp-stage/.r4-exp-stage-head/.r4-exp-stage-content/.r4-exp-dynamic-stage/.r4-exp-stage-foot`均为1，舞台宽度1388，证据抽屉默认关闭，两侧墨痕圆圈均为1。截图见`.mohen/skeleton-home.png`与`.mohen/skeleton-exp.png`（辅助证据，不作为验收Pass本身）。
 - **状态分层：** 本轮为STC-02骨架修复的代码施工与本地构建/浏览器结构核验通过；Owner体验签收`OWNER_UX_SIGNOFF`保持未通过，生产部署与Owner验收地址复验待Owner确认；不得把typecheck/build/e2e结构核验写成Owner视觉验收 PASS。
 - **本轮提交与推送：** `5f32da2a feat(stc02): align HOME and EXP skeletons with R4 blueprint` 已推送至 GitHub `main`（`f518e803..5f32da2a`）。CI状态待GitHub Actions实际回执确认；在拿到completed/success前不得标记CI_PASS。临时`.mohen/`截图/日志、`.trae*`、`apps/web/.mohen/`、`apps/web/.tmp_trigger.ts`未提交。
+
+
+---
+
+## MAB-STC-04-BLUEPRINT-01｜Personal Space施工图核查、工程差距识别与唯一施工图定点补全（2026-12-05）
+
+- **Owner授权与边界：** 仅授权STC-04施工图核查、当前main代码差距识别、唯一B3施工图补全、独立技术审查及必要权威指针同步。未授权生产代码/API/Schema/Migration/RLS/GRANT/Storage/Agent Runtime/G5/Vercel/部署；不解除其他批次HOLD；不改变STC-02 Owner验收等待和STC-03暂缓安排。
+- **起始main：** fb2f7a6906eb320e4d1380d783be807e795b9f86；B3起始Blob 75a11a6e69177bda4deaa1b30192806fbce792dc；PLAN V1.59 Blob f639e674a0db596e9ef307fb8370eb05cd6c7fd2。Personal源码Blob及设计来源SHA见B3 V1.9 §11.7.1。
+- **真实施工对象：** P-01五区体验；P-02 Principal/Account、PersonalDataGrant与私有数据治理；P-03兴趣、Resume、Journey、Save、Note；W-05个人侧行为服务。C-05归STC-05，C-06通用Host底座归STC-01。
+- **设计权威：** 直接解析PDW-06 R4整合HTML Personal嵌入页面；读取PDW-05正式入口§11—§13、Personal Space技术规范§8.1—§8.5、PDW-05 R5收口§2—§7；同时核SECURITY_ACCESS §12、API_TOOL §10.1、PERSISTENCE_BINDING §6.1。
+- **生产代码核查：** 直接读取/personal Route、PersonalSpaceWorkbench、personal.css、personal-space.ts、personal-behavior-contract.ts、DemoSession/Fixture/DemoModeBanner、auth/me路由、现有单测和E2E；当前main树无/api/personal/**、Personal Repository/Service或Personal Schema迁移。
+- **差距：** P-01路由/登录门、五区Tab/A—H静态定义、Host adapter可复用；R4主体体验需UI重构。P-02身份映射/Grant/Live服务与Schema/RLS未实现，HOLD。P-03兴趣确认/Resume/Journey/Save/Note无个人服务，Demo需新增统一Session内Repository。W-05当前只有静态行为契约。PersonalWorkbench无条件请求/api/auth/me，DEMO需分流DemoActor并禁止/api/**。
+- **唯一施工图修订：** B3原路径唯一文件更新为V1.9；原§11.7补充R4五区屏幕/交互、DemoSession/Fixture/Repository/Host、Demo网络隔离、Live专业HOLD、失败恢复、施工顺序和验收矩阵；同步修正§3.6中P-01/P-02/P-03/W-05过时代码事实。PLAN更新为V1.60，仅更新B3指针及STC-04最小读取路线；40项Mapping、STC编号、批次责任、依赖和授权门不变。
+- **独立技术审查：** 对照R4/PDW-05、当前main代码和SECURITY/API/PERSISTENCE合同复核。五区屏幕、对象/状态、组件职责、DemoSession、TypedRef/Revision、网络隔离、Host、失败恢复、施工顺序和验收证据明确；本地执行方不需重新研究PDW。Demo/UI达到直接施工深度；Live身份/Grant/个人Schema/API/RLS/GRANT/Agent读取及C-05保持HOLD。
+- **测试/运行证据：** 本轮为文档任务，未运行typecheck/build/单元测试/E2E/浏览器或部署；这些证据标NOT_RUN，不把文档审查冒充产品运行验收。
+- **结论：** 施工图PASS_WITH_HOLDS；STC-04生产代码NOT_STARTED；产品体验验收NOT_STARTED。STC-02 Owner本地效果验收等待、STC-03暂缓状态不变。
+- **本轮文档提交：** B3/PLAN修订提交315219e81a658697eb9283661eecf4cce95d7e9f；B3新Blob 19f2f76f32d80c6eeec149ff2f42fde81dc79596；PLAN新Blob e6dae112dbba194516c211eb0b7438146efcf361。CURRENT/AGENTS/AUTHORITY_INDEX/progress权威镜像在本回执后续同步提交。
