@@ -25,7 +25,7 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 |---|---|---|
 | 阶段B Owner签署 | STAGE_B_SIGNED / OWNER_APPROVED | V1.1签署回执保留；当前总报告内容V1.2 |
 | B3旧版V1.4 | HISTORICAL_PASS | 仅对原基础施工范围有效，不证明PDW完整体验 |
-| B3 V1.6 | HISTORICAL_BLUEPRINT_VERSION | HOME A—F补全已由V1.7继承；保留历史版本 |
+| B3 V1.6 | HISTORICAL_BLUEPRINT_VERSION | HOME A—F补全先由V1.7继承、现由V1.8继续继承；保留历史版本 |
 | B3 V1.8 | HOME_EXP_CONSTRUCTION_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS | 在V1.6基础上补齐EXP §11.4.1—§11.4.13；不改变40项Mapping与批次授权 |
 | 40项核心Mapping | 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS | 全局计数维持至STC-06统一复核；STC-01七项分段状态见STC-01报告§3 |
 | Stage C旧范围 | EXECUTOR_ACCEPTED / DEPLOYED / OWNER_ACCEPTANCE_PENDING | 旧批次J1—J8 PASS只代表旧验收范围 |
