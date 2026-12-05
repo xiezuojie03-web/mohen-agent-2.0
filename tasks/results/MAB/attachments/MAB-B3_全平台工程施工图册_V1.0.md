@@ -3,7 +3,7 @@
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
 - 内容版本：**V1.6**
 - 正式状态：`V1.6_HOME_CONSTRUCTION_BLUEPRINT_COMPLETE / LIVE_TECHNICAL_GATES_HOLD / STC-02_BATCH_AUTHORIZATION_REQUIRED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.55
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.56
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - B3起始main HEAD：`d687e2ec743f8177b4116ea83ae2322e2d9baf0e`
@@ -12,7 +12,7 @@
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
 - 本轮修订日期：2026-12-05
 - V1.6增量：仅补全HOME施工依据A—F六项；不改变40项Mapping ID、STC批次范围、专业授权门或生产施工授权。
-- 本轮核验输入：PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；Stage C代码部署基线`0dfc0924`；生产Supabase只读审计（2026-12-05）
+- 本轮核验输入：PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
 
  > **V1.2状态说明（历史）：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
 
