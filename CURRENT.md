@@ -7,7 +7,7 @@ STC-01代码/测试/文档提交：SHA见progress.md最新回执（MAB-STC-01-V1
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.55
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
 B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.5）
-当前生产代码基线：0dfc0924（已推送main并部署 https://mohen-agent-2-0.vercel.app）
+当前生产代码基线：439e7d80（STC-01代码已推送main并部署生产 https://mohen-agent-2-0.vercel.app；部署ID dpl_EqaxM5833F97LPLWr7tidvqdRtPe，2026-12-05）
 当前活动任务：MAB Stage C｜STC-01全局体验底座、唯一MoHen Host与Demo运行底座 — 已判定 PASS（STC-01_PASS_WITH_LIVE_HOLDS）；报告：tasks/results/MAB/墨痕_STC-01_全局体验底座唯一MoHenHost与Demo运行底座交付报告_20261205_V1.0.md；下一任务STC-02（HOME/EXP自身能力及C-01，须Owner逐批授权）。
 
 ## 1. 当前授权与状态
@@ -18,7 +18,7 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 - 本专项授权（MAB-PDW-RETRANSLATION-01）仅覆盖阶段B文档修订、B3施工图补全、PLAN/STC修订、技术完整性审查和本地开发平台交接；不授权生产代码、数据库、Schema/Migration、RLS/GRANT、Storage、Vercel配置、部署或Stage C施工。
 - 阶段C旧授权范围内STC-00—STC-06已执行；旧代码基线0dfc0924已推送、CI build success并部署生产；Owner真实体验签收仍待完成。旧批次PASS只对B3 V1.4当时授权范围有效，不等于PDW完整体验通过。
 - B3 V1.5及PLAN V1.55重新明确STC-00—STC-06任务合同。STC-00重新准入于2026-12-05判定PASS（STC-00_PASS_WITH_LIVE_HOLDS）；STC-01于2026-12-05判定PASS（STC-01_PASS_WITH_LIVE_HOLDS）：全局底座、Demo隔离、通用适配合同通过，Live Runtime接线保持HOLD。40项基线25 PARTIAL/12 FAIL/3 HOLD/0 PASS，D-01—D-06与E-01—E-08按STC-00报告登记。
-- 本轮生产HTTP与真实浏览器交互未重新验证，标记NOT_VERIFIED；MAB M1 isolated HTTP最近一次run FAILURE（47375439520 @ 899256c），STC-01代码推送后重跑取证结果见progress.md回执（E-07销项）。
+- 2026-12-05 STC-01生产部署后已重新验证生产：HTTP `/`与`/demo`均200；Playwright浏览器级MoHenHost/Demo验收16/16 PASS（DEPLOY_PASS，证据见progress.md MAB-STC-01-PROD-DEPLOY-01回执）。MAB M1 isolated HTTP仍红灯（E-07，移交维护批次；run 175 @ fd65726e FAILURE，最后绿灯run 173 @ 4f049ae，红灯始于旧批次899256c）。
 
 | 工作项 | 当前状态 | 证据/说明 |
 |---|---|---|
@@ -74,7 +74,7 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 
 ## 5. 当前断点与下一步
 
-STC-01已准出（2026-12-05，MAB-STC-01-V15-01，STC-01_PASS_WITH_LIVE_HOLDS）。核验HEAD见progress.md回执；生产HTTP/浏览器NOT_VERIFIED不变。
+STC-01已准出（2026-12-05，MAB-STC-01-V15-01，STC-01_PASS_WITH_LIVE_HOLDS）。核验HEAD见progress.md回执；2026-12-05生产部署完成（439e7d80，部署ID dpl_EqaxM5833F97LPLWr7tidvqdRtPe），生产HTTP与浏览器级验证通过（16/16）；Owner在线体验与最终UX签收仍属STC-06。
 
 - 下一任务：STC-02｜HOME知识世界与EXP对象驱动探索（PLAN V1.55 §7.2 STC-02合同；Mapping G-02、H-01、H-02、X-01—X-04、C-01）。须Owner对STC-02批次明确授权后开工。
 - Owner决策项（D-01—D-06）未获批前：不修改生产数据库/Schema/RLS/GRANT、不动Storage/Vercel配置、不部署、不调用未授权付费模型。

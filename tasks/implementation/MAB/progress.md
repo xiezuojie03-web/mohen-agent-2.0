@@ -2638,3 +2638,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **40项基线：** 全局计数维持25 PARTIAL/12 FAIL/3 HOLD/0 PASS（STC-06统一复核前不变）；本批7项分段状态：G-01/G-03/G-06 Demo/UI段PASS（R-01回归待STC-06）、G-07维持PARTIAL（Demo隔离加固）、G-04/G-05/C-06 Demo段PASS+Live段HOLD，详见STC-01报告§3。
 - **下一步：** STC-02｜HOME/EXP自身能力及C-01（PLAN V1.55 §7.2 STC-02合同）；须Owner对STC-02批次明确授权后开工。
 - **提交回执（推送后回写，2026-12-05）：** 三个提交按序推送main fast-forward成功：代码 `0eb3097b`（22文件，2783+/134-）、测试 `5859ecdc`（9文件，811+/24-）、文档 `fd65726e`（STC-01报告V1.0新增+CURRENT/AUTHORITY_INDEX/progress同步）；推送范围 `1a8a6a9e..fd65726e`，推送前重核origin/main=`1a8a6a9e`无并发写入。推送后CI回读：ci.yml run 2715（47496640065 @ fd65726e）SUCCESS；MAB M1 isolated HTTP run 175（47496640083 @ fd65726e）FAILURE（步骤「Assert synthetic instance marker and run actual HTTP/browser suite」，与旧红灯run 174同步骤；最后绿灯run 173 @ 4f049ae；红灯始于旧Stage C批次推送899256c，早于本批代码）。E-07销项重跑结论：仍红灯，根因诊断需runner日志（匿名API 403/无gh CLI），移交后续维护批次，证据与本批代码Live路径行为中性分析见STC-01报告§8—§9。
+
+## 2026-12-05｜STC-01生产部署回执（MAB-STC-01-PROD-DEPLOY-01，Owner部署授权）
+
+- **决策：** Owner于2026-12-05明确授权把当前main（439e7d80）部署到生产Vercel。边界：仅生产部署一件事；不开始STC-02；不改数据库/Migration/RLS/GRANT/Storage/付费模型；部署前核验工作树/HEAD/CI；缺凭据即停并报告；部署后做生产验证并区分DEPLOY_PASS与体验验证深度；记录回写progress.md并按仓库规范提交推送。
+- **前置核验：** 工作树干净（仅4个已知未跟踪辅助项，均被.vercelignore排除）；本地HEAD=origin/main=`439e7d80`（git ls-remote复核，无并发写入）；CI绿（ci.yml run 2715 @ fd65726e SUCCESS、run 2716 @ 439e7d80 SUCCESS）。
+- **部署：** 既定流程`vercel deploy --prod --yes`（Vercel CLI 68.6.0，登录xiezuojie03-web；项目mohen-agent-2-0 prj_nzfi9XWLJKuIMxWGKmYUrNpcyLtV，rootDirectory=apps/web，vercel.json保持git自动部署禁用）。生产部署ID `dpl_EqaxM5833F97LPLWr7tidvqdRtPe`；实例 `mohen-agent-2-0-3nwaa9fzn-napoles1.vercel.app`；target=production，READY（timeToReady≈80s）；别名 **https://mohen-agent-2-0.vercel.app** ；构建1m、整体Ready 2m；完成时间2026-12-05 16:15 +0800。
+- **生产验证（DEPLOY_PASS + 浏览器级体验验证16/16 PASS）：** HTTP GET `/`=200、`/demo`=200；Playwright chromium headless（本机，真实生产URL，只读验证）16/16：首页MoHen seal可见且初始QUIET态（title「墨痕 · 安静在场」）、面板展开（标题墨痕）、「未接入」badge、诚实HOLD文案（未接入真实Agent Runtime…不产生任务/事件/回执；已注册工作面1/6）；/demo显式入口（「进入演示体验」按钮+演示边界说明）；点击进入后固定横幅精确文案「演示模式｜数据均为模拟｜不会写入真实业务」；演示seal/演示协作区/建议呈现；采纳建议→WAITING_CONFIRMATION→确认执行→COMPLETED+结果返回（模拟回执demo:task/…，结果引用持续标记「演示」）；opt-in后零/api/**调用（网络隔离守卫生产生效）。截图与results.json存`test-results/prod-verify/`（本地证据，未提交）。
+- **验证深度声明：** 浏览器级DOM/交互/网络守卫验证完成；未做真实账户登录、多视口/移动端、键盘/读屏及Owner独立UX体验（NOT_VERIFIED）。Owner最终UX签收仍属STC-06，不因本次部署自动获得。
+- **未解决问题：** E-07（MAB M1 isolated HTTP红灯）维持移交维护批次，本次部署不改变其状态；STC-02待Owner批次授权。
+- **边界遵守：** 未改数据库/Migration/RLS/GRANT/Storage/Vercel配置/付费模型；未开始STC-02；未触碰.vercel/本地凭据文件；未新建分支/PR。
+- **提交回执（推送后回写）：** 占位——见本回执结尾推送记录。
