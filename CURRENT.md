@@ -25,14 +25,16 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 |---|---|---|
 | 阶段B Owner签署 | STAGE_B_SIGNED / OWNER_APPROVED | V1.1签署回执保留；当前总报告内容V1.2 |
 | B3旧版V1.4 | HISTORICAL_PASS | 仅对原基础施工范围有效，不证明PDW完整体验 |
-| B3 V1.6 | HISTORICAL_BLUEPRINT_VERSION | HOME A—F补全已由V1.7继承；保留历史版本 |\n| B3 V1.7 | HOME_EXP_CONSTRUCTION_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS | 在V1.6基础上补齐EXP §11.4.1—§11.4.13；不改变40项Mapping与批次授权 |
+| B3 V1.6 | HISTORICAL_BLUEPRINT_VERSION | HOME A—F补全已由V1.7继承；保留历史版本 |
+| B3 V1.7 | HOME_EXP_CONSTRUCTION_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS | 在V1.6基础上补齐EXP §11.4.1—§11.4.13；不改变40项Mapping与批次授权 |
 | 40项核心Mapping | 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS | 全局计数维持至STC-06统一复核；STC-01七项分段状态见STC-01报告§3 |
 | Stage C旧范围 | EXECUTOR_ACCEPTED / DEPLOYED / OWNER_ACCEPTANCE_PENDING | 旧批次J1—J8 PASS只代表旧验收范围 |
-| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令原始依据为B3 V1.5+PLAN V1.55；当前施工依据更新为B3 V1.6+PLAN V1.56；STC-02仍需Owner明确批次启动授权 |
+| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令原始依据为B3 V1.5+PLAN V1.55；当前施工依据更新为B3 V1.7+PLAN V1.57；STC-02仍需Owner明确批次启动授权 |
 | STC-00重新准入 | PASS（STC-00_PASS_WITH_LIVE_HOLDS） | 四项准出条件满足；40项基线冻结25/12/3/0；D-01—D-06待Owner决策、E-01—E-08继续HOLD；允许进入STC-01 |
 | STC-01全局底座 | PASS（STC-01_PASS_WITH_LIVE_HOLDS） | 统一状态宿主+六工作面V2适配合同+Demo运行底座全通过；G-01/G-03/G-06 Demo/UI段PASS，G-04/G-05/C-06 Live段HOLD（E-04）；API/Schema/权限零变更 |
 | Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION → 已获授权 → STC-01已准出 | B3 V1.7 §11—§16、PLAN V1.57 §7.2；STC-02—STC-05各批次继续推进 |
-| HOME施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.7 §11.3.1—§11.3.7；未修改生产代码/API/DB/权限/部署 |\n| EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.7 §11.4.1—§11.4.13；PLAN V1.57；未修改生产代码/API/Schema/RLS/Runtime/部署；STC-02尚未启动 |
+| HOME施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.7 §11.3.1—§11.3.7；未修改生产代码/API/DB/权限/部署 |
+| EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.7 §11.4.1—§11.4.13；PLAN V1.57；未修改生产代码/API/Schema/RLS/Runtime/部署；STC-02尚未启动 |
 | Live服务施工 | CONDITIONAL_HOLD | RLS/GRANT、Personal Schema、WATCH进度Schema、Host Runtime等门未关闭 |
 | Stage C全面重新启动 | IN_PROGRESS（STC-00/STC-01通过，STC-02待Owner授权） | 生产代码/DB/权限/Storage/Vercel/部署/付费模型不随本授权自动获批 |
 | H-17 | PASS / CLOSED | 历史H2证据继承 |
