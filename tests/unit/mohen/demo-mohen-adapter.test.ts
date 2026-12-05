@@ -158,6 +158,110 @@ describe("STC-01 DemoMohenAdapter deterministic flow", () => {
     adapter.dispose();
   });
 
+  // STC-01-R B：刷新恢复——restore 必须重排待推进定时器，QUEUED/RUNNING 不再永久卡死。
+  it("restore resumes a RUNNING task toward completion after a simulated refresh", () => {
+    const first = new DemoMohenAdapter();
+    createStudioTask(first);
+    vi.advanceTimersByTime(STEP_DELAYS_MS[1] + STEP_DELAYS_MS[2]);
+    assert.equal(readDemoSession()?.mohenTask?.state, "RUNNING");
+    first.dispose();
+
+    const second = new DemoMohenAdapter();
+    const restored = second.restore();
+    assert.equal(restored?.state, "RUNNING");
+    vi.advanceTimersByTime(STEP_DELAYS_MS[3]);
+    assert.equal(readDemoSession()?.mohenTask?.state, "AWAITING_USER_CONFIRMATION");
+    second.dispose();
+  });
+
+  it("restore resumes a QUEUED task instead of leaving it stuck", () => {
+    const first = new DemoMohenAdapter();
+    createStudioTask(first);
+    vi.advanceTimersByTime(STEP_DELAYS_MS[1]);
+    assert.equal(readDemoSession()?.mohenTask?.state, "QUEUED");
+    first.dispose();
+
+    const second = new DemoMohenAdapter();
+    second.restore();
+    vi.advanceTimersByTime(STEP_DELAYS_MS[2]);
+    assert.equal(readDemoSession()?.mohenTask?.state, "RUNNING");
+    second.dispose();
+  });
+
+  it("restore does NOT re-run a completed task (no duplicate result/receipt)", () => {
+    const first = new DemoMohenAdapter();
+    createStudioTask(first);
+    vi.advanceTimersByTime(STEP_DELAYS_MS[1] + STEP_DELAYS_MS[2] + STEP_DELAYS_MS[3]);
+    first.confirmAction(true);
+    vi.advanceTimersByTime(STEP_DELAYS_MS[4] + STEP_DELAYS_MS[5]);
+    assert.equal(readDemoSession()?.mohenTask?.state, "COMPLETED");
+    first.dispose();
+
+    const second = new DemoMohenAdapter();
+    second.restore();
+    vi.advanceTimersByTime(60_000);
+    assert.equal(readDemoSession()?.mohenTask?.state, "COMPLETED");
+    second.dispose();
+  });
+
+  it("restore leaves AWAITING_USER_CONFIRMATION pending without auto-advancing", () => {
+    const first = new DemoMohenAdapter();
+    createStudioTask(first);
+    vi.advanceTimersByTime(STEP_DELAYS_MS[1] + STEP_DELAYS_MS[2] + STEP_DELAYS_MS[3]);
+    assert.equal(readDemoSession()?.mohenTask?.state, "AWAITING_USER_CONFIRMATION");
+    first.dispose();
+
+    const second = new DemoMohenAdapter();
+    second.restore();
+    vi.advanceTimersByTime(60_000);
+    assert.equal(readDemoSession()?.mohenTask?.state, "AWAITING_USER_CONFIRMATION");
+    second.dispose();
+  });
+
+  // STC-01-R C：重复提交、计时器竞争与任务 ID 唯一性。
+  it("rapid consecutive createTask replaces the running task with a unique id", () => {
+    const adapter = new DemoMohenAdapter();
+    createStudioTask(adapter);
+    const idA = readDemoSession()?.mohenTask?.taskId;
+    createStudioTask(adapter);
+    const idB = readDemoSession()?.mohenTask?.taskId;
+    assert.ok(idA && idB);
+    assert.notEqual(idA, idB, "task ids must be unique even for rapid consecutive submissions");
+    vi.advanceTimersByTime(STEP_DELAYS_MS[1]);
+    assert.equal(readDemoSession()?.mohenTask?.taskId, idB);
+    assert.equal(readDemoSession()?.mohenTask?.state, "QUEUED");
+    adapter.dispose();
+  });
+
+  it("an old task's delayed callback does not advance a new task", () => {
+    const adapter = new DemoMohenAdapter();
+    createStudioTask(adapter);
+    vi.advanceTimersByTime(STEP_DELAYS_MS[1]);
+    const idA = readDemoSession()?.mohenTask?.taskId;
+    createStudioTask(adapter);
+    const idB = readDemoSession()?.mohenTask?.taskId;
+    assert.notEqual(idA, idB);
+    vi.advanceTimersByTime(STEP_DELAYS_MS[1] + STEP_DELAYS_MS[2] + STEP_DELAYS_MS[3]);
+    assert.equal(readDemoSession()?.mohenTask?.taskId, idB, "old task must not advance the new task");
+    assert.equal(readDemoSession()?.mohenTask?.state, "AWAITING_USER_CONFIRMATION");
+    adapter.dispose();
+  });
+
+  it("re-submit after reset starts a fresh task with cleaned timers", () => {
+    const adapter = new DemoMohenAdapter();
+    createStudioTask(adapter);
+    vi.advanceTimersByTime(STEP_DELAYS_MS[1]);
+    adapter.reset();
+    assert.equal(readDemoSession()?.mohenTask, null);
+    createStudioTask(adapter);
+    const idB = readDemoSession()?.mohenTask?.taskId;
+    assert.equal(readDemoSession()?.mohenTask?.state, "DRAFT");
+    vi.advanceTimersByTime(STEP_DELAYS_MS[1]);
+    assert.equal(readDemoSession()?.mohenTask?.taskId, idB);
+    assert.equal(readDemoSession()?.mohenTask?.state, "QUEUED");
+    adapter.dispose();
+  });
+
   it("all messages and the suggestion fixture are marked simulated, never real provider output", () => {
     const adapter = new DemoMohenAdapter();
     createStudioTask(adapter);

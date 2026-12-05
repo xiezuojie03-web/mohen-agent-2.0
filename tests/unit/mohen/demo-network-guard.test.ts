@@ -15,15 +15,22 @@ import {
 
 const fetchSpy = vi.fn(async () => new Response("ok", { status: 200 }));
 const xhrOpenSpy = vi.fn();
+const beaconSpy = vi.fn(() => true);
 
 class FakeXHR {}
 // 原型方法（守卫替换/恢复的正是 prototype.open；实例字段会遮蔽原型，故不在实例上声明）。
 FakeXHR.prototype.open = xhrOpenSpy;
 
+class FakeWebSocket {}
+class FakeEventSource {}
+
 function installWindowMock() {
   (globalThis as unknown as { window: unknown }).window = {
-    location: { origin: "http://localhost:3000" },
+    location: { origin: "http://localhost:3000", host: "localhost:3000" },
     fetch: fetchSpy,
+    WebSocket: FakeWebSocket,
+    EventSource: FakeEventSource,
+    navigator: { sendBeacon: beaconSpy },
   };
   (globalThis as unknown as { XMLHttpRequest: unknown }).XMLHttpRequest = FakeXHR;
 }
@@ -40,6 +47,7 @@ describe("STC-01 demo-network-guard", () => {
   beforeEach(() => {
     fetchSpy.mockClear();
     xhrOpenSpy.mockClear();
+    beaconSpy.mockClear();
     installWindowMock();
     violations.length = 0;
     unsubscribeViolations = onDemoNetworkViolation((url, kind) => violations.push({ url, kind }));
@@ -106,6 +114,39 @@ describe("STC-01 demo-network-guard", () => {
     xhr.open("GET", "/watch");
     assert.equal(xhrOpenSpy.mock.calls.length, 1, "allowed XHR must pass through to the original open");
     assert.equal(violations.filter((v) => v.kind === "xhr").length, 2);
+  });
+
+  it("blocks WebSocket, EventSource and sendBeacon to cross-origin or /api/** (D)", () => {
+    const windowRef = (globalThis as unknown as {
+      window: { WebSocket: typeof FakeWebSocket; EventSource: typeof FakeEventSource; navigator: { sendBeacon: (u: string | URL, d?: BodyInit | null) => boolean } };
+    }).window;
+
+    // WebSocket：跨主机（外部）拦截；同主机（应用自身通道/HMR）放行。
+    assert.throws(() => new windowRef.WebSocket("wss://evil.example/socket"), /DEMO_NETWORK_GUARD_BLOCKED/);
+    assert.throws(() => new windowRef.WebSocket("ws://other-host.example/socket"), /DEMO_NETWORK_GUARD_BLOCKED/);
+    assert.doesNotThrow(() => new windowRef.WebSocket("ws://localhost:3000/_next/webpack-hmr"));
+
+    // EventSource：跨源与同源 /api/** 均拦截。
+    assert.throws(() => new windowRef.EventSource("https://api.provider.example/stream"), /DEMO_NETWORK_GUARD_BLOCKED/);
+    assert.throws(() => new windowRef.EventSource("/api/events"), /DEMO_NETWORK_GUARD_BLOCKED/);
+
+    // sendBeacon：跨源与同源 /api/** 拦截并返回 false，不真正发送。
+    assert.equal(windowRef.navigator.sendBeacon("https://analytics.example/ping", "{}"), false);
+    assert.equal(windowRef.navigator.sendBeacon("/api/telemetry", "{}"), false);
+    assert.equal(beaconSpy.mock.calls.length, 0, "blocked sendBeacon must never reach the real beacon");
+
+    assert.equal(violations.filter((v) => v.kind === "websocket").length, 2);
+    assert.equal(violations.filter((v) => v.kind === "eventsource").length, 2);
+    assert.equal(violations.filter((v) => v.kind === "beacon").length, 2);
+  });
+
+  it("allows same-origin non-API sendBeacon so demo navigation/telemetry passthrough works", () => {
+    const windowRef = (globalThis as unknown as {
+      window: { navigator: { sendBeacon: (u: string | URL, d?: BodyInit | null) => boolean } };
+    }).window;
+    assert.equal(windowRef.navigator.sendBeacon("/explore", "{}"), true);
+    assert.equal(beaconSpy.mock.calls.length, 1);
+    assert.equal(violations.length, 0);
   });
 
   it("restores the original fetch and XHR.open after uninstall", async () => {

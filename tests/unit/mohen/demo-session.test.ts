@@ -131,6 +131,74 @@ describe("STC-01 demo-session", () => {
     assert.equal(readDemoSession(), null);
   });
 
+  it("rejects an illegal actor not in the DemoActor whitelist (E-2)", () => {
+    enterDemoSession("demo:reader");
+    const storage = (globalThis as unknown as { window: { sessionStorage: { setItem: (k: string, v: string) => void } } }).window
+      .sessionStorage;
+    const illegal = JSON.stringify({
+      schemaVersion: 1,
+      actor: "demo:hacker",
+      startedAt: "x",
+      fixtureVersion: 1,
+      mohenTask: null,
+      handoffTrail: [],
+      surfaceResets: {},
+    });
+    storage.setItem(DEMO_SESSION_STORAGE_KEY, illegal);
+    assert.equal(readDemoSession(), null);
+    assert.equal(isDemoMode(), false);
+  });
+
+  it("drops a corrupt mohenTask snapshot while keeping a valid session (E-2)", () => {
+    enterDemoSession("demo:reader");
+    const storage = (globalThis as unknown as { window: { sessionStorage: { setItem: (k: string, v: string) => void } } }).window
+      .sessionStorage;
+    storage.setItem(
+      DEMO_SESSION_STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 1,
+        actor: "demo:reader",
+        startedAt: "x",
+        fixtureVersion: 1,
+        mohenTask: { foo: "bar" },
+        handoffTrail: [],
+        surfaceResets: {},
+      })
+    );
+    const session = readDemoSession();
+    assert.ok(session, "a session with valid actor must still restore");
+    assert.equal(session.mohenTask, null, "corrupt task snapshot must be dropped safely");
+    assert.equal(session.actor, "demo:reader");
+  });
+
+  it("drops a mohenTask with an invalid state or surface (E-2)", () => {
+    enterDemoSession("demo:reader");
+    const storage = (globalThis as unknown as { window: { sessionStorage: { setItem: (k: string, v: string) => void } } }).window
+      .sessionStorage;
+    const corrupt = {
+      taskId: "demo:task/x",
+      surface: "not-a-surface",
+      state: "NOT_A_STATE",
+      step: 0,
+      messages: [],
+    };
+    storage.setItem(
+      DEMO_SESSION_STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 1,
+        actor: "demo:reader",
+        startedAt: "x",
+        fixtureVersion: 1,
+        mohenTask: corrupt,
+        handoffTrail: [],
+        surfaceResets: {},
+      })
+    );
+    const session = readDemoSession();
+    assert.ok(session);
+    assert.equal(session.mohenTask, null);
+  });
+
   it("notifies session subscribers on writes and exit; unsubscribe stops notifications", () => {
     enterDemoSession("demo:reader");
     let ticks = 0;

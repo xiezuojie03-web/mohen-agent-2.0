@@ -113,6 +113,33 @@ test.describe("STC-01 demo mohen", () => {
     expect(await reopened.locator(".mohen-task-status__meta").textContent()).toEqual(taskId);
   });
 
+  test("refresh during a waiting task preserves it and allows continued confirmation (B)", async ({ page }) => {
+    await page.goto("/demo");
+    await enterDemoFromEntry(page);
+
+    const seal = page.getByRole("button", { name: "唤起全局墨痕" });
+    await seal.click();
+    const panel = page.getByRole("dialog", { name: "墨痕助手面板" });
+    await panel.locator(".mohen-host__suggestion").getByRole("button", { name: "采纳建议" }).click();
+    await expect(panel.locator(".mohen-task-status")).toContainText("AWAITING_USER_CONFIRMATION", {
+      timeout: TO_CONFIRMATION_MS + 3000,
+    });
+    const taskId = await panel.locator(".mohen-task-status__meta").textContent();
+
+    // 刷新（同一Tab）：DemoSession 与 TaskId 应保留，且等待确认状态可继续。
+    await page.reload();
+    await expect(page.locator(".mo-demo-banner")).toContainText(BANNER_TEXT);
+    await page.getByRole("button", { name: "唤起全局墨痕" }).click();
+    const reopened = page.getByRole("dialog", { name: "墨痕助手面板" });
+    await expect(reopened.locator(".mohen-task-status")).toContainText("AWAITING_USER_CONFIRMATION");
+    expect(await reopened.locator(".mohen-task-status__meta").textContent()).toEqual(taskId);
+
+    // 刷新后仍可继续用户确认并完成（不丢失、不卡死、不重复执行）。
+    await reopened.locator(".mohen-task-confirmation").getByRole("button", { name: "确认执行" }).click();
+    await expect(reopened.locator(".mohen-host__result")).toBeVisible({ timeout: TO_COMPLETED_MS + 3000 });
+    await expect(reopened.locator(".mohen-task-status")).toContainText("COMPLETED");
+  });
+
   test("reset and exit demo clear the session state", async ({ page }) => {
     await page.goto("/demo");
     await enterDemoFromEntry(page);

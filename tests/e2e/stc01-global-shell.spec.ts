@@ -68,6 +68,47 @@ test.describe("STC-01 global shell", () => {
     expect(mohenCalls).toEqual([]);
   });
 
+  test("desktop workface docks MoHen side-by-side with width adjustment (A)", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/explore");
+    const seal = page.getByRole("button", { name: "唤起全局墨痕" });
+    await seal.click();
+    // EXP 为并列工作面：桌面端默认并列协作，工作舞台收缩让位。
+    await expect(page.locator("body[data-mohen-docked='true']")).toHaveCount(1);
+    await expect(page.locator(".mohen-host--docked")).toHaveCount(1);
+    // R4 面板宽度调节：320—520px。
+    const slider = page.locator("#mohenDockWidth");
+    await expect(slider).toBeVisible();
+    await expect(slider).toHaveAttribute("min", "320");
+    await expect(slider).toHaveAttribute("max", "520");
+    // 并列 ↔ 浮动切换。
+    const toggle = page.locator(".mohen-host__dock-toggle");
+    await expect(toggle).toHaveText("浮动");
+    await toggle.click();
+    await expect(page.locator("body[data-mohen-docked='true']")).toHaveCount(0);
+    await expect(page.locator(".mohen-host--docked")).toHaveCount(0);
+    await expect(toggle).toHaveText("并列");
+  });
+
+  test("home keeps low-interference floating (no dock) (A)", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const seal = page.getByRole("button", { name: "唤起全局墨痕" });
+    await seal.click();
+    await expect(page.locator(".mohen-host--docked")).toHaveCount(0);
+    await expect(page.locator(".mohen-host__dock-toggle")).toHaveCount(0);
+  });
+
+  test("mobile keeps bottom overlay without dock (A)", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/explore");
+    const seal = page.getByRole("button", { name: "唤起全局墨痕" });
+    await seal.click();
+    await expect(page.locator(".mohen-host--docked")).toHaveCount(0);
+    // 并列切换在移动端被 CSS 隐藏（display:none），保留底部浮层/抽屉形式。
+    await expect(page.locator(".mohen-host__dock-toggle")).toBeHidden();
+  });
+
   test("no horizontal overflow across contract viewports", async ({ page }) => {
     await page.goto("/");
     for (const width of [1440, 1024, 768, 390, 320]) {
