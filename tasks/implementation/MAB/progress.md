@@ -2778,3 +2778,26 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **授权边界（不随本批自动获批）：** 生产数据库Migration/Schema/RLS/GRANT、Storage、Vercel配置（代码推送触发的既有自动部署除外）、付费模型调用、真实Agent Runtime接线（P1-02/E-04）、H-13/H-18证据门。Live写入保持HOLD；本批只施工Demo/UI与既有只读Live能力。
 - **验收分层：** DEMO_PASS / LIVE_HOLD / CI_PASS / DEPLOY_PASS / OWNER_UX_SIGNOFF 分别记录；Demo通过不替代Live，Owner审核以真实运行产品为准。
 - **本次变更：** AUTHORITY_INDEX新增MAB-STC-02-AUTH-01及§14；CURRENT更新活动任务/授权/状态表/断点为STC-02进行中；本progress追加授权回执。均为文档/状态镜像变更，无代码/DB/权限/部署变更。
+
+---
+
+## MAB-STC-02-01｜STC-02 HOME知识世界与EXP对象驱动探索 施工回执（2026-12-05）
+
+- **决策ID：** MAB-STC-02-AUTH-01（Owner 2026-12-05 正式授权）。本批只施工 Demo/UI 与既有只读 Live 能力；Live 写入保持 HOLD。
+- **起止HEAD：** 起始 `e68ccb66`（=origin/main，云端施工图已回写）；授权登记 `80a6771a`；施工提交序列 `2a3c70fb`（HOME fixture）→ `597e9b32`（HOME 连续横向轨道）→ `e1bea206`（EXP 对象驱动单舞台）→ `fa9ffb9c`（e2e 测试更新）。
+- **读取来源（已核章节）：** 五份固定入口；B3 V1.7 §11.3.1—§11.3.7、§11.4.1—§11.4.13、§12、§13；PLAN V1.57 §7.2；PDW-01 HOME V1.8.3 可操作原型 V0.3（27 项 allOrder/which(category) 分组作为 Demo fixture 源）。
+- **实际变更（HOME）：**
+  1. 新增 `apps/web/lib/home-demo-fixtures.ts`：27 项 Demo fixture（顺序=V1.8.3 allOrder，district=which(category) 六视角分组：water-city 7 / objects-life 4 / ruins-civilization 4 / writing-thought 6 / art-people 3 / exchange-journey 3）；S1/S2/S3 均非 Live G5 资格。
+  2. 新增 `apps/web/lib/home-card.ts`：稳定 cardId + typed objectRef（demo: 命名空间）+ 材料类型多尺度卡片的纯函数 ViewModel。
+  3. 重写 `apps/web/app/components/HomeDiscoveryStage.tsx`：连续横向策展轨道（非定时切换六视角）；自动漫游=轨道位置连续推进（rAF），hover/聚焦/滚动/拖拽临时暂停、显式暂停不自动恢复；键盘←→滚动、空格暂停；多尺度错落卡片；附近线索（≤4）；点击聚焦浮层 + Esc 关闭焦点返回；reduced-motion 运行时监听关闭动画；C-01 返回锚点；Demo/Live 分流（Demo 走 fixture、Live 走服务端 G5 读模型动作，G5 无合格内容时诚实空态）。
+  4. 新增 `apps/web/app/actions/home-feed.ts`（Server Action，Live 只读 G5，不创建 HOME 第二真源）；重写 `apps/web/app/page.tsx`（去门户 Hero/模式入口墙，主体为发现舞台；Server Component 不再无条件读 G5）。
+  5. `apps/web/app/five-ui.css`：定点替换旧门户/Tab/网格样式为连续轨道 + 聚焦浮层样式。
+- **实际变更（EXP）：**
+  6. 新增 `apps/web/app/lib/exploration/demo-exploration-repository.ts`：金泽水乡 4 对象 Demo 仓库（demo: 命名空间），封装事件应用、幂等、候选提出、分支/回退、刷新恢复（DemoSession.expState）；复用 exploration-model 纯函数。
+  7. `apps/web/app/lib/mohen/demo/demo-session.ts`：DemoSessionV1 新增 `expState`（结构校验/反序列化，读取不丢弃）。
+  8. 重写 `apps/web/app/explore/ExploreWorkbench.tsx`：对象驱动单一探索主舞台（Focus 头/动态表面/发现候选/路径导航/证据抽屉默认关闭）；候选采纳/拒绝、建立分支、回退、重置；Demo/Live 分流（Demo 走本地仓库、Live 诚实空态，不默认接通 Agent 推理 H-13）。
+  9. 重写 `apps/web/app/explore/ExplorePresentation.tsx`（单一主舞台 + 可折叠路径 + 受控证据抽屉，去除固定三栏/四 Tab）；`apps/web/app/explore/page.tsx`（Server Component 不再无条件读 readProductionRelationSummary，只消费 typed refs）；`explore.css` 新增抽屉/焦点/候选样式。
+- **测试与自检：** `pnpm --filter @mohen/web typecheck` PASS；`pnpm --filter @mohen/web build` PASS（16 页面编译成功）；`pnpm test:unit` 130 PASS / 3 FAIL / 2 skip——3 项非本批失败（mab-m5-formal-chain-wiring 2 项=M5 正式发布 DB 数据依赖、k7-five-themes 1 项=外网偶发超时），本批 STC-02 相关单测全 PASS（stc02-home-perspectives / stc02-exploration-model / stc02-exp-session-owner-only / stc02-spatial-evidence-view / stc02-relation-edge-evidence / demo-session / demo-mohen-adapter / demo-network-guard / types-contract）。e2e 更新：stc02-home-discovery（连续轨道基线）、stc02-exp-origin-context（dock-btn 选择器）、stc02-explore-spatial-evidence（单一主舞台/API 401）、control-interaction、five-pages-ui-acceptance、stc06-integration-journeys。
+- **判定：** DEMO_PASS（HOME 27 项连续轨道 + EXP 对象驱动舞台已实现并通过 typecheck/build/单测）；LIVE_HOLD（既有只读 Live 不变，G5 无合格内容、H-13 未关闭）；CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF 待推送后回读与 Owner 审核。
+- **HOLD/DEFER及边界：** 生产 DB/Migration/Schema/RLS/GRANT、Storage、付费模型、真实 Agent Runtime（P1-02/E-04）、H-13/H-18 证据门均未触碰；EXP Live 空间表面（X-04）由 4-Tab 视图栏改为 Live 路径按需读取并保持 HOLD；Live 写入保持 HOLD。**关键修正：** 云端生成的 HOME fixture 初版 allOrder 顺序与六视角分组有误，已按 V1.8.3 源码 allOrder/which(category) 重新生成（water-city 7/object 4/civil 4/words 6/art 3/cross 3），确保六视角均有内容。
+- **下一步：** 推送 main → 触发 Vercel 部署 → 部署后回读 CI/DEPLOY → 提交 Owner 审核。

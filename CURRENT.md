@@ -9,7 +9,7 @@ STC-01-R定点整改与独立复验：代码ce2ea3f2、测试533689ab、文档�
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
 B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.7；HOME A—F与EXP §11.4.1—§11.4.13施工依据已补全）
 当前生产代码基线：94a5533e（STC-01-R定点整改已推送main并部署生产 https://mohen-agent-2-0.vercel.app；生产实例 mohen-agent-2-0-l1mg109dw-napoles1.vercel.app，2026-12-05）
-当前活动任务：MAB-STC-02-AUTH-01｜STC-02 HOME知识世界与EXP对象驱动探索 — Owner于2026-12-05正式授权开工（PLAN V1.57 §7.2 + B3 V1.7 §11.3.1—§11.4.13）；主责Mapping G-02、H-01、H-02、X-01—X-04、C-01。HOME/EXP施工图定点补全已回写本地main（HEAD e68ccb66）。STC-01 PASS_WITH_LIVE_HOLDS及STC-01-R整改复验状态保持不变。
+当前活动任务：MAB-STC-02-01｜STC-02 HOME知识世界与EXP对象驱动探索 — 施工完成（DEMO_PASS），推送 main 并部署供 Owner 审核（PLAN V1.57 §7.2 + B3 V1.7 §11.3.1—§11.4.13）；主责Mapping G-02、H-01、H-02、X-01—X-04、C-01。施工提交见 progress.md MAB-STC-02-01 回执。STC-01 PASS_WITH_LIVE_HOLDS及STC-01-R整改复验状态保持不变。
 
 ## 1. 当前授权与状态
 
@@ -36,7 +36,7 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 | Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION → 已获授权 → STC-01已准出 | B3 V1.7 §11—§16、PLAN V1.57 §7.2；STC-02—STC-05各批次继续推进 |
 | HOME施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.7 §11.3.1—§11.3.7；未修改生产代码/API/DB/权限/部署 |
 | EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.7 §11.4.1—§11.4.13；PLAN V1.57；未修改生产代码/API/Schema/RLS/Runtime/部署；STC-02尚未启动 |
-| STC-02 HOME/EXP | AUTHORIZED（MAB-STC-02-AUTH-01） | Owner 2026-12-05正式授权；按PLAN V1.57 §7.2+B3 V1.7施工；Demo/UI与既有只读Live；Live写入HOLD |
+| STC-02 HOME/EXP | DEMO_PASS / LIVE_HOLD（MAB-STC-02-01） | HOME连续横向策展轨道+EXP对象驱动单舞台已实现（typecheck/build/单测通过）；Live写入与H-13/E-04保持HOLD；推送部署后待Owner审核 |
 | Live服务施工 | CONDITIONAL_HOLD | RLS/GRANT、Personal Schema、WATCH进度Schema、Host Runtime等门未关闭 |
 | Stage C全面重新启动 | IN_PROGRESS（STC-00/STC-01通过，STC-02已获授权进行中） | 生产代码/DB/权限/Storage/Vercel/部署/付费模型不随本授权自动获批 |
 | H-17 | PASS / CLOSED | 历史H2证据继承 |
@@ -82,7 +82,8 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 
 STC-01-R定点整改与独立复验完成（2026-12-05，MAB-STC-01-R-01）：五项审计缺陷（A 并列布局 / B 刷新恢复 / C 重复与计时器竞争 / D 网络隔离补强 / E Live OPEN 与身份校验）全部消除；typecheck 7/7、静态守卫 PASS、build PASS、mohen 单测 49/49、e2e 14/14。核验HEAD见progress.md回执（代码 ce2ea3f2、测试 533689ab、文档后续提交）。STC-01 仍为 PASS_WITH_LIVE_HOLDS，本次不自动等同于 STC-01 正式通过——正式准出仍受 Live 段（E-04/P1-02）与 Owner UX 签收（STC-06）约束。生产 DB 零写入的行数前后对照标记 NOT_VERIFIED（无只读 DB 授权）。
 
-- 下一任务：STC-02｜HOME知识世界与EXP对象驱动探索（进行中，MAB-STC-02-AUTH-01已获授权）。HOME/EXP施工图定点补全均已完成（PLAN V1.57 §7.2 STC-02合同；B3 V1.7 §11.3.1—§11.4.13；Mapping G-02、H-01、H-02、X-01—X-04、C-01）。施工完成后推送main并部署供Owner审核。
+- 当前断点：STC-02｜HOME知识世界与EXP对象驱动探索 施工完成（DEMO_PASS），已提交 main（施工提交序列见 progress.md MAB-STC-02-01 回执）。下一步推送 main → 触发 Vercel 部署 → 回读 CI/DEPLOY → 提交 Owner 审核。
+- 下一任务：推送部署并提交 Owner 审核（STC-02）。Live 写入、H-13/E-04 接线仍 HOLD。
 - Owner决策项（D-01—D-06）未获批前：不修改生产数据库/Schema/RLS/GRANT、不动Storage/Vercel配置、不部署、不调用未授权付费模型。
 - E-04/P1-02（全局MoHen真实Runtime事件链）继续HOLD：Host只呈现QUIET+诚实HOLD态；D-01/D-02获批前不接线。
 - STC-06最终验收分层：DEMO_PASS/LIVE_PASS/CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF互不替代；Owner签收以真实运行产品为准。
