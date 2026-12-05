@@ -29,12 +29,12 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 | B3 V1.8 | HOME_EXP_CONSTRUCTION_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS | 在V1.6基础上补齐EXP §11.4.1—§11.4.13；不改变40项Mapping与批次授权 |
 | 40项核心Mapping | 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS | 全局计数维持至STC-06统一复核；STC-01七项分段状态见STC-01报告§3 |
 | Stage C旧范围 | EXECUTOR_ACCEPTED / DEPLOYED / OWNER_ACCEPTANCE_PENDING | 旧批次J1—J8 PASS只代表旧验收范围 |
-| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令原始依据为B3 V1.5+PLAN V1.55；当前施工依据更新为B3 V1.7+PLAN V1.58；STC-02由Owner报告已在本地启动；完成/验收尚未核实 |
+| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令原始依据为B3 V1.5+PLAN V1.55；当前施工依据更新为B3 V1.8+PLAN V1.58；STC-02由Owner报告已在本地启动；完成/验收尚未核实 |
 | STC-00重新准入 | PASS（STC-00_PASS_WITH_LIVE_HOLDS） | 四项准出条件满足；40项基线冻结25/12/3/0；D-01—D-06待Owner决策、E-01—E-08继续HOLD；允许进入STC-01 |
 | STC-01全局底座 | PASS（STC-01_PASS_WITH_LIVE_HOLDS） | 统一状态宿主+六工作面V2适配合同+Demo运行底座全通过；G-01/G-03/G-06 Demo/UI段PASS，G-04/G-05/C-06 Live段HOLD（E-04）；API/Schema/权限零变更 |
-| Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION → 已获授权 → STC-01已准出 | B3 V1.8 §11—§16、PLAN V1.57 §7.2；STC-02—STC-05各批次继续推进 |
-| HOME施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.7 §11.3.1—§11.3.7；未修改生产代码/API/DB/权限/部署 |
-| EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.7 §11.4.1—§11.4.13；PLAN V1.57；未修改生产代码/API/Schema/RLS/Runtime/部署；STC-02尚未启动 |
+| Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION → 已获授权 → STC-01已准出 | B3 V1.8 §11—§16、PLAN V1.58 §7.2；STC-02—STC-05各批次继续推进 |
+| HOME施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.8 §11.3.1—§11.3.7；未修改生产代码/API/DB/权限/部署 |
+| EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.8 §11.4.1—§11.4.13；PLAN V1.58；未修改生产代码/API/Schema/RLS/Runtime/部署；STC-02尚未启动 |
 | Live服务施工 | CONDITIONAL_HOLD | RLS/GRANT、Personal Schema、WATCH进度Schema、Host Runtime等门未关闭 |
 | Stage C全面重新启动 | IN_PROGRESS（STC-00/STC-01通过；STC-02本地启动报告待验证；STC-03图册补全完成） | 生产代码/DB/权限/Storage/Vercel/部署/付费模型不随本授权自动获批 |
 | H-17 | PASS / CLOSED | 历史H2证据继承 |
@@ -80,7 +80,7 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 
 STC-01-R定点整改与独立复验完成（2026-12-05，MAB-STC-01-R-01）：五项审计缺陷（A 并列布局 / B 刷新恢复 / C 重复与计时器竞争 / D 网络隔离补强 / E Live OPEN 与身份校验）全部消除；typecheck 7/7、静态守卫 PASS、build PASS、mohen 单测 49/49、e2e 14/14。核验HEAD见progress.md回执（代码 ce2ea3f2、测试 533689ab、文档后续提交）。STC-01 仍为 PASS_WITH_LIVE_HOLDS，本次不自动等同于 STC-01 正式通过——正式准出仍受 Live 段（E-04/P1-02）与 Owner UX 签收（STC-06）约束。生产 DB 零写入的行数前后对照标记 NOT_VERIFIED（无只读 DB 授权）。
 
-- 下一任务：STC-02｜HOME知识世界与EXP对象驱动探索；HOME/EXP施工图定点补全均已完成（PLAN V1.57 §7.2 STC-02合同；B3 V1.8 §11.3.1—§11.4.13；Mapping G-02、H-01、H-02、X-01—X-04、C-01）。须Owner对STC-02批次明确授权后开工。
+- STC-02：Owner报告已在本地启动施工；当前main尚无代码提交/完成/验收证据，按LOCAL_WORK_STARTED_REPORTED / COMPLETION_NOT_VERIFIED记录。不得标记STC-02完成或验收通过。
 - Owner决策项（D-01—D-06）未获批前：不修改生产数据库/Schema/RLS/GRANT、不动Storage/Vercel配置、不部署、不调用未授权付费模型。
 - E-04/P1-02（全局MoHen真实Runtime事件链）继续HOLD：Host只呈现QUIET+诚实HOLD态；D-01/D-02获批前不接线。
 - STC-06最终验收分层：DEMO_PASS/LIVE_PASS/CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF互不替代；Owner签收以真实运行产品为准。
