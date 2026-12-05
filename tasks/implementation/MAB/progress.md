@@ -2621,3 +2621,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **HOLD/DEFER及边界：** D-01—D-06（需Owner决策：P1-01生产RLS/GRANT、P1-02 Runtime接线、Personal/WATCH Schema迁移、Storage/Vercel/部署、付费模型口径、中期验收节奏）；E-01—E-08（HOLD门：9表RLS+2表无策略+GRANT、Personal Schema、watch_sessions结构、Host真实事件链、H-18、H-01—H-16继承、m1 HTTP红灯、生产HTTP/浏览器NOT_VERIFIED）。DB集成测试NOT_RUN（STC-00范围外）；旧B3 V1.4批次证据一律不继承。
 - **40项基线冻结：** 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS；处置A=17、B=13、C=8、共享=2；详见STC-00报告§4。
 - **下一步：** STC-01｜全局体验底座、唯一MoHen Host与Demo运行底座（PLAN V1.55 §7.2 STC-01合同；G-01、G-03—G-07、C-06）。
+- **提交回执：** commit 3555689481e83948ca77ad59b147a250ee3f0df6（parent b1a16646，4文件：STC-00报告新增+CURRENT/AUTHORITY_INDEX/progress更新）；推送main fast-forward成功（b1a16646..35556894）；推送后CI按run记录复核。
