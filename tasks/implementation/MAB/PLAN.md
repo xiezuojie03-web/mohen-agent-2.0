@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.54
+版本：V1.55
+
+本版更新（V1.55 / 2026-12-05）：依据Owner授权，执行PDW最终体验基线工程化转译补全与Stage C重新准入准备。B3唯一施工图更新为内容版本V1.5，阶段B唯一总报告在原文件中更新为内容版本V1.2；保留PDW-00—06签收成果及R4为本专项体验权威，新增屏幕级施工、Demo/Mock/Preview、API/Schema/RLS/GRANT/Agent Runtime/跨面合同、40项最终矩阵、技术完整性审查和本地平台统一交接。重写本节STC-00—STC-06任务合同，保留全部原编号、40项Mapping ID、R-01—R-13及依赖原则；旧STC授权只覆盖B3 V1.4，不自动扩展到V1.5。当前仅完成文档修订，不授权生产代码、数据库、权限、部署或Stage C施工；新范围必须由Owner另行授权。
 
 本版更新（V1.54 / 2026-12-04）：依据Owner授权及阶段C施工计划影响核查结果，按工作面工程量与端点依赖重排STC-02—STC-05：STC-02 HOME/EXP自身能力（含C-01）；STC-03 Studio/Admin；STC-04 Personal Space（含W-05个人行为服务）；STC-05 WATCH（含W-01—W-04及C-02—C-05跨面连接）。C-06明确为STC-01全局Host/通用适配基础，工作面适配随各批次渐进接入。保留STC-00—STC-06、40项Mapping ID和R-01—R-13测试标准；更新Mapping主批次、连接责任、依赖/并行规则、W-05分阶段交付和回归覆盖。阶段B总报告§13.2—§13.5及阶段C专项审查报告保持历史原文，V1.54明确其旧批次分配不再作为后续阶段C施工依据。增加STC-00本地执行宿主实机验收准出要求。本次仅修订施工计划与治理导航/状态镜像，不启动STC-00或阶段C施工，不构成阶段C施工授权。
 
@@ -643,205 +645,215 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 阶段B成果总报告、B0.2专属报告、其他附属技术文档、子阶段回写、版本冻结、冲突处理及体量控制的详细规则，统一见[阶段B成果总报告与附属技术文档治理标准](STAGE_B_REPORT_GOVERNANCE_STANDARD.md)。本计划保留以下不可变要求：
 
-- 阶段B总报告V1.1是唯一连续更新的阶段级汇总与导航文件；B0—B5的阶段级结论、状态和成果指针须同步回写，不要求把所有子阶段明细堆积在总报告。
+- 阶段B总报告文件tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md是唯一连续更新的阶段级汇总与导航文件；当前内容版本V1.2，V1.1的Owner正式签署历史保留；B0—B5及签署后专项的结论、状态和成果指针须同步回写。
 - B0.2专属报告是Owner明确批准设立的唯一子阶段详细成果报告，承载完整核查矩阵与差异解决方案，并作为B0.3直接依据；不得另建第二份B0.2矩阵或差异台账。
-- 其他专项文档仅承载有独立使用/维护价值且由PLAN或总报告登记的内容；总报告必须登记其路径、版本、责任及状态。
+- B3唯一施工图继续使用原路径tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前内容版本V1.5；其他专项文档仅承载有独立使用/维护价值且由PLAN或总报告登记的内容；总报告必须登记其路径、版本、责任及状态。
 - 子阶段准出必须核验总报告同步、引用有效及结论与证据一致；缺失或冲突时不得准出。
 - PLAN仍唯一规定阶段B施工顺序、范围、准入/准出和验收；总报告及附件不得替代PLAN或改写专业合同。
 
 ### 7.2 阶段C｜全平台工程实施与验证
 
-**唯一编号规则：** 阶段C只使用 **STC-00—STC-06** 作为任务/施工批次编号；原C0—C6阶段任务编号废止。B3施工图中的 **C-01—C-06是40项Mapping中的稳定工程识别ID，不是阶段C任务编号**，不得与STC编号混淆，也不得因本轮批次重排而重编号或删除。
+**唯一编号规则：** 阶段C只使用STC-00—STC-06作为任务/施工批次编号。B3施工图中的C-01—C-06继续是40项核心Mapping中的稳定工程识别ID，不是阶段C任务编号，不得重编号、删除或与STC混淆。
 
 | 唯一编号 | 阶段C任务 | 任务性质 |
 |---|---|---|
-| STC-00 | 阶段C准入、授权与施工基线冻结 | 阶段准入门，不实施业务代码 |
-| STC-01 | 全局体验底座与唯一墨痕宿主 | 工程建设批次 |
-| STC-02 | HOME知识世界与EXP探索能力 | 工程建设批次 |
-| STC-03 | Studio生产体验与Admin治理工作面 | 工程建设批次 |
-| STC-04 | Personal Space个人空间与私有数据服务 | 工程建设批次 |
-| STC-05 | WATCH正式消费与跨工作面连接 | 工程建设批次 |
+| STC-00 | 阶段C重新准入、授权与施工基线冻结 | 准入门；不实施业务代码 |
+| STC-01 | 全局体验底座、唯一MoHen Host与Demo运行底座 | 工程建设批次 |
+| STC-02 | HOME知识世界与EXP对象驱动探索 | 工程建设批次 |
+| STC-03 | Studio五阶段生产舞台与Admin治理工作台 | 工程建设批次 |
+| STC-04 | Personal Space个人体验与私有数据服务 | 工程建设批次 |
+| STC-05 | WATCH作品世界、正式消费与跨工作面连接 | 工程建设批次 |
 | STC-06 | 全平台集成、回归、最终验收与Owner签收 | 唯一集成验收及阶段关闭门 |
 
-**总体使命：** 依据最终获批的MHKA设计权威、MHKA-02及其唯一详细体验下位合同、现行有效专业合同及阶段B最终施工图册，将M5工程建设到获批产品目标，并以可复核测试证据形成正式交付。当前M5代码能力不是产品目标上限；工程执行方负责按图施工和运行验证，不负责自行决定产品设计方向、修改上位架构或裁剪产品目标。
+**本阶段唯一产品体验基线：**
+- PDW-00—06最终签收成果是产品体验验收依据；PDW-06 R4是屏幕级布局、视觉层级、工作面关系和交互结构基线。
+- MHKA-00—05及现行专业合同继续约束架构、数据、权限和运行方式；不得以旧代码、旧组件、正式数据为空或专业合同未写明为由缩减PDW体验。
+- B3唯一施工图为原文件路径、内容版本V1.5；阶段B唯一总报告为原文件路径、内容版本V1.2；40项Mapping ID和R-01—R-13保持不变。
+- 本节及B3 V1.5是本轮Stage C的唯一施工组织和工程合同入口。旧STC-00—STC-06的执行结果仅是旧B3 V1.4授权范围的历史证据，不自动构成本轮V1.5范围的准入或验收。
 
-**阶段C总准入条件：** 阶段B B0—B5全部完成；阶段B总报告V1.1及PLAN登记的专属成果文件经Owner正式签署/冻结；Owner另行明确阶段C启动授权及本轮获准范围；施工图册版本、main基线和环境基线可锁定。阶段B签署但无阶段C独立授权时，阶段C仍为NOT_AUTHORIZED。
+**阶段C重新准入条件：**
+1. 阶段B专项文档修订任务完成，B3 V1.5、阶段B总报告V1.2、PLAN V1.55均已进入main。
+2. Owner另行明确新范围Stage C授权、批次范围、是否允许数据库/权限/部署变更及可并行任务；本次文档授权不等于Stage C施工授权。
+3. STC-00重新核验main HEAD、环境、CI、部署、执行宿主、数据库迁移、权限和回滚；旧STC-00通过记录不能直接继承为V1.5准入通过。
+4. Demo/UI施工与Live服务施工必须分开记录；Demo通过不得替代Live数据、权限、Runtime和生产验收。
+5. 所有Live HOLD必须有明确依赖、责任、解除证据和禁止动作；不得由本地开发平台自行解释或解除。
 
 **阶段C统一施工纪律：**
-- 单main；每项任务记录起止SHA、变更文件、测试、CI、部署、数据迁移（如另获授权）、缺陷和回滚方案。
-- STC-00通过后，STC-01是STC-02—STC-05共同的全局底座前置。STC-02（HOME/EXP）、STC-03（Studio/Admin）和STC-04（Personal Space）在STC-01验收后，分别按自身Mapping、专业合同、授权和共享写入条件推进；不要求按STC-02→03→04强制串行。STC-05（WATCH）真实消费依赖STC-03合法发布链；WATCH与HOME/EXP、Personal Space的连接按各自两端端点就绪逐项开放。
-- HOME/EXP自身能力建设明确前置于跨工作面连接：归入STC-02，在STC-01验收且自身Mapping依赖/授权满足后启动；不等待Studio/Admin、Personal Space或WATCH整批完成。STC-02内部HOME与EXP可按各自依赖并行，EXP证据规则→对象/事件模型→运行时证据读取/呈现按其语义依赖实施。
-- C-01—C-05是跨工作面连接Mapping；C-06是全局唯一Host与工作面适配Mapping。C-06的Host基础由STC-01负责，工作面适配器随STC-02—STC-05各批次渐进接入；不得把C-06重复分配为STC-05业务连接施工单元。
-- 每个建设批次内部必须依次完成：准入与依赖核验、实施、批次测试、批次验收、缺陷修复及受影响回归；这些是任务内控制环节，不另设第二套编号。
-- STC-06统一执行跨工作面集成、全平台回归、缺陷最终核对、正式交付报告及Owner真实体验签收。
-- 优先复用已有能力；不以UI完成代替真实业务能力；不得突破Owner/Project作用域、数据真源、权限、D/L/G、Gate、Registry、Runner及发布/权利合同。
-- 发现设计/合同/施工图冲突，或实施中必须改变上位设计时，暂停受影响单元并提交正式设计变更审查及Owner裁决；获批后更新相应设计权威/合同和施工图，完成影响分析后方可继续。工程执行方不得自行裁决设计方向。
+- 单main；每个STC任务记录起止SHA、变更文件、测试、CI、部署、迁移（如另获授权）、缺陷、回滚和Owner授权范围。
+- STC-00通过后，STC-01是STC-02—STC-05共同底座前置。
+- STC-01通过后，STC-02（HOME/EXP）、STC-03（Studio/Admin）、STC-04（Personal Space）按自身Mapping、专业合同、授权和共享写入冲突条件推进；不要求三者整批串行。
+- STC-05的WATCH自身能力可在其依赖满足后施工；C-02—C-05连接必须等待源端和目标端能力分别验收。Studio/Admin真实发布链是C-04和WATCH正式消费的硬依赖。
+- HOME/EXP自身能力归STC-02，不能被STC-05跨面接线任务替代；C-01由STC-02完成；C-06通用Host基础归STC-01，各工作面适配随对应批次渐进接入。
+- 每批次内部依次执行准入/依赖核验、施工、单元测试、批次验收、缺陷修复及受影响回归；这些是任务内控制环节，不新增任务编号。
+- 优先复用M5既有Project、ResearchTask/Event、StudyAssetReceipt、Delegation、ExecutionControl、ExecutionReceipt、AssetRevision、WorkRevision、PublishedPointer、D/L/G、Gate、Registry、Runner；不得创建第二套同义真源。
+- 每个工作面必须同时有DEMO和LIVE状态合同。没有正式业务数据不是不实现页面的理由；DEMO必须完整可体验且与LIVE完全隔离。
+- 发现设计/合同/施工图冲突，暂停受影响单元并提交正式设计变更审查及Owner裁决；工程执行方不得自行裁决产品方向。
+- 浏览器自动化不可用不阻断文档施工、组件/DOM/CSS/API/数据库检查；没有真实浏览器证据的视觉交互项目必须NOT_VERIFIED，不得伪造PASS。
 
-**40项Mapping唯一主批次归属（37项施工单元 + 3项准入/共享引用）：**
+**40项Mapping唯一主批次归属：**
 
 | 主批次 | Mapping ID | 数量 | 责任说明 |
 |---|---|---:|---|
-| STC-01 | G-01、G-03、G-04、G-05、G-06、G-07、C-06 | 7 | 全局壳、唯一Host基础、跨工作面适配器共同机制 |
-| STC-02 | G-02、H-01、H-02、X-01、X-02、X-03、X-04、C-01 | 8 | HOME/EXP自身能力及HOME→EXP内部连接 |
-| STC-03 | S-01—S-04、A-01—A-04、M5-01、M5-03 | 10 | Studio生产与Admin治理，含合法发布端 |
-| STC-04 | P-01—P-03、W-05 | 4 | Personal Space核心与个人行为服务/数据合同 |
-| STC-05 | W-01—W-04、C-02、C-03、C-04、C-05 | 8 | WATCH消费、媒资/进度及面向WATCH的跨工作面连接 |
-| STC-00准入/共享引用 | AUTH-01、AUTH-02、M5-02 | 3 | 只作为准入或共享依赖核对，不重复创建施工单元 |
+| STC-01 | G-01、G-03、G-04、G-05、G-06、G-07、C-06 | 7 | 全局壳、唯一Host、通用适配基础、Demo运行底座 |
+| STC-02 | G-02、H-01、H-02、X-01、X-02、X-03、X-04、C-01 | 8 | HOME/EXP自身能力及HOME→EXP连接 |
+| STC-03 | S-01—S-04、A-01—A-04、M5-01、M5-03 | 10 | Studio生产、Admin治理、合法发布源端 |
+| STC-04 | P-01—P-03、W-05 | 4 | Personal Space核心、个人行为服务和私有数据 |
+| STC-05 | W-01—W-04、C-02、C-03、C-04、C-05 | 8 | WATCH正式消费及面向WATCH的跨工作面连接 |
+| STC-00共享准入 | AUTH-01、AUTH-02、M5-02 | 3 | 共享身份/安全/Runtime准入引用；具体修复在相关批次按本节责任分解 |
 | **合计** | **40项稳定Mapping全部覆盖** | **40** | STC-06对全部40项作最终集成验收引用，不重复建设 |
 
-**跨工作面连接责任与端点依赖：**
+AUTH-01/AUTH-02是共享安全门：STC-00核实身份、权限和RLS基线；实际表/接口修复由对应工作面批次承担，涉及Studio/Publication由STC-03，EXP由STC-02，Personal由STC-04，WATCH由STC-05，通用Host上下文由STC-01。M5-02的现有执行资产由STC-01/03按Host接线和Studio生产流程复用，不创建第二Runtime。
 
-| Mapping | 连接定义 | 主责任批次 | 关联端点/批次 | 准入原则 |
+**跨工作面连接责任：**
+
+| Mapping | 连接定义 | 主责任批次 | 端点依赖 | 准入原则 |
 |---|---|---|---|---|
-| C-01 | HOME→EXP | STC-02 | 同批HOME与EXP | 两端自身能力及证据/对象合同就绪后，在STC-02内连接 |
-| C-02 | HOME→WATCH | STC-05 | STC-02 HOME源端 | HOME来源能力与WATCH合法消费端点均就绪后连接 |
-| C-03 | EXP↔WATCH | STC-05 | STC-02 EXP源端 | EXP对象/证据能力与WATCH合法消费端点均就绪后连接 |
-| C-04 | Studio→Admin→WATCH | STC-05 | STC-03生产/治理源端 | Studio/Admin真实发布链与WATCH消费端点均就绪后连接 |
-| C-05 | WATCH↔Personal Space | STC-05 | STC-04个人数据/授权端点 | WATCH进度/行为与PersonalDataGrant、Resume/收藏等服务均就绪后连接 |
-| C-06 | 全局唯一MoHen Host与工作面适配 | STC-01 | STC-02—STC-05各工作面渐进适配 | STC-01建设唯一Host和通用适配合同；各工作面在自身批次接入，不重复施工C-06 |
+| C-01 | HOME→EXP | STC-02 | 同批HOME与EXP | 两端自身能力、TypedRef和ReturnAnchor就绪后连接 |
+| C-02 | HOME→WATCH | STC-05 | STC-02 HOME源端 | HOME来源能力与WATCH合法消费端均就绪 |
+| C-03 | EXP↔WATCH | STC-05 | STC-02 EXP源端 | EXP对象/证据能力与WATCH消费端均就绪 |
+| C-04 | Studio→Admin→WATCH | STC-05 | STC-03生产/治理源端 | 同一WorkRevision经过真实治理/发布并可被WATCH精确消费 |
+| C-05 | WATCH↔Personal Space | STC-05 | STC-04个人数据/授权端点 | WATCH进度/行为与PersonalDataGrant、Resume/收藏服务均就绪 |
+| C-06 | 全局唯一MoHen Host与工作面适配 | STC-01 | STC-02—STC-05渐进适配 | STC-01建立唯一Host/通用合同；各工作面在自身批次完成实际接线 |
 
-C-01—C-05是稳定的连接责任卡，不是独立施工批次，也不构成C-01到C-05的强制先后顺序。主责任批次承担连接端到端的Mapping验收；关联批次负责提供源端/目标端自身能力和接口证据。目标端未就绪时，只将对应连接标记HOLD/DEFER，不阻断不依赖该连接的工作面自身能力建设。
+C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺序。主责任批次承担端到端验收；关联批次提供源端/目标端能力。端点未就绪时只将对应连接标记HOLD/DEFER，不阻断不依赖该连接的工作面自身能力施工。
 
-#### STC-00｜阶段C准入、授权与施工基线冻结
+#### STC-00｜阶段C重新准入、授权与施工基线冻结
 
-1. **目标/范围：** 将阶段B签署基线转化为本轮明确获准施工的STC任务、施工图ID、变更范围和禁止变更项；核实阶段C是否具备启动条件。
-2. **输入/前置/授权：** 阶段B总报告V1.1的Owner签署记录；Owner独立阶段C启动授权；本节STC-01—STC-06任务定义；当前main HEAD、CURRENT、progress、CI和部署状态。
-3. **执行任务：** 核对签署主体/时间/版本；列明本轮获准STC任务及可并行范围；冻结施工图版本和Mapping ID；核对main单分支、CI可用性、自动生产部署隔离、持久非生产环境、数据库/Storage/凭据、费用与回滚基线；完成本地执行宿主实机验收，记录工具/版本、仓库根路径、main HEAD、权威文件读取、Node/pnpm及测试命令、CI/提交能力、密钥隔离、单main写入和失败恢复能力。
-4. **禁止事项/边界：** 无独立授权不得写业务代码；不得默认STC-01—STC-06全部同时获准；不得修改生产DB、RLS、身份权限、Agent Runtime、Runner/Registry、Gate或部署配置，除非对应专业授权明确包含；宿主未通过验收时只阻断该宿主接手，不得伪称已具备施工能力。
-5. **交付物/路径：** 唯一阶段C执行记录归入tasks/implementation/MAB/progress.md；获准任务/施工图引用同步至CURRENT；不得另建平行施工计划。
-6. **验证/验收证据：** main HEAD和工作区干净状态；精确SHA的CI状态；环境映射、数据库迁移状态、权限/凭据和部署隔离证据；Owner授权范围可追溯；宿主验收的实际命令、输出、版本和能力边界。
-7. **准出条件：** 本轮授权范围、冻结项、环境、恢复方案、执行宿主及STC-01首批依赖均明确；否则保持STAGE_C_NOT_AUTHORIZED或HOLD。宿主未实测通过不得由该宿主执行后续施工。
-8. **失败/阻塞/回滚：** 授权缺失HOLD；CI宿主不可用CI_BLOCKED；环境不一致HOLD；宿主能力未验证NOT_VERIFIED；未发生施工则NOT_RUN；不得先施工后补授权。
-9. **后续关系：** STC-00是所有建设任务的共同准入门，不代表任何业务建设或验收完成。
+1. **目标/范围：** 重新确认B3 V1.5、阶段B总报告V1.2、PLAN V1.55与新STC范围一致；核实Owner新授权、main基线、环境、执行宿主、CI/部署隔离、数据库/Storage/凭据、回滚和费用边界。
+2. **唯一输入：** 根AGENTS.md；本PLAN V1.55；B3 V1.5 §11—§16；阶段B总报告V1.2 §14；PDW-00—06签收成果和R4；MHKA-00—05及专业合同；当前main、CURRENT、progress、Supabase只读状态和部署证据。
+3. **施工范围：** 仅准入核验、授权范围冻结和环境基线记录；不写业务代码、不改数据库、不改权限、不部署。
+4. **必须核验：** Owner授权的具体STC任务、Mapping范围、是否允许Schema/RLS/GRANT/部署；main HEAD与工作区干净；本地开发宿主实机可读取权威文件、执行测试、提交main并保留证据；CI、部署、数据库迁移、密钥隔离、回滚路径；生产和Demo环境边界。
+5. **交付证据：** 授权原文/日期/范围、精确HEAD、环境映射、CI状态、宿主工具及版本、测试命令和真实输出、数据库迁移基线、部署回滚证据；写入progress并同步CURRENT。
+6. **禁止事项：** 不得将旧B3 V1.4授权自动扩展为V1.5；不得默认全部STC任务均获授权；不得先施工后补授权；不得读取或输出密钥值。
+7. **准出条件：** 新范围Owner授权明确；B3 V1.5与PLAN V1.55一致；main/CI/环境/宿主/回滚均可验证；STC-01依赖明确。否则STAGE_C_NOT_AUTHORIZED/HOLD。
+8. **失败状态：** 授权缺失HOLD；CI/宿主不可用CI_BLOCKED；环境证据不足NOT_VERIFIED；未执行施工NOT_RUN。不得以旧STC-00 PASS覆盖本次重新准入。
 
-#### STC-01｜全局体验底座与唯一墨痕宿主
+#### STC-01｜全局体验底座、唯一MoHen Host与Demo运行底座
 
-1. **目标/范围：** 落实全局根布局、全局导航、账户入口、移动导航、页尾、设计Token、唯一MohenHost及统一情境/状态/回执承载，并建立所有工作面复用的Host适配基础。
-2. **输入/前置/授权：** STC-00通过；Owner对STC-01的明确批次授权；阶段B最终施工图及G-01/G-03—G-07/C-06对应Mapping；Session/角色/ACL和Agent Runtime事件接口的有效合同与就绪证据。
-3. **执行任务：** 继承现有根布局和组件；按施工图完成桌面/移动全局壳、唯一Host装配、ContextEnvelope适配、真实状态与Receipt呈现；定义并实现工作面适配器的通用挂载、上下文边界和事件/回执合同；验证各路由只挂载一次、上下文边界和用户控制。各工作面的具体适配接线随对应批次完成。
-4. **禁止事项/边界：** 不创建多个全局墨痕实例；不以静态占位或mock冒充真实情境/事件；不擅自改变Session、ACL、Runtime或Provider合同；不把通用适配机制完成冒充六工作面真实接线全部完成。
-5. **批次内控制与交付：** 先核硬依赖，再按Mapping拆成可独立验证、提交和回滚的执行单元；完成定向测试、CI、浏览器视口/键盘/触控检查和批次验收；证据写入progress并关联精确commit。
-6. **验收证据：** 根布局/组件调用链、真实Session/角色状态、Host事件与Receipt、通用适配器合同、桌面及移动视口测试、精确SHA和CI回执。
-7. **准出条件：** 本任务授权范围内Mapping完成；硬依赖、批次测试和回归通过；无未披露的阻断/严重缺陷；通用Host能力可供后续工作面接入，但各工作面适配仍须在自身批次验收。
-8. **失败/阻塞/回滚：** 依赖缺失HOLD；运行证据不足NOT_VERIFIED；测试失败保留FAIL并定向修复；按任务单元回滚。
-9. **后续关系：** 为STC-02—STC-05提供唯一全局体验底座；工作面适配器按各批次渐进接入，不能因STC-01通过而宣称所有C-06工作面接线完成。
+1. **输入/权威：** B3 V1.5 §11.2、§12、§13.1—§13.3、§13.6、§13.9；PDW-00、PDW-06 R4；MHKA-02/04/05；EXPERIENCE_CONTRACT、AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、SECURITY_ACCESS_CONTRACT。
+2. **工程范围：** 全局AppShell、导航、账户入口、移动导航、页尾、Token/共享组件；唯一MoHenHost；ContextEnvelope/TaskReceipt/ExecutionReceipt/Checkpoint适配；全局DemoSessionProvider、ModeBanner、Demo路由和网络隔离守卫；通用SurfaceAdapter注册。
+3. **保留资产：** 当前layout、GlobalNav、GlobalFooter、MobileNav、design tokens、MohenHost/host-context/adapter-contract、packages/agent-runtime、packages/experience-engine、packages/data-access、M5执行/回执Repository。先评估再改造，不重建同义Runtime。
+4. **必须替换/改造：** 静态悬浮宿主改为统一状态宿主；清除各工作面第二套常驻Agent UI；Adapter从声明式布尔值升级为带getContext/getAllowedActions/getReturnAnchor/subscribeTaskState的适配合同；Host必须能呈现真实状态或明确HOLD。
+5. **API/数据/权限依赖：** 使用B3 §13.1—§13.3公共类型和错误合同；Live请求服务端派生Actor；使用受控M5 Runtime接线；Demo使用单一Fixture graph和sessionStorage，不访问Live API/DB/Provider。
+6. **Demo验收：** 能进入/退出/重置Demo；全局MoHen能展示建议、确认、模拟任务、Receipt、结果返回；页面导航后同一Demo任务和上下文不丢失；网络拦截证明无Live调用。
+7. **Live验收：** Host只有在真实Runtime事件、TaskReceipt和权限接线通过后才可显示RUNNING/COMPLETED；仅静态组件或Adapter注册不能通过。
+8. **回归/证据：** 单一Host实例、各路由挂载、状态转换、键盘/移动端、Demo网络隔离、真实事件与Receipt、CI和精确Commit。
+9. **禁止事项：** 不创建第二Agent/Runtime/ExecutionReceipt；不使用service_role/postgres作为浏览器通道；不把Demo执行标为真实Provider执行。
+10. **准出条件：** 全局底座、Demo隔离和通用适配合同通过；Live未接通的能力保留HOLD，不得因此宣称C-06全工作面完成。
 
-#### STC-02｜HOME知识世界与EXP探索能力
+#### STC-02｜HOME知识世界与EXP对象驱动探索
 
-1. **目标/范围：** 建设HOME自身知识发现能力与EXP自身探索能力，包括HOME合法读模型、六视角策展/漫游/焦点/返回状态，以及EXP证据表达、探索对象/事件/状态、空间证据基础读取与安全降级；完成HOME→EXP的C-01连接。
-2. **输入/前置/授权：** STC-00通过；STC-01已验收；Owner对STC-02及本轮具体Mapping明确授权；对应读模型、证据资格、对象/事件、权限、持久化、Agent上下文和专业合同依赖就绪。STC-02不等待STC-03—STC-05整批完成。
-3. **执行任务：**
-   - HOME：完成G-02及H-01/H-02适用施工单元，建设合法读模型、六视角策展、连续漫游、焦点与返回状态；只消费具备资格的真实数据。
-   - EXP：先冻结X-01逐边证据字段、来源/Revision绑定、资格与UNKNOWN判定规则；再按规则建设X-02 Candidate/Focus/Claim/Source/Trail/Branch/Transition/Checkpoint对象及事件模型；随后完成X-01运行时对对象和证据关系的真实读取、校验与呈现。落实X-03 Owner-only默认拒绝基线；涉及个人数据的Operator例外，须在STC-04 PersonalDataGrant服务/合同就绪后接入；其他跨Owner例外须满足SECURITY合同中具名、限定对象/用途/动作/期限、可撤回及可审计要求。X-04按B3基础范围接入空间证据读取和空态/未知状态。
-   - HOME→EXP：在HOME和EXP两端自身能力及C-01 Mapping条件就绪后，完成typed refs、最小情境、目标端重新鉴权和ReturnAnchor；不得传递资格或权限。
-   - H-18高级空间能力仍受真实来源、专业证据及授权门约束；基础观察、空态、UNKNOWN和安全降级按B3施工图执行。
-4. **禁止事项/边界：** 不把未验证关系包装为事实；不绕过证据资格、Owner/Project隔离、PersonalDataGrant或用户确认；不以样例数据冒充生产Feed；不把EXP会话、Candidate或WatchSession混作个人数据真源；不得将H-18高级空间能力标记为已实现。
-5. **批次内控制与交付：** HOME与EXP可按自身依赖分段或并行推进；X-01规则、X-02对象/事件、X-01运行接线须按上述语义依赖实施；C-01连接单独记录准入、测试和验收；共享文件/Schema/接口有冲突时不得并行写入。
-6. **验收证据：** HOME六视角/合法读模型/漫游与返回状态；EXP逐边证据、对象事件/幂等/恢复、Owner-only与Grant边界、空间证据安全状态；C-01同一对象交接、目标端重新鉴权、Receipt/Checkpoint及用户确认记录。
-7. **准出条件：** 本轮授权范围内HOME/EXP自身能力及C-01均有真实证据通过；C-02/C-03等面向WATCH的连接不属于STC-02整体准出前置，按STC-05端点就绪另行验收。
-8. **失败/阻塞/回滚：** 证据或对象关系不可靠时关闭相应发现/探索入口并HOLD；C-01失败仅回退该连接及受影响单元，不无差别回滚已验收的HOME/EXP独立能力；安全/权限失败按失败关闭处理。
-9. **后续关系：** 为STC-05的EXP/HOME→WATCH连接提供源端能力；不要求等待STC-03、STC-04或STC-05整体完成。
+1. **输入/权威：** B3 V1.5 §11.3—§11.4、§11.9、§12.3、§13.1—§13.4；PDW-01、PDW-03、PDW-06 R4；现有read_model、G5、ExperienceEngine、EXP证据合同。
+2. **工程范围：** HOME六视角连续横向策展舞台、27项Demo身份、多尺度卡片、自动漫游/暂停/附近线索/对象聚焦/返回锚点；EXP对象驱动舞台、八类对象生命周期、证据/空间/时间/关系、分支/轨迹/回退/恢复；C-01 HOME→EXP。
+3. **保留资产：** HomeDiscoveryStage、home-perspectives、readProductionRelationSummary、现有read_model与G5；ExploreWorkbench、ExplorationModel、现有explore_sessions、空间证据读取及ExperienceEngine。保留真实数据源，不保留与R4冲突的旧布局作为最终主体。
+4. **必须替换/改造：** HOME从视角切换/单视角Feed改为连续横向策展；cardId必须稳定且对象引用typed；EXP从普通表单/内存模型升级为可恢复状态和事件模型；HOME→EXP传递对象Revision、source/evidence refs和卡片位置。
+5. **API/Schema/权限：** 按B3 §13.3 EXP API及§13.4 explore_sessions/event候选；Owner-only默认拒绝；RLS/GRANT逐表验收；H-18高级空间能力继续独立HOLD，不伪造正向证据。
+6. **Demo验收：** HOME 27项内容完整漫游；EXP八类对象可提议/确认/拒绝/分支/回退/恢复；从HOME进入EXP并返回原卡片和位置；刷新/页面导航恢复DemoSession。
+7. **Live验收：** 只显示G5合格数据；无数据显示Live空态，不自动填Demo；对象和证据引用真实可追溯；RLS跨Owner负向测试通过。
+8. **回归/证据：** 视口、键盘、Reduced Motion、对象版本冲突、会话恢复、证据状态、权限、C-01端到端。
+9. **禁止事项：** 不把六视角缩减成按钮；不把EXP缩减成搜索表单；不以Demo数据冒充Live；不将H-18高级能力标记为完成。
+10. **准出条件：** HOME/EXP自身能力和C-01分别通过本批次要求；C-02/C-03等WATCH连接不阻断本批次自身能力。
 
-#### STC-03｜Studio生产体验与Admin治理工作面
+#### STC-03｜Studio五阶段生产舞台与Admin治理工作台
 
-1. **目标/范围：** 按施工图完成Studio委托、研究、认识、创作、交付的真实生产体验，以及Admin治理工作区、四类队列、权限和审计路径。
-2. **输入/前置/授权：** STC-00通过；STC-01已验收；本任务Owner授权；真实Project/Owner/ACTIVE、Schema、D/L/G资格、权利、CAS/幂等、独立Reviewer等依赖合同已满足或明确隔离。
-3. **执行任务：** 完成S-01—S-04、A-01—A-04及M5-01/M5-03对应施工单元；完成Studio U0—U4、Project/Root/DirectorPlan/WorkRevision接线；完成Admin工作区、四类治理队列、权限和审计路径；复用既有M5服务，不以页面流程代替真实业务状态。
-4. **禁止事项/边界：** 不绕过Owner/Project作用域、D/L/G、独立Gate/Reviewer、权利及发布合同；不将Creator自检冒充独立审核；不把本批次生产/治理端点完成冒充WATCH消费完成。
-5. **批次内控制与交付：** 按Mapping拆分原子执行单元；逐项执行单元/API/数据/权限/Agent/浏览器测试，完成缺陷修复和受影响回归；记录施工与验收两种状态；为C-04提供Studio/Admin源端和精确Revision证据。
-6. **验收证据：** 同一真实Project/Root/WorkRevision的状态链、Studio与Admin权限隔离、治理队列事件/Receipt、API/DB证据、浏览器/E2E及CI精确SHA；C-04源端生产治理链证据。
-7. **准出条件：** 授权范围内Studio/Admin Mapping与规定测试全部完成；关键合同、真实权限和业务状态通过验收；C-04目标端WATCH接线不作为本批次准出条件。
-8. **失败/阻塞/回滚：** 身份/权限/数据风险立即HOLD；缺少真实资格保持NOT_VERIFIED；测试失败不得以UI完成替代。
-9. **后续关系：** 向STC-05提供可合法发布且可精确追溯的作品修订、治理结果和C-04源端能力。
+1. **输入/权威：** B3 V1.5 §11.5—§11.6、§13.3—§13.7；PDW-02、PDW-04、PDW-06 R4；MHKA-03—05；D/L/G、KALC、API_TOOL、PERSISTENCE_BINDING、SECURITY_ACCESS。
+2. **工程范围：** Studio委托→研究→认识→创作→交付中心舞台；Admin八工作区、四队列、治理任务详情、决策面板和审计时间线；复用M5生产/发布真源。
+3. **保留资产：** Project、ResearchTask/Event、StudyAssetReceipt、DirectorPlan、Delegation、ExecutionControl/Event、ExecutionReceipt、AssetHead/Revision/Link、WorkRevision、SubmissionSnapshot、PublishedPointer、现有Studio/Admin API和control治理表。
+4. **必须替换/改造：** Studio旧三栏主体必须替换为R4中心舞台+唯一全局MoHen；本地常驻聊天助手移除/并入Host；Admin四队列从静态配置改为control/production/research真实投影，Owner空队列必须如实为空；八工作区不是侧边栏替代物。
+5. **API/Schema/权限：** 复用现有M5接口，不创建第二套WorkRevision/PublishedPointer/ExecutionReceipt；治理队列使用B3 §13.3投影和动作合同；9张RLS关闭表按§13.5启用并收窄策略；Owner、Reviewer、Gate Authority、Operator分离。
+6. **Demo验收：** 五阶段可完整模拟委托、研究、认识、创作、版本比较、提交；Admin可模拟四队列、预检、Owner决定、Reviewer决定、风险处置和审计；所有模拟动作仅写DemoSession。
+7. **Live验收：** 同一真实Project/Root/WorkRevision完成真实任务状态；四队列来源可追溯；发布/治理决策由真实角色和Gate完成；Owner和Reviewer不能互相代签。
+8. **回归/证据：** M5既有资产无损；CAS/幂等/回执/资格/权限/审计/负向访问测试；Studio五阶段和Admin队列浏览器/视口测试；C-04源端可提供精确Revision和决策引用。
+9. **禁止事项：** 不沿用旧三栏主体；不创建平行生产真源；不以静态队列冒充Live；不绕过Gate/权利/Owner/Project作用域。
+10. **准出条件：** Studio/Admin本批次Mapping、Demo完整体验、Live已获准服务及权限测试分别达标；C-04目标端WATCH接线由STC-05完成。
 
-#### STC-04｜Personal Space个人空间与私有数据服务
+#### STC-04｜Personal Space个人体验与私有数据服务
 
-1. **目标/范围：** 完成个人兴趣脉络、继续体验、个人旅程、收藏、札记、Resume及私有数据服务；负责W-05个人行为服务与数据合同。
-2. **输入/前置/授权：** STC-00通过；STC-01已验收；身份/Session、RLS、Project Membership、User Level、PersonalDataGrant及个人数据授权合同/服务达到本任务对应Mapping的准入要求。EXP跨Owner访问必须先有可验证的Owner-only默认拒绝基线；本任务不等待STC-02/05跨工作面接线，也不要求WATCH先完成。
-3. **执行任务：** 落实P-01—P-03个人空间体验和真实私有数据读写；完成导出、删除、分享撤回及授权状态；确保跨设备恢复与上下文继承不扩大权限。独立完成个人数据Owner与PersonalDataGrant唯一授权语义；对尚未接通的EXP或WATCH个人化状态提供安全空态/未连接状态。W-05在本批次完成个人行为服务、数据合同、收藏/札记/Resume等个人域能力；WATCH端播放行为入口和真实播放进度接线由STC-05完成。
-4. **禁止事项/边界：** 不把登录等同于授权；不混淆Account、User Level、Membership、Grant；不跨Owner读取或写入；不以本地缓存冒充服务端私有数据；不得把STC-02/05尚未产生或尚未获用户确认的状态当作STC-04准入前置。
-5. **批次内控制与交付：** 按Mapping拆分执行单元，完成双账户隔离、RLS、Grant撤销、导出/删除/分享撤回和浏览器测试；个人行为服务先独立验收；WATCH进度/播放行为接入作为后续端点，不阻断个人数据核心能力验收。
-6. **验收证据：** 双账户/跨Owner隔离、授权前后访问差异、真实数据持久化、导出删除撤回回执、个人行为服务合同及精确SHA与CI/E2E证据；WATCH端尚未接线时明确NOT_CONNECTED/NOT_RUN。
-7. **准出条件：** 本任务授权范围内个人数据核心行为、授权语义、W-05个人行为服务和权限隔离全部通过；WATCH端点未接入不阻断本批次自身能力准出，相关接线由STC-05按C-05验收。
-8. **失败/阻塞/回滚：** 任何越权或数据泄露风险立即HOLD；Grant/RLS证据不足NOT_VERIFIED；不得通过降级断言验收；跨面接线失败时仅关闭受影响接线，不回滚独立个人数据核心服务。
-9. **后续关系：** 向STC-05提供PersonalDataGrant、收藏/札记/Resume及W-05个人行为服务端点；接收WATCH真实播放行为须在STC-05 C-05接线中按用户确认和有效授权完成。
+1. **输入/权威：** B3 V1.5 §11.7、§11.9、§12.3、§13.3—§13.5；PDW-05、PDW-06 R4；PERSISTENCE_BINDING、SECURITY_ACCESS及个人数据Grant合同。
+2. **工程范围：** 五区域个人体验、Principal/Account映射、兴趣确认、Resume、Journey、Save、Note、PersonalDataGrant、导出/删除/撤销；负责W-05个人行为服务。
+3. **保留资产：** public.users当前账户/Session机制、现有WorkRevision/PublishedPointer/Watch对象引用；public.work_engagement仅作为作品聚合计数，不得误作个人数据。
+4. **必须新增/改造：** 按B3 §13.4完成identity/personal目标Schema、主外键、唯一索引、生命周期和RLS；在物理Schema/RLS通过前仅施工Demo UI，不得写Live个人数据。
+5. **API/权限：** 使用B3 §13.3 Personal API；Principal不是Account，current_app_user_id映射Principal必须通过受控identity映射；Grant最小范围、到期、撤销和审计闭合。
+6. **Demo验收：** 五区域完整可体验；兴趣建议需确认；Journey、Save、Note、Resume、Grant和撤销可模拟；Demo身份不映射真实用户。
+7. **Live验收：** 双账户/跨Owner隔离；Principal映射；RLS/GRANT；个人记录持久化/刷新恢复；导出删除/分享撤回；所有行为有审计回执。
+8. **回归/证据：** 个人数据负向权限测试、Grant撤销后拒绝、Resume精确Revision、数据生命周期、浏览器体验和CI。
+9. **禁止事项：** 不把账户资料页当作Personal Space；不把浏览停留自动转兴趣；不把work_engagement计数当收藏；不在身份/RLS未闭合时开启Live写入。
+10. **准出条件：** Demo体验完整；Live个人数据服务只有在Principal/Account、Schema、RLS/GRANT和API真实测试全部通过后才可标Live PASS。WATCH端C-05接线不阻断本批次个人服务自身验收。
 
-#### STC-05｜WATCH正式消费与跨工作面连接
+#### STC-05｜WATCH作品世界、正式消费与跨工作面连接
 
-1. **目标/范围：** 完成WATCH作品世界、合法作品列表、精确修订消费、媒资权利代理、观看进度/章节映射及WATCH端跨工作面连接；主责W-01—W-04与C-02—C-05。
-2. **输入/前置/授权：** STC-00通过；STC-01已验收；STC-03提供的Studio/Admin真实发布治理链及PublishedPointer/WorkRevision/G5资格可验证；rights/媒资授权、API-081、watch_sessions数据/RLS/映射依赖达到对应施工图准入要求；STC-02 HOME/EXP源端和STC-04个人数据服务仅在相关连接启用时要求就绪。
-3. **执行任务：**
-   - 完成W-01—W-04：WATCH策展与合法作品列表、精确PublishedPointer/WorkRevision消费、逐请求媒资rights守卫、API-081观看进度/章节/时码映射及观看历史。H-03—H-05未关闭时，进度正向路径保持HOLD；W-04未满足rights/Storage条件时保持HOLD。
-   - 完成C-02 HOME→WATCH、C-03 EXP↔WATCH、C-04 Studio→Admin→WATCH、C-05 WATCH↔Personal Space。逐条核对源端/目标端真实能力、对象/Revision、授权和专业合同；目标端重新鉴权，只传typed refs、精确Revision、最小情境与ReturnAnchor，不传递或继承资格/权限。
-   - C-02须HOME来源能力与WATCH合法消费端点就绪；C-03须EXP对象/证据能力与WATCH消费端就绪；C-04须STC-03生产治理链与WATCH消费端就绪；C-05须WATCH进度/行为与STC-04 PersonalDataGrant及个人Resume/收藏服务就绪。
-   - 六工作面与唯一墨痕Host的通用适配机制属于C-06/STC-01；本批次仅完成WATCH工作面适配器的实际接入与验收，不重新创建Host或重复分配C-06。
-4. **禁止事项/边界：** 不绕过G5、rights、发布指针或精确修订；不把目录存在当作合法可播放；不擅自迁移生产数据或扩大媒资权限；不在任一连接端点未就绪时伪造成功；不把C-06重复计入本批次主Mapping。
-5. **批次内控制与交付：** W-01—W-04与C-02—C-05分别拆分执行单元；先核源/目标端点与专业门，再实施、测试和验收；允许端点准备并行，但共享数据/Schema/接口写入必须串行锁定；逐条记录连接状态、缺陷和受影响回归。
-6. **验收证据：** 同一作品精确修订的资格与发布链、媒资授权、播放/进度/恢复记录、API-081、数据权限和E2E证据；C-02—C-05每条连接的同一真实对象、精确Revision、目标端重新鉴权、Receipt/Checkpoint、ReturnAnchor和用户确认记录。
-7. **准出条件：** 本轮授权范围内WATCH自身能力和获准C-02—C-05连接均有真实证据通过；未获授权或前置未就绪的连接明确保留HOLD/DEFER及责任/关闭条件，不得冒充PASS。仅在本轮授权范围要求的Mapping完成并验收后TASK_ACCEPTED。
-8. **失败/阻塞/回滚：** rights或发布资格失败立即HOLD；进度映射不确定时不得写入正式进度；单条连接失败只关闭/回退该连接及受影响单元，不无差别回滚已验收的WATCH自身能力。
-9. **后续关系：** STC-05整体验收后进入STC-06全平台集成验收；STC-06仍是唯一全平台集成、R-01—R-13回归、最终验收及Owner签收门。
+1. **输入/权威：** B3 V1.5 §11.8—§11.9、§12.3、§13.3—§13.5；PDW-06 R4、PDW-05；KALC、API_TOOL、SECURITY_ACCESS、Rights/G5/PublishedPointer合同。
+2. **工程范围：** WATCH策展作品世界、作品页、沉浸阅读/观看、章节/媒资、精确WorkRevision、观看进度/恢复、收藏/札记入口；负责C-02—C-05端到端连接。
+3. **保留资产：** publication.works、work_revisions、published_pointers、现有published作品API、媒资代理和逐请求资格/权利校验；API-081作为唯一观看进度入口。
+4. **必须替换/改造：** WatchGallery从作品列表/播放器结构升级为策展作品世界；接入API-081；按B3 §13.4修订watch_sessions，隔离两条无法识别Owner/Revision的历史记录；连接Personal行为必须调用STC-04真实个人服务。
+5. **API/权限：** PublishedPointer和精确WorkRevision逐次重验；媒资每次请求校验rights；进度写入必须有owner、work、revision、chapter、version、idempotencyKey；C-02/C-03/C-04/C-05传递typed refs和ReturnAnchor，目标端重新鉴权。
+6. **Demo验收：** Demo作品世界、章节、进度、继续体验、收藏/札记、相关EXP和Personal返回完整可操作；不调用Live作品/媒资/进度API。
+7. **Live验收：** 只消费已发布且当前合格的精确Revision；进度按用户/作品/Revision隔离；媒资撤权后拒绝；四条跨面连接逐项通过；不得自动回填未知历史Owner/Revision。
+8. **回归/证据：** API-081、WorkRevision、PublishedPointer、rights、撤权、进度恢复、C-02—C-05、Owner/Grant负向测试和浏览器证据。
+9. **禁止事项：** 不把WATCH做成列表加播放器；不绕过发布指针/资格/权利；不创建第二观看进度API；不把C-06重复分配到本批次。
+10. **准出条件：** WATCH自身能力和本轮获准的C-02—C-05连接分别通过；未满足端点的连接保留HOLD/DEFER，不得冒充PASS。
 
 #### STC-06｜全平台集成、回归、最终验收与Owner签收
 
-1. **目标/范围：** 统一完成跨工作面集成、缺陷最终关闭、全平台验收、正式交付和Owner真实体验签收；本任务吸收原有跨面集成、缺陷修复/回归、最终验收及Owner关闭控制环节，不再另设编号。
-2. **输入/前置/授权：** STC-01—STC-05本轮获准范围均已完成批次验收；集成环境、测试身份、数据和权利可用；阶段B施工图册及R-01—R-13回归标准；Owner最终验收权限。
-3. **执行任务：**
-   - 以同一真实作品、同一Creator/Project/Root/WorkRevision贯通Studio→Admin→WATCH，并验证HOME/EXP/个人空间/唯一墨痕旅程及适用分支。
-   - 执行R-01—R-13及施工图指定的权限、Grant/RLS、D/L/G、资产、WorkRevision、G5、rights、published pointer、个人数据、Agent/Provider事件、Receipt、视口和可访问性回归；每项标记PASS/FAIL/NOT_RUN/NOT_VERIFIED。
-   - 汇总并关闭阻断/严重缺陷；一般缺陷逐项披露责任、影响、风险接受主体和后续安排；修复后重跑所有受影响批次及旅程。
-   - 形成正式交付报告，包含精确main commit、CI、测试、部署/环境版本、缺陷、HOLD/DEFER、回滚/恢复说明和可复核证据。
-   - Owner在真实运行产品上执行最终体验，明确签收、附条件签收或拒绝签收，并记录范围、版本、条件和日期。
-4. **禁止事项/边界：** 不用互不相关演示拼接PASS；不以页面导航、合并或CI绿灯代替业务集成；不把未运行写成PASS；不自动解除历史M5 HOLD；不执行未授权生产迁移、部署或公开发布。
-5. **交付物/路径：** tasks/results/MAB/墨痕_全平台工程实施与验收交付报告_V1.0.md；Owner签收回执归入该报告；CURRENT同步阶段C最终状态；progress记录完整证据索引。
-6. **验证/验收证据：** 端到端真实对象追踪；HTTP/API、DB/权限、Agent/Receipt、浏览器/E2E、媒资/发布及适用部署证据；每条旅程的精确状态和可复核链接。
-7. **阶段C准出：** STC-00—STC-06全部完成；获准范围内STC-01—STC-05分别施工并验收；跨面集成通过；阻断/严重缺陷关闭或获Owner明确接受；全平台最终验收通过；正式交付包完整；Owner正式签收。最终状态为STAGE_C_COMPLETE / OWNER_ACCEPTED，仅覆盖本轮授权范围。
-8. **失败/阻塞/回滚：** 关键旅程、数据/权限或生产安全失败则HOLD；测试未运行NOT_RUN；环境/证据不足NOT_VERIFIED；按影响回退相关STC任务并重验。Owner拒签则保持OWNER_REVIEW_REQUIRED，按意见回到对应任务或集成回归。
-9. **与其他任务/最终验收关系：** STC-06是阶段C唯一最终验收和正式关闭门；阶段C关闭不自动关闭不在本轮授权范围内的历史M5 HOLD/DEFER。
+1. **输入/权威：** B3 V1.5全部§11—§16；本PLAN V1.55；阶段B总报告V1.2；STC-01—05批次验收；R-01—R-13；PDW-00—06最终签收成果。
+2. **工程范围：** 六工作面+唯一MoHen完整集成；Demo全旅程；获准Live服务；同一真实作品从Studio生产、Admin治理、WATCH消费到Personal恢复；全平台回归和Owner真实体验。
+3. **Demo验收：** 六工作面所有关键状态、操作、跨面对象引用、任务回执和恢复可完成；无Live API/DB/Provider调用；退出后清理；Demo结果始终明确标记。
+4. **Live验收：** 对本轮获准且已解除HOLD的服务逐项验证真实API、Schema、RLS/GRANT、Runtime、Receipt、Checkpoint、Revision、rights和撤销；Demo通过不能替代Live通过。
+5. **跨面验收：** HOME→EXP、HOME→WATCH、EXP↔WATCH、Studio→Admin→WATCH、WATCH↔Personal、任一工作面→MoHen；每条验证同一对象、精确Revision、上下文、权限重验、Receipt和ReturnAnchor。
+6. **R-01—R-13：** 逐项记录PASS/FAIL/NOT_RUN/NOT_VERIFIED/HOLD；未执行不得写PASS；旧批次J1—J8 PASS不能替代本轮R测试。
+7. **交付证据：** 精确main commit、CI、部署ID/别名、浏览器/HTTP、API、DB/RLS、Demo网络拦截、跨面旅程、缺陷、HOLD、回滚和Owner签收记录。
+8. **禁止事项：** 不以路由200、CI绿灯、组件存在、接口存在、空态安全或正确显示HOLD代替PDW体验通过；不把Demo成功写成Live成功；不修改未获授权的生产配置。
+9. **准出条件：** 六工作面Demo完整体验通过；本轮授权Live范围全部通过；跨面集成通过；阻断/严重缺陷关闭或获Owner明确接受；所有NOT_RUN/NOT_VERIFIED/HOLD逐项披露；Owner完成真实体验并正式签收。未满足不得宣布STAGE_C_COMPLETE/OWNER_ACCEPTED。
 
-**阶段C状态必须分层记录，不得合并：**
-- TASK_IMPLEMENTED：对应STC任务施工完成；不代表测试通过。
-- TASK_ACCEPTED：对应STC任务规定测试/验收证据通过；不代表全平台集成通过。
-- INTEGRATION_ACCEPTED：STC-06跨工作面指定旅程通过；不代表最终验收/Owner签收。
-- FINAL_ACCEPTANCE_PASS：STC-06执行方全平台最终验收通过；不代表Owner签收。
+**阶段C状态分层：**
+- TASK_IMPLEMENTED：对应STC施工完成，不代表测试通过。
+- TASK_ACCEPTED：对应STC批次测试通过，不代表全平台集成通过。
+- DEMO_EXPERIENCE_ACCEPTED：六工作面Demo完整体验通过，不代表Live业务通过。
+- LIVE_SERVICE_ACCEPTED：指定Live服务的API/数据/权限/Runtime通过，不代表全平台验收通过。
+- INTEGRATION_ACCEPTED：STC-06指定跨面旅程通过，不代表Owner签收。
+- FINAL_ACCEPTANCE_PASS：执行方完成全平台最终验收，不代表Owner签收。
 - OWNER_ACCEPTED：Owner正式签收；仅此后阶段C可关闭。
 
-**阶段C依赖关系与执行顺序（唯一任务编号仍为STC-00—STC-06）：**
-- 阶段B Owner签署 → Owner阶段C独立授权 → STC-00 → STC-01。
-- STC-01通过后，STC-02（HOME/EXP）、STC-03（Studio/Admin）、STC-04（Personal Space）按自身Mapping、专业合同、授权和无共享写入冲突条件推进；三者之间不建立无依据的整批串行依赖。
-- STC-03的真实合法发布/治理链是STC-05 WATCH精确消费的硬依赖；STC-02提供HOME/EXP源端能力；STC-04提供个人数据授权/行为服务端点。STC-05按C-02—C-05逐条检查端点，不要求STC-02、STC-04整批完成后才启动WATCH自身独立能力准备，但真实连接必须等待对应端点通过。
-- STC-06等待本轮获准的STC-01—STC-05工作范围分别完成批次验收后，执行唯一全平台集成、R-01—R-13回归、最终验收及Owner签收。
+**依赖与并行：**
+- 阶段B V1.2/B3 V1.5进入main→Owner新范围授权→STC-00→STC-01。
+- STC-01通过后，STC-02、STC-03、STC-04按自身Mapping和共享写入条件推进；不建立无依据的整批串行依赖。
+- STC-05可准备WATCH自身独立能力，但正式消费和C-04依赖STC-03合法发布链；C-02/C-03依赖STC-02源端；C-05依赖STC-04个人数据/Grant端点。
+- STC-06等待本轮获准的STC-01—05批次验收后执行全平台集成和唯一最终验收。
 
-**W-05分阶段交付规则：** STC-04负责个人行为服务、个人数据Owner/Grant、收藏/札记/Resume等服务与数据合同；STC-05负责WATCH交互入口及真实播放行为接线。STC-04不等待STC-05，STC-05也不得重复建设个人数据真源。
-
-**STC-02/STC-05边界规则：** HOME/EXP自身能力归STC-02，必须在跨工作面连接前具备独立能力与验收证据；STC-05不再承担HOME/EXP自身能力施工，只负责WATCH自身能力及C-02—C-05连接。C-01由STC-02在HOME/EXP两端内完成；C-06由STC-01负责通用Host/适配基础，各工作面适配在对应批次渐进验收。
-
-**Mapping编号与任务编号边界：** B3施工图中的C-01—C-06继续作为40项Mapping稳定ID；C-01—C-05是连接项，C-06是全局Host与工作面适配项。阶段C任务、授权、施工批次、状态和交付唯一使用STC-00—STC-06。STC-06对40项Mapping作全量集成验收引用，不重新施工全部Mapping。
-
-**R-01—R-13批次覆盖责任（测试主题和准出标准不变，仅调整执行覆盖归属）：**
+**R-01—R-13批次覆盖责任：**
 | 回归项 | 批次内覆盖 | 跨批次/最终覆盖 |
 |---|---|---|
-| R-01 全局壳 | STC-01基础壳；STC-02—05各自工作面装配 | STC-06六路由统一构建/浏览器验收 |
-| R-02 全局墨痕 | STC-01 Host基础；STC-02—05适配器渐进接线 | STC-05 C-02—C-05上下文连接；STC-06全链 |
-| R-03 工作面职责 | STC-02—05各自组件/服务Owner及真源 | STC-06全工作面职责冲突检查 |
-| R-04 导航/对象/恢复 | STC-02 C-01；STC-03生产/治理源端；STC-04个人服务端点；STC-05跨面连接 | STC-06完整旅程 |
-| R-05 身份权限 | STC-00准入身份；STC-01—05各专业边界 | STC-06全角色/跨Owner集成 |
+| R-01 全局壳 | STC-01基础壳；STC-02—05工作面装配 | STC-06六工作面统一构建/浏览器 |
+| R-02 全局MoHen | STC-01 Host；STC-02—05适配器 | STC-06全局任务/上下文/Receipt |
+| R-03 工作面职责 | STC-02—05各自数据/组件Owner | STC-06职责冲突检查 |
+| R-04 导航/对象/恢复 | STC-02 C-01；STC-03生产源端；STC-04个人端点；STC-05跨面连接 | STC-06完整旅程 |
+| R-05 身份权限 | STC-00身份基线；STC-01—05专业边界 | STC-06全角色/跨Owner |
 | R-06 Studio生产 | STC-03 | STC-06同一作品全链 |
-| R-07 Admin治理 | STC-03 | STC-06发布消费闭环 |
-| R-08 WATCH消费 | STC-03发布端；STC-05消费端 | STC-06精确Revision/rights/撤权全链 |
-| R-09 API-081/个人行为 | STC-04个人行为服务；STC-05 WATCH进度及C-05接线 | STC-06个人行为/播放恢复集成 |
+| R-07 Admin治理 | STC-03 | STC-06治理/发布闭环 |
+| R-08 WATCH消费 | STC-03发布端；STC-05消费端 | STC-06精确Revision/rights/撤权 |
+| R-09 API-081/个人行为 | STC-04个人服务；STC-05进度及C-05 | STC-06个人行为/播放恢复 |
 | R-10 EXP探索 | STC-02 | STC-06完整探索旅程 |
-| R-11 个人数据治理 | STC-04个人数据/Grant；STC-05跨面授权消费 | STC-06授权、撤回、导出/删除全链 |
-| R-12 响应式/辅助技术 | STC-01—05各批次组件 | STC-06全平台视口/辅助技术矩阵 |
-| R-13 真实运行证据 | STC-00环境门；STC-01—05各批次真实证据 | STC-06同一作品链全套证据 |
+| R-11 个人数据治理 | STC-04Grant；STC-05授权消费 | STC-06授权、撤回、导出/删除 |
+| R-12 响应式/辅助技术 | STC-01—05各批次 | STC-06全平台视口/辅助技术 |
+| R-13 真实运行证据 | STC-00环境门；STC-01—05真实证据 | STC-06同一作品链全套证据 |
 
-R-01—R-13原测试主题、标准和关闭条件全部保持B3施工图及阶段B总报告既有定义；本表只调整批次覆盖责任。未实际执行的测试仍为NOT_RUN；环境/证据不足为NOT_VERIFIED；专业条件阻断继续HOLD；DEFER不因批次重排自动解除。
+R-01—R-13测试主题和原关闭标准不变；本表只明确批次覆盖。未执行为NOT_RUN，证据不足为NOT_VERIFIED，专业条件阻断为HOLD，DEFER不因批次重排自动解除。
 
-**HOLD/PARTIAL/DEFER继承：** H-07/H-11仍约束STC-01 Host真实Runtime及STC-02—05相应真实接线；H-03—H-05仍约束STC-05观看进度及STC-04/05相关消费；W-04 rights/Storage约束STC-05；H-09/H-10/H-14/H-15约束STC-04及C-05；H-12及EXP证据/对象相关HOLD约束STC-02；H-13 Admin治理相关HOLD约束STC-03；H-18只限制STC-02高级空间能力；H-16仍约束各批次浏览器/无障碍验收及STC-06；D-01—D-03保持DEFER。不得因批次重排改变原责任卡状态或将局部阻断扩大为全阶段阻断。
+**HOLD/PARTIAL/DEFER继承：**
+- H-07/H-11约束Host真实Runtime及相关工作面接线。
+- H-03—H-05约束WATCH进度及个人消费。
+- H-09/H-10/H-14/H-15约束Personal数据和Grant。
+- H-12及EXP证据/对象持久化约束STC-02。
+- H-13治理相关约束STC-03。
+- H-16约束真实浏览器/无障碍验收；无浏览器证据不得标PASS。
+- H-18只限制高级空间能力，不阻断已明确的基础观察和安全降级。
+- 生产数据库9张表RLS关闭、explore/watch无策略、Personal Schema缺失、watch_sessions字段不足均按B3 V1.5 §13.4—§13.5保持Live HOLD，直到逐表迁移、RLS/GRANT和负向测试通过。
+- D-01—D-03继续DEFER；任何HOLD/PARTIAL/DEFER不得因任务改名或批次重排自动解除。
 
-**阶段B历史批次分配的效力边界：** 阶段B总报告V1.1 §13.2—§13.5是B4签署时的历史施工组织记录，保留其原始签署证据，不作追溯改写。自PLAN V1.54生效后，阶段C的STC-01—STC-05主批次归属、连接责任、依赖及R-01—R-13覆盖唯一以本节为准；与历史报告不同之处只改变后续阶段C施工组织，不改变阶段B准签、40项Mapping内容/身份、B3施工图V1.4或阶段B测试结论。阶段C执行工具不得把B4旧批次表或旧串行图当作当前施工指令。
+**阶段B历史批次效力边界：** 阶段B总报告V1.1中旧批次分配和旧STC验收保留为历史证据；后续施工唯一以本PLAN V1.55、B3 V1.5和阶段B总报告V1.2为准。旧批次PASS只对原授权范围有效，不得扩展为PDW完整体验PASS。
 
-**本轮修订不改变：** STC-00准入门、STC-01全局底座定位、STC-06唯一全平台验收门；40项Mapping ID及其专业合同/验收标准；R-01—R-13测试主题和关闭标准；HOLD/PARTIAL/DEFER/NOT_RUN/NOT_VERIFIED状态；阶段B Owner签署状态；阶段C独立授权要求。计划修订本身不启动STC-00或任何阶段C施工。
+**本次V1.55不改变：** STC-00—STC-06唯一编号、40项Mapping ID、R-01—R-13测试编号、阶段B Owner签署历史、Stage C独立授权要求；不启动任何STC施工，不修改生产代码、数据库、权限、Storage、Vercel或部署配置。
+
 
 
 ### 7.3 阶段状态与异常术语

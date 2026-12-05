@@ -1,10 +1,10 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为 tasks/implementation/MAB/PLAN.md（V1.54）。PDW有效设计已实质吸收进MHKA及专业合同；产品体验唯一上位权威为MHKA-02，唯一详细体验下位合同为 specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md；PDW交付包仅保留为设计来源/历史证据。Owner已于2026-12-03授权并完成H1及H2专项工作：H-17通知身份隔离与生命周期H2 PASS/CLOSED；H-18受控服务、空数据、隔离Fixture、权限与topic-scoped覆盖统计验证通过，但生产真实历史空间主张/证据关联为0、空间适用证据为0且PostGIS未安装，H-18保持PARTIAL/BLOCKED_REAL_DATA。B0本轮再核验PASS，B1/B2为PASS_WITH_LIMITATIONS，B3施工图V1.4七项准出标准全部PASS；Owner已授权并完成B4，STC-00—STC-06阶段C任务、40项Mapping、R-01—R-13及阶段C交接矩阵见阶段B总报告V1.1 §13，B4 PASS；B5执行方自检PASS；Owner已于2026-12-04正式签署唯一阶段B工程交接基线，阶段B为STAGE_B_SIGNED / OWNER_APPROVED。H-18仍PARTIAL/BLOCKED_REAL_DATA，H3仍NOT_READY/NOT_AUTHORIZED；阶段C仍未获独立授权。B3 PASS仅代表施工图基础工程可直接接手，不代表H-18真实数据闭合或高级空间能力已实现；B4 PASS仅代表施工组织完成，不构成阶段C施工授权。
+> 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。当前唯一施工计划为tasks/implementation/MAB/PLAN.md（V1.55）。阶段B V1.1基线已于2026-12-04由Owner正式签署；唯一阶段B总报告在原文件路径连续更新为内容版本V1.2；B3唯一施工图在原文件路径更新为内容版本V1.5。Owner于2026-12-05明确授权MAB-PDW-RETRANSLATION-01：PDW-00—06最终签收成果作为本专项产品体验验收依据，PDW-06 R4作为屏幕级布局/交互基线；这是本专项及Owner后续另行授权的修订STC范围内的任务级决定，不改变MHKA-00—05全局架构权威。阶段C旧授权范围内STC-00—STC-06已执行、CI成功并部署生产，Owner真实体验签收仍待完成；旧授权仅适用于B3 V1.4，不自动扩展到V1.5。当前新STC范围尚未获得Owner重新授权，Stage C全面重新启动为NOT_AUTHORIZED。生产只读核验发现9张表存在策略但RLS未启用、public.explore_sessions和public.watch_sessions开启RLS但无行策略、watch_sessions缺Owner/Revision，Personal/Identity相关Schema尚未形成；另有20个mutable search_path函数及12组重复宽松策略告警。H-18仍PARTIAL/BLOCKED_REAL_DATA；全局MoHen Host未接入真实任务事件；Personal Live和WATCH进度Live保持HOLD。所有技术审查和合同补齐由执行方承担，不得要求Owner替代专业技术审查。
 
 ## 1. 权威分工
 
-- **Owner正式裁决、MHKA-00—05、MHKA-02授权下位体验合同及现行专业合同/工程规范**：分别在各自职责范围内构成治理、系统/产品语义、详细体验和专业技术约束权威。产品体验上位权威为MHKA-02，详细体验唯一合同为`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`；PDW交付包仅作设计来源/历史证据，不再是现行规范权威。不得混为同一层级，也不得由当前代码或局部报告反向改写。
+- **Owner正式裁决、MHKA-00—05、MHKA-02授权下位体验合同及现行专业合同/工程规范**：分别在各自职责范围内构成治理、系统/产品语义、详细体验和专业技术约束权威。全局产品语义仍由MHKA-02及唯一详细体验合同`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`掌管；但MAB-PDW-RETRANSLATION-01是Owner于2026-12-05作出的任务级例外：本专项及Owner后续另行授权的修订STC范围，以PDW-00—06最终签收成果作为产品体验验收依据、PDW-06 R4作为屏幕级基线。该例外不改变MHKA全局架构权威，技术合同不得静默缩减PDW体验。
 - **PLAN.md**：唯一施工计划，唯一规定任务顺序、范围、依赖、准入/准出、交付和验收。任何任务安排与PLAN冲突，先暂停并修订PLAN，经Owner授权后再执行。
 - **AUTHORITY_INDEX.md**：权威决策与任务输入导航索引，不是新权威，不复制来源全文。它负责把后续任务必须读取的决策来源、章节和实体明确指向。
 - **CURRENT.md**：当前状态镜像；不定义施工顺序或授权。
@@ -32,13 +32,13 @@ AGENTS、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL每次完整读取；CU
 |---|---|---|
 | 治理、Owner裁决 | `governance/mhka/MHKA-00_Governance_Charter.md` | 按索引指定事项读取原始裁决及承接条款 |
 | 核心价值与战略 | `governance/mhka/MHKA-01_Value_and_Strategy.md` | 按任务主题读取相关完整章节 |
-| 产品体验与详细UI/UX规范 | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md`及其唯一授权下位合同`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | MHKA-02唯一掌管产品行为、工作面身份/职责、体验模式和产品验收；下位合同承载全局视觉、布局、交互、跨面体验和可访问性。PDW交付包/R4仅为历史设计来源和视觉参照，不再是现行规范权威；MHKA-03—05及专业合同约束各自技术责任。 |
+| 产品体验与详细UI/UX规范 | 全局仍由`governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md`及其唯一授权下位合同`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`掌管；MAB-PDW-RETRANSLATION-01为任务级Owner授权 | 本专项及后续另行授权的修订STC范围，以PDW-00—06最终签收成果作为产品体验验收依据、PDW-06 R4作为屏幕级布局/交互基线；不改变MHKA全局架构权威，技术合同不得静默缩减体验。 |
 | 人文产品、Studio/WATCH/EXP | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | 按Mapping/决策ID读取相关章节 |
 | 知识世界、资产、D/L/G | `governance/mhka/MHKA-03_Knowledge_World_and_Data_Architecture.md` | 按Mapping/合同读取相关章节 |
 | Agent、方法、Skill、混合AI | `governance/mhka/MHKA-04_Agent_and_Professional_Capabilities.md` | 按任务涉及能力读取相关章节 |
 | 工程、安全与运维 | `governance/mhka/MHKA-05_Software_Engineering_and_Operations.md` | 按任务涉及工程/安全事项读取相关章节 |
-| PDW设计来源 | `tasks/implementation/PDW/唯一设计初稿交付包/` | 仅作签收来源、历史证据、R4视觉/结构参照；现行规范读取MHKA-02及其下位体验合同，不要求回读PDW过程文件 |
-| 阶段B成果 | 阶段级总报告 `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`；B0.2专属报告 `tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md` | 总报告读取阶段级摘要/状态/导航；B0.2/B0.3必须完整读取专属报告 |
+| PDW设计来源 | `tasks/implementation/PDW/唯一设计初稿交付包/` | 全局层级仍保留为签收来源/历史证据；在MAB-PDW-RETRANSLATION-01授权范围内，PDW-00—06最终签收成果是产品体验验收依据，R4是屏幕级基线；不要求回读PDW过程文件 |
+| 阶段B成果 | 阶段级总报告 `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.2，V1.1 Owner签署历史保留）；B0.2专属报告 `tasks/results/MAB/墨痕_B0.2_MHKA架构与专业合同双向核查及差异解决方案报告_20261202_V1.0.md` | 总报告读取阶段级摘要/状态/导航；B0.2/B0.3必须完整读取专属报告 |
 
 MAB-ENG-01历史交接书仅作为2026-11-02历史材料，效力见AUTHORITY_INDEX §7；ChatGPT资料库副本、旧压缩包和对话附件不构成当前施工权威。
 

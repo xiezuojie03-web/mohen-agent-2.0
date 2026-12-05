@@ -2531,3 +2531,77 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **线上验证（真实HTTP）：** `/` `/watch` `/explore` `/login` `/register` → 200（首页渲染墨痕发现舞台）；`/personal` `/studio` → 307跳转/login（服务端会话门生效）；`/admin` → 200（匿名诚实登录提示，与本地一致）；`/api/works/published` → `{"works":[]}`（生产无已发布作品，WATCH诚实空态）；`/api/auth/me` → `{"authenticated":false}`（认证接口正常）。
 - **边界：** 部署仅上线阶段C已验收代码；生产DB/Storage/RLS零变更、生产数据迁移零、付费模型零调用、正式Reviewer/Gate未启用；`vercel.json` git自动部署仍禁用（后续部署走Owner指示的显式流程）。
 - **下一动作：** Owner在https://mohen-agent-2-0.vercel.app在线体验六工作面并签收（交付报告V1.0 §9三选一）；签收后CURRENT同步阶段C最终状态（STAGE_C_COMPLETE / OWNER_ACCEPTED）。
+
+
+---
+
+## 2026-12-05｜MAB-PDW-RETRANSLATION-01｜PDW最终体验基线工程化转译补全、B3修订与Stage C重新准入准备
+
+### 阶段一｜权威与现状核验
+
+- **Owner授权：** 以PDW-00—06最终签收成果为本专项产品体验验收依据，以PDW-06 R4为屏幕级布局/视觉/交互基线；技术转译、架构一致性、API/Schema/RLS/GRANT/Agent Runtime和工程可实现性由执行方承担。授权仅限文档、施工图、PLAN/STC和交接修订，不含生产代码、数据库、权限、Storage、Vercel、部署或Stage C施工。
+- **读取入口：** 根AGENTS.md、PLAN、AUTHORITY_INDEX、CURRENT、B3、阶段B总报告、PDW-00—06、R4、MHKA-00—05、API_TOOL、PERSISTENCE_BINDING、SECURITY_ACCESS、EXPERIENCE、AGENT、AGENT_PRO、DATA、KALC及Stage C代码/回执。
+- **历史审计报告：** 《PDW最终体验基线实现符合性审计与设计—工程责任裁决》未能在当前GitHub main或可检索Library中定位到可读取正文。本轮没有声称读取；直接依据当前源代码、正式合同、Stage C回执和生产数据库只读证据重新核验。
+- **GitHub起始HEAD：** e1937325a75699e39397ff9d7d84af953b9c4ec5。
+- **Stage C代码基线：** 033b1d4b为执行方最终本地代码HEAD；0dfc0924为推送并部署生产的代码基线。progress历史记录GitHub Actions build success、Vercel生产Ready及线上HTTP；本轮没有重新验证生产HTTP/真实浏览器，标记NOT_VERIFIED。
+- **代码审计重点：** MohenHost静态宿主、Adapter声明与当前工作面注册；HomeDiscoveryStage/视角Feed；ExploreWorkbench内存模型；StudioWorkbench旧三栏；Admin四队列真实接线；Personal仅/api/auth/me；WatchGallery未调用API-081；M5现有生产资产及唯一WorkRevision/PublishedPointer链。
+- **M5真实资产：** 17个Studio项目、44个ResearchTask、331个ResearchEvent、375个StudyAssetReceipt、112个AssetHead、113个AssetRevision、26个Delegation、27个ExecutionReceipt、16个Publication Work、24个Publication WorkRevision、6个PublishedPointer、134个GateCandidate、811个GateAudit、56个QualificationCurrent、22个InvalidationEvent。裁决：M5真实能力存在，缺陷是PDW体验装配和全局MoHen接线，不是M5不存在；不得创建第二套真源。
+- **Supabase只读审计：** 项目fwrhxddcpkibsnmddcfl，PostgreSQL 17，ACTIVE_HEALTHY。当前没有personal/governance/experience独立Schema；public.watch_sessions只有work_id主键、playhead、updated_at，没有Owner/Revision/chapter/device scope；public.explore_sessions有Owner但RLS开启无行策略；public.work_engagement只有作品聚合计数。9张表存在策略但RLS未启用：control.artifact_content_columns、publication.editorial_decisions、publication.publication_snapshots、publication.withdrawals、studio.director_plans、studio.execution_control_events、studio.execution_controls、studio.submission_snapshots、studio.work_revisions。另有20个mutable search_path函数及12组重复宽松策略告警。全程只读，无DDL/DML/迁移/权限变更。
+- **旧Stage C范围裁决：** STC-00—STC-06旧批次执行、CI成功、推送和部署是历史事实；J1—J8和R-01—R-13旧PASS只覆盖当时授权范围。正确显示HOLD不等于完整产品体验通过。Owner真实体验签收仍待完成；旧授权不自动扩展到B3 V1.5。
+
+### 阶段二｜B3施工图与阶段B总报告修订
+
+- **B3唯一文件：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，内容版本V1.5；原40项Mapping ID保持不变。
+- **B3新增§11—§16：**
+  - §11：全局底座、唯一MoHen Host、HOME连续横向漫游、EXP八类对象生命周期、Studio五阶段中心舞台、Admin八工作区/四队列、Personal五区域、WATCH作品世界和跨面交接屏幕级合同。
+  - §12：LIVE/DEMO/MOCK/PREVIEW模式隔离、统一DemoFixture graph、六工作面完整操作、sessionStorage生命周期、禁止Live API/DB/Provider调用。
+  - §13：TypedRef/ReturnAnchor/ContextEnvelope、公共API响应/错误、七工作面API、EXP事件持久化候选、WATCH进度Schema候选、Principal/Account/Personal目标Schema、Admin现有control投影、M5 TaskReceipt/ExecutionReceipt/Checkpoint绑定、RLS/GRANT整改、Runtime接线和测试合同。
+  - §14：40项核心Mapping最终矩阵，25 PARTIAL、12 FAIL、3 HOLD、0 PASS；H-17/H-18不计入40项。
+  - §15：技术完整性独立审查及Stage C准入判断。
+  - §16：QODER CN/TRAE/CodeBuddy等本地开发平台统一交接书。
+- **阶段B唯一总报告：** 原文件路径不变，内容版本V1.2，新增§14；V1.1于2026-12-04的Owner正式签署历史保留。
+- **根因责任：** 阶段B未把R4屏幕级要求、Demo和完整技术合同闭合；旧Stage C任务未把Demo完整体验设为强制验收；执行方把旧范围PASS扩展为全平台体验完成，超过证据范围；Owner不承担专业技术审核责任。
+- **本轮未修改：** PDW原型、MHKA架构、生产代码、数据库、Schema/Migration、RLS/GRANT、Storage、Vercel或部署。
+
+### 阶段三｜PLAN、权威入口与当前状态同步
+
+- **PLAN：** 原tasks/implementation/MAB/PLAN.md更新为V1.55；重写§7.2，保留STC-00—STC-06、40项Mapping ID、R-01—R-13；逐批明确输入、权威、施工范围、M5资产、必须替换UI、API/Schema/权限、Demo/Live验收、回归、证据、禁止事项和准出条件。
+- **STC-00：** 重新准入和新Owner授权核验；不做代码/数据库施工。
+- **STC-01：** 全局壳、唯一MoHen Host、通用Adapter和Demo运行底座。
+- **STC-02：** HOME/EXP自身能力及C-01。
+- **STC-03：** Studio五阶段、Admin四队列及M5真源保留。
+- **STC-04：** Personal Space Demo及Principal/Account/Grant/Live数据门。
+- **STC-05：** WATCH作品世界、API-081、进度Schema及C-02—C-05。
+- **STC-06：** 六工作面Demo全旅程、获准Live范围、R-01—R-13、浏览器/生产证据及Owner签收。
+- **AUTHORITY_INDEX：** 增加MAB-PDW-RETRANSLATION-01、MAB-B3-V15-01、MAB-PROD-DB-AUDIT-01、MAB-STC-V15-01、MAB-STC-REENTRY-01；明确PDW在本专项和新STC范围内的任务级Owner授权，不改变MHKA全局架构权威。
+- **AGENTS.md：** 同步当前任务、PLAN V1.55、总报告V1.2、B3 V1.5、Owner任务级体验基线、旧Stage C授权效力边界及生产数据库安全HOLD。
+- **CURRENT.md：** 重写为单一当前状态摘要，区分旧Stage C历史执行、新Stage C未授权、Demo/UI可重新授权、Live服务HOLD和浏览器NOT_VERIFIED。
+
+### 当前技术结论与准入状态
+
+| 项目 | 当前状态 |
+|---|---|
+| B3 V1.5屏幕级/技术施工合同 | 文档修订完成 |
+| 六工作面Demo/Mock合同 | 文档修订完成 |
+| 40项核心Mapping | 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS |
+| M5生产/执行资产 | 已有真实资产，必须保留并接线 |
+| RLS/GRANT | FAIL/HOLD；9张表RLS关闭等问题未修复 |
+| Personal Live | HOLD；identity/personal Schema尚不存在 |
+| WATCH进度Live | HOLD；watch_sessions缺Owner/Revision |
+| 全局MoHen Live Runtime | HOLD；Host没有真实任务事件接线 |
+| Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION |
+| Stage C全面重新启动 | NOT_AUTHORIZED |
+| Stage C最终产品验收 | NOT_READY |
+| 当前生产HTTP/浏览器 | NOT_VERIFIED |
+
+**本轮文档Blob基线（提交main后回读确认）：**
+- B3 V1.5：0ebbe90772422a2fed94a844ffc5e7e7467acad9
+- 阶段B总报告V1.2：84b59b8d6519d202540b3d7eab31e01e9ea1c222
+- PLAN V1.55：7da3d3e079ac7c2ded46f3a49f2a2bd1db477b7b
+- AUTHORITY_INDEX：9a24ec90a7a6aa3a59ec13476fe1be210defa340
+- AGENTS.md：d1b9be8cd4bdd88acb9e9e2b6e5e1f52c46c8117
+- CURRENT.md：32683a8a686d8d34cc009b6ef1f5966cd82e0577
+
+**最终判断：** 合格本地开发团队可以按B3 V1.5准确实施六工作面Demo/UI，不需要重新设计或猜测体验；Live服务的真实Schema/RLS/GRANT和MoHen Runtime接线仍有明确HOLD。因此本轮只确认阶段B专项文档修订任务完成，不宣布阶段B全局质量门最终PASS，不宣布Stage C全面重新准入，不授权代码/数据库施工。Owner需在文档提交main后另行决定是否授权新Stage C范围。
+
+**下一步：** 统一提交上述权威文件至main；回读验证文件内容、SHA和CURRENT；追加最终Commit/文件清单/回归与准入结论。未经Owner新授权，不启动STC-00—STC-06施工。
