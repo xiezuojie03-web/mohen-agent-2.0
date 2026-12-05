@@ -676,7 +676,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 - 本节及B3 V1.8是本轮Stage C的唯一施工组织和工程合同入口。旧STC-00—STC-06执行结果仅是B3 V1.4授权范围的历史证据，不自动构成本轮B3 V1.8范围的准入或验收。
 
 **阶段C重新准入条件：**
-1. 阶段B专项文档修订任务完成，B3 V1.8、阶段B总报告V1.2、PLAN V1.58均已进入main。
+1. 阶段B专项文档修订任务完成，B3 V1.8、阶段B总报告V1.2、PLAN V1.59均已进入main。
 2. Stage C总体重新授权已由Owner 2026-12-05以MAB-STAGE-C-AUTH-02正式下达；各建设批次仍须按Owner批次启动要求取得明确授权。当前STC-00、STC-01已PASS_WITH_LIVE_HOLDS；STC-02代码提交已进入main且执行方技术自检记录DEMO_PASS，但Owner尚未验收本地运行效果，部署及Owner体验签收待完成；状态为CODE_PUSHED_MAIN / DEMO_TECHNICAL_SELF_CHECK_PASS / LOCAL_UX_ACCEPTANCE_PENDING / DEPLOY_PENDING。Owner明确要求STC-02本地效果验收前暂不启动STC-03。
 3. STC-00已于2026-12-05重新准入PASS（STC-00_PASS_WITH_LIVE_HOLDS），STC-01已于2026-12-05 PASS（STC-01_PASS_WITH_LIVE_HOLDS）；两者只对各自冻结输入/批次范围有效。STC-02按本PLAN当前输入、B3 V1.8继续完成本地效果验收、部署与Owner签收；在Owner验收STC-02本地效果前，STC-03保持未启动，不重复启动STC-00。
 4. Demo/UI施工与Live服务施工必须分开记录；Demo通过不得替代Live数据、权限、Runtime和生产验收。
@@ -799,7 +799,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 
 #### STC-06｜全平台集成、回归、最终验收与Owner签收
 
-1. **输入/权威：** B3 V1.8全部§11—§16；本PLAN V1.58；阶段B总报告V1.2；STC-01—05批次验收；R-01—R-13；PDW-00—06最终签收成果。
+1. **输入/权威：** B3 V1.8全部§11—§16；本PLAN V1.59；阶段B总报告V1.2；STC-01—05批次验收；R-01—R-13；PDW-00—06最终签收成果。
 2. **工程范围：** 六工作面+唯一MoHen完整集成；Demo全旅程；获准Live服务；同一真实作品从Studio生产、Admin治理、WATCH消费到Personal恢复；全平台回归和Owner真实体验。
 3. **Demo验收：** 六工作面所有关键状态、操作、跨面对象引用、任务回执和恢复可完成；无Live API/DB/Provider调用；退出后清理；Demo结果始终明确标记。
 4. **Live验收：** 对本轮获准且已解除HOLD的服务逐项验证真实API、Schema、RLS/GRANT、Runtime、Receipt、Checkpoint、Revision、rights和撤销；Demo通过不能替代Live通过。
@@ -854,7 +854,7 @@ R-01—R-13测试主题和原关闭标准不变；本表只明确批次覆盖。
 - 生产数据库9张表RLS关闭、explore/watch无策略、Personal Schema缺失、watch_sessions字段不足均按B3 V1.8 §13.4—§13.5保持Live HOLD，直到逐表迁移、RLS/GRANT和负向测试通过。
 - D-01—D-03继续DEFER；任何HOLD/PARTIAL/DEFER不得因任务改名或批次重排自动解除。
 
-**阶段B历史批次效力边界：** 阶段B总报告V1.1中旧批次分配和旧STC验收保留为历史证据；后续施工唯一以本PLAN V1.58、B3 V1.8和阶段B总报告V1.2为准。旧批次PASS只对原授权范围有效，不得扩展为PDW完整体验PASS。
+**阶段B历史批次效力边界：** 阶段B总报告V1.1中旧批次分配和旧STC验收保留为历史证据；后续施工唯一以本PLAN V1.59、B3 V1.8和阶段B总报告V1.2为准。旧批次PASS只对原授权范围有效，不得扩展为PDW完整体验PASS。
 
 **本次V1.55不改变：** STC-00—STC-06唯一编号、40项Mapping ID、R-01—R-13测试编号、阶段B Owner签署历史、Stage C独立授权要求；不启动任何STC施工，不修改生产代码、数据库、权限、Storage、Vercel或部署配置。
 
