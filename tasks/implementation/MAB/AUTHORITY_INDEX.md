@@ -248,3 +248,19 @@ Supabase项目`fwrhxddcpkibsnmddcfl`已登记并应用H2 Migration；只替换�
 
 
 **本专项权威边界说明（MAB-PDW-RETRANSLATION-01）：** 第8—9节原有PDW历史来源/MHKA现行规范关系继续作为全局治理历史；但Owner于2026-12-05作出任务级明确授权，本专项及新STC范围以PDW最终签收成果作为产品体验验收依据、R4作为屏幕级基线。该决定不将PDW升级为全局架构或技术权威，也不允许技术合同静默缩减体验。若出现真实安全、权利或技术不可行冲突，执行方必须明确证据、影响和最小替代方案，保持受影响能力HOLD并提交Owner，不得自行删减。
+
+
+## 12. 2026-12-05｜V1.5当前正式交接基线与提交指针
+
+- **文档集主提交：** fbac713d84f50acebd488846d0ad839797a3af45
+- **父提交：** e1937325a75699e39397ff9d7d84af953b9c4ec5
+- **提交Tree：** 3475a246f9b84564f7ecb99b2d16e7238af15d6e
+- **提交方式：** main fast-forward；update_ref以expected_sha校验，无force push，无新分支。
+- **本次7文件变更：** 根AGENTS.md、CURRENT.md、PLAN.md、AUTHORITY_INDEX.md、progress.md、阶段B总报告原文件、B3施工图原文件。
+- **核心交付Blob：**
+  - B3 V1.5：0ebbe90772422a2fed94a844ffc5e7e7467acad9
+  - 阶段B总报告V1.2：84b59b8d6519d202540b3d7eab31e01e9ea1c222
+  - PLAN V1.55：7da3d3e079ac7c2ded46f3a49f2a2bd1db477b7b
+  - AGENTS.md：d1b9be8cd4bdd88acb9e9e2b6e5e1f52c46c8117
+- **当前准入：** Demo/UI施工包READY_FOR_OWNER_REAUTHORIZATION；Live RLS/GRANT、Personal Schema、WATCH进度Schema和MoHen Runtime保持HOLD；新Stage C范围NOT_AUTHORIZED。
+- **授权边界：** 本提交只修改权威文档与状态镜像；生产代码、数据库、权限、Storage、Vercel和部署均未修改。AUTHORITY_INDEX自身Blob不自引用，以本节Commit/Tree和GitHub main内容为准。

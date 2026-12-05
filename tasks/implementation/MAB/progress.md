@@ -2604,4 +2604,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 **最终判断：** 合格本地开发团队可以按B3 V1.5准确实施六工作面Demo/UI，不需要重新设计或猜测体验；Live服务的真实Schema/RLS/GRANT和MoHen Runtime接线仍有明确HOLD。因此本轮只确认阶段B专项文档修订任务完成，不宣布阶段B全局质量门最终PASS，不宣布Stage C全面重新准入，不授权代码/数据库施工。Owner需在文档提交main后另行决定是否授权新Stage C范围。
 
-**下一步：** 统一提交上述权威文件至main；回读验证文件内容、SHA和CURRENT；追加最终Commit/文件清单/回归与准入结论。未经Owner新授权，不启动STC-00—STC-06施工。
+**主文档集提交回执：** commit fbac713d84f50acebd488846d0ad839797a3af45（完整SHA：fbac713d84f50acebd488846d0ad839797a3af45），parent e1937325a75699e39397ff9d7d84af953b9c4ec5，tree 3475a246f9b84564f7ecb99b2d16e7238af15d6e；main fast-forward成功。7个权威文件已提交并从main回读核验，Blob SHA见本节上方清单和AUTHORITY_INDEX §12。
+
+**下一步：** Owner决定是否重新授权Stage C新范围；如授权，按PLAN V1.55重新执行STC-00。未经Owner新授权，不启动STC-00—STC-06施工。
