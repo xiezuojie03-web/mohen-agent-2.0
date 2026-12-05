@@ -2853,3 +2853,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **main文档提交序列：** B3 d111919e → 3fa0ca73；PLAN 752986be → 48e39d98；AUTHORITY_INDEX 4299739a → 2c8b8d37 → 64548f63 → f4886a6f（索引结构/Stage C读取路线及最终SHA指针校准）；AGENTS 2e1c06cd；CURRENT fd0004fd → e06c1ac3 → 99142af2 → 9b21d2ba；progress本回执提交见本条记录所在main commit。
 
 - **CURRENT最终状态校准：** 已移除CURRENT中EXP施工图记录残留的“STC-02尚未启动”旧表述；当前统一按Owner报告的本地启动状态记录为LOCAL_WORK_STARTED_REPORTED / COMPLETION_NOT_VERIFIED。CURRENT最终Blob SHA dcfe3abc22753ea19ddcc773e96910739e72954f，校准提交 9b21d2ba93aff609da5cc7085fc2ff3e6c543892。
+
+---
+
+## MAB-STC-03-CORRECTION-01｜施工图权威指针校准与STC-02 Owner效果验收等待（2026-12-05）
+
+- **Owner执行决定：** Owner明确表示尚未验收STC-02本地开发效果，当前不急于启动STC-03。STC-03保持未启动；不得因施工图完成、技术准入条件具备或Stage C总体授权而自动开始STC-03。
+- **STC-02真实状态分层：** MAB-STC-02-01所记录的代码提交序列（2a3c70fb、597e9b32、e1bea206、fa9ffb9c）已进入main；执行方记录的typecheck/build及本批相关单测自检结果为DEMO_PASS。该状态不代表Owner已验收本地视觉/交互效果。当前状态统一为CODE_PUSHED_MAIN / DEMO_TECHNICAL_SELF_CHECK_PASS / LOCAL_UX_ACCEPTANCE_PENDING / DEPLOY_PENDING；部署与Owner体验签收待后续实际证据，不预先标记通过。
+- **PLAN版本修正：** 唯一施工计划升级为V1.59。修正文档头版本号；§7.2当前B3指针统一为V1.8；阶段C准入条件、STC-06输入、历史批次效力边界中的当前计划引用统一为V1.59；§7.2明确STC-02本地效果验收前STC-03暂不启动。未改变STC编号、40项Mapping、批次技术依赖和专业授权门。
+- **权威记录修正：** CURRENT、AGENTS、AUTHORITY_INDEX统一记录STC-02待Owner本地效果验收、STC-03暂缓；AUTHORITY_INDEX新增MAB-STC-V19-01，并将V1.58降为历史版本；更新B3/PLAN实际Blob SHA。PLAN V1.58历史条目保留，不覆盖历史。
+- **B3施工图审查结论：** B3 V1.8文档层级、施工输入、R4/PDW来源、当前main代码差距、Studio十项施工矩阵与准出、Admin十二项施工合同与准出、Demo/Live隔离、API/Revision/CAS、角色/权限边界、C-04归STC-05责任均已具备可执行描述；文档质量独立审查PASS。真实浏览器、多视口、键盘/读屏运行未执行，保持NOT_RUN；生产代码施工与产品体验验收均NOT_STARTED；HOLD项不因图纸完成而解除。
+- **本次只修改文档/状态指针：** PLAN、CURRENT、AGENTS、AUTHORITY_INDEX及本progress回执；未修改生产代码/API/DB/Schema/Migration/RLS/GRANT/Storage/Runtime/Vercel/部署；未启动STC-03。
+- **本次最终权威Blob SHA（progress本文件除外）：** B3 V1.8 `75a11a6e69177bda4deaa1b30192806fbce792dc`；PLAN V1.59 `f639e674a0db596e9ef307fb8370eb05cd6c7fd2`；CURRENT `ad21ca38d6e4e74fca8cce104d9f39bc3e6a2887`；AGENTS `911ff55c77a13d410b33e89a6d88b51f2b012074`；AUTHORITY_INDEX `4bd02cdeef60a1c235b680f67dd4fea780bdc8e8`。
+- **本次回写前main HEAD：** `83dfaf1316f07e236b90d5f23de7625fb9e8db61`；progress最终Blob SHA及本次文档提交/CI结果待本回执提交后回读。
