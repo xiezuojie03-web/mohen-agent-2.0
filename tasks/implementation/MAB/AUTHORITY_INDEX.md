@@ -35,7 +35,7 @@
 | MAB-PDW-FUSION-01 | PDW有效设计要求已正式进入MHKA-02及其唯一详细体验下位合同，并按专业责任进入MHKA-03/05及EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同；PDW只保留历史来源身份；B0—B2再核验完成，B3最终准出PASS；B4已PASS；H-18仍PARTIAL/BLOCKED_REAL_DATA。 | 本轮融合报告V1.0；MHKA-02 §14—§16；体验合同V1.0；B3施工图V1.4 §10.9；阶段B总报告V1.1 §13 | B5及阶段C准入判断 |
 | MAB-B4-BATCH-01 | B4已在阶段B唯一总报告V1.1 §13完成阶段C七项任务与40项B3 Mapping映射、R-01—R-13回归矩阵、依赖/阻塞清单和阶段C交接条件；现行唯一任务编号为STC-00—STC-06；B4 PASS仅表示施工组织准出，不授权任何STC任务。 | PLAN V1.52 §7.1 B4、§7.2；阶段B总报告V1.1 §13；B3施工图V1.4 §3/§5/§6/§7.3/§9 | B5、阶段C交接 |
 | MAB-STC-NUMBERING-01 | 阶段C唯一任务编号为STC-00—STC-06：STC-00准入与基线冻结，STC-01—STC-05五个建设批次，STC-06全平台集成/回归/最终验收/Owner签收；施工准备、批次验收、缺陷修复和回归是任务内部控制环节，不另设编号。原C0—C6仅保留为阶段B历史材料旧称，不得用于当前施工。 | Owner明确决定；PLAN V1.55 §7.2；阶段B总报告V1.2 §14 | 所有阶段C任务 |
-| MAB-STC-DEPENDENCY-01 | 当前阶段C依赖按PLAN V1.58 §7.2：STC-01为共同底座；STC-01通过后STC-02（HOME/EXP）、STC-03（Studio/Admin）、STC-04（Personal）按各自依赖推进，不强制整批串行；STC-05可施工WATCH自身能力，但C-02—C-05按源端/目标端就绪连接；STC-06在本轮获准的STC-01—05批次验收后执行。C-01归STC-02，C-02—C-05归STC-05，C-06通用Host基础归STC-01并由各工作面渐进适配。保留STC-00—STC-06编号、40项Mapping和R-01—R-13，不增加阶段编号。 | PLAN V1.58 §7.2；B3 V1.8 §14—§16；MAB-STC-V18-01 | STC-00—STC-06及阶段C执行顺序/准入/准出 |
+| MAB-STC-DEPENDENCY-01 | 当前阶段C依赖按PLAN V1.59 §7.2：STC-01为共同底座；STC-01通过后STC-02（HOME/EXP）、STC-03（Studio/Admin）、STC-04（Personal）按各自依赖推进，不强制整批串行；STC-05可施工WATCH自身能力，但C-02—C-05按源端/目标端就绪连接；STC-06在本轮获准的STC-01—05批次验收后执行。C-01归STC-02，C-02—C-05归STC-05，C-06通用Host基础归STC-01并由各工作面渐进适配。保留STC-00—STC-06编号、40项Mapping和R-01—R-13，不增加阶段编号。 | PLAN V1.58 §7.2；B3 V1.8 §14—§16；MAB-STC-V18-01 | STC-00—STC-06及阶段C执行顺序/准入/准出 |
 | MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
 | MAB-STC-READINESS-AUDIT-01 | 阶段C启动准入专项审查报告V1.0的NOT_READY是其成文时历史结论（当时B5未签署、阶段C未授权）；随后阶段B V1.1已由Owner签署，旧范围STC-00—STC-06已执行并部署。该报告不能作为B3 V1.5新范围的准入依据；当前新范围以MAB-STC-REENTRY-01、PLAN V1.55 §7.2及B3 V1.5为准。 | `tasks/results/MAB/墨痕_MAB阶段C启动准入与STC施工计划合理性专项审查报告_V1.0.md` §0、§2—§8；PLAN V1.55 §7.2；阶段B总报告V1.2 §14 | 新范围STC-00重新准入 |
 | MAB-STAGE-C-AUTH-01 | Owner于2026-12-04正式授权STC-00准入核验；随后另有MAB-STC-01-AUTH-01和MAB-STC-02-06-AUTH-01授权STC-01—STC-06。以上旧授权均限定B3 V1.4范围，旧批次已执行、CI成功并部署生产，Owner体验签收待完成；不覆盖B3 V1.5新范围。 | progress.md 2026-12-04阶段C授权回执；CURRENT.md；PLAN V1.54 §7.2 STC-00 | STC-00准入及所有后续阶段C任务 |
@@ -303,10 +303,10 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 
 ## 15. 2026-12-05｜B3 V1.8 STC-03 Studio/Admin施工图补全与PLAN V1.58指针同步
 
-- **当前唯一B3施工图：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，内容版本V1.8，Blob SHA 9921ecf0cb6e11dd8ef6d73a54441bdd2cf5b00c；Studio施工合同§11.5.1—§11.5.10，Admin施工合同§11.6.1—§11.6.12。
-- **当前唯一施工计划：** tasks/implementation/MAB/PLAN.md，版本V1.58，Blob SHA e9fc6a2fed628102a3bd5f66392d327820d56f4b；STC-03正式对象仍为Studio/Admin，Mapping与依赖未变。
-- **当前STC-02状态：** DEMO_PASS（代码已提交main，见 progress.md MAB-STC-02-01 回执）；Live写入与H-13/E-04保持HOLD；推送部署后待Owner审核。
+- **当前唯一B3施工图：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，内容版本V1.8，Blob SHA 75a11a6e69177bda4deaa1b30192806fbce792dc；Studio施工合同§11.5.1—§11.5.10，Admin施工合同§11.6.1—§11.6.12。
+- **当前唯一施工计划：** tasks/implementation/MAB/PLAN.md，版本V1.59，Blob SHA 69a1dbb3049d7133e6e8bb6105338bef7cc54d27；STC-03正式对象仍为Studio/Admin，Mapping与依赖未变。
+- **当前STC-02状态：** 代码提交序列已进入main，执行方技术自检记录DEMO_PASS；Owner尚未验收本地运行效果，部署与Owner体验签收待完成（CODE_PUSHED_MAIN / DEMO_TECHNICAL_SELF_CHECK_PASS / LOCAL_UX_ACCEPTANCE_PENDING / DEPLOY_PENDING）。Live写入与H-13/E-04保持HOLD。Owner明确要求STC-02本地效果验收前暂不启动STC-03。
 - **设计权威读取：** R4 Blob 0102249b419409ee6696347db81ce9527b0e9435；PDW-02 Blob d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7；PDW-04 Blob 841610e20373b23a7762ec84bdbd3e26e6ea4a0e；PDW-00 Blob 07b72d3ec958c2b569450212c8c51a65f88c142d；PDW-04 R6历史映射报告Blob 476cb6151c5ac6b70b58ee8d200ac416737d7804。
 - **代码事实：** Studio旧三栏主体仍在但五阶段状态投影存在；Admin八工作区导航已存在、四队列仅部分真实接入；Studio/Admin的全局Host Adapter尚未形成Live任务事件链。当前main代码SHA和API证据见progress.md MAB-STC-03-BLUEPRINT-01。
-- **施工图独立审查：** PASS；真实浏览器/键盘/读屏未运行，NOT_RUN；生产代码实现NOT_STARTED；产品体验验收NOT_STARTED；STC-03代码施工须依PLAN及Owner另行批次授权。
+- **施工图独立审查：** PASS（文档完整性与工程可执行性审查）；真实浏览器/键盘/读屏未运行，NOT_RUN；生产代码实现NOT_STARTED；产品体验验收NOT_STARTED；STC-03按Owner当前安排等待STC-02本地效果验收，且须另行取得批次授权。
 - **边界：** 本轮只修改B3、PLAN、AUTHORITY_INDEX、AGENTS、CURRENT、progress；未改生产代码/API/DB/Schema/RLS/GRANT/Storage/Runtime/Vercel/部署；未改变40项Mapping、STC编号、批次责任、依赖或授权门。
