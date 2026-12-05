@@ -2201,8 +2201,8 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 
 | 当前main文件 | Blob SHA | 已实现行为 | 明确未实现/限制 |
 |---|---|---|---|
-| `apps/web/app/explore/page.tsx` | `25c29335192951736180412dad75dee636d5b606` | 读取topic并调用readProductionRelationSummary；仅识别from=home的来源标签/returnKey | 无完整TypedRef/Revision/Focus/ReturnAnchor恢复 |
-| `apps/web/app/explore/ExploreWorkbench.tsx` | `08dac38544e65c6cd3d39d6bb0b9ad2ac49421ed` | 问答、会话创建、关系/时间/空间/故事展示、Insight图请求、Adapter V2注册 | model仅内存；提问仅更新ObservationState；无完整Candidate接受/拒绝、Trail/Branch服务端事件与恢复 |
+| `apps/web/app/explore/page.tsx` | `25c29335192951736180412dad75dee636d5b606` | 服务端读取topic并无条件调用readProductionRelationSummary（Demo隔离缺口）；仅识别from=home的来源标签/returnKey | 无完整TypedRef/Revision/Focus/ReturnAnchor恢复 |
+| `apps/web/app/explore/ExploreWorkbench.tsx` | `08dac38544e65c6cd3d39d6bb0b9ad2ac49421ed` | 问答、会话创建、关系/时间/空间/故事展示、Insight图请求、Adapter V2注册；ask/insight/spatial客户端请求均直连Live API，Demo网络守卫会拦截 | model仅内存；提问仅更新ObservationState；无完整Candidate接受/拒绝、Trail/Branch服务端事件与恢复 |
 | `apps/web/app/explore/ExplorePresentation.tsx` | `d4c1c038dab828e8652f98ae50cd613edfef5e05` | 有舞台与辅助域显示状态、ESC关闭、焦点返回 | Narrative默认OPEN；固定左/中/右三域；与R4单舞台优先不一致 |
 | `apps/web/app/explore/ExploreSpatialPanel.tsx` | `50b5ff8e79a948e87df7735fb3931af10a8293c3` | loading/login_required/service_unavailable/no_spatial_claims/claims_present_unverified及今貌影像诚实呈现 | 无几何验证/地图投影；不得把现有组件当作历史地图实现 |
 | `apps/web/lib/exploration-model.ts` | `7859b3ebdc016570254b87f4c4c6b8e44aac764b` | 纯内存Session/Focus/Candidate/Transition/Branch/Observation/EvidenceContext模型；幂等/版本冲突纯函数 | 无IO/持久化；未形成服务端事件调用；刷新丢失；transition.committed恒false |
@@ -2215,6 +2215,33 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 | `apps/web/app/api/explore/spatial/route.ts` | `19124b16f255e4f94f9e213fd6173afc74f8c378` | 登录后读取topic范围空间证据和G5摘要，private no-store | 不从文字生成坐标；无经验证几何/投影时不渲染历史地图 |
 | `apps/web/lib/guard.ts` | `d97bb1ff003c0cce2c334b7183ba7d9479678d9d` | 资源路由登录+Owner检查 | 路由守卫不能替代数据库RLS/GRANT |
 | `apps/web/lib/ownership.ts` | `0c6645b473ff2281bd07820ea1c0450dd9c8dffb` | explore_sessions Owner字段检查 | Operator例外须Grant；不能仅凭isOperator放行EXP私有会话 |
+
+**Demo运行底座与EXP数据隔离：当前main额外核验事实**
+
+| 当前main文件 | Blob SHA | 已实现事实 | 对EXP的真实限制 |
+|---|---|---|---|
+| `apps/web/app/lib/mohen/host-context.tsx` | `e3c92600380d88d9287a028ea6f2ce9835f914f5` | 唯一Host Provider；读取DemoSession；安装Demo网络守卫；使用DemoMohenAdapter；Demo任务/回执/交接可恢复 | 只持有全局MoHen任务与handoff，不持有EXP Focus/Trail/Branch |
+| `apps/web/app/lib/mohen/demo/demo-fixtures.ts` | `da1b43c7918e936d6c8673fd95ea2c82b2af9c41` | 单一Manifest，DEMO_FIXTURE_VERSION=1；demo:命名空间；六工作面通用TypedRef和MoHen建议 | EXP仅有explorationSession/explorationFocus及桥梁基础实体引用；没有完整EXP对象、Claim/Source/Evidence、候选、分支、时间/空间/比较/当代联系Fixture |
+| `apps/web/app/lib/mohen/demo/demo-session.ts` | `8bc8501e675c10c566726402a0e48c54a12331f3` | `mohen:demo-session:v1` sessionStorage；actor、fixtureVersion、mohenTask、handoffTrail、surfaceResets；刷新/导航恢复 | 没有EXP领域状态；不能把全局mohenTask当作探索Session/Trail |
+| `apps/web/app/lib/mohen/demo/DemoMohenAdapter.ts` | `6daa1dfb98761c15721b5d10ba6fc3bbf8242787` | 确定性全局任务DRAFT/QUEUED/RUNNING/WAITING_CONFIRMATION/COMPLETED/CANCELLED；模拟Receipt | 是MoHen任务状态机，不是EXP候选/Focus/Transition/Branch状态机 |
+| `apps/web/app/lib/mohen/demo/demo-network-guard.ts` | `86cff2c3e2cec1f593f806368e9df1ca359c42dc` | DEMO拦截同源/api/**和外部网络；保留同源非API静态资源/RSC导航 | 这是必须保留的隔离门；不得为让EXP问答可用而关闭/绕过 |
+| `apps/web/app/components/MohenHost.tsx` | `4fde330ff8eb32e6c121fb9decd0c9ca6ec23112` | 全局唯一Host；EXP有一条Demo建议；Live诚实HOLD | Demo建议与Receipt不等于EXP Candidate/Transition；不负责EXP领域状态 |
+
+**已经确认的Demo/Live隔离缺口（必须在STC-02解决）**
+
+1. `apps/web/app/explore/page.tsx`是Server Component，当前无条件执行`readProductionRelationSummary(topic)`。Demo身份只保存在浏览器sessionStorage，服务端无法据此识别Demo；因此进入Demo后的EXP服务端页面仍可能读取生产G5/read_model。客户端网络守卫不能拦截这次服务端读取。
+2. `ExploreWorkbench.tsx`当前ask/query、generateGraph/insight-views及空间读取都直接调用`/api/explore/**`。进入DEMO后这些客户端请求会被demo-network-guard按设计拦截，当前EXP操作不能因此视为Demo可用。
+3. `demo-fixtures.ts`当前版本1只是全局基础Manifest，不含完整EXP演示内容；`demo-session.ts`没有EXP状态；`DemoMohenAdapter`仅负责全局任务。三者不得被误认作EXP Demo能力已经完成。
+
+**必须执行的隔离改造合同**
+
+- EXP入口不得在Server Component中无条件执行生产G5/read_model查询。将数据模式判定放在可读取DemoSession的客户端边界：DEMO从本地统一Manifest/Repository取数；LIVE才调用现有`GET /api/explore/spatial?topic=`读取已授权的只读摘要。该路径不新增平行API；匿名/未登录按现有401状态呈现。不得把Demo状态改为客户端可伪造的权限凭证。
+- Workbench的ask、insight-views、spatial等操作必须按dataMode分流：DEMO只调用本地确定性DemoExplorationRepository；LIVE才调用现有Explore API。不得在Demo中尝试请求后再捕获网络守卫错误，也不得临时关闭守卫。
+- 在同一`demo-fixtures.ts` Manifest内扩展EXP完整对象/Claim/SourceVersion/Locator/Evidence/Relation/Time/Spatial/Compare/PresentConnection/UnknownGap/Candidate引用；所有ID使用demo:命名空间，引用闭合且显式带dataMode=DEMO；`DEMO_FIXTURE_VERSION`按版本递增，历史版本升级/重置行为必须有测试。历史事实/地图内容始终显示DEMO免责声明，不代表正式知识结论或G5资格。
+- 扩展现有`DemoSessionV1`的向后兼容结构，增加独立`expState`（或等价的surfaceState.exp）保存Session/Focus/Candidates/Trail/Branches/Observation/EvidenceContext；保留现有`mohenTask`、`handoffTrail`、`surfaceResets`职责和单一sessionStorage键。不得把EXP事件塞入MoHen TaskReceipt，也不得创建第二套DemoSession/第二个全局存储。
+- 新增EXP领域本地仓库（建议落点：`apps/web/app/lib/exploration/demo-exploration-repository.ts`）封装Fixture读取、事件应用、版本/幂等、分支/回退和刷新恢复；复用`exploration-model.ts`纯函数，不访问fetch/API/Supabase/Storage/Provider。
+- 全局MoHen Demo建议仍由唯一MohenHost/DemoMohenAdapter承载；EXP领域的候选接受/拒绝必须提交EXP Demo Repository的对应事件。TaskReceipt完成不能代替CandidateAccepted或ExplorationTransition。
+- 自动化测试必须证明：Demo首屏无服务端G5/read_model请求；Demo操作无任何`/api/**`/Supabase/Storage/LLM/Provider调用；刷新/路由导航恢复EXP Focus/Trail/Branch；退出/重置清理EXP状态；Live模式只走现有API；Demo/Live引用不能相互转换。网络守卫必须保持启用。
 
 **目标API合同（沿用§13.2—13.3，不创建平行API）**
 
@@ -2299,6 +2326,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 | 对象热点/局部展开 | R4有对象卡、SVG热点/局部目标；当前主要是关系图节点和文本实体列表 | 部分实现；前端交互 | 根据可用对象/媒介实现对象/局部可访问焦点入口；无geometry不得绘制历史精确位置 | 键盘/触控可达；节点身份和证据可回查 |
 | 动态Surface | 当前关系/时间/空间/故事以checkbox多域呈现 | 部分实现；UI/交互 | 按用户意图/对象/证据动态选择一个主要Surface；Compare/PresentConnection/UnknownGap按需出现 | 12类元素×10类意图规格抽测；不固定四Tab |
 | Discovery Cues | R4原型有固定金泽候选；生产无通用候选服务 | 未实现；Agent/前端候选 | Demo实现版本化确定性候选；Live候选服务待授权Runtime/G5；候选理由、证据和失效条件齐备 | 0—3候选；接受/拒绝/暂缓；拒绝不改Focus |
+| Demo/Live隔离与EXP Fixture | DemoSession/网络守卫/全局MoHen Demo已存在；Manifest V1仅有基础EXP TypedRef；ExplorePage服务端仍无条件读G5，Workbench客户端仍调用/api | 未实现；数据模式隔离/前端适配 | 新增EXP DemoRepository；Manifest升级并补全EXP对象/证据/候选/Trail Fixture；DemoSession独立保存expState；Demo不触发服务端G5读取或客户端/api；Live复用现有只读API | Demo首屏/操作/刷新/退出网络与状态测试；Live读取路径测试；跨模式引用拒绝 |
 | Trail/Branch/Back/Root | 内存model类型有transitions/branches；生产UI/服务端事件链缺失 | 部分实现；状态/事件 | 实现服务端事件API合同和Demo本地事件；区分历史路径与知识关系；不删除历史 | 分支/回退/前进/根焦点及幂等/409测试 |
 | ObservationState | model支持内存ObservationUpdated；无持久化，布局状态与观察未完整区分 | 部分实现；状态 | 临时观察与Trail隔离；Demo刷新按合同恢复；Live只按获批Observation bookmark合同 | 缩放/布局/证据开合不增加Trail |
 | Evidence随Focus同步 | 当前evidence列表/insight graph依问题生成，非统一Focus EvidenceContext | 部分实现；数据契约 | 绑定Focus/Claim/SourceVersion/Evidence/rights/qualification；焦点提交与证据投影一致 | Focus切换时旧证据不残留；撤权/版本失效负测 |
