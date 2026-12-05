@@ -2726,3 +2726,42 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
   - CURRENT：Blob SHA 36b2129cc1af481b3a354af888e669762635b4d2。
 - **GitHub main提交：** B3文档提交8cb965e2、7d344f7d、28683934、96d43e81及80941520（固定HOME源码Blob并明确Live HOLD读取边界）；PLAN ccce05d1、37cb1a41（修正Stage C当前准入状态并保留STC-00实际输入历史）及d7966245（补全STC-02技术合同读取范围）；AUTHORITY_INDEX b9bc0298（首轮登记）及a69d1834（补登记MAB-STC-V16-01）；AGENTS 79a5e6d1；CURRENT 877e3d38；本回执提交见文末推送后回写行。上述均为文档变更，无生产代码/API/数据库/Schema/RLS/GRANT/Storage/Vercel/部署改动。
 - **结论与下一步：** HOME_BLUEPRINT_DOCS_COMPLETE / INDEPENDENT_TECHNICAL_REVIEW_PASS / STC-02_NOT_STARTED。STC-02仍须按CURRENT/PLAN取得明确批次启动授权；G5 Live数据和真实MoHen Runtime保持原HOLD。不得将本次施工图完成误报为HOME代码实现或用户体验验收通过。
+
+
+---
+
+## MAB-EXP-BLUEPRINT-01｜EXP页面基线核查、工程差距识别与施工图定点补全（2026-12-05）
+
+- **任务授权与边界：** Owner本轮正式授权按R4最终整合体验基线，核查当前main EXP真实代码、PDW-03/PDW-00正式设计合同和B3施工图；只补全唯一B3施工图及必要权威指针。本任务未授权生产代码/API/Schema/RLS/GRANT/Agent Runtime/Storage/Vercel/部署修改，不启动STC-02。
+- **起始事实：** 本轮EXP源码核验起始main HEAD `1cf695b02dcc62b080115e01eafa4573b19b9f8e`；B3起始内容V1.6，PLAN V1.56。设计源均从当前main实际读取，不依赖旧审计摘要。
+- **设计权威读取：**
+  - PDW-06 R4：`tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html`，Blob `0102249b419409ee6696347db81ce9527b0e9435`；核对EXP CSS §706—§869、DOM §1201—§1216、EXP状态/候选/焦点/路径/证据/布局交互脚本§1467—§1585。
+  - PDW-03正式入口：`tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md`，Blob `f8c27ff3402e8149b42f1b8e280e11e28da48eeb`；核对§13.2—§13.10、§14.1—§14.8、§16.1—§16.9、§17.17.1—§17.17.6、§17.20—§17.21.4；确认DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。
+  - PDW-03 R6/R7映射报告：Blob `f0b6c6d9edaa2983e3257244eb1f897e18771b1d`；核对15项Requirement映射、八类状态对象、元素×意图规则、事件/恢复/证据合同和23项验收规格（规格已形成，执行NOT_RUN）。
+  - PDW-00全局底座入口：Blob `07b72d3ec958c2b569450212c8c51a65f88c142d`；核对§9.2、§10.3、§10.16.2—§10.16.4，确认唯一MohenHost、ContextEnvelope及呈现/交互/任务独立状态轴。
+- **真实代码证据（起始main Blob）：**
+  - EXP页面/展示/模型：`apps/web/app/explore/page.tsx` `25c29335192951736180412dad75dee636d5b606`；`ExploreWorkbench.tsx` `08dac38544e65c6cd3d39d6bb0b9ad2ac49421ed`；`ExplorePresentation.tsx` `d4c1c038dab828e8652f98ae50cd613edfef5e05`；`ExploreSpatialPanel.tsx` `50b5ff8e79a948e87df7735fb3931af10a8293c3`；`exploration-model.ts` `7859b3ebdc016570254b87f4c4c6b8e44aac764b`；`read-model-bridge.ts` `1243e3f470ae554ac763a814b4bc83e4e3f30ee3`。
+  - EXP API：创建会话 `ab46bbd67dcfcf750a37abbbdba7eb7e8b89e89a`；读取/更新会话 `fbf79069fea09b8675d87985e451256dc0238b4c`；query `37b88bfd99fb4034b1d21d6234920f1adc7081e6`；insight-views `4943cd3f57e2b6bfb30a13480c248926409cb130`；return `825ddb37c4eb4e0a62a93285ac70dd96973e36eb`；spatial `19124b16f255e4f94f9e213fd6173afc74f8c378`。
+  - Demo底座：`host-context.tsx` `e3c92600380d88d9287a028ea6f2ce9835f914f5`；`demo-fixtures.ts` `da1b43c7918e936d6c8673fd95ea2c82b2af9c41`；`demo-session.ts` `8bc8501e675c10c566726402a0e48c54a12331f3`；`DemoMohenAdapter.ts` `6daa1dfb98761c15721b5d10ba6fc3bbf8242787`；`demo-network-guard.ts` `86cff2c3e2cec1f593f806368e9df1ca359c42dc`；`MohenHost.tsx` `4fde330ff8eb32e6c121fb9decd0c9ca6ec23112`。
+- **关键真实差距结论：**
+  1. 当前EXP默认Narrative OPEN并采用左Narrative/中Stage/右Evidence三域布局；R4是单一探索舞台主体、MoHen低干扰、证据独立抽屉。
+  2. 当前Workbench仅有局部内存探索模型/观察状态；没有完整Candidate确认/拒绝、Focus服务端事件、Trail/Branch持久化和恢复。
+  3. query/insight/spatial接口已有局部能力，但没有完整Focus/Trail/SourceRevision上下文；insight-views边缺稳定Evidence/Source ID与端点归属校验（PDW03-H13）；空间无经验证geometry，H-18保持PARTIAL/BLOCKED_REAL_DATA。
+  4. **追加核验发现Demo隔离关键缺口：** ExplorePage Server Component无条件调用readProductionRelationSummary，Demo身份只在sessionStorage，服务端无法识别；Workbench客户端直接调用/api，在Demo网络守卫下会被拦截。现有统一Manifest V1只有基础EXP TypedRef，DemoSession没有EXP状态，DemoMohenAdapter只管理全局任务。已在施工图中明确禁止关闭网络守卫，要求本地EXP DemoRepository、Fixture V2、DemoSession expState、客户端数据模式分流及服务端不触碰Demo Live数据。
+  5. R4内存原型的pop/截断路径实现只表现交互，不是持久事件语义；施工事件语义以PDW-03 §17.17/R6为准，B3已明确区分。
+- **实际文档变更：**
+  - B3唯一施工图原路径更新为V1.7；新增§11.4.1—§11.4.13，含设计权威/最小读取路线、R4视觉行为、八类状态对象、事件/幂等/版本、组件责任、真实代码事实、API/持久化、MoHen协作、证据/空间、跨面锚点、异常/响应式、17行工程差距矩阵及EXP-D01—D15验收矩阵；追加Demo/Live隔离、Fixture Manifest和DemoSession hydration/migration合同。最终Blob SHA `7ddd3bc17f2ac4b5f43bb5f70659d5d4413a2585`。
+  - PLAN唯一施工计划升级V1.57；只同步B3 V1.7、STC-02 EXP最小读取路线和STC-02—STC-06当前指针，不改变STC编号/40项Mapping/依赖/准入准出/授权门。最终Blob SHA `e8927a90b6d87884ec7cdb327aba3e40d0f07bac`。
+  - AUTHORITY_INDEX登记MAB-B3-V17-01、MAB-EXP-BLUEPRINT-01、MAB-STC-V17-01；将V1.6/V1.56标为历史；澄清R4任务级Owner体验基线例外；记录最终B3 Blob。最终Blob SHA `5f2fbf4d45a64a9bb3738732af55cbde614e2aaf`。
+  - 根AGENTS.md同步唯一施工图V1.7、PLAN V1.57及文档完成/代码未开始边界。最终Blob SHA `75d2c360ac4fd52cd07eb5baff17b029056698ec`。
+  - CURRENT.md同步当前活动任务完成、唯一施工图/计划、下一任务STC-02待Owner批次授权。最终Blob SHA `f3143030bb8d4fd15958d905868686558eead82b`。
+- **独立技术审查（基于修改后重新读取的最终文件和当前main源码，不复用编辑过程自检）：**
+  - 13/13个EXP施工图子章节齐备；17行差距矩阵；EXP-D01—D15共15项验收用例。
+  - R4 DOM确认为单舞台/Focus Header/动态舞台/Path Navigator/Branch Navigator/Evidence Drawer；R4候选为固定规则Demo，不冒充Live Agent。
+  - PDW-03正式关闭状态、R6八类状态对象/事件语义和PDW-00唯一Host合同均正确继承；R4原型内存pop/截断与正式追加事件语义差异已明确处理。
+  - 当前main代码落点、接口和Demo隔离事实均有具体Blob证据；新增Demo服务端读取缺口和客户端API被守卫拦截缺口已进入施工要求/验收矩阵。
+  - PLAN/AUTHORITY_INDEX/AGENTS/CURRENT当前版本与B3 V1.7一致；V1.6/V1.56历史指针已标记；未改STC编号、Mapping、批次依赖或Owner/专业授权门。
+  - 没有发现需要Owner裁决的PDW设计冲突。Live Session持久化/RLS/GRANT、P1-02 Runtime、H-13、H-18是独立技术/授权HOLD，不是文档设计裁决。
+  - **施工图文档质量：PASS。** 达到本地开发平台按B3 §11.4.1读取路线即可执行EXP Demo/前端施工、无需重新研究设计意图的深度；Live HOLD仍按专业授权门执行。
+- **状态分层：** EXP生产代码实现NOT_STARTED；EXP产品体验验收NOT_STARTED；STC-02批次启动授权仍待Owner明确授权。Demo/Live施工合同完成不等于产品已实现。
+- **提交回执：** 本轮所有变更均直接进入GitHub main，均为文档提交，无代码/API/DB/Schema/RLS/GRANT/Storage/Runtime/Vercel/部署变更。关键提交序列：B3 `ea5d88eb` → `d2ff7d52` → `4487ebb2` → `e2af9557` → `77a54287`；PLAN `de7aabe3` → `302bf9a1`；AUTHORITY_INDEX `19c525cc` → `48262862` → `20e7620d` → `2aa666e4` → `5fc6101c` → `b36b27cd`；AGENTS `dfb9cb35`；CURRENT `898387c1` → `051b53f3`。本回执提交见本文件当前main提交。
