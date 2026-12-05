@@ -112,13 +112,13 @@
 | E-24 | `specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md` | `5fea854f0a1f99d69274ce2a0be652ae7d8911aa` | 19 Skill/63方法与工具路由目标合同；非当前Runtime激活证明 |
 | E-25 | `specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md` | `fe8cfd73f65fe79fd77c689aa0743db4b3a0186a` | H1/H2/H3及19组件方法/职责合同；不改变D/L/G资格 |
 | E-26 | `specs/data-production/contracts/ENGINEERING_HANDOFF_CONTRACT.md` | `cecfbfd8ee08a4513ff45342c9d9ff3514f909d7` | 六阶段工程衔接目标合同，明确DESIGN_TARGET_NOT_APPLIED |
-| E-27 | `apps/web/app/page.tsx` | `4dfb221898b49e5b48eb54948c0344a6150995d1` | 当前首页为门户Hero/模式入口卡/占位内容，不是签收HOME发现舞台 |
+| E-27 | `apps/web/app/page.tsx` | `541eb82156d563ddc0ba8d8acb012c730442cea6` | `4dfb221898b49e5b48eb54948c0344a6150995d1` | 当前首页为门户Hero/模式入口卡/占位内容，不是签收HOME发现舞台 |
 | E-28 | `apps/web/lib/mohen-agent/research.ts` | `a797c16c9af86324aa2e99eb1e9a6525a4b408fe` | 既有问答研究核心链路；只提供检索材料驱动回答，不是全局Agent Host |
 | E-29 | `apps/web/app/api/mohen/ask/route.ts` | `0fd4c7a3a240be869c2abd3b60201d0d6f8c30fd` | 即时问答API入口；不可包装为全局Context/任务Runtime |
 | E-30 | `apps/web/app/api/search/route.ts` | `889350f839b7a98a459ead813aeb2c7274087c63` | API-031；使用retrieveMaterials/listWatchEligible，已有部分公开合格内容检索 |
 | E-31 | `apps/web/app/api/notifications/route.ts` | `a05823b58c050aa1bd18e897a8b5efcec0a6d834` | API-022；guardRoute后查询public.notifications，未见显式Principal/Owner过滤 |
 | E-32 | `apps/web/lib/guard.ts` | `1c0e00e2cb3d8158858366ed94c515df4625314f` | guardRoute(null,null)仅检查当前Session，不执行资源Owner核验 |
-| E-33 | `apps/web/lib/read-model-bridge.ts` | `1243e3f470ae554ac763a814b4bc83e4e3f30ee3` | ProductionVisual为影像/出处/许可等元数据，TimelineEvent含年代/precision；未证明配准/几何控制依据 |
+| E-33 | `apps/web/lib/read-model-bridge.ts` | `1243e3f470ae554ac763a814b4bc83e4e3f30ee3` | `1243e3f470ae554ac763a814b4bc83e4e3f30ee3` | ProductionVisual为影像/出处/许可等元数据，TimelineEvent含年代/precision；未证明配准/几何控制依据 |
 
 ### 1.2 工程状态的准确解释
 
@@ -1815,7 +1815,7 @@ HomeDiscoveryStage.tsx和home-perspectives.ts已具备视角状态、卡片和�
 
 #### 两条合法阅读路线
 
-- **施工图直读路线（首选）：** 读取本册§11.2、§11.3.1—§11.3.7、§12.1—§12.4、§13.1—§13.3、§13.6—§13.9，以及§14中的G-02、H-01、H-02、C-01。上述章节构成HOME施工所需的完整执行合同；不得仅读§11.3原摘要。
+- **施工图直读路线（首选）：** 读取本册§11.2、§11.3.1—§11.3.7、§12.1—§12.4、§13.1—§13.9（§13.4—§13.5仅用于确认Live数据/权限HOLD与授权边界，不构成数据库施工授权），以及§14中的G-02、H-01、H-02、C-01。上述章节构成HOME施工所需的完整执行合同；不得仅读§11.3原摘要。
 - **设计源核对路线：** 在上述施工图之外，按顺序读取R4完整HTML；PDW-01 §23.2—§24.6及§27；PDW-00 §9.2—§9.6及其正式签收状态；STC-01报告§1—§6。此路线用于需要核对原型视觉细节、源DOM或全局组件承载的情况，不要求重新研究PDW历史过程。
 
 来源Blob SHA如发生变化，执行方必须先核对变更内容、确认是否改变设计语义，再更新本册/索引指针；不得静默换用“最新文件”或自行选取历史版本。
@@ -1948,14 +1948,14 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 
 **当前main代码事实（本轮实际读取，均为静态源码核验，不等同浏览器运行PASS）：**
 
-| 当前文件 | 已有事实 | 与R4/V1.8.3的差距及施工裁决 |
+| 当前文件 | 当前main Blob SHA | 已有事实 | 与R4/V1.8.3的差距及施工裁决 |
 |---|---|---|
 | `apps/web/app/page.tsx` | HOME入口；当前仍输出`mo-hero`门户Hero、`#discovery`发现区、`#modes`工作面入口卡；还含WATCH预览 | 需要按R4重组HOME主体，移除门户Hero/功能入口墙式主导结构；不得把STC-05的HOME→WATCH完整接线带入STC-02 |
-| `apps/web/app/components/HomeDiscoveryStage.tsx` | 有视角Tab、单视角Feed、6秒定时切换、键盘方向键切换视角；注释称“连续横向策展漫游” | 注释不代表实现。当前不是V1.8.3连续横向轨道；必须改造/替换主体渲染和状态机，不能只改注释、颜色或Tab样式 |
-| `apps/web/lib/home-perspectives.ts` | 已有六个视角key/topicKey及Feed推导；空态按G5结果处理 | 保留六个正式视角名称/主题键；改造数组索引cardId、topicKey伪装对象引用和仅摘要卡片的做法；不丢弃主题隔离 |
+| `apps/web/app/components/HomeDiscoveryStage.tsx` | `d8e4a1da5cdf6774062f5fe3fb6c63e69221283d` | 有视角Tab、单视角Feed、6秒定时切换、键盘方向键切换视角；注释称“连续横向策展漫游” | 注释不代表实现。当前不是V1.8.3连续横向轨道；必须改造/替换主体渲染和状态机，不能只改注释、颜色或Tab样式 |
+| `apps/web/lib/home-perspectives.ts` | `eb273ec441f3923287a4c5d78749cc1b41eae8f3` | 已有六个视角key/topicKey及Feed推导；空态按G5结果处理 | 保留六个正式视角名称/主题键；改造数组索引cardId、topicKey伪装对象引用和仅摘要卡片的做法；不丢弃主题隔离 |
 | `apps/web/lib/read-model-bridge.ts` | 通过consumerContext('visual_stage')只读G5合格L5投影；支持topicKey前缀过滤，返回摘要集合 | KEEP为既有合法读取入口；其摘要不是完整HOME卡片合同，不得将摘要字符串、entity label或sourceTitle冒充typed objectRef/evidence |
-| `apps/web/app/five-ui.css` | 仍有`mo-hero`、`mo-mode-card`、`mo-discovery__tabs/cards`等旧门户/Tab/网格样式 | 定点替换HOME专属样式；避免影响其他工作面共享Token和组件 |
-| `apps/web/app/layout.tsx`及全局组件 | 已由STC-01装配GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHost、DemoModeBanner及MohenHostProvider | KEEP；HOME不得再建第二导航、页尾、移动底栏、Agent Host或Demo Provider |
+| `apps/web/app/five-ui.css` | `c5b56391a80cf0c39d86c3e9dc8b353b1ad72377` | 仍有`mo-hero`、`mo-mode-card`、`mo-discovery__tabs/cards`等旧门户/Tab/网格样式 | 定点替换HOME专属样式；避免影响其他工作面共享Token和组件 |
+| `apps/web/app/layout.tsx`及全局组件 | `0461e4d696323d2177c0bdd64f49b6aba4672880` | 已由STC-01装配GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHost、DemoModeBanner及MohenHostProvider | KEEP；HOME不得再建第二导航、页尾、移动底栏、Agent Host或Demo Provider |
 
 #### HOME组件责任目标
 
