@@ -2703,3 +2703,26 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **内容：** 本次部署携带 STC-01-R2（并列设计依据补全 + e2e 视觉几何验收）；因零生产代码改动，生产 UI 与上一部署（STC-01-R）一致，「并列」视觉在 `/explore`（桌面 ≥1100px 视口）可验收。
 - **边界：** 未改数据库/Migration/RLS/GRANT/Storage/Vercel配置/付费模型；未新建分支/PR。
 - **提交回执：** 见文末回写行。
+
+---
+
+## MAB-HOME-BLUEPRINT-01｜HOME施工图定点补全与独立技术审查（2026-12-05）
+
+- **任务授权：** Owner本轮明确授权执行HOME施工图A—F六项定点补全，并在完成后由执行方独立技术审查；本任务仅更新施工依据与治理指针，不授权STC-02代码施工。
+- **唯一目标：** 施工执行方可直接按B3施工图完成R4/V1.8.3 HOME基线；如需核对设计源，按B3 §11.3.1规定的最小阅读路线读取，不重研PDW历史、不猜测产品意图、不扩大专业施工范围。
+- **实际变更：**
+  1. B3唯一施工图原路径更新为V1.6，新增§11.3.1—§11.3.7：A设计权威/版本冻结/两条阅读路线；B视觉/空间/全局壳继承；C自动漫游/暂停/视角/附近线索/聚焦/EXP返回锚点行为；D 27项Fixture身份清单及Live/G5隔离；E当前代码事实/组件责任/工程落点；F STC-02范围/专业授权门；另附HOME准出验收矩阵。
+  2. 以V1.8.3原始home-source核对并冻结27项allOrder身份；明确S1/S2/S3均非Live G5公开资格。
+  3. 静态核对main源码：page.tsx仍含门户Hero/工作面入口卡；HomeDiscoveryStage仍是视角Tab+单Feed+6秒视角轮换，并非连续横向轨道；home-perspectives.ts仍使用数组索引cardId/topicKey摘要；read-model-bridge返回摘要而非逐卡完整typed ref@revision。这些差距已写入B3，不以注释或组件名称冒充完成。
+  4. 将唯一施工计划更新为PLAN V1.56，仅同步当前B3 V1.6指针及STC-02最小读取路线；不改变STC编号、40项Mapping、依赖和授权范围。
+  5. 更新AUTHORITY_INDEX、AGENTS、CURRENT及本回执，登记MAB-HOME-BLUEPRINT-01并消除Stage C授权状态与B3/PLAN版本指针冲突。
+- **独立技术审查：** PASS（文档施工深度）。七个HOME补充章节齐备；27项Fixture表逐项计数27/27且顺序与V1.8.3 allOrder一致；R4/PDW-01 V0.3/PDW-00/STC-01路径及Blob SHA明确；PDW-01 §15.8与后续§23—§27自动漫游冲突已按最终裁决消解；当前代码落点和缺口可直接定位；C-01归STC-02、C-02归STC-05边界明确；Demo与Live、Live G5、Runtime及数据库/权限授权门没有混淆。
+- **测试与证据：** 仅执行GitHub文档读取/回读、章节/表格结构核对、Fixture 27项计数及跨文件版本指针核对；未执行生产代码测试/构建/部署，因为本任务无代码变更。浏览器级HOME体验验收尚未执行，不得宣称HOME实现PASS。
+- **最终文件：**
+  - B3 V1.6：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，最终Blob SHA 4d023fdda9cb6631578c75e96de645f8495c1ff1。
+  - PLAN V1.56：tasks/implementation/MAB/PLAN.md，最终Blob SHA a401e088a464811e009b02fa89eaa93be0f99f2a。
+  - AUTHORITY_INDEX：Blob SHA 57f75cfb0e90713997699b29256181a9caa1c350。
+  - AGENTS：Blob SHA 0ead53f0aaf3dd15d1bc2e07d362b6a5a3a4c1cc。
+  - CURRENT：Blob SHA 36b2129cc1af481b3a354af888e669762635b4d2。
+- **GitHub main提交：** B3文档提交8cb965e2、7d344f7d、28683934、96d43e81；PLAN ccce05d1；AUTHORITY_INDEX b9bc0298；AGENTS 79a5e6d1；CURRENT 877e3d38；本回执提交见文末推送后回写行。上述均为文档变更，无生产代码/API/数据库/Schema/RLS/GRANT/Storage/Vercel/部署改动。
+- **结论与下一步：** HOME_BLUEPRINT_DOCS_COMPLETE / INDEPENDENT_TECHNICAL_REVIEW_PASS / STC-02_NOT_STARTED。STC-02仍须按CURRENT/PLAN取得明确批次启动授权；G5 Live数据和真实MoHen Runtime保持原HOLD。不得将本次施工图完成误报为HOME代码实现或用户体验验收通过。
