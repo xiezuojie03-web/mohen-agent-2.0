@@ -30,12 +30,12 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 | B3 V1.8 | HOME_EXP_STUDIO_ADMIN_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS | 继承HOME §11.3、EXP §11.4，并补齐Studio §11.5.1—§11.5.10与Admin §11.6.1—§11.6.12；不改变40项Mapping与批次授权 |
 | 40项核心Mapping | 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS | 全局计数维持至STC-06统一复核；STC-01七项分段状态见STC-01报告§3 |
 | Stage C旧范围 | EXECUTOR_ACCEPTED / DEPLOYED / OWNER_ACCEPTANCE_PENDING | 旧批次J1—J8 PASS只代表旧验收范围 |
-| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令原始依据为B3 V1.5+PLAN V1.55；当前施工依据更新为B3 V1.8+PLAN V1.58；STC-02代码已提交main且执行方技术自检记录DEMO_PASS，Owner本地效果验收、部署及签收待完成；STC-03图册补全完成但按Owner当前安排暂不启动 |
+| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令原始依据为B3 V1.5+PLAN V1.55；当前施工依据更新为B3 V1.8+PLAN V1.59；STC-02代码已提交main且执行方技术自检记录DEMO_PASS，Owner本地效果验收、部署及签收待完成；STC-03图册补全完成但按Owner当前安排暂不启动 |
 | STC-00重新准入 | PASS（STC-00_PASS_WITH_LIVE_HOLDS） | 四项准出条件满足；40项基线冻结25/12/3/0；D-01—D-06待Owner决策、E-01—E-08继续HOLD；允许进入STC-01 |
 | STC-01全局底座 | PASS（STC-01_PASS_WITH_LIVE_HOLDS） | 统一状态宿主+六工作面V2适配合同+Demo运行底座全通过；G-01/G-03/G-06 Demo/UI段PASS，G-04/G-05/C-06 Live段HOLD（E-04）；API/Schema/权限零变更 |
 | Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION → 已获授权 → STC-01已准出 | B3 V1.8 §11—§16、PLAN V1.59 §7.2；STC-02—STC-05各批次继续推进 |
 | HOME施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.8 §11.3.1—§11.3.7；未修改生产代码/API/DB/权限/部署 |
-| EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.8 §11.4.1—§11.4.13；PLAN V1.58；未修改生产代码/API/Schema/RLS/Runtime/部署 |
+| EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.8 §11.4.1—§11.4.13；PLAN V1.59；未修改生产代码/API/Schema/RLS/Runtime/部署 |
 | Studio施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.8 §11.5.1—§11.5.10；STC-03生产代码NOT_STARTED |
 | Admin施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.8 §11.6.1—§11.6.12；STC-03生产代码NOT_STARTED |
 | STC-02 HOME/EXP | DEMO_TECHNICAL_SELF_CHECK_PASS / OWNER_UX_SIGNOFF_PENDING / DEPLOY_PENDING | 代码提交已进入main，执行方记录typecheck/build及本批相关单测通过；Owner尚未验收本地运行效果，部署与Owner体验签收待完成；Live写入与H-13/E-04保持HOLD |
