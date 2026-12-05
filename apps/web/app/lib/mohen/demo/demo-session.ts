@@ -2,15 +2,38 @@
 // sessionStorage 键固定为 mohen:demo-session:v1；退出Demo、清除Demo或会话过期后重置。
 // 不得写 localStorage、Supabase、生产API、对象存储或第三方Provider。
 // Demo身份为独立DemoActor，不映射public.users，不获得真实Admin/Reviewer/Owner权限。
-import type {
-  ContextEnvelopeV1,
-  DemoActorRole,
-  DemoHandoffRecord,
-  TaskReceiptState,
-  WorkfaceId,
+import {
+  DEMO_ACTOR_ROLES,
+  TASK_RECEIPT_STATES,
+  WORKFACE_IDS,
+  type ContextEnvelopeV1,
+  type DemoActorRole,
+  type DemoHandoffRecord,
+  type TaskReceiptState,
+  type WorkfaceId,
 } from "../types";
 import type { DemoMohenTaskSnapshot } from "./DemoMohenAdapter";
 import { DEMO_FIXTURE_VERSION } from "./demo-fixtures";
+
+/** DemoActor 白名单校验（E-2）：非法 actor 一律拒绝恢复，防止 DemoModeBanner 等组件运行时异常。 */
+function isValidDemoActor(value: unknown): value is DemoActorRole {
+  return typeof value === "string" && (DEMO_ACTOR_ROLES as readonly string[]).includes(value);
+}
+
+/** MoHen 模拟任务快照结构校验（E-2）：损坏快照安全降级为 null，不传播到 UI。 */
+function isValidMohenTask(value: unknown): value is DemoMohenTaskSnapshot {
+  if (typeof value !== "object" || value === null) return false;
+  const t = value as Record<string, unknown>;
+  return (
+    typeof t.taskId === "string" &&
+    typeof t.surface === "string" &&
+    (WORKFACE_IDS as readonly string[]).includes(t.surface) &&
+    typeof t.state === "string" &&
+    (TASK_RECEIPT_STATES as readonly string[]).includes(t.state) &&
+    typeof t.step === "number" &&
+    Array.isArray(t.messages)
+  );
+}
 
 export const DEMO_SESSION_STORAGE_KEY = "mohen:demo-session:v1";
 
@@ -58,13 +81,14 @@ export function readDemoSession(): DemoSessionV1 | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<DemoSessionV1>;
     if (parsed.schemaVersion !== 1) return null;
-    if (typeof parsed.actor !== "string" || !parsed.startedAt) return null;
+    // 非法 actor 或缺失 startedAt：安全拒绝恢复（白名单 + 结构双重校验，E-2）。
+    if (!isValidDemoActor(parsed.actor) || typeof parsed.startedAt !== "string" || !parsed.startedAt) return null;
     return {
       schemaVersion: 1,
-      actor: parsed.actor as DemoActorRole,
+      actor: parsed.actor,
       fixtureVersion: typeof parsed.fixtureVersion === "number" ? parsed.fixtureVersion : DEMO_FIXTURE_VERSION,
       startedAt: parsed.startedAt,
-      mohenTask: parsed.mohenTask ?? null,
+      mohenTask: isValidMohenTask(parsed.mohenTask) ? parsed.mohenTask : null,
       handoffTrail: Array.isArray(parsed.handoffTrail) ? parsed.handoffTrail : [],
       surfaceResets: parsed.surfaceResets ?? {},
     };

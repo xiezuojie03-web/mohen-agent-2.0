@@ -10,7 +10,7 @@ export default function DemoModeBanner() {
   const host = useMohenHost();
   if (host.mode !== "DEMO") return null;
 
-  const actorLabel = host.demoActor ? DEMO_ACTORS[host.demoActor].label : "演示身份";
+  const actorLabel = host.demoActor ? (DEMO_ACTORS[host.demoActor]?.label ?? "演示身份") : "演示身份";
 
   return (
     <div className="mo-demo-banner" role="status" aria-live="polite">

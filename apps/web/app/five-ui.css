@@ -1320,6 +1320,70 @@ body {
   color: var(--mo-ink-700);
 }
 
+/* 并列协作布局（A，B3 §11.2）：EXP/Studio/WATCH 桌面端工作舞台与 MoHen 并排；
+   HOME/Admin/Personal Space 维持浮动浮层（低干扰）。宽度可调 320—520px（R4）。 */
+.mohen-host--docked {
+  position: fixed;
+  top: 64px;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: var(--mohen-dock-width, 384px);
+  align-items: stretch;
+  gap: 0;
+  z-index: 40;
+}
+.mohen-host--docked .mohen-host__seal {
+  position: absolute;
+  left: -52px;
+  bottom: 16px;
+}
+.mohen-host--docked .mohen-host__panel {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border-radius: 16px 0 0 16px;
+  border-right: none;
+  border-top: none;
+  border-bottom: none;
+  box-shadow: -12px 0 32px rgba(16, 42, 40, 0.12);
+}
+/* 工作舞台收缩让位（并列协作）。 */
+body[data-mohen-docked="true"] .mo-shell-main {
+  margin-right: var(--mohen-dock-width, 384px);
+}
+.mohen-host__dock-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--mo-line);
+  background: var(--mo-paper-50);
+  font-size: 12px;
+  color: var(--mo-ink-700);
+}
+.mohen-host__dock-size label {
+  white-space: nowrap;
+}
+.mohen-host__dock-size input {
+  flex: 1;
+  min-width: 70px;
+  accent-color: var(--mo-teal-600);
+}
+.mohen-host__dock-size output {
+  min-width: 42px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1099px) {
+  /* 窄视口不提供并列模式（低于 1100px 固定浮层）。 */
+  .mohen-host__dock-toggle {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .mohen-host {
     right: 10px;

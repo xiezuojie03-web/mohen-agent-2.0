@@ -29,7 +29,7 @@ export default function DemoEntry() {
       {host.mode === "DEMO" ? (
         <section className="mo-demo-entry__current">
           <p>
-            当前已在演示模式（{host.demoActor ? DEMO_ACTORS[host.demoActor].label : ""}）。
+            当前已在演示模式（{host.demoActor ? (DEMO_ACTORS[host.demoActor]?.label ?? "") : ""}）。
           </p>
           <div className="mo-demo-entry__actions">
             <button type="button" className="mo-btn mo-btn--primary" onClick={() => router.push("/")}>

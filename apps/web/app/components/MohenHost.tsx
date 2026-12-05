@@ -85,7 +85,7 @@ export default function MohenHost() {
   }
 
   return (
-    <div className="mohen-host">
+    <div className={`mohen-host${host.docked ? " mohen-host--docked" : ""}`}>
       {host.hint && host.visibleState === "HINT" && (
         <MohenHint text={host.hint} onDismiss={host.dismissHint} onOpen={host.openPanel} />
       )}
@@ -106,6 +106,17 @@ export default function MohenHost() {
               </div>
               <div className="mohen-host__head-tools">
                 {isDemo ? <StatusBadge state="SIMULATED" /> : <StatusBadge state={host.connection} />}
+                {host.dockedCapable && (
+                  <button
+                    type="button"
+                    className="mohen-host__mini-ctrl mohen-host__dock-toggle"
+                    aria-pressed={host.docked}
+                    title={host.docked ? "切换为浮动" : "切换为并列"}
+                    onClick={() => host.setPresentationMode(host.docked ? "overlay" : "docked")}
+                  >
+                    {host.docked ? "浮动" : "并列"}
+                  </button>
+                )}
                 <button
                   type="button"
                   className="mohen-host__mini-ctrl"
@@ -129,6 +140,22 @@ export default function MohenHost() {
                 </button>
               </div>
             </div>
+
+            {host.docked && (
+              <div className="mohen-host__dock-size" aria-label="面板宽度调节">
+                <label htmlFor="mohenDockWidth">面板宽度</label>
+                <input
+                  id="mohenDockWidth"
+                  type="range"
+                  min={320}
+                  max={520}
+                  step={8}
+                  value={host.dockWidth}
+                  onChange={(e) => host.setDockWidth(Number(e.target.value))}
+                />
+                <output>{host.dockWidth}px</output>
+              </div>
+            )}
 
             <div className="mohen-host__body">
               <section className="mohen-host__global-view" aria-label="全局视野">

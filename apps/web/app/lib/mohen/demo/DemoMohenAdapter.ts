@@ -43,6 +43,13 @@ const STEP_DELAYS_MS: Record<number, number> = {
   5: 700, // → COMPLETED
 };
 
+// 任务 ID 唯一性（C-6）：秒级时间戳 + 单调序号，保证同一时刻多次创建不碰撞。
+let taskSeq = 0;
+function nextTaskSeq(): number {
+  taskSeq += 1;
+  return taskSeq;
+}
+
 function makeMessage(id: string, role: "user" | "mohen", kind: AgentMessage["kind"], text: string, now: string): AgentMessage {
   return { id, role, kind, text, simulated: true, createdAt: now };
 }
@@ -114,14 +121,23 @@ export class DemoMohenAdapter {
   }
 
   restore(): DemoMohenTaskSnapshot | null {
-    return this.current();
+    const task = this.current();
+    if (task) {
+      // 刷新恢复（B）：先清理可能残留的计时器，再按当前状态/步进重排待推进转换；
+      // 终态（COMPLETED/CANCELLED）与等待确认不重排，避免重复执行或重复结果。
+      this.clearTimers();
+      this.resumeTimers(task);
+    }
+    return task;
   }
 
-  /** 创建模拟任务：写入会话并启动确定性推进时序。 */
+  /** 创建模拟任务：写入会话并启动确定性推进时序。运行中任务被替换（C-1）。 */
   createTask(input: { surface: WorkfaceId; userInput: string; intent: string; purpose: string; scope: string[] }): void {
     if (this.disposed) return;
+    // 重复提交策略：新提交替换运行中任务，先清理旧任务待触发计时器，避免旧回调污染新任务。
+    this.clearTimers();
     const now = new Date().toISOString();
-    const taskId = `demo:task/${now.replace(/\D/g, "").slice(0, 14)}-${input.surface}`;
+    const taskId = `demo:task/${now.replace(/\D/g, "").slice(0, 14)}-${input.surface}-${nextTaskSeq()}`;
     const title = input.userInput.trim().slice(0, 40) || "模拟任务";
     const snapshot: DemoMohenTaskSnapshot = {
       taskId,
@@ -145,7 +161,7 @@ export class DemoMohenAdapter {
       updatedAt: now,
     };
     this.persist(snapshot);
-    this.schedule(() => this.advanceTo(1, "QUEUED"), STEP_DELAYS_MS[1]);
+    this.schedule(() => this.advanceTo(1, "QUEUED", taskId), STEP_DELAYS_MS[1]);
     this.emit();
   }
 
@@ -154,9 +170,10 @@ export class DemoMohenAdapter {
     const task = this.current();
     if (!task) return;
     if (task.state !== "AWAITING_USER_CONFIRMATION") return;
+    const taskId = task.taskId;
     if (accept) {
       this.persist(this.withMessage(task, "mohen", "text", "已确认。继续模拟执行…"));
-      this.schedule(() => this.advanceTo(4, "RUNNING"), STEP_DELAYS_MS[4]);
+      this.schedule(() => this.advanceTo(4, "RUNNING", taskId), STEP_DELAYS_MS[4]);
     } else {
       const next = this.withMessage(task, "mohen", "text", "已拒绝。该动作不会继续执行，任务已取消。");
       this.persist({ ...next, state: "CANCELLED", proposal: null, updatedAt: new Date().toISOString() });
@@ -176,10 +193,11 @@ export class DemoMohenAdapter {
     this.clearTimers();
   }
 
-  private advanceTo(step: number, state: TaskReceiptState): void {
+  private advanceTo(step: number, state: TaskReceiptState, taskId: string): void {
     if (this.disposed) return;
     const task = this.current();
-    if (!task) return;
+    // 旧任务回调不得推进新任务（C-3）：校验 TaskId 一致，不一致则直接丢弃。
+    if (!task || task.taskId !== taskId) return;
     const now = new Date().toISOString();
     let next: DemoMohenTaskSnapshot = { ...task, state, step, updatedAt: now };
     if (step === 3) {
@@ -217,10 +235,33 @@ export class DemoMohenAdapter {
     }
     this.persist(next);
     this.emit();
-    // 继续推进
-    if (step === 1) this.schedule(() => this.advanceTo(2, "RUNNING"), STEP_DELAYS_MS[2]);
-    else if (step === 2) this.schedule(() => this.advanceTo(3, "AWAITING_USER_CONFIRMATION"), STEP_DELAYS_MS[3]);
-    else if (step === 4) this.schedule(() => this.advanceTo(5, "COMPLETED"), STEP_DELAYS_MS[5]);
+    // 继续推进（始终绑定当前 TaskId）
+    if (step === 1) this.schedule(() => this.advanceTo(2, "RUNNING", taskId), STEP_DELAYS_MS[2]);
+    else if (step === 2) this.schedule(() => this.advanceTo(3, "AWAITING_USER_CONFIRMATION", taskId), STEP_DELAYS_MS[3]);
+    else if (step === 4) this.schedule(() => this.advanceTo(5, "COMPLETED", taskId), STEP_DELAYS_MS[5]);
+  }
+
+  /** 按当前状态/步进重排待推进转换（B：刷新恢复）；终态与等待确认不重排。 */
+  private resumeTimers(task: DemoMohenTaskSnapshot): void {
+    switch (task.state) {
+      case "DRAFT":
+        this.schedule(() => this.advanceTo(1, "QUEUED", task.taskId), STEP_DELAYS_MS[1]);
+        break;
+      case "QUEUED":
+        this.schedule(() => this.advanceTo(2, "RUNNING", task.taskId), STEP_DELAYS_MS[2]);
+        break;
+      case "RUNNING":
+        // step 2 = 首次 RUNNING（→ 等待确认）；step 4 = 确认后 RUNNING（→ 完成）。
+        if (task.step === 4) {
+          this.schedule(() => this.advanceTo(5, "COMPLETED", task.taskId), STEP_DELAYS_MS[5]);
+        } else {
+          this.schedule(() => this.advanceTo(3, "AWAITING_USER_CONFIRMATION", task.taskId), STEP_DELAYS_MS[3]);
+        }
+        break;
+      default:
+        // AWAITING_USER_CONFIRMATION / COMPLETED / CANCELLED 等：无待推进计时器。
+        break;
+    }
   }
 
   private withMessage(

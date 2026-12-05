@@ -9,10 +9,22 @@ import type {
   MohenConnection,
   MohenVisibleState,
   TaskReceipt,
+  TaskReceiptState,
   WorkfaceId,
 } from "./types";
+import { visibleStateForReceipt } from "./demo/DemoMohenAdapter";
 
 export type HostConnection = MohenConnection;
+
+/** 面板呈现方式：浮动浮层（低干扰）或与工作舞台并列（桌面协作）。 */
+export type HostPresentation = "overlay" | "docked";
+
+/** 支持并列协作的工作面（B3 §11.2：EXP/Studio/WATCH 桌面端并列；HOME/Admin/Personal 低干扰）。 */
+export const DOCKED_SURFACES: ReadonlySet<WorkfaceId> = new Set<WorkfaceId>(["exp", "studio", "watch"]);
+
+export function isDockedSurface(surface: WorkfaceId | null): boolean {
+  return surface != null && DOCKED_SURFACES.has(surface);
+}
 
 export interface HostState {
   mode: "LIVE" | "DEMO";
@@ -36,4 +48,31 @@ export function createInitialHostState(): HostState {
     activeSurface: null,
     lastError: null,
   };
+}
+
+/**
+ * 可见状态推导（§11.2 十态 + 诚实连接态，纯函数便于测试）。
+ * 顺序即优先级：
+ *   1. 用户主动展开 → OPEN（浮动）或 COLLABORATING（并列）——在 Live 模式下同样生效，
+ *      使「用户主动展开 Host 后状态与实际 UI 一致」（修复 E-1）。
+ *   2. Live 未接线 → 恒为 QUIET（诚实 HOLD，绝不显示 RUNNING/COMPLETED）。
+ *   3. Demo 有任务 → 由 TaskReceipt 状态推导。
+ *   4. Demo 轻提示 → HINT。
+ */
+export function computeMohenVisibleState(input: {
+  mode: "LIVE" | "DEMO";
+  open: boolean;
+  presentation: HostPresentation;
+  taskState: TaskReceiptState | null;
+  muted: boolean;
+  autoHint: boolean;
+  hint: string | null;
+}): MohenVisibleState {
+  if (input.open) {
+    return input.presentation === "docked" ? "COLLABORATING" : "OPEN";
+  }
+  if (input.mode === "LIVE") return "QUIET";
+  if (input.taskState) return visibleStateForReceipt(input.taskState);
+  if (!input.muted && input.autoHint && input.hint) return "HINT";
+  return "QUIET";
 }

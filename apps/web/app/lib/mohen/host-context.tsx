@@ -7,7 +7,8 @@ import {
   subscribeWorkfaceRegistry,
   type WorkfaceAdapter,
 } from "./adapter-contract";
-import { DemoMohenAdapter, demoCheckpoint, demoExecutionReceipt, demoResultRefsFor, visibleStateForReceipt } from "./demo/DemoMohenAdapter";
+import { DemoMohenAdapter, demoCheckpoint, demoExecutionReceipt, demoResultRefsFor } from "./demo/DemoMohenAdapter";
+import { computeMohenVisibleState, isDockedSurface, type HostPresentation } from "./host-state";
 import {
   appendDemoHandoff,
   buildDemoHandoffRecord,
@@ -114,6 +115,13 @@ export interface HostContextValue {
   toggleMuted: () => void;
   toggleAutoHint: () => void;
   dismissHint: () => void;
+  // 并列协作布局（A）
+  presentation: HostPresentation;
+  docked: boolean;
+  dockedCapable: boolean;
+  dockWidth: number;
+  setPresentationMode: (mode: HostPresentation) => void;
+  setDockWidth: (width: number) => void;
   // 任务与交接（Demo由确定性Mock适配器驱动；Live恒为null）
   messages: AgentMessage[];
   receipt: TaskReceipt | null;
@@ -147,9 +155,17 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
   const dismissedHintSurfaceRef = useRef<WorkfaceId | null>(null);
   const [taskSnapshot, setTaskSnapshot] = useState<ReturnType<DemoMohenAdapter["snapshot"]>>(null);
   const adapterRef = useRef<DemoMohenAdapter | null>(null);
+  // 并列协作布局状态（A）
+  const [presentation, setPresentation] = useState<HostPresentation>("overlay");
+  const [dockWidth, setDockWidthState] = useState(384);
+  const [isWide, setIsWide] = useState<boolean>(() => typeof window === "undefined" || window.innerWidth >= 1100);
+  const userPresentationRef = useRef(false);
 
   const mode: "LIVE" | "DEMO" = session ? "DEMO" : "LIVE";
   const activeSurface = surfaceFromPathname(pathname);
+  const dockedCapable = isDockedSurface(activeSurface);
+  // 真正进入并列协作：仅在并列工作面 + 宽视口 + 面板展开时生效。
+  const docked = open && presentation === "docked" && dockedCapable && isWide;
 
   // 注册表订阅 + 首次重读（子组件注册 effect 先于本 effect 执行）。
   const [adapters, setAdapters] = useState<WorkfaceAdapter[]>(() => listRegisteredWorkfaces());
@@ -192,6 +208,30 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
     setTaskSnapshot(null);
   }, [mode]);
 
+  // 视口宽度跟踪（并列协作需要 ≥1100px 桌面视口）。
+  useEffect(() => {
+    function onResize() {
+      setIsWide(window.innerWidth >= 1100);
+    }
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // 窄视口自动从并列降级为浮层（不挤压工作舞台）。
+  useEffect(() => {
+    if (!isWide && presentation === "docked") setPresentation("overlay");
+  }, [isWide, presentation]);
+
+  // 并列状态同步到 body 与 CSS 变量：工作舞台收缩让位（A）。
+  useEffect(() => {
+    if (docked) {
+      document.body.dataset.mohenDocked = "true";
+      document.documentElement.style.setProperty("--mohen-dock-width", `${dockWidth}px`);
+    } else {
+      delete document.body.dataset.mohenDocked;
+    }
+  }, [docked, dockWidth]);
+
   const activeAdapter = activeSurface ? adapters.find((a) => a.id === activeSurface) ?? null : null;
   const activeContext = useMemo<WorkfaceContext | null>(() => {
     if (!activeSurface) return null;
@@ -215,14 +255,21 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
     setHint(suggestion ? `${suggestion.title}：${suggestion.summary}` : null);
   }, [mode, activeSurface, taskSnapshot, registryVersion]);
 
-  // 可见状态（§11.2 十态 + 诚实连接态）。
-  const visibleState = useMemo<MohenVisibleState>(() => {
-    if (mode === "LIVE") return "QUIET";
-    if (open) return "OPEN";
-    if (taskSnapshot) return visibleStateForReceipt(taskSnapshot.state);
-    if (!muted && autoHint && hint) return "HINT";
-    return "QUIET";
-  }, [mode, open, taskSnapshot, muted, autoHint, hint]);
+  // 可见状态（§11.2 十态 + 诚实连接态）。open 优先于 Live 未接线（修复 E-1）；
+  // 并列协作时呈现 COLLABORATING，浮层展开呈现 OPEN。
+  const visibleState = useMemo<MohenVisibleState>(
+    () =>
+      computeMohenVisibleState({
+        mode,
+        open,
+        presentation: docked ? "docked" : "overlay",
+        taskState: taskSnapshot?.state ?? null,
+        muted,
+        autoHint,
+        hint,
+      }),
+    [mode, open, docked, taskSnapshot, muted, autoHint, hint]
+  );
 
   const connection: MohenConnection = mode === "DEMO" ? "DEMO_ADAPTER" : "NOT_CONNECTED";
   const holdReason = mode === "LIVE" ? LIVE_HOLD_REASON : null;
@@ -239,8 +286,31 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
     [handoffTrail]
   );
 
-  const openPanel = useCallback(() => setOpen(true), []);
+  const openPanel = useCallback(() => {
+    setOpen(true);
+    // 首次打开并列工作面且处于宽视口时默认进入并列协作（A）；用户手动切换后尊重其选择。
+    if (
+      !userPresentationRef.current &&
+      dockedCapable &&
+      typeof window !== "undefined" &&
+      window.innerWidth >= 1100
+    ) {
+      setPresentation("docked");
+    }
+  }, [dockedCapable]);
   const closePanel = useCallback(() => setOpen(false), []);
+  const setPresentationMode = useCallback((mode: HostPresentation) => {
+    userPresentationRef.current = true;
+    if (mode === "docked" && typeof window !== "undefined" && window.innerWidth < 1100) {
+      // 窄视口不允许并列：保持浮层（诚实降级）。
+      setPresentation("overlay");
+      return;
+    }
+    setPresentation(mode);
+  }, []);
+  const setDockWidth = useCallback((width: number) => {
+    setDockWidthState(Math.min(520, Math.max(320, width)));
+  }, []);
   const toggleMuted = useCallback(() => setMuted((v) => !v), []);
   const toggleAutoHint = useCallback(() => setAutoHint((v) => !v), []);
   const dismissHint = useCallback(() => {
@@ -356,6 +426,12 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
       toggleMuted,
       toggleAutoHint,
       dismissHint,
+      presentation,
+      docked,
+      dockedCapable,
+      dockWidth,
+      setPresentationMode,
+      setDockWidth,
       messages,
       receipt,
       envelope,
@@ -373,6 +449,7 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
     [
       mode, connection, visibleState, holdReason, adapters, activeSurface, activeContext,
       open, muted, autoHint, hint, openPanel, closePanel, toggleMuted, toggleAutoHint, dismissHint,
+      presentation, docked, dockedCapable, dockWidth, setPresentationMode, setDockWidth,
       messages, receipt, envelope, handoffTrail, pendingConfirmation, submitUserInput,
       confirmPendingAction, requestHandoff, returnToOrigin, session, enterDemo, exitDemo, resetDemo,
     ]
