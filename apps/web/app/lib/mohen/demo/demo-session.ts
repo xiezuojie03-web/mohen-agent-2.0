@@ -47,6 +47,8 @@ export interface DemoSessionV1 {
   handoffTrail: DemoHandoffRecord[];
   /** 各工作面「重置演示」计数：工作面据此清除自身Demo状态（后续STC扩展）。 */
   surfaceResets: Partial<Record<WorkfaceId, number>>;
+  /** EXP 领域探索状态（Session/Trail/候选/分支/证据上下文的序列化快照）；无则 null。 */
+  expState: Record<string, unknown> | null;
 }
 
 function createEmptySession(actor: DemoActorRole): DemoSessionV1 {
@@ -58,6 +60,7 @@ function createEmptySession(actor: DemoActorRole): DemoSessionV1 {
     mohenTask: null,
     handoffTrail: [],
     surfaceResets: {},
+    expState: null,
   };
 }
 
@@ -91,6 +94,10 @@ export function readDemoSession(): DemoSessionV1 | null {
       mohenTask: isValidMohenTask(parsed.mohenTask) ? parsed.mohenTask : null,
       handoffTrail: Array.isArray(parsed.handoffTrail) ? parsed.handoffTrail : [],
       surfaceResets: parsed.surfaceResets ?? {},
+      expState:
+        typeof parsed.expState === "object" && parsed.expState !== null
+          ? (parsed.expState as Record<string, unknown>)
+          : null,
     };
   } catch {
     return null;
