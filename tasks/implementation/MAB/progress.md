@@ -2607,3 +2607,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 **主文档集提交回执：** commit fbac713d84f50acebd488846d0ad839797a3af45（完整SHA：fbac713d84f50acebd488846d0ad839797a3af45），parent e1937325a75699e39397ff9d7d84af953b9c4ec5，tree 3475a246f9b84564f7ecb99b2d16e7238af15d6e；main fast-forward成功。7个权威文件已提交并从main回读核验，Blob SHA见本节上方清单和AUTHORITY_INDEX §12。
 
 **下一步：** Owner决定是否重新授权Stage C新范围；如授权，按PLAN V1.55重新执行STC-00。未经Owner新授权，不启动STC-00—STC-06施工。
+
+---
+
+## MAB-STC-00-V15-01｜STC-00重新准入与基线冻结回执（2026-12-05）
+
+- **决策ID：** MAB-STAGE-C-AUTH-02（Owner 2026-12-05《MAB Stage C 正式施工指令》：基于B3 V1.5+PLAN V1.55重新启动阶段C，STC-00先行、通过后推进STC-01—06，提交必须推送main）；STC-00判定登记为MAB-STC-00-V15-01。
+- **起止HEAD：** 核验起始HEAD b1a1664656ce29c6358227a8d99486f1222c67e7（=origin/main，工作区干净，4个本地未跟踪辅助目录除外）；本回执所在提交SHA见文末回写行。
+- **读取来源（章节/SHA已核）：** 五份固定入口（AGENTS.md d1b9be8c…、PLAN V1.55 7da3d3e0… §7.2全文、CURRENT.md 65f49372…、AUTHORITY_INDEX 4eb0afbf…、TASK_EXECUTION_PROTOCOL 2fad741a…）；B3 V1.5 0ebbe907…（§9、§11—§16，§14矩阵全文）；阶段B总报告V1.2 35b6fdcb…；MHKA-00—05六份；专业合同10份（体验/H1H2H3/EXPERIENCE/AGENT/AGENT_PROFESSIONAL_CAPABILITIES/SECURITY_ACCESS/DATA/PERSISTENCE_BINDING/ENGINEERING_HANDOFF/API_TOOL/KALC）；PDW-00—06七入口（07b72d3e/5e9fc3d0/d56683fa/f8c27ff3/841610e2/13a07816/a9a54092）及PDW-06 R4 0102249b…（与AUTHORITY_INDEX §3.1一致）；旧STC-00—06批次回执（progress 2315—2538）与阶段C交付报告；ci.yml、vitest.unit.config.ts、tests/setup/db-guard.ts、mab-m1-isolated-http.yml。
+- **实际变更：** 新增STC-00准入报告 tasks/results/MAB/墨痕_STC-00_StageC重新准入与基线冻结报告_20261205_V1.0.md；CURRENT.md单一断点块原地替换；AUTHORITY_INDEX.md登记MAB-STAGE-C-AUTH-02与MAB-STC-00-V15-01、修复§2表格字面`\n|`合并缺陷（4行拆分、内容不变）。无代码、数据库、权限、Storage、Vercel或部署变更。
+- **测试与自检：** typecheck 7/7 PASS；`pnpm test:unit` 128/129文件、925/927测试过、2个执行失败（tests/unit/mab-m5-formal-chain-wiring.test.ts formalSubmit/formPublish断言依赖生产M5形式对象，本地dev库无该数据；计数与旧基线925过/2败一致，属数据环境依赖而非代码回归；无.env.local条件下该文件4条自动SKIP、与CI绿一致）；`pnpm --filter @mohen/web build` PASS（exit 0）；doctor ENVIRONMENT_OBSERVED_ONLY（git 2.55.0.windows.5、node v22.22.3、pnpm:null为Windows启动器限制）；CI ci.yml SUCCESS（run 47485214202 @ b1a16646，另2705—2709均绿）；MAB M1 isolated HTTP run 47375439520 FAILURE（@899256c，HTTP/browser套件步骤exit 1）登记为E-07红灯。PLAN §7.2 STC-00第7条四项准出条件自检全部满足。
+- **判定：** STC-00_PASS_WITH_LIVE_HOLDS —— 允许进入STC-01；Live HOLD门不解除。
+- **HOLD/DEFER及边界：** D-01—D-06（需Owner决策：P1-01生产RLS/GRANT、P1-02 Runtime接线、Personal/WATCH Schema迁移、Storage/Vercel/部署、付费模型口径、中期验收节奏）；E-01—E-08（HOLD门：9表RLS+2表无策略+GRANT、Personal Schema、watch_sessions结构、Host真实事件链、H-18、H-01—H-16继承、m1 HTTP红灯、生产HTTP/浏览器NOT_VERIFIED）。DB集成测试NOT_RUN（STC-00范围外）；旧B3 V1.4批次证据一律不继承。
+- **40项基线冻结：** 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS；处置A=17、B=13、C=8、共享=2；详见STC-00报告§4。
+- **下一步：** STC-01｜全局体验底座、唯一MoHen Host与Demo运行底座（PLAN V1.55 §7.2 STC-01合同；G-01、G-03—G-07、C-06）。

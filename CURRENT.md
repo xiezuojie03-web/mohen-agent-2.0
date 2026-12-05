@@ -2,22 +2,24 @@
 
 更新时间：2026-12-05（UTC+8）
 本轮文档集Commit：fbac713d84f50acebd488846d0ad839797a3af45
+STC-00报告与索引/进度同批提交：提交SHA见progress.md最新回执
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.55
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
 B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.5）
 当前生产代码基线：0dfc0924（已推送main并部署 https://mohen-agent-2-0.vercel.app）
-当前活动任务：MAB-PDW-RETRANSLATION-01｜阶段B文档修订已提交main（文档集Commit fbac713d84f50acebd488846d0ad839797a3af45）；不包含代码、数据库、权限或部署修改。
+当前活动任务：MAB Stage C｜STC-00重新准入与基线冻结 — 已判定 PASS（STC-00_PASS_WITH_LIVE_HOLDS）；报告：tasks/results/MAB/墨痕_STC-00_StageC重新准入与基线冻结报告_20261205_V1.0.md；下一任务STC-01（全局体验底座、唯一MoHen Host与Demo运行底座）。
 
 ## 1. 当前授权与状态
 
 - 阶段B V1.1已于2026-12-04由Owner正式签署；V1.2是同一总报告的签署后补充版本，不撤销V1.1签署。
 - Owner于2026-12-05授权本专项：PDW-00—06最终签收成果作为本专项产品体验验收依据，PDW-06 R4作为屏幕级布局/视觉/交互基线；技术合同完整性、架构一致性和工程可实现性由执行方负责。
-- 本专项授权仅覆盖阶段B文档修订、B3施工图补全、PLAN/STC修订、技术完整性审查和本地开发平台交接；不授权生产代码、数据库、Schema/Migration、RLS/GRANT、Storage、Vercel配置、部署或Stage C施工。
+- Owner于2026-12-05另正式下达Stage C新范围授权（MAB-STAGE-C-AUTH-02）：基于B3 V1.5与PLAN V1.55重新启动阶段C，先执行STC-00，通过后按PLAN V1.55推进STC-01—06；所有提交必须推送main。Live生产权限、数据库修改、Vercel部署、付费服务调用不自动获批，逐项按授权条件执行。
+- 本专项授权（MAB-PDW-RETRANSLATION-01）仅覆盖阶段B文档修订、B3施工图补全、PLAN/STC修订、技术完整性审查和本地开发平台交接；不授权生产代码、数据库、Schema/Migration、RLS/GRANT、Storage、Vercel配置、部署或Stage C施工。
 - 阶段C旧授权范围内STC-00—STC-06已执行；旧代码基线0dfc0924已推送、CI build success并部署生产；Owner真实体验签收仍待完成。旧批次PASS只对B3 V1.4当时授权范围有效，不等于PDW完整体验通过。
-- B3 V1.5及PLAN V1.55重新明确STC-00—STC-06任务合同。2026-12-04旧STC授权不自动扩展到V1.5；新Stage C范围尚未获Owner重新授权。
-- 本轮生产HTTP与真实浏览器交互未重新验证，标记NOT_VERIFIED；不伪造截图或浏览器操作证据。
+- B3 V1.5及PLAN V1.55重新明确STC-00—STC-06任务合同。STC-00重新准入于2026-12-05判定PASS（STC-00_PASS_WITH_LIVE_HOLDS），允许进入STC-01；40项基线25 PARTIAL/12 FAIL/3 HOLD/0 PASS，D-01—D-06与E-01—E-08按STC-00报告登记。
+- 本轮生产HTTP与真实浏览器交互未重新验证，标记NOT_VERIFIED；MAB M1 isolated HTTP最近一次run FAILURE（47375439520 @ 899256c），首次代码推送后必须重跑取证。
 
 | 工作项 | 当前状态 | 证据/说明 |
 |---|---|---|
@@ -26,10 +28,11 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 | B3 V1.5 | TRANSLATION_CONTRACT_COMPLETE_WITH_EXPLICIT_HOLDS | 新增屏幕级、Demo、API/Schema/RLS/Runtime、40项矩阵和交接合同 |
 | 40项核心Mapping | 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS | 编号不变；H-17/H-18等补充事项不计入40项 |
 | Stage C旧范围 | EXECUTOR_ACCEPTED / DEPLOYED / OWNER_ACCEPTANCE_PENDING | 旧批次J1—J8 PASS只代表旧验收范围 |
-| Stage C新范围 | NOT_AUTHORIZED | 需Owner另行授权；新STC-00重新准入 |
-| Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION | B3 V1.5 §11—§16、PLAN V1.55 §7.2 |
+| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令：基于B3 V1.5+PLAN V1.55重新启动；STC-00—06重新执行；push main明确授权 |
+| STC-00重新准入 | PASS（STC-00_PASS_WITH_LIVE_HOLDS） | 四项准出条件满足；40项基线冻结25/12/3/0；D-01—D-06待Owner决策、E-01—E-08继续HOLD；允许进入STC-01 |
+| Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION → 已获授权 | B3 V1.5 §11—§16、PLAN V1.55 §7.2；STC-01启动 |
 | Live服务施工 | CONDITIONAL_HOLD | RLS/GRANT、Personal Schema、WATCH进度Schema、Host Runtime等门未关闭 |
-| Stage C全面重新启动 | NOT_READY / NOT_AUTHORIZED | 不得以本次文档修订替代新施工授权 |
+| Stage C全面重新启动 | IN_PROGRESS（STC-00通过，STC-01待执行） | 生产代码/DB/权限/Storage/Vercel/部署/付费模型不随本授权自动获批 |
 | H-17 | PASS / CLOSED | 历史H2证据继承 |
 | H-18 | PARTIAL / BLOCKED_REAL_DATA | 真实空间主张/关联/适用证据不足；高级空间能力保持HOLD |
 
@@ -69,10 +72,11 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 7. 阶段B总报告V1.2 §14。
 8. PDW-00—06最终签收成果及PDW-06 R4；MHKA-00—05和现行专业合同。
 
-## 5. 下一步
+## 5. 当前断点与下一步
 
-本次文档修订提交main并回读确认后：
-- Owner只需决定是否重新授权Stage C新范围；无需替代执行方审核API、Schema、RLS、GRANT或Runtime技术子文件。
-- 如Owner授权，先按PLAN V1.55重新执行STC-00；再按STC-01—STC-06分批实施。
-- 未获新授权前，不修改生产代码、数据库、权限、Storage、Vercel或部署。
-- Live RLS/GRANT、Personal身份/数据Schema、WATCH进度Schema、MoHen Runtime接线及当前浏览器体验验证继续按各自状态保持HOLD/NOT_VERIFIED。
+STC-00已准出（2026-12-05，MAB-STC-00-V15-01），40项基线冻结，施工输入Blob冻结于STC-00报告§2。
+
+- 下一任务：STC-01｜全局体验底座、唯一MoHen Host与Demo运行底座（PLAN V1.55 §7.2 STC-01合同；Mapping G-01、G-03—G-07、C-06）。Demo/UI可先行；Live Runtime接线受P1-02（E-04）约束。
+- Owner决策项（D-01—D-06）未获批前：不修改生产数据库/Schema/RLS/GRANT、不动Storage/Vercel配置、不部署、不调用未授权付费模型。
+- 首次代码推送后必须重跑MAB M1 isolated HTTP并记录（E-07销项前提）；每个STC批次按13项格式汇报，完成后更新40项基线表与本断点块。
+- STC-06最终验收分层：DEMO_PASS/LIVE_PASS/CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF互不替代；Owner签收以真实运行产品为准。
