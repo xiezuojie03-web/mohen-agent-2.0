@@ -95,13 +95,14 @@
 - `pnpm test:unit`：960 测试中 957 PASS；3 个非本批失败：`mab-m5-formal-chain-wiring.test.ts` 2 项（依赖本地隔离 dev 库 M5 数据，属数据环境依赖，历史已知）、`k7-five-themes.test.ts` 1 项（真实外网请求偶发超时，隔离复跑 PASS）。本批全部单元测试（host-adapter-contract 重写 + mohen/ 4 文件 29 测试）PASS。
 - `pnpm --filter @mohen/web build`：PASS。
 - e2e：`stc01-global-shell.spec.ts`（6）与 `stc01-demo-mohen.spec.ts`（4）共 10 测试全 PASS；受影响 `stc04`/`stc05` C-06 断言更新后全 PASS；`stc02` 相邻回归全 PASS（此前 2 个加载竞态已加固并隔离复跑绿）。
-- CI：提交推送 main 后 ci.yml 运行结果与 MAB M1 isolated HTTP（E-07 销项，路径过滤含 GlobalNav/AdminWorkbench 自动触发）以 progress.md 推送后回读回执为准。
+- CI（推送后回读，2026-12-05）：ci.yml run 2715（47496640065 @ fd65726e）COMPLETED/SUCCESS；历史 2705—2714 均绿。
+- MAB M1 isolated authenticated HTTP（E-07 销项重跑）：run 175（47496640083 @ fd65726e）COMPLETED/FAILURE，失败步骤「Assert synthetic instance marker and run actual HTTP/browser suite」与旧红灯 run 174（47375439520 @ 899256c）同一步骤签名；该工作流最后绿灯为 run 173 @ 4f049ae，红灯自旧 Stage C 批次推送（899256c）开始，早于本批代码。本批推送路径过滤命中 GlobalNav/AdminWorkbench 触发重跑（E-07 销项要求），重跑结果仍 FAILURE。本批代码对 Live 通知/会话路径为行为中性（Demo 分支仅在 DEMO 模式激活），且 ci.yml 对同一代码 typecheck/unit/build 全绿；但匿名 API 无法读取 runner 日志（logs 403、annotations 空），不能排除与本批代码的相互作用。E-07 保持红灯，根因诊断需 GitHub runner 日志（本机无 gh CLI/令牌），移交后续维护批次。
 
 ## 9. 未解决问题与 HOLD
 
 - E-04/P1-02：全局 MoHen Host 真实 Agent Runtime 事件链、真实 TaskReceipt/权限接线 —— Live 段 HOLD，待 Owner 授权（D-01/D-02 范围）。
 - E-01—E-03、E-05—E-08 及 D-03—D-06：按 STC-00 报告 §6 继承，本批不涉及、不解除。
-- MAB M1 isolated HTTP 红灯（run 47375439520）销项以本批推送后重跑结果为准。
+- E-07：MAB M1 isolated HTTP 红灯未解除。本批推送后重跑 run 175 FAILURE（同 run 174 失败步骤）；最后绿灯 run 173 @ 4f049ae，红灯始于旧 Stage C 批次推送（899256c），早于本批代码。根因诊断需 runner 日志（匿名 API 403、本机无 gh CLI/令牌），移交后续维护批次，详见 §8。
 
 ## 10. 下批次依赖
 

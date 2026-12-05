@@ -2637,4 +2637,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **HOLD/DEFER及边界：** E-04/P1-02（全局MoHen真实Agent Runtime事件链、真实TaskReceipt/权限接线）Live段保持HOLD，Host永远呈现QUIET+诚实HOLD态；E-01—E-03/E-05—E-08、D-01—D-06按STC-00报告§6继承不解除；不宣称C-06全工作面完成。
 - **40项基线：** 全局计数维持25 PARTIAL/12 FAIL/3 HOLD/0 PASS（STC-06统一复核前不变）；本批7项分段状态：G-01/G-03/G-06 Demo/UI段PASS（R-01回归待STC-06）、G-07维持PARTIAL（Demo隔离加固）、G-04/G-05/C-06 Demo段PASS+Live段HOLD，详见STC-01报告§3。
 - **下一步：** STC-02｜HOME/EXP自身能力及C-01（PLAN V1.55 §7.2 STC-02合同）；须Owner对STC-02批次明确授权后开工。
-- **提交回执：** 见推送后回写行。
+- **提交回执（推送后回写，2026-12-05）：** 三个提交按序推送main fast-forward成功：代码 `0eb3097b`（22文件，2783+/134-）、测试 `5859ecdc`（9文件，811+/24-）、文档 `fd65726e`（STC-01报告V1.0新增+CURRENT/AUTHORITY_INDEX/progress同步）；推送范围 `1a8a6a9e..fd65726e`，推送前重核origin/main=`1a8a6a9e`无并发写入。推送后CI回读：ci.yml run 2715（47496640065 @ fd65726e）SUCCESS；MAB M1 isolated HTTP run 175（47496640083 @ fd65726e）FAILURE（步骤「Assert synthetic instance marker and run actual HTTP/browser suite」，与旧红灯run 174同步骤；最后绿灯run 173 @ 4f049ae；红灯始于旧Stage C批次推送899256c，早于本批代码）。E-07销项重跑结论：仍红灯，根因诊断需runner日志（匿名API 403/无gh CLI），移交后续维护批次，证据与本批代码Live路径行为中性分析见STC-01报告§8—§9。
