@@ -2720,9 +2720,9 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **测试与证据：** 仅执行GitHub文档读取/回读、章节/表格结构核对、Fixture 27项计数及跨文件版本指针核对；未执行生产代码测试/构建/部署，因为本任务无代码变更。浏览器级HOME体验验收尚未执行，不得宣称HOME实现PASS。
 - **最终文件：**
   - B3 V1.6：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，最终Blob SHA 4d023fdda9cb6631578c75e96de645f8495c1ff1。
-  - PLAN V1.56：tasks/implementation/MAB/PLAN.md，最终Blob SHA a401e088a464811e009b02fa89eaa93be0f99f2a。
+  - PLAN V1.56：tasks/implementation/MAB/PLAN.md，最终Blob SHA e798abe8d24142b0d36c05522ac773142a65fbeb。
   - AUTHORITY_INDEX：最终Blob SHA fdee2ae9dfaef44e560f38df3f6baf201046ce99（含MAB-STC-V16-01当前计划权威登记）。
   - AGENTS：Blob SHA 0ead53f0aaf3dd15d1bc2e07d362b6a5a3a4c1cc。
   - CURRENT：Blob SHA 36b2129cc1af481b3a354af888e669762635b4d2。
-- **GitHub main提交：** B3文档提交8cb965e2、7d344f7d、28683934、96d43e81；PLAN ccce05d1；AUTHORITY_INDEX b9bc0298（首轮登记）及a69d1834（补登记MAB-STC-V16-01）；AGENTS 79a5e6d1；CURRENT 877e3d38；本回执提交见文末推送后回写行。上述均为文档变更，无生产代码/API/数据库/Schema/RLS/GRANT/Storage/Vercel/部署改动。
+- **GitHub main提交：** B3文档提交8cb965e2、7d344f7d、28683934、96d43e81；PLAN ccce05d1及37cb1a41（修正Stage C当前准入状态并保留STC-00实际输入历史）；AUTHORITY_INDEX b9bc0298（首轮登记）及a69d1834（补登记MAB-STC-V16-01）；AGENTS 79a5e6d1；CURRENT 877e3d38；本回执提交见文末推送后回写行。上述均为文档变更，无生产代码/API/数据库/Schema/RLS/GRANT/Storage/Vercel/部署改动。
 - **结论与下一步：** HOME_BLUEPRINT_DOCS_COMPLETE / INDEPENDENT_TECHNICAL_REVIEW_PASS / STC-02_NOT_STARTED。STC-02仍须按CURRENT/PLAN取得明确批次启动授权；G5 Live数据和真实MoHen Runtime保持原HOLD。不得将本次施工图完成误报为HOME代码实现或用户体验验收通过。
