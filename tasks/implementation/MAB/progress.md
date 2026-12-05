@@ -2816,3 +2816,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **独立复核后的权威指针校准：** B3 §11.5.1—§11.5.10及§11.6.1—§11.6.12层级已统一为三级标题；删除重复的WorkRevision请求字段说明，保留与当前Route一致的单一合同。PLAN V1.57历史更新记录恢复指向B3 V1.7；PLAN V1.58当前输入指向B3 V1.8。AUTHORITY_INDEX新增记录已放回§2稳定决策表，§13标记为历史，§14作为当前V1.8/V1.58指针；§6 Stage C输入路线已更新为当前版本。CURRENT中HOME/EXP施工图指针和STC-02状态已纠正，明确Owner报告本地启动但完成/验收未验证。
 - **最终文档Blob SHA：** B3 V1.8 75a11a6e69177bda4deaa1b30192806fbce792dc；PLAN V1.58 923f94ad9391b7cc4853009d1b1ed48b024fa616；AUTHORITY_INDEX c3fc6c2d7b34940469cfeadd982362454859b565（本轮最后一次索引指针校准后）；AGENTS d53420ef57f764b4d41f8a1af6174ddacccb8e56；CURRENT 371346cc537781ec59f3d4ca2cc57851d064d227（本轮最后一次状态校准后）。
 - **main文档提交序列：** B3 d111919e → 3fa0ca73；PLAN 752986be → 48e39d98；AUTHORITY_INDEX 4299739a → 2c8b8d37 → 64548f63（索引结构/Stage C读取路线及SHA指针校准）；AGENTS 2e1c06cd；CURRENT fd0004fd → e06c1ac3 → 99142af2；progress本回执提交见本条记录所在main commit。
+
+- **CURRENT最终状态校准：** 已移除CURRENT中EXP施工图记录残留的“STC-02尚未启动”旧表述；当前统一按Owner报告的本地启动状态记录为LOCAL_WORK_STARTED_REPORTED / COMPLETION_NOT_VERIFIED。CURRENT最终Blob SHA dcfe3abc22753ea19ddcc773e96910739e72954f，校准提交 9b21d2ba93aff609da5cc7085fc2ff3e6c543892。
