@@ -8,7 +8,7 @@ STC-01-R定点整改与独立复验：代码ce2ea3f2、测试533689ab、文档�
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.55
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
 B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.5）
-当前生产代码基线：439e7d80（STC-01代码已推送main并部署生产 https://mohen-agent-2-0.vercel.app；部署ID dpl_EqaxM5833F97LPLWr7tidvqdRtPe，2026-12-05）
+当前生产代码基线：94a5533e（STC-01-R定点整改已推送main并部署生产 https://mohen-agent-2-0.vercel.app；生产实例 mohen-agent-2-0-l1mg109dw-napoles1.vercel.app，2026-12-05）
 当前活动任务：MAB Stage C｜STC-01全局体验底座、唯一MoHen Host与Demo运行底座 — 已判定 PASS（STC-01_PASS_WITH_LIVE_HOLDS）；报告：tasks/results/MAB/墨痕_STC-01_全局体验底座唯一MoHenHost与Demo运行底座交付报告_20261205_V1.0.md；STC-01-R定点整改与独立复验已完成（五项缺陷A–E消除，报告见上）；下一任务STC-02（HOME/EXP自身能力及C-01，须Owner逐批授权）。
 
 ## 1. 当前授权与状态
