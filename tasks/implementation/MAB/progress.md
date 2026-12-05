@@ -2691,3 +2691,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **判定：** 「并列」产品状态经「设计依据补全 + 视觉几何验收」闭环收尾；全局底座无其它断点。
 - **边界：** 零生产代码/API/DB/RLS/GRANT 改动；未新建分支/PR。
 - **提交回执（2026-12-05）：** 测试提交 `715d84a4`（e2e 视觉几何断言）、文档提交 `1359d127`（技术规范 V1.1 + PLAN + progress 回写）、回执提交 `ba446c1f`；推送范围 `7188d373..ba446c1f` 推送 main fast-forward 成功（推送前无并发写入，`git push origin main` 直接成功）。
+
+---
+
+## MAB-STC-01-R2-PROD-DEPLOY-01｜STC-01-R2 生产部署回执（2026-12-05，Owner 验收部署授权）
+
+- **决策：** Owner 2026-12-05 要求「部署云端验收效果」。边界：仅生产部署 + 生产验证；不改数据库/Migration/RLS/GRANT/Storage/付费模型；部署后区分 DEPLOY_PASS 与体验验收深度（Owner UX 签收仍属 STC-06）。
+- **前置核验：** 工作树干净（仅 5 个已知未跟踪辅助项，被 .vercelignore 排除）；本地 HEAD=origin/main=`936aa28c`（git ls-remote 复核，无并发写入）。
+- **部署：** `npx vercel deploy --prod --yes`（Vercel CLI 68.6.0）。生产别名 **https://mohen-agent-2-0.vercel.app**；部署实例 mohen-agent-2-0-38152buug-napoles1.vercel.app；Build 3m、Ready 3m。
+- **生产验证（DEPLOY_PASS）：** HTTP GET `/`=200、`/explore`=200、`/demo`=200。浏览器级 DOM/交互深度验证与 Owner UX 签收未做（NOT_VERIFIED，属 STC-06）。
+- **内容：** 本次部署携带 STC-01-R2（并列设计依据补全 + e2e 视觉几何验收）；因零生产代码改动，生产 UI 与上一部署（STC-01-R）一致，「并列」视觉在 `/explore`（桌面 ≥1100px 视口）可验收。
+- **边界：** 未改数据库/Migration/RLS/GRANT/Storage/Vercel配置/付费模型；未新建分支/PR。
+- **提交回执：** 见文末回写行。
