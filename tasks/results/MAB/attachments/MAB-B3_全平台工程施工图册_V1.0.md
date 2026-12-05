@@ -2,7 +2,7 @@
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
 - 内容版本：**V1.6**
-- 正式状态：`V1.5_TRANSLATION_CONTRACT_COMPLETE / LIVE_TECHNICAL_GATES_HOLD / STAGE_C_REAUTHORIZATION_REQUIRED`
+- 正式状态：`V1.6_HOME_CONSTRUCTION_BLUEPRINT_COMPLETE / LIVE_TECHNICAL_GATES_HOLD / STC-02_BATCH_AUTHORIZATION_REQUIRED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.55
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
@@ -11,6 +11,7 @@
 - 本轮起始main文件Blob SHA：`9f2302c644d79124c417726b61ea0c660df5a10b`
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
 - 本轮修订日期：2026-12-05
+- V1.6增量：仅补全HOME施工依据A—F六项；不改变40项Mapping ID、STC批次范围、专业授权门或生产施工授权。
 - 本轮核验输入：PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；Stage C代码部署基线`0dfc0924`；生产Supabase只读审计（2026-12-05）
 
  > **V1.2状态说明（历史）：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
@@ -23,7 +24,9 @@
 
 > **版本继承核验：** 原始初版Blob `c1534f2f6202eaadb6afa6d862966efe730a2a76` 与本轮起始main文件Blob `9f2302c644d79124c417726b61ea0c660df5a10b` 均为786行；逐行差异仅4处，分别为原B3状态快照、PLAN V1.42→V1.43指针、B3-R取消后的身份说明及历史停止点说明。38项Mapping与施工图主体未发生变化。本V1.2直接从V1.1 main文件继承，未重建、未丢弃原38项施工图内容。
 
-> **权威与授权声明：** 本册是唯一B3附属施工图册，沿用原文档ID和归档路径；不创建平行图册、第二套Mapping或第二施工计划。PLAN仍是唯一施工计划权威；阶段B总报告V1.1（内容版本V1.2）仍是唯一阶段级成果总报告。V1.5 §11—§16补足本专项屏幕级与工程实施合同，但不授权生产代码、数据库、RLS/GRANT、Storage、Vercel部署、付费模型或Stage C施工。**施工图列入 ≠ 已取得施工授权。**
+> **V1.6 HOME定点补全（2026-12-05）：** 在V1.5既有屏幕级/技术合同上，仅对HOME施工依据A—F六项进行定点补全，新增§11.3.1—§11.3.7；不改写R4/PDW-01/PDW-00原型，不修改40项Mapping身份，不改变STC-02—STC-06批次边界。V1.6不代表HOME代码已实现或验收通过。
+
+> **权威与授权声明：** 本册是唯一B3附属施工图册，沿用原文档ID和归档路径；不创建平行图册、第二套Mapping或第二施工计划。PLAN仍是唯一施工计划权威；阶段B总报告V1.1（内容版本V1.2）仍是唯一阶段级成果总报告。V1.6 §11.3.1—§11.3.7补足HOME屏幕级与工程实施合同；本册不授权生产代码、数据库、RLS/GRANT、Storage、Vercel部署、付费模型或STC-02施工。**施工图列入 ≠ 已取得批次施工授权。**
 
 ## 0. 阅读与执行规则
 
@@ -1795,12 +1798,12 @@ HomeDiscoveryStage.tsx和home-perspectives.ts已具备视角状态、卡片和�
 
 | 层级 | 唯一来源 | 当前核验身份 | 执行用途 |
 |---|---|---|---|
-| 全平台最终体验基线 | \`tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html\` | Blob \`0102249b419409ee6696347db81ce9527b0e9435\` | 全平台屏幕布局、视觉层级、工作面关系和交互结构；不得以HOME专项原型替代R4的整合关系 |
-| HOME主体源设计 | \`tasks/research/CEI-01/prototypes/墨痕_全工作面继承整合_HTML原型_明亮雅致版.html\` 内嵌 \`home-source\` | Blob \`52334737b590d2cb0b7068b1c45d9ad0e144bbfa\`；内嵌HOME标题“墨痕 · HOME V1.8.3｜策展世界与墨痕在场” | V1.8.3原始HOME主体、六视角、27项数据、漫游、附近线索和HOME→EXP行为的源码溯源 |
-| HOME最终专项设计交付 | \`tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md\` | 当前Blob \`5e9fc3d0cf07734751d689bb90d54283a62da588\`，内容版本V1.5，正式关闭 | HOME职责、组件/行为契约、继承裁决、工程映射和验收边界；重点读取§23.2—§24.6、§27 |
-| HOME唯一专项可操作预览 | \`tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html\` | Blob \`77738a04b25a8364194adddf17a571eaefe88ce3\` | HOME视觉和交互的专项预览基线；V0.1/V0.2不是当前预览基线 |
-| 全局承载规范 | \`tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md\` | 当前Blob \`07b72d3ec958c2b569450212c8c51a65f88c142d\`，内容版本V0.9 | 全局导航、页尾、移动导航、Token、唯一MoHen Host、响应式、焦点和无障碍规则 |
-| 全局底座已施工事实 | \`tasks/results/MAB/墨痕_STC-01_全局体验底座唯一MoHenHost与Demo运行底座交付报告_20261205_V1.0.md\` | Blob \`274af6da76876dfb5aca31fec71864f626a690b4\`；\`STC-01_PASS_WITH_LIVE_HOLDS\` | HOME施工复用已经完成的全局壳和Demo底座，不重做共享组件；Live Host仍按报告保持HOLD |
+| 全平台最终体验基线 | `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | Blob `0102249b419409ee6696347db81ce9527b0e9435` | 全平台屏幕布局、视觉层级、工作面关系和交互结构；不得以HOME专项原型替代R4的整合关系 |
+| HOME主体源设计 | `tasks/research/CEI-01/prototypes/墨痕_全工作面继承整合_HTML原型_明亮雅致版.html` 内嵌 `home-source` | Blob `52334737b590d2cb0b7068b1c45d9ad0e144bbfa`；内嵌HOME标题“墨痕 · HOME V1.8.3｜策展世界与墨痕在场” | V1.8.3原始HOME主体、六视角、27项数据、漫游、附近线索和HOME→EXP行为的源码溯源 |
+| HOME最终专项设计交付 | `tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md` | 当前Blob `5e9fc3d0cf07734751d689bb90d54283a62da588`，内容版本V1.5，正式关闭 | HOME职责、组件/行为契约、继承裁决、工程映射和验收边界；重点读取§23.2—§24.6、§27 |
+| HOME唯一专项可操作预览 | `tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html` | Blob `77738a04b25a8364194adddf17a571eaefe88ce3` | HOME视觉和交互的专项预览基线；V0.1/V0.2不是当前预览基线 |
+| 全局承载规范 | `tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md` | 当前Blob `07b72d3ec958c2b569450212c8c51a65f88c142d`，内容版本V0.9 | 全局导航、页尾、移动导航、Token、唯一MoHen Host、响应式、焦点和无障碍规则 |
+| 全局底座已施工事实 | `tasks/results/MAB/墨痕_STC-01_全局体验底座唯一MoHenHost与Demo运行底座交付报告_20261205_V1.0.md` | Blob `274af6da76876dfb5aca31fec71864f626a690b4`；`STC-01_PASS_WITH_LIVE_HOLDS` | HOME施工复用已经完成的全局壳和Demo底座，不重做共享组件；Live Host仍按报告保持HOLD |
 
 #### 冲突优先级与禁止误读
 
@@ -1832,13 +1835,13 @@ HomeDiscoveryStage.tsx和home-perspectives.ts已具备视角状态、卡片和�
 
 | 视觉角色 | HOME执行值/约束 |
 |---|---|
-| 主背景 | \`#f7f8f4\` 温润浅纸 |
-| 次背景 | \`#eef3ef\` 浅青灰 |
-| 内容表面 | \`#fffefa\`；次表面 \`#f5f7f2\` |
-| 主文字/次文字/辅助文字 | \`#203b39\` / \`#49625d\` / \`#71817b\` |
-| 主交互色 | \`#2c665e\` 青瓷绿 |
-| 局部沉浸色 | \`#174640\`，仅用于局部焦点、必要强调或全局MoHen面板，不得恢复整页深色舞台 |
-| 辅助绿色/暖金 | \`#789487\`；\`#b49a70\`仅作少量细节，不得承担大面积主色/边框 |
+| 主背景 | `#f7f8f4` 温润浅纸 |
+| 次背景 | `#eef3ef` 浅青灰 |
+| 内容表面 | `#fffefa`；次表面 `#f5f7f2` |
+| 主文字/次文字/辅助文字 | `#203b39` / `#49625d` / `#71817b` |
+| 主交互色 | `#2c665e` 青瓷绿 |
+| 局部沉浸色 | `#174640`，仅用于局部焦点、必要强调或全局MoHen面板，不得恢复整页深色舞台 |
+| 辅助绿色/暖金 | `#789487`；`#b49a70`仅作少量细节，不得承担大面积主色/边框 |
 | 字体 | 标题优先Noto Serif SC/Songti SC；正文Noto Sans SC/Microsoft YaHei/system-ui |
 | 内容宽度 | 桌面内容区域建议最大约1240px；随视口伸缩 |
 | 卡片 | 按材料身份使用不同图文比例、密度、方向和构图；禁止统一封面模板 |
@@ -1851,11 +1854,11 @@ STC-01已完成全局根布局装配，HOME只消费，不得重复实现：
 
 | 全局能力 | 当前main正式落点 | HOME施工要求 |
 |---|---|---|
-| RootLayout/AppShell | \`apps/web/app/layout.tsx\` | 只在根布局装配一次 |
-| GlobalNav | \`apps/web/app/components/GlobalNav.tsx\` | 保留唯一顶部导航；HOME不再出现第二套内部全局导航 |
-| GlobalFooter | \`apps/web/app/components/GlobalFooter.tsx\` | 轻量位于HOME主体之外，不插入发现轨道 |
-| MobilePrimaryNav | \`apps/web/app/components/MobilePrimaryNav.tsx\` | 使用五项移动导航；预留safe-area，不遮挡轨道、控制和浮层 |
-| MohenHost | \`apps/web/app/components/MohenHost.tsx\` | 全局唯一实例；HOME仅注册情境适配器，不创建局部Agent/第二状态机 |
+| RootLayout/AppShell | `apps/web/app/layout.tsx` | 只在根布局装配一次 |
+| GlobalNav | `apps/web/app/components/GlobalNav.tsx` | 保留唯一顶部导航；HOME不再出现第二套内部全局导航 |
+| GlobalFooter | `apps/web/app/components/GlobalFooter.tsx` | 轻量位于HOME主体之外，不插入发现轨道 |
+| MobilePrimaryNav | `apps/web/app/components/MobilePrimaryNav.tsx` | 使用五项移动导航；预留safe-area，不遮挡轨道、控制和浮层 |
+| MohenHost | `apps/web/app/components/MohenHost.tsx` | 全局唯一实例；HOME仅注册情境适配器，不创建局部Agent/第二状态机 |
 | Demo底座 | STC-01报告及B3 §12 | HOME Demo必须使用统一DemoSession/ModeBanner/Fixture graph，不私建第二套模式切换 |
 
 HOME舞台不得把GlobalNav、Footer、MobilePrimaryNav或MohenHost再包一层或重复呈现。桌面HOME的MoHen采用低干扰入口/提示/按需展开，不强制并排占据HOME发现舞台；移动端以全局浮层/抽屉呈现，避让底栏与安全区。Live Runtime未接通时，MoHen只显示STC-01定义的诚实HOLD状态，不伪造任务运行。
@@ -1884,61 +1887,61 @@ HOME舞台不得把GlobalNav、Footer、MobilePrimaryNav或MohenHost再包一层
 **行为优先级：** 本表优先于当前代码中“每6秒切换视角”的实现和注释。V1.8.3的自动漫游是轨道位置推进；视角切换由用户选择。不得把定时切换六个视角当成自动漫游实现。
 
 **返回锚点最小语义：**
-- \`origin.surface = "home"\`；
-- \`perspectiveKey\`：六视角之一或\`roam-all\`；
-- \`trackPhase\`：当前轨道归一化位置或可稳定恢复的逻辑位置；
-- \`focusCardId\`及精确\`objectRef@revision\`（存在时）；
-- \`question/intent\`、来源/证据引用；
-- \`correlationId/expiry\`等按现有ContextEnvelope合同约束的字段。
+- `origin.surface = "home"`；
+- `perspectiveKey`：六视角之一或`roam-all`；
+- `trackPhase`：当前轨道归一化位置或可稳定恢复的逻辑位置；
+- `focusCardId`及精确`objectRef@revision`（存在时）；
+- `question/intent`、来源/证据引用；
+- `correlationId/expiry`等按现有ContextEnvelope合同约束的字段。
 字段命名应映射B3 §13.1公共类型，不得新建平行Envelope。恢复时重新读取并校验对象当前revision/资格。
 
 ### 11.3.4 HOME 27项Demo Fixture身份清单与Live资格隔离（D）
 
-**27项是唯一设计Fixture身份集合，不是27个数据库实体、27个页面模块或27条可直接公开的知识资产。** 顺序以V1.8.3源码\`allOrder\`为准，必须原样保留：
+**27项是唯一设计Fixture身份集合，不是27个数据库实体、27个页面模块或27条可直接公开的知识资产。** 顺序以V1.8.3源码`allOrder`为准，必须原样保留：
 
 | 顺序 | 稳定ID | 设计标题 | 原型身份 | 可用性 |
 |---:|---|---|---|---|
-| 1 | \`vase\` | 一件康熙瓷瓶的另一面 | S1 / SC_DESIGN_CATALOG_VERIFIED | DESIGN_ONLY_NOT_G5 |
-| 2 | \`shanghai\` | 黄浦江畔的两张城市地图 | S1 / SC_DESIGN_CATALOG_VERIFIED | DESIGN_ONLY_NOT_G5 |
-| 3 | \`wave\` | 海浪与富士山之间 | S2 / EXTERNAL_SOURCE_LINK_UNREVIEWED | CANDIDATE_ONLY |
-| 4 | \`egypt\` | 尼罗河边的古代文明 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 5 | \`food\` | 餐桌上的历史 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 6 | \`scripts\` | 文字如何保存人的生活 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 7 | \`sogdian-letter\` | 一封想回家的古信 | S2 / H3_RESEARCH_FIXTURE_NOT_CERTIFIED | DESIGN_FIXTURE_NOT_G5 |
-| 8 | \`waterfront\` | 地图与旧照片中的上海水岸 | S1 / SC_DESIGN_CATALOG_VERIFIED | DESIGN_ONLY_NOT_G5 |
-| 9 | \`ports\` | 港口让世界变得更近吗 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 10 | \`bronze\` | 青铜器里的社会世界 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 11 | \`grande\` | 巴黎近郊的一天 | S2 / EXTERNAL_SOURCE_LINK_UNREVIEWED | CANDIDATE_ONLY |
-| 12 | \`western-inset\` | 1904年上海地图中的西区道路系统插图 | S1 / SC_DESIGN_CATALOG_VERIFIED | DESIGN_ONLY_NOT_G5 |
-| 13 | \`baghdad\` | 巴格达与知识的汇流 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 14 | \`silk\` | 丝绸之路，不只是一条路 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 15 | \`chang-an\` | 长安：一座跨越文化的城市 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 16 | \`maya\` | 玛雅文明的时间与城市 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 17 | \`craft\` | 一件东西是怎样做出来的 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 18 | \`archaeology\` | 从遗迹重新看历史 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 19 | \`mesopotamia\` | 两河流域的城市与文字 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 20 | \`nalanda\` | 印度古代知识的公共空间 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 21 | \`thought\` | 人类如何追问世界 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 22 | \`printing\` | 书籍怎样穿过时间 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 23 | \`people\` | 历史里的普通人 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 24 | \`pacific\` | 太平洋上的航海与迁徙 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 25 | \`canal\` | 城市为什么沿水而生 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 26 | \`byzantium\` | 君士坦丁堡的千年位置 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
-| 27 | \`swahili\` | 东非海岸的城市与海洋 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 1 | `vase` | 一件康熙瓷瓶的另一面 | S1 / SC_DESIGN_CATALOG_VERIFIED | DESIGN_ONLY_NOT_G5 |
+| 2 | `shanghai` | 黄浦江畔的两张城市地图 | S1 / SC_DESIGN_CATALOG_VERIFIED | DESIGN_ONLY_NOT_G5 |
+| 3 | `wave` | 海浪与富士山之间 | S2 / EXTERNAL_SOURCE_LINK_UNREVIEWED | CANDIDATE_ONLY |
+| 4 | `egypt` | 尼罗河边的古代文明 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 5 | `food` | 餐桌上的历史 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 6 | `scripts` | 文字如何保存人的生活 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 7 | `sogdian-letter` | 一封想回家的古信 | S2 / H3_RESEARCH_FIXTURE_NOT_CERTIFIED | DESIGN_FIXTURE_NOT_G5 |
+| 8 | `waterfront` | 地图与旧照片中的上海水岸 | S1 / SC_DESIGN_CATALOG_VERIFIED | DESIGN_ONLY_NOT_G5 |
+| 9 | `ports` | 港口让世界变得更近吗 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 10 | `bronze` | 青铜器里的社会世界 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 11 | `grande` | 巴黎近郊的一天 | S2 / EXTERNAL_SOURCE_LINK_UNREVIEWED | CANDIDATE_ONLY |
+| 12 | `western-inset` | 1904年上海地图中的西区道路系统插图 | S1 / SC_DESIGN_CATALOG_VERIFIED | DESIGN_ONLY_NOT_G5 |
+| 13 | `baghdad` | 巴格达与知识的汇流 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 14 | `silk` | 丝绸之路，不只是一条路 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 15 | `chang-an` | 长安：一座跨越文化的城市 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 16 | `maya` | 玛雅文明的时间与城市 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 17 | `craft` | 一件东西是怎样做出来的 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 18 | `archaeology` | 从遗迹重新看历史 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 19 | `mesopotamia` | 两河流域的城市与文字 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 20 | `nalanda` | 印度古代知识的公共空间 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 21 | `thought` | 人类如何追问世界 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 22 | `printing` | 书籍怎样穿过时间 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 23 | `people` | 历史里的普通人 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 24 | `pacific` | 太平洋上的航海与迁徙 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 25 | `canal` | 城市为什么沿水而生 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 26 | `byzantium` | 君士坦丁堡的千年位置 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
+| 27 | `swahili` | 东非海岸的城市与海洋 | S3 / CURATORIAL_THEME_UNBOUND | CANDIDATE_ONLY |
 
 S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ONLY_NOT_G5；S2为未认证研究夹具或外部来源链接候选；S3为尚未绑定逐项来源的策展主题。三者都不得因此直接进入Live公众Feed。每项Fixture的来源引用、说明、限制和对象身份应从冻结Fixture manifest原样继承，不得在组件中散落复制或自行改写。
 
 **Demo要求**
-- 27项完整装入单一版本化HOME Fixture manifest，并以\`dataMode=DEMO\`及稳定ID识别；与全平台统一DemoSession/Fixture graph共用，不创建HOME私有Demo模式或私有持久层。
+- 27项完整装入单一版本化HOME Fixture manifest，并以`dataMode=DEMO`及稳定ID识别；与全平台统一DemoSession/Fixture graph共用，不创建HOME私有Demo模式或私有持久层。
 - Demo必须展示六视角、总览、27项卡片、卡片类型差异、附近线索、聚焦、暂停/恢复和HOME→EXP模拟交接；所有页面持续标注“演示模式/模拟数据/不会写入真实业务”。
 - Demo中的S1/S2/S3身份和来源限制必须可见或在卡片详情中明确可查；不得把“具名馆藏目录”显示成G5合格，不得把研究夹具或策展主题包装成历史事实。
 - Demo数据不得写入Live API、Supabase、Storage或正式知识真源；Live无数据时不得自动切换Demo。
 
 **Live数据合同**
 - Live只读现有L5 read_model与G5 visual_stage合法消费者；每张卡片必须有稳定cardId、typed objectRef(type/id/revision)、sourceRefs、evidenceRefs、当前qualification/rights状态、consumer/purpose/scope及updatedAt；缺少任何必要身份/资格字段时不作为已合格卡片展示。
-- 六个主题键按现有定义逐项隔离：\`home-water-city\`、\`home-objects-life\`、\`home-ruins-civilization\`、\`home-writing-thought\`、\`home-art-people\`、\`home-exchange-journey\`。专题请求必须使用对应topicKey；不得因专题无数据退回其他主题或全局最新投影。
+- 六个主题键按现有定义逐项隔离：`home-water-city`、`home-objects-life`、`home-ruins-civilization`、`home-writing-thought`、`home-art-people`、`home-exchange-journey`。专题请求必须使用对应topicKey；不得因专题无数据退回其他主题或全局最新投影。
 - “漫游全部”只能消费经过G5授权、保留各对象主题身份且不会跨topic串味的合法聚合结果；当前无证据证明无topicKey的全局最新投影等同全域策展Feed，不能直接把它当作完整HOME Live Feed。
-- 当前\`readProductionRelationSummary(topicKey?)\`返回的是摘要/故事种子/影像/实体字符串集合，不是满足逐卡身份和Revision要求的最终HOME ViewModel。尤其\`home-perspectives.ts\`当前以数组索引生成cardId、以topicKey代替对象引用，不能直接作为最终Live卡片身份合同。
+- 当前`readProductionRelationSummary(topicKey?)`返回的是摘要/故事种子/影像/实体字符串集合，不是满足逐卡身份和Revision要求的最终HOME ViewModel。尤其`home-perspectives.ts`当前以数组索引生成cardId、以topicKey代替对象引用，不能直接作为最终Live卡片身份合同。
 - G5 visual_stage当前无合格记录、27项设计身份与真实内容映射未证明时，Live必须显示完整舞台+诚实空态/资格状态；不得伪造27条Live卡片、不得用Fixture填充Live。
 
 ### 11.3.5 HOME组件职责、当前代码事实与目标工程映射（E）
@@ -1947,12 +1950,12 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 
 | 当前文件 | 已有事实 | 与R4/V1.8.3的差距及施工裁决 |
 |---|---|---|
-| \`apps/web/app/page.tsx\` | HOME入口；当前仍输出\`mo-hero\`门户Hero、\`#discovery\`发现区、\`#modes\`工作面入口卡；还含WATCH预览 | 需要按R4重组HOME主体，移除门户Hero/功能入口墙式主导结构；不得把STC-05的HOME→WATCH完整接线带入STC-02 |
-| \`apps/web/app/components/HomeDiscoveryStage.tsx\` | 有视角Tab、单视角Feed、6秒定时切换、键盘方向键切换视角；注释称“连续横向策展漫游” | 注释不代表实现。当前不是V1.8.3连续横向轨道；必须改造/替换主体渲染和状态机，不能只改注释、颜色或Tab样式 |
-| \`apps/web/lib/home-perspectives.ts\` | 已有六个视角key/topicKey及Feed推导；空态按G5结果处理 | 保留六个正式视角名称/主题键；改造数组索引cardId、topicKey伪装对象引用和仅摘要卡片的做法；不丢弃主题隔离 |
-| \`apps/web/lib/read-model-bridge.ts\` | 通过consumerContext('visual_stage')只读G5合格L5投影；支持topicKey前缀过滤，返回摘要集合 | KEEP为既有合法读取入口；其摘要不是完整HOME卡片合同，不得将摘要字符串、entity label或sourceTitle冒充typed objectRef/evidence |
-| \`apps/web/app/five-ui.css\` | 仍有\`mo-hero\`、\`mo-mode-card\`、\`mo-discovery__tabs/cards\`等旧门户/Tab/网格样式 | 定点替换HOME专属样式；避免影响其他工作面共享Token和组件 |
-| \`apps/web/app/layout.tsx\`及全局组件 | 已由STC-01装配GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHost、DemoModeBanner及MohenHostProvider | KEEP；HOME不得再建第二导航、页尾、移动底栏、Agent Host或Demo Provider |
+| `apps/web/app/page.tsx` | HOME入口；当前仍输出`mo-hero`门户Hero、`#discovery`发现区、`#modes`工作面入口卡；还含WATCH预览 | 需要按R4重组HOME主体，移除门户Hero/功能入口墙式主导结构；不得把STC-05的HOME→WATCH完整接线带入STC-02 |
+| `apps/web/app/components/HomeDiscoveryStage.tsx` | 有视角Tab、单视角Feed、6秒定时切换、键盘方向键切换视角；注释称“连续横向策展漫游” | 注释不代表实现。当前不是V1.8.3连续横向轨道；必须改造/替换主体渲染和状态机，不能只改注释、颜色或Tab样式 |
+| `apps/web/lib/home-perspectives.ts` | 已有六个视角key/topicKey及Feed推导；空态按G5结果处理 | 保留六个正式视角名称/主题键；改造数组索引cardId、topicKey伪装对象引用和仅摘要卡片的做法；不丢弃主题隔离 |
+| `apps/web/lib/read-model-bridge.ts` | 通过consumerContext('visual_stage')只读G5合格L5投影；支持topicKey前缀过滤，返回摘要集合 | KEEP为既有合法读取入口；其摘要不是完整HOME卡片合同，不得将摘要字符串、entity label或sourceTitle冒充typed objectRef/evidence |
+| `apps/web/app/five-ui.css` | 仍有`mo-hero`、`mo-mode-card`、`mo-discovery__tabs/cards`等旧门户/Tab/网格样式 | 定点替换HOME专属样式；避免影响其他工作面共享Token和组件 |
+| `apps/web/app/layout.tsx`及全局组件 | 已由STC-01装配GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHost、DemoModeBanner及MohenHostProvider | KEEP；HOME不得再建第二导航、页尾、移动底栏、Agent Host或Demo Provider |
 
 #### HOME组件责任目标
 
@@ -1972,12 +1975,12 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 #### 工程实现顺序（HOME范围）
 
 1. 先保留STC-01已通过的全局RootLayout/导航/Footer/移动导航/MoHenHost/Demo底座；不得复制共享组件。
-2. 重组\`apps/web/app/page.tsx\`，使HOME主体直接呈现R4发现世界，不再以旧Hero和工作面入口卡墙作为主体验。
-3. 将\`HomeDiscoveryStage.tsx\`从Tab+单Feed模式改为V1.8.3连续横向策展轨道；保留六视角语义和现有主题键。
+2. 重组`apps/web/app/page.tsx`，使HOME主体直接呈现R4发现世界，不再以旧Hero和工作面入口卡墙作为主体验。
+3. 将`HomeDiscoveryStage.tsx`从Tab+单Feed模式改为V1.8.3连续横向策展轨道；保留六视角语义和现有主题键。
 4. 建立稳定卡片ViewModel和单一Demo Fixture manifest；严格隔离Demo与Live。
 5. 接入合法Live只读读模型；在逐卡typed refs/Revision/G5/rights证据不足时保持空态/HOLD，不临时新增API/Schema或伪造数据。
 6. 实现附近线索、对象聚焦、键盘/触屏、焦点返回、reduced-motion动态监听和完整C-01返回锚点。
-7. 定点替换\`five-ui.css\`中HOME旧门户/Tab/网格样式；不得改坏全局Token或其他工作面样式。
+7. 定点替换`five-ui.css`中HOME旧门户/Tab/网格样式；不得改坏全局Token或其他工作面样式。
 8. 完成§11.3.7验收；未执行的浏览器/设备验证如实标记NOT_RUN，不得以源码检查代替。
 
 ### 11.3.6 STC-02范围边界与专业授权门（F）
