@@ -179,16 +179,16 @@
 ## 6. Stage C输入路线（当前B3 V1.8 / PLAN V1.58；逐批授权）
 
 - **当前正式授权：** MAB-STAGE-C-AUTH-02（Owner 2026-12-05正式Stage C重新启动指令）有效；旧B3 V1.4批次的执行/CI/部署结果仅作历史证据，不得代替V1.5/V1.6新范围验收。
-- **当前真实状态：** STC-00重新准入PASS，STC-01全局底座PASS_WITH_LIVE_HOLDS；STC-02为下一任务，但仍须按CURRENT及Owner批次授权要求取得STC-02明确启动授权后方可施工。Stage C总体重新授权不等于所有批次自动开工，也不扩大Live数据库、RLS/GRANT、Storage、Runtime、部署或付费服务权限。
-- **唯一施工依据：** PLAN V1.56 §7.2；B3唯一施工图V1.6；阶段B总报告V1.2；本轮任务对应的Owner授权、Mapping、专业合同和真实工程证据。旧PLAN V1.54/V1.55与B3 V1.4/V1.5仅在对应历史批次/决策形成记录中保留原身份。
-- **STC-02 HOME读取路线：** B3 V1.6 §11.3.1—§11.3.7、§11.4、§11.9、§12.3、§13.1—§13.4及§14的G-02/H-01/H-02/C-01；HOME设计源仅按B3 §11.3.1读取PDW-01 §23.2—§24.6/§27、PDW-00 §9.2—§9.6及R4完整实体。不得重读无关PDW历史，不得以旧代码注释或旧原型代替施工图。
-- **其他STC批次：** 只读取PLAN V1.56对应STC完整条款、B3 V1.6相应工作面/Mapping章节、对应PDW最终签收源及专业合同；按Mapping读取当前main代码、调用链、测试和适用运行证据。
+- **当前真实状态：** STC-00重新准入PASS，STC-01全局底座PASS_WITH_LIVE_HOLDS；STC-02由Owner报告已在本地启动施工；当前main未提供代码提交/完成/验收证据，状态为LOCAL_WORK_STARTED_REPORTED / COMPLETION_NOT_VERIFIED。不得标记完成或验收通过；不改变STC-03准入条件。Stage C总体重新授权不等于所有批次自动开工，也不扩大Live数据库、RLS/GRANT、Storage、Runtime、部署或付费服务权限。
+- **唯一施工依据：** PLAN V1.58 §7.2；B3唯一施工图V1.8；阶段B总报告V1.2；本轮任务对应的Owner授权、Mapping、专业合同和真实工程证据。旧PLAN V1.54/V1.55与B3 V1.4/V1.5仅在对应历史批次/决策形成记录中保留原身份。
+- **STC-02 HOME读取路线：** B3 V1.8 §11.3.1—§11.3.7、§11.4.1—§11.4.13、§11.9、§12.3、§13.1—§13.9及§14的G-02/H-01/H-02/C-01；HOME设计源仅按B3 §11.3.1读取PDW-01 §23.2—§24.6/§27、PDW-00 §9.2—§9.6及R4完整实体。不得重读无关PDW历史，不得以旧代码注释或旧原型代替施工图。
+- **其他STC批次：** 只读取PLAN V1.58对应STC完整条款、B3 V1.8相应工作面/Mapping章节、对应PDW最终签收源及专业合同；按Mapping读取当前main代码、调用链、测试和适用运行证据。
 - **历史审查报告：** tasks/results/MAB/墨痕_MAB阶段C启动准入与STC施工计划合理性专项审查报告_V1.0.md的NOT_READY是成文时历史结论；不覆盖Owner随后MAB-STAGE-C-AUTH-02，也不替代当前STC-02批次授权。
 - **授权边界：** 生产DB/Schema/Migration、RLS/GRANT、Storage、Vercel配置/生产部署、付费模型和真实Agent Runtime接线，均须逐项满足专业Owner/PLAN授权门；不得由B3施工图、STC-00或STC-01 PASS推定获得。
 
 ### 6.1｜阶段C批次重排决策（历史来源：MAB-STC-BATCH-REALIGN-01）
 
-- **历史权威来源：** Owner于2026-12-04授权旧范围阶段C施工计划定点修订；历史分配见PLAN V1.54 §7.2。当前任务合同以PLAN V1.56 §7.2及B3 V1.6为准。
+- **历史权威来源：** Owner于2026-12-04授权旧范围阶段C施工计划定点修订；历史分配见PLAN V1.54 §7.2。当前任务合同以PLAN V1.58 §7.2及B3 V1.8为准。
 - **当前批次主归属：** STC-01全局底座/Host/C-06；STC-02 HOME/EXP及C-01；STC-03 Studio/Admin；STC-04 Personal Space及W-05个人行为服务；STC-05 WATCH及C-02—C-05；STC-06唯一全平台集成验收。
 - **编号语义：** C-01—C-05为跨工作面连接Mapping；C-06为全局Host与工作面适配Mapping；均为B3稳定Mapping ID，不是STC任务编号。
 - **保持不变：** 40项Mapping ID、R-01—R-13测试主题/标准、STC-00—STC-06编号及现行专业授权门。V1.6仅补充HOME施工依据，不改变批次责任/依赖/准入/准出。
