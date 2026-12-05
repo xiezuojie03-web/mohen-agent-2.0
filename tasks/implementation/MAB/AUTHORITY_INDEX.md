@@ -47,7 +47,7 @@
 | MAB-B3-V15-01 | B3唯一施工图原路径不变，当前内容版本V1.5；V1.4 PASS保留为历史结论，V1.5 §11—§16是当前屏幕级/技术施工合同，旧§4“非权威合同”说明由§13实施合同补足。 | B3 V1.5 §4、§11—§16；PLAN V1.55 §7.2 | 新Stage C准入与施工 |
 | MAB-B3-V16-01 | 历史版本：B3唯一施工图曾为V1.6，在V1.5基础上新增HOME施工依据A—F（§11.3.1—§11.3.7）；现已由V1.7继承，V1.6不再是当前施工图。 | B3 V1.6 §11.3.1—§11.3.7；PLAN V1.56 §7.2；现行以MAB-B3-V17-01为准 | 历史版本与HOME补全溯源 |
 | MAB-STC-V16-01 | 历史版本：PLAN V1.56曾同步B3 V1.6及HOME读取路线；现已由PLAN V1.57继承，V1.56不再是当前唯一施工计划。 | PLAN V1.56 §7.2；B3 V1.6 §11.3.1—§11.3.7；现行以MAB-STC-V17-01为准 | 历史版本与STC-00/01实际执行输入 |
-| MAB-B3-V17-01 | B3唯一施工图原路径与文档ID不变，当前内容版本V1.7；在V1.6 HOME补全基础上新增EXP施工图§11.4.1—§11.4.13，明确R4/PDW-03/PDW-00最小读取路线、EXP屏幕/行为/对象/事件/状态/API/持久化/协作/证据/交接/差距/验收；不改变40项Mapping、STC批次责任或授权门。 | B3 V1.7 §11.4.1—§11.4.13（Blob SHA bd6d87e644630acf6615076447687ec5310963b4）；R4 Blob 0102249b419409ee6696347db81ce9527b0e9435；PDW-03 Blob f8c27ff3402e8149b42f1b8e280e11e28da48eeb；PDW-00 Blob 07b72d3ec958c2b569450212c8c51a65f88c142d | STC-02 EXP施工准备及后续EXP验收 |
+| MAB-B3-V17-01 | B3唯一施工图原路径与文档ID不变，当前内容版本V1.7；在V1.6 HOME补全基础上新增EXP施工图§11.4.1—§11.4.13，明确R4/PDW-03/PDW-00最小读取路线、EXP屏幕/行为/对象/事件/状态/API/持久化/协作/证据/交接/差距/验收；不改变40项Mapping、STC批次责任或授权门。 | B3 V1.7 §11.4.1—§11.4.13（Blob SHA 7ddd3bc17f2ac4b5f43bb5f70659d5d4413a2585）；R4 Blob 0102249b419409ee6696347db81ce9527b0e9435；PDW-03 Blob f8c27ff3402e8149b42f1b8e280e11e28da48eeb；PDW-00 Blob 07b72d3ec958c2b569450212c8c51a65f88c142d | STC-02 EXP施工准备及后续EXP验收 |
 | MAB-EXP-BLUEPRINT-01 | EXP施工执行方以B3 V1.7 §11.4.1—§11.4.13为唯一EXP屏幕级施工合同；R4为最终体验基线，PDW-03为EXP正式设计合同，PDW-00为全局MoHen协作合同。当前main代码差距已逐项映射；Demo范围可按STC-02施工，Live持久化/RLS/Runtime/H-13/H-18保持各自HOLD；本次不授权代码或生产施工。 | Owner本轮正式指令；B3 V1.7 §11.4.1—§11.4.13；PDW-03 §13—§17.21；R6/R7报告；当前main源码Blob见B3 §11.4.7 | STC-02 EXP施工与独立技术审查 |
 | MAB-STC-V17-01 | PLAN V1.57是当前STC-00—STC-06唯一任务合同；相对V1.56仅同步B3 V1.7 EXP施工图和STC-02 EXP最小读取路线，不改变STC编号、40项Mapping、批次责任/依赖/准入/准出或Owner/专业授权门。 | PLAN V1.57 §7.2；B3 V1.7 §11.3.1—§11.4.13及§16；MAB-STC-V16-01 | STC-02—STC-06当前任务组织与准入/准出 |
 | MAB-HOME-BLUEPRINT-01 | HOME施工执行方可直接以B3 V1.6 §11.2、§11.3.1—§11.3.7、§12、§13及G-02/H-01/H-02/C-01为施工合同；设计源核对路线按§11.3.1最小读取R4、PDW-01 §23.2—§24.6/§27、PDW-00 §9.2—§9.6。六项补全覆盖设计权威、视觉、交互、27项Fixture/Live隔离、组件工程映射、STC-02边界及验收；不授权STC-02施工。 | B3 V1.6 §11.3.1—§11.3.7；R4 Blob SHA 0102249b419409ee6696347db81ce9527b0e9435；PDW-01 Blob SHA 5e9fc3d0cf07734751d689bb90d54283a62da588；HOME V0.3 Blob SHA 77738a04b25a8364194adddf17a571eaefe88ce3；PDW-00 Blob SHA 07b72d3ec958c2b569450212c8c51a65f88c142d | STC-02及HOME独立技术审查 |
@@ -281,7 +281,7 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 
 ## 13. 2026-12-05｜B3 V1.7 EXP施工图补全与PLAN V1.57指针同步
 
-- **当前唯一B3施工图：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，内容版本V1.7；当前Blob SHA bd6d87e644630acf6615076447687ec5310963b4；EXP详细施工合同§11.4.1—§11.4.13。V1.6 HOME补全仍完整保留。
+- **当前唯一B3施工图：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，内容版本V1.7；当前Blob SHA 7ddd3bc17f2ac4b5f43bb5f70659d5d4413a2585；EXP详细施工合同§11.4.1—§11.4.13。V1.6 HOME补全仍完整保留。
 - **当前唯一施工计划：** tasks/implementation/MAB/PLAN.md，版本V1.57；STC-02仍须Owner明确批次启动授权。
 - **EXP权威读取路线：** B3 §11.4.1；R4 Blob 0102249b419409ee6696347db81ce9527b0e9435；PDW-03 Blob f8c27ff3402e8149b42f1b8e280e11e28da48eeb；PDW-00 Blob 07b72d3ec958c2b569450212c8c51a65f88c142d；PDW-03 R6/R7报告Blob f0b6c6d9edaa2983e3257244eb1f897e18771b1d。
 - **边界：** 本次仅文档补全与权威指针同步；EXP生产代码、API、Schema、RLS/GRANT、Agent Runtime、Vercel/部署均未修改；不改变STC-02范围、40项Mapping、STC编号、依赖或专业授权门。
