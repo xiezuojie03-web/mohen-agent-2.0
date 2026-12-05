@@ -1,8 +1,8 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.6**
-- 正式状态：`V1.6_HOME_CONSTRUCTION_BLUEPRINT_COMPLETE / LIVE_TECHNICAL_GATES_HOLD / STC-02_BATCH_AUTHORIZATION_REQUIRED`
+- 内容版本：**V1.7**
+- 正式状态：`V1.7_HOME_EXP_CONSTRUCTION_BLUEPRINT_COMPLETE / LIVE_TECHNICAL_GATES_HOLD / STC-02_BATCH_AUTHORIZATION_REQUIRED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.56
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
@@ -11,7 +11,8 @@
 - 本轮起始main文件Blob SHA：`9f2302c644d79124c417726b61ea0c660df5a10b`
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
 - 本轮修订日期：2026-12-05
-- V1.6增量：仅补全HOME施工依据A—F六项；不改变40项Mapping ID、STC批次范围、专业授权门或生产施工授权。
+- V1.6增量：补全HOME施工依据A—F六项；不改变40项Mapping ID、STC批次范围、专业授权门或生产施工授权。
+- V1.7增量：在原§11.4内新增§11.4.1—§11.4.13，定点补全EXP设计权威/阅读路线、R4屏幕与行为基线、八类状态对象、事件/持久化/接口、MoHen协作、证据/空间边界、跨面交接、异常/响应式、当前main代码差距矩阵及STC-02验收合同；不修改生产代码/API/Schema/RLS/GRANT/Agent Runtime/部署，不改变Mapping或批次责任。
 - 本轮核验输入：PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
 
  > **V1.2状态说明（历史）：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
@@ -2050,6 +2051,314 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - 关系/空间/时间结论必须保留证据等级与不确定性；没有合格证据时显示未知，不绘制虚假确定关系。
 - 当前ExploreWorkbench的ExplorationModel是客户端内存模型；它不能单独满足持久化、刷新恢复和跨面恢复。Demo可用sessionStorage；Live必须使用§13定义的会话事件/状态持久化合同。
 
+
+### 11.4.1 EXP设计权威、版本冻结与本地执行读取路线（V1.7）
+
+**体验权威与适用边界**
+
+- 本专项体验验收依据：PDW-00—06最终签收成果；EXP屏幕级布局、视觉、对象交互和用户可见行为以PDW-06 R4为最终整合基线。
+- EXP专项设计合同：PDW-03正式入口及其R0—R7最终有效成果；PDW-03 §17.21.4为正式关闭裁决。PDW-03已CLOSED / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED，不得重新启动设计研究。
+- 全局墨痕与全局底座：PDW-00正式签收成果，尤其§9.2、§10.3、§10.16；EXP只提供合法情境引用，不创建第二Agent、第二宿主或独立对话真源。
+- MHKA-00—05及当前专业合同继续约束架构、知识/证据、数据、权限、Agent、运行和安全。技术约束不得静默缩减Owner已签收的EXP体验。
+- 本节是B3现有EXP施工合同的定点深化，不改变PDW签收设计、不新增Mapping ID、不改变STC批次责任，不构成代码/API/Schema/RLS/GRANT/Agent Runtime/部署施工授权。
+
+**本节唯一设计源及Blob冻结**
+
+| 来源 | 当前main路径 | 当前Blob SHA | 必须读取范围/用途 |
+|---|---|---|---|
+| 全平台整合体验基线 | `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | `0102249b419409ee6696347db81ce9527b0e9435` | 完整HTML实体；EXP CSS §191—246、§706—869；EXP DOM §1201—1216；EXP交互脚本§1467—1585及其被调用的全局导航/墨痕函数 |
+| EXP正式设计入口 | `tasks/implementation/PDW/PDW-03_EXP完整探索体验设计与真实主题双组件验证正式入口_V0.1.md` | `f8c27ff3402e8149b42f1b8e280e11e28da48eeb` | §13.2—13.10、§14.1—14.8、§16.1—16.9、§17.17.1—17.17.6、§17.20—17.21.4 |
+| EXP唯一专项原型 | `tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-03_EXP_V0.1.html` | `011c60885544429c822c7e52d212a1feeb2087f9` | 仅核对专项独有EXP行为和细节；不作为并列全平台原型 |
+| EXP R6/R7技术映射报告 | `tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md` | `f0b6c6d9edaa2983e3257244eb1f897e18771b1d` | §2—§9及相关测试规格；用于核实八类状态对象、12类元素×10类意图、候选规则、事件/持久化边界、15项工程映射和23项测试规格 |
+| 全局协作正式入口 | `tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md` | `07b72d3ec958c2b569450212c8c51a65f88c142d` | §9.2、§10.3、§10.16.2—10.16.4；确认唯一MohenHost、三独立状态轴、ContextEnvelope和异常降级 |
+| 当前B3施工图 | 本文件 | 以main当前Blob为准 | §11.4.1—11.4.13、§11.9、§12.2—12.4、§13.1—13.9、§14的X-01—X-04/C-01 |
+| 当前施工计划 | `tasks/implementation/MAB/PLAN.md` | V1.56起始版本；修订后以main为准 | §7.2 STC-02完整任务合同；不改变批次边界 |
+
+**本地开发平台最小读取路线**
+
+1. 根AGENTS.md、PLAN、CURRENT顶部及活动任务块、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL。
+2. 本册§11.4.1—11.4.13、§11.9、§12.2—12.4、§13.1—13.9及§14中X-01—X-04/C-01。
+3. R4完整HTML实体；PDW-03只读本表列出的正式章节；PDW-00只读本表列出的全局协作章节。
+4. 当前main下表列出的EXP代码、直接依赖、API、数据/状态模型和测试。
+5. 只有当上述源文件Blob SHA变化或某一行为无法由指定章节解释时，才沿对应正式入口扩大定向读取；不得回读无关PDW过程稿或重新研究设计。
+
+R4中的金泽水乡、桥梁、寺址、固定候选、图片与时间节点是签收原型的示例内容和交互夹具，不是生产知识库、Live Fixture或已获G5资格的历史结论。施工方必须复现交互结构和证据边界，不得将原型中的静态文案/脚本冒充开放式Agent推理或正式知识资产。
+
+### 11.4.2 R4屏幕结构与视觉基线（不可降级）
+
+EXP必须保持“单一探索主舞台 + 按需辅助组件 + 全局MoHen宿主”的结构：
+
+| 屏幕区域 | R4基线及用户实际感知 | 强制施工行为 |
+|---|---|---|
+| EXP工作面顶线 | “探索现场”身份、来源/起点状态、返回来处 | 显示合法来源和会话状态；返回动作恢复来源锚点，不得默认结束会话 |
+| Focus Header | 当前探索对象/问题、必要时间/地点/来源身份 | 随Focus变化；不得固定显示一个通用搜索标题 |
+| Dynamic Stage | 对象/局部/关系/时间/空间/比较/当代联系/未知留白中的一个主要视觉表达 | 按对象类型、用户意图、证据资格与权利状态动态选择Surface；不得退化为永久四Tab或信息门户 |
+| Discovery Cues | 当前焦点周围1—3条有依据的继续方向 | 每条说明目标/理由/证据边界；用户选择前只是候选 |
+| Path Navigator | 当前分支、路径节点、上一步、回到起点、分支切换 | 默认轻量；不占据主舞台；观察操作不增加路径节点 |
+| Evidence Drawer | 当前焦点对应的主张、来源、版本、定位、认识状态、冲突、未知、权利/资格限制 | 默认关闭，按需展开；Focus变化时同步；关闭后保留舞台和路径 |
+| Global MoHen | 由PDW-00唯一MohenHost承载，按需提示/展开/并列/浮动 | 不在EXP创建第二Agent或常驻独立聊天栏；舞台优先 |
+| Insight Capture | 用户明确认可的摘要、备注、未决问题 | 默认收起；保存必须明确用户动作和真实回执；私人认识不自动进入Studio或正式作品 |
+
+**布局禁止项**
+
+- 禁止把EXP做成普通搜索表单、固定左中右三栏、四个永久视图Tab、对象列表门户或Studio阶段工作台。
+- 禁止墨痕默认占据EXP主舞台；默认低干扰，用户主动唤起或满足PDW-00条件提示门槛时才展开/提示。
+- 桌面：舞台保持主体；墨痕按PDW-00规则浮动/停靠；证据独立侧抽屉；同时展开多个辅助域时不得把舞台压成窄栏。
+- 平板：单舞台优先；墨痕或证据使用覆盖式抽屉；切换时各自状态保留。
+- 手机：单舞台；墨痕底部面板/入口、证据底部或全屏抽屉、路径独立轻量入口；不得出现三栏，底部安全区与固定导航不重叠。
+- 最小宽度320px；验收宽度沿用§11.10：1440、1280、1024、768、390、320px；遵循Reduced Motion、键盘可达、焦点返回、44px触控目标及非颜色单一状态表达。
+
+### 11.4.3 EXP对象驱动探索行为合同
+
+EXP不是固定阶段流程。用户可从HOME主题、明确问题、对象/地点、合法来源锚点或直接探索进入；任何时刻可观察、提问、比较、回查、接受/拒绝建议、主动转向、回退、分支、暂停、恢复、返回来源或明确结束。
+
+**单次探索动作因果顺序**
+
+1. 用户动作产生意图：观察对象/局部、提问、比较、查看依据、跟随关系、主动指定新焦点，或拒绝建议。
+2. 系统识别当前意图；意图不明确时只请求必要澄清，不自动选定方向。
+3. 服务端/合法知识读取层核验对象身份、来源版本、Claim/Evidence、权限、资格、权利和时空范围。
+4. 生成0—3条候选方向；每条候选须包含目标TypedRef/局部、推荐理由、预期认识增量、证据引用/状态、解释边界、适用Surface和失效条件。
+5. 用户接受、拒绝、暂缓、改问或主动转向。**只有明确采纳/主动转向且服务端提交成功后，才改变Focus并形成实际路径Transition。**
+6. 舞台Focus、Claim、SourceVersion、EvidenceContext、认识状态和权利状态同步更新；不得先切换舞台再继续展示旧证据。
+7. 仅实质焦点变化进入Trail；面板开合、缩放、平移、局部框选、时间观察视角、布局调整不增加Trail。
+8. 提供回退、前进、另开分支、回到根焦点、暂停、恢复、返回来源或明确结束的退路。
+
+**候选与用户控制**
+
+- 候选状态至少区分PROPOSED、ACCEPTED、REJECTED、EXPIRED/STALE；候选不等于实际路径。
+- 拒绝/暂缓不得改变当前Focus、原始问题或既有Trail；不得自动扩展其他候选。
+- 同一对象在不同意图下可产生不同候选；不同对象也可进入相同认识任务。不得以对象类型和任务类型一一绑定。
+- 候选排序只能在来源/身份/权利/证据硬门通过后组织推荐；分数不能抵消不合法状态，冲突候选必须并列，UNKNOWN是合法结果。
+- 当没有可靠方向时允许停留当前Focus，不得为了“连续体验”补造关系、路线、位置、年代或因果。
+
+### 11.4.4 八类核心状态对象、知识对象与身份引用
+
+PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或八张表的直接命令：
+
+| 状态对象 | 最低语义字段 | 生命周期/规则 |
+|---|---|---|
+| ExplorationSession | session_id、actor/owner引用、EntryContext、intent、status、focus_ref、active_branch_id、version、return_anchor_ref、时间戳 | NEW→ACTIVE↔PAUSED→ENDED；安全中断可RECOVERY_REQUIRED；返回来源不等于结束 |
+| ExplorationFocus | focus_id、element_type、object_ref@revision、local_anchor、temporal_scope、spatial_scope、focus_reason、version | PROPOSED→ACTIVE→SUPERSEDED/INVALIDATED；用户选择或主动转向后成为ACTIVE |
+| ExplorationCandidate | candidate_id、目标TypedRef/局部、任务/意图、理由、认识增量、claim/source/evidence引用、证据状态、适用Surface、失效条件 | PROPOSED→ACCEPTED/REJECTED/EXPIRED/STALE；未采纳不得进入Trail |
+| ExplorationTransition | transition_id、from_focus、to_focus、candidate_ref、trigger_event、branch_id、evidence_context_ref、source_revision_refs、actor、version、idempotency_key | PROPOSED→COMMITTED或REJECTED/ROLLED_BACK；服务端追加式、幂等、版本条件 |
+| ExplorationTrail | trail_id、session_id、branch_id、ordered_transition_refs、head_transition_id、version | 只由已提交Transition形成；回退移动head或记录BACKTRACK，不删除历史 |
+| ExplorationBranch | branch_id、parent_branch_id、fork_transition_id、head_transition_id、status、label、version | 用户明确另开分支后创建；各支线独立保留，可切换/恢复 |
+| ObservationState | focus_id、medium、viewport、zoom、pan、selected_region、open_local_ref、local_stage_view_state、updated_at | 默认EPHEMERAL；不形成Transition/Trail；显式保存书签才可持久化 |
+| EvidenceContext | focus/version、claim_refs、source_refs@revision、evidence_refs、epistemic_status、conflict_refs、boundary、rights_refs、qualification_refs、authorization_check_ref、checked_at | CURRENT→STALE/INVALIDATED/REPLACED；每次读取/恢复重新核验权利与资格 |
+
+**知识对象引用与路径对象分离**
+
+- Topic/Theme、Question、HistoricalEntity、Claim、Source/SourceVersion/Locator、HistoricalRelation、Interpretation、OpenQuestion、ComparisonSet、PresentConnection是探索内容与知识语义对象；必须通过注册TypedRef或经验证的来源引用标识，不以显示名称作为身份。
+- 历史知识关系必须有谓词、时空范围、Claim和Source/Evidence依据；用户从A点击到B只形成导航/路径关系，不自动证明A与B有历史联系。
+- 时间关系必须携带年代精度/时间口径；空间关系必须携带定位精度/geometry来源/权利；比较关系必须说明对象、维度、时间口径和可比性；当代联系须有独立当代来源或明确标注为观察视角。
+- Focus、Claim、SourceVersion、EvidenceContext和Rights/Qualification引用必须一致；不能用标题、数组下标、裸字符串或页面slug替代TypedRef。
+- 真实引用按§13.1 TypedRef；Demo引用必须dataMode=DEMO且使用demo:命名空间，禁止映射进Live。
+
+### 11.4.5 事件、状态转换、幂等与回退合同
+
+所有改变服务端持久状态的事件必须具备服务端派生Actor、event_id、idempotency_key、expected_session_version、request/correlation_id；服务端返回新stateVersion、状态摘要、真实事件回执和可恢复引用。版本冲突返回VERSION_CONFLICT/409；重复事件不得重复执行；无COMMITTED回执不得显示已提交。
+
+| 用户动作/事件 | 是否改变Trail/Focus | 强制行为 |
+|---|---|---|
+| START_SESSION / RESUME_SESSION / PAUSE_SESSION | 只改变会话生命周期 | 保留合法Focus、路径、来源和ReturnAnchor |
+| PROPOSE_CANDIDATE | 否 | 生成候选及依据；不移动舞台 |
+| ACCEPT_CANDIDATE | 是 | 重验候选/对象/来源/权利；提交Transition后更新Focus/Trail |
+| REJECT_CANDIDATE / DEFER_CANDIDATE | 否 | 标记候选状态；保持当前Focus和Trail |
+| DIRECT_TURN / FOCUS_SET | 是 | 用户明确指定目标；经证据/权利门后提交Transition |
+| BACK_STEP / FORWARD_STEP | 仅移动当前分支head | 不删除历史，不跳入其他分支 |
+| NEW_BRANCH / SWITCH_BRANCH | 是，改变活动分支指针 | 保留分叉点与其他分支；恢复对应Focus/EvidenceContext |
+| RETURN_START | 移动到本次EXP根焦点 | 不等于返回HOME，也不结束会话 |
+| INSPECT_EVIDENCE / VIEW_EVIDENCE | 否 | 只打开证据域/记录展示状态，不产生新发现 |
+| OBSERVATION_UPDATED / OBSERVE_UNDO / OBSERVE_REDO | 否 | 只改局部观察状态，不写Trail |
+| SAVE_INSIGHT | 否 | 用户明确保存私人认识；返回真实保存回执；不自动进入Studio |
+| EXIT_TO_ORIGIN | 否 | 退出EXP工作面并恢复来源锚点；会话可转PAUSED，不自动END |
+| END_SESSION | 不删除历史 | 只有用户明确结束才进入ENDED；不等于删除个人记录 |
+
+任何返回、刷新、恢复、并发冲突或来源修订变化，必须先恢复语义状态并重新核验权限/权利；不得把旧截图、旧缓存或失效媒资当作当前有效内容。
+
+### 11.4.6 EXP组件责任、当前代码映射与改造落点
+
+以下组件名称按PDW-03行为合同定义目标职责；不要求为每个名称机械新增文件。优先在现有EXP工作面内原地改造，保持唯一组件Owner。
+
+| 组件/责任 | 目标职责 | 当前代码事实与工程落点 |
+|---|---|---|
+| ExplorePage / EntryContextAdapter | 接收合法入口上下文、创建/恢复会话、验证来源参数 | `apps/web/app/explore/page.tsx`：当前仅接收topic/from/return并读取摘要；需接入TypedRef、Revision、完整ReturnAnchor与会话恢复 |
+| ExploreWorkbench / EXPWorkspace | EXP工作面组合、当前Session与用户命令协调 | `apps/web/app/explore/ExploreWorkbench.tsx`：当前承载问答、四个视图checkbox、内存模型和内容区；需从“查询+多域面板”改为对象驱动舞台协调器 |
+| FocusHeader | 当前对象/问题、必要时空/来源、返回来源 | 当前仅有HOME来源文字和返回链接；需接收服务端确认Focus及精确引用 |
+| DynamicSurfaceCanvas | 一个主视觉表达，按意图和证据动态呈现对象/关系/时间/空间/比较/当代联系/未知 | 当前关系图、时间轴、故事、空间面板并列在静态内容结构中；需改为按当前Focus动态装配，不得固定四Tab |
+| DiscoveryCueSet | 1—3个有据候选、理由和用户选择 | 当前没有通用候选服务/候选状态交互；R4静态脚本的规则候选仅属原型模拟 |
+| EvidenceDrawer | 当前Focus对应Claim/SourceVersion/Evidence/权利/资格/未知 | 当前证据摘录、冲突和未决问题在右侧Narrative/内容域展示；需改为Focus绑定的独立抽屉 |
+| ExplorationPathNavigator | Trail、Branch、BACK/FORWARD/RETURN_START | 当前内存模型有transitions/branches定义，但生产UI未形成完整服务端路径操作 |
+| InsightCapture | 用户确认保存私人摘要/备注/未决问题 | 当前无EXP私人认识服务；Live保持个人数据授权/Schema门，Demo可在DemoSession中模拟 |
+| ExploreSpatialPanel | 诚实呈现空间证据状态；有合法geometry时才允许地图/空间表达 | 当前组件只呈现主张/证据字段与今貌照片，不生成地图几何；保留此安全降级 |
+| MohenHost / EXP Adapter | 全局墨痕唯一宿主；EXP提供最小Context和合法动作/返回锚点 | STC-01已提供唯一Host与Adapter V2；EXP当前Adapter只提供session/question、getAllowedActions空数组、空subscribeTaskState，Live Runtime未接线 |
+
+禁止把组件名称、静态DOM、CSS类、原型交互或Adapter注册视为目标能力已实现。
+
+### 11.4.7 EXP数据、API和持久化合同
+
+**当前生产代码/接口事实（起始main HEAD `1cf695b02dcc62b080115e01eafa4573b19b9f8e`）**
+
+| 当前main文件 | Blob SHA | 已实现行为 | 明确未实现/限制 |
+|---|---|---|---|
+| `apps/web/app/explore/page.tsx` | `25c29335192951736180412dad75dee636d5b606` | 读取topic并调用readProductionRelationSummary；仅识别from=home的来源标签/returnKey | 无完整TypedRef/Revision/Focus/ReturnAnchor恢复 |
+| `apps/web/app/explore/ExploreWorkbench.tsx` | `08dac38544e65c6cd3d39d6bb0b9ad2ac49421ed` | 问答、会话创建、关系/时间/空间/故事展示、Insight图请求、Adapter V2注册 | model仅内存；提问仅更新ObservationState；无完整Candidate接受/拒绝、Trail/Branch服务端事件与恢复 |
+| `apps/web/app/explore/ExplorePresentation.tsx` | `d4c1c038dab828e8652f98ae50cd613edfef5e05` | 有舞台与辅助域显示状态、ESC关闭、焦点返回 | Narrative默认OPEN；固定左/中/右三域；与R4单舞台优先不一致 |
+| `apps/web/app/explore/ExploreSpatialPanel.tsx` | `50b5ff8e79a948e87df7735fb3931af10a8293c3` | loading/login_required/service_unavailable/no_spatial_claims/claims_present_unverified及今貌影像诚实呈现 | 无几何验证/地图投影；不得把现有组件当作历史地图实现 |
+| `apps/web/lib/exploration-model.ts` | `7859b3ebdc016570254b87f4c4c6b8e44aac764b` | 纯内存Session/Focus/Candidate/Transition/Branch/Observation/EvidenceContext模型；幂等/版本冲突纯函数 | 无IO/持久化；未形成服务端事件调用；刷新丢失；transition.committed恒false |
+| `apps/web/lib/read-model-bridge.ts` | `1243e3f470ae554ac763a814b4bc83e4e3f30ee3` | 只读G5 visual_stage关系/实体/故事/时间/冲突/未决问题/今貌影像摘要 | 当前摘要包含字符串实体/关系，不等于完整TypedRef@Revision/Claim/Evidence上下文 |
+| `apps/web/app/api/explore/sessions/route.ts` | `ab46bbd67dcfcf750a37abbbdba7eb7e8b89e89a` | 登录后创建Owner私有会话，保存intent/origin_snapshot/owner_user_id | 未创建完整Focus/Trail/Branch/状态快照 |
+| `apps/web/app/api/explore/sessions/[id]/route.ts` | `fbf79069fea09b8675d87985e451256dc0238b4c` | Owner-only GET基本字段、PATCH title/archived；显式Owner检查 | GET未返回完整state/focus/candidates/trail/branches/evidence；RLS仍无策略 |
+| `apps/web/app/api/explore/sessions/[id]/query/route.ts` | `37b88bfd99fb4034b1d21d6234920f1adc7081e6` | Owner-only路由调用runResearch(question) | 不传入连续Focus/Trail/来源修订上下文，不持久化回答/候选/事件 |
+| `apps/web/app/api/explore/sessions/[id]/insight-views/route.ts` | `4943cd3f57e2b6bfb30a13480c248926409cb130` | Owner-only调用generateInsightView(question) | 关系边未绑定稳定Evidence/Source ID且未验证端点归属；PDW03-H13未关闭前不得作为正式历史关系图PASS |
+| `apps/web/app/api/explore/sessions/[id]/return/route.ts` | `825ddb37c4eb4e0a62a93285ac70dd96973e36eb` | 读取origin_snapshot中的work_id返回WATCH来源 | 仅识别WATCH型work_id；不支持HOME卡片/轨道精确恢复 |
+| `apps/web/app/api/explore/spatial/route.ts` | `19124b16f255e4f94f9e213fd6173afc74f8c378` | 登录后读取topic范围空间证据和G5摘要，private no-store | 不从文字生成坐标；无经验证几何/投影时不渲染历史地图 |
+| `apps/web/lib/guard.ts` | `d97bb1ff003c0cce2c334b7183ba7d9479678d9d` | 资源路由登录+Owner检查 | 路由守卫不能替代数据库RLS/GRANT |
+| `apps/web/lib/ownership.ts` | `0c6645b473ff2281bd07820ea1c0450dd9c8dffb` | explore_sessions Owner字段检查 | Operator例外须Grant；不能仅凭isOperator放行EXP私有会话 |
+
+**目标API合同（沿用§13.2—13.3，不创建平行API）**
+
+- 保留POST `/api/explore/sessions`、GET `/api/explore/sessions/{sessionId}`、PATCH同路径、POST `/api/explore/sessions/{sessionId}/query`、POST `/api/explore/sessions/{sessionId}/insight-views`、GET `/api/explore/spatial`。
+- 按B3 §13.3已有合同补齐GET会话完整state：stateVersion、status、focus、candidates、activeBranch、trail、branches、observationState、evidenceContext及returnAnchor。
+- 使用唯一POST `/api/explore/sessions/{sessionId}/events`承载状态命令；不得为每个按钮创建同义API。请求至少含eventType/eventId/idempotencyKey/expectedVersion/payload；Actor由服务端Session派生。
+- 事件响应必须返回真实新stateVersion、完整状态摘要、event receipt、可恢复引用；失败返回统一错误码。HTTP 200不等于业务成功。
+- `query`调用必须使用已核验Session及当前Focus/Intent/必要来源引用；研究回答不能直接改变Focus或Trail。Agent提出候选与用户采纳是两个独立动作。
+- `insight-views`若要表达历史关系，必须完成PDW03-H13证据回链：每条边有稳定端点TypedRef、谓词、Claim/Source/Evidence引用、版本和归属校验；否则只可标注为非正式候选/示意，不得作为历史知识关系。
+- Demo API不得调用Live接口；Demo状态由DemoSessionRepository管理。Live状态由服务端事件/状态Repository管理，使用§13.4候选Schema及对应Owner-only RLS/GRANT；Schema/RLS未获授权和真实测试前保持HOLD。
+- 所有恢复和读取重新核验Actor、Owner、对象Revision、SourceVersion、rights、qualification和撤权状态。客户端ContextEnvelope、ReturnAnchor、sessionStorage均不是权限凭证。
+
+### 11.4.8 全局MoHen与EXP双组件协作契约
+
+- EXP舞台承担对象观察、Focus变化、Surface表达、候选选择、路径/分支和证据回查；MoHen承担全局视野、用户意图理解、证据解释、发现候选、跨工作面最小情境协作。
+- EXP不得创建本地第二Agent、第二聊天记录或独立Runtime；“问墨痕”只将合法对象引用/问题交给PDW-00唯一MohenHost。
+- 继承PDW-00呈现/交互/任务三个独立状态轴：面板展开/收起不等于任务开始/停止；静音只抑制主动提示，不屏蔽用户主动询问和必要安全状态。
+- EXP Adapter必须提供V2接口：getContext、getAllowedActions、getReturnAnchor、subscribeTaskState。getContext只传当前工作面、合法Focus/Session TypedRefs、用户明确意图、purpose/scope引用和ReturnAnchor；不得传完整私聊历史、原件字节或客户端声称的角色/权限。
+- 当前EXP Adapter的getAllowedActions返回空数组、subscribeTaskState为空实现，是Live Runtime未接线的真实状态。保持QUIET/诚实HOLD；不得用静态消息、模拟TaskReceipt、Prompt或组件注册伪造Live协作。
+- MoHen候选须说明“为什么此方向值得探索”、证据/认识状态和边界；用户明确确认后才可调用舞台命令。高风险/有副作用动作按PDW-00逐项确认。
+- Demo使用STC-01 DemoMohenAdapter与DemoSession；所有消息/候选/任务/Receipt持续标记simulated；退出Demo清理，不访问/api/**/Supabase/Storage/Provider。Live待P1-02/Owner与专业授权门。
+
+### 11.4.9 证据、空间、时间、关系、比较与当代联系
+
+- 所有Surface由当前Focus和用户意图驱动，不固定为四个Tab。至少覆盖PDW-03 EXP-S01—S06：Relationship、Time、Spatial、Compare、PresentConnection、UnknownGap。
+- 关系Surface只显示有谓词/范围/Claim/Evidence引用的历史知识关系；用户导航关系与历史关系分开。关系图无稳定Evidence/Source ID或端点归属未核验时不得标为正式历史关系。
+- TimeSurface必须显示时间点/区间/精度/来源和空档；不确定年代不得使用均匀刻度伪装精确。
+- SpatialSurface区分精确/近似/历史图/文字描述/未知；只有具备经验证geometry、precision、source、rights和空间适用性时才可落点或绘制历史地图。当前H-18仍PARTIAL/BLOCKED_REAL_DATA，空间几何验证和地图投影未实现；无依据时保留未知与安全说明。
+- 今貌照片只描述当代现场，不得作为历史图像、历史几何或历史功能关系证据。
+- CompareSurface由用户明确选择比较对象/维度/时间口径；两侧独立引用来源，不暗示因果或不可比对象的可比性。
+- PresentConnectionSurface为可选表达：把历史认识连接到今天的地方、旅行、城市、饮食、出行或日常问题；当代联系必须有独立来源或明确标为观察视角，不成为固定结尾。
+- UnknownGapSurface允许无图、留白、冲突并列、缺证说明和可继续方向；不得为视觉完整补造关系/路线/位置/人物结局。
+- S1/S2/S3按现行证据/资格合同原义使用，必须与LIVE/DEMO/MOCK/PREVIEW数据模式、G5资格和运行状态分开。S1/S2/S3标签本身不授予Live展示资格；Demo Fixture不等于G5 PASS；Live只读G5合格数据。不得重定义S1/S2/S3或用它们替代Gate/rights。
+
+### 11.4.10 跨工作面交接与返回锚点
+
+**HOME→EXP（C-01，STC-02本批负责）**
+
+- 进入EXP必须传递：perspectiveKey、cardId、typed objectRef@revision、sourceRefs、evidenceRefs、主题/策展问题、用户明确选择方向、原始问题及ReturnAnchor。
+- ReturnAnchor至少能恢复原HOME视角、卡片ID、横向轨道/分组位置、选中状态和必要观察状态；不能只保存topic字符串或仅回首页顶部。
+- 目标端重新核验对象/Revision、来源资格和权限；失效时显示明确HOLD/重新选择，不静默切换到相似对象。
+- 当前page.tsx仅接收topic/from/return，当前return API仅识别work_id；C-01生产恢复尚未实现，必须按STC-02补齐。
+
+**EXP↔WATCH（C-03，STC-05负责）**
+
+- 本批只冻结兼容接口，不施工WATCH端能力。未来从WATCH进入EXP须传精确WorkRevision、chapterRef/播放时码、合法对象/来源引用和WATCH ReturnAnchor；返回时重验PublishedPointer、Revision、rights/qualification。
+- C-03仍归STC-05；不得为完成EXP自身能力而提前修改WATCH或创建第二进度/作品真源。
+
+**EXP→Studio / EXP→Personal Space**
+
+- 只允许用户明确发起；传递最小已确认问题、对象/Revision、Claim/Source/Evidence引用、用户明确保存的认识及未决问题。
+- 不自动创建Project/正式作品，不自动写入个人兴趣/收藏/札记，不传递完整私聊历史、所有浏览轨迹或未授权媒资。目标工作面重新鉴权；相应Live能力按STC-03/04及专业授权门执行。
+
+### 11.4.11 加载、空状态、异常、退出与响应式状态合同
+
+每个EXP组件必须区分并可验收：loading、ready、empty、error、hold、not-connected、stale/revalidation-required；不得把权限拒绝、无数据、服务未接线和请求失败统一显示为“暂无内容”。
+
+| 情境 | 必须显示/保留 | 允许退路/恢复 |
+|---|---|---|
+| 新会话/无入口焦点 | NEW；可预览入口焦点/来源，不创建无意义空会话 | 用户开始、补充问题或返回来源 |
+| G5无合格内容 | LIVE EMPTY；不注入Demo数据 | 手动问题、其他合法来源或返回 |
+| Demo有Fixture | 固定演示标识；对象/引用均为demo: | 完整模拟、重置或退出Demo |
+| 正在读取/提交Focus | 正在核对依据；保持旧Focus/证据一致 | 成功提交后切换；失败保持旧焦点并显示原因 |
+| Agent/Runtime不可用 | NOT_CONNECTED/HOLD；舞台与合法证据继续可用 | 手动观察、查看证据、改问或稍后重试 |
+| 无候选/证据不足 | UNKNOWN/缺口；保留原始问题和Focus | 缩小问题、查看替代来源、停留当前焦点 |
+| 来源冲突 | 并列展示不同说法、各自来源和时空范围 | 查看依据、缩小问题或保留争议 |
+| 权限/资格/权利撤销 | 阻断受限材料/动作；说明可公开的原因 | 重新核验、改用合法来源或返回 |
+| 网络中断/保存失败 | 当前视图可保留；不得显示已保存/已提交 | 重试、允许范围内导出或返回 |
+| Session过期/Revision更新 | 标记需要重新核验；不把旧缓存冒充有效知识 | 用户确认重新验证、另开会话或返回 |
+| 返回来源 | 恢复ReturnAnchor；会话可PAUSED | 用户可恢复同一会话或明确END_SESSION |
+
+桌面/平板/手机及窄屏遵循PDW-03 §14.8；所有辅助面板关闭后必须回到触发入口并保留Focus/路径；Escape关闭可关闭面板；关键状态用适当aria-live；减少动态效果时不损失主要交互。
+
+### 11.4.12 EXP基线—当前工程差距与施工要求矩阵
+
+下表状态是基于起始main HEAD `1cf695b02dcc62b080115e01eafa4573b19b9f8e`的静态源码/合同核验，不是浏览器或生产运行PASS。
+
+| 体验基线/用户感知 | 当前工程事实与证据 | 差距判定/性质 | 工程落点与必须施工要求 | 验收证据 |
+|---|---|---|---|---|
+| 单一对象驱动主舞台 | ExplorePresentation为左Narrative/中Stage/右Evidence，Narrative默认OPEN；ExploreWorkbench固定四视图checkbox | 部分实现；纯UI/组件装配 | 原地改造ExplorePresentation/ExploreWorkbench；单舞台优先、辅助域按需打开，按Focus动态装配Surface | 桌面/平板/手机DOM与几何；无固定三栏/四Tab |
+| 当前Focus和对象聚焦 | page.tsx只接topic；Workbench无服务端Focus读取；summary实体为字符串 | 部分实现；数据契约 | 接入TypedRef@Revision、FocusHeader、Focus变化及来源锚点 | 对象身份稳定；点击对象改变Focus且证据同步 |
+| 对象热点/局部展开 | R4有对象卡、SVG热点/局部目标；当前主要是关系图节点和文本实体列表 | 部分实现；前端交互 | 根据可用对象/媒介实现对象/局部可访问焦点入口；无geometry不得绘制历史精确位置 | 键盘/触控可达；节点身份和证据可回查 |
+| 动态Surface | 当前关系/时间/空间/故事以checkbox多域呈现 | 部分实现；UI/交互 | 按用户意图/对象/证据动态选择一个主要Surface；Compare/PresentConnection/UnknownGap按需出现 | 12类元素×10类意图规格抽测；不固定四Tab |
+| Discovery Cues | R4原型有固定金泽候选；生产无通用候选服务 | 未实现；Agent/前端候选 | Demo实现版本化确定性候选；Live候选服务待授权Runtime/G5；候选理由、证据和失效条件齐备 | 0—3候选；接受/拒绝/暂缓；拒绝不改Focus |
+| Trail/Branch/Back/Root | 内存model类型有transitions/branches；生产UI/服务端事件链缺失 | 部分实现；状态/事件 | 实现服务端事件API合同和Demo本地事件；区分历史路径与知识关系；不删除历史 | 分支/回退/前进/根焦点及幂等/409测试 |
+| ObservationState | model支持内存ObservationUpdated；无持久化，布局状态与观察未完整区分 | 部分实现；状态 | 临时观察与Trail隔离；Demo刷新按合同恢复；Live只按获批Observation bookmark合同 | 缩放/布局/证据开合不增加Trail |
+| Evidence随Focus同步 | 当前evidence列表/insight graph依问题生成，非统一Focus EvidenceContext | 部分实现；数据契约 | 绑定Focus/Claim/SourceVersion/Evidence/rights/qualification；焦点提交与证据投影一致 | Focus切换时旧证据不残留；撤权/版本失效负测 |
+| 空间/历史地图 | API-018和SpatialPanel可读空间主张并诚实显示缺口；无几何验证/投影 | 部分实现；真实数据/专业证据HOLD | 保留真实空间证据读路径；只有合法geometry/precision/source/rights时绘图；H-18高级能力保持HOLD | 无geometry不落点；未知/近似/历史图/精确状态区分 |
+| 时间/比较/当代联系/未知 | 有时间投影、冲突和未决问题摘要；无完整Compare/PresentConnection动态Surface | 部分实现；前端/知识契约 | 按PDW-03 S02/S04/S05/S06实现按需表达；独立来源、时间口径和可比性说明 | 同时代/跨地域对照、不可比、当代独立来源、UNKNOWN用例 |
+| 会话创建/暂停/恢复 | POST创建Owner会话；GET仅基本字段；无完整Focus/Trail/Branch恢复 | 部分实现；数据/API | 沿用explore_sessions和§13.4事件/快照候选；补齐完整状态读取/恢复；Live写入须RLS/GRANT授权和真实测试 | 刷新/离开/恢复同一Session/Focus/Branch；过期重核 |
+| Query/Insight链路 | query调用runResearch(question)，insight-views调用generateInsightView(question) | 部分实现；Agent/证据 | Query纳入已核验Focus/Trail最小上下文；H-13证据回链未关闭前图边不得标正式历史关系 | 来源/证据稳定ID、端点归属和跨Owner负测 |
+| MoHen协作 | EXP Adapter V2已注册但allowedActions为空、subscribeTaskState为空；STC-01 Host Live保持HOLD | Demo可用/Live未接线；Agent授权HOLD | 复用唯一MohenHost；Demo用DemoMohenAdapter；Live仅在P1-02/Owner授权后接Runtime/Receipt | Demo零Live网络；Live真实事件/Receipt未授权前NOT_CONNECTED |
+| HOME返回/C-01 | topic/from/return及return API work_id存在；无cardId/cursor/轨道恢复 | 部分实现；跨面接口 | STC-02传typed objectRef@revision、source/evidence refs和ReturnAnchor；目标端重新核验 | HOME→EXP→HOME恢复原卡片/视角/轨道位置 |
+| WATCH/Studio/Personal连接 | return API只支持work_id；PDW03定义其他交接但生产端点未完整 | 未实现/外部批次 | 只冻结C-03等兼容接口；C-03归STC-05、Studio归STC-03、Personal归STC-04，不提前施工 | 只在对应批次授权后验收端到端 |
+| 空/错误/响应式/无障碍 | 空态/空间异常有局部处理；整体Focus恢复、错误分类和多视口未完整验证 | 部分实现/NOT_VERIFIED | 补齐loading/empty/error/hold/not-connected/stale；按PDW-03 §14.8实现视口/焦点/键盘 | 320—1440视口、键盘、ESC、Reduced Motion、焦点恢复 |
+
+**差距总体判断：** 当前EXP不是从零开始：关系/时间/空间只读摘要、会话创建/Owner检查、研究问答、局部证据表达、内存状态纯函数和STC-01统一Host基础均存在。但R4核心体验（对象驱动单舞台、动态Focus/Surface、用户确认候选、Trail/Branch服务端生命周期、证据随Focus同步、来源返回锚点）尚未形成完整生产闭环。当前X-01—X-04及C-01仍按§14原状态登记为PARTIAL；本表不擅自提升Mapping状态。
+
+### 11.4.13 STC-02施工范围、授权边界与EXP验收矩阵
+
+**本批可施工范围（须Owner明确启动STC-02后）**
+
+- EXP舞台/视觉/组件装配与交互改造；可在Demo模式完整实现对象聚焦、候选提出/接受/拒绝、分支、回退、观察、证据抽屉、暂停/恢复、退出与返回。
+- EXP Demo Fixture：对象/Claim/Source/Evidence/Relation/Time/Space/Compare/PresentConnection/UnknownGap的版本化统一Fixture；所有引用相互一致，使用demo:命名空间，持续显示模拟标记。
+- HOME→EXP C-01交接：完整TypedRef、Revision、source/evidence refs和ReturnAnchor；目标端重新鉴权。
+- 复用read_model/G5、现有Explore API、ExperienceEngine、explore_sessions和STC-01唯一MohenHost；不得创建第二真源/第二Agent。
+- 可新增/补齐类型、前端状态适配、Demo Repository/事件处理和测试；不得将Demo实现冒充Live。
+
+**条件性Live/HOLD**
+
+- EXP完整Session/Focus/Candidate/Transition/Trail/Branch/EvidenceContext持久化：仅按§13.4目标合同和R6对象模型提出最小实现；生产Schema/Migration未获专项授权前不执行。
+- explore_sessions当前RLS开启但无行策略；必须在生产写入前按P1-01逐表完成RLS/GRANT、Owner隔离、匿名拒绝、跨Owner拒绝和合法Owner通过测试。路由isOwnedBy不能替代RLS。
+- 真实Candidate服务、Agent探索导演、Mohen TaskReceipt/Runtime事件接线受P1-02/Owner授权门约束；未授权时保持QUIET/NOT_CONNECTED。
+- H-18空间高级能力继续PARTIAL/BLOCKED_REAL_DATA；无真实主张/几何/来源/空间适用证据时不画历史地图。
+- H-13关系图证据回链未关闭前，insight-views不能作为正式历史知识关系输出。
+- 生产部署、Vercel配置、Storage、付费模型、生产数据库和权限修改均不由本节授权。
+
+**EXP Demo准出验收**
+
+| 验收ID | 用户操作/场景 | 预期体验与工程证据 |
+|---|---|---|
+| EXP-D01 | 从HOME选定对象进入EXP | 当前Focus正确，来源/对象Revision可回查，ReturnAnchor完整 |
+| EXP-D02 | 直接提出问题/对象聚焦 | 创建或恢复Session；保留原始问题；不自动选定候选 |
+| EXP-D03 | 同一对象切换不同意图 | 返回不同的合理候选/Surface；每条说明理由与证据边界 |
+| EXP-D04 | 接受候选 | 只有确认后Focus变化并追加Transition/Trail；证据同步 |
+| EXP-D05 | 拒绝/暂缓候选 | Focus/Trail不变，候选状态更新，不自动换方向 |
+| EXP-D06 | 新开分支/切换分支 | 分叉点、各分支Focus和路径独立保留 |
+| EXP-D07 | 上一步/前进一步/回到根 | 路径语义正确，不删除历史，不混入知识关系图 |
+| EXP-D08 | 缩放/平移/局部/面板/布局操作 | ObservationState变化，不增加Trail，不清空Focus |
+| EXP-D09 | 打开/关闭EvidenceDrawer | 当前Claim/SourceVersion/Evidence/未知/权利与Focus一致；关闭后状态保留 |
+| EXP-D10 | 时间/空间/比较/当代联系/未知 | 时间精度、空间精度、独立来源、不可比和UNKNOWN如实表达 |
+| EXP-D11 | 刷新/离开/恢复/返回HOME | DemoSession、Focus、Branch、Trail和原卡片锚点恢复；退出Demo清理 |
+| EXP-D12 | Agent不可用/无候选/证据冲突/权限拒绝/版本冲突 | 显示准确状态和退路，不伪造成功、不清空旧焦点 |
+| EXP-D13 | 墨痕提出方向、用户拒绝/采纳 | Demo全程simulated；拒绝不推进；采纳需明确用户动作 |
+| EXP-D14 | 键盘/触屏/Reduced Motion/320—1440px | 可访问名称、焦点进出、ESC关闭、单舞台布局、安全区正确 |
+| EXP-D15 | Demo网络隔离 | 进入Demo后无/api/**/Supabase/Storage/LLM/Provider调用；无Live DB写入 |
+
+**EXP Live准出条件**
+
+真实Live通过必须另有：真实G5合格对象/证据引用；完整Session事件/快照持久化；Owner-only RLS/GRANT和双账户负向测试；对象Revision/来源版本/rights/qualification重新核验；真实Agent Runtime/TaskReceipt（如获授权）；H-13/H-18各自证据门；真实HTTP/浏览器及跨面回归。Demo PASS、组件存在、API返回200或正确显示HOLD均不得替代Live PASS。
+
+**本节不改变批次责任：** EXP与HOME自身能力及C-01仍归PLAN V1.56 §7.2 STC-02；C-03归STC-05；EXP→Studio归STC-03；EXP→Personal归STC-04。40项Mapping ID、STC-00—STC-06编号、R-01—R-13及准入/准出门槛均保持不变。
+
+
 ### 11.5 Studio｜五阶段创作舞台
 
 **强制布局**
@@ -2779,3 +3088,9 @@ H-17/H-18等补充工程事项继续保留原编号，不计入40项Mapping。
 - V1.4：原阶段B施工图；保留历史Mapping和原批次验收记录。
 - V1.5：补充PDW屏幕级施工合同、Demo/Mock/Preview合同、API/Schema/RLS/GRANT/Agent Runtime/跨面技术合同、40项Mapping最终符合性矩阵、技术完整性审查和本地开发平台统一交接书。
 - 本版本未修改PDW原型、MHKA架构、生产代码、数据库、Storage或部署配置。
+
+
+# V1.7版本记录
+
+- V1.6：补全HOME施工依据A—F六项（§11.3.1—§11.3.7）；HOME代码实现和体验验收仍未开始。
+- V1.7：在唯一B3图册原路径定点补全EXP施工图（§11.4.1—§11.4.13）；依据R4、PDW-03、PDW-00和当前main源码，明确EXP体验、组件、对象/事件/状态/API/持久化、MoHen协作、证据边界、交接、差距和验收。未修改生产代码、API、Schema、RLS/GRANT、Agent Runtime、部署或PDW签收成果；不授权STC-02施工。
