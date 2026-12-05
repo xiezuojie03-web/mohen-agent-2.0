@@ -71,11 +71,25 @@ test.describe("STC-01 global shell", () => {
   test("desktop workface docks MoHen side-by-side with width adjustment (A)", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/explore");
+    // 记录打开前舞台宽度，用于断言「并列让位」真的收缩了舞台（视觉几何，非仅属性存在）。
+    const mainBefore = await page.evaluate(() => document.querySelector(".mo-shell-main")?.getBoundingClientRect().width ?? 0);
     const seal = page.getByRole("button", { name: "唤起全局墨痕" });
     await seal.click();
     // EXP 为并列工作面：桌面端默认并列协作，工作舞台收缩让位。
     await expect(page.locator("body[data-mohen-docked='true']")).toHaveCount(1);
     await expect(page.locator(".mohen-host--docked")).toHaveCount(1);
+    // 视觉几何：面板固定右侧、宽度≈384px，工作舞台实际收缩≈384px。
+    const geo = await page.evaluate(() => {
+      const host = document.querySelector(".mohen-host--docked");
+      const main = document.querySelector(".mo-shell-main");
+      if (!host || !main) return null;
+      const hr = host.getBoundingClientRect();
+      return { vw: window.innerWidth, hostRight: hr.right, hostWidth: hr.width, mainWidth: main.getBoundingClientRect().width };
+    });
+    expect(geo).not.toBeNull();
+    expect(geo!.vw - geo!.hostRight).toBeLessThanOrEqual(1); // 面板右缘贴视口右缘
+    expect(Math.abs(geo!.hostWidth - 384)).toBeLessThanOrEqual(2); // 面板宽度=默认384px
+    expect(Math.abs(mainBefore - geo!.mainWidth - 384)).toBeLessThanOrEqual(4); // 舞台让位≈384px
     // R4 面板宽度调节：320—520px。
     const slider = page.locator("#mohenDockWidth");
     await expect(slider).toBeVisible();
