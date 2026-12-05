@@ -2649,3 +2649,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **未解决问题：** E-07（MAB M1 isolated HTTP红灯）维持移交维护批次，本次部署不改变其状态；STC-02待Owner批次授权。
 - **边界遵守：** 未改数据库/Migration/RLS/GRANT/Storage/Vercel配置/付费模型；未开始STC-02；未触碰.vercel/本地凭据文件；未新建分支/PR。
 - **提交回执（推送后回写，2026-12-05）：** 本回执与CURRENT同步提交 `2fecf900` 并推送main fast-forward成功（`439e7d80..2fecf900`，推送前重核origin/main=`439e7d80`无并发写入）；推送后CI回读：ci.yml run 2717（47498615437 @ 2fecf900）SUCCESS（1m23s）。生产验证脚本/截图存本地`test-results/prod-verify/`（gitignored，未提交）。
+
+---
+
+## MAB-STC-01-R-01｜STC-01-R定点整改与独立复验回执（2026-12-05）
+
+- **决策ID：** Owner 2026-12-05《STC-01-R｜定点整改与独立复验》正式授权；本次为STC-01首次审计五项问题（A–E）的定点修复+独立复验，不重新施工STC-01、不重研PDW、不重规划阶段C。
+- **起止HEAD：** 起始HEAD `509f5f065a9ce3bd03d2e4493b902cc6016a41fb`（=main，工作区干净，fetch后与origin/main 0/0）；代码提交 `ce2ea3f2`（9文件 +389/−36）、测试提交 `533689ab`（6文件 +393/−1，新增host-state.test.ts）；本回执所在文档提交见文末回写行。
+- **读取来源（章节已核）：** 五份固定入口完整读取；B3 V1.5 §11.2（桌面并列/移动抽屉）、§13.6（确定性模拟时序）；PDW-06 R4（docked/floating切换与`--agent-dock-width`宽度调节）；MOHEN_PRODUCT_EXPERIENCE_CONTRACT；STC-01原始报告V1.0与本次审计五项缺陷（任务书§3.1 A–E）。
+- **实际变更（五项逐项）：** A 并列布局（host-state新增`computeMohenVisibleState`/`isDockedSurface`；host-context新增presentation/dockWidth/isWide与body同步effect、openPanel默认并列；MohenHost并列↔浮动切换+320–520px滑杆；five-ui.css并列让位+移动端隐藏切换）；B 刷新恢复（DemoMohenAdapter.restore()先clearTimers再resumeTimers按状态/步进重排）；C 重复与竞争（createTask清理旧计时器+单调taskId；advanceTo校验taskId防旧回调推进新任务）；D 网络隔离补强（WebSocket/EventSource/sendBeacon拦截；`isDemoBlockedWebSocketUrl`按host放行同主机HMR）；E Live OPEN与身份校验（visibleState open优先；readDemoSession actor白名单+mohenTask结构校验；Banner/Entry可选链兜底）。**API/Schema/RLS/GRANT/Storage/Vercel/部署/付费模型/认证/真实Provider：零变更，无第二套Host/Runtime。**
+- **测试与自检：** typecheck 7/7 PASS；静态守卫 `continuation.mjs verify --profile static` PASS（mhka-route、dev-skill-layout）；`pnpm --filter @mohen/web build` PASS；mohen单测5文件49/49 PASS（新增20项）；`pnpm test:unit` 974/960+20 PASS、4项非本批失败（mab-m5-formal-chain-wiring 2=DB数据依赖、shl-materials 1=外网、k7-five-themes 1=外网偶发超时）；e2e stc01-global-shell 9/9、stc01-demo-mohen 5/5 全PASS（新增4项：并列×3、刷新恢复×1）。独立复验（子代理）A–E全部「已修复」、无越界、3项非阻断观察（可见报告§11）。
+- **判定：** STC-01-R整改有效，五项缺陷消除；STC-01仍为 PASS_WITH_LIVE_HOLDS，不因本整改自动等同STC-01正式通过（正式准出仍受Live段E-04/P1-02与Owner UX签收STC-06约束）。
+- **HOLD/DEFER及边界：** E-04/P1-02 Live段继续HOLD；E-01—E-03/E-05—E-08、D-01—D-06按STC-00报告§6继承；生产DB零写入的行数前后对照NOT_VERIFIED（无只读DB授权，以代码+网络隔离证据作为可获得证据）；非本范围观察项（Demo活跃session全量刷新的hydration告警、host-state反向依赖、taskId模块级序号、messages元素校验粒度）记录不处理。
+- **下一步：** STC-02｜HOME/EXP自身能力及C-01（PLAN V1.55 §7.2 STC-02合同）；须Owner对STC-02批次明确授权后开工。
+- **提交回执（推送后回写，2026-12-05）：** 待推送后回写。

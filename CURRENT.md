@@ -2,13 +2,14 @@
 
 更新时间：2026-12-05（UTC+8）
 STC-01代码/测试/文档提交：SHA见progress.md最新回执（MAB-STC-01-V15-01）
+STC-01-R定点整改与独立复验：代码ce2ea3f2、测试533689ab、文档见progress.md最新回执（MAB-STC-01-R-01）；报告tasks/results/MAB/墨痕_STC-01-R_定点整改与独立复验报告_20261205_V1.0.md
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.55
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
 B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.5）
 当前生产代码基线：439e7d80（STC-01代码已推送main并部署生产 https://mohen-agent-2-0.vercel.app；部署ID dpl_EqaxM5833F97LPLWr7tidvqdRtPe，2026-12-05）
-当前活动任务：MAB Stage C｜STC-01全局体验底座、唯一MoHen Host与Demo运行底座 — 已判定 PASS（STC-01_PASS_WITH_LIVE_HOLDS）；报告：tasks/results/MAB/墨痕_STC-01_全局体验底座唯一MoHenHost与Demo运行底座交付报告_20261205_V1.0.md；下一任务STC-02（HOME/EXP自身能力及C-01，须Owner逐批授权）。
+当前活动任务：MAB Stage C｜STC-01全局体验底座、唯一MoHen Host与Demo运行底座 — 已判定 PASS（STC-01_PASS_WITH_LIVE_HOLDS）；报告：tasks/results/MAB/墨痕_STC-01_全局体验底座唯一MoHenHost与Demo运行底座交付报告_20261205_V1.0.md；STC-01-R定点整改与独立复验已完成（五项缺陷A–E消除，报告见上）；下一任务STC-02（HOME/EXP自身能力及C-01，须Owner逐批授权）。
 
 ## 1. 当前授权与状态
 
@@ -74,7 +75,7 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 
 ## 5. 当前断点与下一步
 
-STC-01已准出（2026-12-05，MAB-STC-01-V15-01，STC-01_PASS_WITH_LIVE_HOLDS）。核验HEAD见progress.md回执；2026-12-05生产部署完成（439e7d80，部署ID dpl_EqaxM5833F97LPLWr7tidvqdRtPe），生产HTTP与浏览器级验证通过（16/16）；Owner在线体验与最终UX签收仍属STC-06。
+STC-01-R定点整改与独立复验完成（2026-12-05，MAB-STC-01-R-01）：五项审计缺陷（A 并列布局 / B 刷新恢复 / C 重复与计时器竞争 / D 网络隔离补强 / E Live OPEN 与身份校验）全部消除；typecheck 7/7、静态守卫 PASS、build PASS、mohen 单测 49/49、e2e 14/14。核验HEAD见progress.md回执（代码 ce2ea3f2、测试 533689ab、文档后续提交）。STC-01 仍为 PASS_WITH_LIVE_HOLDS，本次不自动等同于 STC-01 正式通过——正式准出仍受 Live 段（E-04/P1-02）与 Owner UX 签收（STC-06）约束。生产 DB 零写入的行数前后对照标记 NOT_VERIFIED（无只读 DB 授权）。
 
 - 下一任务：STC-02｜HOME知识世界与EXP对象驱动探索（PLAN V1.55 §7.2 STC-02合同；Mapping G-02、H-01、H-02、X-01—X-04、C-01）。须Owner对STC-02批次明确授权后开工。
 - Owner决策项（D-01—D-06）未获批前：不修改生产数据库/Schema/RLS/GRANT、不动Storage/Vercel配置、不部署、不调用未授权付费模型。
