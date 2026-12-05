@@ -2719,10 +2719,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **独立技术审查：** PASS（文档施工深度）。七个HOME补充章节齐备；27项Fixture表逐项计数27/27且顺序与V1.8.3 allOrder一致；R4/PDW-01 V0.3/PDW-00/STC-01路径及Blob SHA明确；PDW-01 §15.8与后续§23—§27自动漫游冲突已按最终裁决消解；当前代码落点和缺口可直接定位；C-01归STC-02、C-02归STC-05边界明确；Demo与Live、Live G5、Runtime及数据库/权限授权门没有混淆。
 - **测试与证据：** 仅执行GitHub文档读取/回读、章节/表格结构核对、Fixture 27项计数及跨文件版本指针核对；未执行生产代码测试/构建/部署，因为本任务无代码变更。浏览器级HOME体验验收尚未执行，不得宣称HOME实现PASS。
 - **最终文件：**
-  - B3 V1.6：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，最终Blob SHA 4d023fdda9cb6631578c75e96de645f8495c1ff1。
-  - PLAN V1.56：tasks/implementation/MAB/PLAN.md，最终Blob SHA e798abe8d24142b0d36c05522ac773142a65fbeb。
+  - B3 V1.6：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，最终Blob SHA 02c834076dc49fbdf3a49298dd59e5a5c7ebd418（补入当前main六个HOME相关文件Blob SHA，并将§13.4—§13.5明确为HOLD/授权边界）。
+  - PLAN V1.56：tasks/implementation/MAB/PLAN.md，最终Blob SHA e640c01e516a6324b5a96d60401b8f401ec81460（STC-02读取路线扩展至B3 §13.1—§13.9，§13.4—§13.5仅核对HOLD/授权边界）。
   - AUTHORITY_INDEX：最终Blob SHA fdee2ae9dfaef44e560f38df3f6baf201046ce99（含MAB-STC-V16-01当前计划权威登记）。
   - AGENTS：Blob SHA 0ead53f0aaf3dd15d1bc2e07d362b6a5a3a4c1cc。
   - CURRENT：Blob SHA 36b2129cc1af481b3a354af888e669762635b4d2。
-- **GitHub main提交：** B3文档提交8cb965e2、7d344f7d、28683934、96d43e81；PLAN ccce05d1及37cb1a41（修正Stage C当前准入状态并保留STC-00实际输入历史）；AUTHORITY_INDEX b9bc0298（首轮登记）及a69d1834（补登记MAB-STC-V16-01）；AGENTS 79a5e6d1；CURRENT 877e3d38；本回执提交见文末推送后回写行。上述均为文档变更，无生产代码/API/数据库/Schema/RLS/GRANT/Storage/Vercel/部署改动。
+- **GitHub main提交：** B3文档提交8cb965e2、7d344f7d、28683934、96d43e81及80941520（固定HOME源码Blob并明确Live HOLD读取边界）；PLAN ccce05d1、37cb1a41（修正Stage C当前准入状态并保留STC-00实际输入历史）及d7966245（补全STC-02技术合同读取范围）；AUTHORITY_INDEX b9bc0298（首轮登记）及a69d1834（补登记MAB-STC-V16-01）；AGENTS 79a5e6d1；CURRENT 877e3d38；本回执提交见文末推送后回写行。上述均为文档变更，无生产代码/API/数据库/Schema/RLS/GRANT/Storage/Vercel/部署改动。
 - **结论与下一步：** HOME_BLUEPRINT_DOCS_COMPLETE / INDEPENDENT_TECHNICAL_REVIEW_PASS / STC-02_NOT_STARTED。STC-02仍须按CURRENT/PLAN取得明确批次启动授权；G5 Live数据和真实MoHen Runtime保持原HOLD。不得将本次施工图完成误报为HOME代码实现或用户体验验收通过。
