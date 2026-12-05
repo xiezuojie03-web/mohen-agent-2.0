@@ -2812,3 +2812,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
   - **施工图文档质量：PASS（独立技术审查）。** 达到本地开发平台按B3 §11.5.1/§11.6.1最小读取路线即可直接执行Studio/Admin Demo/UI及已授权服务重组，无需重新研究PDW设计；Live/DB/权限/Runtime仍按专业授权门HOLD。
 - **状态分层：** Studio/Admin施工图文档质量PASS；Studio/Admin生产代码实现NOT_STARTED；Studio/Admin产品体验验收NOT_STARTED；STC-03代码施工授权不由本任务产生，按PLAN与Owner正式批次授权为准。
 - **测试/CI：** 本轮只进行GitHub源码/文档读取、静态结构与跨文件指针核验；没有生产代码变更，没有运行代码构建/浏览器/DB测试。文档提交CI状态以后续main commit status为准；未获得成功状态前不得标CI_PASS。
+
+- **独立复核后的权威指针校准：** B3 §11.5.1—§11.5.10及§11.6.1—§11.6.12层级已统一为三级标题；删除重复的WorkRevision请求字段说明，保留与当前Route一致的单一合同。PLAN V1.57历史更新记录恢复指向B3 V1.7；PLAN V1.58当前输入指向B3 V1.8。AUTHORITY_INDEX新增记录已放回§2稳定决策表，§13标记为历史，§14作为当前V1.8/V1.58指针；§6 Stage C输入路线已更新为当前版本。CURRENT中HOME/EXP施工图指针和STC-02状态已纠正，明确Owner报告本地启动但完成/验收未验证。
+- **最终文档Blob SHA：** B3 V1.8 75a11a6e69177bda4deaa1b30192806fbce792dc；PLAN V1.58 923f94ad9391b7cc4853009d1b1ed48b024fa616；AUTHORITY_INDEX c3fc6c2d7b34940469cfeadd982362454859b565（本轮最后一次索引指针校准后）；AGENTS d53420ef57f764b4d41f8a1af6174ddacccb8e56；CURRENT 371346cc537781ec59f3d4ca2cc57851d064d227（本轮最后一次状态校准后）。
+- **main文档提交序列：** B3 d111919e → 3fa0ca73；PLAN 752986be → 48e39d98；AUTHORITY_INDEX 4299739a → 2c8b8d37 → 64548f63（索引结构/Stage C读取路线及SHA指针校准）；AGENTS 2e1c06cd；CURRENT fd0004fd → e06c1ac3 → 99142af2；progress本回执提交见本条记录所在main commit。
