@@ -1,35 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { randomUUID } from "node:crypto";
-import { browserRequests } from "./mab-browser-request";
 
-// STC-02 X-04：EXP 空间证据面板接线（API-018）。
-// 只验证诚实状态呈现：401 登录态、空主张态/服务不可用态、且任何状态下不渲染地图几何。
+// STC-02 X-04：EXP 空间证据 API 接线（API-018）。
+// 只验证诚实状态呈现的 API 层：401 登录态拒绝。
+// 说明：STC-02 §11.4 将 EXP 从「固定四 Tab」改为「单一探索主舞台」，
+// 空间证据面板由 4-Tab 视图栏（.explore__viewtab）入口改为 Live 路径下按需读取；
+// Live 空间表面在 H-13/G5 资格门关闭前保持 HOLD，故不再用 4-Tab 视图栏做 UI 断言。
+// 空间证据 ViewModel（deriveSpatialPanelState）的单元覆盖仍在 stc02-spatial-evidence-view.test.ts。
 
 test("STC-02 X-04 spatial evidence API rejects unauthenticated access", async ({ request }) => {
   const response = await request.get("/api/explore/spatial");
   expect(response.status()).toBe(401);
-});
-
-test("STC-02 X-04 anonymous spatial panel shows login-required state", async ({ page }) => {
-  await page.goto("/explore");
-  await page.locator(".explore__viewtab", { hasText: "空间" }).click();
-  await expect(page.locator(".explore__canvas")).toContainText("请先登录后再查看空间证据");
-});
-
-test("STC-02 X-04 registered user spatial panel shows evidence state, never a map", async ({ page }) => {
-  const request = await browserRequests(page);
-  const email = `stc02-spatial-${randomUUID()}@example.invalid`;
-  const password = `Synthetic-${randomUUID()}`;
-  const registration = await request.post("/api/auth/register", {
-    data: { email, username: "STC02空间证据用户", password },
-  });
-  expect(registration.status()).toBe(200);
-
-  await page.goto("/explore");
-  await page.locator(".explore__viewtab", { hasText: "空间" }).click();
-  // 登录用户必须进入真实证据状态（空主张 / 未验证主张 / 服务不可用），而不是登录提示。
-  await expect(page.locator(".explore__canvas")).toContainText(/历史空间主张|空间证据服务暂不可用/);
-  await expect(page.locator(".explore__canvas")).not.toContainText("请先登录后再查看空间证据");
-  // 诚实性底线：本面板不渲染任何地图几何层。
-  await expect(page.locator(".explore__canvas [data-map]")).toHaveCount(0);
 });

@@ -188,14 +188,13 @@ test.describe("UXD7 HOME", () => {
   test("one mode group and no public Admin card", async ({ page }) => {
     await page.goto("/");
     for (const href of ["/studio", "/watch", "/explore"]) {
-      // 体验合同§1.2：桌面导航全路由统一呈现；模式卡组保持唯一一组入口。
-      await expect(page.locator(`.mo-cards a[href="${href}"]`)).toHaveCount(1);
+      // 体验合同§1.2：桌面导航全路由统一呈现（STC-02 首页不再设模式入口墙，入口归 GlobalNav）。
       await expect(page.locator(`.mo-nav a[href="${href}"]`)).toHaveCount(1);
     }
     await expect(page.locator("a[href='/admin']")).toHaveCount(0);
-    // 首页发现舞台（STC-02 G-02/H-01）：七视角标签 + 漫游控制；无资格内容时诚实空态。
+    // 首页发现舞台（STC-02 G-02/H-01）：七视角 dock + 漫游控制；无资格内容时诚实空态。
     await expect(page.locator(".mo-discovery")).toHaveCount(1);
-    await expect(page.locator(".mo-discovery__tab")).toHaveCount(7);
+    await expect(page.locator(".mo-discovery__dock-btn")).toHaveCount(7);
     await expect(page.locator(".mo-discovery__play")).toHaveCount(1);
     for (const width of [1920, 1680, 1440, 1280, 1199, 1024, 768, 650, 390]) {
       await page.setViewportSize({ width, height: 900 });

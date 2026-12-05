@@ -56,7 +56,7 @@ test("J2 R-04 HOME→WATCH typed entry selects exact work and returns home via a
   await expect(back).toHaveAttribute("href", "/");
   await back.click();
   await expect(page.locator(".mo-discovery")).toHaveCount(1);
-  await expect(page.locator(".mo-discovery__tab[aria-selected='true']")).toBeVisible();
+  await expect(page.locator(".mo-discovery__dock-btn[aria-pressed='true']")).toBeVisible();
 });
 
 test("J2 R-04/R-08 withdrawn entry fails closed and the gallery stays usable", async ({ page }) => {
@@ -111,16 +111,11 @@ test("J4 R-06/R-07 Studio→Admin chain shows five stages, eight workspaces and 
   await expect(page.locator(".admin__publish-chain-note")).toContainText("发布成功不等于端到端验证通过");
 });
 
-test("J5 R-10 EXP journey: anonymous honest state, session stage and no forged context", async ({ page }) => {
+test("J5 R-10 EXP journey: anonymous honest state and no forged context", async ({ page }) => {
+  // STC-02 §11.4：EXP 改为单一探索主舞台，空间证据表面由 4-Tab 视图栏改为 Live 路径按需读取（HOLD）。
   await page.goto("/explore");
-  await page.locator(".explore__viewtab", { hasText: "空间" }).click();
-  await expect(page.locator(".explore__canvas")).toContainText("请先登录后再查看空间证据");
   await expect(page.locator(".explore__origin")).toHaveCount(0);
-  await registerBrowserSession(page, "stc06-j5");
-  await page.goto("/explore");
-  await page.locator(".explore__viewtab", { hasText: "空间" }).click();
-  await expect(page.locator(".explore__canvas")).not.toContainText("请先登录后再查看空间证据");
-  await expect(page.locator(".explore__origin")).toHaveCount(0);
+  await expect(page.locator(".explore")).toContainText(/暂无已发布成果|探索真实知识库/);
 });
 
 test("J6 R-09/R-11 personal space and WATCH personal gap stay honest under one session", async ({ page }) => {

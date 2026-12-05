@@ -31,5 +31,5 @@ test("返回锚点往返：EXP 返回后首页恢复原视角标签", async ({ p
   await expect(origin).toContainText("来自首页「艺术与人物」视角");
   await origin.locator("a.explore__origin-back").click();
   await expect(page.locator(".mo-discovery")).toHaveCount(1);
-  await expect(page.locator(".mo-discovery__tab[aria-selected='true']")).toHaveText("艺术与人物");
+  await expect(page.locator(".mo-discovery__dock-btn[aria-pressed='true']")).toHaveText("艺术与人物");
 });

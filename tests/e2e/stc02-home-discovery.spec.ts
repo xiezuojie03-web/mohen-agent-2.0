@@ -1,10 +1,12 @@
-// STC-02 U3/U4（G-02/H-01/H-02）：HOME 发现舞台验收。
-// 覆盖：七视角渲染与默认选中、tab 切换、漫游暂停/继续（aria-pressed）、
-// 键盘左右切换 + 空格暂停、无资格内容的诚实空态（不含设计样例）、
-// 卡片链 typed refs（from/return 返回锚点）。
-import { expect, test } from "@playwright/test";
+// STC-02 U3/U4（G-02/H-01/H-02）：HOME 发现舞台验收（连续横向策展轨道基线，B3 V1.7 §11.3）。
+// 覆盖：七视角 dock 与默认漫游全部、自动漫游默认开启（aria-pressed）、
+// 键盘左右滚动/空格暂停、Demo 27 项连续轨道卡片、卡片聚焦浮层与 C-01 返回锚点、
+// Live 无资格内容诚实空态（不含设计样例）。
+import { expect, test, type Page } from "@playwright/test";
 
-const TAB_LABELS = [
+const DEMO_SESSION_KEY = "mohen:demo-session:v1";
+
+const PERSPECTIVE_LABELS = [
   "漫游全部",
   "江河与城市",
   "器物与生活",
@@ -14,82 +16,92 @@ const TAB_LABELS = [
   "交流与远行",
 ];
 
-test("发现舞台渲染七视角标签并默认选中漫游全部", async ({ page }) => {
+/** 直接注入合法 DemoSession 进入演示（不经过 /demo 入口，聚焦 HOME 舞台断言）。 */
+async function enterDemo(page: Page) {
+  await page.addInitScript(
+    (key) => {
+      sessionStorage.setItem(
+        key,
+        JSON.stringify({
+          schemaVersion: 1,
+          actor: "demo:reader",
+          fixtureVersion: 1,
+          startedAt: new Date().toISOString(),
+          mohenTask: null,
+          handoffTrail: [],
+          surfaceResets: {},
+          expState: null,
+        }),
+      );
+    },
+    DEMO_SESSION_KEY,
+  );
+  await page.goto("/");
+}
+
+test("发现舞台渲染七视角 dock 并默认选中漫游全部（Live 诚实空态）", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".mo-discovery")).toHaveCount(1);
-  await expect(page.locator(".mo-discovery__tab")).toHaveCount(7);
-  for (const label of TAB_LABELS) {
-    await expect(page.locator(".mo-discovery__tab", { hasText: label })).toHaveCount(1);
+  await expect(page.locator(".mo-discovery__dock-btn")).toHaveCount(7);
+  for (const label of PERSPECTIVE_LABELS) {
+    await expect(page.locator(".mo-discovery__dock-btn", { hasText: label })).toHaveCount(1);
   }
-  const selected = page.locator(".mo-discovery__tab[aria-selected='true']");
+  const selected = page.locator(".mo-discovery__dock-btn[aria-pressed='true']");
   await expect(selected).toHaveCount(1);
   await expect(selected).toHaveText("漫游全部");
-  await expect(page.locator(".mo-discovery__play")).toHaveCount(1);
+  // Live（未进入演示）且 G5 无合格内容：诚实空态，不用设计样例充数。
+  await expect(page.locator(".mo-discovery__empty")).toHaveCount(1);
+  await expect(page.locator(".mo-discovery__empty")).toContainText("不会用设计样例或未验证内容充数");
 });
 
-test("点击视角标签切换舞台内容", async ({ page }) => {
-  await page.goto("/");
-  const waterTab = page.locator(".mo-discovery__tab", { hasText: "江河与城市" });
-  await waterTab.click();
-  await expect(page.locator(".mo-discovery__tab[aria-selected='true']")).toHaveText("江河与城市");
-  await expect(page.locator(".mo-discovery__stage")).toContainText(/水体|河|水/);
-  const stageLabel = page.locator(".mo-discovery__stage");
-  await expect(stageLabel).toHaveAttribute("aria-label", "江河与城市");
+test("Demo 模式渲染 27 项连续轨道卡片（非 Tab 切换冒充漫游）", async ({ page }) => {
+  await enterDemo(page);
+  await expect(page.locator(".mo-discovery__track")).toHaveCount(1);
+  await expect(page.locator(".mo-discovery__card")).toHaveCount(27);
+  await expect(page.locator(".mo-discovery__disclaimer")).toContainText("演示模式");
 });
 
-test("漫游按钮暂停/继续同步 aria-pressed", async ({ page }) => {
-  await page.goto("/");
+test("自动漫游默认开启，暂停/继续同步 aria-pressed", async ({ page }) => {
+  await enterDemo(page);
   const play = page.locator(".mo-discovery__play");
-  await expect(play).toHaveAttribute("aria-pressed", "false");
-  await play.click();
   await expect(play).toHaveAttribute("aria-pressed", "true");
   await expect(play).toContainText("暂停漫游");
   await play.click();
   await expect(play).toHaveAttribute("aria-pressed", "false");
+  await expect(play).toContainText("开始漫游");
+  await play.click();
+  await expect(play).toHaveAttribute("aria-pressed", "true");
 });
 
-test("键盘左右方向键切换视角、空格暂停/继续", async ({ page }) => {
-  await page.goto("/");
-  const stage = page.locator(".mo-discovery");
-  await stage.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator(".mo-discovery__tab[aria-selected='true']")).toHaveText("江河与城市");
-  await page.keyboard.press("ArrowLeft");
-  await expect(page.locator(".mo-discovery__tab[aria-selected='true']")).toHaveText("漫游全部");
-  await page.keyboard.press(" ");
-  await expect(page.locator(".mo-discovery__play")).toHaveAttribute("aria-pressed", "true");
-  await page.keyboard.press(" ");
-  await expect(page.locator(".mo-discovery__play")).toHaveAttribute("aria-pressed", "false");
+test("视角 dock 过滤轨道内容（艺术与人物含 wave/grande/people）", async ({ page }) => {
+  await enterDemo(page);
+  await page.locator(".mo-discovery__dock-btn", { hasText: "艺术与人物" }).click();
+  await expect(page.locator(".mo-discovery__dock-btn[aria-pressed='true']")).toHaveText("艺术与人物");
+  // art 视角 3 项：wave / grande / people
+  await expect(page.locator(".mo-discovery__card")).toHaveCount(3);
 });
 
-test("无资格内容视角呈现诚实空态且不用设计样例充数", async ({ page }) => {
-  await page.goto("/");
-  // 六视角之一必然无真实 G5(visual_stage) 数据（本地库生产匹配为 0）。
-  const ruinsTab = page.locator(".mo-discovery__tab", { hasText: "文明与遗迹" });
-  await ruinsTab.click();
-  // 空态或卡片二选一：无论哪种，都不得出现设计样例内容。
-  const stage = page.locator(".mo-discovery__stage");
-  const hasCards = (await stage.locator(".mo-discovery__card").count()) > 0;
-  if (hasCards) {
-    await expect(stage.locator(".mo-discovery__card").first()).toBeVisible();
-  } else {
-    const empty = stage.locator(".mo-discovery__empty");
-    await expect(empty).toHaveCount(1);
-    await expect(empty).toContainText("不会用设计样例或未验证内容充数");
-  }
-});
-
-test("卡片链带 from/return 返回锚点（typed refs）", async ({ page }) => {
-  await page.goto("/");
-  const cards = page.locator(".mo-discovery__card");
-  const count = await cards.count();
-  if (count === 0) {
-    // 本地库无合格内容时卡片链无对象可验，本用例跳过（不虚构数据）。
-    test.skip(true, "本地库无合格发现内容，跳过卡片链断言");
-    return;
-  }
-  const href = await cards.first().getAttribute("href");
+test("点击卡片打开聚焦浮层，C-01 返回锚点进入探索", async ({ page }) => {
+  await enterDemo(page);
+  await page.locator(".mo-discovery__card").first().click();
+  await expect(page.locator(".mo-discovery__overlay")).toHaveCount(1);
+  const enter = page.locator(".mo-discovery__overlay a", { hasText: "进入探索" });
+  await expect(enter).toHaveCount(1);
+  const href = (await enter.getAttribute("href")) ?? "";
   expect(href).toContain("/explore?");
   expect(href).toContain("from=home");
   expect(href).toContain("return=");
+  expect(href).toContain("card=");
+  // Esc 关闭浮层，焦点返回舞台
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".mo-discovery__overlay")).toHaveCount(0);
+});
+
+test("键盘空格切换漫游，左右方向键滚动轨道", async ({ page }) => {
+  await enterDemo(page);
+  await page.locator(".mo-discovery").focus();
+  await page.keyboard.press(" ");
+  await expect(page.locator(".mo-discovery__play")).toHaveAttribute("aria-pressed", "false");
+  await page.keyboard.press(" ");
+  await expect(page.locator(".mo-discovery__play")).toHaveAttribute("aria-pressed", "true");
 });

@@ -39,17 +39,10 @@ test.describe("Studio 创作交互", () => {
 });
 
 test.describe("EXP 探索交互", () => {
-  test("四视图切换（关系/时间/空间/故事）", async ({ page }) => {
+  // STC-02 §11.4：EXP 由「固定四 Tab」改为「单一探索主舞台」；四 Tab 视图栏已移除。
+  test("EXP 未进入演示时呈现诚实空态（单一主舞台，无四 Tab 视图栏）", async ({ page }) => {
     await page.goto("/explore");
-    const cases: Array<[string, string]> = [
-      ["关系", "关系视图"],
-      ["时间", "时间视图"],
-      ["空间", "空间视图"],
-      ["故事", "故事视图"],
-    ];
-    for (const [label, heading] of cases) {
-      await page.locator(".explore__viewtab", { hasText: label }).click();
-      await expect(page.locator(".explore__canvas h3")).toHaveText(heading);
-    }
+    await expect(page.locator(".explore__viewtab")).toHaveCount(0);
+    await expect(page.locator(".explore")).toContainText(/暂无已发布成果|探索真实知识库/);
   });
 });
