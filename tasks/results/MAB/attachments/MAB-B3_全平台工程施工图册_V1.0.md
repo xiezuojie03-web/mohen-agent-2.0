@@ -476,7 +476,7 @@ Creator / authenticated Session
 ### S-01｜U0—U4五阶段与双组件呈现
 
 - **Mapping/分类：** S-01；`UI_ONLY + REPLACE`，仅替换Studio现有四阶段UI组织。
-- **当前证据：** E-03/E-04；StudioWorkbench当前四阶段。
+- **当前证据（V1.8按当前main复核）：** StudioWorkbench已有五阶段标签及U Gate派生状态，但主DOM仍是chat/research/work三栏；五阶段导航不是五个可切换舞台。详见§11.5.1、§11.5.2、§11.5.9。
 - **目标行为：** 五阶段为委托、研究、认识、创作、交付；U0—U4分别是委托确认、研究充分性、认识/方向确认、作品版本确认、交付授权。全局墨痕 + Studio研究/创作舞台双组件。
 - **施工处理：** REPLACE阶段导航/呈现和阶段映射；KEEP现有Workbench与服务入口；不改生产阶段和后端业务流程。
 - **状态与回退：** 每个U门须明确待用户确认、已确认、拒绝/返回、因依赖HOLD；不得将页面进入视为用户确认。重新打开项目需从服务端状态重建。
@@ -531,9 +531,9 @@ Creator / authenticated Session
 ### A-01｜八工作区、四队列导航组织
 
 - **Mapping/分类：** A-01；`UI_ONLY + REPLACE`，仅替换九入口导航组织。
-- **当前证据：** E-10/E-11；当前九项NAV_ITEMS。
+- **当前证据（V1.8按当前main复核）：** AdminWorkbench已使用ADMIN_WORKSPACES呈现八工作区，LEGACY_ADMIN_ENTRIES保留九项历史入口映射；四队列配置存在但只有独立Reviewer作品审核路径部分接入。详见§11.6.1、§11.6.6、§11.6.11。
 - **目标行为：** 八工作区/四类主队列作为签收信息架构；六条治理路径按PDW-04合同组织。
-- **施工处理：** REPLACE AdminWorkbench导航呈现；KEEP已有业务API、Operator入口和分散治理服务。映射不明确的旧入口不能静默删除，先挂到对应工作区或保留兼容入口直到调用/数据影响核验。
+- **施工处理：** KEEP已存在的八工作区导航；REPLACE/补全各区内容、四队列首屏、任务详情和治理交互；KEEP已有业务API、Operator入口和分散治理服务。九项旧入口按legacy映射归位，不能静默删除其业务功能。
 - **验收：** 八工作区/四队列均有可追溯对象；旧入口功能不丢失；无重复治理真源；角色不匹配时服务端拒绝。
 
 ### A-02｜GovernanceTask、QualityReport、ImpactAssessment与Audit索引
@@ -2441,6 +2441,414 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 - Agent可预检、汇总和提出建议；不能伪造Reviewer结论或代替Owner决策。
 - 当前AdminWorkbench.tsx的四队列配置中，独立审核路径接入现有业务接口，其余队列仍有静态/HOLD呈现；不能认定四队列真实闭环已完成。
 
+
+### 11.5.1 Studio施工输入权威、最小读取路线与基线身份
+
+**唯一体验基线：**
+- R4整合HTML：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html；当前main Blob SHA 0102249b419409ee6696347db81ce9527b0e9435。Studio实际核对对象为DOM中的studioWorkspace、其R4专属CSS（.p2-wrap、.p2-journey、.p2-stage-root、drawer/modal）、五个阶段渲染入口p2VisualBrief/p2VisualResearch/p2VisualInsight/p2VisualCreate/p2VisualDelivery及其交互脚本。
+- PDW-02正式入口：tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md；Blob SHA d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7；正式关闭状态CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。必须读取§11.5、§12、§13.1—§13.7、§25—§28、§31.1—§31.7。
+- PDW-02唯一签收原型：tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-02_Studio_V0.2.html；Blob SHA 3034b6964a0c03da6c737ab2dbff96793e5a963a。它是Studio专项交付源；R4是全平台最终屏幕基线，两者不构成并列全平台原型。
+- PDW-00：tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md；Blob SHA 07b72d3ec958c2b569450212c8c51a65f88c142d；读取§9.2、§10.5、§10.16.2—§10.16.4、§10.17.2，确认唯一全局MohenHost、ContextEnvelope、三条状态轴、异常与响应式规则。
+- 专业工程合同：本册§3.4 S-01—S-04、M5-03；§12；§13.3—§13.9；MHKA-03—05；specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md；specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md；specs/API_TOOL_CONTRACT.md；specs/data-production/PERSISTENCE_BINDING_CONTRACT.md；specs/SECURITY_ACCESS_CONTRACT.md；specs/AGENT_CONTRACT.md及现有D/L/G、Runner、Registry、CAS、身份权限合同。
+- 最小读取纪律：执行方不重读PDW-02过程讨论，不重新开展设计研究；仅读取上述正式章节、R4对应DOM/CSS/脚本、下列当前main代码文件及其直接调用的API/Repository。若技术实现与签收体验冲突，先按本施工图落实最小适配；不得自行改变已签收视觉/交互意图。
+
+**当前main代码事实基线（本轮从main重新读取）：**
+
+| 工程对象 | 当前路径 | Blob SHA | 当前事实/施工用途 |
+|---|---|---|---|
+| 页面入口 | apps/web/app/studio/page.tsx | 4cb36fc1f8cfa9b3e30ef12ae37b3ebb1fbb5530 | 服务端Session门；未登录重定向/login |
+| 主工作台 | apps/web/app/studio/StudioWorkbench.tsx | 73472f96a4d615cee6e2af8fda0aa22f538b8757 | 真实项目/研究/导演方案/作品API调用；旧三栏主体仍在 |
+| Studio样式 | apps/web/app/studio.css | 1aa125d077fcea8898838bd8208f5bdd3d39ed0f | 旧三栏布局及断点；不是R4中心舞台布局 |
+| 五阶段状态映射 | apps/web/lib/studio-ugates.ts | 86f9b9709f3544b2c50cffea7bda7f13ccefb025 | 已有五阶段标签及U Gate派生状态；不是R4五个独立舞台 |
+| 全局Host | apps/web/app/components/MohenHost.tsx | 4fde330ff8eb32e6c121fb9decd0c9ca6ec23112 | 全局唯一Host UI |
+| Host上下文 | apps/web/app/lib/mohen/host-context.tsx | e3c92600380d88d9287a028ea6f2ce9835f914f5 | DemoSession、DemoMohenAdapter、网络隔离与Live诚实HOLD |
+| Adapter合同 | apps/web/app/lib/mohen/adapter-contract.ts | ce44489c8cf898854dec5f3aa50a9ffb6a21dd31 | 工作面适配器注册/通知/类型合同 |
+| 研究任务创建 | apps/web/app/api/studio/research-tasks/route.ts | fef5d6a7835350a032de768989f085c375d804a5 | Session派生Actor、Project作用域、幂等键及任务创建 |
+| 研究状态 | apps/web/app/api/studio/research-tasks/[id]/status/route.ts | 1f46a2efbd5b45e49bdc5ab61ef4ff535824a545 | Owner/Operator作用域读取真实任务状态 |
+| D链生产请求 | apps/web/app/api/studio/research-tasks/[id]/production/route.ts | 783af0f67e5e2221696ad69a6dc1cc3ff16f78db | 已完成研究任务后进入受控生产；不是G资格通过 |
+| 研究恢复 | apps/web/app/api/studio/research-tasks/[id]/resume/route.ts | 888a91a9211c00ef780db2b4dc89206d20c937a9 | HOLD任务恢复边界及预算/Checkpoint检查 |
+| DirectorPlan创建/选择 | apps/web/app/api/studio/director-plans/route.ts；.../[id]/select/route.ts | 0068479978294530389c254bfa7271abdef87f35；02551f77467466d0ee0797e1e4d0f7fbd8115f09 | 既有导演方案与选择入口；项目/Delegation绑定需继续保留 |
+| WorkRevision提交 | apps/web/app/api/studio/works/[id]/revisions/route.ts | 2d52f4f321306aba0dc551bb84f5ecc8c5f84a31 | 现有commitWorkRevision及expected_revision_no CAS入口 |
+| 作品创建/提交 | apps/web/app/api/works/route.ts；apps/web/app/api/works/[id]/submit/route.ts | 6364147ef414231bd208b61d64705dc02efd290c；09b70e8d4bc0418a1f58e5a6133f4b96125ac3d0 | 既有publication Work真源及精确revision提交入口 |
+| 发布/资格真源 | apps/web/lib/publication.ts；apps/web/lib/formal-publication-chain.ts；apps/web/lib/gate-review.ts | 08e0085fdc72b1ba24cef38426ccf9e6e5210666；4962b42216ca79705d8a575953745875937ab527；287b7a3a363892150454408e225d6b4a51103859 | 必须复用；不创建第二WorkRevision/PublishedPointer/Gate |
+| Host Adapter当前实现 | StudioWorkbench.tsx注册studio adapter | 同上 | 当前仅传Project typedRef/returnAnchor；getAllowedActions为空、subscribeTaskState为空函数 |
+
+上表SHA是本轮核验起始main的实体证据；后续执行施工时必须重新读取main并更新SHA，不得把本表当作未来提交后的固定SHA。
+
+### 11.5.2 Studio的R4屏幕结构与组件装配合同
+
+**页面结构必须按R4组织：**
+
+1. 全局父壳：沿用唯一GlobalNav、GlobalFooter及唯一MohenHost；Studio不得另建全局导航、第二Host或独立常驻Agent。
+2. Studio头部：显示当前Project/作品身份、项目切换入口、研究资料/知识资产抽屉入口，以及必要的WATCH/Personal Space交接入口。项目切换必须切换完整Project上下文，不能只改标题。
+3. 五阶段导航：委托、研究、认识、创作、交付；每项是可操作阶段入口，具有当前阶段、已完成、待决策、HOLD等状态语义。不得仅呈现不可点击的进度状态。
+4. 中心StageCanvas：同一主舞台按当前阶段切换内容，不保留“对话/研究资料/创作生产”三栏作为默认主体。阶段切换不清空当前Project/Root/WorkRevision。
+5. 阶段决策条：只显示当前阶段最关键的待用户决定、必要证据/风险和下一动作；详细清单按需展开，不把技术日志、Prompt或D/L/G流水线搬到主舞台。
+6. ProjectMaterialDrawer：按需承载sources、evidence、assets、plans、研究事件和版本历史；桌面侧滑，手机全屏；关闭后焦点返回触发控件。
+7. 全局MoHen：桌面宽视口允许工作舞台与Host并列；窄视口/手机使用浮层或抽屉，不挤压中心舞台。工作面“向墨痕询问当前情境”只唤起全局Host，不创建本地聊天区。
+8. 全局弹窗/Toast：所有不可逆提交、交付授权和退出/恢复操作必须显示对象、版本、影响、权限和确认结果；Toast只反馈真实操作结果，不以本地状态提前报成功。
+
+**组件职责固定：**
+
+| 组件 | 输入 | 输出/行为 | 禁止 |
+|---|---|---|---|
+| StudioProjectContext | 服务端Session、project_id、owner_user_id、lifecycle_status、research_scope | 当前Project及切换后重载/重置派生数据 | 以客户端owner_id授权；跨项目残留旧状态 |
+| StudioJourneyTabs | 五阶段、当前阶段、U0—U4状态 | 阶段切换、键盘/触屏导航 | 把D/L/G当成阶段 |
+| StageCanvas | 当前阶段、精确对象引用、状态 | 仅显示该阶段主任务和核心产物 | 将所有阶段堆成滚动长页 |
+| ProjectMaterialDrawer | Source/Asset/Plan/Revision typed refs | 查看来源、证据、13类资产、导演方案及历史版本 | 混淆通用资产、DirectorPlan、WorkRevision、MediaCandidate |
+| ResearchTimeline | ResearchTask/Event/Receipt | 显示有意义的研究进展、状态、风险和原因 | 将前端动画当成持久事件 |
+| ClaimEvidenceTrace | Claim/Source/ReadUnit/AssetRevision/locator/rights | 主张与证据双向回查 | 只显示无版本的来源名称 |
+| AssetTypeShelf | 13类资产对象 | 区分10类通用资产与DirectorPlan、WorkRevision、MediaSelection专属真源 | 将13类都写进一个通用saveRevision |
+| DirectorPlanPanel | plan_id、project_id、delegation_id、root_task_ref、research_snapshot_hash、source_refs | A/B方案比较、选择、保留未选方案 | 无Project/Root/研究快照绑定的方案 |
+| WorkRevisionEditor | work_id、revision_id、revision_no、content.beats | 编辑、保存、版本比较、以新Revision恢复 | 原地覆盖历史正文；静默last-write-wins |
+| DeliveryPreflight | 精确WorkRevision、SubmissionSnapshot、rights/qualification状态 | 逐项显示PASS/HOLD及原因、返回补齐路径 | 由前端解除Gate/HOLD |
+| GlobalMohenHost | 合法ContextEnvelope、Host状态、用户明确动作 | 唯一全局协作入口、确认/拒绝/任务/结果呈现 | Studio局部第二Agent |
+
+### 11.5.3 五阶段与U0—U4人工决策关口状态合同
+
+五阶段是用户创作旅程；U0—U4是Creator人工决策点；D00—D05、L0—L5、G0—G5是幕后专业生产/资格链。三者不得合并或互相代替。
+
+| 阶段 | 进入条件与主舞台必须看到 | 用户决策 | 正式产物/退出条件 | 合法回退 |
+|---|---|---|---|---|
+| 委托 | 当前问题、对象/时空范围、成果形式、材料/权利边界、验收标准、Project身份 | U0：确认/修改委托；未清晰则待澄清 | 已确认Project Brief/委托摘要后方可启动正式研究 | 修改委托；不进入研究 |
+| 研究 | ResearchTask状态、事件时间线、来源版本/原件状态、主张—证据覆盖、矛盾/缺口、权利/费用风险 | U1：继续扩展、补材料、暂停/停止，或接受当前证据边界进入认识 | 研究发现、证据关系、未知/争议与权利边界；不是“资料全部读完” | 继续研究、补证、暂停/停止；不得伪造完成 |
+| 认识 | 核心主张、事实/证据/推断边界、时间/空间/关系/比较结构、备选解释、A/B DirectorPlan | U2：确认/修改核心认识与叙事方向，或退回研究补证 | 已确认的认识摘要与精确DirectorPlan/研究快照引用 | 返回研究补证或比较其他方向；保留未选方案 |
+| 创作 | 作品结构、当前焦点段落、引用锚点、媒资权利提示、当前WorkRevision及版本差异 | U3：接受/拒绝修改建议、编辑、保存新版本、比较或恢复 | 新的不可变WorkRevision；版本确认不等于交付/发布 | 返回认识调整方向或研究补证；恢复必须生成新Revision |
+| 交付 | 精确WorkRevision、SubmissionSnapshot、引用/媒资用途权利、资格矩阵、PASS/HOLD原因、后续审核主体 | U4：确认精确版本和用途范围并授权提交，或返回补齐 | 精确revision提交后形成SubmissionSnapshot/真实回执；Admin、Reviewer、Gate、Operator仍独立执行 | 返回创作/研究；任何必要项HOLD/UNKNOWN时禁用提交授权 |
+
+**状态与事件规则：**
+- 阶段状态至少区分NOT_STARTED、IN_PROGRESS、WAITING_USER、READY_FOR_CONFIRMATION、CONFIRMED、HOLD、BLOCKED、COMPLETED、RETURNED；这些是体验投影，不得覆盖ResearchTask、D/L/G、Gate、WorkRevision等真源状态。
+- 每个U门必须有触发条件、待确认对象、用户确认/拒绝/返回动作、状态变化、持久化证据和失败恢复方式。页面进入、Agent建议、阶段导航点击均不构成确认。
+- U1用户接受当前证据边界不等于来源资格/权利PASS；U2选择方向不等于事实被证明；U3版本确认不等于交付；U4授权提交不等于Admin审核、Reviewer/Gate通过或发布。
+- 回退不得删除旧事件、旧Plan或旧Revision；必须指明受影响的Claim、Source、Plan或WorkRevision并生成新的可追溯状态。
+- 所有阶段的拒绝、未知、超时、版本冲突和授权撤回均须有明确状态，不得把失败/未知响应显示为成功。
+
+### 11.5.4 Studio数据对象、身份、版本与真实API契约
+
+**唯一真源与对象绑定：**
+- Project：project_id、owner_user_id、project_title、research_scope、lifecycle_status；Owner由服务端Session派生。Project访问先走现有Owner/ACL路径；完整Membership未被证明前不得自行创建Membership Schema。
+- ResearchTask/Event/StudyAssetReceipt：复用public.research_tasks、research_events、study_asset_receipts；研究任务必须绑定同一Owner/Project/Root。PDW-02正式样例中Project关系通过checkpoint.studio.project_id绑定，不得凭空假设research_tasks存在project_id列。
+- Delegation/ExecutionControl/Event/Receipt：复用studio.delegations、studio.execution_controls、studio.execution_control_events、studio.execution_receipts；Provider Receipt不得另建。
+- DirectorPlan：复用public.director_plans及现有服务，绑定plan_id、project_id、delegation_id、root_task_ref、research_snapshot_hash、research_source_refs。
+- AssetHead/Revision/Link/UseEvent：复用studio资产Registry和既有来源/证据/权利合同；通用资产与DirectorPlan、WorkRevision、MediaSelection专属对象分开。
+- Work/WorkRevision：publication.works和publication.work_revisions是作品与正式正文真源；studio.work_revisions仅按既有合同作为Studio封套/关联，不得成为第二正文真源。Revision不可变，版本写入必须走现有CAS。
+- SubmissionSnapshot、ReviewerDecision、OwnerReleaseConfirmation、Gate资格、PublishedPointer是不同对象/不同责任主体；不得用单一status合并。PublishedPointer仍是正式发布真源。
+
+**当前main接口事实及施工要求：**
+- 当前存在并继续复用：GET/POST/PATCH /api/studio/projects；GET /api/studio/tasks；POST /api/studio/research-tasks；GET /api/studio/research-tasks/{id}/status；POST /api/studio/research-tasks/{id}/production、/resume；来源选择/获取、附件、媒资候选、dispatch-authorizations；POST /api/studio/director-plans及/{id}/select、/panels；POST /api/works；POST /api/studio/works/{workId}/revisions；POST /api/works/{workId}/submit。
+- 当前POST /api/works请求接受title、content、可选creation_id及必需project_id；owner由服务端Session派生。当前POST /api/studio/works/{workId}/revisions接受plan_id、可选expected_revision_no和rights_acknowledged，调用commitWorkRevision执行现有版本CAS；它不是接收任意content/reason/idempotencyKey的通用Revision写接口。当前POST /api/works/{workId}/submit以revision_id指定精确修订。施工方不得按未实现字段调用现有Route；若需扩展请求/幂等合同，先按API_TOOL与M5合同形成兼容变更，不在本任务直接改API。
+- 页面显示的所有成功、版本、状态、Receipt必须来自Route/Repository实际返回；HTTP 200不自动等于业务成功。409版本冲突须保留用户草稿并提示重新读取当前版本。
+- 当前已有部分真实服务，不代表所有恢复、历史正文读取、版本diff、媒资正式选择、U门持久化均完整；按§11.5.9矩阵逐项施工。
+
+### 11.5.5 Studio Demo Fixture与Live边界
+
+**Demo：**
+- Studio Demo必须使用明确dataMode=DEMO的Fixture/Repository与DemoSession；每个Fixture对象有稳定demo ID、类型、项目归属、revision、来源/证据引用和可重置种子。
+- Demo至少提供两个相互独立的Project；切换项目时，ResearchTask/Event、Source、Evidence、13类资产、DirectorPlan、Work、WorkRevision、交付分支全部切换，不得跨项目串用。
+- Demo的保存、diff、restore、U0—U4确认/拒绝、任务暂停/恢复、队列演示只能更新DemoSession；不得写入Supabase或调用Live API。
+- STC-01的Demo网络守卫必须保持开启。当前StudioWorkbench在挂载时直接fetch /api/studio/projects、/api/studio/tasks及其他Live接口，尚无完整Demo分流；不能通过关闭网络守卫或伪造HTTP成功来“修复”Demo。必须增加明确数据模式分派：DEMO走本地Fixture/Repository，LIVE走现有服务端API。
+- Demo对象不得复用真实UUID作为身份；界面持续标识“模拟/DEMO”，Demo Receipt/Task状态必须带simulated标记。
+
+**Live：**
+- Live只读写当前登录用户真实授权的Project/Task/Asset/WorkRevision；任何无数据、权限不足、未接线、服务异常分别显示EMPTY/FORBIDDEN/NOT_CONNECTED/ERROR/HOLD，不回退填充Demo。
+- Live对象引用至少包含dataMode=LIVE、type、id及适用的revision/version；目标工作面收到引用后重新鉴权。Demo与Live不得互相Hydrate、迁移或写回。
+- 真实Agent Runtime接线仍受P1-02/E-04专业授权门；在授权前Host只显示NOT_CONNECTED/HOLD，不产生真实任务、事件或Receipt。
+
+### 11.5.6 Studio与唯一MoHen Host协作合同
+
+- 唯一Host由全局AppShell挂载；Studio只注册SurfaceContextAdapter，不实例化局部Agent、第二消息线程或常驻聊天区。
+- Studio adapter的getContext应只输出当前合法Project、当前阶段、活动RootTask/ResearchTask、精确WorkRevision、必要Source/Evidence refs、dataMode和returnAnchor；不得传递全量私有材料或把客户端上下文当权限凭证。
+- getAllowedActions在P1-02 Live Runtime授权前必须为空；Demo动作由DemoMohenAdapter处理并要求用户确认；subscribeTaskState只有真实事件源接通后才能报告真实状态。当前Studio adapter仅传ProjectRef、动作列表为空、任务订阅为空函数，属于部分接入，不得宣称连续协作已完成。
+- Host呈现轴、交互轴、任务生命周期轴独立；面板收起/静音不得取消任务；草案不等于授权；不可逆动作必须对精确对象二次确认。
+- Host ContextEnvelope不是权限Token；目标端必须重新验证Actor、Project、ACL、purpose、scope、action、rights、qualification、revision和撤权状态。
+- Studio主舞台中的“询问墨痕/查看建议”调用全局Host并传入最小上下文；用户可忽略建议，Agent不得自动修改事实、采纳Plan、保存WorkRevision或授权提交。
+
+### 11.5.7 Studio/Admin/WATCH交接与STC边界
+
+- STC-03负责Studio生产源端和Admin治理工作面本身；不接管C-01、C-02、C-03、C-05，也不提前实施C-04端到端。
+- Studio→Admin→WATCH的C-04主责任属于STC-05。STC-03必须保证Studio可提供精确WorkRevision、SubmissionSnapshot、必要Source/Rights refs和提交回执；Admin必须保留独立Reviewer/Owner/Gate/Operator决策引用；WATCH由STC-05仅消费当前合法PublishedPointer指向的精确WorkRevision。
+- Studio提交Admin不是客户端直接传一个work_id就获得审核权限；Admin从服务端Session派生操作者身份，重新读取对象Revision、Snapshot、Owner、角色与资格。
+- 返回Studio的anchor至少定位surface=studio、project_id、work_id、revision_id和return path；目标端重新鉴权，不携带可复用权限。
+- STC-03可完成Studio/Admin内部的Demo交接模拟，但不得把Demo C-04标记为Live连接PASS；WATCH正式消费与C-04端到端验收仍由STC-05完成。
+
+### 11.5.8 Studio异常、响应式与可访问性合同
+
+| 场景 | 必须显示 | 状态保持/恢复 |
+|---|---|---|
+| Project加载中/为空 | Loading或真实EMPTY；空项目提供明确新建入口 | 不用Demo填充Live |
+| Project不存在/无权/停用 | NOT_FOUND/FORBIDDEN/PROJECT_INACTIVE | 清除旧Project敏感内容；重新核验身份 |
+| ResearchTask超时/未知 | UNKNOWN或HOLD，显示最后已确认状态和原因 | 不重复触发收费/不可逆Provider动作；先对账 |
+| 权利/原件/资格不足 | 精确HOLD原因及返回来源/权利处理入口 | 不允许U4提交 |
+| WorkRevision CAS冲突 | 当前版本号、用户草稿、冲突原因 | 重新读取后由用户明确重试；不覆盖他人版本 |
+| API/网络错误 | ERROR及重试/退出入口 | 保留未提交草稿；不把异常变成空数据 |
+| Session/角色撤销 | 身份变化和上下文失效 | 关闭敏感抽屉/动作，下一请求服务端拒绝 |
+| Host/Runtime未接线 | NOT_CONNECTED/HOLD | 不显示RUNNING/COMPLETED，不生成真实Receipt |
+
+响应式：
+- 桌面：单一中心StageCanvas；项目头部和五阶段导航稳定可见；资料抽屉按需侧滑；≥1100px可由全局Host并列，不能覆盖舞台。
+- 平板：主舞台优先，阶段导航横向滚动，资料抽屉按需展开。
+- 手机：单列舞台、横向阶段导航、资料抽屉全屏；触控目标可达；safe-area不被全局Host遮挡。
+- 必须遵循prefers-reduced-motion；Tab/tabpanel语义正确；Escape关闭抽屉/弹窗；焦点打开时进入、关闭后返回；动态状态有适当aria-live；键盘焦点可见。
+- 本轮未执行真实浏览器/屏幕阅读器/触屏运行验收；这些在未来代码施工验收中必须有真实证据，不得用静态CSS存在宣称PASS。
+
+### 11.5.9 Studio真实工程差距与施工矩阵
+
+| ID/Mapping | R4/正式设计要求 | 当前main真实事实 | 判定 | 具体施工要求/工程落点 | 验收证据 |
+|---|---|---|---|---|---|
+| STC03-S01 / S-01 | 五阶段中心工作舞台、全局Host双组件 | StudioWorkbench仍为chat/research/work三栏；五阶段标签和activeStage状态存在，但导航是状态投影而非五个可切换舞台 | PARTIAL | 重组StudioWorkbench主DOM与studio.css；保留服务调用和对象模型；建立StageCanvas与五个阶段渲染入口 | DOM主舞台单一；五阶段可达；不存在旧三栏主体 |
+| STC03-S02 / S-01 | U0—U4每门有触发、待确认对象、确认/拒绝/返回、持久状态 | deriveUGates/deriveActiveStage可派生部分状态；缺少完整可操作阶段决策面与全部门的事件闭环 | PARTIAL | 将U0—U4作为人工决策合同映射到当前对象/服务；每门列出条件、用户动作、结果、回退和错误；不得改D/L/G | 五门正反路径、回退、刷新恢复和拒绝测试 |
+| STC03-S03 / S-02 | User/Project/Owner作用域、ACTIVE Project、无跨项目污染 | projects API/Session与项目列表存在；Membership/RLS云端完整性未验证 | PARTIAL | 保留服务端Session和Owner检查；对所有Project/Task/Asset/Work查询核验同一Project scope；Membership未获准前不新增Schema | Owner正向、匿名/跨Owner/停用Project拒绝；切换项目无串数据 |
+| STC03-S04 / S-03 | 唯一D/L/G、Runner/Registry、13类资产与来源/权利/版本链 | 研究/生产/来源/资产/授权接口存在；页面仍混合展示，Demo/Live分流未完成 | PARTIAL | 保留M5真源和D/L/G合同；拆清通用资产与DirectorPlan/WorkRevision/MediaSelection；Demo独立Fixture | 不重复生产链；资产来源/版本/权利可回查；D/L/G无越级 |
+| STC03-S05 / S-04 | DirectorPlan绑定Project/Delegation/Root/Research Snapshot | DirectorPlan create/select及相关服务存在；所有云端绑定/持久化尚未实测 | PARTIAL | 保留director-plans API；补齐UI对象引用与冲突/失效状态；不新建Plan表 | Plan与Project/Root/快照绑定；版本失效提示；未选Plan保留 |
+| STC03-S06 / S-04 | WorkRevision不可变、CAS、比较/恢复 | createWork、commitWorkRevision和submit路由存在；现有revision写接口字段有限，历史正文读取/diff/restore完整性未证明 | PARTIAL | 复用publication.work_revisions与现有CAS；先对齐API请求合同；需要新能力另行列明，不假设已有 | 并发一成功一409；幂等重放；恢复生成新Revision；保存失败不丢草稿 |
+| STC03-S07 / S-01/S-04 | R4项目资料抽屉、证据/资产/方案/版本按需展开 | 当前研究列内嵌部分来源/资产信息；未形成R4完整抽屉和阶段详情 | PARTIAL | 将来源、证据、13类资产、Plan、版本历史归入ProjectMaterialDrawer；不复制数据真源 | 抽屉内容与精确typed refs一致；移动端全屏；关闭返回焦点 |
+| STC03-S08 / C-04源端 | Studio提交精确Revision和快照，Admin独立治理，WATCH精确消费 | submit API与publication链存在；C-04端到端由STC-05负责 | PARTIAL | STC-03仅保证Studio源端对象/提交回执与Admin审核引用；不得施工WATCH消费链 | 精确revision/snapshot引用；C-04 Live验收归STC-05 |
+| STC03-S09 / C-06工作面适配 | 全局唯一Host连续协作、最小ContextEnvelope | 全局Host已在根壳；Studio adapter仅ProjectRef、allowedActions空、task订阅空 | PARTIAL | 补齐最小Project/Task/Revision上下文与returnAnchor；Live actions仍HOLD，Demo用全局DemoAdapter | 无局部聊天Agent；Host唯一；Context可验证；Live不伪造任务 |
+| STC03-S10 / Demo/Live | Demo完整可体验且与Live严格隔离 | StudioWorkbench挂载时直接调用/api；Demo网络守卫会拦截，页面没有完整独立Fixture分流 | NOT_IMPLEMENTED | 增加Studio DemoFixture/Repository/Session状态；保持网络守卫；Live只走真实API | Demo全旅程零/api/**；退出清理；Live无数据不回退Demo |
+
+### 11.5.10 Studio施工批次、准出与禁止项
+
+**建议内部施工顺序（不新增STC编号）：**
+1. S-01舞台骨架与全局Host唯一接入：先替换三栏主体，建立五个阶段舞台和ProjectMaterialDrawer。
+2. S-02 U0—U4决策投影：将现有Project/Task/Plan/WorkRevision状态映射为可确认、拒绝、回退和HOLD。
+3. S-03 M5对象/来源/资产显示：保持现有Repository和D/L/G，不重建业务链。
+4. S-04作品编辑、Revision/CAS与交付预检：先确认当前Route真实请求字段，再实施UI调用和错误状态。
+5. Demo/Live分流与回归：Demo零/api/**，Live使用现有授权API；两种模式分别验收。
+6. 受影响的HOME/EXP/Studio全局壳回归；C-04完整端到端留给STC-05。
+
+**Studio准出：**
+- R4中心舞台、五阶段、U0—U4、项目抽屉和全局MoHen体验逐项通过；
+- M5 Project/ResearchTask/Event/Asset/Plan/WorkRevision/Submission真源无损；
+- Demo全旅程可操作、可刷新/恢复/退出且零Live API/DB写入；
+- Live所有对象按真实Owner/Project/Revision/rights/qualification校验；未获授权Runtime/Schema/RLS保持HOLD；
+- CAS、幂等、并发、权限、异常、响应式、键盘和受影响回归证据齐备。
+
+**禁止：** 不保留旧三栏作为默认主体；不创建第二Project/WorkRevision/PublishedPointer/Delegation/ExecutionReceipt；不把五阶段等同D/L/G；不把U4当作Admin/Gate/发布通过；不关闭Demo网络守卫；不把Studio adapter注册当作Live Runtime接线。
+
+### 11.6.1 Admin施工输入权威、最小读取路线与基线身份
+
+- R4整合HTML：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html；Blob SHA 0102249b419409ee6696347db81ce9527b0e9435。核对DOM #adminWorkspace、八工作区导航、四队列、治理任务详情、决策面板、审计时间线、六条路径及其JS交互。
+- PDW-04正式入口：tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md；Blob SHA 841610e20373b23a7762ec84bdbd3e26e6ea4a0e；正式关闭状态CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。读取§13、§16—§21，尤其§18.2—§18.6、§20.1—§20.3、§21.1—§21.3。
+- PDW-04唯一R5原型：tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html；Blob SHA 1479f99adb2ef4eb880804d30a13a026b1b309c5。R4整合HTML是全平台屏幕基线，R5是Admin专项最终交付来源。
+- PDW-04 R6映射报告：tasks/implementation/PDW/PDW-04_R6_Admin设计工程映射与技术差距审查报告_V0.1.md；当前Blob SHA 476cb6151c5ac6b70b58ee8d200ac416737d7804。R6核验HEAD为ad5d18dd96e707c019390de99d26c67760a709ed，属于历史代码快照；其“旧九入口”结论不得替代本轮当前main代码事实。R7最终关闭回执见PDW-04正式入口§21.1—§21.3。
+- PDW-00全局Host/状态/Context合同同§11.5.1；Admin不适用Studio/EXP/WATCH双组件设计，不创建Admin专属Agent。
+- 专业合同：本册§3.5 A-01—A-04、§12、§13.3—§13.9；MHKA-03—05、API_TOOL、PERSISTENCE_BINDING、SECURITY_ACCESS、KALC、AGENT及M5发布/Gate/身份合同。
+
+### 11.6.2 R4 Admin屏幕结构、八工作区与四队列
+
+**R4首屏与层级：**
+1. 治理总览：待处理、风险、资格、近期决策和系统状态；指标必须有真实来源和时间，不得用静态数字冒充实时。
+2. 四类唯一主队列：Agent自动处理、Owner待决策、独立审核/专业Gate、异常与风险处理。队列是跨工作区任务入口，不是第五种工作区。
+3. 八工作区：治理总览、待治理工作、作品治理、知识资产治理、用户与权限治理、质控与治理规则、治理记录、平台运行。
+4. 任务详情：选中任务后展示精确对象ID/Revision、来源证据、当前状态、权限依据、历史决策、可执行动作和失败/恢复条件。
+5. 决策面板：展示当前Actor身份/角色、授权范围、影响对象、理由、证据、expectedVersion及明确确认；无权动作不可呈现为可执行。
+6. 审计时间线：追加展示真实事件/决策，关联原始Receipt/Audit对象；不能用可编辑备注或静态活动列表冒充不可变审计。
+
+**四队列唯一归属：**
+
+| primary_queue | 真实数据来源 | 任务进入条件 | 允许动作边界 |
+|---|---|---|---|
+| agent | control.production_runs、public.research_tasks、studio.delegations、studio.execution_controls/events | 存在可由既有确定性自动流程继续处理的活动任务 | Agent仅执行已授权白名单；阻塞/超时/失败必须转风险或等待Owner，不能自动作产品决定 |
+| owner | control.owner_reviews、control.work_publication_decisions中明确要求Owner决定的记录 | 需要Owner作产品/治理责任决定 | Owner确认/拒绝/退回；不能代替Reviewer/Gate资格签发 |
+| independent | control.gate_candidates、control.gate_reviewer_bindings、control.gate_audits、control.qualification_current | 需要独立Reviewer或专业Gate主体签核 | Reviewer/Gate按各自权限签发；Operator/Owner/Agent不得代签 |
+| risk | control.invalidation_events及被阻断/撤销的生产、资格、权利和发布对象 | 出现撤销、失效、冲突、未知结果或安全异常 | 先阻断并展示影响；修复后按原业务服务重验，不得自动恢复资格 |
+
+每条活动GovernanceTask只能有一个primary_queue；协作者是责任分派，不是第五队列。队列聚合是只读投影，必须引用原始表主键、版本和事件，不复制决定真源。Owner待决策源control.owner_reviews当前0行，Live队列必须真实为空；不得用Demo Fixture填充Live队列。
+
+### 11.6.3 Admin治理任务、队列状态与决策动作合同
+
+**统一任务投影最小字段（目标读模型，不代表当前已实现）：**
+- task_id、primary_queue、task_type、source_ref、source_revision_ref、project_ref/work_ref、current_state、state_version；
+- actor_ref/owner_ref、required_role、grant/permission refs、evidence_refs、rights/qualification refs；
+- created_at、updated_at、due_at、latest_event_ref、reason_code、allowed_actions；
+- action请求必须包含action、reason、evidenceRefs、expectedVersion、idempotencyKey；Actor必须由服务端Session派生，不能接受客户端自报角色。
+
+**状态轴必须分开：**
+- 对象业务状态（ResearchTask/Work/Asset/Publication等）；
+- 机器检查状态（CheckRun/QualityReport）；
+- 人工决定状态（OwnerDecision/ReviewerDecision/AssetReviewDecision）；
+- 专业资格状态（G0—G5/Qualification）；
+- 权利状态（Rights/Scope/Expiry/Revocation）；
+- 队列路由状态（primary_queue/迁移事件）。
+不得用一个GovernanceTask.status覆盖以上多轴。
+
+**队列/任务交互：**
+1. 首屏队列显示真实计数、筛选、优先级/期限、任务摘要和数据更新时间。
+2. 选中项打开详情，不丢失当前队列筛选和返回位置。
+3. 详情显示原始对象及精确Revision；来源/证据可回查；机器建议与人工决定明确区分。
+4. 操作前服务端重验身份、角色、对象归属、版本、资格、权利、Grant及当前状态。
+5. 操作成功返回decisionRef/auditRef/新状态；失败返回可解释错误码和当前版本，不由前端推断成功。
+6. 同一幂等键重放返回原结果；expectedVersion冲突返回409；不可逆动作需再次确认。
+7. 队列迁移必须有迁移事件；源对象状态和原始审计不得被投影覆盖。
+
+B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/governance/tasks/{taskId}；动作目标路由为POST /api/admin/governance/tasks/{taskId}/actions。当前main尚未发现这三条统一GovernanceTask服务；它们是未来目标合同，不得在本次文档任务中创建Route或数据库对象。实际代码施工时先核对是否已有等价服务，避免重复建设。
+
+### 11.6.4 六条治理路径与当前状态
+
+| 路径 | 必须完整表达的对象链/责任 | 当前main判定 | STC-03施工要求 |
+|---|---|---|---|
+| P1 Studio提交→机器预检→Owner责任确认→Reviewer/Gate→Operator发布→WATCH | 精确WorkRevision→SubmissionSnapshot→OwnerReleaseConfirmation→ReviewerDecision/Gate→PublishedPointer | PARTIAL | 保留现有提交/Reviewer/Operator发布链；OwnerReleaseConfirmation独立服务未证实；C-04 WATCH端到端归STC-05 |
+| P2 Reviewer退回/拒绝→Studio新Revision→新快照/复审 | 原Revision、Reviewer决定/理由、新Revision、CAS、重新提交 | LIVE（既有业务链） | 保留当前待修改/拒绝和Studio重新提交路径；每次均绑定精确Revision |
+| P3 资产治理→来源/权利/依赖预检→资产审核→专业Gate | AssetRevision、Source/Evidence、Rights、AssetReviewDecision、Archive、Gate | HOLD | 当前Inspector不等于资产审核/存档决定；未获授权不新增领域服务 |
+| P4 资产/来源/权利变化→影响分析→受影响作品复核 | AssetRevision变化、ImpactAssessment、受影响WorkRevision、Owner复核 | HOLD | 不以backlink/UseEvent片段冒充完整影响闭包；不自动下架作品 |
+| P5 用户/项目权限请求→Owner授权→Membership/Grant/Invite→审计/撤权 | Principal/Account/Project/Membership/GovernanceGrant/Invite/Session | HOLD | 当前账号启停/角色管理不等于完整Membership/Grant/Invite生命周期 |
+| P6 对象/任务/审计进入→精确版本/事件→主体/授权/决定/前后状态 | 原始业务记录、Receipt、GateAudit、Decision、AuditEvent索引 | HOLD | 分域审计存在；统一跨域AuditEvent索引未证实，不得伪造时间线 |
+
+六条路径中的Owner、Reviewer、Gate Authority、Operator、Agent、系统执行身份必须分离。Agent可以预检、汇总、提示证据缺口和提出建议；不得代替Owner/Reviewer/Gate作决定。Owner=Creator的人文终签例外也不等于Reviewer/Gate PASS。
+
+### 11.6.5 Admin数据对象、权限角色与既有API
+
+**必须复用的业务真源：**
+- 作品与发布：publication.works、publication.work_revisions、publication.submission_snapshots、publication.editorial_decisions、publication.published_pointers、publication.withdrawals及formal-publication-chain。
+- 专业资格：control.gate_candidates、control.gate_reviewer_bindings、control.gate_audits、control.qualification_current、control.invalidation_events及gate-review。
+- 自动生产：control.production_runs、public.research_tasks/research_events、studio.delegations、studio.execution_controls/events、studio.execution_receipts。
+- 知识资产：studio.asset_heads、asset_revisions、asset_links、use_events及现有reference/rights投影。
+- Owner决策：control.owner_reviews、control.work_publication_decisions；Owner Release Confirmation独立记录当前未证实。
+- 用户身份：现有public.users、Session、ACL与会话撤销；Project Membership、治理Grant、Invite完整生命周期未证实。
+
+**角色和决定分离：**
+
+| 主体 | 允许责任 | 不得承担 |
+|---|---|---|
+| Creator | 创作、提交精确WorkRevision、回应退回 | 自审自签、签发Gate |
+| Owner | 对本人承担责任的产品/治理事项作正式决定 | 冒充独立Reviewer/Gate |
+| Reviewer | 独立审核知识引用与媒体权利，提交ReviewerDecision | 执行Operator发布；由Owner/Operator代签 |
+| Gate Authority | 按G0—G5专业合同签发资格/撤销 | 由Agent或普通Operator代签 |
+| Operator | 在所有发布前置条件满足后执行发布/下架 | 代签Reviewer/Gate/Owner责任确认 |
+| Agent | 预检、汇总、提出建议、执行已授权白名单动作 | 任何人工决定或资格签发 |
+| System/Runner | 按已授权生产/执行合同运行并产出Receipt | 改写用户/专业主体决定 |
+
+**当前已存在的Admin API：**
+- GET /api/works/submitted：Operator认证；读取待审核作品。
+- GET /api/works/decided：Operator认证；读取已有编辑裁决作品。
+- GET /api/governance/gates/pending：Reviewer认证；读取独立审核队列。
+- POST /api/governance/gates/decisions：Reviewer认证；提交精确work_id/revision_id及决定。
+- GET /api/admin/users：Operator认证；读取账户、角色、状态。
+- GET/POST /api/admin/publications：Operator认证；读取已发布作品/显式执行到期发布或发布操作。
+- POST /api/admin/publications/{id}/unpublish：Operator认证；下架。
+- POST /api/works/{id}/publish：Operator认证；调用既有publishWork资格门。
+- POST /api/admin/users/{id}/status：既有账号状态管理路径。
+这些接口是分散业务服务，不等于统一GovernanceTask服务。当前浏览器不能直接访问service_role/postgres；每个Route必须使用现有服务端Session/Reviewer/Operator校验。
+
+**关键缺失对象不得冒充已实现：**
+- GovernanceTask/primary_queue/迁移账本；
+- OwnerReleaseConfirmation；
+- AssetReviewDecision与Archive决定；
+- ImpactAssessment完整影响闭包；
+- CheckRun/QualityReport统一读模型；
+- Project Membership/GovernanceGrant/Invite完整生命周期；
+- 跨域AuditEvent索引。
+新增表/Route/Schema/RLS/GRANT不属于本次施工图补全的实现动作，未来必须依专业合同和单独授权执行。
+
+### 11.6.6 Admin当前main代码事实与工程差距
+
+| 工程对象 | 当前路径 | Blob SHA | 当前事实 |
+|---|---|---|---|
+| 页面入口 | apps/web/app/admin/page.tsx | b182ab4bc141d9d40acfdd10af54fcd32888fd88 | 服务端读取ProductionRelationSummary；附带来源健康入口 |
+| 主工作台 | apps/web/app/admin/AdminWorkbench.tsx | 4ffde704ffc9ffab086801ad43a83b2149e4b8c0 | 已有八工作区导航、登录、作品/Reviewer/发布/用户部分交互；队列与内容深度不足 |
+| Admin样式 | apps/web/app/admin.css | d01c90d06e739f1fb41d48ca604cd8b9e190bc0e | 本地横向导航、面板网格和响应式样式存在；不等于R4详情/决策/审计完整体验 |
+| 工作区/队列/路径配置 | apps/web/lib/admin-workspaces.ts | 5ff6d6ce85aa82ff6212153fc73772ddafaae455 | 已有八工作区、九项旧入口映射、四队列配置、六路径状态、六类决策身份 |
+| 资产Inspector | apps/web/app/admin/KnowledgeAssetInspector.tsx | dbfa76f0589dff5d9e8bbdd07e584744b6b81464 | 可读取Studio私有知识资产；不具备完整AssetReviewDecision/ImpactAssessment闭环 |
+| 平台就绪面板 | apps/web/app/admin/ExecutionReadiness.tsx | c09366b95b60871805990ea77cbf6d7d003c8019 | 是配置/执行就绪检查，不是完整平台健康探活和治理任务系统 |
+| 读模型 | apps/web/lib/read-model-bridge.ts | 1243e3f470ae554ac763a814b4bc83e4e3f30ee3 | 页面读取摘要，不等于四队列/治理对象统一投影 |
+| 全局Host适配 | AdminWorkbench.tsx + adapter-contract.ts | 4ffde704ffc9ffab086801ad43a83b2149e4b8c0；ce44489c8cf898854dec5f3aa50a9ffb6a21dd31 | Admin adapter当前typedObjectRefs为空、allowedActions为空、task订阅为空 |
+
+**八工作区状态纠偏：** 当前main已通过ADMIN_WORKSPACES配置和AdminWorkbench导航呈现八工作区；LEGACY_ADMIN_ENTRIES保留九个历史入口映射。旧PDW-04 R6报告核验的是更早main HEAD（ad5d18dd...），其中“生产Admin仍为九入口”不得继续作为当前代码事实。当前八工作区导航存在不等于八个工作区内容已按R4实现。
+
+**四队列真实状态：** 当前GOVERNANCE_QUEUES有四项配置；Agent/Owner/Risk均live=false并标H-13；Independent为live=true，但仅覆盖既有Reviewer作品审核路径，不能代表完整专业Gate和统一队列投影。AdminWorkbench仍按配置渲染静态队列/状态，不存在已验证的四队列真实聚合服务。
+
+**具体差距：**
+1. 治理总览：摘要读取存在；R4所需待办/风险/资格/近期决策指标尚未形成统一可追溯数据。
+2. 待治理工作：分散列表存在；缺统一任务详情、primary_queue迁移、事件和可执行动作投影。
+3. 作品治理：投稿、Reviewer决定、发布/下架已存在；Owner Release Confirmation独立记录未证实，任务详情和决策时间线不完整。
+4. 知识资产治理：私有资产Inspector存在；图片素材台账与13类Studio资产须区分；缺AssetReviewDecision、Archive、ImpactAssessment。
+5. 用户与权限治理：账户、角色和状态操作存在；Membership/Grant/Invite全生命周期未证实。
+6. 质控与治理规则：当前工作区标H-13；Finding/Gate数据分散，缺CheckRun/QualityReport聚合。
+7. 治理记录：当前工作区标H-13；原始业务记录存在，缺跨域AuditEvent索引和按对象Revision回查。
+8. 平台运行：ExecutionReadiness存在；不得把配置清单显示成服务实时健康或自动修复结果。
+9. 全局MoHen：Host唯一存在；Admin adapter未传选中任务/对象，动作和真实任务订阅未接通；Live保持HOLD。
+
+### 11.6.7 Admin与唯一MoHen Host协作合同
+
+- Admin使用全局唯一MohenHost；不建立Admin专属Agent、局部常驻聊天或第二套治理决策助手。
+- Admin adapter在用户选中治理任务后，最小传递taskRef、source object/revision refs、primary_queue、当前工作区、当前操作者的服务端身份引用（不得传明文敏感凭据）和returnAnchor；当前代码typedObjectRefs为空，必须在Demo层先实现可验证情境。
+- Agent可以总结对象/版本/证据、提示缺口/风险、建议下一步；不得自动批准Owner决策、ReviewerDecision、Gate、资产审核、发布或权限Grant。
+- 所有Agent建议必须明确区分建议与真实业务状态；用户确认前不得执行不可逆动作。Host Live Runtime未获P1-02授权时不产生真实任务/Receipt。
+- Demo模式用DemoSession和DemoMohenAdapter；Demo网络守卫持续开启，Admin Demo不得调用任何真实治理/发布/用户管理API。
+
+### 11.6.8 Admin数据安全、RLS/GRANT与Live HOLD
+
+**当前安全基线（2026-12-05只读核验，见本册§13.5）：**
+- 9张表存在策略但RLS未启用：control.artifact_content_columns、publication.editorial_decisions、publication.publication_snapshots、publication.withdrawals、studio.director_plans、studio.execution_control_events、studio.execution_controls、studio.submission_snapshots、studio.work_revisions。
+- public.explore_sessions和public.watch_sessions开启RLS但无行策略；public.users表级GRANT仍需最小化。
+- service_role/postgres具有BYPASSRLS，不得作为浏览器或普通请求通道。
+- Owner、Reviewer、Gate Authority、Operator必须使用服务端派生身份并逐请求检查对象/Revision/权限；角色名或UI隐藏不构成授权。
+
+**本任务边界：** 只将上述问题准确写入施工合同与HOLD，不执行RLS启用、Policy/GRANT变更、Schema/Migration、Supabase写入、Storage、Runtime或部署。未来Live施工必须按P1-01/SECURITY/API/PERSISTENCE逐表授权；启用RLS前先收窄策略，不得“先开RLS后补策略”。没有真实数据库负向权限测试一律NOT_VERIFIED。
+
+### 11.6.9 Admin异常、响应式与可访问性合同
+
+| 场景 | 必须显示 | 恢复/禁止 |
+|---|---|---|
+| 队列真实为空 | EMPTY及数据更新时间 | 不填Demo，不显示虚构待办 |
+| 队列服务未接入 | NOT_CONNECTED/HOLD及责任门 | 不以静态卡片伪装Live |
+| 无权限/角色变化 | FORBIDDEN/SESSION_CHANGED | 清除敏感详情，重新读取Session |
+| 对象Revision变化 | VERSION_CONFLICT及当前Revision | 不覆盖旧决策；重新加载并由有权主体决定 |
+| 证据/资格缺失 | UNKNOWN/HOLD及缺口 | 不把Owner确认当作Gate通过 |
+| 决策提交超时/未知 | UNKNOWN_PENDING_RECONCILIATION | 先按幂等键/原始回执对账，不重复不可逆动作 |
+| 资产/权利撤销 | REVOKED/INVALIDATED及受影响对象 | 阻断新消费；影响分析服务未接入前不得自动修复 |
+| 平台检查失败 | CONFIGURATION_HOLD/ERROR | 不显示“健康”或自动修复成功 |
+
+响应式与可访问性：
+- 桌面首屏显示治理总览、四队列和主要任务详情；八工作区导航不能挤掉任务主体。
+- 平板/手机使用横向工作区导航和单列任务详情；决策面板可折叠；关键身份、对象Revision、风险和确认按钮始终可见。
+- 队列/任务详情切换需保留筛选和返回位置；抽屉/模态支持Escape、焦点进入/返回、键盘导航、可见焦点和读屏语义。
+- 不得只用颜色区分PASS/HOLD/风险；必须有文字状态和原因。
+- 本轮未执行真实浏览器/键盘/读屏/触屏运行验收，未来施工批次必须实测并保留证据。
+
+### 11.6.10 Admin与跨工作面连接责任
+
+- STC-03完成Admin自身八工作区、四队列Demo体验和已授权Live分散业务服务的安全重组；不把STC-03文档补全视为治理服务已实现。
+- C-04 Studio→Admin→WATCH由STC-05端到端负责。STC-03只提供Studio精确提交源、Admin真实决策引用与PublishedPointer相关既有服务；WATCH消费、撤权后不可访问和跨面端到端由STC-05验收。
+- C-01 HOME→EXP归STC-02；C-02 HOME→WATCH、C-03 EXP↔WATCH、C-04 Studio→Admin→WATCH、C-05 WATCH↔Personal均由STC-05负责端到端；C-06唯一Host基础归STC-01，工作面适配随本批次接入。
+- 不因STC-02本地施工已启动而改变STC-03准入条件；PLAN规定STC-02/03/04在STC-01通过后可按自身依赖并行。STC-02未完成不阻断STC-03自身施工图和不依赖STC-02的Studio/Admin能力；任何具体跨面引用未就绪时标记DEFER/HOLD，不虚构依赖已交付。
+
+### 11.6.11 Admin真实工程差距与施工矩阵
+
+| ID/Mapping | R4/正式设计要求 | 当前main真实事实 | 判定 | 具体施工要求/工程落点 | 验收证据 |
+|---|---|---|---|---|---|
+| STC03-A01 / A-01 | 八工作区、四队列、六路径一体化导航与治理首屏 | 八工作区导航已存在；四队列配置存在但三队列静态H-13，独立队列仅部分真实 | PARTIAL | KEEP八工作区导航；完善每区内容和队列入口；九旧入口按legacy映射无损归位 | 八区可达；旧入口功能不丢；四队列真实状态透明 |
+| STC03-A02 / A-02 | 四队列真实投影、任务详情、primary_queue和迁移事件 | 当前没有统一GovernanceTask/primary_queue/迁移服务 | NOT_IMPLEMENTED | 依§11.6.3先核对原始表和等价服务；未来经授权新增只读投影/任务服务，不复制真源 | 四队列源表可追溯；Owner空队列真实为空；迁移有事件 |
+| STC03-A03 / A-03 | Owner/Reviewer/Gate/Operator责任分离，决策详情与审计 | Reviewer/Operator部分发布链存在；OwnerReleaseConfirmation独立服务和完整Gate闭环未证实 | PARTIAL | 保留既有Reviewer/Operator API；Owner确认、Gate资格分开；补任务详情/授权/理由/证据 | 角色交叉负向测试；精确Revision决策记录 |
+| STC03-A04 / A-02 | 作品治理完整路径P1/P2 | submit/decided/reviewer/publish/unpublish API存在 | PARTIAL | 对齐WorkRevision、SubmissionSnapshot、ReviewerDecision、Owner确认、PublishedPointer，不创建第二正文/发布真源 | P1/P2逐路径；CAS/幂等/权限；发布精确Revision |
+| STC03-A05 / A-02 | 知识资产审核、权利、存档和影响分析 | KnowledgeAssetInspector可读取私有资产；缺AssetReviewDecision/Archive/ImpactAssessment | PARTIAL | 保留Inspector；区分13类Studio资产与public.assets图片目录；新增能力须单独授权 | Source/AssetRevision/Rights可回查；无自动下架 |
+| STC03-A06 / A-04 | Account/Role/Level与Membership/Grant/Invite分层 | /api/admin/users及状态/角色管理存在；完整Membership/Grant/Invite未证实 | PARTIAL | 保留Session/Account；未来独立授权模型，不将账户角色等同项目权限 | 跨Owner/Grant范围/过期/撤销/Invite未接受负向测试 |
+| STC03-A07 / A-02 | CheckRun/QualityReport/治理规则与Finding聚合 | 当前quality工作区H-13；Gate/Finding分散 | NOT_IMPLEMENTED | 复用原始Finding/Gate；未来新增只读聚合，绑定对象Revision和实际测试证据 | 报告可回查原始证据；Revision变化触发失效 |
+| STC03-A08 / A-02 | 跨域治理记录和不可变审计时间线 | 分域Audit/Receipt存在；统一AuditEvent索引未证实，records工作区H-13 | NOT_IMPLEMENTED | 只建索引/投影；每条记录引用原始决定/Receipt，不能覆盖 | Actor、授权、对象Revision、前后状态、原因、时间和关联可追溯 |
+| STC03-A09 / A-01 | 平台运行就绪、服务状态、配置/风险 | ExecutionReadiness存在，但不构成实时探活或自动修复 | PARTIAL | 保留配置检查；明确CONFIGURATION/HEALTH/NOT_CONNECTED三态，未接入服务显示HOLD | 无假健康状态；异常和更新时间可追溯 |
+| STC03-A10 / C-06 | Admin与全局MoHen协作 | 全局Host存在；Admin adapter没有typed refs/allowed actions/task subscription | PARTIAL | 传递当前选中任务和最小授权上下文；Live动作仍受P1-02 HOLD | 唯一Host；Demo可操作；Live无伪造任务 |
+| STC03-A11 / Demo/Live | Demo完整模拟八区/四队列/六路径且与Live隔离 | Admin当前主要读取真实API；Demo专属治理Fixture/Repository未证实 | NOT_IMPLEMENTED | 增加独立Admin DemoFixture/Session；保留Demo网络守卫；Live空队列不注入Demo | Demo零/api/**；退出清理；Live只读真实源 |
+
+### 11.6.12 Admin施工批次、准出与禁止项
+
+**建议内部施工顺序（不新增STC编号）：**
+1. 八工作区首屏和导航整理：保持已存在八区导航，先补齐各区职责、内容和返回行为，不再重复做九入口迁移。
+2. 四队列Demo Fixture与任务详情：先形成完整可操作体验；Live队列只读当前真实数据，未接入队列保持HOLD/真实空。
+3. 作品治理P1/P2：复用现有投稿、Reviewer、发布和下架服务，补齐精确Revision/SubmissionSnapshot/责任确认展示。
+4. 知识资产/用户权限/质控/审计：先完成已有能力可视化与清楚HOLD；新增领域服务必须按专业授权门。
+5. 全局Host适配和Demo/Live分流：Admin只接入唯一Host，不创建局部Agent。
+6. 跨面回归：Studio→Admin源端交付证据由STC-03提供；C-04端到端由STC-05验收。
+
+**Admin准出：**
+- 八工作区均有R4对应内容和状态；四队列具备Demo完整体验，Live来源/空态/HOLD准确；
+- 六条治理路径逐项标明LIVE/PARTIAL/HOLD并按各自责任主体处理；
+- 作品Revision/SubmissionSnapshot/ReviewerDecision/OwnerReleaseConfirmation/Gate/PublishedPointer不混淆；
+- 账户/角色/Membership/Grant/Invite边界明确；AssetReviewDecision/ImpactAssessment/CheckRun/QualityReport/AuditEvent缺失项不伪装已实现；
+- 唯一Host、Demo零Live API、权限负向测试、响应式/键盘/读屏、CI及受影响回归证据齐备。
+
+**禁止：** 不把八工作区导航存在等同八区体验完成；不把四个配置项等同四个Live队列；不创建第二GovernanceTask/Gate/WorkRevision/PublishedPointer/Receipt真源；不让Agent/Owner/Operator代替Reviewer或专业Gate；不把静态队列/配置清单冒充Live；不修改数据库/RLS/GRANT/Runtime/部署而不具备单独授权。
+
+
 ### 11.7 Personal Space｜个人体验空间
 
 **五区域屏幕合同**
@@ -2711,7 +3119,7 @@ V1.5新增实现合同：
 - Project：project_title、research_scope。
 - ResearchTask：project_id、prompt；所有继续/选择动作增加expectedVersion和idempotencyKey。
 - Delegation：root_task_id、project_id、executor、provider、engine_version、input_manifest、allowed_actions、transfer_rights_decision、policy_version、expires_at、budget_limit、currency、request_hash、idempotency_key、output_schema。
-- WorkRevision：workId、expectedRevisionId、content、reason、idempotencyKey；服务端执行CAS。
+
 - Submission：revision_id、submission_snapshot、idempotencyKey；服务端重验Owner、资格和提交条件。
 
 响应必须返回实际对象ID、Revision ID、状态、版本、Receipt引用和错误码。不得仅返回“success:true”后由前端推测状态。
@@ -3122,3 +3530,9 @@ H-17/H-18等补充工程事项继续保留原编号，不计入40项Mapping。
 
 - V1.6：补全HOME施工依据A—F六项（§11.3.1—§11.3.7）；HOME代码实现和体验验收仍未开始。
 - V1.7：在唯一B3图册原路径定点补全EXP施工图（§11.4.1—§11.4.13）；依据R4、PDW-03、PDW-00和当前main源码，明确EXP体验、组件、对象/事件/状态/API/持久化、MoHen协作、证据边界、交接、差距和验收。未修改生产代码、API、Schema、RLS/GRANT、Agent Runtime、部署或PDW签收成果；不授权STC-02施工。
+
+
+# V1.8版本记录
+
+- V1.7：在V1.6 HOME补全基础上新增EXP施工图§11.4.1—§11.4.13；保留为历史版本，相关成果由V1.8完整继承。
+- V1.8：在唯一B3图册原路径新增Studio施工图§11.5.1—§11.5.10及Admin施工图§11.6.1—§11.6.12；以R4 DOM/CSS/脚本、PDW-02/PDW-04最终签收成果、PDW-00全局Host合同、R6/R7历史映射及当前main实际代码为依据，补全屏幕结构、组件、U0—U4、八工作区/四队列/六路径、数据对象/Revision/CAS、MoHen协作、Demo/Live、异常/响应式、工程落点、差距矩阵和验收。纠正当前main已具备八工作区导航、Studio五阶段状态标签等过时工程描述，并明确Demo网络守卫与Live Runtime/H-13/RLS/GRANT HOLD。未修改生产代码、API、Schema、RLS/GRANT、Storage、Agent Runtime、Vercel、部署或PDW签收成果；不改变40项Mapping、STC编号、批次责任、依赖和Owner/专业授权门；本版本只完成施工图文档，不构成STC-03代码施工授权。

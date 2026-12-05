@@ -2801,3 +2801,55 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **判定：** DEMO_PASS（HOME 27 项连续轨道 + EXP 对象驱动舞台已实现并通过 typecheck/build/单测）；LIVE_HOLD（既有只读 Live 不变，G5 无合格内容、H-13 未关闭）；CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF 待推送后回读与 Owner 审核。
 - **HOLD/DEFER及边界：** 生产 DB/Migration/Schema/RLS/GRANT、Storage、付费模型、真实 Agent Runtime（P1-02/E-04）、H-13/H-18 证据门均未触碰；EXP Live 空间表面（X-04）由 4-Tab 视图栏改为 Live 路径按需读取并保持 HOLD；Live 写入保持 HOLD。**关键修正：** 云端生成的 HOME fixture 初版 allOrder 顺序与六视角分组有误，已按 V1.8.3 源码 allOrder/which(category) 重新生成（water-city 7/object 4/civil 4/words 6/art 3/cross 3），确保六视角均有内容。
 - **下一步：** 推送 main → 触发 Vercel 部署 → 部署后回读 CI/DEPLOY → 提交 Owner 审核。
+
+---
+
+## MAB-STC-03-BLUEPRINT-01｜Studio/Admin页面基线核查、工程差距识别与施工图定点补全（2026-12-05）
+
+- **授权与边界：** Owner正式授权STC-03对应页面施工图核查、当前main真实工程差距识别、唯一B3施工图定点补全及执行方独立技术审查。仅修改B3、PLAN及必要权威/状态指针；未授权生产代码/API/Schema/Migration/RLS/GRANT/Storage/Agent Live Runtime/G5/Vercel/部署。
+- **起始main HEAD：** e68ccb66dfcccdcc405e4786be149538227bcfdc（本轮起始main；后续文档提交构成新HEAD）。
+- **真实施工对象：** 按PLAN V1.57 §7.2核验，STC-03正式对象为Studio/Admin；Mapping S-01—S-04、A-01—A-04、M5-01、M5-03。未按编号猜测页面。
+- **STC-02状态：** Owner明确报告已在本地启动STC-02施工。当前main的CURRENT/progress仍保留旧“未启动”快照，且本轮未读取Owner本地工作区或STC-02提交，故同步状态为LOCAL_WORK_STARTED_REPORTED / COMPLETION_NOT_VERIFIED；不标记完成、不标记验收通过、不改变STC-03依赖或准入条件。
+- **设计权威读取：**
+  - PDW-06 R4：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html，Blob 0102249b419409ee6696347db81ce9527b0e9435；直接核对Studio/Admin DOM、CSS和交互脚本。
+  - PDW-02：tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md，Blob d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7；最终状态CLOSED / DESIGN_COMPLETE / HANDOFF_READY / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED；读取§11.5、§12、§13.1—§13.7、§25—§28、§31.1—§31.7。唯一Studio V0.2原型Blob 3034b6964a0c03da6c737ab2dbff96793e5a963a。
+  - PDW-04：tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md，Blob 841610e20373b23a7762ec84bdbd3e26e6ea4a0e；最终状态CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED；读取§13、§16—§21。R5原型Blob 1479f99adb2ef4eb880804d30a13a026b1b309c5；R6映射报告Blob 476cb6151c5ac6b70b58ee8d200ac416737d7804；R6核验HEAD ad5d18dd96e707c019390de99d26c67760a709ed，属于历史快照，不替代当前main。
+  - PDW-00：tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md，Blob 07b72d3ec958c2b569450212c8c51a65f88c142d；读取§10.5、§10.16.2—§10.16.4、§10.17.2。
+  - 技术合同：B3 §3.4—§3.5、§12、§13.3—§13.9；MHKA-03—05；MOHEN_PRODUCT_EXPERIENCE_CONTRACT；KALC；API_TOOL；PERSISTENCE_BINDING；SECURITY_ACCESS；AGENT；D/L/G、CAS、Runner/Registry及M5发布/Gate合同。
+- **当前main关键代码证据：**
+  - Studio：page.tsx 4cb36fc1f8cfa9b3e30ef12ae37b3ebb1fbb5530；StudioWorkbench.tsx 73472f96a4d615cee6e2af8fda0aa22f538b8757；studio.css 1aa125d077fcea8898838bd8208f5bdd3d39ed0f；studio-ugates.ts 86f9b9709f3544b2c50cffea7bda7f13ccefb025。
+  - Admin：page.tsx b182ab4bc141d9d40acfdd10af54fcd32888fd88；AdminWorkbench.tsx 4ffde704ffc9ffab086801ad43a83b2149e4b8c0；admin.css d01c90d06e739f1fb41d48ca604cd8b9e190bc0e；admin-workspaces.ts 5ff6d6ce85aa82ff6212153fc73772ddafaae455。
+  - 全局Host/适配：MohenHost.tsx 4fde330ff8eb32e6c121fb9decd0c9ca6ec23112；host-context.tsx e3c92600380d88d9287a028ea6f2ce9835f914f5；adapter-contract.ts ce44489c8cf898854dec5f3aa50a9ffb6a21dd31。
+  - Studio API关键证据：research-tasks fef5d6a7835350a032de768989f085c375d804a5；status 1f46a2efbd5b45e49bdc5ab61ef4ff535824a545；production 783af0f67e5e2221696ad69a6dc1cc3ff16f78db；resume 888a91a9211c00ef780db2b4dc89206d20c937a9；director-plans 0068479978294530389c254bfa7271abdef87f35；select 02551f77467466d0ee0797e1e4d0f7fbd8115f09；work revisions 2d52f4f321306aba0dc551bb84f5ecc8c5f84a31；works create 6364147ef414231bd208b61d64705dc02efd290c；submit 09b70e8d4bc0418a1f58e5a6133f4b96125ac3d0。
+  - Admin API关键证据：submitted 1efef730d18c2869ed9fb60e533c1973cc5d6ef2；decided 51cf0bda907cdd34b545e59d65c1b2925698bbd7；gate pending 689014135ec8bfa421d3d209a24007e82b57b9ad；gate decisions 9a62d5dbb80a61467c3ce78c791025b41481ab3d；publish c353bd1f2a9a5c37033633e093249db9ecdd2dba；users bd278771905323ba6d96916a90ab550da04fde7f；publications 4704373c011f4c4ab3f5c9a302b7262bdc260c84；unpublish efabe210e7f9c993bfb8866a9e124060cd7b2ee6。
+  - Admin服务：publication.ts 08e0085fdc72b1ba24cef38426ccf9e6e5210666；formal-publication-chain.ts 4962b42216ca79705d8a575953745875937ab527；gate-review.ts 287b7a3a363892150454408e225d6b4a51103859；KnowledgeAssetInspector.tsx dbfa76f0589dff5d9e8bbdd07e584744b6b81464；ExecutionReadiness.tsx c09366b95b60871805990ea77cbf6d7d003c8019。
+- **关键差距结论：**
+  1. Studio已有五阶段标签/U Gate状态派生，但仍是旧三栏主体，阶段导航不是五个独立舞台；Studio本地聊天区与全局唯一Host并存，必须移除重复局部Agent界面。
+  2. Studio存在真实项目、研究、来源、导演方案、作品创建/Revision/提交API；但Demo网络守卫会阻断其直接/api调用，尚无完整独立Demo Fixture/Repository分流。
+  3. Studio当前WorkRevision route实际接受plan_id、expected_revision_no、rights_acknowledged，不接受泛化expectedRevisionId/content/reason/idempotencyKey请求；施工图已纠正该合同差异。
+  4. Admin当前八工作区导航已经存在；旧R6“九入口”是历史main快照，不能继续当作当前代码事实。四队列配置存在，但Agent/Owner/Risk为H-13静态HOLD，独立Reviewer队列只覆盖部分真实路径。
+  5. Admin已有作品提交、Reviewer决策、发布/下架、用户账户、知识资产Inspector和平台就绪检查；缺统一GovernanceTask/primary_queue/迁移、OwnerReleaseConfirmation、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、Membership/Grant/Invite完整生命周期及跨域AuditEvent。
+  6. Studio/Admin adapter均尚未形成真实Live任务事件链；Admin typed refs为空，Studio仅ProjectRef；allowedActions为空、subscribeTaskState为空。P1-02/E-04继续HOLD。
+  7. 当前生产库9张RLS关闭表及explore/watch无策略等安全事实按B3 §13.5保持HOLD；本轮没有执行任何DB/RLS/GRANT动作。
+- **文档变更：**
+  - B3唯一施工图原路径更新为V1.8；新增Studio §11.5.1—§11.5.10及Admin §11.6.1—§11.6.12；纠正§3.4 S-01、§3.5 A-01过时代码事实；校准§13.3 WorkRevision当前Route请求字段。未创建平行施工图册。
+  - PLAN唯一施工计划升级V1.58，仅同步B3 V1.8及STC-03最小读取路线/当前版本指针；未改变STC编号、40项Mapping、批次责任、依赖、准入/准出和专业授权门。
+  - AUTHORITY_INDEX登记MAB-B3-V18-01、MAB-STC-V18-01、MAB-STC-03-BLUEPRINT-01；将V1.7施工图和V1.57计划标为历史。
+  - AGENTS同步B3 V1.8、PLAN V1.58及STC-03文档完成/代码未开始边界。
+  - CURRENT同步STC-03施工图完成、STC-03代码NOT_STARTED，以及Owner报告STC-02本地已启动但完成/验收未验证。
+- **独立技术审查：**
+  - 逐项重新读取最终B3 §11.5.1—§11.5.10、§11.6.1—§11.6.12、§3.4—§3.5、§13.3—§13.7和关键当前main代码文件；不复用编辑时自检结论。
+  - Studio五阶段/U0—U4、M5对象真源、CAS/Revision、全局Host、Demo网络隔离及C-04归STC-05边界均有明确组件/状态/数据/验收合同。
+  - Admin八工作区/四队列/六路径、角色分离、现有API和缺失治理对象均有当前main代码证据；历史R6九入口结论已正确降为历史快照。
+  - 所有关键差距均有实际文件/对象落点、明确施工动作和验收方法；H-13、P1-01、P1-02、G5、RLS/GRANT、Storage和C-04目标端均未越权解除。
+  - PLAN/AUTHORITY_INDEX/AGENTS/CURRENT版本指针与B3 V1.8、PLAN V1.58一致；STC编号、Mapping、依赖和授权边界未改变。
+  - 无需Owner裁决的产品设计冲突；本轮发现的差距均可按已签收设计和现行专业合同由执行方完成技术转译。真实浏览器/视口/键盘/读屏运行测试未执行，记录NOT_RUN；不阻断施工图文档质量审查。
+  - **施工图文档质量：PASS（独立技术审查）。** 达到本地开发平台按B3 §11.5.1/§11.6.1最小读取路线即可直接执行Studio/Admin Demo/UI及已授权服务重组，无需重新研究PDW设计；Live/DB/权限/Runtime仍按专业授权门HOLD。
+- **状态分层：** Studio/Admin施工图文档质量PASS；Studio/Admin生产代码实现NOT_STARTED；Studio/Admin产品体验验收NOT_STARTED；STC-03代码施工授权不由本任务产生，按PLAN与Owner正式批次授权为准。
+- **测试/CI：** 本轮只进行GitHub源码/文档读取、静态结构与跨文件指针核验；没有生产代码变更，没有运行代码构建/浏览器/DB测试。文档提交CI状态以后续main commit status为准；未获得成功状态前不得标CI_PASS。
+
+- **独立复核后的权威指针校准：** B3 §11.5.1—§11.5.10及§11.6.1—§11.6.12层级已统一为三级标题；删除重复的WorkRevision请求字段说明，保留与当前Route一致的单一合同。PLAN V1.57历史更新记录恢复指向B3 V1.7；PLAN V1.58当前输入指向B3 V1.8。AUTHORITY_INDEX新增记录已放回§2稳定决策表，§13标记为历史，§14作为当前V1.8/V1.58指针；§6 Stage C输入路线已更新为当前版本。CURRENT中HOME/EXP施工图指针和STC-02状态已纠正，明确Owner报告本地启动但完成/验收未验证。
+- **最终文档Blob SHA：** B3 V1.8 75a11a6e69177bda4deaa1b30192806fbce792dc；PLAN V1.58 923f94ad9391b7cc4853009d1b1ed48b024fa616；AUTHORITY_INDEX f668216e5680843bc15b9d206028fedbfb60ef3c（最终版本）；AGENTS d53420ef57f764b4d41f8a1af6174ddacccb8e56；CURRENT dcfe3abc22753ea19ddcc773e96910739e72954f（最终版本）。
+- **main文档提交序列：** B3 d111919e → 3fa0ca73；PLAN 752986be → 48e39d98；AUTHORITY_INDEX 4299739a → 2c8b8d37 → 64548f63 → f4886a6f（索引结构/Stage C读取路线及最终SHA指针校准）；AGENTS 2e1c06cd；CURRENT fd0004fd → e06c1ac3 → 99142af2 → 9b21d2ba；progress本回执提交见本条记录所在main commit。
+
+- **CURRENT最终状态校准：** 已移除CURRENT中EXP施工图记录残留的“STC-02尚未启动”旧表述；当前统一按Owner报告的本地启动状态记录为LOCAL_WORK_STARTED_REPORTED / COMPLETION_NOT_VERIFIED。CURRENT最终Blob SHA dcfe3abc22753ea19ddcc773e96910739e72954f，校准提交 9b21d2ba93aff609da5cc7085fc2ff3e6c543892。
