@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
+import { useEffect, useRef, useState } from "react";
+import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
 import {
   PERSONAL_DOMAINS,
   PERSONAL_REGIONS,
@@ -25,15 +25,36 @@ export default function PersonalSpaceWorkbench() {
   const [active, setActive] = useState<PersonalRegionKey>("overview");
   const [identity, setIdentity] = useState<MeUser | null>(null);
   const [identityState, setIdentityState] = useState<"LOADING" | "READY" | "ERROR">("LOADING");
+  const activeRef = useRef(active);
+  activeRef.current = active;
 
+  // C-06 适配器V2：Personal 只向唯一墨痕宿主提供最小情境与返回锚点；
+  // 个人领域服务未接线（P-02 到门即停），getAllowedActions 为诚实空列表，不产生事件/回执。
   useEffect(() => {
     registerWorkfaceAdapterIfAbsent({
       id: "personal",
       label: "个人空间 Personal Space",
-      capabilities: { context: false, taskStatus: false, receipt: false },
+      getContext: () => ({
+        surface: "personal",
+        label: "个人空间 Personal Space",
+        typedObjectRefs: [],
+        intent: "personal_overview",
+        purpose: "personal_space",
+        scope: [],
+        returnAnchor: { surface: "personal", path: "/personal", viewKey: activeRef.current },
+        updatedAt: new Date().toISOString(),
+      }),
+      getAllowedActions: () => [],
+      getReturnAnchor: () => ({ surface: "personal", path: "/personal", viewKey: activeRef.current }),
+      subscribeTaskState: () => () => {},
     });
     return () => unregisterWorkfaceAdapter("personal");
   }, []);
+
+  // 区域切换通知宿主重读情境；不产生事件或回执。
+  useEffect(() => {
+    notifyWorkfaceContextChange();
+  }, [active]);
 
   useEffect(() => {
     let cancelled = false;

@@ -10,6 +10,7 @@ import GlobalNav from "./components/GlobalNav";
 import GlobalFooter from "./components/GlobalFooter";
 import MobilePrimaryNav from "./components/MobilePrimaryNav";
 import MohenHost from "./components/MohenHost";
+import DemoModeBanner from "./components/DemoModeBanner";
 import { MohenHostProvider } from "./lib/mohen/host-context";
 
 export const metadata = {
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <MohenHostProvider>
           <GlobalNav />
+          <DemoModeBanner />
           <div className="mo-shell-main">{children}</div>
           <GlobalFooter />
           <MobilePrimaryNav />

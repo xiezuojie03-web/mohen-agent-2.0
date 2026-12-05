@@ -5,7 +5,7 @@ import type { AgentDecision, Material } from "@mohen/agent-runtime";
 import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
 import type { Beat, DirectorPlan, WorkPanels } from "../../lib/studio-creation";
 import { STAGE_LABELS, deriveActiveStage, deriveUGates } from "../../lib/studio-ugates";
-import { registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
+import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
 
 type StudioProject = {project_id:string;project_title:string;research_scope?:unknown};
 // The existing Runner writes only bounded terminal diagnostics. A D00
@@ -72,18 +72,42 @@ function ColumnHead({ no, title, desc }: { no: string; title: string; desc: stri
 }
 
 export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = {}) {
-  // C-06 渐进接入：Studio 只向唯一墨痕宿主声明能力（全部未接线），不产生事件/回执。
+  // C-06 适配器V2：Studio 只向唯一墨痕宿主提供最小情境（当前项目）与返回锚点；
+  // 本地常驻聊天助手归属STC-03统一改造（§11.5）；真实事件接线授权前 getAllowedActions 为诚实空列表。
+  const projectIdRef = useRef("");
   useEffect(() => {
     registerWorkfaceAdapterIfAbsent({
       id: "studio",
       label: "创作 Studio",
-      capabilities: { context: false, taskStatus: false, receipt: false },
+      getContext: () => ({
+        surface: "studio",
+        label: "创作 Studio",
+        typedObjectRefs: projectIdRef.current
+          ? [{ dataMode: "LIVE", type: "project", id: projectIdRef.current, sourceSurface: "studio" }]
+          : [],
+        projectRef: projectIdRef.current
+          ? { dataMode: "LIVE", type: "project", id: projectIdRef.current, sourceSurface: "studio" }
+          : undefined,
+        intent: "creation",
+        purpose: "studio_work",
+        scope: [],
+        returnAnchor: { surface: "studio", path: "/studio" },
+        updatedAt: new Date().toISOString(),
+      }),
+      getAllowedActions: () => [],
+      getReturnAnchor: () => ({ surface: "studio", path: "/studio" }),
+      subscribeTaskState: () => () => {},
     });
   }, []);
   // Owner 决定：研究「项目」对用户隐形。页面不再要求选择或命名项目；用户发出第一句话时
   // 由后台自动建立一份研究底稿并绑定本次创作，界面只把它当作「以往研究档案」在抽屉里可见。
   const [projects,setProjects]=useState<StudioProject[]>([]);
   const [projectId,setProjectId]=useState("");
+  projectIdRef.current = projectId;
+  // 项目切换通知宿主重读情境；不产生事件或回执。
+  useEffect(() => {
+    notifyWorkfaceContextChange();
+  }, [projectId]);
   const [projectLoading,setProjectLoading]=useState(true);
   const [projectBusy,setProjectBusy]=useState(false);
   const [projectError,setProjectError]=useState<string|null>(null);

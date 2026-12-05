@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { buildWatchHref } from "../../lib/watch-entry";
+import { useMohenHost } from "../lib/mohen/host-context";
 
 // 桌面主导航顺序（体验合同§1.2）：HOME、EXP、Studio、WATCH；
 // Personal Space经账户入口进入，Admin仅向获授权身份显示入口（显隐不构成授权）。
@@ -31,6 +32,12 @@ type ToolMenu = "" | "search" | "notify" | "user";
 export default function GlobalNav() {
   const pathname = usePathname();
   const router = useRouter();
+  // Demo隔离（B3 §12.2）：演示身份不读取真实账户。演示模式下导航不请求
+  // /api/session/me，不显示真实身份；退出演示后恢复真实会话刷新。
+  const host = useMohenHost();
+  const demoMode: "LIVE" | "DEMO" = host.mode === "DEMO" ? "DEMO" : "LIVE";
+  const demoModeRef = useRef<"LIVE" | "DEMO">(demoMode);
+  demoModeRef.current = demoMode;
   const [user, setUser] = useState<SessionUser | null>(null);
   const [logoutError, setLogoutError] = useState(false);
   const [openMenu, setOpenMenu] = useState<ToolMenu>("");
@@ -49,6 +56,15 @@ export default function GlobalNav() {
   const userBtnRef = useRef<HTMLButtonElement>(null);
 
   const refreshSession = useCallback(async () => {
+    // 演示模式：不读取真实账户身份（DemoActor 由固定横幅标识，不映射 public.users）。
+    if (demoModeRef.current === "DEMO") {
+      userIdRef.current = null;
+      setNotifications([]);
+      setNotificationUnreadCount(0);
+      setNotificationStatus("idle");
+      setOpenMenu((current) => current === "notify" ? "" : current);
+      return "unauthenticated" as const;
+    }
     try {
       const response = await fetch("/api/session/me", { cache: "no-store" });
       if (!response.ok) {
@@ -97,6 +113,24 @@ export default function GlobalNav() {
     window.addEventListener("focus", onFocus);
     return () => window.removeEventListener("focus", onFocus);
   }, [pathname, refreshSession]);
+
+  // 模式切换：进入演示清除真实身份状态（不混用身份）；退出演示恢复真实会话。
+  const prevModeRef = useRef<"LIVE" | "DEMO" | null>(null);
+  useEffect(() => {
+    const prev = prevModeRef.current;
+    prevModeRef.current = demoMode;
+    if (prev === null || prev === demoMode) return;
+    if (demoMode === "DEMO") {
+      userIdRef.current = null;
+      setUser(null);
+      setNotifications([]);
+      setNotificationUnreadCount(0);
+      setNotificationStatus("idle");
+      setOpenMenu((current) => (current === "notify" || current === "user") ? "" : current);
+    } else {
+      void refreshSession();
+    }
+  }, [demoMode, refreshSession]);
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
@@ -269,6 +303,9 @@ export default function GlobalNav() {
         </div>
 
         <div className="mo-nav__tools">
+          <Link className="mo-nav__tool mo-nav__tool--demo" href="/demo" title="演示体验">
+            演示
+          </Link>
           <button
             ref={searchBtnRef}
             className="mo-nav__tool"

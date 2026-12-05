@@ -53,12 +53,25 @@ type PublishedWork = {
 };
 
 export default function AdminWorkbench({ summary }: { summary: ProductionRelationSummary }) {
-  // C-06 渐进接入：Admin 只向唯一墨痕宿主声明能力（全部未接线），不产生事件/回执。
+  // C-06 适配器V2：Admin 只向唯一墨痕宿主提供最小情境与返回锚点；
+  // 真实治理协作事件接线授权前 getAllowedActions 为诚实空列表，不产生事件/回执。
   useEffect(() => {
     registerWorkfaceAdapterIfAbsent({
       id: "admin",
       label: "运营管理 Admin",
-      capabilities: { context: false, taskStatus: false, receipt: false },
+      getContext: () => ({
+        surface: "admin",
+        label: "运营管理 Admin",
+        typedObjectRefs: [],
+        intent: "governance_overview",
+        purpose: "admin_work",
+        scope: [],
+        returnAnchor: { surface: "admin", path: "/admin" },
+        updatedAt: new Date().toISOString(),
+      }),
+      getAllowedActions: () => [],
+      getReturnAnchor: () => ({ surface: "admin", path: "/admin" }),
+      subscribeTaskState: () => () => {},
     });
   }, []);
 

@@ -7,6 +7,11 @@ import {
   type HomePerspective,
   type PerspectiveFeedState,
 } from "../../lib/home-perspectives";
+import {
+  notifyWorkfaceContextChange,
+  registerWorkfaceAdapterIfAbsent,
+  unregisterWorkfaceAdapter,
+} from "../lib/mohen/adapter-contract";
 
 const ROAM_INTERVAL_MS = 6000;
 
@@ -33,6 +38,34 @@ export default function HomeDiscoveryStage({
   playingRef.current = playing;
   const selectedRef = useRef(selectedKey);
   selectedRef.current = selectedKey;
+
+  // C-06 适配器V2：HOME 只向唯一墨痕宿主提供最小情境与返回锚点；
+  // 真实事件接线（P1-02/E-04）授权前 getAllowedActions 为诚实空列表。
+  useEffect(() => {
+    registerWorkfaceAdapterIfAbsent({
+      id: "home",
+      label: "首页 HOME",
+      getContext: () => ({
+        surface: "home",
+        label: "首页 HOME",
+        typedObjectRefs: [],
+        intent: playingRef.current ? "auto_roaming" : "browsing",
+        purpose: "discovery",
+        scope: [],
+        returnAnchor: { surface: "home", path: "/", viewKey: selectedRef.current },
+        updatedAt: new Date().toISOString(),
+      }),
+      getAllowedActions: () => [],
+      getReturnAnchor: () => ({ surface: "home", path: "/", viewKey: selectedRef.current }),
+      subscribeTaskState: () => () => {},
+    });
+    return () => unregisterWorkfaceAdapter("home");
+  }, []);
+
+  // 情境变化（视角切换/漫游状态）通知宿主重读 getContext；不产生事件或回执。
+  useEffect(() => {
+    notifyWorkfaceContextChange();
+  }, [selectedKey, playing]);
 
   useEffect(() => {
     // 减少动态偏好：默认不自动漫游。

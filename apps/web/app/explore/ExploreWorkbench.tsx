@@ -10,6 +10,11 @@ import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
 import { deriveSpatialPanelState, type SpatialPanelState } from "../../lib/spatial-evidence-view";
 import { classifyRelationEdges, type RelationEdgeView } from "../../lib/relation-edge-evidence";
 import { applyExplorationEvent, createExplorationModel, type ExplorationModelState } from "../../lib/exploration-model";
+import {
+  notifyWorkfaceContextChange,
+  registerWorkfaceAdapterIfAbsent,
+  unregisterWorkfaceAdapter,
+} from "../lib/mohen/adapter-contract";
 
 class ExplorationRequestError extends Error {}
 
@@ -186,6 +191,40 @@ export default function ExploreWorkbench({
   // X-04 空间证据（API-018）：首次打开空间观察时读取一次，各状态诚实呈现
   const [spatialState, setSpatialState] = useState<SpatialPanelState>({ kind: "loading" });
   const spatialFetched = useRef(false);
+
+  // C-06 适配器V2：EXP 只向唯一墨痕宿主提供最小情境（当前问题/会话引用）与返回锚点；
+  // 真实事件接线授权前 getAllowedActions 为诚实空列表。
+  const sessionRef = useRef<string | null>(null);
+  sessionRef.current = sessionId;
+  const questionRef = useRef("");
+  questionRef.current = question;
+  useEffect(() => {
+    registerWorkfaceAdapterIfAbsent({
+      id: "exp",
+      label: "探索 EXP",
+      getContext: () => ({
+        surface: "exp",
+        label: "探索 EXP",
+        typedObjectRefs: sessionRef.current
+          ? [{ dataMode: "LIVE", type: "exploration_session", id: sessionRef.current }]
+          : [],
+        intent: questionRef.current ? "user_question" : undefined,
+        purpose: "exploration",
+        scope: [],
+        returnAnchor: { surface: "exp", path: "/explore", panelState: "open" },
+        updatedAt: new Date().toISOString(),
+      }),
+      getAllowedActions: () => [],
+      getReturnAnchor: () => ({ surface: "exp", path: "/explore" }),
+      subscribeTaskState: () => () => {},
+    });
+    return () => unregisterWorkfaceAdapter("exp");
+  }, []);
+
+  // 情境变化（提问/会话建立）通知宿主重读 getContext；不产生事件或回执。
+  useEffect(() => {
+    notifyWorkfaceContextChange();
+  }, [sessionId, question]);
 
   function retrySpatialEvidence() {
     spatialFetched.current = false;

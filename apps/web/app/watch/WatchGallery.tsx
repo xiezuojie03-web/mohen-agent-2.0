@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { PublishedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import { WATCH_ENTRY_FROM_LABELS, type WatchEntry } from "../../lib/watch-entry";
-import { registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
+import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
 
 function parseBeats(content: string): Beat[] {
   try {
@@ -101,17 +101,52 @@ export default function WatchGallery({ entry }: { entry?: WatchEntry }) {
   const entryConsumedRef = useRef(false);
   const chapterAppliedRef = useRef(false);
 
+  // C-06 适配器V2：WATCH 只向唯一墨痕宿主提供最小情境（含当前已发布作品的精确 typed ref）与返回锚点；
+  // 真实协作动作接线授权前 getAllowedActions 为诚实空列表，不产生事件/回执。
+  const currentRef = useRef(current);
+  currentRef.current = current;
+  const playingRef = useRef(playing);
+  playingRef.current = playing;
   useEffect(() => {
     registerWorkfaceAdapterIfAbsent({
       id: "watch",
       label: "观看 WATCH",
-      capabilities: { context: false, taskStatus: false, receipt: false },
+      getContext: () => {
+        const work = selectedRef.current;
+        return {
+          surface: "watch",
+          label: "观看 WATCH",
+          typedObjectRefs: work
+            ? [{ dataMode: "LIVE" as const, type: "work" as const, id: work.work_id, revision: work.revision_id, sourceSurface: "watch" }]
+            : [],
+          intent: playingRef.current ? "watching" : "browsing_work",
+          purpose: "watch_published_work",
+          scope: [],
+          returnAnchor: work
+            ? { surface: "watch", path: `/watch?work=${encodeURIComponent(work.work_id)}&revision=${encodeURIComponent(work.revision_id)}`, viewKey: String(currentRef.current) }
+            : { surface: "watch", path: "/watch" },
+          updatedAt: new Date().toISOString(),
+        };
+      },
+      getAllowedActions: () => [],
+      getReturnAnchor: () => (selectedRef.current
+        ? {
+            surface: "watch",
+            path: `/watch?work=${encodeURIComponent(selectedRef.current.work_id)}&revision=${encodeURIComponent(selectedRef.current.revision_id)}`,
+            viewKey: String(currentRef.current),
+          }
+        : { surface: "watch", path: "/watch" }),
+      subscribeTaskState: () => () => {},
     });
     return () => unregisterWorkfaceAdapter("watch");
   }, []);
 
   const selectedRef = useRef(selected);
   selectedRef.current = selected;
+  // 作品/章节/播放状态变化通知宿主重读情境；不产生事件或回执。
+  useEffect(() => {
+    notifyWorkfaceContextChange();
+  }, [selected?.work_id, selected?.revision_id, current, playing]);
   const requestVersion = useRef(0);
 
   // Recheck current server eligibility before further consumption. Polling bounds

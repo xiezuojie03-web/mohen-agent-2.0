@@ -1,30 +1,39 @@
 // G-05 宿主状态载体（纯 TS）：只承载，不产生。
 // 真实 ContextEnvelope / TaskReceipt 由专业授权门 P1-02 之后的 Runtime 接线产生；
-// 本模块载体字段在接线前恒为 null / DISCONNECTED，绝不自行构造事件或回执，
+// Live 接线前恒为 NOT_CONNECTED 且 envelope/receipt 为 null，绝不自行构造事件或回执，
 // 也不另建第二套任务状态机（真实状态复用体验合同 §9.3 的 TaskReceipt 层级）。
-export type HostConnection = "DISCONNECTED";
+// DEMO 模式由本地确定性 DemoMohenAdapter 驱动，所有产出带 simulated 标记。
+import type {
+  CheckpointRef,
+  ContextEnvelopeV1,
+  MohenConnection,
+  MohenVisibleState,
+  TaskReceipt,
+  WorkfaceId,
+} from "./types";
 
-export interface ContextEnvelopeCarrier {
-  taskId: string | null;
-  taskPhase: string | null;
-  summary: string | null;
-}
-
-export interface TaskReceiptCarrier {
-  receiptId: string | null;
-  state: string | null;
-}
+export type HostConnection = MohenConnection;
 
 export interface HostState {
+  mode: "LIVE" | "DEMO";
   connection: HostConnection;
-  envelope: ContextEnvelopeCarrier;
-  receipt: TaskReceiptCarrier;
+  visibleState: MohenVisibleState;
+  envelope: ContextEnvelopeV1 | null;
+  receipt: TaskReceipt | null;
+  checkpoint: CheckpointRef | null;
+  activeSurface: WorkfaceId | null;
+  lastError: string | null;
 }
 
 export function createInitialHostState(): HostState {
   return {
-    connection: "DISCONNECTED",
-    envelope: { taskId: null, taskPhase: null, summary: null },
-    receipt: { receiptId: null, state: null },
+    mode: "LIVE",
+    connection: "NOT_CONNECTED",
+    visibleState: "QUIET",
+    envelope: null,
+    receipt: null,
+    checkpoint: null,
+    activeSurface: null,
+    lastError: null,
   };
 }

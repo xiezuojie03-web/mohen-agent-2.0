@@ -1,17 +1,30 @@
-// C-06 六工作面适配器契约：各工作面以适配器向唯一宿主注册能力声明。
-// 注册只声明能力（全部为 false 时表示尚未接线），不产生事件、不回执。
-// 真实事件接线由专业授权门 P1-02 之后的 Runtime 段完成；宿主不得据此渲染事件/回执。
-export const WORKFACE_IDS = ["home", "exp", "studio", "watch", "personal", "admin"] as const;
-export type WorkfaceId = (typeof WORKFACE_IDS)[number];
+// C-06 六工作面适配器契约 V2（B3 V1.5 §13.6 / STC-01）：
+// 工作面以适配器向唯一宿主提供最小情境与能力。V2 从声明式布尔值升级为行为合同：
+//   getContext / getAllowedActions / getReturnAnchor / subscribeTaskState。
+// 注册只声明能力与情境，不产生事件、不回执；真实事件接线由 Runtime 授权门（P1-02/E-04）
+// 之后的接线完成，宿主不得据此渲染事件/回执。
+import type {
+  ExperienceActionType,
+  ReturnAnchorV1,
+  WorkfaceContext,
+  WorkfaceId,
+} from "./types";
+import { WORKFACE_IDS } from "./types";
+
+export type { WorkfaceId } from "./types";
+export { WORKFACE_IDS } from "./types";
 
 export interface WorkfaceAdapter {
   id: WorkfaceId;
   label: string;
-  capabilities: {
-    context: boolean;
-    taskStatus: boolean;
-    receipt: boolean;
-  };
+  /** 当前工作面最小情境；无焦点/无内容时必须诚实返回最小结构而非编造。 */
+  getContext(): WorkfaceContext | null;
+  /** 当前允许的体验动作；Live 接线前为诚实空列表。 */
+  getAllowedActions(): ExperienceActionType[];
+  /** 合法返回锚点（仅站内安全路径）。 */
+  getReturnAnchor(): ReturnAnchorV1 | null;
+  /** 订阅工作面任务状态变化（Live 接线前无事件，返回可安全调用的退订）。 */
+  subscribeTaskState(listener: () => void): () => void;
 }
 
 const registry = new Map<WorkfaceId, WorkfaceAdapter>();
@@ -32,8 +45,13 @@ function notifyRegistry(): void {
   for (const listener of [...registryListeners]) listener();
 }
 
+/** 工作面情境变化（焦点/对象/任务切换）时通知宿主重读 getContext；不产生事件或回执。 */
+export function notifyWorkfaceContextChange(): void {
+  notifyRegistry();
+}
+
 function clone(adapter: WorkfaceAdapter): WorkfaceAdapter {
-  return { ...adapter, capabilities: { ...adapter.capabilities } };
+  return { ...adapter };
 }
 
 export function registerWorkfaceAdapter(adapter: WorkfaceAdapter): void {
@@ -65,4 +83,8 @@ export function getWorkfaceAdapter(id: WorkfaceId): WorkfaceAdapter | undefined 
 
 export function listRegisteredWorkfaces(): WorkfaceAdapter[] {
   return [...registry.values()].map(clone);
+}
+
+export function getRegisteredWorkfaceCount(): number {
+  return registry.size;
 }
