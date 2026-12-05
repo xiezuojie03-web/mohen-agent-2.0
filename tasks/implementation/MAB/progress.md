@@ -2622,3 +2622,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **40项基线冻结：** 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS；处置A=17、B=13、C=8、共享=2；详见STC-00报告§4。
 - **下一步：** STC-01｜全局体验底座、唯一MoHen Host与Demo运行底座（PLAN V1.55 §7.2 STC-01合同；G-01、G-03—G-07、C-06）。
 - **提交回执：** commit 3555689481e83948ca77ad59b147a250ee3f0df6（parent b1a16646，4文件：STC-00报告新增+CURRENT/AUTHORITY_INDEX/progress更新）；推送main fast-forward成功（b1a16646..35556894）；推送后CI按run记录复核：ci.yml run 2711（47491029744，35556894）SUCCESS 1m38s、run 2712（47491051960，a506fb22）SUCCESS 1m24s；m1 HTTP按路径过滤不触发（E-07在首次代码推送后重跑）。
+
+---
+
+## MAB-STC-01-V15-01｜STC-01全局体验底座、唯一MoHen Host与Demo运行底座回执（2026-12-05）
+
+- **决策ID：** MAB-STAGE-C-AUTH-02（Owner 2026-12-05正式指令第3条：STC-00通过后进入STC-01，权限边界同前）；STC-01判定登记为MAB-STC-01-V15-01。
+- **起止HEAD：** 起始HEAD 1a8a6a9e（=STC-00最终main HEAD，工作区仅STC-01改动）；代码提交0eb3097b、测试提交5859ecdc；本回执所在提交SHA见文末回写行。
+- **读取来源（章节已核）：** 五份固定入口于STC-00批次完整读取、本批按索引定向回读（PLAN V1.55 §7.2 STC-01十条合同全文、B3 V1.5 §11.2/§12/§13.1—§13.3/§13.6/§13.9、STC-00报告§4冻结基线、AUTHORITY_INDEX MAB-STC-00-V15-01）；PDW-06 R4屏幕级基线；MHKA-02/04/05及EXPERIENCE/AGENT/AGENT_PROFESSIONAL_CAPABILITIES/SECURITY_ACCESS专业合同相关章节。
+- **实际变更：** 见STC-01交付报告V1.0 §4（17个改造/新增代码文件、9个测试文件）。核心：静态悬浮宿主→统一状态宿主；六工作面Adapter升级V2合同（getContext/getAllowedActions/getReturnAnchor/subscribeTaskState）；全局DemoSessionProvider/ModeBanner/Demo路由/网络隔离守卫；ContextEnvelopeV1/TaskReceipt/ExecutionReceipt/Checkpoint类型合同；Demo执行全程标记simulated。**API/Schema/RLS/GRANT/Storage/Vercel/部署/付费模型：零变更。**
+- **保留资产：** layout、GlobalNav、GlobalFooter、MobileNav、design tokens、host-context/adapter-contract（原地升级）、packages/agent-runtime、packages/experience-engine、packages/data-access、M5执行/回执Repository——零删除、零平行真源。
+- **测试与自检：** typecheck 7/7 PASS；`pnpm test:unit` 957/960 PASS、3个非本批失败（mab-m5-formal-chain-wiring 2项=本地隔离dev库M5数据依赖、k7-five-themes 1项=真实外网偶发超时且隔离复跑PASS）；本批全部单元测试（host-adapter-contract重写11 + mohen/四文件29）PASS；`pnpm --filter @mohen/web build` PASS；e2e STC-01两spec共10测试全PASS，受影响stc04/stc05 C-06断言更新后全PASS，stc02相邻回归全PASS（2个加载竞态已加固并隔离复跑绿）。CI与MAB M1 isolated HTTP结果见推送后回写行（E-07销项证据）。
+- **判定：** STC-01_PASS_WITH_LIVE_HOLDS —— PLAN §7.2 STC-01第10条准出条件全部满足；允许推进STC-02—STC-05（须Owner逐批授权）。
+- **HOLD/DEFER及边界：** E-04/P1-02（全局MoHen真实Agent Runtime事件链、真实TaskReceipt/权限接线）Live段保持HOLD，Host永远呈现QUIET+诚实HOLD态；E-01—E-03/E-05—E-08、D-01—D-06按STC-00报告§6继承不解除；不宣称C-06全工作面完成。
+- **40项基线：** 全局计数维持25 PARTIAL/12 FAIL/3 HOLD/0 PASS（STC-06统一复核前不变）；本批7项分段状态：G-01/G-03/G-06 Demo/UI段PASS（R-01回归待STC-06）、G-07维持PARTIAL（Demo隔离加固）、G-04/G-05/C-06 Demo段PASS+Live段HOLD，详见STC-01报告§3。
+- **下一步：** STC-02｜HOME/EXP自身能力及C-01（PLAN V1.55 §7.2 STC-02合同）；须Owner对STC-02批次明确授权后开工。
+- **提交回执：** 见推送后回写行。
