@@ -2662,4 +2662,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **判定：** STC-01-R整改有效，五项缺陷消除；STC-01仍为 PASS_WITH_LIVE_HOLDS，不因本整改自动等同STC-01正式通过（正式准出仍受Live段E-04/P1-02与Owner UX签收STC-06约束）。
 - **HOLD/DEFER及边界：** E-04/P1-02 Live段继续HOLD；E-01—E-03/E-05—E-08、D-01—D-06按STC-00报告§6继承；生产DB零写入的行数前后对照NOT_VERIFIED（无只读DB授权，以代码+网络隔离证据作为可获得证据）；非本范围观察项（Demo活跃session全量刷新的hydration告警、host-state反向依赖、taskId模块级序号、messages元素校验粒度）记录不处理。
 - **下一步：** STC-02｜HOME/EXP自身能力及C-01（PLAN V1.55 §7.2 STC-02合同）；须Owner对STC-02批次明确授权后开工。
-- **提交回执（推送后回写，2026-12-05）：** 待推送后回写。
+- **提交回执（2026-12-05）：** 三个提交按序推送 main fast-forward 成功：代码 `ce2ea3f2`（9文件 +389/−36）、测试 `533689ab`（6文件 +393/−1，新增host-state.test.ts）、文档 `69ef3f86`（STC-01-R报告V1.0新增+CURRENT/progress同步）；推送范围 `509f5f06..69ef3f86`，推送前重核origin/main=`509f5f06`无并发写入，推送后远端main=`69ef3f86b7c563dfe5c4c34d45a9289ae1aebaec`（与本地一致）。推送后CI回读：ci.yml run 2719（47505373873 @ 69ef3f86）SUCCESS。MAB M1 isolated HTTP 红灯（E-07）维持移交维护批次，本次不改变。
