@@ -9,13 +9,14 @@ STC-01-R定点整改与独立复验：代码ce2ea3f2、测试533689ab、文档�
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
 B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.7；HOME A—F与EXP §11.4.1—§11.4.13施工依据已补全）
 当前生产代码基线：94a5533e（STC-01-R定点整改已推送main并部署生产 https://mohen-agent-2-0.vercel.app；生产实例 mohen-agent-2-0-l1mg109dw-napoles1.vercel.app，2026-12-05）
-当前活动任务：MAB-EXP-BLUEPRINT-01｜EXP页面基线核查、工程差距识别与施工图定点补全 — 已完成文档补全与独立技术审查；B3 V1.7 §11.4.1—§11.4.13为唯一EXP施工图，PLAN V1.57同步；下一任务仍为STC-02（HOME/EXP自身能力及C-01），须Owner明确批次启动授权；HOME与EXP生产代码施工均未因文档完成而启动。STC-01 PASS_WITH_LIVE_HOLDS及STC-01-R整改复验状态保持不变。
+当前活动任务：MAB-STC-02-AUTH-01｜STC-02 HOME知识世界与EXP对象驱动探索 — Owner于2026-12-05正式授权开工（PLAN V1.57 §7.2 + B3 V1.7 §11.3.1—§11.4.13）；主责Mapping G-02、H-01、H-02、X-01—X-04、C-01。HOME/EXP施工图定点补全已回写本地main（HEAD e68ccb66）。STC-01 PASS_WITH_LIVE_HOLDS及STC-01-R整改复验状态保持不变。
 
 ## 1. 当前授权与状态
 
 - 阶段B V1.1已于2026-12-04由Owner正式签署；V1.2是同一总报告的签署后补充版本，不撤销V1.1签署。
 - Owner于2026-12-05授权本专项：PDW-00—06最终签收成果作为本专项产品体验验收依据，PDW-06 R4作为屏幕级布局/视觉/交互基线；技术合同完整性、架构一致性和工程可实现性由执行方负责。
 - Owner于2026-12-05另正式下达Stage C新范围授权（MAB-STAGE-C-AUTH-02）：基于B3 V1.5与PLAN V1.55重新启动阶段C，先执行STC-00，通过后按PLAN推进STC-01—06；所有提交必须推送main。后续B3 V1.6/PLAN V1.56及B3 V1.7/PLAN V1.57仅为HOME/EXP施工图依据补全和指针同步，不扩大授权。Live生产权限、数据库修改、Vercel部署、付费服务调用不自动获批，逐项按授权条件执行。
+- Owner于2026-12-05正式授权STC-02建设批次（MAB-STC-02-AUTH-01）：按PLAN V1.57 §7.2与B3 V1.7 §11.3.1—§11.4.13执行HOME/EXP自身能力及C-01，完成后推送main并部署供Owner审核。本批仅授权Demo/UI与既有只读Live能力；生产DB/Schema/RLS/GRANT、Storage、付费模型、真实Agent Runtime接线（P1-02/E-04）、H-13/H-18证据门不随本批自动获批。
 - 本专项授权（MAB-PDW-RETRANSLATION-01）仅覆盖阶段B文档修订、B3施工图补全、PLAN/STC修订、技术完整性审查和本地开发平台交接；不授权生产代码、数据库、Schema/Migration、RLS/GRANT、Storage、Vercel配置、部署或Stage C施工。
 - 阶段C旧授权范围内STC-00—STC-06已执行；旧代码基线0dfc0924已推送、CI build success并部署生产；Owner真实体验签收仍待完成。旧批次PASS只对B3 V1.4当时授权范围有效，不等于PDW完整体验通过。
 - B3 V1.7及PLAN V1.57为当前STC-00—STC-06任务合同与施工依据；STC-00/01执行时所依据的V1.5/V1.55保留为历史输入。STC-00重新准入于2026-12-05判定PASS（STC-00_PASS_WITH_LIVE_HOLDS）；STC-01于2026-12-05判定PASS（STC-01_PASS_WITH_LIVE_HOLDS）：全局底座、Demo隔离、通用适配合同通过，Live Runtime接线保持HOLD。40项基线25 PARTIAL/12 FAIL/3 HOLD/0 PASS，D-01—D-06与E-01—E-08按STC-00报告登记。
@@ -35,8 +36,9 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 | Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION → 已获授权 → STC-01已准出 | B3 V1.7 §11—§16、PLAN V1.57 §7.2；STC-02—STC-05各批次继续推进 |
 | HOME施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.7 §11.3.1—§11.3.7；未修改生产代码/API/DB/权限/部署 |
 | EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.7 §11.4.1—§11.4.13；PLAN V1.57；未修改生产代码/API/Schema/RLS/Runtime/部署；STC-02尚未启动 |
+| STC-02 HOME/EXP | AUTHORIZED（MAB-STC-02-AUTH-01） | Owner 2026-12-05正式授权；按PLAN V1.57 §7.2+B3 V1.7施工；Demo/UI与既有只读Live；Live写入HOLD |
 | Live服务施工 | CONDITIONAL_HOLD | RLS/GRANT、Personal Schema、WATCH进度Schema、Host Runtime等门未关闭 |
-| Stage C全面重新启动 | IN_PROGRESS（STC-00/STC-01通过，STC-02待Owner授权） | 生产代码/DB/权限/Storage/Vercel/部署/付费模型不随本授权自动获批 |
+| Stage C全面重新启动 | IN_PROGRESS（STC-00/STC-01通过，STC-02已获授权进行中） | 生产代码/DB/权限/Storage/Vercel/部署/付费模型不随本授权自动获批 |
 | H-17 | PASS / CLOSED | 历史H2证据继承 |
 | H-18 | PARTIAL / BLOCKED_REAL_DATA | 真实空间主张/关联/适用证据不足；高级空间能力保持HOLD |
 
@@ -80,7 +82,7 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 
 STC-01-R定点整改与独立复验完成（2026-12-05，MAB-STC-01-R-01）：五项审计缺陷（A 并列布局 / B 刷新恢复 / C 重复与计时器竞争 / D 网络隔离补强 / E Live OPEN 与身份校验）全部消除；typecheck 7/7、静态守卫 PASS、build PASS、mohen 单测 49/49、e2e 14/14。核验HEAD见progress.md回执（代码 ce2ea3f2、测试 533689ab、文档后续提交）。STC-01 仍为 PASS_WITH_LIVE_HOLDS，本次不自动等同于 STC-01 正式通过——正式准出仍受 Live 段（E-04/P1-02）与 Owner UX 签收（STC-06）约束。生产 DB 零写入的行数前后对照标记 NOT_VERIFIED（无只读 DB 授权）。
 
-- 下一任务：STC-02｜HOME知识世界与EXP对象驱动探索；HOME/EXP施工图定点补全均已完成（PLAN V1.57 §7.2 STC-02合同；B3 V1.7 §11.3.1—§11.4.13；Mapping G-02、H-01、H-02、X-01—X-04、C-01）。须Owner对STC-02批次明确授权后开工。
+- 下一任务：STC-02｜HOME知识世界与EXP对象驱动探索（进行中，MAB-STC-02-AUTH-01已获授权）。HOME/EXP施工图定点补全均已完成（PLAN V1.57 §7.2 STC-02合同；B3 V1.7 §11.3.1—§11.4.13；Mapping G-02、H-01、H-02、X-01—X-04、C-01）。施工完成后推送main并部署供Owner审核。
 - Owner决策项（D-01—D-06）未获批前：不修改生产数据库/Schema/RLS/GRANT、不动Storage/Vercel配置、不部署、不调用未授权付费模型。
 - E-04/P1-02（全局MoHen真实Runtime事件链）继续HOLD：Host只呈现QUIET+诚实HOLD态；D-01/D-02获批前不接线。
 - STC-06最终验收分层：DEMO_PASS/LIVE_PASS/CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF互不替代；Owner签收以真实运行产品为准。

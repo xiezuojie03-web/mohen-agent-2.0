@@ -2765,3 +2765,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
   - **施工图文档质量：PASS。** 达到本地开发平台按B3 §11.4.1读取路线即可执行EXP Demo/前端施工、无需重新研究设计意图的深度；Live HOLD仍按专业授权门执行。
 - **状态分层：** EXP生产代码实现NOT_STARTED；EXP产品体验验收NOT_STARTED；STC-02批次启动授权仍待Owner明确授权。Demo/Live施工合同完成不等于产品已实现。
 - **提交回执：** 本轮所有变更均直接进入GitHub main，均为文档提交，无代码/API/DB/Schema/RLS/GRANT/Storage/Runtime/Vercel/部署变更。关键提交序列：B3 `ea5d88eb` → `d2ff7d52` → `4487ebb2` → `e2af9557` → `77a54287`；PLAN `de7aabe3` → `302bf9a1`；AUTHORITY_INDEX `19c525cc` → `48262862` → `20e7620d` → `2aa666e4` → `5fc6101c` → `b36b27cd`；AGENTS `dfb9cb35`；CURRENT `898387c1` → `051b53f3`。本回执提交见本文件当前main提交。
+
+
+---
+
+## MAB-STC-02-AUTH-01｜STC-02批次启动授权登记（2026-12-05）
+
+- **授权来源：** Owner 2026-12-05正式指令：① 将云端HOME/EXP施工图定点补全成果回写本地main；② 回写后正式授权STC-02，按PLAN V1.57 §7.2与B3 V1.7执行施工，完成后推送GitHub main并部署上线提交Owner审核。
+- **回写核验：** 起始本地HEAD `3efc11d0`；`git fetch`+`git pull --ff-only`后本地HEAD `e68ccb66`，与origin/main一致；34个云端文档提交（HOME施工图补全、EXP施工图补全、B3 V1.7、PLAN V1.57、AUTHORITY_INDEX/CURRENT/AGENTS同步）全部落地。工作区无业务代码未提交改动。
+- **主责Mapping：** G-02、H-01、H-02、X-01—X-04、C-01（HOME→EXP）。
+- **施工依据：** B3 V1.7 §11.3.1—§11.3.7（HOME）、§11.4.1—§11.4.13（EXP）、§12（Demo施工与隔离）、§13.1—§13.9（统一技术合同）；PLAN V1.57 §7.2 STC-02。
+- **授权边界（不随本批自动获批）：** 生产数据库Migration/Schema/RLS/GRANT、Storage、Vercel配置（代码推送触发的既有自动部署除外）、付费模型调用、真实Agent Runtime接线（P1-02/E-04）、H-13/H-18证据门。Live写入保持HOLD；本批只施工Demo/UI与既有只读Live能力。
+- **验收分层：** DEMO_PASS / LIVE_HOLD / CI_PASS / DEPLOY_PASS / OWNER_UX_SIGNOFF 分别记录；Demo通过不替代Live，Owner审核以真实运行产品为准。
+- **本次变更：** AUTHORITY_INDEX新增MAB-STC-02-AUTH-01及§14；CURRENT更新活动任务/授权/状态表/断点为STC-02进行中；本progress追加授权回执。均为文档/状态镜像变更，无代码/DB/权限/部署变更。

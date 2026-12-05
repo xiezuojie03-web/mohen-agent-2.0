@@ -57,6 +57,7 @@
 | MAB-STAGE-C-AUTH-02 | Owner于2026-12-05正式下达《MAB Stage C 正式施工指令》：基于B3 V1.5与PLAN V1.55重新启动阶段C，先执行STC-00，通过后严格按PLAN V1.55推进STC-01—06；所有提交必须推送GitHub main。权限边界：本授权不等于Live生产权限、数据库修改权限、Vercel部署权限或付费服务调用权限自动获批；数据库Migration、生产Schema、RLS/GRANT、Storage、Vercel配置、生产部署、付费模型调用必须逐项核对对应授权条件。验收分层：DEMO_PASS/LIVE_PASS/CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF不得相互替代；Owner最终签收必须建立在真实运行产品上。B3 V1.7/PLAN V1.57是后续施工依据文档补充，不扩大本授权；本授权取代MAB-STC-REENTRY-01中"新范围NOT_AUTHORIZED"的状态，但旧B3 V1.4范围授权（MAB-STAGE-C-AUTH-01等）的效力边界不变。后续B3 V1.6/V1.7与PLAN V1.56/V1.57仅补全施工依据及指针，不扩大原授权；STC-02仍须取得明确批次启动授权。 | Owner 2026-12-05正式施工指令原文；PLAN V1.55 §7.2；B3 V1.5 §15—§16 | STC-00—STC-06全部任务 |
 | MAB-STC-00-V15-01 | STC-00重新准入于2026-12-05判定PASS（STC-00_PASS_WITH_LIVE_HOLDS）：PLAN V1.55 §7.2 STC-00第7条四项准出条件全部满足；施工输入Blob冻结见STC-00报告§2；40项Mapping整改基线冻结为25 PARTIAL/12 FAIL/3 HOLD/0 PASS，处置A=17/B=13/C=8/共享=2；登记D-01—D-06（需Owner决策）与E-01—E-08（继续HOLD，含m1 HTTP红灯run 47375439520、生产HTTP/浏览器NOT_VERIFIED）。允许进入STC-01；Live RLS/GRANT、Personal/WATCH Schema、Runtime接线等HOLD门不因本判定解除。 | `tasks/results/MAB/墨痕_STC-00_StageC重新准入与基线冻结报告_20261205_V1.0.md`；PLAN V1.55 §7.2 STC-00；B3 V1.5 §14 | STC-01—STC-06及40项Mapping整改 |
 | MAB-STC-01-V15-01 | STC-01于2026-12-05判定PASS（STC-01_PASS_WITH_LIVE_HOLDS）：PLAN V1.55 §7.2 STC-01第10条准出条件全部满足。全局底座=唯一统一状态宿主（静态悬浮宿主已替换）+六工作面V2适配合同（getContext/getAllowedActions/getReturnAnchor/subscribeTaskState）+全局AppShell按R4重组；Demo运行底座=进入/退出/重置、确定性模拟任务状态机、Receipt/结果返回（全程simulated标记）、sessionStorage持久化与网络隔离守卫（Demo零/api/**调用）；Live段=Host只呈现QUIET+诚实HOLD态（E-04/P1-02）。API/Schema/RLS/GRANT/Storage/Vercel/部署/付费模型零变更；不创建第二Agent/Runtime/ExecutionReceipt。40项全局计数维持25/12/3/0至STC-06统一复核；本批7项分段状态见报告§3。 | `tasks/results/MAB/墨痕_STC-01_全局体验底座唯一MoHenHost与Demo运行底座交付报告_20261205_V1.0.md`；PLAN V1.55 §7.2 STC-01；B3 V1.5 §11.2/§12/§13.1—§13.3/§13.6/§13.9；PDW-06 R4 | STC-02—STC-05及C-06渐进适配 |
+| MAB-STC-02-AUTH-01 | Owner于2026-12-05正式授权STC-02建设批次（HOME知识世界与EXP对象驱动探索；主责Mapping G-02、H-01、H-02、X-01—X-04、C-01 HOME→EXP）。授权范围=按PLAN V1.57 §7.2 STC-02及B3 V1.7 §11.3.1—§11.3.7、§11.4.1—§11.4.13、§12、§13.1—§13.9实施HOME/EXP自身能力与C-01、批次验收，完成后推送GitHub main并部署供Owner审核。本批仅授权Demo/UI与既有只读Live能力施工；不自动授权生产数据库Migration/Schema/RLS/GRANT、Storage、付费模型调用、真实Agent Runtime接线（P1-02/E-04）或H-13/H-18证据门；Live写入保持HOLD。 | Owner 2026-12-05本轮正式任务指令；PLAN V1.57 §7.2 STC-02；B3 V1.7 §11.3.1—§11.4.13 | STC-02及后续STC-03—STC-06 |
 
 ## 3. PDW专项责任来源目录
 
@@ -285,3 +286,11 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **当前唯一施工计划：** tasks/implementation/MAB/PLAN.md，版本V1.57；STC-02仍须Owner明确批次启动授权。
 - **EXP权威读取路线：** B3 §11.4.1；R4 Blob 0102249b419409ee6696347db81ce9527b0e9435；PDW-03 Blob f8c27ff3402e8149b42f1b8e280e11e28da48eeb；PDW-00 Blob 07b72d3ec958c2b569450212c8c51a65f88c142d；PDW-03 R6/R7报告Blob f0b6c6d9edaa2983e3257244eb1f897e18771b1d。
 - **边界：** 本次仅文档补全与权威指针同步；EXP生产代码、API、Schema、RLS/GRANT、Agent Runtime、Vercel/部署均未修改；不改变STC-02范围、40项Mapping、STC编号、依赖或专业授权门。
+
+## 14. 2026-12-05｜STC-02批次启动授权（MAB-STC-02-AUTH-01）
+
+- **授权来源：** Owner 2026-12-05正式指令：将云端HOME/EXP施工图定点补全成果回写本地main（已回写，本地HEAD `e68ccb66`与origin/main一致）后，正式授权STC-02，按PLAN V1.57 §7.2与B3 V1.7执行施工，完成后推送GitHub main并部署上线提交Owner审核。
+- **主责Mapping：** G-02、H-01、H-02、X-01—X-04、C-01（HOME→EXP）。
+- **施工依据：** B3 V1.7 §11.3.1—§11.3.7（HOME）、§11.4.1—§11.4.13（EXP）、§12（Demo施工与隔离）、§13.1—§13.9（统一技术合同）；PLAN V1.57 §7.2 STC-02。
+- **授权边界（不随本批自动获批）：** 生产数据库Migration/Schema/RLS/GRANT、Storage、Vercel配置（代码推送触发的既有自动部署除外）、付费模型调用、真实Agent Runtime接线（P1-02/E-04）、H-13/H-18证据门。Live写入保持HOLD；本批只施工Demo/UI与既有只读Live能力。
+- **验收分层：** DEMO_PASS / LIVE_HOLD / CI_PASS / DEPLOY_PASS / OWNER_UX_SIGNOFF 分别记录；Demo通过不替代Live，Owner审核以真实运行产品为准。
