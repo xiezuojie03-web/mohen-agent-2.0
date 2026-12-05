@@ -62,7 +62,7 @@
 
 | MAB-B3-V18-01 | B3唯一施工图原路径与文档ID不变，当前内容版本V1.8；在V1.7基础上新增Studio §11.5.1—§11.5.10和Admin §11.6.1—§11.6.12，完整补齐R4体验、PDW正式设计、当前main代码事实、对象/状态/交互/API/权限/MoHen/Demo-Live/响应式/差距与验收；不改变40项Mapping、STC批次责任或授权门。 | B3 V1.8 §11.5—§11.6，Blob SHA 75a11a6e69177bda4deaa1b30192806fbce792dc；R4 Blob 0102249b419409ee6696347db81ce9527b0e9435；PDW-02 Blob d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7；PDW-04 Blob 841610e20373b23a7762ec84bdbd3e26e6ea4a0e；PDW-00 Blob 07b72d3ec958c2b569450212c8c51a65f88c142d | STC-03 Studio/Admin施工准备与验收 |
 | MAB-STC-V18-01 | 历史记录：PLAN V1.58曾为STC-00—STC-06唯一任务合同；现由MAB-STC-V19-01（PLAN V1.59）继承。 | PLAN V1.58 §7.2，历史Blob SHA 923f94ad9391b7cc4853009d1b1ed48b024fa616；B3 V1.8 §11.3—§11.6及§16；MAB-STC-V17-01 | 历史版本与决策追溯 |
-| MAB-STC-V19-01 | PLAN V1.59为当前STC-00—STC-06唯一任务合同；在V1.58基础上只校准B3 V1.8当前版本指针、STC-02实际状态及Owner当前批次调度要求，不改变STC编号、40项Mapping、技术依赖或专业授权门。Owner明确要求STC-02本地效果验收前暂不启动STC-03。 | PLAN V1.59 §7.2，Blob SHA ae30a633897c7c9883b7372de7570bec6f4579bc；B3 V1.8 §11.3—§11.6及§16；MAB-STC-V18-01 | STC-00—STC-06当前任务组织、状态及准入/准出 |
+| MAB-STC-V19-01 | PLAN V1.59为当前STC-00—STC-06唯一任务合同；在V1.58基础上只校准B3 V1.8当前版本指针、STC-02实际状态及Owner当前批次调度要求，不改变STC编号、40项Mapping、技术依赖或专业授权门。Owner明确要求STC-02本地效果验收前暂不启动STC-03。 | PLAN V1.59 §7.2，Blob SHA f639e674a0db596e9ef307fb8370eb05cd6c7fd2；B3 V1.8 §11.3—§11.6及§16；MAB-STC-V18-01 | STC-00—STC-06当前任务组织、状态及准入/准出 |
 | MAB-STC-03-BLUEPRINT-01 | Owner授权完成STC-03 Studio/Admin页面基线核查、当前main工程差距识别、B3唯一施工图补全及独立技术审查。STC-03真实施工对象按PLAN V1.57确认，为Studio/Admin，Mapping S-01—S-04、A-01—A-04、M5-01、M5-03；补全后按PLAN V1.59与B3 V1.8执行。STC-03代码施工未启动；Owner当前要求等待STC-02本地效果验收，且STC-03仍须另行批次授权；本任务不授权生产代码/API/Schema/RLS/GRANT/Storage/Runtime/Vercel/部署。 | Owner本轮正式任务指令；PLAN V1.57/V1.59 §7.2 STC-03；B3 V1.8 §11.5—§11.6；PDW-02/04/00及R4；当前main源码证据见progress.md | STC-03后续经授权代码施工及独立验收 |
 
 ## 3. PDW专项责任来源目录
@@ -305,7 +305,7 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 ## 15. 2026-12-05｜B3 V1.8 STC-03 Studio/Admin施工图补全与PLAN V1.59指针校准
 
 - **当前唯一B3施工图：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，内容版本V1.8，Blob SHA 75a11a6e69177bda4deaa1b30192806fbce792dc；Studio施工合同§11.5.1—§11.5.10，Admin施工合同§11.6.1—§11.6.12。
-- **当前唯一施工计划：** tasks/implementation/MAB/PLAN.md，版本V1.59，Blob SHA ae30a633897c7c9883b7372de7570bec6f4579bc；STC-03正式对象仍为Studio/Admin，Mapping与依赖未变。
+- **当前唯一施工计划：** tasks/implementation/MAB/PLAN.md，版本V1.59，Blob SHA f639e674a0db596e9ef307fb8370eb05cd6c7fd2；STC-03正式对象仍为Studio/Admin，Mapping与依赖未变。
 - **当前STC-02状态：** 代码提交序列已进入main，执行方技术自检记录DEMO_PASS；Owner尚未验收本地运行效果，部署与Owner体验签收待完成（CODE_PUSHED_MAIN / DEMO_TECHNICAL_SELF_CHECK_PASS / LOCAL_UX_ACCEPTANCE_PENDING / DEPLOY_PENDING）。Live写入与H-13/E-04保持HOLD。Owner明确要求STC-02本地效果验收前暂不启动STC-03。
 - **设计权威读取：** R4 Blob 0102249b419409ee6696347db81ce9527b0e9435；PDW-02 Blob d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7；PDW-04 Blob 841610e20373b23a7762ec84bdbd3e26e6ea4a0e；PDW-00 Blob 07b72d3ec958c2b569450212c8c51a65f88c142d；PDW-04 R6历史映射报告Blob 476cb6151c5ac6b70b58ee8d200ac416737d7804。
 - **代码事实：** Studio旧三栏主体仍在但五阶段状态投影存在；Admin八工作区导航已存在、四队列仅部分真实接入；Studio/Admin的全局Host Adapter尚未形成Live任务事件链。当前main代码SHA和API证据见progress.md MAB-STC-03-BLUEPRINT-01。
