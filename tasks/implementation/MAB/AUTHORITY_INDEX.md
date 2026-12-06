@@ -35,7 +35,7 @@
 | MAB-PDW-FUSION-01 | PDW有效设计要求已正式进入MHKA-02及其唯一详细体验下位合同，并按专业责任进入MHKA-03/05及EXPERIENCE/API/SECURITY/PERSISTENCE/AGENT/DATA合同；PDW只保留历史来源身份；B0—B2再核验完成，B3最终准出PASS；B4已PASS；H-18仍PARTIAL/BLOCKED_REAL_DATA。 | 本轮融合报告V1.0；MHKA-02 §14—§16；体验合同V1.0；B3施工图V1.4 §10.9；阶段B总报告V1.1 §13 | B5及阶段C准入判断 |
 | MAB-B4-BATCH-01 | B4已在阶段B唯一总报告V1.1 §13完成阶段C七项任务与40项B3 Mapping映射、R-01—R-13回归矩阵、依赖/阻塞清单和阶段C交接条件；现行唯一任务编号为STC-00—STC-06；B4 PASS仅表示施工组织准出，不授权任何STC任务。 | PLAN V1.52 §7.1 B4、§7.2；阶段B总报告V1.1 §13；B3施工图V1.4 §3/§5/§6/§7.3/§9 | B5、阶段C交接 |
 | MAB-STC-NUMBERING-01 | 阶段C唯一任务编号为STC-00—STC-06：STC-00准入与基线冻结，STC-01—STC-05五个建设批次，STC-06全平台集成/回归/最终验收/Owner签收；施工准备、批次验收、缺陷修复和回归是任务内部控制环节，不另设编号。原C0—C6仅保留为阶段B历史材料旧称，不得用于当前施工。 | Owner明确决定；PLAN V1.55 §7.2；阶段B总报告V1.2 §14 | 所有阶段C任务 |
-| MAB-STC-DEPENDENCY-01 | 当前阶段C依赖按PLAN V1.62 §7.2：STC-01为共同底座；STC-01通过后STC-02（HOME/EXP）、STC-03（Studio/Admin）、STC-04（Personal）按各自依赖推进，不强制整批串行；STC-05可施工WATCH自身能力，但C-02—C-05按源端/目标端就绪连接；STC-06在本轮获准的STC-01—05批次验收后执行。C-01归STC-02，C-02—C-05归STC-05，C-06通用Host基础归STC-01并由各工作面渐进适配。保留STC-00—STC-06编号、40项Mapping和R-01—R-13，不增加阶段编号。 | PLAN V1.62 §7.2（依赖规则继承V1.60）；B3 V1.11 §14—§16；MAB-STC-V22-01 | STC-00—STC-06及阶段C执行顺序/准入/准出 |
+| MAB-STC-DEPENDENCY-01 | 当前阶段C技术依赖按PLAN V1.64 §7.2；另受MAB-STC-03-OWNER-SEQUENCE-GATE-01当前Owner执行冻结门约束：STC-01为共同底座；STC-01通过后STC-02（HOME/EXP）、STC-03（Studio/Admin）、STC-04（Personal）按各自依赖推进，不强制整批串行；STC-05可施工WATCH自身能力，但C-02—C-05按源端/目标端就绪连接；STC-06在本轮获准的STC-01—05批次验收后执行。C-01归STC-02，C-02—C-05归STC-05，C-06通用Host基础归STC-01并由各工作面渐进适配。保留STC-00—STC-06编号、40项Mapping和R-01—R-13，不增加阶段编号。 | PLAN V1.62 §7.2（依赖规则继承V1.60）；B3 V1.11 §14—§16；MAB-STC-V22-01 | STC-00—STC-06及阶段C执行顺序/准入/准出 |
 | MAB-STAGE-C-01 | 阶段C必须等待B0—B5全部完成、阶段B总报告Owner签署，并另获Owner独立启动授权 | PLAN §7.1 B5、§7.2 | B5及所有阶段C任务 |
 | MAB-STC-READINESS-AUDIT-01 | 阶段C启动准入专项审查报告V1.0的NOT_READY是其成文时历史结论（当时B5未签署、阶段C未授权）；随后阶段B V1.1已由Owner签署，旧范围STC-00—STC-06已执行并部署。该报告不能作为B3 V1.5新范围的准入依据；该历史结论形成时新范围以MAB-STC-REENTRY-01、PLAN V1.55 §7.2及B3 V1.5为准，当前以MAB-STAGE-C-AUTH-02、PLAN V1.62及B3 V1.11为准。 | `tasks/results/MAB/墨痕_MAB阶段C启动准入与STC施工计划合理性专项审查报告_V1.0.md` §0、§2—§8；PLAN V1.55 §7.2；阶段B总报告V1.2 §14 | 新范围STC-00重新准入 |
 | MAB-STAGE-C-AUTH-01 | Owner于2026-12-04正式授权STC-00准入核验；随后另有MAB-STC-01-AUTH-01和MAB-STC-02-06-AUTH-01授权STC-01—STC-06。以上旧授权均限定B3 V1.4范围，旧批次已执行、CI成功并部署生产，Owner体验签收待完成；不覆盖B3 V1.5新范围。 | progress.md 2026-12-04阶段C授权回执；CURRENT.md；PLAN V1.54 §7.2 STC-00 | STC-00准入及所有后续阶段C任务 |
@@ -400,3 +400,10 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | 附带修复与发现 | 页尾9px文字对比度由3.84提升至6.17（`--mo-muted`→`--mo-ink-700`），并在E2E加AA下限断言；新发现既有缺陷：`/`在`prefers-reduced-motion: reduce`下稳定触发React水合错误#418，根因`apps/web/app/components/HomeDiscoveryStage.tsx:99—103`，属HOME/STC-02范围，本批未改。 | 提交`8a53e075`；复现3/3（no-preference 0/3） | 水合缺陷是否并入STC-02由Owner决定 |
 
 
+
+
+## 23. 2026-12-06｜STC-03 Owner执行冻结门
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-03-OWNER-SEQUENCE-GATE-01 | Owner明确规定当前执行顺序为STC-01成熟 → STC-02在STC-01成熟后完成同等设计—工程整改与复验并成熟 → STC-03方可启动。STC-03启动须同时满足：STC-01与STC-02正式独立复验达到成熟准出、部署版本浏览器验证及Owner体验签收完成、无未解决P1/P2设计或工程缺陷，并取得Owner明确启动授权。Live Runtime/DB/RLS/GRANT/Storage等专业HOLD按原授权边界独立保留，不得冒充关闭。该门优先于原先按Mapping依赖可并行的一般施工组织规则；不改变STC-03 Mapping/技术责任，不自动改变STC-04/STC-05依赖与顺序，不构成STC-03代码施工授权。 | Owner 2026-12-06本轮明确执行顺序；PLAN V1.64 §7.2；CURRENT.md | STC-01最终复验、STC-02整改复验、STC-03准入冻结 |
