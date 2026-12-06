@@ -3002,3 +3002,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Vercel边界：** STC-05施工图只规定Preview/Production/alias流程和HOLD；本任务未执行任何Preview部署、promote、alias或生产部署。生产发布必须由STC-06/Release Owner按独立授权执行。
 - **审查结论：** PASS_WITH_HOLDS；R4关键体验、技术路径、代码落点、对象/数据/权限、跨面输入输出/返回/失败/追踪、专业HOLD、施工顺序和验收方法均已落入唯一B3图册。Demo/UI达到本地开发平台直接施工深度；Live Holds不阻止Demo施工图闭合。
 - **任务状态：** STC-05生产代码NOT_STARTED；产品体验验收NOT_STARTED；数据库/权限/Storage/Runtime/G5/Vercel生产配置均未修改。前一main commit a332bfb为文档提交，最终push CI需单独回读；当前progress记录为POST_COMMIT_PENDING。
+
+
+### MAB-STC-05-BLUEPRINT-01-R4｜中间Blob指针更正（2026-12-06）
+
+- R2过程记录曾将中间Blob 10b10b6a9bf9b01dfd49482bc4c165a7e66bbe76标记为B3 V1.11；回读实体确认该Blob实际仍是V1.10头部，属于版本头更新未成功的中间产物，不是最终施工图。该过程记录保留，不作为有效权威指针。
+- B3 V1.11唯一有效Blob以R3最终回执为准：a9bf1e49741b663f66ec1a8f91d01ceca5c116a6；AUTHORITY_INDEX当前指针为4a934a07e44543964b431aeb90b584fd5e52ade4。当前main文件实体已逐项回读一致。
+- 本更正不改变B3 V1.11、PLAN V1.62、Mapping/责任/依赖/授权门及PASS_WITH_HOLDS结论，不涉及代码或生产资源。
