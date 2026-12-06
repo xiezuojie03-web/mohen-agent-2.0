@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.66
+版本：V1.67
+
+本版更新（V1.67 / 2026-12-06，`MAB-STC-04-AUTH-01`）：Owner正式授权启动STC-04（Personal Space），与STC-03、STC-05并行施工。本版在§7.2 STC-04下增补第11条授权与施工图状态：Demo/UI达到直接施工深度，Live个人数据（P-02 Principal/Account、identity/personal Schema、RLS/GRANT、Personal API、Grant到期/撤销/审计）继续HOLD；C-05归STC-05不提前施工。本版**不**解除Live Runtime/DB/RLS/GRANT/Storage与H-12/H-13/H-18等专业HOLD，**不**授权STC-05代码施工，**不**改变40项Mapping、批次顺序或既有FAIL历史基线；实际main写入仍受`TASK_EXECUTION_PROTOCOL`§5.1单main纪律约束。
 
 本版更新（V1.66 / 2026-12-06，`MAB-STC-03-AUTH-01` / `MAB-STC-03-EXECUTE-01`）：Owner正式授权启动STC-03（Studio/Admin），冻结门`MAB-STC-03-OWNER-SEQUENCE-GATE-01`的启动条件已满足（STC-01/STC-02均PASS_WITH_LIVE_HOLDS且Owner已完成真实浏览器签收）。本版只在§7.2 STC-03下增补第11条授权与首轮施工记录，并按B3 §11.5.10/§11.6.12内部顺序完成Studio三栏主体→R4单一中心舞台＋五阶段可操作旅程＋项目资料抽屉、Admin四队列真实来源/进入条件/动作边界＋任务详情/决策面板/审计时间线。证据层为`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋单测＋规格更新：STC-03规格11/11 PASS、STC-01/STC-02回归39/39 PASS；部署验证、物理真机与真实屏幕阅读器仍NOT_RUN。本版**不**解除Live Runtime/DB/RLS/GRANT/Storage与H-12/H-13/H-18等专业HOLD，**不**授权STC-04/STC-05，**不**改变40项Mapping、批次顺序或既有FAIL历史基线。
 
@@ -811,6 +813,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 8. **回归/证据：** 个人数据负向权限测试、Grant撤销后拒绝、Resume精确Revision、数据生命周期、浏览器体验和CI。
 9. **禁止事项：** 不把账户资料页当作Personal Space；不把浏览停留自动转兴趣；不把work_engagement计数当收藏；不在身份/RLS未闭合时开启Live写入。
 10. **准出条件：** Demo体验完整；Live个人数据服务只有在Principal/Account、Schema、RLS/GRANT和API真实测试全部通过后才可标Live PASS。WATCH端C-05接线不阻断本批次个人服务自身验收。
+11. **本轮授权与施工图状态（`MAB-STC-04-AUTH-01`，2026-12-06）：** Owner正式授权启动STC-04，与STC-03、STC-05并行施工。Demo/UI达到直接施工深度；Live个人数据（P-02 Principal/Account、identity/personal Schema、RLS/GRANT、Personal API、Grant到期/撤销/审计）继续HOLD，不在身份/RLS未闭合时开启Live写入；C-05归STC-05不提前施工。实际main写入仍受`TASK_EXECUTION_PROTOCOL`§5.1单main纪律约束，不同窗口并发写main须先受控交接。
 
 #### STC-05｜WATCH作品世界、正式消费与跨工作面连接
 

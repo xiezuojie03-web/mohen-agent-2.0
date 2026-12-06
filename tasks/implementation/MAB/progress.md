@@ -3200,3 +3200,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **未执行：** 未做部署读回、未 promote 生产别名、未改 Vercel 配置、未动生产 DB/Schema/RLS/GRANT/Storage、未接 Live Runtime、未做物理真机与真实屏幕阅读器实测。
 - **提交与推送：** 代码/测试/文档同批提交 `cd8423660c31b3a11651cfdb22da474b6a95b98d`（父 `564f218b`），已推送 `origin/main`；推送后回读本地 HEAD 与 `origin/main` 均为 `cd842366`。未新建分支/PR，未 promote 生产别名。
 - **边界：** 本回执不声明 Demo/Live 全旅程通过、不声明产品体验验收或 Owner 签收；不撤销 `MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 历史基线；STC-04/STC-05 仍须 Owner 另批授权。
+
+## 2026-12-06｜MAB-STC-04-AUTH-01｜STC-04（Personal Space）批次正式启动授权
+
+- **Owner 指令：** 「我在此正式授权启动STC-04，与stc-03和STC-05并行施工。」→ 登记 `MAB-STC-04-AUTH-01`。
+- **起始 main HEAD：** `c16ee3790dff4a26f2161b372235b1cb85424d4c`（与 `origin/main` 一致，无 ahead/behind）。
+- **授权范围：** PLAN §7.2 STC-04 + B3 §11.7.1；主责 Mapping P-01（五区体验）、P-02（Principal/Account 与 PersonalDataGrant，专业 HOLD）、P-03（兴趣/Resume/Journey/Save/Note）、W-05（个人行为服务）。仅授权 Demo/UI 与既有只读 Live 能力。
+- **并行口径：** 与 STC-03、STC-05 并行施工；实际 main 写入受 `TASK_EXECUTION_PROTOCOL` §5.1 单 main 纪律约束，不同窗口并发写 main 须先受控交接。
+- **共享文件冲突点：** 工作树存在未提交 STC-03 改动（`apps/web/app/lib/mohen/host-context.tsx`、`apps/web/app/lib/mohen/demo/demo-session.ts`、`apps/web/lib/read-model-bridge.ts` 及 admin/studio 文件）；STC-04 开工前须与 STC-03 窗口完成受控交接或按文件边界切分。
+- **不解除/不授权：** P-02 Principal/Account、identity/personal Schema、RLS/GRANT、Personal API、Grant 到期/撤销/审计及 Live 个人数据 HOLD；不授权 STC-05 代码施工；C-05 归 STC-05。
+- **本轮文档变更：** AUTHORITY_INDEX §30；PLAN V1.67 §7.2 STC-04 第11条；CURRENT §1/状态表/§5；本回执。
+- **未执行：** 未改生产代码/数据库/Schema/RLS/GRANT/Storage/Runtime/Vercel/部署，未 promote 生产别名。

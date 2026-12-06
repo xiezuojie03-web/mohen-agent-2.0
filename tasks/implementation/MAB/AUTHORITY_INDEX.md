@@ -469,3 +469,14 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 
 - **本批边界：** 未改数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel 配置，未部署，未 promote 生产别名，未创建第二 Project/WorkRevision/PublishedPointer/GovernanceTask/Gate 真源。
 - **未撤销：** `MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 总判定；本批记录不得替代任何历史 FAIL 基线。
+
+## 30. 2026-12-06｜STC-04（Personal Space）批次正式启动授权（MAB-STC-04-AUTH-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-04-AUTH-01 | Owner 2026-12-06 正式下达 STC-04 启动指令（「我在此正式授权启动STC-04，与stc-03和STC-05并行施工」）。据此 STC-04（Personal Space 个人体验与私有数据服务）由 NOT_STARTED 转为已授权启动，按 PLAN §7.2 STC-04 与 B3 §11.7.1 执行，主责 Mapping P-01/P-02/P-03/W-05，与 STC-03、STC-05 并行施工。授权范围仅 Demo/UI 与既有只读 Live 能力；**不**解除 P-02 Principal/Account、identity/personal Schema、RLS/GRANT、Personal API、Grant 到期/撤销/审计及 Live 个人数据专业 HOLD（`MAB-STC-04-BLUEPRINT-01` 的 Live 段继续 HOLD）；**不**自动授权 STC-05 代码施工（STC-05 仍 NOT_STARTED、须另行批次授权）；**不**改变 40 项 Mapping、批次顺序与专业授权门。C-05 WATCH↔Personal 端到端接线归 STC-05，不提前施工。 | Owner 2026-12-06 当前对话指令；PLAN V1.67 §7.2 STC-04；B3 §11.7.1；CURRENT.md §1/§5；`MAB-STC-04-BLUEPRINT-01`；`MAB-OWNER-SIMPLIFY-01` | STC-04 Demo/UI 代码施工、批次验收与后续准出评估 |
+
+- **并行施工口径：** 本授权在 PLAN §7.2「STC-01 通过后 STC-02/03/04 按自身 Mapping、授权、共享写入冲突条件推进、不整批串行」框架内，允许 STC-04 与 STC-03（Studio/Admin）、STC-05（WATCH，另行授权后）并行推进。实际 main 写入仍受 `TASK_EXECUTION_PROTOCOL` §5.1 单 main 纪律约束：同一执行方分批次提交，不同窗口并发写 main 须先受控交接（核远端 HEAD、未提交/未推送成果、共享文件冲突），不得并发覆盖。
+- **共享文件冲突点：** 当前工作树存在未提交的 STC-03 相关改动（`apps/web/app/lib/mohen/host-context.tsx`、`apps/web/app/lib/mohen/demo/demo-session.ts`、`apps/web/lib/read-model-bridge.ts` 及 admin/studio 文件）。STC-04 施工将同样触及 Host adapter 与 Demo Repository；开工前须与 STC-03 窗口完成受控交接或按文件边界切分，避免混入/覆盖。
+- **本批边界：** 未改数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel 配置，未部署，未 promote 生产别名，未创建第二 Personal/Identity 真源。
+- **未撤销：** `MAB-STC-04-BLUEPRINT-01` 的 PASS_WITH_HOLDS 及 Live 专业 HOLD 边界；本授权不把任何 Live 数据面写为可施工。
