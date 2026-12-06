@@ -59,9 +59,9 @@
 | GlobalHeader / GlobalNav | 全局品牌、桌面导航、工具入口与账户入口 |
 | GlobalSearch | 全局公开内容搜索入口和面板 |
 | NotificationCenter | 当前登录账户的个人通知面板 |
-| AccountMenu | 登录态、真实角色摘要、Personal Space入口及账户动作 |
-| MobilePrimaryNav | 五项移动主导航与安全区适配 |
-| GlobalFooter | 品牌、帮助、来源/权利/隐私入口 |
+| AccountMenu | 登录态、真实角色摘要、Personal Space入口及账户动作；手机端承接页尾必要入口（关于/帮助/权利/隐私） |
+| MobilePrimaryNav | 五项移动主导航与安全区适配；五项底栏加独立墨痕锚点构成六个可见入口，底栏本身不扩为六项 |
+| GlobalFooter | 桌面30px／平板28px／手机0px的紧凑单行信息条：品牌摘要与真实公开的关于/帮助/权利/隐私入口；完整三组内容不常驻，手机端不占布局高度 |
 | MohenHost | 根布局唯一全局墨痕宿主 |
 | MohenMark / MohenHint / MohenPanel | 统一唤起、条件轻提示、协作面板 |
 | ContextSummary | 当前任务最小情境摘要 |
@@ -69,6 +69,8 @@
 | EvidenceLabel / StatusBadge | 认识类别、证据身份和真实运行状态表达 |
 
 页面专属组件由对应工作面定义；共享组件不因页面复制而产生新的业务真源。
+
+**生效口径（2026-12-06，Owner裁决`MAB-STC-01-DESIGN-RULING-01`）：** D-01移动端为五项底栏＋独立墨痕锚点＝六个可见入口；D-02 R4 `30/28/0` 紧凑单行信息条是唯一可见Footer，页尾入口必须是可跳转的真实公开页面；D-03桌面Mark距底42px／距右25px，手机Mark距右14px、距底`calc(80px + env(safe-area-inset-bottom))`，Mark 56×56，浮动面板约410px宽、上限约70vh，并列Dock自顶56px起、默认宽400px。本节只锁定组件职责与该口径；精确像素、Token与断点参数以`MAB-B3` §11.2参数表为工程落点。
 
 ## 2｜全局墨痕与连续协作
 

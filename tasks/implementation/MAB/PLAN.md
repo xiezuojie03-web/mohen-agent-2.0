@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.62
+版本：V1.63
+
+本版更新（V1.63 / 2026-12-06）：依据Owner授权执行`MAB-STC-01-RECTIFY-01`第二批定点整改与第三批真实浏览器复验。回填B3唯一施工图G-01/G-03/G-04/G-06的当前工程事实与屏幕级参数（B3内容版本V1.12），同步体验合同§1.4共享组件职责与D-01/D-02/D-03生效口径、PDW-00 §10.20.2移动导航计数口径。代码侧只收敛全局壳、唯一Host用户可见表达、Studio单一委托回执与Admin工具区入口，未改动数据库/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel配置或部署；真实Agent Runtime（R-01）仍HOLD，Live面板不得显示RUNNING/COMPLETED。复验证据为本地隔离实例的真实浏览器实测，记为`LOCAL_BROWSER_VERIFIED`，不等于Vercel部署验证或Owner体验签收。`MAB-STC-01-DESIGN-AUDIT-01`的FAIL总判定不撤销；STC-02复验、STC-03启动及STC-04/STC-05代码施工仍须Owner单独授权。不改变40项Mapping、STC编号、批次顺序、责任分配、依赖或专业授权门。
 
 本版更新（V1.62 / 2026-12-06）：将B3唯一施工图指针更新至V1.11；STC-05补充当前main关键实现行号、作品发布/修订生命周期与WatchSession跨Revision处理规则，并明确Vercel Preview/Production/别名切换专业HOLD。同步最新STC-02骨架查看Preview已包含代码但尚未成为Owner正式验收地址的状态；STC-02独立体验审计仍FAIL，Owner签收待定，STC-03继续暂缓。仅同步B3指针和STC-05施工图状态/最小读取路线；不改变40项Mapping、STC编号、批次顺序、责任分配、依赖或授权门；不授权STC-05生产代码施工。STC-05施工图PASS_WITH_HOLDS，生产代码NOT_STARTED，产品体验验收NOT_STARTED。
 
@@ -751,6 +753,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 8. **回归/证据：** 单一Host实例、各路由挂载、状态转换、键盘/移动端、Demo网络隔离、真实事件与Receipt、CI和精确Commit。
 9. **禁止事项：** 不创建第二Agent/Runtime/ExecutionReceipt；不使用service_role/postgres作为浏览器通道；不把Demo执行标为真实Provider执行。
 10. **准出条件：** 全局底座、Demo隔离和通用适配合同通过；Live未接通的能力保留HOLD，不得因此宣称C-06全工作面完成。
+11. **定点整改与复验（`MAB-STC-01-RECTIFY-01`，2026-12-06）：** 依据`MAB-STC-01-DESIGN-AUDIT-01`FAIL结论与Owner裁决`MAB-STC-01-DESIGN-RULING-01`（D-01五项底栏＋独立墨痕＝六个可见入口；D-02 R4 `30/28/0`紧凑单行信息条为唯一可见Footer且须真实公开链接；D-03 Mark桌面bottom 42px／移动right 14px、bottom `calc(80px + env(safe-area-inset-bottom))`、Mark 56×56、浮动面板约410px与70vh上限、Dock top 56px默认宽400px），完成E-01—E-08定点整改与本文件§13第三批真实浏览器复验。复验证据层为本地隔离实例的真实浏览器实测（`LOCAL_BROWSER_VERIFIED`）：Vercel部署读回、正式唯一验收地址指定、屏幕阅读器/辅助技术实测与Owner体验签收均为`NOT_RUN`；不得以CI构建或本地实测替代产品体验验收。本项不授权R-01真实Runtime接线、数据库/Schema/RLS/GRANT/Storage变更、Vercel配置或部署，也不授权STC-02复验或STC-03启动。
 
 #### STC-02｜HOME知识世界与EXP对象驱动探索
 

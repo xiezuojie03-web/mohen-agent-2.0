@@ -1,12 +1,12 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.11**
-- 正式状态：`V1.11_STC05_WATCH_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS / STC-05_CODE_NOT_STARTED`
+- 内容版本：**V1.12**
+- 正式状态：`V1.12_STC01_G040106_FACT_BACKFILL_DONE / STC05_WATCH_LIVE_HOLD_UNCHANGED / STC01_RECTIFY_01_CODE_UNVERIFIED_IN_BROWSER`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.62
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
-- 本轮起始main HEAD：`3ac32adbae8d6a48c5b5a82b76f7de1e5af44573`
+- 本轮起始main HEAD：`5bfdcc40cbb4194ef16d3c7e43a90bfd69e00c8d`
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
 - 本轮起始main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
@@ -16,6 +16,7 @@
 - V1.8继承校准：main中当前Blob 75a11a6e69177bda4deaa1b30192806fbce792dc已包含Studio §11.5与Admin §11.6施工图，但文件头仍残留V1.7元数据；本版承认PLAN/权威索引已登记的V1.8为该Blob实际内容版本，并修复版本头/状态/计划指针。
 - V1.9增量：在原§11.7内新增STC-04 R4 Personal Space体验施工合同补充，覆盖PDW-05最小读取路线、当前main代码事实、五区屏幕/交互、DemoSession/Fixture/Repository/Host、Demo网络隔离、Live身份/Grant/API/Schema/RLS专业HOLD、失败恢复、施工顺序、验收矩阵及P-01/P-02/P-03/W-05差距映射；不改变40项Mapping、STC批次责任、依赖或授权门，不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署。
 - V1.10增量：在原§11.8/§11.9下新增STC-05 WATCH施工合同§11.8.1—§11.8.8、§11.9.1—§11.9.2；对照R4/PDW-06/PDW-00及当前main源码，补齐WATCH屏幕/交互/状态、对象/发布/进度/媒资契约、Demo/Live隔离、W-01—W-04差距矩阵、C-02—C-05独立连接合同、身份/权限/失败/追踪、实施顺序和测试验收。W-05个人服务归STC-04、C-06 Host底座归STC-01、最终集成归STC-06；不改变40项Mapping、批次顺序、责任、依赖或授权门；不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署。
+- V1.12增量（MAB-STC-01-RECTIFY-01）：依据Owner裁决D-01/D-02/D-03回填G-01/G-03/G-04/G-06的`当前工程事实`与`当前证据`，并在§11.2新增「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数（2026-12-06 回填）」参数表与Token消费映射。本版只做施工图事实回填，不修改40项Mapping、STC批次责任、依赖或授权门；不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成STC-02复验、STC-03启动或任何生产施工授权。
 - EXP核验起始main HEAD：`1cf695b02dcc62b080115e01eafa4573b19b9f8e`（代码只读核验基线；后续本轮提交仅文档变更）；PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
 
  > **V1.2状态说明（历史）：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
@@ -282,7 +283,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **Mapping/分类：** G-01；`UI_ONLY + ADAPT`。
 - **设计来源：** R4父壳；PDW-00 §10.15—§10.16。
 - **目标行为：** 六工作面共享唯一根壳；导航、页尾、移动主导航只装配一次；唯一MohenHost由G-04承担。
-- **当前证据：** E-01；layout只导入多组CSS、挂载GlobalNav和children。
+- **当前证据（2026-12-06 回填）：** 根布局已一次性装配 GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHostProvider/MohenHost；六工作面未发现第二套全局壳实例。视觉参数见§11.2 回填表。
 - **施工处理：** KEEP Next根layout、GlobalNav入口；ADAPT根装配顺序与共享容器；ADD仅限G-03明确的GlobalFooter/MobilePrimaryNav挂载点。Host挂载槽由G-04定义，本图不实现Runtime。
 - **输入/输出：** 输入为当前路由、Session展示投影、视口与工作面情境；输出为一次性共享壳和主内容容器。不得从路由参数推断权限。
 - **数据/状态：** 无新增业务数据表；布局状态只保留呈现层信息。六路由不能各自复制GlobalNav/Footer/Host。
@@ -309,6 +310,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **Mapping/最终裁决：** G-03；`UI_ONLY + ADD`。继承B2对原G-02桌面导航与原G-03移动导航的责任合并，不改变38项ID。
 - **设计来源：** R4全平台共享壳；全局底座V1.1；B0.2 Owner正式审核回执（2026-12-02）及B0.3 MHKA-02 §13.1。
 - **Owner正式裁决：** 普通用户移动主导航固定五项：HOME、EXP、Studio、WATCH、Personal Space；Admin通过账户/工作身份/授权入口进入，不占普通用户底栏。PDW文档中旧“五项/六入口”状态文字是Owner裁决前快照，不得重新打开或推测第六个底栏入口。
+- **D-01/D-02/D-03 裁决口径（2026-12-06，MAB-STC-01-DESIGN-RULING-01）：** ①“六入口”=五项移动底栏 + 独立墨痕锚点 = 六个可见入口，底栏仍为五项，R4 中间层六列规则已被末层五列规则覆盖；②Footer 的 R4 最终 30px/28px/0（桌面/平板/手机）紧凑单行信息条是唯一可见形态，`.footer-inner` 完整三组内容不常驻，必要入口（关于/帮助/来源与权利/隐私）必须由信息条真实链接或账户菜单承接，`/admin/sources` 是治理页、不得充当公开来源页；③墨痕入口桌面 bottom 42px，移动端 right 14px 与 bottom calc(80px + env(safe-area-inset-bottom))。逐项参数与验收见§11.2「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数」。
 - **专业合同：** SECURITY（真实身份/授权）、API（仅身份展示与操作接口）、H1/H2/H3（共享组件/可访问性）、EXPERIENCE（工作面状态）。
 - **当前工程事实：** GlobalNav已挂载；MobilePrimaryNav和GlobalFooter未证明在根壳完整装配；/api/session/me仅用于身份展示，不授权目标资源访问。
 - **施工处理：** KEEP现有GlobalNav、Session展示、登录/退出等有效能力；ADD统一MobilePrimaryNav与GlobalFooter接线；ADAPT桌面工作面入口、账户菜单、当前路由和五项移动导航。Admin入口只对真实获授权身份显示，显隐不构成授权。
@@ -322,7 +324,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 ### G-04｜唯一MohenHost、Mark/Hint/Panel
 
 - **Mapping/分类：** G-04；`NEW_ENGINEERING + ADD`。
-- **当前证据：** E-01/E-28/E-29；即时问答研究核心和ask API存在，但不是全局Host。
+- **当前证据（2026-12-06 回填）：** 根 layout 已有唯一全局 Host 实例（Mark/Hint/Panel），支持 Docked/Overlay 双呈现与面板宽度调节；Live Runtime 事件链未接通，Live 只呈现白话离线态。Mark/Panel/Dock 精确屏幕参数见§11.2 回填表。E-28/E-29 的局部即时问答仍不是全局 Host。
 - **目标行为：** 一个共享Host在六工作面提供Mark/Presence、Hint、Panel；安静在场优先，用户可收起/静音/主动询问；工作面只提供最小情境。
 - **施工处理：** ADD唯一Host和呈现组件；复用现有问答作为已存在的局部能力入口，但不得宣称其已具备跨面连续Runtime；G-05负责事件、任务与Receipt。
 - **输入/输出：** 工作面适配器只提供当前可见对象引用、焦点、来源及用户明确请求；Host输出提示/面板/任务呈现。不能自行读取整个个人空间。
@@ -351,7 +353,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 ### G-06｜Token、共享原语与可访问性
 
 - **Mapping/分类：** G-06；`UI_ONLY + ADAPT`。
-- **当前证据：** E-01及PDW-00；多套CSS共存，Token语义未统一。
+- **当前证据（2026-12-06 回填）：** five-ui.css 的 Token 值与体验合同§1.3 一致，全局壳组件已按 Token 消费；全局类名局部覆盖只在 five-ui.css，工作面 CSS 未重定义全局类名。Token 消费映射与逐项验收见§11.2 回填表；辅助技术真实验证仍 H-16 NOT_RUN。
 - **施工处理：** KEEP可用色彩/字体/布局资产；ADAPT重复Token与状态样式；共享Button/Input/Focus/Loading/Empty/Error/ReducedMotion原语；不全盘替换工作面CSS。
 - **验收：** 颜色对比、焦点顺序、语义标题、读屏标签、键盘操作、触屏命中、320—1440视口、reduced-motion；静态CSS存在不能替代真实验收。
 
@@ -980,7 +982,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 - **设计来源：** R4共享壳；全局底座V1.1；MHKA-02/05
 - **专业合同：** EXPERIENCE、AGENT、H1/H2/H3
-- **当前工程事实：** layout只挂GlobalNav与children，根级共享组件尚未一次性装配。
+- **当前工程事实（2026-12-06 回填，MAB-STC-01-RECTIFY-01）：** 根布局已一次性装配 GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHostProvider/MohenHost 各一次；六工作面页面组件与工作面 CSS 中未发现第二套全局壳实例。屏幕级视觉参数、Token 消费映射与逐项验收见§11.2「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数」。原“layout只挂GlobalNav与children”是 STC-01 施工前描述，已失效，不得继续作为当前事实引用。
 - **B2最终双轴裁决：** `UI_ONLY + ADAPT`
 - **施工边界与数据/API/事件/权限：** 只装配一次RootLayout/主内容容器；无业务Schema；路由/Session仅用于呈现，不能推断权限。
 - **依赖与责任角色：** 依赖G-02/G-03/G-04/G-06；前端共享壳Owner。
@@ -1006,7 +1008,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 - **设计来源：** R4共享壳；全局底座V1.1；Owner批准回执；MHKA-02 §13.1
 - **专业合同：** SECURITY、API、H1/H2/H3、EXPERIENCE
-- **当前工程事实：** GlobalNav已挂载；MobilePrimaryNav/GlobalFooter未证完整装配；session/me仅身份展示。
+- **当前工程事实（2026-12-06 回填，MAB-STC-01-RECTIFY-01）：** GlobalNav、GlobalFooter、MobilePrimaryNav 均由根布局装配；`/api/session/me` 仅用于身份展示。Header 与 Footer 的屏幕级参数、移动五入口计数口径及必要公开入口承载方式见§11.2 回填表。原“MobilePrimaryNav/GlobalFooter未证完整装配”是 STC-01 施工前描述，已失效。
 - **B2最终双轴裁决：** `UI_ONLY + ADD`
 - **施工边界与数据/API/事件/权限：** 桌面HOME/EXP/Studio/WATCH，Admin经账户/工作身份/授权入口；移动五项HOME/EXP/Studio/WATCH/Personal Space；无业务Schema。
 - **依赖与责任角色：** 前端共享壳Owner；依赖G-01/G-06/AUTH-01。
@@ -1019,7 +1021,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 - **设计来源：** R4唯一全局墨痕；全局底座V1.1；MHKA-04
 - **专业合同：** AGENT、EXPERIENCE、AGENT_PRO、SECURITY
-- **当前工程事实：** 局部ask API存在，但根layout无唯一全局Host/跨面Runtime。
+- **当前工程事实（2026-12-06 回填，MAB-STC-01-RECTIFY-01）：** 根 layout 已有唯一全局 Host（Mark/Hint/Panel、Demo 运行底座、Docked/Overlay 双呈现、面板宽度可调 320—520px）；真实 Runtime 事件链仍未接通，Live 面板只呈现用户可理解的白话离线态，保留输入并明示未发送/未执行，不显示 RUNNING/COMPLETED。原“根layout无唯一全局Host”是 STC-01 施工前描述，已失效。
 - **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`
 - **施工边界与数据/API/事件/权限：** 未来只新增一个Host及Mark/Hint/Panel呈现；不新建Agent；Host只接合法最小情境，不直接读个人全域数据。
 - **依赖与责任角色：** Global Experience/Agent Runtime Owner；依赖G-01/G-05/AUTH-01。
@@ -1045,7 +1047,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 - **设计来源：** R4视觉基线；全局底座V1.1
 - **专业合同：** H1/H2/H3、EXPERIENCE
-- **当前工程事实：** 多套CSS并存，Token/焦点/读屏/减少动态效果未实测。
+- **当前工程事实（2026-12-06 回填，MAB-STC-01-RECTIFY-01）：** five-ui.css 的 Token 值与体验合同§1.3 一致；全局壳组件已按正式 Token 消费（Header 浅纸暖白底、品牌 teal-700、激活态 teal-100 浅底深青字）；全局类名的局部覆盖只存在于 five-ui.css，工作面 CSS 未重定义全局类名。键盘焦点、读屏与减少动态的真实辅助技术验证仍为 NOT_RUN（H-16）。
 - **B2最终双轴裁决：** `UI_ONLY + ADAPT`
 - **施工边界与数据/API/事件/权限：** KEEP可用视觉资产；ADAPT共享Token/Button/Input/Focus/Loading/Empty/Error/ReducedMotion；不全盘替换工作面CSS。
 - **依赖与责任角色：** 前端设计系统Owner；依赖G-01/G-03。
@@ -1769,6 +1771,28 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 - 任务执行：只能通过现有M5/Agent Runtime授权服务执行；UI按钮不能直接伪造“已执行”。
 - 结果返回：必须提供真实结果引用、ExecutionReceipt或明确的Demo回执，并保留返回锚点。
 - 视觉组件存在不等于Runtime运行。没有Runtime事件时必须显示NOT_CONNECTED/HOLD，不得显示RUNNING或COMPLETED。
+
+**G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数（2026-12-06 回填，MAB-STC-01-RECTIFY-01）**
+
+本节把 R4 最终父壳末层生效规则与 D-01/D-02/D-03 Owner 裁决（MAB-STC-01-DESIGN-RULING-01）转成可验收参数，并记录当前 main 代码事实。所有数值以 R4 末层生效规则为准；R4 中间层规则（`:358` 六列底栏、`:361` 移动锚点 66px+safe）已被末层规则（`:397` 五列底栏、`bottom:80px`）覆盖，不得再作为基线。
+
+| 组件 | 参数（桌面 / ≤900px / ≤680px） | 当前 main 实现事实 | 验收要点 |
+|---|---|---|---|
+| 桌面顶部导航 `.mo-nav` | 高 56 / 54 / 50px；浅纸暖白底 `rgba(255,254,250,.93)` + blur + `1px var(--mo-line)` 下边线；品牌字标 teal-700 `#2C665E`、22 / 22 / 19px；品牌副标 10px muted（手机隐藏，文案「历史文化 · 当下发现」）；导航项 12px、padding 7px 10px、radius 22px；激活态 teal-100 `#E3EEE8` 浅底 + teal-700 深青字 + 16×2px 短下划线 | five-ui.css `.mo-nav`/`.mo-nav__brand`/`.mo-nav__link` 已按此实现；`@media(max-width:900px)` 54px、`767px` 50px | 桌面实测高 56px；背景非 ink-900 深色；品牌 22px teal-700；导航 12px；激活浅底深青；手机 50px |
+| 导航工具入口 | 图标 17px（手机 18px）+ 文字标签「搜索」「通知」；min-height 36px、padding 8px 11px、radius 22px；手机 34×34 只显图标；`cursor:pointer` | `.mo-nav__tool`/`.mo-nav__tool-label`/`.mo-nav__count` 已实现；账户入口保持头像形态（未登录显人形图标） | 三个工具入口均有 SVG；标签为「搜索」「通知」；cursor 为 pointer；窄屏标签隐藏 |
+| 主导航入口 | HOME / EXP / Studio / WATCH（Admin 仅对获授权身份显示）；**不含演示入口** | GlobalNav `NAV_ITEMS` 为四项；`/demo` 仍是独立演示入口页面，不再占用一级导航 | 主导航无「演示」链接；`/demo` 仍可直接访问 |
+| 全局页尾 `.mo-global-footer` | 高 30 / 28 / 0px；单行 9px；`.footer-inner` 不常驻（display:none）；信息条内真实链接：关于 `/about#about`、帮助 `/about#help`、来源与权利 `/about#rights`、隐私说明 `/about#privacy` | GlobalFooter 已收敛为单行信息条；`/about` 为公开信息页；手机端 Footer 隐藏，同组入口由账户菜单「关于与帮助」承接 | 桌面实测 30px；inner 不可见；链接为真实公开目标，无指向 `/` 的占位、无 `/admin/sources` |
+| 移动主导航 `.mo-mobile-nav` | 五项固定底栏（HOME/EXP/Studio/WATCH/Personal Space）；六列规则已废弃；独立墨痕锚点在底栏之外 | MobilePrimaryNav 五项 + 独立 Mark；`repeat(5, 1fr)` | 五项、顺序一致、`aria-current` 唯一；Mark 不计入底栏 |
+| 墨痕入口 `.mohen-host__seal` | 56×56；`1px rgba(255,255,255,.85)` 浅色细边；低强度阴影 `0 10px 28px rgba(22,61,53,.22)`；桌面 right 25px / bottom 42px；手机 right 14px / bottom `calc(80px + env(safe-area-inset-bottom))` | five-ui.css `.mohen-host`/`.mohen-host__seal` 已按此实现 | 桌面实测 56×56、右 25、下 42；手机右 14、下 80+safe；不遮挡 56px 底栏 |
+| 协作面板 `.mohen-host__panel` | 浮动宽 `min(410px, 100vw-28px)`、`max-height min(70vh, 650px)`；手机 `calc(100vw-20px)`、`max-height calc(100dvh-154px)` | 已按此实现 | 桌面浮动面板宽 410px、高度 ≤70vh |
+| 并列 Dock `.mohen-host--docked` | top 56px（对齐 Header）；默认宽 400px，可调 320—520px；工作舞台让位等宽 | `.mohen-host--docked` 与 `--mohen-dock-width` 默认 400；`host-context` 初始 `dockWidth=400` | Dock top 实测 56px、宽 400px、舞台收缩 400px |
+| Live 面板表达 | 普通用户只看到白话服务状态「墨痕暂时无法回应」+ 保留输入区 + 「未发送/未执行」提示；不展示 Adapter 清单、工作面注册计数、Runtime/数据库/权限/持久化说明与专业授权编号 | MohenHost Live 分支已收敛；工程原文 `LIVE_HOLD_REASON` 仍保留在 `host-context` 供审计与适配层 | 面板不含「已注册工作面」「事件尚未接线」「Agent Runtime」等内部信息；输入可写、提交后明示未发送；不显示 RUNNING/COMPLETED |
+| Studio 协作 | Studio 只注册 SurfaceContextAdapter；不实例化局部 Agent、第二消息线程或常驻聊天区；「询问墨痕当前情境」调用全局 Host 并传当前 Project 的 typed 对象引用 | StudioWorkbench 已移除本地消息线程与「和墨痕说话」聊天区，保留真实委托/研究任务 API 与单次委托回执 | 无 `.studio__msg--mohen/user` 对话气泡；委托入口与回执存在；询问按钮打开全局 Host |
+| Admin 工具区 | 「来源健康」在 Admin 自身工具区，不使用 fixed/top/z-index 覆盖全局 Header | admin/page.tsx 已移除内联浮层；入口位于 AdminWorkbench `.admin__header` 工具区 | 入口 position 非 fixed，纵向位于 Header 之下 |
+
+**Token 消费映射（G-06）：** `--mo-paper-50/100`、`--mo-surface`、`--mo-ink-900/700`、`--mo-teal-700/100`、`--mo-line`、`--mo-muted`、`--mo-warm-accent` 由体验合同§1.3 唯一取值；全局壳组件只消费这些变量，新增字面色值仅限 R4 明确给出的半透明纸底与阴影。工作面 CSS 不得重定义全局类名。
+
+**证据分层：** 上表“当前 main 实现事实”是源码/CSS 事实；“验收要点”中的实测值必须由真实浏览器在记录 URL、部署实例与视口后取得，静态 CSS 存在不能替代视觉验收。CI build 或 Playwright 规格解析不得写成视觉 PASS。
 
 ### 11.3 HOME｜历史知识世界与连续横向漫游
 
@@ -3932,3 +3956,9 @@ H-17/H-18等补充工程事项继续保留原编号，不计入40项Mapping。
 # V1.11版本记录
 
 - V1.11：在V1.10 STC-05 WATCH施工图基础上补充当前main代码关键实现行号映射（§11.8.1）、Work/WorkRevision/PublishedPointer的Draft/Pending/Published/Withdrawn/Invalid消费边界及修订更新后WatchSession不跨Revision自动迁移的规则（§11.8.4），并在专业HOLD登记中明确Vercel Preview/Production/别名切换责任与解除条件（§11.8.7）。不改变40项Mapping、STC责任、依赖、批次或授权门；不修改生产代码、API、Schema、Migration、RLS、GRANT、Storage、Runtime、G5或部署。
+
+# V1.12版本记录
+
+- V1.12（2026-12-06，MAB-STC-01-RECTIFY-01）：承接`MAB-STC-01-DESIGN-AUDIT-01` FAIL结论与Owner裁决`MAB-STC-01-DESIGN-RULING-01`（D-01移动端五项底栏+独立墨痕=六可见入口、D-02 R4 30/28/0紧凑单行信息条为唯一可见Footer且须真实公开链接、D-03桌面Mark右25下42/移动端右14下`calc(80px+safe-area)`、Mark 56×56、面板约410px与70vh、Dock top 56px默认宽400px），在唯一B3图册原路径回填G-01/G-03/G-04/G-06的`当前工程事实`与`当前证据`，并新增§11.2「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数（2026-12-06 回填）」参数表、Token消费映射与证据分层说明。
+- 本版仍然只是施工图文档回填：§9与§3.1中的事实/证据为**代码级**结论，不代表产品体验验收通过；`MAB-STC-02`验收结论不变（FAIL），STC-02复验与STC-03启动仍须Owner单独授权；R-01真实Agent Runtime仍HOLD，Live面板不得显示RUNNING/COMPLETED；H-18仍PARTIAL/BLOCKED_REAL_DATA；Personal Live、WATCH进度Live、C-03/H-13、C-04发布链、C-05/STC-04个人服务与C-06 Runtime的HOLD均未解除。
+- 不改变40项Mapping、STC责任、依赖、批次顺序或授权门；不修改生产代码、API、Schema、Migration、RLS、GRANT、Storage、Runtime、G5、Vercel配置或部署。

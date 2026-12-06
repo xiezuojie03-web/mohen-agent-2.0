@@ -381,3 +381,12 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - STC-02独立产品体验验收仍FAIL；本次共享底座问题影响STC-02签收。
 - STC-03继续暂缓；本任务不改变阶段C批次顺序或授权门。
 - 目录归属未改变，OWNERSHIP_MAP不更新；PLAN施工顺序/授权门未改变，PLAN不更新。
+
+## 22. 2026-12-06｜STC-01第二批定点整改与第三批真实浏览器复验（MAB-STC-01-RECTIFY-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-01-RECTIFY-01 | 按Owner批次授权，依D-01/D-02/D-03执行第二批定点整改E-01—E-08与第三批真实浏览器复验；结论`RECTIFY_BATCH2_DONE / LOCAL_BROWSER_VERIFIED`。只收敛全局壳、唯一Host用户可见表达、Studio单一委托回执与Admin工具区入口，并新增公开`/about`页面承接页脚真实入口。 | 起始main HEAD 5bfdcc40cbb4194ef16d3c7e43a90bfd69e00c8d；B3 V1.12；PLAN V1.63；体验合同§1.4；PDW-00 §10.20.2计数口径同步 | STC-01设计基线符合性复验输入；不替代Owner体验签收 |
+| 复验证据层 | 本地隔离实例`http://127.0.0.1:3000`（Next 15.5.28 dev）真实Chromium，六工作面×1440×900/390×844：Header 56/50px、Footer 30/0px、Mark right25/bottom42（桌面浮动）与right14/bottom80（移动）、Dock top56/宽400且主区1440→1040、浮动面板410宽、移动面板362宽、横向溢出0、无console error、Live面板无RUNNING/COMPLETED。E2E`tests/e2e/stc01-global-shell.spec.ts`16/16通过（精确提交SHA与CI读回另记于progress）。 | 本轮提交序列；progress.md对应条目 | 作为代码级与本地浏览器级证据，只能表述为`LOCAL_BROWSER_VERIFIED` |
+| 未覆盖与效力边界 | Vercel部署读回、正式唯一验收地址指定、屏幕阅读器/真实触屏设备实测、Owner体验签收均`NOT_RUN/NOT_DONE`；`MAB-STC-01-DESIGN-AUDIT-01`FAIL总判定不撤销。不授权STC-02复验、STC-03启动、STC-04/STC-05代码施工、R-01真实Runtime接线、数据库/Schema/RLS/GRANT/Storage变更、Vercel配置或部署。 | 审查报告§11、§14；PLAN V1.63 §7.2 STC-01第11条 | 后续任何复验/验收仍须Owner单独授权与真实部署证据 |
+
