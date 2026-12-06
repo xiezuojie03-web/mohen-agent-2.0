@@ -183,8 +183,8 @@
 ## 6. Stage C输入路线（当前B3 V1.10 / PLAN V1.61；逐批授权）
 
 - **当前正式授权：** MAB-STAGE-C-AUTH-02（Owner 2026-12-05正式Stage C重新启动指令）有效；旧B3 V1.4批次的执行/CI/部署结果仅作历史证据，不得代替V1.5/V1.6新范围验收。
-- **当前真实状态：** STC-00重新准入PASS，STC-01全局底座PASS_WITH_LIVE_HOLDS；STC-02代码提交序列已进入main，执行方技术自检记录DEMO_PASS，但Owner尚未验收本地运行效果，部署及Owner体验签收待完成，状态为CODE_PUSHED_MAIN / DEMO_TECHNICAL_SELF_CHECK_PASS / LOCAL_UX_ACCEPTANCE_PENDING / DEPLOY_PENDING。不得将执行方自检标记为Owner体验验收通过。Owner明确要求STC-02本地效果验收前暂不启动STC-03。Stage C总体重新授权不等于所有批次自动开工，也不扩大Live数据库、RLS/GRANT、Storage、Runtime、部署或付费服务权限。
-- **唯一施工依据：** PLAN V1.61 §7.2；B3唯一施工图V1.8；阶段B总报告V1.2；本轮任务对应的Owner授权、Mapping、专业合同和真实工程证据。旧PLAN V1.54/V1.55与B3 V1.4/V1.5仅在对应历史批次/决策形成记录中保留原身份。
+- **当前真实状态：** STC-00重新准入PASS，STC-01全局底座PASS_WITH_LIVE_HOLDS；STC-02独立产品体验验收报告V1.0已判定FAIL（4项P1、3项P2），最近READY Preview构建提交c4012b95不包含STC-02代码提交5f32da2a，视觉/交互NOT_RUN，Owner体验签收未完成；STC-03继续暂缓。STC-04施工图PASS_WITH_HOLDS、代码NOT_STARTED；STC-05 WATCH施工图PASS_WITH_HOLDS、代码NOT_STARTED、产品体验验收NOT_STARTED。Stage C总体重新授权不等于所有批次自动开工，也不扩大Live数据库、RLS/GRANT、Storage、Runtime、部署或付费服务权限。
+- **唯一施工依据：** PLAN V1.61 §7.2；B3唯一施工图V1.10；阶段B总报告V1.2；本轮任务对应的Owner授权、Mapping、专业合同和真实工程证据。旧PLAN V1.54/V1.55与B3 V1.4/V1.5仅在对应历史批次/决策形成记录中保留原身份。
 - **STC-02 HOME读取路线：** B3 V1.10 §11.3.1—§11.3.7、§11.4.1—§11.4.13、§11.9、§12.3、§13.1—§13.9及§14的G-02/H-01/H-02/C-01；HOME设计源仅按B3 §11.3.1读取PDW-01 §23.2—§24.6/§27、PDW-00 §9.2—§9.6及R4完整实体。不得重读无关PDW历史，不得以旧代码注释或旧原型代替施工图。
 - **其他STC批次：** 只读取PLAN V1.61对应STC完整条款、B3 V1.10相应工作面/Mapping章节、对应PDW最终签收源及专业合同；按Mapping读取当前main代码、调用链、测试和适用运行证据。
 - **历史审查报告：** tasks/results/MAB/墨痕_MAB阶段C启动准入与STC施工计划合理性专项审查报告_V1.0.md的NOT_READY是成文时历史结论；不覆盖Owner随后MAB-STAGE-C-AUTH-02，也不替代当前STC-02批次授权。

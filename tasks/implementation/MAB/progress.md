@@ -2945,8 +2945,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **施工图唯一修订：** B3原路径不变，内容版本更新为V1.10；在原§11.8/§11.9下新增§11.8.1—§11.8.8、§11.9.1—§11.9.2。覆盖R4屏幕/旅程/状态、组件落点、Work/WorkRevision/PublishedPointer/WatchSession/rights/ContextEnvelope契约、Demo/Live隔离、W-01—W-04差距矩阵、C-02—C-05独立合同、专业HOLD、实施顺序、测试和准出。明确publishedPointerId不是现有物理列，使用Work+Revision及可用publication_id追踪；不新增Schema/API。B3新Blob SHA 371515713d77de1945537398e90c1bfab16c361f。
 - **PLAN同步：** PLAN更新为V1.61，Blob SHA 32e7046cc0752f004e19566caa5175fd4cdfd6aa；仅同步B3 V1.10指针、STC-05施工图状态/最小读取路线、W-05由STC-04负责及当前Supabase 10张RLS关闭事实；40项Mapping、STC编号、批次顺序、责任、依赖和授权门不变。
 - **STC-02依赖状态校准：** 当前main已有STC-02独立产品体验验收报告V1.0，Blob a8c0644b92354eb34568a6aedc2330feb5866e2c，结论FAIL（4项P1、3项P2）；有效Preview缺失，视觉/交互NOT_RUN，Owner签收未完成；STC-03继续暂缓。本任务未修改STC-02代码/状态，不把STC-02标记为PASS。
-- **权威记录同步：** AUTHORITY_INDEX新增MAB-B3-V110-01、MAB-STC-V21-01、MAB-STC-05-BLUEPRINT-01及STC-05最小读取路线，修正R4/R5报告Blob，当前新Blob 932131d0c7f3f8597e1e4dde68af5e3a00a601b0；AGENTS更新为B3 V1.10/PLAN V1.61、STC-05文档状态和10张RLS关闭事实，新Blob 7701ab3e35dca98fedea18a7324ea1b2aba33236；CURRENT更新为B3 V1.10/PLAN V1.61、STC-05状态、STC-02 FAIL和10张RLS关闭事实，新Blob 14e8d6e98fa27f04e2ccb848657b7bcca2cefa6c。
+- **权威记录同步：** AUTHORITY_INDEX新增MAB-B3-V110-01、MAB-STC-V21-01、MAB-STC-05-BLUEPRINT-01及STC-05最小读取路线，修正R4/R5报告Blob，当前新Blob 63f45e0b14f2601508788e74c2088f3b4b63618f；AGENTS更新为B3 V1.10/PLAN V1.61、STC-05文档状态和10张RLS关闭事实，新Blob 7701ab3e35dca98fedea18a7324ea1b2aba33236；CURRENT更新为B3 V1.10/PLAN V1.61、STC-05状态、STC-02 FAIL和10张RLS关闭事实，新Blob 14e8d6e98fa27f04e2ccb848657b7bcca2cefa6c。
 - **独立技术审查：** 对每项R4体验要求反查到组件/状态/数据/接口/权限/代码落点/依赖/验收；对每个跨面连接反查输入、输出、返回、失败恢复、身份和审计；对每个Live HOLD明确责任、解除条件和禁止越界。已闭合旧图册中缺少的WATCH Demo Repository、详细状态机、C-02—C-05完整合同、W-02/W-03物理Schema冲突和publishedPointerId身份歧义；未发现需要重做PDW设计或修改40项Mapping/批次责任的冲突。
 - **独立审查结论：** PASS_WITH_HOLDS。Demo/UI施工图达到本地开发平台可直接施工深度；Live进度/Schema/RLS/GRANT、真实Storage撤权、H-13、Studio/Admin发布链、STC-04个人服务、Host Runtime及STC-06最终集成保持明确HOLD/依赖。R4体验合同覆盖通过不等于运行产品体验通过。
 - **测试/CI边界：** 本轮只改文档，未运行typecheck/build/unit/E2E/真实浏览器/部署；均不冒充运行PASS。推送main后必须读取GitHub Actions实际Workflow/Job结果；当前progress记录在提交前，CI状态标记为POST_COMMIT_PENDING，最终CI结果在本轮最终交付报告中核实。
 - **最终状态：** STC-05施工图PASS_WITH_HOLDS；生产代码NOT_STARTED；产品体验验收NOT_STARTED；Live专业HOLD逐项保留；STC-02独立体验验收FAIL及STC-03暂缓状态不变。B3/PLAN/权威记录/progress同步为单一main提交；最终提交SHA与CI实际结果以GitHub回读及最终报告为准。
+
+
+### MAB-STC-05-BLUEPRINT-01｜权威索引状态行复核（2026-12-06）
+
+- 独立回读AUTHORITY_INDEX §6发现其Stage C当前状态行仍停留在STC-02执行方DEMO_PASS/Owner待本地验收的旧摘要，且唯一施工依据仍写B3 V1.8；这与当前main的STC-02独立产品体验审计FAIL、B3 V1.10不一致。
+- 已最小修正当前状态行：STC-02报告FAIL（4项P1、3项P2）、Preview不含当前代码、视觉/交互NOT_RUN、Owner签收未完成、STC-03暂缓；STC-04/STC-05施工图PASS_WITH_HOLDS、代码NOT_STARTED；唯一B3施工图更新为V1.10。历史决策表和旧审计记录不覆盖，Mapping/责任/授权门不变。
+- AUTHORITY_INDEX最新Blob SHA：63f45e0b14f2601508788e74c2088f3b4b63618f；progress本次Blob由main回读后更新，随本次索引校正提交。
