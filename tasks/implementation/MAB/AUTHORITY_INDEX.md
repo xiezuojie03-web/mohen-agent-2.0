@@ -413,3 +413,9 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
 |---|---|---|---|
 | MAB-STC-02-EXECUTE-01 | Owner 2026-12-06授权“连续自主施工”：STC-01全局底座最终收口＋STC-02（HOME/EXP自身能力＋C-01连接）。本批完成STC-02报告§8的4项P1与3项P2整改，另修复HYD-01（演示模式刷新水合不匹配）、MOB-01（≤767px视角dock与漫游控件被固定主导航覆盖）、CFG-01（未绑定来源策展主题的诚实HOLD路径）；STC-01的E-01—E-08经复验仍成立。证据层为`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋CI（`build` run 47622133281 SUCCESS @ `7675c9c3`）。**不撤销**`MAB-STC-01-DESIGN-AUDIT-01`与STC-02报告V1.0的FAIL总判定；部署浏览器矩阵、正式唯一验收地址、物理真机、真实屏幕阅读器与Owner体验签收仍NOT_RUN；Live Runtime/DB/RLS/GRANT/Storage与H-12/H-13/H-18继续HOLD；本批不构成STC-03启动授权。 | 提交`7675c9c3`；`tasks/results/MAB/STC-02_施工成果产品体验独立验收报告_V1.0.md` §12；`tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md` §15；`tasks/implementation/MAB/progress.md`对应回执；PLAN §7.2阶段C准入条件2—3 | STC-01/STC-02成熟准出评估、Owner体验验收、STC-03准入判断（仍受`MAB-STC-03-OWNER-SEQUENCE-GATE-01`冻结） |
+
+## 25. 2026-12-06｜Owner简化协作口径（MAB-OWNER-SIMPLIFY-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-OWNER-SIMPLIFY-01 | Owner 2026-12-06要求简化协作、减少“既授权又管控”的重复确认。自本决策起，本轮已下范围授权内的常规施工动作——改代码、跑测试与回归、创建/更新预览部署（Preview）并读回、推送main、更新状态文档与报告——默认属于授权范围，执行方做完再一次性交Owner验收，不再逐项请示。仍须事前单独确认的只有四类：①切生产别名/对外公开发布；②生产DB/Schema/RLS/GRANT/Storage变更；③真实Agent Runtime接线；④费用支出。该简化不放宽证据分层（LOCAL_BROWSER_VERIFIED/DEPLOY_VERIFIED/OWNER_UX_SIGNOFF不得互替），不解除Live专业HOLD，也不构成STC-03启动授权。 | Owner 2026-12-06当前对话指令；CURRENT.md §1与§5；预览部署`https://mohen-agent-2-0-cnvlkmwi5-napoles1.vercel.app`（源HEAD `e1667e4e`，含`7675c9c3`） | 后续批次执行方式；减少逐次授权请示 |

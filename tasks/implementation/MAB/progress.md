@@ -3125,3 +3125,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **文档回写提交：** `639714c4`（回写本回执与 CURRENT 的文档提交/CI 事实，已推送）；其CI `build` SUCCESS（run `47623603223`，job `145999960292`，1m17s），注解形态同上。为避免回执递归，本回执提交的CI不再另行二次回写，结论以 GitHub Actions 运行页为准。本任务到此停止：未启动 STC-03/04/05，未创建/指定验收部署，未做部署浏览器矩阵、真机与读屏。
 - **未执行：** 未创建/指定包含本批代码的 READY Preview，未做部署浏览器矩阵，未做物理真机与真实屏幕阅读器实测，未 promote 生产别名、未改 Vercel 配置，未改任何生产 DB/Schema/Migration/RLS/GRANT/Storage，未接 Live Runtime，未触 G5，未启动 STC-03/04/05。
 - **边界：** 不撤销 `MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 总判定（仅追加 §15/§12 复验事实）；本地浏览器与生产构建通过不得写成部署 PASS 或 Owner 体验签收；H-12/H-13/H-18、Live 数据面与 Runtime 继续 HOLD。
+
+## 2026-12-06｜MAB-STC-02-EXECUTE-01 交付补正：创建含本批代码的验收预览＋Owner简化协作口径
+
+- **Owner指令：** 2026-12-06 当前对话指出部署此前一直是授权事项、本轮不应再次请示，并明确“前面很多指令是AI写的、不想那么复杂、越简单越好，不要每次既授权又管控”。
+- **补正动作：** 从本地工作树main HEAD `e1667e4e`（含整改代码`7675c9c3`）执行 `npx vercel deploy --yes` 创建 Preview：`https://mohen-agent-2-0-cnvlkmwi5-napoles1.vercel.app`（target=preview、READY、Build 60s、Ready 2m）；未加 `--prod`，未promote、未改生产别名（仍为`936aa28c`基线）与Vercel配置。
+- **读回：** 该部署已开启Deployment Protection，执行方用`vercel curl`旁路读回：`/`、`/explore`、`/watch`、`/about` 为200，`/studio`、`/personal` 命中既有登录门；`/` 服务端HTML含本批标记`data-track-phase`（证明构建源含`7675c9c3`）；匿名访问仍302，属保护生效而非故障。
+- **简化口径：** 登记`MAB-OWNER-SIMPLIFY-01`——常规施工动作（代码、测试、预览部署与读回、推送main、状态文档）默认在既有范围授权内，不再逐项请示；仅切生产别名/对外发布、生产DB/权限/Storage、真实Runtime接线、费用支出四类仍须事前确认。
+- **仍NOT_RUN：** 部署侧浏览器矩阵（受保护，需Owner关保护或给旁路密钥）、物理真机、真实屏幕阅读器、Owner体验签收；未启动STC-03。
