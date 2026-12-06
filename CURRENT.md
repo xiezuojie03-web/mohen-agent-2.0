@@ -32,12 +32,12 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 | B3 V1.9 | HISTORICAL_BLUEPRINT_VERSION | 已由B3 V1.10继承；保留Personal Space施工图及历史版本元数据 |
 | 40项核心Mapping | 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS | 全局计数维持至STC-06统一复核；STC-01七项分段状态见STC-01报告§3 |
 | Stage C旧范围 | EXECUTOR_ACCEPTED / DEPLOYED / OWNER_ACCEPTANCE_PENDING | 旧批次J1—J8 PASS只代表旧验收范围 |
-| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令原始依据为B3 V1.5+PLAN V1.55；当前施工依据为B3 V1.10+PLAN V1.61；STC-02独立体验验收FAIL，当前有效Preview缺失，Owner签收未完成；STC-03按Owner安排暂缓；STC-04图册PASS_WITH_HOLDS、代码NOT_STARTED |
+| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令原始依据为B3 V1.5+PLAN V1.55；当前施工依据为B3 V1.10+PLAN V1.61；STC-02独立体验验收FAIL，当前有效Preview缺失，Owner签收未完成；STC-03按Owner安排暂缓；STC-04/STC-05施工图PASS_WITH_HOLDS、代码NOT_STARTED |
 | STC-00重新准入 | PASS（STC-00_PASS_WITH_LIVE_HOLDS） | 四项准出条件满足；40项基线冻结25/12/3/0；D-01—D-06待Owner决策、E-01—E-08继续HOLD；允许进入STC-01 |
 | STC-01全局底座 | PASS（STC-01_PASS_WITH_LIVE_HOLDS） | 统一状态宿主+六工作面V2适配合同+Demo运行底座全通过；G-01/G-03/G-06 Demo/UI段PASS，G-04/G-05/C-06 Live段HOLD（E-04）；API/Schema/权限零变更 |
 | Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION → 已获授权 → STC-01已准出 | B3 V1.10 §11—§16、PLAN V1.61 §7.2；STC-02—STC-05各批次继续推进 |
 | HOME施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.10 §11.3.1—§11.3.7；未修改生产代码/API/DB/权限/部署 |
-| EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.10 §11.4.1—§11.4.13；PLAN V1.60；未修改生产代码/API/Schema/RLS/Runtime/部署 |
+| EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.10 §11.4.1—§11.4.13；PLAN V1.61；未修改生产代码/API/Schema/RLS/Runtime/部署 |
 | Studio施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.10 §11.5.1—§11.5.10；STC-03生产代码NOT_STARTED |
 | Admin施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.10 §11.6.1—§11.6.12；STC-03生产代码NOT_STARTED |
 | Personal Space施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS / PASS_WITH_HOLDS | B3 V1.10 §11.7.1；Demo/UI达到直接施工深度；P-02/H-09/H-10/H-14/H-15及Live个人数据仍HOLD；STC-04代码NOT_STARTED且本轮不授权开工 |
