@@ -5,6 +5,7 @@
 本轮审查报告与权威状态同步提交序列：见progress.md MAB-STC-01-DESIGN-AUDIT-01回执
 STC-01代码/测试/文档提交：SHA见progress.md最新回执（MAB-STC-01-V15-01）
 STC-01-R定点整改与独立复验：代码ce2ea3f2、测试533689ab、文档见progress.md最新回执（MAB-STC-01-R-01）；报告tasks/results/MAB/墨痕_STC-01-R_定点整改与独立复验报告_20261205_V1.0.md
+STC-01第二批定点整改与第三批真实浏览器复验：代码/测试4011d48f、文档02410a86、回执062f4382（起始HEAD 5bfdcc40）；见progress.md MAB-STC-01-RECTIFY-01回执；证据层`LOCAL_BROWSER_VERIFIED`
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.63
@@ -23,7 +24,7 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 - 本专项授权（MAB-PDW-RETRANSLATION-01）仅覆盖阶段B文档修订、B3施工图补全、PLAN/STC修订、技术完整性审查和本地开发平台交接；不授权生产代码、数据库、Schema/Migration、RLS/GRANT、Storage、Vercel配置、部署或Stage C施工。
 - 阶段C旧授权范围内STC-00—STC-06已执行；旧代码基线0dfc0924已推送、CI build success并部署生产；Owner真实体验签收仍待完成。旧批次PASS只对B3 V1.4当时授权范围有效，不等于PDW完整体验通过。
 - B3 V1.12及PLAN V1.63为当前STC-00—STC-06任务合同与施工依据；STC-00/01执行时所依据的V1.5/V1.55保留为历史输入。STC-00重新准入于2026-12-05判定PASS（STC-00_PASS_WITH_LIVE_HOLDS）；STC-01于2026-12-05的原工程批次结论为PASS（STC-01_PASS_WITH_LIVE_HOLDS），适用输入为B3 V1.5/PLAN V1.55；该历史结论不等于当前B3 V1.12范围的PDW/R4设计基线通过。2026-12-06独立审查判定FAIL，详见本报告；同日的第二批整改复验仅为代码级与本地浏览器级证据。40项基线25 PARTIAL/12 FAIL/3 HOLD/0 PASS，D-01—D-06与E-01—E-08按STC-00报告登记。
-- 2026-12-05 STC-01生产部署与Playwright 16/16 PASS为历史部署/历史构建证据（见progress.md MAB-STC-01-PROD-DEPLOY-01），不替代本次审查HEAD/当前Preview的真实页面验证；本次六工作面桌面与移动视觉交互均NOT_RUN。MAB M1 isolated HTTP仍红灯（E-07，移交维护批次；run 175 @ fd65726e FAILURE，最后绿灯run 173 @ 4f049ae，红灯始于旧批次899256c）。
+- 2026-12-05 STC-01生产部署与Playwright 16/16 PASS为历史部署/历史构建证据（见progress.md MAB-STC-01-PROD-DEPLOY-01），不替代本次审查HEAD/当前Preview的真实页面验证；2026-12-06第二批已取得本地真实浏览器六工作面两视口实测，但仍不等于部署或Owner签收。MAB M1 isolated HTTP仍红灯（E-07，移交维护批次）：run 176 @ 062f4382 FAILURE（本次，因`GlobalNav.tsx`/`AdminWorkbench.tsx`命中其路径过滤器而重跑，失败步骤为step 7“Assert synthetic instance marker and run actual HTTP/browser suite”，与既有红灯同源待维护批次定位；失败日志匿名访问不可得，属证据缺口）、run 175 @ fd65726e FAILURE、run 174 @ 899256c FAILURE，最后绿灯run 173 @ 4f049ae；该红灯与本批STC-01整改无因果关系，但本批未修复它。
 
 | 工作项 | 当前状态 | 证据/说明 |
 |---|---|---|
