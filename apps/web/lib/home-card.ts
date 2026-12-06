@@ -31,6 +31,8 @@ export interface HomeCardViewModel {
   category: string;
   /** 来源/证据引用（Demo 为具名馆藏或研究夹具说明）。 */
   sourceRefs: string[];
+  /** 证据引用（Demo 为 demo:evidence 命名空间；C-01 交接后由 EXP 端重新核验）。 */
+  evidenceRefs: string[];
   qualification: HomeCardQualification;
   /** 附近线索：同世界关联对象 ID（最多 4 条，由消费端截断）。 */
   connections: string[];
@@ -49,7 +51,14 @@ export function deriveCardKind(item: Pick<HomeDemoItem, "motif" | "category">): 
 }
 
 function toObjectRef(id: string): TypedRefV1 {
-  return { dataMode: "DEMO", type: "entity", id: `demo:home-item/${id}`, sourceSurface: "home" };
+  return {
+    dataMode: "DEMO",
+    type: "entity",
+    id: `demo:home-item/${id}`,
+    // 可修订对象的精确修订（Demo 为固定夹具修订；EXP 端以同一 subjectRef+revision 核验身份）。
+    revision: "demo:revision/1",
+    sourceSurface: "home",
+  };
 }
 
 /** 单一 Demo 项 → 卡片 ViewModel（稳定 cardId、demo: 对象引用、来源与限制随行）。 */
@@ -64,6 +73,7 @@ export function buildDemoHomeCard(item: HomeDemoItem): HomeCardViewModel {
     region: item.region,
     category: item.category,
     sourceRefs: item.source ? [item.source] : [],
+    evidenceRefs: [`demo:evidence/${item.id}`],
     qualification: item.state,
     connections: item.connections,
     question: item.question,

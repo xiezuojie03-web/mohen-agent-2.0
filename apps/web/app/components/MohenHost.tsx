@@ -14,6 +14,7 @@ import {
   TaskStatus,
 } from "./mohen/MohenShared";
 import { DEMO_DISCLAIMER, DEMO_MOHEN_SUGGESTIONS } from "../lib/mohen/demo/demo-fixtures";
+import { notifySuggestionAdopted } from "../lib/mohen/adapter-contract";
 import { WORKFACE_LABELS, WORKFACE_IDS, type WorkfaceId } from "../lib/mohen/types";
 
 const SURFACE_PATHS: Record<WorkfaceId, string> = {
@@ -77,6 +78,10 @@ export default function MohenHost() {
   }, [host]);
 
   const isDemo = host.mode === "DEMO";
+  // 水合安全：宿主在客户端首帧就同步读出 DemoSession（网络隔离守卫需要），服务端读不到。
+  // 因此 seal 上按模式分支的文案（title「演示」标记）只在挂载后生效，避免首帧属性不一致。
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const suggestion = isDemo && host.activeSurface
     ? DEMO_MOHEN_SUGGESTIONS.find((s) => s.surface === host.activeSurface) ?? null
     : null;
@@ -96,7 +101,12 @@ export default function MohenHost() {
 
   function adoptSuggestion() {
     if (!suggestion) return;
+    // 建议被用户明确采纳：登记一条模拟任务；工作面（如EXP）只据此生成「待用户确认的候选」，
+    // 任何舞台/焦点改变仍须用户在面内明确操作（P2-02）。
     host.submitUserInput(`请帮我：${suggestion.title}`);
+    if (host.activeSurface) {
+      notifySuggestionAdopted(host.activeSurface, suggestion.suggestionId);
+    }
   }
 
   return (
@@ -108,7 +118,7 @@ export default function MohenHost() {
         ref={anchorRef}
         expanded={open}
         visibleState={host.visibleState}
-        simulated={isDemo}
+        simulated={mounted && isDemo}
         onClick={() => (open ? host.closePanel() : host.openPanel())}
       />
       {open && (

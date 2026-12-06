@@ -2,8 +2,10 @@
 // 所有Demo对象ID使用 demo: 命名空间；TypedRef必须携带 dataMode=DEMO；
 // 跨工作面对象引用相互一致，不得每个页面各自编造互不关联的样例。
 // 历史事实/地图/考古内容未经正式证据资格审核：必须显示“演示样例，不代表墨痕正式知识结论”。
-// 本轮（STC-01）只提供全局MoHen级Fixture与六工作面共用基础引用；
-// 各工作面完整Fixture由STC-02—STC-05按§12.3在各自批次扩展同一Manifest（版本递增）。
+// STC-01 提供全局MoHen级Fixture与六工作面共用基础引用，版本保持1（STC-01 typed contract）；
+// STC-02 在同一Manifest内扩展EXP演示层（对象/证据/候选/路径引用，见
+// apps/web/app/lib/exploration/demo-exploration-repository.ts），
+// 其存档版本由 EXP_DEMO_FIXTURE_VERSION 独立递增，不改变本STC-01会话契约常量。
 import type { DemoActorRole, TypedRefV1 } from "../types";
 
 export const DEMO_FIXTURE_VERSION = 1;

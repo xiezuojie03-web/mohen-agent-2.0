@@ -2,20 +2,30 @@
 
 import { useState, type ReactNode } from "react";
 
-// R4 expWorkspace 骨架（B3 V1.8 §11.4.2）：单一探索主舞台 + 按需辅助组件 + 全局MoHen宿主。
+// R4 expWorkspace 骨架（B3 §11.4.2）：单一探索主舞台 + 按需辅助组件 + 全局MoHen宿主。
 // - topline：探索现场身份、起点状态、返回来处；
-// - stage-head：当前 Focus 头与依据入口（随 Focus 变化）；
+// - stage-head：当前 Focus 头与依据入口（随 Focus 变化，不得固定通用标题）；
 // - stage-content：动态 Surface（由工作台按当前焦点装配，空态也停在舞台内）；
-// - stage-foot：轻量路径导航（上一步/路径/回到起点/分支）；
-// - evidence-drawer：按需右侧抽屉，默认关闭；
+// - stage-foot：轻量路径导航（上一步/前一步/回到起点/分支切换），不占据主舞台；
+// - evidence-drawer：按需右侧抽屉，默认关闭，Focus 变化时同步；
 // - 墨痕由全局 MohenHost 浮动圆圈承载，不在此重复实现。
 export default function ExplorePresentation({
+  focusKicker,
+  focusTitle,
+  originState,
+  originActions,
+  pathControls,
   narrative,
   stage,
   evidence,
   evidenceOpen,
   onToggleEvidence,
 }: {
+  focusKicker: string;
+  focusTitle: string;
+  originState: string;
+  originActions?: ReactNode;
+  pathControls: ReactNode;
   narrative: ReactNode;
   stage: ReactNode;
   evidence: ReactNode;
@@ -46,6 +56,7 @@ export default function ExplorePresentation({
           </div>
         </div>
         <div className="r4-exp-top-actions">
+          {originActions}
           <button
             type="button"
             className="r4-exp-tool-btn"
@@ -55,7 +66,7 @@ export default function ExplorePresentation({
           >
             {narrativeOpen ? "收起路径" : "探索路径"}
           </button>
-          <span className="r4-exp-state" role="status">起点：自由探索</span>
+          <span className="r4-exp-state" role="status">{originState}</span>
         </div>
       </header>
 
@@ -63,8 +74,8 @@ export default function ExplorePresentation({
         <section className="r4-exp-stage" aria-label="持续探索视觉舞台">
           <header className="r4-exp-stage-head">
             <div className="r4-exp-stage-heading">
-              <small>FOCUS · 当前探索对象</small>
-              <h1>从具体问题出发，观察一个对象</h1>
+              <small>{focusKicker}</small>
+              <h1>{focusTitle}</h1>
             </div>
             <div className="r4-exp-stage-tools">
               <button
@@ -84,13 +95,22 @@ export default function ExplorePresentation({
           </div>
 
           <footer className="r4-exp-stage-foot">
-            <div className="r4-exp-path-controls">
-              <span className="r4-exp-path-note">路径导航 · 仅实质焦点变化入径</span>
-              <nav className="r4-exp-path-nav" aria-label="探索路径">{narrative}</nav>
-            </div>
+            <div className="r4-exp-path-controls">{pathControls}</div>
             <span className="r4-exp-stage-foot-note">观察与布局不增加路径节点</span>
           </footer>
         </section>
+
+        {narrativeOpen && (
+          <aside id="explore-narrative" className="r4-exp-narrative" aria-label="探索路径明细">
+            <div className="r4-exp-narrative-head">
+              <strong>探索路径</strong>
+              <button type="button" onClick={() => setNarrativeOpen(false)} aria-label="收起路径明细">
+                收起
+              </button>
+            </div>
+            {narrative}
+          </aside>
+        )}
 
         {evidenceOpen && (
           <aside

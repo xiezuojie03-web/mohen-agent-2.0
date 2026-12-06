@@ -17,7 +17,7 @@ import { isDemoMode } from "../lib/mohen/demo/demo-session";
 import { readHomeDiscoveryFeedAction } from "../actions/home-feed";
 import {
   notifyWorkfaceContextChange,
-  registerWorkfaceAdapterIfAbsent,
+  registerWorkfaceAdapter,
   unregisterWorkfaceAdapter,
 } from "../lib/mohen/adapter-contract";
 
@@ -29,6 +29,8 @@ const TEMP_PAUSE_MS = 700;
 const MAX_NEARBY_CUES = 4;
 // 轨道高度（用于多尺度卡片的纵向错落偏移）。
 const TRACK_HEIGHT_PX = 380;
+// 与 .r4-cards 的 gap 保持一致：用于计算一圈轨道（一份卡片集合）的宽度。
+const CARD_SET_GAP_PX = 24;
 
 // 多尺度错落卡片：宽度/高度/纵向位置按材料身份异质编排（继承 V1.8.3 节奏）。
 const CARD_PATTERN = [
@@ -78,12 +80,32 @@ function stateBadge(card: HomeCardViewModel): string {
   return "一段值得追问的故事";
 }
 
+/** C-01 交接：把 typed ref、revision、来源/证据引用、问题、视角、卡片与轨道位置一并传给 EXP。 */
+function exploreHref(card: HomeCardViewModel, perspectiveKey: string, phase: number): string {
+  const params = new URLSearchParams();
+  params.set("from", "home");
+  params.set("return", perspectiveKey);
+  const perspective = PERSPECTIVES.find((p) => p.key === perspectiveKey);
+  if (perspective?.topicKey) params.set("topic", perspective.topicKey);
+  params.set("card", card.cardId);
+  params.set("object", card.objectRef.id);
+  params.set("objectType", card.objectRef.type);
+  if (card.objectRef.revision) params.set("revision", card.objectRef.revision);
+  if (card.evidenceRefs.length > 0) params.set("evidence", card.evidenceRefs.join("|"));
+  if (card.sourceRefs.length > 0) params.set("source", card.sourceRefs.join("|"));
+  if (card.question) params.set("question", card.question);
+  params.set("phase", phase.toFixed(4));
+  return `/explore?${params.toString()}`;
+}
+
 export default function HomeDiscoveryStage({
   initialPerspective,
   initialFocus,
+  initialPhase,
 }: {
   initialPerspective?: string | null;
   initialFocus?: string | null;
+  initialPhase?: number | null;
 }) {
   const [dataMode, setDataMode] = useState<"DEMO" | "LIVE" | "loading">("loading");
   const [liveStatus, setLiveStatus] = useState<"empty" | "error">("empty");
@@ -95,17 +117,18 @@ export default function HomeDiscoveryStage({
       ? initialPerspective
       : ROAM_ALL_PERSPECTIVE.key;
   const [perspectiveKey, setPerspectiveKey] = useState<string>(validInitial);
-  // 默认自动流动（§11.3.3：V1.8.3 默认流动）；减少动态偏好启用时不自动流动。
-  const [playing, setPlaying] = useState<boolean>(() =>
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? false
-      : true,
-  );
-  const [focusedCardId, setFocusedCardId] = useState<string | null>(null);
+  // 默认自动流动（§11.3.3）。初始值必须是确定性常量：减少动态偏好在挂载后的 effect 中读取，
+  // 避免服务端与客户端首帧不一致导致水合错误（#418）。
+  const [playing, setPlaying] = useState<boolean>(true);
+  const [focusedCardId, setFocusedCardId] = useState<string | null>(initialFocus ?? null);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+  const [trackPhase, setTrackPhase] = useState<number>(
+    initialPhase != null && Number.isFinite(initialPhase) ? Math.min(1, Math.max(0, initialPhase)) : 0,
+  );
 
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const cardSetRef = useRef<HTMLDivElement | null>(null);
   const playingRef = useRef(playing);
   playingRef.current = playing;
   const perspectiveRef = useRef(perspectiveKey);
@@ -116,6 +139,8 @@ export default function HomeDiscoveryStage({
   focusRef.current = focusedCardId;
   const reducedRef = useRef(reducedMotion);
   reducedRef.current = reducedMotion;
+  const phaseRef = useRef(trackPhase);
+  phaseRef.current = trackPhase;
   const flowPauseUntilRef = useRef(0);
   const lastProgrammaticScrollAtRef = useRef(0);
   const lastFocusCardRef = useRef<HTMLElement | null>(null);
@@ -154,61 +179,125 @@ export default function HomeDiscoveryStage({
     return () => mq.removeEventListener?.("change", apply);
   }, []);
 
-  // reduced-motion 启用时禁止自动流动。
+  // reduced-motion 启用时禁止自动流动（离开该偏好不覆盖用户此前的明确暂停）。
   useEffect(() => {
     if (reducedMotion) setPlaying(false);
   }, [reducedMotion]);
 
   // C-06 适配器：HOME 只向唯一墨痕宿主提供最小情境与返回锚点。
   useEffect(() => {
-    registerWorkfaceAdapterIfAbsent({
+    registerWorkfaceAdapter({
       id: "home",
       label: "首页 HOME",
-      getContext: () => ({
-        surface: "home",
-        label: "首页 HOME",
-        typedObjectRefs: focusedCardId
-          ? demoCards.filter((c) => c.cardId === focusedCardId).map((c) => c.objectRef)
-          : [],
-        intent: playingRef.current ? "auto_roaming" : "browsing",
-        purpose: "discovery",
-        scope: [],
-        returnAnchor: {
+      getContext: () => {
+        const focused = focusRef.current
+          ? demoCards.find((card) => card.cardId === focusRef.current)
+          : undefined;
+        return {
           surface: "home",
-          path: "/",
-          viewKey: perspectiveRef.current,
-          cardId: focusedCardId ?? undefined,
-        },
-        updatedAt: new Date().toISOString(),
-      }),
+          label: "首页 HOME",
+          typedObjectRefs: focused
+            ? [
+                {
+                  dataMode: "DEMO",
+                  type: focused.objectRef.type,
+                  id: focused.objectRef.id,
+                  revision: focused.objectRef.revision,
+                  sourceSurface: "home",
+                },
+              ]
+            : [],
+          sourceRefs: (focused?.sourceRefs ?? []).map((ref, index) => ({
+            dataMode: "DEMO" as const,
+            type: "source",
+            id: `demo:source/home-${focused?.cardId ?? "none"}-${index}`,
+          })),
+          evidenceRefs: focused
+            ? [{ dataMode: "DEMO", type: "evidence", id: `demo:evidence/${focused.cardId}` }]
+            : [],
+          intent: playingRef.current ? "auto_roaming" : "browsing",
+          purpose: "discovery",
+          scope: focused ? [`demo:qualification/${focused.qualification}`] : [],
+          returnAnchor: {
+            surface: "home",
+            path: "/",
+            viewKey: perspectiveRef.current,
+            cardId: focused?.cardId,
+            cursor: phaseRef.current.toFixed(4),
+            selectedRef: focused
+              ? {
+                  dataMode: "DEMO",
+                  type: focused.objectRef.type,
+                  id: focused.objectRef.id,
+                  revision: focused.objectRef.revision,
+                }
+              : undefined,
+            panelState: focusRef.current ? "open" : "closed",
+          },
+          updatedAt: new Date().toISOString(),
+        };
+      },
       getAllowedActions: () => [],
       getReturnAnchor: () => ({
         surface: "home",
         path: "/",
         viewKey: perspectiveRef.current,
-        cardId: focusedCardId ?? undefined,
+        cardId: focusRef.current ?? undefined,
+        cursor: phaseRef.current.toFixed(4),
       }),
       subscribeTaskState: () => () => {},
     });
     return () => unregisterWorkfaceAdapter("home");
-  }, [demoCards, focusedCardId]);
+  }, [demoCards]);
 
   useEffect(() => {
     notifyWorkfaceContextChange();
   }, [perspectiveKey, playing, focusedCardId]);
 
-  // 初始焦点恢复（返回锚点）；失效卡片安全降级。
+  const cards = dataMode === "DEMO" ? demoCardsForPerspective(demoCards, perspectiveKey) : liveCards;
+
+  /** 一份卡片集合的宽度（含与下一集合之间的 gap）；用于无缝循环与轨道位置换算。 */
+  const loopWidth = useCallback((): number => {
+    const set = cardSetRef.current;
+    if (!set) return 0;
+    const width = set.scrollWidth + CARD_SET_GAP_PX;
+    return width > 0 ? width : 0;
+  }, []);
+
+  // 返回锚点恢复：先按 phase 恢复轨道位置，再恢复卡片焦点（失效卡片安全降级）。
   useEffect(() => {
-    if (!initialFocus) return;
-    const card = document.getElementById(`discovery-card-${initialFocus}`);
-    if (!card) return;
-    lastFocusCardRef.current = card;
-    card.focus({ preventScroll: false });
-    card.scrollIntoView({ block: "nearest", inline: "center" });
+    const track = trackRef.current;
+    if (!track) return;
+    const restore = () => {
+      if (initialPhase != null && Number.isFinite(initialPhase)) {
+        const width = loopWidth();
+        if (width > 0) {
+          track.scrollLeft = Math.min(1, Math.max(0, initialPhase)) * width;
+          phaseRef.current = Math.min(1, Math.max(0, initialPhase));
+          setTrackPhase(phaseRef.current);
+        }
+      }
+      if (initialFocus) {
+        const card = document.getElementById(`discovery-card-${initialFocus}`);
+        if (!card) {
+          // 对象在当前组/数据模式下不可用：清除失效焦点，退回仍可访问的组（不复活旧内容）。
+          setFocusedCardId(null);
+          return;
+        }
+        lastFocusCardRef.current = card;
+        card.focus({ preventScroll: true });
+        // inline:"nearest" 只在卡片不可见时才滚动：已按 phase 恢复的轨道位置不被居中覆盖，
+        // 卡片确实不在视口内时仍保证可见（不复活旧内容、也不牺牲可访问性）。
+        card.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+    };
+    const raf = window.requestAnimationFrame(restore);
+    return () => window.cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialFocus]);
+  }, [initialFocus, initialPhase, perspectiveKey, dataMode]);
 
   // 自动漫游：轨道位置连续推进（rAF），悬停/聚焦/拖拽/滚动时临时静止。
+  // 无缝循环：卡片集合渲染两份，越过一份宽度后按集合宽度回卷，末端不跳回 0。
   useEffect(() => {
     if (!playing) return;
     let raf = 0;
@@ -219,10 +308,11 @@ export default function HomeDiscoveryStage({
         const paused =
           hoverRef.current !== null || focusRef.current !== null || now < flowPauseUntilRef.current;
         if (!paused) {
+          const width = loopWidth();
           const max = track.scrollWidth - track.clientWidth;
-          if (max > 0) {
+          if (max > 0 && width > 0) {
             let next = track.scrollLeft + ROAM_SPEED_PX_PER_FRAME;
-            if (next >= max) next = 0; // 无缝循环
+            if (next >= width) next -= width;
             lastProgrammaticScrollAtRef.current = Date.now();
             track.scrollLeft = next;
           }
@@ -232,9 +322,8 @@ export default function HomeDiscoveryStage({
     };
     raf = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(raf);
-  }, [playing]);
+  }, [playing, loopWidth]);
 
-  const cards = dataMode === "DEMO" ? demoCardsForPerspective(demoCards, perspectiveKey) : liveCards;
   const focused = cards.find((c) => c.cardId === focusedCardId) ?? null;
   const nearby =
     focused && focused.connections.length > 0
@@ -248,7 +337,18 @@ export default function HomeDiscoveryStage({
     flowPauseUntilRef.current = Date.now() + TEMP_PAUSE_MS;
   }
 
+  function updatePhase() {
+    const track = trackRef.current;
+    const width = loopWidth();
+    if (!track || width <= 0) return;
+    const phase = Math.min(1, Math.max(0, track.scrollLeft / width));
+    if (Math.abs(phase - phaseRef.current) < 0.001) return;
+    phaseRef.current = phase;
+    setTrackPhase(phase);
+  }
+
   function onTrackScroll() {
+    updatePhase();
     // 程序化自动漫游触发的 scroll 不算用户操作，不暂停；用户滚动/拖拽才暂停。
     if (Date.now() - lastProgrammaticScrollAtRef.current < 100) return;
     pauseTemporarily();
@@ -295,17 +395,85 @@ export default function HomeDiscoveryStage({
     setPerspectiveKey(key);
     setFocusedCardId(null);
     if (trackRef.current) trackRef.current.scrollLeft = 0;
+    phaseRef.current = 0;
+    setTrackPhase(0);
   }, []);
 
   const isDemo = dataMode === "DEMO";
   const theme = PERSPECTIVE_THEME[perspectiveKey] ?? "cross";
   const activePerspective = PERSPECTIVES.find((p) => p.key === perspectiveKey);
   const groupNumber = String(Math.max(0, PERSPECTIVES.findIndex((p) => p.key === perspectiveKey))).padStart(2, "0");
+  const canLoop = cards.length > 1;
+
+  function renderCard(card: HomeCardViewModel, index: number, clone: boolean) {
+    const pattern = CARD_PATTERN[index % CARD_PATTERN.length];
+    const cardId = clone ? undefined : `discovery-card-${card.cardId}`;
+    return (
+      <article
+        key={`${clone ? "clone-" : ""}${card.cardId}`}
+        id={cardId}
+        data-clone={clone ? "true" : "false"}
+        aria-hidden={clone ? "true" : undefined}
+        tabIndex={clone ? -1 : 0}
+        className={`r4-story mo-discovery__card mo-discovery__card--${card.kind} mo-discovery__card--${pattern.scale}${
+          clone ? " mo-discovery__card--clone" : ""
+        }`}
+        style={{
+          width: pattern.w,
+          height: pattern.h,
+          marginTop: Math.max(0, Math.round((TRACK_HEIGHT_PX - pattern.h) * pattern.y)),
+        }}
+        onMouseEnter={
+          clone
+            ? undefined
+            : () => {
+                setHoveredCardId(card.cardId);
+                pauseTemporarily();
+              }
+        }
+        onMouseLeave={clone ? undefined : () => setHoveredCardId(null)}
+        onFocus={
+          clone
+            ? undefined
+            : () => {
+                setHoveredCardId(card.cardId);
+                pauseTemporarily();
+              }
+        }
+        onBlur={clone ? undefined : () => setHoveredCardId(null)}
+        onClick={clone ? undefined : (e) => openFocus(card, e.currentTarget)}
+        onKeyDown={
+          clone
+            ? undefined
+            : (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openFocus(card, e.currentTarget);
+                }
+              }
+        }
+      >
+        <div className="r4-thumb" style={{ background: CARD_ART_BG[card.kind] }}>
+          <span className="r4-artchar" aria-hidden="true">{CARD_ART[card.kind]}</span>
+          {!clone && hoveredCardId === card.cardId && card.connections.length > 0 && (
+            <span className="r4-near">看看附近线索</span>
+          )}
+        </div>
+        <div className="r4-paper">
+          <div className="r4-type">{card.era} · {card.category}</div>
+          <h3>{card.title}</h3>
+          <p>{storyQuestion(card)}</p>
+          <span className="mo-discovery__card-badge">{stateBadge(card)}</span>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <section
       className="mo-discovery r4-curated"
       data-theme={theme}
+      data-track-phase={trackPhase.toFixed(4)}
       aria-label="发现舞台：连续横向策展漫游"
       tabIndex={0}
       onKeyDown={onKeyDown}
@@ -352,54 +520,16 @@ export default function HomeDiscoveryStage({
               </p>
             </div>
           ) : (
-            <div className="r4-cards mo-discovery__cards">
-              {cards.map((card, i) => {
-                const pattern = CARD_PATTERN[i % CARD_PATTERN.length];
-                return (
-                  <article
-                    key={card.cardId}
-                    id={`discovery-card-${card.cardId}`}
-                    className={`r4-story mo-discovery__card mo-discovery__card--${card.kind} mo-discovery__card--${pattern.scale}`}
-                    style={{
-                      width: pattern.w,
-                      height: pattern.h,
-                      marginTop: Math.max(0, Math.round((TRACK_HEIGHT_PX - pattern.h) * pattern.y)),
-                    }}
-                    tabIndex={0}
-                    onMouseEnter={() => {
-                      setHoveredCardId(card.cardId);
-                      pauseTemporarily();
-                    }}
-                    onMouseLeave={() => setHoveredCardId(null)}
-                    onFocus={() => {
-                      setHoveredCardId(card.cardId);
-                      pauseTemporarily();
-                    }}
-                    onBlur={() => setHoveredCardId(null)}
-                    onClick={() => openFocus(card, null)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        openFocus(card, e.currentTarget);
-                      }
-                    }}
-                  >
-                    <div className="r4-thumb" style={{ background: CARD_ART_BG[card.kind] }}>
-                      <span className="r4-artchar" aria-hidden="true">{CARD_ART[card.kind]}</span>
-                      {hoveredCardId === card.cardId && card.connections.length > 0 && (
-                        <span className="r4-near">看看附近线索</span>
-                      )}
-                    </div>
-                    <div className="r4-paper">
-                      <div className="r4-type">{card.era} · {card.category}</div>
-                      <h3>{card.title}</h3>
-                      <p>{storyQuestion(card)}</p>
-                      <span className="mo-discovery__card-badge">{stateBadge(card)}</span>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            <>
+              <div className="r4-cards mo-discovery__cards" ref={cardSetRef}>
+                {cards.map((card, i) => renderCard(card, i, false))}
+              </div>
+              {canLoop && (
+                <div className="r4-cards mo-discovery__cards mo-discovery__loop-clone" aria-hidden="true">
+                  {cards.map((card, i) => renderCard(card, i, true))}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -468,6 +598,7 @@ export default function HomeDiscoveryStage({
           <p className="r4-near-meta mo-discovery__overlay-type">
             {focused.era} · {focused.region} · {focused.category}
           </p>
+          <p className="r4-near-meta mo-discovery__overlay-object">对象引用：{focused.objectRef.id}</p>
           {focused.sourceRefs.length > 0 && (
             <p className="r4-near-meta mo-discovery__overlay-source">来源：{focused.sourceRefs.join("；")}</p>
           )}
@@ -485,12 +616,19 @@ export default function HomeDiscoveryStage({
           )}
 
           <div className="r4-near-actions mo-discovery__overlay-actions">
-            <Link
-              className="mo-btn mo-btn--primary"
-              href={`/explore?from=home&return=${encodeURIComponent(perspectiveKey)}&card=${encodeURIComponent(focused.cardId)}&question=${encodeURIComponent(focused.question)}`}
-            >
-              进入探索 ↗
-            </Link>
+            {focused.sourceRefs.length > 0 ? (
+              <Link
+                className="mo-btn mo-btn--primary mo-discovery__explore-link"
+                href={exploreHref(focused, perspectiveKey, phaseRef.current)}
+              >
+                进入探索 ↗
+              </Link>
+            ) : (
+              // 未绑定来源的策展主题无法形成可核验焦点：不提供入口，也不编造 demo 来源。
+              <p className="r4-near-meta mo-discovery__overlay-unbound" role="note">
+                该策展主题尚未绑定来源与证据：暂无探索入口，不会用演示样例冒充已核验来源。
+              </p>
+            )}
           </div>
         </aside>
       )}

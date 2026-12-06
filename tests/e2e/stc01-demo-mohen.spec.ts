@@ -26,7 +26,8 @@ async function enterDemoFromEntry(page: Page) {
       await page.getByRole("button", { name: "继续演示" }).click();
     }
     await expect(page).toHaveURL(/\/$/);
-  }).toPass({ timeout: 15_000 });
+    // 30s：dev 首次编译 /demo 与 / 可能超过 15s，避免把冷启动编译延迟判成产品缺陷。
+  }).toPass({ timeout: 30_000 });
   await expect(page.locator(".mo-demo-banner")).toContainText(BANNER_TEXT);
 }
 
@@ -44,10 +45,11 @@ test.describe("STC-01 demo mohen", () => {
   });
 
   test("full simulated loop: suggestion → confirm → task → receipt → result, with zero /api/** calls", async ({ page }) => {
+    // /demo 页本身是 LIVE 挂载（进入演示前）：它的会话刷新由客户端 effect 发起，
+    // 可能晚于 networkidle（水合时序），因此显式等该请求结束再开始记账。
+    const initialSession = page.waitForResponse((response) => response.url().includes("/api/session/me"));
     await page.goto("/demo");
-    // /demo 页本身是 LIVE 挂载（进入演示前）：等它的会话刷新结束后再开始记账，
-    // 之后任何 /api/** 业务请求都必须为 0（守卫在发起前拦截）。
-    await page.waitForLoadState("networkidle");
+    await initialSession;
     const apiCalls: string[] = [];
     page.on("request", (request) => {
       const url = request.url();

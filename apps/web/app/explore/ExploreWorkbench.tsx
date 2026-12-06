@@ -1,109 +1,289 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import ExplorePresentation from "./ExplorePresentation";
-import type { ExplorationModelState } from "../../lib/exploration-model";
+import ExploreSurface from "./ExploreSurface";
+import {
+  MAIN_BRANCH_ID,
+  activeBranch,
+  branchPath,
+  canStepBack,
+  canStepForward,
+  type ExplorationModelState,
+  type ExplorationEvent,
+  type FocusState,
+} from "../../lib/exploration-model";
 import {
   applyDemoExpEvent,
-  createDemoExpSession,
-  demoEntityForFocus,
   demoFocusFor,
-  DEMO_EXP_ACTOR,
-  DEMO_EXPLORATION_ENTITIES,
+  demoObjectByRef,
+  demoObjectsForSurface,
   getOrCreateDemoExpState,
   proposeDemoCandidates,
+  readDemoEntryAnchor,
   resetDemoExpState,
+  selectDemoSurface,
+  DEMO_EXP_ACTOR,
+  type DemoExplorationObject,
+  type DemoSurfaceKind,
 } from "../lib/exploration/demo-exploration-repository";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
 import {
   notifyWorkfaceContextChange,
-  registerWorkfaceAdapterIfAbsent,
+  registerWorkfaceAdapter,
   unregisterWorkfaceAdapter,
 } from "../lib/mohen/adapter-contract";
 
-type Origin = {
-  from: string;
-  returnKey: string | null;
+/** 事件草稿：身份字段、版本、Actor 与时间由 commit() 统一派生。 */
+type EventSeed = { type: ExplorationEvent["type"] } & Record<string, unknown>;
+
+/** C-01 入口：HOME 交入的最小上下文（typed refs + 问题/意图 + ReturnAnchor）。 */
+export interface ExploreOrigin {
+  from: "home" | null;
+  perspectiveKey: string | null;
   perspectiveLabel: string | null;
-  card: string | null;
+  cardId: string | null;
   question: string | null;
-} | null;
+  objectRef: { dataMode: string; type: string; id: string; revision?: string } | null;
+  evidenceRefs: string[] | null;
+  sourceRefs: string[] | null;
+  trackPhase: number | null;
+}
 
 function now(): string {
   return new Date().toISOString();
 }
 
-export default function ExploreWorkbench({ origin }: { origin: Origin }) {
+function newEventId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  return `evt-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function surfaceChipToIntent(kind: DemoSurfaceKind): string {
+  switch (kind) {
+    case "time":
+      return "看时间与年代";
+    case "spatial":
+      return "看空间位置";
+    case "compare":
+      return "并置比较";
+    case "present":
+      return "联系今天";
+    case "unknown":
+      return "哪些还没证实";
+    case "relation":
+      return "看关系线索";
+    default:
+      return "看这个对象";
+  }
+}
+
+export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) {
   const [dataMode, setDataMode] = useState<"DEMO" | "LIVE" | "loading">("loading");
   const [model, setModel] = useState<ExplorationModelState | null>(null);
+  const [entryStatus, setEntryStatus] = useState<string | null>(null);
   const [evidenceOpen, setEvidenceOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const [focusHistory, setFocusHistory] = useState<string[]>([]);
+  const [surfaceIntent, setSurfaceIntent] = useState<string | null>(origin.question);
+  const [surfaceOverride, setSurfaceOverride] = useState<DemoSurfaceKind | null>(null);
 
-  const focusRef = useRef(model?.focus?.subjectRef ?? null);
-  focusRef.current = model?.focus?.subjectRef ?? null;
+  const originRef = origin.objectRef;
+  const originEntry = useMemo(
+    () => ({
+      intent: origin.question,
+      returnAnchor: {
+        perspectiveKey: origin.perspectiveKey,
+        cardId: origin.cardId,
+        trackPhase: origin.trackPhase,
+        question: origin.question,
+      },
+      originRef: originRef
+        ? {
+            dataMode: "DEMO" as const,
+            type: originRef.type,
+            id: originRef.id,
+            revision: originRef.revision,
+            sourceSurface: "home" as const,
+          }
+        : null,
+      evidenceRefs: origin.evidenceRefs,
+    }),
+    [origin.question, origin.perspectiveKey, origin.cardId, origin.trackPhase, originRef, origin.evidenceRefs],
+  );
 
-  // Demo/Live 分流：DEMO 走本地仓库；LIVE 不再由服务端 G5 预取（H-13 未关闭前不默认接通 Agent 推理）。
+  const focusRef = useRef<FocusState | null>(null);
+  focusRef.current = model?.focus ?? null;
+  const evidenceRef = useRef(false);
+  evidenceRef.current = evidenceOpen;
+  const surfaceIntentRef = useRef<string | null>(surfaceIntent);
+  surfaceIntentRef.current = surfaceIntent;
+  const surfaceOverrideRef = useRef<DemoSurfaceKind | null>(surfaceOverride);
+  surfaceOverrideRef.current = surfaceOverride;
+  const originQuestionRef = useRef<string | null>(origin.question);
+  originQuestionRef.current = origin.question;
+  const anchorRef = useRef<ReturnType<typeof readDemoEntryAnchor> | null>(null);
+  const proposeMohenCandidateRef = useRef<(() => void) | null>(null);
+
+  // Demo/Live 分流：DEMO 走本地仓库；LIVE 不走任何服务端推理（H-13/H-12 未关闭）。
   useEffect(() => {
     if (isDemoMode()) {
       setDataMode("DEMO");
-      setModel(getOrCreateDemoExpState(origin?.question ?? null));
+      const resolved = getOrCreateDemoExpState(originEntry);
+      setModel(resolved.state);
+      setEntryStatus(resolved.status);
+      anchorRef.current = readDemoEntryAnchor();
     } else {
       setDataMode("LIVE");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // C-06 适配器：EXP 只向唯一墨痕宿主提供最小情境（当前聚焦对象）与返回锚点。
+  // C-06 适配器：EXP 只向唯一墨痕宿主提供最小情境（当前焦点对象 + 来源/证据引用）与返回锚点。
   useEffect(() => {
-    registerWorkfaceAdapterIfAbsent({
+    registerWorkfaceAdapter({
       id: "exp",
       label: "探索 EXP",
-      getContext: () => ({
-        surface: "exp",
-        label: "探索 EXP",
-        typedObjectRefs: focusRef.current
-          ? [{ dataMode: "DEMO", type: "entity", id: focusRef.current, sourceSurface: "exp" }]
-          : [],
-        intent: origin?.question ?? undefined,
-        purpose: "exploration",
-        scope: [],
-        returnAnchor: { surface: "exp", path: "/explore", panelState: evidenceOpen ? "open" : "closed" },
-        updatedAt: now(),
-      }),
+      getContext: () => {
+        const current = focusRef.current;
+        const currentObject = demoObjectByRef(current?.subjectRef ?? null);
+        return {
+          surface: "exp",
+          label: "探索 EXP",
+          typedObjectRefs: current
+            ? [
+                {
+                  dataMode: "DEMO",
+                  type: "entity",
+                  id: current.subjectRef,
+                  revision: current.sourceRevision,
+                  sourceSurface: "exp",
+                },
+              ]
+            : [],
+          sourceRefs: current
+            ? [
+                {
+                  dataMode: "DEMO",
+                  type: "source",
+                  id: `demo:source/${current.subjectRef.replace(/^demo:/, "")}`,
+                  revision: current.sourceRevision,
+                },
+              ]
+            : [],
+          evidenceRefs: (current?.evidenceRefs ?? []).map((ref) => ({
+            dataMode: "DEMO" as const,
+            type: "evidence",
+            id: ref,
+          })),
+          intent: surfaceIntentRef.current ?? originQuestionRef.current ?? undefined,
+          purpose: "exploration",
+          scope: currentObject ? [`demo:qualification/${currentObject.qualificationStatus}`] : [],
+          returnAnchor: {
+            surface: "exp",
+            path: "/explore",
+            viewKey: surfaceOverrideRef.current ?? undefined,
+            cardId: current?.subjectRef,
+            cursor:
+              anchorRef.current?.trackPhase != null ? String(anchorRef.current.trackPhase) : undefined,
+            selectedRef: current
+              ? { dataMode: "DEMO", type: "entity", id: current.subjectRef, revision: current.sourceRevision }
+              : undefined,
+            panelState: evidenceRef.current ? "open" : "closed",
+          },
+          updatedAt: now(),
+        };
+      },
       getAllowedActions: () => [],
-      getReturnAnchor: () => ({ surface: "exp", path: "/explore" }),
+      getReturnAnchor: () => ({
+        surface: "exp",
+        path: "/explore",
+        selectedRef: focusRef.current
+          ? {
+              dataMode: "DEMO",
+              type: "entity",
+              id: focusRef.current.subjectRef,
+              revision: focusRef.current.sourceRevision,
+            }
+          : undefined,
+      }),
       subscribeTaskState: () => () => {},
+      // P2-02：墨痕建议被用户明确采纳后，EXP 只把它变成「待用户确认的候选」，
+      // 不直接移动舞台；舞台改变仍须用户在 EXP 中确认候选。
+      onSuggestionAdopted: () => {
+        proposeMohenCandidateRef.current?.();
+      },
     });
     return () => unregisterWorkfaceAdapter("exp");
-  }, [origin, evidenceOpen]);
+  }, []);
 
   useEffect(() => {
     notifyWorkfaceContextChange();
-  }, [model, evidenceOpen]);
+  }, [model, evidenceOpen, surfaceOverride]);
 
-  const entity = model ? demoEntityForFocus(model.focus) : null;
-  const proposed = model
-    ? model.candidates.filter((c) => c.status === "PROPOSED")
-    : [];
+  const object = demoObjectByRef(model?.focus?.subjectRef ?? null);
+  const allObjects = demoObjectsForSurface();
+  const surface = useMemo(() => {
+    const selected = selectDemoSurface(object, surfaceIntent);
+    if (surfaceOverride && browserAvailable(object, surfaceOverride)) {
+      return { ...selected, kind: surfaceOverride, reason: `你选择了「${surfaceOverride}」视角继续观察这个对象。` };
+    }
+    return selected;
+  }, [object, surfaceIntent, surfaceOverride]);
 
-  // 焦点变化后，为新焦点提出候选（幂等：同 idempotencyKey 不会重复写入）。
+  const proposed = useMemo(
+    () =>
+      (model?.candidates ?? []).filter(
+        (candidate) =>
+          candidate.status === "PROPOSED" &&
+          (!candidate.targetRef || object?.connections.includes(candidate.targetRef)),
+      ),
+    [model?.candidates, object],
+  );
+
+  const trail = activeBranchSafe(model);
+  const path = model ? branchPath(model, model.activeBranchId) : [];
+
+  // 焦点变化后：过期上一焦点遗留的候选，并为新焦点提出本地确定性候选（幂等、同一目标不重复提出）。
   useEffect(() => {
     if (!model || dataMode !== "DEMO") return;
-    const suggestions = proposeDemoCandidates(model);
     let next = model;
     let changed = false;
-    for (const s of suggestions) {
-      const result = applyDemoExpEvent(next, {
-        type: "CANDIDATE_PROPOSED",
-        eventId: crypto.randomUUID(),
-        idempotencyKey: `demo:prop:${s.candidateId}`,
+    const allowedTargets = new Set(demoObjectByRef(next.focus?.subjectRef ?? null)?.connections ?? []);
+    for (const candidate of next.candidates) {
+      if (candidate.status !== "PROPOSED" || !candidate.targetRef) continue;
+      if (allowedTargets.has(candidate.targetRef)) continue;
+      const expired = applyDemoExpEvent(next, {
+        type: "CANDIDATE_EXPIRED",
+        eventId: newEventId(),
+        idempotencyKey: `demo:expire:${candidate.candidateId}`,
         expectedSessionVersion: next.session.version,
         actor: DEMO_EXP_ACTOR,
         occurredAt: now(),
-        candidateId: s.candidateId,
-        label: s.label,
-        summary: s.summary,
+        candidateId: candidate.candidateId,
+      });
+      if (expired.outcome.status === "APPLIED") {
+        next = expired.state;
+        changed = true;
+      }
+    }
+    const suggestions = proposeDemoCandidates(next);
+    for (const suggestion of suggestions) {
+      if (suggestion.alreadyProposed) continue;
+      const result = applyDemoExpEvent(next, {
+        type: "CANDIDATE_PROPOSED",
+        eventId: newEventId(),
+        idempotencyKey: `demo:prop:${suggestion.candidateId}`,
+        expectedSessionVersion: next.session.version,
+        actor: DEMO_EXP_ACTOR,
+        occurredAt: now(),
+        candidateId: suggestion.candidateId,
+        label: suggestion.label,
+        summary: suggestion.summary,
+        targetRef: suggestion.targetRef,
+        proposedBy: "demo_rule",
+        rationale: "本地规则夹具提出的策展方向：候选不等于已证历史关系。",
+        evidenceRefs: suggestion.evidenceRefs,
       });
       if (result.outcome.status === "APPLIED") {
         next = result.state;
@@ -112,140 +292,192 @@ export default function ExploreWorkbench({ origin }: { origin: Origin }) {
     }
     if (changed) setModel(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [model?.focus?.subjectRef, dataMode]);
+  }, [model?.focus?.subjectRef, model?.session.sessionId, dataMode]);
 
-  function dispatchEvent(event: Parameters<typeof applyDemoExpEvent>[1]): boolean {
-    if (!model) return false;
-    const result = applyDemoExpEvent(model, event);
-    if (result.outcome.status === "APPLIED") {
-      setModel(result.state);
-      return true;
-    }
-    setNotice(result.outcome.status === "VERSION_CONFLICT" ? "状态已变化，请重试。" : "操作未生效。");
-    return false;
-  }
-
-  const setFocus = useCallback(
-    (entityId: string, fromId: string | null) => {
-      const target = DEMO_EXPLORATION_ENTITIES[entityId];
-      if (!target || !model) return;
-      setFocusHistory((h) => [...h, fromId ?? model.focus?.subjectRef ?? null].filter((x): x is string => Boolean(x)));
-      const ok = dispatchEvent({
-        type: "FOCUS_SET",
-        eventId: crypto.randomUUID(),
-        idempotencyKey: `demo:focus:${entityId}:${Date.now()}`,
-        expectedSessionVersion: model.session.version,
-        actor: DEMO_EXP_ACTOR,
-        occurredAt: now(),
-        focus: demoFocusFor(target),
-      });
-      if (ok) setNotice(null);
+  /** 顺序提交多个事件：每个事件使用前一事件的新版本，冲突即停止并保留原子前状态。 */
+  const commit = useCallback(
+    (events: EventSeed[]): boolean => {
+      if (!model) return false;
+      let next = model;
+      let applied = false;
+      for (const partial of events) {
+        const result = applyDemoExpEvent(next, {
+          ...partial,
+          eventId: newEventId(),
+          idempotencyKey: `demo:${partial.type}:${newEventId()}`,
+          expectedSessionVersion: next.session.version,
+          actor: DEMO_EXP_ACTOR,
+          occurredAt: now(),
+        } as unknown as ExplorationEvent);
+        if (result.outcome.status === "APPLIED") {
+          next = result.state;
+          applied = true;
+          continue;
+        }
+        setNotice(
+          result.outcome.status === "VERSION_CONFLICT"
+            ? "状态已变化，请重试。"
+            : result.outcome.status === "DROPPED_IDEMPOTENT"
+              ? null
+              : "操作未生效。",
+        );
+        break;
+      }
+      if (applied) {
+        setModel(next);
+        setNotice(null);
+      }
+      return applied;
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [model],
   );
 
-  function acceptCandidate(candidateId: string, targetId: string) {
+  const moveFocus = useCallback(
+    (subjectRef: string, candidateId?: string) => {
+      const target = demoObjectByRef(subjectRef);
+      if (!target) {
+        setNotice("目标对象不在当前演示 Fixture 中，未移动焦点。");
+        return;
+      }
+      const focus = demoFocusFor(target);
+      if (candidateId) {
+        commit([{ type: "CANDIDATE_ACCEPTED", candidateId, focus, label: target.label }]);
+      } else {
+        commit([{ type: "FOCUS_SET", focus, label: target.label }]);
+      }
+      setSurfaceOverride(null);
+    },
+    [commit],
+  );
+
+  function proposeMohenCandidate() {
     if (!model) return;
-    const accept = applyDemoExpEvent(model, {
-      type: "CANDIDATE_ACCEPTED",
-      eventId: crypto.randomUUID(),
-      idempotencyKey: `demo:accept:${candidateId}`,
-      expectedSessionVersion: model.session.version,
-      actor: DEMO_EXP_ACTOR,
-      occurredAt: now(),
-      candidateId,
-    });
-    if (accept.outcome.status !== "APPLIED") {
-      setNotice("采纳未生效，请重试。");
+    const current = demoObjectByRef(model.focus?.subjectRef ?? null);
+    if (!current || current.connections.length === 0) {
+      setNotice("当前对象没有可继续的策展线索，墨痕不会补造方向。");
       return;
     }
-    const fromId = model.focus?.subjectRef ?? null;
-    setModel(accept.state);
-    // 采纳后移动到候选目标对象（FOCUS_SET 到新对象）。
-    const target = DEMO_EXPLORATION_ENTITIES[targetId];
-    if (target) {
-      const focus = applyDemoExpEvent(accept.state, {
-        type: "FOCUS_SET",
-        eventId: crypto.randomUUID(),
-        idempotencyKey: `demo:focus:${targetId}:${Date.now()}`,
-        expectedSessionVersion: accept.state.session.version,
-        actor: DEMO_EXP_ACTOR,
-        occurredAt: now(),
-        focus: demoFocusFor(target),
-      });
-      setFocusHistory((h) => [...h, fromId].filter((x): x is string => Boolean(x)));
-      setModel(focus.outcome.status === "APPLIED" ? focus.state : accept.state);
+    const nextRef = current.connections[0];
+    const target = demoObjectByRef(nextRef);
+    if (!target) return;
+    const candidateId = `demo:candidate/mohen-${current.subjectRef.replace(/^demo:/, "")}->${target.subjectRef.replace(/^demo:/, "")}`;
+    if (model.candidates.some((c) => c.candidateId === candidateId && c.status !== "EXPIRED")) {
+      setNotice("墨痕已经提出过这个方向，请在候选里决定采纳或拒绝。");
+      return;
     }
-    setNotice(null);
+    commit([
+      {
+        type: "CANDIDATE_PROPOSED",
+        candidateId,
+        label: target.label,
+        summary: `墨痕建议：沿当前对象「${current.label}」的策展线索继续观察「${target.label}」。这条建议基于演示夹具的策展关系，不代表已证历史关系。`,
+        targetRef: target.subjectRef,
+        proposedBy: "mohen_suggestion",
+        rationale: `上下文与当前焦点一致：${current.subjectRef}`,
+        evidenceRefs: target.evidenceRefs,
+      },
+    ]);
+    setNotice("墨痕提出了一条方向，尚未改变舞台；请确认或拒绝。");
+  }
+  proposeMohenCandidateRef.current = proposeMohenCandidate;
+
+  function stepBack() {
+    if (!model || !canStepBack(model)) return;
+    commit([{ type: "BACK_STEP" }]);
+    setSurfaceOverride(null);
   }
 
-  function rejectCandidate(candidateId: string) {
-    dispatchEvent({
-      type: "CANDIDATE_REJECTED",
-      eventId: crypto.randomUUID(),
-      idempotencyKey: `demo:reject:${candidateId}`,
-      expectedSessionVersion: model?.session.version ?? 0,
-      actor: DEMO_EXP_ACTOR,
-      occurredAt: now(),
-      candidateId,
-    });
+  function stepForward() {
+    if (!model || !canStepForward(model)) return;
+    commit([{ type: "FORWARD_STEP" }]);
+    setSurfaceOverride(null);
+  }
+
+  function returnStart() {
+    if (!model) return;
+    commit([{ type: "RETURN_START" }]);
+    setSurfaceOverride(null);
   }
 
   function createBranch() {
     if (!model) return;
-    dispatchEvent({
-      type: "BRANCH_CREATED",
-      eventId: crypto.randomUUID(),
-      idempotencyKey: `demo:branch:${Date.now()}`,
-      expectedSessionVersion: model.session.version,
-      actor: DEMO_EXP_ACTOR,
-      occurredAt: now(),
-      branchId: `demo:branch/${Date.now()}`,
-      name: `分支 ${model.branches.length + 1}`,
-    });
+    const index = model.branches.length + 1;
+    commit([{ type: "BRANCH_CREATED", branchId: `demo:branch/${index}`, name: `分支 ${index}` }]);
   }
 
-  function backtrack() {
-    if (!model) return;
-    const prev = focusHistory[focusHistory.length - 1];
-    if (!prev) {
-      setNotice("已经在起点，无法继续回退。");
-      return;
-    }
-    setFocusHistory((h) => h.slice(0, -1));
-    setFocus(prev, null);
+  function switchBranch(branchId: string) {
+    if (!model || branchId === model.activeBranchId) return;
+    commit([{ type: "BRANCH_SWITCHED", branchId }]);
+    setSurfaceOverride(null);
+  }
+
+  function rejectCandidate(candidateId: string) {
+    commit([{ type: "CANDIDATE_REJECTED", candidateId }]);
   }
 
   function reset() {
     resetDemoExpState();
-    const fresh = createDemoExpSession(origin?.question ?? null);
-    setModel(fresh);
-    setFocusHistory([]);
+    const resolved = getOrCreateDemoExpState(originEntry);
+    setModel(resolved.state);
+    setEntryStatus(resolved.status);
+    setSurfaceOverride(null);
     setNotice(null);
   }
+
+  const returnHref = useMemo(() => {
+    const anchor = anchorRef.current ?? (origin.perspectiveKey || origin.cardId
+      ? {
+          perspectiveKey: origin.perspectiveKey,
+          cardId: origin.cardId,
+          trackPhase: origin.trackPhase,
+          question: origin.question,
+          originRef: null,
+        }
+      : null);
+    if (!anchor) return null;
+    const params = new URLSearchParams();
+    if (anchor.perspectiveKey) params.set("return", anchor.perspectiveKey);
+    if (anchor.cardId) {
+      params.set("card", anchor.cardId);
+      params.set("focus", anchor.cardId);
+    }
+    // 与 HOME 写入口一致的规范化小数位（toFixed(4)），保证往返位置可稳定恢复。
+    if (anchor.trackPhase != null && Number.isFinite(anchor.trackPhase)) {
+      params.set("phase", anchor.trackPhase.toFixed(4));
+    }
+    if (anchor.question) params.set("question", anchor.question);
+    const query = params.toString();
+    return query ? `/?${query}` : "/";
+  }, [origin.perspectiveKey, origin.cardId, origin.trackPhase, origin.question, model?.session.sessionId]);
 
   if (dataMode === "loading") {
     return <div className="explore r4-exp" aria-busy="true" />;
   }
 
-  // LIVE 空态也保留 R4 expWorkspace 单舞台骨架：骨架常在，只在舞台内容区显示诚实空态。
+  // LIVE：保留 R4 单舞台骨架，只呈现诚实空态与来源锚点（不注入 Demo、不伪造 Agent 运行）。
   if (dataMode === "LIVE") {
     return (
       <ExplorePresentation
+        focusKicker="LIVE · 诚实空态"
+        focusTitle="从具体问题出发，观察一个对象"
+        originState={origin.from === "home" ? "起点：首页策展漫游" : "起点：自由探索"}
+        originActions={
+          returnHref ? (
+            <Link className="r4-exp-tool-btn" href={returnHref}>
+              返回来处
+            </Link>
+          ) : null
+        }
+        pathControls={<span className="explore__path-note">Live 会话与路径持久化未获授权（H-12/H-13），当前没有可回放的探索路径。</span>}
+        narrative={<p className="explore__note">当前没有可回放的探索路径。</p>}
         evidenceOpen={evidenceOpen}
         onToggleEvidence={setEvidenceOpen}
-        narrative={<p className="explore__note">当前没有可回放的探索路径。</p>}
         stage={
           <>
-            {origin && (
+            {origin.from === "home" && (
               <div className="explore__origin" role="note">
                 {origin.perspectiveLabel ? <>来自首页「{origin.perspectiveLabel}」视角</> : <>来自首页发现舞台</>}
-                {origin.returnKey && (
-                  <a className="explore__origin-back" href={`/?return=${encodeURIComponent(origin.returnKey)}`}>
-                    返回发现舞台
-                  </a>
-                )}
+                {origin.cardId ? <> · 对象 {origin.cardId}</> : null}
               </div>
             )}
             <div className="explore__status is-sparse">
@@ -253,7 +485,7 @@ export default function ExploreWorkbench({ origin }: { origin: Origin }) {
               知识库暂无已发布成果
             </div>
             <p className="explore__note">
-              探索真实知识库需要已获 G5 资格的内容与已关闭的推理证据门（H-13）。当前不会用演示样例或未验证内容充数。
+              探索真实知识库需要已获 G5 资格的内容与已关闭的推理证据门（H-13），并且交入对象必须逐项通过身份与资格核验。当前不会用演示样例或未验证内容充数。
             </p>
           </>
         }
@@ -262,137 +494,249 @@ export default function ExploreWorkbench({ origin }: { origin: Origin }) {
     );
   }
 
-  const trail = model?.transitions ?? [];
-  const branchCount = model?.branches.length ?? 0;
+  const entryUnresolved = entryStatus === "ORIGIN_UNRESOLVED";
+  const entryUnbound = entryStatus === "ORIGIN_UNBOUND";
+  const focusKicker = object
+    ? `${object.kindLabel} · ${object.era || "年代未登记"} · ${object.qualificationStatus}`
+    : "FOCUS · 当前探索对象";
+  const focusTitle = object
+    ? object.label
+    : entryUnbound
+      ? "该策展主题尚未绑定来源与证据"
+      : "没有可核验的当前对象";
 
   return (
     <ExplorePresentation
+      focusKicker={focusKicker}
+      focusTitle={focusTitle}
+      originState={
+        entryUnbound
+          ? "起点：交入对象尚未绑定来源"
+          : entryUnresolved
+            ? "起点：交入对象不可用"
+            : origin.from === "home"
+              ? "起点：首页策展漫游"
+              : "起点：自由探索"
+      }
+      originActions={
+        returnHref ? (
+          <Link className="r4-exp-tool-btn" href={returnHref}>
+            返回来处
+          </Link>
+        ) : null
+      }
       evidenceOpen={evidenceOpen}
       onToggleEvidence={setEvidenceOpen}
+      pathControls={
+        <>
+          <button
+            type="button"
+            className="r4-exp-path-btn"
+            onClick={stepBack}
+            disabled={!model || !canStepBack(model)}
+            aria-label="上一步"
+          >
+            上一步
+          </button>
+          <button
+            type="button"
+            className="r4-exp-path-btn"
+            onClick={stepForward}
+            disabled={!model || !canStepForward(model)}
+            aria-label="前一步"
+          >
+            前一步
+          </button>
+          <button type="button" className="r4-exp-path-btn" onClick={returnStart} aria-label="回到起点">
+            回到起点
+          </button>
+          <button type="button" className="r4-exp-path-btn" onClick={createBranch} aria-label="另开分支">
+            另开分支
+          </button>
+          <nav className="r4-exp-branch-nav" aria-label="探索分支">
+            {(model?.branches ?? []).map((branch) => (
+              <button
+                key={branch.branchId}
+                type="button"
+                className="r4-exp-branch-chip"
+                aria-pressed={branch.branchId === model?.activeBranchId}
+                onClick={() => switchBranch(branch.branchId)}
+              >
+                {branch.name}
+                {branch.branchId === MAIN_BRANCH_ID ? "（根）" : ""}
+              </button>
+            ))}
+          </nav>
+        </>
+      }
       narrative={
         <>
-          <h2 className="explore__section-title">探索路径</h2>
           <ul className="explore__path-meta">
             <li>会话 {model?.session.sessionId.slice(-8)}</li>
-            <li>采纳路径 {trail.length} 步</li>
-            <li>分支 {branchCount}</li>
+            <li>版本 v{model?.session.version ?? 0}</li>
+            <li>当前分支 {trail?.name ?? "主线"}</li>
+            <li>路径节点 {Math.max(0, path.length - 1)}</li>
           </ul>
-          {trail.length > 0 && (
-            <ol className="explore__trail">
-              {trail.map((t, i) => (
-                <li key={i} className="explore__trail-step">
-                  <span className="explore__trail-type">
-                    {t.transitionType === "CANDIDATE_ACCEPTED" ? "采纳" : t.transitionType === "FOCUS_SET" ? "聚焦" : "分支"}
-                  </span>
-                  {t.from ? `${t.from} → ` : ""}
-                  {t.to}
-                </li>
-              ))}
-            </ol>
-          )}
+          <ol className="explore__trail">
+            {path.map((node, index) => (
+              <li
+                key={node.transitionId ?? `root-${index}`}
+                className="explore__trail-step"
+                aria-current={index === path.length - 1 ? "step" : undefined}
+              >
+                <span className="explore__trail-type">
+                  {node.isRoot ? "起点" : node.type === "CANDIDATE_ACCEPTED" ? "采纳" : "聚焦"}
+                </span>
+                {demoObjectByRef(node.to)?.label ?? node.label ?? node.to}
+              </li>
+            ))}
+          </ol>
           <p className="explore__note">
-            探索路径仅在本地暂存，尚未持久化（H-12 未开放）：刷新后仍会恢复本地演示状态，但不会写入真实业务。
-            候选只有经你确认才会进入采纳路径；观察与布局操作不写入路径。
+            路径只由你确认的焦点变化形成；观察、缩放、布局与证据开合不写入路径。演示路径保存在当前标签页，
+            尚未写入真实业务（H-12 未开放）。回退只移动当前分支的位置，不删除历史，也不会跳入其他分支。
           </p>
         </>
       }
       stage={
         <>
-          {origin && (
+          {origin.from === "home" && (
             <div className="explore__origin" role="note">
               {origin.perspectiveLabel ? <>来自首页「{origin.perspectiveLabel}」视角</> : <>来自首页发现舞台</>}
-              {origin.returnKey && (
-                <a className="explore__origin-back" href={`/?return=${encodeURIComponent(origin.returnKey)}`}>
-                  返回发现舞台
-                </a>
-              )}
+              {origin.cardId ? <> · 卡片 {origin.cardId}</> : null}
+              {origin.trackPhase != null ? <> · 轨道位置 {origin.trackPhase.toFixed(3)}</> : null}
             </div>
           )}
 
           <div className="explore__status is-demo">
             <i />
             演示模式 · 对象为模拟夹具，不代表正式知识结论或 G5 资格
+            {entryUnbound
+              ? " · 该策展主题尚未绑定来源与证据，无法形成可核验焦点；未编造来源、未静默替换为其他对象"
+              : entryUnresolved
+                ? " · 交入对象不可用，未静默替换为其他对象"
+                : ""}
           </div>
 
-          {entity ? (
-            <>
-              <header className="explore__focus">
-                <p className="explore__focus-kind">
-                  {entity.kind === "bridge" ? "桥" : entity.kind === "temple" ? "寺" : entity.kind === "dock" ? "渡口" : "水道"}
-                </p>
-                <h2 className="explore__focus-title">{entity.label}</h2>
-                <p className="explore__focus-question">{entity.question}</p>
-                <div className="explore__focus-actions">
-                  <button type="button" className="explore__focus-btn" onClick={() => setEvidenceOpen(true)}>
-                    查看依据
-                  </button>
-                  <button type="button" className="explore__focus-btn" onClick={backtrack}>
-                    回退一步
-                  </button>
-                  <button type="button" className="explore__focus-btn" onClick={createBranch}>
-                    建立分支
-                  </button>
-                  <button type="button" className="explore__focus-btn" onClick={reset}>
-                    重置演示
-                  </button>
-                </div>
-              </header>
+          <ExploreSurface
+            object={object}
+            surface={surface.kind}
+            reason={surface.reason}
+            objects={allObjects}
+            onDirectTurn={(subjectRef) => moveFocus(subjectRef)}
+            onSelectSurface={(kind) => {
+              setSurfaceOverride(kind);
+              setSurfaceIntent(surfaceChipToIntent(kind));
+            }}
+          />
 
-              <section className="explore__canvas" aria-label="对象观察">
-                <p className="explore__claim">{entity.claim}</p>
-                <p className="explore__claim-meta">认识状态：未验证（演示） · 来源：{entity.source}</p>
-              </section>
-
-              <section className="explore__cues" aria-label="发现候选">
-                <h3 className="explore__section-title">接下来，可以转向</h3>
-                {proposed.length === 0 ? (
-                  <p className="explore__note">没有更多候选方向。</p>
-                ) : (
-                  <ul className="explore__cue-list">
-                    {proposed.map((c) => (
-                      <li key={c.candidateId} className="explore__cue">
-                        <div>
-                          <p className="explore__cue-label">{c.label}</p>
-                          <p className="explore__cue-summary">{c.summary}</p>
-                        </div>
-                        <div className="explore__cue-actions">
-                          <button
-                            type="button"
-                            className="explore__cue-accept"
-                            onClick={() => acceptCandidate(c.candidateId, c.candidateId.split("->")[1] ?? "")}
-                          >
-                            采纳
-                          </button>
-                          <button type="button" className="explore__cue-reject" onClick={() => rejectCandidate(c.candidateId)}>
-                            拒绝
-                          </button>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            </>
-          ) : (
-            <div className="explore__empty">没有聚焦对象。</div>
-          )}
+          <section className="explore__cues" aria-label="发现候选">
+            <h3 className="explore__section-title">接下来，可以转向</h3>
+            {proposed.length === 0 ? (
+              <p className="explore__note">
+                当前没有可依据的候选方向。停留在这个对象、查看依据或换一种看法都是合法结果。
+              </p>
+            ) : (
+              <ul className="explore__cue-list">
+                {proposed.map((candidate) => (
+                  <li key={candidate.candidateId} className="explore__cue">
+                    <div>
+                      <p className="explore__cue-label">
+                        {candidate.label}
+                        {candidate.proposedBy === "mohen_suggestion" && (
+                          <span className="explore__cue-origin">墨痕建议 · 待你确认</span>
+                        )}
+                      </p>
+                      <p className="explore__cue-summary">{candidate.summary}</p>
+                      {candidate.rationale && (
+                        <p className="explore__cue-rationale">理由：{candidate.rationale}</p>
+                      )}
+                    </div>
+                    <div className="explore__cue-actions">
+                      <button
+                        type="button"
+                        className="explore__cue-accept"
+                        onClick={() => {
+                          if (!candidate.targetRef) {
+                            setNotice("该候选没有明确目标对象，无法采纳。");
+                            return;
+                          }
+                          moveFocus(candidate.targetRef, candidate.candidateId);
+                        }}
+                      >
+                        采纳
+                      </button>
+                      <button
+                        type="button"
+                        className="explore__cue-reject"
+                        onClick={() => rejectCandidate(candidate.candidateId)}
+                      >
+                        拒绝
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
           {notice && (
-            <p role="alert" className="explore__note" style={{ color: "#b0413e" }}>
+            <p role="alert" className="explore__note explore__notice">
               {notice}
             </p>
           )}
+
+          <div className="explore__demo-actions">
+            <button type="button" className="explore__focus-btn" onClick={reset}>
+              重置演示
+            </button>
+            <span className="explore__note">重置只清除当前标签页的演示探索状态，不影响真实业务。</span>
+          </div>
         </>
       }
       evidence={
-        entity ? (
+        object && model?.focus ? (
           <>
-            <p className="explore__section-title">史料原文（演示）</p>
-            <p className="explore__item-text">{entity.evidence}</p>
-            <div className="explore__item-source">{entity.source}</div>
-            <p className="explore__section-title">主张</p>
-            <p className="explore__item-text">{entity.claim}</p>
-            <p className="explore__note">演示数据不代表正式知识结论；证据边界与出处需在真实来源中重新核验。</p>
+            <p className="explore__section-title">当前焦点证据</p>
+            <dl className="explore__evidence-facts">
+              <div>
+                <dt>对象</dt>
+                <dd>{object.subjectRef}</dd>
+              </div>
+              <div>
+                <dt>来源</dt>
+                <dd>{model.focus.sourceRef}</dd>
+              </div>
+              <div>
+                <dt>来源修订</dt>
+                <dd>{model.focus.sourceRevision}</dd>
+              </div>
+              <div>
+                <dt>证据引用</dt>
+                <dd>{model.focus.evidenceRefs.join("；") || "无登记证据"}</dd>
+              </div>
+              <div>
+                <dt>认识状态</dt>
+                <dd>{model.focus.epistemicStatus}</dd>
+              </div>
+              <div>
+                <dt>冲突状态</dt>
+                <dd>{model.focus.conflictStatus}</dd>
+              </div>
+              <div>
+                <dt>权利状态</dt>
+                <dd>{model.focus.rightsStatus}</dd>
+              </div>
+              <div>
+                <dt>资格状态</dt>
+                <dd>{model.focus.qualificationStatus}</dd>
+              </div>
+            </dl>
+            <p className="explore__item-text">{object.claim}</p>
+            <p className="explore__section-title">未知与限制</p>
+            <p className="explore__item-text">{object.unknownNote}</p>
+            <p className="explore__note">
+              演示数据不代表正式知识结论；证据边界与出处需在真实来源中重新核验。Live 证据闭环（H-13）与个人数据服务仍保持专业 HOLD。
+            </p>
           </>
         ) : (
           <p className="explore__note">没有可展示的证据。</p>
@@ -400,4 +744,12 @@ export default function ExploreWorkbench({ origin }: { origin: Origin }) {
       }
     />
   );
+}
+
+function activeBranchSafe(model: ExplorationModelState | null) {
+  return model ? activeBranch(model) : null;
+}
+
+function browserAvailable(object: DemoExplorationObject | null, kind: DemoSurfaceKind): boolean {
+  return Boolean(object && object.availableSurfaces.includes(kind));
 }

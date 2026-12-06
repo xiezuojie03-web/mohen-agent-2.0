@@ -25,6 +25,12 @@ export interface WorkfaceAdapter {
   getReturnAnchor(): ReturnAnchorV1 | null;
   /** 订阅工作面任务状态变化（Live 接线前无事件，返回可安全调用的退订）。 */
   subscribeTaskState(listener: () => void): () => void;
+  /**
+   * 用户在全局墨痕面板明确采纳一条建议后的工作面回调（STC-02 EXP 接线）。
+   * 工作面只据此生成「待用户确认的候选」，不得直接移动自身舞台或伪造已提交状态；
+   * 舞台改变仍须用户在面内明确确认。
+   */
+  onSuggestionAdopted?(suggestionId: string): void;
 }
 
 const registry = new Map<WorkfaceId, WorkfaceAdapter>();
@@ -79,6 +85,14 @@ export function unregisterWorkfaceAdapter(id: WorkfaceId): void {
 export function getWorkfaceAdapter(id: WorkfaceId): WorkfaceAdapter | undefined {
   const adapter = registry.get(id);
   return adapter ? clone(adapter) : undefined;
+}
+
+/**
+ * 用户在全局墨痕面板明确采纳建议后通知当前工作面（C-06 工作面适配）。
+ * 只传递「用户已采纳」这一事实；工作面不得据此直接改变舞台/焦点或伪造已提交状态。
+ */
+export function notifySuggestionAdopted(id: WorkfaceId, suggestionId: string): void {
+  registry.get(id)?.onSuggestionAdopted?.(suggestionId);
 }
 
 export function listRegisteredWorkfaces(): WorkfaceAdapter[] {

@@ -957,3 +957,576 @@
   .r4-exp .r4-exp-stage-foot-note { display: none; }
   .r4-exp .r4-exp-evidence-drawer { top: auto; bottom: 84px; right: 10px; transform: none; max-height: 62vh; }
 }
+
+/* ---------- STC-02｜EXP 对象驱动动态 Surface（B3 §11.4.2 / §11.4.9） ---------- */
+.r4-exp .exp-surface-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.r4-exp .exp-surface {
+  border: 1px solid #d9e4dc;
+  border-radius: 18px;
+  background: rgba(255, 254, 250, 0.92);
+  box-shadow: 0 10px 30px rgba(33, 67, 54, 0.06);
+  padding: clamp(14px, 2vw, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 320px;
+}
+.r4-exp .exp-surface-head small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #6d8778;
+}
+.r4-exp .exp-surface-reason {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #49625d;
+}
+.r4-exp .exp-surface-boundary {
+  margin: 0;
+  font-size: 10.5px;
+  color: #99a89f;
+  word-break: break-all;
+}
+
+/* 对象观察 */
+.r4-exp .exp-object {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.r4-exp .exp-object-art {
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #eef3ec, #cfdcd2 60%, #e8e2d3);
+  color: rgba(255, 255, 255, 0.82);
+  font: 600 40px "Songti SC", "Noto Serif SC", serif;
+  text-shadow: 0 6px 18px rgba(21, 54, 56, 0.28);
+}
+.r4-exp .exp-object-body small {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #7c8f7e;
+}
+.r4-exp .exp-object-body h2 {
+  margin: 6px 0 8px;
+  font: 600 clamp(20px, 2.1vw, 27px)/1.35 "Songti SC", "Noto Serif SC", serif;
+  color: #23483d;
+}
+.r4-exp .exp-object-claim {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #49625d;
+}
+.r4-exp .exp-object-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 0 0 12px;
+}
+.r4-exp .exp-object-facts div {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+}
+.r4-exp .exp-object-facts dt {
+  color: #7c8f7e;
+  flex: none;
+}
+.r4-exp .exp-object-facts dd {
+  margin: 0;
+  color: #294b45;
+  word-break: break-word;
+}
+.r4-exp .exp-object-source,
+.r4-exp .exp-object-limit {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #7c8f7e;
+}
+
+/* 关系线索 */
+.r4-exp .exp-relation {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.r4-exp .exp-relation-nodes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+.r4-exp .exp-relation-nodes li {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.r4-exp .exp-relation-center,
+.r4-exp .exp-relation-node {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  border: 1px solid #cfe0d4;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 254, 250, 0.96);
+  color: #294b45;
+  font: inherit;
+}
+.r4-exp .exp-relation-center {
+  background: #174c42;
+  border-color: #174c42;
+  color: #fff;
+}
+.r4-exp .exp-relation-center strong,
+.r4-exp .exp-relation-node strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+}
+.r4-exp .exp-relation-center small,
+.r4-exp .exp-relation-node small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: inherit;
+  opacity: 0.75;
+}
+.r4-exp .exp-relation-node {
+  cursor: pointer;
+}
+.r4-exp .exp-relation-node:hover,
+.r4-exp .exp-relation-node:focus-visible {
+  border-color: #7da995;
+}
+.r4-exp .exp-relation-note {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #7c8f7e;
+}
+.r4-exp .exp-relation-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.r4-exp .exp-relation-list li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  grid-template-areas: "edge edge-text" "edge edge-note";
+  gap: 2px 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(244, 247, 241, 0.9);
+  font-size: 12.5px;
+  color: #294b45;
+}
+.r4-exp .exp-relation-edge {
+  grid-area: edge;
+  color: #7da995;
+}
+.r4-exp .exp-relation-list small {
+  font-size: 10.5px;
+  color: #99a89f;
+}
+.r4-exp .exp-relation-empty {
+  display: block;
+  font-size: 12.5px;
+  color: #7c8f7e;
+}
+
+/* 时间纵深 */
+.r4-exp .exp-time-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-left: 2px solid #dbe6dd;
+}
+.r4-exp .exp-time-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 8px;
+}
+.r4-exp .exp-time-marker {
+  width: 10px;
+  height: 10px;
+  margin-left: -10px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #2c665e;
+  border: 2px solid #fffefa;
+}
+.r4-exp .exp-time-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: #23483d;
+}
+.r4-exp .exp-time-item p {
+  margin: 4px 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #49625d;
+}
+.r4-exp .exp-time-item small {
+  font-size: 10.5px;
+  color: #99a89f;
+}
+.r4-exp .exp-time-gap,
+.r4-exp .exp-spatial-gap,
+.r4-exp .exp-compare-note,
+.r4-exp .exp-present-note,
+.r4-exp .exp-unknown-note {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed #c9dccf;
+  border-radius: 12px;
+  background: rgba(247, 250, 245, 0.9);
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #6c817a;
+}
+
+/* 空间表达 */
+.r4-exp .exp-spatial {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.r4-exp .exp-spatial-head small {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #7c8f7e;
+}
+.r4-exp .exp-spatial-head h2 {
+  margin: 6px 0 8px;
+  font: 600 22px "Songti SC", "Noto Serif SC", serif;
+  color: #23483d;
+}
+.r4-exp .exp-spatial-head p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #49625d;
+}
+.r4-exp .exp-spatial-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.r4-exp .exp-spatial-step {
+  flex: 1 1 120px;
+  text-align: center;
+  padding: 10px 8px;
+  border: 1px dashed #cbdccf;
+  border-radius: 12px;
+  font-size: 11.5px;
+  color: #99a89f;
+  background: rgba(250, 252, 246, 0.9);
+}
+.r4-exp .exp-spatial-step.is-current {
+  border-style: solid;
+  border-color: #2c665e;
+  background: rgba(228, 238, 231, 0.9);
+  color: #174c42;
+  font-weight: 650;
+}
+
+/* 并置比较 */
+.r4-exp .exp-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.r4-exp .exp-compare-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.r4-exp .exp-compare-card {
+  border: 1px solid #d9e4dc;
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(255, 254, 250, 0.96);
+}
+.r4-exp .exp-compare-card small {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #7c8f7e;
+}
+.r4-exp .exp-compare-card h3 {
+  margin: 6px 0 10px;
+  font: 600 17px/1.4 "Songti SC", "Noto Serif SC", serif;
+  color: #23483d;
+}
+.r4-exp .exp-compare-card dl {
+  margin: 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.r4-exp .exp-compare-card dl div {
+  display: flex;
+  gap: 8px;
+  font-size: 11.5px;
+}
+.r4-exp .exp-compare-card dt {
+  color: #7c8f7e;
+  flex: none;
+}
+.r4-exp .exp-compare-card dd {
+  margin: 0;
+  color: #294b45;
+  word-break: break-word;
+}
+.r4-exp .exp-link-btn {
+  border: 1px solid #cbdcd0;
+  border-radius: 999px;
+  background: #f7faf6;
+  color: #426653;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.r4-exp .exp-compare-gap {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #7c8f7e;
+}
+
+/* 当代联系 / 未知 */
+.r4-exp .exp-present-card,
+.r4-exp .exp-unknown-core {
+  border: 1px solid #d9e4dc;
+  border-radius: 14px;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(240, 246, 239, 0.9), rgba(255, 254, 250, 0.95));
+}
+.r4-exp .exp-present-card small,
+.r4-exp .exp-unknown-core strong {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #7c8f7e;
+}
+.r4-exp .exp-unknown-core strong {
+  font: 600 16px "Songti SC", serif;
+  letter-spacing: 0;
+  color: #23483d;
+}
+.r4-exp .exp-present-card h2 {
+  margin: 6px 0 10px;
+  font: 600 21px/1.4 "Songti SC", "Noto Serif SC", serif;
+  color: #23483d;
+}
+.r4-exp .exp-present-card p,
+.r4-exp .exp-unknown-core p {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #49625d;
+}
+.r4-exp .exp-unknown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.r4-exp .exp-unknown-gaps {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: #7c8f7e;
+}
+
+/* Surface 切换（意图入口，不是固定 Tab） */
+.r4-exp .exp-surface-switch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.r4-exp .exp-surface-switch small {
+  font-size: 10.5px;
+  color: #99a89f;
+}
+.r4-exp .exp-surface-switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.r4-exp .exp-surface-chip {
+  border: 1px dashed #cbdcd0;
+  border-radius: 999px;
+  background: rgba(255, 254, 250, 0.9);
+  color: #597169;
+  padding: 6px 13px;
+  font-size: 11.5px;
+  cursor: pointer;
+  min-height: 32px;
+}
+.r4-exp .exp-surface-chip[aria-pressed="true"] {
+  border-style: solid;
+  border-color: #2c665e;
+  background: #e4eee7;
+  color: #174c42;
+  font-weight: 650;
+}
+
+/* ---------- STC-02｜路径导航与候选（B3 §11.4.5） ---------- */
+.r4-exp .r4-exp-path-btn {
+  border: 1px solid #dce6de;
+  border-radius: 999px;
+  background: #fffefa;
+  color: #597169;
+  padding: 6px 12px;
+  font-size: 11px;
+  cursor: pointer;
+  min-height: 30px;
+}
+.r4-exp .r4-exp-path-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.r4-exp .r4-exp-branch-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.r4-exp .r4-exp-branch-chip {
+  border: 1px dashed #cbdcd0;
+  border-radius: 999px;
+  background: transparent;
+  color: #597169;
+  padding: 5px 11px;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.r4-exp .r4-exp-branch-chip[aria-pressed="true"] {
+  border-style: solid;
+  border-color: #2c665e;
+  background: #e4eee7;
+  color: #174c42;
+}
+.r4-exp .r4-exp-narrative {
+  position: fixed;
+  top: 96px;
+  right: clamp(12px, 2vw, 26px);
+  z-index: 50;
+  width: min(360px, calc(100vw - 24px));
+  max-height: 64vh;
+  overflow: auto;
+  padding: 16px 18px;
+  border: 1px solid #dce5de;
+  border-radius: 18px;
+  background: #fffefa;
+  box-shadow: 0 18px 48px rgba(16, 42, 40, 0.16);
+}
+.r4-exp .r4-exp-narrative-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font: 600 15px "Songti SC", serif;
+  color: #294b45;
+}
+.r4-exp .r4-exp-narrative-head button {
+  border: 0;
+  background: none;
+  color: #597169;
+  font-size: 11px;
+  cursor: pointer;
+}
+.explore__notice {
+  color: #b0413e !important;
+}
+.explore__demo-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.explore__evidence-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.explore__evidence-facts div {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.explore__evidence-facts dt {
+  color: var(--mo-muted);
+  flex: none;
+  min-width: 72px;
+}
+.explore__evidence-facts dd {
+  margin: 0;
+  color: var(--mo-ink-800);
+  word-break: break-word;
+}
+.explore__cue-origin {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 10.5px;
+  color: var(--mo-teal-700);
+  border: 1px dashed var(--mo-teal-600);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.explore__cue-rationale {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  color: var(--mo-muted);
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .r4-exp .exp-object,
+  .r4-exp .exp-compare-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .r4-exp .exp-object-art {
+    min-height: 130px;
+    font-size: 32px;
+  }
+}
+@media (max-width: 700px) {
+  .r4-exp .exp-surface {
+    min-height: 0;
+    padding: 14px;
+  }
+  .r4-exp .r4-exp-narrative {
+    top: auto;
+    bottom: 84px;
+    right: 10px;
+    max-height: 56vh;
+  }
+}

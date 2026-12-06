@@ -836,6 +836,13 @@ body {
   display: flex;
   gap: 10px;
 }
+.mo-discovery__overlay-unbound {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--mo-muted);
+  margin: 0;
+  max-width: 34ch;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .mo-discovery__card,
@@ -2073,6 +2080,12 @@ body[data-mohen-docked="true"] .mo-shell-main {
   box-shadow: 0 15px 38px rgba(31, 66, 55, 0.18);
   outline: none;
 }
+/* 无缝循环副本（STC-02 P2-01）：只保证轨道连续视觉，不参与键盘/触控交互，
+   真实卡片集合仍保持 27 项唯一身份（副本带 aria-hidden 与 data-clone）。 */
+.r4-curated .r4-story.mo-discovery__card--clone {
+  pointer-events: none;
+  user-select: none;
+}
 .r4-curated .r4-thumb {
   position: relative;
   flex: 1 1 auto;
@@ -2243,4 +2256,40 @@ body[data-mohen-docked="true"] .mo-shell-main {
   .r4-curated .r4-group-identity { display: none; }
   .r4-curated .r4-viewport { padding-bottom: 116px; }
   .r4-curated .r4-near-panel { top: auto; bottom: 92px; right: 10px; max-height: 60vh; }
+}
+
+/* STC-02 移动端集成修正（≤767px）：STC-01 D-01 的固定底部主导航（56px + 安全区）
+  与 R4 舞台的视角 dock / 漫游控件在整合后重叠，导致窄屏下两组控件不可用。
+   取值沿用 R4 窄屏基线（dock bottom 13px，nav-rail bottom 80px，dock 左对齐 + 横向滚动），
+   再叠加主导航高度与安全区；dock 让出右侧 96px 以避开全局墨痕标记。 */
+@media (max-width: 767px) {
+  .r4-curated .r4-groupdock {
+    position: fixed;
+    bottom: calc(13px + 56px + env(safe-area-inset-bottom));
+    left: 8px;
+    right: auto;
+    transform: none;
+    width: calc(100vw - 96px);
+    max-width: none;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    border-radius: 16px;
+    z-index: 20;
+  }
+  .r4-curated .r4-nav-rail {
+    position: fixed;
+    bottom: calc(80px + 56px + env(safe-area-inset-bottom));
+    left: 14px;
+    z-index: 20;
+  }
+  /* 全局墨痕轻提示在窄屏近乎通栏会压住左侧漫游控件：按视口收窄，右侧仍锚定墨痕标记。 */
+  .mohen-host__hint {
+    max-width: min(320px, calc(100vw - 132px));
+  }
+  /* 触屏没有方向键：漫游轨只保留暂停/继续（左右滑动即滚动，键盘方向键仍由舞台 keydown 处理），
+     并隐藏键盘操作提示，避免底部控件与墨痕轻提示互相遮挡。 */
+  .r4-curated .r4-nav-rail .mo-discovery__hint,
+  .r4-curated .r4-nav-rail .r4-rail-btn {
+    display: none;
+  }
 }

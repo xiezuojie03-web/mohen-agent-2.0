@@ -183,6 +183,10 @@ export interface WorkfaceContext {
   surface: WorkfaceId;
   label: string;
   typedObjectRefs: TypedRefV1[];
+  /** 当前焦点的来源引用（与 ContextEnvelopeV1.sourceRefs 同义；不含原件字节）。 */
+  sourceRefs?: TypedRefV1[];
+  /** 当前焦点的证据引用（与 ContextEnvelopeV1.evidenceRefs 同义）。 */
+  evidenceRefs?: TypedRefV1[];
   projectRef?: TypedRefV1;
   taskRef?: TypedRefV1;
   intent?: string;

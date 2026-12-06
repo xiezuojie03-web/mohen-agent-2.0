@@ -146,6 +146,9 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
 
   // DemoSession 是模式真源：存在即 DEMO（§12.2 全平台统一切换）。
+  // 首帧即同步读取：Demo 网络隔离守卫必须在首个 layout effect 就安装，早于任何子组件取数；
+  // 由此产生的「服务端 LIVE / 客户端 DEMO」差异只允许体现在按 mode 分支的标记层
+  // （见 DemoModeBanner、MohenHost seal 的 mounted 门控），不得新增同步读取模式的首帧标记。
   const [session, setSession] = useState<DemoSessionV1 | null>(() => readDemoSession());
   const [registryVersion, setRegistryVersion] = useState(0);
   const [open, setOpen] = useState(false);
