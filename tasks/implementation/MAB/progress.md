@@ -3036,3 +3036,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **保持不变：** 40项Mapping、STC编号/批次责任/依赖/准入门、B3 V1.11与PLAN V1.62内容版本、STC-01设计基线审查FAIL、STC-02 FAIL、STC-03暂缓、STC-05 PASS_WITH_HOLDS与生产代码NOT_STARTED及各专业HOLD均不变。
 - **自检：** 全文复查“当前”版本指针；带日期的历史段（§5、§15—§18）及历史Blob记录按原样保留。未修改应用代码、测试、API、数据库/Schema/RLS/GRANT、Storage、Runtime、G5、Vercel配置或部署。
 - **验证状态：** 文档指针一致性静态核对PASS；代码/CI/浏览器/数据库测试NOT_RUN，不声称产品体验或生产PASS。
+
+
+### MAB-STC-01-DESIGN-RULING-01｜D-01/D-02/D-03 Owner设计裁决回执（2026-12-06）
+
+- **起始HEAD：** a47182e2f2749a64460f7daf698d05247786f318；本轮从已与origin/main对齐的main开始，提交与远端回读以最终核验为准。
+- **Owner授权：** 当前对话明确“完全同意你的建议”；正式裁决D-01/D-02/D-03，并把三项裁决写入审查报告§14。
+- **裁决内容：** D-01=五项底栏+独立墨痕锚点计为六个可见入口，底栏仍五项；D-02=R4最终30/28/0紧凑信息条为唯一可见Footer，帮助/来源与权利/隐私由信息条真实链接或账户菜单承接，不得保留指向`/`的占位链接；D-03=桌面bottom42px、移动端right14px与bottom calc(80px + safe-area)，同步Mark 56×56浅细边低阴影、Dock top56/宽400/面板410/70vh。
+- **关键复核：** R4最后生效的移动端规则为HTML `:397` 的`bottom:80px`（覆盖`:361`的66px+safe），`:330`给`right:14px`；裁决取末层80px并补回安全区。R4 `:397`同时把底栏恢复五列，故“六入口”只能解释为含独立墨痕锚点的可见总数。
+- **变更文件：** 审查报告同路径新增§14并更新头部/§3/§9/§11/§13指针；AUTHORITY_INDEX §21新增MAB-STC-01-DESIGN-RULING-01；CURRENT §当前活动任务/§5同步已裁决状态并澄清Runtime接线仍需P1-02/E-04独立授权；本条progress回执。
+- **保持不变：** 审查FAIL总判定、原STC-01/STC-01-R历史报告、PDW签收原型实体、40项Mapping、STC编号/批次/依赖/授权门、B3 V1.11/PLAN V1.62版本、STC-02 FAIL、STC-03暂缓、STC-04/05 HOLD、Live R-01 HOLD均不变。
+- **边界：** 本裁决不授权第二批整改或第三批复验启动；须由Owner另行下达批次授权。未修改应用代码、测试、API、数据库/Schema/RLS/GRANT、Storage、Runtime、G5、Vercel配置或部署。
+- **验证状态：** 文档回读与版本指针静态核对PASS；代码/CI/浏览器/数据库测试NOT_RUN，不声称产品体验或生产PASS。

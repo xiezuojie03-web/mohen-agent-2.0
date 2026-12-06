@@ -11,7 +11,7 @@ STC-01-R定点整改与独立复验：代码ce2ea3f2、测试533689ab、文档�
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
 B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.11；HOME §11.3、EXP §11.4、Studio §11.5、Admin §11.6、Personal Space §11.7、WATCH §11.8.1—§11.8.8及C-02—C-05 §11.9.1—§11.9.2施工依据已补全）
 当前生产别名代码基线：936aa28c（STC-01-R2；生产别名 https://mohen-agent-2-0.vercel.app 当前指向实例 mohen-agent-2-0-38152buug-napoles1.vercel.app；Vercel CLI 2026-12-05只读核验）。该别名不是STC-02 Owner验收地址。
-当前活动任务：STC-01全局底座设计基线独立审查已完成，结论FAIL；报告tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md，审查HEAD为880da1598677b0a6acd2540c595bffa44809605f。STC-01原工程批次PASS_WITH_LIVE_HOLDS及STC-01-R历史整改复验结论保留，但不代表当前PDW/R4设计基线符合性通过。STC-02 HOME/EXP独立产品体验验收报告V1.0仍为FAIL（4项P1、3项P2）；最新骨架查看Preview b8se95oku由fb2f7a69部署READY且应用源码与当前审查HEAD等价，但尚未被Owner指定为正式唯一验收地址或完成签收；本轮视觉/交互实测NOT_RUN。STC-03 Studio/Admin生产代码NOT_STARTED并继续暂缓；STC-04 Personal Space施工图PASS_WITH_HOLDS、生产代码NOT_STARTED；STC-05 WATCH施工图PASS_WITH_HOLDS、生产代码NOT_STARTED、产品体验验收NOT_STARTED。STC-02主责Mapping G-02、H-01、H-02、X-01—X-04、C-01；施工及验收证据见progress.md。
+当前活动任务：STC-01全局底座设计基线独立审查已完成，结论FAIL；报告tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md，审查HEAD为880da1598677b0a6acd2540c595bffa44809605f。STC-01原工程批次PASS_WITH_LIVE_HOLDS及STC-01-R历史整改复验结论保留，但不代表当前PDW/R4设计基线符合性通过。D-01/D-02/D-03已于2026-12-06由Owner裁决（报告§14、权威索引MAB-STC-01-DESIGN-RULING-01）；第二批定点整改与第三批真实浏览器复验待批次授权。STC-02 HOME/EXP独立产品体验验收报告V1.0仍为FAIL（4项P1、3项P2）；最新骨架查看Preview b8se95oku由fb2f7a69部署READY且应用源码与当前审查HEAD等价，但尚未被Owner指定为正式唯一验收地址或完成签收；本轮视觉/交互实测NOT_RUN。STC-03 Studio/Admin生产代码NOT_STARTED并继续暂缓；STC-04 Personal Space施工图PASS_WITH_HOLDS、生产代码NOT_STARTED；STC-05 WATCH施工图PASS_WITH_HOLDS、生产代码NOT_STARTED、产品体验验收NOT_STARTED。STC-02主责Mapping G-02、H-01、H-02、X-01—X-04、C-01；施工及验收证据见progress.md。
 
 ## 1. 当前授权与状态
 
@@ -97,7 +97,7 @@ STC-01-R定点整改与独立复验完成（2026-12-05，MAB-STC-01-R-01）：�
 - 历史唯一Owner验收地址：`https://mohen-agent-2-0-nbvcind2e-napoles1.vercel.app`（部署`dpl_3XsEBfYDqspA3AR5HAfwqWtfXeBH`，构建提交`c4012b95f464194bf2378cab199f42061a3c7994`，创建于2026-12-05 21:26:40 UTC+8）。该READY Preview比STC-02代码提交`5f32da2a`早12个提交，不含本次施工成果，不能作为当前STC-02验收对象；Vercel确认其为部署实例URL，不能通过alias原地更新。生产别名`https://mohen-agent-2-0.vercel.app`当前指向`mohen-agent-2-0-38152buug-napoles1.vercel.app`（`936aa28c`，STC-01-R2），不得作为STC-02验收证据。
 - **最新骨架查看Preview（非验收签收）：** https://mohen-agent-2-0-b8se95oku-napoles1.vercel.app。部署ID dpl_3k6BiFN1XBtiyiSBLHXGskrWurqp，状态READY，构建提交fb2f7a6906eb320e4d1380d783be807e795b9f86，包含STC-02代码提交5f32da2a。GitHub比较至审查HEAD 880da159的18个后续提交仅修改文档/报告/状态文件，应用源码等价；未执行promote/生产alias，尚未被Owner指定为正式验收地址。本次没有取得浏览器会话，视觉/交互NOT_RUN。
 - **当前验收结论：** STC-02独立产品体验验收报告V1.0判定FAIL（4项P1、3项P2）。本次审查基线CI #2806成功，但Playwright步骤仅执行规格解析、不启动浏览器；本轮六工作面实际页面视觉/交互仍NOT_RUN。Owner体验签收未通过。
-- **下一步：** Owner先裁决STC-01审查报告D-01/D-02/D-03，再另行授权全局底座定点整改和真实浏览器独立复验；STC-02仍FAIL且Owner签收未完成，STC-03继续暂停。Live写入、H-13/E-04接线仍HOLD。
+- **下一步：** D-01/D-02/D-03已由Owner裁决（报告§14、MAB-STC-01-DESIGN-RULING-01）；下一步为Owner下达第二批定点整改与第三批真实浏览器独立复验批次授权，按报告§11执行，C-01合同回填与体验合同§1.4/B3 G-03同步纳入第二批。STC-02仍FAIL且Owner签收未完成，STC-03继续暂停。Live写入、H-13/E-04接线仍HOLD。
 - Owner决策项（D-01—D-06）未获批前：不修改生产数据库/Schema/RLS/GRANT、不动Storage/Vercel配置、不部署、不调用未授权付费模型。
-- E-04/P1-02（全局MoHen真实Runtime事件链）继续HOLD：Host只呈现QUIET+诚实HOLD态；D-01/D-02获批前不接线。
+- E-04/P1-02（全局MoHen真实Runtime事件链）继续HOLD：Host只呈现QUIET+诚实HOLD态；D-01/D-02设计裁决不等于Runtime接线授权，仍须P1-02/E-04独立专业授权。
 - STC-06最终验收分层：DEMO_PASS/LIVE_PASS/CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF互不替代；Owner签收以真实运行产品为准。
