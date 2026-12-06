@@ -3082,3 +3082,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **新发现既有缺陷（未修，STC-02范围）：** `/`在`prefers-reduced-motion:reduce`下稳定触发React水合错误#418（3/3复现，`no-preference` 0/3）。根因`apps/web/app/components/HomeDiscoveryStage.tsx:99—103`用`useState`初始化时直接读`window.matchMedia`，服务端与客户端初值不同导致“暂停漫游/继续漫游”文案不一致。本批不改HOME组件。
 - **未执行：** 部署地址浏览器渲染矩阵、物理真机（iOS/Android）实测、真实屏幕阅读器（NVDA/VoiceOver）实测、生产别名promote、Vercel项目保护设置变更、数据库/Schema/RLS/GRANT/Storage任何变更。
 - **边界：** 本回执不改变`MAB-STC-01-DESIGN-AUDIT-01`FAIL总判定、STC-02 FAIL、STC-03暂缓、STC-04/05代码NOT_STARTED及R-01/H-13/E-04/H-18等HOLD。
+- **CI读回：** `ci.yml` #2820 @ `8a53e075` SUCCESS（1m50s）；#2821 @ `8fd5f0cc` SUCCESS（1m36s）。`mab-m1-isolated-http` 本轮未被触发（本次改动为`five-ui.css`、`tests/e2e/stc01-global-shell.spec.ts`与文档，不在其路径过滤器内）；其既有E-07红灯结论仍按run #176登记，未因本轮回执改变。
