@@ -2901,3 +2901,23 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **测试/运行证据：** 本轮为文档任务，未运行typecheck/build/单元测试/E2E/浏览器或部署；这些证据标NOT_RUN，不把文档审查冒充产品运行验收。
 - **结论：** 施工图PASS_WITH_HOLDS；STC-04生产代码NOT_STARTED；产品体验验收NOT_STARTED。STC-02 Owner本地效果验收等待、STC-03暂缓状态不变。
 - **本轮文档提交：** B3/PLAN修订提交315219e81a658697eb9283661eecf4cce95d7e9f；B3新Blob 19f2f76f32d80c6eeec149ff2f42fde81dc79596；PLAN新Blob e6dae112dbba194516c211eb0b7438146efcf361。CURRENT/AGENTS/AUTHORITY_INDEX/progress权威镜像在本回执后续同步提交。
+
+
+---
+
+## MAB-STC-02-UX-AUDIT-01｜HOME / EXP施工成果产品体验质量独立验收（2026-12-06）
+
+- **Owner正式授权：** 本窗口Owner明确授权STC-02独立产品体验验收；范围为HOME、EXP、全局MoHen协作及C-01跨工作面旅程。只授权独立审计、证据收集、问题识别、报告编制和权威状态同步；不授权整改施工、数据库/Schema/Migration/RLS/GRANT/Storage/Live Runtime/Vercel部署配置修改或启动STC-03/04/05。
+- **起始main：** `c2aec6b64f088c112e4fb9cb3e4fa4f9e23ea83e`。STC-02代码提交`5f32da2a4ce44ccea9c454812a88df11194d7b66`已包含于该main历史。当前计划PLAN V1.60，B3 V1.9。
+- **强制入口：** 完整读取AGENTS、PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL；读取CURRENT顶部和当前任务块；按当前Mapping最小路线回读PDW-00/01/03、PDW-06 R4、STC-01报告及B3 §11.3—§11.4/§14。没有重新开展PDW设计研究。
+- **权威Blob SHA：** AGENTS起始`5499315f02f574765f26bbad36172b08edad4263`；CURRENT起始`d739dcc96e5ff4e76739cba03a51297a44545b67`；PLAN V1.60 `e6dae112dbba194516c211eb0b7438146efcf361`；AUTHORITY_INDEX起始`f8b656a50a53498c88ef1baa89df087d1c7934d2`；TASK_EXECUTION_PROTOCOL `2fad741a4d465a086d997f2d2c88cd656d64a7ae`；B3 V1.9 `19f2f76f32d80c6eeec149ff2f42fde81dc79596`；PDW-06 R4 `0102249b419409ee6696347db81ce9527b0e9435`；PDW-01 `5e9fc3d0cf07734751d689bb90d54283a62da588`；PDW-03 `f8c27ff3402e8149b42f1b8e280e11e28da48eeb`；PDW-00 `07b72d3ec958c2b569450212c8c51a65f88c142d`；STC-01报告 `274af6da76876dfb5aca31fec71864f626a690b4`。
+- **当前main代码证据：** HomeDiscoveryStage `f3cb0bdf92d11a194d75ea58ab80b20bbb8acdef`；home-demo-fixtures `d5c63eb8e2d792868053a52635a10d09c765bd35`；home-card `746fac9f690c097c0a97b0169162a8b0a05407f8`；home-perspectives `eb273ec441f3923287a4c5d78749cc1b41eae8f3`；ExplorePage `886cd295fc076d423d51edbbdf88a1edf830da7c`；ExploreWorkbench `4df8398efa4b5becf2b11f9086733a49dbc1e7ec`；ExplorePresentation `084180022f56ef03d59fcb2024368aa6328466de`；demo-exploration-repository `b07a8d1f4a3b9d855dd58e27944953f60c674b61`；exploration-model `7859b3ebdc016570254b87f4c4c6b8e44aac764b`；five-ui.css `7feb02d1ac4720d45bb27b5d13b7157230fbefc6`；explore.css `a0c4fdf470102d8e08dee1e9d9f6e4b1a55a253b`；MohenHost `4fde330ff8eb32e6c121fb9decd0c9ca6ec23112`；layout `0461e4d696323d2177c0bdd64f49b6aba4672880`。
+- **独立代码判断：** 确认4项P1：①HOME→EXP未传完整typed object@revision/source/evidence，EXP解析但忽略origin.card，Demo EXP固定从wanan-bridge起步；②EXP只完成单舞台容器，当前主体为文字主张/来源/候选列表，未实现R4对象驱动动态视觉Surface；③EXP回退历史保存完整subjectRef但setFocus按裸ID查询，回退目标无法命中，且null回填逻辑会再次压栈；分支只有创建/计数，没有完整切换/回到根/路径恢复；④EXP→HOME只传returnKey，不能恢复原卡片焦点和trackPhase。确认3项P2：HOME漫游末端scrollLeft直接重置0造成循环跳变；MoHen建议与EXP舞台候选没有统一确认动作闭环且Adapter上下文缺精确revision/source/evidence；关键端到端测试没有验证同一对象Focus和ReturnAnchor。
+- **HOME代码状态：** 七视角、27项Demo、横向轨道、八种卡片尺度模板、自动漫游控制、附近线索浮层和Reduced Motion监听均有代码；Live无G5合格内容时保持空态。实际视觉、卡片材料与内容节奏仍需有效部署和Owner确认。
+- **EXP代码状态：** R4单舞台壳、默认关闭证据抽屉、Demo Focus/候选事件和本地Session存在；动态Surface和对象连续性不足；路径回退/分支导航缺陷已定位。Live G5/H-13和真实Runtime仍按原专业授权门HOLD，不要求本批越权接线。
+- **Vercel：** 最近查询到READY Preview为`https://mohen-agent-2-0-nbvcind2e-napoles1.vercel.app`，Deployment`dpl_3XsEBfYDqspA3AR5HAfwqWtfXeBH`，构建提交`c4012b95f464194bf2378cab199f42061a3c7994`，创建时间2026-12-05 21:26:40 UTC+8。GitHub compare确认从c4012b95到STC-02代码提交5f32da2a，后者ahead_by=12；该READY Preview不含STC-02代码。按STC-02代码提交和当前HEAD查询未取得匹配READY Preview。生产别名936aa28c未用作验收对象；未部署、未alias/promote。
+- **CI：** STC-02提交CI #2788 / run`47534292246` completed/success；起始main HEAD CI #2791 / run`47535626721` completed/success。job内Playwright步骤为`Playwright isolated specifications parse (no DB/browser)`，仅解析规格，没有启动浏览器。当前代码视觉/交互运行验收均NOT_RUN。
+- **测试规格：** 读取`tests/e2e/stc02-home-discovery.spec.ts`（Blob `10b612843e69a49d49670a206db154948bbda776`）、`stc02-exp-origin-context.spec.ts`（`c0bf2fa1bde128dd642438017fafd47feb0baf45`）、`stc02-explore-spatial-evidence.spec.ts`（`215e5f219afad8aac0c1694b93fdb26c53b656a6`）。现有规格只断言入口参数/视角返回和空间API 401，不验证同一HOME对象进入EXP、精确Revision/来源证据、轨道位置恢复、回退及分支切换。历史17/19本地E2E记录仅作为过程证据，本次未重新执行。
+- **正式报告：** 新建`tasks/results/MAB/STC-02_施工成果产品体验独立验收报告_V1.0.md`，报告Blob最终SHA`a8c0644b92354eb34568a6aedc2330feb5866e2c`。结论`FAIL`；4项P1、3项P2；P0未发现。视觉/交互NOT_RUN；Owner体验签收未完成。
+- **权威同步：** AUTHORITY_INDEX新增`MAB-STC-02-UX-AUDIT-01`，提交`f07af84072cc502ffc427783e95ac87d9f7063ad`；CURRENT同步独立验收FAIL、Preview不匹配和STC-03暂缓，提交`15a7f54053754f77b4542e2f3959b1c4dec145e5`及纠正状态提交`b634d4300cba8daa37b27bc58fd589bca6b9c4cf`；AGENTS同步当前审计结论，提交`1fa4115f2066e4e65efcfdca91747bc6686e4f69`。本progress更新前Blob SHA见GitHub main。
+- **最终状态：** STC-02产品体验独立验收FAIL；Owner需在包含当前STC-02代码的有效Preview上完成后续体验签收；STC-03继续暂缓。整改、部署和下一批施工均未在本次执行，等待Owner单独决定。
