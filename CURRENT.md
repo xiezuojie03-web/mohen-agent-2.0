@@ -9,11 +9,11 @@ STC-01第二批定点整改与第三批真实浏览器复验：代码/测试4011
 STC-01本批验收地址与部署读回（MAB-STC-01-ACCEPT-ADDR-01）：页尾AA修复8a53e075；指定验收地址`https://mohen-agent-2-0-boiiomknd-napoles1.vercel.app`（`dpl_EyFG27fQDxcXUGqFPMUaYgGEdv2m`，preview/READY，源HEAD 8a53e075）；见progress.md对应回执；证据层`DEPLOY_READBACK_VERIFIED`（内容级），部署浏览器矩阵/真机/读屏NOT_RUN
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
-当前施工计划：tasks/implementation/MAB/PLAN.md V1.63
+当前施工计划：tasks/implementation/MAB/PLAN.md V1.64
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
 B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.12；HOME §11.3、EXP §11.4、Studio §11.5、Admin §11.6、Personal Space §11.7、WATCH §11.8.1—§11.8.8及C-02—C-05 §11.9.1—§11.9.2施工依据已补全；§11.2已回填G-01/G-03/G-04/G-06当前工程事实与屏幕级参数）
 当前生产别名代码基线：936aa28c（STC-01-R2；生产别名 https://mohen-agent-2-0.vercel.app 当前指向实例 mohen-agent-2-0-38152buug-napoles1.vercel.app；Vercel CLI 2026-12-05只读核验）。该别名不是STC-02 Owner验收地址，也不含本次第二批整改代码。
-当前活动任务：`MAB-STC-01-RECTIFY-01`第二批定点整改与第三批真实浏览器复验已完成，起始main HEAD `5bfdcc40cbb4194ef16d3c7e43a90bfd69e00c8d`，结论`RECTIFY_BATCH2_DONE / LOCAL_BROWSER_VERIFIED`：Header（56/54/50、浅纸、teal-700 22px品牌与副标、12px导航激活态、图标+标签工具、移除常驻演示入口）、Footer（30/28/0单行信息条＋真实公开链接）、Mark/Dock/面板（D-03参数）、Live用户可见离线表达并保留未发送输入、Studio单一委托回执调用全局Host、member不再显示“访客”、Admin来源健康移入工具区、新增公开`/about`。证据为本地隔离实例真实Chromium六工作面×1440×900/390×844实测与`tests/e2e/stc01-global-shell.spec.ts`16/16通过，属`LOCAL_BROWSER_VERIFIED`；Vercel部署读回、正式唯一验收地址、屏幕阅读器/真机触屏及Owner体验签收仍NOT_RUN/NOT_DONE。`MAB-STC-01-DESIGN-AUDIT-01`FAIL总判定不撤销。STC-02 HOME/EXP独立产品体验验收报告V1.0仍为FAIL（4项P1、3项P2），未被本批复验覆盖，Owner签收未完成；STC-03 Studio/Admin生产代码NOT_STARTED并继续暂缓；STC-04 Personal Space施工图PASS_WITH_HOLDS、代码NOT_STARTED；STC-05 WATCH施工图PASS_WITH_HOLDS、代码NOT_STARTED、产品体验验收NOT_STARTED。STC-02主责Mapping G-02、H-01、H-02、X-01—X-04、C-01；施工及验收证据见progress.md。
+当前活动任务：`MAB-STC-01-RECTIFY-01`第二批定点整改与第三批真实浏览器复验已完成，起始main HEAD `5bfdcc40cbb4194ef16d3c7e43a90bfd69e00c8d`，结论`RECTIFY_BATCH2_DONE / LOCAL_BROWSER_VERIFIED`：Header（56/54/50、浅纸、teal-700 22px品牌与副标、12px导航激活态、图标+标签工具、移除常驻演示入口）、Footer（30/28/0单行信息条＋真实公开链接）、Mark/Dock/面板（D-03参数）、Live用户可见离线表达并保留未发送输入、Studio单一委托回执调用全局Host、member不再显示“访客”、Admin来源健康移入工具区、新增公开`/about`。证据为本地隔离实例真实Chromium六工作面×1440×900/390×844实测与`tests/e2e/stc01-global-shell.spec.ts`16/16通过，属`LOCAL_BROWSER_VERIFIED`；Vercel部署读回、正式唯一验收地址、屏幕阅读器/真机触屏及Owner体验签收仍NOT_RUN/NOT_DONE。`MAB-STC-01-DESIGN-AUDIT-01`FAIL总判定不撤销。STC-02 HOME/EXP独立产品体验验收报告V1.0仍为FAIL（4项P1、3项P2），未被本批复验覆盖，Owner签收未完成；STC-03 Studio/Admin生产代码NOT_STARTED；按Owner 2026-12-06执行冻结门，须等待STC-01与STC-02均达到成熟准出并获明确授权后启动；STC-04 Personal Space施工图PASS_WITH_HOLDS、代码NOT_STARTED；STC-05 WATCH施工图PASS_WITH_HOLDS、代码NOT_STARTED、产品体验验收NOT_STARTED。STC-02主责Mapping G-02、H-01、H-02、X-01—X-04、C-01；施工及验收证据见progress.md。
 
 ## 1. 当前授权与状态
 
