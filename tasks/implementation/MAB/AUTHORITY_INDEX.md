@@ -309,7 +309,7 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 
 ## 15. 2026-12-05｜B3 V1.8 STC-03 Studio/Admin施工图补全与PLAN V1.59指针校准
 
-- **当前唯一B3施工图：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，内容版本V1.11，Blob SHA 10b10b6a9bf9b01dfd49482bc4c165a7e66bbe76；HOME §11.3、EXP §11.4、Studio §11.5、Admin §11.6、Personal Space §11.7、WATCH §11.8.1—§11.8.8及跨面§11.9.1—§11.9.2施工合同均已补全，包含当前代码行号、发布/修订生命周期和Vercel生产发布HOLD。
+- **当前唯一B3施工图：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，内容版本V1.11，Blob SHA a9bf1e49741b663f66ec1a8f91d01ceca5c116a6；HOME §11.3、EXP §11.4、Studio §11.5、Admin §11.6、Personal Space §11.7、WATCH §11.8.1—§11.8.8及跨面§11.9.1—§11.9.2施工合同均已补全，包含当前代码行号、发布/修订生命周期和Vercel生产发布HOLD。
 - **当前唯一施工计划：** tasks/implementation/MAB/PLAN.md，版本V1.62，Blob SHA 1eebb52bbf6c8d3ff362ce9fed1e2d5ba5cd3686；40项Mapping、STC-00—STC-06编号/批次责任/依赖/授权门保持不变。
 - **当前STC-02状态：** 代码提交序列已进入main，执行方技术自检记录DEMO_PASS；Owner尚未验收本地运行效果，部署与Owner体验签收待完成（CODE_PUSHED_MAIN / DEMO_TECHNICAL_SELF_CHECK_PASS / LOCAL_UX_ACCEPTANCE_PENDING / DEPLOY_PENDING）。Live写入与H-13/E-04保持HOLD。Owner明确要求STC-02本地效果验收前暂不启动STC-03。
 - **设计权威读取：** R4 Blob 0102249b419409ee6696347db81ce9527b0e9435；PDW-02 Blob d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7；PDW-04 Blob 841610e20373b23a7762ec84bdbd3e26e6ea4a0e；PDW-00 Blob 07b72d3ec958c2b569450212c8c51a65f88c142d；PDW-04 R6历史映射报告Blob 476cb6151c5ac6b70b58ee8d200ac416737d7804。
@@ -360,7 +360,7 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
 |---|---|---|---|
 | MAB-STC-02-PREVIEW-02 | 最新骨架查看Preview为https://mohen-agent-2-0-b8se95oku-napoles1.vercel.app，部署READY，构建提交fb2f7a69，包含STC-02代码提交5f32da2a；仅供Owner查看最新骨架效果，尚未被Owner指定为正式唯一验收地址或完成产品体验签收。STC-02独立产品体验验收报告V1.0仍为FAIL（4项P1、3项P2）；视觉/交互实测NOT_RUN。未执行promote/生产alias。 | CURRENT §5；progress.md 2026-12-06最新Preview回执；Vercel只读部署证据 | STC-02 Owner决定正式验收地址、实际浏览器体验和整改复验；STC-03准入仍暂缓 |
-| MAB-B3-V111-01 | 当前B3唯一施工图V1.11；补齐当前main代码关键行号、发布/修订生命周期、WatchSession跨Revision处理和Vercel发布HOLD。 | B3 V1.11 Blob 10b10b6a9bf9b01dfd49482bc4c165a7e66bbe76；起始main HEAD 3ac32adbae8d6a48c5b5a82b76f7de1e5af44573 | STC-05后续施工 |
+| MAB-B3-V111-01 | 当前B3唯一施工图V1.11；补齐当前main代码关键行号、发布/修订生命周期、WatchSession跨Revision处理和Vercel发布HOLD。 | B3 V1.11 Blob a9bf1e49741b663f66ec1a8f91d01ceca5c116a6；起始main HEAD 3ac32adbae8d6a48c5b5a82b76f7de1e5af44573 | STC-05后续施工 |
 | MAB-STC-V22-01 | 当前PLAN V1.62；仅同步B3 V1.11和STC-05施工图状态/读取路线；不改40项Mapping、STC责任、依赖和授权门。 | PLAN V1.62 Blob 1eebb52bbf6c8d3ff362ce9fed1e2d5ba5cd3686 | 当前阶段C施工组织 |
 | MAB-STC-05-BLUEPRINT-01-R2 | STC-05施工图PASS_WITH_HOLDS；生产代码NOT_STARTED；产品体验验收NOT_STARTED。C-02仍依赖STC-02 HOME正式体验验收，不能因有骨架Preview而解除。 | B3 V1.11 §11.8.1—§11.8.8/§11.9.1—§11.9.2；PLAN V1.62 §7.2 | STC-05后续另行授权施工 |
 

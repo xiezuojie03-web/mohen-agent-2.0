@@ -2986,3 +2986,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **独立技术复核增量：** 代码路径/Blob/关键行号已对应当前main；发布生命周期、修订变更后的进度隔离、Vercel发布责任/禁止事项均可直接执行和验收。Vercel生产发布责任由STC-06/Release Owner掌管；STC-05仅交付施工图，不拥有部署/alias/promote权限。
 - **最终审查结论不变：** PASS_WITH_HOLDS。Demo/UI合同达到本地开发平台直接施工深度；Live专业HOLD继续有效；生产代码NOT_STARTED；产品体验验收NOT_STARTED。STC-02仍FAIL/Owner签收待定，STC-03暂缓。
 - **CI：** 前一提交的GitHub Actions #2802成功；本轮V1.11/V1.62及权威状态同步提交后，必须再核验最新push Workflow/Job，不能沿用#2802代替最终提交CI结果。当前记录为POST_COMMIT_PENDING。
+
+
+---
+
+## MAB-STC-05-BLUEPRINT-01-R3｜B3 V1.11最终内容与权威指针闭合（2026-12-06）
+
+- **当前main起始HEAD：** 3ac32adbae8d6a48c5b5a82b76f7de1e5af44573。该HEAD的新增提交只更新STC-02最新骨架Preview状态；WATCH代码和Supabase数据库证据未变化。
+- **B3唯一施工图最终版本：** 原路径不变，内容V1.11，Blob SHA a9bf1e49741b663f66ec1a8f91d01ceca5c116a6；除V1.10原有施工合同外，明确补齐当前main关键实现行号、Work/WorkRevision/PublishedPointer的Draft/Pending/Published/Withdrawn/Invalid消费边界、修订更新后旧WatchSession不跨Revision自动迁移规则、Vercel Preview/Production/别名切换专业HOLD。代码证据行号与Blob SHA对应本次冻结main，不得将历史行号沿用到后续代码提交。
+- **PLAN最终版本：** V1.62，Blob SHA 1eebb52bbf6c8d3ff362ce9fed1e2d5ba5cd3686；仅同步B3 V1.11指针、STC-05施工图状态/读取路线及STC-02最新Preview非验收状态，不改变40项Mapping、STC批次、责任、依赖和授权门。
+- **AUTHORITY_INDEX最终Blob：** 4a934a07e44543964b431aeb90b584fd5e52ade4；当前B3/PLAN指针、STC-05最小读取路线、STC-02最新Preview状态和V1.11决策记录均已对齐。
+- **AGENTS最终Blob：** 2b0c7400ed0ef49d9c36fdd6f921d44fd9b98322；当前PLAN V1.62/B3 V1.11、STC-02 FAIL但新骨架Preview可供Owner查看、STC-05 PASS_WITH_HOLDS及生产代码NOT_STARTED已同步。
+- **CURRENT最终Blob：** 43faf1e2190eae5b87b41070c4a2fab7d19bb525；保留最新骨架Preview地址与非验收签收说明，B3 V1.11/PLAN V1.62、STC-05状态和10张RLS关闭清单已同步。
+- **STC-02依赖状态：** 最新骨架Preview b8se95oku由fb2f7a69部署READY，包含STC-02代码提交5f32da2a；尚未由Owner指定为正式唯一验收地址或完成签收。独立产品体验审计仍FAIL（4项P1、3项P2），视觉/交互NOT_RUN，STC-03继续暂缓；C-02依赖仍未解除。
+- **Vercel边界：** STC-05施工图只规定Preview/Production/alias流程和HOLD；本任务未执行任何Preview部署、promote、alias或生产部署。生产发布必须由STC-06/Release Owner按独立授权执行。
+- **审查结论：** PASS_WITH_HOLDS；R4关键体验、技术路径、代码落点、对象/数据/权限、跨面输入输出/返回/失败/追踪、专业HOLD、施工顺序和验收方法均已落入唯一B3图册。Demo/UI达到本地开发平台直接施工深度；Live Holds不阻止Demo施工图闭合。
+- **任务状态：** STC-05生产代码NOT_STARTED；产品体验验收NOT_STARTED；数据库/权限/Storage/Runtime/G5/Vercel生产配置均未修改。前一main commit a332bfb为文档提交，最终push CI需单独回读；当前progress记录为POST_COMMIT_PENDING。

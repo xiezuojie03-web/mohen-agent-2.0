@@ -1,14 +1,14 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.10**
-- 正式状态：`V1.10_STC05_WATCH_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS / STC-05_CODE_NOT_STARTED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.61
+- 内容版本：**V1.11**
+- 正式状态：`V1.11_STC05_WATCH_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS / STC-05_CODE_NOT_STARTED`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.62
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - 本轮起始main HEAD：`3ac32adbae8d6a48c5b5a82b76f7de1e5af44573`
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
-- 本轮起始main文件Blob SHA：`19f2f76f32d80c6eeec149ff2f42fde81dc79596`
+- 本轮起始main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
 - 本轮修订日期：2026-12-06
 - V1.6增量：补全HOME施工依据A—F六项；不改变40项Mapping ID、STC批次范围、专业授权门或生产施工授权。
@@ -3006,6 +3006,32 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 以上SHA均为本轮main回读的当前实体。原B3 §1.1的E-13/E-15等旧SHA保留为历史证据，不得继续作为本次STC-05当前代码基线。
 
+
+
+**关键实现位置（行号对应本节冻结的当前main Blob；后续代码提交改变行号时必须重新映射）：**
+
+| 文件 | 关键实现位置 | 证据解释 |
+|---|---|---|
+| apps/web/app/watch/page.tsx | L13—L14 | 从searchParams解析WatchEntry并装配WatchGallery；路由不承担授权 |
+| apps/web/app/watch/WatchGallery.tsx | L92、L157、L180、L221—L229、L431—L436 | selected状态；L157请求/api/works/published；选择作品；章节入口应用；章节导航渲染。文件无/api/watch/sessions调用，故当前页面未接入进度保存/恢复 |
+| apps/web/lib/watch-entry.ts | L32—L50、L53—L63 | 解析work/revision/from/return/chapter；来源白名单和安全return anchor；生成WATCH href |
+| apps/web/app/api/works/published/route.ts | L7—L9 | 公开目录API调用listWatchEligible |
+| apps/web/app/api/watch/sessions/route.ts | L15—L37、L43—L59 | POST/GET API-081；L27/L50仍调用listPublished；L32—L36读写owner_user_id/revision_id，而当前物理表没有这些列 |
+| apps/web/app/api/works/media/[assetId]/route.ts | L24—L65 | 服务端媒资GET；L46—L50检查rights/原件；L57—L65检查STORED_VERIFIED、hash并读取已验证Storage |
+| apps/web/lib/publication.ts | L421—L449、L449—L491 | listPublished与listWatchEligible的区别及WATCH合格目录过滤 |
+| apps/web/lib/publication-watch-sql.mjs | L15—L72 | 从publication.published_pointers读取精确Revision的SQL路径 |
+| apps/web/lib/work-publish-qualification.ts | L11—L18 | requireIndependentWorkPublicationG5与requireCurrentWorkConsumerQualification；显式consumer上下文 |
+| apps/web/lib/formal-publication-chain.ts | L47—L88、L102—L142、L149—L177、L184—L257 | 精确Revision读取、正式提交/决策、CAS发布指针、撤回及指针移除 |
+| apps/web/app/components/MohenHost.tsx | L44—L54 | 全局Host生命周期/订阅；WATCH不得创建第二Host |
+| apps/web/app/lib/mohen/adapter-contract.ts | L21—L27、L48 | getContext/getAllowedActions/getReturnAnchor/subscribeTaskState通用合同；只由STC-05提供WATCH Adapter |
+| apps/web/app/lib/mohen/demo/demo-session.ts | L40—L56、L79—L107、L122—L149 | DemoSessionV1结构、读取/校验、写入、进入/更新/重置；当前无watchState |
+| apps/web/app/lib/mohen/demo/demo-fixtures.ts | L9、L53、L145—L148 | Fixture版本、WorkRevision TypedRef及各工作面引用清单；当前只有WATCH typed ref，没有WATCH策展/章节Fixture |
+| apps/web/app/lib/mohen/demo/demo-network-guard.ts | L2—L10、L26、L62—L79、L102—L158 | 禁止Demo调用/api/**、Supabase/Storage/Provider等外部通道；复用既有守卫 |
+| tests/unit/stc05-watch-entry.test.ts | L16—L91 | 来源白名单、UUID、return anchor、chapter边界和href往返单测 |
+| tests/e2e/stc05-watch-gallery.spec.ts | L37—L124 | W-01当前目录/章节、C-02、C-03未接入、C-05禁用、C-06注册1/6等现有E2E |
+| tests/e2e/mab-m5-watch-revalidation.spec.ts | L4—L41 | 撤权/资格失败后清空正文、重试、焦点/定时重验和章节出处E2E |
+| tests/e2e/mab-m5-public-consumers.spec.ts | L8—L124 | Disposable HTTP DB门控；覆盖G5公开消费与撤回，默认缺少MOHEN_E2E_ISOLATED时skip |
+
 #### 11.8.2 R4屏幕结构与完整用户旅程施工合同
 
 **A. WATCH作品世界（首次进入）：**
@@ -3120,6 +3146,21 @@ RELATED_HANDOFF_READY → HANDOFF_PENDING → HANDOFF_ACCEPTED / HANDOFF_REJECTE
 5. API-081现行兼容合同保留GET/POST /api/watch/sessions、work_id、revision_id、playhead和既有响应形状；chapter_ref、playhead_unit、device_scope、expected_version、idempotency_key按专业合同显式扩展/版本迁移。Owner由认证上下文确定，禁止客户端指定；游客不得写入共享登录用户进度。
 6. 当前Route虽尝试写owner_user_id/work_id/revision_id/playhead并按Owner/Revision冲突更新，但真实表只有work_id、playhead、updated_at，主键只有work_id；因此该Route当前不能形成有效的用户/修订隔离闭环。不得把源码中SQL列名当作物理Schema已存在。
 
+
+
+**发布状态与修订生命周期（消费端强制规则）：**
+
+| Work/WorkRevision/Pointer状态 | WATCH目录与新打开行为 | 已打开页面/已有WatchSession处理 |
+|---|---|---|
+| Draft/未提交 | 不进入公开目录，不可消费 | 不可打开；清除任何误载入内容 |
+| Submitted/Pending Review/待决策/退回/拒绝 | 不进入公开目录，不可消费；Admin治理状态不等于Published | 已打开页面重新校验失败即清空正文/媒资并提示当前不可用 |
+| Published且当前PublishedPointer指向该精确Revision，G5/rights均通过 | 允许进入公开目录和消费；每次新打开/章节切换/媒资请求重新校验 | 继续消费仍须定期/焦点恢复时重新校验 |
+| Withdrawn/Revoked/Pointer已移除/G5失效/rights撤回/原件失效 | 立即从新目录结果移除；新请求拒绝 | 立即清空已载入正文/媒资；不允许依赖缓存继续播放 |
+| WorkRevision被新修订替换，PublishedPointer已指向新Revision | 新入口只接受新Revision；旧Revision作为新消费入口判定REVISION_STALE | 旧WatchSession仍绑定旧revision_id，不自动改写/迁移到新Revision；不复制playhead。若既有发布/权利合同明确允许历史版本继续访问，必须使用独立历史版本授权路径；否则隐藏旧Resume并提示“作品版本已更新”，用户打开新Revision从新进度开始 |
+| Invalid/Expired/Unknown/资格服务不可用 | 失败关闭，不进入公开目录或新消费 | 清空已载入内容，显示明确错误/重试；不得将Unknown默认为Allowed |
+
+WATCH不得自行创建草稿、待审、已发布或撤回状态；这些状态由Studio/Admin/Publication唯一治理链产生。Published状态本身仍不足以消费，必须同时满足当前PublishedPointer、精确WorkRevision、G5 consumer/purpose/scope、rights和媒资原件/hash条件。旧进度只能保持原Revision身份；本轮不得回填/迁移当前两条无法归属的历史watch_sessions记录。
+
 #### 11.8.5 Demo与Live数据源隔离合同
 
 **Demo模式：**
@@ -3179,6 +3220,7 @@ Supabase Security Advisor当前报告Critical：10张业务表RLS关闭，分别
 | H-13（EXP证据边） | STC-02/EXP专业Owner | EXP逐边证据引用及来源验证通过 | 不把未经核实的EXP关系作为WATCH推荐或交接依据 |
 | H-16（真实浏览器/无障碍） | STC-06最终验收 | 真实浏览器、多视口、键盘、读屏和触控证据完成 | 文档/静态测试不得标浏览器PASS |
 | STC-06最终集成 | STC-06 | 按PLAN完成跨面整合、R-01—R-13回归、CI/部署/Owner签收分层 | STC-05不得提前接管全平台集成或最终签收 |
+| Vercel Preview/Production/别名切换 | Vercel/Release Platform Owner与STC-06 | STC-06全平台集成验收通过；生产发布另有明确Owner授权；部署SHA与已验收main SHA一致；Preview smoke、回滚/alias方案和监控证据齐备 | STC-05不得创建/升级Preview以冒充产品验收，不得promote/alias/部署生产，不得把CI Build PASS当作产品体验PASS |
 
 #### 11.8.8 未来施工顺序、测试和准出
 
@@ -3885,3 +3927,8 @@ H-17/H-18等补充工程事项继续保留原编号，不计入40项Mapping。
 # V1.10版本记录
 
 - V1.10：在原§11.8/§11.9下新增STC-05 WATCH施工合同§11.8.1—§11.8.8、§11.9.1—§11.9.2；对照R4/PDW-06/PDW-00及当前main源码，补齐WATCH屏幕/交互/状态、对象/发布/进度/媒资契约、Demo/Live隔离、W-01—W-04差距矩阵、C-02—C-05独立连接合同、身份/权限/失败/追踪、施工顺序和测试验收。新增只读核验显示watch_sessions物理结构与API-081不匹配、迁移未应用、RLS无策略且表级GRANT过宽；Supabase Security Advisor当前报告10张业务表RLS关闭，均保持专业HOLD。本版只修订施工图文档，不修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署，不授权STC-05代码施工。
+
+
+# V1.11版本记录
+
+- V1.11：在V1.10 STC-05 WATCH施工图基础上补充当前main代码关键实现行号映射（§11.8.1）、Work/WorkRevision/PublishedPointer的Draft/Pending/Published/Withdrawn/Invalid消费边界及修订更新后WatchSession不跨Revision自动迁移的规则（§11.8.4），并在专业HOLD登记中明确Vercel Preview/Production/别名切换责任与解除条件（§11.8.7）。不改变40项Mapping、STC责任、依赖、批次或授权门；不修改生产代码、API、Schema、Migration、RLS、GRANT、Storage、Runtime、G5或部署。
