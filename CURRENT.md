@@ -54,7 +54,7 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 | Studio施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.12 §11.5.1—§11.5.10；STC-03生产代码NOT_STARTED |
 | Admin施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.12 §11.6.1—§11.6.12；STC-03生产代码NOT_STARTED |
 | Personal Space施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS / PASS_WITH_HOLDS | B3 V1.12 §11.7.1；Demo/UI达到直接施工深度；P-02/H-09/H-10/H-14/H-15及Live个人数据仍HOLD；STC-04代码NOT_STARTED且本轮不授权开工 |
-| STC-04 Personal Space | IN_PROGRESS（`MAB-STC-04-AUTH-01` 已授权启动；与 STC-03/STC-05 并行） | Demo/UI 达到直接施工深度、首轮施工待展开；Live 个人数据（P-02 Principal/Account、identity/personal Schema、RLS/GRANT、Personal API、Grant 到期/撤销/审计）继续 HOLD；C-05 归 STC-05 不提前施工 |
+| STC-04 Personal Space | IN_PROGRESS（`MAB-STC-04-AUTH-01` 已授权；首轮 `MAB-STC-04-EXECUTE-01` Demo/UI 施工完成） | R4 五区 Demo/UI 已落地（Demo/Live 分流、DemoActor 身份、兴趣候选确认/Resume/Journey/收藏/札记/Grant 撤回 Demo 交互）；证据层 `LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋单测（stc04 E2E 6/6）；Live 个人数据（P-02/Schema/RLS/GRANT/API/Grant）继续 HOLD；C-05 归 STC-05 未施工 |
 | B3 V1.10 | HISTORICAL_BLUEPRINT_VERSION | 已由B3 V1.11继承；保留WATCH施工图首次补充及版本元数据 |
 | B3 V1.11 | HISTORICAL_BLUEPRINT_VERSION | 已由B3 V1.12继承；保留WATCH施工图当前代码行号、发布/修订生命周期与Vercel发布HOLD记录 |
 | B3 V1.12 | HISTORICAL_BLUEPRINT_VERSION | 已由B3 V1.13继承；V1.12曾于§9与§3.1回填G-01/G-03/G-04/G-06当前工程事实与证据，并在§11.2新增2026-12-06屏幕级参数表与Token消费映射 |

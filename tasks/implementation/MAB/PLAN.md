@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.67
+版本：V1.68
+
+本版更新（V1.68 / 2026-12-06，`MAB-STC-04-EXECUTE-01`）：STC-04首轮Demo/UI施工完成（提交`211e7a2c`）——Personal Space五区R4布局（桌面左侧Rail+主舞台、移动顶部标签）、Demo/Live分流（Demo读DemoActor、Live仅以`/api/auth/me`展示账户身份、Demo模式`isDemoMode()`守卫不请求）、兴趣候选确认/拒绝/隐藏、Resume模拟恢复、Journey状态生命周期、收藏/札记/Grant撤回Demo交互、诚实Live HOLD。证据层`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋单测（stc04 E2E 6/6 PASS、unit 1004/2中2败为既有`mab-m5-formal-chain-wiring`本地隔离库依赖）；部署浏览器矩阵/物理真机/真实屏幕阅读器仍NOT_RUN。`personalState`先以STC-04独立键`mohen:demo-personal:v1`承载，待STC-03在途`demo-session.ts`改动落盘后回迁`DemoSessionV1.personalState`。本版**不**解除Live个人数据（P-02/Schema/RLS/GRANT/API/Grant）HOLD、**不**授权STC-05、**不**改变40项Mapping、批次顺序或既有FAIL历史基线。
 
 本版更新（V1.67 / 2026-12-06，`MAB-STC-04-AUTH-01`）：Owner正式授权启动STC-04（Personal Space），与STC-03、STC-05并行施工。本版在§7.2 STC-04下增补第11条授权与施工图状态：Demo/UI达到直接施工深度，Live个人数据（P-02 Principal/Account、identity/personal Schema、RLS/GRANT、Personal API、Grant到期/撤销/审计）继续HOLD；C-05归STC-05不提前施工。本版**不**解除Live Runtime/DB/RLS/GRANT/Storage与H-12/H-13/H-18等专业HOLD，**不**授权STC-05代码施工，**不**改变40项Mapping、批次顺序或既有FAIL历史基线；实际main写入仍受`TASK_EXECUTION_PROTOCOL`§5.1单main纪律约束。
 

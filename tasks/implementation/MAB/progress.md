@@ -3211,3 +3211,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **不解除/不授权：** P-02 Principal/Account、identity/personal Schema、RLS/GRANT、Personal API、Grant 到期/撤销/审计及 Live 个人数据 HOLD；不授权 STC-05 代码施工；C-05 归 STC-05。
 - **本轮文档变更：** AUTHORITY_INDEX §30；PLAN V1.67 §7.2 STC-04 第11条；CURRENT §1/状态表/§5；本回执。
 - **未执行：** 未改生产代码/数据库/Schema/RLS/GRANT/Storage/Runtime/Vercel/部署，未 promote 生产别名。
+
+## 2026-12-06｜MAB-STC-04-EXECUTE-01｜STC-04（Personal Space）首轮 Demo/UI 施工
+
+- **起始 main HEAD：** `3b9ee58e`（`MAB-STC-04-AUTH-01` 授权记录提交，与 `origin/main` 一致）。
+- **本轮代码变更（仅 STC-04 文件，未触碰 STC-03 未提交改动）：**
+  - 新增 `apps/web/app/lib/personal/demo-personal-fixtures.ts`（PersonalDemoSnapshot 类型 + 确定性夹具）、`demo-personal-session.ts`（独立键 `mohen:demo-personal:v1` 承载个人子树）、`demo-personal-repository.ts`（纯 Demo 仓库，无网络）、`personal-view-model.ts`（纯投影）。
+  - 新增 `apps/web/app/personal/components/{Overview,Interest,Resume,Journey,Control}Panel.tsx` 五个 R4 区域组件。
+  - 重写 `PersonalSpaceWorkbench.tsx`：Demo/Live 分流、R4 左侧 Rail + 主舞台、Demo 读取 DemoActor、Live 仅以 `/api/auth/me` 展示账户身份（Demo 模式 `isDemoMode()` 守卫不请求，避免 SSR/水合不一致与网络泄漏）。
+  - 重构 `personal.css`：R4 Rail（桌面）/顶部标签（移动）+ Demo 面板样式。
+  - 修复 `tests/e2e/stc04-personal-space.spec.ts` C-06 陈旧选择器（`.mohen-host__meta`/`__adapters` → `.mohen-context-summary strong`）；新增 Demo E2E（DemoActor 身份 + 五区 + 零 `/api/auth/me`）。
+  - 新增 `tests/unit/stc04-personal-view-model.test.ts`、`tests/unit/stc04-personal-demo-repository.test.ts`。
+- **协调点（已记录于 AUTHORITY_INDEX §30）：** `demo-session.ts` 存在 STC-03 在途未提交改动（`studioState`/`adminState`），本轮为不并发写同一文件，`personalState` 先以独立键 `mohen:demo-personal:v1` 承载；待 STC-03 落盘后回迁 `DemoSessionV1.personalState`。
+- **验证：** `pnpm --filter @mohen/web typecheck` PASS；`pnpm --filter @mohen/web build` PASS（`/personal` 10.5 kB）；`pnpm test:unit` 1004 过 / 2 败（均为 `mab-m5-formal-chain-wiring` 本地隔离库数据依赖，长期登记、非本批回归）；`npx playwright test tests/e2e/stc04-personal-space.spec.ts` 6/6 PASS（5 LIVE + 1 Demo）。
+- **提交与推送：** 代码/测试提交 `211e7a2c`（父 `3b9ee58e`），已推送 `origin/main`；本地 HEAD 与 `origin/main` 均为 `211e7a2c`。未新建分支/PR，未 promote 生产别名。
+- **边界：** 未改数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel 配置，未部署，未创建第二 Personal/Identity 真源；P-02 Principal/Account、identity/personal Schema、RLS/GRANT、Personal API、Grant 到期/撤销/审计及 Live 个人数据继续 HOLD；C-05 归 STC-05 未施工。部署浏览器矩阵、物理真机与真实屏幕阅读器仍 NOT_RUN；Demo 通过不写 Live 通过或 Owner 体验签收。
