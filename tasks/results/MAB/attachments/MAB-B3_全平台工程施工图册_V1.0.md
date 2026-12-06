@@ -3,7 +3,7 @@
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
 - 内容版本：**V1.12**
 - 正式状态：`V1.12_STC01_G040106_FACT_BACKFILL_DONE / STC01_RECTIFY_01_LOCAL_BROWSER_VERIFIED / STC05_WATCH_LIVE_HOLD_UNCHANGED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.63
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.64
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - 本轮起始main HEAD：`5bfdcc40cbb4194ef16d3c7e43a90bfd69e00c8d`
