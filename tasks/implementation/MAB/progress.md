@@ -2970,3 +2970,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **旧唯一验收地址限制：** 原地址`https://mohen-agent-2-0-nbvcind2e-napoles1.vercel.app`经`vercel inspect`确认为**部署实例URL**（`dpl_3XsEBfYDqspA3AR5HAfwqWtfXeBH`，target=preview，READY），不是alias；`vercel alias set ... mohen-agent-2-0-nbvcind2e-napoles1.vercel.app`被Vercel拒绝：`The chosen alias is a deployment URL`。因此旧地址无法在不promote/改生产别名的前提下原地更新。
 - **新preview内容核验：** `vercel curl --deployment`抓取`/`与`/explore`。`/`含`r4-curated`×4、`r4-viewport`×1、`r4-track`×2、`r4-groupdock`×1、`r4-nav-rail`×1与“暂无通过资格的内容”；`/explore`静态壳含`r4-exp`，EXP动态骨架需浏览器渲染后完整出现（本地同源构建已核验）。未做Owner视觉签收。
 - **边界：** 本轮只做preview部署与只读核验；未改数据库/Schema/RLS/GRANT/Storage/Runtime/Vercel项目配置，未执行生产部署、alias或promote；旧唯一验收地址仍指向旧构建，新preview仅供Owner查看最新骨架效果。是否将新preview重新指定为唯一验收地址需Owner决定。
+
+- **CURRENT状态同步：** 已在CURRENT §5加入“最新骨架查看Preview（非验收签收）”条目；保留STC-02独立验收FAIL结论与历史唯一验收地址不可原地更新事实；是否把新Preview重新指定为唯一验收地址仍待Owner决定。

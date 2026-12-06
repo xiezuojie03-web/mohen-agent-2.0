@@ -90,9 +90,10 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 
 STC-01-R定点整改与独立复验完成（2026-12-05，MAB-STC-01-R-01）：五项审计缺陷（A 并列布局 / B 刷新恢复 / C 重复与计时器竞争 / D 网络隔离补强 / E Live OPEN 与身份校验）全部消除；typecheck 7/7、静态守卫 PASS、build PASS、mohen 单测 49/49、e2e 14/14。核验HEAD见progress.md回执（代码 ce2ea3f2、测试 533689ab、文档后续提交）。STC-01 仍为 PASS_WITH_LIVE_HOLDS，本次不自动等同于 STC-01 正式通过——正式准出仍受 Live 段（E-04/P1-02）与 Owner UX 签收（STC-06）约束。生产 DB 零写入的行数前后对照标记 NOT_VERIFIED（无只读 DB 授权）。
 
-- 历史唯一Owner验收地址：`https://mohen-agent-2-0-nbvcind2e-napoles1.vercel.app`（部署`dpl_3XsEBfYDqspA3AR5HAfwqWtfXeBH`，构建提交`c4012b95f464194bf2378cab199f42061a3c7994`，创建于2026-12-05 21:26:40 UTC+8）。该READY Preview比STC-02代码提交`5f32da2a`早12个提交，不含本次施工成果，不能作为当前STC-02验收对象。按STC-02提交及当前HEAD查询未取得匹配READY Preview。生产别名`https://mohen-agent-2-0.vercel.app`当前指向`mohen-agent-2-0-38152buug-napoles1.vercel.app`（`936aa28c`，STC-01-R2），不得作为STC-02验收证据。
+- 历史唯一Owner验收地址：`https://mohen-agent-2-0-nbvcind2e-napoles1.vercel.app`（部署`dpl_3XsEBfYDqspA3AR5HAfwqWtfXeBH`，构建提交`c4012b95f464194bf2378cab199f42061a3c7994`，创建于2026-12-05 21:26:40 UTC+8）。该READY Preview比STC-02代码提交`5f32da2a`早12个提交，不含本次施工成果，不能作为当前STC-02验收对象；Vercel确认其为部署实例URL，不能通过alias原地更新。生产别名`https://mohen-agent-2-0.vercel.app`当前指向`mohen-agent-2-0-38152buug-napoles1.vercel.app`（`936aa28c`，STC-01-R2），不得作为STC-02验收证据。
+- **最新骨架查看Preview（非验收签收）：** `https://mohen-agent-2-0-b8se95oku-napoles1.vercel.app`。由`fb2f7a69`（含骨架代码`5f32da2a`）部署，READY，2026-12-06。仅供Owner查看最新骨架施工效果；未执行promote/生产alias，不替代Owner正式验收地址或产品体验签收。`vercel curl`只读核验`/`含`r4-curated/r4-viewport/r4-track/r4-groupdock/r4-nav-rail`骨架标记。
 - **当前验收结论：** STC-02独立产品体验验收报告V1.0判定FAIL（4项P1、3项P2）。CI #2788/#2791均成功，但Playwright步骤仅解析规格、不启动浏览器；VISUAL_VERIFIED/INTERACTION_VERIFIED未取得。Owner体验签收未通过。
-- **下一步：** 等待Owner决定是否授权定点整改及获取包含当前main代码的有效Preview；在整改复验、有效运行产品体验签收及明确批次授权前，STC-03继续暂停。Live写入、H-13/E-04接线仍HOLD。
+- **下一步：** 等待Owner在最新骨架Preview上查看，并决定是否授权定点整改及是否把该Preview重新指定为唯一验收地址；在整改复验、有效运行产品体验签收及明确批次授权前，STC-03继续暂停。Live写入、H-13/E-04接线仍HOLD。
 - Owner决策项（D-01—D-06）未获批前：不修改生产数据库/Schema/RLS/GRANT、不动Storage/Vercel配置、不部署、不调用未授权付费模型。
 - E-04/P1-02（全局MoHen真实Runtime事件链）继续HOLD：Host只呈现QUIET+诚实HOLD态；D-01/D-02获批前不接线。
 - STC-06最终验收分层：DEMO_PASS/LIVE_PASS/CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF互不替代；Owner签收以真实运行产品为准。
