@@ -1,14 +1,15 @@
 # STC-02｜HOME / EXP 施工成果产品体验质量独立验收报告 V1.0
 
-- **验收结论：`FAIL`**
+- **验收结论：`FAIL`**（V1.0 历史基线，不撤销）
+- **当前状态判定（2026-12-06 §14，Owner 委托技术核验后出具）：** **`PASS_WITH_LIVE_HOLDS`（成熟准出达成）**；Owner 已于 2026-12-06 在部署 `https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app` 上完成 HOME/EXP 体验并认可。Live/HOLD 边界见 §14.5。
 - **验收时间：** 2026-12-06（UTC+8）
 - **验收仓库：** `xiezuojie03-web/mohen-agent-2.0`
 - **验收分支：** `main`
 - **本次审计HEAD：** `c2aec6b64f088c112e4fb9cb3e4fa4f9e23ea83e`
 - **STC-02施工代码提交：** `5f32da2a4ce44ccea9c454812a88df11194d7b66`
-- **Owner体验签收：** 未完成
-- **STC-03：** 继续暂缓
-- **内容版本：** V1.1（2026-12-06 执行方追加 §12 整改复验记录；V1.0 判定与其证据作为历史保留，不撤销）
+- **Owner体验签收：** **已完成（2026-12-06，HOME/EXP/底座均已认可；见 §14.1）**
+- **STC-03：** 冻结门的"STC-01/STC-02 成熟"条件已满足；启动仍须 Owner 明确批次启动指令
+- **内容版本：** V1.2（2026-12-06 执行方追加 §12 整改复验、§13 EXP 版式重做、§14 准出判定；V1.0 判定与其证据作为历史保留，不撤销）
 
 > 本报告是对STC-02施工成果的独立产品体验验收，不是施工方自检报告复核。结论依据当前main实际代码、签署设计基线和B3施工图合同。由于当前READY Preview不包含STC-02代码，本次没有把旧页面冒充为当前验收对象；视觉和真实浏览器交互项均如实标记NOT_RUN。代码证据已足以确认多项P1核心体验缺陷，因此总体结论为FAIL，而不是仅因部署缺失判定NOT_VERIFIED。
 >
@@ -376,3 +377,61 @@ GitHub提交比较确认：从Preview构建提交`c4012b95`到STC-02代码提交
 - H-12 / H-13 / H-18：HOLD；Demo 仍在当前标签页内保存探索状态。
 - STC-03/04/05：未启动，受 `MAB-STC-03-OWNER-SEQUENCE-GATE-01` 冻结。
 - 本节的 PASS 仅指「本地真实浏览器运行 + 生产构建 + CI」，**不得写成部署 PASS、产品体验通过或 Owner 签收**；V1.0 的 FAIL 总判定不撤销，由独立复验或 Owner 裁决更新。
+
+## 14. 准出判定（内容版本 V1.2 · 2026-12-06）
+
+### 14.1 判定触发与授权
+
+| 项 | 内容 |
+|---|---|
+| Owner 指令（2026-12-06） | 「前端 home、exp 及底座，我认可了，你负责检查背后的技术支撑没问题就可以正式判断 stc-01、stc-02 通过了。」 |
+| Owner 体验签收事实 | Owner 以本人登录态打开部署 `https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app`（源 `42fa39d1`），确认 HOME 与 EXP 符合基线并认可；同次裁决桌面导航维持现四项 + 管理员登录后出现「管理」标签，不新增「我的」 |
+| 判定主体与边界 | 依 Owner 委托，由执行方在技术核验后出具准出判定；覆盖 STC-02 授权范围（HOME/EXP 授权 UI、C-01 连接、Demo 运行底座、诚实 HOLD 路径），**不覆盖** Live 数据面、H-13/H-18、真实 Agent 推理 |
+| 判定对象 | 代码 `42fa39d1`（部署源）＋文档 HEAD `eeaecad6` |
+
+### 14.2 与 PLAN §7.2「STC-02 成熟」逐条对照
+
+| PLAN 成熟条件 | 本轮证据 | 状态 |
+|---|---|---|
+| 在 STC-01 成熟后执行 | STC-01 判定见其报告 §16（同批次，2026-12-06） | **满足** |
+| 按最终 R4 与 B3 对 HOME/EXP 独立设计—代码—施工图复验 | HOME 逐视角身份与细提示条（§12）、EXP 沉浸式单舞台（§13）；本轮复验另修复 EXP 说明卡遮挡与窄屏遮挡两项缺陷 | **满足** |
+| 修复已确认 P1/P2 差距 | §8 的 4 项 P1、3 项 P2 于 `7675c9c3` 关闭（§12）；EXP 版式差距于 `42fa39d1` 关闭（§13） | **满足** |
+| 本地浏览器验证 | 40/40 E2E（`stc01-demo-mohen`5 + `stc01-global-shell`16 + `stc02-*`19，本地生产构建承载）；1440×900 / 390×844 LIVE+DEMO 几何与截图 | **满足** |
+| 部署浏览器验证 | 部署资产与本地同源构建逐字节一致（两枚 CSS `cmp` 相同）；Owner 在该部署上完成真实浏览器体验并认可；执行方脚本化矩阵 **NOT_RUN**（Deployment Protection，无旁路密钥） | **满足（Owner 真实浏览器为准）／执行方矩阵 NOT_RUN** |
+| Owner 真实体验签收 | 2026-12-06 Owner 明确认可 HOME / EXP / 底座 | **满足** |
+| Live / H-13 / H-18 专业 HOLD 按原合同独立保留 | 见 §14.5 | **满足** |
+
+### 14.3 本轮（§14）技术支撑核验
+
+| 检查 | 命令/方式 | 结果 |
+|---|---|---|
+| 类型检查 / 生产构建 | `pnpm --filter @mohen/web typecheck` / `build` | PASS / PASS |
+| 全量单元测试 | `pnpm test:unit` | 993 过 / 2 败（`mab-m5-formal-chain-wiring` 第 2/3 项，本地隔离环回库数据依赖，长期登记、非本批回归） |
+| STC-01/STC-02 E2E | 7 份规格 40 项，本地真实 Chromium | **40/40 PASS** |
+| C-01 交接与返回锚点 | `stc02-c01-home-exp-journey` 步骤 1—7：同一对象身份、revision、证据、轨道相位往返 | PASS |
+| Demo 网络隔离 | 同一规格断言整个旅程 `/api`、Supabase、模型 Provider 请求数 **为 0** | PASS |
+| 会话私有性（X-03） | `stc02-exp-session-owner-only`：匿名 401；另一注册用户读/改名本人会话被拒 | PASS |
+| 空间证据鉴权（X-04） | `stc02-explore-spatial-evidence`：未认证访问被拒（401） | PASS |
+| 所有者判定实现 | `apps/web/lib/ownership.ts`：`isOwnedBy` 以 `owner_user_id = :'uid'` 参数化查询；表/列名仅取自常量映射 | PASS |
+| 空间证据读路径 | `apps/web/app/api/explore/spatial/route.ts`：先 `getSession()`，未登录 401，再以 `signDatabaseSessionToken(session)` 走 RLS 会话读 | PASS |
+| SQL 参数化 | `packages/data-access/src/index.mjs`：pg 驱动 `$n` 参数化；psql 驱动 `E''` 字面量转义（`\` 与 `'` 双写） | PASS（无拼接注入面） |
+| 无伪造运行/知识结论 | `MohenHost.tsx`/`host-context.tsx` Live 不请求 `/api/mohen/*`、不呈现 RUNNING/COMPLETED；演示 receipt 标注「（模拟）」；EXP Live 空态明示「知识库暂无已发布成果」 | PASS |
+| 鉴权矩阵 | `pnpm guard:auth` | routes=122 public=23 protected=99，missing_route_auth=0，auth_only_no_owner=0 |
+| Gate / Runtime / 跨层写入 / 注册表 / K3 / 隔离夹具 / 物理模型 | 七个守卫 | 全 OK |
+| CI | `ci` run `47649914769` @ `42fa39d1`；`47650421093` @ `eeaecad6` | 均 SUCCESS |
+
+### 14.4 判定结论
+
+**STC-02｜HOME 知识世界与 EXP 对象驱动探索：`PASS_WITH_LIVE_HOLDS`（成熟准出达成）**，依据为 Owner 2026-12-06 真实浏览器体验签收 + §12/§13 整改闭环 + 本轮技术核验（§14.3）。V1.0 的 FAIL 历史基线保留、不撤销。
+
+### 14.5 继续 HOLD / 未闭合
+
+| 项 | 状态 |
+|---|---|
+| H-12 EXP 会话持久化（真实业务写入） | **HOLD**；Demo 仅在当前标签页保存探索状态；`/api/explore/sessions` 存在但 Live 未开放 |
+| H-13 关系图证据回链 / 推理证据门 | **HOLD** |
+| H-18 空间几何 | **PARTIAL / BLOCKED_REAL_DATA**；空间证据读路径已鉴权，真实空间主张与几何仍为 0 |
+| 真实 Agent 推理 | **HOLD**；候选仅由本地确定性规则提出并须用户确认 |
+| 生产 DB / RLS / GRANT / Storage | **HOLD**；既有登记：10 张业务表未启 RLS、`explore_sessions`/`watch_sessions` 有 RLS 无策略、`watch_sessions` 缺 Owner/Revision 等（本轮未重新核验，需生产只读连接） |
+| 执行方脚本化部署浏览器矩阵、物理真机、真实屏幕阅读器 | **NOT_RUN**（部署受 Vercel Authentication 保护，无自动化旁路密钥） |
+| 陈旧 E2E 规格 | 既有红灯，未越权改写；不在本判定证据集内 |

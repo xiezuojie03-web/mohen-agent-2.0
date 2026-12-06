@@ -3163,3 +3163,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **部署：** `npx vercel deploy --yes` 得 Preview `https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app`（READY，源 `42fa39d1`）；`vercel curl` 旁路读回 `/explore` 200，服务端骨架含 `explore r4-exp`，CSS 产物 `/_next/static/css/dfe5b3e5474ba375.css` 含 `r4-exp-caption`/`r4-exp-demo-stage`；未 promote、未改生产别名（仍 `936aa28c`）与 Vercel 配置；匿名访问仍 302（保护生效）。
 - **未执行：** 未做部署地址上的浏览器渲染矩阵（Deployment Protection）、未做物理真机与真实屏幕阅读器实测、未 promote 生产别名、未改生产 DB/Schema/RLS/GRANT/Storage、未接 Live Runtime、未启动 STC-03/04/05。
 - **边界：** 不撤销 `MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 总判定；本地浏览器与生产构建通过不得写成部署 PASS 或 Owner 体验签收；H-12/H-13/H-18 与 Live 数据面继续 HOLD。EXP 演示态仅为内部夹具，不作为产品体验验收依据。
+
+## 2026-12-06｜MAB-STC-01-02-GATE-PASS-01｜Owner 体验签收＋执行方技术核验＋STC-01/STC-02 准出判定
+
+- **Owner指令（2026-12-06）：** ①对导航问题的答复：「我看现在逻辑是对的，当我以管理员身份登录后就出现『管理』标签，我认可这种模式」，并给出部署地址 `https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app`；②「前端 home、exp 及底座，我认可了，你负责检查背后的技术支撑没问题就可以正式判断 stc-01、stc-02 通过了。」→ 登记为 `MAB-STC-01-02-GATE-PASS-01`。
+- **导航裁决落地：** 桌面主导航维持四项（首页/探索/创作/观看）＋管理员登录后追加「运营管理 Admin」，**不新增「我的」**。核对 `apps/web/app/components/GlobalNav.tsx`（`NAV_ITEMS` 四项 + 282 行管理员追加）与 B3 §11.2「Admin 仅对获授权身份显示」一致，施工图与体验合同无需改动；仅在本回执与索引登记该裁决。
+- **技术核验（本轮实际执行，本轮新增证据）：**
+  - `pnpm --filter @mohen/web typecheck` PASS；`pnpm --filter @mohen/web build` PASS。
+  - `pnpm test:unit`：993 过 / 2 败，均为 `tests/unit/mab-m5-formal-chain-wiring.test.ts` 第 2/3 项（本地 `.env.local` 隔离环回库 formal 链数据依赖，自 2348 行起长期登记；CI 无 `.env.local` 时全 SKIP），非回归。
+  - 全量 E2E（本地生产构建 `next start` 承载，单 worker）：`stc01-demo-mohen`(5)＋`stc01-global-shell`(16)＋`stc02-c01-home-exp-journey`(5)＋`stc02-exp-origin-context`(4)＋`stc02-exp-session-owner-only`(2)＋`stc02-explore-spatial-evidence`(1)＋`stc02-home-discovery`(7) = **40/40 PASS**。
+  - 守卫：`guard:auth`（routes=122 public=23 protected=99、missing_route_auth=0、auth_only_no_owner=0）、`guard:gate-enforcement`、`guard:runtime-boundary`、`guard:cross-layer-write`、`guard:registry`(jobs=6)、`guard:k3-traceability`(apis=85/actions=152/modules=62/screens=5)、`guard:isolated-db-fixtures`(migrations=114)、`guard:physical-model` —— 全 OK。
+  - 后端读码核验：`apps/web/lib/ownership.ts` 的 `isOwnedBy` 以 `owner_user_id = :'uid'` 参数化且表/列名仅取自常量映射；`api/explore/spatial/route.ts` 先 `getSession()` 未登录 401，再以 `signDatabaseSessionToken(session)` 走 RLS 会话读；`packages/data-access/src/index.mjs` 的 pg 驱动走 `renderSqlToPg` `$n` 参数化、psql 驱动走 `renderSql` `E''` 转义（`\` 与 `'` 双写）→ **无字符串拼接注入面**。
+  - 宿主诚实性：`MohenHost.tsx`/`host-context.tsx` Live 不请求 `/api/mohen/*`、无 Runtime 授权时不呈现 RUNNING/COMPLETED；演示 `receipt` 仅由 `receiptFromSnapshot(taskSnapshot)` 生成且 UI 标注「（模拟）」。
+  - 部署产物等价：`vercel curl` 读回 `/explore` 200 与两枚 CSS 产物（`dfe5b3e5474ba375.css`、`d4fa1bfbf10e5670.css`），与本地同源构建同名文件 `cmp` **完全相同**，HTML 引用同名资产（`DEPLOY_ARTIFACT_IDENTICAL`）。部署受 Vercel Authentication 保护且项目无 `VERCEL_AUTOMATION_BYPASS_SECRET`，**执行方脚本化浏览器矩阵仍 NOT_RUN**；部署侧真实浏览器证据由 Owner 本人登录态体验构成。
+  - CI：`ci` run `47649914769` @ `42fa39d1` SUCCESS；run `47650421093` @ `eeaecad6` SUCCESS。
+- **判定结论：** STC-01 `PASS_WITH_LIVE_HOLDS`（报告 §16）、STC-02 `PASS_WITH_LIVE_HOLDS`（报告 §14），两者达到 PLAN §7.2 成熟准出。**不撤销**两份报告 V1.0 的 FAIL 历史基线；**不解除** Live Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18 等专业 HOLD；**不构成 STC-03 启动授权**。
+- **本轮文档变更：** STC-01 报告头部内容版本 V1.2＋§16；STC-02 报告头部内容版本 V1.2＋§14；PLAN V1.64→V1.65（§7.2 准入条件 2—3 与成熟准出门当前状态）；CURRENT（§1 新增本裁决、状态表 Stage C 行、§5 唯一断点）；AGENTS 顶部状态；AUTHORITY_INDEX §28；本回执。
+- **未执行：** 未 promote 生产别名、未改 Vercel 配置、未动生产 DB/Schema/RLS/GRANT/Storage、未接 Live Runtime、未启动 STC-03/04/05、未改写陈旧 E2E 规格。
+- **仍 NOT_RUN：** 执行方脚本化部署浏览器矩阵（1440/1280/1024/768/390/320）、物理真机、真实屏幕阅读器；生产只读 RLS 现状本轮未重新核验（需生产只读连接）。

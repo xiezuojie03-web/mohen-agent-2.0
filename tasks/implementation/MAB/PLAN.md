@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.64
+版本：V1.65
+
+本版更新（V1.65 / 2026-12-06，`MAB-STC-01-02-GATE-PASS-01`）：Owner于2026-12-06以本人登录态体验部署`42fa39d1`并认可HOME/EXP/底座，同时裁决桌面导航维持现四项并在管理员登录后出现「管理」标签、不新增「我的」；依Owner「检查背后技术支撑没问题即可正式判断stc-01、stc-02通过」的委托，执行方完成技术核验并出具准出判定：STC-01为`PASS_WITH_LIVE_HOLDS`（STC-01报告§16），STC-02为`PASS_WITH_LIVE_HOLDS`（STC-02报告§14），两者成熟准出达成。核验证据：typecheck/生产构建PASS、`test:unit`993过2败（既有本地隔离库依赖）、STC-01/STC-02全量E2E 40/40 PASS、八个守卫全OK、部署资产与本地同源构建逐字节一致、CI `ci` run 47649914769与47650421093均SUCCESS。本版仅同步§7.2准入条件2—3与成熟准出门的当前状态：**不撤销**任何历史FAIL总判定，**不解除**Live Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18等专业HOLD，**不构成**STC-03启动授权（冻结门中"STC-01/STC-02成熟"条件已满足，但启动仍须Owner明确批次启动指令），也不改变40项Mapping、批次顺序或STC-04/05依赖。
 
 本版更新（V1.64 / 2026-12-06）：依据Owner明确的当前执行顺序，增设STC-03 Owner执行冻结门：STC-01须完成当前设计基线独立复验、授权范围内工程与部署验证、遗留缺陷分级及Owner体验签收，达到成熟准出；STC-02须在STC-01成熟后完成同等设计—工程整改闭环并达到成熟准出；两者均成熟后方可启动STC-03。该门是Owner当前执行顺序，不改变40项Mapping主责、既有技术依赖或专业授权门，不将STC-04/05自动并入串行顺序，不解除Live Runtime/DB/RLS/GRANT/Storage等HOLD，也不构成任何新代码施工授权。
 
@@ -690,12 +692,14 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 **阶段C重新准入条件：**
 1. 阶段B专项文档修订任务完成，B3 V1.12、阶段B总报告V1.2、PLAN V1.64均已进入main。
-2. Stage C总体重新授权已由Owner 2026-12-05以MAB-STAGE-C-AUTH-02正式下达；各建设批次仍须按Owner批次启动要求取得明确授权。当前STC-00、STC-01已PASS_WITH_LIVE_HOLDS；STC-02按报告§8问题清单的4项P1、3项P2已在Owner 2026-12-06授权的连续自主施工（MAB-STC-02-EXECUTE-01，提交`7675c9c3`）中完成整改，取得`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋CI证据，并另修复HYD-01/MOB-01/CFG-01；独立验收报告V1.0的FAIL总判定不撤销，报告已追加§12（内容版本V1.1）。部署浏览器矩阵、正式唯一验收地址与Owner体验签收仍NOT_RUN，状态为RECTIFIED / LOCAL_BROWSER_VERIFIED / OWNER_UX_SIGNOFF_PENDING。Owner于2026-12-06进一步明确：STC-03须等待STC-01与STC-02均达到成熟准出后方可启动；仅完成STC-02本地效果验收不足以解除该冻结门。
-3. STC-00已于2026-12-05重新准入PASS（STC-00_PASS_WITH_LIVE_HOLDS）。STC-01原工程批次PASS_WITH_LIVE_HOLDS仅对B3 V1.5/PLAN V1.55冻结范围有效；当前PDW/R4设计基线独立审查原判FAIL且尚待正式独立复验结论更新。第二批E-01—E-08整改与本地六工作面×两视口真实浏览器验证已完成（LOCAL_BROWSER_VERIFIED）；指定Preview已完成部署内容读回，但部署浏览器矩阵与Owner体验签收仍待完成。MAB-STC-02-EXECUTE-01已对E-01—E-08在提交`7675c9c3`上复验并确认仍成立（`stc01-global-shell`21项本机Chromium通过），另修复HYD-01水合与MOB-01窄屏重叠；报告已追加§15复验记录，§0判定不改写。STC-02独立产品体验验收报告V1.0判定FAIL（4项P1、3项P2）为历史基线，整改与复验见其上一条；`fb2f7a69`部署的骨架查看Preview不含本批代码，未被Owner指定为正式唯一验收地址。STC-03保持冻结，直到STC-01和STC-02均达到本计划定义的成熟准出条件。
+2. Stage C总体重新授权已由Owner 2026-12-05以MAB-STAGE-C-AUTH-02正式下达；各建设批次仍须按Owner批次启动要求取得明确授权。**当前状态（2026-12-06 V1.65）：STC-00、STC-01、STC-02均为PASS_WITH_LIVE_HOLDS。**STC-01经`MAB-STC-01-02-GATE-PASS-01`判定准出（报告§16）：D-01—D-03已落实、E-01—E-08复验成立、本轮另修复2项真实缺陷、部署资产与本地同源构建逐字节一致、Owner以真实浏览器签收；STC-02经同一判定准出（报告§14）：§8的4项P1/3项P2于`7675c9c3`关闭（报告§12）、EXP沉浸式单舞台版式差距于`42fa39d1`关闭（报告§13）、全量E2E 40/40与Owner真实浏览器签收。两份报告的V1.0 FAIL总判定均作为历史基线保留、不撤销；执行方脚本化部署浏览器矩阵、物理真机与真实屏幕阅读器仍NOT_RUN（部署受Vercel Authentication保护、无自动化旁路密钥），不得据此宣称自动化矩阵通过。Live Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18继续HOLD。STC-03的冻结门中「STC-01与STC-02均成熟」条件已满足，但启动仍须Owner明确批次启动指令，本版不构成启动授权。
+3. STC-00已于2026-12-05重新准入PASS（STC-00_PASS_WITH_LIVE_HOLDS）。STC-01原工程批次PASS_WITH_LIVE_HOLDS仅对B3 V1.5/PLAN V1.55冻结范围有效；2026-12-06在`MAB-STC-01-02-GATE-PASS-01`下按其报告§16重新判定为PASS_WITH_LIVE_HOLDS（覆盖当前HEAD/当前部署版本），该判定取代此前「独立审查原判FAIL且尚待复验」的中间状态作为当前结论，但V1.0 FAIL仍为历史基线、不撤销。STC-02独立产品体验验收报告V1.0判定FAIL（4项P1、3项P2）同为历史基线，整改闭环与准出判定见其§12—§14。两份报告§16/§14均已显式登记：执行方脚本化部署浏览器矩阵、物理真机与真实屏幕阅读器NOT_RUN，仅以Owner真实浏览器体验＋部署资产等价为部署侧证据。STC-03冻结门保持不变；其「STC-01和STC-02均成熟」条件已满足，但启动仍须Owner明确指令。
 4. Demo/UI施工与Live服务施工必须分开记录；Demo通过不得替代Live数据、权限、Runtime和生产验收。
 5. 所有Live HOLD必须有明确依赖、责任、解除证据和禁止动作；不得由本地开发平台自行解释或解除。
 
 **Owner当前执行顺序与成熟准出门（2026-12-06）：**
+
+**当前门状态（2026-12-06 V1.65）：** STC-01与STC-02均已按下列成熟条件判定PASS_WITH_LIVE_HOLDS（见两份报告§16/§14）；执行方脚本化部署浏览器矩阵/真机/读屏仍NOT_RUN，Live专业HOLD未解除。**STC-03仍未启动，等待Owner明确批次启动指令。**
 
 - **STC-01成熟：** D-01—D-03设计裁决已落实；E-01—E-08工程整改有本地真实浏览器证据；仍须完成当前HEAD/当前部署版本的独立设计—代码—施工图复验，确认无未解决P1/P2设计或工程缺陷；完成部署版本浏览器验证及Owner真实体验签收。Live Runtime、数据库/RLS/GRANT等超出本批授权的专业HOLD必须继续显式登记，不得伪装关闭，也不单独阻断已授权UI/Demo范围成熟准出。
 - **STC-02成熟：** 必须在STC-01成熟后执行；对HOME/EXP按最终R4与B3 V1.12进行独立设计—代码—施工图复验，修复已确认P1/P2差距，完成本地与部署浏览器验证及Owner真实体验签收；Live/H-13/H-18等专业HOLD按原合同独立保留。

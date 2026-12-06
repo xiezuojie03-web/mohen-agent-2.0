@@ -1,13 +1,14 @@
 # 墨痕 2.0｜STC-01｜全局底座设计基线符合性专项审查报告
 
 - **报告版本：** V1.0
-- **内容版本：** V1.1（2026-12-06 执行方追加 §15 整改复验记录；V1.0 审查判定与 §0—§14 证据原样保留，不撤销）
+- **内容版本：** V1.2（2026-12-06 执行方追加 §15 整改复验记录、§16 准出判定；V1.0 审查判定与 §0—§14 证据原样保留，不撤销）
 - **任务编号：** MAB-STC-01-DESIGN-AUDIT-01
 - **审查日期：** 2026-12-06（UTC+8）
 - **仓库/分支：** xiezuojie03-web/mohen-agent-2.0 / main
 - **审查基线HEAD：** 880da1598677b0a6acd2540c595bffa44809605f
-- **当前施工计划/施工图：** PLAN V1.62 / B3 V1.11
+- **当前施工计划/施工图：** PLAN V1.65 / B3 V1.13
 - **独立审查总判定：** **FAIL**
+- **当前状态判定（2026-12-06 §16，Owner 委托技术核验后出具）：** **`PASS_WITH_LIVE_HOLDS`**。上方 V1.0 FAIL 为历史基线且不撤销；STC-01 当前是否达到成熟准出，以 §16 为准（仅限 STC-01 授权范围；Live Runtime/DB/RLS/GRANT/Storage 等专业 HOLD 继续显式登记）。
 - **本次生产代码变更：** 无。仅交付审查报告及治理状态同步；未修改应用代码、测试、数据库、API、权限、Runtime、Vercel配置或部署。
 - **Owner设计裁决：** D-01/D-02/D-03已于2026-12-06由Owner正式裁决，记录见§14；原审查发现、证据和FAIL总判定保留。
 
@@ -454,3 +455,56 @@ Owner 于 2026-12-06 授权“连续自主施工”（STC-01 全局底座最终�
 - 本批已消除 §9 中可由**代码 + 本机真实浏览器**判定的偏差，并新增两项底座级修复（HYD-01、MOB-01）。
 - 但这**不等于**本报告 §0 的 FAIL 判定被撤销：该判定属独立审查结论，须由独立复验或 Owner 裁决更新。
 - CI 通过（提交 `7675c9c3`，`build` 工作流 run `47622133281` SUCCESS）只证明构建与自动检查成立，不构成设计基线符合性或产品体验通过。
+
+## 16. 准出判定（内容版本 V1.2 · 2026-12-06）
+
+### 16.1 判定触发与授权
+
+| 项 | 内容 |
+|---|---|
+| Owner 指令（2026-12-06） | 「前端 home、exp 及底座，我认可了，你负责检查背后的技术支撑没问题就可以正式判断 stc-01、stc-02 通过了。」 |
+| Owner 体验签收事实 | Owner 于 2026-12-06 以本人登录态打开 `https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app`，对 HOME、EXP 与全局底座表示认可；同次并对桌面导航形态作出裁决（保留现四项 + 管理员登录后出现「管理」标签，不新增「我的」） |
+| 判定主体与边界 | 依 Owner 委托，由执行方在完成技术核验后出具准出判定；判定只覆盖 STC-01 授权范围（授权 UI/Demo 体验底座），**不覆盖** Live Runtime / 生产 DB / RLS / GRANT / Storage / 真实身份持久化等专业 HOLD |
+| 判定对象 | 代码 `42fa39d1`（部署源）＋文档 HEAD `eeaecad6`（唯一分支 main） |
+
+### 16.2 与 PLAN §7.2「STC-01 成熟」逐条对照
+
+| PLAN 成熟条件 | 本轮证据 | 状态 |
+|---|---|---|
+| D-01—D-03 设计裁决已落实 | 桌面 56px 壳 / 30px 单行页脚 / 移动五入口与固定底栏 / 墨痕宿主 D-03 定位与尺寸；`stc01-global-shell` 断言通过 | **满足** |
+| E-01—E-08 工程整改有本地真实浏览器证据 | `stc01-global-shell` 16 项 + `stc01-demo-mohen` 5 项在本地生产构建（`next start`）上全过 | **满足** |
+| 当前 HEAD 的独立设计—代码—施工图复验，无未解决 P1/P2 设计或工程缺陷 | 本轮复验发现并修复 2 项真实缺陷（§16.3），其后再无 P1/P2 缺陷登记；§9 原列偏差已在 §15 关闭 | **满足（本轮新增 2 项已修复）** |
+| 部署版本浏览器验证 | 部署产物与本地同源构建逐字节一致（`/_next/static/css/dfe5b3e5474ba375.css` 与 `/_next/static/css/d4fa1bfbf10e5670.css` 两文件 `cmp` 完全相同，HTML 引用同名资产）；Owner 本人已在**该部署**上用真实浏览器完成体验并认可。执行方脚本化浏览器矩阵仍因 Deployment Protection **NOT_RUN** | **满足（Owner 真实浏览器为准）／执行方矩阵 NOT_RUN** |
+| Owner 真实体验签收 | 2026-12-06 Owner 明确认可 HOME / EXP / 底座 | **满足** |
+| Live 专业 HOLD 显式登记、不伪装关闭 | 见 §16.5 台账；未解除任何 Live HOLD | **满足** |
+
+### 16.3 本轮（§16）技术核验实测
+
+| 检查 | 命令/方式 | 结果 |
+|---|---|---|
+| 类型检查 | `pnpm --filter @mohen/web typecheck` | PASS |
+| 生产构建 | `pnpm --filter @mohen/web build` | PASS |
+| 全量单元测试 | `pnpm test:unit` | 993 过 / 2 败（均为 `tests/unit/mab-m5-formal-chain-wiring.test.ts` 第 2/3 项：本地 `.env.local` 隔离环回库 formal 链数据依赖；progress.md 2348 行起长期登记，CI 无 `.env.local` 时全 SKIP，非本批回归） |
+| STC-01/STC-02 E2E（本地真实 Chromium，单 worker，生产构建承载） | `stc01-demo-mohen`(5) + `stc01-global-shell`(16) + `stc02-c01-home-exp-journey`(5) + `stc02-exp-origin-context`(4) + `stc02-exp-session-owner-only`(2) + `stc02-explore-spatial-evidence`(1) + `stc02-home-discovery`(7) | **40/40 PASS** |
+| 鉴权矩阵 | `pnpm guard:auth` | routes=122 public=23 protected=99，`missing_route_auth=0`，`auth_only_no_owner=0` |
+| Gate / Runtime 边界 / 跨层写入 | `guard:gate-enforcement`、`guard:runtime-boundary`、`guard:cross-layer-write` | 全 OK |
+| 注册表 / K3 可追溯 / 隔离夹具 / 物理模型 | `guard:registry`(jobs=6)、`guard:k3-traceability`(apis=85/actions=152/modules=62/screens=5)、`guard:isolated-db-fixtures`(migrations=114)、`guard:physical-model` | 全 OK |
+| 后端数据访问安全 | 读码核验 `packages/data-access/src/index.mjs`：pg 驱动走 `renderSqlToPg` 的 `$n` 参数化；psql 驱动走 `renderSql` 的 `E''` 字面量转义（反斜杠与单引号双写）；`lib/ownership.ts` 的表名/列名只来自常量映射，不接受外部输入 | **无拼接注入面** |
+| 全局宿主诚实性 | 读码核验 `MohenHost.tsx` / `host-context.tsx`：Live 不请求 `/api/mohen/*`，无 Runtime 授权时不呈现 RUNNING/COMPLETED；`receipt` 仅由 `receiptFromSnapshot(taskSnapshot)` 在演示态生成且 UI 标注「（模拟）」 | **无伪造运行态** |
+| 部署产物一致性 | `vercel curl` 读回 `/explore`(200) 与两枚 CSS 产物，与本地构建同名文件 `cmp` 完全一致 | **`DEPLOY_ARTIFACT_IDENTICAL`** |
+| CI | `ci` run `47649914769` @ `42fa39d1`；run `47650421093` @ `eeaecad6` | 均 **SUCCESS** |
+
+### 16.4 判定结论
+
+**STC-01｜全局体验底座、唯一 MoHen Host 与 Demo 运行底座：`PASS_WITH_LIVE_HOLDS`（成熟准出达成）**，依据为 Owner 2026-12-06 真实浏览器体验签收 + 执行方本轮技术核验（§16.3）。该判定**不撤销** §0 的 V1.0 FAIL 历史基线，也不构成对 Live 数据面、Runtime 或后续批次的授权。
+
+### 16.5 继续 HOLD / 未闭合（不得由本判定替代）
+
+| 项 | 状态 |
+|---|---|
+| Live Agent Runtime / TaskReceipt / ExecutionReceipt / Checkpoint（E-04/P1-02） | **HOLD**；Host 仅 QUIET + 诚实 HOLD 表达 |
+| 生产 DB / Schema / Migration / RLS / GRANT / Storage | **HOLD**；登记事实：10 张业务表 RLS 未启用、`public.explore_sessions`/`public.watch_sessions` 已启 RLS 但无行策略、`watch_sessions` 缺 Owner/Revision、Personal/Identity Schema 未成形、20 个 mutable `search_path` 函数与 12 组重复宽松策略告警（本轮**未重新核验**，需生产只读连接） |
+| STC-01 之外的批次（STC-03/04/05） | 未启动；STC-03 的"STC-01/STC-02 成熟"冻结条件已满足，但启动仍须 Owner 明确批次启动指令 |
+| 执行方脚本化部署浏览器矩阵（1440/1280/1024/768/390/320） | **NOT_RUN**（Deployment Protection，无自动化旁路密钥）；由 Owner 真实浏览器体验替代，不据此宣称自动化矩阵通过 |
+| 物理真机、真实屏幕阅读器 | **NOT_RUN** |
+| 陈旧 E2E 规格（`stc03-*`、`stc04-personal-space` C-06、`stc05-watch-gallery` C-06/C-02、`stc06-integration-journeys` J7、`five-pages-ui-acceptance`） | 仍断言已被替换结构，属既有红灯，未越权改写；不在 STC-01/STC-02 证据集内 |

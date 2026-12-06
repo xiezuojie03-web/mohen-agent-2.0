@@ -441,3 +441,15 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | 来源 | 读取范围 | 用途 |
 |---|---|---|
 | PDW-06 R4 原型 `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | `#expWorkspace` 沉浸式结构：全幅舞台、右上圆形/胶囊工具、左下 `exp-world-caption`、底部胶囊 dock、按需证据层 | EXP 屏幕级布局/交互基线的唯一依据（`MAB-PDW-RETRANSLATION-01` 授权范围内） |
+
+## 28. 2026-12-06｜STC-01/STC-02 体验签收与准出判定（MAB-STC-01-02-GATE-PASS-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-01-02-GATE-PASS-01 | Owner 2026-12-06 以本人登录态体验部署 `https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app`（源 `42fa39d1`），明确「前端 home、exp 及底座，我认可了」，并委托执行方检查背后技术支撑后正式判断 STC-01、STC-02 通过。执行方完成核验（typecheck/生产构建 PASS、`test:unit` 993过/2败为既有本地隔离库依赖、STC-01/STC-02 全量 E2E 40/40 PASS、八个守卫全 OK、后端鉴权与 SQL 参数化读码核验、宿主无伪造运行态、部署资产与本地同源构建逐字节一致、CI run `47649914769`/`47650421093` SUCCESS）后出具判定：**STC-01 `PASS_WITH_LIVE_HOLDS`（报告 §16）、STC-02 `PASS_WITH_LIVE_HOLDS`（报告 §14）**，两者成熟准出达成。**不撤销**两份报告 V1.0 的 FAIL 历史基线；**不解除** Live Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18 等专业 HOLD；执行方脚本化部署浏览器矩阵、物理真机与真实屏幕阅读器仍 NOT_RUN；**不构成 STC-03 启动授权**（其冻结门的「STC-01/STC-02成熟」条件已满足，启动仍须 Owner 明确批次启动指令）。同次 Owner 裁决桌面主导航维持现四项 + 管理员登录后出现「管理」标签，不新增「我的」；该裁决与 B3 §11.2 现有口径一致，不改变 40 项 Mapping、批次顺序或 STC-04/05 依赖。 | Owner 2026-12-06 当前对话指令；`tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md` §16；`tasks/results/MAB/STC-02_施工成果产品体验独立验收报告_V1.0.md` §14；PLAN V1.65 §7.2；`CURRENT.md` §1/§5；`tasks/implementation/MAB/progress.md` 对应回执 | STC-01/STC-02 关闭与准出记录；STC-03 启动判断（仍须 Owner 指令）；后续批次的准出证据格式参照 |
+
+| 来源 | 读取范围 | 用途 |
+|---|---|---|
+| `tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md` | §16（准出判定、PLAN §7.2 逐条对照、技术核验实测、HOLD 台账） | STC-01 当前状态与证据依据 |
+| `tasks/results/MAB/STC-02_施工成果产品体验独立验收报告_V1.0.md` | §14（准出判定、逐条对照、后端核验、HOLD 台账） | STC-02 当前状态与证据依据 |
+| Vercel 部署 `https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app` | target=preview、READY、源 `42fa39d1`、未 promote；`vercel curl` 读回 `/explore` 200 与两枚 CSS 产物（与本地构建 `cmp` 完全一致）；部署受 Vercel Authentication 保护 | Owner 真实浏览器签收的地址与部署侧证据 |
