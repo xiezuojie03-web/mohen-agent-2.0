@@ -364,3 +364,19 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | MAB-STC-V22-01 | 当前PLAN V1.62；仅同步B3 V1.11和STC-05施工图状态/读取路线；不改40项Mapping、STC责任、依赖和授权门。 | PLAN V1.62 Blob 1eebb52bbf6c8d3ff362ce9fed1e2d5ba5cd3686 | 当前阶段C施工组织 |
 | MAB-STC-05-BLUEPRINT-01-R2 | STC-05施工图PASS_WITH_HOLDS；生产代码NOT_STARTED；产品体验验收NOT_STARTED。C-02仍依赖STC-02 HOME正式体验验收，不能因有骨架Preview而解除。 | B3 V1.11 §11.8.1—§11.8.8/§11.9.1—§11.9.2；PLAN V1.62 §7.2 | STC-05后续另行授权施工 |
 
+
+
+## 21. 2026-12-06｜STC-01全局底座设计基线独立审查（MAB-STC-01-DESIGN-AUDIT-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-01-DESIGN-AUDIT-01 | 按Owner授权，以PDW-00—PDW-06最终签收成果及PDW-06 R4屏幕级基线，对当前main/B3 V1.11进行独立审查；总判定FAIL。原STC-01工程批次PASS_WITH_LIVE_HOLDS仅保留为B3 V1.5/PLAN V1.55冻结范围的历史结论，不被本报告撤销，也不得替代当前设计基线符合性验收。 | 审查HEAD 880da1598677b0a6acd2540c595bffa44809605f；PLAN V1.62；B3 V1.11 Blob a9bf1e49741b663f66ec1a8f91d01ceca5c116a6；PDW-00 V0.9 Blob 07b72d3ec958c2b569450212c8c51a65f88c142d；PDW-06 R4 Blob 0102249b419409ee6696347db81ce9527b0e9435 | Owner裁决D-01移动导航数量、D-02Footer形态、D-03墨痕入口定位；另行授权STC-01定点整改与浏览器复验 |
+| MAB-STC-01-DESIGN-AUDIT-02 | 明确工程发现：Header深色/64px与R4最终父壳偏离；Footer结构与链接不完整；Live Host暴露内部技术状态且缺输入；Studio保留局部第二消息线程；member显示“访客”；Admin固定入口侵入Header。 | 报告tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md；报告提交cab31bacdf16888678485ef351e7af811651d47f | 按报告分批整改；本记录不构成施工授权 |
+| MAB-STC-01-DESIGN-AUDIT-03 | 浏览器真实页面验证NOT_RUN；当前Preview READY但未被Owner指定为正式验收地址；CI #2806 success仅含Playwright规格解析，不含浏览器运行。 | Preview fb2f7a69；CI Run #2806 / 47593671061 | 后续必须取得真实浏览器/截图证据；不得把CI或静态代码写成视觉PASS |
+
+**状态边界：**
+- 不修改PDW签收成果、B3、PLAN或应用代码。
+- 不修改数据库、Schema、RLS、GRANT、Storage、API、Agent Runtime、Vercel配置或部署。
+- STC-02独立产品体验验收仍FAIL；本次共享底座问题影响STC-02签收。
+- STC-03继续暂缓；本任务不改变阶段C批次顺序或授权门。
+- 目录归属未改变，OWNERSHIP_MAP不更新；PLAN施工顺序/授权门未改变，PLAN不更新。
