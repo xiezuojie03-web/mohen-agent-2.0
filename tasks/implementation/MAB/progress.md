@@ -3092,3 +3092,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **修订内容：** B3头部同步PLAN V1.63与STC-01 `LOCAL_BROWSER_VERIFIED`状态；在B3 §3.1明确早期Mapping正文中的“当前工程事实/未运行”属于历史快照，当前事实以§11.2、CURRENT与对应回执为准；AGENTS同步B3 V1.12/PLAN V1.63及D-01—D-03已裁决、第二批本地浏览器复验完成的状态。
 - **未改变：** 不撤销`MAB-STC-01-DESIGN-AUDIT-01`原始FAIL；不把本地浏览器验证写成部署浏览器PASS或Owner签收；不解除Live Runtime/H-07/H-11 HOLD；不授权STC-02复验或STC-03启动。
 - **下游效力：** 仅消除权威入口和施工图内的版本/状态歧义，STC-01最终结论仍须依据正式独立复验与Owner签收更新。
+
+## 2026-12-06｜Owner明确STC-01→STC-02→STC-03执行冻结门
+
+- **变更性质：** 依据Owner本轮明确指令，更新唯一施工计划与状态/权威导航；不修改应用代码、测试、数据库、权限、Runtime、CI配置或部署。
+- **决策：** STC-01先达到成熟准出；随后STC-02完成同等设计—工程整改、独立复验与Owner签收并达到成熟准出；只有两者均成熟且Owner另行明确授权后，STC-03方可启动。
+- **成熟口径：** 当前基线独立复验PASS；授权范围内设计/工程P1、P2缺陷清零；部署版本浏览器验证和Owner真实体验签收完成。Live Runtime、DB/RLS/GRANT/Storage等未获授权的专业HOLD继续独立登记，不得伪装关闭，也不单独阻断已授权UI/Demo范围成熟准出。
+- **计划修订：** PLAN V1.64 §7.2新增Owner执行冻结门；技术Mapping与跨面连接依赖不变。STC-04/STC-05不因本指令自动提前或并入串行链，仍按既有Owner授权及依赖门管理。
+- **同步文件：** PLAN.md、AGENTS.md、CURRENT.md、AUTHORITY_INDEX.md、B3唯一施工图头部；本次无生产代码变更。
