@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.65
+版本：V1.66
+
+本版更新（V1.66 / 2026-12-06，`MAB-STC-03-AUTH-01` / `MAB-STC-03-EXECUTE-01`）：Owner正式授权启动STC-03（Studio/Admin），冻结门`MAB-STC-03-OWNER-SEQUENCE-GATE-01`的启动条件已满足（STC-01/STC-02均PASS_WITH_LIVE_HOLDS且Owner已完成真实浏览器签收）。本版只在§7.2 STC-03下增补第11条授权与首轮施工记录，并按B3 §11.5.10/§11.6.12内部顺序完成Studio三栏主体→R4单一中心舞台＋五阶段可操作旅程＋项目资料抽屉、Admin四队列真实来源/进入条件/动作边界＋任务详情/决策面板/审计时间线。证据层为`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋单测＋规格更新：STC-03规格11/11 PASS、STC-01/STC-02回归39/39 PASS；部署验证、物理真机与真实屏幕阅读器仍NOT_RUN。本版**不**解除Live Runtime/DB/RLS/GRANT/Storage与H-12/H-13/H-18等专业HOLD，**不**授权STC-04/STC-05，**不**改变40项Mapping、批次顺序或既有FAIL历史基线。
 
 本版更新（V1.65 / 2026-12-06，`MAB-STC-01-02-GATE-PASS-01`）：Owner于2026-12-06以本人登录态体验部署`42fa39d1`并认可HOME/EXP/底座，同时裁决桌面导航维持现四项并在管理员登录后出现「管理」标签、不新增「我的」；依Owner「检查背后技术支撑没问题即可正式判断stc-01、stc-02通过」的委托，执行方完成技术核验并出具准出判定：STC-01为`PASS_WITH_LIVE_HOLDS`（STC-01报告§16），STC-02为`PASS_WITH_LIVE_HOLDS`（STC-02报告§14），两者成熟准出达成。核验证据：typecheck/生产构建PASS、`test:unit`993过2败（既有本地隔离库依赖）、STC-01/STC-02全量E2E 40/40 PASS、八个守卫全OK、部署资产与本地同源构建逐字节一致、CI `ci` run 47649914769与47650421093均SUCCESS。本版仅同步§7.2准入条件2—3与成熟准出门的当前状态：**不撤销**任何历史FAIL总判定，**不解除**Live Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18等专业HOLD，**不构成**STC-03启动授权（冻结门中"STC-01/STC-02成熟"条件已满足，但启动仍须Owner明确批次启动指令），也不改变40项Mapping、批次顺序或STC-04/05依赖。
 
@@ -795,6 +797,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 8. **回归/证据：** M5既有资产无损；CAS/幂等/回执/资格/权限/审计/负向访问测试；Studio五阶段和Admin队列浏览器/视口测试；C-04源端可提供精确Revision和决策引用。
 9. **禁止事项：** 不沿用旧三栏主体；不创建平行生产真源；不以静态队列冒充Live；不绕过Gate/权利/Owner/Project作用域。
 10. **准出条件：** Studio/Admin本批次Mapping、Demo完整体验、Live已获准服务及权限测试分别达标；C-04目标端WATCH接线由STC-05完成。
+11. **批次授权与首轮施工（`MAB-STC-03-AUTH-01` / `MAB-STC-03-EXECUTE-01`，2026-12-06）：** Owner正式授权启动本批次，`MAB-STC-03-OWNER-SEQUENCE-GATE-01` 的启动条件已满足。首轮按B3 §11.5.10 与 §11.6.12 的内部顺序施工：①Studio 由旧「对话/研究资料/创作生产」三栏主体改为 R4 单一中心舞台（`role=tabpanel`）＋五阶段可操作旅程（`role=tab`）＋按需项目资料抽屉，五阶段内容按 §11.5.3 分场（委托/研究/认识/创作/交付），U0—U4 状态与 D00—D05、G0—G5 仍互不代替，切换阶段不构成任何确认（STC03-S01/S07/S09）；②Admin 四队列补齐 §11.6.2 的真实数据来源、进入条件、动作边界与诚实状态（已接通/部分接通/未接入HOLD），并在选中治理任务后显示对象身份、精确 Revision、权限依据、expectedVersion、决策面板与审计时间线，理由未持久化如实标注（STC03-A01/A02/A10）。证据层为本地真实浏览器 E2E（`stc03-*` 11/11 PASS；`stc01-global-shell`＋`stc01-demo-mohen`＋`stc02-*` 39/39 PASS，`next start` 生产构建承载）、typecheck、生产构建与单测；部署验证、物理真机与真实屏幕阅读器仍 NOT_RUN，不得据此宣称 Demo/Live 全旅程或产品体验通过。本项**不**授权 Live Runtime 接线、数据库/Schema/RLS/GRANT/Storage 变更、Vercel 配置或部署，**不**授权 STC-04/STC-05。
 
 #### STC-04｜Personal Space个人体验与私有数据服务
 

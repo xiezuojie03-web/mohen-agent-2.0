@@ -31,41 +31,85 @@ export const LEGACY_ADMIN_ENTRIES = [
   "系统设置",
 ] as const;
 
+export type QueueState = "live" | "partial" | "not_connected";
+
 export interface GovernanceQueue {
   key: string;
   label: string;
+  /** 旧字段：是否存在已接通的 Live 读取路径。 */
   live: boolean;
+  /** B3 §11.6.2：四队列的真实状态，与 live 分开表达（部分接通不等于接通）。 */
+  state: QueueState;
+  /** B3 §11.6.2「真实数据来源」：可追溯的原始表；不复制决定真源。 */
+  sourceTables: string[];
+  /** 任务进入该队列的业务条件。 */
+  entryCondition: string;
+  /** 该队列允许的动作边界。 */
+  actionBoundary: string;
   holdId?: string;
   note: string;
 }
+
+export const QUEUE_STATE_LABELS: Record<QueueState, string> = {
+  live: "已接通",
+  partial: "部分接通",
+  not_connected: "未接入HOLD",
+};
 
 export const GOVERNANCE_QUEUES: GovernanceQueue[] = [
   {
     key: "agent",
     label: "Agent自动处理队列",
     live: false,
+    state: "not_connected",
+    sourceTables: [
+      "control.production_runs",
+      "public.research_tasks",
+      "studio.delegations",
+      "studio.execution_controls",
+      "studio.execution_control_events",
+    ],
+    entryCondition: "存在可由既有确定性自动流程继续处理的活动任务。",
+    actionBoundary: "Agent 只执行已授权白名单；阻塞、超时、失败必须转风险或等待 Owner，不能自动作产品决定。",
     holdId: "H-13",
-    note: "Agent 自动治理任务服务尚未接入（H-13/HOLD）；未创建任何治理真源。",
+    note: "Agent 自动治理任务投影服务尚未接入（H-13/HOLD）；未创建任何治理真源。",
   },
   {
     key: "owner",
     label: "Owner待决策队列",
     live: false,
+    state: "not_connected",
+    sourceTables: ["control.owner_reviews", "control.work_publication_decisions"],
+    entryCondition: "记录中明确要求 Owner 作出产品/治理责任决定。",
+    actionBoundary: "Owner 确认/拒绝/退回；不能代替 Reviewer 或 Gate 签发资格。",
     holdId: "H-13",
-    note: "Owner 决策队列服务尚未接入（H-13/HOLD）；Owner 终签不以其它身份代替。",
+    note: "Owner 决策队列投影服务尚未接入（H-13/HOLD）；源表 control.owner_reviews 当前为 0 行，已知为空而非未接入时须如实显示为空。",
   },
   {
     key: "independent",
     label: "独立审核/专业Gate等待队列",
     live: true,
+    state: "partial",
+    sourceTables: [
+      "control.gate_candidates",
+      "control.gate_reviewer_bindings",
+      "control.gate_audits",
+      "control.qualification_current",
+    ],
+    entryCondition: "需要独立 Reviewer 或专业 Gate 主体签核。",
+    actionBoundary: "Reviewer/Gate 按各自权限签发；Operator/Owner/Agent 不得代签。",
     note: "独立审核者签核队列已接入；专业 Gate 独立签发闭环仍未接入（H-01/HOLD），不代签。",
   },
   {
     key: "risk",
     label: "异常与风险处理队列",
     live: false,
+    state: "not_connected",
+    sourceTables: ["control.invalidation_events"],
+    entryCondition: "出现撤销、失效、冲突、未知结果或安全异常，以及被阻断/撤销的生产、资格、权利与发布对象。",
+    actionBoundary: "先阻断并展示影响；修复后按原业务服务重验，不得自动恢复资格。",
     holdId: "H-13",
-    note: "异常与风险治理队列服务尚未接入（H-13/HOLD）；异常状态不得伪装为完成。",
+    note: "异常与风险治理队列投影服务尚未接入（H-13/HOLD）；异常状态不得伪装为完成。",
   },
 ];
 

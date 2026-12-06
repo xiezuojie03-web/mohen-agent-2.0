@@ -6,6 +6,7 @@ import {
   GOVERNANCE_PATHS,
   GOVERNANCE_QUEUES,
   LEGACY_ADMIN_ENTRIES,
+  QUEUE_STATE_LABELS,
 } from "../../apps/web/lib/admin-workspaces";
 
 // STC-03 A-01—A-04：Admin 八工作区/四类队列/六条治理路径/决策身份分离（结构定义）。
@@ -60,5 +61,28 @@ describe("STC-03 admin workspaces", () => {
     const holdWorkspaces = ADMIN_WORKSPACES.filter((w) => w.kind === "hold");
     assert.deepEqual(holdWorkspaces.map((w) => w.key), ["quality", "records"]);
     for (const w of holdWorkspaces) assert.equal(w.holdId, "H-13");
+  });
+
+  // A-02（B3 §11.6.2）：四队列必须各自声明可追溯的真实数据来源、进入条件与动作边界，
+  // 且「部分接通」不得写成「已接通」。
+  it("every queue declares real source tables, entry condition and action boundary", () => {
+    for (const q of GOVERNANCE_QUEUES) {
+      assert.ok(q.sourceTables.length > 0, `${q.key} must declare real source tables`);
+      for (const t of q.sourceTables) assert.match(t, /^(public|studio|control|publication)\./);
+      assert.ok(q.entryCondition.length > 0, `${q.key} must declare entry condition`);
+      assert.ok(q.actionBoundary.length > 0, `${q.key} must declare action boundary`);
+      assert.ok(["live", "partial", "not_connected"].includes(q.state));
+      if (q.state === "not_connected") assert.ok(q.holdId, `${q.key} must carry its HOLD id`);
+    }
+  });
+
+  it("independent queue is partial (not fully live) and never claims gate closure", () => {
+    const independent = GOVERNANCE_QUEUES.find((q) => q.key === "independent");
+    assert.ok(independent);
+    assert.equal(independent.state, "partial");
+    assert.ok(independent.sourceTables.includes("control.gate_candidates"));
+    assert.ok(independent.note.includes("H-01"));
+    assert.equal(QUEUE_STATE_LABELS.partial, "部分接通");
+    assert.equal(QUEUE_STATE_LABELS.not_connected, "未接入HOLD");
   });
 });

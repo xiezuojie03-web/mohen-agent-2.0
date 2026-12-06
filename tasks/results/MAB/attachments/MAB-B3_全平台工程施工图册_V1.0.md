@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.13**
-- 正式状态：`V1.13_STC02_HOME_EXP_ENGINEERING_FACT_BACKFILL / STC01_RECTIFY_01_LOCAL_BROWSER_VERIFIED / STC05_WATCH_LIVE_HOLD_UNCHANGED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.64
+- 内容版本：**V1.14**
+- 正式状态：`V1.14_STC03_STUDIO_ADMIN_ENGINEERING_FACT_BACKFILL / STC03_EXECUTE_01_LOCAL_BROWSER_VERIFIED / PRODUCTION_BUILD_VERIFIED / LIVE_HOLDS_UNCHANGED`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.66
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - 本轮起始main HEAD：`551150b7`（V1.13批次；V1.12批次起始为`5bfdcc40cbb4194ef16d3c7e43a90bfd69e00c8d`）
@@ -18,6 +18,7 @@
 - V1.10增量：在原§11.8/§11.9下新增STC-05 WATCH施工合同§11.8.1—§11.8.8、§11.9.1—§11.9.2；对照R4/PDW-06/PDW-00及当前main源码，补齐WATCH屏幕/交互/状态、对象/发布/进度/媒资契约、Demo/Live隔离、W-01—W-04差距矩阵、C-02—C-05独立连接合同、身份/权限/失败/追踪、实施顺序和测试验收。W-05个人服务归STC-04、C-06 Host底座归STC-01、最终集成归STC-06；不改变40项Mapping、批次顺序、责任、依赖或授权门；不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署。
 - V1.12增量（MAB-STC-01-RECTIFY-01）：依据Owner裁决D-01/D-02/D-03回填G-01/G-03/G-04/G-06的`当前工程事实`与`当前证据`，并在§11.2新增「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数（2026-12-06 回填）」参数表与Token消费映射。本版只做施工图事实回填，不修改40项Mapping、STC批次责任、依赖或授权门；不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成STC-02复验、STC-03启动或任何生产施工授权。
 - V1.13增量（MAB-STC-02-EXECUTE-01，代码提交`7675c9c3`）：在§11.3.5与§11.4「当前代码事实/Demo-Live隔离缺口」后追加本批工程事实回填——HOME R4漫游主体与无缝循环、C-01交入参数全集与未绑定来源诚实入口、EXP单一manifest与`ORIGIN_UNBOUND`、append-only Trail（回退/前进/分支切换）、`ExploreSurface`对象驱动主表面、`EXP_DEMO_FIXTURE_VERSION`独立存档版本、≤767px视角dock/漫游控件与STC-01固定主导航的集成参数。仅回填施工图事实，不改变40项Mapping、批次责任、依赖或授权门；不修改生产代码/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Live能力PASS、部署验证或Owner体验签收。
+- V1.14增量（MAB-STC-03-AUTH-01 / MAB-STC-03-EXECUTE-01，2026-12-06）：Owner正式授权启动STC-03后，在§11.5.10与§11.6.12之后各追加「本批工程事实回填」——Studio旧三栏主体→单一中心舞台（`.studio__head`/`.studio__journey`/`.studio__stage-root`/`.studio__stage-foot`/`.studio__material-drawer`）与五阶段分场、adapter最小上下文升级、13类资产投影缺口如实标注；Admin四队列`state`/`sourceTables`/`entryCondition`/`actionBoundary`、任务详情／决策面板／审计时间线、理由未持久化的诚实标注、四队列概览与adapter上下文。仅回填施工图事实；不改变40项Mapping、STC批次责任、依赖或授权门；不修改数据库/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Demo/Live全旅程PASS、部署验证或Owner体验签收。
 - EXP核验起始main HEAD：`1cf695b02dcc62b080115e01eafa4573b19b9f8e`（代码只读核验基线；后续本轮提交仅文档变更）；PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
 
  > **V1.2状态说明（历史）：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
@@ -2673,6 +2674,13 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 
 **禁止：** 不保留旧三栏作为默认主体；不创建第二Project/WorkRevision/PublishedPointer/Delegation/ExecutionReceipt；不把五阶段等同D/L/G；不把U4当作Admin/Gate/发布通过；不关闭Demo网络守卫；不把Studio adapter注册当作Live Runtime接线。
 
+**本批工程事实回填（2026-12-06，`MAB-STC-03-EXECUTE-01`）：**
+- 旧三栏主体（`.studio__body` ＋ `.studio__col--chat/--research/--work` 并列）已移除，改为 `.studio__head`＋`.studio__journey`（`role=tablist`，五项 `role=tab`）＋`.studio__stage-root`（`role=tabpanel`，同一时刻仅一个 `.studio__stage-panel`，带 `data-stage` 0—4）＋`.studio__stage-foot`＋`.studio__material-drawer`（`role=dialog`，四类：来源资料／证据追溯／13类知识资产／导演方案）。
+- 阶段分场：0 委托（委托回执＋标题输入）／1 研究（五节点＋材料＋缺口＋来源候选＋D00—D05 生产）／2 认识（A/B 导演方案与比较、采纳/取消）／3 创作（预览＋五个作品面板＋画面候选）／4 交付（精确 work/revision 快照＋权利资格说明＋提交审核＋回执）。默认跟随 `deriveActiveStage`；用户点选后由用户决定；切换阶段不清空 Project/WorkRevision，且不构成任何 U 门确认。
+- 13 类知识资产在该工作面尚无只读投影，抽屉内如实声明未接入、不以研究材料冒充实物资产（仍属 §11.5.9 STC03-S04 未闭合项）。
+- adapter `getContext()` 现输出 project typedRef、精确 `work_revision` typedRef（含 revision）、当前阶段为 `scope`；`getAllowedActions` 仍为空（P1-02/E-04 HOLD）。
+- 仍未施工：S-02 全 U 门事件闭环与持久化、S-04 历史正文读取/diff/restore、S-06 请求合同扩展、S-10 Studio Demo Fixture 与 `/api/**` 零调用分流。
+
 ### 11.6.1 Admin施工输入权威、最小读取路线与基线身份
 
 - R4整合HTML：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html；Blob SHA 0102249b419409ee6696347db81ce9527b0e9435。核对DOM #adminWorkspace、八工作区导航、四队列、治理任务详情、决策面板、审计时间线、六条路径及其JS交互。
@@ -2895,6 +2903,14 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 唯一Host、Demo零Live API、权限负向测试、响应式/键盘/读屏、CI及受影响回归证据齐备。
 
 **禁止：** 不把八工作区导航存在等同八区体验完成；不把四个配置项等同四个Live队列；不创建第二GovernanceTask/Gate/WorkRevision/PublishedPointer/Receipt真源；不让Agent/Owner/Operator代替Reviewer或专业Gate；不把静态队列/配置清单冒充Live；不修改数据库/RLS/GRANT/Runtime/部署而不具备单独授权。
+
+**本批工程事实回填（2026-12-06，`MAB-STC-03-EXECUTE-01`）：**
+- `apps/web/lib/admin-workspaces.ts` 的 `GovernanceQueue` 现同时声明 `state`（`live`/`partial`/`not_connected`）、`sourceTables`（对齐 §11.6.2 四队列唯一归属的真实表）、`entryCondition`、`actionBoundary`；独立审核/专业Gate队列如实为 `partial`（作品 Reviewer 路径已接通，专业 Gate 独立签发 H-01 未闭合）。
+- 待治理工作四个队列面板显示状态徽标、真实数据来源表、进入条件、动作边界与页面读取时间；未接入队列继续显示「到门即停」。独立队列新增选中任务的治理任务详情（对象身份、精确 Revision、来源与证据、当前状态、权限依据、expectedVersion）、决策面板（当前操作者、影响对象、理由输入、确认动作）与审计时间线（仅真实提交时间与当前状态）。
+- 理由字段不被既有 `POST /api/governance/gates/decisions` 接收，页面如实声明仅本页可见、不写入真源；该缺口仍属 H-13/HOLD，未新增表/Route/RLS/权限。
+- 治理总览新增四队列概览，与 §11.6.2「主体首屏显示四类队列」对齐；四队列仍是跨工作区任务入口，不是第五种工作区、也不是第五个 `primary_queue`。
+- adapter `getContext()` 现输出当前工作区为 `scope`、选中任务为 `work` typedRef（含 revision）；`getAllowedActions` 仍为空。
+- 仍未施工：A-02 统一 GovernanceTask/`primary_queue`/迁移事件投影、A-05/A-07/A-08 的 AssetReviewDecision/CheckRun/AuditEvent、A-06 Membership/Grant/Invite、A-11 Admin Demo Fixture 与 `/api/**` 零调用分流。
 
 
 ### 11.7.1 STC-04 Personal Space R4体验施工合同补充（V1.9）

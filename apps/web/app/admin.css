@@ -431,3 +431,200 @@
   padding: 10px 12px;
   margin: 12px 0 0;
 }
+
+/* ---- STC-03 A-01/A-02：四队列真实状态、任务详情、决策与审计（B3 §11.6.2—§11.6.3） ---- */
+.admin__read-at {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 11.5px;
+  color: var(--mo-muted);
+  font-variant-numeric: tabular-nums;
+}
+.admin__queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.admin__queue-head h2 {
+  margin: 0;
+}
+.admin__queue-state {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  padding: 1px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.admin__queue-state--live {
+  color: var(--mo-teal-700);
+}
+.admin__queue-state--partial {
+  color: var(--mo-warning);
+}
+.admin__queue-state--not_connected {
+  color: var(--mo-muted);
+  border-style: dashed;
+}
+.admin__queue-meta {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--mo-line);
+  border-radius: 10px;
+  background: var(--mo-paper-50);
+}
+.admin__queue-meta > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.admin__queue-meta dt {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mo-ink-700);
+}
+.admin__queue-meta dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mo-muted);
+  overflow-wrap: anywhere;
+}
+.admin__queue-overview {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.admin__queue-overview-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--mo-line);
+  border-radius: 10px;
+  background: var(--mo-white);
+  cursor: pointer;
+}
+.admin__queue-overview-item:hover {
+  border-color: var(--mo-teal-700);
+}
+.admin__queue-overview-item strong {
+  font-size: 13px;
+  color: var(--mo-ink-900);
+}
+.admin__queue-overview-note {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--mo-muted);
+}
+.admin__asset.is-selected {
+  border-color: var(--mo-teal-700);
+  box-shadow: inset 0 0 0 1px var(--mo-teal-700);
+}
+.admin__task-detail {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--mo-line);
+  border-radius: 10px;
+  background: var(--mo-paper-50);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin__task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.admin__task-head strong {
+  font-size: 13.5px;
+  color: var(--mo-ink-900);
+}
+.admin__task-grid {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.admin__task-grid > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+}
+.admin__task-grid dt {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mo-ink-700);
+}
+.admin__task-grid dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mo-muted);
+  overflow-wrap: anywhere;
+}
+.admin__decision,
+.admin__audit {
+  border-top: 1px dashed var(--mo-line);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.admin__decision h3,
+.admin__audit h3 {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mo-ink-900);
+}
+.admin__decision-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mo-ink-700);
+}
+.admin__decision-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.admin__audit-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--mo-muted);
+}
+.admin__audit-list span {
+  display: inline-block;
+  min-width: 148px;
+  color: var(--mo-ink-700);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767px) {
+  .admin__queue-meta > div,
+  .admin__task-grid > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .admin__audit-list span {
+    min-width: 0;
+    display: block;
+  }
+}
+

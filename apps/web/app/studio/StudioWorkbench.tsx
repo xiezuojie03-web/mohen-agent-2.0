@@ -6,6 +6,7 @@ import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
 import type { Beat, DirectorPlan, WorkPanels } from "../../lib/studio-creation";
 import { STAGE_LABELS, deriveActiveStage, deriveUGates } from "../../lib/studio-ugates";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
+import type { TypedRefV1 } from "../lib/mohen/types";
 import { useMohenHost } from "../lib/mohen/host-context";
 
 type StudioProject = {project_id:string;project_title:string;research_scope?:unknown};
@@ -35,6 +36,16 @@ type DelegationReceipt = {
 };
 
 const TABS = ["分镜与脚本", "故事结构", "画面风格", "配音旁白", "背景音乐"];
+// B3 §11.5.2 第3条：五阶段是可操作阶段入口，每项带阶段语义与当前状态。
+const STAGE_HINTS = ["目标与范围", "过程与证据", "解释与方向", "结构与修订", "预检与交接"];
+const STAGE_ARIA = ["委托：目标与范围", "研究：过程与证据", "认识：解释与方向", "创作：结构与修订", "交付：预检与交接"];
+const DRAWER_TABS = [
+  { key: "sources", label: "来源资料" },
+  { key: "evidence", label: "证据追溯" },
+  { key: "assets", label: "13类知识资产" },
+  { key: "plans", label: "导演方案" },
+] as const;
+type DrawerTab = (typeof DRAWER_TABS)[number]["key"];
 const EXAMPLES = [
   "寺和桥真的有关系吗？",
   "万安桥和普济桥是什么关系？",
@@ -82,25 +93,47 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
   // 真实事件接线授权前 getAllowedActions 为诚实空列表。
   const host = useMohenHost();
   const projectIdRef = useRef("");
+  const stageRef = useRef(0);
+  const revisionRef = useRef<{ workId: string; revisionId: string } | null>(null);
   useEffect(() => {
     registerWorkfaceAdapterIfAbsent({
       id: "studio",
       label: "创作 Studio",
-      getContext: () => ({
-        surface: "studio",
-        label: "创作 Studio",
-        typedObjectRefs: projectIdRef.current
-          ? [{ dataMode: "LIVE", type: "project", id: projectIdRef.current, sourceSurface: "studio" }]
-          : [],
-        projectRef: projectIdRef.current
-          ? { dataMode: "LIVE", type: "project", id: projectIdRef.current, sourceSurface: "studio" }
-          : undefined,
-        intent: "creation",
-        purpose: "studio_work",
-        scope: [],
-        returnAnchor: { surface: "studio", path: "/studio" },
-        updatedAt: new Date().toISOString(),
-      }),
+      // STC03-S09（B3 §11.5.6）：最小 Project / 当前阶段 / 精确 WorkRevision 上下文，
+      // 不是权限凭证；Live 动作仍由 P1-02 授权门决定，当前诚实为空。
+      getContext: () => {
+        const typedObjectRefs: TypedRefV1[] = [];
+        if (projectIdRef.current) {
+          typedObjectRefs.push({
+            dataMode: "LIVE",
+            type: "project",
+            id: projectIdRef.current,
+            sourceSurface: "studio",
+          });
+        }
+        if (revisionRef.current) {
+          typedObjectRefs.push({
+            dataMode: "LIVE",
+            type: "work_revision",
+            id: revisionRef.current.revisionId,
+            revision: revisionRef.current.revisionId,
+            sourceSurface: "studio",
+          });
+        }
+        return {
+          surface: "studio",
+          label: "创作 Studio",
+          typedObjectRefs,
+          projectRef: projectIdRef.current
+            ? { dataMode: "LIVE", type: "project", id: projectIdRef.current, sourceSurface: "studio" }
+            : undefined,
+          intent: "creation",
+          purpose: "studio_work",
+          scope: [STAGE_LABELS[stageRef.current] ?? "委托"],
+          returnAnchor: { surface: "studio", path: "/studio" },
+          updatedAt: new Date().toISOString(),
+        };
+      },
       getAllowedActions: () => [],
       getReturnAnchor: () => ({ surface: "studio", path: "/studio" }),
       subscribeTaskState: () => () => {},
@@ -989,6 +1022,38 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
   });
   const nextGate = gates.find((g) => g.status === "pending" || g.status === "rejected") ?? null;
 
+  // B3 §11.5.2：同一时刻只有一个中心舞台。默认跟随真实状态派生的阶段；
+  // 用户点过阶段入口后由用户决定看哪个阶段，阶段切换不清空 Project/Root/WorkRevision，
+  // 也不改变 U0—U4 确认状态（打开或切换阶段都不是确认）。
+  const [stage, setStage] = useState(0);
+  const [stagePinned, setStagePinned] = useState(false);
+  useEffect(() => {
+    if (!stagePinned) setStage(activeStage);
+  }, [activeStage, stagePinned]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerTab, setDrawerTab] = useState<DrawerTab>("sources");
+  const drawerTitleRef = useRef<HTMLHeadingElement | null>(null);
+  stageRef.current = stage;
+  revisionRef.current = savedWork ? { workId: savedWork.workId, revisionId: savedWork.revisionId } : null;
+  const currentProject = projects.find((p) => p.project_id === projectId) ?? null;
+  const openDrawer = (tab: DrawerTab) => {
+    setDrawerTab(tab);
+    setDrawerOpen(true);
+  };
+  useEffect(() => {
+    if (!drawerOpen) return;
+    drawerTitleRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [drawerOpen]);
+  // 阶段变化时通知唯一宿主重读最小情境（不产生事件或回执）。
+  useEffect(() => {
+    notifyWorkfaceContextChange();
+  }, [stage]);
+
   const materials = [...new Map((delegation?.materials ?? []).map((material) => [material.id, material])).values()];
   // FA-019-01：素材按类别（史料/事件/关系/当下，取自真实 kind）分组浏览；身份以徽标区分（MHKA-02 §41）。
   const materialCategory = (kind: string) =>
@@ -1050,57 +1115,100 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
 
   return (
     <div className="studio">
-      <header className="studio__header">
-        <div className="studio__title">
-          <h1>创作 Studio</h1>
-          <p>说一句话，墨痕去查资料、给方向，再写成分镜</p>
+      <header className="studio__head">
+        <div className="studio__brand">
+          <div className="studio__kicker">MOHEN · RESEARCH &amp; CREATION STUDIO</div>
+          <h1>让研究逐渐成为一件有依据的作品。</h1>
         </div>
-        <div className="studio__stage-zone">
-          <div className="studio__stages" aria-label="创作五阶段与决策关口">
-            {STAGE_LABELS.map((s, i) => {
-              const gate = gates[i];
-              return (
-                <div className={`studio__stage${i === activeStage ? " is-active" : ""}`} key={s}>
-                  <span className="studio__stage-no">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="studio__stage-body">
-                    <span>{s}</span>
-                    <span
-                      className={`studio__stage-gate studio__stage-gate--${gate.status}`}
-                      title={`${gate.label}：${gate.confirmHint} 回退：${gate.returnHint}`}
-                    >
-                      {gate.key} {gate.statusLabel}
-                    </span>
-                  </span>
-                </div>
-              );
-            })}
+        <div className="studio__head-actions">
+          <div className="studio__project">
+            <span className="studio__project-mark" aria-hidden="true">研</span>
+            <span className="studio__project-label">
+              <small>当前研究底稿</small>
+              <strong>{currentProject?.project_title ?? (projectLoading ? "读取中…" : "尚未开始")}</strong>
+            </span>
           </div>
-          <p className="studio__gate-legend">
-            U0—U4 是你亲自确认的五道关口，打开页面不等于确认；正式知识生产走 D00—D05、逐门 G0—G5 独立资格，与本条关口互不代替。
-          </p>
-          {nextGate && (
-            <p className="studio__gate-hint" role="status">
-              下一步关口 {nextGate.label}（{nextGate.statusLabel}）：
-              {nextGate.status === "rejected" ? nextGate.returnHint : nextGate.confirmHint}
-            </p>
-          )}
+          <button type="button" className="studio__head-btn" aria-expanded={draftsOpen}
+            onClick={()=>setDraftsOpen(v=>!v)}>{draftsOpen?"收起底稿":"以往研究档案"}</button>
+          <button type="button" className="studio__head-btn" aria-expanded={drawerOpen}
+            aria-controls="studioMaterialDrawer" onClick={()=>openDrawer("sources")}>
+            项目资料与知识资产
+          </button>
         </div>
       </header>
 
-      <div className="studio__body">
-        {/* 左栏：创作委托。项目对用户隐形；历史与研究档案收进可折叠的「研究底稿」抽屉。
-            E-06：这里是「委托 + 单次回执」，不是常驻聊天区，也没有第二条消息线程。 */}
-        <section className="studio__col studio__col--chat">
+      <nav className="studio__journey" role="tablist" aria-label="Studio五阶段工作旅程">
+        {STAGE_LABELS.map((s, i) => {
+          const gate = gates[i];
+          return (
+            <button
+              key={s}
+              type="button"
+              role="tab"
+              id={`studio-stage-tab-${i}`}
+              aria-controls="studioStageRoot"
+              aria-selected={stage === i}
+              className={`studio__step${stage === i ? " is-active" : ""}${i === activeStage ? " is-current" : ""}`}
+              onClick={() => { setStagePinned(true); setStage(i); }}
+            >
+              <span className="studio__step-no">{String(i + 1).padStart(2, "0")}</span>
+              <span className="studio__step-text">
+                <strong>{s}</strong>
+                <small>{STAGE_HINTS[i]}</small>
+              </span>
+              <span
+                className={`studio__stage-gate studio__stage-gate--${gate.status}`}
+                title={`${gate.label}：${gate.confirmHint} 回退：${gate.returnHint}`}
+              >
+                {gate.key} {gate.statusLabel}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
+      <p className="studio__gate-legend">
+        U0—U4 是你亲自确认的五道关口，打开页面不等于确认；正式知识生产走 D00—D05、逐门 G0—G5 独立资格，与本条关口互不代替。
+      </p>
+      {nextGate && (
+        <p className="studio__gate-hint" role="status">
+          下一步关口 {nextGate.label}（{nextGate.statusLabel}）：
+          {nextGate.status === "rejected" ? nextGate.returnHint : nextGate.confirmHint}
+        </p>
+      )}
+
+      <main
+        id="studioStageRoot"
+        className="studio__stage-root"
+        role="tabpanel"
+        tabIndex={0}
+        aria-labelledby={`studio-stage-tab-${stage}`}
+        aria-live="polite"
+      >
+
+        {stage === 0 && (
+        <section className="studio__stage-panel studio__col--chat" aria-label={STAGE_ARIA[0]} data-stage="0" data-legacy-col="chat">
           <div className="studio__chat-top">
             <ColumnHead no="①" title="创作委托" desc="想做什么，直接说" />
             <span className="studio__chat-actions">
-              <button type="button" className="studio__link-btn" aria-expanded={draftsOpen}
-                onClick={()=>setDraftsOpen(v=>!v)}>{draftsOpen?"收起底稿":"研究底稿"}</button>
               <button type="button" className="studio__link-btn studio__link-btn--muted"
                 onClick={()=>{notifyWorkfaceContextChange();host.openPanel();}}>
                 询问墨痕当前情境
               </button>
             </span>
+          </div>
+
+          <div className="studio__gate-strip" role="group" aria-label="委托阶段决策">
+            <div className="studio__gate-strip-main">
+              <small>U0 · 委托确认（{gates[0].statusLabel}）</small>
+              <strong>{userSentDelegation ? "委托已确认，可以进入研究" : "先说明你想创作什么历史作品"}</strong>
+              <span>发出第一句委托才算确认；打开页面或切换阶段都不算。</span>
+            </div>
+            <div className="studio__gate-strip-actions">
+              <button type="button" className="studio__ghost-btn" disabled={!userSentDelegation}
+                onClick={() => { setStagePinned(true); setStage(1); }}>
+                进入研究
+              </button>
+            </div>
           </div>
 
           {draftsOpen&&(
@@ -1208,10 +1316,32 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
               onClick={startNewConversation}>开始新的委托</button>
           )}
         </section>
+        )}
 
-        {/* 中栏：研究进展与导演谱（MHKA-02 §3）。只放真实回执，不设静态进度条。 */}
-        <section className="studio__col studio__col--research" aria-label="研究资料与知识资产">
+        {stage === 1 && (
+        <section className="studio__stage-panel studio__col--research" aria-label={STAGE_ARIA[1]} data-stage="1" data-legacy-col="research">
           <ColumnHead no="②" title="墨痕在研究什么" desc="查到什么、缺什么、能不能往下走" />
+
+          {/* B3 §11.5.2 第5条「阶段决策条」：只显示本阶段最关键的待用户决定与依据边界。 */}
+          <div className="studio__gate-strip" role="group" aria-label="研究阶段决策">
+            <div className="studio__gate-strip-main">
+              <small>U1 · 研究充分性（{gates[1].statusLabel}）</small>
+              <strong>
+                {researchHold ? "研究仍在暂停：先继续原委托" : "接受当前证据边界，进入认识"}
+              </strong>
+              <span>接受证据边界不等于来源资格或权利 PASS，也不代表事实已经被证明。</span>
+            </div>
+            <div className="studio__gate-strip-actions">
+              <button
+                type="button"
+                className="studio__ghost-btn"
+                disabled={!canGeneratePlans || busy || submitBusy || generating || directing}
+                onClick={() => void generatePlans()}
+              >
+                {generating ? "构思中…" : "生成方案"}
+              </button>
+            </div>
+          </div>
 
           <div className="studio__nodes" aria-label="研究五节点进展">
             {researchNodes.map((node) => (
@@ -1354,6 +1484,30 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
             </div>
           )}
 
+        </section>
+        )}
+
+        {stage === 2 && (
+        <section className="studio__stage-panel studio__col--research" aria-label={STAGE_ARIA[2]} data-stage="2" data-legacy-col="research">
+          <ColumnHead no="③" title="墨痕给的两种方向" desc="比较、采纳、或退回研究补证" />
+
+          <div className="studio__gate-strip" role="group" aria-label="认识阶段决策">
+            <div className="studio__gate-strip-main">
+              <small>U2 · 认识与方向确认（{gates[2].statusLabel}）</small>
+              <strong>{adoptedPlanId ? "方向已采纳，可进入创作" : "比较两种方向，采纳其中一种"}</strong>
+              <span>选择方向不等于事实被证明；未采纳的方案保留，不被删除。</span>
+            </div>
+            <div className="studio__gate-strip-actions">
+              <button type="button" className="studio__ghost-btn" onClick={() => { setStagePinned(true); setStage(1); }}>
+                返回研究补证
+              </button>
+              {adoptedPlanId && (
+                <button type="button" className="studio__ghost-btn" onClick={() => { setStagePinned(true); setStage(3); }}>
+                  进入创作
+                </button>
+              )}
+            </div>
+          </div>
           <div className="studio__panel">
             <div className="studio__panel-head">
               <h2>墨痕给的两种方向</h2>
@@ -1448,10 +1602,25 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
             {directing && <div className="studio__typing">墨痕在写分镜章节…</div>}
           </div>
         </section>
+        )}
 
-        {/* 右栏：作品。预览、五个面板、素材与提交都在这里。 */}
-        <section className="studio__col studio__col--work" aria-label="作品产出">
-          <ColumnHead no="③" title="你的作品" desc="分镜、画面与提交都在这里" />
+        {stage === 3 && (
+        <section className="studio__stage-panel studio__col--work" aria-label={STAGE_ARIA[3]} data-stage="3" data-legacy-col="work">
+          <ColumnHead no="④" title="你的作品" desc="分镜、画面与版本都在这里" />
+
+          <div className="studio__gate-strip" role="group" aria-label="创作阶段决策">
+            <div className="studio__gate-strip-main">
+              <small>U3 · 作品版本确认（{gates[3].statusLabel}）</small>
+              <strong>{beats?.length ? `当前 ${beats.length} 章，可在交付阶段形成不可变修订` : "先采纳方向，墨痕才会写出分镜"}</strong>
+              <span>版本确认不等于交付；恢复旧版本必须生成新修订，不覆盖历史正文。</span>
+            </div>
+            <div className="studio__gate-strip-actions">
+              <button type="button" className="studio__ghost-btn" disabled={!beats?.length}
+                onClick={() => { setStagePinned(true); setStage(4); }}>
+                进入交付
+              </button>
+            </div>
+          </div>
 
           <div className={`studio__preview${beats && beats.length > 0 ? "" : " studio__preview--idle"}`}>
             {beats && beats.length > 0 ? (
@@ -1624,6 +1793,35 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
           </div>
           )}
 
+        </section>
+        )}
+
+        {stage === 4 && (
+        <section className="studio__stage-panel studio__col--work" aria-label={STAGE_ARIA[4]} data-stage="4" data-legacy-col="work">
+          <ColumnHead no="⑤" title="交付预检" desc="精确版本、权利与资格都列在这里" />
+
+          {/* B3 §11.5.3 U4：提交只授权受控提交，不等于 Admin 审核、Reviewer/Gate 通过或公开发布。 */}
+          <div className="studio__panel">
+            <h2>本次交付对象</h2>
+            {savedWork ? (
+              <ul className="studio__drawer-list">
+                <li>作品编号：{savedWork.workId}</li>
+                <li>精确修订：{savedWork.revisionId}</li>
+                <li>修订快照：{savedWork.snapshot}</li>
+              </ul>
+            ) : (
+              <p className="studio__drawer-note">
+                还没有保存过不可变修订。先在「创作」阶段确认结构并保存版本，才具备可提交的精确对象。
+              </p>
+            )}
+            <p className="studio__drawer-note">
+              权利与资格：来源逐项使用权、媒资逐动作许可与 G0—G5 独立资格由各自服务核验；本页不代替 Gate 决定，也不能在前置缺失时提交。
+            </p>
+            <p className="studio__drawer-note">
+              提交被受理后，Admin 的独立审核、Owner 责任确认与 Operator 发布仍是各自独立的后续环节。
+            </p>
+          </div>
+
           <div className="studio__submit">
             <input
               className="studio__submit-input"
@@ -1631,6 +1829,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
               disabled={!hasWorkDraft || submitBusy}
               value={workTitle}
               onChange={(e) => setWorkTitle(e.target.value)}
+              aria-label="作品标题"
             />
             <button
               className="studio__action studio__action--primary"
@@ -1646,7 +1845,151 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
             </div>
           )}
         </section>
+        )}
+      </main>
+
+      <div className="studio__stage-foot">
+        <span className="studio__muted">研究底稿独立 · 每个阶段只显示该阶段的主任务</span>
+        <div className="studio__foot-actions">
+          <button type="button" className="studio__quiet-btn" onClick={()=>openDrawer("evidence")}>回查证据</button>
+          <button type="button" className="studio__quiet-btn"
+            onClick={()=>{notifyWorkfaceContextChange();host.openPanel();}}>向墨痕询问当前情境</button>
+        </div>
       </div>
+
+      {drawerOpen && (
+        <>
+          <div className="studio__drawer-scrim" onClick={()=>setDrawerOpen(false)} aria-hidden="true" />
+          <aside
+            id="studioMaterialDrawer"
+            className="studio__material-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="studioDrawerTitle"
+          >
+            <header className="studio__material-drawer-head">
+              <div>
+                <small>PROJECT MATERIALS</small>
+                <h2 id="studioDrawerTitle" ref={drawerTitleRef} tabIndex={-1}>项目资料与知识资产</h2>
+              </div>
+              <button type="button" className="studio__quiet-btn" aria-label="关闭项目资料抽屉"
+                onClick={()=>setDrawerOpen(false)}>×</button>
+            </header>
+            <div className="studio__material-drawer-tabs" role="tablist" aria-label="项目资料类别">
+              {DRAWER_TABS.map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={drawerTab === t.key}
+                  className={`studio__drawer-tab${drawerTab === t.key ? " is-active" : ""}`}
+                  onClick={()=>setDrawerTab(t.key)}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <div className="studio__material-drawer-body" role="tabpanel" tabIndex={0}>
+              {drawerTab === "sources" && (
+                categoryGroups.length === 0 ? (
+                  <p className="studio__drawer-note">这次委托还没有可回查的来源资料。</p>
+                ) : (
+                  <>
+                    {categoryGroups.map((group) => (
+                      <div className="studio__research-block" key={group.label}>
+                        <h3>{group.label}</h3>
+                        <div className="studio__materials">{group.items.map(materialCard)}</div>
+                      </div>
+                    ))}
+                    <p className="studio__drawer-note">
+                      材料按类别列出，身份以徽标区分；未接入当前资格的条目只是研究线索，不是已签发的史实。
+                    </p>
+                  </>
+                )
+              )}
+
+              {drawerTab === "evidence" && (
+                <>
+                  <h3>矛盾、未知与缺口</h3>
+                  {gaps.length === 0 ? (
+                    <p className="studio__drawer-note">墨痕还没有报出缺口；这不等于材料已经够用。</p>
+                  ) : (
+                    <ul className="studio__drawer-list">{gaps.map((g) => <li key={g}>还缺：{g}</li>)}</ul>
+                  )}
+                  <h3>待验证来源候选</h3>
+                  {activeSourceChoices && activeSourceChoices.candidates.length > 0 ? (
+                    <>
+                      {activeSourceChoices.selectedId !== null && (
+                        <p className="studio__drawer-note">本次委托已选定一条来源。其余候选保留供查看。</p>
+                      )}
+                      {activeSourceChoices.candidates.map((candidate) => (
+                        <div className="studio__material" key={candidate.id}>
+                          <div>{candidate.title} · {candidate.provider}</div>
+                          {activeSourceChoices.selectedId === candidate.id ? (
+                            <>
+                              <p>已选择，待核验获取条件</p>
+                              {(candidate.provider === "wikimedia-commons" || candidate.provider === "shanghai-library") && (
+                                <button type="button" className="studio__link-btn"
+                                  disabled={sourceAcquisition?.taskId === activeSourceChoices.taskId && sourceAcquisition.busy}
+                                  onClick={() => void acquireSource(activeSourceChoices.taskId)}>核验并保存原件</button>
+                              )}
+                              {sourceAcquisition?.taskId === activeSourceChoices.taskId &&
+                                <p role="status">{sourceAcquisition.message}</p>}
+                            </>
+                          ) : (
+                            <button type="button" className="studio__link-btn"
+                              disabled={activeSourceChoices.saving}
+                              onClick={() => void selectSource(activeSourceChoices.taskId, candidate.id)}>
+                              {activeSourceChoices.saving ? "正在保存选择…"
+                                : activeSourceChoices.selectedId === null ? "选择来源候选" : "改选这条来源"}
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                      {activeSourceChoices.error && <p role="status">{activeSourceChoices.error}</p>}
+                    </>
+                  ) : (
+                    <p className="studio__drawer-note">还没有待验证的来源候选。</p>
+                  )}
+                </>
+              )}
+
+              {drawerTab === "assets" && (
+                <>
+                  <h3>13 类知识资产</h3>
+                  <p className="studio__drawer-note">
+                    资产正文与 13 类身份按 studio.asset_heads / asset_revisions 真源读取，本工作面当前未接入该只读投影，
+                    因此这里不列出任何资产条目，也不以研究材料冒充实物资产。
+                  </p>
+                  <p className="studio__drawer-note">
+                    本轮研究实际产生的材料见「来源资料」；导演方案见「导演方案」；作品修订见「创作」与「交付」阶段。
+                  </p>
+                </>
+              )}
+
+              {drawerTab === "plans" && (
+                <>
+                  <h3>导演方案</h3>
+                  {plans ? (
+                    <ul className="studio__drawer-list">
+                      <li>方案编号：{plans.planId}</li>
+                      <li>方案 A：{plans.planA.angle}</li>
+                      <li>方案 B：{plans.planB.angle}</li>
+                      <li>当前采纳：{adoptedPlanId ? `${selectedPlan ?? "?"} · ${adoptedPlanId}` : "尚未采纳"}</li>
+                    </ul>
+                  ) : (
+                    <p className="studio__drawer-note">还没有生成导演方案。研究材料足够后在「认识」阶段生成 A/B 方案。</p>
+                  )}
+                  <p className="studio__drawer-note">
+                    方案必须绑定同一 Project、Delegation、Root 任务与研究快照；未选方案保留，不因采纳而删除。
+                  </p>
+                </>
+              )}
+            </div>
+          </aside>
+        </>
+      )}
     </div>
   );
 }
+

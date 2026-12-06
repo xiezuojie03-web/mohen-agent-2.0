@@ -71,6 +71,71 @@ test("A-01 Admin declares its workface on the unique host without pretending wir
   await page.goto("/admin");
   await expect(page.locator(".mohen-host__seal")).toHaveCount(1);
   await page.locator(".mohen-host__seal").click();
-  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 1/6");
-  await expect(page.locator(".mohen-host__adapter")).toContainText("运营管理 Admin · 尚未接线");
+  // STC-01 收口后的唯一 Host：Admin 只提供最小情境；Live 未接通如实 HOLD。
+  await expect(page.locator(".mohen-context-summary strong")).toHaveText("运营管理 Admin");
+  await expect(page.locator(".mohen-host__hold")).toContainText("墨痕暂时无法回应");
+  await expect(page.locator(".mohen-host")).not.toContainText("RUNNING");
+});
+
+test("A-02 four queues expose real source tables, entry condition and honest state", async ({ page }) => {
+  await page.goto("/admin");
+  // B3 §11.6.2：四类主队列是主体首屏的一部分。
+  await expect(page.locator(".admin__queue-overview-item")).toHaveCount(4);
+  await expect(page.locator(".admin__read-at").first()).toContainText("读取时间");
+
+  await page.getByRole("button", { name: /待治理工作/ }).click();
+  await expect(page.locator(".admin__panel")).toHaveCount(4);
+  await expect(page.locator(".admin__queue-state")).toHaveCount(4);
+
+  const agent = page.locator(".admin__panel").filter({ hasText: "Agent自动处理队列" });
+  await expect(agent).toContainText("control.production_runs");
+  await expect(agent).toContainText("未接入HOLD");
+  await expect(agent).toContainText("进入条件");
+  await expect(agent).toContainText("动作边界");
+
+  const gate = page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" });
+  await expect(gate).toContainText("control.gate_candidates");
+  await expect(gate).toContainText("部分接通");
+
+  const owner = page.locator(".admin__panel").filter({ hasText: "Owner待决策队列" });
+  await expect(owner).toContainText("control.owner_reviews");
+  const risk = page.locator(".admin__panel").filter({ hasText: "异常与风险处理队列" });
+  await expect(risk).toContainText("control.invalidation_events");
+});
+
+test("A-02 selected governance task shows precise revision, decision panel and audit timeline", async ({ page }) => {
+  await page.route("**/api/auth/me", route => route.fulfill({
+    json: { authenticated: true, user: { user_id: "u-reviewer", email: "reviewer@example.com", username: "审", roles: ["reviewer"] } },
+  }));
+  await page.route("**/api/governance/gates/pending", route => route.fulfill({
+    json: {
+      works: [{
+        work_id: "work-abc123",
+        revision_id: "rev-0007",
+        title: "水巷之间",
+        revision_no: "7",
+        content: JSON.stringify({ beats: [{ title: "首章", narration: "旁白", visual: "画面" }] }),
+        created_at: "2026-12-06 10:00",
+      }],
+    },
+  }));
+  await page.goto("/admin");
+  await page.getByRole("button", { name: /待治理工作/ }).click();
+
+  const gate = page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" });
+  await expect(gate).toContainText("水巷之间");
+  await gate.getByRole("button", { name: "查看任务详情" }).click();
+
+  const detail = gate.locator(".admin__task-detail");
+  await expect(detail).toBeVisible();
+  await expect(detail).toContainText("work work-abc123");
+  await expect(detail).toContainText("rev-0007");
+  await expect(detail).toContainText("expectedVersion");
+  await expect(detail.locator(".admin__decision")).toContainText("决策面板");
+  await expect(detail.locator(".admin__decision")).toContainText("决定理由");
+  await expect(detail.locator(".admin__audit")).toContainText("审计时间线");
+  await expect(detail.locator(".admin__audit")).toContainText("2026-12-06 10:00");
+  // 理由未持久化必须如实说明，不伪装已写入真源。
+  await expect(detail.locator(".admin__decision")).toContainText("不写入真源");
+  await expect(gate.getByRole("button", { name: "收起详情" })).toBeVisible();
 });

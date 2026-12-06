@@ -102,7 +102,7 @@ test("J3 R-04 search result carries a typed WATCH reference back to the search o
 test("J4 R-06/R-07 Studio→Admin chain shows five stages, eight workspaces and the publish chain note", async ({ page }) => {
   await registerBrowserSession(page, "stc06-j4");
   await page.goto("/studio");
-  await expect(page.locator(".studio__stage")).toHaveCount(5);
+  await expect(page.locator(".studio__step")).toHaveCount(5);
   await expect(page.locator(".studio__gate-hint")).toBeVisible();
   await page.goto("/admin");
   await expect(page.locator(".admin__nav-item")).toHaveCount(8);

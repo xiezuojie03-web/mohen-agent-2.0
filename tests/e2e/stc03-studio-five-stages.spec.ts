@@ -1,23 +1,67 @@
 import { test, expect } from "@playwright/test";
 import { registerBrowserSession } from "./mab-browser-request";
 
-// STC-03 S-01（B3图册V1.4 §3.4 / 体验合同§5.1）：Studio 五阶段与 U0—U4 决策关口。
-// 全部状态由真实页面动作派生：打开页面不等于确认；宿主面板只显示诚实的「未接线」。
+// STC-03 S-01/S-07/S-09（B3 §11.5.2—§11.5.3、§11.5.6）：Studio 单一中心舞台、五阶段旅程、
+// 项目资料抽屉与全局唯一 Host 适配。全部状态由真实页面动作派生：打开页面不等于确认。
 
-test("S-01 Studio renders five stages with all gates pending on entry", async ({ page }) => {
+test("S-01 Studio renders one center stage with five operable stage entries", async ({ page }) => {
   await registerBrowserSession(page, "stc03-s01");
   await page.goto("/studio");
-  await expect(page.locator(".studio__stage")).toHaveCount(5);
+
+  // 五阶段是可操作阶段入口（role=tab），不是不可点的进度投影。
+  const journey = page.getByRole("tablist", { name: "Studio五阶段工作旅程" });
+  await expect(journey).toBeVisible();
+  await expect(journey.getByRole("tab")).toHaveCount(5);
   await expect(page.locator(".studio__stage-gate")).toHaveText([
     /U0 待确认/, /U1 待确认/, /U2 待确认/, /U3 待确认/, /U4 待确认/,
   ]);
+
+  // 同一时刻只有一个中心舞台；旧「对话/研究资料/创作生产」三栏不再是默认主体。
+  await expect(page.locator(".studio__stage-panel")).toHaveCount(1);
+  await expect(page.locator(".studio__body")).toHaveCount(0);
+  await expect(page.locator(".studio__stage-root")).toHaveAttribute("role", "tabpanel");
+  await expect(page.locator('.studio__stage-panel[data-stage="0"]')).toBeVisible();
+
   await expect(page.locator(".studio__gate-legend")).toContainText("D00—D05");
   await expect(page.locator(".studio__gate-legend")).toContainText("G0—G5");
   await expect(page.locator(".studio__gate-hint")).toContainText("下一步关口 U0 委托确认（待确认）");
+
+  // 唯一全局 Host：只有一枚墨痕入口，Studio 不另建常驻聊天区。
   await expect(page.locator(".mohen-host__seal")).toHaveCount(1);
   await page.locator(".mohen-host__seal").click();
-  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 1/6");
-  await expect(page.locator(".mohen-host__adapter")).toContainText("创作 Studio · 尚未接线");
+  // STC-01 收口后的唯一 Host：只声明最小情境，并如实显示 Live 未接通（不伪造任务/回执）。
+  await expect(page.locator(".mohen-context-summary strong")).toHaveText("创作 Studio");
+  await expect(page.locator(".mohen-host__hold")).toContainText("墨痕暂时无法回应");
+  await expect(page.locator(".mohen-host")).not.toContainText("RUNNING");
+  await expect(page.locator(".mohen-host")).not.toContainText("COMPLETED");
+});
+
+test("S-01 switching stage tabs keeps one stage and does not confirm any U gate", async ({ page }) => {
+  await registerBrowserSession(page, "stc03-s01-switch");
+  await page.goto("/studio");
+
+  const tabs = page.getByRole("tablist", { name: "Studio五阶段工作旅程" }).getByRole("tab");
+  await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+
+  await tabs.nth(3).click();
+  await expect(tabs.nth(3)).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "false");
+  await expect(page.locator(".studio__stage-panel")).toHaveCount(1);
+  await expect(page.locator('.studio__stage-panel[data-stage="3"]')).toBeVisible();
+  // 切换阶段只是换舞台，不是确认关口。
+  await expect(page.locator(".studio__stage-gate")).toHaveText([
+    /U0 待确认/, /U1 待确认/, /U2 待确认/, /U3 待确认/, /U4 待确认/,
+  ]);
+
+  // 项目资料抽屉：按需展开，Escape 关闭。
+  await page.getByRole("button", { name: "项目资料与知识资产" }).click();
+  const drawer = page.getByRole("dialog", { name: "项目资料与知识资产" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("tab")).toHaveCount(4);
+  await expect(drawer).toContainText("来源资料");
+  await expect(drawer).toContainText("13类知识资产");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "项目资料与知识资产" })).toHaveCount(0);
 });
 
 test("S-01 driving U0→U1→U2 reject→U2 adopt derives gate and stage states", async ({ page }) => {
@@ -39,18 +83,20 @@ test("S-01 driving U0→U1→U2 reject→U2 adopt derives gate and stage states"
   await page.route("**/api/studio/director-plans/stc03-plan/panels", route => route.fulfill({ status: 503, json: { ok: false } }));
   await page.goto("/studio");
 
-  // U0：发出第一句委托后确认，进入「研究」阶段。
-  await page.getByLabel("向墨痕委托或提问").fill("研究城市生活");
-  await page.getByRole("button", { name: "发送", exact: true }).click();
+  // U0：发出第一句委托后确认，舞台自动跟随到「研究」。
+  await page.getByLabel("创作委托：想做什么").fill("研究城市生活");
+  await page.getByRole("button", { name: "提交委托", exact: true }).click();
   await expect(page.locator(".studio__stage-gate").nth(0)).toContainText("U0 已确认");
-  await expect(page.locator(".studio__stage.is-active")).toHaveCount(1);
-  await expect(page.locator(".studio__stage.is-active")).toContainText("研究");
+  await expect(page.locator(".studio__step.is-active")).toHaveCount(1);
+  await expect(page.locator(".studio__step.is-active")).toContainText("研究");
+  await expect(page.locator('.studio__stage-panel[data-stage="1"]')).toBeVisible();
   await expect(page.locator(".studio__gate-hint")).toContainText("下一步关口 U1 研究充分性（待确认）");
 
-  // U1：点「生成方案」= 研究材料足够，进入「认识」阶段。
+  // U1：点「生成方案」= 研究材料足够，舞台跟随到「认识」。
   await page.getByRole("button", { name: "生成方案", exact: true }).click();
   await expect(page.locator(".studio__stage-gate").nth(1)).toContainText("U1 已确认");
-  await expect(page.locator(".studio__stage.is-active")).toContainText("认识");
+  await expect(page.locator(".studio__step.is-active")).toContainText("认识");
+  await expect(page.locator('.studio__stage-panel[data-stage="2"]')).toBeVisible();
   await expect(page.locator(".studio__stage-gate").nth(2)).toContainText("U2 待确认");
 
   // U2 拒绝返回：预览方案 A 后「取消比较」，原作品未改变。
@@ -61,12 +107,13 @@ test("S-01 driving U0→U1→U2 reject→U2 adopt derives gate and stage states"
   await expect(page.locator(".studio").getByRole("status").filter({ hasText: "已返回" })).toBeVisible();
   await expect(page.locator(".studio__gate-hint")).toContainText("下一步关口 U2 认识与方向确认（拒绝返回）");
 
-  // U2 确认：重新比较并采纳方案 A，进入「创作」阶段，U3 仍待确认。
+  // U2 确认：重新比较并采纳方案 A，舞台跟随到「创作」，U3 仍待确认。
   await page.locator(".studio__plan--a").click();
   await page.getByRole("button", { name: "采纳方案 A", exact: true }).click();
   await expect(page.locator(".studio__preview-visual")).toHaveText("预览画面");
   await expect(page.locator(".studio__stage-gate").nth(2)).toContainText("U2 已确认");
-  await expect(page.locator(".studio__stage.is-active")).toContainText("创作");
+  await expect(page.locator(".studio__step.is-active")).toContainText("创作");
+  await expect(page.locator('.studio__stage-panel[data-stage="3"]')).toBeVisible();
   await expect(page.locator(".studio__stage-gate").nth(3)).toContainText("U3 待确认");
   await expect(page.locator(".studio__gate-hint")).toContainText("下一步关口 U3 作品版本确认（待确认）");
 });

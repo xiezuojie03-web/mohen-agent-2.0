@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProductionRelationSummary } from "../../lib/read-model-bridge";
 import type { DecidedWork, SubmittedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
@@ -12,8 +12,10 @@ import {
   GOVERNANCE_PATHS,
   GOVERNANCE_QUEUES,
   PATH_STATUS_LABELS,
+  QUEUE_STATE_LABELS,
 } from "../../lib/admin-workspaces";
-import { registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
+import { registerWorkfaceAdapterIfAbsent, notifyWorkfaceContextChange } from "../lib/mohen/adapter-contract";
+import type { TypedRefV1 } from "../lib/mohen/types";
 
 function parseBeats(content: string): Beat[] {
   try {
@@ -53,22 +55,37 @@ type PublishedWork = {
 };
 
 export default function AdminWorkbench({ summary }: { summary: ProductionRelationSummary }) {
+  const adminWorkspaceRef = useRef(0);
+  const adminTaskRef = useRef<{ workId: string; revisionId: string } | null>(null);
   // C-06 适配器V2：Admin 只向唯一墨痕宿主提供最小情境与返回锚点；
   // 真实治理协作事件接线授权前 getAllowedActions 为诚实空列表，不产生事件/回执。
+  // A-10（B3 §11.6.7）：选中治理任务后最小传递 taskRef 与工作面身份，不传明文凭据。
   useEffect(() => {
     registerWorkfaceAdapterIfAbsent({
       id: "admin",
       label: "运营管理 Admin",
-      getContext: () => ({
-        surface: "admin",
-        label: "运营管理 Admin",
-        typedObjectRefs: [],
-        intent: "governance_overview",
-        purpose: "admin_work",
-        scope: [],
-        returnAnchor: { surface: "admin", path: "/admin" },
-        updatedAt: new Date().toISOString(),
-      }),
+      getContext: () => {
+        const typedObjectRefs: TypedRefV1[] = [];
+        if (adminTaskRef.current) {
+          typedObjectRefs.push({
+            dataMode: "LIVE",
+            type: "work",
+            id: adminTaskRef.current.workId,
+            revision: adminTaskRef.current.revisionId,
+            sourceSurface: "admin",
+          });
+        }
+        return {
+          surface: "admin",
+          label: "运营管理 Admin",
+          typedObjectRefs,
+          intent: "governance_overview",
+          purpose: "admin_work",
+          scope: [ADMIN_WORKSPACES[adminWorkspaceRef.current]?.label ?? "治理总览"],
+          returnAnchor: { surface: "admin", path: "/admin" },
+          updatedAt: new Date().toISOString(),
+        };
+      },
       getAllowedActions: () => [],
       getReturnAnchor: () => ({ surface: "admin", path: "/admin" }),
       subscribeTaskState: () => () => {},
@@ -110,11 +127,30 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   // 操作反馈
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
+  // A-02（B3 §11.6.3）：选中治理任务后展示对象身份、精确 Revision、权限依据与可执行动作。
+  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
+  const [decisionReason, setDecisionReason] = useState("");
+  // 读取时间在挂载后写入，避免服务端/客户端时间不同造成水合不一致（HYD-01 同类缺陷）。
+  const [queueReadAt, setQueueReadAt] = useState<string | null>(null);
+  useEffect(() => {
+    setQueueReadAt(new Date().toLocaleString("zh-CN", { hour12: false }));
+  }, []);
+
   const roles = user?.roles ?? [];
   const isOperator = roles.includes("operator");
   const isReviewer = roles.includes("reviewer");
 
   const knowledgeCount = summary.entities.length + summary.stories.length;
+
+  // A-10：把当前工作区与选中治理任务同步给唯一宿主的最小情境（通知重读，不产生事件）。
+  adminWorkspaceRef.current = active;
+  const selectedPending = pending.find((w) => w.work_id === selectedTaskId) ?? null;
+  adminTaskRef.current = selectedPending
+    ? { workId: selectedPending.work_id, revisionId: selectedPending.revision_id }
+    : null;
+  useEffect(() => {
+    notifyWorkfaceContextChange();
+  }, [active, selectedTaskId]);
 
   const refreshUser = useCallback(async () => {
     try {
@@ -352,6 +388,84 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
       <span className="admin__badge admin__badge--muted">原入口：{legacy.join(" · ")}</span>
     );
 
+  // A-02（B3 §11.6.3）：任务详情必须显示对象身份、精确 Revision、来源证据、当前状态、
+  // 权限依据、可执行动作与失败/恢复条件；缺失对象不伪装已实现。
+  const taskDetail = (w: PendingWork) => (
+    <div className="admin__task-detail">
+      <div className="admin__task-head">
+        <strong>治理任务详情 · {w.title}</strong>
+        <span className="admin__badge">primary_queue · independent</span>
+      </div>
+      <dl className="admin__task-grid">
+        <div>
+          <dt>对象身份</dt>
+          <dd>work {w.work_id}</dd>
+        </div>
+        <div>
+          <dt>精确 Revision</dt>
+          <dd>{w.revision_id} · 版本 {w.revision_no}</dd>
+        </div>
+        <div>
+          <dt>来源与证据</dt>
+          <dd>正文来自 Studio 提交的不可变 WorkRevision；逐条来源与证据见下方分镜，未取得独立资格前不作为已签发史实。</dd>
+        </div>
+        <div>
+          <dt>当前状态</dt>
+          <dd>待独立签核（尚未产生 Reviewer 决定）</dd>
+        </div>
+        <div>
+          <dt>权限依据</dt>
+          <dd>服务端 Session 派生 Reviewer 身份，不接受客户端自报角色；Owner/Operator/Agent 不得代签。</dd>
+        </div>
+        <div>
+          <dt>expectedVersion</dt>
+          <dd>{w.revision_id}</dd>
+        </div>
+      </dl>
+      <div className="admin__decision">
+        <h3>决策面板</h3>
+        <p className="admin__asset-meta">
+          当前操作者：{user?.email ?? "未登录"}（Reviewer）· 影响对象：上面这一个精确 work + revision
+        </p>
+        <label className="admin__decision-label" htmlFor={`admin-reason-${w.work_id}`}>
+          决定理由
+        </label>
+        <input
+          id={`admin-reason-${w.work_id}`}
+          className="admin__login-input"
+          value={decisionReason}
+          onChange={(e) => setDecisionReason(e.target.value)}
+          placeholder="例如：某条引用缺少可回查来源"
+        />
+        <p className="admin__asset-meta">
+          理由字段当前不被既有 gate decisions 接口接收，因此只在本页可见、不写入真源；该缺口如实登记为 HOLD，不伪造已持久化。
+        </p>
+        <div className="admin__decision-actions">
+          <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "approved")}>
+            确认签核通过
+          </button>
+          <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "rejected")}>
+            退回并拒绝
+          </button>
+        </div>
+      </div>
+      <div className="admin__audit">
+        <h3>审计时间线</h3>
+        <ol className="admin__audit-list">
+          <li>
+            <span>{w.created_at}</span>Studio 提交精确修订 {w.revision_id}（版本 {w.revision_no}）
+          </li>
+          <li>
+            <span>当前</span>进入独立审核队列，尚未产生 Reviewer 决定
+          </li>
+        </ol>
+        <p className="admin__asset-meta">
+          只显示真实提交时间与当前状态；统一 AuditEvent 索引尚未接入（H-13/HOLD），不伪造历史决策记录。
+        </p>
+      </div>
+    </div>
+  );
+
   return (
     <div className="admin">
       <div className="admin__body">
@@ -443,6 +557,28 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                 </div>
               </div>
 
+              {/* B3 §11.6.2 第2条：四类主队列是主体首屏的一部分，不只藏在侧边栏目录里。 */}
+              <div className="admin__panel">
+                <h2>四类主队列概览</h2>
+                <ul className="admin__queue-overview">
+                  {GOVERNANCE_QUEUES.map((q) => (
+                    <li key={q.key}>
+                      <button type="button" className="admin__queue-overview-item" onClick={() => { setActive(1); setFeedback(null); }}>
+                        <span className={`admin__queue-state admin__queue-state--${q.state}`}>
+                          {QUEUE_STATE_LABELS[q.state]}
+                        </span>
+                        <strong>{q.label}</strong>
+                        <span className="admin__queue-overview-note">{q.note}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p className="admin__asset-meta">
+                  队列状态只反映当前读取路径是否接通；未接通不等于队列为空，也不以静态卡片冒充 Live。
+                  <span className="admin__read-at">读取时间：{queueReadAt ?? "—"}</span>
+                </p>
+              </div>
+
               <div className="admin__panel">
                 <h2>运营说明</h2>
                 <div className="admin__hint">
@@ -483,9 +619,23 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
           {/* 2 待治理工作：四类主队列（责任分流投影，不复制业务真源） */}
           {active === 1 && (
             <>
+              <p className="admin__migration-note">
+                队列是跨工作区任务入口，不是第五种工作区；每条任务只有一个 primary_queue，聚合为只读投影并引用原始表主键与版本，不复制决定真源。
+                <span className="admin__read-at">读取时间：{queueReadAt ?? "—"}</span>
+              </p>
               {GOVERNANCE_QUEUES.map((q) => (
                 <div className="admin__panel" key={q.key}>
-                  <h2>{q.label}</h2>
+                  <div className="admin__queue-head">
+                    <h2>{q.label}</h2>
+                    <span className={`admin__queue-state admin__queue-state--${q.state}`}>
+                      {QUEUE_STATE_LABELS[q.state]}{q.holdId ? ` · ${q.holdId}` : ""}
+                    </span>
+                  </div>
+                  <dl className="admin__queue-meta">
+                    <div><dt>真实数据来源</dt><dd>{q.sourceTables.join(" · ")}</dd></div>
+                    <div><dt>进入条件</dt><dd>{q.entryCondition}</dd></div>
+                    <div><dt>动作边界</dt><dd>{q.actionBoundary}</dd></div>
+                  </dl>
                   {q.live ? (
                     <>
                       {showLogin() ? (
@@ -501,14 +651,17 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                       ) : pendingLoading ? (
                         <div className="admin__empty">加载中…</div>
                       ) : pending.length === 0 ? (
-                        <div className="admin__empty">暂无待签核作品。</div>
+                        <div className="admin__empty">暂无待签核作品（队列真实为空，不以演示数据填充）。</div>
                       ) : (
                         <div className="admin__assets">
                           {pending.map((w) => (
-                            <div className="admin__asset" key={w.work_id}>
+                            <div className={`admin__asset${selectedTaskId === w.work_id ? " is-selected" : ""}`} key={w.work_id}>
                               <div className="admin__asset-head">
                                 <span className="admin__asset-title">{w.title}</span>
                                 <span style={{ display: "flex", gap: 6 }}>
+                                  <button className="admin__send" onClick={() => { setSelectedTaskId(selectedTaskId === w.work_id ? null : w.work_id); setDecisionReason(""); }}>
+                                    {selectedTaskId === w.work_id ? "收起详情" : "查看任务详情"}
+                                  </button>
                                   <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "approved")}>
                                     签核通过
                                   </button>
@@ -518,6 +671,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                                 </span>
                               </div>
                               <div className="admin__asset-meta">版本 {w.revision_no} · 提交于 {w.created_at}</div>
+                              {selectedTaskId === w.work_id && taskDetail(w)}
                               {parseBeats(w.content).length > 0 && (
                                 <div className="admin__asset-beats">
                                   {parseBeats(w.content).map((b, i) => (
@@ -547,6 +701,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
               ))}
             </>
           )}
+
 
           {/* 3 作品治理：审核队列 + 发布管理 */}
           {active === 2 && (
