@@ -429,3 +429,15 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | 来源 | 读取范围 | 用途 |
 |---|---|---|
 | PDW-06 R4 原型 `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | `groups=[…]`（name/desc/title/label/meta/mark）与 `curated-intro`/`group-identity` 结构 | 逐视角身份文案与 mark 的唯一依据 |
+
+**校准记录（2026-12-06）：** 本条中“EXP 结构本就与 R4 一致，未改”为当时的经营判断，已被 Owner 指正（“exp 页面还不太一致”）并由 §27 推翻；HOME 部分结论继续有效。
+
+## 27. 2026-12-06｜EXP 沉浸式单舞台 R4 对齐（MAB-STC-02-EXP-R4-STAGE-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-02-EXP-R4-STAGE-01 | Owner 2026-12-06 指出 EXP 页面与 R4 基线不一致，并按 `MAB-OWNER-SIMPLIFY-01` 授权范围内直接整改。EXP 版式改为 R4 `#expWorkspace` 沉浸式单舞台：一个全幅视觉舞台（装饰渐变不表达地理）+ 右上三枚胶囊工具（`≡ 探索路径`、`↗ 依据与原件`、`返回来处`）+ 左下说明卡（kicker/h1/诚实说明/起点状态/路径控件），叙述与证据为按需浮层；移除旧白卡分栏结构。LIVE 空态移入舞台并如实说明「知识库暂无已发布成果」，不用样例充数。同时修复两项可操作性缺陷：说明卡压住舞台按钮并拦截点击（改为左右分栏预留栏位）；≤767px 说明卡被底部主导航遮挡且压住文字（改为流内沉底并按 D-03 让出墨痕 Mark 区域）。证据层为 `LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋CI（`ci` run 47649914769 SUCCESS @ `42fa39d1`）＋预览部署读回；**不撤销**任何 FAIL 总判定，部署浏览器矩阵、物理真机、真实屏幕阅读器与 Owner 体验签收仍 NOT_RUN，既有 Live HOLD 不变，也不构成 STC-03 启动授权。 | 提交`42fa39d1`；`apps/web/app/explore/ExplorePresentation.tsx`、`apps/web/app/explore/ExploreWorkbench.tsx`、`apps/web/app/explore.css`、`tests/e2e/stc02-c01-home-exp-journey.spec.ts`；`CURRENT.md` §5；`tasks/implementation/MAB/progress.md` 对应回执；预览 `https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app` | EXP 屏幕级布局与交互基线核对；Owner 体验验收；后续 STC-02/STC-03 EXP 相关施工的版式依据 |
+
+| 来源 | 读取范围 | 用途 |
+|---|---|---|
+| PDW-06 R4 原型 `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | `#expWorkspace` 沉浸式结构：全幅舞台、右上圆形/胶囊工具、左下 `exp-world-caption`、底部胶囊 dock、按需证据层 | EXP 屏幕级布局/交互基线的唯一依据（`MAB-PDW-RETRANSLATION-01` 授权范围内） |

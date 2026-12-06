@@ -3144,3 +3144,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **未执行：** 未 promote 生产别名、未改 Vercel 配置、未动生产 DB/权限/Storage/Runtime；部署侧浏览器矩阵、真机、读屏与 Owner 签收仍 NOT_RUN。
 - **部署（本批预览）：** `npx vercel deploy --yes`（Vercel CLI 68.6.0，登录 xiezuojie03-web），源为本地工作树main HEAD `cc7dada0`，得 READY Preview `https://mohen-agent-2-0-iojwbki9r-napoles1.vercel.app`；`vercel curl` 旁路读回 `/`：含「一整个世界 · 等你发现」「让历史文化，流动起来。」「在不同年代、地域与生活之间，遇见意想不到的历史。」「时间、地点、人物与器物，在这里彼此相遇。」`∞` 与 `r4-track-empty` 细提示条各 1 处；未 promote、未改生产别名（仍 `936aa28c`）与 Vercel 配置。
 - **Git：** 代码/文档提交 `cc7dada0`（父 `2cc4200e`，6 文件 +140/−28）已推送 main。
+
+## 2026-12-06｜MAB-STC-02-EXP-R4-STAGE-01｜EXP 沉浸式单舞台按 R4 基线重做＋两项版式缺陷修复
+
+- **Owner指令：** 2026-12-06 当前对话：「主页我看页面基本符合了，但 exp 页面还不太一致……请检查修正」；并沿用同日两条既有指令（只看真实空数据状态、无数据处如实说明；`MAB-OWNER-SIMPLIFY-01` 常规施工直接做完）。
+- **对照依据：** PDW-06 R4 `#expWorkspace` 沉浸式结构——全幅舞台、右上圆形/胶囊工具、左下 `exp-world-caption`、底部胶囊 dock、按需证据层。上一轮 `MAB-STC-02-R4-LIVE-EMPTY-01` 对 EXP 的“结构本就一致、未改”判断在此被推翻并更正。
+- **整改（提交 `42fa39d1`）：**
+  - `ExplorePresentation.tsx` 整文件重写为单舞台：外层仅 `.explore.r4-exp` > `section.r4-exp-stage`，内含装饰性 `.r4-exp-art`（渐变，不表达地理/距离/历史位置）、`.r4-exp-dynamic-stage`、右上 `.r4-exp-tools`（`≡ 探索路径`、`↗ 依据与原件`、`返回来处`，34px 胶囊）、左下 `.r4-exp-caption`（kicker＋h1＋`r4-exp-state`＋路径控件），叙述与证据为按需浮层；移除旧 `r4-exp-topline`/`r4-exp-workarea`/`r4-exp-stage-head|content|foot` 白卡分栏。新增 `caption` 可选 prop。
+  - `ExploreWorkbench.tsx`：LIVE 分支空态移入舞台（`.r4-exp-empty`：「知识库暂无已发布成果」「没有绑定真实来源、修订与公开展示资格的内容」），来源锚点与 H-12/H-13 说明移入说明卡；对象态把 `explore__origin` 与「演示模式 · 模拟夹具」说明移入说明卡，舞台只留 Surface、候选、通知与重置；Demo 舞台内容加 `.r4-exp-demo-stage` 两栏网格（当前对象 / 可转向候选），避免被 flex 横排成三列。
+  - `explore.css`：以 R4 沉浸舞台样式替换旧三栏/四 Tab 块；舞台高度按 `100vh - 86px` 收紧（≤767px 回落到与 HOME 一致的流式高度）。
+- **整改中发现并修复的版式缺陷（真实浏览器实测）：**
+  - LAY-01 可点击性：`.r4-exp-caption` 绝对定位压在舞台视角按钮之上，Playwright 报 `element intercepts pointer events`（`回到起点` 拦截 `时间纵深` 视角 chip）。修复：`.r4-exp-dynamic-stage` 左侧预留说明卡栏位（`clamp(...) + min(392px,46%) + clamp(...)`），交互内容不再落在卡片下方；复测 `overlap=false`、命中层为舞台。
+  - LAY-02 窄屏遮挡：≤767px 说明卡原为浮层，底部被固定主导航（56px）遮挡并压住正文，且被 D-03 墨痕 Mark（right 14 / bottom 80＋56）覆盖。修复：说明卡改为流内沉底 + `margin-bottom: calc(88px + env(safe-area-inset-bottom))`，让出 Mark 区域；舞台不再按视口硬钉高度（演示横幅 68px 会把舞台推到底栏之下），改为与 HOME 一致的 `min-height: calc(100vh - 106px - safe-area)`。
+- **测试与自检：** `pnpm --filter @mohen/web typecheck` PASS；`pnpm --filter @mohen/web build` PASS（多次重建以复核 CSS）；`npx playwright test --workers=1` 跑 `stc01-global-shell`＋`stc02-c01-home-exp-journey`＋`stc02-exp-origin-context`＋`stc02-exp-session-owner-only`＋`stc02-exp-spatial-evidence`＋`stc02-home-discovery` 共 **35/35 PASS**（生产构建 `next start` 承载，非 dev 冷编译）；本机 Chromium 实测 1440×900 与 390×844 的 LIVE/DEMO：横向溢出 0、说明卡与视角按钮 `overlap=false`、console error 0；1440×900 LIVE 文档高度 900（首屏恰好填满，页脚 870—900），DEMO 936（差值即演示横幅 36px，与 HOME 同形），390×844 LIVE 844。
+- **规格校准：** `tests/e2e/stc02-c01-home-exp-journey.spec.ts` 原断言 `.explore__status`（该行已移入说明卡）；改为 `.r4-exp-caption`（诚实 HOLD 文案）与 `.r4-exp-empty`（Live 空态文案），断言语义未放宽。
+- **既有红灯登记（非本批回归）：** `pnpm --filter @mohen/web lint`（`next lint`）会进入交互式 ESLint 初始化向导并退出，属仓库既有配置状态，本次未改其配置；陈旧规格（`stc03-*`、`stc04-personal-space` C-06、`stc05-watch-gallery` C-06/C-02、`stc06-integration-journeys` J7、`five-pages-ui-acceptance`）仍断言已被替换结构，未越权改写。
+- **CI读回：** 提交 `42fa39d1` 的 `ci` 工作流 SUCCESS（run `47649914769`）。
+- **部署：** `npx vercel deploy --yes` 得 Preview `https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app`（READY，源 `42fa39d1`）；`vercel curl` 旁路读回 `/explore` 200，服务端骨架含 `explore r4-exp`，CSS 产物 `/_next/static/css/dfe5b3e5474ba375.css` 含 `r4-exp-caption`/`r4-exp-demo-stage`；未 promote、未改生产别名（仍 `936aa28c`）与 Vercel 配置；匿名访问仍 302（保护生效）。
+- **未执行：** 未做部署地址上的浏览器渲染矩阵（Deployment Protection）、未做物理真机与真实屏幕阅读器实测、未 promote 生产别名、未改生产 DB/Schema/RLS/GRANT/Storage、未接 Live Runtime、未启动 STC-03/04/05。
+- **边界：** 不撤销 `MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 总判定；本地浏览器与生产构建通过不得写成部署 PASS 或 Owner 体验签收；H-12/H-13/H-18 与 Live 数据面继续 HOLD。EXP 演示态仅为内部夹具，不作为产品体验验收依据。

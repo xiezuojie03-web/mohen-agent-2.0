@@ -317,3 +317,62 @@ GitHub提交比较确认：从Preview构建提交`c4012b95`到STC-02代码提交
 - 提交 `7675c9c3` 的 GitHub Actions `build` 工作流：**SUCCESS**（run `47622133281`，job `145995366058`，开始 2026-12-06T07:17:42Z，完成 2026-12-06T07:19:09Z）。
 - CI 通过只证明构建/自动检查在该提交上成立；**不构成产品体验通过**，也不替代部署浏览器矩阵、真机与屏幕阅读器验证。
 - 部署地址与 Owner 体验签收：**NOT_RUN / 未完成**，须由 Owner 指定有效运行地址后执行。
+
+## 13. EXP 版式按 R4 基线重做（内容版本 V1.2 · 2026-12-06）
+
+本节追加于 Owner 指正「主页基本符合、EXP 页面还不太一致」之后，登记 EXP 屏幕级版式重做与随之暴露的两项可操作性缺陷修复。§1—§12 的原判定与证据保持原样，本节只追加事实。
+
+### 13.1 触发与依据
+
+| 项 | 内容 |
+|---|---|
+| 触发 | Owner 2026-12-06：「主页我看页面基本符合了，但 exp 页面还不太一致……请检查修正」；同日既有口径「只看真实空数据状态、无数据处如实说明」＋`MAB-OWNER-SIMPLIFY-01` |
+| 版式基线 | PDW-06 R4 `#expWorkspace`：全幅舞台、右上圆形/胶囊工具、左下 `exp-world-caption`、底部胶囊 dock、按需证据层 |
+| 被推翻的旧判断 | `MAB-STC-02-R4-LIVE-EMPTY-01` 中「EXP 结构本就与 R4 一致、未改」；本轮复核确认 EXP 仍为白卡片分栏（`r4-exp-topline`/`r4-exp-workarea`/`r4-exp-stage-head|content|foot`），与 R4 单舞台不一致 |
+| 提交 | `42fa39d1`（父 `6884172c`，唯一分支 `main`，已推送） |
+
+### 13.2 重做内容
+
+| 面 | 变更 |
+|---|---|
+| 舞台结构 | 外层仅 `.explore.r4-exp` > `section.r4-exp-stage`：全幅舞台铺满导航与页脚之间，不套白卡；`.r4-exp-art` 为装饰渐变，不表达地理、距离或历史位置 |
+| 工具层 | 右上三枚 34px 胶囊：`≡ 探索路径`、`↗ 依据与原件`、`返回来处`；路径与证据为按需浮层（`r4-exp-narrative`/`r4-exp-evidence-drawer`），默认关闭，Escape 关闭 |
+| 说明卡 | 左下 `.r4-exp-caption`：kicker + h1 + 诚实说明 + `.r4-exp-state` 起点状态 + 路径控件（上一步/前一步/回到起点/另开分支/分支 chip） |
+| LIVE 空态 | 移入舞台 `.r4-exp-empty`：「知识库暂无已发布成果」＋「没有绑定真实来源、修订与公开展示资格的内容」；不使用演示样例充数；会话/路径 HOLD 说明（H-12/H-13）保留在说明卡 |
+| 对象态 | `explore__origin` 与「演示模式 · 模拟夹具，不代表正式知识结论或 G5 资格」说明移入说明卡；舞台只留当前对象 Surface、可转向候选、通知与重置 |
+| Demo 舞台内容 | 新增 `.r4-exp-demo-stage` 两栏网格（当前对象 / 可转向候选），避免被舞台 flex 横排成三列并让「重置演示」悬空 |
+
+### 13.3 重做中暴露并修复的版式缺陷
+
+| 编号 | 缺陷 | 证据 | 修复 | 状态 |
+|---|---|---|---|---|
+| EXP-LAY-01 | 左下说明卡绝对定位压在舞台视角按钮上，拦截点击 | `stc02-c01-home-exp-journey` 实测 `locator.click` 报 `<button aria-label="回到起点"> ... intercepts pointer events`，直接导致主旅程用例 30s 超时 | `.r4-exp-dynamic-stage` 左侧预留说明卡栏位（`clamp(16px,2.4vw,34px) + min(392px,46%) + clamp(16px,2vw,28px)`），交互内容不再落在卡片下方 | **已修复 / LOCAL_BROWSER_VERIFIED（几何量测 `overlap=false`，命中层为舞台）** |
+| EXP-LAY-02 | ≤767px 说明卡浮层底部被固定主导航遮挡、正文被 D-03 墨痕 Mark 压住；舞台按视口硬钉高度会被 68px 演示横幅推到底栏之下 | 390×844 截图（文字被 Mark 覆盖）与几何量测（caption 底边落在 788—844 底栏带内） | 说明卡改为流内沉底并 `margin-bottom: calc(88px + env(safe-area-inset-bottom))` 让出 Mark 区域；窄屏舞台改为与 HOME 一致的 `min-height: calc(100vh - 106px - safe-area)` 流式高度，`overflow: visible` | **已修复 / LOCAL_BROWSER_VERIFIED（390×844 LIVE 文档高度 844、说明卡完整可读）** |
+
+### 13.4 本地真实执行矩阵（本批）
+
+| 检查 | 命令/环境 | 结果 |
+|---|---|---|
+| 类型检查 | `pnpm --filter @mohen/web typecheck` | PASS |
+| 生产构建 | `pnpm --filter @mohen/web build` | PASS（多次重建以复核 CSS 产物） |
+| E2E（本地真实 Chromium，单 worker，`next start` 生产构建承载） | `stc01-global-shell`(16) + `stc02-c01-home-exp-journey`(5) + `stc02-exp-origin-context`(4) + `stc02-exp-session-owner-only`(2) + `stc02-explore-spatial-evidence`(1) + `stc02-home-discovery`(7) | **35/35 PASS** |
+| 版式几何（Chromium） | 1440×900 与 390×844 × LIVE/DEMO | 横向溢出 0；说明卡与视角按钮不重叠；console error 0；1440×900 LIVE 文档高度 900（页脚 870—900），DEMO 936（差值即演示横幅 36px，与 HOME 同形）；390×844 LIVE 844 |
+| 规格校准 | `tests/e2e/stc02-c01-home-exp-journey.spec.ts` | 原断言 `.explore__status` 已移入说明卡，改为 `.r4-exp-caption`（诚实 HOLD 文案）与 `.r4-exp-empty`（Live 空态文案）；断言语义未放宽 |
+
+### 13.5 CI 与部署
+
+| 检查 | 状态 | 说明 |
+|---|---|---|
+| 提交 CI | **SUCCESS** | `ci` run `47649914769` @ `42fa39d1` |
+| 包含本批代码的 Preview | **READY** | `https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app`（源 `42fa39d1`，未 promote）；`vercel curl` 读回 `/explore` 200、骨架含 `explore r4-exp`，CSS 产物含 `r4-exp-caption`/`r4-exp-demo-stage` |
+| 部署侧浏览器矩阵 | **NOT_RUN** | 部署开启 Vercel Authentication 保护，执行方仅做内容级读回 |
+| 物理真机 / 真实屏幕阅读器 | **NOT_RUN** | 本批仅有本机 Chromium 模拟视口 |
+| Owner 体验签收 | **未完成** | 须 Owner 以登录态打开并指定有效验收地址 |
+
+### 13.6 维持 HOLD 与边界
+
+- Live Runtime / TaskReceipt / ExecutionReceipt / Checkpoint：HOLD（E-04/P1-02 授权门）。
+- Live 数据面（生产 DB / Schema / Migration / RLS / GRANT / Storage）：HOLD；本批未写任何生产表、未改 Vercel 配置、未 promote 生产别名（仍 `936aa28c`）。
+- H-12 / H-13 / H-18：HOLD；Demo 仍在当前标签页内保存探索状态。
+- STC-03/04/05：未启动，受 `MAB-STC-03-OWNER-SEQUENCE-GATE-01` 冻结。
+- 本节的 PASS 仅指「本地真实浏览器运行 + 生产构建 + CI」，**不得写成部署 PASS、产品体验通过或 Owner 签收**；V1.0 的 FAIL 总判定不撤销，由独立复验或 Owner 裁决更新。
