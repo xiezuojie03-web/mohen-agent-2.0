@@ -61,6 +61,7 @@
 
 
 | MAB-STC-02-ACCEPTANCE-URL-01 | Owner于2026-12-05确认`https://mohen-agent-2-0-nbvcind2e-napoles1.vercel.app`为STC-02 UI唯一验收地址。Vercel只读核验：preview部署`dpl_3XsEBfYDqspA3AR5HAfwqWtfXeBH`，构建提交`c4012b95f464194bf2378cab199f42061a3c7994`，创建于2026-12-05T13:26:40.051Z，READY。生产别名`https://mohen-agent-2-0.vercel.app`当前指向`dpl_2TWip98jLiAr4DBmhX4QJhbFyvXS`（实例`mohen-agent-2-0-38152buug-napoles1.vercel.app`，提交`936aa28c`，STC-01-R2），不得作为STC-02验收地址。Owner在该唯一地址检查UI后明确不满意；OWNER_UX_SIGNOFF保持未通过，R4差异核对/修复以该地址构建提交为基线。本决策只固化验收地址唯一性，不授权alias/promote/部署/数据库/权限变更。 | Owner 2026-12-05指令；Vercel CLI `inspect`/`list`只读证据；CURRENT§5；本条progress回执 | STC-02差异核对、最小修复、Owner复验与STC-06签收 |
+| MAB-STC-02-UX-AUDIT-01 | 2026-12-06 STC-02独立产品体验验收报告V1.0判定FAIL：当前main审计HEAD为c2aec6b64f088c112e4fb9cb3e4fa4f9e23ea83e；代码证据确认4项P1、3项P2。最近READY Preview构建提交c4012b95不包含STC-02代码提交5f32da2a（比较结果领先12个提交），故本次视觉/交互实测NOT_RUN；CI成功但Playwright仅解析规格、未启动浏览器。Owner体验签收未完成，STC-03继续暂缓。本决策不授权整改、部署或下一批施工。原MAB-STC-02-ACCEPTANCE-URL-01地址保留为历史唯一地址记录，但当前部署不再是STC-02代码验收对象。 | `tasks/results/MAB/STC-02_施工成果产品体验独立验收报告_V1.0.md`；PLAN V1.60 §7.2；B3 V1.9 §11.3—§11.4；PDW-00/01/03及PDW-06 R4 | STC-02验收结论、后续整改授权、有效Preview核验与STC-03准入状态 |
 | MAB-B3-V18-01 | 历史内容版本V1.8：B3唯一施工图在V1.7基础上新增Studio §11.5.1—§11.5.10和Admin §11.6.1—§11.6.12；当前Blob 75a11a6e69177bda4deaa1b30192806fbce792dc的正文包含上述内容，但头部元数据仍残留V1.7，本轮V1.9已纠正该标记并继续继承。 | B3 V1.8正文§11.5—§11.6，Blob SHA 75a11a6e69177bda4deaa1b30192806fbce792dc；PLAN V1.59及progress.md MAB-STC-03-BLUEPRINT-01 | 历史版本追溯 |
 | MAB-STC-V18-01 | 历史记录：PLAN V1.58曾为STC-00—STC-06唯一任务合同；现由MAB-STC-V19-01（PLAN V1.59）继承。 | PLAN V1.58 §7.2，历史Blob SHA 923f94ad9391b7cc4853009d1b1ed48b024fa616；B3 V1.8 §11.3—§11.6及§16；MAB-STC-V17-01 | 历史版本与决策追溯 |
 | MAB-STC-V19-01 | 历史任务计划V1.59；当前唯一施工计划已由V1.60继承。V1.59仅校准B3 V1.8指针、STC-02实际状态及STC-03 Owner暂缓安排；原40项Mapping、批次依赖和授权门继续有效。 | PLAN V1.59 Blob SHA f639e674a0db596e9ef307fb8370eb05cd6c7fd2；B3 V1.8历史版本；MAB-STC-V18-01 | 历史版本与决策追溯 |
@@ -326,3 +327,12 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **当前代码核验：** /personal登录门、五区结构、A—H静态定义、行为契约及Personal Host adapter已存在；R4主体交互、个人Demo Repository和Live个人服务不存在；PersonalWorkbench无条件请求/api/auth/me，Demo模式需分流。
 - **独立审查：** B3 §11.7.1覆盖屏幕/组件/状态/数据/网络/Host/失败/施工顺序/验收；Demo可直接施工，Live个人数据保持HOLD。真实浏览器运行未在本次文档任务执行，保留NOT_RUN。
 - **边界：** 本次只修订B3、PLAN及权威状态记录；不改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不启动STC-04代码施工；不改变STC-02 Owner验收等待和STC-03暂缓安排。
+
+
+## 17. 2026-12-06｜STC-02 HOME / EXP施工成果产品体验独立验收（MAB-STC-02-UX-AUDIT-01）
+
+- **唯一正式验收报告：** `tasks/results/MAB/STC-02_施工成果产品体验独立验收报告_V1.0.md`；报告结论`FAIL`。
+- **审计基线：** main HEAD `c2aec6b64f088c112e4fb9cb3e4fa4f9e23ea83e`；STC-02施工代码提交`5f32da2a4ce44ccea9c454812a88df11194d7b66`；PLAN V1.60；B3 V1.9。
+- **核心发现：** P1四项（HOME→EXP对象身份交接缺失、EXP动态视觉Surface缺失、EXP回退/分支导航缺陷、EXP→HOME返回锚点不完整）；P2三项（HOME漫游循环跳变、MoHen与EXP动作闭环/上下文精度不足、端到端测试断言不足）。
+- **运行证据：** 最近READY Preview仍构建于`c4012b95`，不包含STC-02代码提交；无当前代码有效Preview。GitHub Actions CI #2791成功，但Playwright步骤仅解析规格、不运行浏览器；VISUAL_VERIFIED与INTERACTION_VERIFIED均未取得。
+- **状态与边界：** Owner体验签收未完成；STC-03继续暂缓。报告只包含独立审计、证据和定点整改建议；未修改生产代码/API/DB/Schema/RLS/GRANT/Storage/Runtime/Vercel配置，未部署，未启动其他STC批次。整改、有效Preview部署和后续施工均等待Owner另行决定。
