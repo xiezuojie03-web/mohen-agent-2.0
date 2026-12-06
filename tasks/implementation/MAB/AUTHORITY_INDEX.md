@@ -390,3 +390,13 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | 复验证据层 | 本地隔离实例`http://127.0.0.1:3000`（Next 15.5.28 dev）真实Chromium，六工作面×1440×900/390×844：Header 56/50px、Footer 30/0px、Mark right25/bottom42（桌面浮动）与right14/bottom80（移动）、Dock top56/宽400且主区1440→1040、浮动面板410宽、移动面板362宽、横向溢出0、无console error、Live面板无RUNNING/COMPLETED。E2E`tests/e2e/stc01-global-shell.spec.ts`16/16通过（精确提交SHA与CI读回另记于progress）。 | 本轮提交序列；progress.md对应条目 | 作为代码级与本地浏览器级证据，只能表述为`LOCAL_BROWSER_VERIFIED` |
 | 未覆盖与效力边界 | Vercel部署读回、正式唯一验收地址指定、屏幕阅读器/真实触屏设备实测、Owner体验签收均`NOT_RUN/NOT_DONE`；`MAB-STC-01-DESIGN-AUDIT-01`FAIL总判定不撤销。不授权STC-02复验、STC-03启动、STC-04/STC-05代码施工、R-01真实Runtime接线、数据库/Schema/RLS/GRANT/Storage变更、Vercel配置或部署。 | 审查报告§11、§14；PLAN V1.63 §7.2 STC-01第11条 | 后续任何复验/验收仍须Owner单独授权与真实部署证据 |
 
+## 23. 2026-12-06｜STC-01本批正式唯一验收地址与部署读回（MAB-STC-01-ACCEPT-ADDR-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-01-ACCEPT-ADDR-01 | Owner于2026-12-06授权“指定正式唯一验收地址并授权部署读回＋真机/辅助技术复验”。据此从干净工作树HEAD `8a53e075`创建单个Preview部署并读回；该地址为STC-01本批唯一验收地址，不promote、不改生产别名。 | 提交`8a53e0751c17f2ab41aa7475eedf6def946bb9d1`；CURRENT §5；progress MAB-STC-01-ACCEPT-ADDR-01回执 | Owner体验签收的唯一入口；复验证据链锚点 |
+| 验收地址 | `https://mohen-agent-2-0-boiiomknd-napoles1.vercel.app`；部署`dpl_EyFG27fQDxcXUGqFPMUaYgGEdv2m`；preview/READY；创建2026-12-06 13:08:16 UTC+8。已开启Vercel Authentication（匿名302），Owner需登录态访问。被取代部署`dpl_B7D4f79RYzfMVYaFw3eqNgRkvgsc`（源`cd14bd50`）仅作过程证据。 | `vercel inspect`/`vercel curl`读回；部署CSS与HTML含本批标记 | 证据层`DEPLOY_READBACK_VERIFIED`（内容级），非浏览器渲染级DEPLOY_PASS |
+| 证据分层 | 内容级部署读回PASS（路由状态码、HTML标记、CSS参数）；本地生产构建浏览器矩阵与辅助技术核验PASS（16/16 E2E、对比度AA、焦点可见、Escape回焦、200%放大无溢出、reduced-motion生效）；部署地址浏览器矩阵、物理真机、真实屏幕阅读器`NOT_RUN`；Owner体验签收`NOT_DONE`。 | `.mohen/stc01-a11y-after.json`、`.mohen/deploy/`（本地过程证据，不入库） | 不得以任一单项替代Owner签收 |
+| 附带修复与发现 | 页尾9px文字对比度由3.84提升至6.17（`--mo-muted`→`--mo-ink-700`），并在E2E加AA下限断言；新发现既有缺陷：`/`在`prefers-reduced-motion: reduce`下稳定触发React水合错误#418，根因`apps/web/app/components/HomeDiscoveryStage.tsx:99—103`，属HOME/STC-02范围，本批未改。 | 提交`8a53e075`；复现3/3（no-preference 0/3） | 水合缺陷是否并入STC-02由Owner决定 |
+
+

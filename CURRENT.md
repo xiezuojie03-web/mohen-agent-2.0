@@ -6,6 +6,7 @@
 STC-01代码/测试/文档提交：SHA见progress.md最新回执（MAB-STC-01-V15-01）
 STC-01-R定点整改与独立复验：代码ce2ea3f2、测试533689ab、文档见progress.md最新回执（MAB-STC-01-R-01）；报告tasks/results/MAB/墨痕_STC-01-R_定点整改与独立复验报告_20261205_V1.0.md
 STC-01第二批定点整改与第三批真实浏览器复验：代码/测试4011d48f、文档02410a86、回执062f4382（起始HEAD 5bfdcc40）；见progress.md MAB-STC-01-RECTIFY-01回执；证据层`LOCAL_BROWSER_VERIFIED`
+STC-01本批验收地址与部署读回（MAB-STC-01-ACCEPT-ADDR-01）：页尾AA修复8a53e075；指定验收地址`https://mohen-agent-2-0-boiiomknd-napoles1.vercel.app`（`dpl_EyFG27fQDxcXUGqFPMUaYgGEdv2m`，preview/READY，源HEAD 8a53e075）；见progress.md对应回执；证据层`DEPLOY_READBACK_VERIFIED`（内容级），部署浏览器矩阵/真机/读屏NOT_RUN
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.63
@@ -97,10 +98,16 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 
 STC-01第二批定点整改与第三批真实浏览器复验完成（2026-12-06，`MAB-STC-01-RECTIFY-01`，起始HEAD `5bfdcc40`）：E-01—E-08按Owner裁决D-01/D-02/D-03落地（Header浅纸56/54/50与teal-700品牌、30/28/0单行Footer＋真实公开链接与新增`/about`、Mark/Dock/面板参数、Live用户可见离线表达并保留未发送输入、Studio单一委托回执调用全局Host、member不再显示“访客”、Admin来源健康移入工具区）。证据为本地隔离实例（`http://127.0.0.1:3000`，Next 15.5.28 dev）真实Chromium六工作面×1440×900/390×844实测：Header 56/50、Footer 30/0、Mark right25/bottom42与right14/bottom80、Dock top56宽400且主区1440→1040、浮动面板410宽、移动面板362宽、横向溢出0、无console error、Live面板无RUNNING/COMPLETED；`tests/e2e/stc01-global-shell.spec.ts`16/16通过。该证据层为`LOCAL_BROWSER_VERIFIED`，不等于部署验证或Owner体验签收；`MAB-STC-01-DESIGN-AUDIT-01`FAIL总判定不撤销。Live段（E-04/P1-02）继续HOLD。
 
-- 历史唯一Owner验收地址：`https://mohen-agent-2-0-nbvcind2e-napoles1.vercel.app`（部署`dpl_3XsEBfYDqspA3AR5HAfwqWtfXeBH`，构建提交`c4012b95f464194bf2378cab199f42061a3c7994`，创建于2026-12-05 21:26:40 UTC+8）。该READY Preview比STC-02代码提交`5f32da2a`早12个提交，不含本次施工成果，不能作为当前STC-02验收对象；Vercel确认其为部署实例URL，不能通过alias原地更新。生产别名`https://mohen-agent-2-0.vercel.app`当前指向`mohen-agent-2-0-38152buug-napoles1.vercel.app`（`936aa28c`，STC-01-R2），不得作为STC-02验收证据。
+- **STC-01本批正式唯一验收地址（2026-12-06 Owner授权指定）：** `https://mohen-agent-2-0-boiiomknd-napoles1.vercel.app`；部署ID `dpl_EyFG27fQDxcXUGqFPMUaYgGEdv2m`；target=preview、status=READY；创建时间2026-12-06 13:08:16 UTC+8；部署来源为本地干净工作树、HEAD `8a53e0751c17f2ab41aa7475eedf6def946bb9d1`（含第二批整改与页尾AA对比度修复）；未promote、未改生产别名。**部署已开启Vercel Authentication保护**，匿名访问302，Owner需以Vercel登录态打开；部署地址上的浏览器渲染矩阵因此由Owner侧执行或另行授权旁路。
+- **已被取代的同批部署：** `https://mohen-agent-2-0-65b37ngn8-napoles1.vercel.app`（`dpl_B7D4f79RYzfMVYaFw3eqNgRkvgsc`，源`cd14bd50`）。保留为过程证据；因随后落地页尾对比度AA修复而落后于HEAD，**不再作为验收地址**。
+- **部署读回（2026-12-06）：** 两个部署均READY；验收地址路由读回`/`、`/explore`、`/watch`、`/admin`、`/about`为200，`/studio`、`/personal`为307（登录门，符合预期）；部署CSS与HTML含本批标记（品牌副标“历史文化 · 当下发现”、SVG工具图标+标签、单行页尾与`/about#about|#help|#rights|#privacy`四项真实链接、五项移动底栏、`.mohen-host__seal`、`--mo-teal-700:#2C665E`、`.mo-global-footer{height:30px}`、`.mo-global-footer__nav a{color:var(--mo-ink-700)}`、`min(410px)`、`width:400px`、`calc(80px + env(safe-area-inset-bottom))`）。属内容级部署证据，不等于浏览器渲染级部署验证。
+- **辅助技术/响应式核验（本地生产构建`next start`，与部署同源）：** 地标与可访问名称齐全（4个nav均带aria-label、1个main、1个footer、Mark有aria-label与aria-expanded、装饰图标aria-hidden）；对比度品牌6.54、导航6.5、激活态5.57、页尾6.17均达AA（页尾原为3.84，本批已修）；22/21次Tab焦点0处不可见；区序桌面header→main→footer、移动header→main→底栏→Host；搜索面板Escape关闭并回焦PASS；文字放大200%无横向溢出PASS；`prefers-reduced-motion: reduce`下动效时长≈0。**物理真机与真实屏幕阅读器仍NOT_RUN**。
+- **新发现的既有缺陷（不在本批范围，未修改）：** `/`在`prefers-reduced-motion: reduce`下稳定触发React水合错误#418（3/3复现；`no-preference`下0/3）。根因在`apps/web/app/components/HomeDiscoveryStage.tsx:99—103`：`useState`初始化直接读`window.matchMedia`，服务端取`true`、客户端取`false`，“暂停漫游/继续漫游”文案不一致。属HOME（STC-02）范围，须另行授权处理。
+- **当前验收结论：** STC-02独立产品体验验收报告V1.0判定FAIL（4项P1、3项P2），本批STC-01整改不改变该结论。本批16条E2E为真实浏览器运行（不是CI规格解析）；部署地址、部署读回与本地生产构建浏览器矩阵已完成，但部署地址上的浏览器渲染矩阵、真机与读屏仍NOT_RUN，Owner体验签收NOT_DONE，不得表述为DEPLOY_PASS或OWNER_UX_SIGNOFF。
+- **下一步：** Owner用Vercel登录态打开验收地址做体验签收；若需执行方在部署环境跑完整浏览器矩阵，须另行授权关闭该预览部署保护或提供自动化旁路密钥；`HomeDiscoveryStage`水合错误#418是否并入STC-02由Owner决定；STC-01是否关闭以独立复验结论为准。STC-02仍FAIL且Owner签收未完成，STC-03继续暂停。Live写入、H-13/E-04接线仍HOLD。
 - **最新骨架查看Preview（非验收签收）：** https://mohen-agent-2-0-b8se95oku-napoles1.vercel.app。部署ID dpl_3k6BiFN1XBtiyiSBLHXGskrWurqp，状态READY，构建提交fb2f7a6906eb320e4d1380d783be807e795b9f86，包含STC-02代码提交5f32da2a。GitHub比较至审查HEAD 880da159的18个后续提交仅修改文档/报告/状态文件，应用源码等价；未执行promote/生产alias，尚未被Owner指定为正式验收地址。本次没有取得浏览器会话，视觉/交互NOT_RUN。
-- **当前验收结论：** STC-02独立产品体验验收报告V1.0判定FAIL（4项P1、3项P2），本批STC-01整改不改变该结论。本批评测的16条E2E为真实浏览器运行（不是CI规格解析）；Vercel部署读回、正式唯一验收地址指定、屏幕阅读器/真机触屏实测与Owner体验签收仍NOT_RUN/NOT_DONE，不得表述为DEPLOY_PASS或OWNER_UX_SIGNOFF。
-- **下一步：** 由Owner决定是否指定正式唯一验收地址并授权部署读回与真机/辅助技术复验；STC-01是否关闭以独立复验结论为准，不由本批施工方自评。STC-02仍FAIL且Owner签收未完成，STC-03继续暂停。Live写入、H-13/E-04接线仍HOLD。
+- **当前验收结论：** STC-02独立产品体验验收报告V1.0判定FAIL（4项P1、3项P2），本批STC-01整改不改变该结论。本批16条E2E为真实浏览器运行（不是CI规格解析）；部署地址、部署读回与本地生产构建浏览器矩阵已完成，但部署地址上的浏览器渲染矩阵、真机与读屏仍NOT_RUN，Owner体验签收NOT_DONE，不得表述为DEPLOY_PASS或OWNER_UX_SIGNOFF。
+- **下一步：** Owner用Vercel登录态打开验收地址做体验签收；若需执行方在部署环境跑完整浏览器矩阵，须另行授权关闭该预览部署保护或提供自动化旁路密钥；`HomeDiscoveryStage`水合错误#418是否并入STC-02由Owner决定；STC-01是否关闭以独立复验结论为准。STC-02仍FAIL且Owner签收未完成，STC-03继续暂停。Live写入、H-13/E-04接线仍HOLD。
 - Owner决策项（D-01—D-06）未获批前：不修改生产数据库/Schema/RLS/GRANT、不动Storage/Vercel配置、不部署、不调用未授权付费模型。
 - E-04/P1-02（全局MoHen真实Runtime事件链）继续HOLD：Host只呈现QUIET+诚实HOLD态；D-01/D-02设计裁决不等于Runtime接线授权，仍须P1-02/E-04独立专业授权。
 - STC-06最终验收分层：DEMO_PASS/LIVE_PASS/CI_PASS/DEPLOY_PASS/OWNER_UX_SIGNOFF互不替代；Owner签收以真实运行产品为准。
