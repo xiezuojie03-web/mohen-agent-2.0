@@ -139,3 +139,53 @@ test("A-02 selected governance task shows precise revision, decision panel and a
   await expect(detail.locator(".admin__decision")).toContainText("不写入真源");
   await expect(gate.getByRole("button", { name: "收起详情" })).toBeVisible();
 });
+
+test("A-11 Admin demo fixture drives independent queue with zero /api/** and restores after refresh", async ({ page }) => {
+  const sessionKey = "mohen:demo-session:v1";
+  await page.addInitScript((key) => {
+    // reload() 也会执行 init script；只在首次进入时种入会话，否则会抹掉待验证的持久化状态。
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, JSON.stringify({
+      schemaVersion: 1,
+      actor: "demo:reviewer",
+      fixtureVersion: 1,
+      startedAt: new Date().toISOString(),
+      mohenTask: null,
+      handoffTrail: [],
+      surfaceResets: {},
+      expState: null,
+      studioState: null,
+      adminState: null,
+    }));
+  }, sessionKey);
+
+  const apiCalls: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/api/")) apiCalls.push(request.url());
+  });
+  await page.goto("/admin?demo=1");
+  await expect(page.locator(".admin__demo-banner")).toContainText("四队列与治理动作均为模拟投影");
+
+  await page.getByRole("button", { name: /待治理工作/ }).click();
+  const gate = page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" });
+  await expect(gate).toContainText("演示作品 · 金泽桥寺");
+  await gate.getByRole("button", { name: "查看任务详情" }).first().click();
+  await expect(gate.locator(".admin__task-detail")).toContainText("work demo:work/jinze-bridges");
+  await gate.getByRole("button", { name: "签核通过" }).first().click();
+  await expect(gate.locator(".admin__asset")).toHaveCount(1);
+
+  await page.reload();
+  await page.getByRole("button", { name: /待治理工作/ }).click();
+  const restored = page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" });
+  await expect(restored).toContainText("演示作品 · 寺与水道");
+  expect(await page.evaluate((key) => sessionStorage.getItem(key), sessionKey)).toBeTruthy();
+  expect(apiCalls).toEqual([]);
+});
+
+test("A-11 Live independent queue stays empty and never injects demo tasks", async ({ page }) => {
+  await page.goto("/admin");
+  await page.getByRole("button", { name: /待治理工作/ }).click();
+  const gate = page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" });
+  await expect(gate).toContainText("请用审核者账号登录。");
+  await expect(gate).not.toContainText("演示作品 · 金泽桥寺");
+});

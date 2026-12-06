@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { AgentDecision, Material } from "@mohen/agent-runtime";
 import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
 import type { Beat, DirectorPlan, WorkPanels } from "../../lib/studio-creation";
@@ -8,6 +8,8 @@ import { STAGE_LABELS, deriveActiveStage, deriveUGates } from "../../lib/studio-
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
 import type { TypedRefV1 } from "../lib/mohen/types";
 import { useMohenHost } from "../lib/mohen/host-context";
+import { isDemoMode } from "../lib/mohen/demo/demo-session";
+import { DEMO_WORKBENCH_DISCLAIMER, demoFetch, readStudioDemoSnapshot } from "../lib/mohen/demo/workface-demo-api";
 
 type StudioProject = {project_id:string;project_title:string;research_scope?:unknown};
 // The existing Runner writes only bounded terminal diagnostics. A D00
@@ -86,7 +88,14 @@ function ColumnHead({ no, title, desc }: { no: string; title: string; desc: stri
   );
 }
 
-export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = {}) {
+export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId?: string; demo?: boolean } = {}) {
+  // S10（B3 §11.5.5）：DEMO 只走本地 Fixture；forceDemo 保证无会话时绝不回落到真实网络。
+  const apiFetch = useCallback(
+    (input: RequestInfo | URL, init?: RequestInit) => demoFetch(input, init, demo),
+    [demo],
+  );
+  const [demoActive, setDemoActive] = useState(false);
+  useEffect(() => { setDemoActive(demo && isDemoMode()); }, [demo]);
   // C-06 适配器V2：Studio 只向唯一墨痕宿主提供最小情境（当前项目）与返回锚点；
   // E-06（B3 §11.5.6）：本地常驻聊天区与第二消息线程已移除；「询问墨痕」调用全局 Host，
   // 由本工作面 adapter.getContext() 传入当前 Project 的 typed 对象引用（不是权限凭证）。
@@ -105,7 +114,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
         const typedObjectRefs: TypedRefV1[] = [];
         if (projectIdRef.current) {
           typedObjectRefs.push({
-            dataMode: "LIVE",
+            dataMode: demo ? "DEMO" : "LIVE",
             type: "project",
             id: projectIdRef.current,
             sourceSurface: "studio",
@@ -113,7 +122,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
         }
         if (revisionRef.current) {
           typedObjectRefs.push({
-            dataMode: "LIVE",
+            dataMode: demo ? "DEMO" : "LIVE",
             type: "work_revision",
             id: revisionRef.current.revisionId,
             revision: revisionRef.current.revisionId,
@@ -125,7 +134,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
           label: "创作 Studio",
           typedObjectRefs,
           projectRef: projectIdRef.current
-            ? { dataMode: "LIVE", type: "project", id: projectIdRef.current, sourceSurface: "studio" }
+            ? { dataMode: demo ? "DEMO" : "LIVE", type: "project", id: projectIdRef.current, sourceSurface: "studio" }
             : undefined,
           intent: "creation",
           purpose: "studio_work",
@@ -176,7 +185,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     const controller=new AbortController();
     void (async()=>{
       try{
-        const response=await fetch("/api/studio/projects",{cache:"no-store",signal:controller.signal});
+        const response=await apiFetch("/api/studio/projects",{cache:"no-store",signal:controller.signal});
         const body=await response.json();
         if(!response.ok||body.ok!==true||!Array.isArray(body.projects))throw new Error("研究底稿读取失败");
         const items=(body.projects as StudioProject[]).filter(p=>p&&typeof p.project_id==="string"&&typeof p.project_title==="string");
@@ -192,10 +201,10 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
   // 重试时沿用同一个 project_id，避免同一句话生成重复底稿。
   async function ensureProject(brief:string):Promise<string|null>{
     const title=brief.replace(/\s+/g," ").trim().slice(0,40)||"未命名创作";
-    if(projectAttempt.current?.title!==title)projectAttempt.current={title,id:crypto.randomUUID()};
+    if(projectAttempt.current?.title!==title)projectAttempt.current={title,id:`${demo ? "demo:project/" : ""}${crypto.randomUUID()}`};
     setProjectBusy(true);setProjectError(null);
     try{
-      const response=await fetch("/api/studio/projects",{method:"POST",headers:{"content-type":"application/json"},
+      const response=await apiFetch("/api/studio/projects",{method:"POST",headers:{"content-type":"application/json"},
         body:JSON.stringify({project_id:projectAttempt.current.id,title,scope:{auto_created:true}})});
       const body=await response.json();
       if(!response.ok||body.ok!==true||!body.project?.project_id)throw new Error();
@@ -215,7 +224,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     if(!clean||renameBusy)return;
     setRenameBusy(true);setRenameError(null);
     try{
-      const response=await fetch("/api/studio/projects",{method:"PATCH",headers:{"content-type":"application/json"},
+      const response=await apiFetch("/api/studio/projects",{method:"PATCH",headers:{"content-type":"application/json"},
         body:JSON.stringify({project_id:id,title:clean})});
       const body=await response.json();
       if(!response.ok||body.ok!==true||!body.project?.project_id)throw new Error();
@@ -231,14 +240,14 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     if (reopening || busy || projectBusy || productionBusy || production?.status === "RUNNING") return;
     setReopeningProjectId(project.project_id);setProjectError(null);
     try {
-      const tasksResponse=await fetch("/api/studio/tasks",{cache:"no-store"});
+      const tasksResponse=await apiFetch("/api/studio/tasks",{cache:"no-store"});
       const tasksBody=await tasksResponse.json() as {ok?:boolean;tasks?:SavedResearchTask[]};
       if (!tasksResponse.ok || !tasksBody.ok || !Array.isArray(tasksBody.tasks)) throw new Error("已保存研究任务暂时无法读取。");
       const task=tasksBody.tasks.find(t=>t.project_id===project.project_id);
       let restored:{taskId:string;status:"done"|"hold";prompt:string;decision:AgentDecision|null;materialsPending:boolean}|null=null;
       let priorProduction:StudioProductionReadback|null=null;
       if (task) {
-        const statusResponse=await fetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/status`,{cache:"no-store"});
+        const statusResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/status`,{cache:"no-store"});
         const statusBody=await statusResponse.json() as {ok?:boolean;task?:{
           task_id?:string;prompt?:string;status?:string;checkpoint?:unknown
         }};
@@ -261,7 +270,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
           ?decision as AgentDecision:null;
         restored={taskId:task.task_id,status:statusBody.task.status==="done"?"done":"hold",
           prompt:statusBody.task.prompt??task.prompt,decision:validDecision,materialsPending:!validDecision};
-        const prodResponse=await fetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/production`,{cache:"no-store"});
+        const prodResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/production`,{cache:"no-store"});
         if (prodResponse.ok) {
           const p=await prodResponse.json() as {ok?:boolean;production?:StudioProductionReadback|null};
           if(p.ok&&p.production)priorProduction=p.production;
@@ -325,6 +334,49 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
   const [savedWork, setSavedWork] = useState<{ workId: string; revisionId: string; snapshot: string } | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
+  // S10 刷新恢复：从 DemoSession 回读活动 Project/Task/Plan/Work，不重放任何 /api/**。
+  useEffect(() => {
+    if (!demoActive) return;
+    const snapshot = readStudioDemoSnapshot();
+    if (!snapshot) return;
+    setProjects(snapshot.projects);
+    setProjectLoading(false);
+    const projectId = snapshot.activeProjectId ?? snapshot.projects[0]?.project_id ?? "";
+    setProjectId(projectId);
+    const task = snapshot.tasks.find((t) => t.task_id === snapshot.activeTaskId);
+    if (task) {
+      const decision = snapshot.decisions[task.task_id];
+      setCurrentResearch({ taskId: task.task_id, status: task.status });
+      setDelegation({
+        brief: task.prompt,
+        ...(decision ? {
+          judgement: decision.mohenLine,
+          materials: decision.materials,
+          gaps: decision.gaps,
+          clarify: decision.clarifyQuestion,
+          taskRef: task.task_id,
+        } : {}),
+      });
+    }
+    const plan = snapshot.activePlanId ? snapshot.plans[snapshot.activePlanId] : null;
+    if (plan) {
+      setPlans({ planId: plan.planId, planA: plan.planA, planB: plan.planB, facts: plan.facts, brief: plan.brief });
+      const restoredBeats = snapshot.beats[plan.planId];
+      if (restoredBeats?.length) {
+        setSelectedPlan(snapshot.selectedPlan ?? "A");
+        setAdoptedPlanId(plan.planId);
+        setAdoptedDefinition(snapshot.selectedPlan === "B" ? plan.planB : plan.planA);
+        setAdoptedBrief(plan.brief);
+        setBeats(restoredBeats);
+      }
+    }
+    const work = snapshot.activeWorkId ? snapshot.works[snapshot.activeWorkId] : null;
+    if (work) {
+      setSavedWork({ workId: work.workId, revisionId: work.revisionId, snapshot: work.snapshot });
+      setSubmitted(work.submitted);
+    }
+  }, [demoActive]);
+
   // 生产进度（委托后异步 D00–D05 生产，轮询 control.production_runs）
   const [production, setProduction] = useState<StudioProductionReadback | null>(null);
   const [resumeD01Eligible, setResumeD01Eligible] = useState(false);
@@ -340,7 +392,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     const taskId = sourceTaskId;
     void (async () => {
       try {
-        const response = await fetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/source-selection`,
+        const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/source-selection`,
           { cache: "no-store", signal: controller.signal });
         if (response.status === 404) return;
         const body = await response.json();
@@ -359,7 +411,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
   async function acquireSource(taskId: string) {
     setSourceAcquisition({taskId, busy:true, message:"正在核验许可并保存原件…"});
     try {
-      const response = await fetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/source-acquisition`, {
+      const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/source-acquisition`, {
         method:"POST", headers:{"content-type":"application/json"}, body:"{}",
       });
       const body = await response.json();
@@ -391,7 +443,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     setSourceChoices(previous => previous?.taskId === taskId ? {...previous, saving: true, error: null} : previous);
     let errorMessage = "未能确认候选选择。可以重试同一候选。";
     try {
-      const response = await fetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/source-selection`, {
+      const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/source-selection`, {
         method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({candidate_id: candidateId}),
       });
       const body = await response.json() as { ok?: boolean; reason?: string; selection?: { candidate_id?: string } };
@@ -426,7 +478,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     setPrivateSources([]);setSourceChoice("");setSourceReadError(null);
     void(async()=>{
       try{
-        const response=await fetch(`/api/studio/attachments?project_id=${encodeURIComponent(projectId)}`,{
+        const response=await apiFetch(`/api/studio/attachments?project_id=${encodeURIComponent(projectId)}`,{
           cache:"no-store",signal:controller.signal
         });
         const body=await response.json() as {ok?:boolean;originals?:Array<{
@@ -465,7 +517,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     setMediaCandidates(null); setMediaError(null);
     void (async () => {
       try {
-        const response = await fetch(`/api/studio/works/${savedWork.workId}/media-candidates`, {cache:"no-store",signal:controller.signal});
+        const response = await apiFetch(`/api/studio/works/${savedWork.workId}/media-candidates`, {cache:"no-store",signal:controller.signal});
         const body = await response.json();
         if (!response.ok || body.ok !== true || !Array.isArray(body.assets)) throw new Error();
         if (!controller.signal.aborted) setMediaCandidates(body.assets);
@@ -494,7 +546,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
       const fingerprint=JSON.stringify({projectId:activeProjectId,prompt:text,topic:"generic"});
       if(requestAttempt.current?.fingerprint!==fingerprint)
         requestAttempt.current={fingerprint,id:crypto.randomUUID()};
-      const res = await fetch("/api/studio/research-tasks", {
+      const res = await apiFetch("/api/studio/research-tasks", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ prompt: text, topic: "generic", project_id: activeProjectId, idempotency_key: requestAttempt.current.id }),
@@ -584,7 +636,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     setBusy(true);
     setResumeNotice(null);
     try {
-      const response = await fetch(`${path}/resume`, recoverUnderstanding
+      const response = await apiFetch(`${path}/resume`, recoverUnderstanding
         ? {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({recover_understanding:true})}
         : {method:"POST"});
       if (!response.ok) {
@@ -602,7 +654,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
         setResumeNotice("已补跑一次问题理解并保存结果。下一步可从正式检索继续原委托。");
         return;
       }
-      const status = await fetch(`${path}/status`, {cache:"no-store"});
+      const status = await apiFetch(`${path}/status`, {cache:"no-store"});
       const {task} = await status.json() as {task?:{task_id?:string;status?:string;checkpoint?:unknown}};
       const raw = task?.checkpoint;
       const checkpoint = (typeof raw === "string" ? JSON.parse(raw) : raw) as
@@ -640,7 +692,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     productionPollRef.current = setInterval(() => {
       void (async () => {
         try {
-          const response = await fetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/production`, { cache: "no-store" });
+          const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/production`, { cache: "no-store" });
           const body = (await response.json()) as {
             ok?: boolean;
             production?: StudioProductionReadback | null;
@@ -677,7 +729,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     setProductionBusy(true);
     setProductionError(null);
     try {
-      const response = await fetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/production`, {
+      const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/production`, {
         method: "POST", headers: { "content-type": "application/json" },
         body:JSON.stringify({original_id:source.original_id,page_number:pageNumber,...(endStage ? {to_stage:endStage} : {}),...(fromStage ? {from_stage:fromStage} : {})}),cache: "no-store",
       });
@@ -738,7 +790,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     if (!canGeneratePlans || authorizing) return null;
     setAuthorizing(true);
     try {
-      const res = await fetch("/api/studio/dispatch-authorizations", {
+      const res = await apiFetch("/api/studio/dispatch-authorizations", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -781,7 +833,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     setPlansError(null);
     setPreviewPlan(null);
     try {
-      const res = await fetch("/api/studio/director-plans", {
+      const res = await apiFetch("/api/studio/director-plans", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ brief, topic: "generic", project_id: projectId, ...(effectiveDelegation ? { delegation_id: effectiveDelegation } : {}) }),
@@ -825,7 +877,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     setDirecting(true);
     setPlansError(null);
     try {
-      const res = await fetch(`/api/studio/director-plans/${plans.planId}/select`, {
+      const res = await apiFetch(`/api/studio/director-plans/${encodeURIComponent(plans.planId)}/select`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ which, ...(delegationId ? { delegation_id: delegationId } : {}) }),
@@ -844,7 +896,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
         setActiveTab(0);
         setPanelsLoading(true);
         try {
-          const pres = await fetch(`/api/studio/director-plans/${plans.planId}/panels`, {
+          const pres = await apiFetch(`/api/studio/director-plans/${encodeURIComponent(plans.planId)}/panels`, {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify(delegationId ? { delegation_id: delegationId } : {}),
@@ -902,10 +954,10 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
       if (!saved) {
         let creationId = creationRequests.current.get(snapshot);
         if (!creationId) {
-          creationId = crypto.randomUUID();
+          creationId = `${demo ? "demo:work/" : ""}${crypto.randomUUID()}`;
           creationRequests.current.set(snapshot, creationId);
         }
-        const createRes = await fetch("/api/works", {
+        const createRes = await apiFetch("/api/works", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ title, content, creation_id: creationId, project_id: projectId }),
@@ -918,7 +970,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
         setSavedWork(saved);
       }
       // 保存并提交同一导演来源修订；初始草稿不能直接送审。
-      const revisionRes = await fetch(`/api/studio/works/${saved.workId}/revisions`, {
+      const revisionRes = await apiFetch(`/api/studio/works/${saved.workId}/revisions`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -934,7 +986,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
       saved = { ...saved, revisionId: revision.revisionId };
       setSavedWork(saved);
 
-      const res = await fetch(`/api/works/${saved.workId}/submit`, {
+      const res = await apiFetch(`/api/works/${saved.workId}/submit`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ revision_id: saved.revisionId }),
@@ -1115,6 +1167,12 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
 
   return (
     <div className="studio">
+      {demo && (
+        <p className="studio__demo-banner" role="status">
+          {DEMO_WORKBENCH_DISCLAIMER}
+          {!demoActive ? " 演示会话尚未就绪，请从 /demo 进入演示。" : " 当前五阶段仅写 DemoSession。"}
+        </p>
+      )}
       <header className="studio__head">
         <div className="studio__brand">
           <div className="studio__kicker">MOHEN · RESEARCH &amp; CREATION STUDIO</div>

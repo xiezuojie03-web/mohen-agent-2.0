@@ -7,6 +7,15 @@
   display: flex;
   flex-direction: column;
 }
+.studio__demo-banner {
+  margin: 0;
+  padding: 7px 20px;
+  background: var(--mo-teal-50, #edf5f1);
+  border-bottom: 1px solid var(--mo-line);
+  color: var(--mo-ink-700, #35524b);
+  font-size: 12px;
+  line-height: 1.5;
+}
 
 /* ---- 顶部：项目身份与工作面入口（B3 §11.5.2 第2条） ---- */
 .studio__head {

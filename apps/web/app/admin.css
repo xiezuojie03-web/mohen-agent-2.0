@@ -5,6 +5,21 @@
   color: var(--mo-text);
   background: var(--mo-paper-50);
 }
+.admin__demo-banner {
+  margin: 0;
+  padding: 7px 20px;
+  background: var(--mo-teal-50, #edf5f1);
+  border-bottom: 1px solid var(--mo-line);
+  color: var(--mo-ink-700, #35524b);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.admin__demo-fixture ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  font-size: 12px;
+  line-height: 1.8;
+}
 .admin__body {
   display: grid;
   grid-template-columns: 200px 1fr;

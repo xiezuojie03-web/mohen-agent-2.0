@@ -16,6 +16,14 @@ import {
 } from "../../lib/admin-workspaces";
 import { registerWorkfaceAdapterIfAbsent, notifyWorkfaceContextChange } from "../lib/mohen/adapter-contract";
 import type { TypedRefV1 } from "../lib/mohen/types";
+import { isDemoMode } from "../lib/mohen/demo/demo-session";
+import {
+  DEMO_ADMIN_KNOWLEDGE_ASSETS,
+  DEMO_ADMIN_READINESS,
+  DEMO_WORKBENCH_DISCLAIMER,
+  demoFetch,
+  readAdminDemoSnapshot,
+} from "../lib/mohen/demo/workface-demo-api";
 
 function parseBeats(content: string): Beat[] {
   try {
@@ -54,7 +62,14 @@ type PublishedWork = {
   published_at?: string;
 };
 
-export default function AdminWorkbench({ summary }: { summary: ProductionRelationSummary }) {
+export default function AdminWorkbench({ summary, demo = false }: { summary: ProductionRelationSummary; demo?: boolean }) {
+  // A11（B3 §11.6.7）：DEMO 只走本地治理 Fixture；无会话时绝不回落真实网络。
+  const apiFetch = useCallback(
+    (input: RequestInfo | URL, init?: RequestInit) => demoFetch(input, init, demo),
+    [demo],
+  );
+  const [demoActive, setDemoActive] = useState(false);
+  useEffect(() => { setDemoActive(demo && isDemoMode()); }, [demo]);
   const adminWorkspaceRef = useRef(0);
   const adminTaskRef = useRef<{ workId: string; revisionId: string } | null>(null);
   // C-06 适配器V2：Admin 只向唯一墨痕宿主提供最小情境与返回锚点；
@@ -68,7 +83,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
         const typedObjectRefs: TypedRefV1[] = [];
         if (adminTaskRef.current) {
           typedObjectRefs.push({
-            dataMode: "LIVE",
+            dataMode: demo ? "DEMO" : "LIVE",
             type: "work",
             id: adminTaskRef.current.workId,
             revision: adminTaskRef.current.revisionId,
@@ -127,6 +142,18 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   // 操作反馈
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
+  // A11 刷新恢复：四队列/任务/用户/发布快照只从 DemoSession 回读，不调用真实治理 API。
+  useEffect(() => {
+    if (!demoActive) return;
+    const snapshot = readAdminDemoSnapshot();
+    if (!snapshot) return;
+    setSubmitted(snapshot.submitted);
+    setDecided(snapshot.decided);
+    setPending(snapshot.pending);
+    setUsers(snapshot.users);
+    setPublished(snapshot.published);
+  }, [demoActive]);
+
   // A-02（B3 §11.6.3）：选中治理任务后展示对象身份、精确 Revision、权限依据与可执行动作。
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [decisionReason, setDecisionReason] = useState("");
@@ -154,7 +181,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
 
   const refreshUser = useCallback(async () => {
     try {
-      const res = await fetch("/api/auth/me");
+      const res = await apiFetch("/api/auth/me");
       const json = (await res.json()) as { authenticated?: boolean; user?: SessionUser };
       setUser(json.authenticated ? json.user ?? null : null);
     } catch {
@@ -165,7 +192,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   const refreshSubmitted = useCallback(async () => {
     setSubmittedLoading(true);
     try {
-      const res = await fetch("/api/works/submitted");
+      const res = await apiFetch("/api/works/submitted");
       if (res.ok) {
         const json = (await res.json()) as { works?: SubmittedWork[] };
         setSubmitted(json.works ?? []);
@@ -182,7 +209,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   const refreshDecided = useCallback(async () => {
     setDecidedLoading(true);
     try {
-      const res = await fetch("/api/works/decided");
+      const res = await apiFetch("/api/works/decided");
       if (res.ok) {
         const json = (await res.json()) as { works?: DecidedWork[] };
         setDecided(json.works ?? []);
@@ -199,7 +226,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   const refreshPending = useCallback(async () => {
     setPendingLoading(true);
     try {
-      const res = await fetch("/api/governance/gates/pending");
+      const res = await apiFetch("/api/governance/gates/pending");
       if (res.ok) {
         const json = (await res.json()) as { works?: PendingWork[] };
         setPending(json.works ?? []);
@@ -216,7 +243,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   const refreshUsers = useCallback(async () => {
     setUsersLoading(true);
     try {
-      const res = await fetch("/api/admin/users");
+      const res = await apiFetch("/api/admin/users");
       if (res.ok) {
         const json = (await res.json()) as { users?: AdminUser[] };
         setUsers(json.users ?? []);
@@ -233,7 +260,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   const refreshPublished = useCallback(async () => {
     setPublishedLoading(true);
     try {
-      const res = await fetch("/api/admin/publications");
+      const res = await apiFetch("/api/admin/publications");
       if (res.ok) {
         const json = (await res.json()) as { publications?: PublishedWork[] };
         setPublished(json.publications ?? []);
@@ -270,7 +297,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
     setFeedback(null);
     setUnpublishing(workId);
     try {
-      const res = await fetch(`/api/admin/publications/${encodeURIComponent(workId)}/unpublish`, {
+      const res = await apiFetch(`/api/admin/publications/${encodeURIComponent(workId)}/unpublish`, {
         method: "POST",
       });
       const json = (await res.json()) as { ok?: boolean; reason?: string };
@@ -291,7 +318,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
     setLoginBusy(true);
     setLoginError(false);
     try {
-      const res = await fetch("/api/auth/login", {
+      const res = await apiFetch("/api/auth/login", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -312,7 +339,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   async function logout() {
     setFeedback(null);
     try {
-      const response = await fetch("/api/auth/logout", { method: "POST" });
+      const response = await apiFetch("/api/auth/logout", { method: "POST" });
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error("LOGOUT_NOT_ACKNOWLEDGED");
     } catch {
@@ -326,7 +353,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
 
   async function decide(workId: string, revisionId: string, decision: "approved" | "rejected") {
     setFeedback(null);
-    const res = await fetch("/api/governance/gates/decisions", {
+    const res = await apiFetch("/api/governance/gates/decisions", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ work_id: workId, revision_id: revisionId, decision }),
@@ -343,7 +370,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
 
   async function publish(workId: string) {
     setFeedback(null);
-    const res = await fetch(`/api/works/${workId}/publish`, { method: "POST" });
+    const res = await apiFetch(`/api/works/${workId}/publish`, { method: "POST" });
     const json = (await res.json()) as { ok?: boolean; reason?: string };
     if (res.ok && json.ok) {
       setFeedback({ ok: true, text: "已发布，作品对公众可见。" });
@@ -366,7 +393,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
 
   async function toggleUserStatus(userId: string, status: "active" | "disabled") {
     setFeedback(null);
-    const res = await fetch(`/api/admin/users/${userId}/status`, {
+    const res = await apiFetch(`/api/admin/users/${userId}/status`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ status }),
@@ -468,6 +495,12 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
 
   return (
     <div className="admin">
+      {demo && (
+        <p className="admin__demo-banner" role="status">
+          {DEMO_WORKBENCH_DISCLAIMER}
+          {!demoActive ? " 演示会话尚未就绪，请从 /demo 进入演示。" : " 四队列与治理动作均为模拟投影。"}
+        </p>
+      )}
       <div className="admin__body">
         <aside className="admin__sidebar">
           <div className="admin__sidebar-brand">运营管理 · 墨痕</div>
@@ -931,7 +964,16 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
             <div className="admin__panel">
               <h2>知识资产 {legacyChip(["知识资产"])}</h2>
               <p className="admin__hint">私有研究资产与正式G5发布分面分别展示，不能互相替代；运营权限不自动赋予跨用户资料读取权。</p>
-              {isOperator && <KnowledgeAssetInspector />}
+              {demo ? (
+                <div className="admin__demo-fixture">
+                  <p className="admin__asset-meta">演示资产投影（零 /api/**，不写真实资产）：</p>
+                  <ul>
+                    {DEMO_ADMIN_KNOWLEDGE_ASSETS.map((asset) => (
+                      <li key={asset.id}>{asset.label} · {asset.revision} · {asset.source}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : isOperator && <KnowledgeAssetInspector />}
               <h3>合格公开知识投影（只读）</h3>
               {summary.available ? (
                 <div className="admin__assets">
@@ -1061,7 +1103,15 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
               </div>
               <div className="admin__panel">
                 <h2>系统设置 {legacyChip(["系统设置"])}</h2>
-                <ExecutionReadiness enabled={isOperator} />
+                {demo ? (
+                  <div className="admin__demo-fixture">
+                    <ul>
+                      {DEMO_ADMIN_READINESS.map((item) => (
+                        <li key={item.service}>{item.service} · {item.state}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : <ExecutionReadiness enabled={isOperator} />}
               </div>
             </>
           )}

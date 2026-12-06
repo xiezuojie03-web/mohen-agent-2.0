@@ -101,6 +101,22 @@ export interface ProductionRelationSummary {
   visuals: ProductionVisual[];
 }
 
+/** Demo/无数据时的中性摘要：不读取生产真源，也不以样例回填。 */
+export function emptyProductionRelationSummary(): ProductionRelationSummary {
+  return {
+    entities: [],
+    relations: [],
+    storyCount: 0,
+    available: false,
+    evidence: [],
+    stories: [],
+    timeline: null,
+    conflicts: [],
+    openQuestions: [],
+    visuals: [],
+  };
+}
+
 /**
  * 读取真实数据生产链 G5(visual_stage) 的成果，组装为内容生产看板摘要。
  *

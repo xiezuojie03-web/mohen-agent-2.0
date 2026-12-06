@@ -117,3 +117,52 @@ test("S-01 driving U0→U1→U2 reject→U2 adopt derives gate and stage states"
   await expect(page.locator(".studio__stage-gate").nth(3)).toContainText("U3 待确认");
   await expect(page.locator(".studio__gate-hint")).toContainText("下一步关口 U3 作品版本确认（待确认）");
 });
+
+test("S-10 Studio demo fixture runs five stages with zero /api/** and restores after refresh", async ({ page }) => {
+  const sessionKey = "mohen:demo-session:v1";
+  await page.addInitScript((key) => {
+    // reload() 也会执行 init script；只在首次进入时种入会话，否则会抹掉待验证的持久化状态。
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, JSON.stringify({
+      schemaVersion: 1,
+      actor: "demo:creator",
+      fixtureVersion: 1,
+      startedAt: new Date().toISOString(),
+      mohenTask: null,
+      handoffTrail: [],
+      surfaceResets: {},
+      expState: null,
+      studioState: null,
+      adminState: null,
+    }));
+  }, sessionKey);
+
+  const apiCalls: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/api/")) apiCalls.push(request.url());
+  });
+  await page.goto("/studio?demo=1");
+  await expect(page.locator(".studio__demo-banner")).toContainText("模拟操作只写 DemoSession");
+
+  await page.getByLabel("创作委托：想做什么").fill("演示委托：桥与寺");
+  await page.getByRole("button", { name: "提交委托", exact: true }).click();
+  await expect(page.locator(".studio__stage-gate").nth(0)).toContainText("U0 已确认");
+
+  await page.getByRole("button", { name: "生成方案", exact: true }).click();
+  await expect(page.locator(".studio__stage-gate").nth(1)).toContainText("U1 已确认");
+
+  await page.locator(".studio__plan--a").click();
+  await page.getByRole("button", { name: "采纳方案 A", exact: true }).click();
+  await expect(page.locator(".studio__stage-gate").nth(2)).toContainText("U2 已确认");
+
+  const before = await page.evaluate((key) => sessionStorage.getItem(key), sessionKey);
+  expect(before).toBeTruthy();
+  expect(JSON.parse(before!).studioState.activePlanId).toMatch(/^demo:plan\//);
+
+  await page.reload();
+  await expect(page.locator(".studio__stage-gate").nth(0)).toContainText("U0 已确认");
+  await expect(page.locator(".studio__stage-gate").nth(1)).toContainText("U1 已确认");
+  await expect(page.locator(".studio__stage-gate").nth(2)).toContainText("U2 已确认");
+  expect(await page.evaluate((key) => sessionStorage.getItem(key), sessionKey)).toBeTruthy();
+  expect(apiCalls).toEqual([]);
+});

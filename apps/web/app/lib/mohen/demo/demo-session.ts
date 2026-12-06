@@ -49,6 +49,10 @@ export interface DemoSessionV1 {
   surfaceResets: Partial<Record<WorkfaceId, number>>;
   /** EXP 领域探索状态（Session/Trail/候选/分支/证据上下文的序列化快照）；无则 null。 */
   expState: Record<string, unknown> | null;
+  /** STC-03 S10：Studio Demo 领域状态（Project/Research/Plan/WorkRevision 模拟投影）。 */
+  studioState: Record<string, unknown> | null;
+  /** STC-03 A11：Admin Demo 领域状态（四队列/任务/用户/发布的模拟投影）。 */
+  adminState: Record<string, unknown> | null;
 }
 
 function createEmptySession(actor: DemoActorRole): DemoSessionV1 {
@@ -61,6 +65,8 @@ function createEmptySession(actor: DemoActorRole): DemoSessionV1 {
     handoffTrail: [],
     surfaceResets: {},
     expState: null,
+    studioState: null,
+    adminState: null,
   };
 }
 
@@ -97,6 +103,14 @@ export function readDemoSession(): DemoSessionV1 | null {
       expState:
         typeof parsed.expState === "object" && parsed.expState !== null
           ? (parsed.expState as Record<string, unknown>)
+          : null,
+      studioState:
+        typeof parsed.studioState === "object" && parsed.studioState !== null
+          ? (parsed.studioState as Record<string, unknown>)
+          : null,
+      adminState:
+        typeof parsed.adminState === "object" && parsed.adminState !== null
+          ? (parsed.adminState as Record<string, unknown>)
           : null,
     };
   } catch {
