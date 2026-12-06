@@ -3025,4 +3025,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **下游影响：** STC-02独立产品体验验收仍FAIL且Owner签收待定；全局底座问题影响其共同壳验收。STC-03继续暂缓。整改必须另行授权。
 - **执行边界：** 未修改应用代码、测试、API、数据库、Schema、RLS、GRANT、Storage、Agent Runtime、Vercel配置或部署；未修改PDW、B3或PLAN。
 - **正式报告：** tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md；报告Blob SHA 11986b0fddd94750345cfb9736980eae2fe6da47；报告提交cab31bacdf16888678485ef351e7af811651d47f。
-- **状态同步提交：** 报告提交cab31bacdf16888678485ef351e7af811651d47f；AUTHORITY_INDEX新增任务路由提交bd32a9f4d1be02f2b3dfb3cf360de051540b0d3f，记录标签修正提交见本次索引回执；CURRENT状态镜像提交f068d6701fd138798b0a9bc070df69ceccc907e8；AGENTS权威摘要提交afd4008b28bd5da9f852c27b286f4f394696ed05；progress首次回执提交b44c00def42b55edf0fd33c14dc93de31ac267a9。
+- **状态同步提交：** 报告提交cab31bacdf16888678485ef351e7af811651d47f；AUTHORITY_INDEX新增任务路由提交bd32a9f4d1be02f2b3dfb3cf360de051540b0d3f，索引标签修正提交d946b372b919ec5b622c7d65518c4b0e02f0023b；CURRENT状态镜像提交f068d6701fd138798b0a9bc070df69ceccc907e8；AGENTS权威摘要提交afd4008b28bd5da9f852c27b286f4f394696ed05；progress首次回执提交b44c00def42b55edf0fd33c14dc93de31ac267a9。
