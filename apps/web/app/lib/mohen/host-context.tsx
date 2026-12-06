@@ -155,9 +155,9 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
   const dismissedHintSurfaceRef = useRef<WorkfaceId | null>(null);
   const [taskSnapshot, setTaskSnapshot] = useState<ReturnType<DemoMohenAdapter["snapshot"]>>(null);
   const adapterRef = useRef<DemoMohenAdapter | null>(null);
-  // 并列协作布局状态（A）
+  // 并列协作布局状态（A）。D-03 裁决：默认宽 400px（R4 初始值），可调 320—520px。
   const [presentation, setPresentation] = useState<HostPresentation>("overlay");
-  const [dockWidth, setDockWidthState] = useState(384);
+  const [dockWidth, setDockWidthState] = useState(400);
   const [isWide, setIsWide] = useState<boolean>(() => typeof window === "undefined" || window.innerWidth >= 1100);
   const userPresentationRef = useRef(false);
 

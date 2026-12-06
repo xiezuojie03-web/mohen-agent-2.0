@@ -15,8 +15,10 @@ const NAV_ITEMS = [
   { href: "/watch", label: "观看 WATCH" },
 ];
 
+// 角色标签（PDW-00 §10.18.2）：member 是已登录的普通成员，不是访客；
+// "访客/尚未登录"只用于未登录分支。
 const ROLE_LABELS: Record<string, string> = {
-  member: "访客",
+  member: "成员",
   creator: "创作者",
   operator: "运营",
   reviewer: "审核",
@@ -283,7 +285,7 @@ export default function GlobalNav() {
       <nav className="mo-nav" aria-label="全局主导航">
         <Link href="/" className="mo-nav__brand">
           <strong>墨痕</strong>
-          <span>MoHen</span>
+          <span>历史文化 · 当下发现</span>
         </Link>
 
         <div className="mo-nav__links">
@@ -303,9 +305,6 @@ export default function GlobalNav() {
         </div>
 
         <div className="mo-nav__tools">
-          <Link className="mo-nav__tool mo-nav__tool--demo" href="/demo" title="演示体验">
-            演示
-          </Link>
           <button
             ref={searchBtnRef}
             className="mo-nav__tool"
@@ -315,7 +314,11 @@ export default function GlobalNav() {
             aria-haspopup="dialog"
             onClick={() => setOpenMenu(openMenu === "search" ? "" : "search")}
           >
-            搜
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l4.5 4.5" />
+            </svg>
+            <span className="mo-nav__tool-label">搜索</span>
           </button>
           <button
             ref={notifyBtnRef}
@@ -326,7 +329,16 @@ export default function GlobalNav() {
             aria-haspopup="dialog"
             onClick={() => void openNotify()}
           >
-            讯{notificationUnreadCount > 0 ? " " + (notificationUnreadCount > 99 ? "99+" : String(notificationUnreadCount)) : ""}
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 9a6 6 0 1112 0c0 4 1.5 5.5 1.5 5.5H4.5S6 13 6 9z" />
+              <path d="M10 18.5a2 2 0 004 0" />
+            </svg>
+            <span className="mo-nav__tool-label">通知</span>
+            {notificationUnreadCount > 0 && (
+              <span className="mo-nav__count" aria-hidden="true">
+                {notificationUnreadCount > 99 ? "99+" : notificationUnreadCount}
+              </span>
+            )}
           </button>
           <button
             ref={userBtnRef}
@@ -337,7 +349,14 @@ export default function GlobalNav() {
             aria-haspopup="dialog"
             onClick={() => setOpenMenu(openMenu === "user" ? "" : "user")}
           >
-            {user ? (user.username || user.email).slice(0, 1) : "登"}
+            {user ? (
+              (user.username || user.email).slice(0, 1)
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="8.5" r="3.6" />
+                <path d="M4.8 20c1.1-3.4 3.9-5.2 7.2-5.2s6.1 1.8 7.2 5.2" />
+              </svg>
+            )}
           </button>
         </div>
       </nav>
@@ -425,7 +444,7 @@ export default function GlobalNav() {
             <>
               <div className="mo-nav__result-label">{user.email}</div>
               <div className="mo-nav__user-line">
-                {roles.map((r) => ROLE_LABELS[r] || r).join(" · ") || "访客"}
+                {roles.map((r) => ROLE_LABELS[r] || r).join(" · ") || "成员"}
               </div>
               <Link href="/personal" className="mo-nav__user-action">
                 个人空间 Personal Space
@@ -436,6 +455,9 @@ export default function GlobalNav() {
                 </Link>
               )}
               {logoutError && <p role="alert">退出未完成，请重试。</p>}
+              <Link href="/about" className="mo-nav__user-action">
+                关于与帮助
+              </Link>
               <button className="mo-nav__user-action mo-nav__user-logout" onClick={() => void logout()}>
                 退出登录
               </button>
@@ -448,6 +470,9 @@ export default function GlobalNav() {
               </Link>
               <Link href="/register" className="mo-nav__user-action">
                 注册
+              </Link>
+              <Link href="/about" className="mo-nav__user-action">
+                关于与帮助
               </Link>
             </>
           )}

@@ -377,7 +377,8 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
             {user ? (
               <>
                 <span className="admin__auth-role">
-                  {roles.map((r) => ({ member: "访客", creator: "创作者", operator: "运营", reviewer: "审核" }[r] || r)).join(" · ")}
+                  {/* PDW-00 §10.18.2：member 是已登录的普通成员，不是访客；"未登录"才是访客分支。 */}
+                  {roles.map((r) => ({ member: "成员", creator: "创作者", operator: "运营", reviewer: "审核" }[r] || r)).join(" · ")}
                 </span>
                 <span style={{ fontSize: 11, color: "var(--mo-muted)" }}>{user.email}</span>
                 <button className="admin__auth-btn" onClick={() => void logout()}>
@@ -392,7 +393,13 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
 
         <main className="admin__content">
           <div className="admin__header">
-            <h1>{ADMIN_WORKSPACES[active].label}</h1>
+            <div className="admin__header-top">
+              <h1>{ADMIN_WORKSPACES[active].label}</h1>
+              {/* E-08：来源健康入口归入 Admin 自身工具区，不再以固定浮层覆盖全局 Header。 */}
+              <a className="admin__tool-link" href="/admin/sources">
+                来源健康
+              </a>
+            </div>
             <p>运营负责人工作台 · 八工作区 / 四类队列 / 六条治理路径</p>
             <p className="admin__migration-note">
               信息架构已按八工作区重组（体验合同§6）；原「运行概览/资格审核/作品审核/发布管理/知识资产/权限与撤权/用户管理/数据统计/系统设置」入口已全部映射至对应工作区，功能未删除。

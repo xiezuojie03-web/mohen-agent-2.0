@@ -31,10 +31,20 @@ const SURFACE_PATHS: Record<WorkfaceId, string> = {
 // 不产生事件或Receipt，绝不显示 RUNNING/COMPLETED。
 // Demo：由确定性DemoMohenAdapter驱动建议/确认/模拟任务/Receipt/结果返回与跨面交接，
 // 所有产出持续标记「模拟」，不冒充真实Provider执行。
+
+// E-04：普通用户可见的 Live 表达只给白话服务状态。
+// 工程原文（LIVE_HOLD_REASON：Runtime 授权门/适配器/事件接线）保留在 host-context 供审计与适配层，
+// 不作为普通面板主体呈现。
+const LIVE_USER_TITLE = "墨痕暂时无法回应";
+const LIVE_USER_DETAIL =
+  "连接还没有接通。你可以先把想说的写在这里；当前不会发送，也不会执行任何任务。";
+const LIVE_UNSENT_NOTICE = "未发送：墨痕当前无法接收请求，这段内容只留在本页面。";
+
 export default function MohenHost() {
   const host = useMohenHost();
   const router = useRouter();
   const [input, setInput] = useState("");
+  const [liveNotice, setLiveNotice] = useState<string | null>(null);
   const [handoffTarget, setHandoffTarget] = useState<WorkfaceId>("home");
   const anchorRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -75,6 +85,11 @@ export default function MohenHost() {
   function submit() {
     const text = input.trim();
     if (!text) return;
+    if (!isDemo) {
+      // Live 未接通：保留用户输入，明确未发送/未执行，不产生任务或回执。
+      setLiveNotice(LIVE_UNSENT_NOTICE);
+      return;
+    }
     host.submitUserInput(text);
     setInput("");
   }
@@ -181,26 +196,8 @@ export default function MohenHost() {
 
               {!isDemo && (
                 <section className="mohen-host__hold" role="status" aria-live="polite">
-                  <StatusBadge state={host.connection} />
-                  <p className="mohen-host__hold-reason">{host.holdReason}</p>
-                  <p className="mohen-host__meta">
-                    已注册工作面 {host.registeredCount}/6
-                    {host.adapters.length > 0 ? " · 情境适配器已注册，事件尚未接线" : ""}
-                  </p>
-                  <ul className="mohen-host__adapters" aria-label="已注册工作面">
-                    {host.adapters.length === 0 ? (
-                      <li className="mohen-host__adapter">暂无工作面注册</li>
-                    ) : (
-                      host.adapters.map((adapter) => (
-                        <li className="mohen-host__adapter" key={adapter.id}>
-                          {adapter.label} · 情境适配器已注册，事件尚未接线
-                        </li>
-                      ))
-                    )}
-                  </ul>
-                  <p className="mohen-host__boundary-note">
-                    本区域不连接真实 Agent Runtime、数据库、权限服务或持久化存储；不产生任务、事件或回执。
-                  </p>
+                  <strong>{LIVE_USER_TITLE}</strong>
+                  <p className="mohen-host__hold-reason">{LIVE_USER_DETAIL}</p>
                 </section>
               )}
 
@@ -259,24 +256,6 @@ export default function MohenHost() {
                       </p>
                     </div>
                   )}
-
-                  <form
-                    className="mohen-host__input"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      submit();
-                    }}
-                  >
-                    <input
-                      value={input}
-                      onChange={(e) => setInput(e.target.value)}
-                      placeholder="对墨痕说点什么（演示对话）…"
-                      aria-label="演示对话输入"
-                    />
-                    <button type="submit" className="mohen-host__ctrl mohen-host__ctrl--primary" disabled={!input.trim()}>
-                      发送
-                    </button>
-                  </form>
 
                   <details className="mohen-host__handoff" aria-label="情境与上下文交接（演示）">
                     <summary>情境与上下文交接 · 演示</summary>
@@ -347,6 +326,34 @@ export default function MohenHost() {
                     </div>
                   </details>
                 </section>
+              )}
+
+              {/* 统一面板骨架（E-05）：Demo 与 Live 共用同一输入区。
+                  Live 未接通时保留用户输入并明示「未发送/未执行」，不假装接入 Runtime。 */}
+              <form
+                className="mohen-host__input"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submit();
+                }}
+              >
+                <input
+                  value={input}
+                  onChange={(e) => {
+                    setInput(e.target.value);
+                    if (liveNotice) setLiveNotice(null);
+                  }}
+                  placeholder={isDemo ? "对墨痕说点什么（演示对话）…" : "写下你想问墨痕的…（当前不会发送）"}
+                  aria-label={isDemo ? "演示对话输入" : "墨痕输入（当前未接通）"}
+                />
+                <button type="submit" className="mohen-host__ctrl mohen-host__ctrl--primary" disabled={!input.trim()}>
+                  {isDemo ? "发送" : "发送（未接通）"}
+                </button>
+              </form>
+              {!isDemo && liveNotice && (
+                <p className="mohen-host__meta" role="status">
+                  {liveNotice}
+                </p>
               )}
             </div>
           </MohenPanel>

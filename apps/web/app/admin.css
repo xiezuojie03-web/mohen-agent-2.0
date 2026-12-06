@@ -162,6 +162,32 @@
   color: var(--mo-ink-900);
   margin: 0 0 6px;
 }
+/* E-08：Admin 自身工具区（来源健康），不使用固定浮层覆盖全局 Header。 */
+.admin__header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin__header-top h1 {
+  margin: 0;
+}
+.admin__tool-link {
+  font-size: 12px;
+  color: var(--mo-teal-700);
+  text-decoration: none;
+  border: 1px solid var(--mo-line);
+  border-radius: 18px;
+  padding: 6px 12px;
+  background: var(--mo-surface);
+  white-space: nowrap;
+}
+.admin__tool-link:hover,
+.admin__tool-link:focus-visible {
+  border-color: var(--mo-teal-600);
+  background: var(--mo-paper-100);
+}
 .admin__header p {
   margin: 0;
   font-size: 13px;

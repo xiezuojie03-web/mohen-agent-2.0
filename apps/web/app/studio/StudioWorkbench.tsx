@@ -6,6 +6,7 @@ import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
 import type { Beat, DirectorPlan, WorkPanels } from "../../lib/studio-creation";
 import { STAGE_LABELS, deriveActiveStage, deriveUGates } from "../../lib/studio-ugates";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
+import { useMohenHost } from "../lib/mohen/host-context";
 
 type StudioProject = {project_id:string;project_title:string;research_scope?:unknown};
 // The existing Runner writes only bounded terminal diagnostics. A D00
@@ -20,9 +21,12 @@ type StudioProductionReadback = {
   }|null;
 };
 
-type Message = {
-  role: "user" | "mohen";
-  text: string;
+// E-06（B3 §11.5.6 / PDW-00 §9.2.1）：Studio 不实例化局部 Agent、第二消息线程或常驻聊天区。
+// 这里只保留「当前研究委托」的单次回执（委托原话、研究判断、缺口、材料、任务编号），
+// 不保存对话双方消息，也不构成与全局墨痕并列的第二个协作身份。
+type DelegationReceipt = {
+  brief: string;
+  judgement?: string;
   materials?: Material[];
   gaps?: string[];
   clarify?: string | null;
@@ -73,7 +77,10 @@ function ColumnHead({ no, title, desc }: { no: string; title: string; desc: stri
 
 export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = {}) {
   // C-06 适配器V2：Studio 只向唯一墨痕宿主提供最小情境（当前项目）与返回锚点；
-  // 本地常驻聊天助手归属STC-03统一改造（§11.5）；真实事件接线授权前 getAllowedActions 为诚实空列表。
+  // E-06（B3 §11.5.6）：本地常驻聊天区与第二消息线程已移除；「询问墨痕」调用全局 Host，
+  // 由本工作面 adapter.getContext() 传入当前 Project 的 typed 对象引用（不是权限凭证）。
+  // 真实事件接线授权前 getAllowedActions 为诚实空列表。
+  const host = useMohenHost();
   const projectIdRef = useRef("");
   useEffect(() => {
     registerWorkfaceAdapterIfAbsent({
@@ -124,8 +131,9 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
   // QR-06: remember the latest Agent research task so external-AI authorization can bind
   // to the same root; the server verifies ownership before accepting the binding.
   const lastTaskIdRef=useRef<string|null>(null);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [input, setInput] = useState("");
+  // 当前研究委托的单次回执（替代原本地消息线程）；briefDraft 是委托表单字段，不是聊天输入。
+  const [delegation, setDelegation] = useState<DelegationReceipt|null>(null);
+  const [briefDraft, setBriefDraft] = useState("");
   const [busy, setBusy] = useState(false);
   // 外部线索的许可/权利提示（research_leads.acquisition_candidate），FA-019-02。
   const [leadRights, setLeadRights] = useState<Record<string, { license: string; rights: string; availability: string }>>({});
@@ -231,15 +239,14 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
       if (restored) {
         lastTaskIdRef.current=restored.taskId;
         setCurrentResearch({taskId:restored.taskId,status:restored.status,materialsPending:restored.materialsPending});
-        setMessages([
-          {role:"user",text:restored.prompt},
-          {role:"mohen",
-            text:restored.decision?.mohenLine??"已恢复这份研究任务的原始问题。历史材料尚未通过当前读取复核，不能直接作为合格知识使用。",
-            ...(restored.decision?{
-              materials:restored.decision.materials,gaps:restored.decision.gaps,clarify:restored.decision.clarifyQuestion,
-            }:{gaps:["需要重新核对来源、权利和独立知识资格"]}),
-            taskRef:restored.taskId},
-        ]);
+        setDelegation({
+          brief: restored.prompt,
+          judgement: restored.decision?.mohenLine ?? "已恢复这份研究任务的原始问题。历史材料尚未通过当前读取复核，不能直接作为合格知识使用。",
+          ...(restored.decision
+            ? { materials: restored.decision.materials, gaps: restored.decision.gaps, clarify: restored.decision.clarifyQuestion }
+            : { gaps: ["需要重新核对来源、权利和独立知识资格"] }),
+          taskRef: restored.taskId,
+        });
         setProduction(priorProduction);
         setResumeD01Eligible(false);
         pollProduction(restored.taskId);
@@ -444,8 +451,8 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     setProduction(null);
     setResumeD01Eligible(false);
     setProductionError(null);
-    setMessages((m) => [...m, { role: "user", text }]);
-    setInput("");
+    setDelegation({ brief: text });
+    setBriefDraft("");
     setBusy(true);
     try {
       // 用户不选项目：第一句话时后台自动建立研究底稿并绑定本次创作。
@@ -498,31 +505,38 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
           PROVIDER_UNDERSTANDING_NOT_VERIFIED:'研究模型未返回可核实的理解结果',
           SOURCE_OR_QUALIFICATION_UNAVAILABLE:'来源获取或当前知识资格服务暂时不可用，有限结果已保留',
         };
-        setMessages(m=>[...m,{role:'mohen',text:'委托已保存，研究暂停，尚未完成。',taskRef:json.task_id,
-          gaps:json.missing_requirements?.length?json.missing_requirements.map(code=>missing[code]??'相关执行前提尚未满足'):
-            [json.hold_reason==='budget'?'需要核准足够的研究预算':'需要核对执行条件或尚未确认的回执，不能直接重试研究']}]);
+        setDelegation({
+          brief: text,
+          judgement: "委托已保存，研究暂停，尚未完成。",
+          taskRef: json.task_id,
+          gaps: json.missing_requirements?.length
+            ? json.missing_requirements.map((code) => missing[code] ?? "相关执行前提尚未满足")
+            : [
+                json.hold_reason === "budget"
+                  ? "需要核准足够的研究预算"
+                  : "需要核对执行条件或尚未确认的回执，不能直接重试研究",
+              ],
+        });
         return;
       }
       const decision = res.ok && json.ok ? json.decision : undefined;
       if (!decision) {
-        setMessages((m) => [...m, { role: "mohen", text: "这一下没接上，可以再问一次。" }]);
+        setDelegation({ brief: text, judgement: "这一下没接上，可以再问一次。" });
         return;
       }
-      setMessages((m) => [
-        ...m,
-        {
-          role: "mohen",
-          text: decision.mohenLine,
-          materials: decision.materials,
-          gaps: decision.gaps,
-          clarify: decision.clarifyQuestion,
-          degraded: !!json.degraded,
-        },
-      ]);
+      setDelegation({
+        brief: text,
+        judgement: decision.mohenLine,
+        materials: decision.materials,
+        gaps: decision.gaps,
+        clarify: decision.clarifyQuestion,
+        degraded: !!json.degraded,
+        ...(json.task_id ? { taskRef: json.task_id } : {}),
+      });
       // ST-01 saves research/brief only. ST-04 is a separate Creator action:
       // never infer that production has started from the research response.
     } catch {
-      setMessages((m) => [...m, { role: "mohen", text: "这一下没接上，可以再问一次。" }]);
+      setDelegation({ brief: text, judgement: "这一下没接上，可以再问一次。" });
     } finally {
       setBusy(false);
     }
@@ -571,8 +585,14 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
         setResumeNotice("原委托已完成查找。可在待验证候选中选择来源，材料仍待核验。");
         return;
       }
-      setMessages(messages=>[...messages,{role:"mohen",text:decision.mohenLine,taskRef:taskId,
-        materials:decision.materials,gaps:decision.gaps,clarify:decision.clarifyQuestion}]);
+      setDelegation((current) => ({
+        brief: current?.brief ?? "",
+        judgement: decision.mohenLine,
+        materials: decision.materials,
+        gaps: decision.gaps,
+        clarify: decision.clarifyQuestion,
+        taskRef: taskId,
+      }));
       setResumeNotice("已继续原研究委托。");
     } catch {
       setResumeNotice("未能确认续跑结果，请通过资料台核对原任务状态。");
@@ -675,7 +695,8 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
     }
   }
 
-  const lastUserBrief = [...messages].reverse().find((m) => m.role === "user")?.text;
+  // 委托原话来自当前研究委托回执（E-06：不存在第二消息线程）。
+  const lastUserBrief = delegation?.brief || undefined;
 
   const canGeneratePlans = currentResearch?.status === "done" && !currentResearch.materialsPending && Boolean(lastUserBrief);
   const hasWorkDraft = Boolean(selectedPlan && adoptedPlanId && beats?.length);
@@ -903,20 +924,20 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
 
   function startNewConversation(): boolean {
     if (busy || generating || directing || submitBusy || submitLock.current || productionBusy || production?.status === "RUNNING") return false;
-    const hasLocalContent = messages.length > 0 || Boolean(plans) || Boolean(beats?.length) || Boolean(workTitle.trim());
-    if (hasLocalContent && !window.confirm("开始新对话将清空当前页面的临时对话、方案和未保存分镜。服务器上已保存的研究任务、记录及作品不会被删除。确定继续？")) return false;
+    const hasLocalContent = Boolean(delegation) || Boolean(plans) || Boolean(beats?.length) || Boolean(workTitle.trim());
+    if (hasLocalContent && !window.confirm("开始新的委托将清空当前页面的临时委托回执、方案和未保存分镜。服务器上已保存的研究任务、记录及作品不会被删除。确定继续？")) return false;
     stopProductionPoll();
     lastTaskIdRef.current = null;
     setCurrentResearch(null);
     setResumeNotice(null);
     setProductionError(null);
     setProductionBusy(false);
-    setMessages([]);
+    setDelegation(null);
     requestAttempt.current=null;
     // 下一句话会重新建立一份底稿，不复用上一部作品的研究档案。
     setProjectId("");
     projectAttempt.current=null;
-    setInput("");
+    setBriefDraft("");
     setPlans(null);
     setPreviewPlan(null);
     setDirectionReturned(false);
@@ -944,7 +965,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
   }
 
   // S-01：五阶段与 U0—U4 全部由真实页面状态派生；页面打开不算确认，高亮不代表知识资格通过。
-  const userSentDelegation = messages.some((m) => m.role === "user");
+  const userSentDelegation = Boolean(delegation?.brief);
   const researchHold = currentResearch?.status === "hold";
   const gates = deriveUGates({
     userSentDelegation,
@@ -968,8 +989,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
   });
   const nextGate = gates.find((g) => g.status === "pending" || g.status === "rejected") ?? null;
 
-  const lastMohen = [...messages].reverse().find((m) => m.role === "mohen");
-  const materials = [...new Map(messages.flatMap((message) => message.materials ?? []).map((material) => [material.id, material])).values()];
+  const materials = [...new Map((delegation?.materials ?? []).map((material) => [material.id, material])).values()];
   // FA-019-01：素材按类别（史料/事件/关系/当下，取自真实 kind）分组浏览；身份以徽标区分（MHKA-02 §41）。
   const materialCategory = (kind: string) =>
     kind === "event" ? "事件" : kind === "relation" ? "关系" : kind === "present" ? "当下" : "史料";
@@ -977,7 +997,7 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
   const categoryGroups = ["史料", "事件", "关系", "当下"]
     .map((label) => ({ label, items: materials.filter((m) => materialCategory(m.kind) === label) }))
     .filter((g) => g.items.length > 0);
-  const gaps = [...new Set(messages.flatMap((message) => message.gaps ?? []))];
+  const gaps = [...new Set(delegation?.gaps ?? [])];
   // FA-016：研究五节点进展，全部由真实状态派生（非静态进度条）。
   const evidencedCount = materials.filter((m) => m.epistemic === "FACT_EVIDENCED").length;
   const researchNodes: Array<{ key: string; label: string; done: boolean; running: boolean; summary: string }> = [
@@ -1068,12 +1088,19 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
       </header>
 
       <div className="studio__body">
-        {/* 左栏：一句话委托。项目对用户隐形；历史与研究档案收进可折叠的「研究底稿」抽屉。 */}
+        {/* 左栏：创作委托。项目对用户隐形；历史与研究档案收进可折叠的「研究底稿」抽屉。
+            E-06：这里是「委托 + 单次回执」，不是常驻聊天区，也没有第二条消息线程。 */}
         <section className="studio__col studio__col--chat">
           <div className="studio__chat-top">
-            <ColumnHead no="①" title="和墨痕说话" desc="想做什么，直接说" />
-            <button type="button" className="studio__link-btn" aria-expanded={draftsOpen}
-              onClick={()=>setDraftsOpen(v=>!v)}>{draftsOpen?"收起底稿":"研究底稿"}</button>
+            <ColumnHead no="①" title="创作委托" desc="想做什么，直接说" />
+            <span className="studio__chat-actions">
+              <button type="button" className="studio__link-btn" aria-expanded={draftsOpen}
+                onClick={()=>setDraftsOpen(v=>!v)}>{draftsOpen?"收起底稿":"研究底稿"}</button>
+              <button type="button" className="studio__link-btn studio__link-btn--muted"
+                onClick={()=>{notifyWorkfaceContextChange();host.openPanel();}}>
+                询问墨痕当前情境
+              </button>
+            </span>
           </div>
 
           {draftsOpen&&(
@@ -1113,9 +1140,9 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
           {resumeNotice&&<p role="status" className="studio__drawer-note">{resumeNotice}</p>}
 
           <div className="studio__thread">
-            {messages.length === 0 && (
+            {!delegation && (
               <div className="studio__hint">
-                用一句话告诉墨痕你想创作什么历史作品，或先向它了解一个历史主题。
+                用一句话说明你想创作什么历史作品，或先了解一个历史主题。
                 <br />
                 <span style={{ color: "#6b746f", fontSize: 12 }}>
                   （知识库目前只有金泽、绿之丘两个专题，其它题材墨痕会如实说“还没有”。）
@@ -1123,23 +1150,29 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
               </div>
             )}
 
-            {messages.map((m, i) => (
-              <div key={i} className={`studio__msg studio__msg--${m.role}`}>
-                {m.role === "mohen" && <div className="studio__msg-label">墨痕</div>}
-                <div>{m.text}</div>
-                {m.taskRef && <div className="studio__msg-label">任务编号：{m.taskRef}</div>}
-                {m.clarify && <div className="studio__clarify">{m.clarify}</div>}
-                {m.degraded && (
-                  <div className="studio__gap">暂时连不上材料库，以上是墨痕能确定的边界，没有替你补内容。</div>
+            {delegation && (
+              <div className="studio__receipt" role="status" aria-live="polite">
+                <div className="studio__receipt-label">当前委托回执</div>
+                <p className="studio__receipt-brief">委托：{delegation.brief}</p>
+                {delegation.judgement && <p className="studio__receipt-body">{delegation.judgement}</p>}
+                {delegation.taskRef && (
+                  <p className="studio__receipt-meta">研究任务编号：{delegation.taskRef}</p>
+                )}
+                {delegation.clarify && <p className="studio__clarify">{delegation.clarify}</p>}
+                {delegation.degraded && (
+                  <p className="studio__gap">暂时连不上材料库，以上是墨痕能确定的边界，没有替你补内容。</p>
+                )}
+                {delegation.gaps && delegation.gaps.length > 0 && (
+                  <p className="studio__receipt-meta">仍缺：{delegation.gaps.join("、")}</p>
                 )}
               </div>
-            ))}
+            )}
 
-            {projectBusy && <div className="studio__typing">墨痕在准备这次创作的底稿…</div>}
-            {busy && <div className="studio__typing">墨痕在查资料…</div>}
+            {projectBusy && <div className="studio__typing">正在准备这次创作的底稿…</div>}
+            {busy && <div className="studio__typing">正在查资料…</div>}
           </div>
 
-          {messages.length === 0 && (
+          {!delegation && (
             <div className="studio__starters">
               {EXAMPLES.map((s) => (
                 <button key={s} className="studio__tab" onClick={() => void ask(s)}>
@@ -1151,28 +1184,28 @@ export default function StudioWorkbench({ d00TaskId }: { d00TaskId?: string } = 
 
           <div className="studio__composer">
             <input
-              value={input}
+              value={briefDraft}
               placeholder="我想做一部关于……的作品"
-              onChange={(e) => setInput(e.target.value)}
+              onChange={(e) => setBriefDraft(e.target.value)}
               disabled={submitBusy}
               onKeyDown={(e) => {
-                if (e.key === "Enter") void ask(input);
+                if (e.key === "Enter") void ask(briefDraft);
               }}
-              aria-label="向墨痕委托或提问"
+              aria-label="创作委托：想做什么"
             />
             <button
               className="studio__send"
-              disabled={submitBusy || busy || projectBusy || input.trim().length === 0}
-              onClick={() => void ask(input)}
+              disabled={submitBusy || busy || projectBusy || briefDraft.trim().length === 0}
+              onClick={() => void ask(briefDraft)}
             >
-              {busy ? "查…" : "发送"}
+              {busy ? "查…" : "提交委托"}
             </button>
           </div>
 
-          {messages.length > 0 && (
+          {delegation && (
             <button type="button" className="studio__link-btn studio__link-btn--muted"
               disabled={busy || generating || directing || submitBusy || production?.status === "RUNNING"}
-              onClick={startNewConversation}>重新开始另一部作品</button>
+              onClick={startNewConversation}>开始新的委托</button>
           )}
         </section>
 

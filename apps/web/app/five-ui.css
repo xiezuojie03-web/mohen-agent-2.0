@@ -56,18 +56,23 @@ body {
   }
 }
 
-/* ---------- 全局导航 ---------- */
+/* ---------- 全局导航 ----------
+   屏幕级基线：PDW-06 R4 最终父壳（本次仅取末层生效规则）。
+   高度 56/54/50px（桌面/≤900/≤680）；浅纸暖白半透明底；品牌 teal-700；
+   导航 12px；激活态 teal-100 浅底 + 深青字 + 短下划线；工具入口图标 + 文字标签。 */
 .mo-nav {
   position: sticky;
   top: 0;
   z-index: 20;
-  height: 64px;
+  height: 56px;
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 0 24px;
-  background: var(--mo-ink-900);
-  color: #eaf2f0;
+  gap: 20px;
+  padding: 0 clamp(14px, 2.4vw, 34px);
+  background: rgba(255, 254, 250, 0.93);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--mo-line);
+  color: var(--mo-ink-700);
   font-family: var(--mo-font-ui);
 }
 .mo-nav__brand {
@@ -76,71 +81,132 @@ body {
   gap: 10px;
   white-space: nowrap;
   text-decoration: none;
-  color: #fff;
+  color: var(--mo-ink-900);
 }
 .mo-nav__brand strong {
   font-family: var(--mo-font-editorial);
-  font-size: 20px;
-  letter-spacing: 0.06em;
+  font-size: 22px;
+  letter-spacing: 0.08em;
   font-weight: 600;
+  color: var(--mo-teal-700);
 }
 .mo-nav__brand span {
-  font-size: 12px;
-  color: #9fb5b2;
-  letter-spacing: 0.08em;
+  font-size: 10px;
+  color: var(--mo-muted);
+  letter-spacing: 0.12em;
 }
 .mo-nav__links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   margin: 0 auto;
 }
 .mo-nav__link {
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 14px;
-  color: #c7d7d4;
+  position: relative;
+  padding: 7px 10px;
+  border-radius: 22px;
+  font-size: 12px;
+  color: var(--mo-ink-700);
   text-decoration: none;
+  white-space: nowrap;
   transition: background 0.15s ease, color 0.15s ease;
 }
 .mo-nav__link:hover {
-  color: #fff;
+  background: var(--mo-paper-100);
 }
 .mo-nav__link.is-active {
+  background: var(--mo-teal-100);
+  color: var(--mo-teal-700);
+  font-weight: 600;
+}
+.mo-nav__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
   background: var(--mo-teal-700);
-  color: #fff;
+  transform: translateX(-50%);
 }
 .mo-nav__tools {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
 }
 .mo-nav__tool {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  color: #c7d7d4;
-  font-size: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 11px;
+  border-radius: 22px;
+  color: var(--mo-ink-700);
+  font-size: 12px;
+  font-family: inherit;
   background: transparent;
   border: none;
-  cursor: default;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mo-nav__tool:hover,
+.mo-nav__tool[aria-expanded="true"] {
+  background: var(--mo-paper-100);
+  color: var(--mo-teal-700);
+}
+.mo-nav__tool svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.mo-nav__tool-label {
+  font-size: 12px;
+}
+.mo-nav__count {
+  position: absolute;
+  top: 0;
+  right: 1px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border: 1.5px solid var(--mo-surface);
+  border-radius: 10px;
+  background: var(--mo-danger);
+  color: #fff;
+  font-size: 9px;
+  line-height: 12px;
+  text-align: center;
 }
 .mo-nav__tool--avatar {
-  background: var(--mo-teal-600);
-  color: #fff;
+  width: 36px;
+  min-height: 36px;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--mo-line);
+  background: var(--mo-teal-100);
+  color: var(--mo-teal-700);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
+}
+.mo-nav__tool--avatar:hover {
+  background: var(--mo-teal-100);
+  border-color: var(--mo-teal-600);
 }
 .mo-nav-wrap {
   position: relative;
 }
 .mo-nav__panel {
   position: absolute;
-  top: 52px;
+  top: 60px;
   right: 0;
-  width: 340px;
+  width: 410px;
   max-width: 92vw;
   background: var(--mo-white);
   border: 1px solid var(--mo-line);
@@ -781,64 +847,157 @@ body {
 
 /* ---------- 全局壳（G-01/G-03）---------- */
 .mo-shell-main {
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - 56px);
 }
 
-/* ---------- 全局页尾 ---------- */
+/* ---------- 全局页尾 ----------
+   D-02 Owner 裁决（2026-12-06）：R4 最终父壳的 30px 单行信息条为唯一可见 Footer。
+   桌面 30px / ≤900 28px / ≤680 不占主布局高度（隐藏）；.footer-inner 完整三组内容不常驻。
+   必要公开入口（关于 / 帮助 / 来源与权利 / 隐私）由信息条内真实链接承接。 */
 .mo-global-footer {
+  height: 30px;
+  min-height: 30px;
+  max-height: 30px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
   border-top: 1px solid var(--mo-line);
   background: var(--mo-paper-50);
-  padding: 40px 24px calc(40px + env(safe-area-inset-bottom));
+  font-size: 9px;
+  line-height: 1.2;
+  color: var(--mo-muted);
 }
 .mo-global-footer__inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 32px;
-  align-items: start;
+  display: none;
 }
-.mo-global-footer__brand strong {
-  display: block;
-  font-family: var(--mo-font-editorial);
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--mo-ink-900);
-  letter-spacing: 0.06em;
-}
-.mo-global-footer__brand p {
-  margin: 8px 0 0;
-  font-size: 13px;
-  color: var(--mo-muted);
-  line-height: 1.7;
-  max-width: 420px;
-}
-.mo-global-footer__links {
+.mo-global-footer__bottom {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  justify-self: end;
-  text-align: right;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  white-space: nowrap;
+  font-size: 9px;
+  color: var(--mo-muted);
 }
-.mo-global-footer__links a {
-  font-size: 13px;
+.mo-global-footer__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mo-global-footer__nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+.mo-global-footer__nav a {
   color: var(--mo-muted);
   text-decoration: none;
 }
-.mo-global-footer__links a:hover,
-.mo-global-footer__links a:focus-visible {
+.mo-global-footer__nav a:hover,
+.mo-global-footer__nav a:focus-visible {
+  color: var(--mo-teal-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .mo-nav {
+    height: 54px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .mo-global-footer {
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    padding: 0 14px;
+  }
+}
+
+/* ---------- 公开信息页（关于 / 帮助 / 来源与权利 / 隐私）---------- */
+.mo-about {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  font-family: var(--mo-font-ui);
+  color: var(--mo-ink-900);
+  line-height: 1.8;
+}
+.mo-about__head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--mo-line);
+}
+.mo-about__eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
   color: var(--mo-teal-700);
 }
-.mo-global-footer__bottom {
-  max-width: 1200px;
-  margin: 24px auto 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--mo-line);
+.mo-about h1 {
+  margin: 0 0 12px;
+  font-family: var(--mo-font-editorial);
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.mo-about__lead {
+  margin: 0;
+  font-size: 15px;
+  color: var(--mo-ink-700);
+}
+.mo-about__toc {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
   flex-wrap: wrap;
-  font-size: 12px;
+  gap: 10px 18px;
+  margin: 20px 0 8px;
+  font-size: 13px;
+}
+.mo-about__toc a {
+  color: var(--mo-teal-700);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+}
+.mo-about__toc a:hover,
+.mo-about__toc a:focus-visible {
+  border-bottom-color: var(--mo-teal-700);
+}
+.mo-about__section {
+  padding: 24px 0 6px;
+  border-top: 1px solid var(--mo-line);
+  margin-top: 20px;
+}
+.mo-about__section h2 {
+  margin: 0 0 12px;
+  font-family: var(--mo-font-editorial);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--mo-ink-900);
+}
+.mo-about__section p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--mo-ink-700);
+}
+.mo-about__section ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--mo-ink-700);
+}
+.mo-about__section li {
+  margin-bottom: 8px;
+}
+.mo-about__section a {
+  color: var(--mo-teal-700);
+}
+.mo-about__note {
+  font-size: 13px;
   color: var(--mo-muted);
 }
 
@@ -847,8 +1006,38 @@ body {
   display: none;
 }
 @media (max-width: 767px) {
+  .mo-nav {
+    height: 50px;
+    padding: 0 12px;
+  }
+  .mo-nav__brand strong {
+    font-size: 19px;
+  }
+  .mo-nav__brand span {
+    display: none;
+  }
   .mo-nav__links {
     display: none;
+  }
+  .mo-nav__tool {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    justify-content: center;
+    padding: 7px;
+    gap: 0;
+  }
+  .mo-nav__tool-label {
+    display: none;
+  }
+  .mo-nav__tool svg {
+    width: 18px;
+    height: 18px;
+  }
+  .mo-nav__panel {
+    top: 58px;
+    right: 10px;
+    width: calc(100vw - 20px);
   }
   .mo-mobile-nav {
     display: grid;
@@ -882,20 +1071,30 @@ body {
     font-weight: 600;
   }
   .mo-shell-main {
-    min-height: calc(100vh - 64px);
+    min-height: calc(100vh - 50px);
     padding-bottom: calc(56px + env(safe-area-inset-bottom));
   }
+  /* D-02：手机端页尾不占主布局高度（必要入口保留在账户菜单）。 */
   .mo-global-footer {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    display: none;
+    height: 0;
+    min-height: 0;
+    max-height: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
   }
 }
 
 
-/* ---------- 全局墨痕宿主（G-04/C-06 统一状态宿主，PDW-00 §9.2 + R4 屏幕基线）---------- */
+/* ---------- 全局墨痕宿主（G-04/C-06 统一状态宿主，PDW-00 §9.2 + R4 屏幕基线）----------
+   D-03 Owner 裁决（2026-12-06）：桌面 bottom 42px；移动端 right 14px、
+   bottom calc(80px + env(safe-area-inset-bottom))；Mark 56×56 浅色细边低强度阴影；
+   面板约 410px / 70vh；Dock top 56px、默认宽 400px。 */
 .mohen-host {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 25px;
+  bottom: 42px;
   z-index: 40;
   display: flex;
   flex-direction: column;
@@ -904,19 +1103,19 @@ body {
 }
 .mohen-host__seal {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  border: 2px solid var(--mo-warm-accent);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   background: var(--mo-ink-900);
-  color: #f4efe4;
+  color: #f7faf5;
   font-family: var(--mo-font-editorial);
   font-size: 20px;
   font-weight: 600;
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(16, 42, 40, 0.22);
+  box-shadow: 0 10px 28px rgba(22, 61, 53, 0.22);
 }
 .mohen-host__seal:hover {
   border-color: var(--mo-teal-600);
@@ -982,11 +1181,11 @@ body {
   padding: 2px 4px;
 }
 
-/* 协作面板：桌面 360—420px / max-height 72vh（R4） */
+/* 协作面板：R4 精确屏幕值 410px / 70vh（D-03）。 */
 .mohen-host__panel {
-  width: 384px;
-  max-width: calc(100vw - 32px);
-  max-height: 72vh;
+  width: min(410px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+  max-height: min(70vh, 650px);
   background: var(--mo-surface);
   border: 1px solid var(--mo-line);
   border-radius: var(--mo-radius-panel);
@@ -1479,21 +1678,22 @@ body {
 }
 
 /* 并列协作布局（A，B3 §11.2）：EXP/Studio/WATCH 桌面端工作舞台与 MoHen 并排；
-   HOME/Admin/Personal Space 维持浮动浮层（低干扰）。宽度可调 320—520px（R4）。 */
+   HOME/Admin/Personal Space 维持浮动浮层（低干扰）。宽度可调 320—520px（R4）。
+   D-03：Dock 顶部对齐 56px Header，默认宽 400px。 */
 .mohen-host--docked {
   position: fixed;
-  top: 64px;
+  top: 56px;
   right: 0;
   bottom: 0;
   left: auto;
-  width: var(--mohen-dock-width, 384px);
+  width: var(--mohen-dock-width, 400px);
   align-items: stretch;
   gap: 0;
   z-index: 40;
 }
 .mohen-host--docked .mohen-host__seal {
   position: absolute;
-  left: -52px;
+  left: -72px;
   bottom: 16px;
 }
 .mohen-host--docked .mohen-host__panel {
@@ -1509,7 +1709,7 @@ body {
 }
 /* 工作舞台收缩让位（并列协作）。 */
 body[data-mohen-docked="true"] .mo-shell-main {
-  margin-right: var(--mohen-dock-width, 384px);
+  margin-right: var(--mohen-dock-width, 400px);
 }
 .mohen-host__dock-size {
   display: flex;
@@ -1544,20 +1744,20 @@ body[data-mohen-docked="true"] .mo-shell-main {
 
 @media (max-width: 767px) {
   .mohen-host {
-    right: 10px;
-    bottom: calc(64px + 16px + env(safe-area-inset-bottom));
+    right: 14px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
   }
   .mohen-host__seal {
-    width: 44px;
-    height: 44px;
-    font-size: 17px;
+    width: 56px;
+    height: 56px;
+    font-size: 19px;
   }
   .mohen-host__hint {
     max-width: calc(100vw - 64px);
   }
   .mohen-host__panel {
     width: calc(100vw - 20px);
-    max-height: 68vh;
+    max-height: calc(100dvh - 154px);
   }
 }
 
