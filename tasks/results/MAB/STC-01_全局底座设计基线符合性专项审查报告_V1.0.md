@@ -1,0 +1,376 @@
+# 墨痕 2.0｜STC-01｜全局底座设计基线符合性专项审查报告
+
+- **报告版本：** V1.0
+- **任务编号：** MAB-STC-01-DESIGN-AUDIT-01
+- **审查日期：** 2026-12-06（UTC+8）
+- **仓库/分支：** xiezuojie03-web/mohen-agent-2.0 / main
+- **审查基线HEAD：** 880da1598677b0a6acd2540c595bffa44809605f
+- **当前施工计划/施工图：** PLAN V1.62 / B3 V1.11
+- **独立审查总判定：** **FAIL**
+- **本次生产代码变更：** 无。仅交付审查报告及治理状态同步；未修改应用代码、测试、数据库、API、权限、Runtime、Vercel配置或部署。
+
+---
+
+## 0. 执行结论
+
+本次按Owner授权，以PDW-00—PDW-06最终签收成果为产品体验验收依据，以PDW-06 R4为屏幕级布局、视觉层级和交互基线，对当前main代码、B3 V1.11、测试和部署证据开展独立审查。
+
+**当前工程实现尚未达到PDW最终设计基线。**
+
+| 验收维度 | 判定 | 结论 |
+|---|---|---|
+| 设计权威完整性 | FAIL | 移动导航入口数量、页尾最终形态、墨痕入口定位仍有待Owner裁决的差异 |
+| 施工图符合性 | FAIL | B3全局G-01/G-03/G-04/G-06及§11.2缺少最新视觉参数、完整响应式合同和逐工作面验收矩阵；部分工程事实已过时 |
+| 工程代码符合性 | FAIL | 顶部导航、页尾、墨痕面板及Studio协作界面存在明确偏离或遗漏 |
+| 产品视觉与交互符合性 | NOT_VERIFIED | 未取得本轮真实浏览器会话；六工作面桌面/移动页面实际表现均未执行 |
+
+总判定为FAIL，不是仅因浏览器验证未执行，而是已有可由签收设计、施工图和当前代码直接证明的不符合项。浏览器未执行意味着产品视觉与交互维度不能升级为PASS。
+
+**历史状态边界：** STC-01原工程批次在B3 V1.5/PLAN V1.55冻结输入下的STC-01_PASS_WITH_LIVE_HOLDS及STC-01-R整改复验结论保留为历史事实，不篡改原报告；但不等于本次针对PDW最终设计基线及当前B3 V1.11的独立符合性审查通过。PLAN V1.62 §7.2已明确旧批次结果不自动构成当前B3 V1.11范围的准入或验收。
+
+## 1. 审查范围与方法
+
+核查顶部导航、GlobalFooter、MobilePrimaryNav、唯一MohenHost、全局Token/CSS、六工作面连接、当前main代码、测试、CI和可用Preview。按“设计权威→B3施工图→代码→页面验证→差异归因”执行。
+
+本轮没有取得可用浏览器会话，以下全部标记NOT_RUN：1440×900及390×844下HOME、EXP、Studio、WATCH、Admin、Personal Space实际观察/操作；补充视口；截图；滚动、菜单、Host打开/收起、Dock切换、焦点返回、遮挡、溢出、键盘、读屏和触屏验证。没有产生截图，也没有把DOM、CSS或CI成功写成视觉通过。
+
+## 2. 权威依据及版本核实
+
+### 2.1 产品体验权威
+
+- 根目录AGENTS.md及Owner任务级裁决MAB-PDW-RETRANSLATION-01：本专项以PDW-00—PDW-06最终签收成果为产品体验验收依据，PDW-06 R4为屏幕级布局/交互基线；不改变MHKA-00—05架构权威。
+- PDW-00最终入口V0.9，Blob SHA 07b72d3ec958c2b569450212c8c51a65f88c142d；§10.21确认2026-11-28正式签收，§10.20记录后续全局底座优化。
+- PDW-06 R4整合交互原型，Blob SHA 0102249b419409ee6696347db81ce9527b0e9435。
+- 当前体验合同V1.0，Blob SHA cb096f2affd53a99f8ce0c07334acae794c9638e；仍是MHKA-02下位ACTIVE合同。其§1.2规定五项移动导航、§1.3规定正式Token、§1.4规定共享组件职责。PDW通常为历史设计来源，但本任务存在Owner明确的任务级例外，不能以一般历史效力声明排除本次PDW验收。
+
+### 2.2 工程与治理依据
+
+| 文件 | 实际版本/Blob SHA | 用途 |
+|---|---|---|
+| PLAN.md | V1.62 / 1eebb52bbf6c8d3ff362ce9fed1e2d5ba5cd3686 | 阶段C批次状态及旧STC结果适用范围 |
+| B3唯一施工图 | V1.11 / a9bf1e49741b663f66ec1a8f91d01ceca5c116a6 | G-01/G-03/G-04/G-06、§11.2、§11.5.6 |
+| STC-01交付报告 | V1.0 / 274af6da76876dfb5aca31fec71864f626a690b4 | 历史工程证据；原依据B3 V1.5、PLAN V1.55 |
+| STC-01-R复验报告 | V1.0 / 2542582caa6d232894ae4f18110a77020476ddea | 历史定点整改证据；原依据B3 V1.5、PLAN V1.55 |
+| AGENTS.md | 2b0c7400ed0ef49d9c36fdd6f921d44fd9b98322 | 权威入口及任务级PDW裁决 |
+| CURRENT.md | 43faf1e2190eae5b87b41070c4a2fab7d19bb525 | 发现版本与状态镜像滞后 |
+| AUTHORITY_INDEX.md | 4a934a07e44543964b431aeb90b584fd5e52ade4 | 尚无本次独立审查任务路由 |
+| OWNERSHIP_MAP.md | 39a1a1553158172ca4655590a439be3323b81d97 | 报告归属tasks/results/MAB，无须改变目录职责 |
+
+### 2.3 当前main与部署版本
+
+- 审查HEAD：880da1598677b0a6acd2540c595bffa44809605f。
+- Preview：https://mohen-agent-2-0-b8se95oku-napoles1.vercel.app
+- Vercel部署ID：dpl_3k6BiFN1XBtiyiSBLHXGskrWurqp；状态READY；构建提交fb2f7a6906eb320e4d1380d783be807e795b9f86；无生产alias。
+- GitHub比较fb2f7a69至审查HEAD：领先18个提交，差异仅AGENTS、CURRENT、AUTHORITY_INDEX、PLAN、progress、STC-02报告和B3施工图等文档/报告/状态文件，没有应用源码、测试或样式变化。因此Preview应用源码与审查HEAD等价，但部署提交不是审查HEAD本身，也未被Owner指定为正式产品体验验收地址。
+- 生产别名不是本次审查对象。
+
+## 3. 设计文件冲突与Owner裁决事项
+
+### D-01｜移动端导航入口数量
+
+- 当前体验合同V1.0 §1.2：五项移动主导航。
+- B3 V1.11 G-03：五项移动导航，并记录Owner批准五项。
+- PDW-00 §9.3.3：五项固定底栏。
+- PDW-00 §10.20.2：写明“固定六入口移动导航”。
+- R4 HTML：MobileNav实际标记五个按钮，独立墨痕入口位于MobileNav之外；R4最终CSS却将MobileNav网格改为六列。
+
+当前main实现五项导航加独立墨痕入口。它可能符合“六个可见入口”的整体意图，但不能擅自把六入口解释成五项导航加墨痕。
+
+**分类：DESIGN_CONFLICT；严重程度P2。** Owner需明确“六入口”的计数口径，并同步PDW、体验合同、B3及R4原型。
+
+### D-02｜完整页尾与30px紧凑信息条
+
+- PDW-00 §10.7：品牌使命、认识墨痕、来源与信任三组完整结构；Studio/Admin使用紧凑版；移动端三组纵向堆叠或折叠。
+- PDW-00 §10.20.2：桌面底部30px单行信息条、平板28px、手机页尾不占主布局高度。
+- R4 HTML后续CSS：桌面Footer高度30px并隐藏footer-inner，仅显示footer-bottom；手机隐藏Footer。
+- 当前体验合同V1.0 §1.4：GlobalFooter仍承担品牌、帮助、来源/权利/隐私入口。
+
+完整Footer是否仍应在最终页面可见、是否由30px信息条取代、必要政策链接由何处承接，未形成一致且可直接实施的最终表达。
+
+**分类：DESIGN_CONFLICT；严重程度P2。** Owner需明确完整三组Footer与30px父壳信息条的关系、各工作面适用形态及移动端必要链接承载位置。
+
+### D-03｜墨痕桌面入口底部定位
+
+- PDW-00 §9.2.1建议桌面入口距右/下边缘24px。
+- R4最终父壳CSS将桌面Agent入口底部调整为42px，以适配30px底部信息条；手机使用66px加安全区。
+- 当前main桌面入口为right24/bottom24，手机为right10及calc(64px + 16px + safe-area)。
+
+这是PDW-00通用定位与R4最终父壳定位之间的屏幕级差异。
+
+**分类：DESIGN_CONFLICT；严重程度P2。** Owner需确认R4最终父壳下的墨痕入口底部偏移。
+
+### 已有明确后续裁决的项目
+
+PDW-00 §9.3.2曾建议桌面导航64—68px；后续Owner优化§10.20.2明确桌面56px、平板54px、手机50px，R4最终父壳CSS也采用56/54/50px。后续优化已给出明确继承关系，不需要再次裁决。当前main仍为64px，属于工程偏差。
+
+Token方面，PDW-00 §10.8与当前体验合同§1.3正式值一致；当前CSS变量值也一致。旧建议值不构成当前Token冲突。
+
+## 4. B3施工图符合性
+
+### 4.1 已有正确合同
+
+- G-01：统一根布局与全局一次装配。
+- G-03：桌面导航、移动五项导航、账户入口与页尾。
+- G-04：唯一全局MohenHost。
+- G-06：共享Token、原语和可访问性。
+- §11.2：六工作面统一AppShell；EXP/Studio/WATCH桌面并列；HOME/Admin/Personal Space低干扰；移动浮层/抽屉。
+- §11.5.6：Studio只注册SurfaceContextAdapter，不实例化局部Agent、第二消息线程或常驻聊天区。
+
+### 4.2 施工图缺口
+
+1. G-03没有把最终Header高度、品牌副标、导航激活态、工具入口图形/文字、页尾尺寸和完整/紧凑规则转成逐项参数合同。
+2. G-03没有裁决PDW-00 §10.20.2的“六入口”表述。
+3. G-03没有把Footer在桌面、移动、工作型页面中的具体可见结构和必要链接承载方式写成可验收标准。
+4. G-06没有给出每个全局组件的Token消费映射、局部覆盖检查和视觉参数验收表。
+5. §11.2没有充分转译PDW-00 §9.2.3、§10.16.2、§10.16.4关于面板结构、Live离线输入保留、未发送提示和用户可理解降级表达的要求。
+6. B3 G-01/G-03/G-04中的“当前工程事实”仍保留STC-01施工前描述：G-01称根布局只挂GlobalNav；G-03称MobilePrimaryNav/GlobalFooter未证完整装配；G-04称根布局无唯一Host。这些描述与审查HEAD实际根布局代码不一致。
+
+**分类：CONTRACT_GAP；严重程度P1。** 根因是B3后续版本主要补充工作面施工合同，没有把STC-01落地后的全局底座代码事实、PDW-00后续优化和逐项视觉验收标准完整回填到G-01/G-03/G-04/G-06。
+
+## 5. 当前main代码核查
+
+### 5.1 根布局装配与重复组件
+
+代码证据：apps/web/app/layout.tsx Blob 0461e4d696323d2177c0bdd64f49b6aba4672880，第1—35行。
+
+根布局装配GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHostProvider、MohenHost各一次。MobilePrimaryNav在桌面由CSS隐藏、在移动端固定显示；与桌面GlobalNav承担不同设备职责。GlobalFooter内部inner和bottom是一个组件内的两个视觉区域，不是两个Footer实例。
+
+已检查HOME、EXP、Studio、WATCH、Admin、Personal Space页面组件及对应CSS，未发现第二个GlobalNav、GlobalFooter或MohenHost根级实例；工作面样式文件中也未发现对这些全局类名的独立重定义。
+
+**结论：** “重复挂载两个全局页尾/两个全局Host”没有代码证据。当前页尾问题是结构和视觉不符合，而不是实例数量重复。
+
+### 5.2 顶部导航
+
+代码证据：
+- apps/web/app/components/GlobalNav.tsx Blob 7f4b36b085d29a5b024f4eef93402e08ff7ea0fa，第10—25、275—350行。
+- apps/web/app/five-ui.css Blob 7feb02d1ac4720d45bb27b5d13b7157230fbefc6，第60—135行。
+
+| 项目 | 当前main代码 | PDW-00/R4最终基线 | 结论 |
+|---|---|---|---|
+| 桌面高度 | 64px | 56px | 偏高8px |
+| 平板高度 | 无54px规则，仍64px | 54px | 不符合 |
+| 手机高度 | 仍64px | 50px | 不符合 |
+| 背景 | ink-900深色整条背景 | 浅纸/暖白背景 | 明确偏离 |
+| 品牌字标 | 白色“墨痕” | teal-700 #2C665E | 明确偏离 |
+| 品牌副标 | “MoHen” | R4“历史文化 · 当下发现” | 文案不一致 |
+| 品牌字号 | 20px | R4桌面22px、手机19px | 不一致 |
+| 导航字号 | 14px | R4 12px | 不一致 |
+| 激活态 | teal-700深底、白字 | teal-100浅底、深青绿字；PDW-00 §9.3.2另要求短下划线 | 不符合 |
+| 工具入口 | “搜”“讯”“登”文字字符 | R4图形图标与“搜索”“通知”标签、账户入口 | 视觉表达不一致 |
+| 演示入口 | 全局导航常驻“演示”链接 | R4主导航没有演示模式入口 | 增加非一级工作面入口 |
+
+工具按钮还设置cursor:default，与可交互按钮身份不一致。
+
+**问题STC01-E01｜ENGINEERING_DEVIATION｜P1。** 根因：现有全局导航仍保留深色历史样式，Token更新没有带来组件实际使用方式更新。建议按签收基线定点修复Header，不重建导航业务逻辑。
+
+### 5.3 页尾与移动端导航
+
+代码证据：
+- apps/web/app/components/GlobalFooter.tsx Blob 5ffa8d466db945b64e0f93f8d33938013b2b2be0，第1—21行。
+- apps/web/app/components/MobilePrimaryNav.tsx Blob b7676b78c5a982f0e42375d233cf0c9e49f343d1，第1—34行。
+- five-ui.css第788—891行。
+
+确认事项：
+
+1. GlobalFooter只在根布局装配一次；inner和bottom是一个Footer的两个视觉区域，不是重复组件。
+2. 当前Footer内容区是两栏布局；PDW-00 §10.7完整方案是三组信息，R4最终父壳CSS又将内容区隐藏为30px底部信息条。当前实现没有匹配其中任何一个最终表达。
+3. 当前Footer仍有40px上下留白，未实现桌面30px、平板28px、手机不占主布局高度的最终父壳规则。
+4. 当前Footer没有HOME/EXP/WATCH完整版与Studio/Admin紧凑版的路由差异。
+5. Footer品牌短句为“历史文化与当下生活的连接”，不是R4完整页尾使命短句“在广阔的历史知识中，探寻当下生活的乐趣与意义。”
+6. “帮助”“来源与权利”“隐私说明”三个链接均指向首页，不是真实目标。
+7. JSX用span承载品牌副标，但CSS选择器为.mo-global-footer__brand p，该规则没有匹配当前标记。
+8. 移动端CSS仅增加底部留白，没有将内容区纵向堆叠/折叠，也没有按R4最终父壳隐藏Footer。
+9. MobilePrimaryNav实际五项，顺序HOME/EXP/Studio/WATCH/Personal Space；Admin不占底栏，符合体验合同V1.0 §1.2及B3 G-03。第六入口口径待D-01裁决。
+
+**问题STC01-E02｜ENGINEERING_OMISSION｜P2。** 根因：页尾停留在两栏简化版，既未完成PDW-00三组完整内容，也未继承R4最终30px父壳；链接仍是占位目标。建议先由Owner裁决D-02，再按唯一结果定点调整Footer；必要政策链接必须有真实目标。
+
+### 5.4 唯一MohenHost与墨痕组件
+
+代码证据：
+- apps/web/app/components/MohenHost.tsx Blob 4fde330ff8eb32e6c121fb9decd0c9ca6ec23112，第85—205、208—280行。
+- apps/web/app/components/mohen/MohenShared.tsx Blob 98507fc8d33bba8701b7d72a9f4dbefb4cf27794，第53—135行。
+- apps/web/app/lib/mohen/host-context.tsx Blob e3c92600380d88d9287a028ea6f2ce9835f914f5，第159—168、275—300行。
+- apps/web/app/lib/mohen/host-state.ts Blob c4369f14120c84c846e1b51ca300954bd8acaf49，第20—28行。
+- five-ui.css第905—1040、1483—1562行。
+
+**架构与工作面连接：** 全局MohenHost根级唯一实例，PASS。Docked工作面为EXP、Studio、WATCH，符合B3 §11.2；HOME、Admin、Personal Space保持低干扰方向。窄视口不提供Docked模式，代码转为浮层，逻辑方向正确。当前Host没有真实Runtime事件链，Live为NOT_CONNECTED/HOLD；这是既有专业授权门，不得由本次审查越权接线。
+
+**视觉差异：**
+- 当前Mark桌面52×52px、移动44×44px，2px warm-accent边框；R4入口56×56px、浅色细边、低强度阴影。
+- 当前桌面Mark bottom24px，R4最终父壳bottom42px；移动端right10px、bottom为80px加安全区，R4最终样式right14px、bottom66px加安全区。
+- 当前Docked Host top64px，R4最终Header为56px，顶部对齐不一致。
+- 当前Dock默认宽384px，R4初始值400px。
+- 当前面板宽384px/max-height72vh；R4约410px/max-height70vh。384px仍在PDW-00建议范围内，但不等于R4精确屏幕值。
+
+**问题STC01-E03｜ENGINEERING_DEVIATION｜P2。** 根因：Host按早期通用范围参数施工，未完整继承R4后续父壳尺寸和位置微调。D-03裁决后定点调整Mark、Dock顶部和移动安全距离。
+
+### 5.5 Live/Demo面板结构与技术状态暴露
+
+当前Live分支（MohenHost.tsx第182—205行）显示未接入状态、专业授权原因、工作面适配器信息及“不连接真实Agent Runtime、数据库、权限服务或持久化存储”等内部边界说明。这些内容可作为工程审计证据，但不是普通用户应看到的面板主体。PDW-00 §9.2.7、§10.16.4要求Agent离线时表达“墨痕暂时无法回应”，保留用户输入，不伪造回答或任务完成。
+
+Demo分支（MohenHost.tsx第208—280行）有消息、建议、任务状态、确认、结果和输入区；Live分支没有同等输入区。Demo与Live不是同一面板骨架下的内容/状态差异，而是主要内容结构不同。
+
+**问题STC01-E04｜VISUAL_HIERARCHY｜P1。** Live面板暴露Adapter、Runtime、数据库、权限、持久化等开发内部信息，墨痕表现更像技术控制台。应保留真实NOT_CONNECTED事实，但将用户可见说明收敛为可理解的服务状态，不在普通面板展示内部专业授权编号和基础设施清单。
+
+**问题STC01-E05｜ENGINEERING_OMISSION｜P1。** Live缺少主动询问输入区和“未发送/未执行”提示；Demo/Live结构明显分叉。应保留统一面板骨架和输入区；Live不可用时允许用户输入但明确不发送，或明确显示输入暂不可提交，不得假装接入Runtime。
+
+**问题STC01-R01｜RUNTIME_LIMITATION｜P1/HOLD。** 当前Host真实Runtime事件、任务和Receipt尚未接通。这是已知专业授权HOLD，不在本次修复范围；Demo通过或Host唯一不代表Live通过。
+
+### 5.6 Studio局部聊天与唯一墨痕身份
+
+代码证据：apps/web/app/studio/StudioWorkbench.tsx Blob 73472f96a4d615cee6e2af8fda0aa22f538b8757，第127—128、1072—1175行；B3 V1.11 §11.5.6。
+
+Studio仍保留独立messages/input状态、“和墨痕说话”聊天区、本地消息列表及发送入口。这不是只把对象引用交给全局Host的快捷按钮，而是独立消息线程与输入状态。
+
+B3 §11.5.6明确规定Studio只注册SurfaceContextAdapter，不实例化局部Agent、第二消息线程或常驻聊天区；PDW-00 §9.2.1也禁止并列Agent身份和重复聊天记录。
+
+根布局虽然只有一个MohenHost实例，但Studio仍存在第二条局部墨痕对话路径。
+
+**问题STC01-E06｜ENGINEERING_DEVIATION｜P1。** 根因：自检只检查根级Host实例数量，没有独立检查唯一消息真源。建议按B3 §11.5.6定点处理Studio局部聊天区；“向墨痕询问当前情境”应调用全局Host，不得保留第二消息线程。
+
+### 5.7 账户角色显示
+
+代码证据：GlobalNav.tsx第18—23行，ROLE_LABELS.member映射为“访客”。PDW-00 §10.18.2明确要求member不是访客。
+
+**问题STC01-E07｜ENGINEERING_DEVIATION｜P2。** 按签收身份语义更正角色标签，不改变服务端授权逻辑。
+
+### 5.8 Admin页面局部浮动入口
+
+代码证据：apps/web/app/admin/page.tsx Blob b182ab4bc141d9d40acfdd10af54fcd32888fd88，第10—27行。“来源健康”入口使用position:fixed、top:10px、z-index:60；全局导航为sticky、z-index:20。该局部入口固定在全局Header区域之上，侵入全局工具入口空间。
+
+**问题STC01-E08｜VISUAL_HIERARCHY｜P2。** 建议将来源健康入口纳入Admin自身页面工具区，不得悬浮覆盖全局Header。
+
+## 6. 全局Token与CSS一致性
+
+### 6.1 Token定义
+
+five-ui.css第10—38行正式值与当前体验合同V1.0 §1.3一致：paper-50 #F7F8F4、paper-100 #EEF3EF、surface #FFFEFA、ink-900 #203B39、ink-700 #49625D、teal-700 #2C665E、teal-100 #E3EEE8、line #DCE5DE、muted #71817B、warm-accent #B49A70。字体族采用系统无衬线与Noto Serif SC/Songti SC方向；焦点与减少动态规则存在。
+
+**Token值定义本身基本符合正式合同。**
+
+### 6.2 实际消费
+
+GlobalNav将ink-900用作整条Header背景，并用teal-700作深色激活底，违背PDW-00 §10.8浅纸/暖白、teal-100激活底的组合；品牌字标未使用teal-700；Mark使用2px warm-accent主边框，与R4浅色细边不一致；页尾品牌副标CSS选择器与实际DOM标签不匹配。
+
+### 6.3 重复CSS与局部覆盖
+
+已检查根布局导入的styles.css、five-ui.css、studio.css、explore.css、watch.css、admin.css、auth.css、personal.css。未发现工作面CSS另行实现GlobalNav、GlobalFooter、MobilePrimaryNav或MohenHost实例，也未发现这些工作面CSS重新定义对应全局类名的证据。five-ui.css存在分段响应式规则和历史样式层叠，但未发现由此产生第二个全局组件实例。无浏览器渲染证据，不能对最终层叠结果、实际遮挡或像素级视觉作PASS判断。
+
+**结论：** Token定义基本正确；全局组件消费和视觉实现不符合最终基线。
+
+## 7. 六工作面跨面一致性
+
+| 工作面 | 根布局共享组件 | 代码层面发现 | 本轮实际页面 |
+|---|---|---|---|
+| HOME | 继承同一Nav/Footer/MobileNav/Host | Host低干扰浮层；未发现第二套全局组件 | 桌面/移动NOT_RUN |
+| EXP | 继承同一Nav/Footer/MobileNav/Host | Host支持桌面Docked；未发现第二套全局组件 | 桌面/移动NOT_RUN |
+| Studio | 继承同一Nav/Footer/MobileNav/Host | 另有独立本地聊天消息线程，违反B3 §11.5.6 | 桌面/移动NOT_RUN |
+| WATCH | 继承同一Nav/Footer/MobileNav/Host | Host支持桌面Docked；未发现第二套全局组件 | 桌面/移动NOT_RUN |
+| Admin | 继承同一Nav/Footer/MobileNav/Host | “来源健康”固定入口侵入Header区域 | 桌面/移动NOT_RUN |
+| Personal Space | 继承同一Nav/Footer/MobileNav/Host | 路由受登录状态控制；共享底座由根布局提供 | 桌面/移动NOT_RUN |
+
+host-state.ts将EXP、Studio、WATCH列为Docked工作面；HOME、Admin、Personal Space保持低干扰方向，代码结构与B3总体分配一致。此表是静态代码/组件关系核查，不是实际页面视觉验收。
+
+## 8. 测试、CI与部署证据
+
+### 8.1 当前main CI
+
+- GitHub Actions CI Run #2806，Run ID 47593671061，结果completed/success。
+- 覆盖依赖安装、权威路由守卫、开发技能检查、Typecheck、Unit tests、Production boundary regression、K3 traceability、静态DB fixture preflight、Build、Auth coverage gate及信息性MAB target audit。
+- Playwright步骤名称为“Playwright isolated specifications parse (no DB/browser)”，只执行规格解析/登记，不启动浏览器。
+- CI未执行数据库集成测试，也未执行本轮六工作面视觉验收。
+
+### 8.2 现有STC-01测试覆盖边界
+
+tests/e2e/stc01-global-shell.spec.ts Blob 68302e4c5e847002169694e8da4735cb3e6ee009包含根壳数量、四个主要路由、五项移动导航、Host状态、EXP Docked、HOME低干扰、移动浮层和部分视口溢出断言。
+
+但它没有覆盖六工作面各自在1440×900和390×844的真实视觉验收；Admin没有进入共享壳全路由循环，Personal Space仅验证未登录跳转；页尾内容、Header精确高度/颜色/字体、Footer形态、Demo/Live面板结构和HostMark视觉没有像素级基线断言。
+
+STC-01-R报告所载历史本地E2E通过记录保留为历史证据，但不能替代本次当前HEAD/当前Preview真实浏览器观察。
+
+### 8.3 部署版本
+
+当前Preview为https://mohen-agent-2-0-b8se95oku-napoles1.vercel.app，Vercel状态READY，构建提交fb2f7a69；与审查HEAD的18个后续提交仅涉及文档/报告/状态文件，因此应用源码等价。该Preview尚未由Owner指定为正式验收地址，也未完成本轮浏览器验证。
+
+**视觉和交互验证：NOT_RUN。**
+
+## 9. 问题清单与严重程度
+
+| ID | 问题 | 分类 | 严重程度 | Owner裁决 |
+|---|---|---|---|---|
+| D-01 | 五项移动导航与“六入口”表述不一致 | DESIGN_CONFLICT | P2 | 是 |
+| D-02 | 完整三组Footer与30px紧凑信息条关系不明确 | DESIGN_CONFLICT | P2 | 是 |
+| D-03 | 墨痕入口桌面bottom24px与R4最终bottom42px不一致 | DESIGN_CONFLICT | P2 | 是 |
+| C-01 | B3全局视觉参数、验收矩阵及当前工程事实不完整/过时 | CONTRACT_GAP | P1 | 需批准必要合同修订 |
+| E-01 | Header高度、背景、字标、激活态、工具入口偏离R4/PDW | ENGINEERING_DEVIATION | P1 | 否 |
+| E-02 | Footer结构、链接目标、响应式及紧凑形态不完整 | ENGINEERING_OMISSION | P2 | 先裁决D-02 |
+| E-03 | HostMark、Dock顶部、默认宽度及安全距离偏离R4 | ENGINEERING_DEVIATION | P2 | 先裁决D-03 |
+| E-04 | Live面板暴露内部技术状态，层级像技术控制台 | VISUAL_HIERARCHY | P1 | 否 |
+| E-05 | Live缺少输入保留/未发送提示，Demo/Live结构分叉 | ENGINEERING_OMISSION | P1 | 否 |
+| E-06 | Studio仍有局部第二消息线程 | ENGINEERING_DEVIATION | P1 | 否，B3已明确 |
+| E-07 | member被显示为“访客” | ENGINEERING_DEVIATION | P2 | 否 |
+| E-08 | Admin来源健康固定入口侵入全局Header | VISUAL_HIERARCHY | P2 | 否 |
+| R-01 | Live Agent Runtime未接通 | RUNTIME_LIMITATION | P1/HOLD | 需独立专业授权 |
+| V-01 | 六工作面桌面/移动真实页面未执行 | NOT_VERIFIED | P1/验收阻断 | 后续真实浏览器验证 |
+
+## 10. 根因分析
+
+1. STC-01及STC-01-R原工程批次以B3 V1.5/PLAN V1.55为冻结施工输入，历史PASS只证明当时批次范围；PLAN V1.62明确要求不能自动继承为B3 V1.11范围的最终体验通过。
+2. STC-01施工自检主要证明根级唯一Host、Demo隔离和状态诚实性，没有充分证明R4最终Header/Footer/Host视觉参数逐项一致。
+3. B3 V1.11后续补充工作面施工合同，但G-01/G-03/G-04/G-06没有完整回填STC-01落地后的代码事实和最新视觉参数。
+4. 现有CSS保留深色Header等历史样式；Token变量更新不自动意味着组件实际使用方式已更新。
+5. CI的Playwright步骤只解析规格，不能替代浏览器运行；现有测试也没有覆盖六工作面×桌面/移动的完整视觉矩阵。
+6. Studio局部聊天状态未在STC-01唯一Host自检中被识别，说明“唯一Host实例”与“唯一消息线程/唯一协作身份”没有被作为两个独立检查项。
+
+## 11. 整改建议与顺序
+
+### 第一批：Owner设计裁决
+
+1. D-01：确认移动端五项导航还是六项；明确是否把独立墨痕入口计入六入口。
+2. D-02：确认完整Footer与30px底部信息条关系、工作面差异及移动端承载方式。
+3. D-03：确认墨痕Mark桌面最终bottom位置采用24px还是R4最终42px。
+
+### 第二批：按现有签收基线定点修复
+
+- E-01：Header浅纸背景、56/54/50px尺寸、品牌teal-700、R4品牌副标、导航激活态、工具图标与演示入口位置。
+- E-04/E-05：Live面板采用用户可理解的离线状态，保留输入并标明未发送/未执行；统一Demo/Live面板骨架，不暴露内部Runtime/数据库/权限专业编号。
+- E-06：移除Studio局部第二消息线程，改为调用全局Host。
+- E-07：修正member角色显示。
+- E-08：将Admin来源健康入口移入Admin自身工具区。
+- E-03：在D-03裁决后调整Mark尺寸、边框、阴影、Dock顶部、默认宽度和移动安全距离。
+- E-02：在D-02裁决后补齐Footer唯一结构、真实链接目标、工作面紧凑形态和移动端适配。
+
+### 第三批：独立浏览器复验
+
+1440×900与390×844；HOME、EXP、Studio、WATCH、Admin、Personal Space；Header、Footer、MobilePrimaryNav、Host入口/面板、Dock/Overlay；真实菜单、滚动、键盘焦点、Escape、触屏、安全区和横向溢出。截图必须来自实际部署并记录URL、部署ID、构建提交和视口。测试结果区分PASS、FAIL、NOT_RUN，不得以CI build替代视觉验收。
+
+## 12. 对STC-02、STC-03及后续批次的影响
+
+**STC-02：** 全局Header、Footer、Host和移动底栏是HOME/EXP共同依赖，也影响内容舞台空间与MoHen协作方式。本次问题会直接影响STC-02产品体验验收。STC-02独立产品体验验收报告V1.0仍为FAIL（4项P1、3项P2）；在全局底座问题整改/裁决及真实页面复验前，不应将HOME/EXP体验签收标记为通过。
+
+**STC-03：** 继续暂缓。当前全局底座FAIL、Studio存在第二消息线程、STC-02仍FAIL，均不支持启动Studio/Admin生产代码施工。施工图文档完成不等于代码批次准入。
+
+**后续授权边界：** 本报告不授权任何整改、STC-02重启、STC-03施工、Live Runtime接线、数据库/Schema/RLS/GRANT/Storage修改、Vercel配置或部署。后续必须由Owner另行授权。
+
+## 13. 最终回答
+
+1. 当前全局底座是否符合PDW最终设计基线？**不符合，总判定FAIL。**
+2. 顶部导航问题性质？**明确工程实现偏差，且B3对最新参数转译不足。**
+3. 页尾问题性质？**不是两个Footer实例；是单个Footer的内容区与底部信息区形成两个视觉层级，当前结构既不符合R4最终30px紧凑条，也不符合PDW完整三组结构。**
+4. 墨痕问题性质？**根级唯一Host通过；视觉参数偏差、Live技术信息过度暴露、Live输入缺失、Demo/Live结构分叉；Studio另有第二消息线程。**
+5. 是否需要Owner设计裁决？**是，移动导航数量、页尾最终形态、墨痕入口桌面底部位置。**
+6. 哪些可直接进入定点整改？**Header视觉、Host用户可见降级表达、Live输入区、Studio第二线程、member标签、Admin固定浮层；Footer及Host位置在对应设计裁决后修复。**
+7. 是否影响STC-02？**是，共享底座问题影响其体验签收。**
+8. STC-03是否暂缓？**是，继续保持未启动。**
+
+**正式报告路径：** tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md
+
+**审查HEAD：** 880da1598677b0a6acd2540c595bffa44809605f
+
+**CI：** 基线CI #2806成功；Playwright步骤仅解析规格、不启动浏览器。真实页面验证仍NOT_RUN。
+
+**下一项建议任务：** Owner先对D-01/D-02/D-03作设计裁决，再单独授权STC-01全局底座定点整改与真实浏览器独立复验。STC-02、STC-03不因本报告自动获得新授权。
+
+---
+
+*本报告为独立审查结论，不修改PDW签收成果，不替代原STC-01/STC-01-R历史报告，也不把历史PASS改写为当前体验PASS。*
