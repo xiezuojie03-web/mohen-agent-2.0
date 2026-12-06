@@ -99,6 +99,43 @@ test.describe("STC-01 global shell", () => {
     await expect(page.locator('.mo-global-footer__nav a[href="/"]')).toHaveCount(0);
     // 治理页不得充当公开来源页。
     await expect(page.locator('.mo-global-footer a[href="/admin/sources"]')).toHaveCount(0);
+    // 9px 小字必须达到 WCAG AA 4.5:1（历史 --mo-muted 只有 3.84:1）。
+    const ratios = await footer.evaluate((node) => {
+      const parse = (value: string) => {
+        const nums = value.match(/rgba?\(([^)]+)\)/)![1].split(",").map((v) => parseFloat(v.trim()));
+        return { r: nums[0], g: nums[1], b: nums[2], a: nums.length > 3 ? nums[3] : 1 };
+      };
+      const lum = (c: { r: number; g: number; b: number }) => {
+        const f = (v: number) => {
+          const x = v / 255;
+          return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+      };
+      const blend = (fg: ReturnType<typeof parse>, bg: ReturnType<typeof parse>) => ({
+        r: fg.r * fg.a + bg.r * (1 - fg.a),
+        g: fg.g * fg.a + bg.g * (1 - fg.a),
+        b: fg.b * fg.a + bg.b * (1 - fg.a),
+        a: 1,
+      });
+      const bodyBg = parse(getComputedStyle(document.body).backgroundColor);
+      const rawBg = parse(getComputedStyle(node).backgroundColor);
+      const bg = rawBg.a < 1 ? blend(rawBg, bodyBg) : rawBg;
+      const ratio = (el: Element | null) => {
+        if (!el) return 0;
+        const fgRaw = parse(getComputedStyle(el).color);
+        const fg = fgRaw.a < 1 ? blend(fgRaw, bg) : fgRaw;
+        const l1 = lum(fg) + 0.05;
+        const l2 = lum(bg) + 0.05;
+        return Math.max(l1, l2) / Math.min(l1, l2);
+      };
+      return {
+        meta: ratio(node.querySelector(".mo-global-footer__meta")),
+        link: ratio(node.querySelector(".mo-global-footer__nav a")),
+      };
+    });
+    expect(ratios.meta).toBeGreaterThanOrEqual(4.5);
+    expect(ratios.link).toBeGreaterThanOrEqual(4.5);
   });
 
   test("public info page exposes about/help/rights/privacy anchors", async ({ page }) => {

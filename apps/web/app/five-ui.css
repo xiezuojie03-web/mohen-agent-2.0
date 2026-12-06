@@ -866,7 +866,8 @@ body {
   background: var(--mo-paper-50);
   font-size: 9px;
   line-height: 1.2;
-  color: var(--mo-muted);
+  /* WCAG AA：9px 小字在 paper-50 上用 --mo-muted(#71817B) 仅 3.84:1，改用 ink-700 得 6.5:1。 */
+  color: var(--mo-ink-700);
 }
 .mo-global-footer__inner {
   display: none;
@@ -883,7 +884,7 @@ body {
   gap: 12px;
   white-space: nowrap;
   font-size: 9px;
-  color: var(--mo-muted);
+  color: var(--mo-ink-700);
 }
 .mo-global-footer__meta {
   overflow: hidden;
@@ -896,7 +897,7 @@ body {
   flex: none;
 }
 .mo-global-footer__nav a {
-  color: var(--mo-muted);
+  color: var(--mo-ink-700);
   text-decoration: none;
 }
 .mo-global-footer__nav a:hover,
