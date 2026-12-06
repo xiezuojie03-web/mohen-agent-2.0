@@ -1,6 +1,7 @@
 # 墨痕 2.0｜STC-01｜全局底座设计基线符合性专项审查报告
 
 - **报告版本：** V1.0
+- **内容版本：** V1.1（2026-12-06 执行方追加 §15 整改复验记录；V1.0 审查判定与 §0—§14 证据原样保留，不撤销）
 - **任务编号：** MAB-STC-01-DESIGN-AUDIT-01
 - **审查日期：** 2026-12-06（UTC+8）
 - **仓库/分支：** xiezuojie03-web/mohen-agent-2.0 / main
@@ -402,3 +403,54 @@ STC-01-R报告所载历史本地E2E通过记录保留为历史证据，但不能
 ---
 
 *本报告为独立审查结论，不修改PDW签收成果，不替代原STC-01/STC-01-R历史报告，也不把历史PASS改写为当前体验PASS。§14为Owner正式裁决记录，与审查结论并存。*
+
+## 15. 整改复验记录（内容版本 V1.1 · 2026-12-06）
+
+Owner 于 2026-12-06 授权“连续自主施工”（STC-01 全局底座最终收口 + STC-02 自身能力 + C-01 连接）。本节由执行方追加，登记 §9 问题清单在当前 main 上的整改现状与本机真实 Chromium 复核结果。**§0—§14 的原判定与 Owner 裁决记录原样保留**；施工方不自行把本报告的 FAIL 改写为 PASS。
+
+### 15.1 复验提交与证据层
+
+| 项 | 内容 |
+|---|---|
+| 复验提交 | `7675c9c3`（父 `551150b7`，唯一分支 `main`） |
+| 代码级证据 | 直接读取当前 main 组件/CSS；`docs` 与 `code` 同步在同一提交序列内 |
+| 自动化证据 | `tests/e2e/stc01-global-shell.spec.ts`（21 项）与 `tests/e2e/stc01-demo-mohen.spec.ts`（5 项）在**本机真实 Chromium** 通过 |
+| 证据层 | `LOCAL_BROWSER_VERIFIED`（仅本机 Chromium、模拟视口）；**不含**部署浏览器矩阵、物理真机、真实屏幕阅读器 |
+| 未触碰 | 生产 DB / Schema / Migration / RLS / GRANT / Storage / Live Runtime / G5 / 部署配置 |
+
+### 15.2 §9 问题清单逐项现状
+
+| 编号 | §9 原判定 | 当前代码事实 | 自动化覆盖 | 当前状态 |
+|---|---|---|---|---|
+| E-01 | P1 偏离 | Header 采用浅纸背景、56/54/50px 三档高度、teal-700 字标、R4 品牌副标、导航激活态与图标工具入口 | `stc01-global-shell` “desktop header matches R4 final parent shell (56px, light paper, teal brand)”“header tools use icons with labels and no global demo link” | 已整改 / LOCAL_BROWSER_VERIFIED |
+| E-02 | P2（D-02 已裁决） | 30px 单行信息条为唯一可见 Footer（平板 28px、手机不占主布局高度），三处入口为真实公开链接 `/about#about`、`/about#help`、`/about#rights`、`/about#privacy`，`apps/web/app/about/page.tsx` 提供对应锚点 | “footer is the 30px single-line info bar with real public links”“public info page exposes about/help/rights/privacy anchors” | 已整改 / LOCAL_BROWSER_VERIFIED |
+| E-03 | P2（D-03 已裁决） | 桌面 `bottom:42px`、移动端 `right:14px` / `bottom:calc(80px + env(safe-area-inset-bottom))`；Mark 56×56；Docked 默认宽 400px、面板 410px / max-height 70vh | “desktop workface docks MoHen side-by-side with width adjustment (A)”“home keeps low-interference floating (no dock) (A)”“mobile keeps bottom overlay without dock (A)”“mobile shell geometry: 50px header, hidden footer, safe-area host offset” | 已整改 / LOCAL_BROWSER_VERIFIED |
+| E-04 | P1 | Live 面板改为用户可理解的离线表达，输入保留并标明“未发送/未执行”，不暴露 Runtime/数据库/权限专业编号 | “live panel is user-facing, keeps input, and never claims runtime” | 已整改 / LOCAL_BROWSER_VERIFIED |
+| E-05 | P1 | Demo 与 Live 共用同一面板骨架与输入区，不再结构分叉 | 同上；`stc01-demo-mohen` 5 项 | 已整改 / LOCAL_BROWSER_VERIFIED |
+| E-06 | P1 | Studio 不再实例化局部 Agent/第二消息线程；“询问墨痕”调用全局 Host；委托原话来自当前研究回执 | “studio keeps a single delegation receipt instead of a second message thread” | 已整改 / LOCAL_BROWSER_VERIFIED |
+| E-07 | P2 | `member` 角色显示为“成员”，“访客/尚未登录”只用于未登录分支 | 代码事实；角色显示未单列自动化断言 | 已整改 / CODE_VERIFIED（断言缺口） |
+| E-08 | P2 | Admin“来源健康”移入 Admin 自身工具区，不再以固定浮层覆盖全局 Header | “admin health entry lives inside the admin tool area, not the global header” | 已整改 / LOCAL_BROWSER_VERIFIED |
+
+### 15.3 本批新增修复（本轮复核发现）
+
+| 编号 | 问题 | 修复 | 状态 |
+|---|---|---|---|
+| STC01-HYD-01 | 演示模式下刷新页面触发 React 水合不匹配（`DemoModeBanner` 与 seal 的演示标记按 `mode` 分支，服务端 LIVE、客户端首帧 DEMO），React 重建该子树 | 两处标记改为挂载后渲染；宿主仍在首个 layout effect 安装 Demo 网络隔离守卫 | 已修复 / LOCAL_BROWSER_VERIFIED（`/`、`/explore`、`/personal` × 1440×900 与 390×844 × Demo/Live：console error 0、pageerror 0；Demo 模式 `/api` 请求 0） |
+| STC01-MOB-01 | ≤767px 时 R4 视角 dock 与漫游控件落入固定底部主导航之后（dock `y=790—882` 被 `z=30` 导航覆盖），窄屏不可用 | 按 R4 窄屏取值叠加主导航高度与安全区，dock 左对齐并让出墨痕标记位置，收窄轻提示，触屏隐藏方向键提示与左右按钮 | 已修复 / LOCAL_BROWSER_VERIFIED（390×844、320×640 无重叠、无横向溢出） |
+
+### 15.4 未完成项（不得由本批结论替代）
+
+| 检查 | 状态 |
+|---|---|
+| 包含本批代码的 READY Preview / 唯一验收地址 | **NOT_RUN**（本次未创建、未指定） |
+| 部署侧浏览器矩阵（1440/1280/1024/768/390/320） | **NOT_RUN** |
+| 物理真机、真实屏幕阅读器 | **NOT_RUN** |
+| Owner 设计基线与体验签收 | **未完成** |
+| Live Runtime / TaskReceipt / ExecutionReceipt / Checkpoint | **HOLD**（E-04/P1-02 授权门） |
+| 生产 DB / RLS / GRANT / Storage | **HOLD** |
+
+### 15.5 结论表述边界
+
+- 本批已消除 §9 中可由**代码 + 本机真实浏览器**判定的偏差，并新增两项底座级修复（HYD-01、MOB-01）。
+- 但这**不等于**本报告 §0 的 FAIL 判定被撤销：该判定属独立审查结论，须由独立复验或 Owner 裁决更新。
+- CI 通过（提交 `7675c9c3`，`build` 工作流 run `47622133281` SUCCESS）只证明构建与自动检查成立，不构成设计基线符合性或产品体验通过。

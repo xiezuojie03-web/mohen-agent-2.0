@@ -3100,3 +3100,26 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **成熟口径：** 当前基线独立复验PASS；授权范围内设计/工程P1、P2缺陷清零；部署版本浏览器验证和Owner真实体验签收完成。Live Runtime、DB/RLS/GRANT/Storage等未获授权的专业HOLD继续独立登记，不得伪装关闭，也不单独阻断已授权UI/Demo范围成熟准出。
 - **计划修订：** PLAN V1.64 §7.2新增Owner执行冻结门；技术Mapping与跨面连接依赖不变。STC-04/STC-05不因本指令自动提前或并入串行链，仍按既有Owner授权及依赖门管理。
 - **同步文件：** PLAN.md、AGENTS.md、CURRENT.md、AUTHORITY_INDEX.md、B3唯一施工图头部；本次无生产代码变更。
+
+## 2026-12-06｜MAB-STC-02-EXECUTE-01｜连续自主施工：STC-01收口＋STC-02自身能力＋C-01连接
+
+- **Owner授权：** 2026-12-06 当前对话明确授权“连续自主施工”，范围为 STC-01 全局体验底座最终收口、STC-02（HOME/EXP 自身能力＋C-01 连接）；要求自主完成基线同步、定点整改、测试回归、本地真实浏览器验证、文档与状态更新、提交推送与 CI 核验，完成后一次性提交 Owner 体验验收并停止，不得自动启动 STC-03。
+- **起始HEAD：** `551150b7`（`git fetch` 后 `origin/main`=551150b7，`git merge --ff-only` 成功，`origin/main...main`=0/0）；工作区仅有未跟踪 `.mohen/`、`.trae/`、`.trae-html-share-packages/`、`apps/web/.mohen/`、`apps/web/.tmp_trigger.ts`（保留未动）。
+- **交付提交：** `7675c9c3`（父 `551150b7`，唯一分支 main，已推送 `551150b7..7675c9c3`）；23 文件、+3364/−596；新增 `apps/web/app/explore/ExploreSurface.tsx`、`tests/e2e/stc02-c01-home-exp-journey.spec.ts`、`tests/unit/stc02-demo-exp-fixture.test.ts`。
+- **整改内容（对应 STC-02 报告 V1.1 §12）：**
+  - P1-01 C-01 对象身份：HOME 交入改传 object/objectType/revision/evidence/source/question/card/return/topic/phase；EXP 逐项重核（模式、`demo:` 命名空间、对象存在、revision、证据一致），解析成功即以该对象建立初始 Focus；单一 manifest 同时含金泽 4 项与 HOME 27 项。
+  - P1-02 对象驱动主视觉：新增 `ExploreSurface`，按对象/意图/证据选一个主 Surface（object/relation/time/spatial/compare/present/unknown），含空间精度阶梯（不绘未证地图）、时间口径与缺环、并置可比性说明、未知留白；“换一种看法”只列有证据支撑的表达。
+  - P1-03 路径状态机：`exploration-model.ts` 改 append-only Trail（`transitionId/fromFocus/toFocus/branchId/candidateRef`、分支 `headIndex/rootFocus/transitionIds/parentBranchId`），新增 `BACK_STEP/FORWARD_STEP/RETURN_START/BRANCH_SWITCHED`；回退/前进只移动 head 不删历史，分支切换恢复各自 Focus。
+  - P1-04 返回锚点：EXP 返回链接携带 return/card/focus/phase/question；`phase` 统一 `toFixed(4)`；HOME 先恢复相位再恢复焦点，且仅在卡片不可见时滚动（避免覆盖已恢复相位）。
+  - P2-01 无缝循环：轨道渲染两份集合，副本 `aria-hidden`/`tabIndex=-1`/`data-clone`/无事件；phase 按副本宽度回卷，主集合仍 27 项唯一身份。
+  - P2-02 建议闭环：Adapter V2 增 `sourceRefs/evidenceRefs/selectedRef/revision` 与 `onSuggestionAdopted`；全局墨痕采纳建议后只生成“待用户确认候选”，舞台改变仍须面内确认。
+  - P2-03 断言：新增/重写上述三份单测与四份 E2E，覆盖同一对象 Focus、revision、相位往返、回退/前进/分支/回到起点、Demo 网络隔离与 Live 空态。
+- **整改中新增发现并修复：**
+  - STC02-HYD-01：演示模式下刷新触发 React 水合不匹配（横幅与 seal 演示标记按 `mode` 分支，服务端 LIVE、客户端首帧 DEMO，React 重建子树）。修复：两处标记改为挂载后渲染；宿主仍在首个 layout effect 安装 Demo 网络隔离守卫（曾尝试把宿主会话改到挂载后同步，实测导致 `/api/session/me` 逃出隔离，已回退该方案并记录原因）。
+  - STC02-MOB-01：≤767px 时 R4 视角 dock（实测 y=790—882）落入 STC-01 固定底部主导航（y=787—844、z=30）之后，漫游控件同被覆盖；墨痕轻提示近乎通栏压住左侧控件。修复：按 R4 窄屏取值（dock bottom 13、nav-rail bottom 80）叠加主导航 56px＋安全区；dock 左对齐并让出右侧墨痕标记位置；收窄轻提示；触屏隐藏方向键提示与左右按钮（滑动替代）。
+  - STC02-CFG-01：HOME 27 项中 20 项为未绑定来源的策展主题（`source=""`），无法形成 Focus 契约要求的 `sourceRef`。修复：HOME 侧对这类卡片不再承诺探索入口、就地说明；EXP 侧新增 `ORIGIN_UNBOUND` 状态，深链交入时诚实 HOLD 并说明“尚未绑定来源与证据”，不编造 demo 来源、不静默替换对象。
+- **测试与自检：** `pnpm --filter @mohen/web typecheck` PASS；`pnpm test:unit` 993过/2败（2 败=`tests/unit/mab-m5-formal-chain-wiring.test.ts` 第2/3项，本地 `.env.local` 隔离环回库 formal 链数据依赖，progress 自 2348 行起长期登记、CI 无 `.env.local` 全 SKIP，非本批回归）；`pnpm --filter @mohen/web build` PASS（`/explore` 按需渲染）；STC-01/STC-02 E2E 本机真实 Chromium 单 worker 40 项中 39 过（唯一失败为 `stc01-demo-mohen` 首例 dev 冷编译 15s 内未完成导航，隔离复跑 5/5 过，并已将该等待上限提到 30s）；真实浏览器水合与隔离：`/`、`/explore`、`/personal` × 1440×900 与 390×844 × Demo/Live → console error 0、pageerror 0、横向溢出 0、Demo 模式 `/api` 请求 0、Live 模式仅一次 `/api/session/me`；窄屏 390×844 与 320×640 dock/漫游控件/墨痕标记/轻提示互不重叠；本地截图复核 HOME/EXP 桌面与手机版式。
+- **既有红灯登记（非本批回归）：** `mab-m5-formal-chain-wiring` 2 项（同上，本地库数据依赖）；陈旧规格（实现中已无 `已注册工作面` 文案、`ModeEntryCard` 无任何引用）仍断言被 E-05 面板改造与 R4 首页替换掉的结构：`stc03-admin-workspaces`、`stc03-studio-five-stages`、`stc04-personal-space` C-06、`stc05-watch-gallery` C-06/C-02、`stc06-integration-journeys` J7 及 `five-pages-ui-acceptance` 多项；证据为 `stc01-global-shell.spec.ts:220` 现行断言“面板不得含已注册工作面”通过，与本批改动无关，未在本批越权改写其他批次规格。
+- **CI读回：** 提交 `7675c9c3` 的 `build` 工作流 SUCCESS（run `47622133281`，job `145995366058`，07:17:42Z→07:19:09Z）。
+- **未执行：** 未创建/指定包含本批代码的 READY Preview，未做部署浏览器矩阵，未做物理真机与真实屏幕阅读器实测，未 promote 生产别名、未改 Vercel 配置，未改任何生产 DB/Schema/Migration/RLS/GRANT/Storage，未接 Live Runtime，未触 G5，未启动 STC-03/04/05。
+- **边界：** 不撤销 `MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 总判定（仅追加 §15/§12 复验事实）；本地浏览器与生产构建通过不得写成部署 PASS 或 Owner 体验签收；H-12/H-13/H-18、Live 数据面与 Runtime 继续 HOLD。

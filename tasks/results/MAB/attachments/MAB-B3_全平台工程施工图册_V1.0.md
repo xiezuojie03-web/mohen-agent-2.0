@@ -1,12 +1,12 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.12**
-- 正式状态：`V1.12_STC01_G040106_FACT_BACKFILL_DONE / STC01_RECTIFY_01_LOCAL_BROWSER_VERIFIED / STC05_WATCH_LIVE_HOLD_UNCHANGED`
+- 内容版本：**V1.13**
+- 正式状态：`V1.13_STC02_HOME_EXP_ENGINEERING_FACT_BACKFILL / STC01_RECTIFY_01_LOCAL_BROWSER_VERIFIED / STC05_WATCH_LIVE_HOLD_UNCHANGED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.64
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
-- 本轮起始main HEAD：`5bfdcc40cbb4194ef16d3c7e43a90bfd69e00c8d`
+- 本轮起始main HEAD：`551150b7`（V1.13批次；V1.12批次起始为`5bfdcc40cbb4194ef16d3c7e43a90bfd69e00c8d`）
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
 - 本轮起始main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
@@ -17,6 +17,7 @@
 - V1.9增量：在原§11.7内新增STC-04 R4 Personal Space体验施工合同补充，覆盖PDW-05最小读取路线、当前main代码事实、五区屏幕/交互、DemoSession/Fixture/Repository/Host、Demo网络隔离、Live身份/Grant/API/Schema/RLS专业HOLD、失败恢复、施工顺序、验收矩阵及P-01/P-02/P-03/W-05差距映射；不改变40项Mapping、STC批次责任、依赖或授权门，不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署。
 - V1.10增量：在原§11.8/§11.9下新增STC-05 WATCH施工合同§11.8.1—§11.8.8、§11.9.1—§11.9.2；对照R4/PDW-06/PDW-00及当前main源码，补齐WATCH屏幕/交互/状态、对象/发布/进度/媒资契约、Demo/Live隔离、W-01—W-04差距矩阵、C-02—C-05独立连接合同、身份/权限/失败/追踪、实施顺序和测试验收。W-05个人服务归STC-04、C-06 Host底座归STC-01、最终集成归STC-06；不改变40项Mapping、批次顺序、责任、依赖或授权门；不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署。
 - V1.12增量（MAB-STC-01-RECTIFY-01）：依据Owner裁决D-01/D-02/D-03回填G-01/G-03/G-04/G-06的`当前工程事实`与`当前证据`，并在§11.2新增「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数（2026-12-06 回填）」参数表与Token消费映射。本版只做施工图事实回填，不修改40项Mapping、STC批次责任、依赖或授权门；不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成STC-02复验、STC-03启动或任何生产施工授权。
+- V1.13增量（MAB-STC-02-EXECUTE-01，代码提交`7675c9c3`）：在§11.3.5与§11.4「当前代码事实/Demo-Live隔离缺口」后追加本批工程事实回填——HOME R4漫游主体与无缝循环、C-01交入参数全集与未绑定来源诚实入口、EXP单一manifest与`ORIGIN_UNBOUND`、append-only Trail（回退/前进/分支切换）、`ExploreSurface`对象驱动主表面、`EXP_DEMO_FIXTURE_VERSION`独立存档版本、≤767px视角dock/漫游控件与STC-01固定主导航的集成参数。仅回填施工图事实，不改变40项Mapping、批次责任、依赖或授权门；不修改生产代码/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Live能力PASS、部署验证或Owner体验签收。
 - EXP核验起始main HEAD：`1cf695b02dcc62b080115e01eafa4573b19b9f8e`（代码只读核验基线；后续本轮提交仅文档变更）；PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
 
  > **V1.2状态说明（历史）：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
@@ -1987,6 +1988,15 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 | `apps/web/app/five-ui.css` | `c5b56391a80cf0c39d86c3e9dc8b353b1ad72377` | 仍有`mo-hero`、`mo-mode-card`、`mo-discovery__tabs/cards`等旧门户/Tab/网格样式 | 定点替换HOME专属样式；避免影响其他工作面共享Token和组件 |
 | `apps/web/app/layout.tsx`及全局组件 | `0461e4d696323d2177c0bdd64f49b6aba4672880` | 已由STC-01装配GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHost、DemoModeBanner及MohenHostProvider | KEEP；HOME不得再建第二导航、页尾、移动底栏、Agent Host或Demo Provider |
 
+**本批工程事实回填（MAB-STC-02-EXECUTE-01，提交`7675c9c3`；上表为更早HEAD的历史快照）：**
+
+- `apps/web/app/page.tsx`：已移除门户Hero与工作面入口墙，装配 `HomeDiscoveryStage`，并解析 `return`/`card|focus`/`phase` 供返回锚点恢复。
+- `apps/web/app/components/HomeDiscoveryStage.tsx`：连续横向策展轨道＋八种尺寸模板；无缝循环使用两份卡片集合（副本 `aria-hidden`/`tabIndex=-1`/`data-clone`/无事件），phase 按副本宽度回卷；`data-track-phase` 以 `toFixed(4)` 暴露；Demo 27 项与 Live 空态分离；返回锚点先恢复相位再恢复焦点，且仅在卡片不可见时滚动。
+- `apps/web/lib/home-card.ts`：`HomeCardViewModel` 增 `evidenceRefs`；`toObjectRef` 输出 `demo:home-item/<id>` ＠ `demo:revision/1`，与 EXP 侧 subjectRef 完全一致（C-01 身份继承）。
+- C-01 交入参数：`from/return/topic/card/object/objectType/revision/evidence/source/question/phase`；未绑定来源的策展主题（`source` 为空）不提供探索入口，就地说明原因。
+- ≤767px：视角 dock 与漫游控件按 R4 窄屏取值叠加 STC-01 固定主导航（56px＋安全区）高度，dock 左对齐让出墨痕标记位置；触屏隐藏方向键提示与左右按钮。
+- 证据层：`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`；部署浏览器矩阵、真机、屏幕阅读器与 Owner 签收仍 NOT_RUN。
+
 #### HOME组件责任目标
 
 以下是必须实现的职责，不强制一职责一文件；文件拆分可由执行方在既有工程风格内决定，但不得改变职责、状态和交互：
@@ -2261,6 +2271,15 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 1. `apps/web/app/explore/page.tsx`是Server Component，当前无条件执行`readProductionRelationSummary(topic)`。Demo身份只保存在浏览器sessionStorage，服务端无法据此识别Demo；因此进入Demo后的EXP服务端页面仍可能读取生产G5/read_model。客户端网络守卫不能拦截这次服务端读取。
 2. `ExploreWorkbench.tsx`当前ask/query、generateGraph/insight-views及空间读取都直接调用`/api/explore/**`。进入DEMO后这些客户端请求会被demo-network-guard按设计拦截，当前EXP操作不能因此视为Demo可用。
 3. `demo-fixtures.ts`当前版本1只是全局基础Manifest，不含完整EXP演示内容；`demo-session.ts`没有EXP状态；`DemoMohenAdapter`仅负责全局任务。三者不得被误认作EXP Demo能力已经完成。
+
+**本批工程事实回填（MAB-STC-02-EXECUTE-01，提交`7675c9c3`；上表为更早HEAD的历史快照）：**
+
+- 缺口1已关闭（Demo范围）：`explore/page.tsx`改为服务端只解析 typed 参数（topic/from/return/card/focus/object/objectType/revision/phase/evidence/source/question），不读取生产G5/read_model；数据模式判定与取数在客户端边界完成。
+- 缺口2已关闭（Demo范围）：EXP 的候选/路径/证据全部走本地 `demo-exploration-repository.ts`，Demo 下不发起任何 `/api/**`；本轮实测 Demo 模式 `/api` 请求为 0，网络守卫保持启用。
+- 缺口3已关闭：`demo-fixtures.ts` 保持 `DEMO_FIXTURE_VERSION=1`（STC-01 typed contract 不变），EXP 存档版本由 `EXP_DEMO_FIXTURE_VERSION` 独立递增并用于失效迁移；`DemoSessionV1.expState` 保存 entry 锚点与 exploration model；`DemoMohenAdapter` 仍只负责全局任务。
+- 新增实现落点：`apps/web/app/explore/ExploreSurface.tsx`（对象驱动单主视觉，含空间精度阶梯/时间缺环/并置可比性/未知留白）；`apps/web/lib/exploration-model.ts` 改为 append-only Trail（`BACK_STEP/FORWARD_STEP/RETURN_START/BRANCH_SWITCHED`，分支 `headIndex` 回退不删历史）；`resolveDemoEntryRef` 增加 `ORIGIN_UNBOUND`（未绑定来源策展主题不得形成 Focus，不编造来源）。
+- 移动端集成：≤767px 时 R4 视角 dock 与漫游控件按 R4 窄屏取值叠加 STC-01 固定主导航（56px＋安全区），dock 左对齐让出墨痕标记位置；触屏隐藏方向键提示与左右按钮（滑动替代）。相关参数见 §11.2 屏幕级参数表。
+- 证据层：上述均为 `LOCAL_BROWSER_VERIFIED`（本机 Chromium）＋`PRODUCTION_BUILD_VERIFIED`；部署浏览器矩阵、真机、屏幕阅读器与 Owner 签收仍 NOT_RUN。Live 侧接口/Schema/RLS/GRANT/Runtime 事实未变，仍按各自 HOLD 执行。
 
 **必须执行的隔离改造合同**
 

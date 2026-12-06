@@ -407,3 +407,9 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
 |---|---|---|---|
 | MAB-STC-03-OWNER-SEQUENCE-GATE-01 | Owner明确规定当前执行顺序为STC-01成熟 → STC-02在STC-01成熟后完成同等设计—工程整改与复验并成熟 → STC-03方可启动。STC-03启动须同时满足：STC-01与STC-02正式独立复验达到成熟准出、部署版本浏览器验证及Owner体验签收完成、无未解决P1/P2设计或工程缺陷，并取得Owner明确启动授权。Live Runtime/DB/RLS/GRANT/Storage等专业HOLD按原授权边界独立保留，不得冒充关闭。该门优先于原先按Mapping依赖可并行的一般施工组织规则；不改变STC-03 Mapping/技术责任，不自动改变STC-04/STC-05依赖与顺序，不构成STC-03代码施工授权。 | Owner 2026-12-06本轮明确执行顺序；PLAN V1.64 §7.2；CURRENT.md | STC-01最终复验、STC-02整改复验、STC-03准入冻结 |
+
+## 24. 2026-12-06｜STC-02整改复验（MAB-STC-02-EXECUTE-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-02-EXECUTE-01 | Owner 2026-12-06授权“连续自主施工”：STC-01全局底座最终收口＋STC-02（HOME/EXP自身能力＋C-01连接）。本批完成STC-02报告§8的4项P1与3项P2整改，另修复HYD-01（演示模式刷新水合不匹配）、MOB-01（≤767px视角dock与漫游控件被固定主导航覆盖）、CFG-01（未绑定来源策展主题的诚实HOLD路径）；STC-01的E-01—E-08经复验仍成立。证据层为`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋CI（`build` run 47622133281 SUCCESS @ `7675c9c3`）。**不撤销**`MAB-STC-01-DESIGN-AUDIT-01`与STC-02报告V1.0的FAIL总判定；部署浏览器矩阵、正式唯一验收地址、物理真机、真实屏幕阅读器与Owner体验签收仍NOT_RUN；Live Runtime/DB/RLS/GRANT/Storage与H-12/H-13/H-18继续HOLD；本批不构成STC-03启动授权。 | 提交`7675c9c3`；`tasks/results/MAB/STC-02_施工成果产品体验独立验收报告_V1.0.md` §12；`tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md` §15；`tasks/implementation/MAB/progress.md`对应回执；PLAN §7.2阶段C准入条件2—3 | STC-01/STC-02成熟准出评估、Owner体验验收、STC-03准入判断（仍受`MAB-STC-03-OWNER-SEQUENCE-GATE-01`冻结） |

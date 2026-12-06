@@ -8,8 +8,11 @@
 - **STC-02施工代码提交：** `5f32da2a4ce44ccea9c454812a88df11194d7b66`
 - **Owner体验签收：** 未完成
 - **STC-03：** 继续暂缓
+- **内容版本：** V1.1（2026-12-06 执行方追加 §12 整改复验记录；V1.0 判定与其证据作为历史保留，不撤销）
 
 > 本报告是对STC-02施工成果的独立产品体验验收，不是施工方自检报告复核。结论依据当前main实际代码、签署设计基线和B3施工图合同。由于当前READY Preview不包含STC-02代码，本次没有把旧页面冒充为当前验收对象；视觉和真实浏览器交互项均如实标记NOT_RUN。代码证据已足以确认多项P1核心体验缺陷，因此总体结论为FAIL，而不是仅因部署缺失判定NOT_VERIFIED。
+>
+> **追加说明（V1.1）：** Owner 于 2026-12-06 授权连续自主施工后，执行方已按 §10 顺序完成定点整改并在本地真实 Chromium 上复核；整改事实、逐项关闭证据与新增缺陷见 §12。§4—§7 的 V1.0 表格原样保留为历史基线，§12.8 给出逐项状态迁移。**总体判定不变：仍未通过产品体验签收。**
 
 ## 1. 验收依据与权威身份
 
@@ -225,3 +228,92 @@ GitHub提交比较确认：从Preview构建提交`c4012b95`到STC-02代码提交
 # `FAIL`
 
 **STC-02未通过产品体验质量独立验收。** 当前存在4项P1、3项P2；HOME/EXP真实视觉和交互仍未验证；Owner仍需在有效Preview上完成体验签收。STC-03继续暂缓。后续整改、有效Preview部署和任何下一批施工均须按Owner后续明确决定执行。
+
+## 12. 整改复验记录（内容版本 V1.1 · 2026-12-06）
+
+本节由执行方在 Owner 授权的连续自主施工（STC-01 全局底座收口 + STC-02 自身能力 + C-01 连接）中追加，登记针对 §8 问题清单的整改落地与本地真实浏览器复核结果。§1—§11 的 V1.0 判定与证据保持原样，本节只追加事实，不覆盖历史。
+
+### 12.1 整改提交与生命周期
+
+| 项 | 内容 |
+|---|---|
+| 整改代码提交 | `7675c9c3`（父提交 `551150b7`；唯一分支 `main`） |
+| 施工依据 | PDW-06 R4（屏幕级基线）、PDW-01 V1.8.3、PDW-03、PDW-00；B3 V1.13（本批回填后的内容版本，施工时基线为 V1.12）；PLAN V1.64 |
+| 未新建 | 未新建平行施工计划、未新建平行验收报告、未新建分支/PR |
+| 未触碰 | 生产 DB / Schema / Migration / RLS / GRANT / Storage / Live Runtime / G5 / Vercel 配置 |
+
+### 12.2 P1 逐项关闭证据
+
+| 编号 | V1.0 问题 | 整改内容 | 代码与测试证据 | 当前状态 |
+|---|---|---|---|---|
+| STC02-P1-01 | HOME→EXP 未继承选中对象 | C-01 链接改为携带 `object/objectType/revision/evidence/source/question/card/return/topic/phase`；EXP 端按 typed ref 逐项重核（模式、`demo:` 命名空间、对象存在、revision 一致、证据引用一致），解析成功即以该对象建立初始 Focus；同一 Manifest 同时含金泽 4 项与 HOME 27 项 | `HomeDiscoveryStage.tsx` `exploreHref`；`explore/page.tsx`；`demo-exploration-repository.ts` `resolveDemoEntryRef`/`createDemoExpSession`；`tests/e2e/stc02-c01-home-exp-journey.spec.ts` 步骤 1、`tests/unit/stc02-demo-exp-fixture.test.ts` | **已整改 / CODE_VERIFIED + LOCAL_BROWSER_VERIFIED** |
+| STC02-P1-02 | EXP 只有舞台壳，未实现对象驱动动态视觉 | 新增 `ExploreSurface.tsx`：按对象/意图/证据选择一个主 Surface（object / relation / time / spatial / compare / present / unknown）；空间精度阶梯（无经验证几何不绘历史地图）、时间口径与缺环、并置比较的可比性说明、未知留白；"换一种看法"只列当前对象有证据支撑的表达 | `ExploreSurface.tsx`；`ExploreWorkbench.tsx` surface 选择；`explore.css`；E2E 断言 `.exp-surface[data-surface='time'|'unknown']` 与单主视觉计数 | **已整改 / CODE_VERIFIED + LOCAL_BROWSER_VERIFIED；视觉审美仍 OWNER_REVIEW_REQUIRED** |
+| STC02-P1-03 | 回退语义错误、分支导航不完整 | `exploration-model.ts` 改为 append-only Trail：`TransitionRecord` 增 `transitionId/fromFocus/toFocus/branchId/candidateRef`，`BranchState` 增 `parentBranchId/forkTransitionId/rootFocus/transitionIds/headIndex`；回退/前进只移动分支 head，不删除历史；新增 `BACK_STEP/FORWARD_STEP/RETURN_START/BRANCH_SWITCHED`；分支切换恢复各自 Focus | `apps/web/lib/exploration-model.ts`；`ExploreWorkbench.tsx` 路径控件；`tests/unit/stc02-exploration-model.test.ts`（17 项）；E2E 步骤 3—6（回退、前进、另开分支、切换分支、回到起点） | **已整改 / CODE_VERIFIED + LOCAL_BROWSER_VERIFIED** |
+| STC02-P1-04 | C-01 返回锚点不完整 | HOME 侧恢复 `return/card/focus/phase/question`；EXP 返回链接同时携带 `return/card/focus/phase/question`；`phase` 按 HOME 同一规范 `toFixed(4)` 序列化；HOME 恢复轨道相位后再恢复卡片焦点，且只在卡片不可见时滚动，避免覆盖已恢复相位；Adapter V2 提供 `sourceRefs/evidenceRefs/selectedRef/revision` | `ExploreWorkbench.tsx` `returnHref`；`HomeDiscoveryStage.tsx` 返回锚点恢复；`app/page.tsx` 解析 `phase`；`adapter-contract.ts`；E2E 步骤 7 断言恢复原卡片、原标题与 `phase` 参数/`data-track-phase` | **已整改 / CODE_VERIFIED + LOCAL_BROWSER_VERIFIED** |
+
+### 12.3 P2 逐项关闭证据
+
+| 编号 | V1.0 问题 | 整改内容 | 证据 | 当前状态 |
+|---|---|---|---|---|
+| STC02-P2-01 | 自动漫游末端跳回 0，无无缝循环 | 轨道渲染两份卡片集合，副本 `aria-hidden="true"`、`tabIndex=-1`、`data-clone="true"`、无事件处理器；`phase` 归一化到 `[0,1)` 并按副本宽度回卷，越过一份即回卷，末端不跳变；主集合仍为 27 项唯一身份 | `HomeDiscoveryStage.tsx`；`five-ui.css` `.mo-discovery__card--clone`；E2E 断言主集合 27、副本 27 且副本不可交互 | **已整改 / LOCAL_BROWSER_VERIFIED** |
+| STC02-P2-02 | Demo 建议与 EXP 候选无统一闭环；Adapter 上下文缺 revision/来源/证据 | Adapter V2 提供 revision/source/evidence 与 `onSuggestionAdopted`；全局墨痕采纳建议后只通知未来工作面，EXP 仅据此生成"待用户确认候选"，不改舞台、不伪造已提交状态；舞台改变仍须用户面内确认 | `adapter-contract.ts` `notifySuggestionAdopted`；`MohenHost.tsx` `adoptSuggestion`；`ExploreWorkbench.tsx` `onSuggestionAdopted` | **已整改（语义层）/ CODE_VERIFIED；真实 Agent 推理仍 HOLD** |
+| STC02-P2-03 | 关键旅程测试断言不足 | 新增 `tests/e2e/stc02-c01-home-exp-journey.spec.ts`（5 项：完整旅程、未绑定来源诚实 HOLD、对象不可用、跨模式拒绝、无交入参数不注入 Live）；重写 `stc02-home-discovery.spec.ts`、`stc02-exp-origin-context.spec.ts`；新增 `tests/unit/stc02-demo-exp-fixture.test.ts`（9 项） | 见 §12.5 执行计数 | **已整改** |
+
+### 12.4 整改中新增发现并已修复的缺陷
+
+| 编号 | 问题 | 影响 | 修复 | 状态 |
+|---|---|---|---|---|
+| STC02-HYD-01 | 演示模式下刷新页面触发 React 水合不匹配（横幅与 seal 演示标记按 `mode` 分支，服务端为 LIVE，客户端首帧为 DEMO），React 整体重建该子树 | 演示模式真实用户刷新即可能出现内容闪动与状态丢失 | 横幅与 seal 演示标记改为挂载后渲染；宿主仍在首个 layout effect 安装 Demo 网络隔离守卫，保证隔离不退化 | **已修复 / LOCAL_BROWSER_VERIFIED（零 console/pageerror；Demo 模式零 `/api` 请求）** |
+| STC02-MOB-01 | ≤767px 时 R4 视角 dock 与漫游控件落入 STC-01 固定底部主导航之后（dock y=790—882 被 z=30 导航覆盖），窄屏不可用；墨痕轻提示近乎通栏压住左侧控件 | 手机端无法切换视角、无法暂停漫游 | 按 R4 窄屏取值叠加主导航高度与安全区：dock/漫游控件上移到导航之上、dock 左对齐并让出右侧墨痕标记位置、收窄轻提示、触屏隐藏方向键提示与左右按钮（滑动替代） | **已修复 / LOCAL_BROWSER_VERIFIED（390/320 无重叠、无横向溢出）** |
+| STC02-CFG-01 | 20/27 项 HOME Demo 卡片为未绑定来源的策展主题（`source=""`），无法形成 Focus 契约要求的 `sourceRef` | V1.0 未覆盖该边界：C-01 会对这些卡片产出"没有可核验的当前对象"的笼统空态 | HOME 侧对未绑定来源卡片不再承诺探索入口，就地说明原因；EXP 侧新增 `ORIGIN_UNBOUND` 状态，深链交入时诚实 HOLD 并说明"尚未绑定来源与证据"，不编造 demo 来源、不静默替换对象 | **已修复 / LOCAL_BROWSER_VERIFIED** |
+
+### 12.5 本地真实执行矩阵
+
+| 检查 | 命令/环境 | 结果 |
+|---|---|---|
+| 类型检查 | `pnpm --filter @mohen/web typecheck` | PASS（exit 0，无诊断） |
+| 全量单元测试 | `pnpm test:unit` | 993 过 / 2 败；2 败均为 `tests/unit/mab-m5-formal-chain-wiring.test.ts` 第 2/3 项，属本地 `.env.local` 隔离环回库 formal 链数据依赖（progress.md 自 2348 行起长期登记，CI 无 `.env.local` 时全 SKIP），非本批回归 |
+| STC-01/STC-02 E2E（本地真实 Chromium，单 worker） | `stc01-global-shell`(21) + `stc01-demo-mohen`(5) + `stc02-c01-home-exp-journey`(5) + `stc02-home-discovery`(7) + `stc02-exp-origin-context`(4) + `stc02-exp-session-owner-only`(2) + `stc02-explore-spatial-evidence`(1) | 40 项中 39 过；唯一失败为 `stc01-demo-mohen` 首个用例在 dev 冷编译下 15s 内未完成导航（隔离复跑 5/5 过，且已把该等待上限提到 30s 以免把编译延迟判成缺陷） |
+| 真实浏览器水合与网络隔离 | Chromium；`/`、`/explore`、`/personal` × 1440×900 与 390×844 × Demo/Live | console error 0、pageerror 0、横向溢出 0；Demo 模式 `/api` 请求 0；Live 模式仅一次 `/api/session/me` |
+| 窄屏几何 | 390×844、320×640 | dock/漫游控件/墨痕标记/轻提示互不重叠，dock 位于固定主导航之上，无横向溢出 |
+| 生产构建 | `pnpm --filter @mohen/web build` | PASS（`/explore` 按需服务端渲染） |
+
+详细运行时间戳、失败原文与修复过程见 `tasks/implementation/MAB/progress.md` 对应回执。
+
+### 12.6 部署与 CI 状态
+
+| 检查 | 状态 | 说明 |
+|---|---|---|
+| 整改提交 CI | 见 §12.9 回写行 | 推送 `7675c9c3` 后 GitHub Actions `build` 工作流已触发 |
+| 包含本批代码的 READY Preview | **NOT_RUN** | 本次未创建、未指定新的唯一验收地址；`fb2f7a69` 之前的 Preview 不含本批代码，不得充当当前验收地址 |
+| 部署侧浏览器矩阵 | **NOT_RUN** | 无部署地址即不执行，不以本地结果冒充线上 |
+| 物理真机 / 真实屏幕阅读器 | **NOT_RUN** | 本次仅有本机 Chromium 模拟视口 |
+
+### 12.7 仍未关闭 / 维持 HOLD
+
+- Owner 产品体验签收：**未完成**（必须先有包含本批代码的有效运行地址）。
+- Live Runtime / TaskReceipt / ExecutionReceipt / Checkpoint：HOLD（E-04/P1-02 授权门）。
+- Live 数据面（生产 DB / Schema / Migration / RLS / GRANT / Storage）：HOLD；本次未写任何生产表。
+- H-12（EXP 会话持久化）、H-13（关系图证据回链）、H-18（空间几何）：HOLD；Demo 仍只在当前标签页内保存探索状态。
+- STC-03/04/05：未启动，受 `MAB-STC-03-OWNER-SEQUENCE-GATE-01` 冻结。
+
+### 12.8 §4—§7 结论状态迁移（供快速对照）
+
+| V1.0 条目 | V1.0 结论 | 当前结论 |
+|---|---|---|
+| HOME 横向连续轨道 / 无缝循环 | PARTIAL（P2-01） | PASS / LOCAL_BROWSER_VERIFIED（无缝循环 + 副本不可交互） |
+| HOME→EXP 交接 | FAIL（P1-01） | PASS / LOCAL_BROWSER_VERIFIED（同一对象身份、修订、证据、相位往返） |
+| EXP→HOME 返回 | FAIL（P1-04） | PASS / LOCAL_BROWSER_VERIFIED（原视角/原卡片/原轨道位置） |
+| EXP Focus 与 HOME 入口对象继承 | FAIL（P1-01） | PASS / LOCAL_BROWSER_VERIFIED |
+| EXP 动态视觉 Surface | FAIL（P1-02） | PARTIAL→PASS（结构层）/ LOCAL_BROWSER_VERIFIED；视觉审美 OWNER_REVIEW_REQUIRED |
+| Trail/Branch/Back/Root | FAIL（P1-03） | PASS / LOCAL_BROWSER_VERIFIED |
+| Discovery Cues 与用户确认 | PARTIAL | PARTIAL：候选仅经用户确认后才改变 Focus 已由测试覆盖；候选推理仍为 Demo 规则，真实 Agent 推理 HOLD |
+| EvidenceDrawer | PARTIAL | PARTIAL：Demo 呈现主张/来源/证据边界；来源稳定引用、rights/qualification 与撤权链路仍待 HOLD 解除 |
+| 响应式与可访问性 | NOT_RUN | 本地 Chromium 1440/768/390/320 结构与溢出已实测；**部署矩阵、真机、屏幕阅读器仍 NOT_RUN** |
+| 未绑定来源策展主题 | 未覆盖 | 新增诚实 HOLD 路径（CFG-01） |
+
+### 12.9 CI 回写
+
+- 提交 `7675c9c3` 的 GitHub Actions `build` 工作流：**SUCCESS**（run `47622133281`，job `145995366058`，开始 2026-12-06T07:17:42Z，完成 2026-12-06T07:19:09Z）。
+- CI 通过只证明构建/自动检查在该提交上成立；**不构成产品体验通过**，也不替代部署浏览器矩阵、真机与屏幕阅读器验证。
+- 部署地址与 Owner 体验签收：**NOT_RUN / 未完成**，须由 Owner 指定有效运行地址后执行。
