@@ -3083,3 +3083,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **未执行：** 部署地址浏览器渲染矩阵、物理真机（iOS/Android）实测、真实屏幕阅读器（NVDA/VoiceOver）实测、生产别名promote、Vercel项目保护设置变更、数据库/Schema/RLS/GRANT/Storage任何变更。
 - **边界：** 本回执不改变`MAB-STC-01-DESIGN-AUDIT-01`FAIL总判定、STC-02 FAIL、STC-03暂缓、STC-04/05代码NOT_STARTED及R-01/H-13/E-04/H-18等HOLD。
 - **CI读回：** `ci.yml` #2820 @ `8a53e075` SUCCESS（1m50s）；#2821 @ `8fd5f0cc` SUCCESS（1m36s）。`mab-m1-isolated-http` 本轮未被触发（本次改动为`five-ui.css`、`tests/e2e/stc01-global-shell.spec.ts`与文档，不在其路径过滤器内）；其既有E-07红灯结论仍按run #176登记，未因本轮回执改变。
+
+## 2026-12-06｜STC-01当前设计/施工图状态口径同步
+
+- **变更性质：** 仅修正文档状态解释与权威版本指针；未修改应用代码、测试、数据库、权限、Runtime、CI配置或部署。
+- **起始main HEAD：** `87829664c5151939333c15e1822d3c2565aeab14`。
+- **修订文件：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`、`AGENTS.md`。
+- **修订内容：** B3头部同步PLAN V1.63与STC-01 `LOCAL_BROWSER_VERIFIED`状态；在B3 §3.1明确早期Mapping正文中的“当前工程事实/未运行”属于历史快照，当前事实以§11.2、CURRENT与对应回执为准；AGENTS同步B3 V1.12/PLAN V1.63及D-01—D-03已裁决、第二批本地浏览器复验完成的状态。
+- **未改变：** 不撤销`MAB-STC-01-DESIGN-AUDIT-01`原始FAIL；不把本地浏览器验证写成部署浏览器PASS或Owner签收；不解除Live Runtime/H-07/H-11 HOLD；不授权STC-02复验或STC-03启动。
+- **下游效力：** 仅消除权威入口和施工图内的版本/状态歧义，STC-01最终结论仍须依据正式独立复验与Owner签收更新。
