@@ -310,7 +310,8 @@ body {
 
 /* ---------- 首页 ---------- */
 .mo-home {
-  min-height: 100vh;
+  /* 桌面外壳 = header 56px + 页脚 30px（D-02），首页不额外撑出一屏，避免页脚被挤出首屏 */
+  min-height: calc(100vh - 86px);
   font-family: var(--mo-font-ui);
   color: var(--mo-text);
   background: var(--mo-paper-50);
@@ -854,7 +855,8 @@ body {
 
 /* ---------- 全局壳（G-01/G-03）---------- */
 .mo-shell-main {
-  min-height: calc(100vh - 56px);
+  /* header 56px + 页脚 30px（D-02）；窄屏在 ≤767px 块内另行覆盖 */
+  min-height: calc(100vh - 86px);
 }
 
 /* ---------- 全局页尾 ----------
@@ -1970,7 +1972,8 @@ body[data-mohen-docked="true"] .mo-shell-main {
    作用域限定 .r4-curated，不覆盖其他工作面的共享 Token。 */
 .r4-curated {
   position: relative;
-  min-height: calc(100vh - 64px);
+  /* 可视高度减去全局外壳：桌面 header 56px + 页脚 30px（D-02）；窄屏在 ≤767px 块内另行覆盖 */
+  min-height: calc(100vh - 86px);
   padding: 0;
   overflow: hidden;
   background:
@@ -2151,18 +2154,21 @@ body[data-mohen-docked="true"] .mo-shell-main {
 }
 .r4-curated .r4-track-empty {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  min-height: 300px;
-  width: min(520px, 82vw);
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  width: min(760px, 92%);
   margin: 0;
-  padding: 24px;
-  background: rgba(255, 254, 250, 0.82);
-  border: 1px dashed #b8cfc2;
-  border-radius: 16px;
+  padding: 14px 18px;
+  background: rgba(255, 254, 250, 0.55);
+  border: 1px dashed #c3d6cb;
+  border-radius: 10px;
 }
-.r4-curated .r4-track-empty p { margin: 0; font-size: 13px; line-height: 1.7; color: #64766e; }
+/* 空轨道不撑满主视觉高度：R4 的留白是低干扰细提示，不用大白卡片占据舞台 */
+.r4-curated .r4-track:has(.r4-track-empty) { min-height: 0; }
+.r4-curated .r4-track-empty .mo-empty__mark { font-size: 13px; line-height: 1; color: #7d928a; }
+.r4-curated .r4-track-empty p { margin: 0; font-size: 12.5px; line-height: 1.6; color: #64766e; }
 .r4-curated .r4-nav-rail {
   position: absolute;
   bottom: 78px;
@@ -2186,6 +2192,16 @@ body[data-mohen-docked="true"] .mo-shell-main {
   cursor: pointer;
 }
 .r4-curated .r4-flow-toggle[aria-pressed="false"] { background: rgba(92, 135, 120, 0.92); }
+/* R4 nav-rail 的流动开关是自适应宽度的胶囊，不是圆形按钮；文字不得折行 */
+.r4-curated .r4-flow-toggle {
+  width: auto;
+  min-width: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
 .r4-curated .r4-nav-rail .mo-discovery__hint { margin-left: 6px; color: #64766e; }
 .r4-curated .r4-groupdock {
   position: absolute;
@@ -2263,6 +2279,8 @@ body[data-mohen-docked="true"] .mo-shell-main {
    取值沿用 R4 窄屏基线（dock bottom 13px，nav-rail bottom 80px，dock 左对齐 + 横向滚动），
    再叠加主导航高度与安全区；dock 让出右侧 96px 以避开全局墨痕标记。 */
 @media (max-width: 767px) {
+  /* 窄屏外壳：header 50px + 固定底部主导航 56px + 安全区，页脚不占高度（D-02） */
+  .r4-curated { min-height: calc(100vh - 106px - env(safe-area-inset-bottom)); }
   .r4-curated .r4-groupdock {
     position: fixed;
     bottom: calc(13px + 56px + env(safe-area-inset-bottom));

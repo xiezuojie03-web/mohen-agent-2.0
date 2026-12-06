@@ -401,8 +401,7 @@ export default function HomeDiscoveryStage({
 
   const isDemo = dataMode === "DEMO";
   const theme = PERSPECTIVE_THEME[perspectiveKey] ?? "cross";
-  const activePerspective = PERSPECTIVES.find((p) => p.key === perspectiveKey);
-  const groupNumber = String(Math.max(0, PERSPECTIVES.findIndex((p) => p.key === perspectiveKey))).padStart(2, "0");
+  const activePerspective = PERSPECTIVES.find((p) => p.key === perspectiveKey) ?? ROAM_ALL_PERSPECTIVE;
   const canLoop = cards.length > 1;
 
   function renderCard(card: HomeCardViewModel, index: number, clone: boolean) {
@@ -478,17 +477,17 @@ export default function HomeDiscoveryStage({
       tabIndex={0}
       onKeyDown={onKeyDown}
     >
-      {/* R4 curated-intro：策展世界身份层，常驻于舞台顶部 */}
+      {/* R4 curated-intro：策展世界身份层，常驻于舞台顶部；每组小标/主标题/说明取自 R4 groups */}
       <div className="r4-curated-intro">
-        <p className="r4-micro">CURATED WORLD · 策展世界</p>
-        <h1 className="r4-curated-title">让历史文化，流动起来。</h1>
-        <p className="r4-curated-desc">在一条连续的世界里，遇见具体的人、物与地方；沿线索漫游，而不在入口处停留。</p>
+        <p className="r4-micro">{activePerspective.micro}</p>
+        <h1 className="r4-curated-title">{activePerspective.title}</h1>
+        <p className="r4-curated-desc">{activePerspective.intro}</p>
       </div>
 
-      {/* R4 group-identity：当前组别身份，常驻右上角 */}
+      {/* R4 group-identity：当前组别身份，常驻右上角；mark 为 R4 groups.mark（∞/城/物/古/文/艺/海） */}
       <div className="r4-group-identity" aria-hidden="true">
-        <div className="r4-number">{groupNumber}</div>
-        <span>{activePerspective?.description ?? "漫游当前全部已通过资格的内容"}</span>
+        <div className="r4-number">{activePerspective.mark}</div>
+        <span>{activePerspective.meta}</span>
       </div>
 
       {isDemo && (

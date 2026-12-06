@@ -419,3 +419,13 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
 |---|---|---|---|
 | MAB-OWNER-SIMPLIFY-01 | Owner 2026-12-06要求简化协作、减少“既授权又管控”的重复确认。自本决策起，本轮已下范围授权内的常规施工动作——改代码、跑测试与回归、创建/更新预览部署（Preview）并读回、推送main、更新状态文档与报告——默认属于授权范围，执行方做完再一次性交Owner验收，不再逐项请示。仍须事前单独确认的只有四类：①切生产别名/对外公开发布；②生产DB/Schema/RLS/GRANT/Storage变更；③真实Agent Runtime接线；④费用支出。该简化不放宽证据分层（LOCAL_BROWSER_VERIFIED/DEPLOY_VERIFIED/OWNER_UX_SIGNOFF不得互替），不解除Live专业HOLD，也不构成STC-03启动授权。 | Owner 2026-12-06当前对话指令；CURRENT.md §1与§5；预览部署`https://mohen-agent-2-0-cnvlkmwi5-napoles1.vercel.app`（源HEAD `e1667e4e`，含`7675c9c3`） | 后续批次执行方式；减少逐次授权请示 |
+
+## 26. 2026-12-06｜HOME/EXP Live 空态按 R4 基线对齐（MAB-STC-02-R4-LIVE-EMPTY-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-02-R4-LIVE-EMPTY-01 | Owner 2026-12-06明确：不要求演示数据视图，只看真实 Live 空数据状态，但**UI 布局须与 R4 基线一致**，无数据处如实说明。据此把 HOME 头部从固定文案+`00…06`序号改为 R4 逐视角身份（`groups.label/title/desc/meta/mark`，含`∞`），空态改为细提示条，漫游开关改胶囊，外壳高度按 header 56+页脚 30 计算；EXP 结构本就与 R4 一致，未改。证据层为本地 Chromium 四视口实测＋`stc01-global-shell`16 项＋`stc02-home-discovery`/`stc02-c01-home-exp-journey`12 项＋生产构建 PASS；不改变 40 项 Mapping、批次责任、授权门与 Live HOLD；部署侧浏览器矩阵、真机、读屏与 Owner 签收仍 NOT_RUN。 | 提交（见 progress.md 对应回执）；`apps/web/lib/home-perspectives.ts`；`apps/web/app/components/HomeDiscoveryStage.tsx`；`apps/web/app/five-ui.css` | 后续 HOME/EXP 视觉基线核对；Owner 体验验收 |
+
+| 来源 | 读取范围 | 用途 |
+|---|---|---|
+| PDW-06 R4 原型 `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | `groups=[…]`（name/desc/title/label/meta/mark）与 `curated-intro`/`group-identity` 结构 | 逐视角身份文案与 mark 的唯一依据 |

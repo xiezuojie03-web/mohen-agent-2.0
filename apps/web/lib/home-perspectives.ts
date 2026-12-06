@@ -14,15 +14,85 @@ export interface HomePerspective {
   topicKey: string;
   label: string;
   description: string;
+  /** R4 curated-intro 顶行小标（每组不同，取自 R4 groups.label） */
+  micro: string;
+  /** R4 curatedTitle：当前组主标题（取自 R4 groups.title） */
+  title: string;
+  /** R4 curatedDesc：主标题下的一句说明（取自 R4 groups.desc） */
+  intro: string;
+  /** R4 group-identity 说明文字（取自 R4 groups.meta） */
+  meta: string;
+  /** R4 groupMark：右上角身份字符（取自 R4 groups.mark：∞/城/物/古/文/艺/海） */
+  mark: string;
 }
 
 export const HOME_PERSPECTIVES: readonly HomePerspective[] = [
-  { key: "water-city", topicKey: "home-water-city", label: "江河与城市", description: "水网、桥渡与聚落如何塑造城市生活" },
-  { key: "objects-life", topicKey: "home-objects-life", label: "器物与生活", description: "日常器物与当时生活的痕迹" },
-  { key: "ruins-civilization", topicKey: "home-ruins-civilization", label: "文明与遗迹", description: "遗迹、遗址与文明的留存" },
-  { key: "writing-thought", topicKey: "home-writing-thought", label: "文字与思想", description: "文字记录与思想流传" },
-  { key: "art-people", topicKey: "home-art-people", label: "艺术与人物", description: "艺术表达与人物故事" },
-  { key: "exchange-journey", topicKey: "home-exchange-journey", label: "交流与远行", description: "交通、交流与远行" },
+  {
+    key: "water-city",
+    topicKey: "home-water-city",
+    label: "江河与城市",
+    description: "水网、桥渡与聚落如何塑造城市生活",
+    micro: "从一处地方 · 看世界如何改变",
+    title: "河流经过，城市生长。",
+    intro: "从地图、城市、水岸，找回我们居住之地的旧时模样。",
+    meta: "一条河流、一座城市，连接地图与日常。",
+    mark: "城",
+  },
+  {
+    key: "objects-life",
+    topicKey: "home-objects-life",
+    label: "器物与生活",
+    description: "日常器物与当时生活的痕迹",
+    micro: "从伸手可触之物 · 发现人的生活",
+    title: "小小器物，藏着大世界。",
+    intro: "一件器物、一桌饭食，常常连接着不同的人与地方。",
+    meta: "器物不只是物件，也保存着人的生活与技艺。",
+    mark: "物",
+  },
+  {
+    key: "ruins-civilization",
+    topicKey: "home-ruins-civilization",
+    label: "文明与遗迹",
+    description: "遗迹、遗址与文明的留存",
+    micro: "从遗存与城市 · 观察文明",
+    title: "走进文明留下的痕迹。",
+    intro: "从遥远的遗迹与文明出发，寻找人类共同的创造。",
+    meta: "从遗址与遗存，观察文明如何形成与变迁。",
+    mark: "古",
+  },
+  {
+    key: "writing-thought",
+    topicKey: "home-writing-thought",
+    label: "文字与思想",
+    description: "文字记录与思想流传",
+    micro: "从典籍与问题 · 重新认识世界",
+    title: "思想与文字，穿过时间。",
+    intro: "文字如何留住人的记忆？思想又如何穿过山海？",
+    meta: "从典籍、文字与思想，走近不同时代的精神世界。",
+    mark: "文",
+  },
+  {
+    key: "art-people",
+    topicKey: "home-art-people",
+    label: "艺术与人物",
+    description: "艺术表达与人物故事",
+    micro: "从画面和人物 · 感受曾经的世界",
+    title: "在艺术里，与过去相遇。",
+    intro: "从一幅画、一个人物，走近一个时代的情感与想象。",
+    meta: "从作品与人物，感受时代的审美与情绪。",
+    mark: "艺",
+  },
+  {
+    key: "exchange-journey",
+    topicKey: "home-exchange-journey",
+    label: "交流与远行",
+    description: "交通、交流与远行",
+    micro: "从远行和往来 · 找到意外联系",
+    title: "世界从来不是孤岛。",
+    intro: "循着海洋、道路和城市，发现文化如何相遇。",
+    meta: "道路、海洋与迁徙，让不同世界彼此相连。",
+    mark: "海",
+  },
 ] as const;
 
 export function perspectiveByKey(key: string): HomePerspective | null {
@@ -40,6 +110,11 @@ export const ROAM_ALL_PERSPECTIVE: HomePerspective = {
   topicKey: "",
   label: "漫游全部",
   description: "总览当前全部已通过资格的内容",
+  micro: "一整个世界 · 等你发现",
+  title: "让历史文化，流动起来。",
+  intro: "在不同年代、地域与生活之间，遇见意想不到的历史。",
+  meta: "时间、地点、人物与器物，在这里彼此相遇。",
+  mark: "∞",
 };
 
 export type PerspectiveFeedCard = {

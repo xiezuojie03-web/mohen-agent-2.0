@@ -3133,3 +3133,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **读回：** 该部署已开启Deployment Protection，执行方用`vercel curl`旁路读回：`/`、`/explore`、`/watch`、`/about` 为200，`/studio`、`/personal` 命中既有登录门；`/` 服务端HTML含本批标记`data-track-phase`（证明构建源含`7675c9c3`）；匿名访问仍302，属保护生效而非故障。
 - **简化口径：** 登记`MAB-OWNER-SIMPLIFY-01`——常规施工动作（代码、测试、预览部署与读回、推送main、状态文档）默认在既有范围授权内，不再逐项请示；仅切生产别名/对外发布、生产DB/权限/Storage、真实Runtime接线、费用支出四类仍须事前确认。
 - **仍NOT_RUN：** 部署侧浏览器矩阵（受保护，需Owner关保护或给旁路密钥）、物理真机、真实屏幕阅读器、Owner体验签收；未启动STC-03。
+
+## 2026-12-06｜MAB-STC-02-R4-LIVE-EMPTY-01｜HOME/EXP Live 空态按 R4 基线对齐
+
+- **Owner指令：** 2026-12-06 当前对话：不要看演示态，只看真实空数据状态即可，**UI 布局必须与基线一致**，没有数据的地方如实说明。
+- **对照依据：** PDW-06 R4 原型 `groups=[…]`（每组 `name/desc/title/label/meta/mark`）与 `curated-intro`/`group-identity` 结构；`依据与原件`、`起点：自由探索`、`返回来处` 等 EXP 元素。
+- **整改：** HOME `home-perspectives.ts` 增 `micro/title/intro/meta/mark`（六个专题视角＋漫游全部，值直接取自 R4 `groups`）；`HomeDiscoveryStage.tsx` 头部改为按当前视角渲染（不再固定文案与 `00…06` 序号）；空态 `.r4-track-empty` 由 270px 白卡改为单行虚线细条（保留原句「不会用设计样例或未验证内容充数」）；`.r4-flow-toggle` 改胶囊白名单不折行；`.mo-shell-main`/`.mo-home`/`.r4-curated` 高度改为 `100vh - 86px`（header 56 + 页脚 30，≤767px 另行覆盖），页脚回到首屏底部。EXP 未改结构（原本即与 R4 一致）。
+- **自检：** `pnpm --filter @mohen/web typecheck` PASS；`tests/unit/stc02-home-perspectives.test.ts`＋`tests/unit/mohen/types-contract.test.ts` 13 项 PASS；`npx playwright test --workers=1 stc02-home-discovery stc02-c01-home-exp-journey` 12/12 PASS；`stc01-global-shell` 16/16 PASS；`pnpm --filter @mohen/web build` PASS；本机 Chromium 1440×900 / 1080×528 / 390×844 / 320×640：无横向溢出、dock 与 nav-rail 不重叠；1440×900 文档高度恰好 900、页脚位于 870—900。
+- **校准记录：** 初版对照时曾误读低分辨率截图为「视角名称漂移（文字与契据/交流与运行）」与「EXP 按钮文案为数据与事件」，放大复核后确认视角名称与 EXP 文案原本即与 R4 一致，已撤回该两处误判，仅保留右上 `00` 序号、固定标题文案、空态大卡片、开关折行与外壳高度五项真实偏差。
+- **未执行：** 未 promote 生产别名、未改 Vercel 配置、未动生产 DB/权限/Storage/Runtime；部署侧浏览器矩阵、真机、读屏与 Owner 签收仍 NOT_RUN。
