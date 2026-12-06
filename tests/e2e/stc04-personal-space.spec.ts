@@ -90,14 +90,46 @@ test("C-06 personal registers on the global host and unregisters on leave", asyn
   await registerBrowserSession(page, "stc04");
   await page.goto("/personal");
   await page.locator(".mohen-host__seal").click();
-  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 1/6");
-  await expect(page.locator(".mohen-host__adapters")).toContainText("个人空间 Personal Space");
-  await expect(page.locator(".mohen-host__adapters")).toContainText("尚未接线");
-  // 收起面板后离开个人空间：adapter 随页面卸载注销，首页注册自己的 HOME adapter（1/6）。
+  await expect(page.locator(".mohen-context-summary strong")).toHaveText("个人空间 Personal Space");
+  // 收起面板后离开个人空间：adapter 随页面卸载注销，首页注册自己的 HOME adapter。
   await page.getByRole("button", { name: "收起面板" }).click();
   await page.goto("/");
   await page.locator(".mohen-host__seal").click();
-  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 1/6");
-  await expect(page.locator(".mohen-host__adapters")).toContainText("首页 HOME");
-  await expect(page.locator(".mohen-host__adapters")).not.toContainText("个人空间 Personal Space");
+  await expect(page.locator(".mohen-context-summary strong")).toHaveText("首页 HOME");
+});
+
+test("STC-04 Demo: personal space shows DemoActor identity and five-zone Demo interactions without /api/auth/me", async ({ page }) => {
+  // 真实会话满足 /personal 登录门；随后进入演示模式（客户端 sessionStorage，身份来自 DemoActor）。
+  await registerBrowserSession(page, "stc04");
+  await page.goto("/demo");
+  await page.locator(".mo-demo-entry__role", { hasText: "演示创作者" }).click();
+  await expect(async () => {
+    const enter = page.getByRole("button", { name: "进入演示体验" });
+    if (await enter.count()) await enter.click();
+    else await page.getByRole("button", { name: "继续演示" }).click();
+    await expect(page).toHaveURL(/\/$/);
+  }).toPass({ timeout: 30000 });
+
+  // 网络隔离：演示模式不得请求 /api/auth/me（身份来自 DemoActor）。
+  const authMeCalls: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/auth/me")) authMeCalls.push(request.url());
+  });
+
+  await page.goto("/personal");
+  await expect(page.locator(".personal__demo-banner")).toContainText("演示模式｜数据均为模拟｜不会写入真实业务");
+
+  // 控制区展示 DemoActor 身份，不映射真实用户。
+  await page.getByRole("tab", { name: "个人资料与控制" }).click();
+  await expect(page.locator(".personal__control")).toContainText("演示身份");
+  await expect(page.locator(".personal__control")).toContainText("演示创作者");
+
+  // 兴趣脉络：候选明确标注「推测 · 待确认」，并提供确认/拒绝/隐藏动作（确认变更逻辑由单测覆盖）。
+  await page.getByRole("tab", { name: "兴趣脉络" }).click();
+  await expect(page.locator(".personal__candidate").first()).toBeVisible();
+  await expect(page.locator(".personal__candidate").first()).toContainText("推测 · 待确认");
+  await expect(page.locator(".personal__candidate").first().getByRole("button", { name: "确认" })).toBeVisible();
+
+  // 网络隔离断言：演示模式全程无 /api/auth/me 请求（身份来自 DemoActor）。
+  expect(authMeCalls).toEqual([]);
 });

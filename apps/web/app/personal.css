@@ -36,27 +36,35 @@
   margin: 0;
 }
 
+/* R4 桌面：左侧 Personal Rail + 右侧主舞台（B3 §11.7.1）。 */
+.personal__shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
 .personal__regions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  border-bottom: 1px solid var(--mo-line);
-  padding-bottom: 0;
-  margin-bottom: 24px;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid var(--mo-line);
+  padding-right: 16px;
+  position: sticky;
+  top: 72px;
 }
 
 .personal__region-tab {
   appearance: none;
   border: 1px solid transparent;
-  border-bottom: none;
-  border-radius: var(--mo-radius-control) var(--mo-radius-control) 0 0;
+  border-radius: var(--mo-radius-control);
   background: transparent;
-  padding: 10px 16px;
+  padding: 10px 14px;
   font-size: 14px;
   font-family: var(--mo-font-ui);
   color: var(--mo-ink-700);
   cursor: pointer;
-  margin-bottom: -1px;
+  text-align: left;
 }
 
 .personal__region-tab:hover {
@@ -322,5 +330,478 @@
 
   .personal__service {
     grid-template-columns: 1fr;
+  }
+}
+
+/* === STC-04 Demo 模式样式（B3 §11.7.1）=== */
+
+.personal__demo-banner {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mo-teal-700);
+  background: var(--mo-paper-100);
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-control);
+}
+
+.personal__demo-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.personal__summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-card);
+  background: var(--mo-surface);
+  padding: 14px 16px;
+}
+
+.personal__summary-value {
+  font-family: var(--mo-font-editorial);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--mo-ink-900);
+}
+
+.personal__summary-label {
+  font-size: 13px;
+  color: var(--mo-ink-700);
+}
+
+.personal__summary-hint {
+  font-size: 11.5px;
+  color: var(--mo-warning);
+}
+
+.personal__recent {
+  margin-top: 20px;
+}
+
+.personal__recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.personal__recent-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-control);
+  background: var(--mo-paper-50);
+  padding: 12px 14px;
+}
+
+.personal__recent-body {
+  font-size: 14px;
+  color: var(--mo-ink-900);
+}
+
+.personal__recent-meta {
+  font-size: 12px;
+  color: var(--mo-muted);
+}
+
+.personal__view-toggle,
+.personal__filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.personal__view-toggle-btn,
+.personal__filter-btn {
+  appearance: none;
+  border: 1px solid var(--mo-line);
+  border-radius: 999px;
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-family: var(--mo-font-ui);
+  color: var(--mo-ink-700);
+  cursor: pointer;
+}
+
+.personal__view-toggle-btn.is-active,
+.personal__filter-btn.is-active {
+  background: var(--mo-ink-900);
+  color: var(--mo-surface);
+  border-color: var(--mo-ink-900);
+}
+
+.personal__interest-relation,
+.personal__interest-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.personal__interest-node {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-card);
+  background: var(--mo-surface);
+  padding: 14px 16px;
+}
+
+.personal__interest-node-name {
+  font-size: 15px;
+  color: var(--mo-ink-900);
+}
+
+.personal__interest-node-summary {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--mo-ink-700);
+}
+
+.personal__interest-source,
+.personal__interest-refs {
+  font-size: 12px;
+  color: var(--mo-muted);
+}
+
+.personal__interest-timeline-item {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  border-left: 3px solid var(--mo-warm-accent);
+  padding: 8px 12px;
+}
+
+.personal__interest-timeline-time {
+  font-size: 12px;
+  color: var(--mo-muted);
+  white-space: nowrap;
+}
+
+.personal__interest-timeline-name {
+  font-size: 14px;
+  color: var(--mo-ink-900);
+}
+
+.personal__candidates {
+  margin-top: 24px;
+}
+
+.personal__candidate-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.personal__candidate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-card);
+  background: var(--mo-paper-50);
+  padding: 14px 16px;
+}
+
+.personal__candidate-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 260px;
+}
+
+.personal__candidate-name {
+  font-size: 14px;
+  color: var(--mo-ink-900);
+}
+
+.personal__candidate-summary {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mo-ink-700);
+}
+
+.personal__candidate-source {
+  font-size: 12px;
+  color: var(--mo-warning);
+}
+
+.personal__candidate-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.personal__action {
+  appearance: none;
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-control);
+  background: var(--mo-surface);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-family: var(--mo-font-ui);
+  color: var(--mo-ink-700);
+  cursor: pointer;
+}
+
+.personal__action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.personal__action--confirm {
+  background: var(--mo-teal-700);
+  border-color: var(--mo-teal-700);
+  color: #fff;
+}
+
+.personal__resume-list,
+.personal__journey-list,
+.personal__grant-list,
+.personal__save-list,
+.personal__note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.personal__resume-item,
+.personal__journey-card,
+.personal__grant,
+.personal__save,
+.personal__note {
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-card);
+  background: var(--mo-surface);
+  padding: 14px 16px;
+}
+
+.personal__resume-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.personal__resume-title {
+  font-size: 15px;
+  color: var(--mo-ink-900);
+}
+
+.personal__resume-target {
+  font-size: 12px;
+  color: var(--mo-teal-700);
+  font-weight: 600;
+}
+
+.personal__resume-meta {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.personal__resume-row {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.personal__resume-row dt {
+  min-width: 80px;
+  color: var(--mo-muted);
+}
+
+.personal__resume-row dd {
+  margin: 0;
+  color: var(--mo-ink-900);
+  word-break: break-all;
+}
+
+.personal__journey-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.personal__journey-title {
+  font-size: 15px;
+  color: var(--mo-ink-900);
+}
+
+.personal__journey-status {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 2px 10px;
+  border: 1px solid var(--mo-line);
+}
+
+.personal__journey-status--in_progress {
+  color: var(--mo-teal-700);
+  background: var(--mo-paper-100);
+}
+
+.personal__journey-status--paused {
+  color: var(--mo-warning);
+}
+
+.personal__journey-status--archived {
+  color: var(--mo-muted);
+}
+
+.personal__journey-status--draft {
+  color: var(--mo-ink-700);
+}
+
+.personal__journey-summary {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--mo-ink-700);
+  margin: 8px 0;
+}
+
+.personal__journey-nodes {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.personal__journey-node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 3px solid var(--mo-line);
+  padding: 6px 12px;
+}
+
+.personal__journey-node-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mo-ink-900);
+}
+
+.personal__journey-node-note {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mo-ink-700);
+}
+
+.personal__journey-node-unresolved {
+  font-size: 11.5px;
+  color: var(--mo-warning);
+}
+
+.personal__journey-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.personal__grant {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.personal__grant-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 240px;
+}
+
+.personal__grant-scope {
+  font-size: 14px;
+  color: var(--mo-ink-900);
+}
+
+.personal__grant-meta {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--mo-ink-700);
+}
+
+.personal__grant .personal__status {
+  align-self: flex-start;
+}
+
+.personal__save,
+.personal__note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.personal__save-label,
+.personal__note-body {
+  font-size: 13.5px;
+  color: var(--mo-ink-900);
+  flex: 1 1 240px;
+}
+
+.personal__save-revision {
+  font-size: 12px;
+  color: var(--mo-muted);
+}
+
+.personal__privacy-note {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mo-ink-700);
+  background: var(--mo-paper-50);
+  border-left: 3px solid var(--mo-warm-accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 0 0 12px;
+}
+
+/* R4 移动：隐藏左侧 Rail，改为顶部横向标签（全局五项底栏仍承载工作面切换）。 */
+@media (max-width: 640px) {
+  .personal__shell {
+    display: block;
+  }
+
+  .personal__regions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--mo-line);
+    padding-right: 0;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+    position: static;
+  }
+
+  .personal__region-tab {
+    flex: 1 1 auto;
+    padding: 10px 8px;
+    font-size: 13px;
+    text-align: center;
   }
 }
