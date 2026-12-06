@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.61
+版本：V1.62
+
+本版更新（V1.62 / 2026-12-06）：将B3唯一施工图指针更新至V1.11；STC-05补充当前main关键实现行号、作品发布/修订生命周期与WatchSession跨Revision处理规则，并明确Vercel Preview/Production/别名切换专业HOLD。同步最新STC-02骨架查看Preview已包含代码但尚未成为Owner正式验收地址的状态；STC-02独立体验审计仍FAIL，Owner签收待定，STC-03继续暂缓。仅同步B3指针和STC-05施工图状态/最小读取路线；不改变40项Mapping、STC编号、批次顺序、责任分配、依赖或授权门；不授权STC-05生产代码施工。STC-05施工图PASS_WITH_HOLDS，生产代码NOT_STARTED，产品体验验收NOT_STARTED。
 
 本版更新（V1.61 / 2026-12-06）：依据Owner授权完成STC-05 WATCH工作面及C-02—C-05跨面连接施工图核查、当前main工程差距识别、唯一B3施工图定点补充及独立技术审查；B3更新为V1.10，新增§11.8.1—§11.8.8、§11.9.1—§11.9.2，明确R4/PDW-06/PDW-00最小读取路线、WATCH当前代码与数据库事实、W-01—W-04差距、Demo/Live边界、C-02—C-05连接合同和专业HOLD。同步当前main已完成的STC-02独立体验审计FAIL（4项P1、3项P2）状态，不将其写成通过；STC-03继续暂缓。仅同步B3指针、STC-05施工图状态及必要读取/状态记录；不改变40项Mapping、STC编号、批次顺序、责任分配、依赖或授权门；不授权STC-05生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署施工。STC-05施工图PASS_WITH_HOLDS；生产代码NOT_STARTED；产品体验验收NOT_STARTED；STC-04代码NOT_STARTED状态不变。
 
@@ -678,12 +680,12 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 - PDW-00—06最终签收成果是产品体验验收依据；PDW-06 R4是屏幕级布局、视觉层级、工作面关系和交互结构基线。
 - MHKA-00—05及现行专业合同继续约束架构、数据、权限和运行方式；不得以旧代码、旧组件、正式数据为空或专业合同未写明为由缩减PDW体验。
 - B3唯一施工图为原文件路径、当前内容版本V1.8；阶段B唯一总报告为原文件路径、内容版本V1.2；40项Mapping ID和R-01—R-13保持不变。
-- 本节及B3 V1.10是本轮Stage C的唯一施工组织和工程合同入口。旧STC-00—STC-06执行结果仅是B3 V1.4授权范围的历史证据，不自动构成本轮B3 V1.10范围的准入或验收。
+- 本节及B3 V1.11是本轮Stage C的唯一施工组织和工程合同入口。旧STC-00—STC-06执行结果仅是B3 V1.4授权范围的历史证据，不自动构成本轮B3 V1.11范围的准入或验收。
 
 **阶段C重新准入条件：**
-1. 阶段B专项文档修订任务完成，B3 V1.10、阶段B总报告V1.2、PLAN V1.61均已进入main。
+1. 阶段B专项文档修订任务完成，B3 V1.11、阶段B总报告V1.2、PLAN V1.62均已进入main。
 2. Stage C总体重新授权已由Owner 2026-12-05以MAB-STAGE-C-AUTH-02正式下达；各建设批次仍须按Owner批次启动要求取得明确授权。当前STC-00、STC-01已PASS_WITH_LIVE_HOLDS；STC-02代码提交已进入main且执行方技术自检记录DEMO_PASS，但Owner尚未验收本地运行效果，部署及Owner体验签收待完成；状态为CODE_PUSHED_MAIN / DEMO_TECHNICAL_SELF_CHECK_PASS / LOCAL_UX_ACCEPTANCE_PENDING / DEPLOY_PENDING。Owner明确要求STC-02本地效果验收前暂不启动STC-03。
-3. STC-00已于2026-12-05重新准入PASS（STC-00_PASS_WITH_LIVE_HOLDS），STC-01已于2026-12-05 PASS（STC-01_PASS_WITH_LIVE_HOLDS）；两者只对各自冻结输入/批次范围有效。STC-02独立产品体验验收报告V1.0已判定FAIL（4项P1、3项P2）；最近READY Preview不包含STC-02代码，视觉/交互实测NOT_RUN，Owner体验签收未完成；整改、有效Preview复验和后续代码施工等待Owner决定/另行授权；在Owner验收STC-02本地效果前，STC-03保持未启动，不重复启动STC-00。
+3. STC-00已于2026-12-05重新准入PASS（STC-00_PASS_WITH_LIVE_HOLDS），STC-01已于2026-12-05 PASS（STC-01_PASS_WITH_LIVE_HOLDS）；两者只对各自冻结输入/批次范围有效。STC-02独立产品体验验收报告V1.0已判定FAIL（4项P1、3项P2）；历史唯一验收地址构建提交c4012b95不包含STC-02代码提交5f32da2a；最新骨架查看Preview b8se95oku由fb2f7a69部署READY且包含STC-02代码，但尚未被Owner指定为正式唯一验收地址或完成签收；视觉/交互实测NOT_RUN；整改、正式验收地址确认和后续代码施工等待Owner决定/另行授权；在Owner验收STC-02本地效果前，STC-03保持未启动，不重复启动STC-00。
 4. Demo/UI施工与Live服务施工必须分开记录；Demo通过不得替代Live数据、权限、Runtime和生产验收。
 5. 所有Live HOLD必须有明确依赖、责任、解除证据和禁止动作；不得由本地开发平台自行解释或解除。
 
@@ -752,7 +754,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 
 #### STC-02｜HOME知识世界与EXP对象驱动探索
 
-1. **输入/权威：** B3 V1.10 §11.3.1—§11.3.7、§11.4.1—§11.4.13、§11.9、§12.3、§13.1—§13.9（§13.4—§13.5仅用于Live HOLD/授权边界）；EXP按§11.4.1最小读取PDW-03与PDW-00指定章节；PDW-01 §23.2—§24.6及§27、PDW-00 §9.2—§9.6、PDW-03相关正式合同、PDW-06 R4；现有read_model、G5、ExperienceEngine、EXP证据合同。HOME只按B3 §11.3.1规定的最小来源路线读取，不重读无关PDW历史。
+1. **输入/权威：** B3 V1.11 §11.3.1—§11.3.7、§11.4.1—§11.4.13、§11.9、§12.3、§13.1—§13.9（§13.4—§13.5仅用于Live HOLD/授权边界）；EXP按§11.4.1最小读取PDW-03与PDW-00指定章节；PDW-01 §23.2—§24.6及§27、PDW-00 §9.2—§9.6、PDW-03相关正式合同、PDW-06 R4；现有read_model、G5、ExperienceEngine、EXP证据合同。HOME只按B3 §11.3.1规定的最小来源路线读取，不重读无关PDW历史。
 2. **工程范围：** HOME六视角连续横向策展舞台、27项Demo身份、多尺度卡片、自动漫游/暂停/附近线索/对象聚焦/返回锚点；EXP对象驱动舞台、八类对象生命周期、证据/空间/时间/关系、分支/轨迹/回退/恢复；C-01 HOME→EXP。
 3. **保留资产：** HomeDiscoveryStage、home-perspectives、readProductionRelationSummary、现有read_model与G5；ExploreWorkbench、ExplorationModel、现有explore_sessions、空间证据读取及ExperienceEngine。保留真实数据源，不保留与R4冲突的旧布局作为最终主体。
 4. **必须替换/改造：** HOME从视角切换/单视角Feed改为连续横向策展；cardId必须稳定且对象引用typed；EXP从普通表单/内存模型升级为可恢复状态和事件模型；HOME→EXP传递对象Revision、source/evidence refs和卡片位置。
@@ -765,7 +767,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 
 #### STC-03｜Studio五阶段生产舞台与Admin治理工作台
 
-1. **输入/权威：** B3 V1.10 §11.5.1—§11.5.10、§11.6.1—§11.6.12、§13.3—§13.7；PDW-02、PDW-04、PDW-06 R4；MHKA-03—05；D/L/G、KALC、API_TOOL、PERSISTENCE_BINDING、SECURITY_ACCESS。
+1. **输入/权威：** B3 V1.11 §11.5.1—§11.5.10、§11.6.1—§11.6.12、§13.3—§13.7；PDW-02、PDW-04、PDW-06 R4；MHKA-03—05；D/L/G、KALC、API_TOOL、PERSISTENCE_BINDING、SECURITY_ACCESS。
 2. **工程范围：** Studio委托→研究→认识→创作→交付中心舞台；Admin八工作区、四队列、治理任务详情、决策面板和审计时间线；复用M5生产/发布真源。
 3. **保留资产：** Project、ResearchTask/Event、StudyAssetReceipt、DirectorPlan、Delegation、ExecutionControl/Event、ExecutionReceipt、AssetHead/Revision/Link、WorkRevision、SubmissionSnapshot、PublishedPointer、现有Studio/Admin API和control治理表。
 4. **必须替换/改造：** Studio旧三栏主体必须替换为R4中心舞台+唯一全局MoHen；本地常驻聊天助手移除/并入Host；Admin四队列从静态配置改为control/production/research真实投影，Owner空队列必须如实为空；八工作区不是侧边栏替代物。
@@ -778,7 +780,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 
 #### STC-04｜Personal Space个人体验与私有数据服务
 
-1. **输入/权威：** B3 V1.10 §11.7.1、§11.9、§12.3—§12.4、§13.3—§13.5及§14中P-01/P-02/P-03/W-05/H-09/H-10/H-14/H-15；PDW-05最终签收成果与PDW-06 R4（最小读取路线见B3 §11.7.1）；PERSISTENCE_BINDING、SECURITY_ACCESS、API_TOOL个人数据Grant合同。
+1. **输入/权威：** B3 V1.11 §11.7.1、§11.9、§12.3—§12.4、§13.3—§13.5及§14中P-01/P-02/P-03/W-05/H-09/H-10/H-14/H-15；PDW-05最终签收成果与PDW-06 R4（最小读取路线见B3 §11.7.1）；PERSISTENCE_BINDING、SECURITY_ACCESS、API_TOOL个人数据Grant合同。
 2. **工程范围：** 五区域个人体验、Principal/Account映射、兴趣确认、Resume、Journey、Save、Note、PersonalDataGrant、导出/删除/撤销；负责W-05个人行为服务。
 3. **保留资产：** public.users当前账户/Session机制、现有WorkRevision/PublishedPointer/Watch对象引用；public.work_engagement仅作为作品聚合计数，不得误作个人数据。
 4. **必须新增/改造：** 按B3 §13.4完成identity/personal目标Schema、主外键、唯一索引、生命周期和RLS；在物理Schema/RLS通过前仅施工Demo UI，不得写Live个人数据。
@@ -791,7 +793,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 
 #### STC-05｜WATCH作品世界、正式消费与跨工作面连接
 
-1. **输入/权威：** B3 V1.10 §11.8—§11.9、§12.3、§13.3—§13.5；PDW-06 R4；PDW-06 WATCH专项技术规范V1.1；PDW-00全局底座正式合同适用章节；KALC、API_TOOL、SECURITY_ACCESS、PERSISTENCE_BINDING、Rights/G5/PublishedPointer合同。
+1. **输入/权威：** B3 V1.11 §11.8—§11.9、§12.3、§13.3—§13.5；PDW-06 R4；PDW-06 WATCH专项技术规范V1.1；PDW-00全局底座正式合同适用章节；KALC、API_TOOL、SECURITY_ACCESS、PERSISTENCE_BINDING、Rights/G5/PublishedPointer合同。
 2. **工程范围：** WATCH策展作品世界、作品页、沉浸阅读/观看、章节/媒资、精确WorkRevision、观看进度/恢复适配，以及C-02—C-05 WATCH端连接。W-05个人行为服务主体由STC-04负责，STC-05仅提供WATCH端调用适配和连接验证。
 3. **保留资产：** publication.works、work_revisions、published_pointers、现有published作品API、媒资代理和逐请求资格/权利校验；API-081作为唯一观看进度入口。
 4. **必须替换/改造：** WatchGallery从作品列表/播放器结构升级为策展作品世界；接入API-081；按B3 §13.4修订watch_sessions，隔离两条无法识别Owner/Revision的历史记录；连接Personal行为必须调用STC-04真实个人服务。
@@ -807,7 +809,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 
 #### STC-06｜全平台集成、回归、最终验收与Owner签收
 
-1. **输入/权威：** B3 V1.10全部§11—§16；本PLAN V1.61；阶段B总报告V1.2；STC-01—05批次验收；R-01—R-13；PDW-00—06最终签收成果。
+1. **输入/权威：** B3 V1.11全部§11—§16；本PLAN V1.62；阶段B总报告V1.2；STC-01—05批次验收；R-01—R-13；PDW-00—06最终签收成果。
 2. **工程范围：** 六工作面+唯一MoHen完整集成；Demo全旅程；获准Live服务；同一真实作品从Studio生产、Admin治理、WATCH消费到Personal恢复；全平台回归和Owner真实体验。
 3. **Demo验收：** 六工作面所有关键状态、操作、跨面对象引用、任务回执和恢复可完成；无Live API/DB/Provider调用；退出后清理；Demo结果始终明确标记。
 4. **Live验收：** 对本轮获准且已解除HOLD的服务逐项验证真实API、Schema、RLS/GRANT、Runtime、Receipt、Checkpoint、Revision、rights和撤销；Demo通过不能替代Live通过。
@@ -859,10 +861,10 @@ R-01—R-13测试主题和原关闭标准不变；本表只明确批次覆盖。
 - H-13治理相关约束STC-03。
 - H-16约束真实浏览器/无障碍验收；无浏览器证据不得标PASS。
 - H-18只限制高级空间能力，不阻断已明确的基础观察和安全降级。
-- Supabase Security Advisor当前报告10张业务表RLS关闭；public.explore_sessions/public.watch_sessions开启RLS但无策略，watch_sessions物理字段不足且anon/authenticated表级GRANT过宽；以上按B3 V1.10 §11.8.7、§13.4—§13.5保持Live HOLD，直到逐表迁移、最小RLS/GRANT和负向测试通过。
+- Supabase Security Advisor当前报告10张业务表RLS关闭；public.explore_sessions/public.watch_sessions开启RLS但无策略，watch_sessions物理字段不足且anon/authenticated表级GRANT过宽；以上按B3 V1.11 §11.8.7、§13.4—§13.5保持Live HOLD，直到逐表迁移、最小RLS/GRANT和负向测试通过。
 - D-01—D-03继续DEFER；任何HOLD/PARTIAL/DEFER不得因任务改名或批次重排自动解除。
 
-**阶段B历史批次效力边界：** 阶段B总报告V1.1中旧批次分配和旧STC验收保留为历史证据；后续施工唯一以本PLAN V1.61、B3 V1.10和阶段B总报告V1.2为准。旧批次PASS只对原授权范围有效，不得扩展为PDW完整体验PASS。
+**阶段B历史批次效力边界：** 阶段B总报告V1.1中旧批次分配和旧STC验收保留为历史证据；后续施工唯一以本PLAN V1.62、B3 V1.11和阶段B总报告V1.2为准。旧批次PASS只对原授权范围有效，不得扩展为PDW完整体验PASS。
 
 **本次V1.55不改变：** STC-00—STC-06唯一编号、40项Mapping ID、R-01—R-13测试编号、阶段B Owner签署历史、Stage C独立授权要求；不启动任何STC施工，不修改生产代码、数据库、权限、Storage、Vercel或部署配置。
 

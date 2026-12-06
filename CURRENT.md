@@ -2,15 +2,16 @@
 
 更新时间：2026-12-06（UTC+8）
 本轮STC-05施工图核验起始main HEAD：c2aec6b64f088c112e4fb9cb3e4fa4f9e23ea83e
+本轮最新权威同步main HEAD：3ac32adbae8d6a48c5b5a82b76f7de1e5af44573
 STC-01代码/测试/文档提交：SHA见progress.md最新回执（MAB-STC-01-V15-01）
 STC-01-R定点整改与独立复验：代码ce2ea3f2、测试533689ab、文档见progress.md最新回执（MAB-STC-01-R-01）；报告tasks/results/MAB/墨痕_STC-01-R_定点整改与独立复验报告_20261205_V1.0.md
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.61
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
-B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.10；HOME §11.3、EXP §11.4、Studio §11.5、Admin §11.6、Personal Space §11.7、WATCH §11.8.1—§11.8.8及C-02—C-05 §11.9.1—§11.9.2施工依据已补全）
+B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.11；HOME §11.3、EXP §11.4、Studio §11.5、Admin §11.6、Personal Space §11.7、WATCH §11.8.1—§11.8.8及C-02—C-05 §11.9.1—§11.9.2施工依据已补全）
 当前生产别名代码基线：936aa28c（STC-01-R2；生产别名 https://mohen-agent-2-0.vercel.app 当前指向实例 mohen-agent-2-0-38152buug-napoles1.vercel.app；Vercel CLI 2026-12-05只读核验）。该别名不是STC-02 Owner验收地址。
-当前活动任务：STC-02 HOME/EXP独立产品体验验收已完成，报告tasks/results/MAB/STC-02_施工成果产品体验独立验收报告_V1.0.md，结论FAIL（4项P1、3项P2）。审计HEAD为c2aec6b64f088c112e4fb9cb3e4fa4f9e23ea83e；STC-02代码提交5f32da2a。最近READY Preview构建提交c4012b95，不含STC-02代码，故当前产品视觉/交互实测NOT_RUN；Owner体验签收未完成。STC-03 Studio/Admin生产代码NOT_STARTED并继续暂缓；STC-04 Personal Space施工图PASS_WITH_HOLDS、生产代码NOT_STARTED；STC-05 WATCH施工图PASS_WITH_HOLDS、生产代码NOT_STARTED、产品体验验收NOT_STARTED。STC-02主责Mapping G-02、H-01、H-02、X-01—X-04、C-01；施工及验收证据见progress.md。STC-01 PASS_WITH_LIVE_HOLDS及STC-01-R整改复验状态保持不变。
+当前活动任务：STC-02 HOME/EXP独立产品体验验收已完成，报告tasks/results/MAB/STC-02_施工成果产品体验独立验收报告_V1.0.md，结论FAIL（4项P1、3项P2）。审计HEAD为c2aec6b64f088c112e4fb9cb3e4fa4f9e23ea83e；STC-02代码提交5f32da2a。历史唯一验收地址构建提交c4012b95不含STC-02代码；最新骨架查看Preview b8se95oku由fb2f7a69部署READY且包含STC-02代码提交5f32da2a，但尚未被Owner指定为正式唯一验收地址或完成签收；产品视觉/交互实测仍NOT_RUN。STC-03 Studio/Admin生产代码NOT_STARTED并继续暂缓；STC-04 Personal Space施工图PASS_WITH_HOLDS、生产代码NOT_STARTED；STC-05 WATCH施工图PASS_WITH_HOLDS、生产代码NOT_STARTED、产品体验验收NOT_STARTED。STC-02主责Mapping G-02、H-01、H-02、X-01—X-04、C-01；施工及验收证据见progress.md。STC-01 PASS_WITH_LIVE_HOLDS及STC-01-R整改复验状态保持不变。
 
 ## 1. 当前授权与状态
 
@@ -20,7 +21,7 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 - Owner于2026-12-05正式授权STC-02建设批次（MAB-STC-02-AUTH-01）：按PLAN V1.57 §7.2与B3 V1.7 §11.3.1—§11.4.13执行HOME/EXP自身能力及C-01，完成后推送main并部署供Owner审核。本批仅授权Demo/UI与既有只读Live能力；生产DB/Schema/RLS/GRANT、Storage、付费模型、真实Agent Runtime接线（P1-02/E-04）、H-13/H-18证据门不随本批自动获批。
 - 本专项授权（MAB-PDW-RETRANSLATION-01）仅覆盖阶段B文档修订、B3施工图补全、PLAN/STC修订、技术完整性审查和本地开发平台交接；不授权生产代码、数据库、Schema/Migration、RLS/GRANT、Storage、Vercel配置、部署或Stage C施工。
 - 阶段C旧授权范围内STC-00—STC-06已执行；旧代码基线0dfc0924已推送、CI build success并部署生产；Owner真实体验签收仍待完成。旧批次PASS只对B3 V1.4当时授权范围有效，不等于PDW完整体验通过。
-- B3 V1.10及PLAN V1.61为当前STC-00—STC-06任务合同与施工依据；STC-00/01执行时所依据的V1.5/V1.55保留为历史输入。STC-00重新准入于2026-12-05判定PASS（STC-00_PASS_WITH_LIVE_HOLDS）；STC-01于2026-12-05判定PASS（STC-01_PASS_WITH_LIVE_HOLDS）：全局底座、Demo隔离、通用适配合同通过，Live Runtime接线保持HOLD。40项基线25 PARTIAL/12 FAIL/3 HOLD/0 PASS，D-01—D-06与E-01—E-08按STC-00报告登记。
+- B3 V1.11及PLAN V1.62为当前STC-00—STC-06任务合同与施工依据；STC-00/01执行时所依据的V1.5/V1.55保留为历史输入。STC-00重新准入于2026-12-05判定PASS（STC-00_PASS_WITH_LIVE_HOLDS）；STC-01于2026-12-05判定PASS（STC-01_PASS_WITH_LIVE_HOLDS）：全局底座、Demo隔离、通用适配合同通过，Live Runtime接线保持HOLD。40项基线25 PARTIAL/12 FAIL/3 HOLD/0 PASS，D-01—D-06与E-01—E-08按STC-00报告登记。
 - 2026-12-05 STC-01生产部署后已重新验证生产：HTTP `/`与`/demo`均200；Playwright浏览器级MoHenHost/Demo验收16/16 PASS（DEPLOY_PASS，证据见progress.md MAB-STC-01-PROD-DEPLOY-01回执）。MAB M1 isolated HTTP仍红灯（E-07，移交维护批次；run 175 @ fd65726e FAILURE，最后绿灯run 173 @ 4f049ae，红灯始于旧批次899256c）。
 
 | 工作项 | 当前状态 | 证据/说明 |
@@ -29,21 +30,22 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 | B3旧版V1.4 | HISTORICAL_PASS | 仅对原基础施工范围有效，不证明PDW完整体验 |
 | B3 V1.6 | HISTORICAL_BLUEPRINT_VERSION | HOME A—F补全先由V1.7继承、现由V1.8继续继承；保留历史版本 |
 | B3 V1.8 | HISTORICAL_BLUEPRINT_VERSION | 已由B3 V1.9继承；保留Studio/Admin历史施工图及版本元数据纠正记录 |
-| B3 V1.9 | HISTORICAL_BLUEPRINT_VERSION | 已由B3 V1.10继承；保留Personal Space施工图及历史版本元数据 |
+| B3 V1.9 | HISTORICAL_BLUEPRINT_VERSION | 已由B3 V1.11继承；保留Personal Space施工图及历史版本元数据 |
 | 40项核心Mapping | 25 PARTIAL / 12 FAIL / 3 HOLD / 0 PASS | 全局计数维持至STC-06统一复核；STC-01七项分段状态见STC-01报告§3 |
 | Stage C旧范围 | EXECUTOR_ACCEPTED / DEPLOYED / OWNER_ACCEPTANCE_PENDING | 旧批次J1—J8 PASS只代表旧验收范围 |
-| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令原始依据为B3 V1.5+PLAN V1.55；当前施工依据为B3 V1.10+PLAN V1.61；STC-02独立体验验收FAIL，当前有效Preview缺失，Owner签收未完成；STC-03按Owner安排暂缓；STC-04/STC-05施工图PASS_WITH_HOLDS、代码NOT_STARTED |
+| Stage C新范围 | REAUTHORIZED（MAB-STAGE-C-AUTH-02） | Owner 2026-12-05正式指令原始依据为B3 V1.5+PLAN V1.55；当前施工依据为B3 V1.11+PLAN V1.62；STC-02独立体验验收FAIL，最新骨架查看Preview已可用但非正式验收签收地址，Owner签收未完成；STC-03按Owner安排暂缓；STC-04/STC-05施工图PASS_WITH_HOLDS、代码NOT_STARTED |
 | STC-00重新准入 | PASS（STC-00_PASS_WITH_LIVE_HOLDS） | 四项准出条件满足；40项基线冻结25/12/3/0；D-01—D-06待Owner决策、E-01—E-08继续HOLD；允许进入STC-01 |
 | STC-01全局底座 | PASS（STC-01_PASS_WITH_LIVE_HOLDS） | 统一状态宿主+六工作面V2适配合同+Demo运行底座全通过；G-01/G-03/G-06 Demo/UI段PASS，G-04/G-05/C-06 Live段HOLD（E-04）；API/Schema/权限零变更 |
-| Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION → 已获授权 → STC-01已准出 | B3 V1.10 §11—§16、PLAN V1.61 §7.2；STC-02—STC-05各批次继续推进 |
-| HOME施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.10 §11.3.1—§11.3.7；未修改生产代码/API/DB/权限/部署 |
-| EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.10 §11.4.1—§11.4.13；PLAN V1.61；未修改生产代码/API/Schema/RLS/Runtime/部署 |
-| Studio施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.10 §11.5.1—§11.5.10；STC-03生产代码NOT_STARTED |
-| Admin施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.10 §11.6.1—§11.6.12；STC-03生产代码NOT_STARTED |
-| Personal Space施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS / PASS_WITH_HOLDS | B3 V1.10 §11.7.1；Demo/UI达到直接施工深度；P-02/H-09/H-10/H-14/H-15及Live个人数据仍HOLD；STC-04代码NOT_STARTED且本轮不授权开工 |
-| B3 V1.10 | HOME_EXP_STUDIO_ADMIN_PERSONAL_WATCH_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS | 新增WATCH §11.8.1—§11.8.8及C-02—C-05 §11.9.1—§11.9.2；不改变40项Mapping/责任/授权门 |
+| Demo/UI施工包 | READY_FOR_OWNER_REAUTHORIZATION → 已获授权 → STC-01已准出 | B3 V1.11 §11—§16、PLAN V1.62 §7.2；STC-02—STC-05各批次继续推进 |
+| HOME施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.11 §11.3.1—§11.3.7；未修改生产代码/API/DB/权限/部署 |
+| EXP施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.11 §11.4.1—§11.4.13；PLAN V1.62；未修改生产代码/API/Schema/RLS/Runtime/部署 |
+| Studio施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.11 §11.5.1—§11.5.10；STC-03生产代码NOT_STARTED |
+| Admin施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.11 §11.6.1—§11.6.12；STC-03生产代码NOT_STARTED |
+| Personal Space施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS / PASS_WITH_HOLDS | B3 V1.11 §11.7.1；Demo/UI达到直接施工深度；P-02/H-09/H-10/H-14/H-15及Live个人数据仍HOLD；STC-04代码NOT_STARTED且本轮不授权开工 |
+| B3 V1.10 | HISTORICAL_BLUEPRINT_VERSION | 已由B3 V1.11继承；保留WATCH施工图首次补充及版本元数据 |
+| B3 V1.11 | HOME_EXP_STUDIO_ADMIN_PERSONAL_WATCH_BLUEPRINT_COMPLETE_WITH_LIVE_HOLDS | WATCH施工图补充当前代码行号、发布/修订生命周期、旧WatchSession跨Revision处理及Vercel发布HOLD；不改变40项Mapping/责任/授权门 |
 | STC-02 HOME/EXP | INDEPENDENT_AUDIT_FAIL / OWNER_UX_SIGNOFF_PENDING / CURRENT_PREVIEW_MISSING | 独立验收报告V1.0判定FAIL：4项P1、3项P2；当前READY Preview commit c4012b95不含STC-02代码5f32da2a；视觉/交互NOT_RUN；Owner签收未完成；整改不在本次授权内 |
-| STC-05 WATCH | BLUEPRINT_DOCS_COMPLETE / PASS_WITH_HOLDS / CODE_NOT_STARTED / UX_ACCEPTANCE_NOT_STARTED | B3 V1.10 §11.8.1—§11.8.8、§11.9.1—§11.9.2；W-02/W-03 Live进度Schema/RLS/GRANT HOLD；W-04云端Storage撤权未验证；C-02依赖STC-02 HOME；C-03依赖STC-02 EXP/H-13；C-04依赖STC-03发布链；C-05只调用STC-04 W-05服务；C-06 Host底座归STC-01；STC-06负责最终集成；本轮不授权代码施工 |
+| STC-05 WATCH | BLUEPRINT_DOCS_COMPLETE / PASS_WITH_HOLDS / CODE_NOT_STARTED / UX_ACCEPTANCE_NOT_STARTED | B3 V1.11 §11.8.1—§11.8.8、§11.9.1—§11.9.2；W-02/W-03 Live进度Schema/RLS/GRANT HOLD；W-04云端Storage撤权未验证；C-02依赖STC-02 HOME；C-03依赖STC-02 EXP/H-13；C-04依赖STC-03发布链；C-05只调用STC-04 W-05服务；C-06 Host底座归STC-01；STC-06负责最终集成；本轮不授权代码施工 |
 | STC-03 Studio/Admin | BLUEPRINT_DOCS_COMPLETE / CODE_NOT_STARTED / BATCH_HELD_BY_OWNER | 施工图已补全与独立技术审查；STC-02独立体验审计FAIL，整改/有效Preview复验及Owner签收未完成；STC-03继续暂缓，仍须取得STC-03批次授权 |
 | Live服务施工 | CONDITIONAL_HOLD | RLS/GRANT、Personal Schema、WATCH进度Schema、Host Runtime等门未关闭 |
 | Stage C全面重新启动 | IN_PROGRESS（STC-00/STC-01通过；STC-02独立产品体验验收FAIL、Owner签收未完成；STC-03继续暂缓；STC-04施工图PASS_WITH_HOLDS、代码NOT_STARTED；STC-05施工图PASS_WITH_HOLDS、代码NOT_STARTED） | 生产代码/DB/权限/Storage/Vercel/部署/付费模型不随本授权自动获批 |
@@ -82,7 +84,7 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 3. tasks/implementation/MAB/AUTHORITY_INDEX.md，尤其MAB-PDW-RETRANSLATION-01、MAB-STC-02-UX-AUDIT-01、MAB-B3-V110-01、MAB-STC-V21-01、MAB-STC-03-BLUEPRINT-01、MAB-STC-05-BLUEPRINT-01、MAB-EXP-BLUEPRINT-01、MAB-PROD-DB-AUDIT-01。
 4. 本文件CURRENT.md。
 5. tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md。
-6. B3 V1.10 §11—§16。
+6. B3 V1.11 §11—§16。
 7. 阶段B总报告V1.2 §14。
 8. PDW-00—06最终签收成果及PDW-06 R4；MHKA-00—05和现行专业合同。
 

@@ -2972,3 +2972,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **边界：** 本轮只做preview部署与只读核验；未改数据库/Schema/RLS/GRANT/Storage/Runtime/Vercel项目配置，未执行生产部署、alias或promote；旧唯一验收地址仍指向旧构建，新preview仅供Owner查看最新骨架效果。是否将新preview重新指定为唯一验收地址需Owner决定。
 
 - **CURRENT状态同步：** 已在CURRENT §5加入“最新骨架查看Preview（非验收签收）”条目；保留STC-02独立验收FAIL结论与历史唯一验收地址不可原地更新事实；是否把新Preview重新指定为唯一验收地址仍待Owner决定。
+
+
+---
+
+## MAB-STC-05-BLUEPRINT-01-R2｜V1.11补充校核及最新main/Preview状态同步（2026-12-06）
+
+- **最新main复核：** 在V1.10准备提交后，main新增STC-02骨架Preview状态记录，最新HEAD为3ac32adbae8d6a48c5b5a82b76f7de1e5af44573。重新读取AGENTS、CURRENT、PLAN、AUTHORITY_INDEX、progress及B3；新提交只改变CURRENT/progress，没有改变WATCH业务代码和数据库证据。B3 V1.11的当前代码行号映射仍对应未变化的代码Blob。
+- **STC-02依赖状态：** 最新骨架查看Preview https://mohen-agent-2-0-b8se95oku-napoles1.vercel.app 已READY，构建提交fb2f7a69，包含STC-02代码提交5f32da2a；旧唯一验收地址c4012b95仍不含STC-02代码。新Preview尚未被Owner指定为正式唯一验收地址，Owner未签收，视觉/交互实测NOT_RUN；独立产品体验验收报告V1.0仍FAIL（4项P1、3项P2）。C-02依赖未解除，STC-03继续暂缓。
+- **B3 V1.11补充：** 当前唯一B3原路径不变，新增关键实现行号映射（§11.8.1）、Work/WorkRevision/PublishedPointer的Draft/Pending/Published/Withdrawn/Invalid消费边界及修订更新后WatchSession不跨Revision自动迁移规则（§11.8.4），并新增Vercel Preview/Production/别名切换专业HOLD（§11.8.7）。明确STC-05不得promote/alias/部署生产，不得把CI Build PASS当作产品体验PASS。B3 V1.11 Blob SHA 10b10b6a9bf9b01dfd49482bc4c165a7e66bbe76；起始main HEAD 3ac32adbae8d6a48c5b5a82b76f7de1e5af44573。
+- **PLAN V1.62：** Blob SHA 1eebb52bbf6c8d3ff362ce9fed1e2d5ba5cd3686；只更新B3 V1.11指针、STC-05施工图状态/读取路线及最新STC-02 Preview非验收状态；40项Mapping、STC批次、责任、依赖和授权门不变。
+- **权威记录同步：** AUTHORITY_INDEX更新至V1.11/V1.62并新增MAB-STC-02-PREVIEW-02及MAB-STC-05-BLUEPRINT-01-R2，Blob SHA 922ebf6154d2558a23fc86133b85563542e6f927；AGENTS同步V1.11/V1.62及最新Preview状态，Blob SHA 2b0c7400ed0ef49d9c36fdd6f921d44fd9b98322；CURRENT保留最新Preview详情并同步V1.11/V1.62，Blob SHA 43faf1e2190eae5b87b41070c4a2fab7d19bb525。
+- **独立技术复核增量：** 代码路径/Blob/关键行号已对应当前main；发布生命周期、修订变更后的进度隔离、Vercel发布责任/禁止事项均可直接执行和验收。Vercel生产发布责任由STC-06/Release Owner掌管；STC-05仅交付施工图，不拥有部署/alias/promote权限。
+- **最终审查结论不变：** PASS_WITH_HOLDS。Demo/UI合同达到本地开发平台直接施工深度；Live专业HOLD继续有效；生产代码NOT_STARTED；产品体验验收NOT_STARTED。STC-02仍FAIL/Owner签收待定，STC-03暂缓。
+- **CI：** 前一提交的GitHub Actions #2802成功；本轮V1.11/V1.62及权威状态同步提交后，必须再核验最新push Workflow/Job，不能沿用#2802代替最终提交CI结果。当前记录为POST_COMMIT_PENDING。
