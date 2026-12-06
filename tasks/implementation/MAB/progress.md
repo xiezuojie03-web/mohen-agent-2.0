@@ -3026,3 +3026,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **执行边界：** 未修改应用代码、测试、API、数据库、Schema、RLS、GRANT、Storage、Agent Runtime、Vercel配置或部署；未修改PDW、B3或PLAN。
 - **正式报告：** tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md；报告Blob SHA 11986b0fddd94750345cfb9736980eae2fe6da47；报告提交cab31bacdf16888678485ef351e7af811651d47f。
 - **状态同步提交：** 报告提交cab31bacdf16888678485ef351e7af811651d47f；AUTHORITY_INDEX新增任务路由提交bd32a9f4d1be02f2b3dfb3cf360de051540b0d3f，索引标签修正提交d946b372b919ec5b622c7d65518c4b0e02f0023b；CURRENT状态镜像提交f068d6701fd138798b0a9bc070df69ceccc907e8；AGENTS权威摘要提交afd4008b28bd5da9f852c27b286f4f394696ed05；progress首次回执提交b44c00def42b55edf0fd33c14dc93de31ac267a9。
+
+
+### MAB-VERSION-POINTER-SYNC-01｜旧版本指针校准（2026-12-06）
+
+- **起始HEAD：** 822388cf8a0e917ebf35d2a840bc85bd266766ec；本轮从已与origin/main对齐的本地main开始，提交与回读结果以本轮最终核验为准。
+- **Owner授权：** 当前对话明确指令“先更新旧版本指针”；仅修正当前-state版本指针，不改写带日期的历史执行记录、历史决策的原始来源Blob或原结论。
+- **更新内容：** `tasks/implementation/MAB/PLAN.md` §7.1.1与§7.2当前B3施工图由V1.8改为V1.11；`tasks/implementation/MAB/AUTHORITY_INDEX.md` §2的MAB-B3-FINAL-01、MAB-B3-V15-01、MAB-STC-DEPENDENCY-01、MAB-STC-READINESS-AUDIT-01、MAB-STC-V19-01及§6唯一施工依据统一为当前B3 V1.11 / PLAN V1.62，历史版本改述为“该决策形成时/现由V1.11继承”；`CURRENT.md` §4唯一当前权威入口PLAN由V1.60改为V1.62。
+- **保持不变：** 40项Mapping、STC编号/批次责任/依赖/准入门、B3 V1.11与PLAN V1.62内容版本、STC-01设计基线审查FAIL、STC-02 FAIL、STC-03暂缓、STC-05 PASS_WITH_HOLDS与生产代码NOT_STARTED及各专业HOLD均不变。
+- **自检：** 全文复查“当前”版本指针；带日期的历史段（§5、§15—§18）及历史Blob记录按原样保留。未修改应用代码、测试、API、数据库/Schema/RLS/GRANT、Storage、Runtime、G5、Vercel配置或部署。
+- **验证状态：** 文档指针一致性静态核对PASS；代码/CI/浏览器/数据库测试NOT_RUN，不声称产品体验或生产PASS。

@@ -82,7 +82,7 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 ## 4. 唯一当前权威入口
 
 1. 根AGENTS.md。
-2. tasks/implementation/MAB/PLAN.md V1.60。
+2. tasks/implementation/MAB/PLAN.md V1.62。
 3. tasks/implementation/MAB/AUTHORITY_INDEX.md，尤其MAB-PDW-RETRANSLATION-01、MAB-STC-02-UX-AUDIT-01、MAB-B3-V110-01、MAB-STC-V21-01、MAB-STC-03-BLUEPRINT-01、MAB-STC-05-BLUEPRINT-01、MAB-EXP-BLUEPRINT-01、MAB-PROD-DB-AUDIT-01。
 4. 本文件CURRENT.md。
 5. tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md。
