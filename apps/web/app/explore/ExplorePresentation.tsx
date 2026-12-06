@@ -2,12 +2,11 @@
 
 import { useState, type ReactNode } from "react";
 
-// R4 expWorkspace 骨架（B3 §11.4.2）：单一探索主舞台 + 按需辅助组件 + 全局MoHen宿主。
-// - topline：探索现场身份、起点状态、返回来处；
-// - stage-head：当前 Focus 头与依据入口（随 Focus 变化，不得固定通用标题）；
-// - stage-content：动态 Surface（由工作台按当前焦点装配，空态也停在舞台内）；
-// - stage-foot：轻量路径导航（上一步/前一步/回到起点/分支切换），不占据主舞台；
-// - evidence-drawer：按需右侧抽屉，默认关闭，Focus 变化时同步；
+// R4 expWorld 沉浸式单舞台（B3 §11.4.2 / PDW-06 R4 #expWorld）：
+// - stage：全幅视觉舞台铺满导航与页脚之间，不套白卡片；
+// - tools：右上按需工具（探索路径 / 依据与原件 / 返回来处），不常驻文字栏；
+// - caption：左下说明卡（等价 R4 exp-world-caption 的 kicker/h2/p），承载当前焦点与诚实说明；
+// - drawers：叙述与证据仍为按需浮层，默认关闭；
 // - 墨痕由全局 MohenHost 浮动圆圈承载，不在此重复实现。
 export default function ExplorePresentation({
   focusKicker,
@@ -17,6 +16,7 @@ export default function ExplorePresentation({
   pathControls,
   narrative,
   stage,
+  caption,
   evidence,
   evidenceOpen,
   onToggleEvidence,
@@ -28,6 +28,7 @@ export default function ExplorePresentation({
   pathControls: ReactNode;
   narrative: ReactNode;
   stage: ReactNode;
+  caption?: ReactNode;
   evidence: ReactNode;
   evidenceOpen: boolean;
   onToggleEvidence: (open: boolean) => void;
@@ -47,58 +48,50 @@ export default function ExplorePresentation({
         }
       }}
     >
-      <header className="r4-exp-topline">
-        <div className="r4-exp-identity">
-          <span className="r4-exp-mark" aria-hidden="true">探</span>
-          <div>
-            <strong>探索现场</strong>
-            <small>MOHEN · DYNAMIC EXPLORATION</small>
-          </div>
-        </div>
-        <div className="r4-exp-top-actions">
-          {originActions}
+      <section className="r4-exp-stage" aria-label="持续探索视觉舞台">
+        <div className="r4-exp-art" aria-hidden="true" />
+
+        <div className="r4-exp-dynamic-stage" aria-live="polite">{stage}</div>
+
+        <div className="r4-exp-tools">
           <button
             type="button"
-            className="r4-exp-tool-btn"
+            className="r4-exp-icon-btn"
             aria-controls="explore-narrative"
             aria-expanded={narrativeOpen}
+            aria-label={narrativeOpen ? "收起探索路径" : "探索路径"}
+            title="探索路径"
             onClick={() => setNarrativeOpen((v) => !v)}
           >
-            {narrativeOpen ? "收起路径" : "探索路径"}
+            <span aria-hidden="true">≡</span>
+            <span className="r4-exp-icon-btn__label">探索路径</span>
           </button>
-          <span className="r4-exp-state" role="status">{originState}</span>
+          <button
+            type="button"
+            className="r4-exp-icon-btn r4-exp-evidence-trigger"
+            aria-controls="explore-evidence"
+            aria-expanded={evidenceOpen}
+            aria-label="依据与原件"
+            title="依据与原件"
+            onClick={() => onToggleEvidence(!evidenceOpen)}
+          >
+            <span aria-hidden="true">↗</span>
+            <span className="r4-exp-icon-btn__label">依据与原件</span>
+          </button>
+          {originActions}
         </div>
-      </header>
 
-      <div className="r4-exp-workarea">
-        <section className="r4-exp-stage" aria-label="持续探索视觉舞台">
-          <header className="r4-exp-stage-head">
-            <div className="r4-exp-stage-heading">
-              <small>{focusKicker}</small>
-              <h1>{focusTitle}</h1>
-            </div>
-            <div className="r4-exp-stage-tools">
-              <button
-                type="button"
-                className="r4-exp-tool-btn r4-exp-evidence-trigger"
-                aria-controls="explore-evidence"
-                aria-expanded={evidenceOpen}
-                onClick={() => onToggleEvidence(!evidenceOpen)}
-              >
-                依据与原件 ↗
-              </button>
-            </div>
-          </header>
-
-          <div className="r4-exp-stage-content">
-            <div className="r4-exp-dynamic-stage" aria-live="polite">{stage}</div>
+        <aside className="r4-exp-caption" aria-label="当前探索说明">
+          <div className="r4-exp-stage-heading">
+            <small>{focusKicker}</small>
+            <h1>{focusTitle}</h1>
           </div>
-
-          <footer className="r4-exp-stage-foot">
-            <div className="r4-exp-path-controls">{pathControls}</div>
-            <span className="r4-exp-stage-foot-note">观察与布局不增加路径节点</span>
-          </footer>
-        </section>
+          {caption}
+          <div className="r4-exp-caption-meta">
+            <span className="r4-exp-state" role="status">{originState}</span>
+          </div>
+          <div className="r4-exp-path-controls">{pathControls}</div>
+        </aside>
 
         {narrativeOpen && (
           <aside id="explore-narrative" className="r4-exp-narrative" aria-label="探索路径明细">
@@ -129,7 +122,7 @@ export default function ExplorePresentation({
             {evidence}
           </aside>
         )}
-      </div>
+      </section>
     </div>
   );
 }

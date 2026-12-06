@@ -150,7 +150,7 @@ test("未绑定来源的策展主题：HOME 不承诺探索入口，交入 EXP �
     "/explore?from=home&return=ruins-civilization&card=demo%3Ahome%2Fegypt&object=demo%3Ahome-item%2Fegypt&objectType=entity&revision=demo%3Arevision%2F1&evidence=demo%3Aevidence%2Fegypt",
   );
   await expect(page.locator(".r4-exp-state")).toContainText("尚未绑定来源");
-  await expect(page.locator(".explore__status")).toContainText("尚未绑定来源与证据");
+  await expect(page.locator(".r4-exp-caption")).toContainText("尚未绑定来源与证据");
   await expect(page.locator(".r4-exp-stage-heading h1")).toHaveText("该策展主题尚未绑定来源与证据");
   await expect(page.locator(".exp-surface")).toHaveCount(1);
   await expect(page.locator(".explore__cue")).toHaveCount(0);
@@ -162,7 +162,7 @@ test("交入对象不可用时 EXP 诚实 HOLD，不静默替换为相似对象"
     "/explore?from=home&return=water-city&card=demo:home/not-exist&object=demo:home-item/not-exist&objectType=entity",
   );
   await expect(page.locator(".r4-exp-state")).toContainText("交入对象不可用");
-  await expect(page.locator(".explore__status")).toContainText("交入对象不可用");
+  await expect(page.locator(".r4-exp-caption")).toContainText("交入对象不可用");
   await expect(page.locator(".r4-exp-stage-heading h1")).toHaveText("没有可核验的当前对象");
   await expect(page.locator(".exp-surface")).toHaveCount(1);
   await expect(page.locator(".explore__cue")).toHaveCount(0);
@@ -172,12 +172,12 @@ test("跨模式或缺少命名空间的对象引用被拒绝", async ({ page }) 
   await enterDemo(page);
   await page.goto("/explore?from=home&card=x&object=entity%2Freal-uuid&objectType=entity");
   await expect(page.locator(".r4-exp-state")).toContainText("交入对象不可用");
-  await expect(page.locator(".explore__status")).toContainText("交入对象不可用");
+  await expect(page.locator(".r4-exp-caption")).toContainText("交入对象不可用");
 });
 
 test("DEMO 引用不会因缺少交入参数而把 Live 内容注入舞台", async ({ page }) => {
   await page.goto("/explore");
-  await expect(page.locator(".explore__status")).toContainText("知识库暂无已发布成果");
+  await expect(page.locator(".r4-exp-empty")).toContainText("知识库暂无已发布成果");
   await expect(page.locator(".explore__cue")).toHaveCount(0);
   await expect(page.locator(".exp-surface")).toHaveCount(0);
 });

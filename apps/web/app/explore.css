@@ -835,104 +835,183 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  min-height: calc(100vh - 64px);
-  padding: 0;
-  background: #f7f8f4;
-}
-.r4-exp .r4-exp-topline {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 54px;
-  padding: 8px clamp(14px, 2.6vw, 34px);
-  border-bottom: 1px solid #dce6de;
-  background: #fbfcf8;
-}
-.r4-exp .r4-exp-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.r4-exp .r4-exp-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: #e4eee7;
-  color: #315f54;
-  display: grid;
-  place-items: center;
-  font: 600 17px "Songti SC", serif;
-}
-.r4-exp .r4-exp-identity strong { display: block; font: 600 17px "Songti SC", serif; color: #294b45; }
-.r4-exp .r4-exp-identity small { display: block; margin-top: 2px; font-size: 9px; letter-spacing: 0.13em; color: #819087; }
-.r4-exp .r4-exp-top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.r4-exp .r4-exp-state { font-size: 10px; color: #71877b; padding: 6px 9px; border: 1px solid #dce6de; border-radius: 20px; background: #fff; }
-.r4-exp .r4-exp-tool-btn {
-  border: 1px solid #dce6de;
-  border-radius: 18px;
-  background: #fffefa;
-  color: #597169;
-  padding: 7px 10px;
-  font-size: 10px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.r4-exp .r4-exp-workarea {
-  flex: 1;
+  height: calc(100vh - 86px);
   min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-  padding: 12px clamp(12px, 2vw, 26px) 14px;
-  overflow: visible;
+  padding: 0;
+  background: #f7f8f2;
+  overflow: hidden;
 }
+
+/* ---------- R4 expWorld 沉浸式单舞台：全幅舞台 + 右上工具 + 左下说明卡 ---------- */
 .r4-exp .r4-exp-stage {
   position: relative;
-  min-width: 0;
+  flex: 1;
+  height: 100%;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  border: 1px solid #dce5de;
-  border-radius: 18px;
-  background: #fffefa;
-  box-shadow: 0 8px 26px rgba(35, 76, 60, 0.04);
   overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #f7f8f2;
+  box-shadow: none;
 }
-.r4-exp .r4-exp-stage-head {
-  flex: none;
+/* 装饰性底色（R4 exp-world-hero 渐变）：不表达任何地理、距离或历史位置 */
+.r4-exp .r4-exp-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 72% 18%, rgba(255, 255, 255, 0.82), transparent 42%),
+    radial-gradient(ellipse at 18% 80%, rgba(226, 238, 228, 0.6), transparent 46%),
+    linear-gradient(135deg, #eaf1e9 0%, #dfece3 46%, #f4f0e4 100%);
+  pointer-events: none;
+}
+.r4-exp .r4-exp-dynamic-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 17px;
-  border-bottom: 1px solid #e7ede7;
-  background: linear-gradient(100deg, #fbfcf8, #f3f7f1);
+  justify-content: center;
+  padding: clamp(18px, 3vw, 42px);
+  /* 左侧留出说明卡栏位：说明卡绝对定位在左下，舞台交互内容不得落在其下方，
+     否则按钮被卡片拦截点击（R4 只给出版式，未给可点区域约束，此处按可操作性补齐）。 */
+  padding-left: calc(clamp(16px, 2.4vw, 34px) + min(392px, 46%) + clamp(16px, 2vw, 28px));
+  overflow: auto;
+}
+.r4-exp .r4-exp-dynamic-stage > * { width: 100%; }
+
+/* Demo 舞台内容：舞台内的两栏（当前对象 / 可转向候选），限制在说明卡右侧的可视区域内 */
+.r4-exp .r4-exp-demo-stage {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.08fr) minmax(280px, 0.92fr);
+  align-items: start;
+  gap: clamp(14px, 1.8vw, 22px);
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+.r4-exp .r4-exp-demo-surface { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.r4-exp .r4-exp-demo-aside { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@media (max-width: 1099px) {
+  .r4-exp .r4-exp-demo-stage { grid-template-columns: 1fr; max-width: 620px; }
+}
+
+/* 右上按需工具（R4 exp-stage-tools / 圆形工具钮）：不常驻文字栏 */
+.r4-exp .r4-exp-tools {
+  position: absolute;
+  top: 16px;
+  right: clamp(14px, 2vw, 26px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.r4-exp .r4-exp-tools > *,
+.r4-exp .r4-exp-tools .r4-exp-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  background: rgba(255, 254, 249, 0.94);
+  color: #3f6558;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(30, 64, 52, 0.1);
+  cursor: pointer;
+}
+.r4-exp .r4-exp-icon-btn[aria-expanded="true"] {
+  background: #174c42;
+  color: #f2f7f2;
+  border-color: #174c42;
+}
+
+/* 左下说明卡（等价 R4 exp-world-caption）：当前焦点 + 诚实说明 + 起点状态 + 轻量路径 */
+.r4-exp .r4-exp-caption {
+  position: absolute;
+  z-index: 5;
+  left: clamp(16px, 2.4vw, 34px);
+  bottom: clamp(16px, 2.5vw, 34px);
+  width: min(392px, 46%);
+  max-height: min(58vh, 420px);
+  overflow: auto;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 17px;
+  background: rgba(255, 254, 249, 0.92);
+  box-shadow: 0 12px 32px rgba(31, 66, 55, 0.12);
+  backdrop-filter: blur(4px);
 }
 .r4-exp .r4-exp-stage-heading { min-width: 0; }
-.r4-exp .r4-exp-stage-heading small { display: block; color: #819087; font-size: 9px; letter-spacing: 0.14em; }
-.r4-exp .r4-exp-stage-heading h1 { margin: 3px 0 0; font: 600 clamp(18px, 2vw, 24px)/1.3 "Songti SC", serif; color: #294b45; }
-.r4-exp .r4-exp-stage-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.r4-exp .r4-exp-stage-content {
-  flex: 1;
-  min-height: 320px;
-  position: relative;
-  overflow: auto;
-  padding: clamp(12px, 2vw, 22px);
-  background: radial-gradient(ellipse at 48% 44%, #f7faf5 0, #fffefa 65%);
+.r4-exp .r4-exp-stage-heading small {
+  display: block;
+  color: #819087;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
-.r4-exp .r4-exp-dynamic-stage { width: 100%; min-height: 100%; }
-.r4-exp .r4-exp-stage-foot {
-  flex: none;
+.r4-exp .r4-exp-stage-heading h1 {
+  margin: 5px 0 7px;
+  font: 600 clamp(17px, 1.8vw, 23px)/1.32 "Songti SC", serif;
+  color: #23483d;
+}
+.r4-exp .r4-exp-caption__note {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #5f7168;
+}
+.r4-exp .r4-exp-caption-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 10px;
-  border-top: 1px solid #e7ede7;
-  background: #fbfcf8;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
 }
-.r4-exp .r4-exp-path-controls { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
-.r4-exp .r4-exp-path-note { font-size: 10px; color: #71877b; }
+.r4-exp .r4-exp-state {
+  font-size: 10px;
+  color: #4d6559;
+  padding: 5px 10px;
+  border: 1px solid #dbe7de;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.r4-exp .r4-exp-path-controls { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; margin-top: 10px; }
+.r4-exp .r4-exp-path-note { font-size: 10px; line-height: 1.6; color: #6d8378; }
 .r4-exp .r4-exp-path-nav { display: flex; gap: 6px; flex-wrap: wrap; max-width: 100%; }
-.r4-exp .r4-exp-stage-foot-note { font-size: 10px; color: #99a89f; }
+
+/* 空态：如实说明没有数据，不用样例充数 */
+.r4-exp .r4-exp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.r4-exp .r4-exp-empty__mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px dashed #b9cdc1;
+  background: rgba(255, 255, 255, 0.62);
+  display: grid;
+  place-items: center;
+  color: #7d928a;
+}
+.r4-exp .r4-exp-empty p {
+  margin: 0;
+  font: 600 clamp(15px, 1.7vw, 19px)/1.4 "Songti SC", serif;
+  color: #43604f;
+}
+.r4-exp .r4-exp-empty small { font-size: 11px; color: #71877b; }
+
 .r4-exp .r4-exp-evidence-drawer {
   position: fixed;
   top: 50%;
@@ -951,11 +1030,38 @@
 .r4-exp .r4-exp-evidence-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font: 600 16px "Songti SC", serif; color: #294b45; }
 .r4-exp .r4-exp-evidence-head button { border: 0; background: none; color: #597169; font-size: 11px; cursor: pointer; }
 .r4-exp .explore__origin { margin: 0 0 12px; }
-.r4-exp .explore__status { margin: 0 0 10px; }
 @media (max-width: 700px) {
-  .r4-exp .r4-exp-topline { min-height: 64px; flex-wrap: wrap; }
-  .r4-exp .r4-exp-stage-foot-note { display: none; }
+  .r4-exp .r4-exp-tools { top: 10px; right: 10px; gap: 6px; }
+  .r4-exp .r4-exp-icon-btn__label { display: none; }
+  /* 窄屏：说明卡改为舞台内的常规流元素（沉底），与内容不再互相遮挡。 */
+  .r4-exp .r4-exp-dynamic-stage {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 62px 14px 16px;
+  }
+  .r4-exp .r4-exp-caption {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    max-height: none;
+    margin: 0 10px 12px;
+    padding: 13px 14px;
+  }
   .r4-exp .r4-exp-evidence-drawer { top: auto; bottom: 84px; right: 10px; transform: none; max-height: 62vh; }
+}
+/* 手机：与 HOME 一致的流式高度（页面自身可滚动），不按视口硬钉高度，
+   否则演示模式横幅会把舞台推到底部主导航之下。 */
+@media (max-width: 767px) {
+  .r4-exp.explore { height: auto; overflow: visible; }
+  .r4-exp .r4-exp-stage {
+    height: auto;
+    min-height: calc(100vh - 106px - env(safe-area-inset-bottom));
+  }
+  .r4-exp .r4-exp-dynamic-stage { overflow: visible; }
+  /* D-03：墨痕 Mark 固定 right 14 / bottom 80+56，说明卡上移让出该区域，避免压住文字。 */
+  .r4-exp .r4-exp-caption { margin-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- STC-02｜EXP 对象驱动动态 Surface（B3 §11.4.2 / §11.4.9） ---------- */

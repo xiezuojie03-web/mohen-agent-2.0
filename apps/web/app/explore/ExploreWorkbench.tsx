@@ -468,11 +468,18 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
             </Link>
           ) : null
         }
-        pathControls={<span className="explore__path-note">Live 会话与路径持久化未获授权（H-12/H-13），当前没有可回放的探索路径。</span>}
+        pathControls={<span className="explore__path-note">Live 会话与路径持久化未获授权（H-12/H-13）</span>}
         narrative={<p className="explore__note">当前没有可回放的探索路径。</p>}
         evidenceOpen={evidenceOpen}
         onToggleEvidence={setEvidenceOpen}
         stage={
+          <div className="r4-exp-empty" role="status">
+            <span className="r4-exp-empty__mark" aria-hidden="true">—</span>
+            <p>知识库暂无已发布成果</p>
+            <small>没有绑定真实来源、修订与公开展示资格的内容</small>
+          </div>
+        }
+        caption={
           <>
             {origin.from === "home" && (
               <div className="explore__origin" role="note">
@@ -480,11 +487,7 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
                 {origin.cardId ? <> · 对象 {origin.cardId}</> : null}
               </div>
             )}
-            <div className="explore__status is-sparse">
-              <i />
-              知识库暂无已发布成果
-            </div>
-            <p className="explore__note">
+            <p className="r4-exp-caption__note">
               探索真实知识库需要已获 G5 资格的内容与已关闭的推理证据门（H-13），并且交入对象必须逐项通过身份与资格核验。当前不会用演示样例或未验证内容充数。
             </p>
           </>
@@ -597,7 +600,7 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
           </p>
         </>
       }
-      stage={
+      caption={
         <>
           {origin.from === "home" && (
             <div className="explore__origin" role="note">
@@ -606,92 +609,97 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
               {origin.trackPhase != null ? <> · 轨道位置 {origin.trackPhase.toFixed(3)}</> : null}
             </div>
           )}
-
-          <div className="explore__status is-demo">
-            <i />
+          <p className="r4-exp-caption__note">
             演示模式 · 对象为模拟夹具，不代表正式知识结论或 G5 资格
             {entryUnbound
               ? " · 该策展主题尚未绑定来源与证据，无法形成可核验焦点；未编造来源、未静默替换为其他对象"
               : entryUnresolved
                 ? " · 交入对象不可用，未静默替换为其他对象"
                 : ""}
-          </div>
-
-          <ExploreSurface
-            object={object}
-            surface={surface.kind}
-            reason={surface.reason}
-            objects={allObjects}
-            onDirectTurn={(subjectRef) => moveFocus(subjectRef)}
-            onSelectSurface={(kind) => {
-              setSurfaceOverride(kind);
-              setSurfaceIntent(surfaceChipToIntent(kind));
-            }}
-          />
-
-          <section className="explore__cues" aria-label="发现候选">
-            <h3 className="explore__section-title">接下来，可以转向</h3>
-            {proposed.length === 0 ? (
-              <p className="explore__note">
-                当前没有可依据的候选方向。停留在这个对象、查看依据或换一种看法都是合法结果。
-              </p>
-            ) : (
-              <ul className="explore__cue-list">
-                {proposed.map((candidate) => (
-                  <li key={candidate.candidateId} className="explore__cue">
-                    <div>
-                      <p className="explore__cue-label">
-                        {candidate.label}
-                        {candidate.proposedBy === "mohen_suggestion" && (
-                          <span className="explore__cue-origin">墨痕建议 · 待你确认</span>
-                        )}
-                      </p>
-                      <p className="explore__cue-summary">{candidate.summary}</p>
-                      {candidate.rationale && (
-                        <p className="explore__cue-rationale">理由：{candidate.rationale}</p>
-                      )}
-                    </div>
-                    <div className="explore__cue-actions">
-                      <button
-                        type="button"
-                        className="explore__cue-accept"
-                        onClick={() => {
-                          if (!candidate.targetRef) {
-                            setNotice("该候选没有明确目标对象，无法采纳。");
-                            return;
-                          }
-                          moveFocus(candidate.targetRef, candidate.candidateId);
-                        }}
-                      >
-                        采纳
-                      </button>
-                      <button
-                        type="button"
-                        className="explore__cue-reject"
-                        onClick={() => rejectCandidate(candidate.candidateId)}
-                      >
-                        拒绝
-                      </button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
-          {notice && (
-            <p role="alert" className="explore__note explore__notice">
-              {notice}
-            </p>
-          )}
-
-          <div className="explore__demo-actions">
-            <button type="button" className="explore__focus-btn" onClick={reset}>
-              重置演示
-            </button>
-            <span className="explore__note">重置只清除当前标签页的演示探索状态，不影响真实业务。</span>
-          </div>
+          </p>
         </>
+      }
+      stage={
+        <div className="r4-exp-demo-stage">
+          <div className="r4-exp-demo-surface">
+            <ExploreSurface
+              object={object}
+              surface={surface.kind}
+              reason={surface.reason}
+              objects={allObjects}
+              onDirectTurn={(subjectRef) => moveFocus(subjectRef)}
+              onSelectSurface={(kind) => {
+                setSurfaceOverride(kind);
+                setSurfaceIntent(surfaceChipToIntent(kind));
+              }}
+            />
+          </div>
+
+          <div className="r4-exp-demo-aside">
+            <section className="explore__cues" aria-label="发现候选">
+              <h3 className="explore__section-title">接下来，可以转向</h3>
+              {proposed.length === 0 ? (
+                <p className="explore__note">
+                  当前没有可依据的候选方向。停留在这个对象、查看依据或换一种看法都是合法结果。
+                </p>
+              ) : (
+                <ul className="explore__cue-list">
+                  {proposed.map((candidate) => (
+                    <li key={candidate.candidateId} className="explore__cue">
+                      <div>
+                        <p className="explore__cue-label">
+                          {candidate.label}
+                          {candidate.proposedBy === "mohen_suggestion" && (
+                            <span className="explore__cue-origin">墨痕建议 · 待你确认</span>
+                          )}
+                        </p>
+                        <p className="explore__cue-summary">{candidate.summary}</p>
+                        {candidate.rationale && (
+                          <p className="explore__cue-rationale">理由：{candidate.rationale}</p>
+                        )}
+                      </div>
+                      <div className="explore__cue-actions">
+                        <button
+                          type="button"
+                          className="explore__cue-accept"
+                          onClick={() => {
+                            if (!candidate.targetRef) {
+                              setNotice("该候选没有明确目标对象，无法采纳。");
+                              return;
+                            }
+                            moveFocus(candidate.targetRef, candidate.candidateId);
+                          }}
+                        >
+                          采纳
+                        </button>
+                        <button
+                          type="button"
+                          className="explore__cue-reject"
+                          onClick={() => rejectCandidate(candidate.candidateId)}
+                        >
+                          拒绝
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            {notice && (
+              <p role="alert" className="explore__note explore__notice">
+                {notice}
+              </p>
+            )}
+
+            <div className="explore__demo-actions">
+              <button type="button" className="explore__focus-btn" onClick={reset}>
+                重置演示
+              </button>
+              <span className="explore__note">重置只清除当前标签页的演示探索状态，不影响真实业务。</span>
+            </div>
+          </div>
+        </div>
       }
       evidence={
         object && model?.focus ? (
