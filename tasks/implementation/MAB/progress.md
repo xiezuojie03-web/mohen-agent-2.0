@@ -3142,3 +3142,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **自检：** `pnpm --filter @mohen/web typecheck` PASS；`tests/unit/stc02-home-perspectives.test.ts`＋`tests/unit/mohen/types-contract.test.ts` 13 项 PASS；`npx playwright test --workers=1 stc02-home-discovery stc02-c01-home-exp-journey` 12/12 PASS；`stc01-global-shell` 16/16 PASS；`pnpm --filter @mohen/web build` PASS；本机 Chromium 1440×900 / 1080×528 / 390×844 / 320×640：无横向溢出、dock 与 nav-rail 不重叠；1440×900 文档高度恰好 900、页脚位于 870—900。
 - **校准记录：** 初版对照时曾误读低分辨率截图为「视角名称漂移（文字与契据/交流与运行）」与「EXP 按钮文案为数据与事件」，放大复核后确认视角名称与 EXP 文案原本即与 R4 一致，已撤回该两处误判，仅保留右上 `00` 序号、固定标题文案、空态大卡片、开关折行与外壳高度五项真实偏差。
 - **未执行：** 未 promote 生产别名、未改 Vercel 配置、未动生产 DB/权限/Storage/Runtime；部署侧浏览器矩阵、真机、读屏与 Owner 签收仍 NOT_RUN。
+- **部署（本批预览）：** `npx vercel deploy --yes`（Vercel CLI 68.6.0，登录 xiezuojie03-web），源为本地工作树main HEAD `cc7dada0`，得 READY Preview `https://mohen-agent-2-0-iojwbki9r-napoles1.vercel.app`；`vercel curl` 旁路读回 `/`：含「一整个世界 · 等你发现」「让历史文化，流动起来。」「在不同年代、地域与生活之间，遇见意想不到的历史。」「时间、地点、人物与器物，在这里彼此相遇。」`∞` 与 `r4-track-empty` 细提示条各 1 处；未 promote、未改生产别名（仍 `936aa28c`）与 Vercel 配置。
+- **Git：** 代码/文档提交 `cc7dada0`（父 `2cc4200e`，6 文件 +140/−28）已推送 main。
