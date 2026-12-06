@@ -40,7 +40,7 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 | Studio施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.9 §11.5.1—§11.5.10；STC-03生产代码NOT_STARTED |
 | Admin施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS | B3 V1.9 §11.6.1—§11.6.12；STC-03生产代码NOT_STARTED |
 | Personal Space施工图定点补全 | DOCS_COMPLETE / INDEPENDENT_REVIEW_PASS / PASS_WITH_HOLDS | B3 V1.9 §11.7.1；Demo/UI达到直接施工深度；P-02/H-09/H-10/H-14/H-15及Live个人数据仍HOLD；STC-04代码NOT_STARTED且本轮不授权开工 |
-| STC-02 HOME/EXP | DEMO_TECHNICAL_SELF_CHECK_PASS / OWNER_UX_SIGNOFF_PENDING / DEPLOY_PENDING | 代码提交已进入main，执行方记录typecheck/build及本批相关单测通过；Owner尚未验收本地运行效果，部署与Owner体验签收待完成；Live写入与H-13/E-04保持HOLD |
+| STC-02 HOME/EXP | INDEPENDENT_AUDIT_FAIL / OWNER_UX_SIGNOFF_PENDING / CURRENT_PREVIEW_MISSING | 独立验收报告V1.0判定FAIL：4项P1、3项P2；当前READY Preview commit c4012b95不含STC-02代码5f32da2a；视觉/交互NOT_RUN；Owner签收未完成；整改不在本次授权内 |
 | STC-03 Studio/Admin | BLUEPRINT_DOCS_COMPLETE / CODE_NOT_STARTED / BATCH_HELD_BY_OWNER | 施工图已补全与独立技术审查；Owner明确要求先完成STC-02本地效果验收，STC-03暂不启动；仍须取得STC-03批次授权，不授权代码/API/DB/RLS/Runtime/部署 |
 | Live服务施工 | CONDITIONAL_HOLD | RLS/GRANT、Personal Schema、WATCH进度Schema、Host Runtime等门未关闭 |
 | Stage C全面重新启动 | IN_PROGRESS（STC-00/STC-01通过；STC-02执行方技术自检记录DEMO_PASS但Owner本地效果验收待完成；STC-03按Owner要求暂缓；STC-04施工图PASS_WITH_HOLDS、代码NOT_STARTED） | 生产代码/DB/权限/Storage/Vercel/部署/付费模型不随本授权自动获批 |
@@ -76,7 +76,7 @@ Supabase项目：fwrhxddcpkibsnmddcfl；PostgreSQL 17；项目状态ACTIVE_HEALT
 
 1. 根AGENTS.md。
 2. tasks/implementation/MAB/PLAN.md V1.60。
-3. tasks/implementation/MAB/AUTHORITY_INDEX.md，尤其MAB-PDW-RETRANSLATION-01、MAB-STC-02-UX-AUDIT-01、MAB-B3-V20-01、MAB-STC-V20-01、MAB-STC-03-BLUEPRINT-01、MAB-EXP-BLUEPRINT-01、MAB-PROD-DB-AUDIT-01。
+3. tasks/implementation/MAB/AUTHORITY_INDEX.md，尤其MAB-PDW-RETRANSLATION-01、MAB-STC-02-UX-AUDIT-01、MAB-B3-V19-01、MAB-STC-V20-01、MAB-STC-03-BLUEPRINT-01、MAB-EXP-BLUEPRINT-01、MAB-PROD-DB-AUDIT-01。
 4. 本文件CURRENT.md。
 5. tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md。
 6. B3 V1.9 §11—§16。
