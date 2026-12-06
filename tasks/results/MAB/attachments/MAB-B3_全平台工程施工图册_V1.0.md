@@ -2,8 +2,8 @@
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
 - 内容版本：**V1.12**
-- 正式状态：`V1.12_STC01_G040106_FACT_BACKFILL_DONE / STC05_WATCH_LIVE_HOLD_UNCHANGED / STC01_RECTIFY_01_CODE_UNVERIFIED_IN_BROWSER`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.62
+- 正式状态：`V1.12_STC01_G040106_FACT_BACKFILL_DONE / STC01_RECTIFY_01_LOCAL_BROWSER_VERIFIED / STC05_WATCH_LIVE_HOLD_UNCHANGED`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.63
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - 本轮起始main HEAD：`5bfdcc40cbb4194ef16d3c7e43a90bfd69e00c8d`
@@ -277,6 +277,8 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 ## 3. 分工作面施工图
 
 ## 3.1 全局体验底座（G-01—G-07）
+
+> **当前状态解释（2026-12-06）：** 本节G-01/G-03/G-04/G-06映射正文中部分“当前工程事实”“当前未运行”等表述，形成于早期施工图核查时点，属于历史基线快照；不得覆盖V1.12 §11.2的最新事实回填、CURRENT.md及progress.md中MAB-STC-01-RECTIFY-01的后续证据。当前全局壳与Host实现参数以§11.2为准；本地真实浏览器证据为`LOCAL_BROWSER_VERIFIED`，不等于部署浏览器验证或Owner体验签收。G-05真实Runtime/Receipt/Checkpoint链仍为HOLD，未因UI整改而解除。
 
 ### G-01｜根级统一父壳与一次性全局装配
 
