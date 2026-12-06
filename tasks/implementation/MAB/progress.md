@@ -3009,3 +3009,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - R2过程记录曾将中间Blob 10b10b6a9bf9b01dfd49482bc4c165a7e66bbe76标记为B3 V1.11；回读实体确认该Blob实际仍是V1.10头部，属于版本头更新未成功的中间产物，不是最终施工图。该过程记录保留，不作为有效权威指针。
 - B3 V1.11唯一有效Blob以R3最终回执为准：a9bf1e49741b663f66ec1a8f91d01ceca5c116a6；AUTHORITY_INDEX当前指针为4a934a07e44543964b431aeb90b584fd5e52ade4。当前main文件实体已逐项回读一致。
 - 本更正不改变B3 V1.11、PLAN V1.62、Mapping/责任/依赖/授权门及PASS_WITH_HOLDS结论，不涉及代码或生产资源。
+
+
+### MAB-STC-01-DESIGN-AUDIT-01｜全局底座设计基线符合性独立审查（2026-12-06）
+
+- **Owner授权：** 当前对话正式授权；范围仅只读设计/施工图/代码/测试/部署核查、独立报告及必要权威状态同步。
+- **审查基线：** main HEAD 880da1598677b0a6acd2540c595bffa44809605f；PLAN V1.62 Blob 1eebb52bbf6c8d3ff362ce9fed1e2d5ba5cd3686；B3 V1.11 Blob a9bf1e49741b663f66ec1a8f91d01ceca5c116a6。
+- **产品体验依据：** PDW-00 V0.9 Blob 07b72d3ec958c2b569450212c8c51a65f88c142d；PDW-06 R4 Blob 0102249b419409ee6696347db81ce9527b0e9435；体验合同V1.0 Blob cb096f2affd53a99f8ce0c07334acae794c9638e；按AGENTS中的MAB-PDW-RETRANSLATION-01任务级Owner裁决执行。
+- **代码证据：** RootLayout 0461e4d696323d2177c0bdd64f49b6aba4672880；GlobalNav 7f4b36b085d29a5b024f4eef93402e08ff7ea0fa；GlobalFooter 5ffa8d466db945b64e0f93f8d33938013b2b2be0；MobilePrimaryNav b7676b78c5a982f0e42375d233cf0c9e49f343d1；five-ui.css 7feb02d1ac4720d45bb27b5d13b7157230fbefc6；MohenHost 4fde330ff8eb32e6c121fb9decd0c9ca6ec23112；StudioWorkbench 73472f96a4d615cee6e2af8fda0aa22f538b8757；Admin page b182ab4bc141d9d40acfdd10af54fcd32888fd88。
+- **历史报告：** STC-01 V1.0 Blob 274af6da76876dfb5aca31fec71864f626a690b4、STC-01-R V1.0 Blob 2542582caa6d232894ae4f18110a77020476ddea；均基于B3 V1.5/PLAN V1.55历史施工范围，不作为当前B3 V1.11设计基线验收替代。
+- **核心发现：** 根级GlobalNav/GlobalFooter/MobilePrimaryNav/MohenHost均只装配一次；不存在重复Footer实例。当前Header深色/64px、Footer两栏且链接均指向首页、Live Host暴露技术控制台信息且无输入区、Studio存在独立第二消息线程、member显示“访客”、Admin来源健康入口覆盖Header区域。
+- **设计裁决：** D-01五项/六入口移动导航；D-02完整Footer/30px父壳信息条；D-03墨痕入口桌面bottom24/42px。三项待Owner决定。
+- **独立结论：** 设计权威完整性FAIL；施工图符合性FAIL；工程代码符合性FAIL；产品视觉与交互NOT_VERIFIED；总判定FAIL。
+- **浏览器/CI/部署：** 浏览器会话未取得，六工作面桌面/移动实测NOT_RUN。CI #2806（Run ID 47593671061）success；Playwright仅--list，不启动浏览器。Preview https://mohen-agent-2-0-b8se95oku-napoles1.vercel.app READY，构建提交fb2f7a69；与审查HEAD间18个提交仅文档变化，应用源码等价，但尚非Owner正式验收地址。
+- **下游影响：** STC-02独立产品体验验收仍FAIL且Owner签收待定；全局底座问题影响其共同壳验收。STC-03继续暂缓。整改必须另行授权。
+- **执行边界：** 未修改应用代码、测试、API、数据库、Schema、RLS、GRANT、Storage、Agent Runtime、Vercel配置或部署；未修改PDW、B3或PLAN。
+- **正式报告：** tasks/results/MAB/STC-01_全局底座设计基线符合性专项审查报告_V1.0.md；报告Blob SHA 11986b0fddd94750345cfb9736980eae2fe6da47；报告提交cab31bacdf16888678485ef351e7af811651d47f。
+- **状态同步提交：** AUTHORITY_INDEX提交SHA待写入回执；CURRENT提交SHA待写入回执；AGENTS提交SHA待写入回执；本条progress提交由GitHub返回。
