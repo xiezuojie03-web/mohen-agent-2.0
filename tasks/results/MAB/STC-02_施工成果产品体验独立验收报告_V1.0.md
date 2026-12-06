@@ -128,7 +128,7 @@ GitHub提交比较确认：从Preview构建提交`c4012b95`到STC-02代码提交
 | Focus与HOME入口对象继承 | HOME选中的对象/问题/来源应成为EXP当前Focus，保持精确身份与Revision | `ExplorePage`解析`card`参数并放入origin；但`ExploreWorkbench`初始化只调用`getOrCreateDemoExpState(origin?.question)`，不使用`origin.card`；Demo仓库固定以`wanan-bridge`为起始对象。HOME选择的对象不能被证明成为EXP Focus | **FAIL / CODE_VERIFIED / P1** |
 | 动态视觉Surface | 根据对象、意图、证据和资格动态呈现关系、时间、空间、比较、当代联系或未知留白等一个主要视觉表达 | R4 EXP DOM包含动态舞台、对象热点、场景图形、时间节点、对象/媒介卡片和继续线索；当前`ExploreWorkbench`实际舞台主要是对象文字、主张、来源说明和候选列表，未装配相应的动态视觉Surface组件。舞台外壳存在，不等于舞台体验完成 | **FAIL / CODE_VERIFIED / P1** |
 | Discovery Cues与用户确认 | 每条候选说明目标、理由和证据边界；用户确认后才改变Focus；拒绝不改变Focus | Demo候选事件、采纳/拒绝事件和按钮存在；候选由固定Demo关系生成，理由/证据引用较弱；Demo不代表真实Agent推理 | **PARTIAL / CODE_VERIFIED** |
-| Trail/Branch/Back/Root | 支持上一步、前进、回到起点、分支创建/切换/恢复；路径不混入知识关系 | `backtrack()`先删除历史项，再调用`setFocus()`；而`setFocus()`又将当前Focus重新压入历史栈，回退语义不成立。界面可创建分支并显示数量，但未提供完整分支切换、回到根和路径节点导航 | **FAIL / CODE_VERIFIED / P1** |
+| Trail/Branch/Back/Root | 支持上一步、前进、回到起点、分支创建/切换/恢复；路径不混入知识关系 | `backtrack()`先删除历史项，再调用`setFocus()`；但历史栈保存的是`demo:entity/...`完整subjectRef，而`setFocus()`按裸entityId查询`DEMO_EXPLORATION_ENTITIES`，会因查找不到目标而提前返回；同时`setFocus(prev, null)`中的null会触发当前Focus回填逻辑，修复类型后仍会重新压入当前项。界面可创建分支并显示数量，但未提供完整分支切换、回到根和路径节点导航 | **FAIL / CODE_VERIFIED / P1** |
 | EvidenceDrawer | 当前Focus对应的主张、来源、版本、定位、认识状态、冲突、未知、权利/资格限制；焦点变化同步 | Demo证据抽屉显示当前Demo对象的来源文字、主张和证据说明；没有完整呈现来源稳定引用、版本定位、rights/qualification和撤权/失效状态。Live空态诚实，但Live证据闭环未接通 | **PARTIAL / CODE_VERIFIED** |
 | 空状态与Live边界 | G5无合格内容时显示Live空态，不注入Demo；Runtime未接通不伪造Agent运行 | Live分支显示知识库暂无已发布成果并保留单舞台结构；Demo有模拟标识；Live Host仍按STC-01合同保持HOLD | **PASS / CODE_VERIFIED（诚实降级）；LIVE能力HOLD** |
 | 空间/时间/比较/当代联系 | 按需呈现有证据边界的动态Surface；无geometry不绘制历史精确地图 | 当前EXP Demo UI未形成完整动态Surface；X-04 E2E规格只验证未认证请求返回401，不证明空间体验实现 | **PARTIAL / CODE_VERIFIED** |
@@ -168,7 +168,7 @@ GitHub提交比较确认：从Preview构建提交`c4012b95`到STC-02代码提交
 |---|---|---|---|
 | STC02-P1-01 | HOME→EXP没有继承选中对象。HOME只传card/question/return；EXP解析card却不使用；Demo EXP固定从`wanan-bridge`开始 | `HomeDiscoveryStage.tsx`交接Link；`explore/page.tsx` origin解析；`ExploreWorkbench.tsx`初始化；`demo-exploration-repository.ts`的`DEMO_EXPLORATION_START_ID`与`getOrCreateDemoExpState` | 用户从一个历史对象进入后，EXP可能显示无关默认对象；“沿线索继续探索”旅程不成立 |
 | STC02-P1-02 | EXP未实现R4对象驱动动态视觉舞台，只有舞台壳和文字化主张/候选列表 | R4 HTML EXP DOM/脚本；B3 §11.4.2—§11.4.6；`ExplorePresentation.tsx`；`ExploreWorkbench.tsx`舞台内容；`explore.css` | EXP退化为文字信息工作台，缺少对象/关系/时间/空间等主要视觉表达 |
-| STC02-P1-03 | EXP回退语义错误且分支导航不完整 | `ExploreWorkbench.tsx`的`backtrack()`与`setFocus()`；当前界面只有创建分支/显示数量，没有分支切换、回到根、路径节点恢复 | 用户无法可靠回到前一探索焦点，不能稳定理解和恢复探索路径 |
+| STC02-P1-03 | EXP回退语义错误且分支导航不完整 | `ExploreWorkbench.tsx`的`backtrack()`与`setFocus()`：history存完整`subjectRef`，但`setFocus()`按裸ID查找，目标无法命中；且`null`触发当前Focus回填。当前界面只有创建分支/显示数量，没有分支切换、回到根、路径节点恢复 | 用户无法可靠回到前一探索焦点，不能稳定理解和恢复探索路径 |
 | STC02-P1-04 | C-01返回锚点不完整 | HOME返回只接受`focus`参数；EXP返回链接只携带`returnKey`；Adapter未提供trackPhase和精确来源对象 | 返回HOME无法恢复原卡片、原焦点及横向轨道位置 |
 
 ### P2｜体验质量与验证缺口
