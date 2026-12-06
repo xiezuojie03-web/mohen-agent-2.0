@@ -2959,3 +2959,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - AUTHORITY_INDEX最新Blob SHA：63f45e0b14f2601508788e74c2088f3b4b63618f；progress本次Blob由main回读后更新，随本次索引校正提交。
 
 - CURRENT V1.10指针回读时另发现EXP施工图行仍引用PLAN V1.60、Stage C新范围行未列STC-05；已最小修正为PLAN V1.61并将STC-04/STC-05图册状态并列。CURRENT最新Blob SHA：fb34864ec272d164f27277e29dc50d7f721ec679。
+
+---
+
+## MAB-STC-02-SKELETON-PREVIEW-01｜骨架施工最新预览部署（2026-12-06）
+
+- **Owner指令：** “我要看最新骨架施工效果”。按Owner对唯一验收地址的既有约束，本轮尝试把最新`main`骨架构建放到原唯一验收地址，且不执行生产alias/promote。
+- **部署来源：** GitHub `main` HEAD `fb2f7a69`（骨架代码提交`5f32da2a`），用`npx vercel@68.6.0 deploy --yes`从当前工作区（tracked文件与main一致，`.vercelignore`排除临时产物）部署。
+- **新preview部署：** `https://mohen-agent-2-0-b8se95oku-napoles1.vercel.app`，Vercel状态READY，Ready 2m，构建完成约55s，Preview目标；未使用`--prod`，未改生产别名`https://mohen-agent-2-0.vercel.app`。
+- **旧唯一验收地址限制：** 原地址`https://mohen-agent-2-0-nbvcind2e-napoles1.vercel.app`经`vercel inspect`确认为**部署实例URL**（`dpl_3XsEBfYDqspA3AR5HAfwqWtfXeBH`，target=preview，READY），不是alias；`vercel alias set ... mohen-agent-2-0-nbvcind2e-napoles1.vercel.app`被Vercel拒绝：`The chosen alias is a deployment URL`。因此旧地址无法在不promote/改生产别名的前提下原地更新。
+- **新preview内容核验：** `vercel curl --deployment`抓取`/`与`/explore`。`/`含`r4-curated`×4、`r4-viewport`×1、`r4-track`×2、`r4-groupdock`×1、`r4-nav-rail`×1与“暂无通过资格的内容”；`/explore`静态壳含`r4-exp`，EXP动态骨架需浏览器渲染后完整出现（本地同源构建已核验）。未做Owner视觉签收。
+- **边界：** 本轮只做preview部署与只读核验；未改数据库/Schema/RLS/GRANT/Storage/Runtime/Vercel项目配置，未执行生产部署、alias或promote；旧唯一验收地址仍指向旧构建，新preview仅供Owner查看最新骨架效果。是否将新preview重新指定为唯一验收地址需Owner决定。
