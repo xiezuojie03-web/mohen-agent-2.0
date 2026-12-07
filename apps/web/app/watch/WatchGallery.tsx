@@ -6,6 +6,10 @@ import type { PublishedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import { WATCH_ENTRY_FROM_LABELS, type WatchEntry } from "../../lib/watch-entry";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
+import { isDemoMode, subscribeDemoSession } from "../lib/mohen/demo/demo-session";
+import WatchDemoGallery from "./WatchDemoGallery";
+import WatchWorld from "./components/WatchWorld";
+import { toLiveWorkViewModel } from "../lib/watch/watch-view-model";
 
 function parseBeats(content: string): Beat[] {
   try {
@@ -84,7 +88,7 @@ function beatDuration(beats: Beat[], index: number): number {
   return 8000;
 }
 
-export default function WatchGallery({ entry }: { entry?: WatchEntry }) {
+function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
   const [works, setWorks] = useState<PublishedWork[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -152,6 +156,7 @@ export default function WatchGallery({ entry }: { entry?: WatchEntry }) {
   // Recheck current server eligibility before further consumption. Polling bounds
   // detection to 15s plus request time; it cannot erase bytes already delivered.
   const revalidate = useCallback(async (target?: PublishedWork) => {
+    if (isDemoMode()) return null;
     const version = ++requestVersion.current;
     try {
       const response = await fetch("/api/works/published", { cache: "no-store", signal: AbortSignal.timeout(10_000) });
@@ -162,7 +167,7 @@ export default function WatchGallery({ entry }: { entry?: WatchEntry }) {
         typeof work.title !== "string" || typeof work.content !== "string")) throw new Error("catalogue_invalid");
       if (version !== requestVersion.current) return null;
       const previous = target ?? selectedRef.current;
-      let next = previous ? json.works.find(work => work.work_id === previous.work_id && work.revision_id === previous.revision_id) ?? null : json.works[0] ?? null;
+      let next = previous ? json.works.find(work => work.work_id === previous.work_id && work.revision_id === previous.revision_id) ?? null : null;
       // typed ref 入口：仅在首次读取时匹配一次；参数不得绕过资格（只从合格目录里找）。
       if (!entryConsumedRef.current && entry?.workId) {
         entryConsumedRef.current = true;
@@ -293,21 +298,41 @@ export default function WatchGallery({ entry }: { entry?: WatchEntry }) {
     );
   }
 
-  if (works.length === 0) {
+  if (!selected) {
     return (
       <main className="watch">
-        <div className="watch__body">
-          <section className="watch__hero">
-            <div className="watch__overlay">
-              <span className="watch__status">暂无已发布作品</span>
-              <h1 className="watch__title">作品将从这里沉浸观看</h1>
-              <p className="watch__desc">
-                当有作品在创作 Studio 里完成、并通过运营审核发布后，这里会以沉浸方式呈现它的画面、章节、旁白与进度。
-                目前还没有已发布的作品。
-              </p>
+        {entryFailed && (
+          <div className="watch__entry-failed" role="alert">
+            <strong>指定作品当前不可消费</strong>
+            <p>该作品已被撤回、资格失效或尚未发布；系统已拒绝进入，你仍可浏览下方当前合格作品。</p>
+            <div className="watch__entry-failed-actions">
+              {entry?.returnAnchor ? (
+                <Link className="watch__ctrl" href={entry.returnAnchor}>返回来源页面</Link>
+              ) : null}
+              <button
+                className="watch__ctrl"
+                onClick={() => {
+                  setEntryFailed(false);
+                  void revalidate();
+                }}
+              >
+                浏览当前合格作品
+              </button>
             </div>
-          </section>
-        </div>
+          </div>
+        )}
+        <WatchWorld
+          works={works.map(toLiveWorkViewModel)}
+          themes={[]}
+          activeFilter={null}
+          onFilterChange={() => {}}
+          onOpenWork={(vm) => {
+            setEntryFailed(false);
+            const target = works.find(w => w.work_id === vm.workId && w.revision_id === vm.revision);
+            if (target) selectWork(target);
+          }}
+          demo={false}
+        />
       </main>
     );
   }
@@ -527,4 +552,14 @@ export default function WatchGallery({ entry }: { entry?: WatchEntry }) {
       </div>
     </main>
   );
+}
+
+export default function WatchGallery({ entry }: { entry?: WatchEntry }) {
+  const [isDemo, setIsDemo] = useState(false);
+  useEffect(() => {
+    setIsDemo(isDemoMode());
+    return subscribeDemoSession(() => setIsDemo(isDemoMode()));
+  }, []);
+  if (isDemo) return <WatchDemoGallery />;
+  return <WatchLiveGallery entry={entry} />;
 }

@@ -453,3 +453,145 @@
   gap: 8px;
   margin: 12px 0 8px;
 }
+
+/* STC-05 W-01：策展作品世界（继承 R4 明亮清润语言，不把深色扩展到全页） */
+.watch-world {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.watch-world__hero {
+  padding: 8px 0 4px;
+}
+.watch-world__kicker {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--mo-teal-700, #2c665e);
+  margin-bottom: 10px;
+}
+.watch-world__title {
+  font-family: var(--mo-font-editorial);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--mo-ink-900);
+  margin: 0 0 10px;
+}
+.watch-world__intro {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--mo-muted);
+  max-width: 720px;
+  margin: 0;
+}
+.watch-world__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.watch-world__filter {
+  border: 1px solid var(--mo-line);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  background: var(--mo-white);
+  color: var(--mo-muted);
+  cursor: pointer;
+}
+.watch-world__filter.is-active {
+  background: var(--mo-watch, #2f7094);
+  border-color: var(--mo-watch, #2f7094);
+  color: #fff;
+}
+.watch-world__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.watch-world-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 16px;
+  border: 1px solid var(--mo-line);
+  border-radius: 12px;
+  background: var(--mo-white);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.watch-world-card:hover {
+  border-color: var(--mo-watch, #2f7094);
+  box-shadow: 0 2px 10px rgba(47, 112, 148, 0.08);
+}
+.watch-world-card__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.watch-world-card__type {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--mo-teal-700, #2c665e);
+}
+.watch-world-card__demo {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--mo-watch, #2f7094);
+  color: #fff;
+}
+.watch-world-card__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--mo-ink-900);
+}
+.watch-world-card__subtitle {
+  font-size: 12px;
+  color: var(--mo-muted);
+}
+.watch-world-card__summary {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mo-text);
+}
+.watch-world-card__meta {
+  font-size: 11px;
+  color: var(--mo-muted);
+  margin-top: 2px;
+}
+.watch-world__empty {
+  border: 1px dashed var(--mo-line);
+  border-radius: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--mo-muted);
+}
+.watch-world__empty strong {
+  display: block;
+  font-size: 15px;
+  color: var(--mo-ink-900);
+  margin-bottom: 6px;
+}
+.watch-world__empty p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+.watch-world__foot {
+  font-size: 12px;
+  color: var(--mo-muted);
+  padding: 8px 0 16px;
+}
+
+@media (max-width: 640px) {
+  .watch-world {
+    padding: 16px;
+  }
+  .watch-world__title {
+    font-size: 24px;
+  }
+}

@@ -53,6 +53,8 @@ export interface DemoSessionV1 {
   studioState: Record<string, unknown> | null;
   /** STC-03 A11：Admin Demo 领域状态（四队列/任务/用户/发布的模拟投影）。 */
   adminState: Record<string, unknown> | null;
+  /** STC-05 W-01：WATCH Demo 领域状态（当前作品/章节/筛选/返回锚点的模拟投影）。 */
+  watchState: Record<string, unknown> | null;
 }
 
 function createEmptySession(actor: DemoActorRole): DemoSessionV1 {
@@ -67,6 +69,7 @@ function createEmptySession(actor: DemoActorRole): DemoSessionV1 {
     expState: null,
     studioState: null,
     adminState: null,
+    watchState: null,
   };
 }
 
@@ -111,6 +114,10 @@ export function readDemoSession(): DemoSessionV1 | null {
       adminState:
         typeof parsed.adminState === "object" && parsed.adminState !== null
           ? (parsed.adminState as Record<string, unknown>)
+          : null,
+      watchState:
+        typeof parsed.watchState === "object" && parsed.watchState !== null
+          ? (parsed.watchState as Record<string, unknown>)
           : null,
     };
   } catch {
