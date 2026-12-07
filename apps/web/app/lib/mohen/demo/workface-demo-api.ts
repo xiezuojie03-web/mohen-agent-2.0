@@ -41,6 +41,27 @@ function asRecord(value: unknown): JsonRecord {
   return value && typeof value === "object" && !Array.isArray(value) ? value as JsonRecord : {};
 }
 
+/** S-04：作品不可变修订历史投影。正文（bodyText）供读取/版本Diff/恢复使用。 */
+interface DemoStudioRevision {
+  revisionId: string;
+  revisionNo: number;
+  title: string;
+  bodyText: string;
+  snapshot: string;
+  content: JsonRecord;
+  savedAt: string;
+}
+
+/** 从作品 content 派生可读正文：委托简述 + 各分镜旁白。 */
+function workBodyText(content: JsonRecord): string {
+  const brief = typeof content.brief === "string" ? content.brief : "";
+  const beats = Array.isArray(content.beats) ? (content.beats as JsonRecord[]) : [];
+  const narrations = beats
+    .map((b) => (typeof b.narration === "string" ? b.narration : ""))
+    .filter((s) => s.length > 0);
+  return [brief, ...narrations].filter(Boolean).join("\n");
+}
+
 /** Studio Demo 领域状态；仅存 sessionStorage 中的 DemoSession，不落数据库。 */
 interface DemoStudioState {
   version: number;
@@ -51,7 +72,16 @@ interface DemoStudioState {
   plans: Record<string, { planId: string; planA: DirectorPlan; planB: DirectorPlan; facts: string[]; brief: string }>;
   beats: Record<string, Beat[]>;
   panels: Record<string, WorkPanels>;
-  works: Record<string, { workId: string; revisionId: string; snapshot: string; content: JsonRecord; submitted: boolean }>;
+  works: Record<string, {
+    workId: string;
+    revisionId: string;
+    title: string;
+    snapshot: string;
+    content: JsonRecord;
+    submitted: boolean;
+    /** S-04：不可变修订历史（只追加，不覆盖）。 */
+    revisions: DemoStudioRevision[];
+  }>;
   activeProjectId: string | null;
   activeTaskId: string | null;
   activePlanId: string | null;
@@ -212,6 +242,47 @@ interface DemoAdminState {
   }>;
   /** A-02：队列迁移事件（每条任务最多一个 primary_queue，迁移必须有事件记录）。 */
   migrationEvents: Array<{ task_id: string; from_queue: string; to_queue: string; at: string; reason: string }>;
+  /** A-05：资产审核决定/归档/影响评估（只读投影，引用原 AssetRevision，不代签 Gate）。 */
+  assetReviews: Array<{
+    asset_id: string;
+    asset_revision: string;
+    decision: "APPROVED" | "RETURNED" | "ARCHIVED";
+    reviewed_by: string;
+    reason: string;
+    impact_summary: string;
+    archived: boolean;
+    decided_at: string;
+  }>;
+  /** A-07：机器检查运行（CheckRun）与质量报告（QualityReport）只读聚合。 */
+  checkRuns: Array<{
+    check_id: string;
+    object_ref: string;
+    revision_ref: string | null;
+    check_type: string;
+    status: "PASS" | "FAIL" | "BLOCKED";
+    evidence_ref: string | null;
+    ran_at: string;
+  }>;
+  qualityReports: Array<{
+    report_id: string;
+    object_ref: string;
+    revision_ref: string | null;
+    verdict: "PASS" | "FAIL" | "NEEDS_REVIEW";
+    findings: string[];
+    generated_at: string;
+  }>;
+  /** A-08：跨域审计事件索引（append-only，引用原始决定/Receipt，不覆盖）。 */
+  auditEvents: Array<{
+    event_id: string;
+    actor: string;
+    action: string;
+    object_ref: string;
+    revision_ref: string | null;
+    before_state: string;
+    after_state: string;
+    reason: string;
+    at: string;
+  }>;
 }
 
 function initialAdminState(): DemoAdminState {
@@ -277,6 +348,22 @@ function initialAdminState(): DemoAdminState {
     migrationEvents: [
       { task_id: "demo:task/gov-bridge-review", from_queue: "agent", to_queue: "independent", at: "演示时间", reason: "机器预检完成，转独立签核" },
       { task_id: "demo:task/gov-bridge-review", from_queue: "independent", to_queue: "independent", at: "演示时间", reason: "当前仍待 Reviewer 决定" },
+    ],
+    assetReviews: [
+      { asset_id: "demo:asset/revision-bridge", asset_revision: "demo:revision/2", decision: "APPROVED", reviewed_by: "demo:user/reviewer", reason: "演示：来源与权利预检通过（模拟）", impact_summary: "演示：下游作品 demo:work/jinze-bridges 引用此资产", archived: false, decided_at: "演示时间" },
+      { asset_id: "demo:asset/revision-water", asset_revision: "demo:revision/1", decision: "RETURNED", reviewed_by: "demo:user/reviewer", reason: "演示：证据链不完整，退回补证", impact_summary: "演示：无已发布作品受影响", archived: false, decided_at: "演示时间" },
+    ],
+    checkRuns: [
+      { check_id: "demo:check/rights-01", object_ref: "demo:work/jinze-bridges", revision_ref: "demo:revision/2", check_type: "rights_precheck", status: "PASS", evidence_ref: "demo:receipt/rights-01", ran_at: "演示时间" },
+      { check_id: "demo:check/source-01", object_ref: "demo:work/water-temple", revision_ref: "demo:revision/4", check_type: "source_binding", status: "BLOCKED", evidence_ref: null, ran_at: "演示时间" },
+    ],
+    qualityReports: [
+      { report_id: "demo:report/quality-01", object_ref: "demo:work/jinze-bridges", revision_ref: "demo:revision/2", verdict: "NEEDS_REVIEW", findings: ["演示：真实独立 Gate 资格未接入（H-01）", "演示：演示Fixture 不构成真实来源证据"], generated_at: "演示时间" },
+    ],
+    auditEvents: [
+      { event_id: "demo:event/01", actor: "demo:user/reviewer", action: "asset_review_decision", object_ref: "demo:asset/revision-bridge", revision_ref: "demo:revision/2", before_state: "pending_review", after_state: "approved", reason: "演示：来源/权利预检通过", at: "演示时间" },
+      { event_id: "demo:event/02", actor: "demo:user/operator", action: "work_publication", object_ref: "demo:work/published-jinze", revision_ref: "demo:revision/1", before_state: "approved", after_state: "published", reason: "演示：Operator 发布", at: "演示时间" },
+      { event_id: "demo:event/03", actor: "demo:gate", action: "rights_invalidation", object_ref: "demo:work/water-temple", revision_ref: "demo:revision/4", before_state: "active", after_state: "blocked_review_required", reason: "演示：权利待核，转风险队列", at: "演示时间" },
     ],
   };
 }
@@ -449,7 +536,17 @@ async function studioDemoResponse(path: string, init?: RequestInit): Promise<Res
     const workId = typeof body.creation_id === "string" ? body.creation_id : `demo:work/${crypto.randomUUID()}`;
     const revisionId = "demo:revision/1";
     const content = asRecord(body.content);
-    const work = { workId, revisionId, snapshot: JSON.stringify({ title: body.title, content }), content, submitted: false };
+    const title = typeof body.title === "string" ? body.title : "未命名作品";
+    const snapshot = JSON.stringify({ title, content });
+    const work = {
+      workId,
+      revisionId,
+      title,
+      snapshot,
+      content,
+      submitted: false,
+      revisions: [{ revisionId, revisionNo: 1, title, bodyText: workBodyText(content), snapshot, content, savedAt: new Date().toISOString() }],
+    };
     state.works[workId] = work;
     state.activeWorkId = workId;
     writeStudioState(state);
@@ -457,10 +554,51 @@ async function studioDemoResponse(path: string, init?: RequestInit): Promise<Res
   }
 
   const revisionMatch = path.match(/^\/api\/studio\/works\/([^/]+)\/revisions$/);
-  if (revisionMatch && method === "POST") {
+  if (revisionMatch) {
     const workId = decodeURIComponent(revisionMatch[1]);
-    if (!state.works[workId]) return jsonResponse({ ok: false, reason: "demo_work_not_found" }, 404);
-    return jsonResponse({ ok: true, revisionId: "demo:revision/2", revisionNo: 2 });
+    const work = state.works[workId];
+    if (!work) return jsonResponse({ ok: false, reason: "demo_work_not_found" }, 404);
+    // S-04：读取历史正文（版本历史）
+    if (method === "GET") {
+      return jsonResponse({ ok: true, work_id: workId, current_revision_id: work.revisionId, revisions: work.revisions });
+    }
+    // S-04：保存新版本（编辑正文 → 追加不可变修订，revisionNo 递增表达 CAS）
+    if (method === "POST") {
+      const edited = typeof body.body_text === "string";
+      const revisionNo = work.revisions.length + 1;
+      const revisionId = `demo:revision/${revisionNo}`;
+      const title = typeof body.title === "string" ? body.title : work.title;
+      const content = edited ? { ...work.content, body: body.body_text as string } : work.content;
+      const bodyText = edited ? (body.body_text as string) : workBodyText(content);
+      const snapshot = edited ? JSON.stringify({ title, body: body.body_text }) : work.snapshot;
+      work.revisions.push({ revisionId, revisionNo, title, bodyText, snapshot, content, savedAt: new Date().toISOString() });
+      work.revisionId = revisionId;
+      work.title = title;
+      work.content = content;
+      work.snapshot = snapshot;
+      writeStudioState(state);
+      return jsonResponse({ ok: true, revisionId, revisionNo });
+    }
+  }
+
+  const restoreMatch = path.match(/^\/api\/studio\/works\/([^/]+)\/restore$/);
+  if (restoreMatch && method === "POST") {
+    const workId = decodeURIComponent(restoreMatch[1]);
+    const work = state.works[workId];
+    if (!work) return jsonResponse({ ok: false, reason: "demo_work_not_found" }, 404);
+    const targetRevisionId = typeof body.revision_id === "string" ? body.revision_id : "";
+    const target = work.revisions.find((r) => r.revisionId === targetRevisionId);
+    if (!target) return jsonResponse({ ok: false, reason: "demo_revision_not_found" }, 404);
+    // S-04：恢复旧版本必须生成新修订，不覆盖历史正文。
+    const revisionNo = work.revisions.length + 1;
+    const revisionId = `demo:revision/${revisionNo}`;
+    work.revisions.push({ revisionId, revisionNo, title: target.title, bodyText: target.bodyText, snapshot: target.snapshot, content: target.content, savedAt: new Date().toISOString() });
+    work.revisionId = revisionId;
+    work.title = target.title;
+    work.content = target.content;
+    work.snapshot = target.snapshot;
+    writeStudioState(state);
+    return jsonResponse({ ok: true, revisionId, revisionNo, restored_from: targetRevisionId, simulated: true });
   }
 
   const submitMatch = path.match(/^\/api\/works\/([^/]+)\/submit$/);
@@ -509,6 +647,12 @@ async function adminDemoResponse(path: string, init?: RequestInit): Promise<Resp
     return jsonResponse({ ok: true, publications: state.published });
   if (path === "/api/admin/governance/tasks" && method === "GET")
     return jsonResponse({ ok: true, tasks: state.governanceTasks, migration_events: state.migrationEvents });
+  if (path === "/api/admin/assets/reviews" && method === "GET")
+    return jsonResponse({ ok: true, reviews: state.assetReviews });
+  if (path === "/api/admin/quality" && method === "GET")
+    return jsonResponse({ ok: true, check_runs: state.checkRuns, quality_reports: state.qualityReports });
+  if (path === "/api/admin/audit-events" && method === "GET")
+    return jsonResponse({ ok: true, events: state.auditEvents });
 
   const decisionMatch = path === "/api/governance/gates/decisions" && method === "POST";
   if (decisionMatch) {

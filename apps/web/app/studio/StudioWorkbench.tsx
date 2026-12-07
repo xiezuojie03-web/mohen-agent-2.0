@@ -88,6 +88,27 @@ function ColumnHead({ no, title, desc }: { no: string; title: string; desc: stri
   );
 }
 
+// S-04：版本正文的极简行级 Diff（公共前后缀，不做完整 LCS）。仅用于演示差异高亮。
+function diffLines(a: string, b: string): { removed: string[]; added: string[] } {
+  const al = a.split("\n");
+  const bl = b.split("\n");
+  let i = 0;
+  while (i < al.length && i < bl.length && al[i] === bl[i]) i += 1;
+  let j = 0;
+  while (j < al.length - i && j < bl.length - i && al[al.length - 1 - j] === bl[bl.length - 1 - j]) j += 1;
+  const removed = al.slice(i, al.length - j);
+  const added = bl.slice(i, bl.length - j);
+  return { removed, added };
+}
+
+interface StudioRevisionView {
+  revisionId: string;
+  revisionNo: number;
+  title: string;
+  bodyText: string;
+  savedAt: string;
+}
+
 export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId?: string; demo?: boolean } = {}) {
   // S10（B3 §11.5.5）：DEMO 只走本地 Fixture；forceDemo 保证无会话时绝不回落到真实网络。
   const apiFetch = useCallback(
@@ -526,6 +547,80 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     })();
     return () => controller.abort();
   }, [savedWork?.workId]);
+
+  // S-04：版本历史 / 正文编辑 / 恢复（Demo 投影；Live 属 H-08 专业 HOLD）。
+  const [revisionList, setRevisionList] = useState<StudioRevisionView[] | null>(null);
+  const [revisionError, setRevisionError] = useState<string | null>(null);
+  const [editBody, setEditBody] = useState("");
+  const [editBusy, setEditBusy] = useState(false);
+  const [restoreMsg, setRestoreMsg] = useState<string | null>(null);
+  const [diffBaseNo, setDiffBaseNo] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!savedWork) { setRevisionList(null); setRevisionError(null); setEditBody(""); setDiffBaseNo(null); return; }
+    if (!demo) { setRevisionList(null); setRevisionError("真实修订历史读取/恢复属 H-08 专业 HOLD，本工作面未授权变更。"); return; }
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const response = await apiFetch(`/api/studio/works/${encodeURIComponent(savedWork.workId)}/revisions`, { cache: "no-store", signal: controller.signal });
+        const body = await response.json() as { ok?: boolean; revisions?: StudioRevisionView[] };
+        if (!response.ok || body.ok !== true || !Array.isArray(body.revisions)) throw new Error();
+        if (!controller.signal.aborted) {
+          setRevisionList(body.revisions);
+          setRevisionError(null);
+          const current = body.revisions[body.revisions.length - 1];
+          if (current) setEditBody(current.bodyText);
+        }
+      } catch { if (!controller.signal.aborted) { setRevisionList(null); setRevisionError("暂时无法读取版本历史。"); } }
+    })();
+    return () => controller.abort();
+  }, [savedWork?.workId, savedWork?.revisionId, demo, apiFetch]);
+
+  async function reloadRevisions(workId: string) {
+    const response = await apiFetch(`/api/studio/works/${encodeURIComponent(workId)}/revisions`, { cache: "no-store" });
+    const body = await response.json() as { ok?: boolean; revisions?: StudioRevisionView[] };
+    if (response.ok && body.ok === true && Array.isArray(body.revisions)) {
+      setRevisionList(body.revisions);
+      const current = body.revisions[body.revisions.length - 1];
+      if (current) setEditBody(current.bodyText);
+    }
+  }
+
+  async function saveNewRevision() {
+    if (!savedWork || editBusy) return;
+    setEditBusy(true);
+    setRestoreMsg(null);
+    try {
+      const res = await apiFetch(`/api/studio/works/${encodeURIComponent(savedWork.workId)}/revisions`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ body_text: editBody }),
+      });
+      const body = await res.json() as { ok?: boolean; revisionId?: string; revisionNo?: number };
+      if (body.ok !== true || typeof body.revisionId !== "string" || !body.revisionId) throw new Error();
+      setSavedWork((prev) => (prev ? { ...prev, revisionId: body.revisionId as string } : prev));
+      setRestoreMsg(`已保存第 ${body.revisionNo} 版（旧正文不可覆盖）。`);
+      await reloadRevisions(savedWork.workId);
+    } catch { setRestoreMsg("保存新版本失败，原修订已保留。"); }
+    finally { setEditBusy(false); }
+  }
+
+  async function restoreRevision(revisionId: string) {
+    if (!savedWork) return;
+    setRestoreMsg(null);
+    try {
+      const res = await apiFetch(`/api/studio/works/${encodeURIComponent(savedWork.workId)}/restore`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ revision_id: revisionId }),
+      });
+      const body = await res.json() as { ok?: boolean; revisionId?: string; revisionNo?: number };
+      if (body.ok !== true || typeof body.revisionId !== "string" || !body.revisionId) throw new Error();
+      setSavedWork((prev) => (prev ? { ...prev, revisionId: body.revisionId as string } : prev));
+      setRestoreMsg(`已恢复到新修订 ${body.revisionNo}（历史正文未覆盖）。`);
+      await reloadRevisions(savedWork.workId);
+    } catch { setRestoreMsg("恢复失败，原修订未受影响。"); }
+  }
 
   async function ask(q: string) {
     const text = q.trim();
@@ -1849,6 +1944,84 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                   </div>
                 ))}
               </div>
+            )}
+          </div>
+          )}
+
+          {savedWork && (
+          <div className="studio__panel">
+            <h2>版本历史 · 正文读取、对比与恢复</h2>
+            {revisionError && <p className="studio__gap" role="alert">{revisionError}</p>}
+            {revisionList === null && !revisionError && (
+              <div className="studio__empty">正在读取版本历史…</div>
+            )}
+            {revisionList !== null && (
+              <>
+                <div className="studio__rev-list">
+                  {[...revisionList].reverse().map((r) => {
+                    const isCurrent = r.revisionId === savedWork.revisionId;
+                    return (
+                      <div className={`studio__rev${isCurrent ? " is-current" : ""}`} key={r.revisionId}>
+                        <div className="studio__rev-head">
+                          <span className="studio__rev-no">第 {r.revisionNo} 版{isCurrent ? " · 当前" : ""}</span>
+                          <span className="studio__rev-meta">{r.title} · {new Date(r.savedAt).toLocaleTimeString()}</span>
+                        </div>
+                        <div className="studio__rev-body">{r.bodyText || "（空正文）"}</div>
+                        {!isCurrent && (
+                          <div className="studio__rev-actions">
+                            <button type="button" className="studio__ghost-btn" onClick={() => setDiffBaseNo(r.revisionNo)}>对比当前</button>
+                            <button type="button" className="studio__ghost-btn" onClick={() => restoreRevision(r.revisionId)}>恢复到此版</button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {diffBaseNo !== null && revisionList.length >= 2 && (() => {
+                  const base = revisionList.find((r) => r.revisionNo === diffBaseNo);
+                  const cur = revisionList[revisionList.length - 1];
+                  if (!base || !cur) return null;
+                  const d = diffLines(base.bodyText, cur.bodyText);
+                  return (
+                    <div className="studio__panel studio__diff">
+                      <h3>版本对比 · 第 {base.revisionNo} 版 → 第 {cur.revisionNo} 版</h3>
+                      <div className="studio__diff-grid">
+                        <div className="studio__diff-col">
+                          <small>第 {base.revisionNo} 版（基线）</small>
+                          {d.removed.length === 0 ? <div className="studio__diff-none">（无删除行）</div> :
+                            d.removed.map((line, i) => <div className="studio__diff-del" key={i}>− {line}</div>)}
+                        </div>
+                        <div className="studio__diff-col">
+                          <small>第 {cur.revisionNo} 版（当前）</small>
+                          {d.added.length === 0 ? <div className="studio__diff-none">（无新增行）</div> :
+                            d.added.map((line, i) => <div className="studio__diff-add" key={i}>＋ {line}</div>)}
+                        </div>
+                      </div>
+                      <div className="studio__rev-actions">
+                        <button type="button" className="studio__ghost-btn" onClick={() => setDiffBaseNo(null)}>收起对比</button>
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                <div className="studio__panel studio__edit">
+                  <h3>编辑正文并保存新版本</h3>
+                  <textarea
+                    className="studio__edit-area"
+                    value={editBody}
+                    onChange={(e) => setEditBody(e.target.value)}
+                    rows={6}
+                    aria-label="作品正文"
+                  />
+                  <div className="studio__rev-actions">
+                    <button type="button" className="studio__ghost-btn" disabled={editBusy} onClick={saveNewRevision}>
+                      {editBusy ? "保存中…" : "保存新版本"}
+                    </button>
+                  </div>
+                </div>
+                {restoreMsg && <p className="studio__gap" role="status">{restoreMsg}</p>}
+              </>
             )}
           </div>
           )}

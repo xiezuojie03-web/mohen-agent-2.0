@@ -39,7 +39,9 @@ test("A-01 work-to-govern shows four queues, only independent review live", asyn
   await page.goto("/admin");
   await page.getByRole("button", { name: /待治理工作/ }).click();
   await expect(page.locator("h1")).toHaveText("待治理工作");
-  await expect(page.locator(".admin__panel")).toHaveCount(4);
+  // A-02 填充后「待治理工作」= 1 个统一治理任务投影 + 4 个队列面板。
+  await expect(page.locator(".admin__panel")).toHaveCount(5);
+  await expect(page.locator(".admin__panel h2", { hasText: "统一治理任务投影" })).toBeVisible();
   for (const label of ["Agent自动处理队列", "Owner待决策队列", "独立审核/专业Gate等待队列", "异常与风险处理队列"]) {
     await expect(page.locator(".admin__panel h2", { hasText: label })).toBeVisible();
   }
@@ -84,7 +86,7 @@ test("A-02 four queues expose real source tables, entry condition and honest sta
   await expect(page.locator(".admin__read-at").first()).toContainText("读取时间");
 
   await page.getByRole("button", { name: /待治理工作/ }).click();
-  await expect(page.locator(".admin__panel")).toHaveCount(4);
+  await expect(page.locator(".admin__panel")).toHaveCount(5);
   await expect(page.locator(".admin__queue-state")).toHaveCount(4);
 
   const agent = page.locator(".admin__panel").filter({ hasText: "Agent自动处理队列" });

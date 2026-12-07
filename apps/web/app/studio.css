@@ -996,6 +996,108 @@
   color: var(--mo-muted);
 }
 
+/* S-04：版本历史 / 正文对比 / 恢复 */
+.studio__rev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.studio__rev {
+  border: 1px solid var(--mo-line);
+  border-radius: 10px;
+  padding: 12px;
+}
+.studio__rev.is-current {
+  border-color: var(--mo-teal-600);
+  background: rgba(44, 102, 94, 0.04);
+}
+.studio__rev-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.studio__rev-no {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mo-teal-700);
+}
+.studio__rev-meta {
+  font-size: 11px;
+  color: var(--mo-muted);
+}
+.studio__rev-body {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mo-text);
+  white-space: pre-wrap;
+}
+.studio__rev-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.studio__diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.studio__diff-col {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.studio__diff-col small {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--mo-muted);
+  font-size: 11px;
+}
+.studio__diff-del,
+.studio__diff-add {
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  margin-bottom: 2px;
+}
+.studio__diff-del {
+  color: #8c3b30;
+  background: rgba(180, 74, 60, 0.08);
+}
+.studio__diff-add {
+  color: #2f6b52;
+  background: rgba(47, 125, 91, 0.08);
+}
+.studio__diff-none {
+  color: var(--mo-muted);
+  font-size: 12px;
+}
+.studio__edit {
+  margin-top: 12px;
+}
+.studio__edit h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mo-ink-900);
+  margin: 0 0 8px;
+}
+.studio__edit-area {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid var(--mo-line);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mo-text);
+  background: var(--mo-white);
+  resize: vertical;
+  font-family: inherit;
+}
+
 @media (max-width: 1100px) {
   .studio__step {
     min-width: 150px;

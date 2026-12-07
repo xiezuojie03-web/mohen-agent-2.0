@@ -81,6 +81,45 @@ type MigrationEvent = {
   at: string;
   reason: string;
 };
+// A-05/A-07/A-08（B3 §3.5/§11.6）：资产审核/质检/审计索引的只读 Demo 投影类型。
+type AssetReview = {
+  asset_id: string;
+  asset_revision: string;
+  decision: "APPROVED" | "RETURNED" | "ARCHIVED";
+  reviewed_by: string;
+  reason: string;
+  impact_summary: string;
+  archived: boolean;
+  decided_at: string;
+};
+type CheckRun = {
+  check_id: string;
+  object_ref: string;
+  revision_ref: string | null;
+  check_type: string;
+  status: "PASS" | "FAIL" | "BLOCKED";
+  evidence_ref: string | null;
+  ran_at: string;
+};
+type QualityReport = {
+  report_id: string;
+  object_ref: string;
+  revision_ref: string | null;
+  verdict: "PASS" | "FAIL" | "NEEDS_REVIEW";
+  findings: string[];
+  generated_at: string;
+};
+type AuditEvent = {
+  event_id: string;
+  actor: string;
+  action: string;
+  object_ref: string;
+  revision_ref: string | null;
+  before_state: string;
+  after_state: string;
+  reason: string;
+  at: string;
+};
 
 export default function AdminWorkbench({ summary, demo = false }: { summary: ProductionRelationSummary; demo?: boolean }) {
   // A11（B3 §11.6.7）：DEMO 只走本地治理 Fixture；无会话时绝不回落真实网络。
@@ -162,6 +201,11 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
   // A-02：统一治理任务投影 + 迁移事件（Demo 走 Fixture；Live 服务未授权，保持诚实 HOLD）。
   const [govTasks, setGovTasks] = useState<GovernanceTask[]>([]);
   const [govMigrations, setGovMigrations] = useState<MigrationEvent[]>([]);
+  // A-05/A-07/A-08：资产审核、质检与审计索引只读投影（Demo 走 Fixture）。
+  const [assetReviews, setAssetReviews] = useState<AssetReview[]>([]);
+  const [checkRuns, setCheckRuns] = useState<CheckRun[]>([]);
+  const [qualityReports, setQualityReports] = useState<QualityReport[]>([]);
+  const [auditEvents, setAuditEvents] = useState<AuditEvent[]>([]);
 
   // 操作反馈
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
@@ -178,6 +222,10 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
     setPublished(snapshot.published);
     setGovTasks(snapshot.governanceTasks ?? []);
     setGovMigrations(snapshot.migrationEvents ?? []);
+    setAssetReviews(snapshot.assetReviews ?? []);
+    setCheckRuns(snapshot.checkRuns ?? []);
+    setQualityReports(snapshot.qualityReports ?? []);
+    setAuditEvents(snapshot.auditEvents ?? []);
   }, [demoActive]);
 
   // A-02（B3 §11.6.3）：选中治理任务后展示对象身份、精确 Revision、权限依据与可执行动作。
@@ -1031,6 +1079,28 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                   </ul>
                 </div>
               ) : isOperator && <KnowledgeAssetInspector />}
+              {demo && (
+                <div className="admin__sub-panel">
+                  <h3>资产审核决定与影响评估（A-05 · 演示投影）</h3>
+                  {assetReviews.length === 0 ? (
+                    <div className="admin__empty">暂无资产审核决定（演示投影为空）。</div>
+                  ) : (
+                    <div className="admin__assets">
+                      {assetReviews.map((r) => (
+                        <div className="admin__asset" key={r.asset_id}>
+                          <div className="admin__asset-head">
+                            <span className="admin__asset-title">{r.asset_id}</span>
+                            <span className="admin__badge">{r.decision}{r.archived ? " · 已归档" : ""}</span>
+                          </div>
+                          <div className="admin__asset-meta">{r.asset_revision} · 由 {r.reviewed_by} 决定 · {r.decided_at}</div>
+                          <p className="admin__asset-text">理由：{r.reason}</p>
+                          <p className="admin__asset-text">影响：{r.impact_summary}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
               <h3>合格公开知识投影（只读）</h3>
               {summary.available ? (
                 <div className="admin__assets">
@@ -1137,6 +1207,39 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                 GovernanceTask、CheckRun/QualityReport、ImpactAssessment 与审计索引尚未接入（H-13 未关闭）。
                 在 H-13 关闭前不创建治理真源、不新增表/Route/RLS/权限；原始证据缺失时显示待补证而非 PASS。
               </div>
+              {demo && (
+                <div className="admin__sub-panel">
+                  <h3>CheckRun / QualityReport（A-07 · 演示投影）</h3>
+                  {checkRuns.length === 0 ? (
+                    <div className="admin__empty">暂无机器检查运行（演示投影为空）。</div>
+                  ) : (
+                    <div className="admin__assets">
+                      {checkRuns.map((c) => (
+                        <div className="admin__asset" key={c.check_id}>
+                          <div className="admin__asset-head">
+                            <span className="admin__asset-title">{c.check_type}</span>
+                            <span className="admin__badge">{c.status}</span>
+                          </div>
+                          <div className="admin__asset-meta">{c.object_ref}{c.revision_ref ? ` @ ${c.revision_ref}` : ""} · {c.ran_at}</div>
+                          <p className="admin__asset-text">证据：{c.evidence_ref ?? "待补证（非 PASS）"}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {qualityReports.map((q) => (
+                    <div className="admin__asset" key={q.report_id} style={{ marginTop: 8 }}>
+                      <div className="admin__asset-head">
+                        <span className="admin__asset-title">质量报告 · {q.object_ref}</span>
+                        <span className="admin__badge">{q.verdict}</span>
+                      </div>
+                      <div className="admin__asset-meta">{q.revision_ref ?? "（无修订）"} · {q.generated_at}</div>
+                      <ul className="admin__asset-text" style={{ paddingLeft: 18 }}>
+                        {q.findings.map((f, i) => <li key={i}>{f}</li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -1148,6 +1251,24 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                 统一审计索引尚未接入（H-13/HOLD）；分域审计保留在原业务真源，不复制 Receipt、不创建第二治理真源。
                 回滚只撤销聚合投影，不删除或覆盖原决策审计。
               </div>
+              {demo && (
+                <div className="admin__sub-panel">
+                  <h3>跨域审计事件索引（A-08 · 演示投影，append-only）</h3>
+                  {auditEvents.length === 0 ? (
+                    <div className="admin__empty">暂无审计事件（演示投影为空）。</div>
+                  ) : (
+                    <ol className="admin__audit-list">
+                      {auditEvents.map((e) => (
+                        <li key={e.event_id}>
+                          <span>{e.at} · {e.actor} · {e.action}</span>
+                          {e.object_ref}{e.revision_ref ? ` @ ${e.revision_ref}` : ""}：{e.before_state} → {e.after_state}
+                          <div className="admin__asset-meta">原因：{e.reason}</div>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </div>
+              )}
             </div>
           )}
 

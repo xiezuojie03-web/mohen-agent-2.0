@@ -285,6 +285,17 @@
   background: var(--mo-paper-100);
   border-radius: 8px;
 }
+.admin__sub-panel {
+  margin-top: 14px;
+  border-top: 1px dashed var(--mo-line);
+  padding-top: 14px;
+}
+.admin__sub-panel h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mo-ink-900);
+  margin: 0 0 10px;
+}
 
 /* 知识资产真实数据展示 */
 .admin__assets {
