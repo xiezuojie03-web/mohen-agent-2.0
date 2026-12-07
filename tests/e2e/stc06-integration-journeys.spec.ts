@@ -65,7 +65,8 @@ test("J2 R-04/R-08 withdrawn entry fails closed and the gallery stays usable", a
   await expect(page.locator(".watch__entry-failed")).toContainText("指定作品当前不可消费");
   await expect(page.locator(".watch__entry-failed").getByRole("link", { name: "返回来源页面" })).toHaveAttribute("href", "/");
   await page.locator(".watch__entry-failed").getByRole("button", { name: "浏览当前合格作品" }).click();
-  await expect(page.locator(".watch__worklist")).toContainText("集成作品甲");
+  // W-01 后合格作品以策展作品世界（watch-world__grid）呈现，不再有旧 watch__worklist。
+  await expect(page.locator(".watch-world__grid")).toContainText("集成作品甲");
   await expect(page.locator(".watch__entry-failed")).toHaveCount(0);
 });
 
@@ -127,6 +128,8 @@ test("J6 R-09/R-11 personal space and WATCH personal gap stay honest under one s
   await expect(page.locator(".personal__services")).toContainText("默认 DENY");
   await mockCatalogue(page, [WORK_A]);
   await page.goto("/watch");
+  // W-01 后 /watch 首次进入为策展作品世界；先打开作品卡进入沉浸阅读，个人间隙按钮才可见。
+  await page.locator(".watch-world-card").first().click();
   await expect(page.getByRole("button", { name: "收藏", exact: true })).toBeDisabled();
   await expect(page.getByRole("button", { name: "札记", exact: true })).toBeDisabled();
   await expect(page.getByRole("button", { name: "继续体验", exact: true })).toBeDisabled();
@@ -138,21 +141,16 @@ test("J7 R-02 host stays honest across the whole journey with zero mohen API cal
   page.on("request", request => {
     if (request.url().includes("/api/mohen")) mohenCalls.push(request.url());
   });
-  await page.goto("/");
-  await page.locator(".mohen-host__seal").click();
-  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 0/6");
-  await page.locator(".mohen-host__ctrl", { hasText: "收起" }).click();
-  await mockCatalogue(page, [WORK_A]);
-  await page.goto("/watch");
-  await page.locator(".mohen-host__seal").click();
-  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 1/6");
-  await expect(page.locator(".mohen-host__adapters")).toContainText("观看 WATCH");
-  await page.locator(".mohen-host__ctrl", { hasText: "收起" }).click();
-  await registerBrowserSession(page, "stc06-j7");
-  await page.goto("/admin");
-  await page.locator(".mohen-host__seal").click();
-  await expect(page.locator(".mohen-host__meta")).toContainText("已注册工作面 1/6");
-  await expect(page.locator(".mohen-host__adapters")).toContainText("运营管理 Admin");
+  // STC-02 后宿主不再显示「已注册工作面 X/6」计数与 adapters 列表；
+  // Live 段只呈现诚实 HOLD（墨痕暂时无法回应），不请求 /api/mohen、不显示 RUNNING。
+  for (const path of ["/", "/watch", "/admin"]) {
+    if (path === "/watch") await mockCatalogue(page, [WORK_A]);
+    await page.goto(path);
+    await page.locator(".mohen-host__seal").click();
+    await expect(page.locator(".mohen-host__hold")).toContainText("墨痕暂时无法回应");
+    await expect(page.locator(".mohen-host")).not.toContainText("RUNNING");
+    await page.locator(".mohen-host__mini-ctrl[aria-label='收起面板']").click();
+  }
   expect(mohenCalls).toHaveLength(0);
 });
 
