@@ -3255,3 +3255,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Preview 部署与读回（证据层 `DEPLOY_READBACK_VERIFIED`，内容级）：** 从 `main` HEAD `62c20114` 执行 `npx vercel@68.6.0 deploy --yes`（未 `--prod`）→ `https://mohen-agent-2-0-iomdxzm7f-napoles1.vercel.app`（target=preview、READY、Build 1m、Ready 2m）。该 Preview 开启 Deployment Protection（Vercel Authentication），匿名访问 302；以 `vercel curl` 旁路读回：`/` 含 `r4-curated`×4/`r4-nav-rail`/`r4-viewport`/`暂无通过资格`；`/studio?demo=1` 含 Studio/五阶段/U0/U1/U2/方案/演示；`/admin?demo=1` 含管理/工作区/队列/审核/资格/Gate/知识/资产/就绪。部署侧浏览器矩阵、物理真机与真实屏幕阅读器仍 NOT_RUN。
 - **提交与推送：** 代码/测试提交 `62c201145c737bd9932cdfc3d14766724d3bb378`（父 `488d7414`），已推送 `origin/main`；推送后回读 `origin/main` 推进至 `5e899cdf`（并发窗口 STC-05 授权记录提交，`62c20114` 为其父）。未新建分支/PR，未 promote 生产别名。
 - **边界：** 本回执不声明 Demo/Live 全旅程通过、不声明产品体验验收或 Owner 签收；`MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 历史基线不撤销；`MAB M1 isolated HTTP` 既有红灯未在本批修复；Live Runtime/DB/RLS/GRANT/Storage 与 H-12/H-13/H-18 继续 HOLD；S-02/S-04/A-03—A-09 及 STC-03 最终准出仍待后续内部批次。
+
+## 2026-12-07｜MAB-STC-05-EXECUTE-01｜STC-05（WATCH）首轮 W-01 Demo/UI 施工
+
+- **起始 main HEAD：** `5e899cdf`（`MAB-STC-05-AUTH-01` 授权记录提交）；施工期间并行窗口推进 `origin/main` 至 `34817991`（STC-03 S-10/A-11 文档记录，纯 docs、不触及 WATCH/demo-session）。
+- **本轮代码变更（未改数据库/Schema/RLS/GRANT/Storage/Runtime/API/部署）：**
+  - `apps/web/app/lib/mohen/demo/demo-session.ts`：`DemoSessionV1` 新增 `watchState` 命名空间（`Record<string, unknown> | null`，与 studioState/adminState 同构、向后兼容）。
+  - 新增 `apps/web/app/lib/watch/watch-demo-fixtures.ts`（`WatchDemoSnapshot` + 3 策展作品×每件 2 章，`demo:` 命名空间 + `DEMO_DISCLAIMER`）、`watch-demo-repository.ts`（只读/写 `DemoSessionV1.watchState`，零网络）、`watch-view-model.ts`（Demo/Live 作品纯投影）。
+  - 新增 `apps/web/app/watch/components/WatchWorld.tsx`（策展世界：导语＋主题筛选＋作品卡）＋`WatchWorkCard.tsx`（作品卡）＋`apps/web/app/watch/WatchDemoGallery.tsx`（Demo 编排：世界＋沉浸阅读）。
+  - `apps/web/app/watch/WatchGallery.tsx`：拆为 `WatchGallery`（Demo/Live 分支）＋`WatchLiveGallery`（Live）；首次进入改为策展作品世界（`selected===null`，不再自动打开阅读器）；`revalidate` 增 `isDemoMode()` 守卫（Demo 零 `/api/**`）；C-02/C-03 typed entry、目标端重验、失败关闭、C-06 Host adapter 保持不变。
+  - `apps/web/app/watch.css`：新增策展世界样式（继承 R4 明亮语言，不深色全页）。
+  - 规格更新：`tests/e2e/stc05-watch-gallery.spec.ts` 7 项（世界→阅读器、typed entry、失败关闭、安全锚点、C-06 宿主、Demo 世界）；移除已废弃 `C-02 HOME watch card` 旧断言（`ModeEntryCard` 组件已由 STC-02 弃用、无渲染点，C-02 HOME 源端仍归 STC-02）；新增 `tests/unit/stc05-watch-view-model.test.ts`（5 项）。
+- **测试与自检（本轮实际执行）：** `pnpm --filter @mohen/web typecheck` PASS；`pnpm --filter @mohen/web build` PASS（412s，`/watch` 10.4 kB）；`pnpm test:unit` **1009 过 / 2 败**——均为 `mab-m5-formal-chain-wiring` 本地隔离库依赖（长期登记、非本批回归）。
+- **真实浏览器验证（证据层 `LOCAL_BROWSER_VERIFIED`）：** 生产构建 `next start` 承载（127.0.0.1:3000），`npx playwright test --workers=1` 跑 `stc05-watch-gallery.spec.ts` **7/7 PASS**；再跑回归 `stc01-global-shell`（16 项）＋`stc04-personal-space`（6 项）**22/22 PASS**，无新增回归。
+- **提交与推送：** 代码/测试提交 `8a2fa23c`（父 `34817991`），已推送 `origin/main`；推送后回读本地 HEAD 与 `origin/main` 均为 `8a2fa23c`。未新建分支/PR，未 promote 生产别名，未部署 Preview。
+- **边界：** 未改数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel 配置，未部署；W-02/W-03（API-081 进度 + watch_sessions Schema/RLS/GRANT）、W-04 真实 Storage 撤权、C-02—C-05 跨面连接、W-05 个人行为服务（主体归 STC-04）继续 HOLD/依赖；部署浏览器矩阵、物理真机与真实屏幕阅读器仍 NOT_RUN；Demo 通过不写 Live 通过或 Owner 体验签收。

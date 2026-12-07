@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.69
+版本：V1.70
+
+本版更新（V1.70 / 2026-12-06，`MAB-STC-05-EXECUTE-01`）：STC-05首轮W-01 Demo/UI施工完成（提交`8a2fa23c`）——WATCH首次进入改为R4策展作品世界（策展导语＋主题筛选＋作品卡，不再自动打开阅读器）；新增`DemoSessionV1.watchState`命名空间、`watch-demo-fixtures`（3策展作品×每件2章）、`watch-demo-repository`、`watch-view-model`及`WatchWorld`/`WatchWorkCard`/`WatchDemoGallery`组件；Demo走DemoSession夹具、零`/api/**`，Live保留只读目录（`/api/works/published`＋PublishedPointer/WorkRevision）并以策展世界为首次进入。证据层`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋单测（stc05 E2E 7/7 PASS、unit 1009/2中2败为既有`mab-m5-formal-chain-wiring`本地隔离库依赖）；部署浏览器矩阵/物理真机/真实屏幕阅读器仍NOT_RUN。本版**不**解除W-02/W-03（API-081进度＋watch_sessions Schema/RLS/GRANT）、W-04真实Storage撤权、C-02—C-05跨面连接与H-03—H-05/H-12/H-13/H-18专业HOLD，**不**改变40项Mapping、批次顺序或既有FAIL历史基线。
 
 本版更新（V1.69 / 2026-12-06，`MAB-STC-05-AUTH-01`）：Owner正式授权启动STC-05（WATCH作品世界、正式消费与跨工作面连接），与STC-03、STC-04并行施工。本版在§7.2 STC-05下增补第13条授权与施工图状态：W-01策展作品世界Demo/UI与既有只读Live（仅消费/api/works/published与现有PublishedPointer/WorkRevision）达到直接施工深度；W-02/W-03（API-081进度与watch_sessions Schema/RLS/GRANT）、C-02—C-05跨面连接与W-05个人行为服务分别保持专业HOLD/依赖，不在对应端点就绪前施工。本版**不**解除Live Runtime/DB/RLS/GRANT/Storage与H-03—H-05/H-12/H-13/H-18等专业HOLD，**不**改变40项Mapping、批次顺序或既有FAIL历史基线；实际main写入仍受`TASK_EXECUTION_PROTOCOL`§5.1单main纪律约束。
 
