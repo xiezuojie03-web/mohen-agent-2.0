@@ -492,3 +492,12 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **共享文件冲突点：** STC-05 将触及共享文件 `apps/web/app/lib/mohen/demo/demo-session.ts`（新增 watchState 命名空间）与 `apps/web/app/lib/mohen/demo/demo-fixtures.ts`（新增 WATCH Fixture）；STC-03 已提交 demo-session.ts 的 studioState/adminState 改动（`62c20114`），STC-04 暂以独立键 `mohen:demo-personal:v1` 承载 personalState。开工前须 re-fetch 确认远端 HEAD，按文件边界切分，避免混入/覆盖 STC-03/STC-04 在途改动。
 - **本批边界：** 未改数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel 配置，未部署，未 promote 生产别名，未创建第二作品/发布真源。
 - **未撤销：** `MAB-STC-05-BLUEPRINT-01` 的 PASS_WITH_HOLDS 及 Live 专业 HOLD 边界；本授权不把任何 Live 数据面写为可施工。
+
+## 32. 2026-12-07｜STC-03/04/05 并行首轮后定向补齐（MAB-STC-03-04-05-FILL-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-03-04-05-FILL-01 | 在 STC-03/STC-04/STC-05 并行首轮施工后，定向补齐各阶段未完成 Demo 项与跨阶段完成项（仅 Demo/UI 层，Live HOLD 不动）。①跨阶段：STC-04 personalState 从独立键 `mohen:demo-personal:v1` 回迁到统一 `DemoSessionV1.personalState`；STC-05 C-05（WATCH↔Personal）Demo 接线（收藏/札记/继续体验→STC-04 `personalDemoRepository`，零 `/api/**`）。②各阶段：STC-03 S-02 补齐 U2「拒绝返回」持久化（`studioState.directionReturned`，刷新恢复）。证据层 typecheck PASS、生产构建 PASS、单测 1008 过/3 败（均为 `mab-m5-formal-chain-wiring` 本地隔离库依赖）。 | 起始 HEAD `6c7b4d7a`；`apps/web/app/lib/mohen/demo/demo-session.ts`、`apps/web/app/lib/personal/demo-personal-session.ts`/`demo-personal-repository.ts`、`apps/web/app/watch/WatchDemoGallery.tsx`、`apps/web/app/lib/mohen/demo/workface-demo-api.ts`、`apps/web/app/studio/StudioWorkbench.tsx`；progress.md `MAB-STC-03-04-05-FILL-01` 回执 | STC-03/STC-04/STC-05 后续内部批次与准出评估 |
+| 未完成/保持 HOLD | STC-03 仍剩 S-04（历史正文读取/diff/restore）、A-02（统一 GovernanceTask/primary_queue/迁移事件投影）、A-05（AssetReviewDecision）、A-06（Membership/Grant/Invite）、A-07（CheckRun/QualityReport）、A-08（AuditEvent 索引）；STC-05 仍剩 C-02（HOME→WATCH Demo 精确 handoff）、C-03（EXP↔WATCH，依赖 H-13）、C-04（Studio→Admin→WATCH，依赖 STC-03 发布链）；W-02/W-03/W-04、Live 个人数据、Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18 继续 HOLD。 | PLAN V1.71 §7.2；B3 §11.5.9/§11.6.11/§11.8.6/§11.9.1 | 后续 STC-03/04/05 内部批次与 STC-06 最终集成 |
+
+- **边界：** 本批次不声明 Demo/Live 全旅程通过、产品体验验收或 Owner 签收；`MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 历史基线不撤销；部署浏览器矩阵、物理真机与真实屏幕阅读器仍 NOT_RUN。

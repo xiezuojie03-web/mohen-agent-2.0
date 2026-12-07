@@ -3270,3 +3270,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **真实浏览器验证（证据层 `LOCAL_BROWSER_VERIFIED`）：** 生产构建 `next start` 承载（127.0.0.1:3000），`npx playwright test --workers=1` 跑 `stc05-watch-gallery.spec.ts` **7/7 PASS**；再跑回归 `stc01-global-shell`（16 项）＋`stc04-personal-space`（6 项）**22/22 PASS**，无新增回归。
 - **提交与推送：** 代码/测试提交 `8a2fa23c`（父 `34817991`），已推送 `origin/main`；推送后回读本地 HEAD 与 `origin/main` 均为 `8a2fa23c`。未新建分支/PR，未 promote 生产别名，未部署 Preview。
 - **边界：** 未改数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel 配置，未部署；W-02/W-03（API-081 进度 + watch_sessions Schema/RLS/GRANT）、W-04 真实 Storage 撤权、C-02—C-05 跨面连接、W-05 个人行为服务（主体归 STC-04）继续 HOLD/依赖；部署浏览器矩阵、物理真机与真实屏幕阅读器仍 NOT_RUN；Demo 通过不写 Live 通过或 Owner 体验签收。
+
+## 2026-12-07｜MAB-STC-03-04-05-FILL-01｜STC-03/04/05 并行首轮后定向补齐（各阶段未完成 + 跨阶段）
+
+- **起始 main HEAD：** `6c7b4d7a`（`MAB-STC-05-EXECUTE-01` 首轮 W-01 执行记录提交；`origin/main` 一致）。本轮为 STC-03（Studio/Admin）、STC-04（Personal Space）、STC-05（WATCH）并行首轮施工后的定向补齐批次：补齐各阶段剩余 Demo 项与跨阶段完成项，Live 专业 HOLD 不动。
+- **本轮代码变更（6 文件，未改数据库/Schema/RLS/GRANT/Storage/Runtime/API/部署）：**
+  - `apps/web/app/lib/mohen/demo/demo-session.ts`：`DemoSessionV1` 新增 `personalState` 命名空间（与 expState/studioState/adminState/watchState 同构、向后兼容），承接 STC-04 个人 Demo 子树。
+  - `apps/web/app/lib/personal/demo-personal-session.ts`：**personalState 回迁**——从独立键 `mohen:demo-personal:v1` 回迁到统一 `DemoSessionV1.personalState`（复用唯一 storage 键 `mohen:demo-session:v1`），公开 API 不变（`read/write/reset/subscribePersonalDemoState`）；退出 Demo 随统一 Session 一并清除。
+  - `apps/web/app/lib/personal/demo-personal-repository.ts`：新增 `addResume`（跨阶段 C-05 的「继续体验」需写 Personal Resume）。
+  - `apps/web/app/watch/WatchDemoGallery.tsx`：**C-05（WATCH↔Personal）Demo 接线**——收藏/札记/继续体验三按钮由 disabled 改为接入 STC-04 `personalDemoRepository`（`addSave`/`addNote`/`addResume`），只写统一 `DemoSessionV1.personalState`、零 `/api/**`、不写真实个人数据；附「演示 · 仅本 Session」回执与诚实说明。
+  - `apps/web/app/lib/mohen/demo/workface-demo-api.ts`：`DemoStudioState` 新增 `directionReturned` 字段，新增 `setDemoStudioDirectionReturned()` 持久化辅助（S-02）。
+  - `apps/web/app/studio/StudioWorkbench.tsx`：**S-02（U 门事件闭环与持久化）**——U2「取消比较/拒绝返回」持久化到 `studioState.directionReturned`，刷新后从 `readStudioDemoSnapshot()` 恢复 U 门状态；「采纳方案」同步清空该标记。
+- **测试与自检（本轮实际执行）：** `pnpm --filter @mohen/web typecheck` PASS；`pnpm --filter @mohen/web build` PASS（8m42s，`/watch` 8.5 kB、`/studio` 20.6 kB、`/personal` 7 kB）；`vitest run --config vitest.unit.config.ts` **1008 过 / 3 败**——3 项均为 `mab-m5-formal-chain-wiring` 本地隔离库依赖（该测试 `beforeAll` 在无 `127.0.0.1` 隔离库时抛 `REFUSE_NON_ISOLATED_DB`，长期登记、非本批回归；本轮改动全在 Demo 层、未触及 formal-publication-chain/publication）。
+- **定向检查结论（各阶段未完成 + 跨阶段）：**
+  - STC-03 Studio：S-02 已补（U2 拒绝返回持久化）；**剩余** S-04（历史正文读取/diff/restore、S-06 请求合同扩展）、S-05（13 类资产只读投影仍缺）。
+  - STC-03 Admin：**剩余** A-02（统一 GovernanceTask/primary_queue/迁移事件投影）、A-05（AssetReviewDecision/Archive/ImpactAssessment）、A-06（Membership/Grant/Invite，Live HOLD）、A-07（CheckRun/QualityReport）、A-08（跨域 AuditEvent 索引）；当前均已诚实 HOLD 呈现，未伪装已实现。
+  - STC-04：personalState 回迁已补；Live 个人数据（P-02/Schema/RLS/GRANT/API/Grant）继续 HOLD。
+  - STC-05：W-01 已落地；C-05（WATCH↔Personal）Demo 已补；**剩余** C-02（HOME→WATCH Demo 精确 handoff）、C-03（EXP↔WATCH Demo，依赖 H-13）、C-04（Studio→Admin→WATCH，依赖 STC-03 发布链/Live HOLD）；W-02/W-03/W-04 继续 HOLD。
+- **提交与推送：** 代码/测试提交见本回执推送后回读（单 main，未新建分支/PR，未 promote 生产别名，未部署 Preview）。
+- **边界：** 不声明 Demo/Live 全旅程通过、产品体验验收或 Owner 签收；`MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 历史基线不撤销；Live Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18、W-02/W-03/W-04、C-04、A-06 继续 HOLD；部署浏览器矩阵、物理真机与真实屏幕阅读器仍 NOT_RUN。

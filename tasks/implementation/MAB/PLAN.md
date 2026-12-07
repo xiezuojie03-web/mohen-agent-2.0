@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.70
+版本：V1.71
+
+本版更新（V1.71 / 2026-12-07，`MAB-STC-03-04-05-FILL-01`）：STC-03/04/05 并行首轮施工后的定向补齐批次。①跨阶段：STC-04 personalState 从独立键 `mohen:demo-personal:v1` 回迁到统一 `DemoSessionV1.personalState`（复用 `mohen:demo-session:v1`），STC-05 C-05（WATCH↔Personal）Demo 接线（收藏/札记/继续体验→STC-04 `personalDemoRepository`，零 `/api/**`）。②各阶段：STC-03 S-02 补齐 U2「拒绝返回」持久化（`studioState.directionReturned`，刷新恢复 U 门状态）。证据层 typecheck PASS、生产构建 PASS、单测 1008 过/3 败（均为 `mab-m5-formal-chain-wiring` 本地隔离库依赖，长期登记）。本版**不**解除 S-04/A-02/A-05/A-06/A-07/A-08、C-02/C-03/C-04、W-02/W-03/W-04 及 Live Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18 等专业 HOLD；不改变 40 项 Mapping、批次顺序或既有 FAIL 历史基线。
 
 本版更新（V1.70 / 2026-12-06，`MAB-STC-05-EXECUTE-01`）：STC-05首轮W-01 Demo/UI施工完成（提交`8a2fa23c`）——WATCH首次进入改为R4策展作品世界（策展导语＋主题筛选＋作品卡，不再自动打开阅读器）；新增`DemoSessionV1.watchState`命名空间、`watch-demo-fixtures`（3策展作品×每件2章）、`watch-demo-repository`、`watch-view-model`及`WatchWorld`/`WatchWorkCard`/`WatchDemoGallery`组件；Demo走DemoSession夹具、零`/api/**`，Live保留只读目录（`/api/works/published`＋PublishedPointer/WorkRevision）并以策展世界为首次进入。证据层`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋单测（stc05 E2E 7/7 PASS、unit 1009/2中2败为既有`mab-m5-formal-chain-wiring`本地隔离库依赖）；部署浏览器矩阵/物理真机/真实屏幕阅读器仍NOT_RUN。本版**不**解除W-02/W-03（API-081进度＋watch_sessions Schema/RLS/GRANT）、W-04真实Storage撤权、C-02—C-05跨面连接与H-03—H-05/H-12/H-13/H-18专业HOLD，**不**改变40项Mapping、批次顺序或既有FAIL历史基线。
 
