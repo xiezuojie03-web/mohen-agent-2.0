@@ -61,6 +61,26 @@ type PublishedWork = {
   revision_no?: string | number;
   published_at?: string;
 };
+// A-02（B3 §11.6.3）：统一治理任务投影（只读投影，不复制决定真源）。
+type GovernanceTask = {
+  task_id: string;
+  primary_queue: "agent" | "owner" | "independent" | "risk";
+  task_type: string;
+  source_ref: string;
+  source_revision_ref: string | null;
+  current_state: string;
+  state_version: number;
+  allowed_actions: string[];
+  created_at: string;
+  updated_at: string;
+};
+type MigrationEvent = {
+  task_id: string;
+  from_queue: string;
+  to_queue: string;
+  at: string;
+  reason: string;
+};
 
 export default function AdminWorkbench({ summary, demo = false }: { summary: ProductionRelationSummary; demo?: boolean }) {
   // A11（B3 §11.6.7）：DEMO 只走本地治理 Fixture；无会话时绝不回落真实网络。
@@ -139,6 +159,10 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
   const [publishedLoading, setPublishedLoading] = useState(false);
   const [unpublishing, setUnpublishing] = useState<string | null>(null);
 
+  // A-02：统一治理任务投影 + 迁移事件（Demo 走 Fixture；Live 服务未授权，保持诚实 HOLD）。
+  const [govTasks, setGovTasks] = useState<GovernanceTask[]>([]);
+  const [govMigrations, setGovMigrations] = useState<MigrationEvent[]>([]);
+
   // 操作反馈
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -152,6 +176,8 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
     setPending(snapshot.pending);
     setUsers(snapshot.users);
     setPublished(snapshot.published);
+    setGovTasks(snapshot.governanceTasks ?? []);
+    setGovMigrations(snapshot.migrationEvents ?? []);
   }, [demoActive]);
 
   // A-02（B3 §11.6.3）：选中治理任务后展示对象身份、精确 Revision、权限依据与可执行动作。
@@ -656,6 +682,37 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                 队列是跨工作区任务入口，不是第五种工作区；每条任务只有一个 primary_queue，聚合为只读投影并引用原始表主键与版本，不复制决定真源。
                 <span className="admin__read-at">读取时间：{queueReadAt ?? "—"}</span>
               </p>
+              {/* A-02：统一治理任务投影（Demo 走 Fixture；Live 未接入时如实声明） */}
+              <div className="admin__panel">
+                <h2>统一治理任务投影</h2>
+                {govTasks.length === 0 ? (
+                  <div className="admin__empty">
+                    {demoActive ? "治理任务投影尚未加载。" : "统一 GovernanceTask 投影服务尚未接入（H-13/HOLD），未以静态卡片冒充 Live。"}
+                  </div>
+                ) : (
+                  <ul className="admin__gov-tasks">
+                    {govTasks.map((t) => (
+                      <li className="admin__gov-task" key={t.task_id}>
+                        <span className={`admin__badge admin__queue-state admin__queue-state--${t.primary_queue}`}>{t.primary_queue}</span>
+                        <strong>{t.task_type}</strong>
+                        <span className="admin__asset-meta">{t.source_ref} · {t.source_revision_ref ?? "无修订"}</span>
+                        <span className="admin__asset-meta">状态 {t.current_state} · 版本 {t.state_version}</span>
+                        <span className="admin__asset-meta">可执行：{t.allowed_actions.join(" / ")}</span>
+                        {govMigrations.filter((m) => m.task_id === t.task_id).length > 0 && (
+                          <ol className="admin__migration-list">
+                            {govMigrations.filter((m) => m.task_id === t.task_id).map((m, i) => (
+                              <li key={i}>{m.at}：{m.from_queue} → {m.to_queue}（{m.reason}）</li>
+                            ))}
+                          </ol>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <p className="admin__asset-meta">
+                  统一投影为只读视图，引用原始表主键与版本；队列迁移必须有事件，源对象状态与原始审计不被投影覆盖。
+                </p>
+              </div>
               {GOVERNANCE_QUEUES.map((q) => (
                 <div className="admin__panel" key={q.key}>
                   <div className="admin__queue-head">

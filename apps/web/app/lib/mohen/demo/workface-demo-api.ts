@@ -197,6 +197,21 @@ interface DemoAdminState {
   pending: Array<{ work_id: string; revision_id: string; title: string; revision_no: string; content: string; created_at: string }>;
   users: Array<{ user_id: string; email: string; username: string; roles: string[]; status: string; created_at: string }>;
   published: Array<{ work_id: string; revision_id: string; title: string; revision_no?: string | number; published_at?: string }>;
+  /** A-02：统一治理任务投影（四队列只读投影，引用原始表主键/版本，不复制决定真源）。 */
+  governanceTasks: Array<{
+    task_id: string;
+    primary_queue: "agent" | "owner" | "independent" | "risk";
+    task_type: string;
+    source_ref: string;
+    source_revision_ref: string | null;
+    current_state: string;
+    state_version: number;
+    allowed_actions: string[];
+    created_at: string;
+    updated_at: string;
+  }>;
+  /** A-02：队列迁移事件（每条任务最多一个 primary_queue，迁移必须有事件记录）。 */
+  migrationEvents: Array<{ task_id: string; from_queue: string; to_queue: string; at: string; reason: string }>;
 }
 
 function initialAdminState(): DemoAdminState {
@@ -220,6 +235,48 @@ function initialAdminState(): DemoAdminState {
     ],
     published: [
       { work_id: "demo:work/published-jinze", revision_id: "demo:revision/1", title: "演示作品 · 已发布金泽", revision_no: "1", published_at: "演示时间" },
+    ],
+    governanceTasks: [
+      {
+        task_id: "demo:task/gov-bridge-review",
+        primary_queue: "independent",
+        task_type: "work_review",
+        source_ref: "demo:work/jinze-bridges",
+        source_revision_ref: "demo:revision/2",
+        current_state: "pending_reviewer_decision",
+        state_version: 2,
+        allowed_actions: ["approve", "reject", "request_changes"],
+        created_at: "演示时间",
+        updated_at: "演示时间",
+      },
+      {
+        task_id: "demo:task/gov-bridge-owner",
+        primary_queue: "owner",
+        task_type: "owner_release_confirmation",
+        source_ref: "demo:work/approved-town",
+        source_revision_ref: "demo:revision/3",
+        current_state: "awaiting_owner_decision",
+        state_version: 3,
+        allowed_actions: ["confirm_release", "return"],
+        created_at: "演示时间",
+        updated_at: "演示时间",
+      },
+      {
+        task_id: "demo:task/gov-asset-risk",
+        primary_queue: "risk",
+        task_type: "rights_invalidation",
+        source_ref: "demo:work/water-temple",
+        source_revision_ref: "demo:revision/4",
+        current_state: "blocked_review_required",
+        state_version: 4,
+        allowed_actions: ["block", "recheck"],
+        created_at: "演示时间",
+        updated_at: "演示时间",
+      },
+    ],
+    migrationEvents: [
+      { task_id: "demo:task/gov-bridge-review", from_queue: "agent", to_queue: "independent", at: "演示时间", reason: "机器预检完成，转独立签核" },
+      { task_id: "demo:task/gov-bridge-review", from_queue: "independent", to_queue: "independent", at: "演示时间", reason: "当前仍待 Reviewer 决定" },
     ],
   };
 }
@@ -450,6 +507,8 @@ async function adminDemoResponse(path: string, init?: RequestInit): Promise<Resp
     return jsonResponse({ ok: true, users: state.users });
   if (path === "/api/admin/publications" && method === "GET")
     return jsonResponse({ ok: true, publications: state.published });
+  if (path === "/api/admin/governance/tasks" && method === "GET")
+    return jsonResponse({ ok: true, tasks: state.governanceTasks, migration_events: state.migrationEvents });
 
   const decisionMatch = path === "/api/governance/gates/decisions" && method === "POST";
   if (decisionMatch) {

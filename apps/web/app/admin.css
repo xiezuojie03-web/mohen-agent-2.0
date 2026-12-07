@@ -631,6 +631,36 @@
   color: var(--mo-ink-700);
   font-variant-numeric: tabular-nums;
 }
+.admin__gov-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin__gov-task {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--mo-line);
+  border-radius: 10px;
+  background: var(--mo-white);
+}
+.admin__gov-task strong {
+  font-size: 13px;
+  color: var(--mo-ink-900);
+}
+.admin__migration-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+  color: var(--mo-muted);
+}
 @media (max-width: 767px) {
   .admin__queue-meta > div,
   .admin__task-grid > div {
