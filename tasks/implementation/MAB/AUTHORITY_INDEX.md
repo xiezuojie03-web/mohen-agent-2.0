@@ -480,3 +480,14 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **共享文件冲突点：** 当前工作树存在未提交的 STC-03 相关改动（`apps/web/app/lib/mohen/host-context.tsx`、`apps/web/app/lib/mohen/demo/demo-session.ts`、`apps/web/lib/read-model-bridge.ts` 及 admin/studio 文件）。STC-04 施工将同样触及 Host adapter 与 Demo Repository；开工前须与 STC-03 窗口完成受控交接或按文件边界切分，避免混入/覆盖。
 - **本批边界：** 未改数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel 配置，未部署，未 promote 生产别名，未创建第二 Personal/Identity 真源。
 - **未撤销：** `MAB-STC-04-BLUEPRINT-01` 的 PASS_WITH_HOLDS 及 Live 专业 HOLD 边界；本授权不把任何 Live 数据面写为可施工。
+
+## 31. 2026-12-06｜STC-05（WATCH）批次正式启动授权（MAB-STC-05-AUTH-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-STC-05-AUTH-01 | Owner 2026-12-06 正式下达 STC-05 启动指令（「我在此正式授权启动STC-05，与stc-03和STC-04并行施工」；Owner 另行澄清仅授权 STC-05、不涉及 STC-04）。据此 STC-05（WATCH作品世界、正式消费与跨工作面连接）由 NOT_STARTED 转为已授权启动，按 PLAN §7.2 STC-05 与 B3 §11.8.1—§11.8.8、§11.9.1—§11.9.2 执行，主责 Mapping W-01—W-04、C-02—C-05，与 STC-03、STC-04 并行施工。授权范围仅 Demo/UI 与既有只读 Live 能力；**不**解除 W-02/W-03（API-081进度 + watch_sessions Schema/RLS/GRANT）、W-04 真实 Storage 撤权、H-03—H-05/H-12/H-13/H-18 等专业 HOLD；C-02/C-03/C-04/C-05 分别依赖 STC-02 HOME、STC-02 EXP＋H-13、STC-03 发布链、STC-04 W-05 端点就绪，未就绪前保持 HOLD/依赖；**不**改变 40 项 Mapping、批次顺序与专业授权门。W-05 个人行为服务主体归 STC-04，STC-05 仅负责 WATCH 端 Adapter/C-05 调用与验证。 | Owner 2026-12-06 当前对话指令；PLAN V1.69 §7.2 STC-05；B3 §11.8.1—§11.8.8/§11.9.1—§11.9.2；CURRENT.md §1/§5；`MAB-STC-05-BLUEPRINT-01`；`MAB-OWNER-SIMPLIFY-01` | STC-05 Demo/UI 代码施工、批次验收与后续准出评估 |
+
+- **并行施工口径：** 本授权在 PLAN §7.2「STC-01 通过后 STC-02/03/04 按自身 Mapping、授权、共享写入冲突条件推进、不整批串行；STC-05 可施工 WATCH 自身能力，C-02—C-05 按源端/目标端就绪连接」框架内，允许 STC-05 与 STC-03（Studio/Admin）、STC-04（Personal Space）并行推进。实际 main 写入仍受 `TASK_EXECUTION_PROTOCOL` §5.1 单 main 纪律约束：同一执行方分批次提交，不同窗口并发写 main 须先受控交接（核远端 HEAD、未提交/未推送成果、共享文件冲突），不得并发覆盖。
+- **共享文件冲突点：** STC-05 将触及共享文件 `apps/web/app/lib/mohen/demo/demo-session.ts`（新增 watchState 命名空间）与 `apps/web/app/lib/mohen/demo/demo-fixtures.ts`（新增 WATCH Fixture）；STC-03 已提交 demo-session.ts 的 studioState/adminState 改动（`62c20114`），STC-04 暂以独立键 `mohen:demo-personal:v1` 承载 personalState。开工前须 re-fetch 确认远端 HEAD，按文件边界切分，避免混入/覆盖 STC-03/STC-04 在途改动。
+- **本批边界：** 未改数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel 配置，未部署，未 promote 生产别名，未创建第二作品/发布真源。
+- **未撤销：** `MAB-STC-05-BLUEPRINT-01` 的 PASS_WITH_HOLDS 及 Live 专业 HOLD 边界；本授权不把任何 Live 数据面写为可施工。

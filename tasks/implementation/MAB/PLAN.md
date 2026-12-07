@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.68
+版本：V1.69
+
+本版更新（V1.69 / 2026-12-06，`MAB-STC-05-AUTH-01`）：Owner正式授权启动STC-05（WATCH作品世界、正式消费与跨工作面连接），与STC-03、STC-04并行施工。本版在§7.2 STC-05下增补第13条授权与施工图状态：W-01策展作品世界Demo/UI与既有只读Live（仅消费/api/works/published与现有PublishedPointer/WorkRevision）达到直接施工深度；W-02/W-03（API-081进度与watch_sessions Schema/RLS/GRANT）、C-02—C-05跨面连接与W-05个人行为服务分别保持专业HOLD/依赖，不在对应端点就绪前施工。本版**不**解除Live Runtime/DB/RLS/GRANT/Storage与H-03—H-05/H-12/H-13/H-18等专业HOLD，**不**改变40项Mapping、批次顺序或既有FAIL历史基线；实际main写入仍受`TASK_EXECUTION_PROTOCOL`§5.1单main纪律约束。
 
 本版更新（V1.68 / 2026-12-06，`MAB-STC-04-EXECUTE-01`）：STC-04首轮Demo/UI施工完成（提交`211e7a2c`）——Personal Space五区R4布局（桌面左侧Rail+主舞台、移动顶部标签）、Demo/Live分流（Demo读DemoActor、Live仅以`/api/auth/me`展示账户身份、Demo模式`isDemoMode()`守卫不请求）、兴趣候选确认/拒绝/隐藏、Resume模拟恢复、Journey状态生命周期、收藏/札记/Grant撤回Demo交互、诚实Live HOLD。证据层`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋单测（stc04 E2E 6/6 PASS、unit 1004/2中2败为既有`mab-m5-formal-chain-wiring`本地隔离库依赖）；部署浏览器矩阵/物理真机/真实屏幕阅读器仍NOT_RUN。`personalState`先以STC-04独立键`mohen:demo-personal:v1`承载，待STC-03在途`demo-session.ts`改动落盘后回迁`DemoSessionV1.personalState`。本版**不**解除Live个人数据（P-02/Schema/RLS/GRANT/API/Grant）HOLD、**不**授权STC-05、**不**改变40项Mapping、批次顺序或既有FAIL历史基线。
 
@@ -831,7 +833,8 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 10. **准出条件：** WATCH自身能力和本轮获准的C-02—C-05连接分别通过；未满足端点的连接保留HOLD/DEFER，不得冒充PASS。
 
 11. **责任边界：** W-05个人行为服务由STC-04建设和验收；STC-05只负责WATCH端Adapter/C-05调用与验证。C-06通用Host底座由STC-01负责，STC-05只接入WATCH Adapter。跨工作面最终集成、R-01—R-13全量回归和Owner签收由STC-06负责。
-12. **本轮施工图状态：** STC-05施工图PASS_WITH_HOLDS；生产代码NOT_STARTED；产品体验验收NOT_STARTED。本轮授权仅为施工图核查/补充/审查，不产生代码施工授权。
+12. **本轮施工图状态：** STC-05施工图PASS_WITH_HOLDS；生产代码NOT_STARTED；产品体验验收NOT_STARTED。施工图准出不等于代码开工或产品体验验收。
+13. **本轮授权与施工图状态（`MAB-STC-05-AUTH-01`，2026-12-06）：** Owner正式授权启动STC-05，与STC-03、STC-04并行施工。W-01策展作品世界Demo/UI与既有只读Live（仅消费/api/works/published与现有PublishedPointer/WorkRevision）达到直接施工深度；W-02/W-03（API-081进度、watch_sessions Schema/RLS/GRANT）在H-03/H-04/H-05与DB/Security授权解除前保持HOLD；W-04媒资沿用服务端代理、云端Storage撤权未验证保持NOT_VERIFIED/HOLD；W-05个人行为服务由STC-04负责，C-05归本批次、待STC-04交付后接线；C-02/C-03/C-04分别依赖STC-02 HOME、STC-02 EXP＋H-13、STC-03发布链就绪。实际main写入仍受`TASK_EXECUTION_PROTOCOL`§5.1单main纪律约束，不同窗口并发写main须先受控交接。
 
 #### STC-06｜全平台集成、回归、最终验收与Owner签收
 

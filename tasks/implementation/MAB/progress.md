@@ -3226,3 +3226,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **验证：** `pnpm --filter @mohen/web typecheck` PASS；`pnpm --filter @mohen/web build` PASS（`/personal` 10.5 kB）；`pnpm test:unit` 1004 过 / 2 败（均为 `mab-m5-formal-chain-wiring` 本地隔离库数据依赖，长期登记、非本批回归）；`npx playwright test tests/e2e/stc04-personal-space.spec.ts` 6/6 PASS（5 LIVE + 1 Demo）。
 - **提交与推送：** 代码/测试提交 `211e7a2c`（父 `3b9ee58e`），已推送 `origin/main`；本地 HEAD 与 `origin/main` 均为 `211e7a2c`。未新建分支/PR，未 promote 生产别名。
 - **边界：** 未改数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel 配置，未部署，未创建第二 Personal/Identity 真源；P-02 Principal/Account、identity/personal Schema、RLS/GRANT、Personal API、Grant 到期/撤销/审计及 Live 个人数据继续 HOLD；C-05 归 STC-05 未施工。部署浏览器矩阵、物理真机与真实屏幕阅读器仍 NOT_RUN；Demo 通过不写 Live 通过或 Owner 体验签收。
+
+## 2026-12-06｜MAB-STC-05-AUTH-01｜STC-05（WATCH）批次正式启动授权
+
+- **Owner 指令：** 「我在此正式授权启动STC-05，与stc-03和STC-04并行施工。」→ 登记 `MAB-STC-05-AUTH-01`（Owner 另行澄清：仅授权 STC-05、不涉及 STC-04）。
+- **起始 main HEAD：** `62c20114`（与 `origin/main` 一致，无 ahead/behind；工作树无未提交跟踪改动）。
+- **授权范围：** PLAN §7.2 STC-05 + B3 §11.8.1—§11.8.8、§11.9.1—§11.9.2；主责 Mapping W-01（策展作品世界/沉浸消费）、W-02（观看进度 API-081，专业 HOLD）、W-03（watch_sessions Schema/RLS/GRANT，专业 HOLD）、W-04（媒资代理，Storage 撤权未验证）、C-02—C-05（跨面连接）。仅授权 Demo/UI 与既有只读 Live 能力。
+- **并行口径：** 与 STC-03、STC-04 并行施工；实际 main 写入受 `TASK_EXECUTION_PROTOCOL` §5.1 单 main 纪律约束，不同窗口并发写 main 须先受控交接。
+- **共享文件冲突点：** 将触及 `apps/web/app/lib/mohen/demo/demo-session.ts`（新增 watchState）与 `demo-fixtures.ts`（新增 WATCH Fixture）；STC-03 已提交 demo-session.ts 的 studioState/adminState（`62c20114`），STC-04 暂以独立键 `mohen:demo-personal:v1` 承载 personalState。开工前须 re-fetch 确认远端 HEAD。
+- **不解除/不授权：** W-02/W-03（API-081 进度 + watch_sessions Schema/RLS/GRANT）、W-04 真实 Storage 撤权、H-03—H-05/H-12/H-13/H-18 专业 HOLD；C-02/C-03/C-04/C-05 分别依赖 STC-02 HOME、STC-02 EXP＋H-13、STC-03 发布链、STC-04 W-05 就绪；W-05 个人行为服务主体归 STC-04。
+- **本轮文档变更：** AUTHORITY_INDEX §31；PLAN V1.69 §7.2 STC-05 第13条；CURRENT §1/状态表/§5；本回执。
+- **未执行：** 未改生产代码/数据库/Schema/RLS/GRANT/Storage/Runtime/Vercel/部署，未 promote 生产别名。
