@@ -1,28 +1,14 @@
-// STC-04 Personal Demo 状态承载（独立 sessionStorage 键，仅客户端）。
-// 协调说明：B3 §11.7.1 要求 personalState 归入唯一 DemoSessionV1（键 mohen:demo-session:v1）。
-// 因 STC-03 的 demo-session.ts 存在在途未提交改动（studioState/adminState，见 AUTHORITY_INDEX §30 共享文件冲突点），
-// 本轮为不与 STC-03 并发写同一文件，先以独立键 mohen:demo-personal:v1 承载个人子树；
-// 待 STC-03 落盘后回迁为 DemoSessionV1.personalState 并复用同一 storage 键。
+// STC-04 Personal Demo 状态承载（回迁到统一 DemoSessionV1.personalState，B3 §11.7.1）。
+// 历史：首轮为避免与 STC-03 并发写同一文件，曾以独立键 mohen:demo-personal:v1 承载个人子树；
+// STC-03 的 demo-session.ts（studioState/adminState）已落盘，本文件回迁为 DemoSessionV1.personalState，
+// 复用唯一 storage 键 mohen:demo-session:v1，不再使用独立键。
 // 语义与 demo-session.ts 一致：仅 sessionStorage；不可用时仅内存存活；不写 localStorage/API/Storage。
-import { isDemoMode, subscribeDemoSession } from "../mohen/demo/demo-session";
+import { isDemoMode, readDemoSession, updateDemoSession } from "../mohen/demo/demo-session";
 import {
   createInitialPersonalDemoSnapshot,
   PERSONAL_DEMO_SCHEMA_VERSION,
   type PersonalDemoSnapshot,
 } from "./demo-personal-fixtures";
-
-export const PERSONAL_DEMO_STORAGE_KEY = "mohen:demo-personal:v1";
-
-type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem"> | null;
-
-function resolveStorage(): StorageLike {
-  if (typeof window === "undefined") return null;
-  try {
-    return window.sessionStorage;
-  } catch {
-    return null;
-  }
-}
 
 function normalize(value: unknown): PersonalDemoSnapshot {
   const fallback = createInitialPersonalDemoSnapshot();
@@ -44,37 +30,23 @@ function normalize(value: unknown): PersonalDemoSnapshot {
 /** 读取个人 Demo 子树；非 Demo 模式（统一 DemoSession 不存在）一律返回 null。 */
 export function readPersonalDemoState(): PersonalDemoSnapshot | null {
   if (!isDemoMode()) return null;
-  const storage = resolveStorage();
-  if (!storage) return null;
-  try {
-    const raw = storage.getItem(PERSONAL_DEMO_STORAGE_KEY);
-    if (!raw) return createInitialPersonalDemoSnapshot();
-    return normalize(JSON.parse(raw));
-  } catch {
-    return createInitialPersonalDemoSnapshot();
-  }
+  const session = readDemoSession();
+  if (!session) return null;
+  return normalize(session.personalState);
 }
 
 export function writePersonalDemoState(next: PersonalDemoSnapshot): void {
-  const storage = resolveStorage();
-  if (!storage) return;
-  try {
-    storage.setItem(PERSONAL_DEMO_STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    // 存储不可用（隐私模式等）时仅内存存活。
-  }
+  if (!isDemoMode()) return;
+  updateDemoSession((session) => ({
+    ...session,
+    personalState: next as unknown as Record<string, unknown>,
+  }));
   for (const listener of [...listeners]) listener();
 }
 
 export function resetPersonalDemoState(): void {
-  const storage = resolveStorage();
-  if (storage) {
-    try {
-      storage.removeItem(PERSONAL_DEMO_STORAGE_KEY);
-    } catch {
-      // 移除失败时不伪造成功。
-    }
-  }
+  if (!isDemoMode()) return;
+  updateDemoSession((session) => ({ ...session, personalState: null }));
   for (const listener of [...listeners]) listener();
 }
 
@@ -87,8 +59,3 @@ export function subscribePersonalDemoState(listener: Listener): () => void {
     listeners.delete(listener);
   };
 }
-
-// 退出 Demo（统一 DemoSession 被清除）时同步清掉个人子树，保持「退出Demo清除Session」语义。
-subscribeDemoSession(() => {
-  if (!isDemoMode()) resetPersonalDemoState();
-});

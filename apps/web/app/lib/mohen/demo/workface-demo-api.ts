@@ -57,6 +57,8 @@ interface DemoStudioState {
   activePlanId: string | null;
   selectedPlan: "A" | "B" | null;
   activeWorkId: string | null;
+  /** S-02：U2 认识方向被用户拒绝返回（取消比较）的持久标记，供刷新恢复 U 门状态。 */
+  directionReturned: boolean;
 }
 
 const DEMO_STUDIO_MATERIALS = [
@@ -131,6 +133,7 @@ function initialStudioState(): DemoStudioState {
     activePlanId: null,
     selectedPlan: null,
     activeWorkId: null,
+    directionReturned: false,
   };
 }
 
@@ -512,6 +515,20 @@ export async function demoFetch(input: RequestInfo | URL, init?: RequestInit, fo
 export function readStudioDemoSnapshot(): DemoStudioState | null {
   const raw = readDemoSession()?.studioState;
   return raw && asRecord(raw).version === STUDIO_STATE_VERSION ? raw as unknown as DemoStudioState : null;
+}
+
+/** S-02：持久化 U2「取消比较/拒绝返回」标记到 Studio Demo 子树，供刷新恢复 U 门状态。 */
+export function setDemoStudioDirectionReturned(value: boolean): void {
+  if (!isDemoMode()) return;
+  updateDemoSession((session) => {
+    const current = asRecord(session.studioState).version === STUDIO_STATE_VERSION
+      ? (session.studioState as unknown as DemoStudioState)
+      : initialStudioState();
+    return {
+      ...session,
+      studioState: { ...current, directionReturned: value } as unknown as JsonRecord,
+    };
+  });
 }
 
 export function readAdminDemoSnapshot(): DemoAdminState | null {

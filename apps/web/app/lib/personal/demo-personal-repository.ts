@@ -9,6 +9,7 @@ import type {
   PersonalJourneyRecord,
   PersonalJourneyStatus,
   PersonalNoteRecord,
+  PersonalResumeRecord,
   PersonalSaveRecord,
 } from "./demo-personal-fixtures";
 
@@ -42,6 +43,9 @@ export const personalDemoRepository = {
   },
   addSave(record: PersonalSaveRecord) {
     return mutate((s) => ({ ...s, saves: [record, ...s.saves] }));
+  },
+  addResume(record: PersonalResumeRecord) {
+    return mutate((s) => ({ ...s, resumes: [record, ...s.resumes] }));
   },
   removeSave(id: string) {
     return mutate((s) => ({ ...s, saves: s.saves.filter((x) => x.id !== id) }));

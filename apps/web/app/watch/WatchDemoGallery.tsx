@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { subscribeDemoSession } from "../lib/mohen/demo/demo-session";
+import { personalDemoRepository } from "../lib/personal/demo-personal-repository";
+import type { TypedRefV1 } from "../lib/mohen/types";
 import {
   createInitialWatchDemoSnapshot,
   WATCH_DEMO_DISCLAIMER,
@@ -14,6 +16,7 @@ import WatchWorld from "./components/WatchWorld";
 
 export default function WatchDemoGallery() {
   const [, force] = useState(0);
+  const [personalFeedback, setPersonalFeedback] = useState<string | null>(null);
   const refresh = useCallback(() => force((n) => n + 1), []);
   useEffect(() => subscribeDemoSession(refresh), [refresh]);
 
@@ -23,6 +26,58 @@ export default function WatchDemoGallery() {
   ) ?? null;
   const chapterIndex = Math.min(Math.max(0, state.chapter), (openWork?.chapters.length ?? 1) - 1);
   const chapter = openWork?.chapters[chapterIndex] ?? null;
+
+  // C-05（WATCH↔Personal Demo）：收藏/札记/继续体验只调用 STC-04 个人 Demo Repository，
+  // 全部写统一 DemoSessionV1.personalState，不写真实个人数据，不调用 /api/**。
+  const currentWorkRef: TypedRefV1 | null = openWork
+    ? {
+        dataMode: "DEMO",
+        type: "work_revision",
+        id: `demo:work-revision/${openWork.workId.replace(/^demo:work\//, "")}`,
+        revision: openWork.revision,
+        sourceSurface: "watch",
+      }
+    : null;
+
+  const onSave = useCallback(() => {
+    if (!openWork || !chapter || !currentWorkRef) return;
+    personalDemoRepository.addSave({
+      id: `demo:save/${openWork.workId}-${chapterIndex}`,
+      label: `${openWork.title}（${openWork.revisionLabel}）`,
+      objectRef: currentWorkRef,
+      revision: openWork.revision,
+      savedAt: new Date().toISOString(),
+    });
+    setPersonalFeedback("已加入演示收藏（仅本 Session，不写真实数据）");
+  }, [openWork, chapter, chapterIndex, currentWorkRef]);
+
+  const onNote = useCallback(() => {
+    if (!openWork || !chapter || !currentWorkRef) return;
+    personalDemoRepository.addNote({
+      id: `demo:note/${openWork.workId}-${chapterIndex}`,
+      body: `关于「${chapter.title}」的一条演示札记：${chapter.narration.slice(0, 32)}…`,
+      objectRef: currentWorkRef,
+      revision: openWork.revision,
+      createdAt: new Date().toISOString(),
+    });
+    setPersonalFeedback("已写入演示札记（仅本 Session，不写真实数据）");
+  }, [openWork, chapter, chapterIndex, currentWorkRef]);
+
+  const onResume = useCallback(() => {
+    if (!openWork || !chapter || !currentWorkRef) return;
+    personalDemoRepository.addResume({
+      id: `demo:resume/${openWork.workId}-${chapterIndex}`,
+      target: "WATCH",
+      sourceRef: currentWorkRef,
+      revision: openWork.revision,
+      checkpoint: chapter.title,
+      focus: chapter.title,
+      nextStep: "继续观看下一章",
+      returnAnchor: "/watch",
+      updatedAt: new Date().toISOString(),
+    });
+    setPersonalFeedback("已加入演示继续体验（仅本 Session，不写真实数据）");
+  }, [openWork, chapter, chapterIndex, currentWorkRef]);
 
   if (!openWork || !chapter) {
     const works = WATCH_DEMO_WORKS.map(toDemoWorkViewModel);
@@ -131,13 +186,15 @@ export default function WatchDemoGallery() {
             )}
           </div>
           <div className="watch__personal" aria-label="个人收藏与继续">
-            <button type="button" className="watch__ctrl" disabled aria-describedby="watch-personal-gap">收藏</button>
-            <button type="button" className="watch__ctrl" disabled aria-describedby="watch-personal-gap">札记</button>
-            <button type="button" className="watch__ctrl" disabled aria-describedby="watch-personal-gap">继续体验</button>
+            <button type="button" className="watch__ctrl" onClick={onSave} aria-describedby="watch-personal-gap">收藏</button>
+            <button type="button" className="watch__ctrl" onClick={onNote} aria-describedby="watch-personal-gap">札记</button>
+            <button type="button" className="watch__ctrl" onClick={onResume} aria-describedby="watch-personal-gap">继续体验</button>
           </div>
           <p id="watch-personal-gap" className="watch__info">
-            收藏、札记与继续体验尚未接入（C-05 DEFER：个人数据服务由 STC-04 负责）。观看与停留不会自动形成兴趣或收藏。
+            收藏、札记与继续体验在演示模式下接入 STC-04 个人 Demo 服务（写入统一 DemoSession，可到「个人空间」查看）。
+            演示个人动作不写真实个人数据；观看与停留不会自动形成兴趣或收藏。
           </p>
+          {personalFeedback ? <p className="watch__info" role="status">{personalFeedback}</p> : null}
           <div className="watch__info">
             <strong>观看说明</strong>
             演示进度只在本 Session 内恢复；真实观看进度（W-02/API-081）尚未接入，继续观看为演示模拟，不写入真实数据。

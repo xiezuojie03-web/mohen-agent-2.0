@@ -9,7 +9,7 @@ import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "..
 import type { TypedRefV1 } from "../lib/mohen/types";
 import { useMohenHost } from "../lib/mohen/host-context";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
-import { DEMO_WORKBENCH_DISCLAIMER, demoFetch, readStudioDemoSnapshot } from "../lib/mohen/demo/workface-demo-api";
+import { DEMO_WORKBENCH_DISCLAIMER, demoFetch, readStudioDemoSnapshot, setDemoStudioDirectionReturned } from "../lib/mohen/demo/workface-demo-api";
 
 type StudioProject = {project_id:string;project_title:string;research_scope?:unknown};
 // The existing Runner writes only bounded terminal diagnostics. A D00
@@ -375,6 +375,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setSavedWork({ workId: work.workId, revisionId: work.revisionId, snapshot: work.snapshot });
       setSubmitted(work.submitted);
     }
+    setDirectionReturned(Boolean(snapshot.directionReturned));
   }, [demoActive]);
 
   // 生产进度（委托后异步 D00–D05 生产，轮询 control.production_runs）
@@ -887,6 +888,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         setSelectedPlan(which);
         setSubmitted(false);
         setDirectionReturned(false);
+        setDemoStudioDirectionReturned(false);
         setAdoptedPlanId(plans.planId);
         setAdoptedDefinition(plan);
         setAdoptedBrief(plans.brief);
@@ -1643,7 +1645,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               <p>正在比较方案 {previewPlan}：{(previewPlan === "A" ? plans.planA : plans.planB).angle}；原作品未改变。</p>
               <button className="studio__action" disabled={submitBusy || directing || generating} onClick={() => void choosePlan(previewPlan)}>采纳方案 {previewPlan}</button>
               <button className="studio__ghost-btn" disabled={directing}
-                onClick={() => { setPreviewPlan(null); setDirectionReturned(true); }}>取消比较</button>
+                onClick={() => { setPreviewPlan(null); setDirectionReturned(true); setDemoStudioDirectionReturned(true); }}>取消比较</button>
             </div>}
             {directionReturned && !adoptedPlanId && (
               <p className="studio__drawer-note" role="status">
