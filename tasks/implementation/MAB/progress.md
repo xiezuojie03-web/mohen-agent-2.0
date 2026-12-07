@@ -3289,3 +3289,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
   - STC-05：W-01 已落地；C-05（WATCH↔Personal）Demo 已补；**剩余** C-02（HOME→WATCH Demo 精确 handoff）、C-03（EXP↔WATCH Demo，依赖 H-13）、C-04（Studio→Admin→WATCH，依赖 STC-03 发布链/Live HOLD）；W-02/W-03/W-04 继续 HOLD。
 - **提交与推送：** 代码/测试提交见本回执推送后回读（单 main，未新建分支/PR，未 promote 生产别名，未部署 Preview）。
 - **边界：** 不声明 Demo/Live 全旅程通过、产品体验验收或 Owner 签收；`MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 历史基线不撤销；Live Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18、W-02/W-03/W-04、C-04、A-06 继续 HOLD；部署浏览器矩阵、物理真机与真实屏幕阅读器仍 NOT_RUN。
+
+## 2026-12-07｜MAB-STC-03-FILL-02｜STC-03 剩余 Demo/UI（S-04 版本历史 + Admin A-05/A-07/A-08）+ 全局 Runtime 只读核验
+
+- **起始 main HEAD：** `a13edc49`（`origin/main` 一致）。本轮为 STC-03 剩余 Demo 项定向补齐：S-04（历史正文读取/版本Diff/恢复）、A-05（资产审核决定/归档/影响评估）、A-07（CheckRun/QualityReport）、A-08（跨域 AuditEvent 索引）；A-06（Membership/Grant/Invite）为 Live HOLD 不施工；全局 MoHen Agent Runtime 只读核验、Live 接线保持 HOLD。
+- **本轮代码变更（6 文件，未改数据库/Schema/RLS/GRANT/Storage/Runtime/API/部署）：**
+  - `apps/web/app/lib/mohen/demo/workface-demo-api.ts`：`DemoStudioState.works` 增加 `title`＋`revisions[]`（不可变修订历史，含 bodyText 供读取/diff/restore）；新增 `POST /api/works` 初始化 rev1、`GET/POST /api/studio/works/[id]/revisions`（读历史/编辑正文保存新版本，revisionNo 递增表达 CAS）、`POST /api/studio/works/[id]/restore`（恢复生成新修订，不覆盖历史）；`DemoAdminState` 增加 `assetReviews/checkRuns/qualityReports/auditEvents` 并种子化，新增 `GET /api/admin/assets/reviews|quality|audit-events`。
+  - `apps/web/app/studio/StudioWorkbench.tsx`：S-04 版本历史面板（读取/正文编辑保存新版本/对比 Diff/恢复到旧版生成新修订），Demo 零 `/api/**`，Live 显示 H-08 专业 HOLD。
+  - `apps/web/app/admin/AdminWorkbench.tsx`：知识资产治理（A-05）、质控（A-07）、治理记录（A-08）三工作区只读 Demo 投影；Live 保持 H-13 诚实 HOLD。
+  - `apps/web/app/studio.css`/`admin.css`：版本历史、Diff、编辑区、sub-panel 样式。
+  - `tests/e2e/stc03-admin-workspaces.spec.ts`：修正既有陈旧断言——A-02 填充后「待治理工作」= 1 统一治理任务投影 + 4 队列 = 5 面板。
+- **测试与自检（本轮实际执行）：** `pnpm --filter @mohen/web typecheck` PASS；`pnpm --filter @mohen/web build` PASS（472s）；`vitest`（demo-session/demo-mohen-adapter/demo-network-guard）35/35 PASS；生产构建 `next start` 承载下 `playwright test` 跑 `stc03-studio-five-stages`＋`stc03-admin-workspaces` **14/14 PASS**；全量 STC E2E **73/76**——3 项失败为既有陈旧测试 `stc06-integration-journeys`（J2/J6/J7，源 STC-05 W-01 策展世界/`8a2fa23c`、C-05 填充/`a6a55f20`、Host meta/`7675c9c3`，测试最后更新于 `cd842366`，均早于上述提交，非本批引入）。
+- **提交与推送：** 代码/测试提交 `cb65afca`（本地，`PENDING_PUSH`；本轮为连续施工检查点，未 push、未部署，遵循任务§6.1 施工期间不云端交付）。
+- **边界与剩余：** A-06（Membership/Grant/Invite）继续 Live HOLD；STC-05 C-02/C-03/C-04 与 W-02/W-03/W-04 继续 HOLD/依赖；STC-06 全量集成 J2/J6/J7 三项既有陈旧测试待 STC-05/STC-01-02 范围内修复；Live Runtime/DB/RLS/GRANT/Storage 继续 HOLD；部署浏览器矩阵、物理真机与真实屏幕阅读器 NOT_RUN。
