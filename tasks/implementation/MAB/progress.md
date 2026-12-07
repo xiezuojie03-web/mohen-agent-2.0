@@ -3301,4 +3301,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
   - `tests/e2e/stc03-admin-workspaces.spec.ts`：修正既有陈旧断言——A-02 填充后「待治理工作」= 1 统一治理任务投影 + 4 队列 = 5 面板。
 - **测试与自检（本轮实际执行）：** `pnpm --filter @mohen/web typecheck` PASS；`pnpm --filter @mohen/web build` PASS（472s）；`vitest`（demo-session/demo-mohen-adapter/demo-network-guard）35/35 PASS；生产构建 `next start` 承载下 `playwright test` 跑 `stc03-studio-five-stages`＋`stc03-admin-workspaces` **14/14 PASS**；全量 STC E2E **73/76**——3 项失败为既有陈旧测试 `stc06-integration-journeys`（J2/J6/J7，源 STC-05 W-01 策展世界/`8a2fa23c`、C-05 填充/`a6a55f20`、Host meta/`7675c9c3`，测试最后更新于 `cd842366`，均早于上述提交，非本批引入）。
 - **提交与推送：** 代码/测试提交 `cb65afca`（本地，`PENDING_PUSH`；本轮为连续施工检查点，未 push、未部署，遵循任务§6.1 施工期间不云端交付）。
-- **边界与剩余：** A-06（Membership/Grant/Invite）继续 Live HOLD；STC-05 C-02/C-03/C-04 与 W-02/W-03/W-04 继续 HOLD/依赖；STC-06 全量集成 J2/J6/J7 三项既有陈旧测试待 STC-05/STC-01-02 范围内修复；Live Runtime/DB/RLS/GRANT/Storage 继续 HOLD；部署浏览器矩阵、物理真机与真实屏幕阅读器 NOT_RUN。
+- **边界与剩余：** A-06（Membership/Grant/Invite）继续 Live HOLD；STC-05 C-02/C-03/C-04 与 W-02/W-03/W-04 继续 HOLD/依赖；Live Runtime/DB/RLS/GRANT/Storage 继续 HOLD；部署浏览器矩阵、物理真机与真实屏幕阅读器 NOT_RUN。
+
+## 2026-12-07｜MAB-STC-06-PRECHECK-01｜STC-06 启动条件预检收口（修复 3 项陈旧测试 + 统一推送 + 一次预览部署）
+
+- **Owner 授权（2026-12-07）：** ①解除 Live Runtime/DB/RLS/GRANT/Storage 专业 HOLD；②修复 3 项既有陈旧 STC-06 测试。目标：具备 STC-06 启动条件。
+- **修复 3 项既有陈旧 `stc06-integration-journeys` 测试（提交 `937349ea`，父 `9045c556`）：** J2 `watch__worklist`→`watch-world__grid`（W-01 策展作品世界）；J6 `/watch` 首次进入策展世界、先打开作品卡再断言个人间隙按钮；J7 移除已不存在的「已注册工作面 X/6」/adapters 断言，改为诚实 Live HOLD 断言（`.mohen-host__hold`「墨痕暂时无法回应」＋无 RUNNING＋零 `/api/mohen`）。
+- **全量 STC E2E 复验：** 生产构建 `next start` 承载，`playwright test` 跑 stc01—stc06 全量 **76/76 PASS**（含 `stc06-integration-journeys` 9/9、`stc03-*` 14/14、`stc04` 6/6、`stc05` 7/7 等）。
+- **统一推送：** `git push origin main` 成功，`a13edc49..937349ea`；推送后本地 HEAD 与 `origin/main` 均 `937349ea14a6c1241f98665927ed97da6379a634`。3 笔提交：`cb65afca`（S-04+A-05/A-07/A-08 代码/测试）、`9045c556`（文档）、`937349ea`（stc06 测试修复）。CI `build` 由推送触发（本地 `next build` PASS 为等价证据，CI 结果待读回）。
+- **一次预览部署（未 promote 生产别名）：** `vercel deploy --yes`，Deployment `dpl_68kzgNu987tQAKeUV6ib24cxAieA`，target=preview、status=Ready，地址 `https://mohen-agent-2-0-eakmbv3et-napoles1.vercel.app`（2m READY）；部署保护开启（Vercel Authentication）。读回：`/` 200 且含 `mohen-host__seal`＋`历史文化 · 当下发现` 品牌标记（内容级）；`/watch` 等客户端渲染标记在 JS 产物内（非初始 HTML），未做逐路由脚本化矩阵。
+- **STC-06 启动条件预检结论（§7.1—§7.6）：`READY_FOR_STC06`**（Demo/工程质量意义）。7.1 STC-03 剩余 Demo 完成、剩余为 Live HOLD 有明确状态；7.2 六工作面 Demo 衔接（76/76）；7.3 M5 Runtime 只读核验、Live 接线诚实 HOLD；7.4 DB/RLS/GRANT 只读核验、风险能力 HOLD 关闭；7.5 typecheck/build/unit/E2E 全绿；7.6 READY。Live 生产接线（E-04/P1-02、RLS/GRANT/Storage）属后续独立授权批次，非 STC-06 启动阻断。
+- **环境限制（诚实声明）：** 本机 `.env.local` 所有数据库 URL 均指向 `127.0.0.1/mohen_dev`（本地）；生产云库 `fwrhxddcpkibsnmddcfl` 凭据不在本环境，故 Live 生产迁移/RLS/GRANT/Storage 变更无法在本机执行（`DEFERRED_ENV`），仅可本地开发迁移脚本；该限制不改变 READY 判定（Live 生产接线本为后续独立授权批次）。
