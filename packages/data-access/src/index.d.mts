@@ -372,6 +372,66 @@ export interface PersonalGrantRepository {
 export declare function createPersonalGrantRepository(pool: {connect: Function}): PersonalGrantRepository;
 export declare const PERSONAL_GRANT_REASONS: string[];
 
+export interface PersonalTypedRef {
+  sourceType: string;
+  sourceId: string;
+  sourceRevision: string;
+}
+export interface PersonalWriteResult {
+  id: string;
+  resourceType: string;
+  replayed: boolean;
+  [key: string]: unknown;
+}
+export interface PersonalObjectsRepository {
+  listSaves(sessionToken: string): Promise<Record<string, unknown>[]>;
+  createSave(sessionToken: string, input: {
+    sourceRef: PersonalTypedRef; relationType: string; labelSnapshot?: string | null; idempotencyKey?: string | null;
+  }): Promise<PersonalWriteResult>;
+  updateSave(sessionToken: string, saveId: string, input: {
+    status?: string | null; labelSnapshot?: string | null; expectedVersion: number;
+  }): Promise<Record<string, unknown>>;
+  removeSave(sessionToken: string, saveId: string, expectedVersion: number): Promise<Record<string, unknown>>;
+
+  listCollections(sessionToken: string): Promise<Record<string, unknown>[]>;
+  createCollection(sessionToken: string, input: { title: string; description?: string | null }): Promise<Record<string, unknown>>;
+  updateCollection(sessionToken: string, collectionId: string, input: {
+    title?: string | null; description?: string | null; status?: string | null; expectedVersion: number;
+  }): Promise<Record<string, unknown>>;
+  deleteCollection(sessionToken: string, collectionId: string, expectedVersion: number): Promise<Record<string, unknown>>;
+  listCollectionItems(sessionToken: string, collectionId: string): Promise<Record<string, unknown>[]>;
+  addCollectionItem(sessionToken: string, collectionId: string, input: {
+    sourceRef: PersonalTypedRef; positionKey: string; idempotencyKey?: string | null;
+  }): Promise<PersonalWriteResult>;
+  removeCollectionItem(sessionToken: string, collectionId: string, collectionItemId: string): Promise<Record<string, unknown>>;
+
+  listNotes(sessionToken: string): Promise<Record<string, unknown>[]>;
+  createNote(sessionToken: string, input: {
+    targetRef: PersonalTypedRef; noteTitle?: string | null; noteBody: string;
+    noteStatus?: string | null; idempotencyKey?: string | null;
+  }): Promise<PersonalWriteResult>;
+  updateNote(sessionToken: string, noteId: string, input: {
+    noteTitle?: string | null; noteBody?: string | null; noteStatus?: string | null; expectedVersion: number;
+  }): Promise<Record<string, unknown>>;
+  deleteNote(sessionToken: string, noteId: string, expectedVersion: number): Promise<Record<string, unknown>>;
+
+  listTags(sessionToken: string): Promise<Record<string, unknown>[]>;
+  createTag(sessionToken: string, input: { tagName: string; colorToken?: string | null }): Promise<Record<string, unknown>>;
+  updateTag(sessionToken: string, tagId: string, input: {
+    tagName?: string | null; colorToken?: string | null; expectedVersion: number;
+  }): Promise<Record<string, unknown>>;
+  deleteTag(sessionToken: string, tagId: string, expectedVersion: number): Promise<Record<string, unknown>>;
+
+  assignTag(sessionToken: string, input: {
+    tagId: string; targetType: string; targetId: string; idempotencyKey?: string | null;
+  }): Promise<PersonalWriteResult>;
+  unassignTag(sessionToken: string, input: {
+    tagId: string; targetType: string; targetId: string;
+  }): Promise<Record<string, unknown>>;
+}
+export declare function createPersonalObjectsRepository(pool: {connect: Function}): PersonalObjectsRepository;
+export declare const PERSONAL_OBJECT_REASONS: string[];
+
 export interface HistoricalSpaceEvidenceResult {
   status: 'NO_SPATIAL_CLAIMS' | 'CLAIMS_PRESENT_UNVERIFIED';
   available: boolean;

@@ -289,6 +289,11 @@ export {
   createPersonalGrantRepository,
   PERSONAL_GRANT_REASONS,
 } from './personal-grant-repository.mjs';
+// G3 个人对象 PersonalSave/Collection/ActionNote/Tag（B3 V1.15 §11.7.4）。
+export {
+  createPersonalObjectsRepository,
+  PERSONAL_OBJECT_REASONS,
+} from './personal-objects-repository.mjs';
 export { createHistoricalSpaceEvidenceRepository, classifyHistoricalSpaceEvidence, summarizeHistoricalSpaceEvidence } from './historical-space-evidence-repository.mjs';
 export { getNodePgPool } from './node-pg-client.mjs';
 export { createStudioAssetRepository } from './studio-asset-repository.mjs';
