@@ -44,6 +44,8 @@
 | MAB-ENG01-HIST-01 | 仓库内MAB-ENG-01增量交接书是2026-11-02历史快照，不是当前任务书或独立权威；未被现行权威正式承接的旧约束不自动生效 | PLAN §0.4；AGENTS §3；`tasks/implementation/MAB/inputs/MAB-ENG-01_Codex_工程施工增量交接书_20261102.md` | 所有MAB任务；尤其B0—B3 |
 
 | MAB-PDW-RETRANSLATION-01 | Owner于2026-12-05明确授权本专项：PDW-00—06最终签收成果作为产品体验验收依据，PDW-06 R4作为屏幕级布局/视觉/交互基线；技术转译、架构一致性、API/Schema/RLS/GRANT/Agent Runtime和工程可实现性由执行方承担。该授权不修改PDW原型或MHKA-00—05，不授权生产代码、数据库、权限、部署或Stage C施工。MAB-HOME-BLUEPRINT-01与MAB-EXP-BLUEPRINT-01均属于该文档施工授权范围，不构成STC-02代码施工授权。 | Owner本轮正式任务授权；B3 V1.7 §11—§16；阶段B总报告V1.2 §14 | 本专项及Owner后续明确授权的修订STC范围 |
+| MAB-M5-PDW-CONTINUITY-01 | 2026-12-08独立M5→PDW生产能力接续审查已完成：M5真实Project/Research/D00—D05/DirectorPlan/WorkRevision/投稿发布/WATCH读取能力仍在代码和云端数据中，优先KEEP/ADAPT；HOME/EXP/Admin部分/Personal/MoHen Host存在Live接线缺口；10张云端业务表RLS未启用，正式链迁移历史不一致，LIVE_TEST环境未就绪。 | M5→PDW生产能力接续审查报告V1.0；B3 V1.17 §18；PLAN V1.74 | STC-06 Live-first实施准备及真实测试环境建设 |
+| MAB-STC06-LIVE-FIRST-AUTH-01 | Owner于2026-12-08授权按“依据清理→M5→PDW生产能力接续审查→重新定义STC-06”顺序执行；依据清理及审查完成后，授权新STC-06进入Live-first实施准备。当前状态STC06_AUTHORIZED_TO_START / LIVE_TEST_ENVIRONMENT_HOLD；不授权当前生产库测试账户、生产RLS/GRANT/Storage/Runtime/Provider/部署或付费云资源。 | Owner 2026-12-08明确授权；PLAN V1.74 STC-06；B3 V1.17 §17—§18 | STC-06真实系统接续、LIVE_TEST环境与真实Owner体验 |
 | MAB-LIVE-FIRST-01 | Owner于2026-12-08正式裁决：墨痕唯一产品建设目标为真实系统能力（Live-first）；PDW-00—06及R4中的静态样例/模拟交互仅表达设计意图，不要求建设Demo产品或先验收Demo。允许使用专用测试账户、少量真实预置测试数据/作品和隔离LIVE_TEST环境体验真实业务；认证、API、权限、数据库持久化、任务执行、Revision及跨面流程必须调用真实实现。Fixture/Mock仅限自动化测试设施。M5既有生产能力必须先核实并优先继承/适配，不能因PDW新界面未接入或Live HOLD推定其缺失。STC-06须等待依据清理和M5→PDW生产能力接续审查完成，并由Owner确认新准入；旧STC06_START_CONDITION_MET不再有效。该裁决不解除任何生产安全/权限/数据/Runtime/部署HOLD。 | Owner 2026-12-08正式同意执行的Live-first路线；PDW交付包总索引V1.4 §10；PLAN V1.73；B3 V1.16 §12、§17 | 所有STC工作面接续施工、LIVE_TEST建设及STC-06启动/验收 |
 | MAB-B3-V15-01 | B3唯一施工图原路径不变，该决策形成时内容版本V1.5（现由V1.11继承）；V1.4 PASS保留为历史结论，V1.5 §11—§16是当时的屏幕级/技术施工合同，旧§4“非权威合同”说明由§13实施合同补足。 | B3 V1.5 §4、§11—§16；PLAN V1.55 §7.2 | 新Stage C准入与施工 |
 | MAB-B3-V16-01 | 历史版本：B3唯一施工图曾为V1.6，在V1.5基础上新增HOME施工依据A—F（§11.3.1—§11.3.7）；现已由V1.7继承，V1.6不再是当前施工图。 | B3 V1.6 §11.3.1—§11.3.7；PLAN V1.56 §7.2；现行以MAB-B3-V17-01为准 | 历史版本与HOME补全溯源 |
@@ -114,7 +116,7 @@
 
 ## 5. 阶段B唯一成果与任务输入路线
 
-**当前阶段B/Stage C状态（2026-12-08）：** 阶段B V1.1已由Owner签署；阶段B总报告内容版本V1.2。当前唯一施工计划为PLAN V1.73，唯一全平台施工图册为B3 V1.16；PDW-00—06及R4仍为签收设计基线。Owner正式裁决MAB-LIVE-FIRST-01：不建设Demo产品；允许专用测试账户、隔离LIVE_TEST和少量真实预置数据体验真实业务；Fixture/Mock仅用于自动化测试。B3 §12和§17、PLAN §7已将Live-first设为全局施工/验收规则。历史STC-01—05的PASS_WITH_LIVE_HOLDS及旧STC06_START_CONDITION_MET仅保留历史证据，不能证明真实产品全链路可用；STC-06当前HOLD_BEFORE_START，必须先完成M5→PDW生产能力接续审查、形成能力接续矩阵并经Owner确认新准入。M5真实数据库中已有项目、研究任务、资产、作品、修订、发布指针和生产运行记录；但真实生产执行仍有Runtime/权限/数据治理阻断，10张业务表RLS未启用，相关安全HOLD未解除。H-18仍PARTIAL/BLOCKED_REAL_DATA；Personal Live、WATCH进度Live和MoHen Runtime仍按专业合同保持相应HOLD。
+**当前阶段B/Stage C状态（2026-12-08）：** 阶段B V1.1已由Owner签署；阶段B总报告内容版本V1.2。当前唯一施工计划为PLAN V1.74，唯一全平台施工图册为B3 V1.17；PDW-00—06及R4仍为签收设计基线。Owner正式裁决MAB-LIVE-FIRST-01：不建设Demo产品；允许专用测试账户、隔离LIVE_TEST和少量真实预置数据体验真实业务；Fixture/Mock仅用于自动化测试。依据清理已完成，M5→PDW生产能力接续审查已完成，报告为M5_PDW_Live_First_生产能力接续审查报告_20261208_V1.0.md。M5真实Project/Research/D00—D05/DirectorPlan/WorkRevision/投稿发布/WATCH读取能力仍存在，优先KEEP/ADAPT；HOME/EXP/Admin部分/Personal/MoHen Host存在Live接线缺口。Owner已授权新STC-06进入Live-first实施准备，当前状态STC06_AUTHORIZED_TO_START / LIVE_TEST_ENVIRONMENT_HOLD。当前云端10张业务表RLS未启用，正式链迁移历史与仓库文件不一致，禁止直接在当前生产库发放测试账户；须先建立/核实安全隔离的LIVE_TEST环境。H-18仍PARTIAL/BLOCKED_REAL_DATA；Personal Live、WATCH进度Live和MoHen Runtime仍按专业合同保持相应HOLD。
 
 **阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `bc67142cb3cb4ca35c006a2b0088fa74c2f03a09`（B5新增§B5后）。
 
@@ -123,7 +125,7 @@
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
 - 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `5f7ccd012e02e6219bb68fb6aa90f3e958777876`。
 - B0.2专属报告V1.0（56项矩阵、11项差异/待补证及逐项处理方案）：路径见上方；当前Blob SHA `b99a10487b7013660d8ed9bfb4a8bc14585c3c39`（含Owner正式批准回执及B0.3差异处理结果索引）。
-- B3唯一施工图册V1.16：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `f54877f304cf5a6e81ee91c003ab03209d573421`；V1.4/V1.5及V1.11—V1.15均保留为历史形成记录，当前施工解释以V1.16 §12、§17为准。
+- B3唯一施工图册V1.17：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `662fddb615da8953af5698a2232b6259f9f9c968`；V1.4/V1.5及V1.11—V1.15均保留为历史形成记录，当前施工解释以V1.16 §12、§17为准。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
 
