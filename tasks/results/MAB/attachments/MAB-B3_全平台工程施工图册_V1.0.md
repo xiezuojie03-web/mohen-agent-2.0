@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.15**
-- 正式状态：`V1.15_PERSONAL_DOMAIN_G1_G3_DATA_MODEL_CONTRACT_ADDED / PERSONAL_LIVE_HOLDS_UNCHANGED / NO_PRODUCTION_AUTHORIZATION`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.71（本次未修改PLAN）
+- 内容版本：**V1.16**
+- 正式状态：`V1.16_LIVE_FIRST / M5_PRODUCTION_CONTINUITY_AUDIT_REQUIRED_BEFORE_STC06 / PERSONAL_AND_PRODUCTION_HOLDS_UNCHANGED / NO_PRODUCTION_AUTHORIZATION`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.73
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - 本轮起始main HEAD：`af2a9576daa4fa27a481b94ac6b8afe17ee0509d`（Owner指定基线；2026-12-07）
