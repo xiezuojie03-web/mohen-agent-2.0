@@ -3452,3 +3452,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **下一处硬阻塞（未解决）：** 导演方案生成需要 `delegation_id`，而 `POST /api/studio/dispatch-authorizations` 返回 `project_source_unbound`。`listProjectSourceIds` 要求 `studio.private_originals.sha256` 与 `source.raw_items.checksum_sha256` 命中真实 `source.sources`，即需要先跑 D00 来源获取与登记。也就是说：作品要可发布，新项目必须经 D00—D05 生产流水线产出合格来源，这条流水线目前只在离线/私有 worker 侧运行，Web 应用内没有入口。
 - **证据层：** `PROD_DDL_VERIFIED` + `PROD_CHAIN_PARTIAL_VERIFIED`（本地服务指向生产库）。部署到 Vercel 与 Owner 体验签收 NOT_RUN。
 - **改动文件：** `apps/web/app/api/studio/research-tasks/route.ts`、`apps/web/lib/studio-formal-qualification.ts`、`supabase/migrations/20261123130000_mab_m5_director_plan_formal_body_authority.sql`。`tsc --noEmit` 通过。
+
+## 2026-12-08｜`MAB-STC06-PROD-DEPLOY-01`｜生产部署对齐 main 并读回验证（个人域生产可用）
+
+- **部署：** 以 API 触发 `main@9b44f43f` 生产部署，`READY`；正式地址 `https://mohen-agent-2.0.vercel.app`。部署校验：`GET /login` 200、`GET /api/session/me` 200。
+- **首个部署后发现的生产环境缺口（已修）：** `MOHEN_DATABASE_SESSION_SECRET` 在生产环境根本没有条目（只在 preview 有），导致生产签发的 DB 会话令牌无法通过库内验签，个人域六个 API 全部 `PERSONAL_SERVICE_UNAVAILABLE`/500。已把生产库 `control.session_verification_keys` 中 `key_slot=true` 的密钥写入 Vercel production（sensitive，只经进程内传递，未打印未落盘），并重新部署。
+- **生产重复验证（测试账号 `qa.agent@mohen.test`，部署地址）：** `principal` 200 `ACTIVE/VERIFIED`；`saves` 200 返回真实 2 条（含 `READ_LATER`）；`collections` 200 返回「长三角水系札记」；`action-notes` 200 返回真实札记；`tags` 200 返回「水系与城镇」；`grants` 200 空列表。
+- **生产机器签发开关：** 已新增 Vercel production 环境变量 `MOHEN_GATE_MACHINE_SIGNING_ENABLED=true`（Owner 2026-12-08 授权）。
+- **仍未接通的生产配置（需 Owner 提供/确认）：** 生产环境缺 `MOHEN_PRIVATE_STORAGE_SERVICE_KEY` 与 `MOHEN_SUPABASE_URL`（两者只在 preview 存在），因此 Studio 原件上传在生产返回 `private_original_storage_unavailable`；这两项是 Supabase 侧服务密钥，只能由 Owner 在 Vercel/Supabase 提供。
+- **证据层：** `PRODUCTION_DEPLOY_VERIFIED` + `PROD_HTTP_VERIFIED`。Owner 体验签收 NOT_RUN。
+- **文档同步：** 本记录已追加；`CURRENT.md` 的唯一断点块本轮未同步，标记 `SYNC_PENDING: CURRENT.md`。
