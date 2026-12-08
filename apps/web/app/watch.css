@@ -199,6 +199,9 @@
 }
 .watch__stage-meta .watch__status {
   margin-bottom: 0;
+  /* 深色舞台上必须显式指定浅色文字；否则继承页面正文的深色而不可读。 */
+  color: #e8efed;
+  background: rgba(255, 255, 255, 0.14);
 }
 .watch__stage-count {
   font-size: 13px;
@@ -277,6 +280,22 @@
 .watch__ctrl:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+/* .watch__ctrl 默认是深色舞台里的样式（浅色文字）；放到浅色区域（阅读页头部、侧栏、入口失败提示）
+   必须切回深色文字，否则按钮文字与白底同色而不可读。 */
+.watch__reader-head .watch__ctrl,
+.watch__side .watch__ctrl,
+.watch__personal .watch__ctrl,
+.watch__entry-failed .watch__ctrl {
+  border-color: var(--mo-line, #dde5e2);
+  background: var(--mo-white, #fff);
+  color: var(--mo-ink-900, #1c2b28);
+}
+.watch__reader-head .watch__ctrl:hover,
+.watch__side .watch__ctrl:hover,
+.watch__personal .watch__ctrl:hover {
+  border-color: var(--mo-watch, #2f7094);
+  color: var(--mo-watch, #2f7094);
 }
 .watch__ctrl--play {
   background: var(--mo-watch, #2f7094);
@@ -454,6 +473,25 @@
   margin: 12px 0 8px;
 }
 
+/* C-05 真实札记输入：与侧栏其他信息块同一浅色上下文，不引入新色板。 */
+.watch__note-input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--mo-text);
+  background: #fff;
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-control);
+  resize: vertical;
+}
+.watch__note-input:focus-visible {
+  outline: 2px solid var(--mo-teal-700);
+  outline-offset: 1px;
+}
+
 /* STC-05 W-01：策展作品世界（继承 R4 明亮清润语言，不把深色扩展到全页） */
 .watch-world {
   padding: 24px;
@@ -587,11 +625,165 @@
   padding: 8px 0 16px;
 }
 
+/* R4 §B「接续上一次体验」：只在当前会话有明确打开记录时出现。 */
+.watch-world__resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--mo-line);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(47, 112, 148, 0.08), rgba(47, 112, 148, 0.02));
+}
+.watch-world__resume-copy small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--mo-teal-700, #2c665e);
+  margin-bottom: 4px;
+}
+.watch-world__resume-copy h2 {
+  font-family: var(--mo-font-editorial);
+  font-size: 19px;
+  margin: 0 0 2px;
+  color: var(--mo-ink-900);
+}
+.watch-world__resume-copy p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mo-muted);
+}
+.watch-world__resume-btn {
+  flex: none;
+  border: 1px solid var(--mo-watch, #2f7094);
+  border-radius: 999px;
+  background: var(--mo-white);
+  color: var(--mo-watch, #2f7094);
+  padding: 9px 18px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.watch-world__resume-btn:hover {
+  background: var(--mo-watch, #2f7094);
+  color: #fff;
+}
+
+/* R4 EDITOR'S SELECTION：策展分组说明，不声称已证历史因果。 */
+.watch-world__editorial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--mo-line);
+  padding-bottom: 12px;
+}
+.watch-world__editorial-title {
+  font-family: var(--mo-font-editorial);
+  font-size: 21px;
+  margin: 0;
+  color: var(--mo-ink-900);
+}
+.watch-world__editorial-note {
+  margin: 0;
+  max-width: 420px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--mo-muted);
+}
+.watch-world__pipeline {
+  display: block;
+  margin-top: 4px;
+  color: var(--mo-muted);
+}
+
+/* R4 作品卡封面：主题身份 + 作品名 + 演示/发布标记。 */
+.watch-world-card__cover {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 96px;
+  padding: 14px;
+  border-radius: 10px;
+  background: linear-gradient(150deg, rgba(47, 112, 148, 0.14), rgba(44, 102, 94, 0.05));
+}
+.watch-world-card__cover-theme {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--mo-teal-700, #2c665e);
+}
+.watch-world-card__cover-title {
+  font-family: var(--mo-font-editorial);
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--mo-ink-900);
+}
+.watch-world-card__cover-mark {
+  align-self: flex-start;
+  border: 1px solid rgba(47, 112, 148, 0.4);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  color: var(--mo-watch, #2f7094);
+}
+.watch-world-card__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.watch-world-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--mo-muted);
+}
+.watch-world-card__status {
+  margin-left: auto;
+  color: var(--mo-teal-700, #2c665e);
+}
+.watch-world-card__open {
+  font-size: 13px;
+  color: var(--mo-watch, #2f7094);
+}
+
+/* 沉浸式作品页头部与章节位置。 */
+.watch__reader-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--mo-line);
+}
+.watch__reader-mark {
+  margin-left: auto;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--mo-muted);
+}
+.watch__reader-return-gap {
+  font-size: 12px;
+  color: var(--mo-muted);
+}
+.watch__chapter-position {
+  font-size: 13px;
+  color: var(--mo-muted);
+}
+
 @media (max-width: 640px) {
   .watch-world {
     padding: 16px;
   }
   .watch-world__title {
     font-size: 24px;
+  }
+  .watch-world__resume {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .watch__reader-mark {
+    margin-left: 0;
   }
 }

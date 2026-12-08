@@ -17,6 +17,8 @@ import {
 import { registerWorkfaceAdapterIfAbsent, notifyWorkfaceContextChange } from "../lib/mohen/adapter-contract";
 import type { TypedRefV1 } from "../lib/mohen/types";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
+import Link from "next/link";
+import { buildWatchHref } from "../../lib/watch-entry";
 import {
   DEMO_ADMIN_KNOWLEDGE_ASSETS,
   DEMO_ADMIN_READINESS,
@@ -363,9 +365,13 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
     if (isReviewer) void refreshPending();
   }, [isReviewer, refreshPending]);
 
+  // C-04：Demo 身份不是真实运营账号，但演示发布投影必须可查看（只读本地夹具）；
+  // Live 仍然严格要求 operator 角色。
+  const canViewPublished = isOperator || demoActive;
+
   useEffect(() => {
-    if (active === 2 && isOperator) void refreshPublished();
-  }, [active, isOperator, refreshPublished]);
+    if (active === 2 && canViewPublished) void refreshPublished();
+  }, [active, canViewPublished, refreshPublished]);
 
   async function unpublish(workId: string, title: string) {
     setFeedback(null);
@@ -463,6 +469,9 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
     }
     await refreshSubmitted();
     await refreshDecided();
+    // C-04：发布后立即重读已发布列表（Demo 走 demoFetch 的发布投影），
+    // 保证「进入观看」链接与发布结果是同一次真实状态转换，而不是停留在旧快照。
+    if (canViewPublished) await refreshPublished();
   }
 
   async function toggleUserStatus(userId: string, status: "active" | "disabled") {
@@ -1025,7 +1034,7 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                   同一作品从创作到观看的八维闭环验证尚未运行（H-01/H-02/H-06/H-07/H-09），发布成功不等于端到端验证通过。
                 </p>
                 {publishTab === 0 && (
-                  !isOperator ? (
+                  !canViewPublished ? (
                     <div className="admin__empty">需要运营权限才能查看已发布作品。</div>
                   ) : publishedLoading ? (
                     <div className="admin__empty">加载中…</div>
@@ -1041,6 +1050,16 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                           </div>
                           <p className="admin__asset-text">作品 ID {w.work_id.slice(0, 8)} · 版本 {String(w.revision_id).slice(0, 8)}</p>
                           {w.published_at && <p className="admin__asset-meta">发布于 {w.published_at}</p>}
+                          {/* C-04：发布结果的显式观看入口——只对「已发布」条目出现，携带精确 work+revision。 */}
+                          <Link
+                            className="admin__send"
+                            href={buildWatchHref(
+                              { work_id: w.work_id, revision_id: w.revision_id },
+                              { from: "admin", returnAnchor: "/admin" },
+                            )}
+                          >
+                            进入观看 ↗
+                          </Link>
                           <button
                             className="admin__send"
                             style={{ borderColor: "#a33", color: "#a33" }}

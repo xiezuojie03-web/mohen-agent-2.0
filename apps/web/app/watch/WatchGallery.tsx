@@ -560,6 +560,6 @@ export default function WatchGallery({ entry }: { entry?: WatchEntry }) {
     setIsDemo(isDemoMode());
     return subscribeDemoSession(() => setIsDemo(isDemoMode()));
   }, []);
-  if (isDemo) return <WatchDemoGallery />;
+  if (isDemo) return <WatchDemoGallery entry={entry} />;
   return <WatchLiveGallery entry={entry} />;
 }

@@ -54,6 +54,12 @@ export default async function ExplorePage({
 
   const trackPhase = phaseRaw != null && Number.isFinite(Number(phaseRaw)) ? Number(phaseRaw) : null;
 
+  // C-03：只接受站内 /watch 路径作为返回来处，拒绝外部地址与协议相对地址。
+  const watchReturn =
+    typeof params.return === "string" && params.return.startsWith("/watch") && !params.return.startsWith("//")
+      ? params.return
+      : null;
+
   const origin: ExploreOrigin =
     params.from === "home"
       ? {
@@ -75,17 +81,34 @@ export default async function ExplorePage({
           sourceRefs: pickList(params.source),
           trackPhase,
         }
-      : {
-          from: null,
-          perspectiveKey: null,
-          perspectiveLabel: null,
-          cardId: focusRaw ?? cardRaw,
-          question,
-          objectRef: null,
-          evidenceRefs: null,
-          sourceRefs: null,
-          trackPhase: null,
-        };
+      : params.from === "watch"
+        ? {
+            // C-03：WATCH 交入「当前章节的相关探索对象」，EXP 以它为焦点继续；
+            // 未交入对象时不静默替代成其他对象，交由 ExploreWorkbench 呈现不可用状态。
+            from: "watch",
+            perspectiveKey: null,
+            perspectiveLabel: null,
+            cardId: null,
+            question,
+            objectRef: objectId
+              ? { dataMode: "DEMO", type: objectType ?? "entity", id: objectId, revision: revision ?? undefined }
+              : null,
+            evidenceRefs: null,
+            sourceRefs: null,
+            trackPhase: null,
+            returnPath: watchReturn,
+          }
+        : {
+            from: null,
+            perspectiveKey: null,
+            perspectiveLabel: null,
+            cardId: focusRaw ?? cardRaw,
+            question,
+            objectRef: null,
+            evidenceRefs: null,
+            sourceRefs: null,
+            trackPhase: null,
+          };
 
   return <ExploreWorkbench origin={origin} />;
 }

@@ -41,11 +41,15 @@ describe("STC-05 watch entry params", () => {
     }
   });
 
-  it("rejects unknown source labels", () => {
-    for (const from of ["admin", "studio", "javascript:alert(1)", "home/../x"]) {
+  it("rejects unknown source labels but accepts the owner-authorized admin source", () => {
+    // STC-06-R R5（B3 §11.9.1 C-04）：admin 是 Owner 授权的来源端（发布结果显式打开 WATCH），
+    // 旧行为「只允许 home/search/explore、admin 必须拒绝」据此更新；studio 与其它非法值仍必须拒绝，
+    // Studio 不得直达 WATCH 绕过 Admin 治理与发布指针。
+    for (const from of ["studio", "javascript:alert(1)", "home/../x", "ADMIN"]) {
       const entry = parseWatchEntry({ work: WORK_A, from });
       assert.equal(entry.from, null, `should reject from=${from}`);
     }
+    assert.equal(parseWatchEntry({ work: WORK_A, from: "admin" }).from, "admin");
   });
 
   it("only accepts same-origin relative return anchors without control characters", () => {
@@ -88,7 +92,12 @@ describe("STC-05 watch entry params", () => {
     assert.equal(entry.chapter, 4);
   });
 
-  it("exposes the three contract source labels", () => {
-    assert.deepEqual(WATCH_ENTRY_FROM_LABELS, { home: "来自首页", search: "来自搜索", explore: "来自探索" });
+  it("exposes the four contract source labels including the admin publish source", () => {
+    assert.deepEqual(WATCH_ENTRY_FROM_LABELS, {
+      home: "来自首页",
+      search: "来自搜索",
+      explore: "来自探索",
+      admin: "来自管理发布",
+    });
   });
 });

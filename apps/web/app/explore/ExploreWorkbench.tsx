@@ -29,6 +29,8 @@ import {
   type DemoSurfaceKind,
 } from "../lib/exploration/demo-exploration-repository";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
+import { buildWatchHref } from "../../lib/watch-entry";
+import { linkForExpObject } from "../lib/watch/watch-demo-links";
 import {
   notifyWorkfaceContextChange,
   registerWorkfaceAdapter,
@@ -38,9 +40,9 @@ import {
 /** 事件草稿：身份字段、版本、Actor 与时间由 commit() 统一派生。 */
 type EventSeed = { type: ExplorationEvent["type"] } & Record<string, unknown>;
 
-/** C-01 入口：HOME 交入的最小上下文（typed refs + 问题/意图 + ReturnAnchor）。 */
+/** C-01/C-03 入口：来源工作面交入的最小上下文（typed refs + 问题/意图 + ReturnAnchor）。 */
 export interface ExploreOrigin {
-  from: "home" | null;
+  from: "home" | "watch" | null;
   perspectiveKey: string | null;
   perspectiveLabel: string | null;
   cardId: string | null;
@@ -49,6 +51,8 @@ export interface ExploreOrigin {
   evidenceRefs: string[] | null;
   sourceRefs: string[] | null;
   trackPhase: number | null;
+  /** C-03：来自 WATCH 时的返回来处（仅接受 /watch 站内路径）。 */
+  returnPath?: string | null;
 }
 
 function now(): string {
@@ -425,6 +429,8 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
   }
 
   const returnHref = useMemo(() => {
+    // C-03：来自 WATCH 时原路返回同一作品与章节（返回锚点已在 page 侧限定为 /watch 站内路径）。
+    if (origin.from === "watch" && origin.returnPath) return origin.returnPath;
     const anchor = anchorRef.current ?? (origin.perspectiveKey || origin.cardId
       ? {
           perspectiveKey: origin.perspectiveKey,
@@ -448,7 +454,33 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
     if (anchor.question) params.set("question", anchor.question);
     const query = params.toString();
     return query ? `/?${query}` : "/";
-  }, [origin.perspectiveKey, origin.cardId, origin.trackPhase, origin.question, model?.session.sessionId]);
+  }, [
+    origin.from,
+    origin.returnPath,
+    origin.perspectiveKey,
+    origin.cardId,
+    origin.trackPhase,
+    origin.question,
+    model?.session.sessionId,
+  ]);
+
+  // C-03：当前探索对象 → 其对应演示作品（只在存在关系边时出现，不推测推荐）。
+  const watchLink = useMemo(() => {
+    if (dataMode !== "DEMO") return null;
+    const link = linkForExpObject(object?.subjectRef ?? null);
+    if (!link) return null;
+    const returnParams = new URLSearchParams();
+    returnParams.set("from", "watch");
+    returnParams.set("object", object?.subjectRef ?? "");
+    returnParams.set("return", origin.from === "home" ? returnHref ?? "/" : "/explore");
+    return {
+      link,
+      href: buildWatchHref(
+        { work_id: link.workId, revision_id: link.revision },
+        { from: "explore", returnAnchor: `/explore?${returnParams.toString()}`, chapter: link.chapter },
+      ),
+    };
+  }, [dataMode, object?.subjectRef, origin.from, returnHref]);
 
   if (dataMode === "loading") {
     return <div className="explore r4-exp" aria-busy="true" />;
@@ -512,15 +544,17 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
     <ExplorePresentation
       focusKicker={focusKicker}
       focusTitle={focusTitle}
-      originState={
-        entryUnbound
-          ? "起点：交入对象尚未绑定来源"
-          : entryUnresolved
-            ? "起点：交入对象不可用"
-            : origin.from === "home"
-              ? "起点：首页策展漫游"
-              : "起点：自由探索"
-      }
+        originState={
+          entryUnbound
+            ? "起点：交入对象尚未绑定来源"
+            : entryUnresolved
+              ? "起点：交入对象不可用"
+              : origin.from === "home"
+                ? "起点：首页策展漫游"
+                : origin.from === "watch"
+                  ? "起点：作品世界（WATCH）"
+                  : "起点：自由探索"
+        }
       originActions={
         returnHref ? (
           <Link className="r4-exp-tool-btn" href={returnHref}>
@@ -693,11 +727,19 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
             )}
 
             <div className="explore__demo-actions">
+              {watchLink ? (
+                <Link className="explore__focus-btn" href={watchLink.href}>
+                  沿当前线索进入观看 →
+                </Link>
+              ) : null}
               <button type="button" className="explore__focus-btn" onClick={reset}>
                 重置演示
               </button>
               <span className="explore__note">重置只清除当前标签页的演示探索状态，不影响真实业务。</span>
             </div>
+            {watchLink ? (
+              <p className="explore__note">相关作品为演示关系：{watchLink.link.relationNote}</p>
+            ) : null}
           </div>
         </div>
       }

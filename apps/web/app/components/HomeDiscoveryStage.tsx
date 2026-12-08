@@ -15,6 +15,8 @@ import {
 import { HOME_DEMO_DISCLAIMER } from "../../lib/home-demo-fixtures";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
 import { readHomeDiscoveryFeedAction } from "../actions/home-feed";
+import { buildWatchHref } from "../../lib/watch-entry";
+import { linkForHomeSubject } from "../lib/watch/watch-demo-links";
 import {
   notifyWorkfaceContextChange,
   registerWorkfaceAdapter,
@@ -96,6 +98,24 @@ function exploreHref(card: HomeCardViewModel, perspectiveKey: string, phase: num
   if (card.question) params.set("question", card.question);
   params.set("phase", phase.toFixed(4));
   return `/explore?${params.toString()}`;
+}
+
+/**
+ * C-02 交接：只有绑定了演示作品的策展卡才能进入观看。
+ * 传递精确 workId + revisionId、来源 surface=home，以及恢复原视角/卡片/轨道位置的返回锚点。
+ * 关系边本身不授予消费资格：WATCH 目标端仍按发布投影重验精确修订。
+ */
+function watchHref(card: HomeCardViewModel, perspectiveKey: string, phase: number): string | null {
+  const link = linkForHomeSubject(card.objectRef.id);
+  if (!link) return null;
+  const returnParams = new URLSearchParams();
+  returnParams.set("return", perspectiveKey);
+  returnParams.set("focus", card.cardId);
+  returnParams.set("phase", phase.toFixed(4));
+  return buildWatchHref(
+    { work_id: link.workId, revision_id: link.revision },
+    { from: "home", returnAnchor: `/?${returnParams.toString()}`, chapter: link.chapter },
+  );
 }
 
 export default function HomeDiscoveryStage({
@@ -325,6 +345,8 @@ export default function HomeDiscoveryStage({
   }, [playing, loopWidth]);
 
   const focused = cards.find((c) => c.cardId === focusedCardId) ?? null;
+  // C-02：仅当该策展卡绑定了演示作品时才提供「进入观看」；其余卡片不伪造观看入口。
+  const watchLink = focused ? watchHref(focused, perspectiveKey, trackPhase) : null;
   const nearby =
     focused && focused.connections.length > 0
       ? focused.connections
@@ -628,6 +650,11 @@ export default function HomeDiscoveryStage({
                 该策展主题尚未绑定来源与证据：暂无探索入口，不会用演示样例冒充已核验来源。
               </p>
             )}
+            {watchLink ? (
+              <Link className="mo-btn mo-discovery__watch-link" href={watchLink}>
+                进入观看 ↗
+              </Link>
+            ) : null}
           </div>
         </aside>
       )}

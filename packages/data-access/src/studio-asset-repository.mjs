@@ -103,8 +103,12 @@ export function createStudioAssetRepository(pool) {
   const transaction = createAppTransaction(pool, 'STUDIO_IDENTITY_REQUIRED');
   return {
     listProjects(sessionToken) {
+      // 工作区列表必须按当前身份作用域：studio.projects 的 RLS 当前未启用，
+      // 且存在一条 qual=true 的宽松策略，只依赖 RLS 会把他人项目一并返回（跨 Owner 读取）。
       return transaction(sessionToken, async client => (await client.query(`select project_id,project_title,research_scope,lifecycle_status,
-        created_at::text as created_at from studio.projects order by created_at desc,project_id limit 100`)).rows);
+        created_at::text as created_at from studio.projects
+        where owner_user_id = control.current_app_user_id()
+        order by created_at desc,project_id limit 100`)).rows);
     },
     async listPlanAssets(projectId, sessionToken, cursor=null) {
       requireId(projectId);if(cursor!==null)requireId(cursor);

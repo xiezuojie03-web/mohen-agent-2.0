@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import type { AgentDecision, Material } from "@mohen/agent-runtime";
 import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
 import type { Beat, DirectorPlan, WorkPanels } from "../../lib/studio-creation";
@@ -1176,6 +1177,12 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   // 也不改变 U0—U4 确认状态（打开或切换阶段都不是确认）。
   const [stage, setStage] = useState(0);
   const [stagePinned, setStagePinned] = useState(false);
+  // 交互就绪标记：服务端已渲染五阶段入口，但点击只有在客户端水合后才生效。
+  // 该标记只用于如实区分「已水合」与「尚未水合」，不改变任何阶段/U 门状态。
+  const [stageInteractive, setStageInteractive] = useState(false);
+  useEffect(() => {
+    setStageInteractive(true);
+  }, []);
   useEffect(() => {
     if (!stagePinned) setStage(activeStage);
   }, [activeStage, stagePinned]);
@@ -1292,7 +1299,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         </div>
       </header>
 
-      <nav className="studio__journey" role="tablist" aria-label="Studio五阶段工作旅程">
+      <nav className="studio__journey" role="tablist" aria-label="Studio五阶段工作旅程" data-stage-interactive={stageInteractive ? "true" : "false"}>
         {STAGE_LABELS.map((s, i) => {
           const gate = gates[i];
           return (
@@ -2077,6 +2084,12 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               {submitMsg}
             </div>
           )}
+          {/* C-04：Studio 只把用户带到「已发布作品」的入口，不直达某件作品、不绕过 Admin 治理与发布指针。 */}
+          <div className="studio__submit-msg">
+            <Link className="studio__quiet-btn" href="/watch">
+              查看已发布作品 ↗
+            </Link>
+          </div>
         </section>
         )}
       </main>

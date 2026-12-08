@@ -226,7 +226,7 @@ interface DemoAdminState {
   decided: Array<{ work_id: string; revision_id: string; title: string; revision_no: string; content: string; created_at: string; decision_at: string; decision: "CHANGES_REQUESTED" | "APPROVED" | "REJECTED"; published: boolean }>;
   pending: Array<{ work_id: string; revision_id: string; title: string; revision_no: string; content: string; created_at: string }>;
   users: Array<{ user_id: string; email: string; username: string; roles: string[]; status: string; created_at: string }>;
-  published: Array<{ work_id: string; revision_id: string; title: string; revision_no?: string | number; published_at?: string }>;
+  published: Array<{ work_id: string; revision_id: string; title: string; revision_no?: string | number; published_at?: string; content?: string }>;
   /** A-02：统一治理任务投影（四队列只读投影，引用原始表主键/版本，不复制决定真源）。 */
   governanceTasks: Array<{
     task_id: string;
@@ -304,8 +304,14 @@ function initialAdminState(): DemoAdminState {
       { user_id: "demo:user/reviewer", email: "demo-reviewer@mohen.local", username: "演示审核", roles: ["reviewer"], status: "active", created_at: "演示时间" },
       { user_id: "demo:user/operator", email: "demo-operator@mohen.local", username: "演示运营", roles: ["operator"], status: "active", created_at: "演示时间" },
     ],
+    // C-04：Demo 发布投影与 WATCH Demo 目录同源——WATCH 只消费这里存在的精确 work+revision。
+    // 在 Admin 下架撤回后，WATCH 目录与直接入口都必须拒绝该作品（Demo 内可验证的发布资格闭环）。
     published: [
-      { work_id: "demo:work/published-jinze", revision_id: "demo:revision/1", title: "演示作品 · 已发布金泽", revision_no: "1", published_at: "演示时间" },
+      { work_id: "demo:work/jinze-bridges-chronicle", revision_id: "demo:revision/3", title: "金泽桥梁志", revision_no: "3", published_at: "演示时间" },
+      { work_id: "demo:work/waterside-temples", revision_id: "demo:revision/1", title: "水岸寺院", revision_no: "1", published_at: "演示时间" },
+      { work_id: "demo:work/waterside-daily-life", revision_id: "demo:revision/2", title: "水边日常", revision_no: "2", published_at: "演示时间" },
+      { work_id: "demo:work/home-shanghai-maps", revision_id: "demo:revision/1", title: "黄浦江畔的两张城市地图", revision_no: "1", published_at: "演示时间" },
+      { work_id: "demo:work/home-waterfront-records", revision_id: "demo:revision/1", title: "水岸的两种记录", revision_no: "1", published_at: "演示时间" },
     ],
     governanceTasks: [
       {
@@ -672,7 +678,7 @@ async function adminDemoResponse(path: string, init?: RequestInit): Promise<Resp
     const work = state.decided.find((w) => w.work_id === workId && w.decision === "APPROVED" && !w.published);
     if (!work) return jsonResponse({ ok: false, reason: "demo_not_approved" }, 409);
     work.published = true;
-    state.published.unshift({ work_id: work.work_id, revision_id: work.revision_id, title: work.title, revision_no: work.revision_no, published_at: "演示时间" });
+    state.published.unshift({ work_id: work.work_id, revision_id: work.revision_id, title: work.title, revision_no: work.revision_no, published_at: "演示时间", content: work.content });
     writeAdminState(state);
     return jsonResponse({ ok: true, published_pointer_id: `demo:pointer/${workId}`, simulated: true });
   }
@@ -737,6 +743,31 @@ export function setDemoStudioDirectionReturned(value: boolean): void {
 export function readAdminDemoSnapshot(): DemoAdminState | null {
   const raw = readDemoSession()?.adminState;
   return raw && asRecord(raw).version === ADMIN_STATE_VERSION ? raw as unknown as DemoAdminState : null;
+}
+
+export interface DemoPublishedWork {
+  workId: string;
+  revision: string;
+  title: string;
+  revisionNo: string | null;
+  content: string | null;
+}
+
+/**
+ * C-04：Demo 发布投影的唯一读取口（WATCH 目录与 Admin 已发布列表同源）。
+ * 返回 null 表示当前 DemoSession 尚未建立 Admin 状态（按键不存在 ≠ 空发布列表）；
+ * 返回空数组表示 Admin 演示里确实没有已发布作品（例如全部被下架撤回）。
+ */
+export function readAdminDemoPublishedWorks(): DemoPublishedWork[] | null {
+  const snapshot = readAdminDemoSnapshot();
+  if (!snapshot) return null;
+  return snapshot.published.map((entry) => ({
+    workId: entry.work_id,
+    revision: entry.revision_id,
+    title: entry.title,
+    revisionNo: entry.revision_no != null ? String(entry.revision_no) : null,
+    content: typeof entry.content === "string" ? entry.content : null,
+  }));
 }
 
 export const DEMO_WORKBENCH_DISCLAIMER = `${DEMO_DISCLAIMER} · 模拟操作只写 DemoSession，不产生真实业务副作用。`;

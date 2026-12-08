@@ -39,7 +39,9 @@ test("W-01 gallery renders curated world then immersive reader with honest HOLD 
   await mockCatalogue(page, [WORK_A, WORK_B]);
   await page.goto("/watch");
   // 首次进入：策展作品世界（不自动打开阅读器）。
-  await expect(page.getByRole("heading", { name: "沿着编辑策展，进入一部完整作品" })).toBeVisible();
+  // STC-06-R R4 定点整改：世界标题按 PDW-06 R4 `#watchWorld` 与 B3 §11.8.2 A1 改为「在作品中，继续发现」
+  // （旧行为：「沿着编辑策展，进入一部完整作品」）。属于原型基线对齐，非能力删减。
+  await expect(page.getByRole("heading", { name: "在作品中，继续发现" })).toBeVisible();
   await expect(page.locator(".watch-world__grid .watch-world-card")).toHaveCount(2);
   await expect(page.locator(".watch-world__grid")).toContainText("夹具作品甲");
   await expect(page.locator(".watch-world__grid")).toContainText("夹具作品乙");
@@ -107,7 +109,7 @@ test("C-06 watch registers on the global host and unregisters on leave", async (
   await expect(page.locator(".mohen-context-summary")).not.toContainText("观看 WATCH");
 });
 
-test("W-01 Demo curated world renders 3 fixtures and opens a demo work", async ({ page }) => {
+test("W-01 Demo curated world renders fixtures and opens a demo work", async ({ page }) => {
   await page.addInitScript(() => {
     sessionStorage.setItem("mohen:demo-session:v1", JSON.stringify({
       schemaVersion: 1,
@@ -124,7 +126,9 @@ test("W-01 Demo curated world renders 3 fixtures and opens a demo work", async (
     }));
   });
   await page.goto("/watch");
-  await expect(page.locator(".watch-world__grid .watch-world-card")).toHaveCount(3);
+  // STC-06-R：演示目录新增 2 件与 HOME 策展卡绑定的演示作品（C-02 身份链），
+  // 计数由 3 更新为 5；世界仍为单一策展网格，不拆成标签页。
+  await expect(page.locator(".watch-world__grid .watch-world-card")).toHaveCount(5);
   await expect(page.locator(".watch-world")).toContainText("演示样例");
   // 打开一个演示作品，进入演示阅读器。
   await page.locator(".watch-world-card", { hasText: "金泽桥梁志" }).click();

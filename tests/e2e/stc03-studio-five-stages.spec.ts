@@ -40,7 +40,11 @@ test("S-01 switching stage tabs keeps one stage and does not confirm any U gate"
   await registerBrowserSession(page, "stc03-s01-switch");
   await page.goto("/studio");
 
-  const tabs = page.getByRole("tablist", { name: "Studio五阶段工作旅程" }).getByRole("tab");
+  const journey = page.getByRole("tablist", { name: "Studio五阶段工作旅程" });
+  // 服务端渲染已带 aria-selected，但点击要等客户端水合完成；否则会点到尚未挂上事件的面板
+  // （组合执行下的顺序相关偶发失败即由此产生）。这里等待真实水合标记，不放宽任何断言。
+  await expect(journey).toHaveAttribute("data-stage-interactive", "true");
+  const tabs = journey.getByRole("tab");
   await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
 
   await tabs.nth(3).click();

@@ -19,6 +19,12 @@ function normalize(value: unknown): WatchDemoSnapshot {
     chapter: typeof v.chapter === "number" && Number.isFinite(v.chapter) && v.chapter >= 0 ? v.chapter : 0,
     filter: typeof v.filter === "string" ? v.filter : null,
     returnAnchor: typeof v.returnAnchor === "string" ? v.returnAnchor : null,
+    lastOpenedWorkId: typeof v.lastOpenedWorkId === "string" ? v.lastOpenedWorkId : null,
+    lastOpenedRevision: typeof v.lastOpenedRevision === "string" ? v.lastOpenedRevision : null,
+    lastOpenedChapter:
+      typeof v.lastOpenedChapter === "number" && Number.isFinite(v.lastOpenedChapter) && v.lastOpenedChapter >= 0
+        ? v.lastOpenedChapter
+        : 0,
   };
 }
 
@@ -40,21 +46,45 @@ function mutateWatch(mutator: (s: WatchDemoSnapshot) => WatchDemoSnapshot): Watc
 }
 
 export const watchDemoRepository = {
-  /** 打开一个 Demo 作品（重置到第一章）。 */
+  /** 打开一个 Demo 作品（重置到第一章）；同时记入「接续上一次体验」。 */
   openWork(workId: string, revision: string) {
-    return mutateWatch((s) => ({ ...s, openWorkId: workId, openRevision: revision, chapter: 0 }));
+    return mutateWatch((s) => ({
+      ...s,
+      openWorkId: workId,
+      openRevision: revision,
+      chapter: 0,
+      lastOpenedWorkId: workId,
+      lastOpenedRevision: revision,
+      lastOpenedChapter: 0,
+    }));
   },
-  /** 切换章节。 */
+  /** 切换章节（同时更新最近停留章节，供世界页「继续体验」使用）。 */
   setChapter(chapter: number) {
-    return mutateWatch((s) => ({ ...s, chapter }));
+    return mutateWatch((s) => ({
+      ...s,
+      chapter,
+      lastOpenedChapter: s.openWorkId ? chapter : s.lastOpenedChapter,
+    }));
   },
   /** 设置主题筛选；null 表示全部。 */
   setFilter(filter: string | null) {
     return mutateWatch((s) => ({ ...s, filter }));
   },
-  /** 返回策展作品世界（关闭当前作品）。 */
+  /** 设置来源返回锚点（C-02/C-03/C-04 交入），用于回到世界/来源工作面。 */
+  setReturnAnchor(returnAnchor: string | null) {
+    return mutateWatch((s) => ({ ...s, returnAnchor }));
+  },
+  /** 返回策展作品世界（关闭当前作品）；「接续上一次体验」保留，不被关闭动作清除。 */
   closeWork() {
-    return mutateWatch((s) => ({ ...s, openWorkId: null, openRevision: null, chapter: 0 }));
+    return mutateWatch((s) => ({
+      ...s,
+      openWorkId: null,
+      openRevision: null,
+      chapter: 0,
+      lastOpenedWorkId: s.openWorkId ?? s.lastOpenedWorkId,
+      lastOpenedRevision: s.openRevision ?? s.lastOpenedRevision,
+      lastOpenedChapter: s.openWorkId ? s.chapter : s.lastOpenedChapter,
+    }));
   },
   /** 重置 WATCH Demo 子树（随「退出演示」一并清理）。 */
   reset() {
