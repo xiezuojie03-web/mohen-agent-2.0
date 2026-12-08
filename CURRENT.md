@@ -1,6 +1,8 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-08（UTC+8）
+本轮Live-first依据清理与M5→PDW接续审查最终main HEAD：`881015b918bf25c1c8ccd25480a9b554b6f5646c`。
+最新CI：`48061253996` FAILURE；typecheck PASS、505条单元测试PASS、K3 traceability PASS；失败于`guard:isolated-db-fixtures`（3条Personal迁移未进入`test-k3-db.mjs`及`test-mab-http.mjs`两条隔离链），Production Build/Auth Coverage未执行。
 本轮STC-01独立设计基线审查起始main HEAD：880da1598677b0a6acd2540c595bffa44809605f
 本轮审查报告与权威状态同步提交序列：见progress.md MAB-STC-01-DESIGN-AUDIT-01回执
 STC-01代码/测试/文档提交：SHA见progress.md最新回执（MAB-STC-01-V15-01）
