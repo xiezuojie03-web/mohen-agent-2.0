@@ -279,6 +279,16 @@ export default {
 
 export { createImportedMaterialRepository } from './imported-material-repository.mjs';
 export { createNotificationRepository } from './notification-repository.mjs';
+// G1 Principal / Account 映射（B3 V1.15 §11.7.2）。
+export {
+  createPersonalIdentityRepository,
+  PERSONAL_IDENTITY_ERRORS,
+} from './personal-identity-repository.mjs';
+// G2 PersonalDataGrant 授权对象、状态机与追加式审计（B3 V1.15 §11.7.3）。
+export {
+  createPersonalGrantRepository,
+  PERSONAL_GRANT_REASONS,
+} from './personal-grant-repository.mjs';
 export { createHistoricalSpaceEvidenceRepository, classifyHistoricalSpaceEvidence, summarizeHistoricalSpaceEvidence } from './historical-space-evidence-repository.mjs';
 export { getNodePgPool } from './node-pg-client.mjs';
 export { createStudioAssetRepository } from './studio-asset-repository.mjs';

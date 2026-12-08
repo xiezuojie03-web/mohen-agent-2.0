@@ -309,6 +309,69 @@ export interface NotificationRepository {
 }
 export declare function createNotificationRepository(pool: {connect: Function}): NotificationRepository;
 
+export interface PersonalPrincipalIdentity {
+  principalId: string;
+  principalStatus: 'ACTIVE' | 'SUSPENDED' | 'CLOSED';
+  linkStatus: 'PENDING_VERIFICATION' | 'VERIFIED' | 'SUSPENDED' | 'UNLINKED';
+  accountUserId: string;
+  verifiedAt: string | null;
+  rowVersion: number;
+  created: boolean;
+}
+export interface PersonalIdentityRepository {
+  ensurePrincipal(sessionToken: string): Promise<PersonalPrincipalIdentity>;
+}
+export declare function createPersonalIdentityRepository(pool: {connect: Function}): PersonalIdentityRepository;
+export declare const PERSONAL_IDENTITY_ERRORS: {
+  IDENTITY_NOT_READY: string;
+  PRINCIPAL_MISMATCH: string;
+};
+
+export interface PersonalDataGrantSummary {
+  grantId: string;
+  granteeType: 'AGENT' | 'INTERNAL_SERVICE' | 'HUMAN_DELEGATE';
+  granteeRef: string;
+  scopeMode: 'EXACT_RESOURCE' | 'CATEGORY';
+  purposeCode: string;
+  allowedActions: string[];
+  status: 'REQUESTED' | 'ACTIVE' | 'SUSPENDED' | 'REVOKED' | 'EXPIRED' | 'REJECTED';
+  issuedAt: string | null;
+  expiresAt: string | null;
+  revokedAt: string | null;
+  revocationReason: string | null;
+  policyVersion: string;
+  grantVersion: number;
+  supersedesGrantId: string | null;
+  auditRef: string;
+}
+export interface PersonalDataGrantRequestInput {
+  granteeType: string;
+  granteeRef: string;
+  scopeMode: string;
+  dataScope: Record<string, unknown>;
+  purposeCode: string;
+  allowedActions: string[];
+  consentBasis: string;
+  policyVersion: string;
+  requestedExpiresAt?: string | null;
+  supersedesGrantId?: string | null;
+}
+export interface PersonalGrantRepository {
+  list(sessionToken: string): Promise<PersonalDataGrantSummary[]>;
+  createRequest(sessionToken: string, input: PersonalDataGrantRequestInput): Promise<{
+    grantId: string; status: string; grantVersion: number; auditRef: string; requestedExpiresAt: string | null;
+  }>;
+  revoke(sessionToken: string, grantId: string, options: { reason: string; expectedVersion: number }): Promise<{
+    grantId: string; status: string; grantVersion: number; revokedAt: string | null;
+  }>;
+  listEvents(sessionToken: string, grantId: string): Promise<Array<{
+    eventId: string; eventType: string; purposeCode: string; action: string | null;
+    requestRef: string | null; occurredAt: string; policyVersion: string;
+  }>>;
+}
+export declare function createPersonalGrantRepository(pool: {connect: Function}): PersonalGrantRepository;
+export declare const PERSONAL_GRANT_REASONS: string[];
+
 export interface HistoricalSpaceEvidenceResult {
   status: 'NO_SPATIAL_CLAIMS' | 'CLAIMS_PRESENT_UNVERIFIED';
   available: boolean;
