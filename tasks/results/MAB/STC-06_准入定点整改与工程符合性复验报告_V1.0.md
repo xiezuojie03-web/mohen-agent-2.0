@@ -294,3 +294,17 @@ C-02 首页进入观看、C-03 探索↔观看仍缺真实起点，根因是 G5 
 **③ Live 个人数据仍未取得 PASS。** 生产迁移与生产 RLS/GRANT 未应用（须 B3 §11.7.8.3 前置与单独专业授权）；个人域 HTTP 层 Live E2E 未执行；`watch_sessions` 目标结构与两条历史行隔离（W-02/W-03）未施工。故本报告 §8 的 Live HOLD 清单**整体仍然有效**，仅「无 `/api/personal/**`」一句改按本节 ① ② 理解。
 
 **④ STC-06 启动条件：已达成，本体未启动。** 依 `STC-03-04-05_批次准出判定报告` V1.1 §7.4，STC-03 已由 `NOT_YET_PASS` 复判为 `PASS_WITH_LIVE_HOLDS`，STC-01—STC-05 五批次均达批次准出，PLAN L870 的启动前置条件满足（`STC06_START_CONDITION_MET`）。该结论为「Demo/工程质量意义的启动条件」，**不包含**生产 DB/RLS/GRANT/Storage/Runtime 接线与部署验证；STC-06 批次启动仍须 Owner 明确指令。
+
+
+## 11. Owner正式裁决与M5→PDW接续审查后续状态（2026-12-08）
+
+本报告§10第④项“STC-06启动条件已达成”仅是旧Demo/工程质量规则下的历史判定，**不再作为当前STC-06准入依据**。Owner已正式确认MAB-LIVE-FIRST-01，并授权按“依据清理→M5→PDW生产能力接续审查→重新定义STC-06”顺序执行。
+
+- 当前唯一施工计划：PLAN V1.74。
+- 当前唯一施工图册：B3 V1.17，特别是§12、§17、§18。
+- M5→PDW生产能力接续审查已完成，详见 `tasks/results/MAB/M5_PDW_Live_First_生产能力接续审查报告_20261208_V1.0.md`。
+- STC-06新范围已获Owner授权进入Live-first实施准备；当前状态为 `STC06_AUTHORIZED_TO_START / LIVE_TEST_ENVIRONMENT_HOLD`。
+- 现有M5真实项目、研究、生产Runner、作品、修订、发布指针等能力必须优先继承/适配，不得因PDW新界面尚未调用而重建。
+- 当前云端10张业务表RLS未启用，M5正式链迁移历史与仓库文件不一致；不得直接在当前生产库创建测试账户或写入测试数据。先建立/核实与生产资源隔离的LIVE_TEST环境并完成真实权限、迁移、服务和持久化验证。
+- 本次裁决不解除生产DB/RLS/GRANT/Storage/Runtime/Provider/部署专业HOLD，也不授权修改生产配置。
+
