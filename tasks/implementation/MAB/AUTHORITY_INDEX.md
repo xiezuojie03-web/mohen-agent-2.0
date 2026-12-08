@@ -114,7 +114,7 @@
 
 ## 5. 阶段B唯一成果与任务输入路线
 
-**当前阶段B/Stage C状态（2026-12-05）：** 阶段B V1.1已由Owner签署；当前唯一总报告内容版本V1.2。B3 V1.4 PASS为旧范围历史结论，B3 V1.5完成专项转译合同但40项Mapping为25 PARTIAL/12 FAIL/3 HOLD/0 PASS；不宣布全局阶段B最终PASS。旧Stage C范围STC-00—STC-06已执行、CI成功并部署，Owner体验签收待完成；新B3 V1.5范围NOT_AUTHORIZED，必须由Owner另行授权。H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA；Live RLS/GRANT、Personal、WATCH进度和MoHen Runtime保持HOLD。
+**当前阶段B/Stage C状态（2026-12-08）：** 阶段B V1.1已由Owner签署；阶段B总报告内容版本V1.2。当前唯一施工计划为PLAN V1.73，唯一全平台施工图册为B3 V1.16；PDW-00—06及R4仍为签收设计基线。Owner正式裁决MAB-LIVE-FIRST-01：不建设Demo产品；允许专用测试账户、隔离LIVE_TEST和少量真实预置数据体验真实业务；Fixture/Mock仅用于自动化测试。B3 §12和§17、PLAN §7已将Live-first设为全局施工/验收规则。历史STC-01—05的PASS_WITH_LIVE_HOLDS及旧STC06_START_CONDITION_MET仅保留历史证据，不能证明真实产品全链路可用；STC-06当前HOLD_BEFORE_START，必须先完成M5→PDW生产能力接续审查、形成能力接续矩阵并经Owner确认新准入。M5真实数据库中已有项目、研究任务、资产、作品、修订、发布指针和生产运行记录；但真实生产执行仍有Runtime/权限/数据治理阻断，10张业务表RLS未启用，相关安全HOLD未解除。H-18仍PARTIAL/BLOCKED_REAL_DATA；Personal Live、WATCH进度Live和MoHen Runtime仍按专业合同保持相应HOLD。
 
 **阶段B阶段级总报告：** `tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（只承载阶段级摘要、状态与成果导航）；当前main Blob SHA `bc67142cb3cb4ca35c006a2b0088fa74c2f03a09`（B5新增§B5后）。
 
@@ -123,11 +123,11 @@
 **当前阶段B关键输入实体基线（2026-12-02核验）：**
 - 阶段B总报告V1.1（阶段级摘要、状态与成果导航；不再承载B0.2矩阵）：当前main Blob SHA `5f7ccd012e02e6219bb68fb6aa90f3e958777876`。
 - B0.2专属报告V1.0（56项矩阵、11项差异/待补证及逐项处理方案）：路径见上方；当前Blob SHA `b99a10487b7013660d8ed9bfb4a8bc14585c3c39`（含Owner正式批准回执及B0.3差异处理结果索引）。
-- B3唯一施工图册V1.4：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `13258f95e23a589c290a7ecbd6f017512e33e905`；原V1.1及V1.2历史状态仅作形成时证据。
+- B3唯一施工图册V1.16：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`；当前Blob SHA `f54877f304cf5a6e81ee91c003ab03209d573421`；V1.4/V1.5及V1.11—V1.15均保留为历史形成记录，当前施工解释以V1.16 §12、§17为准。
 - 原B3-R/B0实质性继承审查矩阵V1.0：`tasks/results/MAB/attachments/MAB-B3R_B0_实质性继承审查矩阵_V1.0.md`，Blob SHA `4c04778c1e072a2f904b2cec3cdd004c981db346`；作为历史实质审查证据及B0本轮待继承核验输入，原记录含OWNER_DECISION_REQUIRED事项；不构成独立阶段或新的权威层级。
 - 每次启动均须从main重新读取实际SHA。SHA变化不自动判为失效，但必须先比较变更内容、确认版本身份及对本任务输入的影响；必要时更新本索引后再继续。
 
-**当前再核验结论优先声明：** 本节B0/B1/B2原始任务描述记录首次执行时的输入、范围和准出条件；不得将其历史措辞（例如仅38项、旧R4输入或WAITING状态）当作本轮当前任务状态。本轮状态以本节开头的当前状态、专项融合报告及B3最终施工图V1.4为准；V1.2仅为历史版本，不作为当前施工输入。
+**当前再核验结论优先声明：** 本节B0/B1/B2原始任务描述记录首次执行时的输入、范围和准出条件；不得将其历史措辞（例如仅38项、旧R4输入或WAITING状态）当作本轮当前任务状态。本轮状态以本节开头的当前状态、专项融合报告及B3当前施工图V1.16为准；V1.2仅为历史版本，不作为当前施工输入。
 
 **B0｜PDW设计权威基线定稿、现行架构/合同差异审查与获批定向修订**
 - **本轮融合后再核验：** PASS；原B0.1—B0.3签收事实保留，当前唯一规范层级已由MHKA-02及其下位体验合同承接，OWNERSHIP_MAP已定点修订。
