@@ -3471,3 +3471,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **接口约束记录（后续调用需注意）：** `POST /api/studio/attachments` 除 `file`／`project_id`／`idempotency_key` 外**必须**带 `rights_declared=true`；`file.name` 不得含路径分隔符或控制字符，否则统一返回 `invalid_original` 400。
 - **仍未解决：** 原件虽已 `STORED_VERIFIED`，但源绑定（`registrationState`）仍为 `UNBOUND`，因为还缺与 `source.raw_items.checksum_sha256` 命中的真实 `source` 登记；因此 `dispatch-authorizations` 仍会返回 `project_source_unbound`，导演方案与发布继续卡在这一层。
 - **证据层：** `PRODUCTION_DEPLOY_VERIFIED` + `PROD_STORAGE_UPLOAD_VERIFIED`。
+
+## 2026-12-09｜`MAB-STC06-SOURCE-ACQUISITION-AUDIT-01`｜更正"Web 无来源获取入口"的错误结论，并查明真实缺口在载体覆盖
+
+- **更正：** 前一条记录写的「D00—D05 只在离线 worker、Web 无入口」是错误结论，源于只列了 `apps/web/app/api` 一级目录。按仓库实况核对，Web 端现成具备完整链路：`studio/research-tasks/[id]/source-selection`、`studio/research-tasks/[id]/source-acquisition`、`studio/research-tasks/[id]/production`、`internal/production-execute`、`internal/gate-review`、`admin/sources`、`admin/assets/candidates`、`governance/gates/*`。离线批次不构成唯一路径。
+- **生产实测（真实任务 `0e17ca5f`，项目 `eec0f2ea`）：** 研究任务产出 21 条真实 `RESEARCH_LEAD`：12 条 Wikimedia Commons 原件（NAJDA-292-0017《松江府志》PDF）＋9 条上海图书馆古籍资源页（含「方志书名·松江府志」）。`GET source-selection` 200 正常返回候选；`POST source-selection` 200 返回 `state=SELECTED`。
+- **真实缺口（证据）：** `POST source-acquisition` 对 Commons PDF 返回 `COMMONS_LOCATOR_UNSUPPORTED`，对 SHL 古籍资源页返回 `SHL_LOCATOR_UNSUPPORTED`；诊断接口同时显示 `storage=STORAGE_PRIVATE_BUCKET_REACHABLE`、`original_registered=false`。代码层确认：Commons 适配器只接受 `.jpg/.jpeg`（`studio-commons-acquisition.ts` L19），SHL 适配器只接受「沪地名志」DMZ 数据集路径（`studio-shl-acquisition.ts` L18-L20）；流水线载体重白名单为 `text/plain`、`image/jpeg`、`image/png`、`image/webp`（`d01-resume-input.mjs` L11、`private-evidence-adapters.mjs` L89-L91），**PDF 全线不支持**。
+- **结论：** 链路的入口、适配器、流水线、原件存储、私有桶都真实存在且可达；当前 21 条线索不可获取的原因是「线索形态（PDF／古籍资源页）与现有获取适配器及载体白名单不匹配」，属于 M5 的载体覆盖缺口，不是缺少 Web 能力。
+- **下一步（待实施）：** ①先用受支持的载体（text/plain 或 jpeg/png/webp）跑通一条真实链路，证明永久链路本身可用；②再评估把 PDF 纳入 D01/私有证据载体白名单（涉及消费者方法、Gate 合同与正文抽取），这是真实的永久能力扩展，不是临时补丁。
