@@ -477,6 +477,8 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 本章是阶段B、阶段C的唯一详细施工计划。阶段B/C均位于阶段A及PDW-00—PDW-06设计工作包之后；开篇路线与§6.1.2仅作阶段关系和门禁概述，本章定义完整任务、交付、验收和关闭条件。PLAN仍是唯一施工权威；阶段B正式报告承载工程交接基线和施工图册；CURRENT只同步状态；progress只记录过程证据。
 
+**Owner Live-first强制解释（MAB-LIVE-FIRST-01，优先于本章所有历史文字）：** 本章及其引用的B3旧章节中出现的“Demo”“DEMO_PASS”“Demo完整体验”“Demo/UI施工包”等，仅保留为历史记录或自动化测试夹具术语，不再代表产品建设阶段、用户体验入口、批次准出条件或STC-06启动条件。所有工作面必须以真实服务、真实认证身份、真实权限、真实数据持久化和真实业务状态为实现目标。允许在隔离LIVE_TEST环境使用专用测试账户和少量真实预置数据体验真实业务；Fixture/Mock仅用于自动化测试。若旧条款与本裁决冲突，以本裁决及B3 V1.16 §12、§17为准。生产安全、权利、RLS/GRANT、Storage、Runtime、费用和部署专业HOLD不因Live-first而解除。
+
 ### 7.1 阶段B｜全平台工程交接与施工准备
 
 **总体使命：** 将PDW-06 R4唯一全平台整合设计基线、PDW-00—PDW-06专项独有约束和M5当前真实工程能力逐项映射，形成开发平台无需猜测产品意图、工程边界、依赖或验收条件即可执行的完整工程交接基线。
@@ -717,7 +719,7 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 
 **当前门状态（2026-12-06 V1.65）：** STC-01与STC-02均已按下列成熟条件判定PASS_WITH_LIVE_HOLDS（见两份报告§16/§14）；执行方脚本化部署浏览器矩阵/真机/读屏仍NOT_RUN，Live专业HOLD未解除。**STC-03仍未启动，等待Owner明确批次启动指令。**
 
-- **STC-01成熟：** D-01—D-03设计裁决已落实；E-01—E-08工程整改有本地真实浏览器证据；仍须完成当前HEAD/当前部署版本的独立设计—代码—施工图复验，确认无未解决P1/P2设计或工程缺陷；完成部署版本浏览器验证及Owner真实体验签收。Live Runtime、数据库/RLS/GRANT等超出本批授权的专业HOLD必须继续显式登记，不得伪装关闭，也不单独阻断已授权UI/Demo范围成熟准出。
+- **STC-01成熟：** D-01—D-03设计裁决已落实；E-01—E-08工程整改有本地真实浏览器证据；仍须完成当前HEAD/当前部署版本的独立设计—代码—施工图复验，确认无未解决P1/P2设计或工程缺陷；完成部署版本浏览器验证及Owner真实体验签收。Live Runtime、数据库/RLS/GRANT等超出本批授权的专业HOLD必须继续显式登记，不得伪装关闭，也不单独阻断已授权且无依赖的真实测试环境UI/服务接续施工。
 - **STC-02成熟：** 必须在STC-01成熟后执行；对HOME/EXP按最终R4与B3 V1.12进行独立设计—代码—施工图复验，修复已确认P1/P2差距，完成本地与部署浏览器验证及Owner真实体验签收；Live/H-13/H-18等专业HOLD按原合同独立保留。
 - **STC-03启动门：** 只有STC-01和STC-02均满足上述成熟条件、对应正式复验结论更新且Owner明确授权后，方可启动。此为Owner附加的当前执行冻结门，优先于原先“按Mapping依赖可并行”的一般施工组织规则。
 - 本门不改变STC-03本身的设计图册、Mapping责任和专业合同，不授权STC-03施工，也不改变STC-04/STC-05各自原有依赖；除非Owner另行明确调整，不得将STC-04/STC-05擅自提前或纳入本门的串行链。
@@ -772,14 +774,14 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 7. **准出条件：** 新范围Owner授权明确；B3 V1.5与PLAN V1.55一致；main/CI/环境/宿主/回滚均可验证；STC-01依赖明确。否则STAGE_C_NOT_AUTHORIZED/HOLD。
 8. **失败状态：** 授权缺失HOLD；CI/宿主不可用CI_BLOCKED；环境证据不足NOT_VERIFIED；未执行施工NOT_RUN。不得以旧STC-00 PASS覆盖本次重新准入。
 
-#### STC-01｜全局体验底座、唯一MoHen Host与Demo运行底座
+#### STC-01｜全局体验底座、唯一MoHen Host与真实测试环境接入底座
 
 1. **输入/权威：** B3 V1.5 §11.2、§12、§13.1—§13.3、§13.6、§13.9；PDW-00、PDW-06 R4；MHKA-02/04/05；EXPERIENCE_CONTRACT、AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、SECURITY_ACCESS_CONTRACT。
-2. **工程范围：** 全局AppShell、导航、账户入口、移动导航、页尾、Token/共享组件；唯一MoHenHost；ContextEnvelope/TaskReceipt/ExecutionReceipt/Checkpoint适配；全局DemoSessionProvider、ModeBanner、Demo路由和网络隔离守卫；通用SurfaceAdapter注册。
+2. **工程范围：** 全局AppShell、导航、账户入口、移动导航、页尾、Token/共享组件；唯一MoHenHost；ContextEnvelope/TaskReceipt/ExecutionReceipt/Checkpoint适配；自动化测试Fixture/Mock隔离设施；LIVE_TEST真实身份/服务接入与环境边界守卫；通用SurfaceAdapter注册。
 3. **保留资产：** 当前layout、GlobalNav、GlobalFooter、MobileNav、design tokens、MohenHost/host-context/adapter-contract、packages/agent-runtime、packages/experience-engine、packages/data-access、M5执行/回执Repository。先评估再改造，不重建同义Runtime。
 4. **必须替换/改造：** 静态悬浮宿主改为统一状态宿主，并支持并列(docked)/浮动(overlay)双呈现模式（桌面端 EXP/Studio/WATCH 并列侧栏让位、HOME/Admin/Personal 低干扰浮层、窄屏自动降级、宽度可调 320—520px）；清除各工作面第二套常驻Agent UI；Adapter从声明式布尔值升级为带getContext/getAllowedActions/getReturnAnchor/subscribeTaskState的适配合同；Host必须能呈现真实状态或明确HOLD。
-5. **API/数据/权限依赖：** 使用B3 §13.1—§13.3公共类型和错误合同；Live请求服务端派生Actor；使用受控M5 Runtime接线；Demo使用单一Fixture graph和sessionStorage，不访问Live API/DB/Provider。
-6. **Demo验收：** 能进入/退出/重置Demo；全局MoHen能展示建议、确认、模拟任务、Receipt、结果返回；页面导航后同一Demo任务和上下文不丢失；网络拦截证明无Live调用。
+5. **API/数据/权限依赖：** 使用B3 §13.1—§13.3公共类型和错误合同；Live请求服务端派生Actor；使用受控M5 Runtime接线；自动化测试Fixture/Mock与LIVE_TEST真实服务隔离；LIVE_TEST不使用DemoActor、DemoSession或客户端模拟状态。
+6. **测试设施验收：** Fixture/Mock仅在自动化测试中运行并验证隔离，不建设面向Owner的Demo入口；LIVE_TEST中全局MoHen只呈现真实Runtime状态或诚实HOLD。
 7. **Live验收：** Host只有在真实Runtime事件、TaskReceipt和权限接线通过后才可显示RUNNING/COMPLETED；仅静态组件或Adapter注册不能通过。
 8. **回归/证据：** 单一Host实例、各路由挂载、状态转换、键盘/移动端、Demo网络隔离、真实事件与Receipt、CI和精确Commit。
 9. **禁止事项：** 不创建第二Agent/Runtime/ExecutionReceipt；不使用service_role/postgres作为浏览器通道；不把Demo执行标为真实Provider执行。
@@ -789,7 +791,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 #### STC-02｜HOME知识世界与EXP对象驱动探索
 
 1. **输入/权威：** B3 V1.12 §11.3.1—§11.3.7、§11.4.1—§11.4.13、§11.9、§12.3、§13.1—§13.9（§13.4—§13.5仅用于Live HOLD/授权边界）；EXP按§11.4.1最小读取PDW-03与PDW-00指定章节；PDW-01 §23.2—§24.6及§27、PDW-00 §9.2—§9.6、PDW-03相关正式合同、PDW-06 R4；现有read_model、G5、ExperienceEngine、EXP证据合同。HOME只按B3 §11.3.1规定的最小来源路线读取，不重读无关PDW历史。
-2. **工程范围：** HOME六视角连续横向策展舞台、27项Demo身份、多尺度卡片、自动漫游/暂停/附近线索/对象聚焦/返回锚点；EXP对象驱动舞台、八类对象生命周期、证据/空间/时间/关系、分支/轨迹/回退/恢复；C-01 HOME→EXP。
+2. **工程范围：** HOME六视角连续横向策展舞台、27项稳定内容身份、多尺度卡片；27项身份不要求用模拟内容填满，LIVE_TEST可先使用少量真实测试记录、自动漫游/暂停/附近线索/对象聚焦/返回锚点；EXP对象驱动舞台、八类对象生命周期、证据/空间/时间/关系、分支/轨迹/回退/恢复；C-01 HOME→EXP。
 3. **保留资产：** HomeDiscoveryStage、home-perspectives、readProductionRelationSummary、现有read_model与G5；ExploreWorkbench、ExplorationModel、现有explore_sessions、空间证据读取及ExperienceEngine。保留真实数据源，不保留与R4冲突的旧布局作为最终主体。
 4. **必须替换/改造：** HOME从视角切换/单视角Feed改为连续横向策展；cardId必须稳定且对象引用typed；EXP从普通表单/内存模型升级为可恢复状态和事件模型；HOME→EXP传递对象Revision、source/evidence refs和卡片位置。
 5. **API/Schema/权限：** 按B3 §13.3 EXP API及§13.4 explore_sessions/event候选；Owner-only默认拒绝；RLS/GRANT逐表验收；H-18高级空间能力继续独立HOLD，不伪造正向证据。
