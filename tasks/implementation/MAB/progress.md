@@ -3387,3 +3387,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据层：** `PROD_BACKUP_VERIFIED`（导出＋还原＋哈希比对）。备份文件保存在本机仓库外 `C:\Users\Administrator\.local\mohen-backup\prod_all_own_schemas.sql`（3.84MB，不入库、不含凭据）；复跑脚本 `C:\Users\Administrator\.local\mohen-backup\backup-verify.ps1`。
 - **边界与未做：** 未写入或修改生产库；未导出 Supabase 托管 schema（auth/storage/realtime/vault/graphql）；未验证 Supabase Storage 对象桶内字节的备份（媒资字节不在本次范围，另需专业授权与方案）；未执行任何生产 RLS/GRANT/迁移变更。
 - **对 STC-06 的推进：** 启动前置第 4 条①已达成；②③④（测试账户、不触碰既有记录的约束、隔离负向证明取自本地链与 CI）中③④已具备，②待 Owner 侧真实账户体验时落实。原阻断项「生产备份缺失」关闭。
+
+## 2026-12-08｜`MAB-STC06-PROD-RECONCILE-01`｜生产结构与仓库迁移只读核对
+
+- **目的：** PLAN V1.75 §7.2 启动前置与 B3 §18.4 第 2 步「M5 正式链只读核对」，确定生产实际结构相对仓库迁移到底缺什么。
+- **方法：** 只读连接生产库，导出 `pg_class`（表/RLS/policy）、`pg_proc`（函数/`proconfig`/`prosecdef`）、`supabase_migrations.schema_migrations`；正则解析 `supabase/migrations` 下 117 个正向迁移声明的表与函数，双向比对；未写入任何生产对象。
+- **结论一，生产规模：** 自管 schema 10 个、表 114 张、函数 93 个；`supabase_migrations` 仅登记 48 条，117 个迁移中 **100 个未登记**，说明生产现状**不能靠迁移历史判定**，只能靠实际核验。
+- **结论二，真实缺口只有两处（其余为旧命名造成的假缺失）：**
+  1. `identity` 与 `personal` 两个 schema **整体不存在**——14 张表、13 个函数，对应个人域 G1—G3 三个迁移 `20261208120000/121000/122000`。**个人空间在生产上目前不可用。**
+  2. KAD1 的 `control.consumption_blocks` 表与 `control.request_consumption_block`、`control.kad1_change_account` 两个函数缺失（`202611020910/0920`）。
+  - 其余 51 条「仓库声明但生产缺失」中，绝大多数是旧命名或旧结构（如 `research_task`→`public.research_tasks`、`evidence`→`evidence.*` schema、`claims`→`meaning.*`、`cultural_*` 与 `historical_*` 系列已由 `world.*` 承载），不构成待补缺口。
+- **结论三，反向漂移为零：** 生产没有任何「仓库迁移未声明」的业务表；未声明的 9 项仅为 `mab_backup.m1_*`（历史备份表）与 `information_schema` 系统视图。
+- **结论四，RLS 现状（安全项，非体验阻断）：** 未启用 RLS 的业务表 10 张（`control.artifact_content_columns`、`publication.editorial_decisions/publication_schedules/publication_snapshots/withdrawals`、`studio.director_plans/execution_control_events/execution_controls/submission_snapshots/work_revisions`）；启用 RLS 但**零策略**的表 36 张，其中带真实数据的有 `publication.works`(16)、`public.research_tasks`(44)、`public.research_events`(331)、`public.study_asset_receipts`(375)、`evidence.material_mentions`(488)、`world.dependency_edges`(964)、`director_plans`(21) 等。应用侧 [app-transaction.mjs](packages/data-access/src/app-transaction.mjs#L11) 每个事务均 `set local role mohen_app_runtime`，而该角色 `rolbypassrls=false`；因此上述零策略表的读取只能经 SECURITY DEFINER 函数，或当前路径本身不通——**需在 STC-06 逐面体验时逐表验证，不得据此断言现状可用或不可用**。全部 93 个函数中 `prosecdef=true` 且未固定 `search_path` 的为 0；未固定 `search_path` 的普通函数 31 个。
+- **证据层：** `PROD_RECONCILED_READONLY`。核对脚本为一次性临时文件，执行后已删除；核对原始结论即本条记录。
+- **边界：** 未修改生产任何对象；未评估 Storage 对象桶；未判定零策略表在现有读取路径下是否命中；未下单点结论于「旧命名表是否可删」。
+- **对 STC-06 的推进：** 第 2 步完成。生产侧待变更事项收敛为「个人域三迁移 + KAD1 两迁移」两组新增式 DDL，以及「RLS/GRANT 收口」一项独立安全批次。
