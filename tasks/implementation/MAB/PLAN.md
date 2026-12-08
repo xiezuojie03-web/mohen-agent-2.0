@@ -701,8 +701,8 @@ PDW-02关闭仅表示Studio设计交付和工程交接准备完成，不授权St
 **本阶段唯一产品体验基线：**
 - PDW-00—06最终签收成果是产品体验验收依据；PDW-06 R4是屏幕级布局、视觉层级、工作面关系和交互结构基线。
 - MHKA-00—05及现行专业合同继续约束架构、数据、权限和运行方式；不得以旧代码、旧组件、正式数据为空或专业合同未写明为由缩减PDW体验。
-- B3唯一施工图为原文件路径、当前内容版本V1.11；阶段B唯一总报告为原文件路径、内容版本V1.2；40项Mapping ID和R-01—R-13保持不变。
-- 本节及B3 V1.12是本轮Stage C的唯一施工组织和工程合同入口。旧STC-00—STC-06执行结果仅是B3 V1.4授权范围的历史证据，不自动构成本轮B3 V1.11范围的准入或验收。
+- B3唯一施工图为原文件路径、当前内容版本V1.15；阶段B唯一总报告为原文件路径、内容版本V1.2；40项Mapping ID和R-01—R-13保持不变。
+- 本节及B3 V1.15是当前Stage C的唯一施工组织和工程合同入口。旧STC-00—STC-06执行结果仅是B3 V1.4授权范围的历史证据，不自动构成本轮B3 V1.15范围的准入或验收。
 
 **阶段C重新准入条件：**
 1. 阶段B专项文档修订任务完成，B3 V1.12、阶段B总报告V1.2、PLAN V1.64均已进入main。
@@ -858,7 +858,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 
 #### STC-06｜全平台集成、回归、最终验收与Owner签收
 
-1. **输入/权威：** B3 V1.11全部§11—§16；本PLAN V1.62；阶段B总报告V1.2；STC-01—05批次验收；R-01—R-13；PDW-00—06最终签收成果。
+1. **输入/权威：** B3 V1.15全部§11—§16；本PLAN V1.72；阶段B总报告V1.2；STC-01—05批次验收；R-01—R-13；PDW-00—06最终签收成果。
 2. **工程范围：** 六工作面+唯一MoHen完整集成；Demo全旅程；获准Live服务；同一真实作品从Studio生产、Admin治理、WATCH消费到Personal恢复；全平台回归和Owner真实体验。
 3. **Demo验收：** 六工作面所有关键状态、操作、跨面对象引用、任务回执和恢复可完成；无Live API/DB/Provider调用；退出后清理；Demo结果始终明确标记。
 4. **Live验收：** 对本轮获准且已解除HOLD的服务逐项验证真实API、Schema、RLS/GRANT、Runtime、Receipt、Checkpoint、Revision、rights和撤销；Demo通过不能替代Live通过。
@@ -910,10 +910,10 @@ R-01—R-13测试主题和原关闭标准不变；本表只明确批次覆盖。
 - H-13治理相关约束STC-03。
 - H-16约束真实浏览器/无障碍验收；无浏览器证据不得标PASS。
 - H-18只限制高级空间能力，不阻断已明确的基础观察和安全降级。
-- Supabase Security Advisor当前报告10张业务表RLS关闭；public.explore_sessions/public.watch_sessions开启RLS但无策略，watch_sessions物理字段不足且anon/authenticated表级GRANT过宽；以上按B3 V1.11 §11.8.7、§13.4—§13.5保持Live HOLD，直到逐表迁移、最小RLS/GRANT和负向测试通过。
+- Supabase Security Advisor当前报告10张业务表RLS关闭；public.explore_sessions/public.watch_sessions开启RLS但无策略，watch_sessions物理字段不足且anon/authenticated表级GRANT过宽；以上按B3 V1.15 §11.7.5—§11.7.8、§11.8.7、§13.4—§13.5保持Live HOLD，直到逐表迁移、最小RLS/GRANT和负向测试通过。
 - D-01—D-03继续DEFER；任何HOLD/PARTIAL/DEFER不得因任务改名或批次重排自动解除。
 
-**阶段B历史批次效力边界：** 阶段B总报告V1.1中旧批次分配和旧STC验收保留为历史证据；后续施工唯一以本PLAN V1.62、B3 V1.11和阶段B总报告V1.2为准。旧批次PASS只对原授权范围有效，不得扩展为PDW完整体验PASS。
+**阶段B历史批次效力边界：** 阶段B总报告V1.1中旧批次分配和旧STC验收保留为历史证据；后续施工唯一以本PLAN V1.72、B3 V1.15和阶段B总报告V1.2为准。旧批次PASS只对原授权范围有效，不得扩展为PDW完整体验PASS。
 
 **本次V1.55不改变：** STC-00—STC-06唯一编号、40项Mapping ID、R-01—R-13测试编号、阶段B Owner签署历史、Stage C独立授权要求；不启动任何STC施工，不修改生产代码、数据库、权限、Storage、Vercel或部署配置。
 
