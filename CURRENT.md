@@ -12,20 +12,22 @@ STC-01本批验收地址与部署读回（MAB-STC-01-ACCEPT-ADDR-01）：页尾A
 STC-01收口＋STC-02自身能力＋C-01连续自主施工（MAB-STC-02-EXECUTE-01，Owner 2026-12-06授权）：代码与测试提交`7675c9c3`（父`551150b7`），文档提交`4c16a8de`；CI `build` SUCCESS（代码 run 47622133281、文档 run 47623116793）；本地真实Chromium复核与生产构建通过；证据层`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`；部署浏览器矩阵、正式验收地址、真机/读屏与Owner体验签收仍NOT_RUN；见progress.md对应回执
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
-当前施工计划：tasks/implementation/MAB/PLAN.md V1.74
+当前施工计划：tasks/implementation/MAB/PLAN.md V1.75
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
 B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.17；HOME §11.3、EXP §11.4、Studio §11.5、Admin §11.6、Personal Space §11.7、WATCH §11.8.1—§11.8.8及C-02—C-05 §11.9.1—§11.9.2施工依据已补全；§11.2已回填G-01/G-03/G-04/G-06当前工程事实与屏幕级参数；§11.5.10/§11.6.12已回填STC-03首轮工程事实）
 当前生产别名代码基线：936aa28c（STC-01-R2；生产别名 https://mohen-agent-2-0.vercel.app 当前指向实例 mohen-agent-2-0-38152buug-napoles1.vercel.app；Vercel CLI 2026-12-05只读核验）。该别名不含STC-02整改代码，未promote。
 本轮验收预览（2026-12-06，最新）：`https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app`（target=preview、READY；源main HEAD `42fa39d1`，含`7675c9c3`整改、`MAB-STC-02-R4-LIVE-EMPTY-01`HOME空态对齐与`MAB-STC-02-EXP-R4-STAGE-01`EXP沉浸式单舞台；`/explore` 服务端骨架含`explore r4-exp`，CSS产物`dfe5b3e5474ba375.css`含`r4-exp-caption`/`r4-exp-demo-stage`）；未promote、未改生产别名与Vercel配置；部署已开启Deployment Protection（Vercel Authentication），执行方以`vercel curl`旁路读回，匿名访问仍302。上一版预览`https://mohen-agent-2-0-iojwbki9r-napoles1.vercel.app`（源`cc7dada0`）已被取代。
 当前活动任务：`MAB-STC-03-EXECUTE-01-R2`（STC-03 第二轮 S-10/A-11 Demo Fixture 与零 API 分流，已完成并停止）；`MAB-STC-05-AUTH-01`（STC-05，Owner 2026-12-06 授权启动，与 STC-03/STC-04 并行）——STC-03 首轮（`cd842366`）完成 Studio 中心舞台重构（S01/S07/S09）与 Admin 四队列＋任务详情（A01/A02/A10）；第二轮（`62c20114`）完成 S-10/A-11 版本化 Demo Fixture 与零 API 分流，修复 Demo 方案 ID URL 编码缺陷。证据层 `LOCAL_BROWSER_VERIFIED`／`PRODUCTION_BUILD_VERIFIED`／`DEPLOY_READBACK_VERIFIED`（内容级）：隔离工作树 STC-03 规格 14/14 PASS，STC-01/STC-02 回归 40/40 PASS（共 54/54）；CI `build` job 全绿（run 47671310225）；Preview `https://mohen-agent-2-0-iomdxzm7f-napoles1.vercel.app` READY 并读回 Studio/Admin Demo 入口。`MAB M1 isolated HTTP` 既有红灯未修复（12-04 起连续、非本批引入）。部署浏览器矩阵、物理真机与真实屏幕阅读器 NOT_RUN，未取得 Demo/Live 全旅程验收与 Owner 体验签收。上一任务：`MAB-STC-02-EXECUTE-01`（Owner 2026-12-06授权连续自主施工：STC-01全局底座收口＋STC-02自身能力＋C-01连接）已完成并停止，起始main HEAD `551150b7`，交付代码/测试提交 `7675c9c3`、文档提交 `4c16a8de`。结论`EXECUTE_DONE / LOCAL_BROWSER_VERIFIED / PRODUCTION_BUILD_VERIFIED / OWNER_SIGNOFF_NOT_DONE`：STC-02报告§8的4项P1（C-01对象身份、EXP对象驱动主视觉、回退/分支语义、返回锚点）与3项P2（无缝循环、建议—确认闭环、旅程断言）已按§10顺序整改并有本地真实Chromium证据；整改中另修复STC02-HYD-01（演示模式刷新水合不匹配）、STC02-MOB-01（≤767px视角dock与漫游控件被固定主导航覆盖）、STC02-CFG-01（未绑定来源策展主题的诚实HOLD路径）；STC-01的E-01—E-08经复验与`tests/e2e/stc01-global-shell.spec.ts`21项通过确认仍成立。验证：typecheck PASS、`pnpm test:unit` 993过/2败（均为`mab-m5-formal-chain-wiring`本地隔离库数据依赖，长期登记、非本批回归）、STC-01/STC-02 E2E 40项中39过（唯一失败为dev冷编译下导航超时，隔离复跑5/5过并已把等待上限提到30s）、生产构建PASS、CI `build` SUCCESS（run 47622133281）。`MAB-STC-01-DESIGN-AUDIT-01`与STC-02报告V1.0的FAIL总判定**不撤销**，由独立复验或Owner裁决更新；本轮验收预览已创建并读回（见上行），部署侧浏览器矩阵、物理真机、真实屏幕阅读器与Owner体验签收仍NOT_RUN。Live Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18继续HOLD。
 
-### 当前断点（2026-12-08｜`MAB-PERSONAL-G1-G3-EXECUTE-01`，本块取代上面历史快照作为最新断点）
+### 当前断点（2026-12-08｜`MAB-LIVE-FIRST-PROD-ACCEPT-01`，本块取代上面历史快照作为最新断点）
 
-- **施工依据：** PLAN V1.72 §12.1—§12.10；B3 V1.15 §11.7.2—§11.7.9。Owner 已明确「技术问题由执行方决断，不推给 Owner」；三项产品语义仍未签认，一律按保守行为执行。
-- **本批已完成（提交 `eacaf9d3`＝G1+G2、`42e49b05`＝G3）：** G1 `identity.principals`/`principal_accounts`＋受控幂等 `ensure_current_principal()`＋`GET /api/personal/principal`；G2 `personal.personal_data_grants`＋追加式 `grant_events`＋用途/受托方注册表（空表=默认DENY）＋`current_grant_allows()` 消费端重验＋Grant API（激活端点保持 `GRANT_ACTIVATION_HOLD`）；G3 四类个人对象（Save/Collection+Item/ActionNote/Tag+Assignment）＋typed ref 注册表与精确 Revision 解析＋写入回执幂等＋CAS＋软删除＋RLS/GRANT。
-- **证据层：** `TYPECHECK_VERIFIED`、`UNIT_VERIFIED`（14/14）、`LOCAL_ISOLATED_DB_VERIFIED`（mohen_dev 实跑迁移可重入、回滚脚本与 PDM 负向矩阵）。生产迁移/生产 RLS/GRANT、HTTP 层 Live 个人数据 E2E、`watch_sessions` 目标结构与历史行隔离（STC-05 W-02/W-03）均 **NOT_RUN**，Live 个人数据未取得 PASS。
-- **STC-06 当前状态：`STC06_AUTHORIZED_TO_START / LIVE_TEST_ENVIRONMENT_HOLD`。** 2026-12-08旧规则下的`STC06_START_CONDITION_MET`仅保留为历史判定；依Owner正式裁决`MAB-LIVE-FIRST-01`及PLAN V1.74/B3 V1.17，Demo完整性不再构成产品准出或STC-06启动条件。M5→PDW生产能力接续审查已完成，报告见tasks/results/MAB/M5_PDW_Live_First_生产能力接续审查报告_20261208_V1.0.md；新STC-06已获Owner授权进入Live-first实施准备。当前仅受LIVE_TEST安全云端环境未就绪阻断，尚不能发放测试账户或宣称真实端到端可用。
-- **当前下一动作：** STC-06已获Owner授权进入Live-first实施准备。第一项工作是核实/建立与生产资源隔离的LIVE_TEST云端环境；之后按M5接续审查矩阵优先接入既有Studio研究/创作/版本/投稿/发布能力，再完成HOME/EXP/Admin/WATCH/Personal/MoHen Host的真实服务接线。当前生产库10张业务表RLS未启用，正式链迁移历史与仓库不一致，不得直接发放测试账户或写入生产库；新云资源/费用须先取得Owner明确授权。生产DB/RLS/GRANT/Storage/Runtime/部署仍受专业HOLD及单独授权约束。
+- **施工依据：** PLAN V1.75 §7.2 STC-06；B3 V1.17 §12、§17—§18；M5→PDW生产能力接续审查报告V1.0。
+- **Owner 2026-12-08 裁决「按生产验收走」：** 不新建LIVE_TEST隔离云端环境；以现有生产库（Supabase `fwrhxddcpkibsnmddcfl`）＋Vercel部署作为Owner真实体验入口。此前`STC06_AUTHORIZED_TO_START / LIVE_TEST_ENVIRONMENT_HOLD`作为历史状态不再有效。
+- **裁决依据（本轮实测）：** `apps/web`无任何Supabase客户端依赖、无anon key下发，全部数据访问经服务端`createAppTransaction`的`set local role mohen_app_runtime`；历史M5只有生产与本地隔离链两级环境；唯一用户即Owner；STC-06终局本就要求`LIVE_PRODUCTION_ACCEPTED`与`OWNER_ACCEPTED`。
+- **STC-06启动口径（取代原LIVE_TEST前置）：** ①完整库备份＋可验证还原证据（导出—还原—哈希比对）；②专用真实测试账户，真实认证，非DemoActor；③体验期只新建测试Project/作品，不改动既有17个真实Project等记录；④跨Owner/匿名隔离负向证明取自`scripts/test-k3-db.mjs`、`scripts/test-mab-http.mjs`与CI，不在生产库造数。
+- **降级为并行任务：** 生产库10张表RLS未启用、正式链迁移历史不一致、public.explore_sessions/watch_sessions无行策略、20个mutable search_path函数与12组重复宽松策略，转为独立生产安全任务，不阻断STC-06启动，仍须单独专业授权。
+- **当前阻断：** CI最新run `48061253996` FAILURE于`guard:isolated-db-fixtures`——三条Personal迁移未进入两条隔离链；本地已复现6条VIOLATION。本批先修此红灯。
+- **下一动作：** 修CI红灯 → 生成生产库完整备份并验证还原 → 按B3 §18.4接续M5真链并逐面接通HOME/EXP/Admin/WATCH/Personal/MoHen Host → Owner在生产真实环境完成体验签收。
 
 ## 1. 当前授权与状态
 

@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.74
+版本：V1.75
+
+本版更新（V1.75 / 2026-12-08，`MAB-LIVE-FIRST-PROD-ACCEPT-01`）：Owner依据Live-first路线裁决，**取消新建LIVE_TEST云端隔离环境作为STC-06启动前置**。依据：当前唯一用户即Owner本人，历史M5运行环境只有生产（Supabase+Vercel）与本地隔离测试链两级，不存在第三级；`apps/web`无任何Supabase客户端依赖、无anon key下发，全部数据访问经服务端`set local role mohen_app_runtime`事务，生产库RLS未启用属平台侧卫生问题而非网页可利用面；STC-06终局本就要求`LIVE_PRODUCTION_ACCEPTED`与`OWNER_ACCEPTED`。因此STC-06改为**生产真实验收路线**：以现有生产库+部署作为Owner真实体验入口，启动前置改为「库备份与可验证还原证据齐备＋专用真实测试账户＋不触碰既有真实业务数据的操作约束＋跨Owner隔离证明取自既有本地隔离链与CI」。生产RLS/GRANT整改从STC-06启动前置降级为并行独立生产安全任务，不阻断本批启动，仍须单独专业授权。本版不解除任何生产DB/权限/Storage/Runtime/付费Provider/部署授权门，不改变STC编号、40项Mapping、R-01—R-13及准出分层。
 
 本版更新（V1.74 / 2026-12-08，MAB-M5-PDW-LIVE-CONTINUITY-01）：依据清理已完成；M5→PDW生产能力接续审查已完成，详细证据见tasks/results/MAB/M5_PDW_Live_First_生产能力接续审查报告_20261208_V1.0.md及B3 V1.17 §18。审查确认M5真实项目、研究任务、D00—D05 Runner、DirectorPlan、Work/Revision、正式投稿/发布与WATCH读取能力仍存在，必须优先KEEP/ADAPT，不得无依据重建。HOME/EXP/Admin部分/Personal/MoHen Host仍有Live接线缺口；真实执行受Registry、私有原件、Gate、RLS/GRANT、Runtime和环境门阻断。Owner已授权按既定顺序进入重新定义的STC-06，当前状态为STC06_AUTHORIZED_TO_START / LIVE_TEST_ENVIRONMENT_HOLD。当前Supabase云端10张业务表RLS未启用，且迁移历史与仓库正式链迁移不一致，禁止直接以当前生产库发放测试账户；先建立/核实安全隔离的LIVE_TEST环境。不得将环境阻断转化为Demo交付，也不得未经授权创建付费云资源或修改生产配置。
 
@@ -865,19 +867,19 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 #### STC-06｜全平台真实系统集成、回归、最终验收与Owner签收
 
 **启动前置（强制，未满足不得启动STC-06）：**
-1. 本PLAN V1.73与B3 V1.17的Live-first依据清理已进入main并完成交叉引用核验。
+1. 本PLAN V1.75与B3 V1.17的Live-first依据清理已进入main并完成交叉引用核验。
 2. 完成独立的M5→PDW生产能力接续审查：以M5真实代码/API/数据库对象/运行证据逐项核验原有研究、创作、任务执行、资产、版本、发布、治理与Agent能力；输出唯一能力接续矩阵，标明INHERIT_AS_IS、ADAPT_TO_PDW、BLOCKED_BY_AUTHORITY_OR_ENVIRONMENT、GENUINELY_MISSING或RETIRED_OR_DUPLICATE，每项附精确代码/接口/数据证据和下一步责任。不能以“PDW新界面尚未调用”推定M5能力不存在。
 3. M5能力接续审查中发现的未解释生产能力断点必须关闭，或逐项形成明确HOLD、依赖、Owner决策/专业授权要求；不得将未知项默认为ADD或重建。
-4. 明确LIVE_TEST真实测试环境及专用测试账户的可用范围、隔离资源、认证/权限/数据持久化和回滚证据；生产环境激活、生产迁移、公众开放仍按独立专业授权执行。
-5. 由Owner依据上述证据确认STC-06启动准入。历史STC06_START_CONDITION_MET或READY_FOR_STC06只保留为旧规则下的历史判定，不满足本条新准入。
+4. 真实体验环境与回滚证据（`MAB-LIVE-FIRST-PROD-ACCEPT-01`，2026-12-08 Owner裁决）：以现有生产环境（Supabase生产库＋Vercel部署）作为Owner真实体验入口，不再新建LIVE_TEST隔离云端环境。启动前必须具备：①完整库备份与可验证还原证据（导出—还原—哈希比对，不得只写"已备份"）；②专用真实测试账户，经真实认证，不使用DemoActor；③不触碰既有真实业务数据的操作约束（体验期只新建测试Project/作品，不改动既有真实记录）；④跨Owner/匿名隔离的负向证明取自既有本地隔离链`scripts/test-k3-db.mjs`、`scripts/test-mab-http.mjs`及CI，不得在生产库造数替代。生产RLS/GRANT整改为并行独立生产安全任务，不阻断本批启动，仍须单独专业授权。
+5. 由Owner依据上述证据确认STC-06启动准入。历史STC06_START_CONDITION_MET或READY_FOR_STC06只保留为旧规则下的历史判定，不满足本条新准入。**本条已于2026-12-08由Owner以「按生产验收走」正式授权（`MAB-LIVE-FIRST-PROD-ACCEPT-01`）：第1—3条已达成，第4条按上述生产验收口径执行，STC-06进入实施。**
 
-1. **输入/权威：** B3 V1.17 §11—§17；本PLAN V1.73；阶段B总报告V1.2；STC-01—05批次报告及其Live HOLD清单；M5→PDW生产能力接续审查报告；R-01—R-13；PDW-00—06最终签收成果。
+1. **输入/权威：** B3 V1.17 §11—§17；本PLAN V1.75；阶段B总报告V1.2；STC-01—05批次报告及其Live HOLD清单；M5→PDW生产能力接续审查报告；R-01—R-13；PDW-00—06最终签收成果。
 2. **工程范围：** 六工作面+唯一MoHen完整集成；真实测试账户登录；同一真实测试Project/研究任务/资产/WorkRevision从Studio生产、Admin治理、WATCH消费到Personal恢复；已获准的真实EXP/HOME数据和对象交接；全平台真实服务回归和Owner体验。
-3. **真实业务验收：** 不设Demo产品验收。Owner使用专用测试账户在LIVE_TEST中执行真实委托、研究、认识、创作、版本、提交、治理、发布、观看、进度恢复和个人保存等已获准操作；每项操作调用真实服务、通过真实权限校验并形成可核验持久化记录。允许少量预置测试资料/作品，不要求先建设丰富内容库。
+3. **真实业务验收：** 不设Demo产品验收。Owner使用专用真实测试账户在**生产真实环境**中执行真实委托、研究、认识、创作、版本、提交、治理、发布、观看、进度恢复和个人保存等已获准操作；每项操作调用真实服务、通过真实权限校验并形成可核验持久化记录。允许少量预置测试资料/作品，不要求先建设丰富内容库。体验期只新建测试Project/作品，不改动既有真实业务记录。
 4. **能力边界验收：** 未获专业授权或仍处HOLD的能力明确显示不可用/待授权；不以模拟流程填补。已具备真实实现且无依赖阻断的能力必须接入并可体验，不得因其他能力HOLD而整体回退为Demo。
 5. **跨面验收：** HOME→EXP、HOME→WATCH、EXP↔WATCH、Studio→Admin→WATCH、WATCH↔Personal、任一工作面→唯一MoHen；每条验证同一真实对象、精确Revision、来源/证据、上下文、权限重验、真实Receipt/事件和ReturnAnchor。
 6. **R-01—R-13：** 逐项记录PASS/FAIL/NOT_RUN/NOT_VERIFIED/HOLD；未执行不得写PASS；旧批次J1—J8及Demo/Fixture测试不能替代本轮真实系统回归。
-7. **交付证据：** 精确main commit、CI、LIVE_TEST环境/部署ID、测试账户身份与角色核验（不记录秘密）、浏览器/HTTP、API、DB/RLS/GRANT、Storage、Agent/Provider、真实任务事件/Receipt、跨面旅程、缺陷、HOLD、回滚和Owner签收记录。
+7. **交付证据：** 精确main commit、CI、生产环境/部署ID、测试账户身份与角色核验（不记录秘密）、浏览器/HTTP、API、DB/RLS/GRANT、Storage、Agent/Provider、真实任务事件/Receipt、跨面旅程、缺陷、HOLD、回滚和Owner签收记录。
 8. **禁止事项：** 不以路由200、CI绿灯、组件存在、接口存在、Fixture测试、空态安全或正确显示HOLD代替真实业务体验；不把隔离测试环境通过写成生产环境通过；不修改未获授权的生产配置。
 9. **准出条件：** 已纳入本批的真实系统能力和跨面旅程通过；所有阻断/严重缺陷关闭或获Owner明确接受；所有NOT_RUN/NOT_VERIFIED/HOLD逐项披露；Owner使用真实测试账户完成端到端体验并正式签收。未满足不得宣布STAGE_C_COMPLETE/OWNER_ACCEPTED。
 

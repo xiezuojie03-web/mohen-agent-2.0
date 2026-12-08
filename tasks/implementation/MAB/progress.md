@@ -3357,3 +3357,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **最终main HEAD：** `881015b918bf25c1c8ccd25480a9b554b6f5646c`。最终权威指针：PLAN V1.74；B3 V1.17；PDW交付包总索引V1.4；M5→PDW审查报告V1.0。
 - **最新CI：** run `48061253996` FAILURE。typecheck PASS、505条单测PASS、K3 traceability PASS（85 APIs/152 actions/62 modules/5 screens）；`guard:isolated-db-fixtures`失败，3条Personal迁移未进入`test-k3-db.mjs`与`test-mab-http.mjs`两条隔离链；Production Build/Auth Coverage未执行。
 - **结论：** 本轮只修改设计/施工依据、状态索引与审查报告，未修改生产代码、云端数据库、权限、Storage、Runtime或部署。STC-06已获Owner授权进入Live-first实施准备，当前唯一首要阻断为安全隔离的LIVE_TEST云端环境尚未就绪；当前生产库不得直接开放测试账户。
+
+## 2026-12-08｜`MAB-LIVE-FIRST-PROD-ACCEPT-01`｜STC-06 改为生产真实验收路线并修复隔离链 CI 红灯
+
+- **起始 main HEAD：** `148d054f59df0541f350662255e6ecf2e5ff7f6d`。**任务ID：** `MAB-LIVE-FIRST-PROD-ACCEPT-01`（Owner 2026-12-08「按生产验收走」授权）。
+- **读取的权威依据：** AGENTS、PLAN V1.74、CURRENT、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL；B3 V1.17 §12.1—§12.4、§13.5、§17—§18；M5→PDW 生产能力接续审查报告 V1.0；STC-03-04-05 批次准出判定报告 §7.4/§8。
+- **Owner 裁决：** 取消「新建 LIVE_TEST 云端隔离环境」作为 STC-06 启动前置。依据为本次实测：`apps/web` 无任何 Supabase 客户端依赖（`apps/web/package.json` 依赖清单无 `@supabase/*`），全仓无 anon key 下发至客户端，全部数据访问经服务端 `packages/data-access/src/app-transaction.mjs` 的 `set local role mohen_app_runtime`；历史 M5 只有生产（Supabase + Vercel）与本地隔离链两级环境；唯一用户即 Owner；STC-06 终局本就要求 `LIVE_PRODUCTION_ACCEPTED` 与 `OWNER_ACCEPTED`。
+- **新启动口径：** ①完整库备份与可验证还原证据（导出—还原—哈希比对）；②专用真实测试账户，真实认证，不使用 DemoActor；③体验期只新建测试 Project/作品，不改动既有真实业务记录；④跨 Owner/匿名隔离负向证明取自 `scripts/test-k3-db.mjs`、`scripts/test-mab-http.mjs` 与 CI。生产 RLS/GRANT 整改降级为并行独立生产安全任务，不阻断本批启动，仍须单独专业授权。
+- **本轮实际变更：**
+  - `tasks/implementation/MAB/PLAN.md` 升级 V1.75：新增 V1.75 更新说明；STC-06 启动前置第 1 条指针改 V1.75、第 4 条整体改写为生产验收口径、第 5 条记录 Owner 已授权；§7.2 STC-06 输入指针与第 3 条验收环境、第 7 条交付证据同步为生产真实环境。
+  - `AGENTS.md`：顶部权威状态改为 `唯一PLAN V1.75`，并把 `LIVE_TEST_ENVIRONMENT_HOLD` 改写为 `STC06_PRODUCTION_ACCEPTANCE_ROUTE / IMPLEMENTATION_IN_PROGRESS` 及新启动口径。
+  - `tasks/implementation/MAB/AUTHORITY_INDEX.md`：新增 `MAB-LIVE-FIRST-PROD-ACCEPT-01` 行；`MAB-STC06-LIVE-FIRST-AUTH-01` 行标注旧状态已被取代。
+  - `CURRENT.md`：施工计划指针改 V1.75；「当前断点」块整体替换为新裁决、新口径、降级项、当前阻断与下一动作。
+  - `scripts/test-mab-http.mjs`：三条 Personal 迁移（`20261208120000`/`20261208121000`/`20261208122000`）按 01→02→03 顺序加入 HTTP 隔离链，位置在 `202611150000_mab_m5_st07_work_revision.sql` 之后（`personal_03` 的 typed ref 解析器在迁移期即要求 `publication.work_revisions`）。
+  - `scripts/guards/check-isolated-db-fixtures.mjs`：三条 Personal 迁移登记进 `K3_CHAIN_EXEMPT` 并写明原因（k3 链为纯 DB 套件、无 `publication.work_revisions` 等业务对象）；该登记会强制校验其确实已进 HTTP 链，不得静默豁免。
+- **测试与自检（本机实测）：** `node scripts/guards/check-isolated-db-fixtures.mjs` → `ISOLATED_DB_FIXTURE_PREFLIGHT_PASS migrations=117 checked_literals=66 check_columns=144`（修复前为 6 条 VIOLATION / `ISOLATED_DB_FIXTURE_PREFLIGHT_FAILED`）；`check-k3-traceability` → `K3_TRACEABILITY_OK {"apis":85,"actions":152,"modules":62,"screens":5}`；`check-runtime-data-boundary`、`check-cross-layer-write-boundary`、`check-gate-enforcement` 均 OK；`pnpm --filter @mohen/web typecheck` PASS；两份改动脚本 `node --check` PASS。
+- **证据层：** `GUARD_VERIFIED`、`TYPECHECK_VERIFIED`。`test-mab-http`/`test-k3-db` 需真实 PostgreSQL 17，本机未执行，其隔离链实跑结果以 CI 为准，当前 **NOT_RUN（本机）**。
+- **明确未做：** 未修改应用业务代码；未触碰生产数据库、RLS/GRANT、Storage、Runtime、Provider、部署或云端账户；未生成生产库备份（列为本批下一动作）；未执行 `test-mab-http`/`test-k3-db`/Playwright/部署浏览器矩阵/真机/读屏。
+- **保留 HOLD/DEFER：** 生产库 10 张表 RLS 未启用、正式链迁移历史与仓库不一致、`public.explore_sessions`/`public.watch_sessions` 无行策略、20 个 mutable search_path 函数、12 组重复宽松策略，全部转为并行独立生产安全任务；H-03—H-05、H-12/H-13/H-18、E-04/P1-02、W-02—W-04 等专业 HOLD 不变。
+- **下一动作：** ①CI 复核本批；②生成生产库完整备份并验证还原（哈希比对）；③按 B3 §18.4 接续 M5 真链，逐面接通 HOME/EXP/Admin/WATCH/Personal/MoHen Host；④Owner 在生产真实环境完成体验签收。
