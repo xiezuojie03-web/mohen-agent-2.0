@@ -35,6 +35,12 @@ const K3_CHAIN_EXEMPT = new Map([
     "仅 HTTP 链（正式链路由需要 formal_revision_id/project_id）；k3 链无 publication.work_revisions 等业务对象"],
   ["20261123130000_mab_m5_director_plan_formal_body_authority.sql",
     "仅 HTTP 链（导演方案正式正文权威）；k3 链无该业务对象"],
+  ["20261208120000_personal_01_identity_principal_mapping.sql",
+    "仅 HTTP 链（STC-04 G1 Principal/Account 映射）；k3 链无 publication.work_revisions 等业务对象，个人域三份迁移按 01→02→03 整体进 HTTP 链"],
+  ["20261208121000_personal_02_grant_and_audit.sql",
+    "仅 HTTP 链（STC-04 G2 Grant 与追加式审计）；依赖 personal_01 的 identity.principals"],
+  ["20261208122000_personal_03_personal_objects.sql",
+    "仅 HTTP 链（STC-04 G3 四类个人对象）；typed ref 解析器在迁移期即要求 publication.work_revisions，k3 链无该业务对象"],
 ]);
 const UNCHAINED = new Map([
   // Supabase-managed Storage schema/API is absent from disposable vanilla

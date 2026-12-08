@@ -80,6 +80,12 @@ try {
     '20261123120000_mab_m5_st05_st07_project_and_body_authority.sql',
     '20261123130000_mab_m5_director_plan_formal_body_authority.sql'];
   names.push('20261103095024_mab_web_session_revocation.sql','20261117080000_mab_web_password_recovery.sql');
+  // STC-04 G1—G3 个人域：身份映射、Grant 与审计、四类个人对象。必须排在
+  // st07_work_revision 之后（personal_03 的 typed ref 解析器要求 publication.work_revisions），
+  // 且三份按 01→02→03 顺序（02/03 依赖 identity.principals）。
+  names.push('20261208120000_personal_01_identity_principal_mapping.sql',
+    '20261208121000_personal_02_grant_and_audit.sql',
+    '20261208122000_personal_03_personal_objects.sql');
   for(const name of names)execFileSync(psql,[...base,'-d',database,'-f',path.join(migrations,name)],{stdio:['ignore','pipe','pipe']});
 
   const h1Probe=query(database, `select concat_ws('|',
