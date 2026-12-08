@@ -3402,3 +3402,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据层：** `PROD_RECONCILED_READONLY`。核对脚本为一次性临时文件，执行后已删除；核对原始结论即本条记录。
 - **边界：** 未修改生产任何对象；未评估 Storage 对象桶；未判定零策略表在现有读取路径下是否命中；未下单点结论于「旧命名表是否可删」。
 - **对 STC-06 的推进：** 第 2 步完成。生产侧待变更事项收敛为「个人域三迁移 + KAD1 两迁移」两组新增式 DDL，以及「RLS/GRANT 收口」一项独立安全批次。
+
+## 2026-12-08｜`MAB-STC06-PROD-DDL-A1A2-01`｜个人域与 KAD1 迁移落生产
+
+- **授权：** Owner 于 2026-12-08 明确批准 A1（个人域三迁移）与 A2（KAD1 两迁移）落生产库，按「先 A1 再 A2、每步核验、失败即回滚」执行。
+- **前置备份：** 改动前重新导出 10 个自管 schema 至 `C:\Users\Administrator\.local\mohen-backup\pre_A1A2_20261208_221656.sql`（3,844,083 字节）；此前同口径备份已通过「还原＋逐表哈希比对」验证，故本次具备可回退底。
+- **执行：** 依序应用 `20261208120000_personal_01_identity_principal_mapping.sql`、`20261208121000_personal_02_grant_and_audit.sql`、`20261208122000_personal_03_personal_objects.sql`、`202611020910_kad1_consumption_blocks.sql`、`202611020920_kad1_account_transactions.sql`，逐个检查退出码与日志中的 ERROR，全部 `APPLIED`。
+- **一次失败与处置：** 首轮给 `psql` 叠加 `--single-transaction`，而迁移文件自身含 `begin/commit`，触发 `WARNING: there is already a transaction in progress` 后中止。立即核验生产状态：`identity`/`personal` 均不存在、`publication.works` 仍为 16 行，确认**零写入**；改为直接 `-f` 执行（事务由迁移文件自身管理）后成功。
+- **结果（生产实测对象清单）：** `identity.principals`、`identity.principal_accounts`；`personal` 12 张表（`personal_data_grants`、`personal_data_grant_events`、`grant_grantee_registry`、`grant_purpose_registry`、`personal_saves`、`personal_collections`、`personal_collection_items`、`personal_action_notes`、`personal_tags`、`personal_tag_assignments`、`typed_ref_registry`、`write_receipts`）；`control.consumption_blocks`；函数 13 个（identity 2 个、personal 9 个、control 2 个）。合计 28 个对象，与迁移声明一致。
+- **安全形态核验：** 14 张新表**全部** `relrowsecurity=true` 且各自 1 条策略，符合「默认拒绝 + 显式策略」设计；`mohen_app_runtime` 在该两个 schema 下共 27 条授权，`postgres` 98 条。
+- **既有数据未受影响：** `publication.works`=16、`public.research_tasks`=44、`public.study_asset_receipts`=375，与迁移前一致。
+- **刻意未做：** 未向 `supabase_migrations` 补登这 5 条版本记录（不伪造迁移历史；相关迁移均为 `IF NOT EXISTS` / `OR REPLACE` 形态，重复执行安全）；未触发部署；未新增 `api/personal` 路由。
+- **证据层：** `PROD_DDL_APPLIED_VERIFIED`。注意：数据库结构已就位**不等于**个人空间可用——HTTP 层与界面接线仍属后续代码批次（清单第 5 条）。
+- **对 STC-06 的推进：** 两个真实缺口全部关闭，生产库无已知缺失结构。剩余阻断为代码接线与部署，不再是数据层。
