@@ -21,8 +21,9 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 
 - **施工依据：** PLAN V1.72 §12.1—§12.10；B3 V1.15 §11.7.2—§11.7.9。Owner 已明确「技术问题由执行方决断，不推给 Owner」；三项产品语义仍未签认，一律按保守行为执行。
 - **本批已完成（提交 `eacaf9d3`＝G1+G2、`42e49b05`＝G3）：** G1 `identity.principals`/`principal_accounts`＋受控幂等 `ensure_current_principal()`＋`GET /api/personal/principal`；G2 `personal.personal_data_grants`＋追加式 `grant_events`＋用途/受托方注册表（空表=默认DENY）＋`current_grant_allows()` 消费端重验＋Grant API（激活端点保持 `GRANT_ACTIVATION_HOLD`）；G3 四类个人对象（Save/Collection+Item/ActionNote/Tag+Assignment）＋typed ref 注册表与精确 Revision 解析＋写入回执幂等＋CAS＋软删除＋RLS/GRANT。
-- **证据层：** `TYPECHECK_VERIFIED`、`UNIT_VERIFIED`（14/14）、`LOCAL_ISOLATED_DB_VERIFIED`（mohen_dev 实跑迁移可重入与 PDM 负向矩阵）。生产迁移/生产 RLS/GRANT、HTTP 层 Live 个人数据 E2E、`watch_sessions` 目标结构与历史行隔离（STC-05 W-02/W-03）均 **NOT_RUN**，Live 个人数据未取得 PASS。
-- **下一动作：** ①STC-05 侧按 §11.7.5 扩展 `watch_sessions` 并将 2 条历史行隔离为 `LEGACY_UNATTRIBUTED`；②个人域 API HTTP 层 E2E（需登录态）；③生产迁移按 §11.7.8.3 前置另行专业授权。
+- **证据层：** `TYPECHECK_VERIFIED`、`UNIT_VERIFIED`（14/14）、`LOCAL_ISOLATED_DB_VERIFIED`（mohen_dev 实跑迁移可重入、回滚脚本与 PDM 负向矩阵）。生产迁移/生产 RLS/GRANT、HTTP 层 Live 个人数据 E2E、`watch_sessions` 目标结构与历史行隔离（STC-05 W-02/W-03）均 **NOT_RUN**，Live 个人数据未取得 PASS。
+- **STC-06 启动条件：`STC06_START_CONDITION_MET`（2026-12-08）。** STC-03 已由 `NOT_YET_PASS` 复判为 `PASS_WITH_LIVE_HOLDS`（S-01 水合标记修复＋Live 权限负向矩阵 P-01/P-02/P-03），STC-01—STC-05 五批次均为 `PASS_WITH_LIVE_HOLDS`，PLAN L870 的启动前置满足；**STC-06 本体未启动**，批次启动仍须 Owner 明确指令。判定依据见 `tasks/results/MAB/STC-03-04-05_批次准出判定报告_V1.0.md` V1.1 §7.4。
+- **下一动作：** ①Owner 下达 STC-06 批次启动指令后开展跨工作面集成验收；②STC-05 侧按 §11.7.5 扩展 `watch_sessions` 并隔离 2 条历史行（W-02/W-03，仍 HOLD）；③个人域 HTTP 层 E2E（需登录态）；④生产迁移按 §11.7.8.3 前置另行专业授权。
 
 ## 1. 当前授权与状态
 

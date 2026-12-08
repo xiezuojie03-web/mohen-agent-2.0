@@ -3323,3 +3323,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据层：** `TYPECHECK_VERIFIED`（`pnpm typecheck` PASS）；`UNIT_VERIFIED`（新增 14 条单测 14/14 PASS）；`LOCAL_ISOLATED_DB_VERIFIED`（mohen_dev 实跑迁移可重入 + PDM-01/02/03/06/07/09/10/13/14/16/17/18/19/25/27/28 与审计追加式；PDM-15 因第二类 typed ref 未注册仅结构就绪，判 `NOT_VERIFIED`）。
 - **NOT_RUN / 未解除：** 生产 DB 迁移与生产 RLS/GRANT（须 §11.7.8.3 前置与单独专业授权）；HTTP 层 Live 个人数据 E2E（需登录态与生产/隔离服务，本轮未执行）；`watch_sessions` 目标结构与两条历史行 LEGACY_UNATTRIBUTED 隔离属 STC-05 W-02/W-03，本轮**未施工**，仍 HOLD；§11.7.8.2 逐迁移回滚脚本已随本批提供（`supabase/rollback/2026120812xxxx_personal_0*.rollback.sql`），并在 `mohen_dev` 克隆库实跑验证：存在数据时三条回滚均按守卫拒绝，清空后按 03→02→01 顺序执行成功且 `identity`/`personal` Schema 完全移除；Live Runtime/Storage/H-12/H-13/H-18 全部保持原状。
 - **边界：** 本批不构成 STC-04 Live 个人数据 PASS，不构成 STC-06 准入结论，不改动 40 项 Mapping、批次顺序或既有 FAIL 历史基线。
+
+## 2026-12-08｜MAB-STC-06-START-CONDITION-01｜STC-03 复判与 STC-06 启动条件收口
+
+- **目标（Owner 指令）：** 完成到「STC-06 具备启动条件」为止。
+- **STC-03 复判（`NOT_YET_PASS` → `PASS_WITH_LIVE_HOLDS`）：** V1.0 报告 §2 列出的两项阻断均已闭合——①S-01 由 `StudioWorkbench` 水合标记 + 规格等待消除顺序偶发；②Live 权限负向矩阵 `tests/e2e/stc03-live-permissions.spec.ts`（P-01 未登录读取、P-02 跨 Owner 读取/改名、P-03 非 Owner 发布与普通用户进 Admin）已建并通过。
+- **本轮实跑证据：** STC 全量 E2E **85/85 PASS**（13 个 `stc0*` 规格，含 `stc01`—`stc06`，`--workers=2`，dev 承载 5.1m；其中 `stc03` 三规格 17/17、`stc05`＋`stc06` 22/22、`stc04` 6/6、`stc01`＋`stc02` 其余规格全过）；全量单测 1028 过 / 2 败（既有 `mab-m5-formal-chain-wiring` 本地隔离库依赖，非本轮引入）；`pnpm typecheck` PASS。
+- **判定文件更新：** `tasks/results/MAB/STC-03-04-05_批次准出判定报告_V1.0.md` 内容版本升至 V1.1，新增 §7 复判（STC-03 转 PASS_WITH_LIVE_HOLDS；STC-04 补 G1—G3 事实、维持 PASS_WITH_LIVE_HOLDS；STC-05 维持 PASS_WITH_LIVE_HOLDS；§7.4 STC-06 启动前置达成）。§1—§6 的 V1.0 判定保留为历史基线、不撤销。
+- **STC-06 报告事实更正：** `STC-06_准入定点整改与工程符合性复验报告_V1.0.md` 新增 §10：撤回批次的个人域真实写入已按 Owner「无设计依据不得施工」裁决移除并恢复诚实 HOLD（未删断言）；个人域改按 B3 V1.15 §11.7.2—§11.7.9 在本地隔离环境重建（`eacaf9d3`、`42e49b05`）；Live 个人数据与 §8 HOLD 清单整体仍有效。
+- **结论：** `STC06_START_CONDITION_MET`——STC-01—STC-05 五批次均为 `PASS_WITH_LIVE_HOLDS`，PLAN L870 启动前置满足；**STC-06 本体未启动**，批次启动仍须 Owner 明确指令。
+- **明确未成立：** Live 个人数据可用、Grant 可激活、`watch_sessions` 已升级（W-02/W-03 未施工）、任何生产 RLS/GRANT/Storage HOLD 解除、部署/真机/读屏/Owner 签收通过。

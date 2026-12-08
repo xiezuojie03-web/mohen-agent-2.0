@@ -282,3 +282,15 @@ Owner 明确否决以演示验收代替真实体验，要求「缺数据、缺�
 
 **⑤ 剩余真实化缺口（诚实登记）**
 C-02 首页进入观看、C-03 探索↔观看仍缺真实起点，根因是 G5 `visual_stage` 资格未签发（属 Gate 签发动作，需按既有独立签发链走，不得直接插数据伪造）；兴趣画像/旅程无真实数据模型；本轮未推送、未部署。
+
+---
+
+## 10. 事实更正与 STC-06 启动条件收口（2026-12-08 追加）
+
+**① 上文 ③④ 所述「真实个人接口／WATCH 真实写入」批次已撤回。** 该批在本轮内形成 `/api/personal/collections`、`/api/personal/notes`、`/api/watch/sessions` 真实写入与个人域迁移，但当时无表结构/状态机的设计依据。按 Owner 2026-12-08「所有施工必须有设计依据，无依据必须先报告」的裁决，该实现已从工作树移除（个人域迁移、`/api/personal/**` 路由、WATCH/Personal Space 真实写入接线），三个规格中相关断言恢复为诚实 HOLD（未删除任何断言）。本节保留该记录，避免 §8「Live C-05 无 `/api/personal/**`」与工作树现状不一致。
+
+**② 个人域已改为按施工图重建。** B3 V1.15 §11.7.2—§11.7.9 与 PLAN V1.72 §12.1—§12.10 已提供 G1 Principal/Account、G2 PersonalDataGrant、G3 四类个人对象的设计依据；执行方在**本地隔离环境**完成实现（提交 `eacaf9d3`、`42e49b05`）并取得 `TYPECHECK_VERIFIED`／`UNIT_VERIFIED`（14/14）／`LOCAL_ISOLATED_DB_VERIFIED`。当前 `/api/personal/**` 只提供**受控且保守**的表面：Principal 解析、Grant 申请/撤回/事件查询（激活端点返回 `GRANT_ACTIVATION_HOLD`）、四类个人对象的 CRUD 契约。
+
+**③ Live 个人数据仍未取得 PASS。** 生产迁移与生产 RLS/GRANT 未应用（须 B3 §11.7.8.3 前置与单独专业授权）；个人域 HTTP 层 Live E2E 未执行；`watch_sessions` 目标结构与两条历史行隔离（W-02/W-03）未施工。故本报告 §8 的 Live HOLD 清单**整体仍然有效**，仅「无 `/api/personal/**`」一句改按本节 ① ② 理解。
+
+**④ STC-06 启动条件：已达成，本体未启动。** 依 `STC-03-04-05_批次准出判定报告` V1.1 §7.4，STC-03 已由 `NOT_YET_PASS` 复判为 `PASS_WITH_LIVE_HOLDS`，STC-01—STC-05 五批次均达批次准出，PLAN L870 的启动前置条件满足（`STC06_START_CONDITION_MET`）。该结论为「Demo/工程质量意义的启动条件」，**不包含**生产 DB/RLS/GRANT/Storage/Runtime 接线与部署验证；STC-06 批次启动仍须 Owner 明确指令。
