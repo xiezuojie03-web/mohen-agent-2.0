@@ -88,6 +88,9 @@ alter function control.artifact_revision_for(text,uuid) owner to mohen_gate_auth
 -- security definer 的 owner 必须能读到正式导演正文，否则 director_plan 指纹解析报 42501。
 grant usage on schema public to mohen_gate_authority;
 grant select on public.director_plans to mohen_gate_authority;
+-- 正文列登记表同样由 security definer 的 owner 读取；缺这条 GRANT 时任意 kind 的
+-- 指纹解析都会以 42501 失败，进而让 control.qualification_allows 与 L5 资格检索整链不可用。
+grant select on control.artifact_content_columns to mohen_gate_authority;
 revoke all on function control.artifact_revision_for(text,uuid) from public;
 grant execute on function control.artifact_revision_for(text,uuid) to mohen_producer,mohen_gate_signer,mohen_app_runtime;
 

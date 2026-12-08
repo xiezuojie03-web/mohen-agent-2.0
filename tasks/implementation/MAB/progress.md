@@ -3440,3 +3440,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **改动文件：** 仅 `apps/web/app/personal/PersonalSpaceWorkbench.tsx`；无 Schema、无 API、无权限、无迁移改动。`tsc --noEmit` 通过，`tests/unit/stc04-personal-space.test.ts` 6/6 通过。
 - **证据层：** `PROD_WRITE_VERIFIED` + `LOCAL_BROWSER_VERIFIED`（本地服务指向生产库，非 Vercel 部署）。部署与 Owner 体验签收仍 NOT_RUN。
 - **未做：** 收藏/札记在 WATCH、EXP、Studio 页面的「主动保存」入口尚未接（属六面接线批次）；兴趣/继续体验/旅程服务未实现，继续 HOLD。
+
+## 2026-12-08｜`MAB-STC06-STUDIO-CHAIN-01`｜A3 迁移落生产 + Studio 真链逐跳验证
+
+- **Owner 授权：** Owner 批准 A3（两份「只加列/换函数」迁移落生产）与「应用内机器 G5 签发在生产启用」。
+- **A3 执行：** 执行前先做受影响四张表的结构备份（`C:\Users\Administrator\.local\mohen-backup\pre_A3_schema_20261208.sql`）。随后以 `ON_ERROR_STOP=1` 依次应用 `20261123120000` 与 `20261123130000`，退出码均 0；核验 `publication.works.project_id`、`studio.work_revisions.formal_revision_id`、`director_plans.research_source_refs` 均已存在。迁移 2 中的 `DELETE/INSERT` 只重建 `control.artifact_content_columns` 登记行（导演方案正文列），未触碰业务数据。
+- **A3 引入的 GRANT 缺口（已修）：** `control.artifact_revision_for` 为 security definer、owner 为 `mohen_gate_authority`，但新版本会读 `control.artifact_content_columns`，而该表只授权给 postgres，导致任意 kind 指纹解析报 `42501`，进而让 `control.qualification_allows` 与 L5 资格检索整链不可用（表现为所有研究任务 `degraded`）。已在迁移文件补 `grant select on control.artifact_content_columns to mohen_gate_authority` 并对生产执行，即验通过。
+- **生产机器签发：** `studio-formal-qualification.ts` 的 `isolatedDatabaseOk()` 改为 `machineSigningAllowed()`：默认仍只在 loopback 隔离库启用；生产必须由 `MOHEN_GATE_MACHINE_SIGNING_ENABLED=true` 显式开启。签发仍走独立 pg 会话 + `mohen_gate_signer_m5_machine` 角色 + 机器令牌，申请方与签发方分离。已核验生产存在该角色、机器用户 `ACTIVE`、`sign_gate_candidate` 执行权。
+- **研究任务永久 HOLD 的根因（已修）：** `POST /api/studio/research-tasks` 使用默认 30 秒一次性 DB 会话令牌，而研究 run 先做模型理解（实测 43—65 秒）再读项目私有材料，令牌必然在读取前过期，表现为 `STUDIO_KNOWLEDGE_READ_NOT_AUTHORIZED_OR_UNAVAILABLE`。改为与 production 路由同口径的 5 分钟令牌后，同一项目研究任务返回 `status=done`、无 HOLD。
+- **Studio 真链逐跳实测（生产库 + 测试账号）：** 建项目 ✅；导入材料 ✅（110 字文本原件）；建研究任务 ✅ `done`；建作品 ✅（`work_id` + `revision_id`，A3 前为 `project_binding_migration_required`）；存版本 ❌ `no_selected_plan`；投稿 ❌ `qualification_unavailable`。
+- **下一处硬阻塞（未解决）：** 导演方案生成需要 `delegation_id`，而 `POST /api/studio/dispatch-authorizations` 返回 `project_source_unbound`。`listProjectSourceIds` 要求 `studio.private_originals.sha256` 与 `source.raw_items.checksum_sha256` 命中真实 `source.sources`，即需要先跑 D00 来源获取与登记。也就是说：作品要可发布，新项目必须经 D00—D05 生产流水线产出合格来源，这条流水线目前只在离线/私有 worker 侧运行，Web 应用内没有入口。
+- **证据层：** `PROD_DDL_VERIFIED` + `PROD_CHAIN_PARTIAL_VERIFIED`（本地服务指向生产库）。部署到 Vercel 与 Owner 体验签收 NOT_RUN。
+- **改动文件：** `apps/web/app/api/studio/research-tasks/route.ts`、`apps/web/lib/studio-formal-qualification.ts`、`supabase/migrations/20261123130000_mab_m5_director_plan_formal_body_authority.sql`。`tsc --noEmit` 通过。

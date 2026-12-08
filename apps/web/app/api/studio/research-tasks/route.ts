@@ -35,7 +35,9 @@ export async function POST(req:Request){
     if(!allowed)return privateJson({ok:false,reason:"work_forbidden"},403);
   }
 
-  const sessionToken=signDatabaseSessionToken(session);
+  // ST-01 的研究run会先走模型理解再读项目私有材料；30 秒的一次性令牌会在读到 DB 前过期，
+  // 表现为 STUDIO_KNOWLEDGE_READ_NOT_AUTHORIZED_OR_UNAVAILABLE。这里与 production 路由同口径给 5 分钟。
+  const sessionToken=signDatabaseSessionToken(session,300_000);
   const projects=await studioAssetStore().listProjects(sessionToken);
   const project=projects.find(item=>item.project_id===project_id);
   if(!project)return privateJson({ok:false,reason:"project_not_found"},404);

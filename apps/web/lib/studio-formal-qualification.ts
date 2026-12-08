@@ -22,7 +22,12 @@ type AuditDep = {
   artifact_revision: string; gate_audit_id: string; qualification_digest: string;
 };
 
-function isolatedDatabaseOk(): boolean {
+// 机器签发的运行范围：默认只在 loopback 隔离库启用（历史口径）；生产启用必须由
+// MOHEN_GATE_MACHINE_SIGNING_ENABLED=true 显式开启（Owner 2026-12-08 授权）。
+// 无论哪种范围，签发都走独立 pg 会话 + mohen_gate_signer_m5_machine 角色 + 机器令牌，
+// 申请方（应用）与签发方（机器）始终分离，不是自签。
+function machineSigningAllowed(): boolean {
+  if (process.env.MOHEN_GATE_MACHINE_SIGNING_ENABLED === "true") return true;
   const url = process.env.DATABASE_URL;
   if (typeof url !== "string" || !url.trim()) return false;
   try {
@@ -103,7 +108,7 @@ async function ensureG5Signed(input: {
 }): Promise<{ ok: true; dep: AuditDep } | { ok: false; reason: string }> {
   const existing = await currentAuditDep(input.objectType, input.objectId, input.artifactRevision);
   if (existing) return { ok: true, dep: existing };
-  if (!isolatedDatabaseOk()) return { ok: false, reason: "machine_signing_isolation_required" };
+  if (!machineSigningAllowed()) return { ok: false, reason: "machine_signing_isolation_required" };
 
   await queryRows(
     `delete from control.gate_candidates
