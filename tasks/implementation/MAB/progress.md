@@ -3462,3 +3462,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **仍未接通的生产配置（需 Owner 提供/确认）：** 生产环境缺 `MOHEN_PRIVATE_STORAGE_SERVICE_KEY` 与 `MOHEN_SUPABASE_URL`（两者只在 preview 存在），因此 Studio 原件上传在生产返回 `private_original_storage_unavailable`；这两项是 Supabase 侧服务密钥，只能由 Owner 在 Vercel/Supabase 提供。
 - **证据层：** `PRODUCTION_DEPLOY_VERIFIED` + `PROD_HTTP_VERIFIED`。Owner 体验签收 NOT_RUN。
 - **文档同步：** 本记录已追加；`CURRENT.md` 的唯一断点块本轮未同步，标记 `SYNC_PENDING: CURRENT.md`。
+
+## 2026-12-09｜`MAB-STC06-PROD-STORAGE-SCOPE-01`｜更正上一轮结论：存储密钥并非缺失，而是作用域只在 preview
+
+- **更正：** 上一条记录写「需 Owner 提供 `MOHEN_SUPABASE_URL` 与 `MOHEN_PRIVATE_STORAGE_SERVICE_KEY`」不准确。Owner 指出密钥早已存在。复核 Vercel 项目 `mohen-agent-2-0` 环境变量后确认：`MOHEN_PRIVATE_STORAGE_SERVICE_KEY`（type=sensitive）、`MOHEN_SUPABASE_URL`（type=plain）、`MOHEN_ORIGINAL_BRIDGE_SECRET`／`KEY_VERSION` 均早已存在，但 target 只有 `preview`，production 作用域为空。
+- **处理方式（未复制、未读取任何敏感值）：** `MOHEN_SUPABASE_URL` 为 plain，直接以同值新增 production 条目；`MOHEN_PRIVATE_STORAGE_SERVICE_KEY` 为 sensitive 不可读，改用 Vercel API 对既有条目做作用域 PATCH，把 target 扩为 `preview,production`，密钥值自始未离开 Vercel。另新增 production 条目 `MOHEN_PRIVATE_ORIGINAL_UPLOAD_ENABLED=true`。
+- **生产原件上传验证（部署地址 + 测试账号）：** 以 multipart 上传 63 字节 `text/plain` 原件，返回 201：`original_id`、`asset_id`、`revision_id`、`sha256`、`byte_size=63`、`state=STORED_VERIFIED`、`rights_status=declared_unverified`。说明生产 Supabase Storage 私有桶链路已真实可用。
+- **接口约束记录（后续调用需注意）：** `POST /api/studio/attachments` 除 `file`／`project_id`／`idempotency_key` 外**必须**带 `rights_declared=true`；`file.name` 不得含路径分隔符或控制字符，否则统一返回 `invalid_original` 400。
+- **仍未解决：** 原件虽已 `STORED_VERIFIED`，但源绑定（`registrationState`）仍为 `UNBOUND`，因为还缺与 `source.raw_items.checksum_sha256` 命中的真实 `source` 登记；因此 `dispatch-authorizations` 仍会返回 `project_source_unbound`，导演方案与发布继续卡在这一层。
+- **证据层：** `PRODUCTION_DEPLOY_VERIFIED` + `PROD_STORAGE_UPLOAD_VERIFIED`。
