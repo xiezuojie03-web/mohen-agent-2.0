@@ -3895,52 +3895,42 @@ C-02—C-05每项的实施和验收状态必须分别登记；任何一个连接
 - R4连续漫游支持暂停；遵守prefers-reduced-motion；移动端不得自动滚动抢夺阅读焦点。
 - 空状态、Demo状态、Live状态、HOLD、NOT_CONNECTED、ERROR必须使用不同状态标签和说明。
 
-## 12. Demo / Mock / Preview施工与验收合同
+## 12. 真实测试环境、测试账户与自动化测试夹具合同
 
-### 12.1 四种数据模式
+本节取代历史版本中将DEMO作为独立产品体验模式的定义。**产品建设目标是Live-first；测试环境可以先于生产开放，但必须运行真实系统能力。** 本节不授权生产数据库、生产权限、生产Storage、生产Runtime、公众开放或生产部署。
 
-| 模式 | 用途 | 数据来源 | 可写范围 | 是否用户可见 |
+### 12.1 运行环境与数据身份
+
+| 环境/设施 | 用途 | 认证与执行 | 数据来源与持久化 | 产品身份 |
 |---|---|---|---|---|
-| LIVE | 正式业务 | 真实API/数据库/资格与权利服务 | 按真实权限 | 是 |
-| DEMO | 完整交互演示 | 版本化本地合成Fixture | 仅DemoSession | 是，必须持续标记 |
-| MOCK | 自动化测试/接口模拟 | 测试Fixture/MockAdapter | 测试进程内 | 否，不作为正式入口 |
-| PREVIEW | 只读视觉预览 | R4/签收设计样例 | 不允许业务写入 | 是，标记只读预览 |
+| LIVE_TEST（真实测试环境） | Owner及受邀测试者实际体验真实产品 | 真实认证账户、真实服务端API、真实权限校验、真实业务服务/Agent Runtime（按已授权能力） | 隔离的持久化测试数据库/存储；可导入少量明确标记的测试作品与测试资料 | **真实产品测试体验，可作为Owner实际体验入口** |
+| PRODUCTION（生产环境） | 正式业务运行 | 生产认证、生产服务、生产权限与真实业务执行 | 生产数据库/存储及正式业务记录 | 正式产品；上线、数据迁移和公众开放须独立授权 |
+| TEST_FIXTURE / MOCK | 单元、组件、契约、故障注入和自动化测试 | 测试进程内Fixture/MockAdapter；不得伪造Live服务已执行 | 临时测试数据，不进入产品用户数据域 | 仅工程测试设施，不是产品模式或交付阶段 |
+| DESIGN_PREVIEW | 视觉/交互设计核对 | 静态原型或只读预览，不执行真实业务 | 设计样例 | 仅设计审阅，不是产品运行环境 |
 
-禁止Live无数据时自动切换Demo。用户必须明确选择“进入演示体验”。禁止把Demo数据写入正式数据库或把Demo回执显示成正式执行结果。
+**LIVE_TEST必须是真实系统，不是换了名称的Demo。** 测试账户可以是专用非生产账户；但登录、身份映射、授权、API、数据库写入、业务状态机、Agent/Provider调用（如本轮获准）、任务状态、审计和跨工作面操作必须走真实实现。测试数据可以由执行方预置，但必须通过真实服务导入/创建，并具有可追溯来源和持久化记录。
 
-### 12.2 Demo隔离边界
+### 12.2 LIVE_TEST最小可用要求
 
-- 在AppShell提供显式“演示体验”入口；进入后所有工作面统一切换为DEMO，不允许一页Demo、一页Live混用。
-- Demo身份为独立DemoActor，包含demo:owner、demo:creator、demo:reviewer、demo:operator、demo:reader等模拟角色；这些角色不映射到public.users，不获得真实Admin、Reviewer或Owner权限。
-- Demo所有对象ID使用demo:命名空间；TypedRef必须携带dataMode=DEMO，任何Demo ID不得通过UUID转换或映射进入Live API。
-- Demo数据来自单一版本化fixture manifest，所有跨工作面对象引用必须相互一致；不得每个页面各自编造互不关联的样例。
-- Demo默认只在浏览器当前Tab会话内保存：sessionStorage键mohen:demo-session:v1；退出Demo、清除Demo或会话过期后重置。不得写localStorage、Supabase、生产API、对象存储或第三方Provider。
-- Demo操作可模拟创建、确认、拒绝、编辑、保存、恢复、提交、审核、发布、观看进度、收藏、札记、授权撤销和MoHen任务回执；所有结果显示“模拟操作/不产生真实业务副作用”。
-- Demo Admin只作用于DemoFixture；不得调用真实治理接口。
-- Demo MoHen使用确定性MockAdapter，允许展示建议、确认、任务阶段、Receipt和跨面继承，但不得显示真实LLM/Provider已运行。
-- Demo退出时清除会话状态并回到Live；Live重新加载真实身份、权限和数据，不继承Demo身份或Demo授权。
+1. Owner可使用专用测试账户登录；测试账户有真实Account身份，不使用DemoActor，不以客户端参数伪造Owner/Creator/Reviewer/Operator角色。
+2. 每项可用能力必须连接真实API和真实数据服务；不得以固定JSON、静态状态、sessionStorage、DemoSession、假回执或本地Repository冒充服务端业务结果。
+3. 用户实际执行创建、编辑、提交、审核、发布、阅读、续看、收藏或札记等操作时，必须由对应真实服务校验权限并写入隔离测试数据；刷新、重新登录和跨设备恢复应读取服务端持久化结果。
+4. 允许预置少量测试Project、研究资料、作品及Published Revision；预置记录必须来自真实数据写入流程并标明测试来源，不要求先建设丰富内容库。
+5. 允许尚未获得专业授权的能力明确显示“暂不可用/等待授权”，但不得用模拟流程填补；可用能力不得因其他能力HOLD而整体退化为Demo。
+6. LIVE_TEST与PRODUCTION须使用明确隔离的数据库、存储、Provider凭据、身份和费用边界；禁止把测试账户或测试数据误接入生产资源。
+7. 任何测试环境中的真实写操作均须具备身份、Owner/Project作用域、幂等/版本控制、审计、撤销和失败恢复；不能因“只是测试”放宽安全要求。
 
-### 12.3 六工作面Fixture覆盖
+### 12.3 测试夹具与Mock的允许范围
 
-| 工作面 | 必需Fixture | 必须可完成的演示动作 |
-|---|---|---|
-| HOME | §11.3.4冻结的27项稳定Fixture身份、六视角、多尺度卡片、对象/来源/证据引用 | 连续横向漫游、暂停/恢复、附近线索、对象聚焦、C-01进入EXP；C-02进入WATCH归STC-05 |
-| EXP | 八类对象、候选、证据、分支、轨迹、观察状态 | 提出候选、接受/拒绝、切换Focus、分支、回退、恢复、查看证据 |
-| Studio | Demo Project、ResearchTask、五阶段、DirectorPlan、WorkRevision、SubmissionSnapshot | 委托、研究、认识、创作、版本比较、提交、模拟回执 |
-| Admin | 八工作区、四队列、六决策身份、Demo治理任务 | 查看队列、打开任务、模拟预检、Owner决定、Reviewer决定、风险处理、审计时间线 |
-| Personal Space | Demo Principal、兴趣脉络、继续体验、旅程、收藏、札记、Grant | 确认兴趣、继续体验、创建旅程、收藏、札记、授权、撤销授权 |
-| WATCH | Demo作品、精确DemoRevision、章节、证据、进度 | 进入作品、章节跳转、继续阅读、保存进度、收藏、札记、进入EXP、返回Personal |
+- Fixture/Mock只允许用于自动化测试、组件展示、契约测试、故障注入和无外部依赖的开发验证；必须与LIVE_TEST的真实Repository/API/身份空间隔离。
+- 测试夹具不得出现在正常产品入口、不得伪装成真实作品/研究结果/任务状态；测试时应明确标记fixture来源。
+- 不要求开发者建设六工作面完整Demo产品，不要求Owner先验收Demo，也不把Demo完整性列为任何STC批次或STC-06准出条件。
+- Fixture测试通过只证明对应测试逻辑，不证明真实API、数据库、权限、Runtime或产品旅程通过。
+- 若真实测试数据不足，先创建少量合规测试记录；若真实服务未接通，登记具体能力缺口并继续接续M5既有能力或建设缺失能力，不得用模拟数据宣称已完成。
 
-Fixture必须与R4及PDW签收样例保持一致；历史事实/地图/考古内容如未经过正式证据资格审核，必须显示“演示样例，不代表墨痕正式知识结论”。
+### 12.4 真实体验证据
 
-### 12.4 Demo网络与持久化验收
-
-1. 进入DEMO后，禁止发出任何/api/**正式业务请求；禁止Supabase、Storage、LLM、Provider、邮件或其他外部调用。
-2. 自动化测试必须监听fetch/网络请求，断言没有Live API请求；并检查数据库行数不因Demo操作改变。
-3. 页面导航、刷新和返回在当前Tab内恢复DemoSession；关闭Tab或退出Demo后清除。
-4. Demo操作结果必须可逆或可重置；每个工作面提供“重置演示”入口。
-5. Demo模式中每个页面始终显示固定可见标记“演示模式｜数据均为模拟｜不会写入真实业务”。
-6. Demo空状态、Demo内容和Live空状态必须可区分；不允许通过“填充假数据”掩盖Live数据不足。
+LIVE_TEST验收至少需要：真实测试账户登录；身份/角色与Owner/Project隔离证据；真实HTTP/API请求与响应；数据库写入前后记录/Revision/审计核对；权限正反测试；真实任务执行事件/Receipt（适用时）；刷新/重新登录恢复；跨工作面同一对象和精确Revision连续性；失败/撤销/重试行为。浏览器、API、DB、Storage、Provider及Owner体验分别记录证据层级，不得相互替代。
 
 ## 13. 统一技术实现合同
 
@@ -4441,10 +4431,10 @@ H-17/H-18等补充工程事项继续保留原编号，不计入40项Mapping。
 
 ### 15.2 当前阶段C准入结论
 
-- **Demo/UI施工包：READY_FOR_OWNER_REAUTHORIZATION。** 本B3已明确屏幕结构、交互、Demo Fixture、数据隔离、组件边界和测试标准。
-- **Live数据/API/RLS/Personal/Watch/Agent完整施工：CONDITIONAL_HOLD。** 必须按§13完成Schema、权限和Runtime条件门；不得把Demo通过替代Live通过。
-- **阶段C全面重新启动：NOT_AUTHORIZED。** 本次Owner授权仅覆盖阶段B文档修订与交接准备；旧STC授权针对B3 V1.4，不自动扩展到V1.5新范围。
-- **阶段C最终产品验收：NOT_READY。** 必须先完成新范围Owner授权，再分别验证Demo体验和Live服务，不能只做空态安全测试。
+- **Live-first施工目标：** 六工作面均按真实系统能力建设；LIVE_TEST可作为Owner首用户体验环境。不得建设或交付独立Demo产品。
+- **M5既有生产能力接续：** 在任何重建或新增同类服务前，必须先完成M5→PDW生产能力接续审查；已存在且满足合同的能力优先KEEP，需适配者ADAPT，确实缺失者才ADD。
+- **真实测试环境准入：** LIVE_TEST的身份、服务、持久化、权限与运行证据须按§12.1—§12.4核验；未解除的专业HOLD继续阻断对应动作，不阻断无依赖的已获准真实能力建设。
+- **STC-06启动状态：** 本版不表示STC-06已获启动；须先完成依据清理后的M5→PDW生产能力接续审查，并由Owner按更新后的PLAN确认准入。
 
 ## 16. 本地开发平台统一交接书
 
@@ -4542,3 +4532,40 @@ H-17/H-18等补充工程事项继续保留原编号，不计入40项Mapping。
 - V1.12（2026-12-06，MAB-STC-01-RECTIFY-01）：承接`MAB-STC-01-DESIGN-AUDIT-01` FAIL结论与Owner裁决`MAB-STC-01-DESIGN-RULING-01`（D-01移动端五项底栏+独立墨痕=六可见入口、D-02 R4 30/28/0紧凑单行信息条为唯一可见Footer且须真实公开链接、D-03桌面Mark右25下42/移动端右14下`calc(80px+safe-area)`、Mark 56×56、面板约410px与70vh、Dock top 56px默认宽400px），在唯一B3图册原路径回填G-01/G-03/G-04/G-06的`当前工程事实`与`当前证据`，并新增§11.2「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数（2026-12-06 回填）」参数表、Token消费映射与证据分层说明。
 - 本版仍然只是施工图文档回填：§9与§3.1中的事实/证据为**代码级**结论，不代表产品体验验收通过；`MAB-STC-02`验收结论不变（FAIL），STC-02复验与STC-03启动仍须Owner单独授权；R-01真实Agent Runtime仍HOLD，Live面板不得显示RUNNING/COMPLETED；H-18仍PARTIAL/BLOCKED_REAL_DATA；Personal Live、WATCH进度Live、C-03/H-13、C-04发布链、C-05/STC-04个人服务与C-06 Runtime的HOLD均未解除。
 - 不改变40项Mapping、STC责任、依赖、批次顺序或授权门；不修改生产代码、API、Schema、Migration、RLS、GRANT、Storage、Runtime、G5、Vercel配置或部署。
+
+
+## 17. Owner正式裁决｜Live-first与M5生产能力接续（MAB-LIVE-FIRST-01，2026-12-08）
+
+### 17.1 唯一产品建设目标
+
+本册全部工作面、全局MoHen、跨工作面连接和验收均以**真实系统能力**为建设目标。PDW-00—06及R4定义产品体验；不得将Demo、模拟业务闭环、DemoSession或Fixture产品化为独立交付阶段。历史章节中出现的“Demo UI/完整Demo/DEMO_PASS”等表述，均按本节和§12重新解释：仅可指工程测试夹具或历史证据，不再构成当前产品施工范围、批次准出条件或Owner验收前置。
+
+### 17.2 真实测试账户与测试数据
+
+允许使用专用测试账户、少量预置测试资料/作品和隔离测试环境让Owner真实体验。测试账户必须通过真实认证，使用真实服务/API、数据库持久化、权限校验、业务状态机、任务执行及作品版本链；预置数据必须真实写入并可审计。测试账户不是DemoActor，测试作品不是静态Fixture。测试环境可非生产，但业务行为必须真实。
+
+### 17.3 M5→PDW生产能力接续原则
+
+M5既有研究、创作、任务执行、资产、版本、发布和治理能力不得因PDW界面更新而默认废弃或重建。先对照M5现有代码/API/数据库对象/运行条件，逐项分类：
+- INHERIT_AS_IS：现有能力符合现行专业合同，可直接接入PDW；
+- ADAPT_TO_PDW：能力真实存在，只需适配新界面、上下文、对象/Revision或工作流；
+- BLOCKED_BY_AUTHORITY_OR_ENVIRONMENT：能力存在但被明确的生产授权、权限、数据或环境门阻断；
+- GENUINELY_MISSING：经代码、接口、数据和运行证据确认确实缺失，才允许列为新增工程；
+- RETIRED_OR_DUPLICATE：有明确证据证明已废弃或重复，方可提出替换/退役。
+不得仅因新UI暂未调用、某条Live链路HOLD或测试数据不足，就认定M5能力不存在。
+
+### 17.4 STC-06启动前置审查
+
+在STC-06启动前，必须先完成并签署M5→PDW生产能力接续审查，覆盖六工作面与全局MoHen实际调用链。审查须从用户动作追踪到页面组件、API/服务、身份与权限、数据库/存储、Agent/Provider（适用时）、事件/Receipt、WorkRevision/PublishedPointer及目标工作面读取；区分源码存在、隔离环境验证、真实测试环境验证和生产验证。形成能力接续矩阵、不可复用原因证据、最小适配/新增清单、专业HOLD与Owner授权清单。未完成审查或存在未解释的M5生产能力断点，STC-06保持HOLD。
+
+### 17.5 禁止事项与授权边界
+
+禁止以Demo完成、Demo E2E通过、Fixture齐备或模拟跨面流程通过作为产品准出或STC-06启动条件；禁止为了Live-first而绕过生产迁移、RLS/GRANT、Storage、Agent Runtime、费用、数据权利和部署授权。未获生产授权的能力可先在真实隔离测试环境实现和验证；生产激活仍按对应专业门单独审批。
+
+### 17.6 本节优先级
+
+本节为Owner于2026-12-08作出的任务级正式裁决，优先于本册此前任何与Demo产品阶段、Demo产品准出、Live后续再接入相冲突的旧文字；旧章节只保留历史设计/工程记录身份。不得据此改写PDW已签收设计内容或MHKA-00—05架构权威。
+
+## 版本记录补充
+
+- **V1.16（2026-12-08，MAB-LIVE-FIRST-01）：** 重写§12为真实测试环境/测试账户/测试夹具合同；新增§17 Live-first与M5生产能力接续裁决；更新§15.2准入判断。保留PDW签收原型和原Mapping，不修改生产代码、数据库、权限、Storage、Runtime或部署。
