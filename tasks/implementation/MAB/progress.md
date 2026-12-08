@@ -3350,3 +3350,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **STC-06新状态：** Owner已授权新STC-06进入Live-first实施准备，状态 `STC06_AUTHORIZED_TO_START / LIVE_TEST_ENVIRONMENT_HOLD`。第一项工作是核实/建立与生产资源隔离的LIVE_TEST云端环境；当前生产库不可直接作为测试账户环境。新云资源/付费费用、生产RLS/GRANT/Storage/Runtime/Provider/部署仍需对应专业授权。
 - **本轮未做：** 未修改应用生产代码；未执行云端迁移、RLS/GRANT、Storage、Runtime、Provider、生产数据写入或部署；Supabase检查为只读。
 - **本轮main更新：** PDW索引V1.4；B3 V1.17；PLAN V1.74；M5接续审查报告V1.0；Authority/AGENTS/CURRENT及两份STC历史报告已同步。写入前main HEAD为 `59d4d42a03df019d9242b65d1e34d4b08f83e09b`。
+
+
+## 2026-12-08｜MAB-LIVE-FIRST-01-FINAL-SYNC｜最终主线与CI状态
+
+- **最终main HEAD：** `881015b918bf25c1c8ccd25480a9b554b6f5646c`。最终权威指针：PLAN V1.74；B3 V1.17；PDW交付包总索引V1.4；M5→PDW审查报告V1.0。
+- **最新CI：** run `48061253996` FAILURE。typecheck PASS、505条单测PASS、K3 traceability PASS（85 APIs/152 actions/62 modules/5 screens）；`guard:isolated-db-fixtures`失败，3条Personal迁移未进入`test-k3-db.mjs`与`test-mab-http.mjs`两条隔离链；Production Build/Auth Coverage未执行。
+- **结论：** 本轮只修改设计/施工依据、状态索引与审查报告，未修改生产代码、云端数据库、权限、Storage、Runtime或部署。STC-06已获Owner授权进入Live-first实施准备，当前唯一首要阻断为安全隔离的LIVE_TEST云端环境尚未就绪；当前生产库不得直接开放测试账户。
