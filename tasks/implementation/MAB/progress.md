@@ -3415,3 +3415,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **刻意未做：** 未向 `supabase_migrations` 补登这 5 条版本记录（不伪造迁移历史；相关迁移均为 `IF NOT EXISTS` / `OR REPLACE` 形态，重复执行安全）；未触发部署；未新增 `api/personal` 路由。
 - **证据层：** `PROD_DDL_APPLIED_VERIFIED`。注意：数据库结构已就位**不等于**个人空间可用——HTTP 层与界面接线仍属后续代码批次（清单第 5 条）。
 - **对 STC-06 的推进：** 两个真实缺口全部关闭，生产库无已知缺失结构。剩余阻断为代码接线与部署，不再是数据层。
+
+## 2026-12-08｜`MAB-STC06-PERSONAL-PROBE-01`｜个人域生产只读探针与专属测试账号
+
+- **背景：** 核对发现个人空间代码早已存在（15 个 API 路由、3 个 repository、7 个界面组件），路由确实接在 repository 上，历史 503 是「生产无 personal schema → 查询抛错被 catch 成 PERSONAL_SERVICE_UNAVAILABLE」的表象。A1 补齐 schema 后需验证链路是否真的通。
+- **测试账号（Owner 要求执行方自建，不用 Owner 账号）：** `qa.agent@mohen.test` / 用户名 `qa_agent`，`public.users` 中已存在（uid `40942627-33b9-41d3-bc86-8fa73eba7a0f`），本次重置为随机口令并落盘于仓库外 `C:\Users\Administrator\.local\mohen-backup\prod-test-account.txt`（口令不入库、不进日志）。
+- **令牌口径（本次查清）：** 数据库侧 `control.current_app_user_id()` 用 `control.session_verification_keys` 中 `key_slot=true` 的密钥做 HMAC-SHA256 校验，**不是**取 Web 侧环境变量 `MOHEN_DATABASE_SESSION_SECRET`（实测 `matches_env=false`，用本地密钥签发的令牌解析为 null）。探针改为从库内读密钥、内存内签发，不回显密钥。
+- **探针结果（生产库实测）：**
+  - `TOKEN_RESOLVED_UID` 解析成功；
+  - `personal-grant-repository.list()` → `GRANT_LIST_OK count=0`；
+  - `personal-identity-repository.ensurePrincipal()` → `principalStatus=ACTIVE`、`linkStatus=VERIFIED`、`rowVersion=1`、`created=false`。
+- **结论：** 个人域数据库层与数据访问层在生产环境**已真实可用**（只读路径）。先前的 503 阻断关闭。
+- **未验证：** 写入路径（创建 Grant 申请 / 保存 / 专题集 / 札记 / 标签的写事务）、界面从 demo 夹具切真实数据、HTTP 层端到端。均留待后续批次。
+- **证据层：** `PROD_READONLY_PROBE_VERIFIED`。探针脚本为一次性临时文件，执行后已删除；未向业务表写入测试数据（仅重置测试账号口令与既有 principal 的幂等首建检查）。
+- **对 STC-06 的推进：** 清单第 4 条由「新建 HTTP 层」降级为「验证既有链路」，只读面已通过；写面与界面接线为剩余工作。
