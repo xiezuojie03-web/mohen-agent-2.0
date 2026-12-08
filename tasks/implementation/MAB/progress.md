@@ -3429,3 +3429,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **未验证：** 写入路径（创建 Grant 申请 / 保存 / 专题集 / 札记 / 标签的写事务）、界面从 demo 夹具切真实数据、HTTP 层端到端。均留待后续批次。
 - **证据层：** `PROD_READONLY_PROBE_VERIFIED`。探针脚本为一次性临时文件，执行后已删除；未向业务表写入测试数据（仅重置测试账号口令与既有 principal 的幂等首建检查）。
 - **对 STC-06 的推进：** 清单第 4 条由「新建 HTTP 层」降级为「验证既有链路」，只读面已通过；写面与界面接线为剩余工作。
+
+## 2026-12-08｜`MAB-STC06-PERSONAL-WRITE-AND-UI-01`｜个人域生产写路径与界面真实数据接线
+
+- **授权与边界：** Owner 已批准继续「写路径验证 → 界面接真实数据」；测试只用执行方自建的 `qa.agent@mohen.test`，不触碰既有真实业务数据。仅写 `personal.*` 中属于该测试 principal 的行。
+- **写路径探针（生产库 + 测试账号，21 项全 PASS）：** `ensure_principal` 返回 `ACTIVE/VERIFIED`；`createSave` 成功建立 `BOOKMARK` 与 `READ_LATER` 两条 Save；`createTag`、`assignTag(SAVE)` 成功；`createCollection`（`visibility=PRIVATE`）与 `addCollectionItem` 成功并可回读；`createNote` 成功；`list*` 五个读取面计数一致；负向用例「未登记 source_type」被 `TYPED_REF_INVALID` 拒绝；写入行 `principal_id` 与当前 principal 一致，无法被请求体覆盖；`PersonalDataGrant` 创建按保守语义返回 `PURPOSE_NOT_ALLOWED`（用途/受托方注册表未签认，默认 DENY）。
+- **HTTP 层端到端（本地服务 + 生产库 + 测试账号登录）：** `POST /api/auth/login` 200 取得会话；`/api/personal/principal|saves|collections|action-notes|tags|grants` 全部 200 且返回真实行；中文标题在 Node 侧回读正确（PowerShell 控制台显示为乱码仅为终端解码问题，不是数据问题）。
+- **界面接线（`apps/web/app/personal/PersonalSpaceWorkbench.tsx`）：** Live 模式由「全部诚实 HOLD」改为读取真实数据——探索概览显示收藏/专题集/札记/标签/生效授权的真实计数与最近列表；个人资料与控制显示真实 Principal 状态与真实授权列表（当前为空）；兴趣脉络、继续体验、我的旅程仍诚实保持 HOLD，不伪造。Demo 模式路径与演示夹具未改动。
+- **浏览器验证（本地服务 + 生产库，16 项全 PASS）：** 登录跳转正常；概览计数 `收藏=2 / 专题集=1 / 札记=1 / 标签=1 / 生效授权=0` 与库内一致；真实作品标题「松江府志：一条科则的负担链」、专题集「长三角水系札记」、札记「写路径验证札记」正确渲染；三个未接入区域仍显示 HOLD；控制区显示 `ACTIVE` 个人主体。
+- **改动文件：** 仅 `apps/web/app/personal/PersonalSpaceWorkbench.tsx`；无 Schema、无 API、无权限、无迁移改动。`tsc --noEmit` 通过，`tests/unit/stc04-personal-space.test.ts` 6/6 通过。
+- **证据层：** `PROD_WRITE_VERIFIED` + `LOCAL_BROWSER_VERIFIED`（本地服务指向生产库，非 Vercel 部署）。部署与 Owner 体验签收仍 NOT_RUN。
+- **未做：** 收藏/札记在 WATCH、EXP、Studio 页面的「主动保存」入口尚未接（属六面接线批次）；兴趣/继续体验/旅程服务未实现，继续 HOLD。
