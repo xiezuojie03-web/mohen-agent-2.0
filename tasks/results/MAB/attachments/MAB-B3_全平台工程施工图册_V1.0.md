@@ -1,16 +1,17 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.14**
-- 正式状态：`V1.14_STC03_STUDIO_ADMIN_ENGINEERING_FACT_BACKFILL / STC03_EXECUTE_01_LOCAL_BROWSER_VERIFIED / PRODUCTION_BUILD_VERIFIED / LIVE_HOLDS_UNCHANGED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.66
+- 内容版本：**V1.15**
+- 正式状态：`V1.15_PERSONAL_DOMAIN_G1_G3_DATA_MODEL_CONTRACT_ADDED / PERSONAL_LIVE_HOLDS_UNCHANGED / NO_PRODUCTION_AUTHORIZATION`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.71（本次未修改PLAN）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
-- 本轮起始main HEAD：`551150b7`（V1.13批次；V1.12批次起始为`5bfdcc40cbb4194ef16d3c7e43a90bfd69e00c8d`）
+- 本轮起始main HEAD：`af2a9576daa4fa27a481b94ac6b8afe17ee0509d`（Owner指定基线；2026-12-07）
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
 - 本轮起始main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
-- 本轮修订日期：2026-12-06
+- 本轮修订日期：2026-12-08
+- 本轮起始B3文件Blob SHA：`e1717fc4302776ecf05dc3b37db27193c2f9d12f`
 - V1.6增量：补全HOME施工依据A—F六项；不改变40项Mapping ID、STC批次范围、专业授权门或生产施工授权。
 - V1.7增量：在原§11.4内新增§11.4.1—§11.4.13，定点补全EXP设计权威/阅读路线、R4屏幕与行为基线、八类状态对象、事件/持久化/接口、MoHen协作、证据/空间边界、跨面交接、异常/响应式、当前main代码差距矩阵及STC-02验收合同；不修改生产代码/API/Schema/RLS/GRANT/Agent Runtime/部署，不改变Mapping或批次责任。
 - V1.8继承校准：main中当前Blob 75a11a6e69177bda4deaa1b30192806fbce792dc已包含Studio §11.5与Admin §11.6施工图，但文件头仍残留V1.7元数据；本版承认PLAN/权威索引已登记的V1.8为该Blob实际内容版本，并修复版本头/状态/计划指针。
@@ -18,6 +19,7 @@
 - V1.10增量：在原§11.8/§11.9下新增STC-05 WATCH施工合同§11.8.1—§11.8.8、§11.9.1—§11.9.2；对照R4/PDW-06/PDW-00及当前main源码，补齐WATCH屏幕/交互/状态、对象/发布/进度/媒资契约、Demo/Live隔离、W-01—W-04差距矩阵、C-02—C-05独立连接合同、身份/权限/失败/追踪、实施顺序和测试验收。W-05个人服务归STC-04、C-06 Host底座归STC-01、最终集成归STC-06；不改变40项Mapping、批次顺序、责任、依赖或授权门；不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署。
 - V1.12增量（MAB-STC-01-RECTIFY-01）：依据Owner裁决D-01/D-02/D-03回填G-01/G-03/G-04/G-06的`当前工程事实`与`当前证据`，并在§11.2新增「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数（2026-12-06 回填）」参数表与Token消费映射。本版只做施工图事实回填，不修改40项Mapping、STC批次责任、依赖或授权门；不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成STC-02复验、STC-03启动或任何生产施工授权。
 - V1.13增量（MAB-STC-02-EXECUTE-01，代码提交`7675c9c3`）：在§11.3.5与§11.4「当前代码事实/Demo-Live隔离缺口」后追加本批工程事实回填——HOME R4漫游主体与无缝循环、C-01交入参数全集与未绑定来源诚实入口、EXP单一manifest与`ORIGIN_UNBOUND`、append-only Trail（回退/前进/分支切换）、`ExploreSurface`对象驱动主表面、`EXP_DEMO_FIXTURE_VERSION`独立存档版本、≤767px视角dock/漫游控件与STC-01固定主导航的集成参数。仅回填施工图事实，不改变40项Mapping、批次责任、依赖或授权门；不修改生产代码/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Live能力PASS、部署验证或Owner体验签收。
+- V1.15增量（2026-12-08）：在§11.7新增G1 Principal/Account、G2 PersonalDataGrant、G3四类个人对象、WATCH进度目标结构、RLS/GRANT矩阵、API、迁移/回滚及30项负向验收；明确三项产品语义推荐方案但保留Owner签认，不解除Live HOLD。仅修改本施工图册，不修改PLAN/specs/治理文件，不改代码/数据库/权限/Storage/Runtime/部署。
 - V1.14增量（MAB-STC-03-AUTH-01 / MAB-STC-03-EXECUTE-01，2026-12-06）：Owner正式授权启动STC-03后，在§11.5.10与§11.6.12之后各追加「本批工程事实回填」——Studio旧三栏主体→单一中心舞台（`.studio__head`/`.studio__journey`/`.studio__stage-root`/`.studio__stage-foot`/`.studio__material-drawer`）与五阶段分场、adapter最小上下文升级、13类资产投影缺口如实标注；Admin四队列`state`/`sourceTables`/`entryCondition`/`actionBoundary`、任务详情／决策面板／审计时间线、理由未持久化的诚实标注、四队列概览与adapter上下文。仅回填施工图事实；不改变40项Mapping、STC批次责任、依赖或授权门；不修改数据库/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Demo/Live全旅程PASS、部署验证或Owner体验签收。
 - EXP核验起始main HEAD：`1cf695b02dcc62b080115e01eafa4573b19b9f8e`（代码只读核验基线；后续本轮提交仅文档变更）；PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
 
@@ -2978,6 +2980,545 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 **本节准出：** Demo/UI工作达到本地开发平台直接施工深度；Live个人数据、Grant、身份映射、Schema/RLS/GRANT、Agent读取与C-05保持独立专业HOLD。施工图通过不等于STC-04代码施工授权或Owner体验签收。
 
+
+### 11.7.2 G1｜Principal / Account身份模型与个人域Owner
+
+**身份语义Owner：** SECURITY_ACCESS_CONTRACT.md §12.1。本节只定义目标模型，不表示identity Schema、映射服务或生产权限已经建立。
+
+#### 11.7.2.1 身份对象与边界
+
+| 对象 | 定义 | 不得混淆 |
+|---|---|---|
+| Principal | 稳定的个人数据主体；Personal Space所有个人记录的唯一Owner | 不是登录凭据、Project角色、治理身份或Agent身份 |
+| Account | 现有认证系统中的登录账户及其public.users账户记录 | 不因登录成功自动取得Project或治理权限 |
+| PrincipalAccountLink | 经验证的Account与Principal关联 | 只证明账户映射，不授予ProjectMembership、GovernanceGrant或PersonalDataGrant |
+| ProjectMembership / ProjectRole | 某Principal在特定Project内的成员关系和角色 | 不提升为全局Principal权限 |
+| GovernanceGrant | 具体治理职责授权 | 与PersonalDataGrant完全分离 |
+| ProductLevel | reader / explorer / creator产品能力上限 | 不等同身份、数据库角色、ProjectMembership、治理授权或D/L/G资格 |
+
+一个Principal可关联多个经验证Account；同一Account在同一时点最多关联一个有效Principal。不得仅凭email、显示名、历史user_id、角色数组或相似行为自动合并账户。
+
+依据：SECURITY_ACCESS_CONTRACT.md §1、§12.1—§12.3；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §1.2、§7.3；MHKA-03_Knowledge_World_and_Data_Architecture.md §2—§3。
+
+#### 11.7.2.2 目标表 identity.principals
+
+| 字段 | 类型 | 约束/语义 |
+|---|---|---|
+| principal_id | uuid | PK；服务端生成，不接受客户端指定 |
+| principal_status | text | ACTIVE / SUSPENDED / CLOSED |
+| created_at / updated_at | timestamptz | NOT NULL；服务端时间 |
+| closed_at | timestamptz | CLOSED时记录；不得因Account解绑而级联关闭 |
+| row_version | bigint | NOT NULL DEFAULT 1；CAS版本 |
+
+#### 11.7.2.3 目标表 identity.principal_accounts
+
+| 字段 | 类型 | 约束/语义 |
+|---|---|---|
+| principal_account_id | uuid | PK |
+| principal_id | uuid | NOT NULL FK → identity.principals |
+| account_user_id | uuid | NOT NULL；指向现有public.users账户主键 |
+| link_status | text | PENDING_VERIFICATION / VERIFIED / SUSPENDED / UNLINKED |
+| is_primary | boolean | NOT NULL DEFAULT false；仅用于默认账户展示，不授予权限 |
+| verified_at | timestamptz | VERIFIED时必填 |
+| linked_at | timestamptz | NOT NULL；服务端时间 |
+| unlinked_at | timestamptz | 可空 |
+| created_at / updated_at | timestamptz | NOT NULL；服务端时间 |
+| row_version | bigint | NOT NULL DEFAULT 1 |
+
+**外键核验门：** B3 §13.4既有目标曾使用public.users(user_id)作为账户键，但当前未取得真实生产表完整目录及主键定义。故account_user_id → public.users(user_id)只是待工程只读核验的候选FK，不得写成已验证物理事实。施工前必须核实public.users实际主键、auth.users映射、删除行为、触发器、Session身份来源及RLS；若主键并非user_id或账户关系不同，先修订本节并停止迁移，不得猜测映射。
+
+**唯一性与完整性：**
+- account_user_id部分唯一：同一Account最多一条VERIFIED且未解绑的映射。
+- (principal_id, account_user_id)有效映射唯一，防止重复关联。
+- principal_id部分唯一：同一Principal最多一个有效主账户。
+- 解绑只结束关联，不级联删除Principal、个人对象或Grant审计。
+- 映射创建、验证、解绑、暂停只允许受控Identity服务执行。
+
+#### 11.7.2.4 创建时机与Owner解析
+
+**推荐创建时机：** 用户完成现有认证并通过Session验证后，首次进入需要持久化的Personal Space能力时，由服务端在受控事务/幂等流程中执行“确保Principal及Account映射”。不为匿名访问创建可共享Principal；不要求普通账户注册时提前创建未使用的个人域主体。
+
+流程：认证账户已存在 → 服务端Session验证 → 查询有效PrincipalAccountLink → 有则取得Principal → 无则创建Principal及VERIFIED映射 → 返回主体状态和版本。并发请求由唯一约束和幂等冲突恢复保证只形成一个有效映射。映射未就绪返回IDENTITY_NOT_READY / 503，不得降级为把Account ID直接当Principal ID。
+
+- principal_id、owner_user_id只能由可信服务端Session和映射解析；请求体、URL、ContextEnvelope、ReturnAnchor均不得覆盖。
+- Project内资源仍须独立检查Project ID、Membership/Role、资源Owner和当前项目状态；Principal身份不自动成为项目成员。
+- Owner、Operator、Reviewer、Agent或Runtime服务身份不因名称获得跨Principal读取权；跨Principal读取必须满足有效PersonalDataGrant和源对象自身权限。
+- 多Account关联同一Principal必须经过明确验证/用户确认；不得自动按email合并。Account解绑不删除Principal。
+
+依据：SECURITY_ACCESS_CONTRACT.md §1—§2、§12.1—§12.3；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §1.2、§7.3；PDW-05_R2个人空间报告 §8.2、§10.4。
+
+---
+
+### 11.7.3 G2｜PersonalDataGrant授权对象、状态机与审计
+
+**唯一语义Owner：** SECURITY_ACCESS_CONTRACT.md §12.2。API负责传递申请、确认、查询和撤回；Persistence负责物理字段、版本和审计映射；不得另造第二种授权语义。
+
+#### 11.7.3.1 目标表 personal.personal_data_grants
+
+| 字段 | 类型 | 约束/语义 |
+|---|---|---|
+| grant_id | uuid | PK |
+| principal_id | uuid | NOT NULL FK → identity.principals；授权数据Owner |
+| grantee_type | text | AGENT / INTERNAL_SERVICE / HUMAN_DELEGATE；受控注册表 |
+| grantee_ref | text | NOT NULL；受托方稳定身份引用，不接受客户端自报身份 |
+| scope_mode | text | EXACT_RESOURCE / CATEGORY |
+| data_scope | jsonb | NOT NULL；按固定结构校验 |
+| purpose_code | text | NOT NULL；必须命中服务端用途注册表 |
+| allowed_actions | text[] | NOT NULL、非空、去重、白名单 |
+| consent_basis | text | NOT NULL；用户主动确认回执引用 |
+| status | text | REQUESTED / ACTIVE / SUSPENDED / REVOKED / EXPIRED / REJECTED |
+| issued_by_principal_id | uuid | 可空；用户本人确认时记录 |
+| issued_by_actor_ref | text | NOT NULL；可信Actor身份 |
+| issued_at / expires_at | timestamptz | ACTIVE时必填；expires_at必须晚于issued_at |
+| revoked_at | timestamptz | REVOKED时必填 |
+| revocation_reason | text | REVOKED时必填 |
+| policy_version | text | NOT NULL；授权策略版本 |
+| grant_version | bigint | NOT NULL DEFAULT 1；CAS版本 |
+| supersedes_grant_id | uuid | 可空；替代旧授权时引用，不覆盖旧记录 |
+| audit_ref | uuid | NOT NULL；授权事件链引用 |
+| created_at / updated_at | timestamptz | 服务端时间 |
+
+data_scope固定由data_categories、source_types、resource_refs、include_user_authored_content组成。scope_mode=EXACT_RESOURCE时必须提供一个或多个完整typed ref；scope_mode=CATEGORY时必须提供明确的数据类别与源类型白名单。空数组表示不授权该范围，绝不解释为通配符；不存在“全部个人数据”隐式范围。札记正文属于用户创作内容，默认不包含，必须单独显式授权。
+
+#### 11.7.3.2 授权粒度与默认期限（推荐方案，待Owner签认）
+
+**推荐方案：** 默认采用“受托方 × 用途 × 数据类别 × 源对象类型 × 动作 × 期限”的组合授权；新建授权默认EXACT_RESOURCE，即只授权当前明确选中的对象及其精确Revision。用户主动选择持续性个人服务时，才允许CATEGORY范围，并要求逐项显示数据类别、源类型和动作。
+
+**推荐默认期限：30天。** 用户可选择更短期限；不提供永久授权；续期必须由用户重新确认。单次任务可设置更短任务有效期，但不得超出用户确认期限。期限从用户确认并激活时起算，不能从申请创建时间提前消耗。
+
+该方案在最小权限与连续协作之间折中：精确对象默认降低过度授权风险；30天避免每次操作重复弹窗，同时使长期授权定期复核。此为产品推荐，不覆盖Owner最终裁决；未签认前Live Grant创建/激活保持HOLD。
+
+允许动作建议：READ / SUMMARIZE / INFER_CANDIDATE / PROPOSE_CHANGE。PROPOSE_CHANGE只允许形成待用户确认提案，不允许静默修改个人记录。PersonalDataGrant不授予外部Provider发送、公开分享、导出、删除、作品发布、Project访问、D/L/G写入或专业Gate签发权限；这些动作必须走各自独立合同和授权。
+
+依据：SECURITY_ACCESS_CONTRACT.md §12.2—§12.5；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §7.3、§8.2；PERSISTENCE_BINDING_CONTRACT.md §6.1「H Agent与授权」；PDW-05 R2 §8.9、§10.4。
+
+#### 11.7.3.3 状态机与生命周期
+
+    REQUESTED --用户明确批准--> ACTIVE
+    REQUESTED --用户拒绝-----> REJECTED
+    ACTIVE --到达expires_at--> EXPIRED
+    ACTIVE --用户撤回-------> REVOKED
+    ACTIVE --安全/账户/策略异常-> SUSPENDED
+    SUSPENDED --复核且用户重新确认、仍未到期--> ACTIVE
+    SUSPENDED --用户撤回--------------------> REVOKED
+    SUSPENDED --到期------------------------> EXPIRED
+
+- 不存在Grant、状态不是ACTIVE、expires_at <= server_now()、策略版本失效或范围不匹配，一律DENY。
+- 到期即刻失效，不依赖定时任务是否已将状态投影为EXPIRED；定时任务只负责状态与审计补齐。
+- REVOKED、EXPIRED、REJECTED均为终态；撤回后不可恢复ACTIVE。重新授权必须创建新Grant并保留supersedes_grant_id关系。
+- SUSPENDED是临时冻结；恢复必须重新核验账户、受托方、用途、范围、动作和剩余期限，并要求用户再次确认；不得后台自动恢复。
+- 撤回必须先使后续读取、推断、缓存复用、队列任务和待执行动作失效，再返回成功回执。
+- Agent异步任务在每个读取批次、工具调用、写入副作用提交前重验；撤回竞态下尚未提交的副作用必须取消。
+- 已产生的合法审计保留；由Grant产生的派生推断按授权范围和保留政策标记失效/删除，不删除源业务对象。
+
+#### 11.7.3.4 追加式审计表 personal.personal_data_grant_events
+
+| 字段 | 类型 | 约束/语义 |
+|---|---|---|
+| grant_event_id | uuid | PK |
+| grant_id | uuid | NOT NULL FK → personal.personal_data_grants |
+| principal_id | uuid | NOT NULL；授权Owner |
+| actor_ref | text | NOT NULL；可信发起Actor |
+| event_type | text | REQUESTED / ACTIVATED / REJECTED / SUSPENDED / RESUMED / REVOKED / EXPIRED / CONSUMED / POLICY_INVALIDATED |
+| purpose_code | text | NOT NULL |
+| scope_snapshot | jsonb | NOT NULL；当时范围快照 |
+| action | text | 可空；消费动作 |
+| request_ref | text | 可空；任务/调用追踪引用 |
+| occurred_at | timestamptz | NOT NULL；服务端时间 |
+| policy_version | text | NOT NULL |
+| metadata_minimal | jsonb | 可空；仅必要元数据，不写札记正文/源作品正文 |
+
+事件表仅允许受控服务追加INSERT；本人可读取最小授权事件投影；禁止Runtime UPDATE/DELETE/TRUNCATE。消费审计只记录Grant、用途、动作、引用和时间，不复制被读取内容。
+
+#### 11.7.3.5 消费端每次重验
+
+每次个人数据读取、Agent推断、摘要、缓存命中、异步任务恢复、工具调用或副作用提交，服务端必须重新验证：可信Session → Account → Principal；真实grantee身份；data category、typed ref、精确Revision、purpose、action；Grant状态/期限/策略版本/范围；源对象当前Owner、ProjectMembership、发布指针、Revision、rights、qualification与撤权状态。缓存键必须包含Principal、grantee、purpose、Grant版本、源对象Revision和授权有效时点；撤回/到期/Revision失效后不得复用。Context、Grant ID、历史记录和客户端状态不是授权凭证。
+
+依据：SECURITY_ACCESS_CONTRACT.md §1、§12.2—§12.5；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §1.2、§7.3、§8.2、§9；API_TOOL_CONTRACT.md §10.1。
+
+---
+
+### 11.7.4 G3｜PersonalSave / PersonalCollection / PersonalActionNote / Tag对象模型
+
+**统一原则：** 四类对象均由Principal拥有，只保存源对象typed ref、精确Revision和必要展示摘要；不复制作品、知识资产、Studio项目资产或治理正文。Studio Project内research_collection / reading_note继续是项目资产，禁止共用Personal表、Owner、生命周期或API。
+
+#### 11.7.4.1 typed ref标准
+
+    {
+      "source_type": "work_revision",
+      "source_id": "stable-source-object-id",
+      "source_revision": "exact-immutable-revision-id"
+    }
+
+- source_type必须来自服务端受控注册表，不接受任意字符串；首批候选包括work_revision、knowledge_asset_revision及经专业合同确认的其他可被个人空间引用对象。
+- source_id是源对象稳定ID；source_revision是精确不可变Revision。版本化对象必须提供真实Revision；非版本化对象须由源模块提供稳定状态/版本引用，不得用latest、更新时间或伪造Revision代替。
+- typed ref不携带权限、Grant、资格、rights或私有可访问URL；source_owner_ref若保留只作诊断，不作为授权依据。
+- Personal服务写入前调用源模块解析器验证typed ref及Revision；每次读取/恢复仍须重新核权。
+- Personal对象不得通过FK或写操作修改源对象；源对象删除/撤回时保留个人记录并标记引用不可访问/失效，不自动切换到新Revision。
+
+依据：PERSISTENCE_BINDING_CONTRACT.md §6.1、§6.4；MHKA-03_Knowledge_World_and_Data_Architecture.md §2—§3；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §7.2、§8.2—§8.3、§9。
+
+#### 11.7.4.2 公共字段、约束与写入规则
+
+四类主表共用principal_id、created_at、updated_at、row_version及按表适用的deleted_at。principal_id由服务端映射，不接受客户端Owner；可变对象更新必须携带expected_version并执行CAS；删除是个人关系删除，不删除源对象。metadata只存必要展示元数据，不能存源正文、权限快照或授权凭证。
+
+#### 11.7.4.3 personal.personal_saves（PersonalSave）
+
+| 字段 | 类型 | 约束/语义 |
+|---|---|---|
+| save_id | uuid | PK |
+| principal_id | uuid | NOT NULL FK → identity.principals |
+| source_type / source_id | text | NOT NULL；受控typed ref |
+| source_revision | text | 版本化对象NOT NULL；精确Revision |
+| relation_type | text | BOOKMARK / READ_LATER / FOLLOW；服务端白名单 |
+| status | text | ACTIVE / PAUSED / REMOVED / SOURCE_INVALID |
+| label_snapshot | text | 可空；必要展示摘要，明确为快照而非源真源 |
+| created_at / updated_at | timestamptz | NOT NULL |
+| row_version | bigint | NOT NULL DEFAULT 1 |
+| deleted_at | timestamptz | 可空；个人关系删除时间 |
+
+唯一性：(principal_id, source_type, source_id, source_revision, relation_type)部分唯一索引，仅覆盖未删除记录。不同Revision可保留为不同关系，不自动跟随最新版。索引：(principal_id, status, updated_at DESC)、(principal_id, source_type, created_at DESC)及源引用组合索引。重复POST通过幂等回执返回既有记录，不生成重复行。
+
+#### 11.7.4.4 personal.personal_collections 与 personal.personal_collection_items
+
+personal.personal_collections字段：
+
+| 字段 | 类型 | 约束/语义 |
+|---|---|---|
+| collection_id | uuid | PK |
+| principal_id | uuid | NOT NULL FK → identity.principals |
+| title | text | NOT NULL；用户自定义名称 |
+| description | text | 可空；用户撰写说明 |
+| visibility | text | PRIVATE / EXPLICITLY_SHARED；默认PRIVATE |
+| status | text | ACTIVE / ARCHIVED / DELETED |
+| cover_ref | jsonb | 可空；typed ref，不存图片字节或私有URL |
+| created_at / updated_at | timestamptz | NOT NULL |
+| row_version | bigint | NOT NULL DEFAULT 1 |
+| deleted_at | timestamptz | 可空 |
+
+personal.personal_collection_items字段：
+
+| 字段 | 类型 | 约束/语义 |
+|---|---|---|
+| collection_item_id | uuid | PK |
+| collection_id | uuid | NOT NULL FK → personal.personal_collections |
+| principal_id | uuid | NOT NULL；与Collection Owner一致 |
+| source_type / source_id | text | NOT NULL；typed ref |
+| source_revision | text | NOT NULL；版本化对象精确Revision |
+| position_key | text | NOT NULL；稳定排序键 |
+| added_at | timestamptz | NOT NULL |
+| row_version | bigint | NOT NULL DEFAULT 1 |
+
+唯一性：(collection_id, source_type, source_id, source_revision)；复合FK或等效事务约束保证Collection与Item属于同一Principal。索引：(principal_id, collection_id, position_key)及源引用组合索引。
+
+**跨对象类型专题集（推荐方案，待Owner签认）：** 推荐允许一个专题集聚合作品修订与合格知识资产修订等多种经注册、可由该用户合法消费的对象。这样专题集可表达跨作品、知识资产与探索线索的个人策展关系，符合墨痕跨时间、空间和人文对象建立联系的方向。只允许注册表中的用户可见对象类型；内部治理对象、权限对象、项目私有研究资产和未获消费资格对象不得加入。未签认前，Live API按单一source_type限制，不开放混合类型写入；数据结构预留跨类型能力，不因此创建额外真源。
+
+依据：PERSISTENCE_BINDING_CONTRACT.md §6.1「C体验与收藏」「G收藏札记」；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §7.2、§8.3；PDW-05 R2 §8.4、§8.6、§9。
+
+#### 11.7.4.5 personal.personal_action_notes（PersonalActionNote）
+
+| 字段 | 类型 | 约束/语义 |
+|---|---|---|
+| note_id | uuid | PK |
+| principal_id | uuid | NOT NULL FK → identity.principals |
+| target_source_type / target_source_id | text | NOT NULL；受控typed ref |
+| target_source_revision | text | 版本化对象精确Revision，NOT NULL |
+| note_title | text | 可空；用户撰写 |
+| note_body | text | NOT NULL；仅用户个人札记正文 |
+| note_status | text | DRAFT / SAVED / HIDDEN / DELETED |
+| visibility | text | PRIVATE / EXPLICITLY_SHARED；默认PRIVATE |
+| created_at / updated_at | timestamptz | NOT NULL |
+| row_version | bigint | NOT NULL DEFAULT 1 |
+| deleted_at | timestamptz | 可空 |
+
+**札记绑定范围（推荐方案，待Owner签认）：** 推荐首期允许绑定两类对象：正式发布作品的精确WorkRevision，以及当前用户依法有权消费的合格知识资产精确AssetRevision；不允许直接绑定Admin治理对象、Project内部研究资产、未发布草稿或仅有ID但无消费资格的对象。这样既支持用户对作品与可信知识对象留下个人反思，又不让个人札记成为治理审计或Studio研究资产的旁路。未来新增类型必须由源模块注册表和权限合同共同批准，不能仅靠放开字符串枚举。
+
+约束与索引：
+- 用户主动保存/修改；Agent可草拟，但不得静默保存或覆盖。
+- 不对同一目标强制唯一；同一对象可有多条札记。
+- note_body长度上限须在API/产品容量合同中明确，未确定前不得由数据库任意截断。
+- 索引：(principal_id, note_status, updated_at DESC)、(principal_id, target_source_type, target_source_id, target_source_revision)。
+- 分享必须另有明确分享对象、接收方、用途、期限和撤回机制；visibility=EXPLICITLY_SHARED本身不授予其他用户读取权限。
+
+依据：PERSISTENCE_BINDING_CONTRACT.md §6.1「G收藏札记」；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §7.2、§8.3；PDW-05 R2 §8.4、§8.6、§8.9、§10.4。
+
+#### 11.7.4.6 personal.personal_tags 与 personal.personal_tag_assignments
+
+personal.personal_tags字段：tag_id uuid PK、principal_id uuid NOT NULL、tag_name text NOT NULL、normalized_name text NOT NULL、color_token text NULL、created_at/updated_at timestamptz、row_version bigint、deleted_at timestamptz NULL。normalized_name由服务端统一规范化；唯一索引(principal_id, normalized_name)仅覆盖未删除标签；普通索引(principal_id, updated_at DESC)。颜色只能引用UI Token白名单。
+
+personal.personal_tag_assignments字段：assignment_id uuid PK、principal_id uuid NOT NULL、tag_id uuid NOT NULL、target_type text NOT NULL、target_id uuid NOT NULL、created_at timestamptz NOT NULL。target_type仅允许SAVE / COLLECTION / ACTION_NOTE；复合FK/事务约束保证Tag和目标对象同属Principal；唯一索引(principal_id, tag_id, target_type, target_id)。删除Tag只解除关联，不删除目标对象。
+
+#### 11.7.4.7 Revision、摘要与源对象失效
+
+- 每条版本化源引用必须绑定精确Revision；不允许仅存稳定source_id后自动切换最新版。
+- 源Revision撤回、删除、资格/rights失效时，个人关系和用户自写札记保留；源内容展示和恢复入口阻断，并标记SOURCE_INVALID/不可访问。
+- 最小标题/摘要快照必须标明快照属性；不得以快照替代实时源对象授权。
+- Studio research_collection / reading_note、Project资产及WorkRevision仍由Studio/作品域拥有；PersonalCollection/PersonalActionNote只保留个人内容和源引用。
+- Personal引用不得修改D/L/G知识真源、资格、作品正文、发布指针或治理审计。
+
+依据：PERSISTENCE_BINDING_CONTRACT.md §6.1、§6.4；MHKA-03_Knowledge_World_and_Data_Architecture.md §2—§3、§11；SECURITY_ACCESS_CONTRACT.md §1—§2、§12.4。
+
+---
+
+### 11.7.5 WATCH｜watch_sessions目标结构与两条历史记录隔离
+
+**唯一进度真源：** 继续使用public.watch_sessions，不创建第二套个人观看进度表。Personal Resume只索引WatchSession/Checkpoint和精确作品修订，不复制playhead。当前生产事实仍以§W-02/§W-03为准：真实表仅work_id / playhead / updated_at；KAD1迁移202611020900_kad1_watch_revision_isolation.sql为DESIGN TARGET / NOT APPLIED；生产已有2条无法识别Owner/Revision的历史行。
+
+#### 11.7.5.1 目标字段
+
+| 字段 | 类型 | 约束/语义 |
+|---|---|---|
+| watch_session_id | uuid | PK；稳定记录ID |
+| owner_user_id | uuid | NOT NULL；账户Owner，服务端Session映射 |
+| principal_id | uuid | NOT NULL FK → identity.principals；必须与owner_user_id映射一致 |
+| work_id | uuid | NOT NULL；正式作品稳定ID |
+| revision_id | uuid | NOT NULL；精确WorkRevision |
+| scope_type | text | SESSION / DEVICE |
+| scope_ref | text | NOT NULL；服务端生成/验证的会话或伪名设备作用域，不存明文设备指纹 |
+| playhead_value | numeric(20,6) | NOT NULL；位置数值 |
+| playhead_unit | text | NOT NULL；受控单位，如SECOND / MILLISECOND / PAGE / FRAME / PERCENT，实际可用单位由WATCH内容类型合同限定 |
+| chapter_ref | jsonb | 可空；章节typed ref，不复制章节正文 |
+| segment_ref | jsonb | 可空；片段typed ref，不复制片段正文 |
+| version | bigint | NOT NULL DEFAULT 1；乐观并发版本 |
+| idempotency_key | uuid | NOT NULL；请求幂等键 |
+| attribution_status | text | ATTRIBUTED / LEGACY_UNATTRIBUTED |
+| created_at / updated_at | timestamptz | 服务端时间 |
+
+正常ATTRIBUTED记录必须具备Principal/Owner、work_id、revision_id、scope、playhead_value/unit。owner_user_id由Session确定，且必须映射到同一principal_id；客户端不得提交/覆盖。不同Revision、不同scope不得静默共用playhead。playhead单位缺失返回PLAYHEAD_UNIT_REQUIRED，不得推断。chapter_ref / segment_ref只存typed ref和精确定位。
+
+#### 11.7.5.2 唯一性、索引与并发
+
+- 正常记录唯一键：(principal_id, work_id, revision_id, scope_type, scope_ref)，仅覆盖ATTRIBUTED。
+- 幂等唯一键：(principal_id, idempotency_key)；若一个幂等键跨多个操作端点共用，则将endpoint/action纳入唯一键。
+- 读取索引：(principal_id, updated_at DESC)、(principal_id, work_id, revision_id, updated_at DESC)。
+- 每次更新要求expected_version = version；成功后递增version。版本冲突返回409，绝不覆盖新状态。
+- 进度写入至少携带Owner、Work、Revision、Chapter、version、idempotencyKey，符合PLAN §7.2 STC-05第5条；并保留B3 §W-02的Principal/Owner、work/revision、session/device scope与单位分离要求。
+
+#### 11.7.5.3 历史两行隔离
+
+两条无法识别Owner/Revision的生产历史行一律归入LEGACY_UNATTRIBUTED，不猜测Principal、Account、Work、Revision、设备、Session或playhead单位。
+
+1. 迁移前只读导出行数、原始主键/字段摘要、校验摘要并完成受控备份；敏感原值不得写入普通日志。
+2. 迁移方案优先在同一事务中将两行原始值完整保留至public.watch_sessions_legacy_quarantine，记录原表主键、原始字段JSON、校验摘要、隔离时间及固定分类；仅在核对隔离行数=2、校验摘要一致后，才可从活动进度集合中排除。若真实约束不允许迁移，须采用等效隔离设计并先修订本节。
+3. 隔离记录的Owner、Principal、Revision、scope和playhead_unit均不得补猜；普通Runtime/API/RLS不得读取、更新、恢复或展示；仅受控迁移/审计角色只读访问。
+4. 不删除、不归属、不合并到PersonalSave或Resume；迁移前后隔离记录数必须可核对为2。
+5. 回滚不得把两行回填给任一用户；隔离证据与原始值完整保留。
+
+依据：PERSISTENCE_BINDING_CONTRACT.md §6.4；SECURITY_ACCESS_CONTRACT.md §12.4—§12.5；B3 §W-02/§W-03/§H-04/§H-05；PLAN §7.2 STC-05第5条；KAD1迁移文件头状态。
+
+---
+
+### 11.7.6 RLS / GRANT矩阵与数据库权限边界
+
+**统一原则：** 所有个人域表在Live启用前必须启用RLS并完成正反测试；Owner隔离必须由RESTRICTIVE策略形成不可被其他PERMISSIVE策略OR扩大的边界。RLS与PersonalDataGrant是两道不同边界：RLS防止跨Principal行访问；Grant只允许明确受托处理，不替代源对象权限、ProjectMembership、rights或资格检查。
+
+#### 11.7.6.1 表级目标矩阵
+
+| 表 | RLS目标 | 行策略 | Runtime最小权限 | 禁止项 |
+|---|---|---|---|---|
+| identity.principals | ENABLE；评估FORCE | 本人只读；身份服务受控创建/更新 | SELECT；Identity服务最小INSERT/UPDATE | 客户端创建/改状态/删除 |
+| identity.principal_accounts | ENABLE；评估FORCE | 本人映射只读；映射变更限Identity服务 | SELECT；Identity服务最小写 | 客户端改principal/account关联 |
+| personal.personal_data_grants | ENABLE；评估FORCE | 本人可读；状态迁移限Grant服务 | SELECT；Grant服务最小INSERT/UPDATE | 客户端直接激活、延长或撤回他人Grant |
+| personal.personal_data_grant_events | ENABLE；评估FORCE | 本人仅读最小事件；受控服务追加 | SELECT/INSERT | UPDATE/DELETE/TRUNCATE |
+| personal.personal_saves | ENABLE；评估FORCE | 仅本人行；WITH CHECK保证Principal一致 | SELECT/INSERT/UPDATE | 跨Owner读写、任意source_type |
+| personal.personal_collections | ENABLE；评估FORCE | 仅本人行 | SELECT/INSERT/UPDATE | 分享绕过独立接收方授权 |
+| personal.personal_collection_items | ENABLE；评估FORCE | Collection与Item同一Principal | SELECT/INSERT/UPDATE | 跨Owner挂接、复制源正文 |
+| personal.personal_action_notes | ENABLE；评估FORCE | 仅本人行；默认私有 | SELECT/INSERT/UPDATE | Agent静默保存、无Grant跨域读取 |
+| personal.personal_tags | ENABLE；评估FORCE | 仅本人行 | SELECT/INSERT/UPDATE | 跨Owner复用Tag |
+| personal.personal_tag_assignments | ENABLE；评估FORCE | Tag与目标对象同属Principal | SELECT/INSERT/UPDATE | 跨Owner标记、无效target_type |
+| public.watch_sessions | 当前真实状态按§W-03核验；目标ENABLE | ATTRIBUTED仅Owner；LEGACY普通Runtime不可见 | API-081受控SELECT/INSERT/UPDATE | anon、跨Owner、LEGACY恢复、硬删除 |
+| public.watch_sessions_legacy_quarantine | ENABLE并限制角色 | 仅迁移/审计角色读取；普通Runtime零访问 | 迁移/审计最小SELECT | 普通API/用户/Agent读取或写入 |
+
+FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维护路径后决定，不能把FORCE当作角色设计替代品。策略必须同时覆盖USING与WITH CHECK。Owner条件应通过可信Session→Account→Principal映射获得；若现有helper只返回Account user_id，必须再验证映射，不得直接当Principal。
+
+#### 11.7.6.2 角色授权矩阵
+
+| 角色 | 允许 | 禁止 |
+|---|---|---|
+| anon | 无个人域访问 | 任何Principal、Grant、Save、Collection、Note、Tag、WatchSession读取 |
+| authenticated | 通过受控API/RPC访问当前Principal能力 | 无边界表级CRUD、提交或覆盖Owner |
+| Personal Runtime | 非BYPASSRLS、最小SELECT/INSERT/UPDATE；每次仍执行业务授权 | BYPASSRLS、跨Owner默认访问、直接改Grant语义 |
+| Identity service | 创建/维护Principal及Account映射 | 改ProjectMembership、治理身份、知识资格 |
+| Grant service | 用户确认后的激活、暂停、撤回、到期投影和审计 | 代用户同意、授予Project/Gate/Provider权限 |
+| Migration/Audit role | 经独立授权的迁移、核对、备份和隔离审计 | 普通请求、推断孤儿归属 |
+| postgres / service_role | 仅受控运维、迁移、备份 | 普通API请求身份或临时绕过RLS |
+
+**关键运行约束：** Supabase service_role/postgres具备BYPASSRLS，不得作为普通用户请求身份。优先由携带已验证用户JWT的受控服务路径执行，使RLS能看到真实身份；如架构必须使用服务端专用角色，必须证明该角色NOLOGIN/NOBYPASSRLS、身份上下文不可由客户端伪造且策略实际生效。不能证明时Live保持HOLD，不得以service_role绕过修补。
+
+依据：SECURITY_ACCESS_CONTRACT.md §1—§2、§7、§12.2—§12.5；B3 §13.5；PERSISTENCE_BINDING_CONTRACT.md §6.5。
+
+---
+
+### 11.7.7 API契约与冲突语义
+
+**API设计规则：** 先复用既有等价Route/Service；新增路径只有在确认缺失后才建立。当前GET /api/auth/me、GET /api/session/me仅是认证账户/角色/Session入口，不是Personal领域API。以下是Personal领域逻辑操作的目标HTTP映射，均非当前已存在Route，也不授权本轮创建。
+
+#### 11.7.7.1 Principal映射
+
+- GET /api/personal/principal：返回当前Session映射的Principal ID、状态、账户链接状态和row_version；不接受principal_id参数。
+- 映射不存在时由服务端执行幂等ensure；映射冲突返回IDENTITY_NOT_READY，不得以user_id冒充Principal。
+
+#### 11.7.7.2 个人对象API
+
+| 方法与路径 | 用途 | 关键请求字段 |
+|---|---|---|
+| GET/POST /api/personal/saves | 列表/创建收藏关系 | source_ref、relation_type、Idempotency-Key |
+| PATCH/DELETE /api/personal/saves/{saveId} | 更新状态/移除 | expected_version |
+| GET/POST /api/personal/collections | 列表/创建专题集 | title、description |
+| PATCH/DELETE /api/personal/collections/{collectionId} | 更新/归档 | expected_version |
+| POST/DELETE /api/personal/collections/{collectionId}/items | 加入/移除源引用 | source_ref、position_key、Idempotency-Key、expected_version |
+| GET/POST /api/personal/action-notes | 列表/创建札记 | target_ref、note_title、note_body |
+| PATCH/DELETE /api/personal/action-notes/{noteId} | 修改/删除札记 | expected_version |
+| GET/POST /api/personal/tags | 列表/创建标签 | tag_name、color_token |
+| PATCH/DELETE /api/personal/tags/{tagId} | 更新/删除标签 | expected_version |
+| PUT/DELETE /api/personal/tag-assignments | 关联/解除标签 | tag_id、target_type、target_id、Idempotency-Key |
+
+请求体不得包含可覆盖Owner的principal_id / owner_user_id。每个写操作返回资源ID、当前状态、row_version、COMMITTED receipt和服务端时间；没有真实提交回执不得显示成功。私有响应使用Cache-Control: no-store。
+
+#### 11.7.7.3 Grant API
+
+- GET /api/personal/grants：当前Principal查询自己的Grant摘要。
+- POST /api/personal/grants：创建REQUESTED申请，不直接激活。
+- POST /api/personal/grants/{grantId}/approve：仅用户明确确认后激活；确认回执、policy_version及expires_at齐备。
+- POST /api/personal/grants/{grantId}/revoke：撤回并使后续消费立即失效。
+- POST /api/personal/grants/{grantId}/suspend：仅受控安全服务调用。
+- GET /api/personal/grants/{grantId}/events：本人可见的最小授权/消费审计。
+
+Grant请求包含grantee、scope_mode、data_scope、purpose_code、allowed_actions、requested_expires_at和consent_basis。服务端按用途/受托方注册表校验；REQUESTED无读取能力。
+
+#### 11.7.7.4 WATCH API-081兼容扩展
+
+继续复用GET/POST /api/watch/sessions，不创建第二观看进度API。POST目标请求字段至少包括work_id、revision_id、scope_type、scope_ref、playhead_value、playhead_unit、chapter_ref、segment_ref、expected_version和idempotency_key；Owner/Principal从Session解析，不接受客户端传入。
+
+保留API_TOOL_CONTRACT §10.6既有兼容响应形状；对旧客户端仅发送playhead的请求，先完成调用方盘点并制定明确版本兼容方案。没有可确认单位时返回422 PLAYHEAD_UNIT_REQUIRED，不得猜测。WATCH消费端逐请求重验PublishedPointer、WorkRevision、consumer/purpose/scope、rights、qualification和撤权状态。
+
+#### 11.7.7.5 错误码、幂等与版本冲突
+
+| HTTP | reason_code | 语义 |
+|---|---|---|
+| 401 | AUTH_REQUIRED / SESSION_EXPIRED | 未登录或Session失效 |
+| 403 | PRINCIPAL_MISMATCH / GRANT_DENIED / GRANT_EXPIRED / GRANT_REVOKED / SOURCE_FORBIDDEN | 身份、授权或源对象权限不满足 |
+| 404 | RESOURCE_NOT_FOUND | 对象不存在；为防枚举可隐藏未授权对象 |
+| 409 | VERSION_CONFLICT | expected_version不匹配；返回安全可见的当前版本，不覆盖新状态 |
+| 409 | IDEMPOTENCY_KEY_REUSED | 同一幂等键用于不同规范化请求 |
+| 409 | SOURCE_REVISION_INVALID | 精确Revision失效或不再符合当前消费条件 |
+| 422 | TYPED_REF_INVALID / PURPOSE_NOT_ALLOWED / ACTION_NOT_ALLOWED / PLAYHEAD_UNIT_REQUIRED | 请求结构或授权语义不合法 |
+| 429 | RATE_LIMITED | 限流 |
+| 503 | IDENTITY_NOT_READY / PERSONAL_SERVICE_UNAVAILABLE | 身份映射或服务不可用，安全失败 |
+
+幂等键作用域为Principal + endpoint/action + Idempotency-Key；同Key同规范化请求体返回同一receipt，不重复创建；同Key不同请求体返回409。所有可变对象采用expected_version CAS；冲突一律409，禁止Last-Write-Wins覆盖。未知提交结果先查询receipt，不盲目重复副作用。
+
+依据：API_TOOL_CONTRACT.md §10.1、§10.6；SECURITY_ACCESS_CONTRACT.md §12.2、§12.4；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §7.3、§8.2—§8.3、§9。
+
+---
+
+### 11.7.8 迁移顺序、可重入性与回滚
+
+**候选迁移文件名与逻辑顺序：** 实际时间戳由工程侧按现有迁移序列分配，禁止重名。以下只是施工图顺序，不是生产迁移授权。
+
+1. YYYYMMDDHHMM_personal_01_identity_principal_mapping.sql：Principal、Account映射、FK与唯一索引。
+2. YYYYMMDDHHMM_personal_02_grant_and_audit.sql：PersonalDataGrant、追加式事件、状态约束和索引。
+3. YYYYMMDDHHMM_personal_03_personal_objects.sql：Save、Collection、CollectionItem、ActionNote、Tag、TagAssignment。
+4. YYYYMMDDHHMM_watch_04_session_revision_scope.sql：核验真实PG/Route后扩展watch_sessions并隔离两条历史孤儿。
+5. YYYYMMDDHHMM_personal_05_policy_hardening.sql：逐表启用/收紧RLS、GRANT和策略；必须与角色矩阵验证同一变更窗口完成。
+
+#### 11.7.8.1 可重入与迁移守卫
+
+- 每份迁移必须有版本登记、前置断言和后置断言；IF NOT EXISTS不得掩盖同名异结构对象。
+- DDL前检查Schema、列类型、默认值、约束、索引、函数、触发器、RLS、Policy、GRANT、视图和依赖；任一不一致即STOP并报告。
+- 不得把GitHub迁移文件存在解释为生产已应用；必须核对迁移账和真实PG目录。
+- 数据迁移前记录行数、主键清单摘要、校验和、备份位置、恢复演练结果；watch_sessions两条历史行前后数量必须相同且可验证。
+- 账户映射、Owner、Revision只允许由可信外键/认证关系/源模块证据回填；禁止按email、时间、work_id相似性或猜测规则归属。
+- RLS启用与Policy/GRANT收紧须同一受控变更窗口完成，不能出现先授予表权限、稍后补策略的开放窗口。
+
+#### 11.7.8.2 失败与回滚
+
+1. 迁移前备份、Schema快照、GRANT/RLS/Policy快照、行数、索引和依赖对象清单齐备。
+2. 扩展阶段只新增表/字段/索引，不切换Live读写；API保持关闭或HOLD。
+3. 隔离环境先完成跨Owner、Grant撤回/到期、CAS/幂等、Revision失效和LEGACY隔离负向测试。
+4. 任何前置核验失败立即STOP；不删除既有数据，不自动回填历史Owner/Revision。
+5. 已有业务写入后不得DROP造成数据丢失；优先关闭新API写入口并保持安全HOLD，采用向前修复或经演练的兼容回滚。
+6. 权限失败立即撤销相关Runtime GRANT或关闭服务入口；禁止以service_role绕过RLS作为临时修复。
+7. LEGACY_UNATTRIBUTED两行始终保留隔离，不因迁移失败归属任何用户。
+
+#### 11.7.8.3 生产应用前置条件
+
+真实PG只读核验、账户映射核验、typed ref注册表、Grant用途/受托方注册表、Owner语义签认、逐表RLS/GRANT、API兼容调用方盘点、迁移备份与回滚演练、两条孤儿隔离方案及独立生产DB/API/RLS/GRANT授权全部满足后，才可进入生产迁移。此处不解除任何HOLD。
+
+依据：PERSISTENCE_BINDING_CONTRACT.md §6.5；SECURITY_ACCESS_CONTRACT.md §7、§12.5；B3 §13.4—§13.5、§W-02/§W-03/§H-04/§H-05；AGENTS.md执行边界。
+
+---
+
+### 11.7.9 验收矩阵、Owner产品语义建议与施工交接
+
+#### 11.7.9.1 负向验收矩阵（目标测试，当前NOT_RUN）
+
+| ID | 场景 | 操作 | 预期 |
+|---|---|---|---|
+| PDM-01 | 未登录访问 | anon请求Personal API/表 | 401/拒绝；无个人数据泄露 |
+| PDM-02 | 跨Owner读取 | A读取B的Save/Collection/Note/Tag | RLS与服务层均拒绝 |
+| PDM-03 | 伪造Owner | 请求体提交他人principal_id/owner_user_id | 忽略或拒绝；Owner只来自Session |
+| PDM-04 | 身份未映射 | 登录账户请求个人域 | 幂等ensure或503；不得以user_id冒充Principal |
+| PDM-05 | 并发映射 | 同账户并发ensure | 仅一个有效Principal映射 |
+| PDM-06 | 无Grant | Agent无Grant或仅REQUESTED时读取 | DENY；无正文、无缓存复用 |
+| PDM-07 | 用途/动作不符 | Grant用途或动作不匹配 | 403；无数据返回 |
+| PDM-08 | 范围超限 | Grant仅含Saves却读取Notes | DENY |
+| PDM-09 | Grant到期 | expires_at已过、定时任务未运行 | 当次请求立即拒绝 |
+| PDM-10 | 撤回后消费 | 撤回后读取、推断、缓存、异步任务续跑 | 全部拒绝/取消；缓存失效；审计保留 |
+| PDM-11 | Grant暂停 | SUSPENDED状态消费 | DENY；重新确认前不可消费 |
+| PDM-12 | 源对象失效 | 收藏/札记仍在但源Revision失效 | 保留个人记录；源内容/恢复入口拒绝 |
+| PDM-13 | 精确Revision隔离 | 同作品两个Revision分别保存 | 不串Revision，不自动替换 |
+| PDM-14 | 重复收藏 | 同Owner/对象/Revision/关系重复POST | 同一幂等receipt或安全唯一冲突，不重复行 |
+| PDM-15 | 专题集跨类型 | 加入不同source_type | 仅Owner签认后按注册表允许；未签认前拒绝混合 |
+| PDM-16 | 札记目标范围 | 对非批准typed ref创建札记 | 拒绝；仅允许签认范围 |
+| PDM-17 | Tag跨Owner挂接 | A的Tag关联B的Note | 复合Owner约束拒绝 |
+| PDM-18 | CAS冲突 | 两端基于同一expected_version更新 | 后到者409，不覆盖新状态 |
+| PDM-19 | 幂等键复用 | 同Key提交不同请求体 | 409 IDEMPOTENCY_KEY_REUSED |
+| PDM-20 | WATCH跨Owner | A请求B的watch_session_id | 404/403 |
+| PDM-21 | WATCH跨Revision | 同作品不同Revision恢复进度 | 不共用playhead；目标端重验 |
+| PDM-22 | WATCH scope隔离 | 不同session/device scope写入 | 不静默覆盖 |
+| PDM-23 | playhead单位缺失 | 只提交playhead数值 | 422 PLAYHEAD_UNIT_REQUIRED |
+| PDM-24 | 历史孤儿隔离 | 核验迁移后的两条旧行 | 均为LEGACY_UNATTRIBUTED；普通Runtime不可见；计数=2 |
+| PDM-25 | 猜测归属 | 按email/时间/work_id相似性回填 | 迁移守卫拒绝；Owner/Revision保持未知 |
+| PDM-26 | Restrictive边界 | 新增宽松PERMISSIVE策略后跨Owner查询 | RESTRICTIVE Owner边界仍拒绝 |
+| PDM-27 | BYPASSRLS绕行 | 普通API请求使用service_role/postgres | 运行架构拒绝该路径 |
+| PDM-28 | Studio资产隔离 | Personal与research_collection/reading_note交叉写读 | 两套真源、Owner和生命周期独立 |
+| PDM-29 | D/L/G真源不变 | Personal写入知识对象引用 | 只写个人引用；知识对象/资格/Revision不变 |
+| PDM-30 | 撤回竞态 | Agent读取后、提交动作前撤回Grant | 未提交动作取消；审计保留 |
+
+所有用例须在获授权隔离环境/真实PG/API链路执行。单测、Mock、DemoSession或静态检查不能替代真实RLS/GRANT和消费端重验。未运行标NOT_RUN；证据不足标NOT_VERIFIED/HOLD，不得写PASS。
+
+#### 11.7.9.2 三项产品语义建议（仍待Owner签认，不由工程侧擅自定稿）
+
+| 待签认语义 | 推荐方案 | 对体验与工程的影响 | 未签认前默认边界 |
+|---|---|---|---|
+| 札记绑定范围 | 首期允许正式发布作品精确WorkRevision与合格知识资产精确AssetRevision；不允许Admin治理对象、Studio项目内部资产和未发布草稿 | 用户可对作品与可信知识留下个人思考；避免个人札记成为治理审计或项目研究资产旁路；未来可按注册表扩展 | Live只接受已批准类型；非批准类型拒绝 |
+| Grant粒度与期限 | 默认精确对象授权；持续服务由用户主动选择类别级范围；默认30天、可缩短、无永久授权、续期需重新确认 | 降低过度授权，兼顾连续协作；增加到期重验与续期交互 | 默认DENY；未签认不创建/激活Live Grant |
+| 跨类型专题集 | 推荐允许作品与合格知识资产等已注册类型混合；排除治理对象、项目私有资产和无资格对象 | 使专题集成为跨对象的人文策展工具，而非同类型书签夹；需要服务端typed-ref注册表和逐项资格检查 | Live按单一类型集合限制；数据模型可预留混合类型 |
+
+**给Owner的判断方式：** 三项建议分别对应“札记能写在哪里”“墨痕能在多大范围/多久使用个人数据”“专题集能否把不同类型的历史对象放在一起”。推荐方案均采取可扩展但默认收紧的方式；不要求Owner判断表结构或SQL。
+
+#### 11.7.9.3 与既有工程事实的不一致清单
+
+1. Principal/Account映射：当前无已确认的Principal物理表和映射服务；public.users(user_id)仅为既有目标候选FK，真实主键/认证映射尚须只读核验。
+2. PersonalDataGrant：当前无已证明的完整Grant表、状态迁移、到期守卫、撤回失效与消费审计闭环；默认DENY继续生效。
+3. 四类个人对象：当前无已证明的Personal Save/Collection/ActionNote/Tag专属Live表、Repository或API；不得复用Studio research_collection / reading_note。
+4. WATCH进度：真实public.watch_sessions目前仅work_id / playhead / updated_at；W-02所需Principal/Owner、Work、Revision、scope、单位、章节、version、idempotencyKey尚未形成真实Schema闭环。
+5. 迁移状态：202611020900_kad1_watch_revision_isolation.sql仍为DESIGN TARGET / NOT APPLIED，不得当作生产Schema证据。
+6. 历史观看记录：生产2条记录Owner/Revision不可识别，必须隔离为LEGACY_UNATTRIBUTED，禁止推断归属。
+7. RLS/GRANT：当前WATCH RLS开启但无行策略；个人域表和角色矩阵尚未真实应用；任何Live个人数据访问保持HOLD。
+8. API：当前/api/auth/me不是Principal映射或Personal领域API；本节列出的Personal端点是目标候选，不表示Route已存在。
+9. 本次只新增/修订施工图，不修改生产代码、Schema、Migration、RLS、GRANT、Storage、Agent Runtime或部署。
+
+#### 11.7.9.4 与旧版B3及PLAN的衔接
+
+- 本节11.7.2—11.7.9作为§11.7 Personal Space唯一详细G1/G2/G3数据模型合同；不另建平行施工图，不复用旧DRAFT编号。
+- B3 §13.4旧identity.account_principals / personal.personal_records / personal.personal_events为早期聚合候选，现由本节明确的PrincipalAccount、Grant审计事件和四类个人对象表取代；不得与新模型并行创建。§13.3旧/api/personal/records泛化候选不再作为四类对象的唯一API入口；具体操作以§11.7.7为准。§13.5一般安全要求继续有效，个人域细化矩阵以§11.7.6为准。
+- 建议后续PLAN仅登记一个受控工程任务组，按依赖拆分：①G1身份映射核验与Principal建立；②G2 Grant服务/到期撤回/审计；③G3四类个人对象Repository/API/RLS；④W-02/W-03 watch_sessions扩展及两行孤儿隔离；⑤真实PG/API负向验收与回滚演练。不得在PLAN更新前由本节自动创建施工授权。
+- STC-04 Demo/UI可继续使用DemoSession独立数据；Live个人数据、Grant、watch_sessions迁移、RLS/GRANT和Agent个人数据消费继续受各自专业HOLD及Owner另行授权约束。
+
+**本节准出：** G1/G2/G3逻辑模型与工程合同已在B3中集中表达；真实Schema/API/RLS/GRANT/生产数据迁移均NOT_APPLIED / NOT_RUN。图册补全不等于生产施工授权、HOLD解除或验收PASS。
+
 ### 11.8 WATCH｜策展作品世界与沉浸消费
 
 **屏幕装配**
@@ -3625,6 +4166,8 @@ API-081目标：
 POST创建响应必须返回taskId、TaskReceipt、AgentMessage、ExperienceAction、Proposal、ContextPatch和可用动作；不得返回模型内部推理链。Demo调用本地DemoMohenAdapter，不访问这些Live接口。
 
 ### 13.4 数据Schema、主键、外键、索引与生命周期
+
+**Personal Space G1/G2/G3专门模型优先级（V1.15）：** 本节后文旧identity.account_principals / personal.personal_records / personal.personal_events为早期聚合候选，仅保留历史设计来源；个人域身份映射、Grant事件和四类对象物理模型已由§11.7.2—§11.7.9细化并取代。不得将旧聚合表与§11.7专门表并行创建，也不得把A—H逻辑责任重新折叠为单一payload表。§11.7仍为设计目标，所有表、索引、API和策略均未因此自动应用或获得生产授权。
 
 **生产数据库核验基线（只读，2026-12-05）**
 
