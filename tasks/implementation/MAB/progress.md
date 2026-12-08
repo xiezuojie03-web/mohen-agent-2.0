@@ -3333,3 +3333,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **STC-06 报告事实更正：** `STC-06_准入定点整改与工程符合性复验报告_V1.0.md` 新增 §10：撤回批次的个人域真实写入已按 Owner「无设计依据不得施工」裁决移除并恢复诚实 HOLD（未删断言）；个人域改按 B3 V1.15 §11.7.2—§11.7.9 在本地隔离环境重建（`eacaf9d3`、`42e49b05`）；Live 个人数据与 §8 HOLD 清单整体仍有效。
 - **结论：** `STC06_START_CONDITION_MET`——STC-01—STC-05 五批次均为 `PASS_WITH_LIVE_HOLDS`，PLAN L870 启动前置满足；**STC-06 本体未启动**，批次启动仍须 Owner 明确指令。
 - **明确未成立：** Live 个人数据可用、Grant 可激活、`watch_sessions` 已升级（W-02/W-03 未施工）、任何生产 RLS/GRANT/Storage HOLD 解除、部署/真机/读屏/Owner 签收通过。
+
+
+## 2026-12-08｜MAB-LIVE-FIRST-01｜依据清理、M5→PDW生产能力接续审查与STC-06重新授权
+
+- **Owner正式授权：** Owner同意按“先做依据清理→再做M5→PDW生产能力接续审查→最后启动重新定义后的STC-06”顺序执行。正式裁决编号MAB-LIVE-FIRST-01。Demo不再是产品建设阶段、用户体验入口或批次准出条件；允许真实测试账户、少量真实预置数据和隔离LIVE_TEST环境，Fixture/Mock仅用于自动化测试。
+- **依据清理完成：**
+  - PDW唯一设计初稿交付包总索引升级V1.4，新增Owner解释：PDW-00—06/R4定义最终产品体验，原型中的静态样例和模拟交互只表达设计意图，不要求建设Demo产品；原签收设计成果与R4原型保持不变。
+  - 唯一B3施工图册升级V1.17：§12重写为LIVE_TEST真实测试环境/真实测试账户/测试夹具合同；§17确立Live-first和M5优先继承原则；§18纳入M5→PDW能力接续审查矩阵、云端安全阻断及STC-06顺序。
+  - 唯一PLAN升级V1.74：所有历史Demo施工/验收文字被Live-first规则取代；STC-06改为真实系统集成、真实测试账户、真实业务数据持久化和真实跨工作面验收；旧STC06_START_CONDITION_MET仅作历史记录。
+  - AUTHORITY_INDEX、AGENTS、CURRENT、STC-06复验报告及STC-03/04/05批次报告已同步新权威关系和旧准入结论失效说明。
+- **M5→PDW独立审查完成：** 报告 `tasks/results/MAB/M5_PDW_Live_First_生产能力接续审查报告_20261208_V1.0.md`。main代码和Supabase云端只读核验确认M5真实Project、ResearchTask/Event、D00—D05 Runner、DirectorPlan、Work/Revision、正式投稿/审核/发布及WATCH读取能力仍存在。分类为KEEP/ADAPT/BLOCKED；Personal是PDW新增域，不得要求M5原有能力凭空提供。HOME、EXP、Admin部分队列、Personal UI和全局MoHen Host存在Live接线缺口。
+- **云端数据事实（2026-12-08只读查询）：** studio.projects 17；research_tasks 44；research_events 331；asset_heads 112；asset_revisions 113；public.director_plans 21；studio.director_plans 3；publication.works 16；publication.work_revisions 24；published_pointers 6；production_runs 146。研究任务最新记录为2026-11-18，研究事件/independent Gate最新为2026-11-22，作品修订最新为2026-11-12，生产运行最新为2026-11-21。生产运行状态13 PASS/49 HOLD/16 FAILED/68 RUNNING；68条RUNNING为11月历史遗留状态，不得当作当前仍在执行。
+- **关键安全/运行阻断：** Supabase安全检查发现10张业务表RLS未启用（studio.work_revisions、studio.director_plans、studio.submission_snapshots、studio.execution_controls、studio.execution_control_events、control.artifact_content_columns、publication.editorial_decisions、publication.publication_snapshots、publication.publication_schedules、publication.withdrawals）；M5正式链迁移文件与当前云端已应用迁移历史不一致。不得直接在当前生产库发放测试账户或写入测试数据。Gate审计811条中711条为legacy_untrusted，不能作为当前资格通过证据。
+- **CI事实：** main CI run 48059662555 FAILURE；typecheck、505条单测、K3 traceability通过；guard:isolated-db-fixtures失败，原因是20261208120000/1210000/1220000三条Personal迁移未进入test-k3-db.mjs与test-mab-http.mjs两条隔离链；Production Build/Auth Coverage未执行。此为Personal新能力验证阻断，不代表M5生产能力不存在。
+- **STC-06新状态：** Owner已授权新STC-06进入Live-first实施准备，状态 `STC06_AUTHORIZED_TO_START / LIVE_TEST_ENVIRONMENT_HOLD`。第一项工作是核实/建立与生产资源隔离的LIVE_TEST云端环境；当前生产库不可直接作为测试账户环境。新云资源/付费费用、生产RLS/GRANT/Storage/Runtime/Provider/部署仍需对应专业授权。
+- **本轮未做：** 未修改应用生产代码；未执行云端迁移、RLS/GRANT、Storage、Runtime、Provider、生产数据写入或部署；Supabase检查为只读。
+- **本轮main更新：** PDW索引V1.4；B3 V1.17；PLAN V1.74；M5接续审查报告V1.0；Authority/AGENTS/CURRENT及两份STC历史报告已同步。写入前main HEAD为 `59d4d42a03df019d9242b65d1e34d4b08f83e09b`。
