@@ -3376,3 +3376,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **明确未做：** 未修改应用业务代码；未触碰生产数据库、RLS/GRANT、Storage、Runtime、Provider、部署或云端账户；未生成生产库备份（列为本批下一动作）；未执行 `test-mab-http`/`test-k3-db`/Playwright/部署浏览器矩阵/真机/读屏。
 - **保留 HOLD/DEFER：** 生产库 10 张表 RLS 未启用、正式链迁移历史与仓库不一致、`public.explore_sessions`/`public.watch_sessions` 无行策略、20 个 mutable search_path 函数、12 组重复宽松策略，全部转为并行独立生产安全任务；H-03—H-05、H-12/H-13/H-18、E-04/P1-02、W-02—W-04 等专业 HOLD 不变。
 - **下一动作：** ①CI 复核本批；②生成生产库完整备份并验证还原（哈希比对）；③按 B3 §18.4 接续 M5 真链，逐面接通 HOME/EXP/Admin/WATCH/Personal/MoHen Host；④Owner 在生产真实环境完成体验签收。
+
+## 2026-12-08｜`MAB-STC06-PROD-BACKUP-01`｜生产库完整备份与可验证还原
+
+- **目的：** 落实 PLAN V1.75 §7.2 STC-06 启动前置第 4 条①「完整库备份与可验证还原证据（导出—还原—哈希比对）」。
+- **复用而非新建：** 使用 Owner 本机既有 PostgreSQL 18.6（`D:\MoHen\tools\PostgreSQL\18`，服务 `postgresql-x64-18` 运行中），仅在其现有实例内新建一次性临时数据库 `mohen_restore_check` 作为还原目标，验证完成后立即删除；未安装任何新软件、未新建集群、未改动既有 `mohen_dev` 库。
+- **生产库只读事实：** 连接 session pooler 成功；PG 17.11；自管 schema 10 个——`public`15、`studio`14、`publication`7、`control`22、`source`15、`evidence`6、`world`16、`meaning`4、`read_model`6、`mab_backup`5，合计 110 张表；`identity`、`personal` 两个 schema **不存在**（G1—G3 迁移尚未落生产）；`supabase_migrations.schema_migrations` 记录 48 条。
+- **执行：** `pg_dump`(18.6) 导出上述 10 个自管 schema（`--no-owner --no-privileges`）→ 3,844,083 字节；还原进临时库，`ON_ERROR_STOP=1` 下 0 报错；对 110 张表逐表比对「行数 + 内容哈希（`md5(string_agg(md5(row::text)) order by md5(row::text))`，会话统一 `PGTZ=UTC`）」。
+- **结果：** `RESTORE_VERIFIED all tables row-count and content hash identical`；临时库已 `drop`。首次比对曾出现 82 张表哈希不一致，定位为会话时区差异（`timestamptz` 文本化受 TimeZone 影响）造成的假差异，非数据丢失；统一 UTC 后全部一致。
+- **证据层：** `PROD_BACKUP_VERIFIED`（导出＋还原＋哈希比对）。备份文件保存在本机仓库外 `C:\Users\Administrator\.local\mohen-backup\prod_all_own_schemas.sql`（3.84MB，不入库、不含凭据）；复跑脚本 `C:\Users\Administrator\.local\mohen-backup\backup-verify.ps1`。
+- **边界与未做：** 未写入或修改生产库；未导出 Supabase 托管 schema（auth/storage/realtime/vault/graphql）；未验证 Supabase Storage 对象桶内字节的备份（媒资字节不在本次范围，另需专业授权与方案）；未执行任何生产 RLS/GRANT/迁移变更。
+- **对 STC-06 的推进：** 启动前置第 4 条①已达成；②③④（测试账户、不触碰既有记录的约束、隔离负向证明取自本地链与 CI）中③④已具备，②待 Owner 侧真实账户体验时落实。原阻断项「生产备份缺失」关闭。
