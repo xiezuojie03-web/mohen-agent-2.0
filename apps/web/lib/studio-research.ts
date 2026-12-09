@@ -4,7 +4,7 @@
 import { queryRows, queryValue, run } from "@mohen/data-access";
 import { runResearch, resolveTopic, type TopicKey } from "./mohen-agent/research";
 import { triggerProduction, getProductionBlocker } from "./studio-production";
-import type { ProductionOriginal } from "./studio-production";
+import type { ProductionOriginal, ProductionEndStage } from "./studio-production";
 import { understand, type AgentDecision, type Material, type Understanding } from "@mohen/agent-runtime";
 import { readJsonColumn } from "./db-json";
 import { createHash, randomUUID } from "node:crypto";
@@ -431,7 +431,7 @@ export async function requestProduction(
   extraBudget?: number,
   source?: ProductionOriginal,
   ownerSessionToken?:string,
-  endStage?:"D00",
+  endStage?:ProductionEndStage,
   resume?:{ runId: string; fromStage: "D01" | "D02" | "D03" | "D04" | "D05" }
 ): Promise<{ ok: boolean; reason?: string; run_id?: string }> {
   if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(ownerUserId))
@@ -485,7 +485,7 @@ export async function requestProduction(
     if (!saved.productionReservation || typeof saved.productionReservation !== "object")
       return { ok: false, reason: "production_resume_no_reservation" };
     let trig: { runId: string; started: boolean; reason?: string };
-    try { trig = await triggerProduction(taskId, intent, projectId, source, ownerSessionToken, undefined, resume); }
+    try { trig = await triggerProduction(taskId, intent, projectId, source, ownerSessionToken, endStage, resume); }
     catch { trig = { runId: resume.runId, started: false, reason: "production_resume_start_uncertain" }; }
     await addEvent(taskId, resume.fromStage, trig.started ? "production_resume_dispatched" : "production_resume_failed",
       { run_id: resume.runId, reason: trig.reason ?? null });

@@ -87,9 +87,21 @@ it("passes only rechecked source/version/locator to the existing governed Runner
 });
 const runId="123e4567-e89b-42d3-a456-426614174007";
 it("rejects an unsupported from_stage before any original lookup",async()=>{
- const res=await submit({original_id:originalId,page_number:3,from_stage:"D02"});
+ const res=await submit({original_id:originalId,page_number:3,from_stage:"D06"});
  expect(res.status).toBe(400);
  expect((await res.json()).reason).toBe("production_from_stage_invalid");
+ expect(s.production).not.toHaveBeenCalled();
+});
+it("refuses to resume D00, which is a fresh run and not a resumed stage",async()=>{
+ const res=await submit({original_id:originalId,page_number:3,from_stage:"D00"});
+ expect(res.status).toBe(400);
+ expect((await res.json()).reason).toBe("production_from_stage_invalid");
+ expect(s.production).not.toHaveBeenCalled();
+});
+it("refuses a stage range that ends before it starts",async()=>{
+ const res=await submit({original_id:originalId,page_number:3,from_stage:"D03",to_stage:"D02"});
+ expect(res.status).toBe(400);
+ expect((await res.json()).reason).toBe("production_stage_conflict");
  expect(s.production).not.toHaveBeenCalled();
 });
 it("requires the resumed run to be bound in the task checkpoint",async()=>{
@@ -107,4 +119,21 @@ it("passes the checkpoint-bound run as resume to requestProduction",async()=>{
  expect((await res.json()).run_id).toBe(runId);
  expect(s.production).toHaveBeenCalledWith(taskId,owner,undefined,undefined,expect.anything(),"owner-session",
    undefined,{runId,fromStage:"D01"});
+});
+// 每个阶段都必须能单独推进：阶段令牌由该阶段自己的独立授权签发，一次一枚。
+it("resumes a later stage as its own single-stage dispatch",async()=>{
+ s.task.mockResolvedValueOnce({task_id:taskId,status:"done",
+   checkpoint:{studio:{project_id:project},production_run_id:runId}});
+ s.production.mockResolvedValueOnce({ok:true,run_id:runId});
+ const res=await submit({original_id:originalId,page_number:3,from_stage:"D04",to_stage:"D04"});
+ expect(res.status).toBe(200);
+ expect(s.production).toHaveBeenCalledWith(taskId,owner,undefined,undefined,expect.anything(),"owner-session",
+   "D04",{runId,fromStage:"D04"});
+});
+it("starts a fresh run as D00 intake only",async()=>{
+ s.production.mockResolvedValueOnce({ok:true,run_id:runId});
+ const res=await submit({original_id:originalId,page_number:3,to_stage:"D00"});
+ expect(res.status).toBe(200);
+ expect(s.production).toHaveBeenCalledWith(taskId,owner,undefined,undefined,expect.anything(),"owner-session",
+   "D00",undefined);
 });

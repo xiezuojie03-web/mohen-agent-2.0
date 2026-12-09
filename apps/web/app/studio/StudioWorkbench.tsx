@@ -403,6 +403,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   // 生产进度（委托后异步 D00–D05 生产，轮询 control.production_runs）
   const [production, setProduction] = useState<StudioProductionReadback | null>(null);
   const [resumeD01Eligible, setResumeD01Eligible] = useState(false);
+  // 下一阶段只有在其前置门确为 CURRENT 时才由服务端给出；缺省即不可续跑。
+  const [resumeFromStage, setResumeFromStage] = useState<string | null>(null);
   const [currentResearch, setCurrentResearch] = useState<{ taskId: string; status: "done" | "hold"; materialsPending?: boolean } | null>(null);
   const [sourceChoices, setSourceChoices] = useState<{
     taskId: string; candidates: {id: string; title: string; provider: string}[];
@@ -794,6 +796,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
             ok?: boolean;
             production?: StudioProductionReadback | null;
             resume_d01_eligible?: boolean;
+            resume_from_stage?: string | null;
           };
           if (!response.ok || !body.ok || !body.production) {
             stopProductionPoll();
@@ -803,6 +806,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           }
           setProduction(body.production);
           setResumeD01Eligible(body.resume_d01_eligible === true);
+          setResumeFromStage(typeof body.resume_from_stage === "string" ? body.resume_from_stage : null);
           if (body.production.status !== "RUNNING") stopProductionPoll();
         } catch {
           stopProductionPoll();
@@ -813,7 +817,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     }, 2000);
   }
 
-  async function requestFormalProduction(endStage?: "D00", fromStage?: "D01") {
+  async function requestFormalProduction(endStage?: "D00", fromStage?: "D01" | "D02" | "D03" | "D04" | "D05") {
     if (!currentResearch || currentResearch.status !== "done" || productionBusy || busy ||
         projectBusy || production?.status === "RUNNING") return;
     const taskId = currentResearch.taskId;
@@ -825,10 +829,13 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     }
     setProductionBusy(true);
     setProductionError(null);
+    // 每次只推进一个阶段：D00 接收，之后每个 D0n 都由该阶段自己的独立授权签署。
+    const targetStage = endStage ?? fromStage;
     try {
       const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/production`, {
         method: "POST", headers: { "content-type": "application/json" },
-        body:JSON.stringify({original_id:source.original_id,page_number:pageNumber,...(endStage ? {to_stage:endStage} : {}),...(fromStage ? {from_stage:fromStage} : {})}),cache: "no-store",
+        body:JSON.stringify({original_id:source.original_id,page_number:pageNumber,
+          ...(targetStage ? {to_stage:targetStage} : {}),...(fromStage ? {from_stage:fromStage} : {})}),cache: "no-store",
       });
       const result = (await response.json()) as { ok?: boolean; run_id?: string; reason?: string };
       if (!response.ok || !result.ok || !result.run_id) {
@@ -851,7 +858,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           production_reservation_receipt_uncertain: "预算回执未能确认，需先对账",
           production_reservation_conflict: "另一次请求已占用生产预算，请核对原任务",
           budget_hold: "当前研究任务预算不足",
-          production_from_stage_invalid: "只支持从已合格的 D00 续跑 D01",
+          production_from_stage_invalid: "续跑阶段不受支持；每次只推进一个已合格的前置阶段",
+          production_d00_approval_binding_required: "本次运行的 D00 执行尚未获得服务端预批准绑定，不能开始生产",
           production_stage_conflict: "续跑与仅接收原件不能同时指定",
           production_resume_run_binding_required: "续跑必须指向该任务已登记的同一运行",
           production_resume_run_scope_mismatch: "已有运行的原件/页码与当前选择不一致",
@@ -1621,17 +1629,20 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                       disabled={productionBusy || busy || projectBusy || production?.status==="RUNNING"||
                         !privateSources.some(x=>x.original_id===sourceChoice&&x.registration_state==="BOUND")||
                         !Number.isSafeInteger(Number(sourcePage))||Number(sourcePage)<1}
-                      onClick={() => void requestFormalProduction(currentResearch.taskId === d00TaskId ? "D00" : undefined)}>
-                      {productionBusy ? "正在核对生产前提…" : currentResearch.taskId === d00TaskId ? "仅接收原件（D00）" : "申请进入 D00—D05"}
+                      onClick={() => void requestFormalProduction("D00")}>
+                      {productionBusy ? "正在核对生产前提…" : production ? "接收原件（D00）" : "申请进入 D00—D05"}
                     </button>
-                    {resumeD01Eligible &&
+                    {production && (resumeFromStage || resumeD01Eligible) &&
                       <button type="button" className="studio__ghost-btn"
                         disabled={productionBusy || busy || projectBusy || production?.status==="RUNNING"||
                           !privateSources.some(x=>x.original_id===sourceChoice&&x.registration_state==="BOUND")||
                           !Number.isSafeInteger(Number(sourcePage))||Number(sourcePage)<1}
-                        onClick={() => void requestFormalProduction(undefined,"D01")}>
-                        {productionBusy ? "正在核对续跑前提…" : "从已合格 D00 续跑 D01（复用预算）"}
+                        onClick={() => void requestFormalProduction(undefined,
+                          (resumeFromStage ?? "D01") as "D01" | "D02" | "D03" | "D04" | "D05")}>
+                        {productionBusy ? "正在核对续跑前提…" : `继续 ${resumeFromStage ?? "D01"}（复用本次预算）`}
                       </button>}
+                    {production && production.status !== "RUNNING" && !resumeFromStage && !resumeD01Eligible &&
+                      <p className="studio__drawer-note" role="status">本运行已无可续跑阶段：或已到 D05，或前置门当前不是 CURRENT。阶段不可跳过。</p>}
                   </>}
               {productionError && <p role="alert" className="studio__submit-msg">{productionError}</p>}
             </div>

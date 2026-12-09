@@ -14,7 +14,11 @@ const SCOPE=new Set(['project_id','root_task_id','original_id','page_number','so
 export function cloudProductionEndStage(input){
  const stage=input?.to_stage;
  if(stage===undefined)return input?.from_stage==='D05'?'D05':input?.from_stage==='D04'?'D04':input?.from_stage==='D03'?'D03':'D02';
- if(!['D00','D02','D03','D04','D05'].includes(stage))throw Error('CLOUD_EXECUTOR_STAGE_INVALID');
+ // D01 must be expressible as an end stage: each resumed stage brings exactly one
+ // independent grant (the resume authority issues a single stage token), so the
+ // honest production step is one stage per dispatch. Without D01 a D01 resume
+ // would silently continue into D02 and fail its authorization.
+ if(!['D00','D01','D02','D03','D04','D05'].includes(stage))throw Error('CLOUD_EXECUTOR_STAGE_INVALID');
  return stage;
 }
 export function cloudProductionFromStage(input){

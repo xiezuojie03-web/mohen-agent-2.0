@@ -161,7 +161,12 @@ export async function failProductionRun(runId: string, reason = "PRODUCTION_PROC
  * 生产进度与终态由 run.mjs 内部回写 control.production_runs。
  */
 export interface StageResume { runId: string; fromStage: "D01" | "D02" | "D03" | "D04" | "D05" }
-export async function triggerProduction(taskId: string, intent: string, projectId: string, source?:ProductionOriginal, ownerSessionToken?:string, endStage?:"D00", resume?:StageResume): Promise<ProductionTrigger> {
+// Every dispatch is one stage: the run either starts at D00 under the Owner's
+// pre-approved binding, or resumes one stage with that stage's own independent
+// grant. A wider range would need a second stage token the authority never
+// signed for this run.
+export type ProductionEndStage = "D00" | "D01" | "D02" | "D03" | "D04" | "D05";
+export async function triggerProduction(taskId: string, intent: string, projectId: string, source?:ProductionOriginal, ownerSessionToken?:string, endStage?:ProductionEndStage, resume?:StageResume): Promise<ProductionTrigger> {
   if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(projectId))
     return { runId: "", started: false, reason: "production_project_binding_required" };
   const projectRoot = resolveProjectRoot();
@@ -194,10 +199,19 @@ export async function triggerProduction(taskId: string, intent: string, projectI
     consumer_method_plan:{methods:[{method_id:methodId,method_version:"v1"}]}};
   let approvedRun: string | null = null;
   try {
-    if (endStage === "D00") approvedRun = resolveD00ApprovedRun(process.env.MOHEN_D00_APPROVED_RUN,stageInput);
+    // A fresh run always begins at D00 and therefore always needs the Owner's
+    // pre-approved binding (run_id + exact input digest). Only a resumed run
+    // reuses an already-registered run and is authorized by its stage grant.
+    if (cloud && !resume) approvedRun = resolveD00ApprovedRun(process.env.MOHEN_D00_APPROVED_RUN,stageInput);
   } catch {
     return {runId:"",started:false,reason:"production_d00_approval_binding_required"};
   }
+  // An explicitly requested stage can only ever be authorized for the run named
+  // in the pre-approved binding. Dispatching anyway would register a run whose
+  // D00 token the authority will refuse — start honestly instead of leaving a
+  // doomed RUNNING record behind.
+  if (cloud && !resume && endStage !== undefined && approvedRun === null)
+    return {runId:"",started:false,reason:"production_d00_approval_binding_required"};
   const runId = resume?.runId ?? approvedRun ?? randomUUID();
   const cloudInput={run_id:runId,...stageInput,owner_session_token:ownerSessionToken,
     ...(endStage ? {to_stage:endStage} : {}),...(resume ? {from_stage:resume.fromStage} : {})};

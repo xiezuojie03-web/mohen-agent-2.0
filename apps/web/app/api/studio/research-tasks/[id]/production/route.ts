@@ -3,7 +3,7 @@ import { getTaskStatus, requestProduction } from "../../../../../../lib/studio-r
 import { canAccess } from "../../../../../../lib/ownership";
 import { signDatabaseSessionToken } from "../../../../../../lib/auth";
 import { createPrivateOriginalRepository, getNodePgPool, queryRows } from "@mohen/data-access";
-import type { ProductionOriginal } from "../../../../../../lib/studio-production";
+import type { ProductionOriginal, ProductionEndStage, StageResume } from "../../../../../../lib/studio-production";
 import { createPrivateSourceRegistrationRepository } from "../../../../../../../../packages/data-access/src/private-source-registration-repository.mjs";
 import { getSession, isOperatorSession } from "../../../../../../lib/session";
 
@@ -13,6 +13,18 @@ export const maxDuration = 300;
 
 // API POST /api/studio/research-tasks/:id/production —— 触发该研究任务进入 D 链生产
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const STAGES=["D00","D01","D02","D03","D04","D05"] as const;
+const stageNumber=(stage:string)=>Number(stage.slice(1));
+// 每个阶段都只推进一个阶段：D00 接收一次，之后每个 D0n 都由该阶段自己的独立
+// 授权签发一次性阶段令牌。跨两个阶段的派发需要第二枚本 run 从未被签发的令牌，
+// 所以这里不做承诺、也不接受。
+const NEXT_STAGE_OF:Record<string,{stage:string;gate:string;objectType:string}>={
+  D01:{stage:"D00",gate:"G0",objectType:"source_version"},
+  D02:{stage:"D01",gate:"G1",objectType:"read_unit"},
+  D03:{stage:"D02",gate:"G2",objectType:"material_evidence"},
+  D04:{stage:"D03",gate:"G3",objectType:"claim_revision"},
+  D05:{stage:"D04",gate:"G4",objectType:"finding"},
+};
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
   if (!session) {
@@ -43,18 +55,25 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   let body:unknown;
   try{body=await req.json();}catch{return NextResponse.json({ok:false,reason:"bad_request"},{status:400});}
   const data=body&&typeof body==="object"&&!Array.isArray(body)?body as Record<string,unknown>:{};
-  if (data.to_stage !== undefined && data.to_stage !== "D00")
+  if (data.to_stage !== undefined &&
+      (typeof data.to_stage !== "string" || !(STAGES as readonly string[]).includes(data.to_stage)))
     return NextResponse.json({ok:false,reason:"production_stage_invalid"},{status:400});
-  if (data.from_stage !== undefined && data.from_stage !== "D01")
+  if (data.from_stage !== undefined &&
+      (typeof data.from_stage !== "string" || data.from_stage === "D00" ||
+       !(STAGES as readonly string[]).includes(data.from_stage)))
     return NextResponse.json({ok:false,reason:"production_from_stage_invalid"},{status:400});
   if (data.to_stage === "D00" && data.from_stage !== undefined)
     return NextResponse.json({ok:false,reason:"production_stage_conflict"},{status:400});
-  const endStage = data.to_stage === "D00" ? data.to_stage : undefined;
-  const resumeRunId = data.from_stage === "D01"
+  if (data.to_stage !== undefined && data.from_stage !== undefined &&
+      stageNumber(data.to_stage as string) < stageNumber(data.from_stage as string))
+    return NextResponse.json({ok:false,reason:"production_stage_conflict"},{status:400});
+  const endStage = data.to_stage as ProductionEndStage | undefined;
+  const resumeFromStage = data.from_stage as StageResume["fromStage"] | undefined;
+  const resumeRunId = resumeFromStage !== undefined
     ? (checkpoint && typeof checkpoint==="object" && !Array.isArray(checkpoint)
         ? (checkpoint as Record<string,unknown>).production_run_id : null)
     : null;
-  if (data.from_stage === "D01" && (typeof resumeRunId!=="string"||!UUID.test(resumeRunId)))
+  if (resumeFromStage !== undefined && (typeof resumeRunId!=="string"||!UUID.test(resumeRunId)))
     return NextResponse.json({ok:false,reason:"production_resume_run_binding_required"},{status:409});
   const originalId=data.original_id,page=data.page_number;
   if(typeof originalId!=="string"||!UUID.test(originalId)||!Number.isSafeInteger(page)||
@@ -95,7 +114,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
 
   const result = await requestProduction(id, session.uid, undefined, undefined, source, ownerSessionToken, endStage,
-    data.from_stage === "D01" ? { runId: resumeRunId as string, fromStage: "D01" } : undefined);
+    resumeFromStage !== undefined ? { runId: resumeRunId as string, fromStage: resumeFromStage } : undefined);
   if (!result.ok) {
     const status = result.reason === "task_not_found" ? 404
       : result.reason === "task_not_ready" ? 409
@@ -140,21 +159,27 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
 
   const { getProductionStatus } = await import("../../../../../../lib/studio-production");
   const production = await getProductionStatus(runId);
-  // Resume eligibility is derived from a CURRENT independent G0 qualification
-  // for this exact run, never from a client-claimed D00 PASS. Fail closed.
-  let resume_d01_eligible = false;
+  // Resume eligibility is derived from CURRENT independent qualifications of this
+  // exact run, never from a client-claimed stage PASS. Fail closed: a read error
+  // offers no continuation at all.
+  const qualifiedStages = new Set<string>();
   try {
     const rows = await queryRows(
-      `select 1 from control.qualification_current q
+      `select distinct a.stage as stage from control.qualification_current q
        join control.gate_audits a on a.gate_audit_id = q.gate_audit_id
        where q.consumer = 'producer'
-         and a.run_id = :'run'::uuid and a.stage = 'D00' and a.gate_code = 'G0'
+         and a.run_id = :'run'::uuid
          and a.result = 'PASS' and a.decision_origin = 'independent_gate'
          and a.current_valid = true
          and (q.valid_until is null or q.valid_until > now())
-         and (a.valid_until is null or a.valid_until > now()) limit 1`,
+         and (a.valid_until is null or a.valid_until > now())`,
       { run: runId });
-    resume_d01_eligible = rows.length === 1;
-  } catch { resume_d01_eligible = false; }
-  return NextResponse.json({ ok: true, production, resume_d01_eligible });
+    for (const row of rows as Array<{ stage?: unknown }>)
+      if (typeof row.stage === "string") qualifiedStages.add(row.stage);
+  } catch { /* fail closed */ }
+  // 下一阶段 = 前置门仍为 CURRENT 已合格的第一个阶段；没有则本 run 已走到 D05。
+  const resumeFromStage = Object.keys(NEXT_STAGE_OF)
+    .find((stage) => !qualifiedStages.has(NEXT_STAGE_OF[stage].stage)) ?? null;
+  return NextResponse.json({ ok: true, production, resume_d01_eligible: qualifiedStages.has("D00"),
+    resume_from_stage: resumeFromStage });
 }

@@ -57,3 +57,26 @@ it('executor setup HOLD is not announced as production started',async()=>{
  const r=await triggerProduction(id,'cloud test',id,source,'synthetic-owner-session');
  expect(r.started).toBe(false);expect(r.reason).toBe('production_cloud_execution_hold');expect(fx.spawn).not.toHaveBeenCalled();
 });
+
+it('an explicitly requested stage refuses to start without the pre-approved run binding',async()=>{
+ const r=await triggerProduction(id,'cloud test',id,source,'synthetic-owner-session','D00');
+ expect(r.started).toBe(false);expect(r.runId).toBe('');
+ expect(r.reason).toBe('production_d00_approval_binding_required');
+ expect(fx.run).not.toHaveBeenCalled();expect(fx.dispatch).not.toHaveBeenCalled();
+});
+it('a matching pre-approved binding fixes the run id that D00 will be authorized for',async()=>{
+ const {executionDigest}=await import('../../pipelines/data-production/orchestrator/execution-authority.mjs');
+ const {buildSourceIntakeInput}=await import('../../pipelines/data-production/orchestrator/orchestrator.mjs');
+ const bound='123e4567-e89b-42d3-a456-4266141740aa';
+ const scope={project_id:id,root_task_id:id,original_id:id,page_number:1,source_version_id:id,
+   asset_revision_id:id,raw_sha256:'a'.repeat(64),upload_started_at:source.uploadStartedAt,
+   upload_verified_at:source.uploadVerifiedAt};
+ const inputDigest=executionDigest(buildSourceIntakeInput({research_intent:'cloud test',scope,
+   consumer_method_plan:[{method_id:'C01',method_version:'v1'}]}));
+ vi.stubEnv('MOHEN_D00_APPROVED_RUN',JSON.stringify({runId:bound,inputDigest}));
+ fx.queryRows.mockResolvedValue([{run_id:bound}]);
+ const r=await triggerProduction(id,'cloud test',id,source,'synthetic-owner-session','D00');
+ expect(r.started).toBe(true);expect(r.runId).toBe(bound);
+ expect(fx.dispatch.mock.calls[0][0].run_id).toBe(bound);
+ expect(fx.dispatch.mock.calls[0][0].to_stage).toBe('D00');
+});

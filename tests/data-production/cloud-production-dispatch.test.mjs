@@ -104,3 +104,14 @@ test('signed D00 end stage cannot be changed or report a downstream terminal',as
  const downstream=setup({execute:async v=>({run_id:v.run_id,status:'PASS',stage:'D01'})});
  await assert.rejects(()=>downstream.dispatch(input),/CLOUD_EXECUTOR_UNCERTAIN/);
 });
+
+test('D01 is expressible as its own single-stage dispatch',async()=>{
+ // 每个阶段只带一枚本阶段独立授权签发的令牌，因此一次派发只推进一个阶段。
+ const only=setup({execute:async e=>({run_id:e.run_id,status:'PASS',stage:'D01',reason_code:null})});
+ const r=await only.dispatch({...envelope(),from_stage:'D01',to_stage:'D01'});
+ assert.equal(r.stage,'D01');assert.equal(r.status,'PASS');
+ const beyond=setup({execute:async e=>({run_id:e.run_id,status:'PASS',stage:'D02',reason_code:null})});
+ await assert.rejects(()=>beyond.dispatch({...envelope(),from_stage:'D01',to_stage:'D01'}),/CLOUD_EXECUTOR_UNCERTAIN/);
+ for(const stage of ['D06','D1','d01',1])
+  await assert.rejects(()=>setup().dispatch({...envelope(),from_stage:'D01',to_stage:stage}),/CLOUD_EXECUTOR_(REQUEST|STAGE)_INVALID/);
+});
