@@ -67,31 +67,6 @@ export function isAbsentStudioPublicationSchema(error) {
  * Media rights cannot be re-read here: `studio.private_work_rights_summary` is
  * restricted to the editorial operator role, so withdrawal stays the runtime
  * kill switch for rights. */
-/** 体验发布指针（Owner 2026-12-10 裁决）：标记 test_mode=true 的指针**不构成独立 G5
- * 资格、不构成专业结论**，只在应用开关 MOHEN_ALLOW_TEST_PUBLICATIONS=true 时被读取，
- * 用于开发/体验期让已存在的作品能被看到与操作。对外运作前关闭开关即恢复严格真实运作。
- * 真实指针（test_mode=false）仍必须通过 listWatchEligible 的逐件当前资格审查。 */
-export const TEST_MODE_PUBLISHED_WORKS_SQL = `
-    select p.work_id::text as work_id, r.revision_id::text as revision_id,
-           r.title as title, r.description as description, r.revision_no::text as revision_no,
-           r.content::text as content, p.published_at::text as published_at,
-           null::text as studio_beats, true as test_mode,
-           'publication'::text as source_schema
-    from publication.published_pointers p
-    join publication.works w on w.work_id = p.work_id
-    join publication.work_revisions r on r.revision_id = p.revision_id
-    where p.test_mode
-    union all
-    select p.work_id::text as work_id, r.revision_id::text as revision_id,
-           r.title as title, ''::text as description, r.revision_no::text as revision_no,
-           r.content::text as content, p.published_at::text as published_at,
-           r.beats::text as studio_beats, true as test_mode,
-           'studio'::text as source_schema
-    from publication.published_pointers p
-    join studio.work_revisions r on r.revision_id = p.studio_revision_id
-    where p.test_mode and p.source_schema = 'studio'
-    order by published_at desc`;
-
 export const STUDIO_REVISION_WATCHABLE_SQL = `
     select 1 as ok
     from publication.published_pointers p
