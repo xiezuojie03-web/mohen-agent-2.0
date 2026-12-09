@@ -3664,3 +3664,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **CI：** `ci` 在 `f735da79` SUCCESS。`MAB M1 isolated authenticated HTTP acceptance` 历史失败根因为 Personal G2 迁移在全新库 `grant … to mohen_app`（角色不存在）——按 `k3_security_boundary` 既有守卫写法修复，并把 `supabase/migrations/**` 纳入两条隔离链触发路径；两条链在 `319b3cec` 的结论待回读，回读前不写 PASS。
 - **证据层与边界：** `LIVE_PRODUCTION_VERIFIED`（生产真实六阶段），不构成 Owner 签收、不构成 40 项 Mapping 最终验收。未自签 D00 执行授权、未代签任何 Gate（六门全部由独立门签发服务签发）、未触碰既有真实业务记录；生产侧只改 Vercel production 环境变量（含本方先前新增键）、三次重部署与一次迁移修复；生产 RLS/GRANT、Storage 权限、Runtime 与区域未改。
 - **结论：** STC-06 仍 `IMPLEMENTATION_IN_PROGRESS / INTEGRATION_ACCEPTANCE_NOT_READY`；D 链真实贯通已达成，剩余为 publish/WATCH 正向链路、R-01—R-13 逐项回归、备份还原证据与 Owner 本人签收。
+
+## 2026-12-10｜`MAB-STC06-WATCH-QUAL-GAP-01`｜作品观看资格签发受阻与生产 WATCH 上下文修复
+
+- **授权：** Owner 2026-12-10 明示「授权为 01168ebf 签发观看资格」。
+- **只读核验（生产库，全部为审计事实）：** 作品 `01168ebf…`（《松江府志：一条科则的负担链》，`project_id` 为空、creator `20195689@qq.com`）的 watch G5 其实已存在——`43c6e877`／`787d3d66`，绑定修订 `71a73d24…`、投影 `560c5f6d…`、有效至 2026-12-12。但 `control.current_qualification_is_valid` 为 `false`，两个独立原因：①签发时 `artifact_revision=1dd8ad71…`，当前 `control.artifact_revision_for('world_projection','560c5f6d…')=094c9afe…`，即投影在签发后被改动，资格按设计自动失效；②签发身份 `mohen_gate_signer_m5_machine` 的 watch reviewer 绑定已于 2026-12-07 到期，当前唯一有效的 watch 绑定属 `mohen_gate_signer`（reviewer 为 Owner `270bcecf`，至 2027-12-30）。
+- **为何不能“补签”：** 重签需要 `dependency_snapshot` 里有一条当前 G4。其上游 G4 `fc3645f6`（finding `b31f534e…`）`valid_until=2026-11-16` 已过期，且该 finding 的 artifact 同样漂移（`5801911e…` → `f321695f…`）。因此该作品只能按新事实重跑所属来源的 D01—D05 后重新合格；用本轮金泽 run 的 G4 冒充依赖会构成跨来源绑定，未做。生产另存 20 条带 `work_revision_binding` 的 watch 审计（覆盖 5 个修订），逐条 `current_qualification_is_valid=false`。
+- **发现并修复的生产缺陷（已生效）：** 生产 web 的 `MOHEN_G5_CONTEXTS` 此前仅含 `agent`，缺 `watch`。`consumerContext('watch')` 因此恒返回 null，`requireCurrentWorkConsumerQualification` 直接返回 `independent_g5_required`，`listWatchEligible` 会对**任何**作品无条件拒绝——即 WATCH 在生产结构上恒空，与是否有合格作品无关（`LOCAL-BUILD-LEDGER.md:196-200` 早已注明该注入是 WATCH 显示的前置，但从未进生产）。已将 `watch`（purpose `mohen.watch/display/1`、scope `{mode:'public_watch'}`，与库内既有 reviewer 绑定口径一致）与 `agent` 合并写入生产环境变量，部署 `mohen-agent-2-0-c2m7p5oz9-napoles1` 并别名至 `mohen-agent-2-0.vercel.app`，API 回读确认取值。
+- **验证：** 部署后 `/api/public/works` = `{"ok":true,"works":[]}`、`/`、`/watch`、`/explore` 均 200、`/studio` 对匿名 307 到登录；即**配置已修但目录仍空**，因为无任何作品持有当前有效观看资格。不写 WATCH PASS。
+- **边界：** 未自签或代签任何 Gate；未改动任何 `gate_audits`／`qualification_current`／`gate_reviewer_bindings`／发布指针与作品内容；未触碰既有真实业务记录。生产仅一次环境变量更新与一次部署（源 `30fcd60c`）。
+- **现状与待决：** 要让 WATCH 真实有内容，需（A）重跑 `01168ebf` 所属来源的 D01—D05（含外部模型成本与门签发），或（B）用六门仍 CURRENT 的 run `8b54dee9…` 走 Studio 正规链产出一部新作品。二者都涉及生产再执行或新作品内容取向，未自行选择。
