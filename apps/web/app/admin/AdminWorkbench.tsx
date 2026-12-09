@@ -199,6 +199,8 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
   const [published, setPublished] = useState<PublishedWork[]>([]);
   const [publishedLoading, setPublishedLoading] = useState(false);
   const [unpublishing, setUnpublishing] = useState<string | null>(null);
+  // 已发布作品的观看资格现状：内容一变即失效、须重签；内容不变就一直有效（不按日历到期）。
+  const [qualification, setQualification] = useState<Record<string, { label: string; reason: string; state: string }>>({});
 
   // A-02：统一治理任务投影 + 迁移事件（Demo 走 Fixture；Live 服务未授权，保持诚实 HOLD）。
   const [govTasks, setGovTasks] = useState<GovernanceTask[]>([]);
@@ -342,6 +344,24 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
         setPublished(json.publications ?? []);
       } else {
         setPublished([]);
+      }
+      // 资格现状与列表同批读取，保证「能看到」与「为何看不到」出自同一时刻。
+      try {
+        const qres = await apiFetch("/api/admin/works/qualification");
+        if (qres.ok) {
+          const qjson = (await qres.json()) as {
+            works?: Array<{ work_id: string; label?: string; reason?: string; state?: string }>;
+          };
+          const map: Record<string, { label: string; reason: string; state: string }> = {};
+          for (const w of qjson.works ?? []) {
+            map[w.work_id] = { label: w.label ?? "", reason: w.reason ?? "", state: w.state ?? "" };
+          }
+          setQualification(map);
+        } else {
+          setQualification({});
+        }
+      } catch {
+        setQualification({});
       }
     } catch {
       setPublished([]);
@@ -1050,6 +1070,12 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                           </div>
                           <p className="admin__asset-text">作品 ID {w.work_id.slice(0, 8)} · 版本 {String(w.revision_id).slice(0, 8)}</p>
                           {w.published_at && <p className="admin__asset-meta">发布于 {w.published_at}</p>}
+                          {qualification[w.work_id] && (
+                            <p className="admin__asset-meta">
+                              <strong>{qualification[w.work_id].label}</strong>
+                              {qualification[w.work_id].state !== "current" && ` — ${qualification[w.work_id].reason}`}
+                            </p>
+                          )}
                           {/* C-04：发布结果的显式观看入口——只对「已发布」条目出现，携带精确 work+revision。 */}
                           <Link
                             className="admin__send"
