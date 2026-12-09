@@ -1,10 +1,15 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-09（UTC+8）
-本轮MAB-STC06-AUDIT-RECTIFY-01审计基线：GitHub main HEAD `3015701b75d38e667e9acd389a7f606f93780dce`；最新正式施工计划 PLAN V1.75；B3唯一施工图 V1.17。
-最新CI：run `48194928853` FAILURE；Typecheck、Unit、Production Boundary、K3 Traceability、Isolated DB Fixture静态预检、Production Build通过；Auth Coverage失败，10条Personal API缺Route级鉴权/角色/归属覆盖。
-最新生产部署：`dpl_8DLWm9NQoSNBsEYyGyvAh2JaxH1P`，source commit `3015701b`，target=production，状态READY；READY不等于真实业务链验收。
-本轮审计报告：`tasks/results/MAB/STC06_M5_PDW_能力继承与真实接续断点审计报告_20261209_V1.0.md`。当前结论：M5能力保留并优先KEEP/ADAPT；PDW Live接续部分完成；STC-06继续实施，集成验收未就绪。
+本轮MAB-STC06-AUDIT-RECTIFY-01代码/生产审计基线：GitHub main HEAD `3015701b75d38e667e9acd389a7f606f93780dce`；后续审计归档与本次文档纠偏均为文档提交，不改变上述被审计代码对象。
+最新唯一施工计划：PLAN V1.76；唯一B3施工图：V1.18。M5→PDW能力接续结论：M5既有Project/Research/Asset/DirectorPlan/Runner/WorkRevision/Publish/WATCH等真源保留，必须优先KEEP/ADAPT；PDW是体验与接续升级，不是重新开发M5。
+最新CI：run `48197991716` FAILURE；Typecheck、Unit、Production Boundary、K3 Traceability、Isolated DB Fixture静态预检、Production Build通过；Auth Coverage Gate失败，10条Personal API缺Route级鉴权/角色/归属覆盖。不得放宽鉴权门。
+最新生产部署：`dpl_8DLWm9NQoSNBsEYyGyvAh2JaxH1P`，source commit `3015701b`，target=production，状态READY；本轮仅文档更新，不代表有新部署；READY不等于真实业务链验收。
+本轮审计报告：`tasks/results/MAB/STC06_M5_PDW_能力继承与真实接续断点审计报告_20261209_V1.0.md`。当前结论：`M5_CAPABILITY_PRESERVATION_CONFIRMED / PDW_LIVE_INTEGRATION_PARTIAL / STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / OWNER_ACCEPTANCE_NOT_RUN`。
+生产真实Owner体验入口按裁决`MAB-LIVE-FIRST-PROD-ACCEPT-01`使用现有生产Supabase＋Vercel，不再新建LIVE_TEST云端环境；但当前完整备份/还原证据为PARTIAL，跨Owner/匿名负向证明NOT_VERIFIED，均未满足最终准入/验收证据要求。专用真实测试账户存在；体验期只新建测试Project/作品，不触碰既有真实业务数据。
+生产安全告警：11张业务表RLS未启用、20个mutable search_path函数；非public schema对anon/authenticated的USAGE/直接DML只读核验未发现开放，但RLS纵深防御缺口仍需独立专业处理。不得未经授权批量修改RLS/GRANT。
+本轮B3 V1.18 / PLAN V1.76定点纠偏已将旧LIVE_TEST前置标为历史，明确生产真实体验入口与备份/隔离/CI现状；未修改应用代码、生产数据库/Schema/Migration/RLS/GRANT、Storage、Runtime、Provider、Vercel配置或部署。
+
 本轮STC-01独立设计基线审查起始main HEAD：880da1598677b0a6acd2540c595bffa44809605f
 本轮审查报告与权威状态同步提交序列：见progress.md MAB-STC-01-DESIGN-AUDIT-01回执
 STC-01代码/测试/文档提交：SHA见progress.md最新回执（MAB-STC-01-V15-01）
@@ -14,7 +19,7 @@ STC-01本批验收地址与部署读回（MAB-STC-01-ACCEPT-ADDR-01）：页尾A
 STC-01收口＋STC-02自身能力＋C-01连续自主施工（MAB-STC-02-EXECUTE-01，Owner 2026-12-06授权）：代码与测试提交`7675c9c3`（父`551150b7`），文档提交`4c16a8de`；CI `build` SUCCESS（代码 run 47622133281、文档 run 47623116793）；本地真实Chromium复核与生产构建通过；证据层`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`；部署浏览器矩阵、正式验收地址、真机/读屏与Owner体验签收仍NOT_RUN；见progress.md对应回执
 唯一仓库：xiezuojie03-web/mohen-agent-2.0
 唯一分支：main
-当前施工计划：tasks/implementation/MAB/PLAN.md V1.75
+当前施工计划：tasks/implementation/MAB/PLAN.md V1.76
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
 B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.17；HOME §11.3、EXP §11.4、Studio §11.5、Admin §11.6、Personal Space §11.7、WATCH §11.8.1—§11.8.8及C-02—C-05 §11.9.1—§11.9.2施工依据已补全；§11.2已回填G-01/G-03/G-04/G-06当前工程事实与屏幕级参数；§11.5.10/§11.6.12已回填STC-03首轮工程事实）
 当前生产别名代码基线：936aa28c（STC-01-R2；生产别名 https://mohen-agent-2-0.vercel.app 当前指向实例 mohen-agent-2-0-38152buug-napoles1.vercel.app；Vercel CLI 2026-12-05只读核验）。该别名不含STC-02整改代码，未promote。

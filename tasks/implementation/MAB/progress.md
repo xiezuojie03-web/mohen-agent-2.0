@@ -3494,3 +3494,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **文件同步：** 新增本审计报告；AUTHORITY_INDEX已登记`MAB-STC06-AUDIT-RECTIFY-01`并将旧M5/LIVE_TEST判断标为历史；CURRENT已同步最新HEAD、CI、部署和当前断点。AUTHORITY_INDEX提交`27f9c75ee3ec7e1caa1a4c688c03bf64cc5ca118`；CURRENT提交`ca9b3b7899a466b0ef7a678ef17766685124687c`。本条progress回执提交前main HEAD为`ca9b3b7899a466b0ef7a678ef17766685124687c`。
 - **未修改：** PLAN V1.75、B3 V1.17、应用代码、数据库/Schema/Migration/RLS/GRANT、Storage、Runtime、Provider、Vercel配置和部署均未修改；未执行生产写入、D00—D05正向运行或浏览器/Owner体验验收。
 - **下一步：** 按审计报告§8执行：定点同步B3 §18.4与生产验收裁决；刷新当前Schema备份/还原证据；关闭10条Personal Route Auth Coverage；取得当前跨Owner/匿名负向测试；以受支持载体跑通真实D00—D05，再闭合Studio同一作品正式发布链；按授权接续其余工作面，最后执行R-01—R-13和Owner签收。
+
+
+## 2026-12-09｜`MAB-STC06-DOC-RECTIFY-01`｜B3/PLAN生产验收权威冲突定点纠偏与当前证据状态同步
+
+- **Owner既定裁决继承：** `MAB-LIVE-FIRST-PROD-ACCEPT-01`已明确取消新建LIVE_TEST云端环境作为STC-06前置，以现有生产Supabase＋Vercel作为Owner真实体验入口。本次不重新讨论或改变该决策。
+- **核心工程原则：** 墨痕2.0是在M5既有真实工程和生产能力之上做PDW体验升级、服务接续与必要补强，不是重新开发M5。现有Project/Research/Asset/DirectorPlan/D00—D05/WorkRevision/Qualification/Publish/WATCH能力优先KEEP/ADAPT；只有证据确认真实缺失时才ADD。
+- **B3：** 唯一施工图由V1.17定点修订为V1.18，修正§17.4、§18.3、§18.4和版本/计划指针；旧LIVE_TEST环境前置降为历史，新增当前生产真实体验顺序、备份/隔离/CI门及当前审计状态。未改Mapping、STC责任或设计基线。
+- **PLAN：** 唯一施工计划由V1.75升为V1.76，只同步B3指针与审计状态；不改STC编号、既有能力主责或专业授权边界。
+- **AUTHORITY_INDEX/CURRENT：** 登记本次定点纠偏，并同步CI、生产部署、备份/隔离及当前验收状态。
+- **最新CI run `48197991716`：** FAILURE。Typecheck、Unit、Production Boundary、K3 Traceability、Isolated DB Fixture静态预检、Production Build通过；Auth Coverage Gate失败，10条Personal API缺Route级鉴权/角色/归属覆盖。不得放宽CI门。
+- **备份/恢复：** 旧备份仅覆盖当时10个自管Schema/110张表，早于Personal/KAD1/A3迁移且不含Storage对象字节。当前完整备份/还原证据仍为`PARTIAL / NEED_REFRESH`。本轮未执行备份导出、还原或哈希比对，不得写成已通过。
+- **跨Owner/匿名隔离：** 当前原始负向证明为`NOT_VERIFIED`；应从既有本地隔离链和CI取得，不在生产库造数代替。
+- **本轮未做：** 未修改应用代码、生产数据库/Schema/Migration/RLS/GRANT、Storage、Runtime、Provider、Vercel配置或部署；未执行生产写入、D00—D05真实正向链或R-01—R-13最终回归。
+- **当前状态：** `M5_CAPABILITY_PRESERVATION_CONFIRMED / PDW_LIVE_INTEGRATION_PARTIAL / STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / OWNER_ACCEPTANCE_NOT_RUN`。

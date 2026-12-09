@@ -1,10 +1,12 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.75
+版本：V1.76
+
+本版更新（V1.76 / 2026-12-09，`MAB-STC06-DOC-RECTIFY-01`）：依据2026-12-09独立STC-06审计，定点更新唯一B3施工图至V1.18，纠正旧LIVE_TEST环境前置与生产真实验收裁决冲突；B3 §18.3/§18.4现明确以生产真实Owner体验入口执行，同时保留完整备份/可验证还原、专用真实测试账户、既有业务数据保护、跨Owner/匿名负向证明和CI鉴权门。当前备份/还原证据PARTIAL、跨Owner/匿名负向证明NOT_VERIFIED、CI run 48197991716 Auth Coverage FAIL，均不得写成PASS；STC-06继续实施但集成验收未就绪。本版只同步权威指针和已生效Owner裁决，不改STC编号、Mapping、既有能力主责或专业授权边界，不授权生产配置变更。
 
 本版更新（V1.75 / 2026-12-08，`MAB-LIVE-FIRST-PROD-ACCEPT-01`）：Owner依据Live-first路线裁决，**取消新建LIVE_TEST云端隔离环境作为STC-06启动前置**。依据：当前唯一用户即Owner本人，历史M5运行环境只有生产（Supabase+Vercel）与本地隔离测试链两级，不存在第三级；`apps/web`无任何Supabase客户端依赖、无anon key下发，全部数据访问经服务端`set local role mohen_app_runtime`事务，生产库RLS未启用属平台侧卫生问题而非网页可利用面；STC-06终局本就要求`LIVE_PRODUCTION_ACCEPTED`与`OWNER_ACCEPTED`。因此STC-06改为**生产真实验收路线**：以现有生产库+部署作为Owner真实体验入口，启动前置改为「库备份与可验证还原证据齐备＋专用真实测试账户＋不触碰既有真实业务数据的操作约束＋跨Owner隔离证明取自既有本地隔离链与CI」。生产RLS/GRANT整改从STC-06启动前置降级为并行独立生产安全任务，不阻断本批启动，仍须单独专业授权。本版不解除任何生产DB/权限/Storage/Runtime/付费Provider/部署授权门，不改变STC编号、40项Mapping、R-01—R-13及准出分层。
 
-本版更新（V1.74 / 2026-12-08，MAB-M5-PDW-LIVE-CONTINUITY-01）：依据清理已完成；M5→PDW生产能力接续审查已完成，详细证据见tasks/results/MAB/M5_PDW_Live_First_生产能力接续审查报告_20261208_V1.0.md及B3 V1.17 §18。审查确认M5真实项目、研究任务、D00—D05 Runner、DirectorPlan、Work/Revision、正式投稿/发布与WATCH读取能力仍存在，必须优先KEEP/ADAPT，不得无依据重建。HOME/EXP/Admin部分/Personal/MoHen Host仍有Live接线缺口；真实执行受Registry、私有原件、Gate、RLS/GRANT、Runtime和环境门阻断。Owner已授权按既定顺序进入重新定义的STC-06，当前状态为STC06_AUTHORIZED_TO_START / LIVE_TEST_ENVIRONMENT_HOLD。当前Supabase云端10张业务表RLS未启用，且迁移历史与仓库正式链迁移不一致，禁止直接以当前生产库发放测试账户；先建立/核实安全隔离的LIVE_TEST环境。不得将环境阻断转化为Demo交付，也不得未经授权创建付费云资源或修改生产配置。
+本版更新（V1.74 / 2026-12-08，MAB-M5-PDW-LIVE-CONTINUITY-01）：依据清理已完成；M5→PDW生产能力接续审查已完成，详细证据见tasks/results/MAB/M5_PDW_Live_First_生产能力接续审查报告_20261208_V1.0.md及B3 V1.17 §18（由V1.18定点更新当前验收口径）。审查确认M5真实项目、研究任务、D00—D05 Runner、DirectorPlan、Work/Revision、正式投稿/发布与WATCH读取能力仍存在，必须优先KEEP/ADAPT，不得无依据重建。HOME/EXP/Admin部分/Personal/MoHen Host仍有Live接线缺口；真实执行受Registry、私有原件、Gate、RLS/GRANT、Runtime和环境门阻断。Owner已授权按既定顺序进入重新定义的STC-06，当前状态为STC06_AUTHORIZED_TO_START / LIVE_TEST_ENVIRONMENT_HOLD。当前Supabase云端10张业务表RLS未启用，且迁移历史与仓库正式链迁移不一致，禁止直接以当前生产库发放测试账户；先建立/核实安全隔离的LIVE_TEST环境。不得将环境阻断转化为Demo交付，也不得未经授权创建付费云资源或修改生产配置。
 
 本版更新（V1.73 / 2026-12-08，MAB-LIVE-FIRST-01）：依据Owner正式裁决，取消Demo作为产品建设阶段、批次准出条件和STC-06前置的地位；将B3 §12重定义为真实测试环境（LIVE_TEST）、真实测试账户、真实业务数据与隔离自动化测试夹具合同。六工作面和唯一MoHen均以真实系统能力为施工目标，允许少量真实预置测试数据/作品，不要求内容库先丰富；不得用DemoActor、DemoSession、静态Fixture、固定回执或模拟Repository代替真实服务。新增STC-06启动前置：先完成依据清理后的M5→PDW生产能力接续审查，确认M5既有研究/创作/任务/资产/版本/发布/治理能力的KEEP/ADAPT/HOLD/ADD/退役边界，再进入重新定义的STC-06。此前STC06_START_CONDITION_MET仅表示旧Demo/工程批次准入规则下的历史状态，不再构成当前STC-06启动准入；STC-06本体保持未启动。此修订不授权生产DB/RLS/GRANT/Storage/Runtime/部署或公众开放，所有专业HOLD继续有效。
 
@@ -873,7 +875,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 4. 真实体验环境与回滚证据（`MAB-LIVE-FIRST-PROD-ACCEPT-01`，2026-12-08 Owner裁决）：以现有生产环境（Supabase生产库＋Vercel部署）作为Owner真实体验入口，不再新建LIVE_TEST隔离云端环境。启动前必须具备：①完整库备份与可验证还原证据（导出—还原—哈希比对，不得只写"已备份"）；②专用真实测试账户，经真实认证，不使用DemoActor；③不触碰既有真实业务数据的操作约束（体验期只新建测试Project/作品，不改动既有真实记录）；④跨Owner/匿名隔离的负向证明取自既有本地隔离链`scripts/test-k3-db.mjs`、`scripts/test-mab-http.mjs`及CI，不得在生产库造数替代。生产RLS/GRANT整改为并行独立生产安全任务，不阻断本批启动，仍须单独专业授权。
 5. 由Owner依据上述证据确认STC-06启动准入。历史STC06_START_CONDITION_MET或READY_FOR_STC06只保留为旧规则下的历史判定，不满足本条新准入。**本条已于2026-12-08由Owner以「按生产验收走」正式授权（`MAB-LIVE-FIRST-PROD-ACCEPT-01`）：第1—3条已达成，第4条按上述生产验收口径执行，STC-06进入实施。**
 
-1. **输入/权威：** B3 V1.17 §11—§17；本PLAN V1.75；阶段B总报告V1.2；STC-01—05批次报告及其Live HOLD清单；M5→PDW生产能力接续审查报告；R-01—R-13；PDW-00—06最终签收成果。
+1. **输入/权威：** B3 V1.18 §11—§18（当前生产真实验收与备份/隔离状态以§18.3—§18.4为准）；本PLAN V1.76；阶段B总报告V1.2；STC-01—05批次报告及其Live HOLD清单；M5→PDW生产能力接续审计报告V1.0；R-01—R-13；PDW-00—06最终签收成果。
 2. **工程范围：** 六工作面+唯一MoHen完整集成；真实测试账户登录；同一真实测试Project/研究任务/资产/WorkRevision从Studio生产、Admin治理、WATCH消费到Personal恢复；已获准的真实EXP/HOME数据和对象交接；全平台真实服务回归和Owner体验。
 3. **真实业务验收：** 不设Demo产品验收。Owner使用专用真实测试账户在**生产真实环境**中执行真实委托、研究、认识、创作、版本、提交、治理、发布、观看、进度恢复和个人保存等已获准操作；每项操作调用真实服务、通过真实权限校验并形成可核验持久化记录。允许少量预置测试资料/作品，不要求先建设丰富内容库。体验期只新建测试Project/作品，不改动既有真实业务记录。
 4. **能力边界验收：** 未获专业授权或仍处HOLD的能力明确显示不可用/待授权；不以模拟流程填补。已具备真实实现且无依赖阻断的能力必须接入并可体验，不得因其他能力HOLD而整体回退为Demo。
