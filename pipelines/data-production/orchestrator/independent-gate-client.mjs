@@ -63,14 +63,36 @@ export function createIndependentGateClient({endpoint,credential,credentials,fet
       reviewer_binding_ref:job.implementation?.gate_reviewer_binding ?? null,
       consumer:'producer',
     };
+    // This is a read-only current-qualification check against an independently
+    // operated service, so a single transport failure must not decide a stage
+    // HOLD on its own: the first request to a cold serverless authority can take
+    // several seconds (measured 1.1s warm / 2.8s cold here). Retry exactly once
+    // on a transport error and keep a bounded ceiling. A denial (non-2xx) is
+    // never retried, and this client still never decides PASS.
+    const attempts = 2;
     let response;
-    try {
-      response = await fetcher(url.toString(),{
-        method:'POST',cache:'no-store',redirect:'error',
-        headers:{'content-type':'application/json',authorization:'Bearer '+jobCredential},
-        body:JSON.stringify(payload),signal:AbortSignal.timeout(5000),
-      });
-    } catch { throw Error('INDEPENDENT_GATE_VERIFY_UNAVAILABLE'); }
+    let transportError;
+    for (let attempt = 1; attempt <= attempts; attempt += 1) {
+      try {
+        response = await fetcher(url.toString(),{
+          method:'POST',cache:'no-store',redirect:'error',
+          headers:{'content-type':'application/json',authorization:'Bearer '+jobCredential},
+          body:JSON.stringify(payload),signal:AbortSignal.timeout(15000),
+        });
+        break;
+      } catch (error) {
+        transportError = error;
+        if (attempt < attempts) await new Promise(resolve => setTimeout(resolve, 250));
+      }
+    }
+    if (!response) {
+      // Keep the contract reason code stable for persisted runs; put the cause
+      // in the function log where an operator can see it.
+      const cause = [transportError?.name, transportError?.code, transportError?.message]
+        .filter(part => typeof part === 'string' && part.trim()).join(' ').slice(0, 200);
+      try { console.error('[independent-gate] verify transport failed ' + cause); } catch {}
+      throw Error('INDEPENDENT_GATE_VERIFY_UNAVAILABLE');
+    }
     if (!response?.ok) throw Error('INDEPENDENT_GATE_VERIFY_DENIED');
     const type=response.headers?.get?.('content-type')||'';
     if (!type.toLowerCase().startsWith('application/json')) throw Error('INDEPENDENT_GATE_RESPONSE_INVALID');

@@ -58,6 +58,23 @@ it('fails closed on denial, upstream error, or invalid content type',async()=>{
  const verify=createIndependentGateClient({endpoint,credential,fetcher:vi.fn().mockRejectedValue(new Error('offline'))});
  await expect(verify(args)).rejects.toThrow('INDEPENDENT_GATE_VERIFY_UNAVAILABLE');
 });
+it('retries a read-only transport failure once but never retries a denial',async()=>{
+ const receipt={qualification_current:true,decision_origin:'independent_gate',result:'PASS'};
+ const flaky=vi.fn()
+  .mockRejectedValueOnce(Object.assign(new Error('socket hang up'),{code:'ECONNRESET'}))
+  .mockResolvedValueOnce(new Response(JSON.stringify(receipt),{status:200,headers:{'content-type':'application/json'}}));
+ const verify=createIndependentGateClient({endpoint,credential,fetcher:flaky});
+ expect(await verify(args)).toEqual(receipt);
+ expect(flaky).toHaveBeenCalledTimes(2);
+ const offline=vi.fn().mockRejectedValue(new Error('offline'));
+ await expect(createIndependentGateClient({endpoint,credential,fetcher:offline})(args))
+  .rejects.toThrow('INDEPENDENT_GATE_VERIFY_UNAVAILABLE');
+ expect(offline).toHaveBeenCalledTimes(2);
+ const denied=vi.fn().mockResolvedValue(new Response('no',{status:403}));
+ await expect(createIndependentGateClient({endpoint,credential,fetcher:denied})(args))
+  .rejects.toThrow('INDEPENDENT_GATE_VERIFY_DENIED');
+ expect(denied).toHaveBeenCalledTimes(1);
+});
 it('caps independent response size without interpreting oversize content as PASS',async()=>{
  const verify=createIndependentGateClient({endpoint,credential,
   fetcher:vi.fn().mockResolvedValue(new Response(JSON.stringify({garbage:'x'.repeat(20000)}),{
