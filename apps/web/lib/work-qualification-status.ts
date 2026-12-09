@@ -185,3 +185,64 @@ export async function listPublishedWorkQualification(): Promise<WorkQualificatio
   }
   return out;
 }
+
+export interface WorkInventoryItem {
+  work_id: string;
+  title: string;
+  creator: string | null;
+  created_at: string;
+  revisions: number;
+  latest_status: string | null;
+  pointers: number;
+  /** 已发布作品给资格结论；未发布给「未发布」事实。 */
+  published: boolean;
+  state: WorkQualificationState | "unpublished";
+  label: string;
+  reason: string;
+  failing_layer: string | null;
+  signed_at: string | null;
+}
+
+/** 全部作品清单（含草稿与未发布）：把库里每一部作品都摆到运营面前。 */
+export async function listWorkInventory(): Promise<WorkInventoryItem[]> {
+  const works = await queryRows(
+    `select w.work_id::text as work_id, w.title, w.creator, w.created_at::text as created_at,
+            (select count(*)::int from publication.work_revisions r where r.work_id = w.work_id) as revisions,
+            (select r.status from publication.work_revisions r
+              where r.work_id = w.work_id order by r.revision_no desc limit 1) as latest_status,
+            (select count(*)::int from publication.published_pointers p where p.work_id = w.work_id) as pointers,
+            (select r.revision_id::text from publication.work_revisions r
+              where r.work_id = w.work_id order by r.revision_no desc limit 1) as latest_revision_id,
+            (select r.content::text from publication.work_revisions r
+              where r.work_id = w.work_id order by r.revision_no desc limit 1) as content
+       from publication.works w
+      order by w.created_at desc`
+  ) as unknown as Array<{
+    work_id: string; title: string; creator: string | null; created_at: string;
+    revisions: number; latest_status: string | null; pointers: number;
+    latest_revision_id: string | null; content: string | null;
+  }>;
+
+  const out: WorkInventoryItem[] = [];
+  for (const w of works) {
+    const base = {
+      work_id: w.work_id, title: w.title ?? "", creator: w.creator ?? null,
+      created_at: w.created_at, revisions: Number(w.revisions),
+      latest_status: w.latest_status ?? null, pointers: Number(w.pointers),
+    };
+    if (Number(w.pointers) > 0) {
+      let content: unknown = {};
+      try { content = readJsonColumn<Record<string, unknown>>(w.content, {}); } catch { content = {}; }
+      const status = await getWorkQualificationStatus(w.work_id, w.latest_revision_id ?? "", content);
+      out.push({ ...base, published: true, ...status, label: qualificationLabel(status.state) });
+      continue;
+    }
+    out.push({
+      ...base, published: false, state: "unpublished",
+      label: "未发布",
+      reason: `尚无发布指针；最新修订状态 ${w.latest_status ?? "无"}。未发布作品不进 WATCH，不构成产品内容。`,
+      failing_layer: null, signed_at: null,
+    });
+  }
+  return out;
+}

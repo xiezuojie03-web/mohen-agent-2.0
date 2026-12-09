@@ -202,6 +202,11 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
   const [unpublishing, setUnpublishing] = useState<string | null>(null);
   // 已发布作品的观看资格现状：内容一变即失效、须重签；内容不变就一直有效（不按日历到期）。
   const [qualification, setQualification] = useState<Record<string, { label: string; reason: string; state: string }>>({});
+  // 全部作品清单（含草稿与未发布）：库里每一部作品都要能被看到。
+  const [inventory, setInventory] = useState<Array<{
+    work_id: string; title: string; latest_status: string | null;
+    revisions: number; pointers: number; label: string; reason: string; published: boolean;
+  }>>([]);
 
   // A-02：统一治理任务投影 + 迁移事件（Demo 走 Fixture；Live 服务未授权，保持诚实 HOLD）。
   const [govTasks, setGovTasks] = useState<GovernanceTask[]>([]);
@@ -363,6 +368,17 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
         }
       } catch {
         setQualification({});
+      }
+      try {
+        const ires = await apiFetch("/api/admin/works/inventory");
+        if (ires.ok) {
+          const ijson = (await ires.json()) as { works?: typeof inventory };
+          setInventory(ijson.works ?? []);
+        } else {
+          setInventory([]);
+        }
+      } catch {
+        setInventory([]);
       }
     } catch {
       setPublished([]);
@@ -1105,6 +1121,35 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                 )}
                 {publishTab === 2 && (
                   <div className="admin__empty">下架记录暂未配置可用的历史数据源；下架操作请在“已发布”列表执行。</div>
+                )}
+              </div>
+
+              <div className="admin__panel">
+                <h2>全部作品（含草稿与未发布 · 只读）</h2>
+                <p className="admin__hint">
+                  库里每一部作品都在这里，未发布也列出。未发布作品不进 WATCH、不构成产品内容；已发布的给出当前观看资格与卡点。
+                </p>
+                {!canViewPublished ? (
+                  <div className="admin__empty">需要运营权限才能查看作品清单。</div>
+                ) : publishedLoading ? (
+                  <div className="admin__empty">加载中…</div>
+                ) : inventory.length === 0 ? (
+                  <div className="admin__empty">暂无作品。</div>
+                ) : (
+                  <div className="admin__assets">
+                    {inventory.map((w) => (
+                      <div className="admin__asset" key={w.work_id}>
+                        <div className="admin__asset-head">
+                          <span className="admin__asset-title">{w.title || "未命名作品"}</span>
+                          <span className="admin__badge">{w.published ? w.label : "未发布"}</span>
+                        </div>
+                        <p className="admin__asset-meta">
+                          作品 ID {w.work_id.slice(0, 8)} · 修订 {w.revisions} 条 · 最新状态 {w.latest_status ?? "无"} · 发布指针 {w.pointers} 条
+                        </p>
+                        <p className="admin__asset-text">{w.reason}</p>
+                      </div>
+                    ))}
+                  </div>
                 )}
               </div>
             </>
