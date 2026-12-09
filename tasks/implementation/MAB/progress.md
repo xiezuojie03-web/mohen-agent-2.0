@@ -3566,3 +3566,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **仍成立缺口（已写入报告 §10.3 与 CURRENT）：** ①那 2 条丢失行的 `STORED_VERIFIED` 状态未改（生产写入，待授权；读到即 `ORIGINAL_NOT_FOUND` 失败关闭）；②快照默认与原件同盘，不能防盘损，需 `--out` 指向移动硬盘；③Vercel 生产读不到工位本地原件，这 84 份只能在本机工具链被 D01 读取。
 - **未修改：** 生产 DB/Schema/Migration、RLS/GRANT、Storage 策略与对象、Runtime、Provider 均未改动；未上传任何文件到云端。
 - **证据：** `tasks/results/MAB/STC06_BACKUP_AND_STORAGE_EVIDENCE_20261209.json`（含 owner_decision、local_backup_snapshot、open_items）。
+
+## 2026-12-09｜`MAB-STC06-PROD-JOURNEY-01`｜生产真实跨面旅程与 R-01—R-13 回归（QA 真实账户）
+
+- **起始 HEAD：** `80e0d30d`（CI SUCCESS，生产部署 `dpl_Rgd28poskdXp9MHBvtZWdRpuXLDq`／源 `37265d51`）。
+- **身份与边界：** 使用专用真实测试账户 `stc06.qa@mohen.test`（roles `member+creator+operator+reviewer`）经 `POST /api/auth/login` 真实认证；仅新增测试 Project／研究任务／个人对象，未改任何既有真实业务记录；未改生产 DB/Schema/RLS/GRANT/Storage/Runtime/Provider/Vercel 配置。
+- **新增：** `scripts/stc06-acceptance-journey.mjs`——真实 HTTP 六条跨面旅程＋R 项回归，逐步骤记录请求、状态码、对象 ID 与 PASS/NOT_VERIFIED/HOLD/FAIL；支持 `--work-id/--revision-id` 绑定真实 `work_revision` typed ref（该类型是 `personal.typed_ref_registry` 当前唯一登记项）。
+- **结果：** 26 PASS / 4 NOT_VERIFIED / 3 HOLD / 0 FAIL。真实成立：登录与角色回读、匿名 401 基线、伪造 Owner 403、伪造 Revision 409、EXP 只读、Admin 三队列、Personal 收藏（含幂等重放）／专题集／札记／标签落库与读回、Studio Project 与研究任务落库。未成立：WATCH 0 件可消费（详情／节目单／相关 NOT_VERIFIED）、研究执行 HOLD、MoHen 问答 409。
+- **根因（决定性，只读 Vercel API 核验，仅键名）：** 生产缺"资格上下文／执行器／Gate 验证"配置且这些项仅存在于 preview——`MOHEN_G5_CONTEXTS`（preview 内也只含 `agent`）、`MOHEN_CLOUD_EXECUTION_ENABLED/EXECUTOR_*`、`MOHEN_D00_*`、`MOHEN_D01—D05_ISSUE_URL`、`MOHEN_GATE_REVIEW_*`、`MOHEN_INDEPENDENT_GATE_VERIFY_*`、`MOHEN_PRIVATE_WORKER_*`、`MOHEN_PRODUCER_*`。数据侧佐证：6 条 `published_pointers` 对应修订均无当前 `G5 PASS`；另有 5 个 studio 修订已具"当前独立 G5＋APPROVED"但无发布指针，属既有真实记录，本轮未发布。
+- **发现（未改代码，留 Owner 决定）：** ①`GET /api/auth/me` 匿名 200 `authenticated:false` 属设计，不是漏洞；②同一精确 Revision 重复收藏换新 idempotency key 返回 `409 VERSION_CONFLICT` 而非幂等回执，本轮按"已存在即去重"读回既有对象记录。
+- **R-01—R-13：** PASS 2 项（R-03／R-05）、部分 PASS 2 项（R-07 读／R-09 个人域）、HOLD 4 项（R-02／R-06／R-11／API-081）、NOT_VERIFIED 5 项（R-01／R-04／R-08／R-10／R-13）、NOT_RUN 1 项（R-12）；未执行不写 PASS。
+- **结论：** `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / OWNER_ACCEPTANCE_NOT_RUN`；STC-06 **未准出**。解除阻断须 Owner 明确授权新增生产环境变量（真实 Runtime／生产配置变更）。
+- **证据：** `tasks/results/MAB/STC06_ACCEPTANCE_JOURNEY_EVIDENCE_20261209T03511.json`；报告 `STC06_生产保障缺口整改与本地接续报告_20261209_V1.0.md` §12（并修正 §11.2 第 5 步此前"能看到真实已发布作品"的失实表述）。
