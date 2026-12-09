@@ -10,6 +10,15 @@ import {executionDigest} from './execution-authority.mjs';
 const SCHEMA='mohen.d01-resume-request.v1';
 const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const deny=status=>Response.json({ok:false,reason:'d01_issue_denied'},{status,headers:{'cache-control':'no-store'}});
+// The caller only ever sees an opaque denial, so the authority's own logs must
+// carry the cause. Only a whitelisted reason code is emitted (never the request,
+// a token, a digest or a database URL), and the classification never changes the
+// response the caller receives.
+const classify=error=>{
+ const message=typeof error?.message==='string'?error.message:'';
+ return /^[A-Z0-9_]{3,100}$/.test(message)?message:'D01_ISSUE_UNCLASSIFIED';
+};
+const denied=reason=>{try{console.error('[d01-issue] denied '+reason);}catch{}};
 // MUST match d01-resume-provider.mjs byte-for-byte: the canonical digest is
 // the signature payload, never a raw JSON.stringify (key order is unstable).
 const requestDigest=v=>executionDigest({run_id:v.run_id,from_stage:v.from_stage,scope:v.scope,project_id:v.project_id});
@@ -30,17 +39,19 @@ export function createD01IssueEndpoint({credential,attestorQuery,loadCandidate,l
   if(!valid(v)||!timingSafeEqual(Buffer.from(signature(credential,time,v)),Buffer.from(sig)))return deny(401);
   try{
    const candidate=await loadCandidate({run_id:v.run_id,project_id:v.project_id});
-   if(!candidate)return deny(403);
+   if(!candidate){denied('d01_candidate_unavailable');return deny(403);}
    const g0=await loadG0Request({run_id:v.run_id,candidate});
-   if(!g0)return deny(403);
+   if(!g0){denied('d01_g0_request_unavailable');return deny(403);}
    const resumeInput=await rebuildD01ResumeInput({query:attestorQuery,candidate,request:g0,registry,projectId:v.project_id});
    const pageMismatch=resumeInput.page&&resumeInput.page.page_number!==v.scope.page_number;
    const textMismatch=resumeInput.text&&resumeInput.originalId!==v.scope.original_id;
-   if(resumeInput.stage!=='D01'||resumeInput.originalId!==v.scope.original_id||pageMismatch||textMismatch)return deny(403);
+   if(resumeInput.stage!=='D01'||resumeInput.originalId!==v.scope.original_id||pageMismatch||textMismatch){
+    denied('d01_rebuilt_input_mismatch');return deny(403);
+   }
    const d01JobId=registry.jobs.find(j=>j.stage==='D01')?.job_id;
    const {token}=await authority.issue({run_id:v.run_id,stage:'D01',job_id:d01JobId,
     mode:'attended',input:resumeInput,d00_input_digest:g0.input_digest});
    return Response.json({resume_input:resumeInput,token},{headers:{'cache-control':'no-store'}});
-  }catch{return deny(503);}
+  }catch(error){denied(classify(error));return deny(503);}
  };
 }

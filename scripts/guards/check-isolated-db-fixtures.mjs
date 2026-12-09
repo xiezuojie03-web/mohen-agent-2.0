@@ -25,6 +25,14 @@ const LEGACY_SUPERSEDED = "pre-V2-baseline legacy migration, superseded by 20261
 // 不并入 k3 / mab-http 两条链。登记在此如实记账，避免"作者写了但无人应用"被静默忘记；
 // 需要它们在 HTTP 链生效时，应连同对应路由一起进链，而不是靠本登记绕过。
 const M5_STUDIO_AXIS_DB_ONLY = "M5 Studio 业务轴 DB 层迁移，由专门隔离脚本单独应用（不进 k3 / mab-http 链）";
+// STC-06 D01 生产 RLS 收口：两份迁移都改的是只有生产才存在的机器登录与
+// 一次性签发表（mohen_d01_attestor_login 由 tools/provision-d01-attestor.mjs
+// 单独开通，control.d01_resume_grant_journal 本身也在上面按 M5_STUDIO_AXIS_DB_ONLY
+// 记账）。两条隔离链是纯净 PostgreSQL，没有这些 login，create policy ... to
+// <role> 会直接报 undefined_object 把整条链打断，因此按生产专属登记豁免，
+// 而不是靠"链里跑不了就不管"静默漏掉。生产侧已按 supabase_migrations.schema_migrations
+// 记账并回读校验策略存在。
+const STC06_PRODUCTION_RLS_ONLY = "STC-06 D01 生产专属 RLS/GRANT 迁移：目标机器登录由 provision 工具在生产开通，隔离链（纯净 PG）无该 role，进链会中断整条链";
 // 仅 HTTP 链需要的 M5 Studio 业务轴迁移：正式链路由（/api/works 投稿等）读写
 // formal_revision_id / publication.works.project_id，合成 HTTP 库必须应用；
 // 但 k3 链是纯 DB 套件，不含 ST-05→ST-09 业务对象（publication.work_revisions 等），
@@ -84,6 +92,8 @@ const UNCHAINED = new Map([
     "20261122200000_g3_reviewer_changes_read.sql",
     "20261122210000_d04_resume_grant_journal.sql",
     "20261122230000_d05_resume_grant_journal.sql"].map(f => [f, M5_STUDIO_AXIS_DB_ONLY]),
+  ...["20261209120000_d01_attestor_run_scope_original_read.sql",
+    "20261209140000_d01_resume_journal_reissue_expired.sql"].map(f => [f, STC06_PRODUCTION_RLS_ONLY]),
 ]);
 
 const chains = chainFiles.map(file => ({ file, source: fs.readFileSync(path.join(root, file), "utf8") }));
