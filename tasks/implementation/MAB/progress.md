@@ -3686,3 +3686,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **仍然空的（如实）：** `/api/public/works` = `{"ok":true,"works":[]}`；`/api/explore/spatial` = `available:false`、五类计数全 0。修复的是「判定不再因日历过期而集体失效」与「授权缺口」，不等于内容已合格。
 - **下一步（不需再授权）：** 用当前唯一全链有效的 run `8b54dee9…`（六门 true 至内容变化为止）产出一部作品：作品修订 → 部署内 `ensureStudioWorkQualification` 走机器评审签 G5 → 投稿/裁决/发布 → 再签 watch 观看资格 → WATCH 与 EXP 出内容。签发全程在部署内完成（生产会话密钥为 Vercel 敏感值，执行方读不到，符合「签发凭证不进外部」）。
 - **边界：** 未自签或代签任何 Gate（本轮只登记签发授权、未产生任何 gate_audit）；未修改既有审计、资格、发布指针与作品内容；生产侧为一次迁移、一次授权登记、一次环境变量更新与一次部署。
+
+## 2026-12-10｜`MAB-STC06-EXPERIENCE-PUBLISH-01`｜体验发布层（test_mode）：让运营可放作品出来看，且与真实签发放行区分
+
+- **Owner 裁决：** 2026-12-10「开发阶段以功能实现、能体验为前提；管理界面要有运营负责人可操作的途径；签发要能区分测试；对外时再统一按真实运作」。据此不弱化真实 Gate，另加一层如实标注的「体验发布」。
+- **迁移 `20261210130000_publication_test_mode.sql`：** `publication.published_pointers` 增列 `test_mode boolean not null default false`（历史行默认 false，语义不变）+ 部分索引。体验发布指针**不构成独立 G5 资格、不构成专业结论**。
+- **代码：** `publication-watch-sql.mjs` 新增 `TEST_MODE_PUBLISHED_WORKS_SQL`（含 `.d.mts` 声明）；`publication.ts` 的 `listWatchEligible` 仅在 `MOHEN_ALLOW_TEST_PUBLICATIONS==='true'` 时追加 `test_mode` 作品并标注 `test_mode:true`，读取失败按严格真实运作处理（不降级）；新增 `POST /api/admin/publications/test-mode`（operator 角色 + `MOHEN_LIVE_OPERATION==='true'` 时一律 409 拒绝），只切标记、不做任何 Gate 签发。
+- **生产配置：** 新增 `MOHEN_ALLOW_TEST_PUBLICATIONS=true`（production）；已把 `01168ebf…` 的发布指针标记 `test_mode=true`。部署 `mohen-agent-2-0-n7j795423-napoles1`（别名 `mohen-agent-2-0.vercel.app`）。
+- **验证（生产实测）：** `GET /api/public/works` → `count=1`，含 `01168ebf…` 且标 `[体验发布]`；`GET /api/public/works/01168ebf…` → `200`、8362 B（5 段分镜＋旁白＋出处）；`/watch` → `200`。`npx tsc -p apps/web/tsconfig.json --noEmit` 无输出。
+- **新发现的真实缺口（未修）：** 作品底图 `GET /api/works/media/dd0ffa3b…` → **404**。`public.assets` 中该行 `status=verified`、`license=PD-old`，但 `original_id=b0a11000-…-002` 是种子 ID，**原件字节从未真正入桶**，故画面为空。这是下一步要修的具体问题（同 2026-12-09 记录的 `[SENSITIVE]` 占位导致字节未落桶同源）。
+- **边界：** 未自签或代签任何 Gate；未生成任何 gate_audit／qualification_current 行；未改动既有审计与真实发布指针；真实发布仍必须过当前有效 G5（体验层与真实层不互相冒充）。对外运作方式：清除 `test_mode` 或关闭 `MOHEN_ALLOW_TEST_PUBLICATIONS` 即回到严格真实运作。
