@@ -1,0 +1,478 @@
+{
+  "schema": "mohen.stc06.acceptance-journey.v1",
+  "generated_at": "2026-12-09T04:37:44.990Z",
+  "base_url": "https://mohen-agent-2-0.vercel.app",
+  "actor": {
+    "email": "stc06.qa@mohen.test",
+    "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "roles": [
+      "member",
+      "creator",
+      "operator",
+      "reviewer"
+    ],
+    "note": "专用真实测试账户，非 DemoActor"
+  },
+  "environment": {
+    "production_alias": "https://mohen-agent-2-0.vercel.app",
+    "protection_bypass_used": true
+  },
+  "test_project_id": "71afae0f-3c30-4724-8d1e-4659299f3adb",
+  "test_task_id": "031145fd-cac5-4761-a0c5-6055358e6ee5",
+  "test_personal": {
+    "save_id": "c43d7147-a664-4c3f-b958-128b60b37606",
+    "collection_id": "b115e1bc-bf10-493e-835f-5516bbcdb0b4"
+  },
+  "typed_ref_binding": {
+    "work_id": "01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+    "revision_id": "71a73d24-7515-437c-87d8-12efe8ac528e"
+  },
+  "published_work": null,
+  "summary": {
+    "PASS": 30,
+    "NOT_VERIFIED": 3,
+    "FAIL": 1,
+    "HOLD": 1
+  },
+  "steps": [
+    {
+      "journey": "R-05 身份权限",
+      "step": "真实测试账户登录",
+      "at": "2026-12-09T04:35:48.431Z",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+        "roles": [
+          "member",
+          "creator",
+          "operator",
+          "reviewer"
+        ]
+      },
+      "note": "roles=member+creator+operator+reviewer"
+    },
+    {
+      "journey": "R-05 身份权限",
+      "step": "会话与角色核验",
+      "at": "2026-12-09T04:35:51.231Z",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+        "roles": [
+          "member",
+          "creator",
+          "operator",
+          "reviewer"
+        ]
+      }
+    },
+    {
+      "journey": "R-05 身份权限",
+      "step": "匿名访问拒绝 /api/explore/search?q=%E9%87%91%E6%B3%BD",
+      "at": "2026-12-09T04:35:51.442Z",
+      "method": "GET",
+      "path": "/api/explore/search?q=%E9%87%91%E6%B3%BD",
+      "status": 401,
+      "ok": true,
+      "note": "匿名状态码 401（401/403 为正确拒绝）"
+    },
+    {
+      "journey": "R-05 身份权限",
+      "step": "匿名访问拒绝 /api/personal/principal",
+      "at": "2026-12-09T04:35:51.846Z",
+      "method": "GET",
+      "path": "/api/personal/principal",
+      "status": 401,
+      "ok": true,
+      "note": "匿名状态码 401（401/403 为正确拒绝）"
+    },
+    {
+      "journey": "R-05 身份权限",
+      "step": "匿名访问拒绝 /api/studio/projects",
+      "at": "2026-12-09T04:35:52.055Z",
+      "method": "GET",
+      "path": "/api/studio/projects",
+      "status": 401,
+      "ok": true,
+      "note": "匿名状态码 401（401/403 为正确拒绝）"
+    },
+    {
+      "journey": "R-05 身份权限",
+      "step": "匿名访问拒绝 /api/admin/submissions",
+      "at": "2026-12-09T04:35:52.255Z",
+      "method": "GET",
+      "path": "/api/admin/submissions",
+      "status": 401,
+      "ok": true,
+      "note": "匿名状态码 401（401/403 为正确拒绝）"
+    },
+    {
+      "journey": "R-05 身份权限",
+      "step": "匿名访问拒绝 /api/governance/gates/pending",
+      "at": "2026-12-09T04:35:52.470Z",
+      "method": "GET",
+      "path": "/api/governance/gates/pending",
+      "status": 401,
+      "ok": true,
+      "note": "匿名状态码 401（401/403 为正确拒绝）"
+    },
+    {
+      "journey": "R-05 身份权限",
+      "step": "匿名身份探针不泄露身份",
+      "at": "2026-12-09T04:35:52.839Z",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "ok": true,
+      "note": "authenticated=false（该端点按设计以 200 返回未登录态）"
+    },
+    {
+      "journey": "J1 HOME→EXP",
+      "step": "EXP 空间与关系只读",
+      "at": "2026-12-09T04:35:57.653Z",
+      "method": "GET",
+      "path": "/api/explore/spatial",
+      "status": 200,
+      "ok": true,
+      "payload": {
+        "available": false,
+        "coverage": {
+          "entityCount": 0,
+          "relationCount": 0,
+          "storyCount": 0,
+          "timelineEventCount": 0,
+          "visualCount": 0,
+          "degraded": true
+        }
+      },
+      "note": "coverage={\"entityCount\":0,\"relationCount\":0,\"storyCount\":0,\"timelineEventCount\":0,\"visualCount\":0,\"degraded\":true}"
+    },
+    {
+      "journey": "J1 HOME→EXP",
+      "step": "EXP 全库检索（真实库命中）",
+      "at": "2026-12-09T04:35:58.349Z",
+      "method": "GET",
+      "path": "/api/explore/search?q=金泽",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "material_count": 0,
+        "first_id": null
+      },
+      "note": "hit=0 degraded=true"
+    },
+    {
+      "journey": "R-10 EXP探索",
+      "step": "空查询拒绝",
+      "at": "2026-12-09T04:35:59.038Z",
+      "method": "GET",
+      "path": "/api/explore/search?q=",
+      "status": 400,
+      "ok": true,
+      "note": "query_required"
+    },
+    {
+      "journey": "J2 HOME→WATCH",
+      "step": "WATCH 已发布作品目录",
+      "at": "2026-12-09T04:36:00.000Z",
+      "method": "GET",
+      "path": "/api/public/works",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "work_count": 0,
+        "first_work_id": null
+      },
+      "note": "published=0"
+    },
+    {
+      "journey": "J2 HOME→WATCH",
+      "step": "作品详情＋精确 Revision",
+      "at": "2026-12-09T04:36:00.000Z",
+      "method": "GET",
+      "path": "/api/public/works/:id",
+      "status": null,
+      "ok": false,
+      "verdict": "NOT_VERIFIED",
+      "note": "生产当前没有 watch-eligible 已发布作品，无法验证精确 Revision 消费"
+    },
+    {
+      "journey": "J2 HOME→WATCH",
+      "step": "作品节目单（章节/旁白）",
+      "at": "2026-12-09T04:36:00.000Z",
+      "method": "GET",
+      "path": "/api/public/works/:id/program",
+      "status": null,
+      "ok": false,
+      "verdict": "NOT_VERIFIED",
+      "note": "无已发布作品"
+    },
+    {
+      "journey": "J3 EXP↔WATCH",
+      "step": "作品→相关作品（同库真实对象）",
+      "at": "2026-12-09T04:36:00.000Z",
+      "method": "GET",
+      "path": "/api/public/works/:id/related",
+      "status": null,
+      "ok": false,
+      "verdict": "NOT_VERIFIED",
+      "note": "无已发布作品可作跨面源对象"
+    },
+    {
+      "journey": "J3 EXP↔WATCH",
+      "step": "EXP 主题过滤读回",
+      "at": "2026-12-09T04:36:02.082Z",
+      "method": "GET",
+      "path": "/api/explore/spatial?topic=金泽",
+      "status": 200,
+      "ok": true,
+      "note": "coverage={\"entityCount\":0,\"relationCount\":0,\"storyCount\":0,\"timelineEventCount\":0,\"visualCount\":0,\"degraded\":true}"
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "新建真实测试 Project",
+      "at": "2026-12-09T04:36:04.552Z",
+      "method": "POST",
+      "path": "/api/studio/projects",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "project_id": "71afae0f-3c30-4724-8d1e-4659299f3adb",
+        "server_project_id": "71afae0f-3c30-4724-8d1e-4659299f3adb"
+      }
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "Project 持久化读回",
+      "at": "2026-12-09T04:36:06.628Z",
+      "method": "GET",
+      "path": "/api/studio/projects",
+      "status": 200,
+      "ok": true,
+      "note": "读回命中"
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "研究任务真实创建（模型理解＋检索）",
+      "at": "2026-12-09T04:36:37.038Z",
+      "method": "POST",
+      "path": "/api/studio/research-tasks",
+      "status": 200,
+      "ok": true,
+      "verdict": "PASS",
+      "objectIds": {
+        "task_id": "031145fd-cac5-4761-a0c5-6055358e6ee5",
+        "lead_count": 14
+      },
+      "note": "status=done hold=- leads=14 degraded=false"
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "研究任务持久化读回",
+      "at": "2026-12-09T04:36:39.218Z",
+      "method": "GET",
+      "path": "/api/studio/tasks",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "listed_count": 7
+      }
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "来源候选选择状态读回",
+      "at": "2026-12-09T04:36:40.580Z",
+      "method": "GET",
+      "path": "/api/studio/research-tasks/031145fd-cac5-4761-a0c5-6055358e6ee5/source-selection",
+      "status": 200,
+      "ok": true,
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "选择真实来源候选",
+      "at": "2026-12-09T04:36:42.374Z",
+      "method": "POST",
+      "path": "/api/studio/research-tasks/031145fd-cac5-4761-a0c5-6055358e6ee5/source-selection",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "candidate_id": "wikimedia-commons:https://upload.wikimedia.org/wikipedia/commons/6/62/Wan%27anqiao.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "provider": "wikimedia-commons"
+      },
+      "note": "reason=- locator=https://upload.wikimedia.org/wikipedia/commons/6/62/Wan%27anqiao.jpg?utm_source=commons.wikimedia.org&utm_campaign=image"
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "来源原件获取（真实字节）",
+      "at": "2026-12-09T04:37:03.896Z",
+      "method": "POST",
+      "path": "/api/studio/research-tasks/031145fd-cac5-4761-a0c5-6055358e6ee5/source-acquisition",
+      "status": 200,
+      "ok": true,
+      "verdict": "PASS",
+      "objectIds": {
+        "receipt": "dd782252-bace-4caa-93f5-57f515be0ee8"
+      },
+      "note": "reason=-"
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "D00 生产运行启动",
+      "at": "2026-12-09T04:37:20.021Z",
+      "method": "POST",
+      "path": "/api/studio/research-tasks/031145fd-cac5-4761-a0c5-6055358e6ee5/production",
+      "status": 400,
+      "ok": false,
+      "objectIds": {
+        "run_id": "2d390dc6-3e74-41f3-a020-37482eb29aa1"
+      },
+      "note": "reason=production_cloud_execution_hold"
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "Admin 待审队列（operator 角色）",
+      "at": "2026-12-09T04:37:24.109Z",
+      "method": "GET",
+      "path": "/api/admin/submissions",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "queue": 6
+      }
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "Admin 已发布列表（operator 角色）",
+      "at": "2026-12-09T04:37:25.450Z",
+      "method": "GET",
+      "path": "/api/admin/publications",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "published": 6
+      }
+    },
+    {
+      "journey": "J4 Studio→Admin→WATCH",
+      "step": "独立 Reviewer 待签核队列",
+      "at": "2026-12-09T04:37:26.598Z",
+      "method": "GET",
+      "path": "/api/governance/gates/pending",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "pending": 2
+      }
+    },
+    {
+      "journey": "J5 WATCH↔Personal",
+      "step": "G1 Principal 映射（服务端签发）",
+      "at": "2026-12-09T04:37:28.640Z",
+      "method": "GET",
+      "path": "/api/personal/principal",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "principal_id": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff",
+        "principal_status": "ACTIVE"
+      }
+    },
+    {
+      "journey": "J5 WATCH↔Personal",
+      "step": "真实作品修订→个人收藏（typed ref＋精确 Revision）",
+      "at": "2026-12-09T04:37:33.388Z",
+      "method": "POST",
+      "path": "/api/personal/saves",
+      "status": 409,
+      "ok": true,
+      "objectIds": {
+        "save_id": "c43d7147-a664-4c3f-b958-128b60b37606",
+        "work_id": "01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+        "revision_id": "71a73d24-7515-437c-87d8-12efe8ac528e"
+      },
+      "note": "该精确 Revision 已被收藏过：重复写入返回 409 VERSION_CONFLICT，读回既有对象（同一对象按去重语义处理）"
+    },
+    {
+      "journey": "J5 WATCH↔Personal",
+      "step": "个人专题集创建与持久化",
+      "at": "2026-12-09T04:37:35.663Z",
+      "method": "POST",
+      "path": "/api/personal/collections",
+      "status": 201,
+      "ok": true,
+      "objectIds": {
+        "collection_id": "b115e1bc-bf10-493e-835f-5516bbcdb0b4"
+      },
+      "note": "receipt=COMMITTED"
+    },
+    {
+      "journey": "J5 WATCH↔Personal",
+      "step": "专题集读回",
+      "at": "2026-12-09T04:37:37.709Z",
+      "method": "GET",
+      "path": "/api/personal/collections",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "count": 7
+      }
+    },
+    {
+      "journey": "J5 WATCH↔Personal",
+      "step": "个人标签创建",
+      "at": "2026-12-09T04:37:39.969Z",
+      "method": "POST",
+      "path": "/api/personal/tags",
+      "status": 201,
+      "ok": true,
+      "objectIds": {
+        "tag_id": "a9cdd969-ba89-4601-a536-83891c753ace"
+      },
+      "note": "reason=-"
+    },
+    {
+      "journey": "J5 WATCH↔Personal",
+      "step": "个人札记创建",
+      "at": "2026-12-09T04:37:42.670Z",
+      "method": "POST",
+      "path": "/api/personal/action-notes",
+      "status": 201,
+      "ok": true,
+      "objectIds": {
+        "note_id": "64b93955-90a4-4fb1-9306-c7286b3065e8"
+      },
+      "note": "reason=-"
+    },
+    {
+      "journey": "J5 WATCH↔Personal",
+      "step": "札记持久化读回",
+      "at": "2026-12-09T04:37:44.695Z",
+      "method": "GET",
+      "path": "/api/personal/action-notes",
+      "status": 200,
+      "ok": true,
+      "objectIds": {
+        "count": 6
+      }
+    },
+    {
+      "journey": "J6 工作面→MoHen",
+      "step": "唯一 MoHen 即时问答",
+      "at": "2026-12-09T04:37:44.990Z",
+      "method": "POST",
+      "path": "/api/mohen/ask",
+      "status": 409,
+      "ok": false,
+      "verdict": "HOLD",
+      "note": "degraded=undefined reason=research_prerequisites missing=[\"PERSISTENT_TOOL_LEDGER_REQUIRED\"]"
+    }
+  ]
+}

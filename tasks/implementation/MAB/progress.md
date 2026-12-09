@@ -3589,3 +3589,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **剩余阻断（非配置可解）：** `MOHEN_CLOUD_EXECUTOR_URL`／`_CREDENTIAL`／`_PROTECTION_BYPASS`、`MOHEN_D00_CREATOR_TASK_ID`、`MOHEN_D04_ISSUE_URL`、`MOHEN_PRIVATE_WORKER_DATABASE_URL`、`MOHEN_PRODUCER_DATABASE_URL` 在 preview 即为空 → 无执行器即无形式化材料→无 WorkRevision→无 G5→无可发布→WATCH 空。G5 属独立治理签发，本轮未自签、未对既有 5 个"已批准未发布"studio 修订补发或发布。
 - **未修改：** 生产 DB/Schema/Migration、RLS/GRANT、Storage、Runtime 代码、应用代码均未改；既有真实业务记录未动。
 - **结论：** STC-06 仍 `IMPLEMENTATION_IN_PROGRESS / INTEGRATION_ACCEPTANCE_NOT_READY / OWNER_ACCEPTANCE_NOT_RUN`，未准出。报告 §13。
+
+## 2026-12-09｜`MAB-STC06-PROD-EXECUTOR-01`｜生产云执行器接通、研究解锁与 D00 授权的真实边界
+
+- **起始 HEAD：** `42e6bccb` → 本批 `e0619d20`（含应用修正与验收脚本修正）。触发口令：Owner 2026-12-09「好的，执行吧」。
+- **只读核验（判定自托管执行器可行）：** `next.config.mjs` 的 `outputFileTracingIncludes` 使 `/api/internal/production-execute` 在任意部署（含 production）都携带 `pipelines/data-production/**` 与 `cloud-runner-dependencies/*.cjs`；生产库存在 `mohen_m5_producer_login`／`mohen_m5_worker_login`，以 `.secrets` 口令经 pooler（`sslmode=verify-full`）只读核验身份约束全部满足（Producer 非 super/bypassrls/createrole、仅 `mohen_producer` 成员；Worker 具备 `mohen_private_worker` 的 MEMBER+SET、`mohen_app_runtime` 成员、无 super/bypassrls）。
+- **生产配置（可回滚）：** 新增 `MOHEN_PRODUCER_DATABASE_URL`、`MOHEN_PRIVATE_WORKER_DATABASE_URL`（pooler、无内嵌口令）、`MOHEN_CLOUD_EXECUTOR_URL`（自身 production 内部端点）、`MOHEN_CLOUD_EXECUTOR_CREDENTIAL`（新生成，仅存 `.secrets/cloud-executor-credential.txt`）；把本人先前新增的 `MOHEN_G5_CONTEXTS` 的 `agent.scope` 去掉钉死的 `project_id`（`retrieve-formal.ts` L35—L37 会硬拒其他 Project；改后仍由 `studio.search_qualified_project_layers` + `control.qualification_allows` 逐项目核对，不扩大读取）。
+- **生效部署：** `mohen-agent-2-0-kug2ywf31-napoles1.vercel.app`（production，READY，别名 `mohen-agent-2-0.vercel.app`）；前序同配置部署 `mohen-agent-2-0-pipcsyuf7-napoles1.vercel.app`。
+- **配置验证：** `/api/admin/metrics` 的 `execution_readiness`：`producer`／`private_worker` 转 `CONFIGURED`（`credential_separation` 显示 `INVALID` 仅因该视图读完整 `process.env`，执行路由会先剥离 `EXECUTION_FORBIDDEN` 再断言）；`POST /api/internal/production-execute` 无签名 → `401 dispatch_auth_required`。
+- **应用缺陷修正：** `apps/web/lib/mohen-agent/retrieve-commons.ts` 只把 `upload.wikimedia.org` 上的 JPEG 原图作为候选（此前会给出 `.djvu` 扫描件，选择后必然 `COMMONS_LOCATOR_UNSUPPORTED`）；`scripts/stc06-acceptance-journey.mjs` 改为优先选择获取适配器真正支持的候选并记录 provider/定位符。
+- **复跑：** 30 PASS／3 NOT_VERIFIED／1 FAIL／1 HOLD（证据 `tasks/results/MAB/STC06_ACCEPTANCE_JOURNEY_EVIDENCE_20261209T04354.json`）。研究 `status=done leads=14 degraded=false`；选中 `Wan'anqiao.jpg`；原件获取 PASS（真实字节）。
+- **D00 真实终态：** 运行 `2d390dc6-3e74-41f3-a020-37482eb29aa1` → `HOLD/D00`、`cloud_dispatch.claimed_at` 已写（claim 成功）、`CLOUD_EXECUTOR_PROCESS_FAILED`，脱敏 stderr `EXECUTION_DYNAMIC_TOKEN_REJECTED:403`。
+- **根因：** 阶段令牌由独立部署 `https://mohen-d00-authority.vercel.app` 签发，**不在本方可访问的 Vercel 团队**（`GET /v9/projects` 仅本应用；`vercel-account-token.txt` 已 `invalidToken`）；`/api/readiness` = `503 {journal:"ready",gateReader:"identity_rejected"}`；`/api/token` 对真实运行体返回 `403 D00_EXECUTION_AUTHORITY_DENIED`（授权器仅对唯一预置批准绑定签发）。
+- **边界：** 未自签执行授权、未自建替代授权服务、未代签 G5、未改既有真实业务记录；生产仅改 Vercel 环境变量与一次部署。
+- **结论：** STC-06 仍 `IMPLEMENTATION_IN_PROGRESS / INTEGRATION_ACCEPTANCE_NOT_READY / OWNER_ACCEPTANCE_NOT_RUN`；报告 §14 记录 Owner 需配合的两项（`mohen-d00-authority` 访问权或代改、及其 gate reader 身份修复）。
+
