@@ -22,6 +22,19 @@ function stripHtml(s: string): string {
     .trim();
 }
 
+// 获取适配器只接受 upload.wikimedia.org 上的 JPEG 原图；DjVu/PDF 扫描件与 thumb
+// 路径都取不回真实字节，不能作为候选原件。
+function refetchableJpeg(value?: string): boolean {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    return url.origin === "https://upload.wikimedia.org" &&
+      /^\/wikipedia\/commons\/[a-f0-9]\/[a-f0-9]{2}\/.+\.jpe?g$/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
 async function getJson(url: string): Promise<{ status: number; parsed: unknown }> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20000);
@@ -104,6 +117,8 @@ export async function searchCommonsMaterials(
     for (const p of Object.values(pages)) {
       const info = p.imageinfo?.[0];
       if (!info) continue;
+      // 线索必须携带可复取的原图地址，否则候选在取原件时必然失败。
+      if (!refetchableJpeg(info.url)) continue;
       const key = p.title ?? info.descriptionurl ?? info.url ?? "";
       if (!key || seen.has(key)) continue;
       seen.add(key);

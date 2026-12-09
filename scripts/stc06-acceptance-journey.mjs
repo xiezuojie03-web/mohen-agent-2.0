@@ -245,7 +245,21 @@ async function main() {
       ok: selOk, verdict: selOk ? "PASS" : "HOLD",
       note: selOk ? "" : `上游研究任务处于 hold，候选未产生：reason=${sel.json?.reason ?? "-"}`,
     });
-    const candidate = leads?.[0]?.id ?? null;
+    // 只能选择获取适配器真正支持的候选：Commons 仅接受 upload.wikimedia.org 上的
+    // JPEG 原图，上海图书馆仅接受可解析的地名志记录；其余候选会在取原件时失败关闭。
+    const refetchable = lead => {
+      const c = lead?.acquisition_candidate ?? {};
+      if (c.provider === "wikimedia-commons") {
+        try {
+          const u = new URL(String(c.locator ?? ""));
+          return u.origin === "https://upload.wikimedia.org" &&
+            /^\/wikipedia\/commons\/[a-f0-9]\/[a-f0-9]{2}\/.+\.jpe?g$/i.test(u.pathname);
+        } catch { return false; }
+      }
+      return c.provider === "shanghai-library";
+    };
+    const chosen = (leads ?? []).find(refetchable) ?? leads?.[0] ?? null;
+    const candidate = chosen?.id ?? null;
     if (candidate) {
       const selected = await call("POST", `/api/studio/research-tasks/${taskId}/source-selection`, {
         body: { candidate_id: candidate },
@@ -253,7 +267,8 @@ async function main() {
       record("J4 Studio→Admin→WATCH", "选择真实来源候选", {
         method: "POST", path: `/api/studio/research-tasks/${taskId}/source-selection`, status: selected.status,
         ok: selected.status === 200 && selected.json?.ok === true,
-        objectIds: { candidate_id: candidate }, note: `reason=${selected.json?.reason ?? "-"}`,
+        objectIds: { candidate_id: candidate, provider: chosen?.acquisition_candidate?.provider ?? null },
+        note: `reason=${selected.json?.reason ?? "-"} locator=${String(chosen?.acquisition_candidate?.locator ?? "").slice(0, 120)}`,
       });
       const acquisition = await call("POST", `/api/studio/research-tasks/${taskId}/source-acquisition`, { body: {} , timeoutMs: 120000});
       const acquisitionOk = acquisition.status === 200 && acquisition.json?.ok === true;
