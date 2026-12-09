@@ -3533,3 +3533,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **本地验证：** `node scripts/backup-restore-drill.mjs` → PASS；还原库已清理（本机无 `mohen_restore_drill_*` 残留）。
 - **未修改：** 应用代码（除新增演练脚本与 `package.json` 一条 script）、生产 DB/Schema/Migration/RLS/GRANT、Storage、Runtime、Provider、Vercel 配置与部署均未改动；未推送、未部署。
 - **报告：** `tasks/results/MAB/STC06_生产保障缺口整改与本地接续报告_20261209_V1.0.md` §8；证据 JSON `tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261209.json`。
+
+## 2026-12-09｜`MAB-STC06-CARRIER-AND-PROD-DEPLOY-01`｜C02 影像PDF 载体验证、生产部署与 Owner 配合事项
+
+- **起始 HEAD：** `37265d51`（`origin/main` 一致；CI run `48214424807` SUCCESS）。
+- **结论更正（结论级）：** 上一批"影像PDF 实现侧没有这条路"只成立于 Web 采集入口与 D01 私有链，不能外推。L0 落地层已有真实影像PDF 路径：`tools/land-shl-original.mjs` 对发布方**单页 PDF** 的 `/Filter /DCTDecode` 流按 `/Length` 字节直通取出 JPEG（`reencoded=false`、记录 `container_media_type=application/pdf` 与 `container_sha256`），以 `image/jpeg` 落私有原件并登记 L0。当前模型是**一页=一原件**，PDF 只是承运容器。
+- **代码加固：** 抽取器抽出为 `tools/lib/shl-page-pdf.mjs`（无 DB/网络副作用）；新增三条拒绝条件——间接 `/Length`（`N 0 R`）、结尾缺 JPEG EOI（`FFD9`）、整册容器候选 > 16（`SHL_PAGE_MULTI_PAGE_CONTAINER`）；同时接受 `/Filter` 与 `/DCTDecode` 之间带空白的真实写法。`tools/land-shl-original.mjs` 改为引用该模块。
+- **测试：** 新增 `tests/unit/shl-page-pdf-carrier.test.mjs`，7/7 PASS（直通字节一致、CRLF、多候选取最大、无 DCT 拒绝、间接 Length 拒绝、长度/魔数不符拒绝、整册容器拒绝）。
+- **真实数据抽检（只读离线）：** 本机 `D:\MoHen\data\raw\historical-spatial` 101 个真实 PDF → 96 个取出以 `FFD8FF…FFD9` 结尾的 JPEG；5 个如实拒绝（2 纯文字层无 DCT、2 整册容器候选 596/475、1 个超出 Node 单字符串上限），未为成功率放宽任何拒绝条件。
+- **生产部署（Owner 2026-12-09 授权）：** `POST /v13/deployments` 以 `gitSource sha=37265d51` 建 production 部署 `dpl_Rgd28poskdXp9MHBvtZWdRpuXLDq` → READY；别名 `mohen-agent-2-0.vercel.app`。只读读回：`/`=200（标题正确）、`/explore`=200、`/studio`/`/studio/desk`/`/personal`=307（跳登录）、`/watch`=200、`/admin`=200、`/login`=200。部署前生产为 `3015701b`（不含本批 Personal 鉴权修复与 EXP 接线）；本批 `supabase/migrations` 无变更。
+- **未完成（准确原因）：** Storage `mohen-private-originals` 对象字节备份仍 `NOT_VERIFIED`——Vercel 环境变量 `MOHEN_PRIVATE_STORAGE_SERVICE_KEY` 为 `sensitive`（写后不可读），API 无法解密，故只能从生产库只读确认对象清单与 sha256、无法取字节核对；PITR/托管备份保留窗口同样缺 Management API 凭据。已把两项写为 Owner 一次性操作（`sbp_` 令牌写入 `.secrets/supabase-access-token.txt`）。
+- **未修改：** 生产 DB/Schema/Migration、RLS/GRANT、Storage 权限、Runtime、Provider 均未改动。
+- **报告：** `tasks/results/MAB/STC06_生产保障缺口整改与本地接续报告_20261209_V1.0.md` §9、§10。

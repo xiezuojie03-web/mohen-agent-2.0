@@ -16,41 +16,13 @@ import { getNodePgPool, queryRows, run } from "../packages/data-access/src/index
 import { createLocalPrivateOriginalStorage, originalHash, MAX_ORIGINAL_BYTES } from "../packages/data-access/src/private-original-storage.mjs";
 import { createPrivateOriginalRepository } from "../packages/data-access/src/private-original-repository.mjs";
 import { createPrivateSourceRegistrationRepository } from "../packages/data-access/src/private-source-registration-repository.mjs";
+import { extractDctJpeg } from "./lib/shl-page-pdf.mjs";
 
 const PROVIDER = "shanghai-library";
 const arg = (name, fallback = null) => {
   const i = process.argv.indexOf(`--${name}`);
   return i >= 0 ? process.argv[i + 1] : fallback;
 };
-
-// 从单页 PDF 取出内嵌 DCTDecode 影像流（字节直通）。
-function extractDctJpeg(buf) {
-  const latin = Buffer.from(buf).toString("latin1");
-  const found = [];
-  let at = latin.indexOf("/Filter/DCTDecode");
-  while (at >= 0) {
-    // 字典范围：向前找最近的 "N 0 obj"，向后找字典结束的 ">>stream"。
-    const objStart = latin.lastIndexOf(" obj", at) >= 0 ? latin.lastIndexOf(" obj", at) : 0;
-    const streamAt = latin.indexOf("stream", at);
-    // `/Length` 可能出现在 `/Filter/DCTDecode` 之后，必须在整段字典里找。
-    const lengthMatch = streamAt > 0 ? /\/Length\s+(\d+)(?!\s+0\s+R)/.exec(latin.slice(objStart, streamAt)) : null;
-    if (lengthMatch) {
-      let dataStart = streamAt + 6;
-      if (latin[dataStart] === "\r" && latin[dataStart + 1] === "\n") dataStart += 2;
-      else if (latin[dataStart] === "\n") dataStart += 1;
-      const length = Number(lengthMatch[1]);
-      const data = buf.subarray(dataStart, dataStart + length);
-      if (data.length === length && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff) {
-        found.push({ offset: dataStart, bytes: data });
-      }
-    }
-    at = latin.indexOf("/Filter/DCTDecode", at + 1);
-  }
-  if (found.length === 0) throw new Error("SHL_PAGE_NO_DCT_IMAGE");
-  // 单页 PDF 只允许一个可用的整页 DCT 影像；多个候选取最大者并显式报告。
-  found.sort((a, b) => b.bytes.length - a.bytes.length);
-  return { jpeg: found[0].bytes, candidates: found.length, offset: found[0].offset };
-}
 
 function makeToken(uid, secret) {
   const payload = Buffer.from(JSON.stringify({ uid, r: ["reviewer"], exp: Date.now() + 30000 })).toString("base64url");
