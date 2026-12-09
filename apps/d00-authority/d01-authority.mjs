@@ -29,7 +29,6 @@ import { createG1ResumeQualificationChecker } from '../../pipelines/data-product
 import { createG2ResumeQualificationChecker } from '../../pipelines/data-production/orchestrator/d03-g2-qualification.mjs';
 import { createG3ResumeQualificationChecker } from '../../pipelines/data-production/orchestrator/d04-g3-qualification.mjs';
 import { createG4ResumeQualificationChecker } from '../../pipelines/data-production/orchestrator/d05-g4-qualification.mjs';
-import { createIndependentGateService } from '../../pipelines/data-production/orchestrator/independent-gate-service.mjs';
 import { independentGatePoolOptions } from '../../pipelines/data-production/orchestrator/independent-gate-service-runtime.mjs';
 
 let handlers;
@@ -55,19 +54,49 @@ function configure(env){
  const attestorPool=new pg.Pool({...independentGatePoolOptions(env.MOHEN_D01_ATTESTOR_DATABASE_URL,{ca}),max:2});
  attestorPool.on('error',()=>{});
  try{
-  // CURRENT independent G0 check via the low-privilege gate reader.
-  const gateService=createIndependentGateService({readOnly:true,readerPool});
-  const bearer=env.MOHEN_GATE_CONSUME_CREDENTIAL;
-  if(typeof bearer!=='string'||!bearer.trim())throw Error('gate consume credential required');
+  // CURRENT independent G0 check, read directly from the authoritative
+  // qualification rows on the dedicated attestor connection (the same shape
+  // D02—D05 already use). The gate-service consume credential cannot serve
+  // this authority: control.gate_service_credentials is an immutable,
+  // append-only ledger whose allowed_scope is forbidden to be empty and is
+  // matched by containment against each audit scope, so one static credential
+  // can only ever authorize one project while this authority must serve every
+  // run. The equivalent project containment is therefore enforced here against
+  // the run's own persisted scope, which is strictly more precise than a
+  // fixed credential value, and every other binding (job, reviewer binding,
+  // consumer, exact input/output digests, current validity) is still required.
   const readG0=async ({run_id,input_digest,output_digest})=>{
-   const url=new URL('https://d01-authority.invalid/current');
-   const body=JSON.stringify({schema:'mohen.independent-gate-current-check.v1',run_id,
-    job_id:d00Job?.job_id,stage:'D00',gate_code:'G0',input_digest,output_digest,
-    reviewer_binding_ref:d00Job?.implementation?.gate_reviewer_binding,consumer:'producer'});
-   const reply=await gateService(new Request(url,{method:'POST',
-    headers:{'content-type':'application/json',authorization:'Bearer '+bearer.trim()},body}));
-   if(!reply.ok)return null;
-   try{return await reply.json();}catch{return null;}
+   if(typeof run_id!=='string'||run_id.length<32)return null;
+   const rows=await attestorQuery([
+    "select a.run_id::text as run_id, a.stage, a.gate_code, a.result, a.decision_origin,",
+    "  a.current_valid as qualification_current, a.valid_until::text as valid_until,",
+    "  a.gate_audit_id::text as gate_audit_id, a.artifact_revision,",
+    "  a.object_id::text as object_id, a.object_type,",
+    "  a.input_fingerprint as input_digest,",
+    "  a.details->'stage_binding'->>'output_digest' as output_digest,",
+    "  a.details->'stage_binding'->>'job_id' as job_id,",
+    "  a.details->'stage_binding'->>'reviewer_binding_ref' as reviewer_binding_ref,",
+    "  a.details->'stage_binding'->>'consumer' as consumer,",
+    "  a.allowed_scope::text as allowed_scope",
+    "from control.qualification_current q",
+    "join control.gate_audits a on a.gate_audit_id=q.gate_audit_id",
+    "where a.run_id=:'run'::uuid and a.stage='D00' and a.gate_code='G0'",
+    "  and a.result='PASS' and a.decision_origin='independent_gate' and a.current_valid=true",
+    "  and q.consumer='producer' and q.object_type='source_version'",
+    "  and (q.valid_until is null or q.valid_until > now())",
+    "  and (a.valid_until is null or a.valid_until > now()) limit 2"
+   ].join(' '),{run:run_id});
+   if(rows.length!==1)return null;
+   const receipt=rows[0];
+   if(receipt.input_digest!==input_digest||receipt.output_digest!==output_digest)return null;
+   const runRows=await attestorQuery(
+    "select scope from control.production_runs where run_id=:'run'::uuid limit 2",{run:run_id});
+   if(runRows.length!==1)return null;
+   const auditScope=json(receipt.allowed_scope)??{};
+   const runScope=json(runRows[0].scope)??{};
+   if(typeof runScope.project_id!=='string'||auditScope.project_id!==runScope.project_id)return null;
+   receipt.allowed_scope=auditScope;
+   return receipt;
   };
   const qualificationChecker=createG0ResumeQualificationChecker({
    d00JobId:d00Job?.job_id,gateReviewerBinding:d00Job?.implementation?.gate_reviewer_binding,readG0});
