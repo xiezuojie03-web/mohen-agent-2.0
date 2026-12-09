@@ -15,7 +15,8 @@ export const ADMIN_WORKSPACES: AdminWorkspace[] = [
   { key: "knowledge", label: "知识资产治理", legacy: ["知识资产"], kind: "live" },
   { key: "users", label: "用户与权限治理", legacy: ["用户管理", "权限与撤权"], kind: "partial" },
   { key: "quality", label: "质控与治理规则", legacy: [], kind: "hold", holdId: "H-13" },
-  { key: "records", label: "治理记录", legacy: [], kind: "hold", holdId: "H-13" },
+  // 签核记录已直读签发真源（control.gate_audits，含机器签发）；统一质检/迁移事件索引仍属 H-13，故为 partial。
+  { key: "records", label: "治理记录", legacy: [], kind: "partial", holdId: "H-13" },
   { key: "platform", label: "平台运行", legacy: ["数据统计", "系统设置"], kind: "live" },
 ];
 

@@ -6,6 +6,7 @@ import type { DecidedWork, SubmittedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import KnowledgeAssetInspector from "./KnowledgeAssetInspector";
 import KnowledgeChainAssets from "./KnowledgeChainAssets";
+import GovernanceLedger from "./GovernanceLedger";
 import ExecutionReadiness from './ExecutionReadiness';
 import {
   ADMIN_WORKSPACES,
@@ -56,6 +57,14 @@ type AdminUser = {
   roles: string[];
   status: string;
   created_at: string;
+  class?: "real" | "test" | "machine" | "probe";
+};
+/** 账号分类标签：真实运营 / 测试 / 机器评审 / 探针，全部是真实注册行。 */
+const ACCOUNT_CLASS_LABELS: Record<"real" | "test" | "machine" | "probe", string> = {
+  real: "真实账号",
+  test: "测试账号",
+  machine: "机器身份",
+  probe: "探针账号",
 };
 type PublishedWork = {
   work_id: string;
@@ -207,6 +216,15 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
     work_id: string; title: string; latest_status: string | null;
     revisions: number; pointers: number; label: string; reason: string; published: boolean;
   }>>([]);
+  // 平台真实总览（作品/知识资产/签核/账号）：回答「墨痕现在有什么」。
+  const [overview, setOverview] = useState<{
+    users: { total: number; active: number; real: number; test: number; machine: number; probe: number };
+    works: { total: number; published: number; watchable: number; needsResign: number; neverQualified: number; unpublished: number };
+    knowledge: { kinds: number; rows: number; validObjects: number; notCurrent: number };
+    gates: { audits: number; current: number; independent: number; legacyUntrusted: number; machineSigned: number; ownerSigned: number };
+    candidates: { submitted: number; consumed: number; hold: number };
+    readAt: string;
+  } | null>(null);
 
   // A-02：统一治理任务投影 + 迁移事件（Demo 走 Fixture；Live 服务未授权，保持诚实 HOLD）。
   const [govTasks, setGovTasks] = useState<GovernanceTask[]>([]);
@@ -386,6 +404,25 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
       setPublishedLoading(false);
     }
   }, []);
+
+  // 平台真实总览：与队列无关的另一条读路径，失败就显示「读不到」，不用旧数字顶替。
+  const refreshOverview = useCallback(async () => {
+    try {
+      const res = await apiFetch("/api/admin/overview");
+      if (res.ok) {
+        const json = (await res.json()) as { overview?: typeof overview };
+        setOverview(json.overview ?? null);
+      } else {
+        setOverview(null);
+      }
+    } catch {
+      setOverview(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isOperator) void refreshOverview();
+  }, [isOperator, refreshOverview]);
 
   useEffect(() => {
     void refreshUser();
@@ -685,30 +722,92 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
           {/* 1 治理总览 */}
           {active === 0 && (
             <>
-              <div className="admin__kpis">
-                <div className="admin__kpi">
-                  <div className="admin__kpi-label">待审作品</div>
-                  <div className="admin__kpi-value">{isOperator ? submitted.length : "—"}</div>
-                  <div className="admin__kpi-note">{isOperator ? "待处理" : "登录后可见"}</div>
-                </div>
-                <div className="admin__kpi">
-                  <div className="admin__kpi-label">待签核作品</div>
-                  <div className="admin__kpi-value">{isReviewer ? pending.length : "—"}</div>
-                  <div className="admin__kpi-note">{isReviewer ? "待资格审核" : "审核身份可见"}</div>
-                </div>
-                <div className="admin__kpi">
-                  <div className="admin__kpi-label">当前可见知识投影</div>
-                  <div className="admin__kpi-value">{knowledgeCount}</div>
-                  <div className="admin__kpi-note">
-                    对象 {summary.entities.length} · 故事 {summary.stories.length}
+              <div className="admin__stat-grid">
+                <div className="admin__stat">
+                  <div className="admin__stat-label">知识资产</div>
+                  <div className="admin__stat-value">{overview ? overview.knowledge.rows : "—"}</div>
+                  <div className="admin__stat-note">
+                    {overview
+                      ? `${overview.knowledge.kinds} 类 · 当前有效 ${overview.knowledge.validObjects} 个对象`
+                      : "总览读取中或无权读取"}
                   </div>
                 </div>
-                <div className="admin__kpi">
-                  <div className="admin__kpi-label">用户总数</div>
-                  <div className="admin__kpi-value">{isOperator ? users.length : "—"}</div>
-                  <div className="admin__kpi-note">注册账号</div>
+                <div className="admin__stat">
+                  <div className="admin__stat-label">作品</div>
+                  <div className="admin__stat-value">{overview ? overview.works.total : "—"}</div>
+                  <div className="admin__stat-note">
+                    {overview
+                      ? `已发布 ${overview.works.published} · 可观看 ${overview.works.watchable}`
+                      : "总览读取中或无权读取"}
+                  </div>
+                </div>
+                <div className="admin__stat">
+                  <div className="admin__stat-label">签发记录</div>
+                  <div className="admin__stat-value">{overview ? overview.gates.audits : "—"}</div>
+                  <div className="admin__stat-note">
+                    {overview
+                      ? `当前有效 ${overview.gates.current} · 机器签发 ${overview.gates.machineSigned}`
+                      : "总览读取中或无权读取"}
+                  </div>
+                </div>
+                <div className="admin__stat">
+                  <div className="admin__stat-label">账号</div>
+                  <div className="admin__stat-value">{overview ? overview.users.total : (isOperator ? users.length : "—")}</div>
+                  <div className="admin__stat-note">
+                    {overview
+                      ? `真实 ${overview.users.real} · 测试 ${overview.users.test} · 机器 ${overview.users.machine} · 探针 ${overview.users.probe}`
+                      : "总览读取中或无权读取"}
+                  </div>
                 </div>
               </div>
+
+              {overview && (
+                <div className="admin__panel">
+                  <h2>墨痕现在有什么（硬事实）</h2>
+                  <div className="admin__table-wrap">
+                    <table className="admin__table">
+                      <thead>
+                        <tr><th>面</th><th>存量</th><th>当前可用</th><th>缺口</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>作品</td>
+                          <td>{overview.works.total} 部（已发布 {overview.works.published}）</td>
+                          <td>可观看 {overview.works.watchable} 部</td>
+                          <td>需重签 {overview.works.needsResign} · 从未取得资格 {overview.works.neverQualified} · 未发布 {overview.works.unpublished}</td>
+                        </tr>
+                        <tr>
+                          <td>知识资产</td>
+                          <td>{overview.knowledge.rows} 行（{overview.knowledge.kinds} 类）</td>
+                          <td>当前有效 {overview.knowledge.validObjects} 个对象</td>
+                          <td>未获当前资格 {overview.knowledge.notCurrent}</td>
+                        </tr>
+                        <tr>
+                          <td>签发</td>
+                          <td>{overview.gates.audits} 条（独立签发 {overview.gates.independent}）</td>
+                          <td>当前有效 {overview.gates.current}</td>
+                          <td>历史无身份 {overview.gates.legacyUntrusted} · 机器签发 {overview.gates.machineSigned} · Owner 签发 {overview.gates.ownerSigned}</td>
+                        </tr>
+                        <tr>
+                          <td>账号</td>
+                          <td>{overview.users.total} 个（活跃 {overview.users.active}）</td>
+                          <td>真实 {overview.users.real} · 测试 {overview.users.test} · 机器 {overview.users.machine}</td>
+                          <td>探针账号 {overview.users.probe}（已停用）</td>
+                        </tr>
+                        <tr>
+                          <td>待签候选</td>
+                          <td>submitted {overview.candidates.submitted}</td>
+                          <td>已消费 {overview.candidates.consumed}</td>
+                          <td>HOLD {overview.candidates.hold}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="admin__asset-meta">
+                    读取时间 {overview.readAt.slice(0, 19)}；全部数字来自库内真实行与真实审计，「可观看/当前有效」只认内容绑定的资格，不按日历。
+                  </p>
+                </div>
+              )}
 
               {/* B3 §11.6.2 第2条：四类主队列是主体首屏的一部分，不只藏在侧边栏目录里。 */}
               <div className="admin__panel">
@@ -1253,27 +1352,41 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                 ) : users.length === 0 ? (
                   <div className="admin__empty">暂无注册用户。</div>
                 ) : (
-                  <div className="admin__assets">
-                    {users.map((u) => (
-                      <div className="admin__asset" key={u.user_id}>
-                        <div className="admin__asset-head">
-                          <span className="admin__asset-title">{u.username || u.email}</span>
-                          <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                            <span className="admin__badge">{u.status === "active" ? "正常" : "已停用"}</span>
-                            <button
-                              className="admin__send"
-                              onClick={() => void toggleUserStatus(u.user_id, u.status === "active" ? "disabled" : "active")}
-                            >
-                              {u.status === "active" ? "禁用" : "启用"}
-                            </button>
-                          </span>
+                  <>
+                    <p className="admin__asset-meta">
+                      共 {users.length} 个账号 · 真实 {users.filter((u) => (u.class ?? "real") === "real").length}
+                      {" · "}测试 {users.filter((u) => u.class === "test").length}
+                      {" · "}机器 {users.filter((u) => u.class === "machine").length}
+                      {" · "}探针（已停用） {users.filter((u) => u.class === "probe").length}
+                      。测试账号与探针账号是真实注册行，只是用途不同，照实列出、不隐藏。
+                    </p>
+                    <div className="admin__assets">
+                      {users.map((u) => (
+                        <div className="admin__asset" key={u.user_id}>
+                          <div className="admin__asset-head">
+                            <span className="admin__asset-title">{u.username || u.email}</span>
+                            <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                              <span className="admin__badge">{u.status === "active" ? "正常" : "已停用"}</span>
+                              <button
+                                className="admin__send"
+                                onClick={() => void toggleUserStatus(u.user_id, u.status === "active" ? "disabled" : "active")}
+                              >
+                                {u.status === "active" ? "禁用" : "启用"}
+                              </button>
+                            </span>
+                          </div>
+                          <div className="admin__asset-meta">
+                            <span className={`admin__pill${(u.class ?? "real") === "real" ? " is-ok" : (u.class === "probe" ? "" : " is-warn")}`}>
+                              {ACCOUNT_CLASS_LABELS[u.class ?? "real"]}
+                            </span>
+                            {" "}
+                            {u.email} · 角色 {u.roles.length ? u.roles.join(" / ") : "无"}
+                            {u.created_at ? ` · 注册于 ${u.created_at.slice(0, 10)}` : ""}
+                          </div>
                         </div>
-                        <div className="admin__asset-meta">
-                          {u.email} · 角色 {u.roles.join(" / ")}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  </>
                 )}
               </div>
 
@@ -1342,11 +1455,19 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
           {/* 7 治理记录 */}
           {active === 6 && (
             <div className="admin__panel">
-              <h2>治理记录（A-02 · H-13/HOLD）</h2>
-              <div className="admin__empty">
-                统一审计索引尚未接入（H-13/HOLD）；分域审计保留在原业务真源，不复制 Receipt、不创建第二治理真源。
-                回滚只撤销聚合投影，不删除或覆盖原决策审计。
-              </div>
+              <h2>签核与治理记录 {legacyChip([])}</h2>
+              <p className="admin__hint">
+                直接读取各域签发真源（control.gate_audits），不复制 Receipt、不另建第二治理真源。
+                「当前有效」只认内容绑定：签发所指内容一变即失效，不按日历过期；撤权按签发身份状态即时生效。
+              </p>
+              <p className="admin__asset-meta">
+                已接通：六门签发记录（含机器签发身份与历史无身份行）。仍属 H-13/未接通：跨域统一审计索引、质检报告与迁移事件索引，这些仍以各域业务真源为准，不在此处复制。
+              </p>
+              {isOperator ? (
+                <GovernanceLedger />
+              ) : (
+                <div className="admin__empty">需要运营权限才能查看签核记录。</div>
+              )}
               {demo && (
                 <div className="admin__sub-panel">
                   <h3>跨域审计事件索引（A-08 · 演示投影，append-only）</h3>
