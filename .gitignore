@@ -56,3 +56,9 @@ tasks/results/MAB/ENGINEERING_DATA_UNIFICATION/backups/
 
 # Generated raw Runner dependencies for the Studio function bundle.
 /apps/web/cloud-runner-dependencies/
+
+# 本地施工暂存与 IDE 目录（不属于仓库内容）
+.mohen/
+apps/web/.mohen/
+.trae/
+.trae-html-share-packages/
