@@ -3605,3 +3605,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **结论：** STC-06 仍 `IMPLEMENTATION_IN_PROGRESS / INTEGRATION_ACCEPTANCE_NOT_READY / OWNER_ACCEPTANCE_NOT_RUN`；报告 §14 记录 Owner 需配合的两项（`mohen-d00-authority` 访问权或代改、及其 gate reader 身份修复）。
 
 - **CI：** 代码 `e0619d20` run `48229196519` SUCCESS；文档 `7b1ecef1` run `48230397321` SUCCESS。
+
+## 2026-12-09｜`MAB-STC06-GATE-SIGNER-01`｜独立 Gate 签发服务（方案 B）实现与部署准备
+
+- **起始 HEAD：** `537066f4cea1666cd1a82a9879e71f734c8adc76`（`HEAD=origin/main`，tracked 工作区干净）；入口按 AGENTS/PLAN V1.76/CURRENT/AUTHORITY_INDEX/TASK_EXECUTION_PROTOCOL 全量重读，并复核 `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md` §0/§4/§12、G0-G5 候选/评审/签发代码链。
+- **Owner 决策继承：** `MAB-LIVE-FIRST-PROD-ACCEPT-01`（生产真实验收路线）、`MAB-OWNER-SIMPLIFY-01`（授权范围内常规动作做完再报）、Owner 2026-12-09「按方案 1 授权，Gate 签发服务作为独立生产服务接入」「选 B」（新 Vercel 项目 `mohen-gate-signer`，不并入 web，也不并入 `mohen-d00-authority`）。
+- **改动：** 新增 `apps/gate-signer/api/verify.mjs`、`apps/gate-signer/api/health.mjs`、`apps/gate-signer/package.json`、`apps/gate-signer/vercel.json`；`OWNERSHIP_MAP.md` 目录树补明独立 Vercel 服务归属。服务只接受 `mohen.independent-gate-current-check.v1`、独立 Bearer、批准 run 和 G0-G4 门；默认 G5 不在自动签发范围，保留为待 Owner 明示的主体决策。
+- **复用而非第二实现：** 候选定位复用 `tools/gate-stage-candidate-selection.mjs`，输出重算复用 `tools/gate-stage-output-attestation.mjs`，评审/签发复用 `createRuleGateReviewer` 与 `control.sign_gate_candidate` 权威仓库；签名字段与 `requireIndependentStageQualification` 逐字段对齐。
+- **本地验证：** `node --check` 两文件 PASS；health 200、未授权 401、畸形请求 400；`node --test` Gate 相关 24/24 PASS；canonical Skill doctor 记录 Node v22.22.3/Git 2.55.0/pnpm 未安装，`verify --profile static` 两项 PASS（`LOCAL_CHECK_ONLY_NOT_M5_GATE_OR_HOST_ACTIVATION`）。机器会话密钥只读探测结果 `MACHINE_SESSION_SECRET_MATCHES_DB`（不打印密钥）。
+- **Vercel 创建与配置：** 新项目 `mohen-gate-signer`（team `napoles1`，root `apps/gate-signer`，源码包含 root 外依赖，Node 22.x，git auto deploy disabled）已创建；production 仅注入 `MOHEN_GATE_SIGNER_ENABLED`、`_APPROVED_RUN_ID=8844c30e...`、`_AUTO_SIGN_GATES=G0,G1,G2,G3,G4`、`MOHEN_GATE_MACHINE_DATABASE_URL`、`MOHEN_DATABASE_SESSION_SECRET`、`MOHEN_DATABASE_CA_CERT`、`MOHEN_GATE_SIGNER_VERIFY_CREDENTIAL`，未打印任何凭据值。
+- **边界：** 未自签执行授权，未代签 G5，未改生产 DB/Schema/RLS/GRANT/Storage/Runtime/Provider，未触碰既有真实业务记录；凭据只存在于新签发服务与 web 的调用侧，不进入前端或代码仓库。部署、生产 verify 正向回执和 web 切换地址仍 PENDING。
+

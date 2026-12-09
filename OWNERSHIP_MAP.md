@@ -28,7 +28,7 @@ mohen-agent-2.0/
 ├── scripts/                    # Guard / Report / Maintenance
 ├── packages/                   # 可复用运行时代码包
 ├── supabase/                   # migration / rollback
-├── apps/                       # Web 应用（Next.js）
+├── apps/                       # Web 应用与独立部署的受控服务（web 为 Next.js；d00-authority/gate-signer 为独立 Vercel Node 函数服务）
 ├── sources/                    # 来源登记与健康快照（registry.json / health）
 ├── implementation_artifacts/   # 实施产物证据（预检 SQL、SHA 清单等）
 ├── data/                       # 数据
