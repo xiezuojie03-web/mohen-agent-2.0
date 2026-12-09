@@ -346,7 +346,7 @@ type ReconciliationResult =
 /** 释放"派发未被接手"的零成本保留。只认执行器未 claim / 执行器不可用这类
  * 从未真正执行的原因；一旦 Runner 跑过（settled）一律拒绝，避免在这里退真账。
  */
-async function reconcileUnclaimedProduction(
+export async function reconcileUnclaimedProduction(
   taskId: string,
   saved: Record<string, unknown>,
 ): Promise<ReconciliationResult> {
@@ -380,13 +380,18 @@ async function reconcileUnclaimedProduction(
   )).length === 0;
   const processFailedNothingProduced = reasonCode === "CLOUD_EXECUTOR_PROCESS_FAILED" && cost === 0 &&
     nothingProduced;
+  // 零成本的 D00 接收在独立门未签发时收尾：intake 本身不扣预算，回执从未 settled，
+  // 而同一 run 按设计不会再重跑 D00（重试必须换一个新 run 重新接收），旧预留若不放行
+  // 会把任务永久锁死在"待对账"上。这里只放宽"零成本 + 门未签发"一种真实情形；
+  // 任何正成本仍只能走上面的严格路径。
+  const zeroCostIntakeNotSigned = cost === 0 && reasonCode === "INDEPENDENT_GATE_NOT_VERIFIED";
   // 本地 spawn 路径：run.mjs 在启动阶段（阶段令牌/执行授权）失败退出，同样没有
   // 产出任何候选；预留从未被真实回执消费，按同一对账纪律释放。
   const localStartupFailedNothingProduced = reasonCode === "PRODUCTION_PROCESS_EXIT_NONZERO" &&
     nothingProduced;
   if (runs.length !== 1 || !(runs[0].status === "HOLD" || runs[0].status === "FAILED") ||
       !(NEVER_EXECUTED.includes(reasonCode) || processFailedNothingProduced ||
-        localStartupFailedNothingProduced))
+        localStartupFailedNothingProduced || zeroCostIntakeNotSigned))
     return { ok: false, reason: "production_reservation_reconciliation_required" };
   const settled = await queryRows(
     `select 1 from public.study_asset_receipts
