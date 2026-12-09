@@ -3604,3 +3604,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **边界：** 未自签执行授权、未自建替代授权服务、未代签 G5、未改既有真实业务记录；生产仅改 Vercel 环境变量与一次部署。
 - **结论：** STC-06 仍 `IMPLEMENTATION_IN_PROGRESS / INTEGRATION_ACCEPTANCE_NOT_READY / OWNER_ACCEPTANCE_NOT_RUN`；报告 §14 记录 Owner 需配合的两项（`mohen-d00-authority` 访问权或代改、及其 gate reader 身份修复）。
 
+- **CI：** 代码 `e0619d20` run `48229196519` SUCCESS；文档 `7b1ecef1` run `48230397321` SUCCESS。
