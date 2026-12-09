@@ -3555,3 +3555,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **结论：** `STORAGE_BYTES_PARTIALLY_DURABLE`；81 条原件目前只有工位一份物理副本；2 条（`ada2dd72…/d57b9599…` 362,221 字节 jpeg、`b1ecefa4…/1cc126eb…` 1,121 字节 text）字节不可恢复，而库内行仍标 `STORED_VERIFIED`，登记与存储事实不一致。
 - **未执行（需 Owner 授权，均属生产写入/付费项）：** ①按原 key 补传 81 个本地副本；②把 2 条字节丢失行改为不可读状态（不删行）；③开启托管每日备份与 PITR（付费）。
 - **证据：** `tasks/results/MAB/STC06_BACKUP_AND_STORAGE_EVIDENCE_20261209.json`；报告 §10。
+
+## 2026-12-09｜`MAB-STC06-LOCAL-BACKUP-01`｜Owner 裁决「原件留本地」，实现本机快照备份
+
+- **起始 HEAD：** `60a96562`。
+- **Owner 裁决：**「原件暂时还是在本地，现在不想花钱在云端存储」→ 不补传 81 个本地副本、不清空/不删除云端现有 3 个对象；备份改为本机快照。
+- **新增：** `scripts/local-backup.mjs`（`pnpm backup:local`），一次快照包含：①生产库只读 `pg_dump`（12 个自管 Schema ＋ `supabase_migrations`）；②原件目录整体复制（工位 `D:\MoHen\data\private_originals` ＋ 云端已缓存对象 `.mohen/backup/storage`，按 key 去重，逐文件回读校验）；③`manifest.json` 记 dump 与每个原件的 sha256/字节数，并与库内 `STORED_VERIFIED` 登记核对覆盖率；④按 `--keep` 清理旧快照。
+- **首次快照实测：** dump 1,485,573 字节 SHA256 `1cfdd73616d8cd6cd24da2319c43e52133d6cde8cda62c64bcd880ca7efebfb3`；原件 84 个 / 33,742,271 字节；覆盖率 86 条登记中 **84 条逐字节一致、0 条不一致、2 条本机与云端都没有**（`ada2dd72…`、`b1ecefa4…`）。
+- **同时补齐：** 把云端桶现有 3 个对象按原始 key 结构只读缓存到 `.mohen/backup/storage/<project>/<original>.bin`（3/3 sha256 一致），使本机快照覆盖率从 81 提升到 84。
+- **仍成立缺口（已写入报告 §10.3 与 CURRENT）：** ①那 2 条丢失行的 `STORED_VERIFIED` 状态未改（生产写入，待授权；读到即 `ORIGINAL_NOT_FOUND` 失败关闭）；②快照默认与原件同盘，不能防盘损，需 `--out` 指向移动硬盘；③Vercel 生产读不到工位本地原件，这 84 份只能在本机工具链被 D01 读取。
+- **未修改：** 生产 DB/Schema/Migration、RLS/GRANT、Storage 策略与对象、Runtime、Provider 均未改动；未上传任何文件到云端。
+- **证据：** `tasks/results/MAB/STC06_BACKUP_AND_STORAGE_EVIDENCE_20261209.json`（含 owner_decision、local_backup_snapshot、open_items）。

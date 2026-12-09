@@ -41,6 +41,7 @@
     "test:k3-db": "node scripts/test-k3-db.mjs",
     "test:personal-auth": "node scripts/test-personal-auth-isolation.mjs",
     "drill:backup-restore": "node scripts/backup-restore-drill.mjs",
+    "backup:local": "node scripts/local-backup.mjs",
     "guard:k3-traceability": "node scripts/guards/check-k3-traceability.mjs",
     "guard:isolated-db-fixtures": "node scripts/guards/check-isolated-db-fixtures.mjs",
     "guard:physical-model": "node scripts/guards/check-physical-data-model.mjs",

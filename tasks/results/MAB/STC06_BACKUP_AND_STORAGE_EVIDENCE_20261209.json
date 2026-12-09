@@ -1,11 +1,20 @@
 {
   "schema": "mohen.stc06.backup-and-storage-evidence.v1",
-  "recorded_at": "2026-12-09T03:30:00Z",
-  "recorded_by": "MAB-STC06-CARRIER-AND-PROD-DEPLOY-01",
+  "recorded_at": "2026-12-09T03:45:00Z",
+  "recorded_by": "MAB-STC06-BACKUP-STORAGE-PROOF-01",
   "project_ref": "fwrhxddcpkibsnmddcfl",
   "region": "ap-southeast-1",
   "project_status": "ACTIVE_HEALTHY",
   "access_mode": "Supabase Management API, read-only; service_role held in-process only, never persisted",
+  "owner_decision": {
+    "date": "2026-12-09",
+    "decision": "原件暂时保留本地；不购买云端存储",
+    "effects": [
+      "不把本地 81 个副本补传云端桶",
+      "云端桶现有 3 个对象保持原样，不清空不删除",
+      "备份方案改为：本机 pg_dump 快照 + 原件目录一并复制（scripts/local-backup.mjs）"
+    ]
+  },
   "managed_backup": {
     "endpoint": "GET /v1/projects/{ref}/database/backups",
     "walg_enabled": true,
@@ -14,7 +23,7 @@
     "restore_points": 0,
     "daily_logical_backups": 0,
     "conclusion": "NO_MANAGED_RESTORE_POINT",
-    "note": "WAL 归档侧在跑，但 PITR 未开启、托管备份清单为空：当前不存在可用的托管还原点。唯一具备可核回证据的备份是自管 Schema 的 pg_dump 还原演练（STC06_BACKUP_RESTORE_DRILL_20261209.json）。"
+    "note": "WAL 归档侧在跑，但 PITR 未开启、托管备份清单为空：当前不存在可用的托管还原点。Owner 已决定不购买云端备份，故以本机快照为唯一方案。"
   },
   "storage_objects": {
     "bucket": "mohen-private-originals",
@@ -26,23 +35,41 @@
     "objects_in_bucket_without_db_row": 0,
     "verified_byte_identical": 3,
     "verified_bytes": 261664,
-    "local_copies": {
-      "root": "D:/MoHen/data/private_originals",
-      "checked": 83,
-      "byte_identical": 81,
-      "absent": 2,
-      "mismatch": 0,
-      "absent_keys": [
-        "ada2dd72-fb63-4fc2-bd8a-d2b92c899958/d57b9599-c629-41a7-9206-880f554bff9d.bin",
-        "b1ecefa4-3320-4932-94b4-e57e16a2779c/1cc126eb-7aac-42ce-b5d5-61c7a0d6ac53.bin"
-      ]
-    },
+    "cached_locally_at": ".mohen/backup/storage/<project>/<original>.bin",
     "conclusion": "STORAGE_BYTES_PARTIALLY_DURABLE",
-    "note": "86 条 STORED_VERIFIED 中只有 3 条对象真实存在于云端且逐字节一致；83 条在云端不存在，其中 81 条仅本工位有一份（与库内 sha256 逐字节一致），2 条在任何位置都不存在（字节已丢失）。行的 state 仍为 STORED_VERIFIED，与云端事实不一致。"
+    "note": "86 条 STORED_VERIFIED 中只有 3 条对象真实存在于云端；其余 83 条在云端不存在，其中 81 条仅本工位有一份，2 条任何位置都不存在。Owner 决定不补传云端，故云端仍是 3 个对象。"
   },
-  "not_done": {
-    "upload_missing_objects": "未执行：属生产 Storage 写入，需 Owner 授权",
-    "mark_lost_rows": "未执行：属生产库写入，需 Owner 授权",
-    "enable_pitr_or_backups": "未执行：属付费项与生产配置变更，需 Owner 授权"
+  "local_backup_snapshot": {
+    "tool": "scripts/local-backup.mjs (pnpm backup:local)",
+    "snapshot": ".mohen/backup/snapshots/20261209T03144 (gitignored)",
+    "database": {
+      "format": "pg_dump custom",
+      "schemas": 13,
+      "bytes": 1485573,
+      "sha256": "1cfdd73616d8cd6cd24da2319c43e52133d6cde8cda62c64bcd880ca7efebfb3"
+    },
+    "originals": {
+      "sources": [
+        "D:/MoHen/data/private_originals",
+        "<repo>/.mohen/backup/storage"
+      ],
+      "files": 84,
+      "bytes": 33742271
+    },
+    "coverage": {
+      "registered_stored_verified": 86,
+      "covered_byte_identical": 84,
+      "absent_locally": 2,
+      "mismatch": 0
+    },
+    "absent_keys": [
+      "ada2dd72-fb63-4fc2-bd8a-d2b92c899958/d57b9599-c629-41a7-9206-880f554bff9d.bin",
+      "b1ecefa4-3320-4932-94b4-e57e16a2779c/1cc126eb-7aac-42ce-b5d5-61c7a0d6ac53.bin"
+    ]
+  },
+  "open_items": {
+    "mark_two_lost_rows": "未执行：属生产库写入，需 Owner 授权；系统读到时会 ORIGINAL_NOT_FOUND 失败关闭，不会假装成功",
+    "off_disk_backup_target": "未执行：本地快照默认与原件同盘，需把 --out 指向移动硬盘/另一块盘才具备防盘损能力",
+    "production_d01_on_local_originals": "不成立：Vercel 生产环境读取不到工位本地原件，这 84 份目前只能在本机工具链内被 D01 读取"
   }
 }
