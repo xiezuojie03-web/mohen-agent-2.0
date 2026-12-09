@@ -21,7 +21,7 @@ STC-01收口＋STC-02自身能力＋C-01连续自主施工（MAB-STC-02-EXECUTE-
 唯一分支：main
 当前施工计划：tasks/implementation/MAB/PLAN.md V1.76
 阶段B唯一总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2；V1.1 Owner签署历史保留）
-B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.17；HOME §11.3、EXP §11.4、Studio §11.5、Admin §11.6、Personal Space §11.7、WATCH §11.8.1—§11.8.8及C-02—C-05 §11.9.1—§11.9.2施工依据已补全；§11.2已回填G-01/G-03/G-04/G-06当前工程事实与屏幕级参数；§11.5.10/§11.6.12已回填STC-03首轮工程事实）
+B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.18；HOME §11.3、EXP §11.4、Studio §11.5、Admin §11.6、Personal Space §11.7、WATCH §11.8.1—§11.8.8及C-02—C-05 §11.9.1—§11.9.2施工依据已补全；§11.2已回填G-01/G-03/G-04/G-06当前工程事实与屏幕级参数；§11.5.10/§11.6.12已回填STC-03首轮工程事实）
 当前生产别名代码基线：936aa28c（STC-01-R2；生产别名 https://mohen-agent-2-0.vercel.app 当前指向实例 mohen-agent-2-0-38152buug-napoles1.vercel.app；Vercel CLI 2026-12-05只读核验）。该别名不含STC-02整改代码，未promote。
 本轮验收预览（2026-12-06，最新）：`https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app`（target=preview、READY；源main HEAD `42fa39d1`，含`7675c9c3`整改、`MAB-STC-02-R4-LIVE-EMPTY-01`HOME空态对齐与`MAB-STC-02-EXP-R4-STAGE-01`EXP沉浸式单舞台；`/explore` 服务端骨架含`explore r4-exp`，CSS产物`dfe5b3e5474ba375.css`含`r4-exp-caption`/`r4-exp-demo-stage`）；未promote、未改生产别名与Vercel配置；部署已开启Deployment Protection（Vercel Authentication），执行方以`vercel curl`旁路读回，匿名访问仍302。上一版预览`https://mohen-agent-2-0-iojwbki9r-napoles1.vercel.app`（源`cc7dada0`）已被取代。
 历史活动任务快照：以下STC-03/02任务记录仅保留12月6日历史，不代表当前活动任务；当前任务以本节“当前断点”和本次审计报告为准。
