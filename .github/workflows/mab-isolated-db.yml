@@ -11,6 +11,8 @@ on:
       - "tests/data-production/private-original-source-binding.integration.mjs"
       - "scripts/test-k3-db.mjs"
       - "supabase/migrations/20261113170000_mab_m5_d02_text_plain_observation.sql"
+      # 本工作流按顺序应用全部迁移；任何迁移变更都属本链输入，不能被白名单漏掉。
+      - "supabase/migrations/**"
       - "tests/data-production/m5-root-g0-handoff.integration.mjs"
       - "supabase/migrations/202611010900_k3_independent_gate_authority.sql"
       - "supabase/migrations/20261116080000_m5_k3_gate_function_acl_owner_fix.sql"
