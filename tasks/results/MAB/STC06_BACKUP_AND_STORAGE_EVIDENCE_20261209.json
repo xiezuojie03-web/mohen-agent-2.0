@@ -1,0 +1,48 @@
+{
+  "schema": "mohen.stc06.backup-and-storage-evidence.v1",
+  "recorded_at": "2026-12-09T03:30:00Z",
+  "recorded_by": "MAB-STC06-CARRIER-AND-PROD-DEPLOY-01",
+  "project_ref": "fwrhxddcpkibsnmddcfl",
+  "region": "ap-southeast-1",
+  "project_status": "ACTIVE_HEALTHY",
+  "access_mode": "Supabase Management API, read-only; service_role held in-process only, never persisted",
+  "managed_backup": {
+    "endpoint": "GET /v1/projects/{ref}/database/backups",
+    "walg_enabled": true,
+    "pitr_enabled": false,
+    "physical_backup_data": {},
+    "restore_points": 0,
+    "daily_logical_backups": 0,
+    "conclusion": "NO_MANAGED_RESTORE_POINT",
+    "note": "WAL 归档侧在跑，但 PITR 未开启、托管备份清单为空：当前不存在可用的托管还原点。唯一具备可核回证据的备份是自管 Schema 的 pg_dump 还原演练（STC06_BACKUP_RESTORE_DRILL_20261209.json）。"
+  },
+  "storage_objects": {
+    "bucket": "mohen-private-originals",
+    "db_rows": 92,
+    "db_stored_verified": 86,
+    "objects_in_bucket": 3,
+    "bytes_in_bucket": 261664,
+    "objects_missing_in_bucket": 83,
+    "objects_in_bucket_without_db_row": 0,
+    "verified_byte_identical": 3,
+    "verified_bytes": 261664,
+    "local_copies": {
+      "root": "D:/MoHen/data/private_originals",
+      "checked": 83,
+      "byte_identical": 81,
+      "absent": 2,
+      "mismatch": 0,
+      "absent_keys": [
+        "ada2dd72-fb63-4fc2-bd8a-d2b92c899958/d57b9599-c629-41a7-9206-880f554bff9d.bin",
+        "b1ecefa4-3320-4932-94b4-e57e16a2779c/1cc126eb-7aac-42ce-b5d5-61c7a0d6ac53.bin"
+      ]
+    },
+    "conclusion": "STORAGE_BYTES_PARTIALLY_DURABLE",
+    "note": "86 条 STORED_VERIFIED 中只有 3 条对象真实存在于云端且逐字节一致；83 条在云端不存在，其中 81 条仅本工位有一份（与库内 sha256 逐字节一致），2 条在任何位置都不存在（字节已丢失）。行的 state 仍为 STORED_VERIFIED，与云端事实不一致。"
+  },
+  "not_done": {
+    "upload_missing_objects": "未执行：属生产 Storage 写入，需 Owner 授权",
+    "mark_lost_rows": "未执行：属生产库写入，需 Owner 授权",
+    "enable_pitr_or_backups": "未执行：属付费项与生产配置变更，需 Owner 授权"
+  }
+}

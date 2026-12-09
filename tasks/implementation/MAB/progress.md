@@ -3545,3 +3545,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **未完成（准确原因）：** Storage `mohen-private-originals` 对象字节备份仍 `NOT_VERIFIED`——Vercel 环境变量 `MOHEN_PRIVATE_STORAGE_SERVICE_KEY` 为 `sensitive`（写后不可读），API 无法解密，故只能从生产库只读确认对象清单与 sha256、无法取字节核对；PITR/托管备份保留窗口同样缺 Management API 凭据。已把两项写为 Owner 一次性操作（`sbp_` 令牌写入 `.secrets/supabase-access-token.txt`）。
 - **未修改：** 生产 DB/Schema/Migration、RLS/GRANT、Storage 权限、Runtime、Provider 均未改动。
 - **报告：** `tasks/results/MAB/STC06_生产保障缺口整改与本地接续报告_20261209_V1.0.md` §9、§10。
+
+## 2026-12-09｜`MAB-STC06-BACKUP-STORAGE-PROOF-01`｜托管备份与私有原件字节的真实状态（Owner 提供只读令牌）
+
+- **起始 HEAD：** `69421b9a`（CI success）。
+- **凭据使用：** Owner 2026-12-09 提供 Supabase 个人访问令牌，存 `.secrets/supabase-access-token.txt`（gitignored）。`service_role` 只在单个 PowerShell 进程内取值用于只读下载，未落盘、未入日志；未改任何桶策略、权限、对象，未删对象。
+- **托管备份/PITR：** `GET /v1/projects/{ref}/database/backups` → `backups: []`、`physical_backup_data: {}`、`walg_enabled: true`、**`pitr_enabled: false`** → `NO_MANAGED_RESTORE_POINT`。即生产库当前**不存在任何可用托管还原点**，唯一可核回证据仍是自管 Schema `pg_dump` 还原演练。
+- **私有原件字节审计：** 库内 `studio.private_originals` 92 行（`STORED_VERIFIED` 86、`PENDING` 6）；桶 `mohen-private-originals` 实际对象 **3 个/261,664 字节**，与库内 sha256、字节数 **3/3 逐字节一致**，字节已备份到 `.mohen/backup/storage/`（gitignored）；`STORED_VERIFIED` 但云端无对象 **83 条**；桶内多出对象 0。把 83 条与工位 `D:\MoHen\data\private_originals` 逐字节核对：**81 条一致、2 条任何位置都不存在（字节已丢失）、0 条不一致**。
+- **结论：** `STORAGE_BYTES_PARTIALLY_DURABLE`；81 条原件目前只有工位一份物理副本；2 条（`ada2dd72…/d57b9599…` 362,221 字节 jpeg、`b1ecefa4…/1cc126eb…` 1,121 字节 text）字节不可恢复，而库内行仍标 `STORED_VERIFIED`，登记与存储事实不一致。
+- **未执行（需 Owner 授权，均属生产写入/付费项）：** ①按原 key 补传 81 个本地副本；②把 2 条字节丢失行改为不可读状态（不删行）；③开启托管每日备份与 PITR（付费）。
+- **证据：** `tasks/results/MAB/STC06_BACKUP_AND_STORAGE_EVIDENCE_20261209.json`；报告 §10。
