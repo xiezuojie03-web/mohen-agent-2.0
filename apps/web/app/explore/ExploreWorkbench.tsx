@@ -31,6 +31,8 @@ import {
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
 import { buildWatchHref } from "../../lib/watch-entry";
 import { linkForExpObject } from "../lib/watch/watch-demo-links";
+import ExploreSpatialPanel from "./ExploreSpatialPanel";
+import { deriveSpatialPanelState, type SpatialPanelState } from "../../lib/spatial-evidence-view";
 import {
   notifyWorkfaceContextChange,
   registerWorkfaceAdapter,
@@ -129,7 +131,8 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
   const anchorRef = useRef<ReturnType<typeof readDemoEntryAnchor> | null>(null);
   const proposeMohenCandidateRef = useRef<(() => void) | null>(null);
 
-  // Demo/Live 分流：DEMO 走本地仓库；LIVE 不走任何服务端推理（H-13/H-12 未关闭）。
+  // Demo/Live 分流：DEMO 只走本地仓库（零 /api 请求）；LIVE 只调用既有只读接口，
+  // 不接任何推理、写入或会话持久化（H-13/H-12 未关闭）。
   useEffect(() => {
     if (isDemoMode()) {
       setDataMode("DEMO");
@@ -141,6 +144,115 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
       setDataMode("LIVE");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Live 只读接线（仅 LIVE 分支执行）：GET /api/explore/search 取真实检索结果，
+  // GET /api/explore/spatial 取真实空间证据。401/403/5xx/降级一律如实说明，不注入 Demo 内容。
+  const [liveQuery, setLiveQuery] = useState(origin.question ?? "");
+  const [liveSearch, setLiveSearch] = useState<LiveSearchState>({ kind: "idle" });
+  const [liveSpatial, setLiveSpatial] = useState<LiveSpatialState>({ kind: "loading" });
+  const [liveSpatialNonce, setLiveSpatialNonce] = useState(0);
+  const liveSearchSeq = useRef(0);
+
+  const runLiveSearch = useCallback(async (raw: string) => {
+    const query = raw.trim();
+    if (!query) {
+      setLiveSearch({ kind: "idle" });
+      return;
+    }
+    const seq = liveSearchSeq.current + 1;
+    liveSearchSeq.current = seq;
+    setLiveSearch({ kind: "loading" });
+    try {
+      const response = await fetch(`/api/explore/search?q=${encodeURIComponent(query)}`, {
+        headers: { accept: "application/json" },
+        cache: "no-store",
+      });
+      // 丢弃过期响应：只有最后一次检索可以落地，避免旧结果覆盖新问题。
+      if (seq !== liveSearchSeq.current) return;
+      if (response.status === 401) {
+        setLiveSearch({ kind: "error", reason: "login_required" });
+        return;
+      }
+      if (response.status === 403) {
+        setLiveSearch({ kind: "error", reason: "forbidden" });
+        return;
+      }
+      if (response.status === 400) {
+        setLiveSearch({ kind: "error", reason: "bad_request" });
+        return;
+      }
+      if (!response.ok) {
+        setLiveSearch({ kind: "error", reason: "unavailable" });
+        return;
+      }
+      const payload: unknown = await response.json();
+      if (seq !== liveSearchSeq.current) return;
+      const record = asRecord(payload);
+      setLiveSearch({
+        kind: "result",
+        materials: toLiveMaterials(record?.materials),
+        degraded: record?.degraded === true,
+      });
+    } catch {
+      if (seq !== liveSearchSeq.current) return;
+      setLiveSearch({ kind: "error", reason: "network" });
+    }
+  }, []);
+
+  // 交入问题时自动检索一次（Live 入口来自 HOME/WATCH 的具体问题），不额外编造问题。
+  useEffect(() => {
+    if (dataMode !== "LIVE") return;
+    const seed = origin.question?.trim();
+    if (!seed) return;
+    void runLiveSearch(seed);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dataMode]);
+
+  useEffect(() => {
+    if (dataMode !== "LIVE") return;
+    let cancelled = false;
+    setLiveSpatial({ kind: "loading" });
+    (async () => {
+      try {
+        const response = await fetch("/api/explore/spatial", {
+          headers: { accept: "application/json" },
+          cache: "no-store",
+        });
+        if (cancelled) return;
+        if (response.status === 401) {
+          setLiveSpatial({ kind: "login_required" });
+          return;
+        }
+        if (response.status === 403) {
+          setLiveSpatial({ kind: "error", reason: "forbidden" });
+          return;
+        }
+        if (!response.ok) {
+          setLiveSpatial({ kind: "error", reason: "unavailable" });
+          return;
+        }
+        const payload: unknown = await response.json();
+        if (cancelled) return;
+        setLiveSpatial({
+          kind: "ready",
+          panel: deriveSpatialPanelState(asRecord(payload)?.spatialEvidence),
+        });
+      } catch {
+        if (!cancelled) setLiveSpatial({ kind: "error", reason: "network" });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [dataMode, liveSpatialNonce]);
+
+  const retryLiveSearch = useCallback(() => {
+    void runLiveSearch(liveQuery);
+  }, [runLiveSearch, liveQuery]);
+
+  const retryLiveSpatial = useCallback(() => {
+    setLiveSpatialNonce((nonce) => nonce + 1);
   }, []);
 
   // C-06 适配器：EXP 只向唯一墨痕宿主提供最小情境（当前焦点对象 + 来源/证据引用）与返回锚点。
@@ -486,13 +598,27 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
     return <div className="explore r4-exp" aria-busy="true" />;
   }
 
-  // LIVE：保留 R4 单舞台骨架，只呈现诚实空态与来源锚点（不注入 Demo、不伪造 Agent 运行）。
+  // LIVE：保留 R4 单舞台骨架，调用既有只读接口展示真实结果；
+  // 接口不可用、降级或无命中时只呈现诚实说明与重试，不注入 Demo、不伪造材料。
   if (dataMode === "LIVE") {
+    const queryText = liveQuery.trim();
+    const spatialPanelState: SpatialPanelState =
+      liveSpatial.kind === "ready"
+        ? liveSpatial.panel
+        : liveSpatial.kind === "login_required"
+          ? { kind: "login_required" }
+          : { kind: "loading" };
     return (
       <ExplorePresentation
-        focusKicker="LIVE · 诚实空态"
-        focusTitle="从具体问题出发，观察一个对象"
-        originState={origin.from === "home" ? "起点：首页策展漫游" : "起点：自由探索"}
+        focusKicker={liveFocusKicker(liveSearch)}
+        focusTitle={queryText ? `「${queryText}」` : "从具体问题出发，检索真实知识库"}
+        originState={
+          origin.from === "home"
+            ? "起点：首页策展漫游"
+            : origin.from === "watch"
+              ? "起点：作品世界（WATCH）"
+              : "起点：自由探索"
+        }
         originActions={
           returnHref ? (
             <Link className="r4-exp-tool-btn" href={returnHref}>
@@ -501,14 +627,87 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
           ) : null
         }
         pathControls={<span className="explore__path-note">Live 会话与路径持久化未获授权（H-12/H-13）</span>}
-        narrative={<p className="explore__note">当前没有可回放的探索路径。</p>}
+        narrative={
+          <>
+            <p className="explore__note">
+              检索与空间证据都是只读请求，不写入任何会话、路径或焦点；因此 Live 下没有可回放的探索路径。
+            </p>
+            <p className="explore__note">
+              对象、关系与事件详情接口（/api/explore/entities|relations|events）在资格投影生产方就绪前失败关闭返回 423，
+              本页因此不呈现未经资格校验的原始行。
+            </p>
+          </>
+        }
         evidenceOpen={evidenceOpen}
         onToggleEvidence={setEvidenceOpen}
         stage={
-          <div className="r4-exp-empty" role="status">
-            <span className="r4-exp-empty__mark" aria-hidden="true">—</span>
-            <p>知识库暂无已发布成果</p>
-            <small>没有绑定真实来源、修订与公开展示资格的内容</small>
+          <div className="r4-exp-demo-stage">
+            <div className="r4-exp-demo-surface">
+              <form
+                className="explore__ask"
+                role="search"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void runLiveSearch(liveQuery);
+                }}
+              >
+                <input
+                  type="search"
+                  value={liveQuery}
+                  aria-label="在真实知识库中检索"
+                  placeholder="输入对象名、地名或一个具体问题，例如：万安桥"
+                  autoComplete="off"
+                  onChange={(event) => setLiveQuery(event.target.value)}
+                />
+                <button type="submit" disabled={liveSearch.kind === "loading" || queryText.length === 0}>
+                  {liveSearch.kind === "loading" ? "检索中…" : "检索"}
+                </button>
+              </form>
+
+              <div className="exp-surface" data-surface="object" aria-label="真实检索结果" aria-live="polite">
+                <div className="exp-surface-head">
+                  <small>LIVE SEARCH · 真实只读检索</small>
+                  <p className="exp-surface-reason">{liveSearchHeadline(liveSearch, queryText)}</p>
+                </div>
+
+                {liveSearch.kind === "result" && liveSearch.materials.length > 0 && (
+                  <ul className="explore__list">
+                    {liveSearch.materials.map((material, index) => (
+                      <li className="explore__material" key={`${material.id}-${index}`}>
+                        <span className="explore__material-badge">{liveMaterialBadge(material)}</span>
+                        <p className="explore__material-snippet">{material.snippet}</p>
+                        <p className="explore__material-source">来源：{material.sourceRef || "未标注来源"}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {liveSearch.kind === "error" && (
+                  <p className="explore__gap" role="status">
+                    {liveSearchErrorText(liveSearch.reason)}
+                  </p>
+                )}
+
+                <p className="exp-surface-boundary">
+                  材料来自既有只读接口 GET /api/explore/search，只含通过 G5 独立资格校验的已发布成果；未命中处如实留白。
+                </p>
+              </div>
+            </div>
+
+            <div className="r4-exp-demo-aside">
+              {(liveSearch.kind === "error" ||
+                (liveSearch.kind === "result" && liveSearch.degraded)) && (
+                <button type="button" className="explore__insight-btn" onClick={retryLiveSearch}>
+                  重试检索
+                </button>
+              )}
+              <p className="explore__note">
+                检索只读、不写库也不保存会话。结果只含已发布且通过资格校验的材料，因此「没有命中」是合法结果，不会用相近内容顶替。
+              </p>
+              <p className="explore__note">
+                空间证据与本页检索相互独立；在「依据与原件」中可查看接口真实返回的空间主张与缺口。
+              </p>
+            </div>
           </div>
         }
         caption={
@@ -520,11 +719,37 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
               </div>
             )}
             <p className="r4-exp-caption__note">
-              探索真实知识库需要已获 G5 资格的内容与已关闭的推理证据门（H-13），并且交入对象必须逐项通过身份与资格核验。当前不会用演示样例或未验证内容充数。
+              真实只读检索 · 只呈现知识库中通过 G5 资格校验的已发布材料；未命中的部分如实留白，不用演示样例或未验证内容充数。
+              推理与证据闭环（H-13）、会话持久化（H-12）仍保持专业 HOLD。
             </p>
           </>
         }
-        evidence={<p className="explore__note">当前没有可展示的依据。</p>}
+        evidence={
+          <>
+            <p className="explore__section-title">空间证据 · GET /api/explore/spatial</p>
+            {liveSpatial.kind === "error" ? (
+              <div className="explore__spatial-note explore__spatial-note--strong" role="status">
+                <p>
+                  {liveSpatial.reason === "forbidden"
+                    ? "当前账号无权读取空间证据（403）；不做降级展示，也不以演示内容替代。"
+                    : "空间证据服务暂不可用；可以继续检索，不生成地图。"}
+                </p>
+                <button type="button" className="explore__spatial-retry" onClick={retryLiveSpatial}>
+                  重试
+                </button>
+              </div>
+            ) : (
+              <ExploreSpatialPanel
+                state={spatialPanelState}
+                visuals={[]}
+                onRetry={retryLiveSpatial}
+              />
+            )}
+            <p className="explore__note">
+              本面板只呈现真实返回的空间主张、证据状态与缺口；几何验证与地图投影均未实现，因此不绘制历史地图。
+            </p>
+          </>
+        }
       />
     );
   }
@@ -802,4 +1027,127 @@ function activeBranchSafe(model: ExplorationModelState | null) {
 
 function browserAvailable(object: DemoExplorationObject | null, kind: DemoSurfaceKind): boolean {
   return Boolean(object && object.availableSurfaces.includes(kind));
+}
+
+/** Live 检索响应中的材料：只保留本页真正渲染的字段，字段缺失即如实留空。 */
+interface LiveMaterial {
+  id: string;
+  kind: string;
+  snippet: string;
+  sourceRef: string;
+  epistemic: string;
+  year: number | null;
+}
+
+type LiveSearchError = "login_required" | "forbidden" | "bad_request" | "unavailable" | "network";
+
+type LiveSearchState =
+  | { kind: "idle" }
+  | { kind: "loading" }
+  | { kind: "result"; materials: LiveMaterial[]; degraded: boolean }
+  | { kind: "error"; reason: LiveSearchError };
+
+type LiveSpatialState =
+  | { kind: "loading" }
+  | { kind: "login_required" }
+  | { kind: "error"; reason: "forbidden" | "unavailable" | "network" }
+  | { kind: "ready"; panel: SpatialPanelState };
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+/** 逐条校验材料结构；空摘要不冒充结果，避免占位噪声。 */
+function toLiveMaterials(value: unknown): LiveMaterial[] {
+  if (!Array.isArray(value)) return [];
+  const materials: LiveMaterial[] = [];
+  for (const item of value) {
+    const record = asRecord(item);
+    if (!record) continue;
+    const snippet = typeof record.snippet === "string" ? record.snippet.trim() : "";
+    if (!snippet) continue;
+    materials.push({
+      id: typeof record.id === "string" ? record.id : snippet,
+      kind: typeof record.kind === "string" ? record.kind : "",
+      snippet,
+      sourceRef: typeof record.sourceRef === "string" ? record.sourceRef : "",
+      epistemic: typeof record.epistemic === "string" ? record.epistemic : "",
+      year: typeof record.year === "number" && Number.isFinite(record.year) ? record.year : null,
+    });
+  }
+  return materials;
+}
+
+const LIVE_KIND_LABELS: Record<string, string> = {
+  claim: "断言",
+  relation: "关系",
+  event: "事件",
+  present: "今日联系",
+  fragment: "探索路径",
+  evidence: "证据",
+};
+
+const LIVE_EPISTEMIC_LABELS: Record<string, string> = {
+  FACT_EVIDENCED: "有据可依",
+  SUPPORTED_CANDIDATE: "有据候选",
+  CONFLICTED: "着录分歧",
+  RESEARCH_LEAD: "研究线索",
+  UNSUPPORTED: "无支撑",
+  OPEN_QUESTION: "未决问题",
+  UNKNOWN: "认识档位未登记",
+};
+
+function liveMaterialBadge(material: LiveMaterial): string {
+  const parts = [
+    LIVE_KIND_LABELS[material.kind] ?? (material.kind || "未分类"),
+    LIVE_EPISTEMIC_LABELS[material.epistemic] ?? (material.epistemic || "认识档位未登记"),
+  ];
+  if (material.year != null) parts.push(String(material.year));
+  return parts.join(" · ");
+}
+
+function liveFocusKicker(state: LiveSearchState): string {
+  switch (state.kind) {
+    case "idle":
+      return "LIVE · 只读检索";
+    case "loading":
+      return "LIVE · 正在检索";
+    case "error":
+      return "LIVE · 检索不可用";
+    case "result":
+      if (state.degraded) return "LIVE · 降级无材料";
+      return state.materials.length === 0 ? "LIVE · 无命中" : `LIVE · 命中 ${state.materials.length} 条`;
+  }
+}
+
+function liveSearchHeadline(state: LiveSearchState, query: string): string {
+  switch (state.kind) {
+    case "idle":
+      return "输入对象名、地名或一个具体问题，检索真实知识库";
+    case "loading":
+      return `正在检索「${query}」…`;
+    case "error":
+      return liveSearchErrorText(state.reason);
+    case "result":
+      if (state.degraded) return "知识库当前不可用：这次检索没有返回任何材料";
+      if (state.materials.length === 0) return `真实知识库中没有与「${query}」匹配的已发布材料`;
+      return `命中 ${state.materials.length} 条已发布材料`;
+  }
+}
+
+function liveSearchErrorText(reason: LiveSearchError): string {
+  switch (reason) {
+    case "login_required":
+      return "请先登录后再检索真实知识库（401）；未登录时不展示替代内容。";
+    case "forbidden":
+      return "当前账号无权读取该检索结果（403）；不做降级展示。";
+    case "bad_request":
+      return "检索词为空或无效（400）；请输入具体对象名或问题。";
+    case "unavailable":
+      return "检索服务暂不可用或被降级，未取得任何材料；可以重试。";
+    case "network":
+      return "网络请求失败，未取得任何材料；可以重试。";
+  }
 }

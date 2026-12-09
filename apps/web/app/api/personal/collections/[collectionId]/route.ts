@@ -1,7 +1,8 @@
 import { createPersonalObjectsRepository, getNodePgPool } from "@mohen/data-access";
+import { getSession } from "../../../../../lib/session";
 import {
   UUID_RE, failureOf, hasOwnerOverride, parseExpectedVersion, personalFail, personalJson,
-  personalSessionToken, readObject,
+  personalTokenOf, readObject,
 } from "../../../../../lib/personal-api";
 
 export const runtime = "nodejs";
@@ -11,8 +12,9 @@ const STATUSES = new Set(["ACTIVE", "ARCHIVED", "DELETED"]);
 
 // G3 专题集更新/归档：CAS + 软删除（B3 V1.15 §11.7.4.4）。
 export async function PATCH(req: Request, { params }: { params: Promise<{ collectionId: string }> }) {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
   const { collectionId } = await params;
   if (!UUID_RE.test(collectionId)) return personalFail("RESOURCE_NOT_FOUND");
 
@@ -39,8 +41,9 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ collec
 }
 
 export async function DELETE(req: Request, { params }: { params: Promise<{ collectionId: string }> }) {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
   const { collectionId } = await params;
   if (!UUID_RE.test(collectionId)) return personalFail("RESOURCE_NOT_FOUND");
 

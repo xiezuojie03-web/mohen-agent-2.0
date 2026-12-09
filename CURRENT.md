@@ -4,6 +4,7 @@
 本轮MAB-STC06-AUDIT-RECTIFY-01代码/生产审计基线：GitHub main HEAD `3015701b75d38e667e9acd389a7f606f93780dce`；后续审计归档与本次文档纠偏均为文档提交，不改变上述被审计代码对象。
 最新唯一施工计划：PLAN V1.76；唯一B3施工图：V1.18。M5→PDW能力接续结论：M5既有Project/Research/Asset/DirectorPlan/Runner/WorkRevision/Publish/WATCH等真源保留，必须优先KEEP/ADAPT；PDW是体验与接续升级，不是重新开发M5。
 最新CI：run `48197991716` FAILURE；Typecheck、Unit、Production Boundary、K3 Traceability、Isolated DB Fixture静态预检、Production Build通过；Auth Coverage Gate失败，10条Personal API缺Route级鉴权/角色/归属覆盖。不得放宽鉴权门。
+2026-12-09 `MAB-STC06-PROD-GUARD-01`（本地，未推送）：10条Personal Route已改为Route级`getSession()`判空+`personalTokenOf(session)`，仓储全部update/delete显式带`principal_id = identity.current_app_principal_id()`并把跨Owner/不存在校正为404，新增负向测试；本地`check-auth-coverage --strict`已`missing_route_auth=0`，待远端CI复核。报告`tasks/results/MAB/STC06_生产保障缺口整改与本地接续报告_20261209_V1.0.md`。
 最新生产部署：`dpl_8DLWm9NQoSNBsEYyGyvAh2JaxH1P`，source commit `3015701b`，target=production，状态READY；本轮仅文档更新，不代表有新部署；READY不等于真实业务链验收。
 本轮审计报告：`tasks/results/MAB/STC06_M5_PDW_能力继承与真实接续断点审计报告_20261209_V1.0.md`。当前结论：`M5_CAPABILITY_PRESERVATION_CONFIRMED / PDW_LIVE_INTEGRATION_PARTIAL / STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / OWNER_ACCEPTANCE_NOT_RUN`。
 生产真实Owner体验入口按裁决`MAB-LIVE-FIRST-PROD-ACCEPT-01`使用现有生产Supabase＋Vercel，不再新建LIVE_TEST云端环境；但当前完整备份/还原证据为PARTIAL，跨Owner/匿名负向证明NOT_VERIFIED，均未满足最终准入/验收证据要求。专用真实测试账户存在；体验期只新建测试Project/作品，不触碰既有真实业务数据。
@@ -34,11 +35,11 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 - **Owner生产路线裁决：** `MAB-LIVE-FIRST-PROD-ACCEPT-01`生效；不新建LIVE_TEST云端环境，以现有Supabase生产库＋Vercel生产部署作为Owner真实体验入口。仅使用专用真实测试账户；体验期只新增专用测试Project/作品及其测试数据，不修改既有真实业务记录。生产RLS/GRANT整改仍为并行独立安全任务，未因本裁决自动授权。
 - **当前能力事实：** M5 Project/Research/Asset/DirectorPlan/WorkRevision/Runner/Publish/WATCH真实能力仍在；Personal G1—G3已落生产，Live UI已接入6个真实读取API；Studio Web已有来源选择/获取/生产执行/Gate入口。不得再使用“Personal Live未接线”或“Web无D00—D05入口”的旧结论。
 - **当前最前工程断点：** Studio来源获取链已有21条真实RESEARCH_LEAD并可选择，但12条Commons PDF和9条SHL资源页不符合现有适配器/载体白名单；原件尚未绑定真实Source，`project_source_unbound`继续阻断DirectorPlan/资格/发布。先以受支持载体跑通一条真实D00—D05正向链，再评估PDF载体扩展。
-- **当前CI断点：** run `48194928853` Auth Coverage FAIL，10条Personal API缺Route级鉴权/角色/归属覆盖；不得放松严格门。
-- **当前备份断点：** 已有110张表/10个自管Schema备份还原哈希证据，但排除Supabase托管Schema与Storage对象字节，且早于Personal/KAD1/A3迁移落生产；不代表当前完整生产系统已备份。需刷新当前Schema恢复证据。
+- **当前CI断点：** run `48194928853` Auth Coverage FAIL，10条Personal API缺Route级鉴权/角色/归属覆盖；不得放松严格门。**2026-12-09已本地定点修复**（Route级`getSession()`+`personalTokenOf`、仓储显式Principal作用域、跨Owner 404、负向测试20/20），本地严格门`missing_route_auth=0`；远端CI复核与推送按统一交付窗口执行。
+- **当前备份断点：** 生产只读核查（2026-12-09）：WAL归档`archive_mode=on`、`wal_level=logical`、`archived_count=871`/`failed_count=0`/最近归档`2026-12-09T00:36Z` → **ACTIVE**；PITR保留窗口与备份清单因无Supabase Management API凭据无法读取，且从未有恢复演练记录 → **NOT_VERIFIED**；库26MB、自管Schema（control23/identity2/personal12/studio14/publication7/public15/source15/world16/read_model6/meaning4/evidence6/mab_backup5）、迁移账本仅48条（最新`20261203104507`，Personal/KAD1/A3落生产未补登记），既有110表备份早于这些迁移 → **PARTIAL / NEED_REFRESH**；`auth.users=0`，真实账户在自管`public.users`；Storage私有桶`mohen-private-originals`（非公开、上限10MiB、3个对象合计261,664字节）**对象字节无备份/版本化证据 → NOT_VERIFIED**。数据库元数据备份与Storage字节备份必须分开表述。
 - **当前生产安全状态：** Supabase Advisor报告11张业务表RLS未启用、20个mutable search_path告警。只读权限核验未发现这些非public Schema对anon/authenticated开放USAGE或直接SELECT/INSERT；告警仍须保留为独立生产安全任务，不得擅自批量启用RLS。
-- **当前工作面接续：** HOME Live卡片为空；EXP Live不调用已有探索API；Admin部分治理队列仍是Fixture；WATCH进度未持久化；Personal真实读取已接通但兴趣/继续/旅程/WATCH关系未完成；全局MoHen Host Live不发送请求、不产生真实事件/Receipt。
-- **下一步：** 先定点同步B3 §18.4与Owner生产路线裁决、刷新备份/还原证据、关闭10条Personal Route Auth Coverage红灯并取得当前跨Owner/匿名负向测试证据；再用支持载体跑通Studio真实D00—D05和同一作品发布链；随后按专业授权接通HOME/EXP/Admin/WATCH/Personal/MoHen，最后执行R-01—R-13真实跨面回归与Owner签收。
+- **当前工作面接续：** EXP Live已接既有真实只读接口（`GET /api/explore/search`、`GET /api/explore/spatial`；401/403/400/5xx/降级/无命中均为诚实说明+重试，Demo分支零`/api`，未新增端点）；`/api/explore/sessions`只有POST无列表端点故未接入，会话持久化仍HOLD（H-12/H-13）。HOME Live卡片仍为空；Admin部分治理队列仍是Fixture；WATCH进度未持久化；Personal真实读取已接通但兴趣/继续/旅程/WATCH关系未完成；全局MoHen Host Live不发送请求、不产生真实事件/Receipt。
+- **下一步：** 统一窗口推送main并以远端CI复核Auth Coverage转绿；刷新备份/还原证据（建议本地隔离库导出—还原—哈希比对）并补Supabase备份/PITR保留周期确认（需Management API凭据）；再用支持载体跑通Studio真实D00—D05与同一作品发布链（PDF载体扩展须连D01阅读方法、Evidence Adapter、正文抽取、Gate与消费者合同一并设计）；随后按专业授权接通HOME/Admin/WATCH/Personal/MoHen，最后执行R-01—R-13真实跨面回归与Owner签收。
 - **本轮审计边界：** 只读审计；未修改应用代码、生产DB、Migration、RLS/GRANT、Storage、Runtime、Provider、Vercel配置或部署。
 
 ## 1. 当前授权与状态

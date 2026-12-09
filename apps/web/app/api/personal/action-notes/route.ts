@@ -1,7 +1,8 @@
 import { createPersonalObjectsRepository, getNodePgPool } from "@mohen/data-access";
+import { getSession } from "../../../../lib/session";
 import {
   UUID_RE, failureOf, hasOwnerOverride, idempotencyKeyOf, parseTypedRef, personalFail,
-  personalJson, personalSessionToken, readObject,
+  personalJson, personalTokenOf, readObject,
 } from "../../../../lib/personal-api";
 
 export const runtime = "nodejs";
@@ -11,8 +12,9 @@ export const dynamic = "force-dynamic";
 const NOTE_STATUS = new Set(["DRAFT", "SAVED", "HIDDEN"]);
 
 export async function GET() {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
   try {
     const repository = createPersonalObjectsRepository(getNodePgPool());
     return personalJson({ ok: true, notes: await repository.listNotes(token) });
@@ -22,8 +24,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
 
   const input = await readObject(req);
   if (!input) return personalFail("TYPED_REF_INVALID");

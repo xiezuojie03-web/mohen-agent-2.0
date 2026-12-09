@@ -39,6 +39,7 @@
     "guard:stage-handoff": "node scripts/guards/check-stage-handoff.mjs",
     "test:data-production": "node --test --experimental-test-isolation=none tests/data-production/*.test.mjs",
     "test:k3-db": "node scripts/test-k3-db.mjs",
+    "test:personal-auth": "node scripts/test-personal-auth-isolation.mjs",
     "guard:k3-traceability": "node scripts/guards/check-k3-traceability.mjs",
     "guard:isolated-db-fixtures": "node scripts/guards/check-isolated-db-fixtures.mjs",
     "guard:physical-model": "node scripts/guards/check-physical-data-model.mjs",

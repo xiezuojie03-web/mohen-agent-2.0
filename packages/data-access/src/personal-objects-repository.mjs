@@ -110,6 +110,30 @@ const DB_REASONS = [
   'GRANT_DENIED', 'RESOURCE_NOT_FOUND', 'IDENTITY_NOT_READY', 'PRINCIPAL_MISMATCH',
 ];
 
+// 归属校验探针：全部以 principal_id = identity.current_app_principal_id() 作用域，
+// 非本人或不存在一律 RESOURCE_NOT_FOUND（B3 §11.7.7.5：为防枚举隐藏未授权对象），
+// 本人对象但 expected_version 不符才是 VERSION_CONFLICT（409）。
+const OWNED_PROBE = {
+  save: 'select 1 from personal.personal_saves where save_id = $1::uuid and deleted_at is null '
+    + 'and principal_id = identity.current_app_principal_id() limit 1',
+  collection: 'select 1 from personal.personal_collections where collection_id = $1::uuid and deleted_at is null '
+    + 'and principal_id = identity.current_app_principal_id() limit 1',
+  note: 'select 1 from personal.personal_action_notes where note_id = $1::uuid and deleted_at is null '
+    + 'and principal_id = identity.current_app_principal_id() limit 1',
+  tag: 'select 1 from personal.personal_tags where tag_id = $1::uuid and deleted_at is null '
+    + 'and principal_id = identity.current_app_principal_id() limit 1',
+};
+
+async function throwConflictOrNotFound(client, kind, id) {
+  const { rows } = await client.query(OWNED_PROBE[kind], [id]);
+  throw new Error(rows.length ? 'VERSION_CONFLICT' : 'RESOURCE_NOT_FOUND');
+}
+
+async function assertOwnedCollection(client, collectionId) {
+  const { rows } = await client.query(OWNED_PROBE.collection, [collectionId]);
+  if (!rows.length) throw new Error('RESOURCE_NOT_FOUND');
+}
+
 function translate(error) {
   const message = error instanceof Error ? error.message : '';
   if (message.includes('duplicate key value') || message.includes('saves_relation_key')
@@ -183,10 +207,11 @@ export function createPersonalObjectsRepository(pool) {
         const { rows } = await client.query(
           `update personal.personal_saves set status = coalesce($2, status), ` +
           'label_snapshot = coalesce($3, label_snapshot), row_version = row_version + 1, updated_at = now() ' +
-          `where save_id = $1::uuid and deleted_at is null and row_version = $4::bigint returning ${SAVE_COLUMNS}`,
+          `where save_id = $1::uuid and deleted_at is null and row_version = $4::bigint ` +
+          'and principal_id = identity.current_app_principal_id() returning ' + SAVE_COLUMNS,
           [saveId, input.status ?? null, input.labelSnapshot ?? null, input.expectedVersion],
         );
-        if (!rows.length) throw new Error('VERSION_CONFLICT');
+        if (!rows.length) await throwConflictOrNotFound(client, 'save', saveId);
         return shape(rows[0], SAVE_MAP);
       });
     },
@@ -196,10 +221,10 @@ export function createPersonalObjectsRepository(pool) {
         const { rows } = await client.query(
           `update personal.personal_saves set deleted_at = now(), status = 'REMOVED', row_version = row_version + 1, ` +
           `updated_at = now() where save_id = $1::uuid and deleted_at is null and row_version = $2::bigint ` +
-          `returning ${SAVE_COLUMNS}`,
+          'and principal_id = identity.current_app_principal_id() returning ' + SAVE_COLUMNS,
           [saveId, expectedVersion],
         );
-        if (!rows.length) throw new Error('VERSION_CONFLICT');
+        if (!rows.length) await throwConflictOrNotFound(client, 'save', saveId);
         return shape(rows[0], SAVE_MAP);
       });
     },
@@ -234,10 +259,10 @@ export function createPersonalObjectsRepository(pool) {
           'description = coalesce($3, description), status = coalesce($4, status), ' +
           'row_version = row_version + 1, updated_at = now() ' +
           `where collection_id = $1::uuid and deleted_at is null and row_version = $5::bigint ` +
-          `returning ${COLLECTION_COLUMNS}`,
+          'and principal_id = identity.current_app_principal_id() returning ' + COLLECTION_COLUMNS,
           [collectionId, input.title ?? null, input.description ?? null, input.status ?? null, input.expectedVersion],
         );
-        if (!rows.length) throw new Error('VERSION_CONFLICT');
+        if (!rows.length) await throwConflictOrNotFound(client, 'collection', collectionId);
         return shape(rows[0], COLLECTION_MAP);
       });
     },
@@ -248,16 +273,17 @@ export function createPersonalObjectsRepository(pool) {
           `update personal.personal_collections set status = 'DELETED', deleted_at = now(), ` +
           `row_version = row_version + 1, updated_at = now() ` +
           `where collection_id = $1::uuid and deleted_at is null and row_version = $2::bigint ` +
-          `returning ${COLLECTION_COLUMNS}`,
+          'and principal_id = identity.current_app_principal_id() returning ' + COLLECTION_COLUMNS,
           [collectionId, expectedVersion],
         );
-        if (!rows.length) throw new Error('VERSION_CONFLICT');
+        if (!rows.length) await throwConflictOrNotFound(client, 'collection', collectionId);
         return shape(rows[0], COLLECTION_MAP);
       });
     },
 
     async listCollectionItems(sessionToken, collectionId) {
       return guarded(sessionToken, async (client) => {
+        await assertOwnedCollection(client, collectionId);
         const { rows } = await client.query(
           `select ${ITEM_COLUMNS} from personal.personal_collection_items ` +
           'where collection_id = $1::uuid order by position_key asc limit ' + MAX_LIST,
@@ -269,6 +295,7 @@ export function createPersonalObjectsRepository(pool) {
 
     async addCollectionItem(sessionToken, collectionId, input) {
       return guarded(sessionToken, async (client) => {
+        await assertOwnedCollection(client, collectionId);
         const principalId = await principalOf(client);
         const digest = digestOf({ collectionId, ...input });
         return replayOrCreate(client, {
@@ -305,7 +332,8 @@ export function createPersonalObjectsRepository(pool) {
       return guarded(sessionToken, async (client) => {
         const { rows } = await client.query(
           'delete from personal.personal_collection_items ' +
-          'where collection_id = $1::uuid and collection_item_id = $2::uuid returning collection_item_id::text as id',
+          'where collection_id = $1::uuid and collection_item_id = $2::uuid ' +
+          'and principal_id = identity.current_app_principal_id() returning collection_item_id::text as id',
           [collectionId, collectionItemId],
         );
         if (!rows.length) throw new Error('RESOURCE_NOT_FOUND');
@@ -365,10 +393,11 @@ export function createPersonalObjectsRepository(pool) {
           `update personal.personal_action_notes set note_title = coalesce($2, note_title), ` +
           'note_body = coalesce($3, note_body), note_status = coalesce($4, note_status), ' +
           'row_version = row_version + 1, updated_at = now() ' +
-          `where note_id = $1::uuid and deleted_at is null and row_version = $5::bigint returning ${NOTE_COLUMNS}`,
+          `where note_id = $1::uuid and deleted_at is null and row_version = $5::bigint ` +
+          'and principal_id = identity.current_app_principal_id() returning ' + NOTE_COLUMNS,
           [noteId, input.noteTitle ?? null, input.noteBody ?? null, input.noteStatus ?? null, input.expectedVersion],
         );
-        if (!rows.length) throw new Error('VERSION_CONFLICT');
+        if (!rows.length) await throwConflictOrNotFound(client, 'note', noteId);
         return shape(rows[0], NOTE_MAP);
       });
     },
@@ -378,10 +407,11 @@ export function createPersonalObjectsRepository(pool) {
         const { rows } = await client.query(
           `update personal.personal_action_notes set note_status = 'DELETED', deleted_at = now(), ` +
           `row_version = row_version + 1, updated_at = now() ` +
-          `where note_id = $1::uuid and deleted_at is null and row_version = $2::bigint returning ${NOTE_COLUMNS}`,
+          `where note_id = $1::uuid and deleted_at is null and row_version = $2::bigint ` +
+          'and principal_id = identity.current_app_principal_id() returning ' + NOTE_COLUMNS,
           [noteId, expectedVersion],
         );
-        if (!rows.length) throw new Error('VERSION_CONFLICT');
+        if (!rows.length) await throwConflictOrNotFound(client, 'note', noteId);
         return shape(rows[0], NOTE_MAP);
       });
     },
@@ -416,10 +446,11 @@ export function createPersonalObjectsRepository(pool) {
           'update personal.personal_tags set tag_name = coalesce($2, tag_name), ' +
           'normalized_name = coalesce($3, normalized_name), color_token = coalesce($4, color_token), ' +
           'row_version = row_version + 1, updated_at = now() ' +
-          `where tag_id = $1::uuid and deleted_at is null and row_version = $5::bigint returning ${TAG_COLUMNS}`,
+          `where tag_id = $1::uuid and deleted_at is null and row_version = $5::bigint ` +
+          'and principal_id = identity.current_app_principal_id() returning ' + TAG_COLUMNS,
           [tagId, name, name ? normalizeTagName(name) : null, input.colorToken ?? null, input.expectedVersion],
         );
-        if (!rows.length) throw new Error('VERSION_CONFLICT');
+        if (!rows.length) await throwConflictOrNotFound(client, 'tag', tagId);
         return shape(rows[0], TAG_MAP);
       });
     },
@@ -428,10 +459,11 @@ export function createPersonalObjectsRepository(pool) {
       return guarded(sessionToken, async (client) => {
         const { rows } = await client.query(
           'update personal.personal_tags set deleted_at = now(), row_version = row_version + 1, updated_at = now() ' +
-          `where tag_id = $1::uuid and deleted_at is null and row_version = $2::bigint returning ${TAG_COLUMNS}`,
+          `where tag_id = $1::uuid and deleted_at is null and row_version = $2::bigint ` +
+          'and principal_id = identity.current_app_principal_id() returning ' + TAG_COLUMNS,
           [tagId, expectedVersion],
         );
-        if (!rows.length) throw new Error('VERSION_CONFLICT');
+        if (!rows.length) await throwConflictOrNotFound(client, 'tag', tagId);
         return shape(rows[0], TAG_MAP);
       });
     },
@@ -483,7 +515,8 @@ export function createPersonalObjectsRepository(pool) {
       return guarded(sessionToken, async (client) => {
         const { rows } = await client.query(
           'delete from personal.personal_tag_assignments ' +
-          'where tag_id = $1::uuid and target_type = $2 and target_id = $3::uuid returning assignment_id::text as id',
+          'where tag_id = $1::uuid and target_type = $2 and target_id = $3::uuid ' +
+          'and principal_id = identity.current_app_principal_id() returning assignment_id::text as id',
           [input.tagId, input.targetType, input.targetId],
         );
         if (!rows.length) throw new Error('RESOURCE_NOT_FOUND');

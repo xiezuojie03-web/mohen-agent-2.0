@@ -1,7 +1,8 @@
 import { createPersonalObjectsRepository, getNodePgPool } from "@mohen/data-access";
+import { getSession } from "../../../../../lib/session";
 import {
   UUID_RE, failureOf, hasOwnerOverride, parseExpectedVersion, personalFail, personalJson,
-  personalSessionToken, readObject,
+  personalTokenOf, readObject,
 } from "../../../../../lib/personal-api";
 
 export const runtime = "nodejs";
@@ -9,8 +10,9 @@ export const dynamic = "force-dynamic";
 
 // G3 标签更新/删除：颜色只引用 UI Token 白名单（由前端约束），删除只解除关联（B3 V1.15 §11.7.4.6）。
 export async function PATCH(req: Request, { params }: { params: Promise<{ tagId: string }> }) {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
   const { tagId } = await params;
   if (!UUID_RE.test(tagId)) return personalFail("RESOURCE_NOT_FOUND");
 
@@ -36,8 +38,9 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ tagId:
 }
 
 export async function DELETE(req: Request, { params }: { params: Promise<{ tagId: string }> }) {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
   const { tagId } = await params;
   if (!UUID_RE.test(tagId)) return personalFail("RESOURCE_NOT_FOUND");
 

@@ -1,7 +1,8 @@
 import { createPersonalObjectsRepository, getNodePgPool } from "@mohen/data-access";
+import { getSession } from "../../../../../lib/session";
 import {
   UUID_RE, failureOf, hasOwnerOverride, parseExpectedVersion, personalFail, personalJson,
-  personalSessionToken, readObject,
+  personalTokenOf, readObject,
 } from "../../../../../lib/personal-api";
 
 export const runtime = "nodejs";
@@ -11,8 +12,9 @@ const STATUSES = new Set(["ACTIVE", "PAUSED", "REMOVED", "SOURCE_INVALID"]);
 
 // G3 PersonalSave 更新/移除：CAS 版本冲突不覆盖较新状态；移除为软删除（B3 §11.7.4.2/§11.7.4.3）。
 export async function PATCH(req: Request, { params }: { params: Promise<{ saveId: string }> }) {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
   const { saveId } = await params;
   if (!UUID_RE.test(saveId)) return personalFail("RESOURCE_NOT_FOUND");
 
@@ -38,8 +40,9 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ saveId
 }
 
 export async function DELETE(req: Request, { params }: { params: Promise<{ saveId: string }> }) {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
   const { saveId } = await params;
   if (!UUID_RE.test(saveId)) return personalFail("RESOURCE_NOT_FOUND");
 

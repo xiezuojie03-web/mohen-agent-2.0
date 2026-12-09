@@ -1,7 +1,8 @@
 import { createPersonalObjectsRepository, getNodePgPool } from "@mohen/data-access";
+import { getSession } from "../../../../../../lib/session";
 import {
   UUID_RE, failureOf, hasOwnerOverride, idempotencyKeyOf, parseTypedRef, personalFail,
-  personalJson, personalSessionToken, readObject,
+  personalJson, personalTokenOf, readObject,
 } from "../../../../../../lib/personal-api";
 
 export const runtime = "nodejs";
@@ -9,8 +10,9 @@ export const dynamic = "force-dynamic";
 
 // G3 专题集条目（B3 V1.15 §11.7.4.4）：跨类型专题集未签认前只允许单一 source_type（§11.7.9.2 第3项）。
 export async function GET(_req: Request, { params }: { params: Promise<{ collectionId: string }> }) {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
   const { collectionId } = await params;
   if (!UUID_RE.test(collectionId)) return personalFail("RESOURCE_NOT_FOUND");
   try {
@@ -22,8 +24,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ collect
 }
 
 export async function POST(req: Request, { params }: { params: Promise<{ collectionId: string }> }) {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
   const { collectionId } = await params;
   if (!UUID_RE.test(collectionId)) return personalFail("RESOURCE_NOT_FOUND");
 
@@ -49,8 +52,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ collect
 }
 
 export async function DELETE(req: Request, { params }: { params: Promise<{ collectionId: string }> }) {
-  const token = await personalSessionToken();
-  if (!token) return personalFail("AUTH_REQUIRED");
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
   const { collectionId } = await params;
   if (!UUID_RE.test(collectionId)) return personalFail("RESOURCE_NOT_FOUND");
 

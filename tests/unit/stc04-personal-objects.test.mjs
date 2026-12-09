@@ -105,6 +105,8 @@ it('G3 幂等键复用同体返回同回执，异体返回 IDEMPOTENCY_KEY_REUSE
 it('G3 CAS 冲突与软删除不物理删除', async () => {
   const { pool, calls } = fakePool((sql) => {
     if (/update personal\.personal_saves/i.test(sql)) return { rows: [] };
+    // 归属探针命中：本人对象，但 expected_version 不符。
+    if (/^select 1 from personal\.personal_saves/i.test(sql)) return { rows: [{ '?column?': 1 }] };
     return { rows: [] };
   });
   const repository = createPersonalObjectsRepository(pool);
@@ -114,6 +116,44 @@ it('G3 CAS 冲突与软删除不物理删除', async () => {
   );
   const update = calls.find((call) => /update personal\.personal_saves/i.test(call.sql));
   assert.match(update.sql, /deleted_at is null and row_version = \$4::bigint/);
+  assert.match(update.sql, /principal_id = identity\.current_app_principal_id\(\)/);
+});
+
+it('G3 跨 Owner / 不存在对象一律 404，不暴露他人对象存在性', async () => {
+  const { pool, calls } = fakePool((sql) => {
+    if (/^(update|delete|select 1 from) personal\./i.test(sql)) return { rows: [] };
+    return { rows: [] };
+  });
+  const repository = createPersonalObjectsRepository(pool);
+
+  for (const [label, run] of [
+    ['save PATCH', () => repository.updateSave('signed-session-attestation', SAVE, { status: 'PAUSED', expectedVersion: 1 })],
+    ['save DELETE', () => repository.removeSave('signed-session-attestation', SAVE, 1)],
+    ['collection PATCH', () => repository.updateCollection('signed-session-attestation', SAVE, { title: null, expectedVersion: 1 })],
+    ['collection DELETE', () => repository.deleteCollection('signed-session-attestation', SAVE, 1)],
+    ['note PATCH', () => repository.updateNote('signed-session-attestation', SAVE, { noteBody: null, expectedVersion: 1 })],
+    ['note DELETE', () => repository.deleteNote('signed-session-attestation', SAVE, 1)],
+    ['tag PATCH', () => repository.updateTag('signed-session-attestation', SAVE, { colorToken: null, expectedVersion: 1 })],
+    ['tag DELETE', () => repository.deleteTag('signed-session-attestation', SAVE, 1)],
+    ['collection items GET', () => repository.listCollectionItems('signed-session-attestation', SAVE)],
+    ['collection items POST', () => repository.addCollectionItem('signed-session-attestation', SAVE, {
+      sourceRef: { sourceType: 'work_revision', sourceId: WORK, sourceRevision: REV },
+      positionKey: 'a',
+    })],
+    ['collection items DELETE', () => repository.removeCollectionItem('signed-session-attestation', SAVE, KEY)],
+    ['tag unassign', () => repository.unassignTag('signed-session-attestation', {
+      tagId: SAVE, targetType: 'SAVE', targetId: KEY,
+    })],
+  ]) {
+    await assert.rejects(run, (error) => error.message === 'RESOURCE_NOT_FOUND', label + ' 应返回 RESOURCE_NOT_FOUND');
+  }
+
+  // 所有写路径都必须带 Principal 作用域，不能只依赖 RLS 缺省。
+  for (const call of calls) {
+    if (/^update personal\.|^delete from personal\./i.test(call.sql)) {
+      assert.match(call.sql, /principal_id = identity\.current_app_principal_id\(\)/);
+    }
+  }
 });
 
 it('G3 迁移落实 typed ref 注册表、精确 Revision 解析与关系删除边界', () => {

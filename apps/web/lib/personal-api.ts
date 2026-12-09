@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { signDatabaseSessionToken } from "./auth";
-import { getSession } from "./session";
+import type { Session } from "./session";
 
 // G3 个人对象 API 公共边界（B3 V1.15 §11.7.7.2/§11.7.7.5）。
 // Owner 只来自可信 Session；私有响应一律 no-store；错误码按设计矩阵映射。
@@ -44,9 +44,11 @@ export function failureOf(error: unknown) {
   return personalFail(REASON_STATUS[reason] ? reason : "PERSONAL_SERVICE_UNAVAILABLE");
 }
 
-export async function personalSessionToken(): Promise<string | null> {
-  const session = await getSession();
-  if (!session) return null;
+/**
+ * Route 级边界：只有可信 Session 才能签发数据库会话令牌（PDM-03：Owner 不接受任何客户端提交）。
+ * 调用方必须先 `await getSession()` 判空返回 AUTH_REQUIRED，再调用本函数。
+ */
+export function personalTokenOf(session: Session): string {
   return signDatabaseSessionToken(session);
 }
 
