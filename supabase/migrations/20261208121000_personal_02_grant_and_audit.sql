@@ -505,7 +505,14 @@ grant execute on function personal.activate_personal_data_grant(uuid, text, text
 grant execute on function personal.revoke_personal_data_grant(uuid, text, bigint) to mohen_app_runtime;
 grant execute on function personal.suspend_personal_data_grant(uuid, text, bigint) to mohen_app_runtime;
 -- 到期投影属维护路径，不下放给普通请求身份。
-grant execute on function personal.expire_due_personal_data_grants() to mohen_app;
+-- `mohen_app` 是既有维护角色，只在确实存在它的实例（生产）上授予；全新隔离实例
+-- 没有该角色，若直接 GRANT 会整条迁移失败（CI M1 authenticated HTTP acceptance）。
+do $$
+begin
+  if exists(select from pg_roles where rolname = 'mohen_app') then
+    grant execute on function personal.expire_due_personal_data_grants() to mohen_app;
+  end if;
+end $$;
 
 alter table personal.personal_data_grants enable row level security;
 alter table personal.personal_data_grant_events enable row level security;
