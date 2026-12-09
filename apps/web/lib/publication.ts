@@ -5,7 +5,7 @@ import { readJsonColumn } from "./db-json";
 import { queryRows, queryValue, run } from "@mohen/data-access";
 import { reflowWorkToAssets } from "./asset-reflow";
 import { requireIndependentWorkPublicationG5, requireCurrentWorkConsumerQualification } from "./work-publish-qualification";
-import { PUBLISHED_WORKS_SQL, STUDIO_REVISION_WATCHABLE_SQL, LEGACY_PUBLISHED_WORKS_SQL, isAbsentStudioPublicationSchema } from "./publication-watch-sql.mjs";
+import { PUBLISHED_WORKS_SQL, STUDIO_REVISION_WATCHABLE_SQL, LEGACY_PUBLISHED_WORKS_SQL, TEST_MODE_PUBLISHED_WORKS_SQL, isAbsentStudioPublicationSchema } from "./publication-watch-sql.mjs";
 import { formalSubmit, formalPublish, formalWithdraw, getFormalRevision, getLatestFormalRevisionByWork, listFormalSubmitted, listFormalPendingReview } from "./formal-publication-chain";
 import { ensureStudioWorkQualification } from "./studio-formal-qualification";
 import { createHash, randomUUID } from "node:crypto";
@@ -27,6 +27,9 @@ export interface PublishedWork {
    * `publication`; MHKA Studio works are `studio`. One pointer table, no second
    * publication truth. */
   source_schema?: "publication" | "studio";
+  /** 体验发布标记（Owner 2026-12-10）：true 表示该指针仅供开发/体验期读取，
+   * 不构成独立 G5 资格、不构成专业结论；界面必须如实标注。 */
+  test_mode?: boolean;
 }
 
 export interface SubmittedWork {
@@ -449,6 +452,14 @@ export async function listPublished(): Promise<PublishedWork[]> {
 export async function listWatchEligible(): Promise<PublishedWork[]> {
   const published = await listPublished();
   const allowed: PublishedWork[] = [];
+  // 体验发布（Owner 2026-12-10）：仅当开关开启时读取 test_mode 指针，且不与真实资格混同。
+  // 关闭开关（对外运作）即回到「逐件当前资格审查」的严格语义；读取失败同样按严格语义处理。
+  if (process.env.MOHEN_ALLOW_TEST_PUBLICATIONS === "true") {
+    try {
+      const testWorks = await queryRows(TEST_MODE_PUBLISHED_WORKS_SQL) as unknown as PublishedWork[];
+      for (const work of testWorks) allowed.push({ ...work, test_mode: true });
+    } catch { /* 迁移未就绪：不降级、不冒充，保持严格真实运作 */ }
+  }
   for (const work of published) {
     let content: Record<string, unknown> = {};
     try { content = readJsonColumn<Record<string, unknown>>(work.content, {}); }
