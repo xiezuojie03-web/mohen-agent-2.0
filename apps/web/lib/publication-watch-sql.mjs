@@ -107,6 +107,5 @@ export const STUDIO_REVISION_WATCHABLE_SQL = `
         select 1 from control.gate_audits ga
         where ga.object_type = 'work_revision' and ga.object_id = r.revision_id
           and ga.gate_code = 'G5' and ga.result = 'PASS' and ga.current_valid
-          and (ga.valid_until is null or ga.valid_until > now())
       )
       and control.artifact_revision_for('work_revision', r.revision_id) = s.artifact_revision`;

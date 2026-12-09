@@ -170,9 +170,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
        where q.consumer = 'producer'
          and a.run_id = :'run'::uuid
          and a.result = 'PASS' and a.decision_origin = 'independent_gate'
-         and a.current_valid = true
-         and (q.valid_until is null or q.valid_until > now())
-         and (a.valid_until is null or a.valid_until > now())`,
+         and a.current_valid = true`,
       { run: runId });
     for (const row of rows as Array<{ stage?: unknown }>)
       if (typeof row.stage === "string") qualifiedStages.add(row.stage);

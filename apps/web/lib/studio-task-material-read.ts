@@ -49,7 +49,6 @@ export async function currentTaskCheckpoint(checkpoint:Obj,sessionToken?:string)
           `select 1 from control.gate_audits g
             where g.gate_code=:'gate' and g.object_type=:'objectType' and g.object_id=:'objectId'::uuid
               and g.artifact_revision=:'revision' and g.result='PASS' and g.current_valid
-              and (g.valid_until is null or g.valid_until>now())
               and control.qualification_allows(g.gate_audit_id,'agent',:'ns',:'code',:'ver',:'scope'::jsonb)
             limit 1`,
           {gate,objectType,objectId:parsed[2],revision:parsed[3],

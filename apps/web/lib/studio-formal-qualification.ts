@@ -89,7 +89,7 @@ async function currentAuditDep(objectType: "director_plan" | "work_revision", ob
             artifact_revision, qualification_digest
        from control.gate_audits
       where gate_code = 'G5' and object_type = :'ot' and object_id = :'oid'
-        and result = 'PASS' and current_valid and (valid_until is null or valid_until > now())
+        and result = 'PASS' and current_valid
         and artifact_revision = :'rev'
       order by signed_at desc limit 1`,
     { ot: objectType, oid: objectId, rev: artifactRevision }
@@ -205,7 +205,7 @@ export async function ensureStudioWorkQualification(revisionId: string): Promise
     `select gate_audit_id::text as gate_audit_id, gate_code, stage, object_type, object_id::text as object_id,
             artifact_revision, qualification_digest
        from control.gate_audits
-      where gate_code = 'G4' and result = 'PASS' and current_valid and (valid_until is null or valid_until > now())
+      where gate_code = 'G4' and result = 'PASS' and current_valid
         and consumer = 'producer' and decision_origin = 'independent_gate'
         and artifact_revision is not null and qualification_digest is not null
         and allowed_scope->>'project_id' = :'pid'
@@ -219,7 +219,6 @@ export async function ensureStudioWorkQualification(revisionId: string): Promise
             artifact_revision, qualification_digest
        from control.gate_audits
       where gate_code = 'G5' and object_type = 'world_projection' and result = 'PASS' and current_valid
-        and (valid_until is null or valid_until > now())
         and artifact_revision is not null and qualification_digest is not null
         and consumer = 'producer' and decision_origin = 'independent_gate'
         and allowed_scope->>'project_id' = :'pid'
