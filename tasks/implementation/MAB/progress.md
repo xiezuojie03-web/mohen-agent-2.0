@@ -3578,3 +3578,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **R-01—R-13：** PASS 2 项（R-03／R-05）、部分 PASS 2 项（R-07 读／R-09 个人域）、HOLD 4 项（R-02／R-06／R-11／API-081）、NOT_VERIFIED 5 项（R-01／R-04／R-08／R-10／R-13）、NOT_RUN 1 项（R-12）；未执行不写 PASS。
 - **结论：** `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / OWNER_ACCEPTANCE_NOT_RUN`；STC-06 **未准出**。解除阻断须 Owner 明确授权新增生产环境变量（真实 Runtime／生产配置变更）。
 - **证据：** `tasks/results/MAB/STC06_ACCEPTANCE_JOURNEY_EVIDENCE_20261209T03511.json`；报告 `STC06_生产保障缺口整改与本地接续报告_20261209_V1.0.md` §12（并修正 §11.2 第 5 步此前"能看到真实已发布作品"的失实表述）。
+
+## 2026-12-09｜`MAB-STC06-PROD-ENV-01`｜Owner 授权后补齐生产资格/执行/Gate 配置并复测
+
+- **起始 HEAD：** `42e6bccb`（CI success）。
+- **授权：** Owner 2026-12-09 明确「授权」按 preview 同值为 production 只新增环境变量。
+- **执行：** 向 Vercel production target 新增 35 个变量（`MOHEN_G5_CONTEXTS`、`MOHEN_CLOUD_EXECUTION_ENABLED`、`MOHEN_D00_*`、`MOHEN_D01/D02/D03/D05_ISSUE_URL`、`MOHEN_D01_ISSUE_CREDENTIAL`、`MOHEN_EXECUTION_AUTH_*`、`MOHEN_GATE_MACHINE_DATABASE_URL`、`MOHEN_GATE_REVIEW_*`、`MOHEN_INDEPENDENT_GATE_VERIFY_*`、`MOHEN_PRIVATE_D02_*`、`MOHEN_PRIVATE_WORKER_DATABASE_PASSWORD`、`MOHEN_PRODUCER_DATABASE_PASSWORD`）；**未改任何既有值、未删任何变量**；preview 本身为空值的项未复制。`MOHEN_G5_CONTEXTS.agent.scope.project_id` 按生产语义改为本轮生产测试 Project（结构与 purpose 不变）。
+- **生效部署：** `dpl_3aVo63H2iXNMsxnW5Qs4UbH13dFJ`（source `42e6bccb`，production，READY，别名 `mohen-agent-2-0.vercel.app`）；本次部署只为注入新变量，无应用代码变更。
+- **复测：** 26 PASS／4 NOT_VERIFIED／3 HOLD（证据 `STC06_ACCEPTANCE_JOURNEY_EVIDENCE_20261209T04041.json`）。阻断前移：`/api/mohen/ask` 只剩 `PERSISTENT_TOOL_LEDGER_REQUIRED`（依赖 `public.study_asset_receipts.task_id → public.research_tasks.task_id` 真实任务行，属 R-01 Host Runtime 能力，不是配置）；Studio 研究由 `AGENT_QUALIFICATION_CONTEXT_REQUIRED` 前移到 `FORMAL_G0_G4_READ_NOT_AUTHORIZED_OR_UNAVAILABLE`（新测试项目无 D00—D05 产物）。WATCH 仍 0 件。
+- **剩余阻断（非配置可解）：** `MOHEN_CLOUD_EXECUTOR_URL`／`_CREDENTIAL`／`_PROTECTION_BYPASS`、`MOHEN_D00_CREATOR_TASK_ID`、`MOHEN_D04_ISSUE_URL`、`MOHEN_PRIVATE_WORKER_DATABASE_URL`、`MOHEN_PRODUCER_DATABASE_URL` 在 preview 即为空 → 无执行器即无形式化材料→无 WorkRevision→无 G5→无可发布→WATCH 空。G5 属独立治理签发，本轮未自签、未对既有 5 个"已批准未发布"studio 修订补发或发布。
+- **未修改：** 生产 DB/Schema/Migration、RLS/GRANT、Storage、Runtime 代码、应用代码均未改；既有真实业务记录未动。
+- **结论：** STC-06 仍 `IMPLEMENTATION_IN_PROGRESS / INTEGRATION_ACCEPTANCE_NOT_READY / OWNER_ACCEPTANCE_NOT_RUN`，未准出。报告 §13。
