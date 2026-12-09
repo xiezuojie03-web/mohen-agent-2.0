@@ -3674,3 +3674,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **验证：** 部署后 `/api/public/works` = `{"ok":true,"works":[]}`、`/`、`/watch`、`/explore` 均 200、`/studio` 对匿名 307 到登录；即**配置已修但目录仍空**，因为无任何作品持有当前有效观看资格。不写 WATCH PASS。
 - **边界：** 未自签或代签任何 Gate；未改动任何 `gate_audits`／`qualification_current`／`gate_reviewer_bindings`／发布指针与作品内容；未触碰既有真实业务记录。生产仅一次环境变量更新与一次部署（源 `30fcd60c`）。
 - **现状与待决：** 要让 WATCH 真实有内容，需（A）重跑 `01168ebf` 所属来源的 D01—D05（含外部模型成本与门签发），或（B）用六门仍 CURRENT 的 run `8b54dee9…` 走 Studio 正规链产出一部新作品。二者都涉及生产再执行或新作品内容取向，未自行选择。
+
+## 2026-12-10｜`MAB-STC06-CONSUMER-QUAL-01`｜资格改为内容绑定 + 补办消费签发授权（Owner 授权执行）
+
+- **Owner 授权：** 2026-12-10 明示「授权补办 visual_stage／agent／watch 消费授权，并把资格有效期改为内容变化失效」，并指出「按日历过期本来就不合理」。
+- **迁移 `20261210120000_gate_qualification_content_bound_validity.sql`：** `control.current_qualification_is_valid` 移除全部墙钟比较（`q.valid_from/valid_until`、`b.valid_from/valid_until`），保留实质判据：`decision_origin='independent_gate'`、`result='PASS'`、`current_valid`、审计与资格窗口一致、`artifact_revision` 同时等于资格值与 `artifact_revision_for()` 当前值（内容一改即失效）、用户 active、策略 enabled、reviewer 绑定存在且 `active`（撤权即刻生效）、`dependency_snapshot` 上游指纹与 artifact 逐条一致（上游一改连带失效）。
+- **授权登记 `tasks/results/STC06_CONSUMER_QUALIFICATION_PROVISIONING_20261210.sql`：** 生产 `control.gate_reviewer_bindings` 此前只有 producer 与 watch(Owner)，**visual_stage 与 agent 从未办过**。本次为机器评审身份 `mohen_gate_signer_m5_machine` 登记 visual_stage（`mohen.experience/display/1` + `{requested_action:'display'}`）、agent（`mohen.research/agent_read/1` + `{requested_action:'read'}`）、watch（`mohen.watch/display/1` + `{mode:'public_watch'}`），并把 Owner 身份 watch 绑定同步为远期；`valid_until` 置 2999，实际失效交由内容指纹与 `active` 撤权。脚本自带准入自检。
+- **应用与验证（生产）：** 两文件在同一事务内应用成功。复验：新鲜 run `8b54dee9…` 六门 `current_qualification_is_valid` **全部 true**；按内容类型统计 `producer` 21 条中 2 条 valid，`agent` 297 条 **0**、`visual_stage` 257 条 **0**、`watch` 20 条 **0**。
+- **关键发现（不可回避）：** 上述 0 并非配置问题。生产 G5 审计按来源分：`legacy_untrusted` **554 条**、`independent_gate` 仅 41 条；且这 41 条的 `artifact_revision` 与当前内容指纹已不一致（`ARTIFACT_MATCH` 全为 0）。即历史 L1—L5 成果（132 证据指针／63 发现路径／42 故事种子／6 部已发布作品）**从未有过与当前内容绑定合格的独立签发记录**。补授权与取消日历过期都不能把它们救活——这一点与 Owner「数据都在为什么不能用」的直觉相反，必须如实说明。
+- **配置：** 生产 `MOHEN_G5_CONTEXTS` 已由「仅 agent」扩为 agent＋watch＋visual_stage，与上面登记的 purpose/scope 逐字一致；部署 `mohen-agent-2-0-c76zf91yn-napoles1`，别名 `mohen-agent-2-0.vercel.app`。
+- **仍然空的（如实）：** `/api/public/works` = `{"ok":true,"works":[]}`；`/api/explore/spatial` = `available:false`、五类计数全 0。修复的是「判定不再因日历过期而集体失效」与「授权缺口」，不等于内容已合格。
+- **下一步（不需再授权）：** 用当前唯一全链有效的 run `8b54dee9…`（六门 true 至内容变化为止）产出一部作品：作品修订 → 部署内 `ensureStudioWorkQualification` 走机器评审签 G5 → 投稿/裁决/发布 → 再签 watch 观看资格 → WATCH 与 EXP 出内容。签发全程在部署内完成（生产会话密钥为 Vercel 敏感值，执行方读不到，符合「签发凭证不进外部」）。
+- **边界：** 未自签或代签任何 Gate（本轮只登记签发授权、未产生任何 gate_audit）；未修改既有审计、资格、发布指针与作品内容；生产侧为一次迁移、一次授权登记、一次环境变量更新与一次部署。
