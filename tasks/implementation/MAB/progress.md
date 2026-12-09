@@ -3641,3 +3641,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **推论（证据层：PRODUCTION_READ_ONLY + LOCAL_API_PROBE）：** 应用内 SHL 文本获取路径在生产实际不可用；因此 `privateD02Request` 要求的 C01 载体在当前生产环境**没有可用的获取通道**。这不是 PDW UI 问题，也不是 M5 能力缺失，而是“境内来源 × 境外执行区域”的可得性问题。
 - **未执行：** 未上传未绑定原件、未手改 `private_source_registrations`、未用他人项目原件、未改生产区域或新增代理服务、未触碰 Owner 真实项目数据。
 - **待决（需 Owner 一项授权）：** ①新增一个境内可达的获取服务（与 `mohen-gate-signer` 同构的独立 Vercel 项目，例如 hkg1），由它代取 SHL 正文并回到生产链路；或 ②把 web 生产函数区域由 iad1 切到 hkg1；或 ③接受 C02 扫描页为载体，另行授权实现“独立支持的转写”专业方法。三者都涉及新的经营范围/成本/区域配置，不属执行方可单方面决定。
+
+## 2026-12-09｜`MAB-STC06-C01-LAND-01`｜C01 文本原件已真实落地并绑定；D00 执行授权边界显现
+
+- **Owner 裁决：** 选择“复用 M5 本地落地工具”（2026-12-09，本轮）。据此把 `tools/land-shl-original.mjs` 的存储后端改为与 `apps/web/app/api/studio/attachments/route.ts` 同一开关（`MOHEN_PRIVATE_ORIGINAL_LOCAL_FS==='true'` 走本地 FS，否则走 Supabase 私有存储），避免“远程落库却写本地目录”的错配。
+- **真实获取：** 本机以生产同款检索参数直取 `shnh/dmz/webapi/geonames/list?type=3&freetext=金泽`（HTTP 200，1014 字节原始响应，`description` 145 字，含“古名白苎里…迎祥桥、普济桥、万安桥”），按 M5 口径以**接口原始响应字节**留存为 `text/plain`。
+- **真实落库（生产，QA 新项目 `10007de4-ba96-46d6-9f67-beb603399ea1`）：** `original_id=26d72db0-545a-45a7-b041-c4bc427a49b7`、`state=STORED_VERIFIED`、`byte_size=1014`、`sha256=c27f3414…`；L0 登记 `source_id=a5d5cd17…`／`source_version_id=060c8c2e…`／`raw_item_id=d21c70de…`，`storage_ref=mohen-private-originals/10007de4…/26d72db0….bin`。经生产 API 复核：`registration_state=BOUND`、`content_type=text/plain`。工具自检 `d00_lookup` 报 `STUDIO_IDENTITY_REQUIRED` 是自签令牌 30s TTL 在 40s 落地过程中过期所致（已用数据库侧 `control.current_app_user_id()` 单独验证同一密钥可签出正确身份），绑定本身经 API 复核为真。
+- **新发现的第二个生产上限（只读+实测）：** `apps/web/app/api/studio/research-tasks/[id]/production/route.ts` 只接受 `to_stage='D00'`，未给时 `cloudProductionEndStage` 默认 `D02`；`from_stage` 只接受 `D01`。即产品路径**最多只能驱动 D00→D02**，D03—D05 虽有云端执行器、授权服务与 D02—D05 续跑 provider，却没有任何产品入口。
+- **D00 执行授权边界（实测，未绕过）：** 对新项目真实派发 `POST …/production {original_id:26d72db0…, page_number:1}` → `400 production_cloud_execution_hold`，run `5a961a64-3449-40ff-9793-cb58cef9e9cc` 终态 `HOLD/D00 CLOUD_EXECUTOR_PROCESS_FAILED`，脱敏 stderr 为 `EXECUTION_DYNAMIC_TOKEN_REJECTED:403`（`assertStageExecutionAuthorized → fetchStageToken`）。即 `mohen-d00-authority` 只对唯一预置批准绑定签发 D00 阶段令牌，新项目新 run 不在批准范围。按“不自签 D00 执行授权”红线，本轮**未**改 `MOHEN_D00_APPROVED_RUN`、未重新生成绑定文件。
+- **临时数据披露：** 本轮在生产 QA 账户下新增测试项目 `10007de4…`（标题“STC-06 Live 文本链 QA 项目”）与其研究任务 `d04a1e8f…`，并为旧 QA 项目 `a09e2686…` 新建两条研究任务 `091cdc43…`、`2be35b7e…`（0 线索，仅用于证伪“已有原件即跳过发现”）。均为 QA 测试数据，未触碰既有真实业务记录。
+- **待 Owner 一项授权：** 为 run `5a961a64…`（或新项目上另行指定的一次运行）签发 D00 执行批准绑定；同时授权把生产路由的 `to_stage`／`from_stage` 扩到 D03—D05（当前仅 D00/D01），否则 C01 全链在生产无入口。

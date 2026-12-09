@@ -13,12 +13,20 @@
 import { randomUUID, createHmac } from "node:crypto";
 import fs from "node:fs";
 import { getNodePgPool, queryRows, run } from "../packages/data-access/src/index.mjs";
-import { createLocalPrivateOriginalStorage, originalHash, MAX_ORIGINAL_BYTES } from "../packages/data-access/src/private-original-storage.mjs";
+import { createLocalPrivateOriginalStorage, createPrivateOriginalStorage, originalHash, MAX_ORIGINAL_BYTES } from "../packages/data-access/src/private-original-storage.mjs";
 import { createPrivateOriginalRepository } from "../packages/data-access/src/private-original-repository.mjs";
 import { createPrivateSourceRegistrationRepository } from "../packages/data-access/src/private-source-registration-repository.mjs";
 import { extractDctJpeg } from "./lib/shl-page-pdf.mjs";
 
 const PROVIDER = "shanghai-library";
+// Same switch as apps/web/app/api/studio/attachments/route.ts: the workstation
+// uses the local filesystem backend, every remote (Supabase) target uses the
+// private storage service. A remote landing must never write bytes to a local
+// directory the deployed Runner cannot read.
+function privateStorage() {
+  if (process.env.MOHEN_PRIVATE_ORIGINAL_LOCAL_FS === "true") return createLocalPrivateOriginalStorage();
+  return createPrivateOriginalStorage();
+}
 const arg = (name, fallback = null) => {
   const i = process.argv.indexOf(`--${name}`);
   return i >= 0 ? process.argv[i + 1] : fallback;
@@ -158,7 +166,7 @@ async function landText() {
   if (typeof secret !== "string" || !secret) throw new Error("MOHEN_DATABASE_SESSION_SECRET missing");
   const token = makeToken(owner, secret);
   const pool = getNodePgPool();
-  const storage = createLocalPrivateOriginalStorage();
+  const storage = privateStorage();
   const repository = createPrivateOriginalRepository(pool);
 
   const reserved = await repository.reserve({
@@ -284,7 +292,7 @@ async function main() {
   if (typeof secret !== "string" || !secret) throw new Error("MOHEN_DATABASE_SESSION_SECRET missing");
   const token = makeToken(owner, secret);
   const pool = getNodePgPool();
-  const storage = createLocalPrivateOriginalStorage();
+  const storage = privateStorage();
   const repository = createPrivateOriginalRepository(pool);
 
   // 1) 私有原件：预留 → 写字节（不覆盖） → 回读校验 → 定稿为 STORED_VERIFIED。
