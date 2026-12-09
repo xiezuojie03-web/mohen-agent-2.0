@@ -68,7 +68,8 @@ from deps x
  left join control.gate_candidates c on c.candidate_id = a.candidate_id
  left join control.qualification_current q on q.gate_audit_id = a.gate_audit_id
  left join public.users u on u.user_id = a.reviewer_user_id
- left join control.gate_policy_versions p on p.gate_code = a.gate_code and p.rule_version = a.rule_version`;
+ left join control.gate_policy_versions p on p.gate_code = a.gate_code and p.rule_version = a.rule_version
+order by a.gate_code, a.object_type`;
 
 type ChainRow = {
   gate_code: string; object_type: string;
@@ -89,15 +90,14 @@ export async function getWorkQualificationStatus(
 
   const body = content && typeof content === "object" ? (content as Record<string, unknown>) : {};
   const media = Array.isArray(body.media) ? body.media : [];
-  if (!media.length && body.rights_acknowledged !== true) {
-    return { ...base, state: "rights_blocked", reason: "本作无媒体，但未声明「不含第三方媒体」（rights_acknowledged）" };
-  }
-  if (media.some((m) => !m || typeof m !== "object"
-      || (m as Record<string, unknown>).rights_status !== "cleared"
-      || typeof (m as Record<string, unknown>).license !== "string"
-      || !String((m as Record<string, unknown>).license).trim())) {
-    return { ...base, state: "rights_blocked", reason: "媒体权利未逐项 cleared 或缺少许可依据" };
-  }
+  const rightsProblem = !media.length && body.rights_acknowledged !== true
+    ? "本作无媒体，但未声明「不含第三方媒体」（rights_acknowledged）"
+    : media.some((m) => !m || typeof m !== "object"
+        || (m as Record<string, unknown>).rights_status !== "cleared"
+        || typeof (m as Record<string, unknown>).license !== "string"
+        || !String((m as Record<string, unknown>).license).trim())
+      ? "媒体权利未逐项 cleared 或缺少许可依据"
+      : null;
 
   const g5 = await queryRows(
     `select g.gate_audit_id::text as id, g.object_type,
@@ -115,9 +115,18 @@ export async function getWorkQualificationStatus(
 
   const latest = g5[0];
   if (!latest) {
-    return { ...base, reason: "该版本没有任何观看资格签发记录（缺独立签发的 G5 观看资格）" };
+    return {
+      ...base,
+      state: "never_qualified",
+      reason: rightsProblem
+        ? `该版本从未取得观看资格（无独立签发的 G5 观看资格）；另有权利问题：${rightsProblem}`
+        : "该版本从未取得观看资格（无独立签发的 G5 观看资格）",
+    };
   }
   const stamped: WorkQualificationStatus = { ...base, signed_at: latest.signed_at };
+  if (rightsProblem) {
+    return { ...stamped, state: "rights_blocked", reason: rightsProblem };
+  }
 
   if (typeof latest.bound_digest === "string" && latest.bound_digest !== workContentDigest(body)) {
     return { ...stamped, state: "content_changed", reason: "作品正文在签发之后被改写，须按当前正文重新签发" };
