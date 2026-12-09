@@ -3727,3 +3727,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **边界（重要）：** 本视图**只读**。知识侧 G0—G5 的签发按现行治理须由独立签发服务完成，管理界面不提供、也不应提供运营账号一键代签（否则违反独立签发与两把钥匙）。作品侧「审核→签批→发布」入口已存在于 `/api/governance/gates/decisions`（reviewer）与 `/api/admin/publications`（operator）。
 - **仍未做（待 Owner 定）：** ①知识门的**签批动作**是否开放给运营（涉及独立签发红线）；②按来源/项目/时间过滤与全文检索优化；③投稿入口（当前投稿在 Studio 侧发起）；④批量操作与导出。
 - **提交：** `4df6a457`（feat admin knowledge console）；类型检查 `npx tsc -p apps/web/tsconfig.json --noEmit` 无输出。
+
+### 追加（同日，`MAB-STC06-WORK-INVENTORY-01`）：全部作品清单也进管理台
+
+- **事实（改前）：** 管理台只能看到 6 条 `submitted` 投稿与已裁决项；18 部作品里的 12 部（草稿/未发布）在界面上完全不可见。
+- **新增：** `listWorkInventory()`（`apps/web/lib/work-qualification-status.ts`）、`GET /api/admin/works/inventory`（operator 只读）、「作品治理」工作区新增「全部作品（含草稿与未发布）」面板。已发布给资格结论与卡点，未发布如实标「未发布 / 不进 WATCH」。
+- **线上验证（部署 `mohen-agent-2-0-msomfrw7k-napoles1`）：** `GET /api/admin/works/inventory` 200，`作品总数=18 已发布=6 未发布=12`，逐部标签正确（`01168ebf`/`5b42577e`=「上游内容已变·须重跑知识链后重签」，4 部测试件=「从未取得观看资格」，其余 12 部=「未发布」）。
+- **边界不变：** 只读；不发布、不签发、不改行。知识侧 G0—G5 签批入口仍未开放（违反独立签发红线，须 Owner 裁决）。
