@@ -3714,3 +3714,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **线上验证（QA 账户真实登录）：** `POST /api/auth/login` 200 → `GET /api/admin/works/qualification` 200，返回 6 条：`01168ebf`／`5b42577e` = `upstream_changed @G0/source_version`；其余 4 部 = `never_qualified`（附权利问题）。`npx tsc -p apps/web/tsconfig.json --noEmit` 无输出。
 - **边界：** 未自签或代签任何 Gate（本轮 0 条 `gate_audit`、0 条 `qualification_current`）；未改动任何作品内容、修订、审计、发布指针；生产侧变更仅：3 次迁移（1 撤列、1 授权、1 前序内容绑定）、1 次环境变量删除、3 次部署。
 - **HOLD／待决（需 Owner 取舍，不自行决定）：** ①`01168ebf`／`5b42577e` 要恢复观看，须按其来源重跑 D01—D05（含外部模型成本与六门独立签发），或用当前全链有效的 run `8b54dee9…` 走正规链产出新作品；②4 部 legacy 无资格作品是否下架清场；③指纹把 `rights_snapshot`／`metadata` 与内容一并纳入 `source_versions` 指纹，而盖章工具对既有行做一次性 UPDATE（`{}`→值），一次盖章即让下游 G1—G5 与全部绑定作品集体失效且无告警——建议后续把"权利元数据"从内容指纹中分离，或改为追加新版本行。
+
+## 2026-12-10｜`MAB-STC06-KNOWLEDGE-CONSOLE-01`｜知识资产在管理界面可见：入库即见（20 类 1654 行，含未签发）
+
+- **Owner 质疑：** 「现在管理界面能管理这些所有资产吗？哪怕没签核，只要进入数据库，按道理我作为运营者是需要能看到的，在管理界面可视化让我查看、审核、签批等，不能作为死的资料躺在库里」。
+- **查证事实（改前）：** 管理台 8 个工作区只调用 9 个接口（`/api/auth/*`、`/api/works/submitted`、`/api/works/decided`、`/api/governance/gates/pending|decisions`、`/api/admin/users`、`/api/admin/publications`、`/api/works/{id}/publish`）。「知识资产治理」工作区只挂 `KnowledgeAssetInspector`，读 `/api/studio/assets`——**仅单个 Studio 项目内的受限资产**。知识链 20 类（来源/来源版本/原始条目/读取批次/读取单元/材料证据/证据指针/实体/事件/关系主张/变化/主张修订/发现/今昔连接/开放问题/世界投影/故事种子/智能体语料/发现路径/时空投影）在界面上**完全不可见**；`/api/admin/gates/audits` 接口存在但从未被界面调用。
+- **新增数据层 `apps/web/lib/admin-knowledge-assets.ts`：** 20 类注册表（表/主键/标题表达式/次要信息/排序），`listKnowledgeKindCounts()`、`listKnowledgeAssets({kind,q,limit,offset})`、`getKnowledgeAsset(kind,id)`。资格三分**如实**：`valid`（当前有独立签发且内容未变）、`stale`（签过但内容/依赖已变，须重签）、`unsigned`（从未签发）。只读，不签发、不改行、不隐藏未签发对象。
+- **新增接口：** `GET /api/admin/knowledge`（不带 kind 返回 20 类存量与资格覆盖；带 kind 返回分页资产）、`GET /api/admin/knowledge/asset`（单条原始字段全文 + 全部门审计，逐条标 `current` 与内容指纹变化）。均要求 operator。
+- **新增界面 `apps/web/app/admin/KnowledgeChainAssets.tsx`：** 按层（原始资料/读取/世界/意义/证据/读模型）分页签、按类型显示「存量 · 有效数」、关键词检索、逐条资格徽标、点开看全文与门审计；已接入「知识资产治理」工作区（置于项目资产检查器之上）。
+- **SQL 预验（上线前）：** 用脚本按注册表重建 20 条查询在生产库逐条试跑，首轮 14 通过 / 6 失败（`maturity` 为枚举 `control.maturity_status` 不能与 `''` 比较；`raw_excerpt_or_region`、`display_locator` 为 jsonb），改为 `maturity::text` 与 `::text` 后 **20/20 通过**，并取到真实样本（如「上海地名志・金泽」「朱家角镇在县境中部…」）。
+- **线上验证（QA 账户真实登录，部署 `mohen-agent-2-0-4t7d0euzn-napoles1`）：** `GET /api/admin/knowledge` → 200，`类型数=20 资产总量=1654 当前有效对象=16`，与只读审计逐类吻合（来源 57/0、来源版本 134/4、原始条目 194/0、读取批次 28/0、读取单元 263/4、材料证据 178/2、证据指针 132/0、实体 106/0、事件 0/0、关系主张 89/0、变化 55/0、主张修订 97/2、发现 58/2、今昔连接 5/0、开放问题 76/0、世界投影 20/2、故事种子 46/0、智能体语料 44/0、发现路径 63/0、时空投影 9/0）。逐类拉取列表：16 类返回真实样本且资格徽标正确（`source`「从未签发」、`source_version`「资格有效」、`story_seed`「签过但已失效·须重签」等）。单条详情：投影 `a7170f26…` 返回 `资格有效`、G5 `independent_gate`/`producer`/`current=true`、原始字段 6 列。匿名访问 → 401 拒绝。
+- **边界（重要）：** 本视图**只读**。知识侧 G0—G5 的签发按现行治理须由独立签发服务完成，管理界面不提供、也不应提供运营账号一键代签（否则违反独立签发与两把钥匙）。作品侧「审核→签批→发布」入口已存在于 `/api/governance/gates/decisions`（reviewer）与 `/api/admin/publications`（operator）。
+- **仍未做（待 Owner 定）：** ①知识门的**签批动作**是否开放给运营（涉及独立签发红线）；②按来源/项目/时间过滤与全文检索优化；③投稿入口（当前投稿在 Studio 侧发起）；④批量操作与导出。
+- **提交：** `4df6a457`（feat admin knowledge console）；类型检查 `npx tsc -p apps/web/tsconfig.json --noEmit` 无输出。

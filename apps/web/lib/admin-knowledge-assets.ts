@@ -327,11 +327,14 @@ export async function getKnowledgeAsset(kind: string, id: string): Promise<Knowl
   const qualification: KnowledgeQualification = audits.some((a) => a.current)
     ? "valid" : audits.length ? "stale" : "unsigned";
 
+  // mohen_label 只是视图别名，不作为原始字段对外，避免混淆真实列。
+  const { mohen_label: labelAlias, ...payload } = rows[0];
+
   return {
     kind: def.kind,
     id,
-    label: String(rows[0].mohen_label ?? id),
-    payload: rows[0],
+    label: String(labelAlias ?? id),
+    payload,
     qualification,
     audits: audits.map((a) => ({ ...a, current: a.current === true })),
   };
