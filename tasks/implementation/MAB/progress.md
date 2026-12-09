@@ -3520,3 +3520,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据层：** `LOCAL_BUILD_VERIFIED` / `LOCAL_ISOLATED_DB_VERIFIED` / `CI_AUTH_GATE_LOCALLY_GREEN`；部署、生产跨 Owner 负向链与 Owner 签收 NOT_RUN。
 - **报告：** `tasks/results/MAB/STC06_生产保障缺口整改与本地接续报告_20261209_V1.0.md`。
 - **未做/边界：** 未推送 GitHub、未部署 Vercel、未改生产库结构/RLS/GRANT/Storage/Runtime/Provider；Studio 真实 D00—D05 正向链（PDF/古籍资源页载体覆盖）仍待按设计扩展；HOME/Admin/WATCH/Personal/MoHen Host 的 Live 缺口按各自授权门继续 HOLD。
+
+## 2026-12-09｜`MAB-STC06-BACKUP-RESTORE-DRILL-01`｜自管 Schema 备份—还原演练 PASS 与 PDF 载体扩展评估
+
+- **起始 HEAD：** `f7a7a53f`（本地，未推送；基线 `9bc5ae57`）。
+- **备份—还原演练（本轮完成）：** 新增 `scripts/backup-restore-drill.mjs`（`pnpm drill:backup-restore`）。对生产库**只读** `pg_dump`（12 个自管 Schema：control/evidence/identity/mab_backup/meaning/personal/public/publication/read_model/source/studio/world ＋ `supabase_migrations` 账本），还原到本机 PostgreSQL 18 临时库，演练后删除该库；dump 留在 `.mohen/backup/`（gitignored，不入 git）。
+- **演练结果：** 125 张基础表、0 缺失、0 多余；逐表行数＋内容摘要 125/125 一致；列 1311／索引 251／主外键与检查约束 589／触发器 49／策略 160／函数 95／视图 2 全部一致；迁移账本 48 条、最新 `20261203104507` 一致 → `BACKUP_RESTORE_DRILL_PASS`。导出物 1,485,573 字节，SHA256 `da0ffa45909346321327e948f814052861bebab2de180f306cdc3cf756c51194`。
+- **保真度处理（必读）：** dump 不含集群级角色，策略引用的 9 个角色在还原库以 NOLOGIN 空角色占位（仅为通过 `CREATE POLICY`，无任何数据访问）；摘要比对前统一 `timezone=UTC`、`datestyle=ISO`、`ORDER BY ... COLLATE "C"`——首轮 93 表"假不一致"即由本机时区与排序规则造成，修正后归零。PG18 把 NOT NULL 计入 `pg_constraint`，故约束计数只取 `p/u/f/c` 以与 PG17 可比。
+- **可声明／不可声明：** 可声明自管 Schema 结构+数据可完整还原且逐表一致（`BACKUP_RESTORE_EVIDENCE` 自管部分 → `DRILL_VERIFIED`）；**不得**声明 Supabase 托管备份任务与 PITR 保留窗口已验证（无 Management API 凭据，`NOT_VERIFIED`）、Storage `mohen-private-originals` 对象字节可还原（`NOT_VERIFIED`）、生产可原地恢复或可作灾难切换（须 Owner 授权，`NOT_RUN`）。
+- **PDF 载体扩展评估：** 设计权威本就覆盖 PDF——`specs/data-production/standards/d01/规范_P1_C01-C08载体与复合材料专业读取.md` 的 C02 为「扫描书影与影像PDF」，并要求 C01+C02 混合 PDF 同时保留文字层与页图、父指针与位置变换、不得静默替换原图。实现侧有三层硬卡口：Commons 适配器仅 `.jpg/.jpeg`；D01 载体定位仅 `verified_utf8_full/v1` 与 `scanned_page/v1`；`readScannedPage` 要求「一页=一原件」。合规最小扩展须同时改获取白名单＋父/子载体关系＋页枚举渲染与页哈希＋G0 方法计划粒度＋D02 消费者读法，属**设计级扩展**，本轮按禁令不放开 MIME、不造假 PDF 路径，登记为待授权项。SHL 侧同理：适配器只支持 DMZ 全文接口，生产 9 条线索为古籍资源页，亦属获取适配器扩展。
+- **其余工作面未接线的性质：** HOME 已真实调用 server action，因 G5 无合格逐卡 typed ref 而诚实空态；Admin 队列真源/H-13；WATCH 进度需 W-02/W-03；Personal 兴趣/旅程需 Grant 三项语义签认；MoHen Host 需 R-01 Runtime 授权。均为能力/授权边界，不是遗漏。
+- **本地验证：** `node scripts/backup-restore-drill.mjs` → PASS；还原库已清理（本机无 `mohen_restore_drill_*` 残留）。
+- **未修改：** 应用代码（除新增演练脚本与 `package.json` 一条 script）、生产 DB/Schema/Migration/RLS/GRANT、Storage、Runtime、Provider、Vercel 配置与部署均未改动；未推送、未部署。
+- **报告：** `tasks/results/MAB/STC06_生产保障缺口整改与本地接续报告_20261209_V1.0.md` §8；证据 JSON `tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261209.json`。
