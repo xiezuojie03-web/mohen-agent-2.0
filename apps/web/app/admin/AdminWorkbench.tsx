@@ -5,6 +5,7 @@ import type { ProductionRelationSummary } from "../../lib/read-model-bridge";
 import type { DecidedWork, SubmittedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import KnowledgeAssetInspector from "./KnowledgeAssetInspector";
+import KnowledgeChainAssets from "./KnowledgeChainAssets";
 import ExecutionReadiness from './ExecutionReadiness';
 import {
   ADMIN_WORKSPACES,
@@ -1123,7 +1124,12 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                     ))}
                   </ul>
                 </div>
-              ) : isOperator && <KnowledgeAssetInspector />}
+              ) : isOperator && (
+                <>
+                  <KnowledgeChainAssets />
+                  <KnowledgeAssetInspector />
+                </>
+              )}
               {demo && (
                 <div className="admin__sub-panel">
                   <h3>资产审核决定与影响评估（A-05 · 演示投影）</h3>
