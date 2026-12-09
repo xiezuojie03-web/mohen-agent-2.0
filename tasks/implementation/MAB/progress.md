@@ -3632,3 +3632,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **边界：** 未自签执行授权、未代签任何 Gate（G1 由独立门签发服务签发）、未改既有真实业务记录、未新建固定化 Fixture/Mock 于生产链、未触碰 Owner 体验数据；生产仅一次策略迁移、两次部署与一次 QA 派发重放。
 - **CI：** 本轮未核验（本机 `gh` 不可用），不写 PASS。
 - **结论：** STC-06 仍 `IMPLEMENTATION_IN_PROGRESS`；D00→D01→G1 已在生产真实通过，D02—D05、publish/WATCH、R-01—R-13 复跑与 Owner 签收仍 NOT_RUN。
+
+## 2026-12-09｜`MAB-STC06-C01-CARRIER-GAP-01`｜C01 文本载体在生产内的获取通道缺口（只读核验）
+
+- **目标：** 按 M5→PDW 接续报告的 KEEP 裁决，不重建 M5 能力，改用 C01（text/plain）原件把 Live D00→D05 补齐。
+- **只读核验（生产库，2026-12-09）：** M5 时期两条 `text/plain` 原件（`f474b91b…`、`1cc126eb…`）的 `idempotency_key` 为 `shl-text:<sha16>`，唯一生成点是 `tools/land-shl-original.mjs:166`，即**本地工具离线获取后直写生产库**；生产应用内的 `apps/web/lib/studio-shl-acquisition.ts` 用的是 `shl-dmz:<sha256>` 口径，未产生过这些行。两条原件分属 `d9d48901…`／`b1ecefa4…`（Owner 真实项目），不属 QA 账户，按红线不触碰。
+- **生产发现管线现状：** 三次真实新建（QA 项目内 2 次 + 全新空项目 1 次，后者用于排除“已有原件即跳过发现”的干扰）均得到 14 条线索，构成恒为 `wikimedia-commons|image_scan ×12 + zh-wikisource|catalog_only ×2`，**`shanghai-library` 恒为 0**；新建耗时 21—31s，与 20s 超时占位一致。同一 `shnh/dmz/webapi/geonames/list`（`type=3&freetext=金泽`）在本机 0.7s 返回真实正文（`description` 200+ 字，含古名白苎里、迎祥桥/普济桥/万安桥），说明接口本身可用、**生产运行区域（iad1）到境内来源不可达或超时**。
+- **推论（证据层：PRODUCTION_READ_ONLY + LOCAL_API_PROBE）：** 应用内 SHL 文本获取路径在生产实际不可用；因此 `privateD02Request` 要求的 C01 载体在当前生产环境**没有可用的获取通道**。这不是 PDW UI 问题，也不是 M5 能力缺失，而是“境内来源 × 境外执行区域”的可得性问题。
+- **未执行：** 未上传未绑定原件、未手改 `private_source_registrations`、未用他人项目原件、未改生产区域或新增代理服务、未触碰 Owner 真实项目数据。
+- **待决（需 Owner 一项授权）：** ①新增一个境内可达的获取服务（与 `mohen-gate-signer` 同构的独立 Vercel 项目，例如 hkg1），由它代取 SHL 正文并回到生产链路；或 ②把 web 生产函数区域由 iad1 切到 hkg1；或 ③接受 C02 扫描页为载体，另行授权实现“独立支持的转写”专业方法。三者都涉及新的经营范围/成本/区域配置，不属执行方可单方面决定。
