@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.20**
+- 内容版本：**V1.21**
 - 正式状态：`V1.18_LIVE_FIRST / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / BACKUP_RESTORE_EVIDENCE_PARTIAL / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.77
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.78
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - 本轮起始main HEAD：`af2a9576daa4fa27a481b94ac6b8afe17ee0509d`（Owner指定基线；2026-12-07）
@@ -23,6 +23,7 @@
 - V1.15增量（2026-12-08）：在§11.7新增G1 Principal/Account、G2 PersonalDataGrant、G3四类个人对象、WATCH进度目标结构、RLS/GRANT矩阵、API、迁移/回滚及30项负向验收；明确三项产品语义推荐方案但保留Owner签认，不解除Live HOLD。仅修改本施工图册，不修改PLAN/specs/治理文件，不改代码/数据库/权限/Storage/Runtime/部署。
 - V1.14增量（MAB-STC-03-AUTH-01 / MAB-STC-03-EXECUTE-01，2026-12-06）：Owner正式授权启动STC-03后，在§11.5.10与§11.6.12之后各追加「本批工程事实回填」——Studio旧三栏主体→单一中心舞台（`.studio__head`/`.studio__journey`/`.studio__stage-root`/`.studio__stage-foot`/`.studio__material-drawer`）与五阶段分场、adapter最小上下文升级、13类资产投影缺口如实标注；Admin四队列`state`/`sourceTables`/`entryCondition`/`actionBoundary`、任务详情／决策面板／审计时间线、理由未持久化的诚实标注、四队列概览与adapter上下文。仅回填施工图事实；不改变40项Mapping、STC批次责任、依赖或授权门；不修改数据库/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Demo/Live全旅程PASS、部署验证或Owner体验签收。
 - V1.20增量（`MAB-STC-03-ADMIN-DESIGN-AUDIT-01`，2026-12-10）：依据R4/R5最终签收HTML、R4文字规范、B3 §11.6和当前main Admin源码完成只读设计符合性专项审计，确认施工图屏幕级转译不足、当前页面骨架及治理总览首屏与签收HTML存在明确偏差；新增《Admin屏幕级施工图补充》作为§11.6.13受控增量，并登记逐屏ADM-V01—V13验收矩阵。导航方向的R4文字/HTML表达冲突按§11.6.13裁定：以PDW-06 R4与PDW-04 R5最终HTML作为屏幕几何依据，采用顶部横向八工作区导航。仅补施工图与审计证据，不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署，不新增STC编号、不改变40项Mapping和批次责任。
+- V1.21增量（MAB-STC-03-STUDIO-DESIGN-AUDIT-01，2026-12-10）：基于R4最终整合原型、PDW-02/Studio技术规范、MHKA-02—05、当前main Studio源码及2026-12-09 M5真实接续审计，在§11.5新增§11.5.11；逐阶段补齐五阶段九维视觉舞台施工定义、独立差距矩阵、M5能力/对象/API/真实运行状态/界面接入矩阵、U1/U3/U4关口纠偏、唯一全局Host、响应式/异常/回退和本地验收断言。确认旧三栏布局描述与当前单一舞台冲突并作失效说明；不改变40项Mapping、STC编号/批次顺序/责任/依赖，不修改生产代码/API/Schema/Runner/Registry/Gate/权限/Storage/Runtime/部署，不宣称M5整链或Owner体验通过。起始main HEAD e645f310815bbe4d01fdd0aa5e198552edb77273。
 - V1.19增量（`MAB-ADMIN-COMPLETE-01`／`MAB-ADMIN-LIVE-DELIVERY-01`，2026-12-10，提交 `a197e04f`→`4efea5a5`）：管理台最后四块从空态落成真实功能并上线——①`identity.project_memberships`／`governance_grants`／`access_requests`／`invites`／`access_events`（12 个 definer 函数、五表 RLS）；②`control.quality_rules`／`approved_machine_checks`／`escalation_rules`／`check_runs`／`governance_actions`（8 个函数、五表 RLS，`check_runs` 只授机器身份写）；③治理记录三索引＋治理动作账本（只追加、不改源对象状态）；④任务卡派发／观察／回执／复审决定（除「观察」外标 `RECORDED_NOT_ROUTED`）；⑤账号列表分页与筛选、用户侧「项目与平台权限」入口。**证据层：** `LOCAL_ISOLATED_DB_VERIFIED`＋`ISOLATED_PG_CHAIN_VERIFIED`（`K3_DB_TEST_PASS`，126 份迁移）＋`PRODUCTION_DB_APPLIED`（10 表/20 函数/12 策略回读）＋`LIVE_PRODUCTION_VERIFIED`（接口 ALL PASS＋无头浏览器真实渲染）。**同批线上修掉两个真实缺陷：** 管理路由把浏览器 cookie 当库内令牌（改 `signDatabaseSessionToken`）；`owner_required` 类被映射成 400（改 403/404/400 分明）。工作区状态 `hold→partial`，H-13／H-14 仍挂；未建治理真源、未代 Owner 签发、未在生产写入任何业务行；不改变 40 项 Mapping、STC 批次责任、依赖或授权门。
 - EXP核验起始main HEAD：`1cf695b02dcc62b080115e01eafa4573b19b9f8e`（代码只读核验基线；后续本轮提交仅文档变更）；PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
 
@@ -2469,6 +2470,183 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 - 作品修订仍以现有WorkRevision为版本真源；发布仍以PublishedPointer为发布真源。
 - 不新建第二套项目、作品修订、发布指针、导演计划或Provider执行回执。
 - 五阶段状态与D00—D05、L0—L5、G0—G5是不同维度；页面进入、阶段切换和Agent建议不构成资格通过或用户确认。
+
+### 11.5.11 Studio五阶段视觉舞台设计完整性审查、M5能力映射与屏幕级施工补充（2026-12-10）
+
+**本节效力：** 本节是STC-03既有Studio工作面的定点补充，不新增STC任务、不改变40项Mapping、批次顺序、责任、依赖或专业授权门。它将R4已批准的五阶段体验转译为屏幕级施工合同，并以2026-12-10当前main源码及2026-12-09 M5真实接续审计校准工程事实。自本节发布起，Studio本地施工必须同时遵守§11.5.1—§11.5.10及本节；若旧段落中的当前代码描述、布局残留或M5接入状态与本节不一致，以本节较新的核验事实为准。不得把本节设计补全误读为M5能力已全部接通或生产链已通过。
+
+#### 11.5.11.1 审查基线、证据与权威关系
+
+| 依据 | 当前main证据 | 本次用途与效力 |
+|---|---|---|
+| PDW-06 R4最终整合原型 | tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html，Blob 0102249b419409ee6696347db81ce9527b0e9435 | 五阶段屏幕构成、舞台主体、视觉层级、阶段动作与全局墨痕边界的视觉基线；原型中的静态/模拟状态不是生产运行证据 |
+| PDW-02 Studio正式入口 | tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md，内容V1.1，Blob d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7 | 设计研究沿革、旧问题和五阶段产品交付来源；其§3/§4/§11.2中的旧三工作区布局、四阶段状态轴及窄屏三工作区描述均属历史诊断/历史设计输入，不得作为当前施工布局 |
+| Studio技术规范 | tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Studio/Studio研究创作与作品交付技术规范_V1.1.md，Blob 05abd72e0cb17e479d9637c03a45f7c352a9a206 | 五阶段、U0—U4、13类资产、WorkRevision和组件职责的语义来源；其中“中间研究/工作区与右侧作品视图”的过渡性布局措辞由本节明确为单一中心舞台内的内容组织，不构成双主舞台或固定双栏 |
+| MHKA现行架构 | governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md §3、§7、§13.2、§15.3；MHKA-03—05及下位专业合同 | 产品职责、双组件、知识资产、Agent、持久化、权限与发布边界 |
+| 当前Studio代码 | apps/web/app/studio/StudioWorkbench.tsx Blob 86b106fdb2f0d7211754776dd1ae3100485159bc；apps/web/app/studio.css Blob be9936e687b0b8673384e63293666824db5ea38e；apps/web/lib/studio-ugates.ts Blob 86f9b9709f3544b2c50cffea7bda7f13ccefb025；tests/e2e/stc03-studio-five-stages.spec.ts Blob 6c08c3ef5e4e095446f441e7f048d0df06937006 | 核实当前五阶段结构、状态派生、组件边界、CSS残留和真实API接入；测试源码不等于生产运行证据 |
+| 当前M5真实接续证据 | tasks/results/MAB/M5_PDW_Live_First_生产能力接续审查报告_20261208_V1.0.md；tasks/results/MAB/STC06_M5_PDW_能力继承与真实接续断点审计报告_20261209_V1.0.md | 当前真实对象、API、生产数据、来源载体阻断和Runtime限制；不得用Demo、历史PASS或执行方自述替代 |
+
+**设计裁决：** Studio现行结构为“一个中心视觉舞台＋五阶段旅程＋按需项目资料抽屉＋唯一全局墨痕”。五阶段切换的是同一项目上下文中的舞台内容，不是五套独立页面，也不是旧三栏的重新命名。资料抽屉是按需辅助信息，不得常驻成为第二主舞台。全局墨痕是唯一自然语言对话主体；舞台可提供结构化委托Brief、作品段落编辑等业务输入，但不得形成独立聊天线程、聊天气泡、聊天历史或第二个自然语言对话框。
+
+#### 11.5.11.2 当前工程事实与关键冲突
+
+1. 当前StudioWorkbench.tsx已实现单一role=tabpanel中心舞台、五个可操作阶段入口、项目资料抽屉、U0—U4状态投影和唯一全局Host入口；E2E规格也断言同一时刻只有一个舞台。不得继续把当前工程描述成完整旧三栏布局。
+2. 当前代码仍残留.studio__col--chat、.studio__col--research、.studio__col--work等旧类名、旧“左/中/右栏”CSS注释及data-legacy-col属性。它们不能单独证明页面仍有三栏网格，但会继续向施工方传递错误布局语义。施工时应改为阶段/内容语义类名，或证明保留的纯样式类不再承载布局语义；删除误导性列注释和legacy标记，不得恢复旧三栏容器。
+3. U1当前由plans/generating等状态推导，现有E2E将点击“生成方案”视为U1已确认；这把“研究充分性判断”与“请求生成导演方案”混为一事。必须拆开：用户先明确选择“接受当前证据边界并进入认识”或“继续补充/暂停/停止”，只有明确确认后U1才可显示已确认；生成方案不是U1确认。
+4. U3当前以savedWork非空派生，且submitWork()在交付阶段组合创建Work、创建WorkRevision和提交审核。该动作把U3作品版本确认与U4交付授权压在一次操作中，违反五个人工关口的独立性。必须拆分：U3在创作阶段针对精确WorkRevision确认并保存；U4在交付阶段对同一精确Revision完成资格/权利预检后另行授权提交。
+5. 当前Live Host虽有唯一入口和情境摘要，但M5接续审计确认Live Host不调用/api/mohen/*，普通输入不发送、不产生真实任务/Receipt；只能标记Host UI已存在、真实Runtime未接通。
+6. 当前Studio E2E的部分场景使用route mock，Demo规格使用独立DemoSession并断言零/api/**调用。测试通过只证明被测交互/隔离，不证明M5真实研究、D00—D05、Agent Runtime、资格和发布链已运行。
+7. POST /api/studio/works/:id/revisions当前要求plan_id、expected_revision_no和可选rights_acknowledged；Live历史编辑函数曾提交body_text，恢复函数曾提交revision_id而Route接受source_revision_id。历史读取/恢复仍有H-08限制。不得在Live UI开放这两条不匹配路径前声称版本编辑/恢复已接通。
+8. POST /api/studio/works/:id/media-selection当前明确返回HOLD / media_selection_requires_current_rights_and_revision_binding；媒资候选列表不等于正式媒资选择和权利绑定能力。
+
+#### 11.5.11.3 五阶段舞台屏幕级施工定义
+
+以下九项维度对五阶段逐一生效：①阶段目标；②首屏核心内容；③视觉组织；④信息表达；⑤判断与决策；⑥操作与反馈；⑦U0—U4关口；⑧异常与回退；⑨跨阶段衔接。每阶段不得只实现标题、进度条或文字占位。
+
+**A. 委托｜建立项目与研究承诺**
+
+1. **目标：** 将用户问题转成可执行、可追溯的研究委托，明确研究对象、范围、预期成果和验收预期。
+2. **首屏：** 顶部显示项目身份/当前状态/最近活动；主区显示委托Brief编辑卡；辅助区显示研究范围、成果形式、已有关联资料和项目概览。不得用空白聊天窗口替代委托表单。
+3. **视觉组织：** 主视觉为委托Brief；范围卡按对象/时间/空间/比较对象分组；成果卡显示作品类型、受众、表达目标；资料入口折叠在抽屉。墨痕入口作为全局伙伴低干扰呈现。
+4. **信息：** 项目ID/标题/状态、研究问题、主题、对象、时空范围、比较维度、成果形式、来源偏好/权利限制、预算/外部处理限制、验收预期、当前已绑定资料。
+5. **判断：** 用户检查问题是否准确、范围是否可行、成果是否符合预期；可修改、补充或暂不开始。
+6. **操作反馈：** 保存委托、提交委托、打开项目资料、请全局墨痕澄清；提交成功必须显示Project/ResearchTask身份及服务端回执，失败保留草稿并显示原因，不显示虚假“已开始研究”。
+7. **U0：** 用户明确提交委托并收到真实Project/ResearchTask/Brief持久化回执后才确认。打开阶段、输入未提交或Demo保存不得确认U0。
+8. **异常/回退：** 无问题、范围冲突、权限不足、项目失效、Brief写入失败、重复提交、服务超时分别显示可读原因；允许返回修改委托，不启动下游任务。
+9. **衔接：** 将精确Project、Delegation/RootTask、Brief版本、来源范围与用户目标传入研究阶段；不得新建平行Project/Brief真源。
+
+**B. 研究｜形成可追溯证据与研究充分性判断**
+
+1. **目标：** 展示真实研究过程、来源获取、材料阅读、证据形成、缺口/争议与权利边界。
+2. **首屏：** 顶部为研究状态与阶段摘要；主区为研究事件轨迹和证据覆盖；下方/侧部为来源与材料卡；明确显示当前阻断项、待用户决定事项和最后一次真实回执。
+3. **视觉组织：** 研究事件按真实时间顺序呈现；来源卡与证据卡分层；证据关系用连线/关系标签表示支持、反证、关联、待核；缺口与争议单独成组。五节点进度仅是摘要，不能冒充真实事件历史。
+4. **信息：** Source/SourceVersion/Raw/Original、locator、取得方式、原件校验、阅读范围、材料摘录、主张/证据关系、来源质量、权利/用途、候选/已保存/已资格化状态、缺口与冲突、D00—D05当前阶段及独立Gate回执。
+5. **判断：** 对每项关键主张显示证据覆盖、反证、未知、来源冲突和适用范围；用户决定继续研究、补充来源、暂停/停止，或接受当前证据边界进入认识。用户不签发G0—G5。
+6. **操作反馈：** 查看原件/来源、选择来源候选、申请获取、补充资料、继续/暂停/恢复研究；每次动作显示对象、版本、回执、原因和下一步。没有Receipt不得显示完成。
+7. **U1：** 必须由用户明确确认“当前证据边界足以进入认识”，并显示本次接受的证据/缺口摘要；“生成方案”仅是后续操作，不等于U1。继续补充、暂停或停止均不确认U1。
+8. **异常/回退：** 来源不支持、原件未绑定、权利未知、预算不足、Registry/Job/Gate/Runner阻断、研究暂停、回执不确定、跨项目无权访问时分别显示HOLD/UNKNOWN/NOT_CONNECTED/ERROR和原因；允许回委托修改范围或留在研究补证。
+9. **衔接：** 将已确认的研究快照、精确来源/证据引用、认识状态、缺口、权利和U1决策上下文传给认识阶段；未核验材料仍保留候选身份。
+
+**C. 认识｜形成主张、解释与创作方向**
+
+1. **目标：** 将研究材料组织为可审查的主张、解释、比较框架和创作方向，而不是直接把导演方案当成历史结论。
+2. **首屏：** 主区显示核心主张/发现卡；中部为主张—证据关系图；辅助区并列A/B导演方案摘要与差异。资料抽屉可回查原件、来源版本和资产。
+3. **视觉组织：** 主张卡按重要性/证据状态排列；关系图显示主张、证据、反证、人物/事件/地点/时间关联；A/B方案以相同字段对照，不以两段长文本替代比较。
+4. **信息：** Claim/Entity/Relation/Evidence引用、来源与精确Revision、事实/解释/推测/未知类别、支持/反证、时间/空间范围、解释边界、争议和缺失、导演方案角度/叙事主线/取舍/风险/所依赖证据。
+5. **判断：** 用户比较不同解释和导演方向，识别哪些主张可用、哪些仍需补证；不得把AI生成内容自动升格为事实或正式知识资格。
+6. **操作反馈：** 展开主张、回查证据、比较A/B方案、选择方案、拒绝返回研究、要求全局墨痕解释差异；选择结果须绑定当前Project与研究快照。
+7. **U2：** 用户明确采纳一个方向或拒绝并回退；采纳必须收到DirectorPlan选择回执。切换阶段、打开方案、预览方案不构成确认。
+8. **异常/回退：** 无主张、证据冲突、来源/权利失效、导演方案未生成、外部处理未授权、预算不足、项目绑定不匹配时显示原因并允许返回研究；不得以Demo方案补位。
+9. **衔接：** 将被采纳DirectorPlan、研究快照、证据引用、未解决问题和用户选择传给创作阶段；未采纳方案保留比较记录，不覆盖既有结果。
+
+**D. 创作｜编辑作品并形成精确不可变修订**
+
+1. **目标：** 把已确认认识转为可见作品，允许逐段/逐分镜编辑、局部改写、媒资选择、证据引用、版本比较与恢复。
+2. **首屏：** 主区显示作品预览与章节/分镜目录；选中单元后显示编辑器；辅助区显示该单元引用的证据、来源、媒资权利及当前Revision。
+3. **视觉组织：** 作品预览是主视觉；章节/分镜以可排序卡片呈现；编辑器仅编辑选中单元；引用证据以可点击标签呈现；版本历史与差异按需展开，不与作品预览争夺主视觉。
+4. **信息：** Work/WorkRevision精确ID、revision_no、父版本、标题/摘要/正文、章节/分镜内容、DirectorPlan来源、证据引用、媒体候选与许可、修改时间、保存状态、CAS版本号。
+5. **判断：** 用户确认内容、结构、引用与媒资是否构成可交付版本；事实/因果/时间/地点/人物关系发生变化时必须回认识/研究复核，纯表达修改可在创作阶段处理。
+6. **操作反馈：** 选段编辑、局部重写、旁白修改、章节排序、预览、保存新Revision、比较两个精确Revision、从历史版本fork新Revision；每次保存返回revision_id/revision_no，409冲突保留用户草稿并要求刷新比较。
+7. **U3：** 在创作阶段明确确认当前精确WorkRevision并保存为不可变版本后才确认。保存失败、只有本地草稿、只创建Work或仅打开交付页均不得确认U3。U3不得自动提交审核。
+8. **异常/回退：** 无导演来源、正文读取缺失、Revision历史不可读、CAS冲突、媒资权利未知、媒资选择HOLD、局部编辑失败时保留原Revision和本地未保存草稿，提供重试/回退/补证；不覆盖历史版本。
+9. **衔接：** 将精确WorkRevision、DirectorPlan、证据/资产/媒资引用及U3确认结果传入交付；任何内容变化都生成新Revision并使此前预检结果重新核验。
+
+**E. 交付｜预检精确版本并授权提交**
+
+1. **目标：** 对用户选定的精确WorkRevision检查完整性、来源、权利、媒资和资格，用户明确授权后才进入正式投稿链。
+2. **首屏：** 主区为精确作品版本预览与身份条；侧区/下方为交付预检清单；底部为“返回创作”“补充研究”“授权提交”动作区。
+3. **视觉组织：** 预览和版本身份优先；检查项分为内容完整、来源与证据、媒资权利、知识资格、项目/权限、提交材料；每项显示PASS/HOLD/UNKNOWN和原因。
+4. **信息：** WorkID、RevisionID、revision_no、ProjectID、DirectorPlan、来源/AssetRevision、RightsDecision、G4/G5当前资格、SubmissionSnapshot状态、缺失项、权限与用途范围。
+5. **判断：** 用户确认提交的是哪一精确版本、用于何种目的/范围；检查项未满足时决定返回创作、研究补证或保持暂停，不允许前端解除专业HOLD。
+6. **操作反馈：** 查看检查详情、回到对应阶段补齐、刷新预检、授权提交；提交成功必须显示SubmissionSnapshot/提交回执和精确Revision，失败保留作品并显示机器原因。
+7. **U4：** 用户针对预检通过的精确Revision明确授权提交；U4只触发受控投稿，不代表Admin审核通过、G0—G5签发或PublishedPointer更新。
+8. **异常/回退：** 任一必要项HOLD/UNKNOWN、资格过期/内容变化、权利撤销、Revision非最新、项目权限失效、重复提交或服务超时，均禁用提交或显示未确定结果；必须可回创作/研究，不得生成“已交付”假状态。
+9. **衔接：** 将SubmissionSnapshot、精确WorkRevision、Project和必要证据引用交给既有Admin审核/资格链；审核决定、正式发布与WATCH消费继续由原M5链路承担。
+
+#### 11.5.11.4 五阶段与M5既有生产能力映射矩阵
+
+**状态定义沿用Owner本次任务指定的六种状态。** “真实运行状态”与“界面接入状态”分列；代码存在不等于运行通过，数据库有历史记录不等于当前正向链通过。
+
+| Studio阶段 | 用户体验目标 | M5既有能力/业务对象 | API/Agent/执行链路 | 真实运行状态 | 界面接入状态 | 差距及处理要求 |
+|---|---|---|---|---|---|---|
+| 委托 | 创建项目和真实研究委托 | studio.projects、public.research_tasks、studio.delegations、Brief资产/Receipt | /api/studio/projects、/api/studio/research-tasks；createResearchTask() | **EXISTING_VERIFIED**：生产有23个Project、49个ResearchTask；12月9日专用真实测试账户创建Project/ResearchTask成功。该证据只覆盖创建，不代表后续D链成功 | **CONNECTED_PARTIAL**：委托提交、项目/任务上下文已接入；R4范围卡/成果目标/项目概览仍需补全 | 保留Project/Task/Delegation真源；U0以真实服务端创建回执确认；不创建第二Project或任务系统 |
+| 研究 | 来源获取、研究过程、证据与缺口可追溯 | ResearchTask/Event、study_asset_receipts、Source/SourceVersion/Raw/Original、D00—D05 Runner/Registry/Job、G0—G5 Gate | /api/studio/research-tasks、[id]/status、[id]/source-selection、[id]/source-acquisition、[id]/production、[id]/resume；studio-research.ts、studio-production.ts、pipelines/data-production/run.mjs | **EXISTING_LIMITED**：Runner/Registry/API和146条历史ProductionRun存在；当前13 PASS、49 HOLD、16 FAILED、68条RUNNING为11月历史遗留，不能视为当前运行；12月9日21条真实来源线索中12条Commons PDF、9条SHL资源页均不受当前载体适配器支持，完整正向D00—D05链未闭合 | **CONNECTED_PARTIAL**：任务、来源候选、选择/获取、生产申请和状态摘要有接入；真实事件时间线、证据覆盖图和完整暂停/恢复体验未接通 | 复用现有ResearchTask/Event/Receipt与Runner；补齐受支持来源载体接续和事件读取投影；不得新建研究Agent或D00—D05链 |
+| 认识 | 主张—证据—解释比较与导演方向确认 | D/L/G研究成果、Claim/Entity/Relation/Evidence及public.director_plans、studio.director_plans | readStudioResearchProject()；POST /api/studio/director-plans、[id]/select、[id]/panels；studio-director.ts、studio-creation.ts | **EXISTING_LIMITED**：导演方案API/持久化/LLM调用代码存在，生产有21条public DirectorPlan、3条studio DirectorPlan；外部处理授权、项目绑定、来源快照、预算和资格不足时必须HOLD。现有研究/证据资产不能据此认定已形成R4所需的完整主张图 | **CONNECTED_PARTIAL**：A/B方案创建/选择已有接入；ClaimEvidenceTrace、主张事实/解释边界、证据反证关系未形成完整舞台投影 | 复用DirectorPlan与既有证据对象；接入可追溯主张/证据读取；不创建第二导演方案引擎，不把方案生成当U1确认 |
+| 创作 | 逐段创作、精确Revision、差异与恢复 | publication.works、publication.work_revisions、studio.work_revisions封套、13类Studio Asset、AssetHead/Revision/Link/UseEvent | POST /api/works；POST /api/studio/works/:id/revisions；rewrite-beat、narration、beat-order、preview、stages、restore；studio-director.ts、publication.ts | **EXISTING_LIMITED**：生产有16个Work、24个WorkRevision；作品创建/修订服务和局部编辑Route存在；修订历史读取/恢复在Live UI保留H-08限制；媒资选择Route当前返回HOLD | **CONNECTED_PARTIAL / EXISTING_NOT_CONNECTED**：作品创建/初始修订和部分预览接入；逐段编辑、rewrite/narration/beat-order、版本列表/diff/restore及13类资产只读投影未形成完整Live工作台，部分只在Demo夹具中可操作 | 复用Work/WorkRevision及既有CAS/局部编辑Route；先修正UI请求体与Route合同，历史读取未有等价GET前不得伪造diff/restore；不新建作品正文表 |
+| 交付 | 预检精确Revision并授权提交 | studio.submission_snapshots、Qualification封套、G4/G5 independent_gate、作品Reviewer/Operator、publication.published_pointers | /api/works/:id/submit；studio-formal-qualification.ts、formal-publication-chain.ts、publication.ts；formalSubmit/Decide/Publish | **EXISTING_LIMITED**：正式资格、投稿、审核、发布函数和6条历史PublishedPointer存在；当前测试作品未完成资格闭环，需Project/ProductionRun/G4/G5/合格Projection/已核验原件/rights，不能以Work创建成功推定可投稿 | **CONNECTED_PARTIAL**：存在提交入口；逐项预检、明确U4授权与Admin精确Revision交接尚不完整 | 复用正式资格/SubmissionSnapshot/PublishedPointer；拆开U3保存与U4提交；不得绕过Gate、权利或Admin审核 |
+| 全局墨痕（跨阶段） | 唯一自然语言协作、情境理解和任务回执 | 既有M5研究服务、Agent/Runner、/api/mohen/ask、Host Context/Receipt | /api/mohen/ask、既有Research/Agent服务；MohenHost及Host adapter | **EXISTING_NOT_CONNECTED**：研究服务和Agent代码存在，但12月9日审计确认Live Host不调用/api/mohen/*，输入不发送、不产生真实任务/Receipt | **UI_ONLY / NOT_CONNECTED**：唯一Host入口和情境摘要存在，真实对话/任务执行未接通 | 保持唯一Host；接既有Runtime和回执，不创建Studio专属Agent、聊天历史或第二对话入口 |
+| 项目知识资产（跨阶段） | 13类资产可查看、追溯、比较和引用 | studio.asset_heads、studio.asset_revisions、studio.asset_links、studio.use_events及D/L/G知识对象 | /api/studio/assets及既有Studio资产服务、studio-research-read.ts | **EXISTING_NOT_CONNECTED**：生产有112个AssetHead、113个AssetRevision；记录存在不代表13类资产已全部具备可读内容/资格 | **NOT_CONNECTED**：当前资料抽屉有13类资产入口/空态说明，但没有完整的13类只读对象投影与Revision追溯 | 先接既有AssetHead/Revision/Link/UseEvent；不得把13类类型误做13张表或另建知识库 |
+
+**运行证据边界：** 以上数据库数量为2026-12-09只读快照；D00—D05的68条RUNNING为历史遗留状态。当前尚无证据证明同一真实Project/Source/Original/Run/DirectorPlan/WorkRevision/SubmissionSnapshot在当前受控路径中完成持续的正向全链。生产运行状态不得从历史PASS、CI、Demo或静态代码推断。
+
+#### 11.5.11.5 五阶段原设计差距矩阵与补全裁决
+
+| 阶段 | 审查维度 | 原R4/规范与当前代码的明确程度 | 问题分类 | 具体差距 | 本节补全要求 |
+|---|---|---|---|---|---|
+| 委托 | 目标/U0 | COMPLETE | 无 | 委托与U0目标已定义，真实Brief/Project/Task可创建 | 保留既有流程；首屏补齐项目、范围、成果与验收信息 |
+| 委托 | 首屏/视觉/信息 | PARTIAL | 设计缺口 | 当前委托面板以Brief输入和回执为主，缺R4项目概览、范围/成果卡的完整层级 | 按§11.5.11.3 A施工 |
+| 委托 | 操作/异常/衔接 | PARTIAL | 工程接入＋设计细化 | 项目恢复、资料范围与完整状态反馈不足 | 显示服务端回执、Project/Task身份和可恢复草稿 |
+| 研究 | 目标/资料候选 | COMPLETE | 无 | 研究、来源、证据、缺口和权利目标已定义 | 继承既有来源/任务能力 |
+| 研究 | 事件轨迹/证据覆盖/视觉 | PARTIAL | 工程接入 | 五节点摘要不是ResearchEvent时间线；主张/证据覆盖未形成完整图 | 接入真实Event/Receipt和证据关系投影 |
+| 研究 | U1 | CONFLICT | 产品决策映射错误 | “生成方案”被当作研究充分性确认 | 改为显式接受证据边界/继续补充/暂停/停止 |
+| 研究 | 异常/回退/衔接 | PARTIAL/BLOCKED | 工程边界 | 当前21条真实来源线索载体不受支持；暂停/恢复/回执链需真实核验 | 显示具体载体HOLD和可行替代来源，不伪造完成 |
+| 认识 | 目标/A-B方案 | COMPLETE | 无 | 认识方向与导演方案选择已有明确目标及API | 保留DirectorPlan |
+| 认识 | 主张/证据/解释边界 | PARTIAL | 设计转译＋工程接入 | 当前舞台偏A/B方案卡，缺R4主张—证据关系、反证、解释边界的可视结构 | 按§11.5.11.3 C施工，复用现有Claim/Evidence等对象 |
+| 认识 | U2/异常/衔接 | PARTIAL | 工程接入 | 选择方案可持久化，但研究快照/来源失效、方案比较和回退显示不足 | 绑定精确研究快照；拒绝回研究，采纳回执进入创作 |
+| 创作 | 目标/作品预览 | COMPLETE | 无 | 作品生成和不可变Revision目标已定义 | 保留作品真源 |
+| 创作 | 编辑器/引用/媒资 | PARTIAL/BLOCKED | 工程接入＋真实能力限制 | Live未形成逐段编辑；rewrite/narration/beat-order已有Route但未接入；媒资选择返回HOLD | 复用现有编辑Route；媒资选择保持HOLD并显示原因 |
+| 创作 | U3 | CONFLICT | 产品决策映射错误 | 当前U3由savedWork派生，且创建Revision与提交在同一函数中完成 | 将U3改为创作阶段精确Revision保存确认；与U4拆开 |
+| 创作 | 版本历史/异常/衔接 | PARTIAL/BLOCKED | API契约与工程边界 | H-08历史读取/恢复限制；body_text与plan_id、revision_id与source_revision_id请求不一致 | 只按现有M5合同调用；未补齐前显示HOLD，不伪造diff/restore |
+| 交付 | 目标/提交API | COMPLETE | 无 | 正式投稿、资格与发布链已有真实代码/合同 | 保留原M5正式链 |
+| 交付 | 首屏/预检/信息/交互 | PARTIAL | 设计转译＋工程接入 | 当前交付界面缺少逐项资格、权利、媒资、来源和精确Revision预检 | 按§11.5.11.3 E施工 |
+| 交付 | U4/异常/回退/衔接 | PARTIAL/BLOCKED | 决策拆分＋专业HOLD | U4与U3当前被一次提交动作合并；资格链不满足时不可提交 | 单独授权精确Revision；失败返回对应阶段并保留Revision |
+
+**原样继承：** R4五阶段与双组件方向、项目驱动、五阶段可回退、U0—U4决策责任、M5 Project/ResearchTask/ResearchEvent/Asset/DirectorPlan/Work/WorkRevision/SubmissionSnapshot/PublishedPointer真源、D00—D05与G0—G5专业资格分离、唯一全局Host。
+
+**定点补充：** 五阶段九维屏幕结构、委托范围/成果卡、研究事件轨迹与证据覆盖、认识主张—证据图、创作逐段编辑与版本控制、交付资格预检、U1/U3/U4决策分离、响应式和异常状态、M5能力状态与界面接入分列。
+
+**冲突修订/失效说明：**
+- MHKA-02 §3及§7中“Studio三栏/左对话中研究右作品”的旧布局描述须以本次Studio单一中心舞台定义替换。
+- PDW-02 §3/§4/§11.2、§11.5.2中的旧三工作区/四阶段/窄屏三工作区描述仅保留历史诊断身份；PDW-02 §12及最终R4已否定固定三栏预设。
+- Studio技术规范V1.1 §2“中间研究/工作区与右侧作品视图”是过渡性空间描述，按本节解释为中心舞台内的主内容与辅助内容，不得施工成两个并列主舞台。
+- B3旧§11.5.9代码状态矩阵是2026-12-06工程快照；本节M5矩阵及当前Blob证据取代其“当前状态”效力，历史记录不删除。
+- 旧CSS列类名和data-legacy-col不再具有产品布局权威；不得以类名继续复刻三栏。
+
+#### 11.5.11.6 全局墨痕、响应式与全状态规则
+
+1. **唯一全局墨痕：** 所有自然语言持续对话、聊天气泡、聊天输入和聊天历史只属于全局MohenHost。舞台内允许结构化Brief、作品字段编辑、选择/确认控件；“请墨痕解释/澄清/改写”只调用全局Host，不在舞台内嵌聊天框。舞台只接收并呈现已形成的研究结果、方案、待确认事项和业务对象。
+2. **低干扰：** Host默认收起，不遮挡主舞台；用户主动唤起后按视口并列或覆盖展开；关闭/收起不改变任务状态。舞台与Host可共享精确Project/Task/WorkRevision上下文，但不共享聊天历史正文。
+3. **桌面（≥1100px）：** 单一中心舞台占主区域；阶段导航在舞台上方；资料抽屉按需侧滑；Host展开时与舞台并列或以浮层展开，不形成永久三栏。
+4. **平板（768—1099px）：** 保留单一舞台；来源、证据、资产、版本等辅助信息通过抽屉/分段视图打开；Host采用覆盖式面板；不压缩成三栏。
+5. **手机（≤767px）：** 五阶段导航可横向滑动；每次只显示一个舞台；资料抽屉全屏/底部面板；Host使用独立覆盖层/底部面板；关键确认按钮固定在可达操作区；不得把五阶段内容纵向全部堆叠。
+6. **统一状态枚举：** LOADING、EMPTY、RUNNING、WAITING_USER、PAUSED、HOLD、BLOCKED、ERROR、FORBIDDEN、UNKNOWN、NOT_CONNECTED、STALE。每个状态显示对象、原因、更新时间和合法下一步；未知不得显示0，缺回执不得显示成功。
+7. **阶段切换与回退：** 切换舞台只改变当前展示焦点，不清除Project/Task/Revision，不确认任何U门；回退需显示受影响的下游对象及重新确认范围；历史Revision、已取得原件和研究回执不得被静默覆盖。
+8. **Demo隔离：** DemoSession/Fixture只能用于显式测试；任何Demo状态必须标注Demo，零API调用不得计为Live能力；Live空态/HOLD不得由Fixture补位。
+
+#### 11.5.11.7 本地施工顺序与验收要求
+
+本地执行方先回写GitHub main最新版本，再仅按本节及§11.5.1—§11.5.10实施Studio，不重新研究PDW，不重建M5，不修改Schema/Runner/Registry/Gate/Provider/权限或生产运行配置。施工顺序：
+
+1. 单一中心舞台与旧三栏语义清理；保持五阶段入口、资料抽屉和全局Host唯一。
+2. 委托舞台补齐项目/范围/成果/验收卡及U0真实回执。
+3. 研究舞台接入真实Event/Receipt时间线、来源与证据状态；U1独立决策，不以生成方案代替。
+4. 认识舞台补齐主张—证据—反证/解释边界和A/B方案比较；U2绑定DirectorPlan回执。
+5. 创作舞台接入已有rewrite/narration/beat-order/preview/Revision服务；U3先保存并确认精确Revision。
+6. 交付舞台接入真实资格/权利/媒资预检；U4单独授权精确Revision提交。
+7. 完成桌面/平板/手机、键盘焦点、空/错/权限/HOLD/恢复/并发冲突测试。
+
+**必须通过的验收断言：**
+- 同时仅一个中心舞台；旧三栏布局与独立聊天区域不存在；唯一Host入口恰为一个。
+- 五阶段各自覆盖九个维度，且所有核心业务对象有真实ID/版本/状态，不以静态占位替代。
+- U0—U4彼此独立；阶段切换不确认；U1不由生成方案触发；U3不由Work存在或U4提交动作代替；U4只对精确Revision授权提交。
+- Project/Task/Event/Source/Asset/DirectorPlan/Work/WorkRevision/SubmissionSnapshot/PublishedPointer均复用M5真源；不新建同类业务表或第二生产链。
+- 研究事件、主张证据、13类资产、Revision历史、媒资权利和交付预检未接通时必须标记NOT_CONNECTED/HOLD/NOT_VERIFIED，不得用Demo假装Live。
+- 编辑/恢复必须遵守CAS、幂等、精确Revision和fork规则；冲突不得覆盖历史内容。
+- Demo测试与Live测试分开报告；生产正向D00—D05、G4/G5、正式投稿/发布未通过前不得标记M5整链PASS。
+- 390px、768px、1024px、1440px至少覆盖关键舞台和Host开合；无真实设备/读屏证据时如实标记NOT_RUN。
+
+**本节独立复核结论：PASS_WITH_LIMITATIONS。** 设计层：五阶段屏幕结构、U0—U4、双组件、响应式、异常、跨阶段继承和M5映射已补全到可直接施工；工程层：M5既有能力仍有明确的EXISTING_LIMITED、EXISTING_NOT_CONNECTED、NOT_VERIFIED和专业HOLD，必须在施工中如实保留。该结论不代表Studio当前代码已达到R4完整体验，不代表Live生产链已闭合，也不代表Owner产品验收。
+
 
 ### 11.6 Admin｜治理工作台
 
