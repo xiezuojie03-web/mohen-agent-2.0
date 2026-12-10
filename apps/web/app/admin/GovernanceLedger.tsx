@@ -52,9 +52,18 @@ function signerLabel(a: Audit): string {
   return "无身份记录（历史行）";
 }
 
+/** 解析库内 text 时间戳：Postgres 会给出 `+00` 这种两位时区偏移，`Date.parse` 直接不认。 */
+function parseDbTime(value: string): number {
+  const m = value.trim().replace(" ", "T")
+    .match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?)(?:([+-])(\d{2})(?::?(\d{2}))?)?$/);
+  if (!m) return NaN;
+  if (!m[2]) return Date.parse(`${m[1]}Z`);
+  return Date.parse(`${m[1]}${m[2]}${m[3]}:${m[4] ?? "00"}`);
+}
+
 /** 到期日是否已过：只用于提示「此日期不再触发失效」，不参与任何判定。 */
 function isPastDate(value: string): boolean {
-  const t = Date.parse(value.replace(" ", "T"));
+  const t = parseDbTime(value);
   return Number.isFinite(t) && t < Date.now();
 }
 
