@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.18**
+- 内容版本：**V1.19**
 - 正式状态：`V1.18_LIVE_FIRST / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / BACKUP_RESTORE_EVIDENCE_PARTIAL / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.76
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
@@ -11,7 +11,7 @@
 - 本轮起始main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
 - **长期工程约束：墨痕2.0不是重新开发M5。** M5既有代码、服务、数据库对象、Runner/Registry、业务状态机、发布链和生产数据必须先核对并优先KEEP/ADAPT；PDW是产品体验升级与既有能力接续，只有证据确认真实缺失时才ADD。
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
-- 本轮修订日期：2026-12-09
+- 本轮修订日期：2026-12-10
 - 本轮起始B3文件Blob SHA：`e1717fc4302776ecf05dc3b37db27193c2f9d12f`
 - V1.6增量：补全HOME施工依据A—F六项；不改变40项Mapping ID、STC批次范围、专业授权门或生产施工授权。
 - V1.7增量：在原§11.4内新增§11.4.1—§11.4.13，定点补全EXP设计权威/阅读路线、R4屏幕与行为基线、八类状态对象、事件/持久化/接口、MoHen协作、证据/空间边界、跨面交接、异常/响应式、当前main代码差距矩阵及STC-02验收合同；不修改生产代码/API/Schema/RLS/GRANT/Agent Runtime/部署，不改变Mapping或批次责任。
@@ -22,6 +22,7 @@
 - V1.13增量（MAB-STC-02-EXECUTE-01，代码提交`7675c9c3`）：在§11.3.5与§11.4「当前代码事实/Demo-Live隔离缺口」后追加本批工程事实回填——HOME R4漫游主体与无缝循环、C-01交入参数全集与未绑定来源诚实入口、EXP单一manifest与`ORIGIN_UNBOUND`、append-only Trail（回退/前进/分支切换）、`ExploreSurface`对象驱动主表面、`EXP_DEMO_FIXTURE_VERSION`独立存档版本、≤767px视角dock/漫游控件与STC-01固定主导航的集成参数。仅回填施工图事实，不改变40项Mapping、批次责任、依赖或授权门；不修改生产代码/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Live能力PASS、部署验证或Owner体验签收。
 - V1.15增量（2026-12-08）：在§11.7新增G1 Principal/Account、G2 PersonalDataGrant、G3四类个人对象、WATCH进度目标结构、RLS/GRANT矩阵、API、迁移/回滚及30项负向验收；明确三项产品语义推荐方案但保留Owner签认，不解除Live HOLD。仅修改本施工图册，不修改PLAN/specs/治理文件，不改代码/数据库/权限/Storage/Runtime/部署。
 - V1.14增量（MAB-STC-03-AUTH-01 / MAB-STC-03-EXECUTE-01，2026-12-06）：Owner正式授权启动STC-03后，在§11.5.10与§11.6.12之后各追加「本批工程事实回填」——Studio旧三栏主体→单一中心舞台（`.studio__head`/`.studio__journey`/`.studio__stage-root`/`.studio__stage-foot`/`.studio__material-drawer`）与五阶段分场、adapter最小上下文升级、13类资产投影缺口如实标注；Admin四队列`state`/`sourceTables`/`entryCondition`/`actionBoundary`、任务详情／决策面板／审计时间线、理由未持久化的诚实标注、四队列概览与adapter上下文。仅回填施工图事实；不改变40项Mapping、STC批次责任、依赖或授权门；不修改数据库/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Demo/Live全旅程PASS、部署验证或Owner体验签收。
+- V1.19增量（`MAB-ADMIN-COMPLETE-01`／`MAB-ADMIN-LIVE-DELIVERY-01`，2026-12-10，提交 `a197e04f`→`4efea5a5`）：管理台最后四块从空态落成真实功能并上线——①`identity.project_memberships`／`governance_grants`／`access_requests`／`invites`／`access_events`（12 个 definer 函数、五表 RLS）；②`control.quality_rules`／`approved_machine_checks`／`escalation_rules`／`check_runs`／`governance_actions`（8 个函数、五表 RLS，`check_runs` 只授机器身份写）；③治理记录三索引＋治理动作账本（只追加、不改源对象状态）；④任务卡派发／观察／回执／复审决定（除「观察」外标 `RECORDED_NOT_ROUTED`）；⑤账号列表分页与筛选、用户侧「项目与平台权限」入口。**证据层：** `LOCAL_ISOLATED_DB_VERIFIED`＋`ISOLATED_PG_CHAIN_VERIFIED`（`K3_DB_TEST_PASS`，126 份迁移）＋`PRODUCTION_DB_APPLIED`（10 表/20 函数/12 策略回读）＋`LIVE_PRODUCTION_VERIFIED`（接口 ALL PASS＋无头浏览器真实渲染）。**同批线上修掉两个真实缺陷：** 管理路由把浏览器 cookie 当库内令牌（改 `signDatabaseSessionToken`）；`owner_required` 类被映射成 400（改 403/404/400 分明）。工作区状态 `hold→partial`，H-13／H-14 仍挂；未建治理真源、未代 Owner 签发、未在生产写入任何业务行；不改变 40 项 Mapping、STC 批次责任、依赖或授权门。
 - EXP核验起始main HEAD：`1cf695b02dcc62b080115e01eafa4573b19b9f8e`（代码只读核验基线；后续本轮提交仅文档变更）；PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
 
  > **V1.2状态说明（历史）：** 本轮在V1.1原38项施工图基础上保留全部原ID与责任，新增G-07（B-01）和X-04（B-02）两项，形成40项。V1.1原自检及B4_READY是旧PDW基线下的历史结论；本轮融合后复核发现两个增量的系统支撑/工程落点仍有关键证据缺口，当前结论为B3_PARTIAL、B4_HOLD。不得继承V1.1旧准出结论作为当前准出。
@@ -561,6 +562,7 @@ Creator / authenticated Session
 - **失败/恢复/回滚：** 原始证据缺失显示待补证而非PASS；投影可由原始事件重建；回滚只撤销聚合投影，不删除/覆盖原决策审计。
 - **HOLD/DEFER：** H-13未关闭前不创建治理真源或声称治理聚合已实现。
 - **专业授权门：** 不新增表、Route、RLS或权限；须Admin/API/Security/Persistence授权。
+- **本批回填（2026-12-10）：** 治理对象与动作账本已落成真实表（`control.quality_rules`／`approved_machine_checks`／`escalation_rules`／`check_runs`／`governance_actions`），审计三索引（跨域统一审计／质检报告聚合／迁移账本）已落地，动作只追加账本、不改源对象状态；队列仍为可重建投影，未建治理真源。工作区 `hold→partial`，H-13 仍挂；`check_runs` 尚无真实生产写入方，机审口径未签发。生产迁移已应用、线上实测通过（`LIVE_PRODUCTION_VERIFIED`）。
 
 ### A-03｜Owner责任、独立Reviewer与Gate分离
 
@@ -589,6 +591,7 @@ Creator / authenticated Session
 - **失败/恢复/回滚：** 状态不确定默认不授予；账户停用/撤权后下一请求拒绝；恢复需重新核验主体与授权；回滚不复活旧Grant。
 - **HOLD/DEFER：** H-14及H-09保持；U-006样例语义已按Owner批准纠正，不再作为未决Owner事项。
 - **专业授权门：** 不新增表/API、不改身份权限/RLS；须Security/API/Persistence和阶段C批次授权。
+- **本批回填（2026-12-10）：** Membership／GovernanceGrant／AccessRequest／Invite／AccessEvent 已落成真实表与 definer 函数，核验（运营）与决定（Owner，按 `OWNER_EMAIL`）分离、批准即落地 `project_memberships`、撤权／到期处置／邀请接受均写追加式审计；用户侧「项目与平台权限」已上线可提交申请与接受邀请（只建行、不授权）。H-14／H-09 仍保持；PersonalDataGrant 三项语义仍待 Owner 签认。
 
 ## 3.6 WATCH与个人空间（W-01—W-05、P-01—P-03）
 
@@ -2877,13 +2880,13 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 | ID/Mapping | R4/正式设计要求 | 当前main真实事实 | 判定 | 具体施工要求/工程落点 | 验收证据 |
 |---|---|---|---|---|---|
 | STC03-A01 / A-01 | 八工作区、四队列、六路径一体化导航与治理首屏 | 八工作区导航已存在；四队列配置存在但三队列静态H-13，独立队列仅部分真实 | PARTIAL | KEEP八工作区导航；完善每区内容和队列入口；九旧入口按legacy映射无损归位 | 八区可达；旧入口功能不丢；四队列真实状态透明 |
-| STC03-A02 / A-02 | 四队列真实投影、任务详情、primary_queue和迁移事件 | 当前没有统一GovernanceTask/primary_queue/迁移服务 | NOT_IMPLEMENTED | 依§11.6.3先核对原始表和等价服务；未来经授权新增只读投影/任务服务，不复制真源 | 四队列源表可追溯；Owner空队列真实为空；迁移有事件 |
+| STC03-A02 / A-02 | 四队列真实投影、任务详情、primary_queue和迁移事件 | 四队列只读责任投影、任务详情与部分写动作已接通（2026-12-10）；仍无统一GovernanceTask/primary_queue/迁移事件 | PARTIAL | 依§11.6.3先核对原始表和等价服务；未来经授权新增只读投影/任务服务，不复制真源 | 四队列源表可追溯；Owner空队列真实为空；迁移有事件 |
 | STC03-A03 / A-03 | Owner/Reviewer/Gate/Operator责任分离，决策详情与审计 | Reviewer/Operator部分发布链存在；OwnerReleaseConfirmation独立服务和完整Gate闭环未证实 | PARTIAL | 保留既有Reviewer/Operator API；Owner确认、Gate资格分开；补任务详情/授权/理由/证据 | 角色交叉负向测试；精确Revision决策记录 |
 | STC03-A04 / A-02 | 作品治理完整路径P1/P2 | submit/decided/reviewer/publish/unpublish API存在 | PARTIAL | 对齐WorkRevision、SubmissionSnapshot、ReviewerDecision、Owner确认、PublishedPointer，不创建第二正文/发布真源 | P1/P2逐路径；CAS/幂等/权限；发布精确Revision |
 | STC03-A05 / A-02 | 知识资产审核、权利、存档和影响分析 | KnowledgeAssetInspector可读取私有资产；缺AssetReviewDecision/Archive/ImpactAssessment | PARTIAL | 保留Inspector；区分13类Studio资产与public.assets图片目录；新增能力须单独授权 | Source/AssetRevision/Rights可回查；无自动下架 |
-| STC03-A06 / A-04 | Account/Role/Level与Membership/Grant/Invite分层 | /api/admin/users及状态/角色管理存在；完整Membership/Grant/Invite未证实 | PARTIAL | 保留Session/Account；未来独立授权模型，不将账户角色等同项目权限 | 跨Owner/Grant范围/过期/撤销/Invite未接受负向测试 |
-| STC03-A07 / A-02 | CheckRun/QualityReport/治理规则与Finding聚合 | 当前quality工作区H-13；Gate/Finding分散 | NOT_IMPLEMENTED | 复用原始Finding/Gate；未来新增只读聚合，绑定对象Revision和实际测试证据 | 报告可回查原始证据；Revision变化触发失效 |
-| STC03-A08 / A-02 | 跨域治理记录和不可变审计时间线 | 分域Audit/Receipt存在；统一AuditEvent索引未证实，records工作区H-13 | NOT_IMPLEMENTED | 只建索引/投影；每条记录引用原始决定/Receipt，不能覆盖 | Actor、授权、对象Revision、前后状态、原因、时间和关联可追溯 |
+| STC03-A06 / A-04 | Account/Role/Level与Membership/Grant/Invite分层 | /api/admin/users及状态/角色管理存在；Membership/Grant/Invite/申请/事件已建独立模型并迁出账户角色（2026-12-10） | PARTIAL | 保留Session/Account；未来独立授权模型，不将账户角色等同项目权限 | 跨Owner/Grant范围/过期/撤销/Invite未接受负向测试 |
+| STC03-A07 / A-02 | CheckRun/QualityReport/治理规则与Finding聚合 | 治理规则/机审批准/升级规则/CheckRun/治理动作已建通道并接通管理台（2026-12-10）；资产影响复核准入与Finding聚合未接 | PARTIAL | 复用原始Finding/Gate；未来新增只读聚合，绑定对象Revision和实际测试证据 | 报告可回查原始证据；Revision变化触发失效 |
+| STC03-A08 / A-02 | 跨域治理记录和不可变审计时间线 | 分域Audit/Receipt存在；跨域四域索引/质检聚合/迁移账本索引已建只读投影（2026-12-10）；统一AuditEvent真源未建 | PARTIAL | 只建索引/投影；每条记录引用原始决定/Receipt，不能覆盖 | Actor、授权、对象Revision、前后状态、原因、时间和关联可追溯 |
 | STC03-A09 / A-01 | 平台运行就绪、服务状态、配置/风险 | ExecutionReadiness存在，但不构成实时探活或自动修复 | PARTIAL | 保留配置检查；明确CONFIGURATION/HEALTH/NOT_CONNECTED三态，未接入服务显示HOLD | 无假健康状态；异常和更新时间可追溯 |
 | STC03-A10 / C-06 | Admin与全局MoHen协作 | 全局Host存在；Admin adapter没有typed refs/allowed actions/task subscription | PARTIAL | 传递当前选中任务和最小授权上下文；Live动作仍受P1-02 HOLD | 唯一Host；Demo可操作；Live无伪造任务 |
 | STC03-A11 / Demo/Live | Demo完整模拟八区/四队列/六路径且与Live隔离 | Admin当前主要读取真实API；Demo专属治理Fixture/Repository未证实 | NOT_IMPLEMENTED | 增加独立Admin DemoFixture/Session；保留Demo网络守卫；Live空队列不注入Demo | Demo零/api/**；退出清理；Live只读真实源 |
@@ -2948,6 +2951,19 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 如实边界：只有「内容变化」可由内容指纹自动判定；依赖／权利或作用域／用途或消费方／政策版本仍无自动触发源；`declaredLongTerm` 当前 0 条；**依赖影响闭包未实现**（六路径第 4 条仍 H-13 HOLD）。
 - 生产实测（`mohen-agent-2-0-d9u08tss7-napoles1`）：复审 47 件全部 `content_changed → 作品复核`；四队列 95／14／92／38（合计 239）；面板内派发/决定按钮 0。
 
+**本批工程事实回填（2026-12-10，`MAB-ADMIN-ACCESS-GOV-01`／`MAB-ADMIN-QUALITY-GOV-01`／`MAB-ADMIN-RECORDS-INDEX-01`／`MAB-ADMIN-TASK-ACTIONS-01`）：**
+- 用户与权限治理（A-06）落地独立授权模型，不再借用账户角色：`identity.project_memberships`、`governance_grants`、`access_requests`、`invites`、`access_events` 五表全开 RLS，写只经 definer 函数；`current_actor_has_role` 要求「会话令牌＋服务端注入 `mohen.owner_email`＋四角色形态」三者一致，令牌只存 SHA-256。管理台 6 面板：成员、授权、申请核验与决定、邀请、到期处置、变更事件。
+- 质控与治理规则（A-07）建立通道而非伪造结论：`control.quality_rules`（Owner 签发／退休）、`approved_machine_checks`（批准／撤销机审）、`escalation_rules`（升级阈值，当前 1 条存量）、`check_runs`（`record_machine_check_run` 为 SECURITY INVOKER 且只授机器角色，运营不能自证通过）、`governance_actions`（限七张源表白名单、幂等、`effect_state` 区分 `RECORDED`／`RECORDED_NOT_ROUTED`）。
+- 治理记录（A-08）建只读索引，不建第二真源：跨域四域审计索引、质检全量聚合（含失败／未知条数）、迁移账本索引；缺源或权限不足如实报「不可读」，不显示成 0 条。
+- 待治理工作（A-02）开始有写动作：派发责任／记录观察／记录回执三类动作走 `/api/admin/governance/actions`，先写入再单独回读 `effect_state`；复审决定除「观察」外一律落 `RECORDED_NOT_ROUTED` 并明写「须由对应责任主体在各自服务执行，管理台不代签／不代下架／不代补证」；与「允许决定」对不上的类别不伪造决定码，界面显示无可记录决定码。
+- 新增 4 条 Route（`/api/admin/access-governance`、`/api/admin/quality-governance`、`/api/admin/governance/actions`、`/api/admin/governance/records`），全部 `getSessionUser`＋运营／审核角色判定，读不到 403，无演示兜底。
+- 工作区状态更新：`users`、`quality` 由 `hold` 升 `partial`；`agent`／`owner`／`risk` 三队列由 `not_connected` 升 `partial`（派发／决定／处置动作仍 H-13 HOLD）。
+- 顺带修正既有 500：`/api/admin/overview` 因 psql 适配器把 SQL NULL 渲染成空串、`JSON.parse("")` 抛错而整页失败；`apps/web/lib/db-json.ts` 改为空串按 NULL 取 fallback，非空畸形 JSON 仍抛错。修后总览正常返回 200（207 件待办）。
+- 证据：`pnpm typecheck` 8 个 workspace 通过；`check-auth-coverage --strict` `routes=147 protected=124 missing_route_auth=0 auth_only_no_owner=0`；`pnpm build` 通过；两份迁移已在本地隔离库 `mohen_dev` 可重入应用并附回滚脚本；HTTP 读写验证（Owner 签发规则落库、无理由退休 400、版本不符 409、同幂等键只落一条）；真实浏览器八区无 console error。
+- 同批收尾修掉三个既有缺陷：①`identity.decide_access_request` 对缺 `project_id` 的项目类申请直接插 `project_memberships` 会撞 not-null 约束（HTTP 500 空体），现前置守卫返回 `project_required`（400）；②新增 `apps/web/lib/admin-reason-text.ts`，把 `verification_required`／`owner_required`／`version_conflict`／`project_required` 等翻成一句可读原因并保留原因码，未登记新码原样露出；③psql 适配器把 SQL NULL 渲染成空串，使 `awaitingVerification`（`verified_at == null`）恒为 0、与 `openRequests` 自相矛盾，`admin-access-governance.ts`／`admin-quality-governance.ts` 现将可空列空串归一成 `null`。复验：真实 Owner 账户身份跑写链 ALL PASS；新增 `.secrets/tmp/verify-access-approve.mjs` 覆盖批准全链 ALL PASS；浏览器 KPI 1／0／1／1／0／0 与库内一致。
+- 单测实测 1104 条：1102 通过／2 失败，均在 `tests/unit/mab-m5-formal-chain-wiring.test.ts`（本机隔离库固定修订数据已漂移，属既有欠账，干净 HEAD 同样失败）。
+- 仍未施工：A-05 资产影响复核准入与 `ImpactAssessment`（六路径第 3、4 条仍 HOLD）；A-02 统一 GovernanceTask／`primary_queue`／迁移事件；机审检查项与升级阈值具体口径无设计文本，须 Owner 签发后才可初始化；`source.read_quality_checks` 对本库运行角色无 schema 使用权，界面如实标不可读而非 0 条；`用户与权限治理` 工作区账号列表未分页（一次 500 行、整页约 6.7 万像素）。
+- 边界：管理台内不签发知识 G0—G5、不合并四类责任、不触碰生产库；两份迁移**只在本地隔离库应用**，生产迁移与应用须 Owner 单独授权。
 
 ### 11.7.1 STC-04 Personal Space R4体验施工合同补充（V1.9）
 
