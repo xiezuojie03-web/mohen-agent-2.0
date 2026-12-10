@@ -243,7 +243,8 @@ test.describe("STC-01 global shell", () => {
     // /studio 有服务端会话门（未登录 307 → /login）：用真实注册建立签名会话后再进工作面。
     await registerBrowserSession(page, "stc01-shell");
     await page.goto("/studio");
-    const chatCol = page.locator(".studio__col--chat");
+    // STC-03 屏幕级施工后旧 `studio__col--chat` 栏语义已删除，委托入口与回执落在唯一的中心舞台委托阶段。
+    const chatCol = page.locator('.studio__stage-panel--delegation');
     await expect(chatCol).toBeVisible();
     // E-06：不存在"和墨痕说话"常驻聊天区与本地消息线程。
     await expect(chatCol).not.toContainText("和墨痕说话");
