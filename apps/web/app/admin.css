@@ -777,6 +777,9 @@
 }
 .admin__table tr:last-child td { border-bottom: none; }
 .admin__table tbody tr:hover { background: var(--mo-paper-50); }
+/* 窄屏时首列（面/门）不逐字换行，避免「作/品」这类竖排断字。 */
+.admin__table th:first-child,
+.admin__table td:first-child { white-space: nowrap; }
 .admin__mono {
   display: block;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;

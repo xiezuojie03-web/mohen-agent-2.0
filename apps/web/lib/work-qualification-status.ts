@@ -223,8 +223,8 @@ export async function listWorkInventory(): Promise<WorkInventoryItem[]> {
     latest_revision_id: string | null; content: string | null;
   }>;
 
-  const out: WorkInventoryItem[] = [];
-  for (const w of works) {
+  // 判定逐部独立：并发取，避免 N 部作品串行等 N 轮往返（管理台总览会一次问全部作品）。
+  return Promise.all(works.map(async (w) => {
     const base = {
       work_id: w.work_id, title: w.title ?? "", creator: w.creator ?? null,
       created_at: w.created_at, revisions: Number(w.revisions),
@@ -234,15 +234,13 @@ export async function listWorkInventory(): Promise<WorkInventoryItem[]> {
       let content: unknown = {};
       try { content = readJsonColumn<Record<string, unknown>>(w.content, {}); } catch { content = {}; }
       const status = await getWorkQualificationStatus(w.work_id, w.latest_revision_id ?? "", content);
-      out.push({ ...base, published: true, ...status, label: qualificationLabel(status.state) });
-      continue;
+      return { ...base, published: true, ...status, label: qualificationLabel(status.state) } as WorkInventoryItem;
     }
-    out.push({
+    return {
       ...base, published: false, state: "unpublished",
       label: "未发布",
       reason: `尚无发布指针；最新修订状态 ${w.latest_status ?? "无"}。未发布作品不进 WATCH，不构成产品内容。`,
       failing_layer: null, signed_at: null,
-    });
-  }
-  return out;
+    } as WorkInventoryItem;
+  }));
 }

@@ -4,7 +4,7 @@
 // 判定只认内容绑定：`current` = 该签发所指内容仍是当前内容；内容一变即失效，不按日历过期。
 // 本视图不签发、不撤回任何门。
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type Audit = {
   audit_id: string;
@@ -42,7 +42,8 @@ const CONSUMERS: Array<{ key: string; label: string }> = [
 const PAGE = 30;
 
 function signerLabel(a: Audit): string {
-  if (a.signer_kind === "machine") return `机器 · ${a.signer_identity ?? ""}`.trim();
+  // 身份串是数据库身份名，长且技术味重；有账号邮箱时以邮箱为准，既短又能追到人。
+  if (a.signer_kind === "machine") return `机器 · ${a.signer_email ?? a.signer_identity ?? ""}`.trim();
   if (a.signer_kind === "human") return `人工 · ${a.signer_email ?? a.signer_identity ?? ""}`.trim();
   return "无身份记录（历史行）";
 }
@@ -58,6 +59,8 @@ export default function GovernanceLedger() {
   const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  // 用 ref 记「聚合是否已取」：放进 load 的依赖会让首屏多打一次请求（取自更新又触发重取）。
+  const summaryLoaded = useRef(false);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     const params = new URLSearchParams({ limit: String(PAGE), offset: String(offset) });
@@ -66,7 +69,7 @@ export default function GovernanceLedger() {
     if (consumer) params.set("consumer", consumer);
     if (onlyCurrent) params.set("current", "1");
     // 聚合与筛选无关：只在第一次读取时取，翻页与筛选不再重复算同一批聚合。
-    if (summary.length === 0) params.set("summary", "1");
+    if (!summaryLoaded.current) params.set("summary", "1");
     const res = await fetch(`/api/admin/governance/audits?${params.toString()}`, {
       credentials: "same-origin", cache: "no-store", signal,
     });
@@ -74,8 +77,8 @@ export default function GovernanceLedger() {
     if (!res.ok || !json.ok) throw new Error(json.reason ?? "audits_failed");
     setTotal(Number(json.total ?? 0));
     setRows(json.rows ?? []);
-    if (json.summary) setSummary(json.summary);
-  }, [gate, origin, consumer, onlyCurrent, offset, summary.length]);
+    if (json.summary) { summaryLoaded.current = true; setSummary(json.summary); }
+  }, [gate, origin, consumer, onlyCurrent, offset]);
 
   useEffect(() => {
     const c = new AbortController();
