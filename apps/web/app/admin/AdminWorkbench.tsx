@@ -66,6 +66,13 @@ const ACCOUNT_CLASS_LABELS: Record<"real" | "test" | "machine" | "probe", string
   machine: "机器身份",
   probe: "探针账号",
 };
+/** 总览四态文案：读取中与读不到要分开，不能用「—」含糊。 */
+const OVERVIEW_FALLBACK: Record<"idle" | "loading" | "ok" | "failed", string> = {
+  idle: "尚未读取",
+  loading: "正在读取库内真实数字…",
+  ok: "总览为空",
+  failed: "读不到总览（无权限或服务异常）",
+};
 type PublishedWork = {
   work_id: string;
   revision_id: string;
@@ -225,6 +232,8 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
     candidates: { submitted: number; consumed: number; hold: number };
     readAt: string;
   } | null>(null);
+  // 总览读取状态：「读取中」「读到了」「读不到」三态分开，不用「—」含糊过去。
+  const [overviewStatus, setOverviewStatus] = useState<"idle" | "loading" | "ok" | "failed">("idle");
 
   // A-02：统一治理任务投影 + 迁移事件（Demo 走 Fixture；Live 服务未授权，保持诚实 HOLD）。
   const [govTasks, setGovTasks] = useState<GovernanceTask[]>([]);
@@ -407,16 +416,20 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
 
   // 平台真实总览：与队列无关的另一条读路径，失败就显示「读不到」，不用旧数字顶替。
   const refreshOverview = useCallback(async () => {
+    setOverviewStatus("loading");
     try {
       const res = await apiFetch("/api/admin/overview");
       if (res.ok) {
         const json = (await res.json()) as { overview?: typeof overview };
         setOverview(json.overview ?? null);
+        setOverviewStatus(json.overview ? "ok" : "failed");
       } else {
         setOverview(null);
+        setOverviewStatus("failed");
       }
     } catch {
       setOverview(null);
+      setOverviewStatus("failed");
     }
   }, []);
 
@@ -729,7 +742,7 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                   <div className="admin__stat-note">
                     {overview
                       ? `${overview.knowledge.kinds} 类 · 当前有效 ${overview.knowledge.validObjects} 个对象`
-                      : "总览读取中或无权读取"}
+                      : OVERVIEW_FALLBACK[overviewStatus]}
                   </div>
                 </div>
                 <div className="admin__stat">
@@ -738,7 +751,7 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                   <div className="admin__stat-note">
                     {overview
                       ? `已发布 ${overview.works.published} · 可观看 ${overview.works.watchable}`
-                      : "总览读取中或无权读取"}
+                      : OVERVIEW_FALLBACK[overviewStatus]}
                   </div>
                 </div>
                 <div className="admin__stat">
@@ -747,7 +760,7 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                   <div className="admin__stat-note">
                     {overview
                       ? `当前有效 ${overview.gates.current} · 机器签发 ${overview.gates.machineSigned}`
-                      : "总览读取中或无权读取"}
+                      : OVERVIEW_FALLBACK[overviewStatus]}
                   </div>
                 </div>
                 <div className="admin__stat">
@@ -756,14 +769,19 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                   <div className="admin__stat-note">
                     {overview
                       ? `真实 ${overview.users.real} · 测试 ${overview.users.test} · 机器 ${overview.users.machine} · 探针 ${overview.users.probe}`
-                      : "总览读取中或无权读取"}
+                      : OVERVIEW_FALLBACK[overviewStatus]}
                   </div>
                 </div>
               </div>
 
               {overview && (
                 <div className="admin__panel">
-                  <h2>墨痕现在有什么（硬事实）</h2>
+                  <div className="admin__panel-head">
+                    <h2>墨痕现在有什么（硬事实）</h2>
+                    <button className="admin__send" type="button" onClick={() => void refreshOverview()}>
+                      重新读取
+                    </button>
+                  </div>
                   <div className="admin__table-wrap">
                     <table className="admin__table">
                       <thead>

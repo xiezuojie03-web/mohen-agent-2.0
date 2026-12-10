@@ -686,6 +686,14 @@
 
 
 /* ── 管理平台：真实统计卡与签核表格（2026-12-10） ───────────────────────── */
+.admin__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin__panel-head > h2 { margin: 0; }
 .admin__stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

@@ -10,6 +10,7 @@ type Audit = {
   audit_id: string;
   gate_code: string;
   object_type: string;
+  object_label: string;
   object_id: string;
   result: string;
   decision_origin: string;
@@ -64,6 +65,8 @@ export default function GovernanceLedger() {
     if (origin) params.set("origin", origin);
     if (consumer) params.set("consumer", consumer);
     if (onlyCurrent) params.set("current", "1");
+    // 聚合与筛选无关：只在第一次读取时取，翻页与筛选不再重复算同一批聚合。
+    if (summary.length === 0) params.set("summary", "1");
     const res = await fetch(`/api/admin/governance/audits?${params.toString()}`, {
       credentials: "same-origin", cache: "no-store", signal,
     });
@@ -71,8 +74,8 @@ export default function GovernanceLedger() {
     if (!res.ok || !json.ok) throw new Error(json.reason ?? "audits_failed");
     setTotal(Number(json.total ?? 0));
     setRows(json.rows ?? []);
-    setSummary(json.summary ?? []);
-  }, [gate, origin, consumer, onlyCurrent, offset]);
+    if (json.summary) setSummary(json.summary);
+  }, [gate, origin, consumer, onlyCurrent, offset, summary.length]);
 
   useEffect(() => {
     const c = new AbortController();
@@ -162,7 +165,7 @@ export default function GovernanceLedger() {
                 <tr key={a.audit_id}>
                   <td><strong>{a.gate_code}</strong></td>
                   <td>
-                    {a.object_type}
+                    {a.object_label}
                     <span className="admin__mono">{a.object_id.slice(0, 8)}</span>
                   </td>
                   <td>{a.bound_work_title ? `《${a.bound_work_title.slice(0, 18)}》` : "—"}</td>

@@ -13,6 +13,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }
   const sp = req.nextUrl.searchParams;
+  // 聚合与筛选/分页无关，只在 summary=1 时计算，翻页与筛选不再重复付出聚合代价。
   const [page, summary] = await Promise.all([
     listGateAudits({
       gate: sp.get("gate") ?? undefined,
@@ -22,7 +23,7 @@ export async function GET(req: NextRequest) {
       limit: Number(sp.get("limit") ?? 30),
       offset: Number(sp.get("offset") ?? 0),
     }),
-    gateAuditSummary(),
+    sp.get("summary") === "1" ? gateAuditSummary() : Promise.resolve(undefined),
   ]);
   return NextResponse.json({ ok: true, total: page.total, rows: page.rows, summary },
     { headers: { "cache-control": "no-store" } });

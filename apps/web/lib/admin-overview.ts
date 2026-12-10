@@ -3,7 +3,7 @@
 // 目的：让运营者一眼看到「墨痕现在有什么」，而不是只看到队列与提示语。
 // 所有数字都来自库内真实行与真实审计；不签发、不改行、不把演示投影混进来。
 import { queryRows } from "@mohen/data-access";
-import { listKnowledgeKindCounts } from "./admin-knowledge-assets";
+import { listKnowledgeKindCounts, knowledgeKind } from "./admin-knowledge-assets";
 import { listWorkInventory } from "./work-qualification-status";
 
 /** 账号分类：真实运营 / 测试账号 / 机器评审 / 探针账号。 */
@@ -56,38 +56,49 @@ export interface AdminOverview {
 
 /** 首页总览：作品、知识资产、签核、账号四个面各给真实数字。 */
 export async function getAdminOverview(): Promise<AdminOverview> {
-  const [users, kindCounts, inventory, gateAgg, identityAgg, candidateAgg] = await Promise.all([
+  // 账号/签发/候选三面合并成一次往返：同一批聚合，分开查只会多付三次连接与往返。
+  // 「当前有效」只统计有内容指纹的签发行——没有指纹的历史行本就不可为当前有效，
+  // 对其调用判定函数既改变不了结果，又让 711 行白跑一遍。
+  const [agg, kindCounts, inventory] = await Promise.all([
     queryRows(
-      `select count(*)::int as total,
-              count(*) filter (where status = 'active')::int as active,
-              count(*) filter (where email like '%@example.invalid')::int as probe,
-              count(*) filter (where email like '%@mohen.test')::int as test,
-              count(*) filter (where email like '%@mohen.local')::int as machine
-         from public.users`
-    ) as unknown as Promise<Array<{ total: number; active: number; probe: number; test: number; machine: number }>>,
+      `with u as (
+         select count(*)::int as total,
+                count(*) filter (where status = 'active')::int as active,
+                count(*) filter (where email like '%@example.invalid')::int as probe,
+                count(*) filter (where email like '%@mohen.test')::int as test,
+                count(*) filter (where email like '%@mohen.local')::int as machine
+           from public.users
+       ), g as (
+         select count(*)::int as audits,
+                count(*) filter (where artifact_revision is not null
+                                   and control.current_qualification_is_valid(gate_audit_id))::int as current,
+                count(*) filter (where decision_origin = 'independent_gate')::int as independent,
+                count(*) filter (where decision_origin = 'legacy_untrusted')::int as legacy,
+                count(*) filter (where reviewer_db_identity like 'mohen_gate_signer_m5_machine%')::int as machine_signed,
+                count(*) filter (where reviewer_db_identity like '%owner%')::int as owner_signed
+           from control.gate_audits
+       ), c as (
+         select count(*) filter (where candidate_status = 'SUBMITTED')::int as submitted,
+                count(*) filter (where candidate_status = 'CONSUMED')::int as consumed,
+                count(*) filter (where candidate_status = 'HOLD')::int as hold
+           from control.gate_candidates
+       )
+       select u.*, g.*, c.* from u, g, c`
+    ) as unknown as Promise<Array<{
+      total: number; active: number; probe: number; test: number; machine: number;
+      audits: number; current: number; independent: number; legacy: number;
+      machine_signed: number; owner_signed: number;
+      submitted: number; consumed: number; hold: number;
+    }>>,
     listKnowledgeKindCounts(),
     listWorkInventory(),
-    queryRows(
-      `select count(*)::int as audits,
-              count(*) filter (where control.current_qualification_is_valid(gate_audit_id))::int as current,
-              count(*) filter (where decision_origin = 'independent_gate')::int as independent,
-              count(*) filter (where decision_origin = 'legacy_untrusted')::int as legacy
-         from control.gate_audits`
-    ) as unknown as Promise<Array<{ audits: number; current: number; independent: number; legacy: number }>>,
-    queryRows(
-      `select count(*) filter (where reviewer_db_identity like 'mohen_gate_signer_m5_machine%')::int as machine,
-              count(*) filter (where reviewer_db_identity like '%owner%')::int as owner
-         from control.gate_audits`
-    ) as unknown as Promise<Array<{ machine: number; owner: number }>>,
-    queryRows(
-      `select candidate_status, count(*)::int as n from control.gate_candidates group by 1`
-    ) as unknown as Promise<Array<{ candidate_status: string; n: number }>>
   ]);
 
-  const u = users[0] ?? { total: 0, active: 0, probe: 0, test: 0, machine: 0 };
-  const g = gateAgg[0] ?? { audits: 0, current: 0, independent: 0, legacy: 0 };
-  const id = identityAgg[0] ?? { machine: 0, owner: 0 };
-  const cand = new Map(candidateAgg.map((c) => [c.candidate_status, Number(c.n)]));
+  const u = agg[0] ?? {
+    total: 0, active: 0, probe: 0, test: 0, machine: 0,
+    audits: 0, current: 0, independent: 0, legacy: 0,
+    machine_signed: 0, owner_signed: 0, submitted: 0, consumed: 0, hold: 0,
+  };
 
   const published = inventory.filter((w) => w.published);
   const knowledgeRows = kindCounts.reduce((sum, k) => sum + k.total, 0);
@@ -112,14 +123,14 @@ export async function getAdminOverview(): Promise<AdminOverview> {
       notCurrent: Math.max(0, knowledgeRows - knowledgeValid),
     },
     gates: {
-      audits: Number(g.audits), current: Number(g.current),
-      independent: Number(g.independent), legacyUntrusted: Number(g.legacy),
-      machineSigned: Number(id.machine), ownerSigned: Number(id.owner),
+      audits: Number(u.audits), current: Number(u.current),
+      independent: Number(u.independent), legacyUntrusted: Number(u.legacy),
+      machineSigned: Number(u.machine_signed), ownerSigned: Number(u.owner_signed),
     },
     candidates: {
-      submitted: cand.get("SUBMITTED") ?? 0,
-      consumed: cand.get("CONSUMED") ?? 0,
-      hold: cand.get("HOLD") ?? 0,
+      submitted: Number(u.submitted) || 0,
+      consumed: Number(u.consumed) || 0,
+      hold: Number(u.hold) || 0,
     },
     readAt: new Date().toISOString(),
   };
@@ -129,6 +140,8 @@ export interface GateAuditRow {
   audit_id: string;
   gate_code: string;
   object_type: string;
+  /** 对象类型的中文名（与知识资产治理同一套类型定义）；无对应类型时退回原键名。 */
+  object_label: string;
   object_id: string;
   result: string;
   decision_origin: string;
@@ -189,10 +202,12 @@ export async function listGateAudits(input: {
     total: Number(totalRow[0]?.n ?? 0),
     rows: rows.map((r) => {
       const identity = r.signer_identity == null ? null : String(r.signer_identity);
+      const objectType = String(r.object_type);
       return {
         audit_id: String(r.audit_id),
         gate_code: String(r.gate_code),
-        object_type: String(r.object_type),
+        object_type: objectType,
+        object_label: knowledgeKind(objectType)?.label ?? objectType,
         object_id: String(r.object_id),
         result: String(r.result),
         decision_origin: String(r.decision_origin),
@@ -216,7 +231,8 @@ export async function gateAuditSummary(): Promise<Array<{
 }>> {
   const rows = await queryRows(
     `select gate_code, decision_origin, consumer, count(*)::int as n,
-            count(*) filter (where control.current_qualification_is_valid(gate_audit_id))::int as current
+            count(*) filter (where artifact_revision is not null
+                               and control.current_qualification_is_valid(gate_audit_id))::int as current
        from control.gate_audits group by 1,2,3 order by 1, 4 desc`
   ) as unknown as Array<{ gate_code: string; decision_origin: string; consumer: string | null; n: number; current: number }>;
   return rows.map((r) => ({ ...r, n: Number(r.n), current: Number(r.current) }));

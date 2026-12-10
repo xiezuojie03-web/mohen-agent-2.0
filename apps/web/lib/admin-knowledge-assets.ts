@@ -201,27 +201,35 @@ export function qualificationLabel(q: KnowledgeQualification): string {
   return QUAL_LABEL[q] ?? q;
 }
 
-/** 全部知识类型的存量与资格覆盖（一条 SQL 取总量，一条取审计聚合）。 */
+/** 全部知识类型的存量与资格覆盖（一条 SQL 取总量，两条取审计聚合）。 */
 export async function listKnowledgeKindCounts(): Promise<KnowledgeKindCount[]> {
-  const counts = await queryRows(
-    KNOWLEDGE_KINDS.map((k) => `select '${k.kind}' as kind, count(*)::int as n from ${k.table}`).join("\nunion all\n")
-  ) as unknown as Array<{ kind: string; n: number }>;
-  const auditAgg = await queryRows(
-    `select object_type as kind, count(*)::int as audits,
-            count(distinct case when control.current_qualification_is_valid(gate_audit_id) then object_id end)::int as valid_objects
-       from control.gate_audits
-      group by 1`
-  ) as unknown as Array<{ kind: string; audits: number; valid_objects: number }>;
+  // 审计聚合拆成两条：条数按全表数（便宜），当前有效只数带内容指纹的签发行。
+  // 没有指纹的历史行不可能当前有效，对它逐行调判定函数既改不了结果，又白跑 711 行。
+  const [counts, auditTotals, validAgg] = await Promise.all([
+    queryRows(
+      KNOWLEDGE_KINDS.map((k) => `select '${k.kind}' as kind, count(*)::int as n from ${k.table}`).join("\nunion all\n")
+    ) as unknown as Promise<Array<{ kind: string; n: number }>>,
+    queryRows(
+      `select object_type as kind, count(*)::int as audits from control.gate_audits group by 1`
+    ) as unknown as Promise<Array<{ kind: string; audits: number }>>,
+    queryRows(
+      `select object_type as kind, count(distinct object_id)::int as valid_objects
+         from control.gate_audits
+        where artifact_revision is not null
+          and control.current_qualification_is_valid(gate_audit_id)
+        group by 1`
+    ) as unknown as Promise<Array<{ kind: string; valid_objects: number }>>,
+  ]);
 
   const totalBy = new Map(counts.map((c) => [c.kind, Number(c.n)]));
-  const auditBy = new Map(auditAgg.map((a) => [a.kind, a]));
+  const auditsBy = new Map(auditTotals.map((a) => [a.kind, Number(a.audits)]));
+  const validBy = new Map(validAgg.map((a) => [a.kind, Number(a.valid_objects)]));
   return KNOWLEDGE_KINDS.map((k) => {
     const total = totalBy.get(k.kind) ?? 0;
-    const agg = auditBy.get(k.kind);
-    const validObjects = agg ? Number(agg.valid_objects) : 0;
+    const validObjects = validBy.get(k.kind) ?? 0;
     return {
       kind: k.kind, label: k.label, layer: k.layer, total,
-      audits: agg ? Number(agg.audits) : 0,
+      audits: auditsBy.get(k.kind) ?? 0,
       validObjects,
       staleObjects: Math.max(0, total - validObjects),
     };
