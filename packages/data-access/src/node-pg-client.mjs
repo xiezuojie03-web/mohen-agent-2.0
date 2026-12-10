@@ -65,6 +65,11 @@ export function getNodePgPool() {
     max: Number.isFinite(maxClients) && maxClients > 0 ? maxClients : 2,
     idleTimeoutMillis: local ? 30_000 : 5_000,
     allowExitOnIdle: !local,
+    // 池化器会主动关闭空闲连接；keepAlive 让本地 socket 及时感知，
+    // connectionTimeoutMillis 让「拿不到连接」快速失败成可诊断错误而不是无限等待。
+    keepAlive: true,
+    keepAliveInitialDelayMillis: 2_000,
+    connectionTimeoutMillis: 5_000,
     // 远端（Supabase 等）强制 SSL；本机 PG 明文即可
     ssl,
     ...(sslnegotiation ? { sslnegotiation } : {}),
@@ -72,11 +77,29 @@ export function getNodePgPool() {
   return _pool;
 }
 
+// 对端（池化器）已断开但本地仍复用的连接、以及拿不到连接的瞬时失败：
+// 只读路径重试一次即可恢复；写路径（pgRun）不重试，避免重复写。
+const TRANSIENT_PG_ERROR = /ECONNRESET|ECONNREFUSED|ETIMEDOUT|EPIPE|Connection terminated|terminating connection|server closed the connection|timeout exceeded when trying to connect|Client has encountered a connection error/i;
+const TRANSIENT_PG_CODE = new Set(["ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "EPIPE", "08003", "08006", "57P01"]);
+
+function isTransientPgError(error) {
+  if (!error) return false;
+  if (TRANSIENT_PG_CODE.has(error.code)) return true;
+  return TRANSIENT_PG_ERROR.test(String(error.message ?? ""));
+}
+
 /** 只读查询，返回对象数组（与 psql queryRows 的返回形状一致：header -> 字段名） */
 export async function pgQueryRows(sql, params = []) {
   const pool = getNodePgPool();
-  const { rows } = await pool.query(sql, params);
-  return rows;
+  try {
+    const { rows } = await pool.query(sql, params);
+    return rows;
+  } catch (error) {
+    if (!isTransientPgError(error)) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    const { rows } = await pool.query(sql, params);
+    return rows;
+  }
 }
 
 /** 只读单值查询（首行首列） */
