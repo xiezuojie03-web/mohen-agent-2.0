@@ -818,6 +818,50 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
               </div>
 
               <div className="admin__panel">
+                <h2>负责人周视角（体验合同§6.9）</h2>
+                <p className="admin__asset-meta">
+                  按周回放真实时间字段：新进、关闭、周末积压、平均停留，按责任方分组。
+                  算不出来的项如实标注不可算，不用 0 冒充；这些数字用于发现问题，不生成个人处理量排行、不做绩效评分、不以处理数量驱动优先级。
+                </p>
+                {(overview?.weekly?.groups ?? []).map((g) => (
+                  <div key={g.group}>
+                    <h3>{g.label}</h3>
+                    <p className="admin__asset-meta">
+                      近 8 周合计：新进 {g.totals.newCount} · 关闭 {g.totals.closedCount} · 当前积压 {g.totals.backlogEnd}
+                      {g.totals.avgDwellHours == null ? " · 平均停留不可算" : ` · 平均停留 ${g.totals.avgDwellHours} 小时`}
+                    </p>
+                    <table className="admin__table">
+                      <thead>
+                        <tr><th>周</th><th>新进</th><th>关闭</th><th>周末积压</th><th>平均停留</th></tr>
+                      </thead>
+                      <tbody>
+                        {g.weeks.map((w) => (
+                          <tr key={`${g.group}-${w.weekStart}`}>
+                            <td className="admin__mono">{w.label}</td>
+                            <td>{w.newCount}</td>
+                            <td>{w.closedCount}</td>
+                            <td>{w.backlogEnd}</td>
+                            <td>
+                              {w.avgDwellHours == null
+                                ? "不可算"
+                                : w.avgDwellHours === 0
+                                  ? `不足 1 小时（${w.dwellSampleSize} 件）`
+                                  : `${w.avgDwellHours} 小时（${w.dwellSampleSize} 件）`}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p className="admin__hint">口径：{g.basis}</p>
+                    {g.gaps.map((gap) => (
+                      <p className="admin__hint" key={gap}>不可算说明：{gap}</p>
+                    ))}
+                  </div>
+                ))}
+                <p className="admin__hint">{overview?.weekly?.note}</p>
+              </div>
+
+              <div className="admin__panel">
                 <h2>运营说明</h2>
                 <div className="admin__hint">
                   历史知识资格由独立专业Reviewer签发；运营审核与作品发布不能代签G0—G5。

@@ -7,6 +7,7 @@ import { readJsonColumn } from "./db-json";
 import { listKnowledgeKindCounts, knowledgeKind } from "./admin-knowledge-assets";
 import { listWorkInventory } from "./work-qualification-status";
 import { projectGovernanceTasks, type QueueProjection, type ReReviewProjection } from "./admin-governance-tasks";
+import { listWeeklyGovernanceView, type WeeklyGovernanceView } from "./admin-weekly-view";
 
 /** 账号分类：真实运营 / 测试账号 / 机器评审 / 探针账号。 */
 export type AccountClass = "real" | "test" | "machine" | "probe";
@@ -89,6 +90,8 @@ export interface AdminOverview {
   overdueTasks: number;
   /** 五类复审变化到复核工作面/主队列/决定的固定对照与真实件数（体验合同 §6.7／§6.7.1）。 */
   reReview: ReReviewProjection;
+  /** 负责人周视角：新进／关闭／平均停留／积压趋势／按责任方分组（体验合同 §6.9）。 */
+  weekly: WeeklyGovernanceView;
   readAt: string;
 }
 
@@ -107,7 +110,7 @@ export async function getAdminOverview(): Promise<AdminOverview> {
   // 账号/签发/候选三面合并成一次往返：同一批聚合，分开查只会多付三次连接与往返。
   // 「当前有效」只统计有内容指纹的签发行——没有指纹的历史行本就不可为当前有效，
   // 对其调用判定函数既改变不了结果，又让 711 行白跑一遍。
-  const [agg, kindCounts, inventory, governance] = await Promise.all([
+  const [agg, kindCounts, inventory, governance, weekly] = await Promise.all([
     queryRows(
       `with u as (
          select count(*)::int as total,
@@ -166,6 +169,7 @@ export async function getAdminOverview(): Promise<AdminOverview> {
     listKnowledgeKindCounts(),
     listWorkInventory(),
     projectGovernanceTasks(),
+    listWeeklyGovernanceView(),
   ]);
 
   const u = agg[0] ?? {
@@ -236,6 +240,7 @@ export async function getAdminOverview(): Promise<AdminOverview> {
     queues: governance.queues,
     overdueTasks: governance.overdue,
     reReview: governance.reReview,
+    weekly,
     readAt: new Date().toISOString(),
   };
 }

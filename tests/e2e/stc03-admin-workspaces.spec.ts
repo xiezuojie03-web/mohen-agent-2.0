@@ -67,6 +67,33 @@ test("A-01 governance overview shows risk items and recent decisions as read-onl
           { gate_code: "G5", object_type: "work_revision", object_label: "作品修订", object_id: "aaaaaaaa-1111", result: "PASS", decision_origin: "independent_gate", signer_kind: "machine", current: true, at: "2026-11-12 22:02:40" },
           { gate_code: "G0", object_type: "source", object_label: "来源", object_id: "bbbbbbbb-2222", result: "PASS", decision_origin: "legacy_untrusted", signer_kind: "unknown", current: false, at: "2026-10-29 15:32:08" },
         ],
+        weekly: {
+          weeks: ["12-01~12-07", "12-08~12-14"],
+          groups: [
+            {
+              group: "agent", label: "Agent（生产运行）",
+              basis: "进入＝started_at；关闭＝finished_at 有值即视为已结束。",
+              gaps: [],
+              weeks: [
+                { weekStart: "2026-12-01", label: "12-01~12-07", newCount: 3, closedCount: 2, backlogEnd: 1, avgDwellHours: 6, dwellSampleSize: 2 },
+                { weekStart: "2026-12-08", label: "12-08~12-14", newCount: 1, closedCount: 1, backlogEnd: 1, avgDwellHours: 4, dwellSampleSize: 1 },
+              ],
+              totals: { newCount: 4, closedCount: 3, backlogEnd: 1, avgDwellHours: 5 },
+            },
+            {
+              group: "risk", label: "异常与风险（失效事件）",
+              basis: "进入＝created_at；关闭＝无处置时间字段，故不统计关闭与停留。",
+              gaps: ["invalidation_events 没有处置时间：关闭件数与平均停留不可算。"],
+              weeks: [
+                { weekStart: "2026-12-01", label: "12-01~12-07", newCount: 2, closedCount: 0, backlogEnd: 2, avgDwellHours: null, dwellSampleSize: 0 },
+                { weekStart: "2026-12-08", label: "12-08~12-14", newCount: 0, closedCount: 0, backlogEnd: 2, avgDwellHours: null, dwellSampleSize: 0 },
+              ],
+              totals: { newCount: 2, closedCount: 0, backlogEnd: 2, avgDwellHours: null },
+            },
+          ],
+          readAt: "2026-12-10T01:00:00.000Z",
+          note: "只回放真实时间字段，不新增事件表、不估算缺失时间。",
+        },
         readAt: "2026-12-10T01:00:00.000Z",
       },
     },
@@ -87,6 +114,16 @@ test("A-01 governance overview shows risk items and recent decisions as read-onl
   await expect(recent).toContainText("历史无身份 · 非当前有效");
   // 只读回看，不得出现任何代签入口。
   await expect(recent.getByRole("button", { name: /签/ })).toHaveCount(0);
+
+  // §6.9 周视角：按责任方分组给新进/关闭/积压/平均停留；算不出来的写「不可算」，不用 0 冒充。
+  const weeklyPanel = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "负责人周视角" }) });
+  await expect(weeklyPanel).toBeVisible();
+  await expect(weeklyPanel).toContainText("Agent（生产运行）");
+  await expect(weeklyPanel).toContainText("近 8 周合计：新进 4 · 关闭 3 · 当前积压 1 · 平均停留 5 小时");
+  await expect(weeklyPanel).toContainText("异常与风险（失效事件）");
+  await expect(weeklyPanel).toContainText("平均停留不可算");
+  await expect(weeklyPanel).toContainText("不可算说明");
+  await expect(weeklyPanel).toContainText("不生成个人处理量排行");
 });
 
 test("A-02 governance queues project who waits, what blocks and the next step", async ({ page }) => {
