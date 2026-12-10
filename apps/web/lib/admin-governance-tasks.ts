@@ -4,10 +4,12 @@
 //      （Owner 2026-12-10 签认 `MAB-ADMIN-GOV-SUPPLEMENT-01`）。
 // 做法：不新建任何任务真源。每件待办都由真实业务行投影得到，编号引用原始主键，
 //      责任方/卡住原因/风险/下一步由真实状态与时间推出，逾期按 §6.6 的承诺时限计算。
-// 边界：本模块只读；不派发、不决定、不改任何业务行；不复制业务对象状态。
+// 边界：本模块只读业务对象状态；写动作只追加到 control.governance_actions（动作账本），
+//      不改任何源业务行的状态列，也不代任何责任主体决定。
 import { queryRows } from "@mohen/data-access";
 import { readJsonColumn } from "./db-json";
 import { knowledgeKind } from "./admin-knowledge-assets";
+import { ownerEmailConfigured } from "./admin-access-governance";
 import {
   classifyReReview,
   RE_REVIEW_SPECS,
@@ -61,6 +63,11 @@ export interface GovernanceTask {
   forbidden?: string | null;
   /** 复审类别原始取值，便于与审计记录对照。 */
   review_type?: ReReviewType | null;
+  /**
+   * 可记录治理动作的真实源行；未登记来源的任务为 null。
+   * 有值时界面可派发/观察/回执/记录复审决定——只写动作账本，不改源对象状态。
+   */
+  action_target?: { source_table: string; source_id: string } | null;
 }
 
 export interface QueueProjection {
@@ -220,6 +227,8 @@ export async function projectReReviewTasks(): Promise<{ tasks: GovernanceTask[];
       allowed_decisions: spec.allowed,
       forbidden: spec.forbidden,
       review_type: type,
+      // 复审决定记到该门的那条签发行上：源行是真实审计行，不是任务编号。
+      action_target: { source_table: "control.gate_audits", source_id: String(row.audit_id) },
     });
   }
 
@@ -357,6 +366,7 @@ type RawTask = {
   title: string | null;
   object_type: string;
   object_id: string;
+  source_table: string | null;
   object_revision: string | null;
   status: string;
   created_at: string | null;
@@ -386,6 +396,8 @@ function toTask(raw: RawTask, now: number): GovernanceTask {
     stale_hours: stale,
     overdue: sla > 0 && stale != null && stale > sla,
     stalled_days: raw.queue === "agent" && stale != null && stale >= 72 ? Math.floor(stale / 24) : null,
+    // 没有登记来源表就如实留空：界面据此不显示写动作，不猜表名。
+    action_target: raw.source_table == null ? null : { source_table: raw.source_table, source_id: raw.object_id },
   };
 }
 
@@ -401,39 +413,41 @@ export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection
        select 'agent'::text as queue, 'RUN'::text as prefix,
               left(coalesce(r.research_intent,''), 80) as title,
               'production_run'::text as object_type, r.run_id::text as object_id,
+              'control.production_runs'::text as source_table,
               null::text as object_revision, r.status::text as status,
               r.started_at::text as created_at, coalesce(r.finished_at, r.started_at)::text as updated_at
          from control.production_runs r where r.status = 'RUNNING'
        union all
        select 'agent', 'DLG', coalesce(nullif(d.root_task_ref,''), nullif(d.subtask_ref,''), 'Agent 委托'),
-              'delegation', d.delegation_id::text, null,
+              'delegation', d.delegation_id::text, 'studio.delegations',
+              null,
               case when d.expires_at > now() then 'IN_WINDOW' else 'EXPIRED_OR_UNKNOWN' end,
               d.created_at::text, d.created_at::text
          from studio.delegations d
        union all
        select 'independent', 'CAND', c.gate_code || ' 候选',
-              c.object_type, c.object_id::text, c.artifact_revision, c.candidate_status::text,
-              c.submitted_at::text, c.submitted_at::text
+              c.object_type, c.object_id::text, 'control.gate_candidates', c.artifact_revision,
+              c.candidate_status::text, c.submitted_at::text, c.submitted_at::text
          from control.gate_candidates c
         where c.candidate_status in ('SUBMITTED','HOLD')
        union all
        select 'owner', 'OREV', '待 Owner 责任确认',
-              o.object_type, o.object_id::text, null, o.decision::text,
+              o.object_type, o.object_id::text, 'control.owner_reviews', null, o.decision::text,
               o.reviewed_at::text, o.reviewed_at::text
          from control.owner_reviews o where o.decision is null
        union all
        select 'owner', 'RT', left(coalesce(rt.topic,''), 80),
-              'research_task', rt.task_id::text, null, rt.status::text,
+              'research_task', rt.task_id::text, 'public.research_tasks', null, rt.status::text,
               rt.created_at::text, rt.updated_at::text
          from public.research_tasks rt where rt.status = 'hold'
        union all
        select 'risk', 'INV', coalesce(nullif(left(i.reason,80),''), '失效事件待处置'),
-              'invalidation_event', i.invalidation_event_id::text, null, i.disposition::text,
-              i.created_at::text, i.created_at::text
+              'invalidation_event', i.invalidation_event_id::text, 'control.invalidation_events', null,
+              i.disposition::text, i.created_at::text, i.created_at::text
          from control.invalidation_events i
        union all
        select 'risk', 'RUN', left(coalesce(r.research_intent,''), 80),
-              'production_run', r.run_id::text, null, r.status::text,
+              'production_run', r.run_id::text, 'control.production_runs', null, r.status::text,
               r.started_at::text, coalesce(r.finished_at, r.started_at)::text
          from control.production_runs r where r.status = 'FAILED'
      ), ranked as (
@@ -465,6 +479,7 @@ export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection
       title: r.title == null ? null : String(r.title),
       object_type: String(r.object_type ?? ""),
       object_id: String(r.object_id ?? ""),
+      source_table: r.source_table == null ? null : String(r.source_table),
       object_revision: r.object_revision == null ? null : String(r.object_revision),
       status: String(r.status ?? ""),
       created_at: r.created_at == null ? null : String(r.created_at),
@@ -507,4 +522,118 @@ export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection
     readAt: new Date().toISOString(),
     reReview: reReview.summary,
   };
+}
+
+// ---------- 治理动作账本：只记真实做过的动作，不代任何责任主体决定 ----------
+
+export type GovernanceActionKind = "DISPATCH" | "OBSERVE" | "RECEIPT" | "REREVIEW_DECISION";
+
+export const GOVERNANCE_ACTION_LABELS: Record<string, string> = {
+  DISPATCH: "派发责任",
+  OBSERVE: "观察",
+  RECEIPT: "回执",
+  REREVIEW_DECISION: "复审决定",
+};
+
+/** 与 DB 函数允许的复审决定码一一对应；措辞取自 §6.7 允许的决定。 */
+export const REREVIEW_DECISION_CODES: Record<string, string> = {
+  observe: "观察",
+  request_evidence: "要求补证",
+  reject_revision: "驳回修订",
+  restrict_publication: "限制公开范围",
+  stop_publication: "停止公开",
+};
+
+/** 业务效果状态：只有 RECORDED 是「已记录且无待办效果」，其余须如实显示未落地。 */
+export const EFFECT_STATE_LABELS: Record<string, string> = {
+  RECORDED: "已记录",
+  ROUTED: "已记录并已派发到责任方",
+  RECORDED_NOT_ROUTED: "已记录，业务效果未落地",
+};
+
+export interface GovernanceActionRow {
+  action_id: string;
+  action_kind: string;
+  task_ref: string;
+  source_table: string;
+  source_id: string;
+  object_revision: string | null;
+  actor_email: string | null;
+  actor_role: string;
+  decision_code: string | null;
+  reason: string;
+  effect_state: string;
+  effect_note: string | null;
+  occurred_at: string | null;
+}
+
+/** 动作账本的最近记录（运营/审核可读；RLS 要求会话令牌，故 cross join context）。 */
+export async function listGovernanceActions(token: string, limit = 60): Promise<GovernanceActionRow[]> {
+  const rows = await queryRows(
+    `with context as materialized (select set_config('mohen.session_token', :'token', true) as t)
+     select a.action_id::text as action_id, a.action_kind, a.task_ref, a.source_table,
+            a.source_id::text as source_id, a.object_revision, u.email as actor_email, a.actor_role,
+            a.decision_code, a.reason, a.effect_state, a.effect_note, a.occurred_at::text as occurred_at
+       from control.governance_actions a
+       cross join context
+       left join public.users u on u.user_id = a.actor_user_id
+      order by a.occurred_at desc limit ${Math.max(1, Math.min(200, Math.trunc(limit)))}`,
+    { token }
+  );
+  return rows as unknown as GovernanceActionRow[];
+}
+
+export interface GovernanceActionResult {
+  ok: boolean;
+  reason: string;
+  /** 真实业务效果状态；读不到时为 null（例如调用方不是运营/审核，读不了动作账本）。 */
+  effectState: string | null;
+}
+
+/**
+ * 记录一次治理动作。DB 侧自己判定身份、白名单源表与决定码，返回稳定文本码。
+ * 返回的 effect_state 从动作账本读回，避免界面把「已记录」说成「已处理」。
+ */
+export async function recordGovernanceAction(input: {
+  token: string; actor: string; taskRef: string; sourceTable: string; sourceId: string;
+  objectRevision: string | null; actionKind: GovernanceActionKind; decisionCode: string | null;
+  reason: string; evidenceRefs: string[]; expectedVersion: string | null; idempotencyKey: string;
+}): Promise<GovernanceActionResult> {
+  const rows = await queryRows(
+    `with context as materialized (
+       select set_config('mohen.session_token', :'token', true) as t,
+              set_config('mohen.owner_email', :'ownerEmail', true) as o)
+     select control.record_governance_action(:'actor'::uuid, :'taskRef', :'sourceTable', :'sourceId'::uuid,
+            :'objectRevision', :'kind', :'decision', :'reason', :'evidence'::jsonb,
+            :'expectedVersion', :'key') as reason
+       from context`,
+    {
+      token: input.token, ownerEmail: ownerEmailConfigured(), actor: input.actor, taskRef: input.taskRef,
+      sourceTable: input.sourceTable, sourceId: input.sourceId, objectRevision: input.objectRevision,
+      kind: input.actionKind, decision: input.decisionCode, reason: input.reason,
+      evidence: JSON.stringify(input.evidenceRefs ?? []), expectedVersion: input.expectedVersion,
+      key: input.idempotencyKey,
+    }
+  );
+  const reason = String((rows[0] as { reason?: unknown })?.reason ?? "").trim() || "unavailable";
+  if (reason !== "ok") return { ok: false, reason, effectState: null };
+
+  // 业务效果状态单独读回：不能在同一条语句里用不相关子查询取，
+  // 那种写法会被规划成 InitPlan 在写入之前执行，永远读不到刚写的行。
+  let effectState: string | null = null;
+  try {
+    const effect = await queryRows(
+      `with context as materialized (select set_config('mohen.session_token', :'token', true) as t)
+       select a.effect_state from control.governance_actions a
+         cross join context
+        where a.idempotency_key = :'key' limit 1`,
+      { token: input.token, key: input.idempotencyKey }
+    );
+    const value = (effect[0] as { effect_state?: unknown })?.effect_state;
+    effectState = value == null ? null : String(value);
+  } catch {
+    // 读不回就不宣称效果（例如调用方没有运营/审核读权限）；写入本身已由上面的函数确认。
+    effectState = null;
+  }
+  return { ok: true, reason, effectState };
 }

@@ -13,9 +13,12 @@ export const ADMIN_WORKSPACES: AdminWorkspace[] = [
   { key: "tasks", label: "待治理工作", legacy: ["资格审核"], kind: "partial" },
   { key: "works", label: "作品治理", legacy: ["作品审核", "发布管理"], kind: "live" },
   { key: "knowledge", label: "知识资产治理", legacy: ["知识资产"], kind: "live" },
+  // 请求／核验／Owner 决定／撤权／到期处置／邀请六个动作已接通函数与界面，本机隔离库已验证；
+  // 生产迁移未应用（须单独授权），因此本环境如实按 partial 呈现。
   { key: "users", label: "用户与权限治理", legacy: ["用户管理", "权限与撤权"], kind: "partial" },
-  { key: "quality", label: "质控与治理规则", legacy: [], kind: "hold", holdId: "H-13" },
-  // 签核记录已直读签发真源（control.gate_audits，含机器签发）；统一质检/迁移事件索引仍属 H-13，故为 partial。
+  // 规则／机审范围／升级规则可读、可由 Owner 签发；机器检查记录只读（界面无写权限）。
+  { key: "quality", label: "质控与治理规则", legacy: [], kind: "partial", holdId: "H-13" },
+  // 六门签发直读 + 跨域统一审计索引 + 质检报告聚合 + 迁移账本索引均已接通；账本不可读时如实报读不到。
   { key: "records", label: "治理记录", legacy: [], kind: "partial", holdId: "H-13" },
   { key: "platform", label: "平台运行", legacy: ["数据统计", "系统设置"], kind: "live" },
 ];
@@ -62,7 +65,8 @@ export const GOVERNANCE_QUEUES: GovernanceQueue[] = [
     key: "agent",
     label: "Agent自动处理队列",
     live: false,
-    state: "not_connected",
+    // 读投影与派发／回执已接通，真正执行仍在 Agent 运行服务 → 部分接通，H-13 仍挂着。
+    state: "partial",
     sourceTables: [
       "control.production_runs",
       "public.research_tasks",
@@ -73,18 +77,19 @@ export const GOVERNANCE_QUEUES: GovernanceQueue[] = [
     entryCondition: "存在可由既有确定性自动流程继续处理的活动任务。",
     actionBoundary: "Agent 只执行已授权白名单；阻塞、超时、失败必须转风险或等待 Owner，不能自动作产品决定。",
     holdId: "H-13",
-    note: "只读责任投影已接通：运行中的生产运行与有效期内的 Agent 委托。派发、转派与回执动作尚未接入（H-13/HOLD）；未创建任何治理真源。",
+    note: "责任投影已接通：运行中的生产运行与有效期内的 Agent 委托。派发与回执已接通，只追加到治理动作账本、不改源对象状态；转派仍属 H-13／HOLD，管理台不代签、不代转派。未创建任何治理真源。",
   },
   {
     key: "owner",
     label: "Owner待决策队列",
     live: false,
-    state: "not_connected",
+    // 读投影与动作记录已接通，确认／拒绝／退回仍在原业务服务 → 部分接通，H-13 仍挂着。
+    state: "partial",
     sourceTables: ["control.owner_reviews", "control.work_publication_decisions"],
     entryCondition: "记录中明确要求 Owner 作出产品/治理责任决定。",
     actionBoundary: "Owner 确认/拒绝/退回；不能代替 Reviewer 或 Gate 签发资格。",
     holdId: "H-13",
-    note: "只读责任投影已接通：未决的 Owner 责任确认与 hold 状态的研究任务。确认/拒绝/退回动作尚未接入（H-13/HOLD）。源表 control.owner_reviews 当前为 0 行，已知为空须如实显示为空，不得填样例。",
+    note: "责任投影已接通：未决的 Owner 责任确认与 hold 状态的研究任务。Owner 对研究任务的处置已可按动作账本记录并如实标注业务效果是否落地；owner_reviews 的确认/拒绝/退回仍由原业务服务执行，管理台不代签。源表 control.owner_reviews 当前为 0 行，已知为空须如实显示为空，不得填样例。",
   },
   {
     key: "independent",
@@ -105,12 +110,13 @@ export const GOVERNANCE_QUEUES: GovernanceQueue[] = [
     key: "risk",
     label: "异常与风险处理队列",
     live: false,
-    state: "not_connected",
+    // 读投影与观察／回执已接通，处置与恢复仍在原业务服务 → 部分接通，H-13 仍挂着。
+    state: "partial",
     sourceTables: ["control.invalidation_events"],
     entryCondition: "出现撤销、失效、冲突、未知结果或安全异常，以及被阻断/撤销的生产、资格、权利与发布对象。",
     actionBoundary: "先阻断并展示影响；修复后按原业务服务重验，不得自动恢复资格。",
     holdId: "H-13",
-    note: "只读责任投影已接通：失效事件与失败的生产运行。处置与恢复动作尚未接入（H-13/HOLD）；异常状态不得伪装为完成。",
+    note: "责任投影已接通：失效事件与失败的生产运行。观察与回执已接通并写入动作账本；真正的处置与恢复必须在原业务服务执行，管理台不代签、不代处置，异常状态不得伪装为完成。",
   },
 ];
 
@@ -151,14 +157,14 @@ export const GOVERNANCE_PATHS: GovernancePath[] = [
   {
     no: 5,
     title: "用户/项目权限请求 → 核验主体/账户/项目/动作/用途/期限 → Owner授权或拒绝 → 更新Membership/Grant/Session和审计 → 到期/撤销失效",
-    status: "hold",
-    note: "Membership/Grant/Invite领域服务未接入（H-14）；现有账号启停是既有Operator路径，不等价授权服务。",
+    status: "partial",
+    note: "Membership/Grant/Invite 领域函数与界面已接通：请求、核验、Owner 决定、撤权、到期处置、邀请六段均在本机隔离库验证通过（授权动作要求会话身份＋服务端注入的 Owner 邮箱＋角色形态三者一致）。生产库迁移尚未应用（须单独授权），因此本环境按部分接通呈现；账号启停仍是既有 Operator 路径，不等价于授权服务。",
   },
   {
     no: 6,
     title: "从对象/任务/审计进入 → 检索精确版本和事件 → 展示执行主体、授权依据、决定、前后状态及后续任务",
     status: "partial",
-    note: "六门签发记录已接通（「治理记录」直读 control.gate_audits，含机器签发与历史无身份行）；跨域质检报告与迁移事件索引仍属 H-13，仍以各域业务真源为准。",
+    note: "四块已接通：六门签发直读 control.gate_audits（含机器签发与历史无身份行）、跨域统一审计索引（门签发／失效／权限变更／治理动作四域按时间合并）、质检报告聚合（全量按检查项计数）、迁移账本索引。「治理记录」合并的是记录不是责任；迁移账本对当前角色不可读时如实报读不到，不显示成 0 条迁移。",
   },
 ];
 

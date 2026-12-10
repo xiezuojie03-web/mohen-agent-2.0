@@ -58,11 +58,12 @@ describe("STC-03 admin workspaces", () => {
   });
 
   it("HOLD workspaces declare their gate and no new truth source", () => {
-    // 质控动作仍随 H-13 停；治理记录已能直读六门审计，故如实标「部分接通」而不是整块 HOLD。
+    // 质控域已建规则/机审范围/升级规则的可读与 Owner 签发通道（机器检查记录仍只有机器身份可写），
+    // 故如实标「部分接通」而不是整块 HOLD；两个工作区仍各自挂 H-13，不宣称 HOLD 已关闭。
     const gated = ADMIN_WORKSPACES.filter((w) => w.holdId);
     assert.deepEqual(gated.map((w) => w.key), ["quality", "records"]);
     for (const w of gated) assert.equal(w.holdId, "H-13");
-    assert.equal(ADMIN_WORKSPACES.find((w) => w.key === "quality")?.kind, "hold");
+    assert.equal(ADMIN_WORKSPACES.find((w) => w.key === "quality")?.kind, "partial");
     assert.equal(ADMIN_WORKSPACES.find((w) => w.key === "records")?.kind, "partial");
   });
 

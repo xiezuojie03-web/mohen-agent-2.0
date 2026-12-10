@@ -8,6 +8,10 @@ import type { Beat } from "../../lib/studio-creation";
 import KnowledgeAssetInspector from "./KnowledgeAssetInspector";
 import KnowledgeChainAssets from "./KnowledgeChainAssets";
 import GovernanceLedger from "./GovernanceLedger";
+import GovernanceRecordsIndex from "./GovernanceRecordsIndex";
+import GovernanceTaskActions from "./GovernanceTaskActions";
+import AccessGovernance from "./AccessGovernance";
+import QualityGovernance from "./QualityGovernance";
 import ExecutionReadiness from './ExecutionReadiness';
 import EngagementStats from './EngagementStats';
 import {
@@ -144,6 +148,11 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   // 用户列表
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [usersLoading, setUsersLoading] = useState(false);
+  // 账号列表分页与筛选：库里有几百个探针/测试账号，一次全渲染会把权限治理区压到页面底部。
+  const [userQuery, setUserQuery] = useState("");
+  const [userClass, setUserClass] = useState<"all" | "real" | "test" | "machine" | "probe">("all");
+  const [userStatus, setUserStatus] = useState<"all" | "active" | "disabled">("all");
+  const [userPage, setUserPage] = useState(0);
 
   // 已发布作品（operator）：接 /api/admin/publications
   const [published, setPublished] = useState<PublishedWork[]>([]);
@@ -183,6 +192,19 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   // 体验合同 §6.5—§6.8（MAB-ADMIN-GOV-SUPPLEMENT-01）：四类队列是真实责任投影；
   // 读不到就返回 null，由界面如实说明，不用静态卡片或样例顶替。
   const queueProjection = (key: string) => overview?.queues?.find((q) => String(q.key) === key) ?? null;
+
+  // 账号列表：先筛后分页。计数始终按真实全集显示，筛选只影响「这一页看哪几条」，不影响合计。
+  const USER_PAGE_SIZE = 20;
+  const userMatched = users.filter((u) => {
+    if (userClass !== "all" && (u.class ?? "real") !== userClass) return false;
+    if (userStatus !== "all" && u.status !== userStatus) return false;
+    const q = userQuery.trim().toLowerCase();
+    if (!q) return true;
+    return `${u.email ?? ""} ${u.username ?? ""} ${(u.roles ?? []).join(" ")}`.toLowerCase().includes(q);
+  });
+  const userPageCount = Math.max(1, Math.ceil(userMatched.length / USER_PAGE_SIZE));
+  const userPageSafe = Math.min(userPage, userPageCount - 1);
+  const userPageRows = userMatched.slice(userPageSafe * USER_PAGE_SIZE, userPageSafe * USER_PAGE_SIZE + USER_PAGE_SIZE);
 
   // A-10：把当前工作区与选中治理任务同步给唯一宿主的最小情境（通知重读，不产生事件）。
   adminWorkspaceRef.current = active;
@@ -1038,6 +1060,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                                   </dd>
                                 </div>
                               </dl>
+                              <GovernanceTaskActions task={t} />
                             </div>
                           ))}
                         </div>
@@ -1103,7 +1126,8 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                     <div className="admin__empty">
                       {q.note}
                       <br />
-                      只读责任投影已接通：上方待办来自真实业务行。派发与决定动作尚未接入（{q.holdId}/HOLD），到门即停，不在此代任何责任方处理。
+                      派发、观察、回执与复审决定已接通：填写理由后只写入治理动作账本，不改源对象状态；
+                      真正的处置仍由对应责任主体在各自服务执行（{q.holdId ?? "H-13"}/HOLD 范围），管理台不代做。
                     </div>
                   )}
                 </div>
@@ -1458,63 +1482,112 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                       {" · "}探针（已停用） {users.filter((u) => u.class === "probe").length}
                       。测试账号与探针账号是真实注册行，只是用途不同，照实列出、不隐藏。
                     </p>
-                    <div className="admin__assets">
-                      {users.map((u) => (
-                        <div className="admin__asset" key={u.user_id}>
-                          <div className="admin__asset-head">
-                            <span className="admin__asset-title">{u.username || u.email}</span>
-                            <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                              <span className="admin__badge">{u.status === "active" ? "正常" : "已停用"}</span>
-                              <button
-                                className="admin__send"
-                                onClick={() => void toggleUserStatus(u.user_id, u.status === "active" ? "disabled" : "active")}
-                              >
-                                {u.status === "active" ? "禁用" : "启用"}
-                              </button>
-                            </span>
-                          </div>
-                          <div className="admin__asset-meta">
-                            <span className={`admin__pill${(u.class ?? "real") === "real" ? " is-ok" : (u.class === "probe" ? "" : " is-warn")}`}>
-                              {ACCOUNT_CLASS_LABELS[u.class ?? "real"]}
-                            </span>
-                            {" "}
-                            {u.email} · 角色 {u.roles.length ? u.roles.join(" / ") : "无"}
-                            {u.created_at ? ` · 注册于 ${u.created_at.slice(0, 10)}` : ""}
-                          </div>
-                        </div>
-                      ))}
+                    <div className="admin__login-row" style={{ marginTop: 8, flexWrap: "wrap", gap: 8 }}>
+                      <input
+                        className="admin__login-input"
+                        aria-label="搜索账号"
+                        placeholder="搜索邮箱／用户名／角色"
+                        value={userQuery}
+                        onChange={(e) => { setUserQuery(e.target.value); setUserPage(0); }}
+                      />
+                      <select
+                        className="admin__login-input"
+                        aria-label="按账号类别筛选"
+                        value={userClass}
+                        onChange={(e) => { setUserClass(e.target.value as typeof userClass); setUserPage(0); }}
+                      >
+                        <option value="all">全部类别</option>
+                        <option value="real">真实</option>
+                        <option value="test">测试</option>
+                        <option value="machine">机器</option>
+                        <option value="probe">探针（已停用）</option>
+                      </select>
+                      <select
+                        className="admin__login-input"
+                        aria-label="按账号状态筛选"
+                        value={userStatus}
+                        onChange={(e) => { setUserStatus(e.target.value as typeof userStatus); setUserPage(0); }}
+                      >
+                        <option value="all">全部状态</option>
+                        <option value="active">正常</option>
+                        <option value="disabled">已停用</option>
+                      </select>
                     </div>
+                    <p className="admin__asset-meta">
+                      命中 {userMatched.length} 个账号 · 第 {userPageSafe + 1}／{userPageCount} 页（每页 {USER_PAGE_SIZE}）。
+                      筛选只改变本页显示哪几条，上方合计始终是全量真实计数。
+                    </p>
+                    {userMatched.length === 0 ? (
+                      <div className="admin__empty">没有符合筛选条件的账号。</div>
+                    ) : (
+                      <>
+                        <div className="admin__assets">
+                          {userPageRows.map((u) => (
+                            <div className="admin__asset" key={u.user_id}>
+                              <div className="admin__asset-head">
+                                <span className="admin__asset-title">{u.username || u.email}</span>
+                                <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                                  <span className="admin__badge">{u.status === "active" ? "正常" : "已停用"}</span>
+                                  <button
+                                    className="admin__send"
+                                    onClick={() => void toggleUserStatus(u.user_id, u.status === "active" ? "disabled" : "active")}
+                                  >
+                                    {u.status === "active" ? "禁用" : "启用"}
+                                  </button>
+                                </span>
+                              </div>
+                              <div className="admin__asset-meta">
+                                <span className={`admin__pill${(u.class ?? "real") === "real" ? " is-ok" : (u.class === "probe" ? "" : " is-warn")}`}>
+                                  {ACCOUNT_CLASS_LABELS[u.class ?? "real"]}
+                                </span>
+                                {" "}
+                                {u.email} · 角色 {u.roles.length ? u.roles.join(" / ") : "无"}
+                                {u.created_at ? ` · 注册于 ${u.created_at.slice(0, 10)}` : ""}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="admin__login-row" style={{ marginTop: 8 }}>
+                          <button
+                            className="admin__send"
+                            disabled={userPageSafe <= 0}
+                            onClick={() => setUserPage(Math.max(0, userPageSafe - 1))}
+                          >
+                            上一页
+                          </button>
+                          <button
+                            className="admin__send"
+                            disabled={userPageSafe >= userPageCount - 1}
+                            onClick={() => setUserPage(Math.min(userPageCount - 1, userPageSafe + 1))}
+                          >
+                            下一页
+                          </button>
+                          <span className="admin__asset-meta">
+                            {userPageSafe * USER_PAGE_SIZE + 1}–{Math.min((userPageSafe + 1) * USER_PAGE_SIZE, userMatched.length)}／{userMatched.length}
+                          </span>
+                        </div>
+                      </>
+                    )}
                   </>
                 )}
               </div>
 
               <div className="admin__panel">
                 <h2>权限与撤权 {legacyChip(["权限与撤权"])}</h2>
-                <div className="admin__empty">
-                  权限与角色管理在“用户管理”中调整；知识资格撤权走独立审核链，避免 Operator 代签。
-                </div>
+                <p className="admin__hint">
+                  账户角色与项目权限是两件不同的事：下方「权限治理」管的是 Project Membership / GovernanceGrant /
+                  Invite，授予项目权限不修改账户角色、不改 Session；账户启停与角色仍走上方「用户管理」。
+                  知识资格撤权走独立审核链，避免 Operator 代签。
+                </p>
               </div>
 
-              <div className="admin__panel">
-                <h2>账户与授权生命周期（A-04 · H-14/HOLD）</h2>
-                <div className="admin__empty">
-                  产品等级（reader/explorer/creator）、Project Membership、GovernanceGrant、PersonalDataGrant 与 Invite 领域服务尚未接入（H-14/HOLD）。
-                  等级不产生治理权限；无 ACTIVE Membership 拒绝 Project 访问；Invite 接受前不授予权限。
-                  到门即停：本批次不新增表/API、不改身份权限/RLS。现有账号启停与角色查看为既有 Operator 路径，不等价上述授权服务。
-                </div>
-              </div>
+              <AccessGovernance enabled={isOperator || isReviewer} />
             </>
           )}
 
           {/* 6 质控与治理规则 */}
           {active === 5 && (
-            <div className="admin__panel">
-              <h2>质控与治理规则（A-02 · H-13/HOLD）</h2>
-              <div className="admin__empty">
-                GovernanceTask、CheckRun/QualityReport、ImpactAssessment 与跨域审计索引尚未接入（H-13 未关闭）。
-                六门签发记录已在「治理记录」直读真源，不属此项缺口。在 H-13 关闭前不创建治理真源、不新增表/Route/RLS/权限；原始证据缺失时显示待补证而非 PASS。
-              </div>
-            </div>
+            <QualityGovernance enabled={isOperator || isReviewer} />
           )}
 
           {/* 7 治理记录 */}
@@ -1526,12 +1599,16 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                 「当前有效」只认内容绑定：签发所指内容一变即失效，不按日历过期；撤权按签发身份状态即时生效。
               </p>
               <p className="admin__asset-meta">
-                已接通：六门签发记录（含机器签发身份与历史无身份行）。仍属 H-13/未接通：跨域统一审计索引、质检报告与迁移事件索引，这些仍以各域业务真源为准，不在此处复制。
+                已接通：六门签发记录（含机器签发身份与历史无身份行）＋ 下方三块统一索引（跨域审计、质检聚合、迁移账本）＋ 治理动作账本。
+                索引合并的是记录不是责任；某一域读不到时如实标注，不显示成 0 件。
               </p>
-              {isOperator ? (
-                <GovernanceLedger />
+              {isOperator || isReviewer ? (
+                <>
+                  <GovernanceLedger />
+                  <GovernanceRecordsIndex enabled />
+                </>
               ) : (
-                <div className="admin__empty">需要运营权限才能查看签核记录。</div>
+                <div className="admin__empty">需要运营或审核权限才能查看签核与治理记录。</div>
               )}
             </div>
           )}

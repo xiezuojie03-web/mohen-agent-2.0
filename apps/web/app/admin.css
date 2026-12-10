@@ -807,3 +807,15 @@
 .admin__pill.is-ok { color: var(--mo-success, #2f6b4f); border-color: var(--mo-success, #2f6b4f); }
 .admin__pill.is-warn { color: var(--mo-warning, #9a6a1c); border-color: var(--mo-warning, #9a6a1c); }
 .admin__pill.is-bad { color: var(--mo-danger, #b0413e); border-color: var(--mo-danger, #b0413e); }
+
+/* 治理写动作控件：按钮禁用时保持可读（失败关闭要看得懂），下拉与输入同一尺寸。 */
+.admin__send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+select.admin__login-input {
+  min-width: 130px;
+}
+.admin__sub-panel .admin__login-row {
+  margin-top: 8px;
+}
