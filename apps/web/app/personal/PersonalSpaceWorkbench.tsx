@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
 import { isDemoMode, subscribeDemoSession } from "../lib/mohen/demo/demo-session";
 import {
@@ -96,29 +96,55 @@ const EMPTY_LIVE_DATA: LivePersonalData = {
 
 async function fetchLivePersonalData(): Promise<LivePersonalData> {
   const failures: string[] = [];
-  const read = async <T,>(path: string, pick: (body: Record<string, unknown>) => T, key: string): Promise<T | null> => {
+  const readOnce = async <T,>(path: string, pick: (body: Record<string, unknown>) => T, key: string): Promise<T | null> => {
     try {
       const res = await fetch(path, { cache: "no-store", credentials: "same-origin" });
       const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-      if (!res.ok || body.ok !== true) {
-        failures.push(key);
-        return null;
-      }
+      if (!res.ok || body.ok !== true) return null;
       return pick(body);
     } catch {
-      failures.push(key);
       return null;
     }
   };
+  // 生产远端每实例连接上限默认为 2（packages/data-access/node-pg-client.mjs）：
+  // 单个失败先重试一次，避免瞬时连接竞争被误记为「没有数据」。
+  const read = async <T,>(path: string, pick: (body: Record<string, unknown>) => T, key: string): Promise<T | null> => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const value = await readOnce(path, pick, key);
+      if (value !== null) return value;
+      if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 400));
+    }
+    failures.push(key);
+    return null;
+  };
 
-  const [principal, saves, collections, notes, tags, grants] = await Promise.all([
-    read("/api/personal/principal", (b) => b as unknown as LivePrincipalRow, "principal"),
-    read("/api/personal/saves", (b) => (b.saves ?? []) as LiveSaveRow[], "saves"),
-    read("/api/personal/collections", (b) => (b.collections ?? []) as LiveCollectionRow[], "collections"),
-    read("/api/personal/action-notes", (b) => (b.notes ?? []) as LiveNoteRow[], "notes"),
-    read("/api/personal/tags", (b) => (b.tags ?? []) as LiveTagRow[], "tags"),
-    read("/api/personal/grants", (b) => (b.grants ?? []) as LiveGrantRow[], "grants"),
-  ]);
+  // 六个读取受控并发（2 路），不一次性占满连接池。
+  const tasks: Array<() => Promise<unknown>> = [
+    () => read("/api/personal/principal", (b) => b as unknown as LivePrincipalRow, "principal"),
+    () => read("/api/personal/saves", (b) => (b.saves ?? []) as LiveSaveRow[], "saves"),
+    () => read("/api/personal/collections", (b) => (b.collections ?? []) as LiveCollectionRow[], "collections"),
+    () => read("/api/personal/action-notes", (b) => (b.notes ?? []) as LiveNoteRow[], "notes"),
+    () => read("/api/personal/tags", (b) => (b.tags ?? []) as LiveTagRow[], "tags"),
+    () => read("/api/personal/grants", (b) => (b.grants ?? []) as LiveGrantRow[], "grants"),
+  ];
+  const results: unknown[] = new Array(tasks.length).fill(null);
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < tasks.length) {
+      const index = cursor++;
+      results[index] = await tasks[index]();
+    }
+  };
+  await Promise.all([worker(), worker()]);
+
+  const [principal, saves, collections, notes, tags, grants] = results as [
+    LivePrincipalRow | null,
+    LiveSaveRow[] | null,
+    LiveCollectionRow[] | null,
+    LiveNoteRow[] | null,
+    LiveTagRow[] | null,
+    LiveGrantRow[] | null,
+  ];
 
   const state: LivePersonalData["state"] =
     failures.length === 0 ? "READY" : failures.length >= 6 ? "ERROR" : "PARTIAL";
@@ -145,6 +171,9 @@ export default function PersonalSpaceWorkbench() {
   const [identity, setIdentity] = useState<MeUser | null>(null);
   const [identityState, setIdentityState] = useState<"LOADING" | "READY" | "ERROR">("LOADING");
   const [live, setLive] = useState<LivePersonalData>(EMPTY_LIVE_DATA);
+  // 依赖失败时允许用户重试读取，不把一次失败固化成「没有数据」。
+  const [reloadToken, setReloadToken] = useState(0);
+  const reloadLive = useCallback(() => setReloadToken((value) => value + 1), []);
   const activeRef = useRef(active);
   activeRef.current = active;
 
@@ -236,7 +265,7 @@ export default function PersonalSpaceWorkbench() {
     return () => {
       cancelled = true;
     };
-  }, [demo]);
+  }, [demo, reloadToken]);
 
   // 个人行为接线：收藏/札记/专题集服务已接通，兴趣/继续/旅程仍无服务；WATCH 个人关系端点未接入。
   const wiring = derivePersonalBehaviorWiring({
@@ -297,7 +326,7 @@ export default function PersonalSpaceWorkbench() {
         >
           {demo && snapshot
             ? renderDemoZone(active, snapshot, setActive)
-            : renderLiveZone(active, identity, identityState, live, setActive)}
+            : renderLiveZone(active, identity, identityState, live, setActive, reloadLive)}
         </section>
       </div>
 
@@ -335,8 +364,9 @@ function renderLiveZone(
   identityState: "LOADING" | "READY" | "ERROR",
   live: LivePersonalData,
   onGoZone: (zone: PersonalRegionKey) => void,
+  onRetry: () => void,
 ) {
-  if (active === "overview") return <LiveOverview live={live} onGoZone={onGoZone} />;
+  if (active === "overview") return <LiveOverview live={live} onGoZone={onGoZone} onRetry={onRetry} />;
   if (active === "control") return <LiveControl identity={identity} identityState={identityState} live={live} />;
   return <LiveEmptyRegion regionKey={active} />;
 }
@@ -350,11 +380,14 @@ const RELATION_LABELS: Record<string, string> = {
 function LiveOverview({
   live,
   onGoZone,
+  onRetry,
 }: {
   live: LivePersonalData;
   onGoZone: (zone: PersonalRegionKey) => void;
+  onRetry: () => void;
 }) {
   const loading = live.state === "LOADING";
+  const failed = (key: string) => live.failures.includes(key);
   const overviewState = derivePersonalRegionState("overview");
   const interestState = derivePersonalRegionState("interest");
   const continueState = derivePersonalRegionState("continue");
@@ -364,14 +397,20 @@ function LiveOverview({
     <div className="personal__overview">
       {loading && <p className="personal__overview-note">正在读取你的个人数据…</p>}
       {live.state === "ERROR" && (
-        <p className="personal__overview-note">
-          个人域读取失败（{live.failures.join("、")}），这里不展示任何推断或缓存内容。
-        </p>
+        <div className="personal__overview-note">
+          个人域读取失败（{live.failures.join("、")}），这里不展示任何推断或缓存内容，也不把失败当作「没有数据」。
+          <button type="button" className="personal__link-btn" onClick={onRetry}>
+            重试读取
+          </button>
+        </div>
       )}
       {live.state === "PARTIAL" && (
-        <p className="personal__overview-note">
-          部分个人域服务未返回：{live.failures.join("、")}；其余为真实数据。
-        </p>
+        <div className="personal__overview-note">
+          部分个人域服务未返回：{live.failures.join("、")}；这些面板标为读取失败而不是 0 条，其余为真实数据。
+          <button type="button" className="personal__link-btn" onClick={onRetry}>
+            重试读取
+          </button>
+        </div>
       )}
       <p className="personal__overview-note">{overviewState.note}</p>
 
@@ -460,16 +499,13 @@ function LiveOverview({
             </div>
           </section>
 
-          <section className="personal__panel-card" aria-labelledby="personal-live-notes">
-            <div className="personal__panel-head">
-              <div>
-                <h2 className="personal__panel-title" id="personal-live-notes">
-                  最近留下的札记
-                </h2>
-                <p className="personal__panel-sub">你明确写下的个人内容，默认私有</p>
-              </div>
-              <span className="personal__panel-count">{live.notes.length}</span>
-            </div>
+          <LiveDataPanel
+            id="personal-live-notes"
+            title="最近留下的札记"
+            sub="你明确写下的个人内容，默认私有"
+            failed={failed("notes")}
+            count={live.notes.length}
+          >
             {live.notes.length === 0 ? (
               <p className="personal__empty-note">还没有札记。札记属于你的创作内容，默认私有。</p>
             ) : (
@@ -484,18 +520,15 @@ function LiveOverview({
                 ))}
               </ul>
             )}
-          </section>
+          </LiveDataPanel>
 
-          <section className="personal__panel-card" aria-labelledby="personal-live-saves">
-            <div className="personal__panel-head">
-              <div>
-                <h2 className="personal__panel-title" id="personal-live-saves">
-                  最近收藏
-                </h2>
-                <p className="personal__panel-sub">引用精确源对象与修订，不复制正文</p>
-              </div>
-              <span className="personal__panel-count">{live.saves.length}</span>
-            </div>
+          <LiveDataPanel
+            id="personal-live-saves"
+            title="最近收藏"
+            sub="引用精确源对象与修订，不复制正文"
+            failed={failed("saves")}
+            count={live.saves.length}
+          >
             {live.saves.length === 0 ? (
               <p className="personal__empty-note">还没有收藏。收藏只在浏览作品时由你主动触发。</p>
             ) : (
@@ -513,18 +546,15 @@ function LiveOverview({
                 ))}
               </ul>
             )}
-          </section>
+          </LiveDataPanel>
 
-          <section className="personal__panel-card" aria-labelledby="personal-live-collections">
-            <div className="personal__panel-head">
-              <div>
-                <h2 className="personal__panel-title" id="personal-live-collections">
-                  专题集
-                </h2>
-                <p className="personal__panel-sub">你主动整理的个人集合，默认仅自己可见</p>
-              </div>
-              <span className="personal__panel-count">{live.collections.length}</span>
-            </div>
+          <LiveDataPanel
+            id="personal-live-collections"
+            title="专题集"
+            sub="你主动整理的个人集合，默认仅自己可见"
+            failed={failed("collections")}
+            count={live.collections.length}
+          >
             {live.collections.length === 0 ? (
               <p className="personal__empty-note">还没有专题集。专题集是你主动整理的个人收藏集合，默认仅自己可见。</p>
             ) : (
@@ -539,10 +569,51 @@ function LiveOverview({
                 ))}
               </ul>
             )}
-          </section>
+          </LiveDataPanel>
         </div>
       </div>
     </div>
+  );
+}
+
+/** 真实数据面板：读取失败时显示「—」与失败说明，绝不把失败当成 0 条。 */
+function LiveDataPanel({
+  id,
+  title,
+  sub,
+  failed,
+  count,
+  children,
+}: {
+  id: string;
+  title: string;
+  sub: string;
+  failed: boolean;
+  count: number;
+  children: ReactNode;
+}) {
+  return (
+    <section className="personal__panel-card" aria-labelledby={id}>
+      <div className="personal__panel-head">
+        <div>
+          <h2 className="personal__panel-title" id={id}>
+            {title}
+          </h2>
+          <p className="personal__panel-sub">{sub}</p>
+        </div>
+        <span className="personal__panel-count">{failed ? "—" : count}</span>
+      </div>
+      {failed ? (
+        <div className="personal__hold-block">
+          <span className="personal__status">读取失败 · 可重试</span>
+          <p className="personal__hold-note">
+            服务这次没有返回数据，这里不把它当作「0 条」；可点页面顶部提示里的「重试读取」重新获取。
+          </p>
+        </div>
+      ) : (
+        children
+      )}
+    </section>
   );
 }
 
