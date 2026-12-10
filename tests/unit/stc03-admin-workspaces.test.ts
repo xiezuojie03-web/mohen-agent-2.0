@@ -58,9 +58,12 @@ describe("STC-03 admin workspaces", () => {
   });
 
   it("HOLD workspaces declare their gate and no new truth source", () => {
-    const holdWorkspaces = ADMIN_WORKSPACES.filter((w) => w.kind === "hold");
-    assert.deepEqual(holdWorkspaces.map((w) => w.key), ["quality", "records"]);
-    for (const w of holdWorkspaces) assert.equal(w.holdId, "H-13");
+    // 质控动作仍随 H-13 停；治理记录已能直读六门审计，故如实标「部分接通」而不是整块 HOLD。
+    const gated = ADMIN_WORKSPACES.filter((w) => w.holdId);
+    assert.deepEqual(gated.map((w) => w.key), ["quality", "records"]);
+    for (const w of gated) assert.equal(w.holdId, "H-13");
+    assert.equal(ADMIN_WORKSPACES.find((w) => w.key === "quality")?.kind, "hold");
+    assert.equal(ADMIN_WORKSPACES.find((w) => w.key === "records")?.kind, "partial");
   });
 
   // A-02（B3 §11.6.2）：四队列必须各自声明可追溯的真实数据来源、进入条件与动作边界，
@@ -81,8 +84,21 @@ describe("STC-03 admin workspaces", () => {
     assert.ok(independent);
     assert.equal(independent.state, "partial");
     assert.ok(independent.sourceTables.includes("control.gate_candidates"));
-    assert.ok(independent.note.includes("H-01"));
+    // 六门独立签发在生产已真实运行，说明里不得再挂「尚未接入」；同时写清管理界面不代签。
+    assert.ok(!independent.note.includes("尚未接入"), "independent note must not claim the chain is unwired");
+    assert.ok(independent.note.includes("不代签"), "independent note must state the admin never signs for the reviewer");
     assert.equal(QUEUE_STATE_LABELS.partial, "部分接通");
     assert.equal(QUEUE_STATE_LABELS.not_connected, "未接入HOLD");
+  });
+
+  // 只读投影接通后，未接通的只剩动作；说明文字不得再说「投影服务尚未接入」。
+  it("queues with a live read projection never claim the projection is unwired", () => {
+    for (const q of GOVERNANCE_QUEUES) {
+      assert.ok(
+        !q.note.includes("投影服务尚未接入"),
+        `${q.key} note still claims the projection service is unwired`
+      );
+      if (q.holdId) assert.ok(q.note.includes("尚未接入") || q.note.includes("不代签"), `${q.key} must say what is still missing`);
+    }
   });
 });

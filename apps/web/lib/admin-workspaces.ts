@@ -73,7 +73,7 @@ export const GOVERNANCE_QUEUES: GovernanceQueue[] = [
     entryCondition: "存在可由既有确定性自动流程继续处理的活动任务。",
     actionBoundary: "Agent 只执行已授权白名单；阻塞、超时、失败必须转风险或等待 Owner，不能自动作产品决定。",
     holdId: "H-13",
-    note: "Agent 自动治理任务投影服务尚未接入（H-13/HOLD）；未创建任何治理真源。",
+    note: "只读责任投影已接通：运行中的生产运行与有效期内的 Agent 委托。派发、转派与回执动作尚未接入（H-13/HOLD）；未创建任何治理真源。",
   },
   {
     key: "owner",
@@ -84,7 +84,7 @@ export const GOVERNANCE_QUEUES: GovernanceQueue[] = [
     entryCondition: "记录中明确要求 Owner 作出产品/治理责任决定。",
     actionBoundary: "Owner 确认/拒绝/退回；不能代替 Reviewer 或 Gate 签发资格。",
     holdId: "H-13",
-    note: "Owner 决策队列投影服务尚未接入（H-13/HOLD）；源表 control.owner_reviews 当前为 0 行，已知为空而非未接入时须如实显示为空。",
+    note: "只读责任投影已接通：未决的 Owner 责任确认与 hold 状态的研究任务。确认/拒绝/退回动作尚未接入（H-13/HOLD）。源表 control.owner_reviews 当前为 0 行，已知为空须如实显示为空，不得填样例。",
   },
   {
     key: "independent",
@@ -110,7 +110,7 @@ export const GOVERNANCE_QUEUES: GovernanceQueue[] = [
     entryCondition: "出现撤销、失效、冲突、未知结果或安全异常，以及被阻断/撤销的生产、资格、权利与发布对象。",
     actionBoundary: "先阻断并展示影响；修复后按原业务服务重验，不得自动恢复资格。",
     holdId: "H-13",
-    note: "异常与风险治理队列投影服务尚未接入（H-13/HOLD）；异常状态不得伪装为完成。",
+    note: "只读责任投影已接通：失效事件与失败的生产运行。处置与恢复动作尚未接入（H-13/HOLD）；异常状态不得伪装为完成。",
   },
 ];
 
