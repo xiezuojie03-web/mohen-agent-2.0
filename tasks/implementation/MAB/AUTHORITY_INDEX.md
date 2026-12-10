@@ -467,11 +467,12 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | MAB-STC-03-AUTH-01 | Owner 2026-12-06 正式下达 STC-03 启动指令（「现在正式授权启动STC-03（Studio/Admin）」）。据此 `MAB-STC-03-OWNER-SEQUENCE-GATE-01` 冻结门的启动条件已满足：STC-01/STC-02 已按 `MAB-STC-01-02-GATE-PASS-01` 判定 `PASS_WITH_LIVE_HOLDS` 且 Owner 已完成真实浏览器签收；本授权为 STC-03 批次启动授权，范围为 B3 V1.13 §11.5.1—§11.5.10、§11.6.1—§11.6.12 与 PLAN §7.2 STC-03 条款，主责 Mapping S-01—S-04、A-01—A-04、M5-01、M5-03。**不**解除 Live Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18 专业 HOLD；**不**自动授权 STC-04/STC-05，不改变 40 项 Mapping、批次顺序与专业授权门。 | Owner 2026-12-06 当前对话指令；PLAN V1.66 §7.2 STC-03；B3 V1.13 §11.5—§11.6；CURRENT.md §1/§5 | STC-03 代码施工、批次验收与后续准出评估 |
 | MAB-STC-03-EXECUTE-01 | 首轮施工按 B3 §11.5.10 与 §11.6.12 的内部顺序执行：Studio 由「对话/研究资料/创作生产」三栏主体改为 R4 单一中心舞台＋五阶段可操作旅程＋项目资料抽屉（STC03-S01/S07/S09）；Admin 四队列补齐真实数据来源、进入条件、动作边界与诚实状态，新增任务详情／决策面板／审计时间线（STC03-A01/A02/A10）。证据层为 `LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋`UNIT_TESTS`：`stc03-*` 11/11 PASS，`stc01-global-shell`/`stc01-demo-mohen`/`stc02-*` 共 39/39 PASS（本地生产构建 `next start` 承载，非 dev 冷编译）；单测 995 过 / 2 败（既有本地隔离库依赖，非本批回归）。部署验证、物理真机与真实屏幕阅读器仍 NOT_RUN。**不**声明 Demo/Live 全旅程通过，不声明 Owner 体验验收。 | 本批代码提交（见 progress.md `MAB-STC-03-EXECUTE-01` 回执）；`apps/web/app/studio/StudioWorkbench.tsx`、`apps/web/app/studio.css`、`apps/web/app/admin/AdminWorkbench.tsx`、`apps/web/app/admin.css`、`apps/web/lib/admin-workspaces.ts`、`tests/e2e/stc03-*`、`tests/unit/stc03-admin-workspaces.test.ts` | STC-03 后续内部批次（S-02/S-04/S-10、A-03—A-09/A-11）与最终准出 |
 | MAB-STC-03-EXECUTE-01-R2 | STC-03 第二轮内部批次（S-10/A-11）：新增版本化 Studio/Admin Demo Fixture 与零 API 分流——`workface-demo-api.ts`（`demoFetch`/`readStudioDemoSnapshot`/`readAdminDemoSnapshot`，`demo:` 命名空间、`dataMode=DEMO`、零 `/api/**`、只写 `DemoSession`）；`demo-session.ts` 新增 `studioState`/`adminState`；Studio/Admin 页面 `?demo=1` 直出 Demo 工作台（`read-model-bridge.ts` 新增纯函数 `emptyProductionRelationSummary()`）；修复 Demo 方案 ID `demo:plan/<uuid>` 未 URL 编码致 `/select` 404、U2 不确认缺陷；Live 空队列保持诚实、Admin 决策理由如实声明不写真源。证据层 `LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋`DEPLOY_READBACK_VERIFIED`（内容级）：隔离工作树 `stc03-*` 14/14、STC-01/02 回归 40/40（共 54/54）；CI `build` job 全绿（run 47671310225）；Preview `https://mohen-agent-2-0-iomdxzm7f-napoles1.vercel.app` READY 并读回 Studio/Admin Demo 入口。`MAB M1 isolated HTTP` 既有红灯未修复。部署浏览器矩阵/真机/读屏与 Owner 签收 NOT_RUN。 | 本批代码提交 `62c201145c737bd9932cdfc3d14766724d3bb378`（见 progress.md `MAB-STC-03-EXECUTE-01-R2` 回执）；`apps/web/app/lib/mohen/demo/workface-demo-api.ts`、`demo-session.ts`、`apps/web/app/studio/{StudioWorkbench,page}.tsx`、`apps/web/app/admin/{AdminWorkbench,page}.tsx`、`apps/web/lib/read-model-bridge.ts`、`tests/e2e/stc03-*` | STC-03 剩余内部批次（S-02/S-04、A-03—A-09）与最终准出 |
+| MAB-STC-03-STUDIO-DESIGN-AUDIT-01 | 2026-12-10完成Studio五阶段视觉舞台设计完整性审查、M5能力映射、差距矩阵、唯一施工依据补全与独立复核；更新B3 V1.21 §11.5.11，结论PASS_WITH_LIMITATIONS。明确U1/U3/U4分离、单一中心舞台/全局墨痕唯一入口、M5真实运行与界面接入状态分列；不改变STC顺序/40项Mapping，不修改生产代码或M5合同，不代表Live全链PASS。 | Owner本轮STC-03正式授权；R4 Blob 0102249b419409ee6696347db81ce9527b0e9435；当前Studio代码Blob与M5 2026-12-09真实接续审计；B3 V1.21 §11.5.11；MHKA-02更新；Studio技术规范V1.2 | STC-03 Studio本地施工唯一依据；本地回写main后按B3 §11.5.1—§11.5.11施工 |
 
 | 来源 | 读取范围 | 用途 |
 |---|---|---|
 | `tasks/implementation/MAB/PLAN.md` | §7.2 STC-03 第1—10条；§7.2 40项Mapping主批次归属（STC-03 十项：S-01—S-04、A-01—A-04、M5-01、M5-03） | 本批次范围与准出条件 |
-| `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | §11.5.1—§11.5.10（Studio）、§11.6.1—§11.6.12（Admin） | 屏幕级布局、五阶段/U0—U4、四队列、六路径、Demo/Live 与专业 HOLD 的唯一施工依据 |
+| `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | §11.5.1—§11.5.11（Studio）、§11.6.1—§11.6.12（Admin） | 屏幕级布局、五阶段/U0—U4、四队列、六路径、Demo/Live 与专业 HOLD 的唯一施工依据 |
 | `tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` | `#studioWorkspace`（`.p2-wrap`/`.p2-head`/`.p2-journey`/`.p2-stage-root`/`.p2-drawer`）、`#adminWorkspace`（`.aw` 八工作区 `localnav`、四队列 `Q`、治理任务 `T`） | R4 屏幕级基线实体核对 |
 
 - **本批边界：** 未改数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel 配置，未部署，未 promote 生产别名，未创建第二 Project/WorkRevision/PublishedPointer/GovernanceTask/Gate 真源。第二轮 S-10/A-11 已部署 Preview `https://mohen-agent-2-0-iomdxzm7f-napoles1.vercel.app`（target=preview、未 `--prod`、未 promote 生产别名），受 Deployment Protection 保护，内容级读回 `DEPLOY_READBACK_VERIFIED`。
@@ -556,3 +557,13 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | `apps/web/lib/admin-access-governance.ts`、`apps/web/lib/admin-quality-governance.ts`、`apps/web/lib/admin-governance-records.ts` | 全文 | 三块读写入口与降级语义 |
 | `apps/web/lib/admin-reason-text.ts` | 全文（`REASON_TEXT`／`explainReason`） | 失败提示的「中文＋原因码」口径与已登记原因码清单 |
 | `tasks/results/MAB/管理台完整功能验收单_20261210_V1.0.md` | §1—§11 | Owner 可照着点的验收步骤、写动作总表、未接通清单、环境事实 |
+
+## 36. 2026-12-10｜STC-03 Studio五阶段视觉舞台设计审查与唯一施工依据补全（MAB-STC-03-STUDIO-DESIGN-AUDIT-01）
+
+- **唯一施工依据：** tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，内容版本V1.21，§11.5.1—§11.5.11；唯一施工计划PLAN V1.78 §7.2 STC-03。
+- **视觉基线：** PDW-06 R4最终整合交互原型Blob 0102249b419409ee6696347db81ce9527b0e9435。PDW-02旧三工作区/四阶段内容只保留历史诊断身份；Studio技术规范已更新为V1.2，明确单一中心舞台和全局墨痕唯一对话边界。
+- **架构澄清：** MHKA-02 §3、§7、§15.3已修正旧三栏布局描述；Studio体验为单一中心视觉舞台＋五阶段旅程＋按需资料抽屉＋唯一全局墨痕。
+- **审查结论：** 五阶段九维屏幕施工定义、五阶段差距矩阵、M5能力/业务对象/API/执行链路/真实运行状态/界面接入状态映射、U1/U3/U4决策关口纠偏、响应式/异常/回退/跨阶段衔接均已补全。设计施工图PASS_WITH_LIMITATIONS；M5真实运行仍有EXISTING_LIMITED、EXISTING_NOT_CONNECTED、NOT_VERIFIED及专业HOLD，未宣称生产全链通过。
+- **工程边界：** 本任务只更新设计权威/施工依据文件；未修改Studio生产代码、数据库、Schema、API、Runner、Registry、Gate、权限、Storage、Runtime、Vercel或部署；未新增STC阶段/任务或计划节点，未改变40项Mapping和STC顺序。
+- **本地交接：** 本地执行方只需回写GitHub main最新版本，以B3 V1.21 §11.5.1—§11.5.11为Studio唯一屏幕级施工依据；不得重新研究PDW、恢复旧三栏、重建M5或把Demo当作Live。
+
