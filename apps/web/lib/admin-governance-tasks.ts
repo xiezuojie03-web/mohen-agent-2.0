@@ -152,13 +152,16 @@ function toTask(raw: RawTask, now: number): GovernanceTask {
   const r = responsibility(raw.queue, raw.status);
   const stale = hoursSince(raw.updated_at ?? raw.created_at, now);
   const sla = SLA_HOURS[raw.queue];
-  const title = (raw.title ?? "").trim();
+  const label = knowledgeKind(raw.object_type)?.label ?? raw.object_type;
+  // 标题里若带原始类型键（如 source_version），换成中文名，避免「source_version 来源版本」重复。
+  const rawTitle = (raw.title ?? "").trim();
+  const title = label === raw.object_type ? rawTitle : rawTitle.split(raw.object_type).join(label);
   return {
     task_id: `${raw.prefix}-${raw.object_id.slice(0, 8)}`,
     queue: raw.queue,
     title: title.length > 0 ? (title.length > 46 ? `${title.slice(0, 46)}…` : title) : "未命名对象",
     object_type: raw.object_type,
-    object_label: knowledgeKind(raw.object_type)?.label ?? raw.object_type,
+    object_label: label,
     object_id: raw.object_id,
     object_revision: raw.object_revision,
     status: raw.status,

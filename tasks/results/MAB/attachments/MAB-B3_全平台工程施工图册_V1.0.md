@@ -2927,6 +2927,13 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 时间戳解析改用显式解析器：Postgres `::text` 会给出 `+00` 两位偏移（`Date.parse` 不认），若不处理，「已过」提示在真实数据上永不出现而测试样本却通过——该缺陷已在本地与生产实测中暴露并修正，回归用例改用生产真实形状（`…+00`）作载荷。
 - 证据边界：迁移 `20261210160000_gate_long_term_qualification.sql` 已在本地隔离库应用并验证（长期签发成功、缺依据被拒、非法复审条件被拒、超上限被拒，四项全 PASS）；**尚未应用到生产库**（生产 `read_gate_stage_qualification` 仍含日历比较、`sign_gate_candidate` 仍不接受长期路径），生产变更须 Owner 单独确认。管理台列改动只读，已随 web 部署上线。
 
+**本批工程事实回填（2026-12-10，`MAB-ADMIN-GOV-PROJECTION-01`）：**
+- 依据 Owner 签认的 `MAB-ADMIN-GOV-SUPPLEMENT-01`（`MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §6.5—§6.9）与 `MHKA-02 §15.4`「治理队列是责任分流投影，不是业务真源」，`apps/web/lib/admin-governance-tasks.ts` 把四类主队列改为真实投影：Agent＝`production_runs(RUNNING)`＋有效期内 `studio.delegations`；独立审核/专业Gate＝`gate_candidates(SUBMITTED/HOLD)`；Owner＝未决 `owner_reviews`＋`research_tasks(hold)`；异常与风险＝`invalidation_events`＋`production_runs(FAILED)`。每条源行只进一个队列，投影引用源表主键前 8 位作为稳定编号，不复制决定真源。
+- 每件待办按 §6.5 显示：编号、标题、对象类型中文名、精确对象与修订、队列、谁在等、卡在哪、风险、下一步、时间线；按 §6.6 的 2 工作日／5 工作日／24 小时计算并标注超承诺时限（仅提醒）。
+- 投影并入既有 `/api/admin/overview` 聚合，未新增 Route；「治理总览」四队列卡片显示真实待办数与最近进展，「待治理工作」用真实投影替换原「投影服务尚未接入」占位。修复待治理工作页不自行加载聚合、深链进入无数据的缺陷。
+- 生产实测（2026-12-10）：待办 192 件（Agent 95／Owner 14／独立 45／风险 38），样本内超时限 15 件；队列面板内派发/决定按钮 0。A-02 呈现契约用例覆盖「谁在等／卡在哪／风险／下一步／时间线／超承诺时限」与「无派发决定入口」。
+- 未做：五类复审变化接队列与决定选项、负责人周视角、写动作（派发/决定/回执）——后三者按 §6.7 与专业授权门逐项推进。
+
 
 ### 11.7.1 STC-04 Personal Space R4体验施工合同补充（V1.9）
 
