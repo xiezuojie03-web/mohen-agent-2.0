@@ -127,15 +127,11 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     () => read("/api/personal/tags", (b) => (b.tags ?? []) as LiveTagRow[], "tags"),
     () => read("/api/personal/grants", (b) => (b.grants ?? []) as LiveGrantRow[], "grants"),
   ];
-  const results: unknown[] = new Array(tasks.length).fill(null);
-  let cursor = 0;
-  const worker = async () => {
-    while (cursor < tasks.length) {
-      const index = cursor++;
-      results[index] = await tasks[index]();
-    }
-  };
-  await Promise.all([worker(), worker()]);
+  // 每个请求在服务端要过「中间件会话校验＋路由会话校验＋仓储查询」三次数据库往返，
+  // 而远端每实例连接上限为 2：页内再并发就会互相抢连接并把依赖失败显示成空数据。
+  // 因此顺序取数（失败重试一次），宁可慢一点也不给出错误结论。
+  const results: unknown[] = [];
+  for (const task of tasks) results.push(await task());
 
   const [principal, saves, collections, notes, tags, grants] = results as [
     LivePrincipalRow | null,
