@@ -14,6 +14,7 @@ import { PERSONAL_BEHAVIOR_CONTRACTS, derivePersonalBehaviorWiring } from "../..
 import type { PersonalDemoSnapshot } from "../lib/personal/demo-personal-fixtures";
 import { readPersonalDemoState, subscribePersonalDemoState } from "../lib/personal/demo-personal-session";
 import DemoOverviewPanel from "./components/OverviewPanel";
+import MyAccessPanel from "./MyAccessPanel";
 import DemoInterestPanel from "./components/InterestPanel";
 import DemoResumePanel from "./components/ResumePanel";
 import DemoJourneyPanel from "./components/JourneyPanel";
@@ -532,6 +533,9 @@ function LiveControl({
           </ul>
         )}
       </section>
+
+      {/* 项目与平台权限：本人提交申请、接受邀请、查看自己的权限（不与管理台共用入口）。 */}
+      <MyAccessPanel />
 
       <section className="personal__control-section" aria-labelledby="personal-domains-heading">
         <h2 className="personal__panel-title" id="personal-domains-heading">
