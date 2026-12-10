@@ -519,3 +519,16 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | §6.5—§6.9（本次新增） | 四条补充设计的唯一现行文本 |
 | `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | §15.4；第 79/81/83/156 行 | Admin 定位、责任分离、运营审核≠知识签发 |
 | R4 `#adminWorkspace` | `Q`、`T`、`taskMeta`、`P`（六路径）、overview 首屏文案 | 屏幕级基线与任务字段来源 |
+
+## 34. 2026-12-10｜五类复审变化接入四类主队列（MAB-ADMIN-GOV-REREVIEW-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-ADMIN-GOV-REREVIEW-01 | Owner 2026-12-10 指令「我不怕空，我怕的是功能没实现，等有数据了看不到」＋「希望完整的管理页面和管理功能能实现」，据此把 §6.7「五类复审变化到队列与决定的固定对照」落成**真实可运行功能**（而非等数据再补）：`control.gate_audits` 中每个对象在该门的**最新签发**若已不当前有效，即按类别进入主队列并给出允许决定与「不得」；被新签发取代的旧审计行属历史、不算待办；历史行无内容指纹者不冒充任何一类。当前只有「内容变化」可由内容指纹自动判定；依赖／权利或作用域／用途或消费方／政策版本四类**仍无自动触发源**，现有失效行除内容变化外一律标「类别未判定」并进入异常与风险处理队列。本批**只读**：不重签、不判定、不派发、不决定、不改任何业务行；运营在 Admin 内签发知识 G0—G5 依旧禁止。 | Owner 2026-12-10 两条指令；`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §6.7＋§6.7.1（本次新增）；§6.2／§6.4 责任分离；`MHKA-03:55` 按依赖精准失效；`progress.md` 同日回执；提交 `392ce237` | 后续「负责人周视角」、复审决定动作授权申请、依赖影响闭包（六路径第 4 条，仍 H-13 HOLD）的依据 |
+| MAB-ADMIN-GOV-REREVIEW-01（§6.7.1 归属口径） | §6.7 原表只给「进入队列」的**复核工作面名称**，未绑定四类主队列。执行方按 §6.2／§6.4 责任分离补写 §6.7.1：作品复核→独立审核/专业Gate等待队列（须独立签发，运营与 Owner 不得代签）；资产影响复核→同上；异常与风险处理→异常与风险处理队列；用途分级→Owner待决策队列（授权范围由 Owner 决定）；质控重跑→Agent自动处理队列（机器重检、不代替任何签发）。类别无法判定时按「异常与风险处理」入风险队列并标「类别未判定」。**该条为执行方补写的实现级归属规则，现行执行口径；Owner 如另有裁决以 Owner 裁决为准，须同步修订 §6.7.1。** | 同上；`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §6.7.1；`governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §15.4 | 后续任何把复审变化接入队列或多队列重排的施工 |
+
+| 来源 | 读取范围 | 用途 |
+|---|---|---|
+| `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | §6.2、§6.4、§6.7、§6.7.1、§6.8 | 队列定义、身份分离、五类对照与归属、观察语义 |
+| `apps/web/lib/admin-re-review-specs.ts` | 全文（纯数据模块） | 五类＋类别未判定的工作面对照、允许决定、不得、判定规则 |
+| `apps/web/lib/admin-governance-tasks.ts` | `projectReReviewTasks`、`RE_REVIEW_RESPONSIBILITY` | 复审任务投影与责任措辞 |
