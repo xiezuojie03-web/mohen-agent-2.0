@@ -91,9 +91,10 @@ export async function POST(req: NextRequest) {
   });
 
   if (!result.ok) {
-    const status = result.reason === "forbidden" || result.reason === "operator_required" ? 403
+    const status = result.reason === "forbidden" || result.reason === "operator_required"
+      || result.reason === "owner_required" || result.reason === "reviewer_required" ? 403
       : result.reason.endsWith("_required") || result.reason.startsWith("invalid_") || result.reason === "source_table_not_allowed" ? 400
-      : result.reason === "source_not_found" ? 404
+      : result.reason === "source_not_found" || result.reason.endsWith("_not_found") ? 404
       : 409;
     return NextResponse.json({ ok: false, reason: result.reason }, { status });
   }

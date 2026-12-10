@@ -21,10 +21,12 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const isUuid = (v: unknown): v is string => typeof v === "string" && UUID_RE.test(v);
 
 function statusFor(reason: string): number {
-  if (reason === "not_found") return 404;
+  // 权限类原因一律 403，哪怕它也是以 _required 结尾：否则「你不是 Owner」会被客户端读成「参数写错了」。
+  if (reason === "forbidden" || reason.endsWith("_forbidden")) return 403;
+  if (reason === "owner_required" || reason === "operator_required" || reason === "reviewer_required") return 403;
+  if (reason === "not_found" || reason.endsWith("_not_found")) return 404;
   if (reason.endsWith("_required") || reason.startsWith("invalid_")) return 400;
   if (reason === "version_conflict" || reason.includes("conflict")) return 409;
-  if (reason === "forbidden" || reason === "owner_required" || reason === "reviewer_required") return 403;
   return 409;
 }
 
