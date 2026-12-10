@@ -55,9 +55,16 @@ export function getNodePgPool() {
       connection.searchParams.delete(key);
     }
   }
+  // 连接预算：Supabase session 模式池化器对整项目只给很少的客户端数，
+  // 而 serverless 每个实例各持一个池，池上限 5 会让少数几个热实例吃满预算，
+  // 其余请求（含中间件的会话校验）全部拿不到连接并直接失败。
+  // 因此远端默认每实例 2 条，并让空闲连接快速归还；本机开发不受此限。
+  const maxClients = Number(process.env.MOHEN_PG_POOL_MAX ?? (local ? 5 : 2));
   _pool = new pg.Pool({
     connectionString: connection.toString(),
-    max: 5,
+    max: Number.isFinite(maxClients) && maxClients > 0 ? maxClients : 2,
+    idleTimeoutMillis: local ? 30_000 : 5_000,
+    allowExitOnIdle: !local,
     // 远端（Supabase 等）强制 SSL；本机 PG 明文即可
     ssl,
     ...(sslnegotiation ? { sslnegotiation } : {}),

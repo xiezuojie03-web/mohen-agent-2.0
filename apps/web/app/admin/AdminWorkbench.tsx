@@ -434,8 +434,9 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
   }, []);
 
   useEffect(() => {
-    if (isOperator) void refreshOverview();
-  }, [isOperator, refreshOverview]);
+    // 只在治理总览工作区读总览：其余工作区不需要这份聚合，不必多占一次库连接。
+    if (isOperator && active === 0) void refreshOverview();
+  }, [isOperator, active, refreshOverview]);
 
   useEffect(() => {
     void refreshUser();
