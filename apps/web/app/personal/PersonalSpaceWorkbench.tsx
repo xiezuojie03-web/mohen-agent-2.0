@@ -19,6 +19,7 @@ import DemoInterestPanel from "./components/InterestPanel";
 import DemoResumePanel from "./components/ResumePanel";
 import DemoJourneyPanel from "./components/JourneyPanel";
 import DemoControlPanel from "./components/ControlPanel";
+import { LiveInterestPanel, LiveJourneyPanel, LiveResumePanel } from "./components/LiveRegionPanels";
 
 interface MeUser {
   user_id: string;
@@ -364,7 +365,10 @@ function renderLiveZone(
 ) {
   if (active === "overview") return <LiveOverview live={live} onGoZone={onGoZone} onRetry={onRetry} />;
   if (active === "control") return <LiveControl identity={identity} identityState={identityState} live={live} />;
-  return <LiveEmptyRegion regionKey={active} />;
+  // 兴趣/继续/旅程：按 B3 §11.7.1 第4—6条交付 R4 结构，服务未接入处保持诚实 HOLD。
+  if (active === "interest") return <LiveInterestPanel />;
+  if (active === "continue") return <LiveResumePanel />;
+  return <LiveJourneyPanel />;
 }
 
 const RELATION_LABELS: Record<string, string> = {
@@ -610,21 +614,6 @@ function LiveDataPanel({
         children
       )}
     </section>
-  );
-}
-
-function LiveEmptyRegion({ regionKey }: { regionKey: PersonalRegionKey }) {
-  const state = derivePersonalRegionState(regionKey);
-  const region = PERSONAL_REGIONS.find((r) => r.key === regionKey)!;
-  return (
-    <div className="personal__empty">
-      <h2 className="personal__panel-title">{region.label}</h2>
-      <p className="personal__panel-desc">{region.description}</p>
-      <p className="personal__empty-note">
-        <span className="personal__status">未接入 HOLD · {state.holdId}</span>
-        {state.note}
-      </p>
-    </div>
   );
 }
 

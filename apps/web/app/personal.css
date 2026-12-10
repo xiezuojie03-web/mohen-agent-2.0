@@ -168,6 +168,44 @@
   padding: 28px 24px;
 }
 
+/* 兴趣/继续/旅程：结构与面板同层排布，避免 HOLD 说明与面板互相贴住。 */
+.personal__interest,
+.personal__resume,
+.personal__journey,
+.personal__empty {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+.personal__empty-detail {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--mo-ink-700);
+  margin: 0;
+}
+
+.personal__empty-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.personal__empty-list li {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mo-ink-700);
+}
+
+.personal__empty-list strong {
+  font-weight: 600;
+  color: var(--mo-ink-900);
+  margin-right: 8px;
+}
+
 .personal__empty-note {
   display: flex;
   flex-wrap: wrap;
