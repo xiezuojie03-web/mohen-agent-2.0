@@ -9,6 +9,7 @@ import KnowledgeAssetInspector from "./KnowledgeAssetInspector";
 import KnowledgeChainAssets from "./KnowledgeChainAssets";
 import GovernanceLedger from "./GovernanceLedger";
 import ExecutionReadiness from './ExecutionReadiness';
+import EngagementStats from './EngagementStats';
 import {
   ADMIN_WORKSPACES,
   DECISION_IDENTITIES,
@@ -1540,10 +1541,10 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
             <>
               <div className="admin__panel">
                 <h2>数据统计 {legacyChip(["数据统计"])}</h2>
-                <div className="admin__empty">观看、收藏、评论等统计，在作品发布后开始积累。</div>
+                <EngagementStats enabled={isOperator} />
               </div>
               <div className="admin__panel">
-                <h2>系统设置 {legacyChip(["系统设置"])}</h2>
+                <h2>系统设置与运行状态 {legacyChip(["系统设置"])}</h2>
                 <ExecutionReadiness enabled={isOperator} />
               </div>
             </>

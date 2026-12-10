@@ -438,3 +438,58 @@ test("A-11 Live independent queue stays empty and never injects demo tasks", asy
   await expect(gate).toContainText("请用审核者账号登录。");
   await expect(gate).not.toContainText("演示作品 · 金泽桥寺");
 });
+
+test("A-09 platform runtime keeps configuration, health and not-connected apart", async ({ page }) => {
+  // B3 STC03-A09：三态必须分开；配置齐备不得当成服务健康；未接入服务保持 HOLD。
+  await page.route("**/api/auth/me", (route) => route.fulfill({
+    json: { authenticated: true, user: { user_id: "u-operator-sample", email: "operator@example.com", username: "运营", roles: ["operator"] } },
+  }));
+  await page.route("**/api/admin/metrics", (route) => route.fulfill({
+    json: {
+      ok: true,
+      platform_runtime: {
+        checked_at: "2026-12-10T06:00:00.000Z",
+        configuration: {
+          state: "CONFIGURATION_ONLY",
+          ready: true,
+          note: "配置齐备：这只说明部署里的配置项在，不代表任何服务正在运行。",
+          components: [{ id: "independent_gate", status: "CONFIGURED", missing_keys: [] }],
+        },
+        health: { state: "HEALTHY", probe: "select 1（数据库一次真实往返）", latency_ms: 12, checked_at: "2026-12-10T06:00:00.000Z", error: null },
+        not_connected: [{ id: "runner", label: "生产执行 Runner", why: "没有心跳上报通道，无法判断进程是否在跑。" }],
+        task_execution: { state: "LIVE", error: null, running: 2, hold: 3, failed: 1, passed: 5, last_started_at: "2026-12-10 01:00:00+00", last_finished_at: null, oldest_running_started_at: "2026-11-13 06:58:56+00" },
+        migration_ledger: { count: 50, note: "账本行数；是否与目录一致需单独比对。" },
+        note: "三态分开陈述。",
+      },
+    },
+  }));
+  await page.route("**/api/admin/metrics/engagement", (route) => route.fulfill({
+    json: { ok: true, engagement: { views: 7, favorites: 2, comments: 1, available: true } },
+  }));
+
+  await page.goto("/admin");
+  await page.locator(".admin__nav-item").filter({ hasText: "平台运行" }).click();
+
+  const runtime = page.locator('section[aria-label="平台运行三态"]');
+  await expect(runtime).toBeVisible();
+  await expect(runtime).toContainText("① 配置检查（CONFIGURATION ONLY）");
+  await expect(runtime).toContainText("配置齐备 · 不代表服务可用");
+  await expect(runtime).toContainText("② 实时健康（HEALTH）");
+  await expect(runtime).toContainText("数据库往返正常");
+  await expect(runtime).toContainText("延迟 12 ms");
+  await expect(runtime).toContainText("③ 未接入（NOT CONNECTED · HOLD）");
+  await expect(runtime).toContainText("未接入 HOLD");
+  await expect(runtime).toContainText("生产执行 Runner");
+  // 任务执行用真实行数，不用模拟态；也不给自动修复入口。
+  await expect(runtime).toContainText("运行中 2 件");
+  await expect(runtime).toContainText("失败 1 件");
+  await expect(runtime).toContainText("通过 5 件");
+  await expect(runtime).toContainText("最早一件开始于 2026-11-13 06:58:56");
+  await expect(runtime).toContainText("账本 50 条");
+  await expect(runtime.getByRole("button", { name: /修复|自动修复/ })).toHaveCount(0);
+
+  const stats = page.locator('section[aria-label="观看收藏评论统计"]');
+  await expect(stats).toContainText("观看");
+  await expect(stats.locator("tbody tr")).toHaveCount(3);
+  await expect(stats).toContainText("7");
+});
