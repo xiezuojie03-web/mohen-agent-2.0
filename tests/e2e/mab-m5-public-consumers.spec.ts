@@ -55,9 +55,12 @@ test('visual stage, Agent materials and Evidence on Demand enforce their own liv
    const fixture=seedWorkG5(sql,{kind,consumers:[consumer],...options});
    expect((await read(fixture)).found,consumer+' denies wrong '+reason).toBe(false);
   }
-  const expired=seedWorkG5(sql,{kind,consumers:[consumer],g5Validity:'100 milliseconds'});
+  // Owner 2026-12-10 裁决（20261210120000／20261210160000）：资格只随内容/依赖变化失效，
+  // 不再按 valid_until 的日历租期失效。所以这里断言「日历到期不再剥夺可见性」；
+  // 「内容一变即失效」由下一段 stale physical revision 继续覆盖，语义强度没有降低。
+  const pastDue=seedWorkG5(sql,{kind,consumers:[consumer],g5Validity:'100 milliseconds'});
   sql('select pg_sleep(0.15)');
-  expect((await read(expired)).found,consumer+' expiry').toBe(false);
+  expect((await read(pastDue)).found,consumer+' calendar expiry no longer revokes').toBe(true);
   const stale=seedWorkG5(sql,{kind,consumers:[consumer]});
   sql(`update read_model.${stale.table} set ${kind==='evidence_pointer'?"display_excerpt='TEST_ONLY changed revision'":kind==='story_seed'?"title='TEST_ONLY changed revision'":"payload='{}'"} where ${stale.key}='${stale.story}'`);
   expect((await read(stale)).found,consumer+' stale physical revision').toBe(false);
