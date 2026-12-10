@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProductionRelationSummary } from "../../lib/read-model-bridge";
+import type { AdminOverview } from "../../lib/admin-overview";
 import type { DecidedWork, SubmittedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import KnowledgeAssetInspector from "./KnowledgeAssetInspector";
@@ -154,15 +155,9 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
     work_id: string; title: string; latest_status: string | null;
     revisions: number; pointers: number; label: string; reason: string; published: boolean;
   }>>([]);
-  // 平台真实总览（作品/知识资产/签核/账号）：回答「墨痕现在有什么」。
-  const [overview, setOverview] = useState<{
-    users: { total: number; active: number; real: number; test: number; machine: number; probe: number };
-    works: { total: number; published: number; watchable: number; needsResign: number; neverQualified: number; unpublished: number };
-    knowledge: { kinds: number; rows: number; validObjects: number; notCurrent: number };
-    gates: { audits: number; current: number; independent: number; legacyUntrusted: number; machineSigned: number; ownerSigned: number };
-    candidates: { submitted: number; consumed: number; hold: number };
-    readAt: string;
-  } | null>(null);
+  // 平台真实总览（作品/知识资产/签核/账号/风险/近期决策）：回答「墨痕现在有什么」。
+  // 类型以 lib/admin-overview 为准，避免前端再抄一份字段表造成漂移。
+  const [overview, setOverview] = useState<AdminOverview | null>(null);
   // 总览读取状态：「读取中」「读到了」「读不到」三态分开，不用「—」含糊过去。
   const [overviewStatus, setOverviewStatus] = useState<"idle" | "loading" | "ok" | "failed">("idle");
 
@@ -672,6 +667,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
               </div>
 
               {overview && (
+                <>
                 <div className="admin__panel">
                   <div className="admin__panel-head">
                     <h2>墨痕现在有什么（硬事实）</h2>
@@ -722,6 +718,68 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                     读取时间 {overview.readAt.slice(0, 19)}；全部数字来自库内真实行与真实审计，「可观看/当前有效」只认内容绑定的资格，不按日历。
                   </p>
                 </div>
+
+                {/* 风险项：只读 control.invalidation_events（P08 精准失效）。不派发、不重审、不改状态。 */}
+                <div className="admin__panel">
+                  <h2>风险项（只读 · control.invalidation_events）</h2>
+                  {overview.risk.invalidationTotal === 0 ? (
+                    <div className="admin__empty">当前没有失效事件记录。失效只由内容/依赖指纹变化触发，不按日历产生。</div>
+                  ) : (
+                    <>
+                      <div className="admin__table-wrap">
+                        <table className="admin__table">
+                          <thead>
+                            <tr><th>处置状态</th><th>条数</th><th>最近一次</th></tr>
+                          </thead>
+                          <tbody>
+                            {overview.risk.byDisposition.map((d) => (
+                              <tr key={d.disposition}>
+                                <td>{d.disposition}</td>
+                                <td>{d.n}</td>
+                                <td>{d.lastAt ? d.lastAt.slice(0, 19) : "—"}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      <p className="admin__asset-meta">
+                        共 {overview.risk.invalidationTotal} 条，其中 BLOCKED {overview.risk.blocked} 条、未知依赖 {overview.risk.unknownDependency} 条
+                        {overview.risk.lastAt ? `；最近一次 ${overview.risk.lastAt.slice(0, 19)}` : ""}。
+                        这里是只读投影：不派发重审、不改处置状态；未处置的失效事件不等于已恢复，「未知依赖」按失败关闭处理。
+                      </p>
+                    </>
+                  )}
+                </div>
+
+                {/* 近期决策：直读签发真源最近若干行，用于时间序；不复制 Receipt、不替代各域台账。 */}
+                <div className="admin__panel">
+                  <h2>近期决策时间序（只读 · control.gate_audits）</h2>
+                  {overview.recent.length === 0 ? (
+                    <div className="admin__empty">当前没有签发记录。</div>
+                  ) : (
+                    <>
+                      <ul className="admin__audit-list">
+                        {overview.recent.map((r) => (
+                          <li className="admin__audit" key={`${r.gate_code}-${r.object_id}-${r.at ?? ""}`}>
+                            <span className="admin__mono">{r.at ? r.at.slice(0, 19) : "未记录时间"}</span>
+                            <span>
+                              {r.gate_code} · {r.object_label} · {r.object_id.slice(0, 8)} · {r.result}
+                            </span>
+                            <span className="admin__badge admin__badge--muted">
+                              {r.signer_kind === "machine" ? "机器签发" : r.signer_kind === "human" ? "人工身份" : "历史无身份"}
+                              {r.current ? " · 当前有效" : " · 非当前有效"}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="admin__asset-meta">
+                        只列最近 {overview.recent.length} 条，按签署时间倒序（无签署时间的历史行退化为记录时间）。「历史无身份」行不可计为合格；
+                        此处为只读回看，签批动作仍走独立签发与专业 Gate，不在此代签。
+                      </p>
+                    </>
+                  )}
+                </div>
+                </>
               )}
 
               {/* B3 §11.6.2 第2条：四类主队列是主体首屏的一部分，不只藏在侧边栏目录里。 */}

@@ -3,6 +3,7 @@
 // 目的：让运营者一眼看到「墨痕现在有什么」，而不是只看到队列与提示语。
 // 所有数字都来自库内真实行与真实审计；不签发、不改行、不把演示投影混进来。
 import { queryRows } from "@mohen/data-access";
+import { readJsonColumn } from "./db-json";
 import { listKnowledgeKindCounts, knowledgeKind } from "./admin-knowledge-assets";
 import { listWorkInventory } from "./work-qualification-status";
 
@@ -39,6 +40,34 @@ export async function listAccounts(): Promise<AccountRow[]> {
   });
 }
 
+export interface AdminRiskDisposition {
+  disposition: string;
+  n: number;
+  lastAt: string | null;
+}
+
+/** 风险项：只读 control.invalidation_events（P08 精准失效），不派发、不重审、不改状态。 */
+export interface AdminRisk {
+  invalidationTotal: number;
+  blocked: number;
+  unknownDependency: number;
+  lastAt: string | null;
+  byDisposition: AdminRiskDisposition[];
+}
+
+/** 近期决策：直接取签发真源最近若干行，用于总览上的时间序，不复制 Receipt。 */
+export interface RecentDecision {
+  gate_code: string;
+  object_type: string;
+  object_label: string;
+  object_id: string;
+  result: string;
+  decision_origin: string;
+  signer_kind: "machine" | "human" | "unknown";
+  current: boolean;
+  at: string | null;
+}
+
 export interface AdminOverview {
   users: { total: number; active: number; real: number; test: number; machine: number; probe: number };
   works: {
@@ -51,7 +80,14 @@ export interface AdminOverview {
     machineSigned: number; ownerSigned: number;
   };
   candidates: { submitted: number; consumed: number; hold: number };
+  risk: AdminRisk;
+  recent: RecentDecision[];
   readAt: string;
+}
+
+function signerKind(identity: string | null): "machine" | "human" | "unknown" {
+  if (identity == null || identity === "") return "unknown";
+  return identity.startsWith("mohen_gate_signer") ? "machine" : "human";
 }
 
 /** 首页总览：作品、知识资产、签核、账号四个面各给真实数字。 */
@@ -82,13 +118,38 @@ export async function getAdminOverview(): Promise<AdminOverview> {
                 count(*) filter (where candidate_status = 'CONSUMED')::int as consumed,
                 count(*) filter (where candidate_status = 'HOLD')::int as hold
            from control.gate_candidates
+       ), inv as (
+         select count(*)::int as inv_total,
+                count(*) filter (where disposition = 'BLOCKED')::int as inv_blocked,
+                count(*) filter (where unknown_dependency)::int as inv_unknown_dep,
+                max(created_at)::text as inv_last_at
+           from control.invalidation_events
+       ), disp as (
+         select json_agg(d) as rows from (
+           select disposition, count(*)::int as n, max(created_at)::text as last_at
+             from control.invalidation_events group by 1 order by 2 desc
+         ) d
+       ), recent as (
+         select json_agg(r) as rows from (
+           select ga.gate_code, ga.object_type, ga.object_id::text as object_id, ga.result,
+                  ga.decision_origin, ga.reviewer_db_identity as signer_identity,
+                  control.current_qualification_is_valid(ga.gate_audit_id) as current,
+                  coalesce(ga.signed_at, ga.checked_at)::text as at
+             from control.gate_audits ga
+            order by coalesce(ga.signed_at, ga.checked_at) desc nulls last
+            limit 6
+         ) r
        )
-       select u.*, g.*, c.* from u, g, c`
+       select u.*, g.*, c.*, inv.*, disp.rows as disp_rows, recent.rows as recent_rows
+         from u, g, c, inv, disp, recent`
     ) as unknown as Promise<Array<{
       total: number; active: number; probe: number; test: number; machine: number;
       audits: number; current: number; independent: number; legacy: number;
       machine_signed: number; owner_signed: number;
       submitted: number; consumed: number; hold: number;
+      inv_total: number; inv_blocked: number; inv_unknown_dep: number; inv_last_at: string | null;
+      disp_rows: unknown;
+      recent_rows: unknown;
     }>>,
     listKnowledgeKindCounts(),
     listWorkInventory(),
@@ -98,6 +159,8 @@ export async function getAdminOverview(): Promise<AdminOverview> {
     total: 0, active: 0, probe: 0, test: 0, machine: 0,
     audits: 0, current: 0, independent: 0, legacy: 0,
     machine_signed: 0, owner_signed: 0, submitted: 0, consumed: 0, hold: 0,
+    inv_total: 0, inv_blocked: 0, inv_unknown_dep: 0, inv_last_at: null,
+    disp_rows: null, recent_rows: null,
   };
 
   const published = inventory.filter((w) => w.published);
@@ -132,6 +195,31 @@ export async function getAdminOverview(): Promise<AdminOverview> {
       consumed: Number(u.consumed) || 0,
       hold: Number(u.hold) || 0,
     },
+    risk: {
+      invalidationTotal: Number(u.inv_total) || 0,
+      blocked: Number(u.inv_blocked) || 0,
+      unknownDependency: Number(u.inv_unknown_dep) || 0,
+      lastAt: u.inv_last_at == null ? null : String(u.inv_last_at),
+      byDisposition: readJsonColumn<Array<{ disposition: string; n: number | string; last_at: string | null }>>(u.disp_rows, []).map((d) => ({
+        disposition: String(d.disposition),
+        n: Number(d.n) || 0,
+        lastAt: d.last_at == null ? null : String(d.last_at),
+      })),
+    },
+    recent: readJsonColumn<Array<{
+      gate_code: string; object_type: string; object_id: string; result: string;
+      decision_origin: string; signer_identity: string | null; current: unknown; at: string | null;
+    }>>(u.recent_rows, []).map((r) => ({
+      gate_code: String(r.gate_code),
+      object_type: String(r.object_type),
+      object_label: knowledgeKind(String(r.object_type))?.label ?? String(r.object_type),
+      object_id: String(r.object_id),
+      result: String(r.result),
+      decision_origin: String(r.decision_origin),
+      signer_kind: signerKind(r.signer_identity == null ? null : String(r.signer_identity)),
+      current: r.current === true || r.current === "t",
+      at: r.at == null ? null : String(r.at),
+    })),
     readAt: new Date().toISOString(),
   };
 }

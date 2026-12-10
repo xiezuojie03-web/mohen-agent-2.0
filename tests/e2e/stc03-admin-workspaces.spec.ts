@@ -38,6 +38,57 @@ test("A-01 governance overview renders six paths and six decision identities", a
   await expect(page.getByText(/机器门禁.*自动把关/)).toHaveCount(0);
 });
 
+test("A-01 governance overview shows risk items and recent decisions as read-only projections", async ({ page }) => {
+  // 本用例只固定「呈现契约」：字段形状与 lib/admin-overview 一致，数字为样本，不是生产数字。
+  // 真实数字由线上运营账号复验，不用演示夹具冒充。
+  await page.route("**/api/auth/me", (route) => route.fulfill({
+    json: { authenticated: true, user: { user_id: "u-operator-sample", email: "operator@example.com", username: "运营", roles: ["operator"] } },
+  }));
+  await page.route("**/api/admin/overview", (route) => route.fulfill({
+    json: {
+      ok: true,
+      overview: {
+        users: { total: 4, active: 3, real: 1, test: 1, machine: 1, probe: 1 },
+        works: { total: 2, published: 1, watchable: 1, needsResign: 0, neverQualified: 0, unpublished: 1 },
+        knowledge: { kinds: 1, rows: 5, validObjects: 3, notCurrent: 2 },
+        gates: { audits: 9, current: 3, independent: 2, legacyUntrusted: 6, machineSigned: 1, ownerSigned: 1 },
+        candidates: { submitted: 1, consumed: 2, hold: 0 },
+        risk: {
+          invalidationTotal: 3,
+          blocked: 2,
+          unknownDependency: 1,
+          lastAt: "2026-11-12 22:02:40",
+          byDisposition: [
+            { disposition: "BLOCKED", n: 2, lastAt: "2026-11-12 22:02:40" },
+            { disposition: "UNASSESSED", n: 1, lastAt: null },
+          ],
+        },
+        recent: [
+          { gate_code: "G5", object_type: "work_revision", object_label: "作品修订", object_id: "aaaaaaaa-1111", result: "PASS", decision_origin: "independent_gate", signer_kind: "machine", current: true, at: "2026-11-12 22:02:40" },
+          { gate_code: "G0", object_type: "source", object_label: "来源", object_id: "bbbbbbbb-2222", result: "PASS", decision_origin: "legacy_untrusted", signer_kind: "unknown", current: false, at: "2026-10-29 15:32:08" },
+        ],
+        readAt: "2026-12-10T01:00:00.000Z",
+      },
+    },
+  }));
+
+  await page.goto("/admin");
+  const risk = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "风险项（只读 · control.invalidation_events）" }) });
+  await expect(risk).toBeVisible();
+  await expect(risk.locator("tbody tr")).toHaveCount(2);
+  await expect(risk).toContainText("BLOCKED");
+  await expect(risk).toContainText("共 3 条，其中 BLOCKED 2 条、未知依赖 1 条");
+  await expect(risk).toContainText("不派发重审、不改处置状态");
+
+  const recent = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "近期决策时间序（只读 · control.gate_audits）" }) });
+  await expect(recent).toBeVisible();
+  await expect(recent.locator(".admin__audit")).toHaveCount(2);
+  await expect(recent).toContainText("机器签发 · 当前有效");
+  await expect(recent).toContainText("历史无身份 · 非当前有效");
+  // 只读回看，不得出现任何代签入口。
+  await expect(recent.getByRole("button", { name: /签/ })).toHaveCount(0);
+});
+
 test("A-01 work-to-govern shows four queues, only independent review live", async ({ page }) => {
   await page.goto("/admin");
   await page.getByRole("button", { name: /待治理工作/ }).click();
