@@ -10,7 +10,7 @@ import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "..
 import type { TypedRefV1 } from "../lib/mohen/types";
 import { useMohenHost } from "../lib/mohen/host-context";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
-import { DEMO_WORKBENCH_DISCLAIMER, demoFetch, readStudioDemoSnapshot, setDemoStudioDirectionReturned } from "../lib/mohen/demo/workface-demo-api";
+import { DEMO_WORKBENCH_DISCLAIMER, demoFetch, readStudioDemoSnapshot, setDemoStudioDirectionReturned, setDemoStudioGateMarks } from "../lib/mohen/demo/workface-demo-api";
 
 type StudioProject = {project_id:string;project_title:string;research_scope?:unknown};
 // The existing Runner writes only bounded terminal diagnostics. A D00
@@ -55,37 +55,68 @@ const EXAMPLES = [
   "我想做一部关于金泽古桥与寺院的作品",
 ];
 
-function ColumnHead({ no, title, desc }: { no: string; title: string; desc: string }) {
+// B3 V1.21 §11.5.11.2 第2条：旧 `studio__col--*` 与「左/中/右栏」语义不再具有布局权威。
+// 阶段头只表达「当前阶段的主任务与说明」，不表达任何列位。
+function StageHead({ no, title, desc }: { no: string; title: string; desc: string }) {
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 9,
-        padding: "2px 2px 8px",
-        borderBottom: "1px solid #e2ddd1",
-      }}
-    >
-      <span
-        style={{
-          background: "#1f3a2d",
-          color: "#fff",
-          width: 22,
-          height: 22,
-          borderRadius: "50%",
-          display: "grid",
-          placeItems: "center",
-          fontSize: 12,
-          flexShrink: 0,
-        }}
-      >
-        {no}
-      </span>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <strong style={{ fontSize: 13, color: "#17201d" }}>{title}</strong>
-        <span style={{ fontSize: 11, color: "#6b746f" }}>{desc}</span>
+    <div className="studio__stage-head" data-stage-head={no}>
+      <span className="studio__stage-head-no" aria-hidden="true">{no}</span>
+      <div className="studio__stage-head-text">
+        <strong>{title}</strong>
+        <span>{desc}</span>
       </div>
     </div>
+  );
+}
+
+// §11.5.11.3：每个阶段都必须覆盖九维，缺失或未接通的信息不得留白，也不得显示 0。
+const STATE_TAGS = {
+  CONFIRMED: "已确认",
+  LOADING: "读取中",
+  EMPTY: "真实为空",
+  RUNNING: "运行中",
+  WAITING_USER: "等待你决定",
+  PAUSED: "已暂停",
+  HOLD: "HOLD",
+  BLOCKED: "阻断",
+  ERROR: "读取失败",
+  FORBIDDEN: "无权访问",
+  UNKNOWN: "结果未知",
+  NOT_CONNECTED: "未接入",
+  STALE: "已过期",
+} as const;
+type StageState = keyof typeof STATE_TAGS;
+
+function StateTag({ state, reason }: { state: StageState; reason?: string }) {
+  return (
+    <span className={`studio__state studio__state--${state.toLowerCase()}`}>
+      {STATE_TAGS[state]}
+      {reason ? ` · ${reason}` : ""}
+    </span>
+  );
+}
+
+// 九维卡片的统一容器：标题 + 状态 + 内容。空内容必须由调用方给出如实原因。
+function StageBlock({
+  title,
+  state,
+  note,
+  children,
+}: {
+  title: string;
+  state?: StageState;
+  note?: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <section className="studio__block">
+      <div className="studio__block-head">
+        <h3>{title}</h3>
+        {state ? <StateTag state={state} /> : null}
+      </div>
+      {note ? <p className="studio__drawer-note">{note}</p> : null}
+      {children}
+    </section>
   );
 }
 
@@ -355,6 +386,15 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const creationRequests = useRef(new Map<string, string>());
   const [savedWork, setSavedWork] = useState<{ workId: string; revisionId: string; snapshot: string } | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  // §11.5.11.3 B.7：U1 只由用户显式「接受当前证据边界并进入认识」确认；生成方案不再是 U1。
+  const [evidenceAccepted, setEvidenceAccepted] = useState(false);
+  // §11.5.11.3 D.7：U3 只在创作阶段对精确修订确认并保存成功后成立，不等同于 U4 提交。
+  const [versionConfirmed, setVersionConfirmed] = useState(false);
+  const [versionConfirmBusy, setVersionConfirmBusy] = useState(false);
+  const [versionMsg, setVersionMsg] = useState<string | null>(null);
+  const [versionErr, setVersionErr] = useState(false);
+  // §11.5.11.3 E.7：U4 只对已确认的精确修订另行授权提交。
+  const [submitAuthorized, setSubmitAuthorized] = useState(false);
 
   // S10 刷新恢复：从 DemoSession 回读活动 Project/Task/Plan/Work，不重放任何 /api/**。
   useEffect(() => {
@@ -398,6 +438,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setSubmitted(work.submitted);
     }
     setDirectionReturned(Boolean(snapshot.directionReturned));
+    setEvidenceAccepted(Boolean(snapshot.evidenceAccepted));
+    setVersionConfirmed(Boolean(snapshot.versionConfirmed));
   }, [demoActive]);
 
   // 生产进度（委托后异步 D00–D05 生产，轮询 control.production_runs）
@@ -542,7 +584,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setMediaCandidates(null); setMediaError(null);
     void (async () => {
       try {
-        const response = await apiFetch(`/api/studio/works/${savedWork.workId}/media-candidates`, {cache:"no-store",signal:controller.signal});
+        const response = await apiFetch(`/api/studio/works/${encodeURIComponent(savedWork.workId)}/media-candidates`, {cache:"no-store",signal:controller.signal});
         const body = await response.json();
         if (!response.ok || body.ok !== true || !Array.isArray(body.assets)) throw new Error();
         if (!controller.signal.aborted) setMediaCandidates(body.assets);
@@ -1024,59 +1066,70 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     }
   }
 
-  async function submitWork() {
-    const title = workTitle.trim();
-    if (submitLock.current || generating || directing || busy) return;
+  // 当前作品的精确内容快照：标题 + 导演来源 + 分镜。任何变化都要求重新确认版本（§11.5.11.3 D.7）。
+  function currentWorkSnapshot(title: string): { content: { brief: string; plan: DirectorPlan | null; beats: Beat[] }; snapshot: string } {
+    const content = { brief: adoptedBrief, plan: adoptedDefinition, beats: beats ?? [] };
+    return { content, snapshot: JSON.stringify({ title, content }) };
+  }
 
-    // 前置校验：未填标题 / 未选定方案并生成分镜时，明确提示，不静默。
+  // §11.5.11.3 D.7（U3）：创作阶段对当前精确修订「确认并保存此版本」。
+  // 只创建 Work 与不可变修订，不提交审核；提交属于交付阶段的 U4，由另一个动作完成。
+  async function confirmWorkVersion() {
+    const title = workTitle.trim();
+    if (versionConfirmBusy || submitLock.current || generating || directing || busy) return;
     if (!title) {
-      setSubmitMsg("请先给作品起个标题。");
-      setSubmitErr(true);
+      setVersionMsg("请先给作品起个标题，再确认版本。");
+      setVersionErr(true);
       return;
     }
     if (!selectedPlan || !adoptedPlanId || !beats || beats.length === 0) {
-      setSubmitMsg("请先在上面选定一个方向并生成分镜，再提交。");
-      setSubmitErr(true);
+      setVersionMsg("请先采纳一个导演方向并生成分镜，才有可确认的精确修订。");
+      setVersionErr(true);
+      return;
+    }
+
+    const { content, snapshot } = currentWorkSnapshot(title);
+    // 同一精确内容再次确认：只重申当前修订，不重复创建作品或修订。
+    if (savedWork && savedWork.snapshot === snapshot) {
+      setVersionConfirmed(true);
+      if (demo) setDemoStudioGateMarks({ versionConfirmed: true });
+      // U3 确认后停在创作阶段：进入交付必须由用户显式选择，不自动跳到交付页。
+      setStagePinned(true);
+      setStage(3);
+      setVersionMsg(`已确认精确修订 ${savedWork.revisionId}；提交审核在「交付」阶段另行授权。`);
+      setVersionErr(false);
       return;
     }
 
     submitLock.current = true;
-    setSubmitBusy(true);
-    setSubmitMsg(null);
-    setSubmitErr(false);
-    const content = {
-      brief: adoptedBrief,
-      plan: adoptedDefinition,
-      beats: beats ?? [],
-    };
-    const snapshot = JSON.stringify({ title, content });
-    let saved = savedWork;
+    setVersionConfirmBusy(true);
+    setVersionMsg(null);
+    setVersionErr(false);
     try {
-      if (saved && saved.snapshot !== snapshot) {
-        setSubmitMsg("内容已更改，请先保存新版本再提交；原作品已保留。");
-        setSubmitErr(true);
+      if (savedWork) {
+        // 内容已变化但既有修订已存在：Live 缺少等价正文写入合同（H-08），不伪造新修订。
+        setVersionMsg("内容已更改。当前实现尚无与既有修订合同等价的正文写入路径（H-08），已保留原修订；未创建新版本。");
+        setVersionErr(true);
         return;
       }
-      if (!saved) {
-        let creationId = creationRequests.current.get(snapshot);
-        if (!creationId) {
-          creationId = `${demo ? "demo:work/" : ""}${crypto.randomUUID()}`;
-          creationRequests.current.set(snapshot, creationId);
-        }
-        const createRes = await apiFetch("/api/works", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ title, content, creation_id: creationId, project_id: projectId }),
-        });
-        if (!createRes.ok) throw new Error("creation_unavailable");
-        const created = (await createRes.json()) as { ok?: boolean; work_id?: string; revision_id?: string };
-        if (created.ok !== true || typeof created.work_id !== "string" || !created.work_id ||
-            typeof created.revision_id !== "string" || !created.revision_id) throw new Error("creation_not_acknowledged");
-        saved = { workId: created.work_id, revisionId: created.revision_id, snapshot };
-        setSavedWork(saved);
+      let creationId = creationRequests.current.get(snapshot);
+      if (!creationId) {
+        creationId = `${demo ? "demo:work/" : ""}${crypto.randomUUID()}`;
+        creationRequests.current.set(snapshot, creationId);
       }
-      // 保存并提交同一导演来源修订；初始草稿不能直接送审。
-      const revisionRes = await apiFetch(`/api/studio/works/${saved.workId}/revisions`, {
+      const createRes = await apiFetch("/api/works", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ title, content, creation_id: creationId, project_id: projectId }),
+      });
+      if (!createRes.ok) throw new Error("creation_unavailable");
+      const created = (await createRes.json()) as { ok?: boolean; work_id?: string; revision_id?: string };
+      if (created.ok !== true || typeof created.work_id !== "string" || !created.work_id ||
+          typeof created.revision_id !== "string" || !created.revision_id) throw new Error("creation_not_acknowledged");
+      let saved = { workId: created.work_id, revisionId: created.revision_id, snapshot };
+      setSavedWork(saved);
+
+      const revisionRes = await apiFetch(`/api/studio/works/${encodeURIComponent(saved.workId)}/revisions`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -1091,21 +1144,61 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           revision.revisionNo !== 2) throw new Error("revision_not_acknowledged");
       saved = { ...saved, revisionId: revision.revisionId };
       setSavedWork(saved);
+      setVersionConfirmed(true);
+      if (demo) setDemoStudioGateMarks({ versionConfirmed: true });
+      // U3 确认后停在创作阶段：进入交付是用户的下一步显式选择，确认版本不等于交付或提交。
+      setStagePinned(true);
+      setStage(3);
+      setVersionMsg(`已确认并保存精确修订 ${saved.revisionId}（第 ${revision.revisionNo} 版）；未提交审核。`);
+      setVersionErr(false);
+      void reloadRevisions(saved.workId);
+    } catch {
+      // 保存失败不确认 U3，也不覆盖既有修订。
+      setVersionMsg(savedWork ? "版本保存暂未成功，原修订已保留，可以重试。" : "创建作品失败，请重试。");
+      setVersionErr(true);
+    } finally {
+      submitLock.current = false;
+      setVersionConfirmBusy(false);
+    }
+  }
 
-      const res = await apiFetch(`/api/works/${saved.workId}/submit`, {
+  // §11.5.11.3 E.7（U4）：交付阶段对已确认的精确修订另行授权提交。
+  // 只授权受控投稿；不代表 Admin 审核通过、G0—G5 签发或公开发布。
+  async function submitWork() {
+    if (submitLock.current || generating || directing || busy) return;
+    if (!versionConfirmed || !savedWork) {
+      setSubmitMsg("请先在「创作」阶段确认并保存精确修订，再授权提交。");
+      setSubmitErr(true);
+      return;
+    }
+    const blocking = deliveryPreflight.filter((item) => item.verdict === "hold");
+    if (blocking.length > 0) {
+      setSubmitMsg(`以下必要项未满足，暂不可授权提交：${blocking.map((i) => i.label).join("、")}。`);
+      setSubmitErr(true);
+      return;
+    }
+
+    submitLock.current = true;
+    setSubmitBusy(true);
+    setSubmitMsg(null);
+    setSubmitErr(false);
+    try {
+      const res = await apiFetch(`/api/works/${encodeURIComponent(savedWork.workId)}/submit`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ revision_id: saved.revisionId }),
+        body: JSON.stringify({ revision_id: savedWork.revisionId }),
       });
       if (!res.ok) throw new Error("submission_unavailable");
       const result = await res.json() as { ok?: boolean; work_id?: string; revision_id?: string; status?: string };
-      if (result.ok !== true || result.work_id !== saved.workId ||
-          result.revision_id !== saved.revisionId || result.status !== "submitted") throw new Error("submission_not_acknowledged");
-      setSubmitMsg("已提交审核，运营负责人会在后台处理。");
+      if (result.ok !== true || result.work_id !== savedWork.workId ||
+          result.revision_id !== savedWork.revisionId || result.status !== "submitted") throw new Error("submission_not_acknowledged");
+      setSubmitAuthorized(true);
+      setSubmitMsg("已授权提交，运营负责人会在后台处理。审核与发布是后续独立环节。");
       setSubmitErr(false);
       setSubmitted(true);
+      if (demo) setDemoStudioGateMarks({});
     } catch {
-      setSubmitMsg(saved ? "投稿暂未成功，已创建的作品已保留，可以重试。" : "创建作品失败，请重试。");
+      setSubmitMsg("投稿暂未成功，已确认的作品修订已保留，可以重试。");
       setSubmitErr(true);
     } finally {
       submitLock.current = false;
@@ -1148,6 +1241,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setSubmitErr(false);
     setSubmitted(false);
     setSavedWork(null);
+    setEvidenceAccepted(false);
+    setVersionConfirmed(false);
+    setSubmitAuthorized(false);
+    setVersionMsg(null);
+    setVersionErr(false);
     setProduction(null);
     setResumeD01Eligible(false);
     setMediaCandidates(null);
@@ -1158,27 +1256,82 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   // S-01：五阶段与 U0—U4 全部由真实页面状态派生；页面打开不算确认，高亮不代表知识资格通过。
   const userSentDelegation = Boolean(delegation?.brief);
   const researchHold = currentResearch?.status === "hold";
-  const gates = deriveUGates({
+  // §11.5.11.3 B.7／D.7／E.7：U1、U3、U4 三个关口互不代替。
+  // evidenceAccepted 只由「接受当前证据边界」写入；versionConfirmed 只由创作阶段保存精确修订写入；
+  // submitted 只由交付阶段授权提交并被服务端受理写入。生成方案、创建作品、切换阶段都不确认任何关口。
+  const gateInput = {
     userSentDelegation,
     researchHold,
-    directionRequested: Boolean(plans) || generating || needsAuthorization,
+    evidenceAccepted,
     directionAdopted: adoptedPlanId !== null,
     directionReturned,
-    versionSaved: savedWork !== null,
+    versionSaved: versionConfirmed,
     submitted,
-  });
+  };
+  const gates = deriveUGates(gateInput);
   const activeStage = deriveActiveStage({
-    userSentDelegation,
-    researchHold,
-    directionRequested: Boolean(plans) || generating || needsAuthorization,
-    directionAdopted: adoptedPlanId !== null,
-    directionReturned,
-    versionSaved: savedWork !== null,
-    submitted,
+    ...gateInput,
     plansExist: Boolean(plans),
     beatsExist: Boolean(beats?.length),
   });
   const nextGate = gates.find((g) => g.status === "pending" || g.status === "rejected") ?? null;
+
+  // §11.5.11.3 E：交付预检逐项给出真实判定。三种结论严格区分：
+  // pass = 本页可核验且已满足；hold = 本页可核验且未满足（禁用授权提交）；
+  // not_connected = 只能由服务端专业服务在提交时判定，前端不代判、也不伪称通过。
+  // 交付页可编辑标题：一旦草稿与已确认修订不一致，就必须回创作阶段重新确认（§11.5.11.3 E.9）。
+  const draftSnapshot = currentWorkSnapshot(workTitle.trim()).snapshot;
+  const draftMatchesConfirmed = savedWork ? savedWork.snapshot === draftSnapshot : false;
+  const deliveryPreflight: Array<{
+    label: string;
+    verdict: "pass" | "hold" | "not_connected";
+    detail: string;
+  }> = [
+    {
+      label: "内容完整",
+      verdict: beats?.length && adoptedPlanId && workTitle.trim() ? "pass" : "hold",
+      detail: beats?.length
+        ? `已采纳导演方案 ${adoptedPlanId ?? "未选择"} · ${beats.length} 章 · 标题「${workTitle.trim() || "未填写"}」`
+        : "尚无分镜章节或未采纳导演方向，没有可交付内容。",
+    },
+    {
+      label: "精确修订已确认",
+      verdict: versionConfirmed && savedWork && draftMatchesConfirmed ? "pass" : "hold",
+      detail: savedWork
+        ? `Work ${savedWork.workId} · Revision ${savedWork.revisionId}`
+          + (versionConfirmed ? "（已确认）" : "（尚未在创作阶段确认）")
+          + (draftMatchesConfirmed ? "" : "；当前内容已与已确认修订不一致，须回「创作」重新确认一个新修订")
+        : "尚未创建不可变修订；U3 未确认时不得提交。",
+    },
+    {
+      label: "来源与证据引用",
+      verdict: delegation?.materials?.length ? "pass" : "hold",
+      detail: delegation?.materials?.length
+        ? `本次研究回执携带 ${delegation.materials.length} 条可回查引用；逐项使用权仍按服务端核验。`
+        : "本次委托尚未形成可回查的来源/证据引用。",
+    },
+    {
+      label: "媒资权利",
+      verdict: "not_connected",
+      detail: "正式媒资选择与逐动作许可绑定服务仍返回 HOLD（media_selection_requires_current_rights_and_revision_binding）；本页不代判、不伪称已授权。",
+    },
+    {
+      label: "知识资格（G4／G5）",
+      verdict: "not_connected",
+      detail: "独立 Gate 资格由服务端在受控投稿链逐门核对；本页不签发、也不显示为已通过。",
+    },
+    {
+      label: "项目与权限",
+      verdict: projectId ? "pass" : "hold",
+      detail: projectId ? `项目 ${projectId}；提交时由服务端重新核验身份、作用域与权限。` : "尚未绑定项目，提交会被服务端拒绝。",
+    },
+    {
+      label: "提交材料",
+      verdict: workTitle.trim() ? "pass" : "hold",
+      detail: workTitle.trim() ? `作品标题「${workTitle.trim()}」` : "缺少作品标题。",
+    },
+  ];
+  const deliveryBlocked = deliveryPreflight.filter((item) => item.verdict === "hold").length;
 
   // B3 §11.5.2：同一时刻只有一个中心舞台。默认跟随真实状态派生的阶段；
   // 用户点过阶段入口后由用户决定看哪个阶段，阶段切换不清空 Project/Root/WorkRevision，
@@ -1356,9 +1509,9 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       >
 
         {stage === 0 && (
-        <section className="studio__stage-panel studio__col--chat" aria-label={STAGE_ARIA[0]} data-stage="0" data-legacy-col="chat">
+        <section className="studio__stage-panel studio__stage-panel--delegation" aria-label={STAGE_ARIA[0]} data-stage="0">
           <div className="studio__chat-top">
-            <ColumnHead no="①" title="创作委托" desc="想做什么，直接说" />
+            <StageHead no="①" title="创作委托" desc="想做什么，直接说" />
             <span className="studio__chat-actions">
               <button type="button" className="studio__link-btn studio__link-btn--muted"
                 onClick={()=>{notifyWorkfaceContextChange();host.openPanel();}}>
@@ -1379,6 +1532,108 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                 进入研究
               </button>
             </div>
+          </div>
+
+          {/* §11.5.11.3 A：委托阶段首屏必须给出项目身份、范围、成果形式与验收预期，
+              缺字段如实写「未记录」，不以空白聊天窗口或占位卡替代。 */}
+          <div className="studio__block-grid">
+            <StageBlock
+              title="项目概览"
+              state={currentProject || projectId ? undefined : "EMPTY"}
+              note={currentProject || projectId ? undefined : "尚无已建立的创作底稿。"}
+            >
+              <dl className="studio__facts">
+                <div>
+                  <dt>项目编号</dt>
+                  <dd>{projectId || <span className="is-unknown">未记录</span>}</dd>
+                </div>
+                <div>
+                  <dt>项目标题</dt>
+                  <dd>{currentProject?.project_title || <span className="is-unknown">未记录</span>}</dd>
+                </div>
+                <div>
+                  <dt>当前状态</dt>
+                  <dd>
+                    {currentResearch
+                      ? currentResearch.status === "hold"
+                        ? "研究暂停（HOLD）"
+                        : currentResearch.materialsPending
+                          ? "材料待核验"
+                          : "研究已结束"
+                      : userSentDelegation ? "委托已提交" : "尚未提交委托"}
+                  </dd>
+                </div>
+                <div>
+                  <dt>研究任务</dt>
+                  <dd>{currentResearch?.taskId || delegation?.taskRef || <span className="is-unknown">未记录</span>}</dd>
+                </div>
+              </dl>
+              <button type="button" className="studio__link-btn" onClick={() => openDrawer("sources")}>
+                打开项目资料抽屉
+              </button>
+            </StageBlock>
+
+            <StageBlock title="研究范围" note="范围由委托内容界定；未填写的维度按未记录处理，不由系统代填。">
+              <dl className="studio__facts">
+                <div>
+                  <dt>研究问题</dt>
+                  <dd>{delegation?.brief || <span className="is-unknown">未记录</span>}</dd>
+                </div>
+                <div>
+                  <dt>对象／主题</dt>
+                  <dd>
+                    {typeof (currentProject?.research_scope as { topic?: unknown } | undefined)?.topic === "string"
+                      ? String((currentProject?.research_scope as { topic?: string }).topic)
+                      : <span className="is-unknown">未记录</span>}
+                  </dd>
+                </div>
+                <div>
+                  <dt>时间范围</dt>
+                  <dd><span className="is-unknown">未记录</span></dd>
+                </div>
+                <div>
+                  <dt>空间范围</dt>
+                  <dd><span className="is-unknown">未记录</span></dd>
+                </div>
+                <div>
+                  <dt>比较维度</dt>
+                  <dd><span className="is-unknown">未记录</span></dd>
+                </div>
+                <div>
+                  <dt>来源偏好／权利限制</dt>
+                  <dd><span className="is-unknown">未记录</span></dd>
+                </div>
+              </dl>
+            </StageBlock>
+
+            <StageBlock title="成果形式与验收预期" note="成果类型、受众与验收标准尚未形成结构化字段，按未记录呈现。">
+              <dl className="studio__facts">
+                <div>
+                  <dt>作品类型</dt>
+                  <dd><span className="is-unknown">未记录</span></dd>
+                </div>
+                <div>
+                  <dt>目标受众</dt>
+                  <dd><span className="is-unknown">未记录</span></dd>
+                </div>
+                <div>
+                  <dt>表达目标</dt>
+                  <dd><span className="is-unknown">未记录</span></dd>
+                </div>
+                <div>
+                  <dt>验收预期</dt>
+                  <dd><span className="is-unknown">未记录</span></dd>
+                </div>
+                <div>
+                  <dt>预算／外部处理限制</dt>
+                  <dd><span className="is-unknown">未记录</span></dd>
+                </div>
+                <div>
+                  <dt>已绑定资料</dt>
+                  <dd>{delegation?.materials?.length ? `${delegation.materials.length} 条可回查引用` : <span className="is-unknown">未记录</span>}</dd>
+                </div>
+              </dl>
+            </StageBlock>
           </div>
 
           {draftsOpen&&(
@@ -1489,29 +1744,64 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         )}
 
         {stage === 1 && (
-        <section className="studio__stage-panel studio__col--research" aria-label={STAGE_ARIA[1]} data-stage="1" data-legacy-col="research">
-          <ColumnHead no="②" title="墨痕在研究什么" desc="查到什么、缺什么、能不能往下走" />
+        <section className="studio__stage-panel studio__stage-panel--research" aria-label={STAGE_ARIA[1]} data-stage="1">
+          <StageHead no="②" title="墨痕在研究什么" desc="查到什么、缺什么、能不能往下走" />
 
           {/* B3 §11.5.2 第5条「阶段决策条」：只显示本阶段最关键的待用户决定与依据边界。 */}
+          {/* §11.5.11.3 B.7：U1 是独立的「研究充分性判断」。
+              用户必须显式选择「接受当前证据边界并进入认识」；生成方案属于认识阶段的后续操作，
+              不确认本关口。继续补充、暂停、停止也都不确认本关口。 */}
           <div className="studio__gate-strip" role="group" aria-label="研究阶段决策">
             <div className="studio__gate-strip-main">
               <small>U1 · 研究充分性（{gates[1].statusLabel}）</small>
               <strong>
-                {researchHold ? "研究仍在暂停：先继续原委托" : "接受当前证据边界，进入认识"}
+                {researchHold
+                  ? "研究仍在暂停：先继续原委托"
+                  : evidenceAccepted
+                    ? "已接受当前证据边界，可进入认识"
+                    : canGeneratePlans
+                      ? "当前证据是否足以进入认识，由你判断"
+                      : "研究材料尚未就绪，不能接受证据边界"}
               </strong>
-              <span>接受证据边界不等于来源资格或权利 PASS，也不代表事实已经被证明。</span>
+              <span>
+                接受证据边界只记录你的判断，不等于来源资格或权利 PASS，也不代表事实已被证明；
+                「生成方案」不在本关口内。
+              </span>
             </div>
             <div className="studio__gate-strip-actions">
               <button
                 type="button"
                 className="studio__ghost-btn"
                 disabled={!canGeneratePlans || busy || submitBusy || generating || directing}
-                onClick={() => void generatePlans()}
+                onClick={() => {
+                  setEvidenceAccepted(true);
+                  if (demo) setDemoStudioGateMarks({ evidenceAccepted: true });
+                  // 确认 U1 只记录用户判断，不锁定舞台：中心舞台继续跟随真实阶段派生，
+                  // 采纳方向后才应自然进入「创作」。锁定舞台会阻断后续阶段推进。
+                }}
               >
-                {generating ? "构思中…" : "生成方案"}
+                {evidenceAccepted ? "证据边界已接受" : "接受当前证据边界，进入认识"}
+              </button>
+              <button
+                type="button"
+                className="studio__link-btn studio__link-btn--muted"
+                onClick={() => { setStagePinned(true); setStage(0); }}
+              >
+                返回委托补充研究范围
               </button>
             </div>
           </div>
+
+          {evidenceAccepted && (
+            <p className="studio__drawer-note" role="status">
+              本次接受的证据边界：{delegation?.materials?.length ?? 0} 条可回查引用、
+              已报出 {gaps.length} 项缺口；权利与独立 G0—G5 资格仍由各自服务核验。
+            </p>
+          )}
+          <p className="studio__drawer-note">
+            暂停／停止研究：本工作面没有独立的暂停/停止入口，任务状态由服务端决定（当前为
+            {currentResearch ? (currentResearch.status === "hold" ? "暂停" : "已结束") : "尚无任务"}）。
+          </p>
 
           <div className="studio__nodes" aria-label="研究五节点进展">
             {researchNodes.map((node) => (
@@ -1525,6 +1815,37 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               </div>
             ))}
           </div>
+
+          {/* §11.5.11.3 B.3：五节点只是进度摘要，不能冒充真实事件历史。
+              ResearchEvent 时间线读取投影尚未接入，因此这里只列本页确实收到的真实回执。 */}
+          <StageBlock
+            title="研究事件轨迹（真实回执）"
+            state="NOT_CONNECTED"
+            note="ResearchEvent 时间线读取投影尚未接入；五节点进度不是事件历史。以下只列本工作面确实收到的真实回执。"
+          >
+            <ol className="studio__drawer-list">
+              <li>委托回执：{delegation?.taskRef ? `研究任务 ${delegation.taskRef} 已受理` : "尚未收到服务端受理回执"}</li>
+              <li>研究状态：{currentResearch ? (currentResearch.status === "hold" ? "暂停（服务端 hold）" : currentResearch.materialsPending ? "材料待核验" : "已结束") : "尚未建立研究任务"}</li>
+              <li>来源选择：{activeSourceChoices?.selectedId ? `已选定候选 ${activeSourceChoices.selectedId}` : "尚未选定来源候选"}</li>
+              <li>原件获取：{sourceAcquisition?.message ?? "尚未申请原件核验"}</li>
+              <li>受控生产：{production ? `${production.status}（${production.terminal?.stage ?? production.current_stage ?? "阶段未确认"}）` : "尚未申请 D00—D05"}</li>
+            </ol>
+          </StageBlock>
+
+          <StageBlock
+            title="证据覆盖与缺口"
+            state={delegation?.materials?.length ? undefined : "EMPTY"}
+            note="覆盖按本次研究回执的材料与缺口如实呈现；未接入逐项权利与独立资格，不代表已合格。"
+          >
+            <dl className="studio__facts">
+              <div><dt>可回查引用</dt><dd>{delegation?.materials?.length ? `${delegation.materials.length} 条` : <span className="is-unknown">0 条（未形成）</span>}</dd></div>
+              <div><dt>已报缺口</dt><dd>{gaps.length ? `${gaps.length} 项` : <span className="is-unknown">未报出（不等于没有）</span>}</dd></div>
+              <div><dt>来源候选</dt><dd>{activeSourceChoices?.candidates.length ?? 0} 条 · 已选 {activeSourceChoices?.selectedId ? "是" : "否"}</dd></div>
+              <div><dt>逐项权利</dt><dd><span className="is-unknown">未接入（服务端核验）</span></dd></div>
+              <div><dt>独立资格 G0—G5</dt><dd><span className="is-unknown">未接入（独立 Gate 签发）</span></dd></div>
+              <div><dt>D00—D05 阶段</dt><dd>{production?.current_stage ?? <span className="is-unknown">未运行</span>}</dd></div>
+            </dl>
+          </StageBlock>
 
           {categoryGroups.length === 0 ? (
             <div className="studio__research-block">
@@ -1661,8 +1982,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         )}
 
         {stage === 2 && (
-        <section className="studio__stage-panel studio__col--research" aria-label={STAGE_ARIA[2]} data-stage="2" data-legacy-col="research">
-          <ColumnHead no="③" title="墨痕给的两种方向" desc="比较、采纳、或退回研究补证" />
+        <section className="studio__stage-panel studio__stage-panel--recognition" aria-label={STAGE_ARIA[2]} data-stage="2">
+          <StageHead no="③" title="墨痕给的两种方向" desc="比较、采纳、或退回研究补证" />
 
           <div className="studio__gate-strip" role="group" aria-label="认识阶段决策">
             <div className="studio__gate-strip-main">
@@ -1681,12 +2002,67 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               )}
             </div>
           </div>
+
+          {/* §11.5.11.3 C：认识阶段的首屏是「主张—证据—反证／解释边界」，
+              不能只用 A/B 方案卡替代对理解本身的审查。这里复用本次研究回执携带的真实材料。 */}
+          <StageBlock
+            title="主张 · 证据 · 解释边界"
+            state={delegation?.materials?.length ? undefined : "EMPTY"}
+            note={delegation?.materials?.length
+              ? "每条材料保留自己的身份、来源与认识状态；解释与推测不作为事实，反证与缺口单独列出。"
+              : "本次委托还没有可回查的材料，因此没有可审查的主张链；不以方案文本替代主张。"}
+          >
+            {delegation?.materials?.length ? (
+              <div className="studio__claim-list">
+                {delegation.materials.map((m) => (
+                  <div className="studio__claim" key={m.id}>
+                    <div className="studio__claim-head">
+                      <strong>{m.snippet}</strong>
+                      <StateTag state="UNKNOWN" reason={humanEpistemic(m.epistemic, false)} />
+                    </div>
+                    <div className="studio__claim-relation">
+                      <span>关系：{materialCategory(m.kind)}</span>
+                      <span>证据来源：{m.sourceRef}</span>
+                      <span>适用范围：{m.year === null ? "未标纪年" : `${m.year} 年`}</span>
+                      <span>
+                        反证／限制：{gaps.length ? "已报出缺口，见下" : "墨痕未报出反证；不等于不存在"}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            {gaps.length > 0 && (
+              <div className="studio__block" style={{ marginTop: 8 }}>
+                <div className="studio__block-head"><h3>缺口与争议</h3><StateTag state="HOLD" /></div>
+                <ul className="studio__drawer-list">{gaps.map((g) => <li key={g}>还缺：{g}</li>)}</ul>
+              </div>
+            )}
+            <p className="studio__drawer-note">
+              主张—证据关系图与持久化 Claim 读取链在当前工作面尚未接通（NOT_CONNECTED）；
+              本区只呈现研究回执已携带的材料，不据此宣称存在完整 Claim 图。
+            </p>
+          </StageBlock>
+
+          <StageBlock
+            title="本次采纳所绑定的研究快照"
+            state={currentResearch?.taskId ? undefined : "EMPTY"}
+            note="采纳方向必须绑定同一 Project、研究任务与会话；切换项目不复用上一份研究快照。"
+          >
+            <dl className="studio__facts">
+              <div><dt>项目</dt><dd>{projectId || <span className="is-unknown">未绑定</span>}</dd></div>
+              <div><dt>研究任务</dt><dd>{currentResearch?.taskId || delegation?.taskRef || <span className="is-unknown">未记录</span>}</dd></div>
+              <div><dt>证据边界</dt><dd>{evidenceAccepted ? "已由用户接受" : "尚未接受"}</dd></div>
+              <div><dt>已采纳方向</dt><dd>{adoptedPlanId || <span className="is-unknown">尚未采纳</span>}</dd></div>
+            </dl>
+          </StageBlock>
+
           <div className="studio__panel">
             <div className="studio__panel-head">
               <h2>墨痕给的两种方向</h2>
               <button
                 className="studio__ghost-btn"
-                disabled={!canGeneratePlans || busy || submitBusy || generating || directing}
+                disabled={!canGeneratePlans || !evidenceAccepted || busy || submitBusy || generating || directing}
                 onClick={() => void generatePlans()}
               >
                 {generating ? "构思中…" : "生成方案"}
@@ -1737,6 +2113,12 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                       <li key={i}>{p}</li>
                     ))}
                   </ul>
+                  {/* §11.5.11.3 C：A/B 必须用相同字段对照，不以两段长文本代替比较。 */}
+                  <dl className="studio__facts">
+                    <div><dt>叙事主线</dt><dd>{plans.planA.motif || <span className="is-unknown">未提供</span>}</dd></div>
+                    <div><dt>画面取向</dt><dd>{plans.planA.cover || <span className="is-unknown">未提供</span>}</dd></div>
+                    <div><dt>导演取舍</dt><dd>{plans.planA.directorDecisions?.length ? plans.planA.directorDecisions.join("；") : <span className="is-unknown">未提供</span>}</dd></div>
+                  </dl>
                 </button>
                 <button
                   className={`studio__plan studio__plan--b studio__plan--select${selectedPlan === "B" && adoptedPlanId === plans.planId ? " is-selected" : ""}`}
@@ -1751,6 +2133,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                       <li key={i}>{p}</li>
                     ))}
                   </ul>
+                  <dl className="studio__facts">
+                    <div><dt>叙事主线</dt><dd>{plans.planB.motif || <span className="is-unknown">未提供</span>}</dd></div>
+                    <div><dt>画面取向</dt><dd>{plans.planB.cover || <span className="is-unknown">未提供</span>}</dd></div>
+                    <div><dt>导演取舍</dt><dd>{plans.planB.directorDecisions?.length ? plans.planB.directorDecisions.join("；") : <span className="is-unknown">未提供</span>}</dd></div>
+                  </dl>
                 </button>
               </div>
             )}
@@ -1778,21 +2165,66 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         )}
 
         {stage === 3 && (
-        <section className="studio__stage-panel studio__col--work" aria-label={STAGE_ARIA[3]} data-stage="3" data-legacy-col="work">
-          <ColumnHead no="④" title="你的作品" desc="分镜、画面与版本都在这里" />
+        <section className="studio__stage-panel studio__stage-panel--creation" aria-label={STAGE_ARIA[3]} data-stage="3">
+          <StageHead no="④" title="你的作品" desc="分镜、画面与版本都在这里" />
 
+          {/* §11.5.11.3 D.7：U3 是「对精确 WorkRevision 的确认并保存」，在创作阶段完成。
+              本关口不自动提交审核；提交是交付阶段 U4 的独立授权。 */}
           <div className="studio__gate-strip" role="group" aria-label="创作阶段决策">
             <div className="studio__gate-strip-main">
               <small>U3 · 作品版本确认（{gates[3].statusLabel}）</small>
-              <strong>{beats?.length ? `当前 ${beats.length} 章，可在交付阶段形成不可变修订` : "先采纳方向，墨痕才会写出分镜"}</strong>
-              <span>版本确认不等于交付；恢复旧版本必须生成新修订，不覆盖历史正文。</span>
+              <strong>
+                {versionConfirmed && savedWork
+                  ? `已确认精确修订 ${savedWork.revisionId}`
+                  : beats?.length
+                    ? `当前 ${beats.length} 章，确认后保存为不可变修订`
+                    : "先采纳方向，墨痕才会写出分镜"}
+              </strong>
+              <span>只确认版本、不提交审核；内容再改需重新确认，历史修订不被覆盖。</span>
             </div>
             <div className="studio__gate-strip-actions">
-              <button type="button" className="studio__ghost-btn" disabled={!beats?.length}
+              <button type="button" className="studio__ghost-btn"
+                disabled={!hasWorkDraft || !workTitle.trim() || versionConfirmBusy || submitBusy || busy || generating || directing}
+                onClick={() => void confirmWorkVersion()}>
+                {versionConfirmBusy ? "保存中…" : versionConfirmed ? "已确认当前版本" : "确认并保存此版本"}
+              </button>
+              <button type="button" className="studio__ghost-btn" disabled={!versionConfirmed}
                 onClick={() => { setStagePinned(true); setStage(4); }}>
                 进入交付
               </button>
             </div>
+          </div>
+
+          <div className="studio__block">
+            <div className="studio__block-head">
+              <h3>版本身份</h3>
+              <StateTag state={versionConfirmed ? "CONFIRMED" : "WAITING_USER"} />
+            </div>
+            <dl className="studio__facts">
+              <div><dt>作品编号</dt><dd>{savedWork?.workId || <span className="is-unknown">尚未创建</span>}</dd></div>
+              <div><dt>精确修订</dt><dd>{savedWork?.revisionId || <span className="is-unknown">尚未保存</span>}</dd></div>
+              <div><dt>导演来源</dt><dd>{adoptedPlanId || <span className="is-unknown">未采纳</span>}</dd></div>
+              <div><dt>CAS 版本</dt><dd>{revisionList?.length ? `第 ${revisionList[revisionList.length - 1].revisionNo} 版` : <span className="is-unknown">未读取</span>}</dd></div>
+            </dl>
+            <div className="studio__submit">
+              <input
+                className="studio__submit-input"
+                placeholder="给这部作品起个标题"
+                disabled={!hasWorkDraft || submitBusy || versionConfirmBusy}
+                value={workTitle}
+                onChange={(e) => { setWorkTitle(e.target.value); setVersionMsg(null); }}
+                aria-label="作品标题"
+              />
+            </div>
+            {versionMsg && (
+              <p
+                className="studio__submit-msg"
+                role={versionErr ? "alert" : "status"}
+                style={{ color: versionErr ? "#b0413e" : "#2f6b4f", fontWeight: 600 }}
+              >
+                {versionMsg}
+              </p>
+            )}
           </div>
 
           <div className={`studio__preview${beats && beats.length > 0 ? "" : " studio__preview--idle"}`}>
@@ -2048,48 +2480,69 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         )}
 
         {stage === 4 && (
-        <section className="studio__stage-panel studio__col--work" aria-label={STAGE_ARIA[4]} data-stage="4" data-legacy-col="work">
-          <ColumnHead no="⑤" title="交付预检" desc="精确版本、权利与资格都列在这里" />
+        <section className="studio__stage-panel studio__stage-panel--delivery" aria-label={STAGE_ARIA[4]} data-stage="4">
+          <StageHead no="⑤" title="交付预检" desc="精确版本、权利与资格都列在这里" />
 
-          {/* B3 §11.5.3 U4：提交只授权受控提交，不等于 Admin 审核、Reviewer/Gate 通过或公开发布。 */}
-          <div className="studio__panel">
-            <h2>本次交付对象</h2>
-            {savedWork ? (
-              <ul className="studio__drawer-list">
-                <li>作品编号：{savedWork.workId}</li>
-                <li>精确修订：{savedWork.revisionId}</li>
-                <li>修订快照：{savedWork.snapshot}</li>
-              </ul>
-            ) : (
+          {/* §11.5.11.3 E：交付阶段先对精确版本逐项预检，再由用户单独授权提交（U4）。
+              提交只授权受控投稿，不等于 Admin 审核通过、G0—G5 签发或公开发布。 */}
+          <div className="studio__block">
+            <div className="studio__block-head">
+              <h3>本次交付对象</h3>
+              <StateTag state={versionConfirmed && savedWork ? "CONFIRMED" : "WAITING_USER"} />
+            </div>
+            <dl className="studio__facts">
+              <div><dt>作品编号</dt><dd>{savedWork?.workId || <span className="is-unknown">尚无精确对象</span>}</dd></div>
+              <div><dt>精确修订</dt><dd>{savedWork?.revisionId || <span className="is-unknown">尚未在创作阶段确认</span>}</dd></div>
+              <div><dt>项目</dt><dd>{projectId || <span className="is-unknown">未绑定</span>}</dd></div>
+              <div><dt>导演来源</dt><dd>{adoptedPlanId || <span className="is-unknown">未采纳</span>}</dd></div>
+              <div><dt>作品标题</dt><dd>{workTitle.trim() || <span className="is-unknown">未填写</span>}</dd></div>
+            </dl>
+            {!savedWork && (
               <p className="studio__drawer-note">
                 还没有保存过不可变修订。先在「创作」阶段确认结构并保存版本，才具备可提交的精确对象。
               </p>
             )}
             <p className="studio__drawer-note">
-              权利与资格：来源逐项使用权、媒资逐动作许可与 G0—G5 独立资格由各自服务核验；本页不代替 Gate 决定，也不能在前置缺失时提交。
-            </p>
-            <p className="studio__drawer-note">
               提交被受理后，Admin 的独立审核、Owner 责任确认与 Operator 发布仍是各自独立的后续环节。
             </p>
           </div>
 
+          <div className="studio__preflight" aria-label="交付预检清单">
+            {deliveryPreflight.map((item) => (
+              <div className="studio__preflight-row" key={item.label}>
+                <div>
+                  <strong>{item.label}</strong>
+                  <small>{item.detail}</small>
+                </div>
+                <span className="studio__preflight-verdict">
+                  <StateTag
+                    state={item.verdict === "pass" ? "CONFIRMED" : item.verdict === "hold" ? "HOLD" : "NOT_CONNECTED"}
+                    reason={item.verdict === "pass" ? "本页可核验且已满足" : undefined}
+                  />
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="studio__drawer-note">
+            预检只断言本页可核验的事实。「未接入」项由服务端受控投稿链在提交时逐项核验，本页不代判、不显示为通过；
+            「HOLD」项必须先补齐，前端不得解除。
+          </p>
+
           <div className="studio__submit">
-            <input
-              className="studio__submit-input"
-              placeholder="给这部作品起个标题"
-              disabled={!hasWorkDraft || submitBusy}
-              value={workTitle}
-              onChange={(e) => setWorkTitle(e.target.value)}
-              aria-label="作品标题"
-            />
             <button
               className="studio__action studio__action--primary"
-              disabled={!hasWorkDraft || !workTitle.trim() || submitBusy || busy || generating || directing}
+              disabled={deliveryBlocked > 0 || submitBusy || busy || generating || directing || !versionConfirmed}
               onClick={() => void submitWork()}
             >
-              {submitBusy ? "提交中…" : "提交审核"}
+              {submitBusy ? "提交中…" : submitAuthorized ? "已授权提交" : "授权提交"}
             </button>
           </div>
+          {deliveryBlocked > 0 && (
+            <p className="studio__drawer-note" role="status">
+              还需补齐 {deliveryBlocked} 项预检才能授权提交：
+              {deliveryPreflight.filter((i) => i.verdict === "hold").map((i) => i.label).join("、")}。
+            </p>
+          )}
           {submitMsg && (
             <div className="studio__submit-msg" style={{ color: submitErr ? "#b0413e" : "#2f6b4f", fontWeight: 600 }}>
               {submitMsg}

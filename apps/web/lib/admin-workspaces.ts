@@ -187,3 +187,100 @@ export const PATH_STATUS_LABELS: Record<PathStatus, string> = {
   partial: "部分接通",
   hold: "未接入HOLD",
 };
+
+// B3 V1.21 §11.6.13 / 《Admin屏幕级施工图补充》§3.2—§3.8：
+// 每个工作区的模块阅读顺序是施工合同的一部分，不得由工程按通用面板自行堆叠。
+// 这里只声明「顺序 + 该步在本页的真实状态 + 落点」，不新增治理真源、Route 或权限。
+export type ZoneState = "live" | "partial" | "hold" | "not_connected" | "empty";
+
+export interface WorkspaceZoneStep {
+  label: string;
+  state: ZoneState;
+  note: string;
+}
+
+export const ZONE_STATE_LABELS: Record<ZoneState, string> = {
+  live: "已接通",
+  partial: "部分接通",
+  hold: "HOLD",
+  not_connected: "未接入",
+  // 《Admin屏幕级施工图补充》§5：成功读取且真实为空，必须与未接入分开表达。
+  empty: "真实为空",
+};
+
+export const WORKSPACE_ZONES: Record<string, { title: string; steps: WorkspaceZoneStep[] }> = {
+  tasks: {
+    title: "阅读顺序（§3.2）：队列筛选 → 任务列表 → 任务详情 → 证据与责任 → 迁移历史 → 允许动作",
+    steps: [
+      { label: "四类固定队列入口／筛选", state: "live", note: "四类主队列固定入口；切换只改当前队列，不复制任务。" },
+      { label: "当前队列真实任务列表", state: "live", note: "来自生产运行、委托、门候选、失效事件的责任投影。" },
+      { label: "选中任务详情", state: "partial", note: "卡片内展开；统一 GovernanceTask 与迁移事件账本仍属 H-13。" },
+      { label: "对象、证据、责任、等待原因、风险", state: "live", note: "每件标注谁在等／卡在哪／风险／下一步／时间线。" },
+      { label: "允许的下一步动作与确认反馈", state: "partial", note: "派发／观察／回执／复审决定只写治理动作账本，不改源对象状态。" },
+    ],
+  },
+  works: {
+    title: "阅读顺序（§3.3）：作品身份 → 内容与版本 → 投稿快照 → 引用知识资产 → Finding/质检 → 发布前置 → 责任决定 → 治理时间线",
+    steps: [
+      { label: "作品身份（Work／Creator／项目／精确 Revision）", state: "live", note: "作品审核队列读取真实投稿与精确修订。" },
+      { label: "内容与版本（章节预览、版本比较）", state: "partial", note: "Beat 预览已接；两个精确修订的正文比较接口尚未接通。" },
+      { label: "投稿快照（snapshot ID／冻结时间／内容哈希）", state: "partial", note: "提交链存在；快照字段未逐项暴露到本页。" },
+      { label: "引用知识资产（精确 AssetRevision／来源／权利）", state: "not_connected", note: "作品→资产引用读取未接入；不显示为「无引用」。" },
+      { label: "Finding 与质检", state: "not_connected", note: "Finding 聚合属 H-13，本页不显示虚构评分。" },
+      { label: "发布前置条件（逐项）", state: "partial", note: "沿用既有 publishWork 资格门；逐项前置展示未接入。" },
+      { label: "责任决定（Reviewer／Owner 责任确认／Operator 发布）", state: "partial", note: "Reviewer 决定与 Operator 发布已接通；Owner Release Confirmation 独立记录未证实。" },
+      { label: "治理时间线", state: "partial", note: "只显示真实提交时间与当前状态；跨域审计索引见「治理记录」。" },
+    ],
+  },
+  knowledge: {
+    title: "阅读顺序（§3.4）：资产身份 → 内容/原件 → 来源链 → 证据链 → 主张与解释 → 认识状态 → 权利矩阵 → 依赖/回链 → 版本历史 → 影响分析 → 人工审核/存档",
+    steps: [
+      { label: "资产身份与 AssetRevision", state: "live", note: "私有资产 Inspector 与合格公开投影均直读真源。" },
+      { label: "内容与原件", state: "partial", note: "原件登记与字节可得性按真实读取；读不到时标不可读而非空。" },
+      { label: "来源链 / 证据链", state: "partial", note: "来源与证据对象可回查；关系词表未实施，不把原型词汇当约束。" },
+      { label: "主张与解释 / 认识状态", state: "partial", note: "认识状态按真实 epistemic 呈现；完整 Claim 图未接入。" },
+      { label: "权利矩阵（按动作／purpose／范围）", state: "not_connected", note: "权利矩阵服务未接入；未知权利不得显示为允许。" },
+      { label: "依赖与回链", state: "partial", note: "UseEvent 片段可见，但不完整影响闭包。" },
+      { label: "影响分析", state: "not_connected", note: "ImpactAssessment 未实现；不以空列表表示「没有影响」。" },
+      { label: "人工审核／存档决定", state: "not_connected", note: "AssetReviewDecision/Archive 未实现，只显示真实缺口。" },
+    ],
+  },
+  users: {
+    title: "阅读顺序（§3.5）：Principal → Account/Session → User Level → Project Membership → Governance Grant → Invite/Access Request",
+    steps: [
+      { label: "Principal（自然人/系统主体）", state: "partial", note: "身份映射存在；不是 Account，二者不得混用。" },
+      { label: "Account 与 Session", state: "live", note: "账户、角色与状态操作为真实能力。" },
+      { label: "User Level", state: "partial", note: "等级与能力范围按账户字段读取；不等同项目权限。" },
+      { label: "Project Membership", state: "partial", note: "独立成员关系模型已建；生产迁移已应用，界面按 partial 呈现。" },
+      { label: "Governance Grant（域／对象／动作／purpose／scope／期限）", state: "partial", note: "授权、到期处置与撤销走 definer 函数并留审计。" },
+      { label: "Invite / Access Request", state: "partial", note: "申请、核验、Owner 决定、邀请与事件均已接通；不得以账户启停冒充。" },
+    ],
+  },
+  quality: {
+    title: "阅读顺序（§3.6）：检查范围 → CheckRun → QualityReport → Finding → 规则/RuleVersion → 人工处置与复核",
+    steps: [
+      { label: "检查范围", state: "partial", note: "规则与机审批准范围可读；覆盖率不可算时标不可算。" },
+      { label: "CheckRun", state: "partial", note: "记录只授机器执行身份写，运营不能自证通过。" },
+      { label: "QualityReport 与 Finding", state: "partial", note: "报告聚合真实条数；机器 Finding 与人工处置分开。" },
+      { label: "规则与 RuleVersion", state: "partial", note: "Owner 可签发/退休规则；具体检查项口径待 Owner 签认。" },
+      { label: "人工处置与复核", state: "partial", note: "追加处置写治理动作账本；没有持久化回执不显示成功。" },
+    ],
+  },
+  records: {
+    title: "阅读顺序（§3.7）：筛选条件 → 跨域事件时间线 → 事件详情 → 原始真源回查",
+    steps: [
+      { label: "筛选条件", state: "live", note: "按门／来源／消费方／当前有效筛选签发记录。" },
+      { label: "跨域事件时间线", state: "partial", note: "四域索引为只读投影；统一 AuditEvent 真源未建。" },
+      { label: "事件详情（Actor／授权／对象 Revision／前后状态／原因）", state: "partial", note: "可回查的字段按真实记录给出，缺项标未记录。" },
+      { label: "原始真源回查", state: "live", note: "六门签发直读 control.gate_audits；不以索引替代决定。" },
+    ],
+  },
+  platform: {
+    title: "阅读顺序（§3.8）：配置就绪 → 服务真实探活 → 任务执行与回执",
+    steps: [
+      { label: "配置就绪（CONFIGURATION ONLY）", state: "live", note: "只说明配置项在；永不当成服务健康。" },
+      { label: "服务真实探活（HEALTH）", state: "partial", note: "仅数据库一次真实往返；其余服务无探活来源。" },
+      { label: "任务执行与回执（ProductionRun/Runner/Receipt）", state: "partial", note: "按生产表真实计数；读不到时标 UNREADABLE，不显示 0。" },
+    ],
+  },
+};

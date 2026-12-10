@@ -14,16 +14,21 @@ test("A-01 Admin shows eight workspaces with honest HOLD badges and migration no
   await expect(page.locator(".admin__nav")).toContainText("质控与治理规则");
   await expect(page.locator(".admin__nav")).toContainText("治理记录");
   await expect(page.locator(".admin__nav")).toContainText("平台运行");
-  // 签核记录已直读签发真源（control.gate_audits），八个工作区中只剩「质控与治理规则」为 HOLD。
-  await expect(page.locator(".admin__nav-hold")).toHaveCount(1);
-  await expect(page.locator(".admin__nav-item").filter({ hasText: "质控与治理规则" }).locator(".admin__nav-hold")).toBeVisible();
-  await expect(page.locator(".admin__nav-item").filter({ hasText: "治理记录" }).locator(".admin__nav-hold")).toHaveCount(0);
-  await expect(page.locator(".admin__migration-note")).toContainText("八工作区重组");
+  // 《Admin屏幕级施工图补充》§2.1：主标题是「治理工作面」，工作区名是其下的分区标题。
+  await expect(page.locator("h1")).toHaveText("治理工作面");
+  await expect(page.locator(".admin__sect-title")).toHaveText("治理总览");
+  // 八个工作区都没有整区 HOLD：真实状态为 已接通／部分接通，只以分区状态标签表达 HOLD 领域。
+  await expect(page.locator(".admin__nav-hold")).toHaveCount(0);
+  await page.locator(".admin__nav-item").filter({ hasText: "质控与治理规则" }).click();
+  await expect(page.locator(".admin__sect-title")).toHaveText("质控与治理规则");
+  await expect(page.locator(".admin__sect")).toContainText("部分接通 · H-13");
+  await expect(page.locator(".admin__migration-note").first()).toContainText("八工作区重组");
 });
 
 test("A-01 governance overview renders six paths and six decision identities", async ({ page }) => {
   await page.goto("/admin");
-  await expect(page.locator("h1")).toHaveText("治理总览");
+  await expect(page.locator("h1")).toHaveText("治理工作面");
+  await expect(page.locator(".admin__sect-title")).toHaveText("治理总览");
   await expect(page.locator(".admin__path")).toHaveCount(6);
   await expect(page.locator(".admin__path-status")).toHaveCount(6);
   await expect(page.locator(".admin__identities li")).toHaveCount(6);
@@ -207,7 +212,7 @@ test("A-02 governance queues project who waits, what blocks and the next step", 
 
   await page.goto("/admin");
   await page.getByRole("button", { name: /待治理工作/ }).click();
-  await expect(page.locator("h1")).toHaveText("待治理工作");
+  await expect(page.locator(".admin__sect-title")).toHaveText("待治理工作");
 
   // 投影汇总：每件只属一个队列，逾期按承诺时限计算。
   const projection = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "统一治理任务投影" }) });
@@ -264,7 +269,7 @@ test("A-02 governance queues project who waits, what blocks and the next step", 
 test("A-01 work-to-govern shows four queues, only independent review live", async ({ page }) => {
   await page.goto("/admin");
   await page.getByRole("button", { name: /待治理工作/ }).click();
-  await expect(page.locator("h1")).toHaveText("待治理工作");
+  await expect(page.locator(".admin__sect-title")).toHaveText("待治理工作");
   // A-02 填充后「待治理工作」= 1 个统一治理任务投影 + 4 个队列面板。
   await expect(page.locator(".admin__panel")).toHaveCount(6);
   await expect(page.locator(".admin__panel h2", { hasText: "统一治理任务投影" })).toBeVisible();
@@ -272,20 +277,27 @@ test("A-01 work-to-govern shows four queues, only independent review live", asyn
     await expect(page.locator(".admin__panel h2", { hasText: label })).toBeVisible();
   }
   await expect(page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "独立审核/专业Gate等待队列" }) })).toContainText("请用审核者账号登录。");
-  await expect(page.getByText(/只读责任投影已接通：上方待办来自真实业务行。/)).toHaveCount(3);
+  // §3.2 第2条：四类队列始终同屏展开，入口只定位当前队列，不隐藏其余队列。
+  await expect(page.locator(".admin__tabs[aria-label='四类主队列入口'] button")).toHaveCount(4);
+  await expect(page.getByText(/责任投影已接通/)).toHaveCount(3);
 });
 
 test("A-02 quality control and records stay honest HOLD until H-13 closes", async ({ page }) => {
   await page.goto("/admin");
   await page.getByRole("button", { name: /质控与治理规则/ }).click();
-  await expect(page.locator("h1")).toHaveText("质控与治理规则");
-  await expect(page.getByText(/尚未接入（H-13 未关闭）/)).toBeVisible();
-  await expect(page.getByText(/在 H-13 关闭前不创建治理真源/)).toBeVisible();
+  await expect(page.locator(".admin__sect-title")).toHaveText("质控与治理规则");
+  await expect(page.locator(".admin__sect")).toContainText("部分接通 · H-13");
+  // §3.6 分区顺序：Finding 与人工处置未接入时如实标注，不以统计数字替代证据。
+  for (const label of ["检查范围", "CheckRun", "QualityReport", "Finding", "规则与 RuleVersion", "人工处置与复核"]) {
+    await expect(page.locator(".admin__layer-title", { hasText: label })).toBeVisible();
+  }
+  await expect(page.locator(".admin__layer").filter({ has: page.locator(".admin__layer-title", { hasText: "人工处置与复核" }) })).toHaveAttribute("data-layer-state", "not_connected");
   await page.getByRole("button", { name: /治理记录/ }).click();
-  await expect(page.locator("h1")).toHaveText("治理记录");
+  await expect(page.locator(".admin__sect-title")).toHaveText("治理记录");
   // 六门签发记录已接通；跨域统一审计索引仍属 H-13，须如实标注不可冒充已接通。
   await expect(page.getByText(/已接通：六门签发记录/)).toBeVisible();
-  await expect(page.getByText(/仍属 H-13\/未接通：跨域统一审计索引/)).toBeVisible();
+  await expect(page.locator(".admin__layer").filter({ has: page.locator(".admin__layer-title", { hasText: "跨域事件时间线" }) })).toHaveAttribute("data-layer-state", "partial");
+  await expect(page.locator(".admin__layer").filter({ has: page.locator(".admin__layer-title", { hasText: "原始真源回查" }) })).toHaveAttribute("data-layer-state", "live");
 });
 
 test("A-02 ledger separates content-change invalidation from dependency invalidation", async ({ page }) => {
@@ -314,7 +326,7 @@ test("A-02 ledger separates content-change invalidation from dependency invalida
 
   await page.goto("/admin");
   await page.locator(".admin__nav-item").filter({ hasText: "治理记录" }).click();
-  await expect(page.locator("h1")).toHaveText("治理记录");
+  await expect(page.locator(".admin__sect-title")).toHaveText("治理记录");
 
   const rows = page.locator(".admin__table").first().locator("tbody tr");
   await expect(rows).toHaveCount(4);
@@ -334,10 +346,14 @@ test("A-02 ledger separates content-change invalidation from dependency invalida
 test("A-04 user workspace keeps account lifecycle HOLD until H-14 closes", async ({ page }) => {
   await page.goto("/admin");
   await page.getByRole("button", { name: /用户与权限治理/ }).click();
-  await expect(page.locator("h1")).toHaveText("用户与权限治理");
-  await expect(page.locator(".admin__panel h2", { hasText: "账户与授权生命周期（A-04 · H-14/HOLD）" })).toBeVisible();
-  await expect(page.getByText(/尚未接入（H-14\/HOLD）/)).toBeVisible();
-  await expect(page.getByText(/到门即停：本批次不新增表\/API、不改身份权限\/RLS。/)).toBeVisible();
+  await expect(page.locator(".admin__sect-title")).toHaveText("用户与权限治理");
+  // §3.5：Principal / Account-Session / Level / Membership / Grant / Invite 六层分别呈现，不得用账号角色冒充项目权限。
+  for (const label of ["Principal", "Account 与 Session", "User Level", "Project Membership", "Governance Grant", "Invite／Access Request"]) {
+    await expect(page.locator(".admin__layer-title", { hasText: label })).toBeVisible();
+  }
+  await expect(page.locator(".admin__layer").filter({ has: page.locator(".admin__layer-title", { hasText: "Principal" }) })).toHaveAttribute("data-layer-state", "not_connected");
+  await expect(page.getByText(/账户角色与项目权限是两件不同的事/)).toBeVisible();
+  await expect(page.getByText(/账户启停不等于项目 Membership 或 GovernanceGrant/)).toBeVisible();
 });
 
 test("A-01 Admin declares its workface on the unique host without pretending wiring", async ({ page }) => {
@@ -362,7 +378,8 @@ test("A-02 four queues expose real source tables, entry condition and honest sta
 
   const agent = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "Agent自动处理队列" }) });
   await expect(agent).toContainText("control.production_runs");
-  await expect(agent).toContainText("未接入HOLD");
+  // B3 §11.6.2：部分接通不得写成「未接入」，HOLD 领域单独标出。
+  await expect(agent).toContainText("部分接通 · H-13");
   await expect(agent).toContainText("进入条件");
   await expect(agent).toContainText("动作边界");
 

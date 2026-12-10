@@ -89,6 +89,10 @@ interface DemoStudioState {
   activeWorkId: string | null;
   /** S-02：U2 认识方向被用户拒绝返回（取消比较）的持久标记，供刷新恢复 U 门状态。 */
   directionReturned: boolean;
+  /** B3 V1.21 §11.5.11.3 B.7：U1「接受当前证据边界」的持久标记，供刷新恢复 U 门状态。 */
+  evidenceAccepted?: boolean;
+  /** B3 V1.21 §11.5.11.3 D.7：U3 精确修订确认保存的持久标记，供刷新恢复 U 门状态。 */
+  versionConfirmed?: boolean;
 }
 
 const DEMO_STUDIO_MATERIALS = [
@@ -736,6 +740,23 @@ export function setDemoStudioDirectionReturned(value: boolean): void {
     return {
       ...session,
       studioState: { ...current, directionReturned: value } as unknown as JsonRecord,
+    };
+  });
+}
+
+/**
+ * B3 V1.21 §11.5.11.3：U1／U3 是用户显式决策，必须与 U2 一样持久，否则刷新会把已确认关口退回待确认。
+ * 只记录用户决策标记，不写入任何业务真源，也不代替服务端回执。
+ */
+export function setDemoStudioGateMarks(marks: { evidenceAccepted?: boolean; versionConfirmed?: boolean }): void {
+  if (!isDemoMode()) return;
+  updateDemoSession((session) => {
+    const current = asRecord(session.studioState).version === STUDIO_STATE_VERSION
+      ? (session.studioState as unknown as DemoStudioState)
+      : initialStudioState();
+    return {
+      ...session,
+      studioState: { ...current, ...marks } as unknown as JsonRecord,
     };
   });
 }

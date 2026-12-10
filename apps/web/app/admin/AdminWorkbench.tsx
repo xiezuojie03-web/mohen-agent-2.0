@@ -21,7 +21,10 @@ import {
   GOVERNANCE_QUEUES,
   PATH_STATUS_LABELS,
   QUEUE_STATE_LABELS,
+  WORKSPACE_ZONES,
+  ZONE_STATE_LABELS,
 } from "../../lib/admin-workspaces";
+import type { ZoneState } from "../../lib/admin-workspaces";
 import { registerWorkfaceAdapterIfAbsent, notifyWorkfaceContextChange } from "../lib/mohen/adapter-contract";
 import type { TypedRefV1 } from "../lib/mohen/types";
 import Link from "next/link";
@@ -71,6 +74,42 @@ const OVERVIEW_FALLBACK: Record<"idle" | "loading" | "ok" | "failed", string> = 
   ok: "总览为空",
   failed: "读不到总览（无权限或服务异常）",
 };
+
+/**
+ * 《Admin屏幕级施工图补充》§3.3—§3.8：每个工作区内部分区按固定阅读顺序展开。
+ * 分区必须自带真实状态与落点说明；未接入的分区如实标注，不以空白、0 或通用面板代替。
+ */
+function AdminLayer({
+  order,
+  title,
+  state,
+  note,
+  children,
+}: {
+  order: number;
+  title: string;
+  state: ZoneState;
+  note?: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <section
+      className={`admin__layer admin__layer--${state.replace("_", "-")}`}
+      data-layer-state={state}
+    >
+      <div className="admin__layer-head">
+        <span className="admin__layer-no">{String(order).padStart(2, "0")}</span>
+        <h3 className="admin__layer-title">{title}</h3>
+        <span className={`admin__state admin__state--${state.replace("_", "-")}`}>
+          {ZONE_STATE_LABELS[state]}
+        </span>
+      </div>
+      {note ? <p className="admin__layer-note">{note}</p> : null}
+      {children}
+    </section>
+  );
+}
+
 type PublishedWork = {
   work_id: string;
   revision_id: string;
@@ -123,6 +162,8 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   }, []);
 
   const [active, setActive] = useState(0);
+  // §3.2：四类主队列是固定入口/筛选，默认显示第一条队列；切换只改变当前显示的队列，不复制任务。
+  const [queueTab, setQueueTab] = useState<string>(GOVERNANCE_QUEUES[0].key);
   const [reviewTab, setReviewTab] = useState(0);
   const [publishTab, setPublishTab] = useState(0);
 
@@ -592,56 +633,104 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   return (
     <div className="admin">
       <div className="admin__body">
-        <aside className="admin__sidebar">
-          <div className="admin__sidebar-brand">运营管理 · 墨痕</div>
-          <nav className="admin__nav" aria-label="治理工作区">
-            {ADMIN_WORKSPACES.map((item, i) => (
-              <button
-                key={item.key}
-                className={`admin__nav-item${active === i ? " is-active" : ""}`}
-                onClick={() => {
-                  setActive(i);
-                  setFeedback(null);
-                  if (i === 4 && isOperator) void refreshUsers();
-                }}
-              >
-                {item.label}
-                {item.kind === "hold" && <span className="admin__nav-hold">HOLD</span>}
-              </button>
-            ))}
-          </nav>
-          <div className="admin__auth">
-            {user ? (
-              <>
-                <span className="admin__auth-role">
-                  {/* PDW-00 §10.18.2：member 是已登录的普通成员，不是访客；"未登录"才是访客分支。 */}
-                  {roles.map((r) => ({ member: "成员", creator: "创作者", operator: "运营", reviewer: "审核" }[r] || r)).join(" · ")}
-                </span>
-                <span style={{ fontSize: 11, color: "var(--mo-muted)" }}>{user.email}</span>
-                <button className="admin__auth-btn" onClick={() => void logout()}>
-                  退出登录
-                </button>
-              </>
-            ) : (
-              <span className="admin__auth-role">未登录</span>
-            )}
-          </div>
-        </aside>
-
-        <main className="admin__content">
-          <div className="admin__header">
-            <div className="admin__header-top">
-              <h1>{ADMIN_WORKSPACES[active].label}</h1>
-              {/* E-08：来源健康入口归入 Admin 自身工具区，不再以固定浮层覆盖全局 Header。 */}
-              <a className="admin__tool-link" href="/admin/sources">
-                来源健康
-              </a>
-            </div>
-            <p>运营负责人工作台 · 八工作区 / 四类队列 / 六条治理路径</p>
+        {/* §2.1：全局父壳由 PDW-00 全局导航／页尾／唯一 MoHen 承担，Admin 只提供工作面容器。 */}
+        <header className="admin__head">
+          <div className="admin__head-main">
+            <div className="admin__kicker">MOHEN · GOVERNANCE WORKSPACE</div>
+            <h1>治理工作面</h1>
+            <p className="admin__lead">
+              从治理责任、证据依据和下一步行动理解平台状态。八工作区是职责分区，四类队列是跨工作区任务入口。
+            </p>
             <p className="admin__migration-note">
               信息架构已按八工作区重组（体验合同§6）；原「运行概览/资格审核/作品审核/发布管理/知识资产/权限与撤权/用户管理/数据统计/系统设置」入口已全部映射至对应工作区，功能未删除。
             </p>
           </div>
+          <div className="admin__tags">
+            {/* §2.1 第3条：状态标签必须来自真实读取状态，不得固定显示「生产正常」。 */}
+            <span className={`admin__tag${overviewStatus === "failed" ? " is-risk" : overviewStatus === "ok" ? " is-ok" : " is-warn"}`}>
+              {overviewStatus === "failed"
+                ? "数据读取：失败（ERROR）"
+                : overviewStatus === "ok"
+                  ? `数据读取：已接通${queueReadAt ? ` · ${queueReadAt.slice(0, 16)}` : ""}`
+                  : overviewStatus === "loading" ? "数据读取：读取中（LOADING）" : "数据读取：尚未读取（IDLE）"}
+            </span>
+            <span className="admin__tag">采集与探活分层：配置≠健康≠执行成功</span>
+            {/* E-08：来源健康入口归入 Admin 自身工具区，不再以固定浮层覆盖全局 Header。 */}
+            <a className="admin__tool-link" href="/admin/sources">
+              来源健康
+            </a>
+            <span className="admin__auth">
+              {user ? (
+                <>
+                  <span className="admin__auth-role">
+                    {/* PDW-00 §10.18.2：member 是已登录的普通成员，不是访客；"未登录"才是访客分支。 */}
+                    {roles.map((r) => ({ member: "成员", creator: "创作者", operator: "运营", reviewer: "审核" }[r] || r)).join(" · ")}
+                  </span>
+                  <span className="admin__auth-email">{user.email}</span>
+                  <button className="admin__auth-btn" onClick={() => void logout()}>
+                    退出登录
+                  </button>
+                </>
+              ) : (
+                <span className="admin__auth-role">未登录</span>
+              )}
+            </span>
+          </div>
+        </header>
+
+        {/* §2.1 第4条：标题区下方为顶部横向八工作区导航，01—08 顺序固定，窄屏横向滚动。 */}
+        <nav className="admin__nav" aria-label="治理工作区">
+          {ADMIN_WORKSPACES.map((item, i) => (
+            <button
+              key={item.key}
+              className={`admin__nav-item${active === i ? " is-active" : ""}`}
+              aria-current={active === i ? "page" : undefined}
+              onClick={() => {
+                setActive(i);
+                setFeedback(null);
+                if (i === 4 && isOperator) void refreshUsers();
+              }}
+            >
+              <span className="admin__nav-no">{String(i + 1).padStart(2, "0")}</span>
+              <span className="admin__nav-label">{item.label}</span>
+              {item.kind === "hold" && <span className="admin__nav-hold">HOLD</span>}
+            </button>
+          ))}
+        </nav>
+
+        <main className="admin__content">
+          <div className="admin__sect">
+            <h2 className="admin__sect-title">{ADMIN_WORKSPACES[active].label}</h2>
+            <span className={`admin__tag${ADMIN_WORKSPACES[active].kind === "hold" ? " is-risk" : ADMIN_WORKSPACES[active].kind === "partial" ? " is-warn" : " is-ok"}`}>
+              {ADMIN_WORKSPACES[active].kind === "hold"
+                ? `未接入 HOLD${ADMIN_WORKSPACES[active].holdId ? ` · ${ADMIN_WORKSPACES[active].holdId}` : ""}`
+                : ADMIN_WORKSPACES[active].kind === "partial"
+                  ? `部分接通${ADMIN_WORKSPACES[active].holdId ? ` · ${ADMIN_WORKSPACES[active].holdId}` : ""}`
+                  : "已接通"}
+            </span>
+          </div>
+
+          {/* §3.2—§3.8：当前工作区的模块阅读顺序与每一步的真实状态。
+              顺序是施工合同；未接入的步骤如实标注，不以通用面板堆叠替代。 */}
+          {WORKSPACE_ZONES[ADMIN_WORKSPACES[active].key] && (
+            <div className="admin__zone">
+              <div className="admin__zone-head">
+                <h3>{WORKSPACE_ZONES[ADMIN_WORKSPACES[active].key].title}</h3>
+              </div>
+              <ol className="admin__zone-steps">
+                {WORKSPACE_ZONES[ADMIN_WORKSPACES[active].key].steps.map((step, i) => (
+                  <li className="admin__zone-step" key={step.label}>
+                    <span className="admin__zone-no">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="admin__zone-label">{step.label}</span>
+                    <span className={`admin__state admin__state--${step.state.replace("_", "-")}`}>
+                      {ZONE_STATE_LABELS[step.state]}
+                    </span>
+                    <span className="admin__zone-note">{step.note}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
 
           {feedback && (
             <div
@@ -655,6 +744,201 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
           {/* 1 治理总览 */}
           {active === 0 && (
             <>
+              {/* §3.1 第1级：Owner 现在必须处理的事项，先于任何存量统计。 */}
+              <div className="admin__panel">
+                <h2>Owner 现在需要处理的事项</h2>
+                {overviewStatus === "failed" ? (
+                  <div className="admin__empty">责任投影读取失败（ERROR）；不以静态卡片冒充，也不显示为 0 件。</div>
+                ) : !overview ? (
+                  <div className="admin__empty">读取中…</div>
+                ) : (() => {
+                  const ownerQueue = (overview.queues ?? []).find((q) => q.key === "owner");
+                  if (!ownerQueue) {
+                    return <div className="admin__empty">Owner 队列投影尚未接入（NOT_CONNECTED），无法判定是否有待决事项。</div>;
+                  }
+                  if (ownerQueue.total === 0) {
+                    return <div className="admin__empty">Owner 队列真实为空：源表当前没有需要 Owner 决定的行，不以示例任务填充。</div>;
+                  }
+                  return (
+                    <>
+                      <p className="admin__asset-meta">
+                        共 {ownerQueue.total} 件需要 Owner 作产品/治理责任决定；承诺时限 2 个工作日，超时只提醒、不代决。
+                        最近进展 {ownerQueue.lastAt ? ownerQueue.lastAt.slice(0, 16) : "无记录"}。
+                      </p>
+                      <div className="admin__assets">
+                        {ownerQueue.tasks.slice(0, 4).map((t) => (
+                          <div className="admin__asset" key={t.task_id}>
+                            <div className="admin__asset-head">
+                              <span className="admin__asset-title">{t.task_id} · {t.title}</span>
+                              {t.overdue ? <span className="admin__pill is-bad">超承诺时限</span> : null}
+                            </div>
+                            <div className="admin__asset-meta">
+                              {t.title.includes(t.object_label) ? "" : `${t.object_label} · `}
+                              <span className="admin__mono">{t.object_id.slice(0, 8)}</span> · 状态 {t.status}
+                            </div>
+                            <p className="admin__hint">谁在等：{t.who}；卡在哪：{t.wait}</p>
+                            <button className="admin__send" type="button" onClick={() => { setActive(1); setFeedback(null); }}>
+                              进入待治理工作
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  );
+                })()}
+              </div>
+
+
+              {overview && (
+                <>
+                {/* 风险项：只读 control.invalidation_events（P08 精准失效）。不派发、不重审、不改状态。 */}
+                <div className="admin__panel">
+                  <h2>风险项（只读 · control.invalidation_events）</h2>
+                  {overview.risk.invalidationTotal === 0 ? (
+                    <div className="admin__empty">当前没有失效事件记录。失效只由内容/依赖指纹变化触发，不按日历产生。</div>
+                  ) : (
+                    <>
+                      <div className="admin__table-wrap">
+                        <table className="admin__table">
+                          <thead>
+                            <tr><th>处置状态</th><th>条数</th><th>最近一次</th></tr>
+                          </thead>
+                          <tbody>
+                            {overview.risk.byDisposition.map((d) => (
+                              <tr key={d.disposition}>
+                                <td>{d.disposition}</td>
+                                <td>{d.n}</td>
+                                <td>{d.lastAt ? d.lastAt.slice(0, 19) : "—"}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      <p className="admin__asset-meta">
+                        共 {overview.risk.invalidationTotal} 条，其中 BLOCKED {overview.risk.blocked} 条、未知依赖 {overview.risk.unknownDependency} 条
+                        {overview.risk.lastAt ? `；最近一次 ${overview.risk.lastAt.slice(0, 19)}` : ""}。
+                        这里是只读投影：不派发重审、不改处置状态；未处置的失效事件不等于已恢复，「未知依赖」按失败关闭处理。
+                      </p>
+                    </>
+                  )}
+                </div>
+                </>
+              )}
+
+              {/* B3 §11.6.2 第2条：四类主队列是主体首屏的一部分，不只藏在侧边栏目录里。
+                  本面板只依赖队列配置与责任投影；未登录或读取失败时如实显示「计数未知」，
+                  因此不随 overview 一起消失，也不以 0 冒充未接入。 */}
+              <div className="admin__panel">
+                <h2>四类主队列概览</h2>
+                <ul className="admin__queue-overview">
+                  {GOVERNANCE_QUEUES.map((q) => {
+                    const p = queueProjection(q.key);
+                    return (
+                      <li key={q.key}>
+                        <button type="button" className="admin__queue-overview-item" onClick={() => { setActive(1); setFeedback(null); }}>
+                          <span className={`admin__queue-state admin__queue-state--${q.state}`}>
+                            {QUEUE_STATE_LABELS[q.state]}
+                          </span>
+                          <strong>{q.label}</strong>
+                          <span className="admin__queue-overview-note">
+                            {p
+                              ? `待办 ${p.total} 件${p.overdue > 0 ? ` · 列出样本内超承诺时限 ${p.overdue} 件` : ""}${p.lastAt ? ` · 最近进展 ${p.lastAt.slice(0, 16)}` : " · 暂无进展记录"}`
+                              : "待办数读取中或读取失败"}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="admin__asset-meta">
+                  待办数为真实业务行的责任分流投影（按队列规则从生产运行、研究任务、委托、门候选、失效事件推出），不是平台 KPI；
+                  未接通状态指该队列的处置动作尚未接入，不等于队列为空。
+                  <span className="admin__read-at">读取时间：{queueReadAt ?? "—"}</span>
+                </p>
+              </div>
+
+              {overview && (
+                <>
+                {/* 近期决策：直读签发真源最近若干行，用于时间序；不复制 Receipt、不替代各域台账。 */}
+                <div className="admin__panel">
+                  <h2>近期决策时间序（只读 · control.gate_audits）</h2>
+                  {overview.recent.length === 0 ? (
+                    <div className="admin__empty">当前没有签发记录。</div>
+                  ) : (
+                    <>
+                      <ul className="admin__audit-list">
+                        {overview.recent.map((r) => (
+                          <li className="admin__audit" key={`${r.gate_code}-${r.object_id}-${r.at ?? ""}`}>
+                            <span className="admin__mono">{r.at ? r.at.slice(0, 19) : "未记录时间"}</span>
+                            <span>
+                              {r.gate_code} · {r.object_label} · {r.object_id.slice(0, 8)} · {r.result}
+                            </span>
+                            <span className="admin__badge admin__badge--muted">
+                              {r.signer_kind === "machine" ? "机器签发" : r.signer_kind === "human" ? "人工身份" : "历史无身份"}
+                              {r.current ? " · 当前有效" : " · 非当前有效"}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="admin__asset-meta">
+                        只列最近 {overview.recent.length} 条，按签署时间倒序（无签署时间的历史行退化为记录时间）。「历史无身份」行不可计为合格；
+                        此处为只读回看，签批动作仍走独立签发与专业 Gate，不在此代签。
+                      </p>
+                    </>
+                  )}
+                </div>
+                </>
+              )}
+              {/* §3.1 第5级：Agent 自动处理摘要，真实 Runtime 事件未接入时如实说明。 */}
+              <div className="admin__panel">
+                <h2>Agent 工作摘要</h2>
+                {!overview ? (
+                  <div className="admin__empty">{OVERVIEW_FALLBACK[overviewStatus]}</div>
+                ) : (() => {
+                  const agentQueue = (overview.queues ?? []).find((q) => q.key === "agent");
+                  if (!agentQueue) {
+                    return <div className="admin__empty">Agent 队列投影尚未接入（NOT_CONNECTED）。</div>;
+                  }
+                  return (
+                    <>
+                      <dl className="admin__queue-meta">
+                        <div><dt>执行中／待处置</dt><dd>{agentQueue.total} 件</dd></div>
+                        <div><dt>最近进展</dt><dd>{agentQueue.lastAt ? agentQueue.lastAt.slice(0, 16) : "无记录"}</dd></div>
+                        <div><dt>真实 Runtime 事件</dt><dd>未接入（NOT_CONNECTED）：本平台尚无 task-bound ledger，等待确认／外部回执／完成／失败无法按 Agent 事件分层计数，因此本区不显示这些分类数字。</dd></div>
+                      </dl>
+                      <p className="admin__asset-meta">
+                        只读责任投影：来自运行中的生产运行与有效期内的 Agent 委托；派发与回执已接通，转派与真实执行仍属 H-13／HOLD。
+                      </p>
+                    </>
+                  );
+                })()}
+              </div>
+
+              {/* §3.1 第6级：平台配置／真实探活／任务执行必须分开陈述，不互相代替。 */}
+              <div className="admin__panel">
+                <h2>平台配置与运行摘要</h2>
+                <dl className="admin__queue-meta">
+                  <div><dt>配置就绪</dt><dd>CONFIGURATION ONLY：配置项齐备不等于任何服务正在运行。</dd></div>
+                  <div><dt>服务真实探活</dt><dd>只在「平台运行」工作面做数据库一次真实往返；本页不重复探活，也不据此推断健康。</dd></div>
+                  <div><dt>任务执行与回执</dt><dd>真实运行状态按生产表格计数，见「平台运行」；本页不显示预估数字。</dd></div>
+                </dl>
+                <button className="admin__send" type="button" onClick={() => { setActive(7); setFeedback(null); }}>
+                  打开平台运行
+                </button>
+              </div>
+
+              {/* §3.1 第7级：数据覆盖、更新时间、未接入能力与次级存量统计。 */}
+              <div className="admin__panel">
+                <h2>数据覆盖与读取状态</h2>
+                <dl className="admin__queue-meta">
+                  <div><dt>读取时间</dt><dd className="admin__mono">{overview ? overview.readAt.slice(0, 19) : OVERVIEW_FALLBACK[overviewStatus]}</dd></div>
+                  <div><dt>数据来源</dt><dd>库内真实行与真实审计；「可观看／当前有效」只认内容绑定的资格，不按日历。</dd></div>
+                  <div><dt>未接入能力</dt><dd>跨域统一 AuditEvent 索引、完整 ImpactAssessment、CheckRun/QualityReport 统一读模型、OwnerReleaseConfirmation 独立记录均未接入（HOLD），不在本页以空列表表示「没有」。</dd></div>
+                </dl>
+              </div>
+
+
+              {/* 存量统计已降级为次级信息，位于责任事项、风险与四队列之后。 */}
               <div className="admin__stat-grid">
                 <div className="admin__stat">
                   <div className="admin__stat-label">知识资产</div>
@@ -694,9 +978,10 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                 </div>
               </div>
 
-              {overview && (
+
+                              {overview && (
                 <>
-                <div className="admin__panel">
+<div className="admin__panel">
                   <div className="admin__panel-head">
                     <h2>墨痕现在有什么（硬事实）</h2>
                     <button className="admin__send" type="button" onClick={() => void refreshOverview()}>
@@ -746,99 +1031,8 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                     读取时间 {overview.readAt.slice(0, 19)}；全部数字来自库内真实行与真实审计，「可观看/当前有效」只认内容绑定的资格，不按日历。
                   </p>
                 </div>
-
-                {/* 风险项：只读 control.invalidation_events（P08 精准失效）。不派发、不重审、不改状态。 */}
-                <div className="admin__panel">
-                  <h2>风险项（只读 · control.invalidation_events）</h2>
-                  {overview.risk.invalidationTotal === 0 ? (
-                    <div className="admin__empty">当前没有失效事件记录。失效只由内容/依赖指纹变化触发，不按日历产生。</div>
-                  ) : (
-                    <>
-                      <div className="admin__table-wrap">
-                        <table className="admin__table">
-                          <thead>
-                            <tr><th>处置状态</th><th>条数</th><th>最近一次</th></tr>
-                          </thead>
-                          <tbody>
-                            {overview.risk.byDisposition.map((d) => (
-                              <tr key={d.disposition}>
-                                <td>{d.disposition}</td>
-                                <td>{d.n}</td>
-                                <td>{d.lastAt ? d.lastAt.slice(0, 19) : "—"}</td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                      <p className="admin__asset-meta">
-                        共 {overview.risk.invalidationTotal} 条，其中 BLOCKED {overview.risk.blocked} 条、未知依赖 {overview.risk.unknownDependency} 条
-                        {overview.risk.lastAt ? `；最近一次 ${overview.risk.lastAt.slice(0, 19)}` : ""}。
-                        这里是只读投影：不派发重审、不改处置状态；未处置的失效事件不等于已恢复，「未知依赖」按失败关闭处理。
-                      </p>
-                    </>
-                  )}
-                </div>
-
-                {/* 近期决策：直读签发真源最近若干行，用于时间序；不复制 Receipt、不替代各域台账。 */}
-                <div className="admin__panel">
-                  <h2>近期决策时间序（只读 · control.gate_audits）</h2>
-                  {overview.recent.length === 0 ? (
-                    <div className="admin__empty">当前没有签发记录。</div>
-                  ) : (
-                    <>
-                      <ul className="admin__audit-list">
-                        {overview.recent.map((r) => (
-                          <li className="admin__audit" key={`${r.gate_code}-${r.object_id}-${r.at ?? ""}`}>
-                            <span className="admin__mono">{r.at ? r.at.slice(0, 19) : "未记录时间"}</span>
-                            <span>
-                              {r.gate_code} · {r.object_label} · {r.object_id.slice(0, 8)} · {r.result}
-                            </span>
-                            <span className="admin__badge admin__badge--muted">
-                              {r.signer_kind === "machine" ? "机器签发" : r.signer_kind === "human" ? "人工身份" : "历史无身份"}
-                              {r.current ? " · 当前有效" : " · 非当前有效"}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="admin__asset-meta">
-                        只列最近 {overview.recent.length} 条，按签署时间倒序（无签署时间的历史行退化为记录时间）。「历史无身份」行不可计为合格；
-                        此处为只读回看，签批动作仍走独立签发与专业 Gate，不在此代签。
-                      </p>
-                    </>
-                  )}
-                </div>
                 </>
               )}
-
-              {/* B3 §11.6.2 第2条：四类主队列是主体首屏的一部分，不只藏在侧边栏目录里。 */}
-              <div className="admin__panel">
-                <h2>四类主队列概览</h2>
-                <ul className="admin__queue-overview">
-                  {GOVERNANCE_QUEUES.map((q) => {
-                    const p = queueProjection(q.key);
-                    return (
-                      <li key={q.key}>
-                        <button type="button" className="admin__queue-overview-item" onClick={() => { setActive(1); setFeedback(null); }}>
-                          <span className={`admin__queue-state admin__queue-state--${q.state}`}>
-                            {QUEUE_STATE_LABELS[q.state]}
-                          </span>
-                          <strong>{q.label}</strong>
-                          <span className="admin__queue-overview-note">
-                            {p
-                              ? `待办 ${p.total} 件${p.overdue > 0 ? ` · 列出样本内超承诺时限 ${p.overdue} 件` : ""}${p.lastAt ? ` · 最近进展 ${p.lastAt.slice(0, 16)}` : " · 暂无进展记录"}`
-                              : "待办数读取中或读取失败"}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className="admin__asset-meta">
-                  待办数为真实业务行的责任分流投影（按队列规则从生产运行、研究任务、委托、门候选、失效事件推出），不是平台 KPI；
-                  未接通状态指该队列的处置动作尚未接入，不等于队列为空。
-                  <span className="admin__read-at">读取时间：{queueReadAt ?? "—"}</span>
-                </p>
-              </div>
 
               <div className="admin__panel">
                 <h2>负责人周视角（体验合同§6.9）</h2>
@@ -928,72 +1122,46 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                 队列是跨工作区任务入口，不是第五种工作区；每条任务只有一个 primary_queue，聚合为只读投影并引用原始表主键与版本，不复制决定真源。
                 <span className="admin__read-at">读取时间：{queueReadAt ?? "—"}</span>
               </p>
-              <div className="admin__panel">
-                <h2>统一治理任务投影</h2>
-                {overviewStatus === "failed" ? (
-                  <div className="admin__empty">治理任务投影读取失败，未以静态卡片冒充。</div>
-                ) : !overview ? (
-                  <div className="admin__empty">读取中…</div>
-                ) : (
-                  <>
-                    <table className="admin__table">
-                      <thead>
-                        <tr><th>队列</th><th>待办</th><th>样本内超时限</th><th>最近进展</th></tr>
-                      </thead>
-                      <tbody>
-                        {(overview.queues ?? []).map((q) => (
-                          <tr key={q.key}>
-                            <td>{GOVERNANCE_QUEUES.find((x) => x.key === q.key)?.label ?? q.key}</td>
-                            <td><strong>{q.total}</strong></td>
-                            <td>{q.overdue}</td>
-                            <td className="admin__mono">{q.lastAt ? q.lastAt.slice(0, 16) : "—"}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                    <p className="admin__asset-meta">
-                      共 {(overview.queues ?? []).reduce((s, q) => s + q.total, 0)} 件待办，其中列出样本内 {overview.overdueTasks} 件超过承诺时限。
-                      每件只有一个队列归属，编号为原始行主键前 8 位，可在沟通与审计中引用。
-                      承诺时限：Owner待决策 2 个工作日、独立审核/专业Gate 5 个工作日、异常与风险 24 小时（体验合同 §6.6）；逾期只做提醒，系统不代任何责任方决定。
-                    </p>
-                  </>
-                )}
+              {/* §3.2 第2条：四类固定队列入口。四条队列始终在同一页顺序展开，入口只负责定位当前队列，
+                  不隐藏其余队列、不复制任务、也不呈现第五种队列。 */}
+              <div className="admin__tabs" role="group" aria-label="四类主队列入口">
+                {GOVERNANCE_QUEUES.map((q) => {
+                  const p = queueProjection(q.key);
+                  return (
+                    <button
+                      key={q.key}
+                      type="button"
+                      aria-controls={`admin-queue-${q.key}`}
+                      className={`admin__tab${queueTab === q.key ? " is-active" : ""}`}
+                      onClick={() => {
+                        setQueueTab(q.key);
+                        setFeedback(null);
+                        const target = typeof document === "undefined" ? null : document.getElementById(`admin-queue-${q.key}`);
+                        if (!target) return;
+                        const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+                        target.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+                      }}
+                    >
+                      {q.label}
+                      <span className="admin__tab-count">
+                        {p ? `${p.total} 件` : "计数未知"}
+                      </span>
+                      {q.holdId ? <span className="admin__tab-hold">{q.holdId}</span> : null}
+                    </button>
+                  );
+                })}
               </div>
-              <div className="admin__panel">
-                <div className="admin__queue-head">
-                  <h2>五类复审变化：复核工作面与允许决定</h2>
-                  <span className="admin__pill is-warn">
-                    进入队列 {overview?.reReview?.tasks ?? 0} 件
-                  </span>
-                </div>
-                <p className="admin__asset-meta">
-                  依据体验合同 §6.7／§6.7.1：每类变化进入固定的复核工作面，并按责任分离归入四类主队列之一。
-                  这里只说明「允许什么决定、不得什么」，决定本身须在对象所属业务面按身份作出，管理台不代做。
-                  当前仍有效、已声明复审条件的长期资格 {(overview?.reReview?.declaredLongTerm ?? 0)} 条（未触发不计任务）。
-                </p>
-                <table className="admin__table">
-                  <thead>
-                    <tr>
-                      <th>变化类型</th><th>复核工作面</th><th>进入主队列</th><th>件数</th><th>允许决定</th><th>不得</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {(overview?.reReview?.buckets ?? []).map((b) => (
-                      <tr key={b.type}>
-                        <td>{b.label}</td>
-                        <td>{b.workface}</td>
-                        <td>{GOVERNANCE_QUEUES.find((x) => x.key === b.queue)?.label ?? b.queue}</td>
-                        <td><strong>{b.n}</strong></td>
-                        <td>{b.allowed.join(" / ")}</td>
-                        <td>{b.forbidden}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                <p className="admin__hint">{overview?.reReview?.note}</p>
-              </div>
+              <p className="admin__asset-meta">
+                四类主队列按固定顺序全部展开，入口只用于定位当前处理中的队列；每条任务只有一个 primary_queue，切换不复制任务。
+                协作者只是责任分派，不是第五类队列。
+              </p>
+
               {GOVERNANCE_QUEUES.map((q) => (
-                <div className="admin__panel" key={q.key}>
+                <div
+                  className={`admin__panel${queueTab === q.key ? " is-focus" : ""}`}
+                  key={q.key}
+                  id={`admin-queue-${q.key}`}
+                >
                   <div className="admin__queue-head">
                     <h2>{q.label}</h2>
                     <span className={`admin__queue-state admin__queue-state--${q.state}`}>
@@ -1132,6 +1300,71 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                   )}
                 </div>
               ))}
+
+              <div className="admin__panel">
+                <h2>统一治理任务投影</h2>
+                {overviewStatus === "failed" ? (
+                  <div className="admin__empty">治理任务投影读取失败，未以静态卡片冒充。</div>
+                ) : !overview ? (
+                  <div className="admin__empty">读取中…</div>
+                ) : (
+                  <>
+                    <table className="admin__table">
+                      <thead>
+                        <tr><th>队列</th><th>待办</th><th>样本内超时限</th><th>最近进展</th></tr>
+                      </thead>
+                      <tbody>
+                        {(overview.queues ?? []).map((q) => (
+                          <tr key={q.key}>
+                            <td>{GOVERNANCE_QUEUES.find((x) => x.key === q.key)?.label ?? q.key}</td>
+                            <td><strong>{q.total}</strong></td>
+                            <td>{q.overdue}</td>
+                            <td className="admin__mono">{q.lastAt ? q.lastAt.slice(0, 16) : "—"}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p className="admin__asset-meta">
+                      共 {(overview.queues ?? []).reduce((s, q) => s + q.total, 0)} 件待办，其中列出样本内 {overview.overdueTasks} 件超过承诺时限。
+                      每件只有一个队列归属，编号为原始行主键前 8 位，可在沟通与审计中引用。
+                      承诺时限：Owner待决策 2 个工作日、独立审核/专业Gate 5 个工作日、异常与风险 24 小时（体验合同 §6.6）；逾期只做提醒，系统不代任何责任方决定。
+                    </p>
+                  </>
+                )}
+              </div>
+              <div className="admin__panel">
+                <div className="admin__queue-head">
+                  <h2>五类复审变化：复核工作面与允许决定</h2>
+                  <span className="admin__pill is-warn">
+                    进入队列 {overview?.reReview?.tasks ?? 0} 件
+                  </span>
+                </div>
+                <p className="admin__asset-meta">
+                  依据体验合同 §6.7／§6.7.1：每类变化进入固定的复核工作面，并按责任分离归入四类主队列之一。
+                  这里只说明「允许什么决定、不得什么」，决定本身须在对象所属业务面按身份作出，管理台不代做。
+                  当前仍有效、已声明复审条件的长期资格 {(overview?.reReview?.declaredLongTerm ?? 0)} 条（未触发不计任务）。
+                </p>
+                <table className="admin__table">
+                  <thead>
+                    <tr>
+                      <th>变化类型</th><th>复核工作面</th><th>进入主队列</th><th>件数</th><th>允许决定</th><th>不得</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(overview?.reReview?.buckets ?? []).map((b) => (
+                      <tr key={b.type}>
+                        <td>{b.label}</td>
+                        <td>{b.workface}</td>
+                        <td>{GOVERNANCE_QUEUES.find((x) => x.key === b.queue)?.label ?? b.queue}</td>
+                        <td><strong>{b.n}</strong></td>
+                        <td>{b.allowed.join(" / ")}</td>
+                        <td>{b.forbidden}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="admin__hint">{overview?.reReview?.note}</p>
+              </div>
             </>
           )}
 
@@ -1300,6 +1533,191 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                 )}
               </div>
 
+              {/* §3.3：作品治理按「身份→内容与版本→投稿快照→引用知识资产→Finding/质检→发布前置→责任决定→治理时间线」展开。
+                  已有真实投稿/裁决/发布能力保留为操作面板，本组补齐屏幕级的对象结构与诚实缺口。 */}
+              <div className="admin__layers">
+                <AdminLayer
+                  order={1}
+                  title="作品身份（Work／Creator／项目／精确 WorkRevision／状态）"
+                  state="partial"
+                  note="Work 与精确 Revision 直接来自真实投稿行与裁决行；Creator 与项目归属未在本页读取路径中暴露，缺项写「未记录」，不推测补齐。"
+                >
+                  {!isOperator ? (
+                    <div className="admin__empty">需要运营权限才能读取作品身份。</div>
+                  ) : decided.length === 0 && submitted.length === 0 ? (
+                    <div className="admin__empty">当前没有待审或已裁决的作品修订行（真实为空）。</div>
+                  ) : (
+                    <div className="admin__table-wrap">
+                      <table className="admin__table">
+                        <thead>
+                          <tr><th>Work</th><th>精确 Revision</th><th>标题</th><th>修订号</th><th>当前状态</th><th>Creator／项目</th></tr>
+                        </thead>
+                        <tbody>
+                          {decided.map((d) => (
+                            <tr key={`decided-${d.revision_id}`}>
+                              <td className="admin__mono">{d.work_id.slice(0, 8)}</td>
+                              <td className="admin__mono">{d.revision_id.slice(0, 8)}</td>
+                              <td>{d.title || "未命名作品"}</td>
+                              <td>{d.revision_no}</td>
+                              <td>
+                                {d.published
+                                  ? "已发布（PublishedPointer 指向该修订）"
+                                  : d.decision === "APPROVED"
+                                    ? "已签核 · 待 Operator 发布"
+                                    : d.decision === "CHANGES_REQUESTED"
+                                      ? "待修改"
+                                      : "已拒绝"}
+                              </td>
+                              <td>未记录</td>
+                            </tr>
+                          ))}
+                          {submitted
+                            .filter((s) => !decided.some((d) => d.revision_id === s.revision_id))
+                            .map((s) => (
+                              <tr key={`submitted-${s.revision_id}`}>
+                                <td className="admin__mono">{s.work_id.slice(0, 8)}</td>
+                                <td className="admin__mono">{s.revision_id.slice(0, 8)}</td>
+                                <td>{s.title || "未命名作品"}</td>
+                                <td>{s.revision_no}</td>
+                                <td>待独立审核者签核</td>
+                                <td>未记录</td>
+                              </tr>
+                            ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </AdminLayer>
+
+                <AdminLayer
+                  order={2}
+                  title="内容与版本（章节预览、版本比较）"
+                  state="partial"
+                  note="章节/Beat 预览直读修订正文；两个精确 Revision 之间的正文差异比较服务尚未接通，本页不生成差异视图，也不把当前修订冒充基准版本。"
+                >
+                  {!isOperator ? (
+                    <div className="admin__empty">需要运营权限才能读取作品内容。</div>
+                  ) : submitted.length === 0 && decided.length === 0 ? (
+                    <div className="admin__empty">没有可预览的修订行。</div>
+                  ) : (
+                    <ul className="admin__layer-list">
+                      {[...decided, ...submitted.filter((s) => !decided.some((d) => d.revision_id === s.revision_id))].map((w) => (
+                        <li key={`content-${w.revision_id}`}>
+                          {w.title || "未命名作品"} · 精确修订 <span className="admin__mono">{w.revision_id.slice(0, 8)}</span> · Beat {parseBeats(w.content).length} 段
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </AdminLayer>
+
+                <AdminLayer
+                  order={3}
+                  title="投稿快照（snapshot ID／冻结时间／内容哈希／当时 Gate 与权利状态）"
+                  state="not_connected"
+                  note="SubmissionSnapshot 的快照身份、冻结时间、内容哈希与当时 Gate/权利状态未暴露到本页读取路径；不以「已提交」字样代替快照身份，也不以当前资格回填历史快照。"
+                />
+
+                <AdminLayer
+                  order={4}
+                  title="引用知识资产（精确 AssetRevision／来源／权利与用途）"
+                  state="not_connected"
+                  note="作品→AssetRevision 引用读取未接入（H-01 资产侧）。本页不显示「无引用」，因为读不到与确实没有是两种事实。"
+                />
+
+                <AdminLayer
+                  order={5}
+                  title="Finding 与质检（机器 Finding 与人工处置分开）"
+                  state="not_connected"
+                  note="Finding 聚合属 H-13；机器 Finding 与人工处置不得合并，本页不显示综合评分或不可追溯的通过率。"
+                />
+
+                <AdminLayer
+                  order={6}
+                  title="发布前置条件（逐项，不合并为一项）"
+                  state="partial"
+                  note="逐项陈述，任何一项未完成都不构成可发布；Reviewer、Owner 责任确认、专业 Gate、权利与 Operator 发布不得混为一项。"
+                >
+                  <div className="admin__table-wrap">
+                    <table className="admin__table">
+                      <thead>
+                        <tr><th>前置条件</th><th>当前状态</th><th>依据／卡点</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>精确修订已由独立主体签核</td>
+                          <td><span className="admin__state admin__state--live">已接通</span></td>
+                          <td>以「已通过」子页的 APPROVED 裁决行为准；按 revision_id 精确绑定。</td>
+                        </tr>
+                        <tr>
+                          <td>知识资格（G4／G5）</td>
+                          <td><span className="admin__state admin__state--partial">部分接通</span></td>
+                          <td>已发布条目显示当前资格与卡点；资格签发仍在独立签发服务，管理台不代签。</td>
+                        </tr>
+                        <tr>
+                          <td>媒体权利</td>
+                          <td><span className="admin__state admin__state--not-connected">未接入</span></td>
+                          <td>无媒体权利判断来源，未知权利既不算允许也不算拒绝。</td>
+                        </tr>
+                        <tr>
+                          <td>Owner 责任确认</td>
+                          <td><span className="admin__state admin__state--not-connected">未证实</span></td>
+                          <td>OwnerReleaseConfirmation 独立记录未证实；Owner 自创作品须走独立责任确认路径，本页不生成虚假 ReviewerDecision。</td>
+                        </tr>
+                        <tr>
+                          <td>Operator 发布动作</td>
+                          <td><span className="admin__state admin__state--live">已接通</span></td>
+                          <td>真实发布/下架接口；发布成功不等于端到端八维闭环验证通过。</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </AdminLayer>
+
+                <AdminLayer
+                  order={7}
+                  title="责任决定分离（Reviewer／Owner 责任确认／Operator 发布）"
+                  state="partial"
+                  note="三类责任主体各自的动作与禁区如下；因 Owner 与 Operator 责任确认独立记录尚未全部证实，整体按部分接通呈现。"
+                >
+                  <ul className="admin__layer-list">
+                    <li><strong>Reviewer</strong>：独立签核「知识引用＋媒体权利」；不得代 Operator 发布，也不得代替专业 Gate 签发资格。</li>
+                    <li><strong>Owner</strong>：作产品/治理责任决定；Owner 自创作品须有独立责任确认路径，不得由 Reviewer 代签成虚假独立审核。</li>
+                    <li><strong>Operator</strong>：前置齐备后执行发布/下架；不得代签资格，也不得以发布动作补齐缺失前置。</li>
+                  </ul>
+                </AdminLayer>
+
+                <AdminLayer
+                  order={8}
+                  title="治理时间线（真实决定、Receipt、发布与撤回记录）"
+                  state="partial"
+                  note="本页只回放真实提交、裁决与发布时间；跨域统一索引在「治理记录」，缺失的记录不伪装成完整时间线。"
+                >
+                  {!isOperator ? (
+                    <div className="admin__empty">需要运营权限才能读取治理时间线。</div>
+                  ) : decided.length === 0 && published.length === 0 ? (
+                    <div className="admin__empty">当前没有裁决或发布记录（真实为空）。</div>
+                  ) : (
+                    <ul className="admin__layer-list">
+                      {decided.slice(0, 8).map((d) => (
+                        <li key={`tl-decided-${d.revision_id}`}>
+                          <span className="admin__mono">{d.decision_at}</span> · {d.title || "未命名作品"} 精确修订{" "}
+                          <span className="admin__mono">{d.revision_id.slice(0, 8)}</span> · 裁决 {d.decision}
+                        </li>
+                      ))}
+                      {published.slice(0, 8).map((p) => (
+                        <li key={`tl-published-${p.revision_id}`}>
+                          <span className="admin__mono">{p.published_at ?? "未记录时间"}</span> · {p.title || "未命名作品"} 发布指针指向修订{" "}
+                          <span className="admin__mono">{String(p.revision_id).slice(0, 8)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <button className="admin__send" type="button" onClick={() => { setActive(6); setFeedback(null); }}>
+                    打开治理记录回查原始真源
+                  </button>
+                </AdminLayer>
+              </div>
+
               <div className="admin__panel">
                 <h2>发布管理 {legacyChip(["发布管理"])}</h2>
                 <div className="admin__tabs">
@@ -1404,67 +1822,155 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
             </>
           )}
 
-          {/* 4 知识资产治理 */}
+          {/* 4 知识资产治理：按 §3.4「身份→内容/原件→来源→证据→主张与解释→认识状态→权利矩阵→依赖→版本→影响→人工审核」展开。 */}
           {active === 3 && (
-            <div className="admin__panel">
-              <h2>知识资产 {legacyChip(["知识资产"])}</h2>
-              <p className="admin__hint">私有研究资产与正式G5发布分面分别展示，不能互相替代；运营权限不自动赋予跨用户资料读取权。</p>
-              {isOperator && (
-                <>
-                  <KnowledgeChainAssets />
-                  <KnowledgeAssetInspector />
-                </>
-              )}
-              <p className="admin__asset-meta">
-                资产审核决定（AssetReviewDecision）、存档（Archive）与影响评估（ImpactAssessment）三个决定对象仍无领域服务（A-05/H-01），此处不生成、不模拟。
-              </p>
-              <h3>合格公开知识投影（只读）</h3>
-              {summary.available ? (
-                <div className="admin__assets">
-                  <div className="admin__asset">
-                    <div className="admin__asset-head">
-                      <span className="admin__asset-title">
-                        {summary.title ? `世界投影 · ${summary.title}` : "世界投影"}
-                      </span>
-                      <span className="admin__badge">合格已发布</span>
-                    </div>
-                    <p className="admin__asset-text">
-                      登记对象：{summary.entities.join("、") || "（无）"}
-                    </p>
-                    <div className="admin__asset-meta">
-                      关系 {summary.relations.length} 条 · 史料 {summary.evidence.length} 条
-                    </div>
-                  </div>
+            <>
+              <div className="admin__panel">
+                <h2>知识资产 {legacyChip(["知识资产"])}</h2>
+                <p className="admin__hint">私有研究资产与正式G5发布分面分别展示，不能互相替代；运营权限不自动赋予跨用户资料读取权。</p>
+              </div>
+              <div className="admin__layers">
+                <AdminLayer
+                  order={1}
+                  title="资产身份与 AssetRevision（公共图片资产／Studio 私有研究资产／合格公开投影）"
+                  state="live"
+                  note="三类对象分别读取、始终可区分；下方 Inspector 直读真实资产与修订，不复制资产真源。"
+                >
+                  {isOperator ? (
+                    <>
+                      <KnowledgeChainAssets />
+                      <KnowledgeAssetInspector />
+                    </>
+                  ) : (
+                    <div className="admin__empty">需要运营权限才能读取资产身份与修订。</div>
+                  )}
+                </AdminLayer>
 
-                  {summary.stories.map((s, i) => (
-                    <div className="admin__asset" key={i}>
-                      <div className="admin__asset-head">
-                        <span className="admin__asset-title">故事 · {s.title}</span>
-                        <span className="admin__badge">合格已发布</span>
-                      </div>
-                      <p className="admin__asset-text">{s.statement}</p>
-                    </div>
-                  ))}
+                <AdminLayer
+                  order={2}
+                  title="内容与原件"
+                  state="partial"
+                  note="原件登记与字节可得性按真实读取给出；读不到时标「不可读」，不以空内容表示原件不存在。"
+                />
 
-                  {summary.timeline && (
-                    <div className="admin__asset">
-                      <div className="admin__asset-head">
-                        <span className="admin__asset-title">时间投影 · {summary.timeline.title}</span>
-                        <span className="admin__badge">合格已发布</span>
+                <AdminLayer
+                  order={3}
+                  title="来源链 / 证据链"
+                  state="partial"
+                  note="来源与证据对象可回查各自真源；关系词表尚未实施，不把原型词汇当数据约束。"
+                >
+                  <a className="admin__tool-link" href="/admin/sources">
+                    打开来源健康
+                  </a>
+                </AdminLayer>
+
+                <AdminLayer
+                  order={4}
+                  title="主张与解释 / 认识状态（UNKNOWN、冲突、推断、证据不足）"
+                  state="partial"
+                  note="认识状态按真实 epistemic 呈现，不用绿色／红色二元状态替代；完整 Claim 与解释图未接入。"
+                />
+
+                <AdminLayer
+                  order={5}
+                  title="权利矩阵（按动作／purpose／范围）"
+                  state="not_connected"
+                  note="权利矩阵服务未接入。未知权利不得显示为允许，也不得以「已发布」反推权利齐备。"
+                />
+
+                <AdminLayer
+                  order={6}
+                  title="依赖与回链"
+                  state="partial"
+                  note="UseEvent 片段可见，但不构成完整影响闭包；本页不声称已算齐受影响对象。"
+                />
+
+                <AdminLayer
+                  order={7}
+                  title="版本历史（AssetRevision）"
+                  state="partial"
+                  note="修订身份可区分；逐修订正文对比与历史回放尚未在本页接通。"
+                />
+
+                <AdminLayer
+                  order={8}
+                  title="影响分析（ImpactAssessment）"
+                  state="not_connected"
+                  note="影响评估无领域服务（A-05/H-01）。未接入即显示未接入，不以空列表表示「没有影响」。"
+                />
+
+                <AdminLayer
+                  order={9}
+                  title="人工审核／存档决定（AssetReviewDecision／Archive）"
+                  state="not_connected"
+                  note="资产审核决定与存档两个决定对象仍无领域服务；只显示真实缺口，不伪装人工审核已完成。"
+                />
+
+                <AdminLayer
+                  order={10}
+                  title="合格公开知识投影（只读）"
+                  state={summary.available ? "live" : "empty"}
+                  note={summary.available ? "只读投影：只认内容绑定的合格资格，不按日历。" : "已成功读取且知识库当前没有已发布的合格资产。"}
+                >
+                  {summary.available && (
+                    <div className="admin__assets">
+                      <div className="admin__asset">
+                        <div className="admin__asset-head">
+                          <span className="admin__asset-title">
+                            {summary.title ? `世界投影 · ${summary.title}` : "世界投影"}
+                          </span>
+                          <span className="admin__badge">合格已发布</span>
+                        </div>
+                        <p className="admin__asset-text">
+                          登记对象：{summary.entities.join("、") || "（无）"}
+                        </p>
+                        <div className="admin__asset-meta">
+                          关系 {summary.relations.length} 条 · 史料 {summary.evidence.length} 条
+                        </div>
                       </div>
-                      <div className="admin__asset-meta">事件 {summary.timeline.events.length} 条</div>
+
+                      {summary.stories.map((s, i) => (
+                        <div className="admin__asset" key={i}>
+                          <div className="admin__asset-head">
+                            <span className="admin__asset-title">故事 · {s.title}</span>
+                            <span className="admin__badge">合格已发布</span>
+                          </div>
+                          <p className="admin__asset-text">{s.statement}</p>
+                        </div>
+                      ))}
+
+                      {summary.timeline && (
+                        <div className="admin__asset">
+                          <div className="admin__asset-head">
+                            <span className="admin__asset-title">时间投影 · {summary.timeline.title}</span>
+                            <span className="admin__badge">合格已发布</span>
+                          </div>
+                          <div className="admin__asset-meta">事件 {summary.timeline.events.length} 条</div>
+                        </div>
+                      )}
                     </div>
                   )}
-                </div>
-              ) : (
-                <div className="admin__empty">知识库暂无已发布的合格资产。</div>
-              )}
-            </div>
+                </AdminLayer>
+              </div>
+            </>
           )}
 
-          {/* 5 用户与权限治理 */}
+          {/* 5 用户与权限治理：按 §3.5「Principal→Account/Session→User Level→Membership→Grant→Invite/Request」分层。 */}
           {active === 4 && (
             <>
+              <AdminLayer
+                order={1}
+                title="Principal（自然人／系统主体身份）"
+                state="not_connected"
+                note="本页没有独立 Principal 读取路径（H-14 领域）：账号列表是 Account，不是 Principal。二者不得互相冒充；身份映射服务接入前如实显示为未接入。"
+              />
+
+              <AdminLayer
+                order={2}
+                title="Account 与 Session（账户、角色、当前会话状态）"
+                state="live"
+                note="真实注册行（真实／测试／机器／探针照实列出）与启停操作；账户启停不等于项目 Membership 或 GovernanceGrant。"
+              >
               <div className="admin__panel">
                 <h2>用户管理 {legacyChip(["用户管理"])}</h2>
                 {!isOperator ? (
@@ -1571,26 +2077,95 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                   </>
                 )}
               </div>
+              </AdminLayer>
+
+              <AdminLayer
+                order={3}
+                title="User Level（用户等级与能力范围）"
+                state="partial"
+                note="等级与能力范围只按账户已有字段读取；本页没有等级提升／变更入口，也不把等级当作项目权限。"
+              />
 
               <div className="admin__panel">
                 <h2>权限与撤权 {legacyChip(["权限与撤权"])}</h2>
                 <p className="admin__hint">
                   账户角色与项目权限是两件不同的事：下方「权限治理」管的是 Project Membership / GovernanceGrant /
-                  Invite，授予项目权限不修改账户角色、不改 Session；账户启停与角色仍走上方「用户管理」。
+                  Invite，授予项目权限不修改账户角色、不改 Session；账户启停与角色仍走上层「用户管理」。
                   知识资格撤权走独立审核链，避免 Operator 代签。
                 </p>
+              </div>
+
+              <div className="admin__layers">
+                <AdminLayer
+                  order={4}
+                  title="Project Membership（项目成员关系与项目角色）"
+                  state="partial"
+                  note="落点：下方「权限治理」的「成员资格（Project Membership）」面板。独立成员关系模型已建、生产迁移已应用，界面按部分接通呈现，不以账户角色代替。"
+                />
+                <AdminLayer
+                  order={5}
+                  title="Governance Grant（业务域／对象／动作／purpose／scope／期限）"
+                  state="partial"
+                  note="落点：下方「授权（GovernanceGrant）」面板。授权、到期处置与撤销走 definer 函数并写追加式审计；未知权利不得显示为允许。"
+                />
+                <AdminLayer
+                  order={6}
+                  title="Invite／Access Request（邀请、申请、兑换、撤销及其事件）"
+                  state="partial"
+                  note="落点：下方「待处理请求」「邀请（Invite）」「已决定的请求」与「权限审计（追加式）」面板。"
+                />
               </div>
 
               <AccessGovernance enabled={isOperator || isReviewer} />
             </>
           )}
 
-          {/* 6 质控与治理规则 */}
+          {/* 6 质控与治理规则：按 §3.6「检查范围→CheckRun→QualityReport→Finding→规则/RuleVersion→人工处置与复核」展开。 */}
           {active === 5 && (
-            <QualityGovernance enabled={isOperator || isReviewer} />
+            <>
+              <div className="admin__layers">
+                <AdminLayer
+                  order={1}
+                  title="检查范围"
+                  state="partial"
+                  note="落点：下方「质控现状」与「机审范围（approved machine checks）」。每次检查必须绑定精确对象／Revision、规则版本与覆盖范围；覆盖率算不出时标不可算。"
+                />
+                <AdminLayer
+                  order={2}
+                  title="CheckRun（执行身份、开始／结束时间、真实来源）"
+                  state="partial"
+                  note="落点：下方「机器检查记录（只读）」。记录只授机器执行身份写入，运营不能自证通过。"
+                />
+                <AdminLayer
+                  order={3}
+                  title="QualityReport（真实条数，不制造综合分）"
+                  state="partial"
+                  note="落点：下方「读质量检查（既有真源，只读）」与「质控现状」的按检查项计数；不生成综合质量分数。"
+                />
+                <AdminLayer
+                  order={4}
+                  title="Finding（位置、严重性、证据、机器解释）"
+                  state="not_connected"
+                  note="Finding 尚无独立读模型（H-13）：机器解释与人工处置不得合并，故本页不以统计数字替代 Finding 证据。"
+                />
+                <AdminLayer
+                  order={5}
+                  title="规则与 RuleVersion（版本、适用范围、生效状态、变更历史）"
+                  state="partial"
+                  note="落点：下方「质量规则」「升级规则」。Owner 可签发／退休规则；具体检查项口径待 Owner 签认。"
+                />
+                <AdminLayer
+                  order={6}
+                  title="人工处置与复核（责任主体、理由、回执）"
+                  state="not_connected"
+                  note="人工追加处置的持久化回执链路未接入（H-13）；没有回执不显示成功，也不以备注代替决定。"
+                />
+              </div>
+              <QualityGovernance enabled={isOperator || isReviewer} />
+            </>
           )}
 
-          {/* 7 治理记录 */}
+          {/* 7 治理记录：按 §3.7「筛选条件→跨域事件时间线→事件详情→原始真源回查」展开。 */}
           {active === 6 && (
             <div className="admin__panel">
               <h2>签核与治理记录 {legacyChip([])}</h2>
@@ -1602,6 +2177,32 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                 已接通：六门签发记录（含机器签发身份与历史无身份行）＋ 下方三块统一索引（跨域审计、质检聚合、迁移账本）＋ 治理动作账本。
                 索引合并的是记录不是责任；某一域读不到时如实标注，不显示成 0 件。
               </p>
+              <div className="admin__layers">
+                <AdminLayer
+                  order={1}
+                  title="筛选条件"
+                  state="live"
+                  note="落点：下方「签核与治理记录」的门／来源／消费方／当前有效筛选。筛选只改变显示哪几条，不改变任何记录本身。"
+                />
+                <AdminLayer
+                  order={2}
+                  title="跨域事件时间线"
+                  state="partial"
+                  note="落点：下方「跨域统一审计索引」与「治理动作账本」。索引是只读导航投影，统一 AuditEvent 真源未建，某域读不到时显式标注。"
+                />
+                <AdminLayer
+                  order={3}
+                  title="事件详情（Actor／授权依据／对象与精确 Revision／前后状态／原因／回执）"
+                  state="partial"
+                  note="可回查字段按真实记录给出，缺项写「未记录」，不以可编辑备注充当审计记录。"
+                />
+                <AdminLayer
+                  order={4}
+                  title="原始真源回查"
+                  state="live"
+                  note="真源（六门签发 control.gate_audits）先于跨域索引呈现：索引不得替代或覆盖原始决定。"
+                />
+              </div>
               {isOperator || isReviewer ? (
                 <>
                   <GovernanceLedger />
@@ -1613,16 +2214,39 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
             </div>
           )}
 
-          {/* 8 平台运行 */}
+          {/* 8 平台运行：按 §3.8「配置就绪→服务真实探活→任务执行与回执」三层分离；产品互动统计不得混入运行健康。 */}
           {active === 7 && (
             <>
-              <div className="admin__panel">
-                <h2>数据统计 {legacyChip(["数据统计"])}</h2>
-                <EngagementStats enabled={isOperator} />
+              <div className="admin__layers">
+                <AdminLayer
+                  order={1}
+                  title="配置就绪（CONFIGURATION ONLY）"
+                  state="live"
+                  note="落点：下方「① 配置检查」。配置项齐备只说明部署里有这些键，不代表任何服务正在运行。"
+                />
+                <AdminLayer
+                  order={2}
+                  title="服务真实探活（Runtime／Service Health）"
+                  state="partial"
+                  note="落点：下方「② 实时健康」。只有数据库一次真实往返；其余服务没有探活来源，一律标未接入而不是健康。"
+                />
+                <AdminLayer
+                  order={3}
+                  title="任务执行与回执（ProductionRun／Runner／Receipt）"
+                  state="partial"
+                  note="落点：下方「③ 未接入」「任务执行（真实 control.production_runs）」与「迁移账本」。任务失败不等于服务不健康，未知回执不等于失败或成功。"
+                />
               </div>
               <div className="admin__panel">
                 <h2>系统设置与运行状态 {legacyChip(["系统设置"])}</h2>
                 <ExecutionReadiness enabled={isOperator} />
+              </div>
+              <div className="admin__panel">
+                <h2>数据统计 {legacyChip(["数据统计"])}</h2>
+                <p className="admin__asset-meta">
+                  产品互动统计（观看／收藏／评论），不是平台运行健康，也不是治理 KPI；三项均按真实计数，读不到时标不可读而不显示 0。
+                </p>
+                <EngagementStats enabled={isOperator} />
               </div>
             </>
           )}

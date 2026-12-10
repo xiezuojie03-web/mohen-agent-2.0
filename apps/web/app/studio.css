@@ -365,8 +365,8 @@
   gap: 10px;
 }
 
-/* 左栏：对话 */
-.studio__col--chat {
+/* 阶段一 委托：委托输入与回执。B3 V1.21 §11.5.11.2 第2条：这里不再承载任何「左栏」语义。 */
+.studio__stage-panel--delegation {
   background: var(--mo-white);
   border: 1px solid var(--mo-line);
   border-radius: 12px;
@@ -684,8 +684,9 @@
   cursor: not-allowed;
 }
 
-/* 中栏：墨痕在研究什么（真实回执，不是进度条） */
-.studio__col--research {
+/* 阶段二 研究 / 阶段三 认识：研究回执、资料与方向。不再承载「中栏」语义。 */
+.studio__stage-panel--research,
+.studio__stage-panel--recognition {
   background: var(--mo-white);
   border: 1px solid var(--mo-line);
   border-radius: 12px;
@@ -825,8 +826,9 @@
   margin-top: 6px;
 }
 
-/* 右栏：作品（方向 → 预览 → 提交） */
-.studio__col--work {
+/* 阶段四 创作 / 阶段五 交付：作品与交付预检。不再承载「右栏」语义。 */
+.studio__stage-panel--creation,
+.studio__stage-panel--delivery {
   gap: 12px;
   overflow-y: auto;
 }
@@ -1098,6 +1100,223 @@
   font-family: inherit;
 }
 
+/* ==== B3 V1.21 §11.5.11.3 五阶段九维结构组件 ====
+   阶段头、状态标签、九维块与事实行。全部为单一中心舞台内的内容组织，
+   不建立并列主舞台、第二对话入口或第二套数据模型。 */
+.studio__stage-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 2px 8px;
+  border-bottom: 1px solid #e2ddd1;
+}
+.studio__stage-head-no {
+  background: #1f3a2d;
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.studio__stage-head-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.studio__stage-head-text strong {
+  font-size: 13px;
+  color: #17201d;
+}
+.studio__stage-head-text span {
+  font-size: 11px;
+  color: #6b746f;
+}
+
+/* 统一状态枚举（§11.5.11.6 第6条）：文字 + 边框，不只用颜色表达。 */
+.studio__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.6;
+  border: 1px solid var(--mo-line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+  color: #566b61;
+  background: #fbfcf9;
+}
+.studio__state--confirmed,
+.studio__state--running {
+  color: #2f6b4f;
+  border-color: #bfd8c9;
+  background: #f1f7f1;
+}
+.studio__state--hold,
+.studio__state--waiting_user,
+.studio__state--paused {
+  color: #89693c;
+  border-color: #e8d8ba;
+  background: #fbf5e9;
+}
+.studio__state--blocked,
+.studio__state--error,
+.studio__state--forbidden {
+  color: #99534c;
+  border-color: #e6c9c4;
+  background: #fbf1ef;
+}
+.studio__state--not_connected,
+.studio__state--unknown,
+.studio__state--stale {
+  color: #6b6257;
+  border-color: #ddd5c8;
+  background: #f7f4ec;
+}
+.studio__state--empty {
+  color: #71877b;
+  border-color: #dbe6dd;
+  background: #f6f9f6;
+}
+
+/* 九维块：标题 + 状态 + 内容。 */
+.studio__block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--mo-line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--mo-white);
+  min-width: 0;
+}
+.studio__block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.studio__block-head h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2f4b40;
+  letter-spacing: 0.02em;
+}
+.studio__block-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.studio__facts {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+.studio__facts > div {
+  min-width: 0;
+  padding: 8px;
+  border-radius: 9px;
+  background: #f4f7f3;
+}
+.studio__facts dt {
+  font-size: 9px;
+  color: #849189;
+  margin-bottom: 3px;
+}
+.studio__facts dd {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #34514a;
+  overflow-wrap: anywhere;
+}
+.studio__facts dd.is-unknown {
+  color: #8b8172;
+  font-style: italic;
+}
+
+/* 主张—证据—反证：认识阶段的结构化关系投影（§11.5.11.3 C）。 */
+.studio__claim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.studio__claim {
+  border: 1px solid #e2ddd1;
+  border-left: 3px solid #7fa890;
+  border-radius: 0 10px 10px 0;
+  padding: 8px 10px;
+  background: #fbfcf9;
+}
+.studio__claim-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.studio__claim-head strong {
+  font-size: 12px;
+  color: #2f4b40;
+}
+.studio__claim-relation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+}
+.studio__claim-relation span {
+  font-size: 10px;
+  border-radius: 999px;
+  padding: 1px 7px;
+  border: 1px solid var(--mo-line);
+  background: #fffefa;
+  color: #5c6f66;
+}
+
+/* 交付预检清单（§11.5.11.3 E）：逐项 PASS／HOLD／UNKNOWN。 */
+.studio__preflight {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--mo-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--mo-white);
+}
+.studio__preflight-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #edf1ec;
+}
+.studio__preflight-row:last-child {
+  border-bottom: 0;
+}
+.studio__preflight-row strong {
+  display: block;
+  font-size: 12px;
+  color: #34514a;
+}
+.studio__preflight-row small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #7b8981;
+  margin-top: 3px;
+}
+.studio__preflight-verdict {
+  flex-shrink: 0;
+}
+
 @media (max-width: 1100px) {
   .studio__step {
     min-width: 150px;
@@ -1138,5 +1357,36 @@
   }
   .studio__ab {
     grid-template-columns: 1fr;
+  }
+  /* §11.5.11.6 第5条：手机每次只显示一个舞台；辅助信息全屏／底部展开；关键确认不隐藏。 */
+  .studio__block-grid,
+  .studio__facts {
+    grid-template-columns: 1fr;
+  }
+  .studio__block {
+    padding: 9px 10px;
+  }
+  .studio__preflight-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .studio__preflight-verdict {
+    align-self: flex-start;
+  }
+  .studio__gate-strip-actions {
+    width: 100%;
+  }
+  .studio__gate-strip-actions > * {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .studio__claim-head strong {
+    font-size: 11px;
+  }
+  .studio__state {
+    font-size: 9px;
   }
 }

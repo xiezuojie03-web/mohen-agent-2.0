@@ -21,6 +21,10 @@ test("S-01 Studio renders one center stage with five operable stage entries", as
   await expect(page.locator(".studio__body")).toHaveCount(0);
   await expect(page.locator(".studio__stage-root")).toHaveAttribute("role", "tabpanel");
   await expect(page.locator('.studio__stage-panel[data-stage="0"]')).toBeVisible();
+  // §11.5.11.2 第2条：旧「对话/研究/作品」列语义与 data-legacy-col 必须已清除。
+  await expect(page.locator('[data-legacy-col]')).toHaveCount(0);
+  await expect(page.locator('.studio__stage-panel[class*="studio__col--"]')).toHaveCount(0);
+  await expect(page.locator(".studio__stage-head")).toHaveCount(1);
 
   await expect(page.locator(".studio__gate-legend")).toContainText("D00—D05");
   await expect(page.locator(".studio__gate-legend")).toContainText("G0—G5");
@@ -68,13 +72,17 @@ test("S-01 switching stage tabs keeps one stage and does not confirm any U gate"
   await expect(page.getByRole("dialog", { name: "项目资料与知识资产" })).toHaveCount(0);
 });
 
-test("S-01 driving U0→U1→U2 reject→U2 adopt derives gate and stage states", async ({ page }) => {
+test("S-01 driving U0→U1→U2 reject→U2 adopt→U3 confirm derives independent gates", async ({ page }) => {
   await registerBrowserSession(page, "stc03-s01-drive");
+  const material = {
+    id: "stc03-material", kind: "evidence", entityIds: [], snippet: "夹具证据片段",
+    sourceRef: "夹具来源", epistemic: "FACT_LIMITED", year: null, score: 1,
+  };
   await page.route("**/api/studio/projects", route => route.request().method() === "POST"
     ? route.fulfill({ json: { ok: true, project: { project_id: "stc03-project", project_title: "STC03五阶段" } } })
     : route.fulfill({ json: { ok: true, projects: [] } }));
   await page.route("**/api/studio/research-tasks", route => route.fulfill({
-    json: { ok: true, task_id: "stc03-task", status: "done", decision: { mohenLine: "夹具发现", materials: [], gaps: [] } },
+    json: { ok: true, task_id: "stc03-task", status: "done", decision: { mohenLine: "夹具发现", materials: [material], gaps: ["夹具缺口"] } },
   }));
   await page.route("**/api/studio/director-plans", route => route.fulfill({
     json: { ok: true, plan_id: "stc03-plan", facts: [],
@@ -85,6 +93,16 @@ test("S-01 driving U0→U1→U2 reject→U2 adopt derives gate and stage states"
     json: { ok: true, beats: [{ title: "首章", visual: "预览画面", narration: "预览旁白", provenanceRefs: [], directorTimecodeMs: 0 }] },
   }));
   await page.route("**/api/studio/director-plans/stc03-plan/panels", route => route.fulfill({ status: 503, json: { ok: false } }));
+  await page.route("**/api/works", route => route.fulfill({ json: { ok: true, work_id: "stc03-work", revision_id: "stc03-rev-1" } }));
+  // 同一 Route 同时承担「新建修订」与「读取修订历史」：按方法分流，避免两次注册互相覆盖。
+  await page.route("**/api/studio/works/stc03-work/revisions", route => route.request().method() === "POST"
+    ? route.fulfill({ json: { ok: true, revisionId: "stc03-rev-2", revisionNo: 2 } })
+    : route.fulfill({
+      json: {
+        ok: true, work_id: "stc03-work", current_revision_id: "stc03-rev-2",
+        revisions: [{ revisionId: "stc03-rev-2", revisionNo: 2, title: "五阶段作品", bodyText: "正文", savedAt: new Date().toISOString() }],
+      },
+    }));
   await page.goto("/studio");
 
   // U0：发出第一句委托后确认，舞台自动跟随到「研究」。
@@ -96,12 +114,23 @@ test("S-01 driving U0→U1→U2 reject→U2 adopt derives gate and stage states"
   await expect(page.locator('.studio__stage-panel[data-stage="1"]')).toBeVisible();
   await expect(page.locator(".studio__gate-hint")).toContainText("下一步关口 U1 研究充分性（待确认）");
 
-  // U1：点「生成方案」= 研究材料足够，舞台跟随到「认识」。
-  await page.getByRole("button", { name: "生成方案", exact: true }).click();
+  // U1：必须显式接受证据边界。生成方案在未接受前不可用，且不属于 U1 的动作。
+  await expect(page.getByRole("button", { name: "生成方案", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "接受当前证据边界，进入认识", exact: true }).click();
   await expect(page.locator(".studio__stage-gate").nth(1)).toContainText("U1 已确认");
   await expect(page.locator(".studio__step.is-active")).toContainText("认识");
   await expect(page.locator('.studio__stage-panel[data-stage="2"]')).toBeVisible();
   await expect(page.locator(".studio__stage-gate").nth(2)).toContainText("U2 待确认");
+
+  // 认识阶段：主张—证据—解释边界用同一批材料呈现，不以方案卡替代。
+  await expect(page.locator(".studio__claim")).toHaveCount(1);
+  await expect(page.locator(".studio__claim")).toContainText("夹具证据片段");
+  await expect(page.locator(".studio__claim")).toContainText("夹具来源");
+
+  // 生成方案（U1 之后的后续操作，不改变任何关口）。
+  await page.getByRole("button", { name: "生成方案", exact: true }).click();
+  await expect(page.locator(".studio__plan--a")).toBeVisible();
+  await expect(page.locator(".studio__stage-gate").nth(1)).toContainText("U1 已确认");
 
   // U2 拒绝返回：预览方案 A 后「取消比较」，原作品未改变。
   await page.locator(".studio__plan--a").click();
@@ -120,6 +149,20 @@ test("S-01 driving U0→U1→U2 reject→U2 adopt derives gate and stage states"
   await expect(page.locator('.studio__stage-panel[data-stage="3"]')).toBeVisible();
   await expect(page.locator(".studio__stage-gate").nth(3)).toContainText("U3 待确认");
   await expect(page.locator(".studio__gate-hint")).toContainText("下一步关口 U3 作品版本确认（待确认）");
+
+  // U3：创作阶段对精确修订确认并保存；此动作不得同时提交审核。
+  await expect(page.getByRole("button", { name: "进入交付", exact: true })).toBeDisabled();
+  await page.getByLabel("作品标题").fill("五阶段作品");
+  await page.getByRole("button", { name: "确认并保存此版本", exact: true }).click();
+  await expect(page.locator(".studio__stage-gate").nth(3)).toContainText("U3 已确认");
+  await expect(page.locator(".studio__stage-gate").nth(4)).toContainText("U4 待确认");
+  await expect(page.locator(".studio__block").filter({ hasText: "版本身份" })).toContainText("stc03-rev-2");
+
+  // 进入交付：预检逐项呈现，U4 仍未确认。
+  await page.getByRole("button", { name: "进入交付", exact: true }).click();
+  await expect(page.locator('.studio__stage-panel[data-stage="4"]')).toBeVisible();
+  await expect(page.locator(".studio__preflight-row")).toHaveCount(7);
+  await expect(page.locator(".studio__stage-gate").nth(4)).toContainText("U4 待确认");
 });
 
 test("S-10 Studio demo fixture runs five stages with zero /api/** and restores after refresh", async ({ page }) => {
@@ -152,12 +195,22 @@ test("S-10 Studio demo fixture runs five stages with zero /api/** and restores a
   await page.getByRole("button", { name: "提交委托", exact: true }).click();
   await expect(page.locator(".studio__stage-gate").nth(0)).toContainText("U0 已确认");
 
+  // U1 必须由显式接受证据边界确认；生成方案不再代确认。
+  await page.getByRole("button", { name: "接受当前证据边界，进入认识", exact: true }).click();
+  await expect(page.locator(".studio__stage-gate").nth(1)).toContainText("U1 已确认");
+
   await page.getByRole("button", { name: "生成方案", exact: true }).click();
   await expect(page.locator(".studio__stage-gate").nth(1)).toContainText("U1 已确认");
 
   await page.locator(".studio__plan--a").click();
   await page.getByRole("button", { name: "采纳方案 A", exact: true }).click();
   await expect(page.locator(".studio__stage-gate").nth(2)).toContainText("U2 已确认");
+
+  // U3 在创作阶段单独确认精确修订；U4 仍待确认。
+  await page.getByLabel("作品标题").fill("演示作品");
+  await page.getByRole("button", { name: "确认并保存此版本", exact: true }).click();
+  await expect(page.locator(".studio__stage-gate").nth(3)).toContainText("U3 已确认");
+  await expect(page.locator(".studio__stage-gate").nth(4)).toContainText("U4 待确认");
 
   const before = await page.evaluate((key) => sessionStorage.getItem(key), sessionKey);
   expect(before).toBeTruthy();
@@ -167,6 +220,8 @@ test("S-10 Studio demo fixture runs five stages with zero /api/** and restores a
   await expect(page.locator(".studio__stage-gate").nth(0)).toContainText("U0 已确认");
   await expect(page.locator(".studio__stage-gate").nth(1)).toContainText("U1 已确认");
   await expect(page.locator(".studio__stage-gate").nth(2)).toContainText("U2 已确认");
+  await expect(page.locator(".studio__stage-gate").nth(3)).toContainText("U3 已确认");
+  await expect(page.locator(".studio__stage-gate").nth(4)).toContainText("U4 待确认");
   expect(await page.evaluate((key) => sessionStorage.getItem(key), sessionKey)).toBeTruthy();
   expect(apiCalls).toEqual([]);
 });
