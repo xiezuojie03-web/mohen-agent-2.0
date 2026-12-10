@@ -2480,8 +2480,8 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 | 依据 | 当前main证据 | 本次用途与效力 |
 |---|---|---|
 | PDW-06 R4最终整合原型 | tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html，Blob 0102249b419409ee6696347db81ce9527b0e9435 | 五阶段屏幕构成、舞台主体、视觉层级、阶段动作与全局墨痕边界的视觉基线；原型中的静态/模拟状态不是生产运行证据 |
-| PDW-02 Studio正式入口 | tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md，内容V1.1，Blob d56683fae964e80aadcb9b4e6d8e6c16b2fa71a7 | 设计研究沿革、旧问题和五阶段产品交付来源；其§3/§4/§11.2中的旧三工作区布局、四阶段状态轴及窄屏三工作区描述均属历史诊断/历史设计输入，不得作为当前施工布局 |
-| Studio技术规范 | tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Studio/Studio研究创作与作品交付技术规范_V1.1.md（文件路径保留，内容版本V1.2），Blob 05abd72e0cb17e479d9637c03a45f7c352a9a206 | 五阶段、U0—U4、13类资产、WorkRevision和组件职责的语义来源；其中“中间研究/工作区与右侧作品视图”的过渡性布局措辞由本节明确为单一中心舞台内的内容组织，不构成双主舞台或固定双栏 |
+| PDW-02 Studio正式入口 | tasks/implementation/PDW/PDW-02_Studio工作空间重构正式入口_V0.1.md，内容V1.1，Blob cc82934bc40c8640246b04bf6656e1a64079f757 | 设计研究沿革、旧问题和五阶段产品交付来源；其§3/§4/§11.2中的旧三工作区布局、四阶段状态轴及窄屏三工作区描述均属历史诊断/历史设计输入，不得作为当前施工布局 |
+| Studio技术规范 | tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Studio/Studio研究创作与作品交付技术规范_V1.1.md（文件路径保留，内容版本V1.2），Blob 6370aa1d847d79b75c633a4f45e3dcc6338ae7ff | 五阶段、U0—U4、13类资产、WorkRevision和组件职责的语义来源；其中“中间研究/工作区与右侧作品视图”的过渡性布局措辞由本节明确为单一中心舞台内的内容组织，不构成双主舞台或固定双栏 |
 | MHKA现行架构 | governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md §3、§7、§13.2、§15.3；MHKA-03—05及下位专业合同 | 产品职责、双组件、知识资产、Agent、持久化、权限与发布边界 |
 | 当前Studio代码 | apps/web/app/studio/StudioWorkbench.tsx Blob 86b106fdb2f0d7211754776dd1ae3100485159bc；apps/web/app/studio.css Blob be9936e687b0b8673384e63293666824db5ea38e；apps/web/lib/studio-ugates.ts Blob 86f9b9709f3544b2c50cffea7bda7f13ccefb025；tests/e2e/stc03-studio-five-stages.spec.ts Blob 6c08c3ef5e4e095446f441e7f048d0df06937006 | 核实当前五阶段结构、状态派生、组件边界、CSS残留和真实API接入；测试源码不等于生产运行证据 |
 | 当前M5真实接续证据 | tasks/results/MAB/M5_PDW_Live_First_生产能力接续审查报告_20261208_V1.0.md；tasks/results/MAB/STC06_M5_PDW_能力继承与真实接续断点审计报告_20261209_V1.0.md | 当前真实对象、API、生产数据、来源载体阻断和Runtime限制；不得用Demo、历史PASS或执行方自述替代 |
