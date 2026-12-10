@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.19**
+- 内容版本：**V1.20**
 - 正式状态：`V1.18_LIVE_FIRST / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / BACKUP_RESTORE_EVIDENCE_PARTIAL / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.76
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.77
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - 本轮起始main HEAD：`af2a9576daa4fa27a481b94ac6b8afe17ee0509d`（Owner指定基线；2026-12-07）
@@ -22,6 +22,7 @@
 - V1.13增量（MAB-STC-02-EXECUTE-01，代码提交`7675c9c3`）：在§11.3.5与§11.4「当前代码事实/Demo-Live隔离缺口」后追加本批工程事实回填——HOME R4漫游主体与无缝循环、C-01交入参数全集与未绑定来源诚实入口、EXP单一manifest与`ORIGIN_UNBOUND`、append-only Trail（回退/前进/分支切换）、`ExploreSurface`对象驱动主表面、`EXP_DEMO_FIXTURE_VERSION`独立存档版本、≤767px视角dock/漫游控件与STC-01固定主导航的集成参数。仅回填施工图事实，不改变40项Mapping、批次责任、依赖或授权门；不修改生产代码/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Live能力PASS、部署验证或Owner体验签收。
 - V1.15增量（2026-12-08）：在§11.7新增G1 Principal/Account、G2 PersonalDataGrant、G3四类个人对象、WATCH进度目标结构、RLS/GRANT矩阵、API、迁移/回滚及30项负向验收；明确三项产品语义推荐方案但保留Owner签认，不解除Live HOLD。仅修改本施工图册，不修改PLAN/specs/治理文件，不改代码/数据库/权限/Storage/Runtime/部署。
 - V1.14增量（MAB-STC-03-AUTH-01 / MAB-STC-03-EXECUTE-01，2026-12-06）：Owner正式授权启动STC-03后，在§11.5.10与§11.6.12之后各追加「本批工程事实回填」——Studio旧三栏主体→单一中心舞台（`.studio__head`/`.studio__journey`/`.studio__stage-root`/`.studio__stage-foot`/`.studio__material-drawer`）与五阶段分场、adapter最小上下文升级、13类资产投影缺口如实标注；Admin四队列`state`/`sourceTables`/`entryCondition`/`actionBoundary`、任务详情／决策面板／审计时间线、理由未持久化的诚实标注、四队列概览与adapter上下文。仅回填施工图事实；不改变40项Mapping、STC批次责任、依赖或授权门；不修改数据库/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Demo/Live全旅程PASS、部署验证或Owner体验签收。
+- V1.20增量（`MAB-STC-03-ADMIN-DESIGN-AUDIT-01`，2026-12-10）：依据R4/R5最终签收HTML、R4文字规范、B3 §11.6和当前main Admin源码完成只读设计符合性专项审计，确认施工图屏幕级转译不足、当前页面骨架及治理总览首屏与签收HTML存在明确偏差；新增《Admin屏幕级施工图补充》作为§11.6.13受控增量，并登记逐屏ADM-V01—V13验收矩阵。导航方向的R4文字/HTML表达冲突按§11.6.13裁定：以PDW-06 R4与PDW-04 R5最终HTML作为屏幕几何依据，采用顶部横向八工作区导航。仅补施工图与审计证据，不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署，不新增STC编号、不改变40项Mapping和批次责任。
 - V1.19增量（`MAB-ADMIN-COMPLETE-01`／`MAB-ADMIN-LIVE-DELIVERY-01`，2026-12-10，提交 `a197e04f`→`4efea5a5`）：管理台最后四块从空态落成真实功能并上线——①`identity.project_memberships`／`governance_grants`／`access_requests`／`invites`／`access_events`（12 个 definer 函数、五表 RLS）；②`control.quality_rules`／`approved_machine_checks`／`escalation_rules`／`check_runs`／`governance_actions`（8 个函数、五表 RLS，`check_runs` 只授机器身份写）；③治理记录三索引＋治理动作账本（只追加、不改源对象状态）；④任务卡派发／观察／回执／复审决定（除「观察」外标 `RECORDED_NOT_ROUTED`）；⑤账号列表分页与筛选、用户侧「项目与平台权限」入口。**证据层：** `LOCAL_ISOLATED_DB_VERIFIED`＋`ISOLATED_PG_CHAIN_VERIFIED`（`K3_DB_TEST_PASS`，126 份迁移）＋`PRODUCTION_DB_APPLIED`（10 表/20 函数/12 策略回读）＋`LIVE_PRODUCTION_VERIFIED`（接口 ALL PASS＋无头浏览器真实渲染）。**同批线上修掉两个真实缺陷：** 管理路由把浏览器 cookie 当库内令牌（改 `signDatabaseSessionToken`）；`owner_required` 类被映射成 400（改 403/404/400 分明）。工作区状态 `hold→partial`，H-13／H-14 仍挂；未建治理真源、未代 Owner 签发、未在生产写入任何业务行；不改变 40 项 Mapping、STC 批次责任、依赖或授权门。
 - EXP核验起始main HEAD：`1cf695b02dcc62b080115e01eafa4573b19b9f8e`（代码只读核验基线；后续本轮提交仅文档变更）；PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
 
@@ -2693,6 +2694,8 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 - PDW-04正式入口：tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md；Blob SHA 841610e20373b23a7762ec84bdbd3e26e6ea4a0e；正式关闭状态CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。读取§13、§16—§21，尤其§18.2—§18.6、§20.1—§20.3、§21.1—§21.3。
 - PDW-04唯一R5原型：tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html；Blob SHA 1479f99adb2ef4eb880804d30a13a026b1b309c5。R4整合HTML是全平台屏幕基线，R5是Admin专项最终交付来源。
 - PDW-04 R6映射报告：tasks/implementation/PDW/PDW-04_R6_Admin设计工程映射与技术差距审查报告_V0.1.md；当前Blob SHA 476cb6151c5ac6b70b58ee8d200ac416737d7804。R6核验HEAD为ad5d18dd96e707c019390de99d26c67760a709ed，属于历史代码快照；其“旧九入口”结论不得替代本轮当前main代码事实。R7最终关闭回执见PDW-04正式入口§21.1—§21.3。
+- Admin设计符合性审计：`tasks/results/MAB/attachments/MAB-STC-03-ADMIN-DESIGN-CONFORMANCE-AUDIT_20261210_V1.0.md`，Blob SHA `23d3190ead3257893d1b7f6e7cb9e67863eee9b5`；结论`DESIGN_CONFORMANCE_FAIL / SCREEN_LEVEL_CONSTRUCTION_SUPPLEMENT_REQUIRED`。
+- Admin屏幕级施工图补充：`tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md`，Blob SHA `adf2b93171b418bdfec640851cbcc23637a21012`；作为本节§11.6.13受控增量，逐屏约束八工作区、导航、模块层级、状态、响应式和ADM-V01—V13验收。
 - PDW-00全局Host/状态/Context合同同§11.5.1；Admin不适用Studio/EXP/WATCH双组件设计，不创建Admin专属Agent。
 - 专业合同：本册§3.5 A-01—A-04、§12、§13.3—§13.9；MHKA-03—05、API_TOOL、PERSISTENCE_BINDING、SECURITY_ACCESS、KALC、AGENT及M5发布/Gate/身份合同。
 
@@ -2964,6 +2967,26 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 单测实测 1104 条：1102 通过／2 失败，均在 `tests/unit/mab-m5-formal-chain-wiring.test.ts`（本机隔离库固定修订数据已漂移，属既有欠账，干净 HEAD 同样失败）。
 - 仍未施工：A-05 资产影响复核准入与 `ImpactAssessment`（六路径第 3、4 条仍 HOLD）；A-02 统一 GovernanceTask／`primary_queue`／迁移事件；机审检查项与升级阈值具体口径无设计文本，须 Owner 签发后才可初始化；`source.read_quality_checks` 对本库运行角色无 schema 使用权，界面如实标不可读而非 0 条；`用户与权限治理` 工作区账号列表未分页（一次 500 行、整页约 6.7 万像素）。
 - 边界：管理台内不签发知识 G0—G5、不合并四类责任、不触碰生产库；两份迁移**只在本地隔离库应用**，生产迁移与应用须 Owner 单独授权。
+
+### 11.6.13 Admin屏幕级施工图补充与设计符合性审计
+
+**新增受控依据：**
+- 专项审计：`tasks/results/MAB/attachments/MAB-STC-03-ADMIN-DESIGN-CONFORMANCE-AUDIT_20261210_V1.0.md`（Blob `23d3190ead3257893d1b7f6e7cb9e67863eee9b5`）。结论：`DESIGN_CONFORMANCE_FAIL / SCREEN_LEVEL_CONSTRUCTION_SUPPLEMENT_REQUIRED`。
+- 屏幕级施工图补充：`tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md`（Blob `adf2b93171b418bdfec640851cbcc23637a21012`）。本文件与§11.6.1—§11.6.12共同构成Admin施工依据；只补屏幕结构和体验转译，不替代数据、API、权限和专业合同。
+
+**本轮审计事实：** 当前main已具备八工作区导航和多项真实治理功能，12月10日功能验收有效；但当前Admin页面使用固定左侧纵向导航和传统统计/面板组织，治理总览先呈现四张存量统计卡，与最终签收HTML的屏幕结构及R4 §6.1信息优先级存在明确偏差。现有§11.6.1—§11.6.12已有业务和技术合同，但屏幕级转译不足。不得将本结论解释为Admin没有真实功能，也不得将功能验收解释为屏幕符合性通过。
+
+**导航冲突裁决：** R4文字§3.2的“左侧Admin导航”与PDW-06 R4整合HTML、PDW-04 R5 Admin HTML的实际顶部横向八区导航存在表达冲突。由于§11.6.1已指定R4整合HTML为屏幕级基线、R5为Admin专项来源，屏幕几何以最终签收HTML为准：采用Admin标题区下方的顶部横向八工作区导航；R4文字规范继续控制业务语义、信息层级和交互责任。不得将左侧200px固定后台导航作为工程自由选项。
+
+**施工要求：**
+1. 先按Admin屏幕级施工图补充§1—§8核对原型和现有代码；不得重新研究PDW或重新设计Admin。
+2. 以§3.1治理总览七级信息顺序重排首屏；Owner事项、硬阻断/风险、四队列优先，存量统计降级为次级信息。
+3. 八工作区按补充文件§3.1—§3.8逐屏落实；已有真实功能KEEP/ADAPT，禁止以通用面板堆叠替代专门信息组织。
+4. 以补充文件§4—§6落实共享组件、空态/错误/未知/权限/版本状态、响应式和可访问性。
+5. 以ADM-V01—ADM-V13逐项验收；源码静态检查、单测、真实浏览器/部署证据分层记录，NOT_RUN/NOT_VERIFIED不得标PASS。
+6. 不新增STC编号、不改变STC-03范围、40项Mapping、跨面依赖、STC-06最终集成门；不因界面补图新增业务服务、API、Schema、RLS/GRANT、Storage、Runtime或部署变更。
+
+**当前状态：** `AUDIT_COMPLETE / SCREEN_LEVEL_BLUEPRINT_SUPPLEMENT_ISSUED / CODE_RECTIFICATION_PENDING / OWNER_EXPERIENCE_SIGNOFF_PENDING`。施工图补全不代表代码整改完成或Owner体验签收。
 
 ### 11.7.1 STC-04 Personal Space R4体验施工合同补充（V1.9）
 
