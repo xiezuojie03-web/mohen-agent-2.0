@@ -1041,6 +1041,12 @@
   color: var(--mo-ink-900);
 }
 
+/* 右栏偏窄：候选动作独占一行，三个按钮不折成两行。 */
+.personal__panel-card .personal__candidate-actions {
+  width: 100%;
+  justify-content: flex-start;
+}
+
 .personal__link-btn {
   appearance: none;
   border: none;
