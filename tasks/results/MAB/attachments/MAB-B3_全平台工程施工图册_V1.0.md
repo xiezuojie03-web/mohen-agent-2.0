@@ -2913,7 +2913,12 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 理由字段不被既有 `POST /api/governance/gates/decisions` 接收，页面如实声明仅本页可见、不写入真源；该缺口仍属 H-13/HOLD，未新增表/Route/RLS/权限。
 - 治理总览新增四队列概览，与 §11.6.2「主体首屏显示四类队列」对齐；四队列仍是跨工作区任务入口，不是第五种工作区、也不是第五个 `primary_queue`。
 - adapter `getContext()` 现输出当前工作区为 `scope`、选中任务为 `work` typedRef（含 revision）；`getAllowedActions` 仍为空。
-- 仍未施工：A-02 统一 GovernanceTask/`primary_queue`/迁移事件投影、A-05/A-07/A-08 的 AssetReviewDecision/CheckRun/AuditEvent、A-06 Membership/Grant/Invite、A-11 Admin Demo Fixture 与 `/api/**` 零调用分流。
+- 仍未施工：A-02 统一 GovernanceTask/`primary_queue`/迁移事件投影、A-05/A-07/A-08 的 AssetReviewDecision/CheckRun/AuditEvent、A-06 Membership/Grant/Invite。（A-11 Admin Demo Fixture 与 `/api/**` 零调用分流曾在 STC-03 第二轮实现，已于 2026-12-10 按 `MAB-LIVE-FIRST-01` **撤除**：管理台只保留真实数据路径，不再作为待施工项，也不得据此宣称管理台具备演示能力。）
+
+**本批工程事实回填（2026-12-10，`MAB-STC06-ADMIN-DEMO-RETIRE-01`＋`MAB-STC06-ADMIN-RISK-TIMELINE-01`）：**
+- `/admin` 不再接受 `?demo=1`；`AdminWorkbench` 无 `demo` 参数、无演示横幅、无 DemoSession 回读；四队列/知识/质控/治理记录/平台运行的演示投影全部移除，未接通处以一句如实说明代替。`A-11` 原 e2e 用例已改写为「演示入口不存在」的守卫（`?demo=1` 必须仍发真实 `/api/**` 请求）。
+- 「治理总览」新增两块**只读**投影并折进既有的一次聚合往返：`control.invalidation_events`（处置状态、BLOCKED 数、未知依赖、最近一次）与 `control.gate_audits` 最近 6 条（门/对象/结果/来源/签发身份/是否当前有效/时间）。不新增表/Route/域服务，不派发重审、不改处置状态，时间序内无签批入口。
+- C-04（Admin 已发布 → WATCH 精确修订 → 下架撤回 → 世界移除）原由管理台演示投影驱动，现已 NOT_RUN，须以真实运营会话＋真实已发布作品复证。
 
 
 ### 11.7.1 STC-04 Personal Space R4体验施工合同补充（V1.9）
