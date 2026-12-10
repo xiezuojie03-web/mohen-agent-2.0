@@ -1,8 +1,9 @@
 /* STC-04 个人空间（体验合同§7 / 视觉§11）：五区域结构、诚实未接入空态。Token 沿用 five-ui.css。 */
+/* R4 舞台不设内容窄栏：桌面按可用宽度铺开（上限与 Admin 一致 1560px），避免两侧大留白。 */
 .personal {
-  max-width: 1080px;
+  max-width: 1560px;
   margin: 0 auto;
-  padding: 40px 24px 64px;
+  padding: 40px clamp(20px, 2.4vw, 40px) 64px;
   font-family: var(--mo-font-ui);
   color: var(--mo-ink-900);
 }
@@ -1137,6 +1138,19 @@
 @media (max-width: 1050px) {
   .personal__overview-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 宽屏：Rail 与内容按比例加宽，右栏不再被压到 280px。 */
+@media (min-width: 1280px) {
+  .personal__shell {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .personal__overview-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.9fr);
+    gap: 22px;
   }
 }
 
