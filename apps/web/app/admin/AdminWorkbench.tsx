@@ -18,16 +18,8 @@ import {
 } from "../../lib/admin-workspaces";
 import { registerWorkfaceAdapterIfAbsent, notifyWorkfaceContextChange } from "../lib/mohen/adapter-contract";
 import type { TypedRefV1 } from "../lib/mohen/types";
-import { isDemoMode } from "../lib/mohen/demo/demo-session";
 import Link from "next/link";
 import { buildWatchHref } from "../../lib/watch-entry";
-import {
-  DEMO_ADMIN_KNOWLEDGE_ASSETS,
-  DEMO_ADMIN_READINESS,
-  DEMO_WORKBENCH_DISCLAIMER,
-  demoFetch,
-  readAdminDemoSnapshot,
-} from "../lib/mohen/demo/workface-demo-api";
 
 function parseBeats(content: string): Beat[] {
   try {
@@ -80,74 +72,13 @@ type PublishedWork = {
   revision_no?: string | number;
   published_at?: string;
 };
-// A-02（B3 §11.6.3）：统一治理任务投影（只读投影，不复制决定真源）。
-type GovernanceTask = {
-  task_id: string;
-  primary_queue: "agent" | "owner" | "independent" | "risk";
-  task_type: string;
-  source_ref: string;
-  source_revision_ref: string | null;
-  current_state: string;
-  state_version: number;
-  allowed_actions: string[];
-  created_at: string;
-  updated_at: string;
-};
-type MigrationEvent = {
-  task_id: string;
-  from_queue: string;
-  to_queue: string;
-  at: string;
-  reason: string;
-};
-// A-05/A-07/A-08（B3 §3.5/§11.6）：资产审核/质检/审计索引的只读 Demo 投影类型。
-type AssetReview = {
-  asset_id: string;
-  asset_revision: string;
-  decision: "APPROVED" | "RETURNED" | "ARCHIVED";
-  reviewed_by: string;
-  reason: string;
-  impact_summary: string;
-  archived: boolean;
-  decided_at: string;
-};
-type CheckRun = {
-  check_id: string;
-  object_ref: string;
-  revision_ref: string | null;
-  check_type: string;
-  status: "PASS" | "FAIL" | "BLOCKED";
-  evidence_ref: string | null;
-  ran_at: string;
-};
-type QualityReport = {
-  report_id: string;
-  object_ref: string;
-  revision_ref: string | null;
-  verdict: "PASS" | "FAIL" | "NEEDS_REVIEW";
-  findings: string[];
-  generated_at: string;
-};
-type AuditEvent = {
-  event_id: string;
-  actor: string;
-  action: string;
-  object_ref: string;
-  revision_ref: string | null;
-  before_state: string;
-  after_state: string;
-  reason: string;
-  at: string;
-};
 
-export default function AdminWorkbench({ summary, demo = false }: { summary: ProductionRelationSummary; demo?: boolean }) {
-  // A11（B3 §11.6.7）：DEMO 只走本地治理 Fixture；无会话时绝不回落真实网络。
+export default function AdminWorkbench({ summary }: { summary: ProductionRelationSummary }) {
+  // 管理台只走真实接口：没有演示旁路，也没有「拿不到就不发请求」的降级。
   const apiFetch = useCallback(
-    (input: RequestInfo | URL, init?: RequestInit) => demoFetch(input, init, demo),
-    [demo],
+    (input: RequestInfo | URL, init?: RequestInit) => fetch(input, init),
+    [],
   );
-  const [demoActive, setDemoActive] = useState(false);
-  useEffect(() => { setDemoActive(demo && isDemoMode()); }, [demo]);
   const adminWorkspaceRef = useRef(0);
   const adminTaskRef = useRef<{ workId: string; revisionId: string } | null>(null);
   // C-06 适配器V2：Admin 只向唯一墨痕宿主提供最小情境与返回锚点；
@@ -161,7 +92,7 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
         const typedObjectRefs: TypedRefV1[] = [];
         if (adminTaskRef.current) {
           typedObjectRefs.push({
-            dataMode: demo ? "DEMO" : "LIVE",
+            dataMode: "LIVE",
             type: "work",
             id: adminTaskRef.current.workId,
             revision: adminTaskRef.current.revisionId,
@@ -235,35 +166,8 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
   // 总览读取状态：「读取中」「读到了」「读不到」三态分开，不用「—」含糊过去。
   const [overviewStatus, setOverviewStatus] = useState<"idle" | "loading" | "ok" | "failed">("idle");
 
-  // A-02：统一治理任务投影 + 迁移事件（Demo 走 Fixture；Live 服务未授权，保持诚实 HOLD）。
-  const [govTasks, setGovTasks] = useState<GovernanceTask[]>([]);
-  const [govMigrations, setGovMigrations] = useState<MigrationEvent[]>([]);
-  // A-05/A-07/A-08：资产审核、质检与审计索引只读投影（Demo 走 Fixture）。
-  const [assetReviews, setAssetReviews] = useState<AssetReview[]>([]);
-  const [checkRuns, setCheckRuns] = useState<CheckRun[]>([]);
-  const [qualityReports, setQualityReports] = useState<QualityReport[]>([]);
-  const [auditEvents, setAuditEvents] = useState<AuditEvent[]>([]);
-
   // 操作反馈
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
-
-  // A11 刷新恢复：四队列/任务/用户/发布快照只从 DemoSession 回读，不调用真实治理 API。
-  useEffect(() => {
-    if (!demoActive) return;
-    const snapshot = readAdminDemoSnapshot();
-    if (!snapshot) return;
-    setSubmitted(snapshot.submitted);
-    setDecided(snapshot.decided);
-    setPending(snapshot.pending);
-    setUsers(snapshot.users);
-    setPublished(snapshot.published);
-    setGovTasks(snapshot.governanceTasks ?? []);
-    setGovMigrations(snapshot.migrationEvents ?? []);
-    setAssetReviews(snapshot.assetReviews ?? []);
-    setCheckRuns(snapshot.checkRuns ?? []);
-    setQualityReports(snapshot.qualityReports ?? []);
-    setAuditEvents(snapshot.auditEvents ?? []);
-  }, [demoActive]);
 
   // A-02（B3 §11.6.3）：选中治理任务后展示对象身份、精确 Revision、权限依据与可执行动作。
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
@@ -453,9 +357,8 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
     if (isReviewer) void refreshPending();
   }, [isReviewer, refreshPending]);
 
-  // C-04：Demo 身份不是真实运营账号，但演示发布投影必须可查看（只读本地夹具）；
-  // Live 仍然严格要求 operator 角色。
-  const canViewPublished = isOperator || demoActive;
+  // 已发布列表只对运营身份开放；没有演示身份这一说。
+  const canViewPublished = isOperator;
 
   useEffect(() => {
     if (active === 2 && canViewPublished) void refreshPublished();
@@ -557,8 +460,7 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
     }
     await refreshSubmitted();
     await refreshDecided();
-    // C-04：发布后立即重读已发布列表（Demo 走 demoFetch 的发布投影），
-    // 保证「进入观看」链接与发布结果是同一次真实状态转换，而不是停留在旧快照。
+    // 发布后立即重读已发布列表，保证「进入观看」链接与发布结果是同一次真实状态转换。
     if (canViewPublished) await refreshPublished();
   }
 
@@ -666,12 +568,6 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
 
   return (
     <div className="admin">
-      {demo && (
-        <p className="admin__demo-banner" role="status">
-          {DEMO_WORKBENCH_DISCLAIMER}
-          {!demoActive ? " 演示会话尚未就绪，请从 /demo 进入演示。" : " 四队列与治理动作均为模拟投影。"}
-        </p>
-      )}
       <div className="admin__body">
         <aside className="admin__sidebar">
           <div className="admin__sidebar-brand">运营管理 · 墨痕</div>
@@ -894,33 +790,13 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                 队列是跨工作区任务入口，不是第五种工作区；每条任务只有一个 primary_queue，聚合为只读投影并引用原始表主键与版本，不复制决定真源。
                 <span className="admin__read-at">读取时间：{queueReadAt ?? "—"}</span>
               </p>
-              {/* A-02：统一治理任务投影（Demo 走 Fixture；Live 未接入时如实声明） */}
+              {/* A-02：统一治理任务投影服务尚不存在，如实声明，不拿静态卡片或演示夹具冒充。 */}
               <div className="admin__panel">
                 <h2>统一治理任务投影</h2>
-                {govTasks.length === 0 ? (
-                  <div className="admin__empty">
-                    {demoActive ? "治理任务投影尚未加载。" : "统一 GovernanceTask 投影服务尚未接入（H-13/HOLD），未以静态卡片冒充 Live。"}
-                  </div>
-                ) : (
-                  <ul className="admin__gov-tasks">
-                    {govTasks.map((t) => (
-                      <li className="admin__gov-task" key={t.task_id}>
-                        <span className={`admin__badge admin__queue-state admin__queue-state--${t.primary_queue}`}>{t.primary_queue}</span>
-                        <strong>{t.task_type}</strong>
-                        <span className="admin__asset-meta">{t.source_ref} · {t.source_revision_ref ?? "无修订"}</span>
-                        <span className="admin__asset-meta">状态 {t.current_state} · 版本 {t.state_version}</span>
-                        <span className="admin__asset-meta">可执行：{t.allowed_actions.join(" / ")}</span>
-                        {govMigrations.filter((m) => m.task_id === t.task_id).length > 0 && (
-                          <ol className="admin__migration-list">
-                            {govMigrations.filter((m) => m.task_id === t.task_id).map((m, i) => (
-                              <li key={i}>{m.at}：{m.from_queue} → {m.to_queue}（{m.reason}）</li>
-                            ))}
-                          </ol>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <div className="admin__empty">
+                  统一 GovernanceTask 投影服务尚未接入（H-13/HOLD），未以静态卡片冒充 Live。
+                  现行可用入口是下方四个队列，其中只有「独立审核/专业Gate等待队列」已接通真实数据。
+                </div>
                 <p className="admin__asset-meta">
                   统一投影为只读视图，引用原始表主键与版本；队列迁移必须有事件，源对象状态与原始审计不被投影覆盖。
                 </p>
@@ -1278,43 +1154,15 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
             <div className="admin__panel">
               <h2>知识资产 {legacyChip(["知识资产"])}</h2>
               <p className="admin__hint">私有研究资产与正式G5发布分面分别展示，不能互相替代；运营权限不自动赋予跨用户资料读取权。</p>
-              {demo ? (
-                <div className="admin__demo-fixture">
-                  <p className="admin__asset-meta">演示资产投影（零 /api/**，不写真实资产）：</p>
-                  <ul>
-                    {DEMO_ADMIN_KNOWLEDGE_ASSETS.map((asset) => (
-                      <li key={asset.id}>{asset.label} · {asset.revision} · {asset.source}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : isOperator && (
+              {isOperator && (
                 <>
                   <KnowledgeChainAssets />
                   <KnowledgeAssetInspector />
                 </>
               )}
-              {demo && (
-                <div className="admin__sub-panel">
-                  <h3>资产审核决定与影响评估（A-05 · 演示投影）</h3>
-                  {assetReviews.length === 0 ? (
-                    <div className="admin__empty">暂无资产审核决定（演示投影为空）。</div>
-                  ) : (
-                    <div className="admin__assets">
-                      {assetReviews.map((r) => (
-                        <div className="admin__asset" key={r.asset_id}>
-                          <div className="admin__asset-head">
-                            <span className="admin__asset-title">{r.asset_id}</span>
-                            <span className="admin__badge">{r.decision}{r.archived ? " · 已归档" : ""}</span>
-                          </div>
-                          <div className="admin__asset-meta">{r.asset_revision} · 由 {r.reviewed_by} 决定 · {r.decided_at}</div>
-                          <p className="admin__asset-text">理由：{r.reason}</p>
-                          <p className="admin__asset-text">影响：{r.impact_summary}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
+              <p className="admin__asset-meta">
+                资产审核决定（AssetReviewDecision）、存档（Archive）与影响评估（ImpactAssessment）三个决定对象仍无领域服务（A-05/H-01），此处不生成、不模拟。
+              </p>
               <h3>合格公开知识投影（只读）</h3>
               {summary.available ? (
                 <div className="admin__assets">
@@ -1435,39 +1283,6 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
                 GovernanceTask、CheckRun/QualityReport、ImpactAssessment 与跨域审计索引尚未接入（H-13 未关闭）。
                 六门签发记录已在「治理记录」直读真源，不属此项缺口。在 H-13 关闭前不创建治理真源、不新增表/Route/RLS/权限；原始证据缺失时显示待补证而非 PASS。
               </div>
-              {demo && (
-                <div className="admin__sub-panel">
-                  <h3>CheckRun / QualityReport（A-07 · 演示投影）</h3>
-                  {checkRuns.length === 0 ? (
-                    <div className="admin__empty">暂无机器检查运行（演示投影为空）。</div>
-                  ) : (
-                    <div className="admin__assets">
-                      {checkRuns.map((c) => (
-                        <div className="admin__asset" key={c.check_id}>
-                          <div className="admin__asset-head">
-                            <span className="admin__asset-title">{c.check_type}</span>
-                            <span className="admin__badge">{c.status}</span>
-                          </div>
-                          <div className="admin__asset-meta">{c.object_ref}{c.revision_ref ? ` @ ${c.revision_ref}` : ""} · {c.ran_at}</div>
-                          <p className="admin__asset-text">证据：{c.evidence_ref ?? "待补证（非 PASS）"}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  {qualityReports.map((q) => (
-                    <div className="admin__asset" key={q.report_id} style={{ marginTop: 8 }}>
-                      <div className="admin__asset-head">
-                        <span className="admin__asset-title">质量报告 · {q.object_ref}</span>
-                        <span className="admin__badge">{q.verdict}</span>
-                      </div>
-                      <div className="admin__asset-meta">{q.revision_ref ?? "（无修订）"} · {q.generated_at}</div>
-                      <ul className="admin__asset-text" style={{ paddingLeft: 18 }}>
-                        {q.findings.map((f, i) => <li key={i}>{f}</li>)}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
           )}
 
@@ -1487,24 +1302,6 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
               ) : (
                 <div className="admin__empty">需要运营权限才能查看签核记录。</div>
               )}
-              {demo && (
-                <div className="admin__sub-panel">
-                  <h3>跨域审计事件索引（A-08 · 演示投影，append-only）</h3>
-                  {auditEvents.length === 0 ? (
-                    <div className="admin__empty">暂无审计事件（演示投影为空）。</div>
-                  ) : (
-                    <ol className="admin__audit-list">
-                      {auditEvents.map((e) => (
-                        <li key={e.event_id}>
-                          <span>{e.at} · {e.actor} · {e.action}</span>
-                          {e.object_ref}{e.revision_ref ? ` @ ${e.revision_ref}` : ""}：{e.before_state} → {e.after_state}
-                          <div className="admin__asset-meta">原因：{e.reason}</div>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                </div>
-              )}
             </div>
           )}
 
@@ -1517,15 +1314,7 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
               </div>
               <div className="admin__panel">
                 <h2>系统设置 {legacyChip(["系统设置"])}</h2>
-                {demo ? (
-                  <div className="admin__demo-fixture">
-                    <ul>
-                      {DEMO_ADMIN_READINESS.map((item) => (
-                        <li key={item.service}>{item.service} · {item.state}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : <ExecutionReadiness enabled={isOperator} />}
+                <ExecutionReadiness enabled={isOperator} />
               </div>
             </>
           )}

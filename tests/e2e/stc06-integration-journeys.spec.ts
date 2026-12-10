@@ -151,7 +151,10 @@ test("D3 C-03：EXP 对象 → WATCH 作品 → 沿线索返回 EXP 原对象", 
   await expect(back).toHaveAttribute("href", /^\/watch\?work=demo(%3A|:)work/);
 });
 
-test("D4 C-04：Admin 已发布结果 → WATCH 精确修订；下架撤回后世界移除并拒绝直达", async ({ page }) => {
+// NOT_RUN（2026-12-10，MAB-LIVE-FIRST-01）：本用例原先由 Admin `?demo=1` 演示投影驱动 C-04 链，
+// 该演示入口已按 Live-first 撤除，管理台只剩真实数据一条路。C-04 须在真实运营会话 + 真实已发布作品上复证，
+// 本地无该环境，故标记 fixme；不得据此宣称 C-04 通过。
+test.fixme("D4 C-04：Admin 已发布结果 → WATCH 精确修订；下架撤回后世界移除并拒绝直达", async ({ page }) => {
   await enterDemo(page);
   await page.goto("/admin?demo=1");
   await page.getByRole("button", { name: /作品治理/ }).click();

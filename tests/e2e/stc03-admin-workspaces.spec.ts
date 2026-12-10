@@ -14,7 +14,10 @@ test("A-01 Admin shows eight workspaces with honest HOLD badges and migration no
   await expect(page.locator(".admin__nav")).toContainText("质控与治理规则");
   await expect(page.locator(".admin__nav")).toContainText("治理记录");
   await expect(page.locator(".admin__nav")).toContainText("平台运行");
-  await expect(page.locator(".admin__nav-hold")).toHaveCount(2);
+  // 签核记录已直读签发真源（control.gate_audits），八个工作区中只剩「质控与治理规则」为 HOLD。
+  await expect(page.locator(".admin__nav-hold")).toHaveCount(1);
+  await expect(page.locator(".admin__nav-item").filter({ hasText: "质控与治理规则" }).locator(".admin__nav-hold")).toBeVisible();
+  await expect(page.locator(".admin__nav-item").filter({ hasText: "治理记录" }).locator(".admin__nav-hold")).toHaveCount(0);
   await expect(page.locator(".admin__migration-note")).toContainText("八工作区重组");
 });
 
@@ -45,7 +48,7 @@ test("A-01 work-to-govern shows four queues, only independent review live", asyn
   for (const label of ["Agent自动处理队列", "Owner待决策队列", "独立审核/专业Gate等待队列", "异常与风险处理队列"]) {
     await expect(page.locator(".admin__panel h2", { hasText: label })).toBeVisible();
   }
-  await expect(page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" })).toContainText("请用审核者账号登录。");
+  await expect(page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "独立审核/专业Gate等待队列" }) })).toContainText("请用审核者账号登录。");
   await expect(page.getByText(/到门即停：本批次不新增表、Route、RLS 或权限（H-13\/HOLD）。/)).toHaveCount(3);
 });
 
@@ -57,7 +60,9 @@ test("A-02 quality control and records stay honest HOLD until H-13 closes", asyn
   await expect(page.getByText(/在 H-13 关闭前不创建治理真源/)).toBeVisible();
   await page.getByRole("button", { name: /治理记录/ }).click();
   await expect(page.locator("h1")).toHaveText("治理记录");
-  await expect(page.getByText(/统一审计索引尚未接入（H-13\/HOLD）/)).toBeVisible();
+  // 六门签发记录已接通；跨域统一审计索引仍属 H-13，须如实标注不可冒充已接通。
+  await expect(page.getByText(/已接通：六门签发记录/)).toBeVisible();
+  await expect(page.getByText(/仍属 H-13\/未接通：跨域统一审计索引/)).toBeVisible();
 });
 
 test("A-04 user workspace keeps account lifecycle HOLD until H-14 closes", async ({ page }) => {
@@ -89,19 +94,19 @@ test("A-02 four queues expose real source tables, entry condition and honest sta
   await expect(page.locator(".admin__panel")).toHaveCount(5);
   await expect(page.locator(".admin__queue-state")).toHaveCount(4);
 
-  const agent = page.locator(".admin__panel").filter({ hasText: "Agent自动处理队列" });
+  const agent = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "Agent自动处理队列" }) });
   await expect(agent).toContainText("control.production_runs");
   await expect(agent).toContainText("未接入HOLD");
   await expect(agent).toContainText("进入条件");
   await expect(agent).toContainText("动作边界");
 
-  const gate = page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" });
+  const gate = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "独立审核/专业Gate等待队列" }) });
   await expect(gate).toContainText("control.gate_candidates");
   await expect(gate).toContainText("部分接通");
 
-  const owner = page.locator(".admin__panel").filter({ hasText: "Owner待决策队列" });
+  const owner = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "Owner待决策队列" }) });
   await expect(owner).toContainText("control.owner_reviews");
-  const risk = page.locator(".admin__panel").filter({ hasText: "异常与风险处理队列" });
+  const risk = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "异常与风险处理队列" }) });
   await expect(risk).toContainText("control.invalidation_events");
 });
 
@@ -124,7 +129,7 @@ test("A-02 selected governance task shows precise revision, decision panel and a
   await page.goto("/admin");
   await page.getByRole("button", { name: /待治理工作/ }).click();
 
-  const gate = page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" });
+  const gate = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "独立审核/专业Gate等待队列" }) });
   await expect(gate).toContainText("水巷之间");
   await gate.getByRole("button", { name: "查看任务详情" }).click();
 
@@ -142,52 +147,28 @@ test("A-02 selected governance task shows precise revision, decision panel and a
   await expect(gate.getByRole("button", { name: "收起详情" })).toBeVisible();
 });
 
-test("A-11 Admin demo fixture drives independent queue with zero /api/** and restores after refresh", async ({ page }) => {
-  const sessionKey = "mohen:demo-session:v1";
-  await page.addInitScript((key) => {
-    // reload() 也会执行 init script；只在首次进入时种入会话，否则会抹掉待验证的持久化状态。
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, JSON.stringify({
-      schemaVersion: 1,
-      actor: "demo:reviewer",
-      fixtureVersion: 1,
-      startedAt: new Date().toISOString(),
-      mohenTask: null,
-      handoffTrail: [],
-      surfaceResets: {},
-      expState: null,
-      studioState: null,
-      adminState: null,
-    }));
-  }, sessionKey);
-
+test("A-11 Admin has no demo entry: ?demo=1 renders the live surface only", async ({ page }) => {
+  // MAB-LIVE-FIRST-01（2026-12-10）：管理台只有真实数据一条路，`?demo=1` 演示入口已撤除。
   const apiCalls: string[] = [];
   page.on("request", (request) => {
     if (new URL(request.url()).pathname.startsWith("/api/")) apiCalls.push(request.url());
   });
   await page.goto("/admin?demo=1");
-  await expect(page.locator(".admin__demo-banner")).toContainText("四队列与治理动作均为模拟投影");
+  await expect(page.locator(".admin__demo-banner")).toHaveCount(0);
+  await expect(page.locator(".admin__nav-item")).toHaveCount(8);
 
   await page.getByRole("button", { name: /待治理工作/ }).click();
-  const gate = page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" });
-  await expect(gate).toContainText("演示作品 · 金泽桥寺");
-  await gate.getByRole("button", { name: "查看任务详情" }).first().click();
-  await expect(gate.locator(".admin__task-detail")).toContainText("work demo:work/jinze-bridges");
-  await gate.getByRole("button", { name: "签核通过" }).first().click();
-  await expect(gate.locator(".admin__asset")).toHaveCount(1);
-
-  await page.reload();
-  await page.getByRole("button", { name: /待治理工作/ }).click();
-  const restored = page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" });
-  await expect(restored).toContainText("演示作品 · 寺与水道");
-  expect(await page.evaluate((key) => sessionStorage.getItem(key), sessionKey)).toBeTruthy();
-  expect(apiCalls).toEqual([]);
+  const gate = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "独立审核/专业Gate等待队列" }) });
+  await expect(gate).toContainText("请用审核者账号登录。");
+  await expect(gate).not.toContainText("演示作品 · 金泽桥寺");
+  // 演示夹具曾以「零 /api/** 请求」为特征；撤除后真实读取路径必须仍然生效。
+  expect(apiCalls.length).toBeGreaterThan(0);
 });
 
 test("A-11 Live independent queue stays empty and never injects demo tasks", async ({ page }) => {
   await page.goto("/admin");
   await page.getByRole("button", { name: /待治理工作/ }).click();
-  const gate = page.locator(".admin__panel").filter({ hasText: "独立审核/专业Gate等待队列" });
+  const gate = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "独立审核/专业Gate等待队列" }) });
   await expect(gate).toContainText("请用审核者账号登录。");
   await expect(gate).not.toContainText("演示作品 · 金泽桥寺");
 });
