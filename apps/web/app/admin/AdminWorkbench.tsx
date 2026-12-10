@@ -657,7 +657,7 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
           </li>
         </ol>
         <p className="admin__asset-meta">
-          只显示真实提交时间与当前状态；统一 AuditEvent 索引尚未接入（H-13/HOLD），不伪造历史决策记录。
+          只显示真实提交时间与当前状态；跨域 AuditEvent 索引尚未接入（H-13/HOLD），不伪造历史决策记录。六门签发记录本身已在「治理记录」直读真源可查。
         </p>
       </div>
     </div>
@@ -1431,8 +1431,8 @@ export default function AdminWorkbench({ summary, demo = false }: { summary: Pro
             <div className="admin__panel">
               <h2>质控与治理规则（A-02 · H-13/HOLD）</h2>
               <div className="admin__empty">
-                GovernanceTask、CheckRun/QualityReport、ImpactAssessment 与审计索引尚未接入（H-13 未关闭）。
-                在 H-13 关闭前不创建治理真源、不新增表/Route/RLS/权限；原始证据缺失时显示待补证而非 PASS。
+                GovernanceTask、CheckRun/QualityReport、ImpactAssessment 与跨域审计索引尚未接入（H-13 未关闭）。
+                六门签发记录已在「治理记录」直读真源，不属此项缺口。在 H-13 关闭前不创建治理真源、不新增表/Route/RLS/权限；原始证据缺失时显示待补证而非 PASS。
               </div>
               {demo && (
                 <div className="admin__sub-panel">

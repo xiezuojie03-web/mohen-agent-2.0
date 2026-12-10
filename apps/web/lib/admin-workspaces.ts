@@ -99,7 +99,7 @@ export const GOVERNANCE_QUEUES: GovernanceQueue[] = [
     ],
     entryCondition: "需要独立 Reviewer 或专业 Gate 主体签核。",
     actionBoundary: "Reviewer/Gate 按各自权限签发；Operator/Owner/Agent 不得代签。",
-    note: "独立审核者签核队列已接入；专业 Gate 独立签发闭环仍未接入（H-01/HOLD），不代签。",
+    note: "独立审核者签核队列已接入；G0—G5 独立签发在生产已真实运行（109 条独立签发，其中机器评审身份 101 条），可在「治理记录」逐条查看。签发动作仍只由独立签发服务执行，管理界面不代签。",
   },
   {
     key: "risk",
@@ -140,7 +140,7 @@ export const GOVERNANCE_PATHS: GovernancePath[] = [
     no: 3,
     title: "Asset/AssetRevision治理 → 来源/权利/依赖预检 → 资产审核 → 专业Gate独立核资格",
     status: "hold",
-    note: "独立专业Gate签发闭环未接入（H-01/HOLD）；此处不做资产代签。",
+    note: "Asset/AssetRevision 治理与资产审核前端流程未接入（H-01 资产侧）；G0—G5 专业 Gate 本体已在生产真实签发，但目前没有资产级对象进入该链。此处不做代签。",
   },
   {
     no: 4,
@@ -157,8 +157,8 @@ export const GOVERNANCE_PATHS: GovernancePath[] = [
   {
     no: 6,
     title: "从对象/任务/审计进入 → 检索精确版本和事件 → 展示执行主体、授权依据、决定、前后状态及后续任务",
-    status: "hold",
-    note: "统一审计索引未接入（H-13）；分域审计保留在原业务真源。",
+    status: "partial",
+    note: "六门签发记录已接通（「治理记录」直读 control.gate_audits，含机器签发与历史无身份行）；跨域质检报告与迁移事件索引仍属 H-13，仍以各域业务真源为准。",
   },
 ];
 
@@ -171,8 +171,8 @@ export const DECISION_IDENTITIES: DecisionIdentity[] = [
   { role: "Creator", note: "创作并提交精确WorkRevision；不能自审自签。" },
   { role: "Reviewer", note: "独立审核者签核「知识引用+媒体权利」；与运营分权，不能互相代签。" },
   { role: "Operator", note: "前置满足后执行发布/下架；不能代签资格。" },
-  { role: "Owner", note: "终签独立记录；当前独立终签服务未接入（HOLD），不等于Reviewer/Gate通过。" },
-  { role: "专业Gate", note: "G0—G5独立资格签发；当前独立签发闭环未接入（H-01/HOLD）。" },
+  { role: "Owner", note: "终签独立记录；Owner 身份签发已存在于签发真源（可在「治理记录」按身份查），专用 Owner 终签服务未单独接入，不等于 Reviewer/Gate 通过。" },
+  { role: "专业Gate", note: "G0—G5 独立资格签发已在生产真实运行（109 条独立签发，机器评审身份 101 条、Owner 身份 7 条），只由独立签发服务签发，管理界面不代签。" },
   { role: "Agent", note: "只提供建议与预检，不签发任何决策。" },
 ];
 
