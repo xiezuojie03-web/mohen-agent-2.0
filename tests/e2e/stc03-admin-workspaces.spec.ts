@@ -119,14 +119,18 @@ test("A-02 governance queues project who waits, what blocks and the next step", 
           {
             key: "independent", total: 35, overdue: 1, lastAt: "2026-12-09 14:12:21",
             byResponsible: [{ who: "独立审核者 / 专业 Gate", n: 1, overdue: 1 }],
-            tasks: [task({ task_id: "CAND-aaaaaaaa", title: "来源版本 G0 候选", overdue: true, stale_hours: 130 })],
+            tasks: [task({
+              task_id: "CAND-aaaaaaaa", title: "来源版本 G0 候选", overdue: true, stale_hours: 130,
+              object_label: "来源版本",
+            })],
           },
           {
             key: "risk", total: 22, overdue: 0, lastAt: "2026-11-12 14:02:40",
             byResponsible: [{ who: "Owner + 墨痕协作", n: 1, overdue: 0 }],
             tasks: [task({
               task_id: "INV-bbbbbbbb", queue: "risk", title: "来源撤权导致资格失效",
-              object_type: "invalidation_event", object_id: "bbbbbbbb-2222", object_revision: null, status: "BLOCKED",
+              object_type: "invalidation_event", object_label: "失效事件",
+              object_id: "bbbbbbbb-2222", object_revision: null, status: "BLOCKED",
               who: "Owner + 墨痕协作", wait: "失效事件未处置（BLOCKED），受影响消费保持阻断",
               next: "核对受影响对象；修复后按原业务服务重验",
             })],
@@ -162,9 +166,17 @@ test("A-02 governance queues project who waits, what blocks and the next step", 
   await expect(independent).toContainText("等待独立主体签发");
   await expect(independent).toContainText("超承诺时限");
 
+  // §6.5 任务身份信息：对象类型在卡片上只出现一次，标题带了就不再重复补标签。
+  const candCard = independent.locator(".admin__asset").filter({ hasText: "CAND-aaaaaaaa" });
+  await expect(candCard.locator(".admin__asset-meta")).not.toContainText("来源版本");
+  await expect(candCard.locator(".admin__asset-meta")).toContainText("00000000");
+
   const riskPanel = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "异常与风险处理队列" }) });
   await expect(riskPanel).toContainText("INV-bbbbbbbb");
   await expect(riskPanel).toContainText("失效事件未处置");
+  // 标题未含类型名时，标签行照常给出类型，不因上面的规则丢掉信息。
+  const invCard = riskPanel.locator(".admin__asset").filter({ hasText: "INV-bbbbbbbb" });
+  await expect(invCard.locator(".admin__asset-meta")).toContainText("失效事件");
 
   // 只读投影：队列面板内不得出现派发或决定入口。
   await expect(page.locator(".admin__panel").getByRole("button", { name: /派发|决定|批准/ })).toHaveCount(0);

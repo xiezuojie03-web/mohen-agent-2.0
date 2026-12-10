@@ -933,7 +933,9 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                                 </span>
                               </div>
                               <div className="admin__asset-meta">
-                                {t.object_label} · <span className="admin__mono">{t.object_id.slice(0, 8)}</span>
+                                {/* 体验合同 §6.5：类型只出现一次。标题已带类型名时，这里不再重复。 */}
+                                {t.title.includes(t.object_label) ? "" : `${t.object_label} · `}
+                                <span className="admin__mono">{t.object_id.slice(0, 8)}</span>
                                 {t.object_revision ? ` · 修订 ${t.object_revision.slice(0, 12)}` : ""} · 状态 {t.status}
                               </div>
                               <dl className="admin__queue-meta">

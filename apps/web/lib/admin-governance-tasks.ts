@@ -69,6 +69,40 @@ export interface GovernanceTaskProjection {
 
 const TOP_PER_QUEUE = 8;
 
+/** 治理队列里会出现、但不属于知识类型的对象名。知识类型一律走 knowledgeKind。 */
+const GOVERNANCE_OBJECT_LABEL: Record<string, string> = {
+  production_run: "生产运行",
+  delegation: "Agent 委托",
+  research_task: "研究任务",
+  invalidation_event: "失效事件",
+  gate_candidate: "门候选",
+  work_revision: "作品修订",
+  director_plan: "编导方案",
+};
+
+/** 对象类型的中文名；未登记的类型如实退回原键名，不猜。 */
+export function objectLabel(type: string): string {
+  return knowledgeKind(type)?.label ?? GOVERNANCE_OBJECT_LABEL[type] ?? type;
+}
+
+const TITLE_MAX = 46;
+
+/**
+ * 待办标题。标题讲对象本身，类型由卡片标签行单独给出（体验合同 §6.5）。
+ * 这里只把原始类型键（如 source_version）换成中文名，避免运营界面出现英文键；
+ * 不删改业务内容里的中文词——「金泽来源考」这类标题必须原样保留。
+ */
+export function composeTaskTitle(rawTitle: string | null, objectType: string): string {
+  const label = objectLabel(objectType);
+  let title = (rawTitle ?? "").trim();
+  if (label !== objectType && objectType.length > 0) {
+    title = title.split(objectType).join(label);
+  }
+  title = title.replace(/\s+/g, " ").trim();
+  if (title.length === 0) return "未命名对象";
+  return title.length > TITLE_MAX ? `${title.slice(0, TITLE_MAX)}…` : title;
+}
+
 function hoursSince(value: string | null, now: number): number | null {
   if (!value) return null;
   const t = Date.parse(value.replace(" ", "T").replace(/([+-]\d{2})$/, "$1:00"));
@@ -152,14 +186,11 @@ function toTask(raw: RawTask, now: number): GovernanceTask {
   const r = responsibility(raw.queue, raw.status);
   const stale = hoursSince(raw.updated_at ?? raw.created_at, now);
   const sla = SLA_HOURS[raw.queue];
-  const label = knowledgeKind(raw.object_type)?.label ?? raw.object_type;
-  // 标题里若带原始类型键（如 source_version），换成中文名，避免「source_version 来源版本」重复。
-  const rawTitle = (raw.title ?? "").trim();
-  const title = label === raw.object_type ? rawTitle : rawTitle.split(raw.object_type).join(label);
+  const label = objectLabel(raw.object_type);
   return {
     task_id: `${raw.prefix}-${raw.object_id.slice(0, 8)}`,
     queue: raw.queue,
-    title: title.length > 0 ? (title.length > 46 ? `${title.slice(0, 46)}…` : title) : "未命名对象",
+    title: composeTaskTitle(raw.title, raw.object_type),
     object_type: raw.object_type,
     object_label: label,
     object_id: raw.object_id,
@@ -198,13 +229,13 @@ export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection
               d.created_at::text, d.created_at::text
          from studio.delegations d
        union all
-       select 'independent', 'CAND', c.gate_code || ' 候选 · ' || c.object_type,
+       select 'independent', 'CAND', c.gate_code || ' 候选',
               c.object_type, c.object_id::text, c.artifact_revision, c.candidate_status::text,
               c.submitted_at::text, c.submitted_at::text
          from control.gate_candidates c
         where c.candidate_status in ('SUBMITTED','HOLD')
        union all
-       select 'owner', 'OREV', coalesce(nullif(o.object_type,''), '对象') || ' 待 Owner 责任确认',
+       select 'owner', 'OREV', '待 Owner 责任确认',
               o.object_type, o.object_id::text, null, o.decision::text,
               o.reviewed_at::text, o.reviewed_at::text
          from control.owner_reviews o where o.decision is null
