@@ -532,3 +532,15 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | §6.2、§6.4、§6.7、§6.7.1、§6.8 | 队列定义、身份分离、五类对照与归属、观察语义 |
 | `apps/web/lib/admin-re-review-specs.ts` | 全文（纯数据模块） | 五类＋类别未判定的工作面对照、允许决定、不得、判定规则 |
 | `apps/web/lib/admin-governance-tasks.ts` | `projectReReviewTasks`、`RE_REVIEW_RESPONSIBILITY` | 复审任务投影与责任措辞 |
+
+## 35. 2026-12-10｜Owner 全面授权「完整功能，按设计来」（MAB-ADMIN-COMPLETE-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-ADMIN-COMPLETE-01 | Owner 于 2026-12-10 指令：「全部授权，我要完整功能，按设计来就好，只有没有设计的时候再找我确认。」据此：①管理台**完整功能**（八工作区读取面、四类队列、六条治理路径、写动作）按现行设计**直接施工**，执行方不再逐项就「是否开工」请示；②**顺序由执行方定**，已定：五类复审接队列（已完成）→ 负责人周视角（本轮完成）→ 八工作区逐区补齐（先补最薄的平台运行、再补 partial 的用户与权限治理与治理记录）→ 写动作；③**只有设计缺失时才向 Owner 确认**，设计已有而只是工程量大的，执行方自行推进。**不因本授权而解除的硬边界（属产品设计约束，不是审批门）：** 运营不得在 Admin 内签发知识 G0—G5（§6.7）；不得合并运营审核／发布责任确认／资产审核／专业 Gate 资格（§6.4）；不得用演示数据冒充真实（`MAB-LIVE-FIRST-01`）；不得宣称未验证的 PASS 或 Owner 签收；写动作只写真实业务表并在审计中留痕。 | Owner 2026-12-10 指令原文；`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §6.2—§6.9；`MHKA-02` §15.4；`progress.md` 同日两条回执；提交 `392ce237`、`c31291b4` | 后续全部管理台施工的授权依据；写动作、H-13／H-14 领域服务、平台运行与用户权限工作区补建的开工依据 |
+| MAB-ADMIN-GOV-WEEKLY-01 | §6.9 负责人周视角落成真实功能：按责任方分组（Agent／独立审核·专业 Gate／Owner／异常与风险）回放 8 周，给新进、关闭、周末积压、平均停留；只用真实时间字段（`production_runs.started_at/finished_at`、`gate_candidates.submitted_at`＋对应 `gate_audits` 签发时间、`research_tasks.created_at/updated_at`、`invalidation_events.created_at`），**不新增事件表、不估算缺失时间**；`invalidation_events` 无处置时间字段，关闭与停留如实标「不可算」，不用 0 冒充；Owner 组关闭时间只能用 `updated_at` 近似，界面明标为近似。数字只用于发现问题，不生成个人排行／绩效评分（§6.9）。生产实测（`mohen-agent-2-0-hcv65s1l4-napoles1`）：Agent 近 8 周新进 139／关闭 84／积压 68／平均停留 156 小时；独立审核 144／99／45；Owner 63／49／14；异常与风险 20／0／22（22 件失效事件全部未处置）。 | `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §6.9；`apps/web/lib/admin-weekly-view.ts`；`progress.md` 同日回执；提交 `c31291b4` | 后续「积压趋势治理」「补记处置时间」以及写动作授权后的效果验证 |
+
+| 来源 | 读取范围 | 用途 |
+|---|---|---|
+| `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | §6.9＋§6.2—§6.8 | 周视角口径与不得项、队列与身份约束 |
+| `apps/web/lib/admin-weekly-view.ts` | `buildWeeks`（纯函数）、`listWeeklyGovernanceView` | 周回放算法与每组口径/不可算说明 |
