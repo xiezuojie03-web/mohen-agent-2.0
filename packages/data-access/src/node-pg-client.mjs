@@ -65,11 +65,12 @@ export function getNodePgPool() {
     max: Number.isFinite(maxClients) && maxClients > 0 ? maxClients : 2,
     idleTimeoutMillis: local ? 30_000 : 5_000,
     allowExitOnIdle: !local,
-    // 池化器会主动关闭空闲连接；keepAlive 让本地 socket 及时感知，
-    // connectionTimeoutMillis 让「拿不到连接」快速失败成可诊断错误而不是无限等待。
+    // 池化器会主动关闭空闲连接；keepAlive 让本地 socket 及时感知。
+    // 连接上限只有 2 条时排队是常态，超时必须给足（5 秒会把正常排队误判成失败），
+    // 但也不能无限等待，避免请求挂死。
     keepAlive: true,
     keepAliveInitialDelayMillis: 2_000,
-    connectionTimeoutMillis: 5_000,
+    connectionTimeoutMillis: Number(process.env.MOHEN_PG_CONNECT_TIMEOUT_MS ?? 15_000),
     // 远端（Supabase 等）强制 SSL；本机 PG 明文即可
     ssl,
     ...(sslnegotiation ? { sslnegotiation } : {}),
