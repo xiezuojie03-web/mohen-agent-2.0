@@ -2920,6 +2920,13 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 「治理总览」新增两块**只读**投影并折进既有的一次聚合往返：`control.invalidation_events`（处置状态、BLOCKED 数、未知依赖、最近一次）与 `control.gate_audits` 最近 6 条（门/对象/结果/来源/签发身份/是否当前有效/时间）。不新增表/Route/域服务，不派发重审、不改处置状态，时间序内无签批入口。
 - C-04（Admin 已发布 → WATCH 精确修订 → 下架撤回 → 世界移除）原由管理台演示投影驱动，现已 NOT_RUN，须以真实运营会话＋真实已发布作品复证。
 
+**本批工程事实回填（2026-12-10，`MAB-STC06-GATE-QUALIFICATION-CONTENT-BOUND-01`）：**
+- 长期资格落地：`control.sign_gate_candidate(p_until => null)` 走长期路径，要求 `receipt.long_term_basis = {basis, re_review_on[]}`；`re_review_on` 只接受五类复审触发项（`content_changed`、`dependency_changed`、`rights_or_scope_changed`、`purpose_or_consumer_changed`、`policy_version_changed`），缺依据或越界分别失败关闭为 `LONG_TERM_BASIS_REQUIRED` / `LONG_TERM_RE_REVIEW_CONDITION_INVALID`。长期拨付把 `gate_audits.long_term_basis` 落库、`gate_audits.valid_until` 留空、`qualification_current.valid_until` 写 `'infinity'`，消费者据内容是否变化判定其是否仍有效；给了到期日时仍校验该门 `max_validity`，到期日只是记录。
+- 日历残留清理：`control.read_gate_stage_qualification` 去掉 `g.valid_until>clock_timestamp()`；`control.current_qualification_is_valid` 的 `valid_until` 比较改为 `coalesce(...,'infinity')` 双向归一，使「无到期日」与「有到期日」在同一条路径上比较。
+- 管理台「治理记录」状态列改为可解释的三分类（`当前有效` / `内容已变` / `已失效 · 依赖/撤权/绑定`），历史无身份行仍单列 `历史行 · 不计合格`；新增「到期日（仅记录）」列：长期资格显示「长期（按五类复审条件）」，有日期显示日期，日期已过时加注「已过 · 不据此失效」。**日期不参与任何有效性判定**，与 `MHKA-03:55` 按依赖精准失效、`G0-G5_MACHINE_GATE_CONTRACT_V3.0.md:22` 的 `valid_until_or_long_term_basis` 一致。三分类中只有 `content_changed` 单独成列，其余四类复审触发（依赖/权利作用域/用途消费方/政策版本）与撤权、绑定失效一并归入「依赖/撤权/绑定」，不把未发生的类别说成已判定。
+- 时间戳解析改用显式解析器：Postgres `::text` 会给出 `+00` 两位偏移（`Date.parse` 不认），若不处理，「已过」提示在真实数据上永不出现而测试样本却通过——该缺陷已在本地与生产实测中暴露并修正，回归用例改用生产真实形状（`…+00`）作载荷。
+- 证据边界：迁移 `20261210160000_gate_long_term_qualification.sql` 已在本地隔离库应用并验证（长期签发成功、缺依据被拒、非法复审条件被拒、超上限被拒，四项全 PASS）；**尚未应用到生产库**（生产 `read_gate_stage_qualification` 仍含日历比较、`sign_gate_candidate` 仍不接受长期路径），生产变更须 Owner 单独确认。管理台列改动只读，已随 web 部署上线。
+
 
 ### 11.7.1 STC-04 Personal Space R4体验施工合同补充（V1.9）
 
