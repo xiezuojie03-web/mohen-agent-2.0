@@ -3844,3 +3844,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **提交：** `c31291b4`，已推送 main。
 - **边界：** 未新增表/Route；未改生产 DB/Schema/Migration/RLS/GRANT/Storage/Runtime；未写任何业务行；未做绩效排行；未派发、未决定、未代签。Owner 本人签收仍 NOT_RUN。
 - **下一步（顺序已定）：** 八工作区逐区补齐——先补最薄的「平台运行」，再补 partial 的「用户与权限治理」与「治理记录」，然后是「质控与治理规则」（H-13 领域服务）；最后做写动作（派发／决定／回执／复审决定），只写真实业务表并留审计痕迹。
+
+## 2026-12-10｜`MAB-ADMIN-PLATFORM-RUNTIME-01`｜平台运行三态分开：配置不等于健康，没有探活就 HOLD
+
+- **起始 HEAD：** `2c3cb0fe`。**授权依据：** `MAB-ADMIN-COMPLETE-01`（Owner「全部授权，我要完整功能，按设计来」）。**任务台账：** 本批起把管理台剩余工作写入窗口任务列表（#13—#18）并逐条推进，Owner 明确要求「逐个完成，不要总是停」。
+- **设计依据（先追后做）：** B3 `STC03-A09`「配置检查／实时健康／未接入三态必须分开；未接入服务显示 HOLD；不得把配置清单显示成服务实时健康或自动修复结果；异常与更新时间可追溯」＋ R4「平台运行摘要」三行（配置检查 CONFIG ONLY／服务探活 NOT CONNECTED／任务执行）。设计已备，无需确认。
+- **改动：** 新增 `apps/web/lib/admin-platform-runtime.ts`（`probeDatabase` 真实 `select 1` 往返计时、`readTaskExecution`、`readMigrationLedger`、`NOT_CONNECTED_SERVICES`、`buildPlatformRuntime`），并入既有 `/api/admin/metrics` 响应（未新增 Route）；`ExecutionReadiness.tsx` 重写为三态面板（①配置 ②实时健康 ③未接入 HOLD ＋任务执行＋迁移账本＋检查时间）；新增 `EngagementStats.tsx` 把「数据统计」从空占位改为真实 `public.work_engagement` 计数。
+- **抓到并修掉的假数字（重要）：** 第一版把成功状态写成 `SUCCEEDED/COMPLETED`，生产实际取值是 **`PASS`**，于是界面显示「成功 0 件」——而真实是 **14 件通过**。这是典型的「用错枚举造出假零」。已改为按生产真实取值统计（`RUNNING/HOLD/FAILED/PASS`），并把 **54 件 HOLD** 单列（原来会被混进失败或消失）。读不到时标 `UNREADABLE` 并显示失败原因，不显示 0。
+- **生产实测（`LIVE_PRODUCTION_VERIFIED`，部署 `mohen-agent-2-0-ea6zjil1g-napoles1`）：** `/api/admin/metrics` 200；配置 `CONFIGURATION_ONLY / ready=false`（`执行与签发身份隔离：配置需修正`，其余五项已配置）；健康 `HEALTHY`，数据库一次真实往返 **223 ms**，检查时间照实显示；未接入四项（Provider／Runner／私有原件存储／WATCH 消费链）全部 `未接入 HOLD` 并写明为什么不能报健康；任务执行 **运行中 68／HOLD 54／失败 16／通过 14**，运行中最早一件开始于 **2026-11-07**（已卡 33 天）；迁移账本 **50 条**（与本地 124 个迁移文件的缺口仍在，界面已如实提示需单独比对）。
+- **由三态直接看出的真实问题：** ①68 件运行自 2026-11-07 起一直挂着「运行中」，从没有收口——与周视角「11-23、11-30 两周零关闭」互相印证；②配置检查未通过的具体项是「执行与签发身份隔离：配置需修正」，不是笼统的「配置有问题」；③迁移账本 50 条 vs 本地 124 个文件，账本长期未维护。
+- **验证：** `npx tsc -p apps/web/tsconfig.json --noEmit` 无输出；`npm run build` 通过（`Compiled successfully in 46s`）；`stc03-admin-workspaces.spec.ts` **14/14 PASS**（新增 `A-09 platform runtime keeps configuration, health and not-connected apart`：三态标题、`未接入 HOLD`、`配置齐备 · 不代表服务可用`、任务执行真实件数、无「修复」按钮、数据统计三行真实计数）；新增 `tests/unit/admin-platform-runtime.test.ts` **5/5 PASS**（三态共存、探活失败→DEGRADED 且不留延迟、任务执行真实行、读不到→UNREADABLE 不显示 0、未接入清单不宣称正常/故障）；`cloud-execution-metrics.test.ts` 扩到同时校验 `platform_runtime` 与 403 时不返回。
+- **提交：** `3f1c18dd`，已推送 main。任务台账 #13、#14 已标记完成。
+- **边界：** 未新增表/Route；未改生产 DB/Schema/RLS/GRANT/Storage/Runtime；未做自动修复（界面与接口都没有修复入口）；未派发、未决定、未代签。Owner 本人签收 NOT_RUN。
+- **下一步：** #15 用户与权限治理（H-14 领域服务：Membership／Grant／Invite）→ #16 治理记录索引 → #17 质控规则（H-13）→ #18 写动作。
