@@ -6,7 +6,7 @@ import { queryRows } from "@mohen/data-access";
 import { readJsonColumn } from "./db-json";
 import { listKnowledgeKindCounts, knowledgeKind } from "./admin-knowledge-assets";
 import { listWorkInventory } from "./work-qualification-status";
-import { projectGovernanceTasks, type QueueProjection } from "./admin-governance-tasks";
+import { projectGovernanceTasks, type QueueProjection, type ReReviewProjection } from "./admin-governance-tasks";
 
 /** 账号分类：真实运营 / 测试账号 / 机器评审 / 探针账号。 */
 export type AccountClass = "real" | "test" | "machine" | "probe";
@@ -87,6 +87,8 @@ export interface AdminOverview {
   queues: QueueProjection[];
   /** 投影样本内超过承诺时限的待办数；如实标注为样本，不做全量断言。 */
   overdueTasks: number;
+  /** 五类复审变化到复核工作面/主队列/决定的固定对照与真实件数（体验合同 §6.7／§6.7.1）。 */
+  reReview: ReReviewProjection;
   readAt: string;
 }
 
@@ -233,6 +235,7 @@ export async function getAdminOverview(): Promise<AdminOverview> {
     })),
     queues: governance.queues,
     overdueTasks: governance.overdue,
+    reReview: governance.reReview,
     readAt: new Date().toISOString(),
   };
 }

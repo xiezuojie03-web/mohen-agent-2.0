@@ -119,10 +119,20 @@ test("A-02 governance queues project who waits, what blocks and the next step", 
           {
             key: "independent", total: 35, overdue: 1, lastAt: "2026-12-09 14:12:21",
             byResponsible: [{ who: "独立审核者 / 专业 Gate", n: 1, overdue: 1 }],
-            tasks: [task({
-              task_id: "CAND-aaaaaaaa", title: "来源版本 G0 候选", overdue: true, stale_hours: 130,
-              object_label: "来源版本",
-            })],
+            tasks: [
+              task({
+                task_id: "CAND-aaaaaaaa", title: "来源版本 G0 候选", overdue: true, stale_hours: 130,
+                object_label: "来源版本",
+              }),
+              task({
+                task_id: "RRV-cccccccc", title: "G0 资格复审 · 内容变化", object_label: "来源版本",
+                object_id: "cccccccc-3333", status: "须复审", overdue: false, stale_hours: null,
+                review_workface: "作品复核",
+                allowed_decisions: ["要求补证", "驳回修订", "限制公开范围", "观察"],
+                forbidden: "由系统自动判合格",
+                review_type: "content_changed",
+              }),
+            ],
           },
           {
             key: "risk", total: 22, overdue: 0, lastAt: "2026-11-12 14:02:40",
@@ -137,6 +147,22 @@ test("A-02 governance queues project who waits, what blocks and the next step", 
           },
         ],
         overdueTasks: 1,
+        reReview: {
+          tasks: 1,
+          declaredLongTerm: 0,
+          buckets: [
+            {
+              type: "content_changed", label: "内容变化", workface: "作品复核", queue: "independent",
+              allowed: ["要求补证", "驳回修订", "限制公开范围", "观察"], forbidden: "由系统自动判合格", n: 1,
+            },
+            {
+              type: "undetermined", label: "类别未判定", workface: "异常与风险处理", queue: "risk",
+              allowed: ["补许可", "限制公开", "停止公开"],
+              forbidden: "默认允许复用；未查明类别即按某一类处理", n: 0,
+            },
+          ],
+          note: "内容变化由内容指纹自动判定；依赖、权利或作用域、用途或消费方、政策版本四类目前没有自动触发源。",
+        },
         readAt: "2026-12-10T02:00:00.000Z",
       },
     },
@@ -178,6 +204,22 @@ test("A-02 governance queues project who waits, what blocks and the next step", 
   const invCard = riskPanel.locator(".admin__asset").filter({ hasText: "INV-bbbbbbbb" });
   await expect(invCard.locator(".admin__asset-meta")).toContainText("失效事件");
 
+  // §6.7：复审条目必须写清复核工作面与「允许决定／不得」，且仍然没有可点的决定入口。
+  const reviewCard = independent.locator(".admin__asset").filter({ hasText: "RRV-cccccccc" });
+  await expect(reviewCard).toContainText("复核工作面");
+  await expect(reviewCard).toContainText("作品复核");
+  await expect(reviewCard).toContainText("允许决定");
+  await expect(reviewCard).toContainText("要求补证");
+  await expect(reviewCard).toContainText("由系统自动判合格");
+
+  // 五类复审对照：即使某类当下一件都没有，也必须列出工作面、主队列与允许决定。
+  const reReviewPanel = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "五类复审变化" }) });
+  await expect(reReviewPanel).toContainText("进入队列 1 件");
+  await expect(reReviewPanel).toContainText("作品复核");
+  await expect(reReviewPanel).toContainText("异常与风险处理队列");
+  await expect(reReviewPanel).toContainText("停止公开");
+  await expect(reReviewPanel).toContainText("没有自动触发源");
+
   // 只读投影：队列面板内不得出现派发或决定入口。
   await expect(page.locator(".admin__panel").getByRole("button", { name: /派发|决定|批准/ })).toHaveCount(0);
 });
@@ -187,7 +229,7 @@ test("A-01 work-to-govern shows four queues, only independent review live", asyn
   await page.getByRole("button", { name: /待治理工作/ }).click();
   await expect(page.locator("h1")).toHaveText("待治理工作");
   // A-02 填充后「待治理工作」= 1 个统一治理任务投影 + 4 个队列面板。
-  await expect(page.locator(".admin__panel")).toHaveCount(5);
+  await expect(page.locator(".admin__panel")).toHaveCount(6);
   await expect(page.locator(".admin__panel h2", { hasText: "统一治理任务投影" })).toBeVisible();
   for (const label of ["Agent自动处理队列", "Owner待决策队列", "独立审核/专业Gate等待队列", "异常与风险处理队列"]) {
     await expect(page.locator(".admin__panel h2", { hasText: label })).toBeVisible();
@@ -278,7 +320,7 @@ test("A-02 four queues expose real source tables, entry condition and honest sta
   await expect(page.locator(".admin__read-at").first()).toContainText("读取时间");
 
   await page.getByRole("button", { name: /待治理工作/ }).click();
-  await expect(page.locator(".admin__panel")).toHaveCount(5);
+  await expect(page.locator(".admin__panel")).toHaveCount(6);
   await expect(page.locator(".admin__queue-state")).toHaveCount(4);
 
   const agent = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "Agent自动处理队列" }) });

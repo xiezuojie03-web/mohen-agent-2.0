@@ -892,6 +892,39 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                   </>
                 )}
               </div>
+              <div className="admin__panel">
+                <div className="admin__queue-head">
+                  <h2>五类复审变化：复核工作面与允许决定</h2>
+                  <span className="admin__pill is-warn">
+                    进入队列 {overview?.reReview?.tasks ?? 0} 件
+                  </span>
+                </div>
+                <p className="admin__asset-meta">
+                  依据体验合同 §6.7／§6.7.1：每类变化进入固定的复核工作面，并按责任分离归入四类主队列之一。
+                  这里只说明「允许什么决定、不得什么」，决定本身须在对象所属业务面按身份作出，管理台不代做。
+                  当前仍有效、已声明复审条件的长期资格 {(overview?.reReview?.declaredLongTerm ?? 0)} 条（未触发不计任务）。
+                </p>
+                <table className="admin__table">
+                  <thead>
+                    <tr>
+                      <th>变化类型</th><th>复核工作面</th><th>进入主队列</th><th>件数</th><th>允许决定</th><th>不得</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(overview?.reReview?.buckets ?? []).map((b) => (
+                      <tr key={b.type}>
+                        <td>{b.label}</td>
+                        <td>{b.workface}</td>
+                        <td>{GOVERNANCE_QUEUES.find((x) => x.key === b.queue)?.label ?? b.queue}</td>
+                        <td><strong>{b.n}</strong></td>
+                        <td>{b.allowed.join(" / ")}</td>
+                        <td>{b.forbidden}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="admin__hint">{overview?.reReview?.note}</p>
+              </div>
               {GOVERNANCE_QUEUES.map((q) => (
                 <div className="admin__panel" key={q.key}>
                   <div className="admin__queue-head">
@@ -939,6 +972,15 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                                 {t.object_revision ? ` · 修订 ${t.object_revision.slice(0, 12)}` : ""} · 状态 {t.status}
                               </div>
                               <dl className="admin__queue-meta">
+                                {t.review_workface ? (
+                                  <div><dt>复核工作面</dt><dd>{t.review_workface}（体验合同 §6.7）</dd></div>
+                                ) : null}
+                                {t.allowed_decisions?.length ? (
+                                  <div><dt>允许决定</dt><dd>{t.allowed_decisions.join(" / ")}</dd></div>
+                                ) : null}
+                                {t.forbidden ? (
+                                  <div><dt>不得</dt><dd>{t.forbidden}</dd></div>
+                                ) : null}
                                 <div><dt>谁在等</dt><dd>{t.who}</dd></div>
                                 <div><dt>卡在哪</dt><dd>{t.wait}</dd></div>
                                 <div><dt>风险</dt><dd>{t.risk}</dd></div>

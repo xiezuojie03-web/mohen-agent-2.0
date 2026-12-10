@@ -8,6 +8,13 @@
 import { queryRows } from "@mohen/data-access";
 import { readJsonColumn } from "./db-json";
 import { knowledgeKind } from "./admin-knowledge-assets";
+import {
+  classifyReReview,
+  RE_REVIEW_SPECS,
+  reReviewSpec,
+  type ReReviewQueue,
+  type ReReviewType,
+} from "./admin-re-review-specs";
 
 export type QueueKey = "agent" | "owner" | "independent" | "risk";
 
@@ -46,6 +53,14 @@ export interface GovernanceTask {
   overdue: boolean;
   /** Agent 队列的「无进展天数」提示；其他队列为 null。 */
   stalled_days: number | null;
+  /** §6.7 复核工作面名称；只有复审任务有值。 */
+  review_workface?: string | null;
+  /** §6.7 允许的决定；只读展示，不代表已执行，也不代表系统会代为决定。 */
+  allowed_decisions?: string[];
+  /** §6.7 明确禁止的做法。 */
+  forbidden?: string | null;
+  /** 复审类别原始取值，便于与审计记录对照。 */
+  review_type?: ReReviewType | null;
 }
 
 export interface QueueProjection {
@@ -65,6 +80,172 @@ export interface GovernanceTaskProjection {
   total: number;
   overdue: number;
   readAt: string;
+  /** 五类复审变化的真实投影（§6.7／§6.7.1）。 */
+  reReview: ReReviewProjection;
+}
+
+export interface ReReviewBucket {
+  type: ReReviewType;
+  label: string;
+  workface: string;
+  queue: ReReviewQueue;
+  allowed: string[];
+  forbidden: string;
+  /** 当前进入队列的件数（真实，可为 0）。 */
+  n: number;
+}
+
+export interface ReReviewProjection {
+  /** 进入队列的复审任务数。 */
+  tasks: number;
+  /** 已声明五类复审条件、且当前有效的长期资格数（尚未触发，不算任务）。 */
+  declaredLongTerm: number;
+  /** 五类（＋类别未判定）的固定对照与各自件数；为 0 也照常列出，避免「有数据时看不到」。 */
+  buckets: ReReviewBucket[];
+  /** 诚实说明：哪些类别当下没有自动触发源。 */
+  note: string;
+}
+
+/** §6.7 每个类别的责任措辞：谁在等、卡在哪、风险、下一步。 */
+const RE_REVIEW_RESPONSIBILITY: Record<ReReviewType, { who: string; wait: string; risk: string; next: string }> = {
+  content_changed: {
+    who: "独立审核者 / 专业 Gate",
+    wait: "签发之后内容已变，当前内容未获签",
+    risk: "按旧资格消费即用错版本",
+    next: "对当前内容重新提交候选并独立签发；不得沿用旧签",
+  },
+  dependency_changed: {
+    who: "独立审核者 / 专业 Gate",
+    wait: "上游依赖已变，等待资产影响复核",
+    risk: "未复核就复用会把授权扩到未获准的依赖",
+    next: "核验受影响用途后只限制或整体复核；不宣称影响闭包已全",
+  },
+  rights_or_scope_changed: {
+    who: "Owner + 墨痕协作",
+    wait: "权利或作用域已变，等待处置",
+    risk: "默认复用即越过原授权范围",
+    next: "补许可，或限制/停止公开；不自动恢复资格",
+  },
+  purpose_or_consumer_changed: {
+    who: "Owner",
+    wait: "用途或消费方已变，等待 Owner 决定",
+    risk: "扩大原授权范围即越权",
+    next: "按实际用途决定授予研究用途或拒绝公开传播",
+  },
+  policy_version_changed: {
+    who: "墨痕（授权范围内）",
+    wait: "政策版本已变，等待按新规则重检",
+    risk: "静默沿用旧结论会让旧规则继续生效",
+    next: "按新规则重检；维持旧结论须登记理由",
+  },
+  undetermined: {
+    who: "Owner + 墨痕协作",
+    wait: "资格已失效，但复审类别未判定（依赖／权利作用域／用途／政策之一）",
+    risk: "类别未判定时按任何一类处理都可能误判",
+    next: "先查明具体是哪一类变化，再按该类允许的决定处理",
+  },
+};
+
+/**
+ * 五类复审变化的真实投影：从 `control.gate_audits` 取有内容指纹的签发行，
+ * 用与「治理记录」同一套判定（`current_qualification_is_valid` ＋ 内容指纹比对）分类。
+ * 只读：不重签、不判定、不改任何业务行。
+ */
+export async function projectReReviewTasks(): Promise<{ tasks: GovernanceTask[]; summary: ReReviewProjection }> {
+  const rows = await queryRows(
+    // 只看每个对象在该门的**最新**签发：更早的审计行可能已被新签发取代，
+    // 那是历史而不是待办；把取代行算成复审任务会凭空造出工作。
+    `with ranked as (
+       select g.gate_audit_id::text as audit_id, g.gate_code, g.object_type, g.object_id::text as object_id,
+              g.artifact_revision, g.long_term_basis,
+              coalesce(g.signed_at, g.checked_at)::text as at,
+              case when g.artifact_revision is null then null
+                   else (g.artifact_revision is distinct from control.artifact_revision_for(g.object_type, g.object_id))
+              end as content_moved,
+              control.current_qualification_is_valid(g.gate_audit_id) as current,
+              row_number() over (partition by g.gate_code, g.object_type, g.object_id
+                                 order by coalesce(g.signed_at, g.checked_at) desc nulls last, g.gate_audit_id) as rn
+         from control.gate_audits g
+        where g.artifact_revision is not null
+     )
+     select ranked.* from ranked where ranked.rn = 1
+      order by ranked.at desc nulls last`
+  ) as unknown as Array<Record<string, unknown>>;
+
+  const now = Date.now();
+  const tasks: GovernanceTask[] = [];
+  const counts = new Map<ReReviewType, number>();
+  let declaredLongTerm = 0;
+
+  for (const row of rows) {
+    const current = row.current === true || row.current === "t";
+    const contentMoved = row.content_moved == null ? null : row.content_moved === true || row.content_moved === "t";
+    const objectType = String(row.object_type ?? "");
+
+    if (current) {
+      // 仍然有效：只有长期资格声明了复审条件才计入「已声明、尚未触发」。
+      const basis = readJsonColumn<Record<string, unknown> | null>(row.long_term_basis, null);
+      const declared = basis == null ? [] : basis["re_review_on"];
+      if (Array.isArray(declared) && declared.length > 0) declaredLongTerm += 1;
+      continue;
+    }
+
+    const type = classifyReReview(contentMoved, current);
+    if (!type) continue; // 历史行无内容指纹：无从判定，不冒充任何一类
+
+    const spec = reReviewSpec(type);
+    const r = RE_REVIEW_RESPONSIBILITY[type];
+    const at = row.at == null ? null : String(row.at);
+    counts.set(type, (counts.get(type) ?? 0) + 1);
+    tasks.push({
+      task_id: `RRV-${String(row.audit_id).slice(0, 8)}`,
+      queue: spec.queue as QueueKey,
+      title: composeTaskTitle(`${String(row.gate_code)} 资格复审 · ${spec.label}`, objectType),
+      object_type: objectType,
+      object_label: objectLabel(objectType),
+      object_id: String(row.object_id ?? ""),
+      object_revision: row.artifact_revision == null ? null : String(row.artifact_revision),
+      status: "须复审",
+      who: r.who,
+      wait: r.wait,
+      risk: r.risk,
+      next: r.next,
+      created_at: at,
+      updated_at: at,
+      // 复审任务没有「在队列里等了多久」的历史，不按签发时间伪造承诺时限。
+      stale_hours: null,
+      overdue: false,
+      stalled_days: null,
+      review_workface: spec.workface,
+      allowed_decisions: spec.allowed,
+      forbidden: spec.forbidden,
+      review_type: type,
+    });
+  }
+
+  const buckets: ReReviewBucket[] = RE_REVIEW_SPECS.map((s) => ({
+    type: s.type,
+    label: s.label,
+    workface: s.workface,
+    queue: s.queue,
+    allowed: s.allowed,
+    forbidden: s.forbidden,
+    n: counts.get(s.type) ?? 0,
+  }));
+
+  return {
+    tasks,
+    summary: {
+      tasks: tasks.length,
+      declaredLongTerm,
+      buckets,
+      note:
+        "只看每个对象在该门的最新签发：被新签发取代的旧审计行是历史，不算待办。" +
+        "内容变化由「签发时的内容指纹与当前内容比对」自动判定；依赖、权利或作用域、用途或消费方、政策版本四类目前没有自动触发源" +
+        "（长期资格只声明复审条件，系统不会自行判定它们已发生），因此现有失效行里除内容变化外一律标「类别未判定」并进入异常与风险处理队列。" +
+        `已声明五类复审条件且仍有效的长期资格 ${declaredLongTerm} 条，尚未触发者不计任务。`,
+    },
+  };
 }
 
 const TOP_PER_QUEUE = 8;
@@ -214,7 +395,8 @@ function toTask(raw: RawTask, now: number): GovernanceTask {
  * owner = 未决的 Owner 责任确认 + hold 的研究任务；risk = 失效事件 + 失败运行。
  */
 export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection> {
-  const rows = await queryRows(
+  const [rows, reReview] = await Promise.all([
+    queryRows(
     `with t as (
        select 'agent'::text as queue, 'RUN'::text as prefix,
               left(coalesce(r.research_intent,''), 80) as title,
@@ -265,7 +447,9 @@ export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection
                      filter (where ranked.rn <= ${TOP_PER_QUEUE}), '[]'::json) as top_rows
        from counts left join ranked on ranked.queue = counts.queue
       group by counts.queue, counts.n, counts.last_at`
-  ) as unknown as Array<{ queue: string; n: number; last_at: string | null; top_rows: unknown }>;
+    ) as unknown as Promise<Array<{ queue: string; n: number; last_at: string | null; top_rows: unknown }>>,
+    projectReReviewTasks(),
+  ]);
 
   const now = Date.now();
   const byQueue = new Map<QueueKey, GovernanceTask[]>();
@@ -289,8 +473,12 @@ export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection
   }
 
   const queues: QueueProjection[] = (["agent", "owner", "independent", "risk"] as QueueKey[]).map((key) => {
-    const tasks = byQueue.get(key) ?? [];
     const c = counts.get(key) ?? { n: 0, lastAt: null };
+    const extra = reReview.tasks.filter((t) => t.queue === key);
+    // 复审任务与源表投影合并后按最近进展倒序，仍只列前 TOP_PER_QUEUE 件；total 是真实总数。
+    const tasks = [...(byQueue.get(key) ?? []), ...extra]
+      .sort((a, b) => String(b.updated_at ?? "").localeCompare(String(a.updated_at ?? "")))
+      .slice(0, TOP_PER_QUEUE);
     const groups = new Map<string, { n: number; overdue: number }>();
     for (const t of tasks) {
       const g = groups.get(t.who) ?? { n: 0, overdue: 0 };
@@ -298,14 +486,17 @@ export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection
       if (t.overdue) g.overdue += 1;
       groups.set(t.who, g);
     }
+    const lastAt = [c.lastAt, extra[0]?.updated_at ?? null]
+      .filter((v): v is string => v != null)
+      .sort((a, b) => b.localeCompare(a))[0] ?? null;
     return {
       key,
-      total: c.n,
+      total: c.n + extra.length,
       // 逾期按投影到的最上面若干条统计，并如实标注为「样本内」；全量逾期在下方 total 侧另算不到时不下断言。
       overdue: tasks.filter((t) => t.overdue).length,
       byResponsible: [...groups.entries()].map(([who, g]) => ({ who, n: g.n, overdue: g.overdue })),
       tasks,
-      lastAt: c.lastAt,
+      lastAt,
     };
   });
 
@@ -314,5 +505,6 @@ export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection
     total: queues.reduce((s, q) => s + q.total, 0),
     overdue: queues.reduce((s, q) => s + q.overdue, 0),
     readAt: new Date().toISOString(),
+    reReview: reReview.summary,
   };
 }
