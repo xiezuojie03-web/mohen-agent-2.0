@@ -16,6 +16,19 @@
 -- 不改变 RLS 策略、不触碰 RLS 启用状态。
 --
 -- 终止性：grant 可重复执行。
-
-grant usage on schema studio to mohen_gate_authority;
-grant select on studio.work_revisions to mohen_gate_authority;
+--
+-- 环境差异守卫（2026-12-11 补）：正文权威归位迁移（20261123120000）之后，隔离合成链
+-- 不再创建 studio.work_revisions（正文统一走 publication.work_revisions）；生产库仍保留该表
+-- （只读核验：to_regclass('studio.work_revisions') 非空，studio schema 的 USAGE 已授予）。
+-- 因此本迁移改为按对象存在性授权：该表在就补该条读权，不在就跳过，不报错、不猜测。
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'mohen_gate_authority') then
+    if exists (select 1 from pg_namespace where nspname = 'studio') then
+      execute 'grant usage on schema studio to mohen_gate_authority';
+    end if;
+    if to_regclass('studio.work_revisions') is not null then
+      execute 'grant select on studio.work_revisions to mohen_gate_authority';
+    end if;
+  end if;
+end $$;

@@ -197,7 +197,22 @@ try {
       // 2026110811 make RIGHTS_BY_ACTION pass/fail on the wrong constraint: unknown legacy
       // action names and non-listed values were accepted here while the dev/cloud database
       // rejects them.
-      "20261119110000_m5_private_source_rights_projection.sql"]) apply(file);
+      "20261119110000_m5_private_source_rights_projection.sql",
+      // STC-04 G1—G3 个人域：身份映射、Grant 与审计、四类个人对象。此前只登记在 HTTP 链，
+      // 本链缺 identity.principals 会让后随的管理治理迁移（前置断言 G1 未落地）直接停下。
+      "20261208120000_personal_01_identity_principal_mapping.sql",
+      "20261208121000_personal_02_grant_and_audit.sql",
+      "20261208122000_personal_03_personal_objects.sql",
+      // 2026-12-10 起的资格与门修复、发布层废止，以及 2026-12-11 的两份管理治理迁移。
+      // 这些迁移此前只在本机隔离库应用、未进任何链，导致合成库缺对象、相关能力没有隔离覆盖。
+      // 顺序即生产应用顺序，不可调换（废止体验发布层须排在引入它之后）。
+      "20261210120000_gate_qualification_content_bound_validity.sql",
+      "20261210130000_publication_test_mode.sql",
+      "20261210140000_retire_publication_test_mode.sql",
+      "20261210150000_grant_gate_authority_studio_work_revision_read.sql",
+      "20261210160000_gate_long_term_qualification.sql",
+      "20261211100000_admin_14_access_governance.sql",
+      "20261211110000_admin_13_quality_rules_and_actions.sql"]) apply(file);
     // Capability assertions for the migrations applied immediately above. They can only run at
     // this point in the chain: the rights columns, the private worker, the machine reviewer and
     // the content-based sign_gate_candidate semantics do not exist any earlier.

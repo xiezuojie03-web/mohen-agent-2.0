@@ -86,6 +86,18 @@ try {
   names.push('20261208120000_personal_01_identity_principal_mapping.sql',
     '20261208121000_personal_02_grant_and_audit.sql',
     '20261208122000_personal_03_personal_objects.sql');
+  // 2026-12-10 起的门与资格修复、发布层废止，以及 2026-12-11 的两份管理治理迁移：
+  // 它们都改真实业务对象（资格有效性、gate_authority 读权、发布指针、权限申请与质控规则），
+  // 此前只在本机隔离库应用、未进任何链，合成库缺这些对象时相关接口只能空过。
+  // 顺序即生产应用顺序：内容绑定有效性 → 体验发布层 → 废止体验发布层 →
+  // gate_authority 读权修复 → 长期资格 → 权限治理 → 质控规则与治理动作账本。
+  names.push('20261210120000_gate_qualification_content_bound_validity.sql',
+    '20261210130000_publication_test_mode.sql',
+    '20261210140000_retire_publication_test_mode.sql',
+    '20261210150000_grant_gate_authority_studio_work_revision_read.sql',
+    '20261210160000_gate_long_term_qualification.sql',
+    '20261211100000_admin_14_access_governance.sql',
+    '20261211110000_admin_13_quality_rules_and_actions.sql');
   for(const name of names)execFileSync(psql,[...base,'-d',database,'-f',path.join(migrations,name)],{stdio:['ignore','pipe','pipe']});
 
   const h1Probe=query(database, `select concat_ws('|',
