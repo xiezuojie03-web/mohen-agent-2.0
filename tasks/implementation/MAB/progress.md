@@ -3804,3 +3804,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **验证：** `npx tsc -p apps/web/tsconfig.json --noEmit` 无输出；`npm run build` 通过；`stc03-admin-workspaces.spec.ts` **13/13 PASS**（新增 `A-02 governance queues project who waits, what blocks and the next step`，固定「谁在等/卡在哪/风险/下一步/时间线/超承诺时限」呈现契约与「无派发决定按钮」边界）；生产部署 `mohen-agent-2-0-74sl9c4mh-napoles1`（别名 `mohen-agent-2-0.vercel.app`）后按上述数据复验。
 - **边界：** 未新增表/Route/RLS/GRANT；未改任何业务行（投影全程只读）；未派发任务、未做任何决定、未代签；未扩大生产 DB 权限。
 - **下一步（本轮未做，按 Owner 已认可的条款继续）：** ②五类复审变化接入对应队列并给出决定选项；③负责人周视角（新进/关闭/平均停留/积压趋势、按责任方分组）；④写动作（派发、决定、回执）逐项申请授权。
+
+## 2026-12-10｜`MAB-ADMIN-GOV-PROJECTION-01` 收尾｜待办卡片上的对象类型只出现一次
+
+- **起始 HEAD：** `250cdd15`。**授权依据：** 延续 Owner 2026-12-10「我的核心就是管理平台能真正管理墨痕的运行」与已认可的 `MAB-ADMIN-GOV-SUPPLEMENT-01`（体验合同 §6.5 任务身份与责任信息）；本轮只读取呈现，不做写动作。
+- **生产实测暴露的问题（两轮才修对，如实记录）：** 第一轮把「`G0 候选 · source_version` ＋ 标签行 `来源版本`」改成「`G0 候选 · 来源版本` ＋ 标签行 `来源版本`」——仍然读成「`来源版本 来源版本`」。根因不是翻译，而是**类型被两处输出**：标题由 SQL 拼进对象类型键，卡片标签行再输出一次类型名。只改其中一处无法消除重复。
+- **修法（三处一起改）：** ①SQL 标题不再拼对象类型——门候选用 `gate_code || ' 候选'`（`G0 候选`），Owner 责任确认用固定文案，类型交给标签行；②`composeTaskTitle`／`objectLabel` 导出并钉住规则：只把原始英文键换成中文名，**不改写业务内容里的中文词**（`金泽来源考`、`来源撤权导致资格失效` 必须原样保留）；③渲染层加硬保证——标题已含类型名时，标签行不再重复输出。另补治理自有对象的中文名（生产运行／Agent 委托／研究任务／失效事件／作品修订／编导方案），避免运营界面出现英文键。
+- **顺带修掉的真实矛盾（同一块界面自相矛盾）：** Agent／Owner／异常与风险三个队列的说明仍写「投影服务尚未接入（H-13/HOLD）」，而同一面板正列出 95／14／38 件真实待办。改为「只读责任投影已接通：…；派发/决定/处置动作尚未接入（H-13/HOLD）」——只读接通与动作未接通分开说，不再把两者混成一句。
+- **两条过期单测断言同步对齐（据实，不迁就旧断言）：** ①`records` 工作区已能直读六门审计，只有 `quality` 仍整块 HOLD，断言改为按 `holdId` 校验并分别声明 `hold`/`partial`；②独立审核队列说明已如实写「六门独立签发在生产真实运行、管理界面不代签」，不再断言它挂着 `H-01`。并新增一条断言：任何队列说明都不得再写「投影服务尚未接入」。
+- **验证：** `npx tsc -p apps/web/tsconfig.json --noEmit` 无输出；`npm run build` 通过；`stc03-admin-workspaces.spec.ts` **13/13 PASS**（新增两条断言：标题已含类型名时标签行不重复、标题未含类型名时标签行照常给出类型）；新增 `tests/unit/admin-governance-tasks.test.ts` **8/8 PASS**；`tests/unit/stc03-admin-workspaces.test.ts` **9/9 PASS**。
+- **全量单测门禁现状（如实登记，不宣称全绿）：** `test:unit` 共 1063 条，本轮开始时 4 条失败；修掉两条 STC-03 过期断言后剩 **2 条**，均在 `tests/unit/mab-m5-formal-chain-wiring.test.ts`（`formalSubmit` 返回 `ok:false`、P08 发布→WATCH→撤回链）。**已用 `git stash -u` 在 Starting HEAD `250cdd15` 干净状态复现同样的 4 条红灯**，证明均为既有欠账、不是本轮引入；剩余 2 条依赖本地隔离库既有测试数据（固定修订 `5c459bc3…` 已被后续修订推进，`formalSubmit` 因此拒绝），本轮未改本地测试数据。
+- **生产复验（`LIVE_PRODUCTION_VERIFIED`，真实账号＋真实数据＋部署保护旁路）：** 部署 `mohen-agent-2-0-ar77d86ww-napoles1`（别名 `mohen-agent-2-0.vercel.app`）。`CAND-1b6eceaf · G0 候选 · 来源版本 · 1b6eceaf · 修订 8e1e45680d65 · 状态 SUBMITTED`（类型只出现一次）；`DLG-bc572b42 · … Agent 委托`（不再出现 `delegation`）；`RT-dc71b539 · jinze 研究任务`（不再出现 `research_task`）；`RUN-47c5b936 · 还在生产吗？· 生产运行`（不再出现 `production_run`）。合计仍 **192 件**、样本内超承诺时限 **15 件**、面板内派发/决定/批准按钮 **0**；三个队列说明已如实显示「只读责任投影已接通」。页面内出现的 `control.production_runs` 等为「真实来源表」字段，属应如实显示的来源声明，不是键名泄漏。
+- **提交：** `5c558f84`（类型名呈现修复＋单位测试）、`21d05340`（队列说明与过期断言对齐），均已推送 main。
+- **边界：** 未改生产 DB/Schema/Migration/RLS/GRANT/Storage/Runtime/Provider；未新增表或 Route；未派发任务、未做决定、未代签任何 Gate；未触碰既有真实业务数据；Owner 本人签收仍 NOT_RUN。
+- **下一步（本轮未做）：** 按 Owner 已认可的 §6.7 推进五类复审变化接入对应队列并给出决定选项；负责人周视角；写动作（派发／决定／回执）逐项申请授权后再动。
