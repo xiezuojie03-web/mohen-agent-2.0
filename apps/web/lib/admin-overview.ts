@@ -85,6 +85,11 @@ export interface AdminOverview {
   readAt: string;
 }
 
+/** 布尔归一：node-pg 返回真布尔，psql 适配器返回 "t"/"f"，两条路径都要能读。 */
+function isTrue(value: unknown): boolean {
+  return value === true || value === "t" || value === "true";
+}
+
 function signerKind(identity: string | null): "machine" | "human" | "unknown" {
   if (identity == null || identity === "") return "unknown";
   return identity.startsWith("mohen_gate_signer") ? "machine" : "human";
@@ -242,6 +247,12 @@ export interface GateAuditRow {
   current: boolean;
   /** true 才表示「签发的内容已与当前内容不同」；历史行没有内容指纹，这里为 null（无从判断）。 */
   content_moved: boolean | null;
+  /** 长期资格：签发时未设到期日，只写长期依据与复审条件（失效由内容/依赖变化触发）。 */
+  long_term: boolean;
+  /** 显式到期日；长期资格为 null。到期本身不再单独致失效。 */
+  valid_until: string | null;
+  /** 非当前有效的可读原因：内容已变 / 其他（依赖、撤权、绑定失效等）。 */
+  invalid_reason: "content_changed" | "other" | null;
   /** 签署时间；历史行没有签署时间，退化为该审计行的记录时间（checked_at）。 */
   recorded_at: string | null;
   bound_work_title: string | null;
@@ -273,6 +284,8 @@ export async function listGateAudits(input: {
             case when g.artifact_revision is null then null
                  else (g.artifact_revision is distinct from control.artifact_revision_for(g.object_type, g.object_id))
             end as content_moved,
+            (g.long_term_basis is not null) as long_term,
+            g.valid_until::text as valid_until,
             g.details->'work_revision_binding'->>'title' as bound_work_title
        from control.gate_audits g
        left join public.users u on u.user_id = g.reviewer_user_id
@@ -291,6 +304,9 @@ export async function listGateAudits(input: {
     rows: rows.map((r) => {
       const identity = r.signer_identity == null ? null : String(r.signer_identity);
       const objectType = String(r.object_type);
+      const current = isTrue(r.current);
+      const contentMoved = r.content_moved == null ? null : isTrue(r.content_moved);
+      const rawUntil = r.valid_until == null ? null : String(r.valid_until);
       return {
         audit_id: String(r.audit_id),
         gate_code: String(r.gate_code),
@@ -304,8 +320,12 @@ export async function listGateAudits(input: {
         signer_identity: identity,
         signer_email: r.signer_email == null ? null : String(r.signer_email),
         signer_kind: identity == null ? "unknown" : identity.startsWith("mohen_gate_signer") ? "machine" : "human",
-        current: r.current === true,
-        content_moved: r.content_moved == null ? null : r.content_moved === true,
+        current,
+        content_moved: contentMoved,
+        long_term: isTrue(r.long_term),
+        // 长期资格在投影里用 infinity 哨兵表示，这里还原成「无到期日」。
+        valid_until: rawUntil == null || rawUntil.startsWith("infinity") ? null : rawUntil,
+        invalid_reason: current ? null : contentMoved === true ? "content_changed" : "other",
         recorded_at: r.recorded_at == null ? null : String(r.recorded_at),
         bound_work_title: r.bound_work_title == null ? null : String(r.bound_work_title),
       };

@@ -116,6 +116,49 @@ test("A-02 quality control and records stay honest HOLD until H-13 closes", asyn
   await expect(page.getByText(/仍属 H-13\/未接通：跨域统一审计索引/)).toBeVisible();
 });
 
+test("A-02 ledger separates content-change invalidation from dependency invalidation", async ({ page }) => {
+  // 呈现契约：失效只由内容/依赖变化触发，日历不做判定轴；长期资格显示复审依据而不是倒计时。
+  // 数字为样本，真实行由运营账号在线上复验。
+  await page.route("**/api/auth/me", (route) => route.fulfill({
+    json: { authenticated: true, user: { user_id: "u-operator-sample", email: "operator@example.com", username: "运营", roles: ["operator"] } },
+  }));
+  const base = {
+    object_type: "work_revision", object_label: "作品修订", result: "PASS",
+    consumer: "watch", signer_email: "gate@mohen.local", bound_work_title: null,
+  };
+  await page.route(/\/api\/admin\/governance\/audits/, (route) => route.fulfill({
+    json: {
+      ok: true,
+      total: 4,
+      rows: [
+        { ...base, audit_id: "a1", gate_code: "G5", object_id: "aaaaaaaa-1111", decision_origin: "independent_gate", signer_identity: "mohen_gate_signer_m5_machine", signer_kind: "machine", current: true, content_moved: false, long_term: true, valid_until: null, invalid_reason: null, signed_at: "2026-12-09 10:00:00", recorded_at: "2026-12-09 10:00:00" },
+        { ...base, audit_id: "a2", gate_code: "G5", object_id: "bbbbbbbb-2222", decision_origin: "independent_gate", signer_identity: "mohen_gate_signer_m5_machine", signer_kind: "machine", current: false, content_moved: true, long_term: false, valid_until: "2026-12-01 23:10:22", invalid_reason: "content_changed", signed_at: "2026-12-08 10:00:00", recorded_at: "2026-12-08 10:00:00" },
+        { ...base, audit_id: "a3", gate_code: "G2", object_id: "cccccccc-3333", decision_origin: "independent_gate", signer_identity: "mohen_gate_signer_m5_machine", signer_kind: "machine", current: false, content_moved: false, long_term: false, valid_until: null, invalid_reason: "other", signed_at: "2026-12-07 10:00:00", recorded_at: "2026-12-07 10:00:00" },
+        { ...base, audit_id: "a4", gate_code: "G0", object_id: "dddddddd-4444", decision_origin: "legacy_untrusted", signer_identity: null, signer_email: null, signer_kind: "unknown", current: false, content_moved: null, long_term: false, valid_until: null, invalid_reason: "other", signed_at: null, recorded_at: "2026-10-29 15:32:08" },
+      ],
+      summary: [{ gate_code: "G5", decision_origin: "independent_gate", consumer: "watch", n: 4, current: 1 }],
+    },
+  }));
+
+  await page.goto("/admin");
+  await page.locator(".admin__nav-item").filter({ hasText: "治理记录" }).click();
+  await expect(page.locator("h1")).toHaveText("治理记录");
+
+  const rows = page.locator(".admin__table").first().locator("tbody tr");
+  await expect(rows).toHaveCount(4);
+  await expect(rows.nth(0)).toContainText("当前有效");
+  await expect(rows.nth(0)).toContainText("长期");
+  await expect(rows.nth(0)).toContainText("按五类复审条件");
+  await expect(rows.nth(1)).toContainText("内容已变");
+  await expect(rows.nth(1)).toContainText("2026-12-01 23:10:22");
+  // 已过的到期日不得被读成「过期失效」，必须明示它不产生失效。
+  await expect(rows.nth(1)).toContainText("已过 · 不据此失效");
+  await expect(rows.nth(2)).toContainText("已失效 · 依赖/撤权/绑定");
+  await expect(rows.nth(3)).toContainText("历史行 · 不计合格");
+  // 只读：本页不得出现签发或撤回入口。
+  await expect(page.locator(".admin__table").first().getByRole("button")).toHaveCount(0);
+});
+
 test("A-04 user workspace keeps account lifecycle HOLD until H-14 closes", async ({ page }) => {
   await page.goto("/admin");
   await page.getByRole("button", { name: /用户与权限治理/ }).click();

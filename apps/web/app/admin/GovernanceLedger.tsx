@@ -2,6 +2,7 @@
 
 // 签核总览（运营只读）：全部门审计都在这里，包括机器签发与历史无身份记录。
 // 判定只认内容绑定：`current` = 该签发所指内容仍是当前内容；内容一变即失效，不按日历过期。
+// 「到期日」只做记录展示：长期资格显示复审依据，写了日期的显示日期，日期过了也不产生失效。
 // 本视图不签发、不撤回任何门。
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -21,6 +22,9 @@ type Audit = {
   signer_kind: "machine" | "human" | "unknown";
   current: boolean;
   content_moved: boolean | null;
+  long_term: boolean;
+  valid_until: string | null;
+  invalid_reason: "content_changed" | "other" | null;
   recorded_at: string | null;
   bound_work_title: string | null;
 };
@@ -46,6 +50,12 @@ function signerLabel(a: Audit): string {
   if (a.signer_kind === "machine") return `机器 · ${a.signer_email ?? a.signer_identity ?? ""}`.trim();
   if (a.signer_kind === "human") return `人工 · ${a.signer_email ?? a.signer_identity ?? ""}`.trim();
   return "无身份记录（历史行）";
+}
+
+/** 到期日是否已过：只用于提示「此日期不再触发失效」，不参与任何判定。 */
+function isPastDate(value: string): boolean {
+  const t = Date.parse(value.replace(" ", "T"));
+  return Number.isFinite(t) && t < Date.now();
 }
 
 export default function GovernanceLedger() {
@@ -160,6 +170,7 @@ export default function GovernanceLedger() {
                 <th>签发身份</th>
                 <th>消费方</th>
                 <th>签署时间</th>
+                <th>到期日（仅记录）</th>
                 <th>状态</th>
               </tr>
             </thead>
@@ -184,14 +195,29 @@ export default function GovernanceLedger() {
                     {a.recorded_at && !a.signed_at ? <span className="admin__stat-note">（记录时间，无签署时间）</span> : null}
                   </td>
                   <td>
+                    {a.long_term ? (
+                      <>
+                        长期
+                        <span className="admin__stat-note">（按五类复审条件）</span>
+                      </>
+                    ) : a.valid_until ? (
+                      <>
+                        <span className="admin__mono">{a.valid_until.slice(0, 19)}</span>
+                        {isPastDate(a.valid_until) ? <span className="admin__stat-note">已过 · 不据此失效</span> : null}
+                      </>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                  <td>
                     {a.current ? (
                       <span className="admin__pill is-ok">当前有效</span>
                     ) : a.decision_origin === "legacy_untrusted" ? (
                       <span className="admin__pill is-warn">历史行 · 不计合格</span>
-                    ) : a.content_moved ? (
+                    ) : a.invalid_reason === "content_changed" ? (
                       <span className="admin__pill is-bad">内容已变</span>
                     ) : (
-                      <span className="admin__pill is-bad">已失效</span>
+                      <span className="admin__pill is-bad">已失效 · 依赖/撤权/绑定</span>
                     )}
                   </td>
                 </tr>
