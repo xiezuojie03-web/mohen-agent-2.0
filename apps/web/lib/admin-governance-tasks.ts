@@ -7,6 +7,7 @@
 // 边界：本模块只读；不派发、不决定、不改任何业务行；不复制业务对象状态。
 import { queryRows } from "@mohen/data-access";
 import { readJsonColumn } from "./db-json";
+import { knowledgeKind } from "./admin-knowledge-assets";
 
 export type QueueKey = "agent" | "owner" | "independent" | "risk";
 
@@ -24,6 +25,8 @@ export interface GovernanceTask {
   queue: QueueKey;
   title: string;
   object_type: string;
+  /** 对象类型的中文名；无对应类型时退回原键名。 */
+  object_label: string;
   object_id: string;
   object_revision: string | null;
   status: string;
@@ -155,6 +158,7 @@ function toTask(raw: RawTask, now: number): GovernanceTask {
     queue: raw.queue,
     title: title.length > 0 ? (title.length > 46 ? `${title.slice(0, 46)}…` : title) : "未命名对象",
     object_type: raw.object_type,
+    object_label: knowledgeKind(raw.object_type)?.label ?? raw.object_type,
     object_id: raw.object_id,
     object_revision: raw.object_revision,
     status: raw.status,
@@ -185,19 +189,19 @@ export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection
               r.started_at::text as created_at, coalesce(r.finished_at, r.started_at)::text as updated_at
          from control.production_runs r where r.status = 'RUNNING'
        union all
-       select 'agent', 'DLG', coalesce(d.root_task_ref, d.subtask_ref),
+       select 'agent', 'DLG', coalesce(nullif(d.root_task_ref,''), nullif(d.subtask_ref,''), 'Agent 委托'),
               'delegation', d.delegation_id::text, null,
               case when d.expires_at > now() then 'IN_WINDOW' else 'EXPIRED_OR_UNKNOWN' end,
               d.created_at::text, d.created_at::text
          from studio.delegations d
        union all
-       select 'independent', 'CAND', null,
+       select 'independent', 'CAND', c.gate_code || ' 候选 · ' || c.object_type,
               c.object_type, c.object_id::text, c.artifact_revision, c.candidate_status::text,
               c.submitted_at::text, c.submitted_at::text
          from control.gate_candidates c
         where c.candidate_status in ('SUBMITTED','HOLD')
        union all
-       select 'owner', 'OREV', null,
+       select 'owner', 'OREV', coalesce(nullif(o.object_type,''), '对象') || ' 待 Owner 责任确认',
               o.object_type, o.object_id::text, null, o.decision::text,
               o.reviewed_at::text, o.reviewed_at::text
          from control.owner_reviews o where o.decision is null
@@ -207,7 +211,7 @@ export async function projectGovernanceTasks(): Promise<GovernanceTaskProjection
               rt.created_at::text, rt.updated_at::text
          from public.research_tasks rt where rt.status = 'hold'
        union all
-       select 'risk', 'INV', left(coalesce(i.reason,''), 80),
+       select 'risk', 'INV', coalesce(nullif(left(i.reason,80),''), '失效事件待处置'),
               'invalidation_event', i.invalidation_event_id::text, null, i.disposition::text,
               i.created_at::text, i.created_at::text
          from control.invalidation_events i

@@ -476,6 +476,14 @@
 .admin__queue-head h2 {
   margin: 0;
 }
+/* 队列内分区标题：把「待办投影」与「可签核动作」分开，避免两个列表混在一起。 */
+.admin__queue-sub {
+  margin: 14px 0 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--mo-ink-700, #3a3a35);
+}
 .admin__queue-state {
   display: inline-flex;
   align-items: center;

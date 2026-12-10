@@ -933,8 +933,8 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                                 </span>
                               </div>
                               <div className="admin__asset-meta">
-                                {t.object_type} · <span className="admin__mono">{t.object_id.slice(0, 8)}</span>
-                                {t.object_revision ? ` · 修订 ${t.object_revision}` : ""} · 状态 {t.status}
+                                {t.object_label} · <span className="admin__mono">{t.object_id.slice(0, 8)}</span>
+                                {t.object_revision ? ` · 修订 ${t.object_revision.slice(0, 12)}` : ""} · 状态 {t.status}
                               </div>
                               <dl className="admin__queue-meta">
                                 <div><dt>谁在等</dt><dd>{t.who}</dd></div>
@@ -957,6 +957,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                   })()}
                   {q.live ? (
                     <>
+                      <h3 className="admin__queue-sub">可签核作品（独立审核动作）</h3>
                       {showLogin() ? (
                         <div className="admin__login">
                           <p className="admin__login-tip">请用审核者账号登录。</p>
