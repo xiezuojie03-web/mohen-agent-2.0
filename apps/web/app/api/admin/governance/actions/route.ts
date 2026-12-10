@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { OPERATOR_COOKIE, getSessionUser } from "../../../../../lib/auth";
+import { OPERATOR_COOKIE, getSessionUser, signDatabaseSessionToken } from "../../../../../lib/auth";
 import {
   listGovernanceActions,
   recordGovernanceAction,
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }
   const limit = Number(req.nextUrl.searchParams.get("limit") ?? 60);
-  const rows = await listGovernanceActions(String(token ?? ""), Number.isFinite(limit) ? limit : 60);
+  const rows = await listGovernanceActions(signDatabaseSessionToken(session), Number.isFinite(limit) ? limit : 60);
   return NextResponse.json({ ok: true, rows }, { headers: { "cache-control": "no-store" } });
 }
 
@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
   const key = text(body.idempotency_key) === "" ? randomUUID() : text(body.idempotency_key);
 
   const result = await recordGovernanceAction({
-    token: String(token ?? ""), actor: session.uid, taskRef, sourceTable,
+    token: signDatabaseSessionToken(session), actor: session.uid, taskRef, sourceTable,
     sourceId: text(body.source_id), objectRevision: text(body.object_revision) === "" ? null : text(body.object_revision),
     actionKind, decisionCode, reason, evidenceRefs: evidence,
     expectedVersion: text(body.expected_version) === "" ? null : text(body.expected_version),

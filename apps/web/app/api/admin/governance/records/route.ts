@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { OPERATOR_COOKIE, getSessionUser } from "../../../../../lib/auth";
+import { OPERATOR_COOKIE, getSessionUser, signDatabaseSessionToken } from "../../../../../lib/auth";
 import {
   getCrossDomainAuditIndex,
   getMigrationEventIndex,
@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
   if (!session || (!session.r.includes("operator") && !session.r.includes("reviewer"))) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }
-  const sess = String(token ?? "");
+  const sess = signDatabaseSessionToken(session);
   const which = req.nextUrl.searchParams.get("index");
 
   if (which === "audit") {

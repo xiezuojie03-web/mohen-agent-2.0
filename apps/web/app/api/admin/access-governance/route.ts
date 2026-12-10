@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { OPERATOR_COOKIE, getSessionUser } from "../../../../lib/auth";
+import { OPERATOR_COOKIE, getSessionUser, signDatabaseSessionToken } from "../../../../lib/auth";
 import {
   acceptAccessInvite,
   createAccessInvite,
@@ -41,7 +41,9 @@ async function guard(req: NextRequest): Promise<Guarded | NextResponse> {
   if (!session.r.includes("operator") && !session.r.includes("reviewer")) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }
-  return { token: String(token ?? ""), uid: session.uid };
+  // 交给库内的是专用短时数据库令牌（与库内 control.session_verification_keys 同钥），
+  // 不是浏览器 cookie：cookie 用 AUTH_SECRET 签，库内不认，传它会让身份判定恒为 null。
+  return { token: signDatabaseSessionToken(session), uid: session.uid };
 }
 
 export async function GET(req: NextRequest) {

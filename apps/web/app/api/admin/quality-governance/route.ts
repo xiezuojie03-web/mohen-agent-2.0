@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { OPERATOR_COOKIE, getSessionUser } from "../../../../lib/auth";
+import { OPERATOR_COOKIE, getSessionUser, signDatabaseSessionToken } from "../../../../lib/auth";
 import {
   approveMachineCheck,
   getQualityGovernance,
@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
   if (!session || (!session.r.includes("operator") && !session.r.includes("reviewer"))) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }
-  const snapshot = await getQualityGovernance(String(token ?? ""));
+  const snapshot = await getQualityGovernance(signDatabaseSessionToken(session));
   return NextResponse.json({ ok: true, ...snapshot }, { headers: { "cache-control": "no-store" } });
 }
 
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
   if (!session || (!session.r.includes("operator") && !session.r.includes("reviewer"))) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }
-  const sess = String(token ?? "");
+  const sess = signDatabaseSessionToken(session);
 
   let body: Record<string, unknown>;
   try {
