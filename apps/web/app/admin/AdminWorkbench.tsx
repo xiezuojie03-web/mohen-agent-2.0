@@ -179,6 +179,10 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
 
   const knowledgeCount = summary.entities.length + summary.stories.length;
 
+  // 体验合同 §6.5—§6.8（MAB-ADMIN-GOV-SUPPLEMENT-01）：四类队列是真实责任投影；
+  // 读不到就返回 null，由界面如实说明，不用静态卡片或样例顶替。
+  const queueProjection = (key: string) => overview?.queues?.find((q) => String(q.key) === key) ?? null;
+
   // A-10：把当前工作区与选中治理任务同步给唯一宿主的最小情境（通知重读，不产生事件）。
   adminWorkspaceRef.current = active;
   const selectedPending = pending.find((w) => w.work_id === selectedTaskId) ?? null;
@@ -333,8 +337,9 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   }, []);
 
   useEffect(() => {
-    // 只在治理总览工作区读总览：其余工作区不需要这份聚合，不必多占一次库连接。
-    if (isOperator && active === 0) void refreshOverview();
+    // 治理总览与待治理工作共用这份聚合（待治理工作的四类队列投影也在其中）：
+    // 只在两个工作区读取，其余工作区不必多占一次库连接。
+    if (isOperator && (active === 0 || active === 1)) void refreshOverview();
   }, [isOperator, active, refreshOverview]);
 
   useEffect(() => {
@@ -786,20 +791,28 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
               <div className="admin__panel">
                 <h2>四类主队列概览</h2>
                 <ul className="admin__queue-overview">
-                  {GOVERNANCE_QUEUES.map((q) => (
-                    <li key={q.key}>
-                      <button type="button" className="admin__queue-overview-item" onClick={() => { setActive(1); setFeedback(null); }}>
-                        <span className={`admin__queue-state admin__queue-state--${q.state}`}>
-                          {QUEUE_STATE_LABELS[q.state]}
-                        </span>
-                        <strong>{q.label}</strong>
-                        <span className="admin__queue-overview-note">{q.note}</span>
-                      </button>
-                    </li>
-                  ))}
+                  {GOVERNANCE_QUEUES.map((q) => {
+                    const p = queueProjection(q.key);
+                    return (
+                      <li key={q.key}>
+                        <button type="button" className="admin__queue-overview-item" onClick={() => { setActive(1); setFeedback(null); }}>
+                          <span className={`admin__queue-state admin__queue-state--${q.state}`}>
+                            {QUEUE_STATE_LABELS[q.state]}
+                          </span>
+                          <strong>{q.label}</strong>
+                          <span className="admin__queue-overview-note">
+                            {p
+                              ? `待办 ${p.total} 件${p.overdue > 0 ? ` · 列出样本内超承诺时限 ${p.overdue} 件` : ""}${p.lastAt ? ` · 最近进展 ${p.lastAt.slice(0, 16)}` : " · 暂无进展记录"}`
+                              : "待办数读取中或读取失败"}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
                 <p className="admin__asset-meta">
-                  队列状态只反映当前读取路径是否接通；未接通不等于队列为空，也不以静态卡片冒充 Live。
+                  待办数为真实业务行的责任分流投影（按队列规则从生产运行、研究任务、委托、门候选、失效事件推出），不是平台 KPI；
+                  未接通状态指该队列的处置动作尚未接入，不等于队列为空。
                   <span className="admin__read-at">读取时间：{queueReadAt ?? "—"}</span>
                 </p>
               </div>
@@ -848,16 +861,36 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                 队列是跨工作区任务入口，不是第五种工作区；每条任务只有一个 primary_queue，聚合为只读投影并引用原始表主键与版本，不复制决定真源。
                 <span className="admin__read-at">读取时间：{queueReadAt ?? "—"}</span>
               </p>
-              {/* A-02：统一治理任务投影服务尚不存在，如实声明，不拿静态卡片或演示夹具冒充。 */}
               <div className="admin__panel">
                 <h2>统一治理任务投影</h2>
-                <div className="admin__empty">
-                  统一 GovernanceTask 投影服务尚未接入（H-13/HOLD），未以静态卡片冒充 Live。
-                  现行可用入口是下方四个队列，其中只有「独立审核/专业Gate等待队列」已接通真实数据。
-                </div>
-                <p className="admin__asset-meta">
-                  统一投影为只读视图，引用原始表主键与版本；队列迁移必须有事件，源对象状态与原始审计不被投影覆盖。
-                </p>
+                {overviewStatus === "failed" ? (
+                  <div className="admin__empty">治理任务投影读取失败，未以静态卡片冒充。</div>
+                ) : !overview ? (
+                  <div className="admin__empty">读取中…</div>
+                ) : (
+                  <>
+                    <table className="admin__table">
+                      <thead>
+                        <tr><th>队列</th><th>待办</th><th>样本内超时限</th><th>最近进展</th></tr>
+                      </thead>
+                      <tbody>
+                        {(overview.queues ?? []).map((q) => (
+                          <tr key={q.key}>
+                            <td>{GOVERNANCE_QUEUES.find((x) => x.key === q.key)?.label ?? q.key}</td>
+                            <td><strong>{q.total}</strong></td>
+                            <td>{q.overdue}</td>
+                            <td className="admin__mono">{q.lastAt ? q.lastAt.slice(0, 16) : "—"}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p className="admin__asset-meta">
+                      共 {(overview.queues ?? []).reduce((s, q) => s + q.total, 0)} 件待办，其中列出样本内 {overview.overdueTasks} 件超过承诺时限。
+                      每件只有一个队列归属，编号为原始行主键前 8 位，可在沟通与审计中引用。
+                      承诺时限：Owner待决策 2 个工作日、独立审核/专业Gate 5 个工作日、异常与风险 24 小时（体验合同 §6.6）；逾期只做提醒，系统不代任何责任方决定。
+                    </p>
+                  </>
+                )}
               </div>
               {GOVERNANCE_QUEUES.map((q) => (
                 <div className="admin__panel" key={q.key}>
@@ -872,6 +905,56 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                     <div><dt>进入条件</dt><dd>{q.entryCondition}</dd></div>
                     <div><dt>动作边界</dt><dd>{q.actionBoundary}</dd></div>
                   </dl>
+                  {(() => {
+                    const p = queueProjection(q.key);
+                    if (!p) return null;
+                    if (p.total === 0) {
+                      return (
+                        <div className="admin__empty">
+                          该队列真实为空：源表当前没有匹配行，不以演示数据填充。
+                        </div>
+                      );
+                    }
+                    return (
+                      <>
+                        <p className="admin__asset-meta">
+                          共 {p.total} 件，列出最近 {p.tasks.length} 件（按最近进展倒序）。
+                        </p>
+                        <div className="admin__assets">
+                          {p.tasks.map((t) => (
+                            <div className="admin__asset" key={t.task_id}>
+                              <div className="admin__asset-head">
+                                <span className="admin__asset-title">{t.task_id} · {t.title}</span>
+                                <span style={{ display: "flex", gap: 6 }}>
+                                  {t.overdue ? <span className="admin__pill is-bad">超承诺时限</span> : null}
+                                  {t.stalled_days != null ? (
+                                    <span className="admin__pill is-warn">{t.stalled_days} 天无进展</span>
+                                  ) : null}
+                                </span>
+                              </div>
+                              <div className="admin__asset-meta">
+                                {t.object_type} · <span className="admin__mono">{t.object_id.slice(0, 8)}</span>
+                                {t.object_revision ? ` · 修订 ${t.object_revision}` : ""} · 状态 {t.status}
+                              </div>
+                              <dl className="admin__queue-meta">
+                                <div><dt>谁在等</dt><dd>{t.who}</dd></div>
+                                <div><dt>卡在哪</dt><dd>{t.wait}</dd></div>
+                                <div><dt>风险</dt><dd>{t.risk}</dd></div>
+                                <div><dt>下一步</dt><dd>{t.next}</dd></div>
+                                <div>
+                                  <dt>时间线</dt>
+                                  <dd>
+                                    {t.created_at ? `创建 ${t.created_at.slice(0, 16)}` : "创建时间未知"}
+                                    {t.updated_at ? ` · 最近进展 ${t.updated_at.slice(0, 16)}` : ""}
+                                  </dd>
+                                </div>
+                              </dl>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    );
+                  })()}
                   {q.live ? (
                     <>
                       {showLogin() ? (
@@ -930,7 +1013,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                     <div className="admin__empty">
                       {q.note}
                       <br />
-                      到门即停：本批次不新增表、Route、RLS 或权限（{q.holdId}/HOLD）。
+                      只读责任投影已接通：上方待办来自真实业务行。派发与决定动作尚未接入（{q.holdId}/HOLD），到门即停，不在此代任何责任方处理。
                     </div>
                   )}
                 </div>

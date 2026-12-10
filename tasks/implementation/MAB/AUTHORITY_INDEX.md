@@ -507,3 +507,15 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 | 未完成/保持 HOLD | STC-03 仍剩 S-04（历史正文读取/diff/restore）、A-02（统一 GovernanceTask/primary_queue/迁移事件投影）、A-05（AssetReviewDecision）、A-06（Membership/Grant/Invite）、A-07（CheckRun/QualityReport）、A-08（AuditEvent 索引）；STC-05 仍剩 C-02（HOME→WATCH Demo 精确 handoff）、C-03（EXP↔WATCH，依赖 H-13）、C-04（Studio→Admin→WATCH，依赖 STC-03 发布链）；W-02/W-03/W-04、Live 个人数据、Runtime/DB/RLS/GRANT/Storage、H-12/H-13/H-18 继续 HOLD。 | PLAN V1.71 §7.2；B3 §11.5.9/§11.6.11/§11.8.6/§11.9.1 | 后续 STC-03/04/05 内部批次与 STC-06 最终集成 |
 
 - **边界：** 本批次不声明 Demo/Live 全旅程通过、产品体验验收或 Owner 签收；`MAB-STC-01-DESIGN-AUDIT-01` 与 STC-02 报告 V1.0 的 FAIL 历史基线不撤销；部署浏览器矩阵、物理真机与真实屏幕阅读器仍 NOT_RUN。
+
+## 33. 2026-12-10｜治理工作面四条设计补充获 Owner 签认（MAB-ADMIN-GOV-SUPPLEMENT-01）
+
+| 决策/任务ID | 正式结论与效力 | 当前main依据 | 下游用途 |
+|---|---|---|---|
+| MAB-ADMIN-GOV-SUPPLEMENT-01 | Owner 于 2026-12-10 对执行方按「用户适用角度」提出的四条补充设计回答「都认可」，据此四条成为 Admin 治理工作面的**现行体验合同条款**（写入 `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §6.5—§6.9）：①**任务身份与责任信息**——每件待办须显示任务编号、标题、精确对象与修订、所属队列、责任方、卡住原因、风险、下一步、参与人、时间线；队列与任务是责任投影、不得成为第二业务真源；②**承诺时限与逾期显形**——Owner待决策 2 个工作日、独立审核/专业Gate 5 个工作日、异常与风险 24 小时；逾期只在总览显形「卡在我这里 N 件／卡在别人那里 M 件」，系统不得代任何责任方决定、不得自动关闭/通过/降级，且时限不得与 `valid_until` 语义混用；③**五类复审变化到队列与决定的固定对照**——内容变化→作品复核（补证/驳回修订/限制公开/观察）、依赖变化→资产影响复核（只限制受影响用途/整体复核）、权利或作用域变化→异常与风险（补许可/限制公开/停止公开）、用途或消费方变化→用途分级（授予研究用途/拒绝公开传播）、政策版本变化→质控重跑（按新规则重检/维持旧结论并登记理由），运营不得在 Admin 内签发知识 G0—G5；④**「观察」语义与负责人视角**——观察只记录不改状态、时限到期自动回队列并标逾期，只有补证完成/限制用途/驳回修订/停止公开才改变可见性；另提供按周负责人视角（新进、关闭、平均停留、积压趋势、按责任方分组），数字用于发现问题、不得做成个人排行或 KPI。本签认**仅**为体验设计条款，不授权新增业务真源、不授权写动作（派发/决定/回执）、不授权生产 DB/RLS/GRANT/Storage/Runtime 变更；写动作须逐项单独授权。 | Owner 2026-12-10 指令「都认可」；`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §6.5—§6.9；`governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §15.4（八工作区/四队列/六路径、队列为责任分流投影）、第 156 行（Admin 责任分离）；`tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html` `#adminWorkspace`（`Q` 四队列、`T` 任务字段、`taskMeta`、六条路径、overview 首屏文案）；`tasks/implementation/MAB/progress.md` 同日回执 | Admin 待治理工作真实投影施工（四队列接真实业务对象）、五类变化接队列与决定选项、逾期与负责人视角、后续写动作的授权申请依据 |
+
+| 来源 | 读取范围 | 用途 |
+|---|---|---|
+| `specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` | §6.5—§6.9（本次新增） | 四条补充设计的唯一现行文本 |
+| `governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` | §15.4；第 79/81/83/156 行 | Admin 定位、责任分离、运营审核≠知识签发 |
+| R4 `#adminWorkspace` | `Q`、`T`、`taskMeta`、`P`（六路径）、overview 首屏文案 | 屏幕级基线与任务字段来源 |

@@ -6,6 +6,7 @@ import { queryRows } from "@mohen/data-access";
 import { readJsonColumn } from "./db-json";
 import { listKnowledgeKindCounts, knowledgeKind } from "./admin-knowledge-assets";
 import { listWorkInventory } from "./work-qualification-status";
+import { projectGovernanceTasks, type QueueProjection } from "./admin-governance-tasks";
 
 /** 账号分类：真实运营 / 测试账号 / 机器评审 / 探针账号。 */
 export type AccountClass = "real" | "test" | "machine" | "probe";
@@ -82,6 +83,10 @@ export interface AdminOverview {
   candidates: { submitted: number; consumed: number; hold: number };
   risk: AdminRisk;
   recent: RecentDecision[];
+  /** 四类主队列的真实责任投影（体验合同 §6.5—§6.8）；队列是投影，不是业务真源。 */
+  queues: QueueProjection[];
+  /** 投影样本内超过承诺时限的待办数；如实标注为样本，不做全量断言。 */
+  overdueTasks: number;
   readAt: string;
 }
 
@@ -100,7 +105,7 @@ export async function getAdminOverview(): Promise<AdminOverview> {
   // 账号/签发/候选三面合并成一次往返：同一批聚合，分开查只会多付三次连接与往返。
   // 「当前有效」只统计有内容指纹的签发行——没有指纹的历史行本就不可为当前有效，
   // 对其调用判定函数既改变不了结果，又让 711 行白跑一遍。
-  const [agg, kindCounts, inventory] = await Promise.all([
+  const [agg, kindCounts, inventory, governance] = await Promise.all([
     queryRows(
       `with u as (
          select count(*)::int as total,
@@ -158,6 +163,7 @@ export async function getAdminOverview(): Promise<AdminOverview> {
     }>>,
     listKnowledgeKindCounts(),
     listWorkInventory(),
+    projectGovernanceTasks(),
   ]);
 
   const u = agg[0] ?? {
@@ -225,6 +231,8 @@ export async function getAdminOverview(): Promise<AdminOverview> {
       current: r.current === true || r.current === "t",
       at: r.at == null ? null : String(r.at),
     })),
+    queues: governance.queues,
+    overdueTasks: governance.overdue,
     readAt: new Date().toISOString(),
   };
 }

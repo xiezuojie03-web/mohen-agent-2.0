@@ -89,6 +89,87 @@ test("A-01 governance overview shows risk items and recent decisions as read-onl
   await expect(recent.getByRole("button", { name: /签/ })).toHaveCount(0);
 });
 
+test("A-02 governance queues project who waits, what blocks and the next step", async ({ page }) => {
+  // 呈现契约（体验合同 §6.5—§6.8）：每件待办必须写清谁在等/卡在哪/风险/下一步，并标出超承诺时限。
+  // 数字与编号为样本，真实投影由运营账号在线上复验。
+  await page.route("**/api/auth/me", (route) => route.fulfill({
+    json: { authenticated: true, user: { user_id: "u-operator-sample", email: "operator@example.com", username: "运营", roles: ["operator"] } },
+  }));
+  const task = (over: Record<string, unknown>) => ({
+    task_id: "X-00000000", queue: "independent", title: "样例任务",
+    object_type: "source_version", object_id: "00000000-0000", object_revision: "rev-1", status: "SUBMITTED",
+    who: "独立审核者 / 专业 Gate", wait: "等待独立主体签发", risk: "无有效资格时下游消费必须被拒绝",
+    next: "等待独立签发回执", created_at: "2026-12-08 10:00:00", updated_at: "2026-12-08 10:00:00",
+    stale_hours: 10, overdue: false, stalled_days: null, ...over,
+  });
+  await page.route("**/api/admin/overview", (route) => route.fulfill({
+    json: {
+      ok: true,
+      overview: {
+        users: { total: 1, active: 1, real: 1, test: 0, machine: 0, probe: 0 },
+        works: { total: 0, published: 0, watchable: 0, needsResign: 0, neverQualified: 0, unpublished: 0 },
+        knowledge: { kinds: 0, rows: 0, validObjects: 0, notCurrent: 0 },
+        gates: { audits: 0, current: 0, independent: 0, legacyUntrusted: 0, machineSigned: 0, ownerSigned: 0 },
+        candidates: { submitted: 35, consumed: 0, hold: 10 },
+        risk: { invalidationTotal: 22, blocked: 22, unknownDependency: 0, lastAt: "2026-11-12 14:02:40", byDisposition: [] },
+        recent: [],
+        queues: [
+          { key: "agent", total: 0, overdue: 0, byResponsible: [], tasks: [], lastAt: null },
+          { key: "owner", total: 0, overdue: 0, byResponsible: [], tasks: [], lastAt: null },
+          {
+            key: "independent", total: 35, overdue: 1, lastAt: "2026-12-09 14:12:21",
+            byResponsible: [{ who: "独立审核者 / 专业 Gate", n: 1, overdue: 1 }],
+            tasks: [task({ task_id: "CAND-aaaaaaaa", title: "来源版本 G0 候选", overdue: true, stale_hours: 130 })],
+          },
+          {
+            key: "risk", total: 22, overdue: 0, lastAt: "2026-11-12 14:02:40",
+            byResponsible: [{ who: "Owner + 墨痕协作", n: 1, overdue: 0 }],
+            tasks: [task({
+              task_id: "INV-bbbbbbbb", queue: "risk", title: "来源撤权导致资格失效",
+              object_type: "invalidation_event", object_id: "bbbbbbbb-2222", object_revision: null, status: "BLOCKED",
+              who: "Owner + 墨痕协作", wait: "失效事件未处置（BLOCKED），受影响消费保持阻断",
+              next: "核对受影响对象；修复后按原业务服务重验",
+            })],
+          },
+        ],
+        overdueTasks: 1,
+        readAt: "2026-12-10T02:00:00.000Z",
+      },
+    },
+  }));
+
+  await page.goto("/admin");
+  await page.getByRole("button", { name: /待治理工作/ }).click();
+  await expect(page.locator("h1")).toHaveText("待治理工作");
+
+  // 投影汇总：每件只属一个队列，逾期按承诺时限计算。
+  const projection = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "统一治理任务投影" }) });
+  await expect(projection).toContainText("独立审核/专业Gate等待队列");
+  await expect(projection).toContainText("35");
+  await expect(projection).toContainText("22");
+  await expect(projection).toContainText("Owner待决策 2 个工作日");
+
+  // 空队列如实说明，不填样例。
+  const agentPanel = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "Agent自动处理队列" }) });
+  await expect(agentPanel).toContainText("该队列真实为空");
+
+  // 有任务时必须写明谁在等、卡在哪、风险、下一步，并标出超承诺时限。
+  const independent = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "独立审核/专业Gate等待队列" }) });
+  await expect(independent).toContainText("CAND-aaaaaaaa");
+  for (const label of ["谁在等", "卡在哪", "风险", "下一步", "时间线"]) {
+    await expect(independent).toContainText(label);
+  }
+  await expect(independent).toContainText("等待独立主体签发");
+  await expect(independent).toContainText("超承诺时限");
+
+  const riskPanel = page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "异常与风险处理队列" }) });
+  await expect(riskPanel).toContainText("INV-bbbbbbbb");
+  await expect(riskPanel).toContainText("失效事件未处置");
+
+  // 只读投影：队列面板内不得出现派发或决定入口。
+  await expect(page.locator(".admin__panel").getByRole("button", { name: /派发|决定|批准/ })).toHaveCount(0);
+});
+
 test("A-01 work-to-govern shows four queues, only independent review live", async ({ page }) => {
   await page.goto("/admin");
   await page.getByRole("button", { name: /待治理工作/ }).click();
@@ -100,7 +181,7 @@ test("A-01 work-to-govern shows four queues, only independent review live", asyn
     await expect(page.locator(".admin__panel h2", { hasText: label })).toBeVisible();
   }
   await expect(page.locator(".admin__panel").filter({ has: page.locator("h2", { hasText: "独立审核/专业Gate等待队列" }) })).toContainText("请用审核者账号登录。");
-  await expect(page.getByText(/到门即停：本批次不新增表、Route、RLS 或权限（H-13\/HOLD）。/)).toHaveCount(3);
+  await expect(page.getByText(/只读责任投影已接通：上方待办来自真实业务行。/)).toHaveCount(3);
 });
 
 test("A-02 quality control and records stay honest HOLD until H-13 closes", async ({ page }) => {
