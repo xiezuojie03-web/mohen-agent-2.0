@@ -21,13 +21,29 @@ test("P-01 five regions render with honest overview and no invented data", async
   await expect(page.locator(".personal__regions")).toContainText("继续体验");
   await expect(page.locator(".personal__regions")).toContainText("我的旅程");
   await expect(page.locator(".personal__regions")).toContainText("个人资料与控制");
-  // 默认区域为探索概览：五区域状态卡全部诚实未接入。
-  await expect(page.locator(".personal__region-card")).toHaveCount(5);
-  await expect(page.locator(".personal__region-card")).toHaveCount(5);
-  for (const status of await page.locator(".personal__region-card .personal__status").allTextContents()) {
+  // 默认区域为探索概览：R4 双栏六项（B3 §11.7.1 第3条），左栏主线/值得继续/兴趣连接，右栏候选/旅程/札记。
+  await expect(page.locator(".personal__overview-grid")).toHaveCount(1);
+  await expect(page.locator(".personal__overview-col")).toHaveCount(2);
+  await expect(page.locator(".personal__thread-card")).toContainText("YOUR CURRENT THREAD");
+  await expect(page.locator(".personal__panel-card")).toHaveCount(7);
+  await expect(page.locator(".personal__panel-card .personal__panel-title")).toContainText([
+    "值得继续",
+    "兴趣脉络 · 最近的连接",
+    "可能的新联系",
+    "我的旅程",
+    "最近留下的札记",
+    "最近收藏",
+    "专题集",
+  ]);
+  // 未接入面板如实标注 HOLD，不以空态冒充已接通。
+  await expect(page.locator(".personal__hold-block")).toHaveCount(4);
+  for (const status of await page.locator(".personal__hold-block .personal__status").allTextContents()) {
     expect(status).toContain("未接入");
   }
-  await expect(page.locator(".personal__overview-note")).toContainText("不展示任何伪造的兴趣、进度或收藏");
+  // Personal Rail：引语块与「墨痕在场」是 R4 版面的一部分。
+  await expect(page.locator(".personal__rail")).toContainText("YOUR EXPLORATION WORLD");
+  await expect(page.locator(".personal__rail-foot")).toContainText("墨痕在场");
+  await expect(page.locator(".personal__overview")).toContainText("不展示任何伪造的兴趣、进度或收藏");
   // 页面不得出现伪造的推荐/兴趣/进度内容。
   const body = await page.locator("body").innerText();
   expect(body).not.toContain("你可能喜欢");
@@ -118,6 +134,19 @@ test("STC-04 Demo: personal space shows DemoActor identity and five-zone Demo in
 
   await page.goto("/personal");
   await expect(page.locator(".personal__demo-banner")).toContainText("演示模式｜数据均为模拟｜不会写入真实业务");
+
+  // 概览按 R4 双栏呈现：主线来自已确认兴趣（不是推断），候选标注「推测 · 待确认」。
+  await expect(page.locator(".personal__thread-card")).toContainText("你正在从「水乡古桥」继续行走");
+  await expect(page.locator(".personal__panel-card").first()).toContainText("值得继续");
+  await expect(page.locator(".personal__panel-card").first()).toContainText("金泽水乡脉络");
+  await expect(page.locator(".personal__panel-card .personal__candidate").first()).toContainText("推测 · 待确认");
+  await expect(page.locator(".personal__panel-card .personal__panel-title")).toContainText([
+    "值得继续",
+    "兴趣脉络 · 最近的连接",
+    "可能的新联系",
+    "我的旅程",
+    "最近留下的札记",
+  ]);
 
   // 控制区展示 DemoActor 身份，不映射真实用户。
   await page.getByRole("tab", { name: "个人资料与控制" }).click();

@@ -915,3 +915,246 @@
   color: var(--mo-danger, #b91c1c);
   margin: 8px 0 0;
 }
+
+/* === R4 Personal Rail 与探索概览（B3 §11.7.1 第1、3条；PDW-05 R3 舞台）=== */
+.personal__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  border-right: 1px solid var(--mo-line);
+  padding-right: 16px;
+  position: sticky;
+  top: 72px;
+  align-self: start;
+}
+
+.personal__rail .personal__head {
+  margin-bottom: 0;
+}
+
+.personal__regions {
+  border-right: none;
+  padding-right: 0;
+  position: static;
+}
+
+.personal__rail-foot {
+  border-top: 1px solid var(--mo-line);
+  padding-top: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mo-ink-700);
+}
+
+.personal__rail-foot strong {
+  display: block;
+  font-size: 14px;
+  color: var(--mo-ink-900);
+  margin-bottom: 6px;
+}
+
+.personal__rail-foot p {
+  margin: 0;
+}
+
+.personal__overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.personal__overview-col {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.personal__thread-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-panel);
+  background: linear-gradient(125deg, #fffefa 0%, #f0f5ef 100%);
+  padding: 24px 26px;
+}
+
+.personal__thread-eyebrow {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--mo-muted);
+  margin-bottom: 10px;
+}
+
+.personal__thread-quote {
+  font-family: var(--mo-font-editorial);
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--mo-ink-900);
+  margin: 0 0 12px;
+}
+
+.personal__thread-subline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mo-ink-700);
+  margin: 0;
+}
+
+.personal__panel-card {
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-panel);
+  background: var(--mo-surface);
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.personal__panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.personal__panel-head .personal__panel-title {
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.personal__panel-sub {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--mo-muted);
+  margin: 0;
+}
+
+.personal__panel-count {
+  font-family: var(--mo-font-editorial);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--mo-ink-900);
+}
+
+.personal__link-btn {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 2px 0;
+  font-size: 12.5px;
+  font-family: var(--mo-font-ui);
+  color: var(--mo-teal-700);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.personal__link-btn:hover {
+  text-decoration: underline;
+}
+
+.personal__hold-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px dashed var(--mo-line);
+  border-radius: var(--mo-radius-card);
+  background: var(--mo-paper-50);
+  padding: 14px 16px;
+}
+
+.personal__hold-note {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mo-ink-700);
+  margin: 0;
+}
+
+.personal__stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.personal__stack-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--mo-line);
+  border-radius: var(--mo-radius-card);
+  background: #fff;
+  padding: 10px 12px;
+}
+
+.personal__stack-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.personal__stack-body strong {
+  font-size: 14px;
+  color: var(--mo-ink-900);
+}
+
+.personal__stack-body small {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mo-muted);
+}
+
+.personal__tag {
+  display: inline-block;
+  font-size: 11.5px;
+  color: var(--mo-ink-700);
+  background: var(--mo-paper-100);
+  border: 1px solid var(--mo-line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+.personal__tag--warm {
+  color: var(--mo-warm-accent);
+  border-color: var(--mo-warm-accent);
+  background: #f8f3e9;
+}
+
+@media (max-width: 1050px) {
+  .personal__overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .personal__rail {
+    display: block;
+    border-right: none;
+    padding-right: 0;
+    position: static;
+  }
+
+  .personal__rail .personal__head {
+    margin-bottom: 16px;
+  }
+
+  .personal__rail-foot {
+    display: none;
+  }
+
+  .personal__thread-card {
+    padding: 18px;
+  }
+
+  .personal__thread-quote {
+    font-size: 18px;
+  }
+}

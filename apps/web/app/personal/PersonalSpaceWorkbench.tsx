@@ -253,33 +253,41 @@ export default function PersonalSpaceWorkbench() {
         </p>
       )}
 
-      <header className="personal__head">
-        <span className="personal__eyebrow">Personal Space</span>
-        <h1 className="personal__title">个人空间</h1>
-        <p className="personal__intro">
-          {demo
-            ? "这是演示模式下的个人空间：五区展示 R4 交互形态，所有数据均为模拟夹具，不写真实业务。"
-            : "个人空间是你与墨痕共同积累兴趣脉络与体验连续性的地方。收藏、专题集与札记已读取你自己账户的真实数据；兴趣、继续体验与旅程尚未接入，这里只展示诚实的未接入状态。"}
-        </p>
-      </header>
-
       <div className="personal__shell">
-        <nav className="personal__regions" role="tablist" aria-label="个人空间区域">
-          {PERSONAL_REGIONS.map((region) => (
-            <button
-              key={region.key}
-              type="button"
-              role="tab"
-              id={`personal-tab-${region.key}`}
-              aria-selected={active === region.key}
-              aria-controls={`personal-panel-${region.key}`}
-              className={`personal__region-tab${active === region.key ? " is-active" : ""}`}
-              onClick={() => setActive(region.key)}
-            >
-              {region.label}
-            </button>
-          ))}
-        </nav>
+        {/* R4 桌面：左侧 Personal Rail（引语＋五区＋墨痕在场），右侧主舞台（B3 §11.7.1）。 */}
+        <aside className="personal__rail" aria-label="个人空间导航">
+          <header className="personal__head">
+            <span className="personal__eyebrow">YOUR EXPLORATION WORLD</span>
+            <h1 className="personal__title">个人空间</h1>
+            <p className="personal__intro">
+              {demo
+                ? "让过去的探索留下线索，让新的发现继续生长。演示模式下所有个人数据均为模拟夹具，不写真实业务。"
+                : "让过去的探索留下线索，让新的发现继续生长。收藏、专题集与札记读取你自己账户的真实数据；兴趣、继续体验与我的旅程未接入时如实标注。"}
+            </p>
+          </header>
+
+          <nav className="personal__regions" role="tablist" aria-label="个人空间区域">
+            {PERSONAL_REGIONS.map((region) => (
+              <button
+                key={region.key}
+                type="button"
+                role="tab"
+                id={`personal-tab-${region.key}`}
+                aria-selected={active === region.key}
+                aria-controls={`personal-panel-${region.key}`}
+                className={`personal__region-tab${active === region.key ? " is-active" : ""}`}
+                onClick={() => setActive(region.key)}
+              >
+                {region.label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="personal__rail-foot">
+            <strong>墨痕在场</strong>
+            <p>你可以随时整理兴趣、接续探索，或只是安静地看看自己走过的路。</p>
+          </div>
+        </aside>
 
         <section
           role="tabpanel"
@@ -288,8 +296,8 @@ export default function PersonalSpaceWorkbench() {
           className="personal__panel"
         >
           {demo && snapshot
-            ? renderDemoZone(active, snapshot)
-            : renderLiveZone(active, identity, identityState, live)}
+            ? renderDemoZone(active, snapshot, setActive)
+            : renderLiveZone(active, identity, identityState, live, setActive)}
         </section>
       </div>
 
@@ -302,10 +310,14 @@ export default function PersonalSpaceWorkbench() {
   );
 }
 
-function renderDemoZone(active: PersonalRegionKey, snapshot: PersonalDemoSnapshot) {
+function renderDemoZone(
+  active: PersonalRegionKey,
+  snapshot: PersonalDemoSnapshot,
+  onGoZone: (zone: PersonalRegionKey) => void,
+) {
   switch (active) {
     case "overview":
-      return <DemoOverviewPanel snapshot={snapshot} />;
+      return <DemoOverviewPanel snapshot={snapshot} onGoZone={onGoZone} />;
     case "interest":
       return <DemoInterestPanel snapshot={snapshot} />;
     case "continue":
@@ -322,8 +334,9 @@ function renderLiveZone(
   identity: MeUser | null,
   identityState: "LOADING" | "READY" | "ERROR",
   live: LivePersonalData,
+  onGoZone: (zone: PersonalRegionKey) => void,
 ) {
-  if (active === "overview") return <LiveOverview live={live} />;
+  if (active === "overview") return <LiveOverview live={live} onGoZone={onGoZone} />;
   if (active === "control") return <LiveControl identity={identity} identityState={identityState} live={live} />;
   return <LiveEmptyRegion regionKey={active} />;
 }
@@ -334,9 +347,19 @@ const RELATION_LABELS: Record<string, string> = {
   FOLLOW: "关注",
 };
 
-function LiveOverview({ live }: { live: LivePersonalData }) {
+function LiveOverview({
+  live,
+  onGoZone,
+}: {
+  live: LivePersonalData;
+  onGoZone: (zone: PersonalRegionKey) => void;
+}) {
   const loading = live.state === "LOADING";
-  const activeGrants = live.grants.filter((g) => g.status === "ACTIVE").length;
+  const overviewState = derivePersonalRegionState("overview");
+  const interestState = derivePersonalRegionState("interest");
+  const continueState = derivePersonalRegionState("continue");
+  const journeyState = derivePersonalRegionState("journey");
+
   return (
     <div className="personal__overview">
       {loading && <p className="personal__overview-note">正在读取你的个人数据…</p>}
@@ -350,91 +373,175 @@ function LiveOverview({ live }: { live: LivePersonalData }) {
           部分个人域服务未返回：{live.failures.join("、")}；其余为真实数据。
         </p>
       )}
+      <p className="personal__overview-note">{overviewState.note}</p>
 
-      <div className="personal__demo-summary" aria-label="个人空间概览">
-        <SummaryCard label="收藏" value={live.saves.length} />
-        <SummaryCard label="专题集" value={live.collections.length} />
-        <SummaryCard label="札记" value={live.notes.length} />
-        <SummaryCard label="标签" value={live.tags.length} />
-        <SummaryCard label="生效授权" value={activeGrants} hint="默认 DENY" />
+      {/* R4 探索概览：左栏为主线／值得继续／兴趣连接，右栏为候选／旅程／札记（B3 §11.7.1 第3条）。 */}
+      <div className="personal__overview-grid">
+        <div className="personal__overview-col">
+          <article className="personal__thread-card">
+            <span className="personal__thread-eyebrow">YOUR CURRENT THREAD</span>
+            <p className="personal__thread-quote">你的主动表达与已确认主线还读不到：兴趣脉络服务未接入。</p>
+            <p className="personal__thread-subline">
+              <span className="personal__status">未接入 HOLD · {interestState.holdId}</span>
+              兴趣必须由你确认；点击、停留与观看不会被当作兴趣。
+            </p>
+          </article>
+
+          <section className="personal__panel-card" aria-labelledby="personal-live-continue">
+            <div className="personal__panel-head">
+              <div>
+                <h2 className="personal__panel-title" id="personal-live-continue">
+                  值得继续
+                </h2>
+                <p className="personal__panel-sub">从上一次有效的 Checkpoint 接着走</p>
+              </div>
+              <button type="button" className="personal__link-btn" onClick={() => onGoZone("continue")}>
+                查看继续体验 →
+              </button>
+            </div>
+            <div className="personal__hold-block">
+              <span className="personal__status">未接入 HOLD · {continueState.holdId}</span>
+              <p className="personal__hold-note">{continueState.note}</p>
+            </div>
+          </section>
+
+          <section className="personal__panel-card" aria-labelledby="personal-live-interest">
+            <div className="personal__panel-head">
+              <div>
+                <h2 className="personal__panel-title" id="personal-live-interest">
+                  兴趣脉络 · 最近的连接
+                </h2>
+                <p className="personal__panel-sub">从一个主题，看见相邻的问题</p>
+              </div>
+              <button type="button" className="personal__link-btn" onClick={() => onGoZone("interest")}>
+                展开脉络 →
+              </button>
+            </div>
+            <div className="personal__hold-block">
+              <span className="personal__status">未接入 HOLD · {interestState.holdId}</span>
+              <p className="personal__hold-note">{interestState.note}</p>
+            </div>
+          </section>
+        </div>
+
+        <div className="personal__overview-col">
+          <section className="personal__panel-card" aria-labelledby="personal-live-candidates">
+            <div className="personal__panel-head">
+              <div>
+                <h2 className="personal__panel-title" id="personal-live-candidates">
+                  可能的新联系
+                </h2>
+                <p className="personal__panel-sub">墨痕提出的候选，等你决定</p>
+              </div>
+              <span className="personal__status">候选未接入</span>
+            </div>
+            <div className="personal__hold-block">
+              <p className="personal__hold-note">
+                Agent 候选只来自服务端建议，只有你确认后才成为正式兴趣；候选服务未接入时这里不列出任何候选，也不按行为推断补齐。
+              </p>
+            </div>
+          </section>
+
+          <section className="personal__panel-card" aria-labelledby="personal-live-journey">
+            <div className="personal__panel-head">
+              <div>
+                <h2 className="personal__panel-title" id="personal-live-journey">
+                  我的旅程
+                </h2>
+                <p className="personal__panel-sub">正在展开的个人探索</p>
+              </div>
+              <button type="button" className="personal__link-btn" onClick={() => onGoZone("journey")}>
+                全部旅程 →
+              </button>
+            </div>
+            <div className="personal__hold-block">
+              <span className="personal__status">未接入 HOLD · {journeyState.holdId}</span>
+              <p className="personal__hold-note">{journeyState.note}</p>
+            </div>
+          </section>
+
+          <section className="personal__panel-card" aria-labelledby="personal-live-notes">
+            <div className="personal__panel-head">
+              <div>
+                <h2 className="personal__panel-title" id="personal-live-notes">
+                  最近留下的札记
+                </h2>
+                <p className="personal__panel-sub">你明确写下的个人内容，默认私有</p>
+              </div>
+              <span className="personal__panel-count">{live.notes.length}</span>
+            </div>
+            {live.notes.length === 0 ? (
+              <p className="personal__empty-note">还没有札记。札记属于你的创作内容，默认私有。</p>
+            ) : (
+              <ul className="personal__note-list">
+                {live.notes.slice(0, 5).map((note) => (
+                  <li key={note.id} className="personal__note">
+                    <span className="personal__note-body">{note.noteTitle ?? "未命名札记"}</span>
+                    <span className="personal__recent-meta">
+                      {note.noteStatus} · {new Date(note.updatedAt).toLocaleString("zh-CN")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="personal__panel-card" aria-labelledby="personal-live-saves">
+            <div className="personal__panel-head">
+              <div>
+                <h2 className="personal__panel-title" id="personal-live-saves">
+                  最近收藏
+                </h2>
+                <p className="personal__panel-sub">引用精确源对象与修订，不复制正文</p>
+              </div>
+              <span className="personal__panel-count">{live.saves.length}</span>
+            </div>
+            {live.saves.length === 0 ? (
+              <p className="personal__empty-note">还没有收藏。收藏只在浏览作品时由你主动触发。</p>
+            ) : (
+              <ul className="personal__save-list">
+                {live.saves.slice(0, 5).map((save) => (
+                  <li key={save.id} className="personal__save">
+                    <span className="personal__save-label">
+                      {save.labelSnapshot ?? "未命名对象"} · {RELATION_LABELS[save.relationType] ?? save.relationType}
+                    </span>
+                    <span className="personal__save-revision">
+                      源对象 {save.sourceType}@{save.sourceRevision.slice(0, 8)} · {save.status}
+                    </span>
+                    <span className="personal__recent-meta">{new Date(save.updatedAt).toLocaleString("zh-CN")}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="personal__panel-card" aria-labelledby="personal-live-collections">
+            <div className="personal__panel-head">
+              <div>
+                <h2 className="personal__panel-title" id="personal-live-collections">
+                  专题集
+                </h2>
+                <p className="personal__panel-sub">你主动整理的个人集合，默认仅自己可见</p>
+              </div>
+              <span className="personal__panel-count">{live.collections.length}</span>
+            </div>
+            {live.collections.length === 0 ? (
+              <p className="personal__empty-note">还没有专题集。专题集是你主动整理的个人收藏集合，默认仅自己可见。</p>
+            ) : (
+              <ul className="personal__note-list">
+                {live.collections.map((collection) => (
+                  <li key={collection.id} className="personal__note">
+                    <span className="personal__note-body">{collection.title}</span>
+                    <span className="personal__recent-meta">
+                      {collection.visibility === "PRIVATE" ? "仅自己可见" : "已明确分享"} · {collection.status}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
       </div>
-
-      <p className="personal__overview-note">
-        兴趣脉络、继续体验与我的旅程尚未接入，仍为诚实空态；这里的收藏、专题集与札记只来自你本人的真实动作，不复制源对象正文。
-      </p>
-
-      <section className="personal__recent" aria-labelledby="personal-live-saves">
-        <h2 className="personal__panel-title" id="personal-live-saves">
-          最近收藏
-        </h2>
-        {live.saves.length === 0 ? (
-          <p className="personal__empty-note">还没有收藏。收藏只在浏览作品时由你主动触发。</p>
-        ) : (
-          <ul className="personal__save-list">
-            {live.saves.slice(0, 5).map((save) => (
-              <li key={save.id} className="personal__save">
-                <span className="personal__save-label">
-                  {save.labelSnapshot ?? "未命名对象"} · {RELATION_LABELS[save.relationType] ?? save.relationType}
-                </span>
-                <span className="personal__save-revision">
-                  源对象 {save.sourceType}@{save.sourceRevision.slice(0, 8)} · {save.status}
-                </span>
-                <span className="personal__recent-meta">{new Date(save.updatedAt).toLocaleString("zh-CN")}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="personal__recent" aria-labelledby="personal-live-collections">
-        <h2 className="personal__panel-title" id="personal-live-collections">
-          专题集
-        </h2>
-        {live.collections.length === 0 ? (
-          <p className="personal__empty-note">还没有专题集。专题集是你主动整理的个人收藏集合，默认仅自己可见。</p>
-        ) : (
-          <ul className="personal__note-list">
-            {live.collections.map((collection) => (
-              <li key={collection.id} className="personal__note">
-                <span className="personal__note-body">{collection.title}</span>
-                <span className="personal__recent-meta">
-                  {collection.visibility === "PRIVATE" ? "仅自己可见" : "已明确分享"} · {collection.status}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="personal__recent" aria-labelledby="personal-live-notes">
-        <h2 className="personal__panel-title" id="personal-live-notes">
-          最近札记
-        </h2>
-        {live.notes.length === 0 ? (
-          <p className="personal__empty-note">还没有札记。札记属于你的创作内容，默认私有。</p>
-        ) : (
-          <ul className="personal__note-list">
-            {live.notes.slice(0, 5).map((note) => (
-              <li key={note.id} className="personal__note">
-                <span className="personal__note-body">{note.noteTitle ?? "未命名札记"}</span>
-                <span className="personal__recent-meta">
-                  {note.noteStatus} · {new Date(note.updatedAt).toLocaleString("zh-CN")}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </div>
-  );
-}
-
-function SummaryCard({ label, value, hint }: { label: string; value: number; hint?: string }) {
-  return (
-    <div className="personal__summary-card">
-      <span className="personal__summary-value">{value}</span>
-      <span className="personal__summary-label">{label}</span>
-      {hint && <span className="personal__summary-hint">{hint}</span>}
     </div>
   );
 }

@@ -71,4 +71,17 @@ describe("STC-04 personal space structure", () => {
     const state = derivePersonalRegionState("continue");
     assert.ok(state.note.includes("重新核验"));
   });
+
+  // B3 §11.7.1 第3条：概览只汇总真实接入的数据；G2（收藏/专题集/札记）已接通，不得再写成整体未接入。
+  it("describes the overview as partial: real saves/collections/notes, honest HOLD elsewhere", () => {
+    const overview = derivePersonalRegionState("overview");
+    assert.ok(overview.note.includes("收藏、专题集与札记"));
+    assert.ok(overview.note.includes("兴趣脉络、继续体验与我的旅程"));
+    assert.ok(overview.note.includes("不展示任何伪造的兴趣、进度或收藏"));
+    const favorites = PERSONAL_SERVICES.find((s) => s.key === "favorites");
+    assert.ok(favorites);
+    assert.match(favorites.holdId, /H-14\/H-15/);
+    assert.ok(favorites.note.includes("已接通真实个人服务"));
+    assert.ok(!favorites.note.includes("尚未接入"));
+  });
 });

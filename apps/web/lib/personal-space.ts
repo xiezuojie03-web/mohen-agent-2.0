@@ -90,7 +90,7 @@ export const PERSONAL_SERVICES: PersonalServiceState[] = [
     key: "favorites",
     label: "收藏、专题集与札记",
     holdId: "H-14/H-15",
-    note: "尚未接入；只记录用户明确动作，不复制作品正文与观看进度。",
+    note: "已接通真实个人服务（G2）：只记录你的明确动作，不复制作品正文与观看进度；无记录时显示空态。",
   },
   {
     key: "grant",
@@ -117,7 +117,7 @@ export interface PersonalRegionState {
 const REGION_NOTES: Record<PersonalRegionKey, { holdId: string; note: string }> = {
   overview: {
     holdId: "H-14/H-15",
-    note: "个人空间服务尚未接入：各区域均未连接真实个人数据，这里不展示任何伪造的兴趣、进度或收藏。",
+    note: "探索概览只汇总真实接入的个人数据：收藏、专题集与札记来自你自己的明确动作；兴趣脉络、继续体验与我的旅程仍未接入，这里不展示任何伪造的兴趣、进度或收藏。",
   },
   interest: {
     holdId: "H-14/H-15",
