@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.76
+版本：V1.77
+
+本版更新（V1.77 / 2026-12-10，`MAB-STC-03-ADMIN-DESIGN-AUDIT-01`）：依据Admin设计基线与工程实现专项审计，确认B3 §11.6需要补足屏幕级施工转译；B3更新为V1.20并新增§11.6.13，纳入Admin专项审计报告与屏幕级施工图补充（ADM-V01—V13）。STC-03输入更新为B3 V1.20 §11.6.1—§11.6.13；本次只补齐既有STC-03施工依据，不新增STC任务、不改变40项Mapping、批次顺序/依赖/责任，不修改生产代码/API/Schema/RLS/GRANT/Storage/Runtime/部署，也不构成Owner体验签收。
 
 本版更新（V1.76 / 2026-12-09，`MAB-STC06-DOC-RECTIFY-01`）：依据2026-12-09独立STC-06审计，定点更新唯一B3施工图至V1.18，纠正旧LIVE_TEST环境前置与生产真实验收裁决冲突；B3 §18.3/§18.4现明确以生产真实Owner体验入口执行，同时保留完整备份/可验证还原、专用真实测试账户、既有业务数据保护、跨Owner/匿名负向证明和CI鉴权门。当前备份/还原证据PARTIAL、跨Owner/匿名负向证明NOT_VERIFIED、CI run 48197991716 Auth Coverage FAIL，均不得写成PASS；STC-06继续实施但集成验收未就绪。本版只同步权威指针和已生效Owner裁决，不改STC编号、Mapping、既有能力主责或专业授权边界，不授权生产配置变更。
 
@@ -809,7 +811,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 
 #### STC-03｜Studio五阶段生产舞台与Admin治理工作台
 
-1. **输入/权威：** B3 V1.17 §11.5.1—§11.5.10、§11.6.1—§11.6.12、§13.3—§13.7；PDW-02、PDW-04、PDW-06 R4；MHKA-03—05；D/L/G、KALC、API_TOOL、PERSISTENCE_BINDING、SECURITY_ACCESS。
+1. **输入/权威：** B3 V1.20 §11.5.1—§11.5.10、§11.6.1—§11.6.13、§13.3—§13.7；Admin专项审计`tasks/results/MAB/attachments/MAB-STC-03-ADMIN-DESIGN-CONFORMANCE-AUDIT_20261210_V1.0.md`；Admin屏幕级施工图补充`tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md`；PDW-02、PDW-04、PDW-06 R4；MHKA-03—05；D/L/G、KALC、API_TOOL、PERSISTENCE_BINDING、SECURITY_ACCESS。
 2. **工程范围：** Studio委托→研究→认识→创作→交付中心舞台；Admin八工作区、四队列、治理任务详情、决策面板和审计时间线；复用M5生产/发布真源。
 3. **保留资产：** Project、ResearchTask/Event、StudyAssetReceipt、DirectorPlan、Delegation、ExecutionControl/Event、ExecutionReceipt、AssetHead/Revision/Link、WorkRevision、SubmissionSnapshot、PublishedPointer、现有Studio/Admin API和control治理表。
 4. **必须替换/改造：** Studio旧三栏主体必须替换为R4中心舞台+唯一全局MoHen；本地常驻聊天助手移除/并入Host；Admin四队列从静态配置改为control/production/research真实投影，Owner空队列必须如实为空；八工作区不是侧边栏替代物。
@@ -820,6 +822,8 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 9. **禁止事项：** 不沿用旧三栏主体；不创建平行生产真源；不以静态队列冒充Live；不绕过Gate/权利/Owner/Project作用域。
 10. **准出条件：** Studio/Admin本批次Mapping、真实测试环境中已获准业务链和权限正反测试分别达标；不存在以Demo完整体验替代真实业务验证的准出条件；C-04目标端WATCH接线由STC-05完成。
 11. **批次授权与首轮施工（`MAB-STC-03-AUTH-01` / `MAB-STC-03-EXECUTE-01`，2026-12-06）：** Owner正式授权启动本批次，`MAB-STC-03-OWNER-SEQUENCE-GATE-01` 的启动条件已满足。首轮按B3 §11.5.10 与 §11.6.12 的内部顺序施工：①Studio 由旧「对话/研究资料/创作生产」三栏主体改为 R4 单一中心舞台（`role=tabpanel`）＋五阶段可操作旅程（`role=tab`）＋按需项目资料抽屉，五阶段内容按 §11.5.3 分场（委托/研究/认识/创作/交付），U0—U4 状态与 D00—D05、G0—G5 仍互不代替，切换阶段不构成任何确认（STC03-S01/S07/S09）；②Admin 四队列补齐 §11.6.2 的真实数据来源、进入条件、动作边界与诚实状态（已接通/部分接通/未接入HOLD），并在选中治理任务后显示对象身份、精确 Revision、权限依据、expectedVersion、决策面板与审计时间线，理由未持久化如实标注（STC03-A01/A02/A10）。证据层为本地真实浏览器 E2E（`stc03-*` 11/11 PASS；`stc01-global-shell`＋`stc01-demo-mohen`＋`stc02-*` 39/39 PASS，`next start` 生产构建承载）、typecheck、生产构建与单测；部署验证、物理真机与真实屏幕阅读器仍 NOT_RUN，不得据此宣称 Demo/Live 全旅程或产品体验通过。本项**不**授权 Live Runtime 接线、数据库/Schema/RLS/GRANT/Storage 变更、Vercel 配置或部署，**不**授权 STC-04/STC-05。
+12. **Admin屏幕级施工依据补全（`MAB-STC-03-ADMIN-DESIGN-AUDIT-01`，2026-12-10）：** 先完成只读设计符合性审计，再依据审计补充B3 §11.6.13；当前结论为`DESIGN_CONFORMANCE_FAIL / SCREEN_LEVEL_CONSTRUCTION_SUPPLEMENT_REQUIRED`，补充施工图已发布，代码整改尚未执行。Admin本地施工必须以B3 V1.20 §11.6.1—§11.6.13为输入，按ADM-V01—V13逐屏实现和验收；先补图后施工，不重新研究PDW、不重新设计Admin、不重建M5。此项是STC-03既有工作面收口，不新增任务编号或改变原批次边界。
+
 
 #### STC-04｜Personal Space个人体验与私有数据服务
 
