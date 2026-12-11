@@ -8,7 +8,7 @@
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - 本轮核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11；GitHub main分支实际HEAD）
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
-- 本轮起始main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
+- V1.21历史main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
 - **长期工程约束：墨痕2.0不是重新开发M5。** M5既有代码、服务、数据库对象、Runner/Registry、业务状态机、发布链和生产数据必须先核对并优先KEEP/ADAPT；PDW是产品体验升级与既有能力接续，只有证据确认真实缺失时才ADD。
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
 - 本轮修订日期：2026-12-11
@@ -692,7 +692,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **Mapping/最终裁决：** P-02；`HOLD + ADD`；H-09/H-10/H-14。B2将历史HOLD/DEFER性质统一为HOLD，工程动作从DEFER调整为受授权门约束的ADD。
 - **设计来源：** R4 Personal Space；Personal Space规范V1.1 §3/§8.2—§8.5；B0.11及Owner正式批准回执。
 - **专业合同：** SECURITY §12.1—§12.5（PersonalDataGrant唯一语义Owner）；API §10.1（申请/查询/撤回传输）；PERSISTENCE §6.1（物理映射）；EXPERIENCE/AGENT按需限定上下文。
-- **当前工程事实：** 未发现Principal/Account映射、PersonalDataGrant/个人空间领域服务及对应生产表；2026-12-05只读审计确认无identity/personal独立Schema，9张表存在策略但RLS未启用，explore_sessions/watch_sessions开启RLS但无行策略；EXP Operator跨Owner风险未关闭。
+- **历史工程快照（2026-12-05，已被后续G1—G3实施取代，不作为当前事实）：** 当时未发现Principal/Account映射、PersonalDataGrant/个人空间领域服务及对应生产表。2026-12-11当前identity/personal Schema、API和权限事实以本册§13.3—§13.5及§18.5为准。
 - **施工处理：** 未来需ADD授权服务和个人数据访问门；不创建八张表、不假定现有D01—D05 resume grant journal等价Personal Resume/PersonalDataGrant；不以auth/me/session/me冒充个人领域服务。
 - **数据/API/事件/权限：** PersonalDataGrant默认DENY，限定principal_ref、grantee_ref、data_scope、purpose、allowed_actions、consent_basis、status、期限、撤回和审计；Security拥有唯一语义，API只传操作，Persistence只绑定物理状态。Principal/Account、ProductLevel、Membership、GovernanceGrant、PersonalDataGrant各自分离；A—H按聚合边界，不机械建表。
 - **依赖/责任：** Identity/Security、Personal Space、API/Persistence、DB/RLS Owner；依赖H-09/H-10/H-14。
@@ -3179,18 +3179,14 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - PDW-05 R5收口：tasks/implementation/PDW/PDW-05_R5_最终交付自检与正式收口报告_V0.1.md，Blob fa5b290986f3a1bc335be2781600fbe2482ebe5b；只读§2—§7。
 - 专业合同：SECURITY_ACCESS_CONTRACT.md §12.1—§12.5；API_TOOL_CONTRACT.md §10.1及Personal Space逻辑操作组；PERSISTENCE_BINDING_CONTRACT.md §6.1；MOHEN_PRODUCT_EXPERIENCE_CONTRACT相关Personal/Host约束。
 
-**当前main源码核查基线：** HEAD fb2f7a6906eb320e4d1380d783be807e795b9f86。直接读取：
-- apps/web/app/personal/page.tsx，Blob 24782d41d65d1335d31820953c793738731a348e：Route和getSession登录门存在，未登录转/login。
-- apps/web/app/personal/PersonalSpaceWorkbench.tsx，Blob 93deafa6fd5a7ecd6856e51cf26db78bea971946：五区Tab、静态空态、A—H列表、账户展示和Personal Host adapter存在；R4主体交互未实现，且当前无条件fetch(/api/auth/me)。
-- apps/web/app/personal.css，Blob e886ddef47cca17f8c8997152498afd4a3599895：基础卡片/空态/Tab及640px断点存在；缺R4 Rail+舞台、关系图/时间线、旅程分支和完整控制面板。
-- apps/web/lib/personal-space.ts，Blob 2f8332ff5e699df886883e3310ad13527c57fb96：只有五区/A—H/服务状态静态定义，无Repository/Service。
-- apps/web/lib/personal-behavior-contract.ts，Blob 445fe53256368348ef58789551249008d7c59fda：只有五种行为类型、显式动作/精确引用/Grant默认DENY/Watch端点状态派生。
-- apps/web/app/lib/mohen/demo/demo-session.ts，Blob a7d435541a861fb3a2d215344cc01a74bdc6e44f：已有唯一mohen:demo-session:v1 sessionStorage和DemoSessionV1，当前仅含expState，没有personalState。
-- apps/web/app/lib/mohen/demo/demo-fixtures.ts，Blob da1b43c7918e936d6c8673fd95ea2c82b2af9c41：已有统一DemoActor/TypedRef/Fixture Manifest及Personal建议，没有完整Personal对象Fixture。
-- apps/web/app/components/DemoModeBanner.tsx，Blob 750107b50350c1e33687fe4ce8c0b0a10f3b474a：统一Demo标记已存在。
-- apps/web/app/api/auth/me/route.ts，Blob e9835467ec32c895a3d946ef959d8ab912f10069：只提供认证账户身份/角色，不是个人领域API。
-- tests/unit/stc04-personal-space.test.ts，Blob 412fc8f8d67d662b481fa2593f54f3928cbe9cb2；tests/unit/stc04-personal-behavior-contract.test.ts，Blob 8dff1a6c226d6f53e121242809b3163950ee7c88；tests/e2e/stc04-personal-space.spec.ts，Blob 5a7d903551303c8c3f283a3e966f42b6422c2a20：目前验证结构/静态契约/HOLD/Host，未覆盖R4完整Demo旅程。
-- 当前main树未发现apps/web/app/api/personal/**、Personal Repository/Service或Personal Schema迁移。
+**当前main源码核查基线（2026-12-11代码提交7c301d1496083bfec0f6b0be48b0950047ce1bb1；当前main后续HEAD 4943716bcfaa15a1f277bae57cf668069900c603仅为本轮文档提交）：**
+- apps/web/app/personal/page.tsx：保留真实Session登录门。
+- apps/web/app/personal/PersonalSpaceWorkbench.tsx，Blob c9028c9c460d20bc3581cd1ec7f433fffce2feff：R4五区/概览结构已落地；Live顺序读取/api/personal/principal、/saves、/collections、/action-notes、/tags、/grants六类真实API；兴趣脉络、继续体验、我的旅程、Agent候选仍显示HOLD。
+- apps/web/lib/personal-api.ts，Blob dab1d3f3224b5761745cd582a53c092a687d0020：G3 API统一边界；Owner由可信Session派生，私有响应no-store，错误码映射明确。
+- packages/data-access/src/personal-objects-repository.mjs，Blob ec51fbb6d084a3d3e49928978c55ec4bf94a8121：G3真实Repository；从identity.ensure_current_principal()派生Principal，具备幂等回执与expected_version CAS。
+- 当前main树已存在apps/web/app/api/personal/**路由、G1/G2/G3迁移和真实Personal Repository/Service；生产identity 7表、personal 12表，详见§13.4/§18.5。
+- Demo分支仍必须只使用DemoActor/DemoSession/Fixture，不得请求真实Personal API；Live分支只调用已经存在的G1—G3 API。未实现的兴趣/继续/旅程/Agent候选不得从Demo Fixture或行为推断补齐。
+- 既有Demo Session、Fixture、Host adapter和测试资产继续复用；不得因Live G1—G3已存在而重建Demo子树，也不得将G1—G3真实API存在等同于五区所有能力已接通。
 
 **R4屏幕与交互：**
 1. 桌面采用左侧Personal Rail+右侧主舞台，保留全局主导航/Footer和唯一全局MoHen；移动隐藏Rail、底部固定五区导航。320px起可用，不遮挡滚动/焦点/主要操作。
@@ -3206,15 +3202,19 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 复用apps/web/app/personal/page.tsx登录门；改造PersonalSpaceWorkbench.tsx为五区编排、Demo/Live分流、ViewModel、状态/错误处理和Host适配；重构apps/web/app/personal.css为R4布局；扩展apps/web/lib/personal-space.ts和personal-behavior-contract.ts纯类型/合同，不混React/网络/DB。
 - 仅允许新增Demo专用路径（本轮只冻结职责，不创建代码）：apps/web/app/lib/personal/demo-personal-fixtures.ts、demo-personal-repository.ts、personal-view-model.ts、apps/web/app/personal/components/。组件按Overview/Interest/Resume/Journey/Control分工。
 - 复用apps/web/app/lib/mohen/demo/demo-session.ts唯一DemoSessionV1和sessionStorage键mohen:demo-session:v1；新增可选personalState，通过updateDemoSession读写。保持schemaVersion=1向后兼容；旧Session缺字段时恢复空Personal状态；坏数据只重置Personal子树。复用DEMO_FIXTURE_VERSION和单一Fixture Manifest，Demo ID使用demo:命名空间和dataMode=DEMO TypedRef。退出Demo清除Session；当前面重置只清Personal子树；sessionStorage不可用仅内存存活，不回退localStorage/IndexedDB。
-- Demo身份来自DemoActor，不映射public.users/Account/Principal/真实角色；Personal不得调用/api/auth/me、/api/personal/**、Supabase、Storage、LLM/Provider/邮件或外部服务。当前无条件fetch(/api/auth/me)是明确缺口：DEMO读取DemoActor，LIVE才允许读取认证账户展示。page.tsx的getSession登录门可保留，但不得把该Session身份映射成Demo个人数据主体。
+- Demo身份来自DemoActor，不映射public.users/Account/Principal/真实角色；Demo分支不得调用/api/auth/me、/api/personal/**、Supabase、Storage、LLM/Provider/邮件或外部服务。Live分支使用真实Session读取已经实现的G1—G3 API，并按真实返回状态显示数据/错误/HOLD；不得把DemoSession映射为真实个人主体。
 - Demo兴趣确认/拒绝、Resume模拟恢复、Journey、Save/Note、Grant/撤销、导出/删除预览只写统一DemoSession；持续显示“演示模式｜数据均为模拟｜不会写入真实业务”，不产生真实业务副作用。
-- LIVE无Personal API时只显示LIVE_HOLD/PERSONAL_SERVICE_NOT_CONNECTED，不展示Demo Fixture或伪造个人数据。Host复用registerWorkfaceAdapterIfAbsent/notifyWorkfaceContextChange，Context只传当前区、最小TypedRef、purpose/scope/ReturnAnchor，不传札记正文、个人档案或Grant令牌；LIVE allowedActions保持空，不伪造Runtime Receipt；不创建第二个Agent。
+- Live已接通Principal、Save、Collection、ActionNote、Tag、Grant六类G1—G3读取；仅兴趣脉络、继续体验、我的旅程、Agent候选及导出/删除等未实现服务显示明确HOLD，不展示Demo Fixture或伪造个人数据。Host仍未接入全局Live Runtime；不得伪造Runtime Receipt或将Grant令牌/札记正文放入Host Context。
 
-**Live专业HOLD：**
-- B3 §13.3已有未来目标操作GET /api/personal/space、GET/POST/PATCH /api/personal/records、POST /api/personal/grants、POST /api/personal/grants/{grantId}/revoke；这些不是当前Route，本轮不得创建/修改/调用。导出/删除/分享撤回的Live API和保留策略尚无完整可施工合同，不得由前端自行命名。
-- Principal/Account映射由Identity/Security定义；PersonalDataGrant唯一语义Owner为SECURITY_ACCESS_CONTRACT §12.2，默认DENY，限定principal/grantee/data_scope/purpose/allowed_actions/consent_basis/状态/期限/撤回/审计。
-- identity.principals、identity.account_principals、personal.personal_records、personal.personal_data_grants、personal.personal_events仍是B3 §13.4目标候选，不是已落库Schema；A—H不等于八张表。当前无identity/personal独立Schema及Personal服务。2026-12-05只读审计发现9张表存在策略但RLS未启用，explore_sessions/watch_sessions开启RLS但无行策略；Live个人读写保持HOLD。
-- 不得实施Migration/DDL/RLS/GRANT/生产数据回填/Storage/Vercel/Agent个人数据读取，除非专业门逐项通过并另获Owner授权。
+**Live真实服务与专业HOLD（2026-12-11现状）**
+- 已存在并可复用的G1—G3真实服务：GET /api/personal/principal；GET/POST /api/personal/grants及approve/revoke/events；GET/POST/PATCH/DELETE saves、collections、action-notes、tags相关路由；PUT /api/personal/tag-assignments；GET/POST /api/personal/access。精确路由清单见§13.3。
+- 当前Live Personal UI已读取Principal、Save、Collection、ActionNote、Tag、Grant；不允许本地执行方重新设计/重建这些表、API或Repository。
+- 兴趣脉络、继续体验、我的旅程、Agent候选仍无真实服务；导出/删除/分享撤回的Live API和保留策略尚未形成完整合同。上述区域继续显示HOLD，不用Demo Fixture填充。
+- 旧目标接口GET /api/personal/space、GET/POST/PATCH /api/personal/records不是当前路由；不得按旧目标重建通用Personal API。
+- 当前identity.principals/principal_accounts及personal G1—G3表已经存在；实际表清单和生产行数以§13.4为准。personal_data_grants当前0行，G2默认DENY，未证明真实Grant消费已发生。
+- identity/personal表RLS已开启并存在Owner/Runtime相关Policy；完整生产跨Owner/撤权负向验收仍未完成。11张其他业务表RLS关闭及public会话表策略问题按§13.5处理。
+- Demo分支不访问真实Personal API；Live分支不得使用DemoActor/Fixture。Account、Principal、ProductLevel、Membership、GovernanceGrant、PersonalDataGrant继续分离；Grant默认DENY并按用途/对象/动作/期限/撤回审计。
+- 本轮不修改生产Schema/Migration/RLS/GRANT/Storage/Runtime；相关生产安全变更仍须独立专业授权。
 
 **失败恢复与施工顺序：** Fixture不兼容只重置Personal子树；数据损坏拒绝命令；sessionStorage不可用仅内存；Resume缺TypedRef/Revision/Checkpoint/ReturnAnchor标不可恢复；源对象失效/rights/资格变化终止恢复；Grant缺失/过期/撤回/范围不符失败关闭；删除只处理个人关系。顺序为：Demo/Live分流→DemoSession/Fixture/Repository/ViewModel→R4五区舞台→交互闭环→Host ReturnAnchor→单测/E2E/网络拦截/视口键盘回归。Live后续必须等P-02/H-09/H-10/H-14/H-15及API/Persistence/DB/RLS/GRANT专业门和Owner另行授权。
 
@@ -4799,17 +4799,17 @@ M5生产代码仍包括：
 - 作品与修订：createWorkDraft、commitWorkRevision、publication.works、publication.work_revisions；
 - 投稿/审核/发布：ensureStudioWorkQualification、formalSubmit、formalDecide、formalPublish及PublishedPointer。
 
-### 18.2 PDW工作面接续分类
+### 18.2 PDW工作面接续分类（2026-12-11当前状态；旧2026-12-08分类已更新）
 
 | 工作面/能力 | 当前真实接续 | 本册施工要求 |
 |---|---|---|
-| HOME | 真实G5读模型动作存在，但Live卡片因缺逐卡typed ref而被置空 | 复用M5合格读模型，补齐逐卡typed ref、资格和返回锚点；不另建Demo内容源 |
-| EXP | /api/explore会话/检索等API存在，Live UI未调用并显示H-12/H-13 HOLD | 先核实既有API和会话模型，再接入真实探索；不得继续扩展Demo路径作为产品 |
-| Studio | 项目、研究任务、作品创建/修订和正式生产API部分真实接通；D00—D05、资格链和H-08修订读取仍有条件门 | KEEP M5真源与服务；修复接口契约和Live接线；逐项解除明确运行/资格HOLD，不重建创作引擎 |
-| Admin | 真实提交、审核、发布、用户API存在；A-02及A-05/A-07/A-08仍是Demo投影 | 继承现有真实审核/发布；四队列及资产/质检/审计接入真实治理数据 |
-| WATCH | /api/works/published和精确Revision读取真实接通；W-02/W-03进度未持久化 | 保留真实作品目录与PublishedPointer；补齐进度/续看和Storage资格门 |
-| Personal Space | G1—G3 API代码存在，Live UI仅读取账户身份，云端迁移未完成 | 接入现有Personal API；先完成隔离环境迁移、RLS/GRANT和真实测试 |
-| 全局MoHen | M5研究/Agent相关服务存在，Host Live不调用/api/mohen/*，输入不发送 | 接续真实Runtime和事件/Receipt，不得用DemoAdapter替代产品Agent |
+| HOME | G5读模型action存在；Live逐卡TypedRef缺失，Live卡片被明确置空；R4漫游舞台与六视角交互已实现 | 复用G5真源，补逐卡TypedRef/Revision/资格和返回锚点；责任STC-02，不另建内容源 |
+| EXP | Live已调用/api/explore/search与/api/explore/spatial；会话创建/读取/标题归档API存在，但事件追加、Trail/Branch持久化缺失 | 保留现有Session与检索服务；补事件持久化与刷新恢复；责任STC-02 |
+| Studio | Project/ResearchTask/来源获取/Production/DirectorPlan/Work等真实API及生产数据存在；Live修订历史/编辑/恢复仍受H-08限制 | KEEP/ADAPT M5服务与对象；补接既有能力，不重建创作引擎；责任STC-03 |
+| Admin | 真实访问治理、质控规则、治理动作账本、治理记录索引API和数据表存在；Owner/Agent/Risk队列、ImpactAssessment等仍有NOT_CONNECTED/HOLD | 保留真实治理服务；只补未接通投影/业务路由，不创建第二治理真源；责任STC-03 |
+| WATCH | /api/works/published及媒资权利代理真实存在；/api/watch/sessions与生产Schema字段不匹配；收藏/札记/继续体验按钮disabled | 保留发布目录/PublishedPointer/WorkRevision；修复API-081既有目标模型与权限，接通Personal API；责任STC-05 |
+| Personal Space | G1/G2/G3生产Schema和API真实存在；Live已读取Principal、Save、Collection、ActionNote、Tag、Grant；兴趣/继续/旅程/候选仍HOLD | 复用当前G1—G3，不重建；仅对缺失的兴趣/Resume/Journey服务按原STC-04范围施工 |
+| 全局MoHen | 唯一Host和六个工作面Adapter注册均存在；Host Live不请求/api/mohen/*；/api/mohen/ask为独立同步研究问答，不是任务Runtime | 复用M5 AgentRuntime/ExperienceEngine/ResearchTask/Receipt，完成Host接线；不重建M5 |
 
 ### 18.3 2026-12-08历史快照：生产安全与运行阻断（非当前状态权威）
 
@@ -4840,8 +4840,8 @@ M5生产代码仍包括：
 
 **权威版本与部署**
 
-- GitHub main当前HEAD：4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561（2026-12-11 12:09:38 UTC）；当前唯一PLAN为V1.79，Blob 633893813213a1cbe3eb5312ecebc79d926c62e5；当前B3为V1.21，起始Blob cd95ae0ef8b3515e6267007c167eb8719e54bc8a；R4唯一原型路径仍为tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html，Blob 0102249b419409ee6696347db81ce9527b0e9435。
-- 最新GitHub ci工作流run 48779737652在main HEAD 4d1907e3上结论success；这只证明该CI工作流通过，不替代独立的MAB M1 isolated authenticated HTTP acceptance工作流。
+- 本次核查前的权威输入基线：main HEAD 4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561、PLAN V1.79（Blob 633893813213a1cbe3eb5312ecebc79d926c62e5）、B3 V1.21（Blob cd95ae0ef8b3515e6267007c167eb8719e54bc8a）。本次文档交付后唯一PLAN为V1.80、B3为V1.22；R4唯一原型路径仍为tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html，Blob 0102249b419409ee6696347db81ce9527b0e9435。
+- 最新GitHub ci工作流run 48788536443在文档交付commit 4943716bcfaa15a1f277bae57cf668069900c603上结论success；代码核验基线commit 4d1907e3的ci run 48779737652亦success。这只证明ci工作流通过，不替代独立的MAB M1 isolated authenticated HTTP acceptance工作流。
 - MAB M1 isolated authenticated HTTP acceptance最近一次run 48680146077在commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1结论failure；当前HEAD尚无该独立工作流的新运行记录，必须保留为独立未关闭CI证据。
 - 当前生产Vercel部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM状态READY，部署代码commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；main HEAD后续提交包含文档/证据更新，不能声称该部署已经包含4d1907e3后的文档内容。READY不代表业务链/Owner验收通过。
 - 全平台真实浏览器跨面交互验收本轮未执行，状态NOT_VERIFIED；Owner最终签收NOT_RUN。此前Personal/Admin局部线上无头浏览器报告仅证明其专项范围，不能替代STC-06同一真实对象的完整跨面旅程。
