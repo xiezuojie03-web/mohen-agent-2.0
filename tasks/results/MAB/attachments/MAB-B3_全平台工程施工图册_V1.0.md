@@ -5007,7 +5007,15 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 
 
 
-### 18.6 STC-06最终集成准出与文件交接门（V1.24）
+##### 18.5.1 2026-12-11后续文档/CI/部署核验（仅更新代码提交与CI，不刷新生产数据库）
+
+- 当前main HEAD：`e3e9b319739ef81297320bd95cbbe8fe5ad63292`；唯一PLAN V1.82（Blob `abf98fe6661530353109325de06871845be4a8bb`）；唯一B3 V1.24（Blob `88e90ef9dc3cd0f165863ac026f9defc84f5bf97`）。本轮仅变更PLAN/B3文档，没有应用代码、Migration、数据库、RLS/GRANT、Storage、Runtime或生产配置变更。
+- CI run `48805888659`（run 3006）在提交`36b99866f8f213b69c52be46267146693fc08bde`执行并结论SUCCESS：Typecheck、Unit、Production Boundary、K3 Traceability、Isolated DB Fixture Preflight、Build及Auth Coverage Gate均成功。Auth Coverage结果为148条Route（23 public/125 protected），`missing_route_auth=0`、`auth_only_no_owner=0`。该CI提交早于后续两次纯文档提交`2defef081273a41812cc2c7ab9e336845b96e40d`与`e3e9b319739ef81297320bd95cbbe8fe5ad63292`；不得声称这些最后文档字节本身由该run重新测试。
+- 同一run的**Informational** `audit-mab-handoff-targets.mjs`结果为`INVALID_BASELINE`：74项语义均为`DESIGN_TARGET_SEMANTICS_NOT_VERIFIED`，缺失目标文件0；报错`HANDOFF_HP_TRACE_INCOMPLETE`、`HANDOFF_A01_A20_TRACE_INCOMPLETE`、`HANDOFF_DECLARED_SHA256_MISMATCH`。该审计步骤虽不改变CI总体SUCCESS结论，但其目标交接基线不得标PASS；它是独立的广域交接证据缺口，不阻断§11.7.11定义的P-03本地隔离施工，不得被本次P-03文档准出抵销。
+- 对提交`e3e9b319739ef81297320bd95cbbe8fe5ad63292`未发现Vercel deployment；最新Production仍为`dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`，状态READY，代码commit `7c301d1496083bfec0f6b0be48b0950047ce1bb1`。本轮没有部署，READY不代表本轮文档已进入生产部署或Owner体验通过。
+- 本小节只记录GitHub/CI/Vercel后续证据，不刷新生产Schema/行数/RLS/GRANT/Storage，也不解除MAB M1独立HTTP验收、备份还原、全平台真实浏览器及Owner签收等既有HOLD/NOT_VERIFIED。
+
+## 18.6 STC-06最终集成准出与文件交接门（V1.24）
 
 本节只把现有40项Mapping、R-01—R-13和STC-00—STC-06责任收敛为最终交接条件；不增加任务编号，不把前序批次工作转交STC-06。
 
