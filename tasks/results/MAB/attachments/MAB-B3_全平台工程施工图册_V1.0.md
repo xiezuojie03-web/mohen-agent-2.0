@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.23**
-- 正式状态：`V1.23_STC06_TECHNICAL_CONTRACT_COMPLETION / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.81
+- 内容版本：**V1.24**
+- 正式状态：`V1.24_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.82
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - V1.22证据核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11历史起点；不代表当前main）
@@ -28,6 +28,7 @@
 - V1.14增量（MAB-STC-03-AUTH-01 / MAB-STC-03-EXECUTE-01，2026-12-06）：Owner正式授权启动STC-03后，在§11.5.10与§11.6.12之后各追加「本批工程事实回填」——Studio旧三栏主体→单一中心舞台（`.studio__head`/`.studio__journey`/`.studio__stage-root`/`.studio__stage-foot`/`.studio__material-drawer`）与五阶段分场、adapter最小上下文升级、13类资产投影缺口如实标注；Admin四队列`state`/`sourceTables`/`entryCondition`/`actionBoundary`、任务详情／决策面板／审计时间线、理由未持久化的诚实标注、四队列概览与adapter上下文。仅回填施工图事实；不改变40项Mapping、STC批次责任、依赖或授权门；不修改数据库/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Demo/Live全旅程PASS、部署验证或Owner体验签收。
 - V1.20增量（`MAB-STC-03-ADMIN-DESIGN-AUDIT-01`，2026-12-10）：依据R4/R5最终签收HTML、R4文字规范、B3 §11.6和当前main Admin源码完成只读设计符合性专项审计，确认施工图屏幕级转译不足、当前页面骨架及治理总览首屏与签收HTML存在明确偏差；新增《Admin屏幕级施工图补充》作为§11.6.13受控增量，并登记逐屏ADM-V01—V13验收矩阵。导航方向的R4文字/HTML表达冲突按§11.6.13裁定：以PDW-06 R4与PDW-04 R5最终HTML作为屏幕几何依据，采用顶部横向八工作区导航。仅补施工图与审计证据，不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署，不新增STC编号、不改变40项Mapping和批次责任。
 - V1.23增量（MAB-STC06-TECHNICAL-CONTRACT-CLOSE-01，2026-12-11）：在既有章节内定点补充§11.6.14 Admin真实API→R4四队列映射、§11.7.10 Personal P-03兴趣/Resume/Journey语义及未冻结工程边界、§13.5.1十一张RLS关闭表逐表目标访问合同、§13.6.1唯一Host→M5现有任务/事件/Receipt/Runner接线合同、§18.6 STC-06最终集成准出与责任交接门。明确packages/agent-runtime与experience-engine不等于M5生产任务引擎；标明现有USING(true)/WITH CHECK(true)策略不得在RLS启用时原样激活；保持前序STC责任和全部生产安全授权门。仅修改PLAN/B3施工依据，不修改应用代码、数据库、迁移、RLS/GRANT、Storage、Runtime、生产环境或部署，不新增STC编号或Mapping。
+- V1.24增量（MAB-STC04-P03-LOCAL-CONTRACT-CLOSE-01，2026-12-11）：在§11.7.11补齐P-03兴趣脉络、继续体验、我的旅程的本地施工级聚合模型、字段/生命周期、API资源边界、身份与权限、事件/幂等/CAS、源模块Checkpoint适配、异常恢复及验收矩阵；复用现有Principal、Grant、typed-ref注册表、write_receipts与G3个人对象服务，不复制M5任务/EXP/WATCH/Studio源状态，不把WATCH进度移交STC-04。明确P-03属于既有STC-04责任，STC-06只做最终集成验证；生产Schema/Migration/RLS/GRANT/Runtime仍受独立专业授权门约束。本轮仅修订PLAN/B3，不修改代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产环境或部署，不新增STC编号/Mapping。
 - V1.22增量（MAB-STC06-DOC-EVIDENCE-RECTIFY-01，2026-12-11）：依据GitHub main HEAD、当前生产Supabase只读Schema/权限/数据查询、当前main代码、CI与Vercel部署记录，定点刷新§13.3—§13.6、§13.9、§14、§18.5；纠正Personal真实Schema/API、Admin治理API、EXP会话持久化、WATCH物理Schema/API不匹配、11张RLS关闭表及GRANT事实、迁移账本差异、六个工作面Adapter注册状态和全局Host Live未接线事实；40项Mapping逐项保留原编号、记录原状态并重判当前状态。仅修改PLAN/B3施工依据，不修改应用代码、数据库、迁移、RLS/GRANT、Storage、Runtime、生产环境或部署，不改变STC-00—STC-06、M5—M8、R-01—R-13及既有责任归属，不新增任务节点。
 - V1.21增量（MAB-STC-03-STUDIO-DESIGN-AUDIT-01，2026-12-10）：基于R4最终整合原型、PDW-02/Studio技术规范、MHKA-02—05、当前main Studio源码及2026-12-09 M5真实接续审计，在§11.5新增§11.5.11；逐阶段补齐五阶段九维视觉舞台施工定义、独立差距矩阵、M5能力/对象/API/真实运行状态/界面接入矩阵、U1/U3/U4关口纠偏、唯一全局Host、响应式/异常/回退和本地验收断言。确认旧三栏布局描述与当前单一舞台冲突并作失效说明；不改变40项Mapping、STC编号/批次顺序/责任/依赖，不修改生产代码/API/Schema/Runner/Registry/Gate/权限/Storage/Runtime/部署，不宣称M5整链或Owner体验通过。起始main HEAD e645f310815bbe4d01fdd0aa5e198552edb77273。
 - V1.19增量（`MAB-ADMIN-COMPLETE-01`／`MAB-ADMIN-LIVE-DELIVERY-01`，2026-12-10，提交 `a197e04f`→`4efea5a5`）：管理台最后四块从空态落成真实功能并上线——①`identity.project_memberships`／`governance_grants`／`access_requests`／`invites`／`access_events`（12 个 definer 函数、五表 RLS）；②`control.quality_rules`／`approved_machine_checks`／`escalation_rules`／`check_runs`／`governance_actions`（8 个函数、五表 RLS，`check_runs` 只授机器身份写）；③治理记录三索引＋治理动作账本（只追加、不改源对象状态）；④任务卡派发／观察／回执／复审决定（除「观察」外标 `RECORDED_NOT_ROUTED`）；⑤账号列表分页与筛选、用户侧「项目与平台权限」入口。**证据层：** `LOCAL_ISOLATED_DB_VERIFIED`＋`ISOLATED_PG_CHAIN_VERIFIED`（`K3_DB_TEST_PASS`，126 份迁移）＋`PRODUCTION_DB_APPLIED`（10 表/20 函数/12 策略回读）＋`LIVE_PRODUCTION_VERIFIED`（接口 ALL PASS＋无头浏览器真实渲染）。**同批线上修掉两个真实缺陷：** 管理路由把浏览器 cookie 当库内令牌（改 `signDatabaseSessionToken`）；`owner_required` 类被映射成 400（改 403/404/400 分明）。工作区状态 `hold→partial`，H-13／H-14 仍挂；未建治理真源、未代 Owner 签发、未在生产写入任何业务行；不改变 40 项 Mapping、STC 批次责任、依赖或授权门。
@@ -3836,7 +3837,75 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - 以上写操作必须使用服务端Session派生Principal、expected_version、幂等键和持久化回执；冲突返回VERSION_CONFLICT；未知提交结果先按幂等键对账，不得盲目重试。
 - 所有个人数据默认私有；Agent读取必须逐次检查PersonalDataGrant；分享、导出、删除和Provider外传不由上述操作隐式授权。
 
-**不得擅自冻结的工程细节：** 当前设计来源没有给出这些域的最终物理表名、字段清单、索引/外键、Repository方法名、正式HTTP路径及完整响应Schema；不得由本地执行方自行发明或按UI按钮数量机械建表/建Route。STC-04必须在其原责任范围内完成既有Persistence/API合同映射，先检索现有等价服务，再决定最小物理模型与Route；未完成前P-03保持PARTIAL，不能写成可直接施工或PASS。不得把P-03缺口转移给STC-06。
+**V1.23当时的缺口状态说明：** 当时正式设计只冻结对象语义和逻辑操作，未冻结物理表、字段、Route及响应Schema；该缺口现由§11.7.11补齐。§11.7.11仅定义本地隔离施工的最小增量模型和API合同，不代表这些表/Route已经存在或生产已获DDL/RLS/GRANT授权。P-03仍归STC-04；STC-06不得接管其开发责任。
+
+### 11.7.11 P-03兴趣脉络、继续体验与我的旅程｜本地施工级技术合同（V1.24）
+
+**定位：** 本节将§11.7.10的语义缺口收敛为STC-04可直接执行的本地施工合同。沿用R4、PersonalSpace技术规范V1.1 §8.1—§8.5、PERSISTENCE_BINDING_CONTRACT §6.1/§6.5、API_TOOL_CONTRACT §10.1、SECURITY_ACCESS_CONTRACT §12.1—§12.5；不新增产品原则、不改变五区体验。P-03始终归STC-04；STC-06只做最终集成验证，不接管开发。下列新增表/Route是目标设计，不是当前生产事实。
+
+#### 11.7.11.1 现有能力复用与预检
+
+复用且不得重建：`identity.ensure_current_principal()`/`identity.current_app_principal_id()`及Principal API；`personal.personal_data_grants`与既有Grant API；`personal.typed_ref_registry`；`personal.write_receipts`；G3 Save/Collection/Note/Tag表、API和`personal-objects-repository.mjs`。EXP/WATCH/Studio的任务、Session、Checkpoint继续由源模块持有，Personal只保存引用和恢复索引。
+
+施工前只读核对`apps/web/app/api/personal/**`、`apps/web/lib/personal-api.ts`、`packages/data-access/src/personal-objects-repository.mjs`、Personal相关Migration及本地隔离PG目录，确认P-03同义表/Route/Service不存在；若发现等价实现必须复用。不得全仓库漫游，不得连接生产库执行写入。
+
+#### 11.7.11.2 最小物理模型
+
+新增对象均置于现有`personal` Schema，Owner统一为`principal_id`并FK至`identity.principals`。时间由服务端写入；不复制Account、Membership、源对象正文、M5任务状态或源Checkpoint。
+
+| 目标表 | 核心字段与约束 | 语义 |
+|---|---|---|
+| `personal.interest_topics` | interest_topic_id UUID PK；principal_id UUID FK；title；description；topic_status ACTIVE/SUPPRESSED/ARCHIVED；expressions JSONB（仅用户主动表达/整理条目）；evidence_refs JSONB（经核验TypedRef）；row_version；created_at/updated_at/deleted_at | 只承载用户明确表达或确认的兴趣；点击/曝光/停留不得直接写入 |
+| `personal.interest_candidates` | interest_candidate_id UUID PK；principal_id；proposed_title；explanation；evidence_refs JSONB；candidate_source QUALIFIED_EVIDENCE/AGENT_SUGGESTION；candidate_status PENDING/ACCEPTED/REJECTED/HIDDEN/WITHDRAWN/EXPIRED；created_by_actor_ref；candidate_version；created_at/updated_at/decided_at | 与正式兴趣分表；仅用户确认可在同一事务创建Topic并接受候选 |
+| `personal.interest_relations` | interest_relation_id UUID PK；principal_id；from_topic_id/to_topic_id；relation_type；relation_note；evidence_refs JSONB；row_version；created_at/updated_at | 两端必须属于同一Principal；禁止自环、重复活动关系、跨Owner；relation_type由领域常量白名单管理 |
+| `personal.resume_items` | resume_item_id UUID PK；principal_id；source_surface；source_type/source_id/source_revision；checkpoint_ref JSONB；focus_ref JSONB；recovery_summary；next_step；return_anchor JSONB；resume_status ACTIVE/PAUSED/COMPLETED/SOURCE_INVALID；last_recovered_at；row_version；created_at/updated_at/deleted_at | 只保存源模块Checkpoint引用、精确Revision和最小恢复摘要；不复制playhead/任务状态 |
+| `personal.journeys` | journey_id UUID PK；principal_id；title；goal；description；journey_status DRAFT/IN_PROGRESS/PAUSED/ARCHIVED；journey_state JSONB；row_version；created_at/updated_at/deleted_at | 一个Journey聚合；journey_state固定含confirmed_nodes、candidate_nodes、edges、branches、stages、unresolved_questions；候选节点与确认节点分离，边/分支/阶段引用本Journey稳定ID |
+| `personal.domain_events` | domain_event_id UUID PK；principal_id；aggregate_type；aggregate_id；aggregate_version；event_type；actor_type/actor_ref；event_refs JSONB；occurred_at | P-03兴趣演变与RecoveryAttempt追加事件；唯一键(aggregate_type,aggregate_id,aggregate_version)，只追加不可变，不替代G2 Grant事件或M5 ExecutionReceipt |
+
+所有业务表按principal_id建立Owner与本人列表索引；状态字段CHECK白名单；活动Topic按Principal+规范化title唯一；Relation同Owner/方向/类型活动唯一；Resume按Principal+source ref+Checkpoint ref去重；Journey按Principal+updated_at索引。JSONB须服务端Schema校验、限制大小/深度/数组数，不接受任意HTML、外部URL、凭证或源正文。新增Migration前查PG目录和Migration Ledger；同义对象优先复用；Migration可重入、可验证、可回滚，只能先用于本地隔离PG，禁止本地施工阶段应用生产库。
+
+#### 11.7.11.3 API资源合同与代码落点
+
+复用`apps/web/lib/personal-api.ts`的Session→Principal、no-store、Owner覆盖拒绝、TypedRef校验和错误映射；Repository复用`createAppTransaction`、`identity.current_app_principal_id()`、`personal.write_receipts`。新增：`packages/data-access/src/personal-experience-repository.mjs`、`apps/web/lib/personal-experience-api.ts`、`apps/web/lib/personal-resume-source-registry.ts`；纯类型/领域常量进入`apps/web/lib/personal-behavior-contract.ts`和`apps/web/lib/personal-space.ts`。不得改写G1—G3既有Repository/API。
+
+| 方法/路径 | 逻辑操作 |
+|---|---|
+| GET/POST `/api/personal/interests` | 本人主题/关系/候选列表；本人主动创建主题/表达 |
+| GET/PATCH/DELETE `/api/personal/interests/[interestId]` | 读取、expected_version更新、软删除/隐藏 |
+| GET `/api/personal/interests/candidates` | 本人候选及决定历史 |
+| POST `/api/personal/interests/candidates/[candidateId]/decision` | ACCEPT/REJECT/HIDE/WITHDRAW |
+| GET/POST `/api/personal/resume` | 列表/建立Resume索引，必须含TypedRef、精确Revision、CheckpointRef、ReturnAnchor |
+| GET/PATCH/DELETE `/api/personal/resume/[resumeItemId]` | 读取、CAS更新、软删除；不修改源Checkpoint |
+| POST `/api/personal/resume/[resumeItemId]/recover` | 源模块重新核权，返回READY或BLOCKED及原因/ReturnAnchor |
+| GET/POST `/api/personal/journeys` | 列表/创建Journey |
+| GET/PATCH/DELETE `/api/personal/journeys/[journeyId]` | 读取、CAS更新、归档/软删除 |
+| POST `/api/personal/journeys/[journeyId]/commands` | 原子命令：ADD_NODE/MOVE_NODE/REMOVE_NODE/ADD_EDGE/REMOVE_EDGE/CREATE_BRANCH/SWITCH_BRANCH/SET_STAGE/PAUSE/RESUME/ARCHIVE/REOPEN/ACCEPT_CANDIDATE/REJECT_CANDIDATE |
+
+创建/命令须带UUID Idempotency-Key；更新/决定/命令须带正整数expected_version。相同Key+相同Digest回放原资源/Receipt；同Key不同Digest返回409 IDEMPOTENCY_KEY_REUSED；CAS冲突返回409 VERSION_CONFLICT；UNKNOWN_COMMIT_RESULT先查write_receipts，不得盲重试。成功响应含ok、资源、row_version、receipt_id、replayed。错误码至少含AUTH_REQUIRED、RESOURCE_NOT_FOUND、PRINCIPAL_MISMATCH、GRANT_DENIED、TYPED_REF_INVALID、SOURCE_REVISION_INVALID、CHECKPOINT_INVALID、SOURCE_NOT_READY、RECOVERY_BLOCKED、RETURN_ANCHOR_INVALID、CANDIDATE_NOT_PENDING、JOURNEY_INVALID_TRANSITION、VERSION_CONFLICT、IDEMPOTENCY_KEY_REUSED、PERSONAL_SERVICE_UNAVAILABLE。
+
+#### 11.7.11.4 源模块Checkpoint适配器
+
+Resume只管理用户可继续事项索引，源模块拥有Checkpoint与业务状态。Registry适配器必须实现resolveCheckpoint、authorizeRecovery、buildRecoveryContext、recordRecoveryAttempt；每次恢复重新检查Owner/Principal、Project/Membership、Grant（如涉及Agent）、consumer/purpose/scope、Revision、资格、rights和撤权，返回最小上下文与合法站内ReturnAnchor。ContextEnvelope不是权限凭证。
+
+仅启用已由源码与隔离测试证明具备Checkpoint读取/恢复服务的来源。HOME卡片、浏览历史、浏览器URL、猜测的M5 task ID不是Checkpoint。WATCH待STC-05 API-081/Watch服务通过后才启用；Studio仅在M5已有Checkpoint/TaskReceipt可授权解析时启用；EXP仅在正式Session/Checkpoint服务通过后启用。缺适配器显示“来源暂不可恢复”，不伪造成功。WATCH不得直连`public.watch_sessions`。
+
+#### 11.7.11.5 安全与生命周期
+
+- 个人数据默认私有；Principal只由可信Session派生；请求体principal_id/owner_user_id一律拒绝；非本人资源统一隐藏为404。
+- 新表RLS按`principal_id = identity.current_app_principal_id()`实施Owner限制；仅通过现有`mohen_app_runtime`事务访问。匿名/普通Supabase角色无直接权限；业务表Runtime仅SELECT/INSERT/UPDATE、无DELETE；domain_events仅SELECT/INSERT、无UPDATE/DELETE。不得用postgres/service_role/BYPASSRLS作为普通请求身份。
+- 本地隔离测试覆盖双Owner、匿名、伪造Owner、过期Session、Grant缺失/撤回、跨Revision、幂等重放/复用及CAS冲突。Agent读取/写候选须ACTIVE Grant；当前G2消费链未通过前关闭Agent候选生成。行为证据只接受源模块可核验引用，不从点击/曝光/停留时长推断兴趣。
+- 删除只删除个人关系/聚合，不删除源对象、M5任务、EXP Session、WATCH进度、作品修订、证据原件或审计。源对象失效保留个人记录并阻断内容/恢复。导出/全量删除/分享/Provider外传仍由独立合同约束，本节不宣称已实现。
+
+#### 11.7.11.6 本地施工顺序与验收
+
+1. 定点只读预检：确认P-03同义表/Route/Service不存在，G1—G3接口/Migration未漂移，隔离PG身份函数/Runtime/RLS模式一致。
+2. P-03新增Migration只应用本地隔离PG；先实现兴趣与Journey，再实现Resume索引及已验证源适配器。
+3. 新增上述Repository/API/Registry/纯类型文件；Live ViewModel接入真实P-03 API；Demo继续只用统一DemoSessionV1.personalState/Fixture，绝不互读写。
+4. 补充单元、隔离PG集成、HTTP、浏览器测试；禁止生产库写入或生产数据测试。
+
+**验收：** 兴趣表达持久化；候选未确认不进入正式图；确认/拒绝/隐藏/撤回有事件和Receipt；关系两端同Owner且无自环/重复；Resume只含合法TypedRef+精确Revision+源Checkpoint，恢复前逐次重核，缺适配器/资格/权利时BLOCKED，WATCH不直连watch_sessions；Journey节点/边/分支/阶段引用完整且用户主导，Agent候选待确认，CAS冲突不覆盖；双Owner/匿名/伪造Owner/会话失效/Grant撤回/幂等/CAS/UNKNOWN_COMMIT_RESULT/源Revision失效均有负例；刷新和重新登录后数据一致，R4桌面/移动/键盘无回退。
+
+**准出：** P-03施工图达到`LOCAL_IMPLEMENTATION_READY`；Live生产能力、Agent候选生成、Resume源适配器及生产DB/RLS/GRANT仍为`NOT_IMPLEMENTED / HOLD / NOT_AUTHORIZED`。STC-06只消费STC-04最终交付及其HOLD清单，不开发P-03。
 
 ### 11.8 WATCH｜策展作品世界与沉浸消费
 
