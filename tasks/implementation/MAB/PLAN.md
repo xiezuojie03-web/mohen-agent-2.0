@@ -840,8 +840,8 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 1. **输入/权威：** B3 V1.24 §11.7.1—§11.7.11（其中§11.7.2—§11.7.9为G1/G2/G3及WATCH进度既有模型；§11.7.11为P-03兴趣/Resume/Journey本地施工级合同）；B3 §11.9、§12.3—§12.4、§13.3—§13.5及§14中P-01/P-02/P-03/W-05/H-09/H-10/H-14/H-15；PDW-05最终签收成果与PDW-06 R4（最小读取路线见B3 §11.7.1）；MOHEN_PRODUCT_EXPERIENCE_CONTRACT §7及WATCH↔Personal、PERSISTENCE_BINDING_CONTRACT、SECURITY_ACCESS_CONTRACT、MHKA-03、API_TOOL个人数据Grant合同。
 2. **工程范围：** 五区域个人体验、Principal/Account映射、兴趣确认、Resume、Journey、Save、Note、PersonalDataGrant、导出/删除/撤销；负责W-05个人行为服务。
 3. **保留资产：** public.users当前账户/Session机制、现有WorkRevision/PublishedPointer/Watch对象引用；public.work_engagement仅作为作品聚合计数，不得误作个人数据。
-4. **必须新增/改造：** 按B3 V1.24 §11.7.2—§11.7.9落实G1 Principal/Account映射、G2 PersonalDataGrant及追加式审计事件、G3 PersonalSave/PersonalCollection/PersonalActionNote/Tag对象模型；按§11.7.11落实P-03兴趣/Resume/Journey本地隔离施工；实现前先只读核验public.users真实主键、认证账户映射及现有身份表，不得把候选字段当作已证实事实。物理Schema、迁移、RLS/GRANT和API分别通过对应专业准入与验证前，仅施工Demo UI/不触发Live个人数据写入；本条不解除任何现有HOLD。
-5. **API/权限：** 使用B3 V1.17 §11.7.6—§11.7.7及§13.3 Personal API契约；Principal不是Account，current_app_user_id映射Principal必须通过受控identity映射；所有个人对象按Owner/Principal边界实施RLS与最小GRANT；Grant逐次核验grantee、purpose、scope、actions、期限、源对象当前权限/Revision及撤销状态，不得以Grant替代RLS或源对象权限。
+4. **必须新增/改造：** 按B3 V1.24 §11.7.2—§11.7.9落实G1 Principal/Account映射、G2 PersonalDataGrant及追加式审计事件、G3 PersonalSave/PersonalCollection/PersonalActionNote/Tag对象模型；按§11.7.11落实P-03兴趣/Resume/Journey本地隔离施工；实现前先只读核验public.users真实主键、认证账户映射及现有身份表，不得把候选字段当作已证实事实。允许在本地隔离PG实现和验证新增Schema/Migration/RLS/API及真实个人数据业务链；生产Schema/Migration/RLS/GRANT和Live个人数据写入仍须对应专业HOLD解除及独立授权。本条不解除任何现有HOLD。
+5. **API/权限：** 使用B3 V1.24 §11.7.6—§11.7.7及§13.3 Personal API契约；Principal不是Account，current_app_user_id映射Principal必须通过受控identity映射；所有个人对象按Owner/Principal边界实施RLS与最小GRANT；Grant逐次核验grantee、purpose、scope、actions、期限、源对象当前权限/Revision及撤销状态，不得以Grant替代RLS或源对象权限。
 6. **真实测试环境验收：** 真实测试账户完成兴趣确认、Journey、Save、Note、Resume及已获准的Grant操作；数据写入隔离测试数据库并可刷新/重新登录恢复。未获准Grant操作明确不可用，不以模拟状态代替。
 7. **Live验收：** 双账户/跨Owner隔离；Principal映射；RLS/GRANT；个人记录持久化/刷新恢复；导出删除/分享撤回；所有行为有审计回执。
 8. **回归/证据：** 个人数据负向权限测试、Grant撤销后拒绝、Resume精确Revision、数据生命周期、浏览器体验和CI。
@@ -849,7 +849,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 10. **准出条件：** 个人域真实测试环境业务链及权限测试通过；Principal/Account、Schema、RLS/GRANT和API未完成真实验证的功能保持HOLD，不得用模拟交互判定批次准出。WATCH端C-05接线不阻断本批次个人服务自身验收。
 11. **本轮授权与施工图状态（`MAB-STC-04-AUTH-01`，2026-12-06）：** Owner正式授权启动STC-04，与STC-03、STC-05并行施工。Demo/UI达到直接施工深度；Live个人数据（P-02 Principal/Account、identity/personal Schema、RLS/GRANT、Personal API、Grant到期/撤销/审计）继续HOLD，不在身份/RLS未闭合时开启Live写入；C-05归STC-05不提前施工。实际main写入仍受`TASK_EXECUTION_PROTOCOL`§5.1单main纪律约束，不同窗口并发写main须先受控交接。
 
-12. **G1/G2/G3个人域数据模型专项施工（新增计划任务，施工图唯一依据为B3 V1.17 §11.7.2—§11.7.9）：**
+12. **G1/G2/G3个人域数据模型专项施工（新增计划任务，施工图唯一依据为B3 V1.24 §11.7.2—§11.7.9）：**
    - **12.1 定向只读核验：** 仅读取B3上述章节及其明确引用的权威条款，再对当前main身份/个人数据实现做定向源码与Schema核验。确认public.users真实主键、认证账户到用户的映射、现有Principal/Account候选表、个人数据表、RLS/GRANT、API调用点和迁移状态。输出字段级“已存在/缺失/冲突”证据；未证实的主键、FK或身份映射不得写入迁移，不得全仓库漫游式盘查。
    - **12.2 G1｜Principal / Account：** 按§11.7.2实现独立Principal与Account映射、唯一性和生命周期约束；首次创建必须幂等并基于已验证登录身份；禁止按email猜测合并、禁止把Account ID当Principal ID。真实账户外键只能引用12.1核验确认的主键。
    - **12.3 G2｜PersonalDataGrant：** 按§11.7.3实现Grant主体、目的、对象/类别范围、允许动作、有效期、状态机及追加式事件审计；每次消费重新校验授权主体、purpose、scope、actions、期限、源对象当前权限/Revision。撤回/到期/暂停须阻断后续请求并使可控缓存、异步任务和副作用失效。产品语义未签认前按B3规定保守执行：默认DENY、不创建或激活Grant，不推断永久授权。
