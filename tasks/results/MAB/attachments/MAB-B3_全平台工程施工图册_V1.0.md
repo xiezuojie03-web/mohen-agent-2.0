@@ -5007,7 +5007,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 
 
 
-### 18.6 STC-06最终集成准出与文件交接门（V1.23）
+### 18.6 STC-06最终集成准出与文件交接门（V1.24）
 
 本节只把现有40项Mapping、R-01—R-13和STC-00—STC-06责任收敛为最终交接条件；不增加任务编号，不把前序批次工作转交STC-06。
 
@@ -5025,7 +5025,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 |---|---|---|
 | HOME Live TypedRef/Feed、EXP Trail/Branch持久化 | STC-02 | 仅在两端完成后做跨面回归 |
 | Studio WorkRevision历史/恢复、Admin四队列/ImpactAssessment | STC-03 | 验证Studio→Admin→WATCH同一Revision |
-| Personal兴趣/Resume/Journey/Grant生命周期 | STC-04 | 验证已交付Personal API与WATCH调用；不得自行发明个人数据模型 |
+| Personal兴趣/Resume/Journey/Grant生命周期 | STC-04 | P-03本地施工合同见§11.7.11；由STC-04实现。STC-06仅验证已交付Personal API与WATCH调用，不得接管开发或另建模型 |
 | WATCH进度Schema/API、历史行隔离、C-05行为 | STC-05（安全专业授权归STC-00） | 验证精确Revision/Owner/Grant/撤权和个人行为链 |
 | RLS/Policy/GRANT/Schema USAGE及函数EXECUTE生产整改 | STC-00安全专业责任/独立Owner授权 | 仅读取证据并保留HOLD；本任务不执行SQL |
 | 唯一Host通用底座 | STC-01 | 仅接入和最终回归；不重做Host底座 |
@@ -5039,7 +5039,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 - 全平台真实浏览器跨面验收和Owner最终签收仍为NOT_VERIFIED/NOT_RUN；生产部署READY不等于体验通过。
 - Migration ledger缺失的五份历史已应用迁移须先对账，不得盲目重放或伪造登记；此事项未关闭前，不得执行涉及这些对象的生产迁移/回滚。
 
-**当前结论：** B3 V1.23的文档合同完成了本轮可由现有证据支持的定点补充，但STC-06全面施工交接仍为NOT_READY。阻断原因包括：STC-02—05原责任缺口未全部关闭；Personal P-03物理Schema/API尚未冻结；Host Live接线未实施；11张RLS关闭表虽已形成逐表目标合同但尚未授权应用；备份还原、MAB M1独立CI和全平台浏览器验收未通过/未验证。不得把本节文档写入视为任何工程能力已完成。
+**当前结论：** B3 V1.23的文档合同完成了本轮可由现有证据支持的定点补充，但STC-06全面施工交接仍为NOT_READY。阻断原因包括：STC-02—05原责任缺口未全部关闭；Personal P-03物理Schema/API已在§11.7.11冻结为本地施工合同，但尚未由STC-04完成代码/隔离PG实现，仍是前序实现依赖，不再是施工图缺口；Host Live接线未实施；11张RLS关闭表虽已形成逐表目标合同但尚未授权应用；备份还原、MAB M1独立CI和全平台浏览器验收未通过/未验证。不得把本节文档写入视为任何工程能力已完成。
 
 
 ## 版本记录补充
