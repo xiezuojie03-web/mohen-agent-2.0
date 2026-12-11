@@ -575,7 +575,7 @@ Creator / authenticated Session
 - **Mapping/最终裁决：** A-03；`HOLD + KEEP`；H-01。
 - **设计来源：** R4 Admin；Admin规范V1.1 §3—§6/§9；M5发布与Gate合同。
 - **专业合同：** SECURITY §12.3、KALC、API、H1/H2/H3。
-- **当前工程事实：** Operator校验与部分正式发布链存在；当前独立低权Reviewer及独立Gate实际签发闭环未获证明；10张业务表RLS关闭。
+- **历史工程事实（B1核验快照）：** Operator校验与部分正式发布链存在；当前独立低权Reviewer及独立Gate实际签发闭环未获证明；当时记录10张业务表RLS关闭。2026-12-11当前为11张，见§13.5。
 - **施工处理：** KEEP现有Owner责任、Operator治理路径、ReviewerDecision/OwnerReleaseConfirmation/专业Gate分离原则；不以一个status或同一身份合并三种决定。
 - **数据/API/事件/权限：** ReviewerDecision由独立Reviewer主体产生；OwnerReleaseConfirmation只记录Owner终签；G0—G5由独立Gate按资格合同签发。Owner=Creator的人文终签例外不等于Reviewer/Gate PASS。
 - **依赖/责任：** M5 Gate/Reviewer Owner、Security/DB、Admin Owner；依赖独立身份、资格、审计和RLS。
@@ -745,7 +745,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **Mapping/最终裁决：** C-04；`HOLD + ADAPT`；H-01/H-02/H-06/H-07/H-09。历史DEFER仅表示前置未就绪，本轮裁决为受授权门约束的局部适配。
 - **设计来源：** R4 Studio/Admin/WATCH连续旅程；Studio、Admin、WATCH V1.1规范；MHKA-02/03/05。
 - **专业合同：** KALC、API、SECURITY、PERSISTENCE、AGENT_PRO、H1/H2/H3。
-- **当前工程事实：** WorkRevision、发布指针、部分审核/消费路径存在；10张业务表RLS关闭；独立Reviewer/Gate、同一真实作品八维闭环、Runtime/Receipt链未验证。
+- **历史工程事实（B1核验快照）：** WorkRevision、发布指针、部分审核/消费路径存在；当时记录10张业务表RLS关闭；独立Reviewer/Gate、同一真实作品八维闭环、Runtime/Receipt链未验证。2026-12-11当前为11张，见§13.5。
 - **施工处理：** KEEP唯一Studio→Admin→Publication→WATCH真源链；ADAPT缺失的交接/聚合/消费呈现；不得复制Work、WorkRevision、PublicationSnapshot、Gate或作品库。
 - **数据/API/事件/权限：** 同一Creator/Project/Root/WorkRevision贯穿；ReviewerDecision、OwnerReleaseConfirmation、独立Gate分开；PublishedPointer必须指向精确WorkRevision；WATCH每次重新检查G5/consumer/purpose/scope/rights。
 - **依赖/责任：** Studio、Admin、Publication/WATCH、M5 Gate、Identity/DB、Agent Runtime Owner；依赖H-01/H-02/H-06/H-07/H-09。
@@ -785,7 +785,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 **M5-01｜唯一D/L/G与发布消费链（HOLD + KEEP）**
 - 唯一生产链仍为D00—D05、L0—L5、G0—G5及既有唯一Runner/Registry；Studio 13类资产、不可变AssetRevision/WorkRevision、CAS、PublicationSnapshot/PublishedPointer、G5消费者资格继续复用。
-- 不得创建第二生产链、第二Runner/Registry、第二Gate或平行资产/作品真源。10张业务表RLS关闭、同一真实作品八维未闭环，故M5-01保持HOLD。
+- 不得创建第二生产链、第二Runner/Registry、第二Gate或平行资产/作品真源。B1历史快照曾记录10张业务表RLS关闭；2026-12-11当前为11张，见§13.5。同一真实作品八维未闭环，故M5-01保持HOLD。
 - 验收须在获授权的持久非生产环境对同一Creator/Project/Root/真实原件/WorkRevision完成真实链路；本轮NOT_RUN。
 
 **M5-02｜双主体Agent与Provider（HOLD + KEEP）**
@@ -868,7 +868,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | H-06 | 同一真实作品Studio→Admin→WATCH八维闭环未完成；HOLD | M5工程Owner | 同一Creator/Project/Root/WorkRevision在持久非生产环境完成真实八维闭环、发布消费与回滚证据 | 保留唯一生产链；不得多作品拼接PASS |
 | H-07 | Agent连续上下文/研究事件UI接线不足，TaskReceipt与ExecutionReceipt未形成真实链；HOLD | Agent Runtime/Studio Owner | 同一Root事件、Envelope、TaskReceipt、ExecutionReceipt、Checkpoint、幂等与恢复真实回执 | 区分产品层/执行层Receipt；Runtime另授权 |
 | H-08 | Studio作品编辑/版本比较/跨会话恢复/媒资选择不完整；HOLD | Studio/M5 Owner | U0—U4与现有服务接线；CAS/幂等/失败恢复、媒资权利和精确修订测试 | 只适配既有WorkRevision；不建第二作品真源 |
-| H-09 | 10张业务表RLS关闭（清单见AUTH-02）；HOLD | Security/DB + 各业务Owner | 逐表角色/动作/Owner/Project策略矩阵；匿名、跨用户、跨项目、禁用成员、Operator、撤权正反PG/HTTP测试；另行授权后应用 | 不推断studio.projects策略保护子表；列出10表及依赖 |
+| H-09 | 11张业务表RLS关闭（当前清单见§13.5）；HOLD | Security/DB + 各业务Owner | 逐表角色/动作/Owner/Project策略矩阵；匿名、跨用户、跨项目、禁用成员、Operator、撤权正反PG/HTTP测试；另行授权后应用 | 不推断studio.projects策略保护子表；列出11表及依赖 |
 | H-10 | ownership helper允许Owner或Operator跨Owner；public.explore_sessions RLS开启但未发现policy；跨Owner访问无PersonalDataGrant/有效授权证明；HOLD | Identity/Security + EXP Owner | 默认Owner-only；例外具名Grant限定对象/用途/期限/动作；跨角色拒绝、撤回、审计和RLS/HTTP测试 | Operator身份不等于Grant；不得开放跨Owner私有数据 |
 | H-11 | 全局MohenHost/ContextEnvelope/TaskReceipt/Checkpoint未实现或未接通；NOT_IMPLEMENTED | Global Experience + Agent Runtime | 唯一Host、真实事件、最小上下文、撤权失效、降级及恢复验证 | 可绘制目标架构；Runtime/事件持久化另授权 |
 | H-12 | EXP Candidate/Transition/Trail/Branch/EvidenceContext持久服务与回执不完整；NOT_IMPLEMENTED | EXP/Experience/Agent Runtime | 用户确认、证据同步、版本/幂等、分支恢复、UNKNOWN、撤权和负测；D-03仍独立DEFER | 不把候选当实际路径；不提前复杂自动导演 |
@@ -882,7 +882,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | D-02 | 缺证据的自动语义相关作品推荐；DEFER | 内容/知识关系Owner | 关系证据边、认识状态和合法消费资格可追溯后再评估 | API-029前六项不构成语义推荐；不纳入当前实现 |
 | D-03 | EXP高级自动分支/复杂多Agent自动导演；DEFER | EXP/Agent Runtime Owner | 基础Candidate/Trail/Receipt/Checkpoint完成且正反恢复通过后再评估 | 当前只保留基础用户确认路径 |
 
-**额外安全事实：** 除H-09所列10张RLS关闭业务表外，public.watch_sessions为RLS开启但0策略；public.explore_sessions为RLS开启但未发现policy。studio.projects已有Owner策略不能推定子表保护。PDW03-H13是EXP证据边问题，不能与H-13 Admin治理对象缺失混淆；PDW03-H13另按X-01/X-02/C-03施工图校验。
+**额外安全事实：** H-09当前清单为11张RLS关闭业务表（见§13.5）；public.watch_sessions为RLS开启但0策略；public.explore_sessions为RLS开启但未发现policy。studio.projects已有Owner策略不能推定子表保护。PDW03-H13是EXP证据边问题，不能与H-13 Admin治理对象缺失混淆；PDW03-H13另按X-01/X-02/C-03施工图校验。
 
 ## 6. 施工依赖与责任关系
 
@@ -1547,7 +1547,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 ### 10.2 V1.1历史限制（只读）
 
 1. 本轮未运行浏览器、多视口、键盘/读屏/触屏/reduced-motion、HTTP/E2E、真实Agent/Provider、CI、部署或生产环境验证；均保持NOT_RUN/NOT_VERIFIED。
-2. Supabase数据库事实仅继承B1当前只读观察，不在B3重跑或升级为运行PASS；10张业务表RLS关闭、watch_sessions RLS开启但0策略、explore_sessions RLS开启但无policy均保持。
+2. 本节是B3 V1.0继承的B1历史快照，不代表V1.22当前数据库事实；当时10张业务表RLS关闭、watch_sessions RLS开启但0策略、explore_sessions RLS开启但无policy。2026-12-11当前数据库事实已在§13.4—§13.5、§18.5重新只读核验，RLS关闭表更新为11张。
 3. API-081迁移未应用；两条历史WatchSession不得猜测归属，保持LEGACY_UNATTRIBUTED。
 4. PDW05 U-006的R4模拟数据与Owner批准ProductLevel语义不一致；B3只校正施工图目标映射，不修改PDW签收R4。
 5. PDW03-H13已在施工图逐边字段和验收门中落实，但实际Route/数据验证未运行，仍不能宣称问题已在生产关闭。
@@ -4071,7 +4071,7 @@ WATCH不得自行创建草稿、待审、已发布或撤回状态；这些状态
 | studio.work_revisions | 5行，RLS关闭 | 与publication.work_revisions不同Schema/职责；属于当前Critical安全Issue，不得混为同一表 |
 | publication.published_pointers | 6行，主键work_id；含revision_id、publication_id等，无published_pointer_id列 | 使用Work+Revision及已有publication_id追踪，不臆造pointer主键 |
 
-Supabase Security Advisor当前报告Critical：10张业务表RLS关闭，分别为publication.publication_schedules、studio.work_revisions、studio.director_plans、control.artifact_content_columns、studio.submission_snapshots、studio.execution_controls、studio.execution_control_events、publication.editorial_decisions、publication.publication_snapshots、publication.withdrawals。本任务未执行任何DDL、Migration、RLS、GRANT、数据或Storage写操作；不得自动执行Security Advisor建议SQL。启用RLS而不配套最小策略会阻断现有访问，必须由Security/DB Owner先制定权限矩阵、策略和负向测试后另行授权。
+Supabase Security Advisor当前报告Critical：11张业务表RLS关闭，分别为control.artifact_content_columns、control.consumption_blocks、publication.publication_schedules、studio.work_revisions、studio.director_plans、studio.submission_snapshots、studio.execution_controls、studio.execution_control_events、publication.editorial_decisions、publication.publication_snapshots、publication.withdrawals。本任务未执行任何DDL、Migration、RLS、GRANT、数据或Storage写操作；不得自动执行Security Advisor建议SQL。启用RLS而不配套最小策略会阻断现有访问，必须由Security/DB Owner先制定权限矩阵、策略和负向测试后另行授权。
 
 **专业HOLD登记：**
 
