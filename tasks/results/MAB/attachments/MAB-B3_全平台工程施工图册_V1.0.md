@@ -2,7 +2,7 @@
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
 - 内容版本：**V1.24**
-- 正式状态：`V1.24_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`
+- 正式状态：`V1.24_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.82
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
@@ -3857,7 +3857,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 |---|---|---|
 | `personal.interest_topics` | interest_topic_id UUID PK；principal_id UUID FK；title；description；topic_status ACTIVE/SUPPRESSED/ARCHIVED；expressions JSONB（仅用户主动表达/整理条目）；evidence_refs JSONB（经核验TypedRef）；row_version；created_at/updated_at/deleted_at | 只承载用户明确表达或确认的兴趣；点击/曝光/停留不得直接写入 |
 | `personal.interest_candidates` | interest_candidate_id UUID PK；principal_id；proposed_title；explanation；evidence_refs JSONB；candidate_source QUALIFIED_EVIDENCE/AGENT_SUGGESTION；candidate_status PENDING/ACCEPTED/REJECTED/HIDDEN/WITHDRAWN/EXPIRED；created_by_actor_ref；candidate_version；created_at/updated_at/decided_at | 与正式兴趣分表；仅用户确认可在同一事务创建Topic并接受候选 |
-| `personal.interest_relations` | interest_relation_id UUID PK；principal_id；from_topic_id/to_topic_id；relation_type；relation_note；evidence_refs JSONB；row_version；created_at/updated_at | 两端必须属于同一Principal；禁止自环、重复活动关系、跨Owner；relation_type由领域常量白名单管理 |
+| `personal.interest_relations` | interest_relation_id UUID PK；principal_id；from_topic_id/to_topic_id；relation_type（首版仅允许RELATED_TO）；relation_note；evidence_refs JSONB；row_version；created_at/updated_at | 两端必须属于同一Principal；禁止自环、重复活动关系、跨Owner；relation_type由领域常量白名单管理 |
 | `personal.resume_items` | resume_item_id UUID PK；principal_id；source_surface；source_type/source_id/source_revision；checkpoint_ref JSONB；focus_ref JSONB；recovery_summary；next_step；return_anchor JSONB；resume_status ACTIVE/PAUSED/COMPLETED/SOURCE_INVALID；last_recovered_at；row_version；created_at/updated_at/deleted_at | 只保存源模块Checkpoint引用、精确Revision和最小恢复摘要；不复制playhead/任务状态 |
 | `personal.journeys` | journey_id UUID PK；principal_id；title；goal；description；journey_status DRAFT/IN_PROGRESS/PAUSED/ARCHIVED；journey_state JSONB；row_version；created_at/updated_at/deleted_at | 一个Journey聚合；journey_state固定含confirmed_nodes、candidate_nodes、edges、branches、stages、unresolved_questions；候选节点与确认节点分离，边/分支/阶段引用本Journey稳定ID |
 | `personal.domain_events` | domain_event_id UUID PK；principal_id；aggregate_type；aggregate_id；aggregate_version；event_type；actor_type/actor_ref；event_refs JSONB；occurred_at | P-03兴趣演变与RecoveryAttempt追加事件；唯一键(aggregate_type,aggregate_id,aggregate_version)，只追加不可变，不替代G2 Grant事件或M5 ExecutionReceipt |
@@ -3880,6 +3880,14 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 | GET/POST `/api/personal/journeys` | 列表/创建Journey |
 | GET/PATCH/DELETE `/api/personal/journeys/[journeyId]` | 读取、CAS更新、归档/软删除 |
 | POST `/api/personal/journeys/[journeyId]/commands` | 原子命令：ADD_NODE/MOVE_NODE/REMOVE_NODE/ADD_EDGE/REMOVE_EDGE/CREATE_BRANCH/SWITCH_BRANCH/SET_STAGE/PAUSE/RESUME/ARCHIVE/REOPEN/ACCEPT_CANDIDATE/REJECT_CANDIDATE |
+
+**首版请求/响应字段固定：**
+- `POST /interests`：`{title, description?, expression:{text, expression_kind}}`；服务端创建Topic及首条表达。
+- `POST /interests/candidates/[candidateId]/decision`：`{decision: ACCEPT|REJECT|HIDE|WITHDRAW, expected_version}`。
+- `POST /resume`：`{source_surface, source_ref:{source_type,source_id,source_revision}, checkpoint_ref, focus_ref?, recovery_summary, next_step?, return_anchor}`；source_ref与checkpoint必须经注册适配器验证。
+- `POST /journeys`：`{title, goal?, description?}`。
+- `POST /journeys/[journeyId]/commands`：`{command, payload, expected_version}`；payload仅允许对应命令所需字段，不接受任意整包journey_state覆盖。
+- 列表成功响应：`{ok:true, items, relations?, candidates?, nextCursor}`；单资源成功响应：`{ok:true, item, row_version, receipt_id?, replayed?}`；恢复响应：`{ok:true, status:READY|BLOCKED, reason_code?, recovery_context?, return_anchor?}`。失败响应统一为`{ok:false, reason, reason_code, retryable}`，不得把业务拒绝包装成成功空数据。
 
 创建/命令须带UUID Idempotency-Key；更新/决定/命令须带正整数expected_version。相同Key+相同Digest回放原资源/Receipt；同Key不同Digest返回409 IDEMPOTENCY_KEY_REUSED；CAS冲突返回409 VERSION_CONFLICT；UNKNOWN_COMMIT_RESULT先查write_receipts，不得盲重试。成功响应含ok、资源、row_version、receipt_id、replayed。错误码至少含AUTH_REQUIRED、RESOURCE_NOT_FOUND、PRINCIPAL_MISMATCH、GRANT_DENIED、TYPED_REF_INVALID、SOURCE_REVISION_INVALID、CHECKPOINT_INVALID、SOURCE_NOT_READY、RECOVERY_BLOCKED、RETURN_ANCHOR_INVALID、CANDIDATE_NOT_PENDING、JOURNEY_INVALID_TRANSITION、VERSION_CONFLICT、IDEMPOTENCY_KEY_REUSED、PERSONAL_SERVICE_UNAVAILABLE。
 
