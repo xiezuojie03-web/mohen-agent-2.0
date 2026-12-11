@@ -3181,14 +3181,14 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 | R4队列 | 当前真实源对象 | 当前可复用API/代码落点 | 投影规则与未完成项 |
 |---|---|---|---|
-| Agent自动处理 | public.research_tasks、control.production_runs、studio.delegations、studio.execution_controls、studio.execution_control_events、studio.execution_receipts | /api/admin/overview、/api/admin/jobs；既有Studio任务状态/事件API | 只投影真实任务/Run/Delegation状态；历史RUNNING先核实存活，不得直接视为正在运行；HOLD/FAILED/超时按风险规则升级，不由Agent自行作产品决定 |
-| Owner待决策 | control.owner_reviews、control.work_publication_decisions及明确要求Owner决定的业务记录 | /api/admin/overview、既有作品投稿/决策服务、/api/admin/governance/records | owner_reviews当前0行；空队列必须真实为空。只有源记录明确要求Owner决定时才入队；不得用治理动作日志或静态卡片制造待办 |
-| 独立专业审核 | control.gate_candidates、control.gate_reviewer_bindings、control.gate_audits、control.qualification_current、publication.editorial_decisions | /api/admin/gates/audits、/api/admin/submissions及既有Reviewer/Gate服务 | 以精确对象Revision、候选、绑定Reviewer和Gate审计为准；运营核签不等于独立Gate；Owner/Operator/Agent不得代签 |
-| 风险例外 | control.invalidation_events、control.consumption_blocks、publication.withdrawals、control.quality_rules、control.check_runs、control.governance_actions | /api/admin/quality-governance、/api/admin/governance/actions、/api/admin/governance/records | 风险源对象须保留原始引用、版本、原因和处置状态；治理动作记录若标记RECORDED_NOT_ROUTED，只证明已记账，不证明源对象已被阻断/撤销/修复 |
+| Agent自动处理 | control.production_runs中status=RUNNING；studio.delegations | GET /api/admin/overview经apps/web/lib/admin-overview.ts调用projectGovernanceTasks()；GET /api/admin/jobs是独立运行列表 | 当前真实投影仅包含RUNNING ProductionRun和Delegation；Delegation按expires_at显示有效/过期或未知；不得把execution_controls/events/receipts未直接投影的情况写成已接入；历史RUNNING先核实存活 |
+| Owner待决策 | control.owner_reviews中decision IS NULL；public.research_tasks中status=hold | GET /api/admin/overview经projectGovernanceTasks()投影 | 当前投影仅包含未决OwnerReview和HOLD研究任务；owner_reviews当前0行；不得把publication/editorial决策或治理动作日志擅自并入Owner队列 |
+| 独立专业审核 | control.gate_candidates中candidate_status IN (SUBMITTED,HOLD) | GET /api/admin/overview经projectGovernanceTasks()投影；GET /api/admin/gates/audits与GET /api/admin/submissions提供独立审计/投稿读取 | 队列任务来自Gate Candidate；审计/投稿API是详情和证据入口，不等于候选本身；以精确对象Revision和独立Reviewer绑定为准 |
+| 风险例外 | control.invalidation_events；control.production_runs中status=FAILED | GET /api/admin/overview经projectGovernanceTasks()投影；GET /api/admin/quality-governance、GET /api/admin/governance/records为独立治理/记录入口 | 当前四队列投影不直接纳入consumption_blocks、withdrawals、quality_rules、check_runs或governance_actions；不得把这些领域API/表的存在说成风险队列已接通 |
 
 **当前main可复用API边界（按当前源码，不代表每项已完成业务闭环）：**
 
-- GET/POST /api/admin/governance/actions：读取/追加治理动作记录；POST必须由服务端Session派生Actor，携带task/source引用、reason、expected_version与idempotency_key。动作账本追加成功不能替代源业务状态变化。
+- GET /api/admin/governance/actions：Operator/Reviewer读取最近动作，limit可选。POST仅允许Operator/Reviewer；请求字段为action_kind（DISPATCH/OBSERVE/RECEIPT/REREVIEW_DECISION）、source_table（固定白名单）、source_id（UUID）、task_ref（必填）、reason（至少2字符）；REREVIEW_DECISION必须带decision_code，其他动作禁止decision_code；evidence_refs可选数组，object_revision、expected_version可选，idempotency_key可选（缺省由Route生成）。成功只返回recorded及effect_state；RECORDED_NOT_ROUTED表示动作已记账但源业务状态未改变。该Route不提供Owner签发入口。
 - GET /api/admin/governance/records：读取既有治理记录索引；只能按索引结果回查原始对象，不得把索引当作决定真源。
 - GET/POST /api/admin/quality-governance：复用既有规则、审批、升级和治理动作服务；每种action使用其现有字段校验、幂等键与expectedVersion，不得统一假定所有动作有同一请求体。
 - GET /api/admin/access-governance及其现有子服务：复用真实访问治理表/API；不能据Schema存在或API成功推断生产Membership/Grant/Invite已有真实业务行。
@@ -4554,7 +4554,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 
 #### 13.5.1 十一张RLS关闭业务表的逐表目标权限合同（只设计，不执行）
 
-**重要判定：** 当前生产观察中，9张表虽有Policy定义，但其USING(true)/WITH CHECK(true)等宽泛策略在RLS关闭时并未生效；未来不能简单执行ENABLE RLS就把这些策略激活。必须先逐表收窄策略，再按授权顺序启用。下表的“目标访问路径”是施工合同，不代表当前生产已具备这些权限或已通过负向测试。
+**重要判定：** 当前生产观察中，9张表存在Policy定义；其中work_revisions、director_plans、submission_snapshots、editorial_decisions、publication_snapshots、withdrawals等包含USING(true)/WITH CHECK(true)宽泛策略，而execution_controls已有Project Owner限制，execution_control_events的app_runtime策略仍未完整验证Owner链。RLS关闭时这些Policy均未生效；未来不能简单执行ENABLE RLS就把宽泛策略激活。必须先逐表核对实际表达式并收窄策略，再按授权顺序启用。下表的“目标访问路径”是施工合同，不代表当前生产已具备这些权限或已通过负向测试。
 
 | 表 | 当前迁移/Policy证据 | 目标行范围与允许访问 | 写入/权限边界 | 原责任/处理 |
 |---|---|---|---|---|
