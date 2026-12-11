@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.82
+版本：V1.83
+
+本版更新（V1.83 / 2026-12-11，STC-06第一阶段未施工能力总盘点完成）：新增§18.7及唯一盘点结果报告引用，确认六个工作面、全局MoHen、M5真实生产链、C-01—C-06跨面连接及40项Mapping均已纳入状态盘点；第二步B3施工图充分性检查保持NOT_STARTED，须待Owner另行指令。本版仅登记盘点结果，不修改B3施工图、应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产配置或部署。
 
 本版更新（V1.81 / 2026-12-11，STC-06技术合同收口）：将STC-06唯一B3输入更新至V1.23；新增B3 §11.6.14 Admin四队列真实API接续、§11.7.10 Personal P-03服务缺口边界、§13.5.1十一张RLS关闭表逐表目标权限合同、§13.6.1唯一Host到M5真实任务链接线合同、§18.6 STC-06最终集成准出门。明确packages/agent-runtime与experience-engine不是M5生产任务引擎；禁止将现有宽泛Policy原样启用；前序STC责任、安全授权、备份/还原、真实浏览器与Owner签收条件不变。仅更新唯一施工依据和引用，不修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime或部署，不新增STC节点、Mapping或任务关系。
 
@@ -964,3 +966,12 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 5. 本次PLAN修订本身不执行B0—B3实质性继承复核、不修订MHKA/PDW/专业合同或B3施工图内容、不启动B4/B5或阶段C；不修改生产工程。
 
 
+
+
+## 18.7 STC-06第一阶段｜未施工能力总盘点（2026-12-11）
+
+**状态：COMPLETED。** 第一阶段唯一结果文件：[`STC06_未施工能力总盘点报告_20261211_V1.0.md`](../../results/MAB/STC06_未施工能力总盘点报告_20261211_V1.0.md)。
+
+盘点范围已覆盖六个工作面（HOME、EXP、Studio、Admin、Personal Space、WATCH）、全局MoHen Host与六个Adapter、M5真实生产链、C-01—C-06跨工作面连接、40项核心Mapping，以及生产数据/权限/Migration/备份还原/CI/部署/真实浏览器/Owner签收状态。40项Mapping当前统计为：0 PASS、30 PARTIAL、6 FAIL、3 HOLD、1 NOT_VERIFIED；详细逐项状态、证据摘要、未闭合能力和原责任归属以唯一结果报告为准。
+
+**第二步：NOT_STARTED。** 本次只完成第一阶段盘点，不开展B3施工图充分性检查，不补施工依据，不形成最终施工清单，不向本地执行方派发施工任务。后续必须由Owner另行明确授权后方可启动。
