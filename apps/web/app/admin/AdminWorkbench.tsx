@@ -627,6 +627,34 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
           只显示真实提交时间与当前状态；跨域 AuditEvent 索引尚未接入（H-13/HOLD），不伪造历史决策记录。六门签发记录本身已在「治理记录」直读真源可查。
         </p>
       </div>
+      {/* §3.2 末段：历史事件/迁移、责任身份、允许动作与禁止动作必须与对象身份同屏可读。 */}
+      <div className="admin__migration">
+        <h3>迁移历史、责任与动作边界</h3>
+        <dl className="admin__task-grid">
+          <div>
+            <dt>责任身份</dt>
+            <dd>独立审核者 / Reviewer（本任务 primary_queue · independent）；Owner、Operator 与 Agent 都不得代签。</dd>
+          </div>
+          <div>
+            <dt>历史事件</dt>
+            <dd>
+              {w.created_at} Studio 提交并进入队列；此后没有状态迁移记录——统一 GovernanceTask 迁移事件账本未接入（H-13），
+              不以当前状态反推一条虚构的迁移史。
+            </dd>
+          </div>
+          <div>
+            <dt>允许动作</dt>
+            <dd>按上方决策面板执行「确认签核通过」或「退回并拒绝」，由服务端按会话身份核验 Reviewer 权限。</dd>
+          </div>
+          <div>
+            <dt>禁止动作</dt>
+            <dd>代签 G0—G5 资格、把决定理由写成已持久化、由运营或 Agent 直接放行、跳过 Gate 或权利核验。</dd>
+          </div>
+        </dl>
+        <p className="admin__asset-meta">
+          动作回执与跨域事件在「治理记录」的治理动作账本与统一索引中回查；本页不复制第二份真源。
+        </p>
+      </div>
     </div>
   );
 

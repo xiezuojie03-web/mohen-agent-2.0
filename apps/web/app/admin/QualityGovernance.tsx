@@ -161,7 +161,141 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
           管理台不代处置、不代签发资格。
         </p>
       </div>
-
+      <div className="admin__panel">
+        <h2>机审范围（approved machine checks）</h2>
+        <p className="admin__asset-meta">
+          只有被批准的「门 + 检查项」才允许机器签发；未列出的机审不得作为通过依据。
+          批准必须写依据：口径由治理责任方定，执行方不得自行认定。
+        </p>
+        {snap.approvals.length === 0 ? (
+          <div className="admin__empty">还没有批准的机审范围（真实为空；空 = 没有机审被授权作为通过依据）。</div>
+        ) : (
+          <table className="admin__table">
+            <thead>
+              <tr><th>门</th><th>检查项</th><th>依据</th><th>状态</th><th>批准</th><th>有效期</th><th>撤销</th></tr>
+            </thead>
+            <tbody>
+              {snap.approvals.map((a) => (
+                <tr key={a.approval_id}>
+                  <td className="admin__mono">{a.gate_code}</td>
+                  <td className="admin__mono">{a.check_code}</td>
+                  <td>{a.basis}</td>
+                  <td>{label(STATUS_LABELS, a.status)}</td>
+                  <td className="admin__mono">{a.approved_at ? `${a.approved_at.slice(0, 16)} · ${a.approved_by ?? "—"}` : "—"}</td>
+                  <td className="admin__mono">{a.valid_until ? a.valid_until.slice(0, 16) : "无期限"}</td>
+                  <td>
+                    <div className="admin__login-row">
+                      <input className="admin__login-input" value={reasons[`a-${a.approval_id}`] ?? ""}
+                        onChange={(e) => setReasons((p) => ({ ...p, [`a-${a.approval_id}`]: e.target.value }))}
+                        placeholder="撤销理由" aria-label="撤销理由" />
+                      <button className="admin__send"
+                        disabled={!ownerReady || a.status !== "APPROVED" || busy === `a-${a.approval_id}`}
+                        onClick={() => void post(`a-${a.approval_id}`, {
+                          action: "revoke-check", approval_id: a.approval_id,
+                          reason: reasons[`a-${a.approval_id}`] ?? "", expected_version: a.row_version,
+                        })}>
+                        撤销
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <div className="admin__sub-panel">
+          <h3>批准机审范围（Owner）</h3>
+          <div className="admin__login-row">
+            <input className="admin__login-input" value={checkForm.gate_code}
+              onChange={(e) => setCheckForm({ ...checkForm, gate_code: e.target.value })}
+              placeholder="门编码（G0—G5）" aria-label="门编码" />
+            <input className="admin__login-input" value={checkForm.check_code}
+              onChange={(e) => setCheckForm({ ...checkForm, check_code: e.target.value })}
+              placeholder="检查项编码" aria-label="检查项编码" />
+            <input className="admin__login-input" value={checkForm.basis}
+              onChange={(e) => setCheckForm({ ...checkForm, basis: e.target.value })}
+              placeholder="治理依据（必填）" aria-label="治理依据" />
+            <input className="admin__login-input" value={checkForm.valid_until}
+              onChange={(e) => setCheckForm({ ...checkForm, valid_until: e.target.value })}
+              placeholder="有效期（可空，YYYY-MM-DDTHH:mm）" aria-label="有效期" />
+            <button className="admin__send" disabled={!ownerReady || busy === "approve-check"}
+              onClick={() => void post("approve-check", { action: "approve-check", ...checkForm, scope: {} })}>
+              批准
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="admin__panel">
+        <h2>机器检查记录（只读）</h2>
+        <p className="admin__asset-meta">
+          这些记录只能由机器执行身份写入，管理界面没有写入权限，因此这里不能手填任何「检查结果」。
+          「人工决定」列为空表示尚无人工处置：机器判定不构成人工决定。
+        </p>
+        {snap.checkRuns.length === 0 ? (
+          <div className="admin__empty">还没有机器检查记录（真实为空）。</div>
+        ) : (
+          <table className="admin__table">
+            <thead>
+              <tr><th>时间</th><th>检查项</th><th>对象</th><th>结果</th><th>规则版本</th><th>机器身份</th><th>人工决定</th></tr>
+            </thead>
+            <tbody>
+              {snap.checkRuns.map((c) => (
+                <tr key={c.check_run_id}>
+                  <td className="admin__mono">{c.occurred_at ? c.occurred_at.slice(0, 16) : "—"}</td>
+                  <td className="admin__mono">{c.check_code}</td>
+                  <td>{c.object_type} · <span className="admin__mono">{c.object_id.slice(0, 8)}</span></td>
+                  <td>
+                    <span className={`admin__pill${c.result === "PASS" ? " is-ok" : c.result === "FAIL" ? " is-bad" : " is-warn"}`}>
+                      {c.result}
+                    </span>
+                  </td>
+                  <td className="admin__mono">{c.rule_version}</td>
+                  <td>{c.machine_identity}</td>
+                  <td>{c.human_decision_ref ? c.human_decision_ref.slice(0, 8) : "尚无"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+      <div className="admin__panel">
+        <h2>读质量检查（既有真源，只读）</h2>
+        {snap.readQualityNote ? (
+          <div className="admin__empty">{snap.readQualityNote}</div>
+        ) : snap.readQualityChecks.length === 0 ? (
+          <div className="admin__empty">还没有读质量检查记录（真实为空）。</div>
+        ) : (
+          <table className="admin__table">
+            <thead>
+              <tr><th>时间</th><th>指标</th><th>总体</th><th>抽样</th><th>错误</th><th>实际</th><th>结果</th></tr>
+            </thead>
+            <tbody>
+              {snap.readQualityChecks.map((c) => (
+                <tr key={c.check_id}>
+                  <td className="admin__mono">{c.created_at ? c.created_at.slice(0, 16) : "—"}</td>
+                  <td>{c.metric}</td>
+                  <td>{c.population_n ?? "—"}</td>
+                  <td>{c.sampled_n ?? "—"}</td>
+                  <td>{c.error_n ?? "—"}</td>
+                  <td className="admin__mono">{c.actual ?? "—"}</td>
+                  <td>{c.result ?? "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+      <div className="admin__panel">
+        <h2>Finding（位置、严重性、证据、机器解释）</h2>
+        <p className="admin__asset-meta">
+          §3.6 顺序：CheckRun 与 QualityReport 之后是 Finding。Finding 尚无独立读模型（H-13），
+          机器解释与人工处置不得合并，因此本区不列 Finding 明细，也不生成综合质量分或通过率。
+          可追溯证据只来自上方「机器检查记录」与「读质量检查」的真实行。
+        </p>
+        <div className="admin__empty">
+          未接入：Finding 对象读取服务（H-13）。不以统计数字替代 Finding 证据，也不把机器判定写成人工结论。
+        </div>
+      </div>
       <div className="admin__panel">
         <h2>质量规则</h2>
         <p className="admin__asset-meta">
@@ -244,72 +378,6 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
           </div>
         </div>
       </div>
-
-      <div className="admin__panel">
-        <h2>机审范围（approved machine checks）</h2>
-        <p className="admin__asset-meta">
-          只有被批准的「门 + 检查项」才允许机器签发；未列出的机审不得作为通过依据。
-          批准必须写依据：口径由治理责任方定，执行方不得自行认定。
-        </p>
-        {snap.approvals.length === 0 ? (
-          <div className="admin__empty">还没有批准的机审范围（真实为空；空 = 没有机审被授权作为通过依据）。</div>
-        ) : (
-          <table className="admin__table">
-            <thead>
-              <tr><th>门</th><th>检查项</th><th>依据</th><th>状态</th><th>批准</th><th>有效期</th><th>撤销</th></tr>
-            </thead>
-            <tbody>
-              {snap.approvals.map((a) => (
-                <tr key={a.approval_id}>
-                  <td className="admin__mono">{a.gate_code}</td>
-                  <td className="admin__mono">{a.check_code}</td>
-                  <td>{a.basis}</td>
-                  <td>{label(STATUS_LABELS, a.status)}</td>
-                  <td className="admin__mono">{a.approved_at ? `${a.approved_at.slice(0, 16)} · ${a.approved_by ?? "—"}` : "—"}</td>
-                  <td className="admin__mono">{a.valid_until ? a.valid_until.slice(0, 16) : "无期限"}</td>
-                  <td>
-                    <div className="admin__login-row">
-                      <input className="admin__login-input" value={reasons[`a-${a.approval_id}`] ?? ""}
-                        onChange={(e) => setReasons((p) => ({ ...p, [`a-${a.approval_id}`]: e.target.value }))}
-                        placeholder="撤销理由" aria-label="撤销理由" />
-                      <button className="admin__send"
-                        disabled={!ownerReady || a.status !== "APPROVED" || busy === `a-${a.approval_id}`}
-                        onClick={() => void post(`a-${a.approval_id}`, {
-                          action: "revoke-check", approval_id: a.approval_id,
-                          reason: reasons[`a-${a.approval_id}`] ?? "", expected_version: a.row_version,
-                        })}>
-                        撤销
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-        <div className="admin__sub-panel">
-          <h3>批准机审范围（Owner）</h3>
-          <div className="admin__login-row">
-            <input className="admin__login-input" value={checkForm.gate_code}
-              onChange={(e) => setCheckForm({ ...checkForm, gate_code: e.target.value })}
-              placeholder="门编码（G0—G5）" aria-label="门编码" />
-            <input className="admin__login-input" value={checkForm.check_code}
-              onChange={(e) => setCheckForm({ ...checkForm, check_code: e.target.value })}
-              placeholder="检查项编码" aria-label="检查项编码" />
-            <input className="admin__login-input" value={checkForm.basis}
-              onChange={(e) => setCheckForm({ ...checkForm, basis: e.target.value })}
-              placeholder="治理依据（必填）" aria-label="治理依据" />
-            <input className="admin__login-input" value={checkForm.valid_until}
-              onChange={(e) => setCheckForm({ ...checkForm, valid_until: e.target.value })}
-              placeholder="有效期（可空，YYYY-MM-DDTHH:mm）" aria-label="有效期" />
-            <button className="admin__send" disabled={!ownerReady || busy === "approve-check"}
-              onClick={() => void post("approve-check", { action: "approve-check", ...checkForm, scope: {} })}>
-              批准
-            </button>
-          </div>
-        </div>
-      </div>
-
       <div className="admin__panel">
         <h2>升级规则</h2>
         <p className="admin__asset-meta">
@@ -381,67 +449,15 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
           </div>
         </div>
       </div>
-
       <div className="admin__panel">
-        <h2>机器检查记录（只读）</h2>
+        <h2>人工处置与复核（责任主体、理由、回执）</h2>
         <p className="admin__asset-meta">
-          这些记录只能由机器执行身份写入，管理界面没有写入权限，因此这里不能手填任何「检查结果」。
-          「人工决定」列为空表示尚无人工处置：机器判定不构成人工决定。
+          §3.6 末段：人工追加处置必须写明责任主体与理由，并取得持久化回执；没有回执不显示成功，
+          也不以界面按钮代替治理决定。规则与机审范围由 Owner 签发／撤销，处置本身仍走各责任主体的服务。
         </p>
-        {snap.checkRuns.length === 0 ? (
-          <div className="admin__empty">还没有机器检查记录（真实为空）。</div>
-        ) : (
-          <table className="admin__table">
-            <thead>
-              <tr><th>时间</th><th>检查项</th><th>对象</th><th>结果</th><th>规则版本</th><th>机器身份</th><th>人工决定</th></tr>
-            </thead>
-            <tbody>
-              {snap.checkRuns.map((c) => (
-                <tr key={c.check_run_id}>
-                  <td className="admin__mono">{c.occurred_at ? c.occurred_at.slice(0, 16) : "—"}</td>
-                  <td className="admin__mono">{c.check_code}</td>
-                  <td>{c.object_type} · <span className="admin__mono">{c.object_id.slice(0, 8)}</span></td>
-                  <td>
-                    <span className={`admin__pill${c.result === "PASS" ? " is-ok" : c.result === "FAIL" ? " is-bad" : " is-warn"}`}>
-                      {c.result}
-                    </span>
-                  </td>
-                  <td className="admin__mono">{c.rule_version}</td>
-                  <td>{c.machine_identity}</td>
-                  <td>{c.human_decision_ref ? c.human_decision_ref.slice(0, 8) : "尚无"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
-
-      <div className="admin__panel">
-        <h2>读质量检查（既有真源，只读）</h2>
-        {snap.readQualityNote ? (
-          <div className="admin__empty">{snap.readQualityNote}</div>
-        ) : snap.readQualityChecks.length === 0 ? (
-          <div className="admin__empty">还没有读质量检查记录（真实为空）。</div>
-        ) : (
-          <table className="admin__table">
-            <thead>
-              <tr><th>时间</th><th>指标</th><th>总体</th><th>抽样</th><th>错误</th><th>实际</th><th>结果</th></tr>
-            </thead>
-            <tbody>
-              {snap.readQualityChecks.map((c) => (
-                <tr key={c.check_id}>
-                  <td className="admin__mono">{c.created_at ? c.created_at.slice(0, 16) : "—"}</td>
-                  <td>{c.metric}</td>
-                  <td>{c.population_n ?? "—"}</td>
-                  <td>{c.sampled_n ?? "—"}</td>
-                  <td>{c.error_n ?? "—"}</td>
-                  <td className="admin__mono">{c.actual ?? "—"}</td>
-                  <td>{c.result ?? "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+        <div className="admin__empty">
+          未接入：人工处置回执链路（H-13）。本页不提供「标记已处理」「判定通过」一类按钮。
+        </div>
       </div>
     </>
   );

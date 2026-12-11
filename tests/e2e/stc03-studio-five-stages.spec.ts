@@ -225,3 +225,34 @@ test("S-10 Studio demo fixture runs five stages with zero /api/** and restores a
   expect(await page.evaluate((key) => sessionStorage.getItem(key), sessionKey)).toBeTruthy();
   expect(apiCalls).toEqual([]);
 });
+
+test("S-01 Studio keeps one center stage without horizontal overflow on mobile", async ({ page }) => {
+  // B3 §11.5.11 响应式：手机视口下仍是唯一中心舞台，五阶段入口可横向浏览，页面不出现横向溢出。
+  const sessionKey = "mohen:demo-session:v1";
+  await page.addInitScript((key) => {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, JSON.stringify({
+      schemaVersion: 1,
+      actor: "demo:creator",
+      fixtureVersion: 1,
+      startedAt: new Date().toISOString(),
+      mohenTask: null,
+      handoffTrail: [],
+      surfaceResets: {},
+      expState: null,
+      studioState: null,
+      adminState: null,
+    }));
+  }, sessionKey);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/studio?demo=1");
+  const box = await page.evaluate(() => {
+    const el = document.scrollingElement ?? document.documentElement;
+    return { scrollW: el.scrollWidth, clientW: el.clientWidth };
+  });
+  expect(box.scrollW).toBeLessThanOrEqual(box.clientW + 1);
+  await expect(page.locator(".studio__stage-panel")).toHaveCount(1);
+  await expect(page.locator(".studio__step")).toHaveCount(5);
+  await expect(page.locator(".studio__stage-gate")).toHaveCount(5);
+});

@@ -510,3 +510,33 @@ test("A-09 platform runtime keeps configuration, health and not-connected apart"
   await expect(stats.locator("tbody tr")).toHaveCount(3);
   await expect(stats).toContainText("7");
 });
+
+test("ADM-V12 Admin keeps one work surface across viewports and stays keyboard operable", async ({ page }) => {
+  // 《Admin屏幕级施工图补充》§6：桌面/平板/手机结构、键盘可达与焦点可见必须有真实浏览器证据。
+  // 真实屏幕阅读器实测仍为 NOT_RUN，本用例不冒充无障碍通过。
+  const measure = () => page.evaluate(() => {
+    const el = document.scrollingElement ?? document.documentElement;
+    return { scrollW: el.scrollWidth, clientW: el.clientWidth };
+  });
+
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/admin");
+    const box = await measure();
+    expect(box.scrollW, `页面横向溢出 @${viewport.width}px`).toBeLessThanOrEqual(box.clientW + 1);
+    // 标题区、八工作区导航与当前分区名在三种视口都必须仍在同一工作面内可见。
+    await expect(page.locator(".admin__head h1")).toBeVisible();
+    await expect(page.locator(".admin__nav-item")).toHaveCount(8);
+    await expect(page.locator(".admin__sect-title")).toBeVisible();
+  }
+
+  // 键盘：导航可聚焦、Enter 可切换工作区，且切换后分区名同步（不依赖鼠标命中）。
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/admin");
+  const navTarget = page.locator(".admin__nav-item").filter({ hasText: "治理记录" });
+  await navTarget.focus();
+  await expect(navTarget).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".admin__sect-title")).toHaveText("治理记录");
+  await expect(navTarget).toHaveAttribute("aria-current", "page");
+});
