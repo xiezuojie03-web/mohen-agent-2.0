@@ -3935,3 +3935,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 已同步CURRENT顶部权威指针；其余2026-12-10及更早状态仍标为待本轮复核的历史快照，不得作为当前准出结论。
 - GitHub提交：PLAN指针校准 `463e049cfa38d1a44c915c331038061f462ac328`；CURRENT镜像同步 `a4689fd54fbdb31af7de3274e1f8b216c9c123e4`。
 - 当前STC-06完整能力盘点、B3施工图充分性审查、缺口对应及最终施工清单仍未完成；本记录不代表第一步或STC-06准出。
+
+
+## 2026-12-11｜STC-06第一轮生产数据与真实代码只读核查（未形成最终盘点）
+
+- 当前生产Supabase项目为ACTIVE_HEALTHY；只读Schema盘点覆盖177张表。真实生产对象计数：Studio Project 35（工具估算行数）；control.production_runs精确152条（14 PASS、54 HOLD、16 FAILED、68 RUNNING；68条RUNNING均为2026-11-07至2026-11-13启动且finished_at为空，按历史遗留处理，不得冒充当前运行）；control.gate_audits 820条，其中711条decision_origin=legacy_untrusted、109条independent_gate，current_valid true 485/false 335。上述均为聚合只读证据，不改数据。
+- 当前作品与个人数据聚合：publication.works 18、publication.work_revisions 26、published_pointers 6（其中source_schema=publication 2、未标source_schema 4）；personal.personal_saves 3、collections 8、action_notes 7、personal_data_grants 0；public.watch_sessions 2、public.explore_sessions 1。计数只证明记录存在，不证明端到端可用或归属正确。
+- 当前个人域测试身份核验：两条专用STC-06测试账户记录均active且有密码哈希；一条member角色，另一条同时持有member/creator/operator/reviewer多角色。未读取或记录密码。角色分离测试不能仅凭这两条账户配置直接判定充分。
+- 当前前端代码事实：HOME Live读取G5摘要，但逐卡TypedRef仍未补齐；EXP Live只有真实检索/空间读取，探索会话主状态仍走本地模型；Studio有多条真实生产API；Admin质控界面仍如实标注Finding与人工处置未接入H-13；Personal真实读取G1—G3，兴趣/Resume/Journey仍HOLD；WATCH读取合格作品与媒资，但当前前端没有接入API-081观看进度持久化；唯一MohenHost Live不发请求、不执行任务、不生成Receipt，尽管既有`/api/mohen/ask`真实研究入口存在。
+- Supabase当前Schema Inspector发出critical RLS disabled告警，涉及11张业务表：control.artifact_content_columns、control.consumption_blocks、publication.publication_schedules、publication.editorial_decisions、publication.publication_snapshots、publication.withdrawals、studio.work_revisions、studio.director_plans、studio.submission_snapshots、studio.execution_controls、studio.execution_control_events。另行只读核验未发现这11张非public表对anon/authenticated的直接表级GRANT；因此不推断已发生公开暴露，但RLS纵深防御缺口仍须保留专业HOLD。未执行任何RLS/GRANT修改。
+- 两个真实测试账户目前仅确认数据库身份记录；尚未进行登录态浏览器自检。TinyFish当前无MoHen已保存登录会话，真实前端自检须先建立授权的测试账户浏览器会话。
+- 当前应用代码基线/生产部署源提交为`7c301d1496083bfec0f6b0be48b0950047ce1bb1`；生产部署`dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`为READY。其后提交为文档同步，不触发新部署。
+- 本轮仅为第一轮只读核查；第一步完整盘点、第二步B3施工图充分性审查、第三步最终施工清单仍未完成。
