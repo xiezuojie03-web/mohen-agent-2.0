@@ -3188,10 +3188,10 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 **当前main可复用API边界（按当前源码，不代表每项已完成业务闭环）：**
 
-- GET /api/admin/governance/actions：Operator/Reviewer读取最近动作，limit可选。POST仅允许Operator/Reviewer；请求字段为action_kind（DISPATCH/OBSERVE/RECEIPT/REREVIEW_DECISION）、source_table（固定白名单）、source_id（UUID）、task_ref（必填）、reason（至少2字符）；REREVIEW_DECISION必须带decision_code，其他动作禁止decision_code；evidence_refs可选数组，object_revision、expected_version可选，idempotency_key可选（缺省由Route生成）。成功只返回recorded及effect_state；RECORDED_NOT_ROUTED表示动作已记账但源业务状态未改变。该Route不提供Owner签发入口。
+- GET /api/admin/governance/actions：Operator/Reviewer读取最近动作，limit可选。POST仅允许Operator/Reviewer；请求字段为action_kind（DISPATCH/OBSERVE/RECEIPT/REREVIEW_DECISION）、source_table（固定白名单）、source_id（UUID）、task_ref（必填）、reason（至少2字符）；REREVIEW_DECISION必须带decision_code，其他动作禁止decision_code；evidence_refs可选数组，object_revision、expected_version可选，idempotency_key可选（缺省由Route生成）。成功只返回recorded及effect_state；RECORDED_NOT_ROUTED表示动作已记账但源业务状态未改变。该Route不提供Owner签发入口。治理动作POST的source_table白名单仅为control.production_runs、studio.delegations、control.gate_candidates、control.owner_reviews、public.research_tasks、control.invalidation_events、control.gate_audits；action_kind仅DISPATCH、OBSERVE、RECEIPT、REREVIEW_DECISION。未登记来源不能由客户端自行扩展。
 - GET /api/admin/governance/records：读取既有治理记录索引；只能按索引结果回查原始对象，不得把索引当作决定真源。
-- GET/POST /api/admin/quality-governance：复用既有规则、审批、升级和治理动作服务；每种action使用其现有字段校验、幂等键与expectedVersion，不得统一假定所有动作有同一请求体。
-- GET /api/admin/access-governance及其现有子服务：复用真实访问治理表/API；不能据Schema存在或API成功推断生产Membership/Grant/Invite已有真实业务行。
+- GET/POST /api/admin/quality-governance：GET要求Operator/Reviewer；POST以action区分issue-rule、retire-rule、approve-check、revoke-check、issue-escalation、retire-escalation。字段按动作分别校验：规则签发需要rule_code/rule_name/severity/policy_version；规则退役需要rule_id/expected_version/reason；机审范围批准需要gate_code/check_code/basis及可选scope/valid_until；撤销需要approval_id/expected_version/reason；升级规则按专属字段合同执行。idempotency_key缺省由Route生成。底层数据库函数仍校验真正Owner/治理授权；管理页面的Operator/Reviewer入口不等于Owner签发权限。
+- GET/POST /api/admin/access-governance：GET读取memberships/grants/requests/invites/events快照；POST以action区分verify-request、decide-request、revoke-grant、revoke-membership、expire、invite、revoke-invite、accept-invite、request-access，各动作按当前Route字段与版本/原因/期限校验。OwnerEmail未配置时Owner授权动作必须诚实失败；不能据Schema存在或API成功推断生产Membership/Grant/Invite已有真实业务行。
 - /api/admin/overview、/api/admin/jobs、/api/admin/gates/audits、/api/admin/submissions及其既有子路由：按各自实际响应与服务实现消费；不得新增第二套审核/发布服务。
 
 **投影和动作约束：**
