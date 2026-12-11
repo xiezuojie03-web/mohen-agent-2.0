@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.80
+版本：V1.81
+
+本版更新（V1.81 / 2026-12-11，STC-06技术合同收口）：将STC-06唯一B3输入更新至V1.23；新增B3 §11.6.14 Admin四队列真实API接续、§11.7.10 Personal P-03服务缺口边界、§13.5.1十一张RLS关闭表逐表目标权限合同、§13.6.1唯一Host到M5真实任务链接线合同、§18.6 STC-06最终集成准出门。明确packages/agent-runtime与experience-engine不是M5生产任务引擎；禁止将现有宽泛Policy原样启用；前序STC责任、安全授权、备份/还原、真实浏览器与Owner签收条件不变。仅更新唯一施工依据和引用，不修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime或部署，不新增STC节点、Mapping或任务关系。
 
 本版更新（V1.80 / 2026-12-11，STC-06施工依据证据刷新）：将STC-06唯一输入指针更新至B3 V1.22；B3 §13.3—§13.6、§13.9、§14、§18.5已依据当前main代码、生产Supabase只读Schema/权限/数据、CI和Vercel部署记录定点刷新，40项Mapping保留原编号并逐项记录原状态/当前状态/证据/差距/责任。明确Personal G1—G3及Admin治理真实Schema/API已存在、EXP事件持久化缺口、WATCH API/Schema不匹配、11张RLS关闭表与public会话表Policy/GRANT事实、迁移账本差异、六工作面Adapter声明与Host Live Runtime未接线。仅同步施工依据权威指针和当前证据，不改变STC-00—STC-06、M5—M8、40项Mapping ID、R-01—R-13、既有批次责任/依赖/授权边界；不修改应用代码、生产数据库、Migration、RLS/GRANT、Storage、Runtime或部署，不新增计划节点。
 
@@ -885,7 +887,7 @@ C-01—C-05是连接Mapping，不是独立批次，也不构成强制串行顺�
 4. 真实体验环境与回滚证据（`MAB-LIVE-FIRST-PROD-ACCEPT-01`，2026-12-08 Owner裁决）：以现有生产环境（Supabase生产库＋Vercel部署）作为Owner真实体验入口，不再新建LIVE_TEST隔离云端环境。启动前必须具备：①完整库备份与可验证还原证据（导出—还原—哈希比对，不得只写"已备份"）；②专用真实测试账户，经真实认证，不使用DemoActor；③不触碰既有真实业务数据的操作约束（体验期只新建测试Project/作品，不改动既有真实记录）；④跨Owner/匿名隔离的负向证明取自既有本地隔离链`scripts/test-k3-db.mjs`、`scripts/test-mab-http.mjs`及CI，不得在生产库造数替代。生产RLS/GRANT整改为并行独立生产安全任务，不阻断本批启动，仍须单独专业授权。
 5. 由Owner依据上述证据确认STC-06启动准入。历史STC06_START_CONDITION_MET或READY_FOR_STC06只保留为旧规则下的历史判定，不满足本条新准入。**本条已于2026-12-08由Owner以「按生产验收走」正式授权（`MAB-LIVE-FIRST-PROD-ACCEPT-01`）：第1—3条已达成，第4条按上述生产验收口径执行，STC-06进入实施。**
 
-1. **输入/权威：** B3 V1.22 §11—§18（当前生产真实验收、代码/数据库差距、Mapping和备份/隔离状态以§13.3—§13.9、§14、§18.3—§18.5为准）；本PLAN V1.80；阶段B总报告V1.2；STC-01—05批次报告及其Live HOLD清单；M5→PDW生产能力接续审计报告V1.0；R-01—R-13；PDW-00—06最终签收成果。
+1. **输入/权威：** B3 V1.23 §11—§18（Admin四队列接续以§11.6.14为准；Personal P-03缺口以§11.7.10为准；安全目标以§13.5.1为准；Host→M5接线以§13.6.1为准；Mapping和最终准出以§14、§18.3—§18.6为准）；本PLAN V1.81；阶段B总报告V1.2；STC-01—05批次报告及其Live HOLD清单；M5→PDW生产能力接续审计报告V1.0；R-01—R-13；PDW-00—06最终签收成果。
 2. **工程范围：** 六工作面+唯一MoHen完整集成；真实测试账户登录；同一真实测试Project/研究任务/资产/WorkRevision从Studio生产、Admin治理、WATCH消费到Personal恢复；已获准的真实EXP/HOME数据和对象交接；全平台真实服务回归和Owner体验。
 3. **真实业务验收：** 不设Demo产品验收。Owner使用专用真实测试账户在**生产真实环境**中执行真实委托、研究、认识、创作、版本、提交、治理、发布、观看、进度恢复和个人保存等已获准操作；每项操作调用真实服务、通过真实权限校验并形成可核验持久化记录。允许少量预置测试资料/作品，不要求先建设丰富内容库。体验期只新建测试Project/作品，不改动既有真实业务记录。
 4. **能力边界验收：** 未获专业授权或仍处HOLD的能力明确显示不可用/待授权；不以模拟流程填补。已具备真实实现且无依赖阻断的能力必须接入并可体验，不得因其他能力HOLD而整体回退为Demo。
@@ -937,7 +939,7 @@ R-01—R-13测试主题和原关闭标准不变；本表只明确批次覆盖。
 - H-13治理相关约束STC-03。
 - H-16约束真实浏览器/无障碍验收；无浏览器证据不得标PASS。
 - H-18只限制高级空间能力，不阻断已明确的基础观察和安全降级。
-- Supabase Security Advisor当前报告10张业务表RLS关闭；public.explore_sessions/public.watch_sessions开启RLS但无策略，watch_sessions物理字段不足且anon/authenticated表级GRANT过宽；以上按B3 V1.17 §11.7.5—§11.7.8、§11.8.7、§13.4—§13.5保持Live HOLD，直到逐表迁移、最小RLS/GRANT和负向测试通过。
+- Supabase Security Advisor当前报告11张业务表RLS关闭；public.explore_sessions/public.watch_sessions开启RLS但无策略，同时存在anon/authenticated表级CRUD GRANT；watch_sessions物理字段不足。以上按B3 V1.23 §11.7.5—§11.7.7、§13.4—§13.5.1保持生产安全HOLD；逐表目标策略、角色/函数授权和负向测试未获独立授权并通过前，不得执行生产RLS/GRANT变更。
 - D-01—D-03继续DEFER；任何HOLD/PARTIAL/DEFER不得因任务改名或批次重排自动解除。
 
 **阶段B历史批次效力边界：** 阶段B总报告V1.1中旧批次分配和旧STC验收保留为历史证据；后续施工唯一以本PLAN V1.72、B3 V1.17和阶段B总报告V1.2为准。旧批次PASS只对原授权范围有效，不得扩展为PDW完整体验PASS。
