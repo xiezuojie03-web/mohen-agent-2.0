@@ -4378,10 +4378,10 @@ V1.5新增实现合同：
 当前存在真实G1/G2/G3 Schema和API，不得再使用“没有Personal Schema/API”的历史描述：
 - GET /api/personal/principal；
 - GET/POST /api/personal/grants；POST /api/personal/grants/{grantId}/approve、POST /api/personal/grants/{grantId}/revoke、GET /api/personal/grants/{grantId}/events；
-- GET/POST /api/personal/saves；GET/PATCH/DELETE /api/personal/saves/{saveId}；
-- GET/POST /api/personal/collections；GET/PATCH/DELETE /api/personal/collections/{collectionId}；专题集items路由；
-- GET/POST /api/personal/action-notes；GET/PATCH/DELETE /api/personal/action-notes/{noteId}；
-- GET/POST /api/personal/tags；GET/PATCH/DELETE /api/personal/tags/{tagId}；PUT /api/personal/tag-assignments；
+- GET/POST /api/personal/saves；PATCH/DELETE /api/personal/saves/{saveId}；
+- GET/POST /api/personal/collections；PATCH/DELETE /api/personal/collections/{collectionId}；GET/POST/DELETE /api/personal/collections/{collectionId}/items；
+- GET/POST /api/personal/action-notes；PATCH/DELETE /api/personal/action-notes/{noteId}；
+- GET/POST /api/personal/tags；PATCH/DELETE /api/personal/tags/{tagId}；PUT/DELETE /api/personal/tag-assignments；
 - GET/POST /api/personal/access（本人权限读取/申请/接受邀请）。
 
 PersonalSpaceWorkbench Live读取Principal、Save、Collection、ActionNote、Tag、Grant六类真实API。兴趣脉络、继续体验、我的旅程、Agent候选仍无对应真实服务，必须保持HOLD；不得把页面结构完成写成服务已接通。当前没有统一GET /api/personal/space或通用POST /api/personal/records路由，不得把旧目标接口当作现状。
