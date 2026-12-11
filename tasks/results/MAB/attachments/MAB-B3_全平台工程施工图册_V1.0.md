@@ -1,18 +1,19 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.21**
-- 正式状态：`V1.18_LIVE_FIRST / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / BACKUP_RESTORE_EVIDENCE_PARTIAL / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.78
+- 内容版本：**V1.22**
+- 正式状态：`V1.22_CURRENT_PRODUCTION_EVIDENCE_REFRESHED / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / BACKUP_RESTORE_EVIDENCE_PARTIAL / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / FULL_BROWSER_INTEGRATION_NOT_VERIFIED`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V1.80
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
-- 本轮起始main HEAD：`af2a9576daa4fa27a481b94ac6b8afe17ee0509d`（Owner指定基线；2026-12-07）
+- 本轮核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11；GitHub main分支实际HEAD）
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
 - 本轮起始main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
 - **长期工程约束：墨痕2.0不是重新开发M5。** M5既有代码、服务、数据库对象、Runner/Registry、业务状态机、发布链和生产数据必须先核对并优先KEEP/ADAPT；PDW是产品体验升级与既有能力接续，只有证据确认真实缺失时才ADD。
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
-- 本轮修订日期：2026-12-10
-- 本轮起始B3文件Blob SHA：`e1717fc4302776ecf05dc3b37db27193c2f9d12f`
+- 本轮修订日期：2026-12-11
+- V1.21历史起始B3文件Blob SHA：`e1717fc4302776ecf05dc3b37db27193c2f9d12f`
+- V1.22本轮起始B3文件Blob SHA：`cd95ae0ef8b3515e6267007c167eb8719e54bc8a`
 - V1.6增量：补全HOME施工依据A—F六项；不改变40项Mapping ID、STC批次范围、专业授权门或生产施工授权。
 - V1.7增量：在原§11.4内新增§11.4.1—§11.4.13，定点补全EXP设计权威/阅读路线、R4屏幕与行为基线、八类状态对象、事件/持久化/接口、MoHen协作、证据/空间边界、跨面交接、异常/响应式、当前main代码差距矩阵及STC-02验收合同；不修改生产代码/API/Schema/RLS/GRANT/Agent Runtime/部署，不改变Mapping或批次责任。
 - V1.8继承校准：main中当前Blob 75a11a6e69177bda4deaa1b30192806fbce792dc已包含Studio §11.5与Admin §11.6施工图，但文件头仍残留V1.7元数据；本版承认PLAN/权威索引已登记的V1.8为该Blob实际内容版本，并修复版本头/状态/计划指针。
@@ -23,6 +24,7 @@
 - V1.15增量（2026-12-08）：在§11.7新增G1 Principal/Account、G2 PersonalDataGrant、G3四类个人对象、WATCH进度目标结构、RLS/GRANT矩阵、API、迁移/回滚及30项负向验收；明确三项产品语义推荐方案但保留Owner签认，不解除Live HOLD。仅修改本施工图册，不修改PLAN/specs/治理文件，不改代码/数据库/权限/Storage/Runtime/部署。
 - V1.14增量（MAB-STC-03-AUTH-01 / MAB-STC-03-EXECUTE-01，2026-12-06）：Owner正式授权启动STC-03后，在§11.5.10与§11.6.12之后各追加「本批工程事实回填」——Studio旧三栏主体→单一中心舞台（`.studio__head`/`.studio__journey`/`.studio__stage-root`/`.studio__stage-foot`/`.studio__material-drawer`）与五阶段分场、adapter最小上下文升级、13类资产投影缺口如实标注；Admin四队列`state`/`sourceTables`/`entryCondition`/`actionBoundary`、任务详情／决策面板／审计时间线、理由未持久化的诚实标注、四队列概览与adapter上下文。仅回填施工图事实；不改变40项Mapping、STC批次责任、依赖或授权门；不修改数据库/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Demo/Live全旅程PASS、部署验证或Owner体验签收。
 - V1.20增量（`MAB-STC-03-ADMIN-DESIGN-AUDIT-01`，2026-12-10）：依据R4/R5最终签收HTML、R4文字规范、B3 §11.6和当前main Admin源码完成只读设计符合性专项审计，确认施工图屏幕级转译不足、当前页面骨架及治理总览首屏与签收HTML存在明确偏差；新增《Admin屏幕级施工图补充》作为§11.6.13受控增量，并登记逐屏ADM-V01—V13验收矩阵。导航方向的R4文字/HTML表达冲突按§11.6.13裁定：以PDW-06 R4与PDW-04 R5最终HTML作为屏幕几何依据，采用顶部横向八工作区导航。仅补施工图与审计证据，不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署，不新增STC编号、不改变40项Mapping和批次责任。
+- V1.22增量（MAB-STC06-DOC-EVIDENCE-RECTIFY-01，2026-12-11）：依据GitHub main HEAD、当前生产Supabase只读Schema/权限/数据查询、当前main代码、CI与Vercel部署记录，定点刷新§13.3—§13.6、§13.9、§14、§18.5；纠正Personal真实Schema/API、Admin治理API、EXP会话持久化、WATCH物理Schema/API不匹配、11张RLS关闭表及GRANT事实、迁移账本差异、六个工作面Adapter注册状态和全局Host Live未接线事实；40项Mapping逐项保留原编号、记录原状态并重判当前状态。仅修改PLAN/B3施工依据，不修改应用代码、数据库、迁移、RLS/GRANT、Storage、Runtime、生产环境或部署，不改变STC-00—STC-06、M5—M8、R-01—R-13及既有责任归属，不新增任务节点。
 - V1.21增量（MAB-STC-03-STUDIO-DESIGN-AUDIT-01，2026-12-10）：基于R4最终整合原型、PDW-02/Studio技术规范、MHKA-02—05、当前main Studio源码及2026-12-09 M5真实接续审计，在§11.5新增§11.5.11；逐阶段补齐五阶段九维视觉舞台施工定义、独立差距矩阵、M5能力/对象/API/真实运行状态/界面接入矩阵、U1/U3/U4关口纠偏、唯一全局Host、响应式/异常/回退和本地验收断言。确认旧三栏布局描述与当前单一舞台冲突并作失效说明；不改变40项Mapping、STC编号/批次顺序/责任/依赖，不修改生产代码/API/Schema/Runner/Registry/Gate/权限/Storage/Runtime/部署，不宣称M5整链或Owner体验通过。起始main HEAD e645f310815bbe4d01fdd0aa5e198552edb77273。
 - V1.19增量（`MAB-ADMIN-COMPLETE-01`／`MAB-ADMIN-LIVE-DELIVERY-01`，2026-12-10，提交 `a197e04f`→`4efea5a5`）：管理台最后四块从空态落成真实功能并上线——①`identity.project_memberships`／`governance_grants`／`access_requests`／`invites`／`access_events`（12 个 definer 函数、五表 RLS）；②`control.quality_rules`／`approved_machine_checks`／`escalation_rules`／`check_runs`／`governance_actions`（8 个函数、五表 RLS，`check_runs` 只授机器身份写）；③治理记录三索引＋治理动作账本（只追加、不改源对象状态）；④任务卡派发／观察／回执／复审决定（除「观察」外标 `RECORDED_NOT_ROUTED`）；⑤账号列表分页与筛选、用户侧「项目与平台权限」入口。**证据层：** `LOCAL_ISOLATED_DB_VERIFIED`＋`ISOLATED_PG_CHAIN_VERIFIED`（`K3_DB_TEST_PASS`，126 份迁移）＋`PRODUCTION_DB_APPLIED`（10 表/20 函数/12 策略回读）＋`LIVE_PRODUCTION_VERIFIED`（接口 ALL PASS＋无头浏览器真实渲染）。**同批线上修掉两个真实缺陷：** 管理路由把浏览器 cookie 当库内令牌（改 `signDatabaseSessionToken`）；`owner_required` 类被映射成 400（改 403/404/400 分明）。工作区状态 `hold→partial`，H-13／H-14 仍挂；未建治理真源、未代 Owner 签发、未在生产写入任何业务行；不改变 40 项 Mapping、STC 批次责任、依赖或授权门。
 - EXP核验起始main HEAD：`1cf695b02dcc62b080115e01eafa4573b19b9f8e`（代码只读核验基线；后续本轮提交仅文档变更）；PDW-00—06最终签收记录；R4当前Blob `0102249b419409ee6696347db81ce9527b0e9435`；HOME源码核验基线main `94a5533e`；STC-01报告Blob `274af6da76876dfb5aca31fec71864f626a690b4`；生产Supabase只读审计（2026-12-05）
@@ -4349,136 +4351,106 @@ V1.5新增实现合同：
 
 响应必须返回实际对象ID、Revision ID、状态、版本、Receipt引用和错误码。不得仅返回“success:true”后由前端推测状态。
 
-**Admin**
+**EXP（当前真实API与持久化边界）**
 
-保留现有发布与Gate接口：
-- GET /api/works/submitted
-- GET /api/works/decided
-- GET /api/governance/gates/pending
-- POST /api/governance/gates/decisions
-- GET /api/admin/users
-- GET /api/admin/publications
-- 现有publish/unpublish/user-status接口
+- 已有会话API：POST /api/explore/sessions；GET/PATCH /api/explore/sessions/{id}。创建、读取、标题/归档修改均存在真实代码，Session Owner由服务端Session派生并执行isOwnedBy检查。
+- Live EXP已接入GET /api/explore/search与GET /api/explore/spatial；实体/关系/事件详情仍按资格门返回423，不得以Demo数据补位。
+- 当前没有会话事件追加API；没有state_version/state_payload/事件表持久化；Trail、Branch及跨刷新恢复仍未闭环。public.explore_sessions的当前物理字段见§13.4。
+- 责任归属：会话事件与Trail持久化属于STC-02既有工作面能力；STC-06只负责最终跨面回归，不重建EXP。
 
-新增统一只读队列投影：
-- GET /api/admin/governance/queues：返回四队列计数、任务摘要、来源表引用、权限要求、最新事件。
-- GET /api/admin/governance/tasks/{taskId}：返回任务详情、对象Revision、证据、决策历史和可执行动作。
-- POST /api/admin/governance/tasks/{taskId}/actions：请求action、reason、evidenceRefs、expectedVersion、idempotencyKey；服务端从Session派生Actor并校验权限；返回decisionRef、auditRef和新状态。
+**Admin（当前真实API与治理数据边界）**
 
-四队列优先从现有control/public/studio表构造投影，不创建第二套治理真源：
-- Agent自动：control.production_runs、public.research_tasks、studio.delegations、studio.execution_controls。
-- Owner决策：control.owner_reviews、control.work_publication_decisions中明确要求Owner决定的记录。
-- 独立专业审核：control.gate_candidates、control.gate_reviewer_bindings、control.gate_audits、control.qualification_current。
-- 风险例外：control.invalidation_events及被阻断/撤销的生产、资格和发布对象。
+已存在并可复用的路由：
+- GET /api/works/submitted、GET /api/works/decided；
+- GET /api/governance/gates/pending、POST /api/governance/gates/decisions；
+- GET /api/admin/users、GET /api/admin/publications、GET /api/admin/works/qualification、GET /api/admin/works/inventory、GET /api/admin/overview；
+- GET/POST /api/admin/access-governance；
+- GET/POST /api/admin/quality-governance；
+- GET/POST /api/admin/governance/actions；
+- GET /api/admin/governance/records。
 
-队列空表示真实无待办，不得使用DemoFixture填充Live队列。当前control.owner_reviews为0行，应显示真实空队列。
+当前已存在identity访问治理表与API、control质控规则/机审范围/升级规则/治理动作账本及其API。治理动作账本只追加记录；RECORDED_NOT_ROUTED表示已记录但未把业务效果路由到源对象，不得写成任务已处置。
 
-**Personal Space**
+当前尚未找到GET /api/admin/governance/queues、GET /api/admin/governance/tasks/{taskId}或POST /api/admin/governance/tasks/{taskId}/actions这组三个原目标路由；不得把原目标接口定义误写成当前实现。AdminWorkbench仍明确标记Owner队列、Agent真实Runtime事件、完整ImpactAssessment、部分资产/审计投影为NOT_CONNECTED/HOLD。四队列并非全部真实闭环，STC-03既有责任不转嫁STC-06。
 
-当前没有Personal API；以下是Live目标接口，不得在本任务或未授权Stage C中直接实施：
-- GET /api/personal/space：返回Principal、五区域摘要、兴趣、旅程、继续体验、收藏、札记和Grant摘要。
-- GET /api/personal/records?type=：按类型读取个人记录。
-- POST /api/personal/records：创建明确用户动作产生的记录。
-- PATCH /api/personal/records/{recordId}：更新本人记录，需expectedVersion和idempotencyKey。
-- POST /api/personal/grants：创建最小范围Grant。
-- POST /api/personal/grants/{grantId}/revoke：撤销Grant并记录审计。
-- 所有个人操作必须显式用户动作；Agent建议不得直接写入。
+**Personal Space（当前真实Schema与API）**
 
-**WATCH**
+当前存在真实G1/G2/G3 Schema和API，不得再使用“没有Personal Schema/API”的历史描述：
+- GET /api/personal/principal；
+- GET/POST /api/personal/grants；POST /api/personal/grants/{grantId}/approve、POST /api/personal/grants/{grantId}/revoke、GET /api/personal/grants/{grantId}/events；
+- GET/POST /api/personal/saves；GET/PATCH/DELETE /api/personal/saves/{saveId}；
+- GET/POST /api/personal/collections；GET/PATCH/DELETE /api/personal/collections/{collectionId}；专题集items路由；
+- GET/POST /api/personal/action-notes；GET/PATCH/DELETE /api/personal/action-notes/{noteId}；
+- GET/POST /api/personal/tags；GET/PATCH/DELETE /api/personal/tags/{tagId}；PUT /api/personal/tag-assignments；
+- GET/POST /api/personal/access（本人权限读取/申请/接受邀请）。
 
-保留：
-- GET /api/works/published：读取当前合格PublishedPointer。
-- GET /api/works/media/{assetId}：逐请求校验资格、权利和媒资状态。
-- API-081既有/api/watch/sessions作为唯一观看进度入口，不创建第二条进度API。
+PersonalSpaceWorkbench Live读取Principal、Save、Collection、ActionNote、Tag、Grant六类真实API。兴趣脉络、继续体验、我的旅程、Agent候选仍无对应真实服务，必须保持HOLD；不得把页面结构完成写成服务已接通。当前没有统一GET /api/personal/space或通用POST /api/personal/records路由，不得把旧目标接口当作现状。
 
-API-081目标：
-- GET /api/watch/sessions?work_id={workId}&revision_id={revisionId}
-- PUT /api/watch/sessions：work_id、revision_id、chapter_id、playhead_seconds、duration_seconds、expectedVersion、idempotencyKey。
-- 返回watchSessionId、ownerRef、workId、revisionId、chapterId、playhead、version、updatedAt。
-- 观看进度只能绑定精确WorkRevision；发布指针变更后不得把旧Revision进度冒充新Revision进度。
+**WATCH（当前真实API与物理Schema边界）**
 
-**全局MoHen**
+- GET /api/works/published读取当前合格PublishedPointer及精确WorkRevision。
+- GET /api/works/media/{assetId}逐请求校验媒资资格与权利。
+- GET/POST /api/watch/sessions代码存在，但其SQL写入/读取owner_user_id、work_id、revision_id、playhead；当前public.watch_sessions物理表只有work_id、playhead、updated_at，缺owner_user_id与revision_id，故当前API与生产Schema不匹配，不能判定API-081真实可用。
+- WatchGallery中的收藏、札记、继续体验按钮当前明确disabled；WATCH↔Personal未接通。
+- watch_sessions目标扩展及两条历史行隔离仍归STC-05；本任务只记录差距，不执行迁移。
 
-当前没有/api/mohen请求链。目标接口：
-- POST /api/mohen/tasks：ContextEnvelope、userInput、intent、purpose、scope、attachmentRefs、idempotencyKey、expectedContextVersion。
-- GET /api/mohen/tasks/{taskId}：返回TaskReceipt、消息、待确认动作、ExecutionReceipt引用、Checkpoint引用。
-- POST /api/mohen/tasks/{taskId}/actions：action=CONFIRM/REJECT/PAUSE/RESUME/CANCEL/RETRY，附expectedVersion、idempotencyKey和必要的用户确认内容。
+**全局MoHen（当前真实API与Host边界）**
 
-POST创建响应必须返回taskId、TaskReceipt、AgentMessage、ExperienceAction、Proposal、ContextPatch和可用动作；不得返回模型内部推理链。Demo调用本地DemoMohenAdapter，不访问这些Live接口。
-
+- apps/web/app/components/MohenHost.tsx是唯一全局Host；Live分支明确不请求任何/api/mohen/*，输入不发送、不执行、不产生真实TaskReceipt/ExecutionReceipt。
+- POST /api/mohen/ask真实存在，但它是独立同步研究问答路由，调用runResearch并返回decision/degraded；它不是全局Host任务网关，不创建TaskReceipt，不构成Runtime事件订阅或跨工作面Receipt回传。
+- 当前未找到/api/mohen/tasks及其任务动作/状态路由。AgentRuntime、ExperienceEngine、ResearchTask、ExecutionReceipt等M5资产继续KEEP/ADAPT；不得因Host未接线而重建。
 ### 13.4 数据Schema、主键、外键、索引与生命周期
 
-**Personal Space G1/G2/G3专门模型优先级（V1.15）：** 本节后文旧identity.account_principals / personal.personal_records / personal.personal_events为早期聚合候选，仅保留历史设计来源；个人域身份映射、Grant事件和四类对象物理模型已由§11.7.2—§11.7.9细化并取代。不得将旧聚合表与§11.7专门表并行创建，也不得把A—H逻辑责任重新折叠为单一payload表。§11.7仍为设计目标，所有表、索引、API和策略均未因此自动应用或获得生产授权。
+**当前生产数据库只读核验基线（2026-12-11）**
 
-**生产数据库核验基线（只读，2026-12-05）**
+- Supabase项目：mohen-cloud；Project Ref：fwrhxddcpkibsnmddcfl；PostgreSQL 17.11；状态ACTIVE_HEALTHY。
+- 当前生产记录数：studio.projects 35；public.research_tasks 63；public.research_events 465；studio.asset_heads 137；studio.asset_revisions 138；public.director_plans 21；studio.director_plans 3；studio.delegations 27；studio.execution_receipts 28；public.study_asset_receipts 535；publication.works 18；publication.work_revisions 26；publication.published_pointers 6；control.production_runs 152；control.gate_audits 820。
+- control.production_runs状态：PASS 14、HOLD 54、FAILED 16、RUNNING 68。RUNNING不得直接解释为当前仍在执行，必须按run更新时间/lease/事件核验；本次只读查询未完成逐run存活性判定。
+- control.gate_audits中decision_origin=independent_gate为109条，legacy_untrusted为711条。711条不得当作当前有效Gate资格证据。
+- 当前生产数据库存在identity Schema 7张表、personal Schema 12张表，共19张身份/个人域表；不再适用“没有identity/personal Schema”的旧快照。
+- 当前生产迁移账本Supabase list_migrations返回50条登记记录，最新为20261209140000。生产中已存在G1—G3及Admin治理对象，但相关已授权手工应用迁移未补登记：Personal三份迁移20261208120000_personal_01_identity_principal_mapping.sql、20261208121000_personal_02_grant_and_audit.sql、20261208122000_personal_03_personal_objects.sql；Admin两份迁移20261211100000_admin_14_access_governance.sql、20261211110000_admin_13_quality_rules_and_actions.sql。生产Schema实测与既有报告均证明这些对象已存在；迁移账本未登记不等于Schema不存在，也不得伪造账本或盲目重放。main中其他迁移文件存在，不代表已应用生产。
+- 生产迁移账本、main迁移文件、生产物理Schema三者必须分别核对；本任务不执行迁移、不补登记、不回滚。
 
-- PostgreSQL 17；项目状态ACTIVE_HEALTHY。
-- 已有M5资产：studio.projects、asset_heads、asset_revisions、asset_links、use_events、delegations、execution_controls、execution_control_events、execution_receipts；public.research_tasks、research_events、study_asset_receipts；publication.works、work_revisions、published_pointers；control.gate_candidates、gate_audits、qualification_current、invalidation_events、owner_reviews、work_publication_decisions。
-- 生产数据量证明已有真实工程能力：17个Studio项目、44个ResearchTask、331个ResearchEvent、375个StudyAssetReceipt、112个AssetHead、113个AssetRevision、26个Delegation、27个ExecutionReceipt、16个Publication Work、24个Publication WorkRevision、6个PublishedPointer、134个GateCandidate、811个GateAudit、56个QualificationCurrent、22个InvalidationEvent。
-- 不得另建第二套Project、WorkRevision、PublishedPointer、Delegation或Provider ExecutionReceipt。
-- 当前没有personal、governance、experience独立Schema；Admin应先投影现有control表，Personal与观看进度按下述目标合同补齐。
+**EXP会话实际Schema与当前缺口**
 
-**EXP持久化候选**
+当前public.explore_sessions物理字段：session_id uuid PK、intent text、origin_snapshot jsonb、created_at timestamptz、title text、archived boolean、owner_user_id uuid。当前1条生产记录。RLS开启，Policy数量0；anon/authenticated具有表级CRUD GRANT。RLS开启且无Policy时，普通角色的行访问默认拒绝；不能仅凭GRANT断言已读到行，也不能把该配置视为完成的安全合同。
 
-现有public.explore_sessions字段：session_id主键、intent、origin_snapshot、created_at、title、archived、owner_user_id。当前RLS开启但无策略。
+当前POST /api/explore/sessions只插入session_id、intent、origin_snapshot、owner_user_id；GET读取上述字段；PATCH只修改title/archived。当前没有state_version、state_payload、explore_session_events或事件追加API。§13.3中的会话事件、Trail、Branch和刷新恢复仍为待施工目标，责任归STC-02。
 
-V1.5目标：
-- 在explore_sessions增加state_version bigint、state_payload jsonb、updated_at timestamptz；state_payload只保存对象引用、路径和观察状态，不复制来源原文。
-- 新增public.explore_session_events：event_id uuid主键；session_id外键到explore_sessions；sequence bigint；event_type text；payload jsonb；actor_user_id；idempotency_key；expected_version；created_at。
-- 唯一索引(session_id,sequence)及(session_id,idempotency_key)；普通索引(session_id,created_at)。
-- 生命周期CREATED→ACTIVE→PAUSED→ARCHIVED；事件追加不可覆盖，当前状态由事件/快照重建。
-- 此Schema是Stage C迁移候选；本任务不执行迁移。
+**WATCH进度实际Schema与当前缺口**
 
-**WATCH进度候选**
+当前public.watch_sessions物理字段只有：work_id uuid NOT NULL、playhead numeric NULL、updated_at timestamptz NOT NULL；生产当前2行。RLS开启，Policy数量0；anon/authenticated具有表级SELECT/INSERT/UPDATE/DELETE GRANT。API-081路由当前使用owner_user_id、work_id、revision_id、playhead等字段，物理表缺owner_user_id和revision_id，存在确定的API/Schema不匹配；因此不能把路由文件存在或HTTP部署存在判为进度保存能力通过。
 
-当前public.watch_sessions只有work_id主键、playhead和updated_at；不能支持多用户、多Revision或多设备。
-目标字段：watch_session_id uuid PK；owner_user_id uuid FK到public.users.user_id；work_id uuid FK到publication.works；revision_id uuid FK到publication.work_revisions；chapter_id text nullable；playhead_seconds numeric；duration_seconds numeric nullable；device_scope text；version bigint；idempotency_key text；created_at；updated_at；legacy_state。
-约束/索引：
-- UNIQUE(owner_user_id,work_id,revision_id,device_scope)。
-- FK(work_id,revision_id)必须指向同一WorkRevision；如采用复合FK，先建立publication.work_revisions(work_id,revision_id)唯一约束。
-- INDEX(owner_user_id,updated_at desc)；INDEX(work_id,revision_id)。
-- 两条既有无Owner/Revision历史记录不得猜测归属或自动回填；迁移时隔离为LEGACY_UNOWNED，只读保留，不进入用户继续体验。
-- RLS按owner_user_id=current_app_user_id()隔离；anon/authenticated不得直接读写。
-- 此Schema是Stage C迁移候选；本任务不执行迁移。
+§11.8及本册既有watch_sessions目标模型继续作为STC-05施工依据：用户、Work、精确Revision和设备/会话维度隔离；历史无Owner/Revision行必须隔离为LEGACY_UNOWNED，不猜测回填。生产Schema、RLS/Policy/GRANT变更必须另按专业授权执行，本任务不实施。
 
-**Personal数据候选**
+**Personal实际Schema、API与数据**
 
-当前数据库没有personal Schema；public.work_engagement只有作品聚合计数，不具备用户个人收藏/札记语义。不得把聚合计数当个人数据。
-目标身份分层：
-- identity.principals：principal_id uuid PK、status、created_at、updated_at。
-- identity.account_principals：account_id uuid PK/FK到public.users.user_id、principal_id uuid FK到identity.principals、status、linked_at；一个Principal可关联多个Account；不得默认把Account和Principal永久等同。
-- personal.personal_records：record_id uuid PK、principal_id FK、record_type、typed_ref jsonb、source_refs jsonb、payload jsonb、status、version、created_at、updated_at；INDEX(principal_id,record_type,updated_at desc)；按record_type校验INTEREST/JOURNEY/RESUME/SAVE/NOTE/PROFILE等Payload。
-- personal.personal_data_grants：grant_id uuid PK、principal_id FK、grantee_type、grantee_ref、data_scope jsonb、purpose、allowed_actions text[]、status、policy_version、issued_at、expires_at、revoked_at、revoked_by；INDEX(principal_id,status,expires_at)。
-- personal.personal_events：event_id uuid PK、principal_id FK、record_id FK、event_type、payload jsonb、actor_ref、idempotency_key、expected_version、occurred_at；UNIQUE(principal_id,idempotency_key)，INDEX(principal_id,occurred_at desc)。
-- 生命周期：候选兴趣→用户确认/拒绝；旅程草稿→用户确认→更新/归档；Resume按精确对象Revision更新；Grant创建→生效→到期/撤销；事件追加不可变。
-- Principal与Account映射和RLS未落库前，所有Live Personal API保持HOLD；Demo使用独立DemoActor和sessionStorage，不读写上述表。
-- 此Schema是Stage C迁移候选；本任务不执行迁移。
+当前identity Schema表：principals、principal_accounts、access_requests、governance_grants、invites、access_events、project_memberships（7张）。当前personal Schema表：grant_grantee_registry、grant_purpose_registry、personal_action_notes、personal_collection_items、personal_collections、personal_data_grant_events、personal_data_grants、personal_saves、personal_tag_assignments、personal_tags、typed_ref_registry、write_receipts（12张）。
 
-**Admin数据绑定**
+当前生产行数：personal_saves 3、personal_collections 8、personal_action_notes 7、personal_data_grants 0。当前生产已存在真实G1 Principal/Account映射、G2 Grant/追加审计模型、G3 Save/Collection/ActionNote/Tag/TypedRef/WriteReceipt模型；不是Demo Fixture。G2当前无Grant业务行，不能把Grant消费能力写成已被真实授权使用。Personal表均RLS开启，已存在Owner/Runtime相关Policy；完整生产跨Owner/撤权负向验收仍须按证据单独判定。
 
-不新建governance第二真源。四队列优先读取现有control数据：
-- owner_reviews：Owner决策对象；当前0行。
-- gate_candidates、gate_reviewer_bindings、gate_audits、qualification_current：独立专业审核。
-- production_runs、research_tasks、delegations、execution_controls：Agent自动处理。
-- invalidation_events、work_publication_decisions、publication撤回/失效状态：风险例外。
-- 每个队列项以真实源表主键和版本为typedRef；队列聚合只读，不复制决策真源。写操作必须调用现有Gate/Owner/Publication服务。
+API与Repository实际路径见§13.3；Personal数据Owner必须由可信Session→Principal服务端派生，客户端不得提交principal_id/owner_user_id覆盖；精确TypedRef/Revision、幂等、CAS和跨Owner 404语义必须保留。兴趣脉络、继续体验、旅程和Agent候选服务仍未实现，不得扩展为通用payload表或把点击/停留推断成兴趣。
 
-**MoHen任务与M5执行数据绑定**
+**Admin实际数据面**
 
-- ContextEnvelope：请求级临时对象，不落库为权限凭证。
-- TaskReceipt：由public.research_tasks、public.research_events、studio.delegations、studio.execution_controls、studio.execution_control_events聚合成用户可见任务状态；不得再建一套重复任务真源。
-- ExecutionReceipt：复用studio.execution_receipts和public.study_asset_receipts；不得新建同义Provider回执表。
-- Checkpoint：复用public.research_tasks.checkpoint和studio.execution_controls.checkpoint_payload；恢复必须验证任务、版本、Owner、Lease和PolicyVersion。
-- AgentMessage/Proposal/ExperienceAction：可由现有对话/任务结果形成；不得将内部推理链持久化或暴露。
-- 上述聚合必须由服务端执行，并对每个源对象重新验证Owner、权限和版本。
+当前identity访问治理表和API已经存在；control.quality_rules、approved_machine_checks、escalation_rules、check_runs、governance_actions等治理表及对应API已经存在。Admin不能再写成“治理表完全不存在”，但Owner/Agent/Risk队列、ImpactAssessment、部分资产治理与完整跨域AuditEvent投影仍有NOT_CONNECTED/HOLD。治理动作账本只追加动作记录，不代表业务源对象状态已被执行改变。
 
+**M5数据绑定与复用**
+
+- Project：studio.projects；ResearchTask/Event：public.research_tasks、public.research_events；StudyAssetReceipt：public.study_asset_receipts。
+- Asset/Revision：studio.asset_heads、studio.asset_revisions；DirectorPlan：public.director_plans及studio.director_plans；Delegation/ExecutionControl/ExecutionReceipt：studio现有对象。
+- Work/Revision/PublishedPointer：publication.works、publication.work_revisions、publication.published_pointers。
+- Gate：control.gate_candidates、gate_audits、qualification_current、invalidation_events等既有真源。
+- 不得另建Project、ResearchTask、WorkRevision、PublishedPointer、Delegation、Provider ExecutionReceipt或平行Gate真源；当前缺口优先归为KEEP/ADAPT/CONNECT，只有证据证明能力不存在时才ADD。
 ### 13.5 RLS、GRANT与数据库安全合同
 
-**生产只读审计发现**
+**生产只读核验结果（2026-12-11）**
 
-Supabase安全检查报告9张表“存在策略但RLS未启用”：
+Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）：
 - control.artifact_content_columns
+- control.consumption_blocks
 - publication.editorial_decisions
+- publication.publication_schedules
 - publication.publication_snapshots
 - publication.withdrawals
 - studio.director_plans
@@ -4487,54 +4459,47 @@ Supabase安全检查报告9张表“存在策略但RLS未启用”：
 - studio.submission_snapshots
 - studio.work_revisions
 
-另有：
-- public.explore_sessions：RLS开启，但无行策略；anon/authenticated存在表级GRANT。
-- public.watch_sessions：RLS开启，但无行策略；anon/authenticated存在表级GRANT。
-- public.users：RLS开启，存在Gate Authority策略；anon/authenticated表级GRANT仍需最小化。
-- studio.projects：RLS开启并有Owner策略；mohen_app_runtime当前只有SELECT/INSERT权限，更新路径必须核对。
-- 9张RLS关闭表的策略定义当前不生效；不能以“策略文件存在”作为安全PASS。
-- mohen_app_runtime、mohen_execution_authority、mohen_gate_authority为非LOGIN且不BYPASSRLS角色；service_role和postgres具有BYPASSRLS，不得直接作为普通用户请求的无约束数据访问路径。
+其中9张存在Policy定义但RLS未启用；2张（control.consumption_blocks、publication.publication_schedules）未发现Policy定义。Policy存在不等于Policy生效；RLS关闭时不得把Policy文本当作保护。
 
-**必须遵守的身份/事务方式**
+**直接权限核验必须与RLS状态分开记录：**
+- 上述11张非public Schema表：当前anon/authenticated均无对应Schema USAGE，也无直接SELECT/INSERT/UPDATE/DELETE表权限。此次证据不支持“任何持anon key者可直接读写上述11张表”的断言。
+- public.explore_sessions、public.watch_sessions：RLS均开启但Policy数量为0；同时anon/authenticated均有表级SELECT/INSERT/UPDATE/DELETE GRANT。RLS开启且无Policy时，普通角色的行访问默认拒绝；但该权限配置仍须定点复核，不能写成已完成安全验收。
+- Supabase Advisor对11张RLS关闭表的Critical告警仍然成立。RLS关闭是纵深防御缺口；无直接GRANT不等于安全问题已解决，也不等于已发生公开暴露。必须同时保留Advisor告警、Schema USAGE、表级GRANT、RLS和Policy五类事实。
+- identity 7张表与personal 12张表当前RLS均开启；personal对象存在Owner/Runtime策略。策略存在不等于生产跨Owner/撤权负向验收已通过。
 
-- 沿用当前HMAC Session和control.current_app_user_id()身份桥；不得未经授权改成Supabase Auth，也不得使用auth.uid()假定当前用户身份。
-- 私有Repository沿用packages/data-access的createAppTransaction：BEGIN→SET LOCAL ROLE mohen_app_runtime→设置mohen.session_token→校验current_app_user_id()→执行→COMMIT。
-- 不得在浏览器端直接使用service_role、postgres或数据库连接串。
-- 任何使用BYPASSRLS角色的服务端路径必须有独立的授权检查、审计记录和最小化数据范围；不得把service_role当作默认应用Repository。
-- 所有写操作必须校验服务端派生Owner/Principal、对象归属、Membership、Grant、资格和Revision。
+**数据库角色边界（当前生产只读核验）**
 
-**RLS整改要求**
+- mohen_app_runtime、mohen_execution_authority、mohen_gate_authority、mohen_gate_signer：rolcanlogin=false、rolbypassrls=false。
+- service_role、postgres：rolbypassrls=true。不得将其作为普通用户请求的无约束Repository角色，不得在浏览器端暴露。
+- 当前HMAC Session与control.current_app_user_id()身份桥继续有效；Principal由identity.current_app_principal_id()/ensure_current_principal()服务端派生。不得未经授权改用auth.uid()或将Account ID等同Principal ID。
 
-- 对上述9张表逐表启用RLS；启用前先将现有USING(true)/WITH CHECK(true)策略收窄为Owner/Project/Authority范围，禁止“先开RLS、后补策略”。
-- studio.director_plans、work_revisions、submission_snapshots：按project_id关联studio.projects.owner_user_id，并校验项目ACTIVE和当前Owner；Gate/Reviewer读取仅由独立Authority角色按授权范围执行。
-- studio.execution_controls、execution_control_events：Owner路径关联delegation→project；执行Authority只允许通过受控SECURITY DEFINER函数完成Claim/Checkpoint/REVOKE，不授予通用表访问。
-- publication.editorial_decisions、publication.publication_snapshots、publication.withdrawals：Owner只能访问本人作品范围；Editorial Operator只可通过受控审核服务读取必要对象；公开匿名读取仅限已发布WorkRevision和PublishedPointer，不包括内部决策/撤回记录。
-- control.artifact_content_columns：只允许Gate Authority/指定服务读取；不得开放anon/authenticated。
-- public.explore_sessions：SELECT/INSERT/UPDATE/DELETE均按owner_user_id=current_app_user_id()；服务端写入必须带session token。
-- public.watch_sessions：按owner_user_id=current_app_user_id()隔离；只能读写本人精确work_id+revision_id进度。
-- public.users：普通用户只能读取自身必要的非敏感Profile字段；密码哈希、内部角色、会话撤销字段不得由客户端读取。
-- 撤销anon/authenticated对私有表的直接GRANT；只向必要非BYPASS角色授予最小SELECT/INSERT/UPDATE/DELETE或函数EXECUTE。
-- 对20个mutable search_path函数设置固定search_path；对12组重复宽松策略去重并复核策略组合。不得以本任务文档修改替代数据库实际整改。
+**施工/授权边界**
+
+- 本次只更新施工依据，不执行ALTER TABLE、CREATE POLICY、GRANT/REVOKE、迁移或生产权限变更。
+- 11张RLS关闭表必须逐表形成目标Policy、角色、Schema USAGE、表级GRANT、函数EXECUTE、调用方、Owner/Project范围和匿名/跨Owner负向测试；不得一刀切开启RLS后造成服务中断。
+- explore_sessions/watch_sessions必须补齐实际业务字段、Owner隔离、RLS Policy与最小GRANT后，才可将会话/观看持久化列为可验收能力。
+- 对service_role/postgres等BYPASSRLS角色的使用必须逐调用点证明授权、审计和最小数据范围。
+- 生产RLS/Policy/GRANT/Storage/Runtime配置变更仍属独立专业授权事项；当前状态HOLD，不因本次文档修订解除。
 
 **验证要求**
 
-每张表必须提供：RLS enabled/forced状态、策略定义、GRANT列表、匿名拒绝测试、跨Owner拒绝测试、合法Owner通过测试、Authority角色最小权限测试、撤销后拒绝测试、函数search_path检查。没有真实数据库测试证据一律NOT_VERIFIED。
-
+每张表必须分别提供：物理Schema/列、RLS enabled/forced、Policy定义与适用角色、Schema USAGE、表级GRANT、函数EXECUTE、匿名拒绝、跨Owner拒绝、合法Owner通过、Authority最小权限、撤权后拒绝。缺少真实测试证据时保持NOT_VERIFIED。
 ### 13.6 Agent Runtime与M5真实执行接线
 
-**现有能力必须保留**
+**现有能力必须保留（2026-12-11当前事实）**
 
 - packages/agent-runtime已有理解、选择、LLM调用逻辑；packages/experience-engine已有纯状态转换/重规划能力。
-- M5已有ResearchTask/ResearchEvent/StudyAssetReceipt、Delegation、ExecutionControl、ExecutionControlEvent、ExecutionReceipt、AssetRevision和D/L/G生产链。
-- 这些资产是实际工程能力，不得误判为不存在，也不得为MoHenHost重复建造一套平行Runtime。
-- 但当前MohenHost.tsx是静态宿主；没有真实/api/mohen请求链、TaskReceipt订阅或Agent Runtime事件。工作面Adapter注册不等于Runtime接线。
+- M5已有ResearchTask/ResearchEvent/StudyAssetReceipt、Delegation、ExecutionControl、ExecutionControlEvent、ExecutionReceipt、AssetRevision和D/L/G生产链；当前生产仍有63个ResearchTask、465个ResearchEvent、535个StudyAssetReceipt、27个Delegation、28个ExecutionReceipt及152个ProductionRun。
+- 六个工作面均已有Adapter注册代码：HOME、EXP、Studio、Admin、Personal、WATCH均调用registerWorkfaceAdapter或registerWorkfaceAdapterIfAbsent；adapter-contract包含getContext/getAllowedActions/getReturnAnchor/subscribeTaskState。此前“仅1/6注册”的旧判断已过时。
+- 但六个Adapter注册仅证明上下文/能力声明存在，不证明真实Runtime事件订阅、TaskReceipt或ExecutionReceipt已接线。MohenHost.tsx的Live分支明确不请求/api/mohen/*；/api/mohen/ask是独立同步研究问答，不是全局任务Runtime。
+- 因此当前准确状态是“6/6工作面Adapter声明存在；全局Host Live Runtime/任务/事件/Receipt接线未完成”。不得把Adapter注册数量写成Runtime接通数量，也不得为Host重复建设M5 Runtime。
 
 **目标接线**
 
-1. AppShell挂载唯一MohenHost。
-2. 当前工作面提供SurfaceContextAdapter：getContext、getAllowedActions、getReturnAnchor、subscribeTaskState。
+1. AppShell挂载唯一MohenHost；当前唯一Host和六个Adapter注册均已存在。
+2. 当前六个工作面已提供Adapter注册入口；逐项核实其getContext、getAllowedActions、getReturnAnchor、subscribeTaskState返回值和事件订阅语义。
 3. Host生成最小ContextEnvelope，服务端重新验证Actor和Scope。
-4. MohenTaskGateway调用现有AgentRuntime/ExperienceEngine；研究与创作执行复用M5任务、Delegation和Receipt。
+4. 尚缺的MohenTaskGateway必须作为接线/适配层复用现有AgentRuntime/ExperienceEngine；研究与创作执行复用M5任务、Delegation和Receipt，不得复制实现。
 5. TaskReceipt由真实事件/任务状态聚合；ExecutionReceipt引用既有M5回执；Checkpoint引用既有checkpoint字段。
 6. 需要用户确认的ExperienceAction必须等待明确确认事件；拒绝后不得继续执行。
 7. 任务完成后返回真实结果、对象Revision、证据引用和恢复锚点。
@@ -4595,61 +4560,59 @@ Supabase安全检查报告9张表“存在策略但RLS未启用”：
 - 实际浏览器交互必须标NOT_VERIFIED；不得伪造截图或声称视觉验收通过。
 - NOT_VERIFIED不阻断文档施工，但阻断最终视觉体验PASS。
 
-## 14. 40项核心Mapping最终符合性矩阵
 
-状态含义：
-- PASS：体验、技术合同和实现均有足够证据闭合。
-- PARTIAL：存在真实实现，但未完整满足PDW体验或合同。
-- FAIL：关键体验/合同/调用链缺失或明显偏离。
-- HOLD：有明确的授权/安全/物理Schema门，未获解除。
-- NOT_VERIFIED：缺少实际运行证据，不能推断。
+**2026-12-11当前证据状态补充：** GitHub main HEAD为4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561；该HEAD的ci工作流run 48779737652为success。独立工作流“MAB M1 isolated authenticated HTTP acceptance”最近一次run 48680146077在commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1为failure，尚无该工作流在当前HEAD上的新运行记录，必须与ci工作流成功分开表述。当前生产Vercel部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM为READY，部署代码commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；其后main HEAD变化为文档/证据提交，不代表生产代码已部署到4d1907e3。STC-06全平台真实浏览器跨面交互验收、Owner最终签收仍为NOT_VERIFIED/NOT_RUN；既有Personal/Admin局部线上无头浏览器报告不能替代STC-06全平台同一对象旅程验收。
 
-| Mapping | PDW要求与当前实现证据 | 当前状态 | B3修订/Stage C责任 |
-|---|---|---|---|
-| G-01 | 全局AppShell、导航、页尾存在；与R4的完整视觉/工作面装配尚未逐屏闭合 | PARTIAL | STC-01按R4重组底座 |
-| G-02 | 六视角与27项身份存在设计依据；当前HomeFeed未完整输出typed refs和连续漫游 | FAIL | STC-02重做HOME舞台和Fixture |
-| G-03 | GlobalNav/账户/搜索/通知组件存在；完整状态和工作面入口仍需验收 | PARTIAL | STC-01统一状态和导航 |
-| G-04 | MohenHost静态组件存在，无真实Runtime调用 | FAIL | STC-01唯一宿主和Demo协作 |
-| G-05 | ContextEnvelope/Receipt/Checkpoint部分逻辑资产存在，但Host未接线 | FAIL | STC-01连接合同，Live受P1-02约束 |
-| G-06 | 设计令牌和共享组件存在，R4响应式/无障碍未完整验证 | PARTIAL | STC-01补齐断点和交互 |
-| G-07 | 搜索/通知存在，完整跨面动作和状态未闭合 | PARTIAL | STC-01 |
-| H-01 | HomeDiscoveryStage存在，但不是R4连续横向策展漫游 | FAIL | STC-02 |
-| H-02 | 六视角切换/自动状态存在；附近线索、焦点和精确返回位置不足 | PARTIAL | STC-02 |
-| X-01 | Explore有关系/时间/空间/证据视图，主体仍未完整复现R4探索舞台 | PARTIAL | STC-02 |
-| X-02 | ExplorationModel存在但主要在内存；八类对象生命周期未持久化 | PARTIAL | STC-02 |
-| X-03 | explore_sessions有Owner字段和路由校验；RLS无策略且跨刷新状态不足 | PARTIAL | STC-02，RLS依P1-01 |
-| X-04 | 空间证据和五态表达已有基础；覆盖、证据引用和真实空间对象尚未完整闭合 | PARTIAL | STC-02，H-18仍独立HOLD |
-| S-01 | 五阶段/U0—U4存在，但StudioWorkbench仍是旧三栏主体 | FAIL | STC-03替换主体布局 |
-| S-02 | Project/Owner/会话路径存在；Principal/Membership完整性未闭合 | PARTIAL | STC-03保留M5，补齐身份合同 |
-| S-03 | M5 D/L/G、Runner/Registry和执行资产真实存在；与PDW舞台/Host未完整接线 | PARTIAL | STC-03保留并装配 |
-| S-04 | DirectorPlan、WorkRevision、CAS、Receipt资产存在；页面阶段与恢复体验不足 | PARTIAL | STC-03 |
-| A-01 | 八工作区和四队列呈现存在；仅独立审核部分接入真实业务 | PARTIAL | STC-03使用control数据装配四队列 |
-| A-02 | GovernanceTask/QualityReport/ImpactAssessment/统一审计体验未形成完整业务闭环 | FAIL | STC-03优先投影现有control表 |
-| A-03 | Owner/Reviewer/Gate角色部分存在；完整决策身份和操作边界未验证 | PARTIAL | STC-03 |
-| A-04 | 用户账户管理存在；Membership/Grant/Invite生命周期不完整 | PARTIAL | STC-03，禁止伪造资格 |
-| P-01 | Personal Space页面和五区域结构存在；核心个人体验未完成 | PARTIAL | STC-04 |
-| P-02 | PersonalDataGrant及Principal/Account映射未落库 | HOLD | STC-04 Demo可做，Live等Schema/RLS门 |
-| P-03 | 兴趣、继续体验、旅程、收藏和札记没有真实个人服务 | FAIL | STC-04 Demo全交互，Live按合同 |
-| W-01 | PublishedPointer、WorkRevision和作品读取真实存在；作品世界/沉浸体验不足 | PARTIAL | STC-05 |
-| W-02 | 观看进度未接入API-081 | HOLD | STC-05 |
-| W-03 | watch_sessions缺Owner/Revision且RLS无策略 | HOLD | STC-05迁移候选，不在本任务执行 |
-| W-04 | 媒资代理逐请求资格/权利检查存在；云端撤权与全链路证据未验证 | PARTIAL | STC-05 |
-| W-05 | Personal行为服务未接入，当前按钮禁用/DEFER | FAIL | STC-04/05 |
-| C-01 | HOME→EXP传topic/部分返回键；未传完整对象Revision和卡片位置 | PARTIAL | STC-02 |
-| C-02 | WatchEntry支持typed refs/returnAnchor；HOME内容卡未完整提供WorkRevision | PARTIAL | STC-05 |
-| C-03 | EXP↔WATCH没有真实作品对象交接 | FAIL | STC-05 |
-| C-04 | Studio提交、Admin审核、WATCH发布基础API存在；完整同一对象端到端旅程未验证 | PARTIAL | STC-03/05 |
-| C-05 | WATCH↔Personal收藏/札记/继续体验未连接 | FAIL | STC-04/05 |
-| C-06 | Adapter声明存在但当前仅1/6注册，能力和Runtime事件未接线 | FAIL | STC-01及各工作面 |
-| M5-01 | 真实WorkRevision/PublishedPointer/D-L-G链存在；全工作面体验消费未闭合 | PARTIAL | STC-03/05保留唯一真源 |
-| M5-02 | Delegation/ExecutionReceipt/Provider资产存在；未接入全局MoHen协作体验 | PARTIAL | STC-01/03 |
-| M5-03 | ResearchTask/Event/StudyAssetReceipt/Checkpoint等真实资产存在；统一体验状态未形成 | PARTIAL | STC-01/02/03 |
-| AUTH-01 | 自定义Session、public.users、Owner检查存在；Principal/Account/Membership/Grant不完整 | PARTIAL | STC-00/04 |
-| AUTH-02 | 9张表策略存在但RLS关闭；explore/watch RLS开启无策略；GRANT需最小化 | FAIL | STC-00先核验，Live写入前必须闭合 |
+## 14. 40项核心Mapping当前状态矩阵（2026-12-11复核）
 
-H-17/H-18等补充工程事项继续保留原编号，不计入40项Mapping。
+**状态判定口径：** PASS必须同时有真实能力、必要上下游闭环和对应验收证据；PARTIAL表示真实实现存在但业务闭环/必要条件未完成；FAIL表示当前代码或Schema与目标合同明确冲突/关键链路缺失；HOLD表示受明确生产安全/授权/专业依赖限制；NOT_VERIFIED表示当前没有足够的实际验收证据。页面存在、API文件存在、Demo/E2E数量、部署READY均不能单独构成PASS。
 
-**本次严格复核统计：25项PARTIAL、12项FAIL、3项HOLD、0项PASS。** 这表示Stage C旧批次的PASS不能等同于PDW完整体验符合性；旧批次测试仅对其原授权范围有效。
+| Mapping | 原状态（B3 V1.21） | 当前状态 | 当前证据（main代码/生产只读事实） | 设计依据 | 差距与后续动作 | 原责任归属 | 施工图位置 |
+|---|---|---|---|---|---|---|---|
+| G-01 | PARTIAL | PARTIAL | 根布局与共享壳存在；当前main代码和生产部署commit可核；全平台浏览器回归未完成 | R4全局壳；§11.2 | 六工作面装配与跨面一致性仍需STC-06验证；STC-01已完成部分不重建 | STC-01 | §11.2、§13.3、§13.9 |
+| G-02 | FAIL | PARTIAL | HomeDiscoveryStage与home-feed action存在；G5摘要读取存在，但Live逐卡TypedRef缺失，Live卡片被明确置空 | R4 HOME六视角/策展卡；§11.3 | 补齐合法逐卡TypedRef/Revision/资格，不另建内容真源 | STC-02 | §11.3、§13.3、§13.4 |
+| G-03 | PARTIAL | PARTIAL | 全局导航、账户、搜索/通知组件存在；跨面状态与权限入口未整体验收 | R4全局导航/状态；§11.2 | 完成真实状态、返回锚点和工作面入口回归 | STC-01 | §11.2、§13.3 |
+| G-04 | FAIL | FAIL | MohenHost.tsx Live明确不请求/api/mohen/*；/api/mohen/ask仅独立同步研究问答 | R4唯一全局MoHen；§11.2、§13.6 | 全局Host任务请求/确认/状态订阅仍未接入，复用M5 Runtime；不重建Runtime | STC-01；最终集成STC-06 | §11.2、§13.6 |
+| G-05 | FAIL | FAIL | M5 Task/Receipt/Checkpoint对象存在；Host没有真实TaskReceipt/事件/Receipt回传 | R4任务/Receipt体验；§13.6 | 建立适配接线并复用既有ResearchTask/ExecutionReceipt/Checkpoint | STC-01；最终集成STC-06 | §13.6 |
+| G-06 | PARTIAL | NOT_VERIFIED | Token/共享样式资产存在；本轮未执行完整浏览器视口、键盘、焦点和辅助技术矩阵 | R4响应式/可访问性；§11.2 | 保留已有样式实现；完成真实浏览器/辅助技术验证后再判定 | STC-01 | §11.2、§13.9 |
+| G-07 | PARTIAL | PARTIAL | 搜索/通知等组件存在；跨工作面动作、任务状态与真实通知闭环未证实 | R4全局工具；§11.2 | 补齐合法对象引用、状态消费与跨面回归 | STC-01 | §11.2、§13.7 |
+| H-01 | FAIL | PARTIAL | HomeDiscoveryStage已实现R4连续横向漫游主体；Live G5 Feed仍无合格逐卡TypedRef，卡片集合为空 | R4 HOME连续策展漫游；§11.3 | 保留现有漫游舞台，补G5逐卡合法数据与TypedRef；不重做页面 | STC-02 | §11.3、§13.3 |
+| H-02 | PARTIAL | PARTIAL | 六视角定义/切换和返回参数存在；Live内容/附近线索仍受TypedRef与真实内容资格限制 | R4六视角/附近线索/返回锚点；§11.3 | 补合法对象/Revision/证据引用和位置恢复，缺数据时诚实空态 | STC-02 | §11.3 |
+| X-01 | PARTIAL | PARTIAL | ExploreWorkbench Live调用/api/explore/search与/api/explore/spatial；实体/关系/事件详情资格未就绪时423 | R4 EXP对象驱动探索；§11.4 | 真实对象/关系/证据闭环继续归STC-02；不以Demo代替 | STC-02 | §11.4、§13.3 |
+| X-02 | PARTIAL | PARTIAL | explore_sessions创建/读取/标题归档API存在；物理表无state_version/state_payload/events | R4 Trail/Branch/刷新恢复；§11.4、§13.4 | 补事件追加与状态恢复合同；不得重建Session或把内存状态当持久化 | STC-02 | §11.4、§13.4 |
+| X-03 | PARTIAL | HOLD | explore_sessions RLS开启但0 Policy；anon/auth有表级CRUD GRANT；Owner API检查存在 | R4会话私有隔离；§11.4、§13.5 | RLS/Policy/GRANT与跨Owner负向验证须按专业授权；当前不改生产权限 | STC-02；安全专业责任STC-00 | §11.4、§13.5 |
+| X-04 | PARTIAL | PARTIAL | Live空间证据读取API存在；更高阶空间/证据覆盖仍受H-18真实数据及资格约束 | R4空间证据/地图视图；§11.4 | 保留已接通读取；高级空间能力按H-18条件门，不扩大本批范围 | STC-02 | §11.4、§13.3 |
+| S-01 | FAIL | PARTIAL | StudioWorkbench已实现五阶段单一舞台结构；STC-03五阶段视觉施工图已补齐 | R4 Studio五阶段；§11.5.11 | 保留已完成视觉结构；全平台真实业务旅程/浏览器验收仍未通过 | STC-03 | §11.5.1—§11.5.11 |
+| S-02 | PARTIAL | PARTIAL | Studio Project/Task真实API与生产数据存在；身份/项目成员资格与完整角色边界未全链验收 | R4委托/项目身份；§11.5、§13.4 | 复用studio.projects/ResearchTask；不另建Project/Task真源，补接权限和回归 | STC-03 | §11.5、§13.4—§13.5 |
+| S-03 | PARTIAL | PARTIAL | M5 D00—D05 Runner/Registry/Gate与152条ProductionRun存在；当前14 PASS/54 HOLD/16 FAILED/68 RUNNING | R4研究/执行阶段；M5 D/L/G合同；§13.6、§18.5 | 先判定真实run存活与授权门；保留既有Runner/Registry，不重建 | STC-03 | §11.5、§13.6、§18.5 |
+| S-04 | PARTIAL | PARTIAL | Work/WorkRevision真实API/表存在；Studio当前Live修订历史读取/恢复仍有H-08专业HOLD | R4创作/修订/交付；§11.5.11 | 保留Work/Revision/CAS；补接既有修订服务并满足资格预检，不新建作品系统 | STC-03 | §11.5.11、§13.4 |
+| A-01 | PARTIAL | PARTIAL | AdminWorkbench与四队列骨架存在；access-governance/quality-governance/overview等真实API可复用，但Owner/Agent/Risk投影仍部分NOT_CONNECTED | R4 Admin治理总览/四队列；§11.6.13 | 接通真实来源表投影；不创建第二治理真源 | STC-03 | §11.6.1—§11.6.13、§13.3 |
+| A-02 | FAIL | PARTIAL | access-governance、quality-governance、governance/actions、governance/records API与表存在；ImpactAssessment/部分资产治理未接入 | R4 Finding/人工处置/审计链；§11.6 | 保留现有治理动作账本与规则服务；补缺失投影/业务路由，RECORDED_NOT_ROUTED不得报已处置 | STC-03 | §11.6、§13.3—§13.5 |
+| A-03 | PARTIAL | PARTIAL | public.users、identity权限表、Gate角色/策略存在；完整Owner/Reviewer决策链和撤权回归未整体验证 | R4治理身份与决策原因；§11.6 | 复用既有身份/Gate；明确Actor派生、决策原因与审计，不虚构Reviewer | STC-03 | §11.6、§13.5 |
+| A-04 | PARTIAL | PARTIAL | identity.principals/accounts/memberships/grants/requests/invites等表与访问治理API存在 | R4单人Owner与权限治理；§11.6.13 | 保留真实访问治理服务；完整生产业务状态/跨Owner/到期撤销验收仍需证据 | STC-03 | §11.6.13、§13.4—§13.5 |
+| P-01 | PARTIAL | PARTIAL | PersonalSpaceWorkbench R4五区/概览结构已实现；Live读取Principal、Save、Collection、Note、Tag、Grant | R4 Personal Space五区；§11.7 | 保留真实G1—G3读取；兴趣/继续/旅程区域按HOLD结构呈现，不回退Demo | STC-04 | §11.7.1、§13.3—§13.4 |
+| P-02 | HOLD | PARTIAL | identity 7表、personal G1/G2表与API存在且RLS开启；personal_data_grants当前0行，G2注册表默认DENY | R4 Principal/Account/Grant；§11.7.2—§11.7.3 | 保留G1/G2，不重建；真实Grant激活需有效用途/受托方注册和Owner授权/验收 | STC-04 | §11.7.2—§11.7.3、§13.4—§13.5 |
+| P-03 | FAIL | PARTIAL | G3 Save/Collection/ActionNote/Tag/WriteReceipt真实表/API存在；兴趣/Resume/Journey服务仍未实现 | R4兴趣/收藏/札记/继续/旅程；§11.7.4—§11.7.5 | 复用G3；兴趣/继续/旅程不得以本地缓存或行为推断冒充真实服务 | STC-04 | §11.7、§13.3—§13.4 |
+| W-01 | PARTIAL | PARTIAL | WatchGallery/WatchWorld读取/api/works/published；作品与PublishedPointer/Revision生产数据存在 | R4 WATCH策展作品世界；§11.8 | 保留真实发布目录/媒资权利检查；作品沉浸消费与同一对象跨面旅程未验收 | STC-05 | §11.8、§13.3 |
+| W-02 | HOLD | FAIL | /api/watch/sessions代码写owner_user_id/revision_id；生产public.watch_sessions只有work_id/playhead/updated_at | R4精确Revision观看进度/恢复；§11.8、§13.4 | API/Schema确定不匹配；STC-05按既有目标模型补齐，迁移前不宣称可用 | STC-05 | §11.8、§13.4 |
+| W-03 | HOLD | HOLD | watch_sessions RLS开启但0 Policy，anon/auth有CRUD GRANT；物理表缺Owner/Revision | R4用户隔离/历史行处理；§11.8、§13.5 | Schema/RLS/Policy/GRANT及历史行隔离须独立专业授权；本任务不执行 | STC-05；安全专业责任STC-00 | §11.8、§13.4—§13.5 |
+| W-04 | PARTIAL | PARTIAL | /api/works/media逐请求检查权利/资格；Storage对象字节备份/撤权全链证据未验证 | R4媒资/权利/撤权；§11.8 | 保留既有媒资代理；完成真实撤权/对象字节恢复证据，未验证前保持限制 | STC-05 | §11.8、§13.8、§18.5 |
+| W-05 | FAIL | FAIL | WatchGallery收藏/札记/继续体验按钮明确disabled；Personal G3 API虽存在但WATCH未调用 | R4 WATCH↔Personal行为；§11.8、§11.7 | 由STC-05接入STC-04真实Personal服务；不得复制个人数据真源 | STC-04服务端；STC-05消费端 | §11.7、§11.8 |
+| C-01 | PARTIAL | PARTIAL | HOME交接参数包含对象引用/视角/卡片/轨道返回锚点；Live Feed当前无合格逐卡TypedRef | R4 HOME→EXP；§11.3、§11.4 | 补真实TypedRef/Revision和来源证据；不重做现有返回锚点 | STC-02 | §11.3、§11.4 |
+| C-02 | PARTIAL | PARTIAL | WatchEntry可解析TypedRef/Revision；HOME Live无卡片，端到端对象源未成立 | R4 HOME/EXP→WATCH；§11.8 | 保留入口解析与目标端发布指针重验；补真实源端对象后回归 | STC-05；源端STC-02 | §11.8、§13.3 |
+| C-03 | FAIL | PARTIAL | EXP存在buildWatchHref/对象交接辅助；会话Trail/Branch持久化与真实跨面事件未闭合 | R4 EXP↔WATCH；§11.4、§11.8 | 复用已有对象引用与Watch入口；补事件持久化/目标端资格重验 | STC-05；源端STC-02 | §11.4、§11.8 |
+| C-04 | PARTIAL | PARTIAL | Studio提交/审核/发布API、Admin审核/治理API、WATCH发布作品读取均存在；同一WorkRevision端到端旅程未验证 | R4 Studio→Admin→WATCH；§11.5、§11.6、§11.8 | 保留唯一Work/Revision/PublishedPointer；完成同一真实测试对象旅程 | STC-03源端；STC-05消费端；STC-06集成 | §11.5—§11.8 |
+| C-05 | FAIL | FAIL | WatchGallery收藏/札记/继续体验按钮disabled；Personal API存在但无WATCH调用 | R4 WATCH↔Personal；§11.7—§11.8 | STC-05调用STC-04 Personal API，目标端重验Principal/Grant/Revision | STC-04服务端；STC-05消费端 | §11.7、§11.8 |
+| C-06 | FAIL | FAIL | 六工作面Adapter注册均存在；MohenHost Live不调用/api/mohen/*，无TaskReceipt/事件回传 | R4任一工作面→唯一MoHen；§11.2、§13.6 | 复用M5 Runtime/Receipt，完成Host适配接线；不重建AgentRuntime | STC-01底座；STC-02—05适配器；STC-06最终集成 | §11.2、§13.6 |
+| M5-01 | PARTIAL | PARTIAL | Project/Task/Work/Revision/PublishedPointer/Gate真实Schema与生产数据存在；D00—D05状态14/54/16/68 | M5既有生产能力继承；§13.4、§13.6、§18 | 继续KEEP/ADAPT；同一真实作品D00—D05至发布全链未通过 | STC-03/05；最终集成STC-06 | §13.4、§13.6、§18 |
+| M5-02 | PARTIAL | PARTIAL | AgentRuntime/ExperienceEngine与研究API存在；Host Live未接Runtime；28条ExecutionReceipt真实存在 | M5 Agent/Delegation/Receipt；§13.6 | 仅补接线与适配；禁止重建M5 Agent/Provider/Receipt服务 | STC-01/03；最终集成STC-06 | §13.6 |
+| M5-03 | PARTIAL | PARTIAL | 63 ResearchTask、465 ResearchEvent、535 StudyAssetReceipt真实存在；统一Host TaskReceipt/Checkpoint体验未接通 | M5任务/事件/Receipt/Checkpoint；§13.4、§13.6 | 复用真实任务事件与Receipt聚合；补上下文、版本、Owner校验和回传 | STC-01/02/03；最终集成STC-06 | §13.4、§13.6 |
+| AUTH-01 | PARTIAL | PARTIAL | 自定义Session、identity.principals/principal_accounts及访问治理表/API存在；完整角色/跨Owner链未全验 | R4身份、单人Owner、Principal边界；§11.6—§11.7、§13.5 | 保留现有Session→Account→Principal机制；补角色/项目成员/撤权负向验收 | STC-00/04 | §11.6—§11.7、§13.5 |
+| AUTH-02 | FAIL | HOLD | 11张非public表RLS关闭；explore/watch RLS开启但0 Policy且有anon/auth CRUD GRANT；非public 11表无anon/auth Schema USAGE/直接GRANT | 安全访问合同；§13.5 | 安全告警仍未关闭；目标Policy/GRANT需逐表设计并另行授权，不得在本次改生产权限 | STC-00及安全专业责任 | §13.5 |
+
+**当前统计：30项PARTIAL、6项FAIL、3项HOLD、1项NOT_VERIFIED、0项PASS。** 该统计是2026-12-11当前证据状态，不覆盖或删除原Mapping历史状态；STC-06仍不得因局部代码/数据库能力存在而判定全平台准出。
+
+**责任归属规则：** 表中“原责任归属”保持PLAN既有批次划分。STC-00—STC-05原有工作范围内的遗漏不得自动转为STC-06施工任务；STC-06只负责原计划规定的最终整合、跨面接续回归、准出证据和Owner签收。对前序批次已有能力待接通的，只能要求接通/适配，不得要求重新开发。
 
 ## 15. 技术完整性独立审查与准入判断
 
@@ -4873,6 +4836,51 @@ M5生产代码仍包括：
 9. **当前准入结论：** STC-06保持`STC06_IMPLEMENTATION_IN_PROGRESS`；因当前备份/还原证据PARTIAL、跨Owner/匿名负向证明NOT_VERIFIED、CI Auth Coverage FAIL及真实跨面回归未完成，`STC06_INTEGRATION_ACCEPTANCE_NOT_READY`。Owner生产真实体验入口授权有效，但不等于上述证据已通过，也不解除任何生产配置/安全/Runtime/部署专业授权门。
 
 本节是对既有M5能力接续的工程化转译，不新建M5同类服务，不创建第二套业务真源，不授权生产Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/Vercel配置变更或部署。详细当前证据见`tasks/results/MAB/STC06_M5_PDW_能力继承与真实接续断点审计报告_20261209_V1.0.md`。
+### 18.5 2026-12-11当前main/生产/CI/部署证据快照
+
+**权威版本与部署**
+
+- GitHub main当前HEAD：4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561（2026-12-11 12:09:38 UTC）；当前唯一PLAN为V1.79，Blob 633893813213a1cbe3eb5312ecebc79d926c62e5；当前B3为V1.21，起始Blob cd95ae0ef8b3515e6267007c167eb8719e54bc8a；R4唯一原型路径仍为tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html，Blob 0102249b419409ee6696347db81ce9527b0e9435。
+- 最新GitHub ci工作流run 48779737652在main HEAD 4d1907e3上结论success；这只证明该CI工作流通过，不替代独立的MAB M1 isolated authenticated HTTP acceptance工作流。
+- MAB M1 isolated authenticated HTTP acceptance最近一次run 48680146077在commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1结论failure；当前HEAD尚无该独立工作流的新运行记录，必须保留为独立未关闭CI证据。
+- 当前生产Vercel部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM状态READY，部署代码commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；main HEAD后续提交包含文档/证据更新，不能声称该部署已经包含4d1907e3后的文档内容。READY不代表业务链/Owner验收通过。
+- 全平台真实浏览器跨面交互验收本轮未执行，状态NOT_VERIFIED；Owner最终签收NOT_RUN。此前Personal/Admin局部线上无头浏览器报告仅证明其专项范围，不能替代STC-06同一真实对象的完整跨面旅程。
+
+**生产数据当前值（2026-12-11只读查询）**
+
+| 对象 | 当前行数 |
+|---|---:|
+| studio.projects | 35 |
+| public.research_tasks | 63 |
+| public.research_events | 465 |
+| studio.asset_heads / studio.asset_revisions | 137 / 138 |
+| public.director_plans / studio.director_plans | 21 / 3 |
+| studio.delegations / studio.execution_receipts | 27 / 28 |
+| public.study_asset_receipts | 535 |
+| publication.works / publication.work_revisions / publication.published_pointers | 18 / 26 / 6 |
+| control.production_runs / control.gate_audits | 152 / 820 |
+| identity表 / personal表 | 7 / 12 |
+| personal.personal_saves / personal.personal_collections / personal.personal_action_notes | 3 / 8 / 7 |
+| personal.personal_data_grants | 0 |
+| public.explore_sessions / public.watch_sessions | 1 / 2 |
+
+ProductionRun状态为14 PASS、54 HOLD、16 FAILED、68 RUNNING；GateAudit中109条independent_gate、711条legacy_untrusted。历史RUNNING不得直接当作活跃执行；legacy_untrusted不得当作有效资格证据。
+
+**迁移账本差异**
+
+当前生产迁移账本50条，最新登记版本20261209140000。G1—G3 Personal三份迁移和Admin访问治理/质控治理两份迁移已按历史Owner授权手工应用并在生产Schema中核实存在，但未补登记migration ledger。该事实必须在施工/回滚时单独处理：不得伪造登记、不得盲目重放、不得仅凭main存在迁移文件推断生产已应用。其他未登记迁移文件逐项按物理Schema核对，不得扩大推断。
+
+**安全与权限事实**
+
+- 11张非public业务表RLS关闭，9张有Policy定义但未启用，2张无Policy；对anon/authenticated均无对应Schema USAGE及直接表级CRUD权限。
+- public.explore_sessions与public.watch_sessions RLS开启但0 Policy，同时anon/authenticated具有表级CRUD GRANT；无Policy时普通角色行访问默认拒绝，但这不是完成安全验收。
+- mohen_app_runtime、mohen_execution_authority、mohen_gate_authority、mohen_gate_signer均NOLOGIN且NOBYPASSRLS；service_role、postgres具BYPASSRLS。
+- Advisor Critical告警保持；不得把“没有直接GRANT”写成安全已解决，也不得把RLS关闭直接写成匿名已成功读取。
+
+**当前STC-06判定**
+
+STC-06继续为STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY。M5真实能力仍存在，PDW接续以KEEP/ADAPT为主；当前明确缺口包括HOME Live逐卡TypedRef、EXP会话事件持久化、Studio Live修订历史/恢复、Admin部分队列/ImpactAssessment、Personal兴趣/继续/旅程服务、WATCH进度Schema/API不匹配与C-05禁用、全局MoHen Host Live Runtime未接线。前序STC责任保持原归属；生产备份/可验证还原、RLS/GRANT/Storage/Runtime专业HOLD、独立CI工作流及全平台浏览器验收不得被本次文档修订伪装成PASS。
+
 ## 版本记录补充
 
 - **V1.17（2026-12-08，MAB-M5-PDW-LIVE-CONTINUITY-01）：** 完成M5→PDW代码、API、数据模型和云端数据只读接续审查；新增§18能力接续矩阵、真实数据库/安全阻断和STC-06施工顺序；§17.4更新为Owner已授权STC-06 Live-first实施准备。保留全部PDW签收设计；未修改生产代码、数据库、权限、Storage、Runtime或部署。
