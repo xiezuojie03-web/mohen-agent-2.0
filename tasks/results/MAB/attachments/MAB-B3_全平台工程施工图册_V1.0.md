@@ -27,6 +27,7 @@
 - V1.15增量（2026-12-08）：在§11.7新增G1 Principal/Account、G2 PersonalDataGrant、G3四类个人对象、WATCH进度目标结构、RLS/GRANT矩阵、API、迁移/回滚及30项负向验收；明确三项产品语义推荐方案但保留Owner签认，不解除Live HOLD。仅修改本施工图册，不修改PLAN/specs/治理文件，不改代码/数据库/权限/Storage/Runtime/部署。
 - V1.14增量（MAB-STC-03-AUTH-01 / MAB-STC-03-EXECUTE-01，2026-12-06）：Owner正式授权启动STC-03后，在§11.5.10与§11.6.12之后各追加「本批工程事实回填」——Studio旧三栏主体→单一中心舞台（`.studio__head`/`.studio__journey`/`.studio__stage-root`/`.studio__stage-foot`/`.studio__material-drawer`）与五阶段分场、adapter最小上下文升级、13类资产投影缺口如实标注；Admin四队列`state`/`sourceTables`/`entryCondition`/`actionBoundary`、任务详情／决策面板／审计时间线、理由未持久化的诚实标注、四队列概览与adapter上下文。仅回填施工图事实；不改变40项Mapping、STC批次责任、依赖或授权门；不修改数据库/Schema/RLS/GRANT/Storage/Runtime/G5/Vercel/部署；不构成Demo/Live全旅程PASS、部署验证或Owner体验签收。
 - V1.20增量（`MAB-STC-03-ADMIN-DESIGN-AUDIT-01`，2026-12-10）：依据R4/R5最终签收HTML、R4文字规范、B3 §11.6和当前main Admin源码完成只读设计符合性专项审计，确认施工图屏幕级转译不足、当前页面骨架及治理总览首屏与签收HTML存在明确偏差；新增《Admin屏幕级施工图补充》作为§11.6.13受控增量，并登记逐屏ADM-V01—V13验收矩阵。导航方向的R4文字/HTML表达冲突按§11.6.13裁定：以PDW-06 R4与PDW-04 R5最终HTML作为屏幕几何依据，采用顶部横向八工作区导航。仅补施工图与审计证据，不修改生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署，不新增STC编号、不改变40项Mapping和批次责任。
+- V1.23增量（MAB-STC06-TECHNICAL-CONTRACT-CLOSE-01，2026-12-11）：在既有章节内定点补充§11.6.14 Admin真实API→R4四队列映射、§11.7.10 Personal P-03兴趣/Resume/Journey语义及未冻结工程边界、§13.5.1十一张RLS关闭表逐表目标访问合同、§13.6.1唯一Host→M5现有任务/事件/Receipt/Runner接线合同、§18.6 STC-06最终集成准出与责任交接门。明确packages/agent-runtime与experience-engine不等于M5生产任务引擎；标明现有USING(true)/WITH CHECK(true)策略不得在RLS启用时原样激活；保持前序STC责任和全部生产安全授权门。仅修改PLAN/B3施工依据，不修改应用代码、数据库、迁移、RLS/GRANT、Storage、Runtime、生产环境或部署，不新增STC编号或Mapping。
 - V1.22增量（MAB-STC06-DOC-EVIDENCE-RECTIFY-01，2026-12-11）：依据GitHub main HEAD、当前生产Supabase只读Schema/权限/数据查询、当前main代码、CI与Vercel部署记录，定点刷新§13.3—§13.6、§13.9、§14、§18.5；纠正Personal真实Schema/API、Admin治理API、EXP会话持久化、WATCH物理Schema/API不匹配、11张RLS关闭表及GRANT事实、迁移账本差异、六个工作面Adapter注册状态和全局Host Live未接线事实；40项Mapping逐项保留原编号、记录原状态并重判当前状态。仅修改PLAN/B3施工依据，不修改应用代码、数据库、迁移、RLS/GRANT、Storage、Runtime、生产环境或部署，不改变STC-00—STC-06、M5—M8、R-01—R-13及既有责任归属，不新增任务节点。
 - V1.21增量（MAB-STC-03-STUDIO-DESIGN-AUDIT-01，2026-12-10）：基于R4最终整合原型、PDW-02/Studio技术规范、MHKA-02—05、当前main Studio源码及2026-12-09 M5真实接续审计，在§11.5新增§11.5.11；逐阶段补齐五阶段九维视觉舞台施工定义、独立差距矩阵、M5能力/对象/API/真实运行状态/界面接入矩阵、U1/U3/U4关口纠偏、唯一全局Host、响应式/异常/回退和本地验收断言。确认旧三栏布局描述与当前单一舞台冲突并作失效说明；不改变40项Mapping、STC编号/批次顺序/责任/依赖，不修改生产代码/API/Schema/Runner/Registry/Gate/权限/Storage/Runtime/部署，不宣称M5整链或Owner体验通过。起始main HEAD e645f310815bbe4d01fdd0aa5e198552edb77273。
 - V1.19增量（`MAB-ADMIN-COMPLETE-01`／`MAB-ADMIN-LIVE-DELIVERY-01`，2026-12-10，提交 `a197e04f`→`4efea5a5`）：管理台最后四块从空态落成真实功能并上线——①`identity.project_memberships`／`governance_grants`／`access_requests`／`invites`／`access_events`（12 个 definer 函数、五表 RLS）；②`control.quality_rules`／`approved_machine_checks`／`escalation_rules`／`check_runs`／`governance_actions`（8 个函数、五表 RLS，`check_runs` 只授机器身份写）；③治理记录三索引＋治理动作账本（只追加、不改源对象状态）；④任务卡派发／观察／回执／复审决定（除「观察」外标 `RECORDED_NOT_ROUTED`）；⑤账号列表分页与筛选、用户侧「项目与平台权限」入口。**证据层：** `LOCAL_ISOLATED_DB_VERIFIED`＋`ISOLATED_PG_CHAIN_VERIFIED`（`K3_DB_TEST_PASS`，126 份迁移）＋`PRODUCTION_DB_APPLIED`（10 表/20 函数/12 策略回读）＋`LIVE_PRODUCTION_VERIFIED`（接口 ALL PASS＋无头浏览器真实渲染）。**同批线上修掉两个真实缺陷：** 管理路由把浏览器 cookie 当库内令牌（改 `signDatabaseSessionToken`）；`owner_required` 类被映射成 400（改 403/404/400 分明）。工作区状态 `hold→partial`，H-13／H-14 仍挂；未建治理真源、未代 Owner 签发、未在生产写入任何业务行；不改变 40 项 Mapping、STC 批次责任、依赖或授权门。
@@ -3817,7 +3818,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 
 
-### 11.7.8 P-03兴趣脉络、继续体验与我的旅程Live服务缺口合同
+### 11.7.10 P-03兴趣脉络、继续体验与我的旅程Live服务缺口合同
 
 **设计语义来源：** R4唯一体验基线；PersonalSpace个人兴趣脉络与继续体验技术规范V1.1 §8.1—§8.5；本册§11.7.1—§11.7.7；specs/API_TOOL_CONTRACT.md §10.1。下列对象语义已定义，但不代表当前存在对应物理表、Repository或HTTP Route。
 
@@ -5068,7 +5069,7 @@ ProductionRun状态为14 PASS、54 HOLD、16 FAILED、68 RUNNING；GateAudit中1
 
 **当前STC-06判定**
 
-STC-06继续为STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY；本轮V1.23补齐的目标合同见§11.6.14、§11.7.8、§13.5.1、§13.6.1和§18.6，不代表对应工程能力已实现。M5真实能力仍存在，PDW接续以KEEP/ADAPT为主；当前明确缺口包括HOME Live逐卡TypedRef、EXP会话事件持久化、Studio Live修订历史/恢复、Admin部分队列/ImpactAssessment、Personal兴趣/继续/旅程服务、WATCH进度Schema/API不匹配与C-05禁用、全局MoHen Host Live Runtime未接线。前序STC责任保持原归属；生产备份/可验证还原、RLS/GRANT/Storage/Runtime专业HOLD、独立CI工作流及全平台浏览器验收不得被本次文档修订伪装成PASS。
+STC-06继续为STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY；本轮V1.23补齐的目标合同见§11.6.14、§11.7.10、§13.5.1、§13.6.1和§18.6，不代表对应工程能力已实现。M5真实能力仍存在，PDW接续以KEEP/ADAPT为主；当前明确缺口包括HOME Live逐卡TypedRef、EXP会话事件持久化、Studio Live修订历史/恢复、Admin部分队列/ImpactAssessment、Personal兴趣/继续/旅程服务、WATCH进度Schema/API不匹配与C-05禁用、全局MoHen Host Live Runtime未接线。前序STC责任保持原归属；生产备份/可验证还原、RLS/GRANT/Storage/Runtime专业HOLD、独立CI工作流及全平台浏览器验收不得被本次文档修订伪装成PASS。
 
 ## 版本记录补充
 
