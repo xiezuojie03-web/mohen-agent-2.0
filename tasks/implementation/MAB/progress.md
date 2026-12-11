@@ -3926,3 +3926,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **未做（不得写成 PASS）：** Owner 登录态体验签收 `NOT_RUN`；物理真机与真实屏幕阅读器 `NOT_RUN`（ADM-V12 只取得视口几何与键盘可达证据）；**PLAN §7.2 STC-03 准出条件第 10 条「真实测试环境中已获准业务链＋权限正反测试」`NOT_RUN`**——本批 E2E 使用 Playwright 夹具，属自动化测试允许范围，但不能充当准出；`tests/e2e/five-pages-ui-acceptance.spec.ts`／`tests/e2e/mab-m4-plan.spec.ts`／`tests/e2e/stc06-integration-journeys.spec.ts` 未运行（前两个为已登记过期用例，须单独立项）。
 - **边界：** 未新增 API／Schema／Migration／RLS／GRANT／Storage／Runtime；未碰生产库／Storage／Provider；未用演示数据冒充真实；媒资权利与 G4／G5 在预检中仍记 `not_connected`，未因部署改写为通过；未宣称 STC-03 准出或 Owner 签收。
 - **提交：** `7c301d14`（收口代码与用例）＋本文件与 `CURRENT.md` 的文档回执，推送 main。
+
+
+## 2026-12-11｜STC-06唯一输入指针校准（PLAN V1.79）
+
+- 只读核对确认main原PLAN V1.78的STC-06输入仍指向B3 V1.18 / PLAN V1.76；当前B3实际内容版本为V1.21，包含V1.20 Admin屏幕级施工依据与V1.21 Studio五阶段施工依据。
+- 已将唯一PLAN更新为V1.79：STC-06当前输入改为B3 V1.21 §11—§18 / PLAN V1.79；未改写历史快照、Mapping、STC编号、批次责任、专业HOLD或施工授权。
+- 已同步CURRENT顶部权威指针；其余2026-12-10及更早状态仍标为待本轮复核的历史快照，不得作为当前准出结论。
+- GitHub提交：PLAN指针校准 `463e049cfa38d1a44c915c331038061f462ac328`；CURRENT镜像同步 `a4689fd54fbdb31af7de3274e1f8b216c9c123e4`。
+- 当前STC-06完整能力盘点、B3施工图充分性审查、缺口对应及最终施工清单仍未完成；本记录不代表第一步或STC-06准出。
