@@ -4851,7 +4851,7 @@ M5生产代码仍包括：
 **权威版本与部署**
 
 - 本次核查前的权威输入基线：main HEAD 4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561、PLAN V1.79（Blob 633893813213a1cbe3eb5312ecebc79d926c62e5）、B3 V1.21（Blob cd95ae0ef8b3515e6267007c167eb8719e54bc8a）。本次文档交付后唯一PLAN为V1.80、B3为V1.22；R4唯一原型路径仍为tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html，Blob 0102249b419409ee6696347db81ce9527b0e9435。
-- 最新GitHub ci工作流run 48788536443在文档交付commit 4943716bcfaa15a1f277bae57cf668069900c603上结论success；代码核验基线commit 4d1907e3的ci run 48779737652亦success。这只证明ci工作流通过，不替代独立的MAB M1 isolated authenticated HTTP acceptance工作流。
+- 最近一次已完成的GitHub ci工作流run 48791779921在最终证据修订commit 5277993c90e110480bc8311bee157e63101d3164上结论success；此前文档交付commit 4943716bcfaa15a1f277bae57cf668069900c603的run 48788536443亦success。这只证明ci工作流通过，不替代独立的MAB M1 isolated authenticated HTTP acceptance工作流。
 - MAB M1 isolated authenticated HTTP acceptance最近一次run 48680146077在commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1结论failure；当前HEAD尚无该独立工作流的新运行记录，必须保留为独立未关闭CI证据。
 - 当前生产Vercel部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM状态READY，部署代码commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；main HEAD后续提交包含文档/证据更新，不能声称该部署已经包含4d1907e3后的文档内容。READY不代表业务链/Owner验收通过。
 - 全平台真实浏览器跨面交互验收本轮未执行，状态NOT_VERIFIED；Owner最终签收NOT_RUN。此前Personal/Admin局部线上无头浏览器报告仅证明其专项范围，不能替代STC-06同一真实对象的完整跨面旅程。
