@@ -1,8 +1,9 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-10（UTC+8）
-本轮MAB-STC06-AUDIT-RECTIFY-01代码/生产审计基线：GitHub main HEAD `37265d51d3802d1bb14771a472550e8902c9a0f4`（含`f7a7a53f` Personal Route级鉴权＋EXP Live接线）。
-最新唯一施工计划：PLAN V1.76；唯一B3施工图：V1.18。M5→PDW能力接续结论：M5既有Project/Research/Asset/DirectorPlan/Runner/WorkRevision/Publish/WATCH等真源保留，必须优先KEEP/ADAPT；PDW是体验与接续升级，不是重新开发M5。
+更新时间：2026-12-11（UTC+8）
+本轮STC-06准出审计与权威指针校准进行中；当前main HEAD（含本次PLAN指针修正）：`463e049cfa38d1a44c915c331038061f462ac328`。
+最新唯一施工计划：PLAN V1.79；唯一B3施工图：V1.21。
+**状态镜像说明：** 本次仅先完成PLAN→B3有效输入指针校准。下方2026-12-10及更早的工程状态、部署、断点和历史记录尚未完成本轮逐项复核，暂作为历史快照，不得单独作为STC-06当前准出判断或本地施工新指令。M5→PDW能力接续结论：M5既有Project/Research/Asset/DirectorPlan/Runner/WorkRevision/Publish/WATCH等真源保留，必须优先KEEP/ADAPT；PDW是体验与接续升级，不是重新开发M5。
 最新CI：run `48214424807`（head `37265d51`）SUCCESS，Auth Coverage Gate 已转绿（`missing_route_auth=0`）；历史红灯 run `48197991716/48194928853` 为修复前记录，不撤销。另有历史长期红灯工作流 `MAB M1 isolated authenticated HTTP acceptance` 不属本批。
 2026-12-09 `MAB-STC06-PROD-GUARD-01`（已推送，提交`f7a7a53f`）：10条Personal Route已改为Route级`getSession()`判空+`personalTokenOf(session)`，仓储全部update/delete显式带`principal_id = identity.current_app_principal_id()`并把跨Owner/不存在校正为404，新增负向测试；本地严格门`missing_route_auth=0`，远端CI已复核转绿。报告`tasks/results/MAB/STC06_生产保障缺口整改与本地接续报告_20261209_V1.0.md`。
 最新生产部署（2026-12-10）：`mohen-agent-2-0-ar77d86ww-napoles1`（target=production、READY，别名 `mohen-agent-2-0.vercel.app`）。历史上一条记录为 `dpl_Rgd28poskdXp9MHBvtZWdRpuXLDq`（source commit `37265d51`）。READY 不等于真实业务链验收，登录态与真实 Owner 数据表现仍需 Owner 本人核验。
