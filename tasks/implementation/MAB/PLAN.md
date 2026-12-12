@@ -1,7 +1,9 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.02
-本版更新（V2.02 / 2026-12-12，Studio交付阶段STD-D05—D08四项连续审计回写，并修正STD-C11）：依据唯一能力基准及当前main工程，对STD-D05返工与补改、STD-D06交付结果回执、STD-D07发布状态与作品状态区分、STD-D08交付后继续研究完成FE/BE/DATA/E2E逐项审计。四项总判断均为“部分实现”，E2E均为“无法验证”；D06前端未实现，D06/D07后端与数据已实现，D08数据已实现。确认M5已有正式CHANGES_REQUESTED/REJECTED决定、不可变SubmissionSnapshot、EditorialDecision、PublicationSnapshot、唯一published pointer及Withdrawal；Studio缺返工补证接续、结果回执、发布状态读模型和交付后继续研究入口。另据`formal-publication-chain.ts`明确注释与ST-07/ST-09迁移核实，修正STD-C11：`publication.work_revisions`为唯一作品正文真源，`studio.work_revisions`为同revision_id的资格/发布封套，不是第二套正文；C11 FE/BE/DATA改判已实现，E2E仍无法验证。唯一矩阵更新为V1.6，提交`549f5f51155adda6801446b11036148878fd5abe`，Blob `1b58ef52db65f7338a7efe70b1e3b2f4e68ac721`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计64/308，待审计244；STD域64/64全部完成；下一能力域WAT，按PLAN顺序从WAT-001开始。
+版本：V2.03
+本版更新（V2.03 / 2026-12-12，WATCH能力域WAT-001—WAT-004首批审计回写）：依据唯一能力基准及当前main工程，对WAT-001作品世界浏览、WAT-002作品分类发现、WAT-003作品详情、WAT-004正式作品进入完成FE/BE/DATA/E2E逐项审计。WAT-001/WAT-003总判断部分实现，WAT-002未实现，WAT-004部分实现；四项E2E均无法验证。确认真实WATCH已有公开作品目录、精确修订进入、逐次资格/撤回重验；Live主题分类未接入（themes为空、Live theme固定all）；观看进度API和Personal收藏/札记服务存在但Watch UI明确禁用/未接入；作品详情的原件/Claim/Evidence回查不完整。保留M5 publication pointer/qualification/WatchSession/Personal对象真源，按接线差异ADAPT，不以Demo样例代替Live能力。唯一矩阵更新为V1.7，提交`98e0f1c9502c5d0a3fa4c91c0227165faeaab2d5`，Blob `07b986b7d34917adf0dc6ab8be3c6b8a9cb48383`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计68/308，待审计240；STD域64/64完成；WAT域已审4/21，剩余17；下一项WAT-005。
+
+本版更新（V2.02 / 2026-12-12，Studio交付阶段STD-D05—D08四项连续审计回写，并修正STD-C11）：依据唯一能力基准及当前main工程，对STD-D05返工与补改、STD-D06交付结果回执、STD-D07发布状态与作品状态区分、STD-D08交付后继续研究完成FE/BE/DATA/E2E逐项审计。四项总判断均为“部分实现”，E2E均为“无法验证”；D06前端未实现，D06/D07后端与数据已实现，D08数据已实现。确认M5已有正式CHANGES_REQUESTED/REJECTED决定、不可变SubmissionSnapshot、EditorialDecision、PublicationSnapshot、唯一published pointer及Withdrawal；Studio缺返工补证接续、结果回执、发布状态读模型和交付后继续研究入口。另据`formal-publication-chain.ts`明确注释与ST-07/ST-09迁移核实，修正STD-C11：`publication.work_revisions`为唯一作品正文真源，`studio.work_revisions`为同revision_id的资格/发布封套，不是第二套正文；C11 FE/BE/DATA改判已实现，E2E仍无法验证。唯一矩阵更新为V1.6，提交`549f5f51155adda6801446b11036148878fd5abe`，Blob `1b58ef52db65f7338a7efe70b1e3b2f4e68ac721`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计64/308，待审计244；STD域64/64全部完成；WAT域已审4/21，下一项WAT-005。
 
 本版更新（V2.01 / 2026-12-12，Studio交付阶段STD-D01—D04四项连续审计回写）：依据唯一能力基准及当前main工程，对STD-D01交付预检、STD-D02阻断原因说明、STD-D03交付版本选择、STD-D04受控提交完成FE/BE/DATA/E2E逐项审计。四项总判断均为“部分实现”，E2E均为“无法验证”；D03的数据维度已实现。确认M5已有阶段聚合、精确修订、G4/G5资格检查、细分阻断原因码及formal受控提交/审核发布分离；Studio预检明细、阻断责任/下一步解释、多版本交付选择和统一提交回执快照尚不完整。保留M5 formal submission/G5/审核发布分离真源，不绕过门禁，按体验与回执差异ADAPT。唯一矩阵更新为V1.5，提交`df7163ca8923a7df64ab87ecf24f59cf9617a637`，Blob `0d2fe1bf0554e3f20753fd398f23102f20af8f41`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计60/308，待审计248；STD域已审60/64，剩余4；下一项STD-D05。
 
@@ -1128,9 +1130,9 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 ### 18.9.4 进度统计与当前基线
 
 - 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
-- 当前矩阵基线：V1.6；已登记308/308项，已完成逐项证据审计64项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—C14、STD-D01—D08），待审计280项。矩阵提交：`549f5f51155adda6801446b11036148878fd5abe`；Blob：`1b58ef52db65f7338a7efe70b1e3b2f4e68ac721`。
+- 当前矩阵基线：V1.7；已登记308/308项，已完成逐项证据审计64项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—C14、STD-D01—D08），待审计280项。矩阵提交：`98e0f1c9502c5d0a3fa4c91c0227165faeaab2d5`；Blob：`07b986b7d34917adf0dc6ab8be3c6b8a9cb48383`。
 - 已有阶段性工程发现只作为后续定向复核线索，尚未映射并写入矩阵的，不计入完成数。
-- 第一阶段当前状态：IN_PROGRESS；已审计64/308，待审计244。STD域已审64/64，剩余0项；其余12域均待审计：GL 18、HOM 16、EXP 32、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。STD域STD-001—STD-010、STD-B01—B06、STD-R01—R16、STD-I01—I10、STD-C01—C14、STD-D01—D08均已逐项完成；下一能力域WAT，从WAT-001开始，继续严格按能力清单原始ID核对。当前矩阵中E2E“无法验证”64项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D08），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
+- 第一阶段当前状态：IN_PROGRESS；已审计68/308，待审计240。STD域已审64/64，剩余0项；其余12域待审计分布：GL 18、HOM 16、EXP 32、WAT 17（已审4/21）、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。STD域STD-001—STD-010、STD-B01—B06、STD-R01—R16、STD-I01—I10、STD-C01—C14、STD-D01—D08均已逐项完成；WAT域已审WAT-001—WAT-004，下一项WAT-005，继续严格按能力清单原始ID核对。当前矩阵中E2E“无法验证”68项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D08），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
 - 每次进度汇报必须同时给出：已审计项/308、未审计项数量、按域分布、无法验证项数量、最新矩阵Git提交SHA、下一批明确能力ID范围。不得用百分比或“已检查若干文件”掩盖未完成项。
 
 ### 18.9.5 本次授权边界
