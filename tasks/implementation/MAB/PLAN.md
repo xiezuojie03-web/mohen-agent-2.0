@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.11
+版本：V2.12
+本版更新（V2.12 / 2026-12-12，PERSONAL能力域PER-017—PER-020连续审计回写）：对PER-017个人札记列表、PER-018新建与编辑札记、PER-019札记关联、PER-020札记依据查看完成FE/BE/DATA/E2E逐项审计。四项总判断均部分实现，E2E均无法验证。确认ActionNote列表/CRUD/版本校验API与数据已实现，但Live只显示最近5条、无新建编辑入口；札记可保存单个typed target_ref，但缺对象选择、多对象/精确修订关联及依据链解析回查。保留ActionNote CRUD/typed ref/Source-Evidence真源，按UI和回查接线差异ADAPT。唯一矩阵更新为V2.6，提交`5828363ca53bf11a59f23f946ae13d13085e7390`，Blob `256ce62412ea068d6ac2df6e9557b2a962dff91e`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计105/308，待审计203；STD域64/64、WAT域21/21完成；PER域已审20/25，剩余5；下一项PER-021。
+
 本版更新（V2.11 / 2026-12-12，PERSONAL能力域PER-013—PER-016连续审计回写）：对PER-013旅程阶段与Checkpoint、PER-014旅程分叉、PER-015旅程暂停与恢复、PER-016旅程归档完成FE/BE/DATA/E2E逐项审计。四项总判断均未实现，E2E均无法验证。Live个人旅程阶段/Checkpoint、分叉、暂停/恢复、归档的入口、服务端状态机和持久化对象均未接入；Demo JourneyPanel本地状态操作不作为生产能力证据。保留EXP/Studio各自Checkpoint与状态机，未来PersonalJourney只引用源对象，不复制或覆盖源业务记录。唯一矩阵更新为V2.5，提交`5223bf5ac8423ab9e5749b6a5dd13b725a281ab2`，Blob `09e382204ce10360c70342e82ec028785d821c14`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计101/308，待审计207；STD域64/64、WAT域21/21完成；PER域已审16/25，剩余9；下一项PER-017。
 
 本版更新（V2.10 / 2026-12-12，PERSONAL能力域PER-009—PER-012连续审计回写，并修正WAT-012）：对PER-009恢复EXP体验、PER-010恢复WATCH体验、PER-011恢复Studio相关体验、PER-012我的旅程完成FE/BE/DATA/E2E逐项审计。PER-009/PER-010/PER-011部分实现，PER-012未实现；四项E2E均无法验证。确认EXP ExploreSession/origin_snapshot/return API、WatchSession/READ_LATER、Studio Project/Task/Revision及Personal Membership/Grant底层存在，但没有Personal统一Resume聚合/权限感知恢复入口；Live个人旅程API和数据模型未接入。另修正WAT-012：EXP已有ExploreSession来源锚点/返回API，BE/DATA改判部分实现，但Watch adapter允许动作为空、入口disabled，整体仍未实现。唯一矩阵更新为V2.4，提交`e7b8ec99ba7032123ba01917b4aa4e09dc35bade`，Blob `e723219259170d519cac6b2640908af206e03d99`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计97/308，待审计211；STD域64/64、WAT域21/21完成；PER域已审12/25，剩余13；下一项PER-013。
@@ -9,7 +11,7 @@
 
 本版更新（V2.08 / 2026-12-12，PERSONAL能力域PER-001—PER-004首批审计回写）：依据唯一能力基准及当前main工程，对PER-001个人空间入口、PER-002个人空间访问门、PER-003个人概览、PER-004兴趣脉络完成FE/BE/DATA/E2E逐项审计。PER-001 FE/BE/DATA已实现；PER-002/PER-003部分实现；PER-004未实现；四项E2E均无法验证。确认PersonalSpaceWorkbench、可信Session/Principal、本人访问申请/邀请、收藏/专题集/札记/标签/授权读取已接通；兴趣/继续体验/旅程仍明确HOLD。Demo兴趣关系/时间线不作为Live实现证据，通用标签不等于正式兴趣脉络。保留M5 Principal/AccessRequest/Membership/Grant/PersonalCollection/ActionNote/Tag真源，按缺失个人域接线差异ADAPT。唯一矩阵更新为V2.2，提交`2b9f6740290e0c2419ff98fb39339a0cd39050e3`，Blob `e11028631d8f472f4e01f1b8793e971e19c6cd3d`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计89/308，待审计219；STD域64/64、WAT域21/21完成；PER域已审4/25，剩余21；下一项PER-005。
 
-本版更新（V2.07 / 2026-12-12，WATCH能力域WAT-017—WAT-021收口）：依据唯一能力基准及当前main工程，对WAT-017保存当前位置、WAT-018进入Personal Space、WAT-019结束本次体验、WAT-020媒体缺失与权利降级、WAT-021公开作品撤权处理完成FE/BE/DATA/E2E逐项审计。五项总判断均为部分实现，E2E均无法验证。确认WatchSession进度API/数据已实现但UI未接入；Personal Space入口未接入；体验结束状态缺失；媒体端点逐次核验display权利、原件状态和哈希并拒绝非法字节，但降级原因/字幕替代不足；公开作品撤回指针移除、目录过滤及Watch逐次重验代码完整。WAT域21/21全部完成。保留M5 WatchSession/Personal对象/媒体rights/唯一published pointer/withdrawal真源，按工作面接线差异ADAPT。唯一矩阵更新为V2.1，提交`bd5b723630933f56af2b37222ece3c1efba6f13b`，Blob `88e405053fcf3094f853025feb98d20985ff0935`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计85/308，待审计223；STD域64/64、WAT域21/21完成；PER域已审PER-001—PER-016，下一项PER-017。
+本版更新（V2.07 / 2026-12-12，WATCH能力域WAT-017—WAT-021收口）：依据唯一能力基准及当前main工程，对WAT-017保存当前位置、WAT-018进入Personal Space、WAT-019结束本次体验、WAT-020媒体缺失与权利降级、WAT-021公开作品撤权处理完成FE/BE/DATA/E2E逐项审计。五项总判断均为部分实现，E2E均无法验证。确认WatchSession进度API/数据已实现但UI未接入；Personal Space入口未接入；体验结束状态缺失；媒体端点逐次核验display权利、原件状态和哈希并拒绝非法字节，但降级原因/字幕替代不足；公开作品撤回指针移除、目录过滤及Watch逐次重验代码完整。WAT域21/21全部完成。保留M5 WatchSession/Personal对象/媒体rights/唯一published pointer/withdrawal真源，按工作面接线差异ADAPT。唯一矩阵更新为V2.1，提交`bd5b723630933f56af2b37222ece3c1efba6f13b`，Blob `88e405053fcf3094f853025feb98d20985ff0935`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计85/308，待审计223；STD域64/64、WAT域21/21完成；PER域已审PER-001—PER-020，下一项PER-021。
 
 本版更新（V2.06 / 2026-12-12，WATCH能力域WAT-013—WAT-016连续审计回写）：依据唯一能力基准及当前main工程，对WAT-013带版本起源锚点、WAT-014收藏作品、WAT-015稍后继续、WAT-016个人札记完成FE/BE/DATA/E2E逐项审计。WAT-013/WAT-015未实现，WAT-014/WAT-016部分实现；四项E2E均无法验证。确认Watch只输出typed work/revision ref与自身returnAnchor，EXP handoff未接通；PersonalCollection/CollectionItem及ActionNote API/数据存在，但Watch收藏、稍后继续、札记按钮明确disabled，稍后继续缺专用业务状态。保留M5 PersonalCollection/ActionNote/WatchSession真源，按Watch接线差异ADAPT，不另建个人数据表。唯一矩阵更新为V2.0，提交`9fc18d0ceb4795c5bae4d66d783dfb6200fc4f6e`，Blob `2d6457341fa1c4ca8597be6cbb6650424a6ebaa3`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计80/308，待审计228；STD域64/64完成；WAT域已审16/21，剩余5；下一项WAT-017。
 
@@ -1145,10 +1147,10 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 ### 18.9.4 进度统计与当前基线
 
-- 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 9（已审16/25）、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
-- 当前矩阵基线：V2.5；已登记308/308项，已完成逐项证据审计64项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—C14、STD-D01—D08），待审计280项。矩阵提交：`5223bf5ac8423ab9e5749b6a5dd13b725a281ab2`；Blob：`09e382204ce10360c70342e82ec028785d821c14`。
+- 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 5（已审20/25）、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
+- 当前矩阵基线：V2.6；已登记308/308项，已完成逐项证据审计64项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—C14、STD-D01—D08），待审计280项。矩阵提交：`5828363ca53bf11a59f23f946ae13d13085e7390`；Blob：`256ce62412ea068d6ac2df6e9557b2a962dff91e`。
 - 已有阶段性工程发现只作为后续定向复核线索，尚未映射并写入矩阵的，不计入完成数。
-- 第一阶段当前状态：IN_PROGRESS；已审计101/308，待审计207。STD域已审64/64，剩余0项；其余12域待审计分布：GL 18、HOM 16、EXP 32、WAT 0（已审21/21）、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。STD域STD-001—STD-010、STD-B01—B06、STD-R01—R16、STD-I01—I10、STD-C01—C14、STD-D01—D08均已逐项完成；WAT域WAT-001—WAT-021已全部完成；PER域已审16/25，下一项PER-017。当前矩阵中E2E“无法验证”101项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D08），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
+- 第一阶段当前状态：IN_PROGRESS；已审计105/308，待审计203。STD域已审64/64，剩余0项；其余12域待审计分布：GL 18、HOM 16、EXP 32、WAT 0（已审21/21）、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。STD域STD-001—STD-010、STD-B01—B06、STD-R01—R16、STD-I01—I10、STD-C01—C14、STD-D01—D08均已逐项完成；WAT域WAT-001—WAT-021已全部完成；PER域已审20/25，下一项PER-021。当前矩阵中E2E“无法验证”105项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D08），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
 - 每次进度汇报必须同时给出：已审计项/308、未审计项数量、按域分布、无法验证项数量、最新矩阵Git提交SHA、下一批明确能力ID范围。不得用百分比或“已检查若干文件”掩盖未完成项。
 
 ### 18.9.5 本次授权边界
