@@ -1,11 +1,13 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.15
+版本：V2.16
+本版更新（V2.16 / 2026-12-12，ADMIN能力域ADM-009—ADM-012连续审计回写）：对ADM-009公开目录管理、ADM-010知识资产治理入口、ADM-011知识资产列表、ADM-012知识资产详情完成FE/BE/DATA/E2E逐项审计。ADM-009/ADM-010/ADM-011的FE/BE/DATA已实现，ADM-012部分实现；四项E2E均无法验证。确认公开目录管理、知识资产治理入口及多类型资产列表已接通；知识资产详情的原件/来源关系/权利矩阵/依赖影响/人工审核存档及修订回放多层仍明确PARTIAL或NOT_CONNECTED。保留各类AssetRevision/Source/Evidence/Gate/Quality真源，不用空字段宣称无关联。唯一矩阵更新为V3.0，提交`8c3034fd5580eea79266d11cec6ee42e3525029b`，Blob `ba3cabdf7bf12e1d3b0e387bc067c42b711b1e1a`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计122/308，待审计186；STD域64/64、WAT域21/21、PER域25/25完成；ADM域已审12/32，剩余20；下一项ADM-013。
+
 本版更新（V2.15 / 2026-12-12，ADMIN能力域ADM-005—ADM-008连续审计回写）：对ADM-005作品列表、ADM-006作品审核、ADM-007作品版本比较、ADM-008发布与撤回控制完成FE/BE/DATA/E2E逐项审计。ADM-005/ADM-006总判断部分实现，ADM-007未实现，ADM-008部分实现；四项E2E均无法验证。确认Admin作品全量清单/资格状态/发布状态已接通；审核数据与formal决策函数支持CHANGES_REQUESTED，但Admin实际操作/API主要接通approve/reject；版本比较服务明确未接通；正式发布/撤回FE/BE/DATA链完整。保留WorkRevision/EditorialDecision/SubmissionSnapshot/PublishedPointer/Withdrawal真源，按Admin工作面缺口ADAPT。唯一矩阵更新为V2.9，提交`4e27936b3f3c44d47663a3e64672999d0082cb96`，Blob `aa9e957cf2f79c47cb2fa3b0052016a8a5f2b9ef`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计118/308，待审计190；STD域64/64、WAT域21/21、PER域25/25完成；ADM域已审8/32，剩余24；下一项ADM-009。
 
 本版更新（V2.14 / 2026-12-12，ADMIN能力域ADM-001—ADM-004首批审计回写）：对ADM-001治理总览、ADM-002待治理工作队列、ADM-003任务治理与迁移轨迹、ADM-004作品治理入口完成FE/BE/DATA/E2E逐项审计。四项总判断均部分实现，E2E均无法验证；ADM-004后端与数据已实现。确认Admin已有真实治理总览、四类主队列投影、跨域Audit/Quality/Migration索引、GovernanceAction及作品提交/审核/发布/撤回链；但Owner/Agent task-bound事件、全任务迁移时间线及结构化返工入口仍不完整。保留各域源业务表、Gate/Publication/审计真源，按治理投影与工作面差异ADAPT，不复制审核/签发事实。唯一矩阵更新为V2.8，提交`ef25d730508b1a723989359bf6585ab0d57355be`，Blob `89a5da480969aaafd616dd13c61ad993b053dc3e`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计114/308，待审计194；STD域64/64、WAT域21/21、PER域25/25完成；ADM域已审4/32，剩余28；下一项ADM-005。
 
-本版更新（V2.13 / 2026-12-12，PERSONAL能力域PER-021—PER-025收口）：对PER-021个人资料与控制、PER-022个人数据导出、PER-023个人数据删除/关系清理、PER-024个人隐私边界、PER-025跨面体验恢复完成FE/BE/DATA/E2E逐项审计。PER-021/PER-023/PER-024部分实现，PER-022/PER-025未实现；五项E2E均无法验证。确认Principal/Grant/隐私RLS与最小权限、单项个人关系软删除已有底层；个人资料/偏好编辑、数据导出、统一删除工作流及跨面体验恢复仍不完整。PER域25/25完成。保留Principal/Grant/Personal对象及各源工作面锚点真源，按个人域缺口ADAPT，不复制源业务状态。唯一矩阵更新为V2.7，提交`8cdbd40f82c3fe50ef9555e6c50ff9229d27af2f`，Blob `f2748e5ba737ffef0c41fd4aeb6579d86eaecfc1`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计110/308，待审计198；STD域64/64、WAT域21/21、PER域25/25完成；ADM域已审ADM-001—ADM-008，下一项ADM-009。
+本版更新（V2.13 / 2026-12-12，PERSONAL能力域PER-021—PER-025收口）：对PER-021个人资料与控制、PER-022个人数据导出、PER-023个人数据删除/关系清理、PER-024个人隐私边界、PER-025跨面体验恢复完成FE/BE/DATA/E2E逐项审计。PER-021/PER-023/PER-024部分实现，PER-022/PER-025未实现；五项E2E均无法验证。确认Principal/Grant/隐私RLS与最小权限、单项个人关系软删除已有底层；个人资料/偏好编辑、数据导出、统一删除工作流及跨面体验恢复仍不完整。PER域25/25完成。保留Principal/Grant/Personal对象及各源工作面锚点真源，按个人域缺口ADAPT，不复制源业务状态。唯一矩阵更新为V2.7，提交`8cdbd40f82c3fe50ef9555e6c50ff9229d27af2f`，Blob `f2748e5ba737ffef0c41fd4aeb6579d86eaecfc1`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计110/308，待审计198；STD域64/64、WAT域21/21、PER域25/25完成；ADM域已审ADM-001—ADM-012，下一项ADM-013。
 
 本版更新（V2.12 / 2026-12-12，PERSONAL能力域PER-017—PER-020连续审计回写）：对PER-017个人札记列表、PER-018新建与编辑札记、PER-019札记关联、PER-020札记依据查看完成FE/BE/DATA/E2E逐项审计。四项总判断均部分实现，E2E均无法验证。确认ActionNote列表/CRUD/版本校验API与数据已实现，但Live只显示最近5条、无新建编辑入口；札记可保存单个typed target_ref，但缺对象选择、多对象/精确修订关联及依据链解析回查。保留ActionNote CRUD/typed ref/Source-Evidence真源，按UI和回查接线差异ADAPT。唯一矩阵更新为V2.6，提交`5828363ca53bf11a59f23f946ae13d13085e7390`，Blob `256ce62412ea068d6ac2df6e9557b2a962dff91e`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计105/308，待审计203；STD域64/64、WAT域21/21完成；PER域已审20/25，剩余5；下一项PER-021。
 
@@ -1153,10 +1155,10 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 ### 18.9.4 进度统计与当前基线
 
-- 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 0（已审25/25）、ADM 24（已审8/32）、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
-- 当前矩阵基线：V2.9；已登记308/308项，已完成逐项证据审计64项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—C14、STD-D01—D08），待审计280项。矩阵提交：`4e27936b3f3c44d47663a3e64672999d0082cb96`；Blob：`aa9e957cf2f79c47cb2fa3b0052016a8a5f2b9ef`。
+- 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 0（已审25/25）、ADM 20（已审12/32）、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
+- 当前矩阵基线：V3.0；已登记308/308项，已完成逐项证据审计64项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—C14、STD-D01—D08），待审计280项。矩阵提交：`8c3034fd5580eea79266d11cec6ee42e3525029b`；Blob：`ba3cabdf7bf12e1d3b0e387bc067c42b711b1e1a`。
 - 已有阶段性工程发现只作为后续定向复核线索，尚未映射并写入矩阵的，不计入完成数。
-- 第一阶段当前状态：IN_PROGRESS；已审计118/308，待审计190。STD域已审64/64，剩余0项；其余10域待审计分布：GL 18、HOM 16、EXP 32、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20；WAT 21/21、PER 25/25已完成。STD域STD-001—STD-010、STD-B01—B06、STD-R01—R16、STD-I01—I10、STD-C01—C14、STD-D01—D08均已逐项完成；WAT域WAT-001—WAT-021已全部完成；PER域已审25/25完成；ADM域已审8/32，下一项ADM-009。当前矩阵中E2E“无法验证”118项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D08），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
+- 第一阶段当前状态：IN_PROGRESS；已审计122/308，待审计186。STD域已审64/64，剩余0项；其余10域待审计分布：GL 18、HOM 16、EXP 32、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20；WAT 21/21、PER 25/25已完成。STD域STD-001—STD-010、STD-B01—B06、STD-R01—R16、STD-I01—I10、STD-C01—C14、STD-D01—D08均已逐项完成；WAT域WAT-001—WAT-021已全部完成；PER域已审25/25完成；ADM域已审12/32，下一项ADM-013。当前矩阵中E2E“无法验证”122项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D08），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
 - 每次进度汇报必须同时给出：已审计项/308、未审计项数量、按域分布、无法验证项数量、最新矩阵Git提交SHA、下一批明确能力ID范围。不得用百分比或“已检查若干文件”掩盖未完成项。
 
 ### 18.9.5 本次授权边界
