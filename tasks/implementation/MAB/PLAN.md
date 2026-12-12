@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.01
+版本：V2.02
+本版更新（V2.02 / 2026-12-12，Studio交付阶段STD-D05—D08四项连续审计回写，并修正STD-C11）：依据唯一能力基准及当前main工程，对STD-D05返工与补改、STD-D06交付结果回执、STD-D07发布状态与作品状态区分、STD-D08交付后继续研究完成FE/BE/DATA/E2E逐项审计。四项总判断均为“部分实现”，E2E均为“无法验证”；D06前端未实现，D06/D07后端与数据已实现，D08数据已实现。确认M5已有正式CHANGES_REQUESTED/REJECTED决定、不可变SubmissionSnapshot、EditorialDecision、PublicationSnapshot、唯一published pointer及Withdrawal；Studio缺返工补证接续、结果回执、发布状态读模型和交付后继续研究入口。另据`formal-publication-chain.ts`明确注释与ST-07/ST-09迁移核实，修正STD-C11：`publication.work_revisions`为唯一作品正文真源，`studio.work_revisions`为同revision_id的资格/发布封套，不是第二套正文；C11 FE/BE/DATA改判已实现，E2E仍无法验证。唯一矩阵更新为V1.6，提交`549f5f51155adda6801446b11036148878fd5abe`，Blob `1b58ef52db65f7338a7efe70b1e3b2f4e68ac721`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计64/308，待审计244；STD域64/64全部完成；下一能力域WAT，按PLAN顺序从WAT-001开始。
+
 本版更新（V2.01 / 2026-12-12，Studio交付阶段STD-D01—D04四项连续审计回写）：依据唯一能力基准及当前main工程，对STD-D01交付预检、STD-D02阻断原因说明、STD-D03交付版本选择、STD-D04受控提交完成FE/BE/DATA/E2E逐项审计。四项总判断均为“部分实现”，E2E均为“无法验证”；D03的数据维度已实现。确认M5已有阶段聚合、精确修订、G4/G5资格检查、细分阻断原因码及formal受控提交/审核发布分离；Studio预检明细、阻断责任/下一步解释、多版本交付选择和统一提交回执快照尚不完整。保留M5 formal submission/G5/审核发布分离真源，不绕过门禁，按体验与回执差异ADAPT。唯一矩阵更新为V1.5，提交`df7163ca8923a7df64ab87ecf24f59cf9617a637`，Blob `0d2fe1bf0554e3f20753fd398f23102f20af8f41`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计60/308，待审计248；STD域已审60/64，剩余4；下一项STD-D05。
 
 本版更新（V2.00 / 2026-12-12，Studio创作阶段STD-C11—C14四项连续审计回写）：依据唯一能力基准及当前main工程，对STD-C11版本保存、STD-C12版本比较、STD-C13历史版本恢复、STD-C14作品与研究资产分离完成FE/BE/DATA/E2E逐项审计。四项总判断均为“部分实现”，E2E均为“无法验证”；C13的FE/BE/DATA均已实现，C12的数据维度已实现。确认M5已有不可变作品修订/CAS、历史版本读取/差异/恢复分支，以及研究资产、作品修订、正式知识资格三类独立数据/治理边界；作品保存涉及publication与studio两套修订对象，统一指针/一致性未证实；版本比较目前偏正文差异，Studio资产列表投影仍未接通。保留M5 WorkRevision/资产/资格真源，先核清双修订路径，不重建版本或资产系统。唯一矩阵更新为V1.4，提交`2bb66a37cb7303f37cfa2255a7506f3b15da8deb`，Blob `03ed51a7ce6ad33ad6cf1d10b511635a4e9d8816`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计56/308，待审计252；STD域已审56/64，剩余8；下一项STD-D01。
@@ -1126,9 +1128,9 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 ### 18.9.4 进度统计与当前基线
 
 - 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
-- 当前矩阵基线：V1.5；已登记308/308项，已完成逐项证据审计60项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D04），待审计280项。矩阵提交：`df7163ca8923a7df64ab87ecf24f59cf9617a637`；Blob：`0d2fe1bf0554e3f20753fd398f23102f20af8f41`。
+- 当前矩阵基线：V1.6；已登记308/308项，已完成逐项证据审计64项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—C14、STD-D01—D08），待审计280项。矩阵提交：`549f5f51155adda6801446b11036148878fd5abe`；Blob：`1b58ef52db65f7338a7efe70b1e3b2f4e68ac721`。
 - 已有阶段性工程发现只作为后续定向复核线索，尚未映射并写入矩阵的，不计入完成数。
-- 第一阶段当前状态：IN_PROGRESS；已审计60/308，待审计248。STD域已审60/64，剩余4项；其余12域均待审计：GL 18、HOM 16、EXP 32、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。STD研究阶段已完成STD-I01—I10；创作阶段已完成STD-C01—C14；交付阶段已审至STD-D04，下一项为STD-D05，继续严格按能力清单原始ID核对。当前矩阵中E2E“无法验证”60项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D04），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
+- 第一阶段当前状态：IN_PROGRESS；已审计64/308，待审计244。STD域已审64/64，剩余0项；其余12域均待审计：GL 18、HOM 16、EXP 32、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。STD域STD-001—STD-010、STD-B01—B06、STD-R01—R16、STD-I01—I10、STD-C01—C14、STD-D01—D08均已逐项完成；下一能力域WAT，从WAT-001开始，继续严格按能力清单原始ID核对。当前矩阵中E2E“无法验证”64项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D08），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
 - 每次进度汇报必须同时给出：已审计项/308、未审计项数量、按域分布、无法验证项数量、最新矩阵Git提交SHA、下一批明确能力ID范围。不得用百分比或“已检查若干文件”掩盖未完成项。
 
 ### 18.9.5 本次授权边界
