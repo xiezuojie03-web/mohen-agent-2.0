@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.95
+版本：V1.96
+本版更新（V1.96 / 2026-12-12，Studio认识阶段STD-I05—I08四项连续审计回写）：依据唯一能力基准及当前main工程，对STD-I05多种解释比较、STD-I06五母题认知线索、STD-I07当下生活联系、STD-I08未决问题与不确定性完成FE/BE/DATA/E2E逐项审计。四项总判断均为“部分实现”，E2E均为“无法验证”。确认M5已有H1/H2 A/B导演方案、H1 Finding/motif字段、humanistic_insight/spacetime_candidate/relation_hypothesis资产类型、研究缺口/资格HOLD/Checkpoint/事件；但导演方向不等于替代历史解释比较，五母题、历史—当下生活关联和未决问题尚未形成逐项证据化、可追溯且可裁决的Studio工作流。保留M5 H1/H2/Finding/Claim/Evidence/资产及研究任务真源，按接续差异ADAPT，不重建。唯一矩阵更新为V1.0，提交`c036d014650243780a90df51413dae27c686a1b9`，Blob `6980665e433cc8e093a4a176160397dd7c06ef75`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计40/308，待审计268；STD域已审40/64，剩余24；下一项STD-I09。
+
 本版更新（V1.95 / 2026-12-12，Studio认识阶段STD-I01—I04四项连续审计回写）：依据唯一能力基准及当前main工程，对STD-I01当前认识总览、STD-I02历史事实与解释区分、STD-I03关系与变化梳理、STD-I04时空演变分析完成FE/BE/DATA/E2E逐项审计。四项总判断均为“部分实现”，E2E均为“无法验证”；I04的Studio前端入口判定未实现，其余三项前端部分实现。确认M5已有DirectorPlan/Finding、ClaimRevision/Evidence、RelationClaim及历史空间证据/空间适用性投影基础；Studio持久化Claim读取、事实/解释分类投影、关系变化视图、纵向演变/跨地域/同时代比较尚未形成完整接续。保留M5 World/Claim/Relation/Evidence/空间证据真源，按工作台接线和体验差异ADAPT，不重建知识/时空底座。唯一矩阵更新为V0.9，提交`a5b609a741ae8b97a95db319b311f61bcc2f3ac8`，Blob `5f74a4d0952c827086afaf65d0413f9c9ec510a0`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计36/308，待审计272；STD域已审36/64，剩余28；下一项STD-I05。
 
 本版更新（V1.94 / 2026-12-12，Studio研究阶段STD-R13—STD-R16四项连续审计回写）：依据唯一能力基准及当前main工程，对STD-R13研究资料与权利查看、STD-R14研究缺口识别、STD-R15研究暂停/继续/补证、STD-R16研究成果保存完成FE/BE/DATA/E2E逐项审计。四项总判断均为“部分实现”，E2E均为“无法验证”。确认M5已有G0-G4用途资格复核、rights-by-action消费判定、材料评分与缺口诊断、HOLD/Checkpoint/事件/CAS预算受控续跑、不可变研究委托及13类资产修订Repository；Studio仍缺统一权利限制视图、结构化缺口/补证闭环、全阶段补证状态机及研究结果成果资产归档/下游引用体验。保留M5来源/资格/消费、研究任务/续跑、资产版本真源，按界面和接续差异ADAPT，不重建M5。唯一矩阵更新为V0.8，提交`60b75b1ed976079a183fb0f397929be4078db73e`，Blob `f2129aa00842b95189281f38fe12f3448e4e040d`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计32/308，待审计276；STD域已审32/64，剩余32；下一项STD-I01。
@@ -1114,9 +1116,9 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 ### 18.9.4 进度统计与当前基线
 
 - 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
-- 当前矩阵基线：V0.9；已登记308/308项，已完成逐项证据审计36项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I04），待审计280项。矩阵提交：`a5b609a741ae8b97a95db319b311f61bcc2f3ac8`；Blob：`5f74a4d0952c827086afaf65d0413f9c9ec510a0`。
+- 当前矩阵基线：V1.0；已登记308/308项，已完成逐项证据审计40项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I08），待审计280项。矩阵提交：`c036d014650243780a90df51413dae27c686a1b9`；Blob：`6980665e433cc8e093a4a176160397dd7c06ef75`。
 - 已有阶段性工程发现只作为后续定向复核线索，尚未映射并写入矩阵的，不计入完成数。
-- 第一阶段当前状态：IN_PROGRESS；已审计36/308，待审计272。STD域已审计36/64，剩余28项；其余12域均待审计：GL 18、HOM 16、EXP 32、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。STD研究阶段已审至STD-I04；下一项为STD-I05，继续严格按能力清单原始ID核对。当前矩阵中E2E“无法验证”36项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I04），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
+- 第一阶段当前状态：IN_PROGRESS；已审计40/308，待审计268。STD域已审计40/64，剩余24项；其余12域均待审计：GL 18、HOM 16、EXP 32、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。STD研究阶段已审至STD-I08；下一项为STD-I09，继续严格按能力清单原始ID核对。当前矩阵中E2E“无法验证”40项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I08），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
 - 每次进度汇报必须同时给出：已审计项/308、未审计项数量、按域分布、无法验证项数量、最新矩阵Git提交SHA、下一批明确能力ID范围。不得用百分比或“已检查若干文件”掩盖未完成项。
 
 ### 18.9.5 本次授权边界
