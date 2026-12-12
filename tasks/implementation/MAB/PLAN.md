@@ -1,8 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.84
+版本：V1.85
 
-本版更新（V1.84 / 2026-12-12，STC-06第一阶段完整真实运行能力补充盘点）：保留2026-12-11原40项Mapping盘点完成记录，新增129项独立能力记录及R4/代码/API/生产Schema/运行证据反向核查；新增《全平台完整真实运行能力总清单》V1.0、《第一阶段补充盘点与原报告差异说明》V1.0、《完整真实运行能力覆盖与证据审查报告》V1.0。新清单状态为0 PASS、85 PARTIAL、14 FAIL、10 HOLD、20 NOT_VERIFIED；残余无法验证区域明确列出，不宣称已证明绝无遗漏。第二步B3施工图充分性审查仍为NOT_STARTED。本版不修改B3、应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产配置或部署。
+本版更新（V1.85 / 2026-12-12，STC-06第一阶段完整真实运行能力补充盘点结果回读与基线字段校准）：保留2026-12-11原40项Mapping盘点完成记录，新增129项独立能力记录及R4/代码/API/生产Schema/运行证据反向核查；新增《全平台完整真实运行能力总清单》V1.0、《第一阶段补充盘点与原报告差异说明》V1.0、《完整真实运行能力覆盖与证据审查报告》V1.0。新清单状态为0 PASS、85 PARTIAL、14 FAIL、10 HOLD、20 NOT_VERIFIED；残余无法验证区域明确列出，不宣称已证明绝无遗漏。第二步B3施工图充分性审查仍为NOT_STARTED。本版不修改B3、应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产配置或部署。
 
 本版更新（V1.83 / 2026-12-11，STC-06第一阶段未施工能力总盘点完成）：新增§18.7及唯一盘点结果报告引用，确认六个工作面、全局MoHen、M5真实生产链、C-01—C-06跨面连接及40项Mapping均已纳入状态盘点；第二步B3施工图充分性检查保持NOT_STARTED，须待Owner另行指令。本版仅登记盘点结果，不修改B3施工图、应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产配置或部署。
 
@@ -985,7 +985,7 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 ### 18.8.1 唯一依据与版本
 
-- 本轮盘点读取前main HEAD：`45a433cb6a6c6e2a5033204b4f0d9067a82d9f18`；补充成果提交后、PLAN更新前main HEAD：`7e7e847fa2351362ffa11ce738b0fe8625a23623`。
+- 本轮盘点读取前main HEAD：`45a433cb6a6c6e2a5033204b4f0d9067a82d9f18`；补充成果文档基线字段校准提交后、PLAN更新前main HEAD：`e56a6e1d82fa0444627c0f1a71696580e35fb69f`。此前三份成果首轮提交HEAD为`7e7e847fa2351362ffa11ce738b0fe8625a23623`。
 - 唯一PLAN本版：V1.84（本次唯一更新，不创建第二份PLAN）。
 - 唯一B3：V1.24，Blob `286addbaa7cbab50bd9c717d86c9fe9619f8be4a`；本轮未修改。
 - R4：PDW-06 V0.1，Blob `0102249b419409ee6696347db81ce9527b0e9435`。
@@ -995,9 +995,9 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 | 成果 | 唯一路径 | 版本 | Git提交SHA | 文件Blob SHA |
 |---|---|---|---|---|
-| A. 全平台完整真实运行能力总清单 | `tasks/results/MAB/STC06_全平台完整真实运行能力总清单_20261212_V1.0.md` | V1.0 | `065dc7f5324f64007f8ed2629bab1f7dbc79fbc0` | `e6c72c25af8837e99ab3f696f70fa6af4c5d6919` |
-| B. 第一阶段补充盘点与原报告差异说明 | `tasks/results/MAB/STC06_第一阶段补充盘点与原报告差异说明_20261212_V1.0.md` | V1.0 | `ef0ba3a6314fff3a9482ce6568d8384bef7f2833` | `d8f0a33f843927fc575fba6fac0d6fdd69de66c1` |
-| C. 完整真实运行能力覆盖与证据审查报告 | `tasks/results/MAB/STC06_完整真实运行能力覆盖与证据审查报告_20261212_V1.0.md` | V1.0 | `7e7e847fa2351362ffa11ce738b0fe8625a23623` | `f7ab95927dffd73893c93a8af79b69b20f52d84c` |
+| A. 全平台完整真实运行能力总清单 | `tasks/results/MAB/STC06_全平台完整真实运行能力总清单_20261212_V1.0.md` | V1.0 | `cf50fb3a66b7ab4ec9cb86a5689a54ccd99cc4ec` | `2671a377ca387c44467dc2a7cecbb872052b079f` |
+| B. 第一阶段补充盘点与原报告差异说明 | `tasks/results/MAB/STC06_第一阶段补充盘点与原报告差异说明_20261212_V1.0.md` | V1.0 | `f614e304228936647369b974b5c507f3c0407b63` | `04179e6893bc30d03176fa16deb846f8496a9996` |
+| C. 完整真实运行能力覆盖与证据审查报告 | `tasks/results/MAB/STC06_完整真实运行能力覆盖与证据审查报告_20261212_V1.0.md` | V1.0 | `e56a6e1d82fa0444627c0f1a71696580e35fb69f` | `778590723e4bff244deba7fe5172b268ccda06ab` |
 
 ### 18.8.3 能力记录统计与范围
 
@@ -1038,4 +1038,7 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - 第二步B3施工图充分性审查：**NOT_STARTED**，等待Owner另行授权。
 - 本轮不审查/修改B3，不形成本地施工指令，不修改代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产配置或部署。
 - 墨痕不是重新开发M5；后续处理必须保留M5既有生产能力，按原STC责任补缺，不得建立替代任务引擎。
+
+- B3 V1.24文件正文版本保持不变；其现有文档头部仍保留PLAN V1.82交叉引用。本轮不修改B3（明确排除范围），该元数据交叉引用差异保留待第二步获授权后核对。
+- 本版V1.85同时完成三份结果文件的核查基线字段澄清和最终Blob/提交SHA回读登记；应用代码与生产环境未改变。
 
