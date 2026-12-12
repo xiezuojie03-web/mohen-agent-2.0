@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.89
+版本：V1.90
 
 本版更新（V1.89 / 2026-12-12，Studio第11项结构化委托审计回写）：唯一矩阵更新为V0.4，完成STD-B01（Studio能力顺序第11项）FE/BE/DATA/E2E逐项审计；总判断部分实现，FE/BE/DATA均部分实现，E2E无法验证。确认现有M5项目、研究任务与不可变research_brief资产链存在，但委托入口仍为单一文本，topic固定generic，audience为空且purpose固定，尚未覆盖结构化题材/意图/受众/范围/成果字段。处置建议KEEP既有M5项目/任务/资产真源，ADAPT委托输入与brief schema，不重建研究引擎。矩阵提交`2c304822161b32d61b23e349f78ba656ca047dbf`，回读Blob `e5874b56238c399e7c0b65c2b6b01b16ddc647a9`。能力基准及矩阵原始编号实际采用STD-B01等分阶段ID；本计划所称第11项按原始ID记载，不另造STD-011编号。下一项为STD-B02。
 
