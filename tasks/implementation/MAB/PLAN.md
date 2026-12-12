@@ -1,6 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V1.83
+版本：V1.84
+
+本版更新（V1.84 / 2026-12-12，STC-06第一阶段完整真实运行能力补充盘点）：保留2026-12-11原40项Mapping盘点完成记录，新增129项独立能力记录及R4/代码/API/生产Schema/运行证据反向核查；新增《全平台完整真实运行能力总清单》V1.0、《第一阶段补充盘点与原报告差异说明》V1.0、《完整真实运行能力覆盖与证据审查报告》V1.0。新清单状态为0 PASS、85 PARTIAL、14 FAIL、10 HOLD、20 NOT_VERIFIED；残余无法验证区域明确列出，不宣称已证明绝无遗漏。第二步B3施工图充分性审查仍为NOT_STARTED。本版不修改B3、应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产配置或部署。
 
 本版更新（V1.83 / 2026-12-11，STC-06第一阶段未施工能力总盘点完成）：新增§18.7及唯一盘点结果报告引用，确认六个工作面、全局MoHen、M5真实生产链、C-01—C-06跨面连接及40项Mapping均已纳入状态盘点；第二步B3施工图充分性检查保持NOT_STARTED，须待Owner另行指令。本版仅登记盘点结果，不修改B3施工图、应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产配置或部署。
 
@@ -975,3 +977,65 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 盘点范围已覆盖六个工作面（HOME、EXP、Studio、Admin、Personal Space、WATCH）、全局MoHen Host与六个Adapter、M5真实生产链、C-01—C-06跨工作面连接、40项核心Mapping，以及生产数据/权限/Migration/备份还原/CI/部署/真实浏览器/Owner签收状态。40项Mapping当前统计为：0 PASS、30 PARTIAL、6 FAIL、3 HOLD、1 NOT_VERIFIED；详细逐项状态、证据摘要、未闭合能力和原责任归属以唯一结果报告为准。
 
 **第二步：NOT_STARTED。** 本次只完成第一阶段盘点，不开展B3施工图充分性检查，不补施工依据，不形成最终施工清单，不向本地执行方派发施工任务。后续必须由Owner另行明确授权后方可启动。
+
+
+## 18.8 STC-06第一阶段补充｜全平台完整真实运行能力穷尽式盘点（2026-12-12）
+
+**状态：SUPPLEMENT_COMPLETED_WITH_EXPLICIT_NOT_VERIFIED_AREAS。** 本节继承§18.7和原第一阶段报告，不删除原40项Mapping及其历史状态。原40项Mapping盘点仍记为COMPLETED；本轮把真实运行能力从Mapping层细化为独立能力记录，并明确尚未取得证据的区域。
+
+### 18.8.1 唯一依据与版本
+
+- 本轮盘点读取前main HEAD：`45a433cb6a6c6e2a5033204b4f0d9067a82d9f18`；补充成果提交后、PLAN更新前main HEAD：`7e7e847fa2351362ffa11ce738b0fe8625a23623`。
+- 唯一PLAN本版：V1.84（本次唯一更新，不创建第二份PLAN）。
+- 唯一B3：V1.24，Blob `286addbaa7cbab50bd9c717d86c9fe9619f8be4a`；本轮未修改。
+- R4：PDW-06 V0.1，Blob `0102249b419409ee6696347db81ce9527b0e9435`。
+- 原第一阶段报告V1.0保留，Blob `4c337621d41d2e3d5f970c7f5f8f7c8832f52ab6`。
+
+### 18.8.2 本轮唯一成果及Git提交
+
+| 成果 | 唯一路径 | 版本 | Git提交SHA | 文件Blob SHA |
+|---|---|---|---|---|
+| A. 全平台完整真实运行能力总清单 | `tasks/results/MAB/STC06_全平台完整真实运行能力总清单_20261212_V1.0.md` | V1.0 | `065dc7f5324f64007f8ed2629bab1f7dbc79fbc0` | `e6c72c25af8837e99ab3f696f70fa6af4c5d6919` |
+| B. 第一阶段补充盘点与原报告差异说明 | `tasks/results/MAB/STC06_第一阶段补充盘点与原报告差异说明_20261212_V1.0.md` | V1.0 | `ef0ba3a6314fff3a9482ce6568d8384bef7f2833` | `d8f0a33f843927fc575fba6fac0d6fdd69de66c1` |
+| C. 完整真实运行能力覆盖与证据审查报告 | `tasks/results/MAB/STC06_完整真实运行能力覆盖与证据审查报告_20261212_V1.0.md` | V1.0 | `7e7e847fa2351362ffa11ce738b0fe8625a23623` | `f7ab95927dffd73893c93a8af79b69b20f52d84c` |
+
+### 18.8.3 能力记录统计与范围
+
+- 新增独立能力记录129项；其独立ID不与原40项Mapping混用。记录包含对原有Mapping子能力的细化，以及原报告未独立建档的能力/依赖，不应将129项全部理解为原系统完全没有任何实现。
+- 状态分布：0 PASS、85 PARTIAL、14 FAIL、10 HOLD、20 NOT_VERIFIED。
+- R4 HTML解析得到215个唯一静态ID、约400个交互节点；全部唯一ID已收入A清单索引，并逐域映射到能力记录。
+- 当前main统计148个API route.ts；生产数据库177张表（含平台系统表）、135张业务表；main迁移文件126个，生产ledger 50条。
+- 生产关键对象和运行状态、RLS/Policy/GRANT、部署commit、匿名只读HTTP证据及其限制见A/C报告。
+
+### 18.8.4 关键补充发现
+
+1. 当前main HEAD为`45a433cb6a6c6e2a5033204b4f0d9067a82d9f18`；唯一PLAN V1.83；唯一B3 V1.24。
+2. 当前Vercel Production仍READY，但运行commit为`7c301d1496083bfec0f6b0be48b0950047ce1bb1`，落后当前main；生产页面HTTP结果不能冒充当前main已部署。
+3. 生产HOME页面HTTP 200但真实Feed为空；`GET /api/works/published`返回空数组，而数据库有6个Published Pointer，逐项资格拒绝原因尚未取得。
+4. Host Live未连接M5任务Runtime；六Adapter注册只证明声明存在。
+5. EXP Trail/Branch持久化缺少物理字段/API；WATCH进度API写入字段与物理Schema不匹配；WATCH收藏/札记/继续体验未接Personal服务。
+6. Personal G1-G3 Schema/API存在；Grant相关业务数据为空，approve保持503 HOLD；Interest/Resume/Journey服务未实现。
+7. 生产11张业务表RLS关闭；public.explore_sessions/watch_sessions RLS开启但0 Policy并存在表级CRUD GRANT。生产权限保持HOLD。
+8. 生产ProductionRun有68条RUNNING记录，started_at最新为2026-11-13；不得视为当前活跃运行。GateAudit中711条legacy_untrusted不得作为当前有效资格。
+9. Supabase生产Migration ledger 50条，最新20261209140000；Personal三份和Admin两份历史已应用迁移未登记，禁止盲目重放或伪造登记。
+
+### 18.8.5 尚未证明无遗漏的区域
+
+- R4所有动态DOM/模态/键盘/焦点/读屏分支尚未逐项真实浏览器验证。
+- 148条API尚未逐条完成Owner/匿名/跨Owner/过期Grant/错误输入HTTP矩阵。
+- 135张业务表尚未逐表完成索引、约束、触发器、函数EXECUTE、Schema USAGE和GRANT全量对账。
+- 126个Migration文件与50条ledger尚未完成全量逐文件三方对账；五份已应用未登记迁移已明确列出。
+- Storage对象字节、完整备份还原、所有环境变量/Provider凭证健康、后台调度/队列、日志保留和告警触发仍未验证。
+- 无专用Owner测试账户和Owner A/B双主体授权，本轮未执行登录态完整跨面旅程、跨Owner负向测试或生产写入。
+
+这些缺口已列入A清单§6和C报告§10。它们不阻止已可核实能力的盘点，但阻止宣称已证明绝对穷尽或完整真实运行。
+
+### 18.8.6 状态和边界
+
+- 原第一阶段40项Mapping盘点：保留为已完成历史成果。
+- 本次补充盘点：已完成当前可核实范围；明确保留HOLD/NOT_VERIFIED和未完成反向核查区域。
+- 完整真实运行能力总清单最终版本：V1.0，见上表A。
+- 第二步B3施工图充分性审查：**NOT_STARTED**，等待Owner另行授权。
+- 本轮不审查/修改B3，不形成本地施工指令，不修改代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产配置或部署。
+- 墨痕不是重新开发M5；后续处理必须保留M5既有生产能力，按原STC责任补缺，不得建立替代任务引擎。
+
