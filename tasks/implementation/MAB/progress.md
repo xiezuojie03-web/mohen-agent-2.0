@@ -4172,3 +4172,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.89，Blob SHA `27f1cf91d6a75d2f8375626d765c11e1058d9a6e`；提交 `164909965530b812a28629d55b7193705a717a34`。
 - **统计与下一批：** 独立复核累计268/308，剩余40项。下一批优先STD-I01—I10原件/材料/媒资/权利/证据链。
 - **边界：** 只读核对代码/迁移/生产只读台账；未触发LLM/Provider调用，未生成方案/节拍/面板，未选素材、改稿、保存/恢复/提交作品或修改资产；未修改生产数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
+
+
+## 2026-12-13｜308项工程审计独立复核：STD-I01—I10 Studio认识/关系/时空/证据回查批次（PLAN V2.90）
+
+- **范围：** 完成STD-I01当前认识总览、STD-I02历史事实与解释区分、STD-I03关系与变化梳理、STD-I04时空演变分析、STD-I05多种解释比较、STD-I06五母题认知线索、STD-I07当下生活联系、STD-I08未决问题与不确定性、STD-I09认识方向选择、STD-I10认识成果与证据回查，共10项。
+- **结论：** I01—I03、I05—I10确认部分实现；I04由初轮未实现修正为部分实现，因为historical-space-evidence Repository/API及spatial-evidence-view状态投影存在，但Studio时空分析/结果保存链未接。Studio认识页明确Claim读取NOT_CONNECTED；epistemic_class/ClaimRevision/Evidence/Relation底层模型存在但缺完整分类/关系/解释/当下联系/未决问题投影；A/B导演方向不等于历史解释比较；H1 motif字段不等于五母题证据账本；Checkpoint/HOLD不等于结构化OpenQuestion生命周期；Evidence Bridge存在但Studio认识页未接完整Source/Original回查。生产material_evidence 178条仅11条具完整来源关联；Studio asset revisions 138条仅1条有dependency_refs。
+- **矩阵：** V4.75，Blob SHA `829d25d7e15ab28dc7efc5306142c75037a0aa0e`；提交 `f908c8c1af950166528641967796369ebe5516ad`。
+- **PLAN：** V2.90，Blob SHA `9acc2570843de123fbd6f158014e37b1022cefcc`；提交 `50b01ecab7ea31b7ae7589497cbdedf5f529cf1e`。
+- **统计与下一批：** 独立复核累计278/308，剩余30项。下一批覆盖STD-B01—B06、STD-001—010、STD-R15—R16及EXP/GL剩余项。
+- **边界：** 只读核对代码/迁移/生产只读台账；未创建Claim/Relation/Interpretation/OpenQuestion/Insight资产，未写入证据或研究笔记，未运行时空比较；未修改生产数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
