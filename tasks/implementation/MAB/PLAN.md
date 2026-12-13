@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.79
-本版更新（V2.79 / 2026-12-13，STD-R07—STD-R14研究证据链高风险独立复核回写）：新增8项独立复核，均确认部分实现；来源登记覆盖仅Commons/上海图书馆两类接入，文本/扫描页定位底层能力存在但缺完整阅读交互，生产证据关联仅11/178，Claim关系7条全部为supports，Studio资产浏览API未接Live，权利面板与结构化缺口生命周期不足。独立复核累计188/308，剩余120项，详见矩阵V4.64 §4.19。本轮只读，无生产写入、代码修改或部署。
+版本：V2.80
+本版更新（V2.80 / 2026-12-13，STD-R01—STD-R06研究检索/任务/Agent协作独立复核回写）：新增6项独立复核，均确认部分实现；跨Project共享L0-L4覆盖未完成，来源发现trace未持久化，研究计划DAG为零预算未授权草案，委托/执行Repository不负责Provider派发，研究任务状态缺failed/cancelled和节点级Agent状态。独立复核累计194/308，剩余114项，详见矩阵V4.65 §4.20。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.77 / 2026-12-13，WAT-009—WAT-012独立复核第三批回写）：新增4项独立复核，WAT-009/010/011确认部分实现，WAT-012确认未实现；再次确认WATCH进度API与生产Schema断层及Live未接线，作品依据仅有基础媒资/出处文本，EXP侧会话API不等于Watch已接通交接动作。独立复核累计175/308，剩余133项，详见矩阵V4.61 §4.16。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.76 / 2026-12-13，WAT-005—WAT-008独立复核第二批回写）：新增4项独立复核，WAT-005—WAT-008均确认部分实现；明确WATCH当前为图文/原件/旁白章节体验，完整音视频播放、观看进度持久化生产闭环尚未成立；章节导航及导演时码字段/校验代码存在，但真实E2E未验证。独立复核累计171/308，剩余137项，详见矩阵V4.60 §4.15。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.75 / 2026-12-13，WAT-001—WAT-004独立复核首批回写）：新增4项独立复核，WAT-001/003/004确认部分实现、WAT-002确认未实现；补充WAT-001观看进度API与生产Schema不匹配、Live前端未接线的证据边界。独立复核累计167/308，剩余141项；原始矩阵结论保留，详见矩阵V4.59 §4.14。下一批继续WAT-005—WAT-012及跨工作面高风险项。本轮只读，无生产写入、代码修改或部署。
@@ -1333,8 +1333,9 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 ### 18.10.8｜当前进度回执（2026-12-13）
 
-- **独立复核统计：** 初轮工程审计308/308已完成；独立复核188/308，剩余120项，按风险与生产证据矛盾定向推进，不机械全量重复。矩阵V4.64 §4.19新增STD-R07—STD-R14八项复核，8/8均确认部分实现；WAT-001—012、KNO-001—026及XWK-001—020此前已完成相应独立复核范围。
-- **本轮关键证据：** STD-R09生产material_evidence仅11/178条同时具备source_version_id/raw_item_id/reading_unit_id；STD-R11生产claim_evidence_links仅7条且全部supports；STD-R10标准研究执行路径调用Research Read时显式persistReadingNotes=false；STD-R12后端browse API存在但Studio抽屉明确未接入；STD-R13用途级权利拒绝存在但无统一用户可见权利面板；STD-R14 GapReport/Checkpoint/HOLD事件存在但无结构化缺口生命周期。
-- **生产风险基线：** 继续以生产差异台账V0.6 §16—§17为准：原件91条STORED_VERIFIED中83条未匹配当前Storage对象；WATCH sessions缺Owner/Revision列；Personal三份迁移版本登记0；11张重点表RLS均关闭；G5 55条过期记录中8条仍被共享校验函数判为有效；964条world dependency_edges均无claim revision绑定，Studio asset revisions仅1/138有dependency_refs；Studio work revision 5/5 formal_revision_id为空；D01—D05共13条resume grant全部已消费且过期；68条production_runs长期RUNNING超过24小时。所有事实均按具体能力ID和证据边界使用，不推断相邻能力整体失败。
-- **下一批优先级：** 先复核STD-R01—STD-R06中与研究前置、Agent资格、任务状态及恢复相关的证据；随后在GL/HOM/EXP及STD其余项目中，按真实生产依赖、权限/身份、持久化、跨面恢复和证据矛盾排序。每批完成后继续先核源码与生产证据，再更新唯一矩阵、提交main、回读核验，并同步本计划与进度账。
+- **独立复核统计：** 初轮工程审计308/308已完成；独立复核194/308，剩余114项，按风险与生产证据矛盾定向推进，不机械全量重复。矩阵V4.65 §4.20新增STD-R01—STD-R06六项复核，6/6均确认部分实现；STD-R01—R14共14项已完成独立复核。
+- **Studio研究链关键事实：** R01当前Owner项目合格知识检索存在，但跨Project共享L0-L4覆盖明确未完成；R02读取服务有Owner/Project、修订、权利与字节核验边界，但有数量上限和未验证项；R03多渠道发现函数生成逐渠道trace，但主流程未将trace写入任务回执，D00需求/获取账本生产者未证实；R04计划DAG固定零预算且execution_authorized=false；R05委托/执行Repository只提供治理、租约和回执，不派发Provider；R06任务状态仅created/running/hold/done，缺failed/cancelled和节点级Agent状态。
+- **此前高风险证据仍有效：** STD-R09生产material_evidence仅11/178条具备完整来源关联；STD-R11生产Claim证据关系7条全部为supports；STD-R12后端browse API存在但Studio抽屉未接入；STD-R13用途级权利拒绝存在但无统一用户可见权利面板；STD-R14 GapReport/Checkpoint/HOLD不等于结构化缺口生命周期。
+- **生产风险基线：** 继续以生产差异台账V0.6 §16—§17为准：原件91条STORED_VERIFIED中83条未匹配当前Storage对象；WATCH sessions缺Owner/Revision列；Personal三份迁移版本登记0；11张重点表RLS均关闭；G5 55条过期记录中8条仍被共享校验函数判为有效；964条world dependency_edges均无claim revision绑定，Studio asset revisions仅1/138有dependency_refs；Studio work revision 5/5 formal_revision_id为空；D01—D05共13条resume grant全部已消费且过期；68条production_runs长期RUNNING超过24小时。所有事实均按具体能力ID和证据边界使用。
+- **下一批优先级：** 转入GL/HOM/EXP与STD其余项目的风险导向复核，优先检查生产权限与身份、HOME/EXP对象持久化、真实运行会话、知识/证据来源映射、跨面返回锚点及已知生产差异直接关联项；每批按能力ID选取，不按域机械平均分配。
 - **阶段边界：** 本阶段仍仅进行只读工程审计和审计文档回写；不进入B3补图或整改施工，不修改应用代码、数据库、Schema、Migration、RLS/GRANT、Storage、Runtime、环境变量或部署。第二步达到准出条件后再进入后续工作。
