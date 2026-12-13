@@ -4072,3 +4072,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.79，Blob SHA `88e079536f6ddd19c2355f1002d1a032b5975e95`；提交 `b0ce092f0145c1b98ed245003816531c880e6241`。
 - **统计与下一批：** 独立复核累计188/308，剩余120项。下一批优先STD-R01—STD-R06中研究前置、Agent资格、任务状态与恢复链相关项，再按生产差异/权限/持久化矛盾推进GL/HOM/EXP及STD其余项目。
 - **边界：** 仅只读核查与审计文档回写；未创建原件/证据/笔记，未执行生产写入、Migration、RLS/GRANT、Storage、Runtime、环境变量、部署或本地施工；未转入B3补图/整改。
+
+
+## 2026-12-13｜308项工程审计独立复核：STD-R01—STD-R06研究检索/任务/Agent协作批次（PLAN V2.80）
+
+- **范围：** 完成STD-R01既有知识检索、STD-R02项目授权研究读取、STD-R03外部来源发现、STD-R04研究计划与任务拆解、STD-R05内外Agent协作、STD-R06研究任务状态管理，共6项独立复核。
+- **结论：** 6/6均确认初轮“部分实现”。R01检索强制G5 consumer/purpose/scope，但跨Project共享L0-L4覆盖明确为false；R02按Owner/ACTIVE Project读取资产和私有原件，L1/L2为UNASSESSED候选且读取限额50 units/24材料；R03多渠道发现返回trace，但主研究流程未将trace写入task checkpoint，D00 source_needs/acquisition_attempts账本生产者未证实；R04五节点研究计划DAG固定零预算、外发DENIED、execution_authorized=false；R05委托/执行Repository提供Owner治理/租约/回执但明确不派发Provider，H1/H2调用不等于多Agent协作；R06研究任务状态仅created/running/hold/done，缺failed/cancelled及节点级Agent状态，真实Provider全生命周期E2E未验证。
+- **矩阵：** V4.65，Blob SHA `2b0d89603eeca197105322162b347955501a63ad`；提交 `74815381a3baf9cdd12b6820cb3bc87925f1e487`。
+- **PLAN：** V2.80，Blob SHA `f60f84739caddf3b99db6b83b488fa162a7ab323`；提交 `b1142b1b8d7fa50aa53a2be1deaa5e8d90aee03e`。
+- **统计与下一批：** 独立复核累计194/308，剩余114项；STD-R01—R14共14项已完成独立复核。下一批转入GL/HOM/EXP与STD其余能力，优先生产权限/身份、HOME/EXP对象持久化、真实运行会话、知识/证据映射和跨面恢复矛盾。
+- **边界：** 仅只读核查与审计文档回写；未执行真实研究任务、Provider派发、付费模型调用或外部数据获取；未修改生产数据、Migration、RLS/GRANT、Storage、Runtime、环境变量、部署或本地工程；未进入B3补图/整改。
