@@ -3978,3 +3978,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **AUTHORITY_INDEX：** 当前指针同步至PLAN V2.71、B3 V1.26、矩阵V4.55、生产台账V0.5；Blob 0350209e561e5b707fac49f741fc02aae3b4b9e5（后续文字校准提交3696d74bb903c4901bc17297a3d254c2eb2a015b）。
 - **根目录CURRENT：** 当前快照同步至PLAN V2.71、B3 V1.26、矩阵149/308、生产台账V0.5；Blob acedcc5450c0b614964f92dae6098547553d8b40；提交af454fcd59dd964382e7cead654b566ae0615dc1。
 - **边界：** 未修改生产代码/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署；未执行任何生产写操作；未向本地执行方派发施工任务。下一步继续定向独立复核与生产只读证据审查，并在相关证据充分时启动B3反向审查。
+
+
+## 2026-12-13｜B3施工依据反向审查首批回写（KNO-011/KNO-021/KNO-025，PLAN V2.72）
+
+- **审查范围：** 以矩阵V4.55 §4.10及生产台账V0.5 §16为入口，审查唯一B3 V1.26（随后仅同步指针至V1.27）及KALC、DATA_CONTRACT、SECURITY_ACCESS_CONTRACT。审查记录回写矩阵V4.56 §4.11；本批不修改B3正文设计条款。
+- **KNO-011：** B3 §3.3 S-03、§4.3已有合法原件字节、精确source version/locator和rights原则；KALC定义source_version/locator、read_unit、evidence，DATA_CONTRACT定义material_evidence/source_versions。但B3缺少source_version→raw_item→reading_unit→material_evidence→claim/evidence的具体关系/字段、Storage bucket/key与字节SHA回读、locator/extent往返、对象未匹配状态和恢复/验收合同。分类：设计依据存在缺项，需要定点补充。
+- **KNO-021：** KALC §2及相关条款已有dependency_refs、修订不可变、依赖闭包、未知依赖BLOCKED；DATA_CONTRACT §2/§3已有dependency_snapshot和资格依赖校验；B3没有把这些语义转译为world/Studio/L5发布面的修订级映射、from/to revision、快照真源、撤权/变化触发、失败关闭和验收。补充必须复用现有world.dependency_edges、studio.asset_revisions.dependency_refs、control.invalidation_events，不另建第二依赖图。分类：设计依据存在缺项。
+- **KNO-025：** B3 §11.6.12（2026-12-10回填）写明“到期日只是记录”“日期不参与有效性判定”；与DATA_CONTRACT §3的有效区间/长期依据要求、SECURITY_ACCESS_CONTRACT §9的过期HOLD/拒绝和过期负测，以及本轮Owner明确要求“有效期校验、过期拒绝”直接冲突。裁决方向已由本轮Owner指令明确：有限valid_until参与当前有效性判断，过期拒绝；valid_until为空仅在合法长期依据和复审触发条件成立时有效。分类：设计依据存在冲突，裁决方向已明确，待定点修图。
+- **本批结论：** 3项中2项设计缺项、1项设计冲突。尚未开展B3正文补充和新增设计独立复核；这属于第五步，不把反向审查结论冒充已补图。
+- **矩阵：** V4.56，Blob 4fe951f3b86af6ff81d050b02a8b5261371a879a；首批B3审查提交b6c0673ee4ba4e1c53b180727016e723302f8820，精确引用修正提交bdd12df28c3225400aaf1eacd59b416600119518。
+- **PLAN：** V2.72，Blob 047aad30ea72be3124b3de72cf11170e46c0f3b4；当前B3 V1.27；本轮相关提交39eaa9c8e534b886ad85bcba4927b9ea5f41685e、11cf641dffa65575b7faab64c7128b735e955798、5a5d8ebf2edc313c5ba8203b0ac12e86d6187aba。
+- **B3：** V1.27，Blob e05a08ab6589a1b087a6822789a7950406377393；提交d839343a4e0acbb3c904267b9fb9097977bb4a53；仅同步PLAN指针，不改设计条款。
+- **AUTHORITY_INDEX：** 当前指针同步至PLAN V2.72、B3 V1.27、矩阵V4.56、台账V0.5；Blob 3dd2a5f945256b086b323b218a456c34cddba380；提交ac7e290c2736c3901899449750af75045c2a3335。
+- **根目录CURRENT：** 同步当前B3反向审查状态；Blob a4accaa3df0ea5c9494c5c82ee68285cbde1434a；提交f44cff41c5bf64eefaff609e68c3deef9ee09f62。
+- **下一步：** 继续生产只读审查和定向独立复核；按证据优先审查G5资格/发布消费者、WATCH Owner/Revision、D01—D05恢复终态等能力；已充分证据的B3条款按批次继续反向审查。第五步必要设计补充与独立复核尚未开始；所有生产写入和本地施工继续HOLD。
