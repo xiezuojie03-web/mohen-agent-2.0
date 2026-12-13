@@ -21,7 +21,7 @@
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
 | 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V2.74 | Blob SHA `ef44c6bbfec02c691fc4ee8da76e3fc6715002c7`；本文件§18.10为当前全景执行安排 |
-| 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.29（正文设计基线承接V1.24） | `0aed61cfa814ca6f42a3a250e364d45ff55564ee`；V1.25—V1.29仅同步PLAN指针；反向审查首批3项见矩阵§4.11，B3正文尚未补图 |
+| 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.29（正文设计基线承接V1.24） | `0aed61cfa814ca6f42a3a250e364d45ff55564ee`；V1.25—V1.29仅同步PLAN指针；KNO-010—KNO-026共17项反向审查见矩阵§4.11—§4.13，B3正文尚未补图 |
 | 308项工程审计矩阵 | V4.58 | `92b75e1435fd1374cd7f379a831cdcfb79893170`；初轮308/308，独立复核163/308，KNO-010—026 B3反向审查17项 |
 | 生产差异专项台账 | V0.6 | `28e5516c6f7217d45f7bbbdaead148871df1c30a`；只读证据，不替代矩阵 |
 | 全栈设计能力清单 | 正文V1.1 | `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；308项设计能力ID基准 |
