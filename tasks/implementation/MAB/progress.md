@@ -4182,3 +4182,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.90，Blob SHA `9acc2570843de123fbd6f158014e37b1022cefcc`；提交 `50b01ecab7ea31b7ae7589497cbdedf5f529cf1e`。
 - **统计与下一批：** 独立复核累计278/308，剩余30项。下一批覆盖STD-B01—B06、STD-001—010、STD-R15—R16及EXP/GL剩余项。
 - **边界：** 只读核对代码/迁移/生产只读台账；未创建Claim/Relation/Interpretation/OpenQuestion/Insight资产，未写入证据或研究笔记，未运行时空比较；未修改生产数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
+
+
+## 2026-12-13｜独立复核累计数纠偏（PLAN V2.91 / MATRIX V4.76）
+
+- **纠偏原因：** 复核唯一能力ID覆盖时发现，WAT-017已包含在§4.1的WAT-013—WAT-021独立复核范围内；XWK-015已包含在§4.9的独立复核范围内。§4.18再次针对这两项进行WATCH生产Schema/API专项交叉核验，属于补充复核记录，不是新增能力ID。此前V2.79—V2.90的累计统计因此多计2项。
+- **纠正结果：** 唯一能力ID独立复核累计由278/308纠正为276/308，剩余由30项纠正为32项。308项初轮审计范围与初轮结论不变；WAT-017、XWK-015的独立结论和专项证据不变；仅纠正累计计数，不删除审计记录。
+- **准确剩余32项：** GL-001—GL-004、GL-018；EXP-022—EXP-024、EXP-026—EXP-031；STD-001—STD-010；STD-B01—STD-B06；STD-R15—STD-R16。
+- **权威依据：** 矩阵V4.76，Blob SHA `f548a2d60fe25acc61c8baa4ac567a49a8de8625`；唯一施工计划PLAN V2.91，Blob SHA `56b59ec4af539edc2fc4f1a2ae672d86b6c254aa`。
+- **边界：** 本次仅修正统计口径及审计文档，不修改原始能力行结论、代码、数据库、生产数据、Schema/Migration/权限/Storage/Runtime/部署或本地工程。
