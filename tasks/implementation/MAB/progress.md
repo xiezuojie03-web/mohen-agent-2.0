@@ -4062,3 +4062,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.78，Blob SHA `09c7fdc425ca84fd0eb0b48951108338e647f98e`；提交 `a0cbdc988833632e3006a24a5ac98671fc7ed67f`。
 - **统计：** 独立复核累计178/308，剩余130项。此前WAT-001—012共12项完成，KNO领域26/26完成；本批增加3项跨面高风险复核。
 - **边界：** 仅代码及既有生产聚合证据只读核查；未登录真实账户执行跨面业务动作，未执行生产写入、角色/授权调整、Migration、RLS/GRANT、Storage、Runtime或部署变更。
+
+
+## 2026-12-13｜308项工程审计独立复核：STD-R07—STD-R14研究证据链高风险批次（PLAN V2.79）
+
+- **范围：** 完成STD-R07来源资料登记、STD-R08原件与读取定位、STD-R09证据追溯、STD-R10研究观察与笔记、STD-R11证据与反证对照、STD-R12研究资产分类查看、STD-R13研究资料与权利查看、STD-R14研究缺口识别，共8项独立复核。
+- **结论：** 8/8均确认初轮“部分实现”。两类来源提供方获取与Source/Version/Raw登记代码存在，但普通上传仍可UNBOUND；文本字节与扫描页号定位模型存在，缺完整研究阅读器/区域定位；证据桥支持精确Claim修订及三类关系，但生产178条material_evidence仅11条具备三项来源关联；主研究流程调用Research Read时显式persistReadingNotes=false，自动笔记只在单独POST路径持久化且为UNASSESSED候选；生产7条claim_evidence_links全部为supports；资产分类browse API存在但Studio抽屉未接入；用途级权利拒绝存在但无统一用户可见权利面板；GapReport/Checkpoint/HOLD存在但缺结构化缺口生命周期。
+- **矩阵：** V4.64，Blob SHA `a29f6ce63ad75eaa2e8e1a00c684af6cf5cfe153`；提交 `a14df14fa0d0305ceed8ad4aeb794b8e29b98711`。
+- **PLAN：** V2.79，Blob SHA `88e079536f6ddd19c2355f1002d1a032b5975e95`；提交 `b0ce092f0145c1b98ed245003816531c880e6241`。
+- **统计与下一批：** 独立复核累计188/308，剩余120项。下一批优先STD-R01—STD-R06中研究前置、Agent资格、任务状态与恢复链相关项，再按生产差异/权限/持久化矛盾推进GL/HOM/EXP及STD其余项目。
+- **边界：** 仅只读核查与审计文档回写；未创建原件/证据/笔记，未执行生产写入、Migration、RLS/GRANT、Storage、Runtime、环境变量、部署或本地施工；未转入B3补图/整改。
