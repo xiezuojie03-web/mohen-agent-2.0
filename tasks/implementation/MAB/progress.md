@@ -4032,3 +4032,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **矩阵：** V4.59，Blob SHA `6f272919f98462578d83eb4857868a74a71f4b13`；提交 `b2386a221bcd41941d8cb6d75f48d86898702a6d`。
 - **PLAN：** V2.75，Blob SHA `7e0013d2aca24b9f3213b7b1bc2272bbef31f4e0`；提交 `a92d92564b10681d8e63a6ccc8419e3dee189056`。
 - **边界：** 本批只读核查与审计文档回写；未修改应用代码、数据库、Schema、Migration、RLS/GRANT、Storage、Runtime、环境变量或部署；未执行生产写入或本地施工。
+
+
+## 2026-12-13｜308项工程审计独立复核：WAT-005—WAT-008第二批回写（PLAN V2.76）
+
+- **范围：** 完成WAT-005沉浸式作品阅读/播放、WAT-006播放控制、WAT-007章节与片段导航、WAT-008节目时码与历史时间区分，共4项独立复核。
+- **结论：** 4/4均确认初轮“部分实现”。WATCH当前真实能力为图文/原件扫描/章节旁白/自动翻页；完整音视频流、音轨及语音旁白播放尚未接入。播放/进度状态主要是前端本地状态，watch_sessions API未被Live页面调用，且生产表缺Owner/Revision字段。章节定位基于精确WorkRevision并在动作前重验资格。directorTimecodeMs明确为导演播放时码，与历史年代区分，Beat结构校验要求非负整数、严格递增和真实来源引用。
+- **矩阵：** V4.60，Blob SHA `b78782d738e75aac07a36c03600283fce4cdfb6d`；提交 `2ae6e3375618a9a3b90b30cb7f81ed87cf51a384`。
+- **PLAN：** V2.76，Blob SHA `8c7637654b46895834682ad50c95df2b58a0a150`；提交 `71695a58861eaffd16c325baed0ee652b43fa147`。
+- **统计与下一批：** 独立复核累计171/308，剩余137项；WAT-001—008已完成。下一批优先WAT-009—WAT-012及XWK-013/XWK-014/XWK-016。E2E仍无本批成功生产回执。
+- **边界：** 只读代码/既有生产证据审查及文档回写；未改应用代码、数据库、Schema、Migration、权限、Storage、Runtime、环境变量或部署；未执行生产写入和本地施工。
