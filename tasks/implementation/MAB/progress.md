@@ -4112,3 +4112,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.83，Blob SHA `6eb144c27be1e100b6e0edfac3a55f15855e526c`；提交 `f951d19a3f9e886405623ee1fde7aadda4d426af`。
 - **统计与下一批：** 独立复核累计212/308，剩余96项。下一批优先EXP-004—EXP-019中Live叙事、Surface/时空/地图、比较、原件证据、发现记录和面板布局状态。
 - **边界：** 只读核对代码与既有生产聚合证据；未创建/批准/撤销真实Grant，未修改角色、Owner、Principal、项目成员或治理授权；未执行Migration、RLS/GRANT、Storage、Runtime、环境变量、部署或本地工程；未进入B3补图/整改。
+
+
+## 2026-12-13｜308项工程审计独立复核：EXP-004—EXP-011 Live叙事/Surface/时空/地图/比较批次（PLAN V2.84）
+
+- **范围：** 完成EXP-004墨痕叙事引导、EXP-005视觉舞台呈现、EXP-006时空连续表达、EXP-007地图与空间线索、EXP-008历史地图与原图叙事、EXP-009时间线与年代表达、EXP-010人物/事件/地点关系探索、EXP-011对照与比较，共8项。
+- **结论：** 8/8均确认初轮“部分实现”。Live叙事Query API未接UI；ExploreSurface多类Surface以Demo对象为输入，通用Live只呈单一搜索Surface与空间证据面板；spatial API返回timeline/relations/visuals但Live不消费完整投影；空间面板只呈空间主张/证据/缺口且geometry恒不渲染；历史原图Surface仅占位，无合格图像/配准成果；时间投影存在但通用Live不呈时间轴；实体/事件/关系详情API均明确423 qualified_projection_required；spatial/compare API仅返回现有时间投影与覆盖计数，不是跨对象/跨地域比较服务。
+- **矩阵：** V4.69，Blob SHA `7fe7b98e78ab377179edf4fee8fbc36bb446256d`；提交 `a4abedd8870eb09dc4faadacf0c9edf97213a18e`。
+- **PLAN：** V2.84，Blob SHA `9f396204e958055f9da340096e32457bc31b8a72`；提交 `e39a665e0f78985d411a6b03954ebb473ca63a56`。
+- **统计与下一批：** 独立复核累计220/308，剩余88项。下一批继续EXP-012—EXP-019，重点典籍/原件证据、发现解释、按需证据面板、面板状态、双组件布局和用户偏好持久化。
+- **边界：** 只读核对代码/迁移/G5投影消费逻辑；未请求真实空间/比较API、未生成地图几何、未获取或写入原件；未修改生产数据/Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
