@@ -1,7 +1,9 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.19
-本版更新（V2.19 / 2026-12-13，ADMIN能力域ADM-021—ADM-024进度同步）：经核对当前main唯一审计矩阵V3.3，ADM-021角色与授权管理、ADM-022 Owner决策事项、ADM-023质控与治理规则、ADM-024质量问题追踪均已有逐项FE/BE/DATA/E2E审计记录。ADM-021/022/024总判断部分实现，ADM-023部分实现（FE/BE/DATA已实现）；四项E2E均无法验证。确认Membership/Grant/Invite/AccessRequest受控治理已存在但全局角色/Principal映射不完整；Owner队列投影存在但统一OwnerDecision及证据/理由/源对象回执未接通；质量规则/版本/机审范围具受控读取与变更链；Finding独立台账及人工处置/复核闭环未接通。保留现有身份授权、OwnerReview/ResearchTask/GateCandidate、QualityRule/CheckRun/QualityReport真源；按缺口ADAPT，不让Admin替代领域专业决定。矩阵V3.3，Blob `f054a26da368d7b83cd6c38f8f1dcee9d7eff24f`。本批仅同步审计计划进度，不修改应用代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署。累计134/308，待审计174；STD 64/64、WAT 21/21、PER 25/25完成；ADM已审24/32，剩余8；下一项ADM-025。
+版本：V2.20
+本版更新（V2.20 / 2026-12-13，ADMIN能力域ADM-025—ADM-028连续审计回写）：对ADM-025治理记录、ADM-026平台运行观察、ADM-027异常诊断与恢复、ADM-028治理动作确认完成FE/BE/DATA/E2E逐项审计。四项总判断均部分实现，E2E均无法验证。治理记录已聚合治理动作、Gate/失效/访问事件、质量报告和迁移账本，但缺原始事件详情深链与对象时间线；平台运行页有配置/数据库探针/production_runs计数/迁移账本，缺逐条异常记录和全面健康探针；异常诊断/恢复尚无授权恢复执行服务；治理动作有理由、目标、权限校验、幂等和审计，但缺统一影响预览与二次确认。保留各域治理/运行/任务/失效/权限操作真源，按工作面与确认/恢复服务缺口ADAPT，不把观察记录视为恢复、不把单击提交视为完整确认。唯一矩阵更新为V3.4，提交`cd0493e15cd45cae4089976b9123af24c14576c3`，Blob `90db5102989421d99866e4d1e80f353778d0b3a9`。本批仅修改审计矩阵与计划文档，不修改应用代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署。累计138/308，待审计170；STD 64/64、WAT 21/21、PER 25/25完成；ADM已审28/32，剩余4；下一项ADM-029。
+
+本版更新（V2.19 / 2026-12-13，ADMIN能力域ADM-021—ADM-024进度同步）：经核对当前main唯一审计矩阵V3.3，ADM-021角色与授权管理、ADM-022 Owner决策事项、ADM-023质控与治理规则、ADM-024质量问题追踪均已有逐项FE/BE/DATA/E2E审计记录。ADM-021/022/024总判断部分实现，ADM-023部分实现（FE/BE/DATA已实现）；四项E2E均无法验证。确认Membership/Grant/Invite/AccessRequest受控治理已存在但全局角色/Principal映射不完整；Owner队列投影存在但统一OwnerDecision及证据/理由/源对象回执未接通；质量规则/版本/机审范围具受控读取与变更链；Finding独立台账及人工处置/复核闭环未接通。保留现有身份授权、OwnerReview/ResearchTask/GateCandidate、QualityRule/CheckRun/QualityReport真源；按缺口ADAPT，不让Admin替代领域专业决定。矩阵V3.3，Blob `f054a26da368d7b83cd6c38f8f1dcee9d7eff24f`。本批仅同步审计计划进度，不修改应用代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署。累计138/308，待审计170；STD 64/64、WAT 21/21、PER 25/25完成；ADM已审24/32，剩余8；下一项ADM-025。
 
 本版更新（V2.18 / 2026-12-12，ADMIN能力域ADM-017—ADM-020连续审计回写）：对ADM-017失效与依赖影响查看、ADM-018用户与权限治理、ADM-019用户详情、ADM-020等级申请处理完成FE/BE/DATA/E2E逐项审计。ADM-017/ADM-018/ADM-019部分实现，ADM-020未实现；四项E2E均无法验证。M5有依赖/来源引用、UseEvent、invalidation事件及撤权申请，但无ImpactAssessment影响闭包；Account/Principal/Membership/Grant/Invite/AccessEvent分散存在，Admin缺Principal读取与单用户聚合详情；UserLevel仅读账户字段，没有等级申请/决定流程。保留各身份/权限/依赖/失效真源，按缺失读模型与流程ADAPT。唯一矩阵更新为V3.2，提交`602fdd4ed719b7c070421b41fe34e884b7fbd809`，Blob `9e8c0d071352fb5ce3dfcccd902055144f103884`。本批无代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署修改。完成累计130/308，待审计178；STD域64/64、WAT域21/21、PER域25/25完成；ADM域已审20/32，剩余12；下一项ADM-021。
 
@@ -1161,10 +1163,10 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 ### 18.9.4 进度统计与当前基线
 
-- 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 0（已审25/25）、ADM 8（已审24/32）、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
-- 当前矩阵基线：V3.3；已登记308/308项，已完成逐项证据审计134项（STD 64项、WAT 21项、PER 25项、ADM-001—ADM-024共24项），待审计174项。矩阵Blob：`f054a26da368d7b83cd6c38f8f1dcee9d7eff24f`。
+- 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 0（已审25/25）、ADM 4（已审28/32）、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
+- 当前矩阵基线：V3.4；已登记308/308项，已完成逐项证据审计134项（STD 64项、WAT 21项、PER 25项、ADM-001—ADM-024共24项），待审计174项。矩阵提交：`cd0493e15cd45cae4089976b9123af24c14576c3`；Blob：`90db5102989421d99866e4d1e80f353778d0b3a9`。
 - 已有阶段性工程发现只作为后续定向复核线索，尚未映射并写入矩阵的，不计入完成数。
-- 第一阶段当前状态：IN_PROGRESS；已审计134/308，待审计174。STD域已审64/64，剩余0项；其余10域待审计分布：GL 18、HOM 16、EXP 32、ADM 8、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20；WAT 21/21、PER 25/25已完成。STD域STD-001—STD-010、STD-B01—B06、STD-R01—R16、STD-I01—I10、STD-C01—C14、STD-D01—D08均已逐项完成；WAT域WAT-001—WAT-021已全部完成；PER域已审25/25完成；ADM域已审24/32，下一项ADM-025。当前矩阵中E2E“无法验证”134项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D08），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
+- 第一阶段当前状态：IN_PROGRESS；已审计134/308，待审计174。STD域已审64/64，剩余0项；其余10域待审计分布：GL 18、HOM 16、EXP 32、ADM 8、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20；WAT 21/21、PER 25/25已完成。STD域STD-001—STD-010、STD-B01—B06、STD-R01—R16、STD-I01—I10、STD-C01—C14、STD-D01—D08均已逐项完成；WAT域WAT-001—WAT-021已全部完成；PER域已审25/25完成；ADM域已审28/32，下一项ADM-029。当前矩阵中E2E“无法验证”138项（STD-001—STD-010、STD-B01—STD-B06、STD-R01—STD-R16、STD-I01—I10、STD-C01—STD-C14、STD-D01—D08），均不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
 - 每次进度汇报必须同时给出：已审计项/308、未审计项数量、按域分布、无法验证项数量、最新矩阵Git提交SHA、下一批明确能力ID范围。不得用百分比或“已检查若干文件”掩盖未完成项。
 
 ### 18.9.5 本次授权边界
