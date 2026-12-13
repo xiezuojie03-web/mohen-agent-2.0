@@ -4191,3 +4191,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **准确剩余32项：** GL-001—GL-004、GL-018；EXP-022—EXP-024、EXP-026—EXP-031；STD-001—STD-010；STD-B01—STD-B06；STD-R15—STD-R16。
 - **权威依据：** 矩阵V4.76，Blob SHA `f548a2d60fe25acc61c8baa4ac567a49a8de8625`；唯一施工计划PLAN V2.91，Blob SHA `56b59ec4af539edc2fc4f1a2ae672d86b6c254aa`。
 - **边界：** 本次仅修正统计口径及审计文档，不修改原始能力行结论、代码、数据库、生产数据、Schema/Migration/权限/Storage/Runtime/部署或本地工程。
+
+
+## 2026-12-13｜308项工程审计独立复核：STD-B01—STD-B06 Studio委托/材料/范围/确认批次（PLAN V2.92）
+
+- **范围：** 完成STD-B01结构化委托、STD-B02委托澄清、STD-B03来源与材料指定、STD-B04成本与范围约束、STD-B05委托保存与修订、STD-B06委托确认与启动，共6项。
+- **结论：** 6/6均确认初轮“部分实现”。B01当前单一自然语言问题输入，purpose固定research_and_creation、audience缺省；B02 appendResearchMessage API存在但Studio未调用，且多轮对话留痕不完整；B03来源候选选择、获取、私有原件上传与Source Registration检查分段存在，上传仅rights_declared/declared_unverified且受MOHEN_PRIVATE_ORIGINAL_UPLOAD_ENABLED开关；B04预算账本/Checkpoint/HOLD存在，默认16 credits，但用户时间/空间/成果/受众/预算约束未结构化；B05research_brief首版保存与通用AssetRevision CAS修订存在，Studio缺业务修订入口；B06提交委托会创建/复用research task并运行runResearch，但U0确认与研究启动合并，正式D00—D05生产仍需独立Creator动作。
+- **矩阵：** V4.77，Blob SHA `72898cdc49fa15fef32af521e00e17b433699d80`；提交 `b4485c9507ef37d2dbbc1095354e09ac0baf2712`。
+- **PLAN：** V2.92，Blob SHA `7dcabde4292ce73b39e0d0651b4b1cc2a074d157`；提交 `c9518bbc3d96fcd9edc5f6a697265f88fa79dcca`。
+- **统计与下一批：** 按唯一能力ID累计282/308，剩余26项；STD-B01—B06已完成。下一批优先STD-001—STD-010及STD-R15—R16。
+- **边界：** 只读核对代码/迁移/配置开关使用方式；未提交真实研究委托、未调用来源获取/上传原件、未追加澄清消息、未修改Brief/预算/Project/ResearchTask；未写入生产数据或修改Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程。
