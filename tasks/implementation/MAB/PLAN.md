@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.81
-本版更新（V2.81 / 2026-12-13，EXP-001/002/003/020/021/025/032 Live探索主链独立复核回写）：新增7项独立复核；确认Live仅接入只读搜索/空间证据，ExploreSession CRUD/Query/Return API未被Live工作台消费，路径/分支仅Demo内存模型，HOME/WATCH对象引用在入口被标为DEMO，EXP→Studio Live交接未实现。独立复核累计201/308，剩余107项，详见矩阵V4.66 §4.21。本轮只读，无生产写入、代码修改或部署。
+版本：V2.82
+本版更新（V2.82 / 2026-12-13，HOM-010—HOM-016 HOME入口/交接/空态独立复核回写）：新增7项独立复核，均确认部分实现；WATCH公开目录存在但HOME不消费，HOME Feed Action虽读取G5摘要但Live页面仍固定liveCards为空；HOME→EXP/WATCH映射仅Demo，Studio入口只统一检查登录而未统一检查创作者资格。独立复核累计208/308，剩余100项，详见矩阵V4.67 §4.22。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.77 / 2026-12-13，WAT-009—WAT-012独立复核第三批回写）：新增4项独立复核，WAT-009/010/011确认部分实现，WAT-012确认未实现；再次确认WATCH进度API与生产Schema断层及Live未接线，作品依据仅有基础媒资/出处文本，EXP侧会话API不等于Watch已接通交接动作。独立复核累计175/308，剩余133项，详见矩阵V4.61 §4.16。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.76 / 2026-12-13，WAT-005—WAT-008独立复核第二批回写）：新增4项独立复核，WAT-005—WAT-008均确认部分实现；明确WATCH当前为图文/原件/旁白章节体验，完整音视频播放、观看进度持久化生产闭环尚未成立；章节导航及导演时码字段/校验代码存在，但真实E2E未验证。独立复核累计171/308，剩余137项，详见矩阵V4.60 §4.15。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.75 / 2026-12-13，WAT-001—WAT-004独立复核首批回写）：新增4项独立复核，WAT-001/003/004确认部分实现、WAT-002确认未实现；补充WAT-001观看进度API与生产Schema不匹配、Live前端未接线的证据边界。独立复核累计167/308，剩余141项；原始矩阵结论保留，详见矩阵V4.59 §4.14。下一批继续WAT-005—WAT-012及跨工作面高风险项。本轮只读，无生产写入、代码修改或部署。
@@ -1333,9 +1333,10 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 ### 18.10.8｜当前进度回执（2026-12-13）
 
-- **独立复核统计：** 初轮工程审计308/308已完成；独立复核201/308，剩余107项，按风险与生产证据矛盾定向推进。矩阵V4.66 §4.21新增EXP-001/002/003/020/021/025/032七项复核；STD-R01—R14共14项、KNO-001—026、WAT-001—012及XWK-001—020均已完成对应复核范围。
-- **Studio研究链关键事实：** R01跨Project共享L0-L4覆盖明确未完成；R03逐渠道trace未写入任务回执；R04计划DAG为零预算未授权草案；R05委托/执行Repository不派发Provider；R06状态仅created/running/hold/done。R09生产material_evidence仅11/178条具备完整来源关联；R11生产Claim证据关系7条全部为supports；R12 browse API未接Studio Live；R13缺统一用户可见权利面板；R14缺结构化缺口生命周期。
-- **EXP Live主链关键事实：** Live仅接入GET搜索与空间证据；ExploreSession CRUD/Query/Return端点没有被Live ExploreWorkbench调用；HOME/WATCH objectRef在入口硬编码为DEMO；完整Trail/Branch仅存在Demo内存模型/sessionStorage；生产explore_sessions仅具基础intent/origin_snapshot/title/archived字段，既有1条会话的origin_snapshot未见work_id；EXP→Studio Live交接未实现。
+- **独立复核统计：** 初轮工程审计308/308已完成；独立复核208/308，剩余100项，按风险与生产证据矛盾定向推进。矩阵V4.67 §4.22新增HOM-010—HOM-016七项复核；EXP-001/002/003/020/021/025/032已完成本轮高风险复核。
+- **HOME Live主链关键事实：** G5 visual_stage摘要读取服务存在，但HomeDiscoveryStage即使Feed返回READY仍将liveCards固定为空；公开作品目录GET /api/works/published由WATCH消费，HOME未接；HOME→EXP和HOME→WATCH映射均为Demo，Live objectRef在EXP入口被标为DEMO；Studio入口统一检查登录但未统一检查creator资格。
+- **EXP Live主链关键事实：** Live仅接入GET搜索与空间证据；ExploreSession CRUD/Query/Return端点未被Live ExploreWorkbench消费；完整Trail/Branch仅Demo内存模型/sessionStorage；EXP→Studio Live交接未实现。
+- **Studio研究链关键事实：** R01跨Project共享L0-L4覆盖未完成；R03逐渠道trace未写入任务回执；R04计划DAG为零预算未授权草案；R05委托/执行Repository不派发Provider；R06状态仅created/running/hold/done。R09生产material_evidence仅11/178条具备完整来源关联；R11生产Claim证据关系7条全部为supports；R12 browse API未接Studio Live；R13缺统一用户可见权利面板；R14缺结构化缺口生命周期。
 - **生产风险基线：** 继续以生产差异台账V0.6 §16—§17为准：原件91条STORED_VERIFIED中83条未匹配当前Storage对象；WATCH sessions缺Owner/Revision列；Personal三份迁移版本登记0；11张重点表RLS均关闭；G5 55条过期记录中8条仍被共享校验函数判为有效；964条world dependency_edges均无claim revision绑定，Studio asset revisions仅1/138有dependency_refs；Studio work revision 5/5 formal_revision_id为空；D01—D05共13条resume grant全部已消费且过期；68条production_runs长期RUNNING超过24小时。所有事实按具体能力ID和证据边界使用。
-- **下一批优先级：** 继续复核HOM-010—016中HOME→EXP/WATCH/Studio入口及发布映射、GL-014—017身份/授权/返回锚点/全局反馈，以及EXP-004—019中Live Surface、证据面板、布局状态和失效降级；再覆盖STD其余研究/数据能力。每批按生产差异、权限/持久化/跨面恢复风险排序。
+- **下一批优先级：** 继续GL-014—GL-017身份/授权/返回锚点/全局反馈，以及EXP-004—EXP-019中Live叙事/Surface/地图时间/证据面板/布局和失效降级；再按生产差异覆盖STD其余研究与数据能力。
 - **阶段边界：** 本阶段仅只读工程审计和审计文档回写；不进入B3补图或整改施工，不修改应用代码、数据库、Schema、Migration、RLS/GRANT、Storage、Runtime、环境变量或部署。第二步达到准出条件后再进入后续工作。
