@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.70
-本版更新（V2.70 / 2026-12-13，全景计划校准与MAB连续任务链授权承接）：以main最新证据校准唯一计划，确认308项初轮审计308/308、总体判断283部分实现/20未实现/5实现异常，独立复核146/308（162项未独立复核，不构成机械补审要求），E2E 308项均无法验证；生产差异台账V0.4作为独立证据源；唯一B3施工图正文V1.24。明确M0—M8、阶段B/C和STC-00—STC-06既有关系不变；真实运行验证作为STC-06工程审计、整改验收与最终集成验收的证据要求，不增设阶段；本次Owner授权覆盖308项定向复核收口、生产只读证据审查、B3反向审查、必要施工依据定点补充及独立复核、定点整改准入清单，生产整改和本地施工仍须另行授权。详见§18.10。\n本版更新（V2.69 / 2026-12-13，跨工作面交接第三批XWK-007—XWK-009连续审计回写）：XWK-007确认PersonalSave/Collection/ActionNote后端存在，但Studio无保存到个人空间/继续接续入口，Personal Space LiveResume仍HOLD；XWK-008确认Demo Watch→EXP可传作品/章节/精确返回锚点，但Live Watch没有继续探索入口，缺work revision到EXP焦点映射；XWK-009确认Demo Watch支持收藏/札记/继续体验，PersonalSave/ActionNote后端存在，但Live Watch三按钮明确disabled，播放进度未接入Personal Space。三项E2E均无法验证。矩阵更新为V4.42，提交`e4c39117cf364f14f0ce015e7e69625036ef64a8`，Blob `92399ce1dd01f3a01f9c991273315da8bd7da7fa`。累计280/308，待28；XWK-001—XWK-009已审9/20，下一批XWK-010—XWK-012。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
+版本：V2.71
+本版更新（V2.71 / 2026-12-13，独立复核与生产只读证据批次回写）：308项初轮审计状态不变；新增KNO-011、KNO-021、KNO-025三项独立可信度复核，累计149/308，159项未独立复核且不要求机械全量复核；生产差异台账更新为V0.5，复核原件Storage、证据关联、WATCH Schema、Personal迁移、RLS、G5有效期、修订依赖、Studio发布、恢复授权与长期RUNNING状态。全部只读，未修复生产或修改工程代码。详见矩阵V4.55 §4.10、生产台账V0.5 §16。\n本版更新（V2.70 / 2026-12-13，全景计划校准与MAB连续任务链授权承接）：以main最新证据校准唯一计划，确认308项初轮审计308/308、总体判断283部分实现/20未实现/5实现异常，独立复核146/308（162项未独立复核，不构成机械补审要求），E2E 308项均无法验证；生产差异台账V0.5作为独立证据源；唯一B3施工图正文V1.24。明确M0—M8、阶段B/C和STC-00—STC-06既有关系不变；真实运行验证作为STC-06工程审计、整改验收与最终集成验收的证据要求，不增设阶段；本次Owner授权覆盖308项定向复核收口、生产只读证据审查、B3反向审查、必要施工依据定点补充及独立复核、定点整改准入清单，生产整改和本地施工仍须另行授权。详见§18.10。\n本版更新（V2.69 / 2026-12-13，跨工作面交接第三批XWK-007—XWK-009连续审计回写）：XWK-007确认PersonalSave/Collection/ActionNote后端存在，但Studio无保存到个人空间/继续接续入口，Personal Space LiveResume仍HOLD；XWK-008确认Demo Watch→EXP可传作品/章节/精确返回锚点，但Live Watch没有继续探索入口，缺work revision到EXP焦点映射；XWK-009确认Demo Watch支持收藏/札记/继续体验，PersonalSave/ActionNote后端存在，但Live Watch三按钮明确disabled，播放进度未接入Personal Space。三项E2E均无法验证。矩阵更新为V4.42，提交`e4c39117cf364f14f0ce015e7e69625036ef64a8`，Blob `92399ce1dd01f3a01f9c991273315da8bd7da7fa`。累计280/308，待28；XWK-001—XWK-009已审9/20，下一批XWK-010—XWK-012。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
 本版更新（V2.68 / 2026-12-13，跨工作面交接第二批XWK-004—XWK-006连续审计回写）：XWK-004未发现EXP→Studio入口、预填研究委托、handoff API或交接数据关系，严格判未实现；XWK-005确认Demo EXP→WATCH精确work/revision链接与WATCH目标端资格重验存在，但Live EXP没有对象→公开作品链接，实体/事件/关系详情API仍423；XWK-006确认Studio交付阶段有通用`/watch`目录入口，WATCH有G5过滤/精确修订消费，但没有当前Studio work/revision直达链接、from=studio上下文和返回委托/交付锚点。三项E2E均无法验证。矩阵更新为V4.41，提交`fb6626851bb6c4eb8da2f1707c6cdb7405f86e70`，Blob `24c6df42cc0a01489e14ee6cd36f445263408bf8`。累计277/308，待31；XWK-001—XWK-006已审6/20，下一批XWK-007—XWK-009。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
 本版更新（V2.67 / 2026-12-13，跨工作面交接首批XWK-001—XWK-003连续审计回写）：XWK-001确认HOME→EXP typed refs/来源/证据/问题/视角/返回锚点参数存在，但HOME Live无可交接卡片、EXP交入objectRef固定DEMO，缺Live handoff envelope/receipt；XWK-002确认WATCH精确修订/资格重验与return anchor已实现，但HOME subject→published pointer链接仅Demo，Live无入口；XWK-003未发现HOME→Studio入口、预填委托、handoff API或交接数据模型，严格判未实现。三项E2E均无法验证。矩阵更新为V4.40，提交`93ac3f605c0eaf09465bb09c8d9352426b1455db`，Blob `bd6036c93ffe3ec32b9542c843a39dc5856ceea9`。累计274/308，待34；XWK-001—XWK-003已审3/20，下一批XWK-004—XWK-006。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
 本版更新（V2.66 / 2026-12-13，研究资产第五批AST-013—AST-015连续审计回写）：AST-013确认consented_feedback后端要求显式同意/可撤回、Owner隔离、不可变撤回tombstone、历史脱敏和禁止复活均实现，但没有用户操作页面；AST-014确认稳定asset_id/revision、typed ref精确版本、跨项目授权、rights/freshness与use event后端/数据模型实现，但Notebook缺跨项目搜索/选择/授权/复用界面；AST-015确认studio资产与publication WorkRevision分离、作品撤回不级联删除知识资产、Gate revoke可按dependency_snapshot递归失效下游资格，但Admin invalidation API仍503 HOLD，缺跨对象影响清单/产品操作入口。三项E2E均无法验证。矩阵更新为V4.39，提交`7ebb84dbdbb5bbc2a6f9ba564b9259c086b90ab1`，Blob `4f49c9acdd0b502403cefb6c68d7734e5c1b6536`。累计271/308，待37；AST全域15/15已完成，下一批XWK-001—XWK-003。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
@@ -1216,10 +1216,10 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 - 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
 - 初轮审计：308/308全部完成；总体判断为部分实现283项、未实现20项、实现异常5项、已实现0项、总体无法验证0项。以上是初轮总体判断，不得将其解释为E2E通过。
-- 独立可信度复核：146/308；尚未独立复核162项。162项不是要求机械全部重审的欠账，按V2.70 §18.10.3所列风险、矛盾和证据优先级定向选择；所有复核必须保留原始审计结论并单列独立复核结论。
+- 独立可信度复核：149/308；尚未独立复核159项。162项不是要求机械全部重审的欠账，按V2.70 §18.10.3所列风险、矛盾和证据优先级定向选择；所有复核必须保留原始审计结论并单列独立复核结论。
 - E2E真实运行维度：308/308均为“无法验证”；当前没有任何一项获得足以判定整体端到端真实运行通过的证据。此状态不等于所有局部能力未运行。
-- 最新矩阵：V4.54；Blob SHA `c217c1d410182d29bbd953c84a95367a192beec8`。初轮总体判断分布、FE/BE/DATA/E2E维度分布及独立复核记录，以矩阵§4.8—§4.9为准。生产专项证据以台账V0.4为准。
-- 生产差异专项：`tasks/results/MAB/MAB_生产环境关键差异定向核查台账_20261213_V0.1.md` V0.4，Blob SHA `1a8c25de4a409746a0d1b6f5b78669249bd348f6`。本台账不替代308项矩阵。
+- 最新矩阵：V4.54；Blob SHA `e021154d4c53220a321c959228a9a71f9299d4c3`。初轮总体判断分布、FE/BE/DATA/E2E维度分布及独立复核记录，以矩阵§4.8—§4.9为准。生产专项证据以台账V0.4为准。
+- 生产差异专项：`tasks/results/MAB/MAB_生产环境关键差异定向核查台账_20261213_V0.1.md` V0.4，Blob SHA `f5f83e6452f4933f6032457ba21112abedffda97`。本台账不替代308项矩阵。
 - 当前工作状态：全量初轮审计完成；独立复核按风险定向收口中；生产只读证据审查待继续；B3反向审查未开始；必要设计补充未开始；定点整改准入清单未形成。各阶段状态以§18.10为当前有效安排。
 - 每次进度汇报仍须同时给出：初轮审计308/308、独立复核146/308及新增复核数量、生产证据审查状态、B3反向审查状态、E2E无法验证项数、最新矩阵SHA、下一批明确能力ID/主题。不得用百分比或文件浏览数量掩盖未完成项。
 
@@ -1238,11 +1238,11 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 | 项目 | 当前有效基线 | 说明 |
 |---|---|---|
 | 唯一施工计划 | 本文件 V2.70 | 唯一规定顺序、依赖、阶段门和准出 |
-| 唯一施工图册 | `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，内容V1.25（正文设计基线承接V1.24；V1.25仅同步PLAN指针） | 本轮只校准其PLAN指针；B3设计内容反向审查按本节后续任务开展 |
+| 唯一施工图册 | `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，内容V1.26（正文设计基线承接V1.24；V1.25—V1.26仅同步PLAN指针） | 本轮只校准其PLAN指针；B3设计内容反向审查按本节后续任务开展 |
 | 阶段B最终成果 | 原唯一阶段B总报告路径，内容V1.2，Owner已签署 | 已签署成果继承，不重新开启B0—B5 |
 | 最终体验基线 | PDW-06 R4，Blob `0102249b419409ee6696347db81ce9527b0e9435`；有效体验要求由MHKA-02及其授权下位合同承接 | R4是屏幕级体验基线，不替代架构/技术合同 |
 | 全栈设计能力基准 | `tasks/results/MAB/STC06_墨痕全平台设计能力完整清单_20261212_V1.0.md`，正文V1.1 | 308项设计能力ID基准 |
-| 工程审计事实矩阵 | `tasks/results/MAB/308项全平台能力工程实现逐项审计矩阵_20261212_V0.1.md`，矩阵V4.54 | 初轮逐项事实、原始结论与独立复核唯一记录载体 |
+| 工程审计事实矩阵 | `tasks/results/MAB/308项全平台能力工程实现逐项审计矩阵_20261212_V0.1.md`，矩阵V4.55 | 初轮逐项事实、原始结论与独立复核唯一记录载体 |
 | 生产差异证据 | `tasks/results/MAB/MAB_生产环境关键差异定向核查台账_20261213_V0.1.md`，V0.4 | 生产专项事实，不替代能力矩阵 |
 | 真实运行能力范围补充 | `tasks/results/MAB/STC06_全平台完整真实运行能力总清单_20261212_V1.0.md` V1.0及其证据审查报告V1.0 | 真实运行能力细项与未验证区域输入；不替代308项设计能力ID矩阵 |
 | 状态镜像/过程记录 | 根目录`CURRENT.md`、本目录`progress.md` | 只记录当前快照与过程回执；不得替代本PLAN |
@@ -1268,7 +1268,7 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 **第二步｜308项工程审计收口（当前进行）**
 
 - 初轮审计已完成308/308，初轮总体判断：部分实现283、未实现20、实现异常5、已实现0；总体状态分类不能与FE/BE/DATA局部状态混用。
-- 独立复核已完成146项；剩余162项不要求机械全量复核。按以下优先级继续：①明显快速可完成且证据闭合的项目；②初轮结论与实际代码/数据/运行证据明显不一致；③生产差异台账关联的能力；④FE/BE/DATA互相矛盾；⑤权限、安全、持久化、恢复、发布及跨工作面依赖；⑥证据不足且影响核心业务链的能力。
+- 独立复核已完成149项；剩余159项不要求机械全量复核。按以下优先级继续：①明显快速可完成且证据闭合的项目；②初轮结论与实际代码/数据/运行证据明显不一致；③生产差异台账关联的能力；④FE/BE/DATA互相矛盾；⑤权限、安全、持久化、恢复、发布及跨工作面依赖；⑥证据不足且影响核心业务链的能力。
 - 每项复核均保留能力ID、初轮结论、独立结论、证据来源、差异、是否修正及理由；不充分时保持UNVERIFIED。初轮原始记录不可覆盖。
 - 308项E2E当前全部为无法验证；任何真实E2E通过必须另有完整运行回执，不得根据代码/CI/数据记录推断。
 - 每批完成后立即回写唯一矩阵、更新必要统计、提交main并回读核验；只有落盘批次才计入新增复核数。
@@ -1310,7 +1310,7 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - WATCH：生产watch_sessions仅有work_id/playhead/updated_at三列，而当前API读写owner_user_id/revision_id；真实Owner/Revision隔离和播放进度持久化未验证。
 - Personal：生产已有Identity/Personal对象，但三份对应迁移未登记于生产migration ledger；完整Schema diff、对象来源授权和可重复还原未证明。
 - 安全：11张业务表RLS未启用（9张策略定义不生效、2张无策略）；不能据此直接宣称匿名已可访问，也不能宣称安全已解决；需核实实际角色、PostgREST暴露和SECURITY DEFINER调用链。
-- G5：共享资格有效性函数未比较valid_from/valid_until，已过期记录仍可通过当前资格函数；visual_stage/agent/evidence_on_demand当前无资格记录。
+- G5：共享资格有效性函数未将当前时间与valid_from/valid_until比较；55条已过期资格中，8条调用current_qualification_is_valid仍返回true、47条返回false。visual_stage/agent/evidence_on_demand当前无qualification_current资格记录；历史legacy_untrusted不等于独立资格。
 - Studio发布：生产studio.work_revisions 5条formal_revision_id均为空；Studio来源published pointer为0，不能以legacy publication记录替代Studio正式发布链。
 - 恢复与运行记录：D01—D05共13条恢复grant回执均已消费且过期；production_runs有68条长期RUNNING且无finished_at，需判明孤儿/历史记录/终态回写缺失。
 - 以上仅是当前台账V0.4所载已证实/部分证实事实；具体证据边界、未证实事项和下一步只读动作以台账为准。不得据此直接执行修复。
@@ -1320,3 +1320,12 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - 每批文档回写均记录文件版本、Blob SHA、Git提交SHA、回读核验和证据范围。
 - 最终交付必须分别列明：已完成且有GitHub证据、已审查但未通过、证据不足、依赖/授权HOLD、尚未开始；不得以审计覆盖率、文档数量或代码存在代替工程完成率。
 - 本轮终点是可信、可审阅、可执行的定点整改准入清单及当前是否具备进入本地定点整改施工的判断。清单交Owner审阅；未取得具体整改授权前，保持不施工。
+
+
+### 18.10.8｜当前进度回执（2026-12-13）
+
+- 独立复核新增批次：KNO-011、KNO-021、KNO-025，3/3确认初轮总体“实现异常”判断；未覆盖或删除原始审计结论。矩阵V4.55 §4.10记录完整证据与差异。
+- 独立复核累计149/308，剩余159项按风险、证据矛盾和生产差异定向选择，不机械全量复核。
+- 生产证据台账V0.5 §16已回写本轮只读复核：原件91条STORED_VERIFIED中83条未匹配当前Storage对象；178条材料证据中11条具备三项来源关联；WATCH sessions缺Owner/Revision列；Personal三份迁移版本登记0；11张重点表RLS均关闭；G5 55条过期记录中8条仍被共享校验函数判为有效；964条world dependency_edges均无claim revision绑定，Studio asset revisions仅1/138有dependency_refs；Studio work revision 5/5 formal_revision_id为空；D01—D05共13条resume grant全部已消费且过期；68条production_runs长期RUNNING超过24小时。
+- 上述生产事实不等于所有相关能力都整体失败；按具体能力ID、维度和证据边界分类。没有任何生产写入、修复、迁移、权限调整、Storage变更或部署。
+- 下一批独立复核优先继续处理与生产差异对应的尚未复核能力，以及权限/安全/持久化/恢复/发布/跨工作面依赖中的证据冲突项；生产只读审查继续按台账主题分批进行。B3反向审查尚未开始，待相关缺口证据达到可判断条件后按能力批次启动。
