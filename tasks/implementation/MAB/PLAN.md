@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.85
-本版更新（V2.85 / 2026-12-13，EXP-012—EXP-019原件证据/发现解释/面板状态与布局独立复核回写）：新增8项独立复核，均确认部分实现；公开Evidence-on-Demand API需独立G5配置但Live未调用，G5发现投影未接通通用Live，证据/叙事面板只有本地单层开合，双组件布局仅固定抽屉，舞台优先代码成立但缺多视口E2E，用户布局偏好未持久化。独立复核累计228/308，剩余80项，详见矩阵V4.70 §4.25。本轮只读，无生产写入、代码修改或部署。
+版本：V2.86
+本版更新（V2.86 / 2026-12-13，GL-005—GL-013全局搜索/通知/账户/认证独立复核回写）：新增9项复核；确认搜索失败可能被显示为空结果、通知分页UI未接续、通知来源覆盖有限、注册UI缺邀请码字段、退出旧Token撤销依赖候选迁移/环境开关，个人等级与申请未实现。独立复核累计237/308，剩余71项，详见矩阵V4.71 §4.26。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.77 / 2026-12-13，WAT-009—WAT-012独立复核第三批回写）：新增4项独立复核，WAT-009/010/011确认部分实现，WAT-012确认未实现；再次确认WATCH进度API与生产Schema断层及Live未接线，作品依据仅有基础媒资/出处文本，EXP侧会话API不等于Watch已接通交接动作。独立复核累计175/308，剩余133项，详见矩阵V4.61 §4.16。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.76 / 2026-12-13，WAT-005—WAT-008独立复核第二批回写）：新增4项独立复核，WAT-005—WAT-008均确认部分实现；明确WATCH当前为图文/原件/旁白章节体验，完整音视频播放、观看进度持久化生产闭环尚未成立；章节导航及导演时码字段/校验代码存在，但真实E2E未验证。独立复核累计171/308，剩余137项，详见矩阵V4.60 §4.15。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.75 / 2026-12-13，WAT-001—WAT-004独立复核首批回写）：新增4项独立复核，WAT-001/003/004确认部分实现、WAT-002确认未实现；补充WAT-001观看进度API与生产Schema不匹配、Live前端未接线的证据边界。独立复核累计167/308，剩余141项；原始矩阵结论保留，详见矩阵V4.59 §4.14。下一批继续WAT-005—WAT-012及跨工作面高风险项。本轮只读，无生产写入、代码修改或部署。
@@ -1333,11 +1333,11 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 ### 18.10.8｜当前进度回执（2026-12-13）
 
-- **独立复核统计：** 初轮工程审计308/308已完成；独立复核228/308，剩余80项，按风险与生产证据矛盾定向推进。矩阵V4.70 §4.25新增EXP-012—EXP-019八项原件证据/发现解释/面板布局复核；EXP-001—019、EXP-020/021/025/032关键Live探索链已覆盖。
-- **EXP证据/发现关键事实：** 公开Evidence-on-Demand API要求独立evidence_on_demand G5上下文，否则503，Live EXP未调用；私有原件/读取单元/证据桥存在于Studio研究链，但EXP未接；G5 story_seeds/present_connections/open_questions未接通通用Live；证据抽屉只呈空间摘要，无焦点对象完整来源链/原件细读；叙事/证据开合仅本地状态，旧CSS布局设置未被当前R4组件消费；舞台优先布局代码存在但缺多视口E2E；用户布局偏好无持久化模型。
-- **EXP Live内容表达关键事实：** Live叙事Query API未接UI；通用Live未消费多Surface/时间轴/比较投影；空间面板不生成未经验证几何；实体/事件/关系详情API均423；spatial/compare API不提供完整跨对象/跨地域比较服务。
-- **GL身份/授权/返回/反馈关键事实：** Auth动态读取public.users角色；Principal与PersonalDataGrant分离建模；缺Owner身份/用户等级统一模型。Personal Grant激活端点明确HOLD，生产project_memberships/governance_grants为0，相关迁移未登记。Live Host handoff/receipt仍NOT_CONNECTED。
-- **HOME Live主链关键事实：** G5 visual_stage摘要读取服务存在，但HomeDiscoveryStage即使Feed READY仍将liveCards固定为空；公开作品目录由WATCH消费，HOME未接；HOME→EXP/WATCH映射均为Demo；Studio入口统一检查登录但未统一检查creator资格。
-- **Studio研究链关键事实：** R01跨Project共享L0-L4覆盖未完成；R03逐渠道trace未写入任务回执；R04计划DAG为零预算未授权草案；R05委托/执行Repository不派发Provider；R06状态仅created/running/hold/done。R09生产material_evidence仅11/178条具备完整来源关联；R11生产Claim证据关系7条全部为supports；R12 browse API未接Studio Live；R13缺统一用户可见权利面板；R14缺结构化缺口生命周期。
-- **下一批优先级：** 完成GL其余001—013及STD其余研究/数据能力，按生产差异、身份权限、持久化/恢复、证据链与真实运行风险排序；不得为了平均覆盖而降低风险优先级。
+- **独立复核统计：** 初轮工程审计308/308已完成；独立复核237/308，剩余71项，按风险与生产证据矛盾定向推进。矩阵V4.71 §4.26新增GL-005—GL-013九项全局搜索/通知/账户/认证复核；GL-014—GL-017此前已完成。
+- **GL搜索/通知/账户关键事实：** GL-006请求失败被前端清空结果并显示为空结果，degraded字段未消费；GL-007通知API分页存在但GlobalNav不消费cursor，生产事件来源主要为Studio execution_receipts；GL-008单条/全部已读FE/BE/DATA链存在但缺真实运行回执；GL-011注册API支持invite模式但UI不传邀请码/Owner Setup Token，生产配置未核实；GL-012旧Token撤销依赖候选迁移与MOHEN_REVOCABLE_SESSIONS_ENABLED，生产状态未验证；GL-013个人等级/申请无实现。
+- **EXP Live证据/叙事/布局关键事实：** Evidence-on-Demand API要求独立G5上下文但Live未调用；G5发现投影未接通通用Live；证据/叙事面板只有本地单层开合；双组件仅固定抽屉；舞台优先代码成立但缺多视口E2E；用户布局偏好未持久化。
+- **EXP Live叙事/时空关键事实：** Live叙事Query未接UI；通用Live未消费多Surface/时间轴/比较投影；空间面板不生成未经验证几何；实体/事件/关系详情API均423；compare API不提供完整跨对象/跨地域比较服务。
+- **HOME/Studio研究链关键事实：** HOME Feed Action虽读取G5摘要但Live页面仍固定liveCards为空，HOME→EXP/WATCH映射均Demo；Studio入口未统一creator资格。STD-R01跨Project共享覆盖未完成，R03 trace未写入任务回执，R04计划DAG零预算未授权，R05不派发Provider，R06状态模型不完整；R09生产证据关联仅11/178，R11生产Claim关系7条全部supports，R12 browse API未接Studio Live。
+- **生产风险基线：** 继续以生产差异台账V0.6 §16—§17为准：原件91条STORED_VERIFIED中83条未匹配当前Storage对象；WATCH sessions缺Owner/Revision列；Personal三份迁移版本登记0；11张重点表RLS均关闭；G5 55条过期记录中8条仍被共享校验函数判为有效；964条world dependency_edges均无claim revision绑定，Studio asset revisions仅1/138有dependency_refs；Studio work revision 5/5 formal_revision_id为空；D01—D05共13条resume grant全部已消费且过期；68条production_runs长期RUNNING超过24小时。所有事实按具体能力ID和证据边界使用。
+- **下一批优先级：** 覆盖HOM-001—HOM-009（HOME世界/主题/多尺度内容/个性化入口）及STD其余研究/数据能力；按生产差异、证据链、权限、持久化和真实运行风险排序。
 - **阶段边界：** 本阶段仅只读工程审计和审计文档回写；不进入B3补图或整改施工，不修改应用代码、数据库、Schema、Migration、RLS/GRANT、Storage、Runtime、环境变量或部署。第二步达到准出条件后再进入后续工作。
