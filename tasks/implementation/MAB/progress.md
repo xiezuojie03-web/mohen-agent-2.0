@@ -4132,3 +4132,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.85，Blob SHA `29e6cb193c9ef5e2adea939ee1340c763c1a89c3`；提交 `63463a48d5a4b22327eada5c7b21d7497eaa78dd`。
 - **统计与下一批：** 独立复核累计228/308，剩余80项。下一批覆盖GL其余001—013及STD其余研究/数据能力，按生产差异与真实运行风险排序。
 - **边界：** 只读核对代码/Schema/资格配置逻辑；未调用公开Evidence API、未访问私有原件、未创建发现/证据/会话记录、未写入生产数据；未修改Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
+
+
+## 2026-12-13｜308项工程审计独立复核：GL-005—GL-013全局搜索/通知/账户/认证批次（PLAN V2.86）
+
+- **范围：** 完成GL-005全局搜索入口、GL-006搜索反馈与恢复、GL-007全局通知入口、GL-008通知已读管理、GL-009通知异常恢复、GL-010账户入口与身份摘要、GL-011注册与登录入口、GL-012账户退出、GL-013个人等级与申请，共9项。
+- **结论：** GL-005/007/008/009/010/011/012确认部分实现，GL-013确认未实现。搜索API复用L5/G5合格知识与published pointer；GlobalNav runSearch未检查res.ok且catch清空结果后仍显示空结果，degraded字段被丢弃；通知API有cursor分页和Principal隔离，GlobalNav不消费next_cursor，生产通知来源主要为Studio execution_receipts；单条/全部已读链存在但缺真实DB/E2E回执；注册API支持open/invite/closed及Owner Setup Token，但Register UI只提交email/username/password，未传invite_code/owner_setup_token，生产环境模式未核实；退出时仅在MOHEN_REVOCABLE_SESSIONS_ENABLED=true才撤销旧Token，候选迁移未证实应用；未发现个人等级/等级申请数据/API/UI。
+- **矩阵：** V4.71，Blob SHA `9db81318b61497ba66b37abb3eb67d7f002769f8`；提交 `f8ab5c1a4218752ca790c1780f9fc32f218f4191`。
+- **PLAN：** V2.86，Blob SHA `a15b2c30108f91f5e6d48bfc32eaac4601af3ce7`；提交 `917da616ff6cc0d34fe8c411cdc11b980e2d8cb5`。
+- **统计与下一批：** 独立复核累计237/308，剩余71项；GL-005—GL-017共13项完成。下一批优先HOM-001—HOM-009及STD其余研究/数据能力。
+- **边界：** 只读核对代码/迁移；未执行注册、登录、退出、通知已读或授权操作；未修改账户、密码、角色、会话、通知或生产数据；未应用Session Revocation迁移，未修改RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程。
