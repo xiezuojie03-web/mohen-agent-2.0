@@ -4201,3 +4201,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.92，Blob SHA `7dcabde4292ce73b39e0d0651b4b1cc2a074d157`；提交 `c9518bbc3d96fcd9edc5f6a697265f88fa79dcca`。
 - **统计与下一批：** 按唯一能力ID累计282/308，剩余26项；STD-B01—B06已完成。下一批优先STD-001—STD-010及STD-R15—R16。
 - **边界：** 只读核对代码/迁移/配置开关使用方式；未提交真实研究委托、未调用来源获取/上传原件、未追加澄清消息、未修改Brief/预算/Project/ResearchTask；未写入生产数据或修改Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程。
+
+
+## 2026-12-13｜308项工程审计独立复核：STD-001—STD-010 Studio全局基础工作面批次（PLAN V2.93）
+
+- **范围：** 完成STD-001创作项目入口、STD-002项目上下文保持、STD-003五阶段旅程导航、STD-004单一中心视觉舞台、STD-005项目资料抽屉、STD-006唯一全局墨痕对话、STD-007研究进展与状态、STD-008项目暂停/继续/停止、STD-009研究与作品双输出、STD-010项目跨工作面交接，共10项。
+- **结论：** 10/10均确认初轮“部分实现”。项目API/Repository/Owner RLS、projectId上下文、五阶段导航/单一中心舞台、资料抽屉与资产API、research_tasks/checkpoint/events状态读取、研究资产/作品修订/生产Runner分离等基础代码存在；但生产登录态创建/刷新/恢复E2E未验证。Host Live明确NOT_CONNECTED，独立/api/mohen/ask不等于全局Host；任务状态仅created/running/hold/done，无独立paused/stopped；Studio Adapter的getAllowedActions为空、subscribeTaskState为空实现，Live跨面交接未接通。
+- **矩阵：** V4.78，Blob SHA `9d903540e88d6af9462065c9355547530fc4bd04`；提交 `5598f781508dbefc48a291b2d0e3235424bb7673`。
+- **PLAN：** V2.93，Blob SHA `8dc55256813420ee8815e07994d50919bbee6a72`；提交 `7f0a01c042663f98bdeccd7aa1925894c43caeaa`。
+- **统计与下一批：** 按唯一能力ID累计292/308，剩余16项；STD-001—STD-010已完成。下一批优先STD-R15—STD-R16，然后EXP-022—024/026—031与GL-001—004/018。
+- **边界：** 只读核对代码/迁移/测试定义；未创建Project/ResearchTask、未调用Mohen Ask、未暂停/续跑/停止生产任务、未执行生产Runner或跨面交接；未修改生产数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程。
