@@ -3962,3 +3962,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **阶段状态：** 第一步计划与权威指针校准已完成并回读核验；第二步初轮审计已完成、定向独立复核继续；第三步生产只读审查待继续；第四步B3反向审查未开始；第五步设计补充及准入清单未开始。
 - **约束：** 未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、环境变量或部署；未执行生产写入；未向本地执行方派发施工任务。
 - **回读核验：** PLAN、B3、AUTHORITY_INDEX、根目录CURRENT均在main重新读取确认版本、关键内容与Blob SHA。MAB目录CURRENT不存在，按事实记录，不创建平行文件。
+
+
+## 2026-12-13｜KNO三项独立复核与生产只读证据再核查（PLAN V2.71）
+
+- **独立复核批次：** KNO-011、KNO-021、KNO-025，共3项。三项初轮总体“实现异常”结论均获独立证据确认；不覆盖原始FE/BE/DATA/E2E记录。矩阵V4.55 §4.10，独立复核累计149/308，尚未独立复核159项；不要求机械全部复核。
+- **KNO-011：** 生产91条STORED_VERIFIED原件仅8条匹配当前Storage对象，83条未匹配；178条material_evidence仅11条同时具备source_version_id/raw_item_id/reading_unit_id。代码有真实字节读取与SHA-256/UTF-8 byte-range验证，但未取得83条对象字节，不推断永久丢失。
+- **KNO-021：** 生产world.dependency_edges 964条，964条from_claim_revision_id/to_claim_revision_id均未绑定；Studio asset_revisions 138条仅1条dependency_refs非空。代码有局部引用解析与依赖失效算法，但不足以证明统一修订级依赖图。
+- **KNO-025：** production qualification_current有55条valid_until已过期记录；调用control.current_qualification_is_valid后8条仍返回true、47条返回false。函数未与当前时间比较有效期，qualification_allows依赖该函数。visual_stage/agent/evidence_on_demand当前资格记录为0；历史legacy_untrusted不能代替独立G5资格。没有证据证明消费者已实际使用过期资格。
+- **生产台账：** 更新为V0.5 §16。除上述项目外，复核WATCH Schema三列、Personal三份迁移版本登记0、11张重点表RLS全部关闭（9张有不生效policy、2张无policy）、Studio 5/5 formal_revision_id为空、Studio来源published pointer为0、D01—D05共13条恢复grant全部已消费且过期、68条production_runs长期RUNNING超过24小时、修订级依赖关系964条未绑定。项目ref fwrhxddcpkibsnmddcfl，状态ACTIVE_HEALTHY；全程只读。
+- **矩阵提交：** 93a4951fb1caf556bc71e30c4dca43022dd71063；Blob e021154d4c53220a321c959228a9a71f9299d4c3。
+- **生产台账提交：** 41efeda8d2c1a62705233107b4a05f60dbaad2c7；Blob f5f83e6452f4933f6032457ba21112abedffda97。
+- **PLAN更新：** V2.71，§18.9.4、§18.10.1、§18.10.3、§18.10.6及新增§18.10.8同步最新复核/生产证据状态；Blob 8ee714bce4b20f3d92809afef253de06642e69bb；本轮计划提交序列含04d2111c85044875aaba114c9b5fa47a8e70fc2d、4ac5ac82b80b65d67447bab477695efdab9ea6ee、af32a5a4a1b086d129fa709c03a6c5f24315e755、a54308fb656230f28f90ed5d314d004458999af7。
+- **B3指针同步：** 内容版本V1.26，唯一PLAN指针V2.71；只同步文件头/状态标签，不改施工条款；Blob 850fe2c8f1c999c9e9779ceb6e80e89fd654fd33；提交17732b169a1c8614cb159f126296bc8958e78cff。
+- **AUTHORITY_INDEX：** 当前指针同步至PLAN V2.71、B3 V1.26、矩阵V4.55、生产台账V0.5；Blob 0350209e561e5b707fac49f741fc02aae3b4b9e5（后续文字校准提交3696d74bb903c4901bc17297a3d254c2eb2a015b）。
+- **根目录CURRENT：** 当前快照同步至PLAN V2.71、B3 V1.26、矩阵149/308、生产台账V0.5；Blob acedcc5450c0b614964f92dae6098547553d8b40；提交af454fcd59dd964382e7cead654b566ae0615dc1。
+- **边界：** 未修改生产代码/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署；未执行任何生产写操作；未向本地执行方派发施工任务。下一步继续定向独立复核与生产只读证据审查，并在相关证据充分时启动B3反向审查。
