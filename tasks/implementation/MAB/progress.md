@@ -4052,3 +4052,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.77，Blob SHA `763cf934bd61a5f3498e48d5ec3756245e053bf6`；提交 `85d4322b9f4028fd3885c686fb9d5a4b54955ec4`。
 - **统计与下一批：** 独立复核累计175/308，剩余133项；WAT-001—012共12项全部完成。下一批按风险优先处理XWK-013/XWK-014/XWK-016及其他工作面高风险/矛盾项。
 - **边界：** 只读核查及文档回写；未执行生产写入、Migration、权限/Storage/Runtime/部署变更或本地施工。
+
+
+## 2026-12-13｜308项工程审计独立复核：XWK-013/XWK-014/XWK-016跨工作面高风险批次（PLAN V2.78）
+
+- **范围：** 完成XWK-013来源/返回锚点、XWK-014跨面权限再判断、XWK-016单人多角色权限隔离，共3项独立复核。
+- **结论：** 3/3均确认部分实现。WATCH typed entry具备安全锚点校验，ExploreSession有Owner归属的创建/返回API，但Live Host/Watch handoff未接通；guardRoute、Personal可信Principal和WATCH逐次资格重验有局部代码依据，但生产project_memberships/governance_grants均为0，跨面授权样本不足；Auth每次Session解析重读当前数据库角色并失败关闭，但生产缺少具体项目成员/治理授权、撤权和审计链。
+- **矩阵：** V4.62，Blob SHA `19b87631d5f99e9a6aa3d04a3b3d7bc607574465`；提交 `959c1bdc7b50927b0e082c488a5b46a6d7b470cd`。
+- **PLAN：** V2.78，Blob SHA `09c7fdc425ca84fd0eb0b48951108338e647f98e`；提交 `a0cbdc988833632e3006a24a5ac98671fc7ed67f`。
+- **统计：** 独立复核累计178/308，剩余130项。此前WAT-001—012共12项完成，KNO领域26/26完成；本批增加3项跨面高风险复核。
+- **边界：** 仅代码及既有生产聚合证据只读核查；未登录真实账户执行跨面业务动作，未执行生产写入、角色/授权调整、Migration、RLS/GRANT、Storage、Runtime或部署变更。
