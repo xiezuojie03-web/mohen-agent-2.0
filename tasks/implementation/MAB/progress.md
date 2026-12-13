@@ -4021,3 +4021,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **AUTHORITY_INDEX：** Blob cda66067953dcddd6f8523c0e5059761e1860b09；提交d3f9b06f7dd8c2284471a05370b00a908ef80954。当前指针PLAN V2.74、B3 V1.29、矩阵V4.58、生产台账V0.6。
 - **根目录CURRENT：** Blob 1e3bbd53695f34d3860253b2dd5df96ab2aeebfd；提交f164830f2f7efd60101e85559291627b8321ee58。
 - **下一步：** 进入第五步，对已确认的KNO-011/KNO-012—KNO-019/KNO-021/KNO-025设计缺项与冲突开展定点补充；保留既有B3条款，优先插入原章节/映射表，不新增平行施工图册。补图后进行独立设计复核。所有生产写入、Migration、RLS/GRANT、Storage修改、部署及本地施工继续HOLD。
+
+
+## 2026-12-13｜308项工程审计独立复核：WAT-001—WAT-004首批回写（PLAN V2.75）
+
+- **范围：** 本批完成WAT-001作品世界浏览、WAT-002作品分类发现、WAT-003作品详情、WAT-004正式作品进入，共4项独立可信度复核。原始矩阵四维状态及初轮总判断保留，不覆盖。
+- **独立结论：** WAT-001部分实现（新增WATCH进度API与生产Schema不匹配、Live页面未接线的限制）；WAT-002未实现（Live固定themes为空、没有分类数据映射/筛选服务）；WAT-003部分实现（已有作品/章节/部分媒资元数据显示，来源引用仍主要为字符串，原件/Claim/Evidence完整回查未形成）；WAT-004部分实现（精确修订入口、published pointer与逐次G5/撤回复核代码链存在，但生产登录态真实消费及撤回阻断E2E未验证）。
+- **证据边界：** 核对WatchGallery、WatchWorld、GET /api/works/published、listWatchEligible、PUBLISHED_WORKS_SQL、STUDIO_REVISION_WATCHABLE_SQL、watch sessions API、Personal collections/action-notes API及WATCH隔离迁移。既有生产只读证据显示watch_sessions仅有work_id/playhead/updated_at三列；隔离迁移文件标注DESIGN TARGET NOT APPLIED。没有将API代码存在视为生产可用，也没有将Demo主题数据视为Live分类能力。
+- **统计：** 独立复核由163/308增加至167/308，剩余141项。WAT-001—004完成；下一批按PLAN §18.10.3优先WAT-005—WAT-012及XWK-013/XWK-014/XWK-016，再结合其他高风险/矛盾项定向选择。E2E仍未取得本批成功运行回执。
+- **矩阵：** V4.59，Blob SHA `6f272919f98462578d83eb4857868a74a71f4b13`；提交 `b2386a221bcd41941d8cb6d75f48d86898702a6d`。
+- **PLAN：** V2.75，Blob SHA `7e0013d2aca24b9f3213b7b1bc2272bbef31f4e0`；提交 `a92d92564b10681d8e63a6ccc8419e3dee189056`。
+- **边界：** 本批只读核查与审计文档回写；未修改应用代码、数据库、Schema、Migration、RLS/GRANT、Storage、Runtime、环境变量或部署；未执行生产写入或本地施工。
