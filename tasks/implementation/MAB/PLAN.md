@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.84
-本版更新（V2.84 / 2026-12-13，EXP-004—EXP-011 Live叙事/Surface/时空/地图/比较独立复核回写）：新增8项独立复核，均确认部分实现；Live叙事Query未接UI，通用Live未消费多Surface/时间轴/比较投影，空间面板不生成几何，实体/事件/关系详情API均423，现有compare API只返回时间投影。独立复核累计220/308，剩余88项，详见矩阵V4.69 §4.24。本轮只读，无生产写入、代码修改或部署。
+版本：V2.85
+本版更新（V2.85 / 2026-12-13，EXP-012—EXP-019原件证据/发现解释/面板状态与布局独立复核回写）：新增8项独立复核，均确认部分实现；公开Evidence-on-Demand API需独立G5配置但Live未调用，G5发现投影未接通通用Live，证据/叙事面板只有本地单层开合，双组件布局仅固定抽屉，舞台优先代码成立但缺多视口E2E，用户布局偏好未持久化。独立复核累计228/308，剩余80项，详见矩阵V4.70 §4.25。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.77 / 2026-12-13，WAT-009—WAT-012独立复核第三批回写）：新增4项独立复核，WAT-009/010/011确认部分实现，WAT-012确认未实现；再次确认WATCH进度API与生产Schema断层及Live未接线，作品依据仅有基础媒资/出处文本，EXP侧会话API不等于Watch已接通交接动作。独立复核累计175/308，剩余133项，详见矩阵V4.61 §4.16。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.76 / 2026-12-13，WAT-005—WAT-008独立复核第二批回写）：新增4项独立复核，WAT-005—WAT-008均确认部分实现；明确WATCH当前为图文/原件/旁白章节体验，完整音视频播放、观看进度持久化生产闭环尚未成立；章节导航及导演时码字段/校验代码存在，但真实E2E未验证。独立复核累计171/308，剩余137项，详见矩阵V4.60 §4.15。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.75 / 2026-12-13，WAT-001—WAT-004独立复核首批回写）：新增4项独立复核，WAT-001/003/004确认部分实现、WAT-002确认未实现；补充WAT-001观看进度API与生产Schema不匹配、Live前端未接线的证据边界。独立复核累计167/308，剩余141项；原始矩阵结论保留，详见矩阵V4.59 §4.14。下一批继续WAT-005—WAT-012及跨工作面高风险项。本轮只读，无生产写入、代码修改或部署。
@@ -1333,11 +1333,11 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 ### 18.10.8｜当前进度回执（2026-12-13）
 
-- **独立复核统计：** 初轮工程审计308/308已完成；独立复核220/308，剩余88项，按风险与生产证据矛盾定向推进。矩阵V4.69 §4.24新增EXP-004—EXP-011八项Live叙事/Surface/时空/地图/比较复核。
-- **EXP Live内容表达关键事实：** Live叙事Query API未接UI；ExploreSurface多类Surface为Demo输入，通用Live仅单一搜索Surface与空间证据面板；spatial API返回timeline/relations/visuals但Live不消费完整投影；空间面板只呈主张/证据/缺口、不生成几何；实体/事件/关系详情API均423；时间投影存在但通用Live不呈时间轴；compare API仅返回现有时间投影，不具备跨对象/跨地域比较服务。
-- **GL身份/授权/返回/反馈关键事实：** Auth动态读取public.users角色；Principal与PersonalDataGrant分离建模；缺Owner身份/用户等级统一模型。Personal可显示申请/成员/Grant，但Grant激活端点明确HOLD，生产project_memberships/governance_grants为0，相关迁移未登记。Adapter返回锚点和安全URL存在，Live Host handoff/receipt仍NOT_CONNECTED。
+- **独立复核统计：** 初轮工程审计308/308已完成；独立复核228/308，剩余80项，按风险与生产证据矛盾定向推进。矩阵V4.70 §4.25新增EXP-012—EXP-019八项原件证据/发现解释/面板布局复核；EXP-001—019、EXP-020/021/025/032关键Live探索链已覆盖。
+- **EXP证据/发现关键事实：** 公开Evidence-on-Demand API要求独立evidence_on_demand G5上下文，否则503，Live EXP未调用；私有原件/读取单元/证据桥存在于Studio研究链，但EXP未接；G5 story_seeds/present_connections/open_questions未接通通用Live；证据抽屉只呈空间摘要，无焦点对象完整来源链/原件细读；叙事/证据开合仅本地状态，旧CSS布局设置未被当前R4组件消费；舞台优先布局代码存在但缺多视口E2E；用户布局偏好无持久化模型。
+- **EXP Live内容表达关键事实：** Live叙事Query API未接UI；通用Live未消费多Surface/时间轴/比较投影；空间面板不生成未经验证几何；实体/事件/关系详情API均423；spatial/compare API不提供完整跨对象/跨地域比较服务。
+- **GL身份/授权/返回/反馈关键事实：** Auth动态读取public.users角色；Principal与PersonalDataGrant分离建模；缺Owner身份/用户等级统一模型。Personal Grant激活端点明确HOLD，生产project_memberships/governance_grants为0，相关迁移未登记。Live Host handoff/receipt仍NOT_CONNECTED。
 - **HOME Live主链关键事实：** G5 visual_stage摘要读取服务存在，但HomeDiscoveryStage即使Feed READY仍将liveCards固定为空；公开作品目录由WATCH消费，HOME未接；HOME→EXP/WATCH映射均为Demo；Studio入口统一检查登录但未统一检查creator资格。
-- **EXP Live会话关键事实：** ExploreSession CRUD/Query/Return端点未被Live ExploreWorkbench消费；完整Trail/Branch仅Demo内存模型/sessionStorage；EXP→Studio Live交接未实现。
 - **Studio研究链关键事实：** R01跨Project共享L0-L4覆盖未完成；R03逐渠道trace未写入任务回执；R04计划DAG为零预算未授权草案；R05委托/执行Repository不派发Provider；R06状态仅created/running/hold/done。R09生产material_evidence仅11/178条具备完整来源关联；R11生产Claim证据关系7条全部为supports；R12 browse API未接Studio Live；R13缺统一用户可见权利面板；R14缺结构化缺口生命周期。
-- **下一批优先级：** 继续EXP-012—EXP-019，重点检查典籍/原件证据、发现解释、按需证据面板、证据/叙事面板状态、双组件布局与用户偏好持久化；随后覆盖GL其余项目及STD其余研究/数据能力。
+- **下一批优先级：** 完成GL其余001—013及STD其余研究/数据能力，按生产差异、身份权限、持久化/恢复、证据链与真实运行风险排序；不得为了平均覆盖而降低风险优先级。
 - **阶段边界：** 本阶段仅只读工程审计和审计文档回写；不进入B3补图或整改施工，不修改应用代码、数据库、Schema、Migration、RLS/GRANT、Storage、Runtime、环境变量或部署。第二步达到准出条件后再进入后续工作。
