@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.88
-本版更新（V2.88 / 2026-12-13，STD-D01—STD-D08 Studio交付/发布/返工独立复核回写）：新增8项复核；确认交付预检/阻断/版本/受控提交与返工有局部实现，正式提交/审核/发布回执后端真源存在但Studio未完整呈现；生产样本Studio work revisions 5/5 formal_revision_id为空、published pointer为0。独立复核累计254/308，剩余54项，详见矩阵V4.73 §4.28。本轮只读，无生产写入、代码修改或部署。
+版本：V2.89
+本版更新（V2.89 / 2026-12-13，STD-C01—STD-C14 Studio导演创作/节拍/素材/修订/比较独立复核回写）：新增14项复核；确认受控H1/H2/H3、A/B方案、节拍/时码/来源校验及WorkRevision/CAS/restore代码存在，但素材选择API明确HOLD、Studio结构编辑/多维比较/决策留痕不足；生产formal_revision_id关联样本仍缺。独立复核累计268/308，剩余40项，详见矩阵V4.74 §4.29。本轮只读，无Provider调用/生产写入/代码修改或部署。
 本版更新（V2.77 / 2026-12-13，WAT-009—WAT-012独立复核第三批回写）：新增4项独立复核，WAT-009/010/011确认部分实现，WAT-012确认未实现；再次确认WATCH进度API与生产Schema断层及Live未接线，作品依据仅有基础媒资/出处文本，EXP侧会话API不等于Watch已接通交接动作。独立复核累计175/308，剩余133项，详见矩阵V4.61 §4.16。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.76 / 2026-12-13，WAT-005—WAT-008独立复核第二批回写）：新增4项独立复核，WAT-005—WAT-008均确认部分实现；明确WATCH当前为图文/原件/旁白章节体验，完整音视频播放、观看进度持久化生产闭环尚未成立；章节导航及导演时码字段/校验代码存在，但真实E2E未验证。独立复核累计171/308，剩余137项，详见矩阵V4.60 §4.15。本轮只读，无生产写入、代码修改或部署。
 本版更新（V2.75 / 2026-12-13，WAT-001—WAT-004独立复核首批回写）：新增4项独立复核，WAT-001/003/004确认部分实现、WAT-002确认未实现；补充WAT-001观看进度API与生产Schema不匹配、Live前端未接线的证据边界。独立复核累计167/308，剩余141项；原始矩阵结论保留，详见矩阵V4.59 §4.14。下一批继续WAT-005—WAT-012及跨工作面高风险项。本轮只读，无生产写入、代码修改或部署。
@@ -1333,10 +1333,9 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 ### 18.10.8｜当前进度回执（2026-12-13）
 
-- **独立复核统计：** 初轮工程审计308/308已完成；独立复核254/308，剩余54项，按风险与生产证据矛盾定向推进。矩阵V4.73 §4.28新增STD-D01—STD-D08八项Studio交付/发布生命周期复核。
-- **Studio交付链关键事实：** D01/D02前端预检和服务端资格门禁存在，但缺统一预检快照/可行动阻断解释；D03精确revision提交存在，历史候选选择缺失；D04受控提交链存在但生产Owner E2E未验证；D05有正式退修决策/新修订但缺Studio返工接续；D06 Studio FE未呈交付结果回执，BE/DATA的SubmissionSnapshot/EditorialDecision/发布撤回真源存在；D07后端作品状态/审核/公开指针分离，但Studio未展示且生产Studio pointer为0；D08资产API存在但13类资产抽屉未接入，交付后继续研究入口缺失。
+- **独立复核统计：** 初轮工程审计308/308已完成；独立复核268/308，剩余40项，按风险与生产证据矛盾定向推进。矩阵V4.74 §4.29新增STD-C01—STD-C14十四项Studio创作/修订生命周期复核；STD-C01—C14与STD-D01—D08、STD-R01—R14已完成对应复核。
+- **Studio创作链关键事实：** C01受控H1/H2 Provider路径和A/B持久化存在但无生产成功回执；C02比较主要前端展示，缺差异/决策快照；C03 D1-D7只在提示/JSON承载，缺逐项证据化审查；C04 H3节拍及时码/来源校验存在，缺联合确认；C05当前是文字/面板型工作区，不是完整多媒体时空舞台；C06素材候选存在但media-selection API明确503 HOLD；C07 beat-order API存在但Studio无结构编辑控件；C08 rewrite-beat结构化patch存在但自然语言局部修改审阅未接；C09基础正文diff存在；C10 accept不持久化决策；C11/C13 WorkRevision/CAS/restore代码存在，生产formal_revision_id关联样本仍缺；C14资产/作品/资格分离真源存在，资产抽屉未接入。
+- **Studio交付链关键事实：** D01/D02前端预检和服务端资格门禁存在但缺统一预检快照/可行动阻断解释；D03精确revision提交存在但历史候选选择缺失；D04受控提交代码存在但生产Owner E2E未验证；D05退修决策/新修订存在但Studio返工接续缺失；D06 Studio FE未呈结果回执，BE/DATA正式回执真源存在；D07后端状态分离但Studio未展示，生产Studio published pointer为0；D08资产抽屉与交付后继续研究入口未接。
 - **生产发布证据：** 已登记生产只读台账显示Studio work revisions 5/5 formal_revision_id为空、Studio来源published pointer为0。该事实只限定当前样本，不外推所有Legacy/其他来源作品；不得把后端formal chain存在等同生产Studio发布闭环。
-- **HOME/EXP/GL关键事实：** HOME Feed Action虽读取G5摘要但Live卡片集为空，HOME→EXP/WATCH映射均Demo；EXP Live仅搜索/空间证据，Session/Query/Return未接线，多Surface/时间/比较/证据/布局状态不完整；GL-006搜索失败可能显示为空结果，GL-011注册UI缺邀请码输入，GL-012会话撤销依赖候选迁移/环境开关，GL-013等级未实现。
-- **Studio研究链关键事实：** R01跨Project共享覆盖未完成；R03 trace未写入任务回执；R04计划DAG零预算未授权；R05不派发Provider；R06状态模型不完整；R09生产证据关联仅11/178；R11生产Claim关系7条全部supports；R12 browse API未接Studio Live；R13缺用户可见权利面板；R14缺结构化缺口生命周期。
-- **下一批优先级：** 继续复核STD-C01—STD-C14创作/修订/发布依赖链，优先精确WorkRevision、formal_revision_id、published pointer、媒资权利、撤回/再发布和Watch消费的生产关联；随后覆盖STD-I01—I10原件/证据/权利链及B/I其余能力。
+- **下一批优先级：** 继续STD-I01—I10原件、材料、媒资、权利与证据链；优先Storage原件字节/SHA匹配、source/raw/read_unit/Claim/Evidence绑定、资产revision依赖引用、用途级权利及撤权传播等生产差异直接关联项。
 - **阶段边界：** 本阶段仅只读工程审计和审计文档回写；不进入B3补图或整改施工，不修改应用代码、数据库、Schema、Migration、RLS/GRANT、Storage、Runtime、环境变量或部署。第二步达到准出条件后再进入后续工作。
