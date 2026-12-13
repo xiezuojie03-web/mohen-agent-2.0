@@ -4122,3 +4122,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.84，Blob SHA `9f396204e958055f9da340096e32457bc31b8a72`；提交 `e39a665e0f78985d411a6b03954ebb473ca63a56`。
 - **统计与下一批：** 独立复核累计220/308，剩余88项。下一批继续EXP-012—EXP-019，重点典籍/原件证据、发现解释、按需证据面板、面板状态、双组件布局和用户偏好持久化。
 - **边界：** 只读核对代码/迁移/G5投影消费逻辑；未请求真实空间/比较API、未生成地图几何、未获取或写入原件；未修改生产数据/Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
+
+
+## 2026-12-13｜308项工程审计独立复核：EXP-012—EXP-019原件证据/发现解释/面板布局批次（PLAN V2.85）
+
+- **范围：** 完成EXP-012典籍与原件线索、EXP-013发现与解释呈现、EXP-014证据面板按需查看、EXP-015证据面板状态控制、EXP-016叙事面板状态控制、EXP-017双组件独立布局、EXP-018视觉舞台优先、EXP-019用户布局偏好保持，共8项。
+- **结论：** 8/8均确认初轮“部分实现”。公开Evidence-on-Demand API仅在服务端配置独立evidence_on_demand G5上下文后返回locator/excerpt，否则503，EXP Live未调用；私有原件/byte-range/read_unit/Evidence Bridge存在于Studio研究链，但EXP无可操作原件入口；G5 story_seeds/present_connections/open_questions与专用ProductionDiscovery存在，通用Live未消费；证据抽屉只呈空间主张/元数据，未接焦点来源链和原件细读；证据/叙事面板仅本地单层开合；双抽屉可独立开合但当前R4组件不消费旧CSS的layout-settings/dock规则；舞台优先代码成立但缺多视口E2E；ExploreSession没有用户布局偏好字段/事件。
+- **矩阵：** V4.70，Blob SHA `514761ce021792ca894a23da4d33a02b4e034d96`；提交 `3a3fca718616cc7c530cb90d9faf388dca9d1fa6`。
+- **PLAN：** V2.85，Blob SHA `29e6cb193c9ef5e2adea939ee1340c763c1a89c3`；提交 `63463a48d5a4b22327eada5c7b21d7497eaa78dd`。
+- **统计与下一批：** 独立复核累计228/308，剩余80项。下一批覆盖GL其余001—013及STD其余研究/数据能力，按生产差异与真实运行风险排序。
+- **边界：** 只读核对代码/Schema/资格配置逻辑；未调用公开Evidence API、未访问私有原件、未创建发现/证据/会话记录、未写入生产数据；未修改Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
