@@ -4092,3 +4092,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.81，Blob SHA `066d211da144feb0154dd55991322cf61797bd47`；提交 `f67eea1dbb368088b66caad9a3c0fd69bc869a68`。
 - **统计与下一批：** 独立复核累计201/308，剩余107项。下一批优先HOM-010—016、GL-014—017及EXP-004—019中的Live入口、发布映射、权限/身份、证据面板、布局和失效降级。
 - **边界：** 只读核对代码/迁移/既有生产聚合证据；未创建生产ExploreSession、未发起会话Query、未执行EXP→Studio交接或生产写入；未修改Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
+
+
+## 2026-12-13｜308项工程审计独立复核：HOM-010—HOM-016 HOME入口/交接/空态批次（PLAN V2.82）
+
+- **范围：** 完成HOM-010公开作品发现、HOM-011 EXP探索入口、HOM-012 WATCH观看入口、HOM-013 Studio创作入口、HOM-014 HOME与EXP情境交接、HOM-015 HOME与WATCH情境交接、HOM-016 HOME内容稀疏状态，共7项。
+- **结论：** 7/7均确认初轮“部分实现”。GET /api/works/published/listWatchEligible存在但由WATCH消费，HOME Live Feed仅读G5摘要且HomeDiscoveryStage即使Feed READY仍固定liveCards=[]；HOME→EXP传递参数结构存在但对象Refs来自Demo且EXP入口硬编码DEMO；HOME→WATCH依赖明确仅Demo有效的DEMO_WATCH_LINKS，缺生产subject→published pointer映射；Studio GlobalNav入口存在，/studio服务端只检查登录，没有统一creator资格准入；Live空态/错误态诚实呈现存在，但多尺度卡片、附近线索与可消费主题卡仍只在Demo数据链。
+- **矩阵：** V4.67，Blob SHA `3144fad146389568e07bf092648c890141e78bc3`；提交 `23c3599db8c2a95a3887c9b758630887281ea9a3`。
+- **PLAN：** V2.82，Blob SHA `e442a1b532af071ad1b6ec5d9542651988a6dbc4`；提交 `ae2094e6ac0398035f0498e181b30f5c7319d587`。
+- **统计与下一批：** 独立复核累计208/308，剩余100项。下一批优先GL-014—017及EXP-004—019中Live叙事/Surface/地图时间/证据面板/布局和失效降级。
+- **边界：** 只读核对代码与既有生产差异证据；未调用生产Feed/发布目录、未创建作品或写入生产数据；未修改应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
