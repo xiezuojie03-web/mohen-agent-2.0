@@ -4162,3 +4162,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.88，Blob SHA `fa2c981efe7cb94acb9322fa06a2a64f96057e86`；提交 `555feffa4fcb4aee9eb61cd9b927a737bcd1a33f`。
 - **统计与下一批：** 独立复核累计254/308，剩余54项。下一批优先STD-C01—STD-C14创作/修订/发布依赖链，随后STD-I01—I10原件/证据/权利链。
 - **边界：** 只读核对代码、迁移与已登记生产只读台账；未创建/提交/审核/发布/撤回作品，未写入SubmissionSnapshot/EditorialDecision/WorkRevision/AssetRevision；未修改生产数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
+
+
+## 2026-12-13｜308项工程审计独立复核：STD-C01—STD-C14 Studio创作/修订生命周期批次（PLAN V2.89）
+
+- **范围：** 完成STD-C01导演方案生成、STD-C02导演方案比较、STD-C03 H2导演判断、STD-C04 H3联合节拍、STD-C05视觉叙事舞台、STD-C06素材选择与权利约束、STD-C07作品结构编辑、STD-C08局部定向修改、STD-C09修改差异呈现、STD-C10修改方案采纳或拒绝、STD-C11版本保存、STD-C12版本比较、STD-C13历史版本恢复、STD-C14作品与研究资产分离，共14项。
+- **结论：** 14/14均确认初轮“部分实现”。C01受控H1/H2 Provider Dispatcher/Grant与A/B DirectorPlan持久化存在，但真实Provider生产成功/结算回执未验证；C02比较是前端A/B字段并列，缺差异/决策快照；C03 D1-D7只在提示/JSON中承载，缺逐项证据审查；C04 H3 3—5 beats、导演时码严格递增及provenanceRefs校验存在，缺联合编辑确认；C05当前为文字/面板型工作区；C06候选素材可读但media-selection POST明确503 HOLD；C07 beat-order CAS API存在但UI缺控件；C08 rewrite-beat结构化patch API存在但自然语言选区/预览未接；C09基础正文diff/restore存在；C10 accept仅返回kept:true不持久化决策；C11/C13不可变WorkRevision/CAS/fork/restore链存在但Owner E2E缺；C14研究资产/作品修订/G5资格分离真源存在，资产抽屉未接入。生产只读样本Studio work revisions 5/5 formal_revision_id为空。
+- **矩阵：** V4.74，Blob SHA `b4f57df3ad9ecd516fa7ecd1597bd88579d49f72`；提交 `eb2cdc1177c09a227f78644a4d9e12155a1f133e`。
+- **PLAN：** V2.89，Blob SHA `27f1cf91d6a75d2f8375626d765c11e1058d9a6e`；提交 `164909965530b812a28629d55b7193705a717a34`。
+- **统计与下一批：** 独立复核累计268/308，剩余40项。下一批优先STD-I01—I10原件/材料/媒资/权利/证据链。
+- **边界：** 只读核对代码/迁移/生产只读台账；未触发LLM/Provider调用，未生成方案/节拍/面板，未选素材、改稿、保存/恢复/提交作品或修改资产；未修改生产数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
