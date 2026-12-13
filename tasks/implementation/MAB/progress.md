@@ -4042,3 +4042,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.76，Blob SHA `8c7637654b46895834682ad50c95df2b58a0a150`；提交 `71695a58861eaffd16c325baed0ee652b43fa147`。
 - **统计与下一批：** 独立复核累计171/308，剩余137项；WAT-001—008已完成。下一批优先WAT-009—WAT-012及XWK-013/XWK-014/XWK-016。E2E仍无本批成功生产回执。
 - **边界：** 只读代码/既有生产证据审查及文档回写；未改应用代码、数据库、Schema、Migration、权限、Storage、Runtime、环境变量或部署；未执行生产写入和本地施工。
+
+
+## 2026-12-13｜308项工程审计独立复核：WAT-009—WAT-012第三批回写（PLAN V2.77）
+
+- **范围：** 完成WAT-009章节目录、WAT-010阅读进度、WAT-011作品依据查看、WAT-012作品与EXP连接，共4项独立复核。
+- **结论：** WAT-009/010/011确认部分实现，WAT-012确认未实现。章节轴由WorkRevision beats投影，缺独立目录/片段分组；阅读进度API虽有Owner与精确修订校验，但Live页面未调用且生产watch_sessions缺owner_user_id/revision_id；作品依据仅有出处文本和部分媒资元数据，缺公开安全的Claim/Evidence/原件回查；ExploreSession创建/返回API及Watch typed ref/returnAnchor存在，但Watch Adapter动作列表为空、相关探索按钮disabled，Live交接未接通。
+- **矩阵：** V4.61，Blob SHA `4ac4263c9cac2aea188536ff5e1eee4160682ef4`；提交 `4138ffc88e8d64d2d93e729e2412b887455b4e19`。
+- **PLAN：** V2.77，Blob SHA `763cf934bd61a5f3498e48d5ec3756245e053bf6`；提交 `85d4322b9f4028fd3885c686fb9d5a4b54955ec4`。
+- **统计与下一批：** 独立复核累计175/308，剩余133项；WAT-001—012共12项全部完成。下一批按风险优先处理XWK-013/XWK-014/XWK-016及其他工作面高风险/矛盾项。
+- **边界：** 只读核查及文档回写；未执行生产写入、Migration、权限/Storage/Runtime/部署变更或本地施工。
