@@ -3993,3 +3993,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **AUTHORITY_INDEX：** 当前指针同步至PLAN V2.72、B3 V1.27、矩阵V4.56、台账V0.5；Blob 3dd2a5f945256b086b323b218a456c34cddba380；提交ac7e290c2736c3901899449750af75045c2a3335。
 - **根目录CURRENT：** 同步当前B3反向审查状态；Blob a4accaa3df0ea5c9494c5c82ee68285cbde1434a；提交f44cff41c5bf64eefaff609e68c3deef9ee09f62。
 - **下一步：** 继续生产只读审查和定向独立复核；按证据优先审查G5资格/发布消费者、WATCH Owner/Revision、D01—D05恢复终态等能力；已充分证据的B3条款按批次继续反向审查。第五步必要设计补充与独立复核尚未开始；所有生产写入和本地施工继续HOLD。
+
+
+## 2026-12-13｜KNO领域独立复核收口与生产证据V0.6（PLAN V2.73）
+
+- **独立复核新增14项：** KNO-010、KNO-012—KNO-020、KNO-022—KNO-024、KNO-026。全部确认初轮“部分实现”结论；没有因字段存在、记录数量或代码存在而提升为已实现。矩阵V4.57 §4.12。加上此前KNO-001—KNO-009、KNO-011、KNO-021、KNO-025，KNO领域26/26现已全部独立复核。
+- **独立复核统计：** 累计163/308，剩余145项。剩余项不机械全量复核，下一批优先WAT-001—WAT-012、XWK-013/XWK-014/XWK-016，再结合GL/HOM/EXP/STD中高风险或证据冲突项。
+- **关键生产证据：** 7条claim_evidence_links全部supports；97条claim_revisions均无epistemic_status、仅8条asserted_time_json非空；106条entities全部candidate、identity_decisions为0；events为0、changes55；89条relation_claims的time_scope/space_scope字段均为{}空对象；historical_space_claims为0；14条visual_objects全部today_photo且space_scope为空；138条Studio asset revisions中91条外部Storage引用仅8条匹配当前对象、dependency_refs仅1条非空。
+- **失效/运行/L5证据：** invalidation_events 22条均BLOCKED，20条撤销了1条current qualification projection，2条blocked_count=0；0条consumption_blocks。revoke_gate_qualification会删除直接资格投影，current_qualification_is_valid递归核对父资格，不能仅凭consumption_blocks=0断言撤权失效；但真实消费者拒绝E2E仍未验证。production_runs 152条中68条RUNNING均超过24小时（67条current_stage为空、1条D00）；L5六类表均有数据，但qualification_current仅producer62、watch2，agent/visual_stage/evidence_on_demand均为0。
+- **生产台账：** V0.6 §17追加上述只读证据；Blob 28e5516c6f7217d45f7bbbdaead148871df1c30a；提交7adb5d04270ff94323840f1038ebc0ba9b707745。原V0.5历史保留。
+- **矩阵：** V4.57，Blob d687f248c27ef4d216d8cd5d614b059d12eb4fff；提交89db607d08256f4b595aadd234ae133575d25fd4。独立复核累计163/308，KNO领域26/26。
+- **PLAN：** V2.73，Blob 0798877cc22e5392acad7b35537fa526e28e97a8；提交710553d3354bf2944b427d5246647d0cf0cf164e及最终指针/版本同步提交e3df4044cb2f09b0b13fcd5f259f7afc95e47aba。同步§18.9.4、§18.10.1、§18.10.3、§18.10.8当前统计与下一批顺序。
+- **B3：** V1.28，Blob fe060812993f2c0d020b954a10abb3081ef112ff；提交8279e41a7d51ef4fb20757e8b98a587df67fa73。仅同步PLAN V2.73指针，正文设计条款未改。
+- **AUTHORITY_INDEX：** Blob 11c9c8e62691c3a535bc474d86dc552f008e00fd；提交00bc7287c2c71f5febf53db58bb84b671dbb0066。当前指针PLAN V2.73、B3 V1.28、矩阵V4.57、生产台账V0.6。
+- **根目录CURRENT：** Blob 7a197ff005e57cd55c6570ae9782611a3cd7a04c；提交14ae43f654b45717e655db7ff3281a019dc8d243。MAB目录CURRENT仍不存在，不创建。
+- **边界与下一步：** 本批只读核查与GitHub文档回写；未执行生产写入、Migration、RLS/GRANT、Storage变更、Runtime/部署或本地施工。B3反向审查仍仅完成KNO-011/KNO-021/KNO-025首批3项；下一步继续KNO其余14项的B3反向审查，再处理WATCH/跨工作面能力。第五步必要设计补充、独立复核及整改准入清单尚未开始。
