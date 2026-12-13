@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.23
+版本：V2.24
+本版更新（V2.24 / 2026-12-13，MoHen Host第二批MOH-006—MOH-008连续审计回写）：对MOH-006情境感知、MOH-007情境摘要、MOH-008工作面Adapter完成FE/BE/DATA/E2E逐项审计。三项总判断均为部分实现；E2E均无法验证。确认六工作面均存在V2 Adapter注册和客户端最小情境读取，但Personal无焦点对象引用、Admin只传有限选中对象；ContextSummary仅展示工作面标签/TypedRef/intent，并非Agent生成的完整情境理解；六个Adapter的getAllowedActions均为空、subscribeTaskState均为空退订函数，真实Runtime事件/动作接线未闭合。矩阵更新为V3.7，提交`59f7edd1f79ae424731568f23c1776097e2c39b4`，Blob `eb0ec66d5e9d39fa7402d3e17df25061619a5494`。累计150/308，待审158；MOH-001—MOH-008已审8/20，下一批MOH-009—MOH-010。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
 本版更新（V2.23 / 2026-12-13，MoHen Host首批MOH-001—MOH-005连续审计回写）：依据当前main源码、Host状态/Adapter合同、STC-01交付报告及对应测试定义，对MOH-001全局在场、MOH-002全局对话面板、MOH-003面板形态控制、MOH-004面板尺寸调整、MOH-005静音与提示偏好完成FE/BE/DATA/E2E逐项审计。五项总判断均为部分实现；E2E五项均无法验证（测试定义不等于本轮测试执行回执）。确认全局唯一Host根布局挂载、浮动/并列控制与桌面宽度调整源码存在；Live对话未接入真实Runtime/Provider，Demo消息仅为sessionStorage模拟；提示静音/自动提示只影响轻提示状态，未见声音能力或偏好持久化。矩阵更新为V3.6，提交`a1f343d19ce4c07a1e7e4f4f9ee46dd6bb872394`，Blob `9690150d00a857bf93b5075aeedcd7a7a9f26530`。累计147/308，待审161；STD 64/64、WAT 21/21、PER 25/25、ADM 32/32、MOH 5/20完成；下一批MOH-006—MOH-010。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
 本版更新（V2.22 / 2026-12-13，ADMIN能力域ADM-029—ADM-032收口）：对ADM-029四类治理队列分流、ADM-030单人Owner多角色隔离、ADM-031运营审核与知识Gate分离、ADM-032风险阻断与复核入口完成FE/BE/DATA/E2E逐项审计，Admin能力域32/32全部完成。ADM-029/030/032总判断部分实现；ADM-031 FE/BE/DATA已实现、总判断部分实现；四项E2E均无法验证。四类队列结构和部分真实源表投影存在，但Agent task-bound事件/执行接续HOLD；Session角色和Reviewer/Operator/Gate职责分离存在，但Principal多角色映射与上下文审计不足；作品运营审核与G0—G5知识Gate在FE/BE/DATA层分离；风险阻断、失效事件和部分复审投影存在，统一风险案例/申诉复核闭环不足。保留各域源表、Session/Principal、EditorialDecision/GateAudit/PublishedPointer和Invalidation真源；后续按差异ADAPT，不把运营审核等同知识Gate。唯一矩阵更新为V3.5，提交`1eed0504c3ede3be62abacfb5af56b2ce9d06061`，Blob `a4c41c5b2a096adb44265e73cd94aabe84e735d6`。本批仅修改审计矩阵与计划文档，不修改应用代码、Migration、数据库、RLS/GRANT、Storage、Runtime、生产配置或部署。累计142/308，待审计166；STD 64/64、WAT 21/21、PER 25/25、ADM 32/32完成；下一能力域按清单原序进入MoHen Host（MOH-001）。
 
@@ -1169,9 +1170,9 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 ### 18.9.4 进度统计与当前基线
 
 - 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
-- 当前矩阵基线：V3.6；已登记308/308项，已完成逐项证据审计147项（STD 64项、WAT 21项、PER 25项、ADM-001—ADM-032共32项、MOH-001—MOH-005共5项），待审计161项。矩阵提交：`a1f343d19ce4c07a1e7e4f4f9ee46dd6bb872394`；Blob：`9690150d00a857bf93b5075aeedcd7a7a9f26530`。
+- 当前矩阵基线：V3.7；已登记308/308项，已完成逐项证据审计150项（STD 64项、WAT 21项、PER 25项、ADM-001—ADM-032共32项、MOH-001—MOH-008共8项），待审计158项。矩阵提交：`59f7edd1f79ae424731568f23c1776097e2c39b4`；Blob：`eb0ec66d5e9d39fa7402d3e17df25061619a5494`。
 - 已有阶段性工程发现只作为后续定向复核线索，尚未映射并写入矩阵的，不计入完成数。
-- 第一阶段当前状态：IN_PROGRESS；已审计147/308，待审计161。已完成域/区间：STD 64/64、WAT 21/21、PER 25/25、ADM 32/32、MOH-001—MOH-005共5/20；待审计分布：GL 18、HOM 16、EXP 32、MOH 15、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。MOH下一批从MOH-006开始。矩阵总判断状态分布：部分实现131、未实现16、其余0、待审计161；四维状态：FE已实现28/部分实现99/未实现20/待审计161；BE已实现34/部分实现91/未实现16/不适用6/待审计161；DATA已实现39/部分实现91/未实现10/无法验证2/不适用5/待审计161；E2E无法验证147/待审计161。E2E无法验证不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
+- 第一阶段当前状态：IN_PROGRESS；已审计150/308，待审计158。已完成域/区间：STD 64/64、WAT 21/21、PER 25/25、ADM 32/32、MOH-001—MOH-008共8/20；待审计分布：GL 18、HOM 16、EXP 32、MOH 12、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。MOH下一批从MOH-009开始。矩阵总判断状态分布：部分实现134、未实现16、其余0、待审计158；四维状态：FE已实现28/部分实现102/未实现20/待审计158；BE已实现34/部分实现94/未实现16/不适用6/待审计158；DATA已实现39/部分实现94/未实现10/无法验证2/不适用5/待审计158；E2E无法验证150/待审计158。E2E无法验证不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
 - 每次进度汇报必须同时给出：已审计项/308、未审计项数量、按域分布、无法验证项数量、最新矩阵Git提交SHA、下一批明确能力ID范围。不得用百分比或“已检查若干文件”掩盖未完成项。
 
 ### 18.9.5 本次授权边界
