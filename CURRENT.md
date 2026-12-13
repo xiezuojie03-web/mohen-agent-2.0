@@ -5,7 +5,7 @@
 ## 当前权威状态（V2.72校准快照）
 
 - 唯一总体施工计划：`tasks/implementation/MAB/PLAN.md` V2.72；当前执行链与依赖以PLAN §18.10为准。
-- 唯一B3施工图：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` 内容V1.27（正文设计基线V1.24）；V1.25—V1.27仅同步PLAN指针，不代表B3反向审查或补图已完成。
+- 唯一B3施工图：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` 内容V1.27（正文设计基线V1.24）；V1.25—V1.27仅同步PLAN指针；B3反向审查首批3项已记录于矩阵§4.11，B3正文尚未补图。
 - 阶段B：B0—B5成果已由Owner正式签署，继承，不重开。
 - 阶段C：仅STC-00—STC-06，编号/40项Mapping/原责任关系不变；STC-06仍是全平台集成、回归、最终验收与Owner签收门。真实运行验证是STC-06内的证据要求，不新增阶段。
 - M5继承原则：已有真实代码、服务、数据、Runner/Registry、状态机、发布链和生产数据优先KEEP/ADAPT；PDW/R4是体验与接续升级，不是重新开发M5。
