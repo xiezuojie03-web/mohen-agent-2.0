@@ -4082,3 +4082,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.80，Blob SHA `f60f84739caddf3b99db6b83b488fa162a7ab323`；提交 `b1142b1b8d7fa50aa53a2be1deaa5e8d90aee03e`。
 - **统计与下一批：** 独立复核累计194/308，剩余114项；STD-R01—R14共14项已完成独立复核。下一批转入GL/HOM/EXP与STD其余能力，优先生产权限/身份、HOME/EXP对象持久化、真实运行会话、知识/证据映射和跨面恢复矛盾。
 - **边界：** 仅只读核查与审计文档回写；未执行真实研究任务、Provider派发、付费模型调用或外部数据获取；未修改生产数据、Migration、RLS/GRANT、Storage、Runtime、环境变量、部署或本地工程；未进入B3补图/整改。
+
+
+## 2026-12-13｜308项工程审计独立复核：EXP Live探索入口/情境/路径/交接批次（PLAN V2.81）
+
+- **范围：** 完成EXP-001多入口自主探索、EXP-002自然语言追问、EXP-003情境识别、EXP-020探索轨迹、EXP-021返回起点与上一步、EXP-025 EXP与Studio交接、EXP-032 EXP会话恢复，共7项。
+- **结论：** EXP-001/002/003/020/021/032确认部分实现，EXP-025确认未实现。Live Explore仅调用GET /api/explore/search与GET /api/explore/spatial；ExploreSession POST/GET/PATCH、Session Query及Return API未被Live ExploreWorkbench调用；Session Query虽存在但直接runResearch(question)，不带会话焦点/路径上下文，也未写会话事件；ExplorePage与ExploreWorkbench将HOME/WATCH objectRef硬编码dataMode=DEMO；完整Trail/Branch只存在Demo内存状态机和sessionStorage，exploration-model明确committed=false/Live持久化未开放；生产explore_sessions只有基础intent/origin_snapshot/title/archived字段，既有1条会话origin_snapshot未见work_id；Host Live handoff恒为null，EXP→Studio Live入口/调用链未发现。
+- **矩阵：** V4.66，Blob SHA `8e31b391f63d0dded281bedcc6a1acbef4b4ceb2`；提交 `57918db529cc352197af35d5003507da8907a0ff`。
+- **PLAN：** V2.81，Blob SHA `066d211da144feb0154dd55991322cf61797bd47`；提交 `f67eea1dbb368088b66caad9a3c0fd69bc869a68`。
+- **统计与下一批：** 独立复核累计201/308，剩余107项。下一批优先HOM-010—016、GL-014—017及EXP-004—019中的Live入口、发布映射、权限/身份、证据面板、布局和失效降级。
+- **边界：** 只读核对代码/迁移/既有生产聚合证据；未创建生产ExploreSession、未发起会话Query、未执行EXP→Studio交接或生产写入；未修改Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
