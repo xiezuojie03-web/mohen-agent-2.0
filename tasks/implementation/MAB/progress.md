@@ -4142,3 +4142,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.86，Blob SHA `a15b2c30108f91f5e6d48bfc32eaac4601af3ce7`；提交 `917da616ff6cc0d34fe8c411cdc11b980e2d8cb5`。
 - **统计与下一批：** 独立复核累计237/308，剩余71项；GL-005—GL-017共13项完成。下一批优先HOM-001—HOM-009及STD其余研究/数据能力。
 - **边界：** 只读核对代码/迁移；未执行注册、登录、退出、通知已读或授权操作；未修改账户、密码、角色、会话、通知或生产数据；未应用Session Revocation迁移，未修改RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程。
+
+
+## 2026-12-13｜308项工程审计独立复核：HOM-001—HOM-009 HOME知识世界/多尺度/推荐与附近线索批次（PLAN V2.87）
+
+- **范围：** 完成HOM-001产品价值表达、HOM-002策展式知识世界入口、HOM-003多主题内容发现、HOM-004主题/作品卡片浏览、HOM-005多视图浏览、HOM-006多尺度内容组织、HOM-007推荐内容发现、HOM-008附近线索发现、HOM-009当下生活切入，共9项。
+- **结论：** 9/9均确认初轮“部分实现”。HOME品牌/六专题/27 Demo卡片/漫游舞台存在；Live Feed Action读取G5 visual_stage摘要，但HomeDiscoveryStage不论Feed READY与否均将liveCards置空，缺逐卡typed ref@revision映射；六专题只是Feed读取分面，未形成真实多主题卡片集；多尺度轨道和connections推荐/附近线索来自Demo fixtures；nearby不是地理距离查询且没有HOME附近API；G5 present_connections/agent_context/story_seeds有数据类型与读取底座，但未转成可核验的HOME Live内容集合。
+- **矩阵：** V4.72，Blob SHA `b6b98bf0905dba467d295374432132ac091729d1`；提交 `01d1e713753e2e9273c31ac22d48f503ca4b8a55`。
+- **PLAN：** V2.87，Blob SHA `6df152a87f4f2a4e82e12b17746b6d1ee040aea1`；提交 `4e08ff4b1abd04b173ce54ac64f680a74a7b3d36`。
+- **统计与下一批：** 独立复核累计246/308，剩余62项；HOM-001—016共16项完成。下一批优先STD其余研究/数据能力与生产差异台账直接关联项。
+- **边界：** 只读核对代码与既有G5/生产差异证据；未请求生产Feed、未生成推荐/附近结果、未写入用户兴趣/位置/收藏数据；未修改Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
