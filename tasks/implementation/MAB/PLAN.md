@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.43
+版本：V2.44
+本版更新（V2.44 / 2026-12-13，EXP探索舞台首批EXP-001—EXP-003连续审计回写）：EXP-001确认Live自然语言检索/空间证据入口与Demo多对象探索存在，但实体/事件/关系详情API因qualified projection未就绪返回423，Live会话/路径/分支未接通；EXP-002确认自然语言输入UI与`/api/explore/sessions/:id/query`/`runResearch`后端存在，但Live UI只调用`/api/explore/search`独立检索，不连接session query/连续上下文；EXP-003确认URL来源/对象/证据/返回参数解析存在，但HOME/WATCH交入objectRef和EXP Host Adapter refs固定DEMO，Live未形成统一ContextEnvelope/焦点上下文。三项E2E均无法验证。矩阵更新为V4.17，提交`fbc97a2170c7e21e058cbb13c1d44f57b89fd47f`，Blob `b068f44b9e52946d184c6b4b97f8e3c8d087a1af`。累计208/308，待100；EXP-001—EXP-003已审3/32，下一批EXP-004—EXP-006。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
 本版更新（V2.43 / 2026-12-13，HOME发现世界第六批HOM-016连续审计回写）：确认Live无G5合格内容时显示明确诚实空态/错误态、保留专题和价值文案、Demo明确标识；但G5摘要未转为可消费主题卡片，无法呈现可浏览的稀疏内容集合。E2E测试定义存在，本轮无实际运行日志或生产空/稀疏/异常回执。矩阵更新为V4.16，提交`7fb2e59c25f9cd520100cf5a28e0779e2a55e199`，Blob `362dd0dfbbc0c13a686b95c6750c2381942428aa`。累计205/308，待103；HOM全域16/16已完成，下一批EXP-001—EXP-003。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
 本版更新（V2.42 / 2026-12-13，HOME发现世界第五批HOM-013—HOM-015连续审计回写）：对Studio创作入口、HOME与EXP情境交接、HOME与WATCH情境交接完成FE/BE/DATA/E2E逐项审计。HOM-013确认Studio入口/五阶段工作台存在，未登录跳转登录，项目/外发授权在部分操作处校验，但入口未按明确creator role/Grant统一准入；HOM-014确认HOME→EXP完整typed refs/来源/证据/返回锚点结构存在，但`/explore`将HOME交入objectRef.dataMode固定为DEMO，完整旅程测试明确只跑Demo；HOM-015确认WATCH精确work/revision资格重验与返回锚点存在，但HOME→WATCH subject映射仍为Demo绑定，生产HOME卡片为空。三项E2E均无法验证。矩阵更新为V4.15，提交`d9cc50997289954164d56f040534d75e6c63f91c`，Blob `9df6d667919ebb70a88aa12789f94f881ce97d83`。累计204/308，待104；HOM-001—HOM-015已审15/16，下一批HOM-016。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
 本版更新（V2.41 / 2026-12-13，HOME发现世界第四批HOM-010—HOM-012连续审计回写）：对公开作品发现、EXP探索入口、WATCH观看入口完成FE/BE/DATA/E2E逐项审计。HOM-010确认`/api/works/published`与`/api/search`按发布指针/G5资格过滤公开作品，WATCH目标端每次精确重验修订，但HOME无Live公开作品卡片发现；HOM-011确认HOME→EXP typed refs/证据/来源/返回参数与EXP Live检索/空间读取存在，但完整HOME→EXP E2E仅Demo，HOME Live卡片为空；HOM-012确认WATCH目录与精确work/revision资格重验、播放会话存在，但HOME subject→published pointer映射仍是Demo绑定，生产HOME→WATCH入口未闭合。三项E2E均无法验证。矩阵更新为V4.14，提交`6e99de369db5f953142334e21e92ad4b53cb5559`，Blob `3ba793a4ec7f702939ab976e85d1372db0089c47`。累计201/308，待107；HOM-001—HOM-012已审12/16，下一批HOM-013—HOM-015。仅回写审计矩阵与本PLAN，不修改应用代码、数据库、Migration、权限、Runtime、生产配置或部署。
@@ -1189,9 +1190,9 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 ### 18.9.4 进度统计与当前基线
 
 - 能力总数：308项；覆盖GL 18、HOM 16、EXP 32、STD 64、WAT 21、PER 25、ADM 32、MOH 20、KNO 26、DLG 9、GAT 10、AST 15、XWK 20。
-- 当前矩阵基线：V4.16；已登记308/308项，已完成逐项证据审计205项（GL-001—GL-018共18项、HOM-001—HOM-016共16项、STD 64项、WAT 21项、PER 25项、ADM-001—ADM-032共32项、MOH-001—MOH-020共20项、KNO-001—KNO-009共9项），待审计103项。矩阵提交：`7fb2e59c25f9cd520100cf5a28e0779e2a55e199`；Blob：`362dd0dfbbc0c13a686b95c6750c2381942428aa`。
+- 当前矩阵基线：V4.17；已登记308/308项，已完成逐项证据审计208项（GL-001—GL-018共18项、HOM-001—HOM-016共16项、EXP-001—EXP-003共3项、STD 64项、WAT 21项、PER 25项、ADM-001—ADM-032共32项、MOH-001—MOH-020共20项、KNO-001—KNO-009共9项），待审计100项。矩阵提交：`fbc97a2170c7e21e058cbb13c1d44f57b89fd47f`；Blob：`b068f44b9e52946d184c6b4b97f8e3c8d087a1af`。
 - 已有阶段性工程发现只作为后续定向复核线索，尚未映射并写入矩阵的，不计入完成数。
-- 第一阶段当前状态：IN_PROGRESS；已审计205/308，待审计103。已完成域/区间：GL 18/18、HOM 16/16、STD 64/64、WAT 21/21、PER 25/25、ADM 32/32、MOH 20/20、KNO 26/26；待审计分布：EXP 32、DLG 9、GAT 10、AST 15、XWK 20。下一批EXP-001—EXP-003。矩阵总判断状态分布：部分实现187、未实现17、其余0、待审计103；四维状态：FE已实现30/部分实现150/未实现25/待审计103；BE已实现35/部分实现144/未实现17/不适用9/待审计103；DATA已实现40/部分实现139/未实现13/无法验证2/不适用11/待审计103；E2E无法验证205/待审计103。E2E无法验证不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
+- 第一阶段当前状态：IN_PROGRESS；已审计208/308，待审计100。已完成域/区间：GL 18/18、HOM 16/16、EXP-001—EXP-003共3/32、STD 64/64、WAT 21/21、PER 25/25、ADM 32/32、MOH 20/20、KNO 26/26；待审计分布：EXP 29、DLG 9、GAT 10、AST 15、XWK 20。下一批EXP-004—EXP-006。矩阵总判断状态分布：部分实现190、未实现17、其余0、待审计100；四维状态：FE已实现30/部分实现153/未实现25/待审计100；BE已实现35/部分实现147/未实现17/不适用9/待审计100；DATA已实现40/部分实现142/未实现13/无法验证2/不适用11/待审计100；E2E无法验证208/待审计100。E2E无法验证不计作真实端到端通过。第二步B3施工图充分性审查：NOT_STARTED；第三步设计依据定点补充：NOT_STARTED。
 - 每次进度汇报必须同时给出：已审计项/308、未审计项数量、按域分布、无法验证项数量、最新矩阵Git提交SHA、下一批明确能力ID范围。不得用百分比或“已检查若干文件”掩盖未完成项。
 
 ### 18.9.5 本次授权边界
