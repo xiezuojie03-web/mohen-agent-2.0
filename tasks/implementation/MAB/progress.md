@@ -4152,3 +4152,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.87，Blob SHA `6df152a87f4f2a4e82e12b17746b6d1ee040aea1`；提交 `4e08ff4b1abd04b173ce54ac64f680a74a7b3d36`。
 - **统计与下一批：** 独立复核累计246/308，剩余62项；HOM-001—016共16项完成。下一批优先STD其余研究/数据能力与生产差异台账直接关联项。
 - **边界：** 只读核对代码与既有G5/生产差异证据；未请求生产Feed、未生成推荐/附近结果、未写入用户兴趣/位置/收藏数据；未修改Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
+
+
+## 2026-12-13｜308项工程审计独立复核：STD-D01—STD-D08 Studio交付/发布生命周期批次（PLAN V2.88）
+
+- **范围：** 完成STD-D01交付预检、STD-D02阻断原因说明、STD-D03交付版本选择、STD-D04受控提交、STD-D05返工与补改、STD-D06交付结果回执、STD-D07发布状态与作品状态区分、STD-D08交付后继续研究，共8项。
+- **结论：** D01—D05、D07—D08确认部分实现；D06由初轮未实现修正为整体部分实现（Studio FE未呈结果回执，但BE/DATA正式回执真源已存在）。Studio交付预检/资格门禁、精确revision提交、formal SubmissionSnapshot、EditorialDecision、publish/withdraw pointer等底层链存在；Studio缺统一预检快照/可行动阻断解释、历史候选选择、退修补证任务接续、结果回执读取、发布状态读模型、资产抽屉/交付后研究入口。生产只读台账显示Studio work revisions 5/5 formal_revision_id为空、Studio来源published pointer为0。
+- **矩阵：** V4.73，Blob SHA `07e54cde1e043934ef5639a1a87bec329f509ee0`；提交 `2b72b38505c943d8b18b570b2b4ce696879b1037`。
+- **PLAN：** V2.88，Blob SHA `fa2c981efe7cb94acb9322fa06a2a64f96057e86`；提交 `555feffa4fcb4aee9eb61cd9b927a737bcd1a33f`。
+- **统计与下一批：** 独立复核累计254/308，剩余54项。下一批优先STD-C01—STD-C14创作/修订/发布依赖链，随后STD-I01—I10原件/证据/权利链。
+- **边界：** 只读核对代码、迁移与已登记生产只读台账；未创建/提交/审核/发布/撤回作品，未写入SubmissionSnapshot/EditorialDecision/WorkRevision/AssetRevision；未修改生产数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
