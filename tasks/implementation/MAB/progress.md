@@ -4102,3 +4102,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.82，Blob SHA `e442a1b532af071ad1b6ec5d9542651988a6dbc4`；提交 `ae2094e6ac0398035f0498e181b30f5c7319d587`。
 - **统计与下一批：** 独立复核累计208/308，剩余100项。下一批优先GL-014—017及EXP-004—019中Live叙事/Surface/地图时间/证据面板/布局和失效降级。
 - **边界：** 只读核对代码与既有生产差异证据；未调用生产Feed/发布目录、未创建作品或写入生产数据；未修改应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程；未进入B3补图/整改。
+
+
+## 2026-12-13｜308项工程审计独立复核：GL-014—GL-017身份/授权/返回/反馈批次（PLAN V2.83）
+
+- **范围：** 完成GL-014身份与角色上下文、GL-015授权状态可见、GL-016全局回退与返回锚点、GL-017统一消息与操作反馈，共4项。
+- **结论：** 4/4均确认初轮“部分实现”。账户roles由Auth每次请求动态重读，Principal与PersonalDataGrant分离建模，但缺独立Owner身份/用户等级统一模型；Personal可见本人申请/成员/Grant，申请不等于授权，Grant approve端点明确GRANT_ACTIVATION_HOLD，生产project_memberships/governance_grants均0且三份Personal迁移未登记；Adapter安全返回锚点/URL局部存在，但Host requestHandoff仅DEMO执行、Live Host NOT_CONNECTED，生产ExploreSession来源快照极少且WATCH sessions缺Owner/Revision；GlobalNav通知、Studio事件、Personal Grant事件分别存在，Host Live messages/receipt/envelope/handoffTrail均不接Runtime。
+- **矩阵：** V4.68，Blob SHA `c4768ec2fcd3c6a6fe5ef0c6712e7ea84b706c4e`；提交 `758dc0a934f62e7ba35c765f96dc3f9f4d1edcaf`。
+- **PLAN：** V2.83，Blob SHA `6eb144c27be1e100b6e0edfac3a55f15855e526c`；提交 `f951d19a3f9e886405623ee1fde7aadda4d426af`。
+- **统计与下一批：** 独立复核累计212/308，剩余96项。下一批优先EXP-004—EXP-019中Live叙事、Surface/时空/地图、比较、原件证据、发现记录和面板布局状态。
+- **边界：** 只读核对代码与既有生产聚合证据；未创建/批准/撤销真实Grant，未修改角色、Owner、Principal、项目成员或治理授权；未执行Migration、RLS/GRANT、Storage、Runtime、环境变量、部署或本地工程；未进入B3补图/整改。
