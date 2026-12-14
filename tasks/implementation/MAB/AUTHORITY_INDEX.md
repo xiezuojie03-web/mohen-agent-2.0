@@ -20,18 +20,18 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.20 | Blob SHA `ea4381646acdcc2a5666998704d7eb7a5b66932b`；V3.20新增§18.10.29第五步启动前准备审查，READY但未授权开工 |
-| 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.29（正文设计基线承接V1.24） | `0aed61cfa814ca6f42a3a250e364d45ff55564ee`；V1.25—V1.29仅同步PLAN指针；KNO-010—026原17项结论保留，KNO-001—009新增反向审查见矩阵V4.81—V4.85 §4.35—§4.36、§4.38；B3正文尚未补图 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.21 | Blob SHA `2c5369ca31fcf4de3e7d138d4e1c4c114072fbea`；§18.10.29-A记录Owner正式授权及第一批执行状态；第五步执行中 |
+| 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.31 | `f7e5e867ff7a1fb5d84b21929286aa46b7b9d537`；§19.1 KNO-001、§19.2 KNO-008第一批设计补充；按MHKA/KALC复用既有M5，不建第二B3/L7表；正式独立Reviewer签署仍待完成 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；保留308项初轮/独立复核计数；新增§4.56 Runtime日志与§4.57 11领域最终覆盖 |
 | 生产差异专项台账 | V0.26 | `491ffa5c939522717ebbbe02367b89428daa973b`；新增§35 Runtime日志与§36第三步正式收口；D00映射确认、D01身份HOLD、P1权限暴露保留 |
 | 第四步B3反向审查收口报告 | V1.0 | `tasks/results/MAB/MAB_第四步B3施工依据反向审查收口报告_20261214_V1.0.md`；Blob `4845d2d44fc57ad06ff4bb29ef7c7ab63e3e96cc`；KNO-001—026共26/26完成，分类19项缺项、1项冲突、1项工程缺陷、5项依据完整 |
 | 第二至第四步交叉核对及第五步启动条件判定报告 | V1.0 | `tasks/results/MAB/MAB_第二至第四步交叉核对及第五步启动条件判定报告_20261214_V1.0.md`；Blob `e300cedba8879f1b998351ac043a3e32a2188dc5`；记录历史交叉结论，原始Owner待裁决状态由后续正式Owner输入更新，不覆盖本报告历史 |
-| 第五步启动前完整准备审查报告 | V1.0 | `tasks/results/MAB/MAB_第五步启动前完整准备审查报告_20261214_V1.0.md`；Blob `ddc9f41bf41a9674ed0cb0acedc1ee83543c24d5`；20项设计输入、11项HOLD分类、依赖/验收准备；准入READY，未授权开工 |
+| 第五步启动前完整准备审查报告 | V1.0（历史准备依据） | `tasks/results/MAB/MAB_第五步启动前完整准备审查报告_20261214_V1.0.md`；Blob `ddc9f41bf41a9674ed0cb0acedc1ee83543c24d5`；20项设计输入、11项HOLD分类、依赖/验收准备；READY结论保留，Owner后续正式授权见PLAN §18.10.29-A |
 | 全栈设计能力清单 | 正文V1.1 | `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；308项设计能力ID基准 |
 | 全平台真实运行能力总清单 | V1.0 | `2671a377ca387c44467dc2a7cecbb872052b079f` |
 | 真实运行能力覆盖与证据审查报告 | V1.0 | 当前基线见PLAN §18.10.1；未验证区域不得推断通过 |
-| 当前状态镜像 | 根目录 `CURRENT.md` | Blob SHA `f8a309d5ae6687a228d017b8fc66bb568221b8b4`；V3.20状态镜像；第五步READY、等待Owner正式授权；第三步AUDIT_COMPLETE_WITH_HOLDS |
-| 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA `a8a0d59a8608ad4837deed49a8ea450d41f293b4`；已追加第五步启动前完整准备审查回执 |
+| 当前状态镜像 | 根目录 `CURRENT.md` | 待本轮治理同步后回填V3.21 Blob；第五步Owner已授权、执行中；第三步AUDIT_COMPLETE_WITH_HOLDS |
+| 过程回执 | `tasks/implementation/MAB/progress.md` | 本轮同步第一批KNO-001/KNO-008回执；Blob SHA以本轮回读为准 |
 
 下方旧决策条目、阶段报告导航和历史施工记录中的PLAN V1.x/V2.x、B3 V1.1x/V1.2x等版本号，除非本节或PLAN V2.98 §18.10明确列为当前输入，否则均按其原记录时点的历史引用处理。不得据旧引用重设当前施工输入、批次状态或授权。
 
@@ -676,3 +676,13 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **当前结论：** KNO-001—026复核分类为20项设计依据缺项、0项设计冲突、1项工程缺陷非设计缺失、5项依据完整。KNO-025按Owner 2026-12-10内容绑定有效期裁决修正，不按日历到期失效。
 - **第五步：** B｜部分达到启动条件。候选范围及KNO-008/009 Owner/架构HOLD见报告§7；本报告不授权启动第五步。
 - **索引职责：** 本条仅导航；完整证据、HOLD、逐项结论和责任/解除条件以报告正文为准。
+
+
+## 1.12｜2026-12-14第五步正式授权及第一批设计补充
+
+- **正式授权与唯一计划状态：** Owner已正式授权启动第五步；当前施工顺序、范围、依赖及阶段门以PLAN V3.21 §18.10.29—§18.10.29-A为准。
+- **第一批唯一B3成果：** B3 V1.31 §19.1 KNO-001、§19.2 KNO-008；Blob f7e5e867ff7a1fb5d84b21929286aa46b7b9d537。
+- **复核状态：** 第二轮合同/代码/Schema证据交叉核对PASS_WITH_LIMITATIONS；同一ChatGPT执行主体不能冒充外部独立Reviewer，正式独立Reviewer签署PENDING。
+- **下一批：** KNO-002、KNO-014。所有20项范围、11项生产HOLD和唯一准入清单要求不变；不得把设计补充通过等同工程整改授权。
+- **本索引职责：** 仅导航。B3正文是唯一设计施工内容真源；PLAN是唯一施工顺序/依赖/阶段状态真源；准备审查报告及各步审计报告保留历史结论。
+
