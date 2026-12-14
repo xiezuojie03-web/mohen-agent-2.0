@@ -1416,3 +1416,12 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **回写：** 生产差异台账V0.8 §19记录全部Schema、Migration、权限、API、日志证据；矩阵V4.86 §4.40关联WAT-001、WAT-005、WAT-006、WAT-010及XWK-009。原矩阵FE/BE/DATA/E2E静态审计字段保留，只校准“202611020900已应用”的生产证据断言；不改变308项独立复核计数。
 - **结论：** WATCH生产Schema/API字段与唯一键存在确定性不匹配；Owner/Revision隔离Migration未应用；RLS开启但无Policy，mohen_app_runtime无直接权限，实际运行角色未知。两条playhead记录不能证明Owner/Revision隔离、API写入或恢复闭环。WATCH API实际请求/响应与播放进度E2E继续NOT_VERIFIED，所有生产修复保持HOLD。
 - **下一步：** 按既定顺序进入Personal迁移账本、生产Schema、备份覆盖与可重复还原证据核查；随后权限安全、G5、Studio发布、D01—D05恢复、长期RUNNING和Runtime日志。第四步B3已完成26/26反向审查，但第五步补图/整改准入仍须按PLAN与Owner授权执行。
+
+
+### 18.10.14｜第四步收口后的第三步生产证据同步（2026-12-14）
+
+- **第三步最新版本：** 生产差异台账V0.8，Blob `e501043e4755c8f69f1d18f2a0568ffcb6cbe6c3`，新增§19 WATCH生产Schema/Migration/权限/API只读复测；308项矩阵V4.86，Blob `47358d710f1519e348de5b533ce2325e79c16ef6`，新增§4.40。第三步仍进行中，下一专项按第三步既定顺序推进Personal迁移、权限安全、G5、Studio发布、恢复与Runtime日志。
+- **WATCH当前生产证据：** `public.watch_sessions`仅work_id/playhead/updated_at三列、2条进度记录；缺owner_user_id/revision_id及复合唯一索引；Revision隔离Migration未在生产Migration账本登记；RLS已启用但Policy为0；mohen_app_runtime无直接表权限，Vercel实际DATABASE_URL连接角色未知。未发送业务POST请求，未执行Migration/DDL/RLS/GRANT或部署。详见台账V0.8 §19及矩阵V4.86 §4.40。
+- **对第四步的影响：** 该批证据关联WAT/XWK能力，不修改KNO-001—026 B3设计分类；第四步收口报告V1.0仍为其收口时的有效快照。KNO-001—003生产证据仍以V0.7 §18/矩阵§4.37为D00—D02复测；KNO-004—009没有新增生产复测事实；KNO-010—026历史生产证据仍按原核查日期理解。
+- **第四步当前状态：** KNO-001—026已26/26完成反向审查；最终分类19项依据缺项、1项设计冲突、1项工程缺陷但非设计缺失、5项依据完整。矩阵V4.85 §4.35—§4.39及收口报告V1.0为第四步收口记录；后续矩阵V4.86仅新增第三步WATCH证据，未改变第四步结论。
+- **权限边界：** 第三步仍只读；WATCH字段/权限修复、Migration、生产API写入、Schema/RLS/GRANT、Runtime和部署均保持HOLD，须另行Owner授权。第四步收口不授权第五步实际补图或任何工程施工。
