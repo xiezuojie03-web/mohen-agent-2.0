@@ -4608,7 +4608,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **KNO-015/018/019：** world.events为0条、world.changes为55条；world.historical_space_claims为0，world.entities有98/106条spatial_scope非空但JSON键仅textual_position，MaterialEvidence spatial_applicability全部NULL；world.visual_objects为14条，全部today_photo，time_scope非空而space_scope为空对象。
 - **其他既有事实：** 964条dependency_edges缺ClaimRevision两端绑定；7条claim_evidence_links均为supports；MaterialEvidence 178条中11条具三项结构关联、167条缺关联、1条Source ID冲突。
 - **唯一B3：** V1.39，Blob SHA 9765a49514d01fb382b7129dd12a47f2a2044e4b，提交87aa00a3f372353995758a5bca84f89979d67968。
-- **治理同步：** PLAN V3.28 Blob SHA 4c9139ff780fe10e0b035b5fc226c280727de99b；CURRENT V3.28 Blob SHA b02361712f686faa60d7c0682d96499c1bc61b24；AUTHORITY_INDEX修正后Blob SHA 7d915a98ea434bd2e423c5c5df320b9526e48d86。
+- **治理同步：** PLAN V3.28 Blob SHA 4c9139ff780fe10e0b035b5fc226c280727de99b；CURRENT V3.28 Blob SHA fd37f6bf94dbf5d31186c25eebbf1e06cb86a423；AUTHORITY_INDEX修正后Blob SHA 61ba65e6dc92de99171631d3e59efe765ba8e0a3。
 - **性质与边界：** 只校正生产证据数量/范围，不改变设计职责、施工顺序或HOLD；未执行数据库写入、代码修改、Migration、Storage操作、部署、生产运行或工程整改。
 - **下一批：** 继续KNO-007、KNO-021。此前第六批设计内容不受数量修正影响。
 
