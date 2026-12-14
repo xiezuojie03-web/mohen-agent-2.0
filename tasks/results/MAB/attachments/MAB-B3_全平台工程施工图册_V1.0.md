@@ -5853,3 +5853,274 @@ Entity身份状态与知识成熟度分开管理。身份状态建议为CANDIDAT
 ### 19.6.10 当前HOLD与本项结论
 
 KNO-014设计目标可在本节冻结，但106条candidate实体、身份裁决/证据记录为0、ClaimRevision记录为0、实体别名与时空范围缺项均是当前观测；不代表历史实体数据已修复或身份得到确认。身份裁决、实体修订、合并/拆分、旧ID映射和G3资格均未在生产验收。KNO-014本节仅为设计补充，正式独立Reviewer签署仍待第五步最终复核安排。
+
+## 19.7 KNO-003｜L2材料理解与证据化观察：材料证据身份、L1/L2双层定位、版本与G2交接
+
+### 19.7.1 历史结论与当前证据
+
+| 证据层 | 原始结论/事实 | 本次处理 |
+|---|---|---|
+| 第二步初轮/独立复核 | KNO-003总判断为部分实现；独立复核确认核心判断，并补充11/178结构化关联及1条Source ID冲突 | 保留初轮与独立复核结论，不将局部读取或证据表存在升级为L2闭环 |
+| 第三步生产数据 | 178条MaterialEvidence中仅11条具备三项结构关联，167条缺关联，1条Source ID冲突；Source/SourceVersion/RawItem/ReadUnit关系存在不完整 | 以上作为当前审查观测，不直接修补历史行，不将缺字段推定为某一来源 |
+| D02专业主规 | D02负责材料内容理解、H类专业阅读、话语声音/陈述类型/时间层次分离、证据化观察及疑读/转引依赖处理；G2只证明有界材料观察质量，不证明历史主张为真 | 以D02主规和L2/G2合同为唯一专业方法权威 |
+| D02持久化合同 | 既有evidence.material_evidence保留；目标扩展reading_units、classification_decisions、read_unit_evidence_links、material_mentions、reading_unit_dependencies；证据修订优先追加新material_evidence行并supersedes旧行 | 本节落实对象语义与M5映射，不另造H类专用表或第二L1读取表 |
+| 当前代码 | private-evidence-stage已有observeMaterial、linkReading；Observe路径校验G1当前审计、SourceVersion/RawItem绑定、原件SHA、ReadUnit精确定位，并提交G2候选；当前路径限定H05与C01文字输入，不能证明完整H类、复合材料或L2全部实体已实现 | 明确KEEP/ADAPT与待补缺项，保留G2独立资格门 |
+
+### 19.7.2 L1与L2对象边界（必须严格区分）
+
+1. L1 ReadRun：一次技术读取运行，属于D01；定位到原始SourceVersion/RawItem及技术方法。
+2. L1 ReadUnit：技术读取产生的页、区域、文本范围、音视频时码或其他机器读取单元，属于D01；唯一身份为read_unit_id，受G1用途和范围控制。
+3. L2 ReadingUnit：一件作品内部的卷、篇、条目、图幅、新闻版面、嵌套文献或其他专业阅读单元，属于D02；唯一身份为reading_unit_id，可有父子结构、H分类及分类版本。
+4. MaterialEvidence：一条材料证据观察及其不可变版本，属于D02；唯一身份evidence_id，表达某来源声音在精确范围内“说了什么/显示了什么”，不是世界实体、事实或D03 Claim。
+5. ReadUnitEvidenceLink：把一条MaterialEvidence的一个有序片段精确关联到一个或多个L1 ReadUnit，保存所选区段、G1资格、用途及定位Schema版本。
+6. MaterialMention：从材料观察中抽取的人名、地名、时间、物件、数值等字面提及；保留原文、位置、精度和不确定性，不直接生成world.entity_id。
+7. G2 GateAudit：针对MaterialEvidence具体Revision、输入指纹、用途与范围的独立资格审查；不得以ReadRun成功、ReadUnit存在、evidence.maturity或旧G2 PASS替代。
+
+强制命名区分：L1字段read_unit_id指向D01读取单元；L2字段reading_unit_id指向D02专业阅读单元。二者不得改名混用、共用一张表或仅凭相同字符串建立关系。MaterialEvidence可同时引用source_version_id、raw_item_id、reading_unit_id，并通过ReadUnitEvidenceLink关联read_unit_id。
+
+### 19.7.3 D02处理流程与输入冻结
+
+D02处理前必须核验：
+
+- 精确SourceVersion、RawItem及原件身份；来源动作权利覆盖本次machine_read、retain及实际处理所需用途；
+- 当前G0/G1审计与资格：对象类型、ID、Revision、输入指纹、消费方法版本、purpose、allowed_extent、撤权状态全部匹配；
+- L1 ReadRun/ReadUnit的原始定位、方法版本、工具配置、质量画像及当前有效G1；
+- 作品结构边界、主/次H类型候选、嵌套单元、转引关系与未知项；
+- 当前D02分类字典版本、观察方法版本、引文/整理规则版本及本次输入manifest_hash。
+
+处理顺序：有效L1引用→建立/复用L2 ReadingUnit→追加分类决策→保存嵌套/转引依赖→形成MaterialEvidence观察版本→建立有序L1链接→记录字面提及、话语声音、时间层次、技术/历史不确定性→冻结输入指纹→提交G2候选→独立G2裁决→仅对PASS的用途/范围交接D03。
+
+### 19.7.4 逻辑数据结构与既有物理对象映射
+
+以下遵循D02现行L2持久化合同；物理列、索引、外键、触发器及Migration仍须按生产Catalog核验，不能把设计目标当作已应用Schema。
+
+**保留并扩展evidence.material_evidence**
+- 既有字段保留：evidence_id、source_id、source_version_id、raw_item_id、locator、media_region、modality、raw_excerpt_or_region、literal_reading、normalized_text、research_proposition、source_voice、evidence_type、temporal_applicability、spatial_applicability、uncertainty、extraction_method、maturity、created_at。
+- 目标补充：reading_unit_id（指向D02 L2阅读单元）、assertion_kind、voice_basis、quote_review_status/ref、evidence_version_no、input_fingerprint、supersedes_evidence_id。
+- 证据更正采用新增MaterialEvidence行；旧行及其链接、G2审计不覆盖。maturity只表示知识成熟度，不是G2资格。
+
+**D02五类逻辑实体**
+1. evidence.reading_units：reading_unit_id、source_version_id、raw_item_id、parent_unit_id、unit_path、unit_kind、primary_h_type、taxonomy_version、classification_status、classification_basis、created_at。父子结构不可循环，同一来源版本内unit_path稳定。
+2. evidence.classification_decisions：decision_id、reading_unit_id、primary_h_type、alternatives、basis、taxonomy_version、status、decided_at、supersedes_decision_id。分类变更追加记录，不覆盖历史。
+3. evidence.read_unit_evidence_links：link_id、evidence_id、read_run_id、read_unit_id（D01 L1）、selected_extent、extent_order、g1_decision_id、allowed_purpose、locator_schema_version、created_at。一个Evidence可跨多个ReadUnit，按extent_order稳定排序。
+4. evidence.material_mentions：mention_id、evidence_id、mention_kind、literal_text、span_in_evidence、precision、uncertainty、created_at。必须回指证据局部，不强制绑定World实体。
+5. evidence.reading_unit_dependencies：dependency_id、from_reading_unit_id、to_reading_unit_id或external_source_version_id、relation_kind、certainty、basis、created_at。记录引书、转录、刊载、翻译、编辑、同源副本及未知依赖。
+
+不为每个H类新建证据表；不复制整篇L1 OCR至MaterialEvidence；不将dependency_refs JSON当作权威多对多关系存储。若真实Catalog已存在等价结构，优先映射复用；只有证明无等价对象且现合同无法承载时才提新增对象。
+
+### 19.7.5 材料观察字段、话语声音与认识边界
+
+每条MaterialEvidence至少明确：
+
+- source_voice：谁在材料中说/写/描绘（作者、编者、采访对象、机构、传闻来源、图说作者等），不得用提交者身份替代材料声源；
+- assertion_kind：记载、转述、传闻、法规、广告、回忆、图说、测量报告、艺术表达等陈述性质；
+- literal_reading：可回指的原文/原貌片段；normalized_text：整理/规范化文本；两者分栏，禁止静默改写；
+- research_proposition：研究者对材料内容的有界观察，不是已确认史实；
+- locator：精确页、图幅、bbox、行列、时码、帧、行键或现场位置；定位Schema与单位必须明确；
+- temporal_applicability/spatial_applicability：区分材料记载时间、所述事件时间、观察时间、适用时间；区分文本地名、空间关系主张和可验证几何；
+- source_dependency_refs：转引、辑录、翻译、同源副本、版本关系；同源材料不得伪装独立见证；
+- uncertainty：疑字、缺页、范围、推断、来源依赖、精度、反证及未决问题；
+- extraction_method：D01方法、D02阅读方法、工具版本、配置摘要、分类/核校规则版本。
+
+H分类是某个专业阅读单元的阅读路径，不是载体、主题或Evidence永久本体标签。允许H-UNRESOLVED及局部HOLD；分类未决不允许AI改写原文或强制进入确定类别。
+
+### 19.7.6 Evidence版本、依赖与有序定位
+
+- MaterialEvidence每次实质修订生成新evidence_id，使用supersedes_evidence_id连接旧版本；输入指纹变化时不得沿用旧G2资格。
+- ReadUnitEvidenceLink属于某个具体Evidence版本；修订Evidence不自动迁移旧链接，须重新选择区段、核验G1用途及定位。
+- 跨页/跨图/跨帧引文必须按片段建立多条有序链接，不以单个起止页代替片段完整性。
+- ReadingUnit依赖关系应区分内部父子、同一作品其他单元、外部SourceVersion、转引/翻译/编辑/刊载等；certainty与basis必填，未知不等于无依赖。
+- G1失效、SourceVersion修订、RawItem替换、权利撤回、ReadUnit定位变化或工具/方法重大变化时，仅对实际依赖的Evidence×用途×范围触发needs_revalidation；无关独立观察不全域撤销。
+- 支持/反驳/语境化关系不得在D02直接写成D03世界主张；D03 ClaimEvidenceLink继续由D03负责。D02只提供材料陈述、证据候选和反证线索。
+
+### 19.7.7 G2独立资格与D02→D03交接
+
+G2审计至少绑定architecture_generation、stage=D02、gate_code=G2、object_id=evidence_id、object_version/artifact_revision、input_fingerprint、rule_version、decision_id/version、production/consumer method version、purpose、allowed_scope、G0/G1上游资格快照、证据/依赖快照、result、checked_at、reason_codes及Reviewer身份。
+
+状态分离：
+- 观察产出：UNASSESSED；
+- G2裁决：PASS/HOLD/REJECT；
+- 已通过资格因上游变更/撤权而失效：REVOKED；
+- PASS只覆盖精确Evidence Revision、用途、范围和输入指纹；不得传播到整篇作品、其他引文或其他用途。
+- HOLD保留缺项、原因和恢复条件；REJECT针对伪造、伪称核校等违规，不把无法判读或分类未决一概判为REJECT。
+
+D02交付D03最小包：source_id、source_version_id、raw_item_id、evidence_id/evidence_version、H分类与依据、L2 text_unit_path、L1 read_unit_links、selected_extents、quote/normalization、source_voice、assertion_kind、research_proposition、mention_strings、temporal/spatial_applicability、source_dependency_refs、technical/historical_uncertainty、当前G0/G1/G2决策、allowed_purpose、allowed_extent、manifest_hash。
+
+D03接收的是“某来源在某范围内作了某项陈述”的材料主张，不是已确认实体、事件、因果或历史事实。身份匹配、时空约束、来源独立性与世界关系由D03负责；需要修正原文观察时回送D02追加新Evidence Revision，不允许D03倒填或改写原始观察。
+
+### 19.7.8 FE、API、身份权限与审计
+
+- FE提供作品结构树、H分类候选与理由、原文/整理文本对照、引用区段、来源声音、时间层次、转引关系、材料提及、疑点/反证、G1/G2用途状态和D03交接预览。
+- API写入由可信Session/已授权M5 Worker派生身份；客户端不得指定G2 PASS、Reviewer身份、输入指纹、Evidence成熟度或G1资格。
+- MaterialEvidence写入、ReadingUnit分类、ReadUnitEvidenceLink、MaterialMention及依赖记录分别按Project/对象/用途授权；跨Owner、跨Project或越权访问默认DENY。
+- Reviewer必须具备针对Evidence Revision、Project、用途及动作的有效GovernanceGrant；生产者/Agent不得自审签发G2。
+- 读取和交接API每次重核SourceVersion、RawItem、ReadUnit Revision、G1/G2资格及当前权利；引用历史版本不等于允许当前消费。
+- 审计链可从HTTP request/correlation_id追溯至M5 Task/ProductionRun、D01 ReadRun/ReadUnit、D02 MaterialEvidence Revision、链接/分类/依赖、G2 GateCandidate/GateAudit、ExecutionReceipt及D03交接包。
+
+### 19.7.9 异常、恢复与工程/真实运行验收
+
+必须处理：Source ID冲突、SourceVersion/RawItem缺失、L1 ReadUnit缺失/失效、L1/L2 reading_unit_id混淆、跨页链接漏段、G1撤权、旧代际G2、输入指纹漂移、引用超出许可范围、原文与整理文本不一致、声源未知、转引伪装独立来源、H分类未决、时间/空间范围不明、MaterialEvidence孤儿行、重复提交、并发修订、审计链断裂。
+
+**工程施工验收（隔离环境）**
+- L1 ReadUnit与L2 ReadingUnit分层FK和双向定位测试；
+- Evidence新增/修订/超越关系、旧版本不可变及链接不自动继承；
+- 178条历史结构缺项的诊断分类样本，不进行自动猜测补链；
+- 支持/反驳/语境化、同源转引、跨页/跨帧多段定位及H-UNRESOLVED；
+- G1失效、G2旧代际/错用途/错范围/错指纹、来源撤权与方法换版负向测试；
+- 无Reviewer Grant、跨Project、Agent自签G2、D03越权改写L2观察负向测试；
+- D02交接包完整性与D03消费边界读回。
+
+**真实生产运行验收（独立授权后）**
+- 先确认生产Schema/Migration、L1与L2真实对象映射、D02 Worker/Pool/Reviewer身份；
+- 对历史178条逐项分类归因，保留167条缺关联与1条Source ID冲突原貌，只有证据充分时才建立精确关联；
+- 以授权真实材料运行D02并复算定位、输入指纹、Evidence Revision、G1/G2、交接包及Runtime关联；
+- 验证来源/权利/G1变化对受影响Evidence用途资格的即时阻断和定向重审；
+- 生产数据回填、Schema/Migration/G2签发、运行与部署均须另行授权。
+
+### 19.7.10 当前HOLD与本项结论
+
+KNO-003设计补充不改变178条MaterialEvidence的生产现状；11条已有结构关联、167条缺关联、1条Source ID冲突均须保留原始数据并逐条证据归因。当前代码仅证明局部C01/H05路径和G2候选提交存在，不证明完整H分类、L2五类实体、G2独立资格及D03交接已生产通过。第三步相关生产HOLD继续保持。
+
+## 19.8 KNO-009｜L8活态文化新痕迹：参与线索、来源候选、D00审查与正式L0准入隔离
+
+### 19.8.1 Owner输入、历史结论与边界
+
+| 输入/证据 | 内容 | 本次落实 |
+|---|---|---|
+| Owner正式产品输入 | 用户贡献是研究线索，不自动成为历史事实；身份/资格认证只服务平台管理与合规，不代表资料可信度；可信度由来源、证据、交叉核查和研究过程判断；隐私、同意、用途/范围、公开、署名/匿名、撤回必须明确；L8候选经D00审查，不直接写L0正式Source或Truth | 作为本节不可变产品约束，不重复提交Owner裁决 |
+| KNO-008已补设计 | 复用consented_feedback/StudioAssetRevisionV1、同意快照、九动作权利、Reviewer对象授权及撤回；不新建L7/L8 Schema、Participation表或平行API | KNO-009直接承接，不再造第二贡献数据真源 |
+| 第二步初轮/独立复核 | KNO-009部分实现；FE/DATA缺失，BE仅有纯函数辅助 | 不把纯函数、Studio草稿或D00目录候选升级为L8闭环 |
+| D00专业合同 | D00负责来源发现、合法获取、身份/版本、权利与依赖登记；D00不做OCR、内容理解、历史事实裁决或人文叙事。L0具体成果及G0是分离对象；G0按具体资产/版本×D01读取用途×权利/内容范围独立裁决 | 贡献只能作为D00候选输入，不可直接创建正式L0或G0 PASS |
+| 当前M5实现 | consented_feedback是既有StudioAssetRevisionV1类型；Studio Asset Repository当前仅校验基础consent=true、withdrawal_allowed=true及非空文本；Source Discovery Repository已有source_needs、resource_catalog、candidate_verifications、acquisition_attempts、acquisition_coverages等候选/事件写入口 | 复用既有对象，扩充受控字段/引用；不新建source_leads平行表 |
+
+### 19.8.2 L8候选的唯一身份与对象层级
+
+1. **原始用户贡献**：以KNO-008既有consented_feedback StudioAssetRevisionV1为唯一提交与撤回真源；每次内容变更新建不可变AssetRevision，不另建LivingTrace正文表。
+2. **LivingTrace候选语义**：是该consented_feedback Revision在L8用途下的受控解释/候选状态，不是正式Source、MaterialEvidence、World Entity、Claim或Truth。它必须携带精确Studio asset_id/revision_id/content_hash、用户主动动作、同意快照、权利范围、来源自述与不确定性。
+3. **D00来源需求**：当贡献包含可核验来源线索时，D00可基于该精确Revision形成source.source_needs，描述研究问题、范围、现有存量缺口与权利边界。
+4. **D00目录候选**：D00按既有source.resource_catalog登记候选来源条目，evidence_ref精确指向Studio Asset Revision；候选可处于catalog_found、metadata_only、restricted、unknown等目录状态，不代表来源已取得或可读取。
+5. **获取尝试与覆盖**：合法获取动作通过既有source.acquisition_methods、source.acquisition_attempts、source.acquisition_coverages追加记录；未取得、部分取得、受限、不可用等状态必须如实保留。
+6. **正式L0**：只有D00独立完成来源身份/版本/原件/权利/依赖核验并经独立G0针对具体D01用途批准后，才可形成正式Source/SourceVersion/RawItem交接；L8候选自身不直接写入正式Source或G0 PASS。
+7. **L2/D03**：只有经过D00→G0→D01→G1→D02→G2的正式来源与材料观察链，才可进入D03历史世界建构；贡献者身份或L8审核状态不得替代G2/G3。
+
+### 19.8.3 提交类型、候选内容与真实性边界
+
+支持的L8线索类型沿用KNO-008 participation.event_type与既有Studio资产，不新增独立资产类别：
+- FIELD_OBSERVATION：对地点、器物、作品、材料或体验的现场观察；
+- PLACE_MEMORY：地方记忆、地名/旧称、河道/街巷变化等个人记忆；
+- ORAL_HISTORY_LEAD：口述史/访谈线索或可联系的口述者信息；
+- LIVING_PRACTICE：当代习俗、工艺、节庆、饮食、行业或日常实践观察；
+- MEDIA_CONTRIBUTION：用户拥有或获授权的照片、音频、视频、文本等资料线索；
+- WALK_RECORD：用户主动记录的行走/现场体验及自述位置；
+- CURATION_INTENT：用户提供的策展主题或希望研究的文化关联线索。
+
+每条候选必须分离：
+- user_assertion：贡献者自己说了什么；
+- observed_content：提交物实际可见/可听/可读内容；
+- source_identity_claim：用户对来源、作者、时间、地点、版本的自述；
+- machine_observation：系统能实际核验的文件元数据、哈希、时间戳、定位等；
+- external_reference：可追溯机构/目录/出版物/第三方链接；
+- uncertainty_and_conflicts：无法确认、相互矛盾、记忆误差、转引关系、时间空间不确定性。
+
+不得把用户自述直接标成machine_verified；不得把系统账户认证当作贡献内容的可信度分；不得把GPS轨迹自动当作历史路线；不得把同一内容被多人重复提交视为独立来源或交叉验证。
+
+### 19.8.4 D00候选路由与状态机
+
+L8候选到D00分两条受控路径：
+
+**A. 研究线索型（尚无可读取原件）**
+1. 用户明确选择“提交为研究线索”，确认本次同意快照允许D00查看指定内容/元数据；
+2. 系统以精确Studio Asset Revision建立D00待审任务引用，不复制全文或媒体字节；
+3. D00核查研究问题、候选来源、来源需求、权利边界和是否已有存量；可创建source.source_needs；
+4. 仅当存在可描述的目录/来源候选时，D00才调用既有resource_catalog登记候选并以evidence_ref回指Studio Revision；无候选来源时保留needs_owner/needs_information，不制造空目录条目；
+5. D00 Y03候选核查结果仅为admissible、needs_owner或rejected；Y06处置selected/deferred/excluded。admissible只表示来源发现/获取方向可继续，不代表历史内容真实；
+6. 用户补充来源信息或撤回后，追加新AssetRevision/撤回事件与D00候选更正记录；不得覆写原始审计。
+
+**B. 用户提交物本身可能成为原始来源**
+1. 先核对用户对该照片/录音/文献/实物记录的权利、授权、内容范围、处理动作与保存期限；
+2. 若用户明确授权D00进行获取/登记，D00执行既有原件读取、字节数/SHA、Source/SourceVersion/RawItem绑定与来源身份分层；
+3. D00完成来源取得、缺失范围、权利/依赖与获取账后，提交独立G0候选；G0只对具体SourceVersion×D01方法×用途范围裁决；
+4. G0未PASS、原件未验证或授权不覆盖目标用途时，候选停留在D00/L8，不得进入D01正式读取；
+5. 即使G0 PASS，也只授权对应D01读取动作，不证明用户陈述为真；后续仍须G1、D02、G2及D03独立研究。
+
+D00的既有source_needs/resource_catalog/candidate_verifications/acquisition_attempts/acquisition_coverages是候选发现与获取账，不是L8贡献正文真源，也不等于正式Source/SourceVersion/RawItem。当前verifySourceIntake处理已登记且已核验原件；对尚未取得的线索，须走目录候选/需求审查，不伪装成已取得原件。
+
+### 19.8.5 状态分层与权限分离
+
+L8贡献生命周期（内容/参与状态）：
+- DRAFT：用户私有草稿；
+- SUBMITTED：用户明确提交并固定同意快照；
+- D00_TRIAGE：D00在授权范围内审查线索；
+- NEEDS_INFORMATION：缺来源、权利、范围或身份层信息；
+- CANDIDATE_FOR_ACQUISITION：可继续来源发现/合法获取；
+- DECLINED：本次线索不进入D00后续处理，保留原因与审计；
+- WITHDRAWN：用户撤回，停止新的未授权处理和下游消费。
+
+D00候选状态、获取状态、G0资格和历史事实可信度是四条不同状态轴：
+- D00 candidate_verification的admissible不等于G0 PASS；
+- acquisition_attempts的acquired_verified不等于G0 PASS；
+- G0 PASS不等于历史内容为真；
+- D02 G2 PASS只证明材料观察质量；
+- D03/G3才对世界主张作独立审查；
+- 贡献者账号/身份资格只服务平台管理、合规和反滥用，不给资料加可信度权重。
+
+权限分层：
+- 贡献者只管理自己的提交、同意、可见范围与撤回；
+- D00 Reviewer仅可读取明确授权且范围匹配的候选引用，并记录来源发现/权利/获取审查，不得替贡献者扩大许可；
+- D00/G0签发者与来源发现生产者分离；D00 Reviewer不能代替G0签发；
+- D01/D02/D03消费者只能读取各自有效资格范围内的精确对象；
+- Platform Operator不能因运营角色越权读取PRIVATE内容或代签历史事实资格；
+- PUBLIC展示、署名、匿名、Provider外传均须分别有明确授权，且公开展示仍需D05/G5及PublishedPointer。
+
+### 19.8.6 FE、API与用户可见体验
+
+- Personal Space显示本人贡献、同意版本、用途/范围、可见性、署名方式、D00处理状态、补充信息请求、拒绝原因、撤回入口及已发生的下游使用摘要。
+- 用户提交前明确区分“私密保存”“提交给D00审查”“允许研究处理”“允许公开展示”“允许外部Provider处理”；不得默认勾选。
+- 提交后显示“研究线索/待核验”，不得显示“已认证史实”“已入库知识”或“可信贡献者”徽章。
+- D00工作台只显示被授权的候选引用与最小必要内容；可查看来源自述、文件/元数据核验状态、权利范围、已有存量、依赖与未知项；不显示不必要个人身份信息。
+- API从可信Session派生Principal，读取精确AssetRevision；请求中不得指定Owner、审核者、G0结果、source_id或SourceVersion最终身份。
+- D00回执返回need_id、catalog_entry_id（如创建）、verification_id、acquisition_attempt_id（如执行）、当前候选状态、缺项及下一动作；不返回历史事实真伪结论。
+- 用户撤回后立即隐藏/阻断相应未授权用途；若内容已合法形成不可删除的审计/研究引用，必须显示保留依据、脱敏范围及已传播对象，不得承诺删除外部副本。
+
+### 19.8.7 数据持久化、撤回传播与跨工作面
+
+- L8贡献正文及同意：复用studio.asset_heads/studio.asset_revisions的consented_feedback，不建LivingTrace、Participation、Consent或SourceLead平行表。
+- D00研究需求与候选来源：复用source.source_needs、source.resource_catalog、source.candidate_verifications及既有方法/获取/覆盖账。
+- 原件与正式来源：只在D00合法取得、身份/版本/权利验证后使用source.sources/source.source_versions/source.raw_items；不得在L8提交时直接写入。
+- G0/G1/G2：复用control.gate_candidates/gate_audits及对应独立Selector；任何L8状态不写入Gate结果。
+- 撤回：沿KNO-008 withdrawFeedback创建不可变终态StudioAssetRevision；撤回事件需携带asset/revision、同意快照、撤回时间、主体、原因、影响范围与correlation_id；下游D00候选、获取处理、D01读取、D02 Evidence及D03引用按实际依赖关系阻断新消费/重审。撤回不删除原始审计，不得只改Studio页面显示。
+- 跨工作面：Personal Space负责用户查看/管理；Studio负责研究线索提交上下文；Admin仅展示D00待处理治理队列及授权范围，不复制贡献正文；EXP/Agent可提示提交线索但不得自动提交或代签同意；WATCH/D05不得直接公开L8候选。
+
+### 19.8.8 异常与风险控制
+
+必须覆盖：提交者无内容权利、同意版本缺失、用途/范围不清、第三方个人信息、未授权音视频/定位、来源自述与文件元数据冲突、候选来源不存在、同源重复提交、贡献者撤回、D00已开始处理、D00拒绝、获取失败/部分取得、G0拒绝/范围受限、D01/G1失效、下游已有引用、跨Owner越权、Reviewer自审、公开权限缺失、Provider外传不允许、未知结果/重试重复。
+
+处理原则：
+- 任何必要授权/权利不明即HOLD，不以“用户上传”推定拥有版权；
+- 候选重复可建立重复关系或提示，不自动合并贡献者/来源身份；
+- D00拒绝只结束本次来源候选处理，不否定用户生活记忆或文化体验本身；
+- 撤回后按依赖闭包阻断后续消费；已公开或外传的内容需记录可执行撤回范围与不可撤回限制；
+- 处理失败保留原候选与失败原因，用户可补充后创建新Revision/新尝试，不覆盖历史。
+
+### 19.8.9 工程施工验收与真实运行验收
+
+**工程施工验收（隔离环境）**
+- 复用consented_feedback Revision，确认不新增L8/LivingTrace/SourceLead/Consent表和第二API；
+- 无同意、过期同意、用途不匹配、无版权证据、无D00权限、跨Owner访问均失败关闭；
+- 研究线索型与用户原件型两条D00路由；未取得原件时不创建正式Source/RawItem；
+- source_needs/resource_catalog/candidate_verifications/acquisition_attempts/acquisition_coverages各自身份与状态不混用；
+- admissible/needs_owner/rejected与selected/deferred/excluded组合、补证、纠错及重复幂等；
+- G0未PASS、G0用途/范围不匹配、G1/G2失效、撤回后D00/D01/D02/D03读取均阻断；
+- 公开/署名/匿名/外传权限独立校验，WATCH/G5不消费候选线索；
+- 撤回前后用户视图、D00队列、下游依赖、审计和历史Revision一致。
+
+**真实生产运行验收（独立授权后）**
+- 核验Studio迁移、备份恢复、Owner/RLS/Grant与真实Session身份；Personal/Studio相关第三步HOLD不得跳过；
+- 以用户明确授权的真实贡献样本执行提交→D00审查→候选来源→获取/不获取分支→G0独立裁决→后续D01/D02限定消费；
+- 逐项读回AssetRevision、同意快照、SourceNeed/Catalog/Verification/Acquisition、GateAudit、撤回及下游失效事件；
+- 验证用户撤回、权利变更、候选拒绝、G0失效及下游历史引用的真实处理；
+- 任何生产提交、数据写入、真实来源获取、Gate签发、公开发布或部署均须另行授权，本节不构成授权。
+
+### 19.8.10 当前HOLD与本项结论
+
+KNO-009设计补充承接KNO-008，不表示当前L8贡献提交、D00候选回流或真实撤回传播已经完整实现。现有consented_feedback仅有基础保存/撤回能力；完整同意快照、Reviewer范围授权、D00来源候选映射、跨域撤回失效及Personal迁移/备份恢复仍待工程/生产验证。用户贡献始终是线索，不自动成为Source、Evidence、Entity、Claim或Truth。第三步相关生产HOLD继续保持。
