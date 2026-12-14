@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.38**
+- 内容版本：**V1.39**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.25
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
@@ -14,6 +14,7 @@
 - **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-11现状。当前代码/数据库/API/权限/运行事实以§13.3—§13.9、§14、§18.2和§18.5为准；较早章节的设计目标继续有效，但与当前物理实现冲突时必须先区分设计目标与实际状态，不得把旧快照当作当前事实。
 
 - 本轮修订日期：2026-12-14
+- V1.39增量（生产证据数量复核修正）：依据第三步生产差异定向核查台账及第五步准备审查报告，修正KNO-013为97条world.claim_revisions（均缺epistemic_status，8条asserted_time_json非空），不再误记为0；修正KNO-016为89条relation_claims且time_scope/space_scope为空对象；补充KNO-015生产world.events为0、world.changes为55，KNO-019为14条today_photo且space_scope为空，KNO-018历史空间主张为0、98/106实体仅有textual_position且MaterialEvidence空间适用字段全空。仅校正证据数量/边界，不改变设计结论，不解除HOLD。
 - V1.38增量（MAB第五步第六批设计补充）：新增§19.19 KNO-004 D03世界建构工作台、§19.20 KNO-005 D04人文发现工作台及§19.21跨阶段独立资格/恢复/消费边界；明确W01—W10/A01—A12专业方法、N01—N06技术作业、G3七用途/G4五用途、M5六阶段Gate物理映射、Adapter PASS与Gate PASS的差异，以及当前W07/A06窄实现限制。生产HOLD不解除；仅修改B3文档。
 - V1.37增量（MAB第五步第五批设计补充）：新增§19.15 KNO-011来源可回溯、§19.16 KNO-012证据/反证并存、§19.17 KNO-013认识状态管理及§19.18三项跨域统一合同；复用world.dependency_edges、claim_evidence_links、conflicts、provenance_assessments、claim_revisions与D03 W10/G3，不新建第二来源图/证据图/状态真源。964条旧依赖边、7条全supports链接、97条缺epistemic_status字段和ClaimRevision空记录保持HOLD。
 - V1.36增量（第四批设计二次核对修正）：补充KNO-016关系主张与KNO-017时间主张的认识状态/权限动作分离，以及KNO-018空间主张的受控写入、空间验证与Reviewer职责分离；不改变领域对象和数据真源，不解除生产HOLD。
@@ -6138,7 +6139,7 @@ KNO-009设计补充承接KNO-008，不表示当前L8贡献提交、D00候选回�
 | 证据层 | 事实/结论 | 本次设计边界 |
 |---|---|---|
 | 第二步初轮/独立复核 | KNO-015部分实现；独立复核确认部分实现 | 保留初轮与复核结论，不把events/changes两张表存在视为事件研究闭环 |
-| 现有World基线 | world.events含event_id、event_type、canonical_label、subject_entity_id、time_scope、space_scope、attributes、maturity；world.changes含change_id、subject_entity_id、change_type、before_state、after_state、time_scope、expression_rule、maturity | 按D03 L3合同复用稳定对象容器，历史状态和判断版本使用ClaimRevision |
+| 现有World基线 | world.events含event_id、event_type、canonical_label、subject_entity_id、time_scope、space_scope、attributes、maturity；当前生产world.events为0条，world.changes为55条。world.changes含change_id、subject_entity_id、change_type、before_state、after_state、time_scope、expression_rule、maturity | 按D03 L3合同复用稳定对象容器，历史状态和判断版本使用ClaimRevision |
 | D03 L3合同 | 已明确ADD world.event_participations与world.claim_revisions；事件参与角色是主张，不因主事件同年而成立 | 采用事件锚点+参与主张+版本证据，不再创建第二事件体系 |
 | 当前证据限制 | 生产运行未证明事件参与、完整前后值、时序、证据与G3形成闭环 | 本节是设计目标；不把任何事件/变化行视为历史事实 |
 
@@ -6210,7 +6211,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 
 ### 19.10.1 历史结论与生产事实
 
-第二步初轮/独立复核均为部分实现。现有world.relation_claims提供relation_claim_id、relation_type、subject_entity_id、object_entity_id或object_value、time_scope、space_scope、expression_rule、maturity等基础对象。第三步生产观测90条relation_claim缺upstream_refs，修订级关系链不足；此事实不代表每条关系必然错误，只表示来源/版本依据链缺项。
+第二步初轮/独立复核均为部分实现。现有world.relation_claims提供relation_claim_id、relation_type、subject_entity_id、object_entity_id或object_value、time_scope、space_scope、expression_rule、maturity等基础对象。第三步生产观测为89条relation_claims，time_scope与space_scope均为空JSON对象；修订级关系链和来源依据仍不足。此事实不代表每条关系必然错误。
 
 ### 19.10.2 关系主张的唯一模型
 
@@ -6264,7 +6265,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 
 ### 19.10.6 当前HOLD与结论
 
-90条relation_claim无upstream_refs保持原貌；不得通过名称相似、同一时间、同一空间或材料共现自动补齐来源。KNO-016设计复用KNO-014 EntityRevision与KNO-003 Evidence/G2边界，正式生产资格待独立验收。
+89条relation_claims的time_scope与space_scope为空对象保持原貌；不得通过名称相似、同一时间、同一空间或材料共现自动补齐来源。KNO-016设计复用KNO-014 EntityRevision与KNO-003 Evidence/G2边界，正式生产资格待独立验收。
 
 ## 19.11 KNO-017｜时间主张管理：多重时间语义、历法换算、精度区间与时序冲突
 
@@ -6341,7 +6342,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 
 - 现有world.historical_space_claims包含subject_entity_id、claim_type、geometry_claim、spatial_relation、time_scope、precision、uncertainty、expression_rule、maturity等基础字段；历史空间Evidence Repository明确返回geometryRenderable=false，列出method_ref、valid_extent、control_basis、spatial_reference、epistemic_status、rights_and_qualification_refs、claim_provenance为缺失物理字段。
 - 当前API-018只读服务将textual position、spatial relation、geometry claim分开；不把文字转坐标，不把未验证JSON当作地图几何。
-- 当前生产主张/关联/空间适用证据观测仍为0，PostGIS未安装；历史空间重建旧迁移与world D03对象不能视为同一Schema。
+- 当前生产world.historical_space_claims及空间主张关联/证据观测为0，PostGIS未安装；world.entities有98/106条spatial_scope非空但JSON键仅textual_position，evidence.material_evidence的spatial_applicability全部NULL；历史空间重建旧迁移与world D03对象不能视为同一Schema。
 - 本节不要求强制GIS化，不补造坐标，不把现代地理位置倒推为历史位置。
 
 ### 19.12.2 三类空间主张
@@ -6408,7 +6409,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 
 ### 19.13.1 历史结论与现有对象
 
-第二步初轮/独立复核均为部分实现。现有D03目标world.visual_objects包含visual_object_id、source_id、subject_entity_id、visual_type、asset_ref、literal_reading、time_scope、space_scope、correspondence_claim、maturity。现有旧视觉资产迁移visual_assets/visual_entity_links及其promotion gate属于媒资/链接旧工程域，不与world.visual_objects自动等同。当前视觉对象身份、来源版本、L1/L2定位、时空适用、权利及不确定性映射未形成完整生产证据。
+第二步初轮/独立复核均为部分实现。现有D03目标world.visual_objects包含visual_object_id、source_id、subject_entity_id、visual_type、asset_ref、literal_reading、time_scope、space_scope、correspondence_claim、maturity。第三步生产观测为14条visual_objects，全部visual_type=today_photo，time_scope非空而space_scope为空对象；不能据此证明历史地图/照片/图像对应能力。现有旧视觉资产迁移visual_assets/visual_entity_links及其promotion gate属于媒资/链接旧工程域，不与world.visual_objects自动等同。当前视觉对象身份、来源版本、L1/L2定位、权利及不确定性映射未形成完整生产证据。
 
 ### 19.13.2 视觉对象与被描绘对象严格分离
 
@@ -6710,7 +6711,7 @@ world.dependency_edges的目标字段至少包括：
 
 ### 19.17.1 历史结论与当前事实
 
-第二步初轮/独立复核均为部分实现。第三步审查记录发现97条assertion_payload_json未见epistemic_status键，106条world.entities均为candidate；同时world.claim_revisions当前生产记录观测为0。上述事实不得混为“97条ClaimRevision”或推断为97条主张均为错误；它们说明现有主张载体的认识状态表达和Revision闭环仍未得到生产证明。
+第二步初轮/独立复核均为部分实现。第三步生产审查记录发现world.claim_revisions有97条记录，97条均有assertion_payload_json但未见epistemic_status键，其中8条asserted_time_json非空；106条world.entities均为candidate，world.identity_decisions为0。上述事实不代表97条主张均为错误，只说明认识状态表达和Revision闭环仍不完整。
 
 ### 19.17.2 四类状态轴严格分离
 
@@ -6774,7 +6775,7 @@ ClaimRevision层认识状态建议为：
 
 ### 19.17.7 当前HOLD与结论
 
-97条assertion_payload_json未见epistemic_status键、106条实体均为candidate、claim_revisions当前生产记录为0，均保持原始观测和HOLD。KNO-013建立统一认识状态合同，但不将缺字段自动补成某种状态，不将maturity或G3资格替代认识判断。
+97条world.claim_revisions均有assertion_payload_json且均未见epistemic_status键；其中8条asserted_time_json非空；106条实体均为candidate，world.identity_decisions为0。以上保持原始观测和HOLD。KNO-013建立统一认识状态合同，但不将缺字段自动补成某种状态，不将maturity或G3资格替代认识判断。
 
 ## 19.18 KNO-011—013跨域统一谱系、证据冲突与认识状态合同
 
