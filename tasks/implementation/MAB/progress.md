@@ -4522,3 +4522,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **未执行事项：** 未修改应用代码、数据库Schema/Migration/RLS/GRANT/函数、Storage对象、生产数据、Runtime、环境变量或部署；未执行恢复/修复/发布；未派发本地施工；未启动STC整改。
 - **下一批：** KNO-002、KNO-014；KNO-001/008正式独立Reviewer签署限制继续记录，若后续独立复核改变共享字段，按PLAN登记影响并调整直接依赖。最终唯一《MAB｜定点整改准入清单》尚未形成；工程整改仍未获准。
 
+## 2026-12-14｜MAB第五步第二批KNO-002/KNO-014设计补充与回写
+
+- **授权承接：** 承接Owner于2026-12-14对第五步的正式持续授权；按PLAN原九批依赖顺序完成第二批KNO-002、KNO-014，不新增施工阶段。
+- **输入冻结：** 重新读取B3 V1.31、PLAN V3.21、第五步准备审查报告V1.0、308项矩阵V5.04、D01 C01—C08专业读取规范、D03职责/方法/L3持久化合同，以及当前main相关Repository/Worker代码；生产数据只读证据沿用第三步正式收口记录。
+- **KNO-002设计：** 在唯一B3 §19.5补齐Source/SourceVersion/RawItem/ProductionRun/ReadRun/ReadUnit/MaterialEvidence/Gate对象关系；G0批准方法计划、C01—C08载体定位、输入指纹、状态机、异步执行、幂等、失败重试、Checkpoint恢复、Receipt/Trace、G1用途隔离及工程/真实运行两层验收。明确复用M5既有ProductionRun/Runner/Registry与现有私有读取Repository，不建立第二读取引擎；当前C01/C02局部路径不推断为C01—C08全覆盖。
+- **KNO-002生产证据：** 当前只读观测28条ReadRun、263条ReadUnit；17条ReadRun缺RawItem关联、28条缺上游G0关联，另有1条completed记录缺完整上下文；68条长期RUNNING的production_runs保持第三步HOLD。设计补齐不等于生产数据已修复。
+- **KNO-014设计：** 在唯一B3 §19.6补齐Entity Anchor/EntityRevision/EntityAlias/IdentityCandidate/IdentityDecision/EntityLineage；明确同名/异名候选规则、SAME/DIFFERENT/UNRESOLVED裁决、合并/拆分/回滚、ClaimRevision与EntityRevision分工、Reviewer权限、证据/反证、旧ID兼容和跨域失效。新增物理对象均为设计目标，必须先真实Catalog/迁移核验，不宣称已在生产存在。
+- **KNO-014生产证据：** 当前只读观测world.entities 106条均为candidate，aliases为空，identity_decisions、identity_decision_evidence、claim_revisions均为0；不把候选实体当作确定事实，不将ClaimRevision冒充EntityRevision。
+- **第二轮交叉核对：** 对照D01规范、D03 L3持久化合同、Repository/Worker和第三步生产数据，检查对象身份、Gate权限、Evidence边界、Revision语义、实体合并拆分及异常恢复。结论：设计交叉核对通过，未发现把Gate签发权交给Runner、将ReadUnit等同Evidence、将ClaimRevision冒充EntityRevision或按名称相似自动合并实体的设计路径。该复核由同一执行主体完成，不构成独立外部Reviewer签署。
+- **B3唯一回写：** 同一文件路径/文档ID，内容V1.32；新增§19.5/§19.6。Blob SHA a45d4411496043d4c3bccf175c5225fd83d25e1a；提交0b47c4eb6d830477fdeddefe6e2f6de01c50d43c；提交后回读确认全部子条款存在。
+- **治理同步：** PLAN V3.22 Blob 4bbe201e44ce2b234cf414c54d035ce6e273dd9b；CURRENT V3.22 Blob 8ba118615b7fc2f0d06ae91c614e6c21a91a295b；AUTHORITY_INDEX新增§1.13，Blob 1c3ab1595a9383e066af586122084868ecb2f17e。三者均指向唯一B3 V1.32及下一批KNO-003/KNO-009。
+- **HOLD与授权：** 第三步11项生产HOLD仍A0/B9/C2，全部保留；没有执行应用代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署变更；没有派发本地工程任务或启动STC整改。工程整改及生产写入仍未获准。
+- **下一批：** KNO-003、KNO-009。KNO-003承接KNO-001/002来源与读取链；KNO-009承接KNO-008参与/同意规则及KNO-001/002来源定位。正式独立Reviewer签署限制持续记录。
+
