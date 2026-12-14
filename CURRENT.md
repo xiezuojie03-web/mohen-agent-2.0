@@ -4,16 +4,16 @@
 
 ## 当前权威状态（V3.18校准快照）
 
-- 唯一总体施工计划：tasks/implementation/MAB/PLAN.md V3.18；当前执行链与依赖以PLAN §18.10为准。
-- 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md 内容V1.29（正文设计基线V1.24）；第四步KNO-001—026反向审查26/26已收口，B3正文尚未补图。
+- 唯一总体施工计划：tasks/implementation/MAB/PLAN.md V3.19；当前执行链与依赖以PLAN §18.10为准。
+- 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md 内容V1.29（正文设计基线V1.24）；第四步KNO-001—026反向审查26/26已收口，B3正文尚未补图；第二至第四步交叉核对报告V1.0已形成，KNO-025原“依据冲突”结论已按Owner 2026-12-10内容绑定有效期裁决修正为双消费者用途/资格施工映射缺项。
 - 阶段B：B0—B5成果已由Owner正式签署，继承，不重开。
 - 阶段C：仅STC-00—STC-06；STC-06仍是全平台集成、回归、最终验收与Owner签收门。真实运行验证是STC-06内的证据要求，不新增阶段。
 - M5继承原则：已有真实代码、服务、数据、Runner/Registry、状态机、发布链和生产数据优先KEEP/ADAPT；PDW/R4是体验与接续升级，不是重新开发M5。
 - 308项矩阵：V5.04，初轮审计308/308、独立复核308/308；原有分类计数不变。B3反向审查KNO-001—026见既有条目；第三步生产证据见§4.37、§4.40—§4.57。Blob以本次提交回读为准。
 - 生产差异台账：V0.26；§27—§36记录第三步11领域审查与最终收口。D00生产DB映射已确认；D01—D05实际DB身份仍HOLD；P1函数权限暴露未整改。生产审查只读，任何生产写入、迁移、RLS/GRANT/Storage/Runtime/部署均需单独授权。
-- 当前任务链：第一步权威指针校准完成；第二步308项定向独立复核308/308收口；第三步11领域生产真实运行证据只读审查已收口（AUDIT_COMPLETE_WITH_HOLDS）；第四步B3反向审查26/26收口；第五步必要施工依据补充/整改准入尚未启动。后续严格按PLAN V3.18及对应授权门执行。
-- **当前活动任务：** MAB第三步已完成11/11领域审查并正式收口，状态AUDIT_COMPLETE_WITH_HOLDS。D00 Authority/Gate Reader到mohen-cloud映射已由Supavisor日志确认；D01—D05真实DB身份与完整请求/执行/恢复/终态关联仍HOLD。领域05存在P1：四个Studio SECURITY DEFINER函数默认PUBLIC EXECUTE且Attestor/Runtime具备studio Schema USAGE，未整改。
-- **下一项：** 第三步无剩余审查任务；后续按PLAN V3.18的阶段顺序和授权门执行。本次不自动启动第五步、生产整改或任何部署。
+- 当前任务链：第一步权威指针校准完成；第二步308项定向独立复核308/308收口；第三步11领域生产真实运行证据只读审查已收口（AUDIT_COMPLETE_WITH_HOLDS）；第四步B3反向审查26/26收口；第二至第四步交叉核对已完成；第五步必要施工依据补充尚未启动。后续严格按PLAN V3.19及对应授权门执行。
+- **当前活动任务：** 第二至第四步交叉核对及第五步启动条件判定已完成，正式报告为tasks/results/MAB/MAB_第二至第四步交叉核对及第五步启动条件判定报告_20261214_V1.0.md。第五步结论B：部分达到启动条件；当前只交Owner审阅，不启动补图。第三步AUDIT_COMPLETE_WITH_HOLDS保持不变。D00 Authority/Gate Reader到mohen-cloud映射已确认；D01—D05真实DB身份与完整请求/执行/恢复/终态关联仍HOLD。领域05四个Studio SECURITY DEFINER函数默认PUBLIC EXECUTE且Attestor/Runtime具备studio Schema USAGE的P1未整改。
+- **下一项：** Owner审阅交叉核对报告，确认KNO-025修正及KNO-008/009语义边界；如决定启动第五步，须另行明确授权范围。本次不自动启动第五步、生产整改或任何部署。
 - 第三步领域01—11均已形成审查记录与矩阵/台账回写；领域06—10既有成果继承、不重做。当前生产部署dpl_5LY（源7c301d1）近24小时无Runtime Error，7天历史错误组均归属旧生产部署或Preview；D00 DB映射已确认，D01身份与端到端请求到终态关联仍NOT_VERIFIED/HOLD。
 - 本轮及第三步均为只读生产审查和审计文档回写；未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/函数/Storage/Runtime/环境变量或部署。AUDIT_COMPLETE_WITH_HOLDS不等于生产验收通过或STC-06通过。
 - tasks/implementation/MAB/CURRENT.md在main不存在；不创建平行状态文件。本文件为根状态镜像，PLAN仍是唯一施工权威。
