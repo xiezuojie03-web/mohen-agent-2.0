@@ -20,7 +20,7 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V2.95 | Blob SHA `efdc1be6a2dea9a0e98f61368b7a26533c9bb92c`；本文件§18.10为当前全景执行安排 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V2.95 | Blob SHA `47007932a9cf018b9db35920fe62e767b606b1e0`；本文件§18.10为当前全景执行安排 |
 | 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.29（正文设计基线承接V1.24） | `0aed61cfa814ca6f42a3a250e364d45ff55564ee`；V1.25—V1.29仅同步PLAN指针；KNO-010—KNO-026共17项反向审查见矩阵§4.11—§4.13，B3正文尚未补图 |
 | 308项工程审计矩阵 | V4.80 | `b66be96998306c032fbb2afc1ed26fe7f1815b25`；初轮308/308，唯一能力ID独立复核308/308，剩余0项；§4.33完成STD-R15—R16，§4.34完成最后14项EXP/GL复核；E2E 308/308仍无法验证 |
 | 生产差异专项台账 | V0.6 | `28e5516c6f7217d45f7bbbdaead148871df1c30a`；只读证据，不替代矩阵 |
