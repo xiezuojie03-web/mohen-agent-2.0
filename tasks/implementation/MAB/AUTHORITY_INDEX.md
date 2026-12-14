@@ -20,17 +20,17 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.19 | Blob SHA `2d363cf47d69fb9258c67a8a9b4f27ea1bdbbb78`；V3.19新增§18.10.28交叉核对及第五步准入判定 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.20 | Blob SHA `ea4381646acdcc2a5666998704d7eb7a5b66932b`；V3.20新增§18.10.29第五步启动前准备审查，READY但未授权开工 |
 | 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.29（正文设计基线承接V1.24） | `0aed61cfa814ca6f42a3a250e364d45ff55564ee`；V1.25—V1.29仅同步PLAN指针；KNO-010—026原17项结论保留，KNO-001—009新增反向审查见矩阵V4.81—V4.85 §4.35—§4.36、§4.38；B3正文尚未补图 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；保留308项初轮/独立复核计数；新增§4.56 Runtime日志与§4.57 11领域最终覆盖 |
 | 生产差异专项台账 | V0.26 | `491ffa5c939522717ebbbe02367b89428daa973b`；新增§35 Runtime日志与§36第三步正式收口；D00映射确认、D01身份HOLD、P1权限暴露保留 |
 | 第四步B3反向审查收口报告 | V1.0 | `tasks/results/MAB/MAB_第四步B3施工依据反向审查收口报告_20261214_V1.0.md`；Blob `4845d2d44fc57ad06ff4bb29ef7c7ab63e3e96cc`；KNO-001—026共26/26完成，分类19项缺项、1项冲突、1项工程缺陷、5项依据完整 |
-| 第二至第四步交叉核对及第五步启动条件判定报告 | V1.0 | `tasks/results/MAB/MAB_第二至第四步交叉核对及第五步启动条件判定报告_20261214_V1.0.md`；Blob `e300cedba8879f1b998351ac043a3e32a2188dc5`；KNO-025原冲突判定修正为双消费者用途/资格施工映射缺项；第五步结论B：部分达到启动条件，未授权开工 |
+| 第二至第四步交叉核对及第五步启动条件判定报告 | V1.0 | `tasks/results/MAB/MAB_第二至第四步交叉核对及第五步启动条件判定报告_20261214_V1.0.md`；Blob `e300cedba8879f1b998351ac043a3e32a2188dc5`；记录历史交叉结论，原始Owner待裁决状态由后续正式Owner输入更新，不覆盖本报告历史 |\n| 第五步启动前完整准备审查报告 | V1.0 | `tasks/results/MAB/MAB_第五步启动前完整准备审查报告_20261214_V1.0.md`；Blob `747a4fcdd8e5bd4ad8c1d002a97953bffcb37a09`；20项设计输入、11项HOLD分类、依赖/验收准备；准入READY，未授权开工 |
 | 全栈设计能力清单 | 正文V1.1 | `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；308项设计能力ID基准 |
 | 全平台真实运行能力总清单 | V1.0 | `2671a377ca387c44467dc2a7cecbb872052b079f` |
 | 真实运行能力覆盖与证据审查报告 | V1.0 | 当前基线见PLAN §18.10.1；未验证区域不得推断通过 |
-| 当前状态镜像 | 根目录 `CURRENT.md` | Blob SHA `0cebe152361c377b0dbb8281e230c6ee8d1451ef`；V3.19状态镜像，MAB第三步AUDIT_COMPLETE_WITH_HOLDS |
-| 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA `0b062c1f439ed195f0be08ae6b84fa70610dc336`；已追加第二至第四步交叉核对及第五步启动条件判定回执 |
+| 当前状态镜像 | 根目录 `CURRENT.md` | Blob SHA `f8a309d5ae6687a228d017b8fc66bb568221b8b4`；V3.20状态镜像；第五步READY、等待Owner正式授权；第三步AUDIT_COMPLETE_WITH_HOLDS |
+| 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA待本轮最终回写后同步；本轮准备审查回执将追加 |
 
 下方旧决策条目、阶段报告导航和历史施工记录中的PLAN V1.x/V2.x、B3 V1.1x/V1.2x等版本号，除非本节或PLAN V2.98 §18.10明确列为当前输入，否则均按其原记录时点的历史引用处理。不得据旧引用重设当前施工输入、批次状态或授权。
 
@@ -90,6 +90,8 @@
 | MAB-STC-V18-01 | 历史记录：PLAN V1.58曾为STC-00—STC-06唯一任务合同；现由MAB-STC-V19-01（PLAN V1.59）继承。 | PLAN V1.58 §7.2，历史Blob SHA 923f94ad9391b7cc4853009d1b1ed48b024fa616；B3 V1.8 §11.3—§11.6及§16；MAB-STC-V17-01 | 历史版本与决策追溯 |
 | MAB-STC-V19-01 | 历史任务计划V1.59；其后唯一施工计划依次由V1.60、V1.61继承，当前为V1.62。V1.59仅校准B3 V1.8指针、STC-02实际状态及STC-03 Owner暂缓安排；原40项Mapping、批次依赖和授权门继续有效。 | PLAN V1.59 Blob SHA f639e674a0db596e9ef307fb8370eb05cd6c7fd2；B3 V1.8历史版本；MAB-STC-V18-01 | 历史版本与决策追溯 |
 | MAB-STC-03-BLUEPRINT-01 | Owner授权完成STC-03 Studio/Admin页面基线核查、当前main工程差距识别、B3唯一施工图补全及独立技术审查。STC-03真实施工对象按PLAN V1.57确认，为Studio/Admin，Mapping S-01—S-04、A-01—A-04、M5-01、M5-03；补全后按PLAN V1.59与B3 V1.8执行。STC-03代码施工未启动；Owner当前要求等待STC-02本地效果验收，且STC-03仍须另行批次授权；本任务不授权生产代码/API/Schema/RLS/GRANT/Storage/Runtime/Vercel/部署。 | Owner本轮正式任务指令；PLAN V1.57/V1.59 §7.2 STC-03；B3 V1.8 §11.5—§11.6；PDW-02/04/00及R4；当前main源码证据见progress.md | STC-03后续经授权代码施工及独立验收 |
+
+| MAB-KNO-008-009-OWNER-INPUT-01 | Owner于2026-12-14明确：用户贡献可成为历史研究线索但不自动成为历史事实；资料可信度依来源、证据、交叉核查和研究过程，不以身份认证替代；身份/资格认证仅按平台管理与合规需要；隐私、同意、用途/范围、公开、署名/匿名、撤回必须明确；L8候选线索须经D00审查，不直写L0正式Source/Truth。该产品输入关闭KNO-008/009原产品语义待裁决状态；字段/API/权限/状态机由技术设计负责。 | Owner 2026-12-14《MAB第五步启动前完整准备审查》正式授权；准备审查报告V1.0 §3 | KNO-008、KNO-009及所有依赖参与/贡献/候选来源的第五步设计 |
 
 ## 3. PDW专项责任来源目录
 
