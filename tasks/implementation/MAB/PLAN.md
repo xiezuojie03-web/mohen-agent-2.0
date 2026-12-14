@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.22
-本版更新（V3.22 / 2026-12-14，第五步第二批设计补充）：在唯一B3原文档新增§19.5 KNO-002 L1载体读取合同与§19.6 KNO-014文化实体身份合同，B3升级V1.32；明确M5 ProductionRun/ReadRun/ReadUnit关联、G0批准方法计划、C01—C08读取定位、幂等与恢复，以及EntityRevision/IdentityDecision/EntityLineage、合并拆分和证据沿革。完成第二轮合同/代码/数据证据交叉核对，结论为设计交叉核对通过但正式独立Reviewer签署仍PENDING；生产HOLD不变。下一批按既定顺序KNO-003、KNO-009。
+版本：V3.23
+本版更新（V3.23 / 2026-12-14，第五步第三批设计补充）：在唯一B3原文档新增§19.7 KNO-003 L2材料证据观察/G2交接合同及§19.8 KNO-009 L8活态文化线索/D00候选准入合同，B3升级V1.33；明确L1 ReadUnit与L2 ReadingUnit双层身份、MaterialEvidence追加版本、G2用途/范围资格、复用consented_feedback与D00 source_needs/resource_catalog候选链，不新增L8/SourceLead平行表。完成第二轮专业合同/代码/数据证据交叉核对，正式独立Reviewer签署仍PENDING；生产HOLD不变。下一批按既定顺序KNO-015—019。
 本版更新（V3.20 / 2026-12-14，第五步启动前完整准备审查）：新增正式准备审查报告V1.0；按Owner本次明确的KNO-008/009产品输入收口参与/贡献语义，不再将其列为待裁决；20项设计缺项逐项建立施工输入映射，第三步11项HOLD分类为A0/B9/C2并保留原HOLD；明确第五步任务依赖、唯一B3回写位置、独立复核与工程/真实运行验收标准。最终判定READY，仅表示第五步具备启动条件；第五步正式设计施工仍须Owner另行授权，不修改B3正文、不执行工程整改或生产变更。
 本版更新（V3.19 / 2026-12-14，第二至第四步交叉核对及第五步启动条件判定）：新增正式交叉核对报告V1.0。第二、第三、第四步的原始审计结论均保留；KNO-001—026复核后，KNO-025原“依据冲突”判定因违背Owner 2026-12-10“不按日历到期、按内容/依赖等变化失效”裁决而修正为“双消费者用途/资格施工映射缺项”，最终分类调整为20项设计依据缺项、0项设计冲突、1项工程缺陷、5项依据完整。第五步结论为部分达到启动条件；仅登记候选设计补充范围，KNO-008/009相关语义继续HOLD；本版不启动第五步、不修改B3正文、不执行任何工程或生产整改。
 本版更新（V3.18 / 2026-12-14，完成第三步领域11 Runtime日志审查与11领域最终清点）：生产差异台账V0.26 §35—§36、矩阵V5.04 §4.56—§4.57。确认主应用当前生产部署dpl_5LY近24小时无Runtime Error，7天11组错误均归属旧生产部署或Preview；Supavisor日志确认D00 Authority/Gate Reader连接映射到mohen-cloud；D01—D05实际数据库身份与完整请求到终态关联仍HOLD。第三步状态AUDIT_COMPLETE_WITH_HOLDS，不构成生产验收或STC-06通过。
@@ -1664,4 +1664,18 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **回写验证：** B3 Blob SHA a45d4411496043d4c3bccf175c5225fd83d25e1a；提交 0b47c4eb6d830477fdeddefe6e2f6de01c50d43c；回读确认V1.32、§19.5/§19.6及全部子条款存在。未修改代码、数据库Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署。
 - **当前结论：** KNO-002、KNO-014设计补充已回写，第二轮合同/代码/数据交叉核对完成；正式独立Reviewer签署仍PENDING。第三步11项生产HOLD维持A0/B9/C2，不因设计补充解除；工程整改、STC整改和生产写入均未获准。
 - **下一批：** KNO-003、KNO-009。KNO-003依赖KNO-001/002精确来源与读取链；KNO-009依赖KNO-008参与/同意合同及KNO-001/002来源与定位。任何Reviewer后续意见如改变共享字段，必须登记并同步影响项。
+
+### 18.10.31｜第五步第三批KNO-003/KNO-009设计补充、证据交叉核对与回写（2026-12-14）
+
+- **授权与范围：** 承接§18.10.29-A Owner正式授权，按既定第三批执行KNO-003、KNO-009；不新增阶段，不改变20项范围、依赖顺序或授权边界。
+- **权威输入：** 唯一B3 V1.32、第五步准备审查报告V1.0、308项矩阵V5.04、D02主规/新L2证据化观察与L1关联持久化合同/新G2独立资格与D02—D03交接合同、D00主规/新L0-G0-D01交接合同、D01—D02可信交接合同，以及当前main的private-evidence-stage、Studio Asset Repository、Source Discovery Repository与D00来源候选辅助代码。
+- **KNO-003设计：** 在B3 §19.7明确L1 ReadUnit与L2 ReadingUnit双层身份；保留evidence.material_evidence并按D02合同落实reading_units、classification_decisions、read_unit_evidence_links、material_mentions、reading_unit_dependencies五类逻辑实体；MaterialEvidence修订追加新行、supersedes旧版本；精确绑定SourceVersion/RawItem、L1定位、方法、声音、陈述类型、时间/空间适用范围、转引依赖与不确定性；G2独立绑定Evidence Revision×输入指纹×用途×范围；D03接收有界材料主张，不接收已确认史实。
+- **KNO-003现状核对：** 当前private-evidence-stage已有observeMaterial、linkReading和G2候选提交；Observe路径核验当前G1、SourceVersion/RawItem、原件SHA及精确ReadUnit，但当前局部路径限定C01/H05。D02合同中的五类逻辑实体为设计目标，不代表已全部部署。生产178条MaterialEvidence中11条具备三项结构关联、167条缺关联、1条Source ID冲突，全部保持待证据归因，不自动补链。
+- **KNO-009设计：** 在B3 §19.8承接KNO-008的consented_feedback/StudioAssetRevisionV1作为L8提交唯一身份；L8只表达用户贡献/活态文化研究线索。D00来源需求、目录候选、核查、获取尝试/覆盖复用source_needs、resource_catalog、candidate_verifications、acquisition_attempts、acquisition_coverages；只有D00完成来源身份/版本/原件/权利/依赖核验并经独立G0针对D01用途批准，才可形成正式L0交接。明确不新增LivingTrace、SourceLead、Participation或Consent平行表，不将用户身份认证当作内容可信度，不直接写正式Source或Truth。
+- **KNO-009现状核对：** 当前Studio Asset Repository仅有基础consented_feedback保存校验与撤回终态；Source Discovery Repository已有D00需求、目录、核查、获取和覆盖写入口；当前D00 intake对已登记/已核验原件处理，未取得线索须走目录候选审查，不得伪装已取得。完整同意快照、Reviewer范围授权、跨域撤回传播仍是设计/工程缺项。
+- **第二轮专业合同/代码/数据交叉核对：** 检查D02 G2对象身份、L1/L2字段分离、Evidence追加修订、ReadUnit有序链接、G2与G1独立、D03事实边界；检查D00 source_needs/catalog与Source/SourceVersion/RawItem/G0分离、L8 consented_feedback复用、用户身份/事实可信度分离及撤回传播。结论：设计交叉核对通过；没有新增平行L8/L0真源或将G2/G0提升为事实确认的路径。该复核由同一执行主体完成，不构成独立外部Reviewer签署。
+- **B3唯一回写：** 同一文件路径/文档ID新增§19.7、§19.8，内容V1.33；Blob SHA 4896f4f8b28a26355a94da140d919ddb7e20951b；提交9bc43d9a77f5839b487d21115f9c13d200240195；回读确认所有子条款及L1/L2分层、五类D02实体、G2、D00候选链与无平行表约束。
+- **生产HOLD：** 178条MaterialEvidence关联缺项、Source ID冲突、G2真实签发、D00候选回流、L8同意/撤回传播及Personal/Studio迁移备份恢复均未解除；第三步11项HOLD维持A0/B9/C2。
+- **执行边界：** 仅修改B3设计文档；未修改应用代码、数据库Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地施工、未启动STC整改、未进行生产写入或真实来源获取。
+- **下一批：** KNO-015—019。按既定依赖联合设计实体/事件/关系/时间/空间/视觉对象的身份、Revision、证据、时空语义与跨域依赖；必须继承KNO-014 Entity Anchor/EntityRevision及KNO-003 Evidence/ReadUnit边界，联合校准字段，不得各自新建重复实体或Revision真源。
 
