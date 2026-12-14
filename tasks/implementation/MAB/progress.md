@@ -4342,3 +4342,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态同步：** PLAN V3.01新增§18.10.15，提交`7fdabdee19837f7877ff2fbe1f592cca84ef82f1`，Blob `bace2b8a11adc2970eb4847c15347c3bf7fd101f`；根CURRENT V3.01同步，提交`d090214b92dcdfa7f82878e535e701cfa010eea9`，Blob `619becb37e6b9dc7dd13a8ee23a0f3a2988babe4`；AUTHORITY_INDEX同步，提交`26b2474146d9129c229cb19b2e3933d5320062d5`，Blob `6c1e8983c9ae633a65361ee8cb31e651e571b84a`。
 - **下一步：** 继续权限安全专项，核查RLS/Policy/GRANT/PostgREST/SECURITY DEFINER实际调用链与各业务消费者；随后G5资格、Studio正式发布、D01—D05恢复、长期RUNNING与Runtime日志。所有生产写入、备份生成、恢复演练均须另行Owner授权。
 - **阶段边界：** 第三步仍在进行，不构成生产验收通过或STC-06通过；未修改第四步B3正文/结论，未启动第五步定点补图或生产整改。
+
+
+## 2026-12-14｜第三步生产真实运行证据复测第四批：全域权限安全与SECURITY DEFINER调用链
+
+- **任务范围：** 承接第三步只读授权，核查生产全域RLS/Policy/GRANT、Schema USAGE、角色属性与成员关系、public默认ACL、PostgREST可见性、SECURITY DEFINER函数、实际应用数据库调用路径和Runtime/数据库日志。未修改生产权限、Schema、函数、环境变量或部署。
+- **权威输入：** main PLAN V3.01、矩阵V4.87、生产差异台账V0.9；Supabase项目mohen-cloud（ref fwrhxddcpkibsnmddcfl）；Vercel生产部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1。
+- **核查时间与方法：** 2026-12-14约02:25—02:38 UTC；PostgreSQL只读查询pg_class/pg_policy/pg_roles/pg_auth_members/pg_default_acl/pg_proc/pg_stat_activity/pg_stat_user_functions；Supabase Security Issues；anon/authenticated只读角色模拟；GitHub当前main与生产部署提交源码Blob核对；Vercel Runtime Logs近30分钟查询。
+- **Security Issues：** 当前检查返回9项Critical（Policy存在但RLS关闭）、20项Warning（mutable search_path）、36项Info（RLS启用但无Policy）。9张Critical表涉及control.artifact_content_columns、publication.editorial_decisions/publication_snapshots/withdrawals及studio.director_plans/execution_control_events/execution_controls/submission_snapshots/work_revisions。
+- **public默认授权：** pg_default_acl对public新建表、序列、函数默认向anon/authenticated/service_role授予宽泛权限；当前13/15张public表有anon/authenticated表级权限，但13张均启用RLS。分别以anon/authenticated角色对13张表执行只读COUNT，均为0行；若干表在postgres视角有真实数据。未执行写请求，不推断写请求响应或已发生泄露。
+- **角色与Schema：** mohen_app_runtime为NOLOGIN/NOBYPASSRLS，mohen_m5_worker_login可SET ROLE该角色；app_runtime无publication Schema USAGE和核心表写权限，也无studio.work_revisions/director_plans直接写权限。postgres/supabase_admin具有publication核心写权限且均BYPASSRLS。mohen_gate_authority为NOLOGIN，当前只有postgres可SET ROLE。
+- **受控调用路径：** createAppTransaction执行SET LOCAL ROLE mohen_app_runtime、注入签名Session Token并解析control.current_app_user_id；studio.apply_execution_control使用该路径并核验当前用户/Owner。
+- **直接调用路径：** publication.ts、formal-publication-chain.ts、studio-director.ts、studio-formal-qualification.ts部分关键路径直接queryRows/run；node-pg-client从DATABASE_URL建立pg Pool，不自动切换app_runtime或注入Session Token。生产部署提交与当前main相关Blob一致。若这些直接路径实际成功，需使用高权限连接或未发现的代理机制；实际Vercel连接身份未观察到。
+- **SECURITY DEFINER：** control22、identity14、personal9、publication4、studio29、world1，共79个业务函数全部固定search_path；未发现SECURITY DEFINER缺少search_path。另有20个mutable search_path Warning属于其他函数。publication/studio部分函数有anon/authenticated EXECUTE元数据，但对应私有Schema无anon/authenticated USAGE；不能仅凭EXECUTE推断PostgREST可调用。部分业务函数未在数据库内绑定当前Session/Principal，依赖API路由守卫。
+- **PostgREST/运行边界：** pgrst.db_schemas、pg_settings、pg_db_role_setting、pgrst Schema表及项目元数据均未提供实际exposed schemas清单。pg_stat_activity无可归属Vercel业务连接；pg_stat_user_functions.track_functions=none；Supabase近24小时无Vercel业务SQL身份日志；Vercel近30分钟/api/works、/api/studio与Error/Fatal Logs均无记录。
+- **台账回写：** 生产差异台账V0.10新增§21，提交343b50748aa7fd56200537c5d48cebb415e69752，Blob 5ced8ba203f342c8e08b02766f64c3969f5fc073，已回读确认。
+- **矩阵回写：** 矩阵V4.88新增§4.42，关联ADM-008/009/026/027/031、PER-024、XWK-014/016及WAT-001/005/006/010；原FE/BE/DATA/E2E字段和308项计数不变。提交05d902c6b8517ec0c868a68e8dbd7015ed292392，Blob c0385afd8944c91e5e6227424a451c99849840a3，已回读确认。
+- **状态同步：** PLAN V3.02新增§18.10.16，提交81e3f670b87d79335bedd5df02070a88c7f73b18，Blob feac9af5cedb4001199c64f612dde10c62934b4d；根CURRENT V3.02同步，提交c61df2b1011f8246c021fb0397abf1a98fcbb4eb，Blob 98dceff9bba1ca042e5f1499b6a9e950634601e7；AUTHORITY_INDEX同步，提交adece006d77e52dc1fb1bd2343b2f67aeef140ed，Blob 994d9b3c6443985706b5f8086d16f8f6d0f3cc5a。
+- **下一步：** 进入第六项G5资格专项，核查有效期、撤销、共享资格校验函数及各业务消费者资格使用。实际DB连接身份、PostgREST exposed schemas、SECURITY DEFINER真实调用和跨Owner拒绝保持NOT_VERIFIED/HOLD；任何生产权限修改或写入验证须另行Owner授权。
+- **阶段边界：** 第三步仍在进行，不构成生产验收或STC-06通过；未修改第四步B3正文/结论，未启动第五步定点补图或生产整改。
