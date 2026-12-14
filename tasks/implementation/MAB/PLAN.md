@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.01
+版本：V3.02
+本版更新（V3.02 / 2026-12-14，第三步全域权限安全生产复测第四批新增回写）：生产差异台账升至V0.10 §21，矩阵升至V4.88 §4.42。Supabase Security Issues确认9张表Policy存在但RLS关闭；public默认ACL对anon/authenticated授予宽泛权限，但13张表的匿名/普通用户只读模拟均为0行。发现publication/studio部分直接queryRows路径未经过createAppTransaction，mohen_app_runtime缺少目标Schema/Table权限；若路径实际成功需高权限连接，实际Vercel连接角色尚未取得运行证据。PostgREST exposed schemas、数据库连接身份、函数实际调用及跨Owner拒绝仍NOT_VERIFIED/HOLD。所有生产权限修改继续禁止。
 本版更新（V3.01 / 2026-12-14，第三步Personal生产真实运行证据复测第三批新增回写）：生产差异台账升至V0.9 §20，矩阵升至V4.87 §4.41。当前生产Identity 7表、Personal 12表存在；3个Principal均ACTIVE、3条Account映射均VERIFIED；个人对象数据与RLS/Policy/SECURITY DEFINER结构有证据，真实登录态API闭环仍NOT_VERIFIED。三项Personal Migration不在生产账本，文件标注仅适用于mohen_dev，生产对象来源不可追溯。历史12月9日还原演练PASS但当前生产已135表/50条Migration，当前备份覆盖与还原未验证。所有生产写入/备份/恢复保持HOLD。
 本版更新（V3.00 / 2026-12-14，第三步WATCH生产真实运行证据复测第二批新增回写）：生产差异台账更新V0.8 §19，矩阵更新V4.86 §4.40。重新确认public.watch_sessions生产表仅work_id/playhead/updated_at三列、2条进度记录；RLS已启用但Policy为0，Owner/Revision隔离Migration未应用；生产部署API要求owner_user_id/revision_id及复合冲突目标，存在确定性Schema/API不匹配。实际运行DB角色、登录态API响应、持久化读回与恢复仍NOT_VERIFIED；未发送POST或修改生产环境。第四步B3反向审查KNO-001—026已由并行窗口正式收口，本版仅交叉引用，不覆盖其成果。
 本版更新（V2.99 / 2026-12-14，第四步B3施工依据反向审查正式收口）：矩阵升至V4.85，§4.35—§4.36及§4.38完成KNO-001—009反向审查，§4.39完成KNO-001—026全量分类与第三步生产证据交叉核对；KNO-001—026共26/26完成，最终分类为设计依据缺项19、设计冲突1、工程缺陷但非设计缺失1、依据完整5。正式收口报告已形成。B3 V1.29正文未修改；第五步定点补图尚未启动。第三步生产审查按V0.7继续并行，不将其未完成项推定为当前事实。
@@ -1441,3 +1442,19 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **结论：** Personal身份、对象、RLS/Policy、关键SECURITY DEFINER函数及当前部署调用结构有生产证据；真实业务API行为、跨Owner隔离E2E、Grant生命周期消费和当前备份/还原没有生产回执。三项Personal Migration的生产来源不可追溯，当前备份/还原保持NOT_VERIFIED/HOLD。
 - **下一步：** 继续权限安全专项，重点核查RLS/Policy/GRANT/PostgREST/SECURITY DEFINER实际调用链与各业务消费者；之后G5资格、Studio正式发布、D01—D05恢复、长期RUNNING与Runtime日志。任何生产写入、备份生成或恢复演练均须另行Owner授权。
 - **阶段边界：** 第三步继续进行；本批不构成生产验收通过或STC-06通过，不修改第四步B3正文/结论，不启动第五步定点补图或生产整改。
+
+
+### 18.10.16｜第三步生产真实运行证据复测第四批：全域权限安全与SECURITY DEFINER调用链（2026-12-14）
+
+- **权威输入：** main PLAN V3.01、矩阵V4.87、生产差异台账V0.9；Supabase生产项目mohen-cloud（ref fwrhxddcpkibsnmddcfl）；Vercel正式生产部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM、源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1。
+- **只读范围：** 全域表级RLS/Policy/GRANT、Schema USAGE、角色属性/成员关系、pg_default_acl、SECURITY DEFINER函数定义/EXECUTE、PostgREST配置可见性、生产应用代码调用路径、pg_stat_activity/数据库日志/Vercel Runtime Logs。未修改任何生产权限、Schema、函数、环境变量或部署。
+- **Security Issues：** 生产安全检查返回9项Critical（Policy存在但RLS关闭）、20项Warning（mutable search_path）、36项Info（RLS启用但无Policy）。9张Critical涉及control.artifact_content_columns、publication.editorial_decisions/publication_snapshots/withdrawals及studio.director_plans/execution_control_events/execution_controls/submission_snapshots/work_revisions。
+- **public默认授权：** pg_default_acl对public新建表、序列、函数默认向anon/authenticated/service_role授予宽泛权限；当前13/15张public表有anon/authenticated表级权限，但13张表均启用RLS，分别以anon/authenticated角色进行只读COUNT均为0行。没有执行写请求，不推断写请求响应或已发生泄露。
+- **角色边界：** mohen_app_runtime为NOLOGIN/NOBYPASSRLS；mohen_m5_worker_login可SET ROLE mohen_app_runtime。app_runtime没有publication Schema USAGE和publication核心表写权限，也没有studio.work_revisions/director_plans直接写权限。当前可登录角色中postgres/supabase_admin具有publication核心写权限且均BYPASSRLS；实际Vercel连接角色未观察到。mohen_gate_authority为NOLOGIN，当前只有postgres可SET ROLE。
+- **调用路径差异：** createAppTransaction会SET LOCAL ROLE mohen_app_runtime、注入签名Session Token并解析control.current_app_user_id；studio.apply_execution_control使用该事务路径。publication.ts、formal-publication-chain.ts、studio-director.ts、studio-formal-qualification.ts部分关键路径直接queryRows/run；node-pg-client从DATABASE_URL建立pg Pool，不自动切换app_runtime或注入Session Token。生产部署提交与当前main对应文件Blob一致。该直接路径若实际成功，必须使用更高权限连接或未发现的其他代理机制；实际连接身份仍NOT_VERIFIED。
+- **SECURITY DEFINER：** control22、identity14、personal9、publication4、studio29、world1，共79个业务函数均固定search_path；未发现SECURITY DEFINER缺少search_path。另有20个mutable search_path Warning属于其他函数。publication/studio部分SECURITY DEFINER函数有anon/authenticated EXECUTE元数据，但anon/authenticated无相应私有Schema USAGE；不能仅凭EXECUTE推断PostgREST可调用。部分业务函数不在数据库内绑定当前Session/Principal，依赖API路由守卫。
+- **PostgREST/运行证据：** pgrst.db_schemas、pg_settings、pg_db_role_setting、pgrst Schema表及项目元数据均未提供实际exposed schemas配置。pg_stat_activity无可归属Vercel业务连接；pg_stat_user_functions.track_functions=none；Supabase近24小时无Vercel业务SQL身份日志；Vercel近30分钟/api/works、/api/studio与Error/Fatal Logs均无记录。
+- **回写：** 生产差异台账V0.10新增§21，提交343b50748aa7fd56200537c5d48cebb415e69752，Blob 5ced8ba203f342c8e08b02766f64c3969f5fc073，已回读确认；矩阵V4.88新增§4.42，提交05d902c6b8517ec0c868a68e8dbd7015ed292392，Blob c0385afd8944c91e5e6227424a451c99849840a3，已回读确认。
+- **结论：** 生产存在RLS关闭、public默认ACL宽泛和数据库调用身份边界不一致等确定性结构风险；未证实匿名数据泄露，也未证实Vercel实际使用BYPASSRLS连接。实际连接角色、PostgREST exposed schemas、SECURITY DEFINER真实调用和跨Owner拒绝均NOT_VERIFIED/HOLD。
+- **下一步：** 进入第六项G5资格专项，核查有效期、撤销、共享资格校验函数及各业务消费者资格使用；权限安全HOLD继续保留。任何生产GRANT/RLS/Policy/函数/Schema修复或真实身份写入测试均须另行Owner授权。
+- **阶段边界：** 第三步继续进行；本批不构成生产验收或STC-06通过，不修改第四步B3正文/结论，不启动第五步定点补图或生产整改。
