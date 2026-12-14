@@ -6815,3 +6815,317 @@ ClaimRevision层认识状态建议为：
 ### 19.18.5 当前准入与生产边界
 
 KNO-011—013设计补充必须在前四批B3字段和对象边界上施工；若独立Reviewer提出字段/权限/Revision变更，须回溯调整KNO-001—009、014—019相关条款并登记差异，不得静默冻结共享字段。生产964条依赖边、7条全supports链接、97条缺epistemic_status字段及ClaimRevision空记录均保持原始观测；任何回填、关系补写、状态迁移、Gate签发、生产运行和部署均须Owner另行授权。
+
+## 19.19 KNO-004｜D03世界建构工作台：W01—W10方法、候选ClaimRevision、独立G3与D04交接
+
+### 19.19.1 历史结论、专业职责与当前实现证据
+
+| 层级 | 已知事实 | 本次设计结论 |
+|---|---|---|
+| 第二步初轮/独立复核 | KNO-004为部分实现；FE与专业工作台不足，BE/DATA存在局部对象和流程 | 不把D03 Adapter、API或表存在视为完整世界建构 |
+| D03专业主规 | W01—W10负责身份、事件/变化、关系、时间、空间、视觉对应、主张拆分、来源独立性、竞争认识及依赖一致性；D03只建构有证据边界的历史世界，不代替D04解释 | W方法是专业方法真源；不得由N执行任务或D04 Agent改写 |
+| D03现有代码 | d03-world-construction Adapter调用context.extractWorldClaim；缺少该执行绑定时返回HOLD；d03-resume-input只从当前G2有效的MaterialEvidence派生窄W07/change候选 | 当前为窄路径，不是W01—W10完整施工能力 |
+| D03方法绑定 | method-binding-contract中W07仅有world claim persistence binding；W01—W06、W08—W10仍HOLD；N01—N06提取/推理作业无可验证实现 | W07持久化绑定不等于W07研究方法完成；不推断N任务含义 |
+| G3现有代码 | gate-stage-output-attestation的D03输出核验当前限定W07/change对象；d04-g3-qualification负责D04输入前检查精确G3资格，不负责签发G3 | G3独立签发必须与Adapter候选产出、下游资格检查分离 |
+| Gate物理实现 | 202610160300六阶段Gate迁移已扩展control.gate_audits/qualification_current，加入generation、purpose、scope、consumer、dependency snapshot、input/output fingerprint、rule version、supersedes/current_valid并移除旧唯一约束；20261113180000目前只绑定world.explain_bounded | 优先复用M5六阶段Gate唯一真源，但需按真实Catalog核对D03 vNext合同；不能回退到旧G2/G3视图，也不另建第二Gate |
+| 前端与权限 | D03 issue/consume是签名内部恢复/交接接口，不是用户工作台；当前未见完整D03 FE工作台 | FE、Owner治理队列、研究Reviewer队列和G3独立审查视图必须补齐 |
+
+### 19.19.2 D03工作台唯一主流程
+
+1. **输入冻结**：选择G2 PASS且当前有效的精确MaterialEvidence Revision、SourceVersion、RawItem、L1 ReadUnit/locator、G0/G1资格、用途/范围和权利快照。
+2. **研究任务定义**：明确研究问题、对象范围、时间/空间边界、缺口、允许的W方法组合、禁止推断项及验收目标；不能以自由Prompt代替方法计划。
+3. **W方法规划**：W01—W10按D03专业主规选择单法、并行或有条件组合；每个方法记录输入对象Revision、适用条件、排除条件、预期Claim类型、证据要求和输出Schema版本。
+4. **N执行作业**：技术执行层可调用N01—N06，但每个N Job必须有stage=D03、job_id/version、W方法映射、输入/输出Schema、模型/工具/配置、权利边界、错误与回执；仓库当前没有足以证明N01—N06具体映射的完整合同，不得猜测N编号语义。未绑定或跨Stage复用不明时HOLD。
+5. **候选生成**：产出Entity/Identity、Event/Participation、Change、Relation、Time、Space、Visual correspondence、Conflict/Provenance及Dependency等候选对象/ClaimRevision；候选必须保留支持、反证、来源声音、范围与不确定性。
+6. **持久化与复核**：按KNO-014—019、KNO-011—013的Anchor/Revision/Evidence/Dependency合同追加版本；由研究Reviewer逐项校核对象身份、主张拆分、证据链接、来源独立性、时空适用和竞争解释。
+7. **G3提交**：只有候选输出与精确Revision/证据快照持久化成功后，才可提交独立G3；Adapter/Worker不得自签PASS。
+8. **D04交接**：仅把G3 PASS且purpose/scope/consumer/input fingerprint匹配的精确ClaimRevision交给D04；G3 HOLD/REJECT/REVOKED/过期/不匹配时不得由D04自行降级消费。
+
+### 19.19.3 W01—W10方法合同与N01—N06执行层
+
+W01—W10是专业研究方法，不是模型或Agent名称。每个W方法输入/输出至少包含：
+- method_id/version、research_question、applicable_subject_types、required_input_revisions、required_G2/G1/G0 snapshot；
+- evidence_requirements、counterevidence_requirements、source_independence_rules、temporal/spatial constraints；
+- candidate_object_types、claim_revision_schema、required_fields、uncertainty_fields、dependency_edges；
+- output_manifest_hash、method_result、hold_reasons、reviewer_notes、correlation_id。
+
+N01—N06仅是候选技术执行作业族；每个作业需在独立Registry中声明stage、job_id、version、method_ids、model/provider/tool、prompt/config hash、input_schema、output_schema、retry/idempotency、privacy/rights、audit fields。D03与D04即使使用同名N编号，也必须以stage+job_id+version唯一识别；不允许把D03提取作业自动当作D04解释作业。没有合同或实际绑定的N Job不得运行于正式链路。
+
+当前W07 persistence binding只说明可以把符合既定形状的候选写入目标对象；不证明W07方法判断、W01—W10完整研究流程或N01—N06执行已经完成。当前d03-resume-input生成的单个W07/change候选是恢复链路种子，不是完整D03研究任务。
+
+### 19.19.4 D03数据持久化与输出合同
+
+- 复用D03 L3八类既有/目标World对象职责：entities、events、changes、relation_claims、historical_space_claims、visual_objects、claim_evidence_links、conflicts；实体身份沿KNO-014，其他领域版本沿KNO-015—019。
+- 复用D03目标扩展：claim_revisions、event_participations、identity_decisions/identity_decision_evidence、provenance_assessments、dependency_edges、world_decision_events；不按W方法或N作业另建一套表。
+- 每个输出必须有Anchor ID、ClaimRevision ID、subject_kind/subject_id、revision_no、supersedes、Evidence Snapshot、G2资格、方法/规则版本、输入指纹、范围、epistemic_status、uncertainty、dependency snapshot。
+- claim_revision.assertion_payload_json中的qualification字段只能是UNASSESSED或待审语义，不得由生产Adapter写G3 PASS；G3资格保存在独立Gate审计及当前有效投影。
+- D03输出必须区分事实主张、身份裁决、材料提及、来源依赖、时间/空间/视觉对应、研究假设与开放冲突；不得把D04的解释、理解增量或叙事文字写入L3。
+- 研究对象的稳定身份和Revision必须与KNO-014—019保持一致；D03不得为同一实体/事件/关系再创建平行Anchor或Revision。
+
+### 19.19.5 G3独立资格：七用途、当前绑定与物理映射
+
+D03 G3七种用途按D03合同精确分离：
+- world.explain_bounded；
+- world.show_original_region；
+- world.map_anchor_link；
+- world.map_registered_overlay；
+- world.reconstruct_bounded；
+- world.change_compare；
+- world.relation_explain。
+
+每条G3审查绑定ClaimRevision×evidence snapshot×G2/G1/G0上游快照×purpose×allowed_scope×consumer×rule_version×input/output fingerprint。一个purpose PASS不得外推其他purpose；一个ClaimRevision可在不同用途上分别PASS/HOLD/REJECT/REVOKED。
+
+当前迁移仅为world.explain_bounded建立了G3 reviewer binding；其他六种用途没有可据此确认的Reviewer/Consumer绑定，继续HOLD。D03消费者映射必须逐项核对A01—A12的G3最低需求，不得因存在G3通用Gate就推定七用途全开。
+
+物理Gate映射：
+- M5六阶段Gate迁移已将旧control.gate_audits扩展为带architecture_generation、purpose namespace/code/version、consumer、allowed_scope、dependency_snapshot、input/output fingerprint、rule_version、supersedes和current_valid的多阶段审计模型，并以qualification_current承载当前资格投影。
+- D03专业合同中world_gate_audits_vnext/world_eligibility_vnext表达的是新代际G3审计与资格职责；工程阶段应先对照真实pg_catalog、迁移顺序、RLS/Pool、唯一约束和Gate API，确认现有六阶段control.gate_audits/qualification_current是否已完整满足该逻辑合同。
+- 若现有六阶段结构满足全部字段、隔离、Reviewer绑定、范围和审计要求，则复用同一物理Gate真源；若不满足，按D03合同提出受控vNext隔离映射。不得同时建立两套G3审计与资格表，也不得退回旧G2/G3视图。
+- G3 stage-output attestation必须覆盖D03所有允许的ClaimRevision subject_kind、W方法、七种purpose和证据快照；当前只支持W07/change的实现不足以作为全D03 G3能力。
+
+### 19.19.6 D03 FE、API、角色与状态机
+
+FE工作台至少包括：
+- 研究任务/问题面板：目标、范围、方法组合、依赖和缺项；
+- 证据输入面板：G2/G1/G0快照、SourceVersion、ReadUnit定位、原貌和权利；
+- 世界建构面板：实体/事件/关系/时间/空间/视觉候选、主张版本、支持/反证、来源独立性；
+- 研究复核面板：W01—W10方法依据、N Job输出、未知/冲突、Revision差异和依赖影响；
+- G3审查面板：七用途、限定范围、Consumer、独立Reviewer、理由、当前资格与失效记录；
+- Owner治理面板：风险/例外/范围授权及队列决策，不伪装为专业Reviewer。
+
+API区分研究任务创建/方法计划、候选运行、Revision追加、Reviewer复核、G3提交/读取、D04交接；d03-issue/d03-consume签名接口继续只服务内部受控恢复/交接，不冒充前端业务API。所有身份由可信Session/Worker派生；客户端不得传入G3 PASS、Reviewer Principal、gate signer、production status或任意Storage Key。
+
+D03工作流状态与认识状态/G3资格分离：
+- task：DRAFT→READY→RUNNING→PARTIAL/CANDIDATES_READY→REVIEW_PENDING→G3_PENDING；
+- 执行异常：FAILED_RETRYABLE/FAILED_FINAL/CANCELLED/RECOVERY_PENDING；
+- G3资格：UNASSESSED/PASS/HOLD/REJECT/REVOKED；
+- Claim epistemic_status：沿KNO-013管理；
+- 任一上游G2/G1/G0、SourceVersion、Evidence、EntityRevision或方法版本变化时，先阻断受影响用途，再创建重审任务；不覆盖旧任务/旧Revision。
+
+权限分离：D03生产者、研究Reviewer、G3 Reviewer/Signer、Owner、Platform Operator分权；生产者不能自审；Owner治理批准不自动等于G3签发；全局Operator不得绕过对象/用途Grant。Agent只能提出候选、反证和方法建议，不能决定事实或签发G3。
+
+### 19.19.7 当前代码差异、异常与验收
+
+当前代码/迁移证据：
+- d03-world-construction Adapter依赖context.extractWorldClaim；无实现绑定时HOLD。
+- d03-resume-input当前只从G2有效MaterialEvidence生成窄W07/change输入。
+- method-binding-contract仅W07有持久化绑定；W01—W06、W08—W10仍HOLD；N01—N06无可验证执行绑定。
+- gate-stage-output-attestation的D03 G3输出核验当前限定W07/change；不能覆盖全部W对象和七种purpose。
+- d04-g3-qualification是D04消费前的G3资格检查，不是G3签发器。
+- D03 issue/consume是内部签名恢复链；完整FE工作台尚未形成。
+
+**工程施工验收（隔离环境）**
+- W01—W10逐方法输入/输出Schema、对象类型、证据门槛、反证与不确定性；
+- N01—N06按Stage绑定、模型/工具版本、幂等、重试、权限和审计；无绑定作业失败关闭；
+- 八类World对象及D03目标扩展、ClaimRevision、Evidence/Dependency/Provenance一致性；
+- G3七用途分别测试正确对象、scope、consumer、输入指纹、Reviewer绑定和过期失效；
+- 生产Adapter输出PASS但无G3 audit时必须拒绝D04消费；
+- G3审计不能由D03生产者自签，Owner批准不能替代独立Reviewer；
+- G2撤权、来源变更、身份拆分、反证新增和W10依赖失效均定向阻断；
+- D04只接收当前有效G3的精确ClaimRevision。
+
+**真实生产运行验收（独立授权后）**
+- 先对照真实pg_catalog、迁移、六阶段Gate字段、RLS/Pool、Reviewer绑定与D03 vNext合同；
+- 选择真实G2合格材料执行W方法、候选Revision、研究复核、G3独立审查及D04交接；
+- 读回生产Task/ProductionRun/ClaimRevision/Evidence/Dependency/G3 audit/qualification_current/Receipt/Runtime完整链；
+- 逐项验证七种purpose；未绑定的用途保持HOLD；
+- 生产代码、Schema、Gate签发、数据写入与部署均须另行授权。
+
+### 19.19.8 当前HOLD与结论
+
+KNO-004设计目标可冻结，但D03 FE工作台、W01—W10完整执行绑定、N01—N06技术作业、全对象G3输出核验和七用途资格尚未形成生产证明。当前W07持久化路径及窄恢复输入不能代表D03全能力。G3只有已绑定且经独立审核的purpose可按范围消费；其他用途保持HOLD。
+
+## 19.20 KNO-005｜D04人文发现工作台：A01—A12方法、L4解释版本、独立G4与D05交接
+
+### 19.20.1 历史结论、专业职责与当前实现证据
+
+| 层级 | 已知事实 | 本次设计结论 |
+|---|---|---|
+| 第二步初轮/独立复核 | KNO-005部分实现；FE与完整研究工作台缺失，BE/DATA有局部路径 | 不把meaning.findings表或单个A06 persistence binding当作完整D04 |
+| D04专业契约 | A01—A12决定如何发现值得理解的内容；G4五用途决定解释如何被D05消费；L4解释不得改写L3历史事实 | 方法与用途多对多，不自动PASS；D04只负责解释和理解增量 |
+| 当前Adapter/Resume | d04-humanistic-discovery依赖context.extractHumanisticFinding；未实现时HOLD。d04-resume-input仅从G3有效ClaimRevision派生窄A06 bounded explanation输入，不调用付费Provider/LLM | 当前是确定性恢复/候选种子，不是A01—A12人文研究能力 |
+| 方法绑定 | method-binding-contract仅A06有meaning.findings persistence binding；A01—A05、A07—A12仍HOLD；N01—N06推理作业无可验证实现 | A06持久化绑定不等于A06完整解释方法；不得宣称12方法已实现 |
+| 数据迁移 | 20261113190000将persist_private_humanistic_finding写入约束扩展到A01—A12，但扩展持久化函数不等于A方法执行绑定或G4资格 | 不将Migration支持的method_id范围误判为研究方法实现 |
+| G4现有链 | gate-stage-output-attestation可核验meaning.findings候选输出；d05-g4-qualification负责D05输入前检查精确G4资格，不负责签发G4 | G4签发、D04生产者与D05消费者分离 |
+
+### 19.20.2 D04唯一职责与输入边界
+
+D04/L4只对“历史世界如何帮助人理解问题”作有界解释，不得：
+- 新增、修订或裁决D03/L3历史事实、实体身份、事件、关系、时间、空间和视觉对应；
+- 将共现、聚类、时间相邻、空间邻接、图像展示直接转为因果或确定关系；
+- 将开放问题、研究线索、候选解释伪装为G4 PASS；
+- 将解释文案、画面效果或当下联想当作历史证据。
+
+每个D04任务必须输入：
+- 精确D03 ClaimRevision、对应G3 GateAudit/qualification_current快照；
+- 所需G3 purpose、allowed_scope、consumer和有效期；
+- 上游Evidence/G2、SourceVersion/ReadUnit、来源独立性、反证/Conflict、时间/空间/视觉适用范围；
+- D04研究问题、目标受众/理解目标、A方法组合、禁止推断项和期望understanding_delta；
+- D03 Revision、G3规则、D04方法/规则版本及输入指纹。
+
+G3资格不匹配、过期、REVOKED、scope不足或ClaimRevision被替代时，D04必须HOLD或退回D03；不能通过D04自己的解释绕过上游限制。
+
+### 19.20.3 A01—A12方法与G3最低输入映射
+
+D04按P4.1选择单法、并行、条件组合或定向补证；A方法不与G4用途一一对应。最低G3依赖按D03合同：
+- A01显式关系：entities + directed relation_claims + actor_roles；需relation_explain或explain_bounded；
+- A02共现与跨源：合法L2提及、world identities、source groups；explain_bounded仅允许候选发现，不得形成已证关系；
+- A03时间序列：events、time_scope精度、temporal-order、changes；需explain_bounded或change_compare；
+- A04空间拓扑：historical_space_claims、relations、precision；需map_anchor_link或explain_bounded；无坐标可作拓扑说明但不得配准；
+- A05行动链：events、参与角色、发生状态、关系方向；需relation_explain或explain_bounded；
+- A06制度机制：制度/事件/角色及责任的有据关系；需explain_bounded，因果须另有证明；
+- A07跨模态共指：visual_objects、entities、原件局部、对应主张；需show_original_region及按需map_anchor_link；
+- A08结构聚类：entities、关系类型、有效期及来源集合；需relation_explain等匹配资格；聚类不回写L3事实；
+- A09变化链：changes、before/after、event anchors、unknown gaps；需change_compare；
+- A10冲突发现：conflicts、variant set、相反证据、来源依赖；需explain_bounded并显示争议限定；
+- A11跨时空比较：相容实体/时空范围、属性和计量口径；需explain_bounded/change_compare按具体操作；
+- A12当下线索：historic_space、identity continuity、today-location basis；需map_anchor_link或受限explain_bounded；位置对应不等于原物/用途/生活延续。
+
+当前G3只有world.explain_bounded建立了Reviewer binding；其他G3用途保持HOLD。即使A方法在表中列有多种可接受G3用途，也必须在任务执行前核验具体purpose的当前有效资格和Consumer绑定；不满足时按契约退路降级为候选问题，不输出确定解释。
+
+### 19.20.4 L4解释候选、版本与九类逻辑职责
+
+L4九类逻辑职责沿D04契约，不要求九张表：
+1. 发现线索/开放问题；
+2. 稳定解释身份与解释Revision；
+3. human_question；
+4. interpretive_statement及限定范围；
+5. understanding_delta（相对B0事实复述或已有B1/B2解释的非同义新增理解）；
+6. 支持与反证；
+7. 竞争解释；
+8. 组合方法依赖；
+9. 当下联系与D05消费需求。
+
+meaning.findings继续作为既有持久化方向，但必须具备稳定finding_id与不可变finding_revision_id/revision_no/supersedes_revision_id；当前persist_private_humanistic_finding按内容摘要派生finding_id并插入一条finding，不能据此认定稳定解释身份/修订链已实现。工程阶段可评估追加meaning.finding_revisions或等价的版本化Artifact存储；只有能证明同等不可变Revision、权限、查询和回滚语义时才可复用其他物理对象。
+
+解释Revision最少字段：
+- finding_id、finding_revision_id、revision_no、supersedes_revision_id；
+- finding_type、human_question、interpretive_statement、scope；
+- understanding_delta及与B0/B1/B2基线的差异；
+- method_ids/method_versions、N Job版本、组合依赖和input_fingerprint；
+- supporting_world_objects精确ClaimRevision/G3引用；
+- evidence_snapshot、supporting/counter_view、counter_view_or_alternative；
+- missing_evidence、uncertainty、open_questions、source_independence；
+- present_connections、temporal/spatial/visual scope、today_link（适用时）；
+- G4 purpose申请、allowed_scope、consumer、rule_version；
+- created_by、created_at、review history、decision reference。
+
+meaning.present_connections、meaning.open_questions可作为逻辑职责，不预设独立表。finding Revision只引用L3事实，不得把L3对象复制成L4自有事实真源。L4的candidate/解释/HOLD状态与G4资格分开。
+
+### 19.20.5 A方法执行、N01—N06与组合方法合同
+
+每个A方法执行记录必须包含method_id/version、研究问题、输入ClaimRevision与G3用途、适用条件、排除条件、证据范围、输出FindingRevision、understanding_delta、反证/竞争解释、missing_evidence、uncertainty、input/output digest、组合依赖和执行Receipt。
+
+N01—N06是待定义/绑定的D04推理作业层，不得与D03同编号作业混同；每个作业需stage=D04、job_id/version、A方法映射、输入/输出Schema、模型/Provider/工具/配置、权利与隐私边界、幂等/重试、错误、成本和审计。当前没有可验证的N01—N06推理实现；没有绑定时D04任务必须HOLD，不能用自由Prompt或手工文案冒充正式方法执行。
+
+A01—A12可单法、并行、条件组合或定向补证；组合必须证明新增understanding_delta，而不是重复叠加相似解释。不同A方法的输出仍是候选Finding/线索，不能自动获得G4资格。
+
+### 19.20.6 G4独立资格：五用途、审计与D05消费
+
+G4五用途按P4.2精确限定：
+- BE：bounded_explanation（有界解释）；
+- BC：bounded_comparison（有界比较）；
+- RF：grounded_relation_focus（有证关系焦点）；
+- PS：bounded_process_sequence（有界过程序列）；
+- PL：qualified_present_link（合格当下联系）。
+
+每条G4审查绑定finding_revision_id×purpose_code×allowed_scope×consumer×上游ClaimRevision/G3快照×Evidence snapshot×A/N方法版本×input/output fingerprint×rule_version。五用途互不自动继承；BE PASS不代表BC/RF/PS/PL PASS。return_to_evidence和agent_followup是共用能力，不是第六/第七用途。
+
+G4状态UNASSESSED/PASS/HOLD/REJECT/REVOKED独立保存。HOLD允许D05在权利允许时展示“研究问题尚无答案”，但不得把HOLD解释包装成确定性结论；REJECT保留候选与原因，不删除研究记录；上游G3或证据失效先阻断消费再重审。
+
+D04 G4审计与资格复用M5六阶段Gate唯一真源，按stage=D04、gate=G4、purpose namespace/code/version、consumer、allowed_scope、dependency snapshot、fingerprint、rule_version及supersedes/current_valid绑定。真实Catalog须核验Reviewer binding、RLS、Pool和current projection；不另建第二G4 Gate。当前D04 G4输出核验与d05-g4-qualification只证明存在Finding候选与D05输入前资格检查代码，不证明五种用途均有独立Reviewer绑定或真实PASS。
+
+### 19.20.7 D04 FE、API、角色与状态机
+
+FE工作台至少包括：
+- 研究问题/发现线索：A方法选择、候选对象、缺口与补证路径；
+- L3输入与资格：ClaimRevision、G3 purpose/scope、Evidence、反证、来源独立性；
+- 解释工作区：human_question、interpretive_statement、understanding_delta、竞争解释、当下联系、版本差异；
+- 方法组合与质量：A/N执行记录、重复检查、缺失证据、uncertainty、组合新增理解；
+- G4独立审查：五用途、限定范围、consumer、上游快照、Reviewer理由和失效状态；
+- D05交接：最小解释内容、视觉焦点、证据返回、追问、遗漏风险、HOLD降级。
+
+API分别处理D04任务、Finding候选、FindingRevision、A/N执行、G4提交/查询、D05交接；d04签名issue/consume接口继续仅作内部恢复/交接，不是用户工作台。所有身份由可信Session/Worker派生；客户端不能指定G4 PASS、Reviewer、Gate signer或发布资格。
+
+角色分离：D04生产者/Agent、研究Reviewer、独立G4 Reviewer/Signer、D05消费者、Owner、Platform Operator分别授权。D04生产者不得自审G4；Owner治理审批不自动等于G4专业资格；D05不得改写L4或扩大用途；Agent不能删除反证或签发G4。
+
+状态轴分离：
+- Finding任务：DRAFT→READY→RUNNING→CANDIDATE_READY/PARTIAL→REVIEW_PENDING→G4_PENDING；
+- Finding认识状态：CANDIDATE/SUPPORTED_IN_SCOPE/CONTESTED/UNRESOLVED/RETRACTED/SUPERSEDED，沿KNO-013；
+- G4资格：UNASSESSED/PASS/HOLD/REJECT/REVOKED；
+- Workflow状态独立；上游G3、Evidence、ClaimRevision、权利或方法版本变化时先阻断受影响用途，再生成新FindingRevision和G4重审。
+
+### 19.20.8 当前代码差异、异常与验收
+
+当前代码/迁移证据：
+- d04-humanistic-discovery Adapter依赖context.extractHumanisticFinding；无绑定时HOLD。
+- d04-resume-input仅从G3有效ClaimRevision派生窄A06 bounded explanation输入；不调用付费Provider/LLM，不代表完整人文解释。
+- method-binding-contract仅A06有meaning.findings persistence binding；A01—A05、A07—A12仍HOLD；N01—N06无可验证推理实现。
+- 20261113190000将持久化函数允许的method_id扩展至A01—A12，不等于方法实现或G4通过。
+- gate-stage-output-attestation可核验meaning.findings候选；d05-g4-qualification负责D05输入前检查G4，不是G4签发器。
+- D04 FE工作台与五用途完整Reviewer绑定/真实运行证据未形成。
+
+**工程施工验收（隔离环境）**
+- A01—A12逐方法输入/输出、G3依赖、反证、understanding_delta与退路；
+- N01—N06按D04独立绑定，模型/Provider/配置、权利、隐私、幂等、重试和审计；
+- Finding稳定身份、不可变Revision、组合依赖、竞争解释和G4快照；
+- 五种G4用途分别测试scope、consumer、上游G3、Reviewer binding、输入指纹和失效；
+- A06确定性候选不被误认为付费模型/完整研究能力；
+- G4 PASS不外推其他用途；G4 HOLD/REJECT/REVOKED不能进入D05确定性解释；
+- D05不得反写L3/L4，Agent不得自签G4，Owner不替代独立Reviewer；
+- D03 G3变化、Evidence反证、权利撤回、FindingRevision变化触发精准重审。
+
+**真实生产运行验收（独立授权后）**
+- 核验meaning.findings及FindingRevision物理映射、M5 Gate G4审计/资格表、Reviewer binding、RLS/Pool；
+- 以真实G3有效ClaimRevision执行A方法、生成FindingRevision、独立G4审查并交接D05；
+- 验证BE/BC/RF/PS/PL五用途各自资格、撤销、过期、范围隔离及D05读取；
+- 生产代码、Schema、Provider调用、真实数据写入、G4签发和部署均须另行授权。
+
+### 19.20.9 当前HOLD与结论
+
+KNO-005设计目标可冻结，但完整A01—A12执行、N01—N06推理作业、Finding稳定Revision、G4五用途Reviewer绑定及D05真实消费均未生产证明。A06仅有持久化绑定和窄确定性恢复输入；不得将其包装成完整人文发现能力。G4 PASS必须针对精确FindingRevision×用途×范围独立签发。
+
+## 19.21 KNO-004/005跨阶段独立资格、内部恢复链与消费边界
+
+### 19.21.1 四个不同动作不得混为一谈
+
+1. **生产Adapter候选产出**：D03/D04 Adapter的disposition=PASS只说明候选输出符合该Stage的最低输出契约；不代表G3/G4 PASS。
+2. **独立Gate输出核验/签发**：gate-stage-output-attestation核验已持久化的对象、输入/输出摘要和上游快照；独立Gate Reviewer/Signer再按purpose/scope作PASS/HOLD/REJECT。
+3. **下游资格预检**：d04-g3-qualification检查D04输入是否有当前有效G3；d05-g4-qualification检查D05输入是否有当前有效G4。它们是消费前检查，不是G3/G4签发器。
+4. **内部签名恢复/交接**：d03-issue/d03-consume、d04签名issue/consume负责从当前资格和精确对象构建/验证恢复输入；它们不是FE业务工作台，也不能代替研究/解释/资格审查。
+
+### 19.21.2 唯一阶段主链
+
+D02 MaterialEvidence + G2 PASS
+→ D03 W01—W10候选建构
+→ L3 Anchor/ClaimRevision持久化
+→ G3按七用途独立审核
+→ D04按A01—A12发现/解释
+→ L4 FindingRevision持久化
+→ G4按五用途独立审核
+→ D05按精确用途/范围/版本消费。
+
+任何阶段HOLD、输入过期、上游资格撤销、Revision替代、权利不匹配或依赖链不完整时，流程停在所属阶段；不允许D04补造L3，不允许D05补造L4，也不允许用Adapter PASS越过Gate。
+
+### 19.21.3 当前真实能力与设计目标差异
+
+- D03：当前窄恢复输入仅W07/change；W07只有持久化绑定；W01—W06/W08—W10与N01—N06缺少可验证执行绑定；G3输出核验仅覆盖W07/change；七用途目前仅world.explain_bounded有Reviewer binding。
+- D04：当前窄恢复输入仅A06 bounded explanation；A06只有持久化绑定；A01—A05/A07—A12及N01—N06缺少可验证推理实现；G4五用途的完整方法/Reviewer绑定和真实消费未证明。
+- FE：D03世界建构工作台、D04人文发现工作台均未形成完整用户工作面；内部issue/consume API不替代FE。
+- Gate：M5六阶段Gate迁移已提供多Stage/purpose/scope审计基础；实际复用前仍须核验真实Catalog、Reviewer binding、RLS/Pool、资格投影和D03/D04合同一致性；不建立第二Gate真源。
+
+### 19.21.4 Owner与Reviewer边界
+
+Owner决定施工范围、风险接受、产品规则与是否授权生产整改；研究Reviewer判断D03对象/主张及D04解释质量；G3/G4独立Reviewer/Signer按Gate规则签发指定用途资格。除非另有明确授权、资格和独立性证明，Owner身份不自动等于研究Reviewer或G3/G4 Signer。生产Adapter、N Job、Agent和D05消费者均不得自签资格。
+
+### 19.21.5 联合验收与准入
+
+- D03 Adapter输出候选但无G3 audit时，D04必须拒绝消费；
+- D04生成Finding候选但无G4 audit时，D05必须拒绝确定性消费；
+- G3 PASS仅world.explain_bounded时，D04请求map_registered_overlay必须HOLD；
+- D04某Finding的BE PASS不得推导BC/RF/PS/PL PASS；
+- 上游ClaimRevision被替代、G3撤销或Evidence/权利变化时，D04 FindingRevision与G4资格精准失效；
+- G4撤销、D04解释版本变化或D05 consumer/purpose变化时，PublishedPointer必须停止使用旧解释；
+- 所有跨阶段读取必须验证精确Revision、用途、范围、Consumer、Reviewer绑定、Gate当前资格、依赖快照和权利；任何缺失均fail-closed。
+
+当前阶段只完成KNO-004/005设计补充与合同核对；不构成D03/D04能力实现、G3/G4签发或生产整改授权。
