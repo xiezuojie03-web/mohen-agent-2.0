@@ -6125,3 +6125,344 @@ D00候选状态、获取状态、G0资格和历史事实可信度是四条不同
 ### 19.8.10 当前HOLD与本项结论
 
 KNO-009设计补充承接KNO-008，不表示当前L8贡献提交、D00候选回流或真实撤回传播已经完整实现。现有consented_feedback仅有基础保存/撤回能力；完整同意快照、Reviewer范围授权、D00来源候选映射、跨域撤回失效及Personal迁移/备份恢复仍待工程/生产验证。用户贡献始终是线索，不自动成为Source、Evidence、Entity、Claim或Truth。第三步相关生产HOLD继续保持。
+
+## 19.9 KNO-015｜事件与变化管理：事件身份、参与角色、阶段状态与前后变化证据
+
+### 19.9.1 历史结论与当前依据
+
+| 证据层 | 事实/结论 | 本次设计边界 |
+|---|---|---|
+| 第二步初轮/独立复核 | KNO-015部分实现；独立复核确认部分实现 | 保留初轮与复核结论，不把events/changes两张表存在视为事件研究闭环 |
+| 现有World基线 | world.events含event_id、event_type、canonical_label、subject_entity_id、time_scope、space_scope、attributes、maturity；world.changes含change_id、subject_entity_id、change_type、before_state、after_state、time_scope、expression_rule、maturity | 按D03 L3合同复用稳定对象容器，历史状态和判断版本使用ClaimRevision |
+| D03 L3合同 | 已明确ADD world.event_participations与world.claim_revisions；事件参与角色是主张，不因主事件同年而成立 | 采用事件锚点+参与主张+版本证据，不再创建第二事件体系 |
+| 当前证据限制 | 生产运行未证明事件参与、完整前后值、时序、证据与G3形成闭环 | 本节是设计目标；不把任何事件/变化行视为历史事实 |
+
+### 19.9.2 Event、Change与Claim的对象职责
+
+1. Event Anchor：一次候选历史事件的稳定身份event_id；名称、参与者、时间、地点或解释变化不重建身份。
+2. EventRevision：事件的某一版本判断，使用world.claim_revisions，subject_kind=event，subject_id=event_id；保存事件类型、阶段、时空适用范围、参与角色快照、证据快照、认识状态和修订关系。
+3. EventParticipation：某实体在某事件中的角色主张；使用D03既定world.event_participations，包含event_id、candidate_entity_id、role_code、claim_revision_id、temporal_scope。参与者可为候选实体，不能因同年或同地自动成为参与者。
+4. Change Anchor：某实体/系统状态变化的稳定身份change_id；复用world.changes，保存before_state/after_state及change_type。
+5. ChangeRevision：某项变化判断的版本，使用world.claim_revisions，subject_kind=change，subject_id=change_id；保存前后状态比较口径、时间范围、未知区间、证据和修订原因。
+6. Event-Change Link：事件与变化之间的关系是独立关系主张；同一时间、空间或叙述相邻不等于因果。只有证据支持时才能形成“事件导致变化”“事件伴随变化”等明确谓词。
+7. Event/Change Evidence：通过world.claim_evidence_links与ClaimRevision证据快照关联L2 MaterialEvidence及G2资格；支持、反驳、语境化并存，不能只保留支持链接。
+
+### 19.9.3 事件阶段、发生状态与认识状态分离
+
+事件发生阶段建议采用明确枚举：PROPOSED（提出）、PLANNED（计划）、ORDERED（命令）、STARTED（开始）、ONGOING（进行）、COMPLETED（完成）、ABANDONED（中止）、CANCELLED（取消）、UNKNOWN（不明）。该字段表达材料或研究所能支持的事件阶段，不代表数据库工作流状态。
+
+认识状态独立使用CANDIDATE、SUPPORTED_IN_SCOPE、CONTESTED、UNRESOLVED、RETRACTED等；G3资格仍是UNASSESSED/PASS/HOLD/REJECT/REVOKED，三者不能相互映射。events/changes既有maturity仅保留为兼容成熟度，不承载阶段、真实性或G3资格。
+
+必须区分：
+- 命令/政策/倡议已发布 ≠ 实际执行；
+- 计划开工 ≠ 已开工；开工 ≠ 完工；完工 ≠ 持续存在；
+- 物理变化、名称变化、功能变化、制度变化、记录变化分别描述；
+- before_state/after_state必须指向可比较属性及各自证据，不得由两张图像差异直接推断历史变化；
+- 未知中间阶段显式留空或UNKNOWN，不用AI补齐连续过程。
+
+### 19.9.4 数据结构与修订合同
+
+- 保留world.events与world.changes作为稳定Anchor；既有subject_entity_id、time_scope、space_scope、before_state、after_state、expression_rule不删除。
+- 复用world.claim_revisions作为唯一历史判断版本表：subject_kind区分event/change；subject_id指向Anchor；claim_family_id稳定标识同一主张族；supersedes_revision_id建立版本链；asserted_time_json承载时间判断；assertion_payload_json使用版本化Schema承载event_phase、event_status、before_after、unknown_intervals、role_claims、method_ref、epistemic_status、evidence_snapshot_id、input_fingerprint。
+- 复用world.event_participations作为参与者角色主张；每条角色主张必须绑定精确ClaimRevision、Entity Anchor/EntityRevision、角色词典版本、时间范围和证据。禁止只保存一个无法追溯的participants数组。
+- Event-Change关系优先使用world.relation_claims的类型化关系主张及ClaimRevision，不另建一套关系图；只有既有relation_claims不能表达方向、适用范围和版本时，才提出受控扩展。
+- world.claim_evidence_links保留兼容职责；新版本写入必须精确绑定claim_revision_id、evidence_id（即具体MaterialEvidence版本）、support_type、G2决策/用途/范围快照。若旧表无法承载修订级引用，优先给原表增列与新唯一约束，不建立无必要的第二证据链接真源。
+- 所有对象引用采用稳定ID+Revision双层引用；Anchor引用不能替代Revision引用，revision缺失则状态为UNVERSIONED/HOLD。
+
+### 19.9.5 FE、API、权限与审计
+
+- 事件详情展示事件阶段时间线、候选/已确认角色、参与证据、事件/变化关系、支持/反证、未决区间及修订历史。
+- 变化对照展示before/after属性及其时间、来源、测量口径和不确定性；无可比证据时显示“不可比较”，不输出自动演变动画。
+- API分别提供事件候选创建、EventRevision追加、参与角色主张、ChangeRevision追加、关系主张及证据链接；所有写入由可信Session/Worker派生Principal。
+- 用户或Agent不得指定Reviewer身份、G3 PASS、epistemic_status或参与者身份为已确认；所有主张默认CANDIDATE/UNASSESSED。
+- event.read、event.revision.propose、participation.propose、change.revision.propose、claim.review、G3.submit按Project/对象/动作/用途分离授权；跨Project和全局Operator绕过默认DENY。
+- 每次事件/变化修订记录方法W02/W04/W06/W07/W08/W09/W10版本、输入指纹、来源证据快照、前序Revision、提出者、审核者、回退原因及受影响依赖。
+
+### 19.9.6 异常与验收
+
+必须覆盖：事件仅有计划/命令证据、参与角色不明、同名实体身份未决、事件时间与记载时间混淆、before/after口径不同、状态变化缺中间证据、事件与变化被误作因果、证据撤回、来源依赖重复、Revision并发、G2/G3失效及下游缓存未更新。
+
+**工程施工验收（隔离环境）**
+- Event Anchor/Change Anchor稳定身份与ClaimRevision追加版本；
+- EventParticipation多角色、角色时间范围、实体Revision和Evidence精确关联；
+- 命令/计划/开始/完成/中止状态负例；
+- before/after缺证、不可比较、未知区间与不当因果负例；
+- 支持/反驳/语境化并存、撤回和定向回退；
+- G2失效、无Reviewer Grant、Agent自签G3及跨Project越权拒绝；
+- 事件与变化的Revision、G3用途和下游D04/D05依赖读回一致。
+
+**真实生产运行验收（独立授权后）**
+- 核验真实world.events/world.changes/world.event_participations/claim_revisions物理结构及外键；
+- 对真实事件样本逐项核验角色、阶段、时间、证据和来源独立性；
+- 运行修订、反证、撤回、回退、G3独立审核和D04消费闭环；
+- 生产Schema/数据/G3/部署均需另行授权。
+
+### 19.9.7 当前HOLD与结论
+
+KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参与、变化前后值、证据谱系和G3真实运行尚未生产验收。任何事件或变化对象的存在都不能作为历史事实确认。
+
+## 19.10 KNO-016｜关系主张管理：方向、角色、对象Revision、证据谱系与关系撤销
+
+### 19.10.1 历史结论与生产事实
+
+第二步初轮/独立复核均为部分实现。现有world.relation_claims提供relation_claim_id、relation_type、subject_entity_id、object_entity_id或object_value、time_scope、space_scope、expression_rule、maturity等基础对象。第三步生产观测90条relation_claim缺upstream_refs，修订级关系链不足；此事实不代表每条关系必然错误，只表示来源/版本依据链缺项。
+
+### 19.10.2 关系主张的唯一模型
+
+- RelationClaim Anchor：复用world.relation_claims，稳定表示一项关系候选；不把关系候选本身当作已成立的事实。
+- RelationClaim Revision：使用world.claim_revisions，subject_kind=relation_claim、subject_id=relation_claim_id；保存谓词、主体/客体精确Revision、方向、角色、时空有效范围、来源/证据快照、认识状态、方法版本及修订关系。
+- Subject/Object：主体和客体若为实体，必须同时引用entity_id与entity_revision_id；若为文本/制度/地物/数值等非实体值，使用显式typed object_value并标注类型，不得将自由文本强转entity_id。
+- Relation Type：谓词来自版本化关系词典，明确方向、逆关系、角色、适用范围、可否对称/传递、是否允许多值及排除条件。词典未定义时保持UNRESOLVED，不以相似文字自动映射。
+- Relation Evidence：通过修订级证据快照/链接关联MaterialEvidence具体Revision、ReadUnit、G2用途/范围、source group及支持/反驳/语境化关系。
+- Provenance Assessment：复用D03既定world.provenance_assessments，按claim_revision评估来源集合为UNKNOWN、POSSIBLY_SHARED、INDEPENDENT或DERIVED，并保存依据与规则版本；不能按域名或文献数量判断独立性。
+
+### 19.10.3 关系方向、时间空间与语义约束
+
+每条关系至少明确subject、predicate、object、direction、role_scope、temporal_scope、spatial_scope、validity_basis、assertion_kind、epistemic_status及evidence_snapshot。关系有效时间不等同于材料记载时间；关系发生地点不等于材料出版地点。双向关系须由关系词典明确，不能自动生成反向边。
+
+关系证据规则：
+- 共现只表示同一材料/区段出现，不证明社会、制度、因果或空间关系；
+- 同一人参与两个事件不证明两个事件存在因果；
+- 亲属、隶属、治理、交易、交通、影响、同盟、冲突等谓词必须有各自证据门槛；
+- “某人任某职”需分别核任职主体、职务、机构、任期和来源声音；
+- 关系存在与关系强度/频次/影响是不同主张，不能用一个relation_type混合。
+
+### 19.10.4 DATA/API与旧结构兼容
+
+- 保留world.relation_claims作为Anchor；复用world.claim_revisions作为版本真源；旧time_scope/space_scope/expression_rule作为兼容投影，不原位覆盖历史判断。
+- 关系修订必须引用主体/客体EntityRevision或明确typed object_value；使用复合FK/服务端约束确保两个Revision确实属于指定Entity Anchor。
+- 现有world.claim_evidence_links的claim_object_id为多态UUID，旧DDL未为所有对象提供原生FK；新写入必须附claim_revision_id和精确MaterialEvidence Revision/G2资格快照。旧无Revision链接只能标LEGACY_UNPINNED，不可自动升级。
+- API提供候选创建、修订、证据关联、反证登记、来源独立性评估、撤回和当前有效查询；所有关系查询返回“候选/已审/冲突/撤回”状态、有效范围和证据链接。
+- UI按方向显示主体→谓词→客体、适用时间/空间、来源和反证；不得把候选边绘制成无标识的确定实线。
+- D04/A01、A02、A05、A06、A08只消费当前有效关系Revision和对应G3用途；聚类、共现及Agent推理不得回写L3关系事实。
+
+### 19.10.5 撤销、失效与异常
+
+关系端点EntityRevision被拆分/合并、关系词典改变、来源撤权、Evidence修订、时间/空间范围变化、反证出现、主体/客体跨Project、关系环路或依赖闭包异常时，按实际依赖范围先阻断旧用途，再追加关系修订/撤回和重审事件。关系撤销不删除旧边；未决关系保留UNRESOLVED，不强制删除。
+
+**工程施工验收（隔离环境）**
+- 方向/逆关系/对称关系与词典版本；
+- 同名不同实体、EntityRevision不匹配、非实体object_value类型校验；
+- 仅共现、同年、同地、同一作者等错误关系推断负例；
+- 90条历史无upstream_refs记录的诊断与LEGACY_UNPINNED处理；
+- 支持/反驳/语境化及同源来源独立性；
+- 身份拆分、来源撤权、证据修订、关系撤销和G3用途失效；
+- 旧API只读兼容与新Revision级API隔离。
+
+**真实生产运行验收（独立授权后）**
+- 真实Catalog核对关系表、ClaimRevision、证据链接FK、RLS和索引；
+- 对授权关系样本复算主体/客体Revision、谓词、时间空间范围、上游Evidence和source groups；
+- 验证反证、撤回、端点身份变化与下游D04/D05/Agent资格传播；
+- 生产回填、Schema、G3签发及部署须另行授权。
+
+### 19.10.6 当前HOLD与结论
+
+90条relation_claim无upstream_refs保持原貌；不得通过名称相似、同一时间、同一空间或材料共现自动补齐来源。KNO-016设计复用KNO-014 EntityRevision与KNO-003 Evidence/G2边界，正式生产资格待独立验收。
+
+## 19.11 KNO-017｜时间主张管理：多重时间语义、历法换算、精度区间与时序冲突
+
+### 19.11.1 时间语义必须拆分
+
+历史对象/事件至少区分以下时间，不得统称一个date或timestamp：
+
+1. event_time：历史事件实际发生/状态有效的候选时间；
+2. record_time：来源文本/图像/口述记录所述时间；
+3. source_created_time：文献、图像、档案、实物形成时间；
+4. source_published_time：刊刻、出版、编目或数字化发布的时间；
+5. observation_time：研究者/系统采集、拍摄或观察时间；
+6. decision_time：D03研究判断与修订时间；
+7. qualification_time：G3资格生效/失效时间；
+8. current_system_time：平台记录和调度使用的UTC时间。
+
+事件时间不能从资料发布时间推断；系统时间不能被写成历史时间；G3资格有效期不能进入历史事件时间线。
+
+### 19.11.2 时间主张对象与字段合同
+
+- 复用world.events.time_scope、world.changes.time_scope及world.claim_revisions.asserted_time_json；不另建平行时间轴或独立时间数据库。
+- 每个时间主张由ClaimRevision版本化，subject_kind可为event/change/relation_claim/entity等；claim_family_id表示同一时间主张族。
+- asserted_time_json采用版本化结构，至少包含time_kind、raw_expression、calendar_system、normalized_start、normalized_end、boundary_inclusive、precision、approximation_kind、terminus_kind、conversion_method_id/version、conversion_source_refs、uncertainty、applicable_scope、timezone_basis（仅适用系统时间）、input_fingerprint。
+- raw_expression必须保留来源原串，如年号、干支、农历月日、节气、相对纪年、之前/之后、约、某年间、未详；标准化结果不得覆盖原串。
+- 区间须明确闭/开边界与精度；“约某年”不能伪造精确日；“不晚于/之后/之前”应表达为单边界约束；无可靠边界时保留unknown。
+- 历法换算必须保存历法类型、换算规则/版本、闰月处理、起算口径、来源依据及误差范围；不允许将换算值作为原始史料时间。
+- 多个互斥时间表达并存为竞争TimeClaim/Revision与Conflict，不选一个平均值掩盖差异。
+
+### 19.11.3 时序推导与一致性检查
+
+- before/after、overlap、during、starts、finishes、meets等时序关系必须声明依据及区间精度；端点不确定时不得强制建立严格顺序。
+- 同一事件的提出、命令、开始、完成、终止应是不同阶段主张，不能由一个事件日期自动推导。
+- 事件时间与变化时间可以不同；关系有效期也可以早于/晚于关系记载时间。
+- 多来源冲突按来源独立性、原始时间表达、历法和证据范围分别比较；同源转引不作为独立时间证据。
+- 时间精度不足以比较时，输出INCOMPARABLE/UNRESOLVED；禁止自动补全中间年份、插值历史过程或因果关系。
+- 与KNO-014实体身份关联时，实体身份合并/拆分的适用时间必须纳入时间主张范围；跨时代同名不自动等同。
+
+### 19.11.4 FE/API、修订与展示
+
+- UI并列展示原始纪年、规范化区间、精度、转换依据、来源、竞争解释与不确定范围；时间轴应显示区间/约数/未知，而非统一落到某个精确日期。
+- API按time_kind、claim_revision、calendar_system、scope与precision查询；排序只能在可比较时间上执行；未知与区间不得强行按中点排序。
+- 时间修订新增ClaimRevision并链接旧版本；来源纠正、历法规则更新、实体身份拆分及反证均产生定向重评。
+- 权限与G3仍按具体ClaimRevision、用途和范围；D04可消费有界时间表达，不可将时间候选改写成确定时间。
+- 当前world.events/world.changes中的time_scope作为兼容投影；只有当ClaimRevision有效且资格匹配时才能作为确定用途的时间依据。
+
+### 19.11.5 异常与验收
+
+覆盖：原纪年缺失、历法未知、闰月歧义、跨年/年号更替、约数、单边界、时区缺失、系统时间误入历史时间、来源时间与事件时间混淆、多个时间区间冲突、端点精度不匹配、换算规则升级、身份拆分及旧时间资格未失效。
+
+**工程施工验收（隔离环境）**
+- 年号/干支/农历/公历及不确定区间正负例；
+- 原串保留、转换方法/版本/依据读回；
+- 区间开闭边界、单边界、约数、未知与不可比较；
+- 事件阶段、来源形成时间、记载时间、观察时间、G3资格时间互不混用；
+- 冲突时间保留多候选，不能自动平均/取中点；
+- ClaimRevision修订、规则升级、实体拆分与下游资格失效；
+- 时间轴、API排序和D04消费边界一致。
+
+**真实生产运行验收（独立授权后）**
+- 核对实际time_scope/ asserted_time_json/ClaimRevision物理映射与时间转换方法注册；
+- 选取授权历史材料复核原始纪年、换算规则、边界精度与来源；
+- 验证时序冲突、修订、回退、G3与D04真实消费；
+- 生产数据、规则部署和资格签发另行授权。
+
+### 19.11.6 当前HOLD与结论
+
+现有time_scope与事件时间字段不足以证明多重时间语义、精度/不确定区间及历法转换链已完整落库。KNO-017以ClaimRevision和asserted_time_json为统一版本真源，不新增第二时间主张体系；生产迁移和真实历史时间判断仍HOLD。
+
+## 19.12 KNO-018｜空间主张管理：文字位置、空间关系与几何主张分离
+
+### 19.12.1 现状与不可突破的边界
+
+- 现有world.historical_space_claims包含subject_entity_id、claim_type、geometry_claim、spatial_relation、time_scope、precision、uncertainty、expression_rule、maturity等基础字段；历史空间Evidence Repository明确返回geometryRenderable=false，列出method_ref、valid_extent、control_basis、spatial_reference、epistemic_status、rights_and_qualification_refs、claim_provenance为缺失物理字段。
+- 当前API-018只读服务将textual position、spatial relation、geometry claim分开；不把文字转坐标，不把未验证JSON当作地图几何。
+- 当前生产主张/关联/空间适用证据观测仍为0，PostGIS未安装；历史空间重建旧迁移与world D03对象不能视为同一Schema。
+- 本节不要求强制GIS化，不补造坐标，不把现代地理位置倒推为历史位置。
+
+### 19.12.2 三类空间主张
+
+1. TextualPositionClaim：来源文字直接描述的方位、邻接、里程、界址、沿河/沿街/城门内外等；保存原文、方向参照、单位、记载时期、来源声音和不确定性，不要求坐标。
+2. SpatialRelationClaim：两个稳定实体/候选对象之间的相邻、包含、跨越、沿线、上下游、城内/城外等关系；主体/客体与实体Revision明确，关系方向/适用时间/依据单独版本化。
+3. GeometryClaim：点、线、面、范围或配准几何的候选主张；必须携带空间参考/CRS、坐标来源、控制依据、定位范围、误差/精度、方法/版本、有效时期、权利和G3资格。缺任一关键字段只能UNVERIFIED/HOLD，不得渲染成确定几何。
+
+历史空间主张不是实体身份，也不是地图显示数据。文本位置可有用而不具备几何；空间关系可成立而没有坐标；GeometryClaim未通过空间验证也可保留为候选，不得自动变为GeoJSON/地图叠层。
+
+### 19.12.3 数据结构与物理映射
+
+- 保留world.historical_space_claims作为空间主张Anchor；使用world.claim_revisions版本化每条空间判断，subject_kind=historical_space_claim。
+- 既有geometry_claim、spatial_relation、time_scope、precision、uncertainty保留；补充目标字段：method_ref、valid_extent、control_basis、spatial_reference、epistemic_status、rights_and_qualification_refs、claim_provenance、source_version_refs、locator_refs、coordinate_origin、error_model、validation_status。
+- 目标字段可先以受控Schema版本存入claim_revision.assertion_payload_json，但必须有字段级Schema校验和版本；如果真实Catalog/查询需要强类型索引，再经DDL审查扩列，不直接新增另一套空间表。
+- Entity的spatial_scope仅为当前实体空间投影，不作为历史空间主张真源；event/relation/change的space_scope亦必须回指具体空间ClaimRevision。
+- 复用KNO-003 MaterialEvidence及L1 ReadUnit精确定位；历史图面像素位置、原文相对方位和现代坐标分别保留定位命名空间，禁止互相转换。
+- 旧迁移historical_features/historical_feature_anchors/historical_change_records属于历史空间切片/旧工程域；不直接当作world.historical_space_claims的生产来源，不做自动合并或晋级。跨域引用须经过SourceVersion/Evidence/ClaimRevision的显式映射和审计。
+
+### 19.12.4 空间参考、控制依据与误差合同
+
+任何带坐标的GeometryClaim至少具备：
+- CRS名称/代码与轴顺序、单位、坐标来源及原始坐标精度；
+- 位置对象类型（当前对象点、历史锚点候选、范围、相对位置等）与适用时期；
+- 控制点/控制对象清单、独立检查点、配准模型、参数、残差、最大/平均误差、局部/全局有效范围；
+- 方法、工具/模型版本、输入原件/图面ReadUnit、控制依据来源和权利；
+- 未知项、误差传播、替代位置候选及禁止外推区域。
+
+无控制点/CRS/误差报告时不允许map_registered_overlay；只可在证据允许时做textual/spatial-relation展示或受限map_anchor_link。相对位置不得伪造经纬度；历史河道、道路、岸线迁移不得沿用今天坐标代表历史位置。
+
+### 19.12.5 FE/API、权限与G3用途
+
+- FE明确标识“文字位置”“空间关系”“几何候选/已验证几何”；地图视图只消费有对应G3资格的几何/锚点，不用文本推断画线。
+- API-018继续只读与失败关闭；新写入由D03受控命令提交ClaimRevision，不能直接修改world.entities.spatial_scope或world.historical_space_claims旧行。
+- G3用途严格区分map_anchor_link、map_registered_overlay、reconstruct_bounded、show_original_region、change_compare；一个用途PASS不外推其他用途。
+- PostGIS缺失或GeometryValidation未实现时，服务必须报告NOT_IMPLEMENTED/UNVERIFIED，不能降级成JSON geometry裸渲染。
+- 撤权、SourceVersion变更、空间参考/控制点修订、实体身份拆分、有效时间改变时，定向失效受影响空间ClaimRevision和G3资格。
+
+### 19.12.6 异常与验收
+
+覆盖：历史/现代坐标混淆、无CRS、坐标轴颠倒、单位错误、图面像素当坐标、缺控制点、误差不明、配准外推、范围跨时段、实体身份未决、权利不允许展示、PostGIS缺失、旧空间表误晋级、geometry_claim与spatial_relation冲突。
+
+**工程施工验收（隔离环境）**
+- 三类空间主张互斥/共存规则与类型校验；
+- 无坐标文字位置和空间拓扑合法表达；
+- GeometryClaim缺CRS/控制点/误差/范围时不可渲染；
+- 局部配准/全局配准有效边界和误差报告；
+- 历史与现代位置、不同时间切片和不确定范围；
+- 权利撤回、身份拆分、空间方法换版触发定向失效；
+- API-018继续fail-closed，不读取未经资格验证的原始几何。
+
+**真实生产运行验收（独立授权后）**
+- 真实Catalog核对world.historical_space_claims、ClaimRevision、空间方法与字段映射；
+- 验证PostGIS安装状态、真实CRS、控制点与误差模型；若未具备则只验收文字/关系空间能力；
+- 以授权真实地图/档案样本验证原件定位、空间主张、G3资格及消费者行为；
+- 生产Schema、空间计算、部署和数据写入另行授权。
+
+### 19.12.7 当前HOLD与结论
+
+生产空间主张/关联/空间适用证据为0、PostGIS未安装、几何验证/重建未实现，均保持原HOLD。KNO-018设计只允许在证据足够时推进限定空间能力，不以安装GIS或生成坐标作为完成标准。
+
+## 19.13 KNO-019｜视觉材料身份管理：视觉对象Revision、原件锚点、描绘对象与权利用途分离
+
+### 19.13.1 历史结论与现有对象
+
+第二步初轮/独立复核均为部分实现。现有D03目标world.visual_objects包含visual_object_id、source_id、subject_entity_id、visual_type、asset_ref、literal_reading、time_scope、space_scope、correspondence_claim、maturity。现有旧视觉资产迁移visual_assets/visual_entity_links及其promotion gate属于媒资/链接旧工程域，不与world.visual_objects自动等同。当前视觉对象身份、来源版本、L1/L2定位、时空适用、权利及不确定性映射未形成完整生产证据。
+
+### 19.13.2 视觉对象与被描绘对象严格分离
+
+- VisualObject Anchor：一件视觉材料/表现对象（地图、照片、图像、绘画、图表、视频片段、数字化影像）的稳定身份visual_object_id。
+- DepictedEntity：视觉材料中可能被描绘/标注的历史对象，是独立Entity Anchor/EntityRevision；一件视觉材料可描绘多个对象，一个对象也可由多件视觉材料描绘。
+- VisualCorrespondenceClaim：关于“图中标记/区域/图说对应哪个实体/地点/事件”的可撤销主张；不得因asset_ref或subject_entity_id存在就认为身份已确认。
+- VisualObjectRevision：不另建平行视觉Revision表；复用world.claim_revisions，subject_kind=visual_object、subject_id=visual_object_id，保存资产版本、视觉类型、原件定位、文字/图像观察、描绘候选、时空适用、权利快照、来源证据与认识状态。
+- AssetRevision：精确指向L0 SourceVersion/RawItem或合法的Studio AssetRevision；不能只用文件路径、文件名、URL或source_id作为资产版本身份。
+- VisualLocator：L1 ReadUnit及其定位Schema版本，明确页/图幅/区域/bbox/帧/时码；L2 MaterialEvidence和reading_unit_id用于专业观察，不复制整件原图。
+
+### 19.13.3 视觉对象字段与证据合同
+
+world.visual_objects保留为Anchor，既有source_id、subject_entity_id、visual_type、asset_ref、literal_reading、time_scope、space_scope、correspondence_claim、maturity作为兼容投影。新Revision至少记录：
+- source_id、source_version_id、raw_item_id或Studio asset_id/revision_id、asset_hash、asset_role（original/derivative/preview）、parent_asset_ref；
+- visual_type、creator/producer（known/unknown及证据）、creation_time、depicted_time、publication_time、digitization_time分别保存；
+- read_unit_id、locator_schema_version、selected_extent、media_region及其原始坐标/像素空间；
+- literal_reading、caption/transcription、visual_observation、normalized_description分栏；观察与研究推断不得混合；
+- candidate_entity_ids、candidate_event_ids、correspondence_claim、identity_decision_ref及支持/反证；
+- temporal_applicability、spatial_applicability、spatial_reference（适用时）、precision、uncertainty；
+- rights_by_action、rights_evidence_ref、attribution_requirement、watermark/crop/derivative/remote_view/third_party_processing restrictions；
+- method_ref、tool/model version、input_fingerprint、evidence_snapshot_id、epistemic_status、supersedes_revision_id。
+
+若VisualObject只是一张历史地图，不能把地图上标记直接变成真实坐标；若是一张历史照片，不能把拍摄时间自动等同被摄事件时间；若图像来源不明，则保留UNKNOWN，不推断作者、年代、地点或对象身份。
+
+### 19.13.4 视觉身份、真实性、权利和用途四轴独立
+
+1. 视觉材料身份：这份图像/视频/地图/照片是什么、版本是什么、原件在哪里。
+2. 描绘身份：图中对象可能是谁/哪里/什么事件；需W01/W03/W08及IdentityDecision/证据支持。
+3. 材料真实性与观察质量：是否原件、复制件、修图、拼接、截帧、数字化衍生物；由来源链、D01/D02和独立证据核验。
+4. 权利与使用资格：查看、下载、保存、裁剪、注释、OCR/模型处理、衍生、公开展示、外部Provider处理逐动作判定；权利未知即HOLD。
+
+上述四轴不得折叠成一个verified/confirmed布尔值。G3的show_original_region、map_anchor_link、map_registered_overlay、reconstruct_bounded、change_compare等用途分别裁决；G5/D05发布资格另行判定。原件可合法私有处理不等于可公开展示；视觉对象被确认不等于描绘对象身份被确认。
+
+### 19.13.5 API、FE、跨工作面与权限
+
+- 视觉材料页展示来源/版本、原件与衍生关系、定位、创建/拍摄/描绘时间区分、描绘候选、文字观察、反证、权利/署名和用途资格。
+- 对未决描绘对象显示候选列表与依据，不把subject_entity_id投影成确定实体；单个visual_object可关联多条VisualCorrespondenceClaim。
+- API只返回当前授权的精确AssetRevision/VisualObjectRevision/ReadUnit/MaterialEvidence及G3/G5资格；缺失任何一环均返回HOLD/STALE，不降级为裸读。
+- D03维护VisualObject及对应主张；D04可提出跨模态发现，但不得回写VisualObject身份；D05/WATCH只消费发布允许的Revision；Agent/EXP按独立consumer/purpose/scope/rights校验。
+- 任何Owner/Operator/Reviewer均不能仅凭平台角色授予公开权或历史身份确认；权限按Project/资产/Revision/动作/用途分离。
+- 旧visual_assets、visual_entity_links、effective_visual_assets及promotion gate仅按各自旧域合同保留；未经迁移映射和证据复核不得写入world.visual_objects或D03 G3资格。
+
+### 19.13.6 撤回、失效与异常
+
+覆盖：资产被替换、SourceVersion改变、原件/衍生混淆、图像裁切失去上下文、元数据与图说冲突、拍摄时间/描绘时间混淆、对象身份拆分、权利撤回、公开范围变化、第三方处理未授权、旧G3/G5资格、旧visual_assets晋级记录误用、图片定位Schema变化、缓存旧Revision。
+
+资产或权利变化先阻断受影响视觉用途，再按依赖闭包重审VisualObjectRevision、VisualCorrespondenceClaim、相关空间/事件/关系主张及D05发布；无关文字证据和其他独立来源不自动失效。旧Revision与原始审计保留，不删除历史链接。
+
+**工程施工验收（隔离环境）**
+- VisualObject Anchor与DepictedEntity多对多候选、Revision追加与身份裁决；
+- 地图/照片/图表/视频等多模态原件及衍生版本、精确L1/L2定位；
+- 图说/标签/像素区域/现代地理坐标不同定位命名空间；
+- 真实性、描绘身份、权利和用途四轴分离；
+- 原件查看与公开展示、裁剪、外部Provider处理分别授权；
+- 权利撤回、实体拆分、资产替换及G3/G5失效；
+- 旧visual_assets体系与world.visual_objects不自动互转；
+- Agent/EXP/WATCH/D05按精确Revision与当前资格消费。
+
+**真实生产运行验收（独立授权后）**
+- 核验真实world.visual_objects、visual_assets旧域、Studio AssetRevision、SourceVersion/RawItem及Storage映射；
+- 对授权视觉样本逐项复算原件哈希、衍生链、定位、创建/描绘时间、身份和权利；
+- 验证W01/W03/W08视觉对应裁决、G3各用途、G5发布与撤回传播；
+- 真实媒体处理、Schema/Migration、公开发布及部署须另行授权。
+
+### 19.13.7 当前HOLD与结论
+
+KNO-019不将旧visual_assets/visual_entity_links晋级为world.visual_objects；视觉对象身份、描绘对象身份、真实性、权利和用途资格分开保留。当前生产Revision/来源/定位/权利/资格链未完成验收，G3/G5和D05/Agent/EXP消费者仍按原HOLD执行。
