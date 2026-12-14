@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.18
+版本：V3.19
+本版更新（V3.19 / 2026-12-14，第二至第四步交叉核对及第五步启动条件判定）：新增正式交叉核对报告V1.0。第二、第三、第四步的原始审计结论均保留；KNO-001—026复核后，KNO-025原“依据冲突”判定因违背Owner 2026-12-10“不按日历到期、按内容/依赖等变化失效”裁决而修正为“双消费者用途/资格施工映射缺项”，最终分类调整为20项设计依据缺项、0项设计冲突、1项工程缺陷、5项依据完整。第五步结论为部分达到启动条件；仅登记候选设计补充范围，KNO-008/009相关语义继续HOLD；本版不启动第五步、不修改B3正文、不执行任何工程或生产整改。
 本版更新（V3.18 / 2026-12-14，完成第三步领域11 Runtime日志审查与11领域最终清点）：生产差异台账V0.26 §35—§36、矩阵V5.04 §4.56—§4.57。确认主应用当前生产部署dpl_5LY近24小时无Runtime Error，7天11组错误均归属旧生产部署或Preview；Supavisor日志确认D00 Authority/Gate Reader连接映射到mohen-cloud；D01—D05实际数据库身份与完整请求到终态关联仍HOLD。第三步状态AUDIT_COMPLETE_WITH_HOLDS，不构成生产验收或STC-06通过。
 本版更新（V3.17 / 2026-12-14，完成第三步领域05权限与安全第二批审查）：生产差异台账V0.25 §34、矩阵V5.03 §4.55。确认D00 readiness配置目标返回journal/gateReader ready；D01—D05共享D01 Authority受限Pools与分阶段Journal，但readerPool未实际使用；Studio四个SECURITY DEFINER函数默认PUBLIC EXECUTE且Attestor/Runtime有Schema USAGE，形成P1权限暴露。生产DB项目映射及D01真实DB身份仍HOLD。领域06—10已有审查记录，不重做；下一项为领域11 Runtime日志审查。
 本版更新（V3.16 / 2026-12-14，补齐第三步领域03 WATCH播放进度持久化与Owner/Revision隔离审查）：台账V0.24 §29.7、矩阵V5.02 §4.50.5。当前main与READY生产部署7c301d的WATCH UI/API文件Blob一致；Live WatchGallery未调用/api/watch/sessions，播放位置仅组件状态；Demo SessionStorage不构成Live业务持久化。候选watch_sessions表仅work_id/playhead/updated_at，Owner/Revision列与复合唯一键缺失；Owner/Revision设计Migration 202611020900未在候选Migration ledger登记。播放进度持久化和Owner/Revision隔离均D/S/C/HOLD，生产数据库映射未闭合。下一项仍为领域05权限与安全第二批。
@@ -1613,3 +1614,16 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **数据完整性：** 308项初轮审计308/308、独立复核308/308与既有分类计数不变。矩阵V5.04、台账V0.26、CURRENT V3.18、AUTHORITY_INDEX与progress同步回写。
 - **执行边界：** 本阶段未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/函数/Storage/Runtime/环境变量/Vercel配置或部署。P1整改与其他生产问题整改须单独授权；本次不自动启动后续阶段。
 - **后续：** 依PLAN后续阶段和授权门继续，不以第三步审查收口替代第五步施工依据补充或生产整改准入。
+
+
+### 18.10.28｜第二、第三、第四步交叉核对及第五步启动条件判定（2026-12-14）
+
+- **权威输入：** 本批从main重新读取AGENTS.md、PLAN V3.18、CURRENT V3.18、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL、第二步收口报告V1.0、矩阵V5.04、生产差异台账V0.26、第三步最终收口记录、第四步收口报告V1.0及唯一B3 V1.29。相关Blob与完整结论见交叉核对报告V1.0。
+- **第二步×第三步：** 308项初轮审计308/308、独立复核308/308、原始分类283部分实现/20未实现/5实现异常/0已实现保持；第三步11/11领域审查完成但AUDIT_COMPLETE_WITH_HOLDS，不将代码/表/权限/部署存在升级为生产通过。
+- **第三步×第四步：** 第四步原§4.39只吸收当时V0.7对KNO-001—003的复测；第三步后续WATCH、Personal、权限安全、G5、Studio发布、恢复、production_runs、依赖及Runtime证据必须追加交叉判断。KNO-001—003缺项分类保持，生产验收细节补强；KNO-004—009无新增生产PASS；KNO-010—026按能力关联新增证据，不覆盖原始审查。
+- **KNO-025纠正：** progress.md的MAB-STC06-CONSUMER-QUAL-01记录Owner于2026-12-10明确裁决资格不按日历到期、按内容/依赖/权利/用途/政策变化失效。B3中“到期日仅记录”与该裁决一致。第四步原“日期冲突”结论依据不成立；本次将KNO-025改判为双消费者用途/资格独立施工映射缺项，不改变Owner政策。M5 Runner、D01/D05等残留日历比较属于工程语义不一致，需独立整改授权。
+- **KNO最终分类：** 20项设计依据缺项（KNO-001—009、KNO-011—019、KNO-021、KNO-025）；0项设计依据冲突；KNO-020为工程缺陷但非设计缺失；KNO-010、KNO-022—024、KNO-026共5项依据完整。原第四步报告及矩阵历史分类保留，不覆盖。
+- **第三步HOLD：** 11领域分别保留原件/Storage字节与SHA、来源/Evidence结构关联、WATCH Owner/Revision及Live接线、Personal迁移/备份还原、Studio SECURITY DEFINER P1、G5消费者/Binding、Studio正式发布、D01—D05身份/恢复、68条长期RUNNING、修订级依赖/撤权传播、Runtime完整请求到终态关联等HOLD。D00映射已确认；D01—D05身份仍HOLD。逐项事实、证据缺口、责任和解除条件见报告V1.0。
+- **第五步启动判定：B｜部分达到启动条件。** 第二至第四步交叉核对已完成；候选设计补充范围为KNO-001—007、KNO-011—019、KNO-021、KNO-025。KNO-008/009的参与类型、同意用途、审核责任、隐私/公开范围、撤回及D00准入语义必须先Owner/架构裁决；KNO-020不补图；KNO-010、KNO-022—024、KNO-026不重复补图。候选范围只表示技术准备，不构成本次开工授权。
+- **Owner门与阶段边界：** Owner审阅本报告并另行批准具体第五步设计补充范围后方可启动。当前未启动第五步，未修改B3正文/应用代码/数据库/生产环境，未派发本地任务。生产Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署和数据整改仍须分别授权。
+- **正式成果：** `tasks/results/MAB/MAB_第二至第四步交叉核对及第五步启动条件判定报告_20261214_V1.0.md` V1.0。第二步、第三步、第四步原始报告、矩阵及台账保持原样；本报告是本次交叉核对的独立新增成果。
