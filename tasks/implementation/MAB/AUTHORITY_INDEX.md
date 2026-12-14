@@ -20,15 +20,15 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.03 | Blob SHA `3306e7ec021effae8b384c9c359b1367af8a4d63`；本文件§18.10.13记录第四步正式收口，§18.10.14记录WATCH生产复测，§18.10.15记录Personal生产复测，§18.10.16记录全域权限安全复测，§18.10.17记录G5资格/撤销/消费者复测 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.16 | Blob SHA `9ae57e2caa6081a050b05785d971851d1cdacd11`；§18.10.24补充WATCH播放进度与Owner/Revision隔离；当前继续领域05第二批 |
 | 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.29（正文设计基线承接V1.24） | `0aed61cfa814ca6f42a3a250e364d45ff55564ee`；V1.25—V1.29仅同步PLAN指针；KNO-010—026原17项结论保留，KNO-001—009新增反向审查见矩阵V4.81—V4.85 §4.35—§4.36、§4.38；B3正文尚未补图 |
-| 308项工程审计矩阵 | V4.89 | `d1a9ae0c14378af1d75b1ea0fa8d69a1ca63215f`；初轮308/308，唯一能力ID独立复核308/308，剩余0项；§4.35—§4.36及§4.38—§4.39为第四步KNO-001—026反向审查/交叉核对，§4.37、§4.40—§4.43为第三步生产证据；不改变独立复核计数，E2E 308/308仍无法验证 |
-| 生产差异专项台账 | V0.11 | `31cf954296f2a8d226118dacd4569417a7105805`；§18为原件Storage/来源证据链复测，§19为WATCH Schema/API/权限/播放进度复测，§20为Personal身份/对象/权限/备份还原复测，§21为全域权限安全/调用链复测，§22为G5资格/撤销/消费者复测；V0.6及更早版本保留为历史基线；只读证据，不替代矩阵 |
+| 308项工程审计矩阵 | V5.02 | `38a844165a9f9641255e5928b8e5a8829cfc4ecc`；保留308项初轮/独立复核计数；§4.50.5补齐WATCH播放进度与Owner/Revision隔离，§4.52—§4.54保留领域10/05审查 |
+| 生产差异专项台账 | V0.24 | `b6c63b3283cfcbd1a8a6a9527dc107ca7540d31f`；§27—§33逐批记录，§29.7补齐WATCH Live进度与Owner/Revision隔离；候选Supabase数据库事实生产身份HOLD |
 | 第四步B3反向审查收口报告 | V1.0 | `tasks/results/MAB/MAB_第四步B3施工依据反向审查收口报告_20261214_V1.0.md`；Blob `4845d2d44fc57ad06ff4bb29ef7c7ab63e3e96cc`；KNO-001—026共26/26完成，分类19项缺项、1项冲突、1项工程缺陷、5项依据完整 |
 | 全栈设计能力清单 | 正文V1.1 | `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；308项设计能力ID基准 |
 | 全平台真实运行能力总清单 | V1.0 | `2671a377ca387c44467dc2a7cecbb872052b079f` |
 | 真实运行能力覆盖与证据审查报告 | V1.0 | 当前基线见PLAN §18.10.1；未验证区域不得推断通过 |
-| 当前状态镜像 | 根目录 `CURRENT.md` | 唯一状态镜像入口；本目录 `CURRENT.md` 在main上不存在，不得作为当前有效文件 |
+| 当前状态镜像 | 根目录 `CURRENT.md` | Blob SHA `bb76dbb936c329d33f19f706c00146fb5970cc83`；V3.16状态镜像，导航至PLAN V3.16，不替代PLAN权威 |
 | 过程回执 | `tasks/implementation/MAB/progress.md` | 按时间追加记录，不替代PLAN或矩阵 |
 
 下方旧决策条目、阶段报告导航和历史施工记录中的PLAN V1.x/V2.x、B3 V1.1x/V1.2x等版本号，除非本节或PLAN V2.98 §18.10明确列为当前输入，否则均按其原记录时点的历史引用处理。不得据旧引用重设当前施工输入、批次状态或授权。
@@ -651,3 +651,13 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **资格政策：** Owner已裁决不按日历到期；M5 Runner/D01/D05仍执行valid_until时间比较，跨消费者语义冲突。Reviewer Binding生命周期缺少可追溯签发/撤销入口。
 - **传播与迁移：** 无真实通用依赖图传播到正式发布修订的证据；相关迁移文件和DB对象存在但schema_migrations缺对应登记，director_plan artifact_revision映射不一致。
 - **下一项：** 第十一项Runtime日志审查。本索引仅导航，不替代PLAN、台账或矩阵正文。
+
+
+## 1.10｜2026-12-14第三步领域03 WATCH播放进度持久化与Owner/Revision隔离补充复核
+
+- **唯一审计证据：** 生产差异台账V0.24 §29.7；矩阵V5.02 §4.50.5；PLAN V3.16 §18.10.24。
+- **部署：** 主应用生产别名指向READY部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源SHA 7c301d1496083bfec0f6b0be48b0950047ce1bb1；WATCH UI/API相关文件与当前main Blob一致。
+- **Live WATCH：** WatchGallery未调用/api/watch/sessions，播放进度仅组件状态；Demo SessionStorage不属于Live持久化。
+- **候选Schema：** public.watch_sessions仅work_id/playhead/updated_at，主键work_id；无owner_user_id/revision_id及复合唯一键。Owner/Revision设计Migration 202611020900标注NOT APPLIED且未登记在候选Migration ledger。
+- **结论：** Owner/Revision隔离与Live播放进度持久化均HOLD；候选Supabase项目与Vercel生产DATABASE_URL映射未证实，不能将候选Schema直接称为生产Schema。
+- **下一项：** 继续领域05权限与安全第二批。本索引仅导航，不替代PLAN、台账或矩阵正文。

@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.15
+版本：V3.16
+本版更新（V3.16 / 2026-12-14，补齐第三步领域03 WATCH播放进度持久化与Owner/Revision隔离审查）：台账V0.24 §29.7、矩阵V5.02 §4.50.5。当前main与READY生产部署7c301d的WATCH UI/API文件Blob一致；Live WatchGallery未调用/api/watch/sessions，播放位置仅组件状态；Demo SessionStorage不构成Live业务持久化。候选watch_sessions表仅work_id/playhead/updated_at，Owner/Revision列与复合唯一键缺失；Owner/Revision设计Migration 202611020900未在候选Migration ledger登记。播放进度持久化和Owner/Revision隔离均D/S/C/HOLD，生产数据库映射未闭合。下一项仍为领域05权限与安全第二批。
 本版更新（V3.15 / 2026-12-14，第三步领域05权限与安全第二批API身份与Studio正式发布调用链复核）：台账V0.23 §32—§33、矩阵V5.01 §4.53—§4.54；保留并发窗口第十项修订级依赖与资格撤权审查（台账§31/矩阵§4.52）。当前main的Owner/Operator API入口具备服务端Session/角色/作品归属检查；SECURITY DEFINER函数本身依赖调用方传入operator/submitted_by字符串。formalDecide虽存在于formal-publication-chain.ts，但publication.ts未导入/调用，当前API路由清单未发现独立决策入口；Admin decision approve路径调用publishWork，formal Studio publish又要求已有APPROVED editorial_decisions，存在正式裁决入口缺口风险。formal-publication-chain通过queryRows直接调用publication/studio函数，而mohen_app_runtime无publication Schema USAGE；若生产DATABASE_URL为worker_login/runtime身份可能不可调用，若为高权限身份则RLS边界不同。实际生产连接角色仍HOLD，不认定已发生越权或生产失败。下一批继续领域05：D00—D05角色映射、关键函数search_path/ACL、真实连接身份与Runtime证据；随后领域06复核。生产只读边界不变。
 上版更新（V3.14 / 2026-12-14，第三步领域05权限与安全首轮审查）：
 上版更新（V3.13 / 2026-12-14，第十项修订级依赖审查）：
@@ -1563,3 +1564,15 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **数据库身份：** 以上数据库记录均为Supabase项目直接观测，Vercel生产应用映射仍HOLD，不计入生产E2E。
 - **回写：** 台账V0.21 §31/§24.6、矩阵V4.99 §4.52、PLAN V3.13 §18.10.23、CURRENT V3.13、AUTHORITY_INDEX §1.9、progress同步。本批只读核查与GitHub文档回写，未执行Migration、未改Schema/Policy/GRANT、未修改Claim/Revision/依赖边/资格/撤权/发布对象。
 - **下一项：** 第十一项Runtime日志审查：请求、执行、异常、恢复、终态与审计关联。
+
+
+### 18.10.24｜第三步领域03 WATCH播放进度持久化与Owner/Revision隔离补充审查（2026-12-14）
+
+- **补充原因：** 领域03原§29/矩阵§4.50已覆盖发布指针、公开读取和资格复验；本节补齐WATCH播放进度持久化与Owner/Revision隔离，未新增任务节点，也不改变11领域顺序。
+- **活动生产部署：** 主应用生产别名仍指向READY部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源SHA 7c301d1496083bfec0f6b0be48b0950047ce1bb1；WatchGallery、sessions API route、publication-watch-sql、watch-entry与当前main Blob一致。
+- **Live UI：** WatchGallery不调用/api/watch/sessions，只读取published目录和媒体；播放进度仅组件状态，没有Live持久化写入/恢复。Demo Gallery使用SessionStorage的统一DemoSession，不属于真实业务数据。
+- **API与Schema：** sessions API合同按owner_user_id/work_id/revision_id三元组查询和写入；候选Supabase项目public.watch_sessions仅work_id/playhead/updated_at、PRIMARY KEY(work_id)、2条旧记录；无Owner/Revision字段或复合唯一键。表RLS enabled但Policy=0，mohen_app_runtime无表权限。
+- **Migration：** 202611020900_kad1_watch_revision_isolation.sql明确标注DESIGN TARGET, NOT APPLIED；候选Migration ledger 50条、最新20261209140000，无该版本登记。文件存在不等于已执行。
+- **Runtime/生产身份：** 活跃READY部署最近50分钟Runtime Logs没有watch/session/published目录记录；Vercel production DATABASE_URL缺失，生产DB host/project ref和连接角色未证实。候选数据库事实保持D/HOLD。
+- **结论：** Live播放进度持久化与Owner/Revision隔离均未形成可验证的真实生产闭环；Demo SessionStorage不替代Live持久化。未执行POST、写入、Migration、RLS/GRANT修改或部署。
+- **下一项：** 领域05权限与安全第二批：D00—D05角色映射、关键函数search_path/ACL、真实Vercel数据库连接身份及RLS应用身份验证。

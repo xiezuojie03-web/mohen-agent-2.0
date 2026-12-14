@@ -4423,3 +4423,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Migration：** schema_migrations 50条，最新20261209140000；相关迁移文件和数据库对象存在，但缺对应登记，director_plan artifact_revision映射与迁移文件不一致，执行来源EVIDENCE_CONFLICT。
 - **回写：** 台账V0.21 §31/§24.6、矩阵V4.99 §4.52、PLAN V3.13 §18.10.23、CURRENT V3.13、AUTHORITY_INDEX §1.9。本批只读审查和GitHub文档回写，未执行Migration、未改Schema/Policy/GRANT、未修改Claim/Revision/依赖边/资格/撤权/发布对象。
 - **下一项：** 第十一项Runtime日志审查：请求、执行、异常、恢复、终态与审计关联。
+
+
+## 2026-12-14｜第三步领域03 WATCH播放进度持久化与Owner/Revision隔离补充复核
+
+- **补充范围：** 对领域03已完成的发布指针/资格复验审查补齐Live播放进度持久化、Owner/Revision隔离和sessions API接线，不新增阶段。
+- **部署：** 主应用生产别名仍指向READY部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM（源SHA 7c301d1）；WatchGallery、sessions API route、publication-watch-sql、watch-entry文件与当前main Blob一致。
+- **Live UI：** WatchGallery未调用/api/watch/sessions，播放进度仅React组件状态；Demo SessionStorage不计入Live持久化。
+- **候选Schema：** public.watch_sessions仅work_id/playhead/updated_at、PRIMARY KEY(work_id)，无owner_user_id/revision_id；RLS enabled、Policy=0，mohen_app_runtime无表权限。Owner/Revision Migration 202611020900标注NOT APPLIED且未登记。
+- **生产证据边界：** 活跃READY部署最近50分钟Runtime Logs无watch/session/published目录记录；Vercel production DATABASE_URL缺失，生产DB映射HOLD。未调用POST或写入。
+- **回写：** 台账V0.24 §29.7、矩阵V5.02 §4.50.5、PLAN V3.16 §18.10.24、CURRENT V3.16、AUTHORITY_INDEX §1.10。
+- **下一项：** 继续领域05权限与安全第二批。未修改生产数据、Schema、Migration、Policy、GRANT、Runtime或部署。
