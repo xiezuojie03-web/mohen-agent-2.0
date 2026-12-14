@@ -598,3 +598,13 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - 第二步308项工程审计收口报告：`tasks/results/MAB/MAB_第二步308项工程审计收口报告_20261214_V1.0.md`，最新报告提交 `6f46a780b2e8314fa7460079a54f7cdf5bddeed7`。
 - 第二步独立复核覆盖308/308，剩余0项；E2E 308/308仍无法验证。报告列明历史生产风险基线、未解决证据冲突、HOLD及后续准入建议。
 - 第二步审计覆盖收口不代表生产整改完成、真实运行验收通过、B3反向审查全量完成或STC-06准出。
+
+
+## 1.4｜2026-12-14第三步第七项Studio正式发布链生产复测
+
+- **唯一审计证据：** tasks/results/MAB/MAB_生产环境关键差异定向核查台账_20261213_V0.1.md V0.12 §23；矩阵V4.90 §4.44；施工计划PLAN V3.04 §18.10.18。
+- **审查范围：** Studio正文/WorkRevision、formal_revision_id、投稿快照、编辑裁决、正式发布快照、published pointer、G5 consumer/purpose隔离、WATCH公开读取及ST07/ST09 Migration执行来源。
+- **当前生产结论：** 5条Studio封套均未绑定正文，formal_revision_id全NULL；当前Studio发布指针0；历史投稿/裁决/正式发布快照存在，但不能证明当前真实用户闭环；生产GET /api/works/published返回空目录。
+- **主要HOLD：** Studio正文项目绑定与director_source前提无交集；正式发布DB函数未按consumer/purpose调用共享G5资格校验；Studio WATCH SQL仍绕过共享资格函数；ST07/ST09相关Migration执行来源未由生产账本证实。
+- **下一项：** 按PLAN §18.10.18进入D01—D05恢复链只读复测。不得因历史快照或源码存在推定生产能力通过；所有写入型验证仍需另行Owner授权。
+- **工程边界：** 本批仅生产只读审查和GitHub审计文档回写；未修改生产业务数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署，不改变第四步B3结论或308项复核计数。

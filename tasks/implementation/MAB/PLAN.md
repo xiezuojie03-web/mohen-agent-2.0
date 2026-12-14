@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.03
+版本：V3.04
+本版更新（V3.04 / 2026-12-14，第三步Studio正式发布链生产复测第七批新增回写）：生产差异台账升至V0.12 §23，矩阵升至V4.90 §4.44。当前Studio正式封套绑定为0、Studio published pointer为0；历史投稿/裁决/发布快照存在但不能证明当前闭环。8条director_source正文均无project_id，2个项目绑定作品无director_source；正式发布DB函数直接检查Producer/生产用途G5而未按consumer/purpose调用共享资格函数，形成潜在跨用途风险；当前G5已过期、尚无Studio指针，未观察到实际触发。下一项按序进入D01—D05恢复链只读审查。
 本版更新（V3.03 / 2026-12-14，第三步G5资格专项第五批新增回写）：生产差异台账升至V0.11 §22，矩阵升至V4.89 §4.43。生产共享资格函数按内容/依赖/当前投影校验，不按单纯valid_until日历到期；当前仅2个Producer对象通过，WATCH/Agent/Visual Stage/Evidence on Demand均无当前共享资格通过对象。G5历史撤销14条且共享函数拒绝，但current_valid仍可能为true；Studio WATCH分支直接依赖current_valid、不调用共享校验，且无consumer隔离，当前Studio发布指针为0，标记HOLD。非Watch消费者rights_valid_until复核不统一，G5 Migration执行来源未由生产账本证实。
 本版更新（V3.02 / 2026-12-14，第三步全域权限安全生产复测第四批新增回写）：生产差异台账升至V0.10 §21，矩阵升至V4.88 §4.42。Supabase Security Issues确认9张表Policy存在但RLS关闭；public默认ACL对anon/authenticated授予宽泛权限，但13张表的匿名/普通用户只读模拟均为0行。发现publication/studio部分直接queryRows路径未经过createAppTransaction，mohen_app_runtime缺少目标Schema/Table权限；若路径实际成功需高权限连接，实际Vercel连接角色尚未取得运行证据。PostgREST exposed schemas、数据库连接身份、函数实际调用及跨Owner拒绝仍NOT_VERIFIED/HOLD。所有生产权限修改继续禁止。
 本版更新（V3.01 / 2026-12-14，第三步Personal生产真实运行证据复测第三批新增回写）：生产差异台账升至V0.9 §20，矩阵升至V4.87 §4.41。当前生产Identity 7表、Personal 12表存在；3个Principal均ACTIVE、3条Account映射均VERIFIED；个人对象数据与RLS/Policy/SECURITY DEFINER结构有证据，真实登录态API闭环仍NOT_VERIFIED。三项Personal Migration不在生产账本，文件标注仅适用于mohen_dev，生产对象来源不可追溯。历史12月9日还原演练PASS但当前生产已135表/50条Migration，当前备份覆盖与还原未验证。所有生产写入/备份/恢复保持HOLD。
@@ -1475,3 +1476,18 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **结论：** 只有2个Producer对象通过共享资格函数；WATCH/Agent/Visual Stage/Evidence on Demand均无当前共享资格通过对象。G5撤销链数据存在，current_valid不能替代共享函数。Studio WATCH分支存在潜在资格/撤销/consumer绕过；当前Studio指针为0，尚未触发。非Watch消费者rights_valid_until复核不统一；G5 Migration来源与生产HTTP签发/撤销入口未验证。
 - **下一步：** 按优先级进入第七项Studio发布链，核查WorkRevision、formal_revision_id、published pointer与正式发布闭环；Studio WATCH弱资格分支保留HOLD，不自行修改生产代码或数据。
 - **阶段边界：** 第三步继续进行；本批不构成生产验收或STC-06通过，不修改第四步B3正文/结论，不启动第五步生产整改。
+
+
+### 18.10.18｜第三步生产真实运行证据复测第七批：Studio正式发布链（2026-12-14）
+
+- **权威输入：** main PLAN V3.03、矩阵V4.89、生产差异台账V0.11；Supabase生产项目mohen-cloud；Vercel生产部署源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1，审查时main HEAD cc2abe8ba41dbb4befe56a1a57099f2d9b5a76e1。
+- **审查对象：** Studio WorkRevision正文/封套、formal_revision_id、投稿快照、编辑裁决、正式发布快照、published pointer、G5用途/消费者隔离、WATCH公开目录及ST07/ST09 Migration执行来源。
+- **生产数据：** publication.work_revisions 26条（8 published/6 submitted/12 draft），8条带director_source但全部所属作品project_id为空；2个project_id非空作品没有director_source。studio.work_revisions 5条均draft/UNASSESSED、formal_revision_id为NULL、无同ID正文匹配，且关联3个不存在于publication.works的work_id。当前正文—封套正式绑定为0。
+- **历史发布数据：** 5条submission_snapshots全部publication_eligible=false；5条editorial_decisions全部APPROVED，其中2条仍有5项rights gaps；3条publication_snapshots中1条已撤回、另2条当前无指针。当前6条published_pointers全部legacy，Studio指针0。
+- **公开读取：** 生产GET /api/works/published返回HTTP 200但works=[]。Vercel近7天Runtime Errors无记录；最近30分钟Runtime Logs无路径记录，但Hobby只保留1小时日志，不能据此推断7天内没有请求。未执行任何POST。
+- **关键断点：** Studio当前正文数据没有同时满足project binding与director_source的候选；正式发布DB函数直接检查G5 PASS/current_valid/valid_until，未调用共享qualification函数或校验consumer/purpose；Studio资格生成路径签发producer/data-production用途G5，形成潜在跨用途风险。当前相关G5均已过期、Studio pointer为0，尚未观察到实际触发。Studio WATCH SQL仍绕过共享资格函数，与§18.10.17及台账§22一致。
+- **Migration来源：** main存在ST07、ST09和formal-body相关Migration文件，但Supabase生产Migration API未登记这些版本；Schema对象/函数确实存在，执行来源NOT_VERIFIED。
+- **状态判定：** 历史数据库记录VERIFIED；当前Studio正式封套绑定/Studio pointer为0；真实用户投稿—裁决—发布—WATCH闭环NOT_VERIFIED/HOLD；G5跨用途与Studio WATCH校验为VERIFIED CODE GAP/HOLD；Migration执行来源NOT_VERIFIED。
+- **回写：** 生产差异台账V0.12新增§23；矩阵V4.90新增§4.44；本节作为唯一施工计划状态记录。未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署。
+- **下一步：** 按既定顺序进入第八项D01—D05恢复链，核查恢复授权有效性、消费状态、恢复链及审计回执；Studio发布链问题保留HOLD，后续进入整改准入评审，不在本轮自行修复。
+- **阶段边界：** 第三步继续；本批不构成生产验收、STC-06通过或生产整改授权，不修改第四步B3正文/结论，不启动第五步补图/整改施工。

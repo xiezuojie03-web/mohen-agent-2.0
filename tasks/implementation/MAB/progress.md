@@ -4378,3 +4378,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态同步：** PLAN V3.03新增§18.10.17，提交d3db55c73fea94f924ebe80c41543b868f0b0ac4，Blob 3306e7ec021effae8b384c9c359b1367af8a4d63；根CURRENT V3.03同步，提交6df631415701227253ec22825b23b232879bff96，Blob 91d733014aa0e07c92b5f27eb208cc1308de9e9b；AUTHORITY_INDEX同步，提交6a8c86039f48a7dfc64e572efd5501afc7363657，Blob b4e78703bbf9f3043a1f053b6c9381aeeb5afd3a。
 - **下一步：** 按优先级进入第七项Studio正式发布链，核查WorkRevision、formal_revision_id、published pointer与正式发布闭环；Studio WATCH弱资格分支保留HOLD，不自行修改生产代码/数据。
 - **阶段边界：** 第三步继续进行；本批不构成生产验收或STC-06通过，不修改第四步B3正文/结论，不启动第五步生产整改。
+
+
+## 2026-12-14｜第三步第七批：Studio正式发布链生产真实运行证据复测
+
+- **任务状态：** 第七项Studio正式发布链只读复测已完成并形成台账§23、矩阵§4.44、PLAN §18.10.18；第三步整体继续进行。
+- **权威基线：** 输入main HEAD cc2abe8ba41dbb4befe56a1a57099f2d9b5a76e1，PLAN V3.03、矩阵V4.89、台账V0.11；生产部署源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1。
+- **核心实测：** publication.work_revisions 26条；studio.work_revisions 5条均draft/UNASSESSED、formal_revision_id=NULL且无正文同ID绑定；8条director_source正文全部缺project_id，2个project-bound作品没有director_source。5条投稿快照均publication_eligible=false；5条编辑裁决均APPROVED（其中2条仍各有5项权利缺口）；3条正式发布快照中1条撤回、另2条无活动指针。当前6条published_pointers全部legacy，Studio pointer=0。
+- **生产API：** GET /api/works/published HTTP 200，返回works=[]。近7天Runtime Errors无记录；近30分钟Runtime Logs无路径记录，但Hobby日志仅保留1小时，不能据此推断7天内无请求。
+- **工程差异：** 当前Studio正文数据无同时满足项目绑定和导演来源的候选；正式发布函数直接检查G5 PASS/current_valid/valid_until，不按consumer/purpose调用共享资格函数；Studio G5生产用途与公开发布用途存在潜在跨用途风险。当前Studio G5均已过期，Studio pointer为0，未观察到实际触发。ST07/ST09相关Migration文件存在，但生产Migration账本未登记，执行来源NOT_VERIFIED。
+- **回写范围：** 台账V0.12 §23、矩阵V4.90 §4.44、PLAN V3.04 §18.10.18、CURRENT V3.04状态镜像、AUTHORITY_INDEX §1.4。本批仅审计文档回写，未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量或部署。
+- **下一步：** 第八项D01—D05恢复链只读审查；Studio发布链问题保留HOLD，等待后续整改准入，不自行修复。
+- **阶段边界：** 不构成生产验收或STC-06通过，不改变308项初轮/独立复核计数，不修改第四步B3正文/结论，不启动第五步补图或生产整改。
