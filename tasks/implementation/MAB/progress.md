@@ -4583,3 +4583,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **HOLD与授权：** 第三步11项生产HOLD仍A0/B9/C2，全部保留；未修改代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地工程施工、未启动STC整改、未执行生产回填、关系补写、状态迁移或Gate签发。
 - **下一批：** KNO-004、KNO-005。承接来源/证据链、领域对象/主张模型及谱系/认识状态合同，明确D03世界建构流程与独立G3资格签发/消费边界。前五批正式独立Reviewer签署限制持续记录。
 
+## 2026-12-14｜MAB第五步第六批KNO-004/KNO-005 D03世界建构与D04人文发现设计补充
+
+- **授权承接：** 承接Owner第五步正式持续授权，按PLAN既定第六批执行KNO-004、KNO-005；不增加施工阶段。
+- **输入冻结：** 重新读取B3 V1.37、PLAN V3.25、第五步准备审查报告V1.0、D03主规/W01—W10方法/L3持久化与G3合同、D04 A01—A12方法/L4持久化与G4交接合同、method-binding-contract.json、gate-contracts.v3.json、D03/D04 Adapter、Resume Input/Issue/Consume、G3/G4 Stage Output Attestation、M5六阶段Gate迁移。
+- **KNO-004 D03设计：** 在唯一B3 §19.19补齐D03工作台主流程、W01—W10方法输入输出、N01—N06 Stage绑定作业合同、八类World对象与ClaimRevision持久化、研究Reviewer与独立G3、D04精确交接。N01—N06没有可验证的具体映射，不猜测编号语义；要求以stage+job_id+version+W method+Schema绑定。
+- **KNO-004当前实现核对：** d03-world-construction依赖context.extractWorldClaim，缺绑定时HOLD；d03-resume-input只从G2有效MaterialEvidence派生窄W07/change候选；method-binding-contract仅W07有持久化绑定，W01—W06/W08—W10与N01—N06未实现；G3输出核验当前仅W07/change。Adapter disposition=PASS只表示候选输出，不代表G3 PASS。
+- **G3用途与Gate：** 七用途为world.explain_bounded、world.show_original_region、world.map_anchor_link、world.map_registered_overlay、world.reconstruct_bounded、world.change_compare、world.relation_explain；20261113180000迁移目前仅world.explain_bounded有Reviewer binding，其他六项保持HOLD。202610160300六阶段Gate迁移已扩展control.gate_audits/qualification_current并移除旧唯一约束；D03 vNext逻辑合同须与真实Catalog对账，满足则复用M5唯一Gate真源，不满足才提出受控映射，不建立第二Gate。
+- **KNO-005 D04设计：** 在唯一B3 §19.20补齐A01—A12方法、N01—N06 Stage绑定、L4九类逻辑职责、Finding稳定身份/不可变Revision、understanding_delta/反证/竞争解释、G4独立资格及D05交接。L4九类职责不等于九张表；meaning.findings当前持久化行不证明稳定FindingRevision已实现。
+- **KNO-005当前实现核对：** d04-humanistic-discovery依赖context.extractHumanisticFinding，缺绑定时HOLD；d04-resume-input仅从G3有效ClaimRevision派生窄A06 bounded explanation，不调用付费Provider/LLM；method-binding-contract仅A06有meaning.findings persistence binding，A01—A05/A07—A12及N01—N06未实现；20261113190000扩展持久化函数到A01—A12不等于方法实现。G4 Stage Output Attestation/d05-g4-qualification是输出核验/消费前检查，不是G4签发器。
+- **G4五用途：** BE bounded_explanation、BC bounded_comparison、RF grounded_relation_focus、PS bounded_process_sequence、PL qualified_present_link；return_to_evidence与agent_followup为共用能力，不是新用途。五用途按FindingRevision×purpose×scope×consumer×上游G3/Evidence快照独立审查。
+- **跨阶段合同：** 在B3 §19.21明确Adapter候选产出、Gate输出核验/独立签发、下游资格预检、内部签名恢复/交接四种动作；d04-g3-qualification只预检G3，d05-g4-qualification只预检G4；D03/D04 issue/consume不是FE工作台。Owner治理审批不自动等于研究Reviewer或G3/G4 Signer。
+- **第二轮交叉核对：** 对照D03/D04专业合同、方法绑定、Gate迁移、Adapter、Resume Input、Issue/Consume和Gate Attestation。确认当前只有窄W07/A06恢复与持久化绑定；完整D03/D04 FE、N01—N06、W/A方法实现、全用途G3/G4和真实消费者链未证明。该复核由同一执行主体完成，不构成独立Reviewer签署。
+- **B3唯一回写：** 同一文件路径/文档ID新增§19.19—§19.21，内容V1.38；Blob SHA 9064e7363e384c00524ba8b97e049c9ca6d4094a；提交c946fbf37945e2fb2e5356c626397bb36e5b1e31；回读确认D03/D04全链路、方法/作业/资格分离与当前实现限制。
+- **治理同步：** PLAN V3.26 Blob 23628f441a4a1fc77e6b0fef1545e36358478a01；CURRENT V3.26 Blob 0b0efd1e0b19656901de745ea3034e7e71b4f853；AUTHORITY_INDEX新增§1.17，Blob 930f88fe32dccf3cd80dd10bc60e72204aa9dc3f。三者均指向唯一B3 V1.38与下一批KNO-007/KNO-021。
+- **HOLD与授权：** 第三步11项生产HOLD仍A0/B9/C2，全部保留；未修改代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地工程施工、未启动STC整改、未执行Provider调用、Gate签发或生产写入。
+- **下一批：** KNO-007、KNO-021，跨工作面身份/权限/审计及恢复/运行时治理。前六批正式独立Reviewer签署限制持续记录。
+
