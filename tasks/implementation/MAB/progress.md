@@ -4566,3 +4566,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **HOLD与授权：** 第三步11项生产HOLD仍A0/B9/C2，全部保留；未修改代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地工程施工、未启动STC整改、未执行生产写入、真实空间计算、视觉处理或公开发布。
 - **下一批：** KNO-011—013来源可回溯、证据/反证并存、认识状态管理；承接前四批来源/读取/证据/实体/事件/关系/时间/空间/视觉模型，不新建来源图、证据图或状态真源。前四批正式独立Reviewer签署限制持续记录。
 
+## 2026-12-14｜MAB第五步第五批KNO-011—013来源谱系、证据反证与认识状态补充
+
+- **授权承接：** 承接Owner第五步正式持续授权，按PLAN既定第五批执行KNO-011、KNO-012、KNO-013；不增加施工阶段。
+- **输入冻结：** 重新读取B3 V1.36、PLAN V3.24、第五步准备审查报告V1.0、D03 L3持久化/独立G3/D04交接合同、D03 W01—W10专业方法、KNO-001—003来源/读取/材料证据合同、KNO-014—019实体与世界主张模型、第三步生产差异台账及当前world.dependency_edges/claim_evidence_links/conflicts只读证据。
+- **KNO-011设计：** 在B3 §19.15建立下游WorkRevision/PublishedPointer/Agent/EXP至ClaimRevision、MaterialEvidence、L2 ReadingUnit、L1 ReadUnit/ReadRun、RawItem/SourceVersion/原件字节/SHA的反向谱系；分离来源证据链、world.dependency_edges领域修订依赖、control.gate_candidates.dependency_snapshot资格快照；964条旧依赖边缺ClaimRevision两端绑定的记录标LEGACY_UNPINNED，不猜测补链；先失效后重审、精准用途范围和TRACE_INCOMPLETE失败关闭。
+- **KNO-011生产证据：** 964条world.dependency_edges未具备ClaimRevision两端绑定；通用撤权传播未证实。生产回填/依赖边写入未执行。
+- **KNO-012设计：** 在B3 §19.16将supports、contradicts、contextualizes作为一等关系；复用world.provenance_assessments评估INDEPENDENT/DERIVED/POSSIBLY_SHARED/UNKNOWN；复用world.conflicts与world.world_decision_events保存竞争主张及裁决历史；无反证、未搜索、范围不足、资料不可访问明确分开，不用数量或数值权重替代研究判断。
+- **KNO-012生产证据：** 当前7条候选ClaimEvidenceLink均为supports，未见contradicts/contextualizes样本；不推断系统不支持其他类型，也不将7条链接视为史实核验通过。
+- **KNO-013设计：** 在B3 §19.17定义ClaimRevision层CANDIDATE、SUPPORTED_IN_SCOPE、CONTESTED、UNRESOLVED、RETRACTED、SUPERSEDED；严格分离epistemic_status、maturity、G0—G3资格和workflow status；状态迁移绑定精确Evidence/G2快照、范围、理由、Reviewer及影响闭包。
+- **KNO-013生产证据：** 第三步审查记录97条assertion_payload_json未见epistemic_status键、106条world.entities均candidate、world.claim_revisions当前生产记录0；不将97条记录误称97条ClaimRevision，不自动补字段或推断主张真伪。
+- **跨域合同：** 在B3 §19.18统一来源谱系、证据关系、认识状态、W10依赖失效、G3用途资格和D04/D05/Agent/EXP/WATCH读取校验顺序。
+- **第二轮交叉核对：** 对照D03依赖边、主张版本、来源独立性、冲突及G3目标合同；未将历史无Revision边自动升级为新链，未把supports全量观测解释为不存在反证能力，未把缺epistemic_status推断为主张真伪。该复核由同一执行主体完成，不构成独立Reviewer签署。
+- **B3唯一回写：** 同一文件路径/文档ID新增§19.15—§19.18，内容V1.37；Blob SHA 6abbc10a68b205977f65da9feb87ecaa0d146b99；提交ea789a24ba090eb16c217a5aa15b6b944dfd4d0d；回读确认来源链、三类依赖、三种证据关系、四类状态轴及六种认识状态。
+- **治理同步：** PLAN V3.25 Blob 347ef2f6b608c0ffab5ba7786e31dba0cd8ce7b4；CURRENT V3.25 Blob 0ff6c83879916c78266bb4f9684054f90be45da1；AUTHORITY_INDEX新增§1.16，Blob 9ad08b90cae24b72d3468683dcb91cd9db416777。三者均指向唯一B3 V1.37和下一批KNO-004/KNO-005。
+- **HOLD与授权：** 第三步11项生产HOLD仍A0/B9/C2，全部保留；未修改代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地工程施工、未启动STC整改、未执行生产回填、关系补写、状态迁移或Gate签发。
+- **下一批：** KNO-004、KNO-005。承接来源/证据链、领域对象/主张模型及谱系/认识状态合同，明确D03世界建构流程与独立G3资格签发/消费边界。前五批正式独立Reviewer签署限制持续记录。
+
