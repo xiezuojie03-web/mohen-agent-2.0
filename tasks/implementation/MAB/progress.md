@@ -4307,3 +4307,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **权威版本：** 生产台账V0.8 Blob e501043e4755c8f69f1d18f2a0568ffcb6cbe6c3；矩阵V4.86 Blob 47358d710f1519e348de5b533ce2325e79c16ef6；PLAN V3.00 Blob 88fa93e91293ce86ea4ff9e1d64675f6e368bd70。
 - **与第四步关系：** 新增证据关联WAT/XWK，不改变KNO-001—026第四步分类和收口报告V1.0。KNO-001—003 D00—D02生产复测仍见V0.7 §18/矩阵§4.37；KNO-004—009无本批新生产复测；KNO-010—026历史生产证据仍按原核查日期理解。
 - **边界：** 第三步仍在进行；WATCH修复、Migration、Schema/RLS/GRANT、生产API写入、Runtime或部署均HOLD，须另行Owner授权。
+
+
+## 2026-12-14｜第三步生产真实运行证据复测第二批：WATCH会话与播放进度
+
+- **任务范围：** 承接第三步只读授权，复核WATCH生产Schema、播放进度数据、Owner/Revision隔离、RLS/Policy/GRANT、Migration执行账本、生产部署API调用链与Runtime/数据库日志。第四步B3反向审查已由并行窗口完成KNO-001—026共26/26；本批只交叉关联，不修改其结论。
+- **权威基线：** main PLAN V2.99、矩阵V4.85、生产差异台账V0.7；本批生产项目为Supabase `mohen-cloud`（ref `fwrhxddcpkibsnmddcfl`）。生产别名`mohen-agent-2-0.vercel.app`指向部署`dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`，源提交`7c301d1496083bfec0f6b0be48b0950047ce1bb1`。
+- **核查时间与方法：** 2026-12-14 01:09—01:16 UTC；生产PostgreSQL只读SQL、information_schema/pg_catalog/Policy/ACL/Constraint/Migration账本、Vercel Runtime Logs/Errors、GitHub当前main与生产部署提交的WATCH API/查询路径/Migration源码。未发送生产GET/POST，未执行业务写入、Migration、DDL、RLS/Policy/GRANT或部署；未读取DATABASE_URL/密钥/环境变量值。
+- **Schema与数据：** `public.watch_sessions`只有work_id uuid、playhead numeric、updated_at timestamptz三列；当前2条记录均有playhead；仅work_id主键、1个索引；无watch_session_id、owner_user_id、revision_id及Owner/Work/Revision复合唯一索引。
+- **RLS/GRANT：** RLS启用、Policy数量0；anon/authenticated有public schema USAGE和表级SELECT，但没有Policy时受RLS默认拒绝；mohen_app_runtime没有该表SELECT/INSERT/UPDATE；service_role有SELECT/INSERT且BYPASSRLS。实际Vercel数据库连接角色未知，PostgREST exposed schemas配置未验证。
+- **Migration：** `202610280950_watch_sessions.sql`为旧三字段表Migration；`202611020900_kad1_watch_revision_isolation.sql`文件头明确DESIGN TARGET, NOT APPLIED，生产Migration账本未登记这两个版本。生产表没有Owner/Revision字段和复合索引。
+- **API/身份路径：** 当前main与生产部署提交的`apps/web/app/api/watch/sessions/route.ts`Blob相同（`bacbfd73ff4af3a0118d7ab9e1aca0a85075d8f7`）。路由通过getSession校验身份、listPublished校验精确work/revision，再使用owner_user_id/work_id/revision_id/playhead读写；当前生产表不满足字段和冲突目标合同。路由调用queryRows，不调用createAppTransaction，未显式SET LOCAL ROLE mohen_app_runtime；实际DATABASE_URL角色未验证。未发送GET/POST，因此结构性Schema冲突已证实，但实际HTTP响应未测。
+- **日志：** Vercel近24小时Runtime Errors无记录、近30分钟Runtime Logs无记录。Supabase日志中owner_user_id缺列事件来自mgmt-api对watch_sessions执行的只读字段盘点（POST /mcp），不是WATCH业务API错误；本批没有实际WATCH业务请求日志。历史V0.6记录的2026-12-08 revision_id缺列错误仍只作为历史证据。
+- **当前结论：** WATCH生产Schema/API字段与唯一键存在确定性不匹配；Owner/Revision隔离Migration未应用；RLS启用但无Policy，mohen_app_runtime无直接表权限，实际运行身份未知。2条playhead数据不能证明Owner/Revision隔离、API写入、跨设备恢复或撤权阻断。WATCH真实API请求/响应及E2E继续NOT_VERIFIED，生产修复保持HOLD。
+- **台账回写：** 唯一生产差异台账升为V0.8，新增§19；提交`4dd0c1fbd29aef65aba53b6d209fb8c7156ab3f0`；Blob `e501043e4755c8f69f1d18f2a0568ffcb6cbe6c3`，已从main回读确认。
+- **矩阵关联：** 矩阵升为V4.86，新增§4.40，关联WAT-001、WAT-005、WAT-006、WAT-010及XWK-009；原FE/BE/DATA/E2E字段保留，只校准生产Migration已应用的历史断言。提交`3919ddf4d3e390a6218c063d79f2b3f74b2545b1`；Blob `47358d710f1519e348de5b533ce2325e79c16ef6`，已回读确认。
+- **状态同步：** PLAN升为V3.00并新增§18.10.14，提交`abda3bdb2ccf7abaa5b0511f27dc36b2dca38a31`，Blob `a00f98f30101319c48490777d665e40185e69f31`；根CURRENT更新V3.00，提交`d50d31d883450b3f8b4d32c22172e9b518abf6d3`，Blob `dc6fe98f1e82a826e4874175fc1fb96c292b7908`；AUTHORITY_INDEX同步V3.00/V4.86/V0.8，提交`3de97eaa4501fdc2a68f94ba83f21b7a3c43b1bb`，Blob `4bf8992e5931ae043a95dd4d69bcf4bbec20713e`。
+- **下一步：** 继续Personal迁移账本、生产Schema、备份覆盖与可重复还原证据核查；再按优先级核查权限安全、G5、Studio发布、D01—D05恢复、长期RUNNING和Runtime日志。所有写入验证仍HOLD，需另行Owner授权。
+- **阶段边界：** 第三步生产证据审查继续进行；本批不构成生产验收通过、STC-06通过或生产修复完成。第四步B3反向审查26/26收口，不等于第五步补图/整改准入完成；未修改B3正文，未向本地施工方派发任务。
