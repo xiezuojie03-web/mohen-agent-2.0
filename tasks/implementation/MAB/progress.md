@@ -4271,3 +4271,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **累计状态：** 第四步KNO-001—026全部26/26完成；累计分类为依据缺项19、依据冲突1、工程缺陷但非设计缺失1、依据完整5。308项独立复核308/308不变；E2E 308/308仍无法验证。
 - **设计边界：** KNO-008/009涉及参与类型、同意用途、审核责任、隐私/公开范围及D00准入语义；第五步补图前须把缺少的Owner产品/架构语义列为待裁决事项，不能自行发明社区平台或平行来源真源。无关明确项继续推进。
 - **边界：** 只读审查及审计文档回写；未修改B3正文、代码、数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/部署；未派发本地施工任务。第五步尚未开始。
+
+
+## 2026-12-14｜第三步生产真实运行证据复测第一批：KNO-001—KNO-003原件与来源证据链
+
+- **任务范围：** 承接第三步Owner授权，以生产差异台账V0.6为历史起点，重新实测原件Storage、private_originals—RawItem、SourceVersion—ReadRun—ReadUnit—MaterialEvidence关联。不是第四步B3设计审查；不覆盖第四步KNO-001—006既有审查结论。
+- **起始HEAD与并行提交：** 本轮初始核对main HEAD为`4f89d0d5dba5cc9754c659b735112f967929e7dc`。审查期间第四步并行窗口连续提交KNO-001—003、KNO-004—006反向审查成果，main先后推进至`119b67eb492ce663a3d0a9f18baadcf09b466ac0`、`7714f8f9bcdb4f56c74e06907207ae110756d52d`；本轮未覆盖其矩阵§4.35—§4.36或PLAN §18.10.10—§18.10.11。
+- **权威输入：** AGENTS.md、OWNERSHIP_MAP.md、PLAN V2.97、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL、根CURRENT顶部状态、生产台账V0.6 §1—§2/§16—§17、矩阵KNO-001—003原始行及main源码`private-original-storage.mjs`、`evidence-bridge-repository.mjs`。生产项目为Supabase `mohen-cloud`（ref `fwrhxddcpkibsnmddcfl`）。
+- **核查时间与方法：** 2026-12-14 00:57—01:10 UTC；直接执行生产PostgreSQL只读SELECT，读取information_schema、生产业务表、Storage对象元数据及当前main源码。未读取密钥/环境变量；未执行生产业务写入、Storage上传/删除、Migration、DDL、RLS/GRANT、Runtime/环境变量或部署操作。
+- **生产实测结论：** private_originals 97条、STORED_VERIFIED 91条、PENDING 6条；当前Bucket对象8条，91条STORED_VERIFIED中8条匹配对象且metadata size一致，83条未匹配；6条PENDING均未匹配。private_originals与RawItem按bucket/path+SHA+byte_size联合匹配89/97；194条RawItem中7条匹配当前Storage对象。source_versions 134、raw_items 194、read_runs 28、source.read_units 263、evidence.reading_units 53、material_evidence 178；263条source.read_units均关联read_run；53条evidence.reading_units中52条与RawItem版本一致。material_evidence仅11/178具备source_version_id/raw_item_id/reading_unit_id；11条目标均存在，RawItem/SourceVersion/Evidence ReadingUnit关联一致，但仅10条material_evidence.source_id与SourceVersion.source_id一致，1条存在冲突；167条缺少三项结构化关联。
+- **代码与运行边界：** 当前main具备Storage GET、长度与SHA-256校验代码及证据quote/byte-range校验代码；本轮未取得生产实际字节读取回执、未逐条重算SHA，83条对象去向未明，D00—D02同一对象的请求/执行/持久化/读回/恢复/终态/审计闭环仍NOT_VERIFIED。Storage metadata size相等不等于字节完整性；Evidence bridge返回UNASSESSED不等于Gate资格通过。
+- **台账回写：** 唯一生产差异台账升为V0.7，新增§18；提交`af4d4eaefb14d3746020fc863ff2d8cc042f0416`后修正日期提交`2e59874448db061737aa9a43b2e189d6bb434462`；最终Blob `71f8cb26205f3febeb8b575b1a3b11c41fa7c57d`，已从main回读确认§18完整存在。
+- **矩阵关联：** 308项矩阵升为V4.83，新增§4.37，关联KNO-001—003/DLG-001—003；第四步§4.35—§4.36原样保留。提交`b46c4ba23e391723edfcc5012d9790a4e10e9c4b`；最终Blob `3d174d75154eaa8f1c1c1d0fc113d1e83e69f015`，已回读确认。
+- **状态同步：** PLAN升为V2.98并新增§18.10.12，提交`827e14cf643a323d021f5a0d0adf176f817439b3`，Blob `f810042f9c885ee893d220bcc593aff403112512`；根CURRENT更新至V2.98，提交`1af596ced98fe73220331e94d65b0d7ad81c11da`，Blob `94705f414d3582ea531261d158db567b20ec8276`；AUTHORITY_INDEX同步V2.98/V4.83/V0.7，提交`49740c8b195897cf4ecb735802a49a245c74a96c`，Blob `bbb9553161c601395735d19d6aace661fb2d080d`。
+- **下一步：** 按既定优先级继续WATCH生产Schema/API字段、Owner/Revision隔离及播放进度持久化；随后Personal迁移/Schema/备份还原、权限安全、G5、Studio发布、D01—D05恢复、长期RUNNING及Runtime日志。所有写入验证继续HOLD，需另行Owner授权。
+- **阶段边界：** 第三步生产证据审查仍进行中；本批不构成生产验收通过、STC-06通过或任何生产修复完成；不向本地施工方派发任务。
