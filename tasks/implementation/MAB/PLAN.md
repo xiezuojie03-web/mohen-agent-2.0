@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.21
-本版更新（V3.21 / 2026-12-14，第五步正式授权及第一批设计补充）：Owner已正式授权启动MAB第五步；按原§18.10.29范围与九批依赖顺序执行，不新增施工阶段。第一批KNO-001/KNO-008已补入唯一B3 V1.31并完成第二轮合同/代码/Schema证据交叉核对（PASS_WITH_LIMITATIONS）；正式独立Reviewer签署仍待完成，不能将同一执行主体的第二轮核对冒充外部独立签发。生产HOLD不变；下一批按既定顺序KNO-002、KNO-014。
+版本：V3.22
+本版更新（V3.22 / 2026-12-14，第五步第二批设计补充）：在唯一B3原文档新增§19.5 KNO-002 L1载体读取合同与§19.6 KNO-014文化实体身份合同，B3升级V1.32；明确M5 ProductionRun/ReadRun/ReadUnit关联、G0批准方法计划、C01—C08读取定位、幂等与恢复，以及EntityRevision/IdentityDecision/EntityLineage、合并拆分和证据沿革。完成第二轮合同/代码/数据证据交叉核对，结论为设计交叉核对通过但正式独立Reviewer签署仍PENDING；生产HOLD不变。下一批按既定顺序KNO-003、KNO-009。
 本版更新（V3.20 / 2026-12-14，第五步启动前完整准备审查）：新增正式准备审查报告V1.0；按Owner本次明确的KNO-008/009产品输入收口参与/贡献语义，不再将其列为待裁决；20项设计缺项逐项建立施工输入映射，第三步11项HOLD分类为A0/B9/C2并保留原HOLD；明确第五步任务依赖、唯一B3回写位置、独立复核与工程/真实运行验收标准。最终判定READY，仅表示第五步具备启动条件；第五步正式设计施工仍须Owner另行授权，不修改B3正文、不执行工程整改或生产变更。
 本版更新（V3.19 / 2026-12-14，第二至第四步交叉核对及第五步启动条件判定）：新增正式交叉核对报告V1.0。第二、第三、第四步的原始审计结论均保留；KNO-001—026复核后，KNO-025原“依据冲突”判定因违背Owner 2026-12-10“不按日历到期、按内容/依赖等变化失效”裁决而修正为“双消费者用途/资格施工映射缺项”，最终分类调整为20项设计依据缺项、0项设计冲突、1项工程缺陷、5项依据完整。第五步结论为部分达到启动条件；仅登记候选设计补充范围，KNO-008/009相关语义继续HOLD；本版不启动第五步、不修改B3正文、不执行任何工程或生产整改。
 本版更新（V3.18 / 2026-12-14，完成第三步领域11 Runtime日志审查与11领域最终清点）：生产差异台账V0.26 §35—§36、矩阵V5.04 §4.56—§4.57。确认主应用当前生产部署dpl_5LY近24小时无Runtime Error，7天11组错误均归属旧生产部署或Preview；Supavisor日志确认D00 Authority/Gate Reader连接映射到mohen-cloud；D01—D05实际数据库身份与完整请求到终态关联仍HOLD。第三步状态AUDIT_COMPLETE_WITH_HOLDS，不构成生产验收或STC-06通过。
@@ -1653,4 +1653,15 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **生产HOLD：** 第三步11项保持A0/B9/C2；KNO-001的83条未匹配原件、字节/SHA/备份恢复及D00—D02真实链，KNO-008相关Personal迁移/备份恢复和Studio权限限制均未解除。
 - **下一批：** KNO-002、KNO-014。KNO-002使用KNO-001的Source/SourceVersion/RawItem及精确原件引用作为暂定输入；若正式独立Reviewer后续提出影响字段的修订，必须登记并同步调整直接依赖，不得静默冻结。KNO-014按既定身份读取顺序执行。
 - **当前阶段状态：** MAB_STEP5_IN_PROGRESS；第一批DESIGN_DRAFT_COMPLETE / SECOND_PASS_CONTRACT_CROSS_CHECK_PASS_WITH_LIMITATIONS / FORMAL_INDEPENDENT_REVIEWER_PENDING；尚未形成最终定点整改准入清单，工程整改仍未获准。
+
+### 18.10.30｜第五步第二批KNO-002/KNO-014设计补充、证据交叉核对与回写（2026-12-14）
+
+- **授权与范围：** 承接§18.10.29-A Owner正式授权，执行既定第二批KNO-002、KNO-014；不新增施工阶段，不改变20项范围、九批依赖顺序或Owner授权边界。
+- **权威输入：** 重新读取唯一B3 V1.31、第五步准备审查报告V1.0、308项矩阵V5.04、D01 C01—C08载体读取规范、D03职责/方法/L3持久化合同及当前main相关Repository/Worker代码；生产数据只读证据沿用第三步正式收口范围。
+- **唯一B3回写：** 在原B3同一文件路径和文档ID中新增§19.5 KNO-002、§19.6 KNO-014，内容版本V1.32。KNO-002明确Source/SourceVersion/RawItem/ProductionRun/ReadRun/ReadUnit/MaterialEvidence/Gate之间的对象职责、G0方法计划、C01—C08定位与版本、状态机、幂等、异步恢复、Receipt/Trace、G1用途隔离及两层验收；复用既有M5与Repository，不新建第二读取引擎。KNO-014明确Entity Anchor/EntityRevision/EntityAlias/IdentityCandidate/IdentityDecision/EntityLineage分层、候选匹配、合并/拆分/回滚、证据与反证、ClaimRevision边界、权限和跨域失效；对新增物理对象仅列为设计目标，须先Catalog/迁移核验，不代表当前生产Schema。
+- **证据核对：** KNO-002代码证据确认现有文本与扫描页私有读取Repository、方法计划引用校验及G0批准计划门；不代表C01—C08全部实现。生产观测28条ReadRun、263条ReadUnit，17条ReadRun缺RawItem关联、28条缺G0关联，1条completed记录缺完整上下文；68条RUNNING仍按第三步HOLD保留。KNO-014生产观测106条实体均为candidate、aliases为空、identity_decisions/identity_decision_evidence/claim_revisions均为0；不将候选实体当作确定事实。
+- **第二轮设计交叉核对：** 对照D01专业方法规范与D03 L3持久化合同、当前Repository/Worker和第三步数据证据，未发现将Gate签发权交给Runner、将ReadUnit等同Evidence、将ClaimRevision冒充EntityRevision或以名称相似自动合并实体的设计路径。KNO-002与KNO-014设计补充可作为下一批输入；该核对由同一执行主体完成，不构成独立外部Reviewer签署。
+- **回写验证：** B3 Blob SHA a45d4411496043d4c3bccf175c5225fd83d25e1a；提交 0b47c4eb6d830477fdeddefe6e2f6de01c50d43c；回读确认V1.32、§19.5/§19.6及全部子条款存在。未修改代码、数据库Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署。
+- **当前结论：** KNO-002、KNO-014设计补充已回写，第二轮合同/代码/数据交叉核对完成；正式独立Reviewer签署仍PENDING。第三步11项生产HOLD维持A0/B9/C2，不因设计补充解除；工程整改、STC整改和生产写入均未获准。
+- **下一批：** KNO-003、KNO-009。KNO-003依赖KNO-001/002精确来源与读取链；KNO-009依赖KNO-008参与/同意合同及KNO-001/002来源与定位。任何Reviewer后续意见如改变共享字段，必须登记并同步影响项。
 
