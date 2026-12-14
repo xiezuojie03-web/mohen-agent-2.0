@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.35**
+- 内容版本：**V1.36**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.24
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
@@ -14,6 +14,7 @@
 - **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-11现状。当前代码/数据库/API/权限/运行事实以§13.3—§13.9、§14、§18.2和§18.5为准；较早章节的设计目标继续有效，但与当前物理实现冲突时必须先区分设计目标与实际状态，不得把旧快照当作当前事实。
 
 - 本轮修订日期：2026-12-14
+- V1.36增量（第四批设计二次核对修正）：补充KNO-016关系主张与KNO-017时间主张的认识状态/权限动作分离，以及KNO-018空间主张的受控写入、空间验证与Reviewer职责分离；不改变领域对象和数据真源，不解除生产HOLD。
 - V1.35增量（MAB第五步第四批跨领域联合校准）：新增§19.14 KNO-015—019统一数据/Revision/证据/G2-G3/依赖失效合同，明确稳定Anchor与ClaimRevision分工、L1/L2证据链、来源独立性、先失效后重审和五类跨域验收场景；不新增第二实体/事件/关系/时间/空间/视觉/依赖真源。第三步生产HOLD保持不变。
 - V1.34增量（MAB第五步第四批领域模型联合补充）：在唯一B3新增§19.9—§19.13，覆盖KNO-015事件/变化、KNO-016关系主张、KNO-017时间主张、KNO-018空间主张、KNO-019视觉材料身份；统一复用Entity Anchor/EntityRevision、world.claim_revisions、event_participations、provenance_assessments、G2/G3和依赖失效合同；明确事件/变化、关系方向、时间多语义、文字位置/空间关系/几何、VisualObject/DepictedEntity及权利用途分层。生产HOLD不解除；仅修改B3文档。
 - V1.33增量（MAB第五步第三批设计补充）：在唯一B3新增§19.7 KNO-003 L2材料证据观察/G2交接合同及§19.8 KNO-009 L8活态文化线索/D00候选准入合同；明确L1 ReadUnit与L2 ReadingUnit双层身份、MaterialEvidence追加版本、五类L2逻辑实体、G2用途/范围资格、L7 consented_feedback复用、D00 source_needs/resource_catalog候选流程和正式L0/G0隔离。生产HOLD不解除；仅修改B3文档，不执行生产或工程整改。
@@ -6236,7 +6237,9 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - 现有world.claim_evidence_links的claim_object_id为多态UUID，旧DDL未为所有对象提供原生FK；新写入必须附claim_revision_id和精确MaterialEvidence Revision/G2资格快照。旧无Revision链接只能标LEGACY_UNPINNED，不可自动升级。
 - API提供候选创建、修订、证据关联、反证登记、来源独立性评估、撤回和当前有效查询；所有关系查询返回“候选/已审/冲突/撤回”状态、有效范围和证据链接。
 - UI按方向显示主体→谓词→客体、适用时间/空间、来源和反证；不得把候选边绘制成无标识的确定实线。
+- 权限动作分离为relation.read、relation.revision.propose、relation.evidence.attach、relation.review、relation.withdraw；Reviewer必须持有对应Project/对象/Revision/用途Grant，提出者不得自审。Agent仅能生成候选，不能批准关系或签发G3。
 - D04/A01、A02、A05、A06、A08只消费当前有效关系Revision和对应G3用途；聚类、共现及Agent推理不得回写L3关系事实。
+- 关系认识状态建议为CANDIDATE、SUPPORTED_IN_SCOPE、CONTESTED、UNRESOLVED、RETRACTED；不得与maturity或G3 PASS/HOLD/REJECT混用。
 
 ### 19.10.5 撤销、失效与异常
 
@@ -6301,7 +6304,9 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 
 - UI并列展示原始纪年、规范化区间、精度、转换依据、来源、竞争解释与不确定范围；时间轴应显示区间/约数/未知，而非统一落到某个精确日期。
 - API按time_kind、claim_revision、calendar_system、scope与precision查询；排序只能在可比较时间上执行；未知与区间不得强行按中点排序。
+- 权限动作分离为time_claim.read、time_claim.propose、time_claim.review；历法转换规则变更须有版本化方法权限，Reviewer对具体主张Revision和用途持有有效Grant，Agent不能确认历史时间。
 - 时间修订新增ClaimRevision并链接旧版本；来源纠正、历法规则更新、实体身份拆分及反证均产生定向重评。
+- 时间主张认识状态建议为CANDIDATE、SUPPORTED_IN_SCOPE、CONTESTED、UNRESOLVED、RETRACTED；G3资格仍独立管理。
 - 权限与G3仍按具体ClaimRevision、用途和范围；D04可消费有界时间表达，不可将时间候选改写成确定时间。
 - 当前world.events/world.changes中的time_scope作为兼容投影；只有当ClaimRevision有效且资格匹配时才能作为确定用途的时间依据。
 
@@ -6369,6 +6374,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 
 - FE明确标识“文字位置”“空间关系”“几何候选/已验证几何”；地图视图只消费有对应G3资格的几何/锚点，不用文本推断画线。
 - API-018继续只读与失败关闭；新写入由D03受控命令提交ClaimRevision，不能直接修改world.entities.spatial_scope或world.historical_space_claims旧行。
+- 权限动作分离为space_claim.read、space_claim.propose、space_claim.review、geometry.validate、spatial_qualification.submit；所有写入由可信Session派生Principal，空间验证者与主张提出者分离，Reviewer按具体Project/对象/Revision/用途Grant审查。
 - G3用途严格区分map_anchor_link、map_registered_overlay、reconstruct_bounded、show_original_region、change_compare；一个用途PASS不外推其他用途。
 - PostGIS缺失或GeometryValidation未实现时，服务必须报告NOT_IMPLEMENTED/UNVERIFIED，不能降级成JSON geometry裸渲染。
 - 撤权、SourceVersion变更、空间参考/控制点修订、实体身份拆分、有效时间改变时，定向失效受影响空间ClaimRevision和G3资格。
