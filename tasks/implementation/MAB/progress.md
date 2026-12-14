@@ -4448,3 +4448,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **回写：** 生产差异台账V0.25新增§34；矩阵V5.03新增§4.55；PLAN V3.17新增§18.10.25；CURRENT V3.17及AUTHORITY_INDEX §1.1同步。统一审计文档提交：`bdf154b369df314f1ad5cb706cdb29a3edae847b`。308项初轮/独立复核计数不变。
 - **下一项：** 第十一项Runtime日志审查，覆盖请求、执行、异常、恢复、终态与审计关联；领域06—10既有成果不重复执行。完成后统一核验11领域并正式收口。
 - **阶段边界：** 第三步仍未收口；P1风险不在本步整改，未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量或部署。
+
+
+## 2026-12-14｜第三步领域11 Runtime日志审查与11领域最终收口
+
+- **任务范围：** 按PLAN V3.18完成Runtime请求、执行、异常、恢复、终态与审计关联只读审查，并对第三步11领域做最终覆盖清点。未发起生产POST、Grant签发/消费、Runner执行、恢复、终态写入或任何生产修改。
+- **权威输入：** main HEAD `77ab78ebd476cbc36094eded3a3132a99c582f10`；主应用生产部署dpl_5LY（源7c301d1，READY，当前生产别名）；D00 Authority dpl_62f（源0dfc45，READY）；Supabase mohen-cloud（fwrhxddcpkibsnmddcfl）。
+- **Vercel当前运行：** 主应用dpl_5LY近50分钟Runtime Logs无记录、近24小时Runtime Errors无记录；D00 Authority近24小时无Runtime Errors，近50分钟只有本轮GET /api/readiness与未认证GET /api/d01-issue两条探测。主应用当前部署后至main HEAD仅有文档类变更。
+- **历史Runtime错误：** 7天聚合11组，全部来自当前部署之前的生产部署或Preview。生产历史包括EMAXCONNSESSION 6次（dpl_ExCt）、DATABASE_SESSION_KEY_UNAVAILABLE 5次（dpl_9tXz）、D01_RESUME_UNCERTAIN 3次（dpl_6Tfv）、runner-stderr 4次（dpl_H7x，含动态令牌403与ORIGINAL_NOT_FOUND）、UUID undefined 1次（dpl_5xy）；Preview dpl_5hND另有9条Schema/API不匹配。当前dpl_5LY没有错误组。连接池/Personal串行读取改进已进入当前部署源代码，但未做压力测试。
+- **Supabase日志：** postgres_logs 88、pgbouncer_logs 72、supavisor_logs 17。postgres_logs中61条mgmt-api/postgres SQL错误属于管理API查询活动（含本轮只读Schema发现查询），不计为产品Runtime失败；pgbouncer日志是内部loopback连接生命周期。Supavisor日志显示tenant fwrhxddcpkibsnmddcfl及mohen_d00_authority_login、mohen_d00_gate_reader_login；与readiness成功探测吻合，确认D00生产数据库映射。未见D01 Authority/Attestor/Gate Reader角色连接。
+- **D01边界：** 未认证GET /api/d01-issue返回401，拒绝发生在数据库查询前；不证明D01 Pool认证或Grant签发/消费成功。历史D01_RESUME_UNCERTAIN没有可恢复的requestId/run_id关联，当前无D01成功恢复回执。
+- **端到端关联：** 当前没有证据将HTTP request、execution run、D01 Grant、Gate audit、Task/Event、恢复、terminal state和audit receipt串成同一真实生产链；domain09长期RUNNING及domain08 Grant仍为候选项目事实，未与当前Vercel生产请求关联。Runtime保留窗口不足以恢复旧requestId和完整序列。
+- **领域05修正：** Supavisor跨源日志将§34.2/§34.6中D00数据库映射暂定HOLD修正为VERIFIED；D01—D05实际数据库身份继续NOT_VERIFIED。
+- **回写：** 台账V0.26新增§35—§36；矩阵V5.04新增§4.56—§4.57；PLAN V3.18新增§18.10.26—§18.10.27；CURRENT V3.18、AUTHORITY_INDEX及AGENTS状态指针同步。11/11领域覆盖完成，308项初轮/独立复核计数不变。
+- **最终状态：** 第三步`AUDIT_COMPLETE_WITH_HOLDS`。P1函数权限暴露、D01真实DB身份及完整Runtime关联链保留HOLD；不等于生产验收或STC-06通过。所有生产整改仍须单独授权。
+- **后续边界：** 第三步无剩余审查任务；本次不自动启动第五步或生产整改，后续严格按PLAN V3.18及对应授权门执行。

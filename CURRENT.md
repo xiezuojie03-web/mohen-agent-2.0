@@ -2,25 +2,26 @@
 
 更新时间：2026-12-14（UTC+8）
 
-## 当前权威状态（V3.17校准快照）
+## 当前权威状态（V3.18校准快照）
 
-- 唯一总体施工计划：tasks/implementation/MAB/PLAN.md V3.17；当前执行链与依赖以PLAN §18.10为准。
+- 唯一总体施工计划：tasks/implementation/MAB/PLAN.md V3.18；当前执行链与依赖以PLAN §18.10为准。
 - 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md 内容V1.29（正文设计基线V1.24）；第四步KNO-001—026反向审查26/26已收口，B3正文尚未补图。
 - 阶段B：B0—B5成果已由Owner正式签署，继承，不重开。
 - 阶段C：仅STC-00—STC-06；STC-06仍是全平台集成、回归、最终验收与Owner签收门。真实运行验证是STC-06内的证据要求，不新增阶段。
 - M5继承原则：已有真实代码、服务、数据、Runner/Registry、状态机、发布链和生产数据优先KEEP/ADAPT；PDW/R4是体验与接续升级，不是重新开发M5。
-- 308项矩阵：V5.03，初轮审计308/308；总体判断部分实现283、未实现20、实现异常5；按唯一能力ID独立复核308/308，剩余0项；E2E 308项均无法验证。B3反向审查KNO-001—026见§4.35、§4.36、§4.38—§4.39；第三步生产证据见§4.37、§4.40—§4.55，含§4.50.5 WATCH播放进度与Owner/Revision补充复核；不改变308项复核计数。Blob以本次提交回读为准。
-- 生产差异台账：V0.25；§27领域01 Storage/原件、§28领域02来源/Evidence、§29领域03 WATCH（含§29.7播放进度与Owner/Revision）、§30领域04 Personal、§31修订级依赖、§32—§33权限安全与Studio API审查、§34 D00—D05角色/ACL与P1函数权限暴露；§24.6记录G5资格有效期政策复核。V0.6及更早版本保留为历史基线。生产审查只读，任何生产写入、迁移、RLS/GRANT/Storage/Runtime/部署均需单独授权。
-- 当前任务链：第一步权威指针校准完成；第二步308项定向独立复核308/308收口；第三步生产真实运行证据只读审查继续；第四步B3反向审查26/26收口；第五步必要施工依据补充/整改准入尚未启动。第三步按11项既定顺序推进，不新增阶段或任务节点。
-- **当前活动任务：** 第三步领域05权限与安全第二批已完成审查与回写（台账§34、矩阵§4.55）。D00 readiness探测通过；D01—D05共享D01 Authority受限Pools与分阶段Journal，但readerPool未实际使用；Studio四个SECURITY DEFINER函数默认PUBLIC EXECUTE且Attestor/Runtime有Schema USAGE，确认P1权限暴露。生产数据库目标映射、D01实际DB身份及应用身份负向验证仍HOLD/NOT_VERIFIED。领域06—10已有审查记录，不重复执行；当前进入领域11 Runtime日志审查。
-- **下一项：** 第十一项Runtime日志审查，覆盖请求、执行、异常、恢复、终态与审计关联；完成后对11个领域逐项清点、回写并正式收口。P1整改与生产权限变更不属于本步授权。
-- 第三步已复测领域01原件Storage、领域02来源/Evidence、领域03 WATCH发布/公开读取、领域04 Personal身份/对象/权限/备份、领域05全域权限安全、领域06 G5资格/撤销/消费者、领域07 Studio正式发布、领域08 D01—D05恢复链、领域09 production_runs、领域10修订级依赖。Vercel实际DB连接角色、PostgREST exposed schemas、Personal真实登录态API、当前备份/还原、G5 Migration来源、Reviewer Binding自身签发撤销机制、Vercel实际DB连接身份、Studio发布链真实登录态POST及Runtime完整回执仍有NOT_VERIFIED/HOLD。
-- 本轮只读生产审查和审计文档回写；未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量或部署。第三步收口不等于生产验收通过或STC-06通过。
+- 308项矩阵：V5.04，初轮审计308/308、独立复核308/308；原有分类计数不变。B3反向审查KNO-001—026见既有条目；第三步生产证据见§4.37、§4.40—§4.57。Blob以本次提交回读为准。
+- 生产差异台账：V0.26；§27—§36记录第三步11领域审查与最终收口。D00生产DB映射已确认；D01—D05实际DB身份仍HOLD；P1函数权限暴露未整改。生产审查只读，任何生产写入、迁移、RLS/GRANT/Storage/Runtime/部署均需单独授权。
+- 当前任务链：第一步权威指针校准完成；第二步308项定向独立复核308/308收口；第三步11领域生产真实运行证据只读审查已收口（AUDIT_COMPLETE_WITH_HOLDS）；第四步B3反向审查26/26收口；第五步必要施工依据补充/整改准入尚未启动。后续严格按PLAN V3.18及对应授权门执行。
+- **当前活动任务：** MAB第三步已完成11/11领域审查并正式收口，状态AUDIT_COMPLETE_WITH_HOLDS。D00 Authority/Gate Reader到mohen-cloud映射已由Supavisor日志确认；D01—D05真实DB身份与完整请求/执行/恢复/终态关联仍HOLD。领域05存在P1：四个Studio SECURITY DEFINER函数默认PUBLIC EXECUTE且Attestor/Runtime具备studio Schema USAGE，未整改。
+- **下一项：** 第三步无剩余审查任务；后续按PLAN V3.18的阶段顺序和授权门执行。本次不自动启动第五步、生产整改或任何部署。
+- 第三步领域01—11均已形成审查记录与矩阵/台账回写；领域06—10既有成果继承、不重做。当前生产部署dpl_5LY（源7c301d1）近24小时无Runtime Error，7天历史错误组均归属旧生产部署或Preview；D00 DB映射已确认，D01身份与端到端请求到终态关联仍NOT_VERIFIED/HOLD。
+- 本轮及第三步均为只读生产审查和审计文档回写；未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/函数/Storage/Runtime/环境变量或部署。AUDIT_COMPLETE_WITH_HOLDS不等于生产验收通过或STC-06通过。
 - tasks/implementation/MAB/CURRENT.md在main不存在；不创建平行状态文件。本文件为根状态镜像，PLAN仍是唯一施工权威。
 
 
 ---
 
+- **生产部署基线：** 主应用生产别名dpl_5LY（READY，源7c301d1）；D00 Authority生产别名dpl_62f（READY，源0dfc45）。当前主应用部署后至main HEAD仅有文档类变更。
 **历史快照说明：** 以下原有状态、部署记录、阶段任务和旧PLAN/B3版本号均按其记录日期保留，不作为2026-12-13当前状态或新施工指令。与上方校准快照冲突时，以PLAN V2.93 §18.10及本快照为准；历史结论不删除、不覆盖。
 
 

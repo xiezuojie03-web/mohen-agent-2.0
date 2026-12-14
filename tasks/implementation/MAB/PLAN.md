@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.17
+版本：V3.18
+本版更新（V3.18 / 2026-12-14，完成第三步领域11 Runtime日志审查与11领域最终清点）：生产差异台账V0.26 §35—§36、矩阵V5.04 §4.56—§4.57。确认主应用当前生产部署dpl_5LY近24小时无Runtime Error，7天11组错误均归属旧生产部署或Preview；Supavisor日志确认D00 Authority/Gate Reader连接映射到mohen-cloud；D01—D05实际数据库身份与完整请求到终态关联仍HOLD。第三步状态AUDIT_COMPLETE_WITH_HOLDS，不构成生产验收或STC-06通过。
 本版更新（V3.17 / 2026-12-14，完成第三步领域05权限与安全第二批审查）：生产差异台账V0.25 §34、矩阵V5.03 §4.55。确认D00 readiness配置目标返回journal/gateReader ready；D01—D05共享D01 Authority受限Pools与分阶段Journal，但readerPool未实际使用；Studio四个SECURITY DEFINER函数默认PUBLIC EXECUTE且Attestor/Runtime有Schema USAGE，形成P1权限暴露。生产DB项目映射及D01真实DB身份仍HOLD。领域06—10已有审查记录，不重做；下一项为领域11 Runtime日志审查。
 本版更新（V3.16 / 2026-12-14，补齐第三步领域03 WATCH播放进度持久化与Owner/Revision隔离审查）：台账V0.24 §29.7、矩阵V5.02 §4.50.5。当前main与READY生产部署7c301d的WATCH UI/API文件Blob一致；Live WatchGallery未调用/api/watch/sessions，播放位置仅组件状态；Demo SessionStorage不构成Live业务持久化。候选watch_sessions表仅work_id/playhead/updated_at，Owner/Revision列与复合唯一键缺失；Owner/Revision设计Migration 202611020900未在候选Migration ledger登记。播放进度持久化和Owner/Revision隔离均D/S/C/HOLD，生产数据库映射未闭合。下一项仍为领域05权限与安全第二批。
 本版更新（V3.15 / 2026-12-14，第三步领域05权限与安全第二批API身份与Studio正式发布调用链复核）：台账V0.23 §32—§33、矩阵V5.01 §4.53—§4.54；保留并发窗口第十项修订级依赖与资格撤权审查（台账§31/矩阵§4.52）。当前main的Owner/Operator API入口具备服务端Session/角色/作品归属检查；SECURITY DEFINER函数本身依赖调用方传入operator/submitted_by字符串。formalDecide虽存在于formal-publication-chain.ts，但publication.ts未导入/调用，当前API路由清单未发现独立决策入口；Admin decision approve路径调用publishWork，formal Studio publish又要求已有APPROVED editorial_decisions，存在正式裁决入口缺口风险。formal-publication-chain通过queryRows直接调用publication/studio函数，而mohen_app_runtime无publication Schema USAGE；若生产DATABASE_URL为worker_login/runtime身份可能不可调用，若为高权限身份则RLS边界不同。实际生产连接角色仍HOLD，不认定已发生越权或生产失败。下一批继续领域05：D00—D05角色映射、关键函数search_path/ACL、真实连接身份与Runtime证据；随后领域06复核。生产只读边界不变。
@@ -1592,3 +1593,23 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **Migration来源：** 当前ledger 50条，最新20261209140000；仓库D00/D01初始Journal文件与登记版本不一致，D01初始及D02—D05 Journal迁移文件缺对应登记，但六张表和Policy实际存在。结论为来源链EVIDENCE_CONFLICT/NOT_VERIFIED，不是表缺失。
 - **状态：** 领域05第二批审查完成，整体`REVIEWED_WITH_P1_HOLD`。生产数据库映射、D01真实连接身份、应用身份负向测试仍HOLD；未修改生产数据、代码、Schema/Migration/RLS/GRANT/函数、Storage、Runtime、环境变量或部署。
 - **后续顺序：** 领域06—10已在§18.10.17—§18.10.23形成审查和回写，不重复执行。当前唯一尚未完成的领域审查是第十一项Runtime日志：请求、执行、异常、恢复、终态与审计关联；其后进行11领域最终清点和正式收口。
+
+
+### 18.10.26｜第三步领域11 Runtime日志、请求执行异常恢复与终态关联审查（2026-12-14）
+
+- **生产部署基线：** 主应用当前生产别名为dpl_5LY（READY、2026-12-11、源7c301d1）；D00 Authority当前生产别名为dpl_62f（READY、源0dfc45）。主应用部署后至当前main HEAD 77ab的19个文件变化均为文档/计划/审计材料，无应用运行代码变化。
+- **当前运行：** 主应用dpl_5LY近50分钟Runtime Logs无记录、近24小时Runtime Errors无记录；D00 Authority近24小时无Runtime Errors，近50分钟只见本轮readiness与未认证D01 issue探测。
+- **历史异常：** 7天错误聚合11组，全部归属dpl_5LY之前的旧生产部署或Preview。旧生产异常包括EMAXCONNSESSION 6次、DATABASE_SESSION_KEY_UNAVAILABLE 5次、D01_RESUME_UNCERTAIN 3次、runner-stderr 4次（含动态令牌403、ORIGINAL_NOT_FOUND）及UUID undefined 1次；Preview dpl_5hND有9条Schema/API不匹配，不计生产故障。当前生产代码包含连接池排队、keepAlive、15秒连接超时、只读瞬时重试及Personal串行读取改进；没有当前部署错误组，不等于压力测试通过。
+- **Supabase日志：** 近24小时postgres_logs 88、pgbouncer_logs 72、supavisor_logs 17。postgres_logs的61条ERROR均为mgmt-api/postgres管理SQL查询，不计产品Runtime故障；pgbouncer日志为内部loopback连接轮换。Supavisor日志明确显示tenant fwrhxddcpkibsnmddcfl、用户mohen_d00_authority_login与mohen_d00_gate_reader_login；结合D00 readiness响应，确认D00生产数据库映射。D01—D05用户未见连接日志。
+- **D01探测：** 无HMAC/无body的GET /api/d01-issue返回401，拒绝发生在数据库查询前；不证明D01 Pools真实连接或恢复链通过。D01_RESUME_UNCERTAIN仅是旧部署历史事件，无当前成功恢复回执。
+- **关联结论：** 未取得HTTP request→run_id→D01 Grant→Gate Audit→Task/Event→恢复→terminal state→audit receipt完整链。domain09长期RUNNING与domain08 Grant仍为候选项目观测，未与当前Vercel生产请求关联。Runtime日志保留窗口不足以恢复旧requestId和完整事件序列。
+- **领域11状态：** REVIEWED_WITH_RUNTIME_CORRELATION_HOLD；只读审查完成，运行闭环保持HOLD。
+
+### 18.10.27｜MAB第三步11领域最终清点与正式审查收口（2026-12-14）
+
+- **覆盖确认：** 领域01原件/Storage、02来源/Evidence、03 WATCH、04 Personal、05权限安全、06 G5、07 Studio正式发布、08 D01—D05恢复、09 production_runs、10修订级依赖/资格撤权、11 Runtime日志，11/11均有独立审查记录、矩阵条目和生产差异台账记录。
+- **历史成果处理：** 领域06—10既有审查与回写全部继承，不重复审查；领域05第二批已补齐D00—D05角色/ACL与P1函数权限风险；领域11完成日志与跨源关联审查。
+- **最终状态：** `AUDIT_COMPLETE_WITH_HOLDS`。第三步只读生产真实运行证据审查任务完成，未知项、生产映射缺口、P1权限暴露和端到端运行关联HOLD均保留。该状态不等于PRODUCTION_PASS、生产验收通过或STC-06通过。
+- **数据完整性：** 308项初轮审计308/308、独立复核308/308与既有分类计数不变。矩阵V5.04、台账V0.26、CURRENT V3.18、AUTHORITY_INDEX与progress同步回写。
+- **执行边界：** 本阶段未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/函数/Storage/Runtime/环境变量/Vercel配置或部署。P1整改与其他生产问题整改须单独授权；本次不自动启动后续阶段。
+- **后续：** 依PLAN后续阶段和授权门继续，不以第三步审查收口替代第五步施工依据补充或生产整改准入。
