@@ -4469,7 +4469,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 - **起始main HEAD：** d57e4fc0bba9c47650752c002d5424cd8dc858af（本轮启动前最新检索到的MAB相关提交，2026-12-14 15:06:08 +08:00）。
 - **权威输入：** AGENTS.md、PLAN V3.18、CURRENT V3.18、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL、第二步收口报告V1.0、矩阵V5.04、生产差异台账V0.26、第三步11领域最终收口、第四步收口报告V1.0、唯一B3 V1.29。Blob/SHA详见交叉核对报告V1.0。
-- **新增正式报告：** tasks/results/MAB/MAB_第二至第四步交叉核对及第五步启动条件判定报告_20261214_V1.0.md；Blob SHA 92e78f87bf85a60dc90bdc0fa6202fb55425e403；创建提交abb16a9b11f88f7bfd2fc707247faf178e4a3a5e；创建后已回读。
+- **新增正式报告：** tasks/results/MAB/MAB_第二至第四步交叉核对及第五步启动条件判定报告_20261214_V1.0.md；Blob SHA e300cedba8879f1b998351ac043a3e32a2188dc5；创建提交abb16a9b11f88f7bfd2fc707247faf178e4a3a5e；创建后已回读。
 - **PLAN同步：** PLAN升至V3.19，新增§18.10.28；Blob SHA 2d363cf47d69fb9258c67a8a9b4f27ea1bdbbb78；提交ab8115b108db6a66d06f1aaab9b5e7d736fb7ab3；已回读确认版本、章节和报告指针。
 - **CURRENT同步：** 根CURRENT更新为PLAN V3.19，加入交叉核对结论和第五步Owner审阅门；Blob SHA 0cebe152361c377b0dbb8281e230c6ee8d1451ef；提交e94290ad23ab6ab24aa20c226cad0f09f7bbfce6。
 - **核心交叉结论：** 第二步308/308初轮、308/308独立复核不变；第三步11/11领域收口状态AUDIT_COMPLETE_WITH_HOLDS不变；第四步26/26逐项复核。KNO-025原“依据冲突”因违背Owner 2026-12-10“不按日历到期、按内容/依赖等变化失效”裁决而修正为双消费者用途/资格施工映射缺项。最终分类20项设计依据缺项、0项设计依据冲突、1项工程缺陷非设计缺失、5项依据完整。
@@ -4479,3 +4479,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **本回执提交：** 由本次progress追加提交记录；最终main HEAD以本任务最后一笔权威索引同步提交为准。
 
 - **回读校准补记：** 报告格式已按仓库Markdown规范校正；报告最终Blob SHA为92e78f87bf85a60dc90bdc0fa6202fb55425e403。CURRENT校准标题同步为V3.19，最终Blob SHA为0cebe152361c377b0dbb8281e230c6ee8d1451ef。AUTHORITY_INDEX最终同步提交见当前main最新提交。
+
+- **KNO-025证据解释补记：** 第二步矩阵中“8条日历已过但共享函数返回true”不构成Owner政策下的缺陷；但KNO-025整体实现异常仍由Runner/D01/D05日历比较、Agent/Visual Stage/Evidence-on-Demand独立资格缺失及Studio WATCH共享资格绕过等独立证据支撑。原始记录保留，交叉核对报告已明确区分。
