@@ -617,3 +617,12 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **当前G5结论：** 24条当前资格/23个对象，22条日历过期；2条共享函数有效，其中1条过期仍有效；Producer 2个对象通过，WATCH 0个。G5 Reviewer Binding 11条全部active，其中2条已过期；Binding过期不自动撤销资格。Binding自身签发/撤销操作链NOT_VERIFIED。
 - **风险：** G5资格过期放行、Binding生命周期缺乏独立审计、Studio WATCH分支绕过共享资格校验继续HOLD；任何生产资格/Binding修改均须Owner另行授权。
 - **下一项：** 第八项D01—D05恢复链只读审查；本索引仅导航，不替代PLAN、台账或矩阵正文。
+
+
+## 1.6｜2026-12-14第三步D01—D05恢复授权与生产恢复链审查收口
+
+- **唯一审计证据：** tasks/results/MAB/MAB_生产环境关键差异定向核查台账_20261213_V0.1.md V0.14 §25；矩阵V4.92 §4.46；PLAN V3.06 §18.10.20。
+- **历史生产结果：** 13条D01—D05恢复授权全部已消费且当前过期；12条关联4条终态运行（1 PASS、3 HOLD），另有1条孤立D01授权。
+- **当前恢复能力：** 主应用production缺少Cloud执行开关、D01 Issue URL及共享Credential；D02—D05虽有Issue URL但缺Credential；Local恢复分支未传from_stage和trusted resume input。当前恢复能力HOLD。
+- **安全边界：** 五张Resume Journal表RLS/Policy及列级权限存在；任何Grant重签、环境变量修复、恢复重试或生产写入验证均须Owner另行授权。
+- **下一项：** 第九项production_runs长期RUNNING只读审查。本索引仅导航，不替代PLAN、台账或矩阵正文。

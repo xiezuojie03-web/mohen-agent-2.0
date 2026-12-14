@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.05
+版本：V3.06
+本版更新（V3.06 / 2026-12-14，D01—D05恢复链只读审查收口）：生产差异台账V0.14 §25、矩阵V4.92 §4.46。13条恢复授权全部已消费且当前过期；历史4条关联运行中1条完整PASS、3条HOLD，另有1条孤立D01授权。当前生产Cloud恢复开关与D01—D05 Issue Provider配置缺失，Local恢复分支未传from_stage/可信输入，当前恢复能力HOLD。下一项进入第九项production_runs长期RUNNING审查。
 本版更新（V3.05 / 2026-12-14，G5资格与Reviewer Binding关系生产复核收口）：生产差异台账升至V0.13 §24，矩阵升至V4.91 §4.45。按gate_code=G5过滤后，当前24条资格/23个对象，22条日历过期，2条通过共享函数，其中1条过期仍通过；WATCH 0条通过。Binding到期不自动撤销资格，Binding自身签发/撤销机制未证实。下一项按序进入D01—D05恢复链只读审查。
 本版更新（V3.04 / 2026-12-14，第三步Studio正式发布链生产复测第七批新增回写）：生产差异台账升至V0.12 §23，矩阵升至V4.90 §4.44。当前Studio正式封套绑定为0、Studio published pointer为0；历史投稿/裁决/发布快照存在但不能证明当前闭环。8条director_source正文均无project_id，2个项目绑定作品无director_source；正式发布DB函数直接检查Producer/生产用途G5而未按consumer/purpose调用共享资格函数，形成潜在跨用途风险；当前G5已过期、尚无Studio指针，未观察到实际触发。下一项按序进入D01—D05恢复链只读审查。
 本版更新（V3.03 / 2026-12-14，第三步G5资格专项第五批新增回写）：生产差异台账升至V0.11 §22，矩阵升至V4.89 §4.43。生产共享资格函数按内容/依赖/当前投影校验，不按单纯valid_until日历到期；当前仅2个Producer对象通过，WATCH/Agent/Visual Stage/Evidence on Demand均无当前共享资格通过对象。G5历史撤销14条且共享函数拒绝，但current_valid仍可能为true；Studio WATCH分支直接依赖current_valid、不调用共享校验，且无consumer隔离，当前Studio发布指针为0，标记HOLD。非Watch消费者rights_valid_until复核不统一，G5 Migration执行来源未由生产账本证实。
@@ -1505,3 +1506,15 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **结论：** G5资格审查工作底稿收口，但业务安全状态HOLD：1条日历过期G5资格仍通过共享函数；Binding到期不自动撤销资格；Studio WATCH共享校验绕过缺口保持HOLD；Agent/Visual Stage/Evidence on Demand当前无独立G5资格。不得把2个Producer对象通过等同全域G5通过。
 - **回写：** 生产差异台账V0.13 §24；矩阵V4.91 §4.45；PLAN V3.05 §18.10.19；CURRENT V3.05；AUTHORITY_INDEX §1.5。只回写审计文档，未修改生产数据、Binding、资格、Schema、Migration、RLS/GRANT、Storage、Runtime、环境变量、应用代码或部署。
 - **下一项：** 按既定顺序进入第八项D01—D05恢复链只读审查，核查授权有效性、消费状态、恢复链、终态和审计回执；不重做G5历史审查。第三步继续，不代表生产验收通过或STC-06通过。
+
+
+### 18.10.20｜第三步D01—D05恢复授权与生产恢复链只读审查收口（2026-12-14）
+
+- **权威输入：** main HEAD e2c51df20d0b78b50ca69e59c4f226ef2b7aa70f；PLAN V3.05、矩阵V4.91、生产差异台账V0.13；Supabase生产项目mohen-cloud（fwrhxddcpkibsnmddcfl）。
+- **部署核对：** 主应用READY生产部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源码7c301d1496083bfec0f6b0be48b0950047ce1bb1；D00 Authority READY生产部署dpl_62f4Zu2swhe67HKErGavAsqx3XHr，源码0dfc45af7a642847557ef577784247e49da9efe3。关键代码Blob与各自部署源码一致。
+- **生产授权账本：** D01五条、D02—D05各两条，共13条，全部已消费且当前过期；12条关联4条终态production_run，1条D01授权孤立。
+- **运行结果：** 4条关联运行中1条完整D00—D05 PASS，3条HOLD；所有关联运行均有Owner身份、research_tasks checkpoint及research_events。两条HOLD运行的G1/G5 PASS审计晚于原终态，原HOLD不被后续审计自动改写。
+- **安全链：** D01—D05独立Provider/输入重建/阶段授权/一次性Journal源码存在；五张Journal表RLS和Policy存在，登录角色非SUPERUSER、非BYPASSRLS。部分Migration版本不在生产ledger，执行来源NOT_VERIFIED。
+- **当前配置阻塞：** 主应用production缺少MOHEN_CLOUD_EXECUTION_ENABLED、D01 ISSUE URL及共享Credential；D02—D05 Issue URL虽存在，但缺共享及专用Credential。Cloud Provider无法构造；Local路径未传from_stage与trusted resume input。当前恢复能力HOLD。
+- **回写：** 生产差异台账V0.14 §25；矩阵V4.92 §4.46；PLAN V3.06 §18.10.20；CURRENT V3.06；AUTHORITY_INDEX §1.6。仅审计文档回写，未改变生产数据、Grant、环境变量、Runtime、Schema、应用代码或部署。
+- **下一项：** 按既定顺序进入第九项production_runs长期RUNNING，识别孤儿运行、历史记录、缺失终态回写及真实运行状态。
