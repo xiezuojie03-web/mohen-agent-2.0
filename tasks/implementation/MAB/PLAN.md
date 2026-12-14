@@ -1,7 +1,8 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.08
-本版更新（V3.08 / 2026-12-14，第九项production_runs长期RUNNING只读审查）：台账V0.16 §26、矩阵V4.94 §4.47。Supabase候选项目中68条RUNNING全部超过30天且无finished_at；未关联Task/Event/Gate/Grant链。受控收口函数仅postgres可执行但未调用，development-only注释未落实为函数内过滤。因Vercel生产DB映射未证实，数据库记录生产身份HOLD；下一项进入第十项修订级依赖审查。
+版本：V3.09
+本版更新（V3.09 / 2026-12-14，第三步权威状态恢复、领域01/09候选数据库复核及证据身份校准）：生产差异台账V0.17 §27、矩阵V4.95 §4.48。重新确认GitHub main HEAD、PLAN/矩阵/第二步报告/第三步台账版本；Supabase mohen-cloud仍为候选项目，Vercel主应用与D00 Authority最新列出的生产部署均CANCELED，主应用较早READY部署对应旧SHA，最近50分钟Runtime Logs无返回。Vercel生产DATABASE_URL实际host/project ref仍未取得，数据库生产映射继续HOLD。领域01计数复核仍为97条private_originals、91 STORED_VERIFIED、指定Bucket对象8、83条未匹配、89条RawItem联合匹配、11/178条Evidence三项关联；领域09候选项目68条RUNNING且finished_at缺失，67条无current_stage、1条D00。均为D类候选数据库观测，不升级为P类生产真实运行证据。下一批按固定顺序进入领域02来源与Evidence。未修改生产系统、未执行施工或部署。
+上版更新（V3.08 / 2026-12-14，第九项production_runs长期RUNNING只读审查）：台账V0.16 §26、矩阵V4.94 §4.47。Supabase候选项目中68条RUNNING全部超过30天且无finished_at；未关联Task/Event/Gate/Grant链。受控收口函数仅postgres可执行但未调用，development-only注释未落实为函数内过滤。因Vercel生产DB映射未证实，数据库记录生产身份HOLD；下一项进入第十项修订级依赖审查。
 本版更新（V3.07 / 2026-12-14，D01—D05数据库证据身份复核更正）：台账升至V0.15 §25.6。mohen-cloud本身日志标记env=prod，但未取得Vercel生产DATABASE_URL实际host/project ref，不能证明与主应用/D00 Authority部署对应；§25.1—§25.3数据库记录作为候选项目观测，生产真实运行证据身份HOLD。Vercel生产部署及环境变量名称/target独立确认；下一项继续第九项production_runs长期RUNNING审查。
 本版更新（V3.06 / 2026-12-14，D01—D05恢复链只读审查收口）：生产差异台账V0.14 §25、矩阵V4.92 §4.46。13条恢复授权全部已消费且当前过期；历史4条关联运行中1条完整PASS、3条HOLD，另有1条孤立D01授权。当前生产Cloud恢复开关与D01—D05 Issue Provider配置缺失，Local恢复分支未传from_stage/可信输入，当前恢复能力HOLD。下一项进入第九项production_runs长期RUNNING审查。
 本版更新（V3.05 / 2026-12-14，G5资格与Reviewer Binding关系生产复核收口）：生产差异台账升至V0.13 §24，矩阵升至V4.91 §4.45。按gate_code=G5过滤后，当前24条资格/23个对象，22条日历过期，2条通过共享函数，其中1条过期仍通过；WATCH 0条通过。Binding到期不自动撤销资格，Binding自身签发/撤销机制未证实。下一项按序进入D01—D05恢复链只读审查。
