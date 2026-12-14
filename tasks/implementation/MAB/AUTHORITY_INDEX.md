@@ -608,3 +608,12 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **主要HOLD：** Studio正文项目绑定与director_source前提无交集；正式发布DB函数未按consumer/purpose调用共享G5资格校验；Studio WATCH SQL仍绕过共享资格函数；ST07/ST09相关Migration执行来源未由生产账本证实。
 - **下一项：** 按PLAN §18.10.18进入D01—D05恢复链只读复测。不得因历史快照或源码存在推定生产能力通过；所有写入型验证仍需另行Owner授权。
 - **工程边界：** 本批仅生产只读审查和GitHub审计文档回写；未修改生产业务数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署，不改变第四步B3结论或308项复核计数。
+
+
+## 1.5｜2026-12-14第三步G5资格与Reviewer Binding关系复核收口
+
+- **唯一审计证据：** tasks/results/MAB/MAB_生产环境关键差异定向核查台账_20261213_V0.1.md V0.13 §24；矩阵V4.91 §4.45；PLAN V3.05 §18.10.19。
+- **生产项目：** Supabase mohen-cloud，Project ID fwrhxddcpkibsnmddcfl，ACTIVE_HEALTHY；Vercel实际DB连接身份及环境变量目标host仍NOT_VERIFIED。
+- **当前G5结论：** 24条当前资格/23个对象，22条日历过期；2条共享函数有效，其中1条过期仍有效；Producer 2个对象通过，WATCH 0个。G5 Reviewer Binding 11条全部active，其中2条已过期；Binding过期不自动撤销资格。Binding自身签发/撤销操作链NOT_VERIFIED。
+- **风险：** G5资格过期放行、Binding生命周期缺乏独立审计、Studio WATCH分支绕过共享资格校验继续HOLD；任何生产资格/Binding修改均须Owner另行授权。
+- **下一项：** 第八项D01—D05恢复链只读审查；本索引仅导航，不替代PLAN、台账或矩阵正文。

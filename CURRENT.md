@@ -2,19 +2,19 @@
 
 更新时间：2026-12-14（UTC+8）
 
-## 当前权威状态（V3.04校准快照）
+## 当前权威状态（V3.05校准快照）
 
-- 唯一总体施工计划：tasks/implementation/MAB/PLAN.md V3.04；当前执行链与依赖以PLAN §18.10为准。
+- 唯一总体施工计划：tasks/implementation/MAB/PLAN.md V3.05；当前执行链与依赖以PLAN §18.10为准。
 - 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md 内容V1.29（正文设计基线V1.24）；第四步KNO-001—026反向审查26/26已收口，B3正文尚未补图。
 - 阶段B：B0—B5成果已由Owner正式签署，继承，不重开。
 - 阶段C：仅STC-00—STC-06；STC-06仍是全平台集成、回归、最终验收与Owner签收门。真实运行验证是STC-06内的证据要求，不新增阶段。
 - M5继承原则：已有真实代码、服务、数据、Runner/Registry、状态机、发布链和生产数据优先KEEP/ADAPT；PDW/R4是体验与接续升级，不是重新开发M5。
-- 308项矩阵：V4.90，初轮审计308/308；总体判断部分实现283、未实现20、实现异常5；按唯一能力ID独立复核308/308，剩余0项；E2E 308项均无法验证。B3反向审查KNO-001—026见§4.35、§4.36、§4.38—§4.39；第三步生产证据见§4.37、§4.40—§4.44；不改变308项复核计数。Blob以本次提交回读为准。
-- 生产差异台账：V0.12；§18原件/来源证据链，§19 WATCH，§20 Personal身份/对象/权限/备份，§21全域权限安全，§22 G5资格/撤销/消费者，§23 Studio正式发布链；V0.6及更早版本保留为历史基线。生产审查只读，任何生产写入、迁移、RLS/GRANT/Storage/Runtime/部署均需单独授权。
+- 308项矩阵：V4.91，初轮审计308/308；总体判断部分实现283、未实现20、实现异常5；按唯一能力ID独立复核308/308，剩余0项；E2E 308项均无法验证。B3反向审查KNO-001—026见§4.35、§4.36、§4.38—§4.39；第三步生产证据见§4.37、§4.40—§4.45；不改变308项复核计数。Blob以本次提交回读为准。
+- 生产差异台账：V0.13；§18原件/来源证据链，§19 WATCH，§20 Personal身份/对象/权限/备份，§21全域权限安全，§22 G5资格/撤销/消费者，§23 Studio正式发布链，§24 G5与Reviewer Binding关系复核；V0.6及更早版本保留为历史基线。生产审查只读，任何生产写入、迁移、RLS/GRANT/Storage/Runtime/部署均需单独授权。
 - 当前任务链：第一步权威指针校准完成；第二步308项定向独立复核308/308收口；第三步生产真实运行证据只读审查继续；第四步B3反向审查26/26收口；第五步必要施工依据补充/整改准入尚未启动。第三步按11项既定顺序推进，不新增阶段或任务节点。
-- **当前活动任务：** 第三步第七项Studio正式发布链复测已完成。生产Studio封套formal_revision_id绑定0、Studio发布指针0；历史投稿/编辑裁决/正式发布快照存在，但当前真实投稿—发布—WATCH闭环NOT_VERIFIED/HOLD；生产GET /api/works/published返回HTTP 200且works=[]。Studio G5用途/消费者隔离和WATCH共享资格校验保留HOLD。
-- **下一项：** 第八项D01—D05恢复链只读审查，核查恢复授权有效性、消费状态、恢复链及审计回执。
-- 第三步已复测原件Storage/D00—D02来源证据链、WATCH会话/进度、Personal身份/对象/权限/备份、全域权限安全、G5资格/撤销/消费者及Studio正式发布链。Vercel实际DB连接角色、PostgREST exposed schemas、Personal真实登录态API、当前备份/还原、G5 Migration来源、Studio发布链真实登录态POST及Runtime完整回执仍有NOT_VERIFIED/HOLD。
+- **当前活动任务：** 第三步第七项Studio正式发布链复测已完成；G5资格与Reviewer Binding关系专项复核已收口并回写台账§24/矩阵§4.45。按G5专属过滤，当前24条资格、23个对象，22条日历过期，2条通过共享函数（其中1条过期仍通过）；WATCH为0。Binding到期不自动撤销已签发资格，Binding自身签发/撤销机制未证实。Studio正式发布和WATCH共享资格绕过仍HOLD。
+- **下一项：** 第八项D01—D05恢复链只读审查，核查恢复授权有效性、消费状态、恢复链及审计回执；按既定顺序连续推进。
+- 第三步已复测原件Storage/D00—D02来源证据链、WATCH会话/进度、Personal身份/对象/权限/备份、全域权限安全、G5资格/撤销/消费者及Studio正式发布链。Vercel实际DB连接角色、PostgREST exposed schemas、Personal真实登录态API、当前备份/还原、G5 Migration来源、Reviewer Binding自身签发撤销机制、Vercel实际DB连接身份、Studio发布链真实登录态POST及Runtime完整回执仍有NOT_VERIFIED/HOLD。
 - 本轮只读生产审查和审计文档回写；未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量或部署。第三步收口不等于生产验收通过或STC-06通过。
 - tasks/implementation/MAB/CURRENT.md在main不存在；不创建平行状态文件。本文件为根状态镜像，PLAN仍是唯一施工权威。
 

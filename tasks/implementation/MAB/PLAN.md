@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.04
+版本：V3.05
+本版更新（V3.05 / 2026-12-14，G5资格与Reviewer Binding关系生产复核收口）：生产差异台账升至V0.13 §24，矩阵升至V4.91 §4.45。按gate_code=G5过滤后，当前24条资格/23个对象，22条日历过期，2条通过共享函数，其中1条过期仍通过；WATCH 0条通过。Binding到期不自动撤销资格，Binding自身签发/撤销机制未证实。下一项按序进入D01—D05恢复链只读审查。
 本版更新（V3.04 / 2026-12-14，第三步Studio正式发布链生产复测第七批新增回写）：生产差异台账升至V0.12 §23，矩阵升至V4.90 §4.44。当前Studio正式封套绑定为0、Studio published pointer为0；历史投稿/裁决/发布快照存在但不能证明当前闭环。8条director_source正文均无project_id，2个项目绑定作品无director_source；正式发布DB函数直接检查Producer/生产用途G5而未按consumer/purpose调用共享资格函数，形成潜在跨用途风险；当前G5已过期、尚无Studio指针，未观察到实际触发。下一项按序进入D01—D05恢复链只读审查。
 本版更新（V3.03 / 2026-12-14，第三步G5资格专项第五批新增回写）：生产差异台账升至V0.11 §22，矩阵升至V4.89 §4.43。生产共享资格函数按内容/依赖/当前投影校验，不按单纯valid_until日历到期；当前仅2个Producer对象通过，WATCH/Agent/Visual Stage/Evidence on Demand均无当前共享资格通过对象。G5历史撤销14条且共享函数拒绝，但current_valid仍可能为true；Studio WATCH分支直接依赖current_valid、不调用共享校验，且无consumer隔离，当前Studio发布指针为0，标记HOLD。非Watch消费者rights_valid_until复核不统一，G5 Migration执行来源未由生产账本证实。
 本版更新（V3.02 / 2026-12-14，第三步全域权限安全生产复测第四批新增回写）：生产差异台账升至V0.10 §21，矩阵升至V4.88 §4.42。Supabase Security Issues确认9张表Policy存在但RLS关闭；public默认ACL对anon/authenticated授予宽泛权限，但13张表的匿名/普通用户只读模拟均为0行。发现publication/studio部分直接queryRows路径未经过createAppTransaction，mohen_app_runtime缺少目标Schema/Table权限；若路径实际成功需高权限连接，实际Vercel连接角色尚未取得运行证据。PostgREST exposed schemas、数据库连接身份、函数实际调用及跨Owner拒绝仍NOT_VERIFIED/HOLD。所有生产权限修改继续禁止。
@@ -1491,3 +1492,16 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **回写：** 生产差异台账V0.12新增§23；矩阵V4.90新增§4.44；本节作为唯一施工计划状态记录。未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署。
 - **下一步：** 按既定顺序进入第八项D01—D05恢复链，核查恢复授权有效性、消费状态、恢复链及审计回执；Studio发布链问题保留HOLD，后续进入整改准入评审，不在本轮自行修复。
 - **阶段边界：** 第三步继续；本批不构成生产验收、STC-06通过或生产整改授权，不修改第四步B3正文/结论，不启动第五步补图/整改施工。
+
+
+### 18.10.19｜第三步G5资格与Reviewer Binding生产复核收口（2026-12-14）
+
+- **权威输入：** main HEAD a32315cd2e75531dbc79b2d9e8f5b4d40cfd98d0；PLAN V3.04、矩阵V4.90、生产差异台账V0.12；本批只读复核Supabase项目mohen-cloud（fwrhxddcpkibsnmddcfl）。
+- **生产项目/部署边界：** Supabase项目ACTIVE_HEALTHY、PostgreSQL 17.11。Vercel生产项目mohen-agent-2-0的最新READY部署源提交仍为7c301d1496083bfec0f6b0be48b0950047ce1bb1。环境变量只读取名称元数据、不读取secret；Vercel实际DB连接角色及变量目标host仍NOT_VERIFIED。
+- **G5当前实测：** 607条G5 gate_audits；24条qualification_current、23个对象；22条日历过期；共享资格函数返回true 2条，其中1条已过期；qualification_allows仅Producer 2个对象通过，WATCH 0个。G5 Reviewer Binding 11条全部active，其中2条过期；22条Producer当前资格均有签发时有效Binding，但对应Binding当前均过期。
+- **撤销与回执：** 22条invalidation_events中20条带revoked_gate_audit_id；其中14条指向G5审计，14条对应投影均已删除。24条当前G5资格均关联终态production_run，23条有decision_request_id及fingerprint；真实HTTP消费者调用/拒绝仍NOT_VERIFIED。
+- **资格/Binding规则：** sign_gate_candidate在签发时校验Binding当前有效时间窗；current_qualification_is_valid只检查Binding active及scope，不检查Binding当前到期时间，也不比较当前时间与资格valid_until；qualification_allows未补日期检查。revoke_gate_qualification要求撤销时Binding仍在有效窗内。Binding表无专属生命周期触发器/签发撤销函数，完整操作链NOT_VERIFIED。
+- **迁移来源：** G5内容绑定/长期资格Migration 20261210120000、20261210160000均未登记生产Migration ledger；执行来源NOT_VERIFIED。
+- **结论：** G5资格审查工作底稿收口，但业务安全状态HOLD：1条日历过期G5资格仍通过共享函数；Binding到期不自动撤销资格；Studio WATCH共享校验绕过缺口保持HOLD；Agent/Visual Stage/Evidence on Demand当前无独立G5资格。不得把2个Producer对象通过等同全域G5通过。
+- **回写：** 生产差异台账V0.13 §24；矩阵V4.91 §4.45；PLAN V3.05 §18.10.19；CURRENT V3.05；AUTHORITY_INDEX §1.5。只回写审计文档，未修改生产数据、Binding、资格、Schema、Migration、RLS/GRANT、Storage、Runtime、环境变量、应用代码或部署。
+- **下一项：** 按既定顺序进入第八项D01—D05恢复链只读审查，核查授权有效性、消费状态、恢复链、终态和审计回执；不重做G5历史审查。第三步继续，不代表生产验收通过或STC-06通过。
