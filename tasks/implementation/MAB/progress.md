@@ -4361,3 +4361,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态同步：** PLAN V3.02新增§18.10.16，提交81e3f670b87d79335bedd5df02070a88c7f73b18，Blob feac9af5cedb4001199c64f612dde10c62934b4d；根CURRENT V3.02同步，提交c61df2b1011f8246c021fb0397abf1a98fcbb4eb，Blob 98dceff9bba1ca042e5f1499b6a9e950634601e7；AUTHORITY_INDEX同步，提交adece006d77e52dc1fb1bd2343b2f67aeef140ed，Blob 994d9b3c6443985706b5f8086d16f8f6d0f3cc5a。
 - **下一步：** 进入第六项G5资格专项，核查有效期、撤销、共享资格校验函数及各业务消费者资格使用。实际DB连接身份、PostgREST exposed schemas、SECURITY DEFINER真实调用和跨Owner拒绝保持NOT_VERIFIED/HOLD；任何生产权限修改或写入验证须另行Owner授权。
 - **阶段边界：** 第三步仍在进行，不构成生产验收或STC-06通过；未修改第四步B3正文/结论，未启动第五步定点补图或生产整改。
+
+
+## 2026-12-14｜第三步生产真实运行证据复测第五批：G5资格有效性、撤销与业务消费者
+
+- **任务范围：** 只读核查G5资格有效期语义、撤销函数/传播、共享资格函数、Reviewer Binding、Service Credential及WATCH/Agent/Visual Stage/Evidence on Demand/Producer各消费者真实使用。未签发/撤销资格，未修改绑定/凭据/Schema/权限/发布指针。
+- **权威输入：** main PLAN V3.02、矩阵V4.88、生产差异台账V0.10；Supabase生产项目mohen-cloud（ref fwrhxddcpkibsnmddcfl）；Vercel生产部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1。
+- **共享资格语义：** current_qualification_is_valid检查独立Gate PASS、当前资格投影、Artifact Revision、审核人账户/绑定active、策略enabled及依赖闭包；不按gate_audits.valid_until日历到期自动失效。qualification_allows按consumer/purpose/scope精确匹配并调用共享函数。sign_gate_candidate签发时检查Reviewer Binding时间窗与max_validity=365 days；长期资格需要long_term_basis及变化后复核条件。消费时Reviewer Binding只要求active。
+- **生产G5状态：** 独立PASS审计：producer33、watch20、agent0、visual_stage0、evidence_on_demand0；资格投影：producer22、watch2、其余0；共享函数通过：producer2、watch0、其余0。Agent另有297条、Visual Stage另有257条legacy_untrusted PASS，不能作为独立G5资格。当前WATCH两条投影均因Artifact Revision变化而不通过，其中一条rights_valid_until已过期。Producer存在1条valid_until已过期但共享函数仍通过，证明内容/依赖绑定规则。
+- **撤销与依赖传播：** 生产存在14条G5 BLOCKED撤销事件（WATCH12、Producer2，unknown_dependency=false）。对应历史审计仍可能current_valid=true，但qualification_current投影已删除、共享函数返回false。current_valid不能替代共享资格函数。
+- **Consumer差异：** Legacy WATCH使用work-qualification-reader/qualification_allows并检查rights_valid_until；Studio WATCH分支直接调用STUDIO_REVISION_WATCHABLE_SQL，不调用共享资格函数，未按consumer/decision_origin/资格投影/撤销/rights_valid_until完整校验。当前Studio published pointer为0，未观察到实际触发，但该分支已部署，Studio正式发布前HOLD。Agent使用current_qualification_is_valid；Visual Stage使用qualification_allows；Evidence on Demand使用read-model-repository/qualification_allows；后三者均无当前独立G5资格，且rights_valid_until复核不统一。Producer Stage Reader的JS层仍检查valid_until，与数据库内容绑定规则不一致。
+- **Reviewer/Service状态：** G5 Reviewer Binding：agent1、producer7、watch2、visual_stage1、evidence_on_demand0；其中agent1、producer2 active但已过期。gate_service_credentials共14条：7 live、6 revoked、1 expired-not-revoked；authenticate_gate_service按有效期/撤销状态拒绝。独立Signer Repository/CLI存在；/api/internal/gate-review仅Preview可用，Production返回404；/api/governance/gates/revoke包装在Production返回503。历史撤销事件证明过去发生过撤销，但当前Production HTTP操作入口未证实可用。
+- **Migration来源：** main存在20261210120000_gate_qualification_content_bound_validity.sql及20261210160000_gate_long_term_qualification.sql，但生产Migration账本未登记；生产函数/策略体现内容绑定规则，正式执行来源NOT_VERIFIED。生产尚无long_term_basis非空G5资格。
+- **台账回写：** 生产差异台账V0.11新增§22，提交7e1d26820f35a799f63dd8090b616d46474ad7e5，Blob 31cf954296f2a8d226118dacd4569417a7105805，已回读确认。
+- **矩阵回写：** 矩阵V4.89新增§4.43，关联GL-005、HOM-001/002、ADM-008/009/011/012/031、WAT-001/005/006/010、XWK-014/016；原FE/BE/DATA/E2E字段和308项计数不变。提交b20f6622a9287691868487801d2e3b7ac63c1584，Blob d1a9ae0c14378af1d75b1ea0fa8d69a1ca63215f，已回读确认。
+- **状态同步：** PLAN V3.03新增§18.10.17，提交d3db55c73fea94f924ebe80c41543b868f0b0ac4，Blob 3306e7ec021effae8b384c9c359b1367af8a4d63；根CURRENT V3.03同步，提交6df631415701227253ec22825b23b232879bff96，Blob 91d733014aa0e07c92b5f27eb208cc1308de9e9b；AUTHORITY_INDEX同步，提交6a8c86039f48a7dfc64e572efd5501afc7363657，Blob b4e78703bbf9f3043a1f053b6c9381aeeb5afd3a。
+- **下一步：** 按优先级进入第七项Studio正式发布链，核查WorkRevision、formal_revision_id、published pointer与正式发布闭环；Studio WATCH弱资格分支保留HOLD，不自行修改生产代码/数据。
+- **阶段边界：** 第三步继续进行；本批不构成生产验收或STC-06通过，不修改第四步B3正文/结论，不启动第五步生产整改。
