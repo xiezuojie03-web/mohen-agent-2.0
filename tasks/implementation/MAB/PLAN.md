@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.24
-本版更新（V3.24 / 2026-12-14，第五步第四批领域模型联合设计补充）：在唯一B3原文档新增§19.9—§19.13，覆盖KNO-015事件/变化、KNO-016关系主张、KNO-017时间主张、KNO-018空间主张、KNO-019视觉材料身份；§19.14统一跨域Anchor/ClaimRevision/Evidence/G2-G3/依赖失效合同。B3升级V1.36；复用D03八张world表及已批准扩展职责，不建立第二套实体/事件/关系/时间/空间/视觉/依赖真源。完成第二轮D03合同/方法、API、Repository、迁移和生产证据交叉核对，正式独立Reviewer签署仍PENDING；生产HOLD不变。下一批按既定顺序KNO-011—013。
+版本：V3.25
+本版更新（V3.25 / 2026-12-14，第五步第五批KNO-011—013设计补充）：在唯一B3新增§19.15来源可回溯、§19.16证据/反证并存、§19.17认识状态管理及§19.18跨域统一合同，B3升级V1.37；复用world.dependency_edges、claim_evidence_links、conflicts、provenance_assessments、claim_revisions与D03 W10/G3，不建第二来源图/证据图/状态真源。保留964条旧依赖边、7条全supports链接、97条缺epistemic_status字段和ClaimRevision空记录的原始HOLD。完成第二轮D03合同/数据证据交叉核对，正式独立Reviewer签署仍PENDING；生产HOLD不变。下一批按既定顺序KNO-004、KNO-005。
 本版更新（V3.20 / 2026-12-14，第五步启动前完整准备审查）：新增正式准备审查报告V1.0；按Owner本次明确的KNO-008/009产品输入收口参与/贡献语义，不再将其列为待裁决；20项设计缺项逐项建立施工输入映射，第三步11项HOLD分类为A0/B9/C2并保留原HOLD；明确第五步任务依赖、唯一B3回写位置、独立复核与工程/真实运行验收标准。最终判定READY，仅表示第五步具备启动条件；第五步正式设计施工仍须Owner另行授权，不修改B3正文、不执行工程整改或生产变更。
 本版更新（V3.19 / 2026-12-14，第二至第四步交叉核对及第五步启动条件判定）：新增正式交叉核对报告V1.0。第二、第三、第四步的原始审计结论均保留；KNO-001—026复核后，KNO-025原“依据冲突”判定因违背Owner 2026-12-10“不按日历到期、按内容/依赖等变化失效”裁决而修正为“双消费者用途/资格施工映射缺项”，最终分类调整为20项设计依据缺项、0项设计冲突、1项工程缺陷、5项依据完整。第五步结论为部分达到启动条件；仅登记候选设计补充范围，KNO-008/009相关语义继续HOLD；本版不启动第五步、不修改B3正文、不执行任何工程或生产整改。
 本版更新（V3.18 / 2026-12-14，完成第三步领域11 Runtime日志审查与11领域最终清点）：生产差异台账V0.26 §35—§36、矩阵V5.04 §4.56—§4.57。确认主应用当前生产部署dpl_5LY近24小时无Runtime Error，7天11组错误均归属旧生产部署或Preview；Supavisor日志确认D00 Authority/Gate Reader连接映射到mohen-cloud；D01—D05实际数据库身份与完整请求到终态关联仍HOLD。第三步状态AUDIT_COMPLETE_WITH_HOLDS，不构成生产验收或STC-06通过。
@@ -1694,4 +1694,18 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **生产HOLD：** 90条relation_claim无upstream_refs、ClaimRevision/Provenance/G3真实闭环、事件参与、时间精度/历法转换、空间主张/证据为0与PostGIS缺失、视觉身份/权利/资格映射均未解除；第三步11项HOLD维持A0/B9/C2。
 - **执行边界：** 仅修改唯一B3与治理文档；未修改应用代码、数据库Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地工程施工、未启动STC整改、未执行生产写入、真实空间计算、视觉处理或公开发布。
 - **下一批：** KNO-011—013。承接KNO-001—003来源/证据链及KNO-014—019领域对象/主张模型，完成来源可回溯、证据与反证并存、认识状态管理；不得另造来源图、证据图或状态真源。
+
+### 18.10.33｜第五步第五批KNO-011—013来源谱系、证据反证与认识状态补充（2026-12-14）
+
+- **授权与范围：** 承接§18.10.29-A Owner正式授权，按既定第五批执行KNO-011、KNO-012、KNO-013；不新增阶段，不改变20项范围和Owner授权边界。
+- **权威输入：** 唯一B3 V1.36、PLAN V3.24、第五步准备审查报告V1.0、D03 L3持久化/独立G3/D04交接合同、D03 W01—W10专业方法、KNO-001—003来源/读取/材料证据合同、KNO-014—019实体与世界主张模型、第三步生产差异台账及当前world.dependency_edges/claim_evidence_links/conflicts等只读证据。
+- **KNO-011来源可回溯：** 在B3 §19.15明确下游WorkRevision/PublishedPointer/Agent/EXP消费至ClaimRevision、MaterialEvidence、L2 ReadingUnit、L1 ReadUnit/ReadRun、RawItem/SourceVersion/原件字节/SHA的反向谱系；区分来源证据链、world.dependency_edges领域修订依赖、control.gate_candidates.dependency_snapshot资格快照三类依赖；964条旧dependency_edges缺ClaimRevision两端绑定的记录标LEGACY_UNPINNED，不猜测补链；先失效后重审、精准用途范围和TRACE_INCOMPLETE失败关闭。
+- **KNO-012证据/反证：** 在B3 §19.16将supports、contradicts、contextualizes作为一等证据关系；复用world.provenance_assessments评估INDEPENDENT/DERIVED/POSSIBLY_SHARED/UNKNOWN；复用world.conflicts与world.world_decision_events保存竞争主张及裁决历史；保留当前7条候选链接全为supports的生产观测，不以来源数量/数值权重代替研究判断。
+- **KNO-013认识状态：** 在B3 §19.17明确ClaimRevision层CANDIDATE、SUPPORTED_IN_SCOPE、CONTESTED、UNRESOLVED、RETRACTED、SUPERSEDED；严格分离epistemic_status、maturity、G0—G3资格与workflow status；状态迁移必须绑定精确Evidence/G2快照、范围、理由、Reviewer及影响闭包。97条assertion_payload_json未见epistemic_status键、106条实体均candidate、claim_revisions当前生产记录0均保留原始观测，不自动补字段/状态。
+- **跨域统一：** 在B3 §19.18明确来源可回溯不等于证据支持、证据支持不等于无反证、认识状态支持不等于G3用途PASS；统一上游变化→依赖影响→证据关系更新→认识状态修订→G3重审→D04/D05/Agent/EXP/WATCH当前资格复核。
+- **第二轮合同/数据交叉核对：** 对照D03依赖边、主张版本、来源独立性、冲突及G3目标合同，检查现有964条dependency_edges、7条claim_evidence_links和97条assertion_payload_json观测；未将历史无Revision边自动升级为新链，未把supports全量观测解释为不存在反证能力，未把缺epistemic_status推断为主张真伪。该复核由同一执行主体完成，不构成独立Reviewer签署。
+- **B3唯一回写：** 同一文件路径/文档ID新增§19.15—§19.18，内容V1.37；Blob SHA 6abbc10a68b205977f65da9feb87ecaa0d146b99；提交ea789a24ba090eb16c217a5aa15b6b944dfd4d0d；回读确认来源链、三类依赖、三种证据关系、四类状态轴及六种认识状态。
+- **生产HOLD：** 964条依赖边、7条全supports、97条缺epistemic_status、ClaimRevision空记录、撤权传播和真实G3/D04消费均未解除；第三步11项HOLD保持A0/B9/C2。
+- **执行边界：** 仅修改唯一B3与治理文档；未修改代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地工程施工、未启动STC整改、未执行生产回填、关系补写、状态迁移或Gate签发。
+- **下一批：** KNO-004、KNO-005。承接KNO-001—003来源/证据链、KNO-014—019世界对象/主张模型及KNO-011—013谱系/认识状态合同，明确D03生产世界建构流程与独立G3资格签发/消费边界；不得将设计补充误作真实G3 PASS。
 
