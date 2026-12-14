@@ -4235,6 +4235,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 ## 2026-12-14｜最终指针回读校正
 
-- PLAN仍为V2.95；最后一次文字校正提交a0b3e4281240bc399f83fa26320804136dafd160，当前Blob ef dc1be6a2dea9a0e98f61368b7a26533c9bb92c（去除空格后为efdc1be6a2dea9a0e98f61368b7a26533c9bb92c）。
+- PLAN仍为V2.95；最新范围列表校正提交见main最新记录，当前Blob由GitHub回读确认。
 - AUTHORITY_INDEX最终指针同步提交cbfbc6855d3c5baa7c7c6aa1845a878688ea04e8；收口报告最终校正提交40c79d48a32adc9740e0a4323e72ef5be53a644d。
 - CURRENT能力范围补齐提交另见最新main；矩阵V4.80 Blob b66be96998306c032fbb2afc1ed26fe7f1815b25。
