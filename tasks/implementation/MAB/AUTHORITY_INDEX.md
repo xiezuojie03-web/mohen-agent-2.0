@@ -29,8 +29,8 @@
 | 全栈设计能力清单 | 正文V1.1 | `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；308项设计能力ID基准 |
 | 全平台真实运行能力总清单 | V1.0 | `2671a377ca387c44467dc2a7cecbb872052b079f` |
 | 真实运行能力覆盖与证据审查报告 | V1.0 | 当前基线见PLAN §18.10.1；未验证区域不得推断通过 |
-| 当前状态镜像 | 根目录 `CURRENT.md` | Blob SHA `986578397f3880320a25677a9e95e7febb28c1c7`；V3.18状态镜像，MAB第三步AUDIT_COMPLETE_WITH_HOLDS |
-| 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA `12e27bef6118b73be74f836aac4a1ab990d23b92`；已追加领域11 Runtime审查及第三步11领域最终收口回执 |
+| 当前状态镜像 | 根目录 `CURRENT.md` | Blob SHA `fcbd5a476e85d2c24c0116c32dfd9a498b612b09`；V3.19状态镜像，MAB第三步AUDIT_COMPLETE_WITH_HOLDS |
+| 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA `afbfda99d411af6f5005844d9075b62b7c1d6185`；已追加第二至第四步交叉核对及第五步启动条件判定回执 |
 
 下方旧决策条目、阶段报告导航和历史施工记录中的PLAN V1.x/V2.x、B3 V1.1x/V1.2x等版本号，除非本节或PLAN V2.98 §18.10明确列为当前输入，否则均按其原记录时点的历史引用处理。不得据旧引用重设当前施工输入、批次状态或授权。
 
