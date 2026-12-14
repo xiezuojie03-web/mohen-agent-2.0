@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.29**
-- 正式状态：`V1.29_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V2.74
+- 内容版本：**V1.30**
+- 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.20
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - V1.22证据核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11历史起点；不代表当前main）
@@ -13,7 +13,7 @@
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
 - **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-11现状。当前代码/数据库/API/权限/运行事实以§13.3—§13.9、§14、§18.2和§18.5为准；较早章节的设计目标继续有效，但与当前物理实现冲突时必须先区分设计目标与实际状态，不得把旧快照当作当前事实。
 
-- 本轮修订日期：2026-12-11
+- 本轮修订日期：2026-12-14
 - V1.23本轮起始main HEAD：`d5dc7d24d516079b753a7b677e4b63a8f2423085`；起始B3 Blob SHA：`564342348f9e3581869fd340731e9763bb6336fc`
 - V1.21历史起始B3文件Blob SHA：`e1717fc4302776ecf05dc3b37db27193c2f9d12f`
 - V1.22本轮起始B3文件Blob SHA：`cd95ae0ef8b3515e6267007c167eb8719e54bc8a`
@@ -5169,3 +5169,381 @@ STC-06继续为STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_N
 - **V1.28（2026-12-13，PLAN V2.73指针同步）：** 仅更新本册文件头唯一施工计划指针至PLAN V2.73并同步版本状态标签；不修改B3设计条款。KNO领域26/26已完成独立复核；B3反向审查首批3项结果保存在矩阵V4.57 §4.11，KNO其余能力反向审查与必要补图尚待执行。
 
 - **V1.29（2026-12-13，PLAN V2.74指针同步）：** 仅更新文件头唯一施工计划指针至PLAN V2.74并同步版本状态标签；不修改B3设计条款。KNO-010—KNO-026共17项B3反向审查结果见矩阵V4.58 §4.11—§4.13，后续按PLAN第五步定点补图。
+
+
+---
+
+# 19. MAB第五步｜必要设计补充、独立复核与定点整改准入（V1.30）
+
+## 19.0 本轮施工规则与输入冻结
+
+本章是PLAN V3.20 §18.10.29确定的第五步唯一B3正文补充区。Owner已于2026-12-14在本轮任务中正式授权第五步设计施工。授权仅覆盖设计补充、B3及必要治理记录回写、独立复核和准入清单编制，不覆盖代码、Schema/Migration、RLS/GRANT/函数、Storage、生产数据、Runtime、部署或本地工程施工。
+
+1. 本章只转译MHKA及专业合同尚未在B3形成完整施工映射的内容；不建立第二套M5、D00—D05、G0—G5、Source、Asset、ResearchTask、ExecutionReceipt、PersonalDataGrant、知识Truth或发布真源。
+2. 逻辑字段与已证实物理字段必须分开。没有当前main源码/真实Schema证据的字段不得写成当前已存在；未来物理映射只作为设计目标，须在获准工程阶段完成只读映射、迁移来源、DDL/ACL/回填/回滚审查。
+3. DESIGN_TARGET、CODE_PRESENT、SCHEMA_PRESENT、VERIFIED_ISOLATED、VERIFIED_LIVE、HOLD是不同状态。代码/表/测试文件存在不等于生产运行通过。
+4. 第二步初轮、第二步独立复核、第三步生产证据、第四步反向审查、第五步补充及复核分别记录，不覆盖历史结论。
+5. 当前冻结输入：PLAN V3.20；308项矩阵V5.04（Blob af0ac32e5f0c4933ac72cd8998d7d656a8775c10）；第三步台账V0.26（Blob 491ffa5c939522717ebbbe02367b89428daa973b）；唯一B3起始V1.29（Blob 0aed61cfa814ca6f42a3a250e364d45ff55564ee）；第五步准备审查报告V1.0（Blob ddc9f41bf41a9674ed0cb0acedc1ee83543c24d5）。
+6. 308项初轮308/308、独立复核308/308；第三步11领域AUDIT_COMPLETE_WITH_HOLDS；生产HOLD分类A=0、B=9、C=2。任何第五步设计通过均不解除生产HOLD。
+7. 本批按PLAN顺序并行处理KNO-001与KNO-008；不提前冻结KNO-002/014及后续批次。
+
+---
+
+## 19.1 KNO-001｜L0来源与原始资产：来源身份、获取、私有原件、逐动作权利与字节验证
+
+### 19.1.1 历史结论与证据链
+
+| 证据层 | 原始结论/事实 | 本次处理 |
+|---|---|---|
+| 原始B3 | §11.5.2只将Source/SourceVersion/Locator列为研究材料抽屉内容；§11.5.4列来源选择/获取、附件和Asset Registry入口；§13.2—§13.5提供通用API、数据、权限边界 | 原条款保留；本节补D00施工映射 |
+| 第二步初轮 | 矩阵V5.04 KNO-001：FE/BE/DATA部分实现，E2E无法验证，总判断部分实现 | 原始初轮结论保留 |
+| 第二步独立复核 | 308项独立复核已完成；KNO-001部分实现判断得到确认，DATA维度存在实现异常/生产对账与关联证据不足 | 与初轮分列，不覆盖初轮 |
+| 第三步生产证据 | 台账V0.26 §1、§18、§27—§28：studio.private_originals 97条，91条标记STORED_VERIFIED、6条PENDING；指定Bucket当前8个对象；91条中8条匹配、83条未匹配；89/97条与RawItem元数据联合匹配；实际对象字节和逐条SHA-256未复算 | 83条未匹配不等于永久丢失；91条登记状态不等于当前字节可读 |
+| 第三步结构化关联 | 台账§28：57条source.sources、134条source.source_versions、194条source.raw_items；父级关联未发现孤立项；MaterialEvidence 178条中仅11条同时具有SourceVersion、RawItem、ReadUnit三项关联 | KNO-001负责L0来源/原件根身份；KNO-011负责下游Evidence谱系，不重复计数 |
+| 第四步反向审查 | 矩阵V5.04 §4.35：依据缺项，需要定点补充 | 本节补充，不改第四步原判 |
+| 生产HOLD | 准备审查报告HOLD #01（B类）：对象匹配、字节/SHA、备份/恢复未验证 | 目标可设计；生产对象对账/恢复/修复继续HOLD |
+
+### 19.1.2 架构及专业合同依据
+
+- MHKA-03 §2—§3：L0唯一语义为来源身份、获取线索、文件版本、原始字节及权利/来源依赖；来源登记不等于原件成功获取或获得公开展示权。
+- MHKA-03 §9、§11：复用source/evidence/world/meaning/read_model/control既有物理域；L0—L8是逻辑职责，不要求按层新建表；物理映射由MHKA-05及PERSISTENCE合同承担。
+- MHKA-05 §1—§2：优先KEEP/ADAPT apps/web、packages/data-access、pipelines及现有Supabase对象；只有证据证明缺失才ADD。
+- DATA_CONTRACT §1—§6：L0 source_asset、Source/SourceVersion/RawItem精确引用、来源权利、G0资格及失败边界；L0登记不自动成为L1读取或L2证据。
+- PERSISTENCE_BINDING_CONTRACT §1—§5、KAD1-A/P0：复用source.sources、source.source_versions、source.raw_items、现有Provider Registry与acquisition-intents；resource_id、method_id+method_version、attempt_id与source/raw_item@revision+asset_sha256关联；取得尝试追加不覆盖；D00是L0候选及其生产过程的唯一写入责任方，独立G0签发资格。
+- API_TOOL_CONTRACT：可信Session/Actor派生、请求幂等、expectedVersion、稳定错误码和未知提交结果对账。
+- SECURITY_ACCESS_CONTRACT：认证主体、活跃角色、Project、对象Owner、动作、purpose/scope、来源权利和当前资格共同决定访问；Owner/Operator不能绕过G0或读取未授权私有原件。
+- AGENT_CONTRACT：Agent只能消费被授权的最小上下文，不得将候选来源直接改写为正式Source或Truth。
+
+### 19.1.3 M5既有工程能力及KEEP/ADAPT/ADD边界
+
+| 既有能力 | 已有证据 | 本次设计处理 |
+|---|---|---|
+| Studio来源候选/选择/取得 | /api/studio/research-tasks及source-selection、source-acquisition子路径 | KEEP；补字段、权利、版本、回执和失败状态，不另建来源入口 |
+| 附件上传/清单 | /api/studio/attachments；上传受MOHEN_PRIVATE_ORIGINAL_UPLOAD_ENABLED控制 | KEEP/ADAPT；生产激活仍须真实运行证据 |
+| 私有原件Repository | private-original-repository具Owner事务reserve/finalize、幂等、source_anchor | KEEP；补生命周期与对账验收 |
+| 私有Storage | private-original-storage提供私有对象写入及readVerified字节读取/SHA-256复核 | KEEP；真实字节回读作为验证证据 |
+| 来源获取 | source-acquisition按Provider取得；当前可见Commons/SHL适配器不等于通用Provider覆盖 | KEEP/ADAPT；未知载体或无合法适配器必须HOLD |
+| 来源登记 | private-source-registration-repository核验Source/Version/RawItem/Rights绑定 | KEEP；补失败关闭、修订和对账规则 |
+| 物理数据 | studio.private_originals、source.sources、source.source_versions、source.raw_items、source.read_runs、source.read_units、evidence.material_evidence等 | KEEP；精确列/PK/FK/索引须由获授权工程阶段核当前Schema，不在本设计猜测或执行DDL |
+| 取得尝试/Provider目录 | PERSISTENCE合同指向现有Provider Registry、acquisition-intents及既有P0资源/方法/尝试逻辑主库 | KEEP/ADAPT；禁止另造第二资源目录、Provider Registry或Acquisition Intent |
+
+禁止重复建设第二来源目录、第二原件仓库、第二D00 Runner/Registry、第二G0资格表、第二研究任务/Receipt或第二版权系统。
+
+### 19.1.4 逻辑数据对象与关联
+
+以下为逻辑字段合同，不是当前物理Schema清单。
+
+| 逻辑对象 | 必需字段 | 唯一责任/关系 |
+|---|---|---|
+| Source | source_id、source_kind、canonical_locator、provenance_status、owner_scope_ref、created_at | 来源身份；一个Source可有多个不可变SourceVersion |
+| SourceVersion | source_version_id、source_id、version_label、version_identity、content_locator、observed_at、source_published_at（可空） | 精确指向Source；不得用latest替代版本引用 |
+| RawItem | raw_item_id、source_version_id、storage_ref、checksum_sha256、byte_size、media_type、created_at | 指向精确SourceVersion；保存原始载体/字节引用，不等同阅读结果 |
+| PrivateOriginal | private_original_id、owner_principal_ref、project_ref（适用时）、storage_bucket、storage_key、byte_size、checksum_sha256、storage_state、source_anchor_ref | 私有对象存储身份；Owner由服务端Session派生，不接受客户端覆盖 |
+| AcquisitionAttempt | attempt_id、resource_id、method_id、method_version、provider_ref、request_hash、started_at、finished_at、result_ref、error_class、retryability | 追加式取得尝试；关联Source/SourceVersion/RawItem/PrivateOriginal；不得覆盖旧失败/成功记录 |
+| RightsByAction | rights_ref、subject_ref、asset_ref、action、purpose、scope、territory（适用时）、validity_basis、evidence_ref、status、reviewed_at | 对每个动作独立判断；研究、读取、引用、展示、下载、裁剪/变换、再分发、Provider外传不得合并成rights=true |
+| OriginalVerificationReceipt | verification_id、private_original_ref、raw_item_ref、expected_sha256、observed_sha256、expected_byte_size、observed_byte_size、storage_read_ref、verified_at、verifier_identity、result | 记录真实字节读取和复算；优先复用现有不可变Receipt/审计能力，若物理模型无法承载，才提出最小追加事件映射；不得用登记字段自证 |
+| G0QualificationRef | qualification_ref、source_or_asset_revision_ref、purpose、scope、action、decision_ref | 由独立G0拥有；Producer不得自签PASS |
+
+关系不变量：
+
+1. Source 1:N SourceVersion；SourceVersion 1:N RawItem；RawItem与PrivateOriginal通过精确Storage引用/哈希/字节数绑定，必须可回读。
+2. AcquisitionAttempt为追加历史，可有多个失败/重试；成功结果绑定特定SourceVersion/RawItem，不得用后一次重试覆盖早期尝试。
+3. RightsByAction按资产版本、动作、用途和范围绑定；某动作许可不推导其他动作许可。
+4. G0资格引用精确绑定Source/资产修订及用途/动作；登记、获取成功、Storage验证和G0资格是四个不同判定。
+5. RawItem、PrivateOriginal、ReadUnit、MaterialEvidence之间保留可追溯精确引用；KNO-011补齐下游Evidence谱系，不在KNO-001重复定义Claim/Evidence模型。
+
+### 19.1.5 前端交互与状态设计（FE）
+
+1. 来源发现/候选：展示来源名称、机构/Provider、原始目录或URL、来源类型、版本线索、发现时间、候选状态和未核验提示；候选不能显示为已取得原件。
+2. 版本选择：显示Source与SourceVersion独立身份、版次/发布日期/观察时间、内容定位和版本差异；用户选择精确版本。
+3. 逐动作权利：分别展示获取、保存、研究读取、引用、公开展示、下载、裁剪/变换、再分发、Provider外传的许可/拒绝/未知状态及依据。未知状态HOLD。
+4. 取得过程：展示Provider、Method及版本、Attempt、开始/完成时间、进度、失败原因、重试资格和下一允许动作；重试不得隐藏历史尝试。
+5. 原件校验：区分登记存在、Storage对象路径匹配、真实字节读取成功、SHA-256复算一致、G0用途资格通过；不得用一个“已验证”标签替代。
+6. 定位与材料使用：展示原件/页码/区域/byte-range等可用定位；不支持的定位类型明确UNKNOWN/NOT_SUPPORTED，不猜测页码或补造定位。
+7. 异常/恢复：对象缺失、读取失败、SHA不符、权利撤回、版本冲突、Provider失败分别显示责任对象、阻断动作和恢复入口；不可读原件不得继续呈现为可用材料。
+
+### 19.1.6 后端服务、事务与状态机（BE）
+
+目标状态机：
+
+DISCOVERED → SOURCE_CANDIDATE → VERSION_SELECTED → RIGHTS_CHECKED → ACQUISITION_REQUESTED → ACQUIRING → OBJECT_RESERVED → OBJECT_STORED → BYTE_READBACK_VERIFIED → SOURCE_REGISTERED → G0_PENDING → G0_QUALIFIED / G0_REJECTED / HOLD
+
+- 上述为目标逻辑状态，不代表当前数据库已有同名枚举；物理映射须核现有Migration/Schema。
+- RIGHTS_CHECKED只表示指定动作/用途/范围的权利核验通过；新动作/新用途重新核验。
+- OBJECT_RESERVED由现有private-original Repository reserve完成；对象上传成功后不得直接标STORED_VERIFIED。
+- OBJECT_STORED仅表示Storage写入调用返回成功；必须真实读取对象字节并复算长度与SHA-256。
+- BYTE_READBACK_VERIFIED仅在读回字节长度与登记值一致且SHA-256完全一致时成立；Storage metadata size相等不能替代字节复算。
+- SOURCE_REGISTERED必须验证Source、SourceVersion、RawItem、PrivateOriginal及Rights引用一致；Source ID冲突或版本错绑失败关闭。
+- G0_QUALIFIED只能由独立G0签发；D00 Producer、Studio Owner、Operator、Agent不得自签。
+- HOLD必须带hold_reason、blocking_ref、responsible_owner、evidence_required、next_allowed_action，不得用空状态或成功提示隐藏。
+
+Storage与数据库的非原子事务处理：
+
+1. 先以幂等键创建/取得Attempt及私有对象预留记录。
+2. 写入私有Storage对象；Object Key由服务端生成，不接受客户端任意路径。
+3. 通过readVerified真实读取对象字节并计算SHA-256、byte_size。
+4. 仅在读回一致后完成Repository finalize并绑定RawItem/SourceVersion。
+5. Storage写入成功但DB finalize失败，记录UNKNOWN_COMMIT_RESULT或待对账状态；按原idempotencyKey查询，不重复上传、不覆盖对象。
+6. DB记录存在但Storage对象缺失，阻断读取/消费并进入对象对账队列；不得自动标记永久丢失或删除登记。
+7. SHA/长度不符，隔离对象、保留原始登记与错误回执，阻断下游读取；不得覆盖原件或自动用Provider重新下载替换原版本。
+8. 只对明确可重试的Provider/网络失败重试；权利撤回、对象冲突、哈希不符和身份不明不得自动重试。
+
+### 19.1.7 API合同
+
+只复用现有路由族，不机械增加同义Route：
+
+- POST/GET /api/studio/attachments：现有私有附件上传/清单入口；上传仍受既有配置和授权门约束。
+- POST /api/studio/research-tasks/{taskId}/source-selection：选择精确Source/SourceVersion。
+- POST /api/studio/research-tasks/{taskId}/source-acquisition：提交既有Provider/Method取得申请。
+- /api/studio/research-tasks及其materials、production、status等既有路径继续承载M5 ResearchTask和D00—D05状态，不创建第二Task API。
+
+所有写请求必须由服务端从可信Session派生Actor、Principal、Owner和Project；客户端不能提交或覆盖这些授权身份。写请求统一包含idempotencyKey、expectedVersion、requestId/correlationId及精确TypedRef/Revision。
+
+SourceSelection请求逻辑字段：sourceRef、sourceVersionRef、projectRef、researchTaskRef、requestedPurpose、requestedActions[]、scope、idempotencyKey、expectedVersion。
+
+Acquisition请求逻辑字段：sourceVersionRef、providerRef、methodRef{id,version}、requestedActions[]、rightsEvidenceRefs[]、inputManifestRef或受控输入摘要、idempotencyKey、expectedVersion。
+
+成功响应必须返回requestId、attemptRef、sourceRef、sourceVersionRef、rawItemRef（未产生时为空并明确原因）、privateOriginalRef、storageVerificationStatus、rightsStatusByAction、g0Status、taskStatus、nextAllowedAction、receiptRefs。
+
+稳定错误语义：AUTH_REQUIRED 401；FORBIDDEN/GRANT_REQUIRED/RIGHTS_REVOKED 403；NOT_FOUND 404；INVALID_INPUT/INVALID_TYPED_REF/UNSUPPORTED_CARRIER 422；VERSION_CONFLICT/SOURCE_VERSION_STALE/STORAGE_OBJECT_MISSING/STORAGE_HASH_MISMATCH/G0_HOLD 409；PROVIDER_UNAVAILABLE/RETRYABLE_FAILURE/UNKNOWN_COMMIT_RESULT 503。未知提交结果按原幂等键查询，不得提示用户重新创建取得任务。
+
+### 19.1.8 身份、权限、审计与跨工作面依赖
+
+1. Actor/Principal由可信Session派生；Owner/Project由现有M5对象关系确定；客户端传入Owner ID不能作为授权依据。
+2. Project内研究读取同时满足有效Project Membership/Grant、Source动作权利、G0/G1等适用资格及精确对象修订。
+3. Studio内部研究读取不等于公开展示/下载/外传许可；WATCH/EXP/Agent必须重新核验各自consumer/purpose/scope/rights/G5。
+4. Provider外传单独核验原件/资料权利、项目授权、Provider政策及用户授权；上传不默认允许外部模型处理。
+5. 权利撤回、来源版本变化、原件缺失或哈希不符，产生有界失效/暂停请求，阻断受影响动作；不删除历史审计或自动恢复旧许可。
+6. D00→D01交接只传精确SourceVersion/RawItem/原件定位/权利/G0引用；D01产生ReadRun/ReadUnit，D02 Evidence再关联读取单元。L0接口不得直接写L1/L2/L3。
+7. KNO-011—013负责下游谱系、正反证据和认识状态；KNO-001只提供可靠来源根身份和原件校验。
+
+### 19.1.9 工程施工验收与真实运行验收
+
+设计施工验收：每个Source/SourceVersion/RawItem/PrivateOriginal/Attempt有唯一ID和精确关联；SourceVersion不可静默覆盖；每个权利动作有独立状态和依据；Storage两阶段、幂等、未知提交对账、哈希不符隔离和失败恢复均有明确责任；M5 ResearchTask/Runner/Registry/Receipt/Source/Asset/G0保持KEEP/ADAPT；前端可区分候选、取得、Storage写入、字节验证、来源登记和G0资格。
+
+真实运行验收必须另取真实环境证据：
+
+1. 获准隔离环境使用合成原件执行上传→Storage写入→真实读回→SHA-256复算→SourceVersion/RawItem绑定→G0申请，留请求ID、对象引用、字节数、哈希、数据库读回和Receipt。
+2. 对字节被改变、长度不符、对象缺失、错误Bucket/Key、Source ID冲突、SourceVersion错绑、权利撤回、无Project权限、跨Owner访问分别验证拒绝。
+3. 验证Provider失败/超时、Storage成功但DB finalize失败、DB记录存在但对象缺失、重复幂等请求、未知提交结果查询和恢复。
+4. 验证Studio研究读取可用但公开消费/下载/Provider外传在无对应权利/G5时被拒绝。
+5. 83条未匹配记录逐条形成去向/备份/恢复证据；不得批量回填、重建、删除或改状态制造通过率。
+6. 生产Storage字节、SHA、恢复、数据库迁移/权限与生产写入均须另行授权；本第五步不执行。
+
+### 19.1.10 独立复核与当前结论
+
+设计补充状态：DESIGN_DRAFT_COMPLETE_PENDING_INDEPENDENT_REVIEW。生产83条未匹配对象、字节/SHA复算、D00—D02真实生产E2E仍HOLD；当前main/生产物理列映射须在工程授权后复核。独立复核必须逐字段核对本节与MHKA-03、DATA、PERSISTENCE、API、SECURITY、M5代码/数据库证据；当前尚未取得独立Reviewer签署回执，不标记PASS。
+
+---
+
+## 19.2 KNO-008｜L7参与记录：主动参与、明确同意、用途范围、隐私、署名与撤回
+
+### 19.2.1 历史结论与证据链
+
+| 证据层 | 原始结论/事实 | 本次处理 |
+|---|---|---|
+| 原始B3 | B3 V1.29无L7 Participation领域施工条款；§11.4.5的EXP Trail/用户动作属于L6运行状态，§11.4.7的SAVE_INSIGHT属于私人认识保存，不能替代L7 | 不把L6或Personal功能改名冒充L7 |
+| 第二步初轮 | 矩阵V5.04 KNO-008：FE未实现；BE仅有participation-feedback.mjs纯函数辅助；DATA未实现；E2E无法验证；总判断部分实现 | 原始初轮结论保留 |
+| 第二步独立复核 | 308项独立复核已完成；确认纯函数不构成Live API、持久化、同意或撤回闭环 | 与初轮分列，不把辅助函数升级为业务实现 |
+| 第三步生产证据 | 未取得L7真实生产提交、同意、审核、撤回或持久化回执；准备审查报告HOLD #04涉及Personal迁移来源/备份/恢复（C类），HOLD #05涉及Studio权限暴露（B类） | 不推断L7生产通过或失败 |
+| 第四步反向审查 | 矩阵V5.04 §4.38：B3没有Participation对象、提交/查看界面、Consent版本、撤回状态机、API、Repository或审核流程；依据缺项 | 本节补齐施工依据 |
+| Owner产品输入 | 贡献可成为研究新线索但不自动成为历史事实；可信度依来源/证据/交叉核查/研究过程；身份认证不等于事实认证；隐私、授权、用途范围、公开方式、署名/匿名、撤回必须明确 | 作为不可变产品约束，不重复提交产品裁决 |
+
+### 19.2.2 架构及专业合同依据
+
+- MHKA-03 §2：L7参与包括观察、记录、贡献、行走、口述/策展意图；参与者提交不自动成为历史证据或史实。L7/L8为逻辑生命周期，不要求建立九张表或泛化社区平台。
+- MHKA-03 §11：L7为依法同意的参与贡献；L8为当代文化新痕迹候选；L7/L8不得自动升为L3历史事实，需再次经D00合法引入。
+- MHKA-02：用户贡献服务于历史文化研究与当下生活体验，不把产品变成社交网络或后台审计台；参与是用户明确动作，不得由浏览/停留自动推定。
+- SECURITY_ACCESS_CONTRACT §1—§2、§12.2—§12.5：Principal/Account、角色、Project Membership、GovernanceGrant和PersonalDataGrant分离；PersonalDataGrant是个人数据读取/处理授权唯一语义Owner，默认DENY；Operator不得以运营身份越权读取私密资料或代签专业Gate。
+- API_TOOL_CONTRACT §10.1：个人数据请求必须从可信Session派生Principal；客户端不能指定Owner；个人对象引用精确到source revision；用户分享是单独、明确、可撤销的动作。
+- PERSISTENCE_BINDING_CONTRACT §6.1、§6.5：个人域与L0—L5知识层分离；逻辑对象不自动等于物理表；每个对象必须定义Owner、PK/关联键、版本、幂等、审计、备份/恢复及负例。
+- EXPERIENCE_CONTRACT §9.3：ContextEnvelope、TaskReceipt与专业ExecutionReceipt各有唯一语义；不能把用户任务回执、Agent执行回执和知识资格合并。
+- AGENT_CONTRACT：Agent建议不得代表用户同意、授权、参与提交或专业审核；Agent不能代替用户确认或Gate签发者。
+
+### 19.2.3 L7参与类型与对象边界
+
+本节仅将MHKA-03已列明的参与类型转译为工程对象，不新增社交产品能力。
+
+| participation_type | 允许内容 | 禁止自动推断 |
+|---|---|---|
+| OBSERVATION | 用户主动提交对材料、地点、器物、作品或体验的观察记录 | 观察不自动成为材料证据或历史主张 |
+| RECORD | 用户主动记录口述、现场记录、地方称谓或个人经历 | 记录不自动成为来源已核验或历史事实 |
+| CONTRIBUTION | 用户主动提交资料、照片、文本、音频或其他研究线索 | 提交不自动成为正式Source、RawItem或Truth |
+| WALK | 用户主动提交某次行走/现场体验及自述路线/地点线索 | 不自动采集定位；不把现代GPS轨迹当历史路线证据 |
+| ORAL_HISTORY | 用户主动提交口述/访谈材料及时间、人物关系和授权说明 | 口述者身份不等于内容事实可信度；未经授权不得公开或转录外传 |
+| CURATION_INTENT | 用户主动说明策展主题、材料选择意图或希望关联的内容 | 策展偏好不自动成为文化关系或历史解释 |
+
+ParticipationRecord逻辑聚合根最低字段：
+
+- participation_id：不可变UUID；
+- participation_type：上述受控枚举；
+- principal_ref：可信Session映射的Principal；
+- context_ref：可空对象TypedRef，必须含精确Revision；
+- project_ref：适用时的Project引用；
+- content_ref：私有内容对象引用；不把大体量原件塞入通用JSON；
+- content_hash：提交内容完整性摘要；
+- locator_refs[]：用户主动提供的页码/区域/时间/地点引用；每项标注用户自述/机器测量/第三方来源；
+- consent_receipt_ref：本次提交接受的精确同意版本及回执；
+- requested_visibility：PRIVATE、RESEARCH_ONLY、PUBLIC_ATTRIBUTED、PUBLIC_ANONYMOUS；
+- attribution_mode：NAMED、PSEUDONYMOUS、ANONYMOUS；
+- rights_refs[]：内容使用权利/授权引用；未知时不允许扩大用途；
+- review_status：参与审核状态，不是G0—G5资格；
+- revision、created_at、updated_at、withdrawn_at；
+- audit_event_refs[]：提交、授权、审核、撤回及传播事件引用。
+
+ParticipationEvent追加式事件最低字段：event_id、participation_ref、actor_ref、action、from_status、to_status、expected_version、idempotency_key、consent_receipt_ref、reason_code、evidence_refs[]、created_at。事件追加不可覆盖；队列/当前状态为可重建投影。
+
+### 19.2.4 同意、个人数据授权与内容权利的三层分离
+
+不得用一个consent=true字段代表所有权限。每次提交必须分别记录：
+
+1. ParticipationConsent：用户对本次明确提交、处理目的、资料范围、审核、保存、撤回和可能后续研究回流作出的主动同意。记录consent_version、条款快照Hash、purpose、scope、allowed_actions[]、visibility、attribution_mode、接受时间、主体和撤回引用。不得由浏览、停留、播放、自动定位或Agent建议推定。
+2. PersonalDataGrant：仍由SECURITY_ACCESS_CONTRACT唯一拥有。控制个人资料/个人空间数据读取与处理，不复制第二Grant体系；不自动授予历史知识写入、作品发布、Gate签发或第三方Provider外传权。
+3. ContentRights：绑定提交内容/版本，对研究、引用、公开展示、下载、裁剪/变换、再分发和Provider外传分别记录许可范围与证据。提交者身份或Principal认证不证明其对第三方内容拥有版权。进入D00后，相关权利映射到Source/SourceVersion逐动作权利审查；参与同意不能跳过G0。
+
+默认值与失败关闭：
+
+- 默认requested_visibility=PRIVATE；默认不公开、不外传、不署名公开。
+- 没有精确同意版本、条款快照Hash或必要权利证据时，拒绝提交或仅保留未提交草稿。
+- PUBLIC_ATTRIBUTED必须有独立明确的公开和实名署名确认；PUBLIC_ANONYMOUS必须有独立公开匿名确认；研究用途同意不推导公开许可。
+- PSEUDONYMOUS绑定用户选择的公开显示名，不暴露Principal/Account内部ID。
+- 外部Provider处理必须另行检查Provider传输动作许可；普通研究提交同意不包含Provider外传。
+
+### 19.2.5 前端交互与状态设计（FE）
+
+1. 参与入口只在具体对象/研究/地点/体验上下文提供明确提交动作；不自动收集定位、音视频、剪贴板、浏览轨迹或用户身份资料。
+2. 提交表单按参与类型呈现内容、来源说明、时间/地点自述、对象/版本引用及附件；定位字段标注用户提供/系统测量/外部来源。
+3. 提交前预览将提交内容、对象引用、可见范围、处理用途、审核范围、保留/撤回规则、署名方式和可能的D00研究回流；用户逐项确认。
+4. 同意选择区分私人保存、研究使用、公开展示、署名/匿名和外部Provider传输；公开/外传不得默认勾选或隐藏在总协议中。
+5. 提交回执显示参与ID、提交时间、当前审核状态、已同意范围、撤回入口和下一允许动作；不显示历史事实已认证或贡献已采纳为知识。
+6. 用户在Personal Space查看自己的提交记录、同意版本、公开状态、审核结果、撤回状态及审计摘要；不创建公开贡献者排行、点赞、关注、评论或社交关系。
+7. 显示PENDING_REVIEW、NEEDS_INFORMATION、ACCEPTED_FOR_RESEARCH、REJECTED、WITHDRAWN等状态及原因；ACCEPTED_FOR_RESEARCH仅表示可作为研究线索。
+8. 提供明确撤回操作和影响预览，说明将停止哪些用途、是否影响已公开内容、哪些依法/审计必须保留；撤回完成返回真实回执。
+9. 默认私有；未授权公开入口不出现；无提交记录显示真实空态，不填充Demo贡献。
+
+### 19.2.6 后端业务逻辑与状态机（BE）
+
+目标状态机：
+
+DRAFT → SUBMITTED → PENDING_REVIEW → {NEEDS_INFORMATION, ACCEPTED_FOR_RESEARCH, REJECTED}；任意可撤回状态可经有效授权进入WITHDRAWN。权利/身份/同意不确定时进入BLOCKED。
+
+- DRAFT：仅当前Principal可见，未产生对外处理授权。
+- SUBMITTED：用户主动确认提交，服务端已记录同意快照及内容Hash。
+- PENDING_REVIEW：等待有权审核人员检查完整性、滥用/隐私风险和授权范围；不是历史事实审查。
+- NEEDS_INFORMATION：要求补充来源/定位/权利/同意信息；不得扩大公开或研究用途。
+- ACCEPTED_FOR_RESEARCH：可作为研究线索供有权研究者按授权使用；不代表L0 Source登记、L2 Evidence认定、L3 Truth或任何G PASS。
+- REJECTED：拒绝进入后续研究流程；保留必要审计，按保留政策处置内容。
+- WITHDRAWN：用户撤回；阻断后续使用并触发相关授权/公开投影失效处理。
+- BLOCKED：身份、同意、权利、滥用或存储状态不确定；仅允许补证/审核/撤回等受控动作。
+
+审核责任：
+
+- 平台内容完整性/隐私/滥用审核与历史事实核验分离。
+- 审核人员必须使用现有Operator身份及对象/动作范围明确的治理授权；无明确授权不得读取私人贡献内容。
+- 如现有GovernanceGrant无法表达单条Contribution、用途和动作范围，则审核访问保持HOLD；不得给Operator全库读取权。
+- 审核决定记录Actor、authority_ref、对象@Revision、decision、reason、evidence_refs、policy_version、idempotency_key和时间。
+- Operator/Moderator不得签发G0—G5，不得将ACCEPTED_FOR_RESEARCH改成已核实史实。
+
+### 19.2.7 数据持久化与物理映射边界（DATA）
+
+当前main已证实的复用对象：
+
+- identity.principals、identity.principal_accounts：认证身份与Principal映射真源；
+- identity.governance_grants及identity.access_events：已有治理授权/审计基础，是否支持单条参与对象最小范围须工程阶段核列；
+- personal.personal_data_grants、personal.personal_data_grant_events：个人数据授权唯一真源；当前生产业务行数为0，不得宣称真实Grant已运行；
+- packages/experience-engine/src/participation-feedback.mjs：仅提供事件规范化和候选转换纯函数，不构成Live持久化；
+- source.sources/source_versions/raw_items：只在D00正式来源登记后使用，不得在用户提交时提前创建正式Source。
+
+当前未发现L7 Participation专用物理持久化表、Live API或真实审核记录。故本设计定义以下最小逻辑聚合，不宣称物理Schema已经存在：
+
+| 逻辑持久化单元 | 最小字段/约束 | 说明 |
+|---|---|---|
+| ParticipationRecord | participation_id PK、principal_ref、participation_type、content_ref、content_hash、context_ref@revision、requested_visibility、attribution_mode、consent_version、consent_snapshot_hash、rights_refs、review_status、revision、时间字段 | 只存业务身份/引用/必要状态；大体量内容在私有对象存储 |
+| ParticipationEvent | event_id PK、participation_id FK、actor_ref、action、from/to_status、expected_version、idempotency_key、consent_ref、reason、created_at | 追加式；禁止覆盖/删除审计历史；唯一约束阻止同一幂等动作重复生效 |
+| ConsentSnapshot | consent_version、terms_hash、purpose、scope、allowed_actions、visibility、attribution_mode、accepted_at、principal_ref、revoked_at | 可作为不可变事件载荷或独立记录；必须能还原历史同意内容 |
+
+物理设计要求：
+
+1. 先核experience、personal、identity、source现有表/事件账是否存在等价生命周期；只有不存在等价能力时，才提出最小新Schema/表/迁移候选。
+2. 不按“九层九表”机械建库；可将ParticipationRecord/ConsentSnapshot/ParticipationEvent作为一个受控聚合存储，但Owner、生命周期、访问策略和追加审计必须可区分。
+3. 个人内容对象必须私有存储；数据库保存精确Storage ref、内容Hash和权限状态，不把原始音视频/大文本放入公共JSON或L5读模型。
+4. principal_ref由服务端可信Session派生；content_ref与ContextRef带精确Revision；跨面只传最小引用，目标端重新核权。
+5. 参与记录与L8候选是不同对象；L8候选只能由KNO-009规则在明确同意后创建，不得把每条L7记录自动复制成L8。
+6. 任何物理新表必须提供PK/FK/唯一键/索引、RLS/Policy、Schema USAGE、GRANT、函数EXECUTE、Owner/Project约束、Migration来源、备份/恢复和回滚设计；本第五步只形成设计，不执行DDL/Migration/RLS/GRANT。
+
+### 19.2.8 API合同
+
+当前没有L7 Live API。未来工程在确认现有等价Route不存在后，按以下唯一资源族实施，不为每个按钮创建独立接口：
+
+- POST /api/participation/contributions：创建/提交用户参与记录；
+- GET /api/participation/contributions：读取当前Principal自己的记录，分页；
+- GET /api/participation/contributions/{participationId}：读取单条记录及用户可见审核/授权状态；
+- POST /api/participation/contributions/{participationId}/withdraw：撤回；
+- POST /api/admin/participation/{participationId}/review：仅具名且具对象/动作范围授权的审核角色调用；
+- 同意条款版本由受控只读配置/服务返回，提交时必须带精确consent_version和terms_hash。
+
+提交请求逻辑字段：participationType、contextRef、projectRef（可空）、content或私有附件引用、locatorRefs[]、requestedVisibility、attributionMode、consentVersion、termsHash、purpose、scope、allowedActions[]、rightsEvidenceRefs[]、idempotencyKey、expectedVersion。
+
+禁止客户端传入或覆盖principal_ref、owner_user_id、reviewer_ref、review_status、accepted_as_truth或g0_status。
+
+成功响应：requestId、participationRef、revision、status、consentReceiptRef、effectiveVisibility、attributionMode、reviewStatus、nextAllowedAction、auditEventRefs[]。
+
+撤回请求只接受当前记录Owner或具备明确授权的法定代理主体；包含participationRef、expectedVersion、idempotencyKey、withdrawalReason。响应必须说明withdrawalStatus、blockedPurposes[]、affectedPublications[]、pendingInvalidationRefs[]、nextAllowedAction；不能只返回success:true。
+
+稳定错误语义：AUTH_REQUIRED 401；FORBIDDEN/GRANT_REQUIRED/CONSENT_REQUIRED/RIGHTS_REVOKED 403；NOT_FOUND 404；INVALID_INPUT/INVALID_CONSENT_VERSION/INVALID_TYPED_REF 422；VERSION_CONFLICT/CONSENT_STALE/REVIEW_REQUIRED/WITHDRAWAL_PENDING 409；RETRYABLE_FAILURE/UNKNOWN_COMMIT_RESULT 503。未知提交结果按原幂等键查询，不得产生重复贡献或审核决定。
+
+### 19.2.9 身份、权限、撤回传播与L8/D00边界
+
+1. 用户通过真实认证Session；Principal由服务端映射；身份认证/贡献者资格不作为资料或内容可信度等级。
+2. 用户只可读取/修改自己尚可编辑的Contribution；跨Owner、匿名、禁用账户、无效Session、越权Project均拒绝。
+3. Operator仅可读取获明确审核授权的指定Contribution；没有单条对象/用途/动作授权时拒绝。Operator不能签发G0—G5或直接写L0—L5。
+4. PersonalDataGrant只管理个人数据处理；内容版权/来源权利单独核验。ContributionConsent不能自动授予第三方内容版权。
+5. 用户撤回后立即阻断新读取、公开展示、外传和后续研究使用；生成不可覆盖的撤回事件及控制失效请求。
+6. 若记录尚未进入D00，撤回后阻断候选回流；如已进入D00或生成L8候选，必须将Contribution与SourceLead/L8候选精确关联，触发来源权利/资格复核和受影响消费者阻断；不能静默删除来源或历史审计。
+7. 若已有公开投影，撤回触发对应Publication/ReadModel/G5消费者重新核验和缓存失效；是否撤回整个作品由受影响范围和独立责任决定，不做无边界全量删除。
+8. 保留法律/安全/审计必须保留的最小记录；对外展示匿名化/脱敏；用户撤回不能恢复已失效许可，也不能删除独立来源已证明的事实证据。
+9. KNO-009的L8候选创建必须单独记录转换事件和候选引用；D00对来源身份、原件、权利、定位和证据独立审查。任何L7/L8状态均不得直接写入L0正式Source或L3 Truth。
+10. Agent只能提示/协助填写；必须由用户主动提交和接受具体同意；Agent不得代替用户签署同意、公开授权、撤回或审核。
+
+### 19.2.10 工程施工验收与真实运行验收
+
+设计施工验收：
+
+- 六类参与类型有明确字段/页面/用途/权限和失败状态；不得把L6浏览、播放、Trail、收藏、AgentSuggestion推断成L7。
+- 同意版本、条款Hash、用途、范围、允许动作、公开方式、署名/匿名、撤回和审核责任完整。
+- PersonalDataGrant、ContentRights、ParticipationConsent三层语义不混用。
+- ParticipationRecord、ConsentSnapshot、ParticipationEvent有唯一Owner、Revision、幂等、追加审计、存储和恢复边界。
+- L7与L8、D00 Source、L3 Truth、L5公开投影之间有精确引用和阻断条件。
+- 现有Principal、PersonalDataGrant、GovernanceGrant、Agent、Experience及M5 Receipt按唯一Owner复用；没有第二身份/Grant/任务体系。
+
+真实运行验收：
+
+1. 两个真实认证用户分别提交记录；用户A不得读取、修改、撤回用户B记录。
+2. 无同意、旧同意版本、条款Hash不匹配、范围外用途、未明确公开、未授权署名、无内容权利时分别验证拒绝。
+3. 默认私人提交不得出现在公开API、WATCH、EXP公共读模型或Agent未授权上下文中。
+4. Operator无单条审核Grant拒绝；具名有效审核Grant仅能访问限定Contribution；审核人员不能签G0—G5。
+5. 研究用途同意不得自动允许公开展示、下载、再分发或Provider外传；每项负向测试独立留证。
+6. 用户撤回后，新请求/缓存/Agent上下文/公开投影必须停止消费；旧审计保留；D00/L8候选和下游依赖收到可追踪失效请求。
+7. ACCEPTED_FOR_RESEARCH只允许研究线索使用；证明它不会直接写入L0 Source或L3 Truth。
+8. 提交/审核/撤回重复请求、并发Revision冲突、未知提交结果、存储失败和恢复均按幂等/终态合同验证。
+9. Personal迁移来源、备份/恢复、Studio权限等第三步HOLD必须在对应工程整改与生产验收后才能解除；第五步设计通过不解除这些HOLD。
+
+### 19.2.11 独立复核与当前结论
+
+设计补充状态：DESIGN_DRAFT_COMPLETE_PENDING_INDEPENDENT_REVIEW。Owner产品语义按2026-12-14授权直接承接，不再重复提交产品裁决。当前没有L7生产持久化、Live API、审核回执或撤回E2E证据；相关物理表/权限只能在后续获授权工程阶段核验/实施。独立复核必须检查L6/L7/L8、PersonalDataGrant/ContentRights/ParticipationConsent、平台审核/G0—G5及L7/L8/D00边界；当前尚未取得独立Reviewer签署回执，不标记PASS。
+
+---
+
+## 19.3 本批交付与未决项
+
+| KNO | 本批设计成果 | 当前设计状态 | 独立复核 | 生产HOLD |
+|---|---|---|---|---|
+| KNO-001 | 补齐Source/SourceVersion/RawItem/PrivateOriginal/AcquisitionAttempt/RightsByAction/G0引用、Storage两阶段校验、API、状态机、恢复与验收 | 设计草案完成 | 待独立Reviewer签署 | 对象匹配、字节/SHA、D00—D02真实链继续HOLD |
+| KNO-008 | 补齐L7参与类型、ParticipationRecord/ConsentSnapshot/Event、三层授权分离、审核/撤回、API、权限与验收 | 设计草案完成 | 待独立Reviewer签署 | Personal迁移/备份恢复及相关权限HOLD继续 |
+
+本批不包含KNO-002/014，不提前冻结读取或实体领域字段；KNO-003/009依赖本批KNO-001/008输出，但必须按PLAN下一批顺序继续。共享字段如需调整，必须登记对KNO-002/003/009/011的影响，不得静默修改。
+
+**本批状态：** DESIGN_DRAFT_COMPLETE / INDEPENDENT_REVIEW_PENDING / PRODUCTION_HOLDS_RETAINED。本批不构成第五步完成，也不构成工程整改准入。
+
+
+- **V1.30（2026-12-14，MAB第五步第一批设计补充）：** 在唯一B3 §19.1补充KNO-001 L0来源/原件/Storage/权利/获取施工合同，在§19.2补充KNO-008 L7参与/同意/隐私/公开/署名/撤回施工合同；保留第二至第四步历史结论及第三步生产HOLD；设计状态为待独立Reviewer复核；未修改应用代码、数据库Schema/Migration/RLS/GRANT/函数、Storage对象、生产数据、Runtime、环境变量或部署。
