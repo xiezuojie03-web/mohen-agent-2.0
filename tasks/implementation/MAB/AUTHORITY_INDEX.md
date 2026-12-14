@@ -20,8 +20,8 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.24 | Blob SHA `cff734320b6474f67f880ba524dcf9ef5608bd47`；§18.10.29-A记录Owner正式授权，§18.10.30—§18.10.32记录第二至第四批设计补充与回写；第五步执行中 |
-| 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.36 | `c7f19270f34c53de92191677b6f9c2d3f058544d`；§19.1/19.2/19.5—19.14覆盖前四批11项KNO；正式独立Reviewer签署仍待完成 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.25 | Blob SHA `347ef2f6b608c0ffab5ba7786e31dba0cd8ce7b4`；§18.10.29-A记录Owner正式授权，§18.10.30—§18.10.33记录第二至第五批设计补充与回写；第五步执行中 |
+| 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.37 | `6abbc10a68b205977f65da9feb87ecaa0d146b99`；§19.1—19.18覆盖前五批13项KNO；正式独立Reviewer签署仍待完成 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；保留308项初轮/独立复核计数；新增§4.56 Runtime日志与§4.57 11领域最终覆盖 |
 | 生产差异专项台账 | V0.26 | `491ffa5c939522717ebbbe02367b89428daa973b`；新增§35 Runtime日志与§36第三步正式收口；D00映射确认、D01身份HOLD、P1权限暴露保留 |
 | 第四步B3反向审查收口报告 | V1.0 | `tasks/results/MAB/MAB_第四步B3施工依据反向审查收口报告_20261214_V1.0.md`；Blob `4845d2d44fc57ad06ff4bb29ef7c7ab63e3e96cc`；KNO-001—026共26/26完成，分类19项缺项、1项冲突、1项工程缺陷、5项依据完整 |
@@ -30,7 +30,7 @@
 | 全栈设计能力清单 | 正文V1.1 | `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；308项设计能力ID基准 |
 | 全平台真实运行能力总清单 | V1.0 | `2671a377ca387c44467dc2a7cecbb872052b079f` |
 | 真实运行能力覆盖与证据审查报告 | V1.0 | 当前基线见PLAN §18.10.1；未验证区域不得推断通过 |
-| 当前状态镜像 | 根目录 `CURRENT.md` | V3.24，Blob SHA `e51fe103df4998603dc9f9dd7b98174425cbbece`；第五步Owner已授权、第四批设计已回写、第五批待执行；第三步AUDIT_COMPLETE_WITH_HOLDS |
+| 当前状态镜像 | 根目录 `CURRENT.md` | V3.25，Blob SHA `0ff6c83879916c78266bb4f9684054f90be45da1`；第五步Owner已授权、第五批设计已回写、第六批待执行；第三步AUDIT_COMPLETE_WITH_HOLDS |
 | 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA `2f1ef637175fbfc4b939448129aced724af8db55`；已记录第五步正式授权与第一批KNO-001/KNO-008回执 |
 
 下方旧决策条目、阶段报告导航和历史施工记录中的PLAN V1.x/V2.x、B3 V1.1x/V1.2x等版本号，除非本节或PLAN V2.98 §18.10明确列为当前输入，否则均按其原记录时点的历史引用处理。不得据旧引用重设当前施工输入、批次状态或授权。
@@ -715,6 +715,18 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **关键限制：** 事件阶段不等于历史事实；共现不等于关系；系统时间不等于历史时间；文字位置/空间关系不等于几何；VisualObject不等于描绘对象；旧visual_assets域不自动晋级world.visual_objects；PostGIS未安装时不宣称几何能力。
 - **复核状态：** 第二轮D03合同/方法、API、Repository、迁移与生产证据交叉核对完成；同一执行主体不能构成独立Reviewer签署，正式签署PENDING。
 - **下一批：** KNO-011—013来源可回溯、证据与反证并存、认识状态管理；依赖前四批对象与证据模型，不新建来源图/证据图/状态真源。
+- **生产HOLD：** 第三步11项HOLD保持A0/B9/C2；工程整改和生产写入未获准。
+- **本索引职责：** 仅导航；B3正文为唯一设计施工内容真源，PLAN为唯一施工顺序/依赖/阶段状态真源。
+
+## 1.16｜2026-12-14第五步第五批KNO-011—013来源/证据/认识状态补充
+
+- **唯一施工计划：** PLAN V3.25 §18.10.33；第五步范围、依赖和授权门不变。
+- **唯一B3成果：** B3 V1.37 §19.15 KNO-011、§19.16 KNO-012、§19.17 KNO-013及§19.18跨域合同；Blob SHA 6abbc10a68b205977f65da9feb87ecaa0d146b99。
+- **KNO-011边界：** 复用world.dependency_edges；来源证据链、领域Revision依赖、Gate dependency_snapshot三类依赖分离；964条旧边缺ClaimRevision两端绑定的记录标LEGACY_UNPINNED，不猜测补链；先失效后重审。
+- **KNO-012边界：** supports/contradicts/contextualizes三类关系一等表达；复用provenance_assessments与world.conflicts/world_decision_events；当前7条候选链接全supports保持原始观测，不以数量/数值权重替代研究判断。
+- **KNO-013边界：** ClaimRevision认识状态CANDIDATE/SUPPORTED_IN_SCOPE/CONTESTED/UNRESOLVED/RETRACTED/SUPERSEDED；与maturity、G0—G3资格、workflow status分离；97条assertion_payload_json缺epistemic_status、106条candidate实体、ClaimRevision空记录保持HOLD。
+- **复核状态：** 第二轮D03合同/数据证据交叉核对完成；同一执行主体不能构成独立Reviewer签署，正式签署PENDING。
+- **下一批：** KNO-004、KNO-005，D03世界建构流程与独立G3资格签发/消费边界。
 - **生产HOLD：** 第三步11项HOLD保持A0/B9/C2；工程整改和生产写入未获准。
 - **本索引职责：** 仅导航；B3正文为唯一设计施工内容真源，PLAN为唯一施工顺序/依赖/阶段状态真源。
 
