@@ -733,7 +733,7 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 ## 1.17｜2026-12-14第五步第六批KNO-004/KNO-005 D03/D04设计补充
 
 - **唯一施工计划：** PLAN V3.26 §18.10.34；第五步范围、依赖和授权门不变。
-- **唯一B3成果：** B3 V1.39 §19.19 KNO-004、§19.20 KNO-005、§19.21跨阶段合同及§19.22生产证据数量修正；Blob SHA babab281f4f13b2a31156b355d973c392a270d17。
+- **唯一B3成果：** B3 V1.39 §19.19 KNO-004、§19.20 KNO-005、§19.21跨阶段合同；生产证据数量修正已同步至相关KNO条款及版本修订说明；Blob SHA babab281f4f13b2a31156b355d973c392a270d17。
 - **KNO-004边界：** W01—W10专业方法、N01—N06 Stage绑定执行作业、L3 ClaimRevision候选、G3七用途和D04交接分离；当前W07仅持久化绑定，G3输出核验仅W07/change，G3 Reviewer binding仅world.explain_bounded。
 - **KNO-005边界：** A01—A12专业方法、N01—N06 D04作业、L4 FindingRevision、G4五用途与D05交接分离；当前A06仅持久化绑定和窄确定性恢复输入，完整解释/推理与五用途资格未证明。
 - **Gate边界：** 复用M5六阶段Gate唯一真源；核验真实Catalog与D03 vNext逻辑合同后再确定物理映射，不建第二G3/G4 Gate。Adapter PASS不等于G3/G4 PASS；G3/G4输入预检不等于签发。
