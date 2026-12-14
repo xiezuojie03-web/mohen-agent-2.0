@@ -16,7 +16,7 @@
 - 本轮修订日期：2026-12-14
 - V1.39增量（生产证据数量复核修正）：依据第三步生产差异定向核查台账及第五步准备审查报告，修正KNO-013为97条world.claim_revisions（均缺epistemic_status，8条asserted_time_json非空），不再误记为0；修正KNO-016为89条relation_claims且time_scope/space_scope为空对象；补充KNO-015生产world.events为0、world.changes为55，KNO-019为14条today_photo且space_scope为空，KNO-018历史空间主张为0、98/106实体仅有textual_position且MaterialEvidence空间适用字段全空。仅校正证据数量/边界，不改变设计结论，不解除HOLD。
 - V1.38增量（MAB第五步第六批设计补充）：新增§19.19 KNO-004 D03世界建构工作台、§19.20 KNO-005 D04人文发现工作台及§19.21跨阶段独立资格/恢复/消费边界；明确W01—W10/A01—A12专业方法、N01—N06技术作业、G3七用途/G4五用途、M5六阶段Gate物理映射、Adapter PASS与Gate PASS的差异，以及当前W07/A06窄实现限制。生产HOLD不解除；仅修改B3文档。
-- V1.37增量（MAB第五步第五批设计补充）：新增§19.15 KNO-011来源可回溯、§19.16 KNO-012证据/反证并存、§19.17 KNO-013认识状态管理及§19.18三项跨域统一合同；复用world.dependency_edges、claim_evidence_links、conflicts、provenance_assessments、claim_revisions与D03 W10/G3，不新建第二来源图/证据图/状态真源。964条旧依赖边、7条全supports链接、97条缺epistemic_status字段和ClaimRevision空记录保持HOLD。
+- V1.37增量（MAB第五步第五批设计补充）：新增§19.15 KNO-011来源可回溯、§19.16 KNO-012证据/反证并存、§19.17 KNO-013认识状态管理及§19.18三项跨域统一合同；复用world.dependency_edges、claim_evidence_links、conflicts、provenance_assessments、claim_revisions与D03 W10/G3，不新建第二来源图/证据图/状态真源。964条旧依赖边、7条全supports链接、97条ClaimRevision缺epistemic_status字段保持HOLD。（其中旧版“ClaimRevision空记录”计数已由V1.39修正为97条。）
 - V1.36增量（第四批设计二次核对修正）：补充KNO-016关系主张与KNO-017时间主张的认识状态/权限动作分离，以及KNO-018空间主张的受控写入、空间验证与Reviewer职责分离；不改变领域对象和数据真源，不解除生产HOLD。
 - V1.35增量（MAB第五步第四批跨领域联合校准）：新增§19.14 KNO-015—019统一数据/Revision/证据/G2-G3/依赖失效合同，明确稳定Anchor与ClaimRevision分工、L1/L2证据链、来源独立性、先失效后重审和五类跨域验收场景；不新增第二实体/事件/关系/时间/空间/视觉/依赖真源。第三步生产HOLD保持不变。
 - V1.34增量（MAB第五步第四批领域模型联合补充）：在唯一B3新增§19.9—§19.13，覆盖KNO-015事件/变化、KNO-016关系主张、KNO-017时间主张、KNO-018空间主张、KNO-019视觉材料身份；统一复用Entity Anchor/EntityRevision、world.claim_revisions、event_participations、provenance_assessments、G2/G3和依赖失效合同；明确事件/变化、关系方向、时间多语义、文字位置/空间关系/几何、VisualObject/DepictedEntity及权利用途分层。生产HOLD不解除；仅修改B3文档。
@@ -6816,7 +6816,7 @@ ClaimRevision层认识状态建议为：
 
 ### 19.18.5 当前准入与生产边界
 
-KNO-011—013设计补充必须在前四批B3字段和对象边界上施工；若独立Reviewer提出字段/权限/Revision变更，须回溯调整KNO-001—009、014—019相关条款并登记差异，不得静默冻结共享字段。生产964条依赖边、7条全supports链接、97条缺epistemic_status字段及ClaimRevision空记录均保持原始观测；任何回填、关系补写、状态迁移、Gate签发、生产运行和部署均须Owner另行授权。
+KNO-011—013设计补充必须在前四批B3字段和对象边界上施工；若独立Reviewer提出字段/权限/Revision变更，须回溯调整KNO-001—009、014—019相关条款并登记差异，不得静默冻结共享字段。生产964条依赖边、7条全supports链接、97条ClaimRevision均缺epistemic_status字段（8条asserted_time_json非空）保持原始观测；任何回填、关系补写、状态迁移、Gate签发、生产运行和部署均须Owner另行授权。
 
 ## 19.19 KNO-004｜D03世界建构工作台：W01—W10方法、候选ClaimRevision、独立G3与D04交接
 
