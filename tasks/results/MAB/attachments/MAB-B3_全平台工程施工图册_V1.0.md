@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.36**
+- 内容版本：**V1.37**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.24
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
@@ -14,6 +14,7 @@
 - **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-11现状。当前代码/数据库/API/权限/运行事实以§13.3—§13.9、§14、§18.2和§18.5为准；较早章节的设计目标继续有效，但与当前物理实现冲突时必须先区分设计目标与实际状态，不得把旧快照当作当前事实。
 
 - 本轮修订日期：2026-12-14
+- V1.37增量（MAB第五步第五批设计补充）：新增§19.15 KNO-011来源可回溯、§19.16 KNO-012证据/反证并存、§19.17 KNO-013认识状态管理及§19.18三项跨域统一合同；复用world.dependency_edges、claim_evidence_links、conflicts、provenance_assessments、claim_revisions与D03 W10/G3，不新建第二来源图/证据图/状态真源。964条旧依赖边、7条全supports链接、97条缺epistemic_status字段和ClaimRevision空记录保持HOLD。
 - V1.36增量（第四批设计二次核对修正）：补充KNO-016关系主张与KNO-017时间主张的认识状态/权限动作分离，以及KNO-018空间主张的受控写入、空间验证与Reviewer职责分离；不改变领域对象和数据真源，不解除生产HOLD。
 - V1.35增量（MAB第五步第四批跨领域联合校准）：新增§19.14 KNO-015—019统一数据/Revision/证据/G2-G3/依赖失效合同，明确稳定Anchor与ClaimRevision分工、L1/L2证据链、来源独立性、先失效后重审和五类跨域验收场景；不新增第二实体/事件/关系/时间/空间/视觉/依赖真源。第三步生产HOLD保持不变。
 - V1.34增量（MAB第五步第四批领域模型联合补充）：在唯一B3新增§19.9—§19.13，覆盖KNO-015事件/变化、KNO-016关系主张、KNO-017时间主张、KNO-018空间主张、KNO-019视觉材料身份；统一复用Entity Anchor/EntityRevision、world.claim_revisions、event_participations、provenance_assessments、G2/G3和依赖失效合同；明确事件/变化、关系方向、时间多语义、文字位置/空间关系/几何、VisualObject/DepictedEntity及权利用途分层。生产HOLD不解除；仅修改B3文档。
