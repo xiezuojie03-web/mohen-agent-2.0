@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.32**
+- 内容版本：**V1.33**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.21
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.22
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - V1.22证据核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11历史起点；不代表当前main）
@@ -14,6 +14,7 @@
 - **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-11现状。当前代码/数据库/API/权限/运行事实以§13.3—§13.9、§14、§18.2和§18.5为准；较早章节的设计目标继续有效，但与当前物理实现冲突时必须先区分设计目标与实际状态，不得把旧快照当作当前事实。
 
 - 本轮修订日期：2026-12-14
+- V1.33增量（MAB第五步第三批设计补充）：在唯一B3新增§19.7 KNO-003 L2材料证据观察/G2交接合同及§19.8 KNO-009 L8活态文化线索/D00候选准入合同；明确L1 ReadUnit与L2 ReadingUnit双层身份、MaterialEvidence追加版本、五类L2逻辑实体、G2用途/范围资格、L7 consented_feedback复用、D00 source_needs/resource_catalog候选流程和正式L0/G0隔离。生产HOLD不解除；仅修改B3文档，不执行生产或工程整改。
 - V1.32增量（MAB第五步第二批设计补充）：在原唯一B3新增§19.5 KNO-002 L1载体读取合同及§19.6 KNO-014文化实体身份合同；明确复用M5 ProductionRun/ReadRun/ReadUnit、G0/G1与D03身份裁决体系，补齐方法计划、定位、幂等恢复、实体修订/别名/合并拆分/证据沿革与分层验收；第三步生产HOLD不解除。仅修改B3文档，不修改应用代码、数据库Schema/Migration/RLS/GRANT、Storage、生产数据、Runtime、部署或STC工程。
 - V1.23本轮起始main HEAD：`d5dc7d24d516079b753a7b677e4b63a8f2423085`；起始B3 Blob SHA：`564342348f9e3581869fd340731e9763bb6336fc`
 - V1.21历史起始B3文件Blob SHA：`e1717fc4302776ecf05dc3b37db27193c2f9d12f`
