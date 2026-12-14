@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.16
+版本：V3.17
+本版更新（V3.17 / 2026-12-14，完成第三步领域05权限与安全第二批审查）：生产差异台账V0.25 §34、矩阵V5.03 §4.55。确认D00 readiness配置目标返回journal/gateReader ready；D01—D05共享D01 Authority受限Pools与分阶段Journal，但readerPool未实际使用；Studio四个SECURITY DEFINER函数默认PUBLIC EXECUTE且Attestor/Runtime有Schema USAGE，形成P1权限暴露。生产DB项目映射及D01真实DB身份仍HOLD。领域06—10已有审查记录，不重做；下一项为领域11 Runtime日志审查。
 本版更新（V3.16 / 2026-12-14，补齐第三步领域03 WATCH播放进度持久化与Owner/Revision隔离审查）：台账V0.24 §29.7、矩阵V5.02 §4.50.5。当前main与READY生产部署7c301d的WATCH UI/API文件Blob一致；Live WatchGallery未调用/api/watch/sessions，播放位置仅组件状态；Demo SessionStorage不构成Live业务持久化。候选watch_sessions表仅work_id/playhead/updated_at，Owner/Revision列与复合唯一键缺失；Owner/Revision设计Migration 202611020900未在候选Migration ledger登记。播放进度持久化和Owner/Revision隔离均D/S/C/HOLD，生产数据库映射未闭合。下一项仍为领域05权限与安全第二批。
 本版更新（V3.15 / 2026-12-14，第三步领域05权限与安全第二批API身份与Studio正式发布调用链复核）：台账V0.23 §32—§33、矩阵V5.01 §4.53—§4.54；保留并发窗口第十项修订级依赖与资格撤权审查（台账§31/矩阵§4.52）。当前main的Owner/Operator API入口具备服务端Session/角色/作品归属检查；SECURITY DEFINER函数本身依赖调用方传入operator/submitted_by字符串。formalDecide虽存在于formal-publication-chain.ts，但publication.ts未导入/调用，当前API路由清单未发现独立决策入口；Admin decision approve路径调用publishWork，formal Studio publish又要求已有APPROVED editorial_decisions，存在正式裁决入口缺口风险。formal-publication-chain通过queryRows直接调用publication/studio函数，而mohen_app_runtime无publication Schema USAGE；若生产DATABASE_URL为worker_login/runtime身份可能不可调用，若为高权限身份则RLS边界不同。实际生产连接角色仍HOLD，不认定已发生越权或生产失败。下一批继续领域05：D00—D05角色映射、关键函数search_path/ACL、真实连接身份与Runtime证据；随后领域06复核。生产只读边界不变。
 上版更新（V3.14 / 2026-12-14，第三步领域05权限与安全首轮审查）：
@@ -1576,3 +1577,18 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **Runtime/生产身份：** 活跃READY部署最近50分钟Runtime Logs没有watch/session/published目录记录；Vercel production DATABASE_URL缺失，生产DB host/project ref和连接角色未证实。候选数据库事实保持D/HOLD。
 - **结论：** Live播放进度持久化与Owner/Revision隔离均未形成可验证的真实生产闭环；Demo SessionStorage不替代Live持久化。未执行POST、写入、Migration、RLS/GRANT修改或部署。
 - **下一项：** 领域05权限与安全第二批：D00—D05角色映射、关键函数search_path/ACL、真实Vercel数据库连接身份及RLS应用身份验证。
+
+
+### 18.10.25｜第三步领域05权限与安全第二批：D00—D05角色映射、关键函数ACL与生产运行探测（2026-12-14）
+
+- **权威输入：** main HEAD `77ab78ebd476cbc36094eded3a3132a99c582f10`、PLAN V3.16、矩阵V5.02、生产差异台账V0.24；候选Supabase项目mohen-cloud（ref `fwrhxddcpkibsnmddcfl`）；主应用生产部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM（源7c301d1）；D00 Authority生产部署dpl_62f4Zu2swhe67HKErGavAsqx3XHr（源0dfc45）。
+- **部署/配置：** 主应用生产部署READY，部署后至当前main的19个文件变更均为文档/计划/报告/矩阵/B3文档，没有应用运行代码变更。D00 Authority生产别名仍指向READY部署；项目最新部署尝试CANCELED。Production环境变量key/target显示D00/D01—D05配置名称存在，未读取secret值。
+- **D00运行探测：** GET `/api/readiness`返回`{"ok":true,"journal":"ready","gateReader":"ready"}`。它只证明配置目标上的D00 Journal与Gate Reader角色检查通过，不返回Supabase project ref，故不能据此将mohen-cloud认定为生产库。
+- **D01运行探测：** 未认证GET `/api/d01-issue`返回HTTP 401，证明生产路由可达且拒绝未认证请求；没有HMAC/请求体，不触发数据库查询或Grant签发。D01—D05实际数据库连接身份仍NOT_VERIFIED。
+- **角色映射：** D00 Authority login→mohen_d00_grant_journal；D00 Gate Reader login→mohen_gate_reader；D01 Authority login→mohen_d00_grant_journal及mohen_gate_reader；D01 Attestor login→mohen_gate_signer_m5_machine→mohen_gate_signer。相关LOGIN均非SUPERUSER/NOBYPASSRLS。D02—D05通过D01 Authority共享Pools、分别使用Journal与路由，不要求独立LOGIN。
+- **Journal/RLS：** D00—D05六张Journal表均存在、RLS开启，Policy数量3/4/4/4/4/4。mohen_d00_grant_journal具有列级INSERT/UPDATE权限，无DELETE；RLS限制签发最长5分钟、未消费/未过期消费及过期/已消费受限重发。
+- **代码接线：** D01 Authority创建journalPool/readerPool/attestorPool；Journal writer和attestor read pool有实际代码调用，readerPool仅创建/释放、无查询调用。D01—D05 G0—G4读取实际走attestorPool。readerPool连接配置未形成真实身份验证证据。
+- **P1函数权限：** Studio四个SECURITY DEFINER函数`persist_private_director_plan`、`persist_private_submission_snapshot`、`persist_private_work_revision`、`private_work_rights_summary`均为默认PUBLIC EXECUTE；D01 Attestor、mohen_gate_signer_m5_machine及mohen_app_runtime具有studio Schema USAGE。三个persist函数未校验调用者Owner/签名会话，rights_summary未校验调用者Owner，构成受限数据库身份绕过预期API身份边界的P1可调用路径。未实际调用或写入；不声称发生过越权。Studio撤权/函数修复需另行授权。
+- **Migration来源：** 当前ledger 50条，最新20261209140000；仓库D00/D01初始Journal文件与登记版本不一致，D01初始及D02—D05 Journal迁移文件缺对应登记，但六张表和Policy实际存在。结论为来源链EVIDENCE_CONFLICT/NOT_VERIFIED，不是表缺失。
+- **状态：** 领域05第二批审查完成，整体`REVIEWED_WITH_P1_HOLD`。生产数据库映射、D01真实连接身份、应用身份负向测试仍HOLD；未修改生产数据、代码、Schema/Migration/RLS/GRANT/函数、Storage、Runtime、环境变量或部署。
+- **后续顺序：** 领域06—10已在§18.10.17—§18.10.23形成审查和回写，不重复执行。当前唯一尚未完成的领域审查是第十一项Runtime日志：请求、执行、异常、恢复、终态与审计关联；其后进行11领域最终清点和正式收口。

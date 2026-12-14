@@ -4434,3 +4434,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **生产证据边界：** 活跃READY部署最近50分钟Runtime Logs无watch/session/published目录记录；Vercel production DATABASE_URL缺失，生产DB映射HOLD。未调用POST或写入。
 - **回写：** 台账V0.24 §29.7、矩阵V5.02 §4.50.5、PLAN V3.16 §18.10.24、CURRENT V3.16、AUTHORITY_INDEX §1.10。
 - **下一项：** 继续领域05权限与安全第二批。未修改生产数据、Schema、Migration、Policy、GRANT、Runtime或部署。
+
+
+## 2026-12-14｜第三步领域05权限与安全第二批：D00—D05角色映射、关键函数ACL与生产运行探测
+
+- **任务范围：** 承接第三步只读授权，完成D00—D05角色映射、Journal列级GRANT/RLS、SECURITY DEFINER函数ACL/函数体、Vercel生产部署/配置及只读HTTP探测。未读取或解密Vercel secret值；未执行生产写入、Grant签发/消费、函数调用、Migration、权限修改或部署。
+- **权威基线：** main HEAD `77ab78ebd476cbc36094eded3a3132a99c582f10`；PLAN V3.16、矩阵V5.02、台账V0.24；Supabase候选项目mohen-cloud（fwrhxddcpkibsnmddcfl）；主应用生产部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM（源7c301d1）；D00 Authority生产部署dpl_62f4Zu2swhe67HKErGavAsqx3XHr（源0dfc45）。
+- **运行探测：** D00 `/api/readiness`返回`{"ok":true,"journal":"ready","gateReader":"ready"}`；D01 `/api/d01-issue`无HMAC/无请求体GET返回401。前者不暴露数据库project ref；后者在拒绝前不执行DB查询。故D00配置目标readiness PASS，但mohen-cloud生产映射及D01—D05真实数据库登录身份仍HOLD/NOT_VERIFIED。
+- **角色/Journal：** D00/D01 Authority login、D00 Gate Reader login、D01 Attestor login均存在且非SUPERUSER/NOBYPASSRLS；D00—D05六张Journal表均存在且RLS开启，Policy数量3/4/4/4/4/4；mohen_d00_grant_journal具备列级INSERT/UPDATE，受RLS策略限制。D02—D05复用D01 Authority pools及独立Journal，不因无独立LOGIN单独判缺陷。
+- **接线差异：** `apps/d00-authority/d01-authority.mjs`创建readerPool但无实际query/connect调用；D01—D05当前资格读取实际走attestorPool，Journal走journalPool。D01_GATE_READER数据库连接配置未形成真实身份验证证据。
+- **P1发现：** Studio四个SECURITY DEFINER函数`persist_private_director_plan`、`persist_private_submission_snapshot`、`persist_private_work_revision`、`private_work_rights_summary`为默认PUBLIC EXECUTE；D01 Attestor、mohen_gate_signer_m5_machine和mohen_app_runtime具有studio Schema USAGE。前三个persist函数未校验调用者Owner/签名会话，rights_summary未校验调用者Owner，构成P1权限暴露。仅确认可调用权限路径与函数定义，未实际调用、未写入，不声称已发生越权或泄露。生产撤权/函数整改需另行授权。
+- **Migration来源：** ledger共50条，最新20261209140000；D00/D01初始Journal源文件与登记版本不一致，D01初始及D02—D05 Journal迁移文件缺对应登记，但六张表/Policy实际存在；记录为来源链EVIDENCE_CONFLICT/NOT_VERIFIED。
+- **回写：** 生产差异台账V0.25新增§34；矩阵V5.03新增§4.55；PLAN V3.17新增§18.10.25；CURRENT V3.17及AUTHORITY_INDEX §1.1同步。308项初轮/独立复核计数不变。
+- **下一项：** 第十一项Runtime日志审查，覆盖请求、执行、异常、恢复、终态与审计关联；领域06—10既有成果不重复执行。完成后统一核验11领域并正式收口。
+- **阶段边界：** 第三步仍未收口；P1风险不在本步整改，未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量或部署。

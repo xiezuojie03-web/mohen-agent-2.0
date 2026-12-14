@@ -20,16 +20,16 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.16 | Blob SHA `9ae57e2caa6081a050b05785d971851d1cdacd11`；§18.10.24补充WATCH播放进度与Owner/Revision隔离；当前继续领域05第二批 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.17 | Blob SHA `068d6b0c28aefa95ce5ad34d87ab5216c6d59f65`；§18.10.25完成领域05第二批，当前进入领域11 Runtime日志审查 |
 | 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.29（正文设计基线承接V1.24） | `0aed61cfa814ca6f42a3a250e364d45ff55564ee`；V1.25—V1.29仅同步PLAN指针；KNO-010—026原17项结论保留，KNO-001—009新增反向审查见矩阵V4.81—V4.85 §4.35—§4.36、§4.38；B3正文尚未补图 |
-| 308项工程审计矩阵 | V5.02 | `38a844165a9f9641255e5928b8e5a8829cfc4ecc`；保留308项初轮/独立复核计数；§4.50.5补齐WATCH播放进度与Owner/Revision隔离，§4.52—§4.54保留领域10/05审查 |
-| 生产差异专项台账 | V0.24 | `b6c63b3283cfcbd1a8a6a9527dc107ca7540d31f`；§27—§33逐批记录，§29.7补齐WATCH Live进度与Owner/Revision隔离；候选Supabase数据库事实生产身份HOLD |
+| 308项工程审计矩阵 | V5.03 | `5f962c23009023c8d7e9b2295b2975f2aba80168`；保留308项初轮/独立复核计数；新增§4.55领域05第二批与P1函数权限暴露 |
+| 生产差异专项台账 | V0.25 | `37a3ac5b5685902894ef05f672dc1b5da63870a6`；新增§34 D00—D05角色/ACL/部署探测与P1函数权限暴露；候选Supabase数据库事实生产身份HOLD |
 | 第四步B3反向审查收口报告 | V1.0 | `tasks/results/MAB/MAB_第四步B3施工依据反向审查收口报告_20261214_V1.0.md`；Blob `4845d2d44fc57ad06ff4bb29ef7c7ab63e3e96cc`；KNO-001—026共26/26完成，分类19项缺项、1项冲突、1项工程缺陷、5项依据完整 |
 | 全栈设计能力清单 | 正文V1.1 | `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；308项设计能力ID基准 |
 | 全平台真实运行能力总清单 | V1.0 | `2671a377ca387c44467dc2a7cecbb872052b079f` |
 | 真实运行能力覆盖与证据审查报告 | V1.0 | 当前基线见PLAN §18.10.1；未验证区域不得推断通过 |
-| 当前状态镜像 | 根目录 `CURRENT.md` | Blob SHA `bb76dbb936c329d33f19f706c00146fb5970cc83`；V3.16状态镜像，导航至PLAN V3.16，不替代PLAN权威 |
-| 过程回执 | `tasks/implementation/MAB/progress.md` | 按时间追加记录，不替代PLAN或矩阵 |
+| 当前状态镜像 | 根目录 `CURRENT.md` | Blob SHA `5ecd7cd596546bf958364d5b65feffbc715036f5`；V3.17状态镜像，导航至PLAN V3.17，不替代PLAN权威 |
+| 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA `d0623bfa8926e003574cd731687ba61acede0534`；已追加2026-12-14领域05第二批回执，不替代PLAN或矩阵 |
 
 下方旧决策条目、阶段报告导航和历史施工记录中的PLAN V1.x/V2.x、B3 V1.1x/V1.2x等版本号，除非本节或PLAN V2.98 §18.10明确列为当前输入，否则均按其原记录时点的历史引用处理。不得据旧引用重设当前施工输入、批次状态或授权。
 
