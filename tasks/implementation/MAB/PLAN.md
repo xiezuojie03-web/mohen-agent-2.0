@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.00
+版本：V3.01
+本版更新（V3.01 / 2026-12-14，第三步Personal生产真实运行证据复测第三批新增回写）：生产差异台账升至V0.9 §20，矩阵升至V4.87 §4.41。当前生产Identity 7表、Personal 12表存在；3个Principal均ACTIVE、3条Account映射均VERIFIED；个人对象数据与RLS/Policy/SECURITY DEFINER结构有证据，真实登录态API闭环仍NOT_VERIFIED。三项Personal Migration不在生产账本，文件标注仅适用于mohen_dev，生产对象来源不可追溯。历史12月9日还原演练PASS但当前生产已135表/50条Migration，当前备份覆盖与还原未验证。所有生产写入/备份/恢复保持HOLD。
 本版更新（V3.00 / 2026-12-14，第三步WATCH生产真实运行证据复测第二批新增回写）：生产差异台账更新V0.8 §19，矩阵更新V4.86 §4.40。重新确认public.watch_sessions生产表仅work_id/playhead/updated_at三列、2条进度记录；RLS已启用但Policy为0，Owner/Revision隔离Migration未应用；生产部署API要求owner_user_id/revision_id及复合冲突目标，存在确定性Schema/API不匹配。实际运行DB角色、登录态API响应、持久化读回与恢复仍NOT_VERIFIED；未发送POST或修改生产环境。第四步B3反向审查KNO-001—026已由并行窗口正式收口，本版仅交叉引用，不覆盖其成果。
 本版更新（V2.99 / 2026-12-14，第四步B3施工依据反向审查正式收口）：矩阵升至V4.85，§4.35—§4.36及§4.38完成KNO-001—009反向审查，§4.39完成KNO-001—026全量分类与第三步生产证据交叉核对；KNO-001—026共26/26完成，最终分类为设计依据缺项19、设计冲突1、工程缺陷但非设计缺失1、依据完整5。正式收口报告已形成。B3 V1.29正文未修改；第五步定点补图尚未启动。第三步生产审查按V0.7继续并行，不将其未完成项推定为当前事实。
 本版更新（V2.98 / 2026-12-14，第三步生产真实运行证据复测第一批新增回写）：承接V0.6历史基线，重新核验原件Storage、RawItem、ReadUnit与Evidence链；生产差异台账更新V0.7 §18，矩阵更新V4.83 §4.37。当前97条private_originals中91条STORED_VERIFIED仅8条匹配当前Bucket对象、83条未匹配；89/97条与RawItem元数据联合匹配；178条material_evidence中11条具备三项结构化关联，其中1条source_id与SourceVersion不一致。对象字节/逐条SHA-256及D00—D02生产E2E仍NOT_VERIFIED。未修改生产环境或B3正文；第四步KNO-001—006既有审查结论保持不变。
@@ -1425,3 +1426,18 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **对第四步的影响：** 该批证据关联WAT/XWK能力，不修改KNO-001—026 B3设计分类；第四步收口报告V1.0仍为其收口时的有效快照。KNO-001—003生产证据仍以V0.7 §18/矩阵§4.37为D00—D02复测；KNO-004—009没有新增生产复测事实；KNO-010—026历史生产证据仍按原核查日期理解。
 - **第四步当前状态：** KNO-001—026已26/26完成反向审查；最终分类19项依据缺项、1项设计冲突、1项工程缺陷但非设计缺失、5项依据完整。矩阵V4.85 §4.35—§4.39及收口报告V1.0为第四步收口记录；后续矩阵V4.86仅新增第三步WATCH证据，未改变第四步结论。
 - **权限边界：** 第三步仍只读；WATCH字段/权限修复、Migration、生产API写入、Schema/RLS/GRANT、Runtime和部署均保持HOLD，须另行Owner授权。第四步收口不授权第五步实际补图或任何工程施工。
+
+
+### 18.10.15｜第三步生产真实运行证据复测第三批：Personal身份、对象、授权与备份还原（2026-12-14）
+
+- **权威输入：** main PLAN V3.00、矩阵V4.86、生产差异台账V0.8；Supabase生产项目`mohen-cloud`（ref `fwrhxddcpkibsnmddcfl`）、Vercel正式生产部署`dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`及其源提交`7c301d1496083bfec0f6b0be48b0950047ce1bb1`；当前main三项Personal Migration、Personal API/Repository/事务边界源码、历史备份/还原脚本与回执。
+- **只读范围：** 生产Identity/Personal Schema、行数、Migration账本、RLS/Policy/GRANT/SECURITY DEFINER函数定义；部署源码Blob比对；Vercel Runtime Logs近30分钟。未执行生产POST/PATCH/DELETE、Migration/DDL/GRANT、备份、恢复或部署；未读取连接凭据。
+- **Schema与数据：** 当前生产受管表135张、Migration账本50条、最新`20261209140000`；Identity 7表、Personal 12表。Principal 3条均ACTIVE，Account映射3条均VERIFIED；Personal Saves 3、Collections 8、Items 1、ActionNotes 7、Tags 8、Assignments 1、WriteReceipts 12；Grant/Events/Purpose/Grantee均0，typed_ref_registry仅work_revision 1条。
+- **迁移差异：** 当前main三项Personal Migration（`20261208120000`、`20261208121000`、`20261208122000`）均未登记生产Migration账本；三份文件头均标注本地隔离环境mohen_dev，生产应用须另行授权。生产Identity/Personal对象和数据实际存在，故结论应为“生产对象存在但Migration来源/授权/执行顺序不可追溯”，不得写成生产Schema不存在，也不得推断Migration一定从未执行。
+- **权限与调用链：** Identity/Personal 19张表均启用RLS且各有1条Policy；个人对象Policy按当前Principal隔离；关键SECURITY DEFINER函数由postgres拥有并向mohen_app_runtime授予执行权；Personal Repository通过createAppTransaction执行SET LOCAL ROLE、注入可信session token、解析当前Account并执行业务SQL。生产部署Personal API/Repository/事务文件Blob与当前main一致。结构路径有证据，但真实登录态API请求、跨Owner拒绝、写后读回、撤权和Grant消费者重验未执行/未取回执，保持RUNTIME_NOT_VERIFIED。
+- **备份与还原：** 2026-12-09历史整体Schema演练PASS（125表、48条Migration，脚本清单含identity/personal），但当前已135表、50条Migration；历史演练不能证明当前快照可还原。历史Managed Backup回执记录PITR关闭、restore_points=0；本机快照覆盖84/86条STORED_VERIFIED原件，2条缺失且未执行异盘备份。当前备份/PITR状态与2026-12-14当前快照恢复未验证。mab_backup五张表为M1预检快照，不是Personal持续备份。
+- **运行日志：** Vercel生产近30分钟`/api/personal`无日志、无Runtime Error/Fatal日志；无日志不代表成功。Supabase唯一Personal/Identity相关近24小时日志是管理审查端对不存在表执行的只读盘点错误，不是业务API错误。
+- **回写：** 生产差异台账V0.9新增§20，提交`e727504fd152af9d3b640384a84445f48b3ca78c`，Blob `db3e07f4f87cbd90d08885cc41c5b00b7fcd52e9`，已回读确认；矩阵V4.87新增§4.41，提交`4236d8de1b47393c94897dde1330bb75474e9e69`，Blob `0bf4eb9aa0b139488f4238c9b5a7cd7dabae5508`，已回读确认。
+- **结论：** Personal身份、对象、RLS/Policy、关键SECURITY DEFINER函数及当前部署调用结构有生产证据；真实业务API行为、跨Owner隔离E2E、Grant生命周期消费和当前备份/还原没有生产回执。三项Personal Migration的生产来源不可追溯，当前备份/还原保持NOT_VERIFIED/HOLD。
+- **下一步：** 继续权限安全专项，重点核查RLS/Policy/GRANT/PostgREST/SECURITY DEFINER实际调用链与各业务消费者；之后G5资格、Studio正式发布、D01—D05恢复、长期RUNNING与Runtime日志。任何生产写入、备份生成或恢复演练均须另行Owner授权。
+- **阶段边界：** 第三步继续进行；本批不构成生产验收通过或STC-06通过，不修改第四步B3正文/结论，不启动第五步定点补图或生产整改。
