@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.97
+版本：V2.98
+本版更新（V2.98 / 2026-12-14，第三步生产真实运行证据复测第一批新增回写）：承接V0.6历史基线，重新核验原件Storage、RawItem、ReadUnit与Evidence链；生产差异台账更新V0.7 §18，矩阵更新V4.83 §4.37。当前97条private_originals中91条STORED_VERIFIED仅8条匹配当前Bucket对象、83条未匹配；89/97条与RawItem元数据联合匹配；178条material_evidence中11条具备三项结构化关联，其中1条source_id与SourceVersion不一致。对象字节/逐条SHA-256及D00—D02生产E2E仍NOT_VERIFIED。未修改生产环境或B3正文；第四步KNO-001—006既有审查结论保持不变。
 本版更新（V2.97 / 2026-12-14，第四步KNO-004—KNO-006第二批B3反向审查回写）：矩阵升至V4.82，新增§4.36；KNO-004—006均判定为依据缺项，需要定点补充。第四步累计完成23/26项，分类为设计缺项16、设计冲突1、工程缺陷但非设计缺失1、依据完整5；剩余KNO-007—009。308项独立复核计数保持308/308；B3正文仍未修改，未进入第五步补图。
 本版更新（V2.96 / 2026-12-14，第四步KNO-001—KNO-003首批B3反向审查回写）：矩阵升至V4.81，新增§4.35，KNO-001—003逐项判定为依据缺项，需要定点补充；不改变308项初轮/独立复核计数，不重写KNO-010—026原结论，不修改B3正文。B3仍为内容V1.29（正文设计基线V1.24）；第四步已审20/26，剩余KNO-004—009。只读审查及审计文档回写，不执行补图、生产整改或本地施工。
 本版更新（V2.95 / 2026-12-14，第二步308项独立复核收口）：矩阵V4.80已完成剩余EXP-022—024、EXP-026—031及GL-001—004、GL-018共14项独立复核，累计308/308。初轮308/308及初轮统计283部分实现、20未实现、5实现异常、0已实现均保留；所有308项E2E仍为无法验证，本批未运行生产浏览器E2E或生产业务写入。已形成第二步收口报告，明确生产风险基线、未解决证据冲突、HOLD及下一步准入边界。第二步工程审计工作底稿收口不等于真实运行验收通过、生产风险修复或STC-06准出。当前仅只读工程审计及审计文档回写，不修改生产环境、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署，不进入B3补图或整改施工。
@@ -1376,3 +1377,14 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **GitHub回写：** 矩阵V4.82 Blob `b52d3f7a7a6ce3fce67cf4d001401f01bc404a4a`，提交`cad8c25948e67fb52a82b313e30081a24f8b3d5c`；progress已追加本批回执。当前状态指针在本批回写后同步更新。
 - **下一批：** KNO-007—KNO-009，审查L6统一运行体验记录、L7显式参与记录、L8活态文化新痕迹；重点判断上位合同是否定义了完整对象/权限/状态/回流，但B3是否缺少可执行的FE/BE/DATA/API施工转译。
 - **权限边界：** 只读审查与审计文档回写；未修改B3正文、应用代码、数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或生产数据；未运行发布/重算/资格签发；未派发本地施工任务。第五步补图及独立复核尚未开始。
+
+
+### 18.10.12｜第三步生产真实运行证据复测第一批新增回执（2026-12-14）
+
+- **权威输入：** main上的PLAN V2.97、矩阵V4.82（第四步并行窗口新增KNO-004—006见§4.36）、第二步收口报告V1.0、生产差异台账V0.6历史基线；本批执行期间第四步窗口继续提交，所有写入均基于回读后的最新main和目标文件Blob，不覆盖其成果。
+- **审查范围：** KNO-001—003相关的原件Storage、private_originals—RawItem、SourceVersion—ReadRun—ReadUnit—MaterialEvidence结构化关联；生产项目Supabase只读SQL；当前main的private-original-storage/evidence-bridge代码。未执行生产API写入、Storage字节修改、Migration、DDL、RLS/GRANT、Runtime/环境变量/部署。
+- **生产台账：** 原唯一生产差异台账更新为V0.7，新增§18。当前Bucket对象8条；91条STORED_VERIFIED登记仅8条匹配、83条未匹配；6条PENDING均未匹配。private_originals与RawItem按bucket/path+SHA+byte_size联合匹配89/97；194条RawItem中7条storage_ref匹配当前Storage对象。material_evidence共178条，仅11条同时具备source_version_id/raw_item_id/reading_unit_id；11条目标均存在，RawItem/SourceVersion/Evidence ReadingUnit关联一致，但仅10条source_id与SourceVersion.source_id一致，1条冲突；其余167条缺少三项结构化关联。source.read_runs 28条、source.read_units 263条、evidence.reading_units 53条；263条source.read_units均关联read_run，53条evidence.reading_units中52条与对应RawItem版本一致。
+- **能力矩阵：** 矩阵V4.83新增§4.37，仅增加第三步生产证据关联KNO-001—003、DLG-001—003；不覆盖原始FE/BE/DATA/E2E字段，不改变308项独立复核308/308计数，也不改变第四步§4.35—§4.36设计分类。
+- **证据边界：** 当前main代码具备Storage GET/字节长度/SHA-256校验和证据quote/byte-range校验；本批没有取得生产端实际字节读取回执，未逐条重算SHA，83条对象去向未明，D00—D02同一业务对象的请求—执行—持久化—读回—恢复—终态—审计闭环仍NOT_VERIFIED。Storage元数据size相等不等于字节完整性；UNASSESSED不等于Gate资格通过。
+- **累计与下一步：** 生产差异台账历史V0.5/V0.6与本次V0.7共形成三版连续生产证据记录；第三步仍在进行，不能据此宣布生产验收或STC-06通过。下一批按既定优先级核查WATCH生产Schema/API、Owner/Revision隔离及播放进度持久化，再继续Personal、权限安全、G5、Studio发布、恢复与Runtime日志。
+- **第四步并行边界：** 本批仅以KNO-001—003、DLG-001—003作能力关联，不修改或覆盖第四步B3反向审查；当前第四步进度以main最新PLAN/矩阵为准。
