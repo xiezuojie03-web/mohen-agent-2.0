@@ -4415,7 +4415,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 ## 2026-12-14｜第三步第十项修订级依赖与资格撤权传播只读审查
 
 - **权威输入：** main HEAD 2eb642f0096948a67b70dd10dad188a8e16c3fda；PLAN V3.12、矩阵V4.98、生产差异台账V0.20。Supabase项目mohen-cloud（fwrhxddcpkibsnmddcfl）自身env=prod，但Vercel生产应用数据库映射仍HOLD。
-- **通用依赖：** world.dependency_edges 964条，from/to Claim Revision绑定均0；world.claim_revisions 97条，7条change有对象级upstream_refs，90条relation_claim无upstream_refs，均无family/supersedes/evidence_snapshot。claim_evidence_links 7条全部revision-bound。
+- **通用依赖：** world.dependency_edges 964条，from/to Claim Revision绑定均0；world.claim_revisions 97条，7条change有对象级upstream_refs；relation_claim数量与时空字段按2026-12-14最新复核修正为89条，time_scope/space_scope为空对象；此前90条及upstream_refs描述不再作为当前数量依据。claim_evidence_links 7条全部revision-bound。
 - **Asset/Work：** 138条asset_revisions仅1条dependency_refs非空，3个引用对象resolved但revision_verified=0，Guard不强制Revision验证。studio.work_revisions 5条全draft/UNASSESSED、formal_revision_id空，仅对象级依赖；publication.work_revisions 26条content无显式dependency_refs/depends_on/dependencies。
 - **Gate依赖：** 115条dependency_snapshot父audit/revision/digest全部匹配；97条父投影存在、18条缺失；3条子投影仍在但父投影缺失的记录被current_qualification_is_valid递归拒绝。
 - **撤权传播：** 22条invalidation_events均BLOCKED，20条直接撤销事件无dependency_paths/发布修订影响；2条带路径/发布修订者为P08 sample-trial样例。通用invalidations API fail-closed返回503。未发现真实通用依赖边到正式发布修订的传播证据。
@@ -4555,7 +4555,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **授权承接：** 承接Owner第五步正式持续授权，按PLAN既定第四批联合执行KNO-015、016、017、018、019；五项作为同一领域模型组设计，不拆成五套平行系统。
 - **输入冻结：** 重新读取B3 V1.33、PLAN V3.23、第五步准备审查报告V1.0、D03 W01—W10历史世界建构专业方法、D03 L3持久化/独立G3/D04交接合同、KNO-014 EntityRevision、KNO-003 Evidence/G2合同，以及当前historical-space-evidence-repository、API-013/014/018、视觉旧域Migration和相关World代码。
 - **KNO-015事件/变化：** 在B3 §19.9复用world.events/world.changes稳定Anchor，使用world.claim_revisions承载事件/变化Revision，复用world.event_participations承载多主体角色；明确事件阶段、认识状态与G3资格分离；命令/计划不等于实际发生，before/after差异不等于变化原因，Event-Change关系不自动成为因果。
-- **KNO-016关系主张：** 在B3 §19.10复用world.relation_claims Anchor及world.claim_revisions；主体/客体引用精确EntityRevision或显式typed object_value；复用world.provenance_assessments评估来源独立性；保留90条relation_claim无upstream_refs原貌；补充修订级Evidence/G2快照、关系状态、权限分离、反证与撤销传播。共现不自动生成关系。
+- **KNO-016关系主张：** 在B3 §19.10复用world.relation_claims Anchor及world.claim_revisions；主体/客体引用精确EntityRevision或显式typed object_value；复用world.provenance_assessments评估来源独立性；保留89条relation_claims的time_scope/space_scope为空对象原貌；补充修订级Evidence/G2快照、关系状态、权限分离、反证与撤销传播。共现不自动生成关系。
 - **KNO-017时间主张：** 在B3 §19.11复用各领域ClaimRevision及asserted_time_json，区分event_time、record_time、source_created_time、source_published_time、observation_time、decision_time、qualification_time、current_system_time；保留原始纪年、历法/换算版本、精度/区间/单边界/不确定性与竞争解释，不新建第二时间轴。
 - **KNO-018空间主张：** 在B3 §19.12复用world.historical_space_claims及ClaimRevision，分离文字位置、空间关系与几何主张；补齐method_ref、valid_extent、control_basis、spatial_reference、epistemic_status、rights/qualification/provenance目标语义。当前API-018/Repository明确geometryRenderable=false、PostGIS未安装、几何验证未实现；不补造坐标、不强制GIS化、不把旧historical_features域自动晋级。
 - **KNO-019视觉材料身份：** 在B3 §19.13复用world.visual_objects Anchor及ClaimRevision版本；明确VisualObject与DepictedEntity分离，精确回指SourceVersion/RawItem/ReadUnit/MaterialEvidence/Studio AssetRevision，区分视觉对象身份、描绘身份、材料真实性、权利/用途四轴；旧visual_assets/visual_entity_links/promotion gate不自动等同world.visual_objects。
