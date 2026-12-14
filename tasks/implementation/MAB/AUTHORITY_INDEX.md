@@ -20,17 +20,17 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.19 | Blob SHA `166533b9e0179fffb906b84356a082c62916c2c5`；§18.10.26—§18.10.27完成领域11 Runtime审查与第三步11领域正式收口 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.19 | Blob SHA `2d363cf47d69fb9258c67a8a9b4f27ea1bdbbb78`；V3.19新增§18.10.28交叉核对及第五步准入判定 |
 | 唯一B3施工图 `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` | 内容V1.29（正文设计基线承接V1.24） | `0aed61cfa814ca6f42a3a250e364d45ff55564ee`；V1.25—V1.29仅同步PLAN指针；KNO-010—026原17项结论保留，KNO-001—009新增反向审查见矩阵V4.81—V4.85 §4.35—§4.36、§4.38；B3正文尚未补图 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；保留308项初轮/独立复核计数；新增§4.56 Runtime日志与§4.57 11领域最终覆盖 |
 | 生产差异专项台账 | V0.26 | `491ffa5c939522717ebbbe02367b89428daa973b`；新增§35 Runtime日志与§36第三步正式收口；D00映射确认、D01身份HOLD、P1权限暴露保留 |
 | 第四步B3反向审查收口报告 | V1.0 | `tasks/results/MAB/MAB_第四步B3施工依据反向审查收口报告_20261214_V1.0.md`；Blob `4845d2d44fc57ad06ff4bb29ef7c7ab63e3e96cc`；KNO-001—026共26/26完成，分类19项缺项、1项冲突、1项工程缺陷、5项依据完整 |
-| 第二至第四步交叉核对及第五步启动条件判定报告 | V1.0 | `tasks/results/MAB/MAB_第二至第四步交叉核对及第五步启动条件判定报告_20261214_V1.0.md`；Blob `3dfcf115ed9b564a82511f7cfe3dd9a5c3f12ae7`；KNO-025原冲突判定修正为双消费者用途/资格施工映射缺项；第五步结论B：部分达到启动条件，未授权开工 |
+| 第二至第四步交叉核对及第五步启动条件判定报告 | V1.0 | `tasks/results/MAB/MAB_第二至第四步交叉核对及第五步启动条件判定报告_20261214_V1.0.md`；Blob `92e78f87bf85a60dc90bdc0fa6202fb55425e403`；KNO-025原冲突判定修正为双消费者用途/资格施工映射缺项；第五步结论B：部分达到启动条件，未授权开工 |
 | 全栈设计能力清单 | 正文V1.1 | `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；308项设计能力ID基准 |
 | 全平台真实运行能力总清单 | V1.0 | `2671a377ca387c44467dc2a7cecbb872052b079f` |
 | 真实运行能力覆盖与证据审查报告 | V1.0 | 当前基线见PLAN §18.10.1；未验证区域不得推断通过 |
-| 当前状态镜像 | 根目录 `CURRENT.md` | Blob SHA `fcbd5a476e85d2c24c0116c32dfd9a498b612b09`；V3.19状态镜像，MAB第三步AUDIT_COMPLETE_WITH_HOLDS |
-| 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA `afbfda99d411af6f5005844d9075b62b7c1d6185`；已追加第二至第四步交叉核对及第五步启动条件判定回执 |
+| 当前状态镜像 | 根目录 `CURRENT.md` | Blob SHA `0cebe152361c377b0dbb8281e230c6ee8d1451ef`；V3.19状态镜像，MAB第三步AUDIT_COMPLETE_WITH_HOLDS |
+| 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA `e1fd22dccc55b83849e0897e222f329033d7a6b4`；已追加第二至第四步交叉核对及第五步启动条件判定回执 |
 
 下方旧决策条目、阶段报告导航和历史施工记录中的PLAN V1.x/V2.x、B3 V1.1x/V1.2x等版本号，除非本节或PLAN V2.98 §18.10明确列为当前输入，否则均按其原记录时点的历史引用处理。不得据旧引用重设当前施工输入、批次状态或授权。
 
