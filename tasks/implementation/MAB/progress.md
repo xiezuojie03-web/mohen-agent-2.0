@@ -4503,3 +4503,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **第二、四步收口报告回读补记：** 第二步报告`tasks/results/MAB/MAB_第二步308项工程审计收口报告_20261214_V1.0.md` Blob `18f1d84d8fabfdd41a6b4a182180d2e02f4e439e`，确认初轮308/308、独立复核308/308，E2E 308/308无法验证；第四步报告`tasks/results/MAB/MAB_第四步B3施工依据反向审查收口报告_20261214_V1.0.md` Blob `4845d2d44fc57ad06ff4bb29ef7c7ab63e3e96cc`，确认KNO-001—026 26/26完成、原始分类19项缺项/1项冲突/1项工程缺陷/5项依据完整。两份收口报告与矩阵、交叉核对报告交叉核验后，原始分类和历史结论均保留。
+
+
+## 2026-12-14｜MAB第五步正式授权与第一批KNO-001/KNO-008设计补充
+
+- **授权：** Owner正式授权启动MAB第五步；范围、依赖、唯一B3回写位置及工程/生产禁止项按PLAN §18.10.29执行。没有授权应用代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、部署或本地工程施工。
+- **执行前权威输入：** main重新读取PLAN V3.20、AUTHORITY_INDEX、CURRENT、progress、第五步准备审查报告V1.0、第二至第四步交叉核对报告V1.0、第四步B3收口报告V1.0、矩阵V5.04、生产差异台账V0.26、唯一B3 V1.29，以及MHKA-02/03/05、DATA、SECURITY、API、PERSISTENCE、AGENT、EXPERIENCE合同。Owner授权前的READY状态与正式授权后状态分开记录。
+- **冻结范围：** 20项KNO-001—009、KNO-011—019、KNO-021、KNO-025；KNO-020工程缺陷不补图；KNO-010、KNO-022—024、KNO-026依据完整不重复补图。第三步11项HOLD保持A0/B9/C2。
+- **第一批KNO-001：** 复核原始B3 §11.5.2/§11.5.4/§13.2—§13.5、第二步初轮/独立复核、第三步台账97条PrivateOriginal/91条登记STORED_VERIFIED/8条对象匹配/83条未匹配/89条联合匹配/11条完整MaterialEvidence关联等证据；补齐既有studio.private_originals、source.acquisition_attempts、九动作权利字典、source_version权利快照、private_source_registration、readVerified及D01 byte-verification bridge映射、现有Studio附件/Source Selection/Acquisition Route、状态/恢复/验收。没有新增第二来源/原件/权利/Verification真源。
+- **第一批KNO-008：** 依据MHKA-03 §2明确L7/L8为逻辑生命周期而非新Schema，依据KALC §16与M5现有studio.asset_heads/asset_revisions/consented_feedback实现，撤销最初草案中的新ParticipationRecord/Consent表及/api/participation平行API；复用StudioAssetRevisionV1、既有assets/withdraw API、九动作权利、project-scoped Reviewer Grant、不可变修订、P08失效事件；补充同意快照、用途/范围、公开/署名/匿名、撤回和L7/L8/D00边界。当前Owner-only Project模型不支持跨Owner公共投稿，本批明确不扩大。
+- **独立复核状态：** 重新读取矩阵§4.1/§4.35/§4.38、KALC §16、MHKA-03、Migration、Route、Repository、rights-actions及invalidation证据，完成第二轮合同交叉核对PASS_WITH_LIMITATIONS。复核发现并修正了KNO-008初稿的L7新表/新API重复建设问题，以及visibility/attribution枚举不一致。当前执行主体与设计主体同为ChatGPT，未获得第二名独立Reviewer签署回执；正式独立Reviewer签署仍PENDING，不能冒充外部独立签发。
+- **B3回写：** 唯一B3 V1.31，Blob SHA f7e5e867ff7a1fb5d84b21929286aa46b7b9d537，提交a42662f46992319a1dedafd3b26bfffec52bd5e6；提交后重新读取，Blob SHA一致，§19.1/§19.2/§19.4存在。
+- **治理同步：**
+  - PLAN V3.21，Blob 2c5369ca31fcf4de3e7d138d4e1c4c114072fbea，提交2700a687c07b162fb7dc1389da8bd160dbb3cef2；新增§18.10.29-A授权/批次状态记录，不增加施工阶段。
+  - AUTHORITY_INDEX新增第五步当前导航，Blob 5307327c15e168632048c6eba442280a4d70db67，提交676e88aa251abfd058623e6d83ddfac6bb1f398f。
+  - CURRENT V3.21，Blob 7fde4184960827617c40382221278784ced3bcc4，提交af01bed2f91d435b803e3fd761e453227aae77fd。
+- **未解除HOLD：** KNO-001 83条未匹配原件、生产Storage字节/SHA/备份恢复、D00—D02真实链；KNO-008 Personal迁移/备份恢复、Studio权限生产验证、完整同意/Reviewer/P08生产运行证据。其余第三步HOLD按V0.26保留。
+- **未执行事项：** 未修改应用代码、数据库Schema/Migration/RLS/GRANT/函数、Storage对象、生产数据、Runtime、环境变量或部署；未执行恢复/修复/发布；未派发本地施工；未启动STC整改。
+- **下一批：** KNO-002、KNO-014；KNO-001/008正式独立Reviewer签署限制继续记录，若后续独立复核改变共享字段，按PLAN登记影响并调整直接依赖。最终唯一《MAB｜定点整改准入清单》尚未形成；工程整改仍未获准。
+
