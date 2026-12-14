@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.12
+版本：V3.13
+本版更新（V3.13 / 2026-12-14，第十项修订级依赖审查）：台账V0.21 §31/§24.6、矩阵V4.99 §4.52。964条world.dependency_edges均未绑定Claim Revision；Asset dependency_refs只有1条且Revision验证为0；Gate dependency_snapshot存在115条精确父Revision/Digest绑定并能递归阻断缺失父资格。Owner已裁决资格不按日历到期，但M5 Runner/D01/D05恢复JS仍按valid_until拒绝，跨消费者语义冲突；下一项第十一项Runtime日志审查。
 本版更新（V3.12 / 2026-12-14，第三步领域04 Personal主体映射、对象持久化、RLS与授权审计只读复核）：生产差异台账V0.20 §30、矩阵V4.98 §4.51。候选项目3条ACTIVE Principal、3条VERIFIED Account映射；Personal对象包括3 saves、8 collections、7 action notes、8 tags、1 tag assignment及12条HTTP 201写入回执。所查对象均关联现存Principal，CollectionItem归属匹配。identity 7张表与personal 12张表均启用RLS且各有1条Policy；Personal对象Policy按current_app_principal_id限制，源码事务SET LOCAL ROLE mohen_app_runtime并从可信Session解析Principal。当前Grant/Grant Events/治理Grant/访问请求/事件/项目成员/邀请均为0，无真实授权撤销样本；Personal三份Migration在候选生产Migration账本未找到登记，但表实际存在，执行来源HOLD。未进行跨会话恢复或跨用户越权HTTP验证，Vercel最近30分钟日志无返回。Tag Assignment目标关联未单独核验。全部D/S/HOLD，生产数据库映射未闭合，不升级为P/L。下一项按固定顺序进入领域05权限与安全。
 上版更新（V3.11 / 2026-12-14，第三步领域03 WATCH发布指针、公开读取与资格重验只读复核）：候选项目publication.works 18条、work_revisions 26条、published_pointers 6条；6条指针均指向存在且归属匹配的published最新修订，无孤立指针；另有2条published修订没有当前指针。当前Studio正式封套绑定0、Studio发布指针0，历史快照/撤回/编辑裁决不等于当前Studio发布闭环。published_pointers/work_revisions有public SELECT Policy，publication.works虽启用RLS但Policy=0，实际Vercel连接身份未证实。当前G5 WATCH资格投影2条、共享资格通过0。Legacy WATCH源码使用共享consumer资格校验；Studio WATCH分支仅以G5 PASS/current_valid和Revision条件筛选，不调用共享consumer资格函数，存在潜在资格隔离风险但当前无Studio指针，未观察到触发。相关WATCH发布代码与较早READY部署提交相同；未执行HTTP请求。证据D/S/C/HOLD，不升级为P/L。下一项按固定顺序进入领域04 Personal。
 上版更新（V3.10 / 2026-12-14，第三步领域02来源与Evidence只读复核）：候选Supabase项目57条Sources、134条SourceVersions、194条RawItems、28条ReadRuns、263条Source ReadUnits、53条Evidence ReadingUnits、178条MaterialEvidence。Sources/SourceVersions/RawItems父级关系未发现孤立引用；ReadRuns中27条关联production_run、1条completed记录无production_run且缺raw_item/G0/engine/version；28条均缺upstream_g0_decision_id。MaterialEvidence仅11/178具备source_version/raw_item/reading_unit三项关联，10条source_id与SourceVersion一致，1条冲突，167条缺三项结构化关联。候选项目数据库直接观测均为D/HOLD，不升级为P类生产真实运行证据。下一项按固定顺序进入领域03 WATCH。生产数据库映射HOLD，生产只读边界不变；不执行修复、迁移、任务触发、重试、恢复、撤销、部署或B3施工。
@@ -1546,3 +1547,17 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **证据限定：** 上述数据库数据的墨痕生产身份HOLD，未计入生产E2E；Vercel部署/环境变量与Supabase数据库映射未证实。历史运行记录、状态和函数定义均可在候选项目内复查。
 - **回写：** 台账V0.16 §26、矩阵V4.94 §4.47、PLAN V3.08 §18.10.22、CURRENT V3.08、AUTHORITY_INDEX §1.8、progress同步。本批只读查询及GitHub文档回写，不修改生产/候选数据库业务状态、环境变量、Schema、Migration、应用代码或部署。
 - **下一项：** 按既定顺序进入第十项修订级依赖审查：dependency_refs、Claim revision绑定、资格撤权及依赖传播。
+
+
+### 18.10.23｜第三步第十项修订级依赖与资格撤权传播只读审查（2026-12-14）
+
+- **权威输入：** main HEAD 2eb642f0096948a67b70dd10dad188a8e16c3fda；PLAN V3.12、矩阵V4.98、生产差异台账V0.20。承接已回写的领域01/09（台账§27、矩阵§4.48）、领域02（§28/§4.49）、领域03 WATCH（§29/§4.50）、领域04 Personal（§30/§4.51），不重做已充分证实的审查。
+- **通用依赖图：** Supabase候选项目world.dependency_edges共964条，from_claim_revision_id/to_claim_revision_id均为空；world.claim_revisions 97条均无claim_family_id、supersedes_revision_id、evidence_snapshot_id；90条relation_claim无upstream_refs，7条change仅引用evidence_id/change_id对象。claim_evidence_links 7条全部revision-bound。
+- **Asset/Work：** 138条asset_revisions仅1条dependency_refs非空，3个引用对象resolved但revision_verified=0，Guard只拒绝blocked引用，不强制Revision验证。studio.work_revisions 5条全部draft/UNASSESSED、formal_revision_id为空，仅对象级依赖；publication.work_revisions 26条content无显式dependency_refs/depends_on/dependencies。
+- **Gate依赖子链：** 115条dependency_snapshot父引用的audit/revision/digest全部匹配；97条父资格投影存在、18条缺失；3条子投影仍在而父投影缺失的记录被current_qualification_is_valid递归拒绝。该机制与world.dependency_edges不是同一依赖图。
+- **撤权传播：** 22条invalidation_events均BLOCKED，20条直接撤销事件无dependency_paths/affected_publication_revisions；2条路径/发布修订影响为P08 sample-trial样例。revoke_gate_qualification只删除目标资格投影并写直接consumer事件；Studio invalidation API当前fail-closed返回503。没有真实通用依赖图传播到正式发布修订的证据。
+- **有效期政策：** Owner迁移文件20261210120000/160000明确资格不按日历到期；DB共享函数及WATCH状态模块符合。但M5 Runner、D01 G0、D05 G4和gate-stage JS仍比较valid_until，造成跨消费者冲突。G5 §24.6已记录；Binding仍需可审计的active撤权入口。
+- **Migration：** schema_migrations 50条，最新20261209140000；相关迁移文件和数据库对象存在但缺对应登记；director_plan的artifact_revision_for映射与迁移文件不一致，执行来源EVIDENCE_CONFLICT。
+- **数据库身份：** 以上数据库记录均为Supabase项目直接观测，Vercel生产应用映射仍HOLD，不计入生产E2E。
+- **回写：** 台账V0.21 §31/§24.6、矩阵V4.99 §4.52、PLAN V3.13 §18.10.23、CURRENT V3.13、AUTHORITY_INDEX §1.9、progress同步。本批只读核查与GitHub文档回写，未执行Migration、未改Schema/Policy/GRANT、未修改Claim/Revision/依赖边/资格/撤权/发布对象。
+- **下一项：** 第十一项Runtime日志审查：请求、执行、异常、恢复、终态与审计关联。

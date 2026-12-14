@@ -4410,3 +4410,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据边界：** 所有数据库数据仅为Supabase项目直接观测，未证实与Vercel生产部署的DATABASE_URL映射，故生产身份HOLD；Vercel生产应用的运行日志/业务连接映射仍NOT_VERIFIED。任何状态修复或函数调用需Owner单独授权。
 - **回写：** 台账V0.16 §26、矩阵V4.94 §4.47、PLAN V3.08 §18.10.22、CURRENT V3.08、AUTHORITY_INDEX §1.8。本批只读审查与GitHub文档回写，未修改生产/候选数据库数据、Schema、Policy、GRANT、环境变量、Runtime、应用代码或部署。
 - **下一项：** 第十项修订级依赖审查：dependency_refs、Claim revision绑定、资格撤权及依赖传播。
+
+
+## 2026-12-14｜第三步第十项修订级依赖与资格撤权传播只读审查
+
+- **权威输入：** main HEAD 2eb642f0096948a67b70dd10dad188a8e16c3fda；PLAN V3.12、矩阵V4.98、生产差异台账V0.20。Supabase项目mohen-cloud（fwrhxddcpkibsnmddcfl）自身env=prod，但Vercel生产应用数据库映射仍HOLD。
+- **通用依赖：** world.dependency_edges 964条，from/to Claim Revision绑定均0；world.claim_revisions 97条，7条change有对象级upstream_refs，90条relation_claim无upstream_refs，均无family/supersedes/evidence_snapshot。claim_evidence_links 7条全部revision-bound。
+- **Asset/Work：** 138条asset_revisions仅1条dependency_refs非空，3个引用对象resolved但revision_verified=0，Guard不强制Revision验证。studio.work_revisions 5条全draft/UNASSESSED、formal_revision_id空，仅对象级依赖；publication.work_revisions 26条content无显式dependency_refs/depends_on/dependencies。
+- **Gate依赖：** 115条dependency_snapshot父audit/revision/digest全部匹配；97条父投影存在、18条缺失；3条子投影仍在但父投影缺失的记录被current_qualification_is_valid递归拒绝。
+- **撤权传播：** 22条invalidation_events均BLOCKED，20条直接撤销事件无dependency_paths/发布修订影响；2条带路径/发布修订者为P08 sample-trial样例。通用invalidations API fail-closed返回503。未发现真实通用依赖边到正式发布修订的传播证据。
+- **G5策略复核：** Owner迁移文件20261210120000/160000明确资格不按日历到期；DB函数与WATCH状态模块一致，但M5 Runner/D01/D05恢复JS仍比较valid_until，形成跨消费者冲突。G5 §24.6已记录；Binding生命周期仍无可审计的专属撤销入口。
+- **Migration：** schema_migrations 50条，最新20261209140000；相关迁移文件和数据库对象存在，但缺对应登记，director_plan artifact_revision映射与迁移文件不一致，执行来源EVIDENCE_CONFLICT。
+- **回写：** 台账V0.21 §31/§24.6、矩阵V4.99 §4.52、PLAN V3.13 §18.10.23、CURRENT V3.13、AUTHORITY_INDEX §1.9。本批只读审查和GitHub文档回写，未执行Migration、未改Schema/Policy/GRANT、未修改Claim/Revision/依赖边/资格/撤权/发布对象。
+- **下一项：** 第十一项Runtime日志审查：请求、执行、异常、恢复、终态与审计关联。

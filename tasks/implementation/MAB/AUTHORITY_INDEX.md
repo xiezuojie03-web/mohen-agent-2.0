@@ -642,3 +642,12 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **候选项目观察：** 68条RUNNING均超过30天且无finished_at，均未关联Task/Event/Gate/Grant；仅1条source.read_runs子记录已完成但UNASSESSED。Supabase项目自身env=prod，但Vercel生产DB映射仍HOLD。
 - **受控函数：** legacy reconciliation函数存在、仅postgres可执行且未调用；函数体未落实development-only过滤，任何状态收口需Owner单独授权。
 - **下一项：** 第十项修订级依赖审查。本索引仅导航，不替代PLAN、台账或矩阵正文。
+
+
+## 1.9｜2026-12-14第三步第十项修订级依赖与资格撤权传播审查
+
+- **唯一审计证据：** 生产差异台账V0.21 §31及§24.6；矩阵V4.99 §4.52；PLAN V3.13 §18.10.23。
+- **通用依赖：** 964条dependency_edges未绑定Claim Revision；Asset/Work依赖大多为对象级；Gate dependency_snapshot有115条精确父Revision/Digest绑定，并在父资格缺失时递归拒绝子资格。
+- **资格政策：** Owner已裁决不按日历到期；M5 Runner/D01/D05仍执行valid_until时间比较，跨消费者语义冲突。Reviewer Binding生命周期缺少可追溯签发/撤销入口。
+- **传播与迁移：** 无真实通用依赖图传播到正式发布修订的证据；相关迁移文件和DB对象存在但schema_migrations缺对应登记，director_plan artifact_revision映射不一致。
+- **下一项：** 第十一项Runtime日志审查。本索引仅导航，不替代PLAN、台账或矩阵正文。
