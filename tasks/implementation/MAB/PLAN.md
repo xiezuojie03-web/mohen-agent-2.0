@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V2.99
+版本：V3.00
+本版更新（V3.00 / 2026-12-14，第三步WATCH生产真实运行证据复测第二批新增回写）：生产差异台账更新V0.8 §19，矩阵更新V4.86 §4.40。重新确认public.watch_sessions生产表仅work_id/playhead/updated_at三列、2条进度记录；RLS已启用但Policy为0，Owner/Revision隔离Migration未应用；生产部署API要求owner_user_id/revision_id及复合冲突目标，存在确定性Schema/API不匹配。实际运行DB角色、登录态API响应、持久化读回与恢复仍NOT_VERIFIED；未发送POST或修改生产环境。第四步B3反向审查KNO-001—026已由并行窗口正式收口，本版仅交叉引用，不覆盖其成果。
 本版更新（V2.99 / 2026-12-14，第四步B3施工依据反向审查正式收口）：矩阵升至V4.85，§4.35—§4.36及§4.38完成KNO-001—009反向审查，§4.39完成KNO-001—026全量分类与第三步生产证据交叉核对；KNO-001—026共26/26完成，最终分类为设计依据缺项19、设计冲突1、工程缺陷但非设计缺失1、依据完整5。正式收口报告已形成。B3 V1.29正文未修改；第五步定点补图尚未启动。第三步生产审查按V0.7继续并行，不将其未完成项推定为当前事实。
 本版更新（V2.98 / 2026-12-14，第三步生产真实运行证据复测第一批新增回写）：承接V0.6历史基线，重新核验原件Storage、RawItem、ReadUnit与Evidence链；生产差异台账更新V0.7 §18，矩阵更新V4.83 §4.37。当前97条private_originals中91条STORED_VERIFIED仅8条匹配当前Bucket对象、83条未匹配；89/97条与RawItem元数据联合匹配；178条material_evidence中11条具备三项结构化关联，其中1条source_id与SourceVersion不一致。对象字节/逐条SHA-256及D00—D02生产E2E仍NOT_VERIFIED。未修改生产环境或B3正文；第四步KNO-001—006既有审查结论保持不变。
 本版更新（V2.97 / 2026-12-14，第四步KNO-004—KNO-006第二批B3反向审查回写）：矩阵升至V4.82，新增§4.36；KNO-004—006均判定为依据缺项，需要定点补充。第四步累计完成23/26项，分类为设计缺项16、设计冲突1、工程缺陷但非设计缺失1、依据完整5；剩余KNO-007—009。308项独立复核计数保持308/308；B3正文仍未修改，未进入第五步补图。
@@ -1401,3 +1402,17 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **B3状态：** 唯一B3仍为内容V1.29（正文设计基线V1.24），Blob `0aed61cfa814ca6f42a3a250e364d45ff55564ee`；本步未修改B3正文。19项缺项与1项冲突尚未补图，第四步完成不等于B3全册通过或可直接施工。
 - **第五步准入范围：** 可进入第五步定点补充审查的范围为KNO-001—009、KNO-011—019、KNO-021及KNO-025。KNO-008/009的参与类型、同意用途、审核责任、隐私/公开范围与D00准入语义须先列Owner/架构待裁决问题并保持相应子项HOLD；KNO-025按既有Owner明确方向修订有效期规则。KNO-020作为工程缺陷独立处理，不以补图替代；KNO-010、KNO-022—024、KNO-026不重复补设计。
 - **阶段边界：** 第五步仅获既有任务链准入，不在本次自动执行。当前仍只允许审计文档回写；未修改B3、应用代码、数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/部署；未向本地执行方派发施工任务。Owner审阅第五步补图范围后，方可另行批准具体施工。
+
+
+### 18.10.14｜第三步生产真实运行证据复测第二批：WATCH会话与播放进度（2026-12-14）
+
+- **权威输入：** main PLAN V2.99、矩阵V4.85（第四步B3 KNO-001—026反向审查已收口）、生产差异台账V0.7 §18、WATCH能力矩阵WAT-001—012及XWK-008—009相关原始行；当前main和生产部署提交中的WATCH API、data-access查询路径与两份WATCH Migration。
+- **审查范围：** 生产`public.watch_sessions`真实Schema/数据、RLS/Policy/GRANT/角色属性、Migration生产账本、Vercel生产别名/部署源提交/Runtime日志、WATCH GET/POST代码调用链。全部只读；未发送生产POST、未修改进度数据、未执行Migration/DDL/RLS/Policy/GRANT/Runtime配置或部署。
+- **生产Schema：** `public.watch_sessions`仅work_id uuid、playhead numeric、updated_at timestamptz三列；2条记录均有playhead。仅有work_id主键；没有watch_session_id、owner_user_id、revision_id及Owner/Work/Revision复合唯一索引。
+- **Migration：** `202610280950_watch_sessions.sql`创建旧三字段表；`202611020900_kad1_watch_revision_isolation.sql`文件头明确DESIGN TARGET, NOT APPLIED，设计目标才包含Owner/Revision隔离、复合索引、mohen_app_runtime授权和Owner Policy。生产Migration账本未登记上述两个版本；实际表结构与第一份旧Migration一致，但生产创建来源不能由Migration账本证实。
+- **权限：** RLS启用但Policy为0；anon/authenticated有表级SELECT授权但受RLS默认拒绝；mohen_app_runtime无直接SELECT/INSERT/UPDATE权限；service_role有SELECT/INSERT且BYPASSRLS，但实际Vercel连接角色未核实。WATCH路由调用queryRows，未调用createAppTransaction或显式SET LOCAL ROLE；PostgREST exposed schemas配置未验证。
+- **API/部署：** 生产别名`mohen-agent-2-0.vercel.app`指向`dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`，源提交`7c301d1496083bfec0f6b0be48b0950047ce1bb1`；WATCH API路由Blob与当前main一致。API要求owner_user_id/work_id/revision_id/playhead及复合冲突目标，当前生产表不具备对应字段和索引；当请求通过身份/公开修订前置检查并进入SQL时，Schema无法满足API合同。未发送GET/POST，未把结构推断伪装成HTTP实测响应。
+- **日志边界：** Vercel近24小时Runtime Errors无记录、近30分钟Runtime Logs无记录；Supabase近24小时owner_user_id缺列日志来自mgmt-api管理审查只读查询，不是WATCH业务API失败。没有真实登录身份、API响应、进度读回、跨设备恢复或撤权阻断回执。
+- **回写：** 生产差异台账V0.8 §19记录全部Schema、Migration、权限、API、日志证据；矩阵V4.86 §4.40关联WAT-001、WAT-005、WAT-006、WAT-010及XWK-009。原矩阵FE/BE/DATA/E2E静态审计字段保留，只校准“202611020900已应用”的生产证据断言；不改变308项独立复核计数。
+- **结论：** WATCH生产Schema/API字段与唯一键存在确定性不匹配；Owner/Revision隔离Migration未应用；RLS开启但无Policy，mohen_app_runtime无直接权限，实际运行角色未知。两条playhead记录不能证明Owner/Revision隔离、API写入或恢复闭环。WATCH API实际请求/响应与播放进度E2E继续NOT_VERIFIED，所有生产修复保持HOLD。
+- **下一步：** 按既定顺序进入Personal迁移账本、生产Schema、备份覆盖与可重复还原证据核查；随后权限安全、G5、Studio发布、D01—D05恢复、长期RUNNING和Runtime日志。第四步B3已完成26/26反向审查，但第五步补图/整改准入仍须按PLAN与Owner授权执行。
