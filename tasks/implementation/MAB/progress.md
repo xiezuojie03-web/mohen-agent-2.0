@@ -4211,3 +4211,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN：** V2.93，Blob SHA `8dc55256813420ee8815e07994d50919bbee6a72`；提交 `7f0a01c042663f98bdeccd7aa1925894c43caeaa`。
 - **统计与下一批：** 按唯一能力ID累计292/308，剩余16项；STD-001—STD-010已完成。下一批优先STD-R15—STD-R16，然后EXP-022—024/026—031与GL-001—004/018。
 - **边界：** 只读核对代码/迁移/测试定义；未创建Project/ResearchTask、未调用Mohen Ask、未暂停/续跑/停止生产任务、未执行生产Runner或跨面交接；未修改生产数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署或本地工程。
+
+
+## 2026-12-14｜第二步审计口径同步校准（PLAN V2.94 / 矩阵V4.79）
+
+- 以main最新矩阵V4.79（Blob `22b55290c6099fece09ee05e336d75a317e3cf80`）为准：初轮308/308；独立复核294/308；剩余14项。
+- STD-R15、STD-R16已在矩阵§4.33完成独立复核；剩余范围为EXP-022—024、EXP-026—031及GL-001—004、GL-018。
+- 唯一计划由V2.93同步为V2.94；根CURRENT同步至294/308。相关提交：PLAN `71119b8db06c58b0deaa31ca5c94b17f28e98bfb`；CURRENT `5bc62d1e2fd4e1c6de81164308dc3439fbc59352`。
+- 本记录只确认计划/状态口径同步，不代表剩余14项已复核，也不代表第二步已准出。后续仍按能力ID逐批核对源码、数据与运行证据，矩阵落盘并回读后方计数。
+- 当前边界：只读工程审计与审计文档回写；不修改应用代码、生产数据、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量/部署，不执行B3补图或整改施工。
