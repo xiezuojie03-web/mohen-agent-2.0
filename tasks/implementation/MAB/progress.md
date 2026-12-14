@@ -4325,3 +4325,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态同步：** PLAN升为V3.00并新增§18.10.14，提交`abda3bdb2ccf7abaa5b0511f27dc36b2dca38a31`，Blob `a00f98f30101319c48490777d665e40185e69f31`；根CURRENT更新V3.00，提交`d50d31d883450b3f8b4d32c22172e9b518abf6d3`，Blob `dc6fe98f1e82a826e4874175fc1fb96c292b7908`；AUTHORITY_INDEX同步V3.00/V4.86/V0.8，提交`3de97eaa4501fdc2a68f94ba83f21b7a3c43b1bb`，Blob `4bf8992e5931ae043a95dd4d69bcf4bbec20713e`。
 - **下一步：** 继续Personal迁移账本、生产Schema、备份覆盖与可重复还原证据核查；再按优先级核查权限安全、G5、Studio发布、D01—D05恢复、长期RUNNING和Runtime日志。所有写入验证仍HOLD，需另行Owner授权。
 - **阶段边界：** 第三步生产证据审查继续进行；本批不构成生产验收通过、STC-06通过或生产修复完成。第四步B3反向审查26/26收口，不等于第五步补图/整改准入完成；未修改B3正文，未向本地施工方派发任务。
+
+
+## 2026-12-14｜第三步生产真实运行证据复测第三批：Personal身份、对象、授权与备份还原
+
+- **任务范围：** 承接第三步只读授权，复核生产Identity/Personal Schema、真实对象数据、Migration账本、RLS/Policy/GRANT/SECURITY DEFINER、部署API调用路径、Runtime日志、历史备份与当前还原证据。未执行生产写入、Migration、DDL、权限变更、备份生成或恢复。
+- **权威输入：** main PLAN V3.00、矩阵V4.86、生产差异台账V0.8；Supabase项目`mohen-cloud`（ref `fwrhxddcpkibsnmddcfl`）；Vercel生产部署`dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`，源提交`7c301d1496083bfec0f6b0be48b0950047ce1bb1`。
+- **核查时间与方法：** 2026-12-14约01:22—02:25 UTC；生产PostgreSQL只读SQL、information_schema/pg_catalog/ACL/Policy/函数定义/Migration账本；当前main与生产部署提交源码Blob核对；Vercel Runtime Logs近30分钟；历史备份/还原脚本与JSON回执读取。
+- **生产Schema与迁移：** 当前受管表135张、Migration账本50条、最新`20261209140000`；Identity 7表、Personal 12表。main三项Personal Migration（`20261208120000`、`20261208121000`、`20261208122000`）未登记生产Migration账本，且文件头标注仅适用于本地隔离环境`mohen_dev`、生产应用需另行授权。生产Identity/Personal表与数据实际存在，因此结论为“生产对象存在、Migration来源/授权/执行顺序不可追溯”，不得写成生产Schema不存在，也不得推断三份Migration必然从未执行。
+- **生产数据：** Principal 3条均ACTIVE、Principal Account映射3条均VERIFIED；Personal Saves 3、Collections 8、CollectionItems 1、ActionNotes 7、Tags 8、TagAssignments 1、WriteReceipts 12；Grant/GrantEvents/PurposeRegistry/GranteeRegistry均0，typed_ref_registry仅work_revision 1条。Grant注册表为空符合默认DENY，但Grant生命周期和消费者重验无生产样本。
+- **RLS/权限/函数：** Identity 7表、Personal 12表均启用RLS且每表1条Policy；个人对象按current_app_principal_id隔离；关键SECURITY DEFINER函数由postgres拥有并向mohen_app_runtime授予EXECUTE。Personal Repository通过createAppTransaction执行BEGIN、SET LOCAL ROLE mohen_app_runtime、可信session token注入、当前账户解析及业务SQL；部署源码与main Blob一致。结构链有证据，真实登录态请求、跨Owner拒绝、写后回读、撤权/Grant消费仍NOT_VERIFIED。
+- **API与日志：** principal/saves/collections/grants API、Personal objects Repository及app-transaction在生产部署提交与main Blob一致；Vercel生产近30分钟`/api/personal`无Runtime Logs、无Runtime Error/Fatal日志。无日志不代表成功；Supabase近24小时唯一Identity相关错误来自管理审查端对不存在表执行的只读盘点，不是Personal业务API失败。
+- **备份与还原：** 2026-12-09历史整体Schema还原演练PASS：125表、48条Migration，脚本Schema清单含identity/personal；当前已135表、50条Migration，历史演练不能证明当前状态可还原。历史Managed Backup回执记载PITR关闭、restore_points=0；历史本机快照84/86条STORED_VERIFIED原件匹配、2条缺失，异盘备份未执行。当前main本机备份脚本包含identity/personal Schema，但没有2026-12-14新快照manifest/当前还原演练回执；当前托管备份/PITR状态未重新取得。mab_backup五张表是M1预检快照，不是Personal持续备份。
+- **台账回写：** 生产差异台账V0.9新增§20，提交`e727504fd152af9d3b640384a84445f48b3ca78c`，Blob `db3e07f4f87cbd90d08885cc41c5b00b7fcd52e9`，已回读确认。
+- **矩阵回写：** 矩阵V4.87新增§4.41，关联PER-001—003、PER-017—021、PER-024、XWK-018；原FE/BE/DATA/E2E字段和308项计数不变。提交`4236d8de1b47393c94897dde1330bb75474e9e69`，Blob `0bf4eb9aa0b139488f4238c9b5a7cd7dabae5508`，已回读确认。
+- **状态同步：** PLAN V3.01新增§18.10.15，提交`7fdabdee19837f7877ff2fbe1f592cca84ef82f1`，Blob `bace2b8a11adc2970eb4847c15347c3bf7fd101f`；根CURRENT V3.01同步，提交`d090214b92dcdfa7f82878e535e701cfa010eea9`，Blob `619becb37e6b9dc7dd13a8ee23a0f3a2988babe4`；AUTHORITY_INDEX同步，提交`26b2474146d9129c229cb19b2e3933d5320062d5`，Blob `6c1e8983c9ae633a65361ee8cb31e651e571b84a`。
+- **下一步：** 继续权限安全专项，核查RLS/Policy/GRANT/PostgREST/SECURITY DEFINER实际调用链与各业务消费者；随后G5资格、Studio正式发布、D01—D05恢复、长期RUNNING与Runtime日志。所有生产写入、备份生成、恢复演练均须另行Owner授权。
+- **阶段边界：** 第三步仍在进行，不构成生产验收通过或STC-06通过；未修改第四步B3正文/结论，未启动第五步定点补图或生产整改。
