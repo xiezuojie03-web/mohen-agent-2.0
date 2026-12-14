@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.02
+版本：V3.03
+本版更新（V3.03 / 2026-12-14，第三步G5资格专项第五批新增回写）：生产差异台账升至V0.11 §22，矩阵升至V4.89 §4.43。生产共享资格函数按内容/依赖/当前投影校验，不按单纯valid_until日历到期；当前仅2个Producer对象通过，WATCH/Agent/Visual Stage/Evidence on Demand均无当前共享资格通过对象。G5历史撤销14条且共享函数拒绝，但current_valid仍可能为true；Studio WATCH分支直接依赖current_valid、不调用共享校验，且无consumer隔离，当前Studio发布指针为0，标记HOLD。非Watch消费者rights_valid_until复核不统一，G5 Migration执行来源未由生产账本证实。
 本版更新（V3.02 / 2026-12-14，第三步全域权限安全生产复测第四批新增回写）：生产差异台账升至V0.10 §21，矩阵升至V4.88 §4.42。Supabase Security Issues确认9张表Policy存在但RLS关闭；public默认ACL对anon/authenticated授予宽泛权限，但13张表的匿名/普通用户只读模拟均为0行。发现publication/studio部分直接queryRows路径未经过createAppTransaction，mohen_app_runtime缺少目标Schema/Table权限；若路径实际成功需高权限连接，实际Vercel连接角色尚未取得运行证据。PostgREST exposed schemas、数据库连接身份、函数实际调用及跨Owner拒绝仍NOT_VERIFIED/HOLD。所有生产权限修改继续禁止。
 本版更新（V3.01 / 2026-12-14，第三步Personal生产真实运行证据复测第三批新增回写）：生产差异台账升至V0.9 §20，矩阵升至V4.87 §4.41。当前生产Identity 7表、Personal 12表存在；3个Principal均ACTIVE、3条Account映射均VERIFIED；个人对象数据与RLS/Policy/SECURITY DEFINER结构有证据，真实登录态API闭环仍NOT_VERIFIED。三项Personal Migration不在生产账本，文件标注仅适用于mohen_dev，生产对象来源不可追溯。历史12月9日还原演练PASS但当前生产已135表/50条Migration，当前备份覆盖与还原未验证。所有生产写入/备份/恢复保持HOLD。
 本版更新（V3.00 / 2026-12-14，第三步WATCH生产真实运行证据复测第二批新增回写）：生产差异台账更新V0.8 §19，矩阵更新V4.86 §4.40。重新确认public.watch_sessions生产表仅work_id/playhead/updated_at三列、2条进度记录；RLS已启用但Policy为0，Owner/Revision隔离Migration未应用；生产部署API要求owner_user_id/revision_id及复合冲突目标，存在确定性Schema/API不匹配。实际运行DB角色、登录态API响应、持久化读回与恢复仍NOT_VERIFIED；未发送POST或修改生产环境。第四步B3反向审查KNO-001—026已由并行窗口正式收口，本版仅交叉引用，不覆盖其成果。
@@ -1458,3 +1459,19 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **结论：** 生产存在RLS关闭、public默认ACL宽泛和数据库调用身份边界不一致等确定性结构风险；未证实匿名数据泄露，也未证实Vercel实际使用BYPASSRLS连接。实际连接角色、PostgREST exposed schemas、SECURITY DEFINER真实调用和跨Owner拒绝均NOT_VERIFIED/HOLD。
 - **下一步：** 进入第六项G5资格专项，核查有效期、撤销、共享资格校验函数及各业务消费者资格使用；权限安全HOLD继续保留。任何生产GRANT/RLS/Policy/函数/Schema修复或真实身份写入测试均须另行Owner授权。
 - **阶段边界：** 第三步继续进行；本批不构成生产验收或STC-06通过，不修改第四步B3正文/结论，不启动第五步定点补图或生产整改。
+
+
+### 18.10.17｜第三步生产真实运行证据复测第五批：G5资格有效性、撤销与业务消费者（2026-12-14）
+
+- **权威输入：** main PLAN V3.02、矩阵V4.88、生产差异台账V0.10；Supabase生产项目mohen-cloud（ref fwrhxddcpkibsnmddcfl）；Vercel生产部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1。
+- **审查范围：** G5 gate_audits、qualification_current、gate_policy_versions、gate_reviewer_bindings、gate_service_credentials、invalidation_events；current_qualification_is_valid/qualification_allows/sign_gate_candidate/revoke_gate_qualification/authenticate_gate_service函数；WATCH/Agent/Visual Stage/Evidence on Demand/Producer消费者源码与路由。全部只读，未签发/撤销资格或修改绑定、凭据、发布指针。
+- **共享资格规则：** current_qualification_is_valid检查独立Gate PASS、当前资格投影、Artifact Revision、审核人账户/绑定active、策略enabled及依赖闭包；不按gate_audits.valid_until日历到期自动失效。qualification_allows再按consumer/purpose/scope精确匹配。sign_gate_candidate签发时检查Reviewer Binding有效时间窗和max_validity=365 days；长期资格需long_term_basis及变化后复核条件。Reviewer Binding消费时只要求active，时间窗主要在签发/撤销时检查。
+- **生产资格分布：** 独立G5 PASS：producer33、watch20、agent0、visual_stage0、evidence_on_demand0；资格投影：producer22、watch2、其余0；共享函数通过：producer2、watch0、其余0。Agent另有297条、Visual Stage另有257条legacy_untrusted PASS，不可作为独立G5资格。当前WATCH两条投影均因Artifact Revision变化而不通过，其中一条rights_valid_until已过期。Producer有1条valid_until已过期但共享函数仍通过，证明当前为内容/依赖绑定有效性。
+- **撤销：** 生产存在14条G5 BLOCKED撤销事件（WATCH12、Producer2，unknown_dependency=false）。对应历史审计仍可能current_valid=true，但qualification_current投影已删除、共享函数返回false。消费者不得只检查current_valid。
+- **Consumer差异：** Legacy WATCH使用work-qualification-reader/qualification_allows并检查rights_valid_until；Studio WATCH的listWatchEligible分支使用STUDIO_REVISION_WATCHABLE_SQL直接加入，不调用共享资格函数，未按consumer/decision_origin/资格投影/撤销/rights_valid_until完整校验。当前Studio published pointer为0，未观察到实际触发，但该分支已部署，发布前HOLD。Agent使用current_qualification_is_valid；Visual Stage使用qualification_allows；Evidence on Demand使用read-model-repository/qualification_allows；后三者均无当前独立G5资格，且rights_valid_until复核不统一。
+- **Producer/撤销操作入口：** gate_service_credentials共14条（7 live、6 revoked、1 expired-not-revoked），authenticate_gate_service按有效期/撤销状态拒绝。独立Signer Repository/CLI存在；/api/internal/gate-review仅Preview可用，Production返回404；/api/governance/gates/revoke包装在Production返回503。历史撤销事件证明过去发生过撤销，但当前生产HTTP操作入口未证实可用。
+- **Migration来源：** main存在20261210120000_gate_qualification_content_bound_validity.sql及20261210160000_gate_long_term_qualification.sql，但生产Migration账本未登记；生产函数/策略体现内容绑定规则，但正式执行来源NOT_VERIFIED。生产尚无long_term_basis非空G5记录。
+- **回写：** 生产差异台账V0.11新增§22，提交7e1d26820f35a799f63dd8090b616d46474ad7e5，Blob 31cf954296f2a8d226118dacd4569417a7105805，已回读确认；矩阵V4.89新增§4.43，提交b20f6622a9287691868487801d2e3b7ac63c1584，Blob d1a9ae0c14378af1d75b1ea0fa8d69a1ca63215f，已回读确认。
+- **结论：** 只有2个Producer对象通过共享资格函数；WATCH/Agent/Visual Stage/Evidence on Demand均无当前共享资格通过对象。G5撤销链数据存在，current_valid不能替代共享函数。Studio WATCH分支存在潜在资格/撤销/consumer绕过；当前Studio指针为0，尚未触发。非Watch消费者rights_valid_until复核不统一；G5 Migration来源与生产HTTP签发/撤销入口未验证。
+- **下一步：** 按优先级进入第七项Studio发布链，核查WorkRevision、formal_revision_id、published pointer与正式发布闭环；Studio WATCH弱资格分支保留HOLD，不自行修改生产代码或数据。
+- **阶段边界：** 第三步继续进行；本批不构成生产验收或STC-06通过，不修改第四步B3正文/结论，不启动第五步生产整改。
