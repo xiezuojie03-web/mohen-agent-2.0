@@ -4390,3 +4390,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **回写范围：** 台账V0.12 §23、矩阵V4.90 §4.44、PLAN V3.04 §18.10.18、CURRENT V3.04状态镜像、AUTHORITY_INDEX §1.4。本批仅审计文档回写，未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量或部署。
 - **下一步：** 第八项D01—D05恢复链只读审查；Studio发布链问题保留HOLD，等待后续整改准入，不自行修复。
 - **阶段边界：** 不构成生产验收或STC-06通过，不改变308项初轮/独立复核计数，不修改第四步B3正文/结论，不启动第五步补图或生产整改。
+
+
+## 2026-12-14｜第三步第八项D01—D05数据库证据身份独立复核更正
+
+- **最新main输入：** 8d34fab6a1cafd1022fced85ea7193bb3cf24624（D01—D05审查回写）；本次独立复核确认该提交仅修改CURRENT、AUTHORITY_INDEX、PLAN、308项矩阵及生产差异台账，没有修改第四步B3施工图或B3审查成果。
+- **数据库项目核验：** Supabase mohen-cloud（fwrhxddcpkibsnmddcfl）ACTIVE_HEALTHY，项目日志env=prod；但Vercel主应用与D00 Authority生产DATABASE_URL实际host/project ref未取得，secret值未读取。最近24小时postgres_logs没有mohen_producer、mohen_app_runtime、mohen_private_worker、mohen_d00_authority_login、mohen_d01_authority_login、mohen_d01_attestor_login、mohen_d00_gate_reader_login连接记录；pg_stat_activity抽样也无mohen_*活动连接。此缺失不证明历史无连接，但不足以确认映射。
+- **更正结论：** 13条Grant、4条Run、Owner/Task/Event、Journal/RLS/Policy及Migration账本事实仅属于该Supabase项目直接观测；其“墨痕生产真实运行证据”身份HOLD。Vercel生产部署源码、环境变量名称/target仍可独立确认。原D01—D05审查结果保留，不重复执行；生产映射缺口已记录于台账V0.15 §25.6、矩阵V4.93 §4.46补充、PLAN V3.07 §18.10.21。
+- **B3并发保护：** 提交8d34fab6仅改动CURRENT、AUTHORITY_INDEX、PLAN、矩阵和生产差异台账；未改B3施工图、B3报告或KNO审查条目，第四步成果保持原样。
+- **下一项：** 继续第九项production_runs长期RUNNING只读审查；对mohen-cloud中的运行记录先标候选项目观测，未证明Vercel数据库映射前不得记为生产证据。

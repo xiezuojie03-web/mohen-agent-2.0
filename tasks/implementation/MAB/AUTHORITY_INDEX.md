@@ -626,3 +626,11 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **当前恢复能力：** 主应用production缺少Cloud执行开关、D01 Issue URL及共享Credential；D02—D05虽有Issue URL但缺Credential；Local恢复分支未传from_stage和trusted resume input。当前恢复能力HOLD。
 - **安全边界：** 五张Resume Journal表RLS/Policy及列级权限存在；任何Grant重签、环境变量修复、恢复重试或生产写入验证均须Owner另行授权。
 - **下一项：** 第九项production_runs长期RUNNING只读审查。本索引仅导航，不替代PLAN、台账或矩阵正文。
+
+
+## 1.7｜2026-12-14第三步D01—D05数据库证据身份复核更正
+
+- **更正依据：** 生产差异台账V0.15 §25.6；PLAN V3.07 §18.10.21；矩阵V4.93 §4.46补充。
+- **项目身份：** Supabase mohen-cloud（fwrhxddcpkibsnmddcfl）本身ACTIVE_HEALTHY且日志标记env=prod；但Vercel主应用/D00 Authority生产DATABASE_URL实际host/project ref未取得，pg_stat_activity和最近24小时postgres_logs未提供业务登录角色映射证据。
+- **结论：** D01—D05数据库授权、运行、任务、事件和Journal数据仅作为该Supabase项目直接观测；其墨痕生产业务数据身份HOLD。Vercel生产部署源码与环境变量名称/target属于独立已确认部署证据，当前恢复配置缺项及Local恢复分支问题继续HOLD。
+- **下一项：** 第九项production_runs长期RUNNING只读审查；未确认数据库映射前不将候选项目记录计为生产证据。

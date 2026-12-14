@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.06
+版本：V3.07
+本版更新（V3.07 / 2026-12-14，D01—D05数据库证据身份复核更正）：台账升至V0.15 §25.6。mohen-cloud本身日志标记env=prod，但未取得Vercel生产DATABASE_URL实际host/project ref，不能证明与主应用/D00 Authority部署对应；§25.1—§25.3数据库记录作为候选项目观测，生产真实运行证据身份HOLD。Vercel生产部署及环境变量名称/target独立确认；下一项继续第九项production_runs长期RUNNING审查。
 本版更新（V3.06 / 2026-12-14，D01—D05恢复链只读审查收口）：生产差异台账V0.14 §25、矩阵V4.92 §4.46。13条恢复授权全部已消费且当前过期；历史4条关联运行中1条完整PASS、3条HOLD，另有1条孤立D01授权。当前生产Cloud恢复开关与D01—D05 Issue Provider配置缺失，Local恢复分支未传from_stage/可信输入，当前恢复能力HOLD。下一项进入第九项production_runs长期RUNNING审查。
 本版更新（V3.05 / 2026-12-14，G5资格与Reviewer Binding关系生产复核收口）：生产差异台账升至V0.13 §24，矩阵升至V4.91 §4.45。按gate_code=G5过滤后，当前24条资格/23个对象，22条日历过期，2条通过共享函数，其中1条过期仍通过；WATCH 0条通过。Binding到期不自动撤销资格，Binding自身签发/撤销机制未证实。下一项按序进入D01—D05恢复链只读审查。
 本版更新（V3.04 / 2026-12-14，第三步Studio正式发布链生产复测第七批新增回写）：生产差异台账升至V0.12 §23，矩阵升至V4.90 §4.44。当前Studio正式封套绑定为0、Studio published pointer为0；历史投稿/裁决/发布快照存在但不能证明当前闭环。8条director_source正文均无project_id，2个项目绑定作品无director_source；正式发布DB函数直接检查Producer/生产用途G5而未按consumer/purpose调用共享资格函数，形成潜在跨用途风险；当前G5已过期、尚无Studio指针，未观察到实际触发。下一项按序进入D01—D05恢复链只读审查。
@@ -1518,3 +1519,13 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **当前配置阻塞：** 主应用production缺少MOHEN_CLOUD_EXECUTION_ENABLED、D01 ISSUE URL及共享Credential；D02—D05 Issue URL虽存在，但缺共享及专用Credential。Cloud Provider无法构造；Local路径未传from_stage与trusted resume input。当前恢复能力HOLD。
 - **回写：** 生产差异台账V0.14 §25；矩阵V4.92 §4.46；PLAN V3.06 §18.10.20；CURRENT V3.06；AUTHORITY_INDEX §1.6。仅审计文档回写，未改变生产数据、Grant、环境变量、Runtime、Schema、应用代码或部署。
 - **下一项：** 按既定顺序进入第九项production_runs长期RUNNING，识别孤儿运行、历史记录、缺失终态回写及真实运行状态。
+
+
+### 18.10.21｜第三步D01—D05数据库证据身份复核更正（2026-12-14）
+
+- **更正范围：** 本节更正§18.10.20及台账§25对Supabase项目数据“生产实测”的身份表述，不撤销原始SQL结果、源码检查、Vercel部署核对或13条授权/4条运行记录的项目内事实。
+- **Supabase项目：** mohen-cloud（fwrhxddcpkibsnmddcfl）ACTIVE_HEALTHY，项目日志env=prod；可确认该项目本身是prod环境。
+- **映射缺口：** Vercel主应用及D00 Authority的生产DATABASE_URL变量名存在，但本轮未读取secret值，也未取得安全host/project ref指纹；pg_stat_activity及最近24小时postgres_logs未提供业务登录角色连接证据。因此不能确认这些生产部署实际连接到该Supabase项目。
+- **结论：** §25.1—§25.3的Grant、Run、Task、Event、Journal、RLS/Policy及Migration数据只作为Supabase项目直接观测；其“墨痕生产真实运行证据”身份为HOLD，不计入已确认生产E2E。Vercel生产部署源码、环境变量名称/target及调用链证据仍有效，可独立确认当前Cloud恢复开关、D01 Issue URL及必要Credential缺项，当前恢复能力继续HOLD。
+- **授权边界：** 不读取或输出secret，不修改环境变量、部署、生产数据、Grant、Schema、Policy或权限。任何为确认连接映射而进行的写入或配置变更均须Owner另行授权。
+- **下一项：** 不新增阶段或任务节点，继续第九项production_runs长期RUNNING只读审查；候选Supabase项目数据与Vercel生产应用映射分栏记录，未确认前不得将候选项目行计为生产证据。
