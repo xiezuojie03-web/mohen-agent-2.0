@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.26
-本版更新（V3.26 / 2026-12-14，第五步第六批KNO-004/005设计补充）：在唯一B3新增§19.19 D03世界建构工作台、§19.20 D04人文发现工作台及§19.21跨阶段资格/恢复/消费边界，B3升级V1.38；明确W01—W10/A01—A12专业方法、N01—N06技术作业、G3七用途/G4五用途及M5六阶段Gate唯一物理映射。当前W07/A06仅有局部持久化绑定，N01—N06未实现，G3仅world.explain_bounded有Reviewer binding；不将Adapter PASS视为G3/G4 PASS。完成第二轮合同/代码/迁移证据交叉核对，正式独立Reviewer签署仍PENDING；生产HOLD不变。下一批按既定顺序KNO-007、KNO-021。
+版本：V3.27
+本版更新（V3.27 / 2026-12-14，第五步第六批KNO-004/005设计补充及生产证据数量复核）：唯一B3更新至V1.39；在§18.10.35修正第三步生产观测数量：world.claim_revisions 97条（均缺epistemic_status，8条asserted_time_json非空），world.relation_claims 89条（time_scope/space_scope为空对象），world.events 0条、world.changes 55条、world.visual_objects 14条且均today_photo、world.historical_space_claims 0条。前述只校正审查数据，不改变设计结论或解除HOLD。第六批KNO-004/005已回写§19.19—§19.21；正式独立Reviewer签署仍PENDING。下一批按既定顺序KNO-007、KNO-021。
 本版更新（V3.20 / 2026-12-14，第五步启动前完整准备审查）：新增正式准备审查报告V1.0；按Owner本次明确的KNO-008/009产品输入收口参与/贡献语义，不再将其列为待裁决；20项设计缺项逐项建立施工输入映射，第三步11项HOLD分类为A0/B9/C2并保留原HOLD；明确第五步任务依赖、唯一B3回写位置、独立复核与工程/真实运行验收标准。最终判定READY，仅表示第五步具备启动条件；第五步正式设计施工仍须Owner另行授权，不修改B3正文、不执行工程整改或生产变更。
 本版更新（V3.19 / 2026-12-14，第二至第四步交叉核对及第五步启动条件判定）：新增正式交叉核对报告V1.0。第二、第三、第四步的原始审计结论均保留；KNO-001—026复核后，KNO-025原“依据冲突”判定因违背Owner 2026-12-10“不按日历到期、按内容/依赖等变化失效”裁决而修正为“双消费者用途/资格施工映射缺项”，最终分类调整为20项设计依据缺项、0项设计冲突、1项工程缺陷、5项依据完整。第五步结论为部分达到启动条件；仅登记候选设计补充范围，KNO-008/009相关语义继续HOLD；本版不启动第五步、不修改B3正文、不执行任何工程或生产整改。
 本版更新（V3.18 / 2026-12-14，完成第三步领域11 Runtime日志审查与11领域最终清点）：生产差异台账V0.26 §35—§36、矩阵V5.04 §4.56—§4.57。确认主应用当前生产部署dpl_5LY近24小时无Runtime Error，7天11组错误均归属旧生产部署或Preview；Supavisor日志确认D00 Authority/Gate Reader连接映射到mohen-cloud；D01—D05实际数据库身份与完整请求到终态关联仍HOLD。第三步状态AUDIT_COMPLETE_WITH_HOLDS，不构成生产验收或STC-06通过。
@@ -1560,7 +1560,7 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 ### 18.10.23｜第三步第十项修订级依赖与资格撤权传播只读审查（2026-12-14）
 
 - **权威输入：** main HEAD 2eb642f0096948a67b70dd10dad188a8e16c3fda；PLAN V3.12、矩阵V4.98、生产差异台账V0.20。承接已回写的领域01/09（台账§27、矩阵§4.48）、领域02（§28/§4.49）、领域03 WATCH（§29/§4.50）、领域04 Personal（§30/§4.51），不重做已充分证实的审查。
-- **通用依赖图：** Supabase候选项目world.dependency_edges共964条，from_claim_revision_id/to_claim_revision_id均为空；world.claim_revisions 97条均无claim_family_id、supersedes_revision_id、evidence_snapshot_id；90条relation_claim无upstream_refs，7条change仅引用evidence_id/change_id对象。claim_evidence_links 7条全部revision-bound。
+- **通用依赖图：** Supabase候选项目world.dependency_edges共964条，from_claim_revision_id/to_claim_revision_id均为空；world.claim_revisions 97条均无claim_family_id、supersedes_revision_id、evidence_snapshot_id；89条relation_claim的time_scope/space_scope为空对象，7条change仅引用evidence_id/change_id对象。claim_evidence_links 7条全部revision-bound。
 - **Asset/Work：** 138条asset_revisions仅1条dependency_refs非空，3个引用对象resolved但revision_verified=0，Guard只拒绝blocked引用，不强制Revision验证。studio.work_revisions 5条全部draft/UNASSESSED、formal_revision_id为空，仅对象级依赖；publication.work_revisions 26条content无显式dependency_refs/depends_on/dependencies。
 - **Gate依赖子链：** 115条dependency_snapshot父引用的audit/revision/digest全部匹配；97条父资格投影存在、18条缺失；3条子投影仍在而父投影缺失的记录被current_qualification_is_valid递归拒绝。该机制与world.dependency_edges不是同一依赖图。
 - **撤权传播：** 22条invalidation_events均BLOCKED，20条直接撤销事件无dependency_paths/affected_publication_revisions；2条路径/发布修订影响为P08 sample-trial样例。revoke_gate_qualification只删除目标资格投影并写直接consumer事件；Studio invalidation API当前fail-closed返回503。没有真实通用依赖图传播到正式发布修订的证据。
@@ -1725,4 +1725,17 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **生产HOLD：** D03 W01—W10、D04 A01—A12完整实现、N01—N06、G3七用途/G4五用途、FE工作台、FindingRevision、真实G3/G4签发和D04/D05消费均未解除；第三步11项HOLD保持A0/B9/C2。
 - **执行边界：** 仅修改唯一B3与治理文档；未修改应用代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地工程施工、未启动STC整改、未执行Provider调用、Gate签发或生产写入。
 - **下一批：** KNO-007、KNO-021。承接来源/读取/证据/实体/事件/关系/时间/空间/视觉/世界建构/人文发现合同，完成跨工作面全局身份权限与审计治理及跨工作面恢复/运行时治理；不得再建第二身份/权限/审计/恢复真源。
+
+### 18.10.35｜第五步生产证据数量复核修正与治理文档同步（2026-12-14）
+
+- **修正原因：** 第六批后复查唯一生产差异定向核查台账及第五步准备审查报告时，发现前一版执行摘要/部分KNO段落存在历史查询摘要与最新权威生产台账计数不一致。按最新可回读生产台账修正，保留原审查结论，不把计数差异解释为能力已实现。
+- **KNO-013修正：** world.claim_revisions当前为97条，不是0；97条均有assertion_payload_json但未见epistemic_status键，其中8条asserted_time_json非空。106条world.entities均为candidate，world.identity_decisions为0。
+- **KNO-016修正：** world.relation_claims为89条，不是90条；89条的time_scope与space_scope均为空JSON对象。删除此前“90条无upstream_refs”的不准确描述，不再以该字段作为本次数量事实。
+- **KNO-015补充：** world.events为0条，world.changes为55条；表存在和变化记录存在不等于事件/变化研究闭环。
+- **KNO-018补充：** world.historical_space_claims为0；world.entities中98/106条spatial_scope非空但JSON键仅textual_position；evidence.material_evidence的spatial_applicability全部NULL；PostGIS未安装。
+- **KNO-019补充：** world.visual_objects为14条，全部visual_type=today_photo，time_scope非空而space_scope为空对象；不能据此证明历史视觉材料/描绘对象对应能力。
+- **B3唯一修正：** 在唯一B3 V1.39中校正上述事实与KNO-015—019相关生产边界；不改变既有设计职责、对象模型、施工顺序或HOLD状态。
+- **同步范围：** 后续同步CURRENT、AUTHORITY_INDEX与progress，均指向B3 V1.39；旧计数只保留在原始历史审查记录中并标注为被本节修正，不再作为当前判断依据。
+- **执行边界：** 本次只读核对与文档修正；未执行数据库写入、代码修改、Migration、Storage操作、部署、生产运行或工程整改。
+- **下一批：** KNO-007、KNO-021按既定顺序继续；独立Reviewer复核仍需基于正式B3条款进行，不能以本次自我复核替代。
 
