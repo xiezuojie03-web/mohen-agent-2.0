@@ -4600,3 +4600,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **HOLD与授权：** 第三步11项生产HOLD仍A0/B9/C2，全部保留；未修改代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地工程施工、未启动STC整改、未执行Provider调用、Gate签发或生产写入。
 - **下一批：** KNO-007、KNO-021，跨工作面身份/权限/审计及恢复/运行时治理。前六批正式独立Reviewer签署限制持续记录。
 
+## 2026-12-14｜第五步生产证据数量复核修正（B3 V1.39 / PLAN V3.27）
+
+- **修正依据：** 重新回读第三步生产差异定向核查台账与第五步启动前准备审查报告，发现此前部分进度摘要沿用了旧查询摘要，和最新生产台账不一致。以最新权威台账修正当前B3/PLAN/CURRENT/AUTHORITY_INDEX，不覆盖原始历史审查结论。
+- **KNO-013：** world.claim_revisions为97条，97条均有assertion_payload_json但未见epistemic_status键，其中8条asserted_time_json非空；106条world.entities均candidate，world.identity_decisions为0。此前“claim_revisions为0”的表述错误，已在B3 V1.39及PLAN §18.10.35修正。
+- **KNO-016：** world.relation_claims为89条，time_scope/space_scope均为空JSON对象。此前“90条relation_claim缺upstream_refs”的表述不准确，已修正为89条及其时空字段事实。
+- **KNO-015/018/019：** world.events为0条、world.changes为55条；world.historical_space_claims为0，world.entities有98/106条spatial_scope非空但JSON键仅textual_position，MaterialEvidence spatial_applicability全部NULL；world.visual_objects为14条，全部today_photo，time_scope非空而space_scope为空对象。
+- **其他既有事实：** 964条dependency_edges缺ClaimRevision两端绑定；7条claim_evidence_links均为supports；MaterialEvidence 178条中11条具三项结构关联、167条缺关联、1条Source ID冲突。
+- **唯一B3：** V1.39，Blob SHA babab281f4f13b2a31156b355d973c392a270d17，提交2c3f2e84a76248d8ac1ed6691eba5c2aaebf34df。
+- **治理同步：** PLAN V3.27 Blob SHA 0558bd562b2170703d3ba05579df597d309febdc；CURRENT V3.27 Blob SHA baefae63fd0e01d9b3ce041afb9475a742a05d94；AUTHORITY_INDEX修正后Blob SHA 77e9b9825d2323fa4a333f434914868fd69341e1。
+- **性质与边界：** 只校正生产证据数量/范围，不改变设计职责、施工顺序或HOLD；未执行数据库写入、代码修改、Migration、Storage操作、部署、生产运行或工程整改。
+- **下一批：** 继续KNO-007、KNO-021。此前第六批设计内容不受数量修正影响。
+
