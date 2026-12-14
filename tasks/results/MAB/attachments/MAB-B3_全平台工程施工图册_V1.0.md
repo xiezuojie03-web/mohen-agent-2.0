@@ -6545,3 +6545,272 @@ KNO-019不将旧visual_assets/visual_entity_links晋级为world.visual_objects�
 - 对真实样本逐项核对ClaimRevision、Evidence、SourceVersion、ReadUnit、身份/时空/视觉范围、G3审计和下游消费者；
 - 真实迁移、回填、主张写入、身份裁决、G3签发、空间计算、视觉处理和部署均须Owner另行授权；
 - 生产HOLD解除须逐项有真实运行证据和独立验收，不得由设计补充自动解除。
+
+## 19.15 KNO-011｜来源可回溯：从下游作品/解释到原件字节的双向谱系与定向失效
+
+### 19.15.1 历史结论与当前事实
+
+| 证据层 | 当前事实/结论 | 设计处理 |
+|---|---|---|
+| 第二步初轮/独立复核 | KNO-011为实现异常；独立复核确认 | 保留原始结论，不以某个source_id或一条Evidence FK存在视为完整可回溯 |
+| 第三步生产数据 | 964条world.dependency_edges未具备ClaimRevision两端绑定；通用撤权传播未证实；MaterialEvidence存在SourceVersion/RawItem/ReadUnit缺链 | 保留旧边原貌并标LEGACY_UNPINNED；不猜测补齐端点 |
+| 现有系统 | Source/SourceVersion/RawItem、ReadRun/ReadUnit、MaterialEvidence、world.claim_evidence_links、Gate dependency_snapshot、studio.asset_revisions、WorkRevision/PublishedPointer等分层对象存在 | 必须形成跨层精确引用与双向追踪，不再新建第二来源图/依赖图 |
+
+### 19.15.2 唯一来源谱系与三类依赖图
+
+来源可回溯的主链必须可从任一下游节点反向查询：
+
+PublishedPointer/WorkRevision或Agent/EXP消费快照
+→ D04 Finding/解释版本
+→ D03 ClaimRevision及其G3用途资格
+→ ClaimEvidenceLink/MaterialEvidence Revision
+→ L2 ReadingUnit与有序ReadUnitEvidenceLink
+→ D01 ReadUnit/ReadRun及G1资格
+→ RawItem/SourceVersion/Source
+→ 私有原件对象指针、字节数、SHA-256、Storage Bucket/Key与权利快照。
+
+必须区分三类不同依赖关系：
+1. **来源/证据谱系**：Source→SourceVersion→RawItem→ReadRun/ReadUnit→MaterialEvidence→ClaimRevision→Finding/WorkRevision；描述“该判断依据什么材料”。
+2. **领域修订依赖**：复用world.dependency_edges，描述ClaimRevision/EntityRevision/Event/Relation/Time/Space/Visual等对象版本之间的依赖、变更影响与失效传播。
+3. **Gate资格依赖**：control.gate_candidates.dependency_snapshot及G0/G1/G2/G3审计快照，描述“某次资格审查基于哪些上游资格”。Gate依赖快照不是领域来源图，领域依赖边也不能代替Gate审计。
+
+studio.asset_revisions与WorkRevision的版本/依赖继续使用各自既有真源；通过TypedRef与dependency_edges形成显式桥接，不复制Studio/Publication表为第二版本系统。
+
+### 19.15.3 依赖边最小合同与旧数据隔离
+
+world.dependency_edges的目标字段至少包括：
+- dependency_edge_id、from_object_type、from_object_id、from_revision_id；
+- to_object_type、to_object_id、to_revision_id；
+- dependency_kind（EVIDENCE_BASIS、IDENTITY_BASIS、TEMPORAL_BASIS、SPATIAL_BASIS、VISUAL_CORRESPONDENCE、SOURCE_VERSION、DERIVED_FROM、PUBLISHED_FROM等版本化字典）；
+- dependency_direction、purpose_scope、extent_scope、impact_kind、dependency_strength、basis_ref；
+- source_snapshot_id、input_fingerprint、created_by、created_at、edge_revision；
+- edge_status（ACTIVE、INVALIDATED、SUPERSEDED、UNKNOWN、LEGACY_UNPINNED）；
+- invalidated_at/reason、supersedes_edge_id、world_decision_event_id。
+
+强制约束：
+- 新边必须同时绑定对象Anchor和精确Revision；from/to两端类型、ID、Revision归属需服务端/数据库校验。
+- 新边不得仅保存自由文本、标题、URL或裸UUID；TypedRef必须能回查对象类型与权限。
+- 964条历史边缺ClaimRevision两端绑定的记录标LEGACY_UNPINNED；仅在证据明确时逐项建立新Revision级边，不得批量按同名或最新记录补齐。
+- 依赖边必须记录影响类型和用途范围；无从确定影响范围时标UNKNOWN，不默认无影响。
+- 图闭包不得出现非法循环；合法的相互引用须按业务语义声明，不可用任意环路规避失效。
+- control.gate_candidates.dependency_snapshot保持Gate资格快照职责，不复制到world.dependency_edges冒充证据链。
+
+### 19.15.4 反向追踪、正向影响与撤权传播
+
+- **反向追踪**：输入任一PublishedPointer、WorkRevision、Finding、ClaimRevision或VisualObjectRevision，返回完整父链、精确Revision、证据区段、原件引用、方法/工具版本、Gate审计、来源权利和缺失节点。
+- **正向影响**：输入SourceVersion、RawItem、ReadUnit、MaterialEvidence、EntityRevision或任一ClaimRevision变化，沿有效依赖边计算受影响ClaimRevision、Finding、WorkRevision、PublishedPointer、Agent/EXP/WATCH缓存及用途资格。
+- **先失效后重评**：先阻断受影响用途/消费者，再异步重建影响闭包和重审；不得等待后台传播完成后仍让旧PASS可消费。
+- **精确范围**：只失效实际依赖且用途/范围重叠的下游对象；无关独立来源和不同用途不全域撤销。
+- **未知依赖**：若某关键节点的依赖无法证明完整，受影响消费返回TRACE_INCOMPLETE/HOLD；不能把未知依赖解释为没有依赖。
+- **撤权/删除请求**：按KNO-001、KNO-008/009权利和撤回合同处理；审计历史保留，未授权的新读取/展示/外传必须停止。
+
+### 19.15.5 API、FE、身份与安全
+
+- 提供Trace Explorer：从作品/解释向上查看来源，或从来源向下查看全部受影响成果；每一跳显示对象类型、Revision、来源定位、权利/资格、方法版本和状态。
+- API以TypedRef查询精确版本链；不能由客户端传入任意SQL、Storage Key、Owner身份或Reviewer身份；所有数据读取逐层校验Project/对象/用途权限。
+- 私有来源只返回受控引用和脱敏元数据；无权查看原件者可看到“来源受限/无法公开”的状态，不泄露内部Bucket/Key、个人信息或签名链接。
+- 权限动作分离trace.read、dependency.read、dependency.propose、dependency.review、invalidation.propose、invalidation.approve；Reviewer不得审查自己创建的高风险依赖/撤权变更。
+- 审计链记录request/correlation_id、from/to精确Revision、影响集合快照、失效事件、重评结果、Gate审计及消费者读取结果。
+
+### 19.15.6 异常与验收
+
+覆盖：孤儿边、缺Revision、错误对象类型、循环依赖、跨Project引用、同名误连、来源版本变更、Storage字节/SHA变化、Evidence修订、权利撤回、Gate失效、缓存传播延迟、下游PublishedPointer仍指向旧版本、旧边无法归因、依赖快照与领域依赖图不一致。
+
+**工程施工验收（隔离环境）**
+- 从D05/WorkRevision/Agent响应完整反向追溯至Source/RawItem/原件SHA/locator；
+- 从SourceVersion/MaterialEvidence/EntityRevision变更正向计算所有直接与间接受影响Revision；
+- 964条旧边按LEGACY_UNPINNED隔离，逐项证据归因样本测试；
+- TypedRef、Revision FK、边类型字典、环路检测和跨Project负向测试；
+- 先失效后重审、缓存传播延迟fail-closed、不同用途/不同来源精准隔离；
+- 追踪接口不泄露Storage Key/隐私信息，完整Trace与TRACE_INCOMPLETE边界明确。
+
+**真实生产运行验收（独立授权后）**
+- 核验真实world.dependency_edges、ClaimRevision、Studio AssetRevision、WorkRevision、Publication、Gate和Source表物理关联；
+- 对授权生产样本执行双向追踪与撤权/修订传播，读回Runtime、GateAudit、消费者终态；
+- 逐项复核964条历史边是否可归因，不允许批量猜测补齐；
+- 生产回填、依赖边写入、资格撤销和部署须另行授权。
+
+### 19.15.7 当前HOLD与结论
+
+964条dependency_edges缺ClaimRevision两端绑定、通用撤权传播未证实，均保持HOLD。KNO-011复用既有world.dependency_edges和Gate dependency_snapshot，不新建第二依赖图；来源可回溯必须落实到精确Revision和原件字节，而不是只到Source ID。
+
+## 19.16 KNO-012｜证据与反证并存：支持/反驳/语境化、来源独立性与竞争主张
+
+### 19.16.1 历史结论与当前生产事实
+
+第二步初轮与独立复核均为部分实现。现有world.claim_evidence_links支持supports、contradicts、contextualizes三类support_type；第三步生产观测7条候选项目链接均为supports，未见contradicts/contextualizes样本。此为当前数据覆盖观察，不代表系统绝不支持其他类型，也不代表7条支持链接已完成真实史实核验。
+
+### 19.16.2 EvidenceLink与ClaimRevision关系
+
+- 每个ClaimRevision必须拥有独立证据快照；证据快照绑定具体MaterialEvidence Revision、SourceVersion、ReadUnit locator、G2资格、用途/范围及input_fingerprint。
+- world.claim_evidence_links继续作为对象层兼容链接；新写入必须绑定claim_revision_id或能唯一解析至该Revision的受控关系，不能只绑定claim_object_id裸UUID。
+- support_type严格为supports、contradicts、contextualizes；三者均为一等关系，不设“反证”作为附注文本。
+- 一个Evidence可支持一个主张、反驳另一个主张或仅提供背景；不能因其总体倾向而全局标为支持/反驳。
+- EvidenceLink必须记录selected_extent、source_voice、assertion_kind、G2决策、允许用途、范围和来源依赖；链接修订追加，不覆盖旧关系。
+
+### 19.16.3 证据关系语义与来源独立性
+
+**supports**：该证据在指定范围内为主张提供直接或间接支持；必须说明支持哪一部分、支持强度依据和限制，不将语境相似当直接证明。
+
+**contradicts**：该证据与主张的全部或部分内容冲突；必须说明冲突对象、范围、时间口径和可能解释。冲突不自动证明原主张为假，须检查材料声音、版本、时段和对象身份。
+
+**contextualizes**：该证据补充背景、制度、地理、术语或条件，但不直接支持/反驳目标主张；不得计入支持数量。
+
+来源独立性复用world.provenance_assessments，按ClaimRevision与SourceGroup判断：
+- INDEPENDENT：有明确证据证明来源链独立；
+- DERIVED：可追溯为转引、抄录、编译、共同底本或派生；
+- POSSIBLY_SHARED：有同源可能但未能确认；
+- UNKNOWN：来源谱系不足，不能判断。
+
+不得按“来源数量”“网站域名”“出版物数量”计算独立见证数；同源材料保留原始条目，但在证据综合时归为同一来源谱系或未知组。
+
+### 19.16.4 冲突集合与竞争解释
+
+- 复用world.conflicts登记竞争主张/证据冲突，保留open、resolved、preserved_open、rejected等原有状态语义；裁决历史通过world.world_decision_events追加保存。
+- 冲突对象必须指向具体ClaimRevision/EntityRevision/事件/关系/时间/空间/视觉Revision，记录variant、范围、时间口径、冲突类型、支持与反证证据快照、提出/处理人及原因。
+- 区分直接矛盾、对象身份冲突、时间口径冲突、空间范围冲突、材料声音不同、转引依赖冲突、方法/测量口径差异；不同类型不能一律用“观点不同”掩盖。
+- 同一主题可以并存多个互斥ClaimRevision；解决冲突不删除旧主张，而是新增裁决事件与新Revision，说明被采纳、被限制、被撤回或继续开放的理由。
+- 无反证样本必须区分“未发现反证”“尚未搜索”“搜索范围不足”“反证资料不可访问”，不能将缺失证据包装成无反证。
+
+### 19.16.5 FE/API/权限与消费者表达
+
+- FE按主张并列显示支持、反驳、语境化证据；展示来源声音、原文区段、来源独立性、时间/空间适用范围、方法质量、未决问题与冲突状态。
+- API返回ClaimRevision及完整证据关系快照；不能仅返回一个支持数、权重分或AI结论。
+- 权限动作分离evidence_link.read/propose、counterevidence.propose、provenance.review、conflict.open/review/resolve；提出者不得独立裁决自己提交的冲突。
+- Agent可以提出反证线索、候选冲突或来源依赖，但不得自行删除反证、改变support_type、关闭冲突或签发G3。
+- D04/A10及WATCH/Agent消费时必须显示开放争议和范围限制；G3可对“有界争议说明”用途PASS，但不能把争议内容压成无争议事实。
+- 证据权重不使用无依据数值分；来源独立性、直接性、范围、材料质量和反证状态分别呈现。
+
+### 19.16.6 异常与验收
+
+覆盖：反证被遗漏、语境化误记为支持、同源转引计为独立、来源声音混淆、证据片段超范围、G2失效仍保留PASS、冲突被覆盖、无反证误写为已搜索、不同时间/空间范围被强行比较、Agent过滤不利证据、Reviewer自审。
+
+**工程施工验收（隔离环境）**
+- supports/contradicts/contextualizes三类关系正反例；
+- 同一Evidence对不同Claim的不同关系；
+- 同源、派生、可能同源、未知四种来源独立性；
+- 直接矛盾、范围不同、时间不同、声音不同等冲突分类；
+- 多ClaimRevision竞争、开放冲突保留、裁决追加与撤回；
+- 无反证/未搜索/范围不足/不可访问四种状态；
+- Agent不得隐藏反证，G3有界争议用途与无争议用途隔离。
+
+**真实生产运行验收（独立授权后）**
+- 核验真实world.claim_evidence_links、world.conflicts、provenance_assessments、ClaimRevision和G3结构；
+- 对真实主张样本回溯supports/contradicts/contextualizes、来源谱系和证据独立性；
+- 验证新反证、来源撤权、Evidence修订及冲突裁决对G3/D04/D05/Agent的定向传播；
+- 生产链接回填、冲突裁决、G3签发与部署须另行授权。
+
+### 19.16.7 当前HOLD与结论
+
+当前7条候选ClaimEvidenceLink均为supports、未见contradicts/contextualizes样本；来源独立性和真实冲突处理尚未生产验收。KNO-012要求把反证与语境化提升为可查询、可审计、可撤销的一等关系，不以新增证据数量或数值权重替代研究判断。
+
+## 19.17 KNO-013｜认识状态管理：主张认识状态、证据门资格与对象成熟度分离
+
+### 19.17.1 历史结论与当前事实
+
+第二步初轮/独立复核均为部分实现。第三步审查记录发现97条assertion_payload_json未见epistemic_status键，106条world.entities均为candidate；同时world.claim_revisions当前生产记录观测为0。上述事实不得混为“97条ClaimRevision”或推断为97条主张均为错误；它们说明现有主张载体的认识状态表达和Revision闭环仍未得到生产证明。
+
+### 19.17.2 四类状态轴严格分离
+
+1. **Epistemic Status（认识状态）**：某一精确ClaimRevision在特定证据范围内的研究判断状态。
+2. **Maturity（成熟度）**：对象/内容的粗粒度数据成熟度，沿用control.maturity_status，不等于史实可信度。
+3. **Gate Eligibility（资格状态）**：G0/G1/G2/G3按对象版本×用途×范围签发的UNASSESSED/PASS/HOLD/REJECT/REVOKED资格，不等于主张为真。
+4. **Workflow Status（工作流状态）**：D00/D01/D02/D03任务执行、审核、补充、撤回等流程状态，不等于认识结论。
+
+事件阶段（PLANNED/ORDERED/STARTED/COMPLETED等）、实体身份状态（CANDIDATE/CONFIRMED_IN_SCOPE等）和视觉/空间验证状态也各自独立。任何UI/API/Agent不得把它们折叠为一个verified/approved布尔值。
+
+### 19.17.3 主张认识状态枚举与语义
+
+ClaimRevision层认识状态建议为：
+- CANDIDATE：候选判断，已有可追溯输入但尚未完成必要审查；
+- SUPPORTED_IN_SCOPE：在明确时间/空间/对象/谓词/证据范围内获得支持，不代表绝对真实或所有用途均可消费；
+- CONTESTED：存在实质反证、竞争主张或来源/方法冲突，必须显示冲突双方；
+- UNRESOLVED：证据、身份、时间、空间、来源独立性或方法条件不足，当前不能判断；
+- RETRACTED：该版本主张因反证、来源失效、逻辑错误或不适用而被撤回；
+- SUPERSEDED：被后续Revision替代，历史版本保留且不得作为当前主张读取。
+
+状态是ClaimRevision属性，不是Entity Anchor全局状态；同一实体可同时有一条SUPPORTED_IN_SCOPE主张、一条CONTESTED主张和一条UNRESOLVED主张。不同用途和范围的结论不得强制归并为单一“实体可信度”。
+
+### 19.17.4 状态转换与证据门槛
+
+- 新建主张默认CANDIDATE；缺来源/定位/证据的主张可直接UNRESOLVED或HOLD，不因创建成功自动升级。
+- CANDIDATE→SUPPORTED_IN_SCOPE须具备精确Evidence/G2快照、来源独立性说明、范围边界、反证检索范围及有权研究Reviewer的判断依据。
+- CANDIDATE/SUPPORTED_IN_SCOPE→CONTESTED：出现实质反证、同源误判、对象身份冲突、时间/空间口径冲突或可信竞争主张时追加新Revision/Conflict事件。
+- CANDIDATE/CONTESTED→UNRESOLVED：关键来源、定位、身份或适用范围无法核实；保留未知原因及恢复条件。
+- SUPPORTED_IN_SCOPE/CONTESTED→RETRACTED：原依据被证伪、来源被确认伪造、主张逻辑错误或关键证据失效且无法继续支持时，由有权Reviewer给出明确理由。
+- 任一旧Revision被新版本取代时标SUPERSEDED；不物理删除、不覆盖旧证据和历史审计。
+- G2/G3资格变化不能自动更改Epistemic Status；资格撤销可能触发重审，但不等于主张必然为假。反之，主张认识状态SUPPORTED_IN_SCOPE也不代表G3所有用途PASS。
+- 所有状态迁移记录from/to、claim_revision_id、evidence_snapshot、reason_code、method/ruleset version、reviewer Principal、时间、输入指纹、supersedes_decision及影响闭包。
+
+### 19.17.5 数据映射、API与前端统一表达
+
+- 以world.claim_revisions为认识状态唯一版本真源；epistemic_status应成为受控字段或版本化Schema中必填的类型化字段，需Catalog核验后确定物理实现；不得只靠各领域自由JSON键或前端本地状态。
+- 各领域event/change/relation/time/space/visual claim使用统一状态语义，同时允许领域特定的uncertainty、conflict_type与evidence_basis。
+- Entity身份状态继续由KNO-014 IdentityDecision/EntityRevision管理；事件阶段由KNO-015管理；G3资格由独立Gate管理；这些状态不复制进epistemic_status。
+- API返回epistemic_status、status_reason、scope、evidence_snapshot、conflict_refs、reviewer/decision_ref及G3资格独立字段；缺字段时返回UNKNOWN/UNASSESSED，不自动填SUPPORTED。
+- FE与Agent必须同时呈现认识状态、证据/反证、适用范围和资格状态；不能以颜色或徽章将SUPPORTED_IN_SCOPE包装成“已证实历史事实”。
+- 权限动作分离claim.read、claim.propose、claim.epistemic.review、claim.retract、claim.restore_propose；Agent/自动Worker只能提出候选和建议，不能签发认识状态转换；Reviewer需具备对象/Revision/Project/用途Grant，撤回与恢复需记录理由及独立复核。
+
+### 19.17.6 异常与验收
+
+覆盖：maturity被误作认识状态、G3 PASS被误作史实确认、无反证检索却标SUPPORTED、反证出现仍保持SUPPORTED、旧Revision被覆盖、身份状态与主张状态混淆、不同范围主张被强行合并、Reviewer自审、Agent写入状态、API/UI/Agent状态映射不一致、状态迁移缺证据或缺理由。
+
+**工程施工验收（隔离环境）**
+- 六种认识状态及其合法/非法转换；
+- 同一实体多条主张不同状态并存；
+- maturity、epistemic_status、G3 eligibility、workflow status四轴独立；
+- G2/G3撤权触发重审但不自动判假；
+- 反证新增、来源独立性变化、身份拆分、时间/空间范围变化触发定向状态更新；
+- API/FE/Agent显示同一ClaimRevision状态和范围；
+- 无Reviewer Grant、Agent自签、无证据升级、旧Revision覆盖等负向测试。
+
+**真实生产运行验收（独立授权后）**
+- 真实Catalog核验ClaimRevision与epistemic_status物理映射、枚举/约束、RLS和状态事件；
+- 对真实主张样本重建状态历史、证据快照、Reviewer身份和范围；
+- 验证反证、撤回、恢复、G3资格变化及D04/D05/Agent消费者的一致表达；
+- 生产数据回填、状态迁移、Reviewer签发及部署须另行授权。
+
+### 19.17.7 当前HOLD与结论
+
+97条assertion_payload_json未见epistemic_status键、106条实体均为candidate、claim_revisions当前生产记录为0，均保持原始观测和HOLD。KNO-013建立统一认识状态合同，但不将缺字段自动补成某种状态，不将maturity或G3资格替代认识判断。
+
+## 19.18 KNO-011—013跨域统一谱系、证据冲突与认识状态合同
+
+### 19.18.1 三项KNO的职责边界
+
+- KNO-011回答“一个下游判断能否回到它实际使用的来源、版本、原件、字节、定位和资格；上游变化会影响哪些下游Revision”。
+- KNO-012回答“哪些材料支持、反驳或提供背景；来源是否独立；竞争解释如何并存和被审议”。
+- KNO-013回答“当前某条精确主张在什么范围内处于候选、支持、争议、未决、撤回或被替代状态”。
+三者互相依赖但不互相替代：来源可回溯不等于证据支持；证据支持不等于无反证；认识状态SUPPORTED_IN_SCOPE不等于G3用途PASS。
+
+### 19.18.2 统一对象与状态组合
+
+| 组合 | 正确表达 | 禁止推导 |
+|---|---|---|
+| Source链完整、G1/G2有效、尚无独立支持 | 可追溯的材料观察候选 | 直接SUPPORTED_IN_SCOPE |
+| 有supports证据但来源同源/依赖未知 | 支持关系存在，独立性UNKNOWN/POSSIBLY_SHARED | 多份独立证据 |
+| 有支持与反驳并存 | CONTESTED或范围拆分后的多条主张 | 用多数票自动决出真伪 |
+| 主张SUPPORTED_IN_SCOPE但G3资格HOLD | 研究判断有支持，当前用途不可消费 | 继续在EXP/WATCH公开使用 |
+| 主张UNRESOLVED但G3允许争议说明 | 可按限定用途展示“尚不能判断” | 改写成确定事实 |
+| 上游来源/权利撤回 | 先阻断实际依赖用途并重审 | 自动判定所有相关历史主张为假 |
+
+### 19.18.3 统一变更与审计顺序
+
+1. 上游Source/RawItem/ReadUnit/MaterialEvidence或权利发生变化，KNO-011依依赖边定位影响范围。
+2. KNO-012更新证据关系、来源独立性和Conflict，不删除原支持/反证历史。
+3. KNO-013对受影响ClaimRevision追加认识状态修订及理由；不得直接覆盖旧Revision。
+4. W10/WorldDecisionEvent记录回退目标、受影响对象、重审方法和下游失效。
+5. 对新Revision重新申请G3用途资格；G3不由认识状态自动生成。
+6. D04/D05/Agent/EXP/WATCH读取时校验最新Revision、证据快照、G3资格和依赖状态；不完整则TRACE_INCOMPLETE/HOLD。
+
+### 19.18.4 联合验收场景
+
+- 上游RawItem SHA改变：旧Evidence/ClaimRevision可回溯但停止新消费；重新读取后追加Evidence版本，重新评估supports/contradicts和epistemic_status。
+- 新独立反证出现：KNO-011定位所有依赖旧结论的输出；KNO-012追加contradicts并识别来源独立性；KNO-013将受影响主张改为CONTESTED或UNRESOLVED；G3相应用途失效。
+- 同一来源被多个站点转载：KNO-011建立DERIVED依赖链；KNO-012不计为独立见证；KNO-013不得因来源数量增加而升级状态。
+- 身份拆分影响时间/关系/空间/视觉主张：按KNO-014—019精确Revision定向失效；独立来源与不受影响用途保持有效。
+- 权利撤回但内容未被反证：KNO-011阻断受限消费；KNO-012保留证据历史与权利限制；KNO-013不自动将主张改判RETRACTED，须分别审查事实依据是否仍可合法核验。
+
+### 19.18.5 当前准入与生产边界
+
+KNO-011—013设计补充必须在前四批B3字段和对象边界上施工；若独立Reviewer提出字段/权限/Revision变更，须回溯调整KNO-001—009、014—019相关条款并登记差异，不得静默冻结共享字段。生产964条依赖边、7条全supports链接、97条缺epistemic_status字段及ClaimRevision空记录均保持原始观测；任何回填、关系补写、状态迁移、Gate签发、生产运行和部署均须Owner另行授权。
