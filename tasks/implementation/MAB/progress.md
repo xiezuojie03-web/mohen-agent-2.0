@@ -4298,3 +4298,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **PLAN同步：** PLAN升至V2.99，新增§18.10.13；Blob SHA 68778376767e3940f57322623074ba78e4d1040c；已从main回读核验。
 - **B3与权限边界：** B3 V1.29正文未修改；第五步补图尚未开始。KNO-008/009须先确认Owner/架构语义；KNO-025按已明确的Owner方向处理；KNO-020作为工程缺陷独立处理；依据完整的5项不重复补图。未修改应用/数据库/生产环境，未向本地执行方派发施工任务。
 - **下一步准入：** 第四步正式收口，进入第五步定点补充审查准备；仍须按PLAN第五步和Owner具体授权执行，不自动开始补图或施工。第三步生产真实运行证据审查继续并行。
+
+
+## 2026-12-14｜第三步并行证据同步：WATCH生产复测V0.8（第四步收口后）
+
+- **来源：** 第三步并行窗口提交生产差异台账V0.8 §19、矩阵V4.86 §4.40；本窗口只读取并同步状态，不代替第三步审查，也不执行生产操作。
+- **生产证据：** `public.watch_sessions`仅work_id/playhead/updated_at三列、2条进度记录；缺owner_user_id/revision_id和复合唯一索引；Revision隔离Migration未登记/未应用；RLS启用但Policy为0；mohen_app_runtime无直接表权限，Vercel实际连接角色未验证。未发送生产POST或执行Migration/DDL/RLS/GRANT/部署。
+- **权威版本：** 生产台账V0.8 Blob e501043e4755c8f69f1d18f2a0568ffcb6cbe6c3；矩阵V4.86 Blob 47358d710f1519e348de5b533ce2325e79c16ef6；PLAN V3.00 Blob 88fa93e91293ce86ea4ff9e1d64675f6e368bd70。
+- **与第四步关系：** 新增证据关联WAT/XWK，不改变KNO-001—026第四步分类和收口报告V1.0。KNO-001—003 D00—D02生产复测仍见V0.7 §18/矩阵§4.37；KNO-004—009无本批新生产复测；KNO-010—026历史生产证据仍按原核查日期理解。
+- **边界：** 第三步仍在进行；WATCH修复、Migration、Schema/RLS/GRANT、生产API写入、Runtime或部署均HOLD，须另行Owner授权。
