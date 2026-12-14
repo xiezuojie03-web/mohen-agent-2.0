@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.31**
+- 内容版本：**V1.32**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.20
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.21
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - V1.22证据核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11历史起点；不代表当前main）
@@ -14,6 +14,7 @@
 - **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-11现状。当前代码/数据库/API/权限/运行事实以§13.3—§13.9、§14、§18.2和§18.5为准；较早章节的设计目标继续有效，但与当前物理实现冲突时必须先区分设计目标与实际状态，不得把旧快照当作当前事实。
 
 - 本轮修订日期：2026-12-14
+- V1.32增量（MAB第五步第二批设计补充）：在原唯一B3新增§19.5 KNO-002 L1载体读取合同及§19.6 KNO-014文化实体身份合同；明确复用M5 ProductionRun/ReadRun/ReadUnit、G0/G1与D03身份裁决体系，补齐方法计划、定位、幂等恢复、实体修订/别名/合并拆分/证据沿革与分层验收；第三步生产HOLD不解除。仅修改B3文档，不修改应用代码、数据库Schema/Migration/RLS/GRANT、Storage、生产数据、Runtime、部署或STC工程。
 - V1.23本轮起始main HEAD：`d5dc7d24d516079b753a7b677e4b63a8f2423085`；起始B3 Blob SHA：`564342348f9e3581869fd340731e9763bb6336fc`
 - V1.21历史起始B3文件Blob SHA：`e1717fc4302776ecf05dc3b37db27193c2f9d12f`
 - V1.22本轮起始B3文件Blob SHA：`cd95ae0ef8b3515e6267007c167eb8719e54bc8a`
@@ -5610,9 +5611,9 @@ consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scop
 
 - **V1.31（2026-12-14，第一批设计二次校准）：** 根据重新读取的M5 Migration/Route/Repository及KALC §16，KNO-001改为精确复用PrivateOriginal/D00获取账/九动作权利/既有字节桥接；KNO-008改为复用consented_feedback与StudioAssetRevisionV1，删除新L7表/新API设计，补充Reviewer范围授权与P08撤回失效；补记第二轮证据交叉核对及正式独立Reviewer待签边界。未执行代码/数据库/生产变更。
 
-## 19.3 KNO-002｜L1载体读取：ReadRun/ReadUnit、方法计划、定位与可恢复执行合同
+## 19.5 KNO-002｜L1载体读取：ReadRun/ReadUnit、方法计划、定位与可恢复执行合同
 
-### 19.3.1 历史结论、当前证据与边界
+### 19.5.1 历史结论、当前证据与边界
 
 | 证据层 | 原始结论/事实 | 本次处理 |
 |---|---|---|
@@ -5622,7 +5623,7 @@ consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scop
 | 专业方法 | C01—C08规范要求先识别载体/复合结构、优先无损原生抽取、工具版本可替换、输出原件定位与可审阅结果，并按用途申请G1 | 方法路线由专业规范决定，工程合同负责可执行、可追溯与可恢复 |
 | 生产边界 | Source/RawItem/ReadUnit/Evidence结构化关联、D01—D05身份/恢复、Storage字节与SHA均未解除第三步HOLD | 本节只冻结目标设计；不补写生产关联、不运行读取、不签发G0/G1 |
 
-### 19.3.2 唯一对象职责与关系
+### 19.5.2 唯一对象职责与关系
 
 1. Source/SourceVersion：来源身份及不可变来源版本；版本代表来源内容/元数据的确定快照，不等同于一次读取。
 2. RawItem：某个SourceVersion下可读取的原始载体或受控子资产；必须可精确回指私有原件对象/字节，不以文件名作为身份。
@@ -5634,7 +5635,7 @@ consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scop
 
 关系约束：ReadRun必须精确绑定SourceVersion、RawItem、G0方法计划快照、方法清单及ProductionRun；ReadUnit必须精确绑定ReadRun、RawItem、SourceVersion、C方法ID/版本、原件定位与输出内容指纹。跨版本复用、隐式latest、仅凭Source ID反推RawItem、从同一文件名猜测来源均禁止。
 
-### 19.3.3 读取输入清单与方法计划
+### 19.5.3 读取输入清单与方法计划
 
 每次ReadRun启动前形成不可变InputManifest，至少包含：
 
@@ -5647,7 +5648,7 @@ consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scop
 
 方法计划必须来自G0批准的精确SourceVersion计划；执行时按载体魔数/内部结构核对计划覆盖，不得仅凭扩展名选C。计划缺失、计划摘要不一致、方法未覆盖、工具版本/配置缺失或G0资格不匹配时，在读取原件字节前失败关闭。当前代码已验证C01数字文本与C02扫描页动作存在明确方法映射；C03—C08的完整执行适配与G0覆盖不得由此推定已实现。
 
-### 19.3.4 ReadRun与ReadUnit最小字段合同
+### 19.5.4 ReadRun与ReadUnit最小字段合同
 
 以下是逻辑必需字段及现有物理映射要求，不表示所有字段当前已在生产Schema中存在；工程阶段须先对照真实Catalog确认列、约束与索引，再提出最小Migration，不得按本表直接假定DDL已应用。
 
@@ -5676,7 +5677,7 @@ consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scop
 
 ReadUnit不得把OCR/ASR/模型修订文本覆盖原貌；原始读取、候选修订、人工校订须分层保存并互相回指。定位不可解析或原件SHA不匹配时，该单元状态为HOLD/UNLOCATABLE，不得交给下游作可引用证据。
 
-### 19.3.5 状态机、异步执行、幂等与恢复
+### 19.5.5 状态机、异步执行、幂等与恢复
 
 ReadRun状态至少为：
 
@@ -5693,7 +5694,7 @@ ReadRun状态至少为：
 
 幂等键由稳定输入身份、SourceVersion、RawItem、G0计划指纹、方法/工具版本、范围与参数摘要共同确定。相同请求返回同一ReadRun/结果；不同参数、不同原件版本或不同方法版本必须产生不同身份。并发提交通过唯一约束/CAS阻止重复执行；worker重复投递不得重复创建ReadUnit或Evidence。
 
-### 19.3.6 C01—C08覆盖与可读交接（FE/API）
+### 19.5.6 C01—C08覆盖与可读交接（FE/API）
 
 - 前端提供读取任务详情：来源版本、原件范围、已批准方法、运行状态、处理覆盖、已生成单元、错误/HOLD、恢复动作与审计回执；不展示内部Storage Key、签名令牌或服务密钥。
 - 载体读取工作区按C01—C08呈现原貌与候选结果并列、可定位锚点、工具/方法版本、质量画像、未识别区域、人工校订差异和复合父子结构。
@@ -5701,7 +5702,7 @@ ReadRun状态至少为：
 - 创建/启动/查询/取消/恢复操作均按Project、对象、用途和执行身份授权；ReadUnit读取须校验SourceVersion、RawItem及原件当前访问权，不能因曾经可读就绕过撤权。
 - 现有Repository和API优先适配；新增端点仅在现有M5 Route无法承载时才提出，禁止另建第二套D01读取API。
 
-### 19.3.7 质量、Gate与下游交接边界
+### 19.5.7 质量、Gate与下游交接边界
 
 1. G1按用途独立裁决：检索、逐字引文、数值、舆图标注、音视频引用等不能由一个通用PASS覆盖。
 2. 质量画像必须注明分母来源、抽样策略、样本版本、方法版本、工具版本与校准集；无金标准/无独立样本时标为UNCALIBRATED或HOLD，不填造准确率。
@@ -5709,13 +5710,13 @@ ReadRun状态至少为：
 4. D02 Evidence必须记录ReadUnit精确Revision/locator及supports、contradicts、contextualizes等关系；ReadUnit本身不作史实主张，不签G2。
 5. 任何原件替换、SourceVersion修订、权利撤回、G0/G1资格失效、工具/方法重大变更，都必须阻断旧ReadUnit在受影响用途上的继续消费，并产生影响审计与必要重读任务；历史读取结果保留，不删除或覆盖。
 
-### 19.3.8 异常、恢复与审计
+### 19.5.8 异常、恢复与审计
 
 必须覆盖：原件不存在/不可读、Bucket/Key不匹配、字节数不匹配、SHA不匹配、格式魔数冲突、方法计划缺失/过期/摘要不符、工具不可用/版本漂移、超时、部分输出、定位断链、页/帧/轨道遗漏、质量未校准、权限撤回、worker重复执行、并发CAS冲突、数据库短暂不可用、恢复后输入已变化。
 
 每一异常写入稳定error_code、retryable、对象引用、输入指纹、最后成功Checkpoint、处置主体、重试次数、恢复结果及最终Receipt。恢复失败不得清除原错误；人工介入必须记录理由和范围。审计链至少可从HTTP request/correlation_id追溯至M5 Task/ProductionRun、ReadRun、ReadUnit、GateCandidate/GateAudit、ExecutionReceipt、Checkpoint、恢复事件与终态；缺任一关键链接时标记TRACE_INCOMPLETE，不得声称完整运行闭环。
 
-### 19.3.9 工程施工验收与真实运行验收（分层）
+### 19.5.9 工程施工验收与真实运行验收（分层）
 
 **工程施工验收（隔离环境）**
 - 正常C01/C02路径及C03—C08逐类适配器契约测试；
@@ -5733,13 +5734,13 @@ ReadRun状态至少为：
 - 验证异步重试/恢复、终态、质量用途隔离和撤权传播；
 - 生产数据写入、原件读取、Gate签发及部署均须另行授权；本节不构成授权。
 
-### 19.3.10 当前HOLD与本项结论
+### 19.5.10 当前HOLD与本项结论
 
 KNO-002设计目标可在本节冻结，但生产ReadRun/ReadUnit归因、17条RawItem缺链、28条G0关联缺失、1条completed上下文缺项、68条RUNNING运行记录及D01—D05真实身份/恢复链仍按第三步原分类HOLD。不得以代码存在、隔离测试通过或设计补齐解除任何生产HOLD。KNO-002本节仅为设计补充，正式独立Reviewer签署仍待第五步最终复核安排。
 
-## 19.4 KNO-014｜文化实体管理：稳定身份、候选匹配、合并/拆分、证据裁决与历史兼容
+## 19.6 KNO-014｜文化实体管理：稳定身份、候选匹配、合并/拆分、证据裁决与历史兼容
 
-### 19.4.1 历史结论与当前事实
+### 19.6.1 历史结论与当前事实
 
 | 证据层 | 原始结论/事实 | 本次处理 |
 |---|---|---|
@@ -5748,7 +5749,7 @@ KNO-002设计目标可在本节冻结，但生产ReadRun/ReadUnit归因、17条R
 | 现有Schema/专业合同 | world.entities已有entity_id、entity_type、canonical_label、aliases、temporal_scope、spatial_scope、attributes、maturity等基础字段；D03 L3持久化合同已提出identity_decisions及identity_decision_evidence候选扩展；claim_revisions专用于主张修订 | 复用既有实体身份及D03 Gate/证据体系；不把ClaimRevision冒充EntityRevision |
 | 现有代码/消费者 | 现有历史空间读取Repository明确将空间描述、空间关系主张与真实几何分开，且当前不声称几何可渲染；实体别名、时空范围及身份决策未形成生产闭环证据 | 身份与空间/时间字段必须保持类型和认识状态分离 |
 
-### 19.4.2 实体身份原则与逻辑对象
+### 19.6.2 实体身份原则与逻辑对象
 
 1. Entity Anchor（实体稳定锚点）：entity_id是跨修订的稳定引用身份，不承载全部历史判断，不因名称变化、别名变化或描述修订而重建身份。
 2. EntityRevision（实体修订）：某实体在某一版本的名称、类型、别名、时空范围、属性、来源依据和认识状态快照。每次实质变更追加新修订；不得覆盖旧修订。
@@ -5758,7 +5759,7 @@ KNO-002设计目标可在本节冻结，但生产ReadRun/ReadUnit归因、17条R
 6. EntityLineage（身份沿革）：记录合并、拆分、替代、同一性映射及其适用时间/范围；任何合并或拆分均可追溯到IdentityDecision及证据快照。
 7. EntityClaim/ClaimRevision：关于实体的历史事实主张及其版本，继续使用D03既有ClaimRevision合同；它们与EntityRevision分离，一个实体可有多条主张及多种互相冲突的修订。
 
-### 19.4.3 稳定身份、别名与候选匹配规则
+### 19.6.3 稳定身份、别名与候选匹配规则
 
 - entity_id一经创建不得重用或物理删除；废止、合并、拆分后仍可解析到历史锚点及当前沿革状态。
 - canonical_label是当前呈现名称，不是唯一身份键；不得对其设置会错误合并同名实体的全局唯一约束。
@@ -5767,7 +5768,7 @@ KNO-002设计目标可在本节冻结，但生产ReadRun/ReadUnit归因、17条R
 - 候选排序必须输出匹配特征、缺失字段、冲突字段和不确定原因；不能只返回一个不可解释相似度分数。
 - 自动算法只可生成IdentityCandidate；不得自动执行SAME、MERGE、SPLIT、删除旧ID或更改正式身份指针。
 
-### 19.4.4 合并、拆分与回滚语义
+### 19.6.4 合并、拆分与回滚语义
 
 **合并（MERGE）**
 - 只有SAME裁决及适用范围明确、支持与反证均已登记、独立Reviewer通过后，才可提出合并。
@@ -5786,7 +5787,7 @@ KNO-002设计目标可在本节冻结，但生产ReadRun/ReadUnit归因、17条R
 - 回滚后恢复受影响实体/主张的可见性前，必须重新计算身份、依赖与G3资格；不能只恢复一个canonical_id指针。
 - 任何合并/拆分执行均采用事务和expected_version/CAS；中途失败整笔回滚，已追加的审计事件保留。
 
-### 19.4.5 目标数据结构与物理映射
+### 19.6.5 目标数据结构与物理映射
 
 以下是设计目标，须先读取生产Catalog和迁移账本，确认是否已有等价对象后再决定最小增量；不得将候选结构描述为当前生产Schema。
 
@@ -5798,7 +5799,7 @@ KNO-002设计目标可在本节冻结，但生产ReadRun/ReadUnit归因、17条R
 - 当前投影：world.entities当前展示字段及别名检索索引只作为EntityRevision/EntityAlias/Lineage的可重建投影；投影落后、Revision缺失或决策失效时，消费者必须返回IDENTITY_UNRESOLVED/HOLD，不得读取陈旧canonical指针冒充确定身份。
 - 与world.claim_revisions分工：EntityRevision记录实体自身描述和身份状态版本；ClaimRevision记录关于实体/事件/关系/时间/空间的主张版本。ClaimRevision的subject_id可以指向entity_id，但不能替代EntityRevision；任何实体合并/拆分均需对关联ClaimRevision进行逐项依赖复核。
 
-### 19.4.6 API、权限与身份
+### 19.6.6 API、权限与身份
 
 - 候选查询API只读：输入名称/类型/时空上下文与精确项目范围，输出候选实体、匹配理由、缺失字段、冲突与候选状态；不写入身份决策。
 - 实体创建/修订API由可信Session派生Principal；客户端不得指定created_by、Reviewer身份、身份成熟度或Gate结果。新实体默认candidate/unresolved。
@@ -5807,7 +5808,7 @@ KNO-002设计目标可在本节冻结，但生产ReadRun/ReadUnit归因、17条R
 - 权限按对象与动作分离：entity.read、entity.candidate.create、entity.revision.propose、identity.decision.review、identity.merge.approve、identity.split.approve、identity.rollback.propose；默认DENY，跨Project不得借全局Operator绕过对象授权。
 - 公开/Agent/EXP/WATCH消费者只能读取当前有效EntityRevision和用途范围内的身份投影；不得消费候选实体作为确定事实。对身份未决实体可展示研究线索，但必须显示未决标识和证据状态。
 
-### 19.4.7 状态机、审计与跨域失效
+### 19.6.7 状态机、审计与跨域失效
 
 Entity身份状态与知识成熟度分开管理。身份状态建议为CANDIDATE、UNRESOLVED、CONFIRMED_IN_SCOPE、MERGED_REDIRECT、SPLIT_SUPERSEDED、REVOKED；成熟度仍使用既有maturity枚举，两者不能互相推导。
 
@@ -5822,7 +5823,7 @@ Entity身份状态与知识成熟度分开管理。身份状态建议为CANDIDAT
 
 每次身份变更追加EntityRevision、IdentityDecision、Lineage及审计事件；对实体关联的ClaimRevision、Relation、EventParticipation、Time/Space claim、D04 Finding、D05 Publication、G3资格及Agent/Visual Stage缓存建立依赖闭包。失效必须先阻断受影响用途的消费，再执行异步重评；不能等缓存更新后才撤权。旧ID、旧Revision和旧引用永久可追溯。
 
-### 19.4.8 FE体验与异常处理
+### 19.6.8 FE体验与异常处理
 
 - 实体页显示稳定ID、当前修订、规范名称、别名及其语言/时空范围、身份状态、知识成熟度、来源/证据、支持与反证、沿革时间线。
 - 候选匹配页并列展示同名/异名候选及相似点、差异点、缺失信息；禁止单一“AI已识别”绿色通过态。
@@ -5830,7 +5831,7 @@ Entity身份状态与知识成熟度分开管理。身份状态建议为CANDIDAT
 - 对UNRESOLVED、证据不足、范围冲突、循环沿革、Revision缺失、陈旧投影、并发冲突、来源撤回、权限失效、下游失效未完成等显示明确HOLD和下一步，不给出确定身份。
 - 所有身份操作可从entity_id追溯到EntityRevision、IdentityDecision、Evidence、SourceVersion、ReadUnit、操作者、Grant与影响事件。
 
-### 19.4.9 工程施工验收与真实运行验收
+### 19.6.9 工程施工验收与真实运行验收
 
 **工程施工验收（隔离环境）**
 - 同名不同人/地/机构、异名同实体、跨时代同名、简称/译名/古今地名等候选匹配负例；
@@ -5849,6 +5850,6 @@ Entity身份状态与知识成熟度分开管理。身份状态建议为CANDIDAT
 - 验证旧ID/旧Revision兼容、下游资格立即失效及D04/D05/Agent/Visual Stage消费者重新评估；
 - 生产Schema、Migration、身份裁决、实体写入及部署均须另行授权，本节不构成授权。
 
-### 19.4.10 当前HOLD与本项结论
+### 19.6.10 当前HOLD与本项结论
 
 KNO-014设计目标可在本节冻结，但106条candidate实体、身份裁决/证据记录为0、ClaimRevision记录为0、实体别名与时空范围缺项均是当前观测；不代表历史实体数据已修复或身份得到确认。身份裁决、实体修订、合并/拆分、旧ID映射和G3资格均未在生产验收。KNO-014本节仅为设计补充，正式独立Reviewer签署仍待第五步最终复核安排。
