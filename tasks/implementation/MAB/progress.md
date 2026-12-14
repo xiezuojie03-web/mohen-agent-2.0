@@ -4550,3 +4550,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **HOLD与授权：** 第三步11项生产HOLD仍A0/B9/C2，全部保留；未修改代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地工程任务、未启动STC整改、未执行生产写入或真实来源获取。
 - **下一批：** KNO-015—019。联合校准实体/事件/关系/时间/空间/视觉对象的稳定身份、Revision、证据、时空语义与跨域依赖；继承KNO-014 Entity Anchor/EntityRevision及KNO-003 Evidence/ReadUnit边界。前三批正式独立Reviewer签署限制持续记录。
 
+## 2026-12-14｜MAB第五步第四批KNO-015—019领域模型联合设计与回写
+
+- **授权承接：** 承接Owner第五步正式持续授权，按PLAN既定第四批联合执行KNO-015、016、017、018、019；五项作为同一领域模型组设计，不拆成五套平行系统。
+- **输入冻结：** 重新读取B3 V1.33、PLAN V3.23、第五步准备审查报告V1.0、D03 W01—W10历史世界建构专业方法、D03 L3持久化/独立G3/D04交接合同、KNO-014 EntityRevision、KNO-003 Evidence/G2合同，以及当前historical-space-evidence-repository、API-013/014/018、视觉旧域Migration和相关World代码。
+- **KNO-015事件/变化：** 在B3 §19.9复用world.events/world.changes稳定Anchor，使用world.claim_revisions承载事件/变化Revision，复用world.event_participations承载多主体角色；明确事件阶段、认识状态与G3资格分离；命令/计划不等于实际发生，before/after差异不等于变化原因，Event-Change关系不自动成为因果。
+- **KNO-016关系主张：** 在B3 §19.10复用world.relation_claims Anchor及world.claim_revisions；主体/客体引用精确EntityRevision或显式typed object_value；复用world.provenance_assessments评估来源独立性；保留90条relation_claim无upstream_refs原貌；补充修订级Evidence/G2快照、关系状态、权限分离、反证与撤销传播。共现不自动生成关系。
+- **KNO-017时间主张：** 在B3 §19.11复用各领域ClaimRevision及asserted_time_json，区分event_time、record_time、source_created_time、source_published_time、observation_time、decision_time、qualification_time、current_system_time；保留原始纪年、历法/换算版本、精度/区间/单边界/不确定性与竞争解释，不新建第二时间轴。
+- **KNO-018空间主张：** 在B3 §19.12复用world.historical_space_claims及ClaimRevision，分离文字位置、空间关系与几何主张；补齐method_ref、valid_extent、control_basis、spatial_reference、epistemic_status、rights/qualification/provenance目标语义。当前API-018/Repository明确geometryRenderable=false、PostGIS未安装、几何验证未实现；不补造坐标、不强制GIS化、不把旧historical_features域自动晋级。
+- **KNO-019视觉材料身份：** 在B3 §19.13复用world.visual_objects Anchor及ClaimRevision版本；明确VisualObject与DepictedEntity分离，精确回指SourceVersion/RawItem/ReadUnit/MaterialEvidence/Studio AssetRevision，区分视觉对象身份、描绘身份、材料真实性、权利/用途四轴；旧visual_assets/visual_entity_links/promotion gate不自动等同world.visual_objects。
+- **跨域联合合同：** 在B3 §19.14统一Anchor/ClaimRevision/证据快照/ProvenanceAssessment/G2/G3/依赖边/W10失效语义；主张版本、证据版本和资格用途/范围一致；先阻断受影响资格再重审；五类跨域场景覆盖身份拆分、事件/时间冲突、关系反证/同源、空间几何/权利撤回、视觉对应变更。
+- **第二轮交叉核对：** 对照D03 W01—W10、L3八表复用+必要扩展合同、历史空间Repository/API-018、API-013/014 qualified projection fail-closed、视觉旧域Migration及第三步数据证据。未发现另建第二Anchor/Revision/Dependency真源或将maturity当认识状态/G3；明确PostGIS未具备时只允许文字位置和空间关系，不宣称几何能力完成。该复核由同一执行主体完成，不构成独立Reviewer签署。
+- **B3唯一回写：** 同一文件路径/文档ID新增§19.9—§19.14，内容V1.36；Blob SHA c7f19270f34c53de92191677b6f9c2d3f058544d；提交27b9f0bfda88322d0324172b1317f3ac4408fcc4；回读确认五项KNO子条款、跨域合同及权限/状态补充存在。
+- **治理同步：** PLAN V3.24 Blob cff734320b6474f67f880ba524dcf9ef5608bd47；CURRENT V3.24 Blob e51fe103df4998603dc9f9dd7b98174425cbbece；AUTHORITY_INDEX新增§1.15，Blob 67155156ed7a7158b70276fbc0ec5dc213fbe98。三者均指向唯一B3 V1.36和下一批KNO-011—013。
+- **HOLD与授权：** 第三步11项生产HOLD仍A0/B9/C2，全部保留；未修改代码、Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、环境变量或部署；未派发本地工程施工、未启动STC整改、未执行生产写入、真实空间计算、视觉处理或公开发布。
+- **下一批：** KNO-011—013来源可回溯、证据/反证并存、认识状态管理；承接前四批来源/读取/证据/实体/事件/关系/时间/空间/视觉模型，不新建来源图、证据图或状态真源。前四批正式独立Reviewer签署限制持续记录。
+
