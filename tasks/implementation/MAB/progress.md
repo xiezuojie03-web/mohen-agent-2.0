@@ -4445,6 +4445,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **接线差异：** `apps/d00-authority/d01-authority.mjs`创建readerPool但无实际query/connect调用；D01—D05当前资格读取实际走attestorPool，Journal走journalPool。D01_GATE_READER数据库连接配置未形成真实身份验证证据。
 - **P1发现：** Studio四个SECURITY DEFINER函数`persist_private_director_plan`、`persist_private_submission_snapshot`、`persist_private_work_revision`、`private_work_rights_summary`为默认PUBLIC EXECUTE；D01 Attestor、mohen_gate_signer_m5_machine和mohen_app_runtime具有studio Schema USAGE。前三个persist函数未校验调用者Owner/签名会话，rights_summary未校验调用者Owner，构成P1权限暴露。仅确认可调用权限路径与函数定义，未实际调用、未写入，不声称已发生越权或泄露。生产撤权/函数整改需另行授权。
 - **Migration来源：** ledger共50条，最新20261209140000；D00/D01初始Journal源文件与登记版本不一致，D01初始及D02—D05 Journal迁移文件缺对应登记，但六张表/Policy实际存在；记录为来源链EVIDENCE_CONFLICT/NOT_VERIFIED。
-- **回写：** 生产差异台账V0.25新增§34；矩阵V5.03新增§4.55；PLAN V3.17新增§18.10.25；CURRENT V3.17及AUTHORITY_INDEX §1.1同步。308项初轮/独立复核计数不变。
+- **回写：** 生产差异台账V0.25新增§34；矩阵V5.03新增§4.55；PLAN V3.17新增§18.10.25；CURRENT V3.17及AUTHORITY_INDEX §1.1同步。统一审计文档提交：`bdf154b369df314f1ad5cb706cdb29a3edae847b`。308项初轮/独立复核计数不变。
 - **下一项：** 第十一项Runtime日志审查，覆盖请求、执行、异常、恢复、终态与审计关联；领域06—10既有成果不重复执行。完成后统一核验11领域并正式收口。
 - **阶段边界：** 第三步仍未收口；P1风险不在本步整改，未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量或部署。
