@@ -1,6 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.07
+版本：V3.08
+本版更新（V3.08 / 2026-12-14，第九项production_runs长期RUNNING只读审查）：台账V0.16 §26、矩阵V4.94 §4.47。Supabase候选项目中68条RUNNING全部超过30天且无finished_at；未关联Task/Event/Gate/Grant链。受控收口函数仅postgres可执行但未调用，development-only注释未落实为函数内过滤。因Vercel生产DB映射未证实，数据库记录生产身份HOLD；下一项进入第十项修订级依赖审查。
 本版更新（V3.07 / 2026-12-14，D01—D05数据库证据身份复核更正）：台账升至V0.15 §25.6。mohen-cloud本身日志标记env=prod，但未取得Vercel生产DATABASE_URL实际host/project ref，不能证明与主应用/D00 Authority部署对应；§25.1—§25.3数据库记录作为候选项目观测，生产真实运行证据身份HOLD。Vercel生产部署及环境变量名称/target独立确认；下一项继续第九项production_runs长期RUNNING审查。
 本版更新（V3.06 / 2026-12-14，D01—D05恢复链只读审查收口）：生产差异台账V0.14 §25、矩阵V4.92 §4.46。13条恢复授权全部已消费且当前过期；历史4条关联运行中1条完整PASS、3条HOLD，另有1条孤立D01授权。当前生产Cloud恢复开关与D01—D05 Issue Provider配置缺失，Local恢复分支未传from_stage/可信输入，当前恢复能力HOLD。下一项进入第九项production_runs长期RUNNING审查。
 本版更新（V3.05 / 2026-12-14，G5资格与Reviewer Binding关系生产复核收口）：生产差异台账升至V0.13 §24，矩阵升至V4.91 §4.45。按gate_code=G5过滤后，当前24条资格/23个对象，22条日历过期，2条通过共享函数，其中1条过期仍通过；WATCH 0条通过。Binding到期不自动撤销资格，Binding自身签发/撤销机制未证实。下一项按序进入D01—D05恢复链只读审查。
@@ -1529,3 +1530,15 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **结论：** §25.1—§25.3的Grant、Run、Task、Event、Journal、RLS/Policy及Migration数据只作为Supabase项目直接观测；其“墨痕生产真实运行证据”身份为HOLD，不计入已确认生产E2E。Vercel生产部署源码、环境变量名称/target及调用链证据仍有效，可独立确认当前Cloud恢复开关、D01 Issue URL及必要Credential缺项，当前恢复能力继续HOLD。
 - **授权边界：** 不读取或输出secret，不修改环境变量、部署、生产数据、Grant、Schema、Policy或权限。任何为确认连接映射而进行的写入或配置变更均须Owner另行授权。
 - **下一项：** 不新增阶段或任务节点，继续第九项production_runs长期RUNNING只读审查；候选Supabase项目数据与Vercel生产应用映射分栏记录，未确认前不得将候选项目行计为生产证据。
+
+
+### 18.10.22｜第三步第九项production_runs长期RUNNING只读审查（2026-12-14）
+
+- **数据库对象：** Supabase mohen-cloud（fwrhxddcpkibsnmddcfl）自身日志标记env=prod；但Vercel生产应用数据库映射仍HOLD，故本批数据库行仅作为候选项目直接观测。
+- **状态分布：** 152条production_runs：FAILED 16、HOLD 54、PASS 14、RUNNING 68；68条RUNNING全部finished_at为空、年龄超过30天（2026-11-07至11-13），67条current_stage为空、1条D00。
+- **关联审查：** 68条均无root_task_id、无Task checkpoint、无research_events、无Gate audit/candidate、无Owner review、无D00或D01—D05 Grant；65条有project_id并对应3个ACTIVE项目，3条scope为空。仅1条关联source.read_runs且status=done、qualification=UNASSESSED、无G0决策。
+- **受控收口函数：** 候选项目Migration ledger登记20261118123000；control.m5_reconcile_legacy_unclaimed_run为SECURITY DEFINER，仅postgres可执行。函数对超24小时、未claim的RUNNING记录按production_failed事件写FAILED，否则写HOLD。68条当前均无payload.run_id事件，若调用将被写为HOLD；本轮未调用。
+- **新增风险：** Migration注释称仅开发记录，但函数体未验证development-only项目/环境标记，依赖postgres独占权限与人工筛选。任何批量调用均须Owner单独授权；不自动更改68条状态。
+- **证据限定：** 上述数据库数据的墨痕生产身份HOLD，未计入生产E2E；Vercel部署/环境变量与Supabase数据库映射未证实。历史运行记录、状态和函数定义均可在候选项目内复查。
+- **回写：** 台账V0.16 §26、矩阵V4.94 §4.47、PLAN V3.08 §18.10.22、CURRENT V3.08、AUTHORITY_INDEX §1.8、progress同步。本批只读查询及GitHub文档回写，不修改生产/候选数据库业务状态、环境变量、Schema、Migration、应用代码或部署。
+- **下一项：** 按既定顺序进入第十项修订级依赖审查：dependency_refs、Claim revision绑定、资格撤权及依赖传播。

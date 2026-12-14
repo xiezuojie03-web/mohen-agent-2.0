@@ -4399,3 +4399,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **更正结论：** 13条Grant、4条Run、Owner/Task/Event、Journal/RLS/Policy及Migration账本事实仅属于该Supabase项目直接观测；其“墨痕生产真实运行证据”身份HOLD。Vercel生产部署源码、环境变量名称/target仍可独立确认。原D01—D05审查结果保留，不重复执行；生产映射缺口已记录于台账V0.15 §25.6、矩阵V4.93 §4.46补充、PLAN V3.07 §18.10.21。
 - **B3并发保护：** 提交8d34fab6仅改动CURRENT、AUTHORITY_INDEX、PLAN、矩阵和生产差异台账；未改B3施工图、B3报告或KNO审查条目，第四步成果保持原样。
 - **下一项：** 继续第九项production_runs长期RUNNING只读审查；对mohen-cloud中的运行记录先标候选项目观测，未证明Vercel数据库映射前不得记为生产证据。
+
+
+## 2026-12-14｜第三步第九项production_runs长期RUNNING只读审查
+
+- **权威输入：** main HEAD c60fa81c18de3127b0206f91d737acb0cfd2c3a9；PLAN V3.07、矩阵V4.93、生产差异台账V0.15。数据库只读查询对象为Supabase mohen-cloud（fwrhxddcpkibsnmddcfl）；其Vercel生产应用映射仍HOLD。
+- **状态分布：** 152条production_runs：FAILED 16、HOLD 54、PASS 14、RUNNING 68；68条全部无finished_at且启动超过30天，67条current_stage为空、1条D00。68条均为attended/mohen.six-stage.v1。
+- **关联结果：** 68条无root_task_id、无Task checkpoint、无research_events（task_id及payload.run_id均0）、无Gate audit/candidate、Owner review、D00或D01—D05 Grant；65条有project_id并关联3个ACTIVE项目，3条scope为空。仅1条source.read_runs记录status=done，但qualification=UNASSESSED且无G0决策。
+- **受控函数：** m5_reconcile_legacy_unclaimed_run存在，Migration 20261118123000已登记，SECURITY DEFINER且仅postgres可执行；函数会将无production_failed事件的过期未认领RUNNING记录写为HOLD。68条均满足当前函数的年龄/未claim/无事件条件，但函数体没有development-only过滤。函数未调用，未改变任何状态。
+- **证据边界：** 所有数据库数据仅为Supabase项目直接观测，未证实与Vercel生产部署的DATABASE_URL映射，故生产身份HOLD；Vercel生产应用的运行日志/业务连接映射仍NOT_VERIFIED。任何状态修复或函数调用需Owner单独授权。
+- **回写：** 台账V0.16 §26、矩阵V4.94 §4.47、PLAN V3.08 §18.10.22、CURRENT V3.08、AUTHORITY_INDEX §1.8。本批只读审查与GitHub文档回写，未修改生产/候选数据库数据、Schema、Policy、GRANT、环境变量、Runtime、应用代码或部署。
+- **下一项：** 第十项修订级依赖审查：dependency_refs、Claim revision绑定、资格撤权及依赖传播。

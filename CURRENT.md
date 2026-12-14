@@ -2,18 +2,18 @@
 
 更新时间：2026-12-14（UTC+8）
 
-## 当前权威状态（V3.07校准快照）
+## 当前权威状态（V3.08校准快照）
 
-- 唯一总体施工计划：tasks/implementation/MAB/PLAN.md V3.07；当前执行链与依赖以PLAN §18.10为准。
+- 唯一总体施工计划：tasks/implementation/MAB/PLAN.md V3.08；当前执行链与依赖以PLAN §18.10为准。
 - 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md 内容V1.29（正文设计基线V1.24）；第四步KNO-001—026反向审查26/26已收口，B3正文尚未补图。
 - 阶段B：B0—B5成果已由Owner正式签署，继承，不重开。
 - 阶段C：仅STC-00—STC-06；STC-06仍是全平台集成、回归、最终验收与Owner签收门。真实运行验证是STC-06内的证据要求，不新增阶段。
 - M5继承原则：已有真实代码、服务、数据、Runner/Registry、状态机、发布链和生产数据优先KEEP/ADAPT；PDW/R4是体验与接续升级，不是重新开发M5。
-- 308项矩阵：V4.93，初轮审计308/308；总体判断部分实现283、未实现20、实现异常5；按唯一能力ID独立复核308/308，剩余0项；E2E 308项均无法验证。B3反向审查KNO-001—026见§4.35、§4.36、§4.38—§4.39；第三步生产证据见§4.37、§4.40—§4.46；不改变308项复核计数。Blob以本次提交回读为准。
-- 生产差异台账：V0.15；§18原件/来源证据链，§19 WATCH，§20 Personal身份/对象/权限/备份，§21全域权限安全，§22 G5资格/撤销/消费者，§23 Studio正式发布链，§24 G5与Reviewer Binding关系复核，§25 D01—D05恢复授权与生产恢复链；V0.6及更早版本保留为历史基线。生产审查只读，任何生产写入、迁移、RLS/GRANT/Storage/Runtime/部署均需单独授权。
+- 308项矩阵：V4.94，初轮审计308/308；总体判断部分实现283、未实现20、实现异常5；按唯一能力ID独立复核308/308，剩余0项；E2E 308项均无法验证。B3反向审查KNO-001—026见§4.35、§4.36、§4.38—§4.39；第三步生产证据见§4.37、§4.40—§4.46；不改变308项复核计数。Blob以本次提交回读为准。
+- 生产差异台账：V0.16；§18原件/来源证据链，§19 WATCH，§20 Personal身份/对象/权限/备份，§21全域权限安全，§22 G5资格/撤销/消费者，§23 Studio正式发布链，§24 G5与Reviewer Binding关系复核，§25 D01—D05恢复授权与生产恢复链；V0.6及更早版本保留为历史基线。生产审查只读，任何生产写入、迁移、RLS/GRANT/Storage/Runtime/部署均需单独授权。
 - 当前任务链：第一步权威指针校准完成；第二步308项定向独立复核308/308收口；第三步生产真实运行证据只读审查继续；第四步B3反向审查26/26收口；第五步必要施工依据补充/整改准入尚未启动。第三步按11项既定顺序推进，不新增阶段或任务节点。
-- **当前活动任务：** 第三步第七项Studio正式发布链复测、G5资格/Reviewer Binding复核、第八项D01—D05恢复链审查均已形成正式记录。D01—D05的13条授权、4条运行及Task/Event关联是Supabase项目mohen-cloud内直接观测；项目自身env=prod已确认，但其与Vercel主应用/D00 Authority生产DATABASE_URL的映射未证实，生产证据身份HOLD。Vercel生产配置已确认Cloud开关、D01 Issue URL及必要Credential缺项，Local恢复分支忽略from_stage/可信输入，当前恢复能力HOLD。
-- **下一项：** 第九项production_runs长期RUNNING只读审查；候选Supabase项目数据与Vercel生产应用映射分栏记录，未确认前不得计为生产证据。
+- **当前活动任务：** 第三步第七项Studio正式发布链、G5资格/Reviewer Binding、第八项D01—D05恢复链、第九项production_runs长期RUNNING均已形成审查记录。Supabase候选项目有68条RUNNING超过30天且无finished_at，未关联Task/Event/Gate/Grant链；仅1条D01读取子记录已完成但UNASSESSED。受控收口函数仅postgres可执行且未调用，development-only过滤缺失。上述数据库记录生产身份HOLD；Vercel生产配置缺项仍独立确认。
+- **下一项：** 第十项修订级依赖审查：dependency_refs、Claim revision绑定、资格撤权及依赖传播；候选Supabase项目数据与Vercel生产应用映射继续分栏记录。
 - 第三步已复测原件Storage/D00—D02来源证据链、WATCH会话/进度、Personal身份/对象/权限/备份、全域权限安全、G5资格/撤销/消费者及Studio正式发布链。Vercel实际DB连接角色、PostgREST exposed schemas、Personal真实登录态API、当前备份/还原、G5 Migration来源、Reviewer Binding自身签发撤销机制、Vercel实际DB连接身份、Studio发布链真实登录态POST及Runtime完整回执仍有NOT_VERIFIED/HOLD。
 - 本轮只读生产审查和审计文档回写；未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/Storage/Runtime/环境变量或部署。第三步收口不等于生产验收通过或STC-06通过。
 - tasks/implementation/MAB/CURRENT.md在main不存在；不创建平行状态文件。本文件为根状态镜像，PLAN仍是唯一施工权威。

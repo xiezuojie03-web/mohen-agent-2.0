@@ -634,3 +634,11 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **项目身份：** Supabase mohen-cloud（fwrhxddcpkibsnmddcfl）本身ACTIVE_HEALTHY且日志标记env=prod；但Vercel主应用/D00 Authority生产DATABASE_URL实际host/project ref未取得，pg_stat_activity和最近24小时postgres_logs未提供业务登录角色映射证据。
 - **结论：** D01—D05数据库授权、运行、任务、事件和Journal数据仅作为该Supabase项目直接观测；其墨痕生产业务数据身份HOLD。Vercel生产部署源码与环境变量名称/target属于独立已确认部署证据，当前恢复配置缺项及Local恢复分支问题继续HOLD。
 - **下一项：** 第九项production_runs长期RUNNING只读审查；未确认数据库映射前不将候选项目记录计为生产证据。
+
+
+## 1.8｜2026-12-14第三步第九项production_runs长期RUNNING只读审查
+
+- **唯一审计证据：** 生产差异台账V0.16 §26；矩阵V4.94 §4.47；PLAN V3.08 §18.10.22。
+- **候选项目观察：** 68条RUNNING均超过30天且无finished_at，均未关联Task/Event/Gate/Grant；仅1条source.read_runs子记录已完成但UNASSESSED。Supabase项目自身env=prod，但Vercel生产DB映射仍HOLD。
+- **受控函数：** legacy reconciliation函数存在、仅postgres可执行且未调用；函数体未落实development-only过滤，任何状态收口需Owner单独授权。
+- **下一项：** 第十项修订级依赖审查。本索引仅导航，不替代PLAN、台账或矩阵正文。
