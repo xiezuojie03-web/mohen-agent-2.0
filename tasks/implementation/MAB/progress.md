@@ -5221,3 +5221,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **权威同步：** PLAN更新至V3.30 §18.10.38，Blob 2d874f3a1107bf6178c39c19b552882c721e4e5e；AUTHORITY_INDEX新增§1.24，Blob d38e956cf00f1db8241b15408ea6746daec07a7d。CURRENT顶部状态镜像随后更新。
 - **未完成/禁止越界：** 第三步86项生产验证和85项触发补证未执行；第四步195项B3能力级分类未执行；25项Mapping未建立关系继续保留；正式独立Reviewer签署PENDING；Owner审阅与后续授权待定。MAB第五步继续暂停。未修改B3 V1.39、应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；未执行生产写入、数据回填或工程整改。
 - **下一步：** 将六项成果提交Owner审阅。未经Owner明确授权，不启动第三步生产验证、第四步195项能力级B3分类施工或MAB第五步。
+
+
+## 2026-12-15｜MAB第三步补充执行正式授权｜启动核验与首批准入阻断
+
+- **Owner授权：** Owner于本回合正式授权启动《MAB第三步补充执行｜基于第二至第四步308项统一承接矩阵的第三步必要验证、触发补证与关系收口》。本条不授权第四步或第五步。
+- **起始main HEAD：** d7d6525603007ffd1a2e684c76780f29d4e34dd5。
+- **固定入口读取：** AGENTS.md Blob 4912376c9a5c064f151ba6be080ebc84e7e1c80d；PLAN.md V3.30 Blob 2d874f3a1107bf6178c39c19b552882c721e4e5e；CURRENT.md Blob 41ab02fdb246e9cc08f6f8f3d2098508e653132e；AUTHORITY_INDEX.md Blob d38e956cf00f1db8241b15408ea6746daec07a7d；TASK_EXECUTION_PROTOCOL.md Blob 097419cf0d3b1c2aac16eb918d34f32d1d0f083e；progress.md起始Blob 2d4f7ead647998a731a3f349230487b22f8f7d55。CURRENT顶部核验HEAD为27ddcd4a9932386ae787358979bb2ea52392799a；本轮核对其后main提交，确认六项准备成果和当前Owner授权前状态未被其他新事实覆盖，CURRENT需按本条更新。
+- **正式输入读取：** 308项统一关系总矩阵V0.2 Blob 4ef6f9dda053e824c809f8b8b9b377bc67b92d71；第三步补充清单V0.1 Blob 3a3f829723b142d39c45f28a74aeb8dd3c092281；统一核定报告V1.1 Blob e1fc382cdd49a48d8b37e19190eddda1c1bc7e94；第六项交叉复核报告V0.1 Blob 4b00908d22783af90a43e2cf3b6828a5a528adec；40项Mapping双向核验报告V0.1 Blob db1627898b979626c9408eb6bca605d5774563e1；六项B3分类裁决报告V0.2 Blob d0463abe6784a39f38703b4cb3d66f336cdb04a0。
+- **机器复算：** 第三步清单308条、308个唯一ID；必须验证86项（第二步Ⅱ类且承接II）；触发补证85项（第二步Ⅲ类、承接II且清单标记触发补证）；关系候选79项；G类HOLD 229项。四类不是相加关系；86/85互斥合计171。I=137、II=171。13项未触发证据全部属于I路径。
+- **Vercel只读核验：** 项目mohen-agent-2-0（prj_nzfi9XWLJKuIMxWGKmYUrNpcyLtV），Production READY部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，别名mohen-agent-2-0.vercel.app，源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1。最新部署记录若干为CANCELED，但正式别名仍指向该READY部署。GitHub比较7c301d1...d7d6525共812个提交，变更文件为治理/报告/B3文档，无应用代码文件变更。最近50分钟Vercel Production Runtime Logs无日志返回。
+- **Supabase只读核验：** 唯一连接项目mohen-cloud（project ref fwrhxddcpkibsnmddcfl）状态ACTIVE_HEALTHY、Postgres 17.11；但没有取得Vercel Production DATABASE_URL与该项目ref的可验证映射，仍是候选项目，不得用其记录证明生产能力。项目结构工具返回Critical advisory：11张表RLS未启用（publication.publication_schedules、studio.work_revisions、studio.director_plans、control.artifact_content_columns、studio.submission_snapshots、studio.execution_controls、studio.execution_control_events、publication.editorial_decisions、publication.publication_snapshots、publication.withdrawals、control.consumption_blocks）。仅记录为候选项目风险；不推断生产暴露，不修改RLS/GRANT。
+- **浏览器通道核验：** TinyFish生产主页只读浏览任务未启动，返回非可重试错误：钱包余额-$0.04、最低充值$10；本轮未充值、未触发支付。现有“MoHen production audit”浏览器档案未记录已登录站点，未确认可用登录态。未尝试登录或使用未经确认的档案。
+- **本轮实际完成：** 仅完成权威读取、清单复算和只读环境准入核验；未执行能力级生产验证或触发补证。86项均NOT_RUN/HOLD（0 PASS、0 FAIL）；85项均NOT_VERIFIED/HOLD（0已确认触发、0已确认未触发）；79项未完成逐项关系判定；229项G类HOLD原样保留。首批未开始，不能记作验证通过。
+- **阻断及责任：** ①生产浏览器自动化受TinyFish钱包余额不足阻断，需Owner明确授权新增至少$10费用并完成站点登录态确认；②生产数据库身份映射缺证，需取得Vercel Production部署与Supabase项目ref对应证据。未解除前，所有依赖该浏览器/生产DB的能力保持HOLD/NOT_RUN。
+- **边界：** 未修改B3 V1.39、应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；未执行生产数据写入/回填、权限变更、Gate签发或新增费用。第四步未启动，第五步继续暂停。
+- **计划/索引/状态同步：** 新增PLAN §18.10.39，登记Owner授权及当前准入阻断；AUTHORITY_INDEX新增§1.25；CURRENT顶部状态镜像更新。本条追加为本轮过程回执。
+- **下一动作：** 等待Owner确认是否授权TinyFish最低充值并完成MoHen生产站点登录态；继续只读核验生产数据库映射。解除阻断后按能力ID顺序进入第一批。
