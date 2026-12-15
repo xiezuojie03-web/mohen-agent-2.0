@@ -5166,3 +5166,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **当前状态：** 第1项已形成V0.1工作底稿并完成结构校验，尚待后续独立复核及最终定稿；第2项尚未开始。下一步按Owner顺序定点解决六项分类冲突。
 - **边界：** 未修改B3正文、PLAN、应用代码、数据库、Storage、Runtime、权限、生产配置或部署；未执行第三步/第四步新增实质施工；第五步继续暂停。
 
+## 2026-12-15｜六项B3分类冲突定点复核｜第二项完成（待第六项独立复核）
+
+- **执行依据：** PLAN V3.29 §18.10.37；Owner明确的六项实际施工顺序第2项。
+- **裁决规则：** 按B3 V1.39及其明确引用的专业合同判断设计依据完整程度；生产证据HOLD单独记录；某一专项批次未取得直接证据不得推翻全平台其他领域已有的直接设计依据。
+- **统一分类结果：**
+  - 第4类“设计依据部分覆盖”：ADM-012、WAT-011（2项）。
+  - 第5类“工程实现缺陷，但设计依据完整”：ADM-031、XWK-015、XWK-017、XWK-020（4项）。
+- **关键校准：**
+  - ADM-012：第二批B第6类是生产HOLD；B3 A-02/A-05已有部分设计依据，故统一为第4类；第五批C第7类只代表领域01/02专项无直接证据。
+  - ADM-031：第四批D原第4类经B3 A-03及SECURITY §12.3、API §10.5、PERSISTENCE §6.3全合同反查，校准为第5类；设计已规定Reviewer/Owner/Gate分离，当前独立签核和发布链未闭合属于工程/生产问题。
+  - WAT-011：B3 W-01/§11.8.6有章节、出处和EvidenceDrawer设计，但公开原件、ReadUnit、Claim/Evidence聚合回查未完整，保留第4类。
+  - XWK-015：B3 W-03及API/SECURITY/PERSISTENCE合同已规定Owner/Revision/device隔离、迁移和孤儿隔离，生产Schema不匹配属于第5类；生产HOLD不解除。
+  - XWK-017：B3 W-01/C-04已规定唯一发布链、精确WorkRevision、PublishedPointer和G5逐请求检查，当前指针/消费链未闭合属于第5类。
+  - XWK-020：B3 §19.15.2—§19.15.7已定义Studio AssetRevision/WorkRevision与dependency_edges的TypedRef桥接、Revision绑定和失效追踪；964条历史边缺绑定属于第5类。
+- **正式报告：** `tasks/results/MAB/MAB_六项B3设计依据分类冲突定点复核与统一裁决报告_20261215_V0.1.md`，Blob SHA `53011e886beb22d98d9b2f8437797440c83c5cb2`。
+- **矩阵回填：** `tasks/results/MAB/MAB_第二至第四步308项唯一能力跨阶段继承关系总矩阵_20261215_V0.1.csv`，已增加六项统一分类、裁决理由、独立生产状态、专项证据范围和裁决来源定位；当前Blob SHA `4d2d8da24b7e8b380fd7aea66d512be3e92aefa5`。
+- **状态：** 第二项定点裁决完成，六项均标记`PROVISIONAL_RESOLVED_PENDING_STEP6_REVIEW`；第六项独立复核前不把本次裁决宣称为最终签收。
+- **边界：** 未修改B3、代码、数据库、Storage、RLS/GRANT、Runtime或生产配置；未将六项分类裁决转化为新增第三步/第四步生产施工授权。下一项按Owner顺序进入第三步补充执行清单编制。
+
