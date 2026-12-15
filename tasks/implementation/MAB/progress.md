@@ -5246,3 +5246,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Vercel环境变量只读检查：** 项目Production target存在三个数据库连接变量：MOHEN_PRIVATE_WORKER_DATABASE_URL、MOHEN_PRODUCER_DATABASE_URL、MOHEN_GATE_MACHINE_DATABASE_URL；另有对应密码变量。非解密读取确认其类型均为encrypted。未请求解密、未读取/输出任何数据库凭据，也未通过这些变量连接数据库。
 - **结果：** 仅凭变量名称无法确认其实际Supabase host/project ref；生产数据库身份映射仍未闭合。不能据此把mohen-cloud候选项目认定为Production DB。
 - **边界：** 不解密任何生产密钥/数据库凭据，不执行数据库连接或查询，不变更环境变量；保持现有HOLD/NOT_RUN状态。
+
+
+## 2026-12-15｜Owner决定不充值｜替代验证通道与数据库身份结论纠偏
+
+- **Owner明确决定：** 不为TinyFish浏览器验证通道充值；本轮及后续第三步不得以支付最低$10作为默认前置条件，不新增此项费用。
+- **纠正上一轮措辞：** “生产数据库身份阻断”不是已证实的生产故障。事实是：ChatGPT当前Supabase连接器能访问mohen-cloud（project ref fwrhxddcpkibsnmddcfl，ACTIVE_HEALTHY）；Vercel Production项目有MOHEN_PRIVATE_WORKER_DATABASE_URL、MOHEN_PRODUCER_DATABASE_URL、MOHEN_GATE_MACHINE_DATABASE_URL三个加密URL变量，但未取得其目标project ref。由此只能确认两个访问面的映射尚未证明，不能说生产数据库不存在、异常，或此前对话环境不可用。
+- **敏感信息边界：** 不解密/输出/复制生产数据库凭据，不要求Owner提供密码或连接串。后续优先通过脱敏project-ref、现有项目元数据、Vercel/Supabase只读日志和本地执行方环境核验闭合映射。
+- **替代验证路径：** ①GitHub：核验CI、测试结果、源码与证据定位（只能作辅助证据，不以源码存在代替运行）；②Vercel：核验部署源提交、部署状态、Production Runtime/Function Logs及现有只读HTTP/API端点；③Supabase：对已连接项目执行只读SQL、查询数据库日志和真实对象状态，明确标记为候选环境证据，映射闭合前不得冒充生产证据；④无登录态的公开HTTP/API健康端点可由现有工具只读探测；⑤需要登录态、实际页面交互和真实用户操作的能力逐项转LOCAL_EXECUTOR_REQUIRED，由本地执行方完成。
+- **本地执行分流要求：** 每项必须给出能力ID、真实环境/账号前置条件、精确操作步骤、预期结果、证据采集（脱敏截图、请求/响应摘要、对象ID、时间、日志定位）、状态和失败关闭条件。凡涉及生产写入、权限变更、发布或超授权操作，仍保持HOLD并另行授权；不得借本地执行绕过安全边界。
+- **继续执行原则：** 数据库身份映射缺口不是86/85项整体阻断。按能力ID逐项判断证据依赖；不依赖生产DB的能力继续做；依赖生产DB但无法确认目标环境的项目单项HOLD；候选mohen-cloud上的检查仅标为候选环境证据。
+- **当前本轮状态不变：** 86项尚无PASS/FAIL，85项尚无触发判定，79项尚未逐项收口，229项G-HOLD保留。以上替代方案是下一轮实际执行策略，不把方案本身记作验证完成。
