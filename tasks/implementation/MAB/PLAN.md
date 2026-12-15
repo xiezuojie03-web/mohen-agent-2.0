@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.33
-本版更新（V3.33 / 2026-12-15，第三步13项本地定点只读补证复核）：新增§18.10.43，对13项（PER-021、ADM-030、AST-011、GAT-007、XWK-016、DLG-007、DLG-008、KNO-021、KNO-022、STD-D01、STD-D04、XWK-019、XWK-020）完成既有证据只读复核；因无可复用既有生产会话且禁止新建登录/会话，13项均以LOCAL_SESSION_UNAVAILABLE停止新取证，有效新证据0项，建议PASS 0/NOT_VERIFIED 13/HOLD 0。V0.4台账追加4列仅同步13行，原103列与其他类别计数不变；86项仍40 PASS/41 NOT_VERIFIED/5 HOLD，85项仍85 NOT_VERIFIED，79项分类不变，229项G-HOLD解除0项。第三步仍NOT_READY，第四步未启动，第五步继续暂停。
+版本：V3.34
+本版更新（V3.34 / 2026-12-15，第三步剩余证据云端最终收口与准出预审）：新增§18.10.44，复核GitHub main、Vercel Production部署/构建/Runtime日志、Supabase候选项目结构/迁移/历史对象与日志；确认Production部署与Git提交对应，但数据库身份映射未闭合；候选项目历史记录不能关联85项能力级触发条件。86项仍40 PASS/41 NOT_VERIFIED/5 HOLD，85项0触发/0未触发/85无法判定，79项B9/C10/D13/E47不变（D13不重复审查），229项G-HOLD解除0项；本轮新增合格Production证据0项，第三步NOT_READY。新增V0.5 308项台账、79/86/85/229逐项矩阵及最终预审报告；第四步未启动，第五步继续暂停。
 本版更新（V3.32 / 2026-12-15，第三步云端补充审查与关系逐项收口）：新增§18.10.42，形成V0.4逐项执行台账、云端补充审查报告及13项本地定点只读补证包；85项触发状态0已确认触发/0已确认未触发/85无法确定，86项剩余46项保持41 NOT_VERIFIED/5 HOLD，79项按B9/C10/D13/E47逐项分类，229项G-HOLD一致性复核无解除。第三步仍未准出，第四步/第五步不启动。\n本版更新（V3.31 / 2026-12-15，第三步本地一次性交接成果独立复核）：本地执行方已完成171项逐项检查并提交脱敏证据；独立复核将3项证据不足的本地PASS降级，当前86项为40 PASS/41 NOT_VERIFIED/5 HOLD，85项全部NOT_VERIFIED；新执行台账V0.3区分本地原始结果与独立复核状态。另登记GET懒创建Principal的生产写入副作用及登录会话边界偏差。第三步未准出，第四步/第五步不启动。详见§18.10.41。
 本版更新（V3.29 / 2026-12-15，第二至第四步继承关系统一核定与第五步暂停）：依据Owner最新指令，MAB第五步正式暂停，停止KNO-007/KNO-021及后续设计补充、独立复核和准入清单施工；已写入B3 V1.39的成果保留、不回滚，但暂不作为继续施工授权。现有第二步—第三步专项审计及第四步影响评估成果已完成部分继承关系核查，但仍有A-G中G=229、308×11矩阵3216格待核实、第四步308能力级B3分类及40项Mapping双向关系未全量收口等问题。当前任务改为先统一核定第二、第三、第四步308项能力继承关系，形成唯一跨阶段关系总矩阵；再据此形成第三步必要补充和第四步必要补充清单，按序执行。I类137项直接进入第四步，II类171项先进入第三步再进入第四步；98项A/B/C、A-G、第二步Ⅰ/Ⅱ/Ⅲ/Ⅳ、B3七类及40项Mapping保持不同统计维度。详见§18.10.37及正式报告。第五步恢复须待第二至第四步关系核定、第三/第四步必要补充收口并经Owner重新授权。
 本版更新（V3.28 / 2026-12-14，第五步生产证据数量复核闭环）：统一修正§18.10.32—§18.10.35与B3 V1.39的当前有效生产数量；world.claim_revisions 97条（均缺epistemic_status，8条asserted_time_json非空），world.relation_claims 89条（time_scope/space_scope为空对象），world.events 0条、world.changes 55条、world.visual_objects 14条且均today_photo、world.historical_space_claims 0条。B3 V1.39最终Blob SHA 9765a49514d01fb382b7129dd12a47f2a2044e4b。前述只校正审查数据，不改变设计结论或解除HOLD。第六批KNO-004/005设计不变；正式独立Reviewer签署仍PENDING。下一批按既定顺序KNO-007、KNO-021。
@@ -1854,3 +1854,20 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **正式成果：** `tasks/results/MAB/MAB_第三步剩余任务本地定点只读补证报告_20261215_V0.1.md`；更新后V0.4台账Blob `833dae6c8a97913497703f20113d8c24c38781cb`、Git存储blob SHA-256 `1fea1441bcc14351e4765420ed50119b0d6a0765126d3488a0f51c4346a1524a`（工作区检出CRLF字节SHA-256 `df9076479ff76e06c34944731edaf1c08d5e00aee023e419007f697ce114ad1b`）。
 - **阶段准出：** 第三步仍NOT_READY；无本次证据改变准出判断。正式独立Reviewer签署及Owner阶段验收仍待；第四步未启动，第五步继续 `MAB_STEP5_PAUSED_BY_OWNER`。既有Principal懒创建副作用与会话偏差未清理/回滚/撤销。
 - **下一动作：** 如需关闭13项，须Owner另行授权既有Production只读会话或云端只读通道（Production DB身份映射闭合后）读取既有对象/回执，不得新建会话、对象或样本；85项等待完整历史生产日志与Production DB身份映射。本次任务完成后停止，不自动启动其他批次或第四/第五步。
+
+
+### 18.10.44｜第三步剩余证据云端最终收口与准出预审（2026-12-15）
+
+- **Owner授权与边界：** 承接Owner本轮《MAB第三步剩余证据云端收口与准出准备》授权。仅使用GitHub main、既有Vercel Production部署/构建/可用Runtime日志、既有Supabase项目元数据/数据库结构/迁移/可用历史日志与对象引用进行只读核查；不创建浏览器登录会话、不读取或解密密钥、不支付服务、不新增环境变量、不进行生产写入/删除/迁移/权限修改、不创建测试数据/账号、不修改M5应用代码或B3，不重验40项PASS，不重复13项本地补证，不解除G类HOLD，不启动第四步或第五步。
+- **GitHub基线：** 起始main HEAD e0b00dd917f2f2ef5a1dfcc8e264f6a64cfd645c；第三步V0.4台账Blob 833dae6c8a97913497703f20113d8c24c38781cb，既有Git存储SHA-256 1fea1441bcc14351e4765420ed50119b0d6a0765126d3488a0f51c4346a1524a；308×11关系矩阵Blob ab707ae0e16e9a7e699755fb0afc6300f28cfc79。Production部署源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1至起始HEAD的GitHub比较共150个文件变更（7 modified、143 added），应用源代码文件为0；该事实不证明Production数据库身份。
+- **Vercel部署核查：** dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM仍为READY Production部署，源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1，别名mohen-agent-2-0.vercel.app及mohen-agent-2-0-napoles1.vercel.app；最新记录dpl_2ArfvpqJdt8bTnufJfY2v4m6C1s4来自038f2228ca2f9e21c31b24549e17541be6fc3313，状态CANCELED，平台原因Skipping unaffected projects，不视为构建失败或新Production版本。既有构建日志显示部署完成。最近30分钟Runtime Logs无记录，当前项目无既有Log Drain，Hobby日志保留窗口1小时。
+- **数据库身份映射：** Production目标下三个数据库连接变量MOHEN_PRODUCER_DATABASE_URL、MOHEN_PRIVATE_WORKER_DATABASE_URL、MOHEN_GATE_MACHINE_DATABASE_URL均为encrypted；本轮不解密。候选Supabase项目fwrhxddcpkibsnmddcfl虽为ACTIVE_HEALTHY，但无安全、非秘密的既有元数据将其project ref映射至Vercel Production连接。身份映射继续HOLD。
+- **Supabase候选证据：** 候选项目177张表、50条迁移账本记录（最新20261209140000）；Production源提交仓库中有126个migration SQL文件。文件名与迁移账本不一一对应，不能据此判断迁移失败或Production身份。候选项目11张业务表RLS未启用，风险保留但不归因为已证实Production暴露，本轮不修改。候选项目可见历史对象：gate_audits 820、research_events 465、study_asset_receipts 535、execution_receipts 28、private_originals 97、published_pointers 6、dependency_edges 964，时间范围主要至2026-12-09；相关JSON payload/details未发现可直接关联本次85项的capability_id。近24小时候选日志686条（Supavisor576、PgBouncer72、PostgreSQL31、PostgREST7）；旧窗口2026-12-08T15:00Z至2026-12-09T15:00Z查询无记录。候选项目证据不得升级为Production证据。
+- **86项：** 40 PASS原样继承且不重验；41 NOT_VERIFIED未发现新合格Production证据；5 HOLD无新授权解除条件。状态不变。
+- **85项：** 0确认触发、0确认未触发、85无法判定；全部保持NOT_VERIFIED。当前日志或候选项目历史对象不得替代原触发时间窗及能力ID级证据。
+- **79项：** B9范围级列举未形成能力级关系；C10当前安全域映射保留但历史SEC编号别名无法逐项还原；D13继承第四步已确认直接关系、不重复审查；E47关系明确但Production证据仍HOLD。本轮新关闭关系缺口0项。
+- **229项G-HOLD：** 229/229仍A-G=G且HOLD，解除0；I路径118、II路径111；与86项重叠43、与85项重叠68、与79项交集0。G类关系证据分类不等同Gate G5资格状态，能力PASS或Gate审计记录不自动解除HOLD。
+- **11领域与证据完整性：** 11/11领域级审查记录存在，状态AUDIT_COMPLETE_WITH_HOLDS；308×11矩阵3388格中直接65、间接63、跨域44、无依赖0、待核实3216。13项本地证据README列14个SHA-256条目且14个文件路径存在；本轮未重算全部二进制文件SHA-256。Vercel部署由deployment ID/commit SHA定位；Supabase日志无逐记录可下载哈希包，历史Production证据哈希完整性未满足逐项独立复核。
+- **正式Reviewer/Owner：** 正式独立Reviewer签署仍PENDING；第三步最终Owner阶段验收未记录。部署READY、数据库对象存在和执行方自检均不得替代。
+- **实际变更与结论：** 形成云端既有证据最终可获得性报告、79/86/85/229逐项矩阵、最终准出预审报告及308项V0.5台账；原V0.4的107列逐格继承，新增3列仅记录本轮云端证据日期/引用/结论。新增合格Production证据0项；第三步最终预审NOT_READY。READY_WITH_LIMITATIONS不是PLAN定义的能力/阶段状态，本轮不创造该状态。
+- **后续安排：** 第三步仍为唯一活动阶段。只有获得可验证的Production数据库身份映射、完整历史事件/回执和能力ID级关联证据后，才按原标准逐项复核；B9需要能力级关系依据、C10需要历史SEC映射原始记录、E47需要Production证据。229项G-HOLD继续保留。正式Reviewer独立签署和Owner阶段验收仍待。第四步/第五步不启动。
