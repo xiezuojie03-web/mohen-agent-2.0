@@ -11,7 +11,7 @@
 - **承接路径：** I类137项直接进入第四步；II类171项先进入第三步再进入第四步。86项必须验证与85项触发补证互斥，合计171项；79项和229项为独立交叉维度，不相加。13项未触发证据属于I类，保留且不重验。
 - **第三步既有审查：** 11/11领域级审查已完成，状态AUDIT_COMPLETE_WITH_HOLDS；本次不重做领域级审查。
 - **本次实际进度：** 权威入口读取、正式成果核对、308项清单复算及生产环境只读核验已完成；能力级验证尚未开始。86项：0 PASS、0 FAIL、86 NOT_RUN/HOLD；85项：0已确认触发、0已确认未触发、85 NOT_VERIFIED/HOLD；79项未完成逐项判定；229项G-HOLD原样保留。
-- **生产环境：** Vercel当前Production READY部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1；该提交至本轮main的比较仅包含文档类变更。Supabase mohen-cloud（fwrhxddcpkibsnmddcfl）为ACTIVE_HEALTHY候选项目，但与Production部署的数据库身份映射未闭合，不作为生产证据。
+- **生产环境：** Vercel当前Production READY部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1；该提交至本轮main的比较仅包含文档类变更。Supabase mohen-cloud（fwrhxddcpkibsnmddcfl）为ACTIVE_HEALTHY候选项目，但与Production部署的数据库身份映射未闭合，不作为生产证据。Vercel Production仅能确认存在MOHEN_PRIVATE_WORKER_DATABASE_URL、MOHEN_PRODUCER_DATABASE_URL、MOHEN_GATE_MACHINE_DATABASE_URL等加密变量；未解密凭据，无法确认host/project ref。
 - **当前唯一阻断：** TinyFish浏览器任务因钱包余额-$0.04未启动（最低充值$10，本轮未充值且未授权新增费用）；现有MoHen生产审计浏览器档案没有已确认登录站点。生产数据库映射也未取得证据。受影响的生产验证保持HOLD/NOT_RUN。
 - **候选项目安全提示：** mohen-cloud结构检查提示11张表RLS未启用；生产映射未证实，暂只记为候选项目风险，不认定生产暴露，不在本任务内修改RLS/GRANT。
 - **工程边界：** 不修改B3 V1.39、应用代码、数据库Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；不执行生产写入/回填、权限变更、Gate签发或新增付费服务。第四步未启动；第五步继续MAB_STEP5_PAUSED_BY_OWNER。
