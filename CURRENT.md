@@ -1,21 +1,24 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-15（UTC+8）
-核验HEAD：414da3d0971a53d59bc2046499defc39213816ae
+核验HEAD：2adc393c1b89a60a7a8adf01f3caf1c134c96dc7
 
 ## 当前权威状态（2026-12-15）
 
-- **唯一施工计划：** tasks/implementation/MAB/PLAN.md V3.30；本次Owner授权及当前执行断点见§18.10.39。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V3.30；第三步补充执行授权及替代验证通道按§18.10.39—§18.10.40执行。
 - **当前任务：** MAB第三步补充执行｜86项能力级真实生产验证、85项触发补证、79项关系候选判定及229项G类HOLD逐项收口。
-- **授权状态：** Owner已明确授权启动第三步补充执行；本次只处理II类171项及相关独立关系核查，不启动第四步或第五步。
-- **承接路径：** I类137项直接进入第四步；II类171项先进入第三步再进入第四步。86项必须验证与85项触发补证互斥，合计171项；79项和229项为独立交叉维度，不相加。13项未触发证据属于I类，保留且不重验。
+- **授权状态：** Owner已授权第三步补充执行；本轮仅处理II类171项及相关独立关系核查，不启动第四步或第五步。
+- **承接路径：** I类137项直接进入第四步；II类171项先进入第三步再进入第四步。86项必须验证与85项触发补证互斥，合计171项；79项和229项为独立交叉维度，不相加。13项未触发证据属于I类，不重验。
 - **第三步既有审查：** 11/11领域级审查已完成，状态AUDIT_COMPLETE_WITH_HOLDS；本次不重做领域级审查。
-- **本次实际进度：** 权威入口读取、正式成果核对、308项清单复算及生产环境只读核验已完成；能力级验证尚未开始。86项：0 PASS、0 FAIL、86 NOT_RUN/HOLD；85项：0已确认触发、0已确认未触发、85 NOT_VERIFIED/HOLD；79项未完成逐项判定；229项G-HOLD原样保留。
-- **生产环境：** Vercel当前Production READY部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1；该提交至本轮main的比较仅包含文档类变更。Supabase mohen-cloud（fwrhxddcpkibsnmddcfl）为ACTIVE_HEALTHY候选项目，但与Production部署的数据库身份映射未闭合，不作为生产证据。Vercel Production仅能确认存在MOHEN_PRIVATE_WORKER_DATABASE_URL、MOHEN_PRODUCER_DATABASE_URL、MOHEN_GATE_MACHINE_DATABASE_URL等加密变量；未解密凭据，无法确认host/project ref。
-- **当前唯一阻断：** Owner明确不为TinyFish充值。改用GitHub/Vercel/Supabase只读工具及无状态HTTP/API探测；需登录浏览器和真实交互的能力转本地执行方。当前对话连接的Supabase项目与Vercel Production DB的project-ref映射尚未证明，这不是已证实的生产故障；不依赖生产DB的能力继续执行，依赖该映射的能力单项HOLD。
-- **候选项目安全提示：** mohen-cloud结构检查提示11张表RLS未启用；生产映射未证实，暂只记为候选项目风险，不认定生产暴露，不在本任务内修改RLS/GRANT。
+- **当前实际进度：** 已完成权威输入核对、生产部署/CI/运行证据只读复核、候选Supabase结构与对象计数核验、79项关系候选分组反查。能力级Production验证尚无合格PASS/FAIL。86项：0 PASS、0 FAIL，6项已编入首批本地只读验证包；85项：0已确认触发、0已确认未触发，全部NOT_VERIFIED/HOLD；79项：分组为B=9、C=10、D=13、E=47，尚无正式关闭项；229项G-HOLD原样保留。
+- **Production部署：** 正式别名 `mohen-agent-2-0.vercel.app` 当前READY部署为 `dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`，源提交 `7c301d1496083bfec0f6b0be48b0950047ce1bb1`。main当前普通CI run `49525244568` SUCCESS；该SHA未运行MAB M1 isolated HTTP acceptance。源提交 `7c301d1` 的隔离验收run `48680146077` 为21 passed/7 failed/1 skipped，属于隔离环境失败，不是Production FAIL；优先复核WATCH和Admin知识资产相关能力。Vercel最近30分钟Runtime Logs无记录；Hobby计划不支持读取24小时Runtime Logs，请勿把日志缺失解释为未发生。
+- **历史Runtime错误：** 7日错误聚合中若干记录来自旧部署 `dpl_ExCt...`、`dpl_9tX...` 等，不是当前正式部署；仅作历史风险线索，不能计入当前Production FAIL。
+- **Supabase候选项目：** `mohen-cloud`（project ref `fwrhxddcpkibsnmddcfl`）ACTIVE_HEALTHY，已有生产运行、Gate、来源、证据及作品对象记录；但Vercel Production数据库变量目标project-ref尚未证明，因此所有该项目对象/日志/结构检查仅属候选环境证据，不能作为Production PASS。
+- **候选项目安全提示：** mohen-cloud结构检查提示11张表RLS未启用；Production映射未证实，暂只记为候选项目风险，不认定生产暴露，不在本任务内修改RLS/GRANT。
+- **本地执行首批：** `tasks/results/MAB/MAB_第三步第一批本地只读验证任务包_20261215_V0.1.md`，提交 `0db51fc0e644e8486023b145aecf5e60f310f8f2`。覆盖WAT-005、WAT-006、WAT-011、WAT-021、ADM-011、ADM-012六项必须验证，以及WAT-020一项触发补证。只读使用既有生产对象，不得创建、撤权、发布、改权限或触发付费Provider。
+- **当前环境限制：** 不充值TinyFish。需要登录态和真实交互的能力逐项交本地执行方；未回传的项目保持NOT_RUN/NOT_VERIFIED/HOLD。当前Supabase连接项目与Vercel Production DB映射尚未证明，这不是已证实的生产故障，也不阻断不依赖该映射的工作。
 - **工程边界：** 不修改B3 V1.39、应用代码、数据库Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；不执行生产写入/回填、权限变更、Gate签发或新增付费服务。第四步未启动；第五步继续MAB_STEP5_PAUSED_BY_OWNER。
-- **下一动作：** 按能力ID分批继续：先用GitHub/Vercel/Supabase只读工具和HTTP/API探测执行不依赖登录浏览器的验证；浏览器专属能力输出本地执行包；同步通过脱敏project-ref/现有元数据核对Production数据库映射。
+- **下一动作：** 继续逐项处置79项关系候选及85项触发条件；并按能力ID准备后续本地只读验证批次。收到首批本地证据后逐项复核。不得以任务包、CI普通绿灯、候选DB证据或源码存在性冒充Production验证完成。
 
 ---
 
