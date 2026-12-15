@@ -839,3 +839,12 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **安全提示：** 候选Supabase项目结构检查提示11张表RLS未启用；因生产身份映射未闭合，不将其认定为生产暴露，不在本任务内修复。
 - **边界：** 不修改B3、应用代码、数据库/Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；不执行生产写入/回填、权限变更、Gate签发或新增费用；第四步未启动、第五步继续暂停。
 - **当前成果与状态：** 仅完成启动核验和只读环境核验，尚未完成能力验证或触发补证。逐批结果、证据、HOLD和关闭条件写入progress及本任务正式结果；CURRENT只镜像当前断点。
+
+
+## 1.26｜2026-12-15｜第三步验证通道调整与生产数据库身份结论校准
+
+- Owner决定不为TinyFish充值；不得将浏览器工具充值作为第三步继续执行前置条件。
+- 优先用GitHub/Vercel/Supabase既有连接执行只读验证；需要登录浏览器和真实用户交互的能力转LOCAL_EXECUTOR_REQUIRED，逐项给出本地执行指令与证据标准。
+- 当前Supabase连接器可访问mohen-cloud（fwrhxddcpkibsnmddcfl），Vercel Production存在三个加密数据库URL变量，但未取得变量目标project ref。结论仅为“对话环境连接的Supabase项目与Vercel Production DB尚未建立可验证映射”，不是生产DB不存在/故障。
+- 不解密生产凭据，不要求Owner提供秘密；数据库映射缺口不得阻断与之无关的能力验证。
+- 依据：PLAN §18.10.40；逐项执行结果写入progress及正式结果台账。
