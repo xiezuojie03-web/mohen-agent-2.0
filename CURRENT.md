@@ -1,28 +1,26 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-14（UTC+8）
+更新时间：2026-12-15（UTC+8）
+核验基线：GitHub `main` HEAD `52f211b8d7c8a365402e8c515eaed7b848ff8d59`（本次状态镜像更新前；后续仅有本轮治理文档同步）
 
-## 当前权威状态（V3.28校准快照）
+## 当前权威状态（2026-12-15）
 
-- 唯一总体施工计划：tasks/implementation/MAB/PLAN.md V3.28；当前执行链与依赖以PLAN §18.10.29—§18.10.36为准。
-- 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md 内容V1.39；§19.1—19.21覆盖前六批16项KNO设计补充；生产证据数量修正见PLAN §18.10.35—§18.10.36；第四步KNO-001—026反向审查26/26历史结论保留；第二至第四步交叉核对报告V1.0及KNO-025修正结论继续有效。
-- 阶段B：B0—B5成果已由Owner正式签署，继承，不重开。
-- 阶段C：仅STC-00—STC-06；STC-06仍是全平台集成、回归、最终验收与Owner签收门。真实运行验证是STC-06内的证据要求，不新增阶段。
-- M5继承原则：已有真实代码、服务、数据、Runner/Registry、状态机、发布链和生产数据优先KEEP/ADAPT；PDW/R4是体验与接续升级，不是重新开发M5。
-- 308项矩阵：V5.04，初轮审计308/308、独立复核308/308；原有分类计数不变。B3反向审查KNO-001—026见既有条目；第三步生产证据见§4.37、§4.40—§4.57。Blob以本次提交回读为准。
-- 生产差异台账：V0.26；§27—§36记录第三步11领域审查与最终收口。D00生产DB映射已确认；D01—D05实际DB身份仍HOLD；P1函数权限暴露未整改。生产审查只读，任何生产写入、迁移、RLS/GRANT/Storage/Runtime/部署均需单独授权。
-- 当前任务链：第一步权威指针校准完成；第二步308项定向独立复核308/308收口；第三步11领域生产真实运行证据只读审查已收口（AUDIT_COMPLETE_WITH_HOLDS）；第四步B3反向审查26/26收口；第二至第四步交叉核对及第五步启动前准备审查完成；第五步已获Owner正式授权并执行中。后续严格按PLAN V3.28 §18.10.29—§18.10.36及其授权状态更新执行。
-- **当前活动任务：** MAB第五步｜必要设计补充、独立复核与定点整改准入清单编制。Owner已于2026-12-14正式授权；第一至第六批KNO-001/008、002/014、003/009、015—019、011—013、004/005设计补充已写入唯一B3 V1.39；第六批D03/D04专业合同、方法绑定、Gate迁移和运行代码交叉核对完成。正式独立Reviewer签署仍PENDING，不能把同一执行主体的第二轮核对冒充外部独立签发。20项范围和第三步11项生产HOLD（A0/B9/C2）保持不变；D01—D05身份、Studio P1权限、WATCH/Storage/Runtime等生产HOLD未解除。
-- **下一项：** 按PLAN既定第七批继续KNO-007、KNO-021跨工作面身份/权限/审计及恢复/运行时治理设计；前六批正式独立Reviewer签署限制持续记录。第五步设计通过不代表工程整改获准；不得修改应用代码、数据库/生产环境或派发本地施工。
-- 第三步领域01—11均已形成审查记录与矩阵/台账回写；领域06—10既有成果继承、不重做。当前生产部署dpl_5LY（源7c301d1）近24小时无Runtime Error，7天历史错误组均归属旧生产部署或Preview；D00 DB映射已确认，D01身份与端到端请求到终态关联仍NOT_VERIFIED/HOLD。
-- 本轮及第三步均为只读生产审查和审计文档回写；未修改生产业务数据、应用代码、Schema/Migration/RLS/GRANT/函数/Storage/Runtime/环境变量或部署。AUDIT_COMPLETE_WITH_HOLDS不等于生产验收通过或STC-06通过。
-- tasks/implementation/MAB/CURRENT.md在main不存在；不创建平行状态文件。本文件为根状态镜像，PLAN仍是唯一施工权威。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V3.28；施工顺序、范围、依赖、准入/准出和授权仍只以PLAN §18.10.29-A—§18.10.36为准。本轮未修改PLAN。
+- **唯一B3施工图：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` 内容V1.39；本轮未修改B3正文。
+- **308项主判定矩阵：** 308/308；Ⅰ=124、Ⅱ=86、Ⅲ=98、Ⅳ=0。第二步初轮/定向独立复核308/308；E2E 308/308仍无法验证；正式独立Reviewer签署PENDING。该主分类本轮保持不变。
+- **98项Ⅲ类承接路径：** 最终仅两类，I=85、II=13。I类85项直接进入第三步逐项补证触发状态；触发状态未核实期间保持HOLD，确认触发后完成能力级生产验证，若完整证据证明未触发则依据第三步结果进入第四步。II类13项依据第三步既有原始批次报告“截至核查时点未触发”的结果进入第四步设计依据审查；未来真实触发时重新进入第三步。A-G关系证据状态与I/II承接路径是不同维度，不得混用。
+- **第三步生产审查：** 11/11领域审查记录已收口，状态仍为`AUDIT_COMPLETE_WITH_HOLDS`；生产DB身份、请求/事件/Runtime/终态链等既有HOLD未解除。I类85项触发状态补证仍未完成；不得把未找到证据解释为未发生，不得制造生产用户行为、事件或数据。
+- **第四步B3审查：** KNO-001—026反向审查26/26已有收口报告；308项表3未形成可验证308→40 Mapping；表4其余282项非KNO能力未接收/待核实。II类13项可以依据第三步既有结果进入第四步设计依据审查，不代表第四步审查已完成。
+- **第五步：** Owner于2026-12-14正式授权，仍处于第五步既有授权范围内；第一至第六批设计补充已写入B3 V1.39。正式独立Reviewer签署仍PENDING。第五步内部下一批仍按PLAN V3.28执行KNO-007、KNO-021；本次98项承接路径校准不自动扩大第五步范围，也不修改PLAN顺序。
+- **跨阶段下一动作：** I类85项按其分类进入第三步定点补证；II类13项按第三步既有结果进入第四步设计依据审查。该跨阶段承接路线与第五步内部KNO-007/KNO-021批次分别记录；本次状态同步不擅自重排两者先后关系。
+- **生产与工程边界：** 本次仅修订治理文档及98项CSV/报告；未修改应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；未执行生产写入。第三步AUDIT_COMPLETE_WITH_HOLDS不等于生产验收通过或STC-06通过。
+- **历史记录：** 下方旧状态、旧部署记录、旧任务断点和旧PLAN/B3版本号均按原记录日期保留，仅供追溯，不构成当前状态或新施工指令。发生冲突时，按AGENTS及TASK_EXECUTION_PROTOCOL核验最新main HEAD、PLAN和正式成果；不得从历史快照推导当前任务。
 
 
 ---
 
 - **生产部署基线：** 主应用生产别名dpl_5LY（READY，源7c301d1）；D00 Authority生产别名dpl_62f（READY，源0dfc45）。当前主应用部署后至main HEAD仅有文档类变更。
-**历史快照说明：** 以下原有状态、部署记录、阶段任务和旧PLAN/B3版本号均按其记录日期保留，不作为2026-12-13当前状态或新施工指令。与上方校准快照冲突时，以PLAN V3.21 §18.10.29—§18.10.29-A及本快照为准；历史结论不删除、不覆盖。
+**历史快照说明：** 以下内容均为各自记录时点的历史状态，不作为当前状态或新施工指令。当前状态只看本文件顶部快照；施工顺序、范围和授权只看PLAN V3.28及其后续Owner授权。历史结论不删除、不覆盖。
 
 
 更新时间：2026-12-11（UTC+8）
@@ -47,7 +45,7 @@ B3唯一施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工�
 本轮验收预览（2026-12-06，最新）：`https://mohen-agent-2-0-kak9ly5u6-napoles1.vercel.app`（target=preview、READY；源main HEAD `42fa39d1`，含`7675c9c3`整改、`MAB-STC-02-R4-LIVE-EMPTY-01`HOME空态对齐与`MAB-STC-02-EXP-R4-STAGE-01`EXP沉浸式单舞台；`/explore` 服务端骨架含`explore r4-exp`，CSS产物`dfe5b3e5474ba375.css`含`r4-exp-caption`/`r4-exp-demo-stage`）；未promote、未改生产别名与Vercel配置；部署已开启Deployment Protection（Vercel Authentication），执行方以`vercel curl`旁路读回，匿名访问仍302。上一版预览`https://mohen-agent-2-0-iojwbki9r-napoles1.vercel.app`（源`cc7dada0`）已被取代。
 历史活动任务快照：以下STC-03/02任务记录仅保留12月6日历史，不代表当前活动任务；当前任务以本节“当前断点”和本次审计报告为准。
 
-### 当前断点（2026-12-10｜`MAB-ADMIN-COMPLETE-01` 管理台权限/质控/治理记录与写动作）
+### 历史断点（2026-12-10｜`MAB-ADMIN-COMPLETE-01` 管理台权限/质控/治理记录与写动作）
 
 - **STC-03 补充设计收口＋生产部署（2026-12-11 最新，Owner 指令「达到补充设计全部完成的标准再部署」）：** 补齐 12-10 遗留两项：①`QualityGovernance.tsx` 按 §3.6 顺序机械重排为 质控现状→机审范围（检查范围）→机器检查记录（CheckRun）→读质量检查（QualityReport）→Finding→质量规则／升级规则（RuleVersion）→人工处置与复核，并新增 Finding 与人工处置两个如实 `未接入（H-13）` 分区，不再让缺失藏在通用面板里；②治理任务详情补 §3.2 末段「迁移历史、责任身份、允许动作与禁止动作」，统一 GovernanceTask 迁移事件账本未接入如实标注、不反推虚构迁移史。新增真实浏览器证据：`ADM-V12` 多视口（1440／1024／390 无横向溢出、标题区＋八工作区导航＋分区名均可见）＋键盘聚焦导航并按 Enter 切换（`aria-current` 同步）；Studio 新增移动视口单舞台用例（390px 无溢出、唯一 `studio__stage-panel`、五个 `studio__step`）。**验证：** tsc 无输出；单测 152 文件 1105/1107（2 条失败仍为 `mab-m5-formal-chain-wiring` 既有欠账）；`npm run build` 成功；E2E 20/20（`stc03-admin-workspaces` 15、`stc03-studio-five-stages` 5）。**部署（Owner 本回合指令触发）：** `dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`（target=production、Ready），production URL `https://mohen-agent-2-0-95f0ipf48-napoles1.vercel.app`，别名 `https://mohen-agent-2-0.vercel.app` 已指向该实例；部署后读回：`/` 200、`/admin` 200、`/studio` 307（未登录跳转，符合预期）；`/admin` HTML 含 `治理工作面`／`admin__kicker`／`admin__nav-no`（八工作区）／`admin__sect-title`／`Owner 现在需要处理的事项`／`四类主队列概览`，`admin__sidebar` 计数 0；CSS 产物含 `admin__layer`／`admin__tab-hold`。**证据层：** `LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`＋`LIVE_PRODUCTION_VERIFIED`（部署资产／HTML／CSS 读回）。**仍未做（不得写成 PASS）：** Owner 登录态体验签收 `NOT_RUN`；物理真机与真实屏幕阅读器 `NOT_RUN`（ADM-V12 只取得视口与键盘证据）；PLAN §7.2 STC-03 第10条要求的「真实测试环境中已获准业务链＋权限正反测试」`NOT_RUN`（本批 E2E 使用 Playwright 夹具，属自动化测试允许范围，但不能充当准出）；未改 DB/Schema/Migration/RLS/GRANT/Storage/Runtime。
 - **STC-03 屏幕级施工（2026-12-10 最新，Studio 五阶段 U 门拆分 ＋ Admin 骨架/七级总览/逐屏分区，本批未部署）：** 依据 PLAN §7.2 STC-03、B3 V1.21 §11.5.1—§11.5.11／§11.6.1—§11.6.13／§13.3—§13.7、《Admin屏幕级施工图补充》§1—§10 与 ADM-V01—V13、Admin 设计符合性审计（`DESIGN_CONFORMANCE_FAIL`）、PDW-06 R4／PDW-04 R5 HTML 屏幕基线。**Studio：** U1 只由「接受当前证据边界」确认（原由生成方案代确认）、U3 只由「确认并保存此版本」确认（`POST /api/works` ＋ `POST /api/studio/works/:id/revisions`，校验 `revisionNo===2`，内容已变按 H-08 拒绝伪造新修订）、U4 只由「授权提交且服务端受理」确认，三者互不代签；旧 `studio__col--*`／`data-legacy-col` 栏语义删除，中心舞台唯一；交付预检 7 项逐项判定（媒资权利、G4／G5 记 `not_connected`）。**Admin：** 固定 200px 左栏改为「标题区（治理工作面＋真实数据状态标签）＋顶部横向八工作区导航＋主内容区」，工作区名下沉为 `.admin__sect-title` 并带真实状态（如 `部分接通 · H-13`）；治理总览按 §3.1 七级重排、存量统计卡降级；四类队列始终同屏顺序展开、入口只定位不隐藏；新增 `AdminLayer`／`WORKSPACE_ZONES` 落地 §3.3—§3.8 分区（作品治理 8 层、知识资产 10 层含权利矩阵/影响分析/人工审核三个 `not_connected`、用户与权限 6 层、质控 6 层、治理记录 4 层、平台运行 3 层），`ZoneState` 增 `empty`（真实为空）并与未接入分开。**实测抓出并修掉三个真实缺陷：** ①U1 确认时顺带锁舞台（`setStagePinned(true); setStage(2)`），此后创作阶段与作品标题永不可达；②演示模式 `demo:work/<uuid>` 未 `encodeURIComponent`，作品修订 POST 落不到演示处理器，U3 永远确认不了；③四类队列概览被并入 `overview &&` 守卫，未登录时整块消失。**证据层：** `LOCAL_BROWSER_VERIFIED`（本地 dev＋真实 Chromium：`stc03-admin-workspaces` 14/14、`stc03-studio-five-stages` 4/4、连带同步旧栏语义后的 `stc01-global-shell` 16/16）＋`PRODUCTION_BUILD_VERIFIED`（tsc 无输出、`npm run build` 成功 3m30s）＋单测 1105/1107（2 条失败仍是 `mab-m5-formal-chain-wiring` 既有欠账）。**环境记录：** 在 `next dev` 服务的同一 `.next` 上跑 `npm run build` 会写坏 dev 产物并造成大面积 2 分钟超时（本批曾因此得到 stc01「3 通过／13 失败」的假红），须先停 dev 或先构建再跑用例，重启并预热后 16/16。**基线对照：** 干净 HEAD `3315be17` 上 admin spec 原为 5 失败／9 通过（陈旧断言），studio spec 原为 `NOT_RUN`；过期断言按新屏幕契约与当前诚实状态逐条改写，未删真实功能、未放宽状态断言。**未做：** 未部署、未碰生产库/DB/RLS/GRANT/Storage/Runtime；`QualityGovernance` 内部面板顺序遗留未重排（以分区层标注真实落点）；部署浏览器矩阵、真机、读屏与 **Owner 体验签收 NOT_RUN**。
