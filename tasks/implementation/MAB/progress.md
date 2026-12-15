@@ -5272,3 +5272,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **当前能力状态：** 86项仍0 PASS/0 FAIL，全部尚未取得合格Production能力证据（首批6项已标记LOCAL_EXECUTOR_REQUIRED）；85项仍0已确认触发/0已确认未触发，全部NOT_VERIFIED/HOLD（WAT-020已纳入首批触发补证）；79项已完成分组来源反查但0项正式关闭；229项G类HOLD保持原样。不能将CI失败、候选DB对象计数、任务包编制或源代码存在性冒充Production验证完成。
 - **环境及权限边界：** 不充值TinyFish；未解密Vercel Production密钥；未连接或查询Production数据库；未修改B3 V1.39、应用代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；未执行任何生产写入、权限变更、Gate签发或新增费用。第四步未启动，第五步继续暂停。
 - **下一动作：** 继续完成79项关系候选的证据级处置和85项触发条件逐项反查；并按能力ID继续准备后续本地只读批次。首批本地证据回传后逐项复核，不因等待本地浏览器而停止可由现有只读证据独立完成的工作。
+
+
+## 2026-12-15｜首批任务分类自检纠正
+
+- **自检发现：** 首批任务包初稿将WAT-005、WAT-006、WAT-011误列入86项必须验证；逐项回读第三步原始清单后确认，这三项实际属于85项触发补证（third_step_trigger_supplement_85=YES，third_step_mandatory_verification_86=NO）。这是本轮任务分流错误，已在能力执行前发现并纠正；未把任何错误分类用于验证结果或准出结论。
+- **纠正后的首批准确范围：** 86项必须验证3项：WAT-021、ADM-011、ADM-012；85项触发补证4项：WAT-005、WAT-006、WAT-011、WAT-020。触发条件按原始98项触发表逐项写入本地包：媒体消费与权利/Revision/G5依赖、watch_sessions真实请求/Runtime读写、PublishedPointer证据面板真实读取、媒体权利失效/过期或原件Hash变化。不得制造事件或修改生产对象。
+- **已纠正文件：** `tasks/results/MAB/MAB_第三步第一批本地只读验证任务包_20261215_V0.1.md` 已原路径修订，最新修订提交 `fbe9a086fb3d272b08f23d367bd6f6b464ddd881`；`tasks/results/MAB/MAB_第三步补充执行清单_308项四类工作标签与交叉关系矩阵_20261215_V0.2.csv` 已同步修正首批分流，提交 `34f4b5e9e170eb14027b8dc47ec1454810593789`。
+- **状态未被改变：** 86项仍全部NOT_RUN；85项仍全部NOT_VERIFIED；首批只是执行路由标记，不代表任何能力已通过或已确认触发。I类13项原有未触发证据不重验；79项关系分类和229项G-HOLD不受本次纠正影响。
