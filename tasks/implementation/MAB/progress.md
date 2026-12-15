@@ -4701,3 +4701,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **交付：** `tasks/results/MAB/MAB_第二步308项能力至第四步直接继承与第三步生产验证必要性判定_批次2B2_KNO010-026_20261215_V1.0.md`；已回读验证。
 - **第四/第五步影响：** KNO-011—019、KNO-021、KNO-025既有第五步20项范围不变；KNO-021/025仍有设计补充未完成；KNO-022/023/024/026设计依据完整结论保留；不自动扩张第五步。
 - **下一批：** 批次3A WAT-001—WAT-012，逐项审查WATCH公开作品、Session、阅读进度和观看行为。
+
+
+## 2026-12-15｜MAB第三步生产验证必要性判定｜批次3A WAT-001—012
+
+- **起始main HEAD：** `ab6da3a71de35bab9edf2552ecc4064288cfb0ac`；批次报告提交：`9b4d6056715907b0873f272fdb5ffe404d20929e`；报告Blob：`9cc29e07a54d2d5ded2cd550d2c9665b093216d8`。
+- **审查范围：** WAT-001—WAT-012，共12项；12/12逐项完成。
+- **分类：** Ⅰ=5、Ⅱ=2、Ⅲ=5、Ⅳ=0；合计12。
+- **Ⅱ类：** WAT-001公开作品集合浏览、WAT-004正式作品入口，必须依赖真实PublishedPointer、精确WorkRevision、G5消费者资格和允许/拒绝回执。第三步只有legacy pointer、Studio正式pointer为0、watch/work_revision当前资格为0，主应用映射仍HOLD。
+- **Ⅲ类：** WAT-003详情来源回查、WAT-005沉浸式媒体消费、WAT-006播放控制、WAT-010阅读进度、WAT-011作品依据查看；仅当Live正式媒体/证据/Session消费者实际启用或出现真实请求时定点验证。
+- **Ⅰ类：** WAT-002分类发现、WAT-007章节导航、WAT-008时码/历史时间、WAT-009章节目录、WAT-012作品与EXP交接；第二步足以识别设计/实现差距，无需第三步先证明不存在的生产行为。
+- **关键生产边界：** 第三步领域03 watch_sessions只有2条记录且缺Owner/Revision字段，RLS启用但无Policy；6个PublishedPointer均为legacy，Studio正式pointer为0；G5 watch/work_revision当前资格为0。以上按D/HOLD，不宣称主应用生产PASS。
+- **交付：** `tasks/results/MAB/MAB_第二步308项能力至第四步直接继承与第三步生产验证必要性判定_批次3A_WAT001-012_20261215_V1.0.md`；已回读验证。
+- **第四/第五步影响：** WAT-001—012尚无精确B3能力ID条款映射；第四步可先行设计审查；不自动扩大第五步KNO-20范围。
+- **下一批：** 批次3B PER个人空间能力，重点核查第三步领域04占位符映射、Owner隔离、持久化与撤回/删除证据。
