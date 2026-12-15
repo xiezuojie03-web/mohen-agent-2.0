@@ -1782,3 +1782,17 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **MAB第五步：** 继续保持MAB_STEP5_PAUSED_BY_OWNER。本节“第5项40项Mapping核验”是六项准备工作中的序号，不是MAB第五步恢复；不得混淆。
 - **正式独立Reviewer：** 本轮交叉复核不等于组织指定Reviewer签署；签署仍PENDING。Owner验收与正式Reviewer签署分开记录。
 - **权威成果：** 六项详细结果见MAB_第六项独立交叉复核报告_20261215_V0.1.md、MAB_第四步补充执行清单_195项未分类能力六项冲突与既有成果继承范围报告_20261215_V0.3.md、MAB_40项Mapping双向核验报告_20261215_V0.1.md及六项分类V0.2报告。B3 V1.39未修改。
+
+
+### 18.10.39｜第三步补充执行正式启动与生产验证准入阻断（2026-12-15）
+
+- **Owner授权：** Owner于2026-12-15明确授权启动“第三步补充执行｜基于第二至第四步308项统一承接矩阵的第三步必要验证、触发补证与关系收口”。本节记录该项新授权，作为§18.10.38 Owner审阅门后的正式执行指令；不改变MAB阶段编号。
+- **唯一执行范围：** 仅处理II类171项，其中86项必须验证、85项先补证触发状态；79项关系补充候选与229项G类HOLD作为独立交叉维度逐项处理；I类137项不重新进入第三步。86/85互斥且合计171；79/229不得与其相加。13项既有未触发证据仍属I类，不重验。
+- **既有工作继承：** 第三步11/11领域级审查不重做；308项统一关系总矩阵V0.2、第三步补充清单V0.1、统一核定报告V1.1、第六项交叉复核报告V0.1、40项Mapping双向核验报告V0.1及六项B3分类裁决V0.2均为本轮输入，不重新审计其已确认部分。
+- **执行与验收：** 按能力ID分批。86项必须以真实生产/适用真实运行环境、真实对象、实际调用链及原始运行回执验证；85项先判定已触发/未触发/证据不足HOLD，仅确认触发后执行能力验证。每项状态仅使用PASS/FAIL/NOT_RUN/NOT_VERIFIED/HOLD，并保留原始证据定位。79项逐项判断关系责任；229项G-HOLD逐项保留，不自动转为施工任务。
+- **生产环境核验：** 当前Vercel Production READY部署为dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源代码提交7c301d1496083bfec0f6b0be48b0950047ce1bb1；该提交至本轮main HEAD的GitHub比较显示变更仅为治理/审查文档及B3文档，无应用代码文件变更。Supabase项目mohen-cloud（fwrhxddcpkibsnmddcfl）ACTIVE_HEALTHY，但当前仍缺少其与该Vercel Production部署DATABASE_URL的可验证映射，故不得将其记录认定为生产数据库证据。
+- **当前启动阻断：** 生产浏览器自动化未能启动，TinyFish钱包余额为-$0.04，最低充值金额$10；本轮未充值、未授权新增费用。现有“MoHen production audit”浏览器档案未记录已登录站点，未确认有效生产登录态。生产数据库身份映射亦未闭合。上述事项解除前，受影响的生产验证保持HOLD/NOT_RUN，不得用候选数据库、源码、Demo或历史记录替代。
+- **候选数据库安全提示：** Supabase候选项目结构检查返回11张表RLS未启用的Critical advisory（publication.publication_schedules、studio.work_revisions、studio.director_plans、control.artifact_content_columns、studio.submission_snapshots、studio.execution_controls、studio.execution_control_events、publication.editorial_decisions、publication.publication_snapshots、publication.withdrawals、control.consumption_blocks）。因生产数据库映射未证实，该发现仅记为候选项目风险，不认定为当前生产暴露；本任务不执行RLS/GRANT修改。
+- **本轮实际状态：** 已完成权威入口和既有成果读取、承接分类复算、Vercel/Supabase只读环境核验；尚未执行任何能力生产验证或触发补证，0项PASS、0项FAIL；86项保持NOT_RUN/HOLD，85项保持NOT_VERIFIED/HOLD，79项未完成关系判定，229项G类HOLD原样保留。首批实际能力验证尚未开始。
+- **工程边界：** 不修改B3 V1.39、应用代码、数据库Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；不执行生产数据写入/回填、权限变更、Gate签发或新增付费服务。MAB第四步和第五步均不启动；第五步继续暂停。
+- **下一动作：** Owner确认是否授权支付TinyFish最低充值费用，并确认可用于MoHen生产站点的有效登录态/浏览器档案；同时补齐Vercel Production部署与Supabase数据库项目的身份映射。解除后从能力ID顺序第一批继续，先做只读可验证项，任何需要生产写入的项目单独HOLD并请示。
