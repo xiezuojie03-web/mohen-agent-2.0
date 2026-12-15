@@ -5377,3 +5377,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Log Drain复核：** 项目级与团队级Log Drains列表均为空；未创建新的Drain。
 - **文档更新：** PLAN V3.32修订提交50a124dc5ca8de8990062e2129865b727c7e7bca；云端审查报告V0.1修订提交a102cc60bdc62f4eb26902a1239a3abf49ba7aa5；AUTHORITY_INDEX修订提交0a629d11e9e9a7c667508642db3bdc8edce72227，同步更新PLAN/V0.4/报告/本地交接包Blob SHA及表格换行。
 - **状态未变：** 85项0已确认触发/0已确认未触发/85无法确定；86项40 PASS/41 NOT_VERIFIED/5 HOLD；79项B9/C10/D13/E47；229项G-HOLD全部保留；第三步NOT_READY。
+
+
+## 2026-12-15｜第三步云端审查日志覆盖表述与索引格式二次校准
+
+- **审查表述校准：** 报告不再声称本轮60分钟查询被平台拒绝；仅记录已确认事实：Hobby Runtime Logs保留1小时、最近30分钟查询无记录，无法覆盖85项原触发条件所需的完整历史时间窗。
+- **权威索引校准：** 修正AUTHORITY_INDEX中本地定点补证包与CURRENT行之间的表格换行；同步报告Blob SHA。
+- **状态不变：** 85项0触发/0未触发/85无法确定；86项40 PASS/41 NOT_VERIFIED/5 HOLD；79项逐项分类；229项G-HOLD全部保留；第三步NOT_READY。
