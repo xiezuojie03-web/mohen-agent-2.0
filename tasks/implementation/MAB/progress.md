@@ -4715,3 +4715,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **交付：** `tasks/results/MAB/MAB_第二步308项能力至第四步直接继承与第三步生产验证必要性判定_批次3A_WAT001-012_20261215_V1.0.md`；已回读验证。
 - **第四/第五步影响：** WAT-001—012尚无精确B3能力ID条款映射；第四步可先行设计审查；不自动扩大第五步KNO-20范围。
 - **下一批：** 批次3B PER个人空间能力，重点核查第三步领域04占位符映射、Owner隔离、持久化与撤回/删除证据。
+
+
+## 2026-12-15｜MAB第三步生产验证必要性判定｜批次3B1 PER-001—013
+
+- **起始main HEAD：** `adab94c6f632098530177e153f4ced51c110ab69`；批次报告提交：`f0327fa6840d88f71cc5e6c56f9468621cf44ff9`；报告Blob：`4a497437500cc9a03cc207536d932a4b5c02bb97`。
+- **审查范围：** PER-001—PER-013，共13项；13/13逐项完成。
+- **分类：** Ⅰ=7、Ⅱ=3、Ⅲ=3、Ⅳ=0；合计13。A-G全部为G，原值保留；308×11均待核实。
+- **Ⅱ类：** PER-001个人空间入口/Principal映射、PER-002访问门/PersonalDataGrant、PER-003个人概览/Owner隔离。第三步领域04候选项目有3个ACTIVE Principal、3个VERIFIED Account映射及个人对象/写入回执，但Vercel主应用DB映射HOLD，Grant/撤销样本为0，未做真实跨用户/跨会话读回。
+- **Ⅲ类：** PER-008 Resume总览、PER-010恢复WATCH、PER-011恢复Studio；仅当Personal Live Resume实际创建/读取源模块Session/Checkpoint/Revision并发起恢复时触发。
+- **Ⅰ类：** PER-004—007兴趣脉络/主题/候选/确认、PER-009恢复EXP、PER-012/013 Journey/Checkpoint；第二步与B3目标合同足以审查当前设计/实现缺口。
+- **映射缺口：** 第三步表2的PER-001—PER-0xx为占位符，不能作为精确能力ID覆盖证明；PER-001—025的308×11均待核实。B3 §11.7.9的30项负向验收仍NOT_RUN。
+- **版本冲突：** B3 §11.7.8称三份Personal Migration历史上手工应用生产但未登记；第三步§30.5候选Migration ledger未找到记录；主应用生产DB映射仍HOLD，未自行裁定应用/未应用。
+- **交付：** `tasks/results/MAB/MAB_第二步308项能力至第四步直接继承与第三步生产验证必要性判定_批次3B1_PER001-013_20261215_V1.0.md`；已回读验证。
+- **第四/第五步影响：** PER能力尚无第四步逐项B3分类；本批不扩大第五步KNO-20范围，不启动Personal施工。
+- **下一批：** 批次3B2 PER-014—PER-025。
