@@ -5238,3 +5238,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **边界：** 未修改B3 V1.39、应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；未执行生产数据写入/回填、权限变更、Gate签发或新增费用。第四步未启动，第五步继续暂停。
 - **计划/索引/状态同步：** 新增PLAN §18.10.39，登记Owner授权及当前准入阻断；AUTHORITY_INDEX新增§1.25；CURRENT顶部状态镜像更新。本条追加为本轮过程回执。
 - **下一动作：** 等待Owner确认是否授权TinyFish最低充值并完成MoHen生产站点登录态；继续只读核验生产数据库映射。解除阻断后按能力ID顺序进入第一批。
+
+
+## 2026-12-15｜第三步启动阻断补充核验｜Vercel生产数据库环境变量身份
+
+- **核验基线：** main HEAD 8ec418294bc8247feba8476d6227e0e91c9d792a。
+- **Vercel环境变量只读检查：** 项目Production target存在三个数据库连接变量：MOHEN_PRIVATE_WORKER_DATABASE_URL、MOHEN_PRODUCER_DATABASE_URL、MOHEN_GATE_MACHINE_DATABASE_URL；另有对应密码变量。非解密读取确认其类型均为encrypted。未请求解密、未读取/输出任何数据库凭据，也未通过这些变量连接数据库。
+- **结果：** 仅凭变量名称无法确认其实际Supabase host/project ref；生产数据库身份映射仍未闭合。不能据此把mohen-cloud候选项目认定为Production DB。
+- **边界：** 不解密任何生产密钥/数据库凭据，不执行数据库连接或查询，不变更环境变量；保持现有HOLD/NOT_RUN状态。
