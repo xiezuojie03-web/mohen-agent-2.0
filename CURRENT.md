@@ -1,7 +1,7 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-15（UTC+8）
-核验HEAD：dce73d3fb3601ec3032de7f33d152b251ec26f1a
+核验HEAD：882bbb151e491cf18b4f5ed9019083fd1bd31555
 
 ## 当前权威状态（2026-12-15）
 
@@ -10,16 +10,19 @@
 - **授权状态：** Owner已授权第三步补充执行；本轮仅处理II类171项及相关独立关系核查，不启动第四步或第五步。
 - **承接路径：** I类137项直接进入第四步；II类171项先进入第三步再进入第四步。86项必须验证与85项触发补证互斥，合计171项；79项和229项为独立交叉维度，不相加。13项未触发证据属于I类，不重验。
 - **第三步既有审查：** 11/11领域级审查已完成，状态AUDIT_COMPLETE_WITH_HOLDS；本次不重做领域级审查。
-- **当前实际进度：** 已完成权威输入核对、Production部署/CI/运行证据只读复核、候选Supabase结构与对象计数核验、79项关系候选来源分组反查。能力级Production验证尚无合格PASS/FAIL。86项：0 PASS、0 FAIL，首批3项已标记LOCAL_EXECUTOR_REQUIRED；85项：0已确认触发、0已确认未触发，全部NOT_VERIFIED/HOLD，首批4项已标记LOCAL_EXECUTOR_REQUIRED；79项：B=9、C=10、D=13、E=47，尚无最终关闭项；229项G-HOLD原样保留。
-- **当前308项执行台账：** `tasks/results/MAB/MAB_第三步补充执行清单_308项四类工作标签与交叉关系矩阵_20261215_V0.2.csv`，Blob `365e647da97328413a199d0d3712c68529ce4902`。保留原V0.1的81列并新增9列状态与执行路线；V0.1保留为原始范围快照，V0.2为当前执行状态台账。
-- **Production部署：** 正式别名 `mohen-agent-2-0.vercel.app` 当前READY部署为 `dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`，源提交 `7c301d1496083bfec0f6b0be48b0950047ce1bb1`。main当前普通CI run `49525244568` SUCCESS；该SHA未运行MAB M1 isolated HTTP acceptance。源提交 `7c301d1` 的隔离验收run `48680146077` 为21 passed/7 failed/1 skipped，属于隔离环境失败，不是Production FAIL；优先复核WATCH和Admin知识资产相关能力。Vercel最近30分钟Runtime Logs无记录；Hobby计划不支持读取24小时Runtime Logs，请勿把日志缺失解释为未发生。
+- **当前实际进度：** 已完成权威输入核对、Production部署/CI/运行证据只读复核、候选Supabase结构与对象计数核验、79项关系候选来源分组反查、308项执行台账更新。尚无合格能力级Production PASS/FAIL。86项：0 PASS、0 FAIL；85项：0已确认触发、0已确认未触发；所有86/85项目均已分配本地执行路线，但尚未执行回传。79项：B=9、C=10、D=13、E=47；其中70项有能力级关系处置、9项仍为范围级关系HOLD。229项G-HOLD原样保留。
+- **当前308项执行台账：** `tasks/results/MAB/MAB_第三步补充执行清单_308项四类工作标签与交叉关系矩阵_20261215_V0.2.csv`，Blob `4a9e04467fed9fa83f8ef8aea0c5c7cb04bb8288`。308行、308个唯一能力ID、90列；原始81列及308×81单元格逐格保留。执行路线：86项首批3、第二批7、第三批10、剩余队列66；85项首批4、第二批7、第三批10、剩余队列64。
+- **本地执行文件：** 第一批 `tasks/results/MAB/MAB_第三步第一批本地只读验证任务包_20261215_V0.1.md`；第二批 `tasks/results/MAB/MAB_第三步第二批本地只读验证任务包_20261215_V0.1.md`；第三批 `tasks/results/MAB/MAB_第三步第三批本地只读验证任务包_20261215_V0.1.md`；剩余项目 `tasks/results/MAB/MAB_第三步剩余本地执行队列_20261215_V0.1.md`。所有任务只读既有Production对象，不制造触发事件、不写入、不改权限、不发布、不撤权、不触发付费Provider。
+- **79项关系候选交叉：** B9（I5/II4）仅E03范围级列举，关系HOLD；C10全部II，E05安全域关系映射到当前真实能力ID，旧SEC占位符别名无法还原；D13（I8/II5）由第四步反向审查确认并补入关系定位；E47（I6/II41）关系明确但Production证据HOLD。79项合计I19、II60；II60分为86类43、85类17。
+- **229项G类HOLD交叉：** I路径118；II路径111，其中86类43、85类68。G状态保持独立HOLD，不因对应能力被安排验证而自动关闭。
+- **13项既有未触发证据：** EXP-007—011、EXP-013、EXP-026、EXP-027、DLG-004—006、KNO-004—005，全部I路径；只保留原报告时点的未触发证据，不重新进入第三步、不重验。
+- **Production部署：** 正式别名 `mohen-agent-2-0.vercel.app` 当前READY部署为 `dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`，源提交 `7c301d1496083bfec0f6b0be48b0950047ce1bb1`。main当前普通CI run `49525244568` SUCCESS；该SHA未运行MAB M1 isolated HTTP acceptance。源提交 `7c301d1` 的隔离验收run `48680146077` 为21 passed/7 failed/1 skipped，属于隔离环境失败，不是Production FAIL；优先复核WATCH和Admin知识资产相关能力。Vercel最近30分钟Runtime Logs无记录；Hobby计划不支持读取更长请求窗口，请勿把日志缺失解释为未发生。
 - **历史Runtime错误：** 7日错误聚合中若干记录来自旧部署 `dpl_ExCt...`、`dpl_9tX...` 等，不是当前正式部署；仅作历史风险线索，不能计入当前Production FAIL。
 - **Supabase候选项目：** `mohen-cloud`（project ref `fwrhxddcpkibsnmddcfl`）ACTIVE_HEALTHY，已有生产运行、Gate、来源、证据及作品对象记录；但Vercel Production数据库变量目标project-ref尚未证明，因此所有该项目对象/日志/结构检查仅属候选环境证据，不能作为Production PASS。
 - **候选项目安全提示：** mohen-cloud结构检查提示11张表RLS未启用；Production映射未证实，暂只记为候选项目风险，不认定生产暴露，不在本任务内修改RLS/GRANT。
-- **本地执行首批：** `tasks/results/MAB/MAB_第三步第一批本地只读验证任务包_20261215_V0.1.md`，最新修订Blob `8249854b359b25aac9e6e2f3ee48b34c7400fa0e`。准确分流为86项中的WAT-021、ADM-011、ADM-012三项；85项中的WAT-005、WAT-006、WAT-011、WAT-020四项。所有操作只读使用既有生产对象，不得创建、撤权、发布、改权限或触发付费Provider。
-- **当前环境限制：** 不充值TinyFish。需要登录态和真实交互的能力逐项交本地执行方；未回传的项目保持NOT_RUN/NOT_VERIFIED/HOLD。当前Supabase连接项目与Vercel Production DB映射尚未证明，这不是已证实的生产故障，也不阻断不依赖该映射的工作。
+- **当前环境限制：** 不充值TinyFish。需要登录态和真实交互的能力交本地执行方；ChatGPT连接器无法替代本地授权浏览器。两批以上任务包提供只读Vercel CLI请求日志路径；不解密环境变量、不连接Production DB。当前Supabase连接项目与Vercel Production DB映射尚未证明，这不是已证实的生产故障，也不阻断无关工作。
 - **工程边界：** 不修改B3 V1.39、应用代码、数据库Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；不执行生产写入/回填、权限变更、Gate签发或新增付费服务。第四步未启动；第五步继续MAB_STEP5_PAUSED_BY_OWNER。
-- **下一动作：** 继续逐项处置79项关系候选及85项触发条件；并按能力ID准备后续本地只读验证批次。收到首批本地证据后逐项复核。不得以任务包、CI普通绿灯、候选DB证据或源码存在性冒充Production验证完成。
+- **下一动作：** 本地执行方按前三批任务包和剩余队列，在正式Production只读执行并逐批回传脱敏证据；审查方逐项复核状态、触发条件、请求/Runtime/Receipt和交叉关系。只有证据达到PLAN准出标准后，才报告第三步准出与第四步承接范围。
 
 ---
 
