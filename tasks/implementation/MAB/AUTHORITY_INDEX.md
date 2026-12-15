@@ -31,7 +31,7 @@
 | 全平台真实运行能力总清单 | V1.0 | `2671a377ca387c44467dc2a7cecbb872052b079f` |
 | 真实运行能力覆盖与证据审查报告 | V1.0 | 当前基线见PLAN §18.10.1；未验证区域不得推断通过 |
 | 当前状态镜像 | 根目录 `CURRENT.md` | V3.28，Blob SHA `fd37f6bf94dbf5d31186c25eebbf1e06cb86a423`；第五步Owner已授权、第六批设计已回写、第七批待执行；第三步AUDIT_COMPLETE_WITH_HOLDS |
-| 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA `a015ff6a3cfec26cfb9f6a455a450c48e03d5324`；已记录第五步正式授权与第一批KNO-001/KNO-008回执 |
+| 过程回执 | `tasks/implementation/MAB/progress.md` | Blob SHA `03e345e1913e3d51520535884ef4602ccbfb4a48`；已记录第五步正式授权与第一批KNO-001/KNO-008回执 |
 
 下方旧决策条目、阶段报告导航和历史施工记录中的PLAN V1.x/V2.x、B3 V1.1x/V1.2x等版本号，除非本节或PLAN V2.98 §18.10明确列为当前输入，否则均按其原记录时点的历史引用处理。不得据旧引用重设当前施工输入、批次状态或授权。
 
