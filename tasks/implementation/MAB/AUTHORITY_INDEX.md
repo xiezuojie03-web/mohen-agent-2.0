@@ -22,7 +22,7 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.33 | `8fdb66343cebc56adae1f8d72a96e85b3e8032c4`；第三步13项本地定点只读补证复核见§18.10.43；第五步仍暂停 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.33 | `d134faf7a277b71d5cbdc343ba30a379f17b98b5`；第三步13项本地定点只读补证复核见§18.10.43；第五步仍暂停 |
 | 唯一B3施工图 | 内容V1.39 | `9765a49514d01fb382b7129dd12a47f2a2044e4b`；本轮未修改B3正文 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；原始工程审计证据基线 |
 | 308项主判定矩阵 | V1.0 | `fead5f3d4d94982a3d29b227711374bcdffb8ffd`；Ⅰ=124、Ⅱ=86、Ⅲ=98、Ⅳ=0，本轮不修改 |
@@ -36,7 +36,7 @@
 | 第三步本地一次性交接成果独立复核报告 `tasks/results/MAB/MAB_第三步本地一次性交接执行成果独立复核报告_20261215_V0.1.md` | V0.1（2026-12-15） | Blob `1b2edb8bc1ef5c85ba95551d9160768cde708941`；独立复核后40 PASS、126 NOT_VERIFIED、5 HOLD；第三步未准出 |
 | 第三步云端补充审查报告 | V0.1（2026-12-15） | tasks/results/MAB/MAB_第三步剩余任务云端补充审查与准出评估报告_20261215_V0.1.md；Blob 449ba3c3bf0c55670a595e794dc2693b07a7103c；85/86/79/229项本轮云端补充结论 |
 | 第三步本地定点只读补证包 | V0.1（2026-12-15） | tasks/results/MAB/MAB_第三步剩余任务本地定点只读补证一次性交接包_20261215_V0.1.md；Blob 465e86867f7e5689c72ed6f6a2ec476d8d4bd377；13项，既有会话/对象只读，不重复85项，不处理5项HOLD |
-| 第三步13项本地定点只读补证报告 | V0.1（2026-12-15） | tasks/results/MAB/MAB_第三步剩余任务本地定点只读补证报告_20261215_V0.1.md；Blob 396551bb8557e651e263fa9ad5dd9c1d5cf64a83；13/13检查、有效新证据0、NOT_VERIFIED 13；第三步仍NOT_READY |
+| 第三步13项本地定点只读补证报告 | V0.1（2026-12-15） | tasks/results/MAB/MAB_第三步剩余任务本地定点只读补证报告_20261215_V0.1.md；Blob 2b6d7de9fac54ab29cbbb9c7e24ffe1414496ad0；13/13检查、有效新证据0、NOT_VERIFIED 13；第三步仍NOT_READY |
 | 当前状态镜像 | 根目录 `CURRENT.md` | 只读顶部当前状态、核验HEAD、唯一断点和下一动作；必须按TASK_EXECUTION_PROTOCOL核验新鲜度 |
 | 过程证据账 | `tasks/implementation/MAB/progress.md` | 追加式过程记录；按当前任务回查最新相关回执，不把旧记录当作当前状态 |
 
@@ -888,8 +888,8 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 ## 1.29｜2026-12-15｜第三步13项本地定点只读补证复核与状态保持
 
 - **唯一施工计划：** PLAN V3.33 §18.10.43；本索引仅导航，不改变第三步范围、准出标准或阶段门。
-- **正式报告：** `tasks/results/MAB/MAB_第三步剩余任务本地定点只读补证报告_20261215_V0.1.md`（Blob `396551bb8557e651e263fa9ad5dd9c1d5cf64a83`）；13项逐项9要素记录、未执行操作及后续条件、对86/85/79/229项影响与自检。
-- **当前逐项台账：** V0.4（308行、107列；Blob `833dae6c8a97913497703f20113d8c24c38781cb`）；在原有103列基础上追加4列（`local_targeted_readonly_review_status/note/evidence_locator/report`），仅13项行填写，原103列与其余295行不变；V0.2/V0.3保留。
+- **正式报告：** `tasks/results/MAB/MAB_第三步剩余任务本地定点只读补证报告_20261215_V0.1.md`（Blob `2b6d7de9fac54ab29cbbb9c7e24ffe1414496ad0`）；13项逐项9要素记录、未执行操作及后续条件、对86/85/79/229项影响与自检。
+- **当前逐项台账：** V0.4（308行、107列；Blob `833dae6c8a97913497703f20113d8c24c38781cb`；Git存储blob SHA-256 `1fea1441bcc14351e4765420ed50119b0d6a0765126d3488a0f51c4346a1524a`，工作区检出CRLF字节SHA-256 `df9076479ff76e06c34944731edaf1c08d5e00aee023e419007f697ce114ad1b`）；在原有103列基础上追加4列（`local_targeted_readonly_review_status/note/evidence_locator/report`），仅13项行填写，原103列与其余295行不变；V0.2/V0.3保留。
 - **范围：** 13项：PER-021、ADM-030、AST-011、GAT-007、XWK-016、DLG-007、DLG-008、KNO-021、KNO-022、STD-D01、STD-D04、XWK-019、XWK-020；不重复85项触发补证，不处理5项HOLD。
 - **停止原因与结果：** 无既有可确认、可复用的Production登录态/浏览器档案；按交接包记录 `LOCAL_SESSION_UNAVAILABLE` 并停止新取证。13/13完成既有证据只读复核；有效新证据0；建议PASS 0、NOT_VERIFIED 13、HOLD 0。
 - **状态结论：** 86项仍40 PASS/41 NOT_VERIFIED/5 HOLD；85项仍85 NOT_VERIFIED（0触发/0未触发/85无法确定）；79项B9/C10/D13/E47分类不变（本次9项属79候选，4项非候选，不重复计数）；229项G-HOLD解除0项（本次4项属G类）。第三步仍NOT_READY；第四步未启动，第五步继续暂停。
