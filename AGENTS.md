@@ -1,7 +1,6 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
 > 本文件是所有正式任务的第一层强制入口。每次任务启动、接续、重排及交付前必须完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL；CURRENT读取顶部摘要及当前活动阶段/任务状态块。
-> **当前权威状态（2026-12-14）：** 当前施工状态、任务顺序与授权边界只以根目录 `CURRENT.md` 顶部、`tasks/implementation/MAB/PLAN.md` 最新版本（V3.18）及 `tasks/implementation/MAB/AUTHORITY_INDEX.md` 为准。本文件不再嵌入平行状态快照；历史裁决与成果仍按各自正式来源保留。生产DB/RLS/GRANT/Storage/Runtime/Provider/部署操作仍须对应专业授权。
 
 ## 1. 权威分工
 
@@ -23,7 +22,7 @@
 4. `tasks/implementation/MAB/AUTHORITY_INDEX.md`；
 5. `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md`。
 
-完成五份入口读取后，必须按AUTHORITY_INDEX中当前任务路线读取原始正式来源指定的完整章节和必要实体。 工程执行工具/环境流程另须遵循 `.agents/skills/mohen-dev-continuation/SKILL.md`（canonical v0.2.1）及其 `references/task-tool-environment-map.json`；该Skill只规定执行方法，不取代本文件、MHKA或PLAN的权威。任务未登记输入路线、来源缺失、SHA/版本变化尚未核清或权威相互冲突时，不得开始实质工作；先修复索引/权威文档并记录HOLD。
+完成五份入口读取后，必须按AUTHORITY_INDEX中当前任务路线读取原始正式来源指定的完整章节和必要实体。 工程执行工具/环境流程另须遵循 `.agents/skills/mohen-dev-continuation/SKILL.md`（canonical v0.2.1）及其 `references/task-tool-environment-map.json`；该Skill只规定执行方法，不取代本文件、MHKA或PLAN的权威。任务未登记输入路线、来源缺失、SHA/版本变化尚未核清或权威相互冲突时，不得开展受影响的实质施工。允许继续只读审计以查明冲突；CURRENT过期时不得将其作为当前事实，须按TASK_EXECUTION_PROTOCOL核验main后续提交、正式成果与Owner授权，再修复状态镜像/索引并记录HOLD。
 
 AGENTS、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL每次完整读取；CURRENT只读顶部摘要及当前活动阶段/任务状态块。其余全读/定向读规则、原型/代码实体核验方式及任务记录要求，以TASK_EXECUTION_PROTOCOL为准。progress只回查当前任务相关记录，不要求每次通读历史账本。
 
