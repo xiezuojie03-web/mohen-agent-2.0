@@ -1,28 +1,26 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-15（UTC+8）
-核验HEAD：077b18728bcc2aa76621823e2b71fe424d91dea3（本次CURRENT同步前main HEAD；本轮提交均为执行台账/审查报告/治理状态文档，无应用代码变更）
+核验HEAD：ed089809ed382f0131c27a3eab1815db9b521d63（本次CURRENT同步前main HEAD；本轮状态同步仅涉及台账、审查报告、交接包和治理文档，无应用代码变更）
 
 ## 当前权威状态（2026-12-15）
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V3.31；第三步补充执行及独立复核按§18.10.39—§18.10.41执行。
-- **当前任务：** MAB第三步补充执行｜86项能力级真实生产验证、85项触发补证、79项关系候选判定及229项G类HOLD逐项收口。
-- **授权状态：** Owner已授权第三步补充执行；本轮仅处理II类171项及相关独立关系核查，不启动第四步或第五步。
-- **承接路径：** I类137项直接进入第四步；II类171项先进入第三步再进入第四步。86项必须验证与85项触发补证互斥，合计171项；79项和229项为独立交叉维度，不相加。13项未触发证据属于I类，不重验。
-- **第三步既有审查：** 11/11领域级审查已完成，状态AUDIT_COMPLETE_WITH_HOLDS；本次不重做领域级审查。
-- **当前实际进度：** 已完成云端只读核验、本地一次性交接执行及独立复核。原始本地报告为86项43 PASS/38 NOT_VERIFIED/5 HOLD、85项85 NOT_VERIFIED；独立复核将GAT-006、GAT-007、XWK-016三项PASS降级，当前有效复核状态为：86项40 PASS/41 NOT_VERIFIED/5 HOLD；85项85 NOT_VERIFIED；171项合计40 PASS/126 NOT_VERIFIED/5 HOLD，0 FAIL/0 NOT_RUN。40项PASS仅对本轮观察样本成立，不外推全平台不变式。独立复核报告：`tasks/results/MAB/MAB_第三步本地一次性交接执行成果独立复核报告_20261215_V0.1.md`；本地原始报告及脱敏证据仍保留。**第三步未准出**。Production DB↔Supabase候选项目`fwrhxddcpkibsnmddcfl`身份映射仍未闭合；85项不得推定未触发。另确认一次GET `/api/personal/principal`触发专用peer QA测试账号自身Principal懒创建，属于真实Production数据写入副作用；只涉及该测试账号一行，未回滚/删除，本轮不授权清理。POST `/api/auth/login`建立本轮会话与“使用既有会话”边界不完全一致，是否产生持久化session记录无证据。79项仍为B9/C10/D13/E47，229项G-HOLD原样保留。
-- **当前308项执行台账：** `tasks/results/MAB/MAB_第三步补充执行清单_308项四类工作标签与交叉关系矩阵_20261215_V0.3.csv`，Blob `29749491682d421ed13af8370717404022948ef6`。308行、308个唯一能力ID、94列；原V0.2的90列与原始字段保留，新增本地执行原始结果及独立复核状态/说明/证据定位。V0.2保留为执行前原始路由基线。
-- **本地执行文件：** 第一批 `tasks/results/MAB/MAB_第三步第一批本地只读验证任务包_20261215_V0.1.md`；第二批 `tasks/results/MAB/MAB_第三步第二批本地只读验证任务包_20261215_V0.1.md`；第三批 `tasks/results/MAB/MAB_第三步第三批本地只读验证任务包_20261215_V0.1.md`；剩余项目 `tasks/results/MAB/MAB_第三步剩余本地执行队列_20261215_V0.1.md`。任务包设计为只读既有Production对象、不制造触发事件、不改权限/发布/撤权、不触发付费Provider；实际执行中发现一次GET触发的Principal懒创建副作用，已按§18.10.41披露，不能表述为严格零写入。
-- **79项关系候选交叉：** B9（I5/II4）仅E03范围级列举，关系HOLD；C10全部II，E05安全域关系映射到当前真实能力ID，旧SEC占位符别名无法还原；D13（I8/II5）由第四步反向审查确认并补入关系定位；E47（I6/II41）关系明确但Production证据HOLD。79项合计I19、II60；II60分为86类43、85类17。
-- **229项G类HOLD交叉：** I路径118；II路径111，其中86类43、85类68。G状态保持独立HOLD，不因对应能力被安排验证而自动关闭。
-- **13项既有未触发证据：** EXP-007—011、EXP-013、EXP-026、EXP-027、DLG-004—006、KNO-004—005，全部I路径；只保留原报告时点的未触发证据，不重新进入第三步、不重验。
-- **Production部署：** 正式别名 `mohen-agent-2-0.vercel.app` 当前READY部署为 `dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`，源提交 `7c301d1496083bfec0f6b0be48b0950047ce1bb1`。main当前普通CI run `49525244568` SUCCESS；该SHA未运行MAB M1 isolated HTTP acceptance。源提交 `7c301d1` 的隔离验收run `48680146077` 为21 passed/7 failed/1 skipped，属于隔离环境失败，不是Production FAIL；优先复核WATCH和Admin知识资产相关能力。Vercel最近30分钟Runtime Logs无记录；Hobby计划不支持读取更长请求窗口，请勿把日志缺失解释为未发生。
-- **历史Runtime错误：** 7日错误聚合中若干记录来自旧部署 `dpl_ExCt...`、`dpl_9tX...` 等，不是当前正式部署；仅作历史风险线索，不能计入当前Production FAIL。
-- **Supabase候选项目：** `mohen-cloud`（project ref `fwrhxddcpkibsnmddcfl`）ACTIVE_HEALTHY，已有生产运行、Gate、来源、证据及作品对象记录；但Vercel Production数据库变量目标project-ref尚未证明，因此所有该项目对象/日志/结构检查仅属候选环境证据，不能作为Production PASS。
-- **候选项目安全提示：** mohen-cloud结构检查提示11张表RLS未启用；Production映射未证实，暂只记为候选项目风险，不认定生产暴露，不在本任务内修改RLS/GRANT。
-- **当前环境限制：** 不充值TinyFish。需要登录态和真实交互的能力交本地执行方；ChatGPT连接器无法替代本地授权浏览器。两批以上任务包提供只读Vercel CLI请求日志路径；不解密环境变量、不连接Production DB。当前Supabase连接项目与Vercel Production DB映射尚未证明，这不是已证实的生产故障，也不阻断无关工作。
-- **工程边界：** 不修改B3 V1.39、应用代码、数据库Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；不执行生产写入/回填、权限变更、Gate签发或新增付费服务。第四步未启动；第五步继续MAB_STEP5_PAUSED_BY_OWNER。
-- **下一动作：** 本地执行成果的独立复核已完成。继续在无新增费用、无凭据解密、无生产写入的边界下核查85项可获得的既有历史请求/运行证据及Production DB身份映射，并逐项收口79项关系候选；证据不可得的项目继续NOT_VERIFIED/HOLD。第三步达到PLAN准出标准前，不启动第四步或第五步；不自动清理本轮懒创建的Principal记录。
+- **唯一施工计划：** tasks/implementation/MAB/PLAN.md V3.32；第三步剩余任务云端补充审查与本地定点补证按§18.10.42执行。
+- **当前任务：** MAB第三步剩余任务｜85项触发补证、86项剩余验证、79项关系候选及229项G类HOLD补充收口。
+- **授权状态：** Owner已授权第三步剩余任务；本轮只读云端审查和一次性本地定点只读补证，不启动第四步或第五步。第五步继续暂停。
+- **承接路径：** I类137项直接进入第四步；II类171项先进入第三步再进入第四步。86项必须验证与85项触发补证互斥，合计171项；79项和229项是独立交叉维度，不相加。13项既有未触发证据属于I类，不重验。
+- **第三步既有审查：** 11/11领域级审查已完成，状态AUDIT_COMPLETE_WITH_HOLDS；本轮不重做领域级审查。
+- **当前验证状态：** 86项独立复核后40 PASS、41 NOT_VERIFIED、5 HOLD；本轮新增合格Production证据0项，40 PASS不重验、不扩大解释。85项触发补证为0已确认触发、0已确认未触发、85触发状态无法确定，全部NOT_VERIFIED。171项合计40 PASS、126 NOT_VERIFIED、5 HOLD。
+- **79项关系候选逐项结论：** B9仅E03范围级列举、能力级关系保持HOLD；C10已映射到当前安全域能力ID但历史SEC别名无法逐项还原；D13由第四步反向审查确认并回填；E47关系明确但Production证据仍HOLD。79项全部完成分类审查，不代表全部闭环。I路径19、II路径60；与86项重叠43、与85项重叠17；与229项G-HOLD交集0。
+- **229项G类一致性：** 229项A-G仍全部为G、HOLD仍全部保留；I路径118、II路径111；与86项重叠43、与85项重叠68；本轮解除0项。
+- **当前308项执行台账：** tasks/results/MAB/MAB_第三步补充执行清单_308项四类工作标签与交叉关系矩阵_20261215_V0.4.csv，308行、103列。V0.2保留原始路由基线，V0.3保留本地执行/独立复核基线，V0.4新增本轮云端复核和逐项关系/G类结论。
+- **云端证据限制：** Vercel项目mohen-agent-2-0（prj_nzfi9XWLJKuIMxWGKmYUrNpcyLtV）正式Production READY部署仍为dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，源提交7c301d1496083bfec0f6b0be48b0950047ce1bb1。最近30分钟Runtime Logs无记录；Hobby保留1小时；项目无既有Log Drain。Supabase候选项目fwrhxddcpkibsnmddcfl最近24小时有686条候选日志，但Production DB映射未证实，不能作为Production证据。
+- **本地定点补证：** 一次性交接包tasks/results/MAB/MAB_第三步剩余任务本地定点只读补证一次性交接包_20261215_V0.1.md，覆盖PER-021、ADM-030、AST-011、GAT-007、XWK-016、DLG-007、DLG-008、KNO-021、KNO-022、STD-D01、STD-D04、XWK-019、XWK-020共13项。只使用既有登录态和既有对象；无会话/对象或GET安全性不明即停止。85项不重复本地浏览器检查；5项HOLD不进入本地包。
+- **正式云端审查报告：** tasks/results/MAB/MAB_第三步剩余任务云端补充审查与准出评估报告_20261215_V0.1.md。结论：第三步NOT_READY。
+- **历史生产副作用：** 既有GET /api/personal/principal曾触发专用peer QA测试账号Principal懒创建；本轮未再次调用，未回滚或清理，不授权清理。另有既有POST /api/auth/login建立会话的边界偏差，本轮未重复。
+- **工程边界：** 不修改B3 V1.39、应用代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；不执行生产写入/删除/回填、权限变更、Gate签发、发布/撤回或新增付费服务。第四步未启动；第五步继续MAB_STEP5_PAUSED_BY_OWNER。
+- **下一动作：** 本地执行方按13项一次性交接包完成只读补证并一次性回传；若既有登录态/对象不可用则记录停止。85项继续等待可验证的完整历史生产日志和Production DB身份映射。第三步达到PLAN准出标准前，不启动第四步或第五步。
+
 
 ---
 
