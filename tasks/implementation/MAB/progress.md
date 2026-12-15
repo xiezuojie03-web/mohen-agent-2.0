@@ -5369,3 +5369,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **治理同步提交：** PLAN V3.32提交f90b6cb690916d28073c554140ba483817162fc9；AUTHORITY_INDEX §1.28提交ed089809ed382f0131c27a3eab1815db9b521d63；CURRENT同步提交70a8ca3d1588e8b42ad1c69bfbb63f49de7d649d，核验HEAD为AUTHORITY_INDEX提交的父HEAD。
 - **本地必要范围：** 合并为13项既有登录态/既有对象只读补证包：PER-021、ADM-030、AST-011、GAT-007、XWK-016、DLG-007、DLG-008、KNO-021、KNO-022、STD-D01、STD-D04、XWK-019、XWK-020。无现成会话/对象或GET安全性不明则停止；85项不重复本地浏览器检查；5项HOLD不纳入。
 - **阶段判定：** 第三步NOT_READY；第四步未启动，第五步继续暂停。未执行生产写入、删除、权限变更、Gate签发、发布/撤回、Schema/Migration/RLS/GRANT/Storage/Runtime/配置修改或部署，未新增费用。
+
+
+## 2026-12-15｜第三步云端审查文档定点校准
+
+- **校准原因：** 定点复核发现报告/PLAN中“60分钟窗口超出Hobby保留范围”的表述不够准确；工具契约明确Hobby Runtime Logs保留1小时，本轮实际查询最近30分钟无记录。现统一改为“最多保留1小时，无法覆盖原触发条件所需的完整历史时间窗”，不声称60分钟查询已被单独拒绝。
+- **Log Drain复核：** 项目级与团队级Log Drains列表均为空；未创建新的Drain。
+- **文档更新：** PLAN V3.32修订提交50a124dc5ca8de8990062e2129865b727c7e7bca；云端审查报告V0.1修订提交a102cc60bdc62f4eb26902a1239a3abf49ba7aa5；AUTHORITY_INDEX修订提交0a629d11e9e9a7c667508642db3bdc8edce72227，同步更新PLAN/V0.4/报告/本地交接包Blob SHA及表格换行。
+- **状态未变：** 85项0已确认触发/0已确认未触发/85无法确定；86项40 PASS/41 NOT_VERIFIED/5 HOLD；79项B9/C10/D13/E47；229项G-HOLD全部保留；第三步NOT_READY。
