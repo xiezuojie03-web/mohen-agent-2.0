@@ -5150,4 +5150,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
   - PLAN V3.29：Blob `f2a4a9de0f9d7971e922806fba0b1523ac05516f`，提交`cea75842cdb30179600e2307332e2d26b3d5de7b`。
   - AUTHORITY_INDEX §1.23：Blob `33c1b5763b15e32cea42593490fd636212226469`，提交`ee43fa500fe4259b32a1f9db0d05790db529e288`。
 - **执行边界：** 本轮只创建审查报告并更新PLAN/AUTHORITY_INDEX/progress/CURRENT；不修改B3 V1.39、第二步原始矩阵、第三步原始台账、既有第四步批次报告或308项派生映射，不修改应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；未执行生产写入、工程整改或新批次实质施工。
-- **待回读：** 本记录完成后同步CURRENT；随后回读新增报告、PLAN V3.29、AUTHORITY_INDEX §1.23、CURRENT与本条progress，核验main HEAD及Blob SHA。
+- **回读验收：** 新增报告Blob `9cd13691c36f8858c7b41f7880486dcbd3d7a256`；PLAN V3.29 Blob `f2a4a9de0f9d7971e922806fba0b1523ac05516f`；AUTHORITY_INDEX §1.23 Blob `33c1b5763b15e32cea42593490fd636212226469`；progress Blob `1cb0c7dd894d11eb2a18f66b5032c4f75cf73a37`；CURRENT Blob `da3d02f8e6fb2a66d5dda524238ac48d1547b5b3`。逐一从main回读，确认PLAN V3.29/§18.10.37、第五步暂停、唯一当前任务、统计维度、报告路径及治理指针均存在且一致。回读时main HEAD为`a900107ad111d6f8a848c5a54f86e00c078ca4ab`。
