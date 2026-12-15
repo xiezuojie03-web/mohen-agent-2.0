@@ -1,7 +1,7 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-15（UTC+8）
-核验基线：GitHub `main` HEAD `b54dec0dfd3aaf92aa60c57401ffb5c20e7195bb`（本次状态镜像更新前；后续仅有本轮治理文档同步）
+核验基线：GitHub `main` HEAD `3dbe2c14a49a4b22e40c2a86286820cdeee22fe0`（本次状态镜像更新前；后续仅有CURRENT状态镜像同步）
 
 ## 当前权威状态（2026-12-15）
 
