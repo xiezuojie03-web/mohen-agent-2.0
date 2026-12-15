@@ -1829,7 +1829,7 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 
 - **任务授权边界：** 承接§18.10.39—§18.10.41及Owner本轮第三步剩余任务授权。本节只记录云端只读补充审查、79项关系逐项结论、229项G-HOLD一致性复算及一次性本地定点只读补证包；不改变I/II承接路径，不启动第四步或第五步。
 - **当前机器台账：** tasks/results/MAB/MAB_第三步补充执行清单_308项四类工作标签与交叉关系矩阵_20261215_V0.4.csv，308行、103列。V0.2继续作为原始路由基线，V0.3继续作为本地执行及独立复核基线；V0.4只新增云端补充结论和逐项收口字段，不覆盖前序版本。
-- **85项触发补证：** Vercel Production最近30分钟Runtime Logs无记录；Hobby日志保留仅1小时；项目无既有Log Drain。60分钟日志窗口超出Hobby保留限制。Supabase候选项目mohen-cloud（fwrhxddcpkibsnmddcfl）最近24小时可见pgbouncer 72、postgres 31、postgrest 7、supavisor 576条日志，但其与Vercel Production DB映射未证明，不能作为Production证据。故85项为已确认触发0、已确认未触发0、触发状态无法确定85，全部保持NOT_VERIFIED；未把日志缺失推定为未触发。
+- **85项触发补证：** Vercel Production最近30分钟Runtime Logs无记录；Hobby日志保留仅1小时；项目无既有Log Drain。Hobby运行日志最多保留1小时，无法覆盖原触发条件所需的完整历史时间窗。Supabase候选项目mohen-cloud（fwrhxddcpkibsnmddcfl）最近24小时可见pgbouncer 72、postgres 31、postgrest 7、supavisor 576条日志，但其与Vercel Production DB映射未证明，不能作为Production证据。故85项为已确认触发0、已确认未触发0、触发状态无法确定85，全部保持NOT_VERIFIED；未把日志缺失推定为未触发。
 - **Production DB身份映射：** Vercel项目mohen-agent-2-0（prj_nzfi9XWLJKuIMxWGKmYUrNpcyLtV）存在生产加密数据库URL变量，部署元数据不足以安全确认目标Supabase project ref。未解密、读取或输出任何生产凭据、Token、Cookie或连接串；不以候选项目冒充Production。映射缺口是证据限制，不认定为已证实生产故障。
 - **86项必须验证：** 独立复核后的40 PASS原样继承、不重验；剩余46项保持41 NOT_VERIFIED、5 HOLD。本轮新增合格Production证据0项。GAT-006、GAT-007、XWK-016继续NOT_VERIFIED，不恢复PASS。
 - **79项关系候选逐项结论：** B9（WAT-002/003/007/008/009/012、STD-D08、XWK-008/009）仅E03范围级列举，能力级关系未建立，保持HOLD；C10（GL-014、STD-C01/C06/C11、STD-D04、ADM-018/021/030、XWK-014/016）已映射到当前安全域能力ID，但历史SEC-001—SEC-0xx别名无法逐项还原；D13（DLG-007/008/009、KNO-012/013/014/015/016/017/018/019/024/026）由第四步反向审查确认并按能力ID回填；E47关系依赖明确，但Production DB身份、HTTP/Runtime或完整业务回执仍HOLD。79项全部逐项归入四种结论，不代表79项全部闭环。79项中I路径19、II路径60；与86项重叠43、与85项重叠17；不改变I/II承接路径。
