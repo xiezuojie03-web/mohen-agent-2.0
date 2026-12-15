@@ -5118,3 +5118,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **治理同步：** AUTHORITY_INDEX §1.21恢复98项原始A/B/C成果职责；新增§1.22登记308项派生I/II承接映射。CURRENT改为308项I=171、II=137，并明确98项A/B/C和A-G是不同证据维度；AGENTS及TASK_EXECUTION_PROTOCOL的新鲜度/冲突规则继续有效。
 - **本次边界：** 仅修正治理入口和新增308项派生承接映射；不修改308项主矩阵、98项原始CSV/报告、PLAN V3.28、B3 V1.39、第五步授权/施工、应用代码、数据库、Storage、Runtime、权限、生产配置或部署；不制造生产事件/数据。
 - **相关提交：** 新增308项映射CSV `6eec7ae34eedb97a887d5fb8a6415d66532964ec`；报告 `998b0eb38c166a9665ebf5ce81a0191c7ce4098b`；AUTHORITY_INDEX `19c7d0adf61e62228030de26143473e266047947`；CURRENT `a8d687f74f7924497feabe14e686f1aec7c22755`。本条追加后须回读main，确认映射文件、索引、CURRENT、原始98项成果和主矩阵均一致。
+
+
+## 2026-12-15｜权威治理修正与308项两类承接映射｜最终回读验收
+
+- **回读基线：** `main` HEAD `33aa2a5bcaa162cd6196a096be8d6cef6907f80b`。
+- **308项主判定矩阵：** 回读Blob `fead5f3d4d94982a3d29b227711374bcdffb8ffd`未改变；308条数据、308个唯一ID；原分类Ⅰ=124、Ⅱ=86、Ⅲ=98、Ⅳ=0。
+- **98项原始触发专项：** CSV Blob `8bafe25f0613fd531383ae71f3d3563423cb8f11`、报告Blob `a715adfcef1c846a0f877592275569fd1b417c40`均恢复为原始正式成果；98条唯一ID，B=13、C=85，A=0。
+- **308项派生两类映射：** CSV Blob `a6d82eba727d8d5a558ca71a088e535670181007`；报告Blob `fdb37afd43f97a22f34607d66af60bef41dc9b98`。308条唯一ID与主矩阵集合完全一致，0重复、0漏项、0额外ID；I=171（Ⅱ86+Ⅲ/C85），II=137（Ⅰ124+Ⅲ/B13）。
+- **治理文件回读：** AGENTS已无PLAN V3.18状态快照；TASK_EXECUTION_PROTOCOL含CURRENT新鲜度核验及只读审计例外；AUTHORITY_INDEX §1.1/§1.21/§1.22指针和职责一致；CURRENT已记录308项I/II及98项A/B/C独立维度；progress保留错误判断及其明确更正记录。
+- **施工边界核对：** PLAN V3.28 Blob `4c9139ff780fe10e0b035b5fc226c280727de99b`未改变；B3 V1.39、应用代码、数据库、Storage、Runtime、权限、生产配置和部署均未修改。
+- **最终判定：** 治理入口同步完成；308项派生承接路径映射完成；98项原始触发证据分类保持原样；第三步HOLD、正式Reviewer PENDING及第四步未完成范围均未被错误关闭。
