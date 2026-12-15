@@ -5338,3 +5338,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **边界与偏差**：未主动生产写入/权限变更/发布/撤回/部署/迁移/付费Provider调用（不充值TinyFish、不重跑OCR/LLM）；只读用POST `/api/auth/login`（既有QA测试账号建立会话，未见DB写入）。**偏差披露**：2026-12-15T12:25:18Z peer测试账号首次只读GET `/api/personal/principal` 触发系统懒创建其自身Principal映射行 `a60ed09e-379c-4ca4-8f73-5d1a851f33bf`（`created:true`），此后未再调用；无其他写入；见报告§6.2与`principal-lazy-provisioning.json`。
 - **HOLD/DEFER**：86项华5项HOLD（需生产写入/所有者身份或单独授权）；85项全部NOT_VERIFIED待完整请求/运行日志时间窗与DB身份映射闭合；43项PASS待MAB审查方按原始判据与主体口径复核（QA测试账号/QA验收链对象已逐行标注）。
 - **状态边界**：本条目与结果提交不代表第三步准出；不启动第四步/第五步；本地执行停止，等待MAB审查方复核。79项关系候选B9/C10/D13/E47与229项G-HOLD分类未变，未重算；I类137项未纳入。
+
+
+## 2026-12-15｜第三步本地一次性交接成果独立复核与状态校准
+
+- **复核起始HEAD：** `440b4bf25759355b4968d2c23eeaf02889e78409`（本地执行结果及其progress回执已在main）。
+- **强制入口/权威输入：** 完整读取AGENTS、PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL；读取CURRENT顶部当前状态；读取OWNERSHIP_MAP任务结果归属；复核本地执行报告V0.1、308项执行台账V0.2、证据目录README及关键JSON证据。原始本地报告Blob `73092fa131c95a19dbc949904763ada5f4d5f67f`。
+- **覆盖核对：** V0.2为308行/308唯一ID；86项与85项互斥；本地报告86行与85行逐项结果均与台账ID集合一致，无遗漏、无重复。原始范围I137/II171、79项关系候选、229项G-HOLD和13项I路径既有未触发证据未改变。
+- **本地原始结果：** 86项43 PASS/38 NOT_VERIFIED/5 HOLD；85项85 NOT_VERIFIED；合计43 PASS/123 NOT_VERIFIED/5 HOLD。
+- **独立复核定点降级：** GAT-006缺public consumer G5样本（现有样本consumer=producer且watchable=0）；GAT-007缺独立Reviewer决策者身份归属证据（历史APPROVED无actor，QA账号同时operator/reviewer，Gate审计为machine signer）；XWK-016完整角色×接口隔离矩阵未穷举。三项由本地PASS降级为NOT_VERIFIED；原始本地报告不改写。
+- **独立复核结果：** 86项40 PASS/41 NOT_VERIFIED/5 HOLD；85项85 NOT_VERIFIED；合计40 PASS/126 NOT_VERIFIED/5 HOLD，0 FAIL/0 NOT_RUN。40项PASS仅对本轮观察样本成立，不外推全平台不变式。
+- **执行台账校准：** V0.2保留为原始路由基线；新增V0.3（308行/94列），更新86项本地原始执行状态，并新增本地执行结果、独立复核状态、复核说明及证据定位字段。V0.3为当前第三步执行状态台账。
+- **安全边界偏差：** 证据确认GET `/api/personal/principal`为peer QA测试账号懒创建Principal映射（created:true），属于GET触发的真实Production数据写入副作用，违反严格只读边界；只涉及该测试账号自身一行，未回滚/删除，本轮不授权清理。另POST `/api/auth/login`建立本轮会话，与“使用既有会话”要求不完全一致；是否产生持久化session记录无证据，不推断为已确认数据库写入。其他未见业务写入、权限变更、Gate签发、发布、部署、迁移或付费Provider调用。
+- **数据库身份/85项结论：** Vercel Production DB↔Supabase项目映射仍未闭合；历史请求/运行日志无法覆盖85项触发条件所需时间窗。85项全部保留NOT_VERIFIED，不推定未触发。候选Supabase证据不升级为Production证据。
+- **正式成果：** `tasks/results/MAB/MAB_第三步本地一次性交接执行成果独立复核报告_20261215_V0.1.md`；执行台账V0.3；PLAN V3.31 §18.10.41；AUTHORITY_INDEX §1.1；CURRENT顶部状态同步。
+- **阶段状态与边界：** 本地交接任务已完成，独立复核已完成，但第三步不准出；79项关系候选及229项G-HOLD仍独立未关闭；第四步/第五步未启动。未修改B3、应用代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；未执行Principal回滚/清理。
+- **下一动作：** 在无新增费用、无凭据解密、无生产写入的前提下，继续核查85项可获得的既有历史请求/运行证据与Production DB身份映射，并逐项收口79项关系候选；证据不可得的项目继续NOT_VERIFIED/HOLD。
