@@ -5257,3 +5257,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **本地执行分流要求：** 每项必须给出能力ID、真实环境/账号前置条件、精确操作步骤、预期结果、证据采集（脱敏截图、请求/响应摘要、对象ID、时间、日志定位）、状态和失败关闭条件。凡涉及生产写入、权限变更、发布或超授权操作，仍保持HOLD并另行授权；不得借本地执行绕过安全边界。
 - **继续执行原则：** 数据库身份映射缺口不是86/85项整体阻断。按能力ID逐项判断证据依赖；不依赖生产DB的能力继续做；依赖生产DB但无法确认目标环境的项目单项HOLD；候选mohen-cloud上的检查仅标为候选环境证据。
 - **当前本轮状态不变：** 86项尚无PASS/FAIL，85项尚无触发判定，79项尚未逐项收口，229项G-HOLD保留。以上替代方案是下一轮实际执行策略，不把方案本身记作验证完成。
+
+
+## 2026-12-15｜第三步补充执行首轮只读证据核验与第一批本地任务包
+
+- **本轮核验main基线：** `b47b8926008e8461b973a130e12e9d979849974c`；本轮执行记录写入前main已推进至 `0db51fc0e644e8486023b145aecf5e60f310f8f2`。
+- **生产部署复核：** Vercel项目 `mohen-agent-2-0` 的正式Production READY部署仍为 `dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`，源提交 `7c301d1496083bfec0f6b0be48b0950047ce1bb1`。另一个较新的Production目标部署当前为CANCELED，未替换正式别名。未执行部署或流量切换。
+- **当前main CI：** `ci` workflow run `49525244568`（main SHA `b47b892`）SUCCESS；该SHA未运行 `MAB M1 isolated authenticated HTTP acceptance`，因此不能把普通CI绿灯视为MAB真实生产验证。
+- **生产源提交的隔离HTTP验收：** 在部署源SHA `7c301d1` 上，`MAB M1 isolated authenticated HTTP acceptance` run `48680146077` 失败。job `149628532193` 结果为21 passed、7 failed、1 skipped；失败集中于1项M4 brief/研究启动用例、5项WATCH内容重验证/章节出处用例、1项Admin知识资产列表/修订边界用例。测试使用一次性隔离PostgreSQL并在结束后清理；日志另有两条 `control.qualification_current` 不存在的合成服务器诊断。因此该结果是隔离验收FAIL，不是Production运行FAIL；仅作为WAT-005/006/011/021、WAT-020及ADM-011/012的本地生产复核优先级依据，不直接改写能力状态。M4用例暂未强行映射到某个能力ID。
+- **Vercel运行证据：** 正式部署最近30分钟Runtime Logs无记录；Hobby保留窗口不支持24小时请求日志，不能用无记录证明功能未发生。7日Runtime Errors中可见若干历史错误，但来自旧部署 `dpl_ExCtCQfq4DS7HM7etujvknUseDaj`（源SHA `9d3dc77`）及 `dpl_9tXz9TqXxn7uCb25n7VSf3j72k5i`（源SHA `9b44f43`）等，不是当前正式部署 `dpl_5LY...`；只保留为历史风险线索，不计当前Production FAIL。
+- **Supabase候选项目只读复核：** `mohen-cloud`（`fwrhxddcpkibsnmddcfl`）ACTIVE_HEALTHY。对象计数：control.production_runs 152、control.gate_audits 820、source.read_runs 28、source.source_versions 134、source.read_units 263、evidence.reading_units 53、evidence.material_evidence 178、publication.works 18；最近一条D05 PASS运行记录为2026-12-09。上述全部标记为候选项目证据，Production DB映射未闭合前不得作为Production PASS。项目结构检查仍提示11张表RLS未启用；仅记为候选项目安全风险，不认定生产暴露、不执行RLS/GRANT整改。
+- **关系候选初步反查：** 79项按既有A-G来源定位分为B=9项（领域03只有范围级列举，尚未逐项绑定）、C=10项（领域05原SEC占位符需回映真实能力ID）、D=13项（第四步反向审查已确认但第三步原始能力级清单漏列）、E=47项（关系明确但生产身份/HTTP/Runtime/业务回执仍HOLD）。本轮完成来源定位与分类复核，尚未把任何一项记为最终关闭；保留79项独立交叉维度，不与86/85相加。
+- **第一批本地任务包：** 已新增 `tasks/results/MAB/MAB_第三步第一批本地只读验证任务包_20261215_V0.1.md`，提交 `0db51fc0e644e8486023b145aecf5e60f310f8f2`。本批含86项中的WAT-005、WAT-006、WAT-011、WAT-021、ADM-011、ADM-012六项，以及85项中的WAT-020一项。全部要求访问正式Production并只读观察既有对象；不得制造撤权/失效样本、不得写入、发布、改权限或触发付费Provider。等待本地执行方按逐项证据格式回传。
+- **当前能力状态：** 86项仍0 PASS/0 FAIL，全部尚未取得合格Production能力证据（首批6项已标记LOCAL_EXECUTOR_REQUIRED）；85项仍0已确认触发/0已确认未触发，全部NOT_VERIFIED/HOLD（WAT-020已纳入首批触发补证）；79项已完成分组来源反查但0项正式关闭；229项G类HOLD保持原样。不能将CI失败、候选DB对象计数、任务包编制或源代码存在性冒充Production验证完成。
+- **环境及权限边界：** 不充值TinyFish；未解密Vercel Production密钥；未连接或查询Production数据库；未修改B3 V1.39、应用代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产配置或部署；未执行任何生产写入、权限变更、Gate签发或新增费用。第四步未启动，第五步继续暂停。
+- **下一动作：** 继续完成79项关系候选的证据级处置和85项触发条件逐项反查；并按能力ID继续准备后续本地只读批次。首批本地证据回传后逐项复核，不因等待本地浏览器而停止可由现有只读证据独立完成的工作。
