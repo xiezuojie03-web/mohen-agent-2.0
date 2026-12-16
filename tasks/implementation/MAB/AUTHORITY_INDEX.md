@@ -1025,3 +1025,14 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **Mapping：** 40项中15已建立、25未建立；119条关系边、114组唯一关系对；60项能力至少一条已建立关系，248项无可验证Mapping。
 - **签署状态：** 五批执行方内部第二轮复核COMPLETE；正式独立Reviewer PENDING；第四步Owner验收PENDING；第五步继续MAB_STEP5_PAUSED_BY_OWNER。
 - **下一项唯一任务：** Owner/组织指定与执行方角色分离的正式独立Reviewer完成308项正式签署；随后Owner完成第四步验收。未完成前不启动第五步。
+
+
+## 1.39｜2026-12-16｜Owner八项产品决策及岗位—权责—账户治理机制裁决
+
+- **正式Owner决策：** `tasks/results/MAB/MAB_Owner专项产品决策与岗位权责账户治理机制裁决_20261216_V0.1.md`；决策编号MAB-OWNER-PD-20261216-01。
+- **决策范围：** Owner正式接受八项产品建议：ADM-020 ProductLevel分级审批责任；PER-022个人数据分层导出；MOH-005账户默认/工作面会话覆盖/提示类型控制；MOH-007情境摘要推断/确认/纠正分层；XWK-003 HOME确认后创建Studio Project/Brief及精确引用携带；XWK-007 Studio→Personal默认引用、明确复制、私有收藏独立；MOH-002/015/017统一Agent身份、独立会话、授权式上下文共享；PER-023个人数据删除、关系清理、备份期限及审计例外。
+- **新增治理裁决：** 岗位（Position）、权责（Authority）、账户（Account）三层分离；岗位数量和权责由组织管理需要配置；一个账户可兼任多个岗位；同一账户在可合并的普通层级审批链中自动跳过重复低级审批节点，在最高适用岗位权责节点审批，并保留完整审计轨迹。
+- **当前账户定义：** 当前项目只有Owner本人及其一个实际账户，该账户定义为Owner账户，可兼任Owner明确授予的其他岗位；不得虚构其他自然人或账户来制造组织规模。
+- **独立Reviewer边界：** 账户兼任与审批去重不取消独立Reviewer、独立专业Gate或法定/合规独立控制。Owner本人或其控制的第二账户不能构成独立Reviewer；MoHen Agent和执行方内部复核亦不能代替。当前正式Reviewer仍PENDING/HOLD，除非Owner另行正式修改治理门槛，不得把自审记录成独立签署。
+- **当前适用任务：** MAB第四步设计补充、Admin/权限治理、Personal Space、全局MoHen、HOME→Studio与Studio→Personal跨工作面设计；后续相关合同修订须引用本决策并定向读取完整文件。
+- **实施边界：** 本决策不代表设计合同、工程实现或生产运行已完成；不改变308项分类、第三步状态、第四步正式Reviewer/Owner签署状态，不授权代码、数据库、权限、部署或第五步。
