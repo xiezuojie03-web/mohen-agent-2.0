@@ -1,6 +1,6 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-状态核验基准HEAD（本次CURRENT同步前）：07035f9db7a963dc58aa7f527817c77b580ca86b；本文件是状态镜像，不定义施工顺序或授权。
+状态核验基准HEAD（本次CURRENT同步前）：5ea46e6083dbcb433b8a6b60d69bfa9044310155；本文件是状态镜像，不定义施工顺序或授权。
 更新时间：2026-12-16（UTC+8）
 
 ## 当前权威状态
@@ -34,7 +34,7 @@
 
 ## 执行文档瘦身记录
 
-- 2026-12-16已完成PLAN V3.51、AUTHORITY_INDEX、第五步分类标准V0.3、TASK_EXECUTION_PROTOCOL V0.3精简；后续复核已明确第五步准备任务顺序，并修复第一批报告对旧PLAN章节的失效引用；清理前完整快照存放于 `tasks/results/MAB/archive/`。
+- 2026-12-16已完成PLAN V3.51、AUTHORITY_INDEX、第五步分类标准V0.3、TASK_EXECUTION_PROTOCOL V0.3精简；后续复核已明确第五步准备任务顺序、修复第一批报告对旧PLAN章节的失效引用，并将工程Skill的读取范围改为按任务定向且明确受PLAN准入门槛约束；清理前完整快照存放于 `tasks/results/MAB/archive/`。
 - AGENTS.md保持为仓库级规则入口；progress.md为追加式证据账，仅按当前任务定向回查，不得完整通读。
 - 本轮未修改B3、308项母集/策略CSV、应用代码、数据库、权限、生产数据或部署；未解除任何HOLD/NOT_VERIFIED/G-HOLD。
 
