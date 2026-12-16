@@ -22,7 +22,7 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.43 | 新增§18.10.53；Owner专项产品决策及岗位—权责—账户治理机制裁决已归档；第四步308项整体分类归并、KNO-008定点纠正、第三步影响评估与Owner验收材料已形成；正式Reviewer/Owner签署待办 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.44 | 新增§18.10.54；Owner取消MAB第四步项目级外部Reviewer签署门槛，改由ChatGPT技术自检/交叉验证、Owner直接验收；G0—G5专业Gate Reviewer制度完全不变 |
 | 唯一B3施工图 | 内容V1.39 | `9765a49514d01fb382b7129dd12a47f2a2044e4b`；本轮未修改B3正文 |
 | G0-G5机器Gate专业合同 | 正文V3.1；文件名V3.0 | `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`；B3引用的唯一文件；未发现V3.1替代文件，按正文V3.1使用。`Human_Review_Deliverable_Contract.md`为DESIGN_TARGET_NOT_APPLIED，不作为现行依据。 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；原始工程审计证据基线 |
@@ -1036,3 +1036,14 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **独立Reviewer边界：** 账户兼任与审批去重不取消独立Reviewer、独立专业Gate或法定/合规独立控制。Owner本人或其控制的第二账户不能构成独立Reviewer；MoHen Agent和执行方内部复核亦不能代替。当前正式Reviewer仍PENDING/HOLD，除非Owner另行正式修改治理门槛，不得把自审记录成独立签署。
 - **当前适用任务：** MAB第四步设计补充、Admin/权限治理、Personal Space、全局MoHen、HOME→Studio与Studio→Personal跨工作面设计；后续相关合同修订须引用本决策并定向读取完整文件。
 - **实施边界：** 本决策不代表设计合同、工程实现或生产运行已完成；不改变308项分类、第三步状态、第四步正式Reviewer/Owner签署状态，不授权代码、数据库、权限、部署或第五步。
+
+
+## 1.40｜2026-12-16｜Owner裁决MAB第四步项目级Reviewer门槛调整（G0—G5专业Gate制度不变）
+
+- **正式Owner裁决来源：** Owner专项产品决策文件新增第8节；该节是对原第4.2—4.3节MAB第四步项目级Reviewer安排的后续修订。
+- **唯一施工计划：** tasks/implementation/MAB/PLAN.md V3.44 §18.10.54。
+- **第四步项目级Reviewer：** 外部独立Reviewer签署不再是第四步验收前置条件；不建立临时外部Reviewer任职、授权、账户、只读权限、利益冲突登记、外部逐项复审、签署或撤权机制。历史报告中的PENDING保留为历史事实，不作为当前阻断项。
+- **当前责任分工：** ChatGPT承担技术研究、证据核验、交叉复核、技术自检及限制披露；Owner承担产品方向决策和第四步正式验收。ChatGPT不得冒充独立签署或代替Owner验收。
+- **G0—G5专业Gate：** 现行专业Gate Reviewer独立职责、资格、签发及Producer/Agent/Owner边界完全不变，仍按G0-G5_MACHINE_GATE_CONTRACT正文V3.1执行。第四步项目级门槛调整不得用于取消或替代任何专业Gate资格审查。
+- **当前状态：** ChatGPT技术自检/交叉验证待本轮收口；Owner第四步正式验收PENDING；第三步NOT_READY及全部HOLD/NOT_VERIFIED保持；第五步继续MAB_STEP5_PAUSED_BY_OWNER。
+- **适用输入：** 后续第四步整体验收、第四步遗留限制披露及第五步准入准备均须读取本节和Owner专项裁决第8节；不得沿用旧Reviewer待办清单中的外部签署流程。
