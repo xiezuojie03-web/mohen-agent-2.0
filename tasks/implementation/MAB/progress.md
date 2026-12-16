@@ -5437,3 +5437,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **CURRENT指针校准（2026-12-16）：** 复核本轮提交顺序后，将CURRENT顶部核验HEAD校准为PLAN V3.35与AUTHORITY_INDEX §1.31同步后的main HEAD `adc5312e2dca5873e47c24b5d3bf6de9fada129a`；随后仅发生CURRENT/progress状态镜像提交，不改变任务事实、准出结论或工程范围。CURRENT校准提交：`0d35045f9c1924b77231c3b9fda331cfcf0b03a4`。
 
 - **CURRENT措辞校准（2026-12-16）：** 将41项NOT_VERIFIED状态说明中的“等待新证据”改为“仅在新合格Production证据出现时增量复核”，避免将已完成的当前来源集审查描述成等待式活动任务。CURRENT镜像更新提交：`42113cc6ca5ced69b26e19eda860d56776a088ff`。
+
+
+## 2026-12-16｜MAB第三步最终施工裁决与第四步承接施工范围编制
+
+- **起始main HEAD：** `744ee6f3d58e2d97afd9fe78f7cff2b89fd3d20b`。本轮重新读取AGENTS.md、CURRENT.md、PLAN、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL、progress及第二步308项、第三步86/85/79/229项、13项本地补证、479行最终处置矩阵、第四步既有批次与B3反向审查成果。
+- **第三步最终裁决：** 第三步正式状态仍NOT_READY，不准出、不标记完成；管理状态为STOPPED_NOT_READY_CURRENT_SOURCE_SET_EXHAUSTED。当前来源集内可继续施工的第三步工程任务0项；不再重复同源搜索、短保留日志查询、13项本地补证或40项PASS重测。
+- **第三步状态保留：** 86项40 PASS/41 NOT_VERIFIED/5 HOLD；85项85 NOT_VERIFIED（0确认触发/0确认未触发/85无法判定）；79项B9/C10/D13/E47=9/10/13/47，D13继承第四步确认、不重复施工；229项G-HOLD全部保留；11领域级审查记录存在，13项本地定点补证复核新增有效证据0。Production DB身份映射、原时间窗历史归档、E03/SEC原始映射、E47 Production证据、G类解除证据及Reviewer/Owner签署仍为明确阻断。
+- **第二步承接路径：** I类137项直接进入第四步、II类171项先经第三步再进入第四步；本轮未重审或改变分类。
+- **第四步能力级状态：** 107项既有分类成果继承（I路径40、II路径67）；6项跨批次冲突已交叉复核确认、正式独立Reviewer签署待办（均II路径）；195项未分类，其中I类97、II类98。I类按I-1 42项（GL/HOM/EXP/WAT）、I-2 39项（PER/STD/ADM）、I-3 16项（MOH/AST/XWK）执行；II类按86验证交叉35项与85触发交叉63项执行。
+- **III类限制覆盖：** 86/85/79/229维度至少一项未决的能力ID去重299个。该数字是限制覆盖数，不是独立工程任务总数，不与131项能力/触发证据未决、66项关系/证据缺口、229项G-HOLD相加。
+- **Mapping：** 40项Mapping双向核验15项已建立、25项未建立；60个能力ID至少关联一项Mapping，248个无可验证Mapping；119条带类型关系边、114个Mapping—能力关系对，正反向不一致0。未为凑数建立关系。
+- **正式成果：**
+  - 第三步最终裁决报告：`tasks/results/MAB/MAB_第三步最终施工裁决与剩余工程任务清单_20261216_V0.1.md`，Blob `404e7384a7e6d19fdccf4b333ae796aa751dc83f`，内容提交 `fbdba4d7f18883c045250fd2cf4b38576ae88c61`。
+  - 第二—第三—第四步完整承接矩阵：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.1.csv`，308行/63列/308唯一能力ID，Blob `d794582baf8a731d7a027870bd2aaf0f2bc777ef`，内容提交 `7c35cfc318318369c9a785842110d1e9c99be5b3`。
+  - 第四步承接施工范围与执行顺序：`tasks/results/MAB/MAB_第四步承接施工范围与执行顺序_20261216_V0.1.md`，Blob `7dfb4e9c341dfc9d43af2c70b009fc724aa39653`，内容提交 `ca79ad8ecc2ab7f90d5e2dde68e3cf75c19ceaf6`。
+- **治理同步：** PLAN升至V3.36并新增§18.10.46，Blob `bb354b8cb23956300fe4adcdca93aa7c23043b8a`，提交 `ec1738b2d61f7e7bd45be3171bbad75ea835d266`；AUTHORITY_INDEX新增§1.32并更新§1.1指针，Blob `757c2049676dc7d00d8b22f92ec3b2674873644d`，提交 `bdfc48392f8eff583b8222d529bdfc12ae73b0d6`；CURRENT顶部状态同步，Blob `a588b5bfc9b32a41ead39112863a80524fa8d90b`，提交 `cc997a2ab5251b4c471e8359ba8083f8b89378a6`。CURRENT核验HEAD记录为AUTHORITY_INDEX同步后的main HEAD。
+- **阶段安排：** 第三步停止后续施工但不准出；第四步已获Owner授权进入活动施工阶段，下一任务为I-1批次42项B3能力级反向审查；第五步继续MAB_STEP5_PAUSED_BY_OWNER。
+- **自检：** 308项统一矩阵回读确认308行、63列、308唯一能力ID；97 I类、98 II类、107继承、6正式Reviewer签署待办；86/85/79/229逐项状态与479行处置矩阵回指；D13未重复计入未决关系；299个III类限制覆盖ID去重。三份成果及PLAN/AUTHORITY_INDEX/CURRENT均从main回读。未修改B3正文、应用代码、数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/配置/部署；未解密凭据、未创建会话、未执行Production写入、未付费、未解除HOLD、未启动第五步。
+- **本条回执：** 本次progress追加后提交；该提交即本轮最终main HEAD。
