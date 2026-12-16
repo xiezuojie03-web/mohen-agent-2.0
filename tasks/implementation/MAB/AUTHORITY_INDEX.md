@@ -22,7 +22,7 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.44 | Blob `06e9c6a0dcd62280e2f1e4eefab5a1ef72fe9d2c`；新增§18.10.54；Owner取消MAB第四步项目级外部Reviewer签署门槛，改由ChatGPT技术自检/交叉验证、Owner直接验收；G0—G5专业Gate Reviewer制度完全不变 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.45 | Blob `ddfd516d368e38cf4444587a22ee0bef5e3fb31d`；新增§18.10.55，第四步最终技术自检READY_WITH_OWNER_DECISIONS，Owner直接验收；项目级外部Reviewer不适用，G0—G5专业Gate制度不变 |
 | 唯一B3施工图 | 内容V1.39 | `9765a49514d01fb382b7129dd12a47f2a2044e4b`；本轮未修改B3正文 |
 | G0-G5机器Gate专业合同 | 正文V3.1；文件名V3.0 | `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`；B3引用的唯一文件；未发现V3.1替代文件，按正文V3.1使用。`Human_Review_Deliverable_Contract.md`为DESIGN_TARGET_NOT_APPLIED，不作为现行依据。 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；原始工程审计证据基线 |
@@ -1047,3 +1047,16 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **G0—G5专业Gate：** 现行专业Gate Reviewer独立职责、资格、签发及Producer/Agent/Owner边界完全不变，仍按G0-G5_MACHINE_GATE_CONTRACT正文V3.1执行。第四步项目级门槛调整不得用于取消或替代任何专业Gate资格审查。
 - **当前状态：** ChatGPT技术自检/交叉验证待本轮收口；Owner第四步正式验收PENDING；第三步NOT_READY及全部HOLD/NOT_VERIFIED保持；第五步继续MAB_STEP5_PAUSED_BY_OWNER。
 - **适用输入：** 后续第四步整体验收、第四步遗留限制披露及第五步准入准备均须读取本节和Owner专项裁决第8节；不得沿用旧Reviewer待办清单中的外部签署流程。
+
+
+## 1.41｜2026-12-16｜MAB第四步最终技术自检与Owner正式验收准备
+
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V3.45 §18.10.55，Blob `ddfd516d368e38cf4444587a22ee0bef5e3fb31d`。
+- **唯一统一分类总账：** V0.3，308行/66列，308唯一ID，七类36/3/0/45/170/14/40，分类/依据/来源定位308/308非空；Blob `370b7492cb5dc48083842ee63c171d9ddffce3b2`。
+- **ChatGPT技术自检报告：** 原整体独立复核报告路径沿用，内容版本V0.2；性质明确为ChatGPT技术自检/交叉复核，不是外部Reviewer签署；Blob `b3316a7ef6342ccc553a1acec6923a9ee8542dba`。
+- **Owner正式验收报告：** 内容版本V0.2；八项产品政策已正式接受，不再作为待决事项；Owner验收仍PENDING；Blob `f78ee08db88dcecffb461fb0b40fcc52a5f860ad`。
+- **第三步影响评估报告：** 内容版本V0.2；已修正项目级外部Reviewer旧前置条件，第三步状态与所有HOLD保持不变；Blob `3d9fd84e97fcee80c6436bb69a593b9ee7a383d3`。
+- **Owner专项产品决策：** `MAB-OWNER-PD-20261216-01`八项产品政策及岗位—权责—账户机制均已接受；其详细B3/专业合同转译未完成，不等于工程实现。
+- **当前结论：** `READY_WITH_OWNER_DECISIONS`。Owner只需决定是否接受48项设计补充输入、170项工程差异、54项证据限制、第三步NOT_READY及全部HOLD/NOT_VERIFIED，并作出第四步正式验收。
+- **项目级Reviewer：** 外部签署前置条件已取消，不适用；G0—G5专业Gate Reviewer制度完全不变。
+- **第五步：** `MAB_STEP5_PAUSED_BY_OWNER`，未启动。
