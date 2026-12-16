@@ -1,7 +1,7 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-16（UTC+8）
-核验HEAD：0abeb24a333d17adacb5c017fdf5d67ee13f8ab7（第四步最终技术自检、Owner验收报告/第三步影响报告修订、PLAN V3.45、AUTHORITY_INDEX §1.41及progress同步后的main HEAD；本文件为随后状态镜像提交）
+核验HEAD：bf1fa558d69ef84881e20490761b741b03398d36（第四步最终技术自检、差异纠正记录D-10/D-11、PLAN V3.45、AUTHORITY_INDEX §1.41及progress最终同步后的main HEAD；本文件为随后状态镜像提交）
 
 ## 当前权威状态
 
