@@ -22,11 +22,11 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.40 | 新增§18.10.50；I-1/I-2/I-3/II-1共132项审查与内部二次复核完成，下一批II-2继续 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.42 | 新增§18.10.52；第四步308项整体分类归并、KNO-008定点纠正、第三步影响评估与Owner验收材料已形成；正式Reviewer/Owner签署待办 |
 | 唯一B3施工图 | 内容V1.39 | `9765a49514d01fb382b7129dd12a47f2a2044e4b`；本轮未修改B3正文 |
 | G0-G5机器Gate专业合同 | 正文V3.1；文件名V3.0 | `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`；B3引用的唯一文件；未发现V3.1替代文件，按正文V3.1使用。`Human_Review_Deliverable_Contract.md`为DESIGN_TARGET_NOT_APPLIED，不作为现行依据。 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；原始工程审计证据基线 |
-| 第二—第三—第四步统一承接矩阵 | 2026-12-16 V0.1（I-1/I-2/I-3/II-1已回写） | 308行/63列；累计132行已分类；剩余63项均为II-2；Blob `dd4b81d1caa63f3e699ddec5d129ea571119510a` |
+| 第二—第三—第四步统一承接矩阵 | 2026-12-16 V0.3（当前唯一分类总账） | 308行/66列/308唯一ID；最终七类36/3/0/45/170/14/40；每项有分类来源和逐项定位；Blob `370b7492cb5dc48083842ee63c171d9ddffce3b2`；V0.2保留为历史版本 |
 | I-1能力级B3逐项审查矩阵 | V1.0 | 42行/42唯一ID；Blob `8e6278d8943f07accb727012db64ecaca0d01662` |
 | I-1 B3设计依据反向审查报告 | V1.0 | Blob `3b60fe37916ab406241c28606212f5a06021c7ac` |
 | I-1内部独立复核报告 | V1.0 | 执行方第二轮复核；正式Reviewer签署PENDING；Blob `805d0176c08d291b8ec744ade594ac8a1b2629e6` |
@@ -1007,3 +1007,21 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **第四步整体：** I-1/I-2/I-3/II-1/II-2累计新增分类195项，七类累计16/0/0/25/154/0/0；连同107项既有分类及6项交叉确认项，308项未分类0项。
 - **签署状态：** 执行方内部复核COMPLETE；正式独立Reviewer PENDING；第四步Owner验收PENDING。
 - **阶段边界：** 第五步继续 `MAB_STEP5_PAUSED_BY_OWNER`；本批不修改业务代码、生产数据、权限或部署，不解除任何HOLD。
+
+
+## 1.38｜2026-12-16｜MAB第四步308项整体复核、第三步影响评估与Owner验收准备
+
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V3.42 §18.10.52，Blob `d612e63e03a730c58f79238d05cb07eaf4466b44`。
+- **唯一统一分类总账：** `tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`，308行/66列，Blob `370b7492cb5dc48083842ee63c171d9ddffce3b2`。V0.2保留历史版本，Blob `2298d5eb05beb37275b5a2e63ee35d4f9b410442`。
+- **整体复核基线报告：** `tasks/results/MAB/MAB_第四步308项能力级B3设计依据整体复核基线及一致性报告_20261216_V0.1.md`，Blob `337148f6ba6a35f52848f63883367a44f8b88a7c`。
+- **整体独立复核报告：** `tasks/results/MAB/MAB_第四步308项能力级B3设计依据整体独立复核报告_20261216_V0.1.md`，Blob `e2d6bc57cb992d10d9f48b3480e82e93daad5467`；数据与分类一致性PASS_WITH_LIMITATIONS，正式组织指定Reviewer仍PENDING。
+- **第三步影响评估报告：** `tasks/results/MAB/MAB_第三步遗留问题对第四步验收及第五步启动影响评估报告_20261216_V0.1.md`，Blob `e5e22188407ad5dc4deef7c27432378b5e6ad437`。
+- **Owner正式验收报告：** `tasks/results/MAB/MAB_第四步Owner正式验收报告_20261216_V0.1.md`，Blob `c49d23544f039c8e4063d9f6dd09a29a83851823`；材料已形成，Owner签署待办。
+- **差异及定点纠正记录：** `tasks/results/MAB/MAB_第四步整体复核差异及定点纠正记录_20261216_V0.1.md`，Blob `e7a09b4c4a051f04b67ba678456d5251fc505f7e`；包括V0.3总账字段、KNO-008旧分类、II-2字段映射/CSV序列化纠正及治理指针同步。
+- **正式Reviewer/Owner待办：** `tasks/results/MAB/MAB_第四步正式Reviewer签署及Owner验收待办清单_20261216_V0.1.md`，Blob `f677644f429a510476d901d644bd36620941c676`。
+- **II-2最终逐项矩阵：** `tasks/results/MAB/MAB_第四步II-2批次63项能力级B3设计依据逐项审查矩阵_20261216_V1.0.csv`，Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`；正式报告Blob `4d4a3240c8b4baceddeaa6340580d0ec54931446`；内部复核Blob `ba548a67f68db00b29e75b37209ea52ff7cbb9ed`。
+- **最终分类：** 308项36/3/0/45/170/14/40；107项继承（含KNO-008纠正）20/3/0/18/12/14/40；六项冲突交叉复核0/0/0/2/4/0/0；五批195项16/0/0/25/154/0/0。
+- **第三步边界：** 86项40 PASS/41 NOT_VERIFIED/5 HOLD；85项全部NOT_VERIFIED；79项B/C/D/E=9/10/13/47；229项G_HOLD全部保留；11/11领域审查为AUDIT_COMPLETE_WITH_HOLDS；13项本地只读补证新增有效证据0；第三步NOT_READY不变。
+- **Mapping：** 40项中15已建立、25未建立；119条关系边、114组唯一关系对；60项能力至少一条已建立关系，248项无可验证Mapping。
+- **签署状态：** 五批执行方内部第二轮复核COMPLETE；正式独立Reviewer PENDING；第四步Owner验收PENDING；第五步继续MAB_STEP5_PAUSED_BY_OWNER。
+- **下一项唯一任务：** Owner/组织指定与执行方角色分离的正式独立Reviewer完成308项正式签署；随后Owner完成第四步验收。未完成前不启动第五步。
