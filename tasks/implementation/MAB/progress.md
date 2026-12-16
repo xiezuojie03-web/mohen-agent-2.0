@@ -5674,10 +5674,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **三条工作主线：** A设计依据补充覆盖48项；B工程差异与定点整改要求覆盖170项；C证据受限解决路径覆盖54项。三线可并行准备，依赖与交接统一由308项策略总表管理。
 - **新增执行标准：** `tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.1，明确七类处理原则、三条主线、设计/工程/证据验收标准、跨能力依赖和G0—G5/Reviewer边界；不替代PLAN、不授权正式施工。创建提交`23b6e832d4e1311f977615bec4823315cb77530c`。
 - **Owner准备报告：** `tasks/results/MAB/MAB_第五步启动准备与308项分类策略核定报告_20261216_V0.1.md` V0.1，结论PREPARATION_COMPLETE_WITH_BLOCKERS；创建提交`948fcdc977f4910742dd69c928d32fd948b439b9`。
-- **PLAN定向修订：** `tasks/implementation/MAB/PLAN.md`升级V3.46，新增§18.10.56；明确原20项KNO旧范围/旧依赖/旧READY和旧授权仅为历史，不再作为当前第五步施工范围/授权；写入三条主线、策略总表、成熟度、准入阻断和正式启动边界。更新提交`66a87332e63a143c541f3b7a9f8d82a78cba0b04`；Blob `19acd282fb3d0d9719888f68e66269ae6a758919`。
+- **PLAN定向修订：** `tasks/implementation/MAB/PLAN.md`升级V3.46，新增§18.10.56；明确原20项KNO旧范围/旧依赖/旧READY和旧授权仅为历史，不再作为当前第五步施工范围/授权；写入三条主线、策略总表、成熟度、准入阻断和正式启动边界。更新提交`66a87332e63a143c541f3b7a9f8d82a78cba0b04`；Blob `d646d75a3a2833e9ef77c534d5660cda31ddb712`。
 - **AUTHORITY_INDEX同步：** 新增§1.42，登记PLAN V3.46、分类标准、唯一策略表及Owner准备报告；最后索引提交`b18ebc7f6a01b95304f23a91e48c9232de5e42b8`；Blob `267122410bfae313ccec97712c12cb04c17ff48b`。
 - **当前准备阻断：** 第4类17项B3来源核查（10项明确缺项边界、7项DLG阶段拆分）；第5类121项代码路径定位（81项模块级、40项无直接路径）；策略总表逐项一致性/交叉关系复核；Owner对准备成果审阅；第四步Owner正式验收等现行前置条件按PLAN处理，不得静默豁免。
 - **Gate与Reviewer：** G0—G5专业Gate独立Reviewer制度按正文V3.1保持；Owner取消的第四步项目级外部Reviewer门槛不恢复；ChatGPT技术自检不冒充专业Gate或独立签署。Owner已接受的八项产品决策和岗位—权责—账户机制按MAB-OWNER-PD-20261216-01转译。
 - **安全边界：** 本轮只读取/修改MAB治理、计划、策略和报告文件；未修改应用代码、数据库Schema/Migration/RLS/GRANT/函数、Storage、生产数据、Runtime、Vercel配置或部署；未执行生产写入、发布、撤回、恢复、权限变更；未派发本地工程施工；未解除任何HOLD。
 - **当前结论：** 分类处理原则已建立；第五步范围已覆盖308项；三条主线已有执行和验收标准；策略总表已形成首版但未达到全量施工准入成熟度。状态`NOT_READY_FOR_FORMAL_STEP5_AUTHORIZATION`。
 - **唯一下一步建议：** 定点完成第4类17项B3来源核查和第5类121项代码路径定位，更新并复核策略总表；随后提交Owner审阅。Owner另行书面授权前不得启动第五步正式施工。
+
+- **PLAN排版定点纠正：** 回读发现V3.46新增历史提示和版本说明的换行被序列化为字面\`\\n\`，不影响条款内容但影响Markdown排版；已定点替换为真实换行，未改变任何计划内容/范围/授权。PLAN Blob更新为 `d646d75a3a2833e9ef77c534d5660cda31ddb712`，提交 `1625824b32740152f5dbdcaa3cc4fc9ca38d8009`；AUTHORITY_INDEX两处PLAN Blob指针已同步，索引提交 `084ec151ec1a9dae40394db977a5fad3c99bef77`。
