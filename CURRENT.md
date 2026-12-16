@@ -1,7 +1,6 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-核验HEAD：5fc21d61a4f2a2c29c8c1a5bf51959858265dd71（PLAN V3.47、分类与验收标准V0.2、AUTHORITY_INDEX §1.43及progress最终技术自检记录同步后的main HEAD；本文件为随后状态镜像提交）
-核验HEAD：0f42d17f51cbe4362bade1232f2d0f00c837f654（PLAN V3.47、分类与验收标准V0.2、AUTHORITY_INDEX §1.43及progress技术自检记录同步后的main HEAD；本文件为随后状态镜像提交）n HEAD；本文件为随后状态镜像提交）
+核验HEAD：64456185501a15222001e24e523974e6c2a3404f（PLAN V3.47、分类与验收标准V0.2、AUTHORITY_INDEX §1.43及progress最终技术自检记录同步后的main HEAD；本文件为随后状态镜像提交）
 
 ## 当前权威状态
 
