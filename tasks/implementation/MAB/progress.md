@@ -5658,4 +5658,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 - **最终差异纠正记录：** 更新`tasks/results/MAB/MAB_第四步整体复核差异及定点纠正记录_20261216_V0.1.md`为内容V0.2，新增D-10（Owner已接受产品政策但旧验收报告仍列待决）与D-11（第三步影响报告旧Reviewer门槛），Blob `389b29b77bf4899f1fb2495c12efd8eb58a4021c`，提交 `329e4c344b58c626e432e107695bd540882409d5`。
 - **索引同步：** AUTHORITY_INDEX §1.41补入D-10/D-11纠正记录指针，Blob `51e595f4a3324056dd7851af2b33f493e4ee988e`，提交 `076295471147a8a9f0d0a43dd9e9481c9e7ccea3`。
-- **最终状态镜像：** 本轮CURRENT最后一次同步提交为`a7111b4f4f8fb31ed03b3a348c5884c4cb0f1e12`，Blob `c68c6831e3bfbad0154a3a1e7c3246e3abb94724`；本条追加后需再次将CURRENT核验HEAD同步到本次progress提交的main HEAD。
+- **最终状态镜像纪律：** 在本轮全部报告、差异记录、PLAN和AUTHORITY_INDEX同步完成后，CURRENT核验HEAD以本次最终progress收口提交为准，并由紧随其后的CURRENT镜像提交保持状态指针一致；CURRENT只作状态镜像，不改变PLAN授权。
