@@ -1056,6 +1056,7 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **ChatGPT技术自检报告：** 原整体独立复核报告路径沿用，内容版本V0.2；性质明确为ChatGPT技术自检/交叉复核，不是外部Reviewer签署；Blob `b3316a7ef6342ccc553a1acec6923a9ee8542dba`。
 - **Owner正式验收报告：** 内容版本V0.2；八项产品政策已正式接受，不再作为待决事项；Owner验收仍PENDING；Blob `f78ee08db88dcecffb461fb0b40fcc52a5f860ad`。
 - **第三步影响评估报告：** 内容版本V0.2；已修正项目级外部Reviewer旧前置条件，第三步状态与所有HOLD保持不变；Blob `3d9fd84e97fcee80c6436bb69a593b9ee7a383d3`。
+- **差异及定点纠正记录：** `tasks/results/MAB/MAB_第四步整体复核差异及定点纠正记录_20261216_V0.1.md`，内容V0.2，Blob `389b29b77bf4899f1fb2495c12efd8eb58a4021c`；新增D-10/D-11，记录Owner产品决策与项目级Reviewer门槛文档同步纠正。
 - **Owner专项产品决策：** `MAB-OWNER-PD-20261216-01`八项产品政策及岗位—权责—账户机制均已接受；其详细B3/专业合同转译未完成，不等于工程实现。
 - **当前结论：** `READY_WITH_OWNER_DECISIONS`。Owner只需决定是否接受48项设计补充输入、170项工程差异、54项证据限制、第三步NOT_READY及全部HOLD/NOT_VERIFIED，并作出第四步正式验收。
 - **项目级Reviewer：** 外部签署前置条件已取消，不适用；G0—G5专业Gate Reviewer制度完全不变。
