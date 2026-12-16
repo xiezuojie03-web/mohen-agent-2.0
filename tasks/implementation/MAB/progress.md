@@ -5494,3 +5494,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **复核状态：** 执行方逐项初审与内部第二轮复核完成；正式独立Reviewer签署PENDING；第四步Owner验收PENDING。执行方不得代签。
 - **安全边界：** 未修改B3正文、应用代码、数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/Vercel配置或部署；未执行Production写入、权限变更、付费服务或HOLD解除。第五步继续MAB_STEP5_PAUSED_BY_OWNER。
 - **下一动作：** 按既有授权继续I-2（PER/STD/ADM，共39项），不要求Owner重复授权。
+
+
+## 2026-12-16｜MAB第四步 I-2批次39项能力级B3设计依据反向审查、内部复核与成果回写
+
+- **批次与范围：** I-2｜PER/STD/ADM，共39项；PER11、STD22、ADM6；39个唯一能力ID，与统一承接矩阵I类未分类集合逐项核对，无遗漏、无重复。
+- **第二步继承：** 39项原始工程分类全部Ⅰ类；第四步承接路径39项全部I。逐项FE/BE/DATA/E2E原始证据引用第二步工程审计矩阵V5.04对应行，未重做第二步审计。
+- **第三步继承：** 39项全部G229_HOLD；无B9项；本批86/85/79逐项状态字段为空，不套用全局统计。第三步NOT_READY及STOPPED_NOT_READY_CURRENT_SOURCE_SET_EXHAUSTED不变，HOLD解除0。
+- **B3与专业设计依据：** B3 V1.39 §11.5/§11.6/§11.7；MHKA-02/03/04；MOHEN_PRODUCT_EXPERIENCE_CONTRACT；EXPERIENCE_CONTRACT；SECURITY_ACCESS_CONTRACT；API_TOOL_CONTRACT；PERSISTENCE_BINDING_CONTRACT；KALC；H1/H2/H3组件合同；五母题深化V1.1；B3 §11.6.13纳入的Admin屏幕级施工图补充。R4仅作为屏幕级布局/交互基线，不恢复为独立业务权威。
+- **当前源码证据：** 第二步V5.04为源码/API/数据/测试定位基线；从能力清单/工程审计基线a27858620a269b2beaee1b859afd71dbcfddf04d至审查时main HEAD 5965d29035a468600cf8925b834478c1602de6b0比较162个文件变更，未发现apps/supabase/packages/数据库迁移/Vercel配置变更。39项E2E均为无法验证，本轮未执行真实浏览器/Production写操作。
+- **七类分类：** 1设计依据完整2项（STD-003/004）；2设计依据缺项0；3设计依据冲突0；4设计依据部分覆盖2项（PER-022/ADM-020）；5工程实现缺陷但设计依据完整35项；6生产证据HOLD暂不能判定0；7证据不足待核实0；合计39。
+- **设计补充：** PER-022个人数据导出缺独立ExportRequest/ExportJob与文件生命周期合同；ADM-020 ProductLevel等级申请缺专属申请/审核状态机与责任角色合同。ADM-020与I-1 GL-013共享同一ProductLevelApplication生命周期设计，不重复建模。
+- **工程整改：** 第5类35项；第1类STD-003/004前端结构已存在但E2E无法验证；第4类PER-022/ADM-020先补设计再工程实现。第二步总体12项未实现/27项部分实现，其中第4类2项未实现、第5类10项未实现25项部分实现、第1类2项FE已实现。
+- **Owner产品方向事项：** 后续设计补充需明确ProductLevel申请最终审批职责主体，以及个人数据导出的范围/格式/下载有效期/保留规则；本批技术分类不等待这些决定，执行方不代选。
+- **正式成果：** 逐项矩阵`tasks/results/MAB/MAB_第四步I-2批次39项能力级B3设计依据逐项审查矩阵_20261216_V1.0.csv`（Blob bdd530df8c8b7b4b175137dae7d7359f1bee4f26）；反向审查报告`tasks/results/MAB/MAB_第四步I-2批次B3设计依据反向审查报告_20261216_V1.0.md`（Blob 3769f79da17f77ea6c0bb5b768a4ed455e258eb3）；内部二次复核报告`tasks/results/MAB/MAB_第四步I-2批次内部独立复核报告及差异处理记录_20261216_V1.0.md`（Blob f5edbbabe6f143dd482b054deac54e91d783ead5）。
+- **统一矩阵回写：** `MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.1.csv`仍308行/63列；I-1/I-2累计81行写入B3分类/证据，第四步未分类由153降至114（I=16、II=98）；Blob 35ebaf2efa59b80f86b47c49e95dc9236a9933e9。
+- **治理同步：** PLAN升至V3.38并新增§18.10.48，提交f03104ba3bc9afc42377d0048ab853f144a83f1f；AUTHORITY_INDEX新增§1.34并更新§1.1，提交2515eccf900602ab8943dfcffae73ed0593adaf5。
+- **复核状态：** 执行方逐项初审与内部第二轮复核完成；正式独立Reviewer签署PENDING；第四步Owner验收PENDING。执行方不得代签。
+- **安全边界：** 未修改B3正文、应用代码、数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/Vercel配置或部署；未执行Production写入、权限变更、付费服务或HOLD解除。第五步继续MAB_STEP5_PAUSED_BY_OWNER。
+- **下一动作：** 按既有授权继续I-3（MOH/AST/XWK，共16项），不要求Owner重复授权。
