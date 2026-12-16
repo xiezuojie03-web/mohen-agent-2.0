@@ -22,7 +22,7 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.46 | Blob `19acd282fb3d0d9719888f68e66269ae6a758919`；新增§18.10.56，完成第五步308项分类处理原则、三条主线、执行/验收标准及准备阻断项；第五步正式施工仍暂停 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.46 | Blob `d646d75a3a2833e9ef77c534d5660cda31ddb712`；新增§18.10.56，完成第五步308项分类处理原则、三条主线、执行/验收标准及准备阻断项；第五步正式施工仍暂停 |
 | 唯一B3施工图 | 内容V1.39 | `9765a49514d01fb382b7129dd12a47f2a2044e4b`；本轮未修改B3正文 |
 | G0-G5机器Gate专业合同 | 正文V3.1；文件名V3.0 | `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`；B3引用的唯一文件；未发现V3.1替代文件，按正文V3.1使用。`Human_Review_Deliverable_Contract.md`为DESIGN_TARGET_NOT_APPLIED，不作为现行依据。 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；原始工程审计证据基线 |
@@ -1068,7 +1068,7 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 
 ## 1.42｜2026-12-16｜MAB第五步启动准备：308项分类处理原则、执行标准与策略总表
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V3.46 §18.10.56，Blob `19acd282fb3d0d9719888f68e66269ae6a758919`。PLAN仍是唯一施工计划。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V3.46 §18.10.56，Blob `d646d75a3a2833e9ef77c534d5660cda31ddb712`。PLAN仍是唯一施工计划。
 - **分类处理与验收标准：** `tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.1；职责是七类处理原则、三条主线、执行/验收标准及启动边界，不是第二施工计划。
 - **唯一308项分类母集/证据输入：** `tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`，308行/66列/308唯一ID；七类36/3/0/45/170/14/40；Blob `370b7492cb5dc48083842ee63c171d9ddffce3b2`。不另建能力母集。
 - **唯一308项策略登记：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，308行/308唯一ID/32列；Blob `61a6c26fe451b8e91fcc198d819600d585523124`。包含最终分类/依据/来源、B3/专业合同、FE/BE/DATA/E2E、生产状态、继承成果、未解决问题、策略、任务、依赖、主线、验收、证据缺口类型、成熟度和代码定位状态。该表是执行策略登记，不是母集或分类证据替代品。
