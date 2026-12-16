@@ -990,3 +990,20 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **未采用文件：** `specs/data-production/Human_Review_Deliverable_Contract.md`状态为DESIGN_TARGET_NOT_APPLIED，不得用于填补当前G0-G5 Reviewer设计依据。
 - **个人数据删除合同缺口：** B3 §11.7.11.5提及全量个人数据删除由独立合同规定；本轮按当前仓库/权威索引未定位到该合同，PER-023因此列为设计部分覆盖。一般Persistence删除/匿名化策略及对象级DELETE不替代统一个人数据删除流程。
 - **下一批：** II-2（第三步85项历史触发交叉子集，63项），按既有授权继续。第五步继续MAB_STEP5_PAUSED_BY_OWNER。
+
+
+## 1.37｜2026-12-16｜MAB第四步II-2批次63项B3设计依据审查收口
+
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V3.41 §18.10.51。
+- **逐项审查矩阵：** `tasks/results/MAB/MAB_第四步II-2批次63项能力级B3设计依据逐项审查矩阵_20261216_V1.0.csv`；63行/63唯一能力ID，包含能力定义、第二步FE/BE/DATA/E2E原始证据、第三步85触发状态、G229/B关系HOLD、B3/专业合同定位及七类分类。
+- **正式审查报告：** `tasks/results/MAB/MAB_第四步II-2批次B3设计依据反向审查报告_20261216_V1.0.md`；七类分类5/0/0/7/51/0/0。
+- **内部复核报告：** `tasks/results/MAB/MAB_第四步II-2批次内部独立复核报告及差异处理记录_20261216_V1.0.md`；执行方第二轮复核完成，正式Reviewer签署仍PENDING。
+- **设计补充清单：** `tasks/results/MAB/MAB_第四步II-2批次设计依据部分覆盖及补充清单_20261216_V1.0.md`；HOM-007、HOM-008、STD-C09、STD-D08、WAT-020、MOH-016、MOH-020，共7项。
+- **工程整改清单：** `tasks/results/MAB/MAB_第四步II-2批次工程实现整改清单_20261216_V1.0.md`；51项，逐项保留FE/BE/DATA原始差异。
+- **第三步HOLD保留：** `tasks/results/MAB/MAB_第四步II-2批次第三步HOLD保留清单_20261216_V1.0.md`；63项85触发NOT_VERIFIED；60项G229_HOLD_RETAINED；STD-D08/XWK-008/XWK-009三项B类关系范围级HOLD；解除0。
+- **证据不足清单：** `tasks/results/MAB/MAB_第四步II-2批次证据不足待核实清单_20261216_V1.0.md`；0项。分类统计：`tasks/results/MAB/MAB_第四步II-2批次七类分类统计与ID清单_20261216_V1.0.md`。
+- **统一承接矩阵：** `tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.2.csv`；308行，II-2 63行完成B3分类/证据/状态增量回写，第三步原字段不变；V0.1保留为历史版本。
+- **第二步工程证据：** V5.04基线Blob `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；FE 8/53/2、BE 16/46/1、DATA 15/47/1、E2E 63无法验证。
+- **第四步整体：** I-1/I-2/I-3/II-1/II-2累计新增分类195项，七类累计16/0/0/25/154/0/0；连同107项既有分类及6项交叉确认项，308项未分类0项。
+- **签署状态：** 执行方内部复核COMPLETE；正式独立Reviewer PENDING；第四步Owner验收PENDING。
+- **阶段边界：** 第五步继续 `MAB_STEP5_PAUSED_BY_OWNER`；本批不修改业务代码、生产数据、权限或部署，不解除任何HOLD。
