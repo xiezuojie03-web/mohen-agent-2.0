@@ -5603,3 +5603,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **治理同步：** PLAN升至V3.42并新增§18.10.52；AUTHORITY_INDEX当前PLAN指针升至V3.42、统一矩阵指针升至V0.3；CURRENT随后同步核验HEAD与最新状态。
 - **安全边界：** 本轮只读核验和文档回写；未修改B3正文、应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、Vercel生产配置；未执行Production写入/删除/权限变更/部署/付费服务；未解除任何HOLD。
 - **当前唯一下一项：** Owner/组织指定与执行方角色分离的正式独立Reviewer，按Reviewer待办清单完成308项正式签署；随后Owner完成第四步正式验收。第五步保持暂停。
+
+
+## 2026-12-16｜Owner八项产品决策及岗位—权责—账户治理机制专项归档
+
+- **任务授权与决策来源：** Owner在本轮对话明确接受此前提出的八项产品决策建议，并新增OA式岗位职责、权责与账户分离机制；当前项目只有Owner本人及其一个实际账户。决策主体为Owner，不将建议误记为工程已实现。
+- **起始基线：** 本轮写入前CURRENT记录的核验HEAD为 `0b99c6034b2eea4231088fd6c91393052f2bf996`；写入前PLAN V3.42、AUTHORITY_INDEX §1.38、308项统一矩阵V0.3。
+- **正式专项决策：** 新建 `tasks/results/MAB/MAB_Owner专项产品决策与岗位权责账户治理机制裁决_20261216_V0.1.md`，决策ID `MAB-OWNER-PD-20261216-01`，提交 `1edaaf10d880ffa7d9a58ebcb2d18a6ef8499cdf`。完整记录八项产品决策、岗位—权责—账户三层模型、审批去重规则、当前Owner账户定义、独立Reviewer边界和工程授权边界。
+- **八项Owner决定：** 全部接受：ADM-020 ProductLevel分级审批；PER-022个人数据分层导出；MOH-005账户默认/工作面会话覆盖/提示类型控制；MOH-007情境摘要推断/确认/纠正分层；XWK-003 HOME→Studio用户确认后创建Project/Brief并携带精确引用；XWK-007 Studio→Personal默认引用、明确复制、私有收藏独立；MOH-002/015/017统一Agent身份、独立会话、授权式上下文共享；PER-023个人数据删除、关系清理、备份受控清除和审计例外。
+- **新增治理机制：** 岗位（Position）、权责（Authority）、账户（Account）三层分离；岗位数量/层级/权责按管理需要配置；账户可兼任多个岗位；普通层级审批链中同一账户重复出现时，在其最高适用岗位权责节点完成一次审批，保留被跳过节点及完整审计轨迹。独立Reviewer、独立专业Gate和法定/合规独立控制不得按普通审批去重规则合并。
+- **当前账户裁定：** 当前唯一实际账户定义为Owner账户；可兼任Owner明确授予的其他岗位，不虚构第二自然人或自控第二账户。Owner本人或其控制的账户不能构成独立Reviewer；Agent和执行方内部复核也不得代签。
+- **Reviewer与阶段影响：** 当前第四步正式独立Reviewer签署继续PENDING/HOLD；本次Owner决策不取消既有Reviewer要求、不改变Owner验收门槛、不改变第三步NOT_READY/HOLD，不授权第五步。
+- **治理同步：** AUTHORITY_INDEX新增§1.39并将PLAN指针更新为V3.43（索引更新提交 `1d31379c503b6c00f832c8383037a52950ba9c03`；后续指针同步提交 `4774bb364b0b03bb57038b44671ca8f114ea736c`）；PLAN新增§18.10.53并升级V3.43（提交 `7b9d2434188e1f4d7b50d7eab3f34bc3dc5deeee`；版本头/更新说明提交 `f488f34309eed879e643fb70e587c3b56be229c0`）。
+- **读取路线：** 后续涉及八项产品决策、ProductLevel审批、岗位任职/权责授予/账户身份、审批链去重、Reviewer独立性及相关跨工作面设计，必须读取AUTHORITY_INDEX §1.39并完整读取专项裁决文件。
+- **本轮自检：** 专项文件已创建；索引与计划已同步；本轮仅文档与治理记录写入，未修改B3正文、应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、Production数据、Vercel配置或部署；未执行权限变更、付费服务、HOLD解除或第五步施工。
+- **后续唯一边界：** 八项Owner产品方向不再作为待决问题重复请示；后续任务将其转化为定点设计补充/合同修订并独立复核。正式独立Reviewer仍须由真正独立的审查者承担；在其未指定前保持PENDING/HOLD。
