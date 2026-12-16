@@ -5543,3 +5543,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **核验发现及纠正：** AUTHORITY_INDEX §1.1导航表曾将统一矩阵描述为“I-1已回写”，与已完成I-2/I-3及当前矩阵不一致。仅修正该导航描述为“I-1/I-2/I-3共97行已分类、剩余98项均为II类”，不改变任何审查结论、授权或任务顺序。AUTHORITY_INDEX纠正提交：`cec14473a8cf568be4127aeb98608f0c9d9a9f68`。
 - **状态与边界：** I-2执行方初审和内部复核已完成；正式独立Reviewer签署仍PENDING，第四步Owner验收仍PENDING。G229不解除；第三步不重审；不修改B3、应用代码、数据库/权限/Storage/Runtime/Vercel配置或部署；第五步继续`MAB_STEP5_PAUSED_BY_OWNER`。
 - **下一任务：** main现行计划已推进至II-1（第三步86项验证交叉子集35项），I-3已完成；本次不把I-2重新登记为当前活动任务。
+
+- **CURRENT同步：** CURRENT.md顶部核验HEAD更新为本次索引/过程账修正前main HEAD `5e3567391e237c06086d5d5d676fca8fff6a4b9f`；仅更新状态镜像核验指针，I-2/I-3完成状态、II-1下一任务、正式Reviewer/Owner待签状态及第五步暂停状态均未改变。CURRENT同步提交：`1a0ccba86ce9ab2e9d352903822d09db8e47fb16`。
