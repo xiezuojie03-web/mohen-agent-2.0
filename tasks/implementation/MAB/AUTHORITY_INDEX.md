@@ -22,7 +22,7 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.44 | Blob `9963bd875e7906233ebdde3c7831c604818c8eee`；新增§18.10.54；Owner取消MAB第四步项目级外部Reviewer签署门槛，改由ChatGPT技术自检/交叉验证、Owner直接验收；G0—G5专业Gate Reviewer制度完全不变 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.44 | Blob `06e9c6a0dcd62280e2f1e4eefab5a1ef72fe9d2c`；新增§18.10.54；Owner取消MAB第四步项目级外部Reviewer签署门槛，改由ChatGPT技术自检/交叉验证、Owner直接验收；G0—G5专业Gate Reviewer制度完全不变 |
 | 唯一B3施工图 | 内容V1.39 | `9765a49514d01fb382b7129dd12a47f2a2044e4b`；本轮未修改B3正文 |
 | G0-G5机器Gate专业合同 | 正文V3.1；文件名V3.0 | `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`；B3引用的唯一文件；未发现V3.1替代文件，按正文V3.1使用。`Human_Review_Deliverable_Contract.md`为DESIGN_TARGET_NOT_APPLIED，不作为现行依据。 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；原始工程审计证据基线 |
