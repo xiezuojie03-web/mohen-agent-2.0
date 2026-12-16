@@ -5532,3 +5532,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **复核状态：** 执行方逐项初审与内部第二轮复核完成；正式独立Reviewer签署PENDING；第四步Owner验收PENDING。执行方不得代签。
 - **安全边界：** 未修改B3正文、应用代码、数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/Vercel配置或部署；未执行Production写入、权限变更、付费服务或HOLD解除。第五步继续MAB_STEP5_PAUSED_BY_OWNER。
 - **下一动作：** 按既有授权继续II-1（第三步86项验证交叉子集，共35项），不要求Owner重复授权。
+
+
+## 2026-12-16｜I-2重复授权核验与权威索引描述纠正
+
+- **核验结论：** 本轮收到的I-2任务授权与main既有正式成果完全对应；I-2此前已完成，不重复审查、不重建平行成果。核验入口为AGENTS.md、CURRENT.md、PLAN V3.39、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL及progress相关记录。
+- **逐项成果核验：** I-2矩阵V1.0 Blob `bdd530df8c8b7b4b175137dae7d7359f1bee4f26`，39行/39唯一ID；第二步分类39项全部Ⅰ类；第三步G229_HOLD 39项全部保留；FE/BE/DATA/E2E、B3条款及专业设计依据定位字段均非空。七类统计复核为2/0/0/2/35/0/0。
+- **正式成果：** 反向审查报告Blob `3769f79da17f77ea6c0bb5b768a4ed455e258eb3`；内部第二轮复核报告Blob `f5edbbabe6f143dd482b054deac54e91d783ead5`。PER-022、ADM-020为设计依据部分覆盖；第5类35项为工程整改；未发现第2/3/6/7类项目。
+- **统一矩阵：** 当前main矩阵Blob `40fa0a946c25a80f206c9a2058dd476e929cfbe5`，308行/63列；I-1/I-2/I-3共97项已回写，剩余98项均为II类；I-2的39个ID均可定位，G229状态保持。
+- **核验发现及纠正：** AUTHORITY_INDEX §1.1导航表曾将统一矩阵描述为“I-1已回写”，与已完成I-2/I-3及当前矩阵不一致。仅修正该导航描述为“I-1/I-2/I-3共97行已分类、剩余98项均为II类”，不改变任何审查结论、授权或任务顺序。AUTHORITY_INDEX纠正提交：`cec14473a8cf568be4127aeb98608f0c9d9a9f68`。
+- **状态与边界：** I-2执行方初审和内部复核已完成；正式独立Reviewer签署仍PENDING，第四步Owner验收仍PENDING。G229不解除；第三步不重审；不修改B3、应用代码、数据库/权限/Storage/Runtime/Vercel配置或部署；第五步继续`MAB_STEP5_PAUSED_BY_OWNER`。
+- **下一任务：** main现行计划已推进至II-1（第三步86项验证交叉子集35项），I-3已完成；本次不把I-2重新登记为当前活动任务。
