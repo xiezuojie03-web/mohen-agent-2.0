@@ -22,7 +22,7 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.42 | 新增§18.10.52；第四步308项整体分类归并、KNO-008定点纠正、第三步影响评估与Owner验收材料已形成；正式Reviewer/Owner签署待办 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.43 | 新增§18.10.53；Owner专项产品决策及岗位—权责—账户治理机制裁决已归档；第四步308项整体分类归并、KNO-008定点纠正、第三步影响评估与Owner验收材料已形成；正式Reviewer/Owner签署待办 |
 | 唯一B3施工图 | 内容V1.39 | `9765a49514d01fb382b7129dd12a47f2a2044e4b`；本轮未修改B3正文 |
 | G0-G5机器Gate专业合同 | 正文V3.1；文件名V3.0 | `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`；B3引用的唯一文件；未发现V3.1替代文件，按正文V3.1使用。`Human_Review_Deliverable_Contract.md`为DESIGN_TARGET_NOT_APPLIED，不作为现行依据。 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；原始工程审计证据基线 |
