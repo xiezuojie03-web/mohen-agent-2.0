@@ -1,7 +1,7 @@
 # 墨痕 MoHen｜MAB工程施工方案与计划
 
-版本：V3.43
-本版更新（V3.43 / 2026-12-16，Owner八项产品决策与岗位—权责—账户治理机制正式裁决）：新增§18.10.53；专项裁决MAB-OWNER-PD-20261216-01已归档；八项产品决策全部接受；岗位/权责/账户三层分离，支持账户兼任岗位与普通审批链重复账户去重；独立Reviewer不得由Owner本人或其控制账户代替。该决策不改变阶段准入/准出及第五步暂停状态。
+版本：V3.44
+本版更新（V3.44 / 2026-12-16，Owner裁决取消MAB第四步项目级外部Reviewer签署门槛）：新增§18.10.54；第四步技术自检、交叉复核与限制披露由ChatGPT执行，Owner直接进行第四步正式验收；不设置临时外部Reviewer、账户、权限或签署流程。G0—G5专业Gate Reviewer独立职责与原架构完全不变。
 本版更新（V3.42 / 2026-12-16，第四步308项整体正式收口与Owner验收准备）：新增§18.10.52；统一矩阵V0.3补齐308项最终七类分类及逐项来源定位，最终统计36/3/0/45/170/14/40；继承107项、6项交叉复核、五批195项完整归并；定点纠正KNO-008过时分类（第2类→第5类）；形成整体基线、独立复核、第三步影响、Owner验收、差异纠正及Reviewer/Owner待办六份正式成果。数据一致性复核PASS_WITH_LIMITATIONS；正式独立Reviewer签署PENDING，Owner验收PENDING；第三步NOT_READY，第五步继续暂停。
 本版更新（V3.41 / 2026-12-16，II-2批次63项能力级B3反向审查收口）：新增§18.10.51；63项完成逐项设计依据审查、执行方内部二次复核和统一矩阵回写，七类统计为5/0/0/7/51/0/0；85触发63项NOT_VERIFIED、60项G229及3项B类关系HOLD全部原样保留；第四步308项未分类0项；第五步继续暂停。
 本版更新（V3.39 / 2026-12-16，I-3批次16项能力级B3反向审查收口）：新增§18.10.49；I-3 16项完成逐项设计依据审查、执行方内部二次复核和308项统一矩阵回写，七类统计为3/0/0/4/9/0/0；16项G229限制全部保留，正式独立Reviewer签署仍PENDING；下一批II-1按既有授权继续。
@@ -2018,11 +2018,11 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
   4. `tasks/results/MAB/MAB_第四步Owner正式验收报告_20261216_V0.1.md`
   5. `tasks/results/MAB/MAB_第四步整体复核差异及定点纠正记录_20261216_V0.1.md`
   6. `tasks/results/MAB/MAB_第四步正式Reviewer签署及Owner验收待办清单_20261216_V0.1.md`
-- **正式Reviewer：** 当前未发现组织指定Reviewer身份、资格/利益冲突声明或签署回执；正式独立Reviewer签署仍PENDING。执行方内部复核不得代签。
-- **Owner验收：** 验收材料已形成；正式Owner验收仍PENDING，须在正式Reviewer签署后由Owner单独作出验收决定。ADM-020、PER-022、MOH-005、MOH-007、XWK-003、XWK-007、MOH-002/015/017、PER-023等产品政策按Owner验收报告记录；不把推荐方案视为已批准。
+- **第四步项目级Reviewer：** 根据Owner后续正式裁决，取消本次MAB第四步审查成果的外部独立Reviewer签署门槛；不得再要求组织指定Reviewer、临时账户/权限、外部逐项复核或签署回执。ChatGPT技术自检/交叉复核如实记录，不包装成另一主体的独立签署。
+- **Owner验收：** 验收材料已形成；第四步正式验收由Owner直接作出，不以项目级外部Reviewer签署为前置。Owner验收仍PENDING，未代Owner签收。ADM-020、PER-022、MOH-005、MOH-007、XWK-003、XWK-007、MOH-002/015/017、PER-023等产品政策按Owner验收报告记录；不把推荐方案视为已批准。
 - **第五步：** 继续`MAB_STEP5_PAUSED_BY_OWNER`。第三步NOT_READY、所有HOLD、未建立Mapping关系及产品政策问题均不得被第四步分类完成自动解除。第五步恢复仍须Owner另行授权。
 - **安全边界：** 本次只读核验和文档回写；未修改应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、Vercel生产配置；未执行Production写入、删除、权限变更、部署或付费服务。
-- **下一项唯一任务：** 由Owner/组织指定与执行方角色分离的正式独立Reviewer，按Reviewer待办清单对308项总账和原始证据完成正式签署；随后由Owner完成第四步正式验收。未完成前不启动第五步。
+- **下一项唯一任务：** ChatGPT完成定点技术自检、限制披露和文档一致性回读后，向Owner提交验收摘要；由Owner直接决定第四步是否验收。第五步继续暂停。
 
 
 ### 18.10.53｜Owner八项产品决策及岗位—权责—账户治理机制正式裁决（2026-12-16）
@@ -2036,3 +2036,15 @@ HOLD、DEFER、NOT_RUN、NOT_VERIFIED、CI_BLOCKED及阶段状态分层的统一
 - **当前阶段影响：** 本决策作为第四步后续设计补充与工程合同修订的Owner输入；不改变308项分类、第三步NOT_READY/HOLD、第四步正式Reviewer签署与Owner验收待办，不授权代码/数据库/权限/生产环境/部署变更，不授权第五步启动。
 - **读取路线：** 后续涉及上述八项能力、岗位权责账户模型、审批去重、Reviewer独立性或跨工作面授权的任务，必须读取AUTHORITY_INDEX §1.39及专项裁决全文。
 - **计划版本：** 本节仅归档Owner产品与治理决策，不改变既有任务顺序、范围、依赖、阶段准入/准出或验收门槛；PLAN升至V3.43。
+
+
+### 18.10.54｜Owner裁决：MAB第四步项目级Reviewer门槛调整及G0—G5专业Gate独立性保护（2026-12-16）
+
+- **正式Owner裁决：** Owner明确不赞同将MAB第四步审查成果Reviewer复杂化。研究阶段按现有实际协作结构执行：ChatGPT负责技术研究、证据核验、交叉复核、技术自检及限制披露；Owner负责产品方向决策和第四步最终验收。
+- **取消范围：** 取消MAB第四步308项设计依据分类与整体复核成果的外部独立Reviewer签署作为项目级验收前置条件。不得建立临时外部Reviewer任职/授权、临时账户、只读权限、利益冲突登记、逐项外部复审、签署回执或撤权机制；不得要求外部人员重新审查308项。
+- **技术责任：** ChatGPT对现有308项矩阵、107项继承、6项冲突复核、五批195项、B3条款与专业合同对应关系、第三步限制及统计一致性负责定点自检和交叉验证。自检结果必须如实标注为ChatGPT执行的技术自检/交叉复核，不得声称由另一主体独立签署，也不得伪造FORMAL_INDEPENDENT_REVIEWER_PASS。
+- **Owner责任：** 产品方向问题由Owner决定；第四步整体成果由Owner直接验收。Owner验收仍须形成明确结论与限制接受记录，不能由ChatGPT代签或自动判定完成。
+- **G0—G5严格不变：** 本裁决只调整MAB第四步项目级审查成果的验收安排，不修改G0—G5专业Gate架构。Producer候选提交、独立Gate Reviewer资格审查与签发、Agent边界、Owner治理职责、资格状态和消费者Guard继续按specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md正文V3.1及适用专业合同执行。不得由Owner、Producer、Agent、ChatGPT技术自检或执行方内部复核代替独立Gate Reviewer签发。
+- **既有成果处理：** 308项最终分类36/3/0/45/170/14/40、107项继承、6项冲突交叉复核、五批195项、执行方第二轮复核、整体一致性PASS_WITH_LIMITATIONS及所有第三步HOLD/NOT_VERIFIED均保留；本裁决不改变其事实或证据等级。
+- **阶段状态：** 第四步Owner正式验收PENDING，待Owner作出决定；第三步仍NOT_READY / STOPPED_NOT_READY_CURRENT_SOURCE_SET_EXHAUSTED；第五步继续MAB_STEP5_PAUSED_BY_OWNER，本裁决不构成第五步恢复授权。
+- **工程边界：** 本裁决及本轮同步仅涉及治理文档，不授权代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Vercel配置或部署变更，不解除任何HOLD。
