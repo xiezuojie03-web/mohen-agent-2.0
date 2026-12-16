@@ -1086,6 +1086,6 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 ## 1.43｜MAB第五步最终目标与能力完成验收标准（2026-12-16）
 
 - **唯一施工计划：** tasks/implementation/MAB/PLAN.md V3.47，新增§18.10.57；第五步以308项全平台能力实际建成为最终交付目标。
-- **稳定执行标准：** tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V0.2 §9；明确单项能力完成条件、七类完整施工路径、A/B/C主线衔接、实际工程施工、跨能力集成、真实业务验收、逐项终态登记及308项整体准出。
+- **稳定执行标准：** tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V0.2 §10；明确单项能力完成条件、七类完整施工路径、A/B/C主线衔接、实际工程施工、跨能力集成、真实业务验收、逐项终态登记及308项整体准出。
 - **继承不变：** 统一矩阵V0.3仍为308项母集；七类36/3/0/45/170/14/40、三条主线A48/B170/C54和策略总表V0.2保持不变；本次不重审原始分类、不修改策略表。
 - **当前授权：** 仅授权第五步目标/标准修订和技术自检；第五步仍为MAB_STEP5_PAUSED_BY_OWNER。17项B3来源核查、121项代码路径定位及其他启动前置条件未因此完成或豁免。
