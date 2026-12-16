@@ -5477,3 +5477,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 尚未完成：42项逐项原始证据闭环；逐项结论及处置；独立复核；七类最终分类；正式审查成果及统一承接矩阵回写；PLAN/AUTHORITY_INDEX/CURRENT最终一致性核验。
 - 先前写入的“42/42初审完成”应视为不准确状态记录，不作为施工完成证据。
 - 本次纠正只更正进度口径，不改变I-1范围、第二/三/四步承接关系、第三步HOLD或后续批次顺序。
+
+
+## 2026-12-16｜MAB第四步 I-1批次42项能力级B3设计依据反向审查、内部复核与成果回写
+
+- **批次与范围：** I-1｜GL/HOM/EXP/WAT，共42项；GL10、HOM7、EXP18、WAT7；42个唯一能力ID，与统一承接矩阵I类未分类集合逐项核对，无遗漏、无重复。
+- **第二步继承：** 42项原始工程分类38项Ⅰ、4项Ⅲ（EXP-009/011/013/027）；第四步承接路径42项均为I。逐项FE/BE/DATA/E2E原始证据引用第二步工程审计矩阵V5.04对应行，未重做第二步审计。
+- **第三步继承：** 37项G229继续G_HOLD；WAT-002/007/008/009/012共5项继续B9范围级关系未决；本批86/85逐项状态字段为空，不套用全局86/85统计。第三步NOT_READY及STOPPED_NOT_READY_CURRENT_SOURCE_SET_EXHAUSTED不变，HOLD解除0。
+- **B3与专业设计依据：** B3 V1.39；逐项核对MHKA-02/03/04、MOHEN_PRODUCT_EXPERIENCE_CONTRACT、EXPERIENCE_CONTRACT、H1/H2/H3组件合同、WATCH专业合同V1.1、KALC及R4。R4仅按AUTHORITY_INDEX §1.1任务级Owner例外作为屏幕级布局/交互基线，不恢复为独立业务权威。
+- **当前源码证据：** 第二步V5.04为源码/API/数据/测试定位基线；从能力清单/工程审计基线a27858620a269b2beaee1b859afd71dbcfddf04d至审查时main HEAD 523f68803d0cd8dba1d89ae3755a7a83ad4ae3d0比较159个文件变更，未发现apps/supabase/packages/数据库迁移/Vercel配置变更。第二步静态工程证据仍适用于当前代码。42项E2E均为无法验证，本轮未执行真实浏览器/Production写操作。
+- **七类分类：** 1设计依据完整5项；2设计依据缺项0；3设计依据冲突0；4设计依据部分覆盖8项；5工程实现缺陷但设计依据完整29项；6生产证据HOLD暂不能完成判定0；7证据不足待核实0；合计42。第4类与工程缺陷可并存，分轴记录。
+- **初步候选纠正：** GL-018/HOM-005/HOM-006/EXP-023/WAT-002/WAT-009/WAT-019确认第4类；EXP-019因EXPERIENCE_CONTRACT已明确uiPreferences与布局偏好保持，撤销设计缺项，改列第5类工程整改；新增GL-013第4类（等级申请生命周期合同不足）。
+- **正式成果：** 逐项矩阵`tasks/results/MAB/MAB_第四步I-1批次42项能力级B3设计依据逐项审查矩阵_20261216_V1.0.csv`（Blob 8e6278d8943f07accb727012db64ecaca0d01662）；反向审查报告`tasks/results/MAB/MAB_第四步I-1批次B3设计依据反向审查报告_20261216_V1.0.md`（Blob 9c8b18b4806adfb804e48eea68a4d91a0990b8f5）；内部二次复核报告`tasks/results/MAB/MAB_第四步I-1批次内部独立复核报告及差异处理记录_20261216_V1.0.md`（Blob 85d82f718db9410c750af3b34fc04087c20bb360）。
+- **统一矩阵回写：** `MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.1.csv`仍308行/63列；42行写入B3七类、条款定位、工程差异与结果引用，unclassified 由195降至153（I=55、II=98）；Blob 9a85c2aa042ee1259de5e33226a0e40f3b1d0ebf。
+- **治理同步：** PLAN升至V3.37并新增§18.10.47，提交c6336e7873fa143fe60e2c06118fa0eed144beb1；AUTHORITY_INDEX新增§1.33并更新§1.1/§1.32，提交c0145a3d2d5b8ada2314623d3a7f4e1924956db1；I-1三份正式成果已写入tasks/results/MAB。
+- **复核状态：** 执行方逐项初审与内部第二轮复核完成；正式独立Reviewer签署PENDING；第四步Owner验收PENDING。执行方不得代签。
+- **安全边界：** 未修改B3正文、应用代码、数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/Vercel配置或部署；未执行Production写入、权限变更、付费服务或HOLD解除。第五步继续MAB_STEP5_PAUSED_BY_OWNER。
+- **下一动作：** 按既有授权继续I-2（PER/STD/ADM，共39项），不要求Owner重复授权。
