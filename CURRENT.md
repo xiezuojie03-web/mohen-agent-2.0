@@ -1,18 +1,18 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-16（UTC+8）
-核验HEAD：c78a005c76f648991a28772d38e9c0d4b6d473b1（Owner后续裁决、PLAN V3.44、AUTHORITY_INDEX §1.40、第四步Owner验收材料修订及最终progress同步后的main HEAD；本文件为随后状态镜像提交）
+核验HEAD：0abeb24a333d17adacb5c017fdf5d67ee13f8ab7（第四步最终技术自检、Owner验收报告/第三步影响报告修订、PLAN V3.45、AUTHORITY_INDEX §1.41及progress同步后的main HEAD；本文件为随后状态镜像提交）
 
 ## 当前权威状态
 
-- **唯一施工计划：** tasks/implementation/MAB/PLAN.md V3.44；第四步整体收口及Owner后续Reviewer门槛裁决见§18.10.52、§18.10.54。
+- **唯一施工计划：** tasks/implementation/MAB/PLAN.md V3.45；第四步整体收口、Owner项目级Reviewer门槛裁决及最终技术自检见§18.10.52、§18.10.54、§18.10.55。
 - **当前统一分类总账：** tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv；308行/66列/308唯一ID；Blob 370b7492cb5dc48083842ee63c171d9ddffce3b2。V0.2保留为历史原始版本。
 - **第四步308项最终七类：** 设计依据完整36；设计依据缺项3；设计依据冲突0；设计依据部分覆盖45；工程实现缺陷但设计依据完整170；生产证据HOLD暂不能判定14；证据不足待核实40；合计308。308/308分类非空，308/308分类来源定位非空。
 - **归并关系：** 107项既有成果（含KNO-008定点纠正）+6项冲突交叉复核+五批195项新增=308。五批I-1/I-2/I-3/II-1/II-2分别42/39/16/35/63，ID互斥、无遗漏、无范围外项目。
 - **107项继承：** 继承原始来源与历史记录，不批量重审。KNO-008原第2类因B3 V1.39 §19.2已有完整L7设计合同、工程仍有实现差异，定点改为第5类。
 - **六项冲突：** ADM-012、WAT-011为第4类；ADM-031、XWK-015、XWK-017、XWK-020为第5类。交叉复核确认，历史执行记录保留。
 - **195项新增分类：** 16/0/0/25/154/0/0；五批内部第二轮复核均完成，五批分类与统一矩阵逐项一致。
-- **第四步整体复核状态：** 数据/分类一致性PASS_WITH_LIMITATIONS；ChatGPT技术自检/交叉复核由执行方负责，项目级外部Reviewer签署门槛已由Owner取消；第四步Owner正式验收PENDING。无下一批能力级审查ID。
+- **第四步整体复核状态：** 数据/分类一致性PASS_WITH_LIMITATIONS；ChatGPT最终技术自检完成，建议状态READY_WITH_OWNER_DECISIONS；项目级外部Reviewer签署门槛已由Owner取消；第四步Owner正式验收PENDING。无下一批能力级审查ID。
 - **第二步承接路径：** I类137项直接进入第四步；II类171项先经第三步再进入第四步。路径不变，不与第二步工程审计Ⅰ/Ⅱ/Ⅲ/Ⅳ分类混用。
 
 ## 第三步最终状态
@@ -37,6 +37,15 @@
 - **第四步项目级Reviewer：** Owner已正式取消MAB第四步审查成果的外部独立Reviewer签署门槛；不建立临时外部Reviewer、账户、权限或签署机制。ChatGPT技术自检/交叉复核如实记录，不冒充独立签署。
 - **Owner验收：** 验收报告和修订后的清单已形成；第四步正式验收PENDING，由Owner直接决定，不以项目级外部Reviewer签署为前置。
 - **G0—G5专业Gate Reviewer：** 原独立资格与签发制度完全不变；Producer/Agent/Owner/ChatGPT均不得代替独立Gate Reviewer。
-- **第五步：** 继续MAB_STEP5_PAUSED_BY_OWNER。第三步NOT_READY、所有HOLD、未建立Mapping关系和产品政策待决事项不被第四步分类自动解除；恢复须Owner另行书面授权。
+- **第五步：** 继续MAB_STEP5_PAUSED_BY_OWNER。第三步NOT_READY、所有HOLD及未建立Mapping关系不被第四步分类自动解除；Owner已接受的产品政策仍需详细设计转译；第五步恢复须Owner另行书面授权。
 - **本轮安全边界：** 仅只读核验与治理文档回写；未修改B3正文、应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、Vercel生产配置；未执行生产写入/删除/权限变更/部署/付费服务；未解除任何HOLD。
-- **当前唯一下一项：** ChatGPT完成定点技术自检、限制披露和文档回读后，提交Owner验收摘要；由Owner直接决定第四步是否验收。第五步保持暂停。
+- **当前唯一下一项：** Owner审阅第四步最终技术自检与验收摘要，明确接受分类边界及全部限制并作出正式验收决定。第五步保持暂停。
+
+
+## 第四步最终技术自检与Owner验收准备（2026-12-16）
+
+- **技术自检结论：** READY_WITH_OWNER_DECISIONS；ChatGPT技术自检已完成，没有尚未解决且必须阻断第四步设计分类验收的技术错误。
+- **Owner待验收：** 接受第2/4类48项设计补充输入、第5类170项工程实现差异、第6/7类54项证据限制、第三步NOT_READY及全部HOLD/NOT_VERIFIED；八项产品政策及岗位—权责—账户机制已由Owner接受，不再待决。
+- **正式材料：** 技术自检报告原路径内容V0.2；Owner验收报告内容V0.2；第三步影响评估报告内容V0.2；详见AUTHORITY_INDEX §1.41。
+- **项目级Reviewer：** 外部Reviewer签署前置条件已取消；ChatGPT技术自检不冒充独立签署。G0—G5专业Gate Reviewer制度完全不变。
+- **第五步：** 继续`MAB_STEP5_PAUSED_BY_OWNER`，不自动启动。
