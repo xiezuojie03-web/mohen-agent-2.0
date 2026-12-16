@@ -22,16 +22,23 @@
 
 | 文件/成果 | 当前有效版本或状态 | 当前Blob SHA / 说明 |
 |---|---|---|
-| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.39 | 新增§18.10.49；I-1/I-2/I-3共97项审查与内部二次复核完成，下一批II-1继续 |
+| 唯一施工计划 `tasks/implementation/MAB/PLAN.md` | V3.40 | 新增§18.10.50；I-1/I-2/I-3/II-1共132项审查与内部二次复核完成，下一批II-2继续 |
 | 唯一B3施工图 | 内容V1.39 | `9765a49514d01fb382b7129dd12a47f2a2044e4b`；本轮未修改B3正文 |
+| G0-G5机器Gate专业合同 | 正文V3.1；文件名V3.0 | `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`；B3引用的唯一文件；未发现V3.1替代文件，按正文V3.1使用。`Human_Review_Deliverable_Contract.md`为DESIGN_TARGET_NOT_APPLIED，不作为现行依据。 |
 | 308项工程审计矩阵 | V5.04 | `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`；原始工程审计证据基线 |
-| 第二—第三—第四步统一承接矩阵 | 2026-12-16 V0.1（I-1/I-2/I-3已回写） | 308行/63列；I-1/I-2/I-3共97行已分类；剩余98项均为II类；Blob `40fa0a946c25a80f206c9a2058dd476e929cfbe5` |
+| 第二—第三—第四步统一承接矩阵 | 2026-12-16 V0.1（I-1/I-2/I-3/II-1已回写） | 308行/63列；累计132行已分类；剩余63项均为II-2；Blob `dd4b81d1caa63f3e699ddec5d129ea571119510a` |
 | I-1能力级B3逐项审查矩阵 | V1.0 | 42行/42唯一ID；Blob `8e6278d8943f07accb727012db64ecaca0d01662` |
 | I-1 B3设计依据反向审查报告 | V1.0 | Blob `3b60fe37916ab406241c28606212f5a06021c7ac` |
 | I-1内部独立复核报告 | V1.0 | 执行方第二轮复核；正式Reviewer签署PENDING；Blob `805d0176c08d291b8ec744ade594ac8a1b2629e6` |
 | I-2能力级B3逐项审查矩阵 | V1.0 | 39行/39唯一ID；Blob `bdd530df8c8b7b4b175137dae7d7359f1bee4f26` |
 | I-2 B3设计依据反向审查报告 | V1.0 | Blob `3769f79da17f77ea6c0bb5b768a4ed455e258eb3` |
 | I-2内部独立复核报告 | V1.0 | 执行方第二轮复核；正式Reviewer签署PENDING；Blob `f5edbbabe6f143dd482b054deac54e91d783ead5` |
+| I-3能力级B3逐项审查矩阵 | V1.0 | 16行/16唯一ID；Blob `b4d6bc5a50e94f3507e6c9508e3e4650b196be44` |
+| I-3 B3设计依据反向审查报告 | V1.0 | Blob `9e2edce406b72cf28abbf6aa67fae51e17f521a8` |
+| I-3内部独立复核报告 | V1.0 | 执行方第二轮复核；正式Reviewer签署PENDING；Blob `36660a4ce268b30f445c6b37339ecf40cd4998d8` |
+| II-1能力级B3逐项审查矩阵 | V1.0 | 35行/35唯一ID；Blob `ac7a7a588f87de50ee4d0dd74717068da0b1c2bc` |
+| II-1 B3设计依据反向审查报告 | V1.0 | Blob `dbad52e638f8742a23f93732e6e976cd5fc08102` |
+| II-1内部独立复核报告 | V1.0 | 执行方第二轮复核；正式Reviewer签署PENDING；Blob `e813fc878b7cde9a5dbc0e7b5466f7dbec882412` |
 | 308项主判定矩阵 | V1.0 | `fead5f3d4d94982a3d29b227711374bcdffb8ffd`；Ⅰ=124、Ⅱ=86、Ⅲ=98、Ⅳ=0，本轮不修改 |
 | 308项全局收口报告 | V1.0 | `e2c23be09cd8458c470e27207bb0d7ce264d83e1`；第二步—第四步衔接及生产验证必要性全局结论 |
 | 308项两类承接路径映射表 | 2026-12-15 V1.0 | `c2c9228e4960328c47410e95ca79eff2496b8457`；I=137直接进入第四步，II=171先进入第三步再进入第四步 |
@@ -969,3 +976,17 @@ Supabase项目`fwrhxddcpkibsnmddcfl`在H2时点已登记并应用H2 Migration；
 - **统一承接矩阵：** `tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.1.csv`（Blob `40fa0a946c25a80f206c9a2058dd476e929cfbe5`）；I-1/I-2/I-3累计97行已写入B3分类/证据，第四步未分类剩余98项（全部II类）。
 - **第三步继承：** I-3 16项全部G229_HOLD；不解除、不重判。第三步NOT_READY不变。
 - **下一批：** II-1（第三步86项验证交叉子集，35项），按既有授权继续，无需重复Owner授权。第五步继续MAB_STEP5_PAUSED_BY_OWNER。
+
+
+## 1.36｜2026-12-16｜MAB第四步II-1批次35项B3设计依据审查收口及专业合同版本定位
+
+- **唯一施工计划：** PLAN V3.40 §18.10.50；II-1 35项已完成逐项B3审查、内部第二轮复核及统一矩阵回写；下一批II-2共63项。
+- **逐项审查矩阵：** `tasks/results/MAB/MAB_第四步II-1批次35项能力级B3设计依据逐项审查矩阵_20261216_V1.0.csv`（Blob `ac7a7a588f87de50ee4d0dd74717068da0b1c2bc`）；35行/35唯一能力ID，包含第二步源码证据、第三步86/G229双维度原始处置记录、B3/专业合同定位及七类结论。
+- **正式审查报告：** `tasks/results/MAB/MAB_第四步II-1批次B3设计依据反向审查报告_20261216_V1.0.md`（Blob `dbad52e638f8742a23f93732e6e976cd5fc08102`）；分类1/0/0/4/30/0/0；MOH-002/015/017共用GlobalMoHen Conversation/Signal设计补充，PER-023补充个人数据删除/关系清理合同。
+- **内部复核报告：** `tasks/results/MAB/MAB_第四步II-1批次内部独立复核报告及差异处理记录_20261216_V1.0.md`（Blob `e813fc878b7cde9a5dbc0e7b5466f7dbec882412`）；执行方第二轮复核完成，正式独立Reviewer签署仍PENDING。
+- **统一承接矩阵：** `tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.1.csv`（Blob `dd4b81d1caa63f3e699ddec5d129ea571119510a`）；308行/63列；累计132项已分类，剩余63项全部II-2。
+- **第三步状态继承：** 86交叉子集14 PASS、20 NOT_VERIFIED、1 HOLD；35项全部G229_HOLD；不重测、不解除。
+- **G0-G5专业合同版本定位：** `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`文件名为V3.0、正文声明V3.1；当前仓库未发现V3.1替代文件，B3引用该唯一文件，按正文V3.1使用。此为文件命名/版本元数据差异，不构成相互冲突的设计规则；不在本批改名或修改原文。
+- **未采用文件：** `specs/data-production/Human_Review_Deliverable_Contract.md`状态为DESIGN_TARGET_NOT_APPLIED，不得用于填补当前G0-G5 Reviewer设计依据。
+- **个人数据删除合同缺口：** B3 §11.7.11.5提及全量个人数据删除由独立合同规定；本轮按当前仓库/权威索引未定位到该合同，PER-023因此列为设计部分覆盖。一般Persistence删除/匿名化策略及对象级DELETE不替代统一个人数据删除流程。
+- **下一批：** II-2（第三步85项历史触发交叉子集，63项），按既有授权继续。第五步继续MAB_STEP5_PAUSED_BY_OWNER。
