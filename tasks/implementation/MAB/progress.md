@@ -5435,3 +5435,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **CURRENT指针校准（2026-12-16）：** 复核本轮提交顺序后，将CURRENT顶部核验HEAD校准为PLAN V3.35与AUTHORITY_INDEX §1.31同步后的main HEAD `adc5312e2dca5873e47c24b5d3bf6de9fada129a`；随后仅发生CURRENT/progress状态镜像提交，不改变任务事实、准出结论或工程范围。CURRENT校准提交：`0d35045f9c1924b77231c3b9fda331cfcf0b03a4`。
+
+- **CURRENT措辞校准（2026-12-16）：** 将41项NOT_VERIFIED状态说明中的“等待新证据”改为“仅在新合格Production证据出现时增量复核”，避免将已完成的当前来源集审查描述成等待式活动任务。CURRENT镜像更新提交：`42113cc6ca5ced69b26e19eda860d56776a088ff`。
