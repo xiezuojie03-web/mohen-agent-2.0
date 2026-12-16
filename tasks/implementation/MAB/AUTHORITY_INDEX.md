@@ -1,13 +1,13 @@
-# 墨痕 MAB｜权威决策与任务输入索引
+# 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。当前任务范围/顺序以PLAN为准，当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V3.54是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
 | 文件/来源 | 唯一职责 | 读取方式 |
 |---|---|---|
 | Owner正式裁决、MHKA及专业合同 | 产品/治理/技术规则权威 | 只读本任务涉及的原始条款 |
-| `tasks/implementation/MAB/PLAN.md` | 当前施工顺序、范围、依赖、准入/准出、验收 | 每次完整读取 |
+| `tasks/implementation/MAB/PLAN.md` | M0—M8唯一全景施工顺序；M5准出前PDW阶段A/B/C；STC-00—06及MAB第五步专项归属、范围、依赖、准入/准出、验收 | 每次完整读取 |
 | 根目录 `AGENTS.md` | 仓库级权威关系与强制入口 | 每次完整读取 |
 | 根目录 `CURRENT.md` | 当前状态镜像、唯一断点和下一动作 | 每次读取顶部摘要及当前任务块 |
 | 本文件 | 当前任务导航与必要决策指针 | 每次完整读取 |
@@ -16,6 +16,8 @@
 | 专项报告/矩阵/策略表 | 各自职责范围内的事实、分类、证据和逐项状态 | 按当前能力ID/问题定向读取 |
 
 ## 2. 当前有效基线
+
+- **全景建设层级：** M0—M8为唯一建设主线；PDW是M5准出前专项，阶段A=PDW-00—06、阶段B=B0—B5、阶段C=STC-00—06；MAB第五步属于阶段C的STC-06。根目录`tasks/implementation/PLAN.md`不再是有效施工计划入口。
 
 - 唯一能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`，308行、308唯一ID。
 - 唯一施工策略登记：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，308行、32列；不是能力母集。
