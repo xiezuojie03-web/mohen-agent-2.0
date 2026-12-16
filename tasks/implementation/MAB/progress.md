@@ -5432,3 +5432,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **实际变更：** 新增裁决报告（Blob 7ad5186dab5b7bb0224d166999ab703b6c98a383）及479行处置矩阵（Blob 962d474567b5123fa6746ed92c71dfd64f640776）；更新PLAN V3.35 §18.10.45、AUTHORITY_INDEX §1.31、CURRENT顶部状态及本条目。报告/矩阵内容提交分别为264c57036a6f25fae0abf07d7c38ea88b59fa708、de12f0c715d27362f2e01ec00fdcc8def51163e6。
 - **未执行事项与安全边界：** 未解密凭据、未创建会话、未执行生产HTTP写入/删除/迁移/权限修改、未部署、未新增费用、未修改应用代码/B3/数据库Schema、未解除任何HOLD；第四步/第五步未启动。
 - **治理同步：** PLAN/AUTHORITY_INDEX/CURRENT同步提交完成后main HEAD作为本条progress回执的父HEAD；本条回执提交后以GitHub main最新HEAD为最终状态。
+
+
+- **CURRENT指针校准（2026-12-16）：** 复核本轮提交顺序后，将CURRENT顶部核验HEAD校准为PLAN V3.35与AUTHORITY_INDEX §1.31同步后的main HEAD `adc5312e2dca5873e47c24b5d3bf6de9fada129a`；随后仅发生CURRENT/progress状态镜像提交，不改变任务事实、准出结论或工程范围。CURRENT校准提交：`0d35045f9c1924b77231c3b9fda331cfcf0b03a4`。
