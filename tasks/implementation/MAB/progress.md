@@ -5758,3 +5758,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **提交记录：** PLAN恢复`1064f0f8d90037388b8b78d5a855c36b7827db8e`；MAB继承增补`530d193d9497a506bc37db026e5bec88465213ed`；重复计划删除`d5e2721d08e1416fcef935e426915c97606f0564`；批次报告引用修复`54b9c828cfd68a61d6ae39ad118d316ca305829c`；AUTHORITY_INDEX同步`fae6d3b7cc33b4a4c30f42eddb8b2de491f9ca18`；CURRENT最终同步`db9680bd0bf05a941083f4accbf7a62d415e08a2`。
 - **未修改/未授权：** 未修改B3正文、应用代码、数据库/Schema/Migration、RLS/GRANT、Storage、生产数据、Runtime、Vercel配置或部署；未解除任何HOLD/NOT_VERIFIED/G-HOLD；未启动新的STC任务或MAB实际施工。
 - **当前唯一下一任务：** 按PLAN V3.54 §4.4—§4.5及AUTHORITY_INDEX，继续第五步第一阶段第二批6项B3来源核查与施工准入核验；不重审第一批、45项整体或308项母集。
+
+
+- **补充完整性核验（V3.54同轮定点增补）：** 定向复核阶段B总报告V1.2及B3 V1.39目录结构后，进一步在PLAN中明确阶段B已完成并经Owner签署、阶段A已完成、阶段C当前状态；补充STC-01—06与B3 G/H/X/S/A/P/W/C/M5施工单元的责任映射，明确阶段B报告承载B0—B5阶段交接证据、B3承载STC详细施工要求。未复制B3施工图正文或重做阶段B成果。更新后PLAN Blob SHA：`1a532da717437587ea522b4b27bdeb689367c81d`；不改变V3.54版本、第五步授权和当前唯一下一任务。
