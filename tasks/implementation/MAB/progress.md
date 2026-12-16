@@ -5545,3 +5545,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **下一任务：** main现行计划已推进至II-1（第三步86项验证交叉子集35项），I-3已完成；本次不把I-2重新登记为当前活动任务。
 
 - **CURRENT同步：** CURRENT.md顶部核验HEAD更新为本次索引/过程账修正前main HEAD `5e3567391e237c06086d5d5d676fca8fff6a4b9f`；仅更新状态镜像核验指针，I-2/I-3完成状态、II-1下一任务、正式Reviewer/Owner待签状态及第五步暂停状态均未改变。CURRENT同步提交：`1a0ccba86ce9ab2e9d352903822d09db8e47fb16`。
+
+
+## 2026-12-16｜MAB第四步 II-1批次35项第三步86项验证交叉能力的B3设计依据反向审查、内部复核与成果回写
+
+- **批次与范围：** II-1共35项，涉及EXP/PER/STD/ADM/MOH/GAT/AST/XWK八个领域；35个唯一能力ID，全部第四步II类未分类能力，无既有第四步分类冲突项混入。
+- **第二步继承：** 第二步承接路径35项全部II类；逐项FE/BE/DATA/E2E原始证据引用第二步工程审计矩阵V5.04对应行。第二步E2E 35项均无法验证；FE为34部分/1已实现，BE为31部分/4已实现，DATA为28部分/7已实现；PER-001的FE/BE/DATA均有实现证据，不因E2E无法验证判未实现。
+- **第三步86项状态继承：** 14 PASS（PER-001/002/003/017/024、ADM-026/029、GAT-004/005/008/009/010、AST-015、XWK-018）；20 NOT_VERIFIED（EXP-031、PER-021、STD-R05/C04、MOH-002/006/008/010/011/012/014/015/017/019、GAT-006/007、AST-009/011、XWK-012/019）；1 HOLD（PER-023）。PASS只对原观察对象/接口/主体/时间点成立；20项保持NOT_VERIFIED；PER-023因生产写入/对象所有者身份/单独授权边界保持HOLD，不重复测试。
+- **第三步G229状态继承：** 35/35全部G_HOLD_RETAINED，解除0。86状态与G229资格/关系状态独立；14 PASS不得解除G229。无B9项；86/85/79其他逐项状态按原矩阵继承。
+- **七类分类：** 1设计依据完整1项（PER-001）；2设计依据缺项0；3设计依据冲突0；4设计依据部分覆盖4项（MOH-002/015/017、PER-023）；5工程实现缺陷但设计依据完整30项；6生产证据HOLD暂不能判定0；7证据不足待核实0；合计35。
+- **设计补充：** MOH-002/015/017共用GlobalMoHen Conversation/Signal合同，补充ConversationSession/Message持久化、UserSignal/AgentSignal/SystemSignal来源/可信级别/审计、历史读取/保留/删除/跨面连续性；PER-023补充统一个人数据删除请求、范围预览、跨对象关系清理/级联、匿名化/保留例外和完成回执。B3 §11.7.11.5引用的全量个人数据删除独立合同在当前权威索引/仓库未定位；不得以一般Persistence删除策略代替。
+- **GAT-007专项：** G0-G5机器Gate合同正文V3.1定义独立Reviewer身份、资格决定和角色分离；Admin补充定义独立专业审核队列和DecisionPanel，设计完整。第三步NOT_VERIFIED源于Production记录未暴露独立Reviewer身份、QA账号兼任Operator/Reviewer、Gate审计为machine signer，属于生产身份/证据问题。Human_Review_Deliverable_Contract为DESIGN_TARGET_NOT_APPLIED，不作为现行依据。
+- **权威版本核对：** `specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`文件名V3.0、正文V3.1；未发现V3.1替代文件，按B3引用的唯一文件及正文V3.1使用。AUTHORITY_INDEX新增§1.36定位说明，不改名、不修改原文。
+- **当前源码证据：** 第二步V5.04为源码/API/数据/测试定位基线；从能力清单/工程审计基线a27858620a269b2beaee1b859afd71dbcfddf04d至审查时main HEAD 91e16948664c4434988a6626f50b1bc55ddabcdb比较168个文件变更，未发现apps/supabase/packages/数据库迁移/Vercel配置变更。本轮未重跑E2E/Production测试。
+- **正式成果：** 逐项矩阵`tasks/results/MAB/MAB_第四步II-1批次35项能力级B3设计依据逐项审查矩阵_20261216_V1.0.csv`（Blob ac7a7a588f87de50ee4d0dd74717068da0b1c2bc）；反向审查报告`tasks/results/MAB/MAB_第四步II-1批次B3设计依据反向审查报告_20261216_V1.0.md`（Blob dbad52e638f8742a23f93732e6e976cd5fc08102）；内部二次复核报告`tasks/results/MAB/MAB_第四步II-1批次内部独立复核报告及差异处理记录_20261216_V1.0.md`（Blob e813fc878b7cde9a5dbc0e7b5466f7dbec882412）。
+- **统一矩阵回写：** `MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.1.csv`仍308行/63列；I-1/I-2/I-3/II-1累计132行写入B3分类/证据，第四步未分类剩余63项（全部II-2）；Blob dd4b81d1caa63f3e699ddec5d129ea571119510a。
+- **治理同步：** PLAN升至V3.40并新增§18.10.50，提交48e58b208cd219fcac8428bdbe585ad0aaeca026；AUTHORITY_INDEX新增§1.36、补充G0-G5合同定位，提交1db808e9b9960a8eb5b71c93b2767e72da370e35。
+- **复核状态：** 执行方逐项初审与内部第二轮复核完成；正式独立Reviewer签署PENDING；第四步Owner验收PENDING。执行方不得代签。
+- **安全边界：** 未修改B3正文、应用代码、数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/Vercel配置或部署；未执行Production测试/写入、数据删除、权限变更、付费服务或HOLD解除。第五步继续MAB_STEP5_PAUSED_BY_OWNER。
+- **下一动作：** 按既有授权继续II-2（第三步85项历史触发交叉子集，共63项），不要求Owner重复授权。
