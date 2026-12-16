@@ -1,6 +1,6 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-核验HEAD：见本次提交前最新main提交；本文件是状态镜像，不定义施工顺序或授权。
+状态核验基准HEAD（本次CURRENT同步前）：ea429882a2a293ea4a6596518777cafbab1a5908；本文件是状态镜像，不定义施工顺序或授权。
 更新时间：2026-12-16（UTC+8）
 
 ## 当前权威状态
@@ -31,6 +31,12 @@
 - 第四步项目级外部Reviewer门槛取消；G0—G5专业Gate独立Reviewer职责保持。
 - 第五步总体授权不自动授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、付费服务或其他专项操作权限。
 - 本次文档清理未修改B3正文、应用代码、数据库、生产数据、权限或部署；未解除任何HOLD/NOT_VERIFIED/G-HOLD。
+
+## 执行文档瘦身记录
+
+- 2026-12-16已完成PLAN V3.51、AUTHORITY_INDEX、第五步分类标准V0.3、TASK_EXECUTION_PROTOCOL V0.3精简；清理前完整快照存放于 `tasks/results/MAB/archive/`。
+- AGENTS.md保持为仓库级规则入口；progress.md为追加式证据账，仅按当前任务定向回查，不得完整通读。
+- 本轮未修改B3、308项母集/策略CSV、应用代码、数据库、权限、生产数据或部署；未解除任何HOLD/NOT_VERIFIED/G-HOLD。
 
 ## 当前状态镜像维护规则
 
