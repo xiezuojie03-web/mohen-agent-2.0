@@ -6647,3 +6647,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 更新TASK_EXECUTION_PROTOCOL V0.4、AGENTS、AUTHORITY_INDEX、PLAN V4.06、CURRENT，并新增优化落地记录 `tasks/results/MAB/MAB_第五步第一阶段步骤1.4执行方法优化与落地记录_20261217_V0.1.md`。
 - 状态纠偏：PLAN V4.05 §4.3残留34/308，按EXP-020正式报告及progress、CURRENT、策略总表校正为44/308；下一项为EXP-021。已完成的EXP-001不得重复执行。
 - 本次未修改应用代码、数据库、权限、Runtime、生产数据或部署；未运行测试/E2E或生产操作。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第四十三批EXP-021/EXP-022
+
+- **范围：** EXP-021｜返回起点与上一步；EXP-022｜分支探索。按策略总表原始行序，完成第四十三批2项独立施工准入核验。
+- **EXP-021：** `HOLD_LIVE_PATH_BACK_FORWARD_AND_RETURN_START_PERSISTENCE_H12; KEEP_DEMO_ONLY_CONTROLS`。仅继承现有Demo上一步/前进一步/回到起点控件及Live来源returnHref；不释放Live路径栈、branch head、Focus历史、回退/恢复事件或Checkpoint。
+- **EXP-022：** `HOLD_LIVE_BRANCH_CREATE_SWITCH_AND_PERSISTENCE_H12; KEEP_DEMO_BRANCH_MODEL_ONLY`。仅继承Demo分支创建/分叉/切换/回退模型；不释放Live分支API、分支/Transition持久化、head恢复或自动分支，D-03继续DEFER。
+- **共享依据：** B3 V1.42 X-02/§11.4.3—§11.4.5；EXP规范§9.4—§9.6；Experience Contract §4.2—§4.5；ExploreWorkbench、exploration-model、Session Routes与迁移；共享Blob SHA见第四十三批报告。
+- **共同限制：** H-12未关闭；X-01/H-13逐边证据、Revision、权利/资格依赖未闭合；G229 G_HOLD_RETAINED；A-G关系未建立可验证闭环；Live E2E NOT_VERIFIED。未运行测试或生产操作，未查询生产数据库/Runtime，未修改应用/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十三批2项施工准入核验报告_20261217_V0.1.md`；策略总表EXP-021/022四个步骤1.4字段分别登记。步骤1.4累计46/308，下一项EXP-023。**Git原子提交回执：** `BATCH_COMMIT_SHA_PENDING`；当前状态`SYNC_PENDING`，待提交后回填SHA并完成最终回读。
