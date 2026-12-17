@@ -6431,3 +6431,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **AUTHORITY_INDEX：** 唯一施工计划指针更新至V3.81；提交`740fe68eb465fa73771ca13fdc45e40614cdaf79`，Blob `fdaa408ffaf3e71b8c08544d7f454fb742c93ab4`。
 - **CURRENT：** 唯一施工计划指针更新至V3.81；状态核验基准HEAD更新为本次CURRENT同步前main HEAD `740fe68eb465fa73771ca13fdc45e40614cdaf79`；GL-011状态摘要同步为最终结论；提交`d16a7c22ca58595bed5dff3250f4f18eba25e742`，最终回读Blob `271f04489665fe88b20845e0a2f4a0115891b707`。
 - **不变事项：** GL-011仅准入现有注册表单可选邀请码输入；生产注册模式与E2E/Live继续HOLD。步骤1.4累计20/308，下一项HOM-005；本次不改变其他能力结论、施工范围或专项权限。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第十九批｜HOM-005多视图浏览
+
+- **起始HEAD：** `2df75b5856fdaff7969a6328d9a422ee251d73f7`。执行依据PLAN V3.81 §4.2第一阶段步骤1.4；步骤1.4起始累计20/308，策略表原始行序下一项HOM-005。
+- **固定入口核验：** `AGENTS.md` Blob `21a1ca1e09068e783ad797e98729c8d2aabfbc8c`；PLAN V3.81 Blob `0b672e0f82265dce14d53c941fadf4801cd673f2`；CURRENT Blob `271f04489665fe88b20845e0a2f4a0115891b707`；AUTHORITY_INDEX Blob `fdaa408ffaf3e71b8c08544d7f454fb742c93ab4`；TASK_EXECUTION_PROTOCOL Blob `10f5f437b7852855e6b3f03b5e08ec10c8ace419`。progress仅回查本任务相关记录。
+- **本批能力与设计来源：** HOM-005策略原行（策略表初始Blob `86a940b1587eeb90701170cc3e8b2d7df1d0330e`）；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；MHKA-02 `1500c00e0084294b1c88f6ad867b9f56ce14cf7c` §15.1；产品体验合同 `0db641a25048096aa31cf8e557489b5d3d06a536` §3.1—§3.2；HOME技术规范V1.1 `3b547f57952cb9bf028a15120a88713ace5f2e6e` §2/§9.2—§9.6；当前main代码定向核对：home-perspectives.ts `bff8fa825fbbeeabce3ab91c5aa548aa694cdee4`、home-feed.ts `8530ecca4e37a4ca5c92b4a720326f0cd592b9cb`、HomeDiscoveryStage.tsx `76833f4e1f0047ea182af0cc3b24fb3372cfef12`。
+- **核验结论：** `ADMIT_A_DESIGN_ONLY_LIMITED`。六主题视角、横向策展漫游、多尺度卡片、关系/比较/材料观察/时空延展职责和EXP返回恢复已有设计；真实缺项是空间/地图、时间/演变、关系/比较三类知识组织视图，以及同一typed object@revision跨视图切换时的焦点、主题、问题、来源/证据上下文保持、视图资格/空态/失效降级和视图专属验收合同。仅准入A线定点设计补充，不代表A线成果完成，不准入B线代码/数据施工。
+- **交付报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十九批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `cfa1b5a35caa5e418fa0fa70ce65c22191acc0d9`，回读Blob `b34813f8cd5d74799bc808f091fc382f141c5831`。
+- **策略表：** 仅更新HOM-005原有四字段 `step1_4_admission_status`、`step1_4_admitted_scope`、`step1_4_hold_or_limit`、`step1_4_report_locator`；提交 `d5378a823e941f9413d51ba31c40b4df8f5baeb4`，回读Blob `61fbdae469de6a47345d1293850392fdcc6c1b0a`，核对39列、能力ID、准入结论、范围、限制和报告定位。
+- **施工计划：** PLAN升级V3.82，累计21/308，下一项按策略表原始行序为HOM-006｜多尺度内容组织；提交 `73264804ac41ee78040b1ceb1e9213fe91b00794`，回读Blob `d95797c00eac5ea103a3d99ed8c7a80df0682cc8`。
+- **权威索引：** 更新PLAN指针V3.82、HOM-005第十九批结论/报告及HOM-006下一任务；提交 `1d8115f6d3d11f667a5a9062244c7de770339a5f`，回读Blob `61fdbb53712289b19f4120a2cbfa44881ed37528`。
+- **CURRENT状态镜像：** 核验基准HEAD记录为同步前 `1d8115f6d3d11f667a5a9062244c7de770339a5f`；同步PLAN V3.82、21/308、HOM-005结论及HOM-006下一任务；提交 `b82459541e22ce4a981e6690b7f8c21ca87e09dd`，回读Blob `f0aae92e62647211c33e69ba490a92f505087adf`。
+- **验证与限制：** 报告、策略表、PLAN、AUTHORITY_INDEX、CURRENT均已逐项回读，能力ID/准入状态/范围/限制/报告路径及下一任务一致。未运行代码测试或浏览器E2E（本批为只读设计准入核验，不实施代码）；E2E继续NOT_VERIFIED。未修改B3正文、MHKA/PDW签收文件、应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、Provider、生产数据或部署；未解除G229 G_HOLD、85 NOT_VERIFIED、E00及专业Gate限制。
+- **本批结束状态：** 步骤1.4累计21/308；HOM-005仅A线设计补充准入，后续设计成果尚未完成；下一项HOM-006。未授权自动启动下一批。
