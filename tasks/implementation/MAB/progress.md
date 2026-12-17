@@ -6113,3 +6113,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **索引纠偏：** AUTHORITY_INDEX原§3七类数量36/3/0/45/170/14/40与PLAN V3.61/步骤1.3最终结果不一致，已纠正为36/3/0/41/172/15/41及A/B/C 44/172/56，并新增步骤1.4当前输入/批次路线。分类标准中旧PLAN V3.60 §4.3/步骤1.4未启动指针同步纠正。
 - **未执行/权限边界：** 未修改B3正文、MHKA/专业合同定义、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未签发G0—G5 Gate；未解除任何HOLD/NOT_VERIFIED/NOT_RUN/G-HOLD；未启动A/B/C实际施工。
 - **当前结论与下一动作：** 步骤1.4进行中，首批3/308完成。下一批按策略总表原行序从GL-006开始，拟核验GL-006、GL-007、GL-008；GL-007须先读取API/SECURITY/PERSISTENCE合同及H1/H2相关证据。ADM-004/ADM-006须在核验该两项前补齐直接代码路径定位。当前main HEAD为`4eda994f290e847d9ad52ffd2af954f98dc391d8`。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第二批GL-006单项施工准入核验
+
+- **任务依据：** PLAN V3.63 §4.2第一阶段步骤1.4；继承步骤1.1—1.3已完成成果，不重复来源核查、原121项路径定位和308项策略复核。
+- **起始main HEAD：** `473b3b949bf4deae6116ba9b77e772910a535f69`。
+- **固定入口与状态：** AGENTS Blob `21a1ca1e09068e783ad797e98729c8d2aabfbc8c`；PLAN起始Blob `59c536f493b30a470c0a63b6897f64505009c466`；AUTHORITY_INDEX起始Blob `0ceae36a240b615baa9a778e52c935896b3eb1fb`；TASK_EXECUTION_PROTOCOL V0.3 Blob `10f5f437b7852855e6b3f03b5e08ec10c8ace419`；CURRENT起始Blob `667cd6b1abe10101dbc6124db69b81fa2ad38bbb`。
+- **逐项输入：** 策略总表GL-006行起始Blob `ca1a38f159dd5708a1f2a74e8ebb28a1380115b4`；统一承接矩阵GL-006行所在Blob `16fc88c4fc282ce3c9bf72d5bf652626e725fbdf`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` G-07；产品体验合同§10.1/10.3 Blob `0db641a25048096aa31cf8e557489b5d3d06a536`；API合同§11.1/11.3 Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`；SECURITY合同§13.1 Blob `98839d2246689c31f6afcf36870119ff75db1802`；PERSISTENCE合同§7 Blob `ba9b1ef96a94f10086bb63821dce52d900ac598b`；GlobalNav Blob `445599b78908d0cf774965cbf38b7e2e8548e3f5`、API-031 Route Blob `889350f839b7a98a459ead813aeb2c7274087c63`、retrieve Blob `79ba042c6966a2e49d0f2f250c7b4d3fb9e8c8b9`。
+- **逐项结论：** GL-006=`ADMIT_B_FE_ONLY`。仅准入GlobalNav搜索反馈/错误/空态/重试提示及对应隔离测试；现有API已输出degraded信号，但FE未消费且未区分失败与空结果。后端Route/检索资格、搜索索引、DATA/持久化、生产运行均未准入。G229保持G_HOLD_RETAINED；E00依赖待核实；E2E NOT_VERIFIED。
+- **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `e72c697d8e9e8d28c2a29b84b89b1030407b3608`。
+- **策略表写入：** 唯一策略总表GL-006行新增步骤1.4四个登记字段；提交 `5466e0d02efaf89ea1cd939a169424717543759c`，新Blob `1a4c29d82970d9b12eb0e06febf1113af29f4f76`。
+- **状态同步：** PLAN V3.63提交 `4e234cc240643100e2403682290437660c0bd132`；CURRENT提交 `675011d362f7b2671cc42cf42607e3d5c79e0246`；AUTHORITY_INDEX提交 `b83d85857bd7b00442b5a5893e384cf8f5bcfe81`。本批下一项改为GL-007，须独立核验API/SECURITY/PERSISTENCE合同及H1/H2证据与当前main实现/真实运行证据。
+- **未执行/限制：** 未修改B3正文、MHKA/专业合同定义、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未执行测试；未签发G0—G5 Gate；未解除G229/G-HOLD、E00、E2E NOT_VERIFIED；未启动A/B/C实际施工。
