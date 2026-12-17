@@ -6415,3 +6415,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略总表：** 仅更新HOM-004原有39列中的四个步骤1.4字段；提交`c92da1e15d03ef9dbe195082656e981aeaefeb59`，回读Blob `86a940b1587eeb90701170cc3e8b2d7df1d0330e`；确认39/39列、HOM-004四字段及报告定位一致。
 - **状态同步：** PLAN升级V3.80，提交`eeec4a9e14dd465c20d2b513f5b84533e35668d1`，Blob `a9b1053a175b84dae1aa9f964ea64cec727eb617`；AUTHORITY_INDEX提交`d3065f642bff76b7c54ac33c1fc3217cfb58941e`，Blob `72113af11338605089323daf45313e56fd6d9809`；CURRENT提交`55a1bb798acb10641de47e23f7a38042465b70af`，Blob `8e082c51add282132caa55ac07c1e5c68597d274`。步骤1.4累计20/308，下一项严格按策略总表原始行序为HOM-005。
 - **未执行/限制：** 未读取/写入生产卡片内容或G5数据，未修改Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未实现C-02 WATCH；未运行E2E/Live；未解除G229/G-HOLD、85 NOT_VERIFIED及正式Reviewer待签。
+
+
+## 2026-12-17｜状态镜像指针校准｜HOM-004收口后
+
+- AUTHORITY_INDEX导言中的唯一施工计划指针由V3.66校准为V3.80（导航文件，不改变PLAN权威层级）；提交`f5b073bc9256936fdaa9118c6f8bca90a1335ed4`，Blob `1cec413819b1fa54cae8e299103f72d82ba372ef`，回读确认V3.80。
+- CURRENT的状态核验基准HEAD由历史值`1eb0a1012cb55140cddfb9104323ae7582eae9f8`更新为本次同步前main HEAD `4c7995fd8c146832ee8dde1b1cfb5f54901ad4b8`；提交`54b24265c689a4f49dac249e726358249bfa15b2`，Blob `69349add85220d55862d422e9830436249155c7b`。回读确认CURRENT唯一施工计划指向PLAN V3.80，步骤1.4累计20/308，下一项HOM-005。
+- 本次仅校准状态镜像指针和基准HEAD；不改变任何能力准入结论、HOLD、施工范围或专项权限。
