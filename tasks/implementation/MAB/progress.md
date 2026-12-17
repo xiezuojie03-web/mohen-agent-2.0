@@ -5937,3 +5937,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `aeeae208f162c501ac306459b2f59313f260bd2c`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证；未解除任何HOLD/NOT_VERIFIED/专业Gate。
 - **下一动作：** 按策略总表待定位记录原行序继续第五批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第五批10项
+
+- **起始main HEAD：** `d793832d35cc45679b7b161aff0311a50fb3c77d`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表仍待定位记录原行序完成第五批10项。
+- **范围：** EXP-021、EXP-032、EXP-031、EXP-006、EXP-027、DLG-008、DLG-009、PER-007、PER-014、PER-015；累计50/121，剩余71项。
+- **读取来源：** 当前main的EXP路径/会话/空间API、ExploreSpatialPanel与ProductionTimeline、Studio研究任务恢复API及D03-D05独立续跑授权器、Gate候选/审计/发布指针服务、Personal Space Live/Demo兴趣与旅程组件和Repository；路径/行段/Blob SHA见第五批报告。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段及来源谱系增加本报告指针。
+- **关键保留边界：** EXP Live不持久化路径/会话完整状态，session按ID读取不等于会话列表；EXP时空API返回timeline但通用Live未呈现；HOME/WATCH交接参数存在但对象仍有DEMO标记/入口受限；Studio续跑受checkpoint/预算/独立授权限制；Gate候选不等于独立签发资格，正式发布需Reviewer+Operator+当前G5；Personal兴趣确认和旅程分叉/暂停恢复仍无生产服务，Demo仅sessionStorage。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第五批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `f7b796a66fee6235f4cdcb03ce82521ec0409a74`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证；未解除任何HOLD/DEFER/NOT_VERIFIED/专业Gate。
+- **下一动作：** 按策略总表待定位记录原行序继续第六批，最多10项；B3 V1.42保持冻结。
