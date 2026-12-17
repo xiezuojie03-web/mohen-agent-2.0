@@ -5950,3 +5950,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `f7b796a66fee6235f4cdcb03ce82521ec0409a74`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证；未解除任何HOLD/DEFER/NOT_VERIFIED/专业Gate。
 - **下一动作：** 按策略总表待定位记录原行序继续第六批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第六批10项
+
+- **起始main HEAD：** `b287b80b7e0857e7990e4269b30bd5f83c69545d`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表待定位记录原行序完成第六批10项。
+- **范围：** PER-016、PER-002、PER-003、PER-017、PER-021、PER-024、PER-008、PER-010、PER-011、PER-018；累计60/121，剩余61项。
+- **读取来源：** Personal Space Workbench、Live/Demo兴趣与旅程面板、Principal/Access/Grant/Saves/ActionNotes/WatchSession/Studio项目状态API、个人对象与Grant迁移、Demo Repository；精确路径/行段/Blob SHA见第六批报告。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段及来源谱系增加本报告指针。
+- **关键保留边界：** Live Personal读取六类真实服务，但兴趣/Resume/旅程仍HOLD；札记API可写但Live工作面只展示最近5条且没有编辑表单；Watch playhead/READ_LATER与Studio项目/任务各自存在，但没有Personal Resume聚合和权限复核入口；Grant批准端点固定503 HOLD，默认DENY；旅程归档/暂停/恢复仅Demo sessionStorage。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第六批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `f3b97feaa7c46f5b63af933c52b3c3f2a875e539`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证；未解除HOLD/NOT_VERIFIED/专业Gate。
+- **下一动作：** 按策略总表待定位记录原行序继续第七批，最多10项；B3 V1.42保持冻结。
