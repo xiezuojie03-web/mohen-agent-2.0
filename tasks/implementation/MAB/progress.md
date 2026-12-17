@@ -6587,3 +6587,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 策略表：仅更新HOM-012原有四个步骤1.4字段，提交`b364fb5c38fd1b1fa01e5911405d3ffa0dcbb4be`；回读核对39列、能力ID、状态、范围、限制、报告定位。
 - 本批未运行测试/E2E、未查询生产数据库、未访问Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer、Owner或STC-05签收。
 - 本批结束：步骤1.4累计31/308。策略总表下一行HOM-013｜Studio创作入口尚未完成准入核验，按原始行序继续。
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第三十批｜HOM-013 Studio创作入口
+
+- 起始HEAD：`9ce02aec571453150b95e3f4c84f6f1f9aa34949`；起始进度31/308；PLAN V3.92。
+- 设计依据核正：MHKA-02 §13.5明确Creator为ProductLevel，不是系统角色/ProjectMembership/Grant/Gate；API_TOOL_CONTRACT §10.2定义ProductLevel；SECURITY_ACCESS_CONTRACT §12.1—§12.3仍标记DESIGN_CANDIDATE_NOT_APPLIED。B3 V1.42真实Studio条款为B3-CL-STUDIO-001、§3.3/§11.5.11；原策略行/II-2矩阵current_B3定位误指向C02/Runtime通用条款，本批仅纠正策略总表当前定位，不改B3正文、不重开结构审查、不覆盖历史V1.39字段。
+- 当前代码证据：GlobalNav Blob`445599b78908d0cf774965cbf38b7e2e8548e3f5`含Studio入口；studio/page.tsx Blob`2f6e4a0365518cb4661d5fb46aec7f83648f329b`只检查Session；api/studio/projects/route.ts Blob`fce4a26173e52de66e541057a7b6666435311e27`只检查Session；auth.ts Blob`1d774d82cbe3fd8919125783f417d4663281b5f8`的AuthUser/findUserById只读roles/status；users_auth.sql Blob`f84f7fde2adaf78351f493f3a6292d07adf3c5ac`定义历史roles数组含creator系统角色；StudioWorkbench Blob`68369dce2026a6d193e994c1450b97eb5f8b9007`的demo=1使用DemoSession/demoFetch隔离，不访问生产/api。
+- 核心判断：旧public.users.roles.creator是历史系统角色，不能等同MHKA-02的Creator ProductLevel；当前main未找到current_product_level/level_status权威读取Route/Repository/数据模型。不能用roles.includes("creator")代替产品等级，也不能新增第二creator角色/字段/表/API或把安全候选合同当作已应用权限。
+- 准入结论：`HOLD_PRODUCTLEVEL_AUTHORITY_SOURCE_REQUIRED_NO_NEW_CREATOR_ROLE; KEEP_G229_AND_85_HOLD; KEEP_FORMAL_REVIEWER_PENDING`。缺少可信ProductLevel服务端来源，不释放B线Studio入口授权整改；须同时校验active Account/Session、Creator ProductLevel/level_status，具体项目操作继续校验Owner/ProjectMembership/Role/Grant/purpose/scope。G229保持G_HOLD_RETAINED，85保持NOT_VERIFIED，正式Reviewer/Owner验收PENDING。
+- 独立报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十批1项施工准入核验报告_20261217_V0.1.md`，提交`c616e951fbe3730f2589a02792bb44e8fed14ed0`。
+- 策略表：除步骤1.4四字段外，因发现当前B3定位误指向HOME→WATCH/Runtime，定点修正current_professional_design_basis、current_B3_stable_clause_id、current_B3_V1_42_location三字段为Studio专属依据；提交`178ab2296fcf544f78b27567078b3f9304300872`，39列回读通过。历史V1.39来源字段保留。
+- 本批未运行测试、未访问生产数据库/Runtime、未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产角色/数据/部署。执行方核验不代替正式Reviewer、Owner或专业Gate。
+- 本批结束：步骤1.4累计32/308。策略总表下一行HOM-014｜HOME与EXP情境交接，分类第7类“证据不足，待核实”，准入字段为空，按原始行序继续核验。
+
