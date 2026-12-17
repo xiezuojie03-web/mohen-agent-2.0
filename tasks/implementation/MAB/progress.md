@@ -6666,4 +6666,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **关键区分：** B3 SAVE_INSIGHT是私人认识；CANDIDATE_ACCEPTED是路径Transition；PersonalSave的BOOKMARK/READ_LATER/FOLLOW是个人关系；D04/L4 FindingRevision须经独立G4。四者不得合并。
 - **共享证据：** MHKA-03 §4、MHKA-04 D04、KALC §3/§10/§13、B3 V1.42 §11.4.5—§11.4.6、ExploreWorkbench、exploration-model、Explore Session Query、Personal Saves API/Repository/Migration；SHA与适用范围见第四十四批报告。
 - **限制：** D04/L4/G4为DESIGN_TARGET_NOT_APPLIED；G229 G_HOLD_RETAINED；E00跨域依赖待核实、不等于无依赖；Live E2E NOT_VERIFIED。未运行测试或生产操作，未修改应用/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十四批1项施工准入核验报告_20261217_V0.1.md`；策略表EXP-023四个步骤1.4字段独立登记。步骤1.4累计47/308，下一项EXP-024｜以对象继续探索。**Git原子提交回执：** `BATCH_COMMIT_SHA_PENDING`；当前状态`SYNC_PENDING`，待提交后回填SHA并完成最终回读。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十四批1项施工准入核验报告_20261217_V0.1.md`；策略表EXP-023四个步骤1.4字段独立登记。步骤1.4累计47/308，下一项EXP-024｜以对象继续探索。**Git原子提交回执：** `70445705c0480c0ef4b57b33c7e52b4d7ce71cbf`；当前状态`SYNC_COMPLETE`；批次原子提交SHA已回填，全部变更文件已回读验证。
