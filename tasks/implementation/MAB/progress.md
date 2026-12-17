@@ -6257,3 +6257,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `56de99b5d4441b29fc185d959e530147f4a0bf13`；补入策略写入SHA的修订提交`0da4321b12b56bb8022bcbe822e831146bf4dc40`，最终Blob `b428b1f7a87a9d5565236c411c17d0e3e68b87ae`；回读确认无占位符。
 - **状态同步：** PLAN V3.71提交 `35670fd01ec001635b0da29568fef30a798855ca`，Blob `c63927fc56c21ce28622384828c8d158774c3838`；AUTHORITY_INDEX提交 `9f59ead0f5535500cc67cc329c4440c5b4012c58`，Blob `dc13a623ce2ad3ff6e2bb1117018993e8782c587`；CURRENT提交 `184206c1fa1ad2d6def79f8ad9e486f267a3cb3d`，Blob `5855e013310c6787ce2578d3f6568cb5beebb8cc`。PLAN/CURRENT/索引更新为12/308，下一项GL-005。
 - **未执行/限制：** 未修改B3、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未运行E2E/生产测试；未签发G0—G5 Gate；未解除A-G依赖待核实、G229/G-HOLD、85 NOT_VERIFIED或正式Reviewer待签；未执行B线实际修复。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十一批GL-005全局搜索入口生产证据HOLD核验
+
+- **任务依据：** PLAN V3.71 §4.2第一阶段步骤1.4；严格按唯一策略总表原始行序，仅核验GL-005。
+- **起始main HEAD：** `3a512a6ce1bf324cd5a7c744c34c717006e23c3a`。
+- **入口文件：** AGENTS/PLAN/CURRENT/AUTHORITY_INDEX/TASK_EXECUTION_PROTOCOL按main重新读取；本项策略明确继承最新有效分类，不重复审查G5/Studio生产查询。
+- **最新有效分类来源：** 第四步全平台补充第二批B《G5资格与Studio正式发布审查明细》V1.0 §4.26/#L108，Blob `252198e5692f1a06198bb2850cd02cb596e455c1`；该行明确GL-005 G5过滤代码存在，但真实搜索E2E及资格结果未验证，保持第6类生产证据HOLD。策略总表GL-005原始行核验前Blob `d43f89d8de8729f712e432ad74147727c1cee44f`；承接矩阵V0.3 Blob `16fc88c4fc282ce3c9bf72d5bf652626e725fbdf`。
+- **继承的证据状态：** 85=`NOT_VERIFIED(TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED)`；79关系已确认但生产证据仍HOLD；A-G为E，能力依赖关系明确，但生产身份、真实HTTP/Runtime或完整业务回执仍HOLD。G5历史PASS不等于当前资格有效；代码/Demo/模拟数据/当前事件不替代历史Production证据。
+- **补证路径：** 真实Production部署与数据库身份映射；真实用户/Session/角色/Grant；真实HTTP请求/响应；精确对象/Revision；consumer/purpose/scope；当前G5资格与rights状态；允许/拒绝终态回执；Runtime/业务结果；持久化前后状态；必要Storage对象/字节/SHA；撤权后新请求阻断。
+- **逐项结论：** GL-005=`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`。只登记C线证据路径；不发起生产搜索请求、不改变资格、不写入生产数据/事件、不生成模拟证据、不改判PASS，不转为设计补充或工程缺陷。
+- **策略表写入：** GL-005四个步骤1.4字段填入原有39列；提交 `c8351caa3ef92365c17a97f77e7520dff3ae1b2e`，新Blob `d13338fd0b28d821b4caaaf752e1a9c5eead26ef`；提交后回读确认39列及四字段正确。
+- **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十一批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `8fba450661662d718a5a428d4955196d9d322f30`；回读Blob `127a8c7e1f12dcb66e7b803e49fd896188050faf`，确认HOLD和下一项GL-010。
+- **状态同步：** PLAN V3.72提交 `c36ae09057773a656660ad1690b88aedb83d1d9a`，Blob `25b09798a68471497f12bd716dc9acca2b5e81f4`；AUTHORITY_INDEX提交 `1eb0a1012cb55140cddfb9104323ae7582eae9f8`，Blob `f517e8ac7ef270b0d9ce1c093140d550c9ccc31b`；CURRENT提交 `594a5661a618bbaeb306793668f1d9759a3374b9`并修正分类计数提交`d5a5fc25ddf76d4427fd7075149bc1588e931ad2`，最终Blob `f29998eb51522abd6a3911ded8080557a050a30e`。PLAN/CURRENT/索引更新为13/308，下一项GL-010。
+- **未执行/限制：** 未修改B3、专业合同、代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未发起生产请求或事件；未运行生产/E2E测试；未签发G0—G5 Gate；未解除85 NOT_VERIFIED、79生产证据HOLD、G229/G-HOLD或A-G相关HOLD；未启动任何A/B/C实际施工。
