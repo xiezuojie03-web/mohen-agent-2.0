@@ -6657,3 +6657,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **共享依据：** B3 V1.42 X-02/§11.4.3—§11.4.5；EXP规范§9.4—§9.6；Experience Contract §4.2—§4.5；ExploreWorkbench、exploration-model、Session Routes与迁移；共享Blob SHA见第四十三批报告。
 - **共同限制：** H-12未关闭；X-01/H-13逐边证据、Revision、权利/资格依赖未闭合；G229 G_HOLD_RETAINED；A-G关系未建立可验证闭环；Live E2E NOT_VERIFIED。未运行测试或生产操作，未查询生产数据库/Runtime，未修改应用/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署。
 - **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十三批2项施工准入核验报告_20261217_V0.1.md`；策略总表EXP-021/022四个步骤1.4字段分别登记。步骤1.4累计46/308，下一项EXP-023。**Git原子提交回执：** `31fd7eeb89e6e3bb8e9a6499ccabc90cc29aa33b`；当前状态`SYNC_COMPLETE`；批次原子提交SHA已回填，全部变更文件已回读验证。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第四十四批EXP-023
+
+- **范围：** EXP-023｜发现记录。策略总表原始行序中的单项批次，原始分类第4类“设计依据部分覆盖”，责任线A。
+- **准入结论：** `ADMIT_A_DESIGN_ONLY_LIMITED; HOLD_B_ENGINEERING_PENDING_DESIGN_REVIEW_AND_STAGE_C_AUTHORIZATION; KEEP_G229_G_HOLD`。仅准入A线补充EXP私人发现记录与D04/L4正式发现资产之间的身份、证据/关联、版本/状态、权利/权限及D04候选交接合同；不准入B线FE/BE/DATA、API/Schema/Migration/RLS/GRANT/Storage或生产/Runtime/Provider/部署。
+- **关键区分：** B3 SAVE_INSIGHT是私人认识；CANDIDATE_ACCEPTED是路径Transition；PersonalSave的BOOKMARK/READ_LATER/FOLLOW是个人关系；D04/L4 FindingRevision须经独立G4。四者不得合并。
+- **共享证据：** MHKA-03 §4、MHKA-04 D04、KALC §3/§10/§13、B3 V1.42 §11.4.5—§11.4.6、ExploreWorkbench、exploration-model、Explore Session Query、Personal Saves API/Repository/Migration；SHA与适用范围见第四十四批报告。
+- **限制：** D04/L4/G4为DESIGN_TARGET_NOT_APPLIED；G229 G_HOLD_RETAINED；E00跨域依赖待核实、不等于无依赖；Live E2E NOT_VERIFIED。未运行测试或生产操作，未修改应用/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十四批1项施工准入核验报告_20261217_V0.1.md`；策略表EXP-023四个步骤1.4字段独立登记。步骤1.4累计47/308，下一项EXP-024｜以对象继续探索。**Git原子提交回执：** `BATCH_COMMIT_SHA_PENDING`；当前状态`SYNC_PENDING`，待提交后回填SHA并完成最终回读。
