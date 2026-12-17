@@ -284,10 +284,10 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 ### 2.4 最小交接Envelope、Receipt与Checkpoint责任
 
 1. 工作面适配器只提供当前用户可见且有权访问的typed object ref、精确Revision、当前Focus、来源引用、用户显式意图及ReturnAnchor；不上传整个个人空间或全量Project上下文。
-2. **ContextEnvelope / TaskReceipt**由EXPERIENCE_CONTRACT拥有唯一产品语义；ContextEnvelope只携带最小情境引用，不携带权限。TaskReceipt记录产品层任务/用户可观察动作的回执。
+2. **ContextEnvelope产品语义**由MHKA-02及其唯一详细体验下位合同`MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §2.3定义；它只携带最小情境引用，不携带权限。TaskReceipt是产品层任务/用户可观察动作的回执，必须与专业执行回执区分；不得将TaskReceipt的机器字段或传输格式误当作ContextEnvelope语义权威。
 3. **Agent Context Projection**由AGENT_CONTRACT拥有；只从合法Envelope投影上下文，不创建第二个情境真源。
 4. **DelegationEnvelope / ExecutionReceipt / Checkpoint**由AGENT_PRO拥有；ExecutionReceipt记录专业执行/Provider调用结果、版本/费用/贡献及执行状态；Checkpoint用于精确恢复。它们不得与TaskReceipt合并为一个泛化Receipt。
-5. API_TOOL_CONTRACT只负责传输/服务接口；PERSISTENCE_BINDING_CONTRACT只负责物理字段、版本、审计和恢复映射。任何新增HTTP路径、字段、事件、Schema、迁移和存储均须另行授权。
+5. API_TOOL_CONTRACT负责ContextEnvelope/TaskReceipt的序列化、校验、鉴权和跨服务传输；MHKA-05及授权专业合同负责机器类型、服务端权限重核、持久化与Runtime实现；PERSISTENCE_BINDING_CONTRACT负责获授权后的物理字段、版本、审计和恢复映射。任何新增HTTP路径、字段、事件、Schema、迁移和存储均须另行授权。
 6. 目标端重新读取Session、对象、Revision、Owner/Project、Membership/Grant、G5、purpose、consumer、scope和rights；失效时拒绝恢复，不复活旧权限、缓存或租约。
 
 ### 2.5 状态、失败与恢复原则
