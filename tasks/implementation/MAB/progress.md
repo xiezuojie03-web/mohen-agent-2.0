@@ -6549,3 +6549,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略表：** 仅更新HOM-016原有四个步骤1.4登记字段，提交`835cd363f0f99c29d0aa0c3ffd0e460ad40d7fc5`；回读核对39列、能力ID、状态、范围、限制和报告定位。
 - **验证与限制：** 报告与策略表均回读；本批未运行测试/E2E、未查询生产数据库、未访问Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方内部核验不代替正式Reviewer或G0—G5专业Gate。
 - **本批结束状态：** 步骤1.4累计28/308。策略总表紧随HOM-016的下一行是HOM-001｜产品价值表达，步骤1.4准入字段为空，尚未处理；其第6类生产证据HOLD必须按原判据保持，不制造生产行为/事件/数据。
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第二十七批｜HOM-001 产品价值表达
+
+- 起始HEAD：`ea01b8ce94dbda6a39f05007aa9a718872473246`；起始进度28/308；PLAN V3.89。
+- 分类：第6类`PRODUCTION_EVIDENCE_PATH_DEFINED_KEEP_HOLD`，继承第四步G5/Studio审查明细L109（Blob`252198e5692f1a06198bb2850cd02cb596e455c1`）；Live G5 visual_stage无合格逐卡内容。
+- 当前权威承接矩阵：PLAN §6唯一矩阵V0.3 Blob`16fc88c4fc282ce3c9bf72d5bf652626e725fbdf`；第三步85/79矩阵Blob`962d474567b5123fa6746ed92c71dfd64f640776`；E00/E06证据索引Blob`af98be0d82f900848c70ed95c1ee27649afd3399`。
+- 85历史触发保持`NOT_VERIFIED / TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED`；仅当取得覆盖原触发时间窗的既存日志归档，且能关联Production部署、capability_id、主体、对象/Revision、请求和终态回执时重开。79跨阶段关系为`RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD`；关系已确认，但Production DB身份、真实HTTP/Runtime及完整业务回执仍缺。E06为直接依赖；E00仍待核实，不等于无依赖。
+- HOM-001当前能力级B3审查未完成，B3定位字段为空；不得声称设计依据完整，不新开A/B任务，不重做第三步85/79或第四步G5审查。
+- 旧source_lineage路径`MAB_第二步308项能力至第四步直接继承与第三步生产验证必要性判定_20261215_V1.0.csv`在当前main无法回读；本批以PLAN §6唯一承接矩阵V0.3及第三步85/79矩阵交叉核对，未改写历史source_lineage。
+- 准入结论：`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION; KEEP_B3_DESIGN_REVIEW_UNASSESSED; KEEP_TRIGGER_UNVERIFIED`。只登记C线补证路径；不发起生产请求、不读取生产DB、不制造用户行为/事件/Runtime/Receipt/Storage证据；不修改代码/API/Schema/Migration/RLS/GRANT/生产数据/部署，不标记PASS/CAPABILITY_COMPLETE。
+- 报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二十七批1项施工准入核验报告_20261217_V0.1.md`，提交`ecb775f0f741456d2c90cb07885a9b43ed7271a1`。
+- 策略表：仅更新HOM-001四个步骤1.4字段，提交`fe68bf1ca0305cdf8d44fe3cb52ee8bf15d505d0`；39列回读通过。
+- 本批未查询生产数据库、未访问运行时、未发起请求、未运行测试、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer/Gate。
+- 本批结束：步骤1.4累计29/308；下一行HOM-002｜策展式知识世界入口，准入字段为空，按原始行序继续。
+
