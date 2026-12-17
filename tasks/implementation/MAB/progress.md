@@ -5989,3 +5989,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `6a95096db4b68af8a242a82a6db4c5509850378a`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能测试、生产验证、治理动作或迁移应用。
 - **下一动作：** 按策略总表待定位记录原行序继续第九批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第九批10项
+
+- **起始main HEAD：** `46c0dbfe62f8fd7b3dac2e1c6791a1051a5995ec`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表待定位记录原行序完成第九批10项。
+- **范围：** ADM-031、ADM-002、ADM-003、ADM-022、ADM-032、MOH-006、MOH-008、MOH-011、MOH-012、MOH-014；累计90/121，剩余31项。
+- **读取来源：** Admin治理队列/审计账本/记录索引/风险项/Owner动作与六工作面适配器、Host Context、ContextEnvelope、Demo Adapter与DemoSession；路径/行段/Blob SHA见第九批报告。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段及来源谱系增加本报告指针。
+- **关键保留边界：** Reviewer签核/Owner责任/Operator发布分离；四队列为源对象实时投影；治理记录索引缺源不补Demo；风险只读、不自动恢复；六工作面adapter allowedActions为空、task-state订阅no-op；Host Live为NOT_CONNECTED；Demo任务/确认/交接/回执均为sessionStorage模拟，不进入生产。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第九批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `eb5f7eb0b85610fb0a7c4f3f3befde53fbcf6a82`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行治理动作、Live任务执行或生产验证。
+- **下一动作：** 按策略总表待定位记录原行序继续第十批，最多10项；B3 V1.42保持冻结。
