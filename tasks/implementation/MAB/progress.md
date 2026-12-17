@@ -5963,3 +5963,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `f3b97feaa7c46f5b63af933c52b3c3f2a875e539`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证；未解除HOLD/NOT_VERIFIED/专业Gate。
 - **下一动作：** 按策略总表待定位记录原行序继续第七批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第七批10项
+
+- **起始main HEAD：** `152c0a8d2a2de2756f6d6ef7481edf31ed04bca6`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表待定位记录原行序完成第七批10项。
+- **范围：** STD-008、STD-C02、STD-C14、STD-R05、STD-B04、STD-B05、STD-B06、STD-R07、STD-R08、STD-R09；累计70/121，剩余51项。
+- **读取来源：** 当前main StudioWorkbench/ResearchPlan、Studio资产与导演方案API/Repository、研究任务创建/预算/恢复、Commons/SHL原件获取与来源登记、C01/C02阅读定位、私有证据桥和G5 lineage read Repository及相关迁移；精确路径/行段/Blob SHA见第七批报告。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段及来源谱系增加本报告指针。
+- **关键保留边界：** 项目暂停/停止命令未定位；A/B比较缺独立评分/差异历史；资产抽屉尚未接入投影；ResearchPlan当前外发DENIED/预算0/仅prepare_candidate，不证明真实多Agent协作；委托约束字段未完整录入、预算采用16 credits默认值；研究brief无业务修订工作流；U0确认与启动合并；来源登记依赖受控来源适配器/开关/权利核验；C01/C02定位仅字节范围/扫描页号，非OCR/BBox；Evidence Bridge与扫描页迁移标注candidate-only。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第七批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `38e47f24ca466b25f3e52fb4a6b1133d5053fa14`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行外部模型调用、来源下载、原件写入、功能测试或生产验证。
+- **下一动作：** 按策略总表待定位记录原行序继续第八批，最多10项；B3 V1.42保持冻结。
