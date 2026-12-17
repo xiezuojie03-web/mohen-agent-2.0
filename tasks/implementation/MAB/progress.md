@@ -6462,3 +6462,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **CURRENT：** 状态核验基准HEAD为本次CURRENT同步前 `e3c478fa98e0316e39ace2cde1865a7f804cd170`；同步PLAN V3.83、22/308、HOM-006结论和HOM-007下一项；提交 `52dd9094352b5028232927da1fef8023cf4732b7`，回读Blob `263da2124e83689c82a3570d44765b36bdc1d339`。
 - **验证与限制：** 报告、策略表、PLAN、AUTHORITY_INDEX、CURRENT逐项回读；本批不运行代码测试或浏览器E2E，不据测试定义推定通过；E2E保持NOT_VERIFIED。未修改B3正文、MHKA/PDW签收文件、应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、Provider、生产数据或部署；未解除G229 G_HOLD、85 NOT_VERIFIED、E00及专业Gate限制。
 - **本批结束状态：** 步骤1.4累计22/308；HOM-006仅A线设计补充准入，设计成果尚未完成；下一项HOM-007。未授权自动启动B线或生产操作。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第二十一批｜HOM-007推荐内容发现
+
+- **起始HEAD：** `0e4b47e0a96f5bb040c97bc6c477f72f7c4f5723`。执行依据PLAN V3.83 §4.2第一阶段步骤1.4；起始累计22/308，策略表原始行序下一项HOM-007。
+- **固定入口与策略核验：** AGENTS.md Blob `21a1ca1e09068e783ad797e98729c8d2aabfbc8c`；PLAN V3.83 Blob `0a2c7f26a0101df68ad3183bebf01a0112ff0ba4`；AUTHORITY_INDEX Blob `593c761624afe0d4476f10e16d395596ec6a7b6b`；CURRENT Blob `263da2124e83689c82a3570d44765b36bdc1d339`；TASK_EXECUTION_PROTOCOL Blob `10f5f437b7852855e6b3f03b5e08ec10c8ace419`。策略总表HOM-007原行起始Blob `acf99b9d1ee051fc35adbd89d8f379153998e20d`；第四步II-2审查矩阵第7行Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`；第二步工程审计矩阵V5.04第67行Blob `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`。
+- **设计/专业来源：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（§3.1/H-01/H-02、§11.3.3/§11.3.4/§11.3.5、W-01、D-02）；MHKA-02 §15.1/§15.5 Blob `1500c00e0084294b1c88f6ad867b9f56ce14cf7c`；体验合同§3/§7.2 Blob `0db641a25048096aa31cf8e557489b5d3d06a536`；API_TOOL_CONTRACT §10.3 Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`；KALC PublishedPointer/WorkRevision Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`；SECURITY §12.2 PersonalDataGrant Blob `98839d2246689c31f6afcf36870119ff75db1802`。
+- **当前main代码/测试核验：** HomeDiscoveryStage.tsx Blob `76833f4e1f0047ea182af0cc3b24fb3372cfef12`；home-card.ts Blob `a109f46d03ef3446d0aa73a0ea2f948d72177ab9`；home-perspectives.ts Blob `bff8fa825fbbeeabce3ab91c5aa548aa694cdee4`；home-feed.ts Blob `8530ecca4e37a4ca5c92b4a720326f0cd592b9cb`；HOME Demo E2E定义Blob `273a14eef0c594fae3be03cff116221b7492b12b`。确认附近线索由Demo connections映射；Live feed只按topicKey读取G5摘要，无上下文推荐候选/排序；E2E只定义Demo发现和交接，不覆盖Live推荐，也未提供本轮执行日志。
+- **核验结论：** `ADMIT_A_DESIGN_ONLY_LIMITED`。六主题策展发现与Demo附近线索已有局部设计/实现；真实缺项为编辑策展、当前上下文候选、用户已确认兴趣推荐三类语义边界，触发条件、推荐理由/证据、资格先于排序、排序/抑制、用户控制及隐私授权合同。API_TOOL §10.3是EXP对象/事件接口，不是HOME推荐服务；B3-CL-RUNTIME-001是Host/Runtime与跨面旅程条款，不足以替代HOME推荐专属合同。D-02自动语义相关作品推荐继续DEFER；85触发状态NOT_VERIFIED、G229 G_HOLD_RETAINED保持。仅准入A线设计补充，不准入B线推荐算法或生产操作。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二十一批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `5be9d24eccaf83aa9a8634b59ee71ebe1381c3de`，回读Blob `79e31775b06d733557fedb485661d3ebebd9618c`。
+- **策略表：** 仅更新HOM-007原有四个步骤1.4字段，提交 `d21695ef4a8ef1a3f72f19c04021f68db04605ff`，回读Blob `bcb496fbf43081229c1b6408e5b8930ffdc88868`；核对39列、能力ID、准入结论、范围、限制和报告定位。
+- **PLAN：** 升级V3.84，步骤1.4累计23/308，下一项按原始行序为HOM-008；提交 `7076a113f73bbd1965edd9a2e8a819b1d220a192`，回读Blob `b9f87dd202622997a18974a63e20961bf5be902d`。
+- **AUTHORITY_INDEX：** 同步PLAN V3.84、第二十一批结论/报告及HOM-008下一项；提交 `8b1c702f3fb69d71ce919f323aecea71b0f479f1`，回读Blob `e53baf8d2a9e20c9c9dcf69af7147978771b2c85`。
+- **CURRENT：** 状态核验基准HEAD为本次CURRENT同步前 `8b1c702f3fb69d71ce919f323aecea71b0f479f1`；同步PLAN V3.84、23/308、HOM-007结论及HOM-008下一项；提交 `1e9c48599224f1d30daf65973799b77a111d7985`，回读Blob `0e7c9b4da519e2d675b26b6fce4f62c708ccda04`。
+- **验证与限制：** 报告、策略表、PLAN、AUTHORITY_INDEX、CURRENT逐项回读；本批不运行代码测试或浏览器E2E，不据测试定义推定通过。未取得能力ID级历史Production证据，85触发状态保持NOT_VERIFIED；G229保持G_HOLD_RETAINED；未制造生产请求、事件或数据。未修改B3正文、MHKA/PDW签收文件、应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、Provider、生产数据或部署；未解除D-02 DEFER、E00或专业Gate限制。
+- **本批结束状态：** 步骤1.4累计23/308；HOM-007仅A线设计补充准入，设计成果尚未完成；下一项HOM-008。未授权自动启动推荐算法、B线施工或生产操作。
