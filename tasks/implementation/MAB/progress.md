@@ -3461,7 +3461,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **生产机器签发开关：** 已新增 Vercel production 环境变量 `MOHEN_GATE_MACHINE_SIGNING_ENABLED=true`（Owner 2026-12-08 授权）。
 - **仍未接通的生产配置（需 Owner 提供/确认）：** 生产环境缺 `MOHEN_PRIVATE_STORAGE_SERVICE_KEY` 与 `MOHEN_SUPABASE_URL`（两者只在 preview 存在），因此 Studio 原件上传在生产返回 `private_original_storage_unavailable`；这两项是 Supabase 侧服务密钥，只能由 Owner 在 Vercel/Supabase 提供。
 - **证据层：** `PRODUCTION_DEPLOY_VERIFIED` + `PROD_HTTP_VERIFIED`。Owner 体验签收 NOT_RUN。
-- **文档同步：** 本记录已追加；`CURRENT.md` 的唯一断点块本轮未同步，标记 `SYNC_COMPLETE: CURRENT.md`。
+- **文档同步：** 本记录已追加；`CURRENT.md` 的唯一断点块本轮未同步，标记 `SYNC_PENDING: CURRENT.md`。
 
 ## 2026-12-09｜`MAB-STC06-PROD-STORAGE-SCOPE-01`｜更正上一轮结论：存储密钥并非缺失，而是作用域只在 preview
 
@@ -6656,4 +6656,4 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **EXP-022：** `HOLD_LIVE_BRANCH_CREATE_SWITCH_AND_PERSISTENCE_H12; KEEP_DEMO_BRANCH_MODEL_ONLY`。仅继承Demo分支创建/分叉/切换/回退模型；不释放Live分支API、分支/Transition持久化、head恢复或自动分支，D-03继续DEFER。
 - **共享依据：** B3 V1.42 X-02/§11.4.3—§11.4.5；EXP规范§9.4—§9.6；Experience Contract §4.2—§4.5；ExploreWorkbench、exploration-model、Session Routes与迁移；共享Blob SHA见第四十三批报告。
 - **共同限制：** H-12未关闭；X-01/H-13逐边证据、Revision、权利/资格依赖未闭合；G229 G_HOLD_RETAINED；A-G关系未建立可验证闭环；Live E2E NOT_VERIFIED。未运行测试或生产操作，未查询生产数据库/Runtime，未修改应用/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十三批2项施工准入核验报告_20261217_V0.1.md`；策略总表EXP-021/022四个步骤1.4字段分别登记。步骤1.4累计46/308，下一项EXP-023。**Git原子提交回执：** `31fd7eeb89e6e3bb8e9a6499ccabc90cc29aa33b`；当前状态`SYNC_PENDING`，待提交后回填SHA并完成最终回读。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十三批2项施工准入核验报告_20261217_V0.1.md`；策略总表EXP-021/022四个步骤1.4字段分别登记。步骤1.4累计46/308，下一项EXP-023。**Git原子提交回执：** `31fd7eeb89e6e3bb8e9a6499ccabc90cc29aa33b`；当前状态`SYNC_COMPLETE`；批次原子提交SHA已回填，全部变更文件已回读验证。
