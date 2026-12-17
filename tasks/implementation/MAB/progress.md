@@ -6422,3 +6422,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - AUTHORITY_INDEX导言中的唯一施工计划指针由V3.66校准为V3.80（导航文件，不改变PLAN权威层级）；提交`f5b073bc9256936fdaa9118c6f8bca90a1335ed4`，Blob `1cec413819b1fa54cae8e299103f72d82ba372ef`，回读确认V3.80。
 - CURRENT的状态核验基准HEAD由历史值`1eb0a1012cb55140cddfb9104323ae7582eae9f8`更新为本次同步前main HEAD `4c7995fd8c146832ee8dde1b1cfb5f54901ad4b8`；提交`54b24265c689a4f49dac249e726358249bfa15b2`，Blob `69349add85220d55862d422e9830436249155c7b`。回读确认CURRENT唯一施工计划指向PLAN V3.80，步骤1.4累计20/308，下一项HOM-005。
 - 本次仅校准状态镜像指针和基准HEAD；不改变任何能力准入结论、HOLD、施工范围或专项权限。
+
+
+## 2026-12-17｜GL-011纠错状态统一至PLAN V3.81｜HOM-004收口后对账
+
+- **纠错依据：** GL-011第十三批独立复核报告与策略总表已将最终结论收敛为`PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_PRODUCTION_REGISTRATION_MODE_UNVERIFIED`。B3 A-04 Project Membership Invite域与`MOHEN_INVITE_CODE`全局注册门禁分开；forgot/reset-password页面、API及Migration已存在；无明确合同要求前不新增全局邀请码使用账或注册审计模型。
+- **PLAN：** 升级V3.81并将当前步骤1.4摘要GL-011状态改为最终结论；提交`27432d3c31aeec15ef49c70d75138da67631ff06`，Blob `0b672e0f82265dce14d53c941fadf4801cd673f2`。
+- **AUTHORITY_INDEX：** 唯一施工计划指针更新至V3.81；提交`740fe68eb465fa73771ca13fdc45e40614cdaf79`，Blob `fdaa408ffaf3e71b8c08544d7f454fb742c93ab4`。
+- **CURRENT：** 唯一施工计划指针更新至V3.81；状态核验基准HEAD更新为本次CURRENT同步前main HEAD `740fe68eb465fa73771ca13fdc45e40614cdaf79`；GL-011状态摘要同步为最终结论；提交`d16a7c22ca58595bed5dff3250f4f18eba25e742`，最终回读Blob `271f04489665fe88b20845e0a2f4a0115891b707`。
+- **不变事项：** GL-011仅准入现有注册表单可选邀请码输入；生产注册模式与E2E/Live继续HOLD。步骤1.4累计20/308，下一项HOM-005；本次不改变其他能力结论、施工范围或专项权限。
