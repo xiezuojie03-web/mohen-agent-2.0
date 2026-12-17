@@ -6622,3 +6622,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 本批未运行测试/E2E、未访问生产数据库/Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer、Owner或STC-05签收。
 - 本批结束：步骤1.4累计34/308。策略总表HOM-016已在第二十六批完成，按原始行序跳过；下一项第一个未完成能力为EXP-001｜多入口自主探索。
 
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第四十批EXP-018
+
+- **能力项：** EXP-018｜视觉舞台优先。
+- **执行基线：** PLAN V4.02 §4.2第一阶段步骤1.4；main核验基线HEAD `8d0b7cb975d515ddeceb722cb30abbe323f0f7f4`。
+- **准入结论：** `KEEP_IMPLEMENTED_NO_NEW_TASK; KEEP_LIVE_E2E_NOT_VERIFIED; KEEP_G229_G_HOLD`。当前main已实现主舞台优先、辅助面板默认关闭及重新唤醒；不新增设计/工程任务。
+- **主要限制：** Live多视口浏览器E2E尚未运行，保持NOT_VERIFIED；不据此推断未实现或生产失败；G229保持G_HOLD_RETAINED。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十批1项施工准入核验报告_20261217_V0.1.md`。
+- **策略总表：** 仅更新EXP-018四个步骤1.4登记字段，已回读。
+- **状态同步：** PLAN V4.03、CURRENT及AUTHORITY_INDEX均已更新；步骤1.4累计42/308，下一项按策略总表原始行序为EXP-019｜用户布局偏好保持。
+- **main写入提交：** `9369c7d7218f63cc0569fb2fedd623baf864d791`（报告、策略总表、PLAN、CURRENT、AUTHORITY_INDEX）。
+- **回读：** 报告结论、CSV四字段、PLAN当前状态/下一项、CURRENT版本指针及AUTHORITY_INDEX下一批指针均已回读；本记录随后追加。
+- **验证边界：** 本批未运行浏览器E2E，未访问生产PG/Runtime，未修改应用代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/部署。
