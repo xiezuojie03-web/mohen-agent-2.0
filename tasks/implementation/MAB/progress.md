@@ -6129,3 +6129,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **同步纠偏补记：** 回读发现CURRENT顶部唯一计划指针仍保留V3.61，AUTHORITY_INDEX下一任务指针仍指向GL-006；已分别定点修正并回读。CURRENT指针纠正提交 `1b49ba0d980f4f3fa890d098ae80912ec2501ca5`，最终Blob `231cfa96f6a0cbeeb686dd7648e56c5f448f88c3`；AUTHORITY_INDEX路线纠正提交 `258f9bc1ac53f0a06ec8218c3558c5e25cd5df52`，最终Blob `1ec32e99b4d2cf586c924056539ff26e41df85f9`。现三份状态文件均指向PLAN V3.63及GL-007下一项。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第三批GL-007单项施工准入核验
+
+- **任务依据：** PLAN V3.64 §4.2第一阶段步骤1.4；本批仅核验策略总表原行序GL-007，不跳号，不重做步骤1.1—1.3。
+- **起始main HEAD：** `8a0682226d739a9a936d13559acdbdc79f6cddc5`。
+- **专业合同：** 产品体验合同§10.2—§10.3 Blob `0db641a25048096aa31cf8e557489b5d3d06a536`；API_TOOL_CONTRACT §11.2—§11.3 Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`；SECURITY_ACCESS_CONTRACT §13.2—§13.3 Blob `98839d2246689c31f6afcf36870119ff75db1802`；PERSISTENCE_BINDING_CONTRACT §7 Blob `ba9b1ef96a94f10086bb63821dce52d900ac598b`；B3 V1.42 G-07/§10.9.2 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`。
+- **真实H1/H2证据：** H1报告Blob `6c00b298fc45f39c272690346d527076e32a3041`；H2报告Blob `75a72a474ab77b5cf700e92623c9d73dc3bb240d`；H2 H-17以两个真实注册应用账户、真实Session、真实Receipt表INSERT、真实通知API及Chromium验证本人隔离、跨用户PATCH双向404、事件幂等、单条/全部已读、未读数、A→B→A切换、禁用账户401。运行47089622097主CI、47089622216隔离PG17、47089622117 HTTP/Chromium均success；H2报告记29项中28 PASS、1 SKIPPED。
+- **生产证据边界：** H2生产只读探针证明mohen_app_runtime无Session时Principal NULL、通知可见0、无INSERT且rolbypassrls=false；生产notifications当时0行，H2未向生产通知表写数据，生产Receipt通知事件和Vercel生产浏览器测试NOT_RUN。H-17 PASS/CLOSED只适用于已验证隔离环境与既有Receipt链。
+- **当前main差异：** 通知API Route、Repository、H1 Migration、app-transaction、session.ts、auth.ts及H2 E2E测试文件与H2基线Blob相同。GlobalNav文件已变更，但openNotify/markNotificationRead/markAllNotificationsRead函数体相同；新增Demo模式身份清理及焦点/ARIA逻辑，H2新浏览器上下文无DemoSession，按host-context逻辑走LIVE。node-pg-client从H2 Blob `1a48966e4221d5f1430943b146f8125894e75dd5`变更为当前Blob `824a9f79e5cacf6825b015fd108c5337406281cd`，远端默认连接池上限/空闲/连接超时及只读重试策略变化；当前main尚无该新连接池配置下的H2重跑证据。
+- **逐项结论：** GL-007=`ADMIT_B_FE_ONLY`，仅准入GlobalNav现有通知面板cursor分页续读及对应隔离测试，并要求当前main重新执行H2 H-17身份隔离回归。BE身份/读取、DATA/RLS/Receipt幂等已在H2既有Receipt范围内验证，不新增其实现任务；不扩展其他领域事件生产者。GL-008已读管理、GL-009错误恢复分别独立处理。
+- **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `fb81fb8e697c159e33430f5a775f5e1897f742cd`。
+- **策略表写入：** 唯一策略总表GL-007行新增步骤1.4四个登记字段；提交 `1d9784077a5c5c0690349bda8e5e9bc3c76e7690`，新Blob `ee7edc65c67f317e067ce51d8e73ecd17de1becb`。
+- **状态同步：** PLAN V3.64提交 `cf1360ea896fcd54146fc7041e38c318005aeab9`；CURRENT提交 `dd4640552a8755e3863ea72b5299c3458d671f35`；AUTHORITY_INDEX提交 `495f3d18aed093cf992529126f468b4e89521c4f`。下一项改为GL-008。
+- **未执行/限制：** 未修改B3正文、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未执行当前main H2回归；未签发G0—G5 Gate；未解除G229/G-HOLD、E00、E2E NOT_VERIFIED或正式Reviewer待签；未启动A/B/C实际施工。
