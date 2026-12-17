@@ -5976,3 +5976,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `38e47f24ca466b25f3e52fb4a6b1133d5053fa14`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行外部模型调用、来源下载、原件写入、功能测试或生产验证。
 - **下一动作：** 按策略总表待定位记录原行序继续第八批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第八批10项
+
+- **起始main HEAD：** `59c5d6e659803b66d5eb0de8cf0779d8dd6eb1d1`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表待定位记录原行序完成第八批10项。
+- **范围：** STD-R10、STD-R11、STD-R12、ADM-007、ADM-019、ADM-024、ADM-027、ADM-028、ADM-026、ADM-029；累计80/121，剩余41项。
+- **读取来源：** Studio研究读取/自动笔记、证据桥/Claim revision关联、13类资产Repository及API、Admin作品版本/用户/质量Finding/平台Runtime/治理动作/四队列投影组件与服务；精确路径/行段/Blob SHA见第八批报告。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段及来源谱系增加本报告指针。
+- **关键保留边界：** 自动reading_note不是人工观察笔记；证据关系有底层数据但无Studio冲突对照工作流；13类资产API存在但Studio抽屉未接入；Admin双版本差异服务、用户详情投影、Finding读模型、异常恢复服务、统一治理二次确认均未接；运行健康真实探针目前只有数据库；四队列为实时投影，Agent task-bound Runtime ledger仍NOT_CONNECTED。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第八批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `6a95096db4b68af8a242a82a6db4c5509850378a`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能测试、生产验证、治理动作或迁移应用。
+- **下一动作：** 按策略总表待定位记录原行序继续第九批，最多10项；B3 V1.42保持冻结。
