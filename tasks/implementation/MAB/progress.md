@@ -5924,3 +5924,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `ce480b217200e2d8719c8016d4f68d0c46801688`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证；未解除HOLD、DEFER、NOT_VERIFIED或专业Gate。
 - **下一动作：** 按策略总表原行序继续第四批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第四批10项
+
+- **起始main HEAD：** `7fb418593e8ef8f0172bc84c1e673814337f72ea`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表中仍待定位记录的原行序完成第四批10项。
+- **范围：** GL-017、GL-011、HOM-011、HOM-016、HOM-010、HOM-013、EXP-001、EXP-002、EXP-004、EXP-020；累计40/121，剩余81项。
+- **读取来源：** 当前main的MohenHost/HostContext、登录注册页面/API、HOME发现舞台与feed action、EXP入口/Workbench、EXP搜索与session query API、公开作品目录、Studio入口、实体/事件/关系详情路由；路径、行段、Blob SHA见第四批报告。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段及来源谱系增加本报告指针。
+- **关键保留边界：** Live MohenHost不产生真实任务/事件/回执，Demo反馈不可计生产；注册UI不提交invite_code，生产注册模式未读取；HOME→EXP对象仍标记DEMO；HOME可判断G5摘要空态但Live卡片集合为空；公开作品目录未接入HOME Live卡片；Studio入口按登录Session放行；EXP自然语言session query/Research接口未接入Live，Live只读检索且路径不持久化，实体/事件/关系详情端点423。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第四批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `aeeae208f162c501ac306459b2f59313f260bd2c`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证；未解除任何HOLD/NOT_VERIFIED/专业Gate。
+- **下一动作：** 按策略总表待定位记录原行序继续第五批，最多10项；B3 V1.42保持冻结。
