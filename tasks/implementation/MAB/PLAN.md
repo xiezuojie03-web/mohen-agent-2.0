@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V3.74｜更新：2026-12-17（UTC+8）
+版本：V3.75｜更新：2026-12-17（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,8 +312,8 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计14/308项已完成准入核验（含HOLD/KEEP_UNVERIFIED及A/B线有限准入）。前序GL-001、GL-003、GL-004、GL-006、GL-007、GL-008、GL-009均已独立核验、写入、回读；GL-006/GL-007仅准入限定FE范围，GL-008/GL-009为`INHERIT_NO_NEW_TASK`。第六批GL-013结论`HOLD_OWNER_DECISION_REQUIRED`；第七批GL-016结论`KEEP_UNVERIFIED_NO_NEW_TASK`；第八批GL-017结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`；第九批GL-018结论`ADMIT_A_DESIGN_ONLY_LIMITED`（仅字体放大设计补充）；第十批GL-002结论`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`（仅/admin服务端页面授权补齐）；第十一批GL-005结论`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`（仅登记真实Production补证路径，不执行生产行为）；第十二批GL-010结论`PARTIAL_ADMIT_B_ACCOUNT_STATUS_ONLY; HOLD_PRODUCTLEVEL_AND_LEVEL_APPLICATION_STATUS_PENDING_GL013_PD01`（仅补现有账户状态摘要，ProductLevel及等级申请状态继续HOLD）。十二批报告及策略总表四个登记字段均已独立写入main并回读。GL-007/008/009/GL-017相关H2旧运行证据不等于当前main回归；node-pg-client连接池变化后当前main H2/H-17/503故障恢复测试仍未重跑，E2E保持NOT_VERIFIED。生产notifications为0、生产Receipt事件未运行；G229 G_HOLD_RETAINED、E00待核实、85 NOT_VERIFIED及正式Reviewer待签保留。下一项按策略表原行序为GL-011。
-- **当前下一任务：** 按策略总表原行序进入GL-011｜（按策略总表原始能力名称执行）；GL-010已于第十二批完成有限准入核验，结论`PARTIAL_ADMIT_B_ACCOUNT_STATUS_ONLY; HOLD_PRODUCTLEVEL_AND_LEVEL_APPLICATION_STATUS_PENDING_GL013_PD01`；GL-002、GL-005分别保持第十批和第十一批既有结论。步骤1.4累计14/308；不得重复核验GL-010或跳过GL-011。ADM-004、ADM-006新增转入第5类的直接代码路径定位仍须在核验该两项前补齐。
+- **步骤1.4｜逐项施工准入：** 进行中，累计15/308项已完成准入核验（含HOLD/KEEP_UNVERIFIED及A/B线有限准入）。前序GL-001、GL-003、GL-004、GL-006、GL-007、GL-008、GL-009均已独立核验、写入、回读；GL-006/GL-007仅准入限定FE范围，GL-008/GL-009为`INHERIT_NO_NEW_TASK`。第六批GL-013结论`HOLD_OWNER_DECISION_REQUIRED`；第七批GL-016结论`KEEP_UNVERIFIED_NO_NEW_TASK`；第八批GL-017结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`；第九批GL-018结论`ADMIT_A_DESIGN_ONLY_LIMITED`（仅字体放大设计补充）；第十批GL-002结论`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`（仅/admin服务端页面授权补齐）；第十一批GL-005结论`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`（仅登记真实Production补证路径，不执行生产行为）；第十二批GL-010结论`PARTIAL_ADMIT_B_ACCOUNT_STATUS_ONLY; HOLD_PRODUCTLEVEL_AND_LEVEL_APPLICATION_STATUS_PENDING_GL013_PD01`（仅补现有账户状态摘要，ProductLevel及等级申请状态继续HOLD）；第十三批GL-011结论`PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_LIVE_REGISTRATION_MODE_AND_INVITE_AUDIT_LIFECYCLE`（仅准入现有注册表单可选邀请码输入，登录及既有认证链继承；部署注册模式、完整Invite生命周期和审计保持HOLD）。十三批报告及策略总表四个登记字段均已独立写入main并回读。GL-007/008/009/GL-017相关H2旧运行证据不等于当前main回归；node-pg-client连接池变化后当前main H2/H-17/503故障恢复测试仍未重跑，E2E保持NOT_VERIFIED。生产notifications为0、生产Receipt事件未运行；G229 G_HOLD_RETAINED、E00待核实、85 NOT_VERIFIED及正式Reviewer待签保留。下一项按策略表原行序为GL-012。
+- **当前下一任务：** 按策略总表原行序进入GL-012｜账户退出；GL-010第十二批及GL-011第十三批均已完成独立准入核验、报告/策略表写入和回读，不得重复执行。步骤1.4累计15/308；GL-011仅准入现有注册表单可选邀请码输入，实际部署注册模式、Invite生命周期与审计保持HOLD。ADM-004、ADM-006新增转入第5类的直接代码路径定位仍须在核验该两项前补齐。
 
 **施工权限**
 第五步总体授权不自动授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他受控操作权限；相关操作仍须取得对应专项授权。G0—G5专业Gate及独立Reviewer职责保持独立，不得相互替代。
@@ -417,3 +417,6 @@ V3.72：步骤1.4第十一批GL-005核验完成，结论`HOLD_PRODUCTION_EVIDENC
 V3.73：修正当前下一任务指针为GL-010，与步骤1.4进度段、AUTHORITY_INDEX、CURRENT及策略总表原始行序一致；GL-002报告补充Plan版本、Session撤销开关条件及API/Persistence合同章节定位纠正，策略表对应限制字段同步补证。GL-005保持生产证据HOLD，不执行生产行为；步骤1.4累计13/308，其他HOLD/NOT_VERIFIED/G-HOLD及专项权限边界不变。
 
 V3.74：第十二批GL-010完成独立准入核验，结论`PARTIAL_ADMIT_B_ACCOUNT_STATUS_ONLY; HOLD_PRODUCTLEVEL_AND_LEVEL_APPLICATION_STATUS_PENDING_GL013_PD01`；仅准入复用现有身份API与`public.users.status`补齐账户状态摘要，ProductLevel及等级申请状态继续受GL-013 PD-01阻断。同步更新步骤1.4累计14/308及当前下一任务指针GL-011；不新增账户页、身份API或Schema，不改变任何HOLD/NOT_VERIFIED/G-HOLD和专项权限边界。
+
+
+V3.75：步骤1.4第十三批GL-011完成独立准入核验，结论`PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_LIVE_REGISTRATION_MODE_AND_INVITE_AUDIT_LIFECYCLE`；仅准入现有注册表单可选邀请码输入并复用既有注册API，登录/Session/public.users继承，不新增API或Schema；实际部署注册模式、完整Invite生命周期、注册审计及真实E2E/Live验证继续HOLD。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十三批1项施工准入核验报告_20261217_V0.1.md`；策略总表GL-011四个步骤1.4字段已独立写入并回读。同步步骤1.4累计15/308及当前下一任务GL-012；GL-010不重做，GL-013 ProductLevel决策不构成GL-011基础注册/登录的直接前置依赖；既有HOLD/NOT_VERIFIED/G-HOLD和专项权限边界保持。
