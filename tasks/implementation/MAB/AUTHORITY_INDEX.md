@@ -89,7 +89,8 @@
 - **第七批已完成：** GL-016｜全局回退与返回锚点，结论`KEEP_UNVERIFIED_NO_NEW_TASK`。B3 V1.42 §2.4、§3.7、§11.9、§13.1存在通用ReturnAnchor/跨面旅程条款，但未建立GL-016能力ID级稳定条款/Mapping；Host交接仅DEMO，Live六工作面往返未验证，继续保持第7类，不自动加入第五步具体施工。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第七批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
 - **第八批已完成：** GL-017｜统一消息与操作反馈，结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`。B3设计完整、FE/BE/DATA路径已定位；G-05 H-07/H-11及P1-02/E-04 Host Live Runtime授权未满足，A-G依赖未核实。G-07 NotificationCenter/API-022/H-17既有能力必须继承、不重复建设；B3记录H-17历史H2 PASS/CLOSED，但node-pg-client连接池变化后当前main尚未重跑H2/H-17及503故障恢复测试，当前main回归仍NOT_VERIFIED。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
 - **第九批已完成：** GL-018｜无障碍与交互可达，结论`ADMIT_A_DESIGN_ONLY_LIMITED`；只准入字体放大设计补充，继承键盘/焦点/ARIA/读屏/触屏/减少动效/窄屏既有规则，不释放FE/BE/DATA代码施工。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
-- **下一批：** 按策略表原始行序进入GL-002｜六工作面全局导航；不补造或重排能力ID。
+- **第十批已完成：** GL-002｜六工作面全局导航，结论`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`。仅准入/admin Server Component在读取Admin summary前进行服务端Session/Role授权；保留桌面四项/移动五项导航、Personal Space账户入口和既有角色；不新增导航偏好/审计Schema。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
+- **下一批：** 按策略表原始行序进入GL-005｜全局搜索入口；不补造或重排能力ID。
 - **限制：** 准入结论不等于施工完成或能力验收；不解除G229/G-HOLD、NOT_VERIFIED、NOT_RUN、H-16或G0—G5专业Gate；不授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他专项权限。
 
 
