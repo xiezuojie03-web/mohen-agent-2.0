@@ -6622,3 +6622,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 本批未运行测试/E2E、未访问生产数据库/Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer、Owner或STC-05签收。
 - 本批结束：步骤1.4累计34/308。策略总表HOM-016已在第二十六批完成，按原始行序跳过；下一项第一个未完成能力为EXP-001｜多入口自主探索。
 
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第四十一批EXP-019
+
+- **能力项：** EXP-019｜用户布局偏好保持。
+- **执行基线：** PLAN V4.03 §4.2第一阶段步骤1.4；main核验基线HEAD `63e0d392558990221a79f4a6f4f18ea4dc18fde3`。
+- **准入结论：** `PARTIAL_ADMIT_B_EXISTING_ROOT_HOST_PREFERENCE_RETENTION_ONLY; HOLD_CROSS_REFRESH_USER_UI_PREFERENCE_PERSISTENCE`。根级Host在同一SPA生命周期内临时保持dock/width/visibility；不准入跨刷新、跨设备及历史快照偏好恢复。
+- **主要限制：** Host偏好仅React本地状态；ExplorePresentation内部抽屉状态为页面本地；没有正式用户uiPreferences API/Schema/持久化真源；Personal Preference不等同uiPreferences；G229保持G_HOLD_RETAINED。
+- **B3定位纠正：** 策略总表EXP-019当前B3稳定条款ID定点纠正为`B3-CL-HOST-001`，位置补充§1.1/§2.2/§3.7/§6.1及EXP §3.2/附录C.1；不修改B3正文。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十一批1项施工准入核验报告_20261217_V0.1.md`。
+- **策略总表：** 更新EXP-019四个步骤1.4登记字段及当前B3稳定定位，已回读。
+- **状态同步：** PLAN V4.04、CURRENT及AUTHORITY_INDEX均已更新；步骤1.4累计43/308，下一项按策略总表原始行序为EXP-020｜探索轨迹。
+- **main写入提交：** `e6de56d7538fabae4c4603e4f9b956af3cec674a`（报告、策略总表、PLAN、CURRENT、AUTHORITY_INDEX）。
+- **回读：** 报告、策略表B3定位与四字段、PLAN当前状态/下一项、CURRENT版本指针及AUTHORITY_INDEX下一批指针均已回读；本记录随后追加。
+- **验证边界：** 本批未运行测试/E2E，未访问生产PG/Runtime，未修改应用代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/部署。
