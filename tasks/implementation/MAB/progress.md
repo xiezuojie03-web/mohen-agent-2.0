@@ -5796,3 +5796,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **同步提交：** 阶段B总报告 f38bfe4e0d39890521fffdb8afd2b2d326939f13（新Blob 7cb0f60410c19eb94abed42a2b5ba7ed2feb9d27）；AUTHORITY_INDEX de82fd195d7ffe31185a0efd5239819101e57bda（新Blob 68c16152a5ddd9d649a6857a4ba92b87ba8eaf9e）；CURRENT cfa394a674802ea5510152aad3d4482870c4da57（新Blob 4df77c5372f9f830cf1c51a450ebc0d7364c142a）。
 - **未修改/未授权：** B3正文V1.39、PLAN、MHKA、专业合同、Registry、Method Binding、应用代码、API、Schema/Migration、RLS/GRANT、Storage、生产数据、Runtime、CI、部署均未修改；未重审308项能力、第四步、PDW阶段A；未解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD；不改变阶段B原Owner签署、PDW阶段C或MAB第五步授权。
 - **下一步：** PLAN V3.56 §3.3第三步“确定权威归属”；本次未启动，须待Owner另行授权。第二步到此停止。
+
+
+- **第二步报告交叉引用校正（2026-12-17）：** 回读发现§B3.10.3的内部章节引用将“§4.2—§4.3历史说明”误写为“§3.8 §4.2—§4.3”；已仅修正该文字指针，不改变任何专业对照结论、任务状态或授权。阶段B报告修正提交 000ca167e819c41e32c9a8394a91ffcd894b8425；新Blob SHA 73dd792c7e70aad64f5e90bb5b354d7575ba9a81。
