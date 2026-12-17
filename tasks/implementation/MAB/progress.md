@@ -6085,3 +6085,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略表提交：** `075579f6748090547c9f8e5d12611c684237f915`；新Blob `4b1e0b27603d78384cc581d4d08221ffa44500f4`；独立回读确认308行、三项更新及来源指针正确。
 - **未执行/限制：** 未修改B3正文、专业合同、承接矩阵、应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未解除HOLD/NOT_VERIFIED/G-HOLD；未签发Gate；未启动A/B/C实际施工。
 - **当前进度：** 第三批第一组3/5完成；第二组ADM-006、ADM-008待独立核查。步骤1.1累计15/17；本次不改步骤1.2的121/121结果。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.1第三批来源核查｜第二组2/2及第三批5/5收口
+
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.1；第二组ADM-006、ADM-008独立核查。
+- **第二组开始main HEAD：** `b98d33dc20cb7ba507d72b3889113f272d4b508c`（第一组报告、策略和progress均已回读）。
+- **定向读取：** B3 V1.42 §3.4、§3.7、§11.6.4—§11.6.14；Admin技术规范V1.1 §3—§5、§9.3—§9.5；Admin屏幕级施工图补充§3.3—§5、§9；API_TOOL_CONTRACT §10.5；SECURITY_ACCESS_CONTRACT §12.3；KALC §4—§7、§11—§12、§20；G0—G5机器Gate合同正文V3.1 §3.3—§7；策略总表与承接矩阵中ADM-006/008原始行及第三步状态。
+- **逐项结论：** ADM-006：Reviewer退回/拒绝、精确Revision、理由/证据、CAS新修订和重新提交的设计已由B3 P2及专业合同覆盖；当前FE/Route只接approve/reject、CHANGES_REQUESTED未完整接线，属于工程差异，步骤1.3复核第4类是否转第5类；86 PASS仅限原范围，79生产HOLD保留。ADM-008：发布/撤回、Owner/Reviewer/Gate/Operator责任、精确WorkRevision、SubmissionSnapshot、PublishedPointer、G5/rights及撤权消费边界已有完整设计；第三步86 HOLD（授权/Owner边界）及79关系生产HOLD持续，步骤1.3复核第4类是否转第5类或第6类，不把授权HOLD伪装成工程缺陷。
+- **第三批整体：** STD-009、ADM-004、ADM-005、ADM-006、ADM-008共5/5完成来源核查。步骤1.1累计17/17；步骤1.2仍为121/121，不重做。步骤1.3/1.4尚未执行。
+- **报告最终版：** `tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`，提交 `0ce1a2bf7b68828b7cd7d6e732df97509f644d18`；Blob `00ff9fc2302316980df2de61ab8f9531ad9ad162`，独立回读确认两组逐项结果及5/5收口。第一组中间报告V0.1保留为3/5快照，Blob `3904e53c80116dbbfb9541ddd329d07334d3a7da`。
+- **策略表最终写入：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`更新5项行，308行总量不变；提交 `9ea6ecbeefa59c560d66961795767fb77bcfddca`；Blob `2b0a0b503980388a27b9cab6ecdf206cbd9b6f39`。独立回读确认5项成熟度、B3定位、来源谱系和设计缺口字段。
+- **保护边界：** 未修改B3正文、MHKA/专业合同、承接矩阵、应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未解除任何HOLD/NOT_VERIFIED/G-HOLD；未签发Gate；未启动A/B/C实际施工。
+- **下一步：** 按PLAN V3.60 §4.2进入第一阶段步骤1.3｜308项策略总表复核；步骤1.1的5项来源核查结论作为输入，不代替步骤1.3，也不自动触发步骤1.4或实际施工。
