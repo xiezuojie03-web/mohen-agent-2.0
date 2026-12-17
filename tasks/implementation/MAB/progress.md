@@ -6622,17 +6622,3 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 本批未运行测试/E2E、未访问生产数据库/Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer、Owner或STC-05签收。
 - 本批结束：步骤1.4累计34/308。策略总表HOM-016已在第二十六批完成，按原始行序跳过；下一项第一个未完成能力为EXP-001｜多入口自主探索。
 
-
-
-## 2026-12-17｜MAB第五步第一阶段步骤1.4第三十四批EXP-002
-
-- **能力项：** EXP-002｜自然语言追问。
-- **执行基线：** PLAN V3.96 §4.2第一阶段步骤1.4；main核验基线HEAD `b46ddd1d77ac3e09049f394c1c2ca406dc87f233`。
-- **准入结论：** `HOLD_LIVE_CONTEXTUAL_FOLLOWUP_PENDING_SESSION_AND_PURPOSE_BINDING`。仅继承现有无状态Live检索输入/结果；不释放Session Query/Research Agent接线、连续上下文/追问历史、事件写入或新Runtime。
-- **主要限制：** Live UI实际调用`/api/explore/search`独立检索；Session Query Route虽存在，但没有显式向`runResearch`传递session_id、EXP consumer及purpose；H-12会话连续状态/持久化/恢复与H-13推理证据闭环继续HOLD；G229保持G_HOLD_RETAINED。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十四批1项施工准入核验报告_20261217_V0.1.md`。
-- **策略总表：** 仅更新EXP-002四个步骤1.4登记字段，已回读。
-- **状态同步：** PLAN V3.97、CURRENT及AUTHORITY_INDEX均已更新；步骤1.4累计36/308，下一项按策略总表原始行序为EXP-003｜情境识别。
-- **main写入提交：** `550f7c7e854e8c5d6c1aff83b7dac534eb9336e4`（报告、策略总表、PLAN、CURRENT、AUTHORITY_INDEX）。
-- **回读：** 报告结论、CSV四字段、PLAN当前状态/下一项、CURRENT版本指针及AUTHORITY_INDEX下一批指针均已回读；本记录随后追加。
-- **验证边界：** 本批未运行测试/E2E，未访问生产数据库/Runtime，未修改应用代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/部署。
