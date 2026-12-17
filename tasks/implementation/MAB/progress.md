@@ -5780,3 +5780,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **回读校准（2026-12-17）：** 正式成果回读时将阶段B报告顶部R4身份措辞明确为“唯一全平台视觉/结构参照，非现行规范权威”，避免与MHKA-02 §14混淆；同步更新CURRENT日期。报告补正提交 1c2e0b2d3f086cebffd4d35440265be9259d487f；CURRENT补正提交 48f3cb94151ea9cf77aca8a829fe16801ccf4cc2。最终任务状态和授权边界不变。
 
 - **CURRENT基准HEAD指针校正（2026-12-17）：** 将CURRENT记录的“同步前HEAD”校正为本轮最后一次报告修订提交 1c2e0b2d3f086cebffd4d35440265be9259d487f；这是状态镜像的指针校准，不改变B3第一步结论。CURRENT校正提交 e7fda6fb8812689a4b400523aeb98ff01b505ad3。
+
+## 2026-12-17｜阶段B原B3工作项第二步“逐专业对照”完成
+
+- **任务依据：** PLAN V3.56 §3.3；只执行第二步，不提前执行第三步权威归属裁决、第四步B3定点修正或第五步独立复核。
+- **起始main HEAD：** 7bb35199c526ec0f40f5889f6de2dea79d574ac3。
+- **关键输入：** PLAN V3.56 Blob 717d7a97ae5048ee9fd71e5de7a0f94e78e63f87；阶段B总报告起始V1.3 Blob be5baced08b9dd263acbc6a6c0a0c7ae8a052179；B3 V1.39 Blob 9765a49514d01fb382b7129dd12a47f2a2044e4b；AUTHORITY_INDEX起始Blob f1299140e6a790fd3f844998f0c6722c015392d5；CURRENT起始Blob a32e4b8453cdc55553d5e197a5255139c66bd588；TASK_EXECUTION_PROTOCOL V0.3 Blob 10f5f437b7852855e6b3f03b5e08ec10c8ace419。
+- **核查范围：** B3 §3/§9/§11/§13/§19；MHKA-02—05；MOHEN_PRODUCT_EXPERIENCE_CONTRACT、H1_H2_H3_AND_COMPONENTS_CONTRACT、EXPERIENCE_CONTRACT；DATA_CONTRACT、MoHen_Data_Production_Protocol、D00—D05主规、G0—G5合同/机器配置、KALC、PERSISTENCE；AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、Registry、Method Binding；API_TOOL、SECURITY_ACCESS、ENGINEERING_HANDOFF、OPERATIONS。
+- **正式成果：** 阶段B唯一连续更新成果总报告 tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md 更新为V1.4，新增§B3.10，保留V1.1 Owner签署历史及V1.3第一步成果。
+- **主要发现：** ①B3 §11.2未明确承接呈现/交互/任务三条独立状态轴及任务状态映射；②B3 §11.1及各工作面PDW验收依据的任务级例外适用范围需要Owner确认；③B3 §13.1 ContextEnvelope重复定义且缺少显式rightsRefs/qualificationRefs/issuedAt字段，字段命名与Experience/API合同存在差异；④Registry Stage级本地隔离启用不能覆盖Method Binding逐方法HOLD（63项中6项绑定、57项HOLD）；⑤B3文件头PLAN/报告指针及§19.0历史冻结输入需后续定点校正。
+- **正向对照：** 六工作面职责、双组件适用范围、D00—D05阶段边界、L层与G资格分离、Anchor/ClaimRevision逻辑语义、Agent TaskReceipt/ExecutionReceipt/Checkpoint责任层级、40项Mapping ID及§14状态登记，在本轮已核对范围内总体一致。未发现依据要求推翻这些既有设计。
+- **Mapping状态：** 40项；30 PARTIAL、6 FAIL、3 HOLD、1 NOT_VERIFIED、0 PASS；D-01/D-02/D-03 DEFER及HOLD/NOT_RUN/G-HOLD限制保持。未改变任何Mapping状态。
+- **B3全景状态：** 第一步COMPLETE（报告V1.3 §B3.9）；第二步COMPLETE（报告V1.4 §B3.10）；第三步NOT_STARTED；第四步NOT_STARTED；第五步NOT_STARTED。五步计划完成2/5，非工程完成率。
+- **Owner待决：** 仅需确认PDW签收成果作为体验验收依据的任务级例外是否覆盖本次阶段B原B3纠偏任务及后续STC引用范围。未代Owner裁决。
+- **同步提交：** 阶段B总报告 f38bfe4e0d39890521fffdb8afd2b2d326939f13（新Blob 7cb0f60410c19eb94abed42a2b5ba7ed2feb9d27）；AUTHORITY_INDEX de82fd195d7ffe31185a0efd5239819101e57bda（新Blob 68c16152a5ddd9d649a6857a4ba92b87ba8eaf9e）；CURRENT cfa394a674802ea5510152aad3d4482870c4da57（新Blob 4df77c5372f9f830cf1c51a450ebc0d7364c142a）。
+- **未修改/未授权：** B3正文V1.39、PLAN、MHKA、专业合同、Registry、Method Binding、应用代码、API、Schema/Migration、RLS/GRANT、Storage、生产数据、Runtime、CI、部署均未修改；未重审308项能力、第四步、PDW阶段A；未解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD；不改变阶段B原Owner签署、PDW阶段C或MAB第五步授权。
+- **下一步：** PLAN V3.56 §3.3第三步“确定权威归属”；本次未启动，须待Owner另行授权。第二步到此停止。
