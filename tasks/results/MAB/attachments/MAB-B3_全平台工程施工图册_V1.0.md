@@ -1,19 +1,20 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.39**
+- 内容版本：**V1.40**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.25
-- 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.2）
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.56
+- 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（内容版本V1.10）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - V1.22证据核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11历史起点；不代表当前main）
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
 - V1.21历史main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
 - **长期工程约束：墨痕2.0不是重新开发M5。** M5既有代码、服务、数据库对象、Runner/Registry、业务状态机、发布链和生产数据必须先核对并优先KEEP/ADAPT；PDW是产品体验升级与既有能力接续，只有证据确认真实缺失时才ADD。
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
-- **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-11现状。当前代码/数据库/API/权限/运行事实以§13.3—§13.9、§14、§18.2和§18.5为准；较早章节的设计目标继续有效，但与当前物理实现冲突时必须先区分设计目标与实际状态，不得把旧快照当作当前事实。
+- **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-17现状。§13.3—§13.9、§14、§18.2和§18.5中的工程事实仍须连同各自证据日期、提交和验证范围阅读，不得仅因位于后部章节就视为2026-12-17实时事实；本次第四步不刷新生产代码、数据库、API、权限或运行证据。较早章节的设计目标继续有效，但与物理实现冲突时必须区分设计目标与实际状态。
 
 - 本轮修订日期：2026-12-14
+- V1.40增量（PLAN §3.3原B3第四步定点修正）：按第三步V1.10 §B3.11六项权威归属判定，在原有章节位置校准产品语义权威、PDW任务级体验验收例外、ContextEnvelope字段责任、API目标合同与当前Route事实边界、当前入口指针及C-06 Host/Adapter/Runtime证据层级；不重构B3章节、不新增Mapping、不修改MHKA/专业合同/PDW签收成果/代码/数据库/权限/Runtime/部署，不解除任何HOLD/DEFER/NOT_VERIFIED。
 - V1.39增量（生产证据数量复核修正）：依据第三步生产差异定向核查台账及第五步准备审查报告，修正KNO-013为97条world.claim_revisions（均缺epistemic_status，8条asserted_time_json非空），不再误记为0；修正KNO-016为89条relation_claims且time_scope/space_scope为空对象；补充KNO-015生产world.events为0、world.changes为55，KNO-019为14条today_photo且space_scope为空，KNO-018历史空间主张为0、98/106实体仅有textual_position且MaterialEvidence空间适用字段全空。仅校正证据数量/边界，不改变设计结论，不解除HOLD。
 - V1.38增量（MAB第五步第六批设计补充）：新增§19.19 KNO-004 D03世界建构工作台、§19.20 KNO-005 D04人文发现工作台及§19.21跨阶段独立资格/恢复/消费边界；明确W01—W10/A01—A12专业方法、N01—N06技术作业、G3七用途/G4五用途、M5六阶段Gate物理映射、Adapter PASS与Gate PASS的差异，以及当前W07/A06窄实现限制。生产HOLD不解除；仅修改B3文档。
 - V1.37增量（MAB第五步第五批设计补充）：新增§19.15 KNO-011来源可回溯、§19.16 KNO-012证据/反证并存、§19.17 KNO-013认识状态管理及§19.18三项跨域统一合同；复用world.dependency_edges、claim_evidence_links、conflicts、provenance_assessments、claim_revisions与D03 W10/G3，不新建第二来源图/证据图/状态真源。964条旧依赖边、7条全supports链接、97条ClaimRevision缺epistemic_status字段保持HOLD。（其中旧版“ClaimRevision空记录”计数已由V1.39修正为97条。）
@@ -54,7 +55,7 @@
 
 > **V1.6 HOME定点补全（2026-12-05）：** 在V1.5既有屏幕级/技术合同上，仅对HOME施工依据A—F六项进行定点补全，新增§11.3.1—§11.3.7；不改写R4/PDW-01/PDW-00原型，不修改40项Mapping身份，不改变STC-02—STC-06批次边界。V1.6不代表HOME代码已实现或验收通过。
 
-> **权威与授权声明：** 本册是唯一B3附属施工图册，沿用原文档ID和归档路径；不创建平行图册、第二套Mapping或第二施工计划。PLAN仍是唯一施工计划权威；阶段B总报告V1.1（内容版本V1.2）仍是唯一阶段级成果总报告。V1.6 §11.3.1—§11.3.7补足HOME屏幕级与工程实施合同；本册不授权生产代码、数据库、RLS/GRANT、Storage、Vercel部署、付费模型或STC-02施工。**施工图列入 ≠ 已取得批次施工授权。**
+> **权威与授权声明：** 本册是唯一B3附属施工图册，沿用原文档ID和归档路径；不创建平行图册、第二套Mapping或第二施工计划。PLAN仍是唯一施工计划权威；阶段B总报告V1.1（当前内容版本V1.10）仍是唯一阶段级成果总报告。PDW-00—06最终签收成果及R4仅依Owner决策MAB-PDW-RETRANSLATION-01在本专项范围内作为产品体验验收依据，不因此成为全局规范性定义权威；全局产品语义以MHKA-02及其唯一详细体验下位合同为准。V1.6 §11.3.1—§11.3.7补足HOME屏幕级与工程实施合同；本册不授权生产代码、数据库、RLS/GRANT、Storage、Vercel部署、付费模型或STC-02施工。**施工图列入 ≠ 已取得批次施工授权。**
 
 ## 0. 阅读与执行规则
 
@@ -371,7 +372,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 #### G-04/G-05跨合同回执层级补充（本轮B3强制）
 
 - G-04只负责全局唯一Host的呈现/用户控制，不创建第二个Agent或新的Runtime。
-- G-05的ContextEnvelope/TaskReceipt由EXPERIENCE_CONTRACT拥有；Agent Context Projection由AGENT_CONTRACT拥有；DelegationEnvelope/ExecutionReceipt/Checkpoint由AGENT_PRO拥有；API只传输，PERSISTENCE只做物理绑定。
+- ContextEnvelope的产品语义由MHKA-02及其唯一详细体验下位合同`MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §2.2—§2.3定义；AGENT_CONTRACT只拥有由合法Envelope投影的Agent Context Projection；API_TOOL_CONTRACT负责ContextEnvelope/TaskReceipt的序列化、校验、鉴权与跨服务传输；MHKA-05及授权专业合同负责机器类型、服务端校验、权限重核、持久化和Runtime实现。DelegationEnvelope/ExecutionReceipt/Checkpoint仍按AGENT_PRO专业合同定义，PERSISTENCE只负责物理绑定。
 - TaskReceipt不是ExecutionReceipt；Checkpoint不是权限凭证；ContextEnvelope、ReturnAnchor、历史上下文和任务回执都不能授予对象访问权。
 - H-07/H-11保持阻断；真实Runtime、事件写入、Receipt/Checkpoint持久化、Provider调用和恢复均未执行/未验证。
 
@@ -787,8 +788,10 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 - **Mapping/分类：** C-06；`NEW_ENGINEERING + ADD`；H-11。
 - **目标：** 六面提供最小情境输入给唯一Host；统一Envelope/Receipt/Checkpoint；用户可控制提示和任务；不建立六套Agent。
+- **当前实现分层：** 唯一Host UI、六工作面Adapter注册声明、ContextEnvelopeV1/TaskReceipt/ExecutionReceiptRef/CheckpointRef前端类型存在；Live Host未接/api/mohen/*，无真实任务/事件/Receipt回传，完整Runtime未接通。
 - **复用：** G-04/G-05共享组件/协议；各面只提供适配器。
 - **验收：** 同一用户跨面仍引用同一任务Root；不同用户/Project隔离；撤权清理受影响上下文；目标端重验权限；静音不影响任务。
+- **状态判定：** Adapter声明6/6不等于Runtime接通；Host Live任务/事件/Receipt链未完成，H-07/H-11继续HOLD。
 
 ---
 
@@ -881,7 +884,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | H-08 | Studio作品编辑/版本比较/跨会话恢复/媒资选择不完整；HOLD | Studio/M5 Owner | U0—U4与现有服务接线；CAS/幂等/失败恢复、媒资权利和精确修订测试 | 只适配既有WorkRevision；不建第二作品真源 |
 | H-09 | 11张业务表RLS关闭（当前清单见§13.5）；HOLD | Security/DB + 各业务Owner | 逐表角色/动作/Owner/Project策略矩阵；匿名、跨用户、跨项目、禁用成员、Operator、撤权正反PG/HTTP测试；另行授权后应用 | 不推断studio.projects策略保护子表；列出11表及依赖 |
 | H-10 | ownership helper允许Owner或Operator跨Owner；public.explore_sessions RLS开启但未发现policy；跨Owner访问无PersonalDataGrant/有效授权证明；HOLD | Identity/Security + EXP Owner | 默认Owner-only；例外具名Grant限定对象/用途/期限/动作；跨角色拒绝、撤回、审计和RLS/HTTP测试 | Operator身份不等于Grant；不得开放跨Owner私有数据 |
-| H-11 | 全局MohenHost/ContextEnvelope/TaskReceipt/Checkpoint未实现或未接通；NOT_IMPLEMENTED | Global Experience + Agent Runtime | 唯一Host、真实事件、最小上下文、撤权失效、降级及恢复验证 | 可绘制目标架构；Runtime/事件持久化另授权 |
+| H-11 | 唯一Host UI、六工作面Adapter注册声明及前端类型已存在；Host Live Runtime/真实任务事件/TaskReceipt与ExecutionReceipt回传/Checkpoint持久化链未接通；HOLD | Global Experience + Agent Runtime | 保持唯一Host；接通真实事件与最小上下文、撤权失效、降级及恢复验证 | 不把UI/类型/Adapter声明计作Runtime；Runtime/事件持久化另授权 |
 | H-12 | EXP Candidate/Transition/Trail/Branch/EvidenceContext持久服务与回执不完整；NOT_IMPLEMENTED | EXP/Experience/Agent Runtime | 用户确认、证据同步、版本/幂等、分支恢复、UNKNOWN、撤权和负测；D-03仍独立DEFER | 不把候选当实际路径；不提前复杂自动导演 |
 | H-13 | Admin GovernanceTask/CheckRun/QualityReport/ImpactAssessment/AuditEvent统一治理对象/审计索引未实现；NOT_IMPLEMENTED | Admin/Governance Owner | 对象真源、队列投影、状态迁移、责任、append-only审计及角色正反测试 | 与PDW03-H13证据边问题严格区分 |
 | H-14 | Personal Space A—H领域服务、独立路由、ProductLevel/Membership/PersonalDataGrant及个人数据治理未实现；HOLD | Personal Space + Identity/Security/Persistence/API | Principal/Account、个人对象Owner、唯一Grant真源、导出/删除/撤回、Resume目标端重核及隐私验收 | A—H不等于八张表；身份接口不冒充PS服务 |
@@ -1061,9 +1064,9 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 - **设计来源：** R4全局协作；全局底座V1.1；MHKA-04/05
 - **专业合同：** EXPERIENCE、AGENT、AGENT_PRO、API、PERSISTENCE
-- **当前工程事实：** 仅有局部对象/合同，未形成跨面真实Envelope/TaskReceipt/ExecutionReceipt/Checkpoint链。
+- **当前工程事实：** 前端ContextEnvelopeV1、TaskReceipt、ExecutionReceiptRef、CheckpointRef类型及唯一Host UI、六工作面Adapter声明已存在；但Host Live Runtime、真实任务/事件/Receipt回传及完整跨面接线未完成。类型/声明存在不等于Runtime接通。
 - **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`
-- **施工边界与数据/API/事件/权限：** ContextEnvelope/TaskReceipt归EXPERIENCE；Agent Context Projection归AGENT；DelegationEnvelope/ExecutionReceipt/Checkpoint归AGENT_PRO；API传输、Persistence物理绑定。
+- **施工边界与数据/API/事件/权限：** ContextEnvelope产品语义归MHKA-02及唯一详细体验下位合同；Agent Context Projection归AGENT；API_TOOL负责序列化/校验/传输；MHKA-05及专业合同负责机器实现/服务端权限重核/持久化/Runtime；DelegationEnvelope/ExecutionReceipt/Checkpoint归AGENT_PRO；Persistence负责物理绑定。
 - **依赖与责任角色：** Agent Runtime/Global Experience Owner；依赖G-04和AUTH-01。
 - **验收与回归：** 层级/Owner唯一；幂等、精确Revision、撤权、恢复和Receipt可追溯；R-08/R-09。
 - **失败、恢复与回滚：** stale/malformed/forbidden失败关闭；恢复重读真源；回滚不复活旧租约/授权。
@@ -1452,7 +1455,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 - **设计来源：** R4全平台唯一Host；全局底座V1.1
 - **专业合同：** EXPERIENCE、AGENT、AGENT_PRO、API、PERSISTENCE、SECURITY
-- **当前工程事实：** 局部Agent调用点存在；全局Host/Envelope/TaskReceipt/Checkpoint未形成。
+- **当前工程事实：** 唯一Host UI、六工作面Adapter注册声明及ContextEnvelopeV1/TaskReceipt/ExecutionReceiptRef/CheckpointRef前端类型均已存在；Host Live Runtime、真实任务/事件/Receipt回传和跨面闭环未接通。不得把类型或Adapter声明计作Runtime能力。
 - **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`
 - **施工边界与数据/API/事件/权限：** 复用G-04/G-05唯一层级；工作面只供最小情境；不建页面专属Agent/第二任务真源。
 - **依赖与责任角色：** Global Experience/Agent Runtime Owner；依赖G-01/G-04/G-05及各面授权。
@@ -1758,8 +1761,8 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 ### 11.1 体验权威与禁止重新解释
 
-1. 本专项及其后续Stage C实现，以PDW-00—06最终签收成果作为产品体验验收依据；PDW-06 R4是全平台屏幕级布局、视觉层级、工作面关系和交互结构基线。
-2. R4是产品体验基线，不是数据库、权限、API或架构权威。MHKA-00—05及专业合同继续约束技术实现；技术合同不得以“当前代码没有能力”“正式数据为空”或“旧组件已经存在”为理由缩减R4体验。
+1. **全局产品语义权威：** 产品行为、工作面身份、状态语义及全局体验原则由MHKA-02定义；`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`是MHKA-02授权的唯一详细体验下位合同。
+2. **本专项体验验收依据：** Owner决策MAB-PDW-RETRANSLATION-01明确，PDW-00—06最终签收成果作为本专项产品体验验收依据，PDW-06 R4作为屏幕级布局/视觉/交互基线。该任务级授权覆盖本次阶段B原B3纠偏，不把PDW/R4提升为全局并列规范性定义权威，也不取代MHKA-00—05及专业合同的架构、知识、Agent、API、安全和工程约束。
 3. 不重新讨论产品定位，不重新制作原型，不修改PDW原型。发现R4表达缺陷时，只能提交具体位置、可验证影响和最小修订建议；不得自行改变设计。
 4. 本专项Owner已明确授权：Owner负责产品取舍与正式签收；技术转译、架构一致性、工程可实现性、合同完整性及独立自检由执行方承担。
 5. 七个工作面是全局底座加六个内容工作面：全局底座、HOME、EXP、Studio、Admin、Personal Space、WATCH。全局MoHen是唯一全局伙伴，不得为各页面创建互不继承的独立Agent身份。
@@ -1788,6 +1791,17 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 | BLOCKED | 明确阻塞原因、责任和解除条件 | 权限、资格、数据或专业门阻塞 | 阻塞解除或任务终止 |
 | RESULT | 显示结果、证据、回执和返回动作 | 有真实或明确标记的Demo结果 | 用户继续、保存、返回或关闭 |
 | ERROR | 可重试/不可重试错误及安全恢复 | 请求或执行失败 | 重试、返回或终止 |
+ 
+**三条独立状态轴（必须按MHKA-02及唯一详细体验下位合同解释）**
+
+| 状态轴 | 规范性语义 | 本册现有状态词的正确归属与限制 |
+|---|---|---|
+| 呈现轴 | 安静在场、条件轻提示、面板展开/收起 | QUIET对应安静在场；HINT对应条件轻提示；OPEN对应面板展开；收起/静音仅改变呈现，不改变交互或任务事实。 |
+| 交互轴 | 待唤起、对话、任务协作、结果查看 | COLLABORATING是任务协作的交互呈现；RESULT是结果查看交互，不等于任务完成。其余交互状态须按用户实际交互呈现，不得由呈现轴或任务轴推断。 |
+| 任务轴 | 草拟、等待用户确认、排队、执行、等待输入、阻塞、部分完成、完成、停止、取消、失败、授权撤回 | WAITING_CONFIRMATION、RUNNING、WAITING_INPUT、BLOCKED仅是对应任务状态的界面投影；ERROR只有在权威任务事件确认失败时才可映射为任务失败。不得将QUIET/HINT/OPEN/COLLABORATING/RESULT/ERROR直接当作任务状态；未列入现有状态表的任务状态不得省略或并入其他状态。 |
+
+**状态真源与映射要求：** 三轴互不替代。每个机器任务状态必须能反向指认其产品语义、服务端权威事件/版本化回执及界面投影；没有真实事件和回执不得显示RUNNING或COMPLETED。呈现轴和交互轴的变化不得改写任务轴。
+
 
 **MoHen职责边界**
 
@@ -4034,7 +4048,7 @@ Resume只管理用户可继续事项索引，源模块拥有Checkpoint与业务�
 | apps/web/app/lib/mohen/demo/demo-fixtures.ts | L9、L53、L145—L148 | Fixture版本、WorkRevision TypedRef及各工作面引用清单；当前只有WATCH typed ref，没有WATCH策展/章节Fixture |
 | apps/web/app/lib/mohen/demo/demo-network-guard.ts | L2—L10、L26、L62—L79、L102—L158 | 禁止Demo调用/api/**、Supabase/Storage/Provider等外部通道；复用既有守卫 |
 | tests/unit/stc05-watch-entry.test.ts | L16—L91 | 来源白名单、UUID、return anchor、chapter边界和href往返单测 |
-| tests/e2e/stc05-watch-gallery.spec.ts | L37—L124 | W-01当前目录/章节、C-02、C-03未接入、C-05禁用、C-06注册1/6等现有E2E |
+| tests/e2e/stc05-watch-gallery.spec.ts | L37—L124 | W-01当前目录/章节、C-02、C-03未接入、C-05禁用；该测试场景记录的C-06注册1/6是2026-12-11历史E2E观察，不是全仓Adapter声明总数 |
 | tests/e2e/mab-m5-watch-revalidation.spec.ts | L4—L41 | 撤权/资格失败后清空正文、重试、焦点/定时重验和章节出处E2E |
 | tests/e2e/mab-m5-public-consumers.spec.ts | L8—L124 | Disposable HTTP DB门控；覆盖G5公开消费与撤回，默认缺少MOHEN_E2E_ISOLATED时skip |
 
@@ -4273,7 +4287,7 @@ Supabase Security Advisor当前报告Critical：11张业务表RLS关闭，分别
 - C-03：当前WatchEntry允许from=explore，但tests/e2e/stc05-watch-gallery.spec.ts明确验证EXP↔WATCH尚未接入；仅有来源标签不是双向连接。C-03当前为FAIL，依赖STC-02 EXP与H-13。
 - C-04：当前watch-entry.ts和单测明确拒绝from=studio/admin；这是当前安全失败关闭行为，不应提前放开。只有STC-03发布链、独立Reviewer/Operator和PublishedPointer真实链就绪后，才可添加经过合同批准的Admin来源入口；Studio不得直达WATCH绕过Admin。
 - C-05：当前收藏/札记/继续体验按钮禁用，符合HOLD；STC-05不得在WATCH新增个人服务。STC-04交付W-05服务后，STC-05只增加调用适配与跨面测试。
-- C-06：全局Host底座由STC-01负责；STC-05只维护WATCH Adapter提供当前工作面/对象/合法返回锚点。当前E2E显示WATCH进入时注册工作面1/6且Host标记“尚未接线”；不得由STC-05重复实现Host或宣称Live Runtime已通。
+- C-06：全局Host底座由STC-01负责；STC-05只维护WATCH Adapter提供当前工作面/对象/合法返回锚点。2026-12-11该E2E场景观察到WATCH进入时注册工作面1/6，是单次测试场景的历史观察；§13.6.1核验的6/6是全仓六工作面Adapter源码声明数。两者统计对象不同，不矛盾；均不证明Live Runtime接通。不得由STC-05重复实现Host或宣称Live Runtime已通。
 
 #### 11.9.2 交接事件、状态与逐项验收
 
@@ -4378,6 +4392,10 @@ ReturnAnchorV1：
 ContextEnvelopeV1：
 
 ~~~json
+
+**ContextEnvelope权威与责任：** 其跨工作面产品语义以MHKA-02及`MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §2.3为准；AGENT_CONTRACT仅定义Agent Context Projection；API_TOOL_CONTRACT负责序列化、校验、鉴权和传输；MHKA-05及授权专业合同负责机器字段、服务端权限重核、持久化与Runtime。该封套不是权限Token，客户端Actor引用不得替代服务端Session派生。
+
+
 {
   "schemaVersion": 1,
   "envelopeId": "uuid",
@@ -4402,6 +4420,8 @@ ContextEnvelopeV1：
 ContextEnvelope只携带最小必要上下文；每次请求必须重新校验权限、资格、权利和对象版本。不得把前端传入的actorRef当作真实身份；服务端必须从已验证Session重新确定Actor。
 
 ### 13.2 公共API响应与错误合同
+
+**目标合同与实现事实分离：** `specs/API_TOOL_CONTRACT.md`当前状态为`DESIGN_CANDIDATE_NOT_APPLIED`，其统一响应封套、错误枚举和目标字段是MHKA-05职责下的目标技术合同，不代表现有所有Route已经实现。当前Route源码、实际请求/响应字段、HTTP状态及调用者是实现事实和兼容性证据，不是可覆盖API目标合同的另一套规范性设计权威；任何适配必须逐Route核验，不得把目标合同写成已上线事实，也不得为追求统一格式而改变既有业务语义。
 
 统一响应：
 
@@ -4443,6 +4463,8 @@ ContextEnvelope只携带最小必要上下文；每次请求必须重新校验�
 - UNKNOWN_COMMIT_RESULT：503，必须允许按原idempotencyKey查询，不得重复执行。
 
 ### 13.3 工作面API合同
+
+本节逐项列出的现有路径/字段必须区分为“当前Route实现事实”“目标合同要求”或“未实现/未验证”；当前Route存在不代表目标合同已应用，目标合同存在也不代表Route已实现。
 
 **HOME**
 
@@ -4674,7 +4696,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 - M5已有ResearchTask/ResearchEvent/StudyAssetReceipt、Delegation、ExecutionControl、ExecutionControlEvent、ExecutionReceipt、AssetRevision和D/L/G生产链；当前生产仍有63个ResearchTask、465个ResearchEvent、535个StudyAssetReceipt、27个Delegation、28个ExecutionReceipt及152个ProductionRun。
 - 六个工作面均已有Adapter注册代码：HOME、EXP、Studio、Admin、Personal、WATCH均调用registerWorkfaceAdapter或registerWorkfaceAdapterIfAbsent；adapter-contract包含getContext/getAllowedActions/getReturnAnchor/subscribeTaskState。此前“仅1/6注册”的旧判断已过时。
 - 但六个Adapter注册仅证明上下文/能力声明存在，不证明真实Runtime事件订阅、TaskReceipt或ExecutionReceipt已接线。MohenHost.tsx的Live分支明确不请求/api/mohen/*；/api/mohen/ask是独立同步研究问答，不是全局任务Runtime。
-- 因此当前准确状态是“6/6工作面Adapter声明存在；全局Host Live Runtime/任务/事件/Receipt接线未完成”。不得把Adapter注册数量写成Runtime接通数量，也不得为Host重复建设M5 Runtime。
+- 因此当前准确状态是“6/6工作面Adapter源码声明存在；全局Host Live Runtime/任务/事件/Receipt接线未完成”。§11.8.1/§11.9.1中WATCH测试场景的1/6是历史单场景观察，不是全仓注册总数。不得把Adapter注册数量写成Runtime接通数量，也不得为Host重复建设M5 Runtime。
 
 **目标接线**
 
@@ -4836,7 +4858,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 | C-03 | FAIL | PARTIAL | EXP存在buildWatchHref/对象交接辅助；会话Trail/Branch持久化与真实跨面事件未闭合 | R4 EXP↔WATCH；§11.4、§11.8 | 复用已有对象引用与Watch入口；补事件持久化/目标端资格重验 | STC-05；源端STC-02 | §11.4、§11.8 |
 | C-04 | PARTIAL | PARTIAL | Studio提交/审核/发布API、Admin审核/治理API、WATCH发布作品读取均存在；同一WorkRevision端到端旅程未验证 | R4 Studio→Admin→WATCH；§11.5、§11.6、§11.8 | 保留唯一Work/Revision/PublishedPointer；完成同一真实测试对象旅程 | STC-03源端；STC-05消费端；STC-06集成 | §11.5—§11.8 |
 | C-05 | FAIL | FAIL | WatchGallery收藏/札记/继续体验按钮disabled；Personal API存在但无WATCH调用 | R4 WATCH↔Personal；§11.7—§11.8 | STC-05调用STC-04 Personal API，目标端重验Principal/Grant/Revision | STC-04服务端；STC-05消费端 | §11.7、§11.8 |
-| C-06 | FAIL | FAIL | 六工作面Adapter注册均存在；MohenHost Live不调用/api/mohen/*，无TaskReceipt/事件回传 | R4任一工作面→唯一MoHen；§11.2、§13.6 | 复用M5 Runtime/Receipt，完成Host适配接线；不重建AgentRuntime | STC-01底座；STC-02—05适配器；STC-06最终集成 | §11.2、§13.6 |
+| C-06 | FAIL | FAIL | 唯一Host UI、六工作面Adapter声明和前端类型存在；MohenHost Live不调用/api/mohen/*，无真实Task/Event/Receipt回传 | R4任一工作面→唯一MoHen；§11.2、§13.6 | 复用M5 Runtime/Receipt，完成Host适配接线；不重建AgentRuntime | STC-01底座；STC-02—05适配器；STC-06最终集成 | §11.2、§13.6 |
 | M5-01 | PARTIAL | PARTIAL | Project/Task/Work/Revision/PublishedPointer/Gate真实Schema与生产数据存在；D00—D05状态14/54/16/68 | M5既有生产能力继承；§13.4、§13.6、§18 | 继续KEEP/ADAPT；同一真实作品D00—D05至发布全链未通过 | STC-03/05；最终集成STC-06 | §13.4、§13.6、§18 |
 | M5-02 | PARTIAL | PARTIAL | AgentRuntime/ExperienceEngine与研究API存在；Host Live未接Runtime；28条ExecutionReceipt真实存在 | M5 Agent/Delegation/Receipt；§13.6 | 仅补接线与适配；禁止重建M5 Agent/Provider/Receipt服务 | STC-01/03；最终集成STC-06 | §13.6 |
 | M5-03 | PARTIAL | PARTIAL | 63 ResearchTask、465 ResearchEvent、535 StudyAssetReceipt真实存在；统一Host TaskReceipt/Checkpoint体验未接通 | M5任务/事件/Receipt/Checkpoint；§13.4、§13.6 | 复用真实任务事件与Receipt聚合；补上下文、版本、Owner校验和回传 | STC-01/02/03；最终集成STC-06 | §13.4、§13.6 |
