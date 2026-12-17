@@ -6144,3 +6144,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略表写入：** 唯一策略总表GL-007行新增步骤1.4四个登记字段；提交 `1d9784077a5c5c0690349bda8e5e9bc3c76e7690`，新Blob `ee7edc65c67f317e067ce51d8e73ecd17de1becb`。
 - **状态同步：** PLAN V3.64提交 `cf1360ea896fcd54146fc7041e38c318005aeab9`；CURRENT提交 `dd4640552a8755e3863ea72b5299c3458d671f35`；AUTHORITY_INDEX提交 `495f3d18aed093cf992529126f468b4e89521c4f`。下一项改为GL-008。
 - **未执行/限制：** 未修改B3正文、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未执行当前main H2回归；未签发G0—G5 Gate；未解除G229/G-HOLD、E00、E2E NOT_VERIFIED或正式Reviewer待签；未启动A/B/C实际施工。
+
+
+- **策略总表登记字段纠偏：** 对GL-006/GL-007策略表回读时发现，原写入方式将四项登记内容并入最后一个CSV字段，未正确填充既有的`step1_4_admission_status`、`step1_4_admitted_scope`、`step1_4_hold_or_limit`、`step1_4_report_locator`四列。已按39列表头重新解析并定点修正两行，保持其他能力行不变；修正提交 `de5362c1ee8461cd265ee88830cfce06af6bd710`，Blob `0a62280088f9144f1bb098309d00d827d3acf98c`。回读确认GL-006、GL-007均为39列，四列值分别正确，报告定位正确。此前初次写入提交仅作过程记录，当前有效策略登记以本次修正Blob为准。
