@@ -76,10 +76,10 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **下一任务：** 步骤1.4已于PLAN V3.66 §4.2第一阶段启动；截至PLAN V3.69已完成10/308项准入核验。GL-013第六批结论`HOLD_OWNER_DECISION_REQUIRED`；GL-016第七批结论`KEEP_UNVERIFIED_NO_NEW_TASK`；GL-017第八批结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`，B3设计完整、路径已定位，但G-05 H-07/H-11与P1-02/E-04 Host Live Runtime授权未满足，A-G依赖未核实；G-07 NotificationCenter/API-022/H-17既有能力继承，不重复建设。下一项按策略总表原行序为GL-018｜无障碍与交互可达。
+- **下一任务：** 步骤1.4已于PLAN V3.66 §4.2第一阶段启动；截至PLAN V3.70已完成10/308项准入核验。GL-013第六批结论`HOLD_OWNER_DECISION_REQUIRED`；GL-016第七批结论`KEEP_UNVERIFIED_NO_NEW_TASK`；GL-017第八批结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`，B3设计完整、路径已定位，但G-05 H-07/H-11与P1-02/E-04 Host Live Runtime授权未满足，A-G依赖未核实；G-07 NotificationCenter/API-022/H-17既有能力继承，不重复建设。下一项按策略总表原行序为GL-018｜无障碍与交互可达。
 
 
-### 4.3 进行中｜PLAN V3.69 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V3.70 §4.2第一阶段步骤1.4逐项施工准入
 
 - **任务目标：** 按能力ID核验设计依据、来源、代码定位、真实依赖、任务范围、验收证据、专业复核及专项权限；步骤1.1—1.3成果直接继承，不重复审查。
 - **每批输入：** PLAN当前状态；CURRENT当前任务块；唯一策略总表和承接矩阵中本批ID对应行；B3 V1.42对应稳定条款/Mapping/章节；本批涉及的完整专业合同定义、例外和验收条款；当前main关联代码/测试实体；必要Owner决策。只读取本批所需，不通读308项和无关专业合同。
@@ -87,7 +87,7 @@
 - **首批已完成：** GL-001、GL-003、GL-004共3/308；报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一批3项施工准入核验报告_20261217_V0.1.md`。GL-001为继承不新增任务；GL-003仅前端路由状态/适配器范围部分准入，BE/Context/Runtime保持HOLD；GL-004仅前端响应式导航范围准入。策略总表四个准入字段已回写并回读；GL-003的B3稳定条款/章节定位已补全，GL-004的规范性位置已从历史附录纠正为当前正文。
 - **第六批已完成：** GL-013｜个人等级与申请，结论`HOLD_OWNER_DECISION_REQUIRED`；Owner决策PD-01所要求的等级定义/适用范围/岗位授权矩阵/申请状态机/撤销审计细则尚未具体化，L1/L2/L3与reader/explorer/creator口径未统一。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第六批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。未释放A/B/C实际施工。
 - **第七批已完成：** GL-016｜全局回退与返回锚点，结论`KEEP_UNVERIFIED_NO_NEW_TASK`。B3 V1.42 §2.4、§3.7、§11.9、§13.1存在通用ReturnAnchor/跨面旅程条款，但未建立GL-016能力ID级稳定条款/Mapping；Host交接仅DEMO，Live六工作面往返未验证，继续保持第7类，不自动加入第五步具体施工。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第七批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
-- **第八批已完成：** GL-017｜统一消息与操作反馈，结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`。B3设计完整、FE/BE/DATA路径已定位；G-05 H-07/H-11及P1-02/E-04 Host Live Runtime授权未满足，A-G依赖未核实。G-07 NotificationCenter/API-022/H-17既有能力已实现并完成H1/H2，不重复建设。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
+- **第八批已完成：** GL-017｜统一消息与操作反馈，结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`。B3设计完整、FE/BE/DATA路径已定位；G-05 H-07/H-11及P1-02/E-04 Host Live Runtime授权未满足，A-G依赖未核实。G-07 NotificationCenter/API-022/H-17既有能力必须继承、不重复建设；B3记录H-17历史H2 PASS/CLOSED，但node-pg-client连接池变化后当前main尚未重跑H2/H-17及503故障恢复测试，当前main回归仍NOT_VERIFIED。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
 - **下一批：** 按策略表原始行序进入GL-018｜无障碍与交互可达；不补造或重排能力ID。
 - **限制：** 准入结论不等于施工完成或能力验收；不解除G229/G-HOLD、NOT_VERIFIED、NOT_RUN、H-16或G0—G5专业Gate；不授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他专项权限。
 
