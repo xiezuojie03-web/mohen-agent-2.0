@@ -6300,12 +6300,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **任务依据：** PLAN V3.74 §4.2第一阶段步骤1.4；按策略总表原始行序继承GL-010后进入GL-011，单项独立核验。
 - **起始main HEAD：** `5a9b0070bc03d516912118597895e76cf248b065`。
 - **前序核验：** GL-010第十二批报告Blob `c3241ea45cce3d245284187144a4b5be2d81dff6`与策略表Blob `18edafdf16f7ee527bb5ef88bd124dd9817ab166`四字段及报告定位一致；未重做GL-010。策略总表原始行序确认GL-011紧随GL-010，能力名称“注册与登录入口”。
-- **来源与代码核验：** 原始能力清单要求支持注册、登录及已有账户继续使用；步骤1.2第四批已定位login/register页面、现有认证API和public.users。当前注册表单仅提交email/username/password，未提供API已支持的invite_code；现有API按MOHEN_REGISTRATION_MODE处理open/invite/closed，但本轮未读取生产环境变量。登录与注册已复用现有Session/Cookie和public.users；未证明完整Invite对象生命周期、邀请码使用审计、注册审计或真实E2E/Live通过。
-- **B3/专业边界：** B3 V1.42 A-04/G-03及SECURITY_ACCESS_CONTRACT §12.1—§12.3、API_TOOL_CONTRACT §10.2、PERSISTENCE_BINDING_CONTRACT §6.1均已定向核对。账户、Principal、ProductLevel、系统角色、Membership、Grant和Invite不得混同；Owner setup token不得暴露给普通注册表单。GL-013 ProductLevel决策不是GL-011基础注册/登录入口的直接前置依赖。
-- **准入结论：** `PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_LIVE_REGISTRATION_MODE_AND_INVITE_AUDIT_LIFECYCLE`。仅准入现有注册表单可选邀请码输入并接续既有`POST /api/auth/register`的`invite_code`参数；登录页/API、Session/Cookie、public.users及忘记密码入口继承。实际部署注册模式、完整Invite生命周期/注册审计、E2E/Live及生产验证保持HOLD。
+- **来源与代码核验：** 原始能力清单要求支持注册、登录及已有账户继续使用；步骤1.2第四批已定位login/register页面、现有认证API和public.users。当前注册表单仅提交email/username/password，未提供API已支持的invite_code；现有API按MOHEN_REGISTRATION_MODE处理open/invite/closed，但本轮未读取生产环境变量。登录与注册已复用现有Session/Cookie和public.users；B3 A-04的Project Membership Invite域已记录真实表/definer函数/追加审计回填，与MOHEN_INVITE_CODE全局注册门禁不同。全局注册邀请码使用账/注册审计未发现明确合同要求；forgot/reset-password页面、API及Migration已存在，密码恢复流程不属于缺失项。真实E2E/Live仍未验证。
+- **B3/专业边界：** B3 V1.42 A-04/G-03及SECURITY_ACCESS_CONTRACT §12.1—§12.3、API_TOOL_CONTRACT §10.2、PERSISTENCE_BINDING_CONTRACT §6.1均已定向核对。B3 A-04的Project Membership Invite域与MOHEN_INVITE_CODE全局注册门禁必须区分；账户、Principal、ProductLevel、系统角色、Membership、Grant和Invite不得混同。Owner setup token不得暴露给普通注册表单；GL-013 ProductLevel决策不是GL-011基础注册/登录入口的直接前置依赖。
+- **准入结论：** `PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_PRODUCTION_REGISTRATION_MODE_UNVERIFIED`。仅准入现有注册表单可选邀请码输入并接续既有`POST /api/auth/register`的`invite_code`参数；登录页/API、Session/Cookie、public.users及忘记密码入口继承。实际部署注册模式、完整Invite生命周期/注册审计、E2E/Live及生产验证保持HOLD。
 - **内部独立复核：** 已对照原始能力清单、策略总表、B3、专业合同、步骤1.2直接路径及当前main源码；确认不需重建认证系统、不新增API/Schema，不改变服务端注册策略。此为执行方内部复核，不代替正式独立Reviewer签发。
-- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十三批1项施工准入核验报告_20261217_V0.1.md`；创建提交`bab6bb903e73affe384324bbe360b95aee497947`，回读Blob `afa4fd0b429770f2cddb1881aa845b250416c048`。
-- **策略总表：** 仅更新GL-011原有39列中的四个步骤1.4字段；提交`40cc0f4b9fd5d00d000315baf45703a9e0d06e5d`，回读Blob `91642081898de9bf1749d32ee2400c423f6b3094`；确认39/39列、GL-011四字段及报告定位一致。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十三批1项施工准入核验报告_20261217_V0.1.md`；创建提交`bab6bb903e73affe384324bbe360b95aee497947`，初始Blob `afa4fd0b429770f2cddb1881aa845b250416c048`；独立复核纠错提交`b889ad0fec84ef88d49e01d1d59cafbddc441225`，最终Blob `f5f9c3298b51e61dfdcc96dcbe06dbee773cfc48`。
+- **策略总表：** 仅更新GL-011原有39列中的四个步骤1.4字段；首次提交`40cc0f4b9fd5d00d000315baf45703a9e0d06e5d`，初始Blob `91642081898de9bf1749d32ee2400c423f6b3094`；独立复核纠错提交`d0f09f5d7e873660916bc541f5ddf00869ec7958`，最终Blob `dd6f48d195b9e7116742c21fd5c716f6b671dc20`；确认39/39列、GL-011四字段及报告定位一致。
 - **状态同步：** PLAN升级V3.75，提交`c2967f134390ca39948f4997fceec9bdc6d1bbd6`，Blob `044ccfd83e40c24869a6240d086e23b04ec5cdf9`；AUTHORITY_INDEX提交`c9270312cd378bb634e9354ccc7d31c2d0ba3d5b`，Blob `3e76050b8dbb1525d0f6bd5252d8fd47b22dae49`；CURRENT提交`1746ab214dcbd9c6e06df44f59e9fc09ce4facf3`，Blob `bce8aad5d17e34ff534908c3d9fb0e4d5339509b`。步骤1.4累计15/308，下一项按策略总表原始行序为GL-012｜账户退出。
 - **未执行/限制：** 未修改应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未执行注册/登录生产请求；未运行E2E/Live；未签发G0—G5 Gate；未解除G229/G-HOLD、85 NOT_VERIFIED、正式Reviewer待签及其他既有HOLD。
 
@@ -6324,3 +6324,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略顺序复核：** CSV原始行序确认GL-012之后是GL-014｜身份与角色上下文；GL-013此前已于第六批完成，不得因数字相邻重复插入。
 - **状态同步：** PLAN升级V3.76，提交`fb36acf5313859d772256345064d44747673186b`，Blob `1a9c3bb91d008d2b300f868ca2885221f7785f5b`；AUTHORITY_INDEX提交`63fe7f45183330314ae5839ff42d60304e21c502`，Blob `6348de12b433c3a484bbefa46eb211d6c0012940`；CURRENT提交`0ea6a9bce8c0bd277fcb992e23b8c7c1ceb3e65e`，Blob `49b908bd92402a3ad30e45fdd63030d4e7b1de54`。步骤1.4累计16/308，下一项严格按策略总表原始行序为GL-014。
 - **未执行/限制：** 未修改应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未应用候选Migration；未运行E2E/Live；未签发G0—G5 Gate；未解除G229/G-HOLD、85 NOT_VERIFIED、正式Reviewer待签及其他既有HOLD。
+
+
+## 2026-12-17｜GL-011第十三批独立复核纠错与状态对账
+
+- **纠错原因：** 第十三批原报告/策略登记将B3 A-04 Project Membership Invite与MOHEN_INVITE_CODE全局注册门禁混写，并将密码恢复闭环表述为缺失。复核确认B3 Project Invite域已有真实表/definer函数/追加审计；forgot/reset-password页面、API及Migration已存在。
+- **最终准入结论：** `PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_PRODUCTION_REGISTRATION_MODE_UNVERIFIED`。只准入现有注册表单可选邀请码输入；生产MOHEN_REGISTRATION_MODE/MOHEN_INVITE_CODE未核实，生产验证继续HOLD。无明确合同要求前不新增全局注册邀请码使用账或注册审计模型。
+- **报告纠错：** 报告初始提交`bab6bb903e73affe384324bbe360b95aee497947`；纠错提交`b889ad0fec84ef88d49e01d1d59cafbddc441225`，最终Blob `f5f9c3298b51e61dfdcc96dcbe06dbee773cfc48`。
+- **策略总表纠错：** 初始提交`40cc0f4b9fd5d00d000315baf45703a9e0d06e5d`；纠错提交`d0f09f5d7e873660916bc541f5ddf00869ec7958`，最终Blob `dd6f48d195b9e7116742c21fd5c716f6b671dc20`。
+- **状态同步：** PLAN V3.77提交`4e6657b8b895b60cb7f9c8dbbb373b39b13e5d9c`，Blob `b5f4c789846daf2216d2b35b15a39cfe5993b7c1`；AUTHORITY_INDEX提交`39b792fe669f0ca95c9ff3935f01d619dc92d296`，Blob `c5dc07ce5153002ea1d9c87dd194d4517cc1a653`；CURRENT提交`932a5fd6876ad04244ddbadba7762d8ff1a7fd48`，Blob `2138ff561e8f5355de25fb49793c70c0fa1d4ec3`。步骤1.4累计16/308，GL-012第十四批已完成，当前下一项GL-014。
+- **未执行/限制：** 未读取生产注册模式或邀请码密钥；未发起生产注册/登录；未新增邀请码账、注册审计、API或Schema；E2E/Live仍NOT_VERIFIED，G229保持G_HOLD_RETAINED，85保持NOT_VERIFIED，正式Reviewer待签。
