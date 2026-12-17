@@ -22,7 +22,7 @@
 本册继续使用唯一文档ID `MAB-B3-BLUEPRINT-01` 和原路径；本次重组只改变内容组织、章节定位和引用索引，不新建并列图册，不改变PLAN唯一施工计划权威，不改变MHKA/专业合同定义权。
 
 ### 0.2 权威关系、适用范围与PDW任务级例外
-#### 11.1 体验权威与禁止重新解释
+##### 11.1 体验权威与禁止重新解释
 
 1. **全局产品语义权威：** 产品行为、工作面身份、状态语义及全局体验原则由MHKA-02定义；`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md`是MHKA-02授权的唯一详细体验下位合同。
 2. **本专项体验验收依据：** Owner决策MAB-PDW-RETRANSLATION-01明确，PDW-00—06最终签收成果作为本专项产品体验验收依据，PDW-06 R4作为屏幕级布局/视觉/交互基线。该任务级授权覆盖本次阶段B原B3纠偏，不把PDW/R4提升为全局并列规范性定义权威，也不取代MHKA-00—05及专业合同的架构、知识、Agent、API、安全和工程约束。
@@ -32,11 +32,11 @@
 
 
 ### 0.3 原阅读与执行规则（继承原§0）
-### 0. 阅读与执行规则
+#### 0. 阅读与执行规则
 
 > **PLAN V1.43历史身份说明（已由V1.2当前状态取代）：** 本册V1.0是原B3初版施工图成果，原始38项Mapping与历史自检记录继续保留，不直接作废；本轮统一状态为ISSUED_PENDING_REVIEW。原B3-R独立阶段已取消：设计权威审查和B0/B1/B2继承复核分别在B0、B1、B2完成；本册由本轮B3在B0—B2准出后继承复核，实际修订受影响的Mapping/施工内容并形成最终施工图版本。本册当前不是最终施工基线，不得据此启动B4或阶段C。MAB-ENG-01资料库任务书不构成当前施工输入或独立权威。
 
-#### 0.1 本轮唯一输入与跨层继承
+##### 0.1 本轮唯一输入与跨层继承
 
 1. **B0现行权威：** 融合后的MHKA-00—05及其授权专业合同；产品体验以MHKA-02及其唯一详细体验下位合同为准。PDW总索引/R4/七份专项规范只作为签收来源和历史追溯证据；原B0.10/B0.11结论保留历史效力，不再作为当前体验规范入口。
 2. **B1最终结果：** 阶段B总报告V1.1 §B1.1—B1.9及附录A，原38项稳定Mapping、当前工程事实、E-01—E-65证据索引、全部HOLD/DEFER/NOT_RUN/NOT_VERIFIED。B1起始HEAD至本轮B3起始HEAD的13个提交仅修改AGENTS、CURRENT、AUTHORITY_INDEX、progress和阶段B总报告，没有生产源码、测试、迁移、PDW或专业合同变化；故B1源码/数据库只读事实按其精确证据范围继承，不升级为运行PASS。
@@ -45,7 +45,7 @@
 5. **PDW来源输入：** 使用当前PDW交付包总索引V1.3、R4 HTML当前Blob及七份专项规范作为设计来源定位/追溯；现行执行输入必须读取MHKA-02及其唯一详细体验合同、MHKA-03—05及适用专业合同。不得依赖PDW-00—PDW-06历史过程文件，不修改任何PDW签收成果。
 6. **原B3-R历史问题：** 只继承仍有效且已归入B3的PDW03-H13证据边补强、PDW05 U-006样例语义校正等事项；不重启B3-R，不把其旧Owner待决状态覆盖本轮Owner正式回执。
 
-#### 0.2 分类、双轴裁决与施工状态
+##### 0.2 分类、双轴裁决与施工状态
 
 实施性质与工程处理动作严格分轴，禁止混写：
 
@@ -71,7 +71,7 @@
 
 **本轮新增分类裁决：** 原38项B2分类统计保持历史。新增G-07为ADAPT_EXTEND+ADAPT，X-04为NEW_ENGINEERING+ADD。当前40项合计：实施性质UI_ONLY 5、ADAPT_EXTEND 14、NEW_ENGINEERING 11、HOLD 10、DEFER 0；工程动作KEEP 5、ADAPT 18、REPLACE 3、ADD 13、DEFER 1。所有HOLD/DEFER均作为前置条件、禁止事项、待授权依赖或验收门进入施工图；不得将其转化为已授权施工指令。
 
-#### 0.3 开发平台接手纪律
+##### 0.3 开发平台接手纪律
 
 1. 开始任何实际施工前，先由Owner按阶段C独立授权明确批次、代码/API/Schema/RLS/Runtime/CI/部署范围；B3本身不授权写入。
 2. 施工前读取本册对应Mapping、V1.1对应B2裁决、当前main精确文件SHA及专业合同。若Blob SHA变化，先做差异影响核验，不得照搬旧图。
@@ -128,9 +128,9 @@
 ## 1. 全平台设计基线与不可变原则
 
 ### 1.1 全平台统一目标结构与不变量（继承原§2）
-### 2. 全平台统一目标结构与不变量
+#### 2. 全平台统一目标结构与不变量
 
-#### 2.1 全局装配
+##### 2.1 全局装配
 
 目标装配关系（逻辑责任图，不是已批准的组件代码或Schema）：
 
@@ -154,7 +154,7 @@ RootLayout
 
 RootLayout只负责一次装配和共享视觉承载，不负责业务授权、Agent调度、任务持久化或知识生产。每个工作面只提供本面最小情境输入，不另挂Host。全局导航和账户入口只表达可达性；每个页面/API仍由服务端重新鉴权。
 
-#### 2.2 唯一真源与禁止复制
+##### 2.2 唯一真源与禁止复制
 
 | 对象/领域 | 唯一语义Owner/真源 | 其他工作面允许持有 |
 |---|---|---|
@@ -178,7 +178,7 @@ RootLayout只负责一次装配和共享视觉承载，不负责业务授权、A
 
 A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札记/兴趣/旅程不得混入L0—L5知识Truth、Studio项目资产或Admin治理审计。
 
-#### 2.3 身份与授权层级
+##### 2.3 身份与授权层级
 
 - **Principal**是稳定个人数据主体；**Account**是认证/登录账户；二者分离。旧user_id、email或roles数组不得单独推定Principal归属。
 - **AccountStatus**控制账户是否可用；停用/退出/会话过期必须使后续受控请求失效。
@@ -189,7 +189,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **Owner与Creator为同一人时的人文终签例外**不等于独立Reviewer验收，不等于独立Gate PASS；Creator/Operator不得代签独立资格。
 - 每个请求按当前Session→Principal/Account→目标对象→Owner/Project→ACTIVE Membership/具名Grant→对象当前状态/Revision/rights/G5逐项判定。前端显隐不构成服务端授权。
 
-#### 2.4 最小交接Envelope、Receipt与Checkpoint责任
+##### 2.4 最小交接Envelope、Receipt与Checkpoint责任
 
 1. 工作面适配器只提供当前用户可见且有权访问的typed object ref、精确Revision、当前Focus、来源引用、用户显式意图及ReturnAnchor；不上传整个个人空间或全量Project上下文。
 2. **ContextEnvelope产品语义**由MHKA-02及其唯一详细体验下位合同`MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §2.3定义；它只携带最小情境引用，不携带权限。TaskReceipt是产品层任务/用户可观察动作的回执，必须与专业执行回执区分；不得将TaskReceipt的机器字段或传输格式误当作ContextEnvelope语义权威。
@@ -198,7 +198,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 5. API_TOOL_CONTRACT §10.4负责ContextEnvelope/TaskReceipt的序列化、校验、鉴权和跨服务传输；MHKA-05及授权专业合同负责机器类型、服务端权限重核、持久化与Runtime实现；PERSISTENCE_BINDING_CONTRACT负责获授权后的物理字段、版本、审计和恢复映射。任何新增HTTP路径、字段、事件、Schema、迁移和存储均须另行授权。
 6. 目标端重新读取Session、对象、Revision、Owner/Project、Membership/Grant、G5、purpose、consumer、scope和rights；失效时拒绝恢复，不复活旧权限、缓存或租约。
 
-#### 2.5 状态、失败与恢复原则
+##### 2.5 状态、失败与恢复原则
 
 - 呈现、交互、产品任务、专业执行、资格/权限是不同状态轴。收起/静音不取消任务；取消必须显式且有服务端回执。
 - UNKNOWN/冲突/证据不足是合法结果，不得升级为确定史实或语义关系。
@@ -215,12 +215,14 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 
 ## 2. 全局架构与共享工程底座
 
+**职责分层：** 原§3.1只承担全局Mapping责任、覆盖范围、追溯与验收映射；原§11.2承载全局共享体验、唯一MoHen及Host相关屏幕级合同；原§11.10承载通用响应式与无障碍规则。三者各自职责不同，不构成并列重复定义。
+
 ### 2.1 全局体验底座Mapping施工责任（继承原§3.1）
-### 3.1 全局体验底座（G-01—G-07）
+#### 3.1 全局体验底座（G-01—G-07）
 
 > **当前状态解释（2026-12-06）：** 本节G-01/G-03/G-04/G-06映射正文中部分“当前工程事实”“当前未运行”等表述，形成于早期施工图核查时点，属于历史基线快照；不得覆盖V1.12 §11.2的最新事实回填、CURRENT.md及progress.md中MAB-STC-01-RECTIFY-01的后续证据。当前全局壳与Host实现参数以§11.2为准；本地真实浏览器证据为`LOCAL_BROWSER_VERIFIED`，不等于部署浏览器验证或Owner体验签收。G-05真实Runtime/Receipt/Checkpoint链仍为HOLD，未因UI整改而解除。
 
-#### G-01｜根级统一父壳与一次性全局装配
+##### G-01｜根级统一父壳与一次性全局装配
 
 - **Mapping/分类：** G-01；`UI_ONLY + ADAPT`。
 - **设计来源：** R4父壳；PDW-00 §10.15—§10.16。
@@ -233,7 +235,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **责任/依赖：** 前端共享壳Owner；依赖G-02/G-03/G-04/G-06；真实Host行为依赖G-05且另行授权。
 - **验收：** 六路由DOM中GlobalNav/Footer/MobileNav/MohenHost各最多一份；刷新/深链仍装配一致；无重复页尾、嵌套主壳或横向溢出；匿名/登录/多角色展示与服务端拒绝行为分离。当前均未运行，后续H-16/R-01。
 
-#### G-02｜HOME六视角、27项设计数据与L5/G5合法读模型接入
+##### G-02｜HOME六视角、27项设计数据与L5/G5合法读模型接入
 
 - **Mapping/最终裁决：** G-02；`ADAPT_EXTEND + ADAPT`。本轮按B1.3校准：G-02只负责HOME数据/读模型接入；历史导航职责全部并入G-03，不新增或重编号Mapping。
 - **设计来源：** PDW-06 R4 HOME整合表达；HOME V1.1 §9.1—§9.6；MHKA-02 §13.3、MHKA-03；PDW-00全局规范只作为共享壳输入。
@@ -247,7 +249,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **HOLD/DEFER：** 27项映射、主题隔离及G5 visual_stage未证前，不得宣称HOME Feed可用；D-02缺证据语义推荐保持DEFER。
 - **专业授权门：** 本B3仅形成施工图；任何API、读模型、G5资格、Schema、权限或生产接线修改均需对应专业Owner和阶段C批次授权。
 
-#### G-03｜全局桌面/移动导航、账户身份入口与页尾
+##### G-03｜全局桌面/移动导航、账户身份入口与页尾
 
 - **Mapping/最终裁决：** G-03；`UI_ONLY + ADD`。继承B2对原G-02桌面导航与原G-03移动导航的责任合并，不改变38项ID。
 - **设计来源：** R4全平台共享壳；全局底座V1.1；B0.2 Owner正式审核回执（2026-12-02）及B0.3 MHKA-02 §13.1。
@@ -263,7 +265,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **HOLD/DEFER：** 无产品原则HOLD；浏览器/多视口/辅助技术仍H-16 NOT_RUN。
 - **专业授权门：** 只允许未来UI批次在授权范围内施工；不得因导航接入修改身份、Role、Grant、RLS或服务端权限。
 
-#### G-04｜唯一MohenHost、Mark/Hint/Panel
+##### G-04｜唯一MohenHost、Mark/Hint/Panel
 
 - **Mapping/分类：** G-04；`NEW_ENGINEERING + ADD`。
 - **当前证据（2026-12-06 回填）：** 根 layout 已有唯一全局 Host 实例（Mark/Hint/Panel），支持 Docked/Overlay 双呈现与面板宽度调节；Live Runtime 事件链未接通，Live 只呈现白话离线态。Mark/Panel/Dock 精确屏幕参数见§11.2 回填表。E-28/E-29 的局部即时问答仍不是全局 Host。
@@ -276,7 +278,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **授权：** UI Host结构可作为未来UI施工图；真实Runtime、持久化、私有上下文和Provider接入须独立专业授权，当前H-11/H-07保持。
 - **验收：** 六路由仅一Host；任一页面切换不产生第二Agent；静音/收起不取消任务；匿名/跨Owner/撤权上下文拒绝；失败降级不影响主要内容。
 
-#### G-05｜ContextEnvelope、Receipt与Checkpoint
+##### G-05｜ContextEnvelope、Receipt与Checkpoint
 
 - **Mapping/分类：** G-05；`NEW_ENGINEERING + ADD`；H-11。
 - **目标行为：** 统一跨面最小上下文、任务事件、不可变Receipt与恢复Checkpoint；服务端维护任务真源。
@@ -285,21 +287,21 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **错误/恢复：** malformed/stale reference、unauthenticated、forbidden、revoked、conflict、runtime unavailable、partial result均不得静默成功；恢复时重读真源、重验权利和权限，不复用旧租约。
 - **验收：** 重复请求幂等；相同Root不会产生第二任务真源；Receipt可回溯原任务；Checkpoint恢复到精确对象/Revision；撤权后旧Envelope不能访问；用户取消/暂停有明确服务端语义。当前H-11/H-07 HOLD，NOT_RUN。
 
-##### G-04/G-05跨合同回执层级补充（本轮B3强制）
+###### G-04/G-05跨合同回执层级补充（本轮B3强制）
 
 - G-04只负责全局唯一Host的呈现/用户控制，不创建第二个Agent或新的Runtime。
 - ContextEnvelope产品语义、Agent Context Projection、API传输、MHKA-05机器实现及Persistence物理绑定的唯一责任关系见§2.4与§13.1；本节不另立定义。DelegationEnvelope/ExecutionReceipt/Checkpoint继续按AGENT_PRO专业合同定义，TaskReceipt与ExecutionReceipt保持分离。
 - TaskReceipt不是ExecutionReceipt；Checkpoint不是权限凭证；ContextEnvelope、ReturnAnchor、历史上下文和任务回执都不能授予对象访问权。
 - H-07/H-11保持阻断；真实Runtime、事件写入、Receipt/Checkpoint持久化、Provider调用和恢复均未执行/未验证。
 
-#### G-06｜Token、共享原语与可访问性
+##### G-06｜Token、共享原语与可访问性
 
 - **Mapping/分类：** G-06；`UI_ONLY + ADAPT`。
 - **当前证据（2026-12-06 回填）：** five-ui.css 的 Token 值与体验合同§1.3 一致，全局壳组件已按 Token 消费；全局类名局部覆盖只在 five-ui.css，工作面 CSS 未重定义全局类名。Token 消费映射与逐项验收见§11.2 回填表；辅助技术真实验证仍 H-16 NOT_RUN。
 - **施工处理：** KEEP可用色彩/字体/布局资产；ADAPT重复Token与状态样式；共享Button/Input/Focus/Loading/Empty/Error/ReducedMotion原语；不全盘替换工作面CSS。
 - **验收：** 颜色对比、焦点顺序、语义标题、读屏标签、键盘操作、触屏命中、320—1440视口、reduced-motion；静态CSS存在不能替代真实验收。
 
-#### G-07｜GlobalSearch与NotificationCenter（B-01）
+##### G-07｜GlobalSearch与NotificationCenter（B-01）
 
 - **Mapping/分类：** G-07；`ADAPT_EXTEND + ADAPT`；本轮新增Mapping。
 - **设计来源：** PDW全局底座B-01；MHKA-02下位体验合同§10。
@@ -314,7 +316,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 
 
 ### 2.2 全局底座、唯一MoHen与共享视觉合同（继承原§11.2）
-#### 11.2 全局底座与唯一MoHen
+##### 11.2 全局底座与唯一MoHen
 
 **屏幕结构**
 
@@ -384,7 +386,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 
 
 ### 2.3 响应式与无障碍通用规则（继承原§11.10）
-#### 11.10 响应式与无障碍
+##### 11.10 响应式与无障碍
 
 - Desktop：≥1280px；Tablet：768—1279px；Mobile：<768px；最小支持宽度320px。
 - 验收宽度：1440、1280、1024、768、390、320px。
@@ -394,17 +396,20 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 
 
 ## 3. 六个工作面及跨工作面施工合同
-### 3. 分工作面施工图
 
-### 11. PDW屏幕级施工合同
+**职责分层与去重规则：** 每个工作面先列原§3.x的Mapping责任、覆盖、状态、追溯和验收映射，再列原§11.x屏幕级产品与技术施工合同。Mapping条目不再作为第二套产品语义定义；具体结构、交互、状态、对象、数据、权限和屏幕级验收以对应屏幕级/技术合同为当前定义源。若原Mapping描述与细化合同重复，保留Mapping责任及稳定ID引用，不重复创设定义；如有冲突，按第0章权威链和专业合同裁决。原章节号仅作迁移追溯。
 
-### 3.6 WATCH与个人空间（W-01—W-05、P-01—P-03）
+#### 3. 分工作面施工图
+
+#### 11. PDW屏幕级施工合同
+
+#### 3.6 WATCH与个人空间（W-01—W-05、P-01—P-03）
 
 
 ### 3.1 HOME知识世界（H-01—H-02）
-### 3.2 HOME发现与策展（H-01—H-02）
+#### 3.2 HOME发现与策展（H-01—H-02）
 
-#### H-01｜HOME发现舞台与六视角策展Feed
+##### H-01｜HOME发现舞台与六视角策展Feed
 
 - **Mapping/分类：** H-01；`ADAPT_EXTEND + REPLACE`；REPLACE仅首页门户Hero/占位布局。
 - **当前证据：** E-27；首页为Hero、模式入口卡和占位内容。
@@ -415,7 +420,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **权限：** 首页公开内容与个性化内容分开；个性化若依赖私有行为，须先通过P-02/H-09/H-10授权。
 - **验收：** 六视角切换、横向漫游/暂停、卡片对象/来源正确、多尺度响应、无权内容不显示、无数据空态；无证据语义推荐保持D-02 DEFER。
 
-#### H-02｜漫游控制、对象身份与EXP返回
+##### H-02｜漫游控制、对象身份与EXP返回
 
 - **Mapping/分类：** H-02；`ADAPT_EXTEND + ADAPT`。
 - **目标行为：** 支持自动漫游/暂停、触控/键盘控制、减少动态偏好；进入EXP后恢复原策展组/卡片/焦点。
@@ -424,7 +429,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **异常：** 目标对象已删除/撤权/Revision变化时，不强行恢复旧卡片；回退至仍可访问的策展组或安全首页。
 - **验收：** 用户暂停后不自动恢复；键盘可操作；返回后焦点精确；失效引用安全降级；拒绝建议不改变舞台。
 
-#### 11.3 HOME｜历史知识世界与连续横向漫游
+##### 11.3 HOME｜历史知识世界与连续横向漫游
 
 **屏幕装配**
 
@@ -449,11 +454,11 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 HomeDiscoveryStage.tsx和home-perspectives.ts已具备视角状态、卡片和自动切换，但当前以视角切换为主，未完整复现R4连续横向轨道、附近线索覆盖、对象聚焦和27项Demo数据。该实现状态为FAIL/PARTIAL，不得沿用为最终体验验收结论。
 
 
-#### 11.3.1 HOME设计权威、版本冻结与唯一阅读路线（A）
+##### 11.3.1 HOME设计权威、版本冻结与唯一阅读路线（A）
 
 **本节为HOME施工的直接执行入口。** HOME施工执行方不得自行选择旧原型、从不同阶段摘取互相冲突的规则，或以当前代码现状反向定义设计。
 
-##### 权威实体与用途
+###### 权威实体与用途
 
 | 层级 | 唯一来源 | 当前核验身份 | 执行用途 |
 |---|---|---|---|
@@ -464,7 +469,7 @@ HomeDiscoveryStage.tsx和home-perspectives.ts已具备视角状态、卡片和�
 | 全局承载规范 | `tasks/implementation/PDW/PDW-00_全平台统一体验底座设计补强正式入口_V0.1.md` | 当前Blob `07b72d3ec958c2b569450212c8c51a65f88c142d`，内容版本V0.9 | 全局导航、页尾、移动导航、Token、唯一MoHen Host、响应式、焦点和无障碍规则 |
 | 全局底座已施工事实 | `tasks/results/MAB/墨痕_STC-01_全局体验底座唯一MoHenHost与Demo运行底座交付报告_20261205_V1.0.md` | Blob `274af6da76876dfb5aca31fec71864f626a690b4`；`STC-01_PASS_WITH_LIVE_HOLDS` | HOME施工复用已经完成的全局壳和Demo底座，不重做共享组件；Live Host仍按报告保持HOLD |
 
-##### 冲突优先级与禁止误读
+###### 冲突优先级与禁止误读
 
 1. R4是全平台最终屏幕基线；HOME V1.8.3及PDW-01 V0.3承担HOME主体的专项细节。两者分层继承，不互相替代。
 2. HOME主体必须完整继承V1.8.3；PDW-00只提供全局壳、共享Token、导航、Footer、移动底栏和唯一MoHen Host。不得把PDW-00六页面中性占位复制成HOME主体。
@@ -472,7 +477,7 @@ HomeDiscoveryStage.tsx和home-perspectives.ts已具备视角状态、卡片和�
 4. 不得采用PDW-01历史§19—§22双区发现舞台、被否定的旧原型、V0.1/V0.2视觉预览或旧门户布局作为施工基线。
 5. 任何当前代码注释、组件名称、既有页面结构、旧验收结论均低于本节设计合同；“代码中有组件”不代表“已实现R4体验”。
 
-##### 两条合法阅读路线
+###### 两条合法阅读路线
 
 - **施工图直读路线（首选）：** 读取本册§11.2、§11.3.1—§11.3.7、§12.1—§12.4、§13.1—§13.9（§13.4—§13.5仅用于确认Live数据/权限HOLD与授权边界，不构成数据库施工授权），以及§14中的G-02、H-01、H-02、C-01。上述章节构成HOME施工所需的完整执行合同；不得仅读§11.3原摘要。
 - **设计源核对路线：** 在上述施工图之外，按顺序读取R4完整HTML；PDW-01 §23.2—§24.6及§27；PDW-00 §9.2—§9.6及其正式签收状态；STC-01报告§1—§6。此路线用于需要核对原型视觉细节、源DOM或全局组件承载的情况，不要求重新研究PDW历史过程。
@@ -480,9 +485,9 @@ HomeDiscoveryStage.tsx和home-perspectives.ts已具备视角状态、卡片和�
 来源Blob SHA如发生变化，执行方必须先核对变更内容、确认是否改变设计语义，再更新本册/索引指针；不得静默换用“最新文件”或自行选取历史版本。
 
 
-#### 11.3.2 HOME视觉、空间与全局组件继承合同（B）
+##### 11.3.2 HOME视觉、空间与全局组件继承合同（B）
 
-##### 页面主体不可变结构
+###### 页面主体不可变结构
 
 - HOME首屏的主体是R4/V1.8.3连续横向策展漫游世界；进入HOME后直接遇见具体历史发现，不得先出现功能入口墙、巨型门户Hero或一排工作面入口卡。
 - 六个专题视角为同一知识世界中的策展分组；“漫游全部”是总览状态，不计入六个专题视角。
@@ -491,7 +496,7 @@ HomeDiscoveryStage.tsx和home-perspectives.ts已具备视角状态、卡片和�
 - 视角Dock/组别文字、轨道控制和附近线索入口属于HOME舞台内部交互，不得挤占或替代横向轨道。
 - HOME-01主导发现、HOME-02次级发现、HOME-03关系/比较、HOME-04材料观察、HOME-05时空与生活延展、HOME-06 EXP交接均为稳定职责；允许在同一连续舞台内组合呈现，不要求机械拆成六个独立纵向栏目。
 
-##### 视觉Token与样式继承
+###### 视觉Token与样式继承
 
 | 视觉角色 | HOME执行值/约束 |
 |---|---|
@@ -508,7 +513,7 @@ HomeDiscoveryStage.tsx和home-perspectives.ts已具备视角状态、卡片和�
 
 以上为HOME设计Token的执行映射；全局导航、Footer、按钮基础、焦点、边框、圆角和共享层级仍由PDW-00统一控制。不得在HOME另建一套全局Token，也不得为追求“统一”而把所有卡片做成同一模板。不得用生成式装饰图替代史料；示意、复原、处理图必须显式标记。
 
-##### 全局壳唯一装配
+###### 全局壳唯一装配
 
 STC-01已完成全局根布局装配，HOME只消费，不得重复实现：
 
@@ -523,12 +528,12 @@ STC-01已完成全局根布局装配，HOME只消费，不得重复实现：
 
 HOME舞台不得把GlobalNav、Footer、MobilePrimaryNav或MohenHost再包一层或重复呈现。桌面HOME的MoHen采用低干扰入口/提示/按需展开，不强制并排占据HOME发现舞台；移动端以全局浮层/抽屉呈现，避让底栏与安全区。Live Runtime未接通时，MoHen只显示STC-01定义的诚实HOLD状态，不伪造任务运行。
 
-##### 响应式基准
+###### 响应式基准
 
 必须核验：1440×900、1024×768、768×1024、390×844、320×720。320px不得产生页面级横向溢出。窄屏必须保留横向轨道的横向浏览能力，不得以改成纵向卡片流规避布局问题；移动端五项导航、安全区和MoHen抽屉不得遮挡卡片主要内容、控制入口或附近线索面板。
 
 
-#### 11.3.3 HOME交互行为合同与状态转换（C）
+##### 11.3.3 HOME交互行为合同与状态转换（C）
 
 | 行为 | 确定规则 | 验收结果 |
 |---|---|---|
@@ -557,7 +562,7 @@ HOME舞台不得把GlobalNav、Footer、MobilePrimaryNav或MohenHost再包一层
 字段命名应映射B3 §13.1公共类型，不得新建平行Envelope。恢复时重新读取并校验对象当前revision/资格。
 
 
-#### 11.3.4 HOME 27项Demo Fixture身份清单与Live资格隔离（D）
+##### 11.3.4 HOME 27项Demo Fixture身份清单与Live资格隔离（D）
 
 **27项是唯一设计Fixture身份集合，不是27个数据库实体、27个页面模块或27条可直接公开的知识资产。** 顺序以V1.8.3源码`allOrder`为准，必须原样保留：
 
@@ -607,7 +612,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - G5 visual_stage当前无合格记录、27项设计身份与真实内容映射未证明时，Live必须显示完整舞台+诚实空态/资格状态；不得伪造27条Live卡片、不得用Fixture填充Live。
 
 
-#### 11.3.5 HOME组件职责、当前代码事实与目标工程映射（E）
+##### 11.3.5 HOME组件职责、当前代码事实与目标工程映射（E）
 
 **当前main代码事实（本轮实际读取，均为静态源码核验，不等同浏览器运行PASS）：**
 
@@ -629,7 +634,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - ≤767px：视角 dock 与漫游控件按 R4 窄屏取值叠加 STC-01 固定主导航（56px＋安全区）高度，dock 左对齐让出墨痕标记位置；触屏隐藏方向键提示与左右按钮。
 - 证据层：`LOCAL_BROWSER_VERIFIED`＋`PRODUCTION_BUILD_VERIFIED`；部署浏览器矩阵、真机、屏幕阅读器与 Owner 签收仍 NOT_RUN。
 
-##### HOME组件责任目标
+###### HOME组件责任目标
 
 以下是必须实现的职责，不强制一职责一文件；文件拆分可由执行方在既有工程风格内决定，但不得改变职责、状态和交互：
 
@@ -644,7 +649,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 | HOME-07 全局Agent情境适配 | 仅向唯一MoHen Host提供HOME上下文 | 当前视角、焦点对象、用户明确问题、合法引用 | 更新全局Host情境；不创建第二Agent/Runtime |
 | HOME-08 全局Footer | 不属于HOME局部组件 | 无 | 由RootLayout唯一GlobalFooter承担 |
 
-##### 工程实现顺序（HOME范围）
+###### 工程实现顺序（HOME范围）
 
 1. 先保留STC-01已通过的全局RootLayout/导航/Footer/移动导航/MoHenHost/Demo底座；不得复制共享组件。
 2. 重组`apps/web/app/page.tsx`，使HOME主体直接呈现R4发现世界，不再以旧Hero和工作面入口卡墙作为主体验。
@@ -656,7 +661,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 8. 完成§11.3.7验收；未执行的浏览器/设备验证如实标记NOT_RUN，不得以源码检查代替。
 
 
-#### 11.3.6 STC-02范围边界与专业授权门（F）
+##### 11.3.6 STC-02范围边界与专业授权门（F）
 
 - STC-02中的HOME范围仅覆盖G-02、H-01、H-02及C-01 HOME→EXP。HOME自身的发现舞台、27项Demo、漫游、附近线索、对象聚焦、返回锚点属于本批次；不得遗漏。
 - C-01必须传递对象/主题typed refs、精确revision（对象适用时）、question/intent、source/evidence refs、focus和returnAnchor；目标EXP重新鉴权。交接不得传递资格、权限或私有原件。
@@ -667,7 +672,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - 任何与R4/V1.8.3的真实冲突，先记录原型位置、具体差异、用户体验影响、技术证据和最小替代方案，提交Owner；不得由施工执行方自行改设计。
 
 
-#### 11.3.7 HOME施工验收清单与准出证据
+##### 11.3.7 HOME施工验收清单与准出证据
 
 | 验收域 | 必须达到的结果 | 证据要求 |
 |---|---|---|
@@ -694,9 +699,9 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 
 
 ### 3.2 EXP对象驱动探索（X-01—X-04）
-### 3.3 EXP探索（X-01—X-04）
+#### 3.3 EXP探索（X-01—X-04）
 
-#### X-01｜探索舞台与逐边证据/时空/关系表达（PDW03-H13强制继承）
+##### X-01｜探索舞台与逐边证据/时空/关系表达（PDW03-H13强制继承）
 
 - **Mapping/最终裁决：** X-01；`ADAPT_EXTEND + ADAPT`。
 - **设计来源：** R4 EXP舞台；EXP规范V1.1 §9.1—§9.7；PDW03-H13正式关闭要求。
@@ -710,7 +715,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - **HOLD/DEFER：** PDW03-H13未关闭前，关系详情不得作为已验证关系；D-02语义推荐保持DEFER。
 - **专业授权门：** 不修改Route、API、Schema、RLS或知识关系真源；后续实现须EXP/Knowledge/API/Security授权及逐边正反测试。
 
-#### X-02｜Candidate、Focus/Claim/Source、Trail/Branch/Transition与Checkpoint
+##### X-02｜Candidate、Focus/Claim/Source、Trail/Branch/Transition与Checkpoint
 
 - **Mapping/最终裁决：** X-02；`NEW_ENGINEERING + ADD`；H-12；D-03继续DEFER；同时承载PDW03-H13证据边字段/校验。
 - **设计来源：** R4 EXP；EXP规范V1.1 §9.1—§9.7，尤其§9.4—§9.6。
@@ -724,7 +729,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - **HOLD/DEFER：** H-12未关闭前不开放完整持久化；D-03高级自动分支/复杂多Agent导演不进入当前最小范围。
 - **专业授权门：** 不新增Schema、API或Runtime；任何新增对象/事件/持久化须EXP/API/Persistence/Security/Agent专业Owner和阶段C批次授权。
 
-#### X-03｜EXP私有会话Owner-only与Operator Grant
+##### X-03｜EXP私有会话Owner-only与Operator Grant
 
 - **Mapping/最终裁决：** X-03；`HOLD + ADAPT`；H-10。
 - **设计来源：** R4 EXP个人化情境；EXP规范V1.1 §1—§7；Personal Space规范V1.1 §3/§8；MHKA-02/03。
@@ -738,7 +743,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - **HOLD/DEFER：** H-10保持HOLD，直至Owner-only/Grant/RLS/HTTP正反测试有真实回执。
 - **专业授权门：** 本轮不改helper、RLS、Grant、Session或数据库；后续需Security/EXP专业授权。
 
-#### X-04｜EXP历史空间证据S1—S5（B-02）
+##### X-04｜EXP历史空间证据S1—S5（B-02）
 
 - **Mapping/最终裁决：** X-04；`NEW_ENGINEERING + ADD`；本轮新增Mapping。
 - **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4；MHKA-03 §12。
@@ -754,7 +759,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - **HOLD/DEFER及解除条件：** H-18保持`PARTIAL / BLOCKED_REAL_DATA`，只阻断依赖真实空间数据/几何方法的高级能力启用，不阻断B3基础体验施工图准出。解除须具备真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/范围/控制依据/坐标参考/精度/不确定性，并完成生产数据正向验证。
 - **专业授权门：** 不补造坐标、控制点、精度、历史边界或来源权利；不强制套合；不安装PostGIS、不新增GIS服务/Schema/字段/写入入口、不回填生产数据。高级能力另需专业合同明确和Owner独立授权。
 
-#### 11.4 EXP｜对象驱动探索舞台
+##### 11.4 EXP｜对象驱动探索舞台
 
 **屏幕装配**
 
@@ -788,7 +793,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 
 
 
-#### 11.4.1 EXP设计权威、版本冻结与本地执行读取路线（V1.7）
+##### 11.4.1 EXP设计权威、版本冻结与本地执行读取路线（V1.7）
 
 **体验权威与适用边界**
 
@@ -821,7 +826,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 R4中的金泽水乡、桥梁、寺址、固定候选、图片与时间节点是签收原型的示例内容和交互夹具，不是生产知识库、Live Fixture或已获G5资格的历史结论。R4的本地JavaScript用于展示候选确认、Focus切换、分支、回退和观察等交互外观；其中内存数组、回退时pop/截断等原型实现不构成持久事件语义。实际状态/事件/恢复语义以PDW-03 §17.17及R6/R7工程映射为准，必须按本节追加式事件、幂等和版本合同施工。施工方必须复现交互结构和证据边界，不得将原型中的静态文案/脚本冒充开放式Agent推理或正式知识资产。
 
 
-#### 11.4.2 R4屏幕结构与视觉基线（不可降级）
+##### 11.4.2 R4屏幕结构与视觉基线（不可降级）
 
 EXP必须保持“单一探索主舞台 + 按需辅助组件 + 全局MoHen宿主”的结构：
 
@@ -846,7 +851,7 @@ EXP必须保持“单一探索主舞台 + 按需辅助组件 + 全局MoHen宿主
 - 最小宽度320px；验收宽度沿用§11.10：1440、1280、1024、768、390、320px；遵循Reduced Motion、键盘可达、焦点返回、44px触控目标及非颜色单一状态表达。
 
 
-#### 11.4.3 EXP对象驱动探索行为合同
+##### 11.4.3 EXP对象驱动探索行为合同
 
 EXP不是固定阶段流程。用户可从HOME主题、明确问题、对象/地点、合法来源锚点或直接探索进入；任何时刻可观察、提问、比较、回查、接受/拒绝建议、主动转向、回退、分支、暂停、恢复、返回来源或明确结束。
 
@@ -870,7 +875,7 @@ EXP不是固定阶段流程。用户可从HOME主题、明确问题、对象/地
 - 当没有可靠方向时允许停留当前Focus，不得为了“连续体验”补造关系、路线、位置、年代或因果。
 
 
-#### 11.4.4 八类核心状态对象、知识对象与身份引用
+##### 11.4.4 八类核心状态对象、知识对象与身份引用
 
 PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或八张表的直接命令：
 
@@ -894,7 +899,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 - 真实引用按§13.1 TypedRef；Demo引用必须dataMode=DEMO且使用demo:命名空间，禁止映射进Live。
 
 
-#### 11.4.5 事件、状态转换、幂等与回退合同
+##### 11.4.5 事件、状态转换、幂等与回退合同
 
 所有改变服务端持久状态的事件必须具备服务端派生Actor、event_id、idempotency_key、expected_session_version、request/correlation_id；服务端返回新stateVersion、状态摘要、真实事件回执和可恢复引用。版本冲突返回VERSION_CONFLICT/409；重复事件不得重复执行；无COMMITTED回执不得显示已提交。
 
@@ -917,7 +922,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 任何返回、刷新、恢复、并发冲突或来源修订变化，必须先恢复语义状态并重新核验权限/权利；不得把旧截图、旧缓存或失效媒资当作当前有效内容。
 
 
-#### 11.4.6 EXP组件责任、当前代码映射与改造落点
+##### 11.4.6 EXP组件责任、当前代码映射与改造落点
 
 以下组件名称按PDW-03行为合同定义目标职责；不要求为每个名称机械新增文件。优先在现有EXP工作面内原地改造，保持唯一组件Owner。
 
@@ -937,7 +942,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 禁止把组件名称、静态DOM、CSS类、原型交互或Adapter注册视为目标能力已实现。
 
 
-#### 11.4.7 EXP数据、API和持久化合同
+##### 11.4.7 EXP数据、API和持久化合同
 
 **当前生产代码/接口事实（起始main HEAD `1cf695b02dcc62b080115e01eafa4573b19b9f8e`）**
 
@@ -1006,7 +1011,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 - 所有恢复和读取重新核验Actor、Owner、对象Revision、SourceVersion、rights、qualification和撤权状态。客户端ContextEnvelope、ReturnAnchor、sessionStorage均不是权限凭证。
 
 
-#### 11.4.8 全局MoHen与EXP双组件协作契约
+##### 11.4.8 全局MoHen与EXP双组件协作契约
 
 - EXP舞台承担对象观察、Focus变化、Surface表达、候选选择、路径/分支和证据回查；MoHen承担全局视野、用户意图理解、证据解释、发现候选、跨工作面最小情境协作。
 - EXP不得创建本地第二Agent、第二聊天记录或独立Runtime；“问墨痕”只将合法对象引用/问题交给PDW-00唯一MohenHost。
@@ -1017,7 +1022,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 - Demo使用STC-01 DemoMohenAdapter与DemoSession；所有消息/候选/任务/Receipt持续标记simulated；退出Demo清理，不访问/api/**/Supabase/Storage/Provider。Live待P1-02/Owner与专业授权门。
 
 
-#### 11.4.9 证据、空间、时间、关系、比较与当代联系
+##### 11.4.9 证据、空间、时间、关系、比较与当代联系
 
 - 所有Surface由当前Focus和用户意图驱动，不固定为四个Tab。至少覆盖PDW-03 EXP-S01—S06：Relationship、Time、Spatial、Compare、PresentConnection、UnknownGap。
 - 关系Surface只显示有谓词/范围/Claim/Evidence引用的历史知识关系；用户导航关系与历史关系分开。关系图无稳定Evidence/Source ID或端点归属未核验时不得标为正式历史关系。
@@ -1030,7 +1035,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 - S1/S2/S3按现行证据/资格合同原义使用，必须与LIVE/DEMO/MOCK/PREVIEW数据模式、G5资格和运行状态分开。S1/S2/S3标签本身不授予Live展示资格；Demo Fixture不等于G5 PASS；Live只读G5合格数据。不得重定义S1/S2/S3或用它们替代Gate/rights。
 
 
-#### 11.4.10 跨工作面交接与返回锚点
+##### 11.4.10 跨工作面交接与返回锚点
 
 **HOME→EXP（C-01，STC-02本批负责）**
 
@@ -1050,7 +1055,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 - 不自动创建Project/正式作品，不自动写入个人兴趣/收藏/札记，不传递完整私聊历史、所有浏览轨迹或未授权媒资。目标工作面重新鉴权；相应Live能力按STC-03/04及专业授权门执行。
 
 
-#### 11.4.11 加载、空状态、异常、退出与响应式状态合同
+##### 11.4.11 加载、空状态、异常、退出与响应式状态合同
 
 每个EXP组件必须区分并可验收：loading、ready、empty、error、hold、not-connected、stale/revalidation-required；不得把权限拒绝、无数据、服务未接线和请求失败统一显示为“暂无内容”。
 
@@ -1071,7 +1076,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 桌面/平板/手机及窄屏遵循PDW-03 §14.8；所有辅助面板关闭后必须回到触发入口并保留Focus/路径；Escape关闭可关闭面板；关键状态用适当aria-live；减少动态效果时不损失主要交互。
 
 
-#### 11.4.12 EXP基线—当前工程差距与施工要求矩阵
+##### 11.4.12 EXP基线—当前工程差距与施工要求矩阵
 
 下表状态是基于起始main HEAD `1cf695b02dcc62b080115e01eafa4573b19b9f8e`的静态源码/合同核验，不是浏览器或生产运行PASS。
 
@@ -1098,7 +1103,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 **差距总体判断：** 当前EXP不是从零开始：关系/时间/空间只读摘要、会话创建/Owner检查、研究问答、局部证据表达、内存状态纯函数和STC-01统一Host基础均存在。但R4核心体验（对象驱动单舞台、动态Focus/Surface、用户确认候选、Trail/Branch服务端生命周期、证据随Focus同步、来源返回锚点）尚未形成完整生产闭环。当前X-01—X-04及C-01仍按§14原状态登记为PARTIAL；本表不擅自提升Mapping状态。
 
 
-#### 11.4.13 STC-02施工范围、授权边界与EXP验收矩阵
+##### 11.4.13 STC-02施工范围、授权边界与EXP验收矩阵
 
 **本批可施工范围（须Owner明确启动STC-02后）**
 
@@ -1146,9 +1151,9 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 
 
 ### 3.3 Studio研究与创作（S-01—S-04、M5-03）
-### 3.4 Studio研究与创作（S-01—S-04、M5-03）
+#### 3.4 Studio研究与创作（S-01—S-04、M5-03）
 
-#### Studio总体施工原则
+##### Studio总体施工原则
 
 Studio严格继承PDW-02签收U0—U4五阶段及双组件。用户决策阶段是产品流程，不替代D/L/G专业生产阶段。唯一生产主线仍为D00—D05、L0—L5、G0—G5及既有Runner/Registry；唯一作品正文仍为WorkRevision既有真源。
 
@@ -1172,7 +1177,7 @@ Creator / authenticated Session
 
 任何链段没有合法输入、权利、身份、独立资格或持久化回执，相关动作保持HOLD；不能跳过阶段或拼接不同作品形成成功演示。
 
-#### S-01｜U0—U4五阶段与双组件呈现
+##### S-01｜U0—U4五阶段与双组件呈现
 
 - **Mapping/分类：** S-01；`UI_ONLY + REPLACE`，仅替换Studio现有四阶段UI组织。
 - **当前证据（V1.8按当前main复核）：** StudioWorkbench已有五阶段标签及U Gate派生状态，但主DOM仍是chat/research/work三栏；五阶段导航不是五个可切换舞台。详见§11.5.1、§11.5.2、§11.5.9。
@@ -1181,7 +1186,7 @@ Creator / authenticated Session
 - **状态与回退：** 每个U门须明确待用户确认、已确认、拒绝/返回、因依赖HOLD；不得将页面进入视为用户确认。重新打开项目需从服务端状态重建。
 - **验收：** 五阶段可达；每个U门均可确认/拒绝/返回；U门与D/L/G不混淆；双组件唯一墨痕宿主，不出现Studio第二Agent。
 
-#### S-02｜User、Project、Owner与ACTIVE Membership
+##### S-02｜User、Project、Owner与ACTIVE Membership
 
 - **Mapping/分类：** S-02；`ADAPT_EXTEND + ADAPT`；依赖H-02/H-09。
 - **当前证据：** E-03/E-05；Projects API从Session取身份并用签名数据库会话，不信任请求体Owner；云端ACL/RLS和完整Membership未验证。
@@ -1191,7 +1196,7 @@ Creator / authenticated Session
 - **错误/并发：** 不存在/不属于当前用户/已停用Project均拒绝；Membership状态变更后下一请求重新检查；并发项目切换不允许把旧Project写入新任务。
 - **验收：** Owner正向；匿名、跨Owner、非ACTIVE成员、撤销成员、Project禁用均拒绝；重复委托不产生多Root；所有写操作记录精确Project与Session主体。Membership/Schema/RLS改动须独立授权。
 
-#### S-03｜唯一D/L/G生产链、Runner/Registry与13类资产
+##### S-03｜唯一D/L/G生产链、Runner/Registry与13类资产
 
 - **Mapping/分类：** S-03；`ADAPT_EXTEND + KEEP`；M5-01/H-01/H-02/H-06/H-07。
 - **当前证据：** E-04及E-23/E-26；Workbench调用既有research-tasks、production、resume、dispatch-authorizations等入口；专业合同明确唯一链。
@@ -1201,7 +1206,7 @@ Creator / authenticated Session
 - **异常：** 权利不足、原件缺失、资格失效、Runner不可用、未知Provider响应、重复请求、超时或部分失败均进入原合同定义的HOLD/对账/幂等恢复路径。
 - **验收：** 同一Root内D/L/G阶段绑定正确；不可越级；重复提交不产生重复资产/费用；Producer不能签发G；Reviewer独立；真实运行证据须按M5合同和单独授权取得。
 
-#### S-04｜DirectorPlan、研究Snapshot、WorkRevision、CAS与恢复
+##### S-04｜DirectorPlan、研究Snapshot、WorkRevision、CAS与恢复
 
 - **Mapping/分类：** S-04；`ADAPT_EXTEND + ADAPT`；H-02/H-06/H-08。
 - **当前证据：** E-04/E-19/E-21；相关API存在，Project/Delegation/Root/研究snapshot绑定及云端Schema/CAS/恢复未实测。
@@ -1212,7 +1217,7 @@ Creator / authenticated Session
 - **授权：** Schema差异和迁移属H-02，CAS/编辑/跨会话恢复属H-08；当前不授权变更。
 - **验收：** 同Project/Root/Plan绑定；精确source snapshot；CAS并发冲突；幂等重放；版本比较；恢复；部分媒资选择和rights检查；保存失败不丢失原Revision。
 
-#### M5-03｜H1/H2/H3与19组件的职责接线
+##### M5-03｜H1/H2/H3与19组件的职责接线
 
 - **Mapping/分类：** M5-03；`ADAPT_EXTEND + ADAPT`；H-08。
 - **当前证据：** E-25合同与E-04局部创作承载。
@@ -1221,7 +1226,7 @@ Creator / authenticated Session
 - **禁止：** 不由H1/H2/H3改写正式史实、签发G0—G5或建立第二作品正文；不把模型建议自动保存为已确认事实。
 - **验收：** 组件输出可回溯来源；UNKNOWN保留；用户拒绝不修改正文；确认编辑进入新WorkRevision；方法合同与D/L/G资格相互独立。
 
-#### 11.5 Studio｜五阶段创作舞台
+##### 11.5 Studio｜五阶段创作舞台
 
 **强制布局**
 
@@ -1249,11 +1254,11 @@ Creator / authenticated Session
 - 五阶段状态与D00—D05、L0—L5、G0—G5是不同维度；页面进入、阶段切换和Agent建议不构成资格通过或用户确认。
 
 
-#### 11.5.11 Studio五阶段视觉舞台设计完整性审查、M5能力映射与屏幕级施工补充（2026-12-10）
+##### 11.5.11 Studio五阶段视觉舞台设计完整性审查、M5能力映射与屏幕级施工补充（2026-12-10）
 
 **本节效力：** 本节是STC-03既有Studio工作面的定点补充，不新增STC任务、不改变40项Mapping、批次顺序、责任、依赖或专业授权门。它将R4已批准的五阶段体验转译为屏幕级施工合同，并以2026-12-10当前main源码及2026-12-09 M5真实接续审计校准工程事实。自本节发布起，Studio本地施工必须同时遵守§11.5.1—§11.5.10及本节；若旧段落中的当前代码描述、布局残留或M5接入状态与本节不一致，以本节较新的核验事实为准。不得把本节设计补全误读为M5能力已全部接通或生产链已通过。
 
-##### 11.5.11.1 审查基线、证据与权威关系
+###### 11.5.11.1 审查基线、证据与权威关系
 
 | 依据 | 当前main证据 | 本次用途与效力 |
 |---|---|---|
@@ -1266,7 +1271,7 @@ Creator / authenticated Session
 
 **设计裁决：** Studio现行结构为“一个中心视觉舞台＋五阶段旅程＋按需项目资料抽屉＋唯一全局墨痕”。五阶段切换的是同一项目上下文中的舞台内容，不是五套独立页面，也不是旧三栏的重新命名。资料抽屉是按需辅助信息，不得常驻成为第二主舞台。全局墨痕是唯一自然语言对话主体；舞台可提供结构化委托Brief、作品段落编辑等业务输入，但不得形成独立聊天线程、聊天气泡、聊天历史或第二个自然语言对话框。
 
-##### 11.5.11.2 当前工程事实与关键冲突
+###### 11.5.11.2 当前工程事实与关键冲突
 
 1. 当前StudioWorkbench.tsx已实现单一role=tabpanel中心舞台、五个可操作阶段入口、项目资料抽屉、U0—U4状态投影和唯一全局Host入口；E2E规格也断言同一时刻只有一个舞台。不得继续把当前工程描述成完整旧三栏布局。
 2. 当前代码仍残留.studio__col--chat、.studio__col--research、.studio__col--work等旧类名、旧“左/中/右栏”CSS注释及data-legacy-col属性。它们不能单独证明页面仍有三栏网格，但会继续向施工方传递错误布局语义。施工时应改为阶段/内容语义类名，或证明保留的纯样式类不再承载布局语义；删除误导性列注释和legacy标记，不得恢复旧三栏容器。
@@ -1277,7 +1282,7 @@ Creator / authenticated Session
 7. POST /api/studio/works/:id/revisions当前要求plan_id、expected_revision_no和可选rights_acknowledged；Live历史编辑函数曾提交body_text，恢复函数曾提交revision_id而Route接受source_revision_id。历史读取/恢复仍有H-08限制。不得在Live UI开放这两条不匹配路径前声称版本编辑/恢复已接通。
 8. POST /api/studio/works/:id/media-selection当前明确返回HOLD / media_selection_requires_current_rights_and_revision_binding；媒资候选列表不等于正式媒资选择和权利绑定能力。
 
-##### 11.5.11.3 五阶段舞台屏幕级施工定义
+###### 11.5.11.3 五阶段舞台屏幕级施工定义
 
 以下九项维度对五阶段逐一生效：①阶段目标；②首屏核心内容；③视觉组织；④信息表达；⑤判断与决策；⑥操作与反馈；⑦U0—U4关口；⑧异常与回退；⑨跨阶段衔接。每阶段不得只实现标题、进度条或文字占位。
 
@@ -1341,7 +1346,7 @@ Creator / authenticated Session
 8. **异常/回退：** 任一必要项HOLD/UNKNOWN、资格过期/内容变化、权利撤销、Revision非最新、项目权限失效、重复提交或服务超时，均禁用提交或显示未确定结果；必须可回创作/研究，不得生成“已交付”假状态。
 9. **衔接：** 将SubmissionSnapshot、精确WorkRevision、Project和必要证据引用交给既有Admin审核/资格链；审核决定、正式发布与WATCH消费继续由原M5链路承担。
 
-##### 11.5.11.4 五阶段与M5既有生产能力映射矩阵
+###### 11.5.11.4 五阶段与M5既有生产能力映射矩阵
 
 **状态定义沿用Owner本次任务指定的六种状态。** “真实运行状态”与“界面接入状态”分列；代码存在不等于运行通过，数据库有历史记录不等于当前正向链通过。
 
@@ -1357,7 +1362,7 @@ Creator / authenticated Session
 
 **运行证据边界：** 以上数据库数量为2026-12-09只读快照；D00—D05的68条RUNNING为历史遗留状态。当前尚无证据证明同一真实Project/Source/Original/Run/DirectorPlan/WorkRevision/SubmissionSnapshot在当前受控路径中完成持续的正向全链。生产运行状态不得从历史PASS、CI、Demo或静态代码推断。
 
-##### 11.5.11.5 五阶段原设计差距矩阵与补全裁决
+###### 11.5.11.5 五阶段原设计差距矩阵与补全裁决
 
 | 阶段 | 审查维度 | 原R4/规范与当前代码的明确程度 | 问题分类 | 具体差距 | 本节补全要求 |
 |---|---|---|---|---|---|
@@ -1390,7 +1395,7 @@ Creator / authenticated Session
 - B3旧§11.5.9代码状态矩阵是2026-12-06工程快照；本节M5矩阵及当前Blob证据取代其“当前状态”效力，历史记录不删除。
 - 旧CSS列类名和data-legacy-col不再具有产品布局权威；不得以类名继续复刻三栏。
 
-##### 11.5.11.6 全局墨痕、响应式与全状态规则
+###### 11.5.11.6 全局墨痕、响应式与全状态规则
 
 1. **唯一全局墨痕：** 所有自然语言持续对话、聊天气泡、聊天输入和聊天历史只属于全局MohenHost。舞台内允许结构化Brief、作品字段编辑、选择/确认控件；“请墨痕解释/澄清/改写”只调用全局Host，不在舞台内嵌聊天框。舞台只接收并呈现已形成的研究结果、方案、待确认事项和业务对象。
 2. **低干扰：** Host默认收起，不遮挡主舞台；用户主动唤起后按视口并列或覆盖展开；关闭/收起不改变任务状态。舞台与Host可共享精确Project/Task/WorkRevision上下文，但不共享聊天历史正文。
@@ -1401,7 +1406,7 @@ Creator / authenticated Session
 7. **阶段切换与回退：** 切换舞台只改变当前展示焦点，不清除Project/Task/Revision，不确认任何U门；回退需显示受影响的下游对象及重新确认范围；历史Revision、已取得原件和研究回执不得被静默覆盖。
 8. **Demo隔离：** DemoSession/Fixture只能用于显式测试；任何Demo状态必须标注Demo，零API调用不得计为Live能力；Live空态/HOLD不得由Fixture补位。
 
-##### 11.5.11.7 本地施工顺序与验收要求
+###### 11.5.11.7 本地施工顺序与验收要求
 
 本地执行方先回写GitHub main最新版本，再仅按本节及§11.5.1—§11.5.10实施Studio，不重新研究PDW，不重建M5，不修改Schema/Runner/Registry/Gate/Provider/权限或生产运行配置。施工顺序：
 
@@ -1427,7 +1432,7 @@ Creator / authenticated Session
 
 
 
-#### 11.5.1 Studio施工输入权威、最小读取路线与基线身份
+##### 11.5.1 Studio施工输入权威、最小读取路线与基线身份
 
 **唯一体验基线：**
 - R4整合HTML：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html；当前main Blob SHA 0102249b419409ee6696347db81ce9527b0e9435。Studio实际核对对象为DOM中的studioWorkspace、其R4专属CSS（.p2-wrap、.p2-journey、.p2-stage-root、drawer/modal）、五个阶段渲染入口p2VisualBrief/p2VisualResearch/p2VisualInsight/p2VisualCreate/p2VisualDelivery及其交互脚本。
@@ -1461,7 +1466,7 @@ Creator / authenticated Session
 上表SHA是本轮核验起始main的实体证据；后续执行施工时必须重新读取main并更新SHA，不得把本表当作未来提交后的固定SHA。
 
 
-#### 11.5.2 Studio的R4屏幕结构与组件装配合同
+##### 11.5.2 Studio的R4屏幕结构与组件装配合同
 
 **页面结构必须按R4组织：**
 
@@ -1491,7 +1496,7 @@ Creator / authenticated Session
 | GlobalMohenHost | 合法ContextEnvelope、Host状态、用户明确动作 | 唯一全局协作入口、确认/拒绝/任务/结果呈现 | Studio局部第二Agent |
 
 
-#### 11.5.3 五阶段与U0—U4人工决策关口状态合同
+##### 11.5.3 五阶段与U0—U4人工决策关口状态合同
 
 五阶段是用户创作旅程；U0—U4是Creator人工决策点；D00—D05、L0—L5、G0—G5是幕后专业生产/资格链。三者不得合并或互相代替。
 
@@ -1511,7 +1516,7 @@ Creator / authenticated Session
 - 所有阶段的拒绝、未知、超时、版本冲突和授权撤回均须有明确状态，不得把失败/未知响应显示为成功。
 
 
-#### 11.5.4 Studio数据对象、身份、版本与真实API契约
+##### 11.5.4 Studio数据对象、身份、版本与真实API契约
 
 **唯一真源与对象绑定：**
 - Project：project_id、owner_user_id、project_title、research_scope、lifecycle_status；Owner由服务端Session派生。Project访问先走现有Owner/ACL路径；完整Membership未被证明前不得自行创建Membership Schema。
@@ -1529,7 +1534,7 @@ Creator / authenticated Session
 - 当前已有部分真实服务，不代表所有恢复、历史正文读取、版本diff、媒资正式选择、U门持久化均完整；按§11.5.9矩阵逐项施工。
 
 
-#### 11.5.5 Studio Demo Fixture与Live边界
+##### 11.5.5 Studio Demo Fixture与Live边界
 
 **Demo：**
 - Studio Demo必须使用明确dataMode=DEMO的Fixture/Repository与DemoSession；每个Fixture对象有稳定demo ID、类型、项目归属、revision、来源/证据引用和可重置种子。
@@ -1544,7 +1549,7 @@ Creator / authenticated Session
 - 真实Agent Runtime接线仍受P1-02/E-04专业授权门；在授权前Host只显示NOT_CONNECTED/HOLD，不产生真实任务、事件或Receipt。
 
 
-#### 11.5.6 Studio与唯一MoHen Host协作合同
+##### 11.5.6 Studio与唯一MoHen Host协作合同
 
 - 唯一Host由全局AppShell挂载；Studio只注册SurfaceContextAdapter，不实例化局部Agent、第二消息线程或常驻聊天区。
 - Studio adapter的getContext应只输出当前合法Project、当前阶段、活动RootTask/ResearchTask、精确WorkRevision、必要Source/Evidence refs、dataMode和returnAnchor；不得传递全量私有材料或把客户端上下文当权限凭证。
@@ -1554,7 +1559,7 @@ Creator / authenticated Session
 - Studio主舞台中的“询问墨痕/查看建议”调用全局Host并传入最小上下文；用户可忽略建议，Agent不得自动修改事实、采纳Plan、保存WorkRevision或授权提交。
 
 
-#### 11.5.7 Studio/Admin/WATCH交接与STC边界
+##### 11.5.7 Studio/Admin/WATCH交接与STC边界
 
 - STC-03负责Studio生产源端和Admin治理工作面本身；不接管C-01、C-02、C-03、C-05，也不提前实施C-04端到端。
 - Studio→Admin→WATCH的C-04主责任属于STC-05。STC-03必须保证Studio可提供精确WorkRevision、SubmissionSnapshot、必要Source/Rights refs和提交回执；Admin必须保留独立Reviewer/Owner/Gate/Operator决策引用；WATCH由STC-05仅消费当前合法PublishedPointer指向的精确WorkRevision。
@@ -1563,7 +1568,7 @@ Creator / authenticated Session
 - STC-03可完成Studio/Admin内部的Demo交接模拟，但不得把Demo C-04标记为Live连接PASS；WATCH正式消费与C-04端到端验收仍由STC-05完成。
 
 
-#### 11.5.8 Studio异常、响应式与可访问性合同
+##### 11.5.8 Studio异常、响应式与可访问性合同
 
 | 场景 | 必须显示 | 状态保持/恢复 |
 |---|---|---|
@@ -1584,7 +1589,7 @@ Creator / authenticated Session
 - 本轮未执行真实浏览器/屏幕阅读器/触屏运行验收；这些在未来代码施工验收中必须有真实证据，不得用静态CSS存在宣称PASS。
 
 
-#### 11.5.9 Studio真实工程差距与施工矩阵
+##### 11.5.9 Studio真实工程差距与施工矩阵
 
 | ID/Mapping | R4/正式设计要求 | 当前main真实事实 | 判定 | 具体施工要求/工程落点 | 验收证据 |
 |---|---|---|---|---|---|
@@ -1600,7 +1605,7 @@ Creator / authenticated Session
 | STC03-S10 / Demo/Live | Demo完整可体验且与Live严格隔离 | StudioWorkbench挂载时直接调用/api；Demo网络守卫会拦截，页面没有完整独立Fixture分流 | NOT_IMPLEMENTED | 增加Studio DemoFixture/Repository/Session状态；保持网络守卫；Live只走真实API | Demo全旅程零/api/**；退出清理；Live无数据不回退Demo |
 
 
-#### 11.5.10 Studio施工批次、准出与禁止项
+##### 11.5.10 Studio施工批次、准出与禁止项
 
 **建议内部施工顺序（不新增STC编号）：**
 1. S-01舞台骨架与全局Host唯一接入：先替换三栏主体，建立五个阶段舞台和ProjectMaterialDrawer。
@@ -1628,13 +1633,13 @@ Creator / authenticated Session
 
 
 ### 3.4 Admin治理工作面（A-01—A-04）
-### 3.5 Admin治理工作面（A-01—A-04）
+#### 3.5 Admin治理工作面（A-01—A-04）
 
-#### Admin总体原则
+##### Admin总体原则
 
 严格继承PDW-04八工作区、四类主队列和六条治理路径。Admin负责治理任务的聚合、分派、复核、审计和发布操作呈现；不复制Studio生产链，不成为第二知识资产真源，不代替独立Reviewer或专业Gate。
 
-#### A-01｜八工作区、四队列导航组织
+##### A-01｜八工作区、四队列导航组织
 
 - **Mapping/分类：** A-01；`UI_ONLY + REPLACE`，仅替换九入口导航组织。
 - **当前证据（V1.8按当前main复核）：** AdminWorkbench已使用ADMIN_WORKSPACES呈现八工作区，LEGACY_ADMIN_ENTRIES保留九项历史入口映射；四队列配置存在但只有独立Reviewer作品审核路径部分接入。详见§11.6.1、§11.6.6、§11.6.11。
@@ -1642,7 +1647,7 @@ Creator / authenticated Session
 - **施工处理：** KEEP已存在的八工作区导航；REPLACE/补全各区内容、四队列首屏、任务详情和治理交互；KEEP已有业务API、Operator入口和分散治理服务。九项旧入口按legacy映射归位，不能静默删除其业务功能。
 - **验收：** 八工作区/四队列均有可追溯对象；旧入口功能不丢失；无重复治理真源；角色不匹配时服务端拒绝。
 
-#### A-02｜GovernanceTask、QualityReport、ImpactAssessment与Audit索引
+##### A-02｜GovernanceTask、QualityReport、ImpactAssessment与Audit索引
 
 - **Mapping/最终裁决：** A-02；`NEW_ENGINEERING + ADD`；H-13。
 - **设计来源：** R4 Admin八工作区；Admin规范V1.1 §9.1—§9.5。
@@ -1657,7 +1662,7 @@ Creator / authenticated Session
 - **专业授权门：** 不新增表、Route、RLS或权限；须Admin/API/Security/Persistence授权。
 - **本批回填（2026-12-10）：** 治理对象与动作账本已落成真实表（`control.quality_rules`／`approved_machine_checks`／`escalation_rules`／`check_runs`／`governance_actions`），审计三索引（跨域统一审计／质检报告聚合／迁移账本）已落地，动作只追加账本、不改源对象状态；队列仍为可重建投影，未建治理真源。工作区 `hold→partial`，H-13 仍挂；`check_runs` 尚无真实生产写入方，机审口径未签发。生产迁移已应用、线上实测通过（`LIVE_PRODUCTION_VERIFIED`）。
 
-#### A-03｜Owner责任、独立Reviewer与Gate分离
+##### A-03｜Owner责任、独立Reviewer与Gate分离
 
 - **Mapping/最终裁决：** A-03；`HOLD + KEEP`；H-01。
 - **设计来源：** R4 Admin；Admin规范V1.1 §3—§6/§9；M5发布与Gate合同。
@@ -1671,7 +1676,7 @@ Creator / authenticated Session
 - **HOLD/DEFER：** H-01/H-09保持HOLD。
 - **专业授权门：** 不启用Reviewer/Gate，不改权限/RLS；必须单独专业授权和真实非生产验证。
 
-#### A-04｜User Level、Membership、Grant、Invite与账户生命周期
+##### A-04｜User Level、Membership、Grant、Invite与账户生命周期
 
 - **Mapping/最终裁决：** A-04；`NEW_ENGINEERING + ADD`；H-13/H-14。
 - **设计来源：** R4账户/治理呈现；Personal Space规范V1.1 §5/§8.4；Owner于2026-12-02正式批准的B0.2回执。
@@ -1686,7 +1691,7 @@ Creator / authenticated Session
 - **专业授权门：** 不新增表/API、不改身份权限/RLS；须Security/API/Persistence和阶段C批次授权。
 - **本批回填（2026-12-10）：** Membership／GovernanceGrant／AccessRequest／Invite／AccessEvent 已落成真实表与 definer 函数，核验（运营）与决定（Owner，按 `OWNER_EMAIL`）分离、批准即落地 `project_memberships`、撤权／到期处置／邀请接受均写追加式审计；用户侧「项目与平台权限」已上线可提交申请与接受邀请（只建行、不授权）。H-14／H-09 仍保持；PersonalDataGrant 三项语义仍待 Owner 签认。
 
-#### 11.6 Admin｜治理工作台
+##### 11.6 Admin｜治理工作台
 
 **屏幕装配**
 
@@ -1715,7 +1720,7 @@ Creator / authenticated Session
 
 
 
-#### 11.6.1 Admin施工输入权威、最小读取路线与基线身份
+##### 11.6.1 Admin施工输入权威、最小读取路线与基线身份
 
 - R4整合HTML：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html；Blob SHA 0102249b419409ee6696347db81ce9527b0e9435。核对DOM #adminWorkspace、八工作区导航、四队列、治理任务详情、决策面板、审计时间线、六条路径及其JS交互。
 - PDW-04正式入口：tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md；Blob SHA 841610e20373b23a7762ec84bdbd3e26e6ea4a0e；正式关闭状态CLOSED / DESIGN_COMPLETE / HANDOFF_READY / SELF_CHECK_PASS / OWNER_APPROVED / IMPLEMENTATION_NOT_STARTED。读取§13、§16—§21，尤其§18.2—§18.6、§20.1—§20.3、§21.1—§21.3。
@@ -1727,7 +1732,7 @@ Creator / authenticated Session
 - 专业合同：本册§3.5 A-01—A-04、§12、§13.3—§13.9；MHKA-03—05、API_TOOL、PERSISTENCE_BINDING、SECURITY_ACCESS、KALC、AGENT及M5发布/Gate/身份合同。
 
 
-#### 11.6.2 R4 Admin屏幕结构、八工作区与四队列
+##### 11.6.2 R4 Admin屏幕结构、八工作区与四队列
 
 **R4首屏与层级：**
 1. 治理总览：待处理、风险、资格、近期决策和系统状态；指标必须有真实来源和时间，不得用静态数字冒充实时。
@@ -1749,7 +1754,7 @@ Creator / authenticated Session
 每条活动GovernanceTask只能有一个primary_queue；协作者是责任分派，不是第五队列。队列聚合是只读投影，必须引用原始表主键、版本和事件，不复制决定真源。Owner待决策源control.owner_reviews当前0行，Live队列必须真实为空；不得用Demo Fixture填充Live队列。
 
 
-#### 11.6.3 Admin治理任务、队列状态与决策动作合同
+##### 11.6.3 Admin治理任务、队列状态与决策动作合同
 
 **统一任务投影最小字段（目标读模型，不代表当前已实现）：**
 - task_id、primary_queue、task_type、source_ref、source_revision_ref、project_ref/work_ref、current_state、state_version；
@@ -1778,7 +1783,7 @@ Creator / authenticated Session
 B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/governance/tasks/{taskId}；动作目标路由为POST /api/admin/governance/tasks/{taskId}/actions。当前main尚未发现这三条统一GovernanceTask服务；它们是未来目标合同，不得在本次文档任务中创建Route或数据库对象。实际代码施工时先核对是否已有等价服务，避免重复建设。
 
 
-#### 11.6.4 六条治理路径与当前状态
+##### 11.6.4 六条治理路径与当前状态
 
 | 路径 | 必须完整表达的对象链/责任 | 当前main判定 | STC-03施工要求 |
 |---|---|---|---|
@@ -1792,7 +1797,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 六条路径中的Owner、Reviewer、Gate Authority、Operator、Agent、系统执行身份必须分离。Agent可以预检、汇总、提示证据缺口和提出建议；不得代替Owner/Reviewer/Gate作决定。Owner=Creator的人文终签例外也不等于Reviewer/Gate PASS。
 
 
-#### 11.6.5 Admin数据对象、权限角色与既有API
+##### 11.6.5 Admin数据对象、权限角色与既有API
 
 **必须复用的业务真源：**
 - 作品与发布：publication.works、publication.work_revisions、publication.submission_snapshots、publication.editorial_decisions、publication.published_pointers、publication.withdrawals及formal-publication-chain。
@@ -1837,7 +1842,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 新增表/Route/Schema/RLS/GRANT不属于本次施工图补全的实现动作，未来必须依专业合同和单独授权执行。
 
 
-#### 11.6.6 Admin当前main代码事实与工程差距
+##### 11.6.6 Admin当前main代码事实与工程差距
 
 | 工程对象 | 当前路径 | Blob SHA | 当前事实 |
 |---|---|---|---|
@@ -1866,7 +1871,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 9. 全局MoHen：Host唯一存在；Admin adapter未传选中任务/对象，动作和真实任务订阅未接通；Live保持HOLD。
 
 
-#### 11.6.7 Admin与唯一MoHen Host协作合同
+##### 11.6.7 Admin与唯一MoHen Host协作合同
 
 - Admin使用全局唯一MohenHost；不建立Admin专属Agent、局部常驻聊天或第二套治理决策助手。
 - Admin adapter在用户选中治理任务后，最小传递taskRef、source object/revision refs、primary_queue、当前工作区、当前操作者的服务端身份引用（不得传明文敏感凭据）和returnAnchor；当前代码typedObjectRefs为空，必须在Demo层先实现可验证情境。
@@ -1875,7 +1880,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - Demo模式用DemoSession和DemoMohenAdapter；Demo网络守卫持续开启，Admin Demo不得调用任何真实治理/发布/用户管理API。
 
 
-#### 11.6.8 Admin数据安全、RLS/GRANT与Live HOLD
+##### 11.6.8 Admin数据安全、RLS/GRANT与Live HOLD
 
 **当前安全基线（2026-12-11生产只读核验；与§13.5一致）：**
 - 11张非public业务表RLS关闭：control.artifact_content_columns、control.consumption_blocks、publication.editorial_decisions、publication.publication_schedules、publication.publication_snapshots、publication.withdrawals、studio.director_plans、studio.execution_control_events、studio.execution_controls、studio.submission_snapshots、studio.work_revisions。9张有Policy定义但RLS关闭；control.consumption_blocks与publication.publication_schedules无Policy。
@@ -1887,7 +1892,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 **本任务边界：** 只将上述问题准确写入施工合同与HOLD，不执行RLS启用、Policy/GRANT变更、Schema/Migration、Supabase写入、Storage、Runtime或部署。未来Live施工必须按P1-01/SECURITY/API/PERSISTENCE逐表授权；启用RLS前先收窄策略，不得“先开RLS后补策略”。没有真实数据库负向权限测试一律NOT_VERIFIED。
 
 
-#### 11.6.9 Admin异常、响应式与可访问性合同
+##### 11.6.9 Admin异常、响应式与可访问性合同
 
 | 场景 | 必须显示 | 恢复/禁止 |
 |---|---|---|
@@ -1908,7 +1913,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 本轮未执行真实浏览器/键盘/读屏/触屏运行验收，未来施工批次必须实测并保留证据。
 
 
-#### 11.6.10 Admin与跨工作面连接责任
+##### 11.6.10 Admin与跨工作面连接责任
 
 - STC-03完成Admin自身八工作区、四队列Demo体验和已授权Live分散业务服务的安全重组；不把STC-03文档补全视为治理服务已实现。
 - C-04 Studio→Admin→WATCH由STC-05端到端负责。STC-03只提供Studio精确提交源、Admin真实决策引用与PublishedPointer相关既有服务；WATCH消费、撤权后不可访问和跨面端到端由STC-05验收。
@@ -1916,7 +1921,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 不因STC-02本地施工已启动而改变STC-03准入条件；PLAN规定STC-02/03/04在STC-01通过后可按自身依赖并行。STC-02未完成不阻断STC-03自身施工图和不依赖STC-02的Studio/Admin能力；任何具体跨面引用未就绪时标记DEFER/HOLD，不虚构依赖已交付。
 
 
-#### 11.6.11 Admin真实工程差距与施工矩阵
+##### 11.6.11 Admin真实工程差距与施工矩阵
 
 | ID/Mapping | R4/正式设计要求 | 当前main真实事实 | 判定 | 具体施工要求/工程落点 | 验收证据 |
 |---|---|---|---|---|---|
@@ -1933,7 +1938,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 | STC03-A11 / Demo/Live | Demo完整模拟八区/四队列/六路径且与Live隔离 | Admin当前主要读取真实API；Demo专属治理Fixture/Repository未证实 | NOT_IMPLEMENTED | 增加独立Admin DemoFixture/Session；保留Demo网络守卫；Live空队列不注入Demo | Demo零/api/**；退出清理；Live只读真实源 |
 
 
-#### 11.6.12 Admin施工批次、准出与禁止项
+##### 11.6.12 Admin施工批次、准出与禁止项
 
 **建议内部施工顺序（不新增STC编号）：**
 1. 八工作区首屏和导航整理：保持已存在八区导航，先补齐各区职责、内容和返回行为，不再重复做九入口迁移。
@@ -2008,7 +2013,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 边界：管理台内不签发知识 G0—G5、不合并四类责任、不触碰生产库；两份迁移**只在本地隔离库应用**，生产迁移与应用须 Owner 单独授权。
 
 
-#### 11.6.13 Admin屏幕级施工图补充与设计符合性审计
+##### 11.6.13 Admin屏幕级施工图补充与设计符合性审计
 
 **新增受控依据：**
 - 专项审计：`tasks/results/MAB/attachments/MAB-STC-03-ADMIN-DESIGN-CONFORMANCE-AUDIT_20261210_V1.0.md`（Blob `23d3190ead3257893d1b7f6e7cb9e67863eee9b5`）。结论：`DESIGN_CONFORMANCE_FAIL / SCREEN_LEVEL_CONSTRUCTION_SUPPLEMENT_REQUIRED`。
@@ -2031,7 +2036,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 
 
-#### 11.6.14 Admin真实API到R4四队列的接续合同（2026-12-11）
+##### 11.6.14 Admin真实API到R4四队列的接续合同（2026-12-11）
 
 本节将现有Admin真实API/治理账本映射到R4四队列，不另建治理真源、不新建同义GovernanceTask领域表，也不把“有API”升级成“队列闭环已完成”。本节归STC-03既有责任；STC-06只做跨工作面集成回归。
 
@@ -2063,7 +2068,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 
 ### 3.5 Personal Space个人空间（P-01—P-03）
-#### P-01｜Personal Space五个体验区域与路由（受限）
+##### P-01｜Personal Space五个体验区域与路由（受限）
 
 - **Mapping/最终裁决：** P-01；`NEW_ENGINEERING + ADD`；H-14。
 - **设计来源：** R4 Personal Space；Personal Space规范V1.1 §8.1—§8.5；MHKA-02 F06。
@@ -2078,7 +2083,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - **专业授权门：** 不新增Schema/Route/API、不读取私有数据；需Personal Space/API/Security/Persistence及阶段C授权。
 
 
-#### P-02｜个人数据Owner、PersonalDataGrant唯一真源、RLS与撤回（HOLD）
+##### P-02｜个人数据Owner、PersonalDataGrant唯一真源、RLS与撤回（HOLD）
 
 - **Mapping/最终裁决：** P-02；`HOLD + ADD`；H-09/H-10/H-14。B2将历史HOLD/DEFER性质统一为HOLD，工程动作从DEFER调整为受授权门约束的ADD。
 - **设计来源：** R4 Personal Space；Personal Space规范V1.1 §3/§8.2—§8.5；B0.11及Owner正式批准回执。
@@ -2093,7 +2098,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - **专业授权门：** 本轮不新增Grant表/Route、不修改Schema/RLS/身份权限/Agent Runtime；后续需Security/API/Persistence/DB和Owner单独授权。
 
 
-#### P-03｜兴趣证据、Resume、Journey、收藏与札记（受限）
+##### P-03｜兴趣证据、Resume、Journey、收藏与札记（受限）
 
 - **Mapping/最终裁决：** P-03；`NEW_ENGINEERING + ADD`；H-14/H-15。
 - **设计来源：** R4 Personal Space；Personal Space规范V1.1 §8.2—§8.5；WATCH规范V1.1 §9.3。
@@ -2107,7 +2112,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - **HOLD/DEFER：** H-14/H-15保持；W-02/W-03前置未关闭时不接Watch进度。
 - **专业授权门：** 不新增Schema/服务/Agent个人读取；需Security/API/Persistence/WATCH/EXP及阶段C独立授权。
 
-#### 11.7.1 STC-04 Personal Space R4体验施工合同补充（V1.9）
+##### 11.7.1 STC-04 Personal Space R4体验施工合同补充（V1.9）
 
 **正式对象：** P-01 Personal Space五区体验；P-02 Principal/Account映射、PersonalDataGrant及私有数据治理；P-03兴趣确认、Resume、Journey、Save、Note；W-05个人侧收藏/札记/继续体验行为服务。C-05 WATCH↔Personal端到端连接及WATCH进度归STC-05；C-06通用Host底座归STC-01，STC-04只适配现有Host。不得把W-05理解为STC-04可改WatchGallery或watch_sessions。
 
@@ -2174,11 +2179,11 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 
 
-#### 11.7.2 G1｜Principal / Account身份模型与个人域Owner
+##### 11.7.2 G1｜Principal / Account身份模型与个人域Owner
 
 **身份语义Owner：** SECURITY_ACCESS_CONTRACT.md §12.1。2026-12-11生产已存在identity.principals与identity.principal_accounts，各3行；GET /api/personal/principal真实路由调用服务端ensure_current_principal并返回Principal状态/链接状态。以下字段/约束与当前生产物理Schema核对一致；身份完整性、跨Owner负向和生产角色权限仍须独立验收。
 
-##### 11.7.2.1 身份对象与边界
+###### 11.7.2.1 身份对象与边界
 
 | 对象 | 定义 | 不得混淆 |
 |---|---|---|
@@ -2193,7 +2198,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 依据：SECURITY_ACCESS_CONTRACT.md §1、§12.1—§12.3；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §1.2、§7.3；MHKA-03_Knowledge_World_and_Data_Architecture.md §2—§3。
 
-##### 11.7.2.2 目标表 identity.principals
+###### 11.7.2.2 目标表 identity.principals
 
 | 字段 | 类型 | 约束/语义 |
 |---|---|---|
@@ -2203,7 +2208,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 | closed_at | timestamptz | CLOSED时记录；不得因Account解绑而级联关闭 |
 | row_version | bigint | NOT NULL DEFAULT 1；CAS版本 |
 
-##### 11.7.2.3 目标表 identity.principal_accounts
+###### 11.7.2.3 目标表 identity.principal_accounts
 
 | 字段 | 类型 | 约束/语义 |
 |---|---|---|
@@ -2227,7 +2232,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 - 解绑只结束关联，不级联删除Principal、个人对象或Grant审计。
 - 映射创建、验证、解绑、暂停只允许受控Identity服务执行。
 
-##### 11.7.2.4 创建时机与Owner解析
+###### 11.7.2.4 创建时机与Owner解析
 
 **推荐创建时机：** 用户完成现有认证并通过Session验证后，首次进入需要持久化的Personal Space能力时，由服务端在受控事务/幂等流程中执行“确保Principal及Account映射”。不为匿名访问创建可共享Principal；不要求普通账户注册时提前创建未使用的个人域主体。
 
@@ -2243,13 +2248,13 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 ---
 
 
-#### 11.7.3 G2｜PersonalDataGrant授权对象、状态机与审计
+##### 11.7.3 G2｜PersonalDataGrant授权对象、状态机与审计
 
 **唯一语义Owner：** SECURITY_ACCESS_CONTRACT.md §12.2。API负责传递申请、确认、查询和撤回；Persistence负责物理字段、版本和审计映射；不得另造第二种授权语义。
 
 **当前生产实施状态（2026-12-11）：** personal.personal_data_grants 0行、personal.personal_data_grant_events 0行、grant_grantee_registry 0行、grant_purpose_registry 0行。GET/POST /api/personal/grants、POST /api/personal/grants/{grantId}/approve、POST /api/personal/grants/{grantId}/revoke、GET /api/personal/grants/{grantId}/events路由存在；approve路由当前明确返回503 GRANT_ACTIVATION_HOLD，代码注释仍引用PLAN V1.72；revoke路由真实存在但当前无Grant行可撤回。没有suspend HTTP Route。POST申请必须命中受托方/用途注册表，当前两个注册表为空，故不能把Grant创建/激活/消费判定为已运行。P-02为PARTIAL；授权粒度/默认期限仍待Owner签认，保持默认DENY。
 
-##### 11.7.3.1 目标表 personal.personal_data_grants
+###### 11.7.3.1 目标表 personal.personal_data_grants
 
 | 字段 | 类型 | 约束/语义 |
 |---|---|---|
@@ -2276,7 +2281,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 data_scope固定由data_categories、source_types、resource_refs、include_user_authored_content组成。scope_mode=EXACT_RESOURCE时必须提供一个或多个完整typed ref；scope_mode=CATEGORY时必须提供明确的数据类别与源类型白名单。空数组表示不授权该范围，绝不解释为通配符；不存在“全部个人数据”隐式范围。札记正文属于用户创作内容，默认不包含，必须单独显式授权。
 
-##### 11.7.3.2 授权粒度与默认期限（推荐方案，待Owner签认）
+###### 11.7.3.2 授权粒度与默认期限（推荐方案，待Owner签认）
 
 **推荐方案：** 默认采用“受托方 × 用途 × 数据类别 × 源对象类型 × 动作 × 期限”的组合授权；新建授权默认EXACT_RESOURCE，即只授权当前明确选中的对象及其精确Revision。用户主动选择持续性个人服务时，才允许CATEGORY范围，并要求逐项显示数据类别、源类型和动作。
 
@@ -2288,7 +2293,7 @@ data_scope固定由data_categories、source_types、resource_refs、include_user
 
 依据：SECURITY_ACCESS_CONTRACT.md §12.2—§12.5；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §7.3、§8.2；PERSISTENCE_BINDING_CONTRACT.md §6.1「H Agent与授权」；PDW-05 R2 §8.9、§10.4。
 
-##### 11.7.3.3 状态机与生命周期
+###### 11.7.3.3 状态机与生命周期
 
     REQUESTED --用户明确批准--> ACTIVE
     REQUESTED --用户拒绝-----> REJECTED
@@ -2307,7 +2312,7 @@ data_scope固定由data_categories、source_types、resource_refs、include_user
 - Agent异步任务在每个读取批次、工具调用、写入副作用提交前重验；撤回竞态下尚未提交的副作用必须取消。
 - 已产生的合法审计保留；由Grant产生的派生推断按授权范围和保留政策标记失效/删除，不删除源业务对象。
 
-##### 11.7.3.4 当前注册表与追加式审计表
+###### 11.7.3.4 当前注册表与追加式审计表
 
 当前personal.grant_grantee_registry字段为grantee_ref PK、grantee_type、display_name、enabled、created_at；grantee_type受AGENT/INTERNAL_SERVICE/HUMAN_DELEGATE约束。personal.grant_purpose_registry字段为purpose_code PK、description、allowed_actions、enabled、created_at。两表当前均0行；其RLS Policy对mohen_app_runtime的SELECT条件为false，不能由普通Runtime自行读取或写入。须由受控Owner/治理流程登记有效受托方与用途后，Grant请求才可能通过校验。当前默认DENY不变。
 
@@ -2330,7 +2335,7 @@ data_scope固定由data_categories、source_types、resource_refs、include_user
 
 事件表当前0行；生产RLS Policy仅允许mohen_app_runtime按当前Principal SELECT，未配置Runtime INSERT Policy。追加必须通过受控服务/安全函数路径，不得由前端或普通Runtime直接写表。本人可读取最小授权事件投影；禁止Runtime UPDATE/DELETE/TRUNCATE。消费审计只记录Grant、用途、动作、引用和时间，不复制被读取内容。
 
-##### 11.7.3.5 消费端每次重验
+###### 11.7.3.5 消费端每次重验
 
 每次个人数据读取、Agent推断、摘要、缓存命中、异步任务恢复、工具调用或副作用提交，服务端必须重新验证：可信Session → Account → Principal；真实grantee身份；data category、typed ref、精确Revision、purpose、action；Grant状态/期限/策略版本/范围；源对象当前Owner、ProjectMembership、发布指针、Revision、rights、qualification与撤权状态。缓存键必须包含Principal、grantee、purpose、Grant版本、源对象Revision和授权有效时点；撤回/到期/Revision失效后不得复用。Context、Grant ID、历史记录和客户端状态不是授权凭证。
 
@@ -2339,13 +2344,13 @@ data_scope固定由data_categories、source_types、resource_refs、include_user
 ---
 
 
-#### 11.7.4 G3｜PersonalSave / PersonalCollection / PersonalActionNote / Tag对象模型
+##### 11.7.4 G3｜PersonalSave / PersonalCollection / PersonalActionNote / Tag对象模型
 
 **统一原则：** 四类对象均由Principal拥有，只保存源对象typed ref、精确Revision和必要展示摘要；不复制作品、知识资产、Studio项目资产或治理正文。Studio Project内research_collection / reading_note继续是项目资产，禁止共用Personal表、Owner、生命周期或API。
 
 **当前生产实施状态（2026-12-11）：** G3表/API/Repository真实存在；personal_saves 3行、personal_collections 8行、personal_collection_items 1行、personal_action_notes 7行、personal_tags 8行、personal_tag_assignments 1行、write_receipts 12行。personal.typed_ref_registry当前仅1行：work_revision（revision_required=true，允许saves/collections/notes，enabled=true）；knowledge_asset_revision尚未注册，不能宣称知识资产收藏/札记已开放。G3为PARTIAL，现有表/API/Repository必须KEEP/ADAPT，不得重建。
 
-##### 11.7.4.1 typed ref标准
+###### 11.7.4.1 typed ref标准
 
 当前生产personal.typed_ref_registry字段为source_type PK、revision_required、allowed_for_saves、allowed_for_collections、allowed_for_notes、enabled；注册表只有work_revision一项。新增source_type必须由源模块资格/Revision/权限合同批准后登记，不得在前端硬编码放开。
 
@@ -2363,11 +2368,11 @@ data_scope固定由data_categories、source_types、resource_refs、include_user
 
 依据：PERSISTENCE_BINDING_CONTRACT.md §6.1、§6.4；MHKA-03_Knowledge_World_and_Data_Architecture.md §2—§3；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §7.2、§8.2—§8.3、§9。
 
-##### 11.7.4.2 公共字段、约束与写入规则
+###### 11.7.4.2 公共字段、约束与写入规则
 
 四类主表共用principal_id、created_at、updated_at、row_version及按表适用的deleted_at。principal_id由服务端映射，不接受客户端Owner；可变对象更新必须携带expected_version并执行CAS；删除是个人关系删除，不删除源对象。metadata只存必要展示元数据，不能存源正文、权限快照或授权凭证。
 
-##### 11.7.4.3 personal.personal_saves（PersonalSave）
+###### 11.7.4.3 personal.personal_saves（PersonalSave）
 
 | 字段 | 类型 | 约束/语义 |
 |---|---|---|
@@ -2384,7 +2389,7 @@ data_scope固定由data_categories、source_types、resource_refs、include_user
 
 唯一性：(principal_id, source_type, source_id, source_revision, relation_type)部分唯一索引，仅覆盖未删除记录。不同Revision可保留为不同关系，不自动跟随最新版。索引：(principal_id, status, updated_at DESC)、(principal_id, source_type, created_at DESC)及源引用组合索引。重复POST通过幂等回执返回既有记录，不生成重复行。
 
-##### 11.7.4.4 personal.personal_collections 与 personal.personal_collection_items
+###### 11.7.4.4 personal.personal_collections 与 personal.personal_collection_items
 
 personal.personal_collections字段：
 
@@ -2420,7 +2425,7 @@ personal.personal_collection_items字段：
 
 依据：PERSISTENCE_BINDING_CONTRACT.md §6.1「C体验与收藏」「G收藏札记」；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §7.2、§8.3；PDW-05 R2 §8.4、§8.6、§9。
 
-##### 11.7.4.5 personal.personal_action_notes（PersonalActionNote）
+###### 11.7.4.5 personal.personal_action_notes（PersonalActionNote）
 
 | 字段 | 类型 | 约束/语义 |
 |---|---|---|
@@ -2447,13 +2452,13 @@ personal.personal_collection_items字段：
 
 依据：PERSISTENCE_BINDING_CONTRACT.md §6.1「G收藏札记」；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §7.2、§8.3；PDW-05 R2 §8.4、§8.6、§8.9、§10.4。
 
-##### 11.7.4.6 personal.personal_tags 与 personal.personal_tag_assignments
+###### 11.7.4.6 personal.personal_tags 与 personal.personal_tag_assignments
 
 personal.personal_tags字段：tag_id uuid PK、principal_id uuid NOT NULL、tag_name text NOT NULL、normalized_name text NOT NULL、color_token text NULL、created_at/updated_at timestamptz、row_version bigint、deleted_at timestamptz NULL。normalized_name由服务端统一规范化；唯一索引(principal_id, normalized_name)仅覆盖未删除标签；普通索引(principal_id, updated_at DESC)。颜色只能引用UI Token白名单。
 
 personal.personal_tag_assignments字段：assignment_id uuid PK、principal_id uuid NOT NULL、tag_id uuid NOT NULL、target_type text NOT NULL、target_id uuid NOT NULL、created_at timestamptz NOT NULL。target_type仅允许SAVE / COLLECTION / ACTION_NOTE；复合FK/事务约束保证Tag和目标对象同属Principal；唯一索引(principal_id, tag_id, target_type, target_id)。删除Tag只解除关联，不删除目标对象。
 
-##### 11.7.4.7 Revision、摘要与源对象失效
+###### 11.7.4.7 Revision、摘要与源对象失效
 
 - 每条版本化源引用必须绑定精确Revision；不允许仅存稳定source_id后自动切换最新版。
 - 源Revision撤回、删除、资格/rights失效时，个人关系和用户自写札记保留；源内容展示和恢复入口阻断，并标记SOURCE_INVALID/不可访问。
@@ -2466,9 +2471,9 @@ personal.personal_tag_assignments字段：assignment_id uuid PK、principal_id u
 ---
 
 
-#### 11.7.9 验收矩阵、Owner产品语义建议与施工交接
+##### 11.7.9 验收矩阵、Owner产品语义建议与施工交接
 
-##### 11.7.9.1 负向验收矩阵（目标测试，当前NOT_RUN）
+###### 11.7.9.1 负向验收矩阵（目标测试，当前NOT_RUN）
 
 | ID | 场景 | 操作 | 预期 |
 |---|---|---|---|
@@ -2505,7 +2510,7 @@ personal.personal_tag_assignments字段：assignment_id uuid PK、principal_id u
 
 所有用例须在获授权隔离环境/真实PG/API链路执行。单测、Mock、DemoSession或静态检查不能替代真实RLS/GRANT和消费端重验。未运行标NOT_RUN；证据不足标NOT_VERIFIED/HOLD，不得写PASS。
 
-##### 11.7.9.2 三项产品语义建议（仍待Owner签认，不由工程侧擅自定稿）
+###### 11.7.9.2 三项产品语义建议（仍待Owner签认，不由工程侧擅自定稿）
 
 | 待签认语义 | 推荐方案 | 对体验与工程的影响 | 未签认前默认边界 |
 |---|---|---|---|
@@ -2515,7 +2520,7 @@ personal.personal_tag_assignments字段：assignment_id uuid PK、principal_id u
 
 **给Owner的判断方式：** 三项建议分别对应“札记能写在哪里”“墨痕能在多大范围/多久使用个人数据”“专题集能否把不同类型的历史对象放在一起”。推荐方案均采取可扩展但默认收紧的方式；不要求Owner判断表结构或SQL。
 
-##### 11.7.9.3 与既有工程事实的不一致清单
+###### 11.7.9.3 与既有工程事实的不一致清单
 
 1. Principal/Account映射：当前无已确认的Principal物理表和映射服务；public.users(user_id)仅为既有目标候选FK，真实主键/认证映射尚须只读核验。
 2. PersonalDataGrant：当前无已证明的完整Grant表、状态迁移、到期守卫、撤回失效与消费审计闭环；默认DENY继续生效。
@@ -2527,7 +2532,7 @@ personal.personal_tag_assignments字段：assignment_id uuid PK、principal_id u
 8. API：当前/api/auth/me不是Principal映射或Personal领域API；本节列出的Personal端点是目标候选，不表示Route已存在。
 9. 本次只新增/修订施工图，不修改生产代码、Schema、Migration、RLS、GRANT、Storage、Agent Runtime或部署。
 
-##### 11.7.9.4 与旧版B3及PLAN的衔接
+###### 11.7.9.4 与旧版B3及PLAN的衔接
 
 - 本节11.7.2—11.7.9作为§11.7 Personal Space唯一详细G1/G2/G3数据模型合同；不另建平行施工图，不复用旧DRAFT编号。
 - B3 §13.4旧identity.account_principals / personal.personal_records / personal.personal_events为早期聚合候选，现由本节明确的PrincipalAccount、Grant审计事件和四类个人对象表取代；不得与新模型并行创建。§13.3旧/api/personal/records泛化候选不再作为四类对象的唯一API入口；具体操作以§11.7.7为准。§13.5一般安全要求继续有效，个人域细化矩阵以§11.7.6为准。
@@ -2539,7 +2544,7 @@ personal.personal_tag_assignments字段：assignment_id uuid PK、principal_id u
 
 
 
-#### 11.7.10 P-03兴趣脉络、继续体验与我的旅程Live服务缺口合同
+##### 11.7.10 P-03兴趣脉络、继续体验与我的旅程Live服务缺口合同
 
 **设计语义来源：** R4唯一体验基线；PersonalSpace个人兴趣脉络与继续体验技术规范V1.1 §8.1—§8.5；本册§11.7.1—§11.7.7；specs/API_TOOL_CONTRACT.md §10.1。下列对象语义已定义，但不代表当前存在对应物理表、Repository或HTTP Route。
 
@@ -2560,17 +2565,17 @@ personal.personal_tag_assignments字段：assignment_id uuid PK、principal_id u
 **V1.23当时的缺口状态说明：** 当时正式设计只冻结对象语义和逻辑操作，未冻结物理表、字段、Route及响应Schema；该缺口现由§11.7.11补齐。§11.7.11仅定义本地隔离施工的最小增量模型和API合同，不代表这些表/Route已经存在或生产已获DDL/RLS/GRANT授权。P-03仍归STC-04；STC-06不得接管其开发责任。
 
 
-#### 11.7.11 P-03兴趣脉络、继续体验与我的旅程｜本地施工级技术合同（V1.24）
+##### 11.7.11 P-03兴趣脉络、继续体验与我的旅程｜本地施工级技术合同（V1.24）
 
 **定位：** 本节将§11.7.10的语义缺口收敛为STC-04可直接执行的本地施工合同。沿用R4、PersonalSpace技术规范V1.1 §8.1—§8.5、PERSISTENCE_BINDING_CONTRACT §6.1/§6.5、API_TOOL_CONTRACT §10.1、SECURITY_ACCESS_CONTRACT §12.1—§12.5；不新增产品原则、不改变五区体验。P-03始终归STC-04；STC-06只做最终集成验证，不接管开发。下列新增表/Route是目标设计，不是当前生产事实。
 
-##### 11.7.11.1 现有能力复用与预检
+###### 11.7.11.1 现有能力复用与预检
 
 复用且不得重建：`identity.ensure_current_principal()`/`identity.current_app_principal_id()`及Principal API；`personal.personal_data_grants`与既有Grant API；`personal.typed_ref_registry`；`personal.write_receipts`；G3 Save/Collection/Note/Tag表、API和`personal-objects-repository.mjs`。EXP/WATCH/Studio的任务、Session、Checkpoint继续由源模块持有，Personal只保存引用和恢复索引。
 
 施工前只读核对`apps/web/app/api/personal/**`、`apps/web/lib/personal-api.ts`、`packages/data-access/src/personal-objects-repository.mjs`、Personal相关Migration及本地隔离PG目录，确认P-03同义表/Route/Service不存在；若发现等价实现必须复用。不得全仓库漫游，不得连接生产库执行写入。
 
-##### 11.7.11.2 最小物理模型
+###### 11.7.11.2 最小物理模型
 
 新增对象均置于现有`personal` Schema，Owner统一为`principal_id`并FK至`identity.principals`。时间由服务端写入；不复制Account、Membership、源对象正文、M5任务状态或源Checkpoint。
 
@@ -2585,7 +2590,7 @@ personal.personal_tag_assignments字段：assignment_id uuid PK、principal_id u
 
 所有业务表按principal_id建立Owner与本人列表索引；状态字段CHECK白名单；活动Topic按Principal+规范化title唯一；Relation同Owner/方向/类型活动唯一；Resume按Principal+source ref+Checkpoint ref去重；Journey按Principal+updated_at索引。JSONB须服务端Schema校验、限制大小/深度/数组数，不接受任意HTML、外部URL、凭证或源正文。新增Migration前查PG目录和Migration Ledger；同义对象优先复用；Migration可重入、可验证、可回滚，只能先用于本地隔离PG，禁止本地施工阶段应用生产库。
 
-##### 11.7.11.3 API资源合同与代码落点
+###### 11.7.11.3 API资源合同与代码落点
 
 复用`apps/web/lib/personal-api.ts`的Session→Principal、no-store、Owner覆盖拒绝、TypedRef校验和错误映射；Repository复用`createAppTransaction`、`identity.current_app_principal_id()`、`personal.write_receipts`。新增：`packages/data-access/src/personal-experience-repository.mjs`、`apps/web/lib/personal-experience-api.ts`、`apps/web/lib/personal-resume-source-registry.ts`；纯类型/领域常量进入`apps/web/lib/personal-behavior-contract.ts`和`apps/web/lib/personal-space.ts`。不得改写G1—G3既有Repository/API。
 
@@ -2612,20 +2617,20 @@ personal.personal_tag_assignments字段：assignment_id uuid PK、principal_id u
 
 创建/命令须带UUID Idempotency-Key；更新/决定/命令须带正整数expected_version。相同Key+相同Digest回放原资源/Receipt；同Key不同Digest返回409 IDEMPOTENCY_KEY_REUSED；CAS冲突返回409 VERSION_CONFLICT；UNKNOWN_COMMIT_RESULT先查write_receipts，不得盲重试。成功响应含ok、资源、row_version、receipt_id、replayed。错误码至少含AUTH_REQUIRED、RESOURCE_NOT_FOUND、PRINCIPAL_MISMATCH、GRANT_DENIED、TYPED_REF_INVALID、SOURCE_REVISION_INVALID、CHECKPOINT_INVALID、SOURCE_NOT_READY、RECOVERY_BLOCKED、RETURN_ANCHOR_INVALID、CANDIDATE_NOT_PENDING、JOURNEY_INVALID_TRANSITION、VERSION_CONFLICT、IDEMPOTENCY_KEY_REUSED、PERSONAL_SERVICE_UNAVAILABLE。
 
-##### 11.7.11.4 源模块Checkpoint适配器
+###### 11.7.11.4 源模块Checkpoint适配器
 
 Resume只管理用户可继续事项索引，源模块拥有Checkpoint与业务状态。Registry适配器必须实现resolveCheckpoint、authorizeRecovery、buildRecoveryContext、recordRecoveryAttempt；每次恢复重新检查Owner/Principal、Project/Membership、Grant（如涉及Agent）、consumer/purpose/scope、Revision、资格、rights和撤权，返回最小上下文与合法站内ReturnAnchor。ContextEnvelope不是权限凭证。
 
 仅启用已由源码与隔离测试证明具备Checkpoint读取/恢复服务的来源。HOME卡片、浏览历史、浏览器URL、猜测的M5 task ID不是Checkpoint。WATCH待STC-05 API-081/Watch服务通过后才启用；Studio仅在M5已有Checkpoint/TaskReceipt可授权解析时启用；EXP仅在正式Session/Checkpoint服务通过后启用。缺适配器显示“来源暂不可恢复”，不伪造成功。WATCH不得直连`public.watch_sessions`。
 
-##### 11.7.11.5 安全与生命周期
+###### 11.7.11.5 安全与生命周期
 
 - 个人数据默认私有；Principal只由可信Session派生；请求体principal_id/owner_user_id一律拒绝；非本人资源统一隐藏为404。
 - 新表RLS按`principal_id = identity.current_app_principal_id()`实施Owner限制；仅通过现有`mohen_app_runtime`事务访问。匿名/普通Supabase角色无直接权限；业务表Runtime仅SELECT/INSERT/UPDATE、无DELETE；domain_events仅SELECT/INSERT、无UPDATE/DELETE。不得用postgres/service_role/BYPASSRLS作为普通请求身份。
 - 本地隔离测试覆盖双Owner、匿名、伪造Owner、过期Session、Grant缺失/撤回、跨Revision、幂等重放/复用及CAS冲突。Agent读取/写候选须ACTIVE Grant；当前G2消费链未通过前关闭Agent候选生成。行为证据只接受源模块可核验引用，不从点击/曝光/停留时长推断兴趣。
 - 删除只删除个人关系/聚合，不删除源对象、M5任务、EXP Session、WATCH进度、作品修订、证据原件或审计。源对象失效保留个人记录并阻断内容/恢复。导出/全量删除/分享/Provider外传仍由独立合同约束，本节不宣称已实现。
 
-##### 11.7.11.6 本地施工顺序与验收
+###### 11.7.11.6 本地施工顺序与验收
 
 1. 定点只读预检：确认P-03同义表/Route/Service不存在，G1—G3接口/Migration未漂移，隔离PG身份函数/Runtime/RLS模式一致。
 2. P-03新增Migration只应用本地隔离PG；先实现兴趣与Journey，再实现Resume索引及已验证源适配器。
@@ -2638,12 +2643,12 @@ Resume只管理用户可继续事项索引，源模块拥有Checkpoint与业务�
 
 
 ### 3.6 WATCH作品世界与消费（W-01—W-05）
-#### WATCH总体原则
+##### WATCH总体原则
 
 WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费是连续体验。作品正文、PublishedPointer、G5、rights、purpose、consumer、scope沿M5唯一真源。WatchSession只负责WATCH进度，不等价Personal Resume/收藏/札记/兴趣。个人进度不能成为第二作品库或第二资格源。
 
 
-#### W-01｜WATCH作品策展、PublishedPointer与沉浸消费
+##### W-01｜WATCH作品策展、PublishedPointer与沉浸消费
 
 - **Mapping/最终裁决：** W-01；`ADAPT_EXTEND + ADAPT`。
 - **设计来源：** R4 WATCH作品世界；WATCH规范V1.1 §9.1—§9.5；Owner批准的B0.2产品原则。
@@ -2658,7 +2663,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **专业授权门：** 不改发布真源、G5、API、媒资代理或rights；未来适配须M5/WATCH/API授权。
 
 
-#### W-02｜观看进度与API-081资格（HOLD）
+##### W-02｜观看进度与API-081资格（HOLD）
 
 - **Mapping/最终裁决：** W-02；`HOLD + ADAPT`；H-03/H-04/H-05。
 - **设计来源：** R4 WATCH进度/章节/个人继续体验；WATCH规范V1.1 §2—§6/§9。
@@ -2673,7 +2678,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **专业授权门：** 本轮不改API、Schema、迁移、RLS、数据或权限；任何实施需M5/WATCH/API/Persistence/Security独立授权。
 
 
-#### W-03｜watch_sessions迁移、RLS与历史孤儿隔离（HOLD）
+##### W-03｜watch_sessions迁移、RLS与历史孤儿隔离（HOLD）
 
 - **Mapping/最终裁决：** W-03；`HOLD + ADAPT`；H-04/H-05。
 - **设计来源：** WATCH规范V1.1 §2/§4/§6/§9；PERSISTENCE §6.4；SECURITY §12.4。
@@ -2688,7 +2693,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **专业授权门：** 不应用迁移、不改DDL/Schema/RLS/数据；需Persistence/DB/Security/M5授权及阶段C明确批次。
 
 
-#### W-04｜私有媒资代理与逐请求rights
+##### W-04｜私有媒资代理与逐请求rights
 
 - **Mapping/最终裁决：** W-04；`ADAPT_EXTEND + KEEP`。
 - **设计来源：** R4 WATCH媒资呈现；WATCH规范V1.1 §2/§6/§9.2。
@@ -2703,7 +2708,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **专业授权门：** 不改Storage配置、公开URL或权限；需M5/WATCH/Storage授权。
 
 
-#### W-05｜用户主动收藏、札记与继续体验
+##### W-05｜用户主动收藏、札记与继续体验
 
 - **Mapping/最终裁决：** W-05；`NEW_ENGINEERING + ADD`；H-14/H-15。
 - **设计来源：** R4 WATCH；WATCH规范V1.1 §4/§9.3；Personal Space规范V1.1 §8。
@@ -2717,11 +2722,11 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **HOLD/DEFER：** H-14/H-15保持HOLD。
 - **专业授权门：** 不新增个人API/表/权限；需Personal Space/Security/API/Persistence及阶段C授权。
 
-#### 11.7.5 WATCH｜watch_sessions目标结构与两条历史记录隔离
+##### 11.7.5 WATCH｜watch_sessions目标结构与两条历史记录隔离
 
 **唯一进度真源：** 继续使用public.watch_sessions，不创建第二套个人观看进度表。Personal Resume只索引WatchSession/Checkpoint和精确作品修订，不复制playhead。当前生产事实仍以§W-02/§W-03为准：真实表仅work_id / playhead / updated_at；KAD1迁移202611020900_kad1_watch_revision_isolation.sql为DESIGN TARGET / NOT APPLIED；生产已有2条无法识别Owner/Revision的历史行。
 
-##### 11.7.5.1 目标字段
+###### 11.7.5.1 目标字段
 
 | 字段 | 类型 | 约束/语义 |
 |---|---|---|
@@ -2743,7 +2748,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 
 正常ATTRIBUTED记录必须具备Principal/Owner、work_id、revision_id、scope、playhead_value/unit。owner_user_id由Session确定，且必须映射到同一principal_id；客户端不得提交/覆盖。不同Revision、不同scope不得静默共用playhead。playhead单位缺失返回PLAYHEAD_UNIT_REQUIRED，不得推断。chapter_ref / segment_ref只存typed ref和精确定位。
 
-##### 11.7.5.2 唯一性、索引与并发
+###### 11.7.5.2 唯一性、索引与并发
 
 - 正常记录唯一键：(principal_id, work_id, revision_id, scope_type, scope_ref)，仅覆盖ATTRIBUTED。
 - 幂等唯一键：(principal_id, idempotency_key)；若一个幂等键跨多个操作端点共用，则将endpoint/action纳入唯一键。
@@ -2751,7 +2756,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - 每次更新要求expected_version = version；成功后递增version。版本冲突返回409，绝不覆盖新状态。
 - 进度写入至少携带Owner、Work、Revision、Chapter、version、idempotencyKey，符合PLAN §7.2 STC-05第5条；并保留B3 §W-02的Principal/Owner、work/revision、session/device scope与单位分离要求。
 
-##### 11.7.5.3 历史两行隔离
+###### 11.7.5.3 历史两行隔离
 
 两条无法识别Owner/Revision的生产历史行一律归入LEGACY_UNATTRIBUTED，不猜测Principal、Account、Work、Revision、设备、Session或playhead单位。
 
@@ -2765,7 +2770,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 
 ---
 
-#### 11.8 WATCH｜策展作品世界与沉浸消费
+##### 11.8 WATCH｜策展作品世界与沉浸消费
 
 **屏幕装配**
 
@@ -2787,28 +2792,28 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 ### 3.7 跨工作面旅程与唯一墨痕（C-01—C-06）
 ### 3.7 跨工作面旅程与唯一墨痕（C-01—C-06）
 
-#### C-01｜HOME→EXP
+##### C-01｜HOME→EXP
 
 - **Mapping/分类：** C-01；`NEW_ENGINEERING + ADD`。
 - **交接对象：** topic/object@revision、question、source refs、focus、origin/return anchor；不传资格/权限。
 - **复用/变更：** 复用G-05唯一Envelope和现有HOME/EXP入口；只增加交接适配。
 - **异常/验收：** 用户显式发起；目标端重新鉴权；失效对象拒绝；返回锚点精确恢复但不恢复旧授权；来源缺失显示UNKNOWN。
 
-#### C-02｜HOME→WATCH
+##### C-02｜HOME→WATCH
 
 - **Mapping/分类：** C-02；`ADAPT_EXTEND + ADAPT`。
 - **交接对象：** 指定精确WorkRevision、来源情境、HOME策展组/卡片/位置返回锚点。
 - **复用：** W-01合法作品读取、G-05最小交接；不另建作品详情真源。
 - **异常/验收：** 不能只跳WATCH首页；目标端重验发布pointer/G5/rights；作品撤回后拒绝并回到可用HOME位置。
 
-#### C-03｜EXP↔WATCH
+##### C-03｜EXP↔WATCH
 
 - **Mapping/分类：** C-03；`ADAPT_EXTEND + ADAPT`。
 - **交接对象：** 用户显式选择的WorkRevision、章节/时码、Focus/Source和return anchor。
 - **复用：** X-01/X-02探索对象、W-01作品身份、G-05恢复引用。
 - **禁止/验收：** 不传递WATCH资格、不改作品正文、不将EXP私有会话写入作品；双向目标端重新鉴权；Checkpoint过期安全降级。
 
-#### C-04｜Studio→Admin→WATCH（HOLD）
+##### C-04｜Studio→Admin→WATCH（HOLD）
 
 - **Mapping/最终裁决：** C-04；`HOLD + ADAPT`；H-01/H-02/H-06/H-07/H-09。历史DEFER仅表示前置未就绪，本轮裁决为受授权门约束的局部适配。
 - **设计来源：** R4 Studio/Admin/WATCH连续旅程；Studio、Admin、WATCH V1.1规范；MHKA-02/03/05。
@@ -2822,7 +2827,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **HOLD/DEFER：** H-01/H-02/H-06/H-07/H-09保持HOLD。
 - **专业授权门：** 不改代码/API/DB/RLS/Gate/Registry/Runner/Runtime；必须按M5和阶段C批次独立授权。
 
-#### C-05｜WATCH↔个人空间（HOLD/DEFER）
+##### C-05｜WATCH↔个人空间（HOLD/DEFER）
 
 - **Mapping/最终裁决：** C-05；`HOLD + DEFER`；H-03—H-05/H-09/H-10/H-14/H-15。
 - **设计来源：** R4 WATCH与Personal Space；WATCH规范V1.1 §4/§9.3—§9.5；Personal Space规范V1.1 §8。
@@ -2836,11 +2841,11 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **HOLD/DEFER：** H-03—H-05、H-09/H-10/H-14/H-15保持；不得作为当前可实施链路。
 - **专业授权门：** 不修改WATCH进度、个人数据Schema/RLS/API或Agent个人数据访问；需各领域Owner独立授权。
 
-##### C-03/C-06全局交接补充
+###### C-03/C-06全局交接补充
 
 C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置；C-06必须沿G-05的产品/执行Receipt层级，不得将ContextEnvelope或Checkpoint当作授权凭证。所有跨面边都只传typed ref、精确Revision、ReturnAnchor和最小用户意图；目标端重新鉴权，源端撤权不因交接而失效。
 
-#### C-06｜六工作面↔唯一墨痕
+##### C-06｜六工作面↔唯一墨痕
 
 - **Mapping/分类：** C-06；`NEW_ENGINEERING + ADD`；H-11。
 - **目标：** 六面提供最小情境输入给唯一Host；统一Envelope/Receipt/Checkpoint；用户可控制提示和任务；不建立六套Agent。
@@ -2851,7 +2856,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 ---
 
-#### 3.8 M5与身份权限专业施工边界（M5-01—M5-03、AUTH-01—AUTH-02）
+##### 3.8 M5与身份权限专业施工边界（M5-01—M5-03、AUTH-01—AUTH-02）
 
 **M5-01｜唯一D/L/G与发布消费链（HOLD + KEEP）**
 - 唯一生产链仍为D00—D05、L0—L5、G0—G5及既有唯一Runner/Registry；Studio 13类资产、不可变AssetRevision/WorkRevision、CAS、PublicationSnapshot/PublishedPointer、G5消费者资格继续复用。
@@ -2878,7 +2883,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 - public.watch_sessions RLS开启但0策略；public.explore_sessions RLS开启但未发现policy。studio.projects已有Owner策略不能推定子表继承。
 - API-081真实Schema/Route不一致；迁移未应用；2条WatchSession历史行无Owner/Revision。所有事实保持HOLD，不在B3改RLS/DDL/数据。
 
-#### 11.9 跨工作面交接
+##### 11.9 跨工作面交接
 
 所有跨面交接必须使用ContextEnvelopeV1和TypedRef，不允许只传topic字符串或仅靠路由参数猜测上下文。
 
@@ -2899,7 +2904,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 
 
-##### 11.8.1 STC-05施工输入、设计权威与当前main证据冻结
+###### 11.8.1 STC-05施工输入、设计权威与当前main证据冻结
 
 本节是STC-05唯一WATCH施工图补充，与原§11.8、§11.9及§3.6/§3.7共同构成执行依据。原屏幕摘要和跨面对象清单继续有效；本节将其细化为可施工、可测试、可验收合同。与本节不一致的旧代码SHA/历史状态只保留其形成时的证据，不得覆盖本节当前main核验事实。
 
@@ -2975,7 +2980,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | tests/e2e/mab-m5-watch-revalidation.spec.ts | L4—L41 | 撤权/资格失败后清空正文、重试、焦点/定时重验和章节出处E2E |
 | tests/e2e/mab-m5-public-consumers.spec.ts | L8—L124 | Disposable HTTP DB门控；覆盖G5公开消费与撤回，默认缺少MOHEN_E2E_ISOLATED时skip |
 
-##### 11.8.2 R4屏幕结构与完整用户旅程施工合同
+###### 11.8.2 R4屏幕结构与完整用户旅程施工合同
 
 **A. WATCH作品世界（首次进入）：**
 
@@ -3013,7 +3018,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | 个人保存 | 用户主动收藏/札记/继续体验 | 交给STC-04个人服务处理 | 服务/Grant缺失时不写入，保留原章节位置 |
 | 返回来源 | 用户点击返回来源 | 回到原HOME/EXP/Admin位置及安全锚点 | 锚点失效时退回来源工作面安全入口 |
 
-##### 11.8.3 页面组件、状态机与响应式行为
+###### 11.8.3 页面组件、状态机与响应式行为
 
 **组件责任（既有模块优先适配，不重建作品/发布真源）：**
 
@@ -3064,7 +3069,7 @@ RELATED_HANDOFF_READY → HANDOFF_PENDING → HANDOFF_ACCEPTED / HANDOFF_REJECTE
 - 交互目标触控面积不小于44×44 CSS px；键盘可达、焦点可见、抽屉打开/关闭焦点回收；Escape关闭非破坏性面板；减少动态效果遵循prefers-reduced-motion。
 - 全局MoHen印记、全局导航和WATCH固定控件不得互相遮挡；阅读/播放控件不得被Host浮层遮挡。
 
-##### 11.8.4 业务对象、读取模型与数据契约
+###### 11.8.4 业务对象、读取模型与数据契约
 
 **既有对象继续作为唯一真源：**
 
@@ -3104,7 +3109,7 @@ RELATED_HANDOFF_READY → HANDOFF_PENDING → HANDOFF_ACCEPTED / HANDOFF_REJECTE
 
 WATCH不得自行创建草稿、待审、已发布或撤回状态；这些状态由Studio/Admin/Publication唯一治理链产生。Published状态本身仍不足以消费，必须同时满足当前PublishedPointer、精确WorkRevision、G5 consumer/purpose/scope、rights和媒资原件/hash条件。旧进度只能保持原Revision身份；本轮不得回填/迁移当前两条无法归属的历史watch_sessions记录。
 
-##### 11.8.5 Demo与Live数据源隔离合同
+###### 11.8.5 Demo与Live数据源隔离合同
 
 **Demo模式：**
 
@@ -3123,7 +3128,7 @@ WATCH不得自行创建草稿、待审、已发布或撤回状态；这些状态
 4. W-05只调用STC-04提供的正式Personal行为接口；没有Grant/身份/服务时不写入。
 5. Live目录、进度、媒资和个人行为分别记录证据；Demo PASS不能替代任何Live PASS。
 
-##### 11.8.6 W-01—W-04工程差距矩阵与施工落点
+###### 11.8.6 W-01—W-04工程差距矩阵与施工落点
 
 | Mapping | R4/专项要求与当前实现 | 差距分类 | 必要工程补充及代码落点 | 依赖/责任 | 验收证据 |
 |---|---|---|---|---|---|
@@ -3135,7 +3140,7 @@ WATCH不得自行创建草稿、待审、已发布或撤回状态；这些状态
 
 分类含义沿用原B3：A完整实现只需UI适配；B部分实现需补交互/状态/逻辑；C缺前端组件/页面；D缺业务服务/API/数据契约；E依赖其他STC；F专业HOLD。上表不改变原40项Mapping分类及责任归属；同一Mapping可同时存在多种差距类型。
 
-##### 11.8.7 专业HOLD、生产安全边界与施工验收
+###### 11.8.7 专业HOLD、生产安全边界与施工验收
 
 **当前只读数据库证据（2026-12-06，本轮直接查询Supabase项目，不以历史报告代替）：**
 
@@ -3165,7 +3170,7 @@ Supabase Security Advisor当前报告Critical：11张业务表RLS关闭，分别
 | STC-06最终集成 | STC-06 | 按PLAN完成跨面整合、R-01—R-13回归、CI/部署/Owner签收分层 | STC-05不得提前接管全平台集成或最终签收 |
 | Vercel Preview/Production/别名切换 | Vercel/Release Platform Owner与STC-06 | STC-06全平台集成验收通过；生产发布另有明确Owner授权；部署SHA与已验收main SHA一致；Preview smoke、回滚/alias方案和监控证据齐备 | STC-05不得创建/升级Preview以冒充产品验收，不得promote/alias/部署生产，不得把CI Build PASS当作产品体验PASS |
 
-##### 11.8.8 未来施工顺序、测试和准出
+###### 11.8.8 未来施工顺序、测试和准出
 
 **施工顺序（仅在对应批次另行授权后执行）：**
 
@@ -3193,7 +3198,7 @@ Supabase Security Advisor当前报告Critical：11张业务表RLS关闭，分别
 
 **STC-05施工图准出：** 以上W-01—W-04、C-02—C-05每项均有设计来源、现有代码证据、实现落点、数据/接口/权限边界、依赖、失败恢复和验收测试；W-05与C-06责任不越界；Demo可独立施工，Live HOLD明确。施工图准出不等于代码开工、产品体验验收或Live生产准出。
 
-##### 11.9.1 C-02—C-05跨工作面连接技术合同
+###### 11.9.1 C-02—C-05跨工作面连接技术合同
 
 所有连接复用G-05唯一ContextEnvelopeV1、TypedRef、ReturnAnchor和既有Receipt层级。ContextEnvelope/URL/Receipt/Checkpoint只提供上下文与追踪，不授予权限。目标端必须重新核验主体、Owner、Membership/Grant、精确Revision、G5、consumer、purpose、scope、rights和撤权状态。不得创建第二套交接Envelope、事件账本或跨面状态真源。
 
@@ -3212,7 +3217,7 @@ Supabase Security Advisor当前报告Critical：11张业务表RLS关闭，分别
 - C-05：当前收藏/札记/继续体验按钮禁用，符合HOLD；STC-05不得在WATCH新增个人服务。STC-04交付W-05服务后，STC-05只增加调用适配与跨面测试。
 - C-06：全局Host底座由STC-01负责；STC-05只维护WATCH Adapter提供当前工作面/对象/合法返回锚点。2026-12-11该E2E场景观察到WATCH进入时注册工作面1/6，是单次测试场景的历史观察；§13.6.1核验的6/6是全仓六工作面Adapter源码声明数。两者统计对象不同，不矛盾；均不证明Live Runtime接通。不得由STC-05重复实现Host或宣称Live Runtime已通。
 
-##### 11.9.2 交接事件、状态与逐项验收
+###### 11.9.2 交接事件、状态与逐项验收
 
 每次交接最小追踪信息沿用G-05既有Envelope/Receipt：correlation_id、source_surface、target_surface、actor_ref（仅可信身份存在时）、typed_refs、purpose/scope、return_anchor、created_at/expiry和明确接收结果。不得另建跨面事件表；如既有审计服务可用，按其合同记录；Demo仅在DemoSession记录可重置的模拟回执。
 
@@ -3233,9 +3238,9 @@ C-02—C-05每项的实施和验收状态必须分别登记；任何一个连接
 
 本章按知识生产逻辑组织领域合同。所有KNO-001—KNO-019稳定ID、原有语义、状态、证据限制及授权边界均保持不变；原第五步写入批次顺序只作为历史过程记录保存在附录C。
 
-### 19.1 KNO-001｜L0来源与原始资产：来源身份、获取、私有原件、逐动作权利与字节验证
+#### 19.1 KNO-001｜L0来源与原始资产：来源身份、获取、私有原件、逐动作权利与字节验证
 
-#### 19.1.1 历史结论与证据链
+##### 19.1.1 历史结论与证据链
 
 | 证据层 | 原始结论/事实 | 本次处理 |
 |---|---|---|
@@ -3247,7 +3252,7 @@ C-02—C-05每项的实施和验收状态必须分别登记；任何一个连接
 | 第四步反向审查 | 矩阵V5.04 §4.35：依据缺项，需要定点补充 | 本节补充，不改第四步原判 |
 | 生产HOLD | 准备审查报告HOLD #01（B类）：对象匹配、字节/SHA、备份/恢复未验证 | 目标可设计；生产对象对账/恢复/修复继续HOLD |
 
-#### 19.1.2 架构及专业合同依据
+##### 19.1.2 架构及专业合同依据
 
 - MHKA-03 §2—§3：L0唯一语义为来源身份、获取线索、文件版本、原始字节及权利/来源依赖；来源登记不等于原件成功获取或获得公开展示权。
 - MHKA-03 §9、§11：复用source/evidence/world/meaning/read_model/control既有物理域；L0—L8是逻辑职责，不要求按层新建表；物理映射由MHKA-05及PERSISTENCE合同承担。
@@ -3258,7 +3263,7 @@ C-02—C-05每项的实施和验收状态必须分别登记；任何一个连接
 - SECURITY_ACCESS_CONTRACT：认证主体、活跃角色、Project、对象Owner、动作、purpose/scope、来源权利和当前资格共同决定访问；Owner/Operator不能绕过G0或读取未授权私有原件。
 - AGENT_CONTRACT：Agent只能消费被授权的最小上下文，不得将候选来源直接改写为正式Source或Truth。
 
-#### 19.1.3 M5既有工程能力及KEEP/ADAPT/ADD边界
+##### 19.1.3 M5既有工程能力及KEEP/ADAPT/ADD边界
 
 | 既有能力 | 已有证据 | 本次设计处理 |
 |---|---|---|
@@ -3273,7 +3278,7 @@ C-02—C-05每项的实施和验收状态必须分别登记；任何一个连接
 
 禁止重复建设第二来源目录、第二原件仓库、第二D00 Runner/Registry、第二G0资格表、第二研究任务/Receipt或第二版权系统。
 
-#### 19.1.3.1 当前M5代码、候选Migration与精确接口映射
+##### 19.1.3.1 当前M5代码、候选Migration与精确接口映射
 
 本节按main当前代码/文件SHA核验；候选Migration不代表已应用到生产。
 
@@ -3294,7 +3299,7 @@ source.acquisition_attempts候选物理字段：attempt_id uuid PK；project_id 
 
 当前附件Route的精确错误边界：未登录401；Origin不匹配403；文件/字段不合法400；文件超限413；上传超时408；原件冲突409；Storage不可用503。source-selection Route仅接受JSON candidate_id并校验ResearchTask Owner；source-acquisition Route按已选Provider分派当前Commons/SHL适配器，未知定位失败关闭。不得把当前两种Provider适配器表述为通用采集能力。
 
-#### 19.1.4 逻辑数据对象与关联
+##### 19.1.4 逻辑数据对象与关联
 
 以下为逻辑字段合同，不是当前物理Schema清单。
 
@@ -3317,7 +3322,7 @@ source.acquisition_attempts候选物理字段：attempt_id uuid PK；project_id 
 4. G0资格引用精确绑定Source/资产修订及用途/动作；登记、获取成功、Storage验证和G0资格是四个不同判定。
 5. RawItem、PrivateOriginal、ReadUnit、MaterialEvidence之间保留可追溯精确引用；KNO-011补齐下游Evidence谱系，不在KNO-001重复定义Claim/Evidence模型。
 
-#### 19.1.5 前端交互与状态设计（FE）
+##### 19.1.5 前端交互与状态设计（FE）
 
 1. 来源发现/候选：展示来源名称、机构/Provider、原始目录或URL、来源类型、版本线索、发现时间、候选状态和未核验提示；候选不能显示为已取得原件。
 2. 版本选择：显示Source与SourceVersion独立身份、版次/发布日期/观察时间、内容定位和版本差异；用户选择精确版本。
@@ -3327,7 +3332,7 @@ source.acquisition_attempts候选物理字段：attempt_id uuid PK；project_id 
 6. 定位与材料使用：展示原件/页码/区域/byte-range等可用定位；不支持的定位类型明确UNKNOWN/NOT_SUPPORTED，不猜测页码或补造定位。
 7. 异常/恢复：对象缺失、读取失败、SHA不符、权利撤回、版本冲突、Provider失败分别显示责任对象、阻断动作和恢复入口；不可读原件不得继续呈现为可用材料。
 
-#### 19.1.6 后端服务、事务与状态机（BE）
+##### 19.1.6 后端服务、事务与状态机（BE）
 
 目标状态机：
 
@@ -3353,7 +3358,7 @@ Storage与数据库的非原子事务处理：
 7. SHA/长度不符，隔离对象、保留原始登记与错误回执，阻断下游读取；不得覆盖原件或自动用Provider重新下载替换原版本。
 8. 只对明确可重试的Provider/网络失败重试；权利撤回、对象冲突、哈希不符和身份不明不得自动重试。
 
-#### 19.1.7 API合同
+##### 19.1.7 API合同
 
 当前M5接口及其请求/响应已核实如下，不另建同义Route：
 
@@ -3365,7 +3370,7 @@ Storage与数据库的非原子事务处理：
 
 现有Route不足处只在后续授权工程设计中定点扩展：增加显式rights_by_action/rights_evidence/rights_snapshot校验与回执返回；请求必须携带精确SourceVersion及用途/动作；不得从rights_declared=true推导任何九动作许可。写请求沿用现有Session、Owner事务、幂等键和失败关闭；本节不执行扩展。
 
-#### 19.1.8 身份、权限、审计与跨工作面依赖
+##### 19.1.8 身份、权限、审计与跨工作面依赖
 
 1. Actor/Principal由可信Session派生；Owner/Project由现有M5对象关系确定；客户端传入Owner ID不能作为授权依据。
 2. Project内研究读取同时满足有效Project Membership/Grant、Source动作权利、G0/G1等适用资格及精确对象修订。
@@ -3375,7 +3380,7 @@ Storage与数据库的非原子事务处理：
 6. D00→D01交接只传精确SourceVersion/RawItem/原件定位/权利/G0引用；D01产生ReadRun/ReadUnit，D02 Evidence再关联读取单元。L0接口不得直接写L1/L2/L3。
 7. KNO-011—013负责下游谱系、正反证据和认识状态；KNO-001只提供可靠来源根身份和原件校验。
 
-#### 19.1.9 工程施工验收与真实运行验收
+##### 19.1.9 工程施工验收与真实运行验收
 
 设计施工验收：每个Source/SourceVersion/RawItem/PrivateOriginal/Attempt有唯一ID和精确关联；SourceVersion不可静默覆盖；每个权利动作有独立状态和依据；Storage两阶段、幂等、未知提交对账、哈希不符隔离和失败恢复均有明确责任；M5 ResearchTask/Runner/Registry/Receipt/Source/Asset/G0保持KEEP/ADAPT；前端可区分候选、取得、Storage写入、字节验证、来源登记和G0资格。
 
@@ -3388,16 +3393,16 @@ Storage与数据库的非原子事务处理：
 5. 83条未匹配记录逐条形成去向/备份/恢复证据；不得批量回填、重建、删除或改状态制造通过率。
 6. 生产Storage字节、SHA、恢复、数据库迁移/权限与生产写入均须另行授权；本第五步不执行。
 
-#### 19.1.10 独立复核与当前结论
+##### 19.1.10 独立复核与当前结论
 
 设计补充状态：DESIGN_DRAFT_COMPLETE_PENDING_INDEPENDENT_REVIEW。生产83条未匹配对象、字节/SHA复算、D00—D02真实生产E2E仍HOLD；当前main/生产物理列映射须在工程授权后复核。独立复核必须逐字段核对本节与MHKA-03、DATA、PERSISTENCE、API、SECURITY、M5代码/数据库证据；当前尚未取得独立Reviewer签署回执，不标记PASS。
 
 ---
 
 
-### 19.5 KNO-002｜L1载体读取：ReadRun/ReadUnit、方法计划、定位与可恢复执行合同
+#### 19.5 KNO-002｜L1载体读取：ReadRun/ReadUnit、方法计划、定位与可恢复执行合同
 
-#### 19.5.1 历史结论、当前证据与边界
+##### 19.5.1 历史结论、当前证据与边界
 
 | 证据层 | 原始结论/事实 | 本次处理 |
 |---|---|---|
@@ -3407,7 +3412,7 @@ Storage与数据库的非原子事务处理：
 | 专业方法 | C01—C08规范要求先识别载体/复合结构、优先无损原生抽取、工具版本可替换、输出原件定位与可审阅结果，并按用途申请G1 | 方法路线由专业规范决定，工程合同负责可执行、可追溯与可恢复 |
 | 生产边界 | Source/RawItem/ReadUnit/Evidence结构化关联、D01—D05身份/恢复、Storage字节与SHA均未解除第三步HOLD | 本节只冻结目标设计；不补写生产关联、不运行读取、不签发G0/G1 |
 
-#### 19.5.2 唯一对象职责与关系
+##### 19.5.2 唯一对象职责与关系
 
 1. Source/SourceVersion：来源身份及不可变来源版本；版本代表来源内容/元数据的确定快照，不等同于一次读取。
 2. RawItem：某个SourceVersion下可读取的原始载体或受控子资产；必须可精确回指私有原件对象/字节，不以文件名作为身份。
@@ -3419,7 +3424,7 @@ Storage与数据库的非原子事务处理：
 
 关系约束：ReadRun必须精确绑定SourceVersion、RawItem、G0方法计划快照、方法清单及ProductionRun；ReadUnit必须精确绑定ReadRun、RawItem、SourceVersion、C方法ID/版本、原件定位与输出内容指纹。跨版本复用、隐式latest、仅凭Source ID反推RawItem、从同一文件名猜测来源均禁止。
 
-#### 19.5.3 读取输入清单与方法计划
+##### 19.5.3 读取输入清单与方法计划
 
 每次ReadRun启动前形成不可变InputManifest，至少包含：
 
@@ -3432,7 +3437,7 @@ Storage与数据库的非原子事务处理：
 
 方法计划必须来自G0批准的精确SourceVersion计划；执行时按载体魔数/内部结构核对计划覆盖，不得仅凭扩展名选C。计划缺失、计划摘要不一致、方法未覆盖、工具版本/配置缺失或G0资格不匹配时，在读取原件字节前失败关闭。当前代码已验证C01数字文本与C02扫描页动作存在明确方法映射；C03—C08的完整执行适配与G0覆盖不得由此推定已实现。
 
-#### 19.5.4 ReadRun与ReadUnit最小字段合同
+##### 19.5.4 ReadRun与ReadUnit最小字段合同
 
 以下是逻辑必需字段及现有物理映射要求，不表示所有字段当前已在生产Schema中存在；工程阶段须先对照真实Catalog确认列、约束与索引，再提出最小Migration，不得按本表直接假定DDL已应用。
 
@@ -3461,7 +3466,7 @@ Storage与数据库的非原子事务处理：
 
 ReadUnit不得把OCR/ASR/模型修订文本覆盖原貌；原始读取、候选修订、人工校订须分层保存并互相回指。定位不可解析或原件SHA不匹配时，该单元状态为HOLD/UNLOCATABLE，不得交给下游作可引用证据。
 
-#### 19.5.5 状态机、异步执行、幂等与恢复
+##### 19.5.5 状态机、异步执行、幂等与恢复
 
 ReadRun状态至少为：
 
@@ -3478,7 +3483,7 @@ ReadRun状态至少为：
 
 幂等键由稳定输入身份、SourceVersion、RawItem、G0计划指纹、方法/工具版本、范围与参数摘要共同确定。相同请求返回同一ReadRun/结果；不同参数、不同原件版本或不同方法版本必须产生不同身份。并发提交通过唯一约束/CAS阻止重复执行；worker重复投递不得重复创建ReadUnit或Evidence。
 
-#### 19.5.6 C01—C08覆盖与可读交接（FE/API）
+##### 19.5.6 C01—C08覆盖与可读交接（FE/API）
 
 - 前端提供读取任务详情：来源版本、原件范围、已批准方法、运行状态、处理覆盖、已生成单元、错误/HOLD、恢复动作与审计回执；不展示内部Storage Key、签名令牌或服务密钥。
 - 载体读取工作区按C01—C08呈现原貌与候选结果并列、可定位锚点、工具/方法版本、质量画像、未识别区域、人工校订差异和复合父子结构。
@@ -3486,7 +3491,7 @@ ReadRun状态至少为：
 - 创建/启动/查询/取消/恢复操作均按Project、对象、用途和执行身份授权；ReadUnit读取须校验SourceVersion、RawItem及原件当前访问权，不能因曾经可读就绕过撤权。
 - 现有Repository和API优先适配；新增端点仅在现有M5 Route无法承载时才提出，禁止另建第二套D01读取API。
 
-#### 19.5.7 质量、Gate与下游交接边界
+##### 19.5.7 质量、Gate与下游交接边界
 
 1. G1按用途独立裁决：检索、逐字引文、数值、舆图标注、音视频引用等不能由一个通用PASS覆盖。
 2. 质量画像必须注明分母来源、抽样策略、样本版本、方法版本、工具版本与校准集；无金标准/无独立样本时标为UNCALIBRATED或HOLD，不填造准确率。
@@ -3494,13 +3499,13 @@ ReadRun状态至少为：
 4. D02 Evidence必须记录ReadUnit精确Revision/locator及supports、contradicts、contextualizes等关系；ReadUnit本身不作史实主张，不签G2。
 5. 任何原件替换、SourceVersion修订、权利撤回、G0/G1资格失效、工具/方法重大变更，都必须阻断旧ReadUnit在受影响用途上的继续消费，并产生影响审计与必要重读任务；历史读取结果保留，不删除或覆盖。
 
-#### 19.5.8 异常、恢复与审计
+##### 19.5.8 异常、恢复与审计
 
 必须覆盖：原件不存在/不可读、Bucket/Key不匹配、字节数不匹配、SHA不匹配、格式魔数冲突、方法计划缺失/过期/摘要不符、工具不可用/版本漂移、超时、部分输出、定位断链、页/帧/轨道遗漏、质量未校准、权限撤回、worker重复执行、并发CAS冲突、数据库短暂不可用、恢复后输入已变化。
 
 每一异常写入稳定error_code、retryable、对象引用、输入指纹、最后成功Checkpoint、处置主体、重试次数、恢复结果及最终Receipt。恢复失败不得清除原错误；人工介入必须记录理由和范围。审计链至少可从HTTP request/correlation_id追溯至M5 Task/ProductionRun、ReadRun、ReadUnit、GateCandidate/GateAudit、ExecutionReceipt、Checkpoint、恢复事件与终态；缺任一关键链接时标记TRACE_INCOMPLETE，不得声称完整运行闭环。
 
-#### 19.5.9 工程施工验收与真实运行验收（分层）
+##### 19.5.9 工程施工验收与真实运行验收（分层）
 
 **工程施工验收（隔离环境）**
 - 正常C01/C02路径及C03—C08逐类适配器契约测试；
@@ -3518,14 +3523,14 @@ ReadRun状态至少为：
 - 验证异步重试/恢复、终态、质量用途隔离和撤权传播；
 - 生产数据写入、原件读取、Gate签发及部署均须另行授权；本节不构成授权。
 
-#### 19.5.10 当前HOLD与本项结论
+##### 19.5.10 当前HOLD与本项结论
 
 KNO-002设计目标可在本节冻结，但生产ReadRun/ReadUnit归因、17条RawItem缺链、28条G0关联缺失、1条completed上下文缺项、68条RUNNING运行记录及D01—D05真实身份/恢复链仍按第三步原分类HOLD。不得以代码存在、隔离测试通过或设计补齐解除任何生产HOLD。KNO-002本节仅为设计补充，正式独立Reviewer签署仍待第五步最终复核安排。
 
 
-### 19.7 KNO-003｜L2材料理解与证据化观察：材料证据身份、L1/L2双层定位、版本与G2交接
+#### 19.7 KNO-003｜L2材料理解与证据化观察：材料证据身份、L1/L2双层定位、版本与G2交接
 
-#### 19.7.1 历史结论与当前证据
+##### 19.7.1 历史结论与当前证据
 
 | 证据层 | 原始结论/事实 | 本次处理 |
 |---|---|---|
@@ -3535,7 +3540,7 @@ KNO-002设计目标可在本节冻结，但生产ReadRun/ReadUnit归因、17条R
 | D02持久化合同 | 既有evidence.material_evidence保留；目标扩展reading_units、classification_decisions、read_unit_evidence_links、material_mentions、reading_unit_dependencies；证据修订优先追加新material_evidence行并supersedes旧行 | 本节落实对象语义与M5映射，不另造H类专用表或第二L1读取表 |
 | 当前代码 | private-evidence-stage已有observeMaterial、linkReading；Observe路径校验G1当前审计、SourceVersion/RawItem绑定、原件SHA、ReadUnit精确定位，并提交G2候选；当前路径限定H05与C01文字输入，不能证明完整H类、复合材料或L2全部实体已实现 | 明确KEEP/ADAPT与待补缺项，保留G2独立资格门 |
 
-#### 19.7.2 L1与L2对象边界（必须严格区分）
+##### 19.7.2 L1与L2对象边界（必须严格区分）
 
 1. L1 ReadRun：一次技术读取运行，属于D01；定位到原始SourceVersion/RawItem及技术方法。
 2. L1 ReadUnit：技术读取产生的页、区域、文本范围、音视频时码或其他机器读取单元，属于D01；唯一身份为read_unit_id，受G1用途和范围控制。
@@ -3547,7 +3552,7 @@ KNO-002设计目标可在本节冻结，但生产ReadRun/ReadUnit归因、17条R
 
 强制命名区分：L1字段read_unit_id指向D01读取单元；L2字段reading_unit_id指向D02专业阅读单元。二者不得改名混用、共用一张表或仅凭相同字符串建立关系。MaterialEvidence可同时引用source_version_id、raw_item_id、reading_unit_id，并通过ReadUnitEvidenceLink关联read_unit_id。
 
-#### 19.7.3 D02处理流程与输入冻结
+##### 19.7.3 D02处理流程与输入冻结
 
 D02处理前必须核验：
 
@@ -3559,7 +3564,7 @@ D02处理前必须核验：
 
 处理顺序：有效L1引用→建立/复用L2 ReadingUnit→追加分类决策→保存嵌套/转引依赖→形成MaterialEvidence观察版本→建立有序L1链接→记录字面提及、话语声音、时间层次、技术/历史不确定性→冻结输入指纹→提交G2候选→独立G2裁决→仅对PASS的用途/范围交接D03。
 
-#### 19.7.4 逻辑数据结构与既有物理对象映射
+##### 19.7.4 逻辑数据结构与既有物理对象映射
 
 以下遵循D02现行L2持久化合同；物理列、索引、外键、触发器及Migration仍须按生产Catalog核验，不能把设计目标当作已应用Schema。
 
@@ -3577,7 +3582,7 @@ D02处理前必须核验：
 
 不为每个H类新建证据表；不复制整篇L1 OCR至MaterialEvidence；不将dependency_refs JSON当作权威多对多关系存储。若真实Catalog已存在等价结构，优先映射复用；只有证明无等价对象且现合同无法承载时才提新增对象。
 
-#### 19.7.5 材料观察字段、话语声音与认识边界
+##### 19.7.5 材料观察字段、话语声音与认识边界
 
 每条MaterialEvidence至少明确：
 
@@ -3593,7 +3598,7 @@ D02处理前必须核验：
 
 H分类是某个专业阅读单元的阅读路径，不是载体、主题或Evidence永久本体标签。允许H-UNRESOLVED及局部HOLD；分类未决不允许AI改写原文或强制进入确定类别。
 
-#### 19.7.6 Evidence版本、依赖与有序定位
+##### 19.7.6 Evidence版本、依赖与有序定位
 
 - MaterialEvidence每次实质修订生成新evidence_id，使用supersedes_evidence_id连接旧版本；输入指纹变化时不得沿用旧G2资格。
 - ReadUnitEvidenceLink属于某个具体Evidence版本；修订Evidence不自动迁移旧链接，须重新选择区段、核验G1用途及定位。
@@ -3602,7 +3607,7 @@ H分类是某个专业阅读单元的阅读路径，不是载体、主题或Evid
 - G1失效、SourceVersion修订、RawItem替换、权利撤回、ReadUnit定位变化或工具/方法重大变化时，仅对实际依赖的Evidence×用途×范围触发needs_revalidation；无关独立观察不全域撤销。
 - 支持/反驳/语境化关系不得在D02直接写成D03世界主张；D03 ClaimEvidenceLink继续由D03负责。D02只提供材料陈述、证据候选和反证线索。
 
-#### 19.7.7 G2独立资格与D02→D03交接
+##### 19.7.7 G2独立资格与D02→D03交接
 
 G2审计至少绑定architecture_generation、stage=D02、gate_code=G2、object_id=evidence_id、object_version/artifact_revision、input_fingerprint、rule_version、decision_id/version、production/consumer method version、purpose、allowed_scope、G0/G1上游资格快照、证据/依赖快照、result、checked_at、reason_codes及Reviewer身份。
 
@@ -3617,7 +3622,7 @@ D02交付D03最小包：source_id、source_version_id、raw_item_id、evidence_i
 
 D03接收的是“某来源在某范围内作了某项陈述”的材料主张，不是已确认实体、事件、因果或历史事实。身份匹配、时空约束、来源独立性与世界关系由D03负责；需要修正原文观察时回送D02追加新Evidence Revision，不允许D03倒填或改写原始观察。
 
-#### 19.7.8 FE、API、身份权限与审计
+##### 19.7.8 FE、API、身份权限与审计
 
 - FE提供作品结构树、H分类候选与理由、原文/整理文本对照、引用区段、来源声音、时间层次、转引关系、材料提及、疑点/反证、G1/G2用途状态和D03交接预览。
 - API写入由可信Session/已授权M5 Worker派生身份；客户端不得指定G2 PASS、Reviewer身份、输入指纹、Evidence成熟度或G1资格。
@@ -3626,7 +3631,7 @@ D03接收的是“某来源在某范围内作了某项陈述”的材料主张�
 - 读取和交接API每次重核SourceVersion、RawItem、ReadUnit Revision、G1/G2资格及当前权利；引用历史版本不等于允许当前消费。
 - 审计链可从HTTP request/correlation_id追溯至M5 Task/ProductionRun、D01 ReadRun/ReadUnit、D02 MaterialEvidence Revision、链接/分类/依赖、G2 GateCandidate/GateAudit、ExecutionReceipt及D03交接包。
 
-#### 19.7.9 异常、恢复与工程/真实运行验收
+##### 19.7.9 异常、恢复与工程/真实运行验收
 
 必须处理：Source ID冲突、SourceVersion/RawItem缺失、L1 ReadUnit缺失/失效、L1/L2 reading_unit_id混淆、跨页链接漏段、G1撤权、旧代际G2、输入指纹漂移、引用超出许可范围、原文与整理文本不一致、声源未知、转引伪装独立来源、H分类未决、时间/空间范围不明、MaterialEvidence孤儿行、重复提交、并发修订、审计链断裂。
 
@@ -3646,14 +3651,14 @@ D03接收的是“某来源在某范围内作了某项陈述”的材料主张�
 - 验证来源/权利/G1变化对受影响Evidence用途资格的即时阻断和定向重审；
 - 生产数据回填、Schema/Migration/G2签发、运行与部署均须另行授权。
 
-#### 19.7.10 当前HOLD与本项结论
+##### 19.7.10 当前HOLD与本项结论
 
 KNO-003设计补充不改变178条MaterialEvidence的生产现状；11条已有结构关联、167条缺关联、1条Source ID冲突均须保留原始数据并逐条证据归因。当前代码仅证明局部C01/H05路径和G2候选提交存在，不证明完整H分类、L2五类实体、G2独立资格及D03交接已生产通过。第三步相关生产HOLD继续保持。
 
 
-### 19.6 KNO-014｜文化实体管理：稳定身份、候选匹配、合并/拆分、证据裁决与历史兼容
+#### 19.6 KNO-014｜文化实体管理：稳定身份、候选匹配、合并/拆分、证据裁决与历史兼容
 
-#### 19.6.1 历史结论与当前事实
+##### 19.6.1 历史结论与当前事实
 
 | 证据层 | 原始结论/事实 | 本次处理 |
 |---|---|---|
@@ -3662,7 +3667,7 @@ KNO-003设计补充不改变178条MaterialEvidence的生产现状；11条已有�
 | 现有Schema/专业合同 | world.entities已有entity_id、entity_type、canonical_label、aliases、temporal_scope、spatial_scope、attributes、maturity等基础字段；D03 L3持久化合同已提出identity_decisions及identity_decision_evidence候选扩展；claim_revisions专用于主张修订 | 复用既有实体身份及D03 Gate/证据体系；不把ClaimRevision冒充EntityRevision |
 | 现有代码/消费者 | 现有历史空间读取Repository明确将空间描述、空间关系主张与真实几何分开，且当前不声称几何可渲染；实体别名、时空范围及身份决策未形成生产闭环证据 | 身份与空间/时间字段必须保持类型和认识状态分离 |
 
-#### 19.6.2 实体身份原则与逻辑对象
+##### 19.6.2 实体身份原则与逻辑对象
 
 1. Entity Anchor（实体稳定锚点）：entity_id是跨修订的稳定引用身份，不承载全部历史判断，不因名称变化、别名变化或描述修订而重建身份。
 2. EntityRevision（实体修订）：某实体在某一版本的名称、类型、别名、时空范围、属性、来源依据和认识状态快照。每次实质变更追加新修订；不得覆盖旧修订。
@@ -3672,7 +3677,7 @@ KNO-003设计补充不改变178条MaterialEvidence的生产现状；11条已有�
 6. EntityLineage（身份沿革）：记录合并、拆分、替代、同一性映射及其适用时间/范围；任何合并或拆分均可追溯到IdentityDecision及证据快照。
 7. EntityClaim/ClaimRevision：关于实体的历史事实主张及其版本，继续使用D03既有ClaimRevision合同；它们与EntityRevision分离，一个实体可有多条主张及多种互相冲突的修订。
 
-#### 19.6.3 稳定身份、别名与候选匹配规则
+##### 19.6.3 稳定身份、别名与候选匹配规则
 
 - entity_id一经创建不得重用或物理删除；废止、合并、拆分后仍可解析到历史锚点及当前沿革状态。
 - canonical_label是当前呈现名称，不是唯一身份键；不得对其设置会错误合并同名实体的全局唯一约束。
@@ -3681,7 +3686,7 @@ KNO-003设计补充不改变178条MaterialEvidence的生产现状；11条已有�
 - 候选排序必须输出匹配特征、缺失字段、冲突字段和不确定原因；不能只返回一个不可解释相似度分数。
 - 自动算法只可生成IdentityCandidate；不得自动执行SAME、MERGE、SPLIT、删除旧ID或更改正式身份指针。
 
-#### 19.6.4 合并、拆分与回滚语义
+##### 19.6.4 合并、拆分与回滚语义
 
 **合并（MERGE）**
 - 只有SAME裁决及适用范围明确、支持与反证均已登记、独立Reviewer通过后，才可提出合并。
@@ -3700,7 +3705,7 @@ KNO-003设计补充不改变178条MaterialEvidence的生产现状；11条已有�
 - 回滚后恢复受影响实体/主张的可见性前，必须重新计算身份、依赖与G3资格；不能只恢复一个canonical_id指针。
 - 任何合并/拆分执行均采用事务和expected_version/CAS；中途失败整笔回滚，已追加的审计事件保留。
 
-#### 19.6.5 目标数据结构与物理映射
+##### 19.6.5 目标数据结构与物理映射
 
 以下是设计目标，须先读取生产Catalog和迁移账本，确认是否已有等价对象后再决定最小增量；不得将候选结构描述为当前生产Schema。
 
@@ -3712,7 +3717,7 @@ KNO-003设计补充不改变178条MaterialEvidence的生产现状；11条已有�
 - 当前投影：world.entities当前展示字段及别名检索索引只作为EntityRevision/EntityAlias/Lineage的可重建投影；投影落后、Revision缺失或决策失效时，消费者必须返回IDENTITY_UNRESOLVED/HOLD，不得读取陈旧canonical指针冒充确定身份。
 - 与world.claim_revisions分工：EntityRevision记录实体自身描述和身份状态版本；ClaimRevision记录关于实体/事件/关系/时间/空间的主张版本。ClaimRevision的subject_id可以指向entity_id，但不能替代EntityRevision；任何实体合并/拆分均需对关联ClaimRevision进行逐项依赖复核。
 
-#### 19.6.6 API、权限与身份
+##### 19.6.6 API、权限与身份
 
 - 候选查询API只读：输入名称/类型/时空上下文与精确项目范围，输出候选实体、匹配理由、缺失字段、冲突与候选状态；不写入身份决策。
 - 实体创建/修订API由可信Session派生Principal；客户端不得指定created_by、Reviewer身份、身份成熟度或Gate结果。新实体默认candidate/unresolved。
@@ -3721,7 +3726,7 @@ KNO-003设计补充不改变178条MaterialEvidence的生产现状；11条已有�
 - 权限按对象与动作分离：entity.read、entity.candidate.create、entity.revision.propose、identity.decision.review、identity.merge.approve、identity.split.approve、identity.rollback.propose；默认DENY，跨Project不得借全局Operator绕过对象授权。
 - 公开/Agent/EXP/WATCH消费者只能读取当前有效EntityRevision和用途范围内的身份投影；不得消费候选实体作为确定事实。对身份未决实体可展示研究线索，但必须显示未决标识和证据状态。
 
-#### 19.6.7 状态机、审计与跨域失效
+##### 19.6.7 状态机、审计与跨域失效
 
 Entity身份状态与知识成熟度分开管理。身份状态建议为CANDIDATE、UNRESOLVED、CONFIRMED_IN_SCOPE、MERGED_REDIRECT、SPLIT_SUPERSEDED、REVOKED；成熟度仍使用既有maturity枚举，两者不能互相推导。
 
@@ -3736,7 +3741,7 @@ Entity身份状态与知识成熟度分开管理。身份状态建议为CANDIDAT
 
 每次身份变更追加EntityRevision、IdentityDecision、Lineage及审计事件；对实体关联的ClaimRevision、Relation、EventParticipation、Time/Space claim、D04 Finding、D05 Publication、G3资格及Agent/Visual Stage缓存建立依赖闭包。失效必须先阻断受影响用途的消费，再执行异步重评；不能等缓存更新后才撤权。旧ID、旧Revision和旧引用永久可追溯。
 
-#### 19.6.8 FE体验与异常处理
+##### 19.6.8 FE体验与异常处理
 
 - 实体页显示稳定ID、当前修订、规范名称、别名及其语言/时空范围、身份状态、知识成熟度、来源/证据、支持与反证、沿革时间线。
 - 候选匹配页并列展示同名/异名候选及相似点、差异点、缺失信息；禁止单一“AI已识别”绿色通过态。
@@ -3744,7 +3749,7 @@ Entity身份状态与知识成熟度分开管理。身份状态建议为CANDIDAT
 - 对UNRESOLVED、证据不足、范围冲突、循环沿革、Revision缺失、陈旧投影、并发冲突、来源撤回、权限失效、下游失效未完成等显示明确HOLD和下一步，不给出确定身份。
 - 所有身份操作可从entity_id追溯到EntityRevision、IdentityDecision、Evidence、SourceVersion、ReadUnit、操作者、Grant与影响事件。
 
-#### 19.6.9 工程施工验收与真实运行验收
+##### 19.6.9 工程施工验收与真实运行验收
 
 **工程施工验收（隔离环境）**
 - 同名不同人/地/机构、异名同实体、跨时代同名、简称/译名/古今地名等候选匹配负例；
@@ -3763,14 +3768,14 @@ Entity身份状态与知识成熟度分开管理。身份状态建议为CANDIDAT
 - 验证旧ID/旧Revision兼容、下游资格立即失效及D04/D05/Agent/Visual Stage消费者重新评估；
 - 生产Schema、Migration、身份裁决、实体写入及部署均须另行授权，本节不构成授权。
 
-#### 19.6.10 当前HOLD与本项结论
+##### 19.6.10 当前HOLD与本项结论
 
 KNO-014设计目标可在本节冻结，但106条candidate实体、身份裁决/证据记录为0、ClaimRevision记录为0、实体别名与时空范围缺项均是当前观测；不代表历史实体数据已修复或身份得到确认。身份裁决、实体修订、合并/拆分、旧ID映射和G3资格均未在生产验收。KNO-014本节仅为设计补充，正式独立Reviewer签署仍待第五步最终复核安排。
 
 
-### 19.9 KNO-015｜事件与变化管理：事件身份、参与角色、阶段状态与前后变化证据
+#### 19.9 KNO-015｜事件与变化管理：事件身份、参与角色、阶段状态与前后变化证据
 
-#### 19.9.1 历史结论与当前依据
+##### 19.9.1 历史结论与当前依据
 
 | 证据层 | 事实/结论 | 本次设计边界 |
 |---|---|---|
@@ -3779,7 +3784,7 @@ KNO-014设计目标可在本节冻结，但106条candidate实体、身份裁决/
 | D03 L3合同 | 已明确ADD world.event_participations与world.claim_revisions；事件参与角色是主张，不因主事件同年而成立 | 采用事件锚点+参与主张+版本证据，不再创建第二事件体系 |
 | 当前证据限制 | 生产运行未证明事件参与、完整前后值、时序、证据与G3形成闭环 | 本节是设计目标；不把任何事件/变化行视为历史事实 |
 
-#### 19.9.2 Event、Change与Claim的对象职责
+##### 19.9.2 Event、Change与Claim的对象职责
 
 1. Event Anchor：一次候选历史事件的稳定身份event_id；名称、参与者、时间、地点或解释变化不重建身份。
 2. EventRevision：事件的某一版本判断，使用world.claim_revisions，subject_kind=event，subject_id=event_id；保存事件类型、阶段、时空适用范围、参与角色快照、证据快照、认识状态和修订关系。
@@ -3789,7 +3794,7 @@ KNO-014设计目标可在本节冻结，但106条candidate实体、身份裁决/
 6. Event-Change Link：事件与变化之间的关系是独立关系主张；同一时间、空间或叙述相邻不等于因果。只有证据支持时才能形成“事件导致变化”“事件伴随变化”等明确谓词。
 7. Event/Change Evidence：通过world.claim_evidence_links与ClaimRevision证据快照关联L2 MaterialEvidence及G2资格；支持、反驳、语境化并存，不能只保留支持链接。
 
-#### 19.9.3 事件阶段、发生状态与认识状态分离
+##### 19.9.3 事件阶段、发生状态与认识状态分离
 
 事件发生阶段建议采用明确枚举：PROPOSED（提出）、PLANNED（计划）、ORDERED（命令）、STARTED（开始）、ONGOING（进行）、COMPLETED（完成）、ABANDONED（中止）、CANCELLED（取消）、UNKNOWN（不明）。该字段表达材料或研究所能支持的事件阶段，不代表数据库工作流状态。
 
@@ -3802,7 +3807,7 @@ KNO-014设计目标可在本节冻结，但106条candidate实体、身份裁决/
 - before_state/after_state必须指向可比较属性及各自证据，不得由两张图像差异直接推断历史变化；
 - 未知中间阶段显式留空或UNKNOWN，不用AI补齐连续过程。
 
-#### 19.9.4 数据结构与修订合同
+##### 19.9.4 数据结构与修订合同
 
 - 保留world.events与world.changes作为稳定Anchor；既有subject_entity_id、time_scope、space_scope、before_state、after_state、expression_rule不删除。
 - 复用world.claim_revisions作为唯一历史判断版本表：subject_kind区分event/change；subject_id指向Anchor；claim_family_id稳定标识同一主张族；supersedes_revision_id建立版本链；asserted_time_json承载时间判断；assertion_payload_json使用版本化Schema承载event_phase、event_status、before_after、unknown_intervals、role_claims、method_ref、epistemic_status、evidence_snapshot_id、input_fingerprint。
@@ -3811,7 +3816,7 @@ KNO-014设计目标可在本节冻结，但106条candidate实体、身份裁决/
 - world.claim_evidence_links保留兼容职责；新版本写入必须精确绑定claim_revision_id、evidence_id（即具体MaterialEvidence版本）、support_type、G2决策/用途/范围快照。若旧表无法承载修订级引用，优先给原表增列与新唯一约束，不建立无必要的第二证据链接真源。
 - 所有对象引用采用稳定ID+Revision双层引用；Anchor引用不能替代Revision引用，revision缺失则状态为UNVERSIONED/HOLD。
 
-#### 19.9.5 FE、API、权限与审计
+##### 19.9.5 FE、API、权限与审计
 
 - 事件详情展示事件阶段时间线、候选/已确认角色、参与证据、事件/变化关系、支持/反证、未决区间及修订历史。
 - 变化对照展示before/after属性及其时间、来源、测量口径和不确定性；无可比证据时显示“不可比较”，不输出自动演变动画。
@@ -3820,7 +3825,7 @@ KNO-014设计目标可在本节冻结，但106条candidate实体、身份裁决/
 - event.read、event.revision.propose、participation.propose、change.revision.propose、claim.review、G3.submit按Project/对象/动作/用途分离授权；跨Project和全局Operator绕过默认DENY。
 - 每次事件/变化修订记录方法W02/W04/W06/W07/W08/W09/W10版本、输入指纹、来源证据快照、前序Revision、提出者、审核者、回退原因及受影响依赖。
 
-#### 19.9.6 异常与验收
+##### 19.9.6 异常与验收
 
 必须覆盖：事件仅有计划/命令证据、参与角色不明、同名实体身份未决、事件时间与记载时间混淆、before/after口径不同、状态变化缺中间证据、事件与变化被误作因果、证据撤回、来源依赖重复、Revision并发、G2/G3失效及下游缓存未更新。
 
@@ -3839,18 +3844,18 @@ KNO-014设计目标可在本节冻结，但106条candidate实体、身份裁决/
 - 运行修订、反证、撤回、回退、G3独立审核和D04消费闭环；
 - 生产Schema/数据/G3/部署均需另行授权。
 
-#### 19.9.7 当前HOLD与结论
+##### 19.9.7 当前HOLD与结论
 
 KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参与、变化前后值、证据谱系和G3真实运行尚未生产验收。任何事件或变化对象的存在都不能作为历史事实确认。
 
 
-### 19.10 KNO-016｜关系主张管理：方向、角色、对象Revision、证据谱系与关系撤销
+#### 19.10 KNO-016｜关系主张管理：方向、角色、对象Revision、证据谱系与关系撤销
 
-#### 19.10.1 历史结论与生产事实
+##### 19.10.1 历史结论与生产事实
 
 第二步初轮/独立复核均为部分实现。现有world.relation_claims提供relation_claim_id、relation_type、subject_entity_id、object_entity_id或object_value、time_scope、space_scope、expression_rule、maturity等基础对象。第三步生产观测为89条relation_claims，time_scope与space_scope均为空JSON对象；修订级关系链和来源依据仍不足。此事实不代表每条关系必然错误。
 
-#### 19.10.2 关系主张的唯一模型
+##### 19.10.2 关系主张的唯一模型
 
 - RelationClaim Anchor：复用world.relation_claims，稳定表示一项关系候选；不把关系候选本身当作已成立的事实。
 - RelationClaim Revision：使用world.claim_revisions，subject_kind=relation_claim、subject_id=relation_claim_id；保存谓词、主体/客体精确Revision、方向、角色、时空有效范围、来源/证据快照、认识状态、方法版本及修订关系。
@@ -3859,7 +3864,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - Relation Evidence：通过修订级证据快照/链接关联MaterialEvidence具体Revision、ReadUnit、G2用途/范围、source group及支持/反驳/语境化关系。
 - Provenance Assessment：复用D03既定world.provenance_assessments，按claim_revision评估来源集合为UNKNOWN、POSSIBLY_SHARED、INDEPENDENT或DERIVED，并保存依据与规则版本；不能按域名或文献数量判断独立性。
 
-#### 19.10.3 关系方向、时间空间与语义约束
+##### 19.10.3 关系方向、时间空间与语义约束
 
 每条关系至少明确subject、predicate、object、direction、role_scope、temporal_scope、spatial_scope、validity_basis、assertion_kind、epistemic_status及evidence_snapshot。关系有效时间不等同于材料记载时间；关系发生地点不等于材料出版地点。双向关系须由关系词典明确，不能自动生成反向边。
 
@@ -3870,7 +3875,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - “某人任某职”需分别核任职主体、职务、机构、任期和来源声音；
 - 关系存在与关系强度/频次/影响是不同主张，不能用一个relation_type混合。
 
-#### 19.10.4 DATA/API与旧结构兼容
+##### 19.10.4 DATA/API与旧结构兼容
 
 - 保留world.relation_claims作为Anchor；复用world.claim_revisions作为版本真源；旧time_scope/space_scope/expression_rule作为兼容投影，不原位覆盖历史判断。
 - 关系修订必须引用主体/客体EntityRevision或明确typed object_value；使用复合FK/服务端约束确保两个Revision确实属于指定Entity Anchor。
@@ -3881,7 +3886,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - D04/A01、A02、A05、A06、A08只消费当前有效关系Revision和对应G3用途；聚类、共现及Agent推理不得回写L3关系事实。
 - 关系认识状态建议为CANDIDATE、SUPPORTED_IN_SCOPE、CONTESTED、UNRESOLVED、RETRACTED；不得与maturity或G3 PASS/HOLD/REJECT混用。
 
-#### 19.10.5 撤销、失效与异常
+##### 19.10.5 撤销、失效与异常
 
 关系端点EntityRevision被拆分/合并、关系词典改变、来源撤权、Evidence修订、时间/空间范围变化、反证出现、主体/客体跨Project、关系环路或依赖闭包异常时，按实际依赖范围先阻断旧用途，再追加关系修订/撤回和重审事件。关系撤销不删除旧边；未决关系保留UNRESOLVED，不强制删除。
 
@@ -3900,14 +3905,14 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - 验证反证、撤回、端点身份变化与下游D04/D05/Agent资格传播；
 - 生产回填、Schema、G3签发及部署须另行授权。
 
-#### 19.10.6 当前HOLD与结论
+##### 19.10.6 当前HOLD与结论
 
 89条relation_claims的time_scope与space_scope为空对象保持原貌；不得通过名称相似、同一时间、同一空间或材料共现自动补齐来源。KNO-016设计复用KNO-014 EntityRevision与KNO-003 Evidence/G2边界，正式生产资格待独立验收。
 
 
-### 19.11 KNO-017｜时间主张管理：多重时间语义、历法换算、精度区间与时序冲突
+#### 19.11 KNO-017｜时间主张管理：多重时间语义、历法换算、精度区间与时序冲突
 
-#### 19.11.1 时间语义必须拆分
+##### 19.11.1 时间语义必须拆分
 
 历史对象/事件至少区分以下时间，不得统称一个date或timestamp：
 
@@ -3922,7 +3927,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 
 事件时间不能从资料发布时间推断；系统时间不能被写成历史时间；G3资格有效期不能进入历史事件时间线。
 
-#### 19.11.2 时间主张对象与字段合同
+##### 19.11.2 时间主张对象与字段合同
 
 - 复用world.events.time_scope、world.changes.time_scope及world.claim_revisions.asserted_time_json；不另建平行时间轴或独立时间数据库。
 - 每个时间主张由ClaimRevision版本化，subject_kind可为event/change/relation_claim/entity等；claim_family_id表示同一时间主张族。
@@ -3932,7 +3937,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - 历法换算必须保存历法类型、换算规则/版本、闰月处理、起算口径、来源依据及误差范围；不允许将换算值作为原始史料时间。
 - 多个互斥时间表达并存为竞争TimeClaim/Revision与Conflict，不选一个平均值掩盖差异。
 
-#### 19.11.3 时序推导与一致性检查
+##### 19.11.3 时序推导与一致性检查
 
 - before/after、overlap、during、starts、finishes、meets等时序关系必须声明依据及区间精度；端点不确定时不得强制建立严格顺序。
 - 同一事件的提出、命令、开始、完成、终止应是不同阶段主张，不能由一个事件日期自动推导。
@@ -3941,7 +3946,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - 时间精度不足以比较时，输出INCOMPARABLE/UNRESOLVED；禁止自动补全中间年份、插值历史过程或因果关系。
 - 与KNO-014实体身份关联时，实体身份合并/拆分的适用时间必须纳入时间主张范围；跨时代同名不自动等同。
 
-#### 19.11.4 FE/API、修订与展示
+##### 19.11.4 FE/API、修订与展示
 
 - UI并列展示原始纪年、规范化区间、精度、转换依据、来源、竞争解释与不确定范围；时间轴应显示区间/约数/未知，而非统一落到某个精确日期。
 - API按time_kind、claim_revision、calendar_system、scope与precision查询；排序只能在可比较时间上执行；未知与区间不得强行按中点排序。
@@ -3951,7 +3956,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - 权限与G3仍按具体ClaimRevision、用途和范围；D04可消费有界时间表达，不可将时间候选改写成确定时间。
 - 当前world.events/world.changes中的time_scope作为兼容投影；只有当ClaimRevision有效且资格匹配时才能作为确定用途的时间依据。
 
-#### 19.11.5 异常与验收
+##### 19.11.5 异常与验收
 
 覆盖：原纪年缺失、历法未知、闰月歧义、跨年/年号更替、约数、单边界、时区缺失、系统时间误入历史时间、来源时间与事件时间混淆、多个时间区间冲突、端点精度不匹配、换算规则升级、身份拆分及旧时间资格未失效。
 
@@ -3970,21 +3975,21 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - 验证时序冲突、修订、回退、G3与D04真实消费；
 - 生产数据、规则部署和资格签发另行授权。
 
-#### 19.11.6 当前HOLD与结论
+##### 19.11.6 当前HOLD与结论
 
 现有time_scope与事件时间字段不足以证明多重时间语义、精度/不确定区间及历法转换链已完整落库。KNO-017以ClaimRevision和asserted_time_json为统一版本真源，不新增第二时间主张体系；生产迁移和真实历史时间判断仍HOLD。
 
 
-### 19.12 KNO-018｜空间主张管理：文字位置、空间关系与几何主张分离
+#### 19.12 KNO-018｜空间主张管理：文字位置、空间关系与几何主张分离
 
-#### 19.12.1 现状与不可突破的边界
+##### 19.12.1 现状与不可突破的边界
 
 - 现有world.historical_space_claims包含subject_entity_id、claim_type、geometry_claim、spatial_relation、time_scope、precision、uncertainty、expression_rule、maturity等基础字段；历史空间Evidence Repository明确返回geometryRenderable=false，列出method_ref、valid_extent、control_basis、spatial_reference、epistemic_status、rights_and_qualification_refs、claim_provenance为缺失物理字段。
 - 当前API-018只读服务将textual position、spatial relation、geometry claim分开；不把文字转坐标，不把未验证JSON当作地图几何。
 - 当前生产world.historical_space_claims及空间主张关联/证据观测为0，PostGIS未安装；world.entities有98/106条spatial_scope非空但JSON键仅textual_position，evidence.material_evidence的spatial_applicability全部NULL；历史空间重建旧迁移与world D03对象不能视为同一Schema。
 - 本节不要求强制GIS化，不补造坐标，不把现代地理位置倒推为历史位置。
 
-#### 19.12.2 三类空间主张
+##### 19.12.2 三类空间主张
 
 1. TextualPositionClaim：来源文字直接描述的方位、邻接、里程、界址、沿河/沿街/城门内外等；保存原文、方向参照、单位、记载时期、来源声音和不确定性，不要求坐标。
 2. SpatialRelationClaim：两个稳定实体/候选对象之间的相邻、包含、跨越、沿线、上下游、城内/城外等关系；主体/客体与实体Revision明确，关系方向/适用时间/依据单独版本化。
@@ -3992,7 +3997,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 
 历史空间主张不是实体身份，也不是地图显示数据。文本位置可有用而不具备几何；空间关系可成立而没有坐标；GeometryClaim未通过空间验证也可保留为候选，不得自动变为GeoJSON/地图叠层。
 
-#### 19.12.3 数据结构与物理映射
+##### 19.12.3 数据结构与物理映射
 
 - 保留world.historical_space_claims作为空间主张Anchor；使用world.claim_revisions版本化每条空间判断，subject_kind=historical_space_claim。
 - 既有geometry_claim、spatial_relation、time_scope、precision、uncertainty保留；补充目标字段：method_ref、valid_extent、control_basis、spatial_reference、epistemic_status、rights_and_qualification_refs、claim_provenance、source_version_refs、locator_refs、coordinate_origin、error_model、validation_status。
@@ -4001,7 +4006,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - 复用KNO-003 MaterialEvidence及L1 ReadUnit精确定位；历史图面像素位置、原文相对方位和现代坐标分别保留定位命名空间，禁止互相转换。
 - 旧迁移historical_features/historical_feature_anchors/historical_change_records属于历史空间切片/旧工程域；不直接当作world.historical_space_claims的生产来源，不做自动合并或晋级。跨域引用须经过SourceVersion/Evidence/ClaimRevision的显式映射和审计。
 
-#### 19.12.4 空间参考、控制依据与误差合同
+##### 19.12.4 空间参考、控制依据与误差合同
 
 任何带坐标的GeometryClaim至少具备：
 - CRS名称/代码与轴顺序、单位、坐标来源及原始坐标精度；
@@ -4012,7 +4017,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 
 无控制点/CRS/误差报告时不允许map_registered_overlay；只可在证据允许时做textual/spatial-relation展示或受限map_anchor_link。相对位置不得伪造经纬度；历史河道、道路、岸线迁移不得沿用今天坐标代表历史位置。
 
-#### 19.12.5 FE/API、权限与G3用途
+##### 19.12.5 FE/API、权限与G3用途
 
 - FE明确标识“文字位置”“空间关系”“几何候选/已验证几何”；地图视图只消费有对应G3资格的几何/锚点，不用文本推断画线。
 - API-018继续只读与失败关闭；新写入由D03受控命令提交ClaimRevision，不能直接修改world.entities.spatial_scope或world.historical_space_claims旧行。
@@ -4021,7 +4026,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - PostGIS缺失或GeometryValidation未实现时，服务必须报告NOT_IMPLEMENTED/UNVERIFIED，不能降级成JSON geometry裸渲染。
 - 撤权、SourceVersion变更、空间参考/控制点修订、实体身份拆分、有效时间改变时，定向失效受影响空间ClaimRevision和G3资格。
 
-#### 19.12.6 异常与验收
+##### 19.12.6 异常与验收
 
 覆盖：历史/现代坐标混淆、无CRS、坐标轴颠倒、单位错误、图面像素当坐标、缺控制点、误差不明、配准外推、范围跨时段、实体身份未决、权利不允许展示、PostGIS缺失、旧空间表误晋级、geometry_claim与spatial_relation冲突。
 
@@ -4040,18 +4045,18 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - 以授权真实地图/档案样本验证原件定位、空间主张、G3资格及消费者行为；
 - 生产Schema、空间计算、部署和数据写入另行授权。
 
-#### 19.12.7 当前HOLD与结论
+##### 19.12.7 当前HOLD与结论
 
 生产空间主张/关联/空间适用证据为0、PostGIS未安装、几何验证/重建未实现，均保持原HOLD。KNO-018设计只允许在证据足够时推进限定空间能力，不以安装GIS或生成坐标作为完成标准。
 
 
-### 19.13 KNO-019｜视觉材料身份管理：视觉对象Revision、原件锚点、描绘对象与权利用途分离
+#### 19.13 KNO-019｜视觉材料身份管理：视觉对象Revision、原件锚点、描绘对象与权利用途分离
 
-#### 19.13.1 历史结论与现有对象
+##### 19.13.1 历史结论与现有对象
 
 第二步初轮/独立复核均为部分实现。现有D03目标world.visual_objects包含visual_object_id、source_id、subject_entity_id、visual_type、asset_ref、literal_reading、time_scope、space_scope、correspondence_claim、maturity。第三步生产观测为14条visual_objects，全部visual_type=today_photo，time_scope非空而space_scope为空对象；不能据此证明历史地图/照片/图像对应能力。现有旧视觉资产迁移visual_assets/visual_entity_links及其promotion gate属于媒资/链接旧工程域，不与world.visual_objects自动等同。当前视觉对象身份、来源版本、L1/L2定位、权利及不确定性映射未形成完整生产证据。
 
-#### 19.13.2 视觉对象与被描绘对象严格分离
+##### 19.13.2 视觉对象与被描绘对象严格分离
 
 - VisualObject Anchor：一件视觉材料/表现对象（地图、照片、图像、绘画、图表、视频片段、数字化影像）的稳定身份visual_object_id。
 - DepictedEntity：视觉材料中可能被描绘/标注的历史对象，是独立Entity Anchor/EntityRevision；一件视觉材料可描绘多个对象，一个对象也可由多件视觉材料描绘。
@@ -4060,7 +4065,7 @@ KNO-015设计依赖KNO-014实体稳定身份及KNO-017时间语义；事件参�
 - AssetRevision：精确指向L0 SourceVersion/RawItem或合法的Studio AssetRevision；不能只用文件路径、文件名、URL或source_id作为资产版本身份。
 - VisualLocator：L1 ReadUnit及其定位Schema版本，明确页/图幅/区域/bbox/帧/时码；L2 MaterialEvidence和reading_unit_id用于专业观察，不复制整件原图。
 
-#### 19.13.3 视觉对象字段与证据合同
+##### 19.13.3 视觉对象字段与证据合同
 
 world.visual_objects保留为Anchor，既有source_id、subject_entity_id、visual_type、asset_ref、literal_reading、time_scope、space_scope、correspondence_claim、maturity作为兼容投影。新Revision至少记录：
 - source_id、source_version_id、raw_item_id或Studio asset_id/revision_id、asset_hash、asset_role（original/derivative/preview）、parent_asset_ref；
@@ -4074,7 +4079,7 @@ world.visual_objects保留为Anchor，既有source_id、subject_entity_id、visu
 
 若VisualObject只是一张历史地图，不能把地图上标记直接变成真实坐标；若是一张历史照片，不能把拍摄时间自动等同被摄事件时间；若图像来源不明，则保留UNKNOWN，不推断作者、年代、地点或对象身份。
 
-#### 19.13.4 视觉身份、真实性、权利和用途四轴独立
+##### 19.13.4 视觉身份、真实性、权利和用途四轴独立
 
 1. 视觉材料身份：这份图像/视频/地图/照片是什么、版本是什么、原件在哪里。
 2. 描绘身份：图中对象可能是谁/哪里/什么事件；需W01/W03/W08及IdentityDecision/证据支持。
@@ -4083,7 +4088,7 @@ world.visual_objects保留为Anchor，既有source_id、subject_entity_id、visu
 
 上述四轴不得折叠成一个verified/confirmed布尔值。G3的show_original_region、map_anchor_link、map_registered_overlay、reconstruct_bounded、change_compare等用途分别裁决；G5/D05发布资格另行判定。原件可合法私有处理不等于可公开展示；视觉对象被确认不等于描绘对象身份被确认。
 
-#### 19.13.5 API、FE、跨工作面与权限
+##### 19.13.5 API、FE、跨工作面与权限
 
 - 视觉材料页展示来源/版本、原件与衍生关系、定位、创建/拍摄/描绘时间区分、描绘候选、文字观察、反证、权利/署名和用途资格。
 - 对未决描绘对象显示候选列表与依据，不把subject_entity_id投影成确定实体；单个visual_object可关联多条VisualCorrespondenceClaim。
@@ -4092,7 +4097,7 @@ world.visual_objects保留为Anchor，既有source_id、subject_entity_id、visu
 - 任何Owner/Operator/Reviewer均不能仅凭平台角色授予公开权或历史身份确认；权限按Project/资产/Revision/动作/用途分离。
 - 旧visual_assets、visual_entity_links、effective_visual_assets及promotion gate仅按各自旧域合同保留；未经迁移映射和证据复核不得写入world.visual_objects或D03 G3资格。
 
-#### 19.13.6 撤回、失效与异常
+##### 19.13.6 撤回、失效与异常
 
 覆盖：资产被替换、SourceVersion改变、原件/衍生混淆、图像裁切失去上下文、元数据与图说冲突、拍摄时间/描绘时间混淆、对象身份拆分、权利撤回、公开范围变化、第三方处理未授权、旧G3/G5资格、旧visual_assets晋级记录误用、图片定位Schema变化、缓存旧Revision。
 
@@ -4114,14 +4119,14 @@ world.visual_objects保留为Anchor，既有source_id、subject_entity_id、visu
 - 验证W01/W03/W08视觉对应裁决、G3各用途、G5发布与撤回传播；
 - 真实媒体处理、Schema/Migration、公开发布及部署须另行授权。
 
-#### 19.13.7 当前HOLD与结论
+##### 19.13.7 当前HOLD与结论
 
 KNO-019不将旧visual_assets/visual_entity_links晋级为world.visual_objects；视觉对象身份、描绘对象身份、真实性、权利和用途资格分开保留。当前生产Revision/来源/定位/权利/资格链未完成验收，G3/G5和D05/Agent/EXP消费者仍按原HOLD执行。
 
 
-### 19.14 KNO-015—019跨领域统一数据、版本、证据、资格与失效合同
+#### 19.14 KNO-015—019跨领域统一数据、版本、证据、资格与失效合同
 
-#### 19.14.1 一套稳定对象锚点、一套主张修订真源
+##### 19.14.1 一套稳定对象锚点、一套主张修订真源
 
 | 领域 | 稳定Anchor | 版本/主张真源 | 关联实体与证据 | 不允许的替代 |
 |---|---|---|---|---|
@@ -4135,7 +4140,7 @@ KNO-019不将旧visual_assets/visual_entity_links晋级为world.visual_objects�
 
 上述Anchor用于稳定引用，ClaimRevision用于表达某次有范围、可反驳、可撤销的历史判断。不同对象类型共享Revision生命周期，但不得把不同语义压成一个无类型JSON字段。ClaimRevision的subject_kind、subject_id必须匹配真实Anchor；多态引用需服务端/数据库可验证约束，不得只靠前端传入UUID。
 
-#### 19.14.2 统一主张最小合同与领域Schema
+##### 19.14.2 统一主张最小合同与领域Schema
 
 每条KNO-015—019主张必须可映射到以下共同字段（目标语义，不代表物理列已存在）：
 - claim_revision_id/revision_id、subject_kind、subject_id、claim_family_id、revision_no、supersedes_revision_id；
@@ -4149,7 +4154,7 @@ KNO-019不将旧visual_assets/visual_entity_links晋级为world.visual_objects�
 
 领域Schema分别为event-claim、change-claim、relation-claim、time-claim、spatial-claim、visual-object-claim；所有Schema必须有版本号、字段校验、未知值表达和迁移兼容策略。epistemic_status与maturity、G3 eligibility、workflow status是四种独立概念，不得复用同一个字段表达。
 
-#### 19.14.3 统一证据与来源独立性
+##### 19.14.3 统一证据与来源独立性
 
 - KNO-003 MaterialEvidence是D02材料观察，不是L3主张；ClaimRevision只能引用当前有效、用途/范围匹配的G2材料观察版本。
 - ClaimEvidenceLink的support_type限定supports、contradicts、contextualizes；不得把“同一来源重复出现”记作独立支持。
@@ -4158,7 +4163,7 @@ KNO-019不将旧visual_assets/visual_entity_links晋级为world.visual_objects�
 - 证据链接精确到MaterialEvidence Revision、SourceVersion、RawItem、L1 ReadUnit、locator和G2资格；旧无Revision链接标LEGACY_UNPINNED，不自动补齐。
 - Entity身份决策证据继续使用KNO-014专用identity_decision_evidence，不将身份裁决塞入普通ClaimEvidenceLink后绕过专用约束。
 
-#### 19.14.4 统一写入事务、W10失效与G3资格
+##### 19.14.4 统一写入事务、W10失效与G3资格
 
 1. 写入前检查当前G2资格、来源/原件/权利、证据Revision、EntityRevision、方法/规则版本和输入指纹。
 2. 锁定主张族、相关Anchor与依赖边；追加ClaimRevision、角色/关联/时间/空间/视觉细节、证据链接、ProvenanceAssessment和WorldDecisionEvent。
@@ -4167,7 +4172,7 @@ KNO-019不将旧visual_assets/visual_entity_links晋级为world.visual_objects�
 5. G3 PASS仅写入append-only audit及当前有效资格投影；任何上游变更/撤权/身份拆分/时空范围调整/视觉权利变化均先失效后重审。
 6. D04/D05/Agent/EXP/WATCH在每次读取时校验精确Revision、G3用途、范围、输入指纹与依赖状态；缓存失效传播延迟时读取端必须fail-closed。
 
-#### 19.14.5 五类跨域端到端验收场景
+##### 19.14.5 五类跨域端到端验收场景
 
 - **身份拆分→事件参与/关系/视觉对应重审：** EntityRevision被拆分后，只有引用旧身份合并Revision的EventParticipation、RelationClaim、SpatialClaim、VisualCorrespondenceClaim失效；独立有效证据与不相关主张不全域撤销。
 - **事件阶段与时间冲突：** 一份材料只证明命令发出，另一份材料给出实际执行的不同时间；保留两个材料声音，分别修订event phase与time claim，不把命令时间当完成时间。
@@ -4175,7 +4180,7 @@ KNO-019不将旧visual_assets/visual_entity_links晋级为world.visual_objects�
 - **空间几何与视觉权利撤回：** 图面锚点原先有局部资格，但新发现缺CRS/控制点或展示权撤销；map_registered_overlay/show_original_region分别失效，纯文字位置或独立材料主张不自动判伪。
 - **视觉对象与历史对象分离：** 一张地图/照片的描绘对象身份被拆分；VisualObject自身ID不变，VisualObjectRevision追加，候选实体对应与下游空间/事件主张定向重审，不删除原件。
 
-#### 19.14.6 统一工程准入与真实生产准入
+##### 19.14.6 统一工程准入与真实生产准入
 
 **工程施工准入（隔离环境）**
 - 先以真实Catalog与MIG-01/迁移账本确认物理对象、FK、索引、唯一约束、RLS、Pool身份及回滚路径；
@@ -4191,9 +4196,9 @@ KNO-019不将旧visual_assets/visual_entity_links晋级为world.visual_objects�
 - 生产HOLD解除须逐项有真实运行证据和独立验收，不得由设计补充自动解除。
 
 
-### 19.15 KNO-011｜来源可回溯：从下游作品/解释到原件字节的双向谱系与定向失效
+#### 19.15 KNO-011｜来源可回溯：从下游作品/解释到原件字节的双向谱系与定向失效
 
-#### 19.15.1 历史结论与当前事实
+##### 19.15.1 历史结论与当前事实
 
 | 证据层 | 当前事实/结论 | 设计处理 |
 |---|---|---|
@@ -4201,7 +4206,7 @@ KNO-019不将旧visual_assets/visual_entity_links晋级为world.visual_objects�
 | 第三步生产数据 | 964条world.dependency_edges未具备ClaimRevision两端绑定；通用撤权传播未证实；MaterialEvidence存在SourceVersion/RawItem/ReadUnit缺链 | 保留旧边原貌并标LEGACY_UNPINNED；不猜测补齐端点 |
 | 现有系统 | Source/SourceVersion/RawItem、ReadRun/ReadUnit、MaterialEvidence、world.claim_evidence_links、Gate dependency_snapshot、studio.asset_revisions、WorkRevision/PublishedPointer等分层对象存在 | 必须形成跨层精确引用与双向追踪，不再新建第二来源图/依赖图 |
 
-#### 19.15.2 唯一来源谱系与三类依赖图
+##### 19.15.2 唯一来源谱系与三类依赖图
 
 来源可回溯的主链必须可从任一下游节点反向查询：
 
@@ -4221,7 +4226,7 @@ PublishedPointer/WorkRevision或Agent/EXP消费快照
 
 studio.asset_revisions与WorkRevision的版本/依赖继续使用各自既有真源；通过TypedRef与dependency_edges形成显式桥接，不复制Studio/Publication表为第二版本系统。
 
-#### 19.15.3 依赖边最小合同与旧数据隔离
+##### 19.15.3 依赖边最小合同与旧数据隔离
 
 world.dependency_edges的目标字段至少包括：
 - dependency_edge_id、from_object_type、from_object_id、from_revision_id；
@@ -4240,7 +4245,7 @@ world.dependency_edges的目标字段至少包括：
 - 图闭包不得出现非法循环；合法的相互引用须按业务语义声明，不可用任意环路规避失效。
 - control.gate_candidates.dependency_snapshot保持Gate资格快照职责，不复制到world.dependency_edges冒充证据链。
 
-#### 19.15.4 反向追踪、正向影响与撤权传播
+##### 19.15.4 反向追踪、正向影响与撤权传播
 
 - **反向追踪**：输入任一PublishedPointer、WorkRevision、Finding、ClaimRevision或VisualObjectRevision，返回完整父链、精确Revision、证据区段、原件引用、方法/工具版本、Gate审计、来源权利和缺失节点。
 - **正向影响**：输入SourceVersion、RawItem、ReadUnit、MaterialEvidence、EntityRevision或任一ClaimRevision变化，沿有效依赖边计算受影响ClaimRevision、Finding、WorkRevision、PublishedPointer、Agent/EXP/WATCH缓存及用途资格。
@@ -4249,7 +4254,7 @@ world.dependency_edges的目标字段至少包括：
 - **未知依赖**：若某关键节点的依赖无法证明完整，受影响消费返回TRACE_INCOMPLETE/HOLD；不能把未知依赖解释为没有依赖。
 - **撤权/删除请求**：按KNO-001、KNO-008/009权利和撤回合同处理；审计历史保留，未授权的新读取/展示/外传必须停止。
 
-#### 19.15.5 API、FE、身份与安全
+##### 19.15.5 API、FE、身份与安全
 
 - 提供Trace Explorer：从作品/解释向上查看来源，或从来源向下查看全部受影响成果；每一跳显示对象类型、Revision、来源定位、权利/资格、方法版本和状态。
 - API以TypedRef查询精确版本链；不能由客户端传入任意SQL、Storage Key、Owner身份或Reviewer身份；所有数据读取逐层校验Project/对象/用途权限。
@@ -4257,7 +4262,7 @@ world.dependency_edges的目标字段至少包括：
 - 权限动作分离trace.read、dependency.read、dependency.propose、dependency.review、invalidation.propose、invalidation.approve；Reviewer不得审查自己创建的高风险依赖/撤权变更。
 - 审计链记录request/correlation_id、from/to精确Revision、影响集合快照、失效事件、重评结果、Gate审计及消费者读取结果。
 
-#### 19.15.6 异常与验收
+##### 19.15.6 异常与验收
 
 覆盖：孤儿边、缺Revision、错误对象类型、循环依赖、跨Project引用、同名误连、来源版本变更、Storage字节/SHA变化、Evidence修订、权利撤回、Gate失效、缓存传播延迟、下游PublishedPointer仍指向旧版本、旧边无法归因、依赖快照与领域依赖图不一致。
 
@@ -4275,18 +4280,18 @@ world.dependency_edges的目标字段至少包括：
 - 逐项复核964条历史边是否可归因，不允许批量猜测补齐；
 - 生产回填、依赖边写入、资格撤销和部署须另行授权。
 
-#### 19.15.7 当前HOLD与结论
+##### 19.15.7 当前HOLD与结论
 
 964条dependency_edges缺ClaimRevision两端绑定、通用撤权传播未证实，均保持HOLD。KNO-011复用既有world.dependency_edges和Gate dependency_snapshot，不新建第二依赖图；来源可回溯必须落实到精确Revision和原件字节，而不是只到Source ID。
 
 
-### 19.16 KNO-012｜证据与反证并存：支持/反驳/语境化、来源独立性与竞争主张
+#### 19.16 KNO-012｜证据与反证并存：支持/反驳/语境化、来源独立性与竞争主张
 
-#### 19.16.1 历史结论与当前生产事实
+##### 19.16.1 历史结论与当前生产事实
 
 第二步初轮与独立复核均为部分实现。现有world.claim_evidence_links支持supports、contradicts、contextualizes三类support_type；第三步生产观测7条候选项目链接均为supports，未见contradicts/contextualizes样本。此为当前数据覆盖观察，不代表系统绝不支持其他类型，也不代表7条支持链接已完成真实史实核验。
 
-#### 19.16.2 EvidenceLink与ClaimRevision关系
+##### 19.16.2 EvidenceLink与ClaimRevision关系
 
 - 每个ClaimRevision必须拥有独立证据快照；证据快照绑定具体MaterialEvidence Revision、SourceVersion、ReadUnit locator、G2资格、用途/范围及input_fingerprint。
 - world.claim_evidence_links继续作为对象层兼容链接；新写入必须绑定claim_revision_id或能唯一解析至该Revision的受控关系，不能只绑定claim_object_id裸UUID。
@@ -4294,7 +4299,7 @@ world.dependency_edges的目标字段至少包括：
 - 一个Evidence可支持一个主张、反驳另一个主张或仅提供背景；不能因其总体倾向而全局标为支持/反驳。
 - EvidenceLink必须记录selected_extent、source_voice、assertion_kind、G2决策、允许用途、范围和来源依赖；链接修订追加，不覆盖旧关系。
 
-#### 19.16.3 证据关系语义与来源独立性
+##### 19.16.3 证据关系语义与来源独立性
 
 **supports**：该证据在指定范围内为主张提供直接或间接支持；必须说明支持哪一部分、支持强度依据和限制，不将语境相似当直接证明。
 
@@ -4310,7 +4315,7 @@ world.dependency_edges的目标字段至少包括：
 
 不得按“来源数量”“网站域名”“出版物数量”计算独立见证数；同源材料保留原始条目，但在证据综合时归为同一来源谱系或未知组。
 
-#### 19.16.4 冲突集合与竞争解释
+##### 19.16.4 冲突集合与竞争解释
 
 - 复用world.conflicts登记竞争主张/证据冲突，保留open、resolved、preserved_open、rejected等原有状态语义；裁决历史通过world.world_decision_events追加保存。
 - 冲突对象必须指向具体ClaimRevision/EntityRevision/事件/关系/时间/空间/视觉Revision，记录variant、范围、时间口径、冲突类型、支持与反证证据快照、提出/处理人及原因。
@@ -4318,7 +4323,7 @@ world.dependency_edges的目标字段至少包括：
 - 同一主题可以并存多个互斥ClaimRevision；解决冲突不删除旧主张，而是新增裁决事件与新Revision，说明被采纳、被限制、被撤回或继续开放的理由。
 - 无反证样本必须区分“未发现反证”“尚未搜索”“搜索范围不足”“反证资料不可访问”，不能将缺失证据包装成无反证。
 
-#### 19.16.5 FE/API/权限与消费者表达
+##### 19.16.5 FE/API/权限与消费者表达
 
 - FE按主张并列显示支持、反驳、语境化证据；展示来源声音、原文区段、来源独立性、时间/空间适用范围、方法质量、未决问题与冲突状态。
 - API返回ClaimRevision及完整证据关系快照；不能仅返回一个支持数、权重分或AI结论。
@@ -4327,7 +4332,7 @@ world.dependency_edges的目标字段至少包括：
 - D04/A10及WATCH/Agent消费时必须显示开放争议和范围限制；G3可对“有界争议说明”用途PASS，但不能把争议内容压成无争议事实。
 - 证据权重不使用无依据数值分；来源独立性、直接性、范围、材料质量和反证状态分别呈现。
 
-#### 19.16.6 异常与验收
+##### 19.16.6 异常与验收
 
 覆盖：反证被遗漏、语境化误记为支持、同源转引计为独立、来源声音混淆、证据片段超范围、G2失效仍保留PASS、冲突被覆盖、无反证误写为已搜索、不同时间/空间范围被强行比较、Agent过滤不利证据、Reviewer自审。
 
@@ -4346,18 +4351,18 @@ world.dependency_edges的目标字段至少包括：
 - 验证新反证、来源撤权、Evidence修订及冲突裁决对G3/D04/D05/Agent的定向传播；
 - 生产链接回填、冲突裁决、G3签发与部署须另行授权。
 
-#### 19.16.7 当前HOLD与结论
+##### 19.16.7 当前HOLD与结论
 
 当前7条候选ClaimEvidenceLink均为supports、未见contradicts/contextualizes样本；来源独立性和真实冲突处理尚未生产验收。KNO-012要求把反证与语境化提升为可查询、可审计、可撤销的一等关系，不以新增证据数量或数值权重替代研究判断。
 
 
-### 19.17 KNO-013｜认识状态管理：主张认识状态、证据门资格与对象成熟度分离
+#### 19.17 KNO-013｜认识状态管理：主张认识状态、证据门资格与对象成熟度分离
 
-#### 19.17.1 历史结论与当前事实
+##### 19.17.1 历史结论与当前事实
 
 第二步初轮/独立复核均为部分实现。第三步生产审查记录发现world.claim_revisions有97条记录，97条均有assertion_payload_json但未见epistemic_status键，其中8条asserted_time_json非空；106条world.entities均为candidate，world.identity_decisions为0。上述事实不代表97条主张均为错误，只说明认识状态表达和Revision闭环仍不完整。
 
-#### 19.17.2 四类状态轴严格分离
+##### 19.17.2 四类状态轴严格分离
 
 1. **Epistemic Status（认识状态）**：某一精确ClaimRevision在特定证据范围内的研究判断状态。
 2. **Maturity（成熟度）**：对象/内容的粗粒度数据成熟度，沿用control.maturity_status，不等于史实可信度。
@@ -4366,7 +4371,7 @@ world.dependency_edges的目标字段至少包括：
 
 事件阶段（PLANNED/ORDERED/STARTED/COMPLETED等）、实体身份状态（CANDIDATE/CONFIRMED_IN_SCOPE等）和视觉/空间验证状态也各自独立。任何UI/API/Agent不得把它们折叠为一个verified/approved布尔值。
 
-#### 19.17.3 主张认识状态枚举与语义
+##### 19.17.3 主张认识状态枚举与语义
 
 ClaimRevision层认识状态建议为：
 - CANDIDATE：候选判断，已有可追溯输入但尚未完成必要审查；
@@ -4378,7 +4383,7 @@ ClaimRevision层认识状态建议为：
 
 状态是ClaimRevision属性，不是Entity Anchor全局状态；同一实体可同时有一条SUPPORTED_IN_SCOPE主张、一条CONTESTED主张和一条UNRESOLVED主张。不同用途和范围的结论不得强制归并为单一“实体可信度”。
 
-#### 19.17.4 状态转换与证据门槛
+##### 19.17.4 状态转换与证据门槛
 
 - 新建主张默认CANDIDATE；缺来源/定位/证据的主张可直接UNRESOLVED或HOLD，不因创建成功自动升级。
 - CANDIDATE→SUPPORTED_IN_SCOPE须具备精确Evidence/G2快照、来源独立性说明、范围边界、反证检索范围及有权研究Reviewer的判断依据。
@@ -4389,7 +4394,7 @@ ClaimRevision层认识状态建议为：
 - G2/G3资格变化不能自动更改Epistemic Status；资格撤销可能触发重审，但不等于主张必然为假。反之，主张认识状态SUPPORTED_IN_SCOPE也不代表G3所有用途PASS。
 - 所有状态迁移记录from/to、claim_revision_id、evidence_snapshot、reason_code、method/ruleset version、reviewer Principal、时间、输入指纹、supersedes_decision及影响闭包。
 
-#### 19.17.5 数据映射、API与前端统一表达
+##### 19.17.5 数据映射、API与前端统一表达
 
 - 以world.claim_revisions为认识状态唯一版本真源；epistemic_status应成为受控字段或版本化Schema中必填的类型化字段，需Catalog核验后确定物理实现；不得只靠各领域自由JSON键或前端本地状态。
 - 各领域event/change/relation/time/space/visual claim使用统一状态语义，同时允许领域特定的uncertainty、conflict_type与evidence_basis。
@@ -4398,7 +4403,7 @@ ClaimRevision层认识状态建议为：
 - FE与Agent必须同时呈现认识状态、证据/反证、适用范围和资格状态；不能以颜色或徽章将SUPPORTED_IN_SCOPE包装成“已证实历史事实”。
 - 权限动作分离claim.read、claim.propose、claim.epistemic.review、claim.retract、claim.restore_propose；Agent/自动Worker只能提出候选和建议，不能签发认识状态转换；Reviewer需具备对象/Revision/Project/用途Grant，撤回与恢复需记录理由及独立复核。
 
-#### 19.17.6 异常与验收
+##### 19.17.6 异常与验收
 
 覆盖：maturity被误作认识状态、G3 PASS被误作史实确认、无反证检索却标SUPPORTED、反证出现仍保持SUPPORTED、旧Revision被覆盖、身份状态与主张状态混淆、不同范围主张被强行合并、Reviewer自审、Agent写入状态、API/UI/Agent状态映射不一致、状态迁移缺证据或缺理由。
 
@@ -4417,21 +4422,21 @@ ClaimRevision层认识状态建议为：
 - 验证反证、撤回、恢复、G3资格变化及D04/D05/Agent消费者的一致表达；
 - 生产数据回填、状态迁移、Reviewer签发及部署须另行授权。
 
-#### 19.17.7 当前HOLD与结论
+##### 19.17.7 当前HOLD与结论
 
 97条world.claim_revisions均有assertion_payload_json且均未见epistemic_status键；其中8条asserted_time_json非空；106条实体均为candidate，world.identity_decisions为0。以上保持原始观测和HOLD。KNO-013建立统一认识状态合同，但不将缺字段自动补成某种状态，不将maturity或G3资格替代认识判断。
 
 
-### 19.18 KNO-011—013跨域统一谱系、证据冲突与认识状态合同
+#### 19.18 KNO-011—013跨域统一谱系、证据冲突与认识状态合同
 
-#### 19.18.1 三项KNO的职责边界
+##### 19.18.1 三项KNO的职责边界
 
 - KNO-011回答“一个下游判断能否回到它实际使用的来源、版本、原件、字节、定位和资格；上游变化会影响哪些下游Revision”。
 - KNO-012回答“哪些材料支持、反驳或提供背景；来源是否独立；竞争解释如何并存和被审议”。
 - KNO-013回答“当前某条精确主张在什么范围内处于候选、支持、争议、未决、撤回或被替代状态”。
 三者互相依赖但不互相替代：来源可回溯不等于证据支持；证据支持不等于无反证；认识状态SUPPORTED_IN_SCOPE不等于G3用途PASS。
 
-#### 19.18.2 统一对象与状态组合
+##### 19.18.2 统一对象与状态组合
 
 | 组合 | 正确表达 | 禁止推导 |
 |---|---|---|
@@ -4442,7 +4447,7 @@ ClaimRevision层认识状态建议为：
 | 主张UNRESOLVED但G3允许争议说明 | 可按限定用途展示“尚不能判断” | 改写成确定事实 |
 | 上游来源/权利撤回 | 先阻断实际依赖用途并重审 | 自动判定所有相关历史主张为假 |
 
-#### 19.18.3 统一变更与审计顺序
+##### 19.18.3 统一变更与审计顺序
 
 1. 上游Source/RawItem/ReadUnit/MaterialEvidence或权利发生变化，KNO-011依依赖边定位影响范围。
 2. KNO-012更新证据关系、来源独立性和Conflict，不删除原支持/反证历史。
@@ -4451,7 +4456,7 @@ ClaimRevision层认识状态建议为：
 5. 对新Revision重新申请G3用途资格；G3不由认识状态自动生成。
 6. D04/D05/Agent/EXP/WATCH读取时校验最新Revision、证据快照、G3资格和依赖状态；不完整则TRACE_INCOMPLETE/HOLD。
 
-#### 19.18.4 联合验收场景
+##### 19.18.4 联合验收场景
 
 - 上游RawItem SHA改变：旧Evidence/ClaimRevision可回溯但停止新消费；重新读取后追加Evidence版本，重新评估supports/contradicts和epistemic_status。
 - 新独立反证出现：KNO-011定位所有依赖旧结论的输出；KNO-012追加contradicts并识别来源独立性；KNO-013将受影响主张改为CONTESTED或UNRESOLVED；G3相应用途失效。
@@ -4459,14 +4464,14 @@ ClaimRevision层认识状态建议为：
 - 身份拆分影响时间/关系/空间/视觉主张：按KNO-014—019精确Revision定向失效；独立来源与不受影响用途保持有效。
 - 权利撤回但内容未被反证：KNO-011阻断受限消费；KNO-012保留证据历史与权利限制；KNO-013不自动将主张改判RETRACTED，须分别审查事实依据是否仍可合法核验。
 
-#### 19.18.5 当前准入与生产边界
+##### 19.18.5 当前准入与生产边界
 
 KNO-011—013设计补充必须在前四批B3字段和对象边界上施工；若独立Reviewer提出字段/权限/Revision变更，须回溯调整KNO-001—009、014—019相关条款并登记差异，不得静默冻结共享字段。生产964条依赖边、7条全supports链接、97条ClaimRevision均缺epistemic_status字段（8条asserted_time_json非空）保持原始观测；任何回填、关系补写、状态迁移、Gate签发、生产运行和部署均须Owner另行授权。
 
 
-### 19.19 KNO-004｜D03世界建构工作台：W01—W10方法、候选ClaimRevision、独立G3与D04交接
+#### 19.19 KNO-004｜D03世界建构工作台：W01—W10方法、候选ClaimRevision、独立G3与D04交接
 
-#### 19.19.1 历史结论、专业职责与当前实现证据
+##### 19.19.1 历史结论、专业职责与当前实现证据
 
 | 层级 | 已知事实 | 本次设计结论 |
 |---|---|---|
@@ -4478,7 +4483,7 @@ KNO-011—013设计补充必须在前四批B3字段和对象边界上施工；�
 | Gate物理实现 | 202610160300六阶段Gate迁移已扩展control.gate_audits/qualification_current，加入generation、purpose、scope、consumer、dependency snapshot、input/output fingerprint、rule version、supersedes/current_valid并移除旧唯一约束；20261113180000目前只绑定world.explain_bounded | 优先复用M5六阶段Gate唯一真源，但需按真实Catalog核对D03 vNext合同；不能回退到旧G2/G3视图，也不另建第二Gate |
 | 前端与权限 | D03 issue/consume是签名内部恢复/交接接口，不是用户工作台；当前未见完整D03 FE工作台 | FE、Owner治理队列、研究Reviewer队列和G3独立审查视图必须补齐 |
 
-#### 19.19.2 D03工作台唯一主流程
+##### 19.19.2 D03工作台唯一主流程
 
 1. **输入冻结**：选择G2 PASS且当前有效的精确MaterialEvidence Revision、SourceVersion、RawItem、L1 ReadUnit/locator、G0/G1资格、用途/范围和权利快照。
 2. **研究任务定义**：明确研究问题、对象范围、时间/空间边界、缺口、允许的W方法组合、禁止推断项及验收目标；不能以自由Prompt代替方法计划。
@@ -4489,7 +4494,7 @@ KNO-011—013设计补充必须在前四批B3字段和对象边界上施工；�
 7. **G3提交**：只有候选输出与精确Revision/证据快照持久化成功后，才可提交独立G3；Adapter/Worker不得自签PASS。
 8. **D04交接**：仅把G3 PASS且purpose/scope/consumer/input fingerprint匹配的精确ClaimRevision交给D04；G3 HOLD/REJECT/REVOKED/过期/不匹配时不得由D04自行降级消费。
 
-#### 19.19.3 W01—W10方法合同与N01—N06执行层
+##### 19.19.3 W01—W10方法合同与N01—N06执行层
 
 W01—W10是专业研究方法，不是模型或Agent名称。每个W方法输入/输出至少包含：
 - method_id/version、research_question、applicable_subject_types、required_input_revisions、required_G2/G1/G0 snapshot；
@@ -4501,7 +4506,7 @@ N01—N06仅是候选技术执行作业族；每个作业需在独立Registry中
 
 当前W07 persistence binding只说明可以把符合既定形状的候选写入目标对象；不证明W07方法判断、W01—W10完整研究流程或N01—N06执行已经完成。当前d03-resume-input生成的单个W07/change候选是恢复链路种子，不是完整D03研究任务。
 
-#### 19.19.4 D03数据持久化与输出合同
+##### 19.19.4 D03数据持久化与输出合同
 
 - 复用D03 L3八类既有/目标World对象职责：entities、events、changes、relation_claims、historical_space_claims、visual_objects、claim_evidence_links、conflicts；实体身份沿KNO-014，其他领域版本沿KNO-015—019。
 - 复用D03目标扩展：claim_revisions、event_participations、identity_decisions/identity_decision_evidence、provenance_assessments、dependency_edges、world_decision_events；不按W方法或N作业另建一套表。
@@ -4510,7 +4515,7 @@ N01—N06仅是候选技术执行作业族；每个作业需在独立Registry中
 - D03输出必须区分事实主张、身份裁决、材料提及、来源依赖、时间/空间/视觉对应、研究假设与开放冲突；不得把D04的解释、理解增量或叙事文字写入L3。
 - 研究对象的稳定身份和Revision必须与KNO-014—019保持一致；D03不得为同一实体/事件/关系再创建平行Anchor或Revision。
 
-#### 19.19.5 G3独立资格：七用途、当前绑定与物理映射
+##### 19.19.5 G3独立资格：七用途、当前绑定与物理映射
 
 D03 G3七种用途按D03合同精确分离：
 - world.explain_bounded；
@@ -4531,7 +4536,7 @@ D03 G3七种用途按D03合同精确分离：
 - 若现有六阶段结构满足全部字段、隔离、Reviewer绑定、范围和审计要求，则复用同一物理Gate真源；若不满足，按D03合同提出受控vNext隔离映射。不得同时建立两套G3审计与资格表，也不得退回旧G2/G3视图。
 - G3 stage-output attestation必须覆盖D03所有允许的ClaimRevision subject_kind、W方法、七种purpose和证据快照；当前只支持W07/change的实现不足以作为全D03 G3能力。
 
-#### 19.19.6 D03 FE、API、角色与状态机
+##### 19.19.6 D03 FE、API、角色与状态机
 
 FE工作台至少包括：
 - 研究任务/问题面板：目标、范围、方法组合、依赖和缺项；
@@ -4552,7 +4557,7 @@ D03工作流状态与认识状态/G3资格分离：
 
 权限分离：D03生产者、研究Reviewer、G3 Reviewer/Signer、Owner、Platform Operator分权；生产者不能自审；Owner治理批准不自动等于G3签发；全局Operator不得绕过对象/用途Grant。Agent只能提出候选、反证和方法建议，不能决定事实或签发G3。
 
-#### 19.19.7 当前代码差异、异常与验收
+##### 19.19.7 当前代码差异、异常与验收
 
 当前代码/迁移证据：
 - d03-world-construction Adapter依赖context.extractWorldClaim；无实现绑定时HOLD。
@@ -4579,14 +4584,14 @@ D03工作流状态与认识状态/G3资格分离：
 - 逐项验证七种purpose；未绑定的用途保持HOLD；
 - 生产代码、Schema、Gate签发、数据写入与部署均须另行授权。
 
-#### 19.19.8 当前HOLD与结论
+##### 19.19.8 当前HOLD与结论
 
 KNO-004设计目标可冻结，但D03 FE工作台、W01—W10完整执行绑定、N01—N06技术作业、全对象G3输出核验和七用途资格尚未形成生产证明。当前W07持久化路径及窄恢复输入不能代表D03全能力。G3只有已绑定且经独立审核的purpose可按范围消费；其他用途保持HOLD。
 
 
-### 19.20 KNO-005｜D04人文发现工作台：A01—A12方法、L4解释版本、独立G4与D05交接
+#### 19.20 KNO-005｜D04人文发现工作台：A01—A12方法、L4解释版本、独立G4与D05交接
 
-#### 19.20.1 历史结论、专业职责与当前实现证据
+##### 19.20.1 历史结论、专业职责与当前实现证据
 
 | 层级 | 已知事实 | 本次设计结论 |
 |---|---|---|
@@ -4597,7 +4602,7 @@ KNO-004设计目标可冻结，但D03 FE工作台、W01—W10完整执行绑定�
 | 数据迁移 | 20261113190000将persist_private_humanistic_finding写入约束扩展到A01—A12，但扩展持久化函数不等于A方法执行绑定或G4资格 | 不将Migration支持的method_id范围误判为研究方法实现 |
 | G4现有链 | gate-stage-output-attestation可核验meaning.findings候选输出；d05-g4-qualification负责D05输入前检查精确G4资格，不负责签发G4 | G4签发、D04生产者与D05消费者分离 |
 
-#### 19.20.2 D04唯一职责与输入边界
+##### 19.20.2 D04唯一职责与输入边界
 
 D04/L4只对“历史世界如何帮助人理解问题”作有界解释，不得：
 - 新增、修订或裁决D03/L3历史事实、实体身份、事件、关系、时间、空间和视觉对应；
@@ -4614,7 +4619,7 @@ D04/L4只对“历史世界如何帮助人理解问题”作有界解释，不�
 
 G3资格不匹配、过期、REVOKED、scope不足或ClaimRevision被替代时，D04必须HOLD或退回D03；不能通过D04自己的解释绕过上游限制。
 
-#### 19.20.3 A01—A12方法与G3最低输入映射
+##### 19.20.3 A01—A12方法与G3最低输入映射
 
 D04按P4.1选择单法、并行、条件组合或定向补证；A方法不与G4用途一一对应。最低G3依赖按D03合同：
 - A01显式关系：entities + directed relation_claims + actor_roles；需relation_explain或explain_bounded；
@@ -4632,7 +4637,7 @@ D04按P4.1选择单法、并行、条件组合或定向补证；A方法不与G4�
 
 当前G3只有world.explain_bounded建立了Reviewer binding；其他G3用途保持HOLD。即使A方法在表中列有多种可接受G3用途，也必须在任务执行前核验具体purpose的当前有效资格和Consumer绑定；不满足时按契约退路降级为候选问题，不输出确定解释。
 
-#### 19.20.4 L4解释候选、版本与九类逻辑职责
+##### 19.20.4 L4解释候选、版本与九类逻辑职责
 
 L4九类逻辑职责沿D04契约，不要求九张表：
 1. 发现线索/开放问题；
@@ -4661,7 +4666,7 @@ meaning.findings继续作为既有持久化方向，但必须具备稳定finding
 
 meaning.present_connections、meaning.open_questions可作为逻辑职责，不预设独立表。finding Revision只引用L3事实，不得把L3对象复制成L4自有事实真源。L4的candidate/解释/HOLD状态与G4资格分开。
 
-#### 19.20.5 A方法执行、N01—N06与组合方法合同
+##### 19.20.5 A方法执行、N01—N06与组合方法合同
 
 每个A方法执行记录必须包含method_id/version、研究问题、输入ClaimRevision与G3用途、适用条件、排除条件、证据范围、输出FindingRevision、understanding_delta、反证/竞争解释、missing_evidence、uncertainty、input/output digest、组合依赖和执行Receipt。
 
@@ -4669,7 +4674,7 @@ N01—N06是待定义/绑定的D04推理作业层，不得与D03同编号作业�
 
 A01—A12可单法、并行、条件组合或定向补证；组合必须证明新增understanding_delta，而不是重复叠加相似解释。不同A方法的输出仍是候选Finding/线索，不能自动获得G4资格。
 
-#### 19.20.6 G4独立资格：五用途、审计与D05消费
+##### 19.20.6 G4独立资格：五用途、审计与D05消费
 
 G4五用途按P4.2精确限定：
 - BE：bounded_explanation（有界解释）；
@@ -4684,7 +4689,7 @@ G4状态UNASSESSED/PASS/HOLD/REJECT/REVOKED独立保存。HOLD允许D05在权利
 
 D04 G4审计与资格复用M5六阶段Gate唯一真源，按stage=D04、gate=G4、purpose namespace/code/version、consumer、allowed_scope、dependency snapshot、fingerprint、rule_version及supersedes/current_valid绑定。真实Catalog须核验Reviewer binding、RLS、Pool和current projection；不另建第二G4 Gate。当前D04 G4输出核验与d05-g4-qualification只证明存在Finding候选与D05输入前资格检查代码，不证明五种用途均有独立Reviewer绑定或真实PASS。
 
-#### 19.20.7 D04 FE、API、角色与状态机
+##### 19.20.7 D04 FE、API、角色与状态机
 
 FE工作台至少包括：
 - 研究问题/发现线索：A方法选择、候选对象、缺口与补证路径；
@@ -4704,7 +4709,7 @@ API分别处理D04任务、Finding候选、FindingRevision、A/N执行、G4提�
 - G4资格：UNASSESSED/PASS/HOLD/REJECT/REVOKED；
 - Workflow状态独立；上游G3、Evidence、ClaimRevision、权利或方法版本变化时先阻断受影响用途，再生成新FindingRevision和G4重审。
 
-#### 19.20.8 当前代码差异、异常与验收
+##### 19.20.8 当前代码差异、异常与验收
 
 当前代码/迁移证据：
 - d04-humanistic-discovery Adapter依赖context.extractHumanisticFinding；无绑定时HOLD。
@@ -4730,21 +4735,21 @@ API分别处理D04任务、Finding候选、FindingRevision、A/N执行、G4提�
 - 验证BE/BC/RF/PS/PL五用途各自资格、撤销、过期、范围隔离及D05读取；
 - 生产代码、Schema、Provider调用、真实数据写入、G4签发和部署均须另行授权。
 
-#### 19.20.9 当前HOLD与结论
+##### 19.20.9 当前HOLD与结论
 
 KNO-005设计目标可冻结，但完整A01—A12执行、N01—N06推理作业、Finding稳定Revision、G4五用途Reviewer绑定及D05真实消费均未生产证明。A06仅有持久化绑定和窄确定性恢复输入；不得将其包装成完整人文发现能力。G4 PASS必须针对精确FindingRevision×用途×范围独立签发。
 
 
-### 19.21 KNO-004/005跨阶段独立资格、内部恢复链与消费边界
+#### 19.21 KNO-004/005跨阶段独立资格、内部恢复链与消费边界
 
-#### 19.21.1 四个不同动作不得混为一谈
+##### 19.21.1 四个不同动作不得混为一谈
 
 1. **生产Adapter候选产出**：D03/D04 Adapter的disposition=PASS只说明候选输出符合该Stage的最低输出契约；不代表G3/G4 PASS。
 2. **独立Gate输出核验/签发**：gate-stage-output-attestation核验已持久化的对象、输入/输出摘要和上游快照；独立Gate Reviewer/Signer再按purpose/scope作PASS/HOLD/REJECT。
 3. **下游资格预检**：d04-g3-qualification检查D04输入是否有当前有效G3；d05-g4-qualification检查D05输入是否有当前有效G4。它们是消费前检查，不是G3/G4签发器。
 4. **内部签名恢复/交接**：d03-issue/d03-consume、d04签名issue/consume负责从当前资格和精确对象构建/验证恢复输入；它们不是FE业务工作台，也不能代替研究/解释/资格审查。
 
-#### 19.21.2 唯一阶段主链
+##### 19.21.2 唯一阶段主链
 
 D02 MaterialEvidence + G2 PASS
 → D03 W01—W10候选建构
@@ -4757,18 +4762,18 @@ D02 MaterialEvidence + G2 PASS
 
 任何阶段HOLD、输入过期、上游资格撤销、Revision替代、权利不匹配或依赖链不完整时，流程停在所属阶段；不允许D04补造L3，不允许D05补造L4，也不允许用Adapter PASS越过Gate。
 
-#### 19.21.3 当前真实能力与设计目标差异
+##### 19.21.3 当前真实能力与设计目标差异
 
 - D03：当前窄恢复输入仅W07/change；W07只有持久化绑定；W01—W06/W08—W10与N01—N06缺少可验证执行绑定；G3输出核验仅覆盖W07/change；七用途目前仅world.explain_bounded有Reviewer binding。
 - D04：当前窄恢复输入仅A06 bounded explanation；A06只有持久化绑定；A01—A05/A07—A12及N01—N06缺少可验证推理实现；G4五用途的完整方法/Reviewer绑定和真实消费未证明。
 - FE：D03世界建构工作台、D04人文发现工作台均未形成完整用户工作面；内部issue/consume API不替代FE。
 - Gate：M5六阶段Gate迁移已提供多Stage/purpose/scope审计基础；实际复用前仍须核验真实Catalog、Reviewer binding、RLS/Pool、资格投影和D03/D04合同一致性；不建立第二Gate真源。
 
-#### 19.21.4 Owner与Reviewer边界
+##### 19.21.4 Owner与Reviewer边界
 
 Owner决定施工范围、风险接受、产品规则与是否授权生产整改；研究Reviewer判断D03对象/主张及D04解释质量；G3/G4独立Reviewer/Signer按Gate规则签发指定用途资格。除非另有明确授权、资格和独立性证明，Owner身份不自动等于研究Reviewer或G3/G4 Signer。生产Adapter、N Job、Agent和D05消费者均不得自签资格。
 
-#### 19.21.5 联合验收与准入
+##### 19.21.5 联合验收与准入
 
 - D03 Adapter输出候选但无G3 audit时，D04必须拒绝消费；
 - D04生成Finding候选但无G4 audit时，D05必须拒绝确定性消费；
@@ -4780,9 +4785,9 @@ Owner决定施工范围、风险接受、产品规则与是否授权生产整改
 
 当前阶段只完成KNO-004/005设计补充与合同核对；不构成D03/D04能力实现、G3/G4签发或生产整改授权。
 
-### 19.2 KNO-008｜L7参与记录：主动参与、明确同意、用途范围、隐私、署名与撤回
+#### 19.2 KNO-008｜L7参与记录：主动参与、明确同意、用途范围、隐私、署名与撤回
 
-#### 19.2.1 历史结论与证据链
+##### 19.2.1 历史结论与证据链
 
 | 证据层 | 原始结论/事实 | 本次处理 |
 |---|---|---|
@@ -4793,7 +4798,7 @@ Owner决定施工范围、风险接受、产品规则与是否授权生产整改
 | 第四步反向审查 | 矩阵V5.04 §4.38：B3没有Participation对象、提交/查看界面、Consent版本、撤回状态机、API、Repository或审核流程；依据缺项 | 本节补齐施工依据 |
 | Owner产品输入 | 贡献可成为研究新线索但不自动成为历史事实；可信度依来源/证据/交叉核查/研究过程；身份认证不等于事实认证；隐私、授权、用途范围、公开方式、署名/匿名、撤回必须明确 | 作为不可变产品约束，不重复提交产品裁决 |
 
-#### 19.2.2 架构及专业合同依据
+##### 19.2.2 架构及专业合同依据
 
 - MHKA-03 §2：L7参与包括观察、记录、贡献、行走、口述/策展意图；参与者提交不自动成为历史证据或史实。L7/L8为逻辑生命周期，不要求建立九张表或泛化社区平台。
 - MHKA-03 §11：L7为依法同意的参与贡献；L8为当代文化新痕迹候选；L7/L8不得自动升为L3历史事实，需再次经D00合法引入。
@@ -4804,7 +4809,7 @@ Owner决定施工范围、风险接受、产品规则与是否授权生产整改
 - EXPERIENCE_CONTRACT §9.3：ContextEnvelope、TaskReceipt与专业ExecutionReceipt各有唯一语义；不能把用户任务回执、Agent执行回执和知识资格合并。
 - AGENT_CONTRACT：Agent建议不得代表用户同意、授权、参与提交或专业审核；Agent不能代替用户确认或Gate签发者。
 
-#### 19.2.3 L7参与类型与对象边界
+##### 19.2.3 L7参与类型与对象边界
 
 本节仅将MHKA-03已列明的参与类型转译为工程对象，不新增社交产品能力。
 
@@ -4837,7 +4842,7 @@ ParticipationRecord逻辑聚合根最低字段：
 
 ParticipationEvent追加式事件最低字段：event_id、participation_ref、actor_ref、action、from_status、to_status、expected_version、idempotency_key、consent_receipt_ref、reason_code、evidence_refs[]、created_at。事件追加不可覆盖；队列/当前状态为可重建投影。
 
-#### 19.2.4 同意、个人数据授权与内容权利的三层分离
+##### 19.2.4 同意、个人数据授权与内容权利的三层分离
 
 不得用一个consent=true字段代表所有权限。每次提交必须分别记录：
 
@@ -4853,7 +4858,7 @@ ParticipationEvent追加式事件最低字段：event_id、participation_ref、a
 - PSEUDONYMOUS绑定用户选择的公开显示名，不暴露Principal/Account内部ID。
 - 外部Provider处理必须另行检查Provider传输动作许可；普通研究提交同意不包含Provider外传。
 
-#### 19.2.5 前端交互与状态设计（FE）
+##### 19.2.5 前端交互与状态设计（FE）
 
 1. 参与入口只在具体对象/研究/地点/体验上下文提供明确提交动作；不自动收集定位、音视频、剪贴板、浏览轨迹或用户身份资料。
 2. 提交表单按参与类型呈现内容、来源说明、时间/地点自述、对象/版本引用及附件；定位字段标注用户提供/系统测量/外部来源。
@@ -4865,7 +4870,7 @@ ParticipationEvent追加式事件最低字段：event_id、participation_ref、a
 8. 提供明确撤回操作和影响预览，说明将停止哪些用途、是否影响已公开内容、哪些依法/审计必须保留；撤回完成返回真实回执。
 9. 默认私有；未授权公开入口不出现；无提交记录显示真实空态，不填充Demo贡献。
 
-#### 19.2.6 后端业务逻辑与状态机（BE）
+##### 19.2.6 后端业务逻辑与状态机（BE）
 
 L7只使用KALC既有三维状态，不另造与StudioAssetRevision竞争的review_status状态机：
 
@@ -4880,7 +4885,7 @@ L7只使用KALC既有三维状态，不另造与StudioAssetRevision竞争的revi
 
 Reviewer角色与用户贡献人分离：Owner可管理项目；Reviewer需平台Reviewer角色及针对项目/资产/用途的有效GovernanceGrant。项目Owner不能通过Owner身份自签历史事实资格；平台Reviewer也不能直接签G0—G5。
 
-#### 19.2.7 数据持久化与物理映射边界（DATA）
+##### 19.2.7 数据持久化与物理映射边界（DATA）
 
 **禁止新增L7专用Schema/ParticipationRecord/ConsentSnapshot/ParticipationEvent表。** MHKA-03 §2明确L7/L8是逻辑生命周期而非新增SQL Schema；KALC §1/§16已有13种Studio资产之一consented_feedback；当前studio.asset_heads.asset_kind约束已包含consented_feedback。唯一持久化身份为StudioAssetRevisionV1：
 
@@ -4905,7 +4910,7 @@ Reviewer角色与用户贡献人分离：Owner可管理项目；Reviewer需平�
 
 本设计只扩展现有consented_feedback payload/Repository守卫/Reviewer受控写入与失效传播，不新增并行数据真源。用户未提交前的草稿不得伪装为已保存L7记录；正式提交产生不可变SNAPSHOTTED修订。
 
-#### 19.2.8 API合同
+##### 19.2.8 API合同
 
 继续使用现有Studio资产API，不新建/api/participation或第二套Contribution API：
 
@@ -4952,7 +4957,7 @@ consented_feedback payload合同：
 
 consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scope.consent_ref指向该快照consent_id。它不是PersonalDataGrant，也不创建独立Consent表。PersonalDataGrant仅在处理用户另行存放的个人数据时按SECURITY合同调用。
 
-#### 19.2.9 身份、权限、撤回传播与L8/D00边界
+##### 19.2.9 身份、权限、撤回传播与L8/D00边界
 
 1. 参与提交者在当前M5实现中必须是目标Studio Project Owner；actor_id由可信Session映射至public.users.user_id。跨Owner贡献写入当前未开放，不允许绕过项目Owner RLS；若未来允许其他Contributor，必须使用project_memberships与精确Grant补齐写入/撤回权，不扩大默认RLS。
 2. 用户身份认证只用于账户、归属、反滥用和合规；不得作为内容可信度、史实等级或G资格。
@@ -4965,7 +4970,7 @@ consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scop
 9. Agent只可协助填写/提示；用户必须主动提交并接受精确同意。Agent不得代替用户同意、公开授权、署名选择、撤回或Reviewer决定。
 10. 当前projectless/匿名公共投稿不在现有Studio Asset权限模型内；本批按Owner Project内consented_feedback设计。若要开放全平台公共投稿，需先单独完成身份、Owner、审核、存储、撤回及反滥用依赖设计，不得在本批静默扩大范围。
 
-#### 19.2.10 工程施工验收与真实运行验收
+##### 19.2.10 工程施工验收与真实运行验收
 
 设计施工验收：
 
@@ -4988,14 +4993,14 @@ consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scop
 8. 提交/审核/撤回重复请求、并发Revision冲突、未知提交结果、存储失败和恢复均按幂等/终态合同验证。
 9. Personal迁移来源、备份/恢复、Studio权限等第三步HOLD必须在对应工程整改与生产验收后才能解除；第五步设计通过不解除这些HOLD。
 
-#### 19.2.11 独立复核与当前结论
+##### 19.2.11 独立复核与当前结论
 
 设计修订状态：DESIGN_TARGET_REVISED / SECOND_PASS_CONTRACT_CROSS_CHECK_REQUIRED / FORMAL_INDEPENDENT_REVIEWER_PENDING。KNO-008必须复用consented_feedback与StudioAssetRevisionV1，不得创建L7专用Schema/Participation表/Consent表。当前saveRevision仅有基础同意布尔值与文本校验；完整同意快照、逐动作权利、Reviewer写入和P08撤回传播尚未实现。当前Owner-only Project模型限制跨Owner公共投稿，保留为明确边界。正式Reviewer签署前不得标记独立复核PASS。
 
 
-### 19.8 KNO-009｜L8活态文化新痕迹：参与线索、来源候选、D00审查与正式L0准入隔离
+#### 19.8 KNO-009｜L8活态文化新痕迹：参与线索、来源候选、D00审查与正式L0准入隔离
 
-#### 19.8.1 Owner输入、历史结论与边界
+##### 19.8.1 Owner输入、历史结论与边界
 
 | 输入/证据 | 内容 | 本次落实 |
 |---|---|---|
@@ -5005,7 +5010,7 @@ consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scop
 | D00专业合同 | D00负责来源发现、合法获取、身份/版本、权利与依赖登记；D00不做OCR、内容理解、历史事实裁决或人文叙事。L0具体成果及G0是分离对象；G0按具体资产/版本×D01读取用途×权利/内容范围独立裁决 | 贡献只能作为D00候选输入，不可直接创建正式L0或G0 PASS |
 | 当前M5实现 | consented_feedback是既有StudioAssetRevisionV1类型；Studio Asset Repository当前仅校验基础consent=true、withdrawal_allowed=true及非空文本；Source Discovery Repository已有source_needs、resource_catalog、candidate_verifications、acquisition_attempts、acquisition_coverages等候选/事件写入口 | 复用既有对象，扩充受控字段/引用；不新建source_leads平行表 |
 
-#### 19.8.2 L8候选的唯一身份与对象层级
+##### 19.8.2 L8候选的唯一身份与对象层级
 
 1. **原始用户贡献**：以KNO-008既有consented_feedback StudioAssetRevisionV1为唯一提交与撤回真源；每次内容变更新建不可变AssetRevision，不另建LivingTrace正文表。
 2. **LivingTrace候选语义**：是该consented_feedback Revision在L8用途下的受控解释/候选状态，不是正式Source、MaterialEvidence、World Entity、Claim或Truth。它必须携带精确Studio asset_id/revision_id/content_hash、用户主动动作、同意快照、权利范围、来源自述与不确定性。
@@ -5015,7 +5020,7 @@ consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scop
 6. **正式L0**：只有D00独立完成来源身份/版本/原件/权利/依赖核验并经独立G0针对具体D01用途批准后，才可形成正式Source/SourceVersion/RawItem交接；L8候选自身不直接写入正式Source或G0 PASS。
 7. **L2/D03**：只有经过D00→G0→D01→G1→D02→G2的正式来源与材料观察链，才可进入D03历史世界建构；贡献者身份或L8审核状态不得替代G2/G3。
 
-#### 19.8.3 提交类型、候选内容与真实性边界
+##### 19.8.3 提交类型、候选内容与真实性边界
 
 支持的L8线索类型沿用KNO-008 participation.event_type与既有Studio资产，不新增独立资产类别：
 - FIELD_OBSERVATION：对地点、器物、作品、材料或体验的现场观察；
@@ -5036,7 +5041,7 @@ consent_snapshot嵌入不可变payload并由content_hash绑定；permission_scop
 
 不得把用户自述直接标成machine_verified；不得把系统账户认证当作贡献内容的可信度分；不得把GPS轨迹自动当作历史路线；不得把同一内容被多人重复提交视为独立来源或交叉验证。
 
-#### 19.8.4 D00候选路由与状态机
+##### 19.8.4 D00候选路由与状态机
 
 L8候选到D00分两条受控路径：
 
@@ -5057,7 +5062,7 @@ L8候选到D00分两条受控路径：
 
 D00的既有source_needs/resource_catalog/candidate_verifications/acquisition_attempts/acquisition_coverages是候选发现与获取账，不是L8贡献正文真源，也不等于正式Source/SourceVersion/RawItem。当前verifySourceIntake处理已登记且已核验原件；对尚未取得的线索，须走目录候选/需求审查，不伪装成已取得原件。
 
-#### 19.8.5 状态分层与权限分离
+##### 19.8.5 状态分层与权限分离
 
 L8贡献生命周期（内容/参与状态）：
 - DRAFT：用户私有草稿；
@@ -5084,7 +5089,7 @@ D00候选状态、获取状态、G0资格和历史事实可信度是四条不同
 - Platform Operator不能因运营角色越权读取PRIVATE内容或代签历史事实资格；
 - PUBLIC展示、署名、匿名、Provider外传均须分别有明确授权，且公开展示仍需D05/G5及PublishedPointer。
 
-#### 19.8.6 FE、API与用户可见体验
+##### 19.8.6 FE、API与用户可见体验
 
 - Personal Space显示本人贡献、同意版本、用途/范围、可见性、署名方式、D00处理状态、补充信息请求、拒绝原因、撤回入口及已发生的下游使用摘要。
 - 用户提交前明确区分“私密保存”“提交给D00审查”“允许研究处理”“允许公开展示”“允许外部Provider处理”；不得默认勾选。
@@ -5094,7 +5099,7 @@ D00候选状态、获取状态、G0资格和历史事实可信度是四条不同
 - D00回执返回need_id、catalog_entry_id（如创建）、verification_id、acquisition_attempt_id（如执行）、当前候选状态、缺项及下一动作；不返回历史事实真伪结论。
 - 用户撤回后立即隐藏/阻断相应未授权用途；若内容已合法形成不可删除的审计/研究引用，必须显示保留依据、脱敏范围及已传播对象，不得承诺删除外部副本。
 
-#### 19.8.7 数据持久化、撤回传播与跨工作面
+##### 19.8.7 数据持久化、撤回传播与跨工作面
 
 - L8贡献正文及同意：复用studio.asset_heads/studio.asset_revisions的consented_feedback，不建LivingTrace、Participation、Consent或SourceLead平行表。
 - D00研究需求与候选来源：复用source.source_needs、source.resource_catalog、source.candidate_verifications及既有方法/获取/覆盖账。
@@ -5103,7 +5108,7 @@ D00候选状态、获取状态、G0资格和历史事实可信度是四条不同
 - 撤回：沿KNO-008 withdrawFeedback创建不可变终态StudioAssetRevision；撤回事件需携带asset/revision、同意快照、撤回时间、主体、原因、影响范围与correlation_id；下游D00候选、获取处理、D01读取、D02 Evidence及D03引用按实际依赖关系阻断新消费/重审。撤回不删除原始审计，不得只改Studio页面显示。
 - 跨工作面：Personal Space负责用户查看/管理；Studio负责研究线索提交上下文；Admin仅展示D00待处理治理队列及授权范围，不复制贡献正文；EXP/Agent可提示提交线索但不得自动提交或代签同意；WATCH/D05不得直接公开L8候选。
 
-#### 19.8.8 异常与风险控制
+##### 19.8.8 异常与风险控制
 
 必须覆盖：提交者无内容权利、同意版本缺失、用途/范围不清、第三方个人信息、未授权音视频/定位、来源自述与文件元数据冲突、候选来源不存在、同源重复提交、贡献者撤回、D00已开始处理、D00拒绝、获取失败/部分取得、G0拒绝/范围受限、D01/G1失效、下游已有引用、跨Owner越权、Reviewer自审、公开权限缺失、Provider外传不允许、未知结果/重试重复。
 
@@ -5114,7 +5119,7 @@ D00候选状态、获取状态、G0资格和历史事实可信度是四条不同
 - 撤回后按依赖闭包阻断后续消费；已公开或外传的内容需记录可执行撤回范围与不可撤回限制；
 - 处理失败保留原候选与失败原因，用户可补充后创建新Revision/新尝试，不覆盖历史。
 
-#### 19.8.9 工程施工验收与真实运行验收
+##### 19.8.9 工程施工验收与真实运行验收
 
 **工程施工验收（隔离环境）**
 - 复用consented_feedback Revision，确认不新增L8/LivingTrace/SourceLead/Consent表和第二API；
@@ -5133,7 +5138,7 @@ D00候选状态、获取状态、G0资格和历史事实可信度是四条不同
 - 验证用户撤回、权利变更、候选拒绝、G0失效及下游历史引用的真实处理；
 - 任何生产提交、数据写入、真实来源获取、Gate签发、公开发布或部署均须另行授权，本节不构成授权。
 
-#### 19.8.10 当前HOLD与本项结论
+##### 19.8.10 当前HOLD与本项结论
 
 KNO-009设计补充承接KNO-008，不表示当前L8贡献提交、D00候选回流或真实撤回传播已经完整实现。现有consented_feedback仅有基础保存/撤回能力；完整同意快照、Reviewer范围授权、D00来源候选映射、跨域撤回失效及Personal迁移/备份恢复仍待工程/生产验证。用户贡献始终是线索，不自动成为Source、Evidence、Entity、Claim或Truth。第三步相关生产HOLD继续保持。
 
@@ -5141,11 +5146,11 @@ KNO-009设计补充承接KNO-008，不表示当前L8贡献提交、D00候选回�
 ## 5. 全平台通用技术实现合同
 
 ### 5.1 真实测试环境、测试账户与自动化测试夹具（继承原§12）
-### 12. 真实测试环境、测试账户与自动化测试夹具合同
+#### 12. 真实测试环境、测试账户与自动化测试夹具合同
 
 本节取代历史版本中将DEMO作为独立产品体验模式的定义。**产品建设目标是Live-first；测试环境可以先于生产开放，但必须运行真实系统能力。** 本节不授权生产数据库、生产权限、生产Storage、生产Runtime、公众开放或生产部署。
 
-#### 12.1 运行环境与数据身份
+##### 12.1 运行环境与数据身份
 
 | 环境/设施 | 用途 | 认证与执行 | 数据来源与持久化 | 产品身份 |
 |---|---|---|---|---|
@@ -5156,7 +5161,7 @@ KNO-009设计补充承接KNO-008，不表示当前L8贡献提交、D00候选回�
 
 **LIVE_TEST必须是真实系统，不是换了名称的Demo。** 测试账户可以是专用非生产账户；但登录、身份映射、授权、API、数据库写入、业务状态机、Agent/Provider调用（如本轮获准）、任务状态、审计和跨工作面操作必须走真实实现。测试数据可以由执行方预置，但必须通过真实服务导入/创建，并具有可追溯来源和持久化记录。
 
-#### 12.2 LIVE_TEST最小可用要求
+##### 12.2 LIVE_TEST最小可用要求
 
 1. Owner可使用专用测试账户登录；测试账户有真实Account身份，不使用DemoActor，不以客户端参数伪造Owner/Creator/Reviewer/Operator角色。
 2. 每项可用能力必须连接真实API和真实数据服务；不得以固定JSON、静态状态、sessionStorage、DemoSession、假回执或本地Repository冒充服务端业务结果。
@@ -5166,7 +5171,7 @@ KNO-009设计补充承接KNO-008，不表示当前L8贡献提交、D00候选回�
 6. LIVE_TEST与PRODUCTION须使用明确隔离的数据库、存储、Provider凭据、身份和费用边界；禁止把测试账户或测试数据误接入生产资源。
 7. 任何测试环境中的真实写操作均须具备身份、Owner/Project作用域、幂等/版本控制、审计、撤销和失败恢复；不能因“只是测试”放宽安全要求。
 
-#### 12.3 测试夹具与Mock的允许范围
+##### 12.3 测试夹具与Mock的允许范围
 
 - Fixture/Mock只允许用于自动化测试、组件展示、契约测试、故障注入和无外部依赖的开发验证；必须与LIVE_TEST的真实Repository/API/身份空间隔离。
 - 测试夹具不得出现在正常产品入口、不得伪装成真实作品/研究结果/任务状态；测试时应明确标记fixture来源。
@@ -5174,15 +5179,15 @@ KNO-009设计补充承接KNO-008，不表示当前L8贡献提交、D00候选回�
 - Fixture测试通过只证明对应测试逻辑，不证明真实API、数据库、权限、Runtime或产品旅程通过。
 - 若真实测试数据不足，先创建少量合规测试记录；若真实服务未接通，登记具体能力缺口并继续接续M5既有能力或建设缺失能力，不得用模拟数据宣称已完成。
 
-#### 12.4 真实体验证据
+##### 12.4 真实体验证据
 
 LIVE_TEST验收至少需要：真实测试账户登录；身份/角色与Owner/Project隔离证据；真实HTTP/API请求与响应；数据库写入前后记录/Revision/审计核对；权限正反测试；真实任务执行事件/Receipt（适用时）；刷新/重新登录恢复；跨工作面同一对象和精确Revision连续性；失败/撤销/重试行为。浏览器、API、DB、Storage、Provider及Owner体验分别记录证据层级，不得相互替代。
 
 
 ### 5.2 统一技术实现合同（继承原§13）
-### 13. 统一技术实现合同
+#### 13. 统一技术实现合同
 
-#### 13.1 公共类型与对象引用
+##### 13.1 公共类型与对象引用
 
 统一TypedRef：
 
@@ -5249,7 +5254,7 @@ ContextEnvelopeV1：
 
 ContextEnvelope只携带最小必要上下文；每次请求必须重新校验权限、资格、权利和对象版本。不得把前端传入的actorRef当作真实身份；服务端必须从已验证Session重新确定Actor。
 
-#### 13.2 公共API响应与错误合同
+##### 13.2 公共API响应与错误合同
 
 **目标合同与实现事实分离：** `specs/API_TOOL_CONTRACT.md`当前状态为`DESIGN_CANDIDATE_NOT_APPLIED`，其统一响应封套、错误枚举和目标字段是MHKA-05职责下的目标技术合同，不代表现有所有Route已经实现。当前Route源码、实际请求/响应字段、HTTP状态及调用者是实现事实和兼容性证据，不是可覆盖API目标合同的另一套规范性设计权威；任何适配必须逐Route核验，不得把目标合同写成已上线事实，也不得为追求统一格式而改变既有业务语义。
 
@@ -5292,7 +5297,7 @@ ContextEnvelope只携带最小必要上下文；每次请求必须重新校验�
 - RETRYABLE_FAILURE：503
 - UNKNOWN_COMMIT_RESULT：503，必须允许按原idempotencyKey查询，不得重复执行。
 
-#### 13.3 工作面API合同
+##### 13.3 工作面API合同
 
 本节逐项列出的现有路径/字段必须区分为“当前Route实现事实”“目标合同要求”或“未实现/未验证”；当前Route存在不代表目标合同已应用，目标合同存在也不代表Route已实现。
 
@@ -5402,7 +5407,7 @@ PersonalSpaceWorkbench Live读取Principal、Save、Collection、ActionNote、Ta
 - apps/web/app/components/MohenHost.tsx是唯一全局Host；Live分支明确不请求任何/api/mohen/*，输入不发送、不执行、不产生真实TaskReceipt/ExecutionReceipt。
 - POST /api/mohen/ask真实存在，但它是独立同步研究问答路由，调用runResearch并返回decision/degraded；它不是全局Host任务网关，不创建TaskReceipt，不构成Runtime事件订阅或跨工作面Receipt回传。
 - 当前未找到/api/mohen/tasks及其任务动作/状态路由。AgentRuntime、ExperienceEngine、ResearchTask、ExecutionReceipt等M5资产继续KEEP/ADAPT；不得因Host未接线而重建。
-#### 13.4 数据Schema、主键、外键、索引与生命周期
+##### 13.4 数据Schema、主键、外键、索引与生命周期
 
 **当前生产数据库只读核验基线（2026-12-11）**
 
@@ -5445,7 +5450,7 @@ API与Repository实际路径见§13.3；Personal数据Owner必须由可信Sessio
 - Work/Revision/PublishedPointer：publication.works、publication.work_revisions、publication.published_pointers。
 - Gate：control.gate_candidates、gate_audits、qualification_current、invalidation_events等既有真源。
 - 不得另建Project、ResearchTask、WorkRevision、PublishedPointer、Delegation、Provider ExecutionReceipt或平行Gate真源；当前缺口优先归为KEEP/ADAPT/CONNECT，只有证据证明能力不存在时才ADD。
-#### 13.5 RLS、GRANT与数据库安全合同
+##### 13.5 RLS、GRANT与数据库安全合同
 
 **生产只读核验结果（2026-12-11）**
 
@@ -5489,7 +5494,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 每张表必须分别提供：物理Schema/列、RLS enabled/forced、Policy定义与适用角色、Schema USAGE、表级GRANT、函数EXECUTE、匿名拒绝、跨Owner拒绝、合法Owner通过、Authority最小权限、撤权后拒绝。缺少真实测试证据时保持NOT_VERIFIED。
 
 
-##### 13.5.1 十一张RLS关闭业务表的逐表目标权限合同（只设计，不执行）
+###### 13.5.1 十一张RLS关闭业务表的逐表目标权限合同（只设计，不执行）
 
 **重要判定：** 当前生产观察中，9张表存在Policy定义；其中work_revisions、director_plans、submission_snapshots、editorial_decisions、publication_snapshots、withdrawals等包含USING(true)/WITH CHECK(true)宽泛策略，而execution_controls已有Project Owner限制，execution_control_events的app_runtime策略仍未完整验证Owner链。RLS关闭时这些Policy均未生效；未来不能简单执行ENABLE RLS就把宽泛策略激活。必须先逐表核对实际表达式并收窄策略，再按授权顺序启用。下表的“目标访问路径”是施工合同，不代表当前生产已具备这些权限或已通过负向测试。
 
@@ -5518,7 +5523,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 
 **逐表准出记录模板（每张表单独一行证据，不得合并）：** 实际列/约束/外键；RLS enabled/forced；现有Policy名称/角色/表达式；Schema USAGE；表级SELECT/INSERT/UPDATE/DELETE；函数EXECUTE及函数Owner；调用Route/Repository；合法Owner正例；匿名/跨Owner/跨Project/禁用账户/撤权负例；Gate/Execution/Operator最小权限；回滚与业务连续性。任何一项缺证据均为NOT_VERIFIED。以上生产安全修复仍需STC-00专业责任和独立Owner授权；本轮未执行任何SQL、DDL、GRANT或Policy变更。
 
-#### 13.6 Agent Runtime与M5真实执行接线
+##### 13.6 Agent Runtime与M5真实执行接线
 
 **现有能力必须保留（2026-12-11当前事实）**
 
@@ -5549,7 +5554,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 
 
 
-##### 13.6.1 唯一MoHen Host到M5生产任务链的精确接线合同
+###### 13.6.1 唯一MoHen Host到M5生产任务链的精确接线合同
 
 **当前代码事实（main源码核验）：**
 
@@ -5598,7 +5603,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 
 **验收：** 至少以真实Owner测试账户创建一条真实ResearchTask，核对DB任务、事件、Brief Asset、Checkpoint、生产Run（若授权）、Delegation/ExecutionReceipt（若实际发生）、Host TaskReceipt与ReturnAnchor逐项同源；跨Owner读取必须拒绝；未知提交结果必须可对账；Demo/Live网络隔离必须保持。Host Live Runtime未接通前G-04/G-05/C-06仍FAIL，不得因本节合同写入而升级状态。
 
-#### 13.7 组件、状态和调用依赖
+##### 13.7 组件、状态和调用依赖
 
 每个页面组件必须声明：
 - props输入及类型；
@@ -5618,7 +5623,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 - 用本地状态冒充跨刷新持久化；
 - 把空数据、权限拒绝、未接线和错误统一显示成“暂无内容”。
 
-#### 13.8 部署与环境合同
+##### 13.8 部署与环境合同
 
 - 本任务不修改Vercel配置、环境变量、生产域名、数据库连接或自动部署策略。
 - Stage C部署必须绑定唯一Git commit、CI build结果、Vercel deployment ID和生产别名。
@@ -5626,7 +5631,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 - Live运行所需环境变量必须在部署前逐项列出名称、用途、必需/可选、服务端/客户端范围；不得输出密钥值。
 - 缺失环境变量显示CONFIGURATION_HOLD，不得回退到Demo或伪造成功。
 
-#### 13.9 测试与验收合同
+##### 13.9 测试与验收合同
 
 | 测试层 | 必测内容 | 通过证据 |
 |---|---|---|
@@ -5650,11 +5655,11 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 
 
 ### 5.3 Personal Space共享权限、API与迁移技术合同（继承原§11.7.6—§11.7.8）
-#### 11.7.6 RLS / GRANT矩阵与数据库权限边界
+##### 11.7.6 RLS / GRANT矩阵与数据库权限边界
 
 **统一原则：** 所有个人域表在Live启用前必须启用RLS并完成正反测试；Owner隔离必须由RESTRICTIVE策略形成不可被其他PERMISSIVE策略OR扩大的边界。RLS与PersonalDataGrant是两道不同边界：RLS防止跨Principal行访问；Grant只允许明确受托处理，不替代源对象权限、ProjectMembership、rights或资格检查。
 
-##### 11.7.6.1 表级目标矩阵
+###### 11.7.6.1 表级目标矩阵
 
 | 表 | RLS目标 | 行策略 | Runtime最小权限 | 禁止项 |
 |---|---|---|---|---|
@@ -5677,7 +5682,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 
 FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维护路径后决定，不能把FORCE当作角色设计替代品。策略必须同时覆盖USING与WITH CHECK。Owner条件应通过可信Session→Account→Principal映射获得；若现有helper只返回Account user_id，必须再验证映射，不得直接当Principal。
 
-##### 11.7.6.2 角色授权矩阵
+###### 11.7.6.2 角色授权矩阵
 
 | 角色 | 允许 | 禁止 |
 |---|---|---|
@@ -5696,11 +5701,11 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 ---
 
 
-#### 11.7.7 API契约与冲突语义（2026-12-11当前路由与目标差距）
+##### 11.7.7 API契约与冲突语义（2026-12-11当前路由与目标差距）
 
 **总原则：** 已存在G1—G3真实API优先KEEP/ADAPT；不得把旧的统一目标路径误认为当前实现，也不得为追求接口整齐而重建现有路由。Owner始终由可信服务端Session→Account→Principal派生；客户端提交principal_id/owner_user_id一律拒绝。Personal API使用private,no-store响应。
 
-##### 11.7.7.1 当前真实Route清单
+###### 11.7.7.1 当前真实Route清单
 
 | 当前Route | 方法 | 当前行为/状态 | 不得误判 |
 |---|---|---|---|
@@ -5723,7 +5728,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 **当前G3写入语义：** Repository由identity.ensure_current_principal()派生Principal；Save/CollectionItem/Note等使用typed ref、Owner作用域和CAS；write_receipts用于endpoint+idempotency_key+request_digest回放校验；成功响应带COMMITTED receipt。Collection创建当前不声明幂等键；Tag/Assignment写入必须遵循各自Repository方法，不得把所有写Route统一假定为同一幂等合同。
 
-##### 11.7.7.2 当前真实Schema与API的关键对应
+###### 11.7.7.2 当前真实Schema与API的关键对应
 
 - identity.principals、identity.principal_accounts：字段与G1目标字段表一致；principal_accounts.account_user_id FK指向public.users(user_id) ON DELETE RESTRICT。
 - personal.personal_data_grants：实际字段含grant_id、principal_id、grantee_type/ref、scope_mode、data_scope、purpose_code、allowed_actions、consent_basis、status、issued_by_*、issued_at/expires_at、revoked_at/reason、policy_version、grant_version、supersedes_grant_id、audit_ref、created_at/updated_at；约束强制scope结构、状态、有效期、动作白名单和撤回字段。
@@ -5731,7 +5736,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - personal.typed_ref_registry当前仅启用work_revision；知识资产Revision等其他source_type未注册。
 - personal.write_receipts当前12行；personal_data_grants/grant_events/grantee_registry/purpose_registry当前均0行。
 
-##### 11.7.7.3 仍未实现或保持HOLD的操作
+###### 11.7.7.3 仍未实现或保持HOLD的操作
 
 - GET /api/personal/space、GET/POST/PATCH /api/personal/records不是当前Route，不得新建通用Personal API。
 - Grant approve Route当前返回GRANT_ACTIVATION_HOLD；默认期限/授权粒度尚待Owner签认；grantee/purpose registry为空；无suspend Route；不得以路由存在宣称Grant生命周期闭环。
@@ -5739,7 +5744,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - Knowledge Asset Revision尚未进入typed_ref_registry；不得通过前端枚举放开。
 - WATCH Resume必须复用/api/watch/sessions，但该Route与当前生产public.watch_sessions Schema不匹配；按§11.7.5及§13.4—§13.5的STC-05/安全HOLD处理。
 
-##### 11.7.7.4 冲突语义与验收
+###### 11.7.7.4 冲突语义与验收
 
 - Owner覆盖：principal_id/owner_user_id出现在请求体即403 PRINCIPAL_MISMATCH；Owner只来自可信Session。
 - TypedRef缺字段/未注册/Revision不合法：422 TYPED_REF_INVALID或SOURCE_REVISION_INVALID；不得猜测最新版本。
@@ -5751,7 +5756,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 依据：当前main Personal Route与Repository；SECURITY_ACCESS_CONTRACT.md §12.1—§12.5；API_TOOL_CONTRACT.md §10.1/§10.6；PERSISTENCE_BINDING_CONTRACT.md §6.1/§6.4。
 
-#### 11.7.8 迁移顺序、可重入性与回滚
+##### 11.7.8 迁移顺序、可重入性与回滚
 
 **迁移当前状态与后续逻辑顺序（非生产迁移授权）：**
 
@@ -5763,7 +5768,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 生产迁移账本当前50条，最新登记20261209140000；上述G1—G3迁移未登记。迁移账本补登记、历史手工应用对账及任何生产DDL均不在本轮授权内。
 
-##### 11.7.8.1 可重入与迁移守卫
+###### 11.7.8.1 可重入与迁移守卫
 
 - 每份迁移必须有版本登记、前置断言和后置断言；IF NOT EXISTS不得掩盖同名异结构对象。
 - DDL前检查Schema、列类型、默认值、约束、索引、函数、触发器、RLS、Policy、GRANT、视图和依赖；任一不一致即STOP并报告。
@@ -5772,7 +5777,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - 账户映射、Owner、Revision只允许由可信外键/认证关系/源模块证据回填；禁止按email、时间、work_id相似性或猜测规则归属。
 - RLS启用与Policy/GRANT收紧须同一受控变更窗口完成，不能出现先授予表权限、稍后补策略的开放窗口。
 
-##### 11.7.8.2 失败与回滚
+###### 11.7.8.2 失败与回滚
 
 1. 迁移前备份、Schema快照、GRANT/RLS/Policy快照、行数、索引和依赖对象清单齐备。
 2. 扩展阶段只新增表/字段/索引，不切换Live读写；API保持关闭或HOLD。
@@ -5782,7 +5787,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 6. 权限失败立即撤销相关Runtime GRANT或关闭服务入口；禁止以service_role绕过RLS作为临时修复。
 7. LEGACY_UNATTRIBUTED两行始终保留隔离，不因迁移失败归属任何用户。
 
-##### 11.7.8.3 生产应用前置条件
+###### 11.7.8.3 生产应用前置条件
 
 真实PG只读核验、账户映射核验、typed ref注册表、Grant用途/受托方注册表、Owner语义签认、逐表RLS/GRANT、API兼容调用方盘点、迁移备份与回滚演练、两条孤儿隔离方案及独立生产DB/API/RLS/GRANT授权全部满足后，才可进入生产迁移。此处不解除任何HOLD。
 
@@ -5794,11 +5799,11 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 ## 6. Mapping、工程责任与追溯登记
 
 ### 6.1 40项Mapping唯一施工图责任与验收登记（继承原§9）
-### 9. 40项Mapping唯一施工图责任与验收登记
+#### 9. 40项Mapping唯一施工图责任与验收登记
 
 本节**取代原V1.0/V1.1 §9摘要表**，是本册唯一40项Mapping索引及逐项施工责任登记。原38项ID全部保留，不拆分、不合并、不重编号；本轮仅新增G-07和X-04以承接B-01/B-02。每项均列明设计来源、适用专业合同、当前工程事实、B2双轴裁决、数据/API/事件/权限边界、依赖、责任角色、验收/回归、失败/恢复/回滚、HOLD/DEFER解除条件和专业授权门。§3为分面施工图正文，§5为统一阻断登记，二者通过原Mapping ID回指本节，不形成第二套Mapping。
 
-#### G-01｜根级统一父壳与一次性全局装配
+##### G-01｜根级统一父壳与一次性全局装配
 
 - **设计来源：** R4共享壳；全局底座V1.1；MHKA-02/05
 - **专业合同：** EXPERIENCE、AGENT、H1/H2/H3
@@ -5811,7 +5816,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-16真实浏览器/辅助技术仍NOT_RUN。
 - **专业授权门：** 仅未来UI批次授权；不得接入Runtime或改权限。
 
-#### G-02｜HOME六视角、27项数据身份与L5/G5合法读模型
+##### G-02｜HOME六视角、27项数据身份与L5/G5合法读模型
 
 - **设计来源：** R4 HOME；HOME V1.1 §9.1—9.6；MHKA-02 §13.3/03
 - **专业合同：** KALC、API、PERSISTENCE、SECURITY、EXPERIENCE
@@ -5824,7 +5829,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** HOME读模型/G5映射未证；D-02语义推荐DEFER。
 - **专业授权门：** 本轮不改API/读模型/DB/G5；后续须对应专业Owner授权。
 
-#### G-03｜全局桌面/移动导航、账户入口与页尾
+##### G-03｜全局桌面/移动导航、账户入口与页尾
 
 - **设计来源：** R4共享壳；全局底座V1.1；Owner批准回执；MHKA-02 §13.1
 - **专业合同：** SECURITY、API、H1/H2/H3、EXPERIENCE
@@ -5837,7 +5842,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** 五项导航已由Owner批准，旧五/六入口HOLD快照被正式裁决取代；H-16未运行。
 - **专业授权门：** 只允许未来UI批次；不得改角色/Grant/RLS。
 
-#### G-04｜唯一全局MohenHost
+##### G-04｜唯一全局MohenHost
 
 - **设计来源：** R4唯一全局墨痕；全局底座V1.1；MHKA-04
 - **专业合同：** AGENT、EXPERIENCE、AGENT_PRO、SECURITY
@@ -5850,7 +5855,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-07/H-11保持HOLD/NOT_IMPLEMENTED。
 - **专业授权门：** 本轮不接Runtime/Provider；需Agent Runtime与阶段C授权。
 
-#### G-05｜ContextEnvelope、TaskReceipt、ExecutionReceipt与Checkpoint
+##### G-05｜ContextEnvelope、TaskReceipt、ExecutionReceipt与Checkpoint
 
 - **设计来源：** R4全局协作；全局底座V1.1；MHKA-04/05
 - **专业合同：** EXPERIENCE、AGENT、AGENT_PRO、API、PERSISTENCE
@@ -5863,7 +5868,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-07/H-11保持；Runtime NOT_RUN。
 - **专业授权门：** 本轮不建任务库/Receipt表，不改Runtime/API/Schema。
 
-#### G-06｜Token、共享原语与可访问性
+##### G-06｜Token、共享原语与可访问性
 
 - **设计来源：** R4视觉基线；全局底座V1.1
 - **专业合同：** H1/H2/H3、EXPERIENCE
@@ -5876,7 +5881,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-16 NOT_RUN。
 - **专业授权门：** 只限获授权UI批次；不涉及业务权限/数据。
 
-#### G-07｜GlobalSearch与NotificationCenter（B-01）
+##### G-07｜GlobalSearch与NotificationCenter（B-01）
 
 - **设计来源：** PDW全局底座B-01；MHKA-02下位体验合同§10。
 - **专业合同：** API_TOOL_CONTRACT §11、SECURITY_ACCESS_CONTRACT §13、PERSISTENCE_BINDING_CONTRACT §7、EXPERIENCE_CONTRACT §10。
@@ -5888,7 +5893,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-17 PASS/CLOSED；证据只覆盖通知本人隔离与生命周期专项，不代表全平台UI/搜索回归已运行。
 - **专业授权门：** H1/H2已授权的通知Repository/API/Schema/RLS/Policy/GRANT范围已实施并验证；不得扩大到其他通知类型、无关Schema/权限或生产数据回填。
 
-#### H-01｜HOME发现舞台与六视角策展Feed
+##### H-01｜HOME发现舞台与六视角策展Feed
 
 - **设计来源：** R4 HOME；HOME V1.1 §2/§9.1—9.4
 - **专业合同：** MHKA-02/03、KALC、API、PERSISTENCE
@@ -5901,7 +5906,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** G-02数据/G5缺口未证；D-02推荐DEFER。
 - **专业授权门：** 仅UI与读模型适配；任何API/G5/DB改动另授权。
 
-#### H-02｜漫游控制、对象身份与EXP返回锚点
+##### H-02｜漫游控制、对象身份与EXP返回锚点
 
 - **设计来源：** R4 HOME；HOME V1.1 §9.3—9.6
 - **专业合同：** EXPERIENCE、API、AGENT、PERSISTENCE
@@ -5914,7 +5919,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** D-02语义推荐DEFER；G-05/H-11仍HOLD。
 - **专业授权门：** 不新增个人行为/持久化；跨面服务另授权。
 
-#### X-01｜EXP舞台与逐边证据/时空/关系表达
+##### X-01｜EXP舞台与逐边证据/时空/关系表达
 
 - **设计来源：** R4 EXP；EXP V1.1 §9.1—9.7；PDW03-H13
 - **专业合同：** EXPERIENCE、KALC、SECURITY、API、PERSISTENCE
@@ -5927,7 +5932,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** PDW03-H13未验证；D-02 DEFER；423 fail-closed继续。
 - **专业授权门：** 不改Route/API/Schema/RLS；需EXP/Knowledge/Security授权。
 
-#### X-02｜Candidate/Focus/Claim/Source/Trail/Branch/Transition/Checkpoint
+##### X-02｜Candidate/Focus/Claim/Source/Trail/Branch/Transition/Checkpoint
 
 - **设计来源：** R4 EXP；EXP V1.1 §9.4—9.6；PDW03-H13
 - **专业合同：** EXPERIENCE、API、PERSISTENCE、SECURITY、AGENT_PRO
@@ -5940,7 +5945,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-12 HOLD；D-03复杂自动导演DEFER。
 - **专业授权门：** 不新增Schema/Runtime/API；需各专业Owner授权。
 
-#### X-03｜EXP私有会话Owner-only与Operator Grant
+##### X-03｜EXP私有会话Owner-only与Operator Grant
 
 - **设计来源：** R4 EXP；EXP V1.1；PS V1.1 §3
 - **专业合同：** SECURITY、EXPERIENCE、API、PERSISTENCE
@@ -5953,7 +5958,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-10 HOLD。
 - **专业授权门：** 不改helper/RLS/Grant/Session；需Security/EXP授权。
 
-#### X-04｜EXP历史空间证据S1—S5（B-02）
+##### X-04｜EXP历史空间证据S1—S5（B-02）
 
 - **Mapping/最终裁决：** X-04；`NEW_ENGINEERING + ADD`；本轮新增Mapping。
 - **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4；MHKA-03 §12。
@@ -5968,7 +5973,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-18保持`PARTIAL / BLOCKED_REAL_DATA`，但仅阻断依赖真实空间数据、几何/配准方法及生产正向证据的高级能力启用，不阻断上述安全基础体验施工图准出。解除H-18须具备真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/有效范围/控制依据/坐标参考/精度与不确定性，并完成生产数据正向验证；PostGIS/几何验证/地图投影另行专业评估。
 - **专业授权门：** 不补造坐标、控制点、精度、历史边界或来源权利；不强制套合；不安装PostGIS、不新增GIS服务/Schema/字段/写入入口、不回填生产数据。任何高级能力实现须另有专业合同明确和Owner独立授权。
 
-#### S-01｜Studio五阶段用户旅程与U0—U4决策关口
+##### S-01｜Studio五阶段用户旅程与U0—U4决策关口
 
 - **设计来源：** R4 Studio；Studio V1.1 §9.1
 - **专业合同：** H1/H2/H3、KALC、EXPERIENCE
@@ -5981,7 +5986,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-08相关编辑/恢复链保持HOLD。
 - **专业授权门：** 不改生产阶段/DLG/API；仅授权UI批次。
 
-#### S-02｜Project/Owner/Membership
+##### S-02｜Project/Owner/Membership
 
 - **设计来源：** R4 Studio；Studio V1.1 §2/§9.1
 - **专业合同：** SECURITY、API、PERSISTENCE、KALC
@@ -5994,7 +5999,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-02/H-09 HOLD。
 - **专业授权门：** 不新增字段/策略/权限；需Identity/DB授权。
 
-#### S-03｜唯一D/L/G生产链、Runner/Registry与13类资产
+##### S-03｜唯一D/L/G生产链、Runner/Registry与13类资产
 
 - **设计来源：** R4 Studio；Studio V1.1 §9.2；MHKA-03/05
 - **专业合同：** KALC、PERSISTENCE、API、SECURITY
@@ -6007,7 +6012,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-01/H-06/H-09 HOLD。
 - **专业授权门：** 本轮不改D/L/G、Gate、Registry、Runner或RLS。
 
-#### S-04｜DirectorPlan、研究Snapshot、WorkRevision、CAS与恢复
+##### S-04｜DirectorPlan、研究Snapshot、WorkRevision、CAS与恢复
 
 - **设计来源：** R4 Studio；Studio V1.1 §9.3
 - **专业合同：** KALC、PERSISTENCE、API、AGENT_PRO
@@ -6020,7 +6025,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-02/H-06/H-08/H-09 HOLD。
 - **专业授权门：** 不改DB/Schema/CAS/API；需M5/Persistence授权。
 
-#### A-01｜Admin八工作区/四队列导航组织
+##### A-01｜Admin八工作区/四队列导航组织
 
 - **设计来源：** R4 Admin；Admin V1.1 §9.1—9.3
 - **专业合同：** API、SECURITY、KALC、PERSISTENCE
@@ -6033,7 +6038,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-16 NOT_RUN；A-02/H-13治理对象未实现。
 - **专业授权门：** 仅UI呈现；不改治理权限/服务。
 
-#### A-02｜GovernanceTask/QualityReport/ImpactAssessment/Audit索引
+##### A-02｜GovernanceTask/QualityReport/ImpactAssessment/Audit索引
 
 - **设计来源：** R4 Admin；Admin V1.1 §9.4—9.5
 - **专业合同：** API §10.5、SECURITY §12.3、KALC §20、PERSISTENCE §6.3
@@ -6046,7 +6051,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-13 NOT_IMPLEMENTED；H-09 HOLD。
 - **专业授权门：** 不建治理真源/表/API/RLS；需Admin专业授权。
 
-#### A-03｜Owner责任、独立Reviewer与Gate分离
+##### A-03｜Owner责任、独立Reviewer与Gate分离
 
 - **设计来源：** R4 Admin；Admin V1.1 §3—6/9
 - **专业合同：** SECURITY、KALC、API、H1/H2/H3
@@ -6059,7 +6064,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-01/H-09 HOLD。
 - **专业授权门：** 不启用Reviewer/Gate、不改RLS；需独立授权。
 
-#### A-04｜ProductLevel/Membership/GovernanceGrant/Invite与账户生命周期
+##### A-04｜ProductLevel/Membership/GovernanceGrant/Invite与账户生命周期
 
 - **设计来源：** R4账户/Admin；PS V1.1 §5/8.4；Owner批准回执
 - **专业合同：** SECURITY §12、API §10.2、PERSISTENCE §6.1
@@ -6072,7 +6077,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-14/H-09 HOLD。
 - **专业授权门：** 不新增表/Route/权限；需专业授权。
 
-#### P-01｜Personal Space五区与路由
+##### P-01｜Personal Space五区与路由
 
 - **设计来源：** R4 Personal Space；PS V1.1 §8.1
 - **专业合同：** SECURITY、API、PERSISTENCE、EXPERIENCE
@@ -6085,7 +6090,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-14/H-09/H-10 HOLD。
 - **专业授权门：** 不开放私有数据、不建Schema/API；需阶段C授权。
 
-#### P-02｜PersonalDataGrant唯一真源、私有数据Owner与RLS
+##### P-02｜PersonalDataGrant唯一真源、私有数据Owner与RLS
 
 - **设计来源：** R4 Personal Space；PS V1.1 §3/8.2—8.5
 - **专业合同：** SECURITY §12.2、API §10.1、PERSISTENCE §6.1
@@ -6098,7 +6103,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-09/H-10/H-14 HOLD。
 - **专业授权门：** 不建Grant表、不改RLS/权限/API；需独立专业授权。
 
-#### P-03｜兴趣证据、Resume、Journey、收藏与札记
+##### P-03｜兴趣证据、Resume、Journey、收藏与札记
 
 - **设计来源：** R4 Personal Space；PS V1.1 §8.2—8.5
 - **专业合同：** SECURITY、API、PERSISTENCE、EXPERIENCE、AGENT
@@ -6111,7 +6116,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-14/H-15 HOLD。
 - **专业授权门：** 不建Schema/服务/Agent个人读取；需专业授权。
 
-#### W-01｜WATCH作品策展、PublishedPointer与沉浸消费
+##### W-01｜WATCH作品策展、PublishedPointer与沉浸消费
 
 - **设计来源：** R4 WATCH；WATCH V1.1 §9.1—9.5
 - **专业合同：** KALC、API、PERSISTENCE、SECURITY、EXPERIENCE
@@ -6124,7 +6129,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** D-01复杂媒介、D-02语义推荐DEFER。
 - **专业授权门：** 不改发布指针/G5/API/媒资服务。
 
-#### W-02｜观看进度与API-081资格
+##### W-02｜观看进度与API-081资格
 
 - **设计来源：** R4 WATCH；WATCH V1.1 §4/9.2—9.5
 - **专业合同：** API §10.6、SECURITY §12.4、PERSISTENCE §6.4
@@ -6137,7 +6142,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-03/H-04/H-05 HOLD。
 - **专业授权门：** 不改Route/Schema/migration/RLS/数据。
 
-#### W-03｜watch_sessions迁移、RLS与历史孤儿隔离
+##### W-03｜watch_sessions迁移、RLS与历史孤儿隔离
 
 - **设计来源：** WATCH V1.1 §2/4/6/9；PERSISTENCE §6.4
 - **专业合同：** PERSISTENCE、SECURITY、API
@@ -6150,7 +6155,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-04/H-05 HOLD。
 - **专业授权门：** 不应用迁移、不改DDL/RLS/数据。
 
-#### W-04｜私有媒资代理与逐请求rights
+##### W-04｜私有媒资代理与逐请求rights
 
 - **设计来源：** R4 WATCH；WATCH V1.1 §2/6/9.2
 - **专业合同：** KALC、API、SECURITY、PERSISTENCE
@@ -6163,7 +6168,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** 云端Storage/HTTP撤权NOT_RUN。
 - **专业授权门：** 不改Storage配置/公开URL/权限；需M5授权。
 
-#### W-05｜WATCH用户主动收藏、札记与继续体验
+##### W-05｜WATCH用户主动收藏、札记与继续体验
 
 - **设计来源：** R4 WATCH；WATCH V1.1 §4/9.3
 - **专业合同：** SECURITY、API、PERSISTENCE、EXPERIENCE
@@ -6176,7 +6181,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-14/H-15 HOLD。
 - **专业授权门：** 不新增个人API/表/权限；需专业授权。
 
-#### C-01｜HOME→EXP
+##### C-01｜HOME→EXP
 
 - **设计来源：** R4 HOME/EXP；HOME与EXP V1.1
 - **专业合同：** EXPERIENCE、API、AGENT、PERSISTENCE、SECURITY
@@ -6189,7 +6194,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-11/H-12及G-02映射未证。
 - **专业授权门：** 不新增API/事件/Schema/Runtime；需专业授权。
 
-#### C-02｜HOME→WATCH
+##### C-02｜HOME→WATCH
 
 - **设计来源：** R4 HOME/WATCH；HOME与WATCH V1.1
 - **专业合同：** KALC、API、SECURITY、EXPERIENCE
@@ -6202,7 +6207,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** G-02未证；D-02 DEFER。
 - **专业授权门：** 不改发布服务/API/G5。
 
-#### C-03｜EXP↔WATCH
+##### C-03｜EXP↔WATCH
 
 - **设计来源：** R4 EXP/WATCH；EXP与WATCH V1.1；PDW03-H13
 - **专业合同：** EXPERIENCE、API、KALC、SECURITY、PERSISTENCE
@@ -6215,7 +6220,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** PDW03-H13、H-10/H-12保持。
 - **专业授权门：** 不改Route/API/权限/DB。
 
-#### C-04｜Studio→Admin→WATCH
+##### C-04｜Studio→Admin→WATCH
 
 - **设计来源：** R4 Studio/Admin/WATCH；三份V1.1规范
 - **专业合同：** KALC、API、SECURITY、PERSISTENCE、AGENT_PRO、H1
@@ -6228,7 +6233,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-01/H-02/H-06/H-07/H-09 HOLD。
 - **专业授权门：** 不改生产链、RLS、Gate、Runtime；需M5/阶段C授权。
 
-#### C-05｜WATCH↔Personal Space
+##### C-05｜WATCH↔Personal Space
 
 - **设计来源：** R4 WATCH/PS；WATCH与PS V1.1
 - **专业合同：** SECURITY、API、PERSISTENCE、EXPERIENCE
@@ -6241,7 +6246,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-03—H-05/H-09/H-10/H-14/H-15保持。
 - **专业授权门：** 不改WatchSession/PS Schema/API/RLS。
 
-#### C-06｜六工作面↔唯一墨痕
+##### C-06｜六工作面↔唯一墨痕
 
 - **设计来源：** R4全平台唯一Host；全局底座V1.1
 - **专业合同：** EXPERIENCE、AGENT、AGENT_PRO、API、PERSISTENCE、SECURITY
@@ -6254,7 +6259,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-07/H-11保持。
 - **专业授权门：** 不接Runtime/Provider/个人数据；需Agent Runtime授权。
 
-#### M5-01｜唯一D/L/G→作品发布消费链
+##### M5-01｜唯一D/L/G→作品发布消费链
 
 - **设计来源：** R4 Studio/Admin/WATCH；MHKA-03/05
 - **专业合同：** KALC、PERSISTENCE、API、SECURITY
@@ -6267,7 +6272,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-01/H-02/H-06/H-09 HOLD。
 - **专业授权门：** 不得改D/L/G/Gate/Registry/Runner/DB；需专业授权。
 
-#### M5-02｜Agent+Provider双主体协作
+##### M5-02｜Agent+Provider双主体协作
 
 - **设计来源：** R4全局墨痕/Studio；MHKA-04
 - **专业合同：** AGENT、AGENT_PRO、EXPERIENCE、API、PERSISTENCE
@@ -6280,7 +6285,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-07 HOLD；真实Runtime/Provider NOT_RUN。
 - **专业授权门：** 不切换模型/Provider/密钥/订阅/费用，不改Runtime。
 
-#### M5-03｜H1/H2/H3与19个I组件
+##### M5-03｜H1/H2/H3与19个I组件
 
 - **设计来源：** R4 Studio/EXP/WATCH；对应三份V1.1规范
 - **专业合同：** H1/H2/H3、KALC、EXPERIENCE、AGENT_PRO
@@ -6293,7 +6298,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-08/H-16相关验证未关闭。
 - **专业授权门：** 不改方法合同/资格Gate；需专业Owner授权。
 
-#### AUTH-01｜Session/Principal/Account/Owner/Project/Membership
+##### AUTH-01｜Session/Principal/Account/Owner/Project/Membership
 
 - **设计来源：** R4账户/身份呈现；PS V1.1 §8.4
 - **专业合同：** SECURITY、API、PERSISTENCE
@@ -6306,7 +6311,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **HOLD/DEFER及解除条件：** H-09/H-10/H-14 HOLD。
 - **专业授权门：** 不改身份权限/Session/RLS；需Security/DB授权。
 
-#### AUTH-02｜私有Schema/RLS/migration/API-081安全
+##### AUTH-02｜私有Schema/RLS/migration/API-081安全
 
 - **设计来源：** R4个人空间/WATCH；SECURITY/PERSISTENCE V1.1合同
 - **专业合同：** SECURITY、PERSISTENCE、API
@@ -6324,7 +6329,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 
 ### 6.2 40项核心Mapping当前状态矩阵（继承原§14；状态时点为2026-12-11）
-### 14. 40项核心Mapping当前状态矩阵（2026-12-11复核）
+#### 14. 40项核心Mapping当前状态矩阵（2026-12-11复核）
 
 **状态判定口径：** PASS必须同时有真实能力、必要上下游闭环和对应验收证据；PARTIAL表示真实实现存在但业务闭环/必要条件未完成；FAIL表示当前代码或Schema与目标合同明确冲突/关键链路缺失；HOLD表示受明确生产安全/授权/专业依赖限制；NOT_VERIFIED表示当前没有足够的实际验收证据。页面存在、API文件存在、Demo/E2E数量、部署READY均不能单独构成PASS。
 
@@ -6379,7 +6384,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 ## 7. 施工依赖、授权边界与未决限制
 
 ### 7.1 HOLD / DEFER / NOT_RUN / NOT_VERIFIED受限施工图登记（继承原§5）
-### 5. HOLD / DEFER / NOT_RUN / NOT_VERIFIED受限施工图登记（逐项继承B2.4）
+#### 5. HOLD / DEFER / NOT_RUN / NOT_VERIFIED受限施工图登记（逐项继承B2.4）
 
 以下继承阶段B总报告V1.1 §B2.4的H-01—H-16及D-01—D-03，并新增本轮H-17/H-18。B3施工图列入、B4准备或后续排期均不得解除任何一项。
 
@@ -6411,7 +6416,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 
 ### 7.2 施工依赖与责任关系（继承原§6）
-### 6. 施工依赖与责任关系
+#### 6. 施工依赖与责任关系
 
 | 逻辑顺序 | 施工图 | 前置/依赖 | 可并行性 | 阻断条件 |
 |---|---|---|---|---|
@@ -6430,7 +6435,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 **责任分配原则：** 前端共享壳Owner负责G-01—G-03/G-06；全局体验与Agent Runtime Owner负责G-04/G-05/C-06；HOME、EXP、Studio、Admin、WATCH、个人空间各自Owner负责对应Mapping；M5/身份/数据/Gate专业Owner保有专业语义和授权；QA负责可观察证据。这里的角色是责任归属，不代表已具名个人或已获得操作权限。
 
-#### 6.1 B2最终硬依赖与施工顺序补充
+##### 6.1 B2最终硬依赖与施工顺序补充
 
 1. **共享壳：** G-01/G-03/G-06可按UI依赖组织；G-02 HOME数据接入必须等合法L5/G5及主题隔离证据；G-04/G-05真实Runtime仍受H-07/H-11阻断。
 2. **HOME/EXP：** H-01/H-02依赖G-02；X-01关系展示依赖PDW03-H13逐边证据；X-02持久对象依赖H-12；X-03跨Owner依赖H-10。
@@ -6446,9 +6451,9 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 
 ### 7.3 B3实施边界、回滚和禁止修改（继承原§8）
-### 8. B3实施边界、回滚和禁止修改
+#### 8. B3实施边界、回滚和禁止修改
 
-#### 8.1 本轮允许的文件动作
+##### 8.1 本轮允许的文件动作
 
 只允许更新：
 - 本附属施工图册；
@@ -6456,11 +6461,11 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - 根目录CURRENT状态镜像；
 - MAB progress执行记录。
 
-#### 8.2 本轮禁止修改
+##### 8.2 本轮禁止修改
 
 业务源码、页面组件、API、数据库Schema、迁移、RLS、身份/权限、Agent Runtime、D/L/G、Gate、Reviewer、Registry、Runner、CI、部署、生产DB/Storage、Provider配置与费用、作品/知识数据一律不修改。
 
-#### 8.3 未来获授权施工的回滚原则
+##### 8.3 未来获授权施工的回滚原则
 
 - UI改动：以精确commit为回退单元；保留前一main commit及可复现构建。
 - API/服务改动：必须有向后兼容/版本条件、请求审计与可验证回退路径；不能用回滚恢复已经泄露的数据。
@@ -6474,9 +6479,9 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 ## 8. 验收、独立复核与阶段准出
 
 ### 8.1 可观察验收与失败处理（继承原§7）
-### 7. 可观察验收与失败处理
+#### 7. 可观察验收与失败处理
 
-#### 7.1 全平台共同验收维度
+##### 7.1 全平台共同验收维度
 
 | 验收维度 | 正向证据 | 负向/失败证据 |
 |---|---|---|
@@ -6491,7 +6496,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 | 审计 | 责任主体、对象、Revision、动作和回执可追溯 | 缺审计/无法证明操作者时不通过 |
 | 用户控制 | 用户拒绝/取消/撤权有明确结果 | 收起/静音不改变任务；拒绝建议不改舞台 |
 
-#### 7.2 状态呈现验收
+##### 7.2 状态呈现验收
 
 每个适用页面至少验证：
 - **Loading：** 正在读取/提交；不能显示陈旧内容为当前结果。
@@ -6503,7 +6508,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **Retry：** 仅对幂等、可安全重试操作开放；Provider未知响应先对账。
 - **Recovery：** 从服务端精确Checkpoint/Receipt恢复；不使用客户端历史作为权限依据。
 
-#### 7.3 最低回归范围（继承PLAN R-01—R-13）
+##### 7.3 最低回归范围（继承PLAN R-01—R-13）
 
 - R-01根壳/导航/Host/Footer/MobileNav唯一装配；
 - R-02墨痕唯一Host、状态轴、用户控制、任务Receipt/降级；
@@ -6525,9 +6530,9 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 
 ### 8.2 B3历史准出复核（2026-12-03；继承原§10.9）
-### 10.9｜B3施工图册最终准出复核（2026-12-03）
+#### 10.9｜B3施工图册最终准出复核（2026-12-03）
 
-#### 10.9.1 本轮复核基线与范围
+##### 10.9.1 本轮复核基线与范围
 
 - 起始main HEAD：`4aa3b60dbd4f54cc176eed88a3f0e1ac25be7fe3`。
 - 唯一施工图：本文件，文档ID `MAB-B3-BLUEPRINT-01`，沿用原路径；本轮内容版本V1.4。
@@ -6535,13 +6540,13 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - Mapping：40项施工单元全部保留，未新增、删除、合并或重编号；逐项检查设计来源、专业合同、当前工程事实、依赖/责任、验收/回归、HOLD/DEFER解除条件及专业授权门，40/40均有对应内容。X-04补充基础工程落点和S1—S5条件门。
 - 本轮只修订施工图及必要治理状态文件；未修改生产代码、API实现、数据库/Schema/Migration/RLS/GRANT、权限、Agent Runtime、CI配置或部署；未安装PostGIS，未生成或回填任何空间数据。
 
-#### 10.9.2 H-17证据继承与状态统一
+##### 10.9.2 H-17证据继承与状态统一
 
 **最终状态：PASS / CLOSED。**
 
 H2报告V1.0 §4—§6、§10；测试文件`tests/e2e/h1-notifications-spatial.spec.ts`（Blob SHA `72077917aea8fd44d34c12107f0a6702db7bb60a`）；通知Repository `packages/data-access/src/notification-repository.mjs`（`ac6a24c522a231838e02b7d6fce70d7095c6ddbb`）、API `apps/web/app/api/notifications/route.ts`、GlobalNav `apps/web/app/components/GlobalNav.tsx`；主CI 47089622097、隔离PG17 47089622216、HTTP/Chromium 47089622117均PASS。两个真实注册应用账户、Receipt触发、GET本人隔离、双向跨用户PATCH拒绝、事件幂等、单条/全部已读、未读数、账户A→B→A切换和禁用账户401均已验证。**不重复测试，不再保留H-17旧HOLD状态作为当前结论。** H-17关闭不外推到API-031、其他通知类型或全平台浏览器验收。
 
-#### 10.9.3 H-18边界裁决与基础工程支撑
+##### 10.9.3 H-18边界裁决与基础工程支撑
 
 **H-18最终状态：PARTIAL / BLOCKED_REAL_DATA；不关闭。**
 
@@ -6565,7 +6570,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 **H-18后续责任与关闭条件：** EXP/Knowledge/Data/API/Persistence/Security专业Owner负责真实来源、数据填充、主张—证据关系、空间适用性和权利/资格；MHKA-03/05及空间数据专业Owner负责方法、有效范围、控制依据、空间参考、精度/不确定性和验证责任。真实材料和责任明确后，才评估必要物理字段、写入/采集服务、PostGIS/几何验证/投影需求；每项变更另经专业合同与Owner授权。完成真实数据正向验证后方可解除H-18。禁止补造坐标/控制点/精度/历史边界，禁止强制套合，禁止擅自安装PostGIS、新增Schema/GIS服务或回填生产数据。
 
-#### 10.9.4 七项准出标准最终验收
+##### 10.9.4 七项准出标准最终验收
 
 | 七项准出标准 | 最终结果 | 真实证据与判断 |
 |---|---|---|
@@ -6579,7 +6584,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 **最终准出结论：** 七项标准均满足B3施工图交付深度，B3正式状态为`B3_PASS / SEVEN_CRITERIA_RECHECK_PASS_WITH_CONDITIONAL_CAPABILITIES / B4_READY_PENDING_OWNER_AUTHORIZATION / NON_AUTHORIZING`。这里的PASS只表示施工图达到开发平台直接接手基础工程任务的深度；不表示H-18真实数据闭合、不表示S1—S4已实现、不表示全平台运行验收完成，也不构成代码/生产施工授权。
 
-#### 10.9.5 B4与后续阶段门
+##### 10.9.5 B4与后续阶段门
 
 按PLAN §7.1，B0 PASS、B1/B2 PASS_WITH_LIMITATIONS及本轮B3 PASS的必要前置已满足，B4具备准入条件。**B4尚未启动**，须等待Owner明确授权；本轮不执行B4/B5/H3/H4或阶段C。H-18真实数据正向验证、空间高级能力专业评估与实现作为后续条件性任务保留；全平台真实浏览器/多视口/无障碍回归按H-16及B4/后续验收安排保持NOT_RUN，不伪装为已运行PASS。
 
@@ -6589,7 +6594,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 
 ### 8.3 技术完整性独立审查与准入判断（继承原§15）
-### 15. 技术完整性独立审查与准入判断
+#### 15. 技术完整性独立审查与准入判断
 
 | 审查领域 | 当前复核结果 | Stage C关闭条件 |
 |---|---|---|
@@ -6605,7 +6610,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 | 部署合同 | PARTIAL | 历史部署成功；本轮未重新执行当前生产HTTP/浏览器验证 |
 | 测试合同 | PARTIAL | 原有测试只覆盖旧范围；新增Demo/Live隔离与全旅程测试 |
 
-#### 15.1 质量闸门新规则
+##### 15.1 质量闸门新规则
 
 1. 组件存在≠页面装配正确。
 2. 页面路由200≠产品体验通过。
@@ -6618,7 +6623,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 9. Demo体验通过≠Live业务通过。
 10. 生产部署成功≠Owner体验签收。
 
-#### 15.2 当前阶段C准入结论
+##### 15.2 当前阶段C准入结论
 
 - **Live-first施工目标：** 六工作面均按真实系统能力建设；LIVE_TEST可作为Owner首用户体验环境。不得建设或交付独立Demo产品。
 - **M5既有生产能力接续：** 在任何重建或新增同类服务前，必须先完成M5→PDW生产能力接续审查；已存在且满足合同的能力优先KEEP，需适配者ADAPT，确实缺失者才ADD。
@@ -6627,9 +6632,9 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 
 ## 9. 本地执行方交接与施工使用说明
-### 16. 本地开发平台统一交接书
+#### 16. 本地开发平台统一交接书
 
-#### 16.1 唯一工程入口
+##### 16.1 唯一工程入口
 
 - 仓库：xiezuojie03-web/mohen-agent-2.0
 - 分支：main
@@ -6640,7 +6645,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 - 生产环境：https://mohen-agent-2-0.vercel.app
 - Supabase项目：fwrhxddcpkibsnmddcfl
 
-#### 16.2 必须读取的文件顺序
+##### 16.2 必须读取的文件顺序
 
 1. 根AGENTS.md。
 2. tasks/implementation/MAB/PLAN.md。
@@ -6650,7 +6655,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 6. MHKA-00—05、EXPERIENCE_CONTRACT、API_TOOL_CONTRACT、PERSISTENCE_BINDING_CONTRACT、SECURITY_ACCESS_CONTRACT、AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、DATA_CONTRACT、KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT。
 7. 当前代码中本B3标明的实际组件、API、Repository、Migration和测试。
 
-#### 16.3 施工边界
+##### 16.3 施工边界
 
 - 不重新设计产品，不修改PDW签收原型。
 - 不得沿用Studio旧三栏主体。
@@ -6666,7 +6671,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 - 所有新增数据库迁移必须先核对现有Schema、迁移顺序、legacy行和回滚方案；不得自动回填未知Owner或Revision。
 - 所有HOLD必须有责任门、解除证据和责任方；不得由本地开发平台自行解除。
 
-#### 16.4 施工交付格式
+##### 16.4 施工交付格式
 
 每个STC任务必须交付：
 1. 修改文件清单和Commit；
@@ -6680,7 +6685,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 9. 跨工作面typed refs/Receipt/returnAnchor证据；
 10. 回归测试和NOT_VERIFIED列表。
 
-#### 16.5 最终交接判定
+##### 16.5 最终交接判定
 
 本B3 V1.5可以作为Stage C重新准入的唯一施工依据；它不等于Stage C已经获准启动。新的Stage C代码施工必须由Owner在本次文档Commit后另行授权。任何未满足的Live技术门保持HOLD；Demo/UI施工不能借此绕过真实权限与数据安全要求。
 
@@ -6690,9 +6695,9 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 ## 附录A｜当前工程事实与证据索引
 
 ### A.1 原工程基线证据与当前main核验记录（继承原§1）
-### 1. 工程基线证据与当前main核验
+#### 1. 工程基线证据与当前main核验
 
-#### 1.1 本轮定点回读结论
+##### 1.1 本轮定点回读结论
 
 本轮增量核验以各源码文件的main Blob SHA为证据，不以旧main HEAD快照代替当前事实。原E-01—E-29记录保留其形成时的精确SHA；本轮补充E-30—E-33核验B-01/B-02关键路径。文档规范提交未修改生产源码；SHA一致只证明源码版本继承，不证明运行环境、数据库或部署状态。
 
@@ -6732,7 +6737,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 | E-32 | `apps/web/lib/guard.ts` | `1c0e00e2cb3d8158858366ed94c515df4625314f` | guardRoute(null,null)仅检查当前Session，不执行资源Owner核验 |
 | E-33 | `apps/web/lib/read-model-bridge.ts` | `1243e3f470ae554ac763a814b4bc83e4e3f30ee3` | `1243e3f470ae554ac763a814b4bc83e4e3f30ee3` | ProductionVisual为影像/出处/许可等元数据，TimelineEvent含年代/precision；未证明配准/几何控制依据 |
 
-#### 1.2 工程状态的准确解释
+##### 1.2 工程状态的准确解释
 
 - `CODE_PRESENT`：路径和调用代码存在；不代表运行环境接线、权限、数据或完整用户旅程通过。
 - `PARTIAL`：只实现部分目标行为；其余部分仍按Mapping标记。
@@ -6741,13 +6746,13 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 - `NOT_RUN`：未运行，不等于失败；也不等于通过。
 - `NOT_VERIFIED`：当前证据不能证明目标环境状态。
 
-#### 1.3 尚未取得的工程证据
+##### 1.3 尚未取得的工程证据
 
 本轮已对关联Supabase项目执行只读Catalog/Schema/GRANT/RLS policy/表行数及migration ledger核验；当前migration ledger工具返回的最新版本为`20261120045054`（d00_preview_service_login_roles）。未执行应用运行身份验证、Storage真实对象核验、生产部署SHA、浏览器运行、真实Provider/Agent事件、HTTP/E2E或当前CI；以上继续保持NOT_RUN/NOT_VERIFIED。数据库目录核验不等于应用连接角色或API运行通过。
 
 ---
 
-#### 1.5 本轮PDW融合后现行规范与治理入口SHA冻结
+##### 1.5 本轮PDW融合后现行规范与治理入口SHA冻结
 
 以下为本轮正式规范融合后从main回读的当前Blob SHA；如后续提交修改任何文件，必须同步重新读取并更新索引，不得沿用旧SHA。
 
@@ -6773,7 +6778,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 B3施工图册自身Blob SHA、阶段B总报告Blob SHA和索引最终SHA在最后一次提交后由AUTHORITY_INDEX及progress最终回读登记；不得在本表预写自引用SHA。
 
-#### 1.4 B3初始核验基线SHA冻结（历史快照；仅对应本轮开始时的源码/合同版本）
+##### 1.4 B3初始核验基线SHA冻结（历史快照；仅对应本轮开始时的源码/合同版本）
 
 **MHKA-00—05当前权威：**
 
@@ -6805,9 +6810,9 @@ ENGINEERING_HANDOFF_CONTRACT（`specs/data-production/contracts/ENGINEERING_HAND
 
 
 ### A.2 M5→PDW生产能力接续审查事实快照（继承原§18.1、§18.2、§18.5；均为各自标注日期的历史时点，不代表2026-12-17实时状态）
-### 18. M5→PDW生产能力接续审查结果（MAB-M5-PDW-LIVE-CONTINUITY-01）
+#### 18. M5→PDW生产能力接续审查结果（MAB-M5-PDW-LIVE-CONTINUITY-01）
 
-#### 18.1 已证实的M5既有能力
+##### 18.1 已证实的M5既有能力
 
 2026-12-08对main代码与当前Supabase云端数据库只读核验，确认M5既有真实业务资产包括：17个Studio项目、44个研究任务、331个研究事件、112个资产主记录、113个资产修订、21个public导演方案、3个Studio导演方案封套、16个作品、24个作品修订、6个PublishedPointer及146条D00—D05生产运行记录。相关记录集中在2026-10-17至2026-11-22；当前不能据此推定生产链仍在持续运行。
 
@@ -6820,7 +6825,7 @@ M5生产代码仍包括：
 - 投稿/审核/发布：ensureStudioWorkQualification、formalSubmit、formalDecide、formalPublish及PublishedPointer。
 
 
-#### 18.2 PDW工作面接续分类（2026-12-11当前状态；旧2026-12-08分类已更新）
+##### 18.2 PDW工作面接续分类（2026-12-11当前状态；旧2026-12-08分类已更新）
 
 | 工作面/能力 | 当前真实接续 | 本册施工要求 |
 |---|---|---|
@@ -6833,7 +6838,7 @@ M5生产代码仍包括：
 | 全局MoHen | 唯一Host和六个工作面Adapter注册均存在；Host Live不请求/api/mohen/*；/api/mohen/ask为独立同步研究问答，不是任务Runtime | 复用M5 AgentRuntime/ExperienceEngine/ResearchTask/Receipt，完成Host接线；不重建M5 |
 
 
-#### 18.5 2026-12-11当前main/生产/CI/部署证据快照
+##### 18.5 2026-12-11当前main/生产/CI/部署证据快照
 
 **权威版本与部署**
 
@@ -6887,17 +6892,17 @@ STC-06继续为STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_N
 
 本附录保留Owner原始裁决及其适用范围；正文只承载当前有效原则，不以本附录中的历史事实快照替代当前工程状态。
 
-### 17. Owner正式裁决｜Live-first与M5生产能力接续（MAB-LIVE-FIRST-01，2026-12-08）
+#### 17. Owner正式裁决｜Live-first与M5生产能力接续（MAB-LIVE-FIRST-01，2026-12-08）
 
-#### 17.1 唯一产品建设目标
+##### 17.1 唯一产品建设目标
 
 本册全部工作面、全局MoHen、跨工作面连接和验收均以**真实系统能力**为建设目标。PDW-00—06及R4定义产品体验；不得将Demo、模拟业务闭环、DemoSession或Fixture产品化为独立交付阶段。历史章节中出现的“Demo UI/完整Demo/DEMO_PASS”等表述，均按本节和§12重新解释：仅可指工程测试夹具或历史证据，不再构成当前产品施工范围、批次准出条件或Owner验收前置。
 
-#### 17.2 真实测试账户与测试数据
+##### 17.2 真实测试账户与测试数据
 
 允许使用专用测试账户、少量预置测试资料/作品和隔离测试环境让Owner真实体验。测试账户必须通过真实认证，使用真实服务/API、数据库持久化、权限校验、业务状态机、任务执行及作品版本链；预置数据必须真实写入并可审计。测试账户不是DemoActor，测试作品不是静态Fixture。测试环境可非生产，但业务行为必须真实。
 
-#### 17.3 M5→PDW生产能力接续原则
+##### 17.3 M5→PDW生产能力接续原则
 
 M5既有研究、创作、任务执行、资产、版本、发布和治理能力不得因PDW界面更新而默认废弃或重建。先对照M5现有代码/API/数据库对象/运行条件，逐项分类：
 - INHERIT_AS_IS：现有能力符合现行专业合同，可直接接入PDW；
@@ -6907,15 +6912,15 @@ M5既有研究、创作、任务执行、资产、版本、发布和治理能力
 - RETIRED_OR_DUPLICATE：有明确证据证明已废弃或重复，方可提出替换/退役。
 不得仅因新UI暂未调用、某条Live链路HOLD或测试数据不足，就认定M5能力不存在。
 
-#### 17.4 STC-06启动前置审查
+##### 17.4 STC-06启动前置审查
 
 M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`tasks/results/MAB/STC06_M5_PDW_能力继承与真实接续断点审计报告_20261209_V1.0.md`更新。Owner已授权以现有Supabase生产库＋Vercel部署作为真实Owner体验入口（`MAB-LIVE-FIRST-PROD-ACCEPT-01`），不再要求新建LIVE_TEST云端环境；不得再引用旧LIVE_TEST环境前置或“当前生产库不得用于Owner真实体验”的历史口径。该授权只允许在既定操作约束内开展Owner真实体验，不等于授权修改生产Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/Vercel配置或部署。M5既有能力必须优先KEEP/ADAPT；不得因PDW界面未接入推定能力不存在。当前STC-06处于实施中，集成验收未就绪；当前备份/还原证据仍为PARTIAL，跨Owner/匿名负向证明未验证，CI Auth Coverage失败，均须按PLAN V1.76 §7.2关闭或保留明确HOLD。
 
-#### 17.5 禁止事项与授权边界
+##### 17.5 禁止事项与授权边界
 
 禁止以Demo完成、Demo E2E通过、Fixture齐备或模拟跨面流程通过作为产品准出或STC-06启动条件；禁止为了Live-first而绕过生产迁移、RLS/GRANT、Storage、Agent Runtime、费用、数据权利和部署授权。未获生产授权的能力可先在真实隔离测试环境实现和验证；生产激活仍按对应专业门单独审批。
 
-#### 17.6 本节优先级
+##### 17.6 本节优先级
 
 本节为Owner于2026-12-08作出的任务级正式裁决，优先于本册此前任何与Demo产品阶段、Demo产品准出、Live后续再接入相冲突的旧文字；旧章节只保留历史设计/工程记录身份。不得据此改写PDW已签收设计内容或MHKA-00—05架构权威。
 
@@ -6933,11 +6938,11 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 ## 附录C｜历史审计、自检、阶段复核与专项过程记录
 
 ### C.1 V1.4历史API、数据与事件边界说明（继承原§4）
-### 4. API、数据与事件边界（V1.4历史说明；现行合同见§13）
+#### 4. API、数据与事件边界（V1.4历史说明；现行合同见§13）
 
 > 本节保留V1.4历史边界，不再作为Stage C接口施工依据。V1.5现行组件、状态、API、Schema、RLS/GRANT、Agent Runtime、Demo及跨工作面合同统一见§11—§16。任何未在§13明确给出实现合同的Live能力均保持HOLD，不得由施工方自行补猜。
 
-#### 4.1 现有API/调用路径（仅事实索引）
+##### 4.1 现有API/调用路径（仅事实索引）
 
 | Mapping | 已定位路径/调用 | 当前结论 |
 |---|---|---|
@@ -6951,7 +6956,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 | W-04 | `/api/works/media/[assetId]` → `listWatchEligible()`及rights/original/hash | 代码有逐请求守卫，云端Storage/撤权未验证 |
 | S-04 | `/api/studio/works/[id]/revisions` → `commitWorkRevision` | 服务存在，CAS/云端Schema/恢复未实测 |
 
-#### 4.2 请求/响应与错误语义规则
+##### 4.2 请求/响应与错误语义规则
 
 本册不创造新的API路径、HTTP字段或状态码。未来获授权施工必须以现有M5/API合同为准，且每个私有请求至少可观察到以下业务结果类别：
 
@@ -6968,7 +6973,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 
 具体错误码、HTTP映射、响应JSON、幂等键字段及重试窗口必须由对应专业合同Owner确认；未经授权不在本册固化。拒绝类必须失败关闭；重试类必须先确认操作幂等性，不得对未知Provider结果盲目重发。
 
-#### 4.3 数据与Revision要求
+##### 4.3 数据与Revision要求
 
 - 每个业务对象使用现有真源ID；引用应包含精确Revision（当对象具备版本语义时）。
 - 不以展示名称、slug、URL或当前客户端缓存替代对象ID/Revision。
@@ -6981,9 +6986,9 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 
 
 ### C.2 B3历史自检与H1/H2专项审计（继承原§10.1—§10.8）
-### 10. 本册自检、限制与停止点
+#### 10. 本册自检、限制与停止点
 
-#### 10.1 B3 V1.1历史自检（只读；旧PDW基线）
+##### 10.1 B3 V1.1历史自检（只读；旧PDW基线）
 
 | 准出要求 | 结果 | 依据/限制 |
 |---|---|---|
@@ -7007,7 +7012,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 
 **V1.1历史自检结论：** `B3_COMPLETE / CROSS_LAYER_CONSISTENCY_SELF_CHECK_PASS_WITH_LIMITATIONS / B4_READY`。该结论仅适用于当时PDW设计基线及38项Mapping，不构成当前B3状态或生产施工授权。
 
-#### 10.2 V1.1历史限制（只读）
+##### 10.2 V1.1历史限制（只读）
 
 1. 本轮未运行浏览器、多视口、键盘/读屏/触屏/reduced-motion、HTTP/E2E、真实Agent/Provider、CI、部署或生产环境验证；均保持NOT_RUN/NOT_VERIFIED。
 2. 本节是B3 V1.0继承的B1历史快照，不代表V1.22当前数据库事实；当时10张业务表RLS关闭、watch_sessions RLS开启但0策略、explore_sessions RLS开启但无policy。2026-12-11当前数据库事实已在§13.4—§13.5、§18.5重新只读核验，RLS关闭表更新为11张。
@@ -7017,7 +7022,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 6. H-01—H-16/D-01—D-03均按B2.4状态继承；B3自检不解除任何HOLD/DEFER。
 7. B3完成不等于Owner签署阶段B，不等于阶段C授权，不等于生产运行验收。
 
-#### 10.3 V1.1历史停止点与原始交付记录（只读）
+##### 10.3 V1.1历史停止点与原始交付记录（只读）
 
 > 本节所述V1.1状态、B4_READY和“下一任务为B4”均为旧设计基线下的历史记录，后续已由V1.2/V1.3及本册V1.4最终复核取代。当前B3为PASS，B4满足准入条件但仍须Owner明确授权；当前状态以§10.9为准，不得按本节历史文字推断已获B4启动授权。
 
@@ -7029,7 +7034,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 
 B3正式准出后，下一任务为B4｜施工顺序、批次与回归依赖整合。B3本身不启动B4，不启动B5或阶段C；B4完成仍不构成阶段C施工授权。
 
-#### 10.4 本轮融合后B3七项标准再验收（历史基线；已由§10.9最终复核取代）
+##### 10.4 本轮融合后B3七项标准再验收（历史基线；已由§10.9最终复核取代）
 
 | 七项准出标准 | 当时结论（历史） | 证据/限制 |
 |---|---|---|
@@ -7058,7 +7063,7 @@ B3正式准出后，下一任务为B4｜施工顺序、批次与回归依赖整�
 **B4准入：** 当前不具备。先在本轮B3范围内关闭H-17/H-18的只读数据/代码/Schema核验和必要专业责任闭合；如需要新Schema、服务、权限或GIS能力，必须按专业合同和独立授权执行。B3七项标准全部PASS或明确NOT_APPLICABLE后，方可重新评估B4。
 
 
-#### 10.5｜H-17/H-18关联Supabase真实Schema只读核验（2026-12-03；历史快照，H-17状态已由H2关闭）
+##### 10.5｜H-17/H-18关联Supabase真实Schema只读核验（2026-12-03；历史快照，H-17状态已由H2关闭）
 
 核验项目：`mohen-cloud` / Supabase ref `fwrhxddcpkibsnmddcfl`，项目状态ACTIVE_HEALTHY，PostgreSQL 17.11。仅执行只读Catalog/Schema查询；未运行应用接口、未执行写入、未修改生产Schema/GRANT/RLS/数据。
 
@@ -7079,31 +7084,31 @@ B3正式准出后，下一任务为B4｜施工顺序、批次与回归依赖整�
 **B3七项标准影响：** “系统支撑明确”仍为PARTIAL（数据库结构/数据/运行身份不足）；“工程任务可执行”仍为PARTIAL（通知连接角色/事件源未闭合，空间对象真实填充与服务责任未闭合）。其他五项状态不变。B3_PARTIAL，B4_HOLD / NOT_STARTED。
 
 
-### 10.6｜H1实际工程实施状态回写（2026-12-03）
+#### 10.6｜H1实际工程实施状态回写（2026-12-03）
 
 本节将H1实施结果回写到B3施工图；它不构成B3重新验收或B3 PASS。
 
-#### H-17｜NotificationCenter
+##### H-17｜NotificationCenter
 
 - H1实现已落库：通知Repository、GET/PATCH API、用户隔离查询、单条/全部已读生命周期及全局导航真实UI。
 - 已有通知事件源：studio.execution_receipts插入触发器；收件人从有效委托请求者解析，事件键唯一；无历史回填。
 - public.notifications RLS已启用并强制，应用角色仅SELECT/UPDATE；匿名、普通认证及service_role直接表访问已撤销。
 - 云端无Token应用角色探针通过；两个有效用户之间的跨用户读取/更新、真实回执事件端到端及线上HTTP测试仍由H2执行。
 
-#### H-18｜EXP历史空间证据
+##### H-18｜EXP历史空间证据
 
 - 服务已实现但真实数据不足：已新增主张—证据关联表及只读EXP服务函数，API通过mohen_app_runtime执行函数读取，不授予底层关联表直接读取权限。
 - 服务区分文字位置、空间关系和几何主张，返回来源URI/原始定位/版本/权利元数据，并明确标记未验证状态、缺失字段及未实现的几何验证/地图投影。
 - 实际数据库：历史空间主张0条、关联0条、空间适用证据0条、PostGIS未安装；因此没有真实证据正向样本，也没有受控写入/采集入口。
 - H2可验证空数据与拒绝伪造表达的负向路径；正向证据关联测试必须等待真实来源、授权和数据责任明确后进行。
 
-#### 阶段判定
+##### 阶段判定
 
 H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专项测试的条件；H-18仅具备服务合同与负向路径测试条件，真实证据正向验收仍受数据缺口阻断。B3继续保持PARTIAL，B4保持HOLD；不启动B5或阶段C。
 
 
 
-### 10.7｜H1测试证据与H2准入（2026-12-03）
+#### 10.7｜H1测试证据与H2准入（2026-12-03）
 
 - 主CI 47080913663：PASS。
 - MAB HTTP隔离测试47080174820：26/26 PASS；H1未认证通知GET/PATCH及EXP空间API拒绝测试通过，H1 Migration Fixture ACL探针通过。
@@ -7113,20 +7118,20 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - H-18：H1服务实现完成，但真实主张/证据/空间适用数据均为空；H2只可先测空数据与拒绝伪造路径，正向测试BLOCKED。
 - 本节不改变B3总体判定：B3仍PARTIAL，B4仍HOLD，B5/阶段C未启动。
 
-### 10.8｜H2 H-17/H-18专项真实测试与闭合验证（2026-12-03；H2时点历史状态，当前B3结论见§10.9）
+#### 10.8｜H2 H-17/H-18专项真实测试与闭合验证（2026-12-03；H2时点历史状态，当前B3结论见§10.9）
 
-#### H-17｜NotificationCenter
+##### H-17｜NotificationCenter
 
 - **结论：PASS / CLOSED。** 两个真实注册应用账户在隔离PG17中分别获得有效Session；真实`studio.execution_receipts`表INSERT触发通知；GET仅返回本人通知；A/B双向跨用户PATCH均404；重复Receipt事件只保留一条通知；单条已读、全部已读、未读数和列表一致；GlobalNav切换A→B→A无顺序切换残留；禁用账户通知API返回401。
 - **证据：** `tests/e2e/h1-notifications-spatial.spec.ts`；MAB HTTP/Chromium运行47089622117；主CI 47089622097；生产数据库运行角色探针见H2报告§3。
 
-#### H-18｜EXP历史空间证据
+##### H-18｜EXP历史空间证据
 
 - **隔离Fixture结论：PASS。** 认证API空数据返回`NO_SPATIAL_CLAIMS`；隔离Fixture覆盖两条主张、三条证据关联及supports/contradicts/contextualizes；缺失版本/空间适用性/来源URI、权利未评估、不确定性、文字位置、几何不可渲染及topic无匹配时覆盖计数归零均通过。
 - **生产数据结论：BLOCKED_REAL_DATA。** 云端主张0、关联0、空间适用证据0、PostGIS未安装。Fixture不是生产历史证据，不得作为真实数据验收。
 - **H2修复：** 原受控函数对空间适用证据数和文字空间实体数使用全库统计，现已由Migration `20261203104507_h2_spatial_evidence_coverage_scope.sql`改为当前filtered_claims关联范围统计；生产Migration Ledger已登记并回读验证。
 
-#### H2与B3判定
+##### H2与B3判定
 
 - H2总体：PARTIAL；H-17 PASS/CLOSED；H-18 PARTIAL/BLOCKED_REAL_DATA。
 - H2执行时点B3仍PARTIAL、尚未进行B3重新验收；该历史状态已由本册§10.9最终复核取代。H-17专项关闭不自动改变B3七项标准。
@@ -7138,7 +7143,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 ### C.3 M5→PDW接续历史审查与STC-06阶段门（继承原§18.3、§18.4、§18.6）
-#### 18.3 2026-12-08历史快照：生产安全与运行阻断（非当前状态权威）
+##### 18.3 2026-12-08历史快照：生产安全与运行阻断（非当前状态权威）
 
 以下五项是2026-12-08初始接续审查形成的历史快照，不得作为2026-12-09之后的当前计数、当前CI结果或生产验收准入结论。当前生产Schema、RLS/GRANT、迁移、CI与隔离证据，以`MAB-STC06-AUDIT-RECTIFY-01`审计报告及其后续复核为准。
 
@@ -7149,7 +7154,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 5. 旧CI run `48059662555`及2026-12-08初始审查CI仅属历史。2026-12-09最新文档提交CI run `48197991716`的Build、Typecheck、Unit、Production Boundary、K3 Traceability、Isolated DB Fixture静态预检通过；Auth Coverage Gate失败，缺10条Personal API Route级鉴权/角色/归属覆盖。
 
 
-#### 18.4 STC-06接续顺序（2026-12-09现行口径，取代旧LIVE_TEST环境前置）
+##### 18.4 STC-06接续顺序（2026-12-09现行口径，取代旧LIVE_TEST环境前置）
 
 本节按Owner裁决`MAB-LIVE-FIRST-PROD-ACCEPT-01`执行。**STC-06是在M5既有生产系统上接续PDW体验与跨工作面真实链路，不是重建M5。**现有生产Supabase＋Vercel部署是Owner真实体验入口；不再新建LIVE_TEST云端环境作为前置。旧版本中要求先创建LIVE_TEST、禁止当前生产库用于Owner体验的内容仅保留历史记录，不再具有当前准入效力。
 
@@ -7164,7 +7169,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 9. **当前准入结论：** STC-06保持`STC06_IMPLEMENTATION_IN_PROGRESS`；因当前备份/还原证据PARTIAL、跨Owner/匿名负向证明NOT_VERIFIED、CI Auth Coverage FAIL及真实跨面回归未完成，`STC06_INTEGRATION_ACCEPTANCE_NOT_READY`。Owner生产真实体验入口授权有效，但不等于上述证据已通过，也不解除任何生产配置/安全/Runtime/部署专业授权门。
 
 本节是对既有M5能力接续的工程化转译，不新建M5同类服务，不创建第二套业务真源，不授权生产Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/Vercel配置变更或部署。详细当前证据见`tasks/results/MAB/STC06_M5_PDW_能力继承与真实接续断点审计报告_20261209_V1.0.md`。
-### 18.6 STC-06最终集成准出与文件交接门（V1.24）
+#### 18.6 STC-06最终集成准出与文件交接门（V1.24）
 
 本节只把现有40项Mapping、R-01—R-13和STC-00—STC-06责任收敛为最终交接条件；不增加任务编号，不把前序批次工作转交STC-06。
 
@@ -7203,7 +7208,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 ### C.4 MAB第五步过程记录（继承原§19.0、§19.3、§19.4；不作为长期设计合同或当前施工状态真源）
 ### C.4.1 MAB第五步历史过程记录（原§19；不作为当前施工计划）
 
-#### 19.0 本轮施工规则与输入冻结
+##### 19.0 本轮施工规则与输入冻结
 
 本章是PLAN V3.20 §18.10.29确定的第五步唯一B3正文补充区。Owner已于2026-12-14在本轮任务中正式授权第五步设计施工。授权仅覆盖设计补充、B3及必要治理记录回写、独立复核和准入清单编制，不覆盖代码、Schema/Migration、RLS/GRANT/函数、Storage、生产数据、Runtime、部署或本地工程施工。
 
@@ -7218,7 +7223,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 ---
 
 
-#### 19.3 本批交付与未决项
+##### 19.3 本批交付与未决项
 
 | KNO | 本批设计成果 | 当前设计状态 | 独立复核 | 生产HOLD |
 |---|---|---|---|---|
@@ -7234,11 +7239,11 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 
-#### 19.4 第一批独立依据复核记录（2026-12-14）
+##### 19.4 第一批独立依据复核记录（2026-12-14）
 
 复核对象：B3 V1.30 §19.1—§19.2；依据重新读取308项矩阵V5.04 §4.1/§4.35/§4.38、第三步台账V0.26 §1/§18/§27—§28、MHKA-03 §2/§3/§9/§11、KALC §16、DATA_CONTRACT、PERSISTENCE_BINDING_CONTRACT、SECURITY_ACCESS_CONTRACT、API_TOOL_CONTRACT、AGENT_CONTRACT、EXPERIENCE_CONTRACT，以及main中相关Migration/Route/Repository。
 
-#### 19.4.1 复核发现及修正
+##### 19.4.1 复核发现及修正
 
 1. KNO-001：确认第二步初轮FE/BE/DATA部分实现、E2E无法验证；矩阵V5.04 §4.1记录独立复核将DATA维度修正为实现异常，非“部分实现”。本节历史结论已据此明确。当前Migration/Repository/Route证据证明已有上传、Owner事务、真实readVerified、Source登记桥接和九动作词典设计，但候选Migration/生产Schema/真实对象字节状态不能混同；本节已改为精确物理映射及HOLD边界。
 2. KNO-001：移除新增OriginalVerificationReceipt表设想，改为复用private-original-storage.readVerified及既有D01 byte_verification_receipt桥接；AcquisitionAttempt改为source.acquisition_attempts的真实need_id+method_key/version字段，不再虚构resource_id；PrivateOriginal改为owner_user_id/Project/AssetRevision物理映射；RightsByAction改为source.sources/source_versions既有字段与九动作词典。
@@ -7248,7 +7253,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 6. KNO-008：不复用control.governance_actions作为Studio Asset审核账，因为其record_governance_action源对象白名单不包含studio.asset_revisions；审核记录应以Reviewer受控创建的新StudioAssetRevision及其validation/actor/revision审计承载，不能伪造source_table。
 7. KNO-008：当前Studio Project/Asset写入按Project Owner RLS；本批不允许跨Owner公共投稿。若将来开放跨Owner Contributor，必须另行补齐Project Membership/Grant与撤回权，不扩大现有权限。
 
-#### 19.4.2 第二轮技术交叉核对结论
+##### 19.4.2 第二轮技术交叉核对结论
 
 | KNO | 架构一致性 | 现有M5继承 | FE/BE/DATA/API闭合 | 身份/权利/状态 | 工程可实施性 | 当前结论 |
 |---|---|---|---|---|---|---|
@@ -7257,7 +7262,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 **独立性说明：** 本轮由当前ChatGPT执行主体在设计提交后重新读取原始矩阵、合同、Migration、Route及Repository进行第二轮证据复核；不是独立外部Reviewer身份，也没有第二名Reviewer签署回执。故该结果只能记为SECOND_PASS_CONTRACT_CROSS_CHECK=PASS_WITH_LIMITATIONS，不能冒充FORMAL_INDEPENDENT_REVIEWER_SIGNOFF。正式独立Reviewer签署仍为PENDING；第五步最终准入不得将本轮技术交叉核对伪装成外部独立签发。
 
-#### 19.4.3 本次未解除的限制
+##### 19.4.3 本次未解除的限制
 
 - KNO-001：83条未匹配原件、字节/SHA、生产Storage/备份恢复、D00—D02真实E2E继续HOLD。
 - KNO-008：当前没有L7完整同意快照/审核Live闭环；Reviewer项目级Grant写入及撤回P08失效传播未实现；Personal迁移/备份恢复和Studio权限生产HOLD继续。
@@ -7314,7 +7319,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 > **权威与授权声明：** 本册是唯一B3附属施工图册，沿用原文档ID和归档路径；不创建平行图册、第二套Mapping或第二施工计划。PLAN仍是唯一施工计划权威；阶段B总报告V1.1（当前内容版本V1.10）仍是唯一阶段级成果总报告。PDW-00—06最终签收成果及R4仅依Owner决策MAB-PDW-RETRANSLATION-01在本专项范围内作为产品体验验收依据，不因此成为全局规范性定义权威；全局产品语义以MHKA-02及其唯一详细体验下位合同为准。V1.6 §11.3.1—§11.3.7补足HOME屏幕级与工程实施合同；本册不授权生产代码、数据库、RLS/GRANT、Storage、Vercel部署、付费模型或STC-02施工。**施工图列入 ≠ 已取得批次施工授权。**
 
 ### D.2 V1.5补充与V1.5—V1.12版本记录
-### V1.5补充｜PDW最终体验基线工程化施工合同
+#### V1.5补充｜PDW最终体验基线工程化施工合同
 
 版本：V1.5
 修订日期：2026-12-05
@@ -7322,7 +7327,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 适用基线：PDW-00—06最终签收成果；PDW-06 R4全平台整合交互原型；MHKA-00—05及现行专业合同。
 本补充与原B3共同构成唯一施工图册。若原V1.4中的“非权威合同”“到门即停”说明与本补充冲突，以本补充对Stage C的明确分层、合同和准入状态为准；既有HOLD不得被本补充自动解除。
 
-### V1.5版本记录
+#### V1.5版本记录
 
 - V1.4：原阶段B施工图；保留历史Mapping和原批次验收记录。
 - V1.5：补充PDW屏幕级施工合同、Demo/Mock/Preview合同、API/Schema/RLS/GRANT/Agent Runtime/跨面技术合同、40项Mapping最终符合性矩阵、技术完整性审查和本地开发平台统一交接书。
@@ -7330,37 +7335,37 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 
-### V1.7版本记录
+#### V1.7版本记录
 
 - V1.6：补全HOME施工依据A—F六项（§11.3.1—§11.3.7）；HOME代码实现和体验验收仍未开始。
 - V1.7：在唯一B3图册原路径定点补全EXP施工图（§11.4.1—§11.4.13）；依据R4、PDW-03、PDW-00和当前main源码，明确EXP体验、组件、对象/事件/状态/API/持久化、MoHen协作、证据边界、交接、差距和验收。未修改生产代码、API、Schema、RLS/GRANT、Agent Runtime、部署或PDW签收成果；不授权STC-02施工。
 
 
 
-### V1.8版本记录
+#### V1.8版本记录
 
 - V1.7：在V1.6 HOME补全基础上新增EXP施工图§11.4.1—§11.4.13；保留为历史版本，相关成果由V1.8完整继承。
 - V1.8：在唯一B3图册原路径新增Studio施工图§11.5.1—§11.5.10及Admin施工图§11.6.1—§11.6.12；以R4 DOM/CSS/脚本、PDW-02/PDW-04最终签收成果、PDW-00全局Host合同、R6/R7历史映射及当前main实际代码为依据，补全屏幕结构、组件、U0—U4、八工作区/四队列/六路径、数据对象/Revision/CAS、MoHen协作、Demo/Live、异常/响应式、工程落点、差距矩阵和验收。纠正当前main已具备八工作区导航、Studio五阶段状态标签等过时工程描述，并明确Demo网络守卫与Live Runtime/H-13/RLS/GRANT HOLD。未修改生产代码、API、Schema、RLS/GRANT、Storage、Agent Runtime、Vercel、部署或PDW签收成果；不改变40项Mapping、STC编号、批次责任、依赖和Owner/专业授权门；本版本只完成施工图文档，不构成STC-03代码施工授权。
 
 
 
-### V1.9版本记录
+#### V1.9版本记录
 
 - V1.9：在唯一B3图册原路径新增STC-04 Personal Space施工合同§11.7.1；覆盖R4五区体验、Personal Demo/Live、个人数据服务和W-05归属、身份/Grant/Schema/RLS专业HOLD、施工顺序与验收；不改变40项Mapping、STC责任和授权门。
 
 
-### V1.10版本记录
+#### V1.10版本记录
 
 - V1.10：在原§11.8/§11.9下新增STC-05 WATCH施工合同§11.8.1—§11.8.8、§11.9.1—§11.9.2；对照R4/PDW-06/PDW-00及当前main源码，补齐WATCH屏幕/交互/状态、对象/发布/进度/媒资契约、Demo/Live隔离、W-01—W-04差距矩阵、C-02—C-05独立连接合同、身份/权限/失败/追踪、施工顺序和测试验收。新增只读核验显示watch_sessions物理结构与API-081不匹配、迁移未应用、RLS无策略且表级GRANT过宽；Supabase Security Advisor当前报告10张业务表RLS关闭，均保持专业HOLD。本版只修订施工图文档，不修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署，不授权STC-05代码施工。
 
 
 
-### V1.11版本记录
+#### V1.11版本记录
 
 - V1.11：在V1.10 STC-05 WATCH施工图基础上补充当前main代码关键实现行号映射（§11.8.1）、Work/WorkRevision/PublishedPointer的Draft/Pending/Published/Withdrawn/Invalid消费边界及修订更新后WatchSession不跨Revision自动迁移的规则（§11.8.4），并在专业HOLD登记中明确Vercel Preview/Production/别名切换责任与解除条件（§11.8.7）。不改变40项Mapping、STC责任、依赖、批次或授权门；不修改生产代码、API、Schema、Migration、RLS、GRANT、Storage、Runtime、G5或部署。
 
 
-### V1.12版本记录
+#### V1.12版本记录
 
 - V1.12（2026-12-06，MAB-STC-01-RECTIFY-01）：承接`MAB-STC-01-DESIGN-AUDIT-01` FAIL结论与Owner裁决`MAB-STC-01-DESIGN-RULING-01`（D-01移动端五项底栏+独立墨痕=六可见入口、D-02 R4 30/28/0紧凑单行信息条为唯一可见Footer且须真实公开链接、D-03桌面Mark右25下42/移动端右14下`calc(80px+safe-area)`、Mark 56×56、面板约410px与70vh、Dock top 56px默认宽400px），在唯一B3图册原路径回填G-01/G-03/G-04/G-06的`当前工程事实`与`当前证据`，并新增§11.2「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数（2026-12-06 回填）」参数表、Token消费映射与证据分层说明。
 - 本版仍然只是施工图文档回填：§9与§3.1中的事实/证据为**代码级**结论，不代表产品体验验收通过；`MAB-STC-02`验收结论不变（FAIL），STC-02复验与STC-03启动仍须Owner单独授权；R-01真实Agent Runtime仍HOLD，Live面板不得显示RUNNING/COMPLETED；H-18仍PARTIAL/BLOCKED_REAL_DATA；Personal Live、WATCH进度Live、C-03/H-13、C-04发布链、C-05/STC-04个人服务与C-06 Runtime的HOLD均未解除。
