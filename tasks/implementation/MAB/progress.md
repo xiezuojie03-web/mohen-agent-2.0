@@ -5911,3 +5911,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `570c7099b93a64ebc9bd0b1b9f4c82e9a6a59113`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证；未解除任何HOLD、NOT_VERIFIED、G-HOLD或专业Gate。
 - **下一动作：** 按策略总表原行序继续第三批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第三批10项
+
+- **起始main HEAD：** `8973942af509e047e3a7e4f75bf7fc7c945b0ef0`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表原行序完成第三批10项。
+- **范围：** EXP-013、WAT-012、WAT-018、WAT-014、PER-004、PER-005、PER-006、PER-009、PER-012、PER-013；累计30/121，剩余91项。
+- **读取来源：** 当前main相关ProductionDiscovery/EXP组件、WatchGallery/Watch入口、Personal Space Live组件、个人对象/标签/收藏API、Explore Session API、Repository及personal_03迁移；精确路径、行段、Blob SHA见第三批报告。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段及来源谱系增加本批报告指针。
+- **关键保留边界：** EXP发现Surface未接入通用Live；Watch→EXP和Watch→Personal Space交接未接入；Watch收藏入口禁用但PersonalSave API存在；personal_03迁移只声明本地隔离环境、生产需专项授权；Live兴趣/候选/Resume/旅程仍HOLD，通用Tag API不能等同兴趣服务，Explore Session按ID读取/返回不能等同Personal Resume服务。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第三批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `ce480b217200e2d8719c8016d4f68d0c46801688`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证；未解除HOLD、DEFER、NOT_VERIFIED或专业Gate。
+- **下一动作：** 按策略总表原行序继续第四批，最多10项；B3 V1.42保持冻结。
