@@ -7269,7 +7269,6 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 ## 附录D｜统一版本记录
-
 ### D.1 文件头历史版本增量记录
 - V1.40增量（PLAN §3.3原B3第四步定点修正）：按第三步V1.10 §B3.11六项权威归属判定，在原有章节位置校准产品语义权威、PDW任务级体验验收例外、ContextEnvelope字段责任、API目标合同与当前Route事实边界、当前入口指针及C-06 Host/Adapter/Runtime证据层级；不重构B3章节、不新增Mapping、不修改MHKA/专业合同/PDW签收成果/代码/数据库/权限/Runtime/部署，不解除任何HOLD/DEFER/NOT_VERIFIED。
 - V1.39增量（生产证据数量复核修正）：依据第三步生产差异定向核查台账及第五步准备审查报告，修正KNO-013为97条world.claim_revisions（均缺epistemic_status，8条asserted_time_json非空），不再误记为0；修正KNO-016为89条relation_claims且time_scope/space_scope为空对象；补充KNO-015生产world.events为0、world.changes为55，KNO-019为14条today_photo且space_scope为空，KNO-018历史空间主张为0、98/106实体仅有textual_position且MaterialEvidence空间适用字段全空。仅校正证据数量/边界，不改变设计结论，不解除HOLD。
@@ -7314,8 +7313,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 > **权威与授权声明：** 本册是唯一B3附属施工图册，沿用原文档ID和归档路径；不创建平行图册、第二套Mapping或第二施工计划。PLAN仍是唯一施工计划权威；阶段B总报告V1.1（当前内容版本V1.10）仍是唯一阶段级成果总报告。PDW-00—06最终签收成果及R4仅依Owner决策MAB-PDW-RETRANSLATION-01在本专项范围内作为产品体验验收依据，不因此成为全局规范性定义权威；全局产品语义以MHKA-02及其唯一详细体验下位合同为准。V1.6 §11.3.1—§11.3.7补足HOME屏幕级与工程实施合同；本册不授权生产代码、数据库、RLS/GRANT、Storage、Vercel部署、付费模型或STC-02施工。**施工图列入 ≠ 已取得批次施工授权。**
 
-
-### D.2 历史版本记录与补充
+### D.2 V1.5补充与V1.5—V1.12版本记录
 ### V1.5补充｜PDW最终体验基线工程化施工合同
 
 版本：V1.5
@@ -7323,6 +7321,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 修订性质：定点补全，不推倒V1.4，不改变PDW已签收设计，不修改MHKA架构，不修改生产代码和数据库。
 适用基线：PDW-00—06最终签收成果；PDW-06 R4全平台整合交互原型；MHKA-00—05及现行专业合同。
 本补充与原B3共同构成唯一施工图册。若原V1.4中的“非权威合同”“到门即停”说明与本补充冲突，以本补充对Stage C的明确分层、合同和准入状态为准；既有HOLD不得被本补充自动解除。
+
 ### V1.5版本记录
 
 - V1.4：原阶段B施工图；保留历史Mapping和原批次验收记录。
@@ -7368,202 +7367,10 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - 不改变40项Mapping、STC责任、依赖、批次顺序或授权门；不修改生产代码、API、Schema、Migration、RLS、GRANT、Storage、Runtime、G5、Vercel配置或部署。
 
 
-### 17. Owner正式裁决｜Live-first与M5生产能力接续（MAB-LIVE-FIRST-01，2026-12-08）
-
-#### 17.1 唯一产品建设目标
-
-本册全部工作面、全局MoHen、跨工作面连接和验收均以**真实系统能力**为建设目标。PDW-00—06及R4定义产品体验；不得将Demo、模拟业务闭环、DemoSession或Fixture产品化为独立交付阶段。历史章节中出现的“Demo UI/完整Demo/DEMO_PASS”等表述，均按本节和§12重新解释：仅可指工程测试夹具或历史证据，不再构成当前产品施工范围、批次准出条件或Owner验收前置。
-
-#### 17.2 真实测试账户与测试数据
-
-允许使用专用测试账户、少量预置测试资料/作品和隔离测试环境让Owner真实体验。测试账户必须通过真实认证，使用真实服务/API、数据库持久化、权限校验、业务状态机、任务执行及作品版本链；预置数据必须真实写入并可审计。测试账户不是DemoActor，测试作品不是静态Fixture。测试环境可非生产，但业务行为必须真实。
-
-#### 17.3 M5→PDW生产能力接续原则
-
-M5既有研究、创作、任务执行、资产、版本、发布和治理能力不得因PDW界面更新而默认废弃或重建。先对照M5现有代码/API/数据库对象/运行条件，逐项分类：
-- INHERIT_AS_IS：现有能力符合现行专业合同，可直接接入PDW；
-- ADAPT_TO_PDW：能力真实存在，只需适配新界面、上下文、对象/Revision或工作流；
-- BLOCKED_BY_AUTHORITY_OR_ENVIRONMENT：能力存在但被明确的生产授权、权限、数据或环境门阻断；
-- GENUINELY_MISSING：经代码、接口、数据和运行证据确认确实缺失，才允许列为新增工程；
-- RETIRED_OR_DUPLICATE：有明确证据证明已废弃或重复，方可提出替换/退役。
-不得仅因新UI暂未调用、某条Live链路HOLD或测试数据不足，就认定M5能力不存在。
-
-#### 17.4 STC-06启动前置审查
-
-M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`tasks/results/MAB/STC06_M5_PDW_能力继承与真实接续断点审计报告_20261209_V1.0.md`更新。Owner已授权以现有Supabase生产库＋Vercel部署作为真实Owner体验入口（`MAB-LIVE-FIRST-PROD-ACCEPT-01`），不再要求新建LIVE_TEST云端环境；不得再引用旧LIVE_TEST环境前置或“当前生产库不得用于Owner真实体验”的历史口径。该授权只允许在既定操作约束内开展Owner真实体验，不等于授权修改生产Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/Vercel配置或部署。M5既有能力必须优先KEEP/ADAPT；不得因PDW界面未接入推定能力不存在。当前STC-06处于实施中，集成验收未就绪；当前备份/还原证据仍为PARTIAL，跨Owner/匿名负向证明未验证，CI Auth Coverage失败，均须按PLAN V1.76 §7.2关闭或保留明确HOLD。
-
-#### 17.5 禁止事项与授权边界
-
-禁止以Demo完成、Demo E2E通过、Fixture齐备或模拟跨面流程通过作为产品准出或STC-06启动条件；禁止为了Live-first而绕过生产迁移、RLS/GRANT、Storage、Agent Runtime、费用、数据权利和部署授权。未获生产授权的能力可先在真实隔离测试环境实现和验证；生产激活仍按对应专业门单独审批。
-
-#### 17.6 本节优先级
-
-本节为Owner于2026-12-08作出的任务级正式裁决，优先于本册此前任何与Demo产品阶段、Demo产品准出、Live后续再接入相冲突的旧文字；旧章节只保留历史设计/工程记录身份。不得据此改写PDW已签收设计内容或MHKA-00—05架构权威。
-
-
-
-###### 18.5.1 2026-12-11后续文档/CI/部署核验（仅更新代码提交与CI，不刷新生产数据库）
-
-- 当前main HEAD：`e3e9b319739ef81297320bd95cbbe8fe5ad63292`；唯一PLAN V1.82（Blob `abf98fe6661530353109325de06871845be4a8bb`）；唯一B3 V1.24（Blob `88e90ef9dc3cd0f165863ac026f9defc84f5bf97`）。本轮仅变更PLAN/B3文档，没有应用代码、Migration、数据库、RLS/GRANT、Storage、Runtime或生产配置变更。
-- CI run `48805888659`（run 3006）在提交`36b99866f8f213b69c52be46267146693fc08bde`执行并结论SUCCESS：Typecheck、Unit、Production Boundary、K3 Traceability、Isolated DB Fixture Preflight、Build及Auth Coverage Gate均成功。Auth Coverage结果为148条Route（23 public/125 protected），`missing_route_auth=0`、`auth_only_no_owner=0`。该CI提交早于后续两次纯文档提交`2defef081273a41812cc2c7ab9e336845b96e40d`与`e3e9b319739ef81297320bd95cbbe8fe5ad63292`；不得声称这些最后文档字节本身由该run重新测试。
-- 同一run的**Informational** `audit-mab-handoff-targets.mjs`结果为`INVALID_BASELINE`：74项语义均为`DESIGN_TARGET_SEMANTICS_NOT_VERIFIED`，缺失目标文件0；报错`HANDOFF_HP_TRACE_INCOMPLETE`、`HANDOFF_A01_A20_TRACE_INCOMPLETE`、`HANDOFF_DECLARED_SHA256_MISMATCH`。该审计步骤虽不改变CI总体SUCCESS结论，但其目标交接基线不得标PASS；它是独立的广域交接证据缺口，不阻断§11.7.11定义的P-03本地隔离施工，不得被本次P-03文档准出抵销。
-- 对提交`e3e9b319739ef81297320bd95cbbe8fe5ad63292`未发现Vercel deployment；最新Production仍为`dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM`，状态READY，代码commit `7c301d1496083bfec0f6b0be48b0950047ce1bb1`。本轮没有部署，READY不代表本轮文档已进入生产部署或Owner体验通过。
-- 本小节只记录GitHub/CI/Vercel后续证据，不刷新生产Schema/行数/RLS/GRANT/Storage，也不解除MAB M1独立HTTP验收、备份还原、全平台真实浏览器及Owner签收等既有HOLD/NOT_VERIFIED。
-
-### 18.6 STC-06最终集成准出与文件交接门（V1.24）
-
-本节只把现有40项Mapping、R-01—R-13和STC-00—STC-06责任收敛为最终交接条件；不增加任务编号，不把前序批次工作转交STC-06。
-
-**STC-06自身必须完成：**
-
-1. 唯一Host真实接入M5现有ResearchTask/事件/Checkpoint/Delegation/ExecutionReceipt/Runner/Registry/Gate链；按§13.6.1验收，不新建M5替代服务。
-2. 完成STC-02—05各自已交付能力的跨面连接回归；源端或目标端缺失的Mapping继续由原批次负责，STC-06只记录依赖，不补造业务能力。
-3. 同一真实测试Project/WorkRevision完成PLAN §7.2规定的跨面旅程；每一步核对精确对象、Revision、来源/证据、权限重验、真实事件/Receipt和ReturnAnchor。
-4. 完成R-01—R-13中归STC-06的跨面回归；真实浏览器/响应式/辅助技术结果必须有URL、部署ID、账户角色、视口和实际交互证据。
-5. 对所有HOLD、PARTIAL、FAIL、NOT_VERIFIED逐项确认责任人/原STC/关闭证据/是否阻断最终签收；不以局部PASS抵销其他Mapping。
-
-**前序责任必须保持：**
-
-| 未关闭能力 | 原责任 | STC-06允许动作 |
-|---|---|---|
-| HOME Live TypedRef/Feed、EXP Trail/Branch持久化 | STC-02 | 仅在两端完成后做跨面回归 |
-| Studio WorkRevision历史/恢复、Admin四队列/ImpactAssessment | STC-03 | 验证Studio→Admin→WATCH同一Revision |
-| Personal兴趣/Resume/Journey/Grant生命周期 | STC-04 | P-03本地施工合同见§11.7.11；由STC-04实现。STC-06仅验证已交付Personal API与WATCH调用，不得接管开发或另建模型 |
-| WATCH进度Schema/API、历史行隔离、C-05行为 | STC-05（安全专业授权归STC-00） | 验证精确Revision/Owner/Grant/撤权和个人行为链 |
-| RLS/Policy/GRANT/Schema USAGE及函数EXECUTE生产整改 | STC-00安全专业责任/独立Owner授权 | 仅读取证据并保留HOLD；本任务不执行SQL |
-| 唯一Host通用底座 | STC-01 | 仅接入和最终回归；不重做Host底座 |
-
-**生产与运行准出独立于文档准出：**
-
-- 完整备份—还原—哈希比对证据未完成时，不得进行会写入生产数据的Owner体验。
-- 真实测试账户必须是认证账户，体验数据仅新建测试Project/作品，不触碰既有真实业务数据。
-- 生产RLS/GRANT安全整改虽不阻断Owner体验路线启动，但未获专业授权不得修改；安全问题必须如实披露，不能用“没有anon/auth直接GRANT”抵销Advisor Critical。
-- MAB M1 isolated authenticated HTTP acceptance失败Run 48680146077仍是独立未关闭CI证据；必须取得针对当前相关代码/测试的后续成功证据，或形成明确的逐项HOLD及Owner接受记录。常规CI通过不能替代。
-- 全平台真实浏览器跨面验收和Owner最终签收仍为NOT_VERIFIED/NOT_RUN；生产部署READY不等于体验通过。
-- Migration ledger缺失的五份历史已应用迁移须先对账，不得盲目重放或伪造登记；此事项未关闭前，不得执行涉及这些对象的生产迁移/回滚。
-
-**当前结论：** B3 V1.23的文档合同完成了本轮可由现有证据支持的定点补充，但STC-06全面施工交接仍为NOT_READY。阻断原因包括：STC-02—05原责任缺口未全部关闭；Personal P-03物理Schema/API已在§11.7.11冻结为本地施工合同，但尚未由STC-04完成代码/隔离PG实现，仍是前序实现依赖，不再是施工图缺口；Host Live接线未实施；11张RLS关闭表虽已形成逐表目标合同但尚未授权应用；备份还原、MAB M1独立CI和全平台浏览器验收未通过/未验证。不得把本节文档写入视为任何工程能力已完成。
-
-
+### D.3 后续版本记录补充
 ### 版本记录补充
 ### 版本记录补充
 
 - **V1.16（2026-12-08，MAB-LIVE-FIRST-01）：** 重写§12为真实测试环境/测试账户/测试夹具合同；新增§17 Live-first与M5生产能力接续裁决；更新§15.2准入判断。保留PDW签收原型和原Mapping，不修改生产代码、数据库、权限、Storage、Runtime或部署。
 
 
-### 18. M5→PDW生产能力接续审查结果（MAB-M5-PDW-LIVE-CONTINUITY-01）
-
-#### 18.1 已证实的M5既有能力
-
-2026-12-08对main代码与当前Supabase云端数据库只读核验，确认M5既有真实业务资产包括：17个Studio项目、44个研究任务、331个研究事件、112个资产主记录、113个资产修订、21个public导演方案、3个Studio导演方案封套、16个作品、24个作品修订、6个PublishedPointer及146条D00—D05生产运行记录。相关记录集中在2026-10-17至2026-11-22；当前不能据此推定生产链仍在持续运行。
-
-M5生产代码仍包括：
-- 项目/研究：studio.projects、public.research_tasks、public.research_events、/api/studio/projects、/api/studio/research-tasks；
-- 真实研究与检索：lib/mohen-agent/research.ts、/api/mohen/ask、/api/explore/search；
-- D00—D05：pipelines/data-production/run.mjs、Registry、Runner、apps/web/lib/studio-production.ts；
-- 导演方案：/api/studio/director-plans、apps/web/lib/studio-director.ts；
-- 作品与修订：createWorkDraft、commitWorkRevision、publication.works、publication.work_revisions；
-- 投稿/审核/发布：ensureStudioWorkQualification、formalSubmit、formalDecide、formalPublish及PublishedPointer。
-
-#### 18.2 PDW工作面接续分类（2026-12-11当前状态；旧2026-12-08分类已更新）
-
-| 工作面/能力 | 当前真实接续 | 本册施工要求 |
-|---|---|---|
-| HOME | G5读模型action存在；Live逐卡TypedRef缺失，Live卡片被明确置空；R4漫游舞台与六视角交互已实现 | 复用G5真源，补逐卡TypedRef/Revision/资格和返回锚点；责任STC-02，不另建内容源 |
-| EXP | Live已调用/api/explore/search与/api/explore/spatial；会话创建/读取/标题归档API存在，但事件追加、Trail/Branch持久化缺失 | 保留现有Session与检索服务；补事件持久化与刷新恢复；责任STC-02 |
-| Studio | Project/ResearchTask/来源获取/Production/DirectorPlan/Work等真实API及生产数据存在；Live修订历史/编辑/恢复仍受H-08限制 | KEEP/ADAPT M5服务与对象；补接既有能力，不重建创作引擎；责任STC-03 |
-| Admin | 真实访问治理、质控规则、治理动作账本、治理记录索引API和数据表存在；Owner/Agent/Risk队列、ImpactAssessment等仍有NOT_CONNECTED/HOLD | 保留真实治理服务；只补未接通投影/业务路由，不创建第二治理真源；责任STC-03 |
-| WATCH | /api/works/published及媒资权利代理真实存在；/api/watch/sessions与生产Schema字段不匹配；收藏/札记/继续体验按钮disabled | 保留发布目录/PublishedPointer/WorkRevision；修复API-081既有目标模型与权限，接通Personal API；责任STC-05 |
-| Personal Space | G1/G2/G3生产Schema和API真实存在；Live已读取Principal、Save、Collection、ActionNote、Tag、Grant；兴趣/继续/旅程/候选仍HOLD | 复用当前G1—G3，不重建；仅对缺失的兴趣/Resume/Journey服务按原STC-04范围施工 |
-| 全局MoHen | 唯一Host和六个工作面Adapter注册均存在；Host Live不请求/api/mohen/*；/api/mohen/ask为独立同步研究问答，不是任务Runtime | 复用M5 AgentRuntime/ExperienceEngine/ResearchTask/Receipt，完成Host接线；不重建M5 |
-
-#### 18.3 2026-12-08历史快照：生产安全与运行阻断（非当前状态权威）
-
-以下五项是2026-12-08初始接续审查形成的历史快照，不得作为2026-12-09之后的当前计数、当前CI结果或生产验收准入结论。当前生产Schema、RLS/GRANT、迁移、CI与隔离证据，以`MAB-STC06-AUDIT-RECTIFY-01`审计报告及其后续复核为准。
-
-1. 2026-12-08安全检查曾记录10张业务表未启用RLS；2026-12-09复核更新为11张业务表，新增`control.consumption_blocks`。只读权限核验未发现这些非public Schema对anon/authenticated开放USAGE或直接SELECT/INSERT，但RLS缺失仍是纵深防御缺口；不得据此推断已发生公开泄露，也不得未经单独授权批量启用RLS。
-2. 仓库迁移账本与生产实际迁移历史存在差异；Personal/KAD1/A3迁移曾获授权落生产但未补登记，需受控对账，不得伪造迁移历史或盲目重放。
-3. 2026-12-09复核的生产D00—D05运行记录为146条：13 PASS、49 HOLD、16 FAILED、68条历史RUNNING；68条RUNNING为11月历史遗留，不能视为当前正常运行，也不得批量改写。
-4. Gate审计811条中711条为legacy_untrusted，不得作为当前有效G4/G5资格证据。
-5. 旧CI run `48059662555`及2026-12-08初始审查CI仅属历史。2026-12-09最新文档提交CI run `48197991716`的Build、Typecheck、Unit、Production Boundary、K3 Traceability、Isolated DB Fixture静态预检通过；Auth Coverage Gate失败，缺10条Personal API Route级鉴权/角色/归属覆盖。
-
-#### 18.4 STC-06接续顺序（2026-12-09现行口径，取代旧LIVE_TEST环境前置）
-
-本节按Owner裁决`MAB-LIVE-FIRST-PROD-ACCEPT-01`执行。**STC-06是在M5既有生产系统上接续PDW体验与跨工作面真实链路，不是重建M5。**现有生产Supabase＋Vercel部署是Owner真实体验入口；不再新建LIVE_TEST云端环境作为前置。旧版本中要求先创建LIVE_TEST、禁止当前生产库用于Owner体验的内容仅保留历史记录，不再具有当前准入效力。
-
-1. **先保全当前生产系统：** 必须取得覆盖当前自管业务Schema/表、已授权落地的Personal/KAD1/A3数据结构与数据，以及Storage对象字节的适用备份/恢复证据；按Supabase托管服务支持的备份/PITR机制覆盖托管服务部分。必须有导出/快照范围、时间点、还原目标、实际恢复结果及逐表/对象哈希或等效校验记录。2026-12-09审计确认旧备份仅覆盖当时10个自管Schema/110张表，早于Personal/KAD1/A3迁移，且不含Storage对象字节；当前状态为`BACKUP_RESTORE_EVIDENCE_PARTIAL / NEED_REFRESH`，本项尚未满足。不得把“曾经备份”或仅有SQL导出写成完整可恢复证明。
-2. **真实Owner体验身份：** 使用已核验存在的专用真实测试账户，通过真实认证，不使用DemoActor/DemoSession；凭据不得写入仓库、报告、日志或提交。
-3. **生产体验操作约束：** 体验期只新建专用测试Project/作品及其从属记录；不修改、覆盖、删除或污染既有真实业务记录。每次写操作必须经当前真实身份、对象归属、权限、资格、来源权利及幂等/版本条件校验；遇到授权或安全HOLD立即停止该动作并保留真实HOLD，不得绕过。
-4. **跨Owner/匿名隔离：** 负向证明必须来自既有本地隔离链`scripts/test-k3-db.mjs`、`scripts/test-mab-http.mjs`及CI；必须提供匿名访问拒绝、Owner A不能读取/修改Owner B对象、无权角色不能执行受限动作的原始结果。2026-12-09审计中此项为`NOT_VERIFIED`，不得以生产造数或UI隐藏代替。
-5. **CI与鉴权门：** CI必须以当前提交运行；Auth Coverage Gate失败时不得标记CI_PASS。2026-12-09 run `48197991716`失败于10条Personal API缺少Route级鉴权/角色/归属覆盖；不得放宽门槛，须在获准的工程整改中补足显式Principal/Owner/对象归属校验与负向测试。
-6. **按M5既有能力逐段接续：** 保留既有Project、ResearchTask/Event、Asset/Revision、D00—D05 Runner/Registry、DirectorPlan、Work/Revision、Qualification、Submit/Review/Publish、PublishedPointer及WATCH读取真源；优先KEEP/ADAPT。先用现有适配器支持的合规载体跑通一条真实Studio来源获取→D00—D05→导演方案→WorkRevision→资格→投稿/审核/发布链。当前21条来源线索因12条Commons PDF与9条上海图书馆资源页不符合既有适配器/载体白名单而受阻；不得把入口缺口误判为能力不存在，也不得用Demo补链。
-7. **逐工作面接线与回归：** 依据现有能力矩阵，逐项接续HOME、EXP、Studio、Admin、WATCH、Personal和唯一MoHen Host；已有服务/Repository/API必须先复用，确实缺失的能力才进入新增工程裁决。完成同一真实测试Project/作品在跨工作面间的对象身份、Revision、来源证据、资格、权限、持久化和返回锚点验证。
-8. **部署与最终验收：** 生产部署、别名切换、Storage撤权、生产RLS/GRANT修复、Runtime/Provider激活仍按各自专业授权执行；部署READY不等于业务PASS。最终按PLAN执行R-01—R-13，分开记录CI_PASS、LIVE_PRODUCTION_ACCEPTED、INTEGRATION_ACCEPTED与OWNER_ACCEPTED。
-9. **当前准入结论：** STC-06保持`STC06_IMPLEMENTATION_IN_PROGRESS`；因当前备份/还原证据PARTIAL、跨Owner/匿名负向证明NOT_VERIFIED、CI Auth Coverage FAIL及真实跨面回归未完成，`STC06_INTEGRATION_ACCEPTANCE_NOT_READY`。Owner生产真实体验入口授权有效，但不等于上述证据已通过，也不解除任何生产配置/安全/Runtime/部署专业授权门。
-
-本节是对既有M5能力接续的工程化转译，不新建M5同类服务，不创建第二套业务真源，不授权生产Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/Vercel配置变更或部署。详细当前证据见`tasks/results/MAB/STC06_M5_PDW_能力继承与真实接续断点审计报告_20261209_V1.0.md`。
-#### 18.5 2026-12-11当前main/生产/CI/部署证据快照
-
-**权威版本与部署**
-
-- 本次核查前的权威输入基线：main HEAD 4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561、PLAN V1.79（Blob 633893813213a1cbe3eb5312ecebc79d926c62e5）、B3 V1.21（Blob cd95ae0ef8b3515e6267007c167eb8719e54bc8a）。本次文档交付后唯一PLAN为V1.80、B3为V1.22；R4唯一原型路径仍为tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html，Blob 0102249b419409ee6696347db81ce9527b0e9435。
-- 最近一次已完成的GitHub ci工作流run 48791779921在最终证据修订commit 5277993c90e110480bc8311bee157e63101d3164上结论success；此前文档交付commit 4943716bcfaa15a1f277bae57cf668069900c603的run 48788536443亦success。这只证明ci工作流通过，不替代独立的MAB M1 isolated authenticated HTTP acceptance工作流。
-- MAB M1 isolated authenticated HTTP acceptance最近一次run 48680146077在commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1结论failure；当前HEAD尚无该独立工作流的新运行记录，必须保留为独立未关闭CI证据。
-- 当前生产Vercel部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM状态READY，部署代码commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；main HEAD后续提交包含文档/证据更新，不能声称该部署已经包含4d1907e3后的文档内容。READY不代表业务链/Owner验收通过。
-- 全平台真实浏览器跨面交互验收本轮未执行，状态NOT_VERIFIED；Owner最终签收NOT_RUN。此前Personal/Admin局部线上无头浏览器报告仅证明其专项范围，不能替代STC-06同一真实对象的完整跨面旅程。
-
-**生产数据当前值（2026-12-11只读查询）**
-
-| 对象 | 当前行数 |
-|---|---:|
-| studio.projects | 35 |
-| public.research_tasks | 63 |
-| public.research_events | 465 |
-| studio.asset_heads / studio.asset_revisions | 137 / 138 |
-| public.director_plans / studio.director_plans | 21 / 3 |
-| studio.delegations / studio.execution_receipts | 27 / 28 |
-| public.study_asset_receipts | 535 |
-| publication.works / publication.work_revisions / publication.published_pointers | 18 / 26 / 6 |
-| control.production_runs / control.gate_audits | 152 / 820 |
-| identity表 / personal表 | 7 / 12 |
-| identity.principals / identity.principal_accounts | 3 / 3 |
-| identity.access_requests / governance_grants / invites / access_events / project_memberships | 0 / 0 / 0 / 0 / 0 |
-| personal.personal_saves / personal.personal_collections / personal.personal_collection_items | 3 / 8 / 1 |
-| personal.personal_action_notes / personal.personal_tags / personal.personal_tag_assignments | 7 / 8 / 1 |
-| personal.personal_data_grants / personal.personal_data_grant_events | 0 / 0 |
-| personal.grant_grantee_registry / grant_purpose_registry / typed_ref_registry / write_receipts | 0 / 0 / 1 / 12 |
-| public.explore_sessions / public.watch_sessions | 1 / 2 |
-
-ProductionRun状态为14 PASS、54 HOLD、16 FAILED、68 RUNNING；GateAudit中109条independent_gate、711条legacy_untrusted。历史RUNNING不得直接当作活跃执行；legacy_untrusted不得当作有效资格证据。
-
-**迁移账本差异**
-
-当前生产迁移账本50条，最新登记版本20261209140000。G1—G3 Personal三份迁移和Admin访问治理/质控治理两份迁移已按历史Owner授权手工应用并在生产Schema中核实存在，但未补登记migration ledger。该事实必须在施工/回滚时单独处理：不得伪造登记、不得盲目重放、不得仅凭main存在迁移文件推断生产已应用。其他未登记迁移文件逐项按物理Schema核对，不得扩大推断。
-
-**安全与权限事实**
-
-- 11张非public业务表RLS关闭，9张有Policy定义但未启用，2张无Policy；对anon/authenticated均无对应Schema USAGE及直接表级CRUD权限。
-- public.explore_sessions与public.watch_sessions RLS开启但0 Policy，同时anon/authenticated具有表级CRUD GRANT；无Policy时普通角色行访问默认拒绝，但这不是完成安全验收。
-- mohen_app_runtime、mohen_execution_authority、mohen_gate_authority、mohen_gate_signer均NOLOGIN且NOBYPASSRLS；service_role、postgres具BYPASSRLS。
-- Advisor Critical告警保持；不得把“没有直接GRANT”写成安全已解决，也不得把RLS关闭直接写成匿名已成功读取。
-
-**当前STC-06判定**
-
-STC-06继续为STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY；本轮V1.23补齐的目标合同见§11.6.14、§11.7.10、§13.5.1、§13.6.1和§18.6，不代表对应工程能力已实现。M5真实能力仍存在，PDW接续以KEEP/ADAPT为主；当前明确缺口包括HOME Live逐卡TypedRef、EXP会话事件持久化、Studio Live修订历史/恢复、Admin部分队列/ImpactAssessment、Personal兴趣/继续/旅程服务、WATCH进度Schema/API不匹配与C-05禁用、全局MoHen Host Live Runtime未接线。前序STC责任保持原归属；生产备份/可验证还原、RLS/GRANT/Storage/Runtime专业HOLD、独立CI工作流及全平台浏览器验收不得被本次文档修订伪装成PASS。
-
-### 版本记录补充
-
-- **V1.17（2026-12-08，MAB-M5-PDW-LIVE-CONTINUITY-01）：** 完成M5→PDW代码、API、数据模型和云端数据只读接续审查；新增§18能力接续矩阵、真实数据库/安全阻断和STC-06施工顺序；§17.4更新为Owner已授权STC-06 Live-first实施准备。保留全部PDW签收设计；未修改生产代码、数据库、权限、Storage、Runtime或部署。
-
-- **V1.25（2026-12-13，PLAN权威指针同步）：** 仅将本册文件头唯一施工计划版本从PLAN V1.82校准为main最新PLAN V2.70；正文施工条款、能力映射、技术设计、历史审计事实及授权边界均未修改。B3反向审查仍按PLAN V2.70 §18.10执行，V1.25不代表B3反向审查或设计补充已完成。
-
-- **V1.26（2026-12-13，PLAN V2.71指针同步）：** 仅更新本册文件头唯一施工计划指针至PLAN V2.71，并同步当前版本状态标签；不修改任何设计条款、工程映射或生产事实。B3反向审查与必要设计补充尚未开始，仍按PLAN §18.10执行。
-
-- **V1.27（2026-12-13，PLAN V2.72指针同步）：** 仅更新文件头唯一施工计划指针至PLAN V2.72，并同步版本状态标签；B3设计条款尚未按本轮首批反向审查结果修订。KNO-011/KNO-021设计缺项、KNO-025有效期语义冲突均保留在308项矩阵V4.56 §4.11，后续定点补图按PLAN §18.10执行。
-
-- **V1.28（2026-12-13，PLAN V2.73指针同步）：** 仅更新本册文件头唯一施工计划指针至PLAN V2.73并同步版本状态标签；不修改B3设计条款。KNO领域26/26已完成独立复核；B3反向审查首批3项结果保存在矩阵V4.57 §4.11，KNO其余能力反向审查与必要补图尚待执行。
-
-- **V1.29（2026-12-13，PLAN V2.74指针同步）：** 仅更新文件头唯一施工计划指针至PLAN V2.74并同步版本状态标签；不修改B3设计条款。KNO-010—KNO-026共17项B3反向审查结果见矩阵V4.58 §4.11—§4.13，后续按PLAN第五步定点补图。
-
-
----
