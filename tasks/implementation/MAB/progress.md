@@ -6028,3 +6028,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `610bd7ce13dec6fc8c8473fd305adc29409e9828`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行资产创建、媒体选择、作品发布或参与反馈写入。
 - **下一动作：** 按策略总表待定位记录原行序继续第十二批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第十二批10项
+
+- **起始main HEAD：** `0f6f373ed00b4224d7afd9326dab403864b734bc`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表待定位记录原行序完成第十二批10项。
+- **范围：** XWK-001、XWK-002、XWK-006、XWK-012、XWK-015、XWK-018、XWK-019、XWK-020、XWK-008、XWK-009；累计120/121，剩余1项XWK-011。
+- **读取来源：** HOME/EXP/Studio/Watch/Personal/Admin跨面入口、Watch session API与迁移、Host/Adapter/Context、Personal typed refs与错误映射、WorkRevision G5 reader、依赖失效计算与Admin知识资产工作面。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段及来源谱系增加本报告指针。
+- **关键保留边界：** HOME→EXP仍传DEMO对象；HOME→WATCH仅Demo subject映射；Studio→Watch仅通用目录入口；WATCH→EXP/Personal Live入口disabled；Host跨面task订阅未接；watch_sessions迁移与API字段不一致；Personal/World真源隔离但跨面恢复缺统一账本；精确修订/G5与依赖失效计算分域存在，无统一跨面依赖索引。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第十二批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `3513112b6ee360d1d2ed37186f11034e579b7691`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能测试或生产验证。
+- **下一动作：** 单独定位并存档最后一项XWK-011，完成后对121项状态与证据指针进行一次全量只读核对；B3 V1.42保持冻结。
