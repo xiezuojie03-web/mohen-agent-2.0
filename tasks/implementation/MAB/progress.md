@@ -6622,18 +6622,3 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 本批未运行测试/E2E、未访问生产数据库/Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer、Owner或STC-05签收。
 - 本批结束：步骤1.4累计34/308。策略总表HOM-016已在第二十六批完成，按原始行序跳过；下一项第一个未完成能力为EXP-001｜多入口自主探索。
 
-
-
-## 2026-12-17｜MAB第五步第一阶段步骤1.4第三十九批EXP-017
-
-- **能力项：** EXP-017｜双组件独立布局。
-- **执行基线：** PLAN V4.01 §4.2第一阶段步骤1.4；main核验基线HEAD `004401a914f7ae23f924a45b3e3c6ce6de2ba63b`。
-- **准入结论：** `PARTIAL_ADMIT_B_FE_EXISTING_DOCKED_OVERLAY_LAYOUT_VALIDATION_ONLY; HOLD_UI_PREFERENCE_PERSISTENCE_AND_RESTORE`。当前RootLayout唯一MohenHost已实现EXP/Studio/WATCH桌面并列/浮动、320—520px宽度调节、窄屏降级及舞台让位；仅准入现有FE布局定向验证/局部缺陷修正，不重复建设。
-- **主要限制：** ExperienceState uiPreferences（dock mode/visibility/size/position）尚未持久化；host-context使用React本地状态；跨刷新/跨设备偏好恢复继续HOLD；不新增API/Schema/Migration/RLS/GRANT/Storage。
-- **B3定位纠正：** 策略总表EXP-017当前B3稳定条款ID定点纠正为`B3-CL-HOST-001`，位置更新为§1.1/§2.2/§3.7/§6.1，并保留EXP §3.2 X-02与附录C.1；不修改B3正文或历史审计矩阵。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十九批1项施工准入核验报告_20261217_V0.1.md`。
-- **策略总表：** 更新EXP-017四个步骤1.4登记字段及当前B3稳定定位，已回读。
-- **状态同步：** PLAN V4.02、CURRENT及AUTHORITY_INDEX均已更新；步骤1.4累计41/308，下一项按策略总表原始行序为EXP-018｜视觉舞台优先。
-- **main写入提交：** `457296d9f1f93636e47559ccd392ff2a10224abd`（报告、策略总表、PLAN、CURRENT、AUTHORITY_INDEX）。
-- **回读：** 报告、策略表B3定位与四字段、PLAN当前状态/下一项、CURRENT版本指针及AUTHORITY_INDEX下一批指针均已回读；本记录随后追加。
-- **验证边界：** 本批未运行浏览器E2E，未访问生产PG/Runtime，未修改应用代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/部署。
