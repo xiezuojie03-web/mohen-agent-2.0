@@ -4,7 +4,7 @@
 执行依据：唯一施工计划 `tasks/implementation/MAB/PLAN.md` V3.68 §4.2第一阶段步骤1.4
 仓库：`xiezuojie03-web/mohen-agent-2.0`｜分支：`main`
 本批范围：严格按唯一施工策略总表原始行序，仅核验GL-017｜统一消息与操作反馈（1/308）。
-核验基线HEAD：`<MAIN_HEAD_BEFORE_THIS_BATCH>`
+核验基线HEAD：`4a725fae83e03abb7421c1cbadfb16fcc08abdd6`
 
 ## 1. 核验目标与边界
 
@@ -26,12 +26,12 @@
 
 - **B3-CL-UX-001（第2.2节）：** 全局视觉参数、导航/Footer/移动底栏共享参数，为全局反馈呈现提供共享UI基础。
 - **B3-CL-RUNTIME-001（第2.2、3.7、5.2、6.1节及附录A）：** Host UI、Adapter、类型、Live Runtime、Task/Event/Receipt的证据层级。
-- **B3 §5.2 G-05：** 目标为统一跨工作面最小上下文、任务事件、不可变Receipt和恢复Checkpoint，服务端维护任务真源；复用M5 Root/Task/Receipt/Checkpoint，不建第二任务库或第二Receipt系统。数据流为源面Envelope→服务端验证→目标面重新鉴权→Runtime按Root/Task处理→Receipt记录结果→Checkpoint恢复。malformed/stale reference、unauthenticated、forbidden、revoked、conflict、runtime unavailable、partial result均不得静默成功。
+- **B3 G-05 Mapping与§13.6.1唯一MoHen Host接线合同：** 目标为统一跨工作面最小上下文、任务事件、不可变Receipt和恢复Checkpoint，服务端维护任务真源；复用M5 Root/Task/Receipt/Checkpoint，不建第二任务库或第二Receipt系统。数据流为源面Envelope→服务端验证→目标面重新鉴权→Runtime按Root/Task处理→Receipt记录结果→Checkpoint恢复。malformed/stale reference、unauthenticated、forbidden、revoked、conflict、runtime unavailable、partial result均不得静默成功。
 - **G-05当前状态：** H-11；H-07/H-11保持HOLD、NOT_RUN。真实Runtime、事件写入、Receipt/Checkpoint持久化、Provider调用和恢复均未执行/未验证。B3要求真实Owner测试账户创建真实ResearchTask并逐项核对DB任务、事件、Brief Asset、Checkpoint、ProductionRun（若授权）、Delegation/ExecutionReceipt（若实际发生）、Host TaskReceipt与ReturnAnchor；不能以合同存在代替工程接通。
 
 ### 3.2 G-07 NotificationCenter已实现部分必须继承
 
-- **B3 §5.2 G-07：** GlobalSearch与NotificationCenter既有Mapping，施工策略为ADAPT_EXTEND/ADAPT；通知Repository、API-022 GET/PATCH、数据库Receipt事件触发器及GlobalNav通知入口已实现；H1/H2隔离PG17/Next.js/Chromium双真实注册账户测试通过；H-17已PASS/CLOSED。
+- **B3 G-07 Mapping（§2.1）：** GlobalSearch与NotificationCenter既有Mapping，施工策略为ADAPT_EXTEND/ADAPT；通知Repository、API-022 GET/PATCH、数据库Receipt事件触发器及GlobalNav通知入口已实现；B3 V1.42 §10.8记录H-17历史专项H2曾在隔离PG17/Next.js/Chromium中以两个真实注册账户完成通知隔离与生命周期验证，并记为PASS/CLOSED。该历史结果不等于当前main回归：node-pg-client连接池变化后，当前main尚未重跑H2/H-17及503故障恢复测试；本轮也未执行测试，当前E2E仍NOT_VERIFIED。
 - G-07已关闭仅针对本人通知隔离和生命周期，不代表G-05 Host Live Runtime、TaskReceipt、跨工作面操作反馈整体完成。
 - 本项不得重复建设第二套NotificationCenter，不得重建通知Repository/API-022或绕开既有通知事件触发器。后续B线若获准，只能复用既有通知能力，并补齐缺失的Host任务/操作反馈聚合。
 
@@ -73,7 +73,7 @@ PLAN §4.2和《MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md》§5要求�
 
 **准入结论：`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`。**
 
-- **已确认：** B3设计依据完整；FE/BE/DATA代码路径已定位；G-07 NotificationCenter/API-022既有能力真实存在并完成H1/H2隔离验证；不需要重做设计或重建通知中心。
+- **已确认：** B3设计依据完整；FE/BE/DATA代码路径已定位；G-07 NotificationCenter/API-022既有能力真实存在，必须继承且不重建。B3记录的H-17历史H2为PASS/CLOSED，但当前main相关H2回归未重跑（node-pg-client连接池变化后H2/H-17及503故障恢复仍NOT_VERIFIED）；本轮不将历史结果作为当前main通过证据。
 - **暂不释放：** B线实际代码/Runtime/API/Schema/Migration/RLS/GRANT/生产施工。G-05的Live Runtime、Task/Event/Receipt/Checkpoint接线受H-07/H-11及P1-02/E-04授权门限制，A-G依赖尚未核清。
 - **后续解锁条件：** 由对应专业责任方完成P1-02/E-04及H-07/H-11授权/解除；核实GL-017与A-G/G229的真实依赖边界；确认M5 Root/Task/Receipt/Checkpoint与既有通知服务的复用映射及物理Schema；正式独立复核按适用Gate执行。满足后重新评估B线定点整改准入。
 - **限制：** 不重开H-17；不新建第二NotificationCenter、Task库或Receipt系统；不把Demo回执/同步问答/本地状态当作真实任务；不因本项无需单独第三步生产验证而标记能力完成。
