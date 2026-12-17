@@ -6598,4 +6598,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 策略表：除步骤1.4四字段外，因发现当前B3定位误指向HOME→WATCH/Runtime，定点修正current_professional_design_basis、current_B3_stable_clause_id、current_B3_V1_42_location三字段为Studio专属依据；提交`178ab2296fcf544f78b27567078b3f9304300872`，39列回读通过。历史V1.39来源字段保留。
 - 本批未运行测试、未访问生产数据库/Runtime、未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产角色/数据/部署。执行方核验不代替正式Reviewer、Owner或专业Gate。
 - 本批结束：步骤1.4累计32/308。策略总表下一行HOM-014｜HOME与EXP情境交接，分类第7类“证据不足，待核实”，准入字段为空，按原始行序继续核验。
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第三十一批｜HOM-014 HOME与EXP情境交接
+
+- 起始HEAD：`7b83660afb8612caadf2bc5d20473124502e4d8d`；起始进度32/308；PLAN V3.93。
+- 分类：第7类`EVIDENCE_GAP_PATH_DEFINED_KEEP_UNVERIFIED`，第四步联合分类报告L54（Blob`d8c323319925dca6554a87a22e3d4657b68a6186`）明确未取得领域01/02直接证据、无能力ID级精确条款、不能按主题相似判缺项、未建立可验证关系、不自动加入第五步。
+- 当前承接矩阵V0.3 Blob`16fc88c4fc282ce3c9bf72d5bf652626e725fbdf`；第三步85/G229矩阵Blob`962d474567b5123fa6746ed92c71dfd64f640776`；E00索引Blob`af98be0d82f900848c70ed95c1ee27649afd3399`；B3 V1.42 Blob`7a82f6410396a44193484311eafc095c3b4c95ee`。
+- 核验：HOM-014能力级B3审查未完成，当前B3稳定条款/章节定位为空；无可验证Mapping关系、无直接代码路径。通用B3 C-01合同存在，不证明HOM-014就是C-01某个具体能力；HOM-011有限准入不解除HOM-014的E00。85触发NOT_VERIFIED；G229 G_HOLD_RETAINED；E00待核实不等于无依赖。
+- 准入结论：`KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_B3_CAPABILITY_CLAUSE_AND_MAPPING_E00; KEEP_85_TRIGGER_UNVERIFIED; KEEP_G229_G_HOLD`。不准入A/B/C施工；不改分类、不补造B3条款、不推定Mapping、不定位臆造代码；只有取得能力ID级B3条款/Mapping或覆盖原触发时间窗的既存Production证据才重开。不得制造生产行为/请求/事件/Receipt/数据。
+- 独立报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十一批1项施工准入核验报告_20261217_V0.1.md`，提交`60e00e8d2bebdf7d40ba5b1912b17340bf93831e`。
+- 策略表：仅更新HOM-014四个步骤1.4登记字段，提交`803e5e6a38066c24eaa99c6fac290a8eb4ae8934`；39列回读通过。
+- 本批未运行测试/E2E、未查询生产数据库、未访问Runtime、未修改代码/API/Schema/权限/生产数据/部署。执行方核验不代替正式Reviewer/Gate。
+- 本批结束：步骤1.4累计33/308。策略总表下一行HOM-015｜HOME与WATCH情境交接，准入字段为空，按原始行序继续。
 
