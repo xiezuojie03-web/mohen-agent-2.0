@@ -6334,3 +6334,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略总表纠错：** 初始提交`40cc0f4b9fd5d00d000315baf45703a9e0d06e5d`；纠错提交`d0f09f5d7e873660916bc541f5ddf00869ec7958`，最终Blob `dd6f48d195b9e7116742c21fd5c716f6b671dc20`。
 - **状态同步：** PLAN V3.77提交`4e6657b8b895b60cb7f9c8dbbb373b39b13e5d9c`，Blob `b5f4c789846daf2216d2b35b15a39cfe5993b7c1`；AUTHORITY_INDEX提交`39b792fe669f0ca95c9ff3935f01d619dc92d296`，Blob `c5dc07ce5153002ea1d9c87dd194d4517cc1a653`；CURRENT提交`932a5fd6876ad04244ddbadba7762d8ff1a7fd48`，Blob `2138ff561e8f5355de25fb49793c70c0fa1d4ec3`。步骤1.4累计16/308，GL-012第十四批已完成，当前下一项GL-014。
 - **未执行/限制：** 未读取生产注册模式或邀请码密钥；未发起生产注册/登录；未新增邀请码账、注册审计、API或Schema；E2E/Live仍NOT_VERIFIED，G229保持G_HOLD_RETAINED，85保持NOT_VERIFIED，正式Reviewer待签。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十五批GL-014身份与角色上下文
+
+- **任务依据：** PLAN V3.76 §4.2第一阶段步骤1.4；策略总表原始行序承接GL-012后进入GL-014。CSV原始顺序确认GL-012之后为GL-014；GL-013此前第六批已核验，不重新插入。
+- **起始main HEAD：** `d1de991c49b991ccffb3715aa39f69f7cf46d657`。
+- **原始能力/分类核验：** GL-014要求区分用户等级、业务角色、Owner身份、账户身份和授权状态。策略表明确为第6类“生产证据HOLD”，策略成熟度`PRODUCTION_EVIDENCE_PATH_DEFINED_KEEP_HOLD`；不改判PASS，不转为设计补充或工程缺陷。
+- **跨步证据：** 第四步权限安全映射明细V1.0 §4将GL-014列为第6类，现有Session动态角色读取、Account/Principal分离，但统一Owner身份上下文及真实授权未闭合；其中AUTH-01/§13.5是相关映射引用，不等于GL-014能力级B3审查完成。第二步—第四步承接矩阵GL-014行明确B3能力级结论未接收/待核实，不可推定设计完整或不适用。第三步领域05的SEC-001—SEC-0xx占位符原始映射不可追溯。
+- **保留限制：** 85项生产触发状态保持NOT_VERIFIED；79项安全领域关系保持SECURITY_DOMAIN_RELATION_MAPPED_LEGACY_ALIAS_UNRESOLVED。不得用代码、Demo、Fixture、隔离账户或测试定义替代Production证据；不得制造身份样本、猜测SEC别名或补造Owner/Role/Grant关系。
+- **准入结论：** `HOLD_PRODUCTION_EVIDENCE_ONLY_KEEP_CLASS_6_NO_PRODUCTION_ACTION`。本批只定义真实Production补证路径：可信Account/Principal/Session/Owner/Actor映射；岗位/业务角色/账户角色及Membership/Grant范围；真实角色变更/撤销；请求/响应、Runtime、持久化前后状态和终态回执；SEC旧别名追溯；适用责任方核验。未采集生产数据、未执行生产请求、未重审B3、未释放A/B/C施工。
+- **内部独立复核：** 已对照原始能力清单GL-014、策略总表、308×11承接矩阵、第四步权限安全映射明细及第三步限制；确认必须保持第6类，不可因相关合同引用或代码存在改判第5类/设计完整。此为执行方内部复核，不代替正式独立Reviewer签发。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十五批1项施工准入核验报告_20261217_V0.1.md`；创建提交`001d9e82dbefb95aa319710ec76f83085a3f9181`，回读Blob `9bd403f344adb45f4afbb29c524fb418b929b2b9`。
+- **策略总表：** 仅更新GL-014原有39列中的四个步骤1.4字段；提交`fc467bf0cacb277b550dc81170bc638aa0e635fd`，回读Blob `bea227ae8cfe1a37a3b838c9e6d44b4e6cf49cfe`；确认39/39列、GL-014四字段及报告定位一致。
+- **状态同步：** PLAN升级V3.77，提交`e664e09a2d001a8ff3f71184418f0a4d1ede088a`，Blob `a241af19e9bf4c1d8c2e29a1ecab2e38d23c65a2`；AUTHORITY_INDEX提交`3189b4a44362370249623a433351fbf6172b1d22`，Blob `258c0a8518ada49341004711a1fc96df33326593`；CURRENT提交`91af9c1fef209a248056bcaccd77101e11669de1`，Blob `71e4ed5f38e05bbc158e01a6189bbd1a07b86264`。步骤1.4累计17/308，下一项严格按策略总表原始行序为GL-015。
+- **未执行/限制：** 未读取/制造生产身份样本，未执行生产请求、数据库读取/写入、Migration、RLS/GRANT、Storage、Runtime、环境或部署变更；未运行E2E/Live；未签发G0—G5 Gate；未解除85 NOT_VERIFIED、79旧别名映射未闭合、G229/G-HOLD及正式Reviewer待签。
