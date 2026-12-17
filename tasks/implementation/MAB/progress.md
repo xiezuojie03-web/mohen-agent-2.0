@@ -6562,4 +6562,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 策略表：仅更新HOM-001四个步骤1.4字段，提交`fe68bf1ca0305cdf8d44fe3cb52ee8bf15d505d0`；39列回读通过。
 - 本批未查询生产数据库、未访问运行时、未发起请求、未运行测试、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer/Gate。
 - 本批结束：步骤1.4累计29/308；下一行HOM-002｜策展式知识世界入口，准入字段为空，按原始行序继续。
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第二十八批｜HOM-002 策展式知识世界入口
+
+- 起始HEAD：`332b771e03d432c8cc9abf86fff0962f59359d8b`；起始进度29/308；PLAN V3.90。
+- 分类：第6类`PRODUCTION_EVIDENCE_PATH_DEFINED_KEEP_HOLD`，继承第四步G5/Studio审查明细L110（Blob`252198e5692f1a06198bb2850cd02cb596e455c1`）；Live Feed无合格typed ref，不能用Demo卡片替代。
+- 当前权威承接矩阵：PLAN §6唯一矩阵V0.3 Blob`16fc88c4fc282ce3c9bf72d5bf652626e725fbdf`；第三步85/79矩阵Blob`962d474567b5123fa6746ed92c71dfd64f640776`；E00/E06证据索引Blob`af98be0d82f900848c70ed95c1ee27649afd3399`。
+- 85历史触发保持`NOT_VERIFIED / TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED`；仅当取得覆盖原触发时间窗的既存日志归档并能关联Production部署、capability_id、主体、对象/Revision、请求及终态回执时重开。79跨阶段关系为`RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD`；关系已确认，但Production DB身份、真实HTTP/Runtime及完整业务回执仍缺。E06为直接依赖，E00继续待核实、不等于无依赖。
+- HOM-002当前能力级B3审查未完成，B3定位字段为空；不得声称设计依据完整，不新开A/B任务，不重做第三步85/79或第四步G5审查。
+- 旧source_lineage路径`MAB_第二步308项能力至第四步直接继承与第三步生产验证必要性判定_20261215_V1.0.csv`在当前main无法回读；本批以PLAN §6唯一承接矩阵V0.3及第三步85/79矩阵交叉核对，未改写历史source_lineage。
+- 准入结论：`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION; KEEP_B3_DESIGN_REVIEW_UNASSESSED; KEEP_TRIGGER_UNVERIFIED`。只登记C线补证路径；不发起生产请求、不读取生产DB、不制造用户行为/事件/Runtime/Receipt/Storage证据；不修改代码/API/Schema/Migration/RLS/GRANT/生产数据/部署，不标记PASS/CAPABILITY_COMPLETE。
+- 报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二十八批1项施工准入核验报告_20261217_V0.1.md`，提交`2407d393cf7cd311c601e72d8c9a1b0ba2c22a8f`。
+- 策略表：仅更新HOM-002四个步骤1.4字段，提交`7c418a9f8785613c45b2e172a2a96ce9853c23ee`；39列回读通过。
+- 本批未查询生产数据库、未访问运行时、未发起请求、未运行测试、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer/Gate。
+- 本批结束：步骤1.4累计30/308。策略总表中HOM-002之后的HOM-007/008/009/010/011/016及HOM-001均已完成，均不重复；下一项严格按原始行序进入第一个未完成的HOM-012｜WATCH观看入口。
 
