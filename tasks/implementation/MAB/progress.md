@@ -6622,3 +6622,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 本批未运行测试/E2E、未访问生产数据库/Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer、Owner或STC-05签收。
 - 本批结束：步骤1.4累计34/308。策略总表HOM-016已在第二十六批完成，按原始行序跳过；下一项第一个未完成能力为EXP-001｜多入口自主探索。
 
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第四十二批EXP-020
+
+- **能力项：** EXP-020｜探索轨迹。
+- **执行基线：** PLAN V4.04 §4.2第一阶段步骤1.4；main核验基线HEAD `c43fb81deade197890e0276f719a208c753c51bd`。
+- **准入结论：** `HOLD_LIVE_TRAIL_BRANCH_PERSISTENCE_AND_SESSION_OWNER_CONTEXT_H12; KEEP_DEMO_ONLY_PATH`。继承Demo路径/分支模型和Live诚实空态；不准入Live Trail/Branch/Transition/Focus历史写入、Checkpoint或恢复。
+- **主要限制：** Live未创建/绑定ExploreSession；Session CRUD仅元数据，Session Query不追加轨迹；没有path_nodes/branch_id/transition/focus history持久化结构；H-12 HOLD，D-03继续DEFER，X-01/H-13证据资格依赖保持；G229 G_HOLD_RETAINED。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十二批1项施工准入核验报告_20261217_V0.1.md`。
+- **策略总表：** 仅更新EXP-020四个步骤1.4登记字段，已回读。
+- **状态同步：** PLAN V4.05、CURRENT及AUTHORITY_INDEX均已更新；步骤1.4累计44/308，下一项按策略总表原始行序为EXP-021｜返回起点与上一步。
+- **main写入提交：** `d2c139e9a32d0ca79a69b856dec85018edb27afa`（报告、策略总表、PLAN、CURRENT、AUTHORITY_INDEX）。
+- **回读：** 报告结论、CSV四字段、PLAN当前状态/下一项、CURRENT版本指针及AUTHORITY_INDEX下一批指针均已回读；本记录随后追加。
+- **验证边界：** 本批未运行测试/E2E，未访问生产PG/Runtime，未修改应用代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/部署。
