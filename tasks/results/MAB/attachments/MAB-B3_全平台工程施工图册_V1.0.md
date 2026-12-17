@@ -7201,7 +7201,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 ### C.4 MAB第五步过程记录（继承原§19.0、§19.3、§19.4；不作为长期设计合同或当前施工状态真源）
-## 19. MAB第五步｜必要设计补充、独立复核与定点整改准入（V1.31）
+### C.4.1 MAB第五步历史过程记录（原§19；不作为当前施工计划）
 
 ### 19.0 本轮施工规则与输入冻结
 
@@ -7323,7 +7323,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 修订性质：定点补全，不推倒V1.4，不改变PDW已签收设计，不修改MHKA架构，不修改生产代码和数据库。
 适用基线：PDW-00—06最终签收成果；PDW-06 R4全平台整合交互原型；MHKA-00—05及现行专业合同。
 本补充与原B3共同构成唯一施工图册。若原V1.4中的“非权威合同”“到门即停”说明与本补充冲突，以本补充对Stage C的明确分层、合同和准入状态为准；既有HOLD不得被本补充自动解除。
-## V1.5版本记录
+### V1.5版本记录
 
 - V1.4：原阶段B施工图；保留历史Mapping和原批次验收记录。
 - V1.5：补充PDW屏幕级施工合同、Demo/Mock/Preview合同、API/Schema/RLS/GRANT/Agent Runtime/跨面技术合同、40项Mapping最终符合性矩阵、技术完整性审查和本地开发平台统一交接书。
@@ -7331,37 +7331,37 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 
-## V1.7版本记录
+### V1.7版本记录
 
 - V1.6：补全HOME施工依据A—F六项（§11.3.1—§11.3.7）；HOME代码实现和体验验收仍未开始。
 - V1.7：在唯一B3图册原路径定点补全EXP施工图（§11.4.1—§11.4.13）；依据R4、PDW-03、PDW-00和当前main源码，明确EXP体验、组件、对象/事件/状态/API/持久化、MoHen协作、证据边界、交接、差距和验收。未修改生产代码、API、Schema、RLS/GRANT、Agent Runtime、部署或PDW签收成果；不授权STC-02施工。
 
 
 
-## V1.8版本记录
+### V1.8版本记录
 
 - V1.7：在V1.6 HOME补全基础上新增EXP施工图§11.4.1—§11.4.13；保留为历史版本，相关成果由V1.8完整继承。
 - V1.8：在唯一B3图册原路径新增Studio施工图§11.5.1—§11.5.10及Admin施工图§11.6.1—§11.6.12；以R4 DOM/CSS/脚本、PDW-02/PDW-04最终签收成果、PDW-00全局Host合同、R6/R7历史映射及当前main实际代码为依据，补全屏幕结构、组件、U0—U4、八工作区/四队列/六路径、数据对象/Revision/CAS、MoHen协作、Demo/Live、异常/响应式、工程落点、差距矩阵和验收。纠正当前main已具备八工作区导航、Studio五阶段状态标签等过时工程描述，并明确Demo网络守卫与Live Runtime/H-13/RLS/GRANT HOLD。未修改生产代码、API、Schema、RLS/GRANT、Storage、Agent Runtime、Vercel、部署或PDW签收成果；不改变40项Mapping、STC编号、批次责任、依赖和Owner/专业授权门；本版本只完成施工图文档，不构成STC-03代码施工授权。
 
 
 
-## V1.9版本记录
+### V1.9版本记录
 
 - V1.9：在唯一B3图册原路径新增STC-04 Personal Space施工合同§11.7.1；覆盖R4五区体验、Personal Demo/Live、个人数据服务和W-05归属、身份/Grant/Schema/RLS专业HOLD、施工顺序与验收；不改变40项Mapping、STC责任和授权门。
 
 
-## V1.10版本记录
+### V1.10版本记录
 
 - V1.10：在原§11.8/§11.9下新增STC-05 WATCH施工合同§11.8.1—§11.8.8、§11.9.1—§11.9.2；对照R4/PDW-06/PDW-00及当前main源码，补齐WATCH屏幕/交互/状态、对象/发布/进度/媒资契约、Demo/Live隔离、W-01—W-04差距矩阵、C-02—C-05独立连接合同、身份/权限/失败/追踪、施工顺序和测试验收。新增只读核验显示watch_sessions物理结构与API-081不匹配、迁移未应用、RLS无策略且表级GRANT过宽；Supabase Security Advisor当前报告10张业务表RLS关闭，均保持专业HOLD。本版只修订施工图文档，不修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/G5/Vercel/部署，不授权STC-05代码施工。
 
 
 
-## V1.11版本记录
+### V1.11版本记录
 
 - V1.11：在V1.10 STC-05 WATCH施工图基础上补充当前main代码关键实现行号映射（§11.8.1）、Work/WorkRevision/PublishedPointer的Draft/Pending/Published/Withdrawn/Invalid消费边界及修订更新后WatchSession不跨Revision自动迁移的规则（§11.8.4），并在专业HOLD登记中明确Vercel Preview/Production/别名切换责任与解除条件（§11.8.7）。不改变40项Mapping、STC责任、依赖、批次或授权门；不修改生产代码、API、Schema、Migration、RLS、GRANT、Storage、Runtime、G5或部署。
 
 
-## V1.12版本记录
+### V1.12版本记录
 
 - V1.12（2026-12-06，MAB-STC-01-RECTIFY-01）：承接`MAB-STC-01-DESIGN-AUDIT-01` FAIL结论与Owner裁决`MAB-STC-01-DESIGN-RULING-01`（D-01移动端五项底栏+独立墨痕=六可见入口、D-02 R4 30/28/0紧凑单行信息条为唯一可见Footer且须真实公开链接、D-03桌面Mark右25下42/移动端右14下`calc(80px+safe-area)`、Mark 56×56、面板约410px与70vh、Dock top 56px默认宽400px），在唯一B3图册原路径回填G-01/G-03/G-04/G-06的`当前工程事实`与`当前证据`，并新增§11.2「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数（2026-12-06 回填）」参数表、Token消费映射与证据分层说明。
 - 本版仍然只是施工图文档回填：§9与§3.1中的事实/证据为**代码级**结论，不代表产品体验验收通过；`MAB-STC-02`验收结论不变（FAIL），STC-02复验与STC-03启动仍须Owner单独授权；R-01真实Agent Runtime仍HOLD，Live面板不得显示RUNNING/COMPLETED；H-18仍PARTIAL/BLOCKED_REAL_DATA；Personal Live、WATCH进度Live、C-03/H-13、C-04发布链、C-05/STC-04个人服务与C-06 Runtime的HOLD均未解除。
