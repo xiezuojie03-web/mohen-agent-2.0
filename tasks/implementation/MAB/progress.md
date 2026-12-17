@@ -6293,3 +6293,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略总表：** 原有39列中仅写入GL-010四个步骤1.4字段；提交`b89b0521f2a51facf84c7d84591dacd6cdafac51`，回读Blob `18edafdf16f7ee527bb5ef88bd124dd9817ab166`；回读确认四字段及报告路径一致。
 - **状态同步：** PLAN V3.74提交`6ca49f25990743f1b3812202c2c30300ae8f3d73`，Blob `67f39b7a20abe79613821f615783ba4229129dcb`；AUTHORITY_INDEX提交`928ace3a4b72fda22449e787d67585a18010c165`，Blob `54c38e146c43332f601af030ce1a9ae83adc35da`；CURRENT提交`9ee99b4d7df4c3909d773456b43cd379e894ab3c`，Blob `ad0d2db2d276aea54c50871e2721c412e34f0529`。步骤1.4累计14/308，当前下一项GL-011。
 - **未执行/限制：** 未修改B3、专业合同、代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime或生产数据；未执行E2E/Live Runtime/生产验证；ProductLevel与等级申请状态继续HOLD；A-G关系未证实、G229保持G_HOLD_RETAINED、85保持NOT_VERIFIED、正式Reviewer待签。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十三批GL-011注册与登录入口
+
+- **任务依据：** PLAN V3.74 §4.2第一阶段步骤1.4；按策略总表原始行序继承GL-010后进入GL-011，单项独立核验。
+- **起始main HEAD：** `5a9b0070bc03d516912118597895e76cf248b065`。
+- **前序核验：** GL-010第十二批报告Blob `c3241ea45cce3d245284187144a4b5be2d81dff6`与策略表Blob `18edafdf16f7ee527bb5ef88bd124dd9817ab166`四字段及报告定位一致；未重做GL-010。策略总表原始行序确认GL-011紧随GL-010，能力名称“注册与登录入口”。
+- **来源与代码核验：** 原始能力清单要求支持注册、登录及已有账户继续使用；步骤1.2第四批已定位login/register页面、现有认证API和public.users。当前注册表单仅提交email/username/password，未提供API已支持的invite_code；现有API按MOHEN_REGISTRATION_MODE处理open/invite/closed，但本轮未读取生产环境变量。登录与注册已复用现有Session/Cookie和public.users；未证明完整Invite对象生命周期、邀请码使用审计、注册审计或真实E2E/Live通过。
+- **B3/专业边界：** B3 V1.42 A-04/G-03及SECURITY_ACCESS_CONTRACT §12.1—§12.3、API_TOOL_CONTRACT §10.2、PERSISTENCE_BINDING_CONTRACT §6.1均已定向核对。账户、Principal、ProductLevel、系统角色、Membership、Grant和Invite不得混同；Owner setup token不得暴露给普通注册表单。GL-013 ProductLevel决策不是GL-011基础注册/登录入口的直接前置依赖。
+- **准入结论：** `PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_LIVE_REGISTRATION_MODE_AND_INVITE_AUDIT_LIFECYCLE`。仅准入现有注册表单可选邀请码输入并接续既有`POST /api/auth/register`的`invite_code`参数；登录页/API、Session/Cookie、public.users及忘记密码入口继承。实际部署注册模式、完整Invite生命周期/注册审计、E2E/Live及生产验证保持HOLD。
+- **内部独立复核：** 已对照原始能力清单、策略总表、B3、专业合同、步骤1.2直接路径及当前main源码；确认不需重建认证系统、不新增API/Schema，不改变服务端注册策略。此为执行方内部复核，不代替正式独立Reviewer签发。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十三批1项施工准入核验报告_20261217_V0.1.md`；创建提交`bab6bb903e73affe384324bbe360b95aee497947`，回读Blob `afa4fd0b429770f2cddb1881aa845b250416c048`。
+- **策略总表：** 仅更新GL-011原有39列中的四个步骤1.4字段；提交`40cc0f4b9fd5d00d000315baf45703a9e0d06e5d`，回读Blob `91642081898de9bf1749d32ee2400c423f6b3094`；确认39/39列、GL-011四字段及报告定位一致。
+- **状态同步：** PLAN升级V3.75，提交`c2967f134390ca39948f4997fceec9bdc6d1bbd6`，Blob `044ccfd83e40c24869a6240d086e23b04ec5cdf9`；AUTHORITY_INDEX提交`c9270312cd378bb634e9354ccc7d31c2d0ba3d5b`，Blob `3e76050b8dbb1525d0f6bd5252d8fd47b22dae49`；CURRENT提交`1746ab214dcbd9c6e06df44f59e9fc09ce4facf3`，Blob `bce8aad5d17e34ff534908c3d9fb0e4d5339509b`。步骤1.4累计15/308，下一项按策略总表原始行序为GL-012｜账户退出。
+- **未执行/限制：** 未修改应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未执行注册/登录生产请求；未运行E2E/Live；未签发G0—G5 Gate；未解除G229/G-HOLD、85 NOT_VERIFIED、正式Reviewer待签及其他既有HOLD。
