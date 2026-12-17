@@ -5776,3 +5776,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **同步提交：** 阶段B报告 74ba83b16a743c6cf4a112a026e2e4c7590d67f3；AUTHORITY_INDEX 3007181a3d417f03d6ae9195b863615c142066ae；CURRENT e6b486edf6fb640beedc59b54c618f63838c0d8a。
 - **边界：** 未修改B3正文、MHKA、专业合同、PDW签收文件、应用代码、API实现、数据库/Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、CI或部署；未解除任何HOLD/DEFER/NOT_RUN/NOT_VERIFIED。
 - **下一步：** PLAN V3.56 §3.3第2项“逐专业对照”；按专业领域和具体设计事项定向读取完整定义、例外、引用及验收条款，不按文件篇数机械比较，不提前执行第三步权威归属裁决。
+
+- **回读校准（2026-12-17）：** 正式成果回读时将阶段B报告顶部R4身份措辞明确为“唯一全平台视觉/结构参照，非现行规范权威”，避免与MHKA-02 §14混淆；同步更新CURRENT日期。报告补正提交 1c2e0b2d3f086cebffd4d35440265be9259d487f；CURRENT补正提交 48f3cb94151ea9cf77aca8a829fe16801ccf4cc2。最终任务状态和授权边界不变。
