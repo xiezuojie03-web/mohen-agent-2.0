@@ -6239,3 +6239,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **报告写入与证据定位修订：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九批1项施工准入核验报告_20261217_V0.1.md`，初次创建提交 `072bc26bd0d1306c03e5d44e6403f41ae67b18e1`；后续补入MHKA-02 §7上位要求、明确B3 G-06/共享视觉/无障碍章节定位，并说明当前UX Contract §11与旧§11.3指针差异，修订提交 `0768fa0876375554595fea1d65d2e55d02b40a45`，新Blob `9db19bafefdcae467e0720517da0d981299c2538`；修订后回读已确认：策略表四字段与报告一致；报告已包含MHKA-02 §7上位要求、B3 G-06/共享视觉/无障碍章节定位及当前UX Contract §11与旧§11.3指针差异。
 - **状态同步：** PLAN V3.71提交 `93f59434f0e6675441ad083c3a55386350bf7de9`，Blob `10ebfff7c483d7df98f46da7dfb867419d78eeee`；AUTHORITY_INDEX提交 `81adf1e6113b99db222399fde9df1f9fa2008091`，Blob `fb303751106ba7f77b1cac1f94ee523a8cd8a15a`；CURRENT提交 `4925e591b4589117c9f2777caa2adab8b2386216`，Blob `11bda9655623052fe4a200d9945d25f6c52852f0`。PLAN/CURRENT/索引均更新为11/308，当前下一项GL-002；PLAN过期GL-018指针已修正。
 - **未执行/限制：** 未修改B3、专业合同、代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未执行字体缩放实现、未运行E2E；未解除A-G依赖待核实、G229/G-HOLD或正式Reviewer待签；未释放FE/BE/DATA代码施工。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十批GL-002六工作面全局导航施工准入核验
+
+- **任务依据：** PLAN V3.70 §4.2第一阶段步骤1.4；严格按唯一策略总表原始行序，仅核验GL-002。
+- **起始main HEAD：** `93f59434f0e6675441ad083c3a55386350bf7de9`。
+- **入口文件：** AGENTS/PLAN/CURRENT/AUTHORITY_INDEX/TASK_EXECUTION_PROTOCOL按main重新读取；B线只释放可由B3与当前main直接证明的定点差异，不因E2E未验证推断未实现。
+- **继承来源：** 策略总表GL-002原始行（核验前Blob `688713a6fd5406923b553abe8ff61d54fd73d3db`）；第二步—第三步—第四步承接矩阵V0.3 Blob `16fc88c4fc282ce3c9bf72d5bf652626e725fbdf`；第四步I-1能力级B3审查矩阵V1.0 Blob `8e6278d8943f07accb727012db64ecaca0d01662`。
+- **B3设计：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` G-01/G-03/§2.2/§5.1规定根级唯一装配、桌面四项导航、移动五项底栏、Personal Space账户入口、Admin真实授权入口；导航无业务Schema；每个Route/API分别鉴权。G-03早期“MobilePrimaryNav/GlobalFooter未证明”是历史快照，当前main与G-01/§11.2最新回填显示已装配。
+- **当前main FE：** Root layout Blob `0461e4d696323d2177c0bdd64f49b6aba4672880`一次性装配GlobalNav/GlobalFooter/MobilePrimaryNav/MohenHost；GlobalNav Blob `445599b78908d0cf774965cbf38b7e2e8548e3f5`；MobilePrimaryNav Blob `b7676b78c5a982f0e42375d233cf0c9e49f343d1`。桌面四项/移动五项/Personal Space账户入口/Admin角色入口均符合B3；FE布局差异不是缺陷。
+- **当前main BE/Auth：** AdminPage Blob `4b9ce882e29a471fb130bde0842aeda96338517c`；AdminWorkbench Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586`；GlobalNav根据真实Session角色显示Admin，AdminWorkbench区分operator/reviewer队列。/api/session/me Blob `582bbe2d9667228ad78c7e315c6c99f21b69b112`；/api/admin/navigation Blob `8f625a77125f4817ac509dee18117c52d4ca9a2d`；middleware Blob `c8af6f40c62e8fe33e28d761d6c37671850a474a`；auth.ts Blob `1d774d82cbe3fd8919125783f417d4663281b5f8`。middleware matcher仅/api，AdminPage Server Component在客户端AdminWorkbench校验前直接readProductionRelationSummary并传递summary，页面没有服务端Session/Role校验；这是B3 G-03“Route/API分别鉴权”的明确BE差异。
+- **不扩张的数据边界：** public.users roles/status与可撤销Session已存在（迁移Blob `f84c7fde2adaf78351f493f3a6292d07adf3c5ac`）；B3明确无导航业务Schema，导航映射为呈现配置。不得新增导航偏好/入口配置/导航审计表或角色字段。API-007 operator-only路由未被GlobalNav/AdminWorkbench当前路径调用，不能仅凭表面角色差异判缺陷，不改其授权边界。
+- **测试定义：** stc01-global-shell E2E Blob `8107f3a2a913a419b837594f49aced4dbf662079`；stc02-exp-session-owner-only E2E Blob `80fdfd45182a06123550b68c8e0ca51156fc179e`。本轮未运行测试、未取得真实运行回执，E2E仍NOT_VERIFIED。
+- **准入判断：** GL-002=`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`。只准入/admin服务端页面在readProductionRelationSummary前使用现有Session/当前数据库角色服务端验证；匿名/普通member不得获得Admin summary；operator/reviewer按现有角色范围访问。保留导航布局，不新增角色、Schema、Grant/RLS或其他工作面修改。A-G依赖未闭合、G229 G_HOLD、85 NOT_VERIFIED、正式Reviewer待签均保留。
+- **策略表写入：** GL-002四个步骤1.4字段填入原有39列；提交 `1471e2c4f3c7bf19369428eaf499d2cbb5405462`，新Blob `d43f89d8de8729f712e432ad74147727c1cee44f`；提交后回读确认39列及四字段正确。
+- **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `56de99b5d4441b29fc185d959e530147f4a0bf13`；补入策略写入SHA的修订提交`0da4321b12b56bb8022bcbe822e831146bf4dc40`，最终Blob `b428b1f7a87a9d5565236c411c17d0e3e68b87ae`；回读确认无占位符。
+- **状态同步：** PLAN V3.71提交 `35670fd01ec001635b0da29568fef30a798855ca`，Blob `c63927fc56c21ce28622384828c8d158774c3838`；AUTHORITY_INDEX提交 `9f59ead0f5535500cc67cc329c4440c5b4012c58`，Blob `dc13a623ce2ad3ff6e2bb1117018993e8782c587`；CURRENT提交 `184206c1fa1ad2d6def79f8ad9e486f267a3cb3d`，Blob `5855e013310c6787ce2578d3f6568cb5beebb8cc`。PLAN/CURRENT/索引更新为12/308，下一项GL-005。
+- **未执行/限制：** 未修改B3、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未运行E2E/生产测试；未签发G0—G5 Gate；未解除A-G依赖待核实、G229/G-HOLD、85 NOT_VERIFIED或正式Reviewer待签；未执行B线实际修复。
