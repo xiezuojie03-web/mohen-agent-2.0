@@ -285,9 +285,9 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 
 1. 工作面适配器只提供当前用户可见且有权访问的typed object ref、精确Revision、当前Focus、来源引用、用户显式意图及ReturnAnchor；不上传整个个人空间或全量Project上下文。
 2. **ContextEnvelope产品语义**由MHKA-02及其唯一详细体验下位合同`MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §2.3定义；它只携带最小情境引用，不携带权限。TaskReceipt是产品层任务/用户可观察动作的回执，必须与专业执行回执区分；不得将TaskReceipt的机器字段或传输格式误当作ContextEnvelope语义权威。
-3. **Agent Context Projection**由AGENT_CONTRACT拥有；只从合法Envelope投影上下文，不创建第二个情境真源。
+3. **Agent Context Projection**由AGENT_CONTRACT §7—§8拥有；只从合法Envelope投影上下文，不创建第二个情境真源。
 4. **DelegationEnvelope / ExecutionReceipt / Checkpoint**由AGENT_PRO拥有；ExecutionReceipt记录专业执行/Provider调用结果、版本/费用/贡献及执行状态；Checkpoint用于精确恢复。它们不得与TaskReceipt合并为一个泛化Receipt。
-5. API_TOOL_CONTRACT负责ContextEnvelope/TaskReceipt的序列化、校验、鉴权和跨服务传输；MHKA-05及授权专业合同负责机器类型、服务端权限重核、持久化与Runtime实现；PERSISTENCE_BINDING_CONTRACT负责获授权后的物理字段、版本、审计和恢复映射。任何新增HTTP路径、字段、事件、Schema、迁移和存储均须另行授权。
+5. API_TOOL_CONTRACT §10.4负责ContextEnvelope/TaskReceipt的序列化、校验、鉴权和跨服务传输；MHKA-05及授权专业合同负责机器类型、服务端权限重核、持久化与Runtime实现；PERSISTENCE_BINDING_CONTRACT负责获授权后的物理字段、版本、审计和恢复映射。任何新增HTTP路径、字段、事件、Schema、迁移和存储均须另行授权。
 6. 目标端重新读取Session、对象、Revision、Owner/Project、Membership/Grant、G5、purpose、consumer、scope和rights；失效时拒绝恢复，不复活旧权限、缓存或租约。
 
 ### 2.5 状态、失败与恢复原则
@@ -372,7 +372,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 #### G-04/G-05跨合同回执层级补充（本轮B3强制）
 
 - G-04只负责全局唯一Host的呈现/用户控制，不创建第二个Agent或新的Runtime。
-- ContextEnvelope的产品语义由MHKA-02及其唯一详细体验下位合同`MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §2.2—§2.3定义；AGENT_CONTRACT只拥有由合法Envelope投影的Agent Context Projection；API_TOOL_CONTRACT负责ContextEnvelope/TaskReceipt的序列化、校验、鉴权与跨服务传输；MHKA-05及授权专业合同负责机器类型、服务端校验、权限重核、持久化和Runtime实现。DelegationEnvelope/ExecutionReceipt/Checkpoint仍按AGENT_PRO专业合同定义，PERSISTENCE只负责物理绑定。
+- ContextEnvelope产品语义、Agent Context Projection、API传输、MHKA-05机器实现及Persistence物理绑定的唯一责任关系见§2.4与§13.1；本节不另立定义。DelegationEnvelope/ExecutionReceipt/Checkpoint继续按AGENT_PRO专业合同定义，TaskReceipt与ExecutionReceipt保持分离。
 - TaskReceipt不是ExecutionReceipt；Checkpoint不是权限凭证；ContextEnvelope、ReturnAnchor、历史上下文和任务回执都不能授予对象访问权。
 - H-07/H-11保持阻断；真实Runtime、事件写入、Receipt/Checkpoint持久化、Provider调用和恢复均未执行/未验证。
 
@@ -1066,7 +1066,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 - **专业合同：** EXPERIENCE、AGENT、AGENT_PRO、API、PERSISTENCE
 - **当前工程事实：** 前端ContextEnvelopeV1、TaskReceipt、ExecutionReceiptRef、CheckpointRef类型及唯一Host UI、六工作面Adapter声明已存在；但Host Live Runtime、真实任务/事件/Receipt回传及完整跨面接线未完成。类型/声明存在不等于Runtime接通。
 - **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`
-- **施工边界与数据/API/事件/权限：** ContextEnvelope产品语义归MHKA-02及唯一详细体验下位合同；Agent Context Projection归AGENT；API_TOOL负责序列化/校验/传输；MHKA-05及专业合同负责机器实现/服务端权限重核/持久化/Runtime；DelegationEnvelope/ExecutionReceipt/Checkpoint归AGENT_PRO；Persistence负责物理绑定。
+- **施工边界与数据/API/事件/权限：** 责任归属按§2.4与§13.1执行；本Mapping只负责把唯一权威合同转译为施工字段、验收和依赖，不复制ContextEnvelope定义。
 - **依赖与责任角色：** Agent Runtime/Global Experience Owner；依赖G-04和AUTH-01。
 - **验收与回归：** 层级/Owner唯一；幂等、精确Revision、撤权、恢复和Receipt可追溯；R-08/R-09。
 - **失败、恢复与回滚：** stale/malformed/forbidden失败关闭；恢复重读真源；回滚不复活旧租约/授权。
@@ -4389,7 +4389,7 @@ ReturnAnchorV1：
 - 仅允许站内安全路径；不得包含session token、授权密钥或个人秘密。
 - 返回锚点用于恢复体验，不构成权限或资格。
 
-**ContextEnvelope权威与责任：** 其跨工作面产品语义以MHKA-02及`MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §2.3为准；AGENT_CONTRACT仅定义Agent Context Projection；API_TOOL_CONTRACT负责序列化、校验、鉴权和传输；MHKA-05及授权专业合同负责机器字段、服务端权限重核、持久化与Runtime。该封套不是权限Token，客户端Actor引用不得替代服务端Session派生。
+**ContextEnvelope权威与责任：** 其跨工作面产品语义以MHKA-02及`specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §2.3为准；AGENT_CONTRACT §7—§8仅定义Agent Context Projection；API_TOOL_CONTRACT §10.4负责序列化、校验、鉴权和传输；MHKA-05及授权专业合同负责机器字段、服务端权限重核、持久化与Runtime。该封套不是权限Token，客户端Actor引用不得替代服务端Session派生。
 
 ContextEnvelopeV1：
 
