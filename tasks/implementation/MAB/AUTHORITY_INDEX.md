@@ -76,10 +76,10 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **下一任务：** 步骤1.4已于PLAN V3.66 §4.2第一阶段启动；截至PLAN V3.73已完成13/308项准入核验。GL-013保持`HOLD_OWNER_DECISION_REQUIRED`；GL-016保持`KEEP_UNVERIFIED_NO_NEW_TASK`；GL-017保持`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`；GL-018保持`ADMIT_A_DESIGN_ONLY_LIMITED`（仅字体放大设计）；GL-002保持`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`（仅/admin服务端授权）；GL-005第十一批结论`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`，继承第四步最新G5/Studio生产证据HOLD，仅登记真实Production补证路径，不执行生产请求/数据/事件。下一项按策略总表原行序为GL-010｜账户入口与身份摘要。
+- **下一任务：** 步骤1.4已于PLAN V3.66 §4.2第一阶段启动；截至PLAN V3.74已完成14/308项准入核验。GL-013保持`HOLD_OWNER_DECISION_REQUIRED`；GL-016保持`KEEP_UNVERIFIED_NO_NEW_TASK`；GL-017保持`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`；GL-018保持`ADMIT_A_DESIGN_ONLY_LIMITED`（仅字体放大设计）；GL-002保持`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`（仅/admin服务端授权）；GL-005保持`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`（仅登记真实Production补证路径）；GL-010第十二批结论`PARTIAL_ADMIT_B_ACCOUNT_STATUS_ONLY; HOLD_PRODUCTLEVEL_AND_LEVEL_APPLICATION_STATUS_PENDING_GL013_PD01`（仅补账户状态摘要，ProductLevel及等级申请状态继续HOLD）。下一项按策略总表原行序为GL-011。
 
 
-### 4.3 进行中｜PLAN V3.73 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V3.74 §4.2第一阶段步骤1.4逐项施工准入
 
 - **任务目标：** 按能力ID核验设计依据、来源、代码定位、真实依赖、任务范围、验收证据、专业复核及专项权限；步骤1.1—1.3成果直接继承，不重复审查。
 - **每批输入：** PLAN当前状态；CURRENT当前任务块；唯一策略总表和承接矩阵中本批ID对应行；B3 V1.42对应稳定条款/Mapping/章节；本批涉及的完整专业合同定义、例外和验收条款；当前main关联代码/测试实体；必要Owner决策。只读取本批所需，不通读308项和无关专业合同。
@@ -91,7 +91,7 @@
 - **第九批已完成：** GL-018｜无障碍与交互可达，结论`ADMIT_A_DESIGN_ONLY_LIMITED`；只准入字体放大设计补充，继承键盘/焦点/ARIA/读屏/触屏/减少动效/窄屏既有规则，不释放FE/BE/DATA代码施工。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
 - **第十批已完成：** GL-002｜六工作面全局导航，结论`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`。仅准入/admin Server Component在读取Admin summary前进行服务端Session/Role授权；保留桌面四项/移动五项导航、Personal Space账户入口和既有角色；不新增导航偏好/审计Schema。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
 - **第十一批已完成：** GL-005｜全局搜索入口，结论`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`。继承第四步V1.0 §4.26/#L108的G5/Studio生产证据HOLD；真实搜索E2E及资格结果未验证，85触发状态NOT_VERIFIED、79生产证据HOLD；只登记补证路径，不执行任何生产请求/数据/事件，不改判PASS。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十一批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
-- **下一批：** 按策略表原始行序进入GL-010｜账户入口与身份摘要；不补造或重排能力ID。
+- **下一批：** 按策略表原始行序进入GL-011；不补造或重排能力ID。
 - **限制：** 准入结论不等于施工完成或能力验收；不解除G229/G-HOLD、NOT_VERIFIED、NOT_RUN、H-16或G0—G5专业Gate；不授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他专项权限。
 
 
