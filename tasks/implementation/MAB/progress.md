@@ -5898,3 +5898,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `4a48a05b55a5c13d4fe31cde832e281ca1d9b72c`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证。
 - **下一动作：** 按策略总表原行序继续第二批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第二批10项
+
+- **起始main HEAD：** `6d037375855205def9115d044404c5a1128cb7f2`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表原行序完成第二批10项。
+- **范围：** HOM-009、HOM-012、HOM-015、EXP-016、EXP-017、EXP-019、EXP-022、EXP-030、EXP-009、EXP-011；累计20/121，剩余101项。
+- **读取来源：** 策略总表对应10行；当前main的HOME/EXP/ WATCH组件、只读API、Demo关系映射、关系证据模型、时间投影接口、探索会话迁移及相关调用链。精确路径/行段/Blob SHA见第二批报告。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行的code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段和来源谱系均增加本批报告指针。
+- **关键保留边界：** HOME→WATCH映射仍为Demo关系且明确Live不生效；EXP叙事/证据抽屉为本地状态，未定位布局偏好持久化；EXP分支模型为内存状态，Live会话/路径持久化未开放；关系边字符串保持UNVERIFIED_STRING_EDGE且关系详情API失败关闭423；时间投影API存在但通用Live未呈现时间线；通用Live跨对象比较未形成。以上不因路径定位而升级为实现或验收PASS。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第二批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `570c7099b93a64ebc9bd0b1b9f4c82e9a6a59113`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行功能/生产验证；未解除任何HOLD、NOT_VERIFIED、G-HOLD或专业Gate。
+- **下一动作：** 按策略总表原行序继续第三批，最多10项；B3 V1.42保持冻结。
