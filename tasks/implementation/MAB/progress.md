@@ -6609,4 +6609,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 策略表：仅更新HOM-014四个步骤1.4登记字段，提交`803e5e6a38066c24eaa99c6fac290a8eb4ae8934`；39列回读通过。
 - 本批未运行测试/E2E、未查询生产数据库、未访问Runtime、未修改代码/API/Schema/权限/生产数据/部署。执行方核验不代替正式Reviewer/Gate。
 - 本批结束：步骤1.4累计33/308。策略总表下一行HOM-015｜HOME与WATCH情境交接，准入字段为空，按原始行序继续。
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第三十二批｜HOM-015 HOME与WATCH情境交接
+
+- 起始HEAD：`a4843bafb9432ae9e435a88a75addbcf6d902af4`；起始进度33/308；PLAN V3.94。
+- 分类：第5类工程实现缺陷、设计依据完整；FE/BE/DATA部分实现，E2E无法验证。策略行工程差异与HOM-012共享HOME Live subject→PublishedPointer/WorkRevision映射缺口。
+- 现有ReturnAnchor证据：HomeDiscoveryStage.tsx Blob`76833f4e1f0047ea182af0cc3b24fb3372cfef12` L111-L117封装perspectiveKey/cardId/phase/chapter，L291-L317按focus/phase恢复卡片和轨道位置；watch-entry.ts Blob`25053cf98c53058c846d857c291f152d3f13c5a7`解析/构造精确WorkRef和安全站内ReturnAnchor；WatchGallery.tsx Blob`51ba93eb8ba40059a040885e0b1949223c2c60a9`保留锚点并提供返回来源链接。ReturnAnchor不是权限凭证。
+- 去重结论：HOM-012第二十九批已有限准入HOME源端唯一WorkRef适配；HOM-015不再新增第二套subject映射、ReturnAnchor API、表或状态存储。HOM-015只要求HOM-012实现时保留既有perspectiveKey/cardId/phase/chapter；其返回锚点和恢复行为在HOM-015独立验收中验证。
+- 责任边界：C-02由STC-02负责HOME源端、STC-05负责WATCH接收；完整目标端PublishedPointer/G5/rights重验、撤回失败关闭和Live E2E归STC-05。HOM-010 Live卡片和HOM-012 WorkRef适配完成前，不启用Live入口或使用Demo WorkRef。
+- 准入结论：`INHERIT_HOM012_SHARED_WORKREF_ADAPTER_NO_DUPLICATE_TASK; HOLD_C02_STC05_LIVE_E2E; KEEP_G229_AND_85_HOLD`。不新增独立实现任务；HOM-015保留独立ReturnAnchor验收要求。G229 G_HOLD_RETAINED、85 NOT_VERIFIED、A-G/E00跨域关系未闭合、E2E NOT_VERIFIED、正式Reviewer/Owner验收PENDING。
+- 独立报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十二批1项施工准入核验报告_20261217_V0.1.md`，提交`8cf630017beb150aa2aa90259ea99b4b479412c9`。
+- 策略表：仅更新HOM-015四个步骤1.4字段，提交`a121586b9ee2677ed60811dbc91f320579a28470`；39列回读通过。
+- 本批未运行测试/E2E、未访问生产数据库/Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer、Owner或STC-05签收。
+- 本批结束：步骤1.4累计34/308。策略总表HOM-016已在第二十六批完成，按原始行序跳过；下一项第一个未完成能力为EXP-001｜多入口自主探索。
 
