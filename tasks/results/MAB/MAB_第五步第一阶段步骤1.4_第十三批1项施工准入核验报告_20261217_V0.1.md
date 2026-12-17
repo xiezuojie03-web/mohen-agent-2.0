@@ -3,7 +3,8 @@
 - **能力项：** GL-011｜注册与登录入口
 - **核验日期：** 2026-12-17（UTC+8）
 - **执行依据：** 唯一施工计划 `tasks/implementation/MAB/PLAN.md` V3.74 §4.2第一阶段步骤1.4
-- **核验基线：** `main` HEAD `5a9b0070bc03d516912118597895e76cf248b065`
+- **原始核验基线：** `main` HEAD `5a9b0070bc03d516912118597895e76cf248b065`
+- **本轮独立复核基线：** `main` HEAD `bab6bb903e73affe384324bbe360b95aee497947`
 - **策略总表基线：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv` Blob `18edafdf16f7ee527bb5ef88bd124dd9817ab166`
 - **能力清单来源：** `tasks/results/MAB/STC06_墨痕全平台设计能力完整清单_20261212_V1.0.md`
 - **核验边界：** 只读核验与准入登记；不修改B3、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署、环境变量或费用；不执行注册/登录生产请求，不运行E2E/Live验证，不签发G0—G5 Gate。
@@ -34,7 +35,7 @@
 ### 2.3 DATA、身份与授权边界
 
 - `supabase/migrations/202610291300_users_auth.sql` Blob `f84c7fde2adaf78351f493f3a6292d07adf3c5ac`定义既有`public.users`账户表，包含user_id、email、username、password_hash、roles、status、created_at、updated_at；无需为基础注册/登录重复建账户表。
-- 注册Route向既有`public.users`写入账户与角色；本轮未发现该能力已形成完整的注册审计事件账、邀请码消费/撤销账或一体化账户恢复闭环。环境变量邀请码不是B3所定义的完整Invite领域对象，不得将二者等同。
+- 注册Route向既有`public.users`写入账户与角色；本轮未发现全局注册邀请码的独立使用/撤销账或注册事件审计。B3 A-04的Invite属于Project Membership邀请域，B3已记录该领域真实表、definer函数及追加审计回填（2026-12-10），不等于`MOHEN_INVITE_CODE`全局注册门禁。当前forgot/reset-password页面、API及迁移存在，密码恢复流程已实现；不得继续将“缺账户恢复流程”作为GL-011未实现依据。没有明确合同要求前，不新增全局邀请码使用账或注册审计模型。
 - Owner setup token属于受控首次开通凭证，不应暴露为普通公开注册表单字段；普通注册不得因此获得creator/operator/reviewer等特权角色。
 - 现有登录/注册代码及表结构不证明真实部署数据库角色、RLS/GRANT、生产模式或账户写入审计已经通过。
 
@@ -42,7 +43,7 @@
 
 本项不需要重建登录/注册系统。已存在的登录页面、注册页面、认证API、HttpOnly Session及public.users均应继承。当前可定点准入的B线最小范围为：
 
-**准入结论：`PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_LIVE_REGISTRATION_MODE_AND_INVITE_AUDIT_LIFECYCLE`。**
+**准入结论：`PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_PRODUCTION_REGISTRATION_MODE_UNVERIFIED`。**
 
 ### 3.1 本次准入范围
 
@@ -54,8 +55,8 @@
 ### 3.2 保留HOLD范围
 
 - 当前部署实际`MOHEN_REGISTRATION_MODE`及相关环境配置未核实；不据源码默认值宣称生产开放注册或邀请注册已通过。
-- B3 A-04所要求的完整Invite对象生命周期、接受前不授予权限、邀请码/邀请使用审计及完整注册审计尚未由本项有限准入覆盖；若后续需要新增数据模型或授权策略，须按相应Security/API/Persistence专业合同及专项权限另行核验。
-- 登录/注册真实浏览器往返、真实Cookie、数据库持久化、invite/open/closed模式正反测试均未取得本轮执行回执；E2E/Live保持NOT_VERIFIED。
+- B3 A-04的Invite对象是Project Membership邀请，B3当前已记录真实表/definer函数/追加审计；它不是注册API使用的`MOHEN_INVITE_CODE`全局门禁。GL-011不重建项目Invite域，也不新建全局邀请码使用账或注册审计模型；如Owner后续要求全局注册邀请的单次/多次使用、过期、撤销或审计，须作为独立需求评估。
+- 当前部署实际`MOHEN_REGISTRATION_MODE`及`MOHEN_INVITE_CODE`未核实；源码默认open不等于生产配置。登录/注册真实浏览器往返、真实Cookie、数据库持久化、invite/open/closed模式正反测试均未取得本轮执行回执；E2E/Live保持NOT_VERIFIED。
 - 不执行任何真实账户创建、登录、禁用、邀请、权限授予、生产配置读取或修改；不改变RLS/GRANT、DB连接身份、Runtime或部署。
 - GL-013的ProductLevel决策不是GL-011基础注册/登录入口的直接前置依赖；不得把GL-013的等级语义混入普通账户注册或角色授予。
 
@@ -70,7 +71,8 @@
 ## 4. 内部独立复核
 
 - 逐项对照原始能力清单、策略总表GL-011行、步骤1.2第四批路径报告、B3 V1.42 A-04/G-03及Security/API/Persistence合同，未发现需要重做B3或新增并列身份服务的依据。
-- FE缺口是邀请码字段未接入现有API，不等于认证API缺失；BE已具备模式分支，不等于当前部署模式已核实；public.users存在不等于注册审计与Invite生命周期完整。
+- FE缺口是邀请码字段未接入现有API，不等于认证API缺失；BE已具备模式分支，不等于当前部署模式已核实。现有忘记/重置密码链路已存在，不应重复建设；B3 A-04项目Invite与全局注册邀请码必须分开。
+- 本项仅准入FE注册表单可选邀请码输入，不触及注册模式环境配置、邀请码密钥、Owner首次开通、DB/Schema、RLS/GRANT或生产行为。此为执行方内部复核，不代替正式独立Reviewer签发。
 - 准入范围未越过现有API、Schema、RLS/GRANT、Session、生产配置或Owner权责边界。此为执行方内部复核，不代替正式独立Reviewer签发。
 - 未运行测试，故不将任何E2E、生产运行或账户生命周期标记为PASS。
 
