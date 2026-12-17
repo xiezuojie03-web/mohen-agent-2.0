@@ -6224,3 +6224,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **报告写入与纠错回读：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八批1项施工准入核验报告_20261217_V0.1.md`，初次创建提交 `dff6f88bb2203a548578116fe51da4b4a9de6c5a`；后续纠正核验基线HEAD占位符、B3 G-05/G-07定位及H-17历史H2与当前main回归边界，修订提交 `045466cf7116b7746db81d0d2ace31d17b3ff016`，新Blob `3b9ac0a674006404e71ef169fb7417a78a3b7d8d`；修订后回读已确认占位符消除、B3 Mapping位置和历史/当前main证据边界准确，准入结论及下一项GL-018保持一致。
 - **状态同步：** PLAN V3.70提交 `5f6036a793091fc5a901b926168c31da32a63d22`，Blob `61f7cf7e15ae5a6f848996f9577999a5ada2f1f2`；AUTHORITY_INDEX提交 `7e5810fe42c87905e70cbab0587ffaaf824ecb34`，Blob `43cae99c1edf8d2c031836b926c92f18d0062f3c`；CURRENT提交 `dcf2a6863a5e6ee7cbe64ed3647d40e1df2c29e8`，Blob `4071ded7f212c531ed6fe30233c0d41e8a692296`。PLAN/CURRENT/索引均更新为10/308，当前下一项GL-018；PLAN旧GL-017指针已修正。
 - **未执行/限制：** 未修改B3、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未运行E2E/生产测试；未签发G0—G5 Gate；未解除H-07/H-11、P1-02/E-04、G229/G-HOLD、A-G依赖待核实或正式Reviewer待签；未启动B线实际施工。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第九批GL-018无障碍与交互可达施工准入核验
+
+- **任务依据：** PLAN V3.69 §4.2第一阶段步骤1.4；严格按唯一策略总表原始行序，仅核验GL-018。
+- **起始main HEAD：** `1d0609d55151e88c58a6f46536def7d43051cbce`。
+- **入口文件：** AGENTS/PLAN/CURRENT/AUTHORITY_INDEX/TASK_EXECUTION_PROTOCOL按main重新读取；A线设计补充需定位具体缺项、继承已覆盖规则、检查依赖并完成专业一致性和独立复核，不因BE/DATA不适用而扩张为后端或数据库施工。
+- **能力来源：** 308项全平台设计能力清单V1.0（Blob `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`）GL-018明确包含“字体放大”；策略总表GL-018原始行（核验前Blob `9dec3fa888efd9a271db53bed06bc70704929505`）；第二步—第三步—第四步承接矩阵V0.3 Blob `16fc88c4fc282ce3c9bf72d5bf652626e725fbdf`；第四步I-1矩阵V1.0 Blob `8e6278d8943f07accb727012db64ecaca0d01662`。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；PDW-00 Blob `6f751cc54e1b584f26963b1159f5d6ca5aa5d815`；MOHEN_PRODUCT_EXPERIENCE_CONTRACT Blob `0db641a25048096aa31cf8e557489b5d3d06a536`；EXPERIENCE_CONTRACT Blob `9d001366ffaf8a262abc7883cc5885e0e15bc495`；R4原型Blob `0102249b419409ee6696347db81ce9527b0e9435`。键盘、焦点、ARIA/读屏、触屏、减少动效、窄屏及静态字号层级已有依据；明确缺口仅为用户字体放大行为、范围、恢复默认和放大后布局验收。
+- **当前main路径：** `apps/web/app/five-ui.css` Blob `6244a8040705c255def9d97605e9a4a21b6ec8ae`（静态字号Token、focus-visible、reduced-motion，无用户scale控制）；GlobalNav.tsx Blob `445599b78908d0cf774965cbf38b7e2e8548e3f5`；MohenHost.tsx Blob `dc02569d74e38bcf29cd48ebc1ba82385cd8d872`；E2E定义`stc01-global-shell.spec.ts` Blob `8107f3a2a913a419b837594f49aced4dbf662079`。当前测试覆盖焦点、ARIA、Escape和窄屏布局，不含字体放大级别/重排/恢复默认专项断言；本轮未运行测试。
+- **准入判断：** GL-018=`ADMIT_A_DESIGN_ONLY_LIMITED`。只准入A线补充字体放大设计依据，继承其余已覆盖无障碍规则；设计需明确浏览器缩放与应用内文字缩放边界、级别/默认/恢复、六工作面统一作用范围、放大后重排/溢出/焦点/读屏/窄屏验收、偏好保存边界。BE/DATA不适用；无证据要求新增API或数据库，不得预先扩张。A-G依赖保持待核实；正式独立Reviewer待签，A线成果关闭前必须完成专业一致性与独立复核。
+- **策略表写入：** GL-018四个步骤1.4字段填入原有39列；提交 `4bc1e80aa5fcc32e4b7e2a9fa1b97ec5f3adf4f7`，新Blob `c35bde3d72c1796e777572b633aa669793626f05`；提交后回读确认39列及四字段正确。
+- **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `072bc26bd0d1306c03e5d44e6403f41ae67b18e1`；回读Blob `002adb92a31351704fa58e06f469071d97cf3e8c`，确认A线有限准入和下一项GL-002。
+- **状态同步：** PLAN V3.70提交 `a8b2db3f1266f79806e6cd9a8b8e7b0a5b70d43f`，Blob `362b9b09061efda257be96d96d2d8f1204f1eb1c`；AUTHORITY_INDEX提交 `3d86fa3e945b9ec9a9dba7b1c2807aa313f06081`，Blob `c6d39cab2d0f495795dc208f3d0c08c09250cd20`；CURRENT提交 `e473c137fd042ab9a64c13ab51bdbad27b775822`并修正提交`15ec0d640435ae59ecaea50a725092d37fd6e8dd`，最终Blob `680355d06dc891d3bfba12c00190ee09cdbb3118`。PLAN/CURRENT/索引更新为11/308，下一项GL-002。
+- **未执行/限制：** 未修改B3、专业合同、代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未执行字体缩放实现、未运行E2E；未解除A-G依赖待核实、G229/G-HOLD或正式Reviewer待签；未释放FE/BE/DATA代码施工。
