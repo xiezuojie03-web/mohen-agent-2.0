@@ -4408,6 +4408,8 @@ ContextEnvelopeV1：
   "objectRefs": [],
   "sourceRefs": [],
   "evidenceRefs": [],
+  "rightsRefs": [],
+  "qualificationRefs": [],
   "returnAnchor": {},
   "contextVersion": 1,
   "expiresAt": "ISO-8601",
