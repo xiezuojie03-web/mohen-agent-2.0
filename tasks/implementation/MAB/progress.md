@@ -6147,3 +6147,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **策略总表登记字段纠偏：** 对GL-006/GL-007策略表回读时发现，原写入方式将四项登记内容并入最后一个CSV字段，未正确填充既有的`step1_4_admission_status`、`step1_4_admitted_scope`、`step1_4_hold_or_limit`、`step1_4_report_locator`四列。已按39列表头重新解析并定点修正两行，保持其他能力行不变；修正提交 `de5362c1ee8461cd265ee88830cfce06af6bd710`，Blob `0a62280088f9144f1bb098309d00d827d3acf98c`。回读确认GL-006、GL-007均为39列，四列值分别正确，报告定位正确。此前初次写入提交仅作过程记录，当前有效策略登记以本次修正Blob为准。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第四批GL-008单项施工准入核验
+
+- **任务依据：** PLAN V3.65 §4.2第一阶段步骤1.4；按策略总表原行序核验GL-008，不将GL-007分页续读或GL-009错误恢复重复计入本项。
+- **起始main HEAD：** `62b10919d234588405405d4c674cdbaaf9bfffc4`。
+- **专业合同：** 产品体验合同§10.2—§10.3；API_TOOL_CONTRACT §11.2—§11.3；SECURITY_ACCESS_CONTRACT §13.2—§13.3；PERSISTENCE_BINDING_CONTRACT §7。要求已读状态以服务端确认和持久化为准、当前Principal隔离、跨账户拒绝、客户端缓存不是真源。
+- **当前代码：** GlobalNav单条已读/全部已读处理函数体与H2基线相同；API PATCH从服务端Session派生Principal并验证请求；Repository单条更新按notification id+user_ref限定，全部更新按user_ref限定；app-transaction使用签名Session Token、SET LOCAL ROLE mohen_app_runtime和control.current_app_user_id()；H1 Migration强制RLS/Policy/GRANT边界。
+- **真实证据：** H2报告V1.0及E2E文件记录隔离PG17真实双用户、单条/全部已读、未读数持久化、跨用户修改404、账户切换；运行47089622097主CI、47089622216隔离PG17、47089622117 HTTP/Chromium均success。当前main的API/Repository/Migration/app-transaction/Session/Auth/测试文件与H2基线相同；GlobalNav read handlers也相同。
+- **当前main限制：** H2之后node-pg-client远端连接池上限、连接超时/空闲超时、keepAlive及只读重试配置发生变化，尚无当前main H2回归重跑证据；生产notifications为0、生产Receipt事件未运行。故E2E保持NOT_VERIFIED，不能标记CAPABILITY_COMPLETE或生产PASS。
+- **逐项结论：** GL-008=`INHERIT_NO_NEW_TASK`。不新增A/B/C代码施工；继承已实现的单条/全部已读FE/BE/DATA链和H2隔离PG17证据。当前main H2回归作为最终验收前置。分页续读归GL-007，错误恢复归GL-009。
+- **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `40bb64cf6d3ac83aba994e406df639ca02bd047d`。
+- **策略表写入：** GL-008行四个步骤1.4登记字段正确填入既有39列；提交 `e758eeb460c4343b0471186fc57f26caab394362`，Blob `927098df87c38e567972c9dcdd18ad65d75f6414`。
+- **状态同步：** PLAN V3.65提交 `c8f06d08706739de1119990c856b2c78b7ec60b5`；CURRENT提交 `536c44d90ab8c81863c7bd34bae0e3a010dd6033`；AUTHORITY_INDEX提交 `4f252ad35a33aac8bed6e5b13d81966e1b19a271`。下一项为GL-009。
+- **未执行/限制：** 未修改B3正文、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未执行当前main H2回归；未签发G0—G5 Gate；未解除G229/G-HOLD、E00、E2E NOT_VERIFIED或正式Reviewer待签；未启动A/B/C实际施工。
