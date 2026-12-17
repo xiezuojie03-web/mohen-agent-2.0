@@ -1,0 +1,9 @@
+{
+  "schema": "mohen.gate-contract-reference",
+  "schema_version": "2.0-target",
+  "architecture_generation": "mohen.six-stage.v1",
+  "canonical_rules": "specs/data-production/gates/gate-contracts.v3.json",
+  "contains_independent_rules": false,
+  "status": "DESIGN_TARGET_NOT_APPLIED",
+  "loader_migration": "Old loaders expecting inline gates must be adapted; do not merge two rule copies."
+}

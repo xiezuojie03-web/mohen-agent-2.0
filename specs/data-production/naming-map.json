@@ -1,0 +1,28 @@
+{
+  "schema": "mohen.naming-map",
+  "schema_version": "2.0-target",
+  "status": "DESIGN_TARGET_NOT_APPLIED",
+  "source_generation": "old-A-G-five-stage",
+  "target_generation": "mohen.six-stage.v1",
+  "logical_mapping": {
+    "old.D01.source": "D00/L0/G0",
+    "old.D02.carrier_reading": "D01/L1/G1",
+    "old.D02.material_understanding": "D02/L2/G2",
+    "old.L1.evidence": "L2",
+    "old.L2.world": "L3",
+    "old.L3.meaning": "L4",
+    "old.L4.read_model": "L5",
+    "old.L5.runtime": "L6",
+    "old.L6.participation": "L7",
+    "old.L7.living_culture": "L8"
+  },
+  "old_source_preparation_may_include_reading": "split by responsibility, not blind renumber",
+  "retired_new_generation_entry": "pipelines/data-production/executors/d01-source-intake.mjs",
+  "replacement_entries": [
+    "pipelines/data-production/executors/d00-source-intake.mjs",
+    "pipelines/data-production/executors/d01-carrier-reading.mjs"
+  ],
+  "physical_rename_authorized": false,
+  "physical_objects": "TO_VERIFY_IN_M0",
+  "legacy_pass_inheritance": false
+}

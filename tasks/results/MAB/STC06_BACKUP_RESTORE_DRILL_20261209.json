@@ -1,0 +1,95 @@
+{
+ "specialty": "MAB-STC06-BACKUP-RESTORE-DRILL-01",
+ "scope": "生产自管 Schema 全量导出 → 本机临时库还原 → 逐表行数/内容摘要比对",
+ "performed_at": "2026-12-09T02:23:14.451Z",
+ "finished_at": "2026-12-09T02:25:36.207Z",
+ "production": {
+  "server_version_family": "PostgreSQL 17.x",
+  "schemas": [
+   "control",
+   "evidence",
+   "identity",
+   "mab_backup",
+   "meaning",
+   "personal",
+   "public",
+   "publication",
+   "read_model",
+   "source",
+   "studio",
+   "world"
+  ],
+  "ledger_schema": "supabase_migrations"
+ },
+ "export": {
+  "format": "pg_dump custom",
+  "file": ".mohen/backup/drill-20261209T02231/database.dump",
+  "bytes": 1485573,
+  "sha256": "da0ffa45909346321327e948f814052861bebab2de180f306cdc3cf756c51194",
+  "tables": 125
+ },
+ "restore": {
+  "target": "本机 PostgreSQL 18 临时库（演练后删除）",
+  "database": "dropped_after_drill",
+  "role_stubs": [
+   "mohen_app_runtime",
+   "mohen_d00_grant_journal",
+   "mohen_editorial_operator",
+   "mohen_execution_authority",
+   "mohen_gate_authority",
+   "mohen_gate_signer",
+   "mohen_gate_signer_m5_machine",
+   "mohen_private_worker",
+   "mohen_producer"
+  ],
+  "note": "dump 不含集群级角色；策略定义引用角色以 NOLOGIN 空角色占位，仅用于还原策略定义，不赋予数据访问。"
+ },
+ "compare": {
+  "tables_prod": 125,
+  "tables_restored": 125,
+  "missing": [],
+  "extra": [],
+  "mismatched": [],
+  "catalog": {
+   "prod": {
+    "columns": 1311,
+    "constraints": 589,
+    "functions": 95,
+    "indexes": 251,
+    "policies": 160,
+    "tables": 125,
+    "triggers": 49,
+    "views": 2
+   },
+   "drill": {
+    "columns": 1311,
+    "constraints": 589,
+    "functions": 95,
+    "indexes": 251,
+    "policies": 160,
+    "tables": 125,
+    "triggers": 49,
+    "views": 2
+   },
+   "diff": {}
+  },
+  "migration_ledger": {
+   "prod": {
+    "migrations": 48,
+    "latest": "20261203104507"
+   },
+   "drill": {
+    "migrations": 48,
+    "latest": "20261203104507"
+   },
+   "identical": true
+  }
+ },
+ "limits": [
+  "本演练证明：自管 Schema 结构+数据可从 dump 完整还原且逐表一致。",
+  "不证明：Supabase 托管备份/PITR 保留周期（无 Management API 凭据，NOT_VERIFIED）。",
+  "不证明：Storage 对象字节（mohen-private-originals）可还原；对象字节不在数据库 dump 内。",
+  "不证明：生产库可原地恢复或可用于灾难切换；生产恢复仍须 Owner 授权。"
+ ],
+ "verdict": "BACKUP_RESTORE_DRILL_PASS"
+}

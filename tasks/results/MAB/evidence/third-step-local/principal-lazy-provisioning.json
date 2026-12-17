@@ -1,0 +1,43 @@
+{
+ "note": "只读GET /api/personal/principal 首次调用触发的Principal懒创建记录（脱敏，仅状态与ID，无凭据）。",
+ "checkedAtUTC": "2026-12-15T12:25:18Z",
+ "endpoint": "GET /api/personal/principal",
+ "qa": {
+  "status": 200,
+  "contentType": "application/json",
+  "location": null,
+  "summary": {
+   "ok": true,
+   "principal_id": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff",
+   "principal_status": "ACTIVE",
+   "link_status": "VERIFIED",
+   "row_version": 1,
+   "created": false,
+   "verified_at": "2026-12-09 03:26:41.410615+00"
+  }
+ },
+ "peer": {
+  "status": 200,
+  "contentType": "application/json",
+  "location": null,
+  "summary": {
+   "ok": true,
+   "principal_id": "a60ed09e-379c-4ca4-8f73-5d1a851f33bf",
+   "principal_status": "ACTIVE",
+   "link_status": "VERIFIED",
+   "row_version": 1,
+   "created": true,
+   "verified_at": "2026-12-15 12:25:18.079148+00"
+  }
+ },
+ "anon": {
+  "status": 401,
+  "contentType": "application/json",
+  "location": null,
+  "summary": {
+   "ok": false,
+   "reason": "login_required"
+  }
+ },
+ "disclosure": "peer为专用QA成员测试账号；该GET使其自身Principal被懒创建(created:true)；QA principal已于2026-12-09存在(created:false)；anon为401。未再重复调用，未修改其他对象。"
+}

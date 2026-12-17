@@ -1,0 +1,498 @@
+{
+  "schema": "mohen.production-registry",
+  "schema_version": "4.0-target",
+  "architecture_generation": "mohen.six-stage.v1",
+  "status": "ACTIVE_AUTHORIZED",
+  "activation": {
+    "enabled": true,
+    "reason": "M5 isolated local activation (MAB step 2 batch C): owner-authorized remediation scope on the local isolated database, D00-D05 enabled via the bound private-evidence adapters and the local execution authorizer; production deployment is not authorized by this status."
+  },
+  "authority": [
+    "governance/C2_MoHen_Humanistic_Data_OS_and_Dual_Skill_Architecture_V1.3.md",
+    "governance/C3_MoHen_Humanistic_Data_OS_Database_Architecture_V1.4.md",
+    "specs/data-production/MoHen_Data_Production_Protocol.md",
+    "specs/DATA_CONTRACT.md"
+  ],
+  "routing": {
+    "methods": "specs/data-production/method-binding-contract.json",
+    "gates": "specs/data-production/gates/gate-contracts.v3.json",
+    "route_decision_schema": "specs/data-production/schemas/method-route-decisions.schema.json",
+    "never_infer_handoff_from_first_output": true,
+    "partial_resume_requires_current_full_input_refs": true
+  },
+  "jobs": [
+    {
+      "job_id": "d00.source-intake",
+      "stage": "D00",
+      "data_layer": "L0",
+      "exit_gate": "G0",
+      "scope": {
+        "required": true,
+        "kind": "per-run explicit"
+      },
+      "implementation": {
+        "skill": "mohen-source-intake",
+        "executor": "pipelines/data-production/executors/d00-source-intake.mjs",
+        "adapter_binding": "pipelines/data-production/adapters/layer1-adapters.mjs",
+        "private_evidence_adapter_binding": "pipelines/data-production/adapters/private-evidence-adapters.mjs",
+        "gate_reviewer_binding": "m5-owner-reviewer-g0g1-producer"
+      },
+      "inputs": [
+        "research_intent",
+        "scope"
+      ],
+      "outputs": [
+        "source_asset"
+      ],
+      "control_outputs": [
+        "remediation_request"
+      ],
+      "write_scope": [
+        "L0"
+      ],
+      "qualification_write_owner": "independent-G0",
+      "method_binding": "specs/data-production/method-binding-contract.json",
+      "methods": [],
+      "execution_policy": {
+        "enabled": true,
+        "attended": true,
+        "unattended": false,
+        "batch": false,
+        "interactive": false,
+        "enable_requires": [
+          "user_engineering_authorization",
+          "M0_environment_and_bindings_verified",
+          "isolation_and_contract_tests_pass",
+          "no_formal_hold_bypass"
+        ]
+      },
+      "retry": {
+        "max_attempts": 3,
+        "retry_only": "transient infrastructure failure within identical immutable input snapshot",
+        "semantic_retry": false
+      },
+      "rollback": {
+        "required": true,
+        "policy": "close new route; only still-eligible old route; otherwise HOLD; never revive revoked cache"
+      },
+      "stop_conditions": [
+        "missing_binding",
+        "invalid_input",
+        "unapproved_profile",
+        "dependency_changed",
+        "qualification_missing",
+        "write_scope_conflict"
+      ],
+      "tests": "verification/arch-mig-prep-01/acceptance/scenario-contracts.csv"
+    },
+    {
+      "job_id": "d01.carrier-reading",
+      "stage": "D01",
+      "data_layer": "L1",
+      "exit_gate": "G1",
+      "scope": {
+        "required": true,
+        "kind": "per-run explicit"
+      },
+      "implementation": {
+        "skill": "mohen-carrier-reading",
+        "executor": "pipelines/data-production/executors/d01-carrier-reading.mjs",
+        "adapter_binding": "pipelines/data-production/adapters/layer1-adapters.mjs",
+        "private_evidence_adapter_binding": "pipelines/data-production/adapters/private-evidence-adapters.mjs",
+        "gate_reviewer_binding": "m5-owner-reviewer-g0g1-producer"
+      },
+      "inputs": [
+        "typed_artifact_refs",
+        "current_qualification_refs",
+        "dependency_snapshot",
+        "purpose",
+        "consumer"
+      ],
+      "outputs": [
+        "reading_unit"
+      ],
+      "control_outputs": [
+        "remediation_request"
+      ],
+      "write_scope": [
+        "L1"
+      ],
+      "qualification_write_owner": "independent-G1",
+      "method_binding": "specs/data-production/method-binding-contract.json",
+      "methods": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "execution_policy": {
+        "enabled": true,
+        "attended": true,
+        "unattended": false,
+        "batch": false,
+        "interactive": false,
+        "enable_requires": [
+          "user_engineering_authorization",
+          "M0_environment_and_bindings_verified",
+          "isolation_and_contract_tests_pass",
+          "no_formal_hold_bypass"
+        ]
+      },
+      "retry": {
+        "max_attempts": 3,
+        "retry_only": "transient infrastructure failure within identical immutable input snapshot",
+        "semantic_retry": false
+      },
+      "rollback": {
+        "required": true,
+        "policy": "close new route; only still-eligible old route; otherwise HOLD; never revive revoked cache"
+      },
+      "stop_conditions": [
+        "missing_binding",
+        "invalid_input",
+        "unapproved_profile",
+        "dependency_changed",
+        "qualification_missing",
+        "write_scope_conflict"
+      ],
+      "tests": "verification/arch-mig-prep-01/acceptance/scenario-contracts.csv"
+    },
+    {
+      "job_id": "d02.material-understanding",
+      "stage": "D02",
+      "data_layer": "L2",
+      "exit_gate": "G2",
+      "scope": {
+        "required": true,
+        "kind": "per-run explicit"
+      },
+      "implementation": {
+        "skill": "mohen-material-understanding",
+        "executor": "pipelines/data-production/executors/d02-material-understanding.mjs",
+        "adapter_binding": "pipelines/data-production/adapters/layer1-adapters.mjs",
+        "private_evidence_adapter_binding": "pipelines/data-production/adapters/private-evidence-adapters.mjs",
+        "gate_reviewer_binding": "m5-owner-reviewer-g2g5-producer"
+      },
+      "inputs": [
+        "typed_artifact_refs",
+        "current_qualification_refs",
+        "dependency_snapshot",
+        "purpose",
+        "consumer"
+      ],
+      "outputs": [
+        "material_observation"
+      ],
+      "control_outputs": [
+        "remediation_request"
+      ],
+      "write_scope": [
+        "L2"
+      ],
+      "qualification_write_owner": "independent-G2",
+      "method_binding": "specs/data-production/method-binding-contract.json",
+      "methods": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12",
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19",
+        "H20",
+        "H21",
+        "H22",
+        "H23",
+        "H24",
+        "H25"
+      ],
+      "execution_policy": {
+        "enabled": true,
+        "attended": true,
+        "unattended": false,
+        "batch": false,
+        "interactive": false,
+        "enable_requires": [
+          "user_engineering_authorization",
+          "M0_environment_and_bindings_verified",
+          "isolation_and_contract_tests_pass",
+          "no_formal_hold_bypass"
+        ]
+      },
+      "retry": {
+        "max_attempts": 3,
+        "retry_only": "transient infrastructure failure within identical immutable input snapshot",
+        "semantic_retry": false
+      },
+      "rollback": {
+        "required": true,
+        "policy": "close new route; only still-eligible old route; otherwise HOLD; never revive revoked cache"
+      },
+      "stop_conditions": [
+        "missing_binding",
+        "invalid_input",
+        "unapproved_profile",
+        "dependency_changed",
+        "qualification_missing",
+        "write_scope_conflict"
+      ],
+      "tests": "verification/arch-mig-prep-01/acceptance/scenario-contracts.csv"
+    },
+    {
+      "job_id": "d03.world-construction",
+      "stage": "D03",
+      "data_layer": "L3",
+      "exit_gate": "G3",
+      "scope": {
+        "required": true,
+        "kind": "per-run explicit"
+      },
+      "implementation": {
+        "skill": "mohen-world-construction",
+        "executor": "pipelines/data-production/executors/d03-world-construction.mjs",
+        "adapter_binding": "pipelines/data-production/adapters/layer1-adapters.mjs",
+        "private_evidence_adapter_binding": "pipelines/data-production/adapters/private-evidence-adapters.mjs",
+        "gate_reviewer_binding": "m5-owner-reviewer-g2g5-producer"
+      },
+      "inputs": [
+        "typed_artifact_refs",
+        "current_qualification_refs",
+        "dependency_snapshot",
+        "purpose",
+        "consumer"
+      ],
+      "outputs": [
+        "world_claim_revision"
+      ],
+      "control_outputs": [
+        "remediation_request"
+      ],
+      "write_scope": [
+        "L3"
+      ],
+      "qualification_write_owner": "independent-G3",
+      "method_binding": "specs/data-production/method-binding-contract.json",
+      "methods": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10"
+      ],
+      "execution_policy": {
+        "enabled": true,
+        "attended": true,
+        "unattended": false,
+        "batch": false,
+        "interactive": false,
+        "enable_requires": [
+          "user_engineering_authorization",
+          "M0_environment_and_bindings_verified",
+          "isolation_and_contract_tests_pass",
+          "no_formal_hold_bypass"
+        ]
+      },
+      "retry": {
+        "max_attempts": 3,
+        "retry_only": "transient infrastructure failure within identical immutable input snapshot",
+        "semantic_retry": false
+      },
+      "rollback": {
+        "required": true,
+        "policy": "close new route; only still-eligible old route; otherwise HOLD; never revive revoked cache"
+      },
+      "stop_conditions": [
+        "missing_binding",
+        "invalid_input",
+        "unapproved_profile",
+        "dependency_changed",
+        "qualification_missing",
+        "write_scope_conflict"
+      ],
+      "tests": "verification/arch-mig-prep-01/acceptance/scenario-contracts.csv"
+    },
+    {
+      "job_id": "d04.humanistic-discovery",
+      "stage": "D04",
+      "data_layer": "L4",
+      "exit_gate": "G4",
+      "scope": {
+        "required": true,
+        "kind": "per-run explicit"
+      },
+      "implementation": {
+        "skill": "mohen-humanistic-discovery",
+        "executor": "pipelines/data-production/executors/d04-humanistic-discovery.mjs",
+        "adapter_binding": "pipelines/data-production/adapters/layer1-adapters.mjs",
+        "private_evidence_adapter_binding": "pipelines/data-production/adapters/private-evidence-adapters.mjs",
+        "gate_reviewer_binding": "m5-owner-reviewer-g2g5-producer"
+      },
+      "inputs": [
+        "typed_artifact_refs",
+        "current_qualification_refs",
+        "dependency_snapshot",
+        "purpose",
+        "consumer"
+      ],
+      "outputs": [
+        "humanistic_finding_revision"
+      ],
+      "control_outputs": [
+        "remediation_request"
+      ],
+      "write_scope": [
+        "L4"
+      ],
+      "qualification_write_owner": "independent-G4",
+      "method_binding": "specs/data-production/method-binding-contract.json",
+      "methods": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12"
+      ],
+      "execution_policy": {
+        "enabled": true,
+        "attended": true,
+        "unattended": false,
+        "batch": false,
+        "interactive": false,
+        "enable_requires": [
+          "user_engineering_authorization",
+          "M0_environment_and_bindings_verified",
+          "isolation_and_contract_tests_pass",
+          "no_formal_hold_bypass"
+        ]
+      },
+      "retry": {
+        "max_attempts": 3,
+        "retry_only": "transient infrastructure failure within identical immutable input snapshot",
+        "semantic_retry": false
+      },
+      "rollback": {
+        "required": true,
+        "policy": "close new route; only still-eligible old route; otherwise HOLD; never revive revoked cache"
+      },
+      "stop_conditions": [
+        "missing_binding",
+        "invalid_input",
+        "unapproved_profile",
+        "dependency_changed",
+        "qualification_missing",
+        "write_scope_conflict"
+      ],
+      "tests": "verification/arch-mig-prep-01/acceptance/scenario-contracts.csv"
+    },
+    {
+      "job_id": "d05.read-model-publication",
+      "stage": "D05",
+      "data_layer": "L5",
+      "exit_gate": "G5",
+      "scope": {
+        "required": true,
+        "kind": "per-run explicit"
+      },
+      "implementation": {
+        "skill": "mohen-read-model-publication",
+        "executor": "pipelines/data-production/executors/d05-read-model-publication.mjs",
+        "adapter_binding": "pipelines/data-production/adapters/layer1-adapters.mjs",
+        "private_evidence_adapter_binding": "pipelines/data-production/adapters/private-evidence-adapters.mjs",
+        "gate_reviewer_binding": "m5-owner-reviewer-g2g5-producer"
+      },
+      "inputs": [
+        "typed_artifact_refs",
+        "current_qualification_refs",
+        "dependency_snapshot",
+        "purpose",
+        "consumer"
+      ],
+      "outputs": [
+        "world_projections",
+        "agent_contexts",
+        "story_seeds",
+        "discovery_paths",
+        "map_timeline_projections",
+        "evidence_pointers"
+      ],
+      "control_outputs": [
+        "remediation_request",
+        "invalidation_event"
+      ],
+      "write_scope": [
+        "L5"
+      ],
+      "qualification_write_owner": "independent-G5",
+      "method_binding": "specs/data-production/method-binding-contract.json",
+      "methods": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08"
+      ],
+      "execution_policy": {
+        "enabled": true,
+        "attended": true,
+        "unattended": false,
+        "batch": false,
+        "interactive": false,
+        "enable_requires": [
+          "user_engineering_authorization",
+          "M0_environment_and_bindings_verified",
+          "isolation_and_contract_tests_pass",
+          "no_formal_hold_bypass"
+        ]
+      },
+      "retry": {
+        "max_attempts": 3,
+        "retry_only": "transient infrastructure failure within identical immutable input snapshot",
+        "semantic_retry": false
+      },
+      "rollback": {
+        "required": true,
+        "policy": "close new route; only still-eligible old route; otherwise HOLD; never revive revoked cache"
+      },
+      "stop_conditions": [
+        "missing_binding",
+        "invalid_input",
+        "unapproved_profile",
+        "dependency_changed",
+        "qualification_missing",
+        "write_scope_conflict"
+      ],
+      "tests": "verification/arch-mig-prep-01/acceptance/scenario-contracts.csv"
+    }
+  ]
+}
