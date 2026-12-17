@@ -6400,3 +6400,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略总表：** 仅更新HOM-003原有39列中的四个步骤1.4字段；提交`e5bbfd6a97e2d051df7f05b680055f02e9a8c1ea`，回读Blob `df45f91d50027728b6e3b55581757885c98085aa`；确认39/39列、HOM-003四字段及报告定位一致。
 - **状态同步：** PLAN升级V3.79，提交`e44c59a074a739d0d82df7cdcce18b6e160373c4`，Blob `377b669b965ef581545bd984e7d0381aab747a27`；AUTHORITY_INDEX提交`39881b32425d4e8a1bd4402796ca7f9a2198b866`，Blob `018d31d6c7805619b1c1498fe6cfe1d4dc296e52`；CURRENT提交`b84f2d4065ef9129cc188585b574870429de42e1`，Blob `95e07c2e038d0b89fd2c0379e1bd093f3c821629`。步骤1.4累计19/308，下一项严格按策略总表原始行序为HOM-004。
 - **未执行/限制：** 未读取/写入生产内容或G5数据，未修改Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未调用Provider；未执行生产发布/G5资格变更；未运行E2E/Live；未解除G229/G-HOLD、85 NOT_VERIFIED、D-02 DEFER及正式Reviewer待签。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十八批HOM-004主题/作品卡片浏览
+
+- **任务依据：** PLAN V3.79 §4.2第一阶段步骤1.4；策略总表原始行序承接HOM-003后进入HOM-004，单项独立核验。
+- **起始main HEAD：** `887359cff53ab194eb5904153015bbb7ce9880b1`。
+- **设计依据：** B3 V1.42 HOME卡片/行为合同（§11.3.2—§11.3.6、B3-CL-ACC-001）。稳定cardId、typed objectRef@revision、source/evidence refs、qualification/rights、焦点/返回锚点；C-01传递精确引用并由EXP重验；C-02完整WATCH归STC-05。
+- **FE核验：** HomeCardViewModel已有稳定ID、typed objectRef、source/evidence、qualification和Demo隔离；HomeDiscoveryStage已实现Demo焦点、键盘/ESC和C-01参数，但Live卡片仍空。焦点浮层未完整展示evidenceRefs/rightsStatus/updatedAt。HOME全局适配器仅从demoCards解析焦点并硬编码DEMO，还重新合成demo source/evidence refs；未来Live卡接入后无法正确传递Live情境。
+- **边界核验：** HOM-003负责G5完整逐卡输入和topic隔离；HOM-004负责卡片ViewModel消费/呈现/焦点/C-01交接。C-02完整WATCH链路归STC-05，本项不得新增Watch API或替代STC-05验收。
+- **准入结论：** `PARTIAL_ADMIT_B_HOME_CARD_VIEWMODEL_FOCUS_AND_C01_HANDOFF_ONLY; HOLD_LIVE_CARD_INPUT_AND_WATCH_C02`。仅准入复用HomeCardViewModel/HomeDiscoveryStage消费HOM-003完整合格Live卡片，补齐rightsStatus/updatedAt/来源证据/焦点呈现，修复全局适配器按当前cards集合解析焦点并保留原始dataMode/typed refs，继承C-01 EXP交接；HOM-003 Live卡片输入未形成前继续空态。WATCH C-02完整业务接线归STC-05。
+- **内部独立复核：** 已对照原始能力清单、策略表、步骤1.2路径报告、B3和当前main；确认HOM-004不重复建设HOM-003 Feed，也不绕过Live数据HOLD；当前Demo交接不能替代Live端到端。此为执行方内部复核，不代替正式独立Reviewer签发。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十八批1项施工准入核验报告_20261217_V0.1.md`；创建提交`a440601f58b3d77b34cab7ca8647271aaea49fd4`，回读Blob `9feeb933bb921b5215a83a4b952f94b42637c908`。
+- **策略总表：** 仅更新HOM-004原有39列中的四个步骤1.4字段；提交`c92da1e15d03ef9dbe195082656e981aeaefeb59`，回读Blob `86a940b1587eeb90701170cc3e8b2d7df1d0330e`；确认39/39列、HOM-004四字段及报告定位一致。
+- **状态同步：** PLAN升级V3.80，提交`eeec4a9e14dd465c20d2b513f5b84533e35668d1`，Blob `a9b1053a175b84dae1aa9f964ea64cec727eb617`；AUTHORITY_INDEX提交`d3065f642bff76b7c54ac33c1fc3217cfb58941e`，Blob `72113af11338605089323daf45313e56fd6d9809`；CURRENT提交`55a1bb798acb10641de47e23f7a38042465b70af`，Blob `8e082c51add282132caa55ac07c1e5c68597d274`。步骤1.4累计20/308，下一项严格按策略总表原始行序为HOM-005。
+- **未执行/限制：** 未读取/写入生产卡片内容或G5数据，未修改Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未实现C-02 WATCH；未运行E2E/Live；未解除G229/G-HOLD、85 NOT_VERIFIED及正式Reviewer待签。
