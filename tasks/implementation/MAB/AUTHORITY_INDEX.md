@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V3.81是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V3.82是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -76,10 +76,10 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **下一任务：** 步骤1.4已于PLAN V3.66 §4.2第一阶段启动；截至PLAN V3.80已完成20/308项准入核验。GL-013保持`HOLD_OWNER_DECISION_REQUIRED`（第六批已核验）；GL-016保持`KEEP_UNVERIFIED_NO_NEW_TASK`；GL-017保持`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`；GL-018保持`ADMIT_A_DESIGN_ONLY_LIMITED`；GL-002保持`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`；GL-005保持`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`；GL-010/011/012分别保持既有有限准入及HOLD；GL-014第十五批保持第6类生产证据HOLD；GL-015第十六批保持PersonalDataGrant只读展示有限准入；HOM-003第十七批保持G5逐卡投影有限准入/真实卡片与关系证明HOLD；HOM-004第十八批结论`PARTIAL_ADMIT_B_HOME_CARD_VIEWMODEL_FOCUS_AND_C01_HANDOFF_ONLY; HOLD_LIVE_CARD_INPUT_AND_WATCH_C02`（仅准入卡片ViewModel/焦点/来源证据呈现、Live适配器修正和C-01交接；Live卡片输入依赖HOM-003，WATCH C-02归STC-05）。HOM-004报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十八批1项施工准入核验报告_20261217_V0.1.md`，策略总表四个登记字段已回读。下一项按策略总表原始行序为HOM-005。
+- **下一任务：** 步骤1.4已于PLAN V3.66 §4.2第一阶段启动；截至PLAN V3.82已完成21/308项准入核验。GL-013保持`HOLD_OWNER_DECISION_REQUIRED`（第六批已核验）；GL-016保持`KEEP_UNVERIFIED_NO_NEW_TASK`；GL-017保持`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`；GL-018保持`ADMIT_A_DESIGN_ONLY_LIMITED`；GL-002保持`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`；GL-005保持`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`；GL-010/011/012分别保持既有有限准入及HOLD；GL-014第十五批保持第6类生产证据HOLD；GL-015第十六批保持PersonalDataGrant只读展示有限准入；HOM-003第十七批保持G5逐卡投影有限准入/真实卡片与关系证明HOLD；HOM-004第十八批结论`PARTIAL_ADMIT_B_HOME_CARD_VIEWMODEL_FOCUS_AND_C01_HANDOFF_ONLY; HOLD_LIVE_CARD_INPUT_AND_WATCH_C02`（仅准入卡片ViewModel/焦点/来源证据呈现、Live适配器修正和C-01交接；Live卡片输入依赖HOM-003，WATCH C-02归STC-05）。HOM-004报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十八批1项施工准入核验报告_20261217_V0.1.md`，策略总表四个登记字段已回读。HOM-005第十九批结论`ADMIT_A_DESIGN_ONLY_LIMITED`，仅准入空间/地图、时间/演变、关系/比较知识组织视图及同一对象跨视图上下文保持的A线定点设计补充；不代表设计成果完成，不准入B线工程施工。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十九批1项施工准入核验报告_20261217_V0.1.md`，策略总表四个登记字段已回读。下一项按策略总表原始行序为HOM-006。
 
 
-### 4.3 进行中｜PLAN V3.79 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V3.82 §4.2第一阶段步骤1.4逐项施工准入
 
 - **任务目标：** 按能力ID核验设计依据、来源、代码定位、真实依赖、任务范围、验收证据、专业复核及专项权限；步骤1.1—1.3成果直接继承，不重复审查。
 - **每批输入：** PLAN当前状态；CURRENT当前任务块；唯一策略总表和承接矩阵中本批ID对应行；B3 V1.42对应稳定条款/Mapping/章节；本批涉及的完整专业合同定义、例外和验收条款；当前main关联代码/测试实体；必要Owner决策。只读取本批所需，不通读308项和无关专业合同。
@@ -91,7 +91,8 @@
 - **第九批已完成：** GL-018｜无障碍与交互可达，结论`ADMIT_A_DESIGN_ONLY_LIMITED`；只准入字体放大设计补充，继承键盘/焦点/ARIA/读屏/触屏/减少动效/窄屏既有规则，不释放FE/BE/DATA代码施工。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
 - **第十批已完成：** GL-002｜六工作面全局导航，结论`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`。仅准入/admin Server Component在读取Admin summary前进行服务端Session/Role授权；保留桌面四项/移动五项导航、Personal Space账户入口和既有角色；不新增导航偏好/审计Schema。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
 - **第十一批已完成：** GL-005｜全局搜索入口，结论`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`。继承第四步V1.0 §4.26/#L108的G5/Studio生产证据HOLD；真实搜索E2E及资格结果未验证，85触发状态NOT_VERIFIED、79生产证据HOLD；只登记补证路径，不执行任何生产请求/数据/事件，不改判PASS。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十一批1项施工准入核验报告_20261217_V0.1.md`；策略表四个准入字段已写入39列并回读。
-- **下一批：** 按策略表原始行序进入HOM-005｜多视图浏览；GL-013此前第六批已完成，不因数字相邻而重复插入；GL-010、GL-011、GL-012、GL-014、GL-015、HOM-003、HOM-004均已完成，不重做、不跳过。
+- **第十九批已完成：** HOM-005｜多视图浏览，结论`ADMIT_A_DESIGN_ONLY_LIMITED`；只准入A线定点设计依据补充，明确空间/地图、时间/演变、关系/比较视图及同一对象跨视图上下文保持合同；不代表A线成果完成，不准入B线FE/BE/DATA或生产操作。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十九批1项施工准入核验报告_20261217_V0.1.md`；策略总表四个步骤1.4字段已独立写入并回读。
+- **下一批：** 按策略表原始行序进入HOM-006｜多尺度内容组织；GL-013此前第六批已完成，不因数字相邻而重复插入；GL-010、GL-011、GL-012、GL-014、GL-015、HOM-003、HOM-004、HOM-005均已完成，不重做、不跳过。
 - **限制：** 准入结论不等于施工完成或能力验收；不解除G229/G-HOLD、NOT_VERIFIED、NOT_RUN、H-16或G0—G5专业Gate；不授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他专项权限。
 
 
