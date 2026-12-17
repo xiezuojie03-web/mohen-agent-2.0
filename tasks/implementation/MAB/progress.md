@@ -6376,3 +6376,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略总表：** 仅更新GL-015原有39列中的四个步骤1.4字段；提交`3270540e60de41471c56bffaca48d663dc507b57`，回读Blob `fdbe3db5725cc47f8c166c534daa4a28142f8517`；确认39/39列、GL-015四字段及报告定位一致。
 - **状态同步：** PLAN升级V3.78，提交`a7c1497101e9d6168ab379e645875e7e3349487c`，Blob `df719ce1b53fd2c8cd78e45cf5fd91f8896e5683`；AUTHORITY_INDEX提交`835d47438a7628c066412ca120c966ce3a2eb116`，Blob `918dbb1ac8700655b81395e0c2124fe390e347d0`；CURRENT提交`f4e37b745ae21a2fe88930a700f1b1d19257f913`，Blob `7847f384400a68dadc4997a811c7fb142459e7c9`。步骤1.4累计18/308，下一项严格按策略总表原始行序为HOM-003。
 - **未执行/限制：** 未执行Grant申请/激活/撤回，未读取生产个人数据，未修改代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未运行E2E/Live；未解除Grant默认DENY、G229/G-HOLD、85 NOT_VERIFIED及正式Reviewer待签。
+
+
+## 2026-12-17｜状态权威对账｜PLAN V3.79
+
+- **对账结果：** GL-015第十六批报告、策略总表四字段与progress已存在并回读；步骤1.4累计18/308，当前下一项HOM-003。
+- **GL-011当前结论：** `PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_PRODUCTION_REGISTRATION_MODE_UNVERIFIED`。密码恢复流程已存在；B3 A-04 Project Membership Invite域与MOHEN_INVITE_CODE全局注册门禁分开；生产注册模式未核实。此前报告/策略纠错已完成。
+- **PLAN：** V3.79提交`1f42ea7e99ade9e9a74f15ea7c69cd4e230dc81b`，Blob `a59da0b065e46a86fc8e59cf8f818f4fa8ab2b76`；当前累计18/308，下一项HOM-003。
+- **AUTHORITY_INDEX：** V3.79提交`da0eebe956e4b3fbf3470fc0823a47ef3cb0ceaa`，Blob `437c0f7fb23c821bda5f148bde8f39eb66d0aa08`。
+- **CURRENT：** V3.79提交`11ba9fc96b47fb4400decd1233361103256b80ea`，Blob `f81a6b4521f003eba7e03ff438a74908c383dfb3`。
+- **边界：** GL-014保持第6类Production Evidence HOLD；GL-015只准入PersonalDataGrant只读范围/状态展示与失败/空态区分，不开放生产Grant激活或跨工作面聚合；85 NOT_VERIFIED、79旧SEC别名映射未闭合、G229 G_HOLD_RETAINED、E2E/Live与正式Reviewer状态均保持。
