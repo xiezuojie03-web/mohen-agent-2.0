@@ -5761,3 +5761,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **补充完整性核验（V3.54同轮定点增补）：** 定向复核阶段B总报告V1.2及B3 V1.39目录结构后，进一步在PLAN中明确阶段B已完成并经Owner签署、阶段A已完成、阶段C当前状态；补充STC-01—06与B3 G/H/X/S/A/P/W/C/M5施工单元的责任映射，明确阶段B报告承载B0—B5阶段交接证据、B3承载STC详细施工要求。未复制B3施工图正文或重做阶段B成果。更新后PLAN Blob SHA：`1a532da717437587ea522b4b27bdeb689367c81d`；不改变V3.54版本、第五步授权和当前唯一下一任务。
+
+
+## 2026-12-17｜PDW阶段B原B3定点修正｜第一步“还原文件体系”完成
+
+- **任务依据：** PLAN V3.56 §3.3阶段B原B3工作项；当前仅完成第1/5步“还原文件体系”，不重开阶段B、不重审B0—B2、不重审已签收PDW阶段A。
+- **起始main HEAD：** 32758123122c971a2630d65a8944e09d6b232e6e。PLAN Blob 717d7a97ae5048ee9fd71e5de7a0f94e78e63f87。
+- **主要输入：** AGENTS 4912376c9a5c064f151ba6be080ebc84e7e1c80d；AUTHORITY_INDEX起始Blob 556255f178f909c65b3dd52fc12f21aa7a0edf02；CURRENT起始Blob f138af09df98822f8f8f8109c8f40da12d4e0331；TASK_EXECUTION_PROTOCOL 10f5f437b7852855e6b3f03b5e08ec10c8ace419；B3 V1.39起始Blob 9765a49514d01fb382b7129dd12a47f2a2044e4b。
+- **核查范围：** MHKA-00—05；MHKA-02唯一详细体验下位合同；D00—D05专业标准目录、生产协议、DATA、Gate、资产生命周期、Agent/方法、体验运行、API、安全、持久化及工程衔接合同；B3 §§3/9/11/13/19；阶段B总报告、B0.2专属报告及PDW融合历史报告。
+- **核心结果：** 已还原治理入口、MHKA唯一职责、专业合同分工、B3施工转译责任、阶段B签署成果及PDW来源的完整关系；确认B3不是上位架构/专业合同权威，§19是B3内部受控补充；确认PDW阶段A不重审，MAB第五步仍为独立STC-06授权任务。
+- **重要历史校准：** B0.2报告2026-12-02的PDW产品目标原则保留为历史决策证据；MHKA-02 §14及唯一详细体验下位合同于2026-12-03完成正式吸收，构成当前产品体验规范链。AGENTS中的MAB-PDW-RETRANSLATION-01例外仅在其任务/另行授权STC范围生效，不提升PDW为全局规范权威。
+- **发现的待后续处理指针：** B3文件头仍指向PLAN V3.25；B3 §1.4含历史SHA冻结表，若干MHKA/合同SHA与当前main不一致；阶段B报告旧B3.1—B3.8记录原38项历史版本，当前B3已为V1.39/40项；AUTHORITY_INDEX/CURRENT起始时仍指向PLAN V3.54及第五步任务。本轮已将阶段B报告更新至V1.3 §B3.9，并同步AUTHORITY_INDEX/CURRENT，不修改B3正文或专业合同。
+- **正式输出：** tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md V1.3 §B3.9；保持唯一阶段B报告，不新建平行成果。
+- **同步提交：** 阶段B报告 74ba83b16a743c6cf4a112a026e2e4c7590d67f3；AUTHORITY_INDEX 3007181a3d417f03d6ae9195b863615c142066ae；CURRENT e6b486edf6fb640beedc59b54c618f63838c0d8a。
+- **边界：** 未修改B3正文、MHKA、专业合同、PDW签收文件、应用代码、API实现、数据库/Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、CI或部署；未解除任何HOLD/DEFER/NOT_RUN/NOT_VERIFIED。
+- **下一步：** PLAN V3.56 §3.3第2项“逐专业对照”；按专业领域和具体设计事项定向读取完整定义、例外、引用及验收条款，不按文件篇数机械比较，不提前执行第三步权威归属裁决。
