@@ -6126,3 +6126,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略表写入：** 唯一策略总表GL-006行新增步骤1.4四个登记字段；提交 `5466e0d02efaf89ea1cd939a169424717543759c`，新Blob `1a4c29d82970d9b12eb0e06febf1113af29f4f76`。
 - **状态同步：** PLAN V3.63提交 `4e234cc240643100e2403682290437660c0bd132`；CURRENT提交 `675011d362f7b2671cc42cf42607e3d5c79e0246`；AUTHORITY_INDEX提交 `b83d85857bd7b00442b5a5893e384cf8f5bcfe81`。本批下一项改为GL-007，须独立核验API/SECURITY/PERSISTENCE合同及H1/H2证据与当前main实现/真实运行证据。
 - **未执行/限制：** 未修改B3正文、MHKA/专业合同定义、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未执行测试；未签发G0—G5 Gate；未解除G229/G-HOLD、E00、E2E NOT_VERIFIED；未启动A/B/C实际施工。
+
+
+- **同步纠偏补记：** 回读发现CURRENT顶部唯一计划指针仍保留V3.61，AUTHORITY_INDEX下一任务指针仍指向GL-006；已分别定点修正并回读。CURRENT指针纠正提交 `1b49ba0d980f4f3fa890d098ae80912ec2501ca5`，最终Blob `231cfa96f6a0cbeeb686dd7648e56c5f448f88c3`；AUTHORITY_INDEX路线纠正提交 `258f9bc1ac53f0a06ec8218c3558c5e25cd5df52`，最终Blob `1ec32e99b4d2cf586c924056539ff26e41df85f9`。现三份状态文件均指向PLAN V3.63及GL-007下一项。
