@@ -6015,3 +6015,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `1881c29b15f373efdb001fa3a8b32c0185e50a24`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未签发/撤销Gate、写入研究资产、验证生产服务或执行功能测试。
 - **下一动作：** 按策略总表待定位记录原行序继续第十一批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第十一批10项
+
+- **起始main HEAD：** `e1ba0ee8b518712d9ea742c5dd631daf19c0e56d`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表待定位记录原行序完成第十一批10项。
+- **范围：** AST-006、AST-007、AST-008、AST-010、AST-009、AST-011、AST-015、AST-001、AST-013、AST-014；累计110/121，剩余11项。
+- **读取来源：** ProjectNotebook、Studio Asset Repository/API、Director Plan API、Media Candidate/Selection API、WorkRevision API、ResearchTask/brief asset关联、参与反馈候选与撤回路径及相关迁移。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段及来源谱系增加本报告指针。
+- **关键保留边界：** relation_hypothesis/humanistic_insight/research_collection仅有通用资产类型映射；media selection API固定HOLD；public/studio director plan模型不同；work revision与asset revision分离且正式作品链HOLD；参与反馈仅生成consented candidate，未定位持久化/撤回级联；跨项目asset reuse仅Repository层有方法，Studio UI/API未接。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第十一批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `610bd7ce13dec6fc8c8473fd305adc29409e9828`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行资产创建、媒体选择、作品发布或参与反馈写入。
+- **下一动作：** 按策略总表待定位记录原行序继续第十二批，最多10项；B3 V1.42保持冻结。
