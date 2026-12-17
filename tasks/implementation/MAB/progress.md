@@ -6243,7 +6243,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 ## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十批GL-002六工作面全局导航施工准入核验
 
-- **任务依据：** PLAN V3.70 §4.2第一阶段步骤1.4；严格按唯一策略总表原始行序，仅核验GL-002。
+- **任务依据：** PLAN V3.71 §4.2第一阶段步骤1.4；严格按唯一策略总表原始行序，仅核验GL-002。
 - **起始main HEAD：** `93f59434f0e6675441ad083c3a55386350bf7de9`。
 - **入口文件：** AGENTS/PLAN/CURRENT/AUTHORITY_INDEX/TASK_EXECUTION_PROTOCOL按main重新读取；B线只释放可由B3与当前main直接证明的定点差异，不因E2E未验证推断未实现。
 - **继承来源：** 策略总表GL-002原始行（核验前Blob `688713a6fd5406923b553abe8ff61d54fd73d3db`）；第二步—第三步—第四步承接矩阵V0.3 Blob `16fc88c4fc282ce3c9bf72d5bf652626e725fbdf`；第四步I-1能力级B3审查矩阵V1.0 Blob `8e6278d8943f07accb727012db64ecaca0d01662`。
@@ -6253,10 +6253,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **不扩张的数据边界：** public.users roles/status与可撤销Session已存在（迁移Blob `f84c7fde2adaf78351f493f3a6292d07adf3c5ac`）；B3明确无导航业务Schema，导航映射为呈现配置。不得新增导航偏好/入口配置/导航审计表或角色字段。API-007 operator-only路由未被GlobalNav/AdminWorkbench当前路径调用，不能仅凭表面角色差异判缺陷，不改其授权边界。
 - **测试定义：** stc01-global-shell E2E Blob `8107f3a2a913a419b837594f49aced4dbf662079`；stc02-exp-session-owner-only E2E Blob `80fdfd45182a06123550b68c8e0ca51156fc179e`。本轮未运行测试、未取得真实运行回执，E2E仍NOT_VERIFIED。
 - **准入判断：** GL-002=`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`。只准入/admin服务端页面在readProductionRelationSummary前使用现有Session/当前数据库角色服务端验证；匿名/普通member不得获得Admin summary；operator/reviewer按现有角色范围访问。保留导航布局，不新增角色、Schema、Grant/RLS或其他工作面修改。A-G依赖未闭合、G229 G_HOLD、85 NOT_VERIFIED、正式Reviewer待签均保留。
-- **策略表写入：** GL-002四个步骤1.4字段填入原有39列；提交 `1471e2c4f3c7bf19369428eaf499d2cbb5405462`，新Blob `d43f89d8de8729f712e432ad74147727c1cee44f`；提交后回读确认39列及四字段正确。
-- **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `56de99b5d4441b29fc185d959e530147f4a0bf13`；补入策略写入SHA的修订提交`0da4321b12b56bb8022bcbe822e831146bf4dc40`，最终Blob `b428b1f7a87a9d5565236c411c17d0e3e68b87ae`；回读确认无占位符。
+- **策略表写入与定位纠正：** GL-002四个步骤1.4字段首次写入原有39列；提交 `1471e2c4f3c7bf19369428eaf499d2cbb5405462`，Blob `d43f89d8de8729f712e432ad74147727c1cee44f`。后续补充Session撤销检查受`MOHEN_REVOCABLE_SESSIONS_ENABLED`条件控制、并纠正API_TOOL §10.2/PERSISTENCE §6.1与当前Admin合同定位的差异；修订提交 `feeca4191eef4d119a40a733368d017b5df69329`，最终Blob `d3eb6483dc17b9fb627f7e6d7026927753ff630e`；回读确认四字段与报告一致。
+- **报告写入与独立纠错：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `56de99b5d4441b29fc185d959e530147f4a0bf13`；补入策略写入SHA提交`0da4321b12b56bb8022bcbe822e831146bf4dc40`，Blob `b428b1f7a87a9d5565236c411c17d0e3e68b87ae`；后续纠正执行依据为PLAN V3.71、auth.ts撤销检查条件及API/Persistence合同章节定位，修订提交`1cd13a82c87245a31fa4e50c5972b7309f7193c2`，最终Blob `3f5df1bc2aace806f7a938fbbf39888af1245880`；修订后回读确认。
 - **状态同步：** PLAN V3.71提交 `35670fd01ec001635b0da29568fef30a798855ca`，Blob `c63927fc56c21ce28622384828c8d158774c3838`；AUTHORITY_INDEX提交 `9f59ead0f5535500cc67cc329c4440c5b4012c58`，Blob `dc13a623ce2ad3ff6e2bb1117018993e8782c587`；CURRENT提交 `184206c1fa1ad2d6def79f8ad9e486f267a3cb3d`，Blob `5855e013310c6787ce2578d3f6568cb5beebb8cc`。PLAN/CURRENT/索引更新为12/308，下一项GL-005。
 - **未执行/限制：** 未修改B3、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未运行E2E/生产测试；未签发G0—G5 Gate；未解除A-G依赖待核实、G229/G-HOLD、85 NOT_VERIFIED或正式Reviewer待签；未执行B线实际修复。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜GL-002/GL-005状态对账与PLAN指针修正
+
+- GL-002第十批报告与策略总表已完成独立复核和定位纠错；准入结论保持`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`，仅限`/admin`页面在读取summary前进行服务端Session/Role校验，不修改导航、不新增Schema、不改变角色/Grant/RLS。
+- GL-005第十一批报告与策略总表已回读确认；结论保持`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`，只登记真实Production补证路径，不执行任何生产请求、数据或事件。
+- PLAN原正文已显示13/308、下一项GL-010，但“当前下一任务”字段残留GL-002；本次统一修正为GL-010，并升级PLAN V3.73。AUTHORITY_INDEX、CURRENT同步引用V3.73。
+- **最终状态同步：** PLAN V3.73提交`c897b126266bfc3d3101b9e0aa18b558be785207`，Blob `6ae11df553ae25f3eb14884a5b8c8bb6e8018059`；AUTHORITY_INDEX提交`f0e93ebdc18bf34bd9433133afd14fa0affd918a`，Blob `ec093d5c1e6e0641d82a6a49c904ada999b39784`；CURRENT提交`d108f91adc48ba3e2d14327e920fbf5fc1a21b67`，Blob `a59c911de9ce51b07685ad349654f734ce0e5543`。步骤1.4累计13/308，当前下一项GL-010。
+- **未执行/限制：** 未修改B3、专业合同、代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；GL-002未实施代码修复，GL-005未执行生产补证；E2E及生产证据状态不变。
 
 
 ## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十一批GL-005全局搜索入口生产证据HOLD核验
