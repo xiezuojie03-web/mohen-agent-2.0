@@ -6575,4 +6575,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 策略表：仅更新HOM-002四个步骤1.4字段，提交`7c418a9f8785613c45b2e172a2a96ce9853c23ee`；39列回读通过。
 - 本批未查询生产数据库、未访问运行时、未发起请求、未运行测试、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer/Gate。
 - 本批结束：步骤1.4累计30/308。策略总表中HOM-002之后的HOM-007/008/009/010/011/016及HOM-001均已完成，均不重复；下一项严格按原始行序进入第一个未完成的HOM-012｜WATCH观看入口。
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第二十九批｜HOM-012 WATCH观看入口
 
+- 起始HEAD：`2404ab4bfa1ae72c11cb1e3396da52079653e8a1`；起始进度30/308；PLAN V3.91。
+- 分类：第5类工程实现缺陷、设计依据完整；FE/BE/DATA部分实现，E2E无法验证。B3 V1.42当前定位B3-CL-RUNTIME-001、§3.1/§3.7/附录C.2（Blob`7a82f6410396a44193484311eafc095c3b4c95ee`）；第四步II-2逐项矩阵Blob`f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`，内部复核Blob`ba548a67f68db00b29e75b37209ea52ff7cbb9ed`。正式独立Reviewer签署及Owner验收仍PENDING。
+- 工程证据：步骤1.2第二批代码路径报告Blob`7e74eae43e3a31f5326d07870530714ab9f21eea`；HomeDiscoveryStage.tsx Blob`76833f4e1f0047ea182af0cc3b24fb3372cfef12`（L103-L118使用linkForHomeSubject Demo映射；L348-L350仅演示绑定作品显示入口）；watch-demo-links.ts Blob`cd6a1a8e9498992d4b2962c041449ebd47672ebf`明确Live不生效；watch-entry.ts Blob`25053cf98c53058c846d857c291f152d3f13c5a7`已有buildWatchHref；WatchGallery.tsx Blob`51ba93eb8ba40059a040885e0b1949223c2c60a9`按精确work/revision重验；published route Blob`4c5414668941eb72b46f055442211ff4c46e1908`复用listWatchEligible；publication.ts Blob`324e529f98f4d121082eba9b9b2f0e34ff9d9a83`已有唯一合格目录。
+- 责任边界：B3 §11.3.6规定C-02完整接线不由STC-02独立完成；附录C.2明确STC-02负责HOME源端、STC-05负责WATCH接收。HOM-010第二十四批只准入HOME公开作品最小元数据卡片，C-02完整交接仍HOLD；HOM-015是独立HOME/WATCH情境和返回恢复能力，本批不预做。
+- 准入结论：`PARTIAL_ADMIT_B_HOME_WATCH_WORKREF_SOURCE_ADAPTER_ONLY; HOLD_C02_WATCH_TARGET_ACCEPTANCE_STC05; HOLD_G229_AND_85_PRODUCTION_RELEASE`。仅准入HOME源端消费HOM-010 Live公开作品卡片携带的精确WorkRef(work_id,revision_id)，复用buildWatchHref构造入口；不从知识对象ID/主题/Demo subject推导作品身份；保留既有视角/card/phase参数，不改ReturnAnchor语义；不修改WATCH目标端。
+- 依赖与限制：HOM-010 Live卡片实际完成前不得接入虚构WorkRef；C-02目标端接收、PublishedPointer/G5/rights重验、撤回失败关闭和端到端验收归STC-05；HOM-015上下文/ReturnAnchor恢复另行核验。G229保持G_HOLD_RETAINED，85历史触发NOT_VERIFIED，A_G=G/E00待核实，不推定无依赖；E2E NOT_VERIFIED。不得修改WatchGallery/API/PublishedPointer/WatchSession，不新增API/Schema/Migration/RLS/GRANT/Storage，不做生产数据/事件/Runtime/Provider/部署操作。
+- 独立报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二十九批1项施工准入核验报告_20261217_V0.1.md`，提交`1716582219547e59326c7528b176d17a534b71bb`。
+- 策略表：仅更新HOM-012原有四个步骤1.4字段，提交`b364fb5c38fd1b1fa01e5911405d3ffa0dcbb4be`；回读核对39列、能力ID、状态、范围、限制、报告定位。
+- 本批未运行测试/E2E、未查询生产数据库、未访问Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer、Owner或STC-05签收。
+- 本批结束：步骤1.4累计31/308。策略总表下一行HOM-013｜Studio创作入口尚未完成准入核验，按原始行序继续。
