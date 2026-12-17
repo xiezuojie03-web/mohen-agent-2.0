@@ -10,10 +10,10 @@
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
 - V1.21历史main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
 - **长期工程约束：墨痕2.0不是重新开发M5。** M5既有代码、服务、数据库对象、Runner/Registry、业务状态机、发布链和生产数据必须先核对并优先KEEP/ADAPT；PDW是产品体验升级与既有能力接续，只有证据确认真实缺失时才ADD。
-- PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果为本专项产品体验验收依据；MHKA-00—05及专业合同作为技术约束，不得静默缩减PDW体验
+- PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果及R4依Owner决策MAB-PDW-RETRANSLATION-01仅作为本专项产品体验验收依据；全局产品语义权威为MHKA-02及其唯一详细体验下位合同；MHKA-00—05及专业合同继续承担技术约束。
 - **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-17现状。§13.3—§13.9、§14、§18.2和§18.5中的工程事实仍须连同各自证据日期、提交和验证范围阅读，不得仅因位于后部章节就视为2026-12-17实时事实；本次第四步不刷新生产代码、数据库、API、权限或运行证据。较早章节的设计目标继续有效，但与物理实现冲突时必须区分设计目标与实际状态。
 
-- 本轮修订日期：2026-12-14
+- 本轮修订日期：2026-12-17
 - V1.40增量（PLAN §3.3原B3第四步定点修正）：按第三步V1.10 §B3.11六项权威归属判定，在原有章节位置校准产品语义权威、PDW任务级体验验收例外、ContextEnvelope字段责任、API目标合同与当前Route事实边界、当前入口指针及C-06 Host/Adapter/Runtime证据层级；不重构B3章节、不新增Mapping、不修改MHKA/专业合同/PDW签收成果/代码/数据库/权限/Runtime/部署，不解除任何HOLD/DEFER/NOT_VERIFIED。
 - V1.39增量（生产证据数量复核修正）：依据第三步生产差异定向核查台账及第五步准备审查报告，修正KNO-013为97条world.claim_revisions（均缺epistemic_status，8条asserted_time_json非空），不再误记为0；修正KNO-016为89条relation_claims且time_scope/space_scope为空对象；补充KNO-015生产world.events为0、world.changes为55，KNO-019为14条today_photo且space_scope为空，KNO-018历史空间主张为0、98/106实体仅有textual_position且MaterialEvidence空间适用字段全空。仅校正证据数量/边界，不改变设计结论，不解除HOLD。
 - V1.38增量（MAB第五步第六批设计补充）：新增§19.19 KNO-004 D03世界建构工作台、§19.20 KNO-005 D04人文发现工作台及§19.21跨阶段独立资格/恢复/消费边界；明确W01—W10/A01—A12专业方法、N01—N06技术作业、G3七用途/G4五用途、M5六阶段Gate物理映射、Adapter PASS与Gate PASS的差异，以及当前W07/A06窄实现限制。生产HOLD不解除；仅修改B3文档。
@@ -4389,13 +4389,11 @@ ReturnAnchorV1：
 - 仅允许站内安全路径；不得包含session token、授权密钥或个人秘密。
 - 返回锚点用于恢复体验，不构成权限或资格。
 
+**ContextEnvelope权威与责任：** 其跨工作面产品语义以MHKA-02及`MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §2.3为准；AGENT_CONTRACT仅定义Agent Context Projection；API_TOOL_CONTRACT负责序列化、校验、鉴权和传输；MHKA-05及授权专业合同负责机器字段、服务端权限重核、持久化与Runtime。该封套不是权限Token，客户端Actor引用不得替代服务端Session派生。
+
 ContextEnvelopeV1：
 
 ~~~json
-
-**ContextEnvelope权威与责任：** 其跨工作面产品语义以MHKA-02及`MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md` §2.3为准；AGENT_CONTRACT仅定义Agent Context Projection；API_TOOL_CONTRACT负责序列化、校验、鉴权和传输；MHKA-05及授权专业合同负责机器字段、服务端权限重核、持久化与Runtime。该封套不是权限Token，客户端Actor引用不得替代服务端Session派生。
-
-
 {
   "schemaVersion": 1,
   "envelopeId": "uuid",
