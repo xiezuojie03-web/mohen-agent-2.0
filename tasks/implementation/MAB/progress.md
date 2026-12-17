@@ -6002,3 +6002,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **批次结果提交：** `eb5f7eb0b85610fb0a7c4f3f3befde53fbcf6a82`。
 - **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未执行治理动作、Live任务执行或生产验证。
 - **下一动作：** 按策略总表待定位记录原行序继续第十批，最多10项；B3 V1.42保持冻结。
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.2代码路径定位｜第十批10项
+
+- **起始main HEAD：** `4387ce47daffa5a0f9e21d9594100aeb810a8959`。
+- **任务依据：** PLAN V3.60 §4.2第一阶段步骤1.2；按策略总表待定位记录原行序完成第十批10项。
+- **范围：** MOH-019、GAT-004、GAT-005、GAT-006、GAT-007、GAT-008、GAT-009、GAT-010、AST-003、AST-005；累计100/121，剩余21项。
+- **读取来源：** Host跨工作面状态刷新与六adapter实现；G3/G4独立资格检查、D05 L5发布、Independent Gate service/runtime/decision/current/revocation handlers、gate-authority Repository及迁移；Studio ProjectNotebook、资产API/Repository。
+- **结论：** 本批10/10项已定位直接仓库路径；策略总表对应10行code_path_locator_status更新为REPO_PATH_LOCATED，FE/BE/DATA证据字段及来源谱系增加本报告指针。
+- **关键保留边界：** Host跨面task-state订阅未接；G3/G4 checker代码存在不等于生产Reviewer部署/签发；D05 L5 publication默认HOLD；Independent Gate runtime默认disabled且Production Web route永不生效、部署凭据未核验；Gate状态/签发/撤销受独立Reviewer与Signer权限约束；ProjectNotebook不传source_refs，证据型资产会被拒绝；时空候选缺专用结构化表单/验证链。
+- **写入：** 策略总表更新10行；新增报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第十批10项代码路径定位报告_20261217_V0.1.md`；同步AUTHORITY_INDEX §4.1及CURRENT。
+- **批次结果提交：** `1881c29b15f373efdb001fa3a8b32c0185e50a24`。
+- **未执行：** 未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未签发/撤销Gate、写入研究资产、验证生产服务或执行功能测试。
+- **下一动作：** 按策略总表待定位记录原行序继续第十一批，最多10项；B3 V1.42保持冻结。
