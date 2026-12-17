@@ -6098,3 +6098,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略表最终写入：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`更新5项行，308行总量不变；提交 `9ea6ecbeefa59c560d66961795767fb77bcfddca`；Blob `2b0a0b503980388a27b9cab6ecdf206cbd9b6f39`。独立回读确认5项成熟度、B3定位、来源谱系和设计缺口字段。
 - **保护边界：** 未修改B3正文、MHKA/专业合同、承接矩阵、应用代码、API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未解除任何HOLD/NOT_VERIFIED/G-HOLD；未签发Gate；未启动A/B/C实际施工。
 - **下一步：** 按PLAN V3.60 §4.2进入第一阶段步骤1.3｜308项策略总表复核；步骤1.1的5项来源核查结论作为输入，不代替步骤1.3，也不自动触发步骤1.4或实际施工。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第一批3项施工准入核验
+
+- **任务授权与起始HEAD：** Owner授权按PLAN V3.61 §4.2第一阶段步骤1.4分批开展逐项施工准入核验；起始main HEAD为`cdbd0a5c9183f005f951f2a268eb281c74035484`。执行中按状态同步将PLAN更新为V3.62，步骤1.4任务顺序和准入规则未改变。
+- **固定入口读取：** AGENTS Blob `21a1ca1e09068e783ad797e98729c8d2aabfbc8c`；PLAN V3.61起始Blob `76db1c129b31cbc690ee4f0303327d9e22ce43d0`；AUTHORITY_INDEX起始Blob `8b5248df6435508c05345ca8e885eb283ba6ba7a`；TASK_EXECUTION_PROTOCOL V0.3 Blob `10f5f437b7852855e6b3f03b5e08ec10c8ace419`；CURRENT起始Blob `2f91cea2d9b3f227ee8ae2c6d428311975e59f04`。
+- **步骤1.3与分类输入：** 步骤1.3报告Blob `190440fa469f6a9dedc4bbe4c522f54621afb8a7`；分类标准V0.5起始Blob `8cb0ed9b512bc5b9537044d0294be5f1f87da0e2`；策略总表起始Blob `6fb3d1e1a22929d8a4c9a409b18ac227e7fc8b8d`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；产品体验合同 Blob `0db641a25048096aa31cf8e557489b5d3d06a536`；H1/H2/H3合同 Blob `2f92da3bbdce5ae98fdd53980eb719e1bca25afb`。
+- **本批范围：** 严格按策略总表原行序核验GL-001、GL-003、GL-004，共3/308；定向核对承接矩阵三项行、B3 G-01/G-03/G-04/G-05及§2.2/§2.3/§3.7/§5.2/§6.1、体验合同§1/§2.3/§11及当前main关联代码。
+- **逐项结论：** GL-001=`INHERIT_NO_NEW_TASK`，不新增任务；GL-003=`PARTIAL_ADMIT_FE_ROUTE_STATE_ONLY`，仅前端路由状态/适配器范围准入，BE/ContextEnvelope/Receipt/Checkpoint/Runtime保持HOLD；GL-004=`ADMIT_B_FE_ONLY`，仅响应式导航FE定点整改及真实浏览器/辅助技术验证准入。G229 G_HOLD_RETAINED、E00关系待核实、H-16 NOT_RUN、E2E NOT_VERIFIED均保留。
+- **报告独立写入及回读：** 新建`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一批3项施工准入核验报告_20261217_V0.1.md`；创建提交`6898d2725c9b644c8b83e64e198d10bd6ac4f61f`；回读Blob `233dc06b89f8527ebfbc0d25144f2c4c78325f18`，确认报告内容、三项结论和限制完整。
+- **策略总表独立写入及回读：** 在原308项唯一策略总表中增加四个步骤1.4登记字段（准入状态、准入范围、HOLD/限制、报告定位），只填充本批三项；同步纠正GL-003稳定条款/章节定位、GL-004当前正文定位。提交`058581f4f7b42ce11e06ff8ed875847e67f44e84`；回读Blob `ca1a38f159dd5708a1f2a74e8ebb28a1380115b4`，核实308记录、39列及三项登记值正确。
+- **状态文件同步：** PLAN更新至V3.62（提交`44c2444bf5e761743ec88355ade667763e0d0ae7`，Blob `59c536f493b30a470c0a63b6897f64505009c466`）；CURRENT提交`6b84e0717a1d7fa1c7a1af5618ab9d462d9a5d1d`，Blob `667cd6b1abe10101dbc6124db69b81fa2ad38bbb`；AUTHORITY_INDEX提交`3b4bcee1cbda8e988fb72bf1e19f13d7e61c3f3d`，Blob `0ceae36a240b615baa9a778e52c935896b3eb1fb`；分类标准提交`4eda994f290e847d9ad52ffd2af954f98dc391d8`，Blob `4b836b42fb8c56a93d17ea98d7611636c7466526`。四份文件均逐一回读。
+- **索引纠偏：** AUTHORITY_INDEX原§3七类数量36/3/0/45/170/14/40与PLAN V3.61/步骤1.3最终结果不一致，已纠正为36/3/0/41/172/15/41及A/B/C 44/172/56，并新增步骤1.4当前输入/批次路线。分类标准中旧PLAN V3.60 §4.3/步骤1.4未启动指针同步纠正。
+- **未执行/权限边界：** 未修改B3正文、MHKA/专业合同定义、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未签发G0—G5 Gate；未解除任何HOLD/NOT_VERIFIED/NOT_RUN/G-HOLD；未启动A/B/C实际施工。
+- **当前结论与下一动作：** 步骤1.4进行中，首批3/308完成。下一批按策略总表原行序从GL-006开始，拟核验GL-006、GL-007、GL-008；GL-007须先读取API/SECURITY/PERSISTENCE合同及H1/H2相关证据。ADM-004/ADM-006须在核验该两项前补齐直接代码路径定位。当前main HEAD为`4eda994f290e847d9ad52ffd2af954f98dc391d8`。
