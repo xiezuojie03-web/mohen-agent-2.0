@@ -1,20 +1,21 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.41**
+- 内容版本：**V1.42**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.58
-- 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.12）
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.59
+- 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - V1.22证据核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11历史起点；不代表当前main）
 - 原始初版Blob SHA：`c1534f2f6202eaadb6afa6d862966efe730a2a76`
 - V1.21历史main文件Blob SHA：`371515713d77de1945537398e90c1bfab16c361f`
 - **长期工程约束：墨痕2.0不是重新开发M5。** M5既有代码、服务、数据库对象、Runner/Registry、业务状态机、发布链和生产数据必须先核对并优先KEEP/ADAPT；PDW是产品体验升级与既有能力接续，只有证据确认真实缺失时才ADD。
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果及R4依Owner决策MAB-PDW-RETRANSLATION-01仅作为本专项产品体验验收依据；全局产品语义权威为MHKA-02及其唯一详细体验下位合同；MHKA-00—05及专业合同继续承担技术约束。
-- **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-17现状。§13.3—§13.9、§14、§18.2和§18.5中的工程事实仍须连同各自证据日期、提交和验证范围阅读，不得仅因位于后部章节就视为2026-12-17实时事实；本次第四步不刷新生产代码、数据库、API、权限或运行证据。较早章节的设计目标继续有效，但与物理实现冲突时必须区分设计目标与实际状态。
+- **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-17现状。§8.3（原§15）、§13.3—§13.9、§14、§18.2和§18.5中的工程事实仍须连同各自证据日期、提交和验证范围阅读，不得仅因位于后部章节就视为2026-12-17实时事实；本次第五项独立复核与收口仅做文档及引用同步，不刷新生产代码、数据库、API、权限或运行证据。较早章节的设计目标继续有效，但与物理实现冲突时必须区分设计目标与实际状态。
 
 - 本轮修订日期：2026-12-17
 - V1.41增量（PLAN §3.3 B3第四项定点修正）：按Owner授权，将唯一B3施工图册重组为第0—9章及附录A—D；原有工作面、KNO、技术合同、Mapping、施工控制、验收、交接和历史证据按职责归位；WATCH与Personal Space分离；Studio/Admin历史补充归并；KNO按知识生产逻辑排序；建立稳定条款ID和新旧章节索引。保留40项Mapping及KNO原ID、全部既有HOLD/DEFER/NOT_RUN/NOT_VERIFIED、历史证据与Owner决策；不修改MHKA/专业合同定义、不改变生产工程事实、不授权代码/数据库/权限/Runtime/部署变更。
+- V1.42增量（PLAN §3.3 B3第五项独立复核与收口）：独立复核V1.41的权威归属、章节索引/引用、内容迁移继承、施工可执行性、40项Mapping及限制状态；删除§3.7重复标题；将原§15.2阶段C准入结论明确标注为2026-12-05历史快照；修正第9章当前施工入口、阅读路线、阶段C授权表述及版本指针；同步必要外部当前引用。保留40项Mapping、16个KNO稳定ID、11个B3稳定条款ID及全部既有限制；不改变设计语义、专业定义、生产工程事实或授权范围。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -2789,7 +2790,6 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - 当前WatchGallery.tsx有作品列表/选中作品阅读基础；未调用/api/watch/sessions，当前watch_sessions物理表缺少Owner和Revision，故Live进度保持HOLD。
 
 
-### 3.7 跨工作面旅程与唯一墨痕（C-01—C-06）
 ### 3.7 跨工作面旅程与唯一墨痕（C-01—C-06）
 
 ##### C-01｜HOME→EXP
@@ -6593,7 +6593,10 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 ---
 
 
-### 8.3 技术完整性独立审查与准入判断（继承原§15）
+### 8.3 历史技术完整性审查与准入判断（原§15；2026-12-05快照）
+
+> **历史状态说明（2026-12-05）：** 本节表格、原§15.2及其STC-06未获启动结论，均是V1.5形成时的阶段C准入历史快照。后续Owner已按PLAN §3.4完成阶段C启动授权；当前阶段C按既有授权进入工程实施与验证，STC-06集成验收尚未完成，MAB第五步属于STC-06内嵌专项。当前状态以PLAN V3.59 §3.4及CURRENT为准。历史表中的PARTIAL/FAIL只保留其当时审查结论，不代表2026-12-17实时工程状态；未被后续正式证据解除的技术限制继续有效。
+
 #### 15. 技术完整性独立审查与准入判断
 
 | 审查领域 | 当前复核结果 | Stage C关闭条件 |
@@ -6623,12 +6626,12 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 9. Demo体验通过≠Live业务通过。
 10. 生产部署成功≠Owner体验签收。
 
-##### 15.2 当前阶段C准入结论
+##### 15.2 历史阶段C准入结论（2026-12-05）
 
 - **Live-first施工目标：** 六工作面均按真实系统能力建设；LIVE_TEST可作为Owner首用户体验环境。不得建设或交付独立Demo产品。
 - **M5既有生产能力接续：** 在任何重建或新增同类服务前，必须先完成M5→PDW生产能力接续审查；已存在且满足合同的能力优先KEEP，需适配者ADAPT，确实缺失者才ADD。
 - **真实测试环境准入：** LIVE_TEST的身份、服务、持久化、权限与运行证据须按§12.1—§12.4核验；未解除的专业HOLD继续阻断对应动作，不阻断无依赖的已获准真实能力建设。
-- **STC-06启动状态：** 本版不表示STC-06已获启动；须先完成依据清理后的M5→PDW生产能力接续审查，并由Owner按更新后的PLAN确认准入。
+- **历史准入结论（2026-12-05）：** 本版当时不表示STC-06已获启动；须先完成依据清理后的M5→PDW生产能力接续审查，并由Owner按更新后的PLAN确认准入。该结论已由后续Owner阶段C授权及PLAN V3.59 §3.4当前状态取代；STC-06集成验收仍未完成。
 
 
 ## 9. 本地执行方交接与施工使用说明
@@ -6638,9 +6641,9 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 - 仓库：xiezuojie03-web/mohen-agent-2.0
 - 分支：main
-- 当前施工计划：tasks/implementation/MAB/PLAN.md V1.55
-- 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.5）
-- 唯一阶段B总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.2）
+- 当前施工计划：tasks/implementation/MAB/PLAN.md V3.59
+- 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.42）
+- 唯一阶段B总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.13）
 - PDW屏幕级体验基线：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html
 - 生产环境：https://mohen-agent-2-0.vercel.app
 - Supabase项目：fwrhxddcpkibsnmddcfl
@@ -6648,12 +6651,12 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 ##### 16.2 必须读取的文件顺序
 
 1. 根AGENTS.md。
-2. tasks/implementation/MAB/PLAN.md。
-3. 本B3 §11—§16及原B3有效条款。
-4. 阶段B总报告V1.2。
-5. PDW-06 R4及PDW-00—06最终签收结果。
-6. MHKA-00—05、EXPERIENCE_CONTRACT、API_TOOL_CONTRACT、PERSISTENCE_BINDING_CONTRACT、SECURITY_ACCESS_CONTRACT、AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、DATA_CONTRACT、KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT。
-7. 当前代码中本B3标明的实际组件、API、Repository、Migration和测试。
+2. tasks/implementation/MAB/PLAN.md V3.59。
+3. 本B3第0—9章及附录A—D；先按§0.4稳定条款ID与§0.5新旧章节索引定位。原§11—§19编号只作为历史迁移标签，不再作为当前章节入口。
+4. 阶段B唯一总报告V1.13 §B3.9—§B3.14；只读取当前任务涉及的结论、限制和证据，不重做前序任务。
+5. PDW-06 R4及相关PDW-00—06签收成果仅在当前任务确实引用时作为设计来源；不重审已签收的PDW阶段A，不通读PDW历史过程文件。
+6. MHKA-00—05及EXPERIENCE_CONTRACT、API_TOOL_CONTRACT、PERSISTENCE_BINDING_CONTRACT、SECURITY_ACCESS_CONTRACT、AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、DATA_CONTRACT、KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT：只读取当前设计事项直接适用的完整定义、例外、边界和验收条款。
+7. 当前代码中的组件、API、Repository、Migration和测试仅在当前任务涉及代码/运行事实核验时定向读取；本B3施工图及其修订本身不构成代码、数据库或生产操作授权。
 
 ##### 16.3 施工边界
 
@@ -6687,7 +6690,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 ##### 16.5 最终交接判定
 
-本B3 V1.5可以作为Stage C重新准入的唯一施工依据；它不等于Stage C已经获准启动。新的Stage C代码施工必须由Owner在本次文档Commit后另行授权。任何未满足的Live技术门保持HOLD；Demo/UI施工不能借此绕过真实权限与数据安全要求。
+本B3 V1.42是当前唯一全平台工程施工图册，按PLAN V3.59 §3.4及Mapping责任映射服务于STC-00—06。阶段C已按既有Owner授权进入工程实施与验证；本次B3更新不创建、撤销或扩大阶段C授权。STC-06仍承担全平台真实系统集成、回归、最终验收与Owner签收职责，当前集成验收尚未完成；MAB第五步是STC-06内嵌专项，与PLAN §3.3的B3工作项第五项不是同一任务。任何代码、数据库/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署操作仍须按PLAN及专业合同取得相应任务级/专项授权；HOLD/DEFER/NOT_RUN/NOT_VERIFIED及G0—G5专业Gate均不因B3修订自动解除。Demo/UI施工不得绕过真实权限与数据安全要求。
 
 ---
 
@@ -7387,3 +7390,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - **V1.28（2026-12-13，PLAN V2.73指针同步）：** 仅更新本册文件头唯一施工计划指针至PLAN V2.73并同步版本状态标签；不修改B3设计条款。KNO领域26/26已完成独立复核；B3反向审查首批3项结果保存在矩阵V4.57 §4.11，KNO其余能力反向审查与必要补图尚待执行。
 
 - **V1.29（2026-12-13，PLAN V2.74指针同步）：** 仅更新文件头唯一施工计划指针至PLAN V2.74并同步版本状态标签；不修改B3设计条款。KNO-010—KNO-026共17项B3反向审查结果见矩阵V4.58 §4.11—§4.13，后续按PLAN第五步定点补图。
+
+- **V1.41（2026-12-17，PLAN §3.3阶段B原B3工作项第四项结构重组与定点修正）：** 在原文档身份和路径内将B3重组为第0—9章及附录A—D；按职责归位工作面、KNO、专业技术合同、Mapping、施工控制、验收、交接和历史证据；保留40项Mapping、16个KNO稳定ID、11个B3稳定条款ID及全部限制。1,588个非空段落块迁移台账和执行结果见阶段B总报告§B3.13及迁移台账；迁移目标Blob SHA `7bf91bd3a2a34eeaafb68ba790cdc119ac8d71ff`是V1.41结构迁移写回快照，第四项收口指针修正提交`6f39120777c4795bc8af688ead2f92ac7457c57b`后，V1.41当前Blob SHA为`2322af373af6c9d157aee482bfb6061d1e502954`。
+- **V1.42（2026-12-17，PLAN §3.3阶段B原B3工作项第五项独立复核与收口）：** 独立复核权威归属、章节索引/引用、代表性内容迁移、施工可执行性、40项Mapping及限制状态；修正重复标题、历史准入快照标识、当前施工入口/阅读路线和阶段C授权表述；同步当前B3版本指针。未改变设计定义、Mapping/KNO身份、专业Gate、Owner授权或生产工程事实；未修改代码、数据库、权限、Runtime、生产数据或部署。
+
