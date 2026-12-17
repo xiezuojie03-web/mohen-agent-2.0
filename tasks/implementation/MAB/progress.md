@@ -6207,3 +6207,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第七批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `0478b13b5d045c711e9f63097d698b631e303ee8`；回读Blob `f7580859e085b3281f61f9212a14ea13baf36058`，确认KEEP_UNVERIFIED结论和下一项GL-017。
 - **状态同步：** PLAN V3.68提交 `d57f574df579074b9c97dc681d2b052c36f50c95`，Blob `c87fae31463aa8a0557013543918ee993cc8d02d`；AUTHORITY_INDEX提交 `af70cfc658016ec1be70617a14e4b95661c0a433`，Blob `dcb642449e0f7be3a25a21aa2b225a5ebbf20315`；CURRENT提交 `b10f26c5ed17a02db10030cef00aa363d9a21205`，Blob `64210a3ac1964ca201dbf7b1ce25162888f33d71`。PLAN/CURRENT/索引均更新为9/308，下一项GL-017。
 - **未执行/限制：** 未修改B3、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未运行E2E/生产测试；未签发G0—G5 Gate；未解除G229/G-HOLD、E00或A-G依赖待核实；未启动A/B/C实际施工。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第八批GL-017统一消息与操作反馈施工准入核验
+
+- **任务依据：** PLAN V3.68 §4.2第一阶段步骤1.4；严格按唯一策略总表原始行序，仅核验GL-017。
+- **起始main HEAD：** `4a725fae83e03abb7421c1cbadfb16fcc08abdd6`。
+- **入口文件：** AGENTS/PLAN/CURRENT/AUTHORITY_INDEX/TASK_EXECUTION_PROTOCOL均按main重新读取；步骤1.4按能力ID独立准入，只有设计、来源、代码定位、依赖、专业复核和专项权限满足后才释放B线任务。
+- **继承来源：** 策略总表GL-017原始行（核验前Blob `5d8a13bb9dc41b419c02479a3fe72bd1da3ae761`）；第四步I-1能力级B3审查矩阵V1.0 Blob `8e6278d8943f07accb727012db64ecaca0d01662`；步骤1.2第四批直接代码路径定位报告GL-017行；第二步工程审计矩阵V5.04#L59；承接矩阵V0.3。分类保持第5类“工程实现缺陷，但设计依据完整”，B线定点整改，不重新分类为设计缺项。
+- **B3与专业合同：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`，稳定条款B3-CL-UX-001/B3-CL-RUNTIME-001，位置§2.2/§5.2；G-05统一ContextEnvelope/Task/Event/Receipt/Checkpoint，H-07/H-11 HOLD、NOT_RUN；G-07 NotificationCenter已有H1/H2隔离验证，H-17 PASS/CLOSED。PERSISTENCE_BINDING_CONTRACT Blob `ba9b1ef96a94f10086bb63821dce52d900ac598b`；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`；MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD Blob `4b836b42fb8c56a93d17ea98d7611636c7466526`；MHKA-05 Blob `c8b179659ff983a1bb0c4069dbfc4e61e246cb49`；AGENT_PRO Blob `1d7a3fdb46302a3c6607bc47ced424a6c1f347e3`。
+- **当前main路径核验：** MohenHost.tsx Blob `dc02569d74e38bcf29cd48ebc1ba82385cd8d872`；GlobalNav.tsx Blob `445599b78908d0cf774965cbf38b7e2e8548e3f5`；host-context.tsx Blob `725a7b80f755af1176f96c0351d80ec5cf2ccbeb`；/api/notifications/route.ts Blob `659a79f3814ea203fdfd736d00e601f2168470ce`；/api/studio/research-tasks/[id]/events/route.ts Blob `9e1a9b8bb9890f4963479ca3408779fbb02405ee`。MohenHost Live明确未发送/未执行且无Receipt；host-context Live connection=NOT_CONNECTED，P1-02/E-04 Runtime授权未取得；现有M5 events Route有Owner守卫但不是全局Host聚合服务。
+- **既有通知能力边界：** GlobalNav已通过API-022读取通知、显示未读数和状态、执行单条/全部已读；notifications API使用可信Session与NotificationRepository。B3 G-07已完成H1/H2及H-17关闭，必须继承，不得重建第二套NotificationCenter。该通知服务不能替代G-05 TaskReceipt/ExecutionReceipt/Checkpoint及跨工作面操作状态聚合。
+- **数据与复用：** Notification、studio.execution_receipts、Grant事件和业务域状态分别持久化；未发现统一跨域message/operation-feedback事件模型。B3要求复用M5 Root/Task/Receipt/Checkpoint，不得建立第二Task库或Receipt真源；API_TOOL_CONTRACT仍区分目标合同和当前Route实现事实。
+- **准入判断：** GL-017=`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`。B3设计完整、FE/BE/DATA路径已定位，但G-05 H-07/H-11及P1-02/E-04 Host Live Runtime专项授权未满足，A-G依赖未建立可验证关系，G229继续G_HOLD。I-1内部第二轮复核完成，正式独立Reviewer仍待签；E2E无法验证，不推断未实现或生产失败。无新Owner决策要求；不释放B线代码/Runtime/API/Schema/生产施工，不做FE-only惰性UI，不重建G-07。
+- **策略表写入：** GL-017四个步骤1.4字段填入原有39列；提交 `a46c5cae18e0f5e9707cfe395dcc9af9ebbf2e8c`，新Blob `9dec3fa888efd9a271db53bed06bc70704929505`；提交后回读确认39列及四字段正确。
+- **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `dff6f88bb2203a548578116fe51da4b4a9de6c5a`；回读Blob `cd49e007520dec7e0655b5e86d2aa97be67a779e`，确认HOLD结论和下一项GL-018。
+- **状态同步：** PLAN V3.69提交 `29d6961cda7d61f208611fa3feafce246ec5e196`，Blob `65046fc2048c0076096056d4a2c1e5e2507f7bfe`；AUTHORITY_INDEX提交 `ce2bd6a7fe955b902cea221c136435cb325fb323`，Blob `069bcd0d2661381565ed6be7de576cd1ea944976`；CURRENT提交 `42731d75dfaf059c9b3be599907d196f4ec7bb76`，Blob `69e15d585fd8dd5c252320206b8540a271b6b288`。PLAN/CURRENT/索引均更新为10/308，下一项GL-018。
+- **未执行/限制：** 未修改B3、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未运行E2E/生产测试；未签发G0—G5 Gate；未解除H-07/H-11、P1-02/E-04、G229/G-HOLD、A-G依赖待核实或正式Reviewer待签；未启动B线实际施工。
