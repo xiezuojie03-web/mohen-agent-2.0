@@ -1,8 +1,0 @@
-{
-  "name": "@mohen/d00-authority",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "pg": "^8.16.3"
-  }
-}

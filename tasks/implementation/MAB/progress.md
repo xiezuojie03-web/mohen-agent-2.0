@@ -6636,3 +6636,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **main写入提交：** `d2c139e9a32d0ca79a69b856dec85018edb27afa`（报告、策略总表、PLAN、CURRENT、AUTHORITY_INDEX）。
 - **回读：** 报告结论、CSV四字段、PLAN当前状态/下一项、CURRENT版本指针及AUTHORITY_INDEX下一批指针均已回读；本记录随后追加。
 - **验证边界：** 本批未运行测试/E2E，未访问生产PG/Runtime，未修改应用代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/部署。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4执行方法优化
+
+- Owner同意先优化步骤1.4执行方法；本次基线HEAD：`c3d40219488a6b6eb99797b3a618eca5c9c271bc`。
+- 核实progress.md约832,452字符，后续只按能力ID/依赖/断点定向回查，不得通读历史账本；入口文件改为每个新窗口完整读取一次，同窗口以Blob SHA复核，未变化复用。
+- 批次规则：优先同专业域/共享证据的3—5项；复杂、独立或高风险项允许单项/双项。每项独立核验和登记，批次共享证据清单记录路径、Blob SHA、章节/代码范围及适用能力ID。
+- 写入规则：每批原则上将报告、策略表、progress和必要状态文件合并为一个Git原子提交；CURRENT每批同步，PLAN仅在计数/断点/下一项变化时更新，AUTHORITY_INDEX仅在导航变化时更新；提交后定向回读所有变更文件。
+- 更新TASK_EXECUTION_PROTOCOL V0.4、AGENTS、AUTHORITY_INDEX、PLAN V4.06、CURRENT，并新增优化落地记录 `tasks/results/MAB/MAB_第五步第一阶段步骤1.4执行方法优化与落地记录_20261217_V0.1.md`。
+- 状态纠偏：PLAN V4.05 §4.3残留34/308，按EXP-020正式报告及progress、CURRENT、策略总表校正为44/308；下一项为EXP-021。已完成的EXP-001不得重复执行。
+- 本次未修改应用代码、数据库、权限、Runtime、生产数据或部署；未运行测试/E2E或生产操作。
