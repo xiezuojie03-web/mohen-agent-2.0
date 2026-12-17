@@ -6308,3 +6308,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略总表：** 仅更新GL-011原有39列中的四个步骤1.4字段；提交`40cc0f4b9fd5d00d000315baf45703a9e0d06e5d`，回读Blob `91642081898de9bf1749d32ee2400c423f6b3094`；确认39/39列、GL-011四字段及报告定位一致。
 - **状态同步：** PLAN升级V3.75，提交`c2967f134390ca39948f4997fceec9bdc6d1bbd6`，Blob `044ccfd83e40c24869a6240d086e23b04ec5cdf9`；AUTHORITY_INDEX提交`c9270312cd378bb634e9354ccc7d31c2d0ba3d5b`，Blob `3e76050b8dbb1525d0f6bd5252d8fd47b22dae49`；CURRENT提交`1746ab214dcbd9c6e06df44f59e9fc09ce4facf3`，Blob `bce8aad5d17e34ff534908c3d9fb0e4d5339509b`。步骤1.4累计15/308，下一项按策略总表原始行序为GL-012｜账户退出。
 - **未执行/限制：** 未修改应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未执行注册/登录生产请求；未运行E2E/Live；未签发G0—G5 Gate；未解除G229/G-HOLD、85 NOT_VERIFIED、正式Reviewer待签及其他既有HOLD。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十四批GL-012账户退出
+
+- **任务依据：** PLAN V3.75 §4.2第一阶段步骤1.4；按策略总表原始行序承接GL-011后进入GL-012，单项独立核验。
+- **起始main HEAD：** `1321f1b97e63fb26241078994a38ffca46b15a5f`。
+- **原始能力与代码核验：** GL-012要求提供明确退出当前账户的操作。GlobalNav已有退出按钮，调用`POST /api/auth/logout`；服务端成功后清除当前Cookie，客户端随后清理用户/通知状态并跳转；服务端失败则保留登录态并显示错误。
+- **关键差异：** `MOHEN_REVOCABLE_SESSIONS_ENABLED`关闭时只清当前浏览器Cookie，已复制旧Token可能在过期前仍有效；开关启用时，服务端依赖`control.web_session_revocations`与`public.users.session_not_before`执行撤销/旧会话失效。对应Migration `20261103095024_mab_web_session_revocation.sql`明确标记candidate only、须生产授权后应用；本轮未核实生产开关、迁移状态或DB运行角色。
+- **测试证据边界：** auth-session单测定义Cookie maxAge=0及HttpOnly/SameSite/Secure属性；mab-m1-session-revocation E2E定义退出后拒绝、复制Cookie重放、多会话隔离和撤销失败反馈，但仅在标记隔离环境运行，复制Cookie重放用例要求撤销开关启用。本轮未取得实际运行日志。
+- **准入结论：** `PARTIAL_ADMIT_B_EXISTING_LOGOUT_UI_AND_COOKIE_CLEAR_ONLY; HOLD_SERVER_SESSION_REVOCATION_ACTIVATION_AND_LIVE_MULTI_SESSION_VERIFICATION`。仅继承现有退出UI/API、客户端状态清理和当前Cookie清除/失败反馈；服务端撤销开关、候选Migration、复制Cookie重放、多会话真实验证保持HOLD。不新增API/Schema/Session服务，不修改生产配置、数据库或部署。
+- **内部独立复核：** 已对照原始能力清单、策略总表、步骤1.2路径报告、B3 V1.42、Security Access合同、当前main代码和候选Migration；未把Cookie清空误判为服务端撤销，也未把Migration/测试定义误判为生产PASS。此为执行方内部复核，不代替正式独立Reviewer签发。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十四批1项施工准入核验报告_20261217_V0.1.md`；创建提交`d46bc42abf8043e6477f9a6bb4d6339377acc25d`，回读Blob `4473c3312e1f2aec0a5635b67aa7a9e898bf90ca`。
+- **策略总表：** 仅更新GL-012原有39列中的四个步骤1.4字段；提交`08615f3f660ec483cc005f92059bc8953550cd81`，回读Blob `dbd00e8a503c579dfa4ca60df882765ae0c5834e`；确认39/39列、GL-012四字段及报告定位一致。
+- **策略顺序复核：** CSV原始行序确认GL-012之后是GL-014｜身份与角色上下文；GL-013此前已于第六批完成，不得因数字相邻重复插入。
+- **状态同步：** PLAN升级V3.76，提交`fb36acf5313859d772256345064d44747673186b`，Blob `1a9c3bb91d008d2b300f868ca2885221f7785f5b`；AUTHORITY_INDEX提交`63fe7f45183330314ae5839ff42d60304e21c502`，Blob `6348de12b433c3a484bbefa46eb211d6c0012940`；CURRENT提交`0ea6a9bce8c0bd277fcb992e23b8c7c1ceb3e65e`，Blob `49b908bd92402a3ad30e45fdd63030d4e7b1de54`。步骤1.4累计16/308，下一项严格按策略总表原始行序为GL-014。
+- **未执行/限制：** 未修改应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未应用候选Migration；未运行E2E/Live；未签发G0—G5 Gate；未解除G229/G-HOLD、85 NOT_VERIFIED、正式Reviewer待签及其他既有HOLD。
