@@ -6162,3 +6162,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略表写入：** GL-008行四个步骤1.4登记字段正确填入既有39列；提交 `e758eeb460c4343b0471186fc57f26caab394362`，Blob `927098df87c38e567972c9dcdd18ad65d75f6414`。
 - **状态同步：** PLAN V3.65提交 `c8f06d08706739de1119990c856b2c78b7ec60b5`；CURRENT提交 `536c44d90ab8c81863c7bd34bae0e3a010dd6033`；AUTHORITY_INDEX提交 `4f252ad35a33aac8bed6e5b13d81966e1b19a271`。下一项为GL-009。
 - **未执行/限制：** 未修改B3正文、专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未执行当前main H2回归；未签发G0—G5 Gate；未解除G229/G-HOLD、E00、E2E NOT_VERIFIED或正式Reviewer待签；未启动A/B/C实际施工。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第五批GL-009单项施工准入核验
+
+- **任务依据：** PLAN V3.66 §4.2第一阶段步骤1.4；策略总表原行序GL-009｜通知异常恢复。
+- **起始main HEAD：** `88be3726896fa4eae2654b712ac685fafbae5d23`。
+- **专业合同：** 产品体验合同§10.2—§10.3；API_TOOL_CONTRACT §11.2—§11.3；SECURITY_ACCESS_CONTRACT §13.2；PERSISTENCE_BINDING_CONTRACT §7。合同要求区分ERROR_RETRYABLE与AUTH_REQUIRED、失败关闭及不复用失效身份缓存；未要求面板内必须新增独立重试按钮，也未要求新增故障诊断ID/持久化恢复进度。
+- **当前代码：** GlobalNav区分auth_required与error；401清除私有通知状态，其他请求失败显示“通知暂不可用，请重新打开查看”，重新打开面板再次请求。通知API无Session返回401，服务异常返回503和notification_service_unavailable；DATA不适用。
+- **真实证据：** H1/H2运行47089622097主CI、47089622216隔离PG17、47089622117 HTTP/Chromium均success；H2覆盖401及身份切换，但没有503故障注入后恢复的专门E2E实际执行日志。H2后node-pg-client连接池配置变化，当前main H2回归尚未重跑；生产notifications为0、生产Receipt事件未运行。
+- **逐项结论：** GL-009=`INHERIT_NO_NEW_TASK`。当前401/AUTH_REQUIRED、503/ERROR_RETRYABLE及重新打开重试路径满足现有合同；策略表中“无独立重试按钮/诊断ID”不是合同硬要求，不新增A/B/C代码施工。503故障注入—恢复隔离测试及当前main回归作为最终验收前置，E2E继续NOT_VERIFIED。
+- **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第五批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `af39440eab2454179d45713900f21478189f6d92`；下一项文字定点修正提交 `c92f926210450ec607a52b7b15e2f86b2f92077a`。
+- **策略表写入：** GL-009行四个步骤1.4登记字段填入既有39列；提交 `9ac19888919d6f69992e330a4a2bc4ce81dd2d3b`，Blob `11cf38ba340436cf699f4571afe5781f051d4421`。
+- **状态同步：** PLAN V3.66提交 `6b35dec0c4890df0f4be05fab11005622e0ef91b`；CURRENT提交 `b174eac4c157d1b2f830545962a764a0232bcb68`；AUTHORITY_INDEX提交 `e8194155fc9b8c7c738a6e83ab4b6309866cc790`。下一项按策略总表原行序为GL-013。
+- **未执行/限制：** 未修改专业合同、应用代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未执行503故障注入/当前main H2回归；未签发G0—G5 Gate；未解除G229/G-HOLD、E00、E2E NOT_VERIFIED或正式Reviewer待签；未启动A/B/C实际施工。
