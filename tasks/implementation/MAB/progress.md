@@ -6280,3 +6280,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **报告写入：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十一批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `8fba450661662d718a5a428d4955196d9d322f30`；回读Blob `127a8c7e1f12dcb66e7b803e49fd896188050faf`，确认HOLD和下一项GL-010。
 - **状态同步：** PLAN V3.72提交 `c36ae09057773a656660ad1690b88aedb83d1d9a`，Blob `25b09798a68471497f12bd716dc9acca2b5e81f4`；AUTHORITY_INDEX提交 `1eb0a1012cb55140cddfb9104323ae7582eae9f8`，Blob `f517e8ac7ef270b0d9ce1c093140d550c9ccc31b`；CURRENT提交 `594a5661a618bbaeb306793668f1d9759a3374b9`并修正分类计数提交`d5a5fc25ddf76d4427fd7075149bc1588e931ad2`，最终Blob `f29998eb51522abd6a3911ded8080557a050a30e`。PLAN/CURRENT/索引更新为13/308，下一项GL-010。
 - **未执行/限制：** 未修改B3、专业合同、代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、部署或费用；未发起生产请求或事件；未运行生产/E2E测试；未签发G0—G5 Gate；未解除85 NOT_VERIFIED、79生产证据HOLD、G229/G-HOLD或A-G相关HOLD；未启动任何A/B/C实际施工。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十二批GL-010账户入口与身份摘要
+
+- **任务依据：** PLAN V3.73 §4.2第一阶段步骤1.4；策略总表原始行序GL-010，单项独立核验。
+- **前序证据：** 原始能力清单、第二步承接矩阵、第四步II-2矩阵均确认B3设计依据完整；当前B3 V1.42 G-03/§11.7.2.1及Security Access §12.1—§12.3将AccountStatus、系统Role、ProductLevel分离。
+- **FE/BE/DATA核验：** GlobalNav账户菜单和Personal Space Control已有身份/角色摘要；PrincipalStatus/LinkStatus不是AccountStatus。/api/session/me与/api/auth/me已检查public.users.status是否active，但未返回AccountStatus；public.users.status字段已存在，无需新Schema。env-admin为虚拟身份，没有数据库账户状态。
+- **关键依赖：** GL-013仍为HOLD_OWNER_DECISION_REQUIRED，既有PD-01未决；ProductLevel及等级申请状态不得推断、不得从roles/ProjectMembership/Grant/PrincipalStatus映射。只准入当前账户状态摘要；不新建完整账户页、第三身份API、账户状态历史、偏好或审计模型。
+- **准入结论：** `PARTIAL_ADMIT_B_ACCOUNT_STATUS_ONLY; HOLD_PRODUCTLEVEL_AND_LEVEL_APPLICATION_STATUS_PENDING_GL013_PD01`。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十二批1项施工准入核验报告_20261217_V0.1.md`，创建提交`52a87dc8fa1ef5e8c00e0a05b987b752344a10f8`，回读Blob `c3241ea45cce3d245284187144a4b5be2d81dff6`。
+- **策略总表：** 原有39列中仅写入GL-010四个步骤1.4字段；提交`b89b0521f2a51facf84c7d84591dacd6cdafac51`，回读Blob `18edafdf16f7ee527bb5ef88bd124dd9817ab166`；回读确认四字段及报告路径一致。
+- **状态同步：** PLAN V3.74提交`6ca49f25990743f1b3812202c2c30300ae8f3d73`，Blob `67f39b7a20abe79613821f615783ba4229129dcb`；AUTHORITY_INDEX提交`928ace3a4b72fda22449e787d67585a18010c165`，Blob `54c38e146c43332f601af030ce1a9ae83adc35da`；CURRENT提交`9ee99b4d7df4c3909d773456b43cd379e894ab3c`，Blob `ad0d2db2d276aea54c50871e2721c412e34f0529`。步骤1.4累计14/308，当前下一项GL-011。
+- **未执行/限制：** 未修改B3、专业合同、代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime或生产数据；未执行E2E/Live Runtime/生产验证；ProductLevel与等级申请状态继续HOLD；A-G关系未证实、G229保持G_HOLD_RETAINED、85保持NOT_VERIFIED、正式Reviewer待签。
