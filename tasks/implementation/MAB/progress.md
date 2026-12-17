@@ -6667,3 +6667,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **共享证据：** MHKA-03 §4、MHKA-04 D04、KALC §3/§10/§13、B3 V1.42 §11.4.5—§11.4.6、ExploreWorkbench、exploration-model、Explore Session Query、Personal Saves API/Repository/Migration；SHA与适用范围见第四十四批报告。
 - **限制：** D04/L4/G4为DESIGN_TARGET_NOT_APPLIED；G229 G_HOLD_RETAINED；E00跨域依赖待核实、不等于无依赖；Live E2E NOT_VERIFIED。未运行测试或生产操作，未修改应用/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署。
 - **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十四批1项施工准入核验报告_20261217_V0.1.md`；策略表EXP-023四个步骤1.4字段独立登记。步骤1.4累计47/308，下一项EXP-024｜以对象继续探索。**Git原子提交回执：** `70445705c0480c0ef4b57b33c7e52b4d7ce71cbf`；当前状态`SYNC_COMPLETE`；批次原子提交SHA已回填，全部变更文件已回读验证。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第四十五批EXP-024/025/028
+
+- **范围：** EXP-024｜以对象继续探索；EXP-025｜EXP与Studio交接；EXP-028｜证据不足的诚实表达。三项按策略总表原始行序组成同批，均为第7类、责任线C，但分别核对能力ID级证据。
+- **EXP-024：** `KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD`。C5报告L63无领域01/02直接证据、无能力ID级精确条款、无Mapping；WATCH §11.8.2“继续探索”不是EXP-024能力映射。
+- **EXP-025：** `KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD`。C5报告L64无直接证据、无精确条款、无Mapping；通用Studio/EXP交接不构成能力ID级映射。
+- **EXP-028：** `KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD`。C5报告L65无直接证据、无精确条款、无Mapping；通用UNKNOWN原则不构成能力ID级设计覆盖。
+- **共享依据：** C5报告L63—L65、B3 V1.42定向检索、策略总表及承接矩阵；具体SHA见第四十五批报告。
+- **限制：** 三项均不新增A/B/C任务；E00待核实不等于无依赖；G229 G_HOLD_RETAINED；未运行E2E或生产操作，未修改代码/API/数据/权限/部署。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十五批3项施工准入核验报告_20261217_V0.1.md`；策略表三项四个步骤1.4字段分别登记。步骤1.4累计50/308，下一项EXP-029｜空间不确定性表达。**Git原子提交回执：** `BATCH_COMMIT_SHA_PENDING`；当前状态`SYNC_PENDING`，待提交后回填SHA并完成最终回读。
