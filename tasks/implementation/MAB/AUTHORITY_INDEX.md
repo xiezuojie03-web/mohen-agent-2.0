@@ -76,10 +76,10 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **下一任务：** 步骤1.4已于PLAN V3.66 §4.2第一阶段启动；截至PLAN V3.77已完成17/308项准入核验。GL-013保持`HOLD_OWNER_DECISION_REQUIRED`（第六批已核验）；GL-016保持`KEEP_UNVERIFIED_NO_NEW_TASK`；GL-017保持`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`；GL-018保持`ADMIT_A_DESIGN_ONLY_LIMITED`；GL-002保持`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`；GL-005保持`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`；GL-010第十二批、GL-011第十三批、GL-012第十四批分别保持各自有限准入及HOLD；GL-014第十五批结论`HOLD_PRODUCTION_EVIDENCE_ONLY_KEEP_CLASS_6_NO_PRODUCTION_ACTION`，仅定义真实Production补证路径，85 NOT_VERIFIED、79旧SEC别名映射未闭合，不重审B3、不转第5类、不执行生产行为。GL-014报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十五批1项施工准入核验报告_20261217_V0.1.md`，策略总表四个登记字段已回读。下一项按策略总表原始行序为GL-015。
+- **下一任务：** 步骤1.4已于PLAN V3.66 §4.2第一阶段启动；截至PLAN V3.78已完成17/308项准入核验。GL-013保持`HOLD_OWNER_DECISION_REQUIRED`（第六批已核验）；GL-016保持`KEEP_UNVERIFIED_NO_NEW_TASK`；GL-017保持`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`；GL-018保持`ADMIT_A_DESIGN_ONLY_LIMITED`；GL-002保持`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`；GL-005保持`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`；GL-010第十二批、GL-011第十三批、GL-012第十四批分别保持各自有限准入及HOLD；GL-011报告/策略已纠正：仅准入可选邀请码输入，生产注册模式未核实，密码恢复已存在且B3项目Invite域与全局注册门禁分开；GL-014第十五批结论`HOLD_PRODUCTION_EVIDENCE_ONLY_KEEP_CLASS_6_NO_PRODUCTION_ACTION`，仅定义真实Production补证路径，85 NOT_VERIFIED、79旧SEC别名映射未闭合，不重审B3、不转第5类、不执行生产行为。GL-014报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十五批1项施工准入核验报告_20261217_V0.1.md`，策略总表四个登记字段已回读。下一项按策略总表原始行序为GL-015。
 
 
-### 4.3 进行中｜PLAN V3.74 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V3.78 §4.2第一阶段步骤1.4逐项施工准入
 
 - **任务目标：** 按能力ID核验设计依据、来源、代码定位、真实依赖、任务范围、验收证据、专业复核及专项权限；步骤1.1—1.3成果直接继承，不重复审查。
 - **每批输入：** PLAN当前状态；CURRENT当前任务块；唯一策略总表和承接矩阵中本批ID对应行；B3 V1.42对应稳定条款/Mapping/章节；本批涉及的完整专业合同定义、例外和验收条款；当前main关联代码/测试实体；必要Owner决策。只读取本批所需，不通读308项和无关专业合同。
