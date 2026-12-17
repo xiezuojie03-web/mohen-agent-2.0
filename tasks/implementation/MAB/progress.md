@@ -6349,3 +6349,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略总表：** 仅更新GL-014原有39列中的四个步骤1.4字段；提交`fc467bf0cacb277b550dc81170bc638aa0e635fd`，回读Blob `bea227ae8cfe1a37a3b838c9e6d44b4e6cf49cfe`；确认39/39列、GL-014四字段及报告定位一致。
 - **状态同步：** PLAN升级V3.77，提交`e664e09a2d001a8ff3f71184418f0a4d1ede088a`，Blob `a241af19e9bf4c1d8c2e29a1ecab2e38d23c65a2`；AUTHORITY_INDEX提交`3189b4a44362370249623a433351fbf6172b1d22`，Blob `258c0a8518ada49341004711a1fc96df33326593`；CURRENT提交`91af9c1fef209a248056bcaccd77101e11669de1`，Blob `71e4ed5f38e05bbc158e01a6189bbd1a07b86264`。步骤1.4累计17/308，下一项严格按策略总表原始行序为GL-015。
 - **未执行/限制：** 未读取/制造生产身份样本，未执行生产请求、数据库读取/写入、Migration、RLS/GRANT、Storage、Runtime、环境或部署变更；未运行E2E/Live；未签发G0—G5 Gate；未解除85 NOT_VERIFIED、79旧别名映射未闭合、G229/G-HOLD及正式Reviewer待签。
+
+
+## 2026-12-17｜状态权威对账｜PLAN V3.78
+
+- **对账原因：** GL-014第十五批报告/策略/progress已完成并回读，累计17/308、下一项GL-015；PLAN当前摘要与AUTHORITY_INDEX/CURRENT曾出现版本/结论引用不同步。
+- **GL-011纠错继承：** 维持`PARTIAL_ADMIT_B_REGISTER_FORM_OPTIONAL_INVITE_CODE_ONLY; HOLD_PRODUCTION_REGISTRATION_MODE_UNVERIFIED`；密码恢复链路已存在，B3 A-04 Project Membership Invite域与MOHEN_INVITE_CODE全局注册门禁分开。报告与策略表纠错已于前述GL-011纠错条目记录。
+- **PLAN：** V3.78提交`a2e7233fdbdd532a029df6de566391903dc6adb8`，Blob `09ee8afef8b96567897d6d003130e5b007936f54`；当前步骤1.4累计17/308，GL-014保持第6类Production Evidence HOLD，下一项GL-015。
+- **AUTHORITY_INDEX：** V3.78提交`260930acf552863039ec89324a39f6850b610310`，Blob `9a355518d9a0ab08a20d41d0a2841b142b478f64`。
+- **CURRENT：** V3.78提交`981720496ec7cecf3375c5f34bfe7daec6c27bea`，Blob `8d394dd5b82cc993847d063a39e75ca754d3f80d`。
+- **回读结论：** PLAN、AUTHORITY_INDEX、CURRENT统一指向PLAN V3.78、累计17/308、下一项GL-015；GL-011状态已采用纠正后的结论；GL-014报告、策略表四字段及进度记录一致。
+- **边界：** 未修改代码/Schema/Runtime/生产数据；GL-014不执行生产行为，85保持NOT_VERIFIED、79旧SEC别名映射未闭合，G229保持G_HOLD_RETAINED，E2E/Live及正式Reviewer仍待核实/签署。
