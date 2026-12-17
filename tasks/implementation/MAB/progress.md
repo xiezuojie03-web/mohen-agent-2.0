@@ -6538,3 +6538,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略表：** 仅更新HOM-011原有四个步骤1.4登记字段，提交`3cea562c5db55b3c8761e047659bf44346018f61`，回读Blob`ae6f362e1ab13a3a6352f45408486465e22e5e11`；核对39列、能力ID、准入状态、范围、限制和报告定位。
 - **验证与限制：** 报告和策略表均回读核验；本批未运行测试/E2E、未查询生产DB、未访问Runtime、未修改代码/API/数据库/权限/生产数据/部署。内部核验不代替正式Reviewer或G0—G5专业Gate。
 - **本批结束状态：** 步骤1.4累计27/308；下一项严格按策略总表原始行序为HOM-016（不是按ID数字推断HOM-012）。
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第二十六批｜HOM-016 HOME内容稀疏状态
+
+- **起始HEAD：** `4c4e87d78ed4e1e93382f432cb08b38bb32c3214`。步骤1.4起始累计27/308，PLAN V3.88、AUTHORITY_INDEX及CURRENT均指向HOM-016。
+- **本批来源：** HOM-016策略总表原行；第四步I-1矩阵HOM-016行（Blob`8e6278d8943f07accb727012db64ecaca0d01662`）；第二步工程审计矩阵V5.04第76行（Blob`af0ac32e5f0c4933ac72cd8998d7d656a8775c10`）；B3 V1.42（Blob`7a82f6410396a44193484311eafc095c3b4c95ee`）；UX合同§3.1—§3.2（Blob`0db641a25048096aa31cf8e557489b5d3d06a536`）；步骤1.2第四批代码路径报告（Blob`3f0790cb68c027b14188b9d6de1dc05454a544ec`）。
+- **当前main代码证据：** HomeDiscoveryStage.tsx Blob`76833f4e1f0047ea182af0cc3b24fb3372cfef12`（L131/L133状态仅empty/error；L178-L186把READY/EMPTY均压成empty并保持liveCards空；L277 Live仅消费liveCards；L530-L542显示单一空态/错误态）；home-feed.ts Blob`8530ecca4e37a4ca5c92b4a720326f0cd592b9cb`（L19-L48返回六专题+roam-all摘要和READY/EMPTY/ERROR）；read-model-bridge.ts Blob`020b40af3123211432e81959641cc57f832bfc07`（L79-L103为摘要型结构，不是逐卡ViewModel）；home-perspectives.ts Blob`bff8fa825fbbeeabce3ab91c5aa548aa694cdee4`（L120-L172为topic/source摘要字段与索引cardId）；E2E定义Blob`273a14eef0c594fae3be03cff116221b7492b12b`。
+- **准入结论：** `PARTIAL_ADMIT_B_HOME_TOPIC_G5_AVAILABILITY_STATE_ADAPTER_ONLY; HOLD_LIVE_CARD_CONTENT_PENDING_HOM003; HOLD_ROAM_ALL_AGGREGATE_AND_PRODUCTION_DENSITY_UNVERIFIED`。仅准入复用现有Feed action，按六专题topicKey分别表达G5摘要可用但无合格逐卡内容、无可消费摘要、读取异常；READY/EMPTY/ERROR不得压成同一状态。只用topic-scoped summary.available表达摘要状态，不把available=true表述成可浏览卡片；roam-all无topicKey全局最新投影不视为完整全域Feed。不得拼装Live卡片、计算生产密度、自动推荐或排序；Demo/Live严格隔离。
+- **依赖与限制：** HOM-003逐卡typed projection实际完成前，Live卡片、卡片数/内容密度、source/evidence/rights/qualification字段继续HOLD；roam-all完整聚合和生产稀疏指标未验证；E2E未取得运行回执。D-02继续DEFER，G229 G_HOLD_RETAINED、85 NOT_VERIFIED、E00及专业Gate限制保持。不新增API/Schema/Migration/RLS/GRANT/Storage，不执行生产数据/G5资格/Runtime/Provider/部署操作。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二十六批1项施工准入核验报告_20261217_V0.1.md`，提交`523f518f4323db9a95d7a554ec2adc6dbe209e2c`。
+- **策略表：** 仅更新HOM-016原有四个步骤1.4登记字段，提交`835cd363f0f99c29d0aa0c3ffd0e460ad40d7fc5`；回读核对39列、能力ID、状态、范围、限制和报告定位。
+- **验证与限制：** 报告与策略表均回读；本批未运行测试/E2E、未查询生产数据库、未访问Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方内部核验不代替正式Reviewer或G0—G5专业Gate。
+- **本批结束状态：** 步骤1.4累计28/308。策略总表紧随HOM-016的下一行是HOM-001｜产品价值表达，步骤1.4准入字段为空，尚未处理；其第6类生产证据HOLD必须按原判据保持，不制造生产行为/事件/数据。
