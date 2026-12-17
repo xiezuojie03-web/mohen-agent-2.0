@@ -6622,17 +6622,3 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 本批未运行测试/E2E、未访问生产数据库/Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer、Owner或STC-05签收。
 - 本批结束：步骤1.4累计34/308。策略总表HOM-016已在第二十六批完成，按原始行序跳过；下一项第一个未完成能力为EXP-001｜多入口自主探索。
 
-
-
-## 2026-12-17｜MAB第五步第一阶段步骤1.4第三十七批EXP-015
-
-- **能力项：** EXP-015｜证据面板状态控制。
-- **执行基线：** PLAN V3.99 §4.2第一阶段步骤1.4；main核验基线HEAD `67fae1babf6cb6a0b284043178c050efc98faf6c`。
-- **准入结论：** `KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD`。保持第7类证据不足待核实，不准入A/B/C施工，不按语义相似推定条款或Mapping。
-- **主要依据：** 第四步第五批C §L62明确无领域01/02直接证据、无能力ID级精确B3条款、无可验证Mapping关系；策略行B3稳定条款ID/当前定位为空。现有单层证据抽屉与本地开合状态不能替代能力级设计依据。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十七批1项施工准入核验报告_20261217_V0.1.md`。
-- **策略总表：** 仅更新EXP-015四个步骤1.4登记字段，已回读。
-- **状态同步：** PLAN V4.00、CURRENT及AUTHORITY_INDEX均已更新；步骤1.4累计39/308，下一项按策略总表原始行序为EXP-016｜叙事面板状态控制。
-- **main写入提交：** `f847155be07b4880ce63d7a18cdee1738beffba1`（报告、策略总表、PLAN、CURRENT、AUTHORITY_INDEX）。
-- **回读：** 报告结论、CSV四字段、PLAN当前状态/下一项、CURRENT版本指针及AUTHORITY_INDEX下一批指针均已回读；本记录随后追加。
-- **验证边界：** 本批未运行测试/E2E，未访问生产数据库/Runtime，未修改应用代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/部署。
