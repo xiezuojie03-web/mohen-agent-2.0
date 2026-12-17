@@ -6510,3 +6510,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **CURRENT：** 状态核验基准HEAD为本次CURRENT同步前 `7b21774707466e65070ad46728c22c96511a3a93`；同步PLAN V3.86、25/308、HOM-009结论和HOM-010下一项；提交 `719a119f0976328b6202a4ab79476b2835850a34`，回读Blob `3f2fee28b8557d26471ba2b3be6ae1815f7bde5b`。
 - **验证与限制：** 报告、策略表、PLAN、AUTHORITY_INDEX、CURRENT逐项回读；本批未修改代码、数据库或生产数据，未运行测试/E2E。Live内容仍依赖HOM-003及L4/G4-PL/G5证据链；不得用Agent retrieve、agent_context、story_seed、Demo或G5父投影资格代替逐条资格。未解除G229 G_HOLD_RETAINED、E00或正式Reviewer/专业Gate限制。
 - **本批结束状态：** 步骤1.4累计25/308；HOM-009仅准入B线现有只读投影适配，Live卡片/真实内容继续HOLD；下一项HOM-010。未授权自动启动B线实际施工或生产操作。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第二十四批｜HOM-010公开作品发现
+
+- **起始HEAD：** `d15b3f5a88df4c6bc2e0c3c1b2b9b9e8f71a6f4d`。执行依据PLAN V3.86 §4.2第一阶段步骤1.4；起始累计25/308，策略表原始行序下一项HOM-010。
+- **固定入口与策略核验：** AGENTS.md Blob `21a1ca1e09068e783ad797e98729c8d2aabfbc8c`；PLAN V3.86 Blob `9e0df7ab11f5d58ae2cce2c780a09595194ede35`；AUTHORITY_INDEX Blob `a79d6a4e9cba380e4db41b75c42f8669c3e0c395`；CURRENT Blob `9c116d16a2d1545fa805e6e4474acdc8166a69e4`（本批更新前仍以起始CURRENT基线为准，状态镜像更新后回读）；TASK_EXECUTION_PROTOCOL Blob `10f5f437b7852855e6b3f03b5e08ec10c8ace419`。策略总表HOM-010原行起始Blob `a7f3b73246aaead3534acc8ec67955c887ba3d40`；第四步II-2审查矩阵第9行Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`；第二步工程审计矩阵V5.04第70行Blob `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`。
+- **设计/专业来源：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（§11.3.6、§11.9.1 C-02）；体验合同§3/§8 Blob `0db641a25048096aa31cf8e557489b5d3d06a536`；KALC PublishedPointer/WorkRevision Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`。
+- **当前main代码路径核验：** GlobalNav.tsx Blob `445599b78908d0cf774965cbf38b7e2e8548e3f5`；WatchGallery.tsx Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；/api/search route Blob `889350f839b7a98a459ead813aeb2c7274087c63`；/api/works/published route Blob `4c5414668941eb72b46f055442211ff4c46e1908`；publication.ts Blob `324e529f98f4d121082eba9b9b2f0e34ff9d9a83`；publication-watch-sql.mjs Blob `898f6b86dd4abeeb226f122328d9f48e677bce1c`；HomeDiscoveryStage.tsx Blob `76833f4e1f0047ea182af0cc3b24fb3372cfef12`；home-card.ts Blob `a109f46d03ef3446d0aa73a0ea2f948d72177ab9`。确认GlobalNav搜索/Watch目录已存在，listWatchEligible逐件核验PublishedPointer/WorkRevision及G5/rights，WATCH按精确work/revision重验；HOME无Live公开作品卡片列表。
+- **核验结论：** `PARTIAL_ADMIT_B_HOME_PUBLIC_WORK_METADATA_CARDS_ONLY; HOLD_HOME_TO_WATCH_C02_HANDOFF_STC05`。仅准入HOME源端公开作品最小元数据卡片投影，复用唯一listWatchEligible合格目录、独立WorkRef(work_id,revision_id)，不暴露完整content、不新建发布目录/Schema；HOME→WATCH完整点击交接、ContextEnvelope/ReturnAnchor、目标端接收/返回/撤回恢复归STC-05 C-02，继续HOLD。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二十四批1项施工准入核验报告_20261217_V0.1.md`，创建提交 `c4c13118223b419b3da7890c5c4187923ae9a99c`，回读Blob `1a5f3ce6ceb93311b2c8b2e2ec4eac51dc252b7a`。
+- **策略表：** 仅更新HOM-010原有四个步骤1.4字段，提交 `11ad470a36a1be525e30a2e20cf9a9fdc1d7e9e4`，回读Blob `9ba1d13ea4139cc71ee1152ef451a8b494879ec1`；核对39列、能力ID、准入结论、范围、限制和报告定位。
+- **PLAN：** 升级V3.87，步骤1.4累计26/308，下一项按原始行序为HOM-011；提交 `9e54f7ed69599dcb735128fa2f3284498fb8d0b6`，回读Blob `3059893ef8185feec37705774513a481cbe67359`。
+- **AUTHORITY_INDEX：** 同步PLAN V3.87、第二十四批结论/报告及HOM-011下一项；提交 `081fa7535869d2ea788720f389b0b5d8e965e7dd`，回读Blob `167a96b1b4618e47026ea1ac0f644f8cee05882d`。
+- **CURRENT：** 状态核验基准HEAD为本次CURRENT同步前 `081fa7535869d2ea788720f389b0b5d8e965e7dd`；同步PLAN V3.87、26/308、HOM-010结论及HOM-011下一项；提交 `9c116d16a2d1545fa805e6e4474acdc8166a69e4`，回读Blob `8025cf68a198270ed32609e1bc2606ffbd013b7f`。
+- **验证与限制：** 报告、策略表、PLAN、AUTHORITY_INDEX、CURRENT逐项回读；本批未修改代码、数据库或生产数据，未运行测试或生产E2E。没有取得公开目录生产样本/撤权后隐藏/搜索到观看端到端执行日志；85触发状态NOT_VERIFIED、G229 G_HOLD_RETAINED保持。C-02完整交接仍归STC-05，不新增Watch API、不修改WatchGallery、不制造生产事件。
+- **本批结束状态：** 步骤1.4累计26/308；HOM-010仅准入HOME源端公开作品元数据卡片投影，C-02点击交接继续HOLD；下一项HOM-011。未授权自动启动C-02、生产操作或部署。
