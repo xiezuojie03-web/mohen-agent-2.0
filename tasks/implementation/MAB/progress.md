@@ -6360,3 +6360,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **CURRENT：** V3.78提交`981720496ec7cecf3375c5f34bfe7daec6c27bea`，Blob `8d394dd5b82cc993847d063a39e75ca754d3f80d`。
 - **回读结论：** PLAN、AUTHORITY_INDEX、CURRENT统一指向PLAN V3.78、累计17/308、下一项GL-015；GL-011状态已采用纠正后的结论；GL-014报告、策略表四字段及进度记录一致。
 - **边界：** 未修改代码/Schema/Runtime/生产数据；GL-014不执行生产行为，85保持NOT_VERIFIED、79旧SEC别名映射未闭合，G229保持G_HOLD_RETAINED，E2E/Live及正式Reviewer仍待核实/签署。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十六批GL-015授权状态可见
+
+- **任务依据：** PLAN V3.77 §4.2第一阶段步骤1.4；策略总表原始行序承接GL-014后进入GL-015，单项独立核验。
+- **起始main HEAD：** `317537d3919f8d10487856b8d72572dd2775f8dc`。
+- **设计依据：** B3 V1.42 A-04/G-03及SECURITY_ACCESS_CONTRACT §12.1—§12.3、API_TOOL_CONTRACT §10.1—§10.2、PERSISTENCE_BINDING_CONTRACT §6.1明确PersonalDataGrant、ProjectMembership/Role、Owner与治理授权分离；默认DENY，REQUESTED不等于ACTIVE，授权必须绑定主体、受托方、范围、用途、动作、期限和审计。
+- **FE/BE/DATA核验：** PersonalSpace LiveControl当前只显示grantee、purpose、raw status和allowedActions，缺少data_scope等完整范围元数据；授权GET失败后LiveControl仍以空数组显示“当前没有任何授权记录”，混淆读取失败与成功空结果。现有PersonalGrantRepository映射有scopeMode/期限/撤销/版本/审计字段，但未投影data_scope、consent_basis、签发Actor；数据库表已有相应字段。MyAccessPanel项目申请/Membership/平台权限与PersonalDataGrant分区存在，应保持分离。
+- **生产边界：** Migration `20261208121000_personal_02_grant_and_audit.sql`限定本地隔离环境，生产应用需专项授权；用途/受托方注册表为空时默认DENY，Grant激活保持HOLD。生产Migration、DB角色、RLS/GRANT及真实Grant数据未核实；跨工作面统一授权解释/聚合服务仍缺失。
+- **准入结论：** `PARTIAL_ADMIT_B_PERSONAL_GRANT_STATUS_SCOPE_DISPLAY_AND_READ_FAILURE_SEPARATION_ONLY; HOLD_PRODUCTION_GRANT_ACTIVATION_AND_CROSS_WORKFACE_AUTHORIZATION_AGGREGATION`。仅准入复用现有GET/API/Repository补齐授权范围只读投影、状态/期限/撤销信息呈现及失败/空态区分；不新增API/Schema/Migration/RLS/GRANT，不开放Grant激活，不新增跨工作面聚合服务。
+- **测试证据边界：** 策略表引用的`tests/unit/stc04-personal-grant.test.ts`按精确路径本轮未取回；execution-grants.test.mjs为隔离Fixture执行授权测试，不等于PersonalDataGrant状态展示E2E。无真实跨工作面授权展示/撤回即时失效E2E日志，E2E/Live保持NOT_VERIFIED。
+- **内部独立复核：** 已对照原始能力清单、策略总表、步骤1.2第一批路径报告、B3和专业合同；确认最小施工为只读投影与呈现，不触碰激活/生产迁移/权限，不合并不同授权对象。此为执行方内部复核，不代替正式独立Reviewer签发。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十六批1项施工准入核验报告_20261217_V0.1.md`；创建提交`eb7760e51a4d94377dcba1ee403bdf6820a204bb`，回读Blob `759099509223bf9132d72f5c1b423b6381706828`。
+- **策略总表：** 仅更新GL-015原有39列中的四个步骤1.4字段；提交`3270540e60de41471c56bffaca48d663dc507b57`，回读Blob `fdbe3db5725cc47f8c166c534daa4a28142f8517`；确认39/39列、GL-015四字段及报告定位一致。
+- **状态同步：** PLAN升级V3.78，提交`a7c1497101e9d6168ab379e645875e7e3349487c`，Blob `df719ce1b53fd2c8cd78e45cf5fd91f8896e5683`；AUTHORITY_INDEX提交`835d47438a7628c066412ca120c966ce3a2eb116`，Blob `918dbb1ac8700655b81395e0c2124fe390e347d0`；CURRENT提交`f4e37b745ae21a2fe88930a700f1b1d19257f913`，Blob `7847f384400a68dadc4997a811c7fb142459e7c9`。步骤1.4累计18/308，下一项严格按策略总表原始行序为HOM-003。
+- **未执行/限制：** 未执行Grant申请/激活/撤回，未读取生产个人数据，未修改代码/API、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未运行E2E/Live；未解除Grant默认DENY、G229/G-HOLD、85 NOT_VERIFIED及正式Reviewer待签。
