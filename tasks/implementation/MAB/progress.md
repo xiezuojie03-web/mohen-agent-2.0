@@ -6386,3 +6386,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **AUTHORITY_INDEX：** V3.79提交`da0eebe956e4b3fbf3470fc0823a47ef3cb0ceaa`，Blob `437c0f7fb23c821bda5f148bde8f39eb66d0aa08`。
 - **CURRENT：** V3.79提交`11ba9fc96b47fb4400decd1233361103256b80ea`，Blob `f81a6b4521f003eba7e03ff438a74908c383dfb3`。
 - **边界：** GL-014保持第6类Production Evidence HOLD；GL-015只准入PersonalDataGrant只读范围/状态展示与失败/空态区分，不开放生产Grant激活或跨工作面聚合；85 NOT_VERIFIED、79旧SEC别名映射未闭合、G229 G_HOLD_RETAINED、E2E/Live与正式Reviewer状态均保持。
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4｜第十七批HOM-003多主题内容发现
+
+- **任务依据：** PLAN V3.78 §4.2第一阶段步骤1.4；策略总表原始行序承接GL-015后进入HOM-003，单项独立核验。
+- **起始main HEAD：** `5157a047874eb7b6a8c8eceb07d398247a467c6b`。
+- **设计依据：** B3 V1.42 G-02/HOME Live卡片合同、B3-CL-ACC-001、UX合同及R4 HOME。六专题视角、27项Demo稳定身份与Live G5合法读模型分离；每张Live卡必须有objectRef(type,id,revision)、sourceRefs、evidenceRefs、qualificationStatus、rightsStatus、updatedAt。
+- **FE/BE/DATA核验：** HomeDiscoveryStage当前Live调用Feed后仍将liveCards置空，避免伪造无typed-ref卡片；home-feed按六topicKey及roam-all读取G5 visual_stage摘要；read-model-bridge只返回实体/关系字符串、故事/证据/时间/影像摘要，不返回完整逐卡对象/修订/权利引用；home-perspectives当前卡片使用索引派生ID和字符串sourceRef，不满足Live身份合同。当前无已证明可供HOME消费的完整真实逐卡数据集和跨主题推荐依据。
+- **准入结论：** `PARTIAL_ADMIT_B_G5_LIVE_TYPED_CARD_PROJECTION_ONLY; HOLD_REAL_CARD_DATA_AND_CROSS_TOPIC_RELATIONSHIP_PROOF`。仅准入复用现有G5读模型补齐完整逐卡typed-ref/provenance/qualification/rights投影及topicKey隔离，并由HOME消费完整合格卡片；若现有read_model无法提供必需字段则继续空态/待补证，不新增Schema/数据。27项Demo Fixture不混入Live；D-02语义推荐继续DEFER。
+- **内部独立复核：** 已对照原始能力清单、策略总表、步骤1.2路径报告、B3 G-02/HOME卡片合同、UX合同及当前main；确认当前Live空态是安全保护，不得简单删除，也不得把G5摘要或索引生成卡片当作Live内容。此为执行方内部复核，不代替正式独立Reviewer签发。
+- **独立报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第十七批1项施工准入核验报告_20261217_V0.1.md`；创建提交`1c662df09540d0222ea2bfe9416b6661caa76fde`，回读Blob `2b8f9acd6aedc691c6d9530a82230a6de44489b8`。
+- **策略总表：** 仅更新HOM-003原有39列中的四个步骤1.4字段；提交`e5bbfd6a97e2d051df7f05b680055f02e9a8c1ea`，回读Blob `df45f91d50027728b6e3b55581757885c98085aa`；确认39/39列、HOM-003四字段及报告定位一致。
+- **状态同步：** PLAN升级V3.79，提交`e44c59a074a739d0d82df7cdcce18b6e160373c4`，Blob `377b669b965ef581545bd984e7d0381aab747a27`；AUTHORITY_INDEX提交`39881b32425d4e8a1bd4402796ca7f9a2198b866`，Blob `018d31d6c7805619b1c1498fe6cfe1d4dc296e52`；CURRENT提交`b84f2d4065ef9129cc188585b574870429de42e1`，Blob `95e07c2e038d0b89fd2c0379e1bd093f3c821629`。步骤1.4累计19/308，下一项严格按策略总表原始行序为HOM-004。
+- **未执行/限制：** 未读取/写入生产内容或G5数据，未修改Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未调用Provider；未执行生产发布/G5资格变更；未运行E2E/Live；未解除G229/G-HOLD、85 NOT_VERIFIED、D-02 DEFER及正式Reviewer待签。
