@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V3.72｜更新：2026-12-17（UTC+8）
+版本：V3.73｜更新：2026-12-17（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -313,7 +313,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
 - **步骤1.4｜逐项施工准入：** 进行中，累计13/308项已完成准入核验（含HOLD/KEEP_UNVERIFIED及A/B线有限准入）。前五批GL-001、GL-003、GL-004、GL-006、GL-007、GL-008、GL-009均已独立核验、写入、回读；GL-006/GL-007仅准入限定FE范围，GL-008/GL-009为`INHERIT_NO_NEW_TASK`。第六批GL-013结论`HOLD_OWNER_DECISION_REQUIRED`；第七批GL-016结论`KEEP_UNVERIFIED_NO_NEW_TASK`；第八批GL-017结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`；第九批GL-018结论`ADMIT_A_DESIGN_ONLY_LIMITED`（仅字体放大设计补充）；第十批GL-002结论`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`（仅/admin服务端页面授权补齐）；第十一批GL-005结论`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`，继承第四步最新G5/Studio生产证据HOLD，仅登记真实Production补证路径，不执行生产请求、数据或事件，不改判PASS。六批报告及策略总表四个登记字段均已独立写入main并回读。GL-007/008/009/GL-017相关H2旧运行证据不等于当前main回归；node-pg-client连接池变化后当前main H2/H-17/503故障恢复测试仍未重跑，E2E保持NOT_VERIFIED。生产notifications为0、生产Receipt事件未运行；G229 G_HOLD_RETAINED、E00待核实、85 NOT_VERIFIED及正式Reviewer待签保留。下一项按策略表原行序为GL-010。
-- **当前下一任务：** 按策略总表原行序进入GL-002｜六工作面全局导航；GL-018已于第九批完成准入核验，结论`ADMIT_A_DESIGN_ONLY_LIMITED`，仅准入字体放大设计补充，不释放FE/BE/DATA代码施工。GL-017仍保持`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`。ADM-004、ADM-006新增转入第5类的直接代码路径定位仍须在核验该两项前补齐。
+- **当前下一任务：** 按策略总表原行序进入GL-010｜账户入口与身份摘要；GL-002已于第十批完成准入核验，结论`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`（仅/admin服务端页面授权补齐）；GL-005已于第十一批完成准入核验，结论`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`（仅登记真实生产补证路径，不执行生产行为）。步骤1.4累计13/308；不得重复核验GL-002/GL-005或跳过GL-010。ADM-004、ADM-006新增转入第5类的直接代码路径定位仍须在核验该两项前补齐。
 
 **施工权限**
 第五步总体授权不自动授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他受控操作权限；相关操作仍须取得对应专项授权。G0—G5专业Gate及独立Reviewer职责保持独立，不得相互替代。
@@ -413,3 +413,5 @@ V3.71：完成GL-018准入记录的证据定位补充（加入MHKA-02 §7上位�
 V3.71：步骤1.4第十批GL-002核验完成，结论`ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY`，仅准入/admin页面服务端授权补齐；不重做导航、不新增导航数据模型或角色。报告及策略表四个准入字段已独立写入main并回读；步骤1.4累计12/308，下一项按策略总表原行序为GL-005。
 
 V3.72：步骤1.4第十一批GL-005核验完成，结论`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION`；继承第四步最新G5/Studio生产证据HOLD，仅登记真实Production补证路径，不执行生产行为。报告与策略表四个准入字段已独立写入main并回读；步骤1.4累计13/308，下一项按策略总表原行序为GL-010。
+
+V3.73：修正当前下一任务指针为GL-010，与步骤1.4进度段、AUTHORITY_INDEX、CURRENT及策略总表原始行序一致；GL-002报告补充Plan版本、Session撤销开关条件及API/Persistence合同章节定位纠正，策略表对应限制字段同步补证。GL-005保持生产证据HOLD，不执行生产行为；步骤1.4累计13/308，其他HOLD/NOT_VERIFIED/G-HOLD及专项权限边界不变。
