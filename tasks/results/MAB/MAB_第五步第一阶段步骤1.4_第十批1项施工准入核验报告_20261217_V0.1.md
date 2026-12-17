@@ -1,7 +1,7 @@
 # MAB第五步第一阶段步骤1.4｜第十批1项逐项施工准入核验报告
 
 版本：V0.1｜日期：2026-12-17（UTC+8）
-执行依据：唯一施工计划 `tasks/implementation/MAB/PLAN.md` V3.70 §4.2第一阶段步骤1.4
+执行依据：唯一施工计划 `tasks/implementation/MAB/PLAN.md` V3.71 §4.2第一阶段步骤1.4
 仓库：`xiezuojie03-web/mohen-agent-2.0`｜分支：`main`
 本批范围：严格按唯一施工策略总表原始行序，仅核验GL-002｜六工作面全局导航（1/308）。
 核验基线HEAD：`93f59434f0e6675441ad083c3a55386350bf7de9`
@@ -29,16 +29,17 @@
 ## 4. BE身份与授权核验
 
 - `apps/web/app/api/session/me/route.ts` Blob `582bbe2d9667228ad78c7e315c6c99f21b69b112`：返回当前Session身份/角色展示信息；该接口只用于身份展示，不授予目标Route/API访问权。
-- `apps/web/lib/auth.ts` Blob `1d774d82cbe3fd8919125783f417d4663281b5f8`：resolveSession/getSessionUser/hasRole读取当前用户和当前角色，检查账户状态及可撤销Session；签名角色不作为最终授权依据。
+- `apps/web/lib/auth.ts` Blob `1d774d82cbe3fd8919125783f417d4663281b5f8`：resolveSession/getSessionUser/hasRole读取当前数据库用户与当前角色并检查账户状态；仅当`MOHEN_REVOCABLE_SESSIONS_ENABLED=true`时查询`control.web_session_revocations`，否则不执行该撤销表检查。本轮未核实部署开关值；签名角色不作为最终授权依据。
 - `apps/web/middleware.ts` Blob `c8af6f40c62e8fe33e28d761d6c37671850a474a`：matcher覆盖`/api/:path*`，不覆盖页面路由。
 - `apps/web/app/api/admin/navigation/route.ts` Blob `8f625a77125f4817ac509dee18117c52d4ca9a2d`：API-007要求operator角色。当前GlobalNav/AdminWorkbench通过Session角色构建入口和队列，并未发现它们调用该API；该接口的operator-only边界不能单凭与GlobalNav显示条件不同就判为缺陷，不得未经证据改动。
 - `apps/web/app/admin/AdminWorkbench.tsx` Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586`：客户端加载Session；operator与reviewer分别进入其现有权限范围，未登录显示登录态；敏感数据请求继续由对应API独立鉴权。
-- **发现的精确BE差异：** `apps/web/app/admin/page.tsx` Blob `4b9ce882e29a471fb130bde0842aeda96338517c`是Server Component，当前直接执行`readProductionRelationSummary()`并把summary传给AdminWorkbench；页面本身未在该读取前调用服务端Session/Role授权。客户端AdminWorkbench之后才读取Session并显示登录/角色视图。由于middleware只覆盖API，不能替代`/admin`页面服务端授权。B3 G-03明确要求每个Route/API分别鉴权，导航显隐不能替代授权。因此只确认这一处可定位的BE定点差异。
+- **发现的精确BE差异：** `apps/web/app/admin/page.tsx` Blob `4b9ce882e29a471fb130bde0842aeda96338517c`是Server Component，当前直接执行`readProductionRelationSummary()`并把summary传给AdminWorkbench；页面本身未在该读取前调用服务端Session/Role授权。`apps/web/lib/read-model-bridge.ts` Blob `020b40af3123211432e81959641cc57f832bfc07`中的`readProductionRelationSummary()`读取G5-qualified read model，但不负责Admin用户/角色授权。客户端AdminWorkbench之后才读取Session并显示登录/角色视图。当前未发现`app/admin/layout.tsx`页面级守卫；RootLayout只装配共享壳。由于middleware只覆盖API，不能替代`/admin`页面服务端授权。B3 G-03明确要求每个Route/API分别鉴权，导航显隐不能替代授权。因此只确认这一处可定位的BE定点差异。
 
 ## 5. DATA边界与不得扩张事项
 
 - `supabase/migrations/202610291300_users_auth.sql` Blob `f84c7fde2adaf78351f493f3a6292d07adf3c5ac`及当前auth实现已存在用户roles/status与Session撤销机制；角色与身份真源由既有Auth合同负责。
 - B3 G-03明确“无业务Schema；导航映射为呈现配置；Account/Role/ProductLevel只作展示摘要”。因此策略总表中“缺少独立导航偏好/入口可用性配置和导航操作审计模型”不能直接转化为新增表/字段任务；当前B3没有要求导航偏好数据库或导航点击审计真源。
+- **专业合同定位校核：** 策略总表`current_professional_design_basis`原指针`API_TOOL_CONTRACT §10.2`和`PERSISTENCE_BINDING_CONTRACT §6.1`与当前合同章节不匹配：当前API_TOOL §10.2是ProductLevel机器语义，Admin治理接口在§10.5；PERSISTENCE §6.1是Personal Space对象，Admin治理对象在§6.3。该定位差异不改变本项窄范围结论，也不授权新增导航API/Schema；本项只补`/admin`页面服务端授权。
 - 本轮不准入新的导航偏好表、导航审计表、角色字段、Grant/RLS或第二套导航配置服务。若后续发现具体业务政策要求，须先形成来源与B3变更依据，不得在B线擅自扩张。
 
 ## 6. 测试、依赖与专业复核
