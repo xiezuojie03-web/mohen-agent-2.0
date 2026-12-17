@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V3.69｜更新：2026-12-17（UTC+8）
+版本：V3.70｜更新：2026-12-17（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,8 +312,8 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计10/308项已完成准入核验（含HOLD/KEEP_UNVERIFIED结论）。前五批GL-001、GL-003、GL-004、GL-006、GL-007、GL-008、GL-009均已独立核验、写入、回读；GL-006/GL-007仅准入限定FE范围，GL-008/GL-009为`INHERIT_NO_NEW_TASK`。第六批GL-013结论`HOLD_OWNER_DECISION_REQUIRED`：Owner决策PD-01要求ProductLevel定义/适用范围/岗位授权矩阵/申请状态机/撤销审计在后续Admin/权限合同具体化；旧L1/L2/L3与reader/explorer/creator口径未统一，不释放A/B/C施工。第七批GL-016结论`KEEP_UNVERIFIED_NO_NEW_TASK`：B3 V1.42有通用ReturnAnchor/跨面旅程条款，但无能力ID级稳定条款或可验证Mapping；Host交接仅DEMO，保持第7类待核实。第八批GL-017结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`：B3设计完整、FE/BE/DATA路径已定位；G-05 H-07/H-11及P1-02/E-04 Host Live Runtime授权未满足，A-G依赖未核实；G-07 NotificationCenter/API-022/H-17已完成部分必须继承，不重复建设；不释放B线实际施工。三批报告及策略总表四个登记字段均已独立写入main并回读。GL-007/008/009相关H2旧运行证据不等于当前main回归；node-pg-client连接池变化后当前main H2/503故障恢复测试仍未重跑，E2E保持NOT_VERIFIED。生产notifications为0、生产Receipt事件未运行；G229 G_HOLD_RETAINED、E00待核实及正式Reviewer待签保留。下一项按策略表原行序为GL-018。
-- **当前下一任务：** 按策略总表原行序进入GL-017｜统一消息与操作反馈；GL-013已于第六批完成独立核验，结论`HOLD_OWNER_DECISION_REQUIRED`，不得重复列为当前待核验项。ADM-004、ADM-006新增转入第5类的直接代码路径定位仍须在核验该两项前补齐。
+- **步骤1.4｜逐项施工准入：** 进行中，累计10/308项已完成准入核验（含HOLD/KEEP_UNVERIFIED结论）。前五批GL-001、GL-003、GL-004、GL-006、GL-007、GL-008、GL-009均已独立核验、写入、回读；GL-006/GL-007仅准入限定FE范围，GL-008/GL-009为`INHERIT_NO_NEW_TASK`。第六批GL-013结论`HOLD_OWNER_DECISION_REQUIRED`：Owner决策PD-01要求ProductLevel定义/适用范围/岗位授权矩阵/申请状态机/撤销审计在后续Admin/权限合同具体化；旧L1/L2/L3与reader/explorer/creator口径未统一，不释放A/B/C施工。第七批GL-016结论`KEEP_UNVERIFIED_NO_NEW_TASK`：B3 V1.42有通用ReturnAnchor/跨面旅程条款，但无能力ID级稳定条款或可验证Mapping；Host交接仅DEMO，保持第7类待核实。第八批GL-017结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`：B3设计完整、FE/BE/DATA路径已定位；G-05 H-07/H-11及P1-02/E-04 Host Live Runtime授权未满足，A-G依赖未核实；G-07 NotificationCenter/API-022/H-17已完成部分必须继承，不重复建设；不释放B线实际施工。三批报告及策略总表四个登记字段均已独立写入main并回读。GL-007/008/009/GL-017相关H2旧运行证据不等于当前main回归；node-pg-client连接池变化后当前main H2/H-17/503故障恢复测试仍未重跑，E2E保持NOT_VERIFIED。生产notifications为0、生产Receipt事件未运行；G229 G_HOLD_RETAINED、E00待核实及正式Reviewer待签保留。下一项按策略表原行序为GL-018。
+- **当前下一任务：** 按策略总表原行序进入GL-018｜无障碍与交互可达；GL-017已于第八批完成独立核验，结论`HOLD_RUNTIME_AUTHORIZATION_AND_DEPENDENCY_REQUIRED`，B线实际施工暂不释放，不得重复列为当前待核验项。ADM-004、ADM-006新增转入第5类的直接代码路径定位仍须在核验该两项前补齐。
 
 **施工权限**
 第五步总体授权不自动授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他受控操作权限；相关操作仍须取得对应专项授权。G0—G5专业Gate及独立Reviewer职责保持独立，不得相互替代。
