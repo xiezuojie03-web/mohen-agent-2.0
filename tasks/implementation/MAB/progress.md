@@ -6622,3 +6622,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 本批未运行测试/E2E、未访问生产数据库/Runtime、未修改代码/API/数据库/权限/生产数据/部署。执行方核验不代替正式Reviewer、Owner或STC-05签收。
 - 本批结束：步骤1.4累计34/308。策略总表HOM-016已在第二十六批完成，按原始行序跳过；下一项第一个未完成能力为EXP-001｜多入口自主探索。
 
+
+
+## 2026-12-17｜MAB第五步第一阶段步骤1.4第三十八批EXP-016
+
+- **能力项：** EXP-016｜叙事面板状态控制。
+- **执行基线：** PLAN V4.00 §4.2第一阶段步骤1.4；main核验基线HEAD `5398cfea9aa6260fad05037031bdc0b4905c7e59`。
+- **准入结论：** `PARTIAL_ADMIT_B_FE_ONLY_NARRATIVE_PANEL_TRANSIENT_STATE; HOLD_H12_SESSION_PERSISTENCE_AND_CROSS_REFRESH_RESTORE`。仅准入ExplorePresentation本地临时多级面板显示状态及Escape/关闭交互；不准入服务端状态事件、Session字段、布局偏好、跨刷新恢复或API/Schema/Migration/RLS/GRANT/Storage。
+- **主要限制：** `narrativeOpen`目前仅为React本地布尔状态；BE/DATA仍未实现；H-12完整持久化与恢复保持HOLD；面板状态不得改变Focus/Trail/Branch/EvidenceContext。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十八批1项施工准入核验报告_20261217_V0.1.md`。
+- **策略总表：** 仅更新EXP-016四个步骤1.4登记字段，已回读。
+- **状态同步：** PLAN V4.01、CURRENT及AUTHORITY_INDEX均已更新；步骤1.4累计40/308，下一项按策略总表原始行序为EXP-017｜双组件独立布局。
+- **main写入提交：** `021eee15a8bd5ce20b21ac5f3cbffc84868a77ce`（报告、策略总表、PLAN、CURRENT、AUTHORITY_INDEX）。
+- **回读：** 报告结论、CSV四字段、PLAN当前状态/下一项、CURRENT版本指针及AUTHORITY_INDEX下一批指针均已回读；本记录随后追加。
+- **验证边界：** 本批未运行测试/E2E，未访问生产数据库/Runtime，未修改应用代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/部署。
