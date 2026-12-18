@@ -7980,3 +7980,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计162/308；唯一策略表原始行序下一项STD-R12｜研究资产分类查看。
 - **测试/运行：** 本批只读核验；未运行测试、DB、Gate、生产查询或部署。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百四十三批STD-R12
+
+- **起始main HEAD：** `154badac072c920259ecb05f7effce626e77ed2c`；PLAN V5.08；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R12｜研究资产分类查看；B3设计依据完整，FE部分实现、BE/DATA已实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；第四步II-2矩阵CSV-row-41 Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`；步骤1.2第八批STD-R12直接路径定位报告。
+- **工程证据：** StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`，L45-L50仅有13类资产入口，L2667-L2676明确未接入只读投影，源码未发现调用`/api/studio/assets`；API Route Blob `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`支持Session/Project作用域、13类kind、筛选/分页、精确Revision、history/references/use_events；Repository Blob `ba22cff59f0da30ebebe5cf904586230bcbdc65b`提供当前Revision分类查询、历史、引用与使用事件；Migration Blob `09dff5192c36fee5648c5006c923f428f3e0fac3`已有asset_heads/asset_revisions。
+- **准入：** B线FE-only，将既有GET /api/studio/assets接入ProjectMaterialDrawer/AssetTypeShelf；复用现有查询和数据结构，支持13类资产分类、搜索、分页、精确Revision、历史、引用及使用事件只读浏览。
+- **真源边界：** 区分10类通用资产与DirectorPlan、WorkRevision、MediaSelection三个专属真源；不得将专属对象通过通用saveRevision复制/改写。未知/UNASSESSED/REVOKED状态不得显示为可复用或G5合格。
+- **限制：** 不新增BE/API/Repository/Schema/Migration/RLS/GRANT/Storage，不执行生产DB/Storage、Runtime、测试、Gate或部署；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计163/308；唯一策略表原始行序下一项STD-R13｜研究资料与权利查看。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。

@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V5.08｜更新：2026-12-18（UTC+8）
+版本：V5.09｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计162/308项已完成准入核验。第一百四十二批STD-R11｜证据与反证对照：准入基于精确ClaimRevision聚合supports/contradicts/contextualizes关系的Studio比较视图，复用world.claim_evidence_links、evidence.read_unit_evidence_links及STD-R09私有候选证据回溯链；呈现来源冲突、时间/空间适用边界、Locator、证据状态和未解决问题。不得把材料卡当ClaimRevision，不得将“未发现反证”写成“没有反证”，不自动裁决或评分。生产样本7条claim_evidence_links全部为supports，不推断反证不存在。85 NOT_VERIFIED、G229 HOLD继续。报告：tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十二批1项施工准入核验报告_20261218_V0.1.md。下一项STD-R12｜研究资产分类查看。
+- **步骤1.4｜逐项施工准入：** 进行中，累计163/308项已完成准入核验。第一百四十三批STD-R12｜研究资产分类查看：准入B线FE-only，将既有/api/studio/assets私有只读能力接入Studio ProjectMaterialDrawer/AssetTypeShelf；复用现有13类资产查询、分页、Revision历史、引用及使用记录，不新增BE/API/Schema/Migration/RLS/GRANT/Storage。严格区分10类通用资产与DirectorPlan、WorkRevision、MediaSelection专属真源，不把UNASSESSED/UNKNOWN视为可复用或G5合格。E2E仍NOT_VERIFIED；85 NOT_VERIFIED、G229 HOLD继续。报告：tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十三批1项施工准入核验报告_20261218_V0.1.md。下一项STD-R13｜研究资料与权利查看。
 
 
 **施工权限**
@@ -666,3 +666,6 @@ V4.99：步骤1.4第一百三十三批STD-R01｜既有知识检索准入窄范�
 
 
 V5.00：步骤1.4第一百三十四批STD-R02｜项目授权研究读取准入FE-only定点适配，复用现有Owner/Project读取API，在共享实施包STUDIO_KNOWLEDGE_SEARCH_01中展示L0-L5覆盖、资产/原件/Revision、read units、blocked refs、rights/use、截断与缺口；不新增后端/数据/权限。R01负责入口与G5/G0-G4结果，R02负责私有项目覆盖呈现，串行修改。85 NOT_VERIFIED、G229 HOLD继续。报告及策略表四字段已写入，R01边界同步修订；步骤1.4累计154/308，下一项STD-R03｜研究结果与知识边界。
+
+
+V5.09：步骤1.4第一百四十三批STD-R12｜研究资产分类查看完成单项施工准入核验，累计163/308。准入B线FE-only，将现有私有GET /api/studio/assets接入Studio ProjectMaterialDrawer/AssetTypeShelf，复用既有13类资产查询、分页、Revision历史、引用及使用记录；严格区分10类通用资产与DirectorPlan、WorkRevision、MediaSelection专属真源。不新增BE/API/Repository/Schema/Migration/RLS/GRANT/Storage，不复制专属对象，不将UNASSESSED/UNKNOWN视为可复用或G5合格；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 HOLD继续。报告及策略表四字段已写入；下一项STD-R13｜研究资料与权利查看。
