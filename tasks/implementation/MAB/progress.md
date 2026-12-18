@@ -8097,3 +8097,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增任务系统/状态列/Schema；不把所有HOLD显示为用户暂停；不允许用户暂停覆盖系统HOLD；execution_uncertain/receipt_uncertain先对账；不把追问/来源选择/Watch继续观看等同补证闭环；不运行测试、生产查询/写入、Gate、Runtime、Provider或部署；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计171/308；唯一策略表原始行序下一项`STD-R16｜研究成果保存`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百五十二批STD-R16
+
+- **起始main HEAD：** `608286ba97cef8585ab1830b01fd655dbd1e1a32`；PLAN V5.17；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R16｜研究成果保存；B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；§11.5.11.1—§11.5.11.7、§13.6；AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、API_TOOL_CONTRACT §10.4、DATA_CONTRACT、SECURITY_ACCESS_CONTRACT §12、PERSISTENCE_BINDING_CONTRACT、KALC。
+- **工程证据：** StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`资产抽屉L2667-L2676未接入；studio-research.ts Blob `f0cdf9f3537be2b035af1b469ffbae58a1333a29` L178-L220先保存research_brief，L225-L237将结果写入Checkpoint/完成事件；assets Route Blob `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`支持browse/history/revision/save；asset repository Blob `ba22cff59f0da30ebebe5cf904586230bcbdc65b`定义13类kind、origin_task_snapshot/source/dependency refs、CAS/idempotency，无research_result kind但有research_collection。
+- **数据/测试证据：** Studio asset migration Blob `09dff5192c36fee5648c5006c923f428f3e0fac3`定义不可变13类asset revisions；research_tasks migration Blob `1facb2b48a7bc5c22eb72acd17d32f5f6e930d60`以Checkpoint保存过程/结果；studio-assets.integration.mjs Blob `933d59ebf60b86598a5ecb6a7fcaabde819a4272`覆盖Owner隔离/不可变资产；studio-research-read.test.ts Blob `83e5604ba0b0ea06ce0b097c6501614eff83018a`覆盖研究项目资产读取；本批未运行。
+- **准入：** B线FE/BE/DATA定点整改；Creator主动保存时用research_collection AssetRevision归档研究结果，子对象沿用humanistic_insight/evidence_note等typed assets；接通Studio资产抽屉及DirectorPlan/WorkRevision精确引用。
+- **限制：** 不新增research_result kind/表/Schema/第二资产库；Checkpoint不是不可变成果版本；不自动把研究线索/洞见升格为事实、L资格、G5或发布成果；不覆盖旧Revision；不运行测试、生产查询/写入、Gate、Runtime、Provider或部署；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计172/308；唯一策略表原始行序下一项`ADM-007｜作品版本比较`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
