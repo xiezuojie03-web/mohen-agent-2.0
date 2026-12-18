@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.46是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.47是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -79,13 +79,13 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；本节不保留历史断点作为当前执行指针。
 
 
-### 4.3 进行中｜PLAN V5.46 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.47 §4.2第一阶段步骤1.4逐项施工准入
 
-- **正式当前进度：** 236/308项已完成；第一百七十七批STD-C07已完成准入核验，但因最终分类/主线不一致保持HOLD，不准入A/B。39项历史断档已正式补核验32项，剩余7项；策略表72项四字段全空，其中7项为剩余断档，另65项位于MOH-001及之后。
-- **STD-C07：** B3 V1.42 B3-CL-STUDIO-001 §3.3 D完整定义作品结构编辑；当前main存在beat-order CAS API/WorkRevision，但Studio FE缺结构编辑入口。策略表仍为第4类/A线，其具体任务却明确不安排A线并提出第5类重分类候选；步骤1.3已完成，步骤1.4不静默改类或越过A/B归属。保持HOLD_CLASSIFICATION_AND_WORKSTREAM_INCONSISTENCY_NO_A_B_ADMISSION；复用既有API/Revision/CAS，不新增A/B任务。
-- **限制：** 86 Owner/授权边界HOLD、79关系生产证据HOLD、G229 G_HOLD、E2E NOT_VERIFIED继续。
-- **下一项：** STD-C11（策略总表原始行175）；按原始行序继续剩余7项断档，完成后回到MOH-001（原始行245）。
-- **最近正式报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十七批STD-C07单项施工准入核验报告_20261218_V0.1.md。
+- **正式当前进度：** 237/308项已完成；第一百七十八批STD-C11核验完成，FE/BE/DATA现有实现继承，不新增A/B/C任务。39项历史断档已正式补核验33项，剩余6项；策略表71项四字段全空，其中6项为剩余断档，另65项位于MOH-001及之后。
+- **STD-C07：** 分类/主线不一致，保持HOLD_CLASSIFICATION_AND_WORKSTREAM_INCONSISTENCY_NO_A_B_ADMISSION；不静默改类或越过A/B归属。
+- **STD-C11：** FE/BE/DATA已有精确Revision保存、CAS、不可变正文及正式封套绑定；不新增版本库或第二正文真源。E2E NOT_VERIFIED；86/79生产限制、A_G待核实和G229 G_HOLD继续。
+- **下一项：** STD-D01（策略总表原始行176）；按原始行序继续剩余6项断档，完成后回到MOH-001（原始行245）。
+- **最近正式报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十八批STD-C11单项施工准入核验报告_20261218_V0.1.md。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
