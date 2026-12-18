@@ -79,15 +79,15 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.08及唯一策略总表原始行序，已完成162/308项，下一项STD-R12｜研究资产分类查看。
 
 
-### 4.3 进行中｜PLAN V5.23 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.24 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 184/308项已完成；第一百五十七批ADM-024、ADM-025、ADM-027、ADM-028四项同域能力已分别核验。
-- **ADM-024｜质量问题追踪：** 部分准入B线既有CheckRun/QualityReport只读详情；独立Finding对象、人工处置/复核持久化及任何新Schema保持HOLD。
-- **ADM-025｜治理记录：** 第7类证据不足待核实；没有能力级B3稳定条款/Mapping，不准入A/B/C。
-- **ADM-027｜异常诊断与恢复：** 部分准入B线只读诊断、错误/来源/更新时间与允许的下一步指引；不自动恢复、不新建Runner/Registry/Incident/RecoveryAttempt。
-- **ADM-028｜治理动作确认：** 准入B线ConfirmDialog/影响预览；复用现有expectedVersion、幂等、治理动作账本和各领域源服务；不新增ActionConfirmation/ImpactPreview Schema，不把RECORDED_NOT_ROUTED当业务成功。
-- **下一项：** 按唯一策略总表原始行序进入ADM-004。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十七批4项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 188/308项已完成；第一百五十八批ADM-004、ADM-005、ADM-006、ADM-008四项作品治理能力分别核验。
+- **ADM-004｜作品治理入口：** OwnerReleaseConfirmation独立记录/服务未证实，专项HOLD；不把EditorialDecision、G5或治理动作账本冒充Owner责任确认。
+- **ADM-005｜作品列表：** 仅准入A线补齐列表合同（字段、筛选、排序、分页、状态、权限、空态/错误与返回锚点）；B线待A线补充及独立复核。
+- **ADM-006｜作品审核：** 准入B线将现有formalDecide接入精确Revision审核路由；EditorialDecision与Publish分离，保留G5/权利重验。
+- **ADM-008｜发布与撤回控制：** 现有formal publish/withdraw链保留；生产真实E2E证据HOLD，不重复施工或触发生产操作。
+- **下一项：** 按唯一策略总表原始行序进入ADM-009。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十八批4项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 

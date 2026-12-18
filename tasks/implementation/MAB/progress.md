@@ -8175,3 +8175,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增Finding/Incident/RecoveryAttempt/ActionConfirmation/ImpactPreview表/Migration/RLS/GRANT；不自动恢复、不修改源业务对象；机器Finding不等于人工Decision；RECORDED_NOT_ROUTED不等于成功。85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
 - **计数/下一项：** 步骤1.4累计184/308；唯一策略表原始行序下一项`ADM-004`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百五十八批ADM-004/005/006/008
+
+- **起始main HEAD：** `4aa92ff902352c141f2c1fa772156641a6d65f11`；PLAN V5.23；TASK_EXECUTION_PROTOCOL V0.5。
+- **批次组织：** 四项均属作品治理/发布工作区，共用AdminWorkbench、formal-publication-chain、publication真源和Admin屏幕补充§3.3—§3.4；各项独立裁决。
+- **ADM-004：** 设计完整；AdminWorkbench明确OwnerReleaseConfirmation独立记录未接入。formalDecide、EditorialDecision、G5、GovernanceAction均不能替代Owner责任确认；没有证据证明control.owner_reviews allowlist等同OwnerReleaseConfirmation。专项HOLD，不新建Schema。
+- **ADM-005：** 设计部分覆盖；inventory/qualification/publications三个接口存在，但作品列表字段、视图范围、筛选/排序/分页/权限/空态/返回锚点合同不完整。仅准入A线设计补充，B线待独立复核。
+- **ADM-006：** 设计完整；/api/admin/submissions/[id]/decision当前approve直调publishWork、reject走legacy rejectWork；formalDecide已存在但未接入。ST-09 publish_exact_revision要求先有精确Revision的APPROVED EditorialDecision。准入B线formalDecide路由接通，审核与Publish分离。
+- **ADM-008：** FE/BE/DATA发布与撤回代码/唯一PublishedPointer/PublicationSnapshot/withdrawals已有；真实生产同一作品全链E2E未验证。维持生产证据HOLD，不重复施工。
+- **共享来源：** AdminWorkbench Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586`；formal-publication-chain Blob `4962b42216ca79705d8a575953745875937ab527`；publication.ts Blob `324e529f98f4d121082eba9b9b2f0e34ff9d9a83`；decision route Blob `92990033134d2f11bf3a1c88493a103a41ee890d`；inventory route Blob `364d36e8ac9d87170913a3762faa7523d597590c`；qualification route Blob `6a4012a360893762e3fa28a907f841335f250157`；publications route Blob `4704373c011f4c4ab3f5c9a302b7262bdc260c84`；unpublish route Blob `efabe210e7f9c993bfb8866a9e124060cd7b2ee6`；ST-09 migration Blob `713820ed6b845d60d668ac2adc359c397f4ce8df`；work qualification service Blob `e1b662414be109796c443b88e89f50294b1b64ab`。
+- **限制：** 不新增OwnerReleaseConfirmation/EditorialDecision/Publication链表；不把EditorialDecision/G5/GovernanceAction替代Owner责任确认；不把approve直接等同Publish；不修改G5/权利/PublishedPointer；不执行生产发布/撤回。85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
+- **计数/下一项：** 步骤1.4累计188/308；唯一策略表原始行序下一项`ADM-009`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
