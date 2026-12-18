@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.36是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.37是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -79,16 +79,16 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；本节不保留历史断点作为当前执行指针。
 
 
-### 4.3 进行中｜PLAN V5.36 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.37 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 217/308项已完成；第一百六十八批STD-I01—I04四项Studio认识能力已完成独立准入核验。39项历史断档已补核验13项，剩余26项；策略表91项四字段全空，其中26项为剩余断档，另65项位于MOH-001及之后。
-- **STD-I01：** 准入B线补齐Studio项目范围当前认识只读投影，复用Claim/World/Finding/DirectorPlan及Source/Evidence真源，不重建认识引擎。
-- **STD-I02：** 准入B线补齐epistemic_class、ClaimRevision与Evidence Bridge的版本化类别投影；H1/H2建议不得自动升格为史实。
-- **STD-I03：** 准入B线补齐项目范围关系/变化视图；逐边证据不足保持UNKNOWN/DEFER，不新增关系知识库。
-- **STD-I04：** 准入B线接入既有历史空间证据与投影，补齐Studio时间/空间比较；几何验证/地图投影未实现，PostGIS未安装，API-018仍是EXP读取入口。
+- **当前进度：** 221/308项已完成；第一百六十九批STD-I05—I08四项Studio认识能力已完成独立准入核验。39项历史断档已补核验17项，剩余22项；策略表87项四字段全空，其中22项为剩余断档，另65项位于MOH-001及之后。
+- **STD-I05：** 准入B线区分替代历史解释与A/B导演叙事方向，复用H1/H2、ClaimRevision和Evidence。
+- **STD-I06：** 准入B线复用H1 MOTIFS/H1Finding/DirectorPlan，补齐母题与Claim/Evidence的动态关联，不制作五个固定页面模板。
+- **STD-I07：** 准入B线补齐历史主张与当代地点/日常实践/旅行/饮食/城市/社会经验的可核验联系；当代观察不自动升格为历史事实。
+- **STD-I08：** 准入B线复用Checkpoint/Event/validation补齐OpenQuestion处置视图；与系统HOLD及材料待核验分离，新增Schema另行授权。
 - **共同限制：** G229 G_HOLD、A_G依赖待核实、E2E NOT_VERIFIED；本批未运行测试/生产操作，不修改代码、数据库、权限、Runtime或部署。
-- **下一项：** STD-I05（策略总表原始行第156行）。剩余26项断档完成后再回到MOH-001（原始行第245行）。
-- **最近正式报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十八批STD-I四项施工准入核验报告_20261218_V0.1.md。
+- **下一项：** STD-I10（策略总表原始行第160行）。剩余22项断档完成后再回到MOH-001（原始行第245行）。
+- **最近正式报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十九批STD-I05至I08四项施工准入核验报告_20261218_V0.1.md。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 

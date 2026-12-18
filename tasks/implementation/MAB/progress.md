@@ -8374,3 +8374,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、Provider、生产数据、环境变量或部署；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十八批STD-I四项施工准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过提交后Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百六十九批STD-I05至I08四项
+
+- **起始main HEAD：** c69986e8d1d2c1c6b1c8978370b588d167c98cdf；PLAN V5.36；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN 2054f2154bce6d7a8af7a3845c95174fc038e5cc；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX f10ee70e413748c4a42801af3e87952752853cae；CURRENT aed6995c26d1ddec666713453223d751af3e3cbd；分类标准V0.5 4b836b42fb8c56a93d17ea98d7611636c7466526。
+- **原始顺序：** STD-I05（156）→ STD-I06（157）→ STD-I07（158）→ STD-I08（159）；39项断档矩阵第五批，四项步骤1.4四字段此前均为空，无正式跳过/不适用依据。STD-I10原始行160为下一项，不在本批越序执行。
+- **共享设计证据：** B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee；MHKA-02 1500c00e0084294b1c88f6ad867b9f56ce14cf7c；MHKA-03 337647e00de9d1e7927eb130bc16e4465eb3d4b3；Studio技术规范V1.2 41784ec473d35c2e3ada2b451c1a37562a17993c；五母题深化V1.1 7e01aec6a0c20efe0cbbda6eb324c75b1bf4f4ae；H1/H2/H3合同 2f92da3bbdce5ae98fdd53980eb719e1bca25afb。
+- **工程证据：** 第二步矩阵V5.04 af0ac32e5f0c4933ac72cd8998d7d656a8775c10；第四步I-2矩阵 bdd530df8c8b7b4b175137dae7d7359f1bee4f26；StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；studio-director 9255fb5db8b26596b04df3bdd04be5a323684db3；studio-creation 56e4c25b823d3b06aee24523db0831c1a4360091；research.ts a797c16c9af86324aa2e99eb1e9a6525a4b408fe；read-model-bridge 020b40af3123211432e81959641cc57f832bfc07；studio-research f0cdf9f3537be2b035af1b469ffbae58a1333a29；studio-task-material-read 3d5491dfad88c26ed5c4565e58ef7cea8a7a2a4b；research_tasks migration 1facb2b48a7bc5c22eb72acd17d32f5f6e930d60；director_plans finding migration 2ad49325802361e751bdd487182b48ca714cadbe；Studio assets migration 09dff5192c36fee5648c5006c923f428f3e0fac3。
+- **STD-I05：** Studio现有A/B方案比较的是导演叙事方向，非同一历史问题的替代解释/证据/反证/适用范围比较；DirectorPlan与H1/H2可复用。准入B线补齐解释对象与证据对照，不另建第二DirectorPlan。
+- **STD-I06：** H1 MOTIFS定义五类历史认识问题；H1Finding含motifCodes、historicalQuestion、understandingDelta、supportScope、limitations；Studio只显示方案motif和导演取舍，缺逐母题来源/Claim/Evidence/认识状态/修订历史关联。准入B线动态认知线索，不新增五个固定页面。
+- **STD-I07：** 研究链存在present类材料线索过滤；studio.asset_revisions已有humanistic_insight/spacetime_candidate/relation_hypothesis类型，但未见专门历史—当下关系服务/版本化关系闭环。准入B线接续，用户贡献/当代观察不自动升格为历史事实。
+- **STD-I08：** Studio显示缺口/争议/未知；research_tasks.checkpoint保存gaps/missingRequirements/holdReason，research_events追加事件，恢复核验失败可转HOLD；未见独立OpenQuestion实体及责任/证据阈值/裁决/关闭生命周期。准入B线复用现有状态/事件补齐处置视图，新增Schema另行授权。
+- **策略表：** 仅更新STD-I05—I08四项四个步骤1.4字段，共16个单元格；308项能力母集、原始顺序、分类、FE/BE/DATA/E2E及其他列保持不变。CSV仍308条数据记录、39列。
+- **准入结论：** 四项均为第五类、设计依据完整，分别为ADMIT_B_LINE_TARGETED_ENGINEERING_REMEDIATION；G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；无新增Owner裁决事项。
+- **状态：** 步骤1.4累计221/308；39项断档已补17项、剩余22项；策略表87项四字段全空；下一项STD-I10（原始行160），全部断档完成后回到MOH-001（原始行245）。
+- **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、Provider、生产数据、环境变量或部署；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十九批STD-I05至I08四项施工准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过提交后Git历史核验，不在本记录自引用。
