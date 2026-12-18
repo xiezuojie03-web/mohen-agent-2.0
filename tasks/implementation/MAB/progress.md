@@ -7800,3 +7800,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计144/308；下一项STD-009｜研究与作品双输出。
 - **策略表：** STD-007四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十八批1项施工准入核验报告_20261218_V0.1.md`。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百二十九批STD-009
+
+- **起始main HEAD：** `c6276535e9c606d2233ce3dde2782b17b1aad0c5`；PLAN V4.94；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-009｜研究与作品双输出；继承第7类证据不足，第三步85触发未确定、79跨阶段关系生产证据HOLD。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；Studio技术规范V1.1 Blob `41784ec473d35c2e3ada2b451c1a37562a17993c`；KALC Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`；第四步第五批C Blob `d8c323319925dca6554a87a22e3d4657b68a6186` L69；步骤1.3报告Blob `190440fa469f6a9dedc4bbe4c522f54621afb8a7` L63。
+- **工程边界：** 保留ResearchTask/Event/StudyAssetReceipt与Work/WorkRevision/SubmissionSnapshot分离及M5 Runner/Registry；代码/Schema存在不证明同一真实生产任务已完成双输出链。
+- **结论：** `KEEP_UNVERIFIED_NO_NEW_TASK; C_LINE_TRIGGER_AND_PRODUCTION_RECEIPT_HOLD; KEEP_85_NOT_VERIFIED; KEEP_79_RELATION_HOLD`。不补图、不新增A/B任务、不制造生产事件/数据。
+- **计数/下一项：** 步骤1.4累计145/308；下一项STD-010｜项目跨工作面交接。
+- **策略表：** STD-009四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十九批1项施工准入核验报告_20261218_V0.1.md`。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。
