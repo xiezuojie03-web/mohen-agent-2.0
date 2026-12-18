@@ -9081,3 +9081,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 准入：`PARTIAL_ADMIT_B_STUDIO_BRIEF_VERSION_AND_REFERENCE_PROJECTION_ONLY; KEEP_EXISTING_BACKEND_AND_DATA; HOLD_PRODUCTION_E2E`；仅FE定点整改要求准入，不授权代码/API/Schema/DB/RLS/GRANT/生产实施。
 - E2E NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未执行测试、生产请求或部署。
 - 原子写入本报告、策略表AST-001四字段、progress、CURRENT和AUTHORITY_INDEX；提交后逐文件回读。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百一十一批AST-013
+
+- 起始main HEAD：`e57c27dddbbce5a4c42af5a622f5d0e8053dd4d4`；PLAN V5.82；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：AST-013（策略总表原始行288）；承接第210批AST-001（原始行287），不得按ID数字顺序重排。
+- B3依据：V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`，精确定位§19.2.1—§19.2.11；另参照§3.3、§7—§8。KALC Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802`。
+- 直接代码：ProjectNotebook Blob `b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04`；StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`；studio-asset-repository Blob `ba22cff59f0da30ebebe5cf904586230bcbdc65b`；assets Route Blob `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`；withdraw Route Blob `98a5b0cf73cf6a4b16ad5d6b4e3c10f4473b1a2a`；participation-feedback Blob `e39a614ae6e754ff8837d2fcb310052008140bcb`；Studio Assets Migration Blob `09dff5192c36fee5648c5006c923f428f3e0fac3`。
+- FE：未发现consented_feedback主动提交、明确同意、用途/可见性/署名选择、历史状态及撤回工作面；ProjectNotebook类型选择器不含该类型。
+- BE：继承现有基础consent=true/withdrawal_allowed/text校验、Owner Project隔离、CAS/幂等、精确Revision撤回、不可变REVOKED tombstone与历史脱敏；但完整consent_snapshot/terms_hash/用途范围/动作权利、Reviewer受控复核和撤回下游传播未闭合。纯函数转换不等于持久化参与业务。
+- DATA：继续复用studio.asset_heads/asset_revisions及现有Migration，不新增L7平行Schema；现有字段/Revision不等于完整同意快照、审核和失效传播数据链。
+- 复核冲突：B3 §19.2.11状态为SECOND_PASS_CONTRACT_CROSS_CHECK_REQUIRED / FORMAL_INDEPENDENT_REVIEWER_PENDING；策略表source_lineage称第二轮复核完成、正式Reviewer待签。未取得正式签署或B3更新，按B3现行正文保持HOLD。
+- 准入结论：`HOLD_B3_SECOND_PASS_CONTRACT_CROSS_CHECK_AND_FORMAL_INDEPENDENT_REVIEWER_PENDING`；无A/B/C施工准入；候选FE/BE/DATA差异仅供独立复核。
+- E2E NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未运行测试/CI/构建，未连接生产数据库，未执行Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署，未制造用户同意/撤回/参与事件。
+- 策略表：填写AST-013四个步骤1.4字段；将current_B3_V1_42_location定点修正为§19.2.1—§19.2.11、§3.3、§7—§8；共享B3稳定条款ID保留，不伪造能力专属ID。
+- 同步PLAN V5.83、CURRENT、AUTHORITY_INDEX；本批后累计287/308，21项四字段全空；下一项AST-014（原始行289）。
