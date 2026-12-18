@@ -6810,3 +6810,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 写入：第五十四批报告、EXP-009策略表四字段、第五十三批报告勘误、CURRENT、PLAN、AUTHORITY_INDEX、本progress追加记录。
 - 计数/下一项：61/308；下一项EXP-010｜人物/事件/地点关系探索。
 - 提交前HEAD与证据Blob已记录；本批自身SHA由Git历史外部核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第五十五批EXP-010
+
+- **起始HEAD：** 379893c2272f04fe2ebfa6c028ef119ddfe2c559（main；PLAN V4.18；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** EXP-010｜人物/事件/地点关系探索；策略总表原始行序下一项，四个步骤1.4字段此前为空，单项核验。
+- **来源：** 第四步第五批C分类报告Blob d8c323319925dca6554a87a22e3d4657b68a6186第59行，明确无领域01/02直接证据、无能力ID级B3精确条款、无可验证Mapping，第7类证据不足。
+- **B3：** V1.42 Blob 7a82f6410396a44193484311eafc095c3b4c95ee未出现EXP-010/能力名称；通用X-01不能替代能力级映射。
+- **工程观察：** Entities/Events/Relations详情Route当前均返回423 qualified_projection_required（Blob bcea83ab7982ecc2f18c02aca6996db25424143a、bb0b00cd4b490bdfed13fa5caa117ebab953908d、21db75c8aa492735b655703634525693939e8cca）；Jinze ProductionRelationCanvas Blob d46561badb3be949af0f33d447cc2e6309ebdd68为专用主题体验。现有观察不能在缺少能力级设计映射时转化为EXP-010施工差异。
+- **测试：** relation-edge-evidence单测Blob 218da3c438ce665785cbe25ea0de2c6502eb3882验证逐边证据缺失状态；空间E2E Blob 215e5f219afad8aac0c1694b93fdb26c53b656a6只验证401，不覆盖Live关系探索。E2E NOT_VERIFIED；本批未运行测试。
+- **结论：** KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED。
+- **限制：** 不新增A/B/C任务；跨域关系/来源范围未闭合，不得推定无依赖；G229 G_HOLD_RETAINED；85 NOT_VERIFIED；保留时间边界；Live E2E NOT_VERIFIED。未修改代码/权限/Schema/生产数据，未运行测试或生产操作。
+- **写入范围：** 第五十五批报告；EXP-010策略表四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
+- **计数与下一项：** 步骤1.4累计62/308；下一项EXP-011｜对照与比较。
+- **提交纪律：** 记录提交前HEAD与证据Blob；本批自身SHA由Git历史外部核验，不回填。
