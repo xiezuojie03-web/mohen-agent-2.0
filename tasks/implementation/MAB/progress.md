@@ -8047,3 +8047,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不运行测试、生产DB/Storage查询或写入、Gate、Runtime、Provider或部署；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计167/308；唯一策略表原始行序下一项`STD-C09｜修改差异呈现`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百四十八批STD-C09
+
+- **起始main HEAD：** `6b45b97a24dde862441ff1025e95860c7ab52c29`；PLAN V5.13；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-C09｜修改差异呈现；B3产品/流程设计部分覆盖，A线需补充语义差异影响范围；FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-RUNTIME-001、B3-CL-ACC-001；B3 §3.3 S-04、§11.5.11.3 D、§11.5.11.7；PERSISTENCE_BINDING_CONTRACT、API_TOOL_CONTRACT §10.4。
+- **工程证据：** StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007` Live revision history H-08 HOLD，diffLines仅文本差异，UI发送revision_id；revision POST Blob `2d52f4f3a43c8a0fd3c1c8d2017df84b5f4a24a1`仅POST无GET且要求plan_id/expected_revision_no/rights_acknowledged；restore Route Blob `6e89f402c2b4b9426f5c1a8c6a0e4a4df7bd1d11`要求source_revision_id/expected_revision_no/operation_id；publication.forkWorkRevision Blob `324e529f1d6d0e1cb7a5ad2b4a3f64d3f1f2f80d`具备旧链fork/CAS；M5 studio.work_revisions migration Blob `d269d95fe441d4c9652ad3a3b9ed3aaf59013540`提供私有不可变Revision/CAS基础。
+- **测试证据：** mab-m5-fork-restore.test.ts、mab-m5-revision-cas.test.ts、mab-m5-private-revisions.spec.ts源码存在；本批未运行，不能视为Live Studio通过。
+- **准入：** A线补充语义Diff/影响范围契约，覆盖正文/Beat、证据来源、媒体权利、依赖资格、交付发布；B线接通M5历史/详情/Diff和fork Restore，统一字段、CAS、幂等及依赖重验。
+- **限制：** Live H-08继续HOLD；不以Demo、local diff或publication旧链证明M5 Live能力；不新增Diff/Restore表/第二Revision服务；不原地覆盖历史；不执行生产查询/写入、测试、Gate、Runtime或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计168/308；唯一策略表原始行序下一项`STD-C13｜历史版本恢复`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
