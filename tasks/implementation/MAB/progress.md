@@ -7719,3 +7719,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **生产证据：** 不修改两项原有第三步85/G229/86状态；不制造生产事件、不进行生产读取/测试。
 - **计数/下一项：** 步骤1.4累计137/308；下一项按策略总表原始行序为PER-022｜个人数据导出。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百二十三批PER-022/PER-023
+
+- **起始main HEAD：** `ad8b667e0976b2990e5b8e5857490f8f8b715d56`；PLAN V4.88；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-022个人数据导出；PER-023个人数据删除/关系清理。
+- **设计依据：** 308项唯一施工策略总表V0.2对应行；Personal Space技术规范V1.1 Blob `715b6381b6eb4c0c55ed24ab32928431156370ad` §8.2—§8.5；PERSISTENCE_BINDING_CONTRACT Blob `ba9b1ef96a94f10086bb63821dce52d900ac598b` §6.1/§6.5；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802` §12；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`。
+- **PER-022结论：** `HOLD_A_POINT_DESIGN_SUPPLEMENT_REQUIRED`。当前无Personal Export API/ExportRequest/ExportJob/ExportReceipt或导出文件生命周期对象；B3/PersonalSpace技术规范只列出导出控制方向，未定义范围/字段、跨源资格/rights、格式/加密、文件交付、到期/撤销、任务状态/失败恢复、审计/清理。PersonalDataGrant只表示Agent/Provider读取授权，不能当作用户导出许可或导出作业合同。
+- **PER-023结论：** `HOLD_A_POINT_DESIGN_SUPPLEMENT_REQUIRED`。现有personal_action_notes等对象支持单项软删除，但未定义个人数据整体删除/关系清理合同：数据分类/删除范围、软硬删除、保留期限/法律冻结、关联关系级联、源模块删除请求、Grant撤回、审计Receipt、幂等/失败重试/恢复窗口均未形成完整合同。
+- **当前main工程证据：** PersonalSpaceWorkbench Blob `c9028c9c460d20bc3581cd1ec7f433fffce2feff` L725明确导出仍HOLD；当前main tree未发现apps/web/app/api/personal下的export/delete/deletion route，也未发现export/deletion迁移；现有ActionNote DELETE仅是单条札记软删除；Grant revoke仅撤回访问权，不删除个人数据。
+- **处理原则：** 两项均不准入B线实施；仅准入A线能力级点状设计补充条件，待合同完整、独立复核通过后再进入施工准入。不得扩展为B3全局结构重审。
+- **生产证据：** 本批不以第三步86状态决定设计完整性；不改既有85/G229/86字段，不读取/操作生产个人数据，不制造生产事件。
+- **限制：** 不创建Export/Deletion API、Job、表或文件存储；不应用生产Migration，不改生产Schema/RLS/GRANT，不访问生产DB/Storage，不执行生产HTTP/Runtime，不部署。
+- **计数/下一项：** 步骤1.4累计139/308；下一项按策略总表原始行序为PER-025｜跨面体验恢复。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
