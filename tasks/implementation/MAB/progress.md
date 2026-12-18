@@ -8466,7 +8466,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
 
 
-## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百七十四批STD-D06/D07两项
+## 2026-12-18｜第一百七十四批STD-D06/D07预审记录（顺序纠偏：不计入正式步骤1.4）
 
 - **起始main HEAD：** 15e2bacf11f1a5abca062a61c42eea2105ccded2；PLAN V5.41；TASK_EXECUTION_PROTOCOL V0.5。
 - **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN b4f89e8f282633c0680f363f6b80a718b4d7a8fc；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX bbc4748db9ba8c634764cc3c7b62fe96d754cf27；CURRENT 148758f216052f36a2be0f4956755cbf2195a9ba；分类标准V0.5 4b836b42fb8c56a93d17ea98d7611636c7466526。
@@ -8482,3 +8482,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 本轮未修改B3/专业合同/应用代码/数据库/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/部署；未运行测试/E2E/生产操作；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十四批STD-D06_D07两项设计准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜第一百七十四批顺序纠偏
+
+- **纠偏依据：** 39项历史断档矩阵§15明确原始行171—179顺序为R05、C01、C04、C07、C11、D01、D04、D06、D07。原第一百七十四批先执行D06/D07，越过171—177七项，违反唯一策略总表原始行序。
+- **正式处理：** D06/D07预审报告保留并加注“不构成正式步骤1.4完成”；策略总表对应8个准入单元格清空，不计入完成数；到达原始行178/179时重新核验。
+- **恢复状态：** 正式完成232/308；断档28/39、剩余11；四字段全空76项；下一正式任务STD-R05原始行171；下一正式批次编号第一百七十五批。
+- **恢复队列：** STD-R05、STD-C01、STD-C04、STD-C07、STD-C11、STD-D01、STD-D04、STD-D06、STD-D07、STD-001、STD-002。
+- **最近正式批次：** 第一百七十三批STD-D02/D03/D05；D06/D07原预审不计入正式批次完成。
+- **纠偏记录：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十四批顺序纠偏记录_20261218_V0.1.md。
