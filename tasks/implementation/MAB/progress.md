@@ -8072,3 +8072,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不重复B3设计，不新增恢复系统/表/Schema/Migration/RLS/GRANT；不把publication旧链测试当作M5私有恢复PASS；Live H-08继续HOLD；E2E NOT_VERIFIED；不运行测试、生产查询/写入、Gate、Runtime或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计169/308；唯一策略表原始行序下一项`STD-D08｜交付后继续研究`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百五十批STD-D08
+
+- **起始main HEAD：** `d4e5282d638eb82c26ff83aad75216ad21f8c913`；PLAN V5.15；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-D08｜交付后继续研究；B3对研究补充/交付返回研究有基础定义，但跨交付WorkRevision的新任务上下文契约需A线补充；FE/BE部分实现、DATA基础载体存在、E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-RUNTIME-001、B3-CL-ACC-001；§11.5.11.3 B/E、§11.5.11.4、§11.5.11.7；KALC、EXPERIENCE_CONTRACT、AGENT_CONTRACT、PERSISTENCE_BINDING_CONTRACT。
+- **工程证据：** StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`资产抽屉说明13类资产只读投影未接入；POST research-tasks Route Blob `3f525a7497bc1ac3ff3adea8deac8a291ae24311`只接受可选work_id并校验publication.works；studio-research.ts Blob `f0cdf9f3537be2b035af1b469ffbae58a1333a29`checkpoint保存work_id/project/request_hash但无origin WorkRevision；resume Route Blob `888a91a9211c00ef780db2b4dc89206d20c937a9`恢复原HOLD任务；assets Route Blob `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`支持资产Revision；WatchResumeCard Blob `31d4abf33d004078fcaee8e0f46171754a738e5e`仅DemoSession继续观看。
+- **准入：** A线补充交付后继续研究契约，精确WorkRevision→同Project新ResearchTask，绑定来源/权利、研究快照、证据边界和缺口摘要；B线复用research_tasks/checkpoint、research_events、studio.asset_revisions；旧WorkRevision/PublishedPointer不变。
+- **限制：** 不混淆新建续研任务、恢复旧HOLD任务和Watch继续观看；不自动改写旧交付/自动合并新发现；不新增Schema/Project/Task系统；不运行测试、生产查询/写入、Gate、Runtime、Provider或部署；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计170/308；唯一策略表原始行序下一项`STD-R15｜研究暂停、继续和补证`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
