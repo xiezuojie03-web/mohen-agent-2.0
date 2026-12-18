@@ -8202,3 +8202,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增资产/证据/关系/权利/影响Schema或第二知识库；不将空引用/无回链解释为无依赖；不执行生产数据、Storage、Migration、RLS/GRANT、Runtime、Provider、费用或部署操作。85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
 - **计数/下一项：** 步骤1.4累计191/308；唯一策略表原始行序下一项`ADM-018`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百六十批ADM-018/ADM-021
+
+- **起始main HEAD：** `34ff81845e55fd6f2f6bb253a7361c53e89661e9`；PLAN V5.25；TASK_EXECUTION_PROTOCOL V0.5。
+- **批次组织：** ADM-018用户与权限治理、ADM-021角色与授权管理属于同一身份/权限治理域，共用Principal/Account/Session/Membership/Grant/Invite/AccessRequest/AccessEvent真源；按能力ID分别裁决。
+- **ADM-018：** 第6类生产证据HOLD；FE账户/权限入口部分实现，Principal在Admin工作面NOT_CONNECTED，UserLevel未形成完整治理；真实生产身份映射和授权回执未取得。
+- **ADM-021：** 第6类生产证据HOLD；Membership/Grant/Invite/AccessRequest受控服务存在，但全局角色授予/变更和权限范围矩阵未接入；真实生产角色变更/撤销/会话失效E2E未取得。
+- **统一准入：** 两项均`KEEP_PRODUCTION_EVIDENCE_HOLD_NO_NEW_TASK`；不准入A/B，不新增代码/Schema/Migration任务。需真实Production身份、角色、Grant、请求、HTTP、持久化前后状态及撤权/失败关闭Receipt后复核。
+- **共享来源：** 第四步第二批A分类报告Blob `1ab3ecf8dfa84a05448890d33ce230ac288ac54b`；AdminWorkbench Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586`；users route Blob `4131fd45574a4e91d9c8c84fc8696cc11ab27d98`；access-governance route Blob `6554733091dda93908a6226344f96dd581950d22`；admin-access-governance Blob `69d654e71795ef93885436f5cdea6a91849554fe`；Principal mapping migration Blob `713fe193bf68f0d8e97a6c0895ff4c3200d716f7`；Admin access governance migration Blob `0a4ab07f33e5a98df4e7402c0b182239c1939979`。
+- **限制：** 隔离库/代码/迁移存在不等于生产PASS；不制造身份样本、不按email猜测主体、不合并Account角色/Principal/Membership/Grant；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及79关系既有限制继续。本批未运行测试或生产操作。
+- **计数/下一项：** 步骤1.4累计193/308；唯一策略表原始行序下一项`ADM-026`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
