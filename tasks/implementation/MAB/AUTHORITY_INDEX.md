@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.05是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.12是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -105,11 +105,11 @@
 - **第三十批已完成：** HOM-013｜Studio创作入口，结论`HOLD_PRODUCTLEVEL_AUTHORITY_SOURCE_REQUIRED_NO_NEW_CREATOR_ROLE; KEEP_G229_AND_85_HOLD; KEEP_FORMAL_REVIEWER_PENDING`；Studio当前B3定位纠正为B3-CL-STUDIO-001（§3.3/§11.5.11）；Creator是ProductLevel，旧creator系统角色不能替代；当前main无ProductLevel权威读取服务，安全合同未应用，不释放B线入口授权整改。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十批1项施工准入核验报告_20261217_V0.1.md`；策略表当前来源定位及准入字段独立写入并回读。
 - **第三十一批已完成：** HOM-014｜HOME与EXP情境交接，结论`KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_B3_CAPABILITY_CLAUSE_AND_MAPPING_E00; KEEP_85_TRIGGER_UNVERIFIED; KEEP_G229_G_HOLD`；第四步第五批C报告L54明确无直接证据、无能力级条款/Mapping，不按语义相似推定C-01，不自动新增任务；85触发NOT_VERIFIED、G229 G_HOLD_RETAINED、E00待核实，不准入A/B/C施工。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十一批1项施工准入核验报告_20261217_V0.1.md`；策略表四字段独立写入并回读。
 - **第三十二批已完成：** HOM-015｜HOME与WATCH情境交接，结论`INHERIT_HOM012_SHARED_WORKREF_ADAPTER_NO_DUPLICATE_TASK; HOLD_C02_STC05_LIVE_E2E; KEEP_G229_AND_85_HOLD`；ReturnAnchor封装/安全解析/卡片与轨道位置恢复已有代码，不新增第二套实现；继承HOM-012 WorkRef适配，C-02目标端Live E2E归STC-05，G229/85继续HOLD。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十二批1项施工准入核验报告_20261217_V0.1.md`；策略表四字段独立写入并回读。
-- **当前断点：** 第四十六批EXP-029已完成核验，继承现有FE/BE/DATA空间证据状态展示与几何失败关闭，不新增任务；H-18 PARTIAL/BLOCKED_REAL_DATA、G229 G_HOLD_RETAINED、Live E2E NOT_VERIFIED保持。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十六批1项施工准入核验报告_20261217_V0.1.md`，策略表四字段已登记。步骤1.4累计51/308，下一项EXP-030｜关系不确定性表达；EXP-001不重做。
+- **当前断点：** 第四十八批EXP-032已完成，步骤1.4累计53/308；下一项按策略总表原始行序为EXP-012｜典籍与原件线索。当前唯一状态镜像及精确断点以根目录CURRENT为准；本索引不另设并行任务断点。
 - **限制：** 准入结论不等于施工完成或能力验收；不解除G229/G-HOLD、NOT_VERIFIED、NOT_RUN、H-16或G0—G5专业Gate；不授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他专项权限。
 
 
-### 4.4 步骤1.4执行方法（V0.4）
+### 4.4 步骤1.4执行方法（V0.5）
 
 - 每个新窗口完整读取固定入口一次；同一窗口按Blob SHA核对变化，未变化的入口全文和共同证据直接复用。
 - 按策略总表原始行序选择未完成能力。优先同专业域/共享证据的3—5项组成批次；复杂、独立、高风险或证据冲突项允许单项/双项。

@@ -6711,3 +6711,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **校正内容：** CURRENT唯一断点统一为EXP-032；PLAN当前任务指针统一为EXP-032；恢复V4.10历史时点下一项为EXP-030；补全EXP-030报告引用中的MHKA-03确切路径。
 - **边界：** 不改变52/308累计数、EXP-030四字段、B3 X-01定位、G229 G_HOLD_RETAINED、D-02 DEFER、PDW03-H13、423 fail-closed或E2E NOT_VERIFIED；不涉及代码、数据库、权限或生产操作。
 - **状态：** 本次是对前序批次提交后回读发现的真实状态同步错误进行修正，不是为回填本批提交SHA而追加提交。修正提交后再次回读CURRENT、PLAN、progress和报告。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第四十八批EXP-032
+
+- **起始HEAD：** 36887647649fbe04ebdc3b0fb885d8af3acee4b2（main；PLAN V4.11；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** EXP-032｜EXP会话恢复；按策略总表原始行序单项执行，复杂独立能力不强行并批。
+- **结论：** PARTIAL_ADMIT_B_FE_SESSION_ID_ENTRY_AND_EXISTING_OWNER_METADATA_READ_ADAPTER_ONLY；HOLD_FULL_SESSION_STATE_PERSISTENCE_AND_EVENT_MODEL_PENDING_H12_AND_SPECIALIZED_OWNER_AUTHORIZATION；KEEP_D03_DEFER；KEEP_G229_G_HOLD；KEEP_LIVE_RESTORE_E2E_NOT_VERIFIED。
+- **设计依据：** B3 V1.42 X-02（§3.2）、§11.4.4—§11.4.7、§11.4.12；Experience §9.1—§9.4；UX §4.2—§4.5；API §10.3—§10.4；Persistence §6.2/§6.5；Security §12.4—§12.5；Agent KAD6.1。
+- **工程事实：** Live Workbench不调用sessions API，ExplorePage不接收session_id；share链接携带session_id但页面不消费。POST创建、GET/PATCH按ID、return、query、share、surfaces、insight-views API存在，但不提供完整状态恢复；GET /sessions列表不存在。explore_sessions当前迁移仅建元数据/Owner列，未建state_version/state_payload/事件/Trail/Branch/EvidenceContext持久化。Owner API检查存在；相关建表/归属迁移启用RLS但未建立explore_sessions策略，实际生产DB未查询。现有E2E只覆盖Owner隔离，未覆盖恢复旅程。
+- **准入范围：** 仅FE现有会话元数据恢复入口适配，复用现有Owner-scoped GET by ID；不准入新API、完整状态持久化、事件模型、Checkpoint/state_version/state_payload、Schema/Migration/RLS/GRANT或Runtime。
+- **专业限制：** H-12完整持久化HOLD；D-03高级自动分支DEFER；执行Checkpoint不等同EXP Trail/Branch；恢复必须重验当前Owner/权限/来源/资格；G229 G_HOLD_RETAINED；Live恢复E2E NOT_VERIFIED。
+- **未执行：** 未运行测试；未连接生产DB/Runtime；未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、生产数据、Provider、费用或部署。
+- **计数与下一项：** 步骤1.4累计53/308；下一项按策略总表原始行序为EXP-012｜典籍与原件线索。EXP-031位于EXP-014之后，不得按编号大小提前执行。
+- **写入范围：** 本批报告、策略表EXP-032行、PLAN V4.12、AUTHORITY_INDEX导航指针、CURRENT唯一断点及progress追加记录。
+- **提交纪律：** 记录提交前HEAD、证据Blob和回读结果；本批自身提交SHA由Git历史外部核验，不回填自身文件。
