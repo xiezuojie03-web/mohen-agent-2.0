@@ -7302,3 +7302,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **更正原因：** 第九十一批提交后再次按308项策略总表原始行序逐行回读，发现KNO-026已有第八十批正式报告及四字段登记（第八十批报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八十批1项施工准入核验报告_20261218_V0.1.md`，计数86/308→87/308），因此不能作为KNO-025后的下一项。
 - **核验结果：** KNO-025在策略总表原始行序中的后一行是KNO-004｜L3历史世界建构，且其步骤1.4四字段尚为空；这是第九十二批唯一下一项。KNO-026保持已完成状态，不重做。
 - **同步修正：** PLAN V4.56、CURRENT、AUTHORITY_INDEX及第九十一批报告已校正下一项指针；步骤1.4累计98/308不变。此更正不改变第九十一批准入结论和A线范围。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第九十二批KNO-004
+
+- **起始main HEAD：** `c1e959e5272d0da50f33f750f51ae772d1a217db`；PLAN V4.56；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** KNO-004｜L3历史世界建构；第1类设计依据完整；结论`PARTIAL_ADMIT_B_D03_G2_QUALIFICATION_POLICY_ALIGNMENT_ONLY`。
+- **共享证据清单：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（B3-CL-REG-001/B3-CL-AGENT-001，第4章原§19.19/§19.21）；G0—G5合同正文V3.1 Blob `46b3d5a5eb0dc162b1c4c1ca88cb8fb53004c192`；第五批C分类来源Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；策略总表执行前Blob `6198833a222c1b1f1175364e95823707c3ba31c6`；Owner资格政策progress Blob `753ad723ea48b7f09612c4a1d4a3709c5007f4b2`；D03 Adapter Blob `65dfe2c98e691a36c0a31a66f7584f7e7bd0a4be`；D03 resume input Blob `510e08da545b340572eb9666a9fcaf6b5cb1ce83`；D03 G2 checker Blob `19e775cb16e3806dc97d662d586f83db30f6a282`；D03 G2 test Blob `b34da24eb2d1067c0a3cb881a1bf7ef5608085ce`；world adapter test Blob `0d25f3adb7a84f4c15804c0f120d87a570e60b7d`；共享资格迁移Blob `eb874dd18f502c758284c3574a9917f3bcd0e7fa`、长期资格迁移Blob `9ca1cd117d082d482149e275c8a4724adffa34ef`。
+- **设计结论：** B3 V1.42第4章已完整定义D03世界建构工作台、W01—W10方法、N01—N06执行层、L3对象/Revision、G3七用途、独立Reviewer及D04交接；不新增A线补图。
+- **新工程差异：** D03 G2恢复检查的JS checker要求valid_until必须为未来日期；SQL builder也以q/a.valid_until与now()比较；对应测试将过去日期直接判为无效。Owner 2026-12-10政策规定资格valid_until不因日历经过自动失效，长期资格由合法long_term_basis和五类复审触发条件管理。此处是D03恢复读取路径的代码/测试政策不一致，不是B3设计缺项。
+- **准入范围：** 仅B线定点修正d03-g2-qualification.mjs、d03-resume-input.mjs及对应测试，使用既有共享当前资格有效性判定；保留独立G2、Reviewer、stage/job、精确evidence/revision、run scope和fail-closed；rights/媒体许可期限独立核验。
+- **限制：** 不建设完整D03 FE工作台，不实现W01—W10/N01—N06全套作业，不接通G3七用途；不修改Schema/Migration/RLS/GRANT/Reviewer/Service Credential/Storage/生产数据/Runtime/Provider/费用/部署；不执行生产资格签发/撤销。E2E NOT_VERIFIED；本批未运行测试或访问生产DB/Storage。
+- **计数/下一项：** 步骤1.4累计99/308；下一项按策略总表原始行序为KNO-005｜L4人文发现与解释。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
