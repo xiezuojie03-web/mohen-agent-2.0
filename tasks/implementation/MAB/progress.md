@@ -8189,3 +8189,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增OwnerReleaseConfirmation/EditorialDecision/Publication链表；不把EditorialDecision/G5/GovernanceAction替代Owner责任确认；不把approve直接等同Publish；不修改G5/权利/PublishedPointer；不执行生产发布/撤回。85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
 - **计数/下一项：** 步骤1.4累计188/308；唯一策略表原始行序下一项`ADM-009`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百五十九批ADM-009/011/012
+
+- **起始main HEAD：** `0e7327eac3534b51bd000f19a64a95b0d1ab65b5`；PLAN V5.24；TASK_EXECUTION_PROTOCOL V0.5。
+- **批次组织：** ADM-009公开目录、ADM-011知识资产列表、ADM-012知识资产详情属于Admin内容/知识资产浏览域；按原始策略表连续顺序执行，三项分别裁决。
+- **ADM-009：** FE/BE/DATA发布目录、published_pointers、formalPublish/formalWithdraw已存在；真实生产公开目录→WATCH精确消费→撤回失效E2E未验证。保持生产证据HOLD，不重复施工。
+- **ADM-011：** KnowledgeChainAssets/KnowledgeAssetInspector、/api/admin/knowledge、admin-knowledge-assets及多类资产源表/分页/资格读取已存在；真实Operator生产跨类型浏览/检索/分页E2E未验证。保持生产证据HOLD，不重复施工。
+- **ADM-012：** 现有Inspector显示payload/source_refs/dependency_refs、回链/消费/权利/资格/历史摘要，单资产API返回原始字段；详情聚合字段、来源/证据/主张、未知/失败语义和跨能力入口合同不完整。仅准入A线补充，B线待独立复核；详情页链接ADM-014—017，不复制其能力。
+- **共享来源：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；Admin屏幕补充Blob `adf2b93171b418bdfec640851cbcc23637a21012`；Admin规范Blob `8d450b80587941fea26168f36cf63142d85b8a8a`；SECURITY_ACCESS Blob `98839d2246689c31f6afcf36870119ff75db1802`；API_TOOL Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`；KnowledgeAssetInspector Blob `dbfa76f0589dff5d9e8bbdd07e584744b6b81464`；single-asset route Blob `2dcc59da387da685a94efd0bf36c1fe9a221d799`；knowledge list route Blob `c2c05ec51cf5a9e3516e5b8092d13ae1ff294604`。
+- **限制：** 不新增资产/证据/关系/权利/影响Schema或第二知识库；不将空引用/无回链解释为无依赖；不执行生产数据、Storage、Migration、RLS/GRANT、Runtime、Provider、费用或部署操作。85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
+- **计数/下一项：** 步骤1.4累计191/308；唯一策略表原始行序下一项`ADM-018`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
