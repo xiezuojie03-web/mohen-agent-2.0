@@ -6825,3 +6825,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入范围：** 第五十五批报告；EXP-010策略表四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
 - **计数与下一项：** 步骤1.4累计62/308；下一项EXP-011｜对照与比较。
 - **提交纪律：** 记录提交前HEAD与证据Blob；本批自身SHA由Git历史外部核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第五十六批EXP-011
+
+- **起始HEAD：** 9fbe03d6f32f09aba3b103630fc2cbefd282348a（main；PLAN V4.19；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** EXP-011｜对照与比较；策略总表原始行序下一项，四个步骤1.4字段此前为空，单项核验。
+- **顺序：** EXP-012此前已完成；本批之后策略总表原始下一项为EXP-013，不按数字连续性推断。
+- **设计依据：** B3 V1.42 §11.4.9 CompareSurface、§11.4.4 ComparisonSet、§11.4.12；PDW-03 EXP-S04；H1/H2/H3合同§4.1 W06。比较必须明确对象/维度/时间口径/证据/可比性，不暗示因果。
+- **FE：** ExploreSurface Demo CompareSurface Blob 73ee1fa1b7b62ac35445ffc4e1c9abd9b5906f62；ExploreWorkbench Live Blob d03155de1620c57046b149f6f838a516daabc015无比较入口/维度选择，Demo分支有本地比较。FE部分实现。
+- **BE：** /api/explore/spatial/compare Blob bb5802694c04d57f1051b5d7f6477749ccde34f5仅返回timeline/coverage，不是跨对象比较服务。只复用，不新增API。
+- **DATA：** G5 world/timeline/entities/relations/conflict projections有局部素材；未定位Live ComparisonSet/对象/维度/结果/来源版本统一持久化记录。只准入只读和页面内存态，H-12持久化HOLD。
+- **E2E：** stc02-c01-home-exp-journey Blob 0acf9a7ec3576afa0f27031fbf8c3e0bfdf0617a为Demo；spatial-evidence E2E Blob 215e5f219afad8aac0c1694b93fdb26c53b656a6只验证401。Live比较E2E NOT_VERIFIED；本批未运行测试。
+- **结论：** PARTIAL_ADMIT_B_FE_DATA_EXISTING_READONLY_COMPARE_UI_ONLY; HOLD_BE_CROSS_OBJECT_COMPARE_SERVICE; KEEP_H12_G229_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED。
+- **限制：** BE跨对象/跨地域/同时代比较服务需新增/变更API，本批不准入；H-12持久化HOLD；G229 G_HOLD_RETAINED；85 NOT_VERIFIED；保留时间边界；Live E2E NOT_VERIFIED。
+- **写入范围：** 第五十六批报告；EXP-011策略表四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
+- **计数与下一项：** 步骤1.4累计63/308；下一项按策略总表原始行序为EXP-013｜发现与解释呈现。
+- **提交纪律：** 本记录保存提交前HEAD与证据Blob；本批自身SHA由Git历史外部核验，不回填。
