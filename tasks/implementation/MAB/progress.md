@@ -8697,3 +8697,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计250/308；39项历史断档39/39完成；策略表58项四字段全空；下一项MOH-008（原始行252）。
 - **检查：** 未修改代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百八十七批MOH-008工作面Adapter B线整改路径补证与准入核验
+
+- **起始main HEAD：** 8781fdf2ee67efabec1b1a3457fb72126b28d729；PLAN V5.56；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN c9eb493d4918c5c09b0e78fe87e3836770f1043d；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 5964fa2a370781288c376e1cbd36807f4e8d78ef；CURRENT e67bc7e7e8f24d393a77feee2640b0ab769901fb；策略总表 dee00f525c2e633b30864e5db1b217d146378394；第二步工程矩阵 af0ac32e5f0c4933ac72cd8998d7d656a8775c10；第四步II-1矩阵 ac7a7a588f87de50ee4d0dd74717068da0b1c2bc；第九批路径报告 0d229bf6866cf594c3d9b7b6cad0d6d94840160f。
+- **原始顺序：** MOH-008（原始行252）。
+- **FE路径：** 六个工作面Adapter均有V2注册和getContext/getAllowedActions/getReturnAnchor/subscribeTaskState方法；各文件Blob SHA见本批报告。
+- **BE/DATA差异：** 六个getAllowedActions均空、subscribeTaskState均no-op；无统一服务端Adapter动作派发、任务事件和Receipt链；无统一Adapter持久化映射。空allowed actions可为正确安全状态，不得伪造动作。
+- **设计依据：** B3-CL-UX-001/B3-CL-RUNTIME-001/B3-CL-HOST-001；B3 V1.42 §1.1/§2.2/§3.7/附录C.2。设计完整，不转A线。
+- **准入结论：** B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY；B代码实施HOLD，等待依赖核验、正式独立Reviewer复核及专项授权。
+- **限制：** 86 NOT_VERIFIED、G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持。
+- **状态：** 步骤1.4正式累计251/308；39项历史断档39/39完成；策略表57项四字段全空；下一项MOH-009（原始行253）。
+- **检查：** 未修改代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
