@@ -9154,3 +9154,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 不授权代码/Schema/Migration/Runtime/生产实施；不携带全部浏览历史、无关会话或他人私有资料；E2E NOT_VERIFIED。
 - 同步PLAN V5.87、CURRENT、AUTHORITY_INDEX；本批后累计291/308，17项四字段全空；下一项XWK-004（原始行293）。
 - 纠错：第二百一十四批报告累计数行修正为290/308，策略表18项四字段全空；不改变XWK-002准入结论。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百一十六批XWK-004
+
+- 起始main HEAD：`e8c69a082ec1fd58193a43d628e7e6f31ad8cab9`；PLAN V5.87；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-004 EXP→Studio（策略总表原始行293）；下一项XWK-005（原始行294）。
+- 原第四步分类来源：`MAB_第四步全平台补充_第五批C_联合能力映射与B3七类分类_20261215_V1.0.md` Blob `d8c323319925dca6554a87a22e3d4657b68a6186` L128，按“未找到能力ID级精确条款”列第7类。
+- 关键新核验：当前B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.4.10明确写明EXP→Studio/EXP→Personal，定义最小交接字段、用户明确动作、不得自动创建Project/正式工作、目标端重新鉴权；§11.4.12明确连接未实现并归STC-03；§3.7/§11.9仍无专属连接ID/Mapping。该直接条款推翻“没有直接设计条款”的原分类依据，但尚不足以支持设计完整或B线准入。
+- 分类标准Blob `4b836b42fb8c56a93d17ea98d7611636c7466526`第4类要求明确已覆盖/缺失边界并只补真实缺项；第7类用于证据不足。当前证据符合第4类，故当前策略总表将XWK-004从第7类纠正为第4类，责任由C转A；第四步历史分类文件不改，保留历史记录。
+- Owner边界：PD-05仅批准HOME→Studio，不适用于EXP→Studio；本批不借用该决策，也不提出重复Owner决策。
+- 设计补充范围：EXP Focus/Session→Studio U0的专属映射；confirmed question、object@revision、Claim/Source/Evidence refs、user-saved understanding、unresolved question；Brief草案与用户确认/修改/拒绝；确认前不创建Project/ResearchTask；目标端Owner/Membership/Grant、来源权利和Revision重验；最小持久化/ReturnAnchor/Receipt、过期/撤回/失败/恢复及验收。
+- B3 §11.4.12归STC-03且H-13保持HOLD；专属连接映射/流程/持久化/验收仍缺。准入结论：`A_LINE_ADMIT_EXP_STUDIO_DESIGN_SUPPLEMENT_REQUIREMENTS_ONLY`；不准入B线代码/Schema/Runtime。
+- E2E NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未运行测试/CI/构建，未连接生产数据库，未执行Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署。
+- 当前策略表分类统计修正为36/3/0/42/172/15/40；步骤1.3原始历史基线36/3/0/41/172/15/41不覆盖。
+- 同步PLAN V5.88、CURRENT、AUTHORITY_INDEX；本批后累计292/308，16项四字段全空；下一项XWK-005（原始行294）。
