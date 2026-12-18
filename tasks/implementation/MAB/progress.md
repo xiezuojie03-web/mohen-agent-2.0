@@ -7838,3 +7838,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计149/308；下一项STD-B04｜研究与证据形成。
 - **策略表：** STD-B01/B02/B03三项各自四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十一批3项准入核验报告_20261218_V0.1.md`。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百三十二批STD-B04/B05/B06
+
+- **起始main HEAD：** `6d6df50ab3145838a0ac2f32223f08dd2497df05`；PLAN V4.97；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-B04成本与范围约束、STD-B05委托保存与修订、STD-B06委托确认与启动；三项均准入B线。
+- **共享实施包：** `STUDIO_U0_BRIEF_PIPELINE_01`；共同文件由一个实施包串行修改，顺序B01→B04→B05→B06；不允许不同窗口并行修改StudioWorkbench、research-tasks route、studio-research、assets route、tool-ledger。
+- **STD-B04：** research-tasks route Blob `3f525a7497bc1ac3ff3adea8deac8a291ae24311`传入budgetCeiling为undefined；studio-research Blob `f0cdf9f3537be2b035af1b469ffbae58a1333a29`已有budget checkpoint；tool-ledger Blob `78ad4ea758ef6690de5afe0ae7dce04cb2ab3e05`已有createBudget/reserve/settle/release/HOLD。准入用户成本/时间/范围约束和执行前预检，不新建账本/Schema。
+- **STD-B05：** assets route Blob `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`已有saveRevision、expected_revision_id、idempotency_key及历史读取；准入Brief不可变修订交互与ResearchTask最新Revision绑定，不覆盖旧版。
+- **STD-B06：** createResearchTask当前保存Brief后直接写research_started并runResearch；准入独立U0确认事件/Receipt绑定精确BriefRevision，确认成功后才启动现有研究理解；不新增Agent/Runtime/第二Gate/Receipt体系。
+- **B01边界修正：** 同步修订第一百三十一批B01策略字段和原报告：B01只做语义Brief字段；来源权利归B03、成本/时间/范围归B04、修订归B05、U0确认归B06。避免同一字段/文件多头重复施工。
+- **共同限制：** 不新增DB表/列/Migration/RLS/GRANT/Storage，不改工具价格，不执行生产Provider/Runtime/HTTP测试或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED保持。
+- **计数/下一项：** 步骤1.4累计152/308；下一项STD-R01｜研究时间线。
+- **策略表：** STD-B04/B05/B06各自四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十二批3项准入核验报告_20261218_V0.1.md`。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX及B01原报告修订同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。
