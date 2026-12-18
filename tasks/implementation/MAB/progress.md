@@ -7498,3 +7498,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不运行测试、不发起生产HTTP/Runtime、不登录生产账户、不读取/修改生产DB/Storage、不应用KAD1迁移、不修改代码/API/Schema/Migration/RLS/GRANT/生产数据/部署；不重分类为A/B工程任务；85 NOT_VERIFIED、79生产证据HOLD、G229及H-03/H-04/H-05保持。
 - **计数/下一项：** 步骤1.4累计114/308；下一项按策略总表原始行序为WAT-011｜作品依据查看。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百零八批WAT-011
+
+- **起始main HEAD：** `b503f0d6bf3625bba277f9ad463a438a69aa607c`；PLAN V4.72；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-011｜作品依据查看；第4类设计依据部分覆盖；结论`ADMIT_A_DESIGN_ONLY_LIMITED`。
+- **继承证据：** 六项B3设计依据分类冲突与统一裁决报告Blob `d0463abe6784a39f38703b4cb3d66f336cdb04a0` §3.3；策略总表执行前Blob `13909a5b5eb7d6a26829d3141e409075225ffd29`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §3.6 W-01/§3.7 C-04/原§11.8.6/§19.7.2；KALC Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802`；G0-G5合同Blob `46b3d5a5eb0dc162b1c4c1ca88cb8fb53004c192`。
+- **当前main工程证据：** WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`（依据侧栏仅展示mediaEvidence元数据；参考资料为provenanceRefs字符串；原件详情未开放）；公开作品集合Route Blob `4c5414668941eb72b46f055442211ff4c46e1908`（只返回listWatchEligible作品集合）。
+- **缺口：** 未形成WorkRevision@rev→Chapter/Beat→ClaimRef→EvidenceRef→SourceVersion@rev→L1 ReadUnit@rev→RawItem/Original locator的完整公开回查合同；缺公开原件/ReadUnit/Claim/Evidence聚合API、精确来源定位、动作级权利和返回锚点。Studio私有资产报告不能直接复用为公众WATCH接口。
+- **准入范围：** 仅A线补充B3 W-01/C-04公开证据回查合同，复用Evidence Bridge、Source/SourceVersion、Claim/Evidence、L1 ReadUnit和WorkRevision；明确public projection/API、G0/G1/G5 visual_stage、L1 ReadUnit与L2 ReadingUnit隔离、引用/摘录/原件展示/下载动作权利、EvidenceDrawer、返回锚点、异常状态、撤权和验收边界。不新增第二知识真源。
+- **限制：** 不修改WatchGallery/API/Repository/Schema/Migration/RLS/GRANT/Storage/生产数据/部署；不暴露StudioResearchRead、`/api/studio/assets`、Storage Key或私有签名URL；不访问生产DB/Storage、不运行测试、不发起HTTP/Runtime。85 NOT_VERIFIED、79生产证据HOLD、G229及G0/G1/G5/rights限制保持。
+- **计数/下一项：** 步骤1.4累计115/308；下一项按策略总表原始行序为WAT-014｜收藏作品。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
