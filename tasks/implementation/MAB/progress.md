@@ -9181,3 +9181,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 准入结论：`HOLD_DIRECT_CODE_PATH_LOCATION_REQUIRED`。已完成分类/设计依据校准；不释放B线代码整改，先补XWK-005自身FE/BE/DATA直接路径定位。
 - 限制：G229 G_HOLD_RETAINED；A_G=G；85历史触发NOT_VERIFIED；E2E NOT_VERIFIED；H-13及W-01/G5/rights限制保持。未运行测试/CI/构建，未执行DB/Migration/RLS/GRANT/Storage/Runtime/Provider/生产请求/部署。
 - 原子写入本报告、策略表XWK-005四字段及分类/定位字段、progress、CURRENT、PLAN V5.89、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百一十八批XWK-006 Studio→Admin→WATCH
+
+- 起始main HEAD：18fd4d486283f13ebdd299185c4f601849654a61；PLAN V5.89；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-006（策略总表原始行295）；下一项XWK-007（原始行296）。
+- B3 V1.42 §3.7 C-04、§11.9.1 C-04、§11.9.2明确Studio→Admin→WATCH唯一链：Creator提交、Admin治理/正式发布，用户仅从Admin发布结果显式打开精确Revision；WATCH重验当前PublishedPointer/G5/rights；Studio草稿/SubmissionSnapshot不得直接观看。
+- 当前main直接路径及Blob SHA：StudioWorkbench `68369dce2026a6d193e994c1450b97eb5f8b9007` L2551—2555仅通用/watch；AdminWorkbench `ec6ff6b5bdac92bdab8c5a3023021f30188b2586` L1794—1800已用buildWatchHref传work/revision/from=admin/return=/admin；WatchGallery `51ba93eb8ba40059a040885e0b1949223c2c60a9`；watch-entry `25053cf98c53058c846d857c291f152d3f13c5a7`仅允许home/search/explore/admin并拒绝studio；Published API `4c5414668941eb72b46f055442211ff4c46e1908`；publication service `324e529f98f4d121082eba9b9b2f0e34ff9d9a83`；publication-watch-sql `898f6b86dd4abeeb226f122328d9f48e677bce1c`；E2E定义 `e339545f880e3fe96fbd864056bdff0e566681de`。
+- 设计完整，保持第5类。FE缺Studio入口到Admin正式发布结果的正确中介旅程；Admin已有精确work/revision/from=admin入口，但C-04 tracking refs/decision/snapshot/ReturnAnchor完整关联仍需按既有真源补齐。BE目标端资格核验已存在；DATA复用PublishedPointer/PublicationSnapshot/Studio WorkRevision及G-05 Receipt，不新建第二账本。
+- 准入结论：`BLINE_ADMIT_FE_BE_DATA_TARGETED_REMEDIATION_REQUIREMENTS_ONLY`；仅准入C-04 FE/BE/DATA定点整改要求，不授权代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署实施。
+- 依赖H-01/H-02/H-06/H-07/H-09、STC-03/05、M5 Identity/Gate/Publication；G229 G_HOLD_RETAINED、A_G=G、E2E NOT_VERIFIED、Reviewer/Owner/专业Gate限制保持。未运行测试/CI/构建或生产请求。
+- 原子写入本报告、策略表XWK-006四字段及当前B3定位、progress、CURRENT、PLAN V5.90、AUTHORITY_INDEX；提交后逐文件回读。
