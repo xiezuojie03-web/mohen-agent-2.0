@@ -9284,3 +9284,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 准入BLINE_ADMIT_FAILURE_RECOVERY_AND_RETRY_REQUIREMENTS_ONLY；仅准入B线错误/恢复要求，不授权生产任务状态修复、Grant重发、DB/权限/Runtime/部署实施。禁止自动重发付费请求、复用过期Grant或猜测终态；G229 G_HOLD及专业Gate保持。
 - 本批未运行测试、CI、生产查询或生产变更。
 - 原子写入本报告、策略总表XWK-019四字段与当前路径纠正、progress、CURRENT、PLAN V5.98、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百二十七批XWK-020统一版本与依赖连续性
+
+- 起始main HEAD：ece01aca2225bc3409f56810364a602eef70d175；PLAN V5.98；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-020（策略总表原始行304）；下一项XWK-008（原始行305）。
+- B3 V1.42 §3.7 C-04及第4章原§19.15.2—§19.15.7明确三类依赖图分离、world.dependency_edges领域修订依赖真源、Studio/Publication各自版本真源及TypedRef桥接、旧无Revision边LEGACY_UNPINNED、未知依赖BLOCKED；保持第5类。
+- 当前main路径：studio-asset-repository.mjs `ba22cff59f0da30ebebe5cf904586230bcbdc65b`；work-qualification-reader.mjs `dd4e631208edcfdb624d11c7c8bde7949bc8449e`；invalidation.mjs `18c2d46f8e22b0fb7bdd10b3a222ae48a235a99a`；dependency_edges migration `f269eb30680c3c46dc9a82b282a254b16729c4af`；StudioWorkbench `68369dce2026a6d193e994c1450b97eb5f8b9007`；WatchGallery `51ba93eb8ba40059a040885e0b1949223c2c60a9`；PersonalSpaceWorkbench `c9028c9c460d20bc3581cd1ec7f433fffce2feff`。
+- 继承第三步生产只读证据：studio.asset_revisions 138条仅1条含dependency_refs；world.dependency_edges 964条from/to revision两端全空；publication.work_revisions 26条、published_pointers 6条。86 NOT_VERIFIED、79 RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD，E2E NOT_VERIFIED。
+- 准入BLINE_ADMIT_REVISION_DEPENDENCY_CONTINUITY_REQUIREMENTS_ONLY；仅准入B线修订级依赖桥接/精准失效要求，不授权生产Migration/回填/Schema/RLS/GRANT/部署。复用world.dependency_edges，不建第二图；旧无版本边LEGACY_UNPINNED，不猜测回填。
+- 本批未执行生产查询、DB、迁移、回填、测试、CI或部署。
+- 原子写入本报告、策略总表XWK-020四字段与当前路径、progress、CURRENT、PLAN V5.99、AUTHORITY_INDEX；提交后逐文件回读。
