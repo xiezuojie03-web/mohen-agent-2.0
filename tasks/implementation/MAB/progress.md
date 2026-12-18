@@ -8060,3 +8060,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** Live H-08继续HOLD；不以Demo、local diff或publication旧链证明M5 Live能力；不新增Diff/Restore表/第二Revision服务；不原地覆盖历史；不执行生产查询/写入、测试、Gate、Runtime或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计168/308；唯一策略表原始行序下一项`STD-C13｜历史版本恢复`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百四十九批STD-C13
+
+- **起始main HEAD：** `d98f24df6212f4507b90e6b3d9229283f6ccbe9c`；PLAN V5.14；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始策略结论：** INHERIT_READY_NO_DESIGN_REPEAT；因新证据发现恢复实现/测试落在publication.work_revisions，而M5私有studio.work_revisions仅有persist_private_work_revision，未有fork/restore函数，按变更控制定点重开。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；§11.5.11.1—§11.5.11.7、§13.6；API_TOOL_CONTRACT §10.4、PERSISTENCE_BINDING_CONTRACT。
+- **新证据：** M5 ST-07 migration Blob `d269d95fe441d4c9652ad3a3b9ed3aaf59013540`仅定义studio.persist_private_work_revision（CAS、revision_id advisory-lock幂等、G5 current校验），无private fork/restore函数和restore_from关系；unit test Blob `9de2e4fced90339a16d269a0112ddfd199efbd84`导入publication.forkWorkRevision并断言写入publication.work_revisions；studio-director Blob `9255fb5db8b26596b04df3bdd04be5a323684db3`的reviseBeat/reorderBeats也读写publication.work_revisions；restore Route Blob `6e89f402c2b4b9426f5c1a8c6a0e4a4df7bd1d11`调用publication.forkWorkRevision；E2E spec Blob `6ee3f124b791b4e71edda5d859c21fd30ea9e0e2`受MOHEN_E2E_ISOLATED条件skip且restore仍走旧Route。
+- **准入：** B线定点重开M5私有WorkRevision历史fork/restore，复用studio.work_revisions和persist_private_work_revision，补齐精确历史源校验、restore_from回执/载荷、CAS/幂等、旧Revision不变及当前G5/权利/依赖重验。
+- **限制：** 不重复B3设计，不新增恢复系统/表/Schema/Migration/RLS/GRANT；不把publication旧链测试当作M5私有恢复PASS；Live H-08继续HOLD；E2E NOT_VERIFIED；不运行测试、生产查询/写入、Gate、Runtime或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计169/308；唯一策略表原始行序下一项`STD-D08｜交付后继续研究`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
