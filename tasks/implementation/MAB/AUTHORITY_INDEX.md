@@ -79,15 +79,14 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.08及唯一策略总表原始行序，已完成162/308项，下一项STD-R12｜研究资产分类查看。
 
 
-### 4.3 进行中｜PLAN V5.08 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.20 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 162/308项已完成；第一百四十二批STD-R11｜证据与反证对照，B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
-- **准入结论：** `ADMIT_B_LINE_CLAIM_REVISION_EVIDENCE_COUNTEREVIDENCE_COMPARISON; KEEP_RELATION_TYPES_SEPARATE; HOLD_AUTOMATIC_VERDICT_SCORING_AND_G5_PROMOTION`。以精确ClaimRevision聚合supports/contradicts/contextualizes及对应Evidence/ReadUnit/Locator/Source链，构建可审查对照。
-- **关键差异：** Studio当前材料卡并非正式ClaimRevision，只有来源/适用范围/缺口提示；Evidence Bridge已有三种关系写入，但没有Studio聚合比较读模型。生产样本`world.claim_evidence_links`仅7条且全部为supports，不能据此推断无反证。
-- **准入范围：** 并列展示支持、反驳、语境化、来源冲突、时间/空间范围、证据定位、认识状态和未解决问题；关系按ClaimRevision版本隔离；比较说明保留为未评估研究判断，不自动裁决。
-- **限制：** 不新增证据/冲突表，不新增Schema/Migration/RLS/GRANT；不将“未发现反证”解释为“没有反证”，不自动评分、定论或Gate晋级；依赖STD-R09候选证据回溯链，扫描页证据桥仍HOLD。85 NOT_VERIFIED、G229 G_HOLD_RETAINED不变。
-- **下一项：** 严格按唯一策略总表原始行序进入STD-R12｜研究资产分类查看。
-- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十二批1项施工准入核验报告_20261218_V0.1.md。
+- **当前进度：** 174/308项已完成；第一百五十四批ADM-013｜知识资产检索完成单项核验。
+- **准入结论：** `KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK`。保持第7类证据不足待核实，不准入A/B/C；已有关键词/类型/状态检索不等于来源、对象关系、权利动作等跨域复合检索。
+- **关键限制：** B3未建立ADM-013能力级稳定条款及Mapping关系；不能按主题相似推定设计缺项、工程缺陷或无依赖。85 NOT_VERIFIED、G229 G_HOLD_RETAINED、E00关系待核实继续。
+- **下一项：** 按唯一策略总表原始行序进入ADM-014｜知识来源追溯。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十四批1项施工准入核验报告_20261218_V0.1.md`。
+
 ### 4.4 步骤1.4执行方法（V0.5）
 
 - 每个新窗口完整读取固定入口一次；同一窗口按Blob SHA核对变化，未变化的入口全文和共同证据直接复用。

@@ -8123,3 +8123,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不把Studio正文diff或latest Revision预览视为Admin治理比较；不新增版本库/比较结果表；不混同studio与publication快照；不扩展Operator/Reviewer权限；不运行测试、生产查询/写入、Gate、Runtime或部署；E2E NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计173/308；唯一策略表原始行序下一项`ADM-013｜知识资产检索`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百五十四批ADM-013
+
+- **起始main HEAD：** `67232d5e210f55bd47daf3b70053c9ef066be349`；PLAN V5.19；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** ADM-013｜知识资产检索；第7类证据不足待核实，FE/BE/DATA部分实现，E2E无法验证。
+- **设计/Mapping证据：** 第四步第五批C分类报告Blob `d8c323319925dca6554a87a22e3d4657b68a6186` L79明确未找到能力ID级精确条款，Mapping关系未建立；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`及Admin专业规范只提供上位知识资产/治理描述，不能按主题相似补成ADM-013合同。统一承接矩阵ADM-013行继承E00能力级证据未取得、G229 G_HOLD_RETAINED。
+- **工程证据：** `KnowledgeChainAssets.tsx` Blob `4a0711522a17c2bab1cc4319d91fc85174997c8e`提供类型/关键词/分页/详情；`api/admin/knowledge/route.ts` Blob `c2c05ec51cf5a9e3516e5b8092d13ae1ff294604`支持kind/q/limit/offset；`api/admin/assets/route.ts` Blob `b0e65aa6615e0cce2c50ebef0264cacb57e849c2`支持kind/status/q。未证明来源/对象关系/权利动作等跨域复合查询。
+- **准入：** `KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK`；保持第7类，不准入A/B/C；仅保留能力级B3条款、Mapping和直接业务/运行证据补齐路径。
+- **限制：** 不新增索引/API/Schema/Migration/资产目录；不按主题相似推定设计缺项、工程缺陷或无依赖；85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系范围/关系限制及E00待核实继续。本批未运行测试或访问生产DB/权限/Runtime/部署。
+- **计数/下一项：** 步骤1.4累计174/308；唯一策略表原始行序下一项`ADM-014｜知识来源追溯`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
