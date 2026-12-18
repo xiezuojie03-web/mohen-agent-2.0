@@ -8525,3 +8525,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 未调用Provider、未产生费用、未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十六批STD-C01_C04两项施工准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百七十七批STD-C07单项
+
+- **起始main HEAD：** 88fe0f9e70d07e1cf6cc63487c133aa661aafcd9；PLAN V5.45；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN 3da416ba03a42b707605ef93b41fe2ae9c724b00；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 1894ae57e0ae1f097d4fb4bbd9d8567c59083e37；CURRENT e00f95b3e2586f32859f1a1a9b823cb16b3c572b；策略总表 83c8dd79b30b7daba2fd067e3a85987d947b707f；B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee。
+- **原始顺序：** STD-C07（174）；39项历史追溯矩阵第七批确认无正式步骤1.4报告/登记；按策略表原始行序执行。
+- **设计证据：** B3-CL-STUDIO-001 §3.3 D明确规定可排序章节/分镜卡片、选中单元编辑、章节排序、预览、保存不可变WorkRevision、CAS冲突保留草稿及历史Revision fork；第四步审查明细确认设计覆盖。
+- **工程证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007（分镜显示和正文编辑存在，未见结构排序UI）；beat-order Route a4e90da3f12274c4a8259fb5636b1015b505372e；studio-director.ts 9255fb5db8b26596b04df3bdd04be5a323684db3（reorderBeats执行全排列校验、CAS及不可变Revision追加）。
+- **冲突：** 策略表最终分类仍为第4类/A线，但该行specific_execution_task明确“不安排A线补图”，并提出第5类重分类候选；步骤1.3已完成。步骤1.4不得静默改类或绕过A/B责任归属。
+- **准入结论：** HOLD_CLASSIFICATION_AND_WORKSTREAM_INCONSISTENCY_NO_A_B_ADMISSION；保留既有API/WorkRevision/CAS，不新增A/B任务，待正式行级分类/主线一致性处理。
+- **限制：** 86 Owner/授权边界HOLD、79关系生产证据HOLD、G229 G_HOLD、E2E NOT_VERIFIED；未运行测试/E2E/生产操作，未修改应用代码、数据库、Migration、权限、Storage、Runtime、生产数据、环境变量或部署。
+- **策略表：** 仅更新STD-C07四个步骤1.4字段；308项数据记录、39列、原始顺序及其他字段保持不变。
+- **状态：** 步骤1.4正式累计236/308；39项历史断档正式完成32/39、剩余7项；策略表72项四字段全空；下一项STD-C11（原始行175）。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十七批STD-C07单项施工准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
