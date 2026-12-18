@@ -7853,3 +7853,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计152/308；下一项STD-R01｜研究时间线。
 - **策略表：** STD-B04/B05/B06各自四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十二批3项准入核验报告_20261218_V0.1.md`。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX及B01原报告修订同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百三十三批STD-R01
+
+- **起始main HEAD：** `a415e4620806b94d6afa0aa66f2fc36947400e09`；PLAN V4.98；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R01｜既有知识检索；B3设计依据完整，FE/BE/DATA存在明确工程差异；第三步85触发未确定、G229保持HOLD。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；第四步II-2反向审查矩阵Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a` CSV-row-31；API_TOOL/SECURITY/PERSISTENCE/KALC等专业合同。
+- **工程核验：** research.ts Blob `a797c16c9af86324aa2e99eb1e9a6525a4b408fe`在委托后自动调用检索；retrieve.ts Blob `79ba042c6966a2e49d0f2f250c7b4d3fb9e8c8b9`只读六类当前G5合格L5成果；retrieve-formal.ts Blob `d9e4c91f0a48cf402bcfa62e482323b0539828aa`仅当前Owner Project G0-G4；knowledge-routing Blob `6346fdbe4eff2c7fe858903acb98421954e395fc`明确sharedL0L4CoverageComplete=false；StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`无独立搜索入口。
+- **准入：** 窄范围B线，新增Studio独立只读检索入口，复用既有G5 L5与当前Owner Project G0-G4资格读取；精确来源/Revision/资格/用途/范围/降级状态；不建第二知识库/索引/Agent。
+- **不准入：** 跨Project私有L0-L4共享、ACL/RLS/GRANT扩展、生产读写/HTTP/Runtime测试、Schema/Migration/部署。
+- **结论：** `ADMIT_B_LINE_STUDIO_READ_ONLY_KNOWLEDGE_SEARCH_ENTRY; REUSE_G5_AND_OWNER_PROJECT_QUALIFIED_READS; CROSS_PROJECT_L0_L4_NOT_ADMITTED; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD`。
+- **计数/下一项：** 步骤1.4累计153/308；下一项STD-R02｜正式知识检索与项目内知识。
+- **策略表：** STD-R01四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十三批1项施工准入核验报告_20261218_V0.1.md`。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。
