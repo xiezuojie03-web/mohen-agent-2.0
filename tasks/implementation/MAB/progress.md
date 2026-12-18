@@ -8613,3 +8613,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计243/308；39项历史断档39/39完成；策略表65项四字段全空，均位于MOH-001及之后；下一项MOH-001（原始行245）。
 - **检查：** CSV回读结构308×39；逐行字段数39；四字段空白65；目标行STD-001/002登记齐全；STD-D01报告定位指向V0.2；无测试/E2E/生产操作。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百八十二批MOH-001/MOH-003/MOH-004三项继承核验
+
+- **起始main HEAD：** 3212c7d9e5789b53b06eaf690e5d3d4476fa2a5e；PLAN V5.51；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN 06d685a272eddcb90796fbbdc62faa9e3fdc2576；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 5964fa2a370781288c376e1cbd36807f4e8d78ef；CURRENT 65ee17f0c6c872865d8d63deee92dc073a062d98；策略总表 f418841d1624a71b6b17dee4fea3e07d464c0011；B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee。
+- **原始顺序：** MOH-001（245）→ MOH-003（246）→ MOH-004（247）；三项逐项独立核验。
+- **设计/合同：** B3-CL-UX-001、B3-CL-HOST-001及G-01/G-03/G-04/G-05；MOHEN_PRODUCT_EXPERIENCE_CONTRACT §1.4/§2.1—§2.4；EXPERIENCE_CONTRACT uiPreferences/§9.3；H1/H2/H3_AND_COMPONENTS_CONTRACT。各来源Blob SHA见本批报告。
+- **当前工程证据：** layout.tsx 0461e4d696323d2177c0bdd64f49b6aba4672880；MohenHost.tsx dc02569d74e38bcf29cd48ebc1ba82385cd8d872；host-context.tsx 725a7b80f755af1176f96c0351d80ec5cf2ccbeb；MohenShared.tsx 98507fc8d33bba8701b7d72a9f4dbefb4cf27794；five-ui.css 6244a8040705c255def9d97605e9a4a21b6ec8ae。
+- **MOH-001：** 根布局单一Host及六工作面入口已存在；LIVE仍NOT_CONNECTED，不请求Live Agent API、不产生真实Receipt；DEMO明确为模拟。六工作面浏览器/辅助技术覆盖与E2E未验证。结论INHERIT_READY_NO_NEW_TASK。
+- **MOH-003：** 浮动/并列/收起/静音/自动提示控制已实现；QUIET/HINT/OPEN/COLLABORATING与任务轴分离；相关偏好在host-context中为本地组件状态，跨会话持久化和E2E未验证。结论INHERIT_READY_NO_NEW_TASK。
+- **MOH-004：** Dock宽度320—520px可调；浮动与移动端固定宽度；尺寸偏好持久化及真实浏览器验证未完成。结论INHERIT_READY_NO_NEW_TASK。
+- **限制：** 三项均保留E2E NOT_VERIFIED、G229 G_HOLD_RETAINED、A_G待核实；不新增A/B/C任务，不建第二Host/Agent/状态真源，不新增偏好Schema，不接Runtime/Provider，不改生产。
+- **策略表：** 三项各写入四个步骤1.4字段，共12个单元格；308项数据记录、39列、原始行序及其他字段不变。
+- **状态：** 步骤1.4正式累计246/308；39项历史断档39/39完成；策略表62项四字段全空；下一项MOH-005（原始行248）。
+- **检查：** CSV回读308×39、逐行39列、空白62；三项四字段及报告定位齐全；无测试/E2E/生产操作。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
