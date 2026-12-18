@@ -24,19 +24,19 @@
 
 ## 二、STD-B01—STD-B06报告定位修复
 
-| 能力 | 原准入状态 | 正式报告定位 |
+| 能力 | 策略总表原准入状态（完整值） | 正式报告定位 |
 |---|---|---|
-| STD-B01 | ADMIT_B_LINE_STRUCTURED_BRIEF_FE_BE_DATA_ADAPTATION | 第一百三十一批报告#STD-B01 |
-| STD-B02 | HOLD_P1_02_E04_LIVE_HOST_RUNTIME_AUTHORIZATION | 第一百三十一批报告#STD-B02 |
-| STD-B03 | KEEP_EXISTING_SOURCE_SELECTION_AND_ACQUISITION | 第一百三十一批报告#STD-B03 |
-| STD-B04 | ADMIT_B_LINE_USER_CONSTRAINTS_AND_BUDGET_PREFLIGHT | 第一百三十二批报告#STD-B04 |
-| STD-B05 | ADMIT_B_LINE_IMMUTABLE_BRIEF_REVISION_AND_TASK_BINDING | 第一百三十二批报告#STD-B05 |
-| STD-B06 | ADMIT_B_LINE_EXPLICIT_U0_CONFIRMATION_AND_START_GATE | 第一百三十二批报告#STD-B06 |
+| STD-B01 | `ADMIT_B_LINE_STRUCTURED_BRIEF_FE_BE_DATA_ADAPTATION; NO_NEW_TABLE_OR_SECOND_RESEARCH_ENGINE; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD` | 第一百三十一批报告#STD-B01 |
+| STD-B02 | `HOLD_P1_02_E04_LIVE_HOST_RUNTIME_AUTHORIZATION; NO_LIVE_HOST_CLARIFICATION_WIRING; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD` | 第一百三十一批报告#STD-B02 |
+| STD-B03 | `KEEP_EXISTING_SOURCE_SELECTION_AND_ACQUISITION; HOLD_PRIVATE_ORIGINAL_PRODUCTION_MIGRATION_AND_ACTIVATION_EVIDENCE; NO_NEW_PROVIDER_OR_SCHEMA; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD` | 第一百三十一批报告#STD-B03 |
+| STD-B04 | `ADMIT_B_LINE_USER_CONSTRAINTS_AND_BUDGET_PREFLIGHT; SHARE_STUDIO_U0_BRIEF_PIPELINE_01; NO_NEW_BUDGET_LEDGER_OR_SCHEMA; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD` | 第一百三十二批报告#STD-B04 |
+| STD-B05 | `ADMIT_B_LINE_IMMUTABLE_BRIEF_REVISION_AND_TASK_BINDING; SHARE_STUDIO_U0_BRIEF_PIPELINE_01; REUSE_ASSET_REVISION_CAS; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD` | 第一百三十二批报告#STD-B05 |
+| STD-B06 | `ADMIT_B_LINE_EXPLICIT_U0_CONFIRMATION_AND_START_GATE; SHARE_STUDIO_U0_BRIEF_PIPELINE_01; START_ONLY_AFTER_CONFIRMED_REVISION; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD` | 第一百三十二批报告#STD-B06 |
 
-- 第一百三十一批报告Blob：`afa01f195988821d877f1034f4eefafa502909ab`。
-- 第一百三十二批报告Blob：`db8b53f8ecdd20fb1d79faf056dc37d0997c7bfc`。
-- 策略总表修复提交：`7b57bfa20021942acb2be973abfc3b0fb2dad7fb`。
-- 只改六个报告定位字段；回读为308条数据记录、39列，六项状态/范围/限制保持原值。
+- 第一百三十一批报告Blob：`afa01f195988821d877f1034f4eefafa502909ab`；第一百三十二批报告Blob：`db8b53f8ecdd20fb1d79faf056dc37d0997c7bfc`。
+- B01范围仅为U0结构化Brief语义字段；B02保持Host Live连接HOLD，缺P1-02/E-04 Runtime授权；B03保留既有来源选择/获取与权利边界，不扩权、不新建Provider/Schema。
+- B04仅负责成本/时间/研究范围约束并复用tool-ledger；B05复用不可变AssetRevision/CAS做Brief修订与任务绑定；B06建立精确BriefRevision绑定的U0确认门，确认后才启动现有研究理解路径。四项共享`STUDIO_U0_BRIEF_PIPELINE_01`，按B01→B04→B05→B06串行，不重复实现。
+- 修复提交：`7b57bfa20021942acb2be973abfc3b0fb2dad7fb`。CSV修复前Blob：`c8c342d971d533003bed0ad24d7545f594e5124c`；修复后Blob：`96428fc293c9fd0d25c86003c66ddfcc590666d9`。Git差异逐格核对仅六项`step1_4_report_locator`变化；六项准入状态、准入范围、限制说明及其他303项记录均未变化。回读确认308条数据记录、39列结构及原始能力顺序完整。
 
 ## 三、39项断档追溯｜第一批：WAT四项
 
@@ -169,3 +169,4 @@
 | STD-R05 | 第二步研究协作审计/独立复核；第三步/第四步衔接批次4A3报告提交 `8f6974df6d250174566835d6b5ffbc4208f9994b`；步骤1.2第七批代码路径定位记录包含R05 | 未发现；策略表四字段为空；progress无步骤1.4批次报告 | 4A3列Ⅱ类：Delegation/Execution治理底座和有限模型调用不能证明真实多Agent执行；真实Provider/Agent分工、执行、回传、核验、归并与回执仍需生产证据。第三步状态继承将其列入NOT_VERIFIED | Ⅱ类及NOT_VERIFIED均不是步骤1.4跳过/不适用依据；未发现正式跳过裁决 | B | 需正式步骤1.4逐项核验及报告/四字段登记；真实多Agent生产执行继续NOT_VERIFIED | 否 |
 
 **第十一批小结：** STD-R05为B类。存在第二步工程审计、第三步生产状态和第四步衔接报告，并有步骤1.2路径定位；未发现正式步骤1.4报告、四字段登记或跳过裁决。前序治理底座不能替代步骤1.4准入判断。当前无Owner裁决事项。
+\n\n## 十五、策略总表原始行序与唯一施工断点\n\n| 策略总表原始行号 | 能力ID | 追溯分类 | 当前步骤1.4状态 |\n|---:|---|---|---|\n| 105 | WAT-008 | B | 四字段全空，未完成 |\n| 111 | WAT-001 | B | 四字段全空，未完成 |\n| 112 | WAT-004 | B | 四字段全空，未完成 |\n| 113 | WAT-017 | B | 四字段全空，未完成 |\n| 137 | PER-002 | B | 四字段全空，未完成 |\n| 138 | PER-003 | B | 四字段全空，未完成 |\n| 149 | STD-003 | B | 四字段全空，未完成 |\n| 150 | STD-004 | B | 四字段全空，未完成 |\n| 151 | STD-008 | B | 四字段全空，未完成 |\n| 152 | STD-I01 | B | 四字段全空，未完成 |\n| 153 | STD-I02 | B | 四字段全空，未完成 |\n| 154 | STD-I03 | B | 四字段全空，未完成 |\n| 155 | STD-I04 | B | 四字段全空，未完成 |\n| 156 | STD-I05 | B | 四字段全空，未完成 |\n| 157 | STD-I06 | B | 四字段全空，未完成 |\n| 158 | STD-I07 | B | 四字段全空，未完成 |\n| 159 | STD-I08 | B | 四字段全空，未完成 |\n| 160 | STD-I10 | B | 四字段全空，未完成 |\n| 161 | STD-C02 | B | 四字段全空，未完成 |\n| 162 | STD-C03 | B | 四字段全空，未完成 |\n| 163 | STD-C05 | B | 四字段全空，未完成 |\n| 164 | STD-C08 | B | 四字段全空，未完成 |\n| 165 | STD-C10 | B | 四字段全空，未完成 |\n| 166 | STD-C12 | B | 四字段全空，未完成 |\n| 167 | STD-C14 | B | 四字段全空，未完成 |\n| 168 | STD-D02 | B | 四字段全空，未完成 |\n| 169 | STD-D03 | B | 四字段全空，未完成 |\n| 170 | STD-D05 | B | 四字段全空，未完成 |\n| 171 | STD-R05 | B | 四字段全空，未完成 |\n| 172 | STD-C01 | B | 四字段全空，未完成 |\n| 173 | STD-C04 | B | 四字段全空，未完成 |\n| 174 | STD-C07 | B | 四字段全空，未完成 |\n| 175 | STD-C11 | B | 四字段全空，未完成 |\n| 176 | STD-D01 | B | 四字段全空，未完成 |\n| 177 | STD-D04 | B | 四字段全空，未完成 |\n| 178 | STD-D06 | B | 四字段全空，未完成 |\n| 179 | STD-D07 | B | 四字段全空，未完成 |\n| 180 | STD-001 | B | 四字段全空，未完成 |\n| 181 | STD-002 | B | 四字段全空，未完成 |\n\n- 39项均按上述策略总表原始行序排列；所有项目均在MOH-001原始行245之前。\n- 最早未完成项：WAT-008，原始行105。progress历史记录第96批下一项为WAT-008，但第97批实际执行WAT-009，构成可证实的顺序跳过。\n- 当前策略表总计308项：204项四个步骤1.4字段完整；104项四字段全部为空（无部分填写行）。其中39项位于MOH-001之前；其余65项位于MOH-001及之后。\n- 完成此前39项后，按原始行序的下一项为MOH-001（原始行245）。本轮只确认断点，不启动这39项的正式准入核验。\n\n## 十六、跨文件状态一致性结论\n\n- 策略总表：308行、39列；204项完整登记，104项四字段全空；六项STD-B定位修复后，其余字段和原始行序不变。\n- PLAN：从V5.30更新为V5.31，仅修正当前施工断点，不改变步骤1.4规则、308项母集、依赖关系或原始施工顺序。\n- progress：原204/308完成数保持；新增本轮历史修复与断档追溯记录；下一项改为WAT-008。\n- CURRENT：同步PLAN V5.31、204/308及下一项WAT-008。\n- 批次报告：9份历史报告均已恢复且与原Blob逐字一致；六项STD-B报告定位均指向现存正式报告。\n- 39项断档分类：A=0，B=39，C=0，D=0，E=0；无正式跳过依据，无待Owner裁决的正式结论冲突。\n- 唯一施工断点：WAT-008。完成策略表原始行105—181中的39项后，再回到MOH-001；不得提前启动MOH-001或其他后续能力。\n
