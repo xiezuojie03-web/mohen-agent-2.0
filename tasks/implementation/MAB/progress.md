@@ -7867,3 +7867,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计153/308；下一项STD-R02｜正式知识检索与项目内知识。
 - **策略表：** STD-R01四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十三批1项施工准入核验报告_20261218_V0.1.md`。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百三十四批STD-R02
+
+- **起始main HEAD：** efcbc5da1b7102cfbeae371dbc74ecf2b33cc009；PLAN V4.99；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R02｜项目授权研究读取；B3设计完整，BE读取实现存在，FE覆盖/截断呈现部分实现，DATA生产激活状态未验证。
+- **工程证据：** research-read Route Blob eced1a98e9b53e3d9787fe58fb59cbcd9d75d444；studio-research-read Blob e1fa8bdf23076e275fff129212e2561fb200581c；StudioWorkbench Blob 68369dce2026a6d193e994c1450b97eb5f8b9007。当前Owner Project读取、逐Revision资格判定、use_event、私有原件Project/Revision/SHA/字节绑定、L1/L2受控读取与50 read-unit截断已有后端路径；Studio缺完整L0-L5 coverage/blocked/truncation/rights/use呈现。
+- **准入：** FE-only，复用现有API/服务，展示覆盖、资产/原件/Revision、read units、blocked refs、rights/use、截断和缺口；不新增后端/数据/权限。
+- **共享实施包：** 与R01合并为STUDIO_KNOWLEDGE_SEARCH_01，R01负责入口与G5/G0-G4结果，R02负责私有L0-L5覆盖呈现；同一Studio界面串行修改，禁止并行重复施工。R01策略字段和报告同步修订，明确排除R02覆盖呈现。
+- **限制：** L1/L2仍UNASSESSED，L3/L4仍候选；不改变Owner/Project/rights/qualification/use_event；不跨Project读取私有L0-L4；不改Schema/Migration/RLS/GRANT/Storage，不做生产测试/部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED。
+- **计数/下一项：** 步骤1.4累计154/308；下一项STD-R03｜研究结果与知识边界。
+- **策略表：** STD-R02四个步骤1.4字段已写入，报告路径"+reportPath+"。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX及R01原报告/策略行修订同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。

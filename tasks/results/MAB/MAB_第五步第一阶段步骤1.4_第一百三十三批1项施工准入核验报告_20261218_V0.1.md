@@ -12,7 +12,7 @@
 
 **ADMIT_B_LINE_STUDIO_READ_ONLY_KNOWLEDGE_SEARCH_ENTRY; REUSE_G5_AND_OWNER_PROJECT_QUALIFIED_READS; CROSS_PROJECT_L0_L4_NOT_ADMITTED; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD**
 
-STD-R01的B3设计依据完整，当前M5检索和资格适配器已经存在，缺口是Studio没有独立的知识检索入口，检索目前只在提交委托后由服务端自动触发。准入窄范围B线：在Studio增加独立、只读、Owner/Project受限的检索入口，复用现有G5合格L5成果检索及当前Owner项目G0-G4独立资格读取，不建设第二知识库、索引或Agent。
+STD-R01的B3设计依据完整，当前M5检索和资格适配器已经存在，缺口是Studio没有独立的知识检索入口，检索目前只在提交委托后由服务端自动触发。准入窄范围B线，作为共享实施包STUDIO_KNOWLEDGE_SEARCH_01第1步：在Studio增加独立、只读、Owner/Project受限的检索入口，复用现有G5合格L5成果检索及当前Owner项目G0-G4独立资格读取；项目私有L0-L5覆盖/截断呈现由STD-R02作为第2步扩展，不建设第二知识库、索引或Agent。
 
 跨Project共享L0-L4覆盖明确为NOT_VERIFIED，当前不准入跨项目私有知识共享，也不授权扩展身份/ACL/RLS/GRANT。85项触发状态和G229保持原HOLD，不以本次B线准入解除生产证据限制。
 
@@ -49,3 +49,8 @@ STD-R01的B3设计依据完整，当前M5检索和资格适配器已经存在，
 ## 6. 下一项
 
 步骤1.4累计153/308。按唯一策略总表原始行序，下一项为**STD-R02｜正式知识检索与项目内知识**。
+
+
+### R01/R02共享实施边界修订（2026-12-18，随第一百三十四批核验）
+
+R01与R02共用STUDIO_KNOWLEDGE_SEARCH_01，由同一实施责任组串行修改StudioWorkbench与检索呈现接口：R01负责独立检索入口及G5/current Owner Project G0-G4资格结果；R02负责将现有Owner/Project私有资产与原件读取的L0-L5覆盖、blocked refs、rights/use状态、截断和缺口呈现。R02不得重复创建检索入口、改写后端读取权限或扩展跨Project L0-L4范围。
