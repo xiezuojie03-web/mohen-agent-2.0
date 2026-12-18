@@ -8409,3 +8409,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4累计222/308；39项断档已补18项、剩余21项；策略表86项四字段全空；下一项STD-C02（原始行161），全部断档完成后回到MOH-001（原始行245）。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十批STD-I10单项施工准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百七十一批STD-C02/C03/C05三项
+
+- **起始main HEAD：** 53b4c700722d56814d6a27be8f57136b69df4d0d；PLAN V5.38；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN d33d2cb265c6b9456a1a23bd5a3484c25f6ff613；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX b01acb65b0fe5fe9f77432719af406d43197a075；CURRENT 731b755479140dccd3dbc0767eba87feee8e1dd1；分类标准V0.5 4b836b42fb8c56a93d17ea98d7611636c7466526。
+- **原始顺序：** STD-C02（161）→ STD-C03（162）→ STD-C05（163）；三项均在策略表四字段为空且无正式步骤1.4报告。C01/C04虽在第六批专业追溯组内，但其策略表原始位置在后，不提前执行。
+- **设计证据：** B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee；H1/H2/H3合同 2f92da3bbdce5ae98fdd53980eb719e1bca25afb；MHKA-04 1adfc849a2643deea5bf4bbf6c76464808df9a83；Experience Contract V2.2 9d001366ffaf8a262abc7883cc5885e0e15bc495（TARGET_NOT_APPLIED，仅设计语义）。
+- **工程证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；studio-creation 56e4c25b823d3b06aee24523db0831c1a4360091；studio-director 9255fb5db8b26596b04df3bdd04be5a323684db3；panels route c616d45346647bba013314d1ae73a74abd7327ab；director_plans migration 8e69144acc6baed3aa88ae448bbdfc601ceb9e80；work_revisions migration d269d95fe441d4c9652ad3a3b9ed3aaf59013540。
+- **STD-C02：** 已有A/B方案并列、预览、采纳/取消/改选；DirectorPlan双方案及selected持久化存在。缺目标受众、证据边界、成本/约束、风险及优势/代价多维对照，缺比较评分/差异解释/约束一致性服务和比较快照/Owner意见历史。准入B线补齐比较维度，不重复方案生成链。
+- **STD-C03：** H2提示要求D1-D7取舍，但现有DirectorPlan以2—3条directorDecisions字符串承载；validPlan只做基本结构校验，缺七项逐项完整性、证据依据、冲突约束和Owner审查历史。准入B线补结构化呈现/校验/证据约束，不改事实/L/G资格。
+- **STD-C05：** 当前主预览只呈现首个beat文字/画面描述，五面板为节拍/故事结构/画面风格/文字旁白/音乐说明；缺地图/原件/时空/互动及多镜头连续舞台。studio.work_revisions为私有修订封套，publication.work_revisions仍为正式正文真源。准入B线接续舞台，不授权Provider/媒体生成/Storage等受控动作。
+- **策略表：** 仅更新STD-C02/C03/C05三项四个步骤1.4字段，共12个单元格；308项能力母集、原始顺序、分类、FE/BE/DATA/E2E及其他列保持不变。CSV仍308条数据记录、39列。
+- **准入结论：** 三项均为第五类、设计依据完整，分别为ADMIT_B_LINE_TARGETED_ENGINEERING_REMEDIATION；G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；无新增Owner裁决事项。
+- **状态：** 步骤1.4累计225/308；39项断档已补21项、剩余18项；策略表83项四字段全空；下一项STD-C08（原始行164），全部断档完成后回到MOH-001（原始行245）。
+- **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、Provider配置、生产数据、环境变量或部署；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十一批STD-C02_C03_C05三项施工准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
