@@ -7896,3 +7896,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **测试/运行：** 本批只读核验；未运行测试、Provider、Runtime、数据库、部署或生产操作。
 - **提交纪律：** 本批报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX在同一Git tree/commit原子更新；提交SHA以提交后Git历史回读为准，不自引用回填。
 
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百三十六批STD-R04
+
+- **起始main HEAD：** `846d82450bfbc2a3ee35db548cdbafd02628d136`；PLAN V5.01；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R04｜研究计划与任务拆解；B3设计完整，FE已实现、BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；§3.3、§5.2、§13.6.1；第四步II-2矩阵CSV-row-34；第二步V5.04工程矩阵STD-R04行128/889。
+- **工程事实：** ResearchPlan可保存/恢复/撤销；studio-plans.ts生成五节点DAG并保存research_brief/Delegation，但root_task_ref由客户端随机生成且未绑定真实ResearchTask；当前仅有总体Delegation状态，没有节点级Task/Checkpoint/ExecutionReceipt回读。studio-plan.mjs为纯规划/只读准入分类，不接Runner。现有ExecutionRepository有claim/checkpoint原语，Web路径只读状态/撤销。
+- **准入：** B线BE/DATA接线：真实ResearchTask绑定、节点级Task/Delegation/ExecutionControl/Checkpoint/TaskReceipt/ExecutionReceipt映射与Studio回读；复用M5真源，不建第二系统。
+- **限制：** execution_authorized=false、预算0、external_processing=DENIED及四项缺失前提继续保持；不自动执行、不调用Provider/Runner、不扣费、不签Gate，不新增Schema/Migration/RLS/GRANT/Storage，不运行生产或测试。
+- **计数/下一项：** 步骤1.4累计156/308；唯一策略表原始行序下一项STD-R06｜研究任务状态管理。
+- **测试/运行：** 本批只读核验；未运行E2E、API、DB、Runtime、Provider或部署。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
