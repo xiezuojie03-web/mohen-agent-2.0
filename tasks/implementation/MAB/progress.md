@@ -7692,3 +7692,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 仅本地隔离PG；不应用生产Migration、不改生产Schema/RLS/GRANT、不访问生产DB/Storage、不执行生产HTTP/Runtime、不部署。
 - **计数/下一项：** 步骤1.4累计134/308；下一项按策略总表原始行序为PER-018｜札记创建与编辑。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA以Git历史回读为准，不在提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百二十一批PER-018
+
+- **起始main HEAD：** `114b0989c2190ee39678d97f28f1dd319350b752`；PLAN V4.86；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-018｜新建与编辑札记；第5类工程实现差异、B3设计依据完整；结论`ADMIT_B_STC04_FE_ONLY_REUSE_EXISTING_ACTION_NOTE_CRUD`。
+- **设计依据：** 第四步II-2批次63项能力级B3矩阵Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a` CSV-row-20；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.7.4.5/§11.7.9.1；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942` §10.1—§10.2；PERSISTENCE_BINDING_CONTRACT Blob `ba9b1ef96a94f10086bb63821dce52d900ac598b` §6.1/§6.5；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802` §12.1—§12.5。
+- **当前main工程证据：** PersonalSpaceWorkbench Blob `c9028c9c460d20bc3581cd1ec7f433fffce2feff` L504-L523仅显示最近札记；GET/POST `apps/web/app/api/personal/action-notes/route.ts` Blob `1bf1edbda422e071bbbcda9b95e45d9e236e9d91`（POST L26-L55）已实现可信Session/Owner、typed target_ref、正文/状态校验、UUID幂等键和COMMITTED回执；PATCH/DELETE `apps/web/app/api/personal/action-notes/[noteId]/route.ts` Blob `e327a92b660341112a4f36d0ddfb3468b73f1c5c`已实现expected_version/CAS和软删除；Repository Blob `ec51fbb6d084a3d3e49928978c55ec4bf94a8121`已有createNote/updateNote/deleteNote/listNotes；personal_03 migration Blob `726f47421163edf363959e5bc9df0ef78dc84fbc`已有personal.personal_action_notes及RLS/版本字段。
+- **结论：** 只补齐用户主动新建/编辑的Live UI和保存反馈；复用现有POST/PATCH/Repository/PersonalActionNote表，不新增BE API/Repository/DB Schema。创建必须使用允许的精确TypedRef和非空正文，UUID Idempotency-Key；更新使用expected_version/CAS；状态只限DRAFT/SAVED/HIDDEN。
+- **边界：** 本项不提供DELETE或分享UI；默认PRIVATE；EXPLICITLY_SHARED不自动授予其他Principal读取权。B3 §11.7.4.5中target source类型范围仍待Owner签认，不擅自扩展目标对象；Agent不得静默保存、改写或覆盖用户札记。PER-017列表能力已独立准入。
+- **生产状态：** 85=TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED；86=NOT_APPLICABLE_TO_II-2_85_TRIGGER_BATCH；G229=G_HOLD_RETAINED。当前未取得能力ID级历史Production触发证据；不制造事件、不以当前测试/Demo替代，不重复生产测试。
+- **限制：** 仅本地Live UI/隔离环境；不应用生产Migration、不改生产Schema/RLS/GRANT、不访问生产DB/Storage、不执行生产HTTP/Runtime、不部署。
+- **计数/下一项：** 步骤1.4累计135/308；下一项按策略总表原始行序为PER-019｜札记关联。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
