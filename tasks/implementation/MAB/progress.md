@@ -6687,3 +6687,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 本能力不是历史地图配准/GIS重建。H-18 PARTIAL/BLOCKED_REAL_DATA；G229 G_HOLD_RETAINED；几何验证/地图投影NOT_IMPLEMENTED；Live E2E NOT_VERIFIED。B3/DATA_CONTRACT的2026-12-03生产数据数字仅作为历史证据，不是本批实时查询。未运行测试、未查询生产DB/Runtime、未修改代码/API/Schema/Migration/权限/生产数据/部署。
 - **共享依据：** B3 X-04、MHKA-03 §4、产品体验合同§4.4、DATA_CONTRACT §7/§7.1—§7.2、ExploreWorkbench/ExploreSpatialPanel/API-018/Repository/H1-H2 Migration及单测/E2E；Blob SHA见第四十六批报告。
 - **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十六批1项施工准入核验报告_20261217_V0.1.md`；策略表EXP-029四个步骤1.4字段独立登记。步骤1.4累计51/308，下一项EXP-030｜关系不确定性表达。**Git原子提交回执：** `23f4371d3071ba4ae42f780a4639bed51c0211d7`；当前状态`SYNC_COMPLETE`；批次原子提交SHA已回填，全部变更文件已回读验证。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第四十七批EXP-030
+
+- **起始HEAD：** 89d799d28340c0c57d285f7d65cef64e08631984（main；协议V0.5）。
+- **能力：** EXP-030｜关系不确定性表达；按策略总表原始行序单项核验。
+- **结论：** PARTIAL_ADMIT_B_TARGETED_FE_BE_DATA_RELATION_EVIDENCE_REMEDIATION_REQUIREMENTS_ONLY；HOLD_LIVE_RELATION_DETAILS_UNTIL_QUALIFIED_PROJECTION_AND_AUTHORIZATION；KEEP_G229_G_HOLD；KEEP_LIVE_E2E_NOT_VERIFIED；KEEP_D02_DEFER。
+- **继承：** 第二步FE/BE/DATA差异、第三步G229限制、第四步I-1 B3设计依据审查、步骤1.2路径定位均直接继承；不重复前序审计。
+- **B3定位：** V1.42 X-01（§3.2）、§11.4.4、§11.4.9；将策略总表当前Mapping/条款定位定点修正为X-01及上述章节，历史V1.39 locator保留追溯。
+- **工程事实：** FE Demo关系Surface及纯函数字符串边分类存在，Live四态/冲突并存缺失；BE关系详情Route固定423 fail-closed且Live Workbench不调用；DATA有基础Claim/Revision/空间Claim证据关联，但没有通用关系边逐边证据资格闭环；E2E NOT_VERIFIED，既有单测不等于Live旅程。
+- **专业限制：** Evidence-linked不等于G3/G5 PASS；PDW03-H13未关闭；G229 G_HOLD_RETAINED；D-02 DEFER；不移除423、不推定线上Schema/生产数据状态。
+- **写入范围：** 批次报告、策略总表EXP-030行（当前专业合同、B3 X-01定位及步骤1.4四字段）、PLAN V4.11、CURRENT唯一断点、progress本记录。
+- **未执行：** 未运行测试；未连接生产DB/Runtime；未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、生产数据、Provider、费用或部署。
+- **计数与下一项：** 步骤1.4累计52/308；下一项按原始行序EXP-032｜EXP会话恢复。
+- **提交纪律：** 本记录记录提交前HEAD及变更/证据Blob；本批自身提交SHA不回填，提交SHA由Git历史外部核验。所有新Blob在建Tree前按Blob SHA回读核验；提交后再从main逐文件回读。
