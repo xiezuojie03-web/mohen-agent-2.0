@@ -7108,3 +7108,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第七十五批报告、KNO-016策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计82/308；下一项按策略总表原始行序为KNO-017｜时间主张管理。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第七十六批KNO-017
+
+- **起始HEAD：** 856ecfd42e8d64c1dd730df2949e2461c1ea9f69（main；PLAN V4.39；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** KNO-017｜时间主张管理；策略总表原始行序单项核验；第1类设计依据完整，继承/不新增任务。
+- **依据：** B3 V1.42 §19.11/§19.14；第五批C分类#L103；步骤1.3复核#L81；唯一策略总表KNO-017行。
+- **当前main代码证据：** layer1-adapters.mjs（Blob 78d4b919e2ad4e2a2d2cc9be5963d385b13dff97）旧D03 W02只抽明文年代并写Entity temporal_scope/Change time_scope，P03只投影year/dynasty/precision；read-model-bridge.ts（Blob 020b40af3123211432e81959641cc57f832bfc07）与ProductionTimeline.tsx（Blob fc2a14a568a8868992f24a14835ffc81a667a796）只读消费G5合格时间投影；MAB W07写入Migration（Blob 7d099590ef74e2c91eedbf3d274814202005859d）把time_scope JSON透传asserted_time_json，无完整八类语义Schema校验。
+- **历史真实生产证据：** SAMPLE-TRIAL-14报告（Blob 9d8e5aa6d15c89c51a00588ebcc48a1e7676b958）记载2026-10-17真实D03 W02抽取与D05 P03发布，G5双消费端PASS；继承为历史真实成果，不代表本批重新运行或八类时间语义完成。
+- **生产与测试边界：** 前序生产观察97条claim_revisions仅8条asserted_time_json非空、89 relation_claims time_scope空、106 entities中99 temporal_scope非空；本批未重新查询生产数据库。冻结008体验投影测试不是M5时间主张E2E；本批未运行测试，E2E保持NOT_VERIFIED。
+- **结论：** KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD；不重复补充设计，不新增A/B/C工程任务，不新建第二时间轴/时间数据库。
+- **限制：** 继承KNO-014/KNO-015/KNO-016/KNO-013合同；Mapping未建立不推定无依赖。G229=G_HOLD_RETAINED及既有HOLD/NOT_VERIFIED保持；未执行代码、Migration、数据库、RLS/GRANT、Storage、Runtime、Provider、费用、部署或生产操作。
+- **写入：** 第七十六批报告、KNO-017策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计83/308；下一项按策略总表原始行序为KNO-018｜空间主张管理。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
