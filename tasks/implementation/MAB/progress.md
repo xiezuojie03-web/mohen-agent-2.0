@@ -8331,3 +8331,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **正确顺序：** STD-003（149）→ STD-004（150）→ STD-008（151）→ STD-I01（152）……STD-R05（171）→其余STD-C/STD-D条目至179→STD-001（180）→STD-002（181）。具体完整顺序以矩阵第十五节和策略总表main原始行号为准。
 - **补充边界：** 矩阵第二节STD-B01—STD-B06是历史报告定位修复清单，不属于39项断档集合。
 - **修正动作：** 只修正PLAN、CURRENT、PER批次报告的后续顺序说明；不改变任何能力准入结论、策略表字段、308项母集、39项数量、210/308计数或当前下一项STD-003。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百六十七批STD三项
+
+- **起始main HEAD：** `8c893e6027dfc972f9ec71755fd5f12645eb2054`；PLAN V5.34；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS `17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c`；PLAN `876fef7a68d27c4464c280c5c0a1d5c77bdf792e`；TASK_EXECUTION_PROTOCOL `de0c191c44877294e09977efef06fb0512f97a41`；AUTHORITY_INDEX `9f40e0d0873e501288933d1cf3608959c2e94be3`；CURRENT `e3c542305ee861f60e138bd20609b751ea403c26`；分类标准V0.5 `4b836b42fb8c56a93d17ea98d7611636c7466526`。
+- **原始顺序：** STD-003（149）→ STD-004（150）→ STD-008（151）；39项断档矩阵第三专业域组中其余STD-001/002原始行180/181不得提前执行。
+- **共享证据：** B3 V1.42 `7a82f6410396a44193484311eafc095c3b4c95ee`；Studio技术规范正文V1.2 `41784ec473d35c2e3ada2b451c1a37562a17993c`；第二步工程审计矩阵V5.04对应文件 `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`。
+- **STD-003：** 当前StudioWorkbench五个可操作tab、单stage-panel及U0—U4独立状态投影已存在；BE/DATA不适用；不新增A/B/C任务。E2E规格含route mock且本轮未运行，真实生产跨刷新/服务回执未验证；G229 G_HOLD、A_G待核实保持。
+- **STD-004：** 当前DOM仅一个role=tabpanel中心舞台；CSS无旧三栏布局选择器，E2E规格断言无data-legacy-col/旧列类并覆盖390px窄屏；本轮未运行测试，真实多视口仍未验证。不新增任务；G229 G_HOLD、A_G待核实保持。
+- **STD-008：** 当前研究任务仅created/running/hold/done，resume只接受hold；UI明确无独立pause/stop入口，通用PAUSED显示标签不等于持久状态。准入B线补齐ResearchTask用户主动暂停/继续/停止，必须与系统HOLD分离；Continue恢复同一task/checkpoint且不自动增加预算；Stop非破坏性、保留历史，不自动退款；Project生命周期ACTIVE/ARCHIVED不变。未来Schema/Migration/代码施工另行授权，本轮不修改。G229 G_HOLD、A_G待核实、E2E无法验证保持。
+- **B3版本差异：** §3.3旧段落的三栏描述由§11.5.11.2明确取代；当前main代码与E2E规格显示单中心舞台、五tab及无旧列标记。§11.5.11.2中的旧列残留描述也以当前main代码回读为准；不修改B3。
+- **策略表：** 仅更新STD-003/004/008四字段，共12个单元格；308项能力母集、原始顺序、既有分类和其他列不变。CSV仍308条数据记录、39列。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十七批STD三项施工准入核验报告_20261218_V0.1.md`。
+- **状态：** 步骤1.4累计213/308；39项断档已补9项、剩余30项；下一项STD-I01（原始行152）；全部断档完成后回到MOH-001（原始行245）。
+- **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、权限、Runtime、生产数据或部署；不解除HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD；本批无需新的Owner裁决。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过提交后Git历史核验，不在本记录自引用。
