@@ -8800,3 +8800,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 策略总表同步修正MOH-012的FE/BE/DATA/unresolved_issue、MOH-014的FE/BE/DATA/unresolved_issue；MOH-011/012/014的source_lineage及evidence_gap_type改指V0.2；MOH-012步骤1.4报告定位保持有效。
 - AUTHORITY_INDEX第九批报告入口更新为V0.2；CURRENT增加纠偏说明；旧V0.1保留历史。
 - 本次不改变308项分类、任何step1.4四字段、正式完成数256/308、剩余52项、下一项MOH-014；不修改代码/API/Schema/DB/RLS/GRANT/Storage/Runtime/生产数据/部署，不运行测试或生产操作。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百九十三批MOH-014上下文恢复B线整改路径补证与准入核验
+
+- **起始main HEAD：** 4fc97b3a55a2ba3dfa9614ffcce02b338895c60a；PLAN V5.62；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** PLAN 1da49f35bc43301e127530add26b718f61cd6a3b；CURRENT de0cd08306ba929c36fc4d12c88036a3ca1105ea；progress b6ae3666cff3b4339bb842df045f509c5080cebd；策略总表 c76e92be37de75dadc07c90d5cc4a9f68b08ae77；AUTHORITY_INDEX 727bc70de54b353fd7eaf3360bad6e87862d14fb；B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee。
+- **原始顺序：** MOH-014（策略总表原始行258）；单项核验，跨工作面恢复涉及主体/对象/Revision/资格/权利/撤权与源模块Checkpoint，按高风险独立核验。
+- **FE：** PersonalSpaceWorkbench LiveResumePanel明确HOLD；ResumePanel为Demo；WatchResumeCard只展示当前DemoSession；MohenHost交接/返回面板Demo-only。
+- **BE：** host-context.requestHandoff仅DEMO，returnToOrigin仅path导航；Studio ResearchTask resume Route存在但仅恢复status=hold的Studio任务；当前Personal API目录无Resume Route；D01-D05为M5阶段级续跑授权。
+- **DATA：** DemoSession sessionStorage存handoffTrail；ContextEnvelope/ReturnAnchor类型有字段但未持久化/校验；Personal Objects Repository只含G3 Save/Collection/ActionNote/Tag，无ResumeItem/RecoveryContext/RecoveryAttempt。
+- **合同：** B3 §11.7.10—11.7.11；MOHEN_PRODUCT_EXPERIENCE_CONTRACT §7.4；EXPERIENCE_CONTRACT §9.3；PERSISTENCE_BINDING_CONTRACT §6.1/§6.5；API_TOOL_CONTRACT §10.1；SECURITY_ACCESS_CONTRACT §12.1—12.5。
+- **准入结论：** B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY；B代码实施HOLD，待第四步II-1正式独立Reviewer、依赖核验及P1-02/E-04 Runtime专项授权。
+- **限制：** 86 NOT_VERIFIED、G229 G_HOLD、A_G未闭合、E2E NOT_VERIFIED保持。
+- **状态：** 正式累计257/308；39项历史断档39/39完成；策略表51项四字段全空；下一项MOH-015（原始行259）。
+- **检查：** 未修改应用代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
