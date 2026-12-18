@@ -8355,3 +8355,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 关联批次原子提交：`473e64b02ff636d09d3a3dd5d6d4fef64af715db`。
 - 提交后回读发现CURRENT“最近正式报告”路径重复了一个`tasks/results/MAB/`前缀；已修正为报告真实仓库路径。
 - 仅修复CURRENT路径指针，不改变STD三项准入结论、12个策略表字段、213/308计数或下一项STD-I01。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百六十八批STD-I四项
+
+- **起始main HEAD：** 884b0888c3d18302edde987eb65f670c577fab66；PLAN V5.35；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN a8ea09650ced0e4dfe40fe7d85e28b52e7c79ae9；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 9f40e0d0873e501288933d1cf3608959c2e94be3；CURRENT 7422c42f9de8be49fbf15116bb25823892e38f58；分类标准V0.5 4b836b42fb8c56a93d17ea98d7611636c7466526。
+- **原始顺序：** STD-I01（152）→ STD-I02（153）→ STD-I03（154）→ STD-I04（155）；39项断档矩阵第四批四项，四项步骤1.4四字段此前均为空，无正式跳过/不适用依据。
+- **共享设计证据：** B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee；MHKA-02 1500c00e0084294b1c88f6ad867b9f56ce14cf7c；MHKA-03 337647e00de9d1e7927eb130bc16e4465eb3d4b3；Studio技术规范V1.2 41784ec473d35c2e3ada2b451c1a37562a17993c；五母题深化V1.1 7e01aec6a0c20efe0cbbda6eb324c75b1bf4f4ae；H1/H2/H3合同 2f92da3bbdce5ae98fdd53980eb719e1bca25afb。
+- **工程证据：** 第二步矩阵V5.04 af0ac32e5f0c4933ac72cd8998d7d656a8775c10；第四步I-2设计矩阵 bdd530df8c8b7b4b175137dae7d7359f1bee4f26；StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；studio-director 9255fb5db8b26596b04df3bdd04be5a323684db3；studio-research f0cdf9f3537be2b035af1b469ffbae58a1333a29；relation-edge-evidence 7ddb9164301ff8e2d09d37541d36c6bd51cd7620；Evidence Bridge Repository fe5de842b9c0fb24dcb10b2ff237e89e633494dd；spatial-evidence-view 24f8a7b4c4adf6b7eaf7b9686fa1e9350bdd609e；historical-space-evidence Repository ac6a24c522a231838e02b7d6fce70d7095c6ddbb；API-018 19124b16f255e4f94f9e213fd6173afc74f8c378。
+- **STD-I01：** 当前认识页展示研究回执材料、缺口、项目/任务边界及方向采纳状态；页面明确Claim读取NOT_CONNECTED。DirectorPlan A/B/facts/finding与ClaimRevision/Evidence真源存在，但统一Studio当前认识只读投影未接通。准入B线定点补齐，不新增知识真源/研究引擎。
+- **STD-I02：** 研究材料epistemic字段、studio.asset_revisions.epistemic_class/validation、ClaimRevision及Evidence Bridge存在；Studio尚未完整区分原文、观察、Claim、解释、推断、假设及Qualified L引用。准入B线版本化类别投影；模型/H1/H2内容不得自动升格为史实或资格。
+- **STD-I03：** 关系边解析器要求逐边source/evidence、typed endpoints、精确Revision、relation_type、provenance、认识/冲突和权利/资格快照；缺字段字符串边标记UNVERIFIED_STRING_EDGE。Claim evidence links存在，但Studio项目关系图/变化视图未接。准入B线定点补齐，不新建第二关系知识库，缺证保持UNKNOWN/DEFER。
+- **STD-I04：** spatial-evidence-view、历史空间证据Repository/API-018存在，但API-018属于EXP读取入口，Studio时空分析未接。空间证据区分文字位置、空间关系、几何主张；几何不可渲染，验证/地图投影NOT_IMPLEMENTED，PostGIS未安装。准入B线Studio接续，不重建GIS/World底座。
+- **策略表：** 仅更新STD-I01—I04四项四个步骤1.4字段，共16个单元格；308项能力母集、原始顺序、分类、FE/BE/DATA/E2E及其他列保持不变。CSV仍308条数据记录、39列。
+- **准入结论：** 四项均为第五类、设计依据完整，分别为ADMIT_B_LINE_TARGETED_ENGINEERING_REMEDIATION；G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；无新增Owner裁决事项。
+- **状态：** 步骤1.4累计217/308；39项断档已补13项、剩余26项；策略表91项四字段全空；下一项STD-I05（原始行156），全部断档完成后回到MOH-001（原始行245）。
+- **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、Provider、生产数据、环境变量或部署；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十八批STD-I四项施工准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过提交后Git历史核验，不在本记录自引用。

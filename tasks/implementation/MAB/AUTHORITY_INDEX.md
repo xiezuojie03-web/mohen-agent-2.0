@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.31是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.36是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -79,15 +79,16 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；本节不保留历史断点作为当前执行指针。
 
 
-### 4.3 进行中｜PLAN V5.31 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.36 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 204/308项已完成；第一百六十四批ADM-010/022/023/032四项Admin知识、Owner、质量与风险能力分别核验。历史追溯另识别39项缺少正式步骤1.4报告及四字段登记，需按策略表原始行序补做准入核验；当前策略表104项四字段全空，其中39项属于本次确认的断档集合。
-- **ADM-010｜知识资产治理入口：** 现有FE/BE/DATA实现保留，不新增施工；真实Operator生产E2E继续NOT_VERIFIED。
-- **ADM-022｜Owner决策事项：** 准入B线Owner决策表单与源服务写回；必须使用经验证的OwnerReview/对象Revision/expectedVersion/权限/理由/证据/幂等/Receipt；GovernanceAction账本只作审计，不能冒充决定。OwnerReleaseConfirmation仍是独立能力。
-- **ADM-023｜质量治理规则：** 现有规则管理FE/BE/DATA实现保留，不新增施工；真实生产规则创建/变更/启停/执行回执E2E继续NOT_VERIFIED。
-- **ADM-032｜风险阻断与复核：** 准入B线只读风险详情/证据/来源/对象Revision及现有责任源路由；不新建RiskCase/Appeal/ReviewResolution表，不自动解阻。
-- **下一项：** WAT-008｜节目时码与历史时间区分（策略总表原始行第105行）。先按原始行序完成39项断档补核验；完成后再回到MOH-001（原始行第245行）。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十四批4项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 217/308项已完成；第一百六十八批STD-I01—I04四项Studio认识能力已完成独立准入核验。39项历史断档已补核验13项，剩余26项；策略表91项四字段全空，其中26项为剩余断档，另65项位于MOH-001及之后。
+- **STD-I01：** 准入B线补齐Studio项目范围当前认识只读投影，复用Claim/World/Finding/DirectorPlan及Source/Evidence真源，不重建认识引擎。
+- **STD-I02：** 准入B线补齐epistemic_class、ClaimRevision与Evidence Bridge的版本化类别投影；H1/H2建议不得自动升格为史实。
+- **STD-I03：** 准入B线补齐项目范围关系/变化视图；逐边证据不足保持UNKNOWN/DEFER，不新增关系知识库。
+- **STD-I04：** 准入B线接入既有历史空间证据与投影，补齐Studio时间/空间比较；几何验证/地图投影未实现，PostGIS未安装，API-018仍是EXP读取入口。
+- **共同限制：** G229 G_HOLD、A_G依赖待核实、E2E NOT_VERIFIED；本批未运行测试/生产操作，不修改代码、数据库、权限、Runtime或部署。
+- **下一项：** STD-I05（策略总表原始行第156行）。剩余26项断档完成后再回到MOH-001（原始行第245行）。
+- **最近正式报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十八批STD-I四项施工准入核验报告_20261218_V0.1.md。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
