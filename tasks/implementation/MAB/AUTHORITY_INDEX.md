@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.66是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.67是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -79,15 +79,12 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；本节不保留历史断点作为当前执行指针。
 
 
-### 4.3 进行中｜PLAN V5.63 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.67 §4.2第一阶段步骤1.4逐项施工准入
 
-- **正式当前进度：** 241/308项已完成；第一百八十批STD-D06/D07按原始行178/179正式重新核验。D06准入A线Studio结果回执设计补充；D07分类/主线冲突HOLD。39项历史断档已正式补核验37项，剩余2项；策略表67项四字段全空，其中2项为剩余断档，另65项位于MOH-001及之后。
-- **STD-C07、STD-D01、STD-D07：** 分类/主线不一致，保持HOLD_CLASSIFICATION_AND_WORKSTREAM_INCONSISTENCY_NO_A_B_ADMISSION；不静默改类或越过A/B归属。
-- **STD-C11：** 现有FE/BE/DATA版本保存链继承，不新增任务；E2E NOT_VERIFIED，86/79限制、A_G待核实和G229 G_HOLD继续。
-- **STD-D04：** B线Owner本人或精确有效Operator GovernanceGrant授权与提交者绑定；复用现有U4、SubmissionSnapshot、formalSubmit及确定性快照ID，不新增Schema/第二提交账本，ST-09审核/发布分离保持。
-- **STD-D06：** 准入A线Studio结果回执设计补充；定义Admin结果/理由/发布/撤回状态回读与精确Revision关联，复用M5真源；B线待设计复核和Stage C授权。
-- **下一项：** STD-001（策略总表原始行180）；按原始行序继续剩余2项断档，完成后回到MOH-001（原始行245）。
-- **最近正式报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百八十批STD-D06_D07双项施工准入核验报告_20261218_V0.1.md。
+- 当前正式计数、已完成批次、策略表四字段完整性、历史断档纠偏及唯一下一项，以根目录`CURRENT.md`顶部为准；本索引不维护独立计数快照。
+- 唯一施工顺序与准入规则见`tasks/implementation/MAB/PLAN.md` §4.2第一阶段步骤1.4；执行方法V0.5见本索引§4.4。
+- 当前下一项：MOH-016（策略表原始行262）；如CURRENT更新，以CURRENT为当前状态镜像。
+- 最近正式报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十五批MOH-017_MOH-019全局会话与Host状态协调双项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 

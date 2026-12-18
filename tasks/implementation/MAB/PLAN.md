@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V5.66｜更新：2026-12-18（UTC+8）
+版本：V5.67｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,15 +312,18 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，正式累计258/308项。第一百九十四批MOH-015完成A线设计补充准入：纠正B3-CL-UX-001/附录C.2错误映射，现按B3-CL-HOST-001/RUNTIME-001/ENV-001定位；仅准入既有GlobalMoHen Conversation/Signal合同定点补充，明确USER/AGENT/SYSTEM、Actor/Source/Provenance/Explicitness/Audit及显式确认事件边界，不准入B线代码。Owner已批准的产品方向不重开；Agent推断不等于用户意图，系统状态不等于用户确认。39项历史断档39/39完成；策略表50项四字段全空；按原始行序第一项空白记录为MOH-017（原始行260），后续严格按原始行序继续。
+- **步骤1.4｜逐项施工准入：** 进行中，正式累计260/308项。第一百九十四批MOH-015（原始行259）完成A线信号语义设计补充准入；第一百九十五批按原始行260→261完成MOH-017、MOH-019。39项历史断档39/39完成；策略表48项四字段全空，均从MOH-016（原始行262）及之后开始。
+  - **MOH-015：** 第4类/A线；仅补既有GlobalMoHen Conversation/Signal合同，明确USER/AGENT/SYSTEM、Actor/Source/Provenance/Explicitness/Audit及显式确认事件边界；B线代码不准入。其B3映射已由V0.2纠正为HOST/RUNTIME/ENV稳定条款。
+  - **MOH-017：** 第4类/A线；按Owner PD-07补全局会话/消息生命周期、用户/工作上下文归属、授权式跨面摘要/精确引用共享、设备同步/恢复/保留/删除及审计分离；先核验Studio Conversation复用与owner_user_id代码—迁移差异，B线工程HOLD。当前B3映射已纠正为HOST/RUNTIME/ENV，不再误指UX视觉参数。
+  - **MOH-019：** 第5类/B线；六工作面Adapter的getAllowedActions均为空、subscribeTaskState均no-op；Host尚无经验证的Live任务事件订阅/服务端统一状态投影/持久化消费确认；仅形成整改要求，不准入代码，等待BE/DATA依赖核验、Owner项目级最终验收及Runtime专项授权。当前B3映射已纠正为HOST/RUNTIME/ENV。
+  - **三项限制：** 86 NOT_VERIFIED、G229 G_HOLD、A_G未闭合、E2E NOT_VERIFIED保持；本两批未修改代码、Schema、DB、Runtime或生产环境。
   - **STD-C07、STD-D01、STD-D07：** B3设计覆盖完整，但策略表仍为第4类/A线，具体任务又明确不安排A线并提出第5类候选。步骤1.3已关闭，均保持HOLD_CLASSIFICATION_AND_WORKSTREAM_INCONSISTENCY_NO_A_B_ADMISSION，不静默改类或越过A/B归属。
   - **STD-C11：** FE/BE/DATA精确Revision保存、CAS、不可变正文及正式封套绑定已实现；不新增版本库或第二正文真源。E2E NOT_VERIFIED；86/79生产限制、A_G待核实和G229 G_HOLD继续。
   - **STD-D04：** 准入B线仅收紧Studio受控提交授权：Owner本人显式授权，或Operator持有当前对象/Revision/submit动作的有效GovernanceGrant；服务端绑定Actor与authority_ref，复用现有SubmissionSnapshot/submitted_by、确定性快照ID和G5/rights复核；不新增Schema/第二提交账本，保持ST-09审核/发布分离。
   - **STD-D06：** B3缺少Studio对Admin审核/发布结果的回读呈现设计；准入A线仅补Studio结果回执状态映射、精确Revision及SubmissionSnapshot/EditorialDecision/PublicationSnapshot/PublishedPointer/Withdrawal关联、决定主体/时间/理由/下一动作与刷新恢复。复用M5真源，不建第二Receipt/状态表；B线待设计复核和Stage C授权。
-  - **顺序纠偏保持：** 第一百七十四批D06/D07预审不计入正式进度；已在第一百八十批按原始行178/179正式重新核验。
-  - **下一项：** MOH-017（策略总表原始行第260行）；39项历史断档已全部完成，不再返回断档队列。
-  - **最近正式报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十四批MOH-015用户信号与Agent信号A线设计补充准入核验报告_20261218_V0.2.md.
-
+  - **顺序纠偏保持：** 第一百七十四批D06/D07预审不计入正式进度；已在第一百八十批按原始行178/179正式重新核验。第一百九十四批V0.1下一项指针错误已由V0.2纠正。
+  - **下一项：** MOH-016（策略总表原始行262）；39项历史断档已全部完成，不再返回断档队列。
+  - **最近正式报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十五批MOH-017_MOH-019全局会话与Host状态协调双项施工准入核验报告_20261218_V0.1.md`。
 **施工权限**
 第五步总体授权不自动授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他受控操作权限；相关操作仍须取得对应专项授权。G0—G5专业Gate及独立Reviewer职责保持独立，不得相互替代。
 

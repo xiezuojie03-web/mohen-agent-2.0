@@ -8848,3 +8848,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 回读策略总表308条数据行、39列及四字段状态后发现：MOH-015原始行259之后，第一条四字段全空记录是MOH-017（原始行260），随后为MOH-019（原始行261）、MOH-016（原始行262）。
 - 第一百九十四批V0.1报告曾按能力编号误推MOH-016为下一项，违反原始行序。V0.2已纠正并替代V0.1；策略总表MOH-015报告定位、PLAN、CURRENT同步改为下一项MOH-017（原始行260）。
 - 累计仍为258/308；剩余50项四字段全空；没有新增完成项，没有跳项执行。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百九十五批MOH-017/MOH-019
+
+- **起始main HEAD：** 3fb425c9a5a0c2959f6af9fd92b6d675702dce13；PLAN V5.66；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** MOH-017（策略表原始行260）→ MOH-019（原始行261）；第一百九十四批已完成MOH-015（原始行259），本批不重做MOH-015，也不提前执行MOH-016（原始行262）。
+- **B3映射纠正：** MOH-017、MOH-019原当前B3映射误含B3-CL-UX-001（全局视觉参数）。两项现统一改为B3-CL-HOST-001、B3-CL-RUNTIME-001、B3-CL-ENV-001，章节§1.1/2.2/3.7/5.2/6.1/附录A；历史第四步矩阵不改写。
+- **MOH-017：** 第4类/A线，结论ADMIT_A_DESIGN_SUPPLEMENT_ONLY。Owner PD-07已确定独立会话、明确用户/工作上下文、授权式跨面摘要/引用共享、查看/删除/保留、设备同步/恢复及审计分离。Global Host Live历史未接通，Demo仅当前Tab sessionStorage；Studio Conversation是局部链。fine-capabilities代码引用owner_user_id，但已检查的fine_capabilities与content_ownership迁移未创建该字段；生产PG未查询，实际DB状态保持未验证。B线工程HOLD。
+- **MOH-019：** 第5类/B线，结论B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY。六工作面Adapter的getAllowedActions均空、subscribeTaskState均no-op；Host无已验证Live任务状态订阅/统一服务端投影/持久化消费确认。只形成整改要求，不准入代码；BE/DATA依赖待核验，P1-02/E-04 Runtime专项授权未释放。
+- **策略总表：** 更新MOH-017/MOH-019各自四个步骤1.4字段；另纠正两项current_B3_stable_clause_id/current_B3_V1_42_location及MOH-017 evidence_gap_type。分类、FE/BE/DATA/E2E、历史来源和依赖不变。
+- **状态：** 正式累计260/308；39项历史断档39/39完成；策略表48项四字段全空，均从MOH-016（原始行262）及之后开始；部分写入行0。下一项MOH-016。
+- **限制：** 86 NOT_VERIFIED、G229 G_HOLD、A_G未闭合、E2E NOT_VERIFIED；Owner项目级最终验收权保留，MAB项目级外部Reviewer门槛已取消，G0—G5专业Gate Reviewer不变。
+- **提交边界：** 未修改应用代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.67、AUTHORITY_INDEX导航指针；提交后逐文件回读，提交SHA由Git历史核验，不在本记录自引用。
