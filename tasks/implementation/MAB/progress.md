@@ -9041,3 +9041,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 86 NOT_VERIFIED、G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持；正式独立Reviewer和Owner阶段验收PENDING。
 - **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.80、AUTHORITY_INDEX；提交后逐文件回读。
+
+## 2026-12-18｜步骤1.4策略总表元数据列语义修复
+
+- 修复前main HEAD：03f5a25cbad8a5c2fc33df4c74a2c01fc9e291a7
+- 逐行复核AST-003/004/005/006/007/008/010/012/009/011共10项，恢复列31 evidence_gap_type、列32 current_B3_stable_clause_id的批前原值，列33更新为B3 V1.42当前章节/专业合同定位，列34保持V1.42。
+- 列30 code_path_locator_status未改；列35—38四个步骤1.4正式字段未改，修复前后均完整。
+- 该修复纠正元数据列语义，不改变284/308完成数、分类、准入结论、G229/86/A_G/E00/E2E状态。
+- 详见`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_策略总表元数据列语义修复记录_20261218_V0.1.md`。
