@@ -8681,3 +8681,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计249/308；39项历史断档39/39完成；策略表59项四字段全空；下一项MOH-006（原始行251）。
 - **检查：** 本批未运行测试/E2E/生产操作；DemoSession源码存在不等于Live对话PASS；未修改代码/API/Schema/DB/RLS/Runtime/部署。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百八十六批MOH-006情境感知B线整改路径补证与准入核验
+
+- **起始main HEAD：** c783f17610dc533d31b49b91e78c0d340a7fc850；PLAN V5.55；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN 07731f22d7e53165c09d739d17ae09fb36bc4dbb；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 5964fa2a370781288c376e1cbd36807f4e8d78ef；CURRENT fa7f1c3e694f954aa8c8639f09b9e339ad7de54e；策略总表 d1f2ba863a9b3b0cc0c98c4886f166bb3d8bf52c；原始308项清单 e804c27136bc7e4c394e6b2800116c0a9ee06fcf；第二步工程矩阵 af0ac32e5f0c4933ac72cd8998d7d656a8775c10；第四步II-1矩阵 ac7a7a588f87de50ee4d0dd74717068da0b1c2bc。
+- **编号核对：** 原始308清单、第二步工程矩阵和策略总表均为MOH-006=情境感知；第九批报告“Live与Demo连接态”仅覆盖连接态子切片，不是能力ID错位；策略表source_lineage追加范围说明和本批补充报告。
+- **FE路径：** host-context.tsx 725a7b80f755af1176f96c0351d80ec5cf2ccbeb；adapter-contract.ts 2c41a65cfed4944e86263bf01a69844c62cf670a；types.ts 270a8e7bf99a74d9dd7b34fabc84a68c5217dc1c；HOME 76833f4e1f0047ea182af0cc3b24fb3372cfef12；EXP d03155de1620c57046b149f6f838a516daabc015；Studio 68369dce2026a6d193e994c1450b97eb5f8b9007；Admin ec6ff6b5bdac92bdab8c5a3023021f30188b2586；Personal c9028c9c460d20bc3581cd1ec7f433fffce2feff；WATCH 51ba93eb8ba40059a040885e0b1949223c2c60a9；MohenHost dc02569d74e38bcf29cd48ebc1ba82385cd8d872。
+- **BE/DATA路径：** 精确仓库搜索未找到ContextProjection服务/Route；types.ts仅前端类型与Demo状态；未定位统一ContextSnapshot物理Schema/Repository/恢复路径。不得臆造代码位置。
+- **设计依据：** B3-CL-UX-001/B3-CL-ENV-001、AGENT_CONTRACT §7/§8、EXPERIENCE_CONTRACT §9.3、API_TOOL_CONTRACT §10.4、PERSISTENCE_BINDING_CONTRACT §6.2、SECURITY_ACCESS_CONTRACT。设计完整，不转A线。
+- **准入结论：** B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY；B代码实施HOLD，等待BE/DATA路径与依赖核验、正式独立Reviewer复核及专项授权。
+- **限制：** 86 NOT_VERIFIED、G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；无Live Runtime/生产权限。
+- **策略表：** MOH-006步骤1.4四字段写入；source_lineage追加子切片范围说明和本批报告指针；其他分类/FE/BE/DATA/E2E/依赖字段不变。
+- **状态：** 步骤1.4正式累计250/308；39项历史断档39/39完成；策略表58项四字段全空；下一项MOH-008（原始行252）。
+- **检查：** 未修改代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
