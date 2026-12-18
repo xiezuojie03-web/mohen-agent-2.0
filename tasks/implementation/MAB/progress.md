@@ -7228,3 +7228,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计92/308；下一项按策略总表原始行序为KNO-010｜历史事实与体验分离。
 - **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
 
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第八十六批KNO-010
+
+- **起始HEAD：** `866cd775009c968a8b97d2c1ffef734f8f9391f2`；PLAN V4.49；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** KNO-010｜历史事实与体验分离；第1类设计依据完整；结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`。
+- **共享证据清单：** B3 V1.42 B3-CL-RUNTIME-001/B3-CL-ACC-001 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；第四步分类来源#L104 Blob `4845d2d44fc57ad06ff4bb29ef7c7ab63e3e96cc`；策略总表执行前Blob `3bcb735b2a53a963fce2ff45b9ad4e5b00097573`；KnowledgeChainAssets Blob `4a0711522a17c2bab1cc4319d91fc85174997c8e`；read-model-bridge Blob `020b40af3123211432e81959641cc57f832bfc07`；read-model-repository Blob `16fd61ef442d403a47f525ad303f5252e696d078`；ReadModel资格集成测试Blob `e3d07b32884a0f260929e03031c5ca216cfa09ff`；文化世界体验投影测试Blob `862502bd26f748d82fb605f28886d2f98b947b1f`。
+- **核验：** World Truth与L5只读体验投影结构分离；read_model Repository/Bridge强制G5 consumer/purpose/scope。FE只读知识链视图存在；全体验写入路径不可回写Truth的完整证明及真实E2E未完成。
+- **生产快照：** world.entities 106、relation_claims 89、claim_revisions 97及六类L5投影表；仅继承第三步历史观察，本批未实时查询。
+- **边界：** 用户贡献/体验记录/Agent输出只作研究线索或待审材料，不自动成为已确认历史事实；跨域关系待核实，不推定无依赖。
+- **限制：** 86既有PASS不重测；G229 HOLD、79关系生产证据HOLD、85 NOT_VERIFIED/专业Gate保持；E2E NOT_VERIFIED；不运行测试、不访问生产DB、不修改代码/Schema/权限/生产数据或部署。
+- **计数/下一项：** 步骤1.4累计93/308；下一项按策略总表原始行序为KNO-011｜来源可回溯。
+- **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
