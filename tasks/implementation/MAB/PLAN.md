@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V5.28｜更新：2026-12-18（UTC+8）
+版本：V5.29｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计197/308项已完成。第一百六十二批ADM-030｜单Owner多角色隔离、ADM-031｜运营审核与知识Gate分离：ADM-030维持第6类真实生产身份/多角色证据HOLD，不准入A/B；ADM-031部分准入B线，将既有K3独立Gate签发/撤销函数接入正确的Reviewer服务/API，严格绑定Principal、GateReviewerBinding、精确Revision和Receipt。历史109条identity异常不回填；Gate service credential不启用。下一项ADM-001。
+- **步骤1.4｜逐项施工准入：** 进行中，累计200/308项已完成。第一百六十三批ADM-001｜治理总览、ADM-002｜待治理工作队列、ADM-003｜任务治理与迁移轨迹：三项准入B线定点整合，复用ADM-026运行诊断与ADM-029四队列源投影，不重复建设运行/队列源；ADM-003仅准入既有事件真源只读聚合，Agent task-bound事件账本和新事件表保持HOLD。下一项ADM-010。
 
 
 **施工权限**
@@ -726,3 +726,6 @@ V5.27：步骤1.4第一百六十一批ADM-026/ADM-029两项Admin运营可观测�
 
 
 V5.28：步骤1.4第一百六十二批ADM-030/ADM-031两项身份与责任分离能力完成独立准入核验，累计197/308。ADM-030保持第6类真实生产证据HOLD；ADM-031部分准入B线，接通现有K3 sign_gate_candidate/revoke_gate_qualification服务/API，严格使用Principal与有效gate_reviewer_binding，不能误用作品EditorialDecision/formalDecide；不新增Gate表/引擎、不发放或激活Gate service credential。历史109条independent_gate身份异常不回填，须先核实Principal/Account及Owner授权。OwnerReleaseConfirmation继续独立于ReviewerDecision和G0-G5 Gate。下一项按原始行序ADM-001。
+
+
+V5.29：步骤1.4第一百六十三批ADM-001/002/003三项Admin治理概览、待治理队列与任务轨迹能力完成独立准入核验，累计200/308。三项共用AdminWorkbench、admin-overview、admin-governance-tasks、GovernanceLedger/RecordsIndex及治理动作API。准入范围仅为复用既有真源的概览/队列/事件轨迹整合；ADM-001复用ADM-026运行诊断与ADM-029队列投影，ADM-002复用四类队列及现有动作服务，ADM-003只读聚合既有审计/运行/失效/治理事件。不得重复建设运行源、队列源、第五队列或Agent task-bound事件账本。下一项按原始行序ADM-010。

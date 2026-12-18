@@ -79,14 +79,15 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.08及唯一策略总表原始行序，已完成162/308项，下一项STD-R12｜研究资产分类查看。
 
 
-### 4.3 进行中｜PLAN V5.28 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.29 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 197/308项已完成；第一百六十二批ADM-030、ADM-031两项身份与责任分离能力分别核验。
-- **ADM-030｜单Owner多角色隔离：** 第6类真实生产身份/多角色证据HOLD；不准入A/B，不新增代码/Schema任务。
-- **ADM-031｜运营审核与知识Gate分离：** 部分准入B线，接通既有K3 Gate候选签发/撤销函数及Reviewer服务/API；绑定verified Principal、active gate_reviewer_binding、db_identity、精确Revision、证据、策略、幂等与Receipt。不得调用作品EditorialDecision/formalDecide代替G0-G5 Gate。
-- **限制：** 不新增Gate表/引擎；不发放/激活Gate service credential、LOGIN或生产身份；历史109条independent_gate身份异常不回填。ADM-018/021/030身份/权限生产证据及ADM-004 OwnerReleaseConfirmation继续作为独立依赖。
-- **下一项：** 按唯一策略总表原始行序进入ADM-001。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十二批2项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 200/308项已完成；第一百六十三批ADM-001/002/003三项Admin治理概览、队列与轨迹能力分别核验。
+- **ADM-001｜治理总览：** 准入B线只读概览整合；复用ADM-026运行诊断与ADM-029队列投影，Owner/Agent来源缺失必须显示NOT_CONNECTED，不造数、不建新总览真源。
+- **ADM-002｜待治理工作队列：** 准入B线四类队列工作台整合；复用ADM-029真实源投影与现有治理动作API；不建第五队列或新队列表，Agent task-bound事件账本保持HOLD。
+- **ADM-003｜任务治理与迁移轨迹：** 准入B线只读聚合现有GateAudit、Invalidation、ProductionRun、GovernanceAction、AccessEvent、Quality/Migration来源；缺失的before/after、外部副作用或回执明确标未知，不新建统一事件账本。
+- **依赖纪律：** 三项只消费ADM-026/029已准入的投影与既有服务，不重复建设其底层能力；ADM-004 OwnerReleaseConfirmation、ADM-018/021身份生产HOLD继续显式显示。
+- **下一项：** 按唯一策略总表原始行序进入ADM-010。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十三批3项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 

@@ -8240,3 +8240,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增Gate表/引擎，不直接写GateAudit/qualification_current，不激活凭证或LOGIN，不回填109条历史记录；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及79关系既有限制继续。本批未运行测试或生产操作。
 - **计数/下一项：** 步骤1.4累计197/308；唯一策略表原始行序下一项`ADM-001`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百六十三批ADM-001/002/003
+
+- **起始main HEAD：** `f5f5d2b06f5b271f4dad3af8dda406ad9ba02e78`；PLAN V5.28；TASK_EXECUTION_PROTOCOL V0.5。
+- **批次组织：** 三项属于Admin治理总览、待治理队列与任务轨迹工作区，共用AdminWorkbench、admin-overview、admin-governance-tasks、GovernanceLedger/RecordsIndex和governance/actions API；分别裁决，避免重复建设。
+- **ADM-001：** 治理总览FE/BE/DATA部分实现；Owner队列投影缺失、Agent task-bound Runtime事件未接入。准入只读总览整合，复用ADM-026运行诊断和ADM-029四队列投影；来源缺失显示NOT_CONNECTED。
+- **ADM-002：** 四类primary_queue入口/投影和部分动作路由已存在；Agent task-bound生命周期/外部回执未接通。准入四队列工作台详情与动作整合，复用ADM-029；不建第五队列/Queue表/第二Runner/Agent引擎。
+- **ADM-003：** GovernanceLedger/RecordsIndex及governance/actions存在，但跨域事件未形成统一任务轨迹。准入既有GateAudit/Invalidation/ProductionRun/GovernanceAction/Access/Quality/Migration源的只读聚合；Agent task-bound事件账本/新Schema保持HOLD。
+- **共享来源：** AdminWorkbench Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586`；overview route Blob `962403cee69a6fb076912659c95889106dfd4b13`；admin-overview Blob `d0ddf17b2e8a7331a00a34e36adb74e60e47c982`；admin-governance-tasks Blob `2aa6f680d31f068c4d495a4101b1e071475d7633`；GovernanceLedger Blob `01b38c31d5b4cf98d6f3edb7a4f1e09674a442e4`；GovernanceRecordsIndex Blob `a7415416c3ff7331e2716b64c7913d19f260fe30`；governance actions route Blob `5b743beb997aee8a69d5569e4101ff20ecc176e4`。
+- **限制：** 不新建总览表/Queue表/TaskEvent/AgentEvent账本，不重复ADM-026/029底层实现，不增加第五队列/第二Runner，不将缺失源显示为0或真实空队列；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及79关系既有限制继续。本批未运行测试或生产操作。
+- **计数/下一项：** 步骤1.4累计200/308；唯一策略表原始行序下一项`ADM-010`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
