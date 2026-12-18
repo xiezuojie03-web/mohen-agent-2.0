@@ -7459,3 +7459,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计111/308；下一项按策略总表原始行序为WAT-005｜沉浸式作品阅读/播放。
 - **顺序纠正：** 第一百零三批WAT-021报告的下一项已回读更正为WAT-003；策略总表不按能力ID数值排序。
 - **提交纪律：** WAT-021报告顺序纠正、WAT-003报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百零五批WAT-005
+
+- **起始main HEAD：** `e941d6b8caaa211ce74fbabbb36fe9cfce9d1457`；PLAN V4.69；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-005｜沉浸式作品阅读/播放；继承第5类工程差异分类；准入结论`HOLD_D01_SCOPE_CONFLICT_NO_B_ADMISSION`。
+- **继承证据：** 第四步第二批B G5资格与Studio正式发布审查明细Blob `252198e5692f1a06198bb2850cd02cb596e455c1` L121；第二步3A批次Blob `9cc29e07a54d2d5ded2cd550d2c9665b093216d8`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §3.6 W-01/§11.8.2—§11.8.7；WATCH专业规范V1.1 Blob `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e` §9.1—§9.5；WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；Beat模型Blob `56e4c25b823d3b06aee24523db0831c1a4360091`。
+- **范围核验：** WATCH V1.1 §9.1明确不是视频播放器入口；B3 W-01明确D-01复杂媒介DEFER，§11.8.7具体列出复杂视频/音频/地图/时间线交互。当前代码已有图像/扫描页、beat.visual/narration、directorTimecodeMs、按时码推进、章节轴和逐次资格重验；Beat模型无音轨/字幕轨/复杂视频流字段。自动翻页不是音视频播放。
+- **冲突与准入：** 第四步策略行把完整音视频播放缺失列为B线工程差异，但该差异正落入D-01明确DEFER范围。保留继承第5类分类，不把其改判PASS；当前不准入A/B/C，不新增音视频播放器/音轨/字幕/转码/流媒体/复杂时间线。现行已批准图文/旁白/章节能力不重复施工。
+- **生产证据：** 85 NOT_VERIFIED（触发状态未核实）、79 RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD；真实生产连续消费和媒体播放回执未取得。E2E无法验证不推断未实现或生产通过。
+- **限制：** 不修改WatchGallery/Beat/WorkRevision/API/媒体代理/Schema/Migration/RLS/GRANT/Storage/生产数据/部署；不执行生产媒体请求、不访问生产DB/Storage、不运行测试、不发起HTTP/Runtime。H-03/H-04/H-05、W-04、D-01及G229/85/79限制保持。
+- **计数/下一项：** 步骤1.4累计112/308；下一项按策略总表原始行序为WAT-006｜播放控制。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
