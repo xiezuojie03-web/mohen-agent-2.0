@@ -8020,3 +8020,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增Gap表/Schema/Migration/列/索引/第二任务系统/独立Gate；不执行测试、生产DB/Storage、Gate、Runtime、Provider或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计165/308；唯一策略表原始行序下一项`STD-I09｜认识方向选择`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百四十六批STD-I09
+
+- **起始main HEAD：** `750833443612c3fd6dcb5085749495b7ab00b17e`；PLAN V5.11；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-I09｜认识方向选择；B3设计依据完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-RUNTIME-001、B3-CL-ACC-001；B3 §11.5.3、§11.5.11.3 C、§11.5.11.4—§11.5.11.7；API_TOOL_CONTRACT §10.4；第四步II-2矩阵CSV-row-44 Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`。
+- **工程证据：** StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007` L2101-L2159具备A/B预览/采纳/取消比较/改选；select Route Blob `02551f77467466d0ee0797e1e4d0f7fbd8115f09`有Owner guard和条件Grant但无U2 receipt/event；studio-director Blob `9255fb5db8b26596b04df3bdd04be5a323684db3`在beats生成成功后才更新selected/beats；GET Route Blob `81023702a9268c40e3f0a9210a2a978aad189403`可回读selected但Studio UI未调用；DirectorPlan migrations Blob `8e69144acc6baed3aa88ae448bbdfc601ceb9e80`、`d3384c27a2aa3757612ea794857fd07c03aad91a`、`6c223d2700c35f7b7f9daea7d67bdd41ff5725e6`提供当前public对象及部分绑定；另有private studio.director_plans migration Blob `a012162b537c806a440b27587eac65dddfdcd7df`，当前Live Route未使用。
+- **测试证据：** studio-director-project-binding.test.ts Blob `060cf894e623c389ca8cdc146395a45ba11f7194`；studio-director-project-route.test.ts Blob `05b33cb743df0c8fe995e0c8814a1026061ab821`；studio-director-transfer-boundary.test.ts Blob `fa93d0a915e3525c973eee06dd8f3eabce34f8fe`；覆盖项目绑定/授权边界，不覆盖U2事件、退回、幂等及刷新恢复；本批未运行。
+- **准入：** B线FE+BE+DATA定点整改，保留当前A/B DirectorPlan与绑定，补齐独立U2采纳/退回回执、事件历史、证据边界摘要、幂等重放和刷新恢复；U2决策先持久化，再执行下游beats。
+- **限制：** 不新增表/Schema/Migration/RLS/GRANT/独立引擎；不静默合并public.director_plans与studio.director_plans；不把U2等同事实资格、G5、U3或U4；不执行生产查询/写入、测试、Gate、Runtime或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计166/308；唯一策略表原始行序下一项`STD-C06｜素材选择与权利约束`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
