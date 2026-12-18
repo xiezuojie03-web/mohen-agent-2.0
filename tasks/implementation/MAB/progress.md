@@ -7337,3 +7337,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **结论：** 无新证据、合同或能力范围变化；不新增A/B/C任务、不重复补图、不修改代码/数据库/生产数据。
 - **计数/下一项：** 步骤1.4累计101/308；下一项按策略总表原始行序为WAT-002｜作品分类发现。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第九十五批WAT-002
+
+- **起始main HEAD：** `ddc16e6beb674f747167cfb9ea55843c161eb578`；PLAN V4.59；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-002｜作品分类发现；第4类设计依据部分覆盖；结论`ADMIT_A_DESIGN_ONLY_LIMITED`。
+- **共享证据清单：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（原§11.8.2—§11.8.4、§11.8.6及当前§3.6映射）；WATCH专业合同V1.1 Blob `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`；策略总表执行前Blob `121455ad94c25068c6d51330204a0730db8bb98e`；第四步I-1分类矩阵Blob `8e6278d8943f07accb727012db64ecaca0d01662`；WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；Live ViewModel Blob `826700564932bfa27fb961e0ca498e394e5ff455`；published API Blob `4c5414668941eb72b46f055442211ff4c46e1908`；publication.ts Blob `324e529f98f4d121082eba9b9b2f0e34ff9d9a83`；publication SQL Blob `898f6b86dd4abeeb226f122328d9f48e677bce1c`；Demo主题Blob `4ca1b1ccf0e707a6dede807b41e58b2e6e60d81b`；单测Blob `e7a341c6d6cf0a6781c678e9a35acff9a43252ec`；E2E Blob `e339545f880e3fe96fbd864056bdff0e566681de`。
+- **核验：** R4/B3已有地方与空间、日常与生活、历史关系三类主题理念；WATCH专业合同有作品世界筛选结构，但缺Live分类数据合同。Live Gallery传入空themes、Live ViewModel将全部作品设为all，PublishedWork/API/SQL无分类ID/标签或查询；Demo样例和Mock测试不构成Live能力。
+- **准入范围：** 仅B3 A线补充稳定分类ID/元数据、分类来源/权威、标签映射/聚合、精确PublishedWork Revision关联、服务端筛选、空态/异常、权限/持久化和Live验收；保留现有三类主题，不另造作品库。
+- **限制：** B线FE/BE/DATA、Schema/Migration/RLS/GRANT、分类写入、索引/缓存/部署及C线生产/Live E2E均未准入。未运行测试、未访问生产DB/Storage。
+- **计数/下一项：** 步骤1.4累计102/308；下一项按策略总表原始行序为WAT-007｜章节与片段导航。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
