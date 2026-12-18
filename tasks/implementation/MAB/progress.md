@@ -7630,3 +7630,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** origin_snapshot不是Checkpoint；无Checkpoint显示SOURCE_NOT_READY/RECOVERY_BLOCKED，不伪造恢复成功；不复制ExploreSession正文/状态；仅本地隔离PG，不访问生产DB/Storage，不应用生产Migration/RLS/GRANT，不运行生产HTTP/Runtime，不部署；G229/85/79/H-14/H-15/生产E2E限制保持。
 - **计数/下一项：** 步骤1.4累计123/308；下一项按策略总表原始行序为PER-012｜我的旅程。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百一十七批PER-012—PER-016
+
+- **起始main HEAD：** `3b32567c7c95ce81faadacc6a8da7518d3f4b5d6`；PLAN V4.82；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-012我的旅程、PER-013旅程阶段与Checkpoint、PER-014旅程分叉、PER-015旅程暂停与恢复、PER-016旅程归档；均为第5类工程实现缺陷、设计依据完整。
+- **设计依据：** 第四步I-2 39项能力级B3矩阵Blob `bdd530df8c8b7b4b175137dae7d7359f1bee4f26` CSV-row-7—11；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.7.10—§11.7.11.6；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942` §10.1；EXPERIENCE_CONTRACT Blob `9d001366ffaf8a262abc7883cc5885e0e15bc495`；PERSISTENCE_BINDING_CONTRACT Blob `ba9b1ef96a94f10086bb63821dce52d900ac598b` §6.1/§6.5；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802` §12.1—§12.5；Personal Space技术规范V1.1 Blob `715b6381b6eb4c0c55ed24ab32928431156370ad` §8.2—§8.5。
+- **当前main工程证据：** LiveRegionPanels Blob `7fea4790cae1d43b03c117cc7186879fe2fe7328` L147-L174（LiveJourneyPanel明确HOLD）；JourneyPanel Demo Blob `e2645d9b679f26a637e4e07167140aa11c19afe3`（仅展示Demo journey及本地状态按钮）；personal-space.ts Blob `644e69a3ec579e47c6456db2db24d00a51e37561` L84-L87/L130-L132（journey NOT_CONNECTED）；demo-personal-repository Blob `5595e370285b3f174dc669b400e2519b99f396ec`（addJourney/setJourneyStatus只改Demo snapshot）；personal_03 migration Blob `726f47421163edf363959e5bc9df0ef78dc84fbc`（未定义personal.journeys或Journey领域表）；当前main tree未发现apps/web/app/api/personal/journeys路由或Journey Repository。
+- **PER-012结论：** `ADMIT_B_DEPENDENT_ON_PER004_STC04`。只实现PersonalJourney基础聚合、Goal、用户确认Node/Edge及创建/列表/读取/编辑；复用PER-004提供的P-03 Principal/事务/Receipt基础，采用B3单一`personal.journeys`表、`journey_state` JSONB及domain_events，不拆Node/Edge业务表；分支、阶段、暂停/恢复、归档/重开由PER-013—016分别承担。
+- **PER-013结论：** `ADMIT_B_DEPENDENT_ON_PER012_AND_VERIFIED_SOURCE_CHECKPOINTS_STC04`。只负责JourneyStage、阶段状态/回顾及精确CheckpointRef关联；复用同一Journey聚合；Checkpoint只引用由EXP/Studio等源模块正式提供且经适配器验证的Checkpoint，不复制源状态。EXP/Studio来源未通过验证前不创建或展示为已验证Checkpoint。
+- **PER-014结论：** `ADMIT_B_DEPENDENT_ON_PER012_STC04`。只负责JourneyBranch的parent/fork/head/status及CREATE_BRANCH/SWITCH_BRANCH；复用journey_state.branches和单一commands入口，不新建Branch表/Repository。
+- **PER-015结论：** `ADMIT_B_DEPENDENT_ON_PER012_STC04`。只负责用户显式PAUSE/RESUME、状态迁移、版本和追加事件；复用Journey聚合，不与PER-009跨工作面Resume混淆。
+- **PER-016结论：** `ADMIT_B_DEPENDENT_ON_PER012_STC04`。只负责ARCHIVE/REOPEN、软归档、历史保留及事件；复用Journey聚合，不硬删除、不改变EXP/Studio源对象。
+- **共享代码边界：** PER-012—PER-016共同使用一个LiveJourneyPanel、一个personal.journeys聚合、一个personal-experience-repository/API和一个POST /api/personal/journeys/[journeyId]/commands入口；按命令/能力ID分配增量，不得为五项分别建表、Repository或并列状态机。PER-013源Checkpoint必须验证；Agent候选节点/关系不得自动成为正式旅程内容。
+- **安全/验收：** Session→Principal可信派生、Owner隔离、expected_version、UUID Idempotency-Key、write_receipts、append-only domain_events；本地隔离PG覆盖双Owner/匿名/伪造Owner/过期Session/CAS/幂等重放与复用/源Revision失效/Checkpoint缺失；刷新与重新登录回读一致。
+- **限制：** 仅本地隔离PG；不应用生产Migration、不改生产Schema/RLS/GRANT、不访问生产DB/Storage、不执行生产HTTP/Runtime、不部署；G229/85/79/H-14/H-15/生产E2E限制保持。
+- **计数/下一项：** 步骤1.4累计128/308；下一项按策略总表原始行序为PER-017｜个人札记列表。
+- **提交纪律：** 本批报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA以Git历史回读为准，不在提交内容中自引用回填。

@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.82是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.83是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -76,18 +76,21 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V4.82及唯一策略总表原始行序，已完成123/308项，下一项PER-012｜我的旅程。
+- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V4.83及唯一策略总表原始行序，已完成128/308项，下一项PER-017｜个人札记列表。
 
 
-### 4.3 进行中｜PLAN V4.82 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V4.83 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 123/308项已完成；第一百一十六批PER-009已完成单项施工准入核验。
-- **当前结论：** `ADMIT_B_DEPENDENT_ON_INTEREST_JOURNEY_AND_EXP_CHECKPOINT_STC04`。B3已定义Resume索引、CheckpointRef、RecoveryContext、RecoveryAttempt及源适配器合同；当前EXP会话读取/来源返回API仅提供会话元数据与origin_snapshot，没有可核验Checkpoint，EXP适配器保持HOLD。
-- **依赖顺序：** 按B3 §11.7.11.6，先PER-004—PER-007兴趣能力，再PER-012/PER-013 Journey能力，最后Resume索引及已验证源适配器；不改变策略总表原始行序。EXP正式Session/Checkpoint服务须通过源码和隔离测试后才可启用适配器。
-- **准入范围：** STC-04负责Personal Resume索引/Registry/恢复编排；只索引源TypedRef、精确Revision、CheckpointRef和ReturnAnchor，不复制EXP Session/Trail/Branch状态；来源未就绪显示SOURCE_NOT_READY/RECOVERY_BLOCKED。
-- **限制：** origin_snapshot不是Checkpoint；不把浏览历史、浏览器URL或猜测的task ID当作Checkpoint；仅本地隔离PG，生产DB/Migration/RLS/GRANT/Runtime/Storage/部署未授权。G229、85 NOT_VERIFIED、79关系生产证据限制、H-14/H-15及生产E2E NOT_VERIFIED继续保持。
-- **下一项：** 严格按唯一策略总表原始行序进入PER-012｜我的旅程。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百一十六批1项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 128/308项已完成；第一百一十七批PER-012—PER-016五项Journey能力已逐项完成准入判断。
+- **PER-012｜我的旅程：** 基础PersonalJourney/Goal/Node/Edge及用户创建、读取、编辑，依赖P-03基础原语；使用单一personal.journeys聚合。
+- **PER-013｜旅程阶段与Checkpoint：** 复用Journey聚合的stages；CheckpointRef只引用经源模块验证的精确Checkpoint，源模块继续拥有Checkpoint；不复制EXP/Studio状态。
+- **PER-014｜旅程分叉：** 复用Journey聚合branches，处理parent/fork/head/status及CREATE_BRANCH/SWITCH_BRANCH，不新增Branch表。
+- **PER-015｜旅程暂停与恢复：** 复用Journey status和domain_events，实现用户显式PAUSE/RESUME；不与PER-009的跨工作面Resume混淆。
+- **PER-016｜旅程归档：** 复用Journey status和domain_events，实现ARCHIVE/REOPEN及历史保留，不硬删除或恢复源业务对象。
+- **共享边界：** 五项共享personal.journeys、journey_state JSONB、personal.domain_events、P-03 Repository/commands和LiveJourneyPanel；各能力只拥有自己的增量操作，不新建平行表/Repository/服务。P-03由STC-04实施，MAB不接管，STC-06只最终集成。
+- **限制：** LiveJourneyPanel仍HOLD，Demo JourneyPanel不计Live；仅本地隔离PG，生产DB/Migration/RLS/GRANT/Runtime/Storage/部署未授权。Agent候选须用户确认；EXP/Studio Checkpoint必须由源模块提供并经适配器验证。G229、85 NOT_VERIFIED、79关系生产证据限制、H-14/H-15及生产E2E NOT_VERIFIED保持。
+- **下一项：** 严格按唯一策略总表原始行序进入PER-017｜个人札记列表。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百一十七批5项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
