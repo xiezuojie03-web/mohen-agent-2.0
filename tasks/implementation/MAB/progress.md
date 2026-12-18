@@ -8757,3 +8757,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计254/308；39项历史断档39/39完成；策略表54项四字段全空；下一项MOH-012（原始行256）。
 - **检查：** 未修改代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百九十一批MOH-012受授权动作执行B线整改路径补证与准入核验
+
+- **起始main HEAD：** def37dcb1ea4d3c0facd9da5f10f4f52b5342c15；PLAN V5.60；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN 31b7bd2af44a7121747f72710250791bfae8c814；AUTHORITY_INDEX 5964fa2a370781288c376e1cbd36807f4e8d78ef；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；CURRENT 2bf3945b4bd1c833a6ac3cbb8af74c9b121d4017；策略总表 77a15333b779964d6f39b7509cf9ca061a3a6240；B3 7a82f6410396a44193484311eafc095c3b4c95ee。
+- **原始顺序：** MOH-012（策略总表原始行256）；受授权动作执行涉及真实副作用，按协议作为高风险单项核验，不与相邻能力合并。
+- **FE：** MohenHost Live无动作派发；六工作面Adapter的getAllowedActions均空数组、subscribeTaskState均no-op；类型/按钮不构成授权。
+- **BE：** Studio专用POST /api/studio/research-tasks/[id]/production有Session/Owner/Project/任务状态/原件/Revision/Hash检查；studio-production触发受控M5 Runner需Owner Token、D00批准绑定或阶段恢复授权；该链不是全局Host通用动作服务。
+- **Delegation/Receipt：** studio-delegation-repository保存Delegation/allowedActions/transferRightsDecision/policyVersion/idempotency并追加Receipt，但不dispatch Provider、不授予spend/transfer；Cloud Runtime需Owner原件验证和受控Registry/Gate。
+- **Registry：** production-registry activation为M5本地隔离激活，明确不授权生产部署。
+- **DATA：** M5已有ResearchTask/ResearchEvent/ProductionRun/Delegation/ExecutionReceipt/Checkpoint；全局Host未消费真实状态/回执，无统一Live动作状态订阅。
+- **准入结论：** B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY；B代码实施HOLD，待第四步II-1正式独立Reviewer、依赖验证和P1-02/E-04 Runtime专项授权。
+- **限制：** 86 NOT_VERIFIED、G229 G_HOLD、A_G未闭合、E2E NOT_VERIFIED保持。
+- **状态：** 正式累计255/308；39项历史断档39/39完成；策略表53项四字段全空；下一项MOH-013（原始行257）。
+- **检查：** 未修改应用代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
