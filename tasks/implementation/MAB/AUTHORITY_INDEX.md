@@ -105,7 +105,7 @@
 - **第三十批已完成：** HOM-013｜Studio创作入口，结论`HOLD_PRODUCTLEVEL_AUTHORITY_SOURCE_REQUIRED_NO_NEW_CREATOR_ROLE; KEEP_G229_AND_85_HOLD; KEEP_FORMAL_REVIEWER_PENDING`；Studio当前B3定位纠正为B3-CL-STUDIO-001（§3.3/§11.5.11）；Creator是ProductLevel，旧creator系统角色不能替代；当前main无ProductLevel权威读取服务，安全合同未应用，不释放B线入口授权整改。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十批1项施工准入核验报告_20261217_V0.1.md`；策略表当前来源定位及准入字段独立写入并回读。
 - **第三十一批已完成：** HOM-014｜HOME与EXP情境交接，结论`KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_B3_CAPABILITY_CLAUSE_AND_MAPPING_E00; KEEP_85_TRIGGER_UNVERIFIED; KEEP_G229_G_HOLD`；第四步第五批C报告L54明确无直接证据、无能力级条款/Mapping，不按语义相似推定C-01，不自动新增任务；85触发NOT_VERIFIED、G229 G_HOLD_RETAINED、E00待核实，不准入A/B/C施工。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十一批1项施工准入核验报告_20261217_V0.1.md`；策略表四字段独立写入并回读。
 - **第三十二批已完成：** HOM-015｜HOME与WATCH情境交接，结论`INHERIT_HOM012_SHARED_WORKREF_ADAPTER_NO_DUPLICATE_TASK; HOLD_C02_STC05_LIVE_E2E; KEEP_G229_AND_85_HOLD`；ReturnAnchor封装/安全解析/卡片与轨道位置恢复已有代码，不新增第二套实现；继承HOM-012 WorkRef适配，C-02目标端Live E2E归STC-05，G229/85继续HOLD。报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十二批1项施工准入核验报告_20261217_V0.1.md`；策略表四字段独立写入并回读。
-- **当前断点：** 第五十批EXP-031已完成，步骤1.4累计56/308；下一项按策略总表原始行序为EXP-005｜视觉舞台呈现。当前唯一状态镜像及精确断点以根目录CURRENT为准；本索引不另设并行任务断点。
+- **当前断点：** 第五十一批EXP-005已完成，步骤1.4累计57/308；下一项按策略总表原始行序为EXP-006｜时空连续表达。EXP-005保持第7类证据不足，不新增A/B/C任务。当前唯一状态镜像及精确断点以根目录CURRENT为准；本索引不另设并行任务断点。
 - **限制：** 准入结论不等于施工完成或能力验收；不解除G229/G-HOLD、NOT_VERIFIED、NOT_RUN、H-16或G0—G5专业Gate；不授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他专项权限。
 
 
