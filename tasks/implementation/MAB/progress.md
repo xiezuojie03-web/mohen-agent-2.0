@@ -8161,3 +8161,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** ADM-019不新增身份/详情Schema、Migration、RLS/GRANT或写服务；ADM-020未完成A线补充和独立复核前不做B线代码/Schema/生产施工。85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
 - **计数/下一项：** 步骤1.4累计180/308；唯一策略表原始行序下一项`ADM-024｜质控规则管理`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百五十七批ADM-024/025/027/028
+
+- **起始main HEAD：** `339775142a2e86ec9cdb6ec073271417618ab47c`；PLAN V5.22；TASK_EXECUTION_PROTOCOL V0.5。
+- **批次组织：** ADM-024/025/027/028均属Admin治理工作区，共用Admin屏幕补充§3.6—§3.8/§4、API_TOOL_CONTRACT §10.5、治理任务/审计/质量真源；各项独立核验。
+- **ADM-024：** 第5类设计完整；QualityGovernance FE/API/service已接通规则、CheckRun、QualityReport，migration有check_runs.finding_summary/evidence_refs/human_decision_ref，但无独立质量Finding实体/读模型和人工处置回执。仅部分准入既有CheckRun/QualityReport只读详情；Finding实体及人工处置持久化HOLD。
+- **ADM-025：** 第7类待核实；GovernanceRecordsIndex及records API聚合多域审计/质量/迁移索引，但无原始事件详情/对象时间线；分类报告L84未找到能力ID级条款/Mapping。保持`KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK`。
+- **ADM-027：** 第5类设计完整；ExecutionReadiness、metrics/jobs、admin-platform-runtime只读显示配置/健康/production_runs；没有授权恢复执行服务。仅准入只读诊断和允许的下一步指引，不建第二Runner/Registry/恢复引擎，不自动重试。
+- **ADM-028：** 第5类设计完整；GovernanceTaskActions直提动作，governance/actions已有权限/理由/expected_version/幂等校验和追加账本，但无统一影响预览/确认阶段。准入ConfirmDialog与影响预览，复用现有源服务；不新增ActionConfirmation/ImpactPreview Schema，RECORDED_NOT_ROUTED不等于成功。
+- **共享来源：** Admin screen supplement Blob `adf2b93171b418bdfec640851cbcc23637a21012`；API_TOOL §10.5 Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`；QualityGovernance FE Blob `b15f8f8a3333dd78d25a87d09a5b90b66861c616`；quality route Blob `33406bfbb880422560cf670eb37e95f3d1c3a9cb`；quality service Blob `6cfdda943b385a3bfe738f0b4dc36234b5b100aa`；quality migration Blob `d3b42b0914013d2a0fdd012df256ca6f1a701963`；GovernanceRecords FE Blob `a7415416c3ff7331e2716b64c7913d19f260fe30`；records route Blob `ddc10d696c96b010320b275084406e970b4e806e`；records service Blob `554d83eadebf986d21168e6e1309dd66389d067e`；ExecutionReadiness Blob `09d51ada64edd977d6609878c38f27d63c6a189a`；metrics route Blob `e01690d1cd9e9566e8941429030381f4552881dc`；jobs route Blob `05ff6efa2fc974fdc9f2fb4307e806e919b87c89`；platform runtime Blob `d6a918946f5db85d16142aec41a86e9dec70a1b5`；GovernanceTaskActions Blob `13d5087e5528d2c96d9492f3ae024fbbe244b56f`；governance actions route Blob `5b743beb997aee8a69d5569e4101ff20ecc176e4`；fourth-step classification/matrix source Blobs `d8c323319925dca6554a87a22e3d4657b68a6186` and `bdd530df8c8b7b4b175137dae7d7359f1bee4f26`。
+- **限制：** 不新增Finding/Incident/RecoveryAttempt/ActionConfirmation/ImpactPreview表/Migration/RLS/GRANT；不自动恢复、不修改源业务对象；机器Finding不等于人工Decision；RECORDED_NOT_ROUTED不等于成功。85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
+- **计数/下一项：** 步骤1.4累计184/308；唯一策略表原始行序下一项`ADM-004`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。

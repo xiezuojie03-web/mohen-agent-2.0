@@ -79,14 +79,15 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.08及唯一策略总表原始行序，已完成162/308项，下一项STD-R12｜研究资产分类查看。
 
 
-### 4.3 进行中｜PLAN V5.22 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.23 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 180/308项已完成；第一百五十六批ADM-019、ADM-020分别完成准入核验。
-- **ADM-019｜用户详情：** 准入B线只读聚合投影；复用Principal/Account/Session/Membership/Grant/Invite/AccessRequest/AccessEvent既有真源；不建第二身份库，不新增Schema/Migration/RLS/GRANT，不改账户/项目权限。
-- **ADM-020｜等级申请处理：** 仅部分准入A线ProductLevelApplication合同补充；使用reader/explorer/creator语义及Owner已裁决PD-01，不重复提交产品方向决策；申请状态机、申请条件、岗位权责、审批/撤销/有效期/审计回执补充并独立复核前，B线保持HOLD。
-- **历史登记修复：** 策略总表21条既有步骤1.4记录的CSV列错位/缺失hold字段已按原批次报告校正；原准入结论、范围和限制未改变，308项数据行统一为39列。
-- **下一项：** 按唯一策略总表原始行序进入ADM-024｜质控规则管理。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十六批2项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 184/308项已完成；第一百五十七批ADM-024、ADM-025、ADM-027、ADM-028四项同域能力已分别核验。
+- **ADM-024｜质量问题追踪：** 部分准入B线既有CheckRun/QualityReport只读详情；独立Finding对象、人工处置/复核持久化及任何新Schema保持HOLD。
+- **ADM-025｜治理记录：** 第7类证据不足待核实；没有能力级B3稳定条款/Mapping，不准入A/B/C。
+- **ADM-027｜异常诊断与恢复：** 部分准入B线只读诊断、错误/来源/更新时间与允许的下一步指引；不自动恢复、不新建Runner/Registry/Incident/RecoveryAttempt。
+- **ADM-028｜治理动作确认：** 准入B线ConfirmDialog/影响预览；复用现有expectedVersion、幂等、治理动作账本和各领域源服务；不新增ActionConfirmation/ImpactPreview Schema，不把RECORDED_NOT_ROUTED当业务成功。
+- **下一项：** 按唯一策略总表原始行序进入ADM-004。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十七批4项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
