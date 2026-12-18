@@ -8464,3 +8464,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、Provider配置、生产数据、环境变量或部署；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十三批STD-D02_D03_D05三项施工准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百七十四批STD-D06/D07两项
+
+- **起始main HEAD：** 15e2bacf11f1a5abca062a61c42eea2105ccded2；PLAN V5.41；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN b4f89e8f282633c0680f363f6b80a718b4d7a8fc；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX bbc4748db9ba8c634764cc3c7b62fe96d754cf27；CURRENT 148758f216052f36a2be0f4956755cbf2195a9ba；分类标准V0.5 4b836b42fb8c56a93d17ea98d7611636c7466526。
+- **原始顺序：** STD-D06（178）→ STD-D07（179）；第十批历史追溯，两项四个步骤1.4字段均为空，无正式跳过/不适用依据。
+- **设计证据：** B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee；Studio技术规范V1.2 41784ec473d35c2e3ada2b451c1a37562a17993c；Admin技术规范V1.1 8d450b80587941fea26168f36cf63142d85b8a8a；KALC ea96bd0c5519e2f2dd0470f67daf841489ea44d7。
+- **工程证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；formal-publication-chain 4962b42216ca79705d8a575953745875937ab527；Admin submission detail route 8b9562f5aa20a5dcd7be8db5fa5f9fe7de68c4a0；Admin decision route 92990033134d2f11bf3a1c88493a103a41ee890d；Studio submissions route fe9d3e3b412e0415b5f2406a7410a499ed2f80d9；WATCH WorkCard e59bca81eda02a1365317dce0209df02d9374be6；ST-08 migration 18bb2477bb0290c96b8940bf63455508d1328aea；ST-09 migration 713820ed6b845d60d668ac2adc359c397f4ce8df。
+- **分类：** 两项均保持第4类“设计依据部分覆盖”；不改为第5类。后端数据/服务存在不等于Studio结果回执或状态读模型设计完整。
+- **STD-D06：** B3已有精确Revision提交、SubmissionSnapshot和Admin审核/发布职责；Studio规范仅规定单向交接，未定义如何读取并呈现审核/退修/拒绝/发布/撤回结果及理由、主体、时间、下一步和刷新恢复。准入A线定点补充Studio结果回执合同；复用ST-08/ST-09真源，不新增状态表。B线待B3补充及独立复核。
+- **STD-D07：** B3/KALC已分离WorkRevision、ReviewerDecision、Owner Release Confirmation、PublishedPointer、Withdrawal、G5及rights；Studio未形成可实现的状态矩阵/读模型，WATCH仅消费Published作品ViewModel。准入A线定点补充Studio/Admin/WATCH状态投影和跨面责任矩阵；复用唯一published pointer，不新增状态表。B线待B3补充、跨工作面专业复核及独立复核。
+- **策略表：** 仅更新STD-D06/D07两项四个步骤1.4字段，共8个单元格；308项能力母集、原始顺序、分类、FE/BE/DATA/E2E及其他列保持不变。CSV仍308条数据记录、39列。
+- **准入结论：** 两项均为ADMIT_A_DESIGN_ONLY_LIMITED；B线工程施工保持HOLD；G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；无新增Owner裁决事项。
+- **状态：** 步骤1.4累计234/308；39项断档已补30项、剩余9项；策略表74项四字段全空；下一项STD-R05（原始行173），全部断档完成后回到MOH-001（原始行245）。
+- **限制：** 本轮未修改B3/专业合同/应用代码/数据库/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/部署；未运行测试/E2E/生产操作；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十四批STD-D06_D07两项设计准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
