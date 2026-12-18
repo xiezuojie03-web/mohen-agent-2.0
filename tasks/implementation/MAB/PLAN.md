@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.52｜更新：2026-12-18（UTC+8）
+版本：V4.53｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计95/308项已完成准入核验（含HOLD/KEEP及有限准入）。第八十八批KNO-021｜依赖关系追踪完成单项核验，结论`ADMIT_A_DESIGN_ONLY_LIMITED`：B3 V1.42原§19.15.2—§19.15.6/§19.18已有world.dependency_edges与部分依赖设计，但跨World/Studio/L5精确Revision映射、依赖快照、变更/撤权触发与未知依赖fail-closed/重审顺序仅部分覆盖；仅准入A线有限补充，复用唯一依赖真源，不新建第二图。A线明确TypedRef/Revision、依赖快照、LEGACY_UNPINNED/UNKNOWN、事件来源及向KNO-022失效撤权、KNO-023局部重算的责任交接；B线待设计/Reviewer/Stage C授权，C线保持HOLD。964条dependency_edges端点Revision全空、138条Studio Revision仅1条dependency_refs为前序生产快照，本批未实时查询；86 NOT_VERIFIED、79关系生产证据HOLD、G229保持。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八十八批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为KNO-022｜精准失效与撤权。
+- **步骤1.4｜逐项施工准入：** 进行中，累计96/308项已完成准入核验（含HOLD/KEEP及有限准入）。第八十九批KNO-022｜精准失效与撤权完成单项核验，结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`：B3 V1.42第5章原§13.5.1、第4章原§19.15.4/§19.18.3设计完整，不新增A/B/C任务；继承P08反向依赖闭包、精准受影响Revision/purpose/scope/consumer、先阻断后重审、未知依赖BLOCKED、不改写Gate、不复活旧Revision、不全局清空。FE/BE/DATA部分实现，22条invalidation_events及20条字段完整记录为前序生产快照，本批未实时查询；实际消费者阻断仍需与consumption_blocks/G5/Agent/visual_stage/WATCH/API逐项对账，E2E NOT_VERIFIED。86 NOT_VERIFIED、79关系生产证据HOLD、G229保持。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八十九批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为KNO-024｜六类L5消费表达。
 
 
 **施工权限**
@@ -561,3 +561,5 @@ V4.50：步骤1.4第八十六批KNO-010｜历史事实与体验分离完成单�
 V4.51：步骤1.4第八十七批KNO-011｜来源可回溯完成单项准入核验。B3 V1.42第4章原§19.15/§19.18来源主链、三类依赖图、反向追踪、正向影响、精准失效/撤权传播及权限验收设计完整，不新增A/B/C任务。继承178条MaterialEvidence仅11条三项关联、91条STORED_VERIFIED原件历史仅8/91匹配Storage、964条dependency_edges缺ClaimRevision两端绑定等生产快照；本批未实时查询，禁止猜测补链。关键Repository SHA与前序批次一致；E2E NOT_VERIFIED。86既有PASS不重测，79关系生产证据HOLD，85 NOT_VERIFIED/G229保持。步骤1.4累计94/308；下一项KNO-021｜依赖关系追踪。
 
 V4.52：步骤1.4第八十八批KNO-021｜依赖关系追踪完成A线有限设计补充准入核验。B3 V1.42原§19.15.2—§19.15.6/§19.18已有world.dependency_edges与部分依赖设计，但跨World/Studio/L5精确Revision映射、依赖快照、变更/撤权触发与未知依赖fail-closed/重审顺序仅部分覆盖；仅准入A线有限补充，复用唯一依赖真源，不新建第二图。A线明确TypedRef/Revision、依赖快照、LEGACY_UNPINNED/UNKNOWN、事件来源及向KNO-022失效撤权、KNO-023局部重算的责任交接；B线待设计/Reviewer/Stage C授权，C线保持HOLD。964条dependency_edges端点Revision全空、138条Studio Revision仅1条dependency_refs为前序生产快照，本批未实时查询；86 NOT_VERIFIED、79关系生产证据HOLD、G229保持。步骤1.4累计95/308；下一项KNO-022｜精准失效与撤权。
+
+V4.53：步骤1.4第八十九批KNO-022｜精准失效与撤权完成单项准入核验。B3 V1.42第5章原§13.5.1、第4章原§19.15.4/§19.18.3设计完整，不新增A/B/C任务；继承P08反向依赖闭包、精准受影响Revision/purpose/scope/consumer、先阻断后重审、未知依赖BLOCKED、不改写Gate、不复活旧Revision、不全局清空。FE/BE/DATA部分实现，22条invalidation_events及20条字段完整记录为前序生产快照，本批未实时查询；实际消费者阻断仍需与consumption_blocks/G5/Agent/visual_stage/WATCH/API逐项对账，E2E NOT_VERIFIED。86 NOT_VERIFIED、79关系生产证据HOLD、G229保持。步骤1.4累计96/308；下一项KNO-024｜六类L5消费表达。

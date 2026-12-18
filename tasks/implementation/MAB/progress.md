@@ -7263,3 +7263,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计95/308；下一项按策略总表原始行序为KNO-022｜精准失效与撤权。
 - **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
 
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第八十九批KNO-022
+
+- **起始HEAD：** `38f663d72d9f16d4094f4b09a11bf0b4a1dddb03`；PLAN V4.52；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** KNO-022｜精准失效与撤权；第1类设计依据完整；结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`。
+- **共享证据清单：** B3 V1.42 §13.5.1/§19.15.4/§19.18.3 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；第五批C分类#L108 Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；策略总表执行前Blob `b1f9792bbf915a3dfda8167a604db0a8c4a6fc4c`；invalidation.mjs Blob `18c2d46f8e22b0fb7bdd10b3a222ae48a235a99a`；invalidation unit test Blob `f9e91a2d35af5c362c9a03b5b9eb303ce1688250`；Gate stage qualification test Blob `8990edea93c5ddf4772fecb46fd3a881ef688043`。
+- **核验：** B3设计完整，不新增A/B/C任务。P08纯函数计算反向依赖闭包，输出暂停/重审请求；不直接IO、不写消费阻断、不改Gate裁决、不追加REVOKED审计。FE有局部consented_feedback撤回和知识链资格视图；统一Owner影响/消费者工作台未证明。
+- **生产快照：** control.invalidation_events 22条，全部disposition=BLOCKED/unknown_dependency=false；20条有blocked_count、revoked_gate_audit_id、reviewer_user_id。仅继承第三步历史观察，本批未实时查询；必须与consumption_blocks和真实消费者读取结果对账。
+- **限制：** 实际Agent/visual_stage/WATCH/API消费阻断E2E NOT_VERIFIED；86 NOT_VERIFIED、79关系生产证据HOLD、G229/专业Gate保持；不运行测试、不访问生产DB/Storage、不写consumption_blocks、不撤销资格/修改权限/部署。
+- **计数/下一项：** 步骤1.4累计96/308；下一项按策略总表原始行序为KNO-024｜六类L5消费表达。
+- **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
