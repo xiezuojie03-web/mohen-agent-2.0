@@ -8306,3 +8306,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 关联批次提交：`d0645777787bdc710e969825532f6949cd141042`。
 - 原子批次提交后回读发现CURRENT“最近正式报告”路径多重复了一个`tasks/results/MAB/`前缀；已按报告实际仓库路径纠正。
 - 仅修复CURRENT路径指针，不改变批次结论、策略表、208/308计数、35项剩余断档或下一项PER-002；批次报告及策略表回读无其他差异。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百六十六批PER两项
+
+- **起始main HEAD：** `c2c7cc6e3cde75b6baf28c11c1d8f28931e55104`；PLAN V5.32；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS `17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c`；PLAN `fd91f9bac45921a8ec76608c28ebc2e9fa23057e`；TASK_EXECUTION_PROTOCOL `de0c191c44877294e09977efef06fb0512f97a41`；AUTHORITY_INDEX `9f40e0d0873e501288933d1cf3608959c2e94be3`；CURRENT `aef4711536659a6fbee75a7263e9cb9ebdfa7389`；分类标准V0.5 `4b836b42fb8c56a93d17ea98d7611636c7466526`。
+- **断档追溯：** PER-002原始行137、PER-003原始行138；39项矩阵第二批PER两项，均无正式步骤1.4报告，策略表四字段原为空。
+- **共享设计证据：** B3 V1.42 `7a82f6410396a44193484311eafc095c3b4c95ee`；PersonalSpace规范V1.1 `715b6381b6eb4c0c55ed24ab32928431156370ad`；SECURITY_ACCESS `98839d2246689c31f6afcf36870119ff75db1802`；API_TOOL `f21fdd2c134726bda7adfae4b25fd6a183438942`；PERSISTENCE_BINDING `ba9b1ef96a94f10086bb63821dce52d900ac598b`；Owner决策PD-01文件 `6f556dd6dba9ce815373b47a8d5ec3e0b48ca25b`。
+- **PER-002：** 当前登录门、Principal ensure、LiveControl身份/Principal/PersonalDataGrant默认DENY及MyAccessPanel项目/平台权限均存在；仅准入FE补充ProductLevel边界说明，显示当前ProductLevel服务未接入，不使用旧L1/L2/L3或默认L1，不新增注册/权限系统。G2 Grant/事件/受托方与用途注册表0行，approve 503；86 PASS不重测、G229 G_HOLD、A_G=G/E04-PER占位和能力级HOLD保持。
+- **PER-003：** Workbench已读取六类G1—G3 API，LiveOverview展示札记/收藏/专题集及P-03 HOLD卡；代码未渲染live.tags，准入FE-only补齐既有Tags摘要；不新增BE/API/Schema/Repository。兴趣/Resume/Journey/候选由既有PER能力项承接；86 PASS不重测、G229 G_HOLD、A_G=G/E04-PER占位保持。
+- **B3内部一致性：** §3.5 P-02/P-03及§11.7.9.3有旧G1—G3未实施摘要；详细当前合同§11.7.2—§11.7.7及生产快照§13.4/§18.5记录G1—G3已存在。按详细现状及当前main代码继承，不重开B3、不修改B3。
+- **策略表：** 仅更新PER-002、PER-003四字段，共8个单元格；308项能力母集、原始顺序、既有分类和其他列不变。CSV仍308条数据记录、39列。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十六批PER两项施工准入核验报告_20261218_V0.1.md`。
+- **状态：** 步骤1.4累计210/308；39项断档已补6项、剩余33项；下一项STD-003（原始行149）。39矩阵第三批STD五项按专业域归组，但执行按原始行序：STD-003（149）、STD-004（150）、STD-008（151）、STD-001（180）、STD-002（181）；全部断档完成后回到MOH-001（原始行245）。
+- **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、权限、Runtime、生产数据或部署；不解除HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD；本批无需新的Owner裁决。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过提交后Git历史核验，不在本记录自引用。
