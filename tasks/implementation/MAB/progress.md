@@ -6998,3 +6998,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第六十七批报告、DLG-005策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计74/308；下一项按策略总表原始行序为DLG-006｜D05可信发布/Read Model。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第六十八批DLG-006
+
+- **起始HEAD：** 649847e9a8080b3739856f4091ab30722360cdc0（main；PLAN V4.31；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** DLG-006｜D05可信发布/Read Model；策略总表原始行序单项核验；四个步骤1.4字段此前为空。
+- **依据：** B3 V1.42 §9 S-03/§19.21；P5 D05主规、P01—P08方法规范、L5持久化/G5独立资格/双消费者契约。
+- **代码/数据：** D05 adapter明确P01—P07依赖未实现的context.publishReadModels/N01—N06，缺实现即HOLD；d05-fact-publish仅P02可确定性产出，P03/P06 method-binding仍HOLD；P04 story_seed/agent_context持久化迁移存在。P08精准失效闭包已在invalidation.mjs实现，未知依赖BLOCKED并先阻断再重审，不重复建设。P5六类L5、双G5与M0/G5/生产运行仍未验收。
+- **结论：** PARTIAL_ADMIT_A_D05_STAGE_SPECIFIC_CONTRACT_MAPPING_ONLY；只准入A线D05能力级输入、P01—P08、六类L5、双消费者G5、P08、Receipt/责任、失败恢复/终态及双读交接映射，不重写P5、不新增Schema。
+- **限制：** N01—N06、P03/P06绑定、56条BR边、真实G5/MIG-01、M0、缓存/并发/回收和生产双读E2E继续HOLD/NOT_VERIFIED；未运行测试，未访问生产DB/Runtime/Provider，未修改代码/权限/部署。
+- **写入：** 第六十八批报告、DLG-006策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计75/308；下一项按策略总表原始行序为KNO-008｜L7参与记录。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
