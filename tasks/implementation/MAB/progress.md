@@ -8084,3 +8084,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不混淆新建续研任务、恢复旧HOLD任务和Watch继续观看；不自动改写旧交付/自动合并新发现；不新增Schema/Project/Task系统；不运行测试、生产查询/写入、Gate、Runtime、Provider或部署；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计170/308；唯一策略表原始行序下一项`STD-R15｜研究暂停、继续和补证`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百五十一批STD-R15
+
+- **起始main HEAD：** `69a9370e873d75b6bfd7de05dc379a2c424e307d`；PLAN V5.16；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R15｜研究暂停、继续和补证；B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；§11.5.11.1—§11.5.11.7、§13.6；AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、API_TOOL_CONTRACT §10.4、DATA_CONTRACT、SECURITY_ACCESS_CONTRACT §12、PERSISTENCE_BINDING_CONTRACT、KALC。
+- **工程证据：** StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007` L1919-L1929提供HOLD续跑/一次性理解恢复，L292-L350恢复项目/任务；status Route Blob `1f46a2efbd5b45e49bdc5ab61ef4ff535824a545`只读；resume Route Blob `888a91a9211c00ef780db2b4dc89206d20c937a9`受控续跑；messages Route Blob `f819957deaecf0d95a1d51b65f948a7c112631d1`追问并重跑研究；source-selection Blob `5492cf19038b3b5a618d5d7365c1377749fa3685`、source-acquisition Blob `90e94d2fd76f710405320df3777cde20e2d91e6c`提供受支持来源接续；materials Route Blob `8ddf2bd68e8b8e53366e32b55947a5e0199515c9`仅GET。
+- **数据/测试证据：** research_tasks/research_events migration Blob `1facb2b48a7bc5c22eb72acd17d32f5f6e930d60`状态枚举created/running/hold/done；studio-research.ts Blob `f0cdf9f3537be2b035af1b469ffbae58a1333a29`包含预算/Checkpoint/Receipt/CAS续跑；research-resume.integration.ts Blob `747c321a2af84364880330a842f266bdafb9f380`覆盖并发续跑/预算/持久化HOLD；本批未运行。
+- **准入：** B线FE/BE/DATA定点整改，区分user_paused/user_stopped与系统HOLD；补证创建不可变AssetRevision并关联origin_task/source/version，重验旧结论与U1；复用Checkpoint、ResearchEvent和AssetRevision。
+- **限制：** 不新增任务系统/状态列/Schema；不把所有HOLD显示为用户暂停；不允许用户暂停覆盖系统HOLD；execution_uncertain/receipt_uncertain先对账；不把追问/来源选择/Watch继续观看等同补证闭环；不运行测试、生产查询/写入、Gate、Runtime、Provider或部署；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计171/308；唯一策略表原始行序下一项`STD-R16｜研究成果保存`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。

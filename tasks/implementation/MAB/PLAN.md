@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V5.16｜更新：2026-12-18（UTC+8）
+版本：V5.17｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计170/308项已完成准入核验。第一百五十批STD-D08｜交付后继续研究：准入A线补充精确WorkRevision→同Project新ResearchTask的续研上下文契约，B线复用research_tasks/checkpoint、research_events和studio.asset_revisions；绑定原交付版本、来源/权利、研究快照及未解决缺口，旧WorkRevision/PublishedPointer保持不变。区分续研新任务、恢复旧HOLD任务和Watch继续观看；不新增Schema/Project/Task系统。E2E NOT_VERIFIED。报告：tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十批1项施工准入核验报告_20261218_V0.1.md。下一项STD-R15｜研究暂停、继续和补证。
+- **步骤1.4｜逐项施工准入：** 进行中，累计171/308项已完成准入核验。第一百五十一批STD-R15｜研究暂停、继续和补证：准入B线FE/BE/DATA定点整改，保留现有ResearchTask/HOLD/Checkpoint/ResearchEvent/预算核对/CAS续跑；区分用户暂停/停止与系统HOLD，补证通过不可变AssetRevision关联原task和来源版本，重验旧结论并展示前后差异。不新增任务系统/状态列/Schema；执行不确定和Receipt不确定必须先对账。E2E NOT_VERIFIED。报告：tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十一批1项施工准入核验报告_20261218_V0.1.md。下一项STD-R16｜研究成果保存。
 
 
 **施工权限**
@@ -690,3 +690,6 @@ V5.15：步骤1.4第一百四十九批STD-C13｜历史版本恢复完成单项�
 
 
 V5.16：步骤1.4第一百五十批STD-D08｜交付后继续研究完成单项施工准入核验，累计170/308。准入A线补充精确WorkRevision→同Project新ResearchTask的续研上下文契约，B线复用research_tasks/checkpoint、research_events与studio.asset_revisions；绑定原交付版本、来源/权利、研究快照及未解决缺口，旧WorkRevision/PublishedPointer保持不变。区分续研新任务、恢复旧HOLD任务和Watch继续观看；不新增Schema/Project/Task系统。E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 HOLD继续。报告及策略表四字段已写入；下一项STD-R15｜研究暂停、继续和补证。
+
+
+V5.17：步骤1.4第一百五十一批STD-R15｜研究暂停、继续和补证完成单项施工准入核验，累计171/308。准入B线FE/BE/DATA定点整改，保留现有ResearchTask/HOLD/Checkpoint/ResearchEvent/预算回执核对/CAS续跑；区分用户暂停/停止与系统HOLD，补证通过不可变AssetRevision关联原task和来源版本，重验旧结论并展示前后差异。不新增任务系统/状态列/Schema；执行不确定和Receipt不确定必须先对账。E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 HOLD继续。报告及策略表四字段已写入；下一项STD-R16｜研究成果保存。
