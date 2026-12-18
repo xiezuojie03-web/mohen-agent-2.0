@@ -9125,3 +9125,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 准入结论：`BLINE_ADMIT_C01_HANDOFF_ADAPTER_REQUIREMENTS_ONLY_HOLD_H11_H12_G02`。仅准入C-01 B线交接适配要求；H-11/H-12/G-02未闭合前不实施代码。
 - E2E仅Demo测试定义，Live NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未运行测试/CI/构建，未连接生产数据库，未执行Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署。
 - 同步PLAN V5.85、CURRENT、AUTHORITY_INDEX；本批后累计289/308，19项四字段全空；下一项XWK-002（原始行291）。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百一十四批XWK-002
+
+- 起始main HEAD：`c54ca8be945cb149487969e35b83719a11a4637b`；PLAN V5.85；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-002 HOME→WATCH（策略总表原始行291）；下一项XWK-003（原始行292）。
+- B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`：§3.7 C-02、§11.9、§11.9.1、§11.9.2。第四步I-3矩阵Blob `b4d6bc5a50e94f3507e6c9508e3e4650b196be44`；步骤1.2第十二批路径报告Blob `5ba578dae3ec5eb1fdf82d71329084343f8304ca`。
+- 当前代码：HomeDiscoveryStage Blob `76833f4e1f0047ea182af0cc3b24fb3372cfef12`；watch-entry Blob `25053cf98c53058c846d857c291f152d3f13c5a7`；watch-demo-links Blob `cd6a1a8e9498992d4b2962c041449ebd47672ebf`；WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；WATCH page Blob `67a080089679d09e0ab78fcb378103b77810528a`；published Route Blob `4c5414668941eb72b46f055442211ff4c46e1908`；publication service Blob `324e529f98f4d121082eba9b9b2f0e34ff9d9a83`。
+- FE：HomeDiscoveryStage.watchHref仅通过DemoWatchLinks的linkForHomeSubject生成精确work/revision链接；DemoWatchLinks明确Live不生效。HOME Live feed无合格逐卡TypedRef。WATCH目标端有Live公开目录与精确Revision消费。
+- BE：watch-entry构建/解析精确work+revision/from=home/return/chapter；/api/works/published经listWatchEligible过滤，WatchGallery按精确work/revision匹配并失败关闭。源端HOME→PublishedPointer映射仍仅Demo；没有生产handoff receipt。
+- DATA：publication.published_pointers为精确作品修订真源；WATCH session保存作品/章节/播放进度；HOME subject→work/revision仍是Demo映射，没有生产HOME对象关系和handoff correlation/receipt。
+- B3 §3.7 C-02明确依赖G-02/H-01/W-01/G5；HOLD为G-02未证，D-02 DEFER；不得修改W-01发布服务/API/G5。STC-02负责HOME源端，STC-05负责WATCH消费端。
+- 准入结论：`BLINE_ADMIT_C02_HOME_WATCH_ADAPTER_REQUIREMENTS_ONLY_HOLD_G02_D02`。仅准入B线C-02源端交接适配要求；G-02未证/D-02 DEFER解除前不实施代码。
+- E2E Live NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未运行测试/CI/构建，未连接生产数据库，未执行Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署。
+- 同步PLAN V5.86、CURRENT、AUTHORITY_INDEX；本批后累计290/308，18项四字段全空；下一项XWK-003（原始行292）。
