@@ -6767,3 +6767,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入范围：** 第五十一批报告；策略总表EXP-005四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
 - **计数与下一项：** 步骤1.4累计57/308；下一项按策略总表原始行序为EXP-006｜时空连续表达。
 - **提交纪律：** 本记录保存提交前HEAD与证据Blob；本批自身提交SHA由Git历史外部核验，不回填本记录或批次报告。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第五十二批EXP-006
+
+- **起始HEAD：** 8ea7488d5f459c7b050b0fc2a712410b343098e8（main；PLAN V4.15；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** EXP-006｜时空连续表达；复杂跨层能力，单项独立核验。
+- **前序继承：** 第五十一批EXP-005已完成并回读，起始累计57/308；EXP-006为策略总表原始行序下一项，四个步骤1.4字段此前为空。
+- **B3依据：** B3 V1.42 Blob 7a82f6410396a44193484311eafc095c3b4c95ee；§3.2 X-01/X-04、§11.4.2、§11.4.9、§11.4.12、§11.4.7、§11.4.13、§5.2/B3-CL-API-001。PDW-03 EXP-S02/S03/S04与R6/R7支持动态时空表达；DATA_CONTRACT §1/§7、API_TOOL_CONTRACT §10.3/API-018/019界定数据/API边界。
+- **FE直接证据：** ExploreWorkbench Blob d03155de1620c57046b149f6f838a516daabc015的Live分支只提取spatialEvidence并渲染ExploreSpatialPanel；ProductionTimeline Blob fc2a14a568a8868992f24a14835ffc81a667a796与EvidenceNarrativeSurfaces Blob 388c82337af209b13f4e10e47e981bf22d956e02属于Jinze主题体验，不是通用EXP Live。FE部分实现。
+- **BE直接证据：** /api/explore/spatial Blob 19124b16f255e4f94f9e213fd6173afc74f8c378返回timeline/entities/relations/spatialEvidence；/spatial/compare Blob bb5802694c04d57f1051b5d7f6477749ccde34f5返回时间投影；优先复用现有只读Route，不新增API。BE部分实现。
+- **DATA直接证据：** read-model-bridge Blob 020b40af3123211432e81959641cc57f832bfc07读取read_model.map_timeline_projections并执行G5 visual_stage资格过滤；DATA_CONTRACT §1/§7定义投影和空间证据语义。未核验生产数据量或物理Schema。DATA部分实现。
+- **E2E：** stc02-c01-home-exp-journey Blob 0acf9a7ec3576afa0f27031fbf8c3e0bfdf0617a为Demo测试；spatial-evidence-view单测Blob 87f6c7a868a65100ff312710e39495a2c87a1847不覆盖Live时空联动。E2E保持NOT_VERIFIED；本批未运行测试。
+- **结论：** PARTIAL_ADMIT_B_FE_BE_DATA_EXP_TIME_SPACE_READONLY_STAGE_INTEGRATION_ONLY; KEEP_H12_H13_H18_G229_HOLD; KEEP_85_NOT_VERIFIED; KEEP_D03_DEFER; KEEP_EXP_E2E_NOT_VERIFIED。
+- **限制：** H-12会话/路径持久化HOLD；H-13/X-01逐边证据及详情423保持；H-18几何/配准/地图投影PARTIAL/BLOCKED_REAL_DATA；G229 G_HOLD_RETAINED；85 NOT_VERIFIED；D-03 DEFER。不得绕过G5、不得将Demo/Jinze/Fixture当作通用Live证据。
+- **写入范围：** 第五十二批报告；策略总表EXP-006四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
+- **计数与下一项：** 步骤1.4累计58/308；下一项按策略总表原始行序为EXP-007｜地图与空间线索。
+- **提交纪律：** 本记录保存提交前HEAD与证据Blob；本批自身提交SHA由Git历史外部核验，不回填本记录或批次报告。
