@@ -7123,3 +7123,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第七十六批报告、KNO-017策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计83/308；下一项按策略总表原始行序为KNO-018｜空间主张管理。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第七十七批KNO-018
+
+- **起始HEAD：** 91018e7bb78e117cbdea1d3f260c5b0ae5360c2b（main；PLAN V4.40；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** KNO-018｜空间主张管理；策略总表原始行序单项核验；第1类设计依据完整，继承/不新增任务。
+- **依据：** B3 V1.42 §19.12/§19.14；第五批C分类#L104；步骤1.3复核#L82；唯一策略总表KNO-018行。
+- **当前main代码证据：** historical-space-evidence-repository.mjs（Blob ac6a24c522a231838e02b7d6fce70d7095c6ddbb）只读调用world.read_historical_space_evidence并恒geometryRenderable=false、geometryValidation/mapProjection NOT_IMPLEMENTED；API-018 route（Blob 19124b16f255e4f94f9e213fd6173afc74f8c378）要求登录态只读；spatial-evidence-view.ts（Blob 24f8a7b4c4adf6b7eaf7b9686fa1e9350bdd609e）为无IO ViewModel。
+- **生产与测试边界：** 前序生产观察world.historical_space_claims=0、PostGIS未安装、98/106 entities spatial_scope仅textual_position、89 relation_claims space_scope空、MaterialEvidence spatial_applicability全NULL；本批未重新查询生产数据库。单元测试（Blob 87f6c7a868a65100ff312710e39495a2c87a1847）为无DB纯函数，E2E（Blob 215e5f219afad8aac0c1694b93fdb26c53b656a6）仅验证401；本批未运行测试，E2E保持NOT_VERIFIED。
+- **结论：** KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD；不重复补充设计，不新增A/B/C工程任务，不新增空间Schema/Migration/PostGIS/GeometryValidation服务。
+- **限制：** 文字位置/空间关系/几何主张分离；不得将文字位置转坐标或未验证JSON渲染为几何。继承KNO-003/KNO-014/KNO-016/KNO-017及G3合同；Mapping未建立不推定无依赖。G229/H-13及既有HOLD保持；未执行代码、Migration、数据库、RLS/GRANT、Storage、Runtime、Provider、费用、部署或生产操作。
+- **写入：** 第七十七批报告、KNO-018策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计84/308；下一项按策略总表原始行序为KNO-019｜视觉材料身份管理。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
