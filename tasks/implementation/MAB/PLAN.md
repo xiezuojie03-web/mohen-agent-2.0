@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.85｜更新：2026-12-18（UTC+8）
+版本：V4.86｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计131/308项已完成准入核验。第一百一十九批PER-021｜个人资料与控制、PER-024｜个人隐私边界分别完成准入。PER-021仅按PDW-05 R3批准的display_name/bio字段实现PersonalProfile；身份认证字段不复制，兴趣偏好复用PER-005，隐私/授权复用PER-024，不创建泛化Preference表。PER-024只补齐PersonalDataGrant透明度面板，复用Grant GET/events/revoke与现有RLS；approve/activation保持503 HOLD，默认DENY不变。第三步86状态：PER-021 NOT_VERIFIED、PER-024 PASS原样继承，均不重复生产测试；G229仍HOLD。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百一十九批2项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为PER-008｜恢复体验。
+- **步骤1.4｜逐项施工准入：** 进行中，累计134/308项已完成准入核验。第一百二十批PER-008继续体验总览、PER-010恢复WATCH体验、PER-011恢复Studio相关体验分别核验。PER-008准入B线依赖任务：在PER-004—PER-007兴趣能力及PER-012—PER-016 Journey能力完成后实现唯一ResumeItem索引/API/Registry；来源必须由适配器提供CheckpointRef、精确Revision、ReturnAnchor并重新核权。PER-009 EXP适配器仍等待正式Checkpoint；PER-010 WATCH适配器HOLD，API-081 Owner/Revision/device scope/章节/单位/rights与迁移状态未通过；PER-011 Studio适配器依赖严格Owner/Project Membership/WorkRevision/Checkpoint/Receipt核验。三项85均TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED，G229均G_HOLD_RETAINED，不制造或重测生产事件。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十批3项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为PER-018｜札记创建与编辑。
 
 
 **施工权限**

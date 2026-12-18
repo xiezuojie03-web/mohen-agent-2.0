@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.85是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.86是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -76,19 +76,20 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V4.85及唯一策略总表原始行序，已完成131/308项，下一项PER-008｜恢复体验。
+- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V4.86及唯一策略总表原始行序，已完成134/308项，下一项PER-018｜札记创建与编辑。
 
 
-### 4.3 进行中｜PLAN V4.85 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V4.86 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 131/308项已完成；第一百一十九批PER-021、PER-024已分别完成准入核验。
-- **PER-021｜个人资料与控制：** 仅准入PDW-05 R3明确的display_name/bio个人展示资料字段；账户邮箱/角色/账户状态由Identity真源管理，兴趣偏好复用PER-005，隐私授权复用PER-024；不创建泛化Preference表或复制账户身份。
-- **PER-024｜个人隐私边界：** 仅补齐PersonalDataGrant状态、data_scope、grantee、purpose、allowed_actions、expiry、revoke impact透明度Live面板；复用现有Grant GET/events/revoke和RLS，不新增授权语义/数据表。
-- **授权边界：** Grant默认DENY；REQUESTED不等于ACTIVE；approve/activation端点保持503 GRANT_ACTIVATION_HOLD；用户可撤回本人Grant。项目Membership/平台权限不得与PersonalDataGrant混为一谈。
-- **生产状态继承：** PER-021第三步86=NOT_VERIFIED；PER-024第三步86=PASS，KEEP_EXISTING_PASS_NO_RETEST；两项G229均G_HOLD_RETAINED，不重跑已完成生产验证。
-- **责任/限制：** STC-04负责Personal Space实现，MAB不接管，STC-06只最终集成；仅本地隔离PG，生产DB/Migration/RLS/GRANT/Runtime/Storage/部署未授权。
-- **下一项：** 严格按唯一策略总表原始行序进入PER-008｜恢复体验。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百一十九批2项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 134/308项已完成；第一百二十批PER-008/PER-010/PER-011已分别完成准入判断。
+- **PER-008｜继续体验总览：** 准入B线依赖任务；在PER-004—PER-007兴趣能力及PER-012—PER-016 Journey能力完成后，建设唯一ResumeItem索引/API/Registry。Personal Space只存源TypedRef/精确Revision/CheckpointRef/ReturnAnchor/最小摘要和RecoveryAttempt；不得复制EXP/Studio/WATCH源状态。来源未验证显示SOURCE_NOT_READY。
+- **PER-010｜恢复WATCH体验：** HOLD，当前WatchSession尚非可验证Personal Resume Checkpoint。API-081缺device/session scope、chapter/segment、playhead_unit、expected_version/idempotency及consumer G5/rights撤权验证；KAD1迁移是DESIGN TARGET NOT APPLIED，不能假定已部署。通过前不启用WATCH adapter。
+- **PER-011｜恢复Studio相关体验：** 准入B线依赖任务，但Studio adapter启用前须证明ResearchTask checkpoint/TaskReceipt的稳定TypedRef/Revision、Owner-only及Project Membership/Grant、源WorkRevision和恢复回执。复用Studio ResearchTask/Checkpoint/Receipt真源；不得将Personal摘要写回Studio。
+- **PER-009状态继承：** EXP adapter仍等待正式Session/Checkpoint服务通过源码和隔离测试；origin_snapshot不是Checkpoint。
+- **生产证据继承：** PER-008/PER-010/PER-011的85均TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED，G229均G_HOLD_RETAINED；不制造事件、不以当前测试代替历史触发、不重复生产测试。
+- **责任/限制：** STC-04负责Personal Resume索引/Registry和权限感知编排；源模块拥有Checkpoint；MAB不接管开发，STC-06只最终集成。仅本地隔离PG，生产DB/Migration/RLS/GRANT/Runtime/Storage/部署未授权。
+- **下一项：** 严格按唯一策略总表原始行序进入PER-018｜札记创建与编辑。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十批3项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 

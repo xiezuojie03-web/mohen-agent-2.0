@@ -7676,3 +7676,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 仅本地隔离PG/Live UI；不应用生产Migration、不改生产Schema/RLS/GRANT、不访问生产DB/Storage、不执行生产HTTP/Runtime、不部署；85/79/H-14/H-15及生产E2E限制保持。
 - **计数/下一项：** 步骤1.4累计131/308；下一项按策略总表原始行序为PER-008｜恢复体验。
 - **提交纪律：** 本批报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百二十批PER-008/PER-010/PER-011
+
+- **起始main HEAD：** `40182665fd3683ab444ac2989544de675a8ef20f`；PLAN V4.85；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-008继续体验总览、PER-010恢复WATCH体验、PER-011恢复Studio相关体验；均为第5类工程实现差异，B3设计依据完整。
+- **设计依据：** 第四步II-2 63项B3矩阵Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a` CSV-row-17—19；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.7.10—§11.7.11.6；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942` §10.4/§10.6；PERSISTENCE_BINDING_CONTRACT Blob `ba9b1ef96a94f10086bb63821dce52d900ac598b` §6.2/§6.4/§6.5；EXPERIENCE_CONTRACT Blob `9d001366ffaf8a262abc7883cc5885e0e15bc495` §9.3—§9.4/§10.3；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802` §12.1—§12.5。
+- **当前main工程证据：** LiveRegionPanels Blob `7fea4790cae1d43b03c117cc7186879fe2fe7328` L108-L145（LiveResumePanel HOLD）；personal-space.ts Blob `644e69a3ec579e47c6456db2db24d00a51e37561`（resume NOT_CONNECTED）；WATCH route Blob `bacbfd73ff4af3a0118d7ab9e1aca0a85075d8f7`；watch初始迁移Blob `7d422bab498a70b5f4cbc468d8e2c1cd0c4d8b71`；KAD1目标迁移Blob `0ad5228266f5226aa89341801e0cce014c15b945`；Studio research_tasks初始迁移Blob `1facb2b48a7bc5c22eb72acd17d32f5f6e930d60`；Studio research route Blob `888a91a9211c00ef780db2b4dc89206d20c937a9`；Studio status route Blob `1f46a2efbd5b45e49bdc5ab61ef4ff535824a545`；studio-research.ts Blob `f0cdf9f3537be2b035af1b469ffbae58a1333a29`；tool-ledger.ts Blob `78ad4ea758ef6690de5afe0ae7dce04cb2ab3e05`。
+- **PER-008结论：** `ADMIT_B_DEPENDENT_ON_INTEREST_AND_JOURNEY_STC04`。在PER-004—PER-007兴趣能力和PER-012—PER-016 Journey能力完成后，建设统一ResumeItem索引、GET/POST/单项读取/更新/删除及recover编排和source registry；只存TypedRef/精确Revision/CheckpointRef/ReturnAnchor/最小摘要/RecoveryAttempt；不复制源内容。来源缺适配器或Checkpoint时显示SOURCE_NOT_READY，不伪造恢复成功。READ_LATER/BOOKMARK不是Checkpoint，不自动转换为ResumeItem。
+- **PER-010结论：** `HOLD_WATCH_SOURCE_CHECKPOINT_NOT_READY_API081`。当前WATCH route虽按登录用户写入owner_user_id并携work_id/revision_id/playhead，但缺device/session scope、chapter/segment、playhead_unit、expected_version/idempotency及consumer G5/rights撤权核验；PERSISTENCE_BINDING §6.4要求这些隔离字段。初始watch_sessions迁移只含work_id/playhead；KAD1迁移明确标注DESIGN TARGET, NOT APPLIED。API_TOOL §10.6明确API-081 Owner/Revision/device isolation及资格状态ENGINEERING_HOLD/NOT_VERIFIED；不得把现有playhead当作已验证Checkpoint。
+- **PER-011结论：** `ADMIT_B_DEPENDENT_ON_STUDIO_CHECKPOINT_OWNER_AND_REVISION_STC04`。Studio research_tasks有checkpoint JSONB、research_events和study_asset_receipts；resumeResearchTask对checkpoint做CAS并持久化resume_claim_ref，但现有Resume route使用guardRoute(canAccess允许Operator)，返回只含ok/recovered，未提供Personal Resume所需的稳定TypedRef/Revision/TaskReceipt/ReturnAnchor。初始research_tasks迁移未包含当前代码使用的owner_user_id，实际迁移/PG应用状态未证。准入Studio source adapter的B线条件任务：严格本人Owner、Project Membership/Grant、WorkRevision、checkpoint event/receipt及恢复回执核验通过后才启用；不复制Studio任务正文/状态。
+- **共同边界：** PER-008唯一Resume索引/Registry；PER-009 EXP、PER-010 WATCH、PER-011 Studio各自只提供源适配器，不建三套Resume API/表。源模块拥有Checkpoint和业务状态，Personal Space只存引用与最小恢复摘要。Agent不得绕过Owner/Grant/rights/qualification。
+- **生产状态：** 三项85均TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED，G229均G_HOLD_RETAINED；不制造生产事件，不以当前测试替代历史触发，不重跑生产验证。
+- **限制：** 仅本地隔离PG；不应用生产Migration、不改生产Schema/RLS/GRANT、不访问生产DB/Storage、不执行生产HTTP/Runtime、不部署。
+- **计数/下一项：** 步骤1.4累计134/308；下一项按策略总表原始行序为PER-018｜札记创建与编辑。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA以Git历史回读为准，不在提交内容中自引用回填。
