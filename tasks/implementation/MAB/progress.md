@@ -6972,3 +6972,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第六十五批报告、DLG-009策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计72/308；下一项按策略总表原始行序为DLG-004｜D03历史世界建构。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第六十六批DLG-004
+
+- **起始HEAD：** 096f797898b4c99b322c9bbc8ee71db87f7c7913（main；PLAN V4.29；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** DLG-004｜D03历史世界建构；策略总表原始行序单项核验；四个步骤1.4字段此前为空。
+- **依据：** B3 V1.42 §9 S-03/§19.19/§19.21；P3 D03主规、W01—W10专业方法、L3持久化/G3独立资格/D04交接契约。
+- **代码/数据：** D03 adapter按W01—W10路由，但N01—N06 AI抽取未实现，缺context.extractWorldClaim即EXTRACTION_NOT_IMPLEMENTED→HOLD；D03 executor为薄包装。G2 resume checker要求当前独立G2 PASS精确绑定evidence_id；resume input从持久化Run scope/G2/MaterialEvidence重建。P3 L3/G3扩展为目标结构，旧V2 baseline不是运行PG Schema；pg_catalog、迁移、并发、真实G3运行仍待验。
+- **结论：** PARTIAL_ADMIT_A_D03_STAGE_SPECIFIC_CONTRACT_MAPPING_ONLY；只准入A线D03能力级字段/流程/Receipt/责任/失败恢复/终态/D04交接映射，不重写P3、不新增模型/物理Schema。
+- **限制：** 真实N01—N06、生产G3、目标Schema/PG、GIS校准、真实历史材料与D03→D04 Live E2E继续HOLD/NOT_VERIFIED；未运行测试，未访问生产DB/Runtime/Provider，未修改代码/权限/部署。79项关系已确认但生产身份/完整回执仍HOLD。
+- **写入：** 第六十六批报告、DLG-004策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计73/308；下一项按策略总表原始行序为DLG-005｜D04人文发现。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。

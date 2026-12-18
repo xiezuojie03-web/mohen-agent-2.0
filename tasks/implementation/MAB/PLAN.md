@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.29｜更新：2026-12-18（UTC+8）
+版本：V4.30｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -529,3 +529,5 @@ V4.27：步骤1.4第六十三批DLG-007｜阶段责任与交接完成单项A线�
 V4.28：步骤1.4第六十四批DLG-008｜失败回到责任阶段完成单项B线工程整改准入核验。B3 V1.42 §9 S-03/§13.6.1设计依据完整，不重复补设计；准入FE-1/2、BE-1/2/3、DATA-1/2定点整改，复用现有M5唯一Runner/Registry、ResearchTask/Event/Checkpoint、ProductionRun、Stage resume authorizer/journal、GateAudit及ExecutionReceipt；补齐失败责任阶段/补证导航、统一stage-specific correction/retry dispatch、恢复前资格/依赖重验、幂等对账及恢复历史。E2E-1整改后验证项，当前NOT_VERIFIED。不新增Runner/Registry/失败表，不绕过G0—G5，不授权生产Runtime/DB/Provider/部署。步骤1.4累计71/308；下一项按策略总表原始行序为DLG-009｜生产候选与正式成果分离。
 
 V4.29：步骤1.4第六十五批DLG-009｜生产候选与正式成果分离完成单项B线工程整改准入核验。B3 V1.42 Mapping M5-01设计依据完整；FE部分实现，准入FE-1至FE-4，补齐Studio/Admin/WATCH对逐阶段candidate revision、独立G0—G5资格、Editorial审批、Operator发布、published pointer及消费者当前可读状态的精确版本关系展示。BE/DATA已实现，不重复施工；D05 P02候选保持UNASSESSED，P03/P06现有方法HOLD不扩入本项。真实候选→独立Gate→正式发布→WATCH消费/撤回E2E继续NOT_VERIFIED；不准入BE/DATA/API/Schema/Migration/权限/生产操作。步骤1.4累计72/308；下一项按策略总表原始行序为DLG-004｜D03历史世界建构。
+
+V4.30：步骤1.4第六十六批DLG-004｜D03历史世界建构完成单项A线设计依据补充准入核验。复用B3 V1.42 §9 S-03/§19.19/§19.21及P3 D03主规、W01—W10、L3持久化/G3七用途/D04交接合同；补齐DLG-004能力级G2输入快照、W方法执行边界、L3候选/Revision/来源依赖、G3用途资格、事件/Receipt/责任、失败回退/恢复/终态及D03→D04映射，不重写P3或新增模型/Schema。N01—N06抽取器未实现，真实PG/G3/历史资料和D03→D04 Live E2E继续HOLD/NOT_VERIFIED；不准入代码或生产操作。步骤1.4累计73/308；下一项按策略总表原始行序为DLG-005｜D04人文发现。
