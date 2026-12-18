@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.74｜更新：2026-12-18（UTC+8）
+版本：V4.75｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计116/308项已完成准入核验（含HOLD/KEEP及有限准入）。第一百零九批WAT-014｜收藏作品保留第5类工程差异分类，但结论`HOLD_C05_DEPENDENCY_DEFER_NO_B_ADMISSION`：WatchGallery收藏按钮因C-05及H-09/H-10/H-14/H-15明确禁用；PersonalSave/BOOKMARK、PersonalCollection/CollectionItem和幂等回执代码已存在，但个人对象/Grant迁移仅本地隔离环境，生产需独立专业授权。未来优先复用PersonalSave/BOOKMARK，不新增收藏表；当前不释放B线、不启用按钮、不调用API。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百零九批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为WAT-015｜稍后继续。
+- **步骤1.4｜逐项施工准入：** 进行中，累计117/308项已完成准入核验（含HOLD/KEEP及有限准入）。第一百一十批WAT-015｜稍后继续保留第5类工程差异分类，但结论`HOLD_C05_DEPENDENCY_DEFER_NO_B_ADMISSION`：PersonalSave/READ_LATER后端和数据已实现，Personal LiveOverview可读；缺口仅在Watch端入口及目标端重新鉴权接线。B3 C-05及H-03—H-05/H-09/H-10/H-14/H-15仍HOLD/DEFER，故不释放B线、不启用按钮、不调用API。未来复用READ_LATER，不复制WAT-010阅读进度。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百一十批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为WAT-016｜个人札记。
 
 
 **施工权限**
@@ -615,3 +615,6 @@ V4.73：步骤1.4第一百零八批WAT-011｜作品依据查看完成单项准�
 
 
 V4.74：步骤1.4第一百零九批WAT-014｜收藏作品保留第5类工程差异分类，结论`HOLD_C05_DEPENDENCY_DEFER_NO_B_ADMISSION`。Watch收藏按钮因C-05及H-09/H-10/H-14/H-15明确禁用；PersonalSave/BOOKMARK、PersonalCollection/CollectionItem和幂等回执代码存在，但个人对象/Grant迁移仅本地隔离环境，生产需独立专业授权。未来优先复用PersonalSave/BOOKMARK，不新增收藏表；当前不释放B线、不启用按钮、不调用API。步骤1.4累计116/308；下一项WAT-015｜稍后继续。
+
+
+V4.75：步骤1.4第一百一十批WAT-015｜稍后继续保留第5类工程差异分类，结论`HOLD_C05_DEPENDENCY_DEFER_NO_B_ADMISSION`。PersonalSave/READ_LATER后端与数据已实现，Personal LiveOverview可读；缺口仅在Watch入口/目标端重验。B3 C-05及H-03—H-05/H-09/H-10/H-14/H-15仍HOLD/DEFER，不释放B线、不启用按钮、不调用API；未来复用READ_LATER，不复制WAT-010阅读进度。步骤1.4累计117/308；下一项WAT-016｜个人札记。

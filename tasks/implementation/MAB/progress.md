@@ -7524,3 +7524,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不启用按钮、不调用API、不修改WatchGallery/Personal API/Schema/Migration/RLS/GRANT/PersonalDataGrant/生产数据/部署；不执行生产HTTP/Runtime/DB/Storage，不运行测试，不创建收藏事件；不解除C-05、H-03—H-05/H-09/H-10/H-14/H-15、85 NOT_VERIFIED、79关系待核实及G229限制。
 - **计数/下一项：** 步骤1.4累计116/308；下一项按策略总表原始行序为WAT-015｜稍后继续。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百一十批WAT-015
+
+- **起始main HEAD：** `36ded80b2ffd41f88825f8fd00fdf3aa4e8bbc0a`；PLAN V4.74；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-015｜稍后继续；继承第5类工程实现差异、设计依据完整；准入结论`HOLD_C05_DEPENDENCY_DEFER_NO_B_ADMISSION`。
+- **继承证据：** 第四步II-2能力级B3反向审查矩阵Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a` CSV-row-15；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.7.4.3/§11.7.1/§11.9.1 C-05；策略总表执行前Blob `9dec39d5dba9ca3f32849612b21a7472db04b7be`。
+- **当前main工程证据：** WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9` L489-L497（继续体验按钮disabled，C-05 DEFER）；PersonalSave API Blob `4ef4208d9227bad5106061dbf11199247a14a8c0`（READ_LATER/typed ref/idempotency）；Save update/remove API Blob `fa914fb6df2094c88a2855ab2291fbe58a142619`；Personal objects repository Blob `ec51fbb6d084a3d3e49928978c55ec4bf94a8121`；Personal_03 migration Blob `726f47421163edf363959e5bc9df0ef78dc84fbc`。
+- **核验：** FE部分实现：Watch入口禁用；BE/DATA已实现：PersonalSave支持READ_LATER、精确typed ref/Revision、可信Owner、幂等创建/列表读取和版本化移除；Personal LiveOverview可读该关系。当前没有Watch端添加动作及目标端重新鉴权/打开接线。C-05和H-03—H-05/H-09/H-10/H-14/H-15仍HOLD/DEFER；生产迁移需独立授权。
+- **准入范围：** 当前NONE，不释放B线。未来在C-05和专业门关闭后，只补Watch端READ_LATER入口及目标端重验；复用现有PersonalSave，不新增后端/数据表。READ_LATER只表示列表关系，不复制WAT-010的WatchSession章节/片段/时码进度。
+- **限制：** 不启用按钮、不调用API、不修改WatchGallery/Personal API/Schema/Migration/RLS/GRANT/生产数据/部署；不执行生产HTTP/Runtime/DB/Storage，不运行测试，不创建稍后继续事件；不解除C-05、W-05、H-03—H-05/H-09/H-10/H-14/H-15、85 NOT_VERIFIED、79关系待核实及G229限制。
+- **计数/下一项：** 步骤1.4累计117/308；下一项按策略总表原始行序为WAT-016｜个人札记。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
