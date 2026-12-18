@@ -9239,3 +9239,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 生产样本仅3条Principal—Account映射ACTIVE/VERIFIED；project_memberships=0、governance_grants=0；无真实跨面授权/撤权/拒绝E2E回执。第三步SEC-001—SEC-0xx历史别名映射不可追溯，不制造替代映射。
 - 本批结论`HOLD_PRODUCTION_EVIDENCE_NOT_VERIFIED`：只登记真实生产补证路径，不准入A/B/C整改，不改判PASS；代码、Demo、模拟数据和测试定义不替代生产证据。未执行生产查询、API、权限、DB、测试、CI或部署。
 - 原子写入本报告、策略总表XWK-014四字段、progress、CURRENT、PLAN V5.94、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百二十三批XWK-015跨面状态隔离
+
+- 起始main HEAD：0a77411e10472d93126064263a19b13aa4e00839；PLAN V5.94；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-015（策略总表原始行300）；下一项XWK-017（原始行301）。
+- B3 V1.42 W-03/C-04与PERSISTENCE §6.4/SECURITY §12.4完整定义按Owner+精确WorkRevision隔离、逐请求重验、playhead单位/章节/片段、匿名会话边界及旧行LEGACY_UNATTRIBUTED规则；保持第5类。
+- 当前main：WATCH sessions Route `bacbfd73ff4af3a0118d7ab9e1aca0a85075d8f7`按owner_user_id/work_id/revision_id写读；迁移 `202610280950_watch_sessions.sql` Blob `7d422bab498a70b5f4cbc468d8e2c1cd0c4d8b71`仅work_id/playhead/updated_at且RLS无policy，存在明确Route/Schema不匹配；EXP sessions Route `ab46bbd67dcfcf750a37abbbdba7eb7e8b89e89`按Session owner写入。路径报告和当前main SHA一致。
+- B线准入`BLINE_ADMIT_WATCH_SESSION_OWNER_REVISION_ISOLATION_REQUIREMENTS_ONLY`；仅准入W-03定点整改要求，不授权迁移、DDL、RLS/GRANT、生产数据、备份、权限或部署。旧2行LEGACY_UNATTRIBUTED，不猜测回填；H-03/H-04/H-05/H-09保持HOLD；E2E NOT_VERIFIED。
+- 本批未运行测试、CI、生产查询或生产变更。
+- 原子写入本报告、策略总表XWK-015四字段、progress、CURRENT、PLAN V5.95、AUTHORITY_INDEX；提交后逐文件回读。
