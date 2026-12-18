@@ -8006,3 +8006,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增权利词典、Schema/Migration/RLS/GRANT/Storage或第二授权体系；不推断许可、不写入Owner决定、不改SourceVersion不可变快照；Provider hints仅为元数据。access_view不等于machine_read或external_processing；其余动作须显式allowed。E2E NOT_VERIFIED；不运行测试、生产DB/Storage、Gate、Runtime或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计164/308；唯一策略表原始行序下一项STD-R14｜研究缺口识别。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百四十五批STD-R14
+
+- **起始main HEAD：** `28f38b4bca9ab82edae6bec4c9241c41c39486ac`；PLAN V5.10；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R14｜研究缺口识别；B3设计依据完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；B3 §11.5.11.3 B研究阶段、§11.5.11.4—§11.5.11.7；第四步II-2矩阵CSV-row-43 Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`。
+- **工程证据：** StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007` L2035-L2039/L2621-L2628以字符串列表展示缺口；material-score Blob `3061bc9c911166fb422f455c61c9792df216b530`生成规则GapReport；research.ts Blob `a797c16c9af86324aa2e99eb1e9a6525a4b408fe`合并risk guards/discoveryGaps/knowledgeRoute；studio-research.ts Blob `f0cdf9f3537be2b035af1b469ffbae58a1333a29`将前置缺失写checkpoint并追加prerequisites_hold事件；Migration Blob `1facb2b48a7bc5c22eb72acd17d32f5f6e930d60`定义checkpoint JSONB与research_events。
+- **测试证据：** material-score.test.ts Blob `1897d49029f82170957dea969fada977d6ec7d68`覆盖评分/缺口数量/下一步查询；studio-research-read.test.ts Blob `83e5604ba0b0ea06ce0b097c6501614eff83018a`覆盖材料回读；research-resume.integration.ts Blob `747c321a2af84364880330a842f266bdafb9f380`覆盖恢复和持久化HOLD；本批均未运行，E2E仍NOT_VERIFIED。
+- **准入：** B线FE+BE定点整改，复用research_tasks.checkpoint保存结构化当前缺口投影，research_events记录发现/补证/关闭/重开；精确关联Source/SourceVersion/Material/Claim/Revision和证据依据；保留缺口来源及不同语义。
+- **语义边界：** SOURCE_GAP_UNCONFIRMED不等于PROJECT_SOURCE_GAP_CONFIRMED；单渠道失败不等于无来源；missingRequirements不等于证据缺口；degraded不等于空材料；U1接受证据边界不等于关闭缺口或解除Rights/Gate HOLD；不得无证据标记Resolved。
+- **限制：** 不新增Gap表/Schema/Migration/列/索引/第二任务系统/独立Gate；不执行测试、生产DB/Storage、Gate、Runtime、Provider或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计165/308；唯一策略表原始行序下一项`STD-I09｜认识方向选择`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
