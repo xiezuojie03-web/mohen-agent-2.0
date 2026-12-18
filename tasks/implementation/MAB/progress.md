@@ -7080,3 +7080,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第七十三批报告、KNO-014策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计80/308；下一项按策略总表原始行序为KNO-015｜事件与变化管理。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第七十四批KNO-015
+
+- **起始HEAD：** 485f253af7c2821532f43fcaf85bca7d7e68f607（main；PLAN V4.37；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** KNO-015｜事件与变化管理；策略总表原始行序单项核验；第1类设计依据完整，继承/不新增任务。
+- **依据：** B3 V1.42 §19.9/§19.14；第五批C分类#L101；步骤1.3复核#L79；唯一策略总表KNO-015行。
+- **当前main代码证据：** ProductionTimeline.tsx（Blob fc2a14a568a8868992f24a14835ffc81a667a796）只读消费P03/G5 map_timeline_projections；事件详情Route（Blob bb0b00cd4b490bdfed13fa5caa117ebab953908d）继续423失败关闭；D03 Adapter（Blob 65dfe2c98e691a36c0a31a66f7584f7e7bd0a4be）缺extractWorldClaim时HOLD；W07私有写入Migration（Blob 7d099590ef74e2c91eedbf3d274814202005859d）只写Change候选；M3 migration（Blob 16d2c205c39364ee4eb59b18588fd6ffdc1d8f00）定义基础event_participations表。
+- **生产与测试边界：** 前序生产观察world.events=0、world.changes=55；未取得event_participations完整生产闭环样本，本批未重新查询生产数据库。cultural-world-projection测试（Blob 862502bd26f748d82fb605f28886d2f98b947b1f）使用008冻结投影副本，不是M5生产事件；本批未运行测试，E2E保持NOT_VERIFIED。
+- **结论：** KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD；不重复补充设计，不新增A/B/C工程任务，不新建第二事件/变化/参与关系真源。
+- **限制：** KNO-014实体稳定身份、KNO-017时间语义为直接依赖；Mapping未建立不推定无依赖。事件详情423、G229=G_HOLD_RETAINED及既有HOLD/NOT_VERIFIED保持；未执行代码、Migration、数据库、RLS/GRANT、Storage、Runtime、Provider、费用、部署或生产操作。
+- **写入：** 第七十四批报告、KNO-015策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计81/308；下一项按策略总表原始行序为KNO-016｜关系主张管理。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
