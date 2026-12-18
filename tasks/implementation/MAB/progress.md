@@ -6958,3 +6958,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第六十四批报告、DLG-008策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计71/308；下一项按策略总表原始行序为DLG-009｜生产候选与正式成果分离。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第六十五批DLG-009
+
+- **起始HEAD：** 48e9c24523d418bc3f12506185b18eeecdc453cc（main；PLAN V4.28；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** DLG-009｜生产候选与正式成果分离；按策略总表原始行序单项核验；四个步骤1.4字段此前为空。
+- **依据：** B3 V1.42第6章Mapping M5-01及第5章原§13.6—§13.9；第四步第五批C确认第5类工程实现缺陷、设计依据完整；第二步第五批10项代码路径报告确认FE部分实现、BE/DATA已实现、E2E无法验证。
+- **FE：** Studio生产读回仅显示当前Stage及terminal Gate摘要；Admin分别显示GateAudit/候选计数和published pointer，但没有逐项关联candidate revision→GateAudit/current qualification→正式published pointer→WATCH消费版本。Studio U0—U4不可误认D00—D05。FE需补齐FE-1至FE-4。
+- **BE/DATA：** governance Gate决策API、Operator publish route、publication.ts及K3 migration已实现候选、独立Gate、精确修订、Editorial决策/权利/双钥匙、published pointer的分离；WATCH只消费正式指针。D05 P02候选保持UNASSESSED；P03/P06方法仍HOLD，不在DLG-009范围重复扩建。
+- **结论：** ADMIT_B_FE_TARGETED_REMEDIATION_E2E_NOT_VERIFIED；仅准入FE-1至FE-4，BE/DATA不施工；E2E待后续真实验证。
+- **限制：** 86 PASS保持原范围；79项关系确认仅为设计依赖，不等于Production PASS；本批未运行测试、未访问生产DB/Runtime/Provider，未修改代码/API/Schema/权限/部署。
+- **写入：** 第六十五批报告、DLG-009策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计72/308；下一项按策略总表原始行序为DLG-004｜D03历史世界建构。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
