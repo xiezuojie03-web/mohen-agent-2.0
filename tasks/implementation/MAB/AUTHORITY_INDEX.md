@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.19是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.31是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -20,7 +20,7 @@
 - **全景建设层级：** M0—M8为唯一建设主线；PDW是M5准出前专项，阶段A=PDW-00—06、阶段B=B0—B5、阶段C=STC-00—06；MAB第五步属于阶段C的STC-06。根目录`tasks/implementation/PLAN.md`不再是有效施工计划入口。
 
 - 唯一能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`，308行、308唯一ID。
-- 唯一施工策略登记：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，308行、32列；不是能力母集。
+- 唯一施工策略登记：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，308行、39列；不是能力母集。
 - 唯一设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前内容V1.42。
 - 分类与能力完成标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md`。
 - G0—G5专业Gate合同：`specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`，按正文V3.1使用。
@@ -76,17 +76,17 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.08及唯一策略总表原始行序，已完成162/308项，下一项STD-R12｜研究资产分类查看。
+- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；本节不保留历史断点作为当前执行指针。
 
 
-### 4.3 进行中｜PLAN V5.30 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.31 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 204/308项已完成；第一百六十四批ADM-010/022/023/032四项Admin知识、Owner、质量与风险能力分别核验。
+- **当前进度：** 204/308项已完成；第一百六十四批ADM-010/022/023/032四项Admin知识、Owner、质量与风险能力分别核验。历史追溯另识别39项缺少正式步骤1.4报告及四字段登记，需按策略表原始行序补做准入核验；当前策略表104项四字段全空，其中39项属于本次确认的断档集合。
 - **ADM-010｜知识资产治理入口：** 现有FE/BE/DATA实现保留，不新增施工；真实Operator生产E2E继续NOT_VERIFIED。
 - **ADM-022｜Owner决策事项：** 准入B线Owner决策表单与源服务写回；必须使用经验证的OwnerReview/对象Revision/expectedVersion/权限/理由/证据/幂等/Receipt；GovernanceAction账本只作审计，不能冒充决定。OwnerReleaseConfirmation仍是独立能力。
 - **ADM-023｜质量治理规则：** 现有规则管理FE/BE/DATA实现保留，不新增施工；真实生产规则创建/变更/启停/执行回执E2E继续NOT_VERIFIED。
 - **ADM-032｜风险阻断与复核：** 准入B线只读风险详情/证据/来源/对象Revision及现有责任源路由；不新建RiskCase/Appeal/ReviewResolution表，不自动解阻。
-- **下一项：** 按唯一策略总表原始行序进入MOH-001。
+- **下一项：** WAT-008｜节目时码与历史时间区分（策略总表原始行第105行）。先按原始行序完成39项断档补核验；完成后再回到MOH-001（原始行第245行）。
 - **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十四批4项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
