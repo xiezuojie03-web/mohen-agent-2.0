@@ -8976,3 +8976,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **合同风险：** AST-003已提出的KALC source_refs与Repository typed ref映射问题作为共享风险引用；本项不另造引用格式，不推定已验证依赖。
 - **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.75、AUTHORITY_INDEX；提交后逐文件回读。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百零四批AST-006—AST-008
+
+- **起始main HEAD：** 3c242979eff5f6aa0a175dbdf5ecb36b31ebf286；PLAN V5.75；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** AST-006（279）、AST-007（280）、AST-008（281）；下一项AST-010（282）。三项共享ProjectNotebook/Studio Asset Repository证据，但各自独立准入。
+- **共享源码：** ProjectNotebook Blob `b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04`；assets Route Blob `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`；Repository Blob `ba22cff59f0da30ebebe5cf904586230bcbdc65b`；步骤1.2第十一批报告Blob `05e7d784c650aeca27c2ba3a9b53d9c25335a199`。
+- **AST-006关系假设：** Notebook无端点/谓词/方向/时空/证据结构字段；Repository映射hypothesis、来源必填但无专用关系验证；world relation/claim/evidence模型未与Studio资产形成typed link。准入B线FE/BE/DATA关系假设定点整改要求；候选不得越过G3事实化。
+- **AST-007人文洞察：** Notebook只有自由文本；Repository映射editorial、来源可为空；meaning.findings/L4与Studio asset revision未形成typed link。准入结构化L4候选及D04 finding Revision映射要求；不自动升级G4，不启用N01—N06。
+- **AST-008研究集合：** Notebook无成员选择/排序；Repository支持通用dependency_refs但保存未提交；无集合成员管理/精确Revision快照。准入集合成员typed refs、不可变Revision快照、逐项验权和失效要求；不复制子项或批量继承资格。
+- **承接矩阵差异：** V0.3对应行仍保留I-3前“第四步B3结论未接收/待核实”字段；本批按后续I-3矩阵CSV行9—11及策略总表第5类/设计完整结论执行，并在报告记录，不擅改上游矩阵。
+- **共同限制：** G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED；正式独立Reviewer签署及Owner阶段验收仍PENDING；不单独进行第三步Production验证不等于Production PASS。
+- **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
+- **策略表：** 三项分别写入四个步骤1.4字段，保留原分类和FE/BE/DATA/E2E状态。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.76、AUTHORITY_INDEX；提交后逐文件回读。
