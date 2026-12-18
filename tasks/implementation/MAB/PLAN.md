@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V5.06｜更新：2026-12-18（UTC+8）
+版本：V5.07｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计160/308项已完成准入核验。第一百四十批STD-R09｜证据追溯：准入Studio私有候选证据的Owner/Project只读回溯API与交互，贯通ClaimRevision→Evidence→ReadUnit→精确原件Locator→SourceVersion/RawItem；复用既有evidence.read_unit_evidence_links、world.claim_evidence_links及Evidence Bridge，不另建证据库。保留supports/contradicts/contextualizes及ClaimRevision不可变关系；Evidence on Demand继续仅服务G5发布指针。扫描页证据桥未支持，保持HOLD；生产178条material_evidence中仅11条具备source_version/raw_item/read_unit完整关联的历史差异不自动回填。85 NOT_VERIFIED、G229 HOLD继续。报告：tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十批1项施工准入核验报告_20261218_V0.1.md。下一项STD-R10｜研究观察与笔记。
+- **步骤1.4｜逐项施工准入：** 进行中，累计161/308项已完成准入核验。第一百四十一批STD-R10｜研究观察与笔记：保留ProjectNotebook现有不可变AssetRevision编辑器，不新建笔记库；准入FE补齐source_refs/dependency_refs选择、引用回读和认识状态展示，修正humanistic_insight被标为“人文观察”但底层epistemic_class=editorial的标签错位；reading_note/evidence_note/spacetime_candidate/relation_hypothesis等证据承载类型必须提交可解析来源引用。可显式物化既有L1 read_unit为UNASSESSED reading_note，不自动解释/晋级。E2E未验证；85 NOT_VERIFIED、G229 HOLD继续。报告：tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十一批1项施工准入核验报告_20261218_V0.1.md。下一项STD-R11｜证据与反证对照。
 
 
 **施工权限**

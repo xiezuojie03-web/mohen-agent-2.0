@@ -7956,3 +7956,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计160/308；唯一策略表原始行序下一项STD-R10｜研究观察与笔记。
 - **测试/运行：** 本批只读核验；未运行测试、DB、Gate、生产查询或部署。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百四十一批STD-R10
+
+- **起始main HEAD：** `e719c18d527946408ec9018b8fe79c062926d5e8`；PLAN V5.06；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R10｜研究观察与笔记；B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；第二步V5.04矩阵STD-R10行134；第四步独立复核行869；第四步II-2矩阵CSV-row-39 Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`。
+- **工程事实：** ProjectNotebook通用编辑器已经支持创建、编辑、不可变版本和幂等；但只保存title/text，不提交source_refs/dependency_refs。底层reading_note/evidence_note/spacetime_candidate/relation_hypothesis要求来源引用，因此UI可选却无法完整保存。humanistic_insight映射editorial，UI却标“人文观察”。
+- **准入：** 复用ProjectNotebook与asset_revisions，增加来源/依赖引用选择和回读；修正文案认识类别；显式物化已有L1 read_unit为UNASSESSED reading_note；不建第二套笔记系统。
+- **限制：** 不自动解释、不自动Claim/L2/G1晋级，不新增Schema/Migration/资产种类；无source_refs不绕过底层拒绝；E2E未验证。
+- **计数/下一项：** 步骤1.4累计161/308；唯一策略表原始行序下一项STD-R11｜证据与反证对照。
+- **测试/运行：** 本批只读核验；未运行测试、DB、模型解释、Claim创建或Gate。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
