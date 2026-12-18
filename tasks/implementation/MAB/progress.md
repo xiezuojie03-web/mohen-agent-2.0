@@ -7161,3 +7161,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计86/308；下一项按策略总表原始行序为KNO-026｜研究读取与公开消费分离。
 - **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
 
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第八十批KNO-026
+
+- **起始HEAD：** `59c641b2924b1f88ceb8daecc3710c8b21f8f87f`；PLAN V4.43；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** KNO-026｜研究读取与公开消费分离；第1类设计依据完整；结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`。
+- **共享证据清单：** B3 V1.42 B3-CL-RUNTIME-001/B3-CL-ACC-001 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；第五批C分类#L112 Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；策略总表执行前Blob `235f25d117218a4c8e00c49a34a1a3d23cf63eb5`；Studio研究读取Route Blob `eced1a98e9b53e3d9787fe58fb59cbcd9d75d444`；Public Evidence Route Blob `2770475956a016b94123bf2816642bc9f9103627`；当前G0—G5 Machine Gate Contract V3.1 Blob `46b3d5a5eb0dc162b1c4c1ca88cb8fb53004c192`；KALC Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`。
+- **核验：** Studio私有研究读取要求登录和Owner Project；不触发L5晋级/公开发布。Public Evidence API独立强制evidence_on_demand consumer、固定purpose/scope/action及当前G5资格；缺失上下文fail-closed。前序生产观察qualification_current无evidence_on_demand G5记录，未在本批实时查询；环境变量/策略与真实503/404/200路径未验证。
+- **准入：** 继承完整设计依据和既有代码/资格边界，不新增A/B/C任务；FE/BE/DATA部分实现，E2E NOT_VERIFIED。
+- **限制：** 不开放公开消费，不修改环境变量/G5策略/权限/生产数据/部署；79关系按第四步确认继承、生产证据HOLD，85 NOT_VERIFIED/G229/专业Gate限制保持；不运行测试。
+- **计数/下一项：** 步骤1.4累计87/308；下一项按策略总表原始行序为KNO-001｜L0来源与原始资产。
+- **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
