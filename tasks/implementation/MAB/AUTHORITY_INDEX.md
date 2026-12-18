@@ -84,7 +84,7 @@
 - **当前进度：** 98/308项已完成；第九十一批KNO-025已完成单项准入核验，报告见`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九十一批1项施工准入核验报告_20261218_V0.1.md`。
 - **当前结论：** `ADMIT_A_DESIGN_ONLY_LIMITED`。KNO-025仅准入A线定点补充Agent/visual_stage独立consumer/purpose/scope绑定、逐请求G5校验、权利动作、状态/失效/恢复及验收合同；FE/BE部分实现，DATA历史观察中两消费者当前独立G5资格均为0，E2E NOT_VERIFIED。Owner既有valid_until政策保持，不按日历自动失效；B/C和生产操作继续HOLD。
 - **下一项：** 严格按唯一策略总表原始行序进入KNO-004｜L3历史世界建构。
-- **状态与授权：** 以根目录CURRENT、PLAN V4.55及策略总表四个步骤1.4字段/批次报告为准；KNO-025只释放A线设计补充，不授权代码/Schema/RLS/GRANT/生产DB/Storage/Runtime/资格签发或部署；G229、H-13、85及G0—G5专业Gate限制保持。
+- **状态与授权：** 以根目录CURRENT、PLAN V4.56及策略总表四个步骤1.4字段/批次报告为准；KNO-025只释放A线设计补充，不授权代码/Schema/RLS/GRANT/生产DB/Storage/Runtime/资格签发或部署；G229、H-13、85及G0—G5专业Gate限制保持。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
