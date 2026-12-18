@@ -79,15 +79,15 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.08及唯一策略总表原始行序，已完成162/308项，下一项STD-R12｜研究资产分类查看。
 
 
-### 4.3 进行中｜PLAN V5.29 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.30 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 200/308项已完成；第一百六十三批ADM-001/002/003三项Admin治理概览、队列与轨迹能力分别核验。
-- **ADM-001｜治理总览：** 准入B线只读概览整合；复用ADM-026运行诊断与ADM-029队列投影，Owner/Agent来源缺失必须显示NOT_CONNECTED，不造数、不建新总览真源。
-- **ADM-002｜待治理工作队列：** 准入B线四类队列工作台整合；复用ADM-029真实源投影与现有治理动作API；不建第五队列或新队列表，Agent task-bound事件账本保持HOLD。
-- **ADM-003｜任务治理与迁移轨迹：** 准入B线只读聚合现有GateAudit、Invalidation、ProductionRun、GovernanceAction、AccessEvent、Quality/Migration来源；缺失的before/after、外部副作用或回执明确标未知，不新建统一事件账本。
-- **依赖纪律：** 三项只消费ADM-026/029已准入的投影与既有服务，不重复建设其底层能力；ADM-004 OwnerReleaseConfirmation、ADM-018/021身份生产HOLD继续显式显示。
-- **下一项：** 按唯一策略总表原始行序进入ADM-010。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十三批3项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 204/308项已完成；第一百六十四批ADM-010/022/023/032四项Admin知识、Owner、质量与风险能力分别核验。
+- **ADM-010｜知识资产治理入口：** 现有FE/BE/DATA实现保留，不新增施工；真实Operator生产E2E继续NOT_VERIFIED。
+- **ADM-022｜Owner决策事项：** 准入B线Owner决策表单与源服务写回；必须使用经验证的OwnerReview/对象Revision/expectedVersion/权限/理由/证据/幂等/Receipt；GovernanceAction账本只作审计，不能冒充决定。OwnerReleaseConfirmation仍是独立能力。
+- **ADM-023｜质量治理规则：** 现有规则管理FE/BE/DATA实现保留，不新增施工；真实生产规则创建/变更/启停/执行回执E2E继续NOT_VERIFIED。
+- **ADM-032｜风险阻断与复核：** 准入B线只读风险详情/证据/来源/对象Revision及现有责任源路由；不新建RiskCase/Appeal/ReviewResolution表，不自动解阻。
+- **下一项：** 按唯一策略总表原始行序进入MOH-001。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十四批4项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 

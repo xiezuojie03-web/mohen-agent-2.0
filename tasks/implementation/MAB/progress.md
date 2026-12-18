@@ -8253,3 +8253,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新建总览表/Queue表/TaskEvent/AgentEvent账本，不重复ADM-026/029底层实现，不增加第五队列/第二Runner，不将缺失源显示为0或真实空队列；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及79关系既有限制继续。本批未运行测试或生产操作。
 - **计数/下一项：** 步骤1.4累计200/308；唯一策略表原始行序下一项`ADM-010`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百六十四批ADM-010/022/023/032
+
+- **起始main HEAD：** `b90b486c2b478e64c7dba37c3288699adde436e5`；PLAN V5.29；TASK_EXECUTION_PROTOCOL V0.5。
+- **批次组织：** 四项属于Admin知识资产、Owner决策、质量规则与风险复核工作区；共享AdminWorkbench、admin-governance-tasks、governance/actions及QualityGovernance，逐项独立裁决。
+- **ADM-010：** KnowledgeChainAssets/KnowledgeAssetInspector、知识列表/详情API及多类知识资产真源已实现；无新增工程任务，真实Operator生产E2E未验证，保留现状。
+- **ADM-022：** Owner队列从control.owner_reviews(decision IS NULL)等源投影；GovernanceTaskActions与governance/actions仅记录治理账本，明确不改变源对象，RECORDED_NOT_ROUTED不等于OwnerDecision成功。准入Owner决策表单和经验证源服务写回；不新增OwnerDecision表，OwnerReleaseConfirmation仍归ADM-004。
+- **ADM-023：** QualityGovernance规则列表/版本/启停/范围、quality route/service及规则/CheckRun/QualityReport真源已实现；无新增工程任务，真实生产规则变更和执行E2E未验证。
+- **ADM-032：** 风险任务从invalidation_events、失败production_runs及Gate/Quality/Rights来源投影；治理动作API仅记账。准入只读风险详情与既有责任源路由；不新增RiskCase/Appeal/ReviewResolution表，不自动解阻。
+- **共享来源：** AdminWorkbench Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586`；admin-governance-tasks Blob `2aa6f680d31f068c4d495a4101b1e071475d7633`；governance actions route Blob `5b743beb997aee8a69d5569e4101ff20ecc176e4`；QualityGovernance Blob `b15f8f8a3333dd78d25a87d09a5b90b66861c616`；quality route Blob `33406bfbb880422560cf670eb37e95f3d1c3a9cb`；quality service Blob `6cfdda943b385a3bfe738f0b4dc36234b5b100aa`。
+- **限制：** 不将治理账本冒充Owner决定，不将OwnerDecision与OwnerReleaseConfirmation合并，不新增风险Schema或自动解阻；85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
+- **计数/下一项：** 步骤1.4累计204/308；唯一策略表原始行序下一项`MOH-001`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
