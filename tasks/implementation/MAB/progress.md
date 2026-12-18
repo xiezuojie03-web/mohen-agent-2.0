@@ -8584,3 +8584,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/顺序：** 不新增批次，不改变239/308、35/39、剩余4项、69项四字段全空；下一项仍STD-D06（原始行178）。
 - **文件修订：** 第一百七十九批报告由V0.1修订为V0.2；仅纠正D04实际Route、Owner/Operator/Grant边界和步骤1.4四字段，其他批次结论不变。
 - **本次纠错原子提交：** V0.2报告、策略总表D04四字段、progress、CURRENT、PLAN V5.49及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百八十批STD-D06/D07双项
+
+- **起始main HEAD：** 09ae9bd56d09b0dbcd733b44484f38ed0cf8c02a；PLAN V5.49；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** STD-D06（178）→ STD-D07（179）；第一百七十四批预审不计入正式步骤1.4，本批在原始行序位置重新核验。
+- **STD-D06：** B3 Studio交付E定义单向提交/交Admin，Admin侧定义ReviewerDecision/OwnerReleaseConfirmation/Operator发布撤回，但Studio未定义回读呈现。当前Studio仅有本地submitMsg；status Route只返回阶段与最新Revision；M5后端已有SubmissionSnapshot/EditorialDecision/PublicationSnapshot/PublishedPointer/Withdrawal。准入ADMIT_A_DESIGN_ONLY_LIMITED：只补Studio结果回执设计，映射精确Revision、决定/发布对象、主体/时间/理由/下一动作及刷新恢复；不建第二Receipt/状态真源；B线待设计复核及Stage C授权。
+- **STD-D07：** B3已完整定义作品修订、审核决定、Owner发布确认、公开指针和撤回状态分离；FE未完整呈现。策略表仍第4类/A线，但specific_execution_task明确不安排A线并提出第5类候选；步骤1.3已完成，保持HOLD_CLASSIFICATION_AND_WORKSTREAM_INCONSISTENCY_NO_A_B_ADMISSION，不静默改类。
+- **工程证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；Studio status Route 1e1d6ed39b1b3fc068ac2a4eef33fb505be8dbcf；stages Route de1ebd3b9b40ecab2a20d2b11b738e4b9a427cb3；formal-publication-chain.ts 4962b42216ca79705d8a575953745875937ab527；ST-08 migration 18bb2477bb0290c96b8940bf63455508d1328aea；ST-09 migration 713820ed6b845d60d668ac2adc359c397f4ce8df。
+- **限制：** D06/D07的86既有PASS不重测；79关系生产证据HOLD、A_G生产证据/Runtime限制、G229 G_HOLD、E2E NOT_VERIFIED继续。未运行测试/E2E/生产操作，未修改代码/数据库/权限/Runtime/部署。
+- **策略表：** 仅更新STD-D06/D07各自四个步骤1.4字段，共8个单元格；308项数据记录、39列、原始顺序及其他字段不变。
+- **状态：** 步骤1.4正式累计241/308；39项历史断档正式完成37/39、剩余2项；策略表67项四字段全空；下一项STD-001（原始行180）。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百八十批STD-D06_D07双项施工准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
