@@ -7314,3 +7314,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不建设完整D03 FE工作台，不实现W01—W10/N01—N06全套作业，不接通G3七用途；不修改Schema/Migration/RLS/GRANT/Reviewer/Service Credential/Storage/生产数据/Runtime/Provider/费用/部署；不执行生产资格签发/撤销。E2E NOT_VERIFIED；本批未运行测试或访问生产DB/Storage。
 - **计数/下一项：** 步骤1.4累计99/308；下一项按策略总表原始行序为KNO-005｜L4人文发现与解释。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第九十三批KNO-005
+
+- **起始main HEAD：** `6cdd405e77e09d7fa7ac13993be5f90b1ae051e9`；PLAN V4.57；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** KNO-005｜L4人文发现与解释；第1类设计依据完整；结论`PARTIAL_ADMIT_B_D04_G3_D05_G4_QUALIFICATION_POLICY_ALIGNMENT_ONLY`。
+- **共享证据清单：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（B3-CL-AGENT-001/B3-CL-REG-001，第4章原§19.20/§19.21）；G0—G5合同正文V3.1 Blob `46b3d5a5eb0dc162b1c4c1ca88cb8fb53004c192`；第五批C分类来源Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；策略总表执行前Blob `1fdba6318e68bf832d30cbb66e945ceea0dded3e`；Owner资格政策progress Blob `753ad723ea48b7f09612c4a1d4a3709c5007f4b2`；D04 Adapter Blob `df33bf6d1034c7d356b78ccf371c7dbd8c2db2fc`；D04 G3 checker Blob `a9e5849a08e780a80f9ea18fdd4387c90838bcbe`；D04 resume input Blob `3fc670092afddad489204f39762317fc8951f64f`；D04 G3 test Blob `7f6e3d04eeec3f209145be8bb3ba4c5493795dc5`；D04 resume test Blob `2f506a25fbca736ff3609f99ffa396235a352d4a`；D05 G4 checker Blob `85f8bed8d4c68baa959f5aaf4d2e38f9d4bf10a5`；D05 resume input Blob `8b7c68aafefc317aef86ee648402b8460a6a88c8`；D05 G4 test Blob `e5fb5c8e11313f3e8c9bad5190777df1cbc2e802`；D05 resume test Blob `7ef11534147f900597b5d53d6996ae83c8f12afe`。
+- **设计结论：** B3 V1.42第4章原§19.20/§19.21完整定义L4解释对象、FindingRevision、A01—A12、N01—N06、G4五用途、Reviewer、D05交接及失败/HOLD边界；不新增A线补图。
+- **新工程差异：** D04 G3 checker与D05 G4 checker要求valid_until必须为未来日期；D04/D05 resume input SQL也对G3/G4资格行做valid_until日历过滤；两组checker测试把过去日期直接判为无效。Owner 2026-12-10政策规定资格valid_until不因日历经过自动失效，长期资格由合法long_term_basis和五类复审触发条件管理。
+- **准入范围：** 仅B线定点修正D04 G3与D05 G4 checker/resume input及对应四组测试，使用既有共享当前资格有效性判定；保留独立G3/G4、Reviewer、stage/job、精确ClaimRevision/Finding/Revision、run scope和fail-closed；rights期限独立核验。
+- **限制：** 不建设完整D04 FE工作台，不实现A01—A12/N01—N06推理，不补全G4五用途Reviewer绑定，不建设D05生产投影或G5消费；不修改Schema/Migration/RLS/GRANT/Reviewer/Service Credential/Storage/生产数据/Runtime/Provider/费用/部署；不执行生产资格签发/撤销。E2E NOT_VERIFIED；本批未运行测试或访问生产DB/Storage。
+- **计数/下一项：** 步骤1.4累计100/308；下一项按策略总表原始行序为KNO-023｜局部重算。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
