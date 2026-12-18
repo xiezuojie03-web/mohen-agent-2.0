@@ -7968,3 +7968,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计161/308；唯一策略表原始行序下一项STD-R11｜证据与反证对照。
 - **测试/运行：** 本批只读核验；未运行测试、DB、模型解释、Claim创建或Gate。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百四十二批STD-R11
+
+- **起始main HEAD：** `68ce2493a04f6f825cbdd908ca066aa1904ff237`；PLAN V5.07；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R11｜证据与反证对照；B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；第二步V5.04矩阵STD-R11行135；第四步独立复核行870；第四步II-2矩阵CSV-row-40 Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`。
+- **工程事实：** Studio材料卡显示来源/适用范围/反证提示和缺口，但不是ClaimRevision比较视图；Evidence Bridge支持supports/contradicts/contextualizes写入，没有Studio聚合读模型。生产样本7条claim_evidence_links全部supports。
+- **准入：** 基于精确ClaimRevision聚合既有Claim/Evidence/ReadUnit/Locator/Source，建设支持/反驳/语境化并列比较、来源冲突和时空边界呈现；不建新证据库、不自动裁决。
+- **限制：** “未发现反证”不等于“没有反证”；不自动评分/裁决/Gate晋级，不将候选混入G5。生产样本不补造反证数据；E2E未验证。
+- **计数/下一项：** 步骤1.4累计162/308；唯一策略表原始行序下一项STD-R12｜研究资产分类查看。
+- **测试/运行：** 本批只读核验；未运行测试、DB、Gate、生产查询或部署。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。

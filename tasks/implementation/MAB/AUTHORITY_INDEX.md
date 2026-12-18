@@ -76,18 +76,18 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.07及唯一策略总表原始行序，已完成161/308项，下一项STD-R11｜证据与反证对照。
+- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.08及唯一策略总表原始行序，已完成162/308项，下一项STD-R12｜研究资产分类查看。
 
 
-### 4.3 进行中｜PLAN V5.07 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.08 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 161/308项已完成；第一百四十一批STD-R10｜研究观察与笔记，B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
-- **准入结论：** `ADMIT_B_LINE_PROJECT_NOTEBOOK_SOURCE_BOUND_OBSERVATION_AND_REVISION_WORKFLOW; KEEP_EXISTING_IMMUTABLE_ASSET_REVISIONS; HOLD_UNREFERENCED_EVIDENCE_BEARING_ASSETS_AND_AUTO_INTERPRETATION`。复用ProjectNotebook、studio.asset_heads/asset_revisions、source_refs/dependency_refs、reference report与readStudioResearchProject，不新建笔记系统。
-- **关键差异：** 通用笔记编辑器已存在并支持版本历史，但UI只提交title/text，不提交source_refs/dependency_refs；底层reading_note/evidence_note/spacetime_candidate/relation_hypothesis等证据承载类别要求来源引用，因此界面可选但实际保存失败。humanistic_insight底层映射editorial，不是observation，现有UI中文标签“人文观察”不准确。
-- **准入范围：** 增加来源/依赖引用选择与回读；区分observation/hypothesis/editorial；显式调用既有readStudioResearchProject物化已有L1 read_unit为UNASSESSED reading_note；保留不可变修订、幂等和CAS。
-- **限制：** 不新增笔记表/资产种类/Schema/Migration/RLS/GRANT，不自动解释、创建Claim/证据或晋级L2/G1；没有read_unit/Locator时不伪造精确原件引用。E2E未验证；85 NOT_VERIFIED、G229 G_HOLD_RETAINED不变。
-- **下一项：** 严格按唯一策略总表原始行序进入STD-R11｜证据与反证对照。
-- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十一批1项施工准入核验报告_20261218_V0.1.md。
+- **当前进度：** 162/308项已完成；第一百四十二批STD-R11｜证据与反证对照，B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **准入结论：** `ADMIT_B_LINE_CLAIM_REVISION_EVIDENCE_COUNTEREVIDENCE_COMPARISON; KEEP_RELATION_TYPES_SEPARATE; HOLD_AUTOMATIC_VERDICT_SCORING_AND_G5_PROMOTION`。以精确ClaimRevision聚合supports/contradicts/contextualizes及对应Evidence/ReadUnit/Locator/Source链，构建可审查对照。
+- **关键差异：** Studio当前材料卡并非正式ClaimRevision，只有来源/适用范围/缺口提示；Evidence Bridge已有三种关系写入，但没有Studio聚合比较读模型。生产样本`world.claim_evidence_links`仅7条且全部为supports，不能据此推断无反证。
+- **准入范围：** 并列展示支持、反驳、语境化、来源冲突、时间/空间范围、证据定位、认识状态和未解决问题；关系按ClaimRevision版本隔离；比较说明保留为未评估研究判断，不自动裁决。
+- **限制：** 不新增证据/冲突表，不新增Schema/Migration/RLS/GRANT；不将“未发现反证”解释为“没有反证”，不自动评分、定论或Gate晋级；依赖STD-R09候选证据回溯链，扫描页证据桥仍HOLD。85 NOT_VERIFIED、G229 G_HOLD_RETAINED不变。
+- **下一项：** 严格按唯一策略总表原始行序进入STD-R12｜研究资产分类查看。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十二批1项施工准入核验报告_20261218_V0.1.md。
 ### 4.4 步骤1.4执行方法（V0.5）
 
 - 每个新窗口完整读取固定入口一次；同一窗口按Blob SHA核对变化，未变化的入口全文和共同证据直接复用。
