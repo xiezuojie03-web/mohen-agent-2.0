@@ -7572,3 +7572,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **责任/限制：** STC-04负责P-03开发；MAB不开发；STC-06只集成。只允许本地隔离PG，生产Schema/RLS/GRANT/Agent Runtime不准入；不连接生产DB/Storage、不运行生产HTTP/Runtime、不部署；G229/85/79及H-14/H-15限制保持。
 - **计数/下一项：** 步骤1.4累计119/308；下一项按策略总表原始行序为PER-005｜兴趣主题整理。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百一十三批PER-005
+
+- **起始main HEAD：** `33680498864981e47f47e546d5694c804753b201`；PLAN V4.78；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-005｜兴趣主题整理；第5类工程实现缺陷、设计依据完整；结论`ADMIT_B_DEPENDENT_ON_PER004_STC04`。
+- **继承证据：** 第四步I-2 39项B3设计依据逐项审查矩阵Blob `bdd530df8c8b7b4b175137dae7d7359f1bee4f26` CSV-row-3；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.7.10—§11.7.11.2—.3；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942` §10.1；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802` §12.1—§12.5。
+- **当前main工程证据：** LiveInterestPanel Blob `7fea4790cae1d43b03c117cc7186879fe2fe7328`（本地视图切换/HOLD，无主题服务）；personal-space.ts Blob `644e69a3ec579e47c6456db2db24d00a51e37561`（NOT_CONNECTED）；PersonalTag API Blob `6ecf268f499903db8ac39e8de1c517543a66122a`、TagAssignment API Blob `4dc5c75ca9a3ea3f282406e9cae361a0abb75024`（仅通用标签，不支持InterestTopic/Relation状态）。
+- **准入：** B线依赖任务，必须PER-004先完成P-03兴趣服务；PER-005只复用其InterestTopic/InterestRelation/domain_events和API，提供主题查看、整理、编辑、SUPPRESSED/ARCHIVED状态迁移及关系维护；不新增表/Route/Repository。
+- **责任：** P-03由STC-04开发；MAB第五步只记录准入，STC-06只最终集成。PER-004未完成前PER-005不得启动实现。
+- **安全/数据边界：** topic_status严格ACTIVE/SUPPRESSED/ARCHIVED；用户主动整理；不把PersonalTag改名为兴趣；不处理PER-006候选联系/确认；Owner隔离、expected_version、幂等、write_receipt和追加事件复用PER-004真源。Agent候选仍须ACTIVE PersonalDataGrant且G2通过。
+- **限制：** 不新增A线设计，不创建第二兴趣模型/表/Route，不应用生产Migration/RLS/GRANT，不访问生产DB/Storage，不运行生产HTTP/Runtime，不部署；G229/85/79/PersonalDataGrant和生产E2E限制保持。
+- **计数/下一项：** 步骤1.4累计120/308；下一项按策略总表原始行序为PER-006｜候选兴趣联系。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
