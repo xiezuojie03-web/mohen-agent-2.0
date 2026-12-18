@@ -7284,3 +7284,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 六类对象逐一独立G5资格及实际消费者读取的生产E2E NOT_VERIFIED；86 NOT_VERIFIED、79关系生产证据HOLD、G229保持。不得将KNO-006发布方法缺口或KNO-025独立consumer资格设计范围混入本项；不按语义相似推定新增依赖。
 - **计数/下一项：** 步骤1.4累计97/308；下一项按策略总表原始行序为KNO-025｜双消费者用途区分。
 - **提交纪律：** 本批报告、策略表、progress、CURRENT及PLAN采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第九十一批KNO-025
+
+- **起始main HEAD：** `443161a23112971c966d63a344bf990086a9b6f0`；PLAN V4.54；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** KNO-025｜双消费者用途区分；第2类设计依据缺项；结论`ADMIT_A_DESIGN_ONLY_LIMITED`。
+- **共享证据清单：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（第9章S-03、第6章M5-01、第5章G5消费者条款）；G0—G5 Machine Gate Contract正文V3.1 Blob `46b3d5a5eb0dc162b1c4c1ca88cb8fb53004c192`；第五批C分类来源Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；策略总表执行前Blob `ccbf253a14b5327eedd957d346c58385551e528c`；Owner资格政策历史记录Blob `753ad723ea48b7f09612c4a1d4a3709c5007f4b2`；qualification-read-context Blob `5e66a539e7e8e9438740299e36c24a6c626033c9`；work-qualification-reader Blob `dd4e631208edcfdb624d11c7c8bde7949bc8449e`；read-model-repository Blob `16fd61ef442d403a47f525ad303f5252e696d078`；Agent read-model-client Blob `767afd2dc6e654a414e9c7358565513327b70125`；kad1-policy Blob `b895f371fdfd1f5fa977cf1960fd9fb93205121f`；read-model-bridge Blob `020b40af3123211432e81959641cc57f832bfc07`；work-publish-qualification Blob `144fd429667c0b5a119623386b531054d8ba5ea8`。
+- **核验：** B3已有唯一D/L/G、M5-01和G5双读消费者原则，但未把Agent/visual_stage的独立consumer/purpose/scope绑定、逐请求重验、rights action、独立状态/失效/恢复和验收转译为KNO-025能力级完整合同。当前main已有部分context、Repository、Agent client、visual bridge和WorkQualificationReader，不重复建设。
+- **Owner政策：** 沿用2026-12-10已接受的五类复审条件；资格valid_until不因日历经过自动失效，长期资格必须有long_term_basis及合法re_review_on。不得把历史日期样本重新定性为冲突；rights_valid_until/媒体许可期限与资格valid_until分开核验。
+- **工程/生产状态：** FE/BE部分实现；前序历史生产观察中Agent与visual_stage当前独立G5资格均为0，历史legacy_untrusted PASS不计资格；E2E NOT_VERIFIED。本批未实时查询生产DB、未运行测试、未执行HTTP/Runtime读取。
+- **准入范围：** 仅A线补充B3能力级设计依据，并完成专业合同一致性检查与适用独立复核；B线代码/Schema/RLS/GRANT/Reviewer Binding/Service Credential/Storage/Runtime/部署不准入，C线生产取证/资格签发撤销不准入。无需新增Owner决策；如要改变既有资格政策或权利动作词典，必须停下提交裁决。
+- **计数/下一项：** 步骤1.4累计98/308；下一项按策略总表原始行序为KNO-026｜研究读取与公开消费分离。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
