@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.64｜更新：2026-12-18（UTC+8）
+版本：V4.65｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计106/308项已完成准入核验（含HOLD/KEEP及有限准入）。第九十九批WAT-013｜带版本起源锚点结论`KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK`：308能力清单要求保存主体、对象Revision、状态/版本、时间和来源/审计关系；B3有通用C-03交接合同，但未找到WAT-013能力ID级独立条款或明确Mapping。当前Watch adapter只有work/revision typed ref与本地ReturnAnchor，EXP Session origin_snapshot未证明满足该能力的持久化业务记录合同。不得将WAT-012 B线准入自动扩展至WAT-013；不新增A/B/C任务，保持待核实、不推定无依赖。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九十九批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为WAT-018｜进入Personal Space。
+- **步骤1.4｜逐项施工准入：** 进行中，累计107/308项已完成准入核验（含HOLD/KEEP及有限准入）。第一百批WAT-018｜进入Personal Space结论`HOLD_C05_DEPENDENCIES_NOT_READY_NO_TASK_ADMITTED`：B3 V1.42已定义Personal Space与C-05，但Watch侧无带Work/Revision/Chapter上下文的Personal入口；GlobalNav仅有通用`/personal`导航；PersonalSpaceWorkbench读取账户级G1—G3数据但不接收WATCH上下文，Resume服务未接入。C-05依赖STC-04 W-05及P-02/P-03/H-09/H-10/H-14/H-15、W-02/H-03—H-05等专业门，当前保持HOLD/DEFER；不准入A/B/C任务，不以单纯增加链接替代能力。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为WAT-019｜结束本次体验。
 
 
 **施工权限**
@@ -585,3 +585,6 @@ V4.62：步骤1.4第九十七批WAT-009｜章节目录完成单项准入核验�
 V4.63：步骤1.4第九十八批WAT-012｜作品与EXP连接完成单项准入核验，结论`PARTIAL_ADMIT_B_WATCH_EXP_HANDOFF_AND_RETURN_RESTORE`。B3/EXP/WATCH的C-03双向交接设计完整；Watch adapter无allowedActions、相关探索入口disabled；ExploreSession创建/返回API只部分实现origin_snapshot，不校验完整typed ref/精确Revision/章节锚点/G5/rights，也不恢复原章节。仅准入B线定点接通Watch→EXP与EXP→WATCH返回恢复，复用ExploreSession，不重建EXP Session系统。步骤1.4累计105/308；下一项WAT-013｜带版本起源锚点。
 
 V4.64：步骤1.4第九十九批WAT-013｜带版本起源锚点完成单项核验，结论`KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK`。308能力清单要求保存主体、对象Revision、状态/版本、时间和来源/审计关系；B3有通用C-03交接合同，但未找到WAT-013能力ID级独立条款或明确Mapping。当前Watch adapter只有work/revision typed ref与本地ReturnAnchor，EXP Session origin_snapshot未证明满足该能力的持久化业务记录合同。不得将WAT-012 B线准入自动扩展至WAT-013；不新增A/B/C任务，保持待核实、不推定无依赖。步骤1.4累计106/308；下一项WAT-018｜进入Personal Space。
+
+
+V4.65：步骤1.4第一百批WAT-018｜进入Personal Space完成单项准入核验，结论`HOLD_C05_DEPENDENCIES_NOT_READY_NO_TASK_ADMITTED`。B3 V1.42设计完整；当前GlobalNav仅有通用`/personal`入口，Watch侧个人行为入口禁用，PersonalSpaceWorkbench不接收WATCH对象上下文，Resume服务未接入。C-05依赖STC-04 W-05、P-02/P-03、W-02及H-03—H-05/H-09/H-10/H-14/H-15专业门，保持HOLD/DEFER；不准入A/B/C任务，不修改代码/数据/权限。步骤1.4累计107/308；下一项WAT-019｜结束本次体验。

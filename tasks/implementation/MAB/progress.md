@@ -7392,3 +7392,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **待补证条件：** 精确能力级B3条款/Mapping关系，或直接证明WAT-013业务记录的代码/API/Schema/持久化回执，含主体、精确Revision、章节/片段、状态版本、时间、来源与审计关系。
 - **计数/下一项：** 步骤1.4累计106/308；下一项按策略总表原始行序为WAT-018｜进入Personal Space。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百批WAT-018
+
+- **起始main HEAD：** `dfed5a3c5559d22cd484743cbbdc83387f009e32`；PLAN V4.64；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-018｜进入Personal Space；第5类设计依据完整、工程实现有缺陷；结论`HOLD_C05_DEPENDENCIES_NOT_READY_NO_TASK_ADMITTED`。
+- **共享证据清单：** 308项能力清单Blob `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；策略总表执行前Blob `6a76d1a1e5401b47aa6c137bb4362c1a2d6e9cb2`；第四步I-1矩阵Blob `8e6278d8943f07accb727012db64ecaca0d01662`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（§11.7.1、§11.7.10—§11.7.11、§11.8.6—§11.8.7、§11.9.1 C-05）；WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；GlobalNav Blob `445599b78908d0cf774965cbf38b7e2e8548e3f5`；PersonalSpaceWorkbench Blob `c9028c9c460d20bc3581cd1ec7f433fffce2feff`；Personal page Blob `24782d41d65d1335d31820953c793738731a348e`；LiveRegionPanels Blob `7fea4790cae1d43b03c117cc7186879fe2fe7328`；Personal saves API Blob `4ef4208d9227bad5106061dbf11199247a14a8c0`。
+- **核验：** Watch侧收藏/札记/继续体验入口仍disabled，Watch Adapter `getAllowedActions`为空；GlobalNav只有通用`/personal`链接且不携带当前作品上下文；Personal页面未接收WATCH上下文；PersonalSpaceWorkbench读取账户级G1—G3数据，但Personal Adapter的typedObjectRefs为空、allowedActions为空、returnAnchor仅为`/personal`，且`watchEndpointConnected=false`；Live Resume面板明确显示服务未接入。
+- **设计与依赖：** B3 C-05要求Work+Revision TypedRef、chapterRef、用户显式动作与ReturnAnchor，目标端重验Principal/Grant/Owner/Revision；STC-04拥有W-05个人行为服务，STC-05负责WATCH Adapter/C-05连接。P-02/P-03/H-09/H-10/H-14/H-15及W-02/H-03—H-05前置门仍HOLD/DEFER。
+- **准入结论：** 不新增A线；B线当前不准入，不能以添加通用`/personal`链接替代精确上下文交接，也不得绕过W-05/C-05专业门；C线无新生产证据或授权，不准入。准入范围NONE，保持HOLD。
+- **限制：** 不修改Watch/Personal代码、Schema/Migration/RLS/GRANT、Storage、生产数据、Runtime、Provider、费用或部署；未运行测试、未访问生产DB/Storage、未发起HTTP/Runtime；H-03—H-05/H-09/H-10/H-14/H-15、G229、79关系及85 NOT_VERIFIED限制保持。
+- **计数/下一项：** 步骤1.4累计107/308；下一项按策略总表原始行序为WAT-019｜结束本次体验。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
