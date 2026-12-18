@@ -7370,3 +7370,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不准入FE/BE/DATA代码、Schema/Migration/RLS/GRANT/章节导语写入、索引/缓存/部署或C线生产/Live E2E。未运行测试、未访问生产DB/Storage。
 - **计数/下一项：** 步骤1.4累计104/308；下一项按策略总表原始行序为WAT-012｜作品与EXP连接。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第九十八批WAT-012
+
+- **起始main HEAD：** `66459da3fc2cc14ce037413ca38aa0d8a3b2f153`；PLAN V4.62；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-012｜作品与EXP连接；第5类工程实现缺陷、设计依据完整；结论`PARTIAL_ADMIT_B_WATCH_EXP_HANDOFF_AND_RETURN_RESTORE`。
+- **共享证据清单：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（B3-CL-RUNTIME-001 §3.7/§3.6、C-03）；WATCH专业合同V1.1 Blob `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`；EXP体验合同Blob `9d001366ffaf8a262abc7883cc5885e0e15bc495`；策略总表执行前Blob `8939929f71735eb0ad67a92a8859f109552aeb73`；WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；ExploreSession create API Blob `ab46bbd67dcfcf750a37abbbdba7eb7e8b89e89a`；return API Blob `825ddb37c4eb4e0a62a93285ac70dd96973e36eb`；ExploreSession schema Blob `b7bfe557f9a9fb7b8e62d8cf9d85bd1adc1bad7a`；session manage migration Blob `e0c1ef5c658f9a8f40c82b7e872c004edbb3a98f`。
+- **核验：** Watch adapter能输出work/revision typed ref与ReturnAnchor，但getAllowedActions为空，“相关探索”入口disabled；ExploreSession API可创建/返回origin_snapshot，但未验证完整WATCH来源、精确Revision/章节锚点/G5/rights，return仅识别work_id并返回来源，不做目标端重验/原章节恢复。
+- **准入范围：** 仅B线接通C-03 Watch→EXP动作、精确OriginSnapshot、EXP来源上下文、EXP→WATCH原章节/片段恢复、目标端权限/资格/Revision/rights重验、失败关闭与幂等；复用ExploreSession/origin_snapshot，不重建EXP Session/Trail/Branch。
+- **限制：** 不新增A线；不接管STC-02完整EXP Session状态系统；不建第二Session/Watch进度真源；C线生产DB/Storage/HTTP/Runtime/部署未准入；未运行测试或访问生产DB/Storage。
+- **计数/下一项：** 步骤1.4累计105/308；下一项按策略总表原始行序为WAT-013｜带版本起源锚点。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
