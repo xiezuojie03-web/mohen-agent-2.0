@@ -7661,3 +7661,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** STC-04负责Live UI补齐，MAB不接管开发，STC-06只最终集成；不修改生产DB/Migration/RLS/GRANT/Runtime/Storage，不部署；G229/85/79/H-14/H-15/生产E2E限制保持。
 - **计数/下一项：** 步骤1.4累计129/308；下一项按策略总表原始行序为PER-021｜个人资料与控制。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百一十九批PER-021/PER-024
+
+- **起始main HEAD：** `5d5fb4f6af813bd64cac33bb11c0083d40c778c8`；PLAN V4.84；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-021个人资料与控制；PER-024个人隐私边界；均为第5类工程实现缺陷、设计依据完整。
+- **设计依据：** 第四步II-1 35项B3设计依据矩阵Blob `ac7a7a588f87de50ee4d0dd74717068da0b1c2bc` CSV-row-7/9；Personal Space技术规范V1.1 Blob `715b6381b6eb4c0c55ed24ab32928431156370ad` §5/§8.2—§8.5；PDW-05 R3个人空间原型Blob `a7c3a4b1644ff43cfce17088e11ad345d0521916`；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942` §10.1；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802` §12.2—§12.5；PERSISTENCE_BINDING_CONTRACT Blob `ba9b1ef96a94f10086bb63821dce52d900ac598b` §6.1/§6.5。
+- **当前main工程证据：** PersonalSpaceWorkbench Blob `c9028c9c460d20bc3581cd1ec7f433fffce2feff` L620-L702只读展示账户身份/Principal/Grant；MyAccessPanel Blob `e14e15facc32a9fd159fbbc0444045756cb52a1a`为项目/平台权限，不是个人资料编辑；principal GET Blob `317166220e8a17d2881d8101b204cdb3421602d8`只返回可信Principal状态；grants GET/POST Blob `2d57976e3929be70a4979ea8d2e89e18166f2fed`；approve Blob `e3fbfec4a90be319dc744ce317c8c6b4bdc903ab`固定503 GRANT_ACTIVATION_HOLD；revoke Blob `ce5149039899094bb961359a3dad87837288cfbc`；grant events Blob `918b2d1901919c5bb01c88fe47925087daf3e8e8`。
+- **PER-021结论：** `ADMIT_B_LIMITED_PROFILE_FIELDS_REUSE_PER005_PER024_STC04`。PDW-05 R3原型明确展示名称(display_name)和个人简介(bio)字段；账户邮箱/roles/status仍由Identity真源管理，不复制。兴趣偏好复用PER-005；隐私/授权偏好复用PER-024；不新增泛化PersonalPreference表、通知偏好字段或未经Owner确认的个人字段。PersonalProfile按Principal Owner隔离，读写需版本/Receipt/审计；物理映射先复核当前Schema，仅在无等价对象时做最小新增。
+- **PER-024结论：** `ADMIT_B_FE_ONLY_REUSE_EXISTING_GRANT_PRIVACY_SERVICES_STC04`。只补齐统一隐私透明度Live面板，显示本人Grant的status/data_scope/grantee/purpose/allowed_actions/expiry及撤回影响；复用现有GET/events/revoke API、Grant Repository和RLS，不新增授权语义、Grant表或独立审批服务。项目Membership/平台权限与PersonalDataGrant分开呈现。
+- **权限边界：** PersonalDataGrant默认DENY；REQUESTED不等于ACTIVE；approve/activation端点继续503 GRANT_ACTIVATION_HOLD；撤回后阻断后续消费。不得以User Level/角色/Operator身份推导个人数据读取权。
+- **第三步状态继承：** PER-021 86=NOT_VERIFIED、G229=G_HOLD_RETAINED；PER-024 86=PASS/KEEP_EXISTING_PASS_NO_RETEST、G229=G_HOLD_RETAINED。保留原生产证据状态，不重复搜索或重跑已完成验证。
+- **限制：** 仅本地隔离PG/Live UI；不应用生产Migration、不改生产Schema/RLS/GRANT、不访问生产DB/Storage、不执行生产HTTP/Runtime、不部署；85/79/H-14/H-15及生产E2E限制保持。
+- **计数/下一项：** 步骤1.4累计131/308；下一项按策略总表原始行序为PER-008｜恢复体验。
+- **提交纪律：** 本批报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
