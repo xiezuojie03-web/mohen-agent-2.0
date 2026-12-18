@@ -6889,3 +6889,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入范围：** 第五十九批报告；EXP-027策略表四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
 - **计数与下一项：** 步骤1.4累计66/308；下一项按策略总表原始行序为DLG-001｜D00来源接收。
 - **提交纪律：** 记录提交前HEAD与证据Blob；本批自身SHA由Git历史外部核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第六十批DLG-001
+
+- 起始HEAD：004256dc4d56c2495c137e807c9975922045f74e；PLAN V4.23；协议V0.5。
+- 能力：DLG-001｜D00来源接收；A线设计依据补充；四个步骤1.4字段此前为空。
+- 依据：B3 V1.42 §9 S-03/§19.1/§19.21；P0 D00；P0.3 L0/G0→D01；DATA/PERSISTENCE/G0-G5合同。专业合同已有，DLG-001能力级输入/输出、Receipt、责任、失败恢复、终态、D01交接映射缺失。
+- 代码：source-selection Blob 5492cf19038b3b5a618d5d7365c1377749fa3685；source-acquisition Blob 90e94d2fd76f710405320df3777cde20e2d91e6c；d00-source-intake Blob 9814025d7320a70bc8f8f0d4f4785cc90a2bd43b仅包装通用stage executor；private-evidence-adapters Blob cf2a375cece64384c9418766e077ff891cc058be输出UNASSESSED；orchestrator Blob f8b1edd9738d368ec30b898e2055bfc4a44b5119要求独立G0精确绑定后才向D01交接。
+- Receipt/G0：source-acquisition-record Blob 5214382b7a215cb7f211d0997710de69a7cecb74的M9001为DRAFT且不证明上游来源/权利；source-asset-receipt Blob 023817828dc5b9f818148dab941c7252453a692e明确qualification=UNASSESSED。
+- 生产证据：production-registry Blob eca1c511148a8bfbb5787c727e8b515a4c8cabf6仅M5 isolated local activation，production deployment未授权；d00-sections-real-run Blob 50a818a13b99c9dd1d1e57fe365bab21bc30199a为mohen_dev isolated，D00/G0 HOLD: INDEPENDENT_GATE_NOT_VERIFIED，needs_owner、rights_snapshot为空、acquisition_coverages=0。历史分段运行不能扩大为当前生产PASS。
+- 结论：PARTIAL_ADMIT_A_D00_STAGE_SPECIFIC_CONTRACT_MAPPING_ONLY; KEEP_86_PASS_NO_RETEST; KEEP_79_RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD; KEEP_G0_CURRENT_PRODUCTION_HOLD; KEEP_D00_E2E_NOT_VERIFIED。
+- 限制：86 PASS保留原范围；79生产证据HOLD保持；当前生产G0签署/身份/HTTP/Runtime/完整回执仍HOLD；E2E无法验证；未访问生产DB/Runtime/Provider，未运行测试，未修改代码/API/Schema/权限。
+- 写入：第六十批报告、DLG-001策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX、本progress。
+- 计数/下一项：67/308；下一项DLG-002｜D01载体读取。
+- 提交前HEAD与证据Blob已记录；本批自身SHA由Git历史外部核验，不回填。
