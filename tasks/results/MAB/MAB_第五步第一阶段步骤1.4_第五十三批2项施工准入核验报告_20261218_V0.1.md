@@ -73,3 +73,8 @@ B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`全文未出现EXP-007�
 - **本批写入：** 本报告；策略总表EXP-007、EXP-008各自四个步骤1.4字段；progress追加记录；CURRENT唯一断点；PLAN实际计数/下一项；AUTHORITY_INDEX导航断点。
 - **提交纪律：** 按V0.5以Blob/Tree/Commit更新同一main HEAD；本批提交SHA不回填本批报告或progress自身。
 - **回读验收：** 分别核对两项能力ID、四字段、报告定位、60/308、下一项EXP-009、文件Blob SHA及CURRENT/PLAN/AUTHORITY_INDEX一致性；未完成回读不得宣布批次完成。
+
+
+## 更正记录｜2026-12-18
+
+本报告第1节、第6节及同期progress记录中的下一项名称“EXP-009｜地图与时空比较”为误标。按308项唯一策略总表原始行序，EXP-009正式名称为**时间线与年代表达**。能力ID、原始行序和第五十三批已完成状态均不变；后续CURRENT、PLAN与AUTHORITY_INDEX已按正确名称同步。

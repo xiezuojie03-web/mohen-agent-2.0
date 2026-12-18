@@ -6798,3 +6798,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入范围：** 第五十三批双能力报告；策略总表EXP-007/EXP-008各自四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
 - **计数与下一项：** 步骤1.4累计60/308；下一项按策略总表原始行序为EXP-009｜地图与时空比较。
 - **提交纪律：** 本记录保存提交前HEAD与证据Blob；本批自身提交SHA由Git历史外部核验，不回填本记录或批次报告。
+
+
+## 2026-12-18｜第五十四批EXP-009及第五十三批下一项名称勘误
+
+- 起始HEAD：93efe86da3dd338c773e96d3eef954a69c634c27；PLAN V4.17；协议V0.5。
+- EXP-009｜时间线与年代表达，步骤1.4四字段此前为空；B3 V1.42 §11.4.9/§11.4.4/§11.4.12、MHKA-03 §4、W03 §4.1提供设计依据。
+- FE：ProductionTimeline为Jinze专用时间轴；通用ExploreWorkbench Live只取spatialEvidence，不消费timeline。BE：现有spatial/compare Route返回timeline；DATA：read-model-bridge读取map_timeline_projections并按G5 visual_stage资格过滤。E2E只有Demo旅程，无Live执行证据。
+- 结论：PARTIAL_ADMIT_B_FE_BE_DATA_EXP_TIMELINE_PRECISION_LIVE_INTEGRATION_ONLY; KEEP_H12_G229_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED。复用现有API/read_model/G5，不新增API/Schema/Migration/写入，不运行测试或生产操作。
+- 名称勘误：第五十三批下一项EXP-009误写“地图与时空比较”，策略总表正式名称为“时间线与年代表达”；能力ID和原始行序未变，已追加修正到第五十三批报告并更新当前状态指针。
+- 写入：第五十四批报告、EXP-009策略表四字段、第五十三批报告勘误、CURRENT、PLAN、AUTHORITY_INDEX、本progress追加记录。
+- 计数/下一项：61/308；下一项EXP-010｜人物/事件/地点关系探索。
+- 提交前HEAD与证据Blob已记录；本批自身SHA由Git历史外部核验，不回填。
