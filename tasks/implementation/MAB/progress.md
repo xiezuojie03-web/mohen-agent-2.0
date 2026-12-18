@@ -8630,3 +8630,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计246/308；39项历史断档39/39完成；策略表62项四字段全空；下一项MOH-005（原始行248）。
 - **检查：** CSV回读308×39、逐行39列、空白62；三项四字段及报告定位齐全；无测试/E2E/生产操作。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百八十三批MOH-005单项A线设计补充准入核验
+
+- **起始main HEAD：** 816768566cf38b296003175114c215863a2cce94；PLAN V5.52；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN 496238b06451e6163a50af5afd2b46df4c06f982；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 5964fa2a370781288c376e1cbd36807f4e8d78ef；CURRENT 60fa660389d73fcf540c24541052769da46ba4fe；策略总表 1b115c910843938c1eb999d5b251a3974102e85c；第二步主判定矩阵 fead5f3d4d94982a3d29b227711374bcdffb8ffd；第四步I-3设计审查矩阵 b4d6bc5a50e94f3507e6c9508e3e4650b196be44。
+- **原始顺序：** MOH-005（原始行248）；单项独立核验，不与继承项混批。
+- **设计/合同：** B3-CL-UX-001 §2.2/§1.1、G-04；MOHEN_PRODUCT_EXPERIENCE_CONTRACT §1.4/§2.2—§2.4；EXPERIENCE_CONTRACT uiPreferences（TARGET_NOT_APPLIED）；API_TOOL_CONTRACT §10.1；PERSISTENCE_BINDING_CONTRACT §6.1/§6.5；SECURITY_ACCESS_CONTRACT §12.1—§12.3；H1/H2/H3_AND_COMPONENTS_CONTRACT。Blob SHA见本批报告。
+- **已有设计：** 安静在场、收起/静音/主动询问、三轴分离、主动提示证据条件均已定义；不重复补写。
+- **具体缺项：** Experience uiPreferences只有dock mode/visibility/size/position；缺静音/声音/自动提示/轻提示的Preference对象映射、粒度、默认值、作用域及跨设备持久化。当前muted/autoHint为本地状态且只控制视觉HINT，没有声音实现。
+- **复用边界：** API_TOOL_CONTRACT §10.1已定义PersonalProfile/Preference逻辑读写；PERSISTENCE_BINDING_CONTRACT §6.1将Preference归入Personal Space个人域，但§6.5物理Schema仍NOT_VERIFIED。优先复用现有Preference逻辑对象，不新建第二Preference真源、表或Route。
+- **准入：** ADMIT_A_DESIGN_ONLY_LIMITED；只补偏好语义与合同，定义对象/字段语义、流程、Principal Owner权限、逻辑API、持久化映射、失败恢复和验收；不冻结DDL/HTTP路径，不改代码。
+- **阻断：** B线等待A设计完成、正式独立Reviewer签署、设计复核及Stage C专项授权；G229 G_HOLD、A_G未闭合、E2E NOT_VERIFIED保持。
+- **Owner边界：** 按既有MAB-OWNER-PD-20261216-01转译，不新增产品方向决策。
+- **状态：** 步骤1.4正式累计247/308；39项历史断档39/39完成；策略表61项四字段全空；下一项MOH-007（原始行249）。
+- **检查：** 本批未运行测试/E2E/生产操作；单元测试源码存在不等于测试执行PASS；未修改代码/API/Schema/DB/RLS/Runtime/部署。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
