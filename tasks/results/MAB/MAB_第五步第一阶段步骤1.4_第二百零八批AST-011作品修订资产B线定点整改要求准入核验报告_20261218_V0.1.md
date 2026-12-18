@@ -7,7 +7,7 @@
 
 ## 一、设计依据
 
-1. 第四步II-1能力级B3反向审查矩阵CSV原始行32（Blob `ac7a7a588f87de50ee4d0dd74717068da0b1c2bc`）判定AST-011设计依据完整；B3稳定条款`B3-CL-UX-001`。
+1. 第四步II-1能力级B3反向审查矩阵CSV原始行32（Blob `ac7a7a588f87de50ee4d0dd74717068da0b1c2bc`）判定AST-011设计依据完整；原审查定位为B3 V1.39 §11.5.4/§11.5.8及KALC §10/§16 work_revision，当前迁移至B3 V1.42 §3.3 S-04。B3-CL-UX-001是全局视觉参数稳定条款，不是WorkRevision能力专属条款ID。
 2. 当前B3 V1.42 Blob SHA：`7a82f6410396a44193484311eafc095c3b4c95ee`；§3.3 S-04明确WorkRevision不可变、CAS/幂等、版本比较/恢复，`studio.work_revisions`仅作封套，`publication.work_revisions`承担正式正文真源；不建立第二正文。
 3. KALC当前Blob SHA：`ea96bd0c5519e2f2dd0470f67daf841489ea44d7`；§10/§16定义WorkRevision稳定身份、修订、内容快照、来源/依赖、权利、资格和发布边界；保存、研究复用资格、Gate资格、编辑发布审批、动作权利许可是不同谓词。
 4. 第二步工程审计矩阵V5.04#L326及步骤1.2第十一批路径报告L24定位FE/BE/DATA差异；设计完整不代表Live历史/恢复和生产链已通过。
@@ -51,7 +51,7 @@
 
 ## 五、策略表与状态同步
 
-- 仅写入AST-011当前B3稳定条款B3-CL-UX-001、V1.42定位及四个步骤1.4字段；保留第5类、FE/BE/DATA部分实现、E2E无法验证、86 NOT_VERIFIED、G229 G_HOLD及A_G=G。
+- 仅写入AST-011当前B3 V1.42 §3.3 S-04章节定位及四个步骤1.4字段；能力专属稳定条款ID仍按策略表占位字段保留，不将B3-CL-UX-001误作能力Mapping；保留第5类、FE/BE/DATA部分实现、E2E无法验证、86 NOT_VERIFIED、G229 G_HOLD及A_G=G。
 - 本批后正式累计284/308；策略表24项四字段全空，从AST-015（原始行286）及之后开始；部分写入行0。
 - 下一项严格按策略总表原始行序为AST-015（原始行286）。
 - 原子写入本报告、策略总表、progress、CURRENT、PLAN V5.80、AUTHORITY_INDEX；提交SHA由Git历史核验，不在本报告自引用。

@@ -10,7 +10,7 @@
 
 - 第四步I-3能力级B3审查矩阵原始CSV行7将AST-003判为设计依据完整；能力级合同引用KALC `reading_note`、DATA_CONTRACT、MHKA-03/04。
 - KALC当前文件Blob SHA：`ea96bd0c5519e2f2dd0470f67daf841489ea44d7`。§10定义reading_note必须指向L1 ReadUnit、页/图幅和识读限制；§16定义不可变StudioAssetRevisionV1及来源引用、依赖、权利、状态字段。
-- B3当前正文V1.42 Blob SHA：`7a82f6410396a44193484311eafc095c3b4c95ee`。稳定条款索引B3-CL-STUDIO-001定位Studio单一中心舞台、五阶段和资料抽屉；当前新结构§3.3 Studio S-03明确继承唯一D/L/G生产链和13类资产，不重建知识生产链。
+- B3当前正文V1.42 Blob SHA：`7a82f6410396a44193484311eafc095c3b4c95ee`。稳定条款索引B3-CL-STUDIO-001仅定位Studio单一中心舞台、五阶段和资料抽屉的总体体验边界，不作为AST-003能力专属稳定条款ID；能力级设计依据定位为当前新结构§3.3 S-03、KALC §10/§16 reading_note及来源引用合同。
 - 设计依据完整不代表工程闭环；本项继续第5类工程实现缺陷，不改为设计缺项。
 
 ## 二、当前main直接代码核验

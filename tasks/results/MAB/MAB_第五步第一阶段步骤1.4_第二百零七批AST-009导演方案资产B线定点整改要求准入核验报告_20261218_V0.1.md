@@ -7,8 +7,8 @@
 
 ## 一、设计依据核验
 
-1. 第四步II-1能力级B3反向审查矩阵CSV原始行31（Blob `ac7a7a588f87de50ee4d0dd74717068da0b1c2bc`）判定AST-009设计依据完整，稳定条款为`B3-CL-UX-001`；定义保存导演方案及其选择理由。
-2. 当前B3 V1.42 Blob SHA：`7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-UX-001定位§2.2/§3.2/§3.3/§3.4/§3.5/§3.7，§3.3 S-04明确DirectorPlan绑定同一Project、delegation、Root及服务端research snapshot/source refs；KEEP现有DirectorPlan/Work/Revision服务，补齐缺失绑定和语义，不建第二导演方案系统。
+1. 第四步II-1能力级B3反向审查矩阵CSV原始行31（Blob `ac7a7a588f87de50ee4d0dd74717068da0b1c2bc`）判定AST-009设计依据完整，原审查定位为B3 V1.39 §11.5.4/§11.5.8及KALC §10/§16 director_plan；当前版本迁移至B3 V1.42 §3.3 S-04。B3-CL-UX-001仅是全局视觉参数稳定条款，不是DirectorPlan能力专属条款ID，本项不将其记为稳定Mapping ID。
+2. 当前B3 V1.42 Blob SHA：`7a82f6410396a44193484311eafc095c3b4c95ee`；当前能力级定位为§3.3 S-04，明确DirectorPlan绑定同一Project、delegation、Root及服务端research snapshot/source refs；KEEP现有DirectorPlan/Work/Revision服务，补齐缺失绑定和语义，不建第二导演方案系统。B3-CL-UX-001不作为本项能力级稳定条款ID。
 3. KALC当前Blob SHA：`ea96bd0c5519e2f2dd0470f67daf841489ea44d7`；§10/§16定义director_plan为H1/H2/H3来源、导演选择、节拍及合法参考的专属资产，且与普通StudioAsset通用保存分离。
 4. 第二步工程审计矩阵V5.04#L324及步骤1.2第十一批代码路径报告L23定位当前FE/BE/DATA代码。设计依据完整不代表工程链已闭合或Production已通过。
 
@@ -49,7 +49,7 @@
 
 ## 五、策略表与状态同步
 
-- 仅写入AST-009当前B3稳定条款B3-CL-UX-001、V1.42定位及四个步骤1.4字段；保留第5类、FE/BE/DATA部分实现、E2E无法验证、86 NOT_VERIFIED、G229 G_HOLD及A_G=G。
+- 仅写入AST-009当前B3 V1.42 §3.3 S-04章节定位及四个步骤1.4字段；能力专属稳定条款ID仍按策略表占位字段保留，不将B3-CL-UX-001误作能力Mapping；保留第5类、FE/BE/DATA部分实现、E2E无法验证、86 NOT_VERIFIED、G229 G_HOLD及A_G=G。
 - 本批后正式累计283/308；策略表25项四字段全空，从AST-011（原始行285）及之后开始；部分写入行0。
 - 下一项严格按策略总表原始行序为AST-011（原始行285）。
 - 原子写入本报告、策略总表、progress、CURRENT、PLAN V5.79、AUTHORITY_INDEX；提交SHA由Git历史核验，不在本报告自引用。
