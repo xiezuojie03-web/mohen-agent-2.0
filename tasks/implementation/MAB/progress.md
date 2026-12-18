@@ -7217,3 +7217,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计91/308；下一项按策略总表原始行序为KNO-007｜L6运行体验记录。
 - **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
 
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第八十五批KNO-007
+
+- **起始HEAD：** `b5aeccd2bf705356d947618a5545aaa26bde652c`；PLAN V4.48；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** KNO-007｜L6运行体验记录；第2类设计依据缺项；结论`ADMIT_A_DESIGN_ONLY_LIMITED`，B线待设计/Reviewer/Stage C授权。
+- **共享证据清单：** B3 V1.42 §3.2/第5章 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；第五批C分类#L95 Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；策略总表执行前Blob `f679032b455cacfe561b527df5f85b9803883bec`；Experience Runtime Blob `09e22e10167c42399dcb8bbd78bc6b5af5130b42`；EXP Session/Query Route Blobs `ab46bbd67dcfcf750a37abbbdba7eb7e8b89e89a`/`fbf79069fea09b8675d87985e451256dc0238b4c`/`37b88bfd99fb4034b1d21d6234920f1adc7081e6`；WATCH Session Route Blob `bacbfd73ff4af3a0118d7ab9e1aca0a85075d8f7`；Owner隔离E2E资产Blob `80fdfd45182a06123550b68c8e0ca51156fc179e`；Experience/Agent/Agent Professional合同Blobs `9d001366ffaf8a262abc7883cc5885e0e15bc495`/`55acae846b894bedd1337c51e7bf698f04bb3610`/`1d7a3fdb46302a3c6607bc47ced424a6c1f347e3`。
+- **核验：** B3缺统一L6 Agent Trace/事件/终态/Replan/Replay映射。当前experience-runtime为纯内存reducer；EXP API只保存私有会话元数据并调用runResearch；WATCH API只保存Owner/Work/Revision/playhead。Experience与Agent专业合同已有唯一对象Owner，A线需映射而非新建第二套。
+- **准入：** 仅A线设计补充：对象Owner矩阵、五条状态轴、事件字段/顺序/幂等、Replan/Checkpoint/Replay、TaskReceipt终态、跨面权限隐私、持久化/API/异常恢复及验收；B线待设计/Reviewer后另行准入。
+- **限制：** 86既有PASS不重测；79关系生产证据HOLD；G229/专业Gate保持；E2E NOT_VERIFIED；不运行测试、不创建会话、不调用Agent/Provider/费用、不访问生产DB/Storage、不修改代码/Schema/权限/生产数据或部署。
+- **计数/下一项：** 步骤1.4累计92/308；下一项按策略总表原始行序为KNO-010｜历史事实与体验分离。
+- **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+

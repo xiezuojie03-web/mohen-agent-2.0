@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.48｜更新：2026-12-18（UTC+8）
+版本：V4.49｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计91/308项已完成准入核验（含HOLD/KEEP及有限准入）。第八十四批KNO-006｜L5可信发布分面完成单项核验，结论`ADMIT_A_DESIGN_ONLY_LIMITED`：B3 V1.42第3.3节/第5章有D05基础，但缺P01—P08×六类L5完整矩阵、G5消费者资格字段及失效/重算/撤权边界；仅准入A线定点设计补充，不重写专业D05合同。A线需补方法×成果矩阵、六类投影字段、G5资格键、visual_stage/agent双读隔离、P08精准失效及M5/API/持久化/权限/恢复/验收映射。B线工程待设计完成及Reviewer复核后另行准入，Stage C/G5/生产操作继续HOLD；86 NOT_VERIFIED、79关系生产证据HOLD、G229保持。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八十四批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为KNO-007｜L6运行体验记录。
+- **步骤1.4｜逐项施工准入：** 进行中，累计92/308项已完成准入核验（含HOLD/KEEP及有限准入）。第八十五批KNO-007｜L6运行体验记录完成单项核验，结论`ADMIT_A_DESIGN_ONLY_LIMITED`：B3 V1.42第3.2节/第5章有分域EXP/WATCH Session基础，但缺统一Agent运行Trace、事件、终态记录、重规划/回放及对象/Revision/Receipt映射；仅准入A线设计补充，复用ExperienceSession/Event/TaskReceipt与Agent WorkflowEvent/Checkpoint/ExecutionReceipt唯一Owner，不新建第二事件账/Receipt/Agent Runtime。A线需补对象Owner矩阵、五条状态轴、事件字段/幂等/顺序、Replan/Checkpoint/Replay、终态、跨面权限隐私、持久化/API/异常恢复及验收；B线待设计完成及Reviewer复核后另行准入，Stage C保持HOLD。86既有PASS不重测，79关系生产证据HOLD、G229保持。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八十五批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为KNO-010｜历史事实与体验分离。
 
 
 **施工权限**
@@ -553,3 +553,5 @@ V4.46：步骤1.4第八十二批KNO-002｜L1载体技术读取完成单项准入
 V4.47：步骤1.4第八十三批KNO-003｜L2材料理解与证据观察完成单项准入核验。B3 V1.42第4章原§19.7设计依据完整，不新增A/B/C任务；继承L1/L2/Evidence分层、C01/H05观察生成、精确ReadUnit Evidence Bridge、G1/G2独立资格和D02→D03边界。FE证据工作台、观察类型/引用范围、178条MaterialEvidence关联、Worker生产激活与真实运行证据继续受限；178/11/167/1为前序生产快照，本批未实时查询。H05保持UNASSESSED，不自动转历史事实；86既有PASS不重测、79关系生产证据HOLD、85 NOT_VERIFIED/G229限制保持。步骤1.4累计90/308；下一项KNO-006｜L5可信发布分面。
 
 V4.48：步骤1.4第八十四批KNO-006｜L5可信发布分面完成A线设计补充准入核验。B3 V1.42 D05基础存在，但P01—P08×六类L5完整矩阵、G5消费者资格字段、失效/重算/撤权边界缺项；仅准入A线定点补充，不重写专业D05合同。A线需补方法×成果矩阵、六类投影字段、G5资格键、visual_stage/agent双读隔离、P08精准失效及M5/API/持久化/权限/恢复/验收映射。B线待设计完成和Reviewer复核后另行准入，Stage C/G5/生产操作继续HOLD；86 NOT_VERIFIED、79关系生产证据HOLD、G229保持。步骤1.4累计91/308；下一项KNO-007｜L6运行体验记录。
+
+V4.49：步骤1.4第八十五批KNO-007｜L6运行体验记录完成A线设计补充准入核验。B3 V1.42第3.2节/第5章有分域EXP/WATCH Session基础，但缺统一Agent运行Trace、事件、终态记录、重规划/回放及对象/Revision/Receipt映射；仅准入A线设计补充，复用ExperienceSession/Event/TaskReceipt与Agent WorkflowEvent/Checkpoint/ExecutionReceipt唯一Owner，不新建第二事件账/Receipt/Agent Runtime。A线需补对象Owner矩阵、五条状态轴、事件字段/幂等/顺序、Replan/Checkpoint/Replay、终态、跨面权限隐私、持久化/API/异常恢复及验收；B线待设计完成及Reviewer复核后另行准入，Stage C保持HOLD。86既有PASS不重测，79关系生产证据HOLD、G229保持。步骤1.4累计92/308；下一项KNO-010｜历史事实与体验分离。
