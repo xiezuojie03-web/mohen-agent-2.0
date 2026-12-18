@@ -8598,3 +8598,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计241/308；39项历史断档正式完成37/39、剩余2项；策略表67项四字段全空；下一项STD-001（原始行180）。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百八十批STD-D06_D07双项施工准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百八十一批STD-001/STD-002双项继承核验
+
+- **起始main HEAD：** 244c327c2739bf2ee1be5fa4083ca0889f56e6a5；PLAN V5.50；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN e665177c0ca9e6793b8b094ecc4ebd1997368799；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 5964fa2a370781288c376e1cbd36807f4e8d78ef；CURRENT dd8eb6a0be52d6d123f7b29a0ed0892ba2911d54；策略总表 281863b1e0472985d415e831d052f41507a7c145；39项断档矩阵 6a3bd69f7802cde3ebb1dd81c3be77464c33ffb2；分类与能力完成标准 4b836b42fb8c56a93d17ea98d7611636c7466526；B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee。
+- **原始顺序：** STD-001（原始行180）→ STD-002（原始行181）；完成39项历史断档队列最后两项。
+- **共享设计/合同证据：** B3-CL-STUDIO-001 §3.3 S-02/S-04、§5.2；B3-CL-ACC-001；AGENT_CONTRACT §7—§8；API_TOOL_CONTRACT §10.4；SECURITY_ACCESS_CONTRACT §12.1—§12.3；PERSISTENCE_BINDING_CONTRACT §6.2/§6.5；DATA_CONTRACT V3.0（DESIGN_TARGET_NOT_APPLIED）；AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT与KALC相关条款。各来源Blob SHA见本批报告。
+- **STD-001：** B3与专业合同完整定义Project/Owner/ACTIVE Membership、可信Session、同Project/Delegation/Root绑定和权限重核；继承现有FE/BE/DATA实现，不重开设计/工程结论。生产登录态首次委托自动建档及持久化E2E仍未验证。结论INHERIT_READY_NO_NEW_TASK。
+- **STD-002：** B3与专业合同完整定义TypedRef/Revision、ContextEnvelope、Agent Context Projection、TaskReceipt、ReturnAnchor、有效期/失效标记及服务端每次请求重核权限；继承现有Project/Host上下文传递和数据关联。真实登录、跨刷新、多工作面恢复连续性仍未验证。结论INHERIT_READY_NO_NEW_TASK。
+- **限制：** 两项均保留85 NOT_VERIFIED、G229 G_HOLD_RETAINED、A_G待核实、E2E NOT_VERIFIED；未新增Owner裁决，不新增A/B/C任务，不修改代码/数据库/权限/Runtime/部署。
+- **策略表：** STD-001/STD-002各写入四个步骤1.4字段，共8个单元格；另将STD-D01报告定位从第一百七十九批V0.1纠正为正式有效V0.2。308项数据记录、39列、原始顺序及其他字段保持不变。
+- **状态：** 步骤1.4正式累计243/308；39项历史断档39/39完成；策略表65项四字段全空，均位于MOH-001及之后；下一项MOH-001（原始行245）。
+- **检查：** CSV回读结构308×39；逐行字段数39；四字段空白65；目标行STD-001/002登记齐全；STD-D01报告定位指向V0.2；无测试/E2E/生产操作。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
