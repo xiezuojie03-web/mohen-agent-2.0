@@ -6739,3 +6739,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数与下一项：** 步骤1.4累计55/308；下一项按策略总表原始行序为EXP-031｜资料或资格失效降级。EXP-031在EXP-012与EXP-014之后，不得按ID大小提前。
 - **写入范围：** 两项报告共用一份批次报告；策略总表两行分别登记四字段；PLAN V4.13、AUTHORITY_INDEX、CURRENT和progress同步。
 - **提交纪律：** 记录提交前HEAD及证据Blob；本批提交SHA由Git历史外部核验，不回填自身文件。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第五十批EXP-031
+
+- **起始HEAD：** 7ca0ce22933fcad9462942addbbad389a139e241（main；PLAN V4.13；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** EXP-031｜资料或资格失效降级；跨层复杂能力单项执行。
+- **结论：** PARTIAL_ADMIT_B_FE_BE_DATA_RESULT_LEVEL_DEGRADATION_REMEDIATION_REQUIREMENTS；HOLD_INDEPENDENT_GATE_REVOCATION_AND_PRODUCTION_INVALIDATION_EXECUTION；KEEP_86_NOT_VERIFIED；KEEP_G229_G_HOLD；KEEP_EXP_E2E_NOT_VERIFIED。
+- **B3定位：** 跨层依据，不伪造单一Mapping：§1.1；§3.2 X-01/X-02依赖；§7.1 H-01/H-12；§7.3；§11.4.8—§11.4.10；§19.14—§19.15。专业合同为G0—G5 V3.1 §0—§5、Experience §9.1—§9.4、API §10.3—§10.4、Persistence §3—§4/§6.2/§6.5、Security §12.4—§12.5、KALC §11/§13。
+- **工程事实：** EXP检索仅返回当前G5合格结果；空间面板有局部证据状态；WATCH有独立重验路径但不等于EXP。P08失效计算为纯函数，control.invalidation_events表存在但EXP未消费/投影；admin revokeGate入口返回INDEPENDENT_GATE_REVOCATION_REQUIRED且invalidatedGates=0；G0—G5合同明确实际Gate运行仍HOLD。无逐项失效解释、合法剩余项保留及替代/恢复闭环。
+- **准入范围：** FE/BE/DATA逐结果失效降级整改要求；精准显示资格/来源修订/权利/失效原因；只阻断受影响项、保留无关合法项；复用现有dependency_edges/invalidation_events/qualification_current和审计快照，不建第二依赖图。独立Reviewer服务和生产撤销/传播仍HOLD。
+- **继承限制：** 86 NOT_VERIFIED；G229 G_HOLD_RETAINED；D-02 DEFER；H-01独立Gate Reviewer/H-12会话状态/H-18空间真实数据限制按原状态保持。WATCH测试源码不等于EXP E2E。
+- **未执行：** 未运行测试；未连接生产DB/Runtime；未修改代码、API、Schema/Migration、RLS/GRANT、Storage、生产数据、Provider、费用或部署。
+- **计数与下一项：** 步骤1.4累计56/308；下一项按策略总表原始行序为EXP-005｜视觉舞台呈现。
+- **写入范围：** 本批报告、策略表EXP-031行、PLAN V4.14、AUTHORITY_INDEX、CURRENT唯一断点及progress。
+- **提交纪律：** 记录提交前HEAD及证据Blob；本批提交SHA由Git历史外部核验，不回填自身文件。
