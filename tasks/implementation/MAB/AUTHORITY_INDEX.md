@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.87是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.88是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -76,18 +76,18 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V4.87及唯一策略总表原始行序，已完成135/308项，下一项PER-019｜札记关联。
+- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V4.88及唯一策略总表原始行序，已完成137/308项，下一项PER-022｜个人数据导出。
 
 
-### 4.3 进行中｜PLAN V4.87 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V4.88 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 135/308项已完成；第一百二十一批PER-018新建与编辑札记已完成准入核验。
-- **当前结论：** `ADMIT_B_STC04_FE_ONLY_REUSE_EXISTING_ACTION_NOTE_CRUD`。POST/PATCH/DELETE API、Repository、PersonalActionNote表和CAS/幂等基础已存在；当前Live只读列表，没有真实创建/编辑表单和保存反馈。
-- **准入范围：** 只补齐用户主动创建/编辑表单、精确TypedRef选择、DRAFT/SAVED/HIDDEN状态及保存/冲突反馈；复用现有CRUD API/Repository/表，不新增BE/DATA，不提供删除/分享UI。
-- **边界：** POST需target_ref和非空正文；创建携UUID Idempotency-Key；PATCH携expected_version。Agent不得静默保存。默认PRIVATE；未获Owner签认的target_source_type不开放，不得自由输入或扩展目标类型。
-- **限制：** 85=TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED，G229=G_HOLD_RETAINED；不制造生产事件，不重跑生产测试。仅本地Live UI/隔离环境，不应用生产Migration或改生产DB/RLS/GRANT。
-- **下一项：** 严格按唯一策略总表原始行序进入PER-019｜札记关联。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十一批1项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 137/308项已完成；第一百二十二批PER-019/PER-020均完成准入核验并保持HOLD。
+- **PER-019｜札记关联：** `HOLD_B3_CAPABILITY_REVIEW_REQUIRED`。第四步第五批C分类为7类证据不足、未完成能力级B3审查；当前PersonalActionNote.target_ref仅证明札记引用一个源对象，不足以推断跨对象关联、关联类型、来源范围、Revision及撤权行为。
+- **PER-020｜札记依据查看：** `HOLD_B3_CAPABILITY_REVIEW_REQUIRED`。缺少依据查看对象、证据类型、精确Revision、源模块资格/rights、展示边界、失效处理和审计合同；不得因已有target_ref而自动开放源内容。
+- **处理原则：** 不启动B线，不自行扩展B3全局结构，不将部分FE/BE/DATA代码反推为完整产品合同；仅在已有授权的能力级定点设计复核时补齐必要依据。
+- **限制：** 当前批次不改代码/Schema/API，不执行生产读取或测试；既有85/G229/86状态字段保持不变。
+- **下一项：** 严格按唯一策略总表原始行序进入PER-022｜个人数据导出。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十二批2项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
