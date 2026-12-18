@@ -9028,3 +9028,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 86 NOT_VERIFIED、G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持；H-02/H-06/H-08专业授权门不解除；正式独立Reviewer签署和Owner阶段验收PENDING。
 - **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.79、AUTHORITY_INDEX；提交后逐文件回读。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百零八批AST-011
+
+- **起始main HEAD：** b7b1475598fd73c1be53369e59c5bc8f703c2cd6；PLAN V5.79；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** AST-011（策略总表原始行285）；下一项AST-015（原始行286）。
+- **设计依据：** B3 V1.42 B3-CL-UX-001 §3.3 S-04；KALC §10/§16 work_revision；II-1矩阵CSV行32判定设计依据完整。
+- **FE：** StudioWorkbench明确Live修订历史/恢复H-08 HOLD，仅Demo加载历史；Live正文修改缺等价写入路径。
+- **BE：** POST commitWorkRevision存在，按Project/Owner/Plan/研究快照校验，publication.work_revisions不可变写入、content_hash、CAS/幂等；当前revisions Route仅POST。
+- **DATA：** publication.work_revisions为正式正文真源；studio.work_revisions为封套/资格/来源依赖层；双层精确Revision绑定及状态回读未充分验证。
+- **准入结论：** `PARTIAL_ADMIT_B_TARGETED_FE_BE_DATA_WORK_REVISION_LIVE_HISTORY_RESTORE_AND_ENVELOPE_BINDING_REMEDIATION_REQUIREMENTS_ONLY`；准入FE/BE/DATA定点整改要求，H-08/H-02/H-06不解除，不授权代码/Schema/RLS。
+- **限制：** 86 NOT_VERIFIED、G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持；正式独立Reviewer和Owner阶段验收PENDING。
+- **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.80、AUTHORITY_INDEX；提交后逐文件回读。
