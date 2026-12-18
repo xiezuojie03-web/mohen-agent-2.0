@@ -7442,5 +7442,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **结论依据：** 源代码和迁移定义具备撤回/阻断路径；当前缺少真实生产消费者/Operator、精确WorkRevision、G5/rights、正式撤回receipt、撤回后新请求拒绝及已打开页面停止消费的完整生产E2E证据。第三步AUDIT_COMPLETE_WITH_HOLDS不等于WAT-021 PASS；86 PASS不扩展到本能力，79关系确认仍为生产证据HOLD。
 - **准入范围：** 仅保留C线补证路径；未来经独立授权后采集撤回前真实允许请求、Operator正式撤回、withdrawal_id/idempotency receipt、只读DB前后状态、撤回后目录/精确WorkRevision/媒体请求拒绝、已打开页面下一次重验清除内容及重复撤回幂等回执；由M5/WATCH/API/Security/Persistence责任方独立复核。
 - **限制：** 不执行生产撤回、不发起生产HTTP/Runtime、不登录生产账户、不读取/修改生产DB/Storage、不创建生产测试作品/事件；不运行Playwright/E2E；不改代码/API/Schema/Migration/RLS/GRANT/PublishedPointer/生产数据/部署；G229、85、79及专业Gate限制保持。
-- **计数/下一项：** 步骤1.4累计110/308；下一项待从策略总表原始行序回读确认。
+- **计数/下一项：** 步骤1.4累计110/308；下一项为WAT-003｜作品详情（按策略总表原始行序，非按能力编号排序）。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百零四批WAT-003
+
+- **起始main HEAD：** `cc3bd0a4c4fc04563c76176b8dd3488351b3b910`；PLAN V4.68；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-003｜作品详情；第7类证据不足、待核实；结论`KEEP_UNVERIFIED_NO_A_B_C_ADMISSION`。
+- **继承证据：** 第二步3A批次Blob `9cc29e07a54d2d5ded2cd550d2c9665b093216d8`；第四步第五批C Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；第二步主判定矩阵Blob `fead5f3d4d94982a3d29b227711374bcdffb8ffd`；能力清单Blob `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`。
+- **核验：** 第二步3A将WAT-003定为部分实现/条件触发第三步；触发条件为Live详情实际消费正式Studio WorkRevision并展示来源/证据/媒体引用，或进入精确原件/Claim/Evidence回查。第四步第五批C确认领域03仅范围级列举、未取得能力ID级直接证据、未找到能力ID级精确条款、未建立可验证Mapping关系；B3全文件无WAT-003能力ID，仅有W-01一般作品世界/阅读条款及C-02复用W-01的交接条款。不得据语义相似推定覆盖或缺项。
+- **当前工程证据：** WatchGallery有基础作品简介、章节出处字符串、原件依据字段，但提示原件详情尚未开放；`/api/works/published`集合读取及当前pointer/Revision内容存在，当前目录未发现`/api/works/published/[id]`子路由或独立完整详情聚合。现有代码部分实现不解决B3/Mapping/触发证据未闭合。
+- **未闭合项：** 能力级B3条款唯一定位；WAT-003与W-01/WAT-004/WAT-011等的稳定Mapping、主责和关系边；原始触发时间窗内真实Production日志/归档、部署/DB身份映射、能力ID/主体/对象Revision/请求/终态回执；只有触发证据成立后才可另行核验真实Studio详情/来源/Claim/Evidence/原件访问。
+- **准入结论：** 不准入A/B/C任务；保持第7类待核实。85 NOT_VERIFIED（触发未核实）、79 SCOPE_ONLY_RELATION_UNRESOLVED_HOLD、G229 G_HOLD_RETAINED继续保持。未找到证据不等于未发生，不制造生产事件/数据，不把W-01相似主题推定为WAT-003覆盖。
+- **限制：** 不修改B3/Mapping/WatchGallery/API/数据模型/Schema/Migration/RLS/GRANT/生产数据；不执行生产查询/HTTP/Runtime，不运行测试，不部署；不作PASS或设计/工程缺陷重分类。
+- **计数/下一项：** 步骤1.4累计111/308；下一项按策略总表原始行序为WAT-005｜沉浸式作品阅读/播放。
+- **顺序纠正：** 第一百零三批WAT-021报告的下一项已回读更正为WAT-003；策略总表不按能力ID数值排序。
+- **提交纪律：** WAT-021报告顺序纠正、WAT-003报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
