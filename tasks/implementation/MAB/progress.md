@@ -8446,3 +8446,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、Provider配置、生产数据、环境变量或部署；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十二批STD-C08_C10_C12_C14四项施工准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百七十三批STD-D02/D03/D05三项
+
+- **起始main HEAD：** b82c7301138969e5029128e7509430ccde15761c；PLAN V5.40；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN 92e36f6eccf5bb12fd35de4e925fbb2f2773be2f；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 7c27f0e3bf14e13208c0dd905f54f6e32544ca64；CURRENT bb532beb435dfcb2fa25abb22c91564aff286026；分类标准V0.5 4b836b42fb8c56a93d17ea98d7611636c7466526。
+- **原始顺序：** STD-D02（168）→ STD-D03（169）→ STD-D05（170）；39项历史矩阵第九/第十批均无步骤1.4正式报告及准入字段。
+- **设计证据：** B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee；KALC D00—D05 ea96bd0c5519e2f2dd0470f67daf841489ea44d7；MHKA-04 1adfc849a2643deea5bf4bbf6c76464808df9a83。
+- **工程证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；studio-formal-qualification ea73ec13506f85a076c0ed4a31bf7d6dfd8ec3bf；publication.ts 324e529f98f4d121082eba9b9b2f0e34ff9d9a83；formal-publication-chain 4962b42216ca79705d8a575953745875937ab527；Studio submissions route fe9d3e3b412e0415b5f2406a7410a499ed2f80d9；Admin decision route 92990033134d2f11bf3a1c88493a103a41ee890d；ST-08 migration 18bb2477bb0290c96b8940bf63455508d1328aea；ST-09 migration 713820ed6b845d60d668ac2adc359c397f4ce8df；private gate candidate migration 61a469164a44dad9c47a50bc207019526457113c。
+- **STD-D02：** 前端已有七项本地预检，媒资/G4/G5标NOT_CONNECTED；后端返回knowledge_not_qualified/rights_not_allowed/not_latest_revision等reason，但前端catch统一显示投稿暂未成功。准入B线分层投影真实阻断原因，不由前端代判Gate。
+- **STD-D03：** 后端submitWork支持显式revision_id并对精确版本复核资格/权利/最新状态；Studio只显示当前savedWork revision并提交该ID，未见从历史版本直接选择任一revision并查看快照的闭环。准入B线补精确版本选择/确认/提交。
+- **STD-D05：** DB层formalDecide支持APPROVED/CHANGES_REQUESTED/REJECTED及notes；Admin HTTP route仅处理approve/reject且不接退修notes；Studio无退修原因回传、逐项补充、新修订、再次预检/投稿闭环。准入B线补退修流程，保持Operator/Creator/Gate身份分离。
+- **策略表：** 仅更新STD-D02/D03/D05三项四个步骤1.4字段，共12个单元格；308项能力母集、原始顺序、分类、FE/BE/DATA/E2E及其他列保持不变。CSV仍308条数据记录、39列。
+- **准入结论：** 三项均为第五类、设计依据完整，分别为ADMIT_B_LINE_TARGETED_ENGINEERING_REMEDIATION；G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；无新增Owner裁决事项。
+- **状态：** 步骤1.4累计232/308；39项断档已补28项、剩余11项；策略表76项四字段全空；下一项STD-D06（原始行171），全部断档完成后回到MOH-001（原始行245）。
+- **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、Provider配置、生产数据、环境变量或部署；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十三批STD-D02_D03_D05三项施工准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
