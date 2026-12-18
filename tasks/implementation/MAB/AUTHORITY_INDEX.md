@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.64是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.82是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -66,7 +66,7 @@
 - **目标集合：** 第5类121项，其中81项为`MODULE_REFERENCE_ONLY_PATH_RESOLUTION_REQUIRED`、40项为`NO_DIRECT_CODE_PATH_EVIDENCE_TARGETED_LOCATOR_REQUIRED`；40项完全包含在121项内，不额外相加。第5类另有49项已标记`REPO_PATH_LOCATED`，不重复定位。
 - **执行方法：** 按策略总表原行序，每批不超过10项；只读当前main对应源码、调用链和必要测试/迁移实体。记录仓库相对路径、精确行段、源码Blob SHA、该路径实际承担的能力层及未覆盖层；模块名、目录名或旧报告描述不作为直接路径证据。
 - **已完成：** 第一批10项（GL-003、GL-006、GL-007、GL-008、GL-009、GL-010、GL-012、GL-015、HOM-003、HOM-004）及第二批10项（HOM-009、HOM-012、HOM-015、EXP-016、EXP-017、EXP-019、EXP-022、EXP-030、EXP-009、EXP-011）及第三批10项（EXP-013、WAT-012、WAT-018、WAT-014、PER-004、PER-005、PER-006、PER-009、PER-012、PER-013）及第四批10项（GL-017、GL-011、HOM-011、HOM-016、HOM-010、HOM-013、EXP-001、EXP-002、EXP-004、EXP-020）及第五批10项（EXP-021、EXP-032、EXP-031、EXP-006、EXP-027、DLG-008、DLG-009、PER-007、PER-014、PER-015）及第六批10项（PER-016、PER-002、PER-003、PER-017、PER-021、PER-024、PER-008、PER-010、PER-011、PER-018）及第七批10项（STD-008、STD-C02、STD-C14、STD-R05、STD-B04、STD-B05、STD-B06、STD-R07、STD-R08、STD-R09）及第八批10项（STD-R10、STD-R11、STD-R12、ADM-007、ADM-019、ADM-024、ADM-027、ADM-028、ADM-026、ADM-029）及第九批10项（ADM-031、ADM-002、ADM-003、ADM-022、ADM-032、MOH-006、MOH-008、MOH-011、MOH-012、MOH-014）及第十批10项（MOH-019、GAT-004、GAT-005、GAT-006、GAT-007、GAT-008、GAT-009、GAT-010、AST-003、AST-005）及第十一批10项（AST-006、AST-007、AST-008、AST-010、AST-009、AST-011、AST-015、AST-001、AST-013、AST-014）及第十二批10项（XWK-001、XWK-002、XWK-006、XWK-012、XWK-015、XWK-018、XWK-019、XWK-020、XWK-008、XWK-009），报告`tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第一批10项代码路径定位报告_20261217_V0.1.md`；第二批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第二批10项代码路径定位报告_20261217_V0.1.md`；第三批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第三批10项代码路径定位报告_20261217_V0.1.md`；第四批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第四批10项代码路径定位报告_20261217_V0.1.md`；第五批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第五批10项代码路径定位报告_20261217_V0.1.md`；第六批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第六批10项代码路径定位报告_20261217_V0.1.md`；第七批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第七批10项代码路径定位报告_20261217_V0.1.md`；第八批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第八批10项代码路径定位报告_20261217_V0.1.md`；第九批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第九批10项代码路径定位报告_20261217_V0.1.md`；第十批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第十批10项代码路径定位报告_20261217_V0.1.md`；第十一批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第十一批10项代码路径定位报告_20261217_V0.1.md`；第十二批报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第十二批10项代码路径定位报告_20261217_V0.1.md`；第十三批单项报告 `tasks/results/MAB/MAB_第五步第一阶段步骤1.2_第十三批单项XWK-011代码路径定位报告_20261217_V0.1.md`。
-- **当前进度：** 98/308项已完成；第九十一批KNO-025已完成单项准入核验，报告见`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九十一批1项施工准入核验报告_20261218_V0.1.md`。
+- **步骤1.4状态指针：** 当前进度、最近批次和下一项统一见本索引§4.3及根目录CURRENT；本节仅记录步骤1.2代码路径定位完成情况，不保留独立步骤1.4进度快照。
 - **读取/写入边界：** 不全仓通读；可用Git树只筛路径，再按能力ID读取相关源码段。每批写回策略总表对应行、独立批次报告、CURRENT和progress；仅当任务导航/下一动作变化时同步本索引。不得修改应用代码、数据库、权限、Runtime、生产数据或部署。
 
 
@@ -76,15 +76,18 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V4.64及唯一策略总表原始行序，已完成106/308项，下一项为WAT-018｜进入Personal Space。KNO-026已在第八十批完成，不得重复执行。
+- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V4.82及唯一策略总表原始行序，已完成123/308项，下一项PER-012｜我的旅程。
 
 
-### 4.3 进行中｜PLAN V4.64 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V4.82 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 106/308项已完成；第九十九批WAT-013已完成单项核验，结论保持证据不足待核实，报告见`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九十九批1项施工准入核验报告_20261218_V0.1.md`。
-- **当前结论：** `KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK`。WAT-013没有找到能力ID级B3独立条款或明确Mapping关系；B3通用C-03不能自动证明其独立业务记录契约已覆盖。保持待核实，不新增A/B/C任务，不推定无依赖。
-- **下一项：** 严格按唯一策略总表原始行序进入WAT-018｜进入Personal Space。
-- **状态与授权：** 以根目录CURRENT、PLAN V4.64及策略总表四个步骤1.4字段/批次报告为准；WAT-013保持证据不足待核实，不新增A/B/C任务；不得将WAT-012 B线准入自动扩展至WAT-013，不授权新增业务表/Schema/生产DB/Storage/Runtime或部署；G229、H-13、85及G0—G5专业Gate限制保持。
+- **当前进度：** 123/308项已完成；第一百一十六批PER-009已完成单项施工准入核验。
+- **当前结论：** `ADMIT_B_DEPENDENT_ON_INTEREST_JOURNEY_AND_EXP_CHECKPOINT_STC04`。B3已定义Resume索引、CheckpointRef、RecoveryContext、RecoveryAttempt及源适配器合同；当前EXP会话读取/来源返回API仅提供会话元数据与origin_snapshot，没有可核验Checkpoint，EXP适配器保持HOLD。
+- **依赖顺序：** 按B3 §11.7.11.6，先PER-004—PER-007兴趣能力，再PER-012/PER-013 Journey能力，最后Resume索引及已验证源适配器；不改变策略总表原始行序。EXP正式Session/Checkpoint服务须通过源码和隔离测试后才可启用适配器。
+- **准入范围：** STC-04负责Personal Resume索引/Registry/恢复编排；只索引源TypedRef、精确Revision、CheckpointRef和ReturnAnchor，不复制EXP Session/Trail/Branch状态；来源未就绪显示SOURCE_NOT_READY/RECOVERY_BLOCKED。
+- **限制：** origin_snapshot不是Checkpoint；不把浏览历史、浏览器URL或猜测的task ID当作Checkpoint；仅本地隔离PG，生产DB/Migration/RLS/GRANT/Runtime/Storage/部署未授权。G229、85 NOT_VERIFIED、79关系生产证据限制、H-14/H-15及生产E2E NOT_VERIFIED继续保持。
+- **下一项：** 严格按唯一策略总表原始行序进入PER-012｜我的旅程。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百一十六批1项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 

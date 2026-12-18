@@ -7616,3 +7616,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **责任/限制：** STC-04负责P-03；MAB不接管，STC-06只最终集成。仅本地隔离PG；不应用生产Migration/RLS/GRANT，不访问生产DB/Storage，不运行生产HTTP/Runtime，不部署；G229/85/79/PersonalDataGrant/G2及生产E2E限制保持。
 - **计数/下一项：** 步骤1.4累计122/308；下一项按策略总表原始行序为PER-009｜恢复EXP体验。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百一十六批PER-009
+
+- **起始main HEAD：** `edbf4e26a640d2e7b8eef2050fcf202b7003b4e4`；PLAN V4.81；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-009｜恢复EXP体验；第5类工程实现缺陷、设计依据完整；结论`ADMIT_B_DEPENDENT_ON_INTEREST_JOURNEY_AND_EXP_CHECKPOINT_STC04`。
+- **设计依据：** 第四步I-2 39项B3设计依据矩阵Blob `bdd530df8c8b7b4b175137dae7d7359f1bee4f26` CSV-row-6；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.7.10—§11.7.11.6；EXPERIENCE_CONTRACT Blob `9d001366ffaf8a262abc7883cc5885e0e15bc495` §9.3—§9.4/§10.3—§10.4；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942` §10.1/§10.3—§10.4；PERSISTENCE_BINDING_CONTRACT Blob `ba9b1ef96a94f10086bb63821dce52d900ac598b` §6.1/§6.5；Personal Space技术规范V1.1 Blob `715b6381b6eb4c0c55ed24ab32928431156370ad` §4/§8.2—§8.5。
+- **当前main工程证据：** LiveRegionPanels Blob `7fea4790cae1d43b03c117cc7186879fe2fe7328` L108-L145（LiveResumePanel HOLD）；personal-space.ts Blob `644e69a3ec579e47c6456db2db24d00a51e37561`（resume NOT_CONNECTED）；ExploreSession POST Blob `ab46bbd67dcfcf750a37abbbdba7eb7e8b89e89a`；GET Blob `fbf79069fea09b8675d87985e451256dc0238b4c`；return Blob `825ddb37c4eb4e0a62a93285ac70dd96973e36eb`；query Blob `37b88bfd99fb4034b1d21d6234920f1adc7081e6`；insight-views Blob `4943cd3f57e2b6bfb30a13480c248926409cb130`；events Blob `bb0b00cd4b490bdfed13fa5caa117ebab953908d`（423 qualified_projection_required）；ExploreSession初始迁移Blob `b7bfe557f9a9fb7b8e62d8cf9d85bd1adc1bad7a`、管理迁移Blob `e0c1ef5c658f9a8f40c82b7e872c004edbb3a98f`。
+- **关键事实：** 当前ExploreSession GET返回session元数据与origin_snapshot；return API只返回合法OriginSnapshot；query/insight-views未将Focus/Trail/Branch持久化为Checkpoint；events Route当前423失败关闭。初始/管理迁移仅显示session_id/intent/origin_snapshot/created_at及title/archived，不包含Checkpoint/Focus/Trail/Branch。EXPERIENCE_CONTRACT §9.4明确现有explore_sessions/API-059不证明Checkpoint恢复已实现。
+- **准入范围：** B线依赖任务；按B3建立Personal Resume索引/API和Registry恢复编排，要求source TypedRef+精确Revision+CheckpointRef+ReturnAnchor；源模块继续拥有EXP Session/Focus/Trail/Branch/Checkpoint；Personal Space只保存引用和最小恢复摘要。EXP adapter仅在正式Session/Checkpoint服务经当前main源码及隔离测试证明后启用。
+- **依赖顺序：** B3 §11.7.11.6要求先兴趣PER-004—PER-007，再Journey PER-012/PER-013，最后Resume索引及已验证源适配器。策略表原始行序不改变，本批只登记PER-009准入；前置能力未完成前不启动实际Resume实现。
+- **限制：** origin_snapshot不是Checkpoint；无Checkpoint显示SOURCE_NOT_READY/RECOVERY_BLOCKED，不伪造恢复成功；不复制ExploreSession正文/状态；仅本地隔离PG，不访问生产DB/Storage，不应用生产Migration/RLS/GRANT，不运行生产HTTP/Runtime，不部署；G229/85/79/H-14/H-15/生产E2E限制保持。
+- **计数/下一项：** 步骤1.4累计123/308；下一项按策略总表原始行序为PER-012｜我的旅程。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
