@@ -9069,3 +9069,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 86 PASS仅原观察范围、KEEP_EXISTING_PASS_NO_RETEST；G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持。
 - **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.82、AUTHORITY_INDEX；提交后逐文件回读。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百一十批AST-001
+
+- 起始main HEAD：17ceed1f30bf2e8a61bd77f5d7ea2eafdccc3b47；PLAN V5.82；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：AST-001（策略总表原始行287）；本批前四个步骤1.4字段均为空。
+- 设计依据：第四步II-2矩阵CSV原始行59判定B3设计依据完整；B3 V1.42 §3.3 Studio、§7—§8证据层级及§11.5.11.3—§11.5.11.5详细设计依据。
+- FE：StudioWorkbench未投影API已返回的brief_asset_ref；ProjectNotebook可保存研究提纲并显示revision_no，但未展示source_refs/dependency_refs/origin task关系。只存在FE呈现缺口。
+- BE：research-tasks Route和studio-research服务已将ResearchTask与不可变research_brief AssetRevision幂等绑定，返回精确asset_id/revision_id/revision_no；assets Route支持revision/history/references/use_events。保持已实现，不重复施工。
+- DATA：studio.projects/asset_heads/asset_revisions及ResearchTask Brief绑定继承第二步已实现结论；保持已实现，不重复施工。
+- 准入：`PARTIAL_ADMIT_B_STUDIO_BRIEF_VERSION_AND_REFERENCE_PROJECTION_ONLY; KEEP_EXISTING_BACKEND_AND_DATA; HOLD_PRODUCTION_E2E`；仅FE定点整改要求准入，不授权代码/API/Schema/DB/RLS/GRANT/生产实施。
+- E2E NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未执行测试、生产请求或部署。
+- 原子写入本报告、策略表AST-001四字段、progress、CURRENT和AUTHORITY_INDEX；提交后逐文件回读。
