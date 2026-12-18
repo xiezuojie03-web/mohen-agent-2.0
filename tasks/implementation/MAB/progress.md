@@ -8282,3 +8282,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **执行纪律说明：** 9份历史报告恢复采用9次独立单文件提交；每份均逐份回读一致，但未将9份恢复合并为单一原子批次提交，记录为本轮提交组织偏差。39项追溯记录按小批次分别写入并回读。PLAN/progress/CURRENT及当时追溯矩阵基线由原子提交`eb660508e0c7111a9313253bb334bfe0f57bb8d9`同步；其后追溯矩阵仅为补录9份报告删除提交SHA、修复Markdown换行，追加单文件提交`17e82619efe15f86774d13bc858e0ac8b7b57788`和`126256b284d40028ec8657a92ec0ebca93dced46`，未改变PLAN/CURRENT/CSV或唯一施工断点。无SYNC_PENDING。
 - 追溯矩阵：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_39项执行断档历史追溯矩阵_20261218_V0.1.md`。
 
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百六十五批WAT四项
+
+- **起始main HEAD：** `deb1f84ab0897b903cb360fbb19598928d6e41a6`；PLAN V5.31；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS `17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c`；PLAN `a51d903872548859295efe6a5bbce16ee169fb81`；TASK_EXECUTION_PROTOCOL `de0c191c44877294e09977efef06fb0512f97a41`；AUTHORITY_INDEX `9f40e0d0873e501288933d1cf3608959c2e94be3`；CURRENT `13235e23c6f2411916021ac4bc069a2bb7cb2b16`。分类标准V0.5 `4b836b42fb8c56a93d17ea98d7611636c7466526`。
+- **批次顺序：** 严格按策略总表原始行序核验WAT-008（105）、WAT-001（111）、WAT-004（112）、WAT-017（113）；39项断档矩阵第一批WAT四项，四项均无正式步骤1.4报告，四字段原为空。
+- **共享证据：** B3 V1.42 `7a82f6410396a44193484311eafc095c3b4c95ee`；WATCH专业规范V1.1 `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`；Studio规范V1.1 `41784ec473d35c2e3ada2b451c1a37562a17993c`。完整路径、Blob SHA和适用能力见批次报告。
+- **WAT-008：** 继承directorTimecodeMs、非负/严格递增校验、director_plans.beats持久化、WorkRevision快照和WATCH章节轴呈现；准入继承、不新增A/B/C任务。真实播放/跨章节一致性E2E NOT_VERIFIED，79范围级关系HOLD保留。与W-02 WatchSession playhead/章节映射明确区分。
+- **WAT-001：** 准入B线定点接通作品世界与用户主动个人动作；复用WatchWorld/WatchGallery、PersonalCollection/PersonalActionNote现有真源；不新增第二作品库/个人数据源。86 NOT_VERIFIED、79关系生产证据HOLD保留。
+- **WAT-004：** 继承typed-ref精确Revision入口、listWatchEligible、PublishedPointer/G5/撤回重验；无新增任务。真实生产打开/切章/撤回阻断E2E NOT_VERIFIED，86/79限制保留。
+- **WAT-017：** HOLD W-02/W-03及H-03/H-04/H-05；真实watch_sessions仍为三列、RLS无策略、目标迁移未应用、两条历史行缺Owner/Revision；API-081当前Route与物理Schema及合格目录合同不一致。不准入接线/调用，不改Route/Schema/Migration/RLS/生产数据。
+- **策略表：** 只更新WAT四项四个步骤1.4字段，共16个单元格；308项能力母集、原始顺序、既有分类和其他列不变。CSV仍308条数据记录、39列。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十五批WAT四项施工准入核验报告_20261218_V0.1.md`。
+- **状态：** 步骤1.4累计208/308；39项断档已补4项、剩余35项；下一项PER-002（原始行137）；全部断档完成后再回到MOH-001（原始行245）。
+- **限制：** 本批未运行测试/E2E/生产操作；未修改应用代码、数据库、权限、Runtime、生产数据或部署；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD；无Owner裁决事项。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过提交后Git历史核验，不在本记录自引用。
