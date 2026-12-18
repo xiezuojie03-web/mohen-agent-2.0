@@ -8135,3 +8135,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增索引/API/Schema/Migration/资产目录；不按主题相似推定设计缺项、工程缺陷或无依赖；85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系范围/关系限制及E00待核实继续。本批未运行测试或访问生产DB/权限/Runtime/部署。
 - **计数/下一项：** 步骤1.4累计174/308；唯一策略表原始行序下一项`ADM-014｜知识来源追溯`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百五十五批ADM-014/015/016/017
+
+- **起始main HEAD：** `b311a7b9f1e0fbfec9922f4be3564d259c4a86b8`；PLAN V5.20；TASK_EXECUTION_PROTOCOL V0.5。
+- **批次组织：** 四项均属于Admin知识资产治理同域，复用KnowledgeAssetInspector/AdminWorkbench及M5来源、证据、关系、权利、依赖真源作为共享证据；ADM-014、015、016、017各自独立判断、独立写入策略字段，未合并能力语义。
+- **设计/Mapping证据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`、Admin屏幕级施工补充Blob `adf2b93171b418bdfec640851cbcc23637a21012`及Admin专业规范Blob `8d450b80587941fea26168f36cf63142d85b8a8a`存在上位工作区/对象要求；第四步第五批C报告Blob `d8c323319925dca6554a87a22e3d4657b68a6186` L80-L83及承接矩阵ADM-014—017行仍未建立能力ID级稳定条款/Mapping关系。不得按主题相似补图。
+- **共享工程证据：** KnowledgeAssetInspector Blob `dbfa76f0589dff5d9e8bbdd07e584744b6b81464`；AdminWorkbench Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586`；knowledge-asset-view Blob `8d0ecf69224b05ad21247a753c5a185bf2c89200`；admin-knowledge-assets Blob `2f3e70a796237235b797a3bc7ad8f2b93bdbc569`；Admin knowledge asset detail Route Blob `2dcc59da387da685a94efd0bf36c1fe9a221d799`；Evidence Bridge Blob `fe5de842b9c0fb24dcb10b2ff237e89e633494dd`；Studio asset Repository Blob `ba22cff59f0da30ebebe5cf904586230bcbdc65b`；invalidation request Route Blob `54a1d3781f500a4f676d84d6f967354e9456c7c6`；Admin overview Blob `d0ddf17b2e8a7331a00a34e36adb74e60e47c982`。
+- **逐项准入：** ADM-014来源追溯、ADM-015关系查看、ADM-016权利用途矩阵、ADM-017失效依赖影响均为`KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK`；四项各自保持第7类，不准入A/B/C。
+- **限制：** 不新增来源/关系图、权利矩阵、ImpactAssessment表/Schema/API或第二资产库；不把代码差异自动升级为设计缺项/工程缺陷；85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
+- **计数/下一项：** 步骤1.4累计178/308；唯一策略表原始行序下一项`ADM-019｜用户详情`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
