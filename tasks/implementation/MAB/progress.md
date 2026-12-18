@@ -8033,3 +8033,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增表/Schema/Migration/RLS/GRANT/独立引擎；不静默合并public.director_plans与studio.director_plans；不把U2等同事实资格、G5、U3或U4；不执行生产查询/写入、测试、Gate、Runtime或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计166/308；唯一策略表原始行序下一项`STD-C06｜素材选择与权利约束`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百四十七批STD-C06
+
+- **起始main HEAD：** `a6be5df1224f631a5f45164db58494bcabf8ebe9`；PLAN V5.12；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-C06｜素材选择与权利约束；B3设计依据完整，FE/DATA部分实现、BE正式选择未实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-RUNTIME-001、B3-CL-ACC-001；B3 §3.3 S-04、§11.5.11.3 D、§11.5.11.7；SECURITY_ACCESS_CONTRACT §12.3、KALC §4—§7、API_TOOL_CONTRACT §10.5；第四步权限映射审查明细L109 Blob `1ab3ecf8dfa84a05448890d33ce230ac288ac54b`。
+- **工程证据：** StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007` L2380-L2398仅展示候选/许可/作者；media-candidates Route Blob `a0271bf0e9b57cd2019f4c0e79bcfa72b1c933d6`标记REGISTERED_CANDIDATES/HOLD；media-selection Route Blob `089e35df72526e89f3212539570cade242a31073`恒返回503 HOLD；studio-director Blob `9255fb5db8b26596b04df3bdd04be5a323684db3`从public.assets读取title/license/author/intended_use。
+- **M5数据依据：** M5 ST-07 studio.work_revisions Blob `d269d95fe441d4c9652ad3a3b9ed3aaf59013540`含source_and_rights_refs、CAS、Project及DirectorPlan G5 current校验；studio.asset_revisions Blob `09dff5192c36fee5648c5006c923f428f3e0fac3`支持media_selection kind、精确source/dependency refs、rights_by_action、permission_scope和idempotency_key。
+- **准入：** B线FE/BE/DATA定点整改，保留候选只读和服务端HOLD；正式选择必须绑定M5 WorkRevision、AssetRevision、Source/SourceVersion及当前逐动作权利，成功后创建不可变media_selection Revision并绑定新WorkRevision。
+- **边界：** 不以public.assets自由文本许可或旧publication.work_revisions路径替代M5权利链；不混合较早迁移注释与后续M5 ST-07真源口径；不新增Schema/Media库。权利缺失、未知、拒绝、受限、撤回、过期或版本/资格/项目绑定失败时继续HOLD。
+- **限制：** 不运行测试、生产DB/Storage查询或写入、Gate、Runtime、Provider或部署；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计167/308；唯一策略表原始行序下一项`STD-C09｜修改差异呈现`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
