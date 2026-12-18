@@ -21,7 +21,7 @@ KNO-024按第四步第五批C分类来源保持第1类“设计依据完整”�
 ## 2. 权威依据与边界
 
 - 唯一施工计划：PLAN V4.53 §4.2第一阶段步骤1.4。
-- 唯一策略总表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，执行前Blob `5bf14100af93333296c7f46abe589a8340a56a2f`；KNO-024第1类、`INHERIT_READY_NO_DESIGN_NO_REPEAT`。
+- 唯一策略总表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，执行前Blob `5bf14100af93333296c7f46abe589a8340a56a2f`；KNO-024第1类、`INHERIT_READY_NO_DESIGN_REPEAT`。
 - 第四步分类来源：`tasks/results/MAB/MAB_第四步全平台补充_第五批C_联合能力映射与B3七类分类_20261215_V1.0.md#L110`，Blob `d8c323319925dca6554a87a22e3d4657b68a6186`。
 - 唯一B3：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，V1.42 / B3-CL-ACC-001，Blob `7a82f6410396a44193484311eafc095c3b4c95ee`。
 - 专业合同：`specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md`，Blob `46b3d5a5eb0dc162b1c4c1ca88cb8fb53004c192`；按正文现行版本读取。
