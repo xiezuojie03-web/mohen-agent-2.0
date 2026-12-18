@@ -9111,3 +9111,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - E2E NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未运行测试/CI/构建，未连接生产数据库，未执行Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署。
 - 同步PLAN V5.84、CURRENT、AUTHORITY_INDEX；本批后累计288/308，20项四字段全空；下一项XWK-001（原始行290）。
 - 纠错：第二百一十一批报告与progress中的withdraw Route Blob SHA由误记值更正为当前main实值`710523328c0b907aa0dab9c11c9b59a785b35f56`；不改变AST-013核验结论。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百一十三批XWK-001
+
+- 起始main HEAD：`5c27a73b4c9cc86f7ad8bd8344e49995e29da66d`；PLAN V5.84；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-001 HOME→EXP（策略总表原始行290）；下一项XWK-002（原始行291）。
+- B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`：§3.7 C-01、§11.4.10、§11.4.12 C-01、§11.9。EXPERIENCE_CONTRACT Blob `9d001366ffaf8a262abc7883cc5885e0e15bc495` §9.3；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942` §10.4；AGENT_CONTRACT Blob `55acae846b894bedd1337c51e7bf698f04bb3610` §7—§8。
+- 当前代码：HomeDiscoveryStage Blob `76833f4e1f0047ea182af0cc3b24fb3372cfef12`；HOME page Blob `1b561bc6159cfb93dd0c90d52fb0082cd4cca51d`；home-feed action Blob `8530ecca4e37a4ca5c92b4a720326f0cd592b9cb`；EXP page Blob `72d3d87e035b855e830bf8d76d62bc1eb4611af4`；ExploreWorkbench Blob `d03155de1620c57046b149f6f838a516daabc015`；POST session Route Blob `ab46bbd67dcfcf750a37abbbdba7eb7e8b89e89a`；GET/PATCH session Route Blob `fbf79069fea09b8675d87985e451256dc0238b4c`；session query Route Blob `37b88bfd99fb4034b1d21d6234920f1adc7081e6`；ExploreSession Migration Blob `b7bfe557f9a9fb7b8e62d8cf9d85bd1adc1bad7a`；session manage Migration Blob `e0c1ef5c658f9a8f40c82b7e872c004edbb3a98f`；步骤1.2第十二批路径报告Blob `5ba578dae3ec5eb1fdf82d71329084343f8304ca`。
+- FE：HOME Live feed读取G5摘要，但当前无合格逐卡TypedRef时明确setLiveCards([])；HOME adapter仍从demoCards构造DEMO refs。EXP page把HOME objectRef固定dataMode=DEMO；EXP Live不消费该对象，只以question执行只读检索/空间读取。
+- BE：POST /api/explore/sessions、GET/PATCH /api/explore/sessions/:id、POST /api/explore/sessions/:id/query均存在，但仅为基础会话CRUD/研究调用；origin_snapshot是原始JSON，query Route未把session_id/ContextEnvelope传给runResearch。Live ExploreWorkbench明确不调用会话/路径持久化接口；缺统一ContextEnvelopeV1交接适配、目标端重验和接收确认/拒绝回执。
+- DATA：explore_sessions基础Migration含session_id/intent/origin_snapshot/created_at，管理Migration增加title/archived；POST Route写owner_user_id，GET/PATCH按Owner检查，但本次读取的ExploreSession专属Migration未显示owner_user_id增量；物理Schema/生产映射未核验。Live HOME→EXP未写入最小上下文/恢复记录。
+- B3 §3.7 C-01明确依赖G-02/G-05/X-01/X-02，责任HOME/EXP/Global Experience Owner；H-11/H-12与G-02映射未证。B3要求复用G-05唯一ContextEnvelope和既有入口，只增加交接适配，不新增同义API/事件/Schema/Runtime。
+- 准入结论：`BLINE_ADMIT_C01_HANDOFF_ADAPTER_REQUIREMENTS_ONLY_HOLD_H11_H12_G02`。仅准入C-01 B线交接适配要求；H-11/H-12/G-02未闭合前不实施代码。
+- E2E仅Demo测试定义，Live NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未运行测试/CI/构建，未连接生产数据库，未执行Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署。
+- 同步PLAN V5.85、CURRENT、AUTHORITY_INDEX；本批后累计289/308，19项四字段全空；下一项XWK-002（原始行291）。
