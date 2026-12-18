@@ -8962,3 +8962,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **准入结论：** `KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK`；不新增A/B/C施工。G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持。
 - **执行边界：** 无代码、Schema、DB、Runtime、Production、部署或Provider操作。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.74、AUTHORITY_INDEX；提交后逐文件回读。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百零三批AST-005
+
+- **起始main HEAD：** ff11463ffa76f925c2dd5a3f251186f4914e62df；PLAN V5.74；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** AST-005（策略总表原始行278）；下一项AST-006（原始行279）。
+- **设计依据：** B3 V1.42 §3.3 S-03；KALC §10/§16；DATA_CONTRACT §7/§7.1。第四步I-3矩阵CSV行8判定设计依据完整。
+- **当前FE：** ProjectNotebook含spacetime_candidate类型，但Draft、读取、dirty与保存仅title/text/kind；无专属时空结构字段及source_refs/dependency_refs。
+- **当前BE：** Route允许并透传spacetime_candidate；Repository映射hypothesis、要求可解析来源引用，支持通用Revision/CAS/幂等，但未见专用时空payload校验器或ClaimRevision typed link。
+- **当前DATA：** 通用Studio asset revision可存JSON及refs；历史空间Claim/Evidence为另一组对象，缺少候选Revision与ClaimRevision的typed link。DATA_CONTRACT §7为逻辑语义，不据此推定物理字段已经存在。
+- **准入结论：** `PARTIAL_ADMIT_B_TARGETED_FE_BE_DATA_SPACETIME_CANDIDATE_REMEDIATION_REQUIREMENTS_ONLY`；准入结构化时空候选FE/BE/DATA定点整改要求，不授权代码/Schema/Production实施。
+- **限制：** G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持；不要求单独第三步Production验证不等于生产PASS。普通文字位置不强制坐标；只有GeometryClaim才适用完整空间方法/CRS/控制依据/精度等要求。
+- **合同风险：** AST-003已提出的KALC source_refs与Repository typed ref映射问题作为共享风险引用；本项不另造引用格式，不推定已验证依赖。
+- **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.75、AUTHORITY_INDEX；提交后逐文件回读。
