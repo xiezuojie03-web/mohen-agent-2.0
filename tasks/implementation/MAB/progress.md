@@ -7052,3 +7052,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第七十一批报告、KNO-012策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计78/308；下一项按策略总表原始行序为KNO-013｜认识状态管理。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第七十二批KNO-013
+
+- **起始HEAD：** b90c8da61811efca929e6740cfda06a2709f75a7（main；PLAN V4.35；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** KNO-013｜认识状态管理；策略总表原始行序单项核验；第1类设计依据完整，继承/不新增任务。
+- **依据：** B3 V1.42 §19.17/§19.18；第五批C分类#L99；步骤1.3复核#L77；唯一策略总表KNO-013行。
+- **当前main代码证据：** historical-space-evidence-repository.mjs（Blob ac6a24c522a231838e02b7d6fce70d7095c6ddbb）只对空间Claim将缺失认识状态标为NOT_RECORDED，并将epistemic_status列入缺失物理字段；Admin知识链页面/服务（Blob 4a0711522a17c2bab1cc4319d91fc85174997c8e / 2f3e70a796237235b797a3bc7ad8f2b93bdbc569）只读展示资产/maturity/资格；20261122190000_artifact_revision_claim_revision.sql（Blob 7d099590ef74e2c91eedbf3d274814202005859d）当前私有主张payload不含epistemic_status。
+- **生产与测试边界：** 策略表继承的前序生产观察为97条ClaimRevision均未见epistemic_status键、106实体均candidate、identity_decisions为0；本批未重新查询生产数据库。world-meaning-adapter测试覆盖D03/D04 Adapter，Legacy knowledge-weave测试的discovery_candidates四值枚举不是当前ClaimRevision六状态；本批未运行测试，E2E保持NOT_VERIFIED。
+- **结论：** KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD；不重复补充设计，不新增A/B/C工程任务；不新增物理列/状态表/独立状态服务，不把maturity/Gate/workflow状态合并为认识状态。
+- **限制：** 继承第四步已确认关系，不重复审查；Mapping未建立不推定无依赖。G229=G_HOLD_RETAINED及既有HOLD/NOT_VERIFIED保持；未执行代码、Migration、数据库、RLS/GRANT、Storage、Runtime、Provider、费用、部署或生产操作。
+- **写入：** 第七十二批报告、KNO-013策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计79/308；下一项按策略总表原始行序为KNO-014｜文化实体管理。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
