@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.60｜更新：2026-12-18（UTC+8）
+版本：V4.61｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计102/308项已完成准入核验（含HOLD/KEEP及有限准入）。第九十五批WAT-002｜作品分类发现结论`ADMIT_A_DESIGN_ONLY_LIMITED`：R4/B3已有地方与空间、日常与生活、历史关系三类主题理念，但缺Live分类ID/元数据、来源/权威、标签映射/聚合、精确PublishedWork Revision关联、服务端筛选及空态/异常合同。当前Live Gallery传入空themes、ViewModel将全部作品设为all，PublishedWork/API/SQL无分类字段或查询；Demo样例不算Live。仅准入B3 A线定点补充，不准入代码/Schema/权限/生产/部署。79关系SCOPE_ONLY/RELATION_UNRESOLVED_HOLD、85 NOT_VERIFIED、G229保持。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九十五批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为WAT-007｜章节与片段导航。
+- **步骤1.4｜逐项施工准入：** 进行中，累计103/308项已完成准入核验（含HOLD/KEEP及有限准入）。第九十六批WAT-007｜章节与片段导航保持第1类设计依据完整，结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`。Live章节轴基于精确PublishedWorkRevision的beats；`goTo`先执行`revalidate()`再更新当前章节，切换作品/播放/依据也重验。FE/BE/DATA章节定位链已实现；真实生产跨章节/撤回/刷新恢复E2E仍无法验证。79关系SCOPE_ONLY/RELATION_UNRESOLVED_HOLD、85 NOT_VERIFIED、G229保持。本批无新变化，不新增A/B/C任务，不运行测试或访问生产DB。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第九十六批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为WAT-008｜节目时码与历史时间区分。
 
 
 **施工权限**
@@ -577,3 +577,5 @@ V4.58：步骤1.4第九十三批KNO-005｜L4人文发现与解释完成单项准
 V4.59：步骤1.4第九十四批KNO-023｜局部重算完成单项准入核验，结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`。B3设计完整；D05 P08精准失效分析有代码，P01—P07发布组合未实现，P08不等于局部重算。152条run/68条历史RUNNING为前序历史快照，79关系生产证据HOLD、85触发NOT_VERIFIED、E2E NOT_VERIFIED保持；本批无新变化，不新增A/B/C任务。步骤1.4累计101/308；下一项WAT-002｜作品分类发现。
 
 V4.60：步骤1.4第九十五批WAT-002｜作品分类发现完成单项准入核验，结论`ADMIT_A_DESIGN_ONLY_LIMITED`。R4/B3已有三类主题理念，但缺Live分类ID/元数据、来源权威、标签映射/聚合、PublishedWork精确Revision关联、服务端筛选及空态/异常合同。Live Gallery传入空themes、ViewModel默认all、PublishedWork/API/SQL无分类字段或查询；Demo样例不算Live。仅准入B3 A线定点补充，不准入代码/Schema/权限/生产操作。步骤1.4累计102/308；下一项WAT-007｜章节与片段导航。
+
+V4.61：步骤1.4第九十六批WAT-007｜章节与片段导航完成单项准入核验，结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`。B3/WATCH设计完整；章节轴基于精确PublishedWorkRevision beats，goTo先重验再切章，切换作品/播放/依据也重验。FE/BE/DATA定位链已实现；真实生产E2E仍无法验证。79关系SCOPE_ONLY/RELATION_UNRESOLVED_HOLD、85 NOT_VERIFIED、G229保持；不新增A/B/C任务。步骤1.4累计103/308；下一项WAT-008｜节目时码与历史时间区分。

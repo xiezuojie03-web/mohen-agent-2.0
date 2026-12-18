@@ -7348,3 +7348,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** B线FE/BE/DATA、Schema/Migration/RLS/GRANT、分类写入、索引/缓存/部署及C线生产/Live E2E均未准入。未运行测试、未访问生产DB/Storage。
 - **计数/下一项：** 步骤1.4累计102/308；下一项按策略总表原始行序为WAT-007｜章节与片段导航。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第九十六批WAT-007
+
+- **起始main HEAD：** `0c740d1d03b027f42156f079a151435a48990197`；PLAN V4.60；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-007｜章节与片段导航；第1类设计依据完整；结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`。
+- **共享证据清单：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（原§11.8.2—§11.8.4）；WATCH专业合同V1.1 Blob `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`；策略总表执行前Blob `66b445d06b8e6b0ba78eff9b17c21b0b2dd70442`；WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；Live ViewModel Blob `826700564932bfa27fb961e0ca498e394e5ff455`；publication SQL Blob `898f6b86dd4abeeb226f122328d9f48e677bce1c`；publication.ts Blob `324e529f98f4d121082eba9b9b2f0e34ff9d9a83`；E2E测试Blob `e339545f880e3fe96fbd864056bdff0e566681de`。
+- **核验：** 章节轴基于精确PublishedWorkRevision的beats数组；goTo先调用revalidate，再更新当前章节；切换作品/播放/依据也重验。FE/BE/DATA章节定位链已实现。
+- **生产状态：** 真实生产跨章节/片段定位、切换作品、撤回后导航阻断和刷新恢复E2E无法验证；Playwright目录mock不构成真实生产回执。79关系SCOPE_ONLY/RELATION_UNRESOLVED_HOLD；85 NOT_VERIFIED；G229保持。
+- **结论：** 无新证据/合同/范围变化，不新增A/B/C任务；未运行测试、未访问生产DB/Storage、未发起HTTP/Runtime。
+- **计数/下一项：** 步骤1.4累计103/308；下一项按策略总表原始行序为WAT-008｜节目时码与历史时间区分。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
