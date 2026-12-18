@@ -7418,3 +7418,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Owner决策边界：** 安全默认是“结束会话不等于完成作品”，completion_state默认NOT_DECLARED/UNKNOWN；若要将结束动作解释为完成作品，须另行明确Owner决策，不在本批推断。
 - **计数/下一项：** 步骤1.4累计108/308；下一项按策略总表原始行序为WAT-020｜媒体缺失与权利降级。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百零二批WAT-020
+
+- **起始main HEAD：** `fd04b42351ff6accc98d123104a4b058595d73aa`；PLAN V4.66；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-020｜媒体缺失与权利降级；第4类设计依据部分覆盖；结论`ADMIT_A_DESIGN_ONLY_LIMITED`。
+- **共享证据清单：** 308项能力清单Blob `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；策略总表执行前Blob `09b575871ad9b2a7a4914ac91fc8e0bba866862b`；第四步II-2能力级B3审查矩阵Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（§11.8.4/§11.8.7/W-04）；WATCH专业规范Blob `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`；MOHEN_PRODUCT_EXPERIENCE_CONTRACT Blob `0db641a25048096aa31cf8e557489b5d3d06a536`；KALC Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`；WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；media proxy Blob `1f54c0611d0b27839d4a1dd4719919f112bcf53f`；publication.ts Blob `324e529f98f4d121082eba9b9b2f0e34ff9d9a83`。
+- **核验：** WatchGallery parseMedia只接纳rights快照cleared且具精确代理src/许可的媒资；mediaBlock没有onError或逐项降级状态，媒体为空时只显示通用提示。服务端media proxy每次调用listWatchEligible并检查asset verified、display allowed、original STORED_VERIFIED、hash一致及图片MIME，异常返回404/no-store；该失败关闭应保留。B3/专业合同已规定逐请求rights/资格与失效阻断，但未规定替代字幕/文本的优先级、可用性状态及恢复条件。
+- **准入范围：** 仅A线补充B3 §11.8.4/§11.8.7及MOHEN_PRODUCT_EXPERIENCE_CONTRACT §8：逐项媒体状态、同一精确WorkRevision内合法替代媒资/字幕/文本的优先级、替代内容自身rights、单资产降级、用户提示、可重试与不可重试条件、版本/资格重验及验收用例。保留原代理和rights守卫，不增加第二媒资服务或媒体资产真源。
+- **限制：** 不准入WatchGallery/API/publication代码、Schema/Migration/RLS/GRANT、Storage配置/缓存、生产数据、Runtime或部署；W-04云端Storage/HTTP撤权和缓存行为保持NOT_RUN/HOLD；视频/音频/地图/时间线复杂媒介DEFER；未访问生产DB/Storage、未运行测试、未发起HTTP/Runtime。G229、85、79限制保持。
+- **Owner决策边界：** 不预设新增Owner决策；仅使用同一精确WorkRevision内明确绑定且当前有权展示的替代表达。新增媒体来源、权利范围或跨版本替代须另行审查。
+- **计数/下一项：** 步骤1.4累计109/308；下一项按策略总表原始行序为WAT-021｜公开作品撤权处理。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
