@@ -24,7 +24,7 @@
 
 - **设计：完整。** B3 V1.42与API_TOOL §10.5明确Agent自动处理、Owner待决策、独立专业审核、风险例外四类唯一主队列；primary_queue是责任分流投影，不是业务对象状态，不能增加第五队列。
 - **FE：部分实现。** `AdminWorkbench.tsx` Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586` L1153-L1203固定呈现四队列入口与primary_queue；L920-L940明确Agent task-bound ledger未接入，转派和真实执行仍HOLD，部分Owner/风险队列只读。
-- **BE：部分实现。** `admin-governance-tasks.ts` Blob `d7a6a8a5d1f6c8b5b1f4d9f7f0b7a0b0`（如路径/Blob发生变化，以当前main实际文件为准）从production_runs、studio.delegations、gate_candidates、owner_reviews、research_tasks、invalidation_events投影四类任务；缺Agent task-bound生命周期/外部回执，部分队列动作未接续。
+- **BE：部分实现。** `admin-governance-tasks.ts` Blob `2aa6f680d31f068c4d495a4101b1e071475d7633`从production_runs、studio.delegations、gate_candidates、owner_reviews、research_tasks、invalidation_events投影四类任务；缺Agent task-bound生命周期/外部回执，部分队列动作未接续。
 - **DATA：部分实现。** 各域源表提供真实业务状态；队列分类/计数由查询实时推导，没有另建队列事实表；Agent执行事件账本缺失。
 - **E2E：无法验证。** 未取得Agent任务从自动处理到Owner/独立审核/风险例外跨队列交接、领取/暂停/恢复/关闭和外部回执的完整真实E2E。
 - **结论：** `PARTIAL_ADMIT_B_FOUR_QUEUE_SOURCE_PROJECTION_AND_EXISTING_ACTION_ROUTING; HOLD_AGENT_TASK_BOUND_EVENT_PERSISTENCE`。准入四类队列的真实源投影与既有动作路由；不新增第五队列、Queue表、Runner/Registry或平行Agent任务引擎；Agent task-bound事件账本和新Schema保持HOLD。
