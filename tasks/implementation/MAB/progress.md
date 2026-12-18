@@ -7381,3 +7381,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增A线；不接管STC-02完整EXP Session状态系统；不建第二Session/Watch进度真源；C线生产DB/Storage/HTTP/Runtime/部署未准入；未运行测试或访问生产DB/Storage。
 - **计数/下一项：** 步骤1.4累计105/308；下一项按策略总表原始行序为WAT-013｜带版本起源锚点。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第九十九批WAT-013
+
+- **起始main HEAD：** `3e21220775128a72c41165c895ecdee1d6c32784`；PLAN V4.63；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-013｜带版本起源锚点；第7类证据不足待核实；结论`KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK`。
+- **共享证据清单：** 308项能力清单Blob `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`（WAT-013能力定义）；第五批C分类来源Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；WATCH专业合同V1.1 Blob `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`；EXP体验合同Blob `9d001366ffaf8a262abc7883cc5885e0e15bc495`；WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；ExploreSession create API Blob `ab46bbd67dcfcf750a37abbbdba7eb7e8b89e89a`；return API Blob `825ddb37c4eb4e0a62a93285ac70dd96973e36eb`；ExploreSession schema Blob `b7bfe557f9a9fb7b8e62d8cf9d85bd1adc1bad7a`。
+- **核验：** 能力清单要求主体、对象Revision、状态/版本、时间、来源/审计的版本化起源锚点业务记录；B3存在通用C-03交接合同，但未找到WAT-013能力ID级独立条款或明确Mapping。当前Watch adapter仅有work/revision typed ref和本地ReturnAnchor；ExploreSession origin_snapshot可作为潜在载体，但没有证据证明完整满足WAT-013业务记录契约。
+- **结论：** 保持第7类证据不足待核实；不新增A/B/C任务，不判为设计缺项/工程缺陷，不推定无依赖。WAT-012 B线准入不自动覆盖WAT-013。
+- **待补证条件：** 精确能力级B3条款/Mapping关系，或直接证明WAT-013业务记录的代码/API/Schema/持久化回执，含主体、精确Revision、章节/片段、状态版本、时间、来源与审计关系。
+- **计数/下一项：** 步骤1.4累计106/308；下一项按策略总表原始行序为WAT-018｜进入Personal Space。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
