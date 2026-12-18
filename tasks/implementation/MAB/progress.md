@@ -7472,3 +7472,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不修改WatchGallery/Beat/WorkRevision/API/媒体代理/Schema/Migration/RLS/GRANT/Storage/生产数据/部署；不执行生产媒体请求、不访问生产DB/Storage、不运行测试、不发起HTTP/Runtime。H-03/H-04/H-05、W-04、D-01及G229/85/79限制保持。
 - **计数/下一项：** 步骤1.4累计112/308；下一项按策略总表原始行序为WAT-006｜播放控制。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百零六批WAT-006
+
+- **起始main HEAD：** `cc9c0afe6dc86e69f411d788dae63b846acf62df`；PLAN V4.70；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-006｜播放控制；第6类生产证据HOLD；结论`PRODUCTION_EVIDENCE_PATH_DEFINED_KEEP_HOLD`。
+- **继承证据：** 第四步第二批B G5资格与Studio正式发布审查明细Blob `252198e5692f1a06198bb2850cd02cb596e455c1` L122；策略总表执行前Blob `669dd6883ef619d860bb301bce31e8cdb8d95a15`；B3 V1.42 §11.8.6/§11.8.7。
+- **当前main代码证据：** WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`（playing/current本地状态，自动推进，未调用API-081）；API Route Blob `bacbfd73ff4af3a0118d7ab9e1aca0a85075d8f7`（GET/POST Owner+Work+Revision playhead）；KAD1迁移Blob `0ad5228266f5226aa89341801e0cce014c15b945`（文件明确DESIGN TARGET, NOT APPLIED）。
+- **核验：** 前端播放/暂停/自动推进存在；API-081读写代码存在但未被播放器调用；KAD1目标迁移未应用声明不构成生产Schema证据。真实播放/暂停/继续/重播、playhead写入与恢复、刷新后恢复、Owner/Revision隔离和撤权停止消费的生产E2E回执缺失。历史B3只读观察的三列物理Schema不冒充本次实时生产查询。
+- **准入范围：** 只定义C线补证路径：在独立授权、迁移部署确认、播放器/API实际接线后，使用真实用户/Session与精确WorkRevision采集播放状态、POST/GET进度、刷新恢复、Owner/Revision隔离、撤权停止消费、只读DB前后状态和真实Runtime回执；由M5/WATCH/API/DB/Security责任方复核。
+- **限制：** 不运行测试、不发起生产HTTP/Runtime、不登录生产账户、不读取/修改生产DB/Storage、不应用KAD1迁移、不修改代码/API/Schema/Migration/RLS/GRANT/生产数据/部署；不重分类为A/B工程任务；85 NOT_VERIFIED、79生产证据HOLD、G229及H-03/H-04/H-05保持。
+- **计数/下一项：** 步骤1.4累计113/308；下一项按策略总表原始行序为WAT-010｜阅读进度。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
