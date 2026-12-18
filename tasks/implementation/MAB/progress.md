@@ -8725,3 +8725,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计252/308；39项历史断档39/39完成；策略表56项四字段全空；下一项MOH-010（原始行254）。
 - **检查：** 未修改代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百八十九批MOH-010用户意图理解B线整改路径补证与准入核验
+
+- **起始main HEAD：** 62d5f1b3e71c5867701b27b5251ceab41a47f688；PLAN V5.58；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN 43051a286a7c0ff60da2ec80dbeb6a31b2dc3ec0；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 5964fa2a370781288c376e1cbd36807f4e8d78ef；CURRENT cb24322cf0476f906019cc450450a2184913453f；策略总表 86ce3f07b5d6fef9bcbc557eb4a5c96a318bda30；第二步主判定矩阵 fead5f3d4d94982a3d29b227711374bcdffb8ffd；第四步II-1矩阵 ac7a7a588f87de50ee4d0dd74717068da0b1c2bc。
+- **原始顺序：** MOH-010（原始行254）。
+- **FE：** MohenHost Live提交未发送；Demo仅传原文至模拟任务，未做真实理解。
+- **BE：** /api/mohen/ask调用runResearch但不提供Ledger/StudioContext，requireResearchPrerequisites要求Ledger/资格/Provider或settledUnderstanding，故该入口按代码逻辑会HOLD；Studio research-tasks另有Owner/Project/brief/Ledger/Receipt/Checkpoint链，但不是全局Host。
+- **Agent Runtime：** understand.ts提供L0确定性与可选L1 LLM理解；当前意图类只有relation/evidence/temporal/present/place/unknown。AgentCapabilityRouteRequestV1是目标路由合同，不代表已应用。
+- **DATA：** Studio任务checkpoint可持久化decision（含Understanding）；全局Host无意图版本/用户纠正连续记录。ExperienceState.intent属于TARGET_NOT_APPLIED合同。
+- **准入结论：** B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY；B代码实施HOLD，等待正式独立Reviewer、依赖和Runtime专项授权。
+- **限制：** 86 NOT_VERIFIED、G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持。
+- **状态：** 步骤1.4正式累计253/308；39项历史断档39/39完成；策略表55项四字段全空；下一项MOH-011（原始行255）。
+- **检查：** 本批未调用Provider、未运行Endpoint/测试/E2E/生产操作；未修改代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/部署。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
