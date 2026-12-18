@@ -8557,3 +8557,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计237/308；39项历史断档正式完成33/39、剩余6项；策略表71项四字段全空；下一项STD-D01（原始行176）。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十八批STD-C11单项施工准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百七十九批STD-D01/D04双项
+
+- **起始main HEAD：** 51a1a43efdfcdcd5af7b2af27baf4835e130b9ee；PLAN V5.47；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** PLAN 7904ab658d4a1e7634e48276fe5630dff2017df5；AUTHORITY_INDEX 6ae0cc66c796a84b7c3b3bd6aeafb345bfc7b182；CURRENT dbec6d12fa00637d619c36612077a8527c857d13；progress 9eb17a2ebcf6c99a7e06aab9e2c7ff9962fe6475；策略总表 f72dd633f63a1a5e845ab1f9201152ce6b5c1fe3；B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee。
+- **原始顺序：** STD-D01（176）→ STD-D04（177）；按策略表原始行序核验，未提前执行D06/D07。
+- **STD-D01：** B3 V1.42 B3-CL-STUDIO-001 §3.3交付E完整定义预检对象、资格/权利、缺失项、刷新/补齐、精确Revision授权提交及失败关闭；策略表仍第4类/A线但specific_execution_task明确不安排A线并提出第5类候选。步骤1.3已关闭，准入HOLD_CLASSIFICATION_AND_WORKSTREAM_INCONSISTENCY_NO_A_B_ADMISSION，不静默改类或越过A/B。
+- **STD-D04：** U4提交按钮、精确Revision、submitWork、formalSubmit及append-only SubmissionSnapshot/G5/rights复核已存在；但submissions Route未启用ownerOnly，默认资源访问授权可包含Operator；持久化函数仅记录submitted_by而未验证当前Owner。准入B线定点整改：Route和持久化层强制当前作品/项目Owner授权及submitter绑定；复用现有字段/快照，不新增Schema/第二账本，保持ST-09审核/发布分离。
+- **工程证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；stages Route de1ebd3b9b40ecab2a20d2b11b738e4b9a427cb3；submissions Route fe9d3e3b412e0415b5f2406a7410a499ed2f80d9；guard.ts d97bb1ff003c0cce2c334b7183ba7d9479678d9d；publication.ts 324e529f98f4d121082eba9b9b2f0e34ff9d9a83；formal-publication-chain.ts 4962b42216ca79705d8a575953745875937ab527；ST-08 migration 18bb2477bb0290c96b8940bf63455508d1328aea；ST-09 migration 713820ed6b845d60d668ac2adc359c397f4ce8df。
+- **限制：** D01的86 NOT_VERIFIED/79关系HOLD/G229/E2E保持；D04的86 NOT_VERIFIED/79关系HOLD/A_G待核实/G229/E2E保持。未运行测试/E2E/生产操作，未修改代码、数据库、权限、Runtime或部署。
+- **策略表：** 仅更新STD-D01/D04各自四个步骤1.4字段，共8个单元格；308项数据记录、39列、原始顺序及其他字段不变。
+- **状态：** 步骤1.4正式累计239/308；39项历史断档正式完成35/39、剩余4项；策略表69项四字段全空；下一项STD-D06（原始行178）。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十九批STD-D01_D04双项施工准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
