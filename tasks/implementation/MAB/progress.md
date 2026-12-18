@@ -6784,3 +6784,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入范围：** 第五十二批报告；策略总表EXP-006四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
 - **计数与下一项：** 步骤1.4累计58/308；下一项按策略总表原始行序为EXP-007｜地图与空间线索。
 - **提交纪律：** 本记录保存提交前HEAD与证据Blob；本批自身提交SHA由Git历史外部核验，不回填本记录或批次报告。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第五十三批EXP-007/EXP-008
+
+- **起始HEAD：** 70ce1b384eb42fb090b4fef8a07eae5017a03c3a（main；PLAN V4.16；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** EXP-007｜地图与空间线索；EXP-008｜历史地图与原图叙事。按策略总表原始行序连续两项组成小批次；共享分类来源，逐项独立判断。
+- **前序继承：** 第五十二批EXP-006已完成并回读，起始累计58/308；EXP-007、EXP-008四个步骤1.4字段此前均为空。
+- **共享来源：** 第四步第五批C分类报告Blob d8c323319925dca6554a87a22e3d4657b68a6186第57行EXP-007、第58行EXP-008，分别确认无领域01/02直接证据、无能力ID级精确B3条款、无可验证Mapping，均属第7类证据不足。B3 V1.42 Blob 7a82f6410396a44193484311eafc095c3b4c95ee未出现两项能力ID/名称；通用X-04/SpatialSurface不能替代能力级Mapping。
+- **EXP-007独立结论：** KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED。既有FE/BE/DATA部分实现观察不升级为能力级工程缺陷或施工任务。
+- **EXP-008独立结论：** KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED。HistoricalMapNativeSurface占位及原件/空间数据模型不证明能力级设计、合格原图消费或Live E2E。
+- **限制：** 两项均保持跨域关系/来源范围未闭合，不得推定无依赖；G229 G_HOLD_RETAINED；85 NOT_VERIFIED；保留时间边界；Live E2E NOT_VERIFIED。未搜索相似代码，未运行测试，未访问生产DB/Runtime。
+- **写入范围：** 第五十三批双能力报告；策略总表EXP-007/EXP-008各自四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
+- **计数与下一项：** 步骤1.4累计60/308；下一项按策略总表原始行序为EXP-009｜地图与时空比较。
+- **提交纪律：** 本记录保存提交前HEAD与证据Blob；本批自身提交SHA由Git历史外部核验，不回填本记录或批次报告。
