@@ -6842,3 +6842,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入范围：** 第五十六批报告；EXP-011策略表四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
 - **计数与下一项：** 步骤1.4累计63/308；下一项按策略总表原始行序为EXP-013｜发现与解释呈现。
 - **提交纪律：** 本记录保存提交前HEAD与证据Blob；本批自身SHA由Git历史外部核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第五十七批EXP-013
+
+- **起始HEAD：** 502fb653d78b37c70588f41bed0d7a3483973a68（main；PLAN V4.20；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** EXP-013｜发现与解释呈现；策略总表原始行序下一项，四个步骤1.4字段此前为空，单项核验。
+- **设计依据：** B3 V1.42 §11.4.4/§11.4.9/§11.4.12/§11.4.13；MHKA-04 D04/L4/G4；KALC §1/§10/§13 humanistic_insight；G5只读消费边界。
+- **FE：** ProductionDiscovery Blob 95bffe13f5c1e56a154012f013e9da7616f9449c展示G5故事种子并标“解释/尚未证实”及openQuestions，但属Jinze专用；ExploreWorkbench Live Blob d03155de1620c57046b149f6f838a516daabc015仅显示G5关键词材料列表和空间证据。FE部分实现。
+- **BE：** retrieve.ts Blob 79ba042c6966a2e49d0f2f250c7b4d3fb9e8c8b9及read-model-bridge Blob 020b40af3123211432e81959641cc57f832bfc07可读G5 story_seeds/present_connections/openQuestions/evidence；现有POST /api/explore/sessions/:id/query Blob 37b88bfd99fb4034b1d21d6234920f1adc7081e6调用runResearch但Live页面未调用。BE只读基础存在，Agent/Session flow不准入。
+- **DATA：** read_model.story_seeds/world_projections.present_connections/openQuestions/evidence_pointers有G5资格过滤；未形成Live发现/解释/反证/未决问题修订与来源链。DATA部分实现。
+- **E2E：** stc02-c01-home-exp-journey Blob 0acf9a7ec3576afa0f27031fbf8c3e0bfdf0617a是Demo模式，不访问Live API/DB/Provider。Live E2E NOT_VERIFIED；本批未运行测试。
+- **结论：** PARTIAL_ADMIT_B_FE_DATA_G5_READONLY_DISCOVERY_EXPLANATION_INTEGRATION; HOLD_BE_RESEARCH_AGENT_QUERY_AND_SESSION_DEPENDENT_FLOW; KEEP_H12_G229_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED。
+- **限制：** H-12 Session/Focus/Trail/Branch/Observation持久化HOLD；不调用Research Agent/Provider/Runtime；G229 G_HOLD_RETAINED；85 NOT_VERIFIED；今日联系不得改写成历史关系；G4/L4与G5/L5资格不得混同；Live E2E NOT_VERIFIED。
+- **写入范围：** 第五十七批报告；EXP-013策略表四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
+- **计数与下一项：** 步骤1.4累计64/308；下一项按策略总表原始行序为EXP-026｜EXP与WATCH交接。
+- **提交纪律：** 记录提交前HEAD与证据Blob；本批自身SHA由Git历史外部核验，不回填。
