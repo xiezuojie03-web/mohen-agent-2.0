@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.93｜更新：2026-12-18（UTC+8）
+版本：V4.94｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计143/308项已完成准入核验。第一百二十七批STD-006｜唯一全局墨痕对话结论`HOLD_P1_02_E04_RUNTIME_AUTHORIZATION_AND_TRIGGER_UNDETERMINED; NO_A_B_C_ADMISSION; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD`。全局Host UI/Adapter/Demo及Live诚实未接入状态存在；Live Runtime事件接线尚未取得P1-02/E-04专业授权，BE仅部分实现、DATA持久化无法验证；不释放Runtime/持久化B线，不以独立问答API或Demo代替Live闭环。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十七批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为STD-007｜研究进展与状态。
+- **步骤1.4｜逐项施工准入：** 进行中，累计144/308项已完成准入核验。第一百二十八批STD-007｜研究进展与状态结论`HOLD_CLASSIFICATION_AND_WORKSTREAM_INCONSISTENCY_NO_A_B_ADMISSION; KEEP_85_NOT_VERIFIED; KEEP_79_RELATION_HOLD`。B3/Studio规范已定义ResearchTimeline、Task/Event/Status、Checkpoint、Receipt和RecoveryPanel，不重复补图；但策略行仍为第4类/A主线，specific_execution_task又明确不安排A线并提出步骤1.3重分类候选，分类/责任/任务不一致，步骤1.4不静默改写、不释放A/B任务。85 NOT_VERIFIED、79关系生产证据HOLD继续。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十八批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为STD-009｜研究与作品双输出。
 
 
 **施工权限**
@@ -645,3 +645,6 @@ V4.92：步骤1.4第一百二十六批STD-005｜项目资料抽屉保持第7类�
 
 
 V4.93：步骤1.4第一百二十七批STD-006｜唯一全局墨痕对话完成单项准入核验。B3设计依据完整，当前Host UI/Adapter/Demo及Live NOT_CONNECTED状态已实现；Live Runtime事件接线尚未取得P1-02/E-04专业授权，BE仅部分实现、DATA持久化无法验证，结论`HOLD_P1_02_E04_RUNTIME_AUTHORIZATION_AND_TRIGGER_UNDETERMINED; NO_A_B_C_ADMISSION; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD`。不释放Runtime/持久化B线，不以即时问答API或Demo代替Live闭环。报告及策略表四字段已写入；步骤1.4累计143/308，下一项为STD-007｜研究进展与状态。
+
+
+V4.94：步骤1.4第一百二十八批STD-007｜研究进展与状态保持`HOLD_CLASSIFICATION_AND_WORKSTREAM_INCONSISTENCY_NO_A_B_ADMISSION; KEEP_85_NOT_VERIFIED; KEEP_79_RELATION_HOLD`。B3/Studio规范已定义ResearchTimeline、Task/Event/Status、Checkpoint、Receipt和RecoveryPanel，不重复补图；策略表第4类/A主线与specific_execution_task“不安排A线、步骤1.3重分类候选”冲突，步骤1.4不静默改写、不释放A/B任务。85 NOT_VERIFIED、79关系生产证据HOLD保持。报告及策略表四字段已写入；步骤1.4累计144/308，下一项STD-009｜研究与作品双输出。
