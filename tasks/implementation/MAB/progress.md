@@ -8790,3 +8790,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 正式累计256/308；39项历史断档39/39完成；策略表52项四字段全空；下一项MOH-014（原始行258）。
 - **检查：** 未修改应用代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜步骤1.2第九批MOH能力路径映射纠偏（不改变步骤1.4完成数）
+
+- 复核发现第九批V0.1路径报告中MOH-011名称写作“Demo任务执行”（正式策略名“建议与用户确认”）；MOH-012被写作“跨面上下文交接”（该能力实际为“受授权动作执行”）；MOH-014被写作“用户确认后执行”（该能力实际为“上下文恢复”）。
+- 对照第二步主矩阵row255—258、第四步II-1矩阵row18—20和策略总表，正式能力ID/名称一致；错误在步骤1.2第九批路径报告的三行能力名称/代码路径映射，不是策略表能力ID顺序。
+- V0.2仅纠正MOH-011/012/014三行；MOH-012改为Host Live HOLD、六Adapter空allowedActions、M5 Studio受控生产Route/Runner/Delegation/Receipt路径；MOH-014改为MohenHost Demo恢复UI、host-context requestHandoff/returnToOrigin、DemoSession sessionStorage、ContextEnvelope/ReturnAnchor路径；其余七项不变，MOH-013不属于第九批范围。
+- 策略总表同步修正MOH-012的FE/BE/DATA/unresolved_issue、MOH-014的FE/BE/DATA/unresolved_issue；MOH-011/012/014的source_lineage及evidence_gap_type改指V0.2；MOH-012步骤1.4报告定位保持有效。
+- AUTHORITY_INDEX第九批报告入口更新为V0.2；CURRENT增加纠偏说明；旧V0.1保留历史。
+- 本次不改变308项分类、任何step1.4四字段、正式完成数256/308、剩余52项、下一项MOH-014；不修改代码/API/Schema/DB/RLS/GRANT/Storage/Runtime/生产数据/部署，不运行测试或生产操作。
