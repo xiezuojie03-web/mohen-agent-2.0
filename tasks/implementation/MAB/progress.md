@@ -7734,3 +7734,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不创建Export/Deletion API、Job、表或文件存储；不应用生产Migration，不改生产Schema/RLS/GRANT，不访问生产DB/Storage，不执行生产HTTP/Runtime，不部署。
 - **计数/下一项：** 步骤1.4累计139/308；下一项按策略总表原始行序为PER-025｜跨面体验恢复。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百二十四批PER-025
+
+- **起始main HEAD：** `a6b8e33d44318183c9c840a3f4fa637ca6bcee75`；PLAN V4.89；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-025｜跨面体验恢复；继承C类“证据不足，待核实”。
+- **依据：** 第四步全平台补充第五批C联合能力映射与B3七类分类Blob `d8c323319925dca6554a87a22e3d4657b68a6186` L77；308项策略总表PER-025行。
+- **结论：** `HOLD_C_CAPABILITY_LEVEL_B3_AND_MAPPING_UNVERIFIED`。该项没有当前B3稳定条款ID、能力级设计依据未完成、Mapping关系未建立；不能判断其是独立跨面恢复、PER-008—PER-011 Resume能力的重复/上位能力，还是不同工作面间的其他体验迁移。
+- **工程证据：** Personal workface adapter仅返回Personal自身`/personal`和当前viewKey锚点；没有统一HOME/EXP/WATCH/Studio恢复动作。现有PersonalSave/Collection/ActionNote typed refs、ExploreSession origin_snapshot、WatchSession work/revision/playhead、Studio Project/Task/Revision仅证明各源对象/锚点存在；没有PersonalResumeLink统一恢复目标/状态；E2E无法验证。
+- **边界：** 不因主题相似把PER-025并入PER-008—PER-011；不启动A/B线实现，不新建跨面Route/Service/Schema，不重开B3全局结构。仅在已有授权的能力级证据复核中取得精确B3条款、Mapping边及能力定义。
+- **生产状态：** G229继续G_HOLD_RETAINED；第三步85/86状态保持原值；不制造生产事件、不进行生产读取/测试。
+- **计数/下一项：** 步骤1.4累计140/308；下一项按策略总表原始行序为PER-001｜个人空间入口。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。

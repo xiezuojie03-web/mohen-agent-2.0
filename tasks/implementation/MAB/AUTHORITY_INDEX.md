@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.89是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V4.90是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -76,18 +76,18 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V4.89及唯一策略总表原始行序，已完成139/308项，下一项PER-025｜跨面体验恢复。
+- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V4.90及唯一策略总表原始行序，已完成140/308项，下一项PER-001｜个人空间入口。
 
 
-### 4.3 进行中｜PLAN V4.89 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V4.90 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 139/308项已完成；第一百二十三批PER-022/PER-023均完成准入判断并保持A线点状设计补充HOLD。
-- **PER-022｜个人数据导出：** `HOLD_A_POINT_DESIGN_SUPPLEMENT_REQUIRED`。缺少ExportRequest/ExportJob、导出范围/字段/源模块权限、格式/加密/交付、下载有效期/撤销、任务状态/失败恢复/审计合同；PersonalDataGrant是Agent/Provider访问授权，不是用户数据导出。
-- **PER-023｜个人数据删除/关系清理：** `HOLD_A_POINT_DESIGN_SUPPLEMENT_REQUIRED`。缺少数据分类与删除范围、软/硬删除、保留期限/法律冻结、关联关系/跨模块级联、源模块删除请求、Grant撤回、审计Receipt、幂等/失败重试/恢复窗口合同；单条札记软删除不代表个人数据删除。
-- **共同边界：** 不启动A/B线工程实现，不创建Export/Deletion API、Job或数据表；只在既有授权的能力级点状设计补充中定义必要合同，不重开B3全局结构。
-- **限制：** 不以第三步86状态决定设计完整性；既有85/G229/86字段保持不变；不读取/操作生产个人数据，不应用生产Migration/Schema/RLS/GRANT，不部署。
-- **下一项：** 严格按唯一策略总表原始行序进入PER-025｜跨面体验恢复。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十三批2项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 140/308项已完成；第一百二十四批PER-025跨面体验恢复已完成准入判断并保持C类证据HOLD。
+- **当前结论：** `HOLD_C_CAPABILITY_LEVEL_B3_AND_MAPPING_UNVERIFIED`。第四步第五批C分类为7类证据不足；当前无能力级B3稳定条款ID、无已验证Mapping关系边、无Personal跨面恢复动作服务，E2E无法验证。
+- **边界：** PersonalSave/Collection/ActionNote的typed refs、ExploreSession origin_snapshot、WatchSession playhead、Studio Project/Task/Revision只证明各源对象/锚点存在，不证明统一跨面恢复合同。不得与PER-008—PER-011 Personal Resume索引/源适配器自动合并。
+- **处理：** 不准入A/B线实现；只在已有授权的能力级证据复核中补齐精确B3条款/Mapping边/能力定义，不重启全局B3结构审查。
+- **限制：** G229继续G_HOLD_RETAINED；第三步生产证据状态不变；不制造生产事件、不执行生产读取/测试，不改生产Schema/RLS/GRANT，不部署。
+- **下一项：** 严格按唯一策略总表原始行序进入PER-001｜个人空间入口。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十四批1项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
