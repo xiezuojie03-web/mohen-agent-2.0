@@ -9056,3 +9056,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - AST-003报告明确B3-CL-STUDIO-001仅为Studio总体体验边界，不是能力专属稳定条款ID。
 - AST-009/AST-011报告移除不适用的B3-CL-UX-001能力Mapping表述，统一回到B3 V1.42 §3.3 S-04及KALC §10/§16的能力级章节/专业合同定位。
 - 策略表current_B3_stable_clause_id保留批前占位值；不伪造能力专属稳定条款ID。准入结论、四字段、284/308计数和下一项AST-015均不变。详见策略总表元数据列语义修复记录。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百零九批AST-015
+
+- **起始main HEAD：** 7dafa822ccbbfc9e78be5e3b41c94426abec52cd；PLAN V5.81；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** AST-015（策略总表原始行286）；下一项AST-001（原始行287）。
+- **设计依据：** B3 V1.42 §3.3 S-03/S-04；KALC §10/§16；II-1矩阵CSV行33判定设计依据完整。
+- **FE：** Studio资产抽屉明确未接入资产只读投影，缺跨对象关联/影响清单。
+- **BE：** Operator invalidation request与governance revoke Route均调用legacy revokeGate wrapper，固定INDEPENDENT_GATE_REVOCATION_REQUIRED/503；独立Gate authority repository要求独立Reviewer/最小权限signer/精确auditId和requestId；computePreciseInvalidation只算影响，不写Gate裁决。
+- **DATA：** 已实现并保持：studio资产与publication WorkRevision分离；FK restrict不级联删除；Gate撤销按dependency_snapshot递归失效下游资格但保留源研究资产。
+- **准入结论：** `PARTIAL_ADMIT_B_TARGETED_FE_BE_CROSS_OBJECT_IMPACT_AND_INDEPENDENT_GATE_REVOCATION_ENTRY_REMEDIATION_REQUIREMENTS_ONLY`；只准入FE/BE，DATA不重复施工；当前503 HOLD必须保持至独立Gate authority接通。
+- **限制：** 86 PASS仅原观察范围、KEEP_EXISTING_PASS_NO_RETEST；G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持。
+- **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.82、AUTHORITY_INDEX；提交后逐文件回读。
