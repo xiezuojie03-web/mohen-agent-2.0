@@ -7038,3 +7038,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第七十批报告、KNO-009策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计77/308；下一项按策略总表原始行序为KNO-012｜证据与反证并存。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第七十一批KNO-012
+
+- **起始HEAD：** 0e723ed7adbc5dc8290cd7cbec8f9d34409045fe（main；PLAN V4.34；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** KNO-012｜证据与反证并存；策略总表原始行序单项核验；第1类设计依据完整，继承/不新增任务。
+- **依据：** B3 V1.42 §19.16/§19.18；第五批C分类#L98；步骤1.3复核#L76；唯一策略总表KNO-012行。
+- **当前main代码证据：** evidence-bridge-repository.mjs（Blob fe5de842b9c0fb24dcb10b2ff237e89e633494dd）和20261102145410_mab_m2_evidence_bridge.sql（Blob 2026eee38c139d2befc22904e12b7d1726b1a65f）允许supports/contradicts/contextualizes并按精确ClaimRevision建立私有候选链接，返回UNASSESSED；Admin KnowledgeChainAssets/服务/GET Route（Blob 4a0711522a17c2bab1cc4319d91fc85174997c8e / 2f3e70a796237235b797a3bc7ad8f2b93bdbc569 / c2c05ec51cf5a9e3516e5b8092d13ae1ff294604）为只读资产目录，未形成证据争议并列呈现闭环。
+- **生产与测试边界：** 策略表继承的前序生产观察为7条ClaimEvidenceLink均supports，未见contradicts/contextualizes；本批未重新查询生产数据库。隔离集成测试（Blob b4d00920a1f522e6c4e1b32bc54a9e2c4552f2e2）存在但只用supports样本；本批未运行测试，E2E保持NOT_VERIFIED。
+- **结论：** KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD；不重复补充设计，不新增A/B/C工程任务；不新建EvidenceLink/Provenance/Conflict平行数据真源。FE展示、来源独立性、冲突治理及消费者闭环缺口继续继承。
+- **限制：** 不签发G2/G3，不解除G229=G_HOLD_RETAINED及既有HOLD/NOT_VERIFIED；未执行代码、Migration、数据库、RLS/GRANT、Storage、Runtime、Provider、费用、部署或生产操作。
+- **写入：** 第七十一批报告、KNO-012策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计78/308；下一项按策略总表原始行序为KNO-013｜认识状态管理。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
