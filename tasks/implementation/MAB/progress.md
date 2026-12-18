@@ -8147,3 +8147,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增来源/关系图、权利矩阵、ImpactAssessment表/Schema/API或第二资产库；不把代码差异自动升级为设计缺项/工程缺陷；85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
 - **计数/下一项：** 步骤1.4累计178/308；唯一策略表原始行序下一项`ADM-019｜用户详情`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百五十六批ADM-019/ADM-020及策略表历史字段修复
+
+- **起始main HEAD：** `31b606eccdf6406d18ed58c0b8ad3f16a2176e19`；PLAN V5.21；TASK_EXECUTION_PROTOCOL V0.5。
+- **批次组织：** ADM-019用户详情、ADM-020等级申请处理是原始行序中连续的Admin用户/身份/等级域两项；共用B3-CL-ACC-001、Admin屏幕补充§3.5、SECURITY_ACCESS/API_TOOL合同及Owner PD-01，但逐项独立核验。下一项ADM-024为质控规则管理，不为凑3—5项而合并。
+- **ADM-019：** 第5类、设计依据完整；Admin只展示账户列表，/api/admin/users仅返回listAccounts，/api/admin/access-governance为全局权限快照，缺按用户聚合详情。准入`ADMIT_B_LINE_READ_ONLY_USER_DETAIL_PROJECTION_REUSE_IDENTITY_ACCESS_SOURCES; NO_NEW_SCHEMA_OR_WRITES; E2E_NOT_VERIFIED`。复用Principal/Account/Session/Membership/Grant/Invite/Request/Event真源，不建第二身份库。
+- **ADM-020：** 第4类、设计依据部分覆盖。SECURITY_ACCESS §12/API_TOOL §10.2定义ProductLevel语义和申请/审核回执最低边界，Owner PD-01确定岗位—权责—账户审批责任；但专属申请对象/状态机、申请条件、审批角色、决定理由/有效期/撤销/审计及API回执未闭合。仅部分准入A线合同补充`PARTIAL_ADMIT_A_PRODUCTLEVEL_APPLICATION_CONTRACT_ONLY; HOLD_B_LINE_UNTIL_A_REVIEW_AND_INDEPENDENT_REVIEW`，B线HOLD；不重复提交已裁决的产品方向。
+- **共享来源：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；Admin屏幕补充Blob `adf2b93171b418bdfec640851cbcc23637a21012`；SECURITY_ACCESS Blob `98839d2246689c31f6afcf36870119ff75db1802`；API_TOOL Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`；Owner PD-01 Blob `6f556dd6dba9ce815373b47a8d5ec3e0b48ca25b`；AdminWorkbench Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586`；Admin users Route Blob `4131fd45574a4e91d9c8c84fc8696cc11ab27d98`；admin-overview Blob `d0ddf17b2e8a7331a00a34e36adb74e60e47c982`；access-governance Route Blob `6554733091dda93908a6226344f96dd581950d22`；admin-access-governance Blob `69d654e71795ef93885436f5cdea6a91849554fe`；Principal mapping migration Blob `713fe193bf68f0d8e97a6c0895ff4c3200d716f7`；Admin-14 migration Blob `0a4ab07f33e5a98df4e7402c0b182239c1939979`。迁移文件本身不证明生产已应用。
+- **历史策略表修复：** 21条旧记录字段结构修复。DLG-002/003/007/008/009/004/005/006及KNO-008/009共10条原有status/scope/report，按各自原批次报告补回缺失hold并将report归回report_locator；STD-R12/R13/R14/I09/C06/C09/C13/D08/R15/R16及ADM-007共11条原有四个步骤1.4值因内部引号未转义落在额外列，按原顺序移回正式四列并重新转义。历史结论、范围、限制不变。
+- **完整性回读目标：** 308个唯一能力ID、309行（含表头）全部39列；步骤1.4正式准入状态180项，与当前累计180/308一致。
+- **限制：** ADM-019不新增身份/详情Schema、Migration、RLS/GRANT或写服务；ADM-020未完成A线补充和独立复核前不做B线代码/Schema/生产施工。85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
+- **计数/下一项：** 步骤1.4累计180/308；唯一策略表原始行序下一项`ADM-024｜质控规则管理`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
