@@ -7149,3 +7149,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计85/308；下一项按策略总表原始行序为KNO-020｜版本化资产身份。
 - **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
 
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第七十九批KNO-020
+
+- **起始HEAD：** `0fae894f7f6a68a67763f12a762b7dcb9e5f8627`；PLAN V4.42；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** KNO-020｜版本化资产身份；第5类工程实现缺陷但设计依据完整；结论`ADMIT_B_TARGETED_REMEDIATION_FE_BE_DATA_E2E_NOT_VERIFIED`。
+- **共享证据清单：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；KALC §4—§7 Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`；策略总表执行前Blob `7638aca031c790c951eb551eeaf267bbc5e801ea`；`studio-asset-repository.mjs` Blob `ba22cff59f0da30ebebe5cf904586230bcbdc65b`；`KnowledgeAssetInspector.tsx` Blob `dbfa76f0589dff5d9e8bbdd07e584744b6b81464`；`KnowledgeChainAssets.tsx` Blob `4a0711522a17c2bab1cc4319d91fc85174997c8e`；Studio资产Migration Blob `09dff5192c36cba73b1fabc8254ab900501c070`；单元测试资产Blob `4548d64487815c5c410d1ce70be5b055d8fb4eea`。
+- **核验：** Studio AssetHead/Revision、CAS/幂等/Hash及Owner/Project范围已有实现；FE/BE/DATA部分实现。Migration支持payload与payload_storage_ref互斥，但当前Repository没有显式解析外部payload；FE未显示external payload/Hash完整状态。历史快照137/138、47/91、1条非空dependency_refs只继承，不作实时判断。
+- **准入：** FE-1现有Studio资产版本检视补强；BE-1现有Repository外部payload受控读回/字节数/Hash/TypedRef引用解析；DATA-1既有Head/Revision/Storage/依赖完整性核验；E2E-1整改后独立验收，当前NOT_VERIFIED。
+- **架构边界：** Studio AssetRevision、world.claim_revisions、WorkRevision/PublicationSnapshot各守唯一真源；来源/证据谱系、world.dependency_edges领域修订依赖、Gate dependency_snapshot资格依赖三图分离；不建第二资产库/Revision系统/依赖图。
+- **限制：** 本批仅准入整改范围，不实施代码/数据库/Storage/Schema/Migration/权限/生产数据操作；79关系生产证据HOLD、85 NOT_VERIFIED、G229与专业Gate限制保持；不运行测试。
+- **计数/下一项：** 步骤1.4累计86/308；下一项按策略总表原始行序为KNO-026｜研究读取与公开消费分离。
+- **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+

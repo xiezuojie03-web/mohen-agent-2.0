@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.42｜更新：2026-12-18（UTC+8）
+版本：V4.43｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计85/308项已完成准入核验（含HOLD/KEEP及有限准入）。第七十八批KNO-019｜视觉材料身份管理完成单项核验，结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`：B3 V1.42第4章§19.13/§19.14设计依据完整，不新增A/B/C任务；继承当代照片与来源信息展示、G5 visual_stage只读消费及Admin通用知识资产检视。多类别视觉身份、VisualObjectRevision、原件/定位、描绘身份、真实性、权利用途及G3/G5资格链未完成；旧visual_assets/visual_entity_links不得自动晋级world.visual_objects；14条today_photo与space_scope为空为前序生产快照，本批未实时查询。85 NOT_VERIFIED、G229及既有专业Gate/生产HOLD保持。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第七十八批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为KNO-020｜版本化资产身份。
+- **步骤1.4｜逐项施工准入：** 进行中，累计86/308项已完成准入核验（含HOLD/KEEP及有限准入）。第七十九批KNO-020｜版本化资产身份完成单项核验，结论`ADMIT_B_TARGETED_REMEDIATION_FE_BE_DATA_E2E_NOT_VERIFIED`：B3 V1.42第3.3节/第5章/第4章§19.15.2及KALC §4—§7设计依据完整；准入FE-1现有Studio资产版本检视补强、BE-1既有Repository外部payload受控读回/Hash/引用解析、DATA-1既有Head/Revision/Storage/依赖完整性核验；E2E-1整改后独立验收，当前NOT_VERIFIED。复用studio.asset_heads/asset_revisions、world.dependency_edges及既有WorkRevision/Publication真源，不新建第二资产库/Revision系统/依赖图。137/138、47/91及1条非空dependency_refs为前序生产快照，本批未实时查询；79关系生产证据HOLD、85 NOT_VERIFIED及G229/专业Gate限制保持。本批不执行代码/DB/Storage/Migration/回填。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第七十九批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为KNO-026｜研究读取与公开消费分离。
 
 
 **施工权限**
@@ -541,3 +541,5 @@ V4.33：步骤1.4第六十九批KNO-008｜L7参与记录完成单项施工准入
 V4.34：步骤1.4第七十批KNO-009｜L8活态文化新痕迹完成单项准入核验。按B3 V1.42 §19.8及第五批C/步骤1.3分类保持第1类KEEP_INHERIT_NO_NEW_TASK；不新增A/B任务，不建L8/Participation表或平行API。L8仅为研究线索候选，复用KNO-008 consented_feedback/StudioAssetRevisionV1，回流D00 source_needs/resource_catalog/candidate_verifications/acquisition_attempts/acquisition_coverages，经独立G0 PASS后方可进入L0/下游。FE/DATA缺失、BE纯函数、Live E2E无法验证继承KNO-008/D00；KNO-008正式独立Reviewer未签、B线未释放，G229=G_HOLD_RETAINED。步骤1.4累计77/308；下一项KNO-012。
 
 V4.42：步骤1.4第七十八批KNO-019｜视觉材料身份管理完成单项准入核验，结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`。B3 V1.42第4章§19.13/§19.14设计依据完整，不新增A/B/C任务；继承当代照片/G5 visual_stage只读消费及Admin通用知识资产检视，保留多类别视觉身份、Revision/原件/定位、描绘身份、真实性、权利用途与G3/G5资格链限制；旧visual_assets域不得自动晋级world.visual_objects；14条today_photo为前序生产快照，85 NOT_VERIFIED/G229/专业Gate限制保持。步骤1.4累计85/308；下一项KNO-020｜版本化资产身份。
+
+V4.43：步骤1.4第七十九批KNO-020｜版本化资产身份完成B线定点工程整改准入核验。B3 V1.42与KALC §4—§7设计依据完整；准入FE-1现有Studio资产版本检视补强、BE-1外部payload受控读回/Hash/引用解析、DATA-1既有Head/Revision/Storage/依赖完整性核验；E2E-1作为整改后独立验收，当前NOT_VERIFIED。复用既有Studio AssetRevision、world.dependency_edges、WorkRevision/Publication真源，不新建第二系统。137/138、47/91及1条非空dependency_refs为前序快照；79生产证据HOLD、85 NOT_VERIFIED/G229限制保持。步骤1.4累计86/308；下一项KNO-026｜研究读取与公开消费分离。
