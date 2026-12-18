@@ -7137,3 +7137,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第七十七批报告、KNO-018策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计84/308；下一项按策略总表原始行序为KNO-019｜视觉材料身份管理。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第七十八批KNO-019
+
+- **起始HEAD：** `40b7e5c5266f062e8ec0dab7f3ec5cf14b58e4ea`；PLAN V4.41；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** KNO-019｜视觉材料身份管理；按唯一策略总表原始行序单项核验；第1类设计依据完整，结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`。
+- **共享证据清单：** B3 V1.42 §19.13/§19.14 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；第五批C分类#L105 Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；策略总表执行前Blob `3e6c5434e57a8fd7134a105180cc82344ce99aff`；`read-model-bridge.ts` Blob `020b40af3123211432e81959641cc57f832bfc07`；`ExperienceShell.tsx` Blob `1721a181ffded664f64b6d534d35782113b13b84`；`admin-knowledge-assets.ts` Blob `2f3e70a796237235b797a3bc7ad8f2b93bdbc569`；视觉旧域迁移Blobs `51ed30d7f2c1e875f953c92e44d809b8cbcf9de7` / `2df0cc72943aa8142488485dc70477e9677423fe`；共享修订账本迁移Blob `16d2c205c39364ee4eb59b18588fd6ffdc1d8f00`。
+- **核验：** B3设计完整，不重复补图；当代照片展示和G5 visual_stage只读消费为部分实现；多类别视觉身份、VisualObjectRevision/原件定位、描绘身份、真实性、权利用途及G3/G5资格链未形成完整证据。14条today_photo及space_scope为空为前序生产快照，本批未查询生产数据库。旧visual_assets/visual_entity_links/effective_visual_assets不得自动晋级world.visual_objects。
+- **写入：** 新增第七十八批报告；更新KNO-019策略表四个步骤1.4字段；同步PLAN/CURRENT当前进度和下一项；追加本progress记录。计划状态更新为PLAN V4.42。
+- **限制：** 不新增A/B/C任务；不运行测试、不连接生产DB、不修改代码/Schema/Migration/权限/Storage/Runtime/Provider/部署；85 NOT_VERIFIED、G229及既有专业Gate/生产HOLD保持。
+- **计数/下一项：** 步骤1.4累计85/308；下一项按策略总表原始行序为KNO-020｜版本化资产身份。
+- **提交纪律：** 本批文件采用单一Git tree/commit更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
