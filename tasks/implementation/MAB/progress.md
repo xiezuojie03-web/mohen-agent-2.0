@@ -9168,3 +9168,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - E2E NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未运行测试/CI/构建，未连接生产数据库，未执行Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署。
 - 当前策略表分类统计修正为36/3/0/42/172/15/40；步骤1.3原始历史基线36/3/0/41/172/15/41不覆盖。
 - 同步PLAN V5.88、CURRENT、AUTHORITY_INDEX；本批后累计292/308，16项四字段全空；下一项XWK-005（原始行294）。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百一十七批XWK-005 EXP→WATCH
+
+- 起始main HEAD：a18993f8ee097c783cca7adf9d3705d0f387f1d6；PLAN V5.88；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-005（策略总表原始行294）；下一项XWK-006（原始行295）。
+- B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`：§11.9.1 C-03明确EXP↔WATCH双向连接、输入对象、目标端权限/资格复核、双方接收回执、ReturnAnchor、失败恢复、责任与依赖；§11.9.2定义G-05 Envelope/Receipt、身份/Revision/G5/rights核验与验收；§11.4.10定义接口兼容边界。
+- 第四步分类来源（Blob `d8c323319925dca6554a87a22e3d4657b68a6186`）第129行原第7类理由为无能力级精确设计依据；当前B3 V1.42已存在C-03直接连接合同，故按分类标准V0.5将XWK-005由第7类纠正为第5类。分类统计更新为36/3/0/42/173/15/39；步骤1.3历史统计36/3/0/41/172/15/41保留。
+- 工程差异：EXP侧Live对象→公开WorkRevision映射/入口及handoff service/Receipt未接通；WATCH目标端精确Revision/G5/rights复核和Demo路径部分继承。此为B线工程差异，不重开B3补图。
+- 路径核验：步骤1.2第十二批路径报告Blob `5ba578dae3ec5eb1fdf82d71329084343f8304ca`不含XWK-005；当前策略行仅有模块/接口摘要，无FE/BE/DATA精确文件、代码段和Blob SHA。不得以XWK-006路径或模块名替代。
+- 准入结论：`HOLD_DIRECT_CODE_PATH_LOCATION_REQUIRED`。已完成分类/设计依据校准；不释放B线代码整改，先补XWK-005自身FE/BE/DATA直接路径定位。
+- 限制：G229 G_HOLD_RETAINED；A_G=G；85历史触发NOT_VERIFIED；E2E NOT_VERIFIED；H-13及W-01/G5/rights限制保持。未运行测试/CI/构建，未执行DB/Migration/RLS/GRANT/Storage/Runtime/Provider/生产请求/部署。
+- 原子写入本报告、策略表XWK-005四字段及分类/定位字段、progress、CURRENT、PLAN V5.89、AUTHORITY_INDEX；提交后逐文件回读。
