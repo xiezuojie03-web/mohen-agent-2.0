@@ -9250,3 +9250,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - B线准入`BLINE_ADMIT_WATCH_SESSION_OWNER_REVISION_ISOLATION_REQUIREMENTS_ONLY`；仅准入W-03定点整改要求，不授权迁移、DDL、RLS/GRANT、生产数据、备份、权限或部署。旧2行LEGACY_UNATTRIBUTED，不猜测回填；H-03/H-04/H-05/H-09保持HOLD；E2E NOT_VERIFIED。
 - 本批未运行测试、CI、生产查询或生产变更。
 - 原子写入本报告、策略总表XWK-015四字段、progress、CURRENT、PLAN V5.95、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百二十四批XWK-017作品发布与独立G5资格
+
+- 起始main HEAD：c17e57372b586f099180451b9b82917773d218a2；PLAN V5.95；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-017（策略总表原始行301）；下一项XWK-018（原始行302）。
+- B3 V1.42 W-01/C-04/G5完整定义发布指针与观看资格分离、G5独立签发、精确Revision/内容/consumer/purpose/scope/rights绑定、变化失效与WATCH逐请求重验；保持第5类。
+- 当前main路径：Admin qualification route 6a4012a360893762e3fa28a907f841335f250157；publication.ts 324e529f98f4d121082eba9b9b2f0e34ff9d9a83；studio-formal-qualification.ts 144fd429667c0b5a119623386b531054d8ba5ea8；work-qualification-reader.mjs dd4e631208edcfdb624d11c7c8bde7949bc8449e；WatchGallery 51ba93eb8ba40059a040885e0b1949223c2c60a9。
+- 继承第三步生产只读证据：6条published_pointers；20条历史独立WATCH G5 audits，仅2个指针对应历史审计；6个指针均无当前有效WATCH G5；资格表仅1条WATCH记录且无效。发布存在不等于可观看，历史audit不等于当前资格，E2E NOT_VERIFIED。
+- 准入BLINE_ADMIT_PUBLISHED_POINTER_G5_EXACT_REVISION_BINDING_REQUIREMENTS_ONLY；仅准入B线精确绑定/失效/重验要求，不授权生产G5签发、数据修复、Schema/DB/RLS/GRANT/Runtime/部署实施。G229与79关系生产证据HOLD保持。未执行生产查询/测试/数据库/权限操作。
+- 原子写入本报告、策略总表XWK-017四字段及FE/BE/DATA当前路径、progress、CURRENT、PLAN V5.96、AUTHORITY_INDEX；提交后逐文件回读。
