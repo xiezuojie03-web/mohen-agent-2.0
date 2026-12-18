@@ -8990,3 +8990,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
 - **策略表：** 三项分别写入四个步骤1.4字段，保留原分类和FE/BE/DATA/E2E状态。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.76、AUTHORITY_INDEX；提交后逐文件回读。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百零五批AST-010
+
+- **起始main HEAD：** b61712967d6a672694be8b6525a296d6d26bd5e3；PLAN V5.76；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** AST-010（策略总表原始行282）；下一项AST-012（原始行283）。
+- **设计依据：** B3 V1.42 §3.3 S-03；KALC §10/§16；rights-actions.mjs九动作四状态词典；I-3矩阵CSV行12判定设计依据完整。
+- **当前FE：** StudioWorkbench读取并展示候选媒体及license/author，但没有选择/替换/保存动作与精确Revision绑定。
+- **当前BE：** media-candidates GET明确selection_state=HOLD；media-selection POST固定503 HOLD；通用Studio Asset Repository对media_selection拒绝写入并要求canonical binding。
+- **当前DATA：** public.assets候选目录与WorkRevision媒体/rights_acknowledged基础存在；缺独立media_selection Revision、selected asset refs、逐动作权利/用途/依赖快照及复核记录。
+- **准入结论：** `PARTIAL_ADMIT_B_TARGETED_FE_BE_MEDIA_SELECTION_REMEDIATION_REQUIREMENTS_ONLY`；只准入FE/BE/DATA定点整改要求，503 HOLD必须保持到canonical binding和当前权利检查完成；不准入代码/Schema/Production实施。
+- **限制：** G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持；不单独第三步Production验证不等于Production PASS。
+- **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.77、AUTHORITY_INDEX；提交后逐文件回读。
