@@ -7405,3 +7405,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不修改Watch/Personal代码、Schema/Migration/RLS/GRANT、Storage、生产数据、Runtime、Provider、费用或部署；未运行测试、未访问生产DB/Storage、未发起HTTP/Runtime；H-03—H-05/H-09/H-10/H-14/H-15、G229、79关系及85 NOT_VERIFIED限制保持。
 - **计数/下一项：** 步骤1.4累计107/308；下一项按策略总表原始行序为WAT-019｜结束本次体验。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百零一批WAT-019
+
+- **起始main HEAD：** `376b7c2884b3ed243453d635c39af312fd4f2e8b`；PLAN V4.65；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-019｜结束本次体验；第4类设计依据部分覆盖；结论`ADMIT_A_DESIGN_ONLY_LIMITED`。
+- **共享证据清单：** 308项能力清单Blob `e804c27136bc7e4c394e6b2800116c0a9ee06fcf`；策略总表执行前Blob `acd23c263ee5b29bb245ae95a06175ff6fc1032b`；第四步I-1矩阵Blob `8e6278d8943f07accb727012db64ecaca0d01662`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（§11.7.5、§11.8.3—§11.8.6）；WATCH专业规范V1.1 Blob `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`；R4原型Blob `0102249b419409ee6696347db81ce9527b0e9435`；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`；WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；API-081 Route Blob `bacbfd73ff4af3a0118d7ab9e1aca0a85075d8f7`。
+- **核验：** R4有显式“结束本次体验”按钮，原型模拟处理为保存进度后返回作品世界；WATCH规范有进度保存/失败/返回的一般要求；B3仅定义PROGRESS_IDLE/PENDING/SAVED/FAILED及WatchSession目标进度字段，没有END_SESSION、ended_at、completion_state、exit_reason或结束回执。API_TOOL §10.6仅定义GET/POST进度读写；当前WatchGallery无结束按钮/调用API-081，Route无结束操作。
+- **准入范围：** 仅A线设计补充：在B3 §11.8.3/§11.8.4/§11.8.6及API-081相关合同中，补齐显式会话结束事件、状态转换、结束时间/原因/完成状态、精确最后位置、原子保存、幂等结束回执、未知提交对账、版本冲突、权限/资格/rights重验、失败恢复和验收用例；明确结束会话不等于作品完成，浏览器关闭/组件卸载不得推断为用户结束；WatchSession仍是唯一WATCH进度真源，Personal Resume仍归STC-04，不隐式创建。
+- **限制：** 不准入B线代码/API实现、Schema/Migration/RLS/GRANT、索引、生产数据、Storage、Runtime、Provider、费用或部署；不访问生产DB/Storage、不运行测试、不发起HTTP。W-02/H-03/H-04/H-05继续HOLD，历史生产Schema观察不冒充本次实时核验；G229、79关系及85 NOT_VERIFIED保持。
+- **Owner决策边界：** 安全默认是“结束会话不等于完成作品”，completion_state默认NOT_DECLARED/UNKNOWN；若要将结束动作解释为完成作品，须另行明确Owner决策，不在本批推断。
+- **计数/下一项：** 步骤1.4累计108/308；下一项按策略总表原始行序为WAT-020｜媒体缺失与权利降级。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
