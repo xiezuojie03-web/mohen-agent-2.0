@@ -8938,3 +8938,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略总表：** AST-002当前B3版本更新为V1.42；稳定条款ID及能力级定位保持空值；写入四个步骤1.4字段。分类、FE/BE/DATA/E2E、第三步状态和依赖未改。
 - **执行边界：** 未修改应用/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
 - **同步范围：** 批次报告、策略总表、progress、CURRENT、PLAN V5.72、AUTHORITY_INDEX；提交后逐文件回读。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百零一批AST-003
+
+- **起始main HEAD：** d5da9d9cd52db85a19f51178f69be1313756a78f；PLAN V5.72；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** AST-003（策略总表原始行276）；下一项AST-004（原始行277）。
+- **设计依据：** 第四步I-3矩阵原始行7判定设计依据完整；B3 V1.42 §3.3 S-03 / B3-CL-STUDIO-001；KALC §10/§16、DATA_CONTRACT及MHKA-03/04。
+- **当前FE事实：** ProjectNotebook支持reading_note基本编辑/版本查看，但Draft只有title/text/kind，保存不发送source_refs/dependency_refs。
+- **BE/DATA事实：** Route接收source_refs；Repository将reading_note按observation处理，缺来源拒绝，支持通用typed refs解析及asset revision持久化。KALC source_refs（source_id/version/locator_type/locator）与Repository typed ref（type/id/revision）未见显式映射，列为施工前合同形状对齐要求。
+- **准入结论：** B线整改要求准入，仅补来源/ReadUnit选择与精确引用绑定，并先明确合同映射；不准入代码/Schema/Runtime/Production实施。原第5类分类及FE/BE/DATA/E2E前序状态保留。
+- **限制：** G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持；不执行真实来源获取、生产写入或测试。
+- **策略总表：** 写入AST-003 B3稳定条款B3-CL-STUDIO-001、V1.42定位及四个步骤1.4字段；分类和原始工程证据不改。
+- **CURRENT镜像纠正：** 回读第二百批后发现CURRENT中的PLAN版本和基准HEAD滞后一版，本批一并校正为PLAN V5.73及本批起始HEAD d5da9d9cd52db85a19f51178f69be1313756a78f；不改变第二百批结论。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.73、AUTHORITY_INDEX；提交后逐文件回读。

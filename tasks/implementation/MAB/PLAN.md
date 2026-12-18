@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V5.72｜更新：2026-12-18（UTC+8）
+版本：V5.73｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -324,8 +324,8 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
   - **STD-D04：** 准入B线仅收紧Studio受控提交授权：Owner本人显式授权，或Operator持有当前对象/Revision/submit动作的有效GovernanceGrant；服务端绑定Actor与authority_ref，复用现有SubmissionSnapshot/submitted_by、确定性快照ID和G5/rights复核；不新增Schema/第二提交账本，保持ST-09审核/发布分离。
   - **STD-D06：** B3缺少Studio对Admin审核/发布结果的回读呈现设计；准入A线仅补Studio结果回执状态映射、精确Revision及SubmissionSnapshot/EditorialDecision/PublicationSnapshot/PublishedPointer/Withdrawal关联、决定主体/时间/理由/下一动作与刷新恢复。复用M5真源，不建第二Receipt/状态表；B线待设计复核和Stage C授权。
   - **顺序纠偏保持：** 第一百七十四批D06/D07预审不计入正式进度；已在第一百八十批按原始行178/179正式重新核验。第一百九十四批V0.1下一项指针错误已由V0.2纠正。
-  - **下一项：** AST-003（策略总表原始行276）；39项历史断档已全部完成，不再返回断档队列。
-  - **最近正式报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百批1项施工准入核验报告_20261218_V0.1.md`。
+  - **下一项：** AST-004（策略总表原始行277）；39项历史断档已全部完成，不再返回断档队列。
+  - **最近正式报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百零一批AST-003阅读笔记资产B线整改要求准入核验报告_20261218_V0.1.md`。
 **施工权限**
 第五步总体授权不自动授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他受控操作权限；相关操作仍须取得对应专项授权。G0—G5专业Gate及独立Reviewer职责保持独立，不得相互替代。
 
