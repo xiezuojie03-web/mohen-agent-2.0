@@ -6873,3 +6873,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入范围：** 第五十八批报告；EXP-026策略表四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
 - **计数与下一项：** 步骤1.4累计65/308；下一项按策略总表原始行序为EXP-027｜跨面返回锚点。
 - **提交纪律：** 记录提交前HEAD与证据Blob；本批自身SHA由Git历史外部核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第五十九批EXP-027
+
+- **起始HEAD：** e7fcd8a5bef0c6ac4674126e7f6edfaa02da10cc（main；PLAN V4.22；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** EXP-027｜跨面返回锚点；策略总表原始行序下一项，四个步骤1.4字段此前为空，单项核验。
+- **设计依据：** B3 V1.42 §11.4.10/§11.4.11/§3.7/§11.9/§2.4；MHKA-02 §2.3；UX Contract §3.3/§4.5/§9。
+- **FE：** HomeDiscoveryStage Blob 76833f4e1f0047ea182af0cc3b24fb3372cfef12携带HOME视角/card/object/revision/source/evidence/question/phase；ExplorePage Blob 72d3d87e035b855e830bf8d76d62bc1eb4611af4解析HOME/WATCH来源与安全returnPath；watch-entry Blob 25053cf98c53058c846d857c291f152d3f13c5a7校验work/revision/from/returnAnchor/chapter；ExploreWorkbench Live Blob d03155de1620c57046b149f6f838a516daabc015仅有returnHref，完整路径/焦点/证据/布局状态未恢复。
+- **BE：** /api/explore/sessions/:id/return Blob 825ddb37c4eb4e0a62a93285ac70dd96973e36eb读取Owner会话origin_snapshot；Live ExploreWorkbench未创建/绑定Session，未形成服务端保存/恢复闭环。
+- **DATA：** explore_sessions.origin_snapshot可保存来源锚点；无统一ResumeCheckpoint/跨面return事件，未保存路径节点、Focus、证据展开和布局状态。H-12保持。
+- **E2E：** stc02-c01-home-exp-journey Blob 0acf9a7ec3576afa0f27031fbf8c3e0bfdf0617a为Demo；watch-entry单测Blob 31ddfb23bac4f5d172bdd37a9c2d4e171aeed2c4验证安全锚点。Live跨面恢复E2E NOT_VERIFIED；本批未运行测试。
+- **结论：** PARTIAL_ADMIT_B_FE_DATA_RETURN_ANCHOR_ONLY; HOLD_H12_FULL_LIVE_EXPLORE_RESUME_STATE; KEEP_G229_G_HOLD; KEEP_H13_RELATION_EVIDENCE_BOUNDARY; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED。
+- **限制：** H-12完整Live状态持久化HOLD；H-13关系证据边界保持；G229 G_HOLD_RETAINED；跨域关系/来源范围未闭合；保留时间边界；Live E2E NOT_VERIFIED。未运行测试或生产操作。
+- **写入范围：** 第五十九批报告；EXP-027策略表四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
+- **计数与下一项：** 步骤1.4累计66/308；下一项按策略总表原始行序为DLG-001｜D00来源接收。
+- **提交纪律：** 记录提交前HEAD与证据Blob；本批自身SHA由Git历史外部核验，不回填。
