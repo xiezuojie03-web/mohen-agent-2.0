@@ -7932,3 +7932,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计158/308；唯一策略表原始行序下一项STD-R08｜原件与读取定位。
 - **测试/运行：** 本批只读核验；未运行测试、DB、Storage、Provider、Runtime或部署。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百三十九批STD-R08
+
+- **起始main HEAD：** `bbbff268291407369bfbcd093883c2c3ed91875c`；PLAN V5.04；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R08｜原件与读取定位；B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；§11.5.11.3、§13.6.1；第二步V5.04矩阵STD-R08行132/893；第四步II-2矩阵CSV-row-37。
+- **工程事实：** Studio仅有正式Production请求的页码输入；studio-research-read.ts只读取已有read_units并生成reading_note，不创建read_unit。现有文本byte-range和扫描页page_number Repository已存在，但persist函数要求真实production_run、Worker Attestation，扫描页还受G0/D01方法授权；bbox/OCR区域定位未见。
+- **准入：** Studio原件预览/阅读交互及文本/扫描页定位草稿；正式read_unit仅在真实production_run、G0/D01授权和Worker字节证明满足后复用既有持久化链；不重建读取引擎。
+- **限制：** 不伪造production_run/Stage grant，不绕过Gate，不新增locator/read_run/read_unit Schema，不增加bbox/OCR区域模型，不升级L1/L2/G1，不执行真实原件/Worker/Provider/部署。
+- **计数/下一项：** 步骤1.4累计159/308；唯一策略表原始行序下一项STD-R09｜证据追溯。
+- **测试/运行：** 本批只读核验；未读取真实原件、未运行测试、DB、Worker、Provider、Gate或部署。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
