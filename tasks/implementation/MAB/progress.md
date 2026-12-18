@@ -6858,3 +6858,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入范围：** 第五十七批报告；EXP-013策略表四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
 - **计数与下一项：** 步骤1.4累计64/308；下一项按策略总表原始行序为EXP-026｜EXP与WATCH交接。
 - **提交纪律：** 记录提交前HEAD与证据Blob；本批自身SHA由Git历史外部核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第五十八批EXP-026
+
+- **起始HEAD：** fb1aebbb0265ce60050c60e5faf33dee0ecaafd4（main；PLAN V4.21；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** EXP-026｜EXP与WATCH交接；策略总表原始行序下一项，四个步骤1.4字段此前为空；继承第7类分类，不重复B3设计审查。
+- **分类来源：** 第四步第五批C报告Blob d8c323319925dca6554a87a22e3d4657b68a6186第65行，明确无领域01/02直接证据、无能力ID级精确B3条款、无可验证关系；仅登记依赖/交叉影响，不自动加入第五步。B3 V1.42无EXP-026/能力名称。
+- **EXP源侧：** ExploreWorkbench Blob d03155de1620c57046b149f6f838a516daabc015仅在DEMO调用linkForExpObject生成WATCH链接；Live不生成入口。
+- **WATCH目标侧：** WatchGallery Blob 51ba93eb8ba40059a040885e0b1949223c2c60a9明确提示EXP↔WATCH双向连接未接入；/api/works/published Blob 4c5414668941eb72b46f055442211ff4c46e1908通过listWatchEligible过滤；publication.ts Blob 324e529f98f4d121082eba9b9b2f0e34ff9d9a83有独立出版资格校验。目标端实现不能反向证明EXP能力级设计完整。
+- **测试：** stc05-watch-gallery E2E Blob e339545f880e3fe96fbd864056bdff0e566681de及mab-m5-watch-revalidation Blob 9ec5bb37a34a13cd73dc54142d176348bd0e0823均使用mock/synthetic目录，覆盖目标端入口/资格失效；unit watch-entry Blob 31ddfb23bac4f5d172bdd37a9c2d4e171aeed2c4验证TypedRef与锚点。没有Live EXP源侧到WATCH交接E2E；本批未运行测试。
+- **结论：** KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED。
+- **限制：** 跨域关系/来源范围未闭合，不得推定无依赖；G229 G_HOLD_RETAINED；保留时间边界；Live EXP→WATCH E2E NOT_VERIFIED。未访问生产DB/Runtime/Provider，未修改代码/权限/Schema，未运行测试。
+- **写入范围：** 第五十八批报告；EXP-026策略表四字段；CURRENT唯一断点；PLAN计数/下一项；AUTHORITY_INDEX导航指针；本progress追加记录。
+- **计数与下一项：** 步骤1.4累计65/308；下一项按策略总表原始行序为EXP-027｜跨面返回锚点。
+- **提交纪律：** 记录提交前HEAD与证据Blob；本批自身SHA由Git历史外部核验，不回填。
