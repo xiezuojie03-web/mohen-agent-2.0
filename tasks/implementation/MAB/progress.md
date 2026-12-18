@@ -7944,3 +7944,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计159/308；唯一策略表原始行序下一项STD-R09｜证据追溯。
 - **测试/运行：** 本批只读核验；未读取真实原件、未运行测试、DB、Worker、Provider、Gate或部署。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百四十批STD-R09
+
+- **起始main HEAD：** `e7b6ac6b6c38362a9de01c2518c027e82c52c481`；PLAN V5.05；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R09｜证据追溯；B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；第二步V5.04矩阵STD-R09行133；第四步独立复核行868；第四步II-2矩阵CSV-row-38 Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`。
+- **工程事实：** evidence-bridge-repository已有字节核验read_unit→material_evidence和ClaimRevision supports/contradicts/contextualizes写入；lineage-read-repository/Evidence on Demand仅从G5 PASS指针读取。Studio显示主张/来源/限制文字，但没有私有候选证据查询和点击回原件的完整链。
+- **准入：** B线私有候选Evidence Owner/Project只读回溯API与Studio交互；按ClaimRevision读取现有Evidence/ReadUnit/Locator/Source链；不新建证据库，G5发布读取保持隔离。
+- **限制：** 扫描页Evidence Bridge保持HOLD；178条material_evidence中仅11条具备source_version/raw_item/read_unit完整关联，历史差异不自动回填。无生产查询/写入/Gate/部署；E2E未验证。
+- **计数/下一项：** 步骤1.4累计160/308；唯一策略表原始行序下一项STD-R10｜研究观察与笔记。
+- **测试/运行：** 本批只读核验；未运行测试、DB、Gate、生产查询或部署。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。

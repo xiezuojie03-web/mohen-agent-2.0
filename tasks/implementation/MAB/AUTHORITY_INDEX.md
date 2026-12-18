@@ -76,17 +76,17 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.05及唯一策略总表原始行序，已完成159/308项，下一项STD-R09｜证据追溯。
+- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.06及唯一策略总表原始行序，已完成160/308项，下一项STD-R10｜研究观察与笔记。
 
 
-### 4.3 进行中｜PLAN V5.05 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.06 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 159/308项已完成；第一百三十九批STD-R08｜原件与读取定位，B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
-- **准入结论：** `ADMIT_B_LINE_STUDIO_ORIGINAL_READER_AND_LOCATOR_PREVIEW; CONDITIONAL_READ_UNIT_PERSISTENCE_ONLY_UNDER_REAL_PRODUCTION_RUN_G0_D01_AUTHORITY; HOLD_RESEARCH_STAGE_FORMAL_READ_UNIT_WRITES_AND_BBOX_OCR`。接入私有原件Owner受控读取、文本byte-range和扫描页码定位；不重建读取引擎。
-- **关键边界：** 现有`persist_private_text_reading`与`persist_private_scanned_page_reading`均要求真实`control.production_runs`及服务端字节Attestation；扫描页路径还要求G0/D01方法授权，且locator只有page_number。不得伪造production_run或绕过Gate。
-- **限制：** 不新增read_run/read_unit/locator表或Migration/Schema/RLS/GRANT；不新增bbox/OCR/裁切坐标，不自动生成L2 Evidence/G1 PASS。研究阶段临时定位不等于持久化read_unit；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及历史HOLD不变。
-- **下一项：** 严格按唯一策略总表原始行序进入STD-R09｜证据追溯。
-- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十九批1项施工准入核验报告_20261218_V0.1.md。
+- **当前进度：** 160/308项已完成；第一百四十批STD-R09｜证据追溯，B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **准入结论：** `ADMIT_B_LINE_PRIVATE_CANDIDATE_EVIDENCE_READ_TRACE_AND_STUDIO_INTERACTION; KEEP_G5_EVIDENCE_ON_DEMAND_SEPARATE; HOLD_SCANNED_PAGE_EVIDENCE_BRIDGE_AND_PRODUCTION_BACKFILL`。打通ClaimRevision→Evidence→ReadUnit→精确原件Locator→SourceVersion/RawItem，只读回溯现有数据，不新建证据库。
+- **关键差异：** Evidence Bridge现有写入接口支持文本byte-range和ClaimRevision supports/contradicts/contextualizes，但无Studio私有候选证据查询/回溯API；Lineage Read Repository仅从G5已发布Evidence Pointer读取；Studio只展示材料文字/来源/缺口，不支持结论点击回原件。
+- **限制：** 扫描页read_unit目前没有对应的evidence link写入/回读合同；不扩展bbox/扫描页关系，不把G5 Read Model用于私有候选。生产178条material_evidence中仅11条具备source_version/raw_item/read_unit完整关联，保持历史差异HOLD，不自动回填。不得新增表/Migration/Schema/RLS/GRANT，不执行生产查询/写入/Gate。
+- **下一项：** 严格按唯一策略总表原始行序进入STD-R10｜研究观察与笔记。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十批1项施工准入核验报告_20261218_V0.1.md。
 ### 4.4 步骤1.4执行方法（V0.5）
 
 - 每个新窗口完整读取固定入口一次；同一窗口按Blob SHA核对变化，未变化的入口全文和共同证据直接复用。
