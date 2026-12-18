@@ -31,7 +31,7 @@
   - 创建时默认content_state=WORKING、access_state=RESTRICTED、freshness_state=UNKNOWN_DEPENDENCY、validation=UNASSESSED；当前保存入口未接收/校验完整consent_snapshot、terms_hash、purpose/scope/allowed_actions、完整内容权利证据和Reviewer决定。
   - `withdrawFeedback`（L342—390）可对精确当前Revision执行Owner范围撤回，CAS/幂等创建不可变终态修订，九动作denied、ARCHIVED/REVOKED/STALE及CONSENT_WITHDRAWN HOLD，并对历史正文脱敏。此能力应继承，不重复建设。
   - 未发现Reviewer受控复核写入方法，也未发现撤回后对L8候选、D00来源候选、Agent上下文/消费者及下游资格的完整失效传播。
-- `apps/web/app/api/studio/assets/route.ts` Blob SHA `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`复用通用资产Route；`apps/web/app/api/studio/assets/withdraw/route.ts` Blob SHA `98a5b0cf73cf6a4b16ad5d6b4e3c10f4473b1a2a`只负责精确资产修订撤回，不构成独立参与审核/下游传播闭环。
+- `apps/web/app/api/studio/assets/route.ts` Blob SHA `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`复用通用资产Route；`apps/web/app/api/studio/assets/withdraw/route.ts` Blob SHA `710523328c0b907aa0dab9c11c9b59a785b35f56`只负责精确资产修订撤回，不构成独立参与审核/下游传播闭环。
 - `packages/experience-engine/src/participation-feedback.mjs` Blob SHA `e39a614ae6e754ff8837d2fcb310052008140bcb`仅提供toParticipationEvent、participationToLivingTrace和livingTraceToD01SourceLead纯函数；显式consent=true后返回candidate，不负责事件持久化、撤回账本或失效传播。不得把纯函数转换能力记作Live参与业务闭环。
 
 ### DATA：复用底座存在，完整参与语义尚未落地

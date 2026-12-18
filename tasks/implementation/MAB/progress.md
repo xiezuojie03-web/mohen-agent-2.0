@@ -9087,7 +9087,7 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 起始main HEAD：`e57c27dddbbce5a4c42af5a622f5d0e8053dd4d4`；PLAN V5.82；TASK_EXECUTION_PROTOCOL V0.5。
 - 原始顺序：AST-013（策略总表原始行288）；承接第210批AST-001（原始行287），不得按ID数字顺序重排。
 - B3依据：V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`，精确定位§19.2.1—§19.2.11；另参照§3.3、§7—§8。KALC Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802`。
-- 直接代码：ProjectNotebook Blob `b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04`；StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`；studio-asset-repository Blob `ba22cff59f0da30ebebe5cf904586230bcbdc65b`；assets Route Blob `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`；withdraw Route Blob `98a5b0cf73cf6a4b16ad5d6b4e3c10f4473b1a2a`；participation-feedback Blob `e39a614ae6e754ff8837d2fcb310052008140bcb`；Studio Assets Migration Blob `09dff5192c36fee5648c5006c923f428f3e0fac3`。
+- 直接代码：ProjectNotebook Blob `b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04`；StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`；studio-asset-repository Blob `ba22cff59f0da30ebebe5cf904586230bcbdc65b`；assets Route Blob `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`；withdraw Route Blob `710523328c0b907aa0dab9c11c9b59a785b35f56`；participation-feedback Blob `e39a614ae6e754ff8837d2fcb310052008140bcb`；Studio Assets Migration Blob `09dff5192c36fee5648c5006c923f428f3e0fac3`。
 - FE：未发现consented_feedback主动提交、明确同意、用途/可见性/署名选择、历史状态及撤回工作面；ProjectNotebook类型选择器不含该类型。
 - BE：继承现有基础consent=true/withdrawal_allowed/text校验、Owner Project隔离、CAS/幂等、精确Revision撤回、不可变REVOKED tombstone与历史脱敏；但完整consent_snapshot/terms_hash/用途范围/动作权利、Reviewer受控复核和撤回下游传播未闭合。纯函数转换不等于持久化参与业务。
 - DATA：继续复用studio.asset_heads/asset_revisions及现有Migration，不新增L7平行Schema；现有字段/Revision不等于完整同意快照、审核和失效传播数据链。
@@ -9096,3 +9096,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - E2E NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未运行测试/CI/构建，未连接生产数据库，未执行Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署，未制造用户同意/撤回/参与事件。
 - 策略表：填写AST-013四个步骤1.4字段；将current_B3_V1_42_location定点修正为§19.2.1—§19.2.11、§3.3、§7—§8；共享B3稳定条款ID保留，不伪造能力专属ID。
 - 同步PLAN V5.83、CURRENT、AUTHORITY_INDEX；本批后累计287/308，21项四字段全空；下一项AST-014（原始行289）。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百一十二批AST-014
+
+- 起始main HEAD：`25f2ec1de83cf5bbfb515f7c9c034983077e489c`；PLAN V5.83；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：AST-014（策略总表原始行289）；承接第二百一十一批AST-013（原始行288），下一项为XWK-001（原始行290）。
+- B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`：§3.3、§11.5.4、§11.5.9（STC03-S04/S07）、§11.5.11.3、§11.5.11.6—§11.5.11.7。KALC Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`：§10—§12、§16、§19.1/§19.3；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802`。
+- 当前代码：ProjectNotebook Blob `b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04`；studio-asset-repository Blob `ba22cff59f0da30ebebe5cf904586230bcbdc65b`；/api/studio/assets Route Blob `3e2720d3648262b4fb322f1cfd5ffd7c409220b8`；Studio Assets Migration Blob `09dff5192c36fee5648c5006c923f428f3e0fac3`；QR-05 Rights Migration Blob `6ced88f038a68d6b302b454a666803240e58974f`；II-2矩阵Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`；步骤1.2第十一批路径报告Blob `05e7d784c650aeca27c2ba3a9b53d9c25335a199`。
+- FE：ProjectNotebook按当前project_id列出资产并支持精确Revision/历史版本查看；未接跨项目浏览/搜索/选择、目标Project授权提示和实际复用回执。
+- BE：Repository的assetConsumptionDecision/recordUseEvent/assetReferenceReport/listRevisionUseEvents存在；但/api/studio/assets GET只读history/references/use_events，POST仅saveRevision；目录没有/api/studio/assets/use消费写Route。故BE部分实现，不得把Repository方法等同Live API。
+- DATA：studio.asset_heads/asset_revisions、studio.asset_links、studio.use_events和Owner RLS已存在；QR-05统一九动作。Repository未接studio.asset_links；所审Migration未定义studio.project_grants，使用的是Owner RLS。底层Schema存在，但Link/UseEvent与跨项目消费链部分接通，DATA部分实现。
+- 纠正策略总表AST-014：BE/DATA由“已实现”修正为“部分实现”；把不存在的/api/studio/assets/use、studio.project_grants、asset_use_events描述改为当前可核验的Repository方法、studio.asset_links、studio.use_events和Owner RLS；current_B3_V1_42_location定点改为Studio具体章节。
+- 准入结论：`BLINE_ADMIT_FE_BE_DATA_TARGETED_REMEDIATION_REQUIREMENTS_ONLY`。仅准入FE/BE/DATA定点整改要求；不授权代码、Schema、Migration、RLS、GRANT或生产实施；不新增资产/Revision/UseEvent平行真源或未经合同核验的新API路径。
+- E2E NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未运行测试/CI/构建，未连接生产数据库，未执行Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署。
+- 同步PLAN V5.84、CURRENT、AUTHORITY_INDEX；本批后累计288/308，20项四字段全空；下一项XWK-001（原始行290）。
+- 纠错：第二百一十一批报告与progress中的withdraw Route Blob SHA由误记值更正为当前main实值`710523328c0b907aa0dab9c11c9b59a785b35f56`；不改变AST-013核验结论。
