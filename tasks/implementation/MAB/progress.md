@@ -7747,3 +7747,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **生产状态：** G229继续G_HOLD_RETAINED；第三步85/86状态保持原值；不制造生产事件、不进行生产读取/测试。
 - **计数/下一项：** 步骤1.4累计140/308；下一项按策略总表原始行序为PER-001｜个人空间入口。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百二十五批PER-001
+
+- **起始main HEAD：** `4c204a7d9f0a264e2afdcf81790a1eaed65df31c`；PLAN V4.90；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-001｜个人空间入口；第四步设计分类为第1类“设计依据完整”，策略状态`INHERIT_READY_NO_DESIGN_REPEAT`。
+- **依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`，稳定条款`B3-CL-ACC-001`；产品体验合同§7 Blob `0db641a25048096aa31cf8e557489b5d3d06a536`；安全合同§12 Blob `98839d2246689c31f6afcf36870119ff75db1802`。
+- **工程核验：** `apps/web/app/personal/page.tsx` Blob `24782d41d65d1335d31820953c793738731a348e`；`apps/web/app/personal/PersonalSpaceWorkbench.tsx` Blob `c9028c9c460d20bc3581cd1ec7f433fffce2feff`；`apps/web/app/api/personal/principal/route.ts` Blob `317166220e8a17d2881d8101b204cdb3421602d8`。现有入口、登录门、工作台、adapter及Principal/Save/Collection/ActionNote/Tag/Grant读取链存在；代码存在不等于生产E2E通过。
+- **结论：** `HOLD_C_PRODUCTION_EVIDENCE_NOT_VERIFIED_NO_NEW_TASK`。真实认证用户从全局/其他工作面进入Personal、读取本人数据、返回原工作面并恢复viewKey/状态的完整生产E2E回执缺失；86 PASS仅限原观察范围，G229保持G_HOLD_RETAINED。
+- **边界：** 不重复补图，不重建入口/身份/Principal/API，不派发A/B工程任务；不制造生产事件、不执行生产读取/HTTP/Runtime测试，不修改DB/Schema/Migration/RLS/GRANT/Storage/生产数据或部署。
+- **策略表：** PER-001四个步骤1.4登记字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百二十五批1项施工准入核验报告_20261218_V0.1.md`。
+- **计数/下一项：** 步骤1.4累计141/308；下一项按策略总表原始行序为STD-005｜项目资料抽屉。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。
