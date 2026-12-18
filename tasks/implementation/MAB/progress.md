@@ -7878,5 +7878,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **共享实施包：** 与R01合并为STUDIO_KNOWLEDGE_SEARCH_01，R01负责入口与G5/G0-G4结果，R02负责私有L0-L5覆盖呈现；同一Studio界面串行修改，禁止并行重复施工。R01策略字段和报告同步修订，明确排除R02覆盖呈现。
 - **限制：** L1/L2仍UNASSESSED，L3/L4仍候选；不改变Owner/Project/rights/qualification/use_event；不跨Project读取私有L0-L4；不改Schema/Migration/RLS/GRANT/Storage，不做生产测试/部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED。
 - **计数/下一项：** 步骤1.4累计154/308；下一项STD-R03｜研究结果与知识边界。
-- **策略表：** STD-R02四个步骤1.4字段已写入，报告路径"+reportPath+"。
+- **策略表：** STD-R02四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十四批1项施工准入核验报告_20261218_V0.1.md`。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX及R01原报告/策略行修订同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百三十五批STD-R03
+
+- **起始main HEAD：** `47c561ab115f9591ae22299cffd3ed1c92906910`；PLAN V5.00；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R03｜外部来源发现；B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；稳定条款B3-CL-STUDIO-001、B3-CL-ACC-001；D00专业合同§11.2；第四步II-2矩阵CSV-row-33 Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`；第二步V5.04矩阵STD-R03行Blob `af0ac32e5f0c4933ac72cd8998d7d656a8775c10`。
+- **工程事实：** source-discovery.ts已有多渠道leads/trace/gaps/need；research.ts仅传递leads/gaps，丢弃trace/need；studio-research.ts只保存researchLeads/knowledgeRoute，未保存逐渠道Trace/Need；API与Studio只传递/展示research_leads。D00 Repository已存在并从data-access导出，但Studio发现主链未调用。source-acquisition Route将非SHL Provider默认交给Commons，须改为显式allowlist和失败关闭。
+- **准入：** B线应用层定点整改，贯通Trace/Need持久化和Studio展示；修正不支持Provider路由。D00账本只复用既有Repository/追加表，须先核实隔离Schema及专项权限。Y04聚合目录回溯保持HOLD。
+- **限制：** 不新增表/Migration/Schema/RLS/GRANT/Storage；不执行生产DB、Provider、Runtime、Runner、部署、费用或Gate操作。RESEARCH_LEAD不升级为Source/G0。85 NOT_VERIFIED、G229 G_HOLD_RETAINED保持。
+- **名称差异：** PLAN V5.00当前指针显示“研究结果与知识边界”，唯一策略总表/第四步矩阵将STD-R03命名为“外部来源发现”；本批按稳定能力ID执行，未改变任务顺序。
+- **计数/下一项：** 步骤1.4累计155/308；下一项STD-R04｜研究计划与任务拆解。
+- **策略表：** STD-R03四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十五批1项施工准入核验报告_20261218_V0.1.md`。
+- **附带指针修正：** 仅将第一百三十四批progress报告路径中的字符串占位错误修正为已存在报告路径，不重做STD-R02。
+- **测试/运行：** 本批只读核验；未运行测试、Provider、Runtime、数据库、部署或生产操作。
+- **提交纪律：** 本批报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX在同一Git tree/commit原子更新；提交SHA以提交后Git历史回读为准，不自引用回填。
+

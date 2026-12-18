@@ -76,18 +76,17 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.00及唯一策略总表原始行序，已完成154/308项，下一项STD-R03｜研究结果与知识边界。
+- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.01及唯一策略总表原始行序，已完成155/308项，下一项STD-R04｜研究计划与任务拆解。
 
 
-### 4.3 进行中｜PLAN V4.90 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.01 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 154/308项已完成；第一百三十四批STD-R02准入FE-only项目知识覆盖/截断呈现，复用现有Owner/Project读取API；与STD-R01合并为STUDIO_KNOWLEDGE_SEARCH_01共享实施包串行修改。
-- **当前结论：** `HOLD_C_CAPABILITY_LEVEL_B3_AND_MAPPING_UNVERIFIED`。第四步第五批C分类为7类证据不足；当前无能力级B3稳定条款ID、无已验证Mapping关系边、无Personal跨面恢复动作服务，E2E无法验证。
-- **边界：** PersonalSave/Collection/ActionNote的typed refs、ExploreSession origin_snapshot、WatchSession playhead、Studio Project/Task/Revision只证明各源对象/锚点存在，不证明统一跨面恢复合同。不得与PER-008—PER-011 Personal Resume索引/源适配器自动合并。
-- **处理：** 不准入A/B线实现；只在已有授权的能力级证据复核中补齐精确B3条款/Mapping边/能力定义，不重启全局B3结构审查。
-- **限制：** G229继续G_HOLD_RETAINED；第三步生产证据状态不变；不制造生产事件、不执行生产读取/测试，不改生产Schema/RLS/GRANT，不部署。
-- **下一项：** 严格按唯一策略总表原始行序进入STD-R03｜研究结果与知识边界。
-- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十四批1项施工准入核验报告_20261218_V0.1.md。
+- **当前进度：** 155/308项已完成；第一百三十五批STD-R03｜外部来源发现，B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **准入结论：** `ADMIT_B_LINE_STUDIO_SOURCE_DISCOVERY_TRACE_AND_PROVIDER_ROUTING_FIX; CONDITIONAL_D00_LEDGER_WIRING_AFTER_SCHEMA_AND_SPECIAL_PERMISSION; HOLD_Y04_AGGREGATED_CATALOG_BACKTRACE`。贯通现有Trace/Need、ResearchTask Checkpoint/Event/Receipt、API与Studio展示；保留现有来源适配器，未支持Provider必须显式失败关闭。
+- **限制：** D00账本Migration仅为本地隔离候选，未证明生产应用；不新增表/Migration/RLS/GRANT，不执行生产DB、Runtime、Provider、Storage、部署或Gate操作。Y04缺少已识别的聚合目录/原机构输入，保持HOLD。85 NOT_VERIFIED、G229 G_HOLD_RETAINED不变。
+- **名称核对：** 唯一策略总表与第四步矩阵将STD-R03命名为“外部来源发现”；PLAN V5.00当前指针曾显示“研究结果与知识边界”。本批按稳定能力ID及策略表原始行序执行，不改变任务顺序。
+- **下一项：** 严格按唯一策略总表原始行序进入STD-R04｜研究计划与任务拆解。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十五批1项施工准入核验报告_20261218_V0.1.md。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
