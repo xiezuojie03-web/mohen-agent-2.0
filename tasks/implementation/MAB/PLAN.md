@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.44｜更新：2026-12-18（UTC+8）
+版本：V4.45｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计87/308项已完成准入核验（含HOLD/KEEP及有限准入）。第八十批KNO-026｜研究读取与公开消费分离完成单项核验，结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`：B3 V1.42 B3-CL-RUNTIME-001/B3-CL-ACC-001及KALC §4—§7/G0—G5合同设计依据完整，不新增A/B/C任务；继承Studio登录态项目内研究读取与Public Evidence-on-Demand独立API、evidence_on_demand G5 consumer/purpose/scope/action隔离和fail-closed逻辑。FE/BE/DATA部分实现、E2E NOT_VERIFIED；前序生产观察qualification_current无evidence_on_demand G5记录，本批未实时查询。79关系按第四步确认继承、生产证据HOLD；85 NOT_VERIFIED及G229/专业Gate限制保持。不开放公开消费，不执行生产环境变量/G5策略/权限/数据/部署变更。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八十批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为KNO-001｜L0来源与原始资产。
+- **步骤1.4｜逐项施工准入：** 进行中，累计88/308项已完成准入核验（含HOLD/KEEP及有限准入）。第八十一批KNO-001｜L0来源与原始资产完成单项核验，结论`KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD`：B3 V1.42第4章原§19.1设计依据完整，不新增A/B/C任务；继承Studio来源候选/取得、PrivateOriginal私有原件、Source/SourceVersion/RawItem绑定、逐动作rights_by_action、字节SHA校验、D00 acquisition ledger及独立G0边界。FE/BE/DATA部分实现、E2E NOT_VERIFIED；97条原件记录、91 STORED_VERIFIED/6 PENDING、8个Bucket对象、8匹配/83未匹配、89/97元数据匹配为前序生产快照，本批未实时查询；实际字节/SHA、备份恢复、上传开关/候选Migration激活继续HOLD。86既有PASS不重测，79关系生产证据HOLD，85 NOT_VERIFIED/G229/专业Gate限制保持。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第八十一批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为KNO-002｜L1载体技术读取。
 
 
 **施工权限**
@@ -545,3 +545,5 @@ V4.42：步骤1.4第七十八批KNO-019｜视觉材料身份管理完成单项�
 V4.43：步骤1.4第七十九批KNO-020｜版本化资产身份完成B线定点工程整改准入核验。B3 V1.42与KALC §4—§7设计依据完整；准入FE-1现有Studio资产版本检视补强、BE-1外部payload受控读回/Hash/引用解析、DATA-1既有Head/Revision/Storage/依赖完整性核验；E2E-1作为整改后独立验收，当前NOT_VERIFIED。复用既有Studio AssetRevision、world.dependency_edges、WorkRevision/Publication真源，不新建第二系统。137/138、47/91及1条非空dependency_refs为前序快照；79生产证据HOLD、85 NOT_VERIFIED/G229限制保持。步骤1.4累计86/308；下一项KNO-026｜研究读取与公开消费分离。
 
 V4.44：步骤1.4第八十批KNO-026｜研究读取与公开消费分离完成单项准入核验。B3 V1.42 B3-CL-RUNTIME-001/B3-CL-ACC-001及KALC/G0—G5合同设计依据完整，不新增A/B/C任务；继承Studio项目内私有研究读取与Public Evidence-on-Demand独立API、evidence_on_demand G5消费者及purpose/scope/action隔离和fail-closed逻辑。FE/BE/DATA部分实现、E2E NOT_VERIFIED；前序生产观察无evidence_on_demand G5资格记录，本批未实时查询。79关系生产证据HOLD、85 NOT_VERIFIED/G229限制保持。步骤1.4累计87/308；下一项KNO-001｜L0来源与原始资产。
+
+V4.45：步骤1.4第八十一批KNO-001｜L0来源与原始资产完成单项准入核验。B3 V1.42第4章原§19.1设计依据完整，不新增A/B/C任务；继承Studio来源候选/取得、PrivateOriginal私有原件、Source/SourceVersion/RawItem绑定、九动作权利、字节SHA校验、D00获取账及独立G0边界。FE/BE/DATA部分实现、E2E NOT_VERIFIED；97条原件记录、91 STORED_VERIFIED/6 PENDING、8个Bucket对象、8匹配/83未匹配、89/97元数据匹配为前序快照，本批未实时查询；实际字节/SHA、备份恢复、上传开关/候选Migration激活继续HOLD。86既有PASS不重测，79关系生产证据HOLD，85 NOT_VERIFIED/G229限制保持。步骤1.4累计88/308；下一项KNO-002｜L1载体技术读取。
