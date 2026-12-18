@@ -7993,3 +7993,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增BE/API/Repository/Schema/Migration/RLS/GRANT/Storage，不执行生产DB/Storage、Runtime、测试、Gate或部署；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计163/308；唯一策略表原始行序下一项STD-R13｜研究资料与权利查看。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百四十四批STD-R13
+
+- **起始main HEAD：** `1b2bdb435ccc29b2b11f16fe715e9b5ee8f43306`；PLAN V5.09；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R13｜研究资料与权利查看；B3设计依据完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；KALC Blob `ea96bd0c5519e2f2dd0470f67daf841489ea44d7`；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802`（DESIGN_CANDIDATE_NOT_APPLIED）；第四步II-2矩阵CSV-row-42 Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`。
+- **工程证据：** StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`仅显示Provider license/right hints与RIGHTS_UNKNOWN；材料GET Route Blob `8ddf2bd68e8b8e53366e32b55947a5e0199515c9`只返回materials/researchLeads；studio-research-read Blob `e1fa8bdf23076e275fff129212e2561fb200581c`仍标原件DECLARED_UNVERIFIED并externalProcessingAllowed=false；private-source-registration Repository Blob `537a42a356d3756d5842aa0bd067f8ddf1b12a9e`已验证精确注册及rights_by_action/snapshot/evidence，但只在原件readback流程调用；source-acquisition GET Blob `90e94d2fd76f710405320df3777cde20e2d91e6c`只做上游/Storage诊断。
+- **权利权威：** rights-actions Blob `2b83bb95632da5decb016542dfe9dfb032e58eb2`定义九动作/四取值、缺失=unknown及显式许可规则；SourceVersion rights字段Migration Blob `6f3c9ce586a6f65cf0ce053216b0145b750718b1`；effective_rights_by_action Migration Blob `10f1e78668cd3ec2a82304fdf234ad98874feb10`。迁移文件存在不证明生产已应用。
+- **准入：** B线应用层FE+BE定点整改，扩展现有研究材料只读链路，复用private_source_registration与当前权利投影，显示逐来源九动作、rights_evidence、permission_scope、SourceVersion快照/当前有效权利及未知/撤回/受限状态。
+- **限制：** 不新增权利词典、Schema/Migration/RLS/GRANT/Storage或第二授权体系；不推断许可、不写入Owner决定、不改SourceVersion不可变快照；Provider hints仅为元数据。access_view不等于machine_read或external_processing；其余动作须显式allowed。E2E NOT_VERIFIED；不运行测试、生产DB/Storage、Gate、Runtime或部署；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计164/308；唯一策略表原始行序下一项STD-R14｜研究缺口识别。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。

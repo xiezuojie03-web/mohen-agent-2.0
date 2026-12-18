@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V5.09｜更新：2026-12-18（UTC+8）
+版本：V5.10｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计163/308项已完成准入核验。第一百四十三批STD-R12｜研究资产分类查看：准入B线FE-only，将既有/api/studio/assets私有只读能力接入Studio ProjectMaterialDrawer/AssetTypeShelf；复用现有13类资产查询、分页、Revision历史、引用及使用记录，不新增BE/API/Schema/Migration/RLS/GRANT/Storage。严格区分10类通用资产与DirectorPlan、WorkRevision、MediaSelection专属真源，不把UNASSESSED/UNKNOWN视为可复用或G5合格。E2E仍NOT_VERIFIED；85 NOT_VERIFIED、G229 HOLD继续。报告：tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十三批1项施工准入核验报告_20261218_V0.1.md。下一项STD-R13｜研究资料与权利查看。
+- **步骤1.4｜逐项施工准入：** 进行中，累计164/308项已完成准入核验。第一百四十四批STD-R13｜研究资料与权利查看：准入B线应用层FE+BE定点整改，复用rights-actions九动作、SourceVersion不可变权利快照、rights_evidence及effective_rights_by_action，扩展Studio研究材料只读权利视图；Provider提示不得冒充正式许可。无登记/无证据/未知/撤回时显示UNKNOWN/HOLD；不新增Schema/Migration/RLS/GRANT，不写入或放宽Owner权利决定。E2E仍NOT_VERIFIED；85 NOT_VERIFIED、G229 HOLD继续。报告：tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十四批1项施工准入核验报告_20261218_V0.1.md。下一项STD-R14｜研究缺口识别。
 
 
 **施工权限**
@@ -669,3 +669,6 @@ V5.00：步骤1.4第一百三十四批STD-R02｜项目授权研究读取准入FE
 
 
 V5.09：步骤1.4第一百四十三批STD-R12｜研究资产分类查看完成单项施工准入核验，累计163/308。准入B线FE-only，将现有私有GET /api/studio/assets接入Studio ProjectMaterialDrawer/AssetTypeShelf，复用既有13类资产查询、分页、Revision历史、引用及使用记录；严格区分10类通用资产与DirectorPlan、WorkRevision、MediaSelection专属真源。不新增BE/API/Repository/Schema/Migration/RLS/GRANT/Storage，不复制专属对象，不将UNASSESSED/UNKNOWN视为可复用或G5合格；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 HOLD继续。报告及策略表四字段已写入；下一项STD-R13｜研究资料与权利查看。
+
+
+V5.10：步骤1.4第一百四十四批STD-R13｜研究资料与权利查看完成单项施工准入核验，累计164/308。准入B线应用层FE+BE定点整改，复用rights-actions唯一九动作/四取值、SourceVersion不可变rights_snapshot、rights_evidence及effective_rights_by_action；Studio研究材料只读链路需展示逐来源权利矩阵、证据、范围和当前有效状态。Provider hints不等于正式许可；无登记/无证据/unknown/restricted/denied均按合同显示并失败关闭。不新增Schema/Migration/RLS/GRANT，不修改Owner决定或SourceVersion快照；生产迁移应用及E2E仍未验证，85 NOT_VERIFIED、G229 HOLD继续。报告及策略表四字段已写入；下一项STD-R14｜研究缺口识别。
