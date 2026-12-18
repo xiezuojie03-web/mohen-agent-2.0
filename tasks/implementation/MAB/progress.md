@@ -7359,3 +7359,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **结论：** 无新证据/合同/范围变化，不新增A/B/C任务；未运行测试、未访问生产DB/Storage、未发起HTTP/Runtime。
 - **计数/下一项：** 步骤1.4累计103/308；下一项按策略总表原始行序为WAT-008｜节目时码与历史时间区分。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第九十七批WAT-009
+
+- **起始main HEAD：** `44d595db1ee72638af20b0f0a22714662bd2c6b5`；PLAN V4.61；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-009｜章节目录；第4类设计依据部分覆盖；结论`ADMIT_A_DESIGN_ONLY_LIMITED`。
+- **共享证据清单：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`（原§11.8.2—§11.8.4）；WATCH专业合同V1.1 Blob `f7ffe7430b76dc9e69a89f3e7fd8da3151e2d21e`；策略总表执行前Blob `fd1aa9ed541c80cb878dff5023ac9e41801a1ee4`；WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`；Beat数据结构/studio-creation Blob `56e4c25b823d3b06aee24523db0831c1a4360091`；Studio内容映射 Blob `94b9fe00bac55596d427a00139fa8a0069e201fb`；Watch ViewModel Blob `826700564932bfa27fb961e0ca498e394e5ff455`；映射测试Blob `aa778eb4dd86bd67131a8509c09b297aa9d264d7`。
+- **核验：** WAT-007已有章节轴/精确Revision定位；当前Beat只有title/narration/visual/directorTimecodeMs/provenanceRefs，Studio frames/beats映射为平铺章节；没有独立章节目录/索引、chapter intro、章节层级或fragment grouping。
+- **准入范围：** 仅B3 A线补充章节目录/索引、导语字段/来源、层级/片段分组、精确Revision绑定、WorkRevision beats唯一真源投影、API/ViewModel、空态/异常和Live验收；不新建章节库。
+- **限制：** 不准入FE/BE/DATA代码、Schema/Migration/RLS/GRANT/章节导语写入、索引/缓存/部署或C线生产/Live E2E。未运行测试、未访问生产DB/Storage。
+- **计数/下一项：** 步骤1.4累计104/308；下一项按策略总表原始行序为WAT-012｜作品与EXP连接。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
