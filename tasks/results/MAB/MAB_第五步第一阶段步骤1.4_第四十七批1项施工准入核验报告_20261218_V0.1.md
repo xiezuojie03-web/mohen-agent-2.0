@@ -43,7 +43,7 @@
 | 来源 | Blob SHA | 本批读取范围 |
 |---|---|---|
 | B3 V1.42 | 7a82f6410396a44193484311eafc095c3b4c95ee | §3.2 X-01、§11.4.4、§11.4.9 |
-| MHKA-03 | 337647e00de9d1e7927eb130bc16e4465eb3d4b3 | §4关系主张及冲突并存原则 |
+| governance/mhka/MHKA-03_Knowledge_World_and_Data_Architecture.md（MHKA-03） | 337647e00de9d1e7927eb130bc16e4465eb3d4b3 | §4关系主张及冲突并存原则 |
 | EXPERIENCE_CONTRACT | 9d001366ffaf8a262abc7883cc5885e0e15bc495 | §9.1—§9.2 |
 | KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT | ea96bd0c5519e2f2dd0470f67daf841489ea44d7 | §1、§2、§13及D03/D04边界 |
 | SECURITY_ACCESS_CONTRACT | 98839d2246689c31f6afcf36870119ff75db1802 | §1、§12.4—§12.5 |

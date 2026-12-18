@@ -6702,3 +6702,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **未执行：** 未运行测试；未连接生产DB/Runtime；未修改应用代码、API、Schema/Migration、RLS/GRANT、Storage、生产数据、Provider、费用或部署。
 - **计数与下一项：** 步骤1.4累计52/308；下一项按原始行序EXP-032｜EXP会话恢复。
 - **提交纪律：** 本记录记录提交前HEAD及变更/证据Blob；本批自身提交SHA不回填，提交SHA由Git历史外部核验。所有新Blob在建Tree前按Blob SHA回读核验；提交后再从main逐文件回读。
+
+
+## 2026-12-18｜第四十七批同步校正记录
+
+- **前序原子提交：** f22153637281f629145e5ec6137cedd82d32aa1b。
+- **校正原因：** 提交后逐文件回读发现，CURRENT的MAB独立状态摘要仍残留旧下一项EXP-030；PLAN当前任务指针仍残留EXP-030，且PLAN的V4.10历史记录被批量替换误改为EXP-032。上述是状态镜像/历史指针错误，不影响EXP-030准入结论和策略表登记。
+- **校正内容：** CURRENT唯一断点统一为EXP-032；PLAN当前任务指针统一为EXP-032；恢复V4.10历史时点下一项为EXP-030；补全EXP-030报告引用中的MHKA-03确切路径。
+- **边界：** 不改变52/308累计数、EXP-030四字段、B3 X-01定位、G229 G_HOLD_RETAINED、D-02 DEFER、PDW03-H13、423 fail-closed或E2E NOT_VERIFIED；不涉及代码、数据库、权限或生产操作。
+- **状态：** 本次是对前序批次提交后回读发现的真实状态同步错误进行修正，不是为回填本批提交SHA而追加提交。修正提交后再次回读CURRENT、PLAN、progress和报告。
