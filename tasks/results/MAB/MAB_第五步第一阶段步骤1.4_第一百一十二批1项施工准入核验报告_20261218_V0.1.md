@@ -36,15 +36,23 @@ PER-004继承第5类“工程实现缺陷、设计依据完整”。B3 V1.42 §1
 
 ## 4. B线准入范围（STC-04责任）
 
-1. **FE：** 将LiveInterestPanel由静态HOLD骨架接入真实P-03兴趣服务；支持本人主题/表达/关系、候选依据与来源类型、确认/拒绝/隐藏/撤回、加载/空态/错误/禁用状态；Demo兴趣图/时间线不得计为Live。
+1. **FE基础：** PER-004只交付LiveInterestPanel所需的真实P-03基础服务状态/本人兴趣概览和主题/关系基础数据读取；不在PER-004中完成候选卡片呈现（PER-006）或候选确认/拒绝/隐藏/撤回交互（PER-007）。Demo兴趣图/时间线不得计为Live。
 2. **BE：** 按B3 §11.7.11.3新增`personal-experience-repository.mjs`、`personal-experience-api.ts`及兴趣逻辑Route；复用`createAppTransaction`、`identity.current_app_principal_id()`、`personal.write_receipts`、`personal.typed_ref_registry`和现有`personal-api.ts`安全模式；不改写G1—G3 Repository/API。
 3. **DATA：** 本项仅实施`interest_topics`、`interest_candidates`、`interest_relations`及兴趣相关`domain_events`；不在PER-004中一并创建Resume/Journey对象。活动Topic按Principal+规范化title唯一；Relation两端同Owner、首版relation_type仅RELATED_TO、禁止自环/重复；事件只追加不可变。
-4. **候选生命周期：** QUALIFIED_EVIDENCE/AGENT_SUGGESTION来源分开；PENDING候选必须展示依据；ACCEPT/REJECT/HIDE/WITHDRAW由用户明确决定；仅ACCEPT在同一事务创建/关联正式InterestTopic；候选未确认不进入正式兴趣。
+4. **候选基础设施：** PER-004建立InterestCandidate基础对象、来源/状态白名单、持久化、通用读取/状态事务原语及事件回执；不负责候选来源生成/候选卡片呈现（PER-006），也不负责用户决策界面与正式兴趣晋升工作流（PER-007）。候选与正式InterestTopic必须分离，未确认候选不得进入正式兴趣。
 5. **证据与关系：** InterestEvidenceRef必须是服务端验证的TypedRef及精确Revision；不得接受任意外部URL、私有原件、凭空Claim或不具备资格的行为数据；PersonalTag只作为标签，不直接转换成InterestTopic。
 6. **权限/隐私：** 所有个人对象按Principal Owner隔离；请求体不得覆盖principal_id/owner_user_id；个人数据默认私有；用户主动表达/整理与Agent候选生成分离。Agent读取/生成候选必须逐次检查ACTIVE PersonalDataGrant及purpose/scope/allowed_actions，G2消费链未通过前关闭Agent候选生成。
 7. **持久化/回执：** 写操作使用UUID Idempotency-Key、expected_version、row_version和write_receipts；同Key同Digest回放原回执，同Key不同Digest返回IDEMPOTENCY_KEY_REUSED，CAS冲突返回VERSION_CONFLICT，UNKNOWN_COMMIT_RESULT先按receipt对账，不盲目重试。
-8. **本地验收：** 只在本地隔离PG施工；覆盖双Owner、匿名、伪造Owner、过期Session、Grant缺失/撤回、候选确认/拒绝/隐藏/撤回、同Owner关系、自环/重复、TypedRef/Revision失效、幂等重放/复用、CAS冲突、刷新恢复及事件不可变性。生产Schema/RLS/GRANT和Agent候选生成仍需独立授权与Gate。
+8. **本地验收：** 只在本地隔离PG施工；覆盖双Owner、匿名、伪造Owner、过期Session、Grant缺失/撤回、候选基础对象/状态事务原语、同Owner关系、自环/重复、TypedRef/Revision失效、幂等重放/复用、CAS冲突、刷新恢复及事件不可变性。候选生成/呈现由PER-006验收，用户决策/晋升由PER-007验收。生产Schema/RLS/GRANT和Agent候选生成仍需独立授权与Gate。
 9. **责任边界：** P-03由STC-04负责开发；MAB第五步不接管P-03工程实现；STC-06只消费STC-04交付并做最终集成验证。
+
+## 4A. PER-004/PER-005/PER-006/PER-007不重叠边界
+
+- **PER-004：** P-03兴趣域基础Schema/Repository/API原语、InterestCandidate基础对象/状态白名单/事件回执；不承担候选来源生成/候选卡片呈现，也不承担用户决策UI/正式兴趣晋升工作流。
+- **PER-005：** 正式InterestTopic列表/整理/编辑/SUPPRESSED/ARCHIVED及InterestRelation管理。
+- **PER-006：** 候选来源生成/资格校验/候选卡片与依据呈现；只创建/读取PENDING候选，不做用户确认或正式兴趣晋升。
+- **PER-007：** 用户对PENDING候选的确认/拒绝/隐藏/撤回及ACCEPT后同事务创建/关联正式InterestTopic；不重复候选来源生成。
+- 四项共享同一P-03真源与STC-04实现责任；不新建重复表、重复Repository或并行服务。
 
 ## 5. 不准入事项与限制
 

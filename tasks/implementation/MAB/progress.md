@@ -7586,3 +7586,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增A线设计，不创建第二兴趣模型/表/Route，不应用生产Migration/RLS/GRANT，不访问生产DB/Storage，不运行生产HTTP/Runtime，不部署；G229/85/79/PersonalDataGrant和生产E2E限制保持。
 - **计数/下一项：** 步骤1.4累计120/308；下一项按策略总表原始行序为PER-006｜候选兴趣联系。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百一十四批PER-006
+
+- **起始main HEAD：** `360f8424fb8cac711609f38e14028b2391608ec8`；PLAN V4.79；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-006｜候选兴趣联系；第5类工程实现缺陷、设计依据完整；结论`ADMIT_B_DEPENDENT_ON_PER004_STC04`。
+- **继承证据：** 第四步I-2 39项B3设计依据逐项审查矩阵Blob `bdd530df8c8b7b4b175137dae7d7359f1bee4f26` CSV-row-4；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.7.10—§11.7.11.2—.6；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942` §10.1；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802` §12.1—§12.5。
+- **当前main工程证据：** LiveInterestPanel Blob `7fea4790cae1d43b03c117cc7186879fe2fe7328` L71-L83（候选未接入、不列Agent候选，Demo）；personal-space.ts Blob `644e69a3ec579e47c6456db2db24d00a51e37561` L70-L76（interest service NOT_CONNECTED）；PersonalTag/TagAssignment不构成候选服务。
+- **准入：** B线依赖PER-004，责任STC-04。PER-004提供InterestCandidate基础表/Repository/API原语；PER-006负责QUALIFIED_EVIDENCE/AGENT_SUGGESTION候选来源生成、资格校验、候选卡片及依据呈现；PER-007负责用户确认/拒绝/隐藏/撤回及正式兴趣晋升。PER-006不新增表/Repository/平行服务、不处理用户决策。
+- **候选合同：** proposed_title、explanation、evidence_refs、candidate_source、candidate_status、created_by_actor_ref及时间/版本；来源仅QUALIFIED_EVIDENCE/AGENT_SUGGESTION；状态初始PENDING；必须展示证据来源与推断边界；未经用户确认不得成为InterestTopic/InterestRelation；不新增置信度字段。
+- **安全：** AgentSuggestion及任何读取个人兴趣图以生成候选的操作必须ACTIVE PersonalDataGrant且G2通过；未通过前关闭。QUALIFIED_EVIDENCE只用服务端可验证TypedRef/精确SourceVersion/EvidenceRef；不从点击/曝光/停留/观看推断兴趣；个人数据默认私有、Owner隔离。
+- **PER-004边界澄清：** 同步修订PER-004第一百一十二批报告/策略行：PER-004只交付基础Schema/Repository/API原语及Candidate基础对象/状态事务；PER-006候选来源/呈现；PER-007用户决策/晋升；PER-005正式主题整理。四项共享P-03真源，不重复建表/Repository/服务。
+- **限制：** 不使用Demo候选冒充Live，不生成真实Agent候选，不访问生产DB/Storage，不运行生产HTTP/Runtime，不部署；G229/85/79/PersonalDataGrant/G2/生产E2E限制保持。
+- **计数/下一项：** 步骤1.4累计121/308；下一项按策略总表原始行序为PER-007｜确认加入兴趣。
+- **提交纪律：** PER-004边界澄清、PER-006报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。

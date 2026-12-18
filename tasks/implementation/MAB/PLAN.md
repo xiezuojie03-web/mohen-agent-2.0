@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.79｜更新：2026-12-18（UTC+8）
+版本：V4.80｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计120/308项已完成准入核验。第一百一十三批PER-005｜兴趣主题整理结论`ADMIT_B_DEPENDENT_ON_PER004_STC04`：B3已定义InterestTopic/Relation字段、状态、Owner约束和API；当前LiveInterestPanel仅本地视图切换/HOLD，通用Tag不是兴趣主题。准入B线，但严格依赖PER-004先完成P-03兴趣服务；PER-005只复用其模型/API，提供主题查看、整理、SUPPRESSED/ARCHIVED状态迁移和关系维护，不新增表/Route。STC-04负责，MAB不接管，STC-06只集成。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百一十三批1项施工准入核验报告_20261218_V0.1.md`。下一项PER-006｜候选兴趣联系。
+- **步骤1.4｜逐项施工准入：** 进行中，累计121/308项已完成准入核验。第一百一十四批PER-006｜候选兴趣联系结论`ADMIT_B_DEPENDENT_ON_PER004_STC04`：当前LiveInterestPanel候选未接入，Demo候选不计Live；B3已定义InterestCandidate、QUALIFIED_EVIDENCE/AGENT_SUGGESTION来源、依据/解释/状态及Grant/G2边界。准入B线，严格依赖PER-004先完成Candidate基础表/Repository/API原语；PER-006只负责候选来源生成/资格校验/候选卡片与依据呈现；PER-007负责用户决策/正式兴趣晋升。STC-04负责，MAB不接管，STC-06只集成。Agent候选未获ACTIVE PersonalDataGrant且G2通过前关闭。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百一十四批1项施工准入核验报告_20261218_V0.1.md`。下一项PER-007｜确认加入兴趣。
 
 
 **施工权限**
@@ -630,3 +630,6 @@ V4.78：步骤1.4第一百一十二批PER-004｜兴趣脉络准入B线本地隔�
 
 
 V4.79：步骤1.4第一百一十三批PER-005｜兴趣主题整理准入依赖B线，结论`ADMIT_B_DEPENDENT_ON_PER004_STC04`。B3已定义InterestTopic/Relation字段、状态、Owner约束和API；当前LiveInterestPanel仅本地视图切换/HOLD，通用Tag不是兴趣主题。必须PER-004先完成P-03兴趣服务；PER-005只复用其模型/API，提供主题查看、整理、SUPPRESSED/ARCHIVED状态迁移和关系维护，不新增表/Route。STC-04负责，MAB不接管，STC-06只集成。步骤1.4累计120/308；下一项PER-006。
+
+
+V4.80：步骤1.4第一百一十四批PER-006｜候选兴趣联系准入依赖B线，结论`ADMIT_B_DEPENDENT_ON_PER004_STC04`。PER-004负责Candidate基础表/Repository/API原语；PER-006只负责候选来源生成/资格校验/候选卡片与依据呈现；PER-007负责用户决策/正式兴趣晋升，避免重复。Agent候选须ACTIVE PersonalDataGrant且G2通过，否则关闭；候选始终PENDING，不直接形成正式兴趣。STC-04负责，MAB不接管，STC-06只集成。步骤1.4累计121/308；下一项PER-007。
