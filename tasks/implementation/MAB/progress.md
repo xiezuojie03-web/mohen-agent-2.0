@@ -8911,3 +8911,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **授权边界：** MAB项目级外部Reviewer门槛已取消，但G0—G5专业Gate Reviewer独立职责不变。代码/Schema/Runtime/Production实施仍待依赖核验、Owner项目级最终验收及Runtime专项授权。
 - **提交边界：** 未修改应用代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未执行Reviewer签署/撤销/资格消费；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.70、AUTHORITY_INDEX导航指针；提交后逐文件回读，提交SHA由Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百九十九批GAT-009/GAT-010
+
+- **起始main HEAD：** f5da780934ea8c0b691ef914da742749fd9fa32c；PLAN V5.70；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** GAT-009（策略表原始行273）→ GAT-010（原始行274）；下一项AST-002（原始行275）。
+- **共同第三步状态：** 两项86本地执行PASS、独立复核PASS，云端结论RETAIN_EXISTING_INDEPENDENT_PASS_NO_RETEST；仅限已观察样本，不外推。85/79 NO；G229=G_HOLD_RETAINED；A_G=G；11领域E00；无新合格Production证据。
+- **B3稳定定位：** 两项原current_B3_stable_clause_id为占位文字，现修正为B3-CL-ACC-001共享专业Gate/Owner验收层级；原能力章节位置保留；Mapping边仍未建立。
+- **GAT-009：** 第5类/B线；BE/DATA精确对象/修订/用途/范围/消费者/政策/依赖绑定与current qualification检查已实现；FE缺Reviewer完整绑定操作页。只准入FE/生产Reviewer回执整改要求，不重建BE/DATA，不准入代码。
+- **GAT-010：** 第5类/B线；DATA追加式撤销、递归下游失效、当前资格阻断已实现；独立撤销handler存在，旧Web Operator路径安全HOLD/503；FE缺Reviewer撤销页/受影响对象/blocked_count，Production闭环未验证。只准入缺失FE/生产接线要求，不新建撤销账本，不准入代码。
+- **策略总表：** 更新两项各自四个步骤1.4字段，并将两项B3稳定ID占位文字修正为B3-CL-ACC-001；分类、FE/BE/DATA、86 PASS、85/79、G229、A_G、Mapping和其他字段不变。
+- **状态：** 正式累计273/308；39项历史断档39/39完成；策略表35项四字段全空，均从AST-002（原始行275）及之后开始；部分写入行0。
+- **限制：** G229 HOLD、A_G=G、11领域E00、E2E NOT_VERIFIED；MAB项目级外部Reviewer门槛取消不影响G0—G5专业Gate Reviewer职责。代码/Schema/Runtime/Production实施待依赖核验、Owner最终验收及Runtime专项授权。
+- **提交边界：** 未修改应用代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未执行真实Reviewer签署/撤销或消费者阻断；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.71、AUTHORITY_INDEX导航指针；提交后逐文件回读，提交SHA由Git历史核验，不在本记录自引用。
