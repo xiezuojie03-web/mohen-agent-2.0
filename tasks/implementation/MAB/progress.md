@@ -7601,3 +7601,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不使用Demo候选冒充Live，不生成真实Agent候选，不访问生产DB/Storage，不运行生产HTTP/Runtime，不部署；G229/85/79/PersonalDataGrant/G2/生产E2E限制保持。
 - **计数/下一项：** 步骤1.4累计121/308；下一项按策略总表原始行序为PER-007｜确认加入兴趣。
 - **提交纪律：** PER-004边界澄清、PER-006报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百一十五批PER-007
+
+- **起始main HEAD：** `e29eb8e28de1ca44ef4f19a8c2aa9b72b584b938`；PLAN V4.80；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-007｜确认加入兴趣；第5类工程实现缺陷、设计依据完整；结论`ADMIT_B_DEPENDENT_ON_PER004_PER006_STC04`。
+- **继承证据：** 第四步I-2 39项B3设计依据逐项审查矩阵Blob `bdd530df8c8b7b4b175137dae7d7359f1bee4f26` CSV-row-5；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.7.10—§11.7.11.2—.6；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942` §10.1；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802` §12.1—§12.5。
+- **当前main工程证据：** LiveRegionPanels Blob `7fea4790cae1d43b03c117cc7186879fe2fe7328` L71-L83（Live无候选决策按钮）；Demo repository Blob `4acb7...` L34-L42（确认/拒绝仅Demo）；personal-space.ts Blob `644e69a3ec579e47c6456db2db24d00a51e37561` L70-L76（interest service NOT_CONNECTED）。
+- **准入：** B线依赖PER-004/PER-006，责任STC-04。PER-004提供Candidate基础对象/Repository/API事务原语；PER-006提供候选来源/资格校验/候选卡片和依据；PER-007只实现用户ACCEPT/REJECT/HIDE/WITHDRAW及正式兴趣晋升；不重复候选生成、基础表或Repository。
+- **决策事务：** 可信Session派生Principal；候选必须属于本人且PENDING，校验expected_version、candidate_version和来源/Revision有效性。ACCEPT在同一事务更新候选、创建/关联正式InterestTopic并写事件/Receipt；REJECT/HIDE/WITHDRAW只更新候选状态，不创建正式兴趣。HIDE/WITHDRAW不等同正式Topic的SUPPRESSED/ARCHIVED。
+- **幂等/并发：** UUID Idempotency-Key、expected_version、write_receipts；同Key同Digest回放，异Digest返回IDEMPOTENCY_KEY_REUSED，CAS冲突VERSION_CONFLICT，UNKNOWN_COMMIT_RESULT先对账。
+- **安全：** Agent不得代替用户决策；用户明确决策使用可信Principal和Owner隔离。PersonalDataGrant/G2约束候选生成/Agent读取，不由Demo或Agent确认替代用户同意；个人数据默认私有。
+- **责任/限制：** STC-04负责P-03；MAB不接管，STC-06只最终集成。仅本地隔离PG；不应用生产Migration/RLS/GRANT，不访问生产DB/Storage，不运行生产HTTP/Runtime，不部署；G229/85/79/PersonalDataGrant/G2及生产E2E限制保持。
+- **计数/下一项：** 步骤1.4累计122/308；下一项按策略总表原始行序为PER-009｜恢复EXP体验。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
