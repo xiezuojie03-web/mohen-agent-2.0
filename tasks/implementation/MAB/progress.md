@@ -8427,3 +8427,22 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、Provider配置、生产数据、环境变量或部署；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十一批STD-C02_C03_C05三项施工准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百七十二批STD-C08/C10/C12/C14四项
+
+- **起始main HEAD：** be63a620ec75b3357a45f0e4aff4a2ba37b3107c；PLAN V5.39；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN a00fbfe887f619dc5493a0fc441f2c122a720951；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 2aca52d8114db506c2c830d7c898f76364530888；CURRENT 743b8f22b2b46e6b73d3072ad1a2fabd825b455a；分类标准V0.5 4b836b42fb8c56a93d17ea98d7611636c7466526。
+- **原始顺序：** STD-C08（164）→ STD-C10（165）→ STD-C12（166）→ STD-C14（167）；第七/第八批历史追溯矩阵四项均无步骤1.4正式报告及四字段登记。
+- **共享设计证据：** B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee；KALC D00—D05 ea96bd0c5519e2f2dd0470f67daf841489ea44d7；API_TOOL_CONTRACT f21fdd2c134726bda7adfae4b25fd6a183438942；Experience Contract V2.2 9d001366ffaf8a262abc7883cc5885e0e15bc495（TARGET_NOT_APPLIED，仅设计语义）。
+- **工程证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；rewrite-beat route 809630bef4547f33f3764c0866e276870f141384；rewrite-decisions route ebcb47ffd1da6b9faf6e408cf6a4b773981170f6；revisions route 2d52f4f321306aba0dc551bb84f5ecc8c5f84a31；publication.ts 324e529f98f4d121082eba9b9b2f0e34ff9d9a83；/api/studio/assets 3e2720d3648262b4fb322f1cfd5ffd7c409220b8；studio-assets.ts 9e8d3378554833c881e1e4f5e31cc275a0b2e937；studio-asset-repository ba22cff59f0da30ebebe5cf904586230bcbdc65b；publication work revisions migration f0397b2f231eee90c0ed8c3c2a5b3680817653e7；studio work revisions migration d269d95fe441d4c9652ad3a3b9ed3aaf59013540；studio assets migration 09dff5192c36fee5648c5006c923f428f3e0fac3。
+- **STD-C08：** Studio仅有整段正文编辑；rewrite-beat虽注释自然语言，实际接收beat_diff结构化patch与expected_revision_no；reviseBeat按节拍index/字段白名单/CAS生成新不可变修订。准入B线补选区/意图/局部预览/用户确认，不另建改稿存储。
+- **STD-C10：** rewrite-decisions accept只返回kept:true，不追加决策记录；reject通过forkWorkRevision新建草稿，不回改旧版本；无暂缓/调整和理由/决策历史。准入B线补精确提案决策留痕，现有事件/修订模型不足时新增Schema另行授权。
+- **STD-C12：** Studio历史列表和diffLines仅比较bodyText新增/删除行；未覆盖beats/时码/导演方案/媒资/权利/证据依赖。publication与studio work revision历史可复用。准入B线补多维比较，不另建版本历史。
+- **STD-C14：** 数据层已分离studio.asset_heads/asset_revisions、studio.work_revisions私有封套、publication.work_revisions正式作品修订及G0-G5资格；Studio资产抽屉明确未接入且不列资产条目，API/Repository已有项目范围资产/修订/引用/使用事件查询。准入B线接通只读投影，不合并真源。
+- **策略表：** 仅更新STD-C08/C10/C12/C14四项四个步骤1.4字段，共16个单元格；308项能力母集、原始顺序、分类、FE/BE/DATA/E2E及其他列保持不变。CSV仍308条数据记录、39列。
+- **准入结论：** 四项均为第五类、设计依据完整，分别为ADMIT_B_LINE_TARGETED_ENGINEERING_REMEDIATION；G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；无新增Owner裁决事项。
+- **状态：** 步骤1.4累计229/308；39项断档已补25项、剩余14项；策略表79项四字段全空；下一项STD-D02（原始行168），全部断档完成后回到MOH-001（原始行245）。
+- **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、Provider配置、生产数据、环境变量或部署；不解除任何HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十二批STD-C08_C10_C12_C14四项施工准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
