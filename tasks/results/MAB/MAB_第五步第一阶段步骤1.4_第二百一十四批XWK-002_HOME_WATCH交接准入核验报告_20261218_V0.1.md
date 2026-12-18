@@ -64,6 +64,6 @@
 
 - 准入状态：`BLINE_ADMIT_C02_HOME_WATCH_ADAPTER_REQUIREMENTS_ONLY_HOLD_G02_D02`。
 - 准入范围：B线C-02源端交接适配要求；G-02未证、D-02 DEFER解除前不实施代码，不修改W-01发布服务/API/G5。
-- 本批后步骤1.4累计291? 以累计口径为290/308；策略总表18项四字段全空。
+- 本批后步骤1.4累计290/308；策略总表18项四字段全空。
 - 下一项：XWK-003（策略总表原始行292）。
 - 本报告与策略表、PLAN、CURRENT、AUTHORITY_INDEX、progress采用单一原子Git提交并逐文件回读。

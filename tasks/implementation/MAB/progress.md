@@ -9139,3 +9139,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 准入结论：`BLINE_ADMIT_C02_HOME_WATCH_ADAPTER_REQUIREMENTS_ONLY_HOLD_G02_D02`。仅准入B线C-02源端交接适配要求；G-02未证/D-02 DEFER解除前不实施代码。
 - E2E Live NOT_VERIFIED；85历史触发NOT_VERIFIED；G229 G_HOLD_RETAINED；A_G=G。未运行测试/CI/构建，未连接生产数据库，未执行Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署。
 - 同步PLAN V5.86、CURRENT、AUTHORITY_INDEX；本批后累计290/308，18项四字段全空；下一项XWK-003（原始行292）。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百一十五批XWK-003
+
+- 起始main HEAD：`f15b4c6fb50879f20ca7008d7e34d25e0c0eca16`；PLAN V5.86；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-003 HOME→Studio（策略总表原始行292）；下一项XWK-004（原始行293）。
+- Owner决策：`MAB-OWNER-PD-20261216-01` Blob `6f556dd6dba9ce815373b47a8d5ec3e0b48ca25b` §PD-05明确接受HOME作为发现入口，用户确认研究目标/问题/范围后才创建Project/ResearchTask；本批按既有Owner决定转译，不重复提交产品方向决策。
+- B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`：§3.3/§3.7/§11.5.3/§11.9已有Studio U0及通用跨面合同，但跨工作面连接表无HOME→Studio专属边；未定义HOME对象/来源/用户意图到Studio Brief/Project的映射。
+- 当前代码：HomeDiscoveryStage Blob `76833f4e1f0047ea182af0cc3b24fb3372cfef12`；StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`；POST /api/studio/research-tasks Route Blob `3f525a7497bc1ac3ff3adea8deac8a291ae24311`；POST /api/studio/projects Route Blob `fce4a26173e52de66e541057a7b6666435311e27`。
+- FE：HOME当前只有EXP/WATCH入口；没有HOME→Studio上下文入口。Studio已有独立U0 Brief输入/提交，不是HOME来源交接。
+- BE：ResearchTask POST要求prompt与project_id；Project POST独立创建；StudioWorkbench仅在用户主动提交Brief时创建/复用Project并创建ResearchTask。没有HOME→Studio ContextEnvelope/API、source/evidence验证、Brief预填或handoff回执。
+- DATA：ResearchTask/Project/StudioAssetRevision可以保存独立研究委托与Brief；未见HOME对象Revision/source/evidence/用户选择/ReturnAnchor到Studio的持久来源关系。
+- 准入结论：`A_LINE_ADMIT_PD05_HOME_STUDIO_DESIGN_SUPPLEMENT_REQUIREMENTS_ONLY`。先按PD-05补齐B3专属HOME→Studio交接合同：精确对象/Revision/时空/source/evidence/关联对象；生成初始Brief草案；用户确认/修改/拒绝；仅确认目标/问题/范围后创建Project/ResearchTask；来源与用户选择记录；最小Envelope/ReturnAnchor；目标端权限/Revision重验；取消/失败/恢复/回执。是否新增连接ID由设计补充/独立复核决定，不臆造ID。
+- 不授权代码/Schema/Migration/Runtime/生产实施；不携带全部浏览历史、无关会话或他人私有资料；E2E NOT_VERIFIED。
+- 同步PLAN V5.87、CURRENT、AUTHORITY_INDEX；本批后累计291/308，17项四字段全空；下一项XWK-004（原始行293）。
+- 纠错：第二百一十四批报告累计数行修正为290/308，策略表18项四字段全空；不改变XWK-002准入结论。
