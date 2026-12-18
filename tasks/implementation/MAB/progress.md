@@ -8827,3 +8827,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - MOH-015 owner_decision_boundary纠正：MAB-OWNER-PD-20261216-01的PD-07只约束会话/消息历史不得自动升级为用户偏好、已确认事实或授权指令，不是独立信号分类决策。MOH-015遵循既有GlobalMoHen Conversation/Signal方向：区分USER/AGENT/SYSTEM；Agent推断不等于用户意图；系统状态不等于用户确认；Agent Runtime覆盖State/Context/Memory/Permission/Tools/Live Data/Evaluation，并贯穿Permission/Audit/Accountability；不重开产品方向，不虚构信号决策编号。
 - 现行Step5已由Owner后续正式授权，本纠偏不恢复旧“Step5暂停”状态。Owner项目级最终验收权保留；当前Step1.4工作继续，不因外部Reviewer取消而自动放行代码、Runtime或生产操作。
 - 本次不改变308项能力分类、Step1.4完成数257/308、下一项MOH-015、86/G229/A_G/E2E限制；不修改应用代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署，不运行测试或生产操作。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百九十四批MOH-015用户信号与Agent信号
+
+- 起始main HEAD：e6aacaf3e55584a217a23c532676d87e19341dcd；PLAN V5.64；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：MOH-015（策略总表原始行259），第4类“设计依据部分覆盖”，A线设计补充。
+- B3映射纠偏：原策略行错误指向B3-CL-UX-001和附录C.2；前者是视觉/导航参数，后者是历史自检。现修正为B3-CL-HOST-001、B3-CL-RUNTIME-001、B3-CL-ENV-001，当前位置§1.1/2.2/3.7/5.2/6.1/附录A；第四步矩阵保留历史原文。
+- 现有覆盖：AGENT_CONTRACT §7、EXPERIENCE_CONTRACT §9.3、API_TOOL_CONTRACT §10.4分别定义Agent Context Projection/AgentMessage/Proposal、ContextEnvelope/TaskReceipt/ExecutionReceipt/Checkpoint层级及传输边界；均未形成正式USER/AGENT/SYSTEM信号分类和统一来源审计。
+- 代码证据：AgentMessage只有role=user/mohen、kind、simulated等展示字段；Proposal.requiresConfirmation不是确认事件；Agent Runtime类型无三类Signal；MohenHost Live保持HOLD；/api/mohen/ask是独立同步研究问答，不是全局Signal/Task网关。
+- Owner政策：区分USER/AGENT/SYSTEM；Agent推断不得冒充用户意图；系统状态不得冒充用户确认；Agent Runtime七维State/Context/Memory/Permission/Tools/Live Data/Evaluation，横切Permission/Audit/Accountability。MAB-OWNER-PD PD-07只管会话历史不自动升级为偏好/事实/授权，不是信号分类决策编号。
+- 准入结论：ADMIT_A_DESIGN_SUPPLEMENT_ONLY；仅补既有GlobalMoHen Conversation/Signal合同；不新建平行Conversation/Agent/Task/Receipt真源，不准入B线代码、API、Schema、DB、RLS/GRANT、Runtime或生产施工。
+- 状态：正式累计258/308；39项历史断档39/39完成；策略表50项四字段全空；下一项MOH-016（原始行262）。
+- 限制：86 NOT_VERIFIED、G229 G_HOLD、A_G未闭合、E2E NOT_VERIFIED；Owner最终验收权保留，MAB项目级外部Reviewer已取消，G0-G5专业Gate Reviewer不变。
+- 本批未修改应用代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
