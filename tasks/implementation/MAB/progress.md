@@ -9015,3 +9015,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持；不得按主题相似或通用citation_snapshot/WorkRevision字段补图。
 - **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.78、AUTHORITY_INDEX；提交后逐文件回读。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百零七批AST-009
+
+- **起始main HEAD：** cf4f8a2670f02699e1e3d95df8f6354a69d97d4a；PLAN V5.78；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** AST-009（策略总表原始行284）；下一项AST-011（原始行285）。
+- **设计依据：** B3 V1.42 B3-CL-UX-001；§3.3 S-04；KALC §10/§16 director_plan。II-1矩阵CSV行31判定设计依据完整。
+- **FE：** StudioWorkbench已有A/B比较、预览和显式采纳，但缺选择理由持久化与统一Revision历史入口。
+- **BE：** director-plans创建路径校验Project/Delegation/Root/研究snapshot/source refs和外发grant；选择服务只更新selected/beats，未持久化selection_reason。
+- **DATA：** public.director_plans与studio.director_plans两模型并存，未证明同一canonical plan_id/revision链；H1/H2/H3、来源快照、选择理由跨版本一致性不足。
+- **准入结论：** `PARTIAL_ADMIT_B_TARGETED_FE_BE_DATA_DIRECTOR_PLAN_REVISION_AND_SELECTION_REASON_REMEDIATION_REQUIREMENTS_ONLY`；准入B线FE/BE/DATA定点整改要求，不授权代码/Schema/RLS实施。
+- **限制：** 86 NOT_VERIFIED、G229 G_HOLD_RETAINED、A_G=G、11领域E00、E2E NOT_VERIFIED保持；H-02/H-06/H-08专业授权门不解除；正式独立Reviewer签署和Owner阶段验收PENDING。
+- **执行边界：** 未修改代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E；未调用Provider、未产生费用。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.79、AUTHORITY_INDEX；提交后逐文件回读。
