@@ -8664,3 +8664,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计248/308；39项历史断档39/39完成；策略表60项四字段全空；下一项MOH-002（原始行250）。
 - **检查：** 本批未运行测试/E2E/生产操作；单测/E2E源文件存在不等于测试执行PASS；未修改代码/API/Schema/DB/RLS/Runtime/部署。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百八十五批MOH-002全局对话A线设计补充准入核验
+
+- **起始main HEAD：** 2a4266e7818433910e947e432cbdaa634de3ea0e；PLAN V5.54；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN ed297474f6b69c7f93855bbab8ff734be1f58390；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 5964fa2a370781288c376e1cbd36807f4e8d78ef；CURRENT b24b4b0f048bbc61b2f7f5ae9846c8c0191af153；策略总表 6b995067146dc9cbf17ed354c7f4b4ee6909afcf；第二步主判定矩阵 fead5f3d4d94982a3d29b227711374bcdffb8ffd；第四步II-1设计审查矩阵 ac7a7a588f87de50ee4d0dd74717068da0b1c2bc。
+- **原始顺序：** MOH-002（原始行250）；单项独立核验，不与其他设计缺项混批。
+- **设计/合同：** B3 V1.42 §11.5.6/§2.2；MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.1—§2.4；AGENT_CONTRACT；EXPERIENCE_CONTRACT §2/§3/§6/§9.3；API_TOOL_CONTRACT §10.4及API-033/API-064；PERSISTENCE_BINDING_CONTRACT；SECURITY_ACCESS_CONTRACT §12.1—§12.3。
+- **已有设计：** 唯一全局Host、Studio不建第二Agent/消息线程、Demo消息呈现、ContextEnvelope/TaskReceipt传输层级已定义；不重复补写。
+- **具体缺项：** 全局ConversationSession/Message持久化对象、历史读取API、分页、保留/归档/删除、跨设备恢复、会话分段与消息幂等/异常恢复未形成合同。
+- **当前工程：** Live输入保留但不发送；Demo消息仅当前Tab sessionStorage；API-033/064为Studio候选路由，存在Owner列/SQL隔离缺口，不能直接当全局对话服务；PERSISTENCE无ConversationSession/Message物理绑定。
+- **准入：** ADMIT_A_DESIGN_ONLY_LIMITED；只补全局会话/消息对象、Owner、生命周期、上下文绑定、历史分页、保留删除、权限、API、持久化和异常恢复；优先只读评估现有public.conversations复用，不建第二会话库，不冻结新Route/Schema。
+- **阻断：** B线等待A设计完成、正式独立Reviewer签署、设计复核及Stage C专项授权；86 NOT_VERIFIED、G229 G_HOLD、A_G未闭合、E2E NOT_VERIFIED保持。
+- **Owner边界：** 按既有MAB-OWNER-PD-20261216-01转译，不新增产品方向决策。
+- **状态：** 步骤1.4正式累计249/308；39项历史断档39/39完成；策略表59项四字段全空；下一项MOH-006（原始行251）。
+- **检查：** 本批未运行测试/E2E/生产操作；DemoSession源码存在不等于Live对话PASS；未修改代码/API/Schema/DB/RLS/Runtime/部署。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
