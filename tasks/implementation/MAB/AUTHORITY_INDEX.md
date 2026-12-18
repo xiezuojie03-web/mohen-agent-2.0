@@ -79,14 +79,13 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.08及唯一策略总表原始行序，已完成162/308项，下一项STD-R12｜研究资产分类查看。
 
 
-### 4.3 进行中｜PLAN V5.26 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.27 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 193/308项已完成；第一百六十批ADM-018、ADM-021两项身份与权限治理能力分别核验。
-- **ADM-018｜用户与权限治理：** 第6类生产证据HOLD；保留Account/Principal/Session/Membership/Grant/Invite/AccessRequest/AccessEvent真源；不准入A/B，不新增代码/Schema任务。
-- **ADM-021｜角色与授权管理：** 第6类生产证据HOLD；角色、项目授权、Principal映射与撤权须以真实生产主体和审计回执核验；不准入A/B，不新增代码/Schema任务。
-- **解除条件：** 真实Production部署/数据库身份映射、主体/会话/角色/Grant、HTTP请求响应、持久化前后状态、撤权/失败关闭及终态Receipt逐项关联能力ID并由适用责任方核验。
-- **下一项：** 按唯一策略总表原始行序进入ADM-026。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十批2项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 195/308项已完成；第一百六十一批ADM-026、ADM-029两项Admin运营能力分别核验。
+- **ADM-026｜平台运行观察：** 准入B线只读异常诊断投影，区分Configuration Readiness、真实Runtime/Service Health、ProductionRun/Receipt；仅对有真实探针的服务报告健康，不新建Incident/RecoveryAttempt或恢复引擎。
+- **ADM-029｜四类治理队列分流：** 准入B线复用production_runs、delegations、gate_candidates、owner_reviews、research_tasks、invalidation_events等源表投影四类主队列，并路由已有授权动作；不新增Queue事实表、Runner、第五队列或平行Agent任务引擎。Agent task-bound事件账本/持久化保持HOLD。
+- **下一项：** 按唯一策略总表原始行序进入ADM-030。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十一批2项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
