@@ -7908,3 +7908,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计156/308；唯一策略表原始行序下一项STD-R06｜研究任务状态管理。
 - **测试/运行：** 本批只读核验；未运行E2E、API、DB、Runtime、Provider或部署。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百三十七批STD-R06
+
+- **起始main HEAD：** `7eb5fd70a44de6dbac69810363344199db263405`；PLAN V5.02；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R06｜研究任务状态管理；B3设计完整，BE基础链已实现，FE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；§11.5.11.3 B、§13.6.1；第二步V5.04矩阵STD-R06行130/891；第四步II-2矩阵CSV-row-35。
+- **工程事实：** research_tasks/research_events/Checkpoint/状态API/事件API/受控resume已存在；Studio将所有非done状态映射为hold，running可能误报暂停；事件API尚未接入Studio，/studio/desk只用最新任务且不读status；数据库状态仅created/running/hold/done。
+- **准入：** FE/DATA接入真实事件时间线与历史任务状态；窄范围BE修正running状态归一化和通用异常回执；用既有Checkpoint+Event表达安全暂停/停止，不新建状态库。
+- **限制：** 不新增failed/cancelled物理枚举或Migration/Schema/RLS/GRANT/Storage；生产RLS/权限、Provider、Runtime和E2E未验证；保留预算/CAS/Receipt/未知调用HOLD保护。
+- **计数/下一项：** 步骤1.4累计157/308；唯一策略表原始行序下一项STD-R07｜来源资料登记。
+- **测试/运行：** 本批只读核验；未运行测试、API、DB、Provider、Runtime或部署。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
