@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.83｜更新：2026-12-18（UTC+8）
+版本：V4.84｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计128/308项已完成准入核验。第一百一十七批按原始行序核验PER-012我的旅程、PER-013旅程阶段与Checkpoint、PER-014旅程分叉、PER-015旅程暂停与恢复、PER-016旅程归档。五项分别限定基础Journey/Goal/Node/Edge、Stage/经核验CheckpointRef、Branch、PAUSE/RESUME、ARCHIVE/REOPEN；全部复用B3定义的单一personal.journeys聚合、journey_state JSONB与追加式domain_events，不拆分重复业务表/Repository/Route。Agent候选不自动成为正式节点；EXP/Studio源Checkpoint由源模块拥有，未验证来源不得创建CheckpointRef。P-03责任归STC-04，MAB不接管，STC-06只最终集成。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百一十七批5项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为PER-017｜个人札记列表。
+- **步骤1.4｜逐项施工准入：** 进行中，累计129/308项已完成准入核验。第一百一十八批PER-017｜个人札记列表结论`ADMIT_B_STC04_FE_ONLY_REUSE_EXISTING_ACTION_NOTE_API`：现有GET /api/personal/action-notes、PersonalActionNote Repository和数据表已支持Owner隔离的有界列表读取（MAX_LIST=200）；当前LiveOverview仅展示前5条。准入范围仅为STC-04完成真实Live完整列表视图并复用现有API/Repository/数据表，不新增BE API或DB Schema；不得扩展札记绑定类型或分享权限，不含PER-018新建/编辑能力。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百一十八批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为PER-021｜个人资料与控制。
 
 
 **施工权限**

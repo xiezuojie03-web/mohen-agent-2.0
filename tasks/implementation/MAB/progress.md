@@ -7648,3 +7648,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 仅本地隔离PG；不应用生产Migration、不改生产Schema/RLS/GRANT、不访问生产DB/Storage、不执行生产HTTP/Runtime、不部署；G229/85/79/H-14/H-15/生产E2E限制保持。
 - **计数/下一项：** 步骤1.4累计128/308；下一项按策略总表原始行序为PER-017｜个人札记列表。
 - **提交纪律：** 本批报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA以Git历史回读为准，不在提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百一十八批PER-017
+
+- **起始main HEAD：** `d99fb18abbbe4b360140dfafdea30f0cde9c3c21`；PLAN V4.83；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-017｜个人札记列表；第5类工程实现缺陷、设计依据完整；结论`ADMIT_B_STC04_FE_ONLY_REUSE_EXISTING_ACTION_NOTE_API`。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.7.4.5/§11.7.4.7/§11.7.9.1；PERSISTENCE_BINDING_CONTRACT Blob `ba9b1ef96a94f10086bb63821dce52d900ac598b` §6.1/§6.5；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942`；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802`。
+- **当前main工程证据：** PersonalSpaceWorkbench Blob `c9028c9c460d20bc3581cd1ec7f433fffce2feff` L502-L523只展示live.notes前5条；GET /api/personal/action-notes Blob `1bf1edbda422e071bbbcda9b95e45d9e236e9d91` L14-L22按可信Session/Principal调用listNotes；personal-objects-repository Blob `ec51fbb6d084a3d3e49928978c55ec4bf94a8121` listNotes按updated_at DESC并受MAX_LIST=200约束；personal_03 migration Blob `726f47421163edf363959e5bc9df0ef78dc84fbc`定义personal.personal_action_notes、target typed ref、status、PRIVATE visibility、row_version和deleted_at。
+- **结论：** 只补齐真实Live完整札记列表视图，展示所有API返回的札记（最多200条）、标题/状态/更新时间/精确目标引用；可在已返回数据内做前端状态筛选/排序，不新增服务端筛选协议。复用现有GET API、Repository和表，不新增BE API、Repository或DB Schema。
+- **边界：** PER-017不包含PER-018新建/编辑/删除表单；不扩展B3允许的source_type，不把未签认的知识资产/Project/Admin对象加入札记绑定；默认PRIVATE，不开放共享；源Revision失效时保留札记但阻断源内容。超过200条的完整分页需另行有明确合同，当前不得声称无限列表。
+- **限制：** STC-04负责Live UI补齐，MAB不接管开发，STC-06只最终集成；不修改生产DB/Migration/RLS/GRANT/Runtime/Storage，不部署；G229/85/79/H-14/H-15/生产E2E限制保持。
+- **计数/下一项：** 步骤1.4累计129/308；下一项按策略总表原始行序为PER-021｜个人资料与控制。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准，不在提交内容中自引用回填。
