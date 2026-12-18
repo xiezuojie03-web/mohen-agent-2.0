@@ -8492,3 +8492,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **恢复队列：** STD-R05、STD-C01、STD-C04、STD-C07、STD-C11、STD-D01、STD-D04、STD-D06、STD-D07、STD-001、STD-002。
 - **最近正式批次：** 第一百七十三批STD-D02/D03/D05；D06/D07原预审不计入正式批次完成。
 - **纠偏记录：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十四批顺序纠偏记录_20261218_V0.1.md。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百七十五批STD-R05单项
+
+- **起始main HEAD：** 580bde378a60f76bee813edd9693cc03b7ee9447；PLAN V5.43；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN 462065279552f4ea30c5a02492c02752c07063c0；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 15a95749f2d3d9419883502927ddb74726729e95；CURRENT d355544f55c89eb00f4a4fb30fecbce2e99d5e0d；分类标准V0.5 4b836b42fb8c56a93d17ea98d7611636c7466526。
+- **原始顺序：** STD-R05（171）；39项历史矩阵第十一批，四个步骤1.4字段此前为空，无正式跳过/不适用依据。已按纠偏后的唯一断点执行。
+- **设计证据：** B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee；MHKA-04 1adfc849a2643deea5bf4bbf6c76464808df9a83；第四步衔接报告Blob 8f6974df6d250174566835d6b5ffbc4208f9994b。
+- **工程证据：** ResearchPlan.tsx 594cb10fb2f63aeeee2206f3592090ec29091aaf；studio-plans.ts bb6e1d9b0c26c6f4dc872c512f4f37459892232f；provider-dispatcher.ts 55246b5a56ffc2b748ec2c2099d92cf2a4044365；studio-execution-authority.ts 9e0266996a374a8b7ad57799f1a108b8db155297；studio-delegation-repository.mjs bfeaf023a66b5cd8fa7a75ed4aaffdef371f4671；studio-execution-repository.mjs 44be6b6cc54ad1d2a1b9b353bba934963926f001；studio-plans API cfce0362a01a7b63af8057c61a5a508096f8c0e4；delegation integration test 9eeacb032cb271655b214ca7206b1b629850c1d0；execution integration test f6feee5f8aa86ff3762b2909e366229393c0046a；provider dispatcher unit test 195a04aea8e32300a7dc13b0cf358aceb011c288；execution_controls migration 9c1be9a2ed1d1580dc0bd03d02e3c72b6efdec69；studio-plan.mjs d6a30908d6472b3f9bbf0b0acdb08501f6764a48。
+- **核验事实：** ResearchPlan仅保存DAG计划和委托状态；saveStudioResearchPlan固定external_processing DENIED、budget 0、allowedActions prepare_candidate，并返回HOLD/execution_authorized=false。ProviderDispatcher具备受控真实派发代码，但必须具备一次性Grant、逐来源rights、足额预算和输入绑定。ExecutionControl migration明确只做Owner协调，不派发、不授权花费、不接受回执、不签Gate、不启用生产。隔离测试fixture明确no-provider-called。
+- **结论：** ADMIT_B_LINE_TARGETED_ENGINEERING_REMEDIATION；复用现有M4计划/委托/执行控制/回执/ProviderDispatcher，接通真实多Agent分工、执行、候选回传、证据核验和结果归并；不另建Agent治理底座。DAG节点、两次H1/H2模型调用、生产pipeline worker均不得冒充多Agent研究协作。
+- **限制：** G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED；本批未调用Provider、未产生费用、未运行测试或生产操作；外发须独立Grant/rights/budget。
+- **策略表：** 仅更新STD-R05四个步骤1.4字段，共4个单元格；308项能力母集、原始顺序、分类、FE/BE/DATA/E2E及其他列保持不变。CSV仍308条数据记录、39列。
+- **状态：** 步骤1.4正式累计233/308；39项断档正式完成29项、剩余10项；策略表75项四字段全空；下一项STD-C01（原始行172）。原第一百七十四批D06/D07预审不计入正式进度。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十五批STD-R05单项施工准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
