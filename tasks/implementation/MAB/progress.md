@@ -8508,3 +8508,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计233/308；39项断档正式完成29项、剩余10项；策略表75项四字段全空；下一项STD-C01（原始行172）。原第一百七十四批D06/D07预审不计入正式进度。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十五批STD-R05单项施工准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百七十六批STD-C01/C04两项
+
+- **起始main HEAD：** 4d1e17f0e49f7c5ed7748a6fa5602fb84c68a47f；PLAN V5.44；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN cbb31b534ad3bd59e288f0e57b2e251348a7ce11；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；AUTHORITY_INDEX 05578f99a2eb7af86cc97e726aee6f2e60dbc816；CURRENT 394a6bdffa9a1dbbfbdfdfd86d20fc25c6a7087d；分类标准V0.5 4b836b42fb8c56a93d17ea98d7611636c7466526。
+- **原始顺序：** STD-C01（172）→ STD-C04（173）；两项步骤1.4四字段此前为空，无正式跳过/不适用依据。D06/D07仍按纠偏记录排在178/179。
+- **设计证据：** B3 V1.42 7a82f6410396a44193484311eafc095c3b4c95ee；MHKA-04 1adfc849a2643deea5bf4bbf6c76464808df9a83；Studio研究创作与作品交付技术规范V1.2 41784ec473d35c2e3ada2b451c1a37562a17993c。
+- **工程证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；director-plans route 0068479978294530389c254bfa7271abdef87f35；select route 02551f77467466d0ee0797e1e4d0f7fbd8115f09；studio-creation 56e4c25b823d3b06aee24523db0831c1a4360091；studio-director 9255fb5db8b26596b04df3bdd04be5a323684db3；provider-dispatcher 55246b5a56ffc2b748ec2c2099d92cf2a4044365；director_plans migration 8e69144acc6baed3aa88ae448bbdfc601ceb9e80；project binding migration 6a0a1e3e7b8f5c3e2c4f9c3e0bfe4b2e2d7f90c1；WorkRevision migration d269d95fe441d4c9652ad3a3b9ed3aaf59013540。
+- **STD-C01：** H1/H2 A/B生成与DirectorPlan持久化已实现，绑定Project/Delegation/RootTask/ResearchSnapshot/source refs；API要求有效Grant，默认准备态HOLD/外部DENIED/预算0。缺真实授权下完整生成、回执、刷新恢复/重试生产E2E。准入B线接续，不重复建引擎/方案库。
+- **STD-C04：** H3 generateBeats可生成3—5章，校验字段、导演时码递增和provenanceRefs属于输入facts；缺Claim/Evidence语义支持、H1必要理解覆盖、反证/矛盾、历史时序与作品顺序区分、H2导演意图一致性验证。准入B线补H3创作验证闭环，不增加独立Gate/第三套叙事方法。
+- **策略表：** 仅更新STD-C01/C04两项四个步骤1.4字段，共8个单元格；308项能力母集、原始顺序、分类、FE/BE/DATA/E2E及其他列保持不变。CSV仍308条数据记录、39列。
+- **准入结论：** 两项均为第五类、设计依据完整，分别为ADMIT_B_LINE_TARGETED_ENGINEERING_REMEDIATION；G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；无新增Owner裁决事项。
+- **状态：** 步骤1.4正式累计235/308；39项断档正式完成31项、剩余8项；策略表73项四字段全空；下一项STD-C07（原始行174）。D06/D07提前预审仍不计入正式进度。
+- **限制：** 未调用Provider、未产生费用、未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十六批STD-C01_C04两项施工准入核验报告_20261218_V0.1.md。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
