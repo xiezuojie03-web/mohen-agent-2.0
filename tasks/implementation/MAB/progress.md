@@ -7094,3 +7094,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第七十四批报告、KNO-015策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计81/308；下一项按策略总表原始行序为KNO-016｜关系主张管理。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第七十五批KNO-016
+
+- **起始HEAD：** 7aeb9b0a9fbb1695aac1bd0afde0930a8ce04338（main；PLAN V4.38；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** KNO-016｜关系主张管理；策略总表原始行序单项核验；第1类设计依据完整，继承/不新增任务。
+- **依据：** B3 V1.42 §19.10/§19.14；第五批C分类#L102；步骤1.3复核#L80；唯一策略总表KNO-016行。
+- **当前main代码证据：** relation-edge-evidence.ts（Blob 7ddb9164301ff8e2d09d37541d36c6bd51cd7620）将字符串边标为UNVERIFIED_STRING_EDGE；关系详情Route（Blob 21db75c8aa492735b655703634525693939e8cca）继续423；EvidenceBridge（Blob fe5de842b9c0fb24dcb10b2ff237e89e633494dd）只提供精确ClaimRevision私有候选Evidence链接，返回UNASSESSED；G5 ReadModelRepository（Blob 16fd61ef442d403a47f525ad303f5252e696d078）只读合格投影。
+- **生产与测试边界：** 前序生产观察89条relation_claims、97条claim_revisions，89条关系time_scope/space_scope为空，7条claim_evidence_links全supports；本批未重新查询生产数据库。stc02关系边测试（Blob 218da3c438ce665785cbe25ea0de2c6502eb3882）只覆盖字符串边失败关闭；本批未运行测试，E2E保持NOT_VERIFIED。
+- **结论：** KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD；不重复补充设计，不新增A/B/C工程任务，不新建第二关系/证据/来源谱系真源。
+- **限制：** 继承KNO-014/KNO-003/KNO-012/KNO-013合同；Mapping未建立不推定无依赖。关系详情423、G229=G_HOLD_RETAINED及既有HOLD/NOT_VERIFIED保持；未执行代码、Migration、数据库、RLS/GRANT、Storage、Runtime、Provider、费用、部署或生产操作。
+- **写入：** 第七十五批报告、KNO-016策略表四字段、PLAN、CURRENT、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计82/308；下一项按策略总表原始行序为KNO-017｜时间主张管理。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
