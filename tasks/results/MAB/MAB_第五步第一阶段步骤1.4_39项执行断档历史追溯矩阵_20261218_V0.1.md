@@ -10,15 +10,15 @@
 
 | 批次 | 能力 | 原始报告路径 | 原始创建提交SHA | 后续删除提交SHA | 原始Blob SHA | 恢复提交SHA | 回读 |
 |---|---|---|---|---|---|---|
-| 33 | EXP-001 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十三批1项施工准入核验报告_20261217_V0.1.md` | `1288d18dea2baabd332b26781ffa9dc054d30c94` | `2482efd187a22b838700c7a8e347b63bbbe9eed2` | `abb6505c656292698ab687fd1c928bae2026689b` | 原Blob完全一致 |
-| 34 | EXP-002 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十四批1项施工准入核验报告_20261217_V0.1.md` | `550f7c7e854e8c5d6c1aff83b7dac534eb9336e4` | `5407aac51299a9317e880425769652f797d19b6d` | `d54c8d28c4b2fb82a376c25e6f7dd5df24a940d5` | 原Blob完全一致 |
-| 35 | EXP-003 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十五批1项施工准入核验报告_20261217_V0.1.md` | `69778f16f354ea4e434be3145b16ac2c36134466` | `dd53b4921941fb655138b46afed87eeae1b033ff` | `e2dcd45d674a4060aecd8ba5e47ad4b7d2c2b7b4` | 原Blob完全一致 |
-| 36 | EXP-004 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十六批1项施工准入核验报告_20261217_V0.1.md` | `fa868787103adab3b922ce19ecbba3d0aaf602b1` | `9d8d9c7af660ca621388fd0951c2122625864a7c` | `d150516f86df3550737aa2d4af540868c7ab97a0` | 原Blob完全一致 |
-| 37 | EXP-015 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十七批1项施工准入核验报告_20261217_V0.1.md` | `f847155be07b4880ce63d7a18cdee1738beffba1` | `3034ffeb93fcf077329a983751b900fb836df8b5` | `34802eca7776bd1ab8fc9cc9064e3af66d35aafe` | 原Blob完全一致 |
-| 38 | EXP-016 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十八批1项施工准入核验报告_20261217_V0.1.md` | `021eee15a8bd5ce20b21ac5f3cbffc84868a77ce` | `f984cb08c80030b6b2908f97b2fc1d82c078ab58` | `e716949d01468dab73d67456146bdc5683902c00` | 原Blob完全一致 |
-| 39 | EXP-017 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十九批1项施工准入核验报告_20261217_V0.1.md` | `457296d9f1f93636e47559ccd392ff2a10224abd` | `a4d07647a84242e3118952da8efde6fcec1677c0` | `2b6e6db76a575ae12bdc4a79f40c35df1205b38b` | 原Blob完全一致 |
-| 40 | EXP-018 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十批1项施工准入核验报告_20261217_V0.1.md` | `9369c7d7218f63cc0569fb2fedd623baf864d791` | `3d64c726e50ec2247e3010a9a23566811344cea4` | `bd63ede0d8764cb05f99ff3534227bd204cff0da` | 原Blob完全一致 |
-| 41 | EXP-019 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十一批1项施工准入核验报告_20261217_V0.1.md` | `e6de56d7538fabae4c4603e4f9b956af3cec674a` | `da8da6f5283a7679619c9121c68b1fa9a8128d2b` | `3e40da9b0fa894db38ae6b4d4418bb5ba6c0a826` | 原Blob完全一致 |
+| 33 | EXP-001 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十三批1项施工准入核验报告_20261217_V0.1.md` | `1288d18dea2baabd332b26781ffa9dc054d30c94` | `550f7c7e854e8c5d6c1aff83b7dac534eb9336e4` | `2482efd187a22b838700c7a8e347b63bbbe9eed2` | `abb6505c656292698ab687fd1c928bae2026689b` | 原Blob完全一致 |
+| 34 | EXP-002 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十四批1项施工准入核验报告_20261217_V0.1.md` | `550f7c7e854e8c5d6c1aff83b7dac534eb9336e4` | `69778f16f354ea4e434be3145b16ac2c36134466` | `5407aac51299a9317e880425769652f797d19b6d` | `d54c8d28c4b2fb82a376c25e6f7dd5df24a940d5` | 原Blob完全一致 |
+| 35 | EXP-003 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十五批1项施工准入核验报告_20261217_V0.1.md` | `69778f16f354ea4e434be3145b16ac2c36134466` | `fa868787103adab3b922ce19ecbba3d0aaf602b1` | `dd53b4921941fb655138b46afed87eeae1b033ff` | `e2dcd45d674a4060aecd8ba5e47ad4b7d2c2b7b4` | 原Blob完全一致 |
+| 36 | EXP-004 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十六批1项施工准入核验报告_20261217_V0.1.md` | `fa868787103adab3b922ce19ecbba3d0aaf602b1` | `f847155be07b4880ce63d7a18cdee1738beffba1` | `9d8d9c7af660ca621388fd0951c2122625864a7c` | `d150516f86df3550737aa2d4af540868c7ab97a0` | 原Blob完全一致 |
+| 37 | EXP-015 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十七批1项施工准入核验报告_20261217_V0.1.md` | `f847155be07b4880ce63d7a18cdee1738beffba1` | `021eee15a8bd5ce20b21ac5f3cbffc84868a77ce` | `3034ffeb93fcf077329a983751b900fb836df8b5` | `34802eca7776bd1ab8fc9cc9064e3af66d35aafe` | 原Blob完全一致 |
+| 38 | EXP-016 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十八批1项施工准入核验报告_20261217_V0.1.md` | `021eee15a8bd5ce20b21ac5f3cbffc84868a77ce` | `457296d9f1f93636e47559ccd392ff2a10224abd` | `f984cb08c80030b6b2908f97b2fc1d82c078ab58` | `e716949d01468dab73d67456146bdc5683902c00` | 原Blob完全一致 |
+| 39 | EXP-017 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十九批1项施工准入核验报告_20261217_V0.1.md` | `457296d9f1f93636e47559ccd392ff2a10224abd` | `9369c7d7218f63cc0569fb2fedd623baf864d791` | `a4d07647a84242e3118952da8efde6fcec1677c0` | `2b6e6db76a575ae12bdc4a79f40c35df1205b38b` | 原Blob完全一致 |
+| 40 | EXP-018 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十批1项施工准入核验报告_20261217_V0.1.md` | `9369c7d7218f63cc0569fb2fedd623baf864d791` | `e6de56d7538fabae4c4603e4f9b956af3cec674a` | `3d64c726e50ec2247e3010a9a23566811344cea4` | `bd63ede0d8764cb05f99ff3534227bd204cff0da` | 原Blob完全一致 |
+| 41 | EXP-019 | `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十一批1项施工准入核验报告_20261217_V0.1.md` | `e6de56d7538fabae4c4603e4f9b956af3cec674a` | `d2c139e9a32d0ca79a69b856dec85018edb27afa` | `da8da6f5283a7679619c9121c68b1fa9a8128d2b` | `3e40da9b0fa894db38ae6b4d4418bb5ba6c0a826` | 原Blob完全一致 |
 
 说明：恢复采用九次独立文件提交；每份均从对应历史提交取回原始内容，并在main逐份回读比较。没有重写或重建报告。
 
