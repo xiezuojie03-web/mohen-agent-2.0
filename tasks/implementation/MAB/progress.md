@@ -8774,3 +8774,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 正式累计255/308；39项历史断档39/39完成；策略表53项四字段全空；下一项MOH-013（原始行257）。
 - **检查：** 未修改应用代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百九十二批MOH-013跨面上下文交接C线证据缺口定点复核
+
+- **起始main HEAD：** da5b89201adcb490efd91dec42cf0d8463c72957；PLAN V5.61；TASK_EXECUTION_PROTOCOL V0.5。
+- **入口Blob SHA：** AGENTS 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN 4b07ca007d1ab661a49489c9aae4df7b54011428；AUTHORITY_INDEX 5964fa2a370781288c376e1cbd36807f4e8d78ef；TASK_EXECUTION_PROTOCOL de0c191c44877294e09977efef06fb0512f97a41；CURRENT 34cde88b2884cca5ac59311383a4837e9597e74a；策略总表 3eb989c8a9ad54385de3824928d72db3e38f42f9；B3 7a82f6410396a44193484311eafc095c3b4c95ee。
+- **原始顺序：** MOH-013（策略总表原始行257）；C线证据缺口定点复核，不重新审查第四步，不重复第三步已穷尽的生产来源搜索。
+- **B3：** 当前V1.42 §11.9/§11.9.1存在跨工作面ContextEnvelopeV1/TypedRef/ReturnAnchor通用规则，§13.1定义封套语义；V1.42版本说明不改变设计语义或40项Mapping。第四步第五批C报告L87仍未建立MOH-013能力ID级精确条款/Mapping边，不能按主题相似升级分类。
+- **FE：** MohenHost Live显示HOLD；交接入口、目标选择和返回入口只在Demo工作区呈现。
+- **BE：** host-context.requestHandoff在非DEMO直接返回；Demo创建Envelope/追加DemoHandoffRecord；returnToOrigin仅按安全站内path导航，无Live目标端消费/服务端权限重核/接收回执。
+- **DATA：** ContextEnvelopeV1类型存在但不是权限Token；Demo actor/scope为demo:simulated，sourceRefs/evidenceRefs为空；handoffTrail仅保存在当前Tab sessionStorage。
+- **E2E/Production：** Demo E2E不证明Live跨面交接；86 NOT_VERIFIED、G229 G_HOLD、A_G未闭合；不重复已耗尽同源搜索。
+- **准入结论：** C_EVIDENCE_GAP_REMAINS_UNRESOLVED；保持第7类，不准入A/B，不新增Owner决策。
+- **状态：** 正式累计256/308；39项历史断档39/39完成；策略表52项四字段全空；下一项MOH-014（原始行258）。
+- **检查：** 未修改应用代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
+- **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
