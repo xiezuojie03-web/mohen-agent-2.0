@@ -8110,3 +8110,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增research_result kind/表/Schema/第二资产库；Checkpoint不是不可变成果版本；不自动把研究线索/洞见升格为事实、L资格、G5或发布成果；不覆盖旧Revision；不运行测试、生产查询/写入、Gate、Runtime、Provider或部署；E2E NOT_VERIFIED，85 NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
 - **计数/下一项：** 步骤1.4累计172/308；唯一策略表原始行序下一项`ADM-007｜作品版本比较`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百五十三批ADM-007
+
+- **起始main HEAD：** `5f656102ddcbc4bc44efa3b556fbf4d6c1e10391`；PLAN V5.18；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** ADM-007｜作品版本比较；B3设计完整，FE/BE未实现，DATA版本底座已实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-ADMIN-001、B3-CL-ACC-001；§11.6.5、§11.6.13—§11.6.14；Admin屏幕级施工图补充§3.3；WorkRevision/SubmissionSnapshot合同。
+- **工程证据：** AdminWorkbench Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586` L1622-L1626明确比较服务未接通，仅单版本Beat预览；Admin submissions detail Route Blob `8b9562f5aa20a5dcd7be8db5fa5f9fe7de68c4a0`调用getLatestRevision(work_id)而非精确revision_id；inventory Route Blob `364d36e8ac9d87170913a3762faa7523d597590c`仅清单；未发现Admin双revision比较API。
+- **数据依据：** publication.work_revisions migration Blob `f0397b2f231eee90c0ed8c3c2a5b3680817653e7`含work_id/revision_id/revision_no/content/status/created_at和不可变版本约束；M5 ST-08 studio.submission_snapshots migration Blob `18bb2477bb0290c96b8940bf63455508d1328aea`绑定studio.work_revisions，不能替代Admin publication版本快照。
+- **准入：** B线FE/BE定点整改，Admin比较同一Work的两个精确publication Revision；结构化比较正文/Beat/引用/可读取权利资格信息；精确快照/治理时间线有记录则展示，无则NOT_CONNECTED；只读，不改变审核/发布状态。
+- **限制：** 不把Studio正文diff或latest Revision预览视为Admin治理比较；不新增版本库/比较结果表；不混同studio与publication快照；不扩展Operator/Reviewer权限；不运行测试、生产查询/写入、Gate、Runtime或部署；E2E NOT_VERIFIED、G229 G_HOLD_RETAINED及其他HOLD/DEFER继续。
+- **计数/下一项：** 步骤1.4累计173/308；唯一策略表原始行序下一项`ADM-013｜知识资产检索`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
