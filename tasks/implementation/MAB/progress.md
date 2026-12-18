@@ -9217,3 +9217,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - B线准入：`BLINE_ADMIT_PERSONAL_RESUME_SERVICE_AND_CHECKPOINT_ADAPTER_REQUIREMENTS_ONLY`；仅Resume服务和源Checkpoint适配器定点整改要求，不授权任何代码/Schema/Migration/RLS/GRANT/Runtime/生产/部署实施。源适配器必须逐源证明；HOME卡片/浏览历史/URL不是Checkpoint；Studio需M5 Task/Checkpoint/Receipt；EXP需正式Session/Checkpoint；WATCH待STC-05 API-081/Watch服务通过；未通过者保持SOURCE_NOT_READY/BLOCKED。
 - G229 G_HOLD、A_G=G、H-09/H-10/H-14/H-15保持；未运行测试/CI/隔离PG或生产请求。
 - 原子写入本报告、策略总表XWK-010四字段/分类/B3定位、progress、CURRENT、PLAN V5.92、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百二十一批XWK-012 Global Host跨面接续
+
+- 起始main HEAD：3286f543c9d92406a79b4e2765622815dc597a9d；PLAN V5.92；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-012（策略总表原始行298）；下一项XWK-014（原始行299）。
+- B3 V1.42 B3-CL-ENV-001/HOST-001/RUNTIME-001及§2.4完整定义唯一Host、ContextEnvelope/TaskReceipt/ExecutionReceipt/Checkpoint分层、目标端重鉴权、用户确认、Runtime与API/Persistence/Agent责任；设计完整，保持第5类。
+- 当前main复核：MohenHost真实路径为`apps/web/app/components/MohenHost.tsx` Blob `dc02569d74e38bcf29cd48ebc1ba82385cd8d872`；步骤1.2旧报告`apps/web/components/MohenHost.tsx`路径当前404，已在策略表和本批报告纠正。Host context `725a7b80f755af1176f96c0351d80ec5cf2ccbeb`；adapter-contract `2c41a65cfed4944e86263bf01a69844c62cf670a`；host-state `2a4d3ac0059be04dcb628a91cf25adb9c904d338`；types `270a8e7bf99a74d9dd7b34fabc84a68c5217dc1c`；六面Adapter当前SHA与行号见本批报告。
+- 六面Adapter均`getAllowedActions: () => []`、`subscribeTaskState: () => () => {}`；Live Host保持NOT_CONNECTED/HOLD；host-state envelope/receipt/checkpoint均null；旧/api/mohen/ask调用runResearch，不是M5 Agent Runtime。Live无统一跨面任务/选择/交接持久化模型。
+- 准入：`BLINE_ADMIT_GLOBAL_HOST_LIVE_RUNTIME_AND_HANDOFF_REQUIREMENTS_ONLY`；仅准入Live Host/Runtime/动作/TaskReceipt/跨面持久化整改要求，不授权代码/API/Schema/Migration/RLS/GRANT/Runtime/生产/Provider/部署。P1-02/E-04仍是前置门。
+- G229 G_HOLD、86 NOT_VERIFIED、E2E NOT_VERIFIED、G5/rights/专业Gate保持；未运行测试/CI/构建/生产请求。
+- 原子写入本报告、策略表XWK-012四字段与路径纠偏、progress、CURRENT、PLAN V5.93、AUTHORITY_INDEX；提交后逐文件回读。
