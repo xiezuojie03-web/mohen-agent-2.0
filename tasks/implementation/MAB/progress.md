@@ -7558,3 +7558,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - WAT-020已在第一百零二批提前执行，策略行和报告均已存在并回读确认；WAT-016于第一百一十一批完成。WAT-020不重复执行，步骤1.4完成计数保持118/308。
 - 已更正WAT-020、WAT-016报告中的下一项指针，以及PLAN/CURRENT，统一指向PER-004。此前写入的WAT-022是错误编号，不作为任务，不创建报告或策略记录。
 - 后续从PER-004按原始CSV顺序继续。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百一十二批PER-004
+
+- **起始main HEAD：** `833eae1b426bcee7eeec0cae7fefb522eed4b45f`；PLAN V4.77；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** PER-004｜兴趣脉络；第5类工程实现缺陷、设计依据完整；结论`ADMIT_B_STC04_LOCAL_IMPLEMENTATION_ONLY`。
+- **继承证据：** 第四步I-2 39项B3设计依据逐项审查矩阵Blob `bdd530df8c8b7b4b175137dae7d7359f1bee4f26` CSV-row-2；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee` §11.7.10—§11.7.11；API_TOOL_CONTRACT Blob `f21fdd2c134726bda7adfae4b25fd6a183438942` §10.1；SECURITY_ACCESS_CONTRACT Blob `98839d2246689c31f6afcf36870119ff75db1802` §12.1—§12.5。
+- **当前main工程证据：** LiveInterestPanel Blob `7fea4790cae1d43b03c117cc7186879fe2fe7328`（只有HOLD骨架、候选未接入）；personal-space.ts Blob `644e69a3ec579e47c6456db2db24d00a51e37561`（interest service NOT_CONNECTED/H-14/H-15）；PersonalTag API Blob `6ecf268f499903db8ac39e8de1c517543a66122a`及TagAssignment API Blob `4dc5c75ca9a3ea3f282406e9cae361a0abb75024`（通用标签，不是兴趣域）。
+- **准入：** B线本地隔离实施，P-03责任STC-04；MAB第五步不接管开发，STC-06只做最终集成验证。只实施InterestTopic/InterestCandidate/InterestRelation及兴趣domain_events；不实施PER-005主题整理、PER-009 Resume或Journey其他能力。
+- **工程范围：** LiveInterestPanel接入真实P-03兴趣服务；新增interest repository/API及兴趣Route；本地隔离PG创建interest_topics、interest_candidates、interest_relations、兴趣domain_events；复用Principal、PersonalDataGrant、TypedRef、write_receipts；候选与正式兴趣分离，用户确认后才能晋升；关系同Owner、首版RELATED_TO、禁止自环/重复；所有写入expected_version/Idempotency-Key/Receipt/追加事件；PersonalTag不等于Interest。
+- **安全边界：** 个人数据默认私有；用户主动表达/整理可记录；Agent候选生成/读取必须ACTIVE PersonalDataGrant且G2消费链通过，否则关闭；点击/曝光/停留/观看不得推断兴趣；不跨Owner、不接受客户端Owner覆盖。
+- **责任/限制：** STC-04负责P-03开发；MAB不开发；STC-06只集成。只允许本地隔离PG，生产Schema/RLS/GRANT/Agent Runtime不准入；不连接生产DB/Storage、不运行生产HTTP/Runtime、不部署；G229/85/79及H-14/H-15限制保持。
+- **计数/下一项：** 步骤1.4累计119/308；下一项按策略总表原始行序为PER-005｜兴趣主题整理。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
