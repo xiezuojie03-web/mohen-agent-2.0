@@ -7431,3 +7431,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Owner决策边界：** 不预设新增Owner决策；仅使用同一精确WorkRevision内明确绑定且当前有权展示的替代表达。新增媒体来源、权利范围或跨版本替代须另行审查。
 - **计数/下一项：** 步骤1.4累计109/308；下一项按策略总表原始行序为WAT-021｜公开作品撤权处理。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百零三批WAT-021
+
+- **起始main HEAD：** `41b487c203771623ce4dbbb348512327be8e572f`；PLAN V4.67；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** WAT-021｜公开作品撤权处理；第6类生产证据HOLD；结论`HOLD_PRODUCTION_EVIDENCE_NOT_READY_NO_RETEST`。
+- **继承证据：** 第四步第二批B G5资格与Studio正式发布审查明细Blob `252198e5692f1a06198bb2850cd02cb596e455c1` L125；策略总表执行前Blob `1b27f6bdfdf10ba351f355d368fa15e5728d0f67`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`。
+- **当前main代码证据：** WatchGallery Blob `51ba93eb8ba40059a040885e0b1949223c2c60a9`（15秒/focus/pageshow/visibility及继续消费前重验，撤回后selected置空、停止播放）；publication-watch-sql Blob `898f6b86dd4abeeb226f122328d9f48e677bce1c`（当前PublishedPointer、无withdrawal、当前G5及artifact revision重验）；formal-publication-chain Blob `4962b42216ca79705d8a575953745875937ab527`（Operator正式撤回、publication_id、幂等键）；迁移Blob `713820ed6b845d60d668ac2adc359c397f4ce8df`（append-only withdrawal记录、同事务删除指针、历史Snapshot保留）；media proxy Blob `1f54c0611d0b27839d4a1dd4719919f112bcf53f`（每次新媒资请求重验并失败关闭）；E2E源Blob `9ec5bb37a34a13cd73dc54142d176348bd0e0823`（使用mock路由，不能作为真实生产回执）。
+- **结论依据：** 源代码和迁移定义具备撤回/阻断路径；当前缺少真实生产消费者/Operator、精确WorkRevision、G5/rights、正式撤回receipt、撤回后新请求拒绝及已打开页面停止消费的完整生产E2E证据。第三步AUDIT_COMPLETE_WITH_HOLDS不等于WAT-021 PASS；86 PASS不扩展到本能力，79关系确认仍为生产证据HOLD。
+- **准入范围：** 仅保留C线补证路径；未来经独立授权后采集撤回前真实允许请求、Operator正式撤回、withdrawal_id/idempotency receipt、只读DB前后状态、撤回后目录/精确WorkRevision/媒体请求拒绝、已打开页面下一次重验清除内容及重复撤回幂等回执；由M5/WATCH/API/Security/Persistence责任方独立复核。
+- **限制：** 不执行生产撤回、不发起生产HTTP/Runtime、不登录生产账户、不读取/修改生产DB/Storage、不创建生产测试作品/事件；不运行Playwright/E2E；不改代码/API/Schema/Migration/RLS/GRANT/PublishedPointer/生产数据/部署；G229、85、79及专业Gate限制保持。
+- **计数/下一项：** 步骤1.4累计110/308；下一项待从策略总表原始行序回读确认。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN同一Git tree/commit原子更新main；提交SHA由Git历史核验，不在本提交内容中自引用回填。
