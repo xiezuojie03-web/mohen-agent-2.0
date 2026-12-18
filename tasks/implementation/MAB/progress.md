@@ -8862,3 +8862,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 86 NOT_VERIFIED、G229 G_HOLD、A_G未闭合、E2E NOT_VERIFIED；Owner项目级最终验收权保留，MAB项目级外部Reviewer门槛已取消，G0—G5专业Gate Reviewer不变。
 - **提交边界：** 未修改应用代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.67、AUTHORITY_INDEX导航指针；提交后逐文件回读，提交SHA由Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百九十六批MOH-016/MOH-018/MOH-020
+
+- **起始main HEAD：** 7b4bc2eae33aa9022b87360fc48a565e3b0f8619；PLAN V5.67；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** MOH-016（原始行262）→ MOH-018（263）→ MOH-020（264）；下一项GAT-001（265）。
+- **MOH-016：** 第4类/A线，准入A线提示偏好设计补充。复用Owner PD-03账户默认值+工作面/会话临时覆盖+提示类型控制；补安全/权限/治理/关键审批不可静音边界、偏好查看恢复同步重置、频率/相关性/去重/有效期/证据与理由。FE仅Demo；忽略状态在内存；无Live调度/偏好持久化。85触发仍TRIGGER_UNDETERMINED，G229 G_HOLD。
+- **MOH-018：** 第7类/C线，结论C_REMAINS_UNVERIFIED_NO_A_B_ADMISSION。85矩阵记录TRIGGER_UNDETERMINED，confirmed_trigger=NO且confirmed_not_triggered=NO；没有能力ID级历史Production证据，生产DB身份映射未闭合。保持C/HOLD，不把未找到证据说成未触发，不制造事件或用Demo/测试替代。
+- **MOH-020：** 第4类/A线，准入A线建议采纳/忽略设计补充。B3/产品合同已有用户可忽略、Agent不得自动改事实/计划/保存/授权、提示需事件证据/理由/有效期/去重键；Demo采纳仅创建EXP待确认候选，忽略仅内存，Live服务/API/持久化决策记录未闭合。补建议状态机、用户决定/目标/版本/来源/审计、去重再提示及采纳与副作用分离。85触发仍TRIGGER_UNDETERMINED，G229 G_HOLD。
+- **策略总表：** 仅写入三项各自四个步骤1.4字段，共12个单元格；其他分类、FE/BE/DATA/E2E、85/G229/A_G、来源与依赖字段不变。
+- **状态：** 正式累计263/308；39项历史断档39/39完成；策略表45项四字段全空，均从GAT-001（原始行265）及之后开始；部分写入行0。
+- **限制：** MOH-016/020 A线准入不证明历史Production触发；MOH-018保持C类未知；G229 G_HOLD、A_G=G、E2E NOT_VERIFIED保持。
+- **提交边界：** 未修改应用代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.68、AUTHORITY_INDEX导航指针；提交后逐文件回读，提交SHA由Git历史核验，不在本记录自引用。
