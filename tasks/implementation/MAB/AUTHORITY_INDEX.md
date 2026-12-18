@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.48是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.49是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -86,7 +86,7 @@
 - **STD-C11：** 现有FE/BE/DATA版本保存链继承，不新增任务；E2E NOT_VERIFIED，86/79限制、A_G待核实和G229 G_HOLD继续。
 - **STD-D04：** 准入B线Owner授权与提交者绑定定点整改；复用现有U4、SubmissionSnapshot、formalSubmit和ownerOnly守卫，不新增Schema/第二提交账本，ST-09审核/发布分离保持。
 - **下一项：** STD-D06（策略总表原始行178）；按原始行序继续剩余4项断档，完成后回到MOH-001（原始行245）。
-- **最近正式报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十九批STD-D01_D04双项施工准入核验报告_20261218_V0.1.md。
+- **最近正式报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十九批STD-D01_D04双项施工准入核验报告_20261218_V0.2.md。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 

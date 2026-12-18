@@ -8572,3 +8572,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4正式累计239/308；39项历史断档正式完成35/39、剩余4项；策略表69项四字段全空；下一项STD-D06（原始行178）。
 - **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百七十九批STD-D01_D04双项施工准入核验报告_20261218_V0.1.md。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜第一百七十九批D04授权边界与实际提交Route定点纠错
+
+- **纠错基准HEAD：** cb43e131ce1584a42ee510b9318e226194ec3466；原批次报告V0.1提交cb43e131ce1584a42ee510b9318e226194ec3466。
+- **触发原因：** 对照StudioWorkbench当前main实际调用路径，确认其submitWork调用`/api/works/{workId}/submit`，而非策略报告先前引用的`/api/studio/works/{id}/submissions`。另读取SECURITY_ACCESS_CONTRACT §12.3，明确Operator不能仅凭角色通过，应具备对象/动作限定的GovernanceGrant；不应简单收紧为Owner-only。
+- **当前代码证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；实际Route apps/web/app/api/works/[id]/submit/route.ts 09b70e8d4bc0418a1f58e5a6133f4b96125ac3d0；ownership.ts 0c6645b473ff2281bd07820ea1c04500dc9c8dffb；SECURITY_ACCESS_CONTRACT 98839d2246689c31f6afcf36870119ff75db1802 §12.3；API_TOOL_CONTRACT f21fdd2c134726bda7adfae4b25fd6a183438942 §10.5。
+- **纠正后的结论：** D04仍准入B线，但范围修正为“Owner本人显式授权，或Operator持有针对当前作品/精确Revision/submit动作的有效GovernanceGrant；服务端绑定实际Actor与authority_ref到现有SubmissionSnapshot审计payload/submitted_by”。保留确定性快照ID及revision_id唯一约束，不另建幂等/提交账本，不新建Schema；ST-09审核/发布职责独立。
+- **D01：** 分类/主线冲突HOLD不变。
+- **计数/顺序：** 不新增批次，不改变239/308、35/39、剩余4项、69项四字段全空；下一项仍STD-D06（原始行178）。
+- **文件修订：** 第一百七十九批报告由V0.1修订为V0.2；仅纠正D04实际Route、Owner/Operator/Grant边界和步骤1.4四字段，其他批次结论不变。
+- **本次纠错原子提交：** V0.2报告、策略总表D04四字段、progress、CURRENT、PLAN V5.49及AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验。
