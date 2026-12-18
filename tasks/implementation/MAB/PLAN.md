@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V5.27｜更新：2026-12-18（UTC+8）
+版本：V5.28｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计195/308项已完成。第一百六十一批ADM-026｜平台运行观察、ADM-029｜四类治理队列分流：分别准入B线只读运行异常诊断投影、四类队列真实源投影与既有动作路由；不新增Incident/RecoveryAttempt、Queue、Runner或Agent任务引擎，不形成第五队列。Agent task-bound事件账本保持HOLD。下一项ADM-030。
+- **步骤1.4｜逐项施工准入：** 进行中，累计197/308项已完成。第一百六十二批ADM-030｜单Owner多角色隔离、ADM-031｜运营审核与知识Gate分离：ADM-030维持第6类真实生产身份/多角色证据HOLD，不准入A/B；ADM-031部分准入B线，将既有K3独立Gate签发/撤销函数接入正确的Reviewer服务/API，严格绑定Principal、GateReviewerBinding、精确Revision和Receipt。历史109条identity异常不回填；Gate service credential不启用。下一项ADM-001。
 
 
 **施工权限**
@@ -723,3 +723,6 @@ V5.26：步骤1.4第一百六十批ADM-018/ADM-021两项身份与权限治理能
 
 
 V5.27：步骤1.4第一百六十一批ADM-026/ADM-029两项Admin运营可观测与治理队列能力完成独立准入核验，累计195/308。ADM-026准入基于现有production_runs/迁移账本/探针的只读异常诊断投影，未接入服务不得虚报健康；ADM-029准入四类治理队列基于既有源表的投影与动作路由，不新增Queue/Runner/第五队列，Agent task-bound事件账本与持久化保持HOLD。下一项按原始行序ADM-030。
+
+
+V5.28：步骤1.4第一百六十二批ADM-030/ADM-031两项身份与责任分离能力完成独立准入核验，累计197/308。ADM-030保持第6类真实生产证据HOLD；ADM-031部分准入B线，接通现有K3 sign_gate_candidate/revoke_gate_qualification服务/API，严格使用Principal与有效gate_reviewer_binding，不能误用作品EditorialDecision/formalDecide；不新增Gate表/引擎、不发放或激活Gate service credential。历史109条independent_gate身份异常不回填，须先核实Principal/Account及Owner授权。OwnerReleaseConfirmation继续独立于ReviewerDecision和G0-G5 Gate。下一项按原始行序ADM-001。

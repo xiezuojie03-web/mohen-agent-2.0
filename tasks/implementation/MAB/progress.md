@@ -8227,3 +8227,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** 不新增Incident/RecoveryAttempt/Queue事实表/Runner/Registry/Agent任务引擎；不虚报未接入服务健康，不自动恢复，不将primary_queue当业务状态，不将Agent建议当Owner/Reviewer决定。85 NOT_VERIFIED、G229 G_HOLD_RETAINED、79关系既有限制及E00待核实继续。本批未运行测试或生产操作。
 - **计数/下一项：** 步骤1.4累计195/308；唯一策略表原始行序下一项`ADM-030`。
 - **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百六十二批ADM-030/ADM-031
+
+- **起始main HEAD：** `48c25ac99e9b03ed31e65fa3da92407808420708`；PLAN V5.27；TASK_EXECUTION_PROTOCOL V0.5。
+- **批次组织：** ADM-030单Owner多角色隔离与ADM-031运营审核/知识Gate分离同属身份及责任边界；共用Principal/Account/ReviewerBinding/GateAudit/Owner确认合同，逐项独立裁决。
+- **ADM-030：** 第6类真实生产证据HOLD；同一自然人跨Account/多角色身份唯一性、Owner/Reviewer/Operator授权隔离、Creator自审阻断和撤权失效未取得生产E2E。不准入A/B，不新增代码/Schema任务。
+- **ADM-031：** 第5类、设计完整；第四步冲突复核L56—67确认109条independent_gate记录存在Reviewer身份错误。现有/api/governance/gates/decisions是作品EditorialDecision；专业Gate的sign_gate_candidate/revoke_gate_qualification DB函数已存在，但应用层没有完整独立签发/撤销服务，gate-revoke.ts仍HOLD。准入B线服务/API接线，复用K3函数和Principal/active ReviewerBinding，不建第二Gate引擎。
+- **凭证限制：** gate_service_credentials迁移明确M3 candidate only，没有live credential、LOGIN或activation；不自行发放/激活。109条历史身份异常不回填；ADM-030及ADM-018/021身份生产证据、ADM-004 OwnerReleaseConfirmation继续独立HOLD。
+- **共享来源：** 分类冲突复核报告Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；gate decisions route Blob `9a62d5dbb80a61467c3ce78c791025b41481ab3d`；gate requests route Blob `6b2fcffa4b70cd32f881e0ded290875e87b9faac`；gate audits route Blob `53bb051f350c5720bbad3d614f204f3667a5d650`；gate revoke route Blob `f94ceac7b2d9117edff6502712a1595c6c8d0102`；gate-revoke.ts Blob `9950e3935a6f9e75d80e88bae01062251eb0064`；K3 independent authority migration Blob `dd8e091c6302e8f8a1b10ee98f9033417991652`；Gate service auth migration Blob `410b441a1a1b235342d41a5baea6390cc43aa401`；gate audit RLS migration Blob `b7b3a30c75a7a2f7bacafa4031611e0dcfa142bc`。
+- **限制：** 不新增Gate表/引擎，不直接写GateAudit/qualification_current，不激活凭证或LOGIN，不回填109条历史记录；85 NOT_VERIFIED、G229 G_HOLD_RETAINED及79关系既有限制继续。本批未运行测试或生产操作。
+- **计数/下一项：** 步骤1.4累计197/308；唯一策略表原始行序下一项`ADM-001`。
+- **提交纪律：** 批次报告、策略表、progress、CURRENT、PLAN及AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA通过提交后Git历史核验，不在本提交文件内自引用。

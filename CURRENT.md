@@ -1,15 +1,15 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-状态核验基准HEAD（本次CURRENT同步前）：c176d78921c3be228e156547fd5a969de7b1bc03；本文件是状态镜像，不定义施工顺序或授权。
+状态核验基准HEAD（本次CURRENT同步前）：48c25ac99e9b03ed31e65fa3da92407808420708；本文件是状态镜像，不定义施工顺序或授权。
 更新时间：2026-12-18（UTC+8）
 
 ## 当前权威状态
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V5.27；统领M0—M8及M5准出前PDW/MAB专项。
-- **当前执行主线：** MAB第五步第一阶段步骤1.4｜308项逐项施工准入核验；累计195/308项已完成。
-- **当前断点：** 第一百六十一批ADM-026/ADM-029分别准入B线只读运行诊断投影和四类治理队列真实源投影/动作路由；Agent task-bound事件账本保持HOLD，不新增Queue/Runner/第五队列。
-- **下一项：** ADM-030，严格按唯一308项策略总表原始行序继续。
-- **最近正式报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十一批2项施工准入核验报告_20261218_V0.1.md`。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V5.28；统领M0—M8及M5准出前PDW/MAB专项。
+- **当前执行主线：** MAB第五步第一阶段步骤1.4｜308项逐项施工准入核验；累计197/308项已完成。
+- **当前断点：** 第一百六十二批ADM-030保持第6类真实生产身份/多角色证据HOLD；ADM-031部分准入B线接通现有K3 Gate签发/撤销函数与Reviewer服务/API，历史109条身份异常不回填，Gate service credential不启用。
+- **下一项：** ADM-001，严格按唯一308项策略总表原始行序继续。
+- **最近正式报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十二批2项施工准入核验报告_20261218_V0.1.md`。
 - **前置准备：** 步骤1.1来源核查17/17；步骤1.2代码路径定位121/121；步骤1.3策略总表复核308/308，均已完成，不重做。
 
 ## 不可变设计与工程基线
@@ -22,7 +22,8 @@
 
 - MAB第三步生产真实运行证据审计仍为`NOT_READY / STOPPED_NOT_READY_CURRENT_SOURCE_SET_EXHAUSTED`；86项中40 PASS（仅原观察范围）、41 NOT_VERIFIED、5 HOLD。
 - 85项历史触发均为`NOT_VERIFIED`；229项G类关系均保持`G_HOLD`，解除0；79项关系仍按原B9/C10/D13/E47及其既有范围/关系限制处理。
-- ADM-026仅准入只读诊断投影，不代表未接入服务健康或恢复成功；ADM-029不释放Agent task-bound事件账本/新Runner/Queue持久化。
+- ADM-030单Owner多角色的真实Principal/Account/Role隔离未取得生产证据；ADM-031历史109条independent_gate身份异常不得回填；Gate service credential保持未激活。
+- ADM-004 OwnerReleaseConfirmation、ADM-018/021身份权限生产证据仍为独立HOLD，不得与ReviewerDecision/G0-G5 Gate混同。
 - E2E未取得的项目继续保持`NOT_VERIFIED`或原状态；未运行的测试不得标记PASS。
 
 ## Owner与专项权限边界

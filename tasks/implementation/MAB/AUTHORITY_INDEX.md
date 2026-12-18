@@ -79,13 +79,14 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.08及唯一策略总表原始行序，已完成162/308项，下一项STD-R12｜研究资产分类查看。
 
 
-### 4.3 进行中｜PLAN V5.27 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.28 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 195/308项已完成；第一百六十一批ADM-026、ADM-029两项Admin运营能力分别核验。
-- **ADM-026｜平台运行观察：** 准入B线只读异常诊断投影，区分Configuration Readiness、真实Runtime/Service Health、ProductionRun/Receipt；仅对有真实探针的服务报告健康，不新建Incident/RecoveryAttempt或恢复引擎。
-- **ADM-029｜四类治理队列分流：** 准入B线复用production_runs、delegations、gate_candidates、owner_reviews、research_tasks、invalidation_events等源表投影四类主队列，并路由已有授权动作；不新增Queue事实表、Runner、第五队列或平行Agent任务引擎。Agent task-bound事件账本/持久化保持HOLD。
-- **下一项：** 按唯一策略总表原始行序进入ADM-030。
-- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十一批2项施工准入核验报告_20261218_V0.1.md`。
+- **当前进度：** 197/308项已完成；第一百六十二批ADM-030、ADM-031两项身份与责任分离能力分别核验。
+- **ADM-030｜单Owner多角色隔离：** 第6类真实生产身份/多角色证据HOLD；不准入A/B，不新增代码/Schema任务。
+- **ADM-031｜运营审核与知识Gate分离：** 部分准入B线，接通既有K3 Gate候选签发/撤销函数及Reviewer服务/API；绑定verified Principal、active gate_reviewer_binding、db_identity、精确Revision、证据、策略、幂等与Receipt。不得调用作品EditorialDecision/formalDecide代替G0-G5 Gate。
+- **限制：** 不新增Gate表/引擎；不发放/激活Gate service credential、LOGIN或生产身份；历史109条independent_gate身份异常不回填。ADM-018/021/030身份/权限生产证据及ADM-004 OwnerReleaseConfirmation继续作为独立依赖。
+- **下一项：** 按唯一策略总表原始行序进入ADM-001。
+- **报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十二批2项施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
