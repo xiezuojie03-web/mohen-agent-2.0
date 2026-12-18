@@ -7824,3 +7824,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计146/308；下一项STD-B01｜结构化委托。
 - **策略表：** STD-010四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十批1项施工准入核验报告_20261218_V0.1.md`。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百三十一批STD-B01/B02/B03
+
+- **起始main HEAD：** `d74935c7ddf68dffe4aced65267d81cc1dc5855f`；PLAN V4.96；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-B01结构化委托、STD-B02委托澄清、STD-B03来源与材料指定；同属Studio委托/研究上下文，但逐项独立准入。
+- **共同设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；Studio技术规范V1.1 Blob `41784ec473d35c2e3ada2b451c1a37562a17993c` §9.1—9.6。
+- **STD-B01：** route Blob `3f525a7497bc1ac3ff3adea8deac8a291ae24311`仅接收自由文本prompt/topic等；研究服务Blob `f0cdf9f3537be2b035af1b469ffbae58a1333a29`保存question/topic/purpose/audience/project_scope/work_id，缺少B3结构化U0字段。准入窄范围B线FE/BE/DATA适配：复用不可变research_brief payload及ResearchTask checkpoint，request_hash纳入全部结构化字段，保持幂等；不新增表/列/第二引擎/自动D00—D05派发。
+- **STD-B02：** messages route Blob `f819957deaecf0d95a1d51b65f948a7c112631d1`存在；Live Host未连接，P1-02/E-04 Runtime授权未取得。结论HOLD，不接Host Live、不新建聊天线程或Agent。
+- **STD-B03：** StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`已有候选选择UI；selection route Blob `5492cf19038b3b5a618d5d7365c1377749fa3685`；acquisition route Blob `90e94d2fd76f710405320df3777cde20e2d91e6c`；Commons adapter Blob `755b7a2df885d80b387729ebef80d25ed15d1105`；SHL adapter Blob `732acbc38599a82a6f5c72973cf1888d55d15863`。现有实现不重复施工；Commons/SHL权利范围不扩大；生产Migration/激活状态保持HOLD。
+- **共同限制：** 85 NOT_VERIFIED、G229 G_HOLD_RETAINED；不执行生产读取/获取/DB/Storage/Runtime/部署操作。
+- **计数/下一项：** 步骤1.4累计149/308；下一项STD-B04｜研究与证据形成。
+- **策略表：** STD-B01/B02/B03三项各自四个步骤1.4字段已写入，报告路径`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十一批3项准入核验报告_20261218_V0.1.md`。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新main；提交SHA由Git历史回读为准。

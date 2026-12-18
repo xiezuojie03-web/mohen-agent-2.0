@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V4.96｜更新：2026-12-18（UTC+8）
+版本：V4.97｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,7 +312,7 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，累计146/308项已完成准入核验。第一百三十批STD-010｜项目跨工作面交接保持`HOLD_C_CAPABILITY_LEVEL_B3_MAPPING_AND_TRIGGER_EVIDENCE_NO_NEW_TASK; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD`。B3 C-04/C-06及Host/Envelope条款是相关候选来源，但STD-010能力级Mapping未建立；现有Studio Adapter V2/typed refs/ReturnAnchor存在，允许动作和任务订阅为空，Live Host未接通，真实跨面往返与目标端重核未验证。不准入A/B任务。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十批1项施工准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为STD-B01｜结构化委托。
+- **步骤1.4｜逐项施工准入：** 进行中，累计149/308项已完成准入核验。第一百三十一批STD-B01/B02/B03三项分别处置：B01准入窄范围B线结构化Brief FE/BE/DATA适配（复用现有research_brief/ResearchTask/AssetRevision，不新增表或第二引擎）；B02因P1-02/E-04 Live Host Runtime授权未取得而HOLD；B03当前main已有候选选择UI、API、Commons/SHL获取适配器，保留既有实现，生产Migration/激活证据HOLD，不重复施工。报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十一批3项准入核验报告_20261218_V0.1.md`。下一项按策略总表原始行序为STD-B04｜研究与证据形成。
 
 
 **施工权限**
@@ -654,3 +654,6 @@ V4.95：步骤1.4第一百二十九批STD-009｜研究与作品双输出保持�
 
 
 V4.96：步骤1.4第一百三十批STD-010｜项目跨工作面交接保持第7类证据待核实，结论`HOLD_C_CAPABILITY_LEVEL_B3_MAPPING_AND_TRIGGER_EVIDENCE_NO_NEW_TASK; KEEP_85_NOT_VERIFIED; KEEP_G229_G_HOLD`。B3 C-04/C-06及Host/Envelope条款为相关候选来源，但STD-010能力级Mapping未建立；现有Studio Adapter V2/typed refs/ReturnAnchor存在，允许动作和任务订阅为空，Live Host未接通，真实跨面往返与目标端重核未验证。不准入A/B任务。报告及策略表四字段已写入；步骤1.4累计146/308，下一项STD-B01｜结构化委托。
+
+
+V4.97：步骤1.4第一百三十一批STD-B01/B02/B03三项独立准入核验完成，累计149/308。B01准入窄范围B线结构化Brief FE/BE/DATA适配，复用既有ResearchTask与不可变research_brief，不新增表/第二引擎/自动生产派发；B02因P1-02/E-04 Runtime授权未取得保持HOLD；B03当前main已有来源候选选择UI、API及Commons/SHL私有原件获取适配器，保留既有实现，生产Migration/激活证据HOLD，不重复施工。报告及策略表三项四字段已写入；下一项STD-B04｜研究与证据形成。
