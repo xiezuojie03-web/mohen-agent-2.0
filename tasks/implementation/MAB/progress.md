@@ -8876,3 +8876,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **限制：** MOH-016/020 A线准入不证明历史Production触发；MOH-018保持C类未知；G229 G_HOLD、A_G=G、E2E NOT_VERIFIED保持。
 - **提交边界：** 未修改应用代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.68、AUTHORITY_INDEX导航指针；提交后逐文件回读，提交SHA由Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百九十七批GAT-001/GAT-002/GAT-003
+
+- **起始main HEAD：** f8afc14362e9c738cdd72276d3ecf7d5ec8c9b38；PLAN V5.68；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** GAT-001（策略表原始行265）→ GAT-002（266）→ GAT-003（267）；下一项GAT-004（268）。
+- **共同依据：** GAT批次8A、229项G类HOLD矩阵、308×11承接关系矩阵V0.3。三项均为第二步handoff class II，须依赖第三步生产真实运行证据；第四步能力级B3审查未完成、B3稳定条款和Mapping为空。
+- **共同第三步状态：** 86 PASS（继承，不重测）；85 NO；79 NO；A_G=G；G229=G_HOLD_RETAINED；308×11的11领域关系均E00；E2E仍无法验证。E00表示未取得证据，不等于无依赖。
+- **GAT-001：** G0资格恢复校验代码精确绑定D00 digest、job/reviewer、consumer、对象修订和有效期；Gate候选/审计/当前资格数据模型存在。缺Production Reviewer正式审查/签署/撤销与D01消费回执。
+- **GAT-002：** G1资格恢复校验精确绑定D01 read_unit、GateAudit、artifact revision、job/reviewer、consumer和有效期。缺Production Reviewer读取质量/定位/覆盖审查、签署/撤销与D02消费回执。
+- **GAT-003：** G2资格恢复校验精确绑定evidence_id、D02 job/reviewer、consumer和有效期。缺Production Reviewer材料观察/证据范围/反证审查、签署/撤销与D03消费回执。
+- **关键区分：** `/api/internal/gate-review`为Preview专用，Production禁用；独立Gate service有decide/revoke/current代码但部署/凭据未核实。MAB项目级外部Reviewer门槛取消，不影响G0—G5专业Gate Reviewer职责。
+- **准入结论：** 三项均C_REMAINS_UNVERIFIED_NO_A_B_ADMISSION；不把代码/表/审计行存在视为Production Reviewer签署或资格PASS。
+- **策略总表：** 仅写入三项各自四个步骤1.4字段，共12个单元格；分类、86 PASS、85/79、G229、A_G、B3空值、Mapping空值及其他字段不变。
+- **状态：** 正式累计266/308；39项历史断档39/39完成；策略表42项四字段全空，均从GAT-004（原始行268）及之后开始；部分写入行0。
+- **提交边界：** 未修改应用代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未执行Reviewer签署/撤销/消费者阻断；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.69、AUTHORITY_INDEX导航指针；提交后逐文件回读，提交SHA由Git历史核验，不在本记录自引用。

@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V5.68｜更新：2026-12-18（UTC+8）
+版本：V5.69｜更新：2026-12-18（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -312,18 +312,21 @@ A/B/C是针对不同问题的三条处理主线，不是必须依次完成的三
 - **步骤1.1｜B3来源核查：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批按两组独立核查、独立写入和回读验证；报告：`tasks/results/MAB/MAB_第五步第一阶段第三批5项B3来源核查与施工准入核验报告_20261217_V0.2.md`。本步完成不代表A/B/C实际施工已准入，也不解除HOLD/NOT_VERIFIED/G-HOLD。
 - **步骤1.2｜代码路径定位：** 原121/121已完成；按策略总表原行序形成12批各10项及XWK-011单项收口，13份报告均已写入main。相关40项直接路径证据已补齐；路径定位不改变FE/BE/DATA/E2E或生产证据状态。步骤1.3新增转入第5类的ADM-004、ADM-006不在原121项集合内，须在步骤1.4前另行补充直接代码路径定位。
 - **步骤1.3｜308项策略总表复核：** 已完成308/308；复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`；当前分类36/3/0/41/172/15/41，A/B/C主线44/172/56。
-- **步骤1.4｜逐项施工准入：** 进行中，正式累计263/308项。第一百九十四批MOH-015（原始行259）；第一百九十五批MOH-017/019（原始行260→261）；第一百九十六批MOH-016/018/020（原始行262→264）。39项历史断档39/39完成；策略表45项四字段全空，均从GAT-001（原始行265）及之后开始。
-  - **MOH-016：** 第4类/A线；按Owner PD-03补账户默认偏好、工作面/会话临时覆盖、提示类型控制及安全/权限/治理/关键审批不可静音边界；补偏好查看/恢复/同步/重置、频率/相关性/去重/有效期/证据与理由；B线HOLD。85触发状态仍未知，G229 G_HOLD。
-  - **MOH-018：** 第7类/C线；85矩阵确认既未证明真实失败触发，也未证明从未触发；Production身份/请求/事件/Runtime/终态链证据不足。保持C_REMAINS_UNVERIFIED_NO_A_B_ADMISSION，不准入A/B；不得用Demo、测试或未找到日志推断未发生。
-  - **MOH-020：** 第4类/A线；补建议接受/暂缓/忽略/撤销/过期语义、来源/版本/目标/主体/时间/理由/证据、去重/再提示、目标工作面二次确认、采纳与副作用分离及审计/持久化；B线HOLD。85触发状态仍未知，G229 G_HOLD。
-  - **三项共同限制：** MOH-016/020的A线设计准入不证明历史Production触发；MOH-018仍C类未知；G229 G_HOLD、A_G=G、E2E NOT_VERIFIED保持。未修改代码、Schema、DB、Runtime或生产环境。
+- **步骤1.4｜逐项施工准入：** 进行中，正式累计266/308项。第一百九十四批MOH-015（原始行259）；第一百九十五批MOH-017/019（260→261）；第一百九十六批MOH-016/018/020（262→264）；第一百九十七批GAT-001/002/003（265→267）。39项历史断档39/39完成；策略表42项四字段全空，均从GAT-004（原始行268）及之后开始。
+  - **GAT-001—003：** 第7类/C线，全部保持C_REMAINS_UNVERIFIED_NO_A_B_ADMISSION；能力级B3条款/Mapping未完成，308×11的11领域均E00，Production独立Reviewer签署/撤销/消费者回执缺失。第三步86 PASS继承不重测；85/79=NO；G229 G_HOLD、A_G=G；不释放HOLD。
+  - **GAT-001 G0：** 保留D01恢复前精确G0 PASS绑定D00 digest、job/reviewer binding、consumer、修订和有效期的代码合同；缺Production Reviewer审查/签署/撤销及D01消费回执。
+  - **GAT-002 G1：** 保留D02对精确read_unit、GateAudit、artifact revision、job/reviewer binding、consumer和有效期的校验；缺Production Reviewer审查读取质量/定位/覆盖、签署/撤销及D02消费回执。
+  - **GAT-003 G2：** 保留D03对精确evidence_id、D02 job/reviewer binding、consumer和有效期的校验；缺Production Reviewer对材料观察/证据范围/反证/适用边界的审查、签署/撤销及D03消费回执。
+  - **共同边界：** Web `/api/internal/gate-review`仅Preview+显式开关+HMAC，Production禁用；独立Gate service代码存在但部署/凭据未核实。MAB项目级外部Reviewer门槛已取消，但G0—G5专业Gate Reviewer职责不变。
+  - **MOH-016/020：** A线设计补充准入不证明历史Production触发；MOH-018仍C类未知。
+  - **三项限制：** 86 PASS只继承既有结论，不等于Production E2E；G229 G_HOLD、A_G=G、E2E NOT_VERIFIED保持；未修改代码/Schema/DB/Runtime/生产环境。
   - **STD-C07、STD-D01、STD-D07：** B3设计覆盖完整，但策略表仍为第4类/A线，具体任务又明确不安排A线并提出第5类候选。步骤1.3已关闭，均保持HOLD_CLASSIFICATION_AND_WORKSTREAM_INCONSISTENCY_NO_A_B_ADMISSION，不静默改类或越过A/B归属。
   - **STD-C11：** FE/BE/DATA精确Revision保存、CAS、不可变正文及正式封套绑定已实现；不新增版本库或第二正文真源。E2E NOT_VERIFIED；86/79生产限制、A_G待核实和G229 G_HOLD继续。
   - **STD-D04：** 准入B线仅收紧Studio受控提交授权：Owner本人显式授权，或Operator持有当前对象/Revision/submit动作的有效GovernanceGrant；服务端绑定Actor与authority_ref，复用现有SubmissionSnapshot/submitted_by、确定性快照ID和G5/rights复核；不新增Schema/第二提交账本，保持ST-09审核/发布分离。
   - **STD-D06：** B3缺少Studio对Admin审核/发布结果的回读呈现设计；准入A线仅补Studio结果回执状态映射、精确Revision及SubmissionSnapshot/EditorialDecision/PublicationSnapshot/PublishedPointer/Withdrawal关联、决定主体/时间/理由/下一动作与刷新恢复。复用M5真源，不建第二Receipt/状态表；B线待设计复核和Stage C授权。
   - **顺序纠偏保持：** 第一百七十四批D06/D07预审不计入正式进度；已在第一百八十批按原始行178/179正式重新核验。第一百九十四批V0.1下一项指针错误已由V0.2纠正。
-  - **下一项：** GAT-001（策略总表原始行265）；39项历史断档已全部完成，不再返回断档队列。
-  - **最近正式报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十六批MOH-016_MOH-018_MOH-020提示_失败说明与建议采纳忽略三项施工准入核验报告_20261218_V0.1.md`。
+  - **下一项：** GAT-004（策略总表原始行268）；39项历史断档已全部完成，不再返回断档队列。
+  - **最近正式报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十七批GAT-001_GAT-002_GAT-003_G0_G1_G2三项资格证据待核实施工准入核验报告_20261218_V0.1.md`。
 **施工权限**
 第五步总体授权不自动授予数据库、Migration、RLS/GRANT、Storage、生产数据、Runtime、部署、费用或其他受控操作权限；相关操作仍须取得对应专项授权。G0—G5专业Gate及独立Reviewer职责保持独立，不得相互替代。
 

@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.68是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.69是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB第五步是STC-06内嵌专项。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -79,12 +79,12 @@
 - **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；本节不保留历史断点作为当前执行指针。
 
 
-### 4.3 进行中｜PLAN V5.68 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.69 §4.2第一阶段步骤1.4逐项施工准入
 
 - 当前正式计数、已完成批次、策略表四字段完整性、历史断档纠偏及唯一下一项，以根目录`CURRENT.md`顶部为准；本索引不维护独立计数快照。
 - 唯一施工顺序与准入规则见`tasks/implementation/MAB/PLAN.md` §4.2第一阶段步骤1.4；执行方法V0.5见本索引§4.4。
-- 当前下一项：GAT-001（策略表原始行265）；如CURRENT更新，以CURRENT为当前状态镜像。
-- 最近正式报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十六批MOH-016_MOH-018_MOH-020提示_失败说明与建议采纳忽略三项施工准入核验报告_20261218_V0.1.md`。
+- 当前下一项：GAT-004（策略表原始行268）；如CURRENT更新，以CURRENT为当前状态镜像。
+- 最近正式报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十七批GAT-001_GAT-002_GAT-003_G0_G1_G2三项资格证据待核实施工准入核验报告_20261218_V0.1.md`。
 
 ### 4.4 步骤1.4执行方法（V0.5）
 
