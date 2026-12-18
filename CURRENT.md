@@ -1,14 +1,14 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-状态核验基准HEAD（本次CURRENT同步前）：4fc97b3a55a2ba3dfa9614ffcce02b338895c60a；本文件是状态镜像，不定义施工顺序或授权。
+状态核验基准HEAD（本次CURRENT同步前）：9b374df16457766cbf80700a47b208919df77610；本文件是状态镜像，不定义施工顺序或授权。
 更新时间：2026-12-18（UTC+8）
 
 ## 当前权威状态
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V5.63；统领M0—M8及M5准出前PDW/MAB专项。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V5.64；统领M0—M8及M5准出前PDW/MAB专项。
 - **当前执行主线：** MAB第五步第一阶段步骤1.4｜308项逐项施工准入核验；累计257/308项已完成。
 - **当前断点：** 第一百七十四批STD-D06/D07曾提前预审，违反原始行序，已撤销正式登记且不计入完成数；预审报告仅保留为历史证据。正式步骤1.4累计257/308；39项历史断档已按原始行序正式补核验39/39，剩余0项；当前51项四字段全空，均位于MOH-015（原始行259）及之后。
-- **下一项：** MOH-015（策略总表原始行259）。第一百九十三批MOH-014完成上下文恢复B线整改路径核验，结论B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY；Personal ResumeItem/RecoveryContext/RecoveryAttempt Live服务未接通，PersonalSpace LiveResumePanel保持HOLD，Studio Resume仅为源任务续跑；B代码实施继续HOLD。第一百九十二批MOH-013保持第7类C线证据不足，不准入A/B；86 NOT_VERIFIED、G229 G_HOLD、A_G未闭合保持。第一百九十一批MOH-012完成受授权动作执行B线整改路径核验，结论B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY；B代码实施继续HOLD，等待正式独立Reviewer、依赖验证及P1-02/E-04 Runtime专项授权。第一百八十三批MOH-005、第一百八十四批MOH-007、第一百八十五批MOH-002均仅准入A线设计补充，B线工程继续HOLD；第一百八十六批MOH-006、第一百八十七批MOH-008、第一百八十九批MOH-010、第一百九十批MOH-011均仅完成B线整改要求核验，未准入代码实施；第一百八十八批MOH-009保持C线证据不足待核实，不准入A/B工程；D06仅准入A线Studio交付结果回执设计补充；D07因分类/主线冲突保持HOLD。
+- **下一项：** MOH-015（策略总表原始行259）。第一百九十三批MOH-014完成上下文恢复B线整改路径核验，结论B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY；Personal ResumeItem/RecoveryContext/RecoveryAttempt Live服务未接通，PersonalSpace LiveResumePanel保持HOLD，Studio Resume仅为源任务续跑；B代码实施继续HOLD。第一百九十二批MOH-013保持第7类C线证据不足，不准入A/B；86 NOT_VERIFIED、G229 G_HOLD、A_G未闭合保持。第一百九十一批MOH-012完成受授权动作执行B线整改路径核验，结论B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY；B代码实施继续HOLD，依赖验证及P1-02/E-04 Runtime专项授权；项目级外部Reviewer门槛已取消，Owner保留项目级最终验收权，G0—G5专业Gate Reviewer不变。第一百八十三批MOH-005、第一百八十四批MOH-007、第一百八十五批MOH-002均仅准入A线设计补充，B线工程继续HOLD；第一百八十六批MOH-006、第一百八十七批MOH-008、第一百八十九批MOH-010、第一百九十批MOH-011均仅完成B线整改要求核验，未准入代码实施；第一百八十八批MOH-009保持C线证据不足待核实，不准入A/B工程；D06仅准入A线Studio交付结果回执设计补充；D07因分类/主线冲突保持HOLD。
 - **最近正式报告：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十三批MOH-014上下文恢复B线整改路径补证与准入核验报告_20261218_V0.1.md`。
 - **本轮修复记录：** `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_39项执行断档历史追溯矩阵_20261218_V0.1.md`。
 - **策略表报告定位纠正：** STD-D01的报告定位已从第一百七十九批V0.1更新为正式有效的V0.2；其HOLD结论及其他字段不变。

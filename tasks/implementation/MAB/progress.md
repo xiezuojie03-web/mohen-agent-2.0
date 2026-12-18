@@ -8816,3 +8816,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 正式累计257/308；39项历史断档39/39完成；策略表51项四字段全空；下一项MOH-015（原始行259）。
 - **检查：** 未修改应用代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit；提交SHA通过Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB-OWNER-PD-20261216-01 §8项目级Reviewer门槛治理纠偏
+
+- Owner正式裁决§8明确：MAB第四步308项分类/整体复核不再要求外部独立Reviewer签署；研究阶段由Owner与ChatGPT完成，ChatGPT负责技术研究、证据核验、交叉复核、技术自检和限制披露，Owner负责产品方向决策和项目级最终验收；不得创建临时外部Reviewer账户/权限/逐项复审机制。
+- G0—G5专业Gate Reviewer独立职责完全不变：Producer不得自签，Agent不得签发，Owner不得代签；ChatGPT技术自检不得伪装成FORMAL_INDEPENDENT_REVIEWER_PASS。
+- 此前步骤1.4批次报告中的“等待第四步正式独立Reviewer”属于过期项目级阻断条件；按Owner裁决纠正当前策略状态。历史报告保留原文作为当时记录，由本纠偏报告和当前策略表覆盖其现行效力。
+- 策略表修正GL-007/008/009/010/017/018、KNO-006/007/008/009、ADM-020及MOH-002/005/006/007/008/010/011/012/014的项目级外部Reviewer阻断措辞；KNO-002中B3 §19.5.10/PLAN §4.2第三阶段3.3的专业Gate/Reviewer要求保留；KNO-008产品内Reviewer受控审核写入仍为L7功能设计要求，不与MAB项目级Reviewer混同。
+- MOH-015 owner_decision_boundary纠正：MAB-OWNER-PD-20261216-01的PD-07只约束会话/消息历史不得自动升级为用户偏好、已确认事实或授权指令，不是独立信号分类决策。MOH-015遵循既有GlobalMoHen Conversation/Signal方向：区分USER/AGENT/SYSTEM；Agent推断不等于用户意图；系统状态不等于用户确认；Agent Runtime覆盖State/Context/Memory/Permission/Tools/Live Data/Evaluation，并贯穿Permission/Audit/Accountability；不重开产品方向，不虚构信号决策编号。
+- 现行Step5已由Owner后续正式授权，本纠偏不恢复旧“Step5暂停”状态。Owner项目级最终验收权保留；当前Step1.4工作继续，不因外部Reviewer取消而自动放行代码、Runtime或生产操作。
+- 本次不改变308项能力分类、Step1.4完成数257/308、下一项MOH-015、86/G229/A_G/E2E限制；不修改应用代码/API/Schema/DB/Migration/RLS/GRANT/Storage/Runtime/生产数据/部署，不运行测试或生产操作。
