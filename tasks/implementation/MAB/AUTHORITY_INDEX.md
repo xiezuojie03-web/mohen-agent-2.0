@@ -76,18 +76,17 @@
 - **复核要求：** 按308个唯一能力ID逐项复核前序分类、FE/BE/DATA/E2E、第三步生产证据、第四步B3设计来源、步骤1.1来源核查、步骤1.2路径定位、依赖关系、A/B/C处理类别、责任和验收证据；不重做已完成的原始审计，只对本轮形成的差异/候选作正式裁决。
 - **第三批5项最终分类：** STD-009第7类、ADM-004第5类、ADM-005第4类、ADM-006第5类、ADM-008第6类。ADM-004/ADM-006新转第5类，不属于原121项路径定位集合，须在步骤1.4前补充直接代码路径定位；ADM-008的86项授权/Owner边界HOLD及79项关系生产HOLD继续保持。
 - **边界：** 步骤1.3是分类与策略复核，不等于步骤1.4逐项施工准入；不得据来源覆盖或路径定位解除HOLD/NOT_VERIFIED/G-HOLD，不得启动A/B/C实际施工或修改生产工程。步骤1.3已完成308/308，分类36/3/0/41/172/15/41，A/B/C主线44/172/56。复核报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.3_308项策略总表复核报告_20261217_V0.1.md`。
-- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.03及唯一策略总表原始行序，已完成157/308项，下一项STD-R07｜来源资料登记。
+- **当前下一任务：** 步骤1.4当前状态和下一能力统一见本节4.3；按PLAN V5.04及唯一策略总表原始行序，已完成158/308项，下一项STD-R08｜原件与读取定位。
 
 
-### 4.3 进行中｜PLAN V5.03 §4.2第一阶段步骤1.4逐项施工准入
+### 4.3 进行中｜PLAN V5.04 §4.2第一阶段步骤1.4逐项施工准入
 
-- **当前进度：** 157/308项已完成；第一百三十七批STD-R06｜研究任务状态管理，B3设计完整，BE基础链已实现，FE/DATA部分实现，E2E无法验证。
-- **准入结论：** `ADMIT_B_LINE_TASK_STATUS_PROJECTION_EVENT_TIMELINE_AND_SAFE_PAUSE_STOP; ADMIT_NARROW_BE_RUNNING_STATE_NORMALIZATION; HOLD_NEW_STATUS_ENUM_SCHEMA_AND_PRODUCTION_RLS_RUNTIME`。复用现有`research_tasks`、`research_events`、Checkpoint、StudyAssetReceipt及受控续跑，不另建任务状态库。
-- **关键差异：** Studio把所有非done状态映射为hold，可能把真实running误报为暂停；ResearchEvent API已有但Studio时间线明确NOT_CONNECTED；/studio/desk只取最新任务且不读取status；DB状态枚举只有created/running/hold/done，未独立表达failed/cancelled。
-- **准入范围：** 接入真实事件时间线和任务历史；准确区分RUNNING/HOLD/DONE/ERROR/STOPPED/UNKNOWN；异常失败、用户暂停/停止通过既有Checkpoint+Event持久化，停止必须不可恢复；恢复只允许既有安全resume规则，不得重放不确定外部调用。
-- **限制：** 不新增表/Migration/Schema/状态枚举/RLS/GRANT；事件API私有响应必须no-store；生产RLS、Runtime、Provider及全生命周期E2E未验证，不执行生产操作。85 NOT_VERIFIED、G229 G_HOLD_RETAINED不变。
-- **下一项：** 严格按唯一策略总表原始行序进入STD-R07｜来源资料登记。
-- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十七批1项施工准入核验报告_20261218_V0.1.md。
+- **当前进度：** 158/308项已完成；第一百三十八批STD-R07｜来源资料登记，B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **准入结论：** `ADMIT_B_LINE_SOURCE_REGISTRATION_METADATA_API_AND_STUDIO_PROJECTION; KEEP_GENERIC_UPLOAD_UNBOUND; HOLD_NEW_PROVIDER_AND_PRODUCTION_STORAGE_OPERATIONS`。将现有`private_source_registration`已核验的Provider/Source/Version/Raw/Locator/Provenance/ContentAvailability/rights快照与证据等安全字段传至Studio；不暴露storage_ref。
+- **边界：** `STORED_VERIFIED`只表示私有原件字节完整性验证；`BOUND`表示正式Source/Version/Raw绑定回读通过；两者均不代表G0或所有用途已允许。普通上传继续`UNBOUND`、`declared_unverified`，不得自动登记。
+- **限制：** 不新增来源/注册系统，不增加第三方Provider，不改Rights/Storage Schema/Migration/RLS/GRANT，不做生产Storage修复、删除或恢复。历史91条STORED_VERIFIED中83条未匹配对象风险保持HOLD，不推断永久丢失。STD-R03 Provider失败关闭整改不在本批重复施工。
+- **下一项：** 严格按唯一策略总表原始行序进入STD-R08｜原件与读取定位。
+- **报告：** tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十八批1项施工准入核验报告_20261218_V0.1.md。
 ### 4.4 步骤1.4执行方法（V0.5）
 
 - 每个新窗口完整读取固定入口一次；同一窗口按Blob SHA核对变化，未变化的入口全文和共同证据直接复用。

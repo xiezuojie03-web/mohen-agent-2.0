@@ -7920,3 +7920,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **计数/下一项：** 步骤1.4累计157/308；唯一策略表原始行序下一项STD-R07｜来源资料登记。
 - **测试/运行：** 本批只读核验；未运行测试、API、DB、Provider、Runtime或部署。
 - **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百三十八批STD-R07
+
+- **起始main HEAD：** `283a0390ed4961d017d3c202807c9145b53b852b`；PLAN V5.03；TASK_EXECUTION_PROTOCOL V0.5。
+- **能力：** STD-R07｜来源资料登记；B3设计完整，FE/BE/DATA部分实现，E2E无法验证。
+- **设计依据：** B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；B3-CL-STUDIO-001、B3-CL-ACC-001；第四步II-2矩阵CSV-row-36 Blob `f9822bbd4ebcf3f0114fe118a06c1cb22baa7e9a`；第二步V5.04矩阵STD-R07行131；第四步独立复核§4.19。
+- **工程事实：** Commons/SHL已实现Source/Version/Raw、私有原件和登记回读；private_source_registration返回完整登记/权利元数据，但attachments API只返回BOUND/UNBOUND与source_version_id，Studio没有完整登记面板。普通上传只声明权利并保持UNBOUND。rights_snapshot/effective_rights_by_action有不可变和Owner证据约束。
+- **准入：** B线FE/API补齐BOUND来源登记元数据呈现，复用只读注册回读；隐藏storage_ref；不自动登记普通附件；不臆造新Provider。
+- **限制：** 不新增Source/Version/Raw/Registration系统、Migration/Schema/RLS/GRANT/Storage；不做生产Storage对象操作。91条STORED_VERIFIED中83条未匹配对象风险保持HOLD，不推断丢失。STD-R03路由整改不重复。E2E未验证。
+- **计数/下一项：** 步骤1.4累计158/308；唯一策略表原始行序下一项STD-R08｜原件与读取定位。
+- **测试/运行：** 本批只读核验；未运行测试、DB、Storage、Provider、Runtime或部署。
+- **提交纪律：** 报告、策略表、progress、CURRENT、PLAN、AUTHORITY_INDEX同一Git tree/commit原子更新；提交SHA由提交后Git历史回读确认。
