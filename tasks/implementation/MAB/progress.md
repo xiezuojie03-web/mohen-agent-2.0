@@ -9193,3 +9193,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 准入结论：`BLINE_ADMIT_FE_BE_DATA_TARGETED_REMEDIATION_REQUIREMENTS_ONLY`；仅准入C-04 FE/BE/DATA定点整改要求，不授权代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署实施。
 - 依赖H-01/H-02/H-06/H-07/H-09、STC-03/05、M5 Identity/Gate/Publication；G229 G_HOLD_RETAINED、A_G=G、E2E NOT_VERIFIED、Reviewer/Owner/专业Gate限制保持。未运行测试/CI/构建或生产请求。
 - 原子写入本报告、策略表XWK-006四字段及当前B3定位、progress、CURRENT、PLAN V5.90、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百一十九批XWK-007 Studio→Personal
+
+- 起始main HEAD：1411258ebc8e9a71f12a5d9793176dd49555ce54；PLAN V5.90；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-007（策略总表原始行296）；下一项XWK-010（原始行297）。
+- B3 V1.42 §3.5/§3.7/§11.7.4定义Personal工作面与G3个人对象；§11.9.1 C-05仅覆盖WATCH↔Personal，不覆盖Studio→Personal；§11.9.2要求沿用G-05 Envelope/Receipt及目标端重新核权。Owner决策MAB-OWNER-PD-20261216-01 §PD-06已明确Reference默认、Copy显式操作、Private Collection独立。
+- 现有工程路径/Blob SHA：StudioWorkbench `68369dce2026a6d193e994c1450b97eb5f8b9007`（adapter getAllowedActions空）；PersonalSpaceWorkbench `c9028c9c460d20bc3581cd1ec7f433fffce2feff`；LiveRegionPanels `7fea4790cae1d43b03c117cc7186879fe2fe7328`（LiveResume HOLD）；Personal saves Route `4ef4208d9227bad5106061dbf11199247a14a8c0`；personal-api `dab1d3f3224b5761745cd582a53c092a687d0020`；personal-objects-repository `ec51fbb6d084a3d3e49928978c55ec4bf94a8121`；personal_03 migration `726f47421163edf363959e5bc9df0ef78dc84fbc`（typed_ref_registry仅work_revision）；API_TOOL_CONTRACT `f21fdd2c134726bda7adfae4b25fd6a183438942`；Experience contract `0db641a25048096aa31cf8e557489b5d3d06a536`；Owner PD-06 `6f556dd6dba9ce815373b47a8d5ec3e0b48ca25b`。
+- 分类保持第4类。A线补充须定义Studio→Personal连接边、对象/Revision、Reference/Copy/Private Collection分离、Principal/Owner/Grant/rights、ContextEnvelope/ReturnAnchor/Receipt及失败恢复。Owner PD-06已批准，不重复提交产品方向决策。
+- 边界：Personal关系对象只存引用；Copy如获准须显式触发并创建独立资产，不写入Personal关系表；Studio research_collection/reading_note继续为Project资产，不共用Personal表/Owner/生命周期/API。
+- 准入：`ALINE_ADMIT_STUDIO_TO_PERSONAL_DESIGN_SUPPLEMENT_REQUIREMENTS_ONLY`；仅准入设计补充，不授权代码/API/Schema/Migration/RLS/GRANT/Runtime/生产实施。G229 G_HOLD、A_G=G、E2E NOT_VERIFIED、H-09/H-10/H-14/H-15保持。未运行测试/CI/构建或生产请求。
+- 原子写入本报告、策略表XWK-007四字段及当前B3定位、progress、CURRENT、PLAN V5.91、AUTHORITY_INDEX；提交后逐文件回读。
