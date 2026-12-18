@@ -6904,3 +6904,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 写入：第六十批报告、DLG-001策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX、本progress。
 - 计数/下一项：67/308；下一项DLG-002｜D01载体读取。
 - 提交前HEAD与证据Blob已记录；本批自身SHA由Git历史外部核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第六十一批DLG-002
+
+- **起始HEAD：** b3cdf6eb123dfce1681659b6e4175582ba8996a1（main；PLAN V4.24；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** DLG-002｜D01载体读取；策略总表原始行序下一项；四个步骤1.4字段此前为空；单项独立核验。
+- **依据：** B3 V1.42 §9 S-03/§19.5/§19.21；P1 D01生命周期与质量画像、C01—C08、G1、D01→D02交接及L1持久化合同；G0—G5合同。既有专业合同覆盖ReadRun/ReadUnit、方法计划、载体定位、完整性/准确性/可追溯性、G1及异常恢复；缺口是DLG-002自身的能力级输入/输出、责任、事件/Receipt、失败分类、恢复、终态和D01→D02映射。
+- **FE/BE/DATA：** FE已有项目私有原件选择、页码输入及读取状态抽屉，但多载体完整度/区域定位/修订差异检查覆盖不足。BE已有private-text-reading-repository（Blob 8ff1140b6e5b8bf5089727d2946ab965a57005ba）、private-scanned-page-reading-repository（Blob 1ffd57d5472e2f5d79ca2bbdb049fad9b8ffb7af）、method-plan-ref（Blob 57dae4e5c9542b694c00c7cbba1d6194dd75ffbb）；两类读取Repository返回UNASSESSED，不签G1。D01 Executor仅薄包装（Blob fb496aff9c4f1ff17677fd8b80571e3e7c7cfb1b）。
+- **测试/资格：** 已有文本读取集成、Repository单测及D01 G0资格/续跑测试；测试使用合成或隔离样本，不证明真实多载体读取或独立G1签署。本批未运行测试。Skill mohen-carrier-reading仍标记DESIGN_TARGET_NOT_APPLIED，不作为当前运行证据。
+- **结论：** PARTIAL_ADMIT_A_D01_STAGE_SPECIFIC_CONTRACT_MAPPING_ONLY；只准入A线定点设计补充，不重复KNO-002，不新增ReadRun/ReadUnit、Runner/Registry、Gate、Receipt服务、API或物理Schema。
+- **限制：** 86 PASS仅保持原验证范围；79项关系已确认但生产证据HOLD；当前生产G0/G1、真实HTTP/Runtime、完整多载体覆盖、D01→D02 Live E2E继续HOLD/NOT_VERIFIED。未访问生产DB/Storage/Runtime/Provider，未运行测试，未修改代码/权限/数据库/部署。
+- **写入：** 第六十一批报告；DLG-002策略总表四字段；CURRENT唯一断点；PLAN版本/下一项；AUTHORITY_INDEX断点；本progress追加记录。
+- **计数与下一项：** 步骤1.4累计68/308；下一项按策略总表原始行序为DLG-003｜D02材料理解。
+- **提交纪律：** 本记录保存提交前HEAD及证据Blob；本批自身SHA由Git提交历史核验，不回填。
