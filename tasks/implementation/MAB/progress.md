@@ -6918,3 +6918,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第六十一批报告；DLG-002策略总表四字段；CURRENT唯一断点；PLAN版本/下一项；AUTHORITY_INDEX断点；本progress追加记录。
 - **计数与下一项：** 步骤1.4累计68/308；下一项按策略总表原始行序为DLG-003｜D02材料理解。
 - **提交纪律：** 本记录保存提交前HEAD及证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第六十二批DLG-003
+
+- **起始HEAD：** 14eb62459c77cb8f63f8ad44b6ff9699229a6e3b（main；PLAN V4.25；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** DLG-003｜D02材料理解；按策略总表原始行序单项核验；四个步骤1.4字段此前为空。
+- **依据：** B3 V1.42 §9 S-03/§19.7/§19.21；P2 D02主规、H01—H25专业分类、复合嵌套/转引依赖、L2证据化观察与L1关联持久化、G2独立资格及D02→D03交接合同。
+- **FE/BE/DATA：** FE已有研究材料、research leads、材料类别及来源/证据抽屉，但逐条陈述、上下文、支持/反驳范围、观察修订和待确认状态的完整工作台不完整。BE private-evidence-stage已有D02 observeMaterial、G1当前审计/ReadUnit/原件SHA绑定、候选持久化及G2候选提交；generateMaterialObservation依赖注入，当前private-material-generation聚焦H05/C01 text，不证明H01—H25全覆盖。D02 executor仅薄包装。DATA目标含MaterialEvidence、L2 ReadingUnit、ReadUnitEvidenceLink、MaterialMention及依赖关系；178条历史MaterialEvidence仅11条有三项结构关联、167条缺关联、1条Source ID冲突，均不得自动修复。
+- **测试/资格：** 已有private-material-generation、D02/G2 stage-output及候选测试；本批未运行测试，未取得真实H类材料观察、独立G2签署和D02→D03生产E2E回执。
+- **结论：** PARTIAL_ADMIT_A_D02_STAGE_SPECIFIC_CONTRACT_MAPPING_ONLY；只准入A线D02能力级映射补充，不重复KNO-003，不新增第二套证据模型/API/物理Schema。
+- **限制：** 86 PASS仅保持原验证范围；79项关系已确认但生产证据HOLD；生产G2、178条历史关联缺口、真实HTTP/Runtime及D02→D03 Live E2E继续HOLD/NOT_VERIFIED。未访问生产DB/Storage/Runtime/Provider，未运行测试，未修改代码/权限/数据库/部署。
+- **写入：** 第六十二批报告、DLG-003策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计69/308；下一项按策略总表原始行序为DLG-007｜阶段责任与交接。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
