@@ -9205,3 +9205,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 边界：Personal关系对象只存引用；Copy如获准须显式触发并创建独立资产，不写入Personal关系表；Studio research_collection/reading_note继续为Project资产，不共用Personal表/Owner/生命周期/API。
 - 准入：`ALINE_ADMIT_STUDIO_TO_PERSONAL_DESIGN_SUPPLEMENT_REQUIREMENTS_ONLY`；仅准入设计补充，不授权代码/API/Schema/Migration/RLS/GRANT/Runtime/生产实施。G229 G_HOLD、A_G=G、E2E NOT_VERIFIED、H-09/H-10/H-14/H-15保持。未运行测试/CI/构建或生产请求。
 - 原子写入本报告、策略表XWK-007四字段及当前B3定位、progress、CURRENT、PLAN V5.91、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百二十批XWK-010 Personal→来源工作面Resume
+
+- 起始main HEAD：39732f96a0da426b6db3d8fd7499f5b8e01816e3；PLAN V5.91；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-010（策略总表原始行297）；下一项XWK-012（原始行298）。
+- 当前B3 V1.42 §11.7.1 P-03及§11.7.11.2—.6完整定义Resume数据模型、API/Repository/Registry目标路径、source checkpoint适配器、逐次权限重验、Receipt/CAS/错误恢复与本地隔离验收；C-05仅是WATCH↔Personal连接，不替代P-03通用Resume。
+- 原第四步分类来源（Blob `d8c323319925dca6554a87a22e3d4657b68a6186`）第130行将XWK-010列第7类；当前B3 V1.42有直接P-03合同，故纠正为第5类。分类统计36/3/0/42/174/15/38；步骤1.3历史统计36/3/0/41/172/15/41保留。
+- 当前main：PersonalSpaceWorkbench `c9028c9c460d20bc3581cd1ec7f433fffce2feff`；LiveRegionPanels `7fea4790cae1d43b03c117cc7186879fe2fe7328`（LiveResume HOLD）；Personal saves Route `4ef4208d9227bad5106061dbf11199247a14a8c0`；personal-api `dab1d3f3224b5761745cd582a53c092a687d0020`；personal-objects-repository `ec51fbb6d084a3d3e49928978c55ec4bf94a8121`；personal_03 migration `726f47421163edf363959e5bc9df0ef78dc84fbc`（无resume_items）。B3目标resume Route、Repository、API、Registry文件当前main均NOT_FOUND。
+- B线准入：`BLINE_ADMIT_PERSONAL_RESUME_SERVICE_AND_CHECKPOINT_ADAPTER_REQUIREMENTS_ONLY`；仅Resume服务和源Checkpoint适配器定点整改要求，不授权任何代码/Schema/Migration/RLS/GRANT/Runtime/生产/部署实施。源适配器必须逐源证明；HOME卡片/浏览历史/URL不是Checkpoint；Studio需M5 Task/Checkpoint/Receipt；EXP需正式Session/Checkpoint；WATCH待STC-05 API-081/Watch服务通过；未通过者保持SOURCE_NOT_READY/BLOCKED。
+- G229 G_HOLD、A_G=G、H-09/H-10/H-14/H-15保持；未运行测试/CI/隔离PG或生产请求。
+- 原子写入本报告、策略总表XWK-010四字段/分类/B3定位、progress、CURRENT、PLAN V5.92、AUTHORITY_INDEX；提交后逐文件回读。
