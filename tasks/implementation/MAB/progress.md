@@ -8348,3 +8348,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 步骤1.4累计213/308；39项断档已补9项、剩余30项；下一项STD-I01（原始行152）；全部断档完成后回到MOH-001（原始行245）。
 - **限制：** 未运行测试/E2E/生产操作；未修改应用代码、数据库、Migration、权限、Runtime、生产数据或部署；不解除HOLD/DEFER/NOT_VERIFIED/NOT_RUN/G-HOLD；本批无需新的Owner裁决。
 - **本批原子提交：** 报告、策略总表、progress、CURRENT、PLAN同一Git tree/commit；提交SHA通过提交后Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜第一百六十七批CURRENT报告路径指针纠正
+
+- 关联批次原子提交：`473e64b02ff636d09d3a3dd5d6d4fef64af715db`。
+- 提交后回读发现CURRENT“最近正式报告”路径重复了一个`tasks/results/MAB/`前缀；已修正为报告真实仓库路径。
+- 仅修复CURRENT路径指针，不改变STD三项准入结论、12个策略表字段、213/308计数或下一项STD-I01。
