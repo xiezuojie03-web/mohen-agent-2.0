@@ -9261,3 +9261,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 继承第三步生产只读证据：6条published_pointers；20条历史独立WATCH G5 audits，仅2个指针对应历史审计；6个指针均无当前有效WATCH G5；资格表仅1条WATCH记录且无效。发布存在不等于可观看，历史audit不等于当前资格，E2E NOT_VERIFIED。
 - 准入BLINE_ADMIT_PUBLISHED_POINTER_G5_EXACT_REVISION_BINDING_REQUIREMENTS_ONLY；仅准入B线精确绑定/失效/重验要求，不授权生产G5签发、数据修复、Schema/DB/RLS/GRANT/Runtime/部署实施。G229与79关系生产证据HOLD保持。未执行生产查询/测试/数据库/权限操作。
 - 原子写入本报告、策略总表XWK-017四字段及FE/BE/DATA当前路径、progress、CURRENT、PLAN V5.96、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第二百二十五批XWK-018 Personal用户数据与Knowledge真源隔离
+
+- 起始main HEAD：5392d7c85432328afab9b46903b2c4ea02652676；PLAN V5.96；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-018（策略总表原始行302）；下一项XWK-019（原始行303）。
+- B3 V1.42 B3-CL-ACC-001及§3.5/§5.1/§11.7.4.1—.7/§11.7.11.4—.5完整定义Personal与world知识/证据真源分离、可信Principal/Owner、受控TypedRef/精确Revision、Grant/purpose/rights默认拒绝与删除隔离；保持第5类。
+- 当前main：PersonalSpaceWorkbench `c9028c9c460d20bc3581cd1ec7f433fffce2feff`；personal-objects-repository `ec51fbb6d084a3d3e49928978c55ec4bf94a8121`；personal-api `dab1d3f3224b5761745cd582a53c092a687d0020`；personal_03 migration `726f47421163edf363959e5bc9df0ef78dc84fbc`。Repository只写personal schema；API从可信Session取Principal并拒绝Owner override；typed_ref_registry只登记work_revision。
+- 继承第三步生产只读证据：saves3/collections8/action_notes7/tags8/collection_items1/write_receipts12；grant_purpose_registry/grant_grantee_registry/personal_data_grants/grant_events均0；三份Personal迁移未出现在生产migration ledger但对应表/数据存在；无Personal专属备份/还原证据；E2E NOT_VERIFIED。
+- 准入BLINE_ADMIT_PERSONAL_WORLD_SOURCE_ISOLATION_REQUIREMENTS_ONLY；仅准入B线定点整改要求，不授权生产DB/Schema/Migration/RLS/GRANT/数据修复/备份/部署。先只读核对迁移账本和真实Schema，默认DENY，不制造Grant样本。G229 G_HOLD、A_G=G、H-09/H-10/H-14/H-15保持。未执行生产查询或变更。
+- 原子写入本报告、策略总表XWK-018四字段与当前路径、progress、CURRENT、PLAN V5.97、AUTHORITY_INDEX；提交后逐文件回读。
