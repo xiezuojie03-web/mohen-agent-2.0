@@ -8893,3 +8893,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态：** 正式累计266/308；39项历史断档39/39完成；策略表42项四字段全空，均从GAT-004（原始行268）及之后开始；部分写入行0。
 - **提交边界：** 未修改应用代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未执行Reviewer签署/撤销/消费者阻断；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
 - **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.69、AUTHORITY_INDEX导航指针；提交后逐文件回读，提交SHA由Git历史核验，不在本记录自引用。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第一百九十八批GAT-004—GAT-008
+
+- **起始main HEAD：** fcc7aa86bf22f2039b449bde29aff90f8423c95d；PLAN V5.69；TASK_EXECUTION_PROTOCOL V0.5。
+- **原始顺序：** GAT-004（268）→ GAT-005（269）→ GAT-006（270）→ GAT-007（271）→ GAT-008（272）；下一项GAT-009（273）。
+- **B3稳定条款定位：** 五项原策略行的current_B3_stable_clause_id均为占位文字；本批修正为B3-CL-ACC-001（共享专业Gate/Owner验收层级）。各项G3/G4/G5具体业务判据仍按原有B3 V1.42章节定位；不把共享验收条款冒充能力专属Mapping。A_G=G、11领域E00不变。
+- **GAT-004：** 第5类/B线；G3资格恢复校验与数据模型存在，缺独立Reviewer页面和Production签署/撤销/消费回执；D03候选供给未实现。86 PASS按已观察样本继承，G229 HOLD。
+- **GAT-005：** 第5类/B线；G4资格恢复校验与finding数据模型存在，缺独立Reviewer页面和Production签署/撤销/消费回执；D04 N01—N06候选生成未实现。86 PASS按已观察样本继承，G229 HOLD。
+- **GAT-006：** 第5类/B线；G5精确资格绑定和六类L5模型存在，缺Reviewer页面、P01—P07生产组合供给与双消费者资格回执；P08失效控制独立。86 PASS按已观察样本继承，G229 HOLD。
+- **GAT-007：** 第5类/B线；独立Gate service代码/数据模型存在，缺产品内Reviewer操作页和Production身份/签署/撤销回执；86 NOT_VERIFIED（历史批准记录未证明独立Reviewer身份，machine signer不等于独立Reviewer），不重复同源搜索。G229 HOLD。
+- **GAT-008：** 第5类/B线；五态资格和当前/历史/撤销数据层已实现，缺完整状态管理UI和合法撤销/重审入口；86 PASS按已观察样本继承，G229 HOLD。
+- **共同第三步状态：** 85/79 NO；G229=G_HOLD_RETAINED；A_G=G；11领域E00；E2E无法验证。B线准入只形成整改要求，不准入代码。
+- **策略总表：** 写入五项各自四个步骤1.4字段；另将五项current_B3_stable_clause_id占位文字修正为B3-CL-ACC-001；未改分类、FE/BE/DATA、86/85/79、G229、A_G、Mapping和其他字段。
+- **状态：** 正式累计271/308；39项历史断档39/39完成；策略表37项四字段全空，均从GAT-009（原始行273）及之后开始；部分写入行0。
+- **授权边界：** MAB项目级外部Reviewer门槛已取消，但G0—G5专业Gate Reviewer独立职责不变。代码/Schema/Runtime/Production实施仍待依赖核验、Owner项目级最终验收及Runtime专项授权。
+- **提交边界：** 未修改应用代码/API/Schema/Migration/DB/RLS/GRANT/Storage/Runtime/生产数据/部署；未执行Reviewer签署/撤销/资格消费；未运行测试/E2E/生产操作；未调用Provider、未产生费用。
+- **原子写入：** 本报告、策略总表、progress、CURRENT、PLAN V5.70、AUTHORITY_INDEX导航指针；提交后逐文件回读，提交SHA由Git历史核验，不在本记录自引用。
