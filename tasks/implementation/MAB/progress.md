@@ -6985,3 +6985,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第六十六批报告、DLG-004策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计73/308；下一项按策略总表原始行序为DLG-005｜D04人文发现。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第六十七批DLG-005
+
+- **起始HEAD：** 12cfe0faf2359daef6bcbc74b5f9d08493ad794b（main；PLAN V4.30；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** DLG-005｜D04人文发现；策略总表原始行序单项核验；四个步骤1.4字段此前为空。
+- **依据：** B3 V1.42 §9 S-03/§19.20/§19.21；P4 A01—A12人文发现主规、L4持久化/G4五用途/D05交接契约。
+- **代码/数据：** D04 adapter识别A01—A12但N01—N06推理未实现，缺context.extractHumanisticFinding即HOLD；D04 resume input当前只绑定A06/BE，其余方法仍HOLD；G3 checker绑定精确claim revision；D04迁移可持久化finding候选，但P4逻辑对象并非全部已部署/验证的物理Schema。Studio/ProductionDiscovery仅有研究判断、方向、story seed/open questions，缺完整解释/理解增量/反证/竞争解释/当下联系审查工作台。
+- **结论：** PARTIAL_ADMIT_A_D04_STAGE_SPECIFIC_CONTRACT_MAPPING_ONLY；只准入A线D04能力级输入/输出、方法、L4、G4、Receipt/责任、失败恢复/终态及D04→D05映射，不重写P4或新增模型/Schema。
+- **限制：** N01—N06、A01—A12完整绑定、生产G4、真实历史解释与D04→D05 Live E2E继续HOLD/NOT_VERIFIED；未运行测试，未访问生产DB/Runtime/Provider，未修改代码/权限/部署。79项关系确认但生产身份/完整回执仍HOLD。
+- **写入：** 第六十七批报告、DLG-005策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计74/308；下一项按策略总表原始行序为DLG-006｜D05可信发布/Read Model。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
