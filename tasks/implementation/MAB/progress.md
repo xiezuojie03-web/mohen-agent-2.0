@@ -6945,3 +6945,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **写入：** 第六十三批报告、DLG-007策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
 - **计数/下一项：** 步骤1.4累计70/308；下一项按策略总表原始行序为DLG-008。
 - **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
+
+
+## 2026-12-18｜MAB第五步第一阶段步骤1.4第六十四批DLG-008
+
+- **起始HEAD：** aa8efd81fb3a37ac66c9c230125f215a4fb3478c（main；PLAN V4.27；TASK_EXECUTION_PROTOCOL V0.5）。
+- **能力：** DLG-008｜失败回到责任阶段；按策略总表原始行序单项核验；四个步骤1.4字段此前为空。
+- **依据：** B3 V1.42 §9 S-03/§13.6.1及M5 D/L/G合同；第四步第五批C确认第5类工程实现缺陷、设计依据完整；第二步第五批10项代码路径报告已定位当前FE/BE/DATA路径。
+- **FE/BE/DATA：** Studio可显示HOLD/当前阶段并有局部续跑；研究任务resume API仅限task.status=hold并按Checkpoint/预算恢复；D03/D04/D05各有独立Stage resume authorizer和one-use journal；research_tasks/checkpoint、research_events、ProductionRun terminal摘要、GateAudit及Stage journal存在。缺统一失败责任阶段/补证入口、stage-specific correction/retry编排及跨Task/Run恢复历史数据链。
+- **结论：** ADMIT_B_TARGETED_REMEDIATION_FE_BE_DATA_E2E_NOT_VERIFIED；准入FE-1/2、BE-1/2/3、DATA-1/2定点整改；E2E-1为整改后必要验证。设计依据不重写，不新建Runner/Registry/失败表/第二恢复服务。
+- **限制：** E2E保持NOT_VERIFIED；未运行测试、未执行生产失败/恢复、未访问生产DB/Runtime/Provider，未修改代码/Schema/权限/部署。G0—G5独立资格、预算授权、幂等和未知结果对账边界不变。
+- **写入：** 第六十四批报告、DLG-008策略表四字段、CURRENT、PLAN、AUTHORITY_INDEX及本progress。
+- **计数/下一项：** 步骤1.4累计71/308；下一项按策略总表原始行序为DLG-009｜生产候选与正式成果分离。
+- **提交纪律：** 保存提交前HEAD与证据Blob；本批自身SHA由Git提交历史核验，不回填。
