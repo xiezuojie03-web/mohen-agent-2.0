@@ -9458,3 +9458,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **治理同步：** Owner待决清单升级V0.9，新文件路径\`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.9.md\`；V0.8保留历史；创建提交\`7b6acc5ebce66474f4d3bf080e7c1c04c260156b\`。
 - **范围控制：** 不重做Migration全量84/50/65/31对账，不重复当前生产表权限快照；将权限、RLS、函数ACL及双对象配对差异聚合为一个STC-06专业施工输入。
 - **阶段影响：** 第一阶段HOLD、第二阶段NOT_READY不变；无生产变更。
+
+
+## 2026-12-19｜第一阶段最终阶段门收口核对与范围冻结
+
+- **正式报告：** \`tasks/results/MAB/MAB_第五步第一阶段最终阶段门收口核对报告_20261219_V0.4.md\`；创建提交 \`34aa0c8cbaa0d6d768b02fc798d72bf89fbd7684\`。
+- **PLAN依据：** V6.15 §4.2、§4.3.0。逐项对照第一阶段四步骤结束条件与第二阶段七项启动前置条件。
+- **四步骤结论：** 1.1 PASS；1.2 PASS_WITH_LIMITATIONS（保留ADM-004/006顺序偏差）；1.3 PASS_WITH_LIMITATIONS（三项分类/主线Owner冲突）；1.4执行记录308/308完整，但独立验收问题未全部闭合。
+- **七项启动门：** 第1项PASS_WITH_LIMITATIONS；第2项HOLD_OWNER_DECISION；第3项NOT_MET；第4项PARTIAL/OWNER_DECISION_REQUIRED；第5项PARTIAL/HOLD；第6项NOT_MET（78共享路径完整STC承接闭环未完成）；第7项NOT_MET（Owner未签认/未授权）。
+- **最终阶段门：** 第一阶段执行记录COMPLETE；独立验收问题处理PARTIAL；第一阶段整体HOLD；第二阶段NOT_READY；实际施工授权NOT_GRANTED。
+- **范围冻结：** 剩余工作收敛为CP-1至CP-5五个关闭包，不再扩展：Owner决策与历史偏差；Mapping/11领域精度；78共享工程落点STC承接闭环；七个重点Migration/数据库身份/部署源包安全；首批STC任务包及Owner阶段门。
+- **明确不重做：** 17项来源、121项路径定位与纠错、308项策略复核及步骤1.4、87项B3、Mapping40项母集/历史60项关系、Studio32项调用链、通用Pool及7个重点Migration原文/生产权限快照。
+- **治理同步：** Owner待决事项清单升级V1.0，创建提交 \`e6ab1d8b84bb5992231c9ae27042510c56c30378\`；V0.9及更早版本保留历史。
+- **边界：** 未修改应用代码或生产数据库；不授权Secret、配置、Migration、RLS/GRANT、生产数据或部署变更；第二阶段实际施工仍回归STC-06既有任务管理。
