@@ -9750,3 +9750,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **补充报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_DLG-009跨工作面候选正式成果投影范围补充_20261219_V1.0.md；非新工作包。
 - **G2状态：** 当前唯一已识别G2共享对象工作包为WP-G1G2-02；ADM-004为独立子项，DLG-009为FE子范围。WP依据已形成但无代码/DB/权限/E2E整改已完成证据，G2整体不宣告完成。
 - **下一任务：** G2剩余范围—工作包覆盖核对，确认CP-5定义的Admin治理/正式发布源端对象是否全部归属WP-G1G2-02；不重复ADM-004，不另建重复工作包，不启动G3。
+
+
+## 2026-12-19｜G2剩余范围—工作包覆盖核对与WP-G1G2-02补充
+
+- **基线：** 起始main HEAD 5cf785c1f10cff9e7a41d6b09fcba31256781aea；PLAN V6.18 §4.2—§4.3；CP-5 G2组定义；308项策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **G2边界：** Admin治理/正式发布源端，围绕Work/WorkRevision、SubmissionSnapshot、ReviewerDecision、OwnerReleaseConfirmation、G0—G5 Gate、Operator发布/撤回、PublishedPointer及Legacy/formal决策真源。
+- **G2工作包结论：** 当前只识别WP-G1G2-02一个共享对象工作包；不另建第二个G2工作包。
+- **直接能力映射：** STD-D07、ADM-004、ADM-005、ADM-006、ADM-007、ADM-008、ADM-031、DLG-009。ADM-004为独立治理子项；DLG-009 FE-1至FE-4已并入；ADM-005/ADM-007通过本报告补充。
+- **继承项：** ADM-008发布/撤回FE/BE/DATA已有，生产E2E HOLD；ADM-031独立Gate/Reviewer/Operator分离已有，真实签核E2E NOT_VERIFIED。
+- **边界项：** ADM-022通用OwnerDecision不替代ADM-004；ADM-032跨域风险复核不在本次正式发布源端工作包扩张；ADM-009及知识资产/知识Gate属于G3/G4下游，本轮不启动。
+- **ADM-005：** 形成作品列表最小范围/字段/筛选/检索/排序/分页/异常状态有限设计补充；复用inventory/qualification/publications，不新建目录真源。
+- **ADM-007：** 形成Admin双精确Revision比较工程依据；复用publication.work_revisions，不新建版本库；精确Revision、同Work、权限、结构差异和NOT_CONNECTED规则明确；WorkRevision双链问题继续HOLD。
+- **报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2剩余范围核对与ADM005_ADM007定点补充报告_20261219_V1.0.md；非新工作包。
+- **停止边界：** G2依据已形成但代码/DB/权限/生产E2E未整改；G1/G2所有真实工程实施需STC-06既有本地执行体系继承；不创建新施工队列，不启动G3—G7。
