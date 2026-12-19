@@ -9350,3 +9350,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 准入：`KEEP_UNVERIFIED_NO_NEW_TASK_NO_A_B_C_ADMISSION`。保持第7类待核实，85 NOT_VERIFIED、G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；不推定无依赖，不执行生产/代码/数据库/权限/部署操作。
 - 步骤1.4计数308/308，含HOLD/NOT_VERIFIED/无A-B-C准入记录；策略表四字段空白0、部分写入0。该计数不代表308项均获施工授权。
 - 第一阶段整体收口仍须按PLAN §4.2核验ADM-004/ADM-006路径补充等前置条件并取得Owner确认；Owner确认前不进入第二阶段。
+
+
+## 2026-12-19｜PLAN V5.99前置缺口补齐：ADM-004/ADM-006直接代码路径定位
+
+- 起始main HEAD：6ffee751387ff2d43a418527b163cd21f8199210。
+- 补充报告：`tasks/results/MAB/MAB_第五步第一阶段步骤1.2_ADM-004_ADM-006新增第5类直接代码路径补充定位报告_20261219_V0.1.md`。
+- ADM-004：AdminWorkbench明确OwnerReleaseConfirmation独立记录未接入；governance/actions仅记录治理动作，不能替代OwnerReleaseConfirmation；未找到专属route/service或持久化真源。路径已定位，原步骤1.4 OwnerReleaseConfirmation HOLD不变。
+- ADM-006：Admin API-055只接approve/reject，approve直调publishWork、reject调rejectWork；formal-publication-chain.ts已有formalDecide支持三类EditorialDecision但未由API-055接通；Reviewer G5 gate是独立资格签核。路径已定位，原B线formalDecide接线准入及KEEP_PUBLISH_SEPARATE保持。
+- 该补充晚于PLAN规定的“步骤1.4前”时点，记录为顺序偏差，不倒改历史。未修改代码、Schema、Migration、RLS/GRANT或生产。
+- 步骤1.2原121/121、相关40项直接路径证据、ADM-004/006补充路径及步骤1.4 308/308逐项核验均已具备记录；第一阶段整体收口待Owner确认。Owner确认前不得进入第二阶段。
