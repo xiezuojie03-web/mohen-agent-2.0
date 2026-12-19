@@ -9307,3 +9307,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 准入：`BLINE_ADMIT_WATCH_TO_EXP_HANDOFF_REQUIREMENTS_ONLY`；仅准入XWK-008所指WATCH→EXP方向B线定点整改要求。STC-05与STC-02分工、H-13/W-01依赖必须保持；EXP目标端仍固定DEMO时不得单侧启用Live入口。未准入代码/API/Schema/Migration/RLS/GRANT/生产/Runtime/Provider/部署。
 - 85历史触发NOT_VERIFIED、79关系HOLD、G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；未执行测试/CI/构建/生产查询/数据库/权限/部署。
 - 原子写入本报告、策略总表XWK-008四个步骤1.4字段及当前B3定位、progress、CURRENT、PLAN、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-19｜MAB第五步第一阶段步骤1.4第二百二十九批XWK-009 WATCH→Personal Space交接
+
+- 起始main HEAD：0109acbcf795dac4f45d19b472ffc456b0ee0219；PLAN V5.99；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-009（策略总表原始行306）；下一项XWK-011（原始行307）。
+- B3 V1.42 §3.7 C-05、§11.7 Personal Space/W-05及§11.9.1—§11.9.2明确：STC-04拥有W-05 Personal Save/Note/Resume正式服务；STC-05仅负责WATCH Adapter/C-05连接。用户明确触发，Personal端重验Principal/Grant/Owner/Revision并返回Receipt；W-02未通过前不得传playhead/WatchSession作为Personal Resume。
+- 当前main：WatchGallery `51ba93eb8ba40059a040885e0b1949223c2c60a9` Live个人按钮均disabled；WatchDemoGallery `ff04b1f8dffb4850b6f1b78b64ac77de678a5f27`仅Demo写personalDemoRepository；personal-api `dab1d3f3224b5761745cd582a53c092a687d0020`与personal-objects-repository `ec51fbb6d084a3d3e49928978c55ec4bf94a8121`存在，但不代表Live Watch已调用W-05。步骤1.2第十二批XWK-009路径报告Blob `5ba578dae3ec5eb1fdf82d71329084343f8304ca`已复核。
+- 准入：`BLINE_ADMIT_WATCH_TO_PERSONAL_ADAPTER_REQUIREMENTS_ONLY`；仅准入WATCH Adapter要求，不准入STC-04服务建设或生产/Schema/权限/Grant/部署操作。H-09/H-10/H-14/H-15、W-02及H-03/H-04/H-05继续HOLD。
+- 85历史触发NOT_VERIFIED、79关系HOLD、G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；未执行测试/CI/生产查询/数据库/Grant/权限/部署。
+- 原子写入本报告、策略总表XWK-009四个步骤1.4字段及当前B3定位、progress、CURRENT、PLAN、AUTHORITY_INDEX；提交后逐文件回读。
