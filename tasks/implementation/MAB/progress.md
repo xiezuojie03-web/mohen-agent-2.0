@@ -9775,3 +9775,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **重点HOLD：** WorkRevision正文/Studio beats/WATCH读取一致性；ADM-004 OwnerReleaseConfirmation独立真源/终签门禁；Claim安全读取/U2；MediaSelection逐动作权利/Revision绑定；STD-B02 Live Host授权；STD-005能力级B3依据不足；G229、85及所有原报告限制。
 - **执行约束：** 只把本报告和各工作包依据交给STC-06既有执行体系；不创建新施工队列，不新增WP编号；不启动G3—G7，不启动第三阶段独立复核，不宣布第二阶段整体完成。
 - **下一任务：** STC-06既有本地执行体系接收交接索引，按PLAN/协议把工作包映射到既有任务批次；优先核验WorkRevision正文/Studio修订/WATCH读取的真实M5关系，再按依赖执行。完成后携带代码/数据/测试/运行证据回到MAB做定点复核。
+
+## 2026-12-19｜MAB第五步第二阶段执行标准补充与三项偏差纠正
+
+- **核验基线：** PLAN V6.18 §4.2、§4.3、§5.2；分类与成果标准V1.0；TASK_EXECUTION_PROTOCOL V0.5；CURRENT及AUTHORITY_INDEX；G1/G2局部工作包报告和交接索引；G2剩余范围核对报告V1.0。
+- **标准修订：** `MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md`升级V1.1，新增工作包READY/READY_WITH_LIMITATIONS/HOLD准出判据、G1—G7非全局串行和局部HOLD边界、跨组共享对象唯一依据/主维护责任/冲突关闭/变更同步、第二阶段—第三阶段—STC-06一次性交付边界、CURRENT/AUTHORITY_INDEX同步要求。
+- **执行协议修订：** `TASK_EXECUTION_PROTOCOL.md`升级V0.6，新增G1—G7依赖核验、局部阻断、成果继承、禁止提前本地交接、准出状态及状态同步检查。
+- **偏差一纠正：** 撤销G1/G2后全局停止G3—G7的任务安排。PLAN V6.18本已明确G1—G7不预设全局串行；新标准将其转化为可执行的强制规则。G3—G7须按具体对象依赖继续范围核对和工作包工作。
+- **偏差二纠正：** G1/G2交接索引保留为历史准备材料；其“当前停止点转STC-06接收并实施”不再有效。第二阶段全部工作、全局限制汇总和跨组完整性核对，以及第三阶段独立复核完成前，不得正式交付本地执行方。
+- **偏差三纠正：** G2剩余范围核对及ADM-005/ADM-007补充以正式报告V1.0为完成依据，不重做；CURRENT与AUTHORITY_INDEX已同步更正。
+- **状态文件：** CURRENT已移除G2待办及“当前停止点转本地执行”的指令；AUTHORITY_INDEX已将旧交接索引明确降为准备性材料并更新当前任务路线。
+- **范围边界：** 未修改PLAN V6.18、308项策略总表、G1/G2既有工作包正文；未启动第三阶段；未执行STC-06施工或生产变更。
+- **下一步：** 继承G1/G2成果，按V1.1标准完成其工作包准出判定；继续G3—G7逐组适用范围核对和定点工作，逐对象识别依赖、确保无依赖范围持续推进。
