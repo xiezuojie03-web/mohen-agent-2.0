@@ -9616,3 +9616,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据限制：** 本轮未重新读取Supabase生产数据、RLS/GRANT或Runtime；真实Owner E2E/Provider未运行，保持NOT_VERIFIED/NOT_RUN；G229 G_HOLD_RETAINED及其他限制不变。
 - **策略总表：** 无能力分类/处理策略变化，CSV不修改；其无独立第二阶段WP状态字段，工作包状态由报告、progress、CURRENT同步。
 - **下一任务：** G1内ResearchTask状态/失败恢复共享对象链范围核定，优先STD-008与DLG-008；STD-R15暂停/继续交叉引用，补证材料部分留待Source/Asset工作包。
+
+
+## 2026-12-19｜MAB第五步第二阶段WP-G1-04任务状态与D链失败恢复工作包
+
+- **基线：** 起始main HEAD f0e452ffd545b41747944e07fa50b3ce630676a1；PLAN V6.18 §4.2；G1—G7共享对象映射CP-5 V2.1；B3 V1.42；策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **工作包范围：** WP-G1-04，主项STD-008项目暂停/继续/停止、DLG-008失败回到责任阶段；STD-R15暂停/继续部分交叉引用，补证材料/AssetRevision关联留待Source/Asset工作包。原专业责任STC-03。
+- **共享对象：** ResearchTask、Checkpoint、ResearchEvent、study_asset_receipts、ProductionRun、GateAudit、qualification_current及既有resume journal/Runner/Registry。
+- **源码核验：** StudioWorkbench明确无独立暂停/停止入口，只有继续研究/受限理解恢复；research_tasks Migration状态仅created/running/hold/done；resume Route仅允许hold并校验预算/Receipt/Owner/Checkpoint；production Route按精确Run、原件、Stage和当前Gate资格逐段恢复。
+- **工程差异：** 用户PAUSED/STOPPED与系统HOLD未分离；STOPPED非破坏性终态和回执未建立；D00—D05已有部分Gate/Checkpoint恢复，但失败原因到责任阶段、补正动作、重新核验和恢复回执的统一投影不完整。
+- **设计核验：** B3 V1.42 §11.5.11.3 B、§11.5.11.4、§11.5.11.7已有充分依据；本包不新增设计，不改变预算退款政策。STOPPED/CANCELLED按非破坏性、保留历史、不自动退款编制。
+- **工作包报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-04_ResearchTask状态与D链失败恢复共享对象定点整改依据报告_20261219_V1.0.md；状态BASIS_READY_WITH_LIMITATIONS；无代码/DB/Schema/权限/Provider/Runtime/部署变更。
+- **证据限制：** 本轮未重新读取Supabase生产数据、RLS/GRANT、Gate/Receipt当前状态或Runtime；真实PAUSE/STOP/失败补正/阶段恢复E2E NOT_VERIFIED，生产操作NOT_RUN；G229 G_HOLD_RETAINED及既有限制继续。
+- **策略总表：** 无能力分类/处理策略变化，不修改CSV；第二阶段WP状态由报告、progress、CURRENT同步。
+- **下一任务：** G1内Source/Attachment/Asset共享对象链最小工作包核定，核对STD-B03、STD-R01、STD-R10、STD-R12、STD-R13、STD-R14、STD-R16及STD-R15补证材料部分；按真实Repository/API/AssetRevision/权利调用链拆分。
