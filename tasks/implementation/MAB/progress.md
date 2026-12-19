@@ -9906,3 +9906,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **同步：** CURRENT更新为WP-G1-06；AUTHORITY_INDEX登记本报告并同步矩阵版本；progress追加本记录。
 - **执行边界：** 未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、生产数据、Provider、费用或部署；未扩大权利或启动第三阶段/STC-06。
 - **下一任务：** WP-G1-06（STD-R01、STD-R14）合格知识检索、资格边界、Owner/Project正式知识读取及研究缺口投影复核。
+
+
+## 2026-12-20｜MAB第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环
+
+- 起始main HEAD：86237908f89b26004fddeb5d7229455b0db06545。
+- 权威依据：PLAN V6.19；成果标准V1.2 §10.1—§10.7；TASK_EXECUTION_PROTOCOL V0.7；B3 V1.42 §11.5.11.3 B/C、§11.5.11.4、§11.5.11.7。
+- 继承报告：WP-G1-06原V1.0 Blob ecd436e1d04070dcf19db1957e5ecbcfdf936381。
+- 当前main代码证据：research.ts a797c16c9af86324aa2e99eb1e9a6525a4b408fe；retrieve.ts 79ba042c6966a2e49d0f2f250c7b4d3fb9e8c8b9；retrieve-formal.ts d9e4c91f0a48cf402bcfa62e482323b0539828aa；knowledge-routing.mjs 6346fdbe4eff2c7fe858903acb98421954e395fc；material-score.ts 3061bc9c911166fb422f455c61c9792df216b530；studio-research.ts f0cdf9f3537be2b035af1b469ffbae58a1333a29；StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；research-read Route eced1a98e9b53e3d9787fe58fb59cbcd9d75d444；status/events Routes 1f46a2efbd5b45e49bdc5ab61ef4ff535824a545 / 9e1a9b8bb9890f4963479ca3408779fbb02405ee。
+- 核验发现：G5 L5及Owner/Project G0—G4正式知识检索、资格过滤和knowledgeRoute已实现；shared L0—L4仍NOT_VERIFIED。Studio无独立只读检索入口；research-read仅读取Project快照并持久化reading notes，不是搜索。GapReport仅为聚合计数/字符串，没有逐项对象、证据、责任、状态和关闭/重开链。
+- 处置：独立只读检索入口、资格/覆盖投影、结构化Gap和关闭/重开条件均有精确整改依据；复用现有retrieveMaterials/retrieveQualifiedFormalProject/knowledgeRoute/Task/Checkpoint/Event，不新建知识库、索引、Agent或Gap表。
+- 正式结论：WP-G1-06本阶段闭环，READY_WITH_LIMITATIONS；跨Project L0—L4 NOT_VERIFIED及生产Owner/权限/Qualification/E2E限制保留。
+- 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md；G1/G2准出矩阵更新为V1.6。
+- 同步：CURRENT更新为WP-G1-07；AUTHORITY_INDEX登记本报告并同步矩阵版本；progress追加本记录。
+- 执行边界：未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
+- 下一任务：WP-G1-07（STD-R10、STD-R12、STD-R15补证、STD-R16）13类Asset分类/查看、观察/笔记、补证版本关联及研究成果归档复核。
