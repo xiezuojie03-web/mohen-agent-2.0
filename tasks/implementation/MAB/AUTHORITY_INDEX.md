@@ -179,6 +179,7 @@
 - Studio共享工程对象首批调用链与生产RLS复核：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`
 - StudioWorkbench能力级调用链与生产边界增量复核：`tasks/results/MAB/MAB_第五步第一阶段StudioWorkbench共享对象能力级调用链与生产边界增量复核报告_20261219_V0.1.md`
 - Studio正式资格链调用路径与生产Gate阻断：`tasks/results/MAB/MAB_第五步第一阶段Studio正式资格链调用路径与生产Gate阻断定点复核报告_20261219_V0.1.md`
+- ST08/ST09生产数据与历史脚本来源核验：`tasks/results/MAB/MAB_第五步第一阶段ST08_ST09生产数据与历史脚本来源定点核验报告_20261219_V0.1.md`
 - Studio共享工程对象报告SHA/DirectorPlan Gate Grant差异勘误：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1勘误.md`。
 - Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.4.md`。
 - 本轮收尾与准入复核报告：`tasks/results/MAB/MAB_第五步第一阶段收尾与第二阶段准入复核报告_20261219_V0.3.md`。
