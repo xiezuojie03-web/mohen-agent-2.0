@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V6.05｜更新：2026-12-19（UTC+8）
+版本：V6.06｜更新：2026-12-19（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -368,8 +368,8 @@ XWK-005路径HOLD、ADM-004 OwnerReleaseConfirmation未证、AST-013 B3复核状
 2. **17项FE状态字段纠错：** 已完成第一批定点纠错，历史错误保留，当前策略表字段已纠正。
 3. **七类分类/A/B/C差异复核：** 七项历史差异已回到B3、策略表和工程证据解释变化来源；当前统计为七类36/3/0/42/174/15/38，A/B/C=45/174/53，继承36。该统计尚待Owner签认。
 4. **步骤1.2路径报告纠错：** 121项/287条路径Blob记录中277条原匹配、9条SHA不匹配已按当前main重新读取并回写，4处越界行号已纠正，XWK-012路径拼写错误已纠正。策略表与衔接矩阵V0.7均已更新。路径定位纠错不等于生产E2E PASS。
-5. **共享工程落点初筛：** 当前策略表提取142个不同路径字符串，其中78个被多个能力ID共享、64个仅单项引用；78/78共享路径已确认当前main存在。StudioWorkbench由32项能力共同引用，已完成首批UI→API、Project/Asset Repository及生产权限边界定点复核，但32项能力逐项调用链/验收闭环仍未完成。报告：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`。
-6. **生产安全与DirectorPlan关系定点复核：** Supabase全Schema只读核验发现11张墨痕业务表RLS关闭；anon/authenticated/service_role/mohen_app_runtime对上述11表无直接表级CRUD权限，但通用queryRows/run通过DATABASE_URL直连，生产实际登录角色/BYPASSRLS尚未证实。public.director_plans 21行与studio.director_plans 3行plan_id交集0，关系合同未闭合。详见Studio共享工程首批报告及勘误；其中20261114120000 Migration声明应授予mohen_gate_authority对studio.director_plans的SELECT，但生产探针未发现该Grant。该差异不授权直接补Grant，须先核实Gate Authority真实读取路径和最小范围；本轮未修改数据库。
+5. **共享工程落点初筛：** 当前策略表提取142个不同路径字符串，其中78个被多个能力ID共享、64个仅单项引用；78/78共享路径已确认当前main存在。StudioWorkbench由32项能力共同引用。本轮已从入口核验深化到能力级调用链增量复核，确认Project/Asset专用事务身份边界、13类资产Repository存在但Studio资产抽屉未接入、结构化委托/U0及用户暂停/停止状态机证据不足、WorkRevision编辑/恢复字段不匹配、Live历史读取未接通；32项能力逐项STC责任/Schema/验收闭环仍未完成。报告：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`、`tasks/results/MAB/MAB_第五步第一阶段StudioWorkbench共享对象能力级调用链与生产边界增量复核报告_20261219_V0.1.md`。
+6. **生产安全与DirectorPlan关系定点复核：** Supabase生产11张目标业务表RLS均OFF（9张有Policy定义但不生效、2张无Policy）；anon/authenticated/service_role/mohen_app_runtime对这11张表无直接表级CRUD，但mohen_gate_authority实际对control.artifact_content_columns、publication.work_revisions、studio.work_revisions有SELECT，并对control.consumption_blocks有SELECT/INSERT/UPDATE/DELETE。Gate Authority为NOLOGIN且无BYPASSRLS。另有public.director_plans、public.explore_sessions、public.watch_sessions三表RLS ON/0 Policy，anon/authenticated/service_role具有广泛表级GRANT；anon/authenticated仍受RLS无Policy约束，service_role具BYPASSRLS。mohen_gate_authority另有public.director_plans SELECT。mohen_m5_worker_login为LOGIN、NOINHERIT、无BYPASSRLS且仅作为mohen_app_runtime成员；app_runtime为NOLOGIN、无BYPASSRLS。通用queryRows/run通过DATABASE_URL直连且未统一SET LOCAL ROLE，Vercel实际登录角色仍NOT_VERIFIED。详见Studio增量报告；本轮未修改数据库。
 7. **第三步11领域交接精度补充：** P06/P07共28个明确能力ID已在当前308项矩阵中找到；P03的16项全部仍为范围级引用；P04/P05/P11无精确能力ID；P08有11项跨文件范围冲突；P09为KNO-007/021摘要级线索；P10有6项跨文件范围冲突。原第三步生产状态及G0—G5限制不变。
 
 #### 仍未闭合的事项
@@ -379,11 +379,11 @@ XWK-005路径HOLD、ADM-004 OwnerReleaseConfirmation未证、AST-013 B3复核状
 3. **B3稳定条款ID语义：** 当前308项字段核验为150个有效稳定条款ID、64个能力ID占位、29个Mapping ID（非稳定条款ID）、56个空白/其他、2个无可验证Mapping、5个DLG错误稳定ID已纠正、2个DLG运行时/Host稳定ID仅限范围补充。不得将能力ID或Mapping ID冒充稳定条款ID。
 4. **Mapping关系：** 当前69项引用中63项完全验证、4项部分验证且带额外未验证引用、2项无已验证能力级边（EXP-017、XWK-007）；当前4项PARTIAL为DLG-008、ADM-004、ADM-012、EXP-031。XWK-008、XWK-009、XWK-010已通过定点方向/依赖区分由PARTIAL收敛为VERIFIED_EDGE_PRESENT。历史60项中55项完全验证、5项含额外未验证引用。39项能力共有、30项仅当前、21项仅历史；21项历史独有中19项保留已验证历史边、2项仍有未验证引用。Mapping ID集合当前26/历史15/交集9/当前新增17/历史独有6；B3定义40项中8项未被当前/历史能力引用。逐项见`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系独立复核报告_20261219_V0.3.md`、SHA勘误及`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系定点收敛补充报告_20261219_V0.1.md`。当前矩阵V0.8：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`。
 5. **步骤1.4历史顺序：** 发现8处相邻批次与策略表物理行序不一致；其中WAT四项历史回补、XWK-016补录两处已有记录，其余六处缺少足够的依赖重排说明。ADM-004/006步骤1.2路径补证晚于步骤1.4准入核验，等待Owner接受偏差或要求重核。
-6. **共享工程对象：** 78个共享路径虽已存在性核验，但完整308项能力ID→真实调用链→Service/Repository/Schema/权限真源→原STC专业批次→STC-06承接任务→测试/完成判据仍未全部闭合；StudioWorkbench首批32项能力也尚未逐项闭环。
+6. **共享工程对象：** 78个共享路径虽已存在性核验，但完整308项能力ID→真实调用链→Service/Repository/Schema/权限真源→原STC专业批次→STC-06承接任务→测试/完成判据仍未全部闭合。StudioWorkbench 32项能力已定位专用事务与通用SQL的权限分界、资产抽屉未接入、Research/U0与暂停停止缺口、WorkRevision UI/API契约错位及双表无关联；能力级STC责任与验收闭环仍未完成。
 7. **生产证据交接：** P03/P04/P05/P08/P09/P10/P11精度限制仍未闭合，不得解除第三步HOLD、G0—G5专业Gate或生产授权限制。
-8. **DirectorPlan/数据库安全：** Public/Studio双表关系、11张RLS关闭业务表、3张RLS ON但无Policy且有anon/authenticated SELECT GRANT的public表、通用DATABASE_URL实际登录角色及Migration账本漂移仍需专业Owner定点确认；不得执行RLS/GRANT/Migration修改。
-9. **Migration账本：** 生产账本最新登记20261209140000；当前main较新Migration文件与生产已存在对象/权限存在账本登记不一致，须DB Owner对账，不得盲目重跑。
-8. **Owner签认：** 当前分类基线、三项冲突、ADM顺序偏差、六处未充分解释的批次顺序差异及第一阶段正式收口均未获Owner签认。
+8. **DirectorPlan/数据库安全：** public.director_plans 21行、studio.director_plans 3行，plan_id交集0且无同步Trigger；studio.persist_private_director_plan为postgres Owner的SECURITY DEFINER函数、生产ACL NULL，当前Studio调用链未发现其调用点。publication.work_revisions 26行、studio.work_revisions 5行，revision_id/work_id交集均为0且无同步Trigger，当前commitWorkRevision只写publication表。上述双表生命周期、函数权限、11张RLS关闭表、3张RLS ON/0 Policy public表、Gate Authority实际GRANT及Vercel通用DATABASE_URL身份仍需Owner/DB/Security专业确认；不得执行RLS/GRANT/Migration修改。
+9. **Migration账本：** 生产账本最新登记20261209140000；当前main的20261114120000与20261210150000均未在账本登记。前者对应表/函数虽在生产存在，但RLS、表GRANT及函数ACL与Migration定义不一致；后者预期的studio schema USAGE和Gate Authority对studio.work_revisions SELECT在生产已存在。须DB Owner核实执行来源与Schema差异，不得盲目重跑或补登记。
+10. **Owner签认：** 当前分类基线、三项冲突、ADM顺序偏差、六处未充分解释的批次顺序差异及第一阶段正式收口均未获Owner签认。
 
 #### 当前A/B/C组织准备
 
@@ -520,7 +520,7 @@ XWK-005路径HOLD、ADM-004 OwnerReleaseConfirmation未证、AST-013 B3复核状
 
 ## 7. 本次修订状态
 
-V6.05：在V6.04基础上，定点收敛XWK-008/XWK-009/XWK-010三项Mapping关系，补齐DLG-008/ADM-004/ADM-012独立关系依据空白；当前69项Mapping调整为63项完全验证、4项部分验证、2项无已验证边，更新衔接矩阵V0.8及Owner清单V0.4。仅更新证据状态和权威索引，不改变唯一308项策略表或第二阶段授权边界。
+V6.06：在V6.05基础上，完成StudioWorkbench共享对象能力级调用链与生产边界增量复核；补充Project/Asset专用事务与通用DATABASE_URL权限差异、DirectorPlan双表/函数状态、WorkRevision双表无关联、前后端编辑/恢复接口契约错位、11张RLS关闭表及Gate Authority实际GRANT、3张RLS ON/0 Policy表广泛GRANT、生产连接身份未验证和Migration账本差异。仅更新证据状态、当前断点和专业待决，不改变第一阶段定义、不修改唯一308项策略表、不启动第二阶段实际施工。
 
 V6.04：接续第一阶段独立验收HOLD，更新当前69/60项Mapping复核基线、衔接矩阵V0.7和策略表Blob SHA；补充StudioWorkbench首批共享工程对象调用链、DirectorPlan双表关系、生产RLS/GRANT与DATABASE_URL运行时身份、Migration账本差异证据。仅更新证据状态和权威索引，不启动第二阶段实际施工、不修改应用代码或生产数据库。
 
