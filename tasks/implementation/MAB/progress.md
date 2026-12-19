@@ -9515,3 +9515,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **CP-5首批STC-06输入V0.2：** `tasks/results/MAB/MAB_第五步第一阶段CP-5_第二阶段首批STC06施工输入与阶段门核对报告_20261219_V0.2.md`；commit `55955f7e00bd82dd2b633192a213d3400df434b7`。
 - **当前CP状态：** CP-1 READY_FOR_OWNER_REVIEW（待Owner）；CP-2 CLOSED_WITH_LIMITATIONS；CP-3 PARTIAL_NOT_CLOSED；CP-4 CLOSED_WITH_LIMITATIONS；CP-5 PARTIAL_READY。
 - **阶段门不变：** 第一阶段执行记录COMPLETE；独立验收HOLD；第一阶段正式收口HOLD；第二阶段准入NOT_READY；第二阶段实际施工授权NOT_GRANTED。当前唯一实质技术链缺口仍是CP-3；其余待决主要为Owner签认/接受和专项责任方处置，不重启泛化审查。
+
+
+## 2026-12-19｜CP-3最终关闭、CP-5首批输入准入与正式收口V1.0
+
+- **CP-3 61个剩余路径源码补证：** `tasks/results/MAB/MAB_第五步第一阶段CP-3_61个剩余共享路径源码调用链定点补证报告_20261219_V0.2.md`；commit `1d98949ceb137b2215935b4904afc7b878825063`。对原78路径中17个既有API链覆盖之外的61个路径完成定点源码读取；补充行为/API/Service/Repository/Schema/权限/责任及NOT_VERIFIED/NOT_RUN字段。
+- **CP-3最终关闭：** `tasks/results/MAB/MAB_第五步第一阶段CP-3_78个共享工程落点STC承接链最终关闭报告_20261219_V0.2.md`；commit `2cfcf1c52ed4a654a8810997dd9e8e10e60e7d4f`。CLOSED_WITH_LIMITATIONS；78路径承接输入可提交STC-06既有管理入口，任务号由其分配，不建MAB平行队列。
+- **CP-5首批输入最终版：** `tasks/results/MAB/MAB_第五步第一阶段CP-5_第二阶段首批STC06施工输入与阶段门核对报告_20261219_V1.0.md`；commit `3b8ee7cfee0b3e222ca0534c1c192d95a43a0e72`。READY_FOR_STC06_INTAKE_WITH_LIMITATIONS；G1—G7对象组可提交STC-06登记，未取得任务号不代表任务已创建/可开工。
+- **正式收口验收报告V1.0：** `tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.0.md`；commit `cc81a28d030ae95e6f53aa61bcbaa434826207f9`。
+- **第二阶段启动准入核对表V1.0：** `tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V1.0.md`；commit `86cf73bb3c2ec545dfa0cc13862a2cefcfdcc861`。
+- **Owner最终签认清单V1.0：** `tasks/results/MAB/MAB_第五步第一阶段Owner最终签认清单_20261219_V1.0.md`；commit `c6e11a5290e857f630660c1623ae3fbc6dddd0eb`。D1—D6与最终签认均PENDING。
+- **CP状态：** CP-1 READY_FOR_OWNER_REVIEW；CP-2 CLOSED_WITH_LIMITATIONS；CP-3 CLOSED_WITH_LIMITATIONS；CP-4 CLOSED_WITH_LIMITATIONS；CP-5 READY_FOR_STC06_INTAKE_WITH_LIMITATIONS。
+- **最终阶段门：** 第一阶段执行记录COMPLETE；独立验收HOLD（Owner裁决/接受未签）；第一阶段正式收口HOLD；第二阶段准入NOT_READY；实际施工授权NOT_GRANTED。
+- **当前唯一必要动作：** Owner审阅CP-1 D1—D6并完成第一阶段正式签认；STC-06既有管理入口登记G1—G7正式任务号。签认/登记前不开始第二阶段施工，不重启泛化审查。
