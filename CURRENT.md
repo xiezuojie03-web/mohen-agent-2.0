@@ -1,6 +1,6 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-20（UTC+8；G1/G2首批工作包闭环）
+更新时间：2026-12-20（UTC+8；WP-G1-02依据增补与Owner待决HOLD）
 本文件只镜像当前状态，不定义工作范围、阶段顺序、准入规则或授权；唯一执行依据为 `tasks/implementation/MAB/PLAN.md`。
 
 ## 当前权威文件
@@ -16,21 +16,21 @@
 - **第一阶段执行记录：** 308/308逐项记录已完成。
 - **第一阶段独立验收技术结论：** PASS_WITH_LIMITATIONS。D1三项分类/主线冲突已纠正；D2—D6已形成技术判断；CP-2至CP-5限制按证据保留。
 - **第一阶段正式收口：** OWNER_ACCEPTED（2026-12-19）；Owner已接受PASS_WITH_LIMITATIONS结论及报告披露的遗留限制。正式收口报告及第一阶段衔接矩阵中的历史处理分项标签/统计仅保留追溯用途，不作为第二阶段任务组织结构。
-- **第二阶段：** STARTED；准入READY_WITH_LIMITATIONS。已形成WP-G1-01（STD-C07、STD-D01）、WP-G1G2-02（STD-D07、ADM-006；ADM-004作为独立子项补充）及WP-G1-02（STD-C01、STD-C02、STD-C03）、WP-G1-03（STD-B01、STD-B04、STD-B06）、WP-G1-04（STD-008、DLG-008；STD-R15暂停/继续部分交叉引用）、WP-G1-05（STD-B03、STD-R13）、WP-G1-06（STD-R01、STD-R14）、WP-G1-07（STD-R10、STD-R12、STD-R15补证、STD-R16）、WP-G1-08（STD-C09、STD-C13；WorkRevision双链一致性HOLD）及WP-G1-09（STD-I01、STD-I05、STD-I09）、WP-G1-10（STD-C05）十一份工作包依据。WP-G1-02无需新增设计补充，形成DirectorPlan/H1-H2工程定点整改依据；STD-C11按KEEP_IMPLEMENTED_NO_NEW_TASK继承。上述工作包真实生产E2E/权限/资格限制均按各报告保留，不能据此认定工程已整改或生产PASS。ADM-004专项结论仍以专项报告V1.0为准：独立真源/正式发布门禁缺口已确认；设计适用范围/顺序OWNER_DECISION_HOLD；真实运行NOT_VERIFIED。详见：`tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md`。
+- **第二阶段：** STARTED；准入READY_WITH_LIMITATIONS。已形成WP-G1-01（STD-C07、STD-D01）、WP-G1G2-02（STD-D07、ADM-006；ADM-004作为独立子项补充）及WP-G1-02（STD-C01、STD-C02、STD-C03）、WP-G1-03（STD-B01、STD-B04、STD-B06）、WP-G1-04（STD-008、DLG-008；STD-R15暂停/继续部分交叉引用）、WP-G1-05（STD-B03、STD-R13）、WP-G1-06（STD-R01、STD-R14）、WP-G1-07（STD-R10、STD-R12、STD-R15补证、STD-R16）、WP-G1-08（STD-C09、STD-C13；WorkRevision双链一致性HOLD）及WP-G1-09（STD-I01、STD-I05、STD-I09）、WP-G1-10（STD-C05）十一份工作包依据。WP-G1-02已补充H1限制传递、A/B比较、H2→H3衔接及U2选择回执的定点整改依据；但D1—D7规范性定义尚待Owner决定，故正式HOLD。STD-C11按KEEP_IMPLEMENTED_NO_NEW_TASK继承。上述工作包真实生产E2E/权限/资格限制均按各报告保留，不能据此认定工程已整改或生产PASS。ADM-004专项结论仍以专项报告V1.0为准：独立真源/正式发布门禁缺口已确认；设计适用范围/顺序OWNER_DECISION_HOLD；真实运行NOT_VERIFIED。详见：`tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md`。
 - **第三阶段：** 第二阶段完成后进行独立复核、成果完整性核对和一次性交付准备。
 - **MAB最终交付：** 设计依据增量、工程定点整改依据、共享对象映射、依赖、责任专业、验收判据及证据限制，一次性交给本地执行方。
 - **实际施工：** 不属于MAB。由本地执行方接手后按STC-06既有管理体系组织实施。
 
 ## 当前执行任务
 
-最近核验main HEAD：`3387c2b27a66d90cdeefea8c7016cc8a6f500b95`。当前活动阶段为MAB第五步第二阶段。G1/G2既有成果已按成果标准V1.1 §10.1—§10.5完成逐工作包准出核验，正式矩阵及共享对象登记见：`tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md`。
+最近核验main HEAD：`2b1efc73d3e9b54e95f732fa67d4634b38ceeb35`。当前活动阶段为MAB第五步第二阶段。G1/G2既有成果已按成果标准V1.2 §10.1—§10.7完成逐工作包准出核验，正式矩阵及共享对象登记见：`tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md`。
 
-- G1 StudioWorkbench 32项能力已全部映射；WP-G1-01至WP-G1-07、WP-G1-09、WP-G1-10为READY_WITH_LIMITATIONS；WP-G1-08因WorkRevision双链实质冲突为HOLD；STD-B02、STD-005范围级HOLD保留。
+- G1 StudioWorkbench 32项能力已全部映射；WP-G1-01已完成第一批闭环，READY_WITH_LIMITATIONS；WP-G1-02因H2七项导演判断规范性定义待Owner确认而为HOLD；WP-G1-03—07、09、10仍按首轮矩阵状态待本阶段复核；WP-G1-08因WorkRevision双链实质冲突为HOLD；STD-B02、STD-005范围级HOLD保留。
 - G2范围8项均映射至唯一共享工作包WP-G1G2-02；主包READY_WITH_LIMITATIONS，ADM-004独立子项HOLD；ADM-008生产E2E保持HOLD，ADM-031真实Gate E2E保持NOT_VERIFIED。
 - 已补建G1/G2共享对象唯一登记及对象级依赖表。当前矩阵仅完成首轮准出核验，不代表G1/G2组级工作已闭环。WP-G1-01已于2026-12-20按V1.2完成本阶段必做事项复核：设计依据充分、排序UI与交付预检差异已有精确整改依据，正式状态仍为READY_WITH_LIMITATIONS；真实Owner E2E/生产权限/资格验证限制保留。其余WP-G1-02—07/09/10及WP-G1G2-02继续逐包复核；WP-G1-08与ADM-004完成HOLD可做范围的定点追溯和解除条件编制。
 - 第二阶段未结束，第三阶段未启动；不提前向STC-06交接或派工。
 
-**下一任务：** WP-G1-02｜DirectorPlan/H1-H2/A-B方案共享对象本阶段必做事项复核与定点闭环。按B3 V1.42、当前main及既有报告核实是否仍欠设计依据/工程整改依据；STD-C11只继承，不重复施工。WP-G1-08与ADM-004继续完成可做范围的HOLD定点追溯。G1/G2组级未收口前，不得把WP-G3-01改列为当前下一任务。
+**下一任务：** WP-G1-03｜结构化Brief、U0确认、持久化和失败回退本阶段必做事项复核与定点闭环。WP-G1-02的H2七项导演判断规范性定义保持OWNER_DECISION_HOLD；其余技术追溯和定点整改依据已完成，Owner决定后回归复核。WP-G1-08与ADM-004继续完成可做范围的HOLD定点追溯。G1/G2组级未收口前，不得把WP-G3-01改列为当前下一任务。
 ## Owner与生产部署
 
 - Owner只决定产品方向、功能行为、用户体验、业务规则、产品范围与优先级，并确认阶段成果及已披露限制。

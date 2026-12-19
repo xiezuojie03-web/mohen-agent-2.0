@@ -9844,3 +9844,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态同步：** CURRENT更新为WP-G1-02；AUTHORITY_INDEX有效基线更新为PLAN V6.19、标准V1.2、协议V0.7；progress追加本记录。
 - **执行边界：** 未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
 - **下一任务：** WP-G1-02本阶段必做事项复核与定点闭环。
+
+
+## 2026-12-20｜MAB第五步第二阶段WP-G1-02依据补充与Owner待决HOLD
+
+- **起始main HEAD：** 2b1efc73d3e9b54e95f732fa67d4634b38ceeb35。
+- **权威入口：** PLAN V6.19；成果标准V1.2 §10.1—§10.7；TASK_EXECUTION_PROTOCOL V0.7。
+- **继承报告：** WP-G1-02原V1.0报告Blob c850fe4db3da6829e76af0ad93ce35538eda5fcb；B3 V1.42 Blob 7a82f6410396a44193484311eafc095c3b4c95ee。
+- **专业合同状态：** H1_H2_H3_AND_COMPONENTS_CONTRACT.md Blob 2f92da3bbdce5ae98fdd53980eb719e1bca25afb；文件头声明待Owner授权及测试后生效，当前AUTHORITY_INDEX未列为现行有效合同。
+- **代码复核：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；director-plans API 0068479978294530389c254bfa7271abdef87f35；studio-creation.ts 56e4c25b823d3b06aee24523db0831c1a4360091；studio-director.ts 9255fb5db8b26596b04df3bdd04be5a323684db3；select API 02551f77467466d0ee0797e1e4d0f7fbd8115f09。
+- **新发现：** H1 limitations未进入H2 prompt；H1 finding虽由API返回但前端未接收/展示；H2只生成2—3条自由字符串而非可证明的七项判断；H2判断未显式传给H3；U2选择服务缺少持久化回读/明确回执。
+- **处置：** 已补充上述技术差异的精确整改落点、目标、责任、依赖、风险、验证及验收；D1—D7的规范性定义因合同尚未Owner授权生效，不能擅自升格。
+- **正式状态：** WP-G1-02从首轮READY_WITH_LIMITATIONS重新判定为HOLD；唯一待决为Owner是否授权H1_H2_H3_AND_COMPONENTS_CONTRACT.md §2作为D1—D7规范性定义。未把生产E2E限制混作HOLD原因。
+- **正式报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_H1限制传递与H2七项导演判断规范性定义补充及Owner待决报告_20261220_V0.1.md；G1/G2准出矩阵更新为V1.2。
+- **同步：** CURRENT更新下一任务WP-G1-03；AUTHORITY_INDEX登记本轮依据补充及Owner待决报告；progress追加本记录。
+- **执行边界：** 未运行测试/E2E、未调用Provider、未连接生产DB；未修改代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
+- **下一任务：** WP-G1-03（STD-B01/B04/B06）结构化Brief、U0确认、持久化和失败回退复核。
