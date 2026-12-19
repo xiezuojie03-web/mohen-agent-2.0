@@ -9890,3 +9890,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **同步：** CURRENT更新为WP-G1-05；AUTHORITY_INDEX登记本报告并同步矩阵版本；progress追加本记录。
 - **执行边界：** 未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
 - **下一任务：** WP-G1-05（STD-B03、STD-R13）Source/Original获取、来源版本、原件字节/存储及九动作权利视图复核。
+
+
+## 2026-12-20｜MAB第五步第二阶段WP-G1-05本阶段必做事项复核与第五批闭环
+
+- **起始main HEAD：** 6e865787bca9c8e38438c860b4634e37b28f736c。
+- **权威依据：** PLAN V6.19；成果标准V1.2 §10.1—§10.7；TASK_EXECUTION_PROTOCOL V0.7；B3 V1.42 §3.3 S-03、§11.5.11.3 B。
+- **继承报告：** WP-G1-05原V1.0 Blob e5f33df0ff636998987969a2a0ee4ef4734c6a7a。
+- **当前main代码证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；source-selection Route 5492cf19038b3b5a618d5d7365c1377749fa3685；source-acquisition Route 90e94d2fd76f710405320df3777cde20e2d91e6c；Commons adapter 755b7a2df885d80b387729ebef80d25ed15d1105；SHL adapter 732acbc38599a82a6f5c72973cf1888d55d15863；attachments Route 680119afd3a369469b7d616acf14548b5e78b953；private-original repository 432a24b9686345e47e74c521080b1b8aa943cb5f；private-original storage 27fd5a177484768dc7bef9e0dd4366b7385604b5；private-source-registration repository 537a42a356d3756d5842aa0bd067f8ddf1b12a9e；rights-actions 2b83bb95632da5decb016542dfe9dfb032e58eb2。
+- **权利Migration证据：** 20261108110000 rights actions Blob 6f3c9ce586a6f65cf0ce053216b0145b750718b1；20261119110000 projection Blob 84d60d7d215dd74e3f6fe17e15c695973ae72508；20261119235412 restore projection Blob 6b3dbbe84378a3fbd94e9e3217b7e5d38572d21e；20261122170000 effective projection Blob 10f1e78668cd3ec2a82304fdf234ad98874feb10；private_originals candidate migration Blob f8ca30929727aa6af88688e0f92ddf07adad472c；dev-only bucket migration Blob c652cda369e78a8a90ffe1822d590d8d88d89e47。
+- **核验发现：** 既有候选选择、Commons/SHL受限获取、私有原件上传/回读、Source登记和唯一九动作权利真源均存在；Studio已有选择/获取/原件清单，但未接手动附件上传POST/界面，也未展示逐来源九动作矩阵。
+- **处置：** 手动上传接线、精确Source/Version/Raw/Original/AssetRevision回读、九动作权利矩阵、生产Storage/Migration/开关核验均已有定点整改依据；不新增Provider/真源/权利词典。
+- **正式结论：** WP-G1-05本阶段闭环，READY_WITH_LIMITATIONS；生产Migration/Storage/环境开关/Owner真实读回限制保留。
+- **正式报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-05本阶段必做事项复核与第五批闭环报告_20261220_V0.1.md；G1/G2准出矩阵更新为V1.5。
+- **同步：** CURRENT更新为WP-G1-06；AUTHORITY_INDEX登记本报告并同步矩阵版本；progress追加本记录。
+- **执行边界：** 未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、生产数据、Provider、费用或部署；未扩大权利或启动第三阶段/STC-06。
+- **下一任务：** WP-G1-06（STD-R01、STD-R14）合格知识检索、资格边界、Owner/Project正式知识读取及研究缺口投影复核。
