@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V6.13｜更新：2026-12-19（UTC+8）
+版本：V6.14｜更新：2026-12-19（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -379,7 +379,7 @@ XWK-005路径HOLD、ADM-004 OwnerReleaseConfirmation未证、AST-013 B3复核状
 3. **B3稳定条款ID语义：** 当前308项字段核验为150个有效稳定条款ID、64个能力ID占位、29个Mapping ID（非稳定条款ID）、56个空白/其他、2个无可验证Mapping、5个DLG错误稳定ID已纠正、2个DLG运行时/Host稳定ID仅限范围补充。不得将能力ID或Mapping ID冒充稳定条款ID。
 4. **Mapping关系：** B3 V1.42 §6.1唯一母集为40项；H-17/H-18为非Mapping的B3/HOLD引用。当前直接Mapping ID集合28项、第四步历史直接Mapping ID集合15项、并集34项；40项中仍无当前/历史能力级直接边的6项为G-06、H-02、M5-02、P-01、X-03、X-04。当前能力级关系由原69项收敛并补充为71项，其中69项已验证、2项仍无直接边（EXP-017、XWK-007）；原4项PARTIAL已区分直接边与上下文依赖并收敛。新增直接边P-02→PER-002、W-04→WAT-020。第四步历史60项均保留已验证直接边；21项历史独有关系均已验证，STD-007/STD-009的S-01仅为UI/流程依赖。详见`tasks/results/MAB/MAB_40项MappingV1.39至B3V1.42增量与308能力关系独立复核报告_20261219_V0.2.md`。当前矩阵V0.8：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`。
 5. **步骤1.4历史顺序：** 发现8处相邻批次与策略表物理行序不一致；其中WAT四项历史回补、XWK-016补录两处已有记录，其余六处缺少足够的依赖重排说明。ADM-004/006步骤1.2路径补证晚于步骤1.4准入核验，等待Owner接受偏差或要求重核。
-6. **共享工程对象：** 78个共享路径虽已存在性核验，但完整308项能力ID→真实调用链→Service/Repository/Schema/权限真源→原STC专业批次→STC-06承接任务→测试/完成判据仍未全部闭合。StudioWorkbench 32项能力已定位专用事务与通用SQL的权限分界、U0—U4用户关口真实存在；ResearchTask创建/status/resume API存在，ResearchEvent GET API存在但StudioWorkbench不接入事件时间线；没有独立暂停/停止入口，U0以自由文本委托确认为主，结构化交付字段仍需单独验收、WorkRevision UI/API契约错位及双表无关联。资产Repository与GET/POST API已存在并通过app_runtime Owner事务，但StudioWorkbench不调用/api/studio/assets，资产抽屉明确未接入；因此属于UI接线/真实体验缺口，不是后端无API。能力级STC责任与验收闭环仍未完成。
+6. **共享工程对象：** 78个共享路径虽已存在性核验，但完整308项能力ID→真实调用链→Service/Repository/Schema/权限真源→原STC专业批次→STC-06承接任务→测试/完成判据仍未全部闭合。StudioWorkbench 32项能力已定位专用事务与通用SQL的权限分界、U0—U4用户关口真实存在，但持久化程度不一：U0有ResearchTask/brief，U1仅前端状态，U2写入可变public.director_plans.selected，U3有publication WorkRevision但确认状态仅前端，U4有formal Submission Snapshot；ResearchTask创建/status/resume API存在，ResearchEvent GET API存在但UI不接入事件时间线；没有独立暂停/停止入口，U0以自由文本委托确认为主，结构化交付字段仍需单独验收、WorkRevision UI/API契约错位及双表无关联。资产Repository与GET/POST API已存在并通过app_runtime Owner事务，但StudioWorkbench不调用/api/studio/assets，资产抽屉明确未接入；因此属于UI接线/真实体验缺口，不是后端无API。能力级STC责任与验收闭环仍未完成。
 7. **生产证据交接：** P03/P04/P05/P08/P09/P10/P11精度限制仍未闭合，不得解除第三步HOLD、G0—G5专业Gate或生产授权限制。
 8. **DirectorPlan/数据库安全：** public.director_plans 21行、studio.director_plans 3行，plan_id交集0；按KALC §19.1及main后续Migration 20261123130000，public.director_plans是正式正文权威、studio.director_plans是私有资格/引用封套，artifact_revision_for映射public符合后续设计，但Gate Authority虽有SELECT GRANT，public表RLS ON/0 Policy导致抽样plan_id的artifact_revision_for均返回NULL，资格链停在Plan G5之前。当前应用createDirectorPlan写public正文，ensureStudioWorkQualification在投稿前直接写studio封套；生产21+3行零交集，关系尚未形成可识别配对。studio.persist_private_director_plan与studio.persist_private_work_revision均为postgres Owner、SECURITY DEFINER、生产proacl NULL；mohen_gate_signer_m5_machine与mohen_d01_attestor_login具studio Schema USAGE及函数EXECUTE，超出20261114120000 Migration“仅mohen_app_runtime可执行”的意图。两个函数均未在函数内绑定调用者Actor/Project Owner；当前应用没有调用这两个函数，不得接通。应用实际commitWorkRevision写publication.work_revisions，资格路径再写studio.work_revisions；生产publication 26行、studio 5行、revision_id交集0、studio formal_revision_id 0/5非空。formalSubmit确实调用persist_private_submission_snapshot；admin decision Route只调用publishWork，formalDecide无当前API/Service调用点，Formal approve进入要求已有APPROVED decision的formalPublish，真实UI运营决策链缺失。资格链不是跨步骤原子事务，Plan/Work封套可能在后续Gate失败后残留；H1/H2/H3和上游引用仍为简化构造。另生产有5条submission_snapshot、5条EditorialDecision、3条PUBLIC publication_snapshot，但5条快照publication_eligible均false、3条PUBLIC快照均无published_pointer关联；记录与无隔离保护的ST-08/ST-09脚本fixture精确匹配，不能作为真实UI/当前WATCH消费PASS。上述函数权限、Actor/Owner边界、Gate Authority RLS Policy、双层对象关系、正式运营链及生产记录来源均保持HOLD。
 9. **Migration账本全量对账：** main的supabase/migrations有84个带版本号SQL文件，生产ledger有50条，精确版本匹配19项；65个main文件无同版本登记，31个ledger登记版本在当前main无同版本文件。65项中58项早于ledger最新登记20261209140000、7项晚于该版本，其中5项文件名带dev/test语义。该差异不等于65项全部未执行；必须逐项区分未执行、已执行未登记、被后续版本替代、历史文件缺失、开发/测试专用或其他。重点M5版本20261114120000/14150000/14180000/14190000/20261123120000/23130000/20261210150000均未登记，但生产存在相关对象/效果。详见Migration目录与生产账本全量对账报告V0.1；DB Owner追溯执行来源、Git历史、Schema/函数/Policy/GRANT与ledger差异，禁止盲目重跑或补登记。
@@ -395,6 +395,8 @@ XWK-005路径HOLD、ADM-004 OwnerReleaseConfirmation未证、AST-013 B3复核状
 **本节明确：** MAB第五步第二阶段不是只编制任务包；最终必须推动已确认工程问题进入STC-06实际施工并取得真实完成证据。但当前仅完成施工组织准备，不得提前执行代码、Schema、RLS/GRANT、Storage、Runtime/Provider、生产数据或部署变更。即使未来准入为READY/READY_WITH_LIMITATIONS，也必须另行取得Owner明确启动授权。
 
 #### 当前权威结果文件
+- Studio U0—U4用户决策持久化与回执边界复核：`tasks/results/MAB/MAB_第五步第一阶段Studio_U0至U4用户决策持久化与回执边界复核报告_20261219_V0.1.md`。
+
 - StudioWorkbench 32项能力级调用链报告V0.1勘误：`tasks/results/MAB/MAB_第五步第一阶段StudioWorkbench共享对象能力级调用链与生产边界增量复核报告_20261219_V0.1勘误.md`。
 
 - Studio私有持久化函数ACL与Migration设计差异追加：`tasks/results/MAB/MAB_第五步第一阶段Studio私有持久化函数ACL与Migration设计差异追加报告_20261219_V0.1.md`。
@@ -542,6 +544,7 @@ V6.10：继续StudioWorkbench 32项共享对象核验，区分13类资产Reposit
 V6.11：完成Studio ResearchTask/U0—U4/事件时间线/暂停停止边界定点复核：U0—U4真实用户关口存在，ResearchTask创建/status/resume API存在，ResearchEvent GET API存在但UI未接线；StudioWorkbench无独立暂停/停止入口，U0当前以自由文本委托确认为主，结构化交付字段需单独验收。不修改代码、不启动第二阶段。
 V6.12：补充核实persist_private_director_plan与persist_private_work_revision对应Migration分别明确REVOKE PUBLIC/anon/authenticated/service_role/mohen_producer/mohen_gate_signer、仅GRANT mohen_app_runtime；生产两函数proacl仍NULL，Gate Signer/Attestor机器登录角色实际可执行。新增ACL与Migration设计差异追加报告及Owner V0.7；不修改生产权限、不接通函数、不启动第二阶段。
 V6.13：对StudioWorkbench 32项能力级调用链报告作定点勘误：确认U0—U4真实存在，ResearchEvent API存在但UI未接线，Studio Assets API/Repository存在但资产抽屉未接线，public DirectorPlan正文/Studio封套职责按KALC及后续Migration执行，纠正旧报告中映射public的过时判断；补充私有SECURITY DEFINER函数ACL与全量Migration差异。未修改代码或生产数据，不启动第二阶段。
+V6.14：进一步核验Studio U0—U4决策持久化：U0任务/brief持久化，U1仅前端状态，U2为可变Plan选择字段，U3修订正文持久化但确认状态仅前端，U4有正式Submission Snapshot。明确不能将五个UI关口一概视为持久化Receipt；是否补U1/U2/U3回执须先对照B3/KALC既有合同，不新增平行决策模型。未修改代码或生产数据。
 
 V6.04：接续第一阶段独立验收HOLD，更新当前69/60项Mapping复核基线、衔接矩阵V0.7和策略表Blob SHA；补充StudioWorkbench首批共享工程对象调用链、DirectorPlan双表关系、生产RLS/GRANT与DATABASE_URL运行时身份、Migration账本差异证据。仅更新证据状态和权威索引，不启动第二阶段实际施工、不修改应用代码或生产数据库。
 
