@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V6.10｜更新：2026-12-19（UTC+8）
+版本：V6.11｜更新：2026-12-19（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -395,6 +395,8 @@ XWK-005路径HOLD、ADM-004 OwnerReleaseConfirmation未证、AST-013 B3复核状
 **本节明确：** MAB第五步第二阶段不是只编制任务包；最终必须推动已确认工程问题进入STC-06实际施工并取得真实完成证据。但当前仅完成施工组织准备，不得提前执行代码、Schema、RLS/GRANT、Storage、Runtime/Provider、生产数据或部署变更。即使未来准入为READY/READY_WITH_LIMITATIONS，也必须另行取得Owner明确启动授权。
 
 #### 当前权威结果文件
+- Studio ResearchTask/U0/事件时间线与暂停停止边界定点复核：`tasks/results/MAB/MAB_第五步第一阶段StudioResearchTask_U0事件时间线与暂停停止边界定点复核报告_20261219_V0.1.md`。
+
 - Studio资产Repository与API接线边界定点复核：`tasks/results/MAB/MAB_第五步第一阶段Studio资产Repository与API接线边界定点复核报告_20261219_V0.1.md`。
 
 - Studio私有持久化函数权限与Gate资格阻断增量复核：`tasks/results/MAB/MAB_第五步第一阶段Studio私有持久化函数权限与Gate资格阻断增量复核报告_20261219_V0.1.md`。
@@ -533,6 +535,7 @@ V6.07：基于main最新证据，纠正B3 Mapping母集口径（40项；H-17/H-1
 V6.08：接续V6.07，完成Mapping剩余直接边定点复核：原4项PARTIAL均区分直接边与上下文依赖并收敛，确认P-02→PER-002、W-04→WAT-020两条新增直接边；当前能力级关系71项（69项验证、2项无边），历史60项均保留已验证直接边，历史独有21项全部验证；40项B3 Mapping中6项仍无直接能力边。纠正H-17/H-18非Mapping引用口径，未改唯一308项策略总表、业务代码或生产数据，不启动第二阶段实际施工。
 V6.09：接续V6.08最新证据，完成Studio SECURITY DEFINER私有持久化函数有效执行权限探针、Gate Authority正式正文指纹读取阻断复核及Migration目录/生产ledger全量版本号对账；明确public DirectorPlan正文与studio封套的正式职责，纠正此前将后续Migration映射public误判为设计冲突的旧表述。生产函数ACL、机器Gate/Attestor调用权限、Actor/Owner边界、Gate RLS Policy及Migration历史仍HOLD；不执行生产修复、不修改代码、不启动第二阶段。
 V6.10：继续StudioWorkbench 32项共享对象核验，区分13类资产Repository/API已存在与StudioWorkbench资产抽屉未接线；确认专用API通过app_runtime Owner事务，UI仍无/api/studio/assets调用。该结果不代表资产前端能力通过，不修改代码、不授权接线、不启动第二阶段。
+V6.11：完成Studio ResearchTask/U0—U4/事件时间线/暂停停止边界定点复核：U0—U4真实用户关口存在，ResearchTask创建/status/resume API存在，ResearchEvent GET API存在但UI未接线；StudioWorkbench无独立暂停/停止入口，U0当前以自由文本委托确认为主，结构化交付字段需单独验收。不修改代码、不启动第二阶段。
 
 V6.04：接续第一阶段独立验收HOLD，更新当前69/60项Mapping复核基线、衔接矩阵V0.7和策略表Blob SHA；补充StudioWorkbench首批共享工程对象调用链、DirectorPlan双表关系、生产RLS/GRANT与DATABASE_URL运行时身份、Migration账本差异证据。仅更新证据状态和权威索引，不启动第二阶段实际施工、不修改应用代码或生产数据库。
 
