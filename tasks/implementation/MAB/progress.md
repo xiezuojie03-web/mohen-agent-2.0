@@ -9738,3 +9738,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据限制：** 未执行真实Owner候选/权利/选择/CAS/回读/WATCH E2E；未重新查询生产public.assets/AssetRevision/Rights/RLS/GRANT；Provider/Runtime NOT_RUN；media-selection 503/HOLD保留。
 - **策略总表：** 不改变STD-C05分类/策略，不修改CSV；第二阶段WP状态由报告、progress、CURRENT同步。
 - **下一任务：** G1/G2共享正式候选/发布链能力DLG-009范围核定；先核对G2工作包与OwnerReleaseConfirmation/SubmissionSnapshot/Reviewer/Gate/PublishedPointer关系，不重复ADM-004专项追溯。
+
+
+## 2026-12-19｜WP-G1G2-02 DLG-009 FE跨工作面范围并入
+
+- **基线：** 起始main HEAD 6a30ba1ce04e902aaeba482f8ee74c0aec6b0567；PLAN V6.18 §4.2—§4.3；CP-5 G2组定义；DLG-009策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **归属结论：** DLG-009不另建工作包；其FE-1至FE-4与WP-G1G2-02共用WorkRevision、SubmissionSnapshot、ReviewerDecision、OwnerReleaseConfirmation、Gate、PublishedPointer及WATCH消费状态，作为既有WP的FE跨工作面子范围。
+- **ADM-004继承：** 专项报告V1.0已确认独立OwnerReleaseConfirmation真源/服务/Receipt和正式发布门禁缺失；设计适用范围/顺序/Owner=Creator例外保持OWNER_DECISION_HOLD，MIGRATION_PROVENANCE_NOT_VERIFIED、RUNTIME_NOT_VERIFIED继续。该专项作为WP-G1G2-02独立子项，不重复追溯。
+- **DLG-009范围：** Studio候选与正式成果区分；Admin Reviewer/Owner/Gate/Operator状态分离；PublishedPointer精确版本/撤回；WATCH当前消费状态只读显示。WATCH不启动G3。
+- **工程边界：** DLG-009只补FE状态投影和精确版本关系；BE/DATA保持已实现，不重复施工；不新增表/状态机/发布服务/第二真源。
+- **补充报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_DLG-009跨工作面候选正式成果投影范围补充_20261219_V1.0.md；非新工作包。
+- **G2状态：** 当前唯一已识别G2共享对象工作包为WP-G1G2-02；ADM-004为独立子项，DLG-009为FE子范围。WP依据已形成但无代码/DB/权限/E2E整改已完成证据，G2整体不宣告完成。
+- **下一任务：** G2剩余范围—工作包覆盖核对，确认CP-5定义的Admin治理/正式发布源端对象是否全部归属WP-G1G2-02；不重复ADM-004，不另建重复工作包，不启动G3。
