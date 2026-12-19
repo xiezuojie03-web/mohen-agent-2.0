@@ -1,6 +1,6 @@
 # 墨痕 MoHen 2.0｜唯一权威全景施工计划
 
-版本：V6.06｜更新：2026-12-19（UTC+8）
+版本：V6.07｜更新：2026-12-19（UTC+8）
 适用仓库：`xiezuojie03-web/mohen-agent-2.0`｜唯一正式分支：`main`
 
 > **本文件是墨痕2.0唯一权威施工计划。** 本文件统领M0—M8完整建设主线，并在M5准出前统筹PDW专项及其阶段A/B/C。任何专项计划、审计、施工图、状态镜像和报告均不得另行定义全局主线、阶段顺序或跨阶段依赖。当前MAB第五步的专项执行规则也纳入本计划的从属范围。
@@ -521,6 +521,7 @@ XWK-005路径HOLD、ADM-004 OwnerReleaseConfirmation未证、AST-013 B3复核状
 ## 7. 本次修订状态
 
 V6.06：在V6.05基础上，完成StudioWorkbench共享对象能力级调用链与生产边界增量复核；补充Project/Asset专用事务与通用DATABASE_URL权限差异、DirectorPlan双表/函数状态、WorkRevision双表无关联、前后端编辑/恢复接口契约错位、11张RLS关闭表及Gate Authority实际GRANT、3张RLS ON/0 Policy表广泛GRANT、生产连接身份未验证和Migration账本差异。仅更新证据状态、当前断点和专业待决，不改变第一阶段定义、不修改唯一308项策略表、不启动第二阶段实际施工。
+V6.07：基于main最新证据，纠正B3 Mapping母集口径（40项；H-17/H-18属于HOLD问题ID，不计入Mapping），复核当前69/历史60关系，关闭7项历史PARTIAL边界；将11领域P03范围级及P04/P05/P08/P09/P10/P11精度限制写入当前状态。同步修正衔接矩阵字段名，未改唯一308项策略总表、应用代码或生产数据，不启动第二阶段实际施工。
 
 V6.04：接续第一阶段独立验收HOLD，更新当前69/60项Mapping复核基线、衔接矩阵V0.7和策略表Blob SHA；补充StudioWorkbench首批共享工程对象调用链、DirectorPlan双表关系、生产RLS/GRANT与DATABASE_URL运行时身份、Migration账本差异证据。仅更新证据状态和权威索引，不启动第二阶段实际施工、不修改应用代码或生产数据库。
 
