@@ -9644,3 +9644,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据限制：** 未重新查询生产Migration、Storage bucket/策略、环境变量、RLS/GRANT或真实Owner读回；生产启用/正向获取NOT_VERIFIED，Provider/费用NOT_RUN；G229 G_HOLD_RETAINED及85 NOT_VERIFIED继续。
 - **策略总表：** 不改变能力分类/策略，不修改CSV；第二阶段WP状态由报告、progress、CURRENT同步。
 - **下一任务：** G1内STD-R01既有知识检索入口与合格结果投影范围核定；仅复用现有G5合格L5读模型及Owner/Project G0—G4正式知识检索，不新建知识库、索引或Agent；跨项目L0—L4共享继续NOT_VERIFIED。
+
+
+## 2026-12-19｜MAB第五步第二阶段WP-G1-06合格知识检索与研究缺口工作包
+
+- **基线：** 起始main HEAD 0fd84c3e0462c75f83892217b6239f033d3b8366；PLAN V6.18 §4.2；CP-5 G1—G7共享对象映射V2.1；B3 V1.42；策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **工作包范围：** WP-G1-06，STD-R01既有知识检索、STD-R14研究缺口识别；原专业责任STC-03。
+- **共享对象：** retrieveMaterials（当前G5合格L5读模型）、retrieveQualifiedFormalProject（当前Owner/Project G0—G4正式知识）、knowledgeRoute、GapReport、ResearchTask checkpoint、ResearchEvent及精确Source/Revision/qualification refs。
+- **源码核验：** research.ts已按资格/范围调用G5 L5与Owner/Project G0—G4检索；明确sharedL0L4CoverageComplete=false，按knowledgeRoute区分资格不足、项目缺口、共享覆盖未知等状态；material-score.ts生成证据/故事篮、缺口和nextQueries；Studio已有材料分类和字符串缺口显示。
+- **工程差异：** Studio没有独立只读知识检索入口；缺口以普通字符串列表呈现，缺少逐项来源、依据、责任、状态、精确受影响对象和补证关闭/重开证据。
+- **边界：** 只复用现有合格检索服务；不新建知识库/索引/Agent，不接STD-R02项目私有L0—L5覆盖/截断，不启用跨Project L0—L4共享；空结果不推断全库无来源，不自动触发D00。
+- **设计核验：** B3 V1.42 §11.5.11.3 B/C、§11.5.11.4、§11.5.11.7已有充分依据；无新增设计和Owner产品决定。
+- **工作包报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-06_合格知识检索与研究缺口投影共享对象定点整改依据报告_20261219_V1.0.md；状态BASIS_READY_WITH_LIMITATIONS；无代码/DB/权限/Runtime/Provider/部署变更。
+- **证据限制：** 未重新读取生产read_model、qualification_current、RLS/GRANT或跨Project共享授权；独立检索、结构化缺口闭环E2E NOT_VERIFIED；跨Project L0—L4继续NOT_VERIFIED。
+- **策略总表：** 无能力分类/处理策略变化，不修改CSV；第二阶段WP状态由报告、progress、CURRENT同步。
+- **下一任务：** G1内13类Asset共享对象链最小工作包核定，优先STD-R10/R12/R15/R16，复用AssetHead/AssetRevision/AssetLink/UseEvent和Studio资料抽屉；不建第二笔记系统、第二资产库或新research_result类型。
