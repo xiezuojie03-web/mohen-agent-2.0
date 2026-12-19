@@ -23,7 +23,7 @@
 
 ## 当前执行任务
 
-当前活动阶段为MAB第五步第二阶段：以G1—G7共享工程对象组组织定点工作包，按实际需要形成设计依据补充和/或工程定点整改依据，并同步记录证据限制。G1首批工作包、DirectorPlan工作包及结构化委托/U0工作包依据已形成；G1仍有13类Asset浏览/笔记/补证/成果保存等共享对象范围待形成工作包，G2亦未整体完成。详见：`tasks/results/MAB/MAB_第五步第二阶段G1_G2共享对象首批定点工作包编制与ADM004真源追溯报告_20261219_V0.1.md`。
+当前活动阶段为MAB第五步第二阶段：以G1—G7共享工程对象组组织定点工作包，按实际需要形成设计依据补充和/或工程定点整改依据，并同步记录证据限制。G1已形成WP-G1-01至WP-G1-10及WP-G1G2-02等定点依据；32项能力中认识工作面和视觉叙事工作包已形成，当前剩余DLG-009的G1/G2正式候选/发布链范围核定；STD-B02与STD-005继续HOLD，G1整体尚未完成，G2除首批WP-G1G2-02及ADM-004子项外亦未整体完成。详见：`tasks/results/MAB/MAB_第五步第二阶段G1_G2共享对象首批定点工作包编制与ADM004真源追溯报告_20261219_V0.1.md`。
 
 WP-G1-02报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_DirectorPlan与H1H2导演判断共享对象定点整改依据报告_20261219_V1.0.md。WP-G1-03报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-03_结构化委托与U0确认共享对象定点整改依据报告_20261219_V1.0.md。WP-G1-04报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-04_ResearchTask状态与D链失败恢复共享对象定点整改依据报告_20261219_V1.0.md。WP-G1-05报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-05_Source与Original获取及用途权利视图共享对象定点整改依据报告_20261219_V1.0.md。WP-G1-06报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-06_合格知识检索与研究缺口投影共享对象定点整改依据报告_20261219_V1.0.md。WP-G1-07报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md。WP-G1-08报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision历史差异与Fork恢复共享对象定点整改依据报告_20261219_V1.0.md。G1 32项覆盖映射报告：tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md。WP-G1-09报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md。下一项有效任务为G1/G2共享正式候选/发布链能力DLG-009范围核定：先核对G2工作包与OwnerReleaseConfirmation、SubmissionSnapshot、Reviewer、Gate、PublishedPointer的真实关系；不重复ADM-004专项追溯，不另建重复工作包。WP-G1-08的WorkRevision双链与WATCH读取冲突已记录，须由STC-03/06在本地执行阶段按B3 V1.42 §11.5.10 S-04核验。ADM-004专项追溯与处置依据编制已完成；不重做专项，不提前启动G3—G7、第二阶段全局汇总或第三阶段独立复核。
 
