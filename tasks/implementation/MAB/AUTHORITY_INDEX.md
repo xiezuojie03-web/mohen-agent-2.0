@@ -27,10 +27,10 @@
 - 第一阶段衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`（第一阶段逐项核验与准入证据；其中原有逐项处理标签仅作输入线索，不作为第二阶段任务组织结构或最终工作包分配，第二阶段按PLAN V6.18重新依据G1—G7归组）。
 - 第一阶段原始正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.0.md`（历史原始证据）。
 - 第一阶段当前正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.1.md`（技术独立验收PASS_WITH_LIMITATIONS；Owner已接受遗留限制，第一阶段正式收口）。
-- 第二阶段启动与首批定点依据报告：`tasks/results/MAB/MAB_第五步第二阶段启动及首批工程定点依据编制报告_20261219_V0.1.md`（当前正文V0.3；STD-C07/D01/D07、ADM-006已有源码定点结果；ADM-004保留SOURCE_UNRESOLVED）。
+- 第二阶段启动与首批定点依据报告：`tasks/results/MAB/MAB_第五步第二阶段启动及首批工程定点依据编制报告_20261219_V0.1.md`（当前正文V0.4；STD-C07/D01/D07、ADM-006已有源码定点结果；ADM-004保留SOURCE_UNRESOLVED）。
 - D1三项分类/主线冲突定点技术裁决：`tasks/results/MAB/MAB_第五步第一阶段D1三项分类与A_B整改主线冲突定点复核及技术裁决报告_20261219_V1.0.md`（历史纠偏证据；文件名保留原始命名，不构成现行第二阶段任务分类或组织方式）。
 - CP-1技术事项独立判断：`tasks/results/MAB/MAB_第五步第一阶段CP-1_Owner历史偏差与分类签认决策包_20261219_V0.1.md`（正文V1.0）。
-- 第二阶段准入核对表：`tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V1.0.md`（正文V2.1；READY_WITH_LIMITATIONS，Owner已确认，第二阶段已启动）。
+- 第二阶段准入核对表：`tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V1.0.md`（正文V2.2；READY_WITH_LIMITATIONS，Owner已确认，第二阶段已启动）。
 - Owner阶段成果确认单：`tasks/results/MAB/MAB_第五步第一阶段Owner最终签认清单_20261219_V1.0.md`（正文V2.1）。
 - G1—G7共享工程对象映射：`tasks/results/MAB/MAB_第五步第一阶段CP-5_第二阶段首批STC06施工输入与阶段门核对报告_20261219_V1.0.md`（正文V2.1；定义共享工程对象组范围，是第二阶段任务组织映射依据，不是STC-06施工派工单）。
 
