@@ -9296,3 +9296,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 准入BLINE_ADMIT_REVISION_DEPENDENCY_CONTINUITY_REQUIREMENTS_ONLY；仅准入B线修订级依赖桥接/精准失效要求，不授权生产Migration/回填/Schema/RLS/GRANT/部署。复用world.dependency_edges，不建第二图；旧无版本边LEGACY_UNPINNED，不猜测回填。
 - 本批未执行生产查询、DB、迁移、回填、测试、CI或部署。
 - 原子写入本报告、策略总表XWK-020四字段与当前路径、progress、CURRENT、PLAN V5.99、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-19｜MAB第五步第一阶段步骤1.4第二百二十八批XWK-008 WATCH→EXP交接
+
+- 起始main HEAD：991472cede003e417558da4f41cbabf4f4efd34e；PLAN V5.99；TASK_EXECUTION_PROTOCOL V0.5。
+- 原始顺序：XWK-008（策略总表原始行305）；下一项XWK-009（原始行306）。
+- B3 V1.42 §3.7 C-03、§11.4.10、§11.9.1—§11.9.2明确C-03双向连接合同：WATCH端由STC-05负责，EXP端由STC-02负责；WATCH→EXP需精确WorkRevision、chapterRef/timecode、可公开/可读TypedRef及WATCH ReturnAnchor，目标端重验Focus/Source/权限/资格，双方有明确接收结果；依赖STC-02 EXP、H-13及W-01。
+- 当前main证据：WatchGallery `51ba93eb8ba40059a040885e0b1949223c2c60a9` 的Live“相关探索”入口disabled；WatchDemoGallery `ff04b1f8dffb4850b6f1b78b64ac77de678a5f27` 仅Demo生成链接；ExplorePage `72d3d87e035b855e830bf8d76d62bc1eb4611af4` 对from=watch固定dataMode=DEMO；watch-entry `25053cf98c53058c846d857c291f152d3f13c5a7` 只解析安全导航引用，不能代替Live Receipt。步骤1.2第十二批路径报告Blob `5ba578dae3ec5eb1fdf82d71329084343f8304ca` 已复核可复用。
+- 准入：`BLINE_ADMIT_WATCH_TO_EXP_HANDOFF_REQUIREMENTS_ONLY`；仅准入XWK-008所指WATCH→EXP方向B线定点整改要求。STC-05与STC-02分工、H-13/W-01依赖必须保持；EXP目标端仍固定DEMO时不得单侧启用Live入口。未准入代码/API/Schema/Migration/RLS/GRANT/生产/Runtime/Provider/部署。
+- 85历史触发NOT_VERIFIED、79关系HOLD、G229 G_HOLD、A_G待核实、E2E NOT_VERIFIED保持；未执行测试/CI/构建/生产查询/数据库/权限/部署。
+- 原子写入本报告、策略总表XWK-008四个步骤1.4字段及当前B3定位、progress、CURRENT、PLAN、AUTHORITY_INDEX；提交后逐文件回读。
