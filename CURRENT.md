@@ -1,13 +1,13 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；GitHub main HEAD（本次CURRENT镜像写入前核验）：`3b8ee7cfee0b3e222ca0534c1c192d95a43a0e72`。本文件是状态镜像，不定义施工顺序或授权。  
+代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；GitHub main HEAD（本次CURRENT镜像写入前核验）：`06aa6fae77eb6049c250bc11982f7fb52b67f05e`。本文件是状态镜像，不定义施工顺序或授权。  
 更新时间：2026-12-19（UTC+8）
 
 ## 当前权威状态（PLAN V6.15）
 
 - **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.15；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
-- **当前执行主线：** MAB第五步第一阶段剩余证据缺口定点续接。MAB整体仍服务STC-06；第二阶段实际施工统一回归STC-06任务管理，由STC-01—05既有专业责任方执行。
-- **阶段门结论：** 步骤1.1—1.4执行记录308/308完整；第一阶段独立验收仍HOLD；第二阶段准入NOT_READY。第二阶段实际施工未启动、未获本轮授权。本轮没有修改应用代码或生产数据库。
+- **当前执行主线：** MAB第五步第一阶段CP-1至CP-5关闭成果已形成；当前仅等待Owner一次性签认和STC-06既有管理入口登记正式任务号。MAB整体仍服务STC-06，不建立平行施工队列。
+- **阶段门结论：** 第一阶段四步骤执行记录COMPLETE；独立验收HOLD（Owner裁决/风险接受尚未签认）；第一阶段正式收口HOLD；第二阶段准入NOT_READY；实际施工授权NOT_GRANTED。
 - **唯一308项策略表：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，当前Blob SHA `aaddee7f0759393e9a3494e9bf9598d5fc4f8607`。该表仍是唯一能力状态权威，不建立第二套能力状态总表。
 - **当前衔接矩阵：** `tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`，Blob SHA `f082542c269de97489dd690a021865d866ec5b80`。V0.7保留历史。
 - **当前Mapping：** B3 V1.42 §6.1唯一母集40项；H-17/H-18为非Mapping的B3/HOLD引用。当前直接Mapping ID集合28项、第四步历史直接Mapping ID集合15项、并集34项；仍无当前/历史能力级直接边的6项为G-06、H-02、M5-02、P-01、X-03、X-04。当前能力级关系由原69项收敛并扩展为71项，其中69项已验证、2项仍无直接边（EXP-017、XWK-007）；原4项PARTIAL已区分直接边与上下文依赖并收敛。新增直接边P-02→PER-002、W-04→WAT-020。第四步历史60项均保留已验证直接边；21项历史独有关系均已验证，STD-007/STD-009的S-01仅为UI/流程依赖。策略表文本中131项能力引用37个有效Mapping ID，M5-02/P-01/X-03未在策略字段出现；文本引用不等于直接Mapping边。详见Mapping V0.2收敛报告。
@@ -21,11 +21,20 @@
 - **Migration目录与生产ledger：** main有84个带版本号Migration SQL文件，生产ledger 50条，精确版本匹配19项；65个main文件无同版本登记、31个ledger版本在当前main无同版本文件。65项中58项早于ledger最新登记20261209140000、7项晚于该版本，其中5项文件名带dev/test语义；不能直接判定65项全部未执行。重点M5版本20261114120000/14150000/14180000/14190000/20261123120000/23130000/20261210150000均未登记但生产存在部分对象/效果。必须逐项区分未执行、已执行未登记、被后续版本替代、历史文件缺失、开发/测试专用或其他。详见Migration目录与生产账本全量对账报告V0.1；DB Owner追溯执行来源，禁止盲目重跑/补登记。
 - **第三步11领域：** P03自身16项仍为范围级引用（其中7项另有P06/P07精确引用）；P04/P05/P11无可验证精确能力ID；P08/P10存在跨文件范围冲突；P09仅摘要级关联，68条RUNNING为候选Supabase观测，Vercel生产应用DB映射未证。原生产状态、HOLD及G0—G5专业Gate限制不变。
 - **Owner/专业待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、DirectorPlan正文与studio私有资格封套的配对关系及Gate读取、Gate Authority读取public正文的RLS Policy、persist_private_director_plan/persist_private_work_revision的EXECUTE最小权限与Actor/Owner边界、Gate Authority对consumption_blocks七项含GRANT OPTION的权限范围、Producer/Runtime/Attestor连接池与角色切换合同、Vercel实际数据库身份、publication_eligible是否为强制发布Gate、3条PUBLIC快照缺少指针的历史原因、65个main未登记Migration与31个ledger-only版本的全量历史对账、无隔离保护脚本和第一阶段正式收口签认。Mapping剩余6项无直接边按证据保持，不需要Owner替代技术判断；如需改变其Mapping责任范围，再另行提出设计决策。清单V0.7见下方索引。
-- **下一正式任务：** 第一阶段最终阶段门已按PLAN V6.15 §4.2—§4.3.0完成有界核对，报告V0.4及Owner清单V1.0已写入。剩余工作严格限定CP-1至CP-5：CP-1 Owner分类/顺序决策；CP-2 Mapping与11领域FAIL精度；CP-3 78共享工程落点的STC承接闭环；CP-4 七个重点Migration来源、三个专用URL变量引用/运行身份及Vercel源包安全风险；CP-5 首批STC任务包与Owner阶段门。已完成的17项来源、121路径、308项准入、87项B3、Mapping母集/历史关系、Studio32项调用链、通用Pool及七个Migration原文/生产快照不重做。任何无法取得原始证据的历史来源保持UNRESOLVED_SOURCE/NOT_VERIFIED，不猜测、不解密Secret、不补登记、不重跑。第一阶段执行记录COMPLETE，独立验收PARTIAL，整体HOLD；第二阶段NOT_READY，实际施工未授权。
+- **CP关闭状态：** CP-1 READY_FOR_OWNER_REVIEW（D1—D6待Owner）；CP-2 CLOSED_WITH_LIMITATIONS；CP-3 CLOSED_WITH_LIMITATIONS；CP-4 CLOSED_WITH_LIMITATIONS；CP-5 READY_FOR_STC06_INTAKE_WITH_LIMITATIONS。
+- **下一正式任务：** Owner审阅CP-1 D1—D6一次性决策包并完成第一阶段正式签认；STC-06既有管理入口登记G1—G7正式任务号。签认/登记前不开始第二阶段施工。不得重启308项、121项路径、87项B3、Mapping母集、Studio32项调用链、78项路径存在性或七个重点Migration的泛化审查；仅在新原始证据/Owner专项授权到位时增量处理NOT_VERIFIED/SOURCE_UNRESOLVED。
 
 - **11领域矩阵V0.8字段回读增量：** 对308行CSV按四个字段重新提取精确ID/范围级/跨文件冲突/摘要级引用。P01/P02各6项精确ID；P03为16项范围级、0项精确ID（WAT-001—012、STD-D07/D08、XWK-008/009）；P04/P05/P11四字段均无能力ID引用；P06 14项精确ID；P07 14项精确ID；P08 11项跨文件冲突（KNO-001—007、KNO-021/025、STD-007/009）；P09仅2项摘要级（KNO-007/021）；P10 6项跨文件冲突（KNO-011/020/021/022/023/025）。这项回读没有把范围/摘要升级为精确ID，也没有更改308矩阵；作为CP-2影响清单依据。
 
 ### 当前有效报告索引
+- **第一阶段正式收口验收报告V1.0：** `tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.0.md`（执行记录COMPLETE；独立验收HOLD；第一阶段HOLD；第二阶段NOT_READY；实际授权NOT_GRANTED）。
+- **CP-1至CP-5最终状态：** CP-1 Owner待决；CP-2/CP-3/CP-4 CLOSED_WITH_LIMITATIONS；CP-5 READY_FOR_STC06_INTAKE_WITH_LIMITATIONS。详见CP-1决策包、CP-2/3/4关闭报告及CP-5 V1.0输入报告。
+- **CP-3 78共享路径最终关闭：** `tasks/results/MAB/MAB_第五步第一阶段CP-3_78个共享工程落点STC承接链最终关闭报告_20261219_V0.2.md`；61路径源码补证V0.2；未证字段NOT_VERIFIED、未运行测试NOT_RUN，STC-06任务号由既有入口分配。
+- **CP-4生产只读补证：** `tasks/results/MAB/MAB_第五步第一阶段CP-4_生产角色与近24小时连接日志只读补充报告_20261219_V0.2.md`；实际Vercel运行身份NOT_VERIFIED，七个Migration历史来源SOURCE_UNRESOLVED。
+- **第二阶段准入核对表V1.0：** `tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V1.0.md`；NOT_READY。
+- **Owner最终签认清单V1.0：** `tasks/results/MAB/MAB_第五步第一阶段Owner最终签认清单_20261219_V1.0.md`；D1—D6及阶段签认均PENDING。
+- **CP-5首批STC-06输入V1.0：** `tasks/results/MAB/MAB_第五步第一阶段CP-5_第二阶段首批STC06施工输入与阶段门核对报告_20261219_V1.0.md`；G1—G7可提交既有STC-06管理入口登记，不代表任务已创建或可开工。
+
 - Owner待决事项清单当前版V1.0：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V1.0.md`；V0.9及更早版本保留历史。
 - 第一阶段最终阶段门收口核对：`tasks/results/MAB/MAB_第五步第一阶段最终阶段门收口核对报告_20261219_V0.4.md`（执行记录COMPLETE；独立验收PARTIAL；整体HOLD；第二阶段NOT_READY；剩余严格限定CP-1至CP-5）。
 - 七个重点M5 Migration生产差异定点归因：`tasks/results/MAB/MAB_第五步第一阶段七个重点M5Migration生产差异定点归因报告_20261219_V0.1.md`（7/7未登记；RLS/Policy/GRANT/函数ACL与对象关系差异已逐项回读；来源待DB Owner，不补登记、不重跑）。
