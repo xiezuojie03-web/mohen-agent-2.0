@@ -9659,3 +9659,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据限制：** 未重新读取生产read_model、qualification_current、RLS/GRANT或跨Project共享授权；独立检索、结构化缺口闭环E2E NOT_VERIFIED；跨Project L0—L4继续NOT_VERIFIED。
 - **策略总表：** 无能力分类/处理策略变化，不修改CSV；第二阶段WP状态由报告、progress、CURRENT同步。
 - **下一任务：** G1内13类Asset共享对象链最小工作包核定，优先STD-R10/R12/R15/R16，复用AssetHead/AssetRevision/AssetLink/UseEvent和Studio资料抽屉；不建第二笔记系统、第二资产库或新research_result类型。
+
+
+## 2026-12-19｜MAB第五步第二阶段WP-G1-07 Asset生命周期工作包
+
+- **基线：** 起始main HEAD 4bb3b8f67d0e36640a7b58d64d2350b47494c0ce；PLAN V6.18 §4.2；CP-5 G1—G7共享对象映射V2.1；B3 V1.42；策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **工作包范围：** WP-G1-07，STD-R10研究观察/笔记、STD-R12资产分类查看、STD-R15补证AssetRevision部分、STD-R16研究成果保存；原专业责任STC-03。
+- **共享对象：** 13类AssetHead/AssetRevision、AssetLink、UseEvent、Source/Dependency refs、ResearchTask origin snapshot及Studio资料抽屉。
+- **源码核验：** GET /api/studio/assets已支持browse/kind/q/cursor/limit、detail/history/references/use_events；Repository支持不可变Revision/CAS/幂等/引用解析/消费判定；Studio抽屉明确未接入只读投影。research-read POST与studio-research-read已可把L1 ReadUnit幂等保存为UNASSESSED reading_note，但Studio未接主舞台、无用户编辑体验。research_collection为既有13类Asset之一。
+- **关键差异：** Repository saveRevision支持originTaskId/originTaskSnapshot，但当前POST /api/studio/assets Route未透传；补证Task来源绑定需要现有Route最小扩展与服务端Owner/Project/Task/快照校验。Checkpoint不是不可变成果版本。
+- **设计核验：** B3 V1.42 §11.5.11.3 B/D、§11.5.11.4、§11.5.11.7已有充分依据；不新增资产类型、表、Schema/Migration、第二笔记系统或research_result。
+- **工作包报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md；状态BASIS_READY_WITH_LIMITATIONS；无代码/DB/权限/Runtime/Provider/部署变更。
+- **证据限制：** 未重新读取生产Migration、RLS/GRANT、AssetHead/Revision/Link/UseEvent当前数据；真实Owner E2E NOT_VERIFIED；G229 G_HOLD_RETAINED及85 NOT_VERIFIED继续。
+- **策略总表：** 无能力分类/处理策略变化，不修改CSV；第二阶段WP状态由报告、progress、CURRENT同步。
+- **下一任务：** 对CP-5 G1的StudioWorkbench 32项剩余能力进行有边界的工作包覆盖映射核对，优先STD-003/004/002/005/I01/I05/C05/C14及DLG-009；不重做32项全量审计、不重复既有工作包、不提前宣告G1整体完成。
