@@ -9699,3 +9699,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **历史字段边界：** step1_4列保留第一阶段历史意义，不映射为G1—G7任务状态；策略CSV没有第二阶段WP执行状态字段。本轮无能力分类/策略变更，不修改CSV。
 - **映射报告：** tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md。
 - **下一任务：** WP-G1-09，核验STD-I01/I05/I09的Claim/Evidence/Entity/Relation真实对象、认识解释比较及用户选择回执；不新建第二Claim图，不把模型解释自动升格为史实。
+
+
+## 2026-12-19｜MAB第五步第二阶段WP-G1-09认识工作面Claim/证据/解释比较工作包
+
+- **基线：** 起始main HEAD 8fbe9978c2e4c9b6a30c05c8fa3318c27e4c74e6；PLAN V6.18 §4.2—§4.3；B3 V1.42；策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **工作包范围：** WP-G1-09，STD-I01当前认识概览、STD-I05多解释比较、STD-I09认识方向选择/U2；原专业责任STC-03。
+- **共享对象：** world.claim_revisions、claim_evidence_links、world.entities、world.relation_claims、Evidence/Provenance/Conflict/Dependency、ResearchTask checkpoint/events。
+- **源码/迁移核验：** 既有world.claim_revisions、claim_evidence_links和W07私有候选写入函数存在；artifact_revision_for支持claim_revision。Gate读取策略授予mohen_gate_authority，不等于Studio Owner通用读取。studio-research-read当前读取Source/ReadUnit/Evidence/Asset，不读取ClaimRevision；studio-director只保存/选择A/B DirectorPlan，不是认识判断。
+- **设计补充：** 明确I01当前认识概览、I05真实ClaimRevision/Evidence比较、I09独立U2回执；DirectorPlan.selected与U2分离；Studio认识工作面与D04/G3/G4正式专业阶段分离。
+- **工程差异：** 缺Studio Owner/Project范围ClaimRevision读取投影、结构化多解释比较和U2事件/回执；不得授予宽泛RLS/GRANT，不新建第二Claim图。
+- **工作包报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md；状态BASIS_READY_WITH_LIMITATIONS；Claim读取/比较/U2生产闭环HOLD/NOT_VERIFIED；无代码/DB/权限/Gate/Provider/部署变更。
+- **证据限制：** 未重新读取生产Claim/Evidence/Provenance/G3/G4/RLS/GRANT；B3 V1.39历史97条ClaimRevision缺epistemic_status未作为当前查询；E2E NOT_VERIFIED；G229 G_HOLD_RETAINED。
+- **策略总表：** 无能力分类/处理策略变化，不修改CSV；工作包状态由报告、progress、CURRENT同步。
+- **下一任务：** WP-G1-10视觉叙事与MediaSelection共享对象链（STD-C05），复用既有候选/选择/Asset/权利/WorkRevision合同，保持HOLD，不新增Provider或媒体权利。
