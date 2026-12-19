@@ -9806,3 +9806,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 ### G3范围核对报告证据口径补充
 
 - W-02/W-03的目标迁移未应用、RLS policy_count=0及两条历史行缺Owner/Revision，均为B3 V1.42继承的既有证据记录；本轮未重新查询生产DB，因此不将其表述为本轮当前生产复核结论。
+
+
+## 2026-12-20｜MAB第五步第二阶段G1/G2工作包准出核验
+
+- **基线：** 起始main HEAD 746de15e7360068533d53677cd76abcbc6f08930；PLAN V6.18；成果标准V1.1；TASK_EXECUTION_PROTOCOL V0.6。
+- **任务性质：** 对G1/G2既有工作包按V1.1 §10.1—§10.5逐包核验；不重做研究，不实施代码或生产施工。
+- **G1范围：** StudioWorkbench 32项逐项映射，确认32/32均归入WP-G1-01—10、继承、交叉引用或明确HOLD；未发现静默遗漏。9包READY_WITH_LIMITATIONS；WP-G1-08因B3 V1.42与ST-07迁移/Studio-WATCH读取的WorkRevision双链实质冲突，按§10.2判HOLD；STD-B02、STD-005范围级HOLD保留。
+- **G2范围：** CP-5定义的8项能力全部映射至唯一共享WP-G1G2-02；主包READY_WITH_LIMITATIONS，ADM-004独立子项HOLD（Owner终签范围/顺序/Owner=Creator例外/结果语义待决）；ADM-005/006/007和DLG-009补充并入，ADM-008生产E2E HOLD、ADM-031真实Gate E2E NOT_VERIFIED。
+- **V1.1纠偏：** 原报告BASIS_READY_WITH_LIMITATIONS不是正式状态，本轮在现行矩阵中归一化为READY_WITH_LIMITATIONS/HOLD；原报告不回写。补建G1/G2共享对象唯一登记及对象级依赖表，明确主维护/消费组、读写边界、受阻动作、可并行范围和解除条件。
+- **正式报告：** tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md。
+- **策略总表/PLAN/B3：** 未修改308项策略总表、PLAN、B3或原工作包报告；不重做32项全量审计。
+- **执行边界：** 未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段、STC-06接收或派工。
+- **同步：** 同一原子提交更新本报告、CURRENT、AUTHORITY_INDEX和progress；提交后回读核验。
+- **下一任务：** WP-G3-01只读核验W-01作品目录、PublishedPointer、精确WorkRevision、G5/rights消费链；WP-G1-08 HOLD必须作为精确Revision消费限制同步引用。G4—G7无依赖范围继续推进。

@@ -23,10 +23,14 @@
 
 ## 当前执行任务
 
-当前活动阶段为MAB第五步第二阶段。G1/G2既有工作包及ADM-004、ADM-005/ADM-007等专项结论按正式报告继承，不重做；其准出状态仍须按标准V1.1判定。G3首轮范围核对报告 `tasks/results/MAB/MAB_第五步第二阶段G3_WATCH消费撤权与跨工作面共享对象范围核对报告_20261219_V0.1.md` 已形成，结论为G3_SCOPE_MAPPED_WITH_LIMITATIONS：W-01—W-05及C-02—C-05对象边界已定，能力级Mapping仍有部分待逐项核定；尚未形成G3工作包准出结论。下一任务为WP-G3-01，定点核验W-01作品目录、PublishedPointer、精确WorkRevision、G5/rights消费链。G3局部HOLD只约束对应对象/动作；G4—G7无依赖范围继续推进，不得等待G3整体完成。
+当前活动阶段为MAB第五步第二阶段。G1/G2既有成果已按成果标准V1.1 §10.1—§10.5完成逐工作包准出核验，正式矩阵及共享对象登记见：`tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md`。
 
-本轮不修改308项分类/策略，不执行代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署操作；不启动第三阶段，不向STC-06提前交付。
+- G1 StudioWorkbench 32项能力已全部映射；WP-G1-01至WP-G1-07、WP-G1-09、WP-G1-10为READY_WITH_LIMITATIONS；WP-G1-08因WorkRevision双链实质冲突为HOLD；STD-B02、STD-005范围级HOLD保留。
+- G2范围8项均映射至唯一共享工作包WP-G1G2-02；主包READY_WITH_LIMITATIONS，ADM-004独立子项HOLD；ADM-008生产E2E保持HOLD，ADM-031真实Gate E2E保持NOT_VERIFIED。
+- 已补建G1/G2共享对象唯一登记及对象级依赖表。局部HOLD不阻断无依赖工作；WP-G3-01可继续只读核验，但精确Studio/WATCH Revision消费不得越过WP-G1-08限制。
+- 第二阶段未结束，第三阶段未启动；不提前向STC-06交接或派工。
 
+**下一任务：** WP-G3-01｜W-01作品目录、PublishedPointer、精确WorkRevision、G5/rights消费链只读核验；同时按PLAN V6.18继续推进G4—G7无依赖范围。
 ## Owner与生产部署
 
 - Owner只决定产品方向、功能行为、用户体验、业务规则、产品范围与优先级，并确认阶段成果及已披露限制。
