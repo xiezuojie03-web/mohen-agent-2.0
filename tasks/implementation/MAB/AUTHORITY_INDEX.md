@@ -27,6 +27,7 @@
 - 第一阶段衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`。
 - 第一阶段原始正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.0.md`（历史原始证据）。
 - 第一阶段当前正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.1.md`（技术独立验收PASS_WITH_LIMITATIONS；Owner已接受遗留限制，第一阶段正式收口）。
+- 第二阶段启动与首批定点依据报告：`tasks/results/MAB/MAB_第五步第二阶段启动及首批工程定点依据编制报告_20261219_V0.1.md`（当前正文V0.2；STD-C07、ADM-006已有源码定点结果；ADM-004保留SOURCE_UNRESOLVED）。
 - D1三项分类/主线冲突定点技术裁决：`tasks/results/MAB/MAB_第五步第一阶段D1三项分类与A_B整改主线冲突定点复核及技术裁决报告_20261219_V1.0.md`。
 - CP-1技术事项独立判断：`tasks/results/MAB/MAB_第五步第一阶段CP-1_Owner历史偏差与分类签认决策包_20261219_V0.1.md`（正文V1.0）。
 - 第二阶段准入核对表：`tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V1.0.md`（正文V2.1；READY_WITH_LIMITATIONS，Owner已确认，第二阶段已启动）。
