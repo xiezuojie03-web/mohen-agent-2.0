@@ -9537,3 +9537,9 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **CP最终状态：** CP-1 READY_FOR_OWNER_REVIEW；CP-2 CLOSED_WITH_LIMITATIONS；CP-3 CLOSED_WITH_LIMITATIONS；CP-4 CLOSED_WITH_LIMITATIONS；CP-5 READY_FOR_STC06_INTAKE_WITH_LIMITATIONS。
 - **正式阶段门：** 第一阶段执行记录COMPLETE；独立验收HOLD；第一阶段正式收口HOLD；第二阶段准入NOT_READY；第二阶段实际施工授权NOT_GRANTED。
 - **Owner动作：** 只需审阅`tasks/results/MAB/MAB_第五步第一阶段Owner最终签认清单_20261219_V1.0.md`并对CP-1 D1—D6一次性裁决；之后由STC-06既有管理入口登记G1—G7任务号。Owner签认前不把HOLD改成PASS，不启动第二阶段实际施工。
+
+
+## 2026-12-19｜CURRENT摘要定点校正
+
+- `CURRENT.md`的共享工程落点摘要已同步CP-3 V0.2：78个路径承接链整理CLOSED_WITH_LIMITATIONS，NOT_VERIFIED/NOT_RUN保留，STC-06任务号由既有入口分配；commit `265406ecba7e63a40c13fc169d66e1ec45dd94d1`。
+- `CURRENT.md`的运行时身份摘要已同步Supabase只读角色属性/成员关系和最近24小时日志：worker与D01 attestor角色SET链已核验，当前未观察到墨痕应用LOGIN会话，Vercel上游登录身份仍NOT_VERIFIED。
