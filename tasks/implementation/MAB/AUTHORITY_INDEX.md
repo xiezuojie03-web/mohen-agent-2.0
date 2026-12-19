@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V6.02是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB整体是STC-06进行中的专项；第五步为MAB收官，第二阶段包含设计依据补充、工程定点整改施工和证据受限处理，本地任务统一纳入STC-06收官任务管理。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V6.03是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB整体是STC-06进行中的专项；第五步为MAB收官，第二阶段包含设计依据补充、工程定点整改施工和证据受限处理，本地任务统一纳入STC-06收官任务管理。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -170,10 +170,12 @@
 
 **当前结论：第一阶段尚未正式收口；第二阶段准入NOT_READY。** 本轮只完成证据核验、策略表/矩阵定点纠错和施工组织准备，没有启动第二阶段实际代码、数据库或生产施工。
 
-- 当前PLAN：`tasks/implementation/MAB/PLAN.md` V6.02。
+- 当前PLAN：`tasks/implementation/MAB/PLAN.md` V6.03。
 - 当前分类/准入标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
 - 唯一策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，当前Blob SHA `dcc6aa12325091e3e28dfcc3f28fafdaf6a34d31`。
 - 当前衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.6.csv`，当前Blob SHA `09e2160211b99724f96e7118ea0b34168b4e18ea`。
+- 本轮收尾与准入复核报告：`tasks/results/MAB/MAB_第五步第一阶段收尾与第二阶段准入复核报告_20261219_V0.3.md`。
+- A/B/C准备报告数字勘误：`tasks/results/MAB/MAB_第五步第二阶段ABC施工范围与STC06任务映射准备报告_20261219_V0.1勘误.md`。
 - 本轮执行审查起点HEAD：`5767c05acdfa51182f50866853067325362c4ccd`；其后仅有PLAN、标准、AUTHORITY_INDEX、CURRENT及报告/矩阵文档写回，未修改应用代码、数据库或生产环境。各文件当前Blob SHA以main最新读取为准。
 
 **已完成：**
@@ -205,6 +207,6 @@
 - 共享落点：`tasks/results/MAB/MAB_308项能力共享工程落点聚合初筛_20261219_V0.1.md`
 - API/Service/Repository/Schema调用链：`tasks/results/MAB/MAB_第二阶段共享工程对象APIServiceRepositorySchema调用链复核报告_20261219_V0.1.md`
 - A/B/C与STC-06映射准备：`tasks/results/MAB/MAB_第五步第二阶段ABC施工范围与STC06任务映射准备报告_20261219_V0.1.md`
-- Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.1.md`
+- Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.2.md`
 
-**下一正式任务：** 继续完成16项第4类A线设计补充复核、53项C线证据边界核验，以及当前Mapping剩余10项无已验证边、7项含未验证额外引用和21项历史独有关系的逐项处置；将18项第5类已确认设计依据完整的能力纳入B线共享工程对象聚合；同时将第三步11领域精度限制回挂到原始生产发现和真实能力ID，并完善全部78个共享路径的能力ID—调用链—STC责任—验收判据映射。完成后再提交第一阶段正式收口与第二阶段准入审查。不得建立独立MAB施工队列，不得提前执行第二阶段实际施工。
+**下一正式任务：** 不重做87项复核或重复整理16项第4类缺口；其现有证据足以支持当前分类，实际设计补充留待第二阶段A线。当前定点续接重点为：Mapping剩余10项无已验证边、7项额外未验证引用、21项历史独有关系及8个未引用Mapping ID适用性；第三步11领域精度限制回到原始生产发现和真实能力ID；全部78个共享路径补足能力ID—调用链—STC责任—验收判据映射。上述证据闭合并完成Owner签认后，再审查第一阶段收口和第二阶段准入。不得建立独立MAB施工队列，不得提前执行第二阶段实际施工。
