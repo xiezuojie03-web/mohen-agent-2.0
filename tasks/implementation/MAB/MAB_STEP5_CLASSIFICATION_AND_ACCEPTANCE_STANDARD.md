@@ -105,7 +105,9 @@ MAB专项签收只确认MAB范围内的设计依据补充、定点整改施工�
 - 第三步P03/P04/P05/P08/P09/P10/P11的精度限制、87项B3状态、65/60 Mapping差异仍需继续核验；不得仅因进入第五步矩阵而关闭原限制。
 - 第二阶段整体准入当前NOT_READY；任何READY结论仍需Owner单独授权后才可实施实际施工。
 
-本标准从属于`tasks/implementation/MAB/PLAN.md` V6.01；具体当前状态与证据以PLAN和以下报告为准：
+本标准从属于综合阶段门报告：`tasks/results/MAB/MAB_第五步第一阶段独立验收与第二阶段启动准入审查报告_20261219_V0.2.md`。
+
+`tasks/implementation/MAB/PLAN.md` V6.01；具体当前状态与证据以PLAN和以下报告为准：
 - `tasks/results/MAB/MAB_第五步第一阶段七类分类与ABC主线差异独立复核报告_20261219_V0.1.md`
 - `tasks/results/MAB/MAB_第五步第一阶段87项B3状态与Mapping关系差异回溯_20261219_V0.1.md`
 - `tasks/results/MAB/MAB_第五步第一阶段步骤1.4执行顺序与历史漏项闭环独立复核报告_20261219_V0.1.md`
