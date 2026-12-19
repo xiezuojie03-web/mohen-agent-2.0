@@ -9830,3 +9830,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **任务路线纠正：** G1/G2首轮矩阵V1.0保留为当前准出核验基线，不重做其已完成的32项映射/8项G2映射/共享对象登记；下一任务改为G1/G2组内批次闭环，逐包检查本阶段必做事项，定点补充并处理WP-G1-08、ADM-004可完成的HOLD追溯。WP-G3-01不再作为当前下一任务。
 - **状态同步：** CURRENT与AUTHORITY_INDEX同步更新为G1/G2批次闭环；progress追加本记录。
 - **边界：** 本次只修订施工计划/执行标准/执行协议和状态导航；未修改B3、308项策略总表、既有工作包报告或生产工程对象；未执行代码/DB/Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署变更；未启动第三阶段或STC-06接收/派工。
+
+
+## 2026-12-20｜MAB第五步第二阶段WP-G1-01本阶段必做事项复核与第一批闭环
+
+- **起始main HEAD：** 3387c2b27a66d90cdeefea8c7016cc8a6f500b95。
+- **权威入口：** PLAN V6.19（Blob bbba63f01a6becad010b14489f2b9025122d1c52）；成果标准V1.2（Blob c2a3cad7a4a2ece7a2d281e1ec262b4241f67d7c）；执行协议V0.7（Blob 0957239494c76b3ed2f950ade974a703baefde3a）。
+- **工作包：** WP-G1-01（STD-C07、STD-D01），G1，原专业责任STC-03。
+- **继承证据：** 首批工作包报告V0.1 §3（Blob d79d0d53f051724667980b76d3c115d1d3c7e01e）；B3 V1.42 Blob 7a82f6410396a44193484311eafc095c3b4c95ee。
+- **现行代码复核：** StudioWorkbench Blob 68369dce2026a6d193e994c1450b97eb5f8b9007；beat-order Route a4e90da3f12274c4a8259fb5636b1015b505372e；studio-director.ts 9255fb5db8b26596b04df3bdd04be5a323684db3；stages Route de1ebd3b9b40ecab2a20d2b11b738e4b9a427cb3；submissions Route fe9d3e3b412e0415b5f2406a7410a499ed2f80d9；publication.ts 324e529f98f4d121082eba9b9b2f0e34ff9d9a83。代码SHA与继承报告一致，未发现新差异。
+- **结论：** B3设计依据充分；排序UI未接入已有CAS服务、交付预检缺少完整证据/刷新回读投影，两项均已有精确整改依据。WP-G1-01本阶段必做工作闭环，准出READY_WITH_LIMITATIONS；真实Owner E2E、生产身份/权限/资格/权利和实际实施限制保留。
+- **正式报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-01本阶段必做事项复核与第一批闭环报告_20261220_V0.1.md；准出矩阵更新至V1.1。
+- **状态同步：** CURRENT更新为WP-G1-02；AUTHORITY_INDEX有效基线更新为PLAN V6.19、标准V1.2、协议V0.7；progress追加本记录。
+- **执行边界：** 未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
+- **下一任务：** WP-G1-02本阶段必做事项复核与定点闭环。
