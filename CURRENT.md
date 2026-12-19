@@ -1,16 +1,16 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；Studio增量报告写回提交：`c83d2d383b405eca855227d768d99c52ee3bf36c`。本文件是状态镜像，不定义施工顺序或授权。  
+代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；GitHub main当前文档HEAD：`48f1d808318c4482e9eaf4258ffe944b4e319fde`。本文件是状态镜像，不定义施工顺序或授权。  
 更新时间：2026-12-19（UTC+8）
 
-## 当前权威状态（PLAN V6.06）
+## 当前权威状态（PLAN V6.07）
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.06；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.07；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
 - **当前执行主线：** MAB第五步第一阶段剩余证据缺口定点续接。MAB整体仍服务STC-06；第二阶段实际施工统一回归STC-06任务管理，由STC-01—05既有专业责任方执行。
 - **阶段门结论：** 步骤1.1—1.4执行记录308/308完整；第一阶段独立验收仍HOLD；第二阶段准入NOT_READY。第二阶段实际施工未启动、未获本轮授权。本轮没有修改应用代码或生产数据库。
 - **唯一308项策略表：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，当前Blob SHA `aaddee7f0759393e9a3494e9bf9598d5fc4f8607`。该表仍是唯一能力状态权威，不建立第二套能力状态总表。
-- **当前衔接矩阵：** `tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`，Blob SHA `793d8bee61a82057a8371caa4587369c3d2b2428`。V0.7保留历史。
-- **当前Mapping：** 当前69项引用中63项完全验证、4项部分验证且带额外未验证引用、2项无已验证能力级边（EXP-017、XWK-007）；当前4项PARTIAL为DLG-008、ADM-004、ADM-012、EXP-031。XWK-008、XWK-009、XWK-010已定点收敛为VERIFIED_EDGE_PRESENT。历史60项中55项完全验证、5项含额外未验证引用。21项历史独有中19项保留已验证历史边、2项仍含未验证引用；B3定义40个Mapping ID中8个未被当前/历史能力引用。报告V0.3及策略表SHA勘误见下方索引。
+- **当前衔接矩阵：** `tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`，Blob SHA `f082542c269de97489dd690a021865d866ec5b80`。V0.7保留历史。
+- **当前Mapping：** 当前69项/历史60项集合为39项共有、30项仅当前、21项仅历史。此前7项PARTIAL已由最新矩阵提交与定点补充报告完成边界收敛；当前69项为67项存在已验证能力级边、2项仍无已验证直接边（EXP-017、XWK-007）。历史60项仍为55项完全验证、5项含额外未验证历史引用；21项历史独有中19项保留已验证历史边，STD-007/STD-009仍有额外未验证引用。B3 Mapping母集为40项（§6.1的37项+M5-01—03三项）；H-17/H-18是HOLD问题ID，不是Mapping ID。8项未被当前/历史能力关系引用：G-06、H-02、M5-02、P-01、P-02、W-04、X-03、X-04。详见Mapping母集口径与11领域精度定点复核报告。
 - **87项B3当前复核：** 18项当前第5类设计依据完整、16项第4类证据足以支持A线判断、53项第6/7类继续C线证据受限。不重做87项或16项全量核查；实际设计补充留待第二阶段A线。
 - **分类基线：** 七类36/3/0/42/174/15/38，A/B/C=45/174/53，继承36；尚待Owner签认。STD-C07、STD-D01、STD-D07继续HOLD。
 - **步骤1.4顺序：** 8处相邻批次顺序差异中两处有明确回补记录，六处缺少充分依赖重排说明；ADM-004/006路径补证晚于步骤1.4，等待Owner接受偏差或要求定点重核。
@@ -19,13 +19,14 @@
 - **生产RLS/权限：** 11张目标业务表RLS均OFF（9张有Policy定义但不生效、2张无Policy）。anon/authenticated/service_role/mohen_app_runtime对这11表无直接CRUD；mohen_gate_authority对control.artifact_content_columns、publication.work_revisions、studio.work_revisions有SELECT，并对control.consumption_blocks拥有DELETE/INSERT/REFERENCES/SELECT/TRIGGER/TRUNCATE/UPDATE七项权限且均带GRANT OPTION。另public.director_plans、public.explore_sessions、public.watch_sessions为RLS ON/0 Policy，anon/authenticated/service_role均有广泛表级GRANT；anon/authenticated仍受RLS约束，service_role有BYPASSRLS。Gate Authority对public.director_plans虽有SELECT GRANT，但RLS无Policy使control.artifact_revision_for实际返回NULL。不得把GRANT等同于行可读，也不得把Policy定义等同于生效。
 - **运行时数据库身份：** 专用Repository事务、通用queryRows/run和Machine Signer均复用DATABASE_URL连接池。mohen_m5_worker_login可SET ROLE app_runtime但不能SET ROLE machine_signer；mohen_d01_attestor_login可SET ROLE machine_signer但缺少public/publication/Project访问；已枚举LOGIN角色中只有postgres/supabase_admin能同时满足两种角色切换及广泛应用表访问。若生产Machine Signing开启，当前架构高度依赖BYPASSRLS管理连接；若用低权限专用连接则相应路径失败关闭。Vercel实际DATABASE_URL用户名未直接观测，仍NOT_VERIFIED。
 - **Migration账本：** 生产账本最新登记20261209140000；main中的20261114120000、20261114180000、20261114190000、20261210150000均未在账本登记。ST-08/ST-09两个脚本直接执行Migration SQL且不写ledger；其中两个写库脚本没有loopback/隔离库保护。生产对象存在不代表ledger已登记，须DB Owner追溯来源，禁止盲目重跑/补登记。
-- **第三步11领域：** P03/P04/P05/P08/P09/P10/P11精度限制仍未闭合；原生产状态、HOLD及G0—G5专业Gate限制不变。
+- **第三步11领域：** P03自身16项仍为范围级引用（其中7项另有P06/P07精确引用）；P04/P05/P11无可验证精确能力ID；P08/P10存在跨文件范围冲突；P09仅摘要级关联，68条RUNNING为候选Supabase观测，Vercel生产应用DB映射未证。原生产状态、HOLD及G0—G5专业Gate限制不变。
 - **Owner待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、Mapping关系、DirectorPlan/WorkRevision双表关系、persist_private_director_plan调用与权限边界、Gate Authority对consumption_blocks七项含GRANT OPTION的权限范围、artifact_revision_for在RLS无Policy下返回NULL的Gate影响、Producer/Runtime/Attestor连接池与角色切换合同、Vercel实际数据库身份、publication_eligible是否为强制发布Gate、3条PUBLIC快照缺少指针的历史原因、无隔离保护脚本与Migration ledger修复方式及第一阶段正式收口签认。清单V0.4见下方索引。
-- **下一正式任务：** 转入Mapping剩余问题定点收敛：DLG-008、ADM-004、ADM-012、EXP-031、EXP-017、XWK-007及8个未被能力引用的Mapping ID；随后复核第三步11领域能力ID映射精度与六处批次顺序/策略总表一致性。Studio正式发布链和ST08/ST09历史脚本发现继续保留为第一阶段工程整改/HOLD，不重复重做。随后继续其他共享工程对象、Mapping剩余问题、第三步11领域映射及批次顺序复核；完成专业证据闭合和Owner签认后，再判断第一阶段收口与第二阶段准入。
+- **下一正式任务：** 继续StudioWorkbench 32项能力剩余调用链及验收闭环，优先核验WorkRevision双表、persist_private_director_plan/control.artifact_revision_for及Vercel数据库身份；并按共享工程对象聚合继续其他共享路径。Mapping关系边界已完成本轮定点收敛，但EXP-017、XWK-007及8项未被能力关系引用的Mapping仍需适用性处置；第三步11领域P03/P04/P05/P08/P09/P10/P11精度问题及六处批次顺序/策略总表一致性仍未闭合。Studio正式发布链、ST08/ST09历史脚本、生产权限及Migration账本发现继续保留为第一阶段工程整改/HOLD，不重复重做。所有实际施工仍回归STC-06既有任务管理；完成专业证据闭合及Owner签认后，再判断第一阶段收口与第二阶段准入。
 
 ### 当前有效报告索引
 - 第一阶段独立验收与第二阶段准入综合报告（阶段性基线）：`tasks/results/MAB/MAB_第五步第一阶段独立验收与第二阶段启动准入审查报告_20261219_V0.2.md`
 - 本轮收尾与准入复核报告：`tasks/results/MAB/MAB_第五步第一阶段收尾与第二阶段准入复核报告_20261219_V0.3.md`
+- Mapping母集口径与11领域交接精度定点复核/勘误：`tasks/results/MAB/MAB_第五步第一阶段Mapping母集口径与11领域交接精度定点复核报告_20261219_V0.1.md`。
 - 当前69项/历史60项Mapping复核：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系独立复核报告_20261219_V0.3.md`
 - Mapping定点收敛补充：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系定点收敛补充报告_20261219_V0.1.md`
 - Mapping报告策略表Blob SHA勘误：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系独立复核报告_20261219_V0.3勘误.md`
