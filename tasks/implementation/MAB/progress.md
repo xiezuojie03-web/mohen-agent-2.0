@@ -9602,3 +9602,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **工作包报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_DirectorPlan与H1H2导演判断共享对象定点整改依据报告_20261219_V1.0.md；状态BASIS_READY_WITH_LIMITATIONS；只形成工程定点整改依据，不修改B3、代码、数据库、权限、Provider或部署。
 - **证据限制：** 86项生产能力NOT_VERIFIED、79项安全关系SECURITY_DOMAIN_RELATION_MAPPED_LEGACY_ALIAS_UNRESOLVED、G229 G_HOLD_RETAINED；第一阶段32项调用链报告中的生产数据库快照为继承历史证据，本轮未重新查询数据库，不宣称当前生产配对/权限已验证。
 - **下一任务：** 继续G1内ResearchTask/Source/Asset共享对象链范围核定，围绕STD-B01/B02/B03/B04/B06、STD-R01/R10/R12/R13/R14/R15/R16、DLG-008等能力，以真实共享对象和调用链确定最小工作包；不机械合并、不重复本包、不提前启动G2其他事项或G3—G7。
+
+
+## 2026-12-19｜MAB第五步第二阶段WP-G1-03结构化委托与U0确认工作包
+
+- **基线：** 起始main HEAD bc57a00c6efbe3ec112367d4f9fde3d7a8fac102；PLAN V6.18 §4.2；G1—G7共享对象映射CP-5 V2.1；B3 V1.42；308项策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **工作包范围：** WP-G1-03，关联STD-B01结构化委托、STD-B04成本与范围约束、STD-B06委托确认与启动；原专业责任STC-03。
+- **共享对象：** StudioWorkbench、POST /api/studio/research-tasks、createResearchTask、research_brief AssetRevision、ResearchTask、Checkpoint、ResearchEvent及既有tool-ledger。三项能力分项定义、合并为一套工作包，避免重复修改同一创建链。
+- **当前main源码核验：** StudioWorkbench为自由文本委托入口；API-067只接收prompt/topic/work_id/project_id/idempotency_key；createResearchTask已实现幂等任务ID、Brief不可变AssetRevision、Checkpoint、task_created/brief_asset_saved/research_started事件及失败HOLD；但Brief缺少对象/时空/比较/成果/受众/验收字段，用户预算/时间/外部处理约束未独立持久化，budgetCeiling由Route传undefined；U0缺少精确BriefRevision绑定的独立确认回执，且研究执行先于API向前端返回持久化身份。
+- **设计核验：** B3 V1.42 §3.3 S-01/S-02、§11.5.11.3 A及§11.5.11.7已有充分依据；本包不新增设计，不增加Owner产品决定。U0是用户明确提交并取得真实Brief/Task持久化回执，不是专业Gate或D00—D05生产授权。
+- **排除项：** STD-B02 Live Host接线受P1-02/E-04授权限制；STD-B03来源获取另包；STD-008/DLG-008任务状态/失败恢复另包；STD-R15补证材料与AssetRevision关联留待Asset/Source包。
+- **工作包报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-03_结构化委托与U0确认共享对象定点整改依据报告_20261219_V1.0.md；状态BASIS_READY_WITH_LIMITATIONS；无实际代码/DB/Schema/权限/Provider/Runtime/部署变更。
+- **证据限制：** 本轮未重新读取Supabase生产数据、RLS/GRANT或Runtime；真实Owner E2E/Provider未运行，保持NOT_VERIFIED/NOT_RUN；G229 G_HOLD_RETAINED及其他限制不变。
+- **策略总表：** 无能力分类/处理策略变化，CSV不修改；其无独立第二阶段WP状态字段，工作包状态由报告、progress、CURRENT同步。
+- **下一任务：** G1内ResearchTask状态/失败恢复共享对象链范围核定，优先STD-008与DLG-008；STD-R15暂停/继续交叉引用，补证材料部分留待Source/Asset工作包。
