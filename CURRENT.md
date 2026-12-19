@@ -1,6 +1,6 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-19（UTC+8）
+更新时间：2026-12-19 20:48（UTC+8）
 本文件只镜像当前状态，不定义工作范围、阶段顺序、准入规则或授权；唯一执行依据为 `tasks/implementation/MAB/PLAN.md`。
 
 ## 当前权威文件
@@ -16,7 +16,7 @@
 - **第一阶段执行记录：** 308/308逐项记录已完成。
 - **第一阶段独立验收技术结论：** PASS_WITH_LIMITATIONS。D1三项分类/主线冲突已纠正；D2—D6已形成技术判断；CP-2至CP-5限制按证据保留。
 - **第一阶段正式收口：** OWNER_ACCEPTED（2026-12-19）；Owner已接受PASS_WITH_LIMITATIONS结论及报告披露的遗留限制。正式收口报告及第一阶段衔接矩阵中的历史处理分项标签/统计仅保留追溯用途，不作为第二阶段任务组织结构。
-- **第二阶段：** STARTED；准入READY_WITH_LIMITATIONS。首批G1/G2定点工作包已形成：WP-G1-01（STD-C07、STD-D01）；WP-G1G2-02（STD-D07、ADM-006）。ADM-004 OwnerReleaseConfirmation独立真源仍为SOURCE_UNRESOLVED / NOT_VERIFIED / HOLD；不得以control.owner_reviews、ReviewerDecision或Operator发布代替。详见：`tasks/results/MAB/MAB_第五步第二阶段G1_G2共享对象首批定点工作包编制与ADM004真源追溯报告_20261219_V0.1.md`。
+- **第二阶段：** STARTED；准入READY_WITH_LIMITATIONS。首批G1/G2定点工作包已形成：WP-G1-01（STD-C07、STD-D01）；WP-G1G2-02（STD-D07、ADM-006）。ADM-004专项追溯已完成：当前main及Supabase实际Schema均未发现独立OwnerReleaseConfirmation真源，正式发布函数缺少Owner终签门禁；设计适用范围/顺序仍有OWNER_DECISION_HOLD，真实运行NOT_VERIFIED。ADM-004作为WP-G1G2-02独立子项补充，不另建工作包。详见：`tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md`。
 - **第三阶段：** 第二阶段完成后进行独立复核、成果完整性核对和一次性交付准备。
 - **MAB最终交付：** 设计依据增量、工程定点整改依据、共享对象映射、依赖、责任专业、验收判据及证据限制，一次性交给本地执行方。
 - **实际施工：** 不属于MAB。由本地执行方接手后按STC-06既有管理体系组织实施。
@@ -24,6 +24,8 @@
 ## 当前执行任务
 
 当前活动阶段为MAB第五步第二阶段：以G1—G7共享工程对象组组织定点工作包，按实际需要形成设计依据补充和/或工程定点整改依据，并同步记录证据限制。G1/G2首批工作包已形成，详见：`tasks/results/MAB/MAB_第五步第二阶段G1_G2共享对象首批定点工作包编制与ADM004真源追溯报告_20261219_V0.1.md`。
+
+本次ADM-004专项追溯与处置依据编制已完成。本专项收口后不自动启动其他G2能力、G3工作包、第二阶段全局汇总或第三阶段独立复核。
 
 - 正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.1.md`（第6节现行任务组织规则已按PLAN V6.18更正；第一阶段验收结论、A/B/C历史统计及遗留限制保留）。
 - D1三项分类纠正：`tasks/results/MAB/MAB_第五步第一阶段D1三项分类与A_B整改主线冲突定点复核及技术裁决报告_20261219_V1.0.md`（历史纠偏证据；文件名保留原始命名，不构成现行第二阶段任务组织方式）。
@@ -46,5 +48,6 @@
 - 第二阶段准入核对表：`tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V1.0.md`（正文V2.1）。
 - Owner阶段成果确认单：`tasks/results/MAB/MAB_第五步第一阶段Owner最终签认清单_20261219_V1.0.md`（正文V2.1）。
 - G1—G7共享工程对象与整改依据范围映射：`tasks/results/MAB/MAB_第五步第一阶段CP-5_第二阶段首批STC06施工输入与阶段门核对报告_20261219_V1.0.md`（正文V2.1；第二阶段任务组织映射依据，不是STC-06施工派工单）。
+- ADM-004专项追溯与处置依据：`tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md`（工程缺口已确认；Owner产品规则和真实运行限制保留）。
 - 第一阶段独立验收问题、技术证据及各批次执行过程，分别读取上述报告引用的原始证据；按PLAN要求定向读取，不通读无关历史档案。
 

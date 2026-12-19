@@ -9572,3 +9572,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - STD-D01：StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`本地派生有限预检，权利/G4/G5由服务端投稿时校验；stages Route Blob `de1ebd3b9b40ecab2a20d2b11b738e4b9a427cb3`仅返回阶段摘要/gaps；submission Route Blob `fe9d3e3b412e0415b5f2406a7410a499ed2f80d9`调用submitWork；formalSubmit形成精确SubmissionSnapshot。整改重点为证据/原因投影，不另建预检真源。
 - STD-D07：保留publication.work_revisions、SubmissionSnapshot、ReviewerDecision、PublishedPointer及撤回记录分离；后端formal publication chain已有精确修订发布/撤回路径；Studio跨面状态投影不完整，生产E2E仍HOLD/NOT_VERIFIED。
 - 报告已更新至正文V0.3；本更正取代同一报告V0.2中关于ADM-006调用路径的早期描述。
+
+
+## 2026-12-19｜MAB第五步第二阶段ADM-004专项追溯与处置依据编制
+
+- **任务授权：** ADM-004 OwnerReleaseConfirmation独立治理问题专项追溯、设计依据充分性核验及工程定点整改依据编制；严格限于G2适用范围核对中的ADM-004，不启动其他G2/G3工作。
+- **基线：** PLAN V6.18 Blob `a9f4cfe10455f661015f7b7612c52122dbd5aac2`；起始main HEAD `5adc6e3e3c7b374f2912b12372c2294d9aacfe5f`；B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`；Admin规范V1.1 Blob `8d450b80587941fea26168f36cf63142d85b8a8a`。
+- **设计核验：** B3 §11.6.4—§11.6.6、Admin规范§4/§5/§9.3—§9.5、API_TOOL_CONTRACT §10.5、SECURITY_ACCESS_CONTRACT §12.3及Owner正式裁决均已定向读取。结论DESIGN_PARTIAL_WITH_OWNER_DECISION_HOLD：独立责任、对象链、身份分离和通用决策字段已有依据；适用范围、Owner=Creator触发条件、与Reviewer/Gate顺序及结果语义仍需最小设计补充。
+- **GitHub工程追溯：** 当前main递归树3970个路径；定向读取AdminWorkbench、admin-governance-tasks、admin-workspaces、formal-publication-chain、gate-review、publication、API-062/API-055、治理动作Route及相关Migration。Admin页面标明OwnerReleaseConfirmation未接入；Owner队列只读投影control.owner_reviews；未找到独立OwnerReleaseConfirmation服务/Route/Receipt。
+- **Supabase只读核验：** 项目mohen-cloud，ref `fwrhxddcpkibsnmddcfl`，ACTIVE_HEALTHY，PG17.11.0.002。实际Schema未发现OwnerReleaseConfirmation专用表/函数；control.owner_reviews 0行且无revision/snapshot/actor/authority字段；control.work_publication_decisions 8行；studio.submission_snapshots 5行；publication.editorial_decisions 5行；publication.publication_snapshots 3行；publication.published_pointers 6行。
+- **关键缺口：** 实际publication.publish_exact_revision只检查精确投稿、最新APPROVED editorial decision、Operator、当前G5及权利，不检查OwnerReleaseConfirmation；control.record_governance_action是通用动作账本，不是Owner终签。
+- **分类结论：** A不成立；B成立；C成立（有限设计歧义）；D成立（独立持久化决定及发布门禁缺失）；E仅对外部/未索引来源、迁移账本来源归因和真实运行回执保留有限NOT_VERIFIED。
+- **处置：** ADM-004作为WP-G1G2-02独立子项补充，不另建G2工作包；复用WorkRevision、SubmissionSnapshot、ReviewerDecision、Gate、PublicationSnapshot和唯一PublishedPointer；不把owner_reviews、work_publication_decisions、editorial_decisions或governance_actions冒充Owner终签。需要独立追加式Owner决定/Receipt；物理表/Route/Migration由STC-03后续获授权施工时确定，不在本轮预设。
+- **责任/验收：** 原专业责任STC-03；STC-06承担后续集成验收。报告列明精确Revision/Snapshot绑定、服务端Owner身份、授权、幂等、并发、不可变Receipt、发布失败关闭、Reviewer/Gate/Operator分离及正反场景。
+- **HOLD：** Owner终签适用范围、Reviewer/Gate顺序、Owner=Creator例外细则和决定结果语义为OWNER_DECISION_HOLD；迁移来源归因MIGRATION_PROVENANCE_NOT_VERIFIED；真实Owner端到端回执RUNTIME_NOT_VERIFIED。Supabase工具另报11张表RLS_DISABLED critical advisory，未执行任何RLS/GRANT变更，详情与SQL列于专项报告。
+- **正式报告：** `tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md`。
+- **本轮边界：** 未修改应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未运行测试/E2E/生产操作；未创建STC-06任务号/派工单；未修改PLAN V6.18。
+- **停止条件：** ADM-004专项依据编制完成；不自动启动其他G2能力、G3工作包、第二阶段全局汇总或第三阶段独立复核。
