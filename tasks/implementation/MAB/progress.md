@@ -9875,3 +9875,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **同步：** CURRENT更新为WP-G1-04；AUTHORITY_INDEX登记本报告并同步矩阵版本；progress追加本记录。
 - **执行边界：** 未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
 - **下一任务：** WP-G1-04（STD-008、DLG-008）ResearchTask状态、Checkpoint/Event及D链失败/恢复复核。
+
+
+## 2026-12-20｜MAB第五步第二阶段WP-G1-04本阶段必做事项复核与第四批闭环
+
+- **起始main HEAD：** 8cb938433bc63b941cc2ca8d80fee74fd4a6926d。
+- **权威依据：** PLAN V6.19；成果标准V1.2 §10.1—§10.7；TASK_EXECUTION_PROTOCOL V0.7；B3 V1.42 §11.5.11.3 B、§11.5.11.4、§11.5.11.7。
+- **继承报告：** WP-G1-04原V1.0 Blob cea5e8d4b07f5cc45c777df48eb0dc2d8505a50c。
+- **当前main代码证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；resume Route 888a91a9211c00ef780db2b4dc89206d20c937a9；status Route 1f46a2efbd5b45e49bdc5ab61ef4ff535824a545；events Route 9e1a9b8bb9890f4963479ca3408779fbb02405ee；production Route 178c077363a5a2b86b86186e800d012658d04f6f；studio-research.ts f0cdf9f3537be2b035af1b469ffbae58a1333a29；studio-production.ts bffb536b00e9da46b32dd3fd44c30984cdf4f87f；research_tasks Migration 1facb2b48a7bc5c22eb72acd17d32f5f6e930d60。
+- **核验发现：** UI无独立用户PAUSE/STOP入口；Task hold承载系统阻断，不能冒充用户暂停；Events API存在但前端未接入；D链已有精确Run/Gate/逐阶段恢复能力，但失败原因到责任/补正/下一步的统一投影不足。
+- **处置：** 上述差异均已有B3依据和精确整改落点；复用ResearchTask/Checkpoint/Event/Receipt/ProductionRun/Gate/Runner/Registry，不新建平行真源。
+- **正式结论：** WP-G1-04本阶段闭环，READY_WITH_LIMITATIONS；真实Owner、生产权限、Gate/Receipt、暂停/停止和D00—D05恢复E2E限制保留。
+- **正式报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-04本阶段必做事项复核与第四批闭环报告_20261220_V0.1.md；G1/G2准出矩阵更新为V1.4。
+- **同步：** CURRENT更新为WP-G1-05；AUTHORITY_INDEX登记本报告并同步矩阵版本；progress追加本记录。
+- **执行边界：** 未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
+- **下一任务：** WP-G1-05（STD-B03、STD-R13）Source/Original获取、来源版本、原件字节/存储及九动作权利视图复核。
