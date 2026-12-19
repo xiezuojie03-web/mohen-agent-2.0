@@ -8,7 +8,7 @@
 - **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.18。
 - **MAB第五步分类与成果标准：** `tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.0。
 - **唯一308项策略表：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- **第一阶段能力衔接矩阵：** `tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`。
+- **第一阶段能力衔接矩阵（历史证据，不是第二阶段派工/分组依据）：** `tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`。其中“责任施工主线”“步骤1.4准入状态/准入范围”“第二阶段处理建议”等列的A/B/C线别及建议仅供第一阶段历史追溯；不得用于第二阶段分组、派工、工作包分配、准入或现行统计，也不得机械映射G1—G7。第二阶段实际组织依据为PLAN V6.18规定的G1—G7共享工程对象组及组内定点工作包；能力级分类/证据仍从308项母集和策略总表读取。V0.8原件保留，不覆盖、不改写。
 - **B3唯一工程设计依据：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.42）。
 
 ## MAB第五步当前状态
