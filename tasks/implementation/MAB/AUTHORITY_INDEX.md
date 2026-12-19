@@ -183,7 +183,7 @@
 
 **已完成并经回读确认：**
 1. 步骤1.1—1.4执行记录308/308完整；17项FE状态字段纠错、分类统计复核、121项路径Blob/行号纠错等历史成果继续继承。
-2. 当前69项Mapping中60项完全验证、7项部分验证且带额外未验证引用、2项无已验证能力级边；历史60项中55项完全验证、5项含未验证额外引用。39项能力共有、30项仅当前、21项仅历史；21项历史独有中19项保留已验证边、2项仍有未验证引用；B3定义40个Mapping ID中8个未被当前/历史能力引用。
+2. 当前69项Mapping中63项完全验证、4项部分验证且带额外未验证引用、2项无已验证能力级边；当前4项PARTIAL为DLG-008、ADM-004、ADM-012、EXP-031；XWK-008、XWK-009、XWK-010已定点收敛为VERIFIED_EDGE_PRESENT。历史60项中55项完全验证、5项含未验证额外引用。39项能力共有、30项仅当前、21项仅历史；21项历史独有中19项保留已验证边、2项仍有未验证引用；B3定义40个Mapping ID中8个未被当前/历史能力引用。
 3. 78个共享工程路径均已确认当前main存在。StudioWorkbench由32项能力共同引用，首批已核实主要UI→API路径、Project/Asset专用Repository事务、DirectorPlan/WorkRevision及生产权限边界；32项能力级调用链和验收判据尚未全部闭合。
 4. Supabase全Schema只读核验发现11张墨痕业务表RLS关闭；直接权限探针未发现anon/authenticated/service_role/mohen_app_runtime对上述11表的直接表级CRUD权限，但RLS关闭仍为Critical纵深防御缺口。通用queryRows/run通过DATABASE_URL直连，生产实际登录角色/BYPASSRLS尚未证实。
 5. 生产DirectorPlan有public 21行、studio 3行、plan_id交集0；两表关系合同待专业确认，不合并、不删除、不回填。
