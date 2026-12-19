@@ -1,6 +1,6 @@
 # MAB第五步第二阶段｜G1 StudioWorkbench 32项能力与既有工作包覆盖映射核对报告
 
-版本：V1.0｜日期：2026-12-19（UTC+8）
+版本：V1.0（状态更新：WP-G1-09/10及DLG-009并入后）｜日期：2026-12-19（UTC+8）
 仓库/分支：xiezuojie03-web/mohen-agent-2.0 / main
 核对基线HEAD：e182af4e8579cc12ba4bf32624c0efa8b477e4cd
 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.18 §4.2—§4.3
@@ -8,19 +8,19 @@
 
 ## 1. 核对结论
 
-**G1的StudioWorkbench 32项能力尚未全部形成工作包依据；当前有8个工作包报告，其中WP-G1-01至WP-G1-08覆盖了大部分能力，但G1整体不能宣告完成。**
+**G1的StudioWorkbench 32项能力已全部映射至既有工作包、继承无新任务、交叉引用或明确HOLD；当前已形成WP-G1-01至WP-G1-10共10个G1工作包依据，DLG-009 FE子范围并入WP-G1G2-02。G1整体仍不能宣告完成。**
 
 本次只核对能力ID是否已有当前第二阶段工作包承接、是否属于继承无新任务、明确HOLD或尚未形成工作包。不重新审查32项的完整FE/BE/DATA/E2E实现，也不重做第四步分类。
 
 当前结论：
 
-- 已形成工作包依据：WP-G1-01、WP-G1-02、WP-G1-03、WP-G1-04、WP-G1-05、WP-G1-06、WP-G1-07、WP-G1-08。
+- 已形成工作包依据：WP-G1-01至WP-G1-10；另有G1/G2共享WP-G1G2-02承接STD-D07、ADM-006、ADM-004独立子项及DLG-009 FE子范围。
 - 尚需形成工作包：无新的G1独立工作包；DLG-009 FE-1至FE-4已并入既有WP-G1G2-02。G1整体仍受STD-B02/STD-005限制，G2范围仍需核对。
 - 继承无新任务：STD-002、STD-003、STD-004、STD-C11；既有E2E/生产限制继续保留。
 - 交叉引用覆盖：STD-C14由WP-G1-07的13类Asset浏览及WorkRevision/通用Asset分离边界承接；STD-R15分别由WP-G1-04（任务暂停/继续）和WP-G1-07（补证AssetRevision）承接。
 - 明确HOLD/不派工：STD-B02（Live Host受P1-02/E-04授权门限制）；STD-005（能力级B3设计依据映射不足，不能推定设计完整或直接派工）。
 
-因此，G1仍有3个待定点工作包/共享对象簇，以及2项受限能力；G2除首批WP-G1G2-02及ADM-004子项外，尚未完成整体工作包映射。
+因此，G1 32项能力不存在未归属的独立工作包，但STD-B02和STD-005仍为HOLD，且所有工程/生产限制继续保留；G2目前只识别出WP-G1G2-02一个共享对象工作包，仍需完成G2剩余范围映射。
 
 ## 2. 32项覆盖矩阵
 
@@ -74,13 +74,13 @@
 | WP-G1-05 | STD-B03、STD-R13 | BASIS_READY_WITH_LIMITATIONS |
 | WP-G1-06 | STD-R01、STD-R14 | BASIS_READY_WITH_LIMITATIONS |
 | WP-G1-07 | STD-R10、STD-R12、STD-R15补证、STD-R16；STD-C14交叉引用 | BASIS_READY_WITH_LIMITATIONS |
-| WP-G1-08 | STD-C09、STD-C13 | BASIS_READY_WITH_LIMITATIONS；含有限差异/影响范围设计补充；WorkRevision双链一致性HOLD |
+| WP-G1-08 | STD-C09、STD-C13 | BASIS_READY_WITH_LIMITATIONS；含有限差异/影响范围设计补充；WorkRevision正文/Studio修订内容双链一致性HOLD |
 
 ### 3.2 后续有效任务顺序
 
-1. **WP-G1-09｜认识工作面Claim/证据/解释比较共享对象链**：STD-I01、STD-I05、STD-I09。先核验Claim/Evidence/Entity/Relation真实读取、证据引用和DirectorPlan方向选择的职责边界。
-2. **WP-G1-10｜视觉叙事与MediaSelection共享对象链**：STD-C05。复用既有MediaSelection/候选/权利合同；当前HOLD不解除，不新增Provider或媒体权利。
-3. **G1/G2共享对象后续工作包｜DLG-009**：待G2正式发布链对应范围核对后，确定是否与OwnerReleaseConfirmation/发布资格共享同一工作包；不得重复WP-G1G2-02或ADM-004。
+- G1独立工作包：WP-G1-01至WP-G1-10均已形成依据；不再新增G1独立工作包，除非出现新证据或正式范围变更。
+- DLG-009 FE-1至FE-4已并入WP-G1G2-02，详见tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_DLG-009跨工作面候选正式成果投影范围补充_20261219_V1.0.md。
+- 下一项有效任务为G2剩余范围—工作包覆盖核对；不重复ADM-004，不启动G3—G7。
 
 STD-005不进入上述工作包，除非补齐能力级B3条款定位和设计依据充分性。STD-B02在P1-02/E-04授权未获准前不派发Live Host施工。
 
@@ -89,20 +89,20 @@ STD-005不进入上述工作包，除非补齐能力级B3条款定位和设计�
 - 当前308项策略总表Blob SHA：8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
 - 该CSV没有独立第二阶段WP执行状态字段；其能力分类、工程差异、处理策略与第一阶段step1_4历史准入字段承担不同职责。
 - step1_4_admission_status、step1_4_admitted_scope、step1_4_hold_or_limit保留第一阶段历史审查意义；不得将其中的旧线别/任务建议映射成G1—G7工作包，也不得作为当前工作包完成登记。
-- WP-G1-08已依据B3 V1.42 §11.5.4确认publication.work_revisions为正文真源、studio.work_revisions为资格封套；不将第一阶段step1_4字段中“私有fork/restore”表述作为当前施工合同。历史字段不改写。
+- WP-G1-08依据B3 V1.42 §11.5.10 S-04确定publication.work_revisions正文真源、studio.work_revisions资格封套目标；但ST-07迁移及WATCH读取仍有studio_beats/私有Revision内容路径，双链一致性保持HOLD，需STC-03/06本地核验。第一阶段step1_4历史字段不作为当前施工合同。
 - 本轮没有改变能力分类或策略，因此不修改308项CSV；工作包状态由各WP报告、progress.md、CURRENT.md及本映射报告同步。
 
 ## 5. 阶段状态与证据限制
 
 - 第二阶段仍为STARTED / READY_WITH_LIMITATIONS。
-- WP-G1-01至WP-G1-08均为设计/工程定点整改依据编制成果，不代表本地工程施工已完成。
+- WP-G1-01至WP-G1-10及WP-G1G2-02均为设计/工程定点整改依据编制成果，不代表本地工程施工已完成。
 - 未执行真实Owner E2E、生产DB/RLS/GRANT、Provider/Runtime或部署操作的工作包继续NOT_VERIFIED/NOT_RUN。
 - G229 G_HOLD_RETAINED、OWNER_DECISION_HOLD、MIGRATION_PROVENANCE_NOT_VERIFIED、RUNTIME_NOT_VERIFIED等按各报告继续保留。
-- G1整体尚未完成；G2整体尚未完成；G3—G7未启动。
+- G1整体尚未完成（STD-B02/STD-005 HOLD，工程/生产证据限制未解除）；G2目前仅识别WP-G1G2-02，剩余范围核对未完成；G3—G7未启动。
 - 本报告不启动第三阶段独立复核，不进行全局准出。
 
 ## 6. 下一任务
 
-**从WP-G1-09开始：** 以STD-I01、STD-I05、STD-I09为范围，核验真实Claim/Evidence/Entity/Relation对象、当前Studio读取链、证据与解释比较、用户选择回执及其与DirectorPlan A/B的边界；形成最小设计补充和/或工程定点整改依据。不得新建第二Claim图，不将模型解释自动升格为事实，不重做32项全量审计。
+**下一任务：G2剩余范围—工作包覆盖核对。** 以CP-5的G2定义“Admin治理/正式发布源端”为边界，核验Reviewer、Gate、OwnerReleaseConfirmation、Operator发布责任及Legacy/formal决策真源是否均由WP-G1G2-02承接；如无未归属对象，形成G2范围收口结论并保留ADM-004的OWNER_DECISION_HOLD、MIGRATION_PROVENANCE_NOT_VERIFIED、RUNTIME_NOT_VERIFIED。不得重做ADM-004专项，不新建重复工作包，不启动G3—G7。
 
 本报告只完成G1能力覆盖映射，不代表G1或第二阶段整体完成。
