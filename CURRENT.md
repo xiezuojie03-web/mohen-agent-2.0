@@ -1,11 +1,11 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；GitHub main HEAD（本次CURRENT镜像写入前核验）：`8403686288f9e9218201e1bf8cc08ab80a4b746e`。本文件是状态镜像，不定义施工顺序或授权。  
+代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；GitHub main HEAD（本次CURRENT镜像写入前核验）：`7fa512bca03f3b9c5c36f1cdd3d575ba8580e211`。本文件是状态镜像，不定义施工顺序或授权。  
 更新时间：2026-12-19（UTC+8）
 
-## 当前权威状态（PLAN V6.08）
+## 当前权威状态（PLAN V6.09）
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.08；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.09；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
 - **当前执行主线：** MAB第五步第一阶段剩余证据缺口定点续接。MAB整体仍服务STC-06；第二阶段实际施工统一回归STC-06任务管理，由STC-01—05既有专业责任方执行。
 - **阶段门结论：** 步骤1.1—1.4执行记录308/308完整；第一阶段独立验收仍HOLD；第二阶段准入NOT_READY。第二阶段实际施工未启动、未获本轮授权。本轮没有修改应用代码或生产数据库。
 - **唯一308项策略表：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，当前Blob SHA `aaddee7f0759393e9a3494e9bf9598d5fc4f8607`。该表仍是唯一能力状态权威，不建立第二套能力状态总表。
@@ -15,13 +15,13 @@
 - **分类基线：** 七类36/3/0/42/174/15/38，A/B/C=45/174/53，继承36；尚待Owner签认。STD-C07、STD-D01、STD-D07继续HOLD。
 - **步骤1.4顺序：** 8处相邻批次顺序差异中两处有明确回补记录，六处缺少充分依赖重排说明；ADM-004/006路径补证晚于步骤1.4，等待Owner接受偏差或要求定点重核。
 - **共享工程落点：** 142个不同路径引用中78个共享、64个单项；78/78路径存在性已确认。StudioWorkbench由32项能力共同引用；本轮进一步确认Project/Asset专用事务身份边界、13类资产Repository存在但资产抽屉未接入、结构化委托/U0及暂停/停止状态机证据不足、WorkRevision编辑/恢复接口契约错位、Live历史读取未接通。32项能力的STC责任、Schema及验收闭环仍未完成。
-- **DirectorPlan/WorkRevision关系：** `public.director_plans`21行、`studio.director_plans`3行，plan_id交集0、无同步Trigger；私有持久化函数为postgres Owner的SECURITY DEFINER、生产ACL NULL，当前应用未调用。实际投稿入口submitWork调用ensureStudioWorkQualification，在前置Run/G4/Projection/Original满足后直接INSERT studio.director_plans，再调用artifact_revision_for；生产函数仍映射public且Gate Authority受RLS无Policy阻断，返回NULL，资格链停在Plan G5之前。该函数不是跨步骤原子事务，Plan/Work封套可能在后续Gate失败后残留；重试只按plan_id/revision_id判断存在，不校验Project/Owner/Content绑定；H1/H2/H3与上游引用仍为简化构造。当前main Migration拟切换studio但生产未完整应用。当前应用未调用persist_private_work_revision，而是直接INSERT studio.work_revisions并设置formal_revision_id；formalSubmit确实调用persist_private_submission_snapshot；但当前admin decision Route只调用publishWork，formalDecide无当前API/Service调用点，Formal approve直接进入要求已有APPROVED decision的formalPublish，真实UI运营决策链缺失。生产studio.work_revisions现有5行formal_revision_id全NULL，尚无可识别的正式封套。另生产有5条submission_snapshot、5条EditorialDecision、3条PUBLIC publication_snapshot，但5条快照publication_eligible均false，3条PUBLIC快照均无published_pointer关联；published_pointers 6行中publication_id/studio_revision_id均为0。记录与无隔离保护的ST-08/ST-09脚本fixture精确匹配，不能作为真实UI/当前WATCH消费PASS。`publication.work_revisions`26行、`studio.work_revisions`5行，revision_id/work_id交集均为0、无同步Trigger。两组双表生命周期与唯一真源仍待Owner/专业责任方确认，不合并、不删除、不回填。
+- **DirectorPlan/WorkRevision关系：** public.director_plans 21行、studio.director_plans 3行，plan_id交集0；按KALC §19.1及main后续Migration 20261123130000，public.director_plans为正式正文权威、studio.director_plans为私有资格/引用封套。artifact_revision_for映射public符合后续设计，但Gate Authority虽有SELECT GRANT，public表RLS ON/0 Policy导致抽样plan_id的artifact_revision_for均返回NULL，资格链停在Plan G5之前。当前应用写public正文，投稿资格路径另写studio封套；生产21+3行零交集。persist_private_director_plan与persist_private_work_revision均为postgres Owner、SECURITY DEFINER、生产ACL NULL；mohen_gate_signer_m5_machine与mohen_d01_attestor_login具studio Schema USAGE及函数EXECUTE，超出仅app_runtime可执行的Migration意图；函数内部未绑定调用者Actor/Project Owner，当前应用未调用，不得接通。当前应用commitWorkRevision写publication.work_revisions，资格路径再写studio.work_revisions；生产publication 26行、studio 5行、revision_id交集0、studio formal_revision_id 0/5非空。formalSubmit调用persist_private_submission_snapshot；admin decision Route只调用publishWork，formalDecide无当前API/Service调用点，真实UI运营决策链缺失。另5条submission_snapshot、5条EditorialDecision、3条PUBLIC publication_snapshot中，5条快照publication_eligible均false、3条PUBLIC快照均无published_pointer关联；记录与无隔离保护脚本fixture精确匹配，不能作为真实UI/当前WATCH消费PASS。上述函数权限、Actor/Owner边界、Gate Authority RLS Policy、双层对象关系、正式运营链及生产记录来源均保持HOLD。
 - **生产RLS/权限：** 11张目标业务表RLS均OFF（9张有Policy定义但不生效、2张无Policy）。anon/authenticated/service_role/mohen_app_runtime对这11表无直接CRUD；mohen_gate_authority对control.artifact_content_columns、publication.work_revisions、studio.work_revisions有SELECT，并对control.consumption_blocks拥有DELETE/INSERT/REFERENCES/SELECT/TRIGGER/TRUNCATE/UPDATE七项权限且均带GRANT OPTION。另public.director_plans、public.explore_sessions、public.watch_sessions为RLS ON/0 Policy，anon/authenticated/service_role均有广泛表级GRANT；anon/authenticated仍受RLS约束，service_role有BYPASSRLS。Gate Authority对public.director_plans虽有SELECT GRANT，但RLS无Policy使control.artifact_revision_for实际返回NULL。不得把GRANT等同于行可读，也不得把Policy定义等同于生效。
 - **运行时数据库身份：** 专用Repository事务、通用queryRows/run和Machine Signer均复用DATABASE_URL连接池。mohen_m5_worker_login可SET ROLE app_runtime但不能SET ROLE machine_signer；mohen_d01_attestor_login可SET ROLE machine_signer但缺少public/publication/Project访问；已枚举LOGIN角色中只有postgres/supabase_admin能同时满足两种角色切换及广泛应用表访问。若生产Machine Signing开启，当前架构高度依赖BYPASSRLS管理连接；若用低权限专用连接则相应路径失败关闭。Vercel实际DATABASE_URL用户名未直接观测，仍NOT_VERIFIED。
-- **Migration账本：** 生产账本最新登记20261209140000；main中的20261114120000、20261114180000、20261114190000、20261210150000均未在账本登记。ST-08/ST-09两个脚本直接执行Migration SQL且不写ledger；其中两个写库脚本没有loopback/隔离库保护。生产对象存在不代表ledger已登记，须DB Owner追溯来源，禁止盲目重跑/补登记。
+- **Migration目录与生产ledger：** main有84个带版本号Migration SQL文件，生产ledger 50条，精确版本匹配19项；65个main文件无同版本登记、31个ledger版本在当前main无同版本文件。65项中58项早于ledger最新登记20261209140000、7项晚于该版本，其中5项文件名带dev/test语义；不能直接判定65项全部未执行。重点M5版本20261114120000/14150000/14180000/14190000/20261123120000/23130000/20261210150000均未登记但生产存在部分对象/效果。必须逐项区分未执行、已执行未登记、被后续版本替代、历史文件缺失、开发/测试专用或其他。详见Migration目录与生产账本全量对账报告V0.1；DB Owner追溯执行来源，禁止盲目重跑/补登记。
 - **第三步11领域：** P03自身16项仍为范围级引用（其中7项另有P06/P07精确引用）；P04/P05/P11无可验证精确能力ID；P08/P10存在跨文件范围冲突；P09仅摘要级关联，68条RUNNING为候选Supabase观测，Vercel生产应用DB映射未证。原生产状态、HOLD及G0—G5专业Gate限制不变。
-- **Owner待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、DirectorPlan/WorkRevision双表关系、persist_private_director_plan调用与权限边界、Gate Authority对consumption_blocks七项含GRANT OPTION的权限范围、artifact_revision_for在RLS无Policy下返回NULL的Gate影响、Producer/Runtime/Attestor连接池与角色切换合同、Vercel实际数据库身份、publication_eligible是否为强制发布Gate、3条PUBLIC快照缺少指针的历史原因、无隔离保护脚本与Migration ledger修复方式及第一阶段正式收口签认。Mapping剩余6项不具备直接边的结论按证据保持，不需要Owner替代技术判断；如需改变其Mapping责任范围，再另行提出设计决策。清单V0.4见下方索引。
-- **下一正式任务：** 按PLAN V6.08既定顺序继续StudioWorkbench 32项能力剩余调用链及验收闭环，按共享工程对象聚合核验Handler/API/Service/Repository/Schema、身份权限、事务边界、状态转换和恢复路径；随后继续其他共享工程对象。之后推进第三步11领域映射精度、六处批次顺序及策略总表一致性复核。Mapping本轮直接边收敛已写回；6个未建立直接边的Mapping ID继续保留证据限制，不为补齐而造边。Studio正式发布链、ST08/ST09历史脚本、生产权限及Migration账本发现继续保留为第一阶段工程整改/HOLD，不重复重做。所有实际施工仍回归STC-06既有任务管理；完成专业证据闭合及Owner签认后，再判断第一阶段收口与第二阶段准入。
+- **Owner/专业待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、DirectorPlan正文/Studio封套关联、Gate Authority读取public正文的RLS Policy、persist_private_director_plan/persist_private_work_revision的EXECUTE最小权限与Actor/Owner边界、Gate Authority对consumption_blocks七项含GRANT OPTION的权限范围、Producer/Runtime/Attestor连接池与角色切换合同、Vercel实际数据库身份、publication_eligible是否为强制发布Gate、3条PUBLIC快照缺少指针的历史原因、65个main未登记Migration与31个ledger-only版本的全量历史对账、无隔离保护脚本和第一阶段正式收口签认。Mapping剩余6项无直接边按证据保持，不需要Owner替代技术判断；如需改变其Mapping责任范围，再另行提出设计决策。清单V0.6见下方索引。
+- **下一正式任务：** 按PLAN V6.09既定顺序继续StudioWorkbench 32项能力剩余调用链及验收闭环，按共享工程对象聚合核验Handler/API/Service/Repository/Schema、身份权限、事务边界、状态转换和恢复路径；随后继续其他共享工程对象。之后推进第三步11领域映射精度、六处批次顺序及策略总表一致性复核。Mapping本轮直接边收敛已写回；6个未建立直接边的Mapping ID继续保留证据限制，不为补齐而造边。Studio正式发布链、ST08/ST09历史脚本、生产权限及Migration账本发现继续保留为第一阶段工程整改/HOLD，不重复重做。所有实际施工仍回归STC-06既有任务管理；完成专业证据闭合及Owner签认后，再判断第一阶段收口与第二阶段准入。
 
 ### 当前有效报告索引
 - 第一阶段独立验收与第二阶段准入综合报告（阶段性基线）：`tasks/results/MAB/MAB_第五步第一阶段独立验收与第二阶段启动准入审查报告_20261219_V0.2.md`
@@ -35,7 +35,10 @@
 - Studio正式资格链调用路径与生产Gate阻断：`tasks/results/MAB/MAB_第五步第一阶段Studio正式资格链调用路径与生产Gate阻断定点复核报告_20261219_V0.1.md`
 - ST08/ST09生产数据与历史脚本来源核验：`tasks/results/MAB/MAB_第五步第一阶段ST08_ST09生产数据与历史脚本来源定点核验报告_20261219_V0.1.md`
 - Studio共享工程对象报告SHA/DirectorPlan Gate Grant差异勘误：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1勘误.md`
-- Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.4.md`
+- Studio私有持久化函数权限与Gate资格阻断增量复核：`tasks/results/MAB/MAB_第五步第一阶段Studio私有持久化函数权限与Gate资格阻断增量复核报告_20261219_V0.1.md`。
+- Supabase生产Migration目录与账本全量对账：`tasks/results/MAB/MAB_第五步第一阶段Supabase生产Migration目录与账本全量对账报告_20261219_V0.1.md`。
+- Mapping母集口径与11领域精度报告V0.1勘误：`tasks/results/MAB/MAB_第五步第一阶段Mapping母集口径与11领域交接精度定点复核报告_20261219_V0.1勘误.md`。
+- Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.6.md`。
 - A/B/C准备报告数字勘误：`tasks/results/MAB/MAB_第五步第二阶段ABC施工范围与STC06任务映射准备报告_20261219_V0.1勘误.md`
 
 ## 不可变设计与工程基线
