@@ -9921,3 +9921,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 同步：CURRENT更新为WP-G1-07；AUTHORITY_INDEX登记本报告并同步矩阵版本；progress追加本记录。
 - 执行边界：未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
 - 下一任务：WP-G1-07（STD-R10、STD-R12、STD-R15补证、STD-R16）13类Asset分类/查看、观察/笔记、补证版本关联及研究成果归档复核。
+
+
+## 2026-12-20｜MAB第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环
+
+- 起始main HEAD：14a005bb79ab9575e88d37daeb99d2b98f642059。
+- 权威依据：PLAN V6.19；成果标准V1.2 §10.1—§10.7；TASK_EXECUTION_PROTOCOL V0.7；B3 V1.42 §11.5.11.3 B/D、§11.5.11.4、§11.5.11.7。
+- 继承报告：WP-G1-07原V1.0 Blob 226b915c9329a66500b023123dc4caa41438f922。
+- 当前main代码证据：Asset API 3e2720d3648262b4fb322f1cfd5ffd7c409220b8；studio-asset-repository.mjs ba22cff59f0da30ebebe5cf904586230bcbdc65b；StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；studio-research-read.ts e1fa8bdf23076e275fff129212e2561fb200581c；research-read Route eced1a98e9b53e3d9787fe58fb59cbcd9d75d444；Asset Migration 09dff5192c36fee5648c5006c923f428f3e0fac3。
+- 核验发现：13类Asset、不可变Revision、CAS、引用解析、history/UseEvent及research_collection已存在；StudioWorkbench没有调用Asset GET或research-read POST；assets POST未透传origin_task_id/origin_task_snapshot；没有用户观察编辑和research_collection主动保存入口。
+- 处置：Studio资产抽屉接线、L1阅读笔记与用户观察编辑、补证Task快照绑定、research_collection归档均形成精确整改依据；复用既有Asset/Task/Source/Revision真源。
+- 正式结论：WP-G1-07本阶段闭环，READY_WITH_LIMITATIONS；真实Owner/Asset/生产Migration/RLS/GRANT/E2E限制保留。
+- 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md；G1/G2准出矩阵更新为V1.7。
+- 同步：CURRENT更新下一任务WP-G1-08专项HOLD追溯；AUTHORITY_INDEX登记本报告并同步矩阵版本；progress追加本记录。
+- 执行边界：未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
+- 下一任务：WP-G1-08专项HOLD追溯与定点整改依据编制。
