@@ -202,3 +202,55 @@ ACL NULL意味着函数仍沿用默认PUBLIC EXECUTE权限；当前schema USAGE�
 6. 本批未执行任何生产写操作；后续任何修复均需另行专项授权，实际施工回归STC-06既有体系。
 
 本报告不改变MAB第一阶段定义，不更新308项策略状态，不启动第二阶段实际工程施工。
+
+
+## 9. 连接角色拓扑补充：通用DATABASE_URL与Machine Signer共用连接池
+
+### 9.1 当前源码的连接复用事实
+
+生产部署源码中的packages/data-access/src/node-pg-client.mjs只读取process.env.DATABASE_URL创建单一Node PG Pool：
+- queryRows/queryValue/pgRun均使用该Pool；
+- createAppTransaction从该Pool取连接并SET LOCAL ROLE mohen_app_runtime；
+- studio-formal-qualification.ts中的machineDecide也从同一个getNodePgPool取连接，并SET ROLE mohen_gate_signer_m5_machine；
+- machineDecide没有读取MOHEN_GATE_MACHINE_DATABASE_URL，也没有创建独立的机器签发连接池。
+
+Vercel项目环境变量元数据中存在MOHEN_PRIVATE_WORKER_DATABASE_URL、MOHEN_PRODUCER_DATABASE_URL、MOHEN_GATE_MACHINE_DATABASE_URL等专用变量名；本批没有读取任何连接串/密钥值。当前被审查的Node PG连接工厂没有使用上述专用变量。
+
+### 9.2 生产LOGIN角色拓扑
+
+生产全部LOGIN角色与关键权限探针显示：
+
+| LOGIN角色 | BYPASSRLS | app_runtime成员 | machine_signer成员 | 关键可见性 |
+|---|---:|---:|---:|---|
+| mohen_m5_worker_login | false | true（NOINHERIT） | false | 默认不继承app_runtime；无public/publication/studio/control schema USAGE |
+| mohen_d01_attestor_login | false | false | true | 可读部分Gate/Studio对象；无publication、public及studio.projects访问 |
+| mohen_m5_producer_login | false | false | false | 仅有mohen_producer成员关系，缺少上述应用数据表访问 |
+| mohen_gate_signer_m5_machine | false | false | true（自身） | 可执行机器签发函数，但缺少应用正文/Project表访问 |
+| postgres | true | true | true | 对所需Schema/表可见，并可切换两种角色 |
+| supabase_admin | true | true（超级用户） | true（超级用户） | 超级用户，可切换两种角色 |
+
+另有supabase_etl_admin、supabase_read_only_user具BYPASSRLS，但不具machine_signer成员关系；前者属于ETL管理角色，后者为只读角色，均不能替代当前代码所需的双角色切换。
+
+mohen_app_runtime自身虽有studio/control schema USAGE，但没有public/publication schema USAGE，也没有control.production_runs和control.gate_audits的SELECT。它不能单独执行ensureStudioWorkQualification中全部通用queryRows查询。mohen_m5_worker_login的NOINHERIT意味着即使它是app_runtime成员，普通queryRows也不会自动继承该角色；只有显式SET ROLE的专用事务才取得app_runtime权限。
+
+### 9.3 对Vercel运行时身份的判断
+
+当前源码将通用应用SQL、Project/Asset专用事务及Machine Signer切换都绑定到同一个DATABASE_URL连接池。按生产现有LOGIN角色与权限拓扑：
+- mohen_m5_worker_login可以切换app_runtime，但不能切换machine_signer，且通用queryRows默认不切换app_runtime；
+- mohen_d01_attestor_login可以切换machine_signer，但不能切换app_runtime，且缺少public/publication正文访问；
+- 现有其他专用登录角色也不具备完整的应用数据访问与Machine Signer双重能力；
+- 在已枚举的LOGIN角色中，只有postgres或supabase_admin能够同时满足当前代码所需的两种角色切换和广泛应用表访问。
+
+因此，若生产MOHEN_GATE_MACHINE_SIGNING_ENABLED=true且当前Machine Signer代码路径实际运行，当前单一DATABASE_URL设计在现有角色拓扑下高度依赖postgres/supabase_admin级连接；若DATABASE_URL使用专用低权限worker/attestor角色，则相应通用查询或SET ROLE步骤会失败关闭。若Machine Signer未启用，Studio资格链也会因machine_signing_isolation_required失败关闭。
+
+本批未读取Vercel DATABASE_URL的秘密值，pg_stat_activity也未观察到可归因于Vercel的连接；所以实际配置的登录用户名仍标记NOT_VERIFIED。上述是由源码连接复用和生产角色权限矩阵支持的高置信架构推断，不冒充运行时直接观测。
+
+### 9.4 验收影响
+
+这项发现把“Vercel实际数据库角色待验证”进一步收敛为明确的架构问题：
+1. 不能把Project/Asset专用事务的SET LOCAL ROLE app_runtime安全边界外推到通用queryRows/run。
+2. 当前同一个DATABASE_URL同时承担业务查询与机器签发角色切换，未体现Producer/Attestor连接隔离。
+3. 若最终确认使用postgres/supabase_admin，则业务访问实际依赖BYPASSRLS管理连接；RLS关闭表及RLS ON/0 Policy表的纵深防御风险不能被应用层guard掩盖。
+4. Vercel已配置的专用MOHEN_GATE_MACHINE_DATABASE_URL没有在本批审查的Node PG连接工厂中被使用，需确认是否为配置遗留或代码接线缺失。
+
+第一阶段安全验收保持HOLD。Owner/DB/Security责任方需明确Producer、App Runtime、Gate Attestor各自连接池及角色切换合同；不得在本轮修改环境变量、连接串、GRANT或部署。
