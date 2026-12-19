@@ -9425,3 +9425,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **重点Migration增量：** 七个M5版本（20261114120000、14150000、14180000、14190000、20261123120000、23130000、20261210150000）生产ledger均未登记；相关对象/Policy存在与Migration来源归因是不同问题。生产Studio/Publication多表RLS OFF但Policy定义存在，Policy不生效；既有Gate、ACL和双对象配对HOLD保持。
 - **边界：** 全程只读；未读取Secret、未执行DDL/DML、Migration、GRANT/REVOKE、配置修改或部署；未改变第一阶段HOLD/第二阶段NOT_READY。
 - **下一任务：** 静态追溯当前main数据库连接工厂及环境变量引用；若实际运行身份仍无证据，保持NOT_VERIFIED。随后对七个重点Migration逐文件归因，不重做已完成的环境变量/连接快照，不补登记、不重跑。
+
+
+## 2026-12-19｜数据库连接工厂与Vercel环境变量静态链定点复核
+
+- **正式报告：** \`tasks/results/MAB/MAB_第五步第一阶段数据库连接工厂与Vercel环境变量静态链定点复核报告_20261219_V0.1.md\`；创建提交 \`49fd9b2367a6c6cb04b7c6a05c37f5759dd78e48\`。
+- **静态链：** \`@mohen/data-access\`包入口为\`packages/data-access/src/index.mjs\`；Vercel无本地psql时，\`queryRows/run\`进入\`node-pg-client.mjs\`的Node PG Pool；Pool读取\`process.env.DATABASE_URL\`，未设置即抛错，未见\`SET ROLE/SET LOCAL ROLE\`。
+- **部署代码对照：** 最近READY生产部署SHA \`7c301d1496083bfec0f6b0be48b0950047ce1bb1\`中的\`index.mjs\`与\`node-pg-client.mjs\` Blob SHA均与当前main一致，说明该部署对应通用连接代码相同；但其历史部署环境快照无法由当前项目变量清单还原。
+- **环境变量对照：** 当前项目级production清单不存在\`DATABASE_URL\`、\`MOHEN_DATABASE_PASSWORD\`、\`MOHEN_DATABASE_CA_CERT\`、\`MOHEN_DB_DRIVER\`；存在三个专用URL变量。已审查的通用Pool文件未读取这三个专用URL。不能据此推断全仓库无独立连接模块。
+- **结论：** 当前项目配置与通用连接代码存在明确变量契约不匹配；若部署没有其他注入来源，通用Node PG路径会因缺少DATABASE_URL失败。历史部署环境和实际生产登录角色仍NOT_VERIFIED，不作绝对运行失败结论。
+- **边界：** 只读静态核验；未解密Secret、未发起生产探针、未改配置/代码/数据库/部署；第一阶段HOLD、第二阶段NOT_READY保持。
+- **下一任务：** 只读追溯三个专用URL变量全仓库引用点及独立连接工厂，并追溯最近READY部署的环境变更/运行身份证据；不得重复通用Pool分析、不得解密Secret。随后按既定顺序进行七个重点M5 Migration逐文件来源归因。
