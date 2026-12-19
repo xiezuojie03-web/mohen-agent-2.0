@@ -9550,3 +9550,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 正式收口验收报告V1.0已将CP-5和Owner签认清单链接统一指向各自最终V1.0文件；commit `ff7e728ec16ef26a08c3048d9b3fd5bf13266db4`。
 - CURRENT.md的main HEAD镜像字段已刷新；commit `2596ad122aed992441c219c3d19febfa0f5c6130`。
 - 本次最终交付路径以CURRENT.md顶部有效报告索引和正式收口验收报告V1.0为准；历史V0.x保留为过程版本。
+
+
+## 2026-12-19｜MAB第五步第二阶段启动与首批定点核验
+
+- Owner确认：接受第一阶段PASS_WITH_LIMITATIONS及披露限制；第一阶段正式收口；第二阶段按既有授权启动。
+- 依据：PLAN V6.17 §4.2；PLAN Blob `be9a23fd134b929ded7bb42f12bf682736ebfb13`；执行协议V0.5 Blob `de0c191c44877294e09977efef06fb0512f97a41`。
+- 设计依据：B3 V1.42 Blob `7a82f6410396a44193484311eafc095c3b4c95ee`。
+- STD-C07：StudioWorkbench `68369dce2026a6d193e994c1450b97eb5f8b9007`；beat-order Route `a4e90da3f12274c4a8259fb5636b1015b505372e`；studio-director `9255fb5db8b26596b04df3bdd04be5a323684db3`。结论：设计完整，FE结构排序交互缺失，既有CAS重排API/服务可复用；形成B线定点依据。
+- ADM-006：API-055 Route `92990033134d2f11bf3a1c88493a103a41ee890d`调用publishWork/rejectWork；formalDecide存在于formal-publication-chain.ts Blob `4962b42216ca79705d8a575953745875937ab527`，但API-055未接入。确认该入口调用链差异；全仓其他调用方及权限/Receipt仍待核验。
+- ADM-004：OwnerReleaseConfirmation独立真源/服务/Receipt当前仍SOURCE_UNRESOLVED/NOT_VERIFIED；不推断不存在，不编造落点。
+- 报告：`tasks/results/MAB/MAB_第五步第二阶段启动及首批工程定点依据编制报告_20261219_V0.1.md`（正文V0.2）。
+- 本轮未修改应用代码、数据库、Schema/Migration、权限、Storage、Runtime、生产数据、环境变量或部署；未运行测试/E2E/生产操作。
+- 下一动作：继续追溯formalDecide调用方与ADM-004真实数据/服务链；定点复核STD-D01/D07并按共享工程对象合并整改依据。
