@@ -1,0 +1,182 @@
+# MAB第五步第一阶段｜Supabase生产Migration目录与账本全量对账报告
+
+日期：2026-12-19（UTC+8）
+仓库：`xiezuojie03-web/mohen-agent-2.0` / `main`
+审查基线HEAD：`4e3441fc9a74cf33238b7fd6efaea3a9a9b28ebb`
+生产项目：Supabase `mohen-cloud`（project id `fwrhxddcpkibsnmddcfl`）
+范围：对main当前`supabase/migrations`中全部带14位时间戳的SQL文件与生产`supabase_migrations.schema_migrations`账本做版本号全量对账。只读，不执行/补登记/回滚/修复任何Migration。
+
+## 1. 核心结论
+
+当前main迁移目录与生产Migration ledger**不能按版本号一一追溯**：
+
+| 对账项 | 数量 |
+|---|---:|
+| main当前带版本号Migration SQL文件 | 84 |
+| 生产ledger登记版本 | 50 |
+| 版本号完全匹配 | 19 |
+| main文件存在、ledger无同版本登记 | 65 |
+| ledger有登记、main无同版本文件 | 31 |
+| ledger最新登记版本 | 20261209140000 |
+| ledger最早登记版本 | 20261102094218 |
+
+65个main文件中：
+- 58个版本号早于生产ledger最新登记版本20261209140000，但账本没有同版本登记；
+- 7个版本号晚于ledger最新登记版本，可能属于尚未部署的后续Migration，但不能仅凭日期断定；
+- 其中5个文件名明确带有dev/test语义：`20261107211000_mab_m3_local_owner_gate_signer.sql`、`20261116173500_mab_m5_dev_private_original_bucket.sql`、`20261117020000_mab_m5_dev_machine_login_roles.sql`、`20261210130000_publication_test_mode.sql`、`20261210140000_retire_publication_test_mode.sql`。它们是否允许进入生产，需按文件内容和Owner批准范围分类，不能自动作为普通生产Migration处理。
+- 31个ledger-only版本在当前main迁移目录没有精确同版本文件；可能是历史文件移除/改名、旧版本基线、手工操作或迁移目录重构结果，尚不能归因。
+
+**重要限定：** “main文件没有同版本ledger登记”不等于“生产未执行”；“ledger有版本但main无文件”也不自动等于生产错误。生产Schema可能由不同版本、手工SQL或等效变更形成。只有逐项核对Migration文件内容、生产对象/函数/Policy/GRANT/Schema、执行来源与历史日志后，才能分类为未执行、已执行未登记、被后续版本替代、历史文件缺失、开发/测试专用或其他。
+
+## 2. 重点M5对象的交叉证据
+
+下列重点版本均没有生产同版本登记：
+- `20261114120000_mab_m5_director_plan.sql`
+- `20261114150000_mab_m5_st07_work_revision.sql`
+- `20261114180000_mab_m5_st08_submission_snapshot.sql`
+- `20261114190000_mab_m5_st09_editorial_publish_withdraw.sql`
+- `20261123120000_mab_m5_st05_st07_project_and_body_authority.sql`
+- `20261123130000_mab_m5_director_plan_formal_body_authority.sql`
+- `20261210150000_grant_gate_authority_studio_work_revision_read.sql`
+
+生产中却存在对应对象/效果的部分证据：
+- studio.director_plans、studio.persist_private_director_plan及studio.persist_private_work_revision存在；
+- public.director_plans与studio.director_plans均存在，当前artifact_revision_for('director_plan')映射public；
+- Gate Authority对studio.work_revisions的SELECT权限已存在；
+- ST08/ST09相关表、函数和数据存在，但历史数据与无隔离保护脚本fixture精确匹配，不能据此认定是真实UI业务验收。
+
+因此，Migration文件、ledger和当前Schema至少存在部分不一致。不能把“对象已存在”当作“迁移按正式版本执行并登记”的证据。
+
+## 3. 全量差异清单
+
+### 3.1 main文件存在、ledger无同版本登记（65项）
+
+```text
+20261102140000_mab_m2_private_originals.sql
+20261102145410_mab_m2_evidence_bridge.sql
+20261103095024_mab_web_session_revocation.sql
+20261103143451_mab_m2_private_text_reading.sql
+20261103234154_mab_m3_gate_service_auth.sql
+20261104013351_mab_m4_execution_controls.sql
+20261105110000_mab_m5_studio_research_read.sql
+20261107120000_mab_m2_private_scanned_page.sql
+20261107160000_mab_m2_1_producer_run_progress.sql
+20261107200000_mab_m5_d02_d05_private_candidates.sql
+20261107210000_mab_m3_private_gate_candidate_submission.sql
+20261107211000_mab_m3_local_owner_gate_signer.sql
+20261107220000_mab_m5_machine_rule_reviewer.sql
+20261107230000_mab_m2_private_source_registration_source_revision.sql
+20261107240000_mab_m5_claim_revision_artifact_read_policy.sql
+20261108110000_mab_m5_source_rights_actions.sql
+20261109120000_mab_m5_artifact_content_revision.sql
+20261110100000_mab_gate_audits_rls.sql
+20261110110000_mab_d00c_source_discovery_ledger.sql
+20261110120000_mab_d00c4_remaining_stages.sql
+20261110140000_mab_d00_y02_registration_locator.sql
+20261110150000_mab_d00c5_method_revalidation.sql
+20261110160000_mab_d00_y04_original_provider_trace.sql
+20261113150000_mab_m5_reviewer_scope_follows_candidates.sql
+20261113160000_mab_gate_scope_rule_for_studio_projects.sql
+20261113170000_mab_m5_d02_text_plain_observation.sql
+20261113190000_mab_m5_d04_meaning_finding_generalize.sql
+20261114120000_mab_m5_director_plan.sql
+20261114150000_mab_m5_st07_work_revision.sql
+20261114180000_mab_m5_st08_submission_snapshot.sql
+20261114190000_mab_m5_st09_editorial_publish_withdraw.sql
+20261114210000_mab_m5_claim_revision_artifact_revision.sql
+20261114220000_mab_m5_restore_registered_content_revision.sql
+20261116080000_m5_k3_gate_function_acl_owner_fix.sql
+20261116173500_mab_m5_dev_private_original_bucket.sql
+20261117010000_mab_m5_scoped_producer_run_progress.sql
+20261117020000_mab_m5_dev_machine_login_roles.sql
+20261117080000_mab_web_password_recovery.sql
+20261118025600_m5_scoped_formal_project_gate_read.sql
+20261118130000_m5_repair_historical_run_status_incident.sql
+20261119110000_m5_private_source_rights_projection.sql
+20261120084600_d00_execution_grant_journal.sql
+20261120110300_d00_preview_service_login_roles.sql
+20261120150000_d01_resume_grant_journal.sql
+20261121060000_d01_resume_journal_reissue.sql
+20261122130000_d02_resume_grant_journal.sql
+20261122140000_d02_resume_journal_reissue_expired.sql
+20261122170000_m5_effective_rights_projection.sql
+20261122180000_d03_resume_grant_journal.sql
+20261122190000_artifact_revision_claim_revision.sql
+20261122200000_g3_reviewer_changes_read.sql
+20261122210000_d04_resume_grant_journal.sql
+20261122230000_d05_resume_grant_journal.sql
+20261123120000_mab_m5_st05_st07_project_and_body_authority.sql
+20261123130000_mab_m5_director_plan_formal_body_authority.sql
+20261208120000_personal_01_identity_principal_mapping.sql
+20261208121000_personal_02_grant_and_audit.sql
+20261208122000_personal_03_personal_objects.sql
+20261210120000_gate_qualification_content_bound_validity.sql
+20261210130000_publication_test_mode.sql
+20261210140000_retire_publication_test_mode.sql
+20261210150000_grant_gate_authority_studio_work_revision_read.sql
+20261210160000_gate_long_term_qualification.sql
+20261211100000_admin_14_access_governance.sql
+20261211110000_admin_13_quality_rules_and_actions.sql
+```
+
+### 3.2 ledger有登记、main无同版本文件（31项）
+
+```text
+20261102094218
+20261102095611
+20261102104020
+20261102105829
+20261116064007
+20261116064636
+20261116095629
+20261116095936
+20261116100044
+20261116100126
+20261116100133
+20261116100141
+20261116101440
+20261116121153
+20261116122301
+20261116230714
+20261116234913
+20261117010309
+20261117030122
+20261117172439
+20261118113540
+20261118113649
+20261118113658
+20261118113706
+20261118113714
+20261118113721
+20261118113729
+20261119004253
+20261119120000
+20261120013721
+20261120045054
+```
+
+## 4. 本次审查限制
+
+- 本次仅对版本号进行全量目录/ledger对账，没有对65个文件逐个执行内容哈希等价匹配，也没有逐个核对生产Schema对象。
+- 生产ledger中31个无当前文件版本，尚未从Git历史、归档、部署日志或Supabase审计日志恢复原始文件。
+- 5个文件名包含dev/test语义，但未逐一裁定是否完全不应进入生产。
+- 没有读取任何数据库密码、连接串或部署Secret；未执行任何写操作。
+- 19个版本号匹配也仅证明登记版本名相同，不证明迁移SQL内容与当前main文件完全一致，更不证明其后没有手工漂移。
+
+## 5. 必须继续的逐项闭环
+
+1. 将65个main未登记文件按时间、业务域、dev/test标记和生产Schema证据分组，逐项确定是否应执行、是否已由其他版本替代、是否已人工执行、是否仅开发/测试。
+2. 对31个ledger-only版本追溯Git历史、旧迁移文件、部署记录和执行来源，恢复对应文件或明确历史归档指针。
+3. 对19个同版本文件做内容/Blob/生产对象核对，不能把版本号匹配等同于内容一致。
+4. 优先核验M5/ST08/ST09与Studio安全函数相关版本，尤其REVOKE/GRANT、RLS/Policy、Gate Authority读取、DirectorPlan/WorkRevision正式正文与封套、Migration ledger。
+5. DB Owner明确唯一修复路径：是否通过新前向Migration纠偏、补充历史归档、建立等效变更记录或其他经批准方式；不得直接补登记或重跑旧Migration掩盖历史。
+6. 对每个拟整改版本，先在隔离环境验证幂等、权限、数据影响、回退与真实应用路径，再由Owner另行授权。
+
+## 6. 对MAB阶段门的影响
+
+- Migration账本不能作为当前Schema的完整、可重放权威历史；相关生产权限、RLS、函数和对象生命周期的验收继续HOLD。
+- 第一阶段独立验收继续HOLD；第二阶段NOT_READY。
+- 不改变唯一308项策略总表、能力分类、A/B/C范围或既有STC专业责任。
+- 本报告不授权任何生产Migration、DDL、RLS/GRANT、数据回填、函数接线、Runtime或部署修改。
+
+**本报告为全量版本号对账，不是Migration执行授权或生产修复方案。**
