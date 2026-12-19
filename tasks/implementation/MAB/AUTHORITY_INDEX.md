@@ -166,11 +166,11 @@
 - 第一阶段仍HOLD、第二阶段仍NOT_READY；本报告和策略表修复不构成Owner阶段确认或第二阶段启动授权。
 
 
-### 4.6 当前最新状态｜MAB第五步第一阶段剩余证据缺口定点续接（PLAN V6.10）
+### 4.6 当前最新状态｜MAB第五步第一阶段剩余证据缺口定点续接（PLAN V6.11）
 
 **当前结论：第一阶段尚未正式收口；第二阶段准入NOT_READY。** 本轮继续独立证据核验和文档写回，不重复步骤1.1—1.4、308项准入、87项B3分类或65/60项Mapping全量分析；未启动第二阶段实际工程施工。
 
-- 当前唯一PLAN：`tasks/implementation/MAB/PLAN.md` V6.10。
+- 当前唯一PLAN：`tasks/implementation/MAB/PLAN.md` V6.11。
 - 当前分类/准入标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，当前Blob SHA `aaddee7f0759393e9a3494e9bf9598d5fc4f8607`。策略表仍是唯一能力状态权威。
 - 当前衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`，Blob SHA `f082542c269de97489dd690a021865d866ec5b80`。
@@ -183,6 +183,7 @@
 - Studio正式资格链调用路径与生产Gate阻断：`tasks/results/MAB/MAB_第五步第一阶段Studio正式资格链调用路径与生产Gate阻断定点复核报告_20261219_V0.1.md`
 - ST08/ST09生产数据与历史脚本来源核验：`tasks/results/MAB/MAB_第五步第一阶段ST08_ST09生产数据与历史脚本来源定点核验报告_20261219_V0.1.md`
 - Studio共享工程对象报告SHA/DirectorPlan Gate Grant差异勘误：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1勘误.md`。
+- Studio ResearchTask/U0/事件时间线与暂停停止边界定点复核：`tasks/results/MAB/MAB_第五步第一阶段StudioResearchTask_U0事件时间线与暂停停止边界定点复核报告_20261219_V0.1.md`。U0—U4真实存在；ResearchEvent API存在但UI未接线；没有独立暂停/停止入口。
 - Studio资产Repository与API接线边界定点复核：`tasks/results/MAB/MAB_第五步第一阶段Studio资产Repository与API接线边界定点复核报告_20261219_V0.1.md`。13类资产Repository及GET/POST API存在，使用app_runtime Owner事务；StudioWorkbench未调用API，资产抽屉未接线。
 - Studio私有持久化函数权限与Gate资格阻断增量复核：`tasks/results/MAB/MAB_第五步第一阶段Studio私有持久化函数权限与Gate资格阻断增量复核报告_20261219_V0.1.md`。
 - Supabase生产Migration目录与账本全量对账：`tasks/results/MAB/MAB_第五步第一阶段Supabase生产Migration目录与账本全量对账报告_20261219_V0.1.md`。
