@@ -369,7 +369,7 @@ XWK-005路径HOLD、ADM-004 OwnerReleaseConfirmation未证、AST-013 B3复核状
 3. **七类分类/A/B/C差异复核：** 七项历史差异已回到B3、策略表和工程证据解释变化来源；当前统计为七类36/3/0/42/174/15/38，A/B/C=45/174/53，继承36。该统计尚待Owner签认。
 4. **步骤1.2路径报告纠错：** 121项/287条路径Blob记录中277条原匹配、9条SHA不匹配已按当前main重新读取并回写，4处越界行号已纠正，XWK-012路径拼写错误已纠正。策略表与衔接矩阵V0.7均已更新。路径定位纠错不等于生产E2E PASS。
 5. **共享工程落点初筛：** 当前策略表提取142个不同路径字符串，其中78个被多个能力ID共享、64个仅单项引用；78/78共享路径已确认当前main存在。StudioWorkbench由32项能力共同引用，已完成首批UI→API、Project/Asset Repository及生产权限边界定点复核，但32项能力逐项调用链/验收闭环仍未完成。报告：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`。
-6. **生产安全与DirectorPlan关系定点复核：** Supabase全Schema只读核验发现11张墨痕业务表RLS关闭；anon/authenticated/service_role/mohen_app_runtime对上述11表无直接表级CRUD权限，但通用queryRows/run通过DATABASE_URL直连，生产实际登录角色/BYPASSRLS尚未证实。public.director_plans 21行与studio.director_plans 3行plan_id交集0，关系合同未闭合。详见Studio共享工程首批报告；本轮未修改数据库。
+6. **生产安全与DirectorPlan关系定点复核：** Supabase全Schema只读核验发现11张墨痕业务表RLS关闭；anon/authenticated/service_role/mohen_app_runtime对上述11表无直接表级CRUD权限，但通用queryRows/run通过DATABASE_URL直连，生产实际登录角色/BYPASSRLS尚未证实。public.director_plans 21行与studio.director_plans 3行plan_id交集0，关系合同未闭合。详见Studio共享工程首批报告及勘误；其中20261114120000 Migration声明应授予mohen_gate_authority对studio.director_plans的SELECT，但生产探针未发现该Grant。该差异不授权直接补Grant，须先核实Gate Authority真实读取路径和最小范围；本轮未修改数据库。
 7. **第三步11领域交接精度补充：** P06/P07共28个明确能力ID已在当前308项矩阵中找到；P03的16项全部仍为范围级引用；P04/P05/P11无精确能力ID；P08有11项跨文件范围冲突；P09为KNO-007/021摘要级线索；P10有6项跨文件范围冲突。原第三步生产状态及G0—G5限制不变。
 
 #### 仍未闭合的事项
@@ -411,7 +411,7 @@ XWK-005路径HOLD、ADM-004 OwnerReleaseConfirmation未证、AST-013 B3复核状
 - API/Service/Repository/Schema调用链：`tasks/results/MAB/MAB_第二阶段共享工程对象APIServiceRepositorySchema调用链复核报告_20261219_V0.1.md`
 - A/B/C与STC-06映射准备：`tasks/results/MAB/MAB_第五步第二阶段ABC施工范围与STC06任务映射准备报告_20261219_V0.1.md`
 - Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.3.md`（V0.1/V0.2保留历史）
-- Studio共享工程对象首批调用链与生产RLS复核：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`
+- Studio共享工程对象首批调用链与生产RLS复核：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`；SHA/Grant差异勘误：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1勘误.md`
 
 ### 4.3 历史执行批次与状态快照（仅追溯，不作为当前断点）
 
