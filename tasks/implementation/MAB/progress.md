@@ -9360,3 +9360,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - ADM-006：Admin API-055只接approve/reject，approve直调publishWork、reject调rejectWork；formal-publication-chain.ts已有formalDecide支持三类EditorialDecision但未由API-055接通；Reviewer G5 gate是独立资格签核。路径已定位，原B线formalDecide接线准入及KEEP_PUBLISH_SEPARATE保持。
 - 该补充晚于PLAN规定的“步骤1.4前”时点，记录为顺序偏差，不倒改历史。未修改代码、Schema、Migration、RLS/GRANT或生产。
 - 步骤1.2原121/121、相关40项直接路径证据、ADM-004/006补充路径及步骤1.4 308/308逐项核验均已具备记录；第一阶段整体收口待Owner确认。Owner确认前不得进入第二阶段。
+
+
+## 2026-12-19｜MAB第五步第一阶段独立验收与第二阶段衔接审查启动（V0.1）
+
+- 授权范围：独立验收、308项全景分类、第二阶段衔接矩阵与启动条件建议；明确不包含第二阶段施工。
+- 起始权威基线：main；PLAN V5.99；策略表`MAB_308项能力最终处置策略总表_20261216_V0.2.csv`；承接矩阵`MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
+- 独立回读：策略表308行/308唯一ID；与承接矩阵ID集合差异0；步骤1.4四字段空白0。策略表分类逐行实算36/3/0/42/174/15/38；施工主线A45/B174/C53/继承36。
+- 发现：17项FE_status字段写入设计说明文字而非合法状态；STD-C07/STD-D01/STD-D07分类与主线冲突；ADM-004/006路径补充晚于步骤1.4启动；XWK-016原漏项后补；XWK-005路径定位仍HOLD。第四步矩阵与策略表7项分类差异有后续纠偏记录，需保留证据链。
+- 当前main代码定点重读：唯一根布局MohenHost、六面Adapter Live空动作/no-op订阅、Studio API/Repository与Host Live脱节、Admin API-055未接formalDecide、WATCH Route与旧Migration不匹配、Personal Live APIs与Demo面板并存、GlobalNav未消费通知分页cursor、依赖Revision生产字段缺口。
+- 第三步生产状态继续NOT_READY；86=40 PASS（仅原范围）/41 NOT_VERIFIED/5 HOLD；85项历史触发全部NOT_VERIFIED；79项关系原限制保留；229/229 G_HOLD；11领域E00；308项E2E无法验证。未进行新生产查询或变更。
+- 已提交报告：`tasks/results/MAB/MAB_第五步第一阶段独立验收报告_20261219_V0.1.md`；`tasks/results/MAB/MAB_308项能力全景分类与工程架构分析报告_20261219_V0.1.md`；`tasks/results/MAB/MAB_第二阶段施工衔接矩阵说明_20261219_V0.1.md`；`tasks/results/MAB/MAB_第二阶段启动条件与施工组织建议_20261219_V0.1.md`。
+- 已提交308项衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.1.csv`。
+- CURRENT镜像统计已从旧173/39纠正为策略表逐行实算174/38；PLAN V5.99 §4.2静态统计不修改，待正式计划同步授权/决策。
+- 本轮未修改PLAN、策略总表、应用代码、API、Schema、DB、Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未解除HOLD/NOT_VERIFIED/DEFER/G-HOLD。
+- 当前阶段结论：第一阶段执行记录完成，但独立验收HOLD；第二阶段NOT_READY。后续继续独立核查，不启动第二阶段。
