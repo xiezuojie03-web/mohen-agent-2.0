@@ -9630,3 +9630,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据限制：** 本轮未重新读取Supabase生产数据、RLS/GRANT、Gate/Receipt当前状态或Runtime；真实PAUSE/STOP/失败补正/阶段恢复E2E NOT_VERIFIED，生产操作NOT_RUN；G229 G_HOLD_RETAINED及既有限制继续。
 - **策略总表：** 无能力分类/处理策略变化，不修改CSV；第二阶段WP状态由报告、progress、CURRENT同步。
 - **下一任务：** G1内Source/Attachment/Asset共享对象链最小工作包核定，核对STD-B03、STD-R01、STD-R10、STD-R12、STD-R13、STD-R14、STD-R16及STD-R15补证材料部分；按真实Repository/API/AssetRevision/权利调用链拆分。
+
+
+## 2026-12-19｜MAB第五步第二阶段WP-G1-05来源/原件与权利视图工作包
+
+- **基线：** 起始main HEAD 6559cb893070539c726aca3df62f77d0da8cd539；PLAN V6.18 §4.2；CP-5 G1—G7共享对象映射V2.1；B3 V1.42；308项策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **工作包范围：** WP-G1-05，主项STD-B03来源与材料指定、STD-R13研究资料与权利查看；原专业责任STC-03。
+- **共享对象：** Source/SourceVersion/Raw、私有Original、studio.asset_revisions、SourceRegistration、rights_by_action/rights_snapshot/rights_evidence及既有G0—G5消费判定。
+- **源码核验：** source-selection GET/POST、Commons/SHL source-acquisition适配器、private-original attachments POST/GET、SourceRegistration lookup及rights-actions九动作判定器均已存在。Commons按CC BY-SA 3.0及原件SHA/字节校验；SHL仅项目内部研究授权；私有上传受MOHEN_PRIVATE_ORIGINAL_UPLOAD_ENABLED控制，上传声明不等于权利通过。
+- **工程差异：** 不重复创建候选/获取/原件服务；Studio完整材料指定/上传/登记/回读一体化体验未证实；生产Storage/Migration/环境开关/真实Owner读回未核验；逐来源九动作权利视图不完整。
+- **设计核验：** B3 V1.42 §3.3 S-03、§11.5.11.3 B已提供充分设计依据；不新增Provider、不扩大许可、不改Schema/RLS/GRANT/Storage。
+- **工作包报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-05_Source与Original获取及用途权利视图共享对象定点整改依据报告_20261219_V1.0.md；状态BASIS_READY_WITH_LIMITATIONS；无实际代码/DB/权限/Storage/Provider/部署变更。
+- **证据限制：** 未重新查询生产Migration、Storage bucket/策略、环境变量、RLS/GRANT或真实Owner读回；生产启用/正向获取NOT_VERIFIED，Provider/费用NOT_RUN；G229 G_HOLD_RETAINED及85 NOT_VERIFIED继续。
+- **策略总表：** 不改变能力分类/策略，不修改CSV；第二阶段WP状态由报告、progress、CURRENT同步。
+- **下一任务：** G1内STD-R01既有知识检索入口与合格结果投影范围核定；仅复用现有G5合格L5读模型及Owner/Project G0—G4正式知识检索，不新建知识库、索引或Agent；跨项目L0—L4共享继续NOT_VERIFIED。
