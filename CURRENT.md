@@ -23,6 +23,8 @@
 - **Owner/专业待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、DirectorPlan正文与studio私有资格封套的配对关系及Gate读取、Gate Authority读取public正文的RLS Policy、persist_private_director_plan/persist_private_work_revision的EXECUTE最小权限与Actor/Owner边界、Gate Authority对consumption_blocks七项含GRANT OPTION的权限范围、Producer/Runtime/Attestor连接池与角色切换合同、Vercel实际数据库身份、publication_eligible是否为强制发布Gate、3条PUBLIC快照缺少指针的历史原因、65个main未登记Migration与31个ledger-only版本的全量历史对账、无隔离保护脚本和第一阶段正式收口签认。Mapping剩余6项无直接边按证据保持，不需要Owner替代技术判断；如需改变其Mapping责任范围，再另行提出设计决策。清单V0.7见下方索引。
 - **下一正式任务：** 第一阶段最终阶段门已按PLAN V6.15 §4.2—§4.3.0完成有界核对，报告V0.4及Owner清单V1.0已写入。剩余工作严格限定CP-1至CP-5：CP-1 Owner分类/顺序决策；CP-2 Mapping与11领域FAIL精度；CP-3 78共享工程落点的STC承接闭环；CP-4 七个重点Migration来源、三个专用URL变量引用/运行身份及Vercel源包安全风险；CP-5 首批STC任务包与Owner阶段门。已完成的17项来源、121路径、308项准入、87项B3、Mapping母集/历史关系、Studio32项调用链、通用Pool及七个Migration原文/生产快照不重做。任何无法取得原始证据的历史来源保持UNRESOLVED_SOURCE/NOT_VERIFIED，不猜测、不解密Secret、不补登记、不重跑。第一阶段执行记录COMPLETE，独立验收PARTIAL，整体HOLD；第二阶段NOT_READY，实际施工未授权。
 
+- **11领域矩阵V0.8字段回读增量：** 对308行CSV按四个字段重新提取精确ID/范围级/跨文件冲突/摘要级引用。P01/P02各6项精确ID；P03为16项范围级、0项精确ID（WAT-001—012、STD-D07/D08、XWK-008/009）；P04/P05/P11四字段均无能力ID引用；P06 14项精确ID；P07 14项精确ID；P08 11项跨文件冲突（KNO-001—007、KNO-021/025、STD-007/009）；P09仅2项摘要级（KNO-007/021）；P10 6项跨文件冲突（KNO-011/020/021/022/023/025）。这项回读没有把范围/摘要升级为精确ID，也没有更改308矩阵；作为CP-2影响清单依据。
+
 ### 当前有效报告索引
 - Owner待决事项清单当前版V1.0：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V1.0.md`；V0.9及更早版本保留历史。
 - 第一阶段最终阶段门收口核对：`tasks/results/MAB/MAB_第五步第一阶段最终阶段门收口核对报告_20261219_V0.4.md`（执行记录COMPLETE；独立验收PARTIAL；整体HOLD；第二阶段NOT_READY；剩余严格限定CP-1至CP-5）。
