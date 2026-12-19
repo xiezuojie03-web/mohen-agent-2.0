@@ -254,3 +254,54 @@ mohen_app_runtime自身虽有studio/control schema USAGE，但没有public/publi
 4. Vercel已配置的专用MOHEN_GATE_MACHINE_DATABASE_URL没有在本批审查的Node PG连接工厂中被使用，需确认是否为配置遗留或代码接线缺失。
 
 第一阶段安全验收保持HOLD。Owner/DB/Security责任方需明确Producer、App Runtime、Gate Attestor各自连接池及角色切换合同；不得在本轮修改环境变量、连接串、GRANT或部署。
+
+
+## 10. ensureStudioWorkQualification失败、幂等与事务边界补充
+
+### 10.1 不是一个原子事务
+
+ensureStudioWorkQualification使用通用queryRows逐条执行SQL；该函数没有把“Plan封套插入→Plan artifact_revision→Plan G5→Work封套插入→Work artifact_revision→Work G5”包在同一个BEGIN/COMMIT事务中。
+
+因此：
+- Plan封套INSERT成功、artifact_revision返回NULL时，Plan行已经独立提交，不会随函数返回失败自动回滚；
+- Plan G5成功、Work封套INSERT后Work G5失败时，Work封套也可能留下；
+- 机器签发未开启、签发失败或后续依赖失败，都可能在前序步骤已经写入后终止。
+
+### 10.2 Retry只按ID判断存在，不校验绑定一致性
+
+当前Plan幂等检查只有：
+
+SELECT 1 FROM studio.director_plans WHERE plan_id = ...
+
+存在即跳过INSERT；没有同时核对project_id、title、method_version、H1/H2/H3、qualification、payload或Owner/来源绑定。
+
+当前Work幂等检查只有：
+
+SELECT 1 FROM studio.work_revisions WHERE revision_id = ...
+
+存在即跳过INSERT；没有同时核对work_id、project_id、creator_id、depends_on_director_plan、content_hash、formal_revision_id和revision_no。
+
+因此，失败后的重试不会自动修复或证明已有封套正确；如果已有行绑定错误或内容过期，当前逻辑也不会更新或拒绝。需专门设计孤立行识别、绑定复核、重试和回滚规则，不能直接删除或覆盖生产行。
+
+### 10.3 H1/H2/H3与上游引用的能力级完整性不足
+
+当前直接INSERT路径的私有Plan封套：
+- H1 discovery refs直接取最新G4 audit的object_id；
+- H2只写入director_ab_choice及selectedSide；
+- H3写入通用kind=beats/source=commitWorkRevision；
+- alternative_plans只写plan_a/plan_b两个标签；
+- method_version使用硬编码source-sha256:mab-m5-isolated；
+- story_seed和agent_context依赖数组为空，projection依赖取同项目最近3条G5投影；
+- 原件集合取项目内全部STORED_VERIFIED且rights_declared的原件，而非逐项核对当前作品/Plan实际引用。
+
+函数虽读取public.director_plans的delegation_id、root_task_ref和research_snapshot_hash，但本段后续私有封套构造没有逐项验证这些引用与当前G4/Projection/Original证据的精确对应关系。该路径目前不能作为完整H1/H2/H3能力链通过验收。
+
+### 10.4 对第一阶段的判断
+
+1. 当前资格链有明确的Plan artifact_revision生产Gate阻断；
+2. 失败后可能留下已提交的UNASSESSED Plan/Work封套；
+3. 重试仅按ID跳过，不验证既有对象的Project/Owner/Content绑定；
+4. 当前直接INSERT路径没有使用已存在的私有持久化函数，且与函数的校验合同不同；
+5. 资格链写入的H1/H2/H3和上游证据引用仍不足以证明32项关联能力的完整专业实现。
+
+因此，这不是单一RLS补丁即可解决的问题；需要先由Owner/架构/DB/Security责任方确认唯一写入路径、封套真源、幂等与事务边界，再形成STC-06内的定点工程整改任务。本批不执行任何生产数据修复或函数调用。
