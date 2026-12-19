@@ -30,13 +30,13 @@
 | STD-008 | 项目暂停/继续/停止 | UI已调用research-tasks/{id}/resume，后端有受限继续路径 | 继续不等于完整暂停/停止；没有完整的用户暂停、停止、恢复状态机及相应权限/收据 | PARTIAL |
 | STD-I01 | 当前认识总览 | Research read Service/API存在；StudioWorkbench显示部分任务结果和阶段信息 | StudioWorkbench没有调用research-read；缺少持久化认识总览的完整用户读取路径 | PARTIAL |
 | STD-I05 | 多种解释比较 | H1/H2生成A/B导演方案 | A/B叙事方案不等同于对历史解释、证据与反证的多解释比较；没有可验证的解释比较模型与决策记录 | UNVERIFIED |
-| STD-C02 | 导演方案比较 | UI调用director-plans创建、select及panels API；A/B方案可生成并选择 | 比较依据、证据差异和Owner决策收据不完整；DirectorPlan双表归属未闭合 | PARTIAL |
-| STD-C03 | H2导演判断 | studio-creation调用H1/H2/H3生成链；director-plans Service有受控生成与绑定检查 | H2输出仍受外部处理权利、来源快照、DirectorPlan持久化归属及Gate读取边界影响 | PARTIAL |
+| STD-C02 | 导演方案比较 | UI调用director-plans创建、select及panels API；A/B方案可生成并选择 | 比较依据、证据差异和Owner决策收据不完整；DirectorPlan正文与私有资格封套的配对关系未闭合 | PARTIAL |
+| STD-C03 | H2导演判断 | studio-creation调用H1/H2/H3生成链；director-plans Service有受控生成与绑定检查 | H2输出仍受外部处理权利、来源快照、正文与私有资格封套配对及Gate读取边界影响 | PARTIAL |
 | STD-C05 | 视觉叙事舞台 | UI调用media-candidates；Director Service有面板生成与媒资候选读取 | media-candidates返回HOLD；media-selection路由当前直接HOLD/503；没有可验证的权利绑定媒资选择闭环 | PARTIAL |
 | STD-C14 | 作品与研究资产分离 | studio-asset-repository提供独立资产类别、私有资产读写和版本能力 | StudioWorkbench使用attachments路径，没有调用/api/studio/assets；研究资产与作品资产分离尚未贯通UI及正式版本引用 | PARTIAL |
-| STD-C01 | 导演方案生成 | UI→director-plans API→createDirectorPlan Service的真实调用存在 | Service写public.director_plans；正式资格读取studio.director_plans；未找到应用调用studio.persist_private_director_plan的路径 | PARTIAL |
+| STD-C01 | 导演方案生成 | UI→director-plans API→createDirectorPlan Service的真实调用存在 | Service写public.director_plans正文；ensureStudioWorkQualification按同一plan_id读取正文并写studio.director_plans私有资格封套；生产public/studio现存行plan_id交集为0，且artifact_revision_for受RLS ON/0 Policy阻断。persist_private_director_plan没有应用调用路径，但当前应用采用ensureStudioWorkQualification直接写封套 | PARTIAL |
 | STD-C07 | 作品结构编辑 | beat-order API及reorderBeats Service存在 | StudioWorkbench未调用beat-order或rewrite-beat；孤立API不能证明用户可完成作品结构编辑 | UNVERIFIED |
-| STD-C11 | 版本保存 | 初始作品创建后UI调用revisions POST，传plan_id、expected_revision_no、operation_id；Service执行revision提交 | 手工编辑saveNewRevision路径传body_text，与API要求字段不一致；Service写publication.work_revisions，而正式资格读取studio.work_revisions | PARTIAL |
+| STD-C11 | 版本保存 | 初始作品创建后UI调用revisions POST，传plan_id、expected_revision_no、operation_id；Service执行revision提交 | 手工编辑saveNewRevision路径传body_text，与API要求字段不一致；Service写publication.work_revisions正文，ensureStudioWorkQualification按同一revision_id创建studio.work_revisions资格/发布封套；生产revision_id交集为0且formal_revision_id 0/5非空，artifact_revision_for受RLS ON/0 Policy阻断 | PARTIAL |
 | STD-D01 | 交付预检 | UGates及production blocker/preflight Service存在；正式submissions API存在 | UI派生Gate状态不等于服务端正式资格收据；UI未调用submissions；机器签名及生产Gate状态未形成完整生产证据 | HOLD |
 | STD-002 | 项目上下文保持 | UI调用projects API；Project Service按会话和Owner上下文创建/读取项目 | projects表RLS及实际部署角色仍需在生产安全任务中核验；跨会话/跨工作面上下文连续性未完成端到端证明 | PARTIAL |
 | STD-005 | 项目资料抽屉 | UI调用attachments API，能够读取项目附件 | 没有接入13类Studio Asset Repository；attachments不等于完整研究资料/作品资产抽屉 | PARTIAL |
@@ -88,23 +88,29 @@ StudioWorkbench当前代码SHA：68369dce2026a6d193e994c1450b97eb5f8b9007。
 
 真实链路包括基础brief持久化、任务创建、checkpoint/event、HOLD及受限resume。messages API虽存在，但当前StudioWorkbench未调用。任务创建请求没有形成完整的结构化brief字段和独立确认收据。
 
-### 3.3 DirectorPlan与WorkRevision双表边界
+### 3.3 DirectorPlan与WorkRevision双对象链路
 
 - apps/web/lib/studio-director.ts：SHA 9255fb5db8b26596b04df3bdd04be5a323684db3
 - apps/web/lib/studio-creation.ts：SHA 56e4c25b823d3b06aee24523db0831c1a4360091
+- apps/web/lib/studio-formal-qualification.ts：SHA ea73ec13506f85a076c0ed4a31bf7d6dfd8ec3bf
 - apps/web/app/api/studio/director-plans/route.ts：SHA 0068479978294530389c254bfa7271abdef87f35
 - apps/web/app/api/studio/director-plans/[id]/select/route.ts：SHA 02551f77467466d0ee0797e1e4d0f7fbd8115f09
 - apps/web/app/api/studio/director-plans/[id]/panels/route.ts：SHA c616d45346647bba013314d1ae73a74abd7327ab
 
-确认的职责/归属脱节：
-1. createDirectorPlan应用服务写入public.director_plans；
-2. Formal Qualification读取studio.director_plans；
-3. 已检查的应用代码中未找到studio.persist_private_director_plan的实际调用路径；
-4. commitWorkRevision写入publication.work_revisions；
-5. Formal Qualification读取studio.work_revisions；
-6. 当前代码未证明两个写入侧对象与Gate读取侧对象具有同一关联键、事务和生命周期。
+**先明确设计语义：这不是要求合并成单表。** KALC §19.1及后续Migration定义了正文对象与私有资格/发布封套分离：public.director_plans是正式DirectorPlan正文权威，studio.director_plans承载私有资格/引用封套；publication.work_revisions是作品正文权威，studio.work_revisions承载私有资格/发布封套。
 
-这是STD-C01、STD-C02、STD-C11、STD-D01及DLG-009的重要共同阻断，不应拆成多个文件重复审查。
+当前代码路径：
+1. createDirectorPlan写入public.director_plans正文；
+2. ensureStudioWorkQualification读取public.director_plans，并按同一plan_id幂等创建studio.director_plans封套；
+3. commitWorkRevision写入publication.work_revisions正文；
+4. ensureStudioWorkQualification读取publication.work_revisions，并按同一revision_id创建studio.work_revisions封套，同时写入formal_revision_id；
+5. control.artifact_revision_for负责从正文对象解析artifact revision；资格链随后执行Plan/Work G5。
+
+当前真正的生产缺口不是“两个表应合并”，而是预期配对关系没有形成：生产public.director_plans 21行、studio.director_plans 3行，plan_id交集0；publication.work_revisions 26行、studio.work_revisions 5行，revision_id交集0，studio formal_revision_id 0/5非空。生产public.director_plans为RLS ON/0 Policy，Gate Authority虽有SELECT GRANT，但抽样plan_id的artifact_revision_for实际返回NULL，导致ensureStudioWorkQualification在Plan G5前失败关闭，不能完成后续Work封套配对。
+
+已检查的应用代码没有调用studio.persist_private_director_plan或studio.persist_private_work_revision；当前资格路径通过ensureStudioWorkQualification直接写studio封套。两个SECURITY DEFINER函数的Owner/ACL/Actor边界另有生产权限风险，不能因其存在而默认接通，也不能把“没有调用该函数”误判为没有封套写入路径。
+
+这是STD-C01、STD-C02、STD-C03、STD-C11、STD-D01及DLG-009的共同资格链问题；应按同一双对象链聚合审查，不应拆成多个文件重复审查。
 
 ### 3.4 版本、结构与正式提交
 
@@ -142,9 +148,9 @@ UGates、资格计算、production blocker和正式提交Service存在，但UI�
 
 本批形成以下确定性工程整改/HOLD，不直接修改代码或数据库：
 
-1. DirectorPlan写入表与Formal Qualification读取表脱节；必须在STC-06中确定唯一写入/读取对象、关联键、事务和生命周期。
-2. WorkRevision写入表与Formal Qualification读取表脱节；必须明确revision、artifact_revision_for、publication envelope与private work revision之间的唯一关联。
-3. studio.persist_private_director_plan没有实际应用调用路径；不能以数据库函数存在认定私有持久化能力已实现。
+1. DirectorPlan正文/私有资格封套的双对象分工已经由KALC §19.1及后续Migration定义，不得要求合并成单表。STC-06需要闭合的是public正文可被Gate读取的RLS/Policy、同一plan_id配对、Gate Authority最小读取权、Actor/Owner边界及跨步骤失败恢复。
+2. WorkRevision正文/私有资格封套同样是有意分层，不得合并。STC-06需要闭合同一revision_id与formal_revision_id配对、artifact_revision_for读取、事务/幂等/失败恢复；当前生产0/5 formal_revision_id及零交集是实际证据缺口。
+3. studio.persist_private_director_plan和studio.persist_private_work_revision没有当前应用调用路径；但ensureStudioWorkQualification存在直接写studio封套路径。不得把未调用函数等同于没有封套写入能力，也不得在未解决SECURITY DEFINER函数ACL与Actor/Owner绑定前擅自接通。
 4. StudioWorkbench版本历史GET缺失、手工保存字段不匹配、恢复参数不匹配；不能按API存在判定可用。
 5. beat-order、messages、assets、research-read、submissions等API没有当前StudioWorkbench调用路径；应逐项决定是否为该能力的正式入口，而非默认已接入。
 6. media-selection当前HOLD；媒资权利与revision绑定没有生产闭环。
