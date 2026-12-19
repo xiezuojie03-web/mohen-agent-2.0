@@ -9860,3 +9860,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **同步：** CURRENT更新下一任务WP-G1-03；AUTHORITY_INDEX登记本轮依据补充及Owner待决报告；progress追加本记录。
 - **执行边界：** 未运行测试/E2E、未调用Provider、未连接生产DB；未修改代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
 - **下一任务：** WP-G1-03（STD-B01/B04/B06）结构化Brief、U0确认、持久化和失败回退复核。
+
+
+## 2026-12-20｜MAB第五步第二阶段WP-G1-03本阶段必做事项复核与第三批闭环
+
+- **起始main HEAD：** 4a09c5fcaaa74d5c6cbdb8e847bfc73652cb5c3a。
+- **权威依据：** PLAN V6.19；成果标准V1.2 §10.1—§10.7；TASK_EXECUTION_PROTOCOL V0.7；B3 V1.42 §3.3 S-01/S-02、§11.5.11.3 A、§11.5.11.7。
+- **继承报告：** WP-G1-03原V1.0 Blob c16034f376f37050dbb6109c58161bd207a07ee2；本轮现行main Blob均与继承报告记录一致。
+- **代码证据：** StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；research-tasks Route 3f525a7497bc1ac3ff3adea8deac8a291ae24311；studio-research.ts f0cdf9f3537be2b035af1b469ffbae58a1333a29；resume Route 888a91a9211c00ef780db2b4dc89206d20c937a9；research_tasks Migration 1facb2b48a7bc5c22eb72acd17d32f5f6e930d60。
+- **关键复核：** 当前Brief仍为单自由文本；API不接收结构化语义/用户约束字段；request_hash和Brief payload不含这些字段；U0由本地brief文本布尔值派生，API回执前可能提前显示confirmed；服务端Brief保存后直接写research_started并运行研究，未见独立U0确认事件/回执。
+- **处置：** 结构化Brief、约束快照、U0真实持久化回执、研究启动先后、幂等和失败回退均已形成精确整改依据；复用现有Project/ResearchTask/AssetRevision/Checkpoint/Event/tool-ledger，不新增真源或引擎。
+- **正式结论：** WP-G1-03本阶段闭环，READY_WITH_LIMITATIONS；真实Owner/生产权限/Provider/预算/Receipt/E2E限制保留。
+- **正式报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-03本阶段必做事项复核与第三批闭环报告_20261220_V0.1.md；G1/G2准出矩阵更新为V1.3。
+- **同步：** CURRENT更新为WP-G1-04；AUTHORITY_INDEX登记本报告并同步矩阵版本；progress追加本记录。
+- **执行边界：** 未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
+- **下一任务：** WP-G1-04（STD-008、DLG-008）ResearchTask状态、Checkpoint/Event及D链失败/恢复复核。
