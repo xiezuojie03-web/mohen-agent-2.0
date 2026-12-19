@@ -1,6 +1,6 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；GitHub main HEAD（本次CURRENT镜像写入前核验）：`55955f7e00bd82dd2b633192a213d3400df434b7`。本文件是状态镜像，不定义施工顺序或授权。  
+代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；GitHub main HEAD（本次CURRENT镜像写入前核验）：`3b8ee7cfee0b3e222ca0534c1c192d95a43a0e72`。本文件是状态镜像，不定义施工顺序或授权。  
 更新时间：2026-12-19（UTC+8）
 
 ## 当前权威状态（PLAN V6.15）
