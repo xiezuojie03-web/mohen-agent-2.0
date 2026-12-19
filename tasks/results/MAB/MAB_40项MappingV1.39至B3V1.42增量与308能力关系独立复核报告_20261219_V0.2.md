@@ -27,7 +27,7 @@ H-17与H-18并不在B3 V1.42 §6.1的40项Mapping唯一登记中，也不是本�
 - V1.39的40项Mapping母集在B3 V1.42中仍为40项；
 - B3 V1.42没有由H-17/H-18将Mapping母集扩展为42项；
 - V0.1所称“42个Mapping ID”“新增H-17/H-18”以及将其计入Mapping ID引用数的结论全部撤销；
-- 当前308矩阵中原列名Mapping_V1_42_new_ids_H17_H18_in_strategy属于错误命名，已更正为B3_H17_H18_nonMapping_references_in_strategy。
+- 当前308矩阵已将H17/H18单独列为B3_HOLD_ID_H17_H18_mentions_in_strategy，与Mapping引用字段分开；本版不把它们计入Mapping ID。
 
 ## 3. V1.39原始双向核验成果保留
 
@@ -129,7 +129,7 @@ V1.39原始40项Mapping双向核验的内部统计仍作为历史审计基线保
 当前衔接矩阵：
 tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv
 
-Blob SHA：68c353d93bb840a1d1a1868c44fbc246387abb5f
+Blob SHA：f082542c269de97489dd690a021865d866ec5b80
 
 已定点回写：
 - DLG-008、ADM-004、ADM-012、EXP-031：直接边与上下文依赖分离，状态收敛为VERIFIED_EDGE_PRESENT；
