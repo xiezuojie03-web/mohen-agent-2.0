@@ -9686,3 +9686,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **策略总表：** 不改第四步分类和step1_4历史字段；其历史“私有fork”表述不覆盖B3 V1.42当前真源定义。无第二阶段WP状态字段，工作包状态由报告、progress、CURRENT同步。
 - **证据限制：** 未执行真实Owner历史GET/差异/fork/冲突/幂等/刷新E2E，未重新读取生产publication/studio表、RLS/GRANT；H-08和85 NOT_VERIFIED继续。
 - **下一任务：** G1认识工作面Claim/证据/解释比较共享对象链核定，优先STD-I01/I05/I09；不得把DirectorPlan方向选择当作证据判断，不新建第二Claim图。
+
+
+## 2026-12-19｜G1 StudioWorkbench 32项能力与工作包覆盖映射核对
+
+- **基线：** 起始main HEAD e182af4e8579cc12ba4bf32624c0efa8b477e4cd；PLAN V6.18 §4.2—§4.3；CP-5 G1—G7共享对象映射V2.1；StudioWorkbench 32项能力级调用链报告V0.2；308项策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **核对性质：** 仅逐项核对32个能力ID与WP-G1-01至WP-G1-08覆盖关系，不重做32项FE/BE/DATA/E2E全量审计。
+- **已承接：** DLG-008、STD-008、STD-C01/C02/C03/C07/C09/C13、STD-D01、STD-B01/B03/B04/B06、STD-R01/R10/R12/R13/R14/R15/R16；STD-C14由WP-G1-07资产抽屉/对象分离边界交叉引用。
+- **继承无新任务：** STD-002、STD-003、STD-004、STD-C11；E2E/生产限制仍按原策略保留。
+- **HOLD/不派工：** STD-B02受P1-02/E-04 Live Host授权门限制；STD-005能力级B3设计依据映射不足，不推定完整、不派工。
+- **尚需工作包：** STD-I01/I05/I09认识工作面；STD-C05视觉叙事；DLG-009 G1/G2正式候选/发布链交叉包。
+- **历史字段边界：** step1_4列保留第一阶段历史意义，不映射为G1—G7任务状态；策略CSV没有第二阶段WP执行状态字段。本轮无能力分类/策略变更，不修改CSV。
+- **映射报告：** tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md。
+- **下一任务：** WP-G1-09，核验STD-I01/I05/I09的Claim/Evidence/Entity/Relation真实对象、认识解释比较及用户选择回执；不新建第二Claim图，不把模型解释自动升格为史实。
