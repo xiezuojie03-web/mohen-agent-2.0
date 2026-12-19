@@ -9543,3 +9543,10 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 - `CURRENT.md`的共享工程落点摘要已同步CP-3 V0.2：78个路径承接链整理CLOSED_WITH_LIMITATIONS，NOT_VERIFIED/NOT_RUN保留，STC-06任务号由既有入口分配；commit `265406ecba7e63a40c13fc169d66e1ec45dd94d1`。
 - `CURRENT.md`的运行时身份摘要已同步Supabase只读角色属性/成员关系和最近24小时日志：worker与D01 attestor角色SET链已核验，当前未观察到墨痕应用LOGIN会话，Vercel上游登录身份仍NOT_VERIFIED。
+
+
+## 2026-12-19｜最终报告交叉引用校正
+
+- 正式收口验收报告V1.0已将CP-5和Owner签认清单链接统一指向各自最终V1.0文件；commit `ff7e728ec16ef26a08c3048d9b3fd5bf13266db4`。
+- CURRENT.md的main HEAD镜像字段已刷新；commit `2596ad122aed992441c219c3d19febfa0f5c6130`。
+- 本次最终交付路径以CURRENT.md顶部有效报告索引和正式收口验收报告V1.0为准；历史V0.x保留为过程版本。
