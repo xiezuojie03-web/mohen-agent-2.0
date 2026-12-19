@@ -9801,3 +9801,8 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **工程边界：** 未执行代码、API、Schema/Migration、DB、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用、HTTP撤权、部署或E2E；未签发Gate/资格。
 - **同步：** 同一原子提交更新本报告、CURRENT、AUTHORITY_INDEX及本progress；提交后回读核验。
 - **下一任务：** WP-G3-01，定向核验W-01作品世界浏览/正式作品进入/依据查看及PublishedPointer—精确WorkRevision—G5/rights消费链；不得把发布状态、历史audit、Demo或URL当作当前资格。
+
+
+### G3范围核对报告证据口径补充
+
+- W-02/W-03的目标迁移未应用、RLS policy_count=0及两条历史行缺Owner/Revision，均为B3 V1.42继承的既有证据记录；本轮未重新查询生产DB，因此不将其表述为本轮当前生产复核结论。
