@@ -1,11 +1,11 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；GitHub main HEAD（本次CURRENT镜像写入前核验）：`8d5a615549fba6e5553353616d2b8e0360cebb6a`。本文件是状态镜像，不定义施工顺序或授权。  
+代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；GitHub main HEAD（本次CURRENT镜像写入前核验）：`a2b0d02d405a86850bf58ea1f6b6418454beba31`。本文件是状态镜像，不定义施工顺序或授权。  
 更新时间：2026-12-19（UTC+8）
 
-## 当前权威状态（PLAN V6.13）
+## 当前权威状态（PLAN V6.14）
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.13；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.14；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
 - **当前执行主线：** MAB第五步第一阶段剩余证据缺口定点续接。MAB整体仍服务STC-06；第二阶段实际施工统一回归STC-06任务管理，由STC-01—05既有专业责任方执行。
 - **阶段门结论：** 步骤1.1—1.4执行记录308/308完整；第一阶段独立验收仍HOLD；第二阶段准入NOT_READY。第二阶段实际施工未启动、未获本轮授权。本轮没有修改应用代码或生产数据库。
 - **唯一308项策略表：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，当前Blob SHA `aaddee7f0759393e9a3494e9bf9598d5fc4f8607`。该表仍是唯一能力状态权威，不建立第二套能力状态总表。
@@ -14,7 +14,7 @@
 - **87项B3当前复核：** 18项当前第5类设计依据完整、16项第4类证据足以支持A线判断、53项第6/7类继续C线证据受限。不重做87项或16项全量核查；实际设计补充留待第二阶段A线。
 - **分类基线：** 七类36/3/0/42/174/15/38，A/B/C=45/174/53，继承36；尚待Owner签认。STD-C07、STD-D01、STD-D07继续HOLD。
 - **步骤1.4顺序：** 8处相邻批次顺序差异中两处有明确回补记录，六处缺少充分依赖重排说明；ADM-004/006路径补证晚于步骤1.4，等待Owner接受偏差或要求定点重核。
-- **共享工程落点：** 142个不同路径引用中78个共享、64个单项；78/78路径存在性已确认。StudioWorkbench由32项能力共同引用；Project/Asset专用事务身份边界已确认，13类资产Repository及Studio Assets GET/POST API存在并通过app_runtime Owner事务，但StudioWorkbench不调用/api/studio/assets，资产抽屉明确未接入。U0—U4用户关口真实存在；ResearchTask创建/status/resume API存在，ResearchEvent GET API存在但StudioWorkbench不接入事件时间线；没有独立暂停/停止入口，U0以自由文本委托确认为主，结构化交付字段仍需单独验收。WorkRevision编辑/恢复接口契约错位，Live历史读取未接通。32项能力的STC责任、Schema及验收闭环仍未完成。
+- **共享工程落点：** 142个不同路径引用中78个共享、64个单项；78/78路径存在性已确认。StudioWorkbench由32项能力共同引用；Project/Asset专用事务身份边界已确认，13类资产Repository及Studio Assets GET/POST API存在并通过app_runtime Owner事务，但StudioWorkbench不调用/api/studio/assets，资产抽屉明确未接入。U0—U4用户关口真实存在但持久化程度不一：U0有ResearchTask/brief，U1仅前端状态，U2写入可变public.director_plans.selected，U3有publication WorkRevision但确认状态仅前端，U4有formal Submission Snapshot；ResearchTask创建/status/resume API存在，ResearchEvent GET API存在但StudioWorkbench不接入事件时间线；没有独立暂停/停止入口，U0以自由文本委托确认为主，结构化交付字段仍需单独验收。WorkRevision编辑/恢复接口契约错位，Live历史读取未接通。32项能力的STC责任、Schema及验收闭环仍未完成。
 - **DirectorPlan/WorkRevision关系：** public.director_plans 21行、studio.director_plans 3行，plan_id交集0；按KALC §19.1及main后续Migration 20261123130000，public.director_plans为正式正文权威、studio.director_plans为私有资格/引用封套。artifact_revision_for映射public符合后续设计，但Gate Authority虽有SELECT GRANT，public表RLS ON/0 Policy导致抽样plan_id的artifact_revision_for均返回NULL，资格链停在Plan G5之前。当前应用写public正文，投稿资格路径另写studio封套；生产21+3行零交集。persist_private_director_plan与persist_private_work_revision均为postgres Owner、SECURITY DEFINER、生产ACL NULL；mohen_gate_signer_m5_machine与mohen_d01_attestor_login具studio Schema USAGE及函数EXECUTE，超出仅app_runtime可执行的Migration意图；函数内部未绑定调用者Actor/Project Owner，当前应用未调用，不得接通。当前应用commitWorkRevision写publication.work_revisions，资格路径再写studio.work_revisions；生产publication 26行、studio 5行、revision_id交集0、studio formal_revision_id 0/5非空。formalSubmit调用persist_private_submission_snapshot；admin decision Route只调用publishWork，formalDecide无当前API/Service调用点，真实UI运营决策链缺失。另5条submission_snapshot、5条EditorialDecision、3条PUBLIC publication_snapshot中，5条快照publication_eligible均false、3条PUBLIC快照均无published_pointer关联；记录与无隔离保护脚本fixture精确匹配，不能作为真实UI/当前WATCH消费PASS。上述函数权限、Actor/Owner边界、Gate Authority RLS Policy、双层对象关系、正式运营链及生产记录来源均保持HOLD。
 - **生产RLS/权限：** 11张目标业务表RLS均OFF（9张有Policy定义但不生效、2张无Policy）。anon/authenticated/service_role/mohen_app_runtime对这11表无直接CRUD；mohen_gate_authority对control.artifact_content_columns、publication.work_revisions、studio.work_revisions有SELECT，并对control.consumption_blocks拥有DELETE/INSERT/REFERENCES/SELECT/TRIGGER/TRUNCATE/UPDATE七项权限且均带GRANT OPTION。另public.director_plans、public.explore_sessions、public.watch_sessions为RLS ON/0 Policy，anon/authenticated/service_role均有广泛表级GRANT；anon/authenticated仍受RLS约束，service_role有BYPASSRLS。Gate Authority对public.director_plans虽有SELECT GRANT，但RLS无Policy使control.artifact_revision_for实际返回NULL。不得把GRANT等同于行可读，也不得把Policy定义等同于生效。
 - **运行时数据库身份：** 专用Repository事务、通用queryRows/run和Machine Signer均复用DATABASE_URL连接池。mohen_m5_worker_login可SET ROLE app_runtime但不能SET ROLE machine_signer；mohen_d01_attestor_login可SET ROLE machine_signer但缺少public/publication/Project访问；已枚举LOGIN角色中只有postgres/supabase_admin能同时满足两种角色切换及广泛应用表访问。若生产Machine Signing开启，当前架构高度依赖BYPASSRLS管理连接；若用低权限专用连接则相应路径失败关闭。Vercel实际DATABASE_URL用户名未直接观测，仍NOT_VERIFIED。
@@ -40,6 +40,7 @@
 - Studio资产Repository与API接线边界定点复核：`tasks/results/MAB/MAB_第五步第一阶段Studio资产Repository与API接线边界定点复核报告_20261219_V0.1.md`。
 - Studio ResearchTask/U0/事件时间线与暂停停止边界定点复核：`tasks/results/MAB/MAB_第五步第一阶段StudioResearchTask_U0事件时间线与暂停停止边界定点复核报告_20261219_V0.1.md`。
 - StudioWorkbench 32项能力级调用链报告V0.1勘误：`tasks/results/MAB/MAB_第五步第一阶段StudioWorkbench共享对象能力级调用链与生产边界增量复核报告_20261219_V0.1勘误.md`。
+- Studio U0—U4用户决策持久化与回执边界复核：`tasks/results/MAB/MAB_第五步第一阶段Studio_U0至U4用户决策持久化与回执边界复核报告_20261219_V0.1.md`。U1仅前端状态、U2为可变Plan字段、U3修订持久化但确认状态仅前端、U4有正式Submission Snapshot。
 - Supabase生产Migration目录与账本全量对账：`tasks/results/MAB/MAB_第五步第一阶段Supabase生产Migration目录与账本全量对账报告_20261219_V0.1.md`。
 - Mapping母集口径与11领域精度报告V0.1勘误：`tasks/results/MAB/MAB_第五步第一阶段Mapping母集口径与11领域交接精度定点复核报告_20261219_V0.1勘误.md`。
 - Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.7.md`。
