@@ -9713,3 +9713,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据限制：** 未重新读取生产Claim/Evidence/Provenance/G3/G4/RLS/GRANT；B3 V1.39历史97条ClaimRevision缺epistemic_status未作为当前查询；E2E NOT_VERIFIED；G229 G_HOLD_RETAINED。
 - **策略总表：** 无能力分类/处理策略变化，不修改CSV；工作包状态由报告、progress、CURRENT同步。
 - **下一任务：** WP-G1-10视觉叙事与MediaSelection共享对象链（STD-C05），复用既有候选/选择/Asset/权利/WorkRevision合同，保持HOLD，不新增Provider或媒体权利。
+
+
+### WP-G1-08定点复核补充｜WorkRevision真源冲突
+
+继续读取B3 V1.42 §11.5.10 S-04、M5 ST-07 migration及WATCH读取代码后，确认：
+- B3设计目标：publication.work_revisions为正式正文真源；studio.work_revisions仅为资格封套。
+- ST-07 migration将studio.work_revisions定义为private immutable revision layer，并提供persist_private_work_revision。
+- publication.ts包含publication/studio双chain pointer；WATCH侧watch-studio-content读取studio_beats/Studio Revision路径。
+- 因此当前M5迁移/读取与B3目标之间存在真实双链一致性冲突。WP-G1-08报告已原位补充§4.4；未另建重复报告。
+- 处理：B3仍为当前设计目标；不新增第三条链、不新增私有fork、不执行数据迁移。STC-03/06本地执行前必须核对真实生产数据、WATCH读取指针、studio封套和publication正文，形成一致性整改依据；在此之前恢复/资格/WATCH E2E保持HOLD/NOT_VERIFIED。
+- 不需要Owner现在改变产品规则；若真实M5生产合同要求偏离B3，必须由Owner/架构责任方正式修订B3或批准迁移策略。

@@ -31,7 +31,7 @@
 - G1/G2共享对象首批工作包报告：`tasks/results/MAB/MAB_第五步第二阶段G1_G2共享对象首批定点工作包编制与ADM004真源追溯报告_20261219_V0.1.md`（首批WP基线；ADM-004初步追溯历史结论由下列专项报告定点更新，其他工作包结论不变）。
 - WP-G1-09 认识工作面Claim/证据/解释比较共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md（STD-I01/I05/I09；有限设计补充；Claim读取/U2生产闭环HOLD保留）。
 - G1 StudioWorkbench 32项能力与既有工作包覆盖映射核对：tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md（32项逐项映射；G1仍有认识/视觉叙事/DLG-009共享包待办；STD-B02/STD-005保持HOLD）。
-- WP-G1-08 WorkRevision历史差异与Fork恢复共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision历史差异与Fork恢复共享对象定点整改依据报告_20261219_V1.0.md（STD-C09/C13；有限补充语义差异/影响范围；publication正文fork+studio封套；真实E2E限制保留）。
+- WP-G1-08 WorkRevision历史差异与Fork恢复共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision历史差异与Fork恢复共享对象定点整改依据报告_20261219_V1.0.md（STD-C09/C13；有限补充语义差异/影响范围；B3要求publication正文+studio封套，但ST-07迁移/WATCH仍有studio私有Revision链，双链一致性HOLD）。
 - WP-G1-07 研究观察/Asset浏览/补证/研究成果保存共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md（STD-R10/R12/R15补证/R16；复用既有13类Asset真源；真实运行限制保留）。
 - WP-G1-06 合格知识检索与研究缺口投影共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-06_合格知识检索与研究缺口投影共享对象定点整改依据报告_20261219_V1.0.md（STD-R01/R14；复用现有合格检索与Checkpoint/Event；跨Project L0—L4继续NOT_VERIFIED）。
 - WP-G1-05 Source/Original获取与用途权利视图共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-05_Source与Original获取及用途权利视图共享对象定点整改依据报告_20261219_V1.0.md（STD-B03/R13；复用既有来源链；生产启用/权利视图限制保留）。

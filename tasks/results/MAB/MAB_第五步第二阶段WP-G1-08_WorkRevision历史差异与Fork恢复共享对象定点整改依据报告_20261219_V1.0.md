@@ -20,7 +20,7 @@
 
 STD-C11｜版本保存作为上游依赖继承，不在本包重复建立新任务。既有publication正文、CAS/幂等和forkWorkRevision继续复用。
 
-**权威裁决：** B3 V1.42 §11.5.4明确publication.works/publication.work_revisions是Work/正式正文真源；studio.work_revisions仅作Studio资格封套/关联，不得成为第二正文真源。当前第一阶段策略总表STD-C13的step1_4历史准入字段中出现“重新建立M5私有fork/restore”的表述，不得将其当作第二阶段当前设计合同；该历史字段不覆盖B3 V1.42现行真源定义。本包不创建studio私有正文fork，不新增restore_from_revision_id字段或第二恢复系统。
+**权威裁决：** B3 V1.42 §11.5.10 S-04明确publication.work_revisions按M5合同承担正式正文真源；studio.work_revisions仅作Studio资格封套，不得成为第二正文真源。当前第一阶段策略总表STD-C13的step1_4历史准入字段中出现“重新建立M5私有fork/restore”的表述，不得将其当作第二阶段当前设计合同；该历史字段不覆盖B3 V1.42现行真源定义。本包不创建studio私有正文fork，不新增restore_from_revision_id字段或第二恢复系统。
 
 **当前实际工程差异：**
 
@@ -53,7 +53,7 @@ STD-C11｜版本保存作为上游依赖继承，不在本包重复建立新任�
 
 ### 3.1 B3现行合同
 
-B3 V1.42 §11.5.4明确：
+B3 V1.42 §11.5.10 S-04明确：
 
 - publication.works/publication.work_revisions承担Work和正式正文真源。
 - studio.work_revisions仅按既有合同作为Studio资格封套/关联。
@@ -61,7 +61,7 @@ B3 V1.42 §11.5.4明确：
 - 历史恢复生成新的Revision或按既有合同恢复，不覆盖历史。
 - 不得另建第二正文真源。
 
-B3 V1.42 §11.5.11.3 D及§11.5.11.4要求版本历史、差异、精确Revision引用、资格/权利重验和跨阶段一致性。
+B3 V1.42 §11.5.10 S-04、§11.5.11.3 D及§11.5.11.4要求版本历史、差异、精确Revision引用、资格/权利重验和跨阶段一致性。
 
 ### 3.2 STD-C09有限设计补充：语义差异与影响范围
 
@@ -103,13 +103,34 @@ B3已定义Revision不可变、历史和恢复原则，但当前Studio差异比�
 - UI响应字段与Route snake_case响应不一致，不能正确更新当前Revision引用。
 - 现有forkWorkRevision是正确的正文fork实现；不应另建studio.work_revisions私有正文fork。
 - fork成功后，任何U4/资格/投稿前必须由既有ensureStudioWorkQualification等服务为同一revision_id建立/核验Studio封套；封套不能复制或替代publication正文。
-- 当前没有真实Owner生产恢复、CAS冲突、幂等重放、刷新回读E2E。
+- 当前没有真实Owner生产恢复、CAS冲突、幂等重放、刷新回读E2E；且ST-07迁移与WATCH读取的双链冲突尚未解释。
 
 ### 4.3 STD-C11依赖与排除
 
 当前StudioWorkbench的saveNewRevision发送body_text，而同路径POST Route要求plan_id；这条手工正文编辑入口与当前Route合同不一致。
 
 但STD-C11在308策略总表的最终处置为KEEP_IMPLEMENTED_NO_NEW_TASK，既有U3 commitWorkRevision/不可变CAS链不在本包重新施工。本包不将手工body_text入口擅自扩展为第二正文写接口；其实际可用性继续NOT_VERIFIED，不能把该UI入口作为已验证保存能力。
+
+
+
+### 4.4 M5 ST-07迁移与当前Studio代码的WorkRevision真源冲突（新增定点限制）
+
+本轮继续读取了M5 ST-07迁移、publication服务和WATCH读取实现，发现不能仅凭Studio恢复Route使用publication.work_revisions，就认定整个Studio/WATCH运行链已与B3一致：
+
+- B3 V1.42 §11.5.10 S-04明确：publication.work_revisions承担正式正文真源；studio.work_revisions仅作Studio资格封套，不得成为第二正文。
+- supabase/migrations/20261114150000_mab_m5_st07_work_revision.sql的迁移说明将studio.work_revisions定义为M5 private immutable revision layer，并提供studio.persist_private_work_revision。
+- 当前publication.ts的WorkRevision链包含publication与studio两种chain pointer；WATCH侧watch-studio-content读取studio_beats/Studio Revision路径。
+- Studio恢复Route的forkWorkRevision写入publication.work_revisions；而其他Studio/WATCH读取路径仍可能消费studio.work_revisions中的内容。
+
+以上是**设计权威与既有M5迁移/读取代码之间的真实冲突**，不能在本轮将其描述为已经解决，也不能自行选择一条链并删除另一条链。
+
+**当前处理：**
+1. B3 V1.42 §11.5.10 S-04作为当前设计目标；不创建第三条WorkRevision链，不新增restore_from_revision_id或第二私有fork服务。
+2. STC-03/06本地执行时必须对照M5既有生产数据、真实WATCH消费指针、studio封套与publication正文，查明双链历史来源、现存数据和迁移关系；形成唯一、可回读的同一Revision映射。
+3. 在链路一致性未证明前，Studio历史恢复、Studio资格封套绑定、WATCH精确Revision读取均保持HOLD/NOT_VERIFIED；不得以单一路由单测宣告WorkRevision闭环。
+4. 若实际M5生产合同与B3设计目标确有冲突，必须由Owner/架构责任方正式修订B3或批准迁移策略；MAB不得擅自改变设计权威或迁移生产数据。
+
+本项不需要Owner现在作出产品规则决定；需要的是STC-03/06在本地工程执行阶段提供真实M5数据/读取链证据，并按B3目标形成一致性整改方案。
 
 ## 5. 工程定点整改依据
 
@@ -162,11 +183,11 @@ B3已定义Revision不可变、历史和恢复原则，但当前Studio差异比�
 
 ## 9. 工作包结论与下一任务
 
-**WP-G1-08：BASIS_READY_WITH_LIMITATIONS。**
+**WP-G1-08：BASIS_READY_WITH_LIMITATIONS；WorkRevision双链一致性保持HOLD。**
 
 - 已形成STD-C09历史/语义差异和STD-C13历史Fork恢复共享对象链的工程整改依据。
 - C09增加有限设计补充：结构差异与下游影响范围；不改变B3的Revision不可变和恢复产品规则。
-- C13复用publication.work_revisions既有forkWorkRevision；studio.work_revisions仅作封套，不新建私有正文fork。
+- C13目标按B3复用publication.work_revisions既有forkWorkRevision；但ST-07迁移及WATCH读取仍存在studio私有Revision链证据，双链一致性未解决，恢复/WATCH E2E继续HOLD。
 - 已确认Studio历史GET缺失、恢复请求/响应字段不匹配；需要修正UI与Route合同。
 - STD-C11作为依赖继承，不重复施工；其手工body_text入口合同差异保持NOT_VERIFIED。
 - 无需Owner新增产品决策；真实E2E、生产权限和H-08限制继续保留。
