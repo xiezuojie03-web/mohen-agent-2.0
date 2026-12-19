@@ -1,11 +1,11 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-状态核验起点HEAD：`73f6866f221aa1945f6859f03dc51795beb14cdd`（本轮代码与生产只读核验基线；其后本轮仅作文档写回）。本文件是状态镜像，不定义施工顺序或授权。  
+代码/生产只读核验基线HEAD：`1f8781bac4e8c76080c82ecc1edc84a3b5e0a0a7`；Studio增量报告写回提交：`c83d2d383b405eca855227d768d99c52ee3bf36c`。本文件是状态镜像，不定义施工顺序或授权。  
 更新时间：2026-12-19（UTC+8）
 
-## 当前权威状态（PLAN V6.05）
+## 当前权威状态（PLAN V6.06）
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.05；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.06；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
 - **当前执行主线：** MAB第五步第一阶段剩余证据缺口定点续接。MAB整体仍服务STC-06；第二阶段实际施工统一回归STC-06任务管理，由STC-01—05既有专业责任方执行。
 - **阶段门结论：** 步骤1.1—1.4执行记录308/308完整；第一阶段独立验收仍HOLD；第二阶段准入NOT_READY。第二阶段实际施工未启动、未获本轮授权。本轮没有修改应用代码或生产数据库。
 - **唯一308项策略表：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，当前Blob SHA `aaddee7f0759393e9a3494e9bf9598d5fc4f8607`。该表仍是唯一能力状态权威，不建立第二套能力状态总表。
@@ -14,14 +14,14 @@
 - **87项B3当前复核：** 18项当前第5类设计依据完整、16项第4类证据足以支持A线判断、53项第6/7类继续C线证据受限。不重做87项或16项全量核查；实际设计补充留待第二阶段A线。
 - **分类基线：** 七类36/3/0/42/174/15/38，A/B/C=45/174/53，继承36；尚待Owner签认。STD-C07、STD-D01、STD-D07继续HOLD。
 - **步骤1.4顺序：** 8处相邻批次顺序差异中两处有明确回补记录，六处缺少充分依赖重排说明；ADM-004/006路径补证晚于步骤1.4，等待Owner接受偏差或要求定点重核。
-- **共享工程落点：** 142个不同路径引用中78个共享、64个单项；78/78路径存在性已确认。StudioWorkbench由32项能力共同引用，本轮已完成首批UI→API、Project/Asset Repository及生产权限边界定点复核，但32项能力逐项调用链/验收闭环仍未完成。
-- **DirectorPlan关系：** 生产`public.director_plans`21行、`studio.director_plans`3行，plan_id交集0；当前Studio UI使用public表，另有Studio私有持久化函数但未找到当前仓库调用点。两表是否有意分层及其版本/资格传递关系尚未证实，不合并、不删除、不回填。
-- **生产RLS/权限：** Supabase全Schema只读核验发现11张墨痕业务表RLS关闭（9张有Policy但未启用、2张无Policy），Advisor列为CRITICAL。直接权限探针未发现anon/authenticated/service_role/mohen_app_runtime对上述11张表的直接表级CRUD权限；mohen_gate_authority仅对其中两张有SELECT。因此不宣称匿名用户可直接读写，但RLS关闭仍是纵深防御缺口。public.director_plans、public.explore_sessions、public.watch_sessions为RLS ON/0 Policy且anon/authenticated有SELECT GRANT，需安全专业复核。
-- **运行时数据库身份：** 专用Repository事务显式SET LOCAL ROLE mohen_app_runtime；通用queryRows/run通过DATABASE_URL直连且未统一SET LOCAL ROLE。检查时未观察到Vercel应用活动连接，生产实际登录角色/BYPASSRLS仍NOT_VERIFIED。
-- **Migration账本：** 生产账本最新登记20261209140000；部分Migration文件与生产已存在对象/权限未在账本对应登记，须DB Owner对账，禁止盲目重跑。
+- **共享工程落点：** 142个不同路径引用中78个共享、64个单项；78/78路径存在性已确认。StudioWorkbench由32项能力共同引用；本轮进一步确认Project/Asset专用事务身份边界、13类资产Repository存在但资产抽屉未接入、结构化委托/U0及暂停/停止状态机证据不足、WorkRevision编辑/恢复接口契约错位、Live历史读取未接通。32项能力的STC责任、Schema及验收闭环仍未完成。
+- **DirectorPlan/WorkRevision关系：** `public.director_plans`21行、`studio.director_plans`3行，plan_id交集0、无同步Trigger；私有持久化函数为postgres Owner的SECURITY DEFINER、生产ACL NULL，当前Studio调用链未发现其调用点。`publication.work_revisions`26行、`studio.work_revisions`5行，revision_id/work_id交集均为0、无同步Trigger；当前commitWorkRevision只写publication表。两组双表生命周期与唯一真源仍待Owner/专业责任方确认，不合并、不删除、不回填。
+- **生产RLS/权限：** 11张目标业务表RLS均OFF（9张有Policy定义但不生效、2张无Policy）。anon/authenticated/service_role/mohen_app_runtime对这11表无直接CRUD；mohen_gate_authority对control.artifact_content_columns、publication.work_revisions、studio.work_revisions有SELECT，并对control.consumption_blocks有SELECT/INSERT/UPDATE/DELETE。另public.director_plans、public.explore_sessions、public.watch_sessions为RLS ON/0 Policy，anon/authenticated/service_role均有广泛表级GRANT；anon/authenticated仍受RLS约束，service_role有BYPASSRLS。Gate Authority另有public.director_plans SELECT。不得把GRANT等同于行可读，也不得把Policy定义等同于生效。
+- **运行时数据库身份：** 专用Repository事务显式SET LOCAL ROLE mohen_app_runtime；通用queryRows/run通过DATABASE_URL直连且未统一SET LOCAL ROLE。mohen_m5_worker_login为LOGIN/NOINHERIT/无BYPASSRLS，且为mohen_app_runtime成员；app_runtime为NOLOGIN/无BYPASSRLS。检查时pg_stat_activity未观察到上述应用角色活动连接，Vercel实际DATABASE_URL登录角色/BYPASSRLS仍NOT_VERIFIED。
+- **Migration账本：** 生产账本最新登记20261209140000；main中的20261114120000与20261210150000未在账本登记。前者对应表/函数虽存在，但RLS/GRANT/函数ACL与Migration定义不符；后者预期的studio schema USAGE及Gate Authority对studio.work_revisions SELECT在生产已存在。须DB Owner对账，禁止盲目重跑/补登记。
 - **第三步11领域：** P03/P04/P05/P08/P09/P10/P11精度限制仍未闭合；原生产状态、HOLD及G0—G5专业Gate限制不变。
-- **Owner待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、Mapping关系、DirectorPlan双表关系、RLS/GRANT/运行时数据库身份、Migration账本差异及第一阶段正式收口签认。清单V0.4见下方索引。
-- **下一正式任务：** 继续完成StudioWorkbench共享对象32项能力级调用链、STC责任和验收判据闭环，并定点确认DirectorPlan双表关系及通用DATABASE_URL运行时身份/权限边界；不重复已完成的UI入口/API存在性核验。随后按同一方法继续其余77个共享路径。并行定点推进Mapping剩余2项无边、4项PARTIAL额外引用、历史关系及8个未引用Mapping ID适用性，以及第三步11领域原始生产证据到能力ID映射。完成专业证据闭合和Owner签认后，再判断第一阶段收口与第二阶段准入。
+- **Owner待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、Mapping关系、DirectorPlan/WorkRevision双表关系、persist_private_director_plan调用与权限边界、Gate Authority对consumption_blocks的DML范围、RLS/GRANT、Vercel实际数据库身份、Migration账本差异及第一阶段正式收口签认。清单V0.4见下方索引。
+- **下一正式任务：** 继续StudioWorkbench 32项能力中尚未闭合的ResearchTask生命周期、知识资产/引用、H1/H2/H3、WorkRevision及投稿预检调用链；定点核验persist_private_director_plan与control.artifact_revision_for的调用方、Owner边界和Gate读取失败风险；继续追查Vercel实际DATABASE_URL登录角色。不得重复入口核验，不修改生产。随后继续其他共享工程对象、Mapping剩余问题、第三步11领域映射及批次顺序复核；完成专业证据闭合和Owner签认后，再判断第一阶段收口与第二阶段准入。
 
 ### 当前有效报告索引
 - 第一阶段独立验收与第二阶段准入综合报告（阶段性基线）：`tasks/results/MAB/MAB_第五步第一阶段独立验收与第二阶段启动准入审查报告_20261219_V0.2.md`
@@ -30,6 +30,7 @@
 - Mapping定点收敛补充：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系定点收敛补充报告_20261219_V0.1.md`
 - Mapping报告策略表Blob SHA勘误：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系独立复核报告_20261219_V0.3勘误.md`
 - Studio共享工程对象首批调用链与生产RLS复核：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`
+- StudioWorkbench能力级调用链与生产边界增量复核：`tasks/results/MAB/MAB_第五步第一阶段StudioWorkbench共享对象能力级调用链与生产边界增量复核报告_20261219_V0.1.md`
 - Studio共享工程对象报告SHA/DirectorPlan Gate Grant差异勘误：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1勘误.md`
 - Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.4.md`
 - A/B/C准备报告数字勘误：`tasks/results/MAB/MAB_第五步第二阶段ABC施工范围与STC06任务映射准备报告_20261219_V0.1勘误.md`
