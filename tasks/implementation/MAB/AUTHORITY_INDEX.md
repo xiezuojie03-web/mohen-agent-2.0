@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V6.01是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB整体是STC-06进行中的专项；第五步为MAB收官，第二阶段包含设计依据补充、工程定点整改施工和证据受限处理，本地任务统一纳入STC-06收官任务管理。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V6.02是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB整体是STC-06进行中的专项；第五步为MAB收官，第二阶段包含设计依据补充、工程定点整改施工和证据受限处理，本地任务统一纳入STC-06收官任务管理。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -173,7 +173,7 @@
 - 当前PLAN：`tasks/implementation/MAB/PLAN.md` V6.01。
 - 当前分类/准入标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.7。
 - 唯一策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，当前Blob SHA `dcc6aa12325091e3e28dfcc3f28fafdaf6a34d31`。
-- 当前衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.5.csv`，当前Blob SHA `962d1bb78a1d48cbdf264f9cdc9d44316619f597`。
+- 当前衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.6.csv`，当前Blob SHA `09e2160211b99724f96e7118ea0b34168b4e18ea`。
 - 本轮执行审查起点HEAD：`5767c05acdfa51182f50866853067325362c4ccd`；其后仅有PLAN、标准、AUTHORITY_INDEX、CURRENT及报告/矩阵文档写回，未修改应用代码、数据库或生产环境。各文件当前Blob SHA以main最新读取为准。
 
 **已完成：**
@@ -198,7 +198,7 @@
 - 七类分类/A/B/C：`tasks/results/MAB/MAB_第五步第一阶段七类分类与ABC主线差异独立复核报告_20261219_V0.1.md`
 - 87项B3/Mapping初始回溯：`tasks/results/MAB/MAB_第五步第一阶段87项B3状态与Mapping关系差异回溯_20261219_V0.1.md`
 - 87项B3当前闭合判定：`tasks/results/MAB/MAB_第五步87项B3旧状态当前复核与闭合判定报告_20261219_V0.1.md`
-- 65项当前/60项历史Mapping独立复核：`tasks/results/MAB/MAB_65项当前B3Mapping与60项历史Mapping关系独立复核报告_20261219_V0.1.md`
+- 65项当前/60项历史Mapping独立复核：`tasks/results/MAB/MAB_65项当前B3Mapping与60项历史Mapping关系独立复核报告_20261219_V0.2.md`
 - 路径Blob/行号：`tasks/results/MAB/MAB_步骤1.2_121项代码路径报告Blob与行号独立核验及纠错建议_20261219_V0.1.md`
 - 步骤1.4顺序/漏项：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4执行顺序与历史漏项闭环独立复核报告_20261219_V0.1.md`
 - 第三步11领域能力ID交接：`tasks/results/MAB/MAB_第三步11领域生产证据交接能力ID映射精度复核补充报告_20261219_V0.1.md`
