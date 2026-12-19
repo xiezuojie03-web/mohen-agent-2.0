@@ -48,7 +48,7 @@ WP-G1-02至WP-G1-10及G1/G2共享工作包的具体依据路径见本节前列�
 - 第二阶段准入核对表：`tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V1.0.md`（正文V2.1）。
 - Owner阶段成果确认单：`tasks/results/MAB/MAB_第五步第一阶段Owner最终签认清单_20261219_V1.0.md`（正文V2.1）。
 - G1—G7共享工程对象与整改依据范围映射：`tasks/results/MAB/MAB_第五步第一阶段CP-5_第二阶段首批STC06施工输入与阶段门核对报告_20261219_V1.0.md`（正文V2.1；第二阶段任务组织映射依据，不是STC-06施工派工单）。
-- G1/G2定点依据向STC-06既有执行体系交接索引：tasks/results/MAB/MAB_第五步第二阶段G1_G2定点依据向STC-06既有执行体系交接索引报告_20261219_V1.0.md（10个G1工作包、1个G1/G2共享工作包、ADM-004/DLG-009/ADM-005/ADM-007子项；无新队列；当前停止点为本地执行）。
+- G1/G2定点依据向STC-06既有执行体系交接索引：tasks/results/MAB/MAB_第五步第二阶段G1_G2定点依据向STC-06既有执行体系交接索引报告_20261219_V1.0.md（仅作G1/G2局部依据目录和准备性衔接材料；其中“当前停止点为本地执行”已被PLAN V6.18及成果标准V1.1纠正，不构成当前任务路线、正式交付或STC-06接收/施工授权）。
 - WP-G1G2-02 G2剩余范围核对与ADM-005/ADM-007定点补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2剩余范围核对与ADM005_ADM007定点补充报告_20261219_V1.0.md（G2仅识别一个共享工作包；ADM-005列表设计、ADM-007版本比较并入；ADM-004/DLG-009/ADM-006/STD-D07继承；ADM-008/031继承）。
 - WP-G1G2-02 DLG-009跨工作面候选/正式成果投影范围补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_DLG-009跨工作面候选正式成果投影范围补充_20261219_V1.0.md（DLG-009 FE-1至FE-4并入既有WP；ADM-004 V1.0继承；WATCH仅只读交叉引用）。
 - WP-G1-10 视觉叙事与MediaSelection共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-10_视觉叙事与MediaSelection共享对象定点整改依据报告_20261219_V1.0.md（STD-C05；复用media_selection Asset kind；当前选择API继续HOLD；WorkRevision双链依赖保留）。
