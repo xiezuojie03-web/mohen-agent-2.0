@@ -9787,3 +9787,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **状态文件：** CURRENT已移除G2待办及“当前停止点转本地执行”的指令；AUTHORITY_INDEX已将旧交接索引明确降为准备性材料并更新当前任务路线。
 - **范围边界：** 未修改PLAN V6.18、308项策略总表、G1/G2既有工作包正文；未启动第三阶段；未执行STC-06施工或生产变更。
 - **下一步：** 继承G1/G2成果，按V1.1标准完成其工作包准出判定；继续G3—G7逐组适用范围核对和定点工作，逐对象识别依赖、确保无依赖范围持续推进。
+
+
+## 2026-12-19｜MAB第五步第二阶段G3 WATCH消费/撤权/跨工作面共享对象范围核对
+
+- **基线：** 起始main HEAD 42825dbcd7a2c566f2d8155e498d1a2d6af475a1；PLAN V6.18；标准V1.1；TASK_EXECUTION_PROTOCOL V0.6；CP-5正文V2.1；策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb；B3 V1.42 Blob 7a82f6410396a44193484311eafc095c3b4c95ee。
+- **任务性质：** G3首轮适用范围、能力关联、跨组依赖和可并行范围核对；未重做G1/G2既有工作。
+- **结论：** G3_SCOPE_MAPPED_WITH_LIMITATIONS。确认G3主对象W-01—W-05及跨工作面C-02—C-05；已识别明确Mapping的WAT/XWK/HOM能力和G2/G6交叉责任。另有WAT-002/003/006/007/008/009/010/012/013/018/019/020/021及XWK-019/020等能力Mapping/主归属尚需逐项核定，不按名称推断，不宣告G3整体完成。
+- **工作包候选：** WP-G3-01 W-01 PublishedPointer/WorkRevision/G5/rights消费；WP-G3-02 W-02/W-03 WatchSession与进度隔离；WP-G3-03 W-04私有媒资代理/逐请求rights；WP-G3-04 W-05/C-05 WATCH侧用户主动行为与Personal适配。均未给出准出状态；交叉连接C-02/C-03/C-04/C-05按源/目标责任拆分，不重复G1/G2真源。
+- **局部阻断：** W-01当前G5/rights生产回执未验证；W-02/W-03的H-03/H-04/H-05/H-09保持HOLD，目标迁移未应用、RLS policy_count=0、两条历史行不得猜测归属；W-04云端Storage/HTTP撤权与缓存NOT_RUN；W-05/C-05依赖G6/STC-04及H-14/H-15。上述限制不阻断无依赖的G3只读范围工作，也不阻断G4—G7。
+- **正式报告：** tasks/results/MAB/MAB_第五步第二阶段G3_WATCH消费撤权与跨工作面共享对象范围核对报告_20261219_V0.1.md，V0.1。
+- **策略总表：** 本轮未改变能力分类、七类处理策略或第一阶段步骤1.4历史字段，不修改CSV。
+- **工程边界：** 未执行代码、API、Schema/Migration、DB、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用、HTTP撤权、部署或E2E；未签发Gate/资格。
+- **同步：** 同一原子提交更新本报告、CURRENT、AUTHORITY_INDEX及本progress；提交后回读核验。
+- **下一任务：** WP-G3-01，定向核验W-01作品世界浏览/正式作品进入/依据查看及PublishedPointer—精确WorkRevision—G5/rights消费链；不得把发布状态、历史audit、Demo或URL当作当前资格。
