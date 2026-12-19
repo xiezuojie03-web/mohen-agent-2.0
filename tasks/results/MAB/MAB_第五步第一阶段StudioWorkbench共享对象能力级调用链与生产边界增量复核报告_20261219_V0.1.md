@@ -201,7 +201,7 @@ StudioDirector实际写入的是`public.director_plans`。其中存在project_id
 其中9张有Policy定义、2张无Policy定义；由于RLS均未启用，已定义Policy不执行。对这些11张表，anon/authenticated/service_role/mohen_app_runtime没有直接表级CRUD权限；但mohen_gate_authority实际权限并非“只有两项SELECT”：
 
 - SELECT：`control.artifact_content_columns`、`publication.work_revisions`、`studio.work_revisions`；
-- SELECT/INSERT/UPDATE/DELETE：`control.consumption_blocks`。
+- DELETE/INSERT/REFERENCES/SELECT/TRIGGER/TRUNCATE/UPDATE：`control.consumption_blocks`，且这7项权限的`is_grantable=YES`。
 
 Gate Authority无LOGIN、无BYPASSRLS；这些GRANT不等于匿名访问，但其DML是否仅用于受控Gate路径，仍需专业核验。
 
@@ -209,7 +209,7 @@ Gate Authority无LOGIN、无BYPASSRLS；这些GRANT不等于匿名访问，但�
 
 `public.director_plans`、`public.explore_sessions`、`public.watch_sessions`均为RLS ON且0 Policy。权限探针显示anon、authenticated、service_role在这些表上有广泛表级权限（不止SELECT）。anon/authenticated在RLS ON且无Policy时不能据此读取行；service_role具有BYPASSRLS，不能将其视为受RLS保护。
 
-另发现`mohen_gate_authority`对`public.director_plans`有SELECT权限；这不属于上述11张RLS关闭表，应与studio私有对象读取路径分开核验。
+另发现`mohen_gate_authority`对`public.director_plans`有SELECT权限，但该表RLS ON/0 Policy；Gate Authority无BYPASSRLS，因此GRANT并未形成有效行读取。生产实际`control.artifact_revision_for(text,uuid)`为SECURITY DEFINER、Owner=`mohen_gate_authority`，其`director_plan`映射仍指向`public.director_plans`；以现存public plan_id进行只读调用，函数返回NULL。该结果与RLS ON/0 Policy相符：表级SELECT GRANT不等于函数能读到行。当前main的`20261114120000_mab_m5_director_plan.sql`已将该映射改为`studio.director_plans`并定义Gate Authority Policy/SELECT，但生产实际函数仍是public映射、studio表RLS OFF且Gate Authority无studio.director_plans SELECT，进一步证明该Migration定义未在生产完整生效。不得直接补Grant或启用RLS。
 
 ### 5.4 运行时数据库连接身份仍未验证
 
@@ -229,6 +229,7 @@ Gate Authority无LOGIN、无BYPASSRLS；这些GRANT不等于匿名访问，但�
 
 对`20261114120000`：
 - 文件定义要求`studio.director_plans`启用RLS；
+- 文件同时将`control.artifact_revision_for('director_plan')`从生产现有的`public.director_plans`映射切换为`studio.director_plans`；
 - 要求给`mohen_app_runtime`表级CRUD、给`mohen_gate_authority` SELECT；
 - 要求对`studio.persist_private_director_plan`撤销PUBLIC/anon/authenticated/service_role等执行权限，并只授予app_runtime；
 - 生产实际却是RLS OFF、app_runtime/gate无该表直接权限、函数Owner为postgres且ACL NULL；Gate Authority对该表无SELECT。
@@ -247,10 +248,10 @@ Migration文件存在不等于生产已执行；生产对象存在也不等于�
 | 用户暂停/停止状态机 | 未验证 | 相关能力不通过 |
 | 13类资产Repository | 已验证服务存在；Studio UI未接入 | 前端能力部分验证 |
 | DirectorPlan public/studio双表 | 技术事实已核实；设计选择Owner待决 | 相关能力HOLD |
-| persist_private_director_plan调用与权限 | 未发现当前调用；生产ACL/Owner边界与Migration不符 | 不得接入，需安全/DB专业整改 |
+| persist_private_director_plan调用与权限 | 未发现当前调用；postgres Owner/SECURITY DEFINER/ACL NULL；生产artifact_revision_for仍映射public且Gate读取被RLS无Policy阻断 | 不得接入，需安全/DB专业整改 |
 | WorkRevision写入/编辑/恢复 | 部分服务存在；UI/API契约冲突；Studio封套无交集 | 相关能力HOLD/工程整改 |
 | 11张RLS关闭表 | 已验证RLS OFF | 数据库安全验收HOLD |
-| Gate Authority实际GRANT | 已验证存在超出原报告描述的权限 | 需逐表最小权限复核 |
+| Gate Authority实际GRANT | control.consumption_blocks七项权限均带GRANT OPTION；另有三表SELECT及public.director_plans SELECT，但public表RLS无Policy使Gate读不到行 | 需逐表最小权限与函数可见性复核 |
 | Vercel实际DB连接角色 | NOT_VERIFIED | 生产运行时安全边界HOLD |
 | Migration账本与实际Schema | 已验证存在未登记/状态不一致项 | DB Owner对账阻断 |
 
@@ -277,7 +278,7 @@ Migration文件存在不等于生产已执行；生产对象存在也不等于�
 下一批按当前PLAN顺序继续，不重复本报告已核实的入口：
 
 1. 完成StudioWorkbench 32项能力的剩余能力级证据映射，重点补齐ResearchTask生命周期、知识资产/引用、H1/H2/H3、WorkRevision、投稿预检的Service→Repository→Schema→STC责任→验收判据。
-2. 对`studio.persist_private_director_plan`与`control.artifact_revision_for`做调用方/函数权限/项目边界定点核验；确认Gate Authority SELECT缺失是否使director_plan artifact revision回读失败。
+2. 对`studio.persist_private_director_plan`与`control.artifact_revision_for`做调用方/函数权限/项目边界定点核验；当前生产artifact_revision_for映射public且在RLS无Policy下返回NULL，main Migration拟切换studio但未生效，需确认该版本漂移对Gate资格/Receipt的实际影响。
 3. 核对studio/public WorkRevision对象的写入来源、回读路径、生命周期和正式封套关系；不做数据修复。
 4. 继续Vercel实际DB登录角色的可验证性调查；若无活动连接/可安全读取的部署身份材料，保持NOT_VERIFIED并列入Owner/DB专业阻断，不猜测。
 5. 继续生产Migration ledger与main迁移文件逐项对账；不得重跑迁移。
