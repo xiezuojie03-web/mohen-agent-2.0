@@ -9724,3 +9724,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 因此当前M5迁移/读取与B3目标之间存在真实双链一致性冲突。WP-G1-08报告已原位补充§4.4；未另建重复报告。
 - 处理：B3仍为当前设计目标；不新增第三条链、不新增私有fork、不执行数据迁移。STC-03/06本地执行前必须核对真实生产数据、WATCH读取指针、studio封套和publication正文，形成一致性整改依据；在此之前恢复/资格/WATCH E2E保持HOLD/NOT_VERIFIED。
 - 不需要Owner现在改变产品规则；若真实M5生产合同要求偏离B3，必须由Owner/架构责任方正式修订B3或批准迁移策略。
+
+
+## 2026-12-19｜MAB第五步第二阶段WP-G1-10视觉叙事与MediaSelection工作包
+
+- **基线：** 起始main HEAD 3f8afe763662abd98a5c5fa3d8dc995cec873db7；PLAN V6.18 §4.2—§4.3；B3 V1.42 §11.5.10 S-04、§11.5.11.3 D；策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **工作包范围：** WP-G1-10，STD-C05视觉叙事与MediaSelection；原专业责任STC-03。
+- **源码核验：** media-candidates GET查询public.assets的title/license/author/intended_use但不返回稳定Asset/Revision/Source refs/逐动作rights；响应REGISTERED_CANDIDATES/selection_state=HOLD。media-selection POST固定503/HOLD。boundary测试明确无当前rights和不可变Revision绑定时拒绝选择。studio-asset-repository的13类Asset已有media_selection kind，可复用。
+- **舞台现状：** Studio五个文字面板和分镜列表存在，主预览只显示beats[0]；generateWorkPanels可生成文字画面风格/配乐方案，不生成实际媒资。外部处理受directorExternalProcessingBlocker约束。
+- **工程依据：** 候选必须有稳定typed refs、来源/版本、rights_by_action/rights_evidence、Project/Work/Beat/WorkRevision绑定；用户选择写入既有media_selection/WorkRevision合同；不新增Provider、MediaSelection表或AssetKind。
+- **依赖：** WP-G1-07资产真源/权利投影；WP-G1-08 WorkRevision双链一致性。双链未解决前选择写入和WATCH消费保持HOLD。
+- **工作包报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-10_视觉叙事与MediaSelection共享对象定点整改依据报告_20261219_V1.0.md；状态BASIS_READY_WITH_LIMITATIONS；未实施代码/DB/Schema/权限/Provider/部署变更。
+- **证据限制：** 未执行真实Owner候选/权利/选择/CAS/回读/WATCH E2E；未重新查询生产public.assets/AssetRevision/Rights/RLS/GRANT；Provider/Runtime NOT_RUN；media-selection 503/HOLD保留。
+- **策略总表：** 不改变STD-C05分类/策略，不修改CSV；第二阶段WP状态由报告、progress、CURRENT同步。
+- **下一任务：** G1/G2共享正式候选/发布链能力DLG-009范围核定；先核对G2工作包与OwnerReleaseConfirmation/SubmissionSnapshot/Reviewer/Gate/PublishedPointer关系，不重复ADM-004专项追溯。

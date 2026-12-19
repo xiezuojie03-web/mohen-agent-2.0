@@ -16,7 +16,7 @@
 - **第一阶段执行记录：** 308/308逐项记录已完成。
 - **第一阶段独立验收技术结论：** PASS_WITH_LIMITATIONS。D1三项分类/主线冲突已纠正；D2—D6已形成技术判断；CP-2至CP-5限制按证据保留。
 - **第一阶段正式收口：** OWNER_ACCEPTED（2026-12-19）；Owner已接受PASS_WITH_LIMITATIONS结论及报告披露的遗留限制。正式收口报告及第一阶段衔接矩阵中的历史处理分项标签/统计仅保留追溯用途，不作为第二阶段任务组织结构。
-- **第二阶段：** STARTED；准入READY_WITH_LIMITATIONS。已形成WP-G1-01（STD-C07、STD-D01）、WP-G1G2-02（STD-D07、ADM-006；ADM-004作为独立子项补充）及WP-G1-02（STD-C01、STD-C02、STD-C03）、WP-G1-03（STD-B01、STD-B04、STD-B06）、WP-G1-04（STD-008、DLG-008；STD-R15暂停/继续部分交叉引用）、WP-G1-05（STD-B03、STD-R13）、WP-G1-06（STD-R01、STD-R14）、WP-G1-07（STD-R10、STD-R12、STD-R15补证、STD-R16）、WP-G1-08（STD-C09、STD-C13；WorkRevision双链一致性HOLD）及WP-G1-09（STD-I01、STD-I05、STD-I09）十份工作包依据。WP-G1-02无需新增设计补充，形成DirectorPlan/H1-H2工程定点整改依据；STD-C11按KEEP_IMPLEMENTED_NO_NEW_TASK继承。上述工作包真实生产E2E/权限/资格限制均按各报告保留，不能据此认定工程已整改或生产PASS。ADM-004专项结论仍以专项报告V1.0为准：独立真源/正式发布门禁缺口已确认；设计适用范围/顺序OWNER_DECISION_HOLD；真实运行NOT_VERIFIED。详见：`tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md`。
+- **第二阶段：** STARTED；准入READY_WITH_LIMITATIONS。已形成WP-G1-01（STD-C07、STD-D01）、WP-G1G2-02（STD-D07、ADM-006；ADM-004作为独立子项补充）及WP-G1-02（STD-C01、STD-C02、STD-C03）、WP-G1-03（STD-B01、STD-B04、STD-B06）、WP-G1-04（STD-008、DLG-008；STD-R15暂停/继续部分交叉引用）、WP-G1-05（STD-B03、STD-R13）、WP-G1-06（STD-R01、STD-R14）、WP-G1-07（STD-R10、STD-R12、STD-R15补证、STD-R16）、WP-G1-08（STD-C09、STD-C13；WorkRevision双链一致性HOLD）及WP-G1-09（STD-I01、STD-I05、STD-I09）、WP-G1-10（STD-C05）十一份工作包依据。WP-G1-02无需新增设计补充，形成DirectorPlan/H1-H2工程定点整改依据；STD-C11按KEEP_IMPLEMENTED_NO_NEW_TASK继承。上述工作包真实生产E2E/权限/资格限制均按各报告保留，不能据此认定工程已整改或生产PASS。ADM-004专项结论仍以专项报告V1.0为准：独立真源/正式发布门禁缺口已确认；设计适用范围/顺序OWNER_DECISION_HOLD；真实运行NOT_VERIFIED。详见：`tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md`。
 - **第三阶段：** 第二阶段完成后进行独立复核、成果完整性核对和一次性交付准备。
 - **MAB最终交付：** 设计依据增量、工程定点整改依据、共享对象映射、依赖、责任专业、验收判据及证据限制，一次性交给本地执行方。
 - **实际施工：** 不属于MAB。由本地执行方接手后按STC-06既有管理体系组织实施。
@@ -48,6 +48,7 @@ WP-G1-02报告：tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_DirectorPla
 - 第二阶段准入核对表：`tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V1.0.md`（正文V2.1）。
 - Owner阶段成果确认单：`tasks/results/MAB/MAB_第五步第一阶段Owner最终签认清单_20261219_V1.0.md`（正文V2.1）。
 - G1—G7共享工程对象与整改依据范围映射：`tasks/results/MAB/MAB_第五步第一阶段CP-5_第二阶段首批STC06施工输入与阶段门核对报告_20261219_V1.0.md`（正文V2.1；第二阶段任务组织映射依据，不是STC-06施工派工单）。
+- WP-G1-10 视觉叙事与MediaSelection共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-10_视觉叙事与MediaSelection共享对象定点整改依据报告_20261219_V1.0.md（STD-C05；复用media_selection Asset kind；当前选择API继续HOLD；WorkRevision双链依赖保留）。
 - WP-G1-09 认识工作面Claim/证据/解释比较共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md（STD-I01/I05/I09；有限设计补充；Claim读取/U2生产闭环HOLD保留）。
 - G1 StudioWorkbench 32项能力与既有工作包覆盖映射核对：tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md（32项逐项映射；G1仍有认识/视觉叙事/DLG-009共享包待办；STD-B02/STD-005保持HOLD）。
 - WP-G1-08 WorkRevision历史差异与Fork恢复共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision历史差异与Fork恢复共享对象定点整改依据报告_20261219_V1.0.md（STD-C09/C13；有限补充语义差异/影响范围；publication正文fork+studio封套；真实E2E限制保留）。
