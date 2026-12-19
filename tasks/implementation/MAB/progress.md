@@ -9563,3 +9563,12 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 报告：`tasks/results/MAB/MAB_第五步第二阶段启动及首批工程定点依据编制报告_20261219_V0.1.md`（正文V0.2）。
 - 本轮未修改应用代码、数据库、Schema/Migration、权限、Storage、Runtime、生产数据、环境变量或部署；未运行测试/E2E/生产操作。
 - 下一动作：继续追溯formalDecide调用方与ADM-004真实数据/服务链；定点复核STD-D01/D07并按共享工程对象合并整改依据。
+
+
+### 证据更正与G1/G2追加定点核验（2026-12-19）
+
+- 先前V0.2中对ADM-006的表述由本轮追加读取AdminWorkbench与gate-review.ts后校正：API-055是Operator兼容发布入口，不是AdminWorkbench Reviewer按钮所调用入口；Reviewer UI实际调用API-062。
+- ADM-006准确结论：AdminWorkbench Blob `ec6ff6b5bdac92bdab8c5a3023021f30188b2586`只提供approved/rejected；API-062 Blob `9a62d5dbb80a61467c3ce78c791025b41481ab3d`只接受approved/rejected；gate-review.ts Blob `287b7a3a363892150454408e225d6b4a51103859`适配层同样限制两种决策；底层formalDecide Blob `4962b42216ca79705d8a575953745875937ab527`已支持CHANGES_REQUESTED。缺口是退回修改未接入UI/API/适配层，不是底层formalDecide缺失。
+- STD-D01：StudioWorkbench Blob `68369dce2026a6d193e994c1450b97eb5f8b9007`本地派生有限预检，权利/G4/G5由服务端投稿时校验；stages Route Blob `de1ebd3b9b40ecab2a20d2b11b738e4b9a427cb3`仅返回阶段摘要/gaps；submission Route Blob `fe9d3e3b412e0415b5f2406a7410a499ed2f80d9`调用submitWork；formalSubmit形成精确SubmissionSnapshot。整改重点为证据/原因投影，不另建预检真源。
+- STD-D07：保留publication.work_revisions、SubmissionSnapshot、ReviewerDecision、PublishedPointer及撤回记录分离；后端formal publication chain已有精确修订发布/撤回路径；Studio跨面状态投影不完整，生产E2E仍HOLD/NOT_VERIFIED。
+- 报告已更新至正文V0.3；本更正取代同一报告V0.2中关于ADM-006调用路径的早期描述。
