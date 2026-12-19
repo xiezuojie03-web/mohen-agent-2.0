@@ -9447,3 +9447,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **治理同步：** Owner待决事项清单升级为V0.8（新文件，V0.7保留历史），新增P0安全处置候选；创建提交\`9487a941932c312962c89b67c98ec205a10d5fd5\`。
 - **处置边界：** 未修改\`.vercelignore\`、未删除文件、未轮换/撤权Secret、未重新部署。建议Owner/安全责任方先暂停新的CLI生产部署，授权后修复过滤规则、评估源包访问范围及凭据轮换。
 - **阶段影响：** 第一阶段HOLD、第二阶段NOT_READY保持；本轮继续只读审查，不启动第二阶段施工。
+
+
+## 2026-12-19｜七个重点M5 Migration生产差异定点归因
+
+- **正式报告：** \`tasks/results/MAB/MAB_第五步第一阶段七个重点M5Migration生产差异定点归因报告_20261219_V0.1.md\`；创建提交 \`ddeb49482fbadc2549c75380111ef07a49979bf2\`。
+- **审查范围：** PLAN V6.15及既有报告明确点名的7个M5 Migration，不扩展到84个版本逐文件重审。7个main SQL均读取原文并记录Blob SHA；Supabase生产只读回读ledger、RLS、Policy、角色表权限。
+- **统一结论：** 7/7生产ledger未登记；不能仅凭表/函数/Policy存在推定原Migration已执行。14120000/14150000/14180000/14190000存在RLS OFF、Policy不生效及部分预期权限缺失；14120000/14150000两个SECURITY DEFINER持久化函数生产ACL NULL，与最小权限意图不符。23120000/23130000后续正文权威设计部分反映在生产，但DirectorPlan/WorkRevision双层对象配对未形成；public.director_plans Gate SELECT受RLS ON/0 Policy阻断，抽样指纹返回NULL。20261210150000的Gate Authority SELECT效果可观察，但执行来源未证。
+- **归因规则：** 7个版本统一保留SOURCE_UNRESOLVED，按报告标记效果差异；DB Owner只需追溯这7个版本的Git/部署/数据库审计来源，不能证明则保持未决。不得补登记、重跑或回滚。
+- **治理同步：** Owner待决清单升级V0.9，新文件路径\`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.9.md\`；V0.8保留历史；创建提交\`7b6acc5ebce66474f4d3bf080e7c1c04c260156b\`。
+- **范围控制：** 不重做Migration全量84/50/65/31对账，不重复当前生产表权限快照；将权限、RLS、函数ACL及双对象配对差异聚合为一个STC-06专业施工输入。
+- **阶段影响：** 第一阶段HOLD、第二阶段NOT_READY不变；无生产变更。
