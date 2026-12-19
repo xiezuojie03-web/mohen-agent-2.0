@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V6.03是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB整体是STC-06进行中的专项；第五步为MAB收官，第二阶段包含设计依据补充、工程定点整改施工和证据受限处理，本地任务统一纳入STC-06收官任务管理。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V6.06是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB整体是STC-06进行中的专项；第五步为MAB收官，第二阶段包含设计依据补充、工程定点整改施工和证据受限处理，本地任务统一纳入STC-06收官任务管理。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -166,7 +166,7 @@
 - 第一阶段仍HOLD、第二阶段仍NOT_READY；本报告和策略表修复不构成Owner阶段确认或第二阶段启动授权。
 
 
-### 4.6 当前最新状态｜MAB第五步第一阶段剩余证据缺口定点续接（PLAN V6.05）
+### 4.6 当前最新状态｜MAB第五步第一阶段剩余证据缺口定点续接（PLAN V6.06）
 
 **当前结论：第一阶段尚未正式收口；第二阶段准入NOT_READY。** 本轮继续独立证据核验和文档写回，不重复步骤1.1—1.4、308项准入、87项B3分类或65/60项Mapping全量分析；未启动第二阶段实际工程施工。
 
@@ -177,6 +177,7 @@
 - 当前69项/历史60项Mapping复核：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系独立复核报告_20261219_V0.3.md`；策略表Blob SHA勘误：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系独立复核报告_20261219_V0.3勘误.md`。
 - Mapping定点收敛补充：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系定点收敛补充报告_20261219_V0.1.md`。
 - Studio共享工程对象首批调用链与生产RLS复核：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`
+- StudioWorkbench能力级调用链与生产边界增量复核：`tasks/results/MAB/MAB_第五步第一阶段StudioWorkbench共享对象能力级调用链与生产边界增量复核报告_20261219_V0.1.md`
 - Studio共享工程对象报告SHA/DirectorPlan Gate Grant差异勘误：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1勘误.md`。
 - Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.4.md`。
 - 本轮收尾与准入复核报告：`tasks/results/MAB/MAB_第五步第一阶段收尾与第二阶段准入复核报告_20261219_V0.3.md`。
@@ -198,4 +199,4 @@
 7. 生产Migration账本最新登记20261209140000；部分当前main Migration文件与生产已存在Schema/权限未在账本登记，须DB Owner对账，不得盲目重跑。
 8. ADM-004/006顺序偏差、六处未充分说明的批次顺序差异及Owner签认。
 
-**下一正式任务：** 继续StudioWorkbench共享对象32项能力级调用链、STC责任和验收判据闭环，并定点确认DirectorPlan双表关系及通用DATABASE_URL运行时身份/权限边界；不重复已核实的UI入口/API存在性。随后按同一方法继续其余77个共享路径。并行定点推进Mapping、第三步11领域证据ID映射。所有实际施工仍归STC-06既有任务体系；完成专业证据闭合及Owner签认后，再判断第一阶段收口与第二阶段准入。不得建立独立MAB施工队列，不得提前执行第二阶段实际施工。
+**下一正式任务：** 继续StudioWorkbench 32项能力的剩余调用链及验收闭环；优先定点核验WorkRevision双表、persist_private_director_plan/control.artifact_revision_for及Vercel数据库身份。随后按同一方法继续其余77个共享路径，并推进Mapping、第三步11领域证据ID映射和批次顺序复核。所有实际施工仍归STC-06既有任务体系；完成专业证据闭合及Owner签认后，再判断第一阶段收口与第二阶段准入。不得建立独立MAB施工队列，不得提前执行第二阶段实际施工。
