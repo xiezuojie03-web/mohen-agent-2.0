@@ -174,7 +174,7 @@
 - 当前分类/准入标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.7。
 - 唯一策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，当前Blob SHA `dcc6aa12325091e3e28dfcc3f28fafdaf6a34d31`。
 - 当前衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.5.csv`，当前Blob SHA `962d1bb78a1d48cbdf264f9cdc9d44316619f597`。
-- 当前main HEAD（本索引更新前）：`5767c05acdfa51182f50866853067325362c4ccd`；后续本索引/PLAN/标准更新以main最新HEAD为准。
+- 本轮执行审查起点HEAD：`5767c05acdfa51182f50866853067325362c4ccd`；其后仅有PLAN、标准、AUTHORITY_INDEX、CURRENT及报告/矩阵文档写回，未修改应用代码、数据库或生产环境。各文件当前Blob SHA以main最新读取为准。
 
 **已完成：**
 1. 308项唯一ID及步骤1.4四字段308/308完整；39项历史断档39/39补核；XWK-016第231批补录、XWK-013第232批完成。第174批D06/D07预审不计正式进度。
