@@ -5,7 +5,7 @@
 
 ## 当前权威状态（PLAN V6.03）
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.02；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.03；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
 - **当前执行主线：** MAB第五步第一阶段正式收口与第二阶段准入准备。MAB全部五步服务于STC-06；第二阶段实际本地施工统一回归STC-06任务管理，由STC-01—05既有专业责任方执行，STC-06负责集成、全平台回归、真实业务验证和最终验收。
 - **阶段门结论：** 第一步骤1.1—1.4执行记录已完整；第一阶段独立验收仍HOLD；第二阶段准入NOT_READY。第二阶段实际施工尚未启动，本轮未授权代码、Schema、Migration、RLS/GRANT、Storage、Runtime/Provider、生产数据或部署变更。
 - **当前断点：** 87项第四步B3旧状态经当前复核分为18项第5类设计依据完整、16项第4类仍需A线补充、53项第6/7类继续C线证据受限；当前65项B3 Mapping引用中48项完全已验证、7项部分已验证且带未验证额外引用、10项无已验证边（55/65至少有一条已验证边）；21项历史独有中19项仍有已验证历史边、2项含未验证引用。详见`tasks/results/MAB/MAB_65项当前B3Mapping与60项历史Mapping关系独立复核报告_20261219_V0.2.md`；第三步P03/P04/P05/P08/P09/P10/P11交接精度限制未闭合；全部78个共享工程路径尚未完成能力ID—调用链—专业责任—验收证据闭环。
