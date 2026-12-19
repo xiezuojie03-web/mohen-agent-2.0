@@ -21,9 +21,10 @@
 - **Migration目录与生产ledger：** main有84个带版本号Migration SQL文件，生产ledger 50条，精确版本匹配19项；65个main文件无同版本登记、31个ledger版本在当前main无同版本文件。65项中58项早于ledger最新登记20261209140000、7项晚于该版本，其中5项文件名带dev/test语义；不能直接判定65项全部未执行。重点M5版本20261114120000/14150000/14180000/14190000/20261123120000/23130000/20261210150000均未登记但生产存在部分对象/效果。必须逐项区分未执行、已执行未登记、被后续版本替代、历史文件缺失、开发/测试专用或其他。详见Migration目录与生产账本全量对账报告V0.1；DB Owner追溯执行来源，禁止盲目重跑/补登记。
 - **第三步11领域：** P03自身16项仍为范围级引用（其中7项另有P06/P07精确引用）；P04/P05/P11无可验证精确能力ID；P08/P10存在跨文件范围冲突；P09仅摘要级关联，68条RUNNING为候选Supabase观测，Vercel生产应用DB映射未证。原生产状态、HOLD及G0—G5专业Gate限制不变。
 - **Owner/专业待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、DirectorPlan正文与studio私有资格封套的配对关系及Gate读取、Gate Authority读取public正文的RLS Policy、persist_private_director_plan/persist_private_work_revision的EXECUTE最小权限与Actor/Owner边界、Gate Authority对consumption_blocks七项含GRANT OPTION的权限范围、Producer/Runtime/Attestor连接池与角色切换合同、Vercel实际数据库身份、publication_eligible是否为强制发布Gate、3条PUBLIC快照缺少指针的历史原因、65个main未登记Migration与31个ledger-only版本的全量历史对账、无隔离保护脚本和第一阶段正式收口签认。Mapping剩余6项无直接边按证据保持，不需要Owner替代技术判断；如需改变其Mapping责任范围，再另行提出设计决策。清单V0.7见下方索引。
-- **下一正式任务：** 按PLAN V6.15既定顺序继续生产数据库安全边界与Migration账本/实际Schema对账的剩余证据：核实Vercel实际DATABASE_URL连接角色、BYPASSRLS、相关GRANT、11张RLS关闭业务表及3张RLS ON/0 Policy表的真实访问路径，区分应用运行时与Gate Authority；再逐项对账main 84个Migration文件、生产ledger 50条、65个未同版本登记文件和31个ledger-only版本。不得盲目重跑或补登记。随后继续其他共享工程对象，再推进第三步11领域映射精度及六处批次顺序/策略总表一致性复核。StudioWorkbench 32项能力级代码调用链已逐项分类；业务整改仍回归STC-06既有任务体系，未获第二阶段授权，不得提前施工。
+- **下一正式任务：** 已完成Vercel项目生产环境变量元数据、部署状态、近期运行日志及Supabase当前连接/角色快照的增量复核；不得重复读取这些已确认内容，也不得解密Secret。下一步按本报告§7，对照当前main源码中的数据库连接工厂、专用连接变量及通用queryRows/run调用点，建立“代码入口→环境变量→连接池→SET ROLE/登录角色→业务调用”静态链；若仍不能证明实际部署选用哪个连接，保持NOT_VERIFIED。随后对七个重点M5 Migration逐文件做SQL内容、Git历史、生产对象/函数/Policy/GRANT及ledger来源归因；不补登记、不重跑。再按PLAN V6.15继续其余Migration、共享工程对象、11领域交接精度及批次顺序/策略总表一致性复核。StudioWorkbench 32项能力级调用链报告V0.2已完成，不重做；所有实际整改仍回归STC-06既有任务体系，未获第二阶段授权，不得提前施工。
 
 ### 当前有效报告索引
+- Vercel部署环境变量与Supabase生产连接身份增量复核：`tasks/results/MAB/MAB_第五步第一阶段Vercel部署环境变量与Supabase生产连接身份增量复核报告_20261219_V0.1.md`（本轮只读增量；Vercel实际登录角色仍NOT_VERIFIED）。
 - 第一阶段独立验收与第二阶段准入综合报告（阶段性基线）：`tasks/results/MAB/MAB_第五步第一阶段独立验收与第二阶段启动准入审查报告_20261219_V0.2.md`
 - 本轮收尾与准入复核报告：`tasks/results/MAB/MAB_第五步第一阶段收尾与第二阶段准入复核报告_20261219_V0.3.md`
 - 第三步11领域交接精度定点复核：`tasks/results/MAB/MAB_第五步第一阶段Mapping母集口径与11领域交接精度定点复核报告_20261219_V0.1.md`（仅作为11领域精度证据；Mapping状态以V0.2为准）。
