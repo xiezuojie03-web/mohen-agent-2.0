@@ -9489,3 +9489,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **独立复核：** 对照Mapping V0.2、11领域精度补充报告、矩阵V0.8与Owner清单V1.0；没有新增无证据边，没有把范围级/摘要级提升为能力级生产PASS，未改变策略表及第三步生产状态。
 - **阶段门：** CP-2审查/交接处置关闭，但原始生产证据限制未消除。第一阶段执行记录COMPLETE；独立验收PARTIAL；整体HOLD；第二阶段NOT_READY；实际施工授权NOT_GRANTED。
 - **后续：** CP-1 Owner决策与历史偏差；CP-3 78共享工程落点承接链；CP-4三项专用URL引用/运行身份/源包安全责任；CP-5首批STC-06输入及Owner阶段门。不得新建MAB施工队列。
+
+
+## 2026-12-19｜MAB第五步第一阶段CP-1至CP-5收口准出核对
+
+- **CP-1 Owner决策包：** `tasks/results/MAB/MAB_第五步第一阶段CP-1_Owner历史偏差与分类签认决策包_20261219_V0.1.md`；commit `746c8b0dab0e70f3712d32786961bdbdc5fe3aa4`。材料已齐，Owner D1—D6尚未签认，状态READY_FOR_OWNER_REVIEW。
+- **CP-2 Mapping/11领域：** `tasks/results/MAB/MAB_第五步第一阶段CP-2_Mapping与11领域交接精度关闭报告_20261219_V0.1.md`；commit `5b12179906bce1d66773f4d8934cf5546154df27`。CLOSED_WITH_LIMITATIONS；原始证据限制保持。
+- **CP-3 78共享工程落点：** `tasks/results/MAB/MAB_第五步第一阶段CP-3_78个共享工程落点STC承接链缺项登记报告_20261219_V0.1.md`；commit `fc28e5c0aefa2c0e53113370665c1c97ceee46f6`。PARTIAL_NOT_CLOSED；继承78/78路径存在性和Studio32项调用链，不重复核验；STC-06任务号与部分调用链/权限/测试字段未证。
+- **CP-4 Migration/身份/安全：** `tasks/results/MAB/MAB_第五步第一阶段CP-4_Migration运行身份与部署安全证据归因报告_20261219_V0.1.md`；commit `38da48f694f1976b4958cdc46d940054522ee8d4`。PARTIAL_NOT_CLOSED；三个专用URL元数据未解密；PRIVATE_WORKER/PRODUCER引用已定位；GATE_MACHINE未在已查源码中找到消费点，Gate运行时使用SIGNER/READER变量；7个Migration来源SOURCE_UNRESOLVED，生产登录身份NOT_VERIFIED，源包凭据路径风险待Owner/安全责任方。
+- **CP-5首批STC-06输入：** `tasks/results/MAB/MAB_第五步第一阶段CP-5_第二阶段首批STC06施工输入与阶段门核对报告_20261219_V0.1.md`；commit `f25d0579e6a9cd83f80ce9f8a4159c788c230d2b`。候选组G1—G7、专业责任、依赖、权限和测试判据已形成；当前main未提供可验证的本轮STC-06正式任务号，不虚构任务号，不建MAB平行队列。
+- **正式收口报告：** `tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V0.1.md`；commit `0f1a43e3d7aea32bf18909fac03f3f588ce63179`。
+- **第二阶段准入核对表：** `tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V0.1.md`；commit `b2772326d2483bbf238255660688da1d25f9724d`。
+- **Owner最终签认清单：** `tasks/results/MAB/MAB_第五步第一阶段Owner最终签认清单_20261219_V0.1.md`；commit `77b13d84b05e0d411bd665e1192ccc2d3bab30b9`。签认项均PENDING。
+- **最终结论：** 第一阶段执行记录COMPLETE；独立验收HOLD；第一阶段正式收口HOLD；第二阶段准入NOT_READY；第二阶段实际施工授权NOT_GRANTED。未修改PLAN、策略总表、应用代码、Schema、生产数据库、Migration、RLS/GRANT、Secret、环境变量或部署。
+- **后续唯一必要动作：** Owner审阅CP-1一次性决策包并作出D1—D6决定；CP-3只补报告列明的缺失字段并从STC-06既有管理入口取得任务号；CP-4只在新原始证据/Owner或安全责任方授权时增量解除未决。不得重启泛化审计。
