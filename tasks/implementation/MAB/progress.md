@@ -9673,3 +9673,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **证据限制：** 未重新读取生产Migration、RLS/GRANT、AssetHead/Revision/Link/UseEvent当前数据；真实Owner E2E NOT_VERIFIED；G229 G_HOLD_RETAINED及85 NOT_VERIFIED继续。
 - **策略总表：** 无能力分类/处理策略变化，不修改CSV；第二阶段WP状态由报告、progress、CURRENT同步。
 - **下一任务：** 对CP-5 G1的StudioWorkbench 32项剩余能力进行有边界的工作包覆盖映射核对，优先STD-003/004/002/005/I01/I05/C05/C14及DLG-009；不重做32项全量审计、不重复既有工作包、不提前宣告G1整体完成。
+
+
+## 2026-12-19｜MAB第五步第二阶段WP-G1-08 WorkRevision历史差异与Fork恢复工作包
+
+- **基线：** 起始main HEAD 146954beb62cc1a2a91d0e11864b3ed137e41d65；PLAN V6.18 §4.2；B3 V1.42 §11.5.4、§11.5.11.3 D、§11.5.11.4；策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
+- **工作包范围：** WP-G1-08，STD-C09历史版本/差异比较、STD-C13历史版本恢复；STD-C11保存作为依赖继承。原专业责任STC-03。
+- **权威裁决：** B3 V1.42 §11.5.4明确publication.works/publication.work_revisions是Work/正式正文真源，studio.work_revisions仅为Studio资格封套/关联。第一阶段策略CSV step1_4历史准入字段中“私有fork/restore”不得作为第二阶段当前合同；不创建第二正文fork/restore。
+- **当前main源码：** StudioWorkbench的reloadRevisions调用GET /api/studio/works/:id/revisions，但Route仅POST；restoreRevision发送revision_id，Route接受source_revision_id/expected_revision_no/operation_id，响应revision_id/revision_no，UI响应字段也不匹配。既有publication.forkWorkRevision已实现新Revision、fork_source、CAS和operationId幂等；publication.ts没有Studio历史list服务。
+- **有限设计补充：** 为STD-C09补充语义diff与影响范围：正文/结构/来源/依赖/媒体/权利/资格/投稿快照/PublishedPointer；无法证明的影响标UNKNOWN；恢复后下游资格重新核验。
+- **工作包报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision历史差异与Fork恢复共享对象定点整改依据报告_20261219_V1.0.md；状态BASIS_READY_WITH_LIMITATIONS；无代码/DB/Schema/权限/部署变更。
+- **策略总表：** 不改第四步分类和step1_4历史字段；其历史“私有fork”表述不覆盖B3 V1.42当前真源定义。无第二阶段WP状态字段，工作包状态由报告、progress、CURRENT同步。
+- **证据限制：** 未执行真实Owner历史GET/差异/fork/冲突/幂等/刷新E2E，未重新读取生产publication/studio表、RLS/GRANT；H-08和85 NOT_VERIFIED继续。
+- **下一任务：** G1认识工作面Claim/证据/解释比较共享对象链核定，优先STD-I01/I05/I09；不得把DirectorPlan方向选择当作证据判断，不新建第二Claim图。
