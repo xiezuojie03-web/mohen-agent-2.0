@@ -9403,3 +9403,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - P01/P02精确列KNO-001—003和DLG-001—003；P06/P07也列出明确能力ID，但原表指出没有逐项交给第四步/第五步，需核对后续补充成果是否真正闭合。
 - 新增报告：`tasks/results/MAB/MAB_第三步11领域生产证据到308能力ID交接独立复核报告_20261219_V0.1.md`。
 - 308项衔接矩阵升级V0.3，新增第三步11领域精确ID/范围级/冲突/摘要引用，308行回读通过。V0.2保留历史。
+
+
+## 2026-12-19｜步骤1.2原始路径报告Blob与行号独立核验
+
+- 读取第1—13批有效路径报告（第9批采用V0.2修订版），覆盖121个能力ID；287条源码路径/Blob SHA记录：277 SHA匹配当前main，9 SHA不匹配，1条路径字符串在main不存在。
+- 9条SHA不匹配全部位于第十一批，且与该批起始HEAD `e1ba0ee8b518712d9ea742c5dd631daf19c0e56d`的Git tree也不匹配；不是报告后代码更新造成。9个文件均在main存在，本轮已逐个重读，功能描述主体与报告基本一致，但原报告Blob身份核验无效。
+- 第十一批4处行号锚点超出当前文件长度：AST-013 withdraw L9-L36（文件35行）；AST-010 media-candidates L10-L28（15行）、media-selection L8-L20（11行）；AST-011 work revisions L12-L58（42行）。
+- 第十二批XWK-012将`apps/web/components/MohenHost.tsx`误写为路径；实际路径`apps/web/app/components/MohenHost.tsx`，Blob SHA与报告一致。
+- 新增纠错报告：`tasks/results/MAB/MAB_步骤1.2_121项代码路径报告Blob与行号独立核验及纠错建议_20261219_V0.1.md`；衔接矩阵升级V0.4，补入121项路径报告状态，308行回读。
+- 共享工程落点按当前main归一化：StudioWorkbench 60项能力、AdminWorkbench 21项、WatchGallery 19项、studio-asset-repository 15项、GlobalNav 11项、studio-director 11项。施工必须按共享文件/服务聚合，不按能力ID并行写同一文件。
