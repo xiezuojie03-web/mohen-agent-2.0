@@ -176,8 +176,8 @@
 - 当前衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`，Blob SHA `f082542c269de97489dd690a021865d866ec5b80`。
 - 当前Mapping母集与直接边收敛报告：`tasks/results/MAB/MAB_40项MappingV1.39至B3V1.42增量与308能力关系独立复核报告_20261219_V0.2.md`（当前有效；V0.1的42项母集错误已标记取代）。
 - 当前69项/历史60项Mapping V0.3及定点收敛V0.1作为历史基线保留，最新状态以V0.2报告和矩阵V0.8为准。
-- Mapping母集口径与11领域交接精度定点复核/勘误：`tasks/results/MAB/MAB_第五步第一阶段Mapping母集口径与11领域交接精度定点复核报告_20261219_V0.1.md`。B3 Mapping母集仍为40项；H-17/H-18属于HOLD问题ID；当前69项67项已验证、EXP-017/XWK-007无直接已验证边；P03/P04/P05/P08/P09/P10/P11精度限制保留。
-- Mapping定点收敛补充：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系定点收敛补充报告_20261219_V0.1.md`。
+- 第三步11领域交接精度定点复核/勘误：`tasks/results/MAB/MAB_第五步第一阶段Mapping母集口径与11领域交接精度定点复核报告_20261219_V0.1.md`。该报告在本节仅作为11领域交接精度证据；Mapping母集及当前直接边状态以40项Mapping V0.2报告为准。P03/P04/P05/P08/P09/P10/P11精度限制保留。
+- Mapping定点收敛补充V0.1作为历史基线保留；当前状态以40项Mapping V0.2报告为准：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系定点收敛补充报告_20261219_V0.1.md`。
 - Studio共享工程对象首批调用链与生产RLS复核：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`
 - StudioWorkbench能力级调用链与生产边界增量复核：`tasks/results/MAB/MAB_第五步第一阶段StudioWorkbench共享对象能力级调用链与生产边界增量复核报告_20261219_V0.1.md`
 - Studio正式资格链调用路径与生产Gate阻断：`tasks/results/MAB/MAB_第五步第一阶段Studio正式资格链调用路径与生产Gate阻断定点复核报告_20261219_V0.1.md`
