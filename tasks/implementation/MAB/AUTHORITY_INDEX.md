@@ -198,6 +198,7 @@
 - 七类分类/A/B/C：`tasks/results/MAB/MAB_第五步第一阶段七类分类与ABC主线差异独立复核报告_20261219_V0.1.md`
 - 87项B3/Mapping初始回溯：`tasks/results/MAB/MAB_第五步第一阶段87项B3状态与Mapping关系差异回溯_20261219_V0.1.md`
 - 87项B3当前闭合判定：`tasks/results/MAB/MAB_第五步87项B3旧状态当前复核与闭合判定报告_20261219_V0.1.md`
+- 65项当前/60项历史Mapping独立复核：`tasks/results/MAB/MAB_65项当前B3Mapping与60项历史Mapping关系独立复核报告_20261219_V0.1.md`
 - 路径Blob/行号：`tasks/results/MAB/MAB_步骤1.2_121项代码路径报告Blob与行号独立核验及纠错建议_20261219_V0.1.md`
 - 步骤1.4顺序/漏项：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4执行顺序与历史漏项闭环独立复核报告_20261219_V0.1.md`
 - 第三步11领域能力ID交接：`tasks/results/MAB/MAB_第三步11领域生产证据交接能力ID映射精度复核补充报告_20261219_V0.1.md`
