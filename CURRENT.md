@@ -21,9 +21,11 @@
 - **Migration目录与生产ledger：** main有84个带版本号Migration SQL文件，生产ledger 50条，精确版本匹配19项；65个main文件无同版本登记、31个ledger版本在当前main无同版本文件。65项中58项早于ledger最新登记20261209140000、7项晚于该版本，其中5项文件名带dev/test语义；不能直接判定65项全部未执行。重点M5版本20261114120000/14150000/14180000/14190000/20261123120000/23130000/20261210150000均未登记但生产存在部分对象/效果。必须逐项区分未执行、已执行未登记、被后续版本替代、历史文件缺失、开发/测试专用或其他。详见Migration目录与生产账本全量对账报告V0.1；DB Owner追溯执行来源，禁止盲目重跑/补登记。
 - **第三步11领域：** P03自身16项仍为范围级引用（其中7项另有P06/P07精确引用）；P04/P05/P11无可验证精确能力ID；P08/P10存在跨文件范围冲突；P09仅摘要级关联，68条RUNNING为候选Supabase观测，Vercel生产应用DB映射未证。原生产状态、HOLD及G0—G5专业Gate限制不变。
 - **Owner/专业待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、DirectorPlan正文与studio私有资格封套的配对关系及Gate读取、Gate Authority读取public正文的RLS Policy、persist_private_director_plan/persist_private_work_revision的EXECUTE最小权限与Actor/Owner边界、Gate Authority对consumption_blocks七项含GRANT OPTION的权限范围、Producer/Runtime/Attestor连接池与角色切换合同、Vercel实际数据库身份、publication_eligible是否为强制发布Gate、3条PUBLIC快照缺少指针的历史原因、65个main未登记Migration与31个ledger-only版本的全量历史对账、无隔离保护脚本和第一阶段正式收口签认。Mapping剩余6项无直接边按证据保持，不需要Owner替代技术判断；如需改变其Mapping责任范围，再另行提出设计决策。清单V0.7见下方索引。
-- **下一正式任务：** 通用数据访问层静态链已完成：Vercel Serverless的queryRows/run路径进入Node PG Pool，Pool读取DATABASE_URL且本文件无SET ROLE；当前Vercel项目级production变量清单未发现DATABASE_URL，却存在三个专用URL变量。该项已形成定点报告，不重复读取环境变量清单或重审通用Pool。实际部署历史环境快照与登录角色仍NOT_VERIFIED。下一步只读追溯三个专用URL变量在全仓库的引用点及独立连接工厂，判断是否存在独立路径；同时查找最近READY部署创建时的环境变更/运行身份证据，无法证明则保留NOT_VERIFIED，不解密Secret、不发起生产探针。随后按既定顺序对七个重点M5 Migration逐文件归因；不补登记、不重跑。StudioWorkbench 32项能力级调用链报告V0.2及本轮通用连接链已完成，不重做；其余Migration、共享工程对象、11领域交接精度及批次顺序/策略总表一致性复核继续按PLAN V6.15定点推进。所有实际整改仍回归STC-06既有任务体系，未获第二阶段授权，不得提前施工。
+- **下一正式任务：** 新发现的Vercel READY/CLI部署源包包含本地`.secrets/`及`.env`路径，已形成独立报告并纳入Owner待决清单V0.8。该风险列为最高优先级安全处置候选；在Owner/安全责任方完成排除规则核验前，不触发新的CLI生产部署，不读取Secret，不执行删除/轮换/撤权或配置修改。本窗口继续只读审查。此前通用数据库连接静态链已完成，不重做；实际运行身份仍NOT_VERIFIED。后续只读追溯三个专用URL变量在全仓库的引用点/独立连接工厂及最近READY部署的环境历史证据；随后按PLAN V6.15对七个重点M5 Migration逐文件归因。所有数据库、Secret、配置、部署和工程整改仍须对应专项授权；第一阶段HOLD、第二阶段NOT_READY保持。
 
 ### 当前有效报告索引
+- Owner待决事项清单当前版V0.8：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.8.md`；V0.7保留历史。
+- Vercel生产部署源包凭据文件包含风险定点复核：`tasks/results/MAB/MAB_第五步第一阶段Vercel生产部署源包凭据文件包含风险定点复核报告_20261219_V0.1.md`（READY/CLI部署源树至少52个`.secrets/`文件路径及`.env`；未读取内容；公开可访问性未证）。
 - 数据库连接工厂与Vercel环境变量静态链定点复核：`tasks/results/MAB/MAB_第五步第一阶段数据库连接工厂与Vercel环境变量静态链定点复核报告_20261219_V0.1.md`（通用Node PG路径读取DATABASE_URL；项目级production清单未见该变量；实际部署身份仍NOT_VERIFIED）。
 - Vercel部署环境变量与Supabase生产连接身份增量复核：`tasks/results/MAB/MAB_第五步第一阶段Vercel部署环境变量与Supabase生产连接身份增量复核报告_20261219_V0.1.md`（本轮只读增量；Vercel实际登录角色仍NOT_VERIFIED）。
 - 第一阶段独立验收与第二阶段准入综合报告（阶段性基线）：`tasks/results/MAB/MAB_第五步第一阶段独立验收与第二阶段启动准入审查报告_20261219_V0.2.md`
@@ -45,7 +47,7 @@
 - Studio U0—U4用户决策持久化与回执边界复核：`tasks/results/MAB/MAB_第五步第一阶段Studio_U0至U4用户决策持久化与回执边界复核报告_20261219_V0.1.md`。U1仅前端状态、U2为可变Plan字段、U3修订持久化但确认状态仅前端、U4有正式Submission Snapshot。
 - Supabase生产Migration目录与账本全量对账：`tasks/results/MAB/MAB_第五步第一阶段Supabase生产Migration目录与账本全量对账报告_20261219_V0.1.md`。
 - Mapping母集口径与11领域精度报告V0.1勘误：`tasks/results/MAB/MAB_第五步第一阶段Mapping母集口径与11领域交接精度定点复核报告_20261219_V0.1勘误.md`。
-- Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.7.md`。
+- Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.8.md`。
 - A/B/C准备报告数字勘误：`tasks/results/MAB/MAB_第五步第二阶段ABC施工范围与STC06任务映射准备报告_20261219_V0.1勘误.md`
 
 ## 不可变设计与工程基线
