@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜全景施工计划权威输入与MAB任务索引
 
-> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V5.99是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB整体是STC-06进行中的专项；第五步为MAB收官，第二阶段包含设计依据补充、工程定点整改施工和证据受限处理，本地任务统一纳入STC-06收官任务管理。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
+> 本文件只负责导航，不是施工计划、设计权威或Owner裁决。`tasks/implementation/MAB/PLAN.md` V6.00是墨痕2.0唯一全景施工计划，统领M0—M8、M5准出前PDW阶段A/B/C及STC-00—06；MAB整体是STC-06进行中的专项；第五步为MAB收官，第二阶段包含设计依据补充、工程定点整改施工和证据受限处理，本地任务统一纳入STC-06收官任务管理。当前状态以根目录CURRENT为准，原始设计/决策以各自正式来源为准。清理前完整索引归档：`tasks/results/MAB/archive/AUTHORITY_INDEX_PRE_CLEANUP_20261216.md`。
 
 ## 1. 权威分工
 
@@ -58,7 +58,7 @@
 10. 当前能力ID涉及的原始证据：只读核查，不执行未授权工程或生产变更。
 
 **步骤1.1状态：** 第一批6/6、第二批6/6、第三批5/5均已完成，累计17/17。第三批分组报告与逐项结论见§2第三批5项报告；来源核查不在步骤1.3重复执行。
-**第二批直接输入：** 唯一B3 V1.42及上述ID对应章节；Studio专业合同 tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Studio/Studio研究创作与作品交付技术规范_V1.1.md；Admin专业合同 tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md；DLG-006适用的D05/M5专业合同及G5合同。历史第一批报告的B3 V1.39/旧PLAN章节仅是当时基线，现行指针以PLAN V3.62和B3 V1.42为准。
+**第二批直接输入：** 唯一B3 V1.42及上述ID对应章节；Studio专业合同 tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Studio/Studio研究创作与作品交付技术规范_V1.1.md；Admin专业合同 tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md；DLG-006适用的D05/M5专业合同及G5合同。历史第一批报告的B3 V1.39/旧PLAN章节仅是当时基线，现行指针以PLAN V6.00和B3 V1.42为准。
 **准入边界：** 本批可开展准备阶段的来源核查；不等于A/B/C实际施工准入。按能力ID核验自身来源、设计、代码定位、依赖、专业复核和专项权限；无关能力的准备未完成不得构成共同阻断。
 
 
