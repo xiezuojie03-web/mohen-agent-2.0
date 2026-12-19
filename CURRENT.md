@@ -3,14 +3,14 @@
 状态核验起点HEAD：`73f6866f221aa1945f6859f03dc51795beb14cdd`（本轮代码与生产只读核验基线；其后本轮仅作文档写回）。本文件是状态镜像，不定义施工顺序或授权。  
 更新时间：2026-12-19（UTC+8）
 
-## 当前权威状态（PLAN V6.04）
+## 当前权威状态（PLAN V6.05）
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.04；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.05；分类与验收从属标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V0.8。
 - **当前执行主线：** MAB第五步第一阶段剩余证据缺口定点续接。MAB整体仍服务STC-06；第二阶段实际施工统一回归STC-06任务管理，由STC-01—05既有专业责任方执行。
 - **阶段门结论：** 步骤1.1—1.4执行记录308/308完整；第一阶段独立验收仍HOLD；第二阶段准入NOT_READY。第二阶段实际施工未启动、未获本轮授权。本轮没有修改应用代码或生产数据库。
 - **唯一308项策略表：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，当前Blob SHA `aaddee7f0759393e9a3494e9bf9598d5fc4f8607`。该表仍是唯一能力状态权威，不建立第二套能力状态总表。
 - **当前衔接矩阵：** `tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.7.csv`，Blob SHA `2362d553e057c1ce0e4df10ea2ce1512710828eb`。
-- **当前Mapping：** 当前69项引用中60项完全验证、7项部分验证且带额外未验证引用、2项无已验证能力级边（EXP-017、XWK-007）；历史60项中55项完全验证、5项含额外未验证引用。21项历史独有中19项保留已验证历史边、2项仍含未验证引用；B3定义40个Mapping ID中8个未被当前/历史能力引用。报告V0.3及策略表SHA勘误见下方索引。
+- **当前Mapping：** 当前69项引用中63项完全验证、4项部分验证且带额外未验证引用、2项无已验证能力级边（EXP-017、XWK-007）；当前4项PARTIAL为DLG-008、ADM-004、ADM-012、EXP-031。XWK-008、XWK-009、XWK-010已定点收敛为VERIFIED_EDGE_PRESENT。历史60项中55项完全验证、5项含额外未验证引用。21项历史独有中19项保留已验证历史边、2项仍含未验证引用；B3定义40个Mapping ID中8个未被当前/历史能力引用。报告V0.3及策略表SHA勘误见下方索引。
 - **87项B3当前复核：** 18项当前第5类设计依据完整、16项第4类证据足以支持A线判断、53项第6/7类继续C线证据受限。不重做87项或16项全量核查；实际设计补充留待第二阶段A线。
 - **分类基线：** 七类36/3/0/42/174/15/38，A/B/C=45/174/53，继承36；尚待Owner签认。STD-C07、STD-D01、STD-D07继续HOLD。
 - **步骤1.4顺序：** 8处相邻批次顺序差异中两处有明确回补记录，六处缺少充分依赖重排说明；ADM-004/006路径补证晚于步骤1.4，等待Owner接受偏差或要求定点重核。
@@ -20,17 +20,18 @@
 - **运行时数据库身份：** 专用Repository事务显式SET LOCAL ROLE mohen_app_runtime；通用queryRows/run通过DATABASE_URL直连且未统一SET LOCAL ROLE。检查时未观察到Vercel应用活动连接，生产实际登录角色/BYPASSRLS仍NOT_VERIFIED。
 - **Migration账本：** 生产账本最新登记20261209140000；部分Migration文件与生产已存在对象/权限未在账本对应登记，须DB Owner对账，禁止盲目重跑。
 - **第三步11领域：** P03/P04/P05/P08/P09/P10/P11精度限制仍未闭合；原生产状态、HOLD及G0—G5专业Gate限制不变。
-- **Owner待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、Mapping关系、DirectorPlan双表关系、RLS/GRANT/运行时数据库身份、Migration账本差异及第一阶段正式收口签认。清单V0.3见下方索引。
-- **下一正式任务：** 继续完成StudioWorkbench共享对象32项能力级调用链、STC责任和验收判据闭环，并定点确认DirectorPlan双表关系及通用DATABASE_URL运行时身份/权限边界；不重复已完成的UI入口/API存在性核验。随后按同一方法继续其余77个共享路径。并行定点推进Mapping剩余2项无边、7项额外引用、历史关系及8个未引用Mapping ID适用性，以及第三步11领域原始生产证据到能力ID映射。完成专业证据闭合和Owner签认后，再判断第一阶段收口与第二阶段准入。
+- **Owner待决：** 三项分类/主线冲突、ADM-004/006顺序偏差、六处批次顺序说明、Mapping关系、DirectorPlan双表关系、RLS/GRANT/运行时数据库身份、Migration账本差异及第一阶段正式收口签认。清单V0.4见下方索引。
+- **下一正式任务：** 继续完成StudioWorkbench共享对象32项能力级调用链、STC责任和验收判据闭环，并定点确认DirectorPlan双表关系及通用DATABASE_URL运行时身份/权限边界；不重复已完成的UI入口/API存在性核验。随后按同一方法继续其余77个共享路径。并行定点推进Mapping剩余2项无边、4项PARTIAL额外引用、历史关系及8个未引用Mapping ID适用性，以及第三步11领域原始生产证据到能力ID映射。完成专业证据闭合和Owner签认后，再判断第一阶段收口与第二阶段准入。
 
 ### 当前有效报告索引
 - 第一阶段独立验收与第二阶段准入综合报告（阶段性基线）：`tasks/results/MAB/MAB_第五步第一阶段独立验收与第二阶段启动准入审查报告_20261219_V0.2.md`
 - 本轮收尾与准入复核报告：`tasks/results/MAB/MAB_第五步第一阶段收尾与第二阶段准入复核报告_20261219_V0.3.md`
 - 当前69项/历史60项Mapping复核：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系独立复核报告_20261219_V0.3.md`
+- Mapping定点收敛补充：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系定点收敛补充报告_20261219_V0.1.md`
 - Mapping报告策略表Blob SHA勘误：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系独立复核报告_20261219_V0.3勘误.md`
 - Studio共享工程对象首批调用链与生产RLS复核：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`
 - Studio共享工程对象报告SHA/DirectorPlan Gate Grant差异勘误：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1勘误.md`
-- Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.3.md`
+- Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.4.md`
 - A/B/C准备报告数字勘误：`tasks/results/MAB/MAB_第五步第二阶段ABC施工范围与STC06任务映射准备报告_20261219_V0.1勘误.md`
 
 ## 不可变设计与工程基线
