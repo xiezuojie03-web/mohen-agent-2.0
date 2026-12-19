@@ -9764,3 +9764,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **ADM-007：** 形成Admin双精确Revision比较工程依据；复用publication.work_revisions，不新建版本库；精确Revision、同Work、权限、结构差异和NOT_CONNECTED规则明确；WorkRevision双链问题继续HOLD。
 - **报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2剩余范围核对与ADM005_ADM007定点补充报告_20261219_V1.0.md；非新工作包。
 - **停止边界：** G2依据已形成但代码/DB/权限/生产E2E未整改；G1/G2所有真实工程实施需STC-06既有本地执行体系继承；不创建新施工队列，不启动G3—G7。
+
+
+## 2026-12-19｜G1/G2定点依据向STC-06既有执行体系交接
+
+- **基线：** 起始main HEAD 9781dffeed5f24886b41c30ff070ebc48811b2c6；PLAN V6.18；当前CURRENT/AUTHORITY_INDEX/progress及所有WP报告已交叉核对。
+- **交接范围：** WP-G1-01至WP-G1-10共10个G1工作包依据；WP-G1G2-02一个共享工作包；ADM-004、DLG-009、ADM-005、ADM-007子项及ADM-008/031继承项。
+- **交接索引：** tasks/results/MAB/MAB_第五步第二阶段G1_G2定点依据向STC-06既有执行体系交接索引报告_20261219_V1.0.md。
+- **停止原因：** 下一步需要本地执行者核验真实M5生产数据/Revision指针、执行代码整改和真实Owner E2E；云端本轮不具备本地施工/生产权限，继续形成新报告不能替代实际工程证据。
+- **重点HOLD：** WorkRevision正文/Studio beats/WATCH读取一致性；ADM-004 OwnerReleaseConfirmation独立真源/终签门禁；Claim安全读取/U2；MediaSelection逐动作权利/Revision绑定；STD-B02 Live Host授权；STD-005能力级B3依据不足；G229、85及所有原报告限制。
+- **执行约束：** 只把本报告和各工作包依据交给STC-06既有执行体系；不创建新施工队列，不新增WP编号；不启动G3—G7，不启动第三阶段独立复核，不宣布第二阶段整体完成。
+- **下一任务：** STC-06既有本地执行体系接收交接索引，按PLAN/协议把工作包映射到既有任务批次；优先核验WorkRevision正文/Studio修订/WATCH读取的真实M5关系，再按依赖执行。完成后携带代码/数据/测试/运行证据回到MAB做定点复核。
