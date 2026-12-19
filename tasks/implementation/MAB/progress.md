@@ -9413,3 +9413,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 第十二批XWK-012将`apps/web/components/MohenHost.tsx`误写为路径；实际路径`apps/web/app/components/MohenHost.tsx`，Blob SHA与报告一致。
 - 新增纠错报告：`tasks/results/MAB/MAB_步骤1.2_121项代码路径报告Blob与行号独立核验及纠错建议_20261219_V0.1.md`；衔接矩阵升级V0.4，补入121项路径报告状态，308行回读。
 - 共享工程落点按当前main归一化：StudioWorkbench 60项能力、AdminWorkbench 21项、WatchGallery 19项、studio-asset-repository 15项、GlobalNav 11项、studio-director 11项。施工必须按共享文件/服务聚合，不按能力ID并行写同一文件。
+
+
+## 2026-12-19｜Vercel部署环境变量与Supabase生产连接身份增量复核
+
+- **正式报告：** \`tasks/results/MAB/MAB_第五步第一阶段Vercel部署环境变量与Supabase生产连接身份增量复核报告_20261219_V0.1.md\`；创建提交 \`fb2df08c3d9ce9d82b1c5f621d67213ecfc82177\`。
+- **Vercel环境元数据：** 项目\`mohen-agent-2-0\`生产变量清单未发现项目级\`DATABASE_URL\`；发现\`MOHEN_PRIVATE_WORKER_DATABASE_URL\`、\`MOHEN_PRODUCER_DATABASE_URL\`、\`MOHEN_GATE_MACHINE_DATABASE_URL\`三个加密连接变量。本轮不解密Secret，不推断其用户名。
+- **部署边界：** 最新生产部署记录为CANCELED（SHA \`8b4c1b145b1a674bcab83fb20fd44fb49845aa59\`）；最近可确认READY生产部署仍为SHA \`7c301d1496083bfec0f6b0be48b0950047ce1bb1\`，不能代表当前main最新代码。
+- **运行证据：** 最近50分钟Vercel运行日志无记录；Supabase当前\`pg_stat_activity\`快照未观察到墨痕应用角色会话。仅限观测窗口，不代表历史从未连接。
+- **生产角色快照：** \`mohen_app_runtime\`、\`mohen_m5_worker_login\`、\`mohen_d01_attestor_login\`、\`mohen_gate_authority\`、\`mohen_gate_signer_m5_machine\`均NOBYPASSRLS；管理角色\`postgres\`/\`supabase_admin\`具BYPASSRLS。Vercel实际登录角色仍NOT_VERIFIED。
+- **重点Migration增量：** 七个M5版本（20261114120000、14150000、14180000、14190000、20261123120000、23130000、20261210150000）生产ledger均未登记；相关对象/Policy存在与Migration来源归因是不同问题。生产Studio/Publication多表RLS OFF但Policy定义存在，Policy不生效；既有Gate、ACL和双对象配对HOLD保持。
+- **边界：** 全程只读；未读取Secret、未执行DDL/DML、Migration、GRANT/REVOKE、配置修改或部署；未改变第一阶段HOLD/第二阶段NOT_READY。
+- **下一任务：** 静态追溯当前main数据库连接工厂及环境变量引用；若实际运行身份仍无证据，保持NOT_VERIFIED。随后对七个重点Migration逐文件归因，不重做已完成的环境变量/连接快照，不补登记、不重跑。
