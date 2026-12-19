@@ -16,14 +16,14 @@
 - **第一阶段执行记录：** 308/308逐项记录已完成。
 - **第一阶段独立验收技术结论：** PASS_WITH_LIMITATIONS。D1三项分类/主线冲突已纠正；D2—D6已形成技术判断；CP-2至CP-5限制按证据保留。
 - **第一阶段正式收口：** OWNER_ACCEPTED（2026-12-19）；Owner已接受PASS_WITH_LIMITATIONS结论及报告披露的遗留限制。正式收口报告及第一阶段衔接矩阵中的历史处理分项标签/统计仅保留追溯用途，不作为第二阶段任务组织结构。
-- **第二阶段：** STARTED；准入READY_WITH_LIMITATIONS。首批STD-C07工程定点依据已完成源码核验；G2已确认ADM-006的CHANGES_REQUESTED未接入Reviewer UI/API适配层（底层formalDecide已存在）；ADM-004独立终签真源仍待追溯。STD-D01/D07已完成定点核验。报告V0.4：`tasks/results/MAB/MAB_第五步第二阶段启动及首批工程定点依据编制报告_20261219_V0.1.md`。
+- **第二阶段：** STARTED；准入READY_WITH_LIMITATIONS。首批G1/G2定点工作包已形成：WP-G1-01（STD-C07、STD-D01）；WP-G1G2-02（STD-D07、ADM-006）。ADM-004 OwnerReleaseConfirmation独立真源仍为SOURCE_UNRESOLVED / NOT_VERIFIED / HOLD；不得以control.owner_reviews、ReviewerDecision或Operator发布代替。详见：`tasks/results/MAB/MAB_第五步第二阶段G1_G2共享对象首批定点工作包编制与ADM004真源追溯报告_20261219_V0.1.md`。
 - **第三阶段：** 第二阶段完成后进行独立复核、成果完整性核对和一次性交付准备。
 - **MAB最终交付：** 设计依据增量、工程定点整改依据、共享对象映射、依赖、责任专业、验收判据及证据限制，一次性交给本地执行方。
 - **实际施工：** 不属于MAB。由本地执行方接手后按STC-06既有管理体系组织实施。
 
 ## 当前执行任务
 
-当前活动阶段为MAB第五步第二阶段：以G1—G7共享工程对象组组织定点工作包，按实际需要形成设计依据补充和/或工程定点整改依据，并同步记录证据限制。首批报告：`tasks/results/MAB/MAB_第五步第二阶段启动及首批工程定点依据编制报告_20261219_V0.1.md`。
+当前活动阶段为MAB第五步第二阶段：以G1—G7共享工程对象组组织定点工作包，按实际需要形成设计依据补充和/或工程定点整改依据，并同步记录证据限制。G1/G2首批工作包已形成，详见：`tasks/results/MAB/MAB_第五步第二阶段G1_G2共享对象首批定点工作包编制与ADM004真源追溯报告_20261219_V0.1.md`。
 
 - 正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.1.md`（第6节现行任务组织规则已按PLAN V6.18更正；第一阶段验收结论、A/B/C历史统计及遗留限制保留）。
 - D1三项分类纠正：`tasks/results/MAB/MAB_第五步第一阶段D1三项分类与A_B整改主线冲突定点复核及技术裁决报告_20261219_V1.0.md`（历史纠偏证据；文件名保留原始命名，不构成现行第二阶段任务组织方式）。
