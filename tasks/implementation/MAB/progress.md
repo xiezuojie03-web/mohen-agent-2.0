@@ -9503,3 +9503,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **Owner最终签认清单：** `tasks/results/MAB/MAB_第五步第一阶段Owner最终签认清单_20261219_V0.1.md`；commit `77b13d84b05e0d411bd665e1192ccc2d3bab30b9`。签认项均PENDING。
 - **最终结论：** 第一阶段执行记录COMPLETE；独立验收HOLD；第一阶段正式收口HOLD；第二阶段准入NOT_READY；第二阶段实际施工授权NOT_GRANTED。未修改PLAN、策略总表、应用代码、Schema、生产数据库、Migration、RLS/GRANT、Secret、环境变量或部署。
 - **后续唯一必要动作：** Owner审阅CP-1一次性决策包并作出D1—D6决定；CP-3只补报告列明的缺失字段并从STC-06既有管理入口取得任务号；CP-4只在新原始证据/Owner或安全责任方授权时增量解除未决。不得重启泛化审计。
+
+
+## 2026-12-19｜CP-4生产只读补证及阶段门版本更新
+
+- **CP-4生产补证：** `tasks/results/MAB/MAB_第五步第一阶段CP-4_生产角色与近24小时连接日志只读补充报告_20261219_V0.2.md`；commit `10d52289ca4bb5d351affd282fb894b71426dc8b`。Supabase项目mohen-cloud ACTIVE_HEALTHY，PG17.11.0.002。当前角色属性/成员关系已核验：mohen_m5_worker_login可SET ROLE app_runtime/private_worker；mohen_d01_attestor_login可SET ROLE mohen_gate_signer_m5_machine，后者可SET ROLE mohen_gate_signer；相关业务角色NOBYPASSRLS。最近24小时Postgres日志仅观察到postgres/mgmt-api与supabase_admin记录；pg_stat_activity未观察到墨痕应用LOGIN角色会话。不能反推Vercel实际运行身份，仍NOT_VERIFIED。
+- **CP-4最终状态：CLOSED_WITH_LIMITATIONS。** 归因和责任边界已完成；七个重点Migration历史来源SOURCE_UNRESOLVED；Vercel实际运行身份NOT_VERIFIED；源包凭据路径风险待Owner/安全责任方接受或授权处置。更新报告：`tasks/results/MAB/MAB_第五步第一阶段CP-4_Migration运行身份与部署安全证据归因报告_20261219_V0.2.md`；commit `82d91796118acd8664246bdd63c7e878e3357ef5`。
+- **正式阶段门报告V0.3：** `tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V0.3.md`；commit `6328a5866b6428ec163c7abb921eb725b08bef75`。
+- **第二阶段准入核对表V0.3：** `tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V0.3.md`；commit `37e1f56aefc5a9232ff86d50649520221233fd52`。
+- **Owner最终签认清单V0.3：** `tasks/results/MAB/MAB_第五步第一阶段Owner最终签认清单_20261219_V0.3.md`；commit `6f401aeac6856e5548ab3c1f2770cae32dd635bc`。
+- **CP-5首批STC-06输入V0.2：** `tasks/results/MAB/MAB_第五步第一阶段CP-5_第二阶段首批STC06施工输入与阶段门核对报告_20261219_V0.2.md`；commit `55955f7e00bd82dd2b633192a213d3400df434b7`。
+- **当前CP状态：** CP-1 READY_FOR_OWNER_REVIEW（待Owner）；CP-2 CLOSED_WITH_LIMITATIONS；CP-3 PARTIAL_NOT_CLOSED；CP-4 CLOSED_WITH_LIMITATIONS；CP-5 PARTIAL_READY。
+- **阶段门不变：** 第一阶段执行记录COMPLETE；独立验收HOLD；第一阶段正式收口HOLD；第二阶段准入NOT_READY；第二阶段实际施工授权NOT_GRANTED。当前唯一实质技术链缺口仍是CP-3；其余待决主要为Owner签认/接受和专项责任方处置，不重启泛化审查。
