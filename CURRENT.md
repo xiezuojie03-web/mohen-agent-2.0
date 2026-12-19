@@ -1,12 +1,12 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-19（UTC+8；本轮按最新正式成果校正）
+更新时间：2026-12-20（UTC+8；执行标准新增批次闭环规则）
 本文件只镜像当前状态，不定义工作范围、阶段顺序、准入规则或授权；唯一执行依据为 `tasks/implementation/MAB/PLAN.md`。
 
 ## 当前权威文件
 
-- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.18。
-- **MAB第五步分类与成果标准：** `tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.0。
+- **唯一施工计划：** `tasks/implementation/MAB/PLAN.md` V6.19。
+- **MAB第五步分类与成果标准：** `tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.2。
 - **唯一308项策略表：** `tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
 - **第一阶段能力衔接矩阵（历史证据，不是第二阶段派工/分组依据）：** `tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`。其中“责任施工主线”“步骤1.4准入状态/准入范围”“第二阶段处理建议”等列的A/B/C线别及建议仅供第一阶段历史追溯；不得用于第二阶段分组、派工、工作包分配、准入或现行统计，也不得机械映射G1—G7。第二阶段实际组织依据为PLAN V6.18规定的G1—G7共享工程对象组及组内定点工作包；能力级分类/证据仍从308项母集和策略总表读取。V0.8原件保留，不覆盖、不改写。
 - **B3唯一工程设计依据：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.42）。
@@ -27,10 +27,10 @@
 
 - G1 StudioWorkbench 32项能力已全部映射；WP-G1-01至WP-G1-07、WP-G1-09、WP-G1-10为READY_WITH_LIMITATIONS；WP-G1-08因WorkRevision双链实质冲突为HOLD；STD-B02、STD-005范围级HOLD保留。
 - G2范围8项均映射至唯一共享工作包WP-G1G2-02；主包READY_WITH_LIMITATIONS，ADM-004独立子项HOLD；ADM-008生产E2E保持HOLD，ADM-031真实Gate E2E保持NOT_VERIFIED。
-- 已补建G1/G2共享对象唯一登记及对象级依赖表。局部HOLD不阻断无依赖工作；WP-G3-01可继续只读核验，但精确Studio/WATCH Revision消费不得越过WP-G1-08限制。
+- 已补建G1/G2共享对象唯一登记及对象级依赖表。当前矩阵仅完成首轮准出核验，不代表G1/G2本阶段工作已闭环；WP-G1-01—07/09/10及WP-G1G2-02须逐包复核是否仍欠本阶段依据补充/定点整改依据，WP-G1-08与ADM-004须完成HOLD可做范围的定点追溯和解除条件编制。
 - 第二阶段未结束，第三阶段未启动；不提前向STC-06交接或派工。
 
-**下一任务：** WP-G3-01｜W-01作品目录、PublishedPointer、精确WorkRevision、G5/rights消费链只读核验；同时按PLAN V6.18继续推进G4—G7无依赖范围。
+**下一任务：** G1/G2组内批次闭环｜先对首轮矩阵中的READY_WITH_LIMITATIONS逐包判定剩余事项是否属于本阶段必做；完成必要的设计依据补充、工程定点整改依据和证据核对；对WP-G1-08、ADM-004完成HOLD定点追溯、责任方/待决事项/解除证据与条件登记。G1/G2当前批次未收敛前，不得把WP-G3-01改列为当前下一任务。
 ## Owner与生产部署
 
 - Owner只决定产品方向、功能行为、用户体验、业务规则、产品范围与优先级，并确认阶段成果及已披露限制。

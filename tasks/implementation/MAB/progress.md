@@ -9820,3 +9820,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **执行边界：** 未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段、STC-06接收或派工。
 - **同步：** 同一原子提交更新本报告、CURRENT、AUTHORITY_INDEX和progress；提交后回读核验。
 - **下一任务：** WP-G3-01只读核验W-01作品目录、PublishedPointer、精确WorkRevision、G5/rights消费链；WP-G1-08 HOLD必须作为精确Revision消费限制同步引用。G4—G7无依赖范围继续推进。
+
+
+## 2026-12-20｜第二阶段并行推进与工作包批次闭环规则补充
+
+- **核验基线：** main HEAD eef8a86b6e1a5839e464f9a2b5cf072f7ab4f09d；PLAN V6.18；成果标准V1.1；执行协议V0.6；G1/G2准出核验矩阵V1.0；CURRENT/AUTHORITY_INDEX。
+- **发现的执行偏差：** 将“G1—G7无依赖范围可并行”误解为G1/G2首轮准出核验后即可直接切换WP-G3-01，未先完成G1/G2尚欠的本阶段依据补充、定点整改依据和HOLD可做范围处置。这会造成前序工作包长期挂账，与按工作包交付、逐批收敛原则不符。
+- **规则修订：** PLAN升级V6.19，在§4.2和§5.2明确并行不等于挂账、当前批次优先闭环、READY_WITH_LIMITATIONS不能豁免本阶段必做事项、G1/G2当前批次未收敛不得直接切换G3。成果标准升级V1.2，新增§10.7工作包按批次闭环规则。TASK_EXECUTION_PROTOCOL升级V0.7，新增§9操作步骤。
+- **任务路线纠正：** G1/G2首轮矩阵V1.0保留为当前准出核验基线，不重做其已完成的32项映射/8项G2映射/共享对象登记；下一任务改为G1/G2组内批次闭环，逐包检查本阶段必做事项，定点补充并处理WP-G1-08、ADM-004可完成的HOLD追溯。WP-G3-01不再作为当前下一任务。
+- **状态同步：** CURRENT与AUTHORITY_INDEX同步更新为G1/G2批次闭环；progress追加本记录。
+- **边界：** 本次只修订施工计划/执行标准/执行协议和状态导航；未修改B3、308项策略总表、既有工作包报告或生产工程对象；未执行代码/DB/Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/费用/部署变更；未启动第三阶段或STC-06接收/派工。
