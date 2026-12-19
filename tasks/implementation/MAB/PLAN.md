@@ -408,12 +408,12 @@ XWK-005路径HOLD、ADM-004 OwnerReleaseConfirmation未证、AST-013 B3复核状
 - 121项路径纠错：`tasks/results/MAB/MAB_步骤1.2_121项代码路径报告Blob与行号独立核验及纠错建议_20261219_V0.1.md`
 - 步骤1.4顺序/漏项复核：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4执行顺序与历史漏项闭环独立复核报告_20261219_V0.1.md`
 - 第三步11领域交接补充：`tasks/results/MAB/MAB_第三步11领域生产证据交接能力ID映射精度复核补充报告_20261219_V0.1.md`
-- Mapping母集口径与11领域交接精度定点复核/勘误：`tasks/results/MAB/MAB_第五步第一阶段Mapping母集口径与11领域交接精度定点复核报告_20261219_V0.1.md`
+- 第三步11领域交接精度定点复核：`tasks/results/MAB/MAB_第五步第一阶段Mapping母集口径与11领域交接精度定点复核报告_20261219_V0.1.md`（仅作为11领域精度证据；Mapping母集及直接边状态以40项Mapping V0.2报告为准）。
 - 共享工程落点：`tasks/results/MAB/MAB_308项能力共享工程落点聚合初筛_20261219_V0.1.md`
 - API/Service/Repository/Schema调用链：`tasks/results/MAB/MAB_第二阶段共享工程对象APIServiceRepositorySchema调用链复核报告_20261219_V0.1.md`
 - A/B/C与STC-06映射准备：`tasks/results/MAB/MAB_第五步第二阶段ABC施工范围与STC06任务映射准备报告_20261219_V0.1.md`
 - Owner待决事项：`tasks/results/MAB/MAB_第五步第一阶段Owner待决事项清单_20261219_V0.4.md`（V0.1/V0.2保留历史）
-- Mapping定点收敛补充：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系定点收敛补充报告_20261219_V0.1.md`。
+- Mapping定点收敛补充V0.1作为历史基线保留，当前状态以40项Mapping V0.2报告为准：`tasks/results/MAB/MAB_当前69项B3Mapping与第四步历史60项Mapping关系定点收敛补充报告_20261219_V0.1.md`。
 - Studio共享工程对象首批调用链与生产RLS复核：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1.md`；SHA/Grant差异勘误：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1勘误.md`
 
 ### 4.3 历史执行批次与状态快照（仅追溯，不作为当前断点）
