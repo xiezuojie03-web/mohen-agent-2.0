@@ -183,6 +183,7 @@
 - Studio正式资格链调用路径与生产Gate阻断：`tasks/results/MAB/MAB_第五步第一阶段Studio正式资格链调用路径与生产Gate阻断定点复核报告_20261219_V0.1.md`
 - ST08/ST09生产数据与历史脚本来源核验：`tasks/results/MAB/MAB_第五步第一阶段ST08_ST09生产数据与历史脚本来源定点核验报告_20261219_V0.1.md`
 - Studio共享工程对象报告SHA/DirectorPlan Gate Grant差异勘误：`tasks/results/MAB/MAB_第五步第一阶段剩余证据缺口_Studio共享工程对象首批调用链与生产RLS复核报告_20261219_V0.1勘误.md`。
+- StudioWorkbench 32项能力级调用链报告V0.1勘误：`tasks/results/MAB/MAB_第五步第一阶段StudioWorkbench共享对象能力级调用链与生产边界增量复核报告_20261219_V0.1勘误.md`。修正U0—U4、ResearchEvent API/界面接线、Studio Assets API/界面接线及DirectorPlan正式正文映射的旧结论。
 - Studio ResearchTask/U0/事件时间线与暂停停止边界定点复核：`tasks/results/MAB/MAB_第五步第一阶段StudioResearchTask_U0事件时间线与暂停停止边界定点复核报告_20261219_V0.1.md`。U0—U4真实存在；ResearchEvent API存在但UI未接线；没有独立暂停/停止入口。
 - Studio资产Repository与API接线边界定点复核：`tasks/results/MAB/MAB_第五步第一阶段Studio资产Repository与API接线边界定点复核报告_20261219_V0.1.md`。13类资产Repository及GET/POST API存在，使用app_runtime Owner事务；StudioWorkbench未调用API，资产抽屉未接线。
 - Studio私有持久化函数ACL与Migration设计差异追加：`tasks/results/MAB/MAB_第五步第一阶段Studio私有持久化函数ACL与Migration设计差异追加报告_20261219_V0.1.md`。对应Migration明确仅授予mohen_app_runtime，生产proacl仍NULL，Gate Signer/Attestor机器角色实际可执行。
