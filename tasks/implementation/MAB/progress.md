@@ -9329,3 +9329,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 准入：`BLINE_ADMIT_ADMIN_BUSINESS_OBJECT_CONTEXT_AND_RETURN_ANCHOR_REQUIREMENTS_ONLY`；仅准入上下文与返回锚点整改要求，复用各域真源与既有API，不新建治理对象目录/第二治理表/事件账本；不授权代码/API/Schema/生产治理动作或部署。
 - 85 NOT_VERIFIED、G229 G_HOLD、A_G跨域关系待核实、E2E NOT_VERIFIED保持；未执行测试/CI/生产查询/治理动作/数据库/权限/部署。
 - 原子写入本报告、策略总表XWK-011四个步骤1.4字段及当前B3定位、progress、CURRENT、PLAN、AUTHORITY_INDEX；提交后逐文件回读。
+
+
+## 2026-12-19｜MAB第五步第一阶段步骤1.4第二百三十一批XWK-016补漏核验
+
+- 起始main HEAD：37c4937ec5f762f24e770c6d787375a7d10977e2；PLAN V5.99；TASK_EXECUTION_PROTOCOL V0.5。
+- 遗漏检查：策略表四字段全空项原为XWK-016、XWK-013。XWK-016按原始顺序紧随XWK-015、先于XWK-017；此前步骤1.4进度从XWK-015跳到XWK-017，漏掉XWK-016。
+- 第四步权限安全能力映射明细§4.1 XWK-016（Blob `1ab3ecf8dfa84a05448890d33ce230ac288ac54b`）与策略总表确认其第6类生产证据HOLD：生产多角色用户存在，Principal—Account映射存在，但项目Membership/Grant为0，真实多角色授权/撤销链未证实；SEC旧别名映射不可追溯。
+- 准入：`HOLD_PRODUCTION_EVIDENCE_ONLY_NO_A_B_C_ADMISSION_KEEP_CLASS_6`。仅登记真实Production补证路径，不准入A/B/C；不制造身份样本，不执行生产请求、Grant/角色变更、撤权、DB/权限/Runtime/部署操作。
+- 85 NOT_VERIFIED、79旧别名关系未闭合、G229 G_HOLD、E2E NOT_VERIFIED保持。
+- 策略表XWK-016四个步骤1.4字段补齐；本批报告、progress、CURRENT、PLAN、AUTHORITY_INDEX同步；下一项XWK-013。
