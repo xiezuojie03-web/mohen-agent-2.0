@@ -9589,3 +9589,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - **正式报告：** `tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md`。
 - **本轮边界：** 未修改应用代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署；未运行测试/E2E/生产操作；未创建STC-06任务号/派工单；未修改PLAN V6.18。
 - **停止条件：** ADM-004专项依据编制完成；不自动启动其他G2能力、G3工作包、第二阶段全局汇总或第三阶段独立复核。
+
+## 2026-12-19｜MAB第五步第二阶段断点恢复与WP-G1-02编制
+
+- **基线：** GitHub main起始HEAD 7bf5621ba632fda2563fa04480070af4db168a10；PLAN V6.18 Blob a9f4cfe10455f661015f7b7612c52122dbd5aac2；AUTHORITY_INDEX Blob f74cbb5636511d2cd023a58dd2eebb804b6bc961；TASK_EXECUTION_PROTOCOL V0.5 Blob de0c191c44877294e09977efef06fb0512f97a41。
+- **断点核对：** 第二阶段STARTED / READY_WITH_LIMITATIONS；WP-G1-01（STD-C07、STD-D01）与WP-G1G2-02（STD-D07、ADM-006）整改依据已形成；ADM-004专项V1.0作为WP-G1G2-02独立子项补充，不另建工作包。上述工作包均未因此取得工程实施或生产PASS结论。
+- **策略总表核对：** 当前策略总表Blob 8c1fff38ab6f3100313ac20e60cb1adcdc72babb。其职责是308项能力分类/处理策略登记，没有独立第二阶段WP执行状态字段；历史A/B/C列不转化为G1—G7工作包状态。本轮不修改能力分类或策略行，工作包状态通过正式报告、progress和CURRENT同步。
+- **下一有效任务：** G1内DirectorPlan/H1-H2共享对象链，按G1对象映射及能力级策略形成WP-G1-02；不重做StudioWorkbench 32项全量审计。
+- **WP-G1-02关联能力：** STD-C01导演方案生成、STD-C02导演方案比较、STD-C03 H2导演判断；STD-C11版本保存按KEEP_IMPLEMENTED_NO_NEW_TASK继承，不新建任务。DLG-009仅作为下游交叉引用，不在本包关闭。
+- **设计依据：** B3 V1.42 §3.3 S-03/S-04、M5-03及§11.5.11.3已有充分要求；本包不新增B3设计补充，不提交Owner产品决定。
+- **工程证据：** 当前main源码直接回读StudioWorkbench、API-065/API-066、studio-director、studio-creation、studio-formal-qualification及WorkRevision Route；确认真实Project/Delegation/ResearchSnapshot绑定、受控Dispatcher、A/B方案持久化/选择、WorkRevision CAS和双对象资格封套路径。当前A/B比较维度有限；D1—D7仅以2—3条directorDecisions字符串承载，缺逐项证据化审查；真实Owner生产E2E仍NOT_VERIFIED。
+- **工作包报告：** tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_DirectorPlan与H1H2导演判断共享对象定点整改依据报告_20261219_V1.0.md；状态BASIS_READY_WITH_LIMITATIONS；只形成工程定点整改依据，不修改B3、代码、数据库、权限、Provider或部署。
+- **证据限制：** 86项生产能力NOT_VERIFIED、79项安全关系SECURITY_DOMAIN_RELATION_MAPPED_LEGACY_ALIAS_UNRESOLVED、G229 G_HOLD_RETAINED；第一阶段32项调用链报告中的生产数据库快照为继承历史证据，本轮未重新查询数据库，不宣称当前生产配对/权限已验证。
+- **下一任务：** 继续G1内ResearchTask/Source/Asset共享对象链范围核定，围绕STD-B01/B02/B03/B04/B06、STD-R01/R10/R12/R13/R14/R15/R16、DLG-008等能力，以真实共享对象和调用链确定最小工作包；不机械合并、不重复本包、不提前启动G2其他事项或G3—G7。
