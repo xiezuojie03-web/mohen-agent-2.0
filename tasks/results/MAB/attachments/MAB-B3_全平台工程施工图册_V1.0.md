@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.66**
+- 内容版本：**V1.67**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -3516,22 +3516,31 @@ Supabase Security Advisor当前报告Critical：11张业务表RLS关闭，分别
 - 两条记录未读取原始值，继续LEGACY_UNATTRIBUTED；不得回填。
 - 以上为只读目录证据，不代表Route真实请求通过，也不代表运行权限安全；应用DATABASE_URL角色尚未确认。
 
-###### 11.8.7.2 2026-12-20 WATCH媒资/Storage生产只读刷新
+###### 11.8.7.2 2026-12-20 WATCH媒资/Storage生产只读刷新（WP-G7-04复核增量）
 
-来源：Supabase项目mohen-cloud（ref fwrhxddcpkibsnmddcfl）；仅查询Storage bucket/object元数据、资产/原件聚合状态、rights动作计数、当前发布媒资引用数量和RLS/GRANT；未读取原件字节、Storage key、source_url或单条资产身份。
+来源：Supabase项目mohen-cloud（ref fwrhxddcpkibsnmddcfl）；只读查询Storage bucket/object目录、数据库原件/资产引用聚合、RLS/Policy/GRANT、迁移账本、WAL归档状态；未读取原件字节、对象名称、Storage key、source_url或单条资产身份。
 
 | 核验项 | 实际结果 |
 |---|---|
-| Storage bucket | 仅mohen-private-originals；public=false；storage.objects共8个对象；RLS enabled、0 policy |
-| studio.private_originals | 97条；91 STORED_VERIFIED、6 PENDING；其中83条STORED_VERIFIED无mohen-private-originals对象元数据匹配 |
-| public.assets | 7条；access_view均缺失、quote均缺失；display=allowed 1条、display缺失6条 |
-| 当前Published WorkRevision | 6个当前修订、2个媒资引用、1个不同asset；该引用asset的display=allowed，但对应private_originals没有Bucket对象匹配 |
-| public.assets权限 | RLS enabled、0 policy；anon/authenticated/service_role表级全权限；mohen_app_runtime无表GRANT |
-| studio.private_originals权限 | RLS enabled、3 policies；mohen_app_runtime存在SELECT/INSERT授权 |
-| Storage对象访问 | Bucket私有；storage.objects RLS enabled、0 policy；服务端Storage helper使用MOHEN_PRIVATE_STORAGE_SERVICE_KEY读取，客户端不得直连 |
-| 运行后端 | 当前环境变量MOHEN_PRIVATE_ORIGINAL_LOCAL_FS及DATABASE_URL实际角色未核实；不能把数据库STORED_VERIFIED状态等同于Bucket对象存在/HTTP可读 |
+| Storage bucket | 仅mohen-private-originals；public=false；file_size_limit=10MiB；允许MIME为PDF/TXT/PNG/JPEG/WEBP/octet-stream；versioning_status=DISABLED；lifecycle_configuration=NULL |
+| Storage对象 | 8个对象、合计2,802,011 bytes；8个is_versioned=false、archived_at均为空；8个对象均可按bucket/key匹配数据库登记且metadata size一致；0个孤立对象 |
+| 对象完整性元数据 | 8个对象均有ETag，但metadata不含SHA-256；ETag/metadata size不构成字节级SHA验证。本次未下载对象、未重算SHA/长度 |
+| studio.private_originals | 97条；91 STORED_VERIFIED、6 PENDING；91条verified中8条与Storage对象key匹配且size一致，83条无Bucket对象匹配；6条PENDING均无对象匹配 |
+| studio.asset_revisions | 138条；91条有mohen-private-originals payload_storage_ref，91条均可关联private_originals，但仅8条可匹配Storage对象 |
+| 当前Published WorkRevision | 6个当前修订、2个媒资引用、1个不同asset；其中display=allowed的当前引用资产没有对应Bucket对象，必须按MEDIA_UNAVAILABLE处理 |
+| Storage访问控制 | storage.buckets与storage.objects均RLS enabled、FORCE RLS=false、0条Policy；anon/authenticated虽有表级CRUD GRANT，但无Policy时不能通过RLS读取行；service_role有完整表级权限且BYPASSRLS=true；mohen_app_runtime无Storage表直接CRUD |
+| 原件登记权限 | studio.private_originals RLS enabled；mohen_app_runtime有SELECT/INSERT及受限UPDATE；Owner Policy使用control.current_app_user_id与ACTIVE Project；studio.projects另有Owner RLS Policy |
+| 服务端读取路径 | apps/web/app/api/works/media/[assetId]/route.ts先核当前WATCH合格发布引用、asset verified/display allowed、原件STORED_VERIFIED、asset/original SHA一致，再通过private-original-storage.readVerified读取并校验字节；Cache-Control=no-store，失败关闭 |
+| 上传/原件工作流 | private-original-repository.mjs以createAppTransaction设置mohen_app_runtime及可信session token，reserve/finalize校验Actor；private-original-storage.mjs使用服务端MOHEN_PRIVATE_STORAGE_SERVICE_KEY并执行不覆盖上传、回读SHA/长度校验。代码存在不等于本轮已验证生产调用；密钥/运行环境实际配置交WP-G7-05/06 |
+| Bucket来源 | main存在20261116173500_mab_m5_dev_private_original_bucket.sql，文件注释明确为开发环境且不代表生产发布；生产Migration Ledger共50条、最新20261209140000，该版本不在Ledger。当前Bucket存在，但创建/变更的生产来源尚未由该Migration证明；继承WP-G7-01来源未决，不重开其审计 |
+| WAL归档 | 当前pg_settings archive_mode=on、wal_level=logical、archive_timeout=2min；pg_stat_archiver archived_count=1084、failed_count=0、last_archived_time=2026-12-20 14:06:15 UTC。此项只证明WAL归档统计活动，不证明PITR已启用、保留周期有效或存在可用Restore Point |
+| 托管备份历史证据 | 2026-12-09 Management API记录：WALG enabled、PITR disabled、restore_points=0、daily_logical_backups=0；本次get_project接口不提供当前备份清单，故当前托管备份/Restore Point状态NOT_VERIFIED |
+| 本地备份历史证据 | 2026-12-09本地快照：pg_dump custom 1,485,573 bytes；本地原件84份；当时86条STORED_VERIFIED中84条字节一致、2条本地缺失；快照默认与原件同盘，未证明异盘备份 |
+| 数据库恢复演练 | 2026-12-09本机临时库恢复演练PASS：125张自管Schema表及迁移账本目录/行摘要一致；脚本排除Supabase托管Storage Schema和对象字节，不能证明Storage对象、PITR或生产原地恢复可用 |
+| Owner存储决策与变化 | 2026-12-09 Owner决定原件暂留本地、不购买云端存储、不补传当时81个本地副本、保留当时Bucket已有3个对象。2026-12-20观察到8个对象；相对历史快照增加5个，但本次未取得新增对象的来源/授权回执，不推断为未授权操作，也不把历史决策解释为本轮上传授权 |
 
-结论：当前发布媒资引用存在一个display=allowed但Bucket对象未匹配的资产；在对象存在、SHA/长度和实际HTTP读取核验通过前，按MEDIA_UNAVAILABLE处理，不得声称原件可展示。83条未匹配记录不得批量修复或更改STORED_VERIFIED状态；必须先确认正式存储后端与对象迁移证据。
+**结论：** 当前8个对象仅完成数据库key与metadata size匹配，未完成字节读取/SHA核验；83条已验证原件无Bucket对象匹配，不能认定永久丢失，也不能认定云端可用。6条PENDING不能升级为已验证。2026-12-09数据库恢复演练不覆盖Storage字节；WAL归档活动不等于可用灾难恢复点。当前发布引用中存在1个display=allowed但Bucket对象未匹配的媒资，必须按MEDIA_UNAVAILABLE处理。任何原件恢复、上传、删除、登记状态变更、Bucket配置或备份策略变更均不在本阶段授权范围内。
+
 
 ###### 11.8.8 未来施工顺序、测试和准出
 
@@ -7827,3 +7836,5 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 - **V1.66（2026-12-20，WP-G6-07 XWK-007 Studio→Personal连接合同补充）：** 在唯一Personal §11.7下新增§11.7.14，固化Owner PD-06的Reference默认、Copy显式、Private Collection独立、Project资产不转移及删除/Grant/真源边界；不创建直接Mapping边或新Mapping ID。XWK-018既有设计保持，Migration/备份差异交G7核验。
+
+- **V1.67（2026-12-20，MAB第五步第二阶段WP-G7-04 Storage/备份/恢复当前事实定点刷新）：** 在既有§11.8.7.2原位补充Storage Bucket versioning/lifecycle、对象key/size与SHA证据边界、Storage Migration Ledger来源、当前WAL归档统计、托管备份历史限制、本地快照与数据库恢复演练覆盖范围；明确83条已验证原件未匹配云端对象不等于永久丢失，6条PENDING不等于已验证，8个对象仅key/size匹配且未做字节SHA验证；保留Owner 2026-12-09本地保留/不购买云端存储决策，不授权上传、删除、恢复或生产配置变更。未修改代码、API、Schema/Migration、RLS/GRANT、Storage对象、生产数据、Runtime、环境变量或部署。

@@ -7,7 +7,7 @@
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.66（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.67（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
 - G1/G2准出矩阵：正文V2.3。
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。
@@ -92,13 +92,13 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 下一步：按PLAN V6.21/CP-5 V2.1核定G7范围和真实工作包分母；不启动第三阶段或STC交接。
 
 
-## G7范围与当前执行状态（2026-12-20；WP-G7-03已准出）
+## G7范围与当前执行状态（2026-12-20；WP-G7-04已准出）
 - G7按CP-5六类共享工程对象冻结6个工作包；主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；无新能力ID/Mapping。
-- WP-G7-01、WP-G7-02、WP-G7-03均READY_WITH_LIMITATIONS，累计3/6；WP-G7-04、WP-G7-05、WP-G7-06未完成。
-- WP-G7-03生产只读核验：mohen-cloud PostgreSQL 17.11；studio.director_plans、work_revisions、submission_snapshots、execution_controls、execution_control_events五表RLS/FORCE均OFF；Policy文本存在但不生效；普通Runtime无五表直接CRUD，Gate Authority仅对studio.work_revisions有SELECT；五个目标SECURITY DEFINER函数Owner均postgres、proacl均NULL，PUBLIC默认EXECUTE有效，anon/authenticated无studio Schema USAGE，mohen_app_runtime与mohen_gate_authority有studio USAGE及函数EXECUTE。apply_execution_control有DB Actor/Owner校验，其他目标函数未发现等价调用者绑定。
-- 代码路径已区分：DirectorPlan应用路径在studio-director.ts直接写public.director_plans；WorkRevision应用路径写publication.work_revisions；formal-publication-chain.ts存在调用persist_private_submission_snapshot的适配器。未将函数存在推断为当前生产请求均已调用；实际Runtime身份及调用证据交WP-G7-05。
-- WP-G7-03正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G7-03_RLS_GRANT_Policy与SECURITY_DEFINER函数ACL定点审查报告_20261220_V0.1.md。B3 V1.66 §13.5.2已充分定义目标，不需新增平行规范或修改B3。
-- 下一工作包：WP-G7-04 Storage、备份与恢复。第三阶段及STC一次性交接均未启动。
+- WP-G7-01、WP-G7-02、WP-G7-03、WP-G7-04均READY_WITH_LIMITATIONS，累计4/6；WP-G7-05、WP-G7-06未完成。
+- WP-G7-03生产只读核验：五张目标Studio表RLS/FORCE均OFF，Policy存在但不生效；普通Runtime无目标表直接CRUD，Gate Authority仅对studio.work_revisions有SELECT；五个目标SECURITY DEFINER函数postgres Owner、proacl NULL、PUBLIC默认EXECUTE有效，anon/authenticated无studio Schema USAGE，mohen_app_runtime与mohen_gate_authority有studio USAGE及函数EXECUTE。apply_execution_control有DB Actor/Owner校验，其余目标函数未发现等价调用者绑定。
+- WP-G7-04生产只读核验：mohen-private-originals为private、10MiB、versioning DISABLED、无lifecycle；97条private_originals中91 STORED_VERIFIED、6 PENDING，91条verified仅8条与Storage对象key及metadata size匹配，83条无Bucket对象匹配；6条PENDING均无对象；8个对象无SHA metadata，仅有ETag；storage.objects/buckets RLS enabled、0 Policy，anon/auth表GRANT因无Policy不开放行访问，service_role全权限且BYPASSRLS。当前WAL归档活动不证明PITR/Restore Point；12-09数据库恢复演练不包含Storage字节，异盘备份未证实。
+- WP-G7-04正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G7-04_Storage原件对象映射与备份恢复定点审查报告_20261220_V0.1.md。B3唯一正文已在原§11.8.7.2定点刷新为V1.67；83条不匹配不等于永久丢失，禁止批量上传/改状态。
+- 下一工作包：WP-G7-05 Runtime身份、数据库连接工厂与Cloud Executor。第三阶段及STC一次性交接均未启动。
 
 
 ## WP-G7-02生产身份审查（2026-12-20）

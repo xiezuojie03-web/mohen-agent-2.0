@@ -7,7 +7,7 @@
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.66（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.67（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
 - G1/G2准出矩阵：正文V2.3。
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。
@@ -92,11 +92,12 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 下一步：按PLAN V6.21/CP-5 V2.1核定G7范围和真实工作包分母；不启动第三阶段或STC交接。
 
 
-## G7范围与当前执行状态（2026-12-20）
+## G7范围与当前执行状态（2026-12-20；WP-G7-04已准出）
 - G7按CP-5六类共享工程对象冻结6个工作包：Migration、生产角色/成员关系、RLS/GRANT/Policy/函数ACL、Storage/备份恢复、Runtime身份/连接工厂/Cloud Executor、Vercel部署源包。
-- 主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；XWK-014与G6按消费者端/平台身份底座拆分，不重复计算；无新能力ID/Mapping。
-- WP-G7-01 READY_WITH_LIMITATIONS，G7累计1/6；当前main 126个migration SQL、生产ledger 50条、精确版本匹配19、file-only 107、ledger-only 31；7个重点M5及3个Personal Migration来源UNRESOLVED_SOURCE。
-- 后续依序WP-G7-02至WP-G7-06；G7范围报告：tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md。
+- 主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；XWK-014按G6消费者端/G7平台身份底座分责，不重复计数；无新能力ID/Mapping。
+- WP-G7-01至WP-G7-04均READY_WITH_LIMITATIONS，G7累计4/6；WP-G7-05、WP-G7-06未完成。Migration来源未决继承WP-G7-01，不重开。
+- WP-G7-04生产核验：mohen-private-originals private、versioning DISABLED、lifecycle NULL；private_originals 97条（91 verified/6 pending），verified中8条匹配Bucket对象key+size，83条未匹配；8个对象无SHA metadata，ETag不能代替SHA；Storage对象表RLS enabled/0 Policy，service_role BYPASSRLS；WAL归档活动不证明PITR/Restore Point，历史DB restore drill不包含Storage对象字节。
+- B3正文V1.67已在§11.8.7.2原位刷新；G7范围报告：tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md。
 
 
 ## 2026-12-20｜G7 WP-G7-02生产身份与角色映射审查
@@ -121,3 +122,17 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G7-03_RLS_GRANT_Policy与SECURITY_DEFINER函数ACL定点审查报告_20261220_V0.1.md。
 - 未修改生产代码/API/Schema/Migration/RLS/GRANT/Policy/函数/生产数据/部署；未启动第三阶段或STC交接。
 - G7累计3/6；下一工作包WP-G7-04 Storage、备份与恢复。
+
+
+## 2026-12-20｜WP-G7-04 Storage原件、对象映射与备份恢复定点审查
+
+- 起始HEAD：147869be0f0fa3686213ab61d8f3f6d63b04a84d；生产目标mohen-cloud / fwrhxddcpkibsnmddcfl / PostgreSQL 17.11。
+- 依据：B3 §11.8.7.2、PERSISTENCE_BINDING_CONTRACT V2.1 §5/§6.5、P4_BACKUP_AND_RECOVERY_PLAN、Owner 2026-12-09存储决策、历史备份证据与恢复演练。
+- 生产：Bucket mohen-private-originals private、10MiB、versioning DISABLED、lifecycle NULL；97条private_originals（91 verified/6 pending），8个对象与DB key+size匹配，83条verified未匹配；6条pending均无对象；91条asset_revision storage refs中仅8条有Bucket对象。8个对象仅ETag，无SHA metadata，未读字节。
+- Storage表RLS enabled/0 Policy；anon/auth有表级CRUD GRANT但无Policy，service_role全CRUD且BYPASSRLS；服务端Storage helper使用MOHEN_PRIVATE_STORAGE_SERVICE_KEY，实际环境变量交WP-G7-05/06。
+- WAL归档on、archived_count 1084、failed_count 0、last_archived_time 2026-12-20 14:06:15 UTC；不证明PITR或Restore Point。12-09历史托管备份记录PITR disabled/0 restore points；本地快照84/86 verified覆盖、同盘；数据库恢复演练只覆盖125张自管表，不覆盖Storage对象字节。当前异盘备份未验证。
+- Bucket Migration 20261116173500文件为dev-only且不在生产Ledger，继承WP-G7-01来源未决，不重开Migration全账。
+- B3在原§11.8.7.2定点刷新为V1.67；不新增Bucket/表/Mapping/平行规范，不改变Owner 12-09不购买云端存储决策。
+- 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G7-04_Storage原件对象映射与备份恢复定点审查报告_20261220_V0.1.md；READY_WITH_LIMITATIONS。
+- 未执行Storage GET/上传/删除、原件恢复、数据库恢复、Schema/Migration/RLS/GRANT/Policy/环境变量或部署变更。
+- G7累计4/6；下一包WP-G7-05 Runtime身份、连接工厂与Cloud Executor。
