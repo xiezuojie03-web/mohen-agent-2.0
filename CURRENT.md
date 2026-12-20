@@ -24,7 +24,7 @@
 - WP-G1-09/10：已完成Claim/Evidence→WorkRevision精确引用、MediaSelection→AssetRevision/rights/WorkRevision交叉依赖核验，正式READY_WITH_LIMITATIONS。
 - WP-G1G2-02：STD-D07、ADM-004/005/006/007/008/031、DLG-009八项能力均已收敛；ADM-004仅对明确保留给Owner的具体事项OWNER_DECISION_HOLD；ADM-006 CHANGES_REQUESTED的UI/API动作缺口已定位；ADM-007依赖WP-G1-08。
 - G1组级：HOLD（8/10工作包闭环，WP-G1-02/08未闭环）。
-- G2共享工作包：READY_WITH_LIMITATIONS；ADM-004子项HOLD。
+- G2共享工作包：READY_WITH_LIMITATIONS；ADM-004仅对明确保留给Owner的具体事项HOLD。
 - G1/G2整体：HOLD，尚不满足组级正式准出条件。
 - 第三阶段尚未启动；不自动转入G3，不启动STC-06实际施工或派工。
 
