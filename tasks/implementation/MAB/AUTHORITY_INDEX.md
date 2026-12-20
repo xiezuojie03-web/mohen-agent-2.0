@@ -85,6 +85,7 @@
 - WP-G6-01 PersonalDataGrant主体/用途/范围/期限/撤权与授权状态可见：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-01_PersonalDataGrant主体用途范围期限撤权与授权状态可见定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；5/5能力；Grant/GrantEvent/purpose/grantee生产记录均为0，默认DENY；XWK-014真实跨面授权证据HOLD；未执行Grant写入或生产权限变更）。
 - WP-G6-02 Personal概览、个人档案、札记、偏好与现有个人对象定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-02_Personal概览个人档案札记偏好与现有个人对象定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；7/7能力；Live tags已读取但未渲染，Profile仅认证身份，札记列表已接通但编辑UI不完整，MOH-005偏好提案已写入B3 V1.64并待Owner接受；PER-019/020/025继续证据HOLD；未修改工程/生产）。
 - WP-G6-03 Personal兴趣脉络、候选证据与用户确认定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-03_Personal兴趣脉络候选证据与用户确认定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；4/4能力；LiveInterestPanel仅有关系/时间视图结构与诚实HOLD；无Interest服务、候选生成或用户确认持久化；不根据点击/停留/观看推断兴趣；未修改工程/生产）。
+- WP-G6-04 Personal Resume与来源工作面Checkpoint适配定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-04_PersonalResume与来源工作面Checkpoint适配定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；6/6能力；EXP仅有origin_snapshot无CheckpointRef；WATCH生产表缺owner_user_id/revision_id；Studio研究任务有63条Owner/Checkpoint但通用Resume Route允许Operator且普通路径未强制Owner；不准直接复用；未修改工程/生产）。
 - WP-G5-01 Live ExploreStage、时空/比较与关系证据读取定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；9/9能力逐项审查；继承B3 V1.59 X-01/B3-CL-API-001，无需新增B3设计补充；明确API-015可信资格上下文缺口、Live时间/比较消费及topic隔离差异、关系字符串SUPPORTED/FACT_EVIDENCED语义风险；API-014 423继续失败关闭；未运行E2E/未修改工程或生产系统）。
 - WP-G5-02 ExploreSession、Trail/Branch/Transition/Checkpoint与Owner会话定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；8/8能力逐项审查；B3 V1.60原位补充EXP-023私有DiscoveryRecord A线设计；EXP-032仅Owner元数据GET入口FE适配；当前Supabase explore_sessions 7列/1行/RLS开无policy，Owner Route层检查存在但DATABASE_URL角色与DB层隔离未证明；H-10/H-12保持HOLD；未运行E2E/未修改工程或生产系统）。
 - WP-G5-03 历史空间证据S1—S5定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G5-03_历史空间证据S1-S5定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；EXP-029 1/1审查；B3 V1.61刷新X-04当前main事实；Live已接API-018并消费spatialEvidence，但topic未传、visuals为空；生产主张/关联/空间适用证据0、PostGIS未安装；H-18 PARTIAL/BLOCKED_REAL_DATA；未运行当前E2E/未修改工程或生产系统）。
@@ -107,7 +108,7 @@
 
 **当前生产证据：** 2026-12-20 17:54（UTC+8）Supabase生产只读核验事实见WP-G1-08 V0.4、G2 V0.4、组级审查V0.4及准出矩阵V2.3。未将只读事实解释为工程PASS。
 
-**下一任务：** G1—G5累计27/27；G6范围31项能力、7个工作包，WP-G6-01/02/03均READY_WITH_LIMITATIONS，累计3/7；下一包WP-G6-04。MOH-005默认值/作用范围/跨设备同步待Owner正式接受，工程不准入；其他G6包继续。G7范围与分母尚未核定，G6完成后按PLAN V6.21、CP-5 V2.1、308项策略表V0.2及B3现行正文核定G7。第三阶段未启动，不提前向STC交付、派工或施工。
+**下一任务：** G1—G5累计27/27；G6范围31项能力、7个工作包，WP-G6-01至WP-G6-04均READY_WITH_LIMITATIONS，累计4/7；下一包WP-G6-05。MOH-005默认值/作用范围/跨设备同步待Owner正式接受，工程不准入；其他G6包继续。G7范围与分母尚未核定，G6完成后按PLAN V6.21、CP-5 V2.1、308项策略表V0.2及B3现行正文核定G7。第三阶段未启动，不提前向STC交付、派工或施工。
 
 **阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.21 §4.2及成果标准V1.3 §10.2/§10.7。
 

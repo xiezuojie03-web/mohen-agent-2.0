@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段 G6｜Personal授权/行为/跨面范围核定及工作包分解报告
 
-版本：V0.3｜日期：2026-12-20（UTC+8；WP-G6-01/02/03完成）
+版本：V0.4｜日期：2026-12-20（UTC+8；WP-G6-01/02/03/04完成）
 核定main HEAD：82c93e4a9bc1f211ea309cf0411172142eccac7d
 依据：PLAN V6.21 §4.2—§4.3；TASK_EXECUTION_PROTOCOL V0.8；CP-5 V2.1；308项能力最终处置策略表V0.2；B3当前正文V1.63；G3/G4/G5已准出成果。
 原专业责任：STC-04。
@@ -102,3 +102,8 @@ G6整体准出条件：7/7工作包均有正式成果和反向复核；31项能�
 ## 9. WP-G6-03执行状态更新（V0.3）
 
 WP-G6-03（PER-004/005/006/007，4/4）READY_WITH_LIMITATIONS；正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G6-03_Personal兴趣脉络候选证据与用户确认定点审查报告_20261220_V0.1.md。当前Personal Interest服务、候选生成和用户确认链未接入；UI只保留关系/时间视图结构与明确HOLD，不产生候选、不推断兴趣。G6累计3/7，下一包WP-G6-04。
+
+
+## 10. WP-G6-04执行状态更新（V0.4）
+
+WP-G6-04（PER-008/009/010/011、XWK-010、PER-025，6/6）READY_WITH_LIMITATIONS；正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G6-04_PersonalResume与来源工作面Checkpoint适配定点审查报告_20261220_V0.1.md。Personal Resume目标服务/来源适配未接通；WATCH生产表缺owner_user_id/revision_id；Studio通用Resume Route允许Operator访问且普通恢复路径未强制Owner，均保持不准入并交G7/源工作面处理。G6累计4/7，下一包WP-G6-05。

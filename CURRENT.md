@@ -52,7 +52,7 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 
 
 ## G6当前状态（2026-12-20）
-- G6范围报告V0.2冻结31项能力、7个工作包；WP-G6-01（5项授权能力）、WP-G6-02（7项概览/档案/札记/偏好能力）、WP-G6-03（4项兴趣能力）均READY_WITH_LIMITATIONS，G6累计3/7；下一包WP-G6-04。
+- G6范围报告V0.2冻结31项能力、7个工作包；WP-G6-01（5项授权能力）、WP-G6-02（7项概览/档案/札记/偏好能力）、WP-G6-03（4项兴趣能力）、WP-G6-04（6项Resume/来源适配能力）均READY_WITH_LIMITATIONS，G6累计4/7；下一包WP-G6-05。
 - 生产PersonalDataGrant、GrantEvent、purpose registry、grantee registry均为0，默认DENY；identity/personal共19表全部启用RLS；4条Principal↔Account映射VERIFIED，但ProjectMembership/GovernanceGrant均0；XWK-014继续生产证据HOLD。未执行Grant写入或激活。
 - PER-022/023、XWK-007设计补充尚待相应工作包；MOH-005偏好提案已进入B3 V1.64，默认值/作用范围/跨设备同步待Owner正式接受，未接受前工程不准入；PER-019/020/025证据不足保持不准入。G7数据库/Migration/权限/运行身份范围尚未核定。
 
@@ -66,3 +66,9 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 ## WP-G6-03兴趣服务状态（2026-12-20）
 - LiveInterestPanel只有RELATION/TIMELINE结构、来源说明与HOLD；候选服务未接入，不列候选，不提供确认/拒绝/隐藏操作。personal schema无兴趣对象表；未读取或推断任何个人兴趣。
 - 后续工程必须遵守用户确认后正式化；点击/停留/观看不单独构成兴趣。
+
+
+## WP-G6-04 Resume来源适配限制（2026-12-20）
+- Personal无resume_items/Resume API/Repository；typed_ref_registry仅work_revision。
+- EXP explore_sessions 1行且有owner_user_id，但无CheckpointRef/来源Revision；WATCH watch_sessions 2行仅work_id/playhead/updated_at，缺owner_user_id/revision_id；当前API-081代码要求上述列。
+- Studio research_tasks 63行均有owner_user_id及checkpoint，但通用Resume Route guardRoute默认canAccess允许Operator，普通resumeResearchTask路径未强制Owner；不得直接作为Personal Owner-only适配器。

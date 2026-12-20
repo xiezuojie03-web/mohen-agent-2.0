@@ -10240,3 +10240,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 独立反向复核未把UI结构当成Live服务，未把来源枚举当成数据源，未把空服务解释为用户没有兴趣，未绕过Grant。
 - WP-G6-03 READY_WITH_LIMITATIONS；G6累计3/7。同步G6范围报告V0.3、AUTHORITY_INDEX、CURRENT、progress；未修改生产或工程。
 - 下一包WP-G6-04 Personal Resume与来源Checkpoint适配。
+
+
+## 2026-12-20｜G6 WP-G6-04 Personal Resume与来源Checkpoint适配定点审查
+
+- 起始main HEAD：84db94d386ecd0268953960e96b5ae082630c19b；能力分母6项：PER-008/009/010/011、XWK-010、PER-025。
+- main核验：LiveResumePanel仅NOT_CONNECTED/HOLD；无Personal Resume API/Repository/ResumeItem服务。typed_ref_registry仅work_revision。
+- 生产只读：explore_sessions 1行，7列，owner_user_id存在但无CheckpointRef/Revision；watch_sessions 2行，物理列仅work_id/playhead/updated_at，缺owner_user_id/revision_id；research_tasks 63行均owner_user_id非空、checkpoint非空。
+- Studio通用Resume Route使用guardRoute(params, public.research_tasks)默认canAccess（允许Operator），普通resumeResearchTask查询未强制owner_user_id；仅understanding recovery分支单独检查Owner。不能复用为Personal Owner-only恢复服务。
+- KEEP源工作面Checkpoint真源；ADAPT建立Personal ResumeItem与TypedRef@Revision/CheckpointRef/ReturnAnchor，逐源Owner/Grant/rights复核；ADD=无；不准入弱匹配补齐、Operator跨Owner恢复、生产Schema/Migration/权限修改。
+- 独立反向复核未把origin_snapshot当Checkpoint、未把WATCH旧行当Owner/Revision会话、未把Studio任务存在误判为Personal适配器PASS。
+- WP-G6-04 READY_WITH_LIMITATIONS；G6累计4/7。同步G6范围报告V0.4、AUTHORITY_INDEX、CURRENT、progress；未修改工程/生产、未执行恢复。
+- 下一包WP-G6-05 Personal Journey生命周期。
