@@ -1,0 +1,71 @@
+# 墨痕2.0｜MAB第五步第二阶段｜G4 HOME与Global Host范围核定及工作包分解报告
+
+版本：V0.1｜日期：2026-12-20（UTC+8）
+输入main HEAD：`5e11218c322bab303adb9e643731e4a6afc5f76d`
+当前施工计划：PLAN V6.20
+G4组范围依据：CP-5第二阶段首批STC06施工输入与阶段门核对报告（正文V2.1）、308项能力最终处置策略总表、B3 V1.51、TASK_EXECUTION_PROTOCOL V0.8。
+
+## 1. G4组对象边界
+
+按CP-5 V2.1，G4负责：**HOME、Global Host、Session、Ownership、Search、Notifications**。本组负责这些对象的设计依据补充、工程差异、依赖/责任、限制与验收依据；不负责重建G1/G2/G3/G5/G6/G7已经拥有的业务真源或权限合同。
+
+G4工作包按共享工程对象与实际代码调用链分组，不按308能力数量机械拆分，不按A/B/C标签分组，不重复已完成的G1/G2/G3审查。
+
+## 2. G4工作包总量与执行顺序
+
+<badge color="success">范围核定：6个工作包</badge>
+
+| 工作包 | 共享对象/能力范围 | 核心审查目标 | 关键依赖 |
+|---|---|---|---|
+| WP-G4-01 | HOME Feed/卡片/稀疏状态：HOM-003/004/009/010/016；HOM-001/002仅登记生产证据限制 | G5摘要如何形成真实逐卡TypedRef、来源/资格/权利投影；READY/SPARSE/EMPTY/ERROR状态；不造数、不用Demo补Live | G5 read_model、G1/G3发布作品身份与消费资格 |
+| WP-G4-02 | HOME多视角/多尺度/推荐/附近线索：HOM-005/006/007/008 | 对照HOME规范V1.1与PDW-01现有设计，核定是否仍有B3设计缺口；推荐/附近不得越过D-02、定位授权与证据边界 | HOME规范、PDW-01、G5证据与资格 |
+| WP-G4-03 | HOME跨面源端适配：XWK-001/002/003；HOM-011/012/013/015 | HOME→EXP、HOME→WATCH、HOME→Studio源端TypedRef/Revision/ReturnAnchor；补齐HOME→Studio专属连接合同；不重复G3目标端 | G5 EXP、G3 WATCH、G1 Studio、G7 ProductLevel/授权 |
+| WP-G4-04 | Global Host/Context/Session连续性：GL-003/017、XWK-012 | 当前工作面识别、Host状态、ContextEnvelope/Receipt、统一反馈及跨面恢复；区分Demo与Live Runtime | G-05、P1-02、E-04及各工作面业务真源 |
+| WP-G4-05 | Global Navigation/Account/Session：GL-001/004/010/011/012/018；GL-002仅导航呈现依赖 | 导航/响应式入口、账户状态摘要、注册模式、登出撤权、可访问性；严格区分AccountStatus、ProductLevel、ManagementRole/GovernanceGrant、Content User、PrincipalStatus、LinkStatus | SECURITY_ACCESS_CONTRACT §12/§14、API/PERSISTENCE、G7身份权限 |
+| WP-G4-06 | Global Search/Notification：GL-005/006/007/008/009 | 搜索公开结果守卫与失败反馈、通知本人隔离/游标分页/已读/错误恢复；继承H2已完成事项，不重复审计 | G5公开资格/索引、Notification API与既有H2报告 |
+
+**执行顺序：WP-G4-01 → WP-G4-02 → WP-G4-03 → WP-G4-04 → WP-G4-05 → WP-G4-06。** 无依赖的设计补充可在同一组内继续，不因单项Owner决定或生产证据限制停止其他包。
+
+## 3. 组内范围排除与跨组依赖
+
+| 能力/事项 | 归属与处置 |
+|---|---|
+| GL-002 Admin服务端授权 | G4只核对导航呈现不等于授权；服务端权限与管理Grant归G7，不在G4重复设计 |
+| GL-013 ProductLevel申请审批 | 依SECURITY_ACCESS_CONTRACT §12.1/§14.3及Owner PD-01；产品定义/审批流程方向已明确，仍须指定平台级ProductLevel Approver及其有效管理Grant。不得默认由项目Owner/Operator/Agent审批，也不得把它新建成与ManagementRole平行的身份类型。该具体指定只影响HOM-013 Studio入口，不阻断其他G4包 |
+| GL-014身份与管理角色上下文 | G7身份/权限合同；G4只消费其正式授权投影 |
+| GL-015 PersonalDataGrant可见性 | G6 Personal数据与Grant；不在G4重审 |
+| GL-016全局ReturnAnchor | 分类7、无任务准入；不推测补建 |
+| HOM-001/HOM-002 | 生产证据触发未核实；不制造生产行为、不发起新的生产内容请求，保留限制 |
+| HOM-014 | 分类7、无任务准入；不新增HOME↔EXP第二套上下文合同 |
+| HOM-013 | HOME→Studio入口依赖G7 ProductLevel权威来源；不创建creator管理角色、不把旧roles.creator映射为ProductLevel Creator |
+| HOM-015 | 继承HOM-012，不重复创建第二套WATCH交接 |
+| XWK-002 | G4仅负责HOME源端；G3目标端WP-G3-01已完成依据审查，不重复 |
+| GL-008/GL-009 | 继承H2已完成的通知已读/恢复工作；仅核对当前main是否出现实质差异，不重跑已完成研究或重做H2 |
+
+## 4. 当前main初始证据基线
+
+- HOME：HomeDiscoveryStage保留六专题/多视角及Demo样例；Live逐卡列表为空。readHomeDiscoveryFeedAction仅提供漫游/六专题G5摘要状态，前端没有把摘要构造成真实Live HomeCardViewModel。
+- HOME卡片：HomeCardViewModel与TypedRef/Revision/来源/资格/权利投影已有设计；当前不得从topic、摘要、Demo subject推导Live作品身份。
+- Global Host：MohenHost与host-context/host-state存在；当前Live ContextEnvelope/Runtime未接通，Demo Host不得作为Live能力证据。
+- GlobalNav：全局导航、账户菜单、搜索和通知入口存在；账户摘要仍显示扁平roles标签，尚未呈现AccountStatus/独立ProductLevel/管理授权来源；前端roles标签不构成授权。
+- Search：/api/search读取公开作品/材料；GlobalNav搜索错误处理未完整区分HTTP失败与空结果；生产索引证据按GL-005限制保持NOT_VERIFIED，不新增生产查询。
+- Notifications：API有cursor分页及本人Session边界；GlobalNav只加载首屏，未消费next_cursor。已读/全部已读沿用既有实现和H2结论，不重复审查。
+- Account：/api/session/me与/api/auth/me读取当前账户及roles，但未统一输出明确AccountStatus摘要；注册API支持配置模式/invite_code，当前UI没有邀请码字段，部署实际模式未读取；logout按revocableSessionsEnabled决定是否服务端撤销，生产配置未验证。
+
+上述仅为代码初读定位，具体工作包仍须逐项复核文件、合同、历史审查与必要只读证据；不得把代码存在等同生产可用。
+
+## 5. 执行限制
+
+1. 不修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Runtime、部署或环境变量。
+2. 不重新审计G1/G2/G3；只消费其已完成成果与必要的跨组依赖。
+3. 不读取生产搜索/通知/账户业务数据，不为GL-005/GL-014制造生产触发。
+4. 不把Demo、合成测试、代码路径或报告当作真实生产E2E。
+5. HOLD只指向MAB自身尚未解决的关键依据缺口；可通过隔离、条件化要求安全交付的，使用READY_WITH_LIMITATIONS。
+6. Owner决策只保留在ProductLevel Approver指定这一具体事项；不把已经批准的PD-01、Owner/管理角色关系重新提交讨论。
+7. 每完成一个工作包即定点写回B3/既有矩阵/当前状态并回读main；不积累至G4结束才写回。
+
+## 6. 当前准出状态
+
+G4尚未开始逐包审查，6个工作包均为待执行。组内不因ProductLevel Approver指定尚未完成而整体HOLD；该事项只限制HOM-013 Studio入口的Live启用。
+
+**下一任务：WP-G4-01｜HOME Live发现Feed、卡片投影与稀疏状态定点审查。**

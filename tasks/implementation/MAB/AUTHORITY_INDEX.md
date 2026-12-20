@@ -73,6 +73,7 @@
 7. 墨痕生产部署持续进行。安全/部署风险由专业责任方并行核验，优先采用不阻断正常发布的控制。
 
 - G3 WATCH范围核对报告：`tasks/results/MAB/MAB_第五步第二阶段G3_WATCH消费撤权与跨工作面共享对象范围核对报告_20261219_V0.1.md`（当前正文V0.6；G3最终5/5工作包均READY_WITH_LIMITATIONS，HOLD=0；G3组MAB依据审查完成，Live跨工作面E2E仍待STC）。
+- G4组范围核定：`tasks/results/MAB/MAB_第五步第二阶段G4_HOME与GlobalHost范围核定及工作包分解报告_20261220_V0.1.md`（依据PLAN V6.20、CP-5范围映射V2.1、308项能力处置策略与B3 V1.51；6个工作包；下一任务WP-G4-01）。
 - WP-G3-01 W-01正式作品消费、公开依据查看与撤权/资格重验：`tasks/results/MAB/MAB_第五步第二阶段WP-G3-01_W-01正式作品消费公开依据查看与撤权资格重验定点依据报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；B3 V1.47已补设计依据；生产HTTP/E2E与实时撤权仍为交接后验证限制）。
 
 - WP-G3-02 W-02/W-03 WatchSession进度隔离与结束回执：`tasks/results/MAB/MAB_第五步第二阶段WP-G3-02_W-02_W-03_WatchSession进度隔离与结束回执定点依据报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；mohen-cloud生产只读证据已刷新；B3 V1.48补齐WAT-019会话结束/完成分离；真实保存/恢复E2E及迁移施工仍为交接后限制）。
