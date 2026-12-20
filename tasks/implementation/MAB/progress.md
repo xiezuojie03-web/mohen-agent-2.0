@@ -10206,3 +10206,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - G5五个工作包全部READY_WITH_LIMITATIONS，5/5正式闭环，组级HOLD=0；限制仍保留，不代表生产传播或E2E PASS。G1—G4累计22/22，G1—G5累计27/27。
 - 同批更新G5范围报告V0.2、B3 V1.63、AUTHORITY_INDEX、CURRENT、progress及本WP报告；后续回读确认。未修改应用代码/API/Schema/Migration/RLS/GRANT/生产数据/Storage/Runtime/Provider/部署；未执行生产Gate撤销；未启动第三阶段或向STC交接/派工/施工。
 - 下一动作：按PLAN V6.21、CP-5 V2.1、308项策略表V0.2及B3 V1.63核定G6真实分母和工作包，不预填G6/G7数量。
+
+
+## 2026-12-20｜G6 Personal授权/行为/跨面范围核定及WP-G6-01闭环
+
+- 起始main HEAD：82c93e4a9bc1f211ea309cf0411172142eccac7d；PLAN V6.21 §4.2—§4.3；CP-5 V2.1；308项策略表V0.2；B3 V1.63。
+- G6范围冻结：31项能力、7个工作包；25项PER能力、4项Personal专属XWK能力（XWK-007/010/014/018）、GL-015、MOH-005。XWK-009/WAT-014/015/016/018由G3既有范围覆盖；GL-014/XWK-016归G7；GL-013/HOM-007归G4；KNO-008/AST-013归G1；不重复计数。
+- WP-G6-01能力分母5项：PER-001、PER-002、PER-024、GL-015、XWK-014；结论READY_WITH_LIMITATIONS。
+- main代码核验：Principal从可信Session取得；PersonalGrantRepository提供列表、REQUESTED申请、撤权和最小事件读取；REQUESTED不等于授权；Grant激活接口保持503/HOLD；LiveControl显示默认DENY但当前未展示全部既有Grant字段；MyAccessPanel是Project Membership/平台权限入口，不是PersonalDataGrant。
+- 生产只读：identity/personal共19张表均启用RLS、每表1条Policy；anon/authenticated无两个Schema的USAGE或直接表GRANT；mohen_app_runtime对Grant/GrantEvent仅SELECT。principals 4、principal_accounts 4且VERIFIED；project_memberships 0、governance_grants 0；personal_data_grants 0、grant_events 0、purpose_registry 0、grantee_registry 0；typed_ref_registry仅work_revision一类启用，revision_required=true。
+- XWK-014仍为生产证据HOLD；不制造跨面身份/Grant样本。Grant用途/受托方注册及期限策略未获Owner签认前保持默认DENY；其他G6工作包继续推进。
+- 同批写入G6范围报告、WP-G6-01报告、AUTHORITY_INDEX、CURRENT、progress。未修改生产代码/API/Schema/Migration/RLS/GRANT/数据/Runtime/部署；未创建/撤销Grant或读取个人内容。
+- G6当前1/7，下一包WP-G6-02；G7待G6后核定。

@@ -12,7 +12,7 @@
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。
 
-## 当前MAB阶段与G1—G3状态
+## 当前MAB阶段与G1—G6状态
 - 当前阶段：MAB第五步第二阶段，正在按G1—G7组织设计依据补充与工程定点整改依据编制。
 - G1/G2适用范围40项能力（G1 32、G2 8），共11个工作包；11/11均达到本阶段依据准出，状态均为READY_WITH_LIMITATIONS。
 - G1：10/10 READY_WITH_LIMITATIONS；G2共享工作包WP-G1G2-02：READY_WITH_LIMITATIONS。
@@ -49,3 +49,9 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 ## WP-G5-05安全与跨组观察（2026-12-20）
 - Supabase Advisor提示control.artifact_content_columns、control.consumption_blocks未启用RLS；只读权限核对显示control schema对anon/authenticated无USAGE且未发现两表对其直接GRANT，当前证据不支持直接匿名/普通认证访问，但RLS关闭告警保留，由G7按原专业责任核验；未修改权限。
 - 当前下一动作：核定G6真实范围与工作包分母；不提前启动第三阶段或STC交接。
+
+
+## G6当前状态（2026-12-20）
+- G6范围报告V0.1已冻结31项能力、7个工作包；WP-G6-01（PER-001/PER-002/PER-024/GL-015/XWK-014）READY_WITH_LIMITATIONS，G6累计1/7；下一包WP-G6-02。
+- 生产PersonalDataGrant、GrantEvent、purpose registry、grantee registry均为0，默认DENY；identity/personal共19表全部启用RLS；4条Principal↔Account映射VERIFIED，但ProjectMembership/GovernanceGrant均0；XWK-014继续生产证据HOLD。未执行Grant写入或激活。
+- PER-022/023、XWK-007、MOH-005设计补充尚待相应工作包；PER-019/020/025证据不足保持不准入。G7数据库/Migration/权限/运行身份范围尚未核定。
