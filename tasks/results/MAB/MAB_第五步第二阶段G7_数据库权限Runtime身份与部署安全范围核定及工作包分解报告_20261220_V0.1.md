@@ -1,9 +1,9 @@
 # 墨痕2.0｜MAB第五步第二阶段 G7｜数据库、权限、Runtime身份与部署安全范围核定及工作包分解报告
 
 版本：V0.3｜日期：2026-12-21（UTC+8；G7六个工作包全部完成MAB审查）
-核定main HEAD：5bed38d79dc6b70bb252794980d664cc4e0ea6cd
+范围核定起点main HEAD：5bed38d79dc6b70bb252794980d664cc4e0ea6cd
 唯一分支：main
-依据：PLAN V6.21 §4.2—§4.3；TASK_EXECUTION_PROTOCOL V0.8；CP-5 V2.1；308项能力最终处置策略表V0.2；第四步权限安全能力映射报告V1.0；CP-4 V0.2及其Migration/RLS/Runtime/Deployment只读增量报告；B3 V1.66。
+依据：PLAN V6.21 §4.2—§4.3；TASK_EXECUTION_PROTOCOL V0.8；CP-5 V2.1；308项能力最终处置策略表V0.2；第四步权限安全能力映射报告V1.0；CP-4 V0.2及其Migration/RLS/Runtime/Deployment只读增量报告；B3范围核定时正文V1.66；G7最终定点补充后B3正文V1.69。
 范围：CP-5定义的G7共享工程对象——Migration账本、生产角色/成员关系、RLS/GRANT、Storage、Runtime身份、部署源包。六个工作包按这六类共享对象分解，不重开G1—G6，不把跨组接口能力重复计为新的能力ID。
 
 ## 1. G7范围与分母
