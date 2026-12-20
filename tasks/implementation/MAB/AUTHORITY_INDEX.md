@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜权威输入与MAB当前任务索引
 
-> 本文件只负责导航。**唯一全景施工计划为 `tasks/implementation/MAB/PLAN.md` V6.19。** 本索引、CURRENT、分类标准、策略表及专项报告均不得改变PLAN定义的工作范围、阶段顺序、准入/准出或责任边界。
+> 本文件只负责导航。**唯一全景施工计划为 `tasks/implementation/MAB/PLAN.md` V6.20。** 本索引、CURRENT、分类标准、策略表及专项报告均不得改变PLAN定义的工作范围、阶段顺序、准入/准出或责任边界。
 
 ## 1. 权威分工
 
@@ -18,17 +18,19 @@
 
 ## 2. 当前有效基线
 
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.19。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.20。
 - 当前状态镜像：根目录 `CURRENT.md`。
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.2（第二阶段工作包准出、跨组协同、G1—G7并行推进及工作包逐批闭环强制规则）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.45）。
+- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.46）。
+- 唯一身份/权限/审批语义依据：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14，审批链去重唯一规则为§14.3.1；API派生表达为`specs/API_TOOL_CONTRACT.md` §10.5.1；Admin派生表达为`tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md`（当前正文V1.5）。
+- 2026-12-20审批链去重定点核查证据：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`；该报告是核查证据，不替代上述规范性合同。
 - 第一阶段衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`（仅作第一阶段逐项核验与准入历史证据。其“责任施工主线”“步骤1.4准入状态/准入范围”“第二阶段处理建议”等列中的A/B/C标签、线别和建议仅保留历史追溯意义；不得用于第二阶段任务分组、派工、工作包分配、准入或现行统计。不得据此将A/B/C映射为G1—G7。第二阶段实际工作包须依据PLAN V6.18、七类能力母集/策略总表及G1—G7共享工程对象映射确定；保留V0.8原件，不覆盖、不改写）。
 - 第一阶段原始正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.0.md`（历史原始证据）。
 - 第一阶段当前正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.1.md`（技术独立验收PASS_WITH_LIMITATIONS；Owner已接受遗留限制，第一阶段正式收口。第6节现行任务组织规则已按PLAN V6.18更正为G1—G7及组内定点工作包；其余A/B/C历史统计、处理轨迹和验收证据保留，不构成第二阶段任务分类或组织方式）。
 - 第二阶段启动与首批定点依据报告：`tasks/results/MAB/MAB_第五步第二阶段启动及首批工程定点依据编制报告_20261219_V0.1.md`（正文V0.4；保留首批原始核验记录）。
-- G1/G2按成果标准V1.2逐工作包准出核验及共享对象唯一登记：`tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md`（当前正文V1.9；G1 32项全部映射；WP-G1-01、WP-G1-03已完成本阶段批次闭环，状态READY_WITH_LIMITATIONS；WP-G1-02、WP-G1-08为HOLD，其余包状态见矩阵；G2唯一WP-G1G2-02为READY_WITH_LIMITATIONS；ADM-004仅对明确保留给Owner的具体事项HOLD；含G1/G2共享对象登记及对象级依赖表。该报告为当前准出矩阵，不替代原工作包报告）。
+- G1/G2按成果标准V1.2逐工作包准出核验及共享对象唯一登记：`tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md`（当前正文V2.0；已同步2026-12-20 Owner审批链去重规则影响矩阵；G1 32项全部映射；WP-G1-01、WP-G1-03已完成本阶段批次闭环，状态READY_WITH_LIMITATIONS；WP-G1-02、WP-G1-08为HOLD，其余包状态见矩阵；G2唯一WP-G1G2-02为READY_WITH_LIMITATIONS；ADM-004仅对明确保留给Owner的具体事项HOLD；含G1/G2共享对象登记及对象级依赖表。该报告为当前准出矩阵，不替代原工作包报告）。
 - WP-G1-07本阶段必做事项复核与第七批闭环：tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md（确认13类Asset真源/Revision/CAS/引用/UseEvent和L1阅读笔记物化已存在；Studio浏览/观察编辑/补证Task快照透传/研究成果主动归档差异已有定点整改依据，READY_WITH_LIMITATIONS）。
 - WP-G1-06本阶段必做事项复核与第六批闭环：tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md（确认G5 L5与Owner/Project G0—G4检索资格边界充分；独立只读入口及结构化缺口投影差异有精确整改依据，READY_WITH_LIMITATIONS）。
 - WP-G1-05本阶段必做事项复核与第五批闭环：`tasks/results/MAB/MAB_第五步第二阶段WP-G1-05本阶段必做事项复核与第五批闭环报告_20261220_V0.1.md`（确认受限来源选择/获取/登记链、九动作权利真源和Studio手动上传/权利矩阵缺口已有定点整改依据，READY_WITH_LIMITATIONS）。
