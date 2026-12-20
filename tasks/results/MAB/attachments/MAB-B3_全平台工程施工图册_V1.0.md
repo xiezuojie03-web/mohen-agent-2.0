@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.47**
+- 内容版本：**V1.48**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -19,6 +19,7 @@
 - V1.43增量（2026-12-20，平台Owner/管理角色/内容使用者统一治理）：修正§11.6.4 P1发布责任路径及§11.6.5角色矩阵；明确项目所有权与管理Grant分离、Owner可委托管理、内容使用者身份独立、审核/发布/撤回权限组合及审计撤权要求。OwnerReleaseConfirmation仅在明确保留给Owner的事项触发。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
 - **V1.46（2026-12-20，Owner审批链去重规则定点核查与工程表达补充）：** 在既有§1.2、§2.3、§5.2及Admin §11.6.4—§11.6.5中引用SECURITY_ACCESS_CONTRACT §14.3.1，落实AccountRef识别、连续普通节点边界、最高适用节点Grant校验、独立责任不可合并、跳过记录与Admin/API呈现要求；更新B3-CL-IDENTITY-001。未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
 - **V1.47（2026-12-20，MAB第五步第二阶段G3-01/W-01定点补充）：** 补齐WAT-011公开依据链、引用/quote/display分层权限、精确Revision绑定、失败关闭与私有原件隔离；将WAT-021映射至既有PublishedPointer撤回与G5/P08精准失效；明确W-05/G6个人数据责任及D-01复杂媒介DEFER。未新增Mapping、API、Schema/Migration、RLS/GRANT或生产对象；未修改业务代码、生产数据、Runtime或部署。
+- **V1.48（2026-12-20，MAB第五步第二阶段G3-02/W-02/W-03定点补充）：** 按mohen-cloud生产只读目录/迁移账复核更新watch_sessions现状；补齐WAT-019显式结束/完成分离、幂等回执、expected_version、session/device scope及旧行隔离目标；确认KAD1目标迁移未应用且不足以直接施工。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage、Runtime或部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -2700,6 +2701,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **失败/恢复/回滚：** 资格/Schema/策略不满足时拒绝进度读写；恢复重新核权；回滚关闭API-081新写入并保留审计，不回填猜测归属。
 - **HOLD/DEFER：** H-03/H-04/H-05均保持HOLD。
 - **专业授权门：** 本轮不改API、Schema、迁移、RLS、数据或权限；任何实施需M5/WATCH/API/Persistence/Security独立授权。
+- **WAT-019｜结束本次体验补充：** API-081必须区分SAVE_POSITION与显式END_SESSION；END_SESSION原子保存最终已知位置、将当前WatchSession标记ENDED并写入可幂等回执，但不等于作品完成。completion_state仅在用户明确执行已授权的完成动作时才可标记USER_MARKED_COMPLETE；到达末章、离开页面、浏览器关闭、导航、超时或停留均不得推断完成/结束。
 
 
 ##### W-03｜watch_sessions迁移、RLS与历史孤儿隔离（HOLD）
@@ -2715,6 +2717,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **失败/恢复/回滚：** 迁移预检或回填证据不完整即STOP；回滚按经演练的兼容方案恢复结构/写入入口；不删除历史行、不赋予猜测归属。
 - **HOLD/DEFER：** H-04/H-05保持HOLD。
 - **专业授权门：** 不应用迁移、不改DDL/Schema/RLS/数据；需Persistence/DB/Security/M5授权及阶段C明确批次。
+- **2026-12-20生产复核补充：** 当前mohen-cloud真实表仍只有work_id/playhead/updated_at，2行，PK=work_id，RLS enabled但0 policy、FORCE RLS=false；anon/authenticated/service_role均有表级全权限，mohen_app_runtime无表GRANT。迁移账最新20261209140000，202611020900目标迁移不存在。不得应用旧目标迁移原样。
 
 
 ##### W-04｜私有媒资代理与逐请求rights
@@ -2766,8 +2769,11 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 | chapter_ref | jsonb | 可空；章节typed ref，不复制章节正文 |
 | segment_ref | jsonb | 可空；片段typed ref，不复制片段正文 |
 | version | bigint | NOT NULL DEFAULT 1；乐观并发版本 |
-| idempotency_key | uuid | NOT NULL；请求幂等键 |
+| session_state | text | ACTIVE / ENDED；只由服务端显式动作更新 |
 | attribution_status | text | ATTRIBUTED / LEGACY_UNATTRIBUTED |
+| ended_at | timestamptz | 可空；仅显式结束动作由服务端写入 |
+| completion_state | text | NOT_MARKED / USER_MARKED_COMPLETE；仅用户明确完成动作可标记 |
+| exit_reason | text | USER_END / USER_MARKED_COMPLETE；不从页面离开/超时推断 |
 | created_at / updated_at | timestamptz | 服务端时间 |
 
 正常ATTRIBUTED记录必须具备Principal/Owner、work_id、revision_id、scope、playhead_value/unit。owner_user_id由Session确定，且必须映射到同一principal_id；客户端不得提交/覆盖。不同Revision、不同scope不得静默共用playhead。playhead单位缺失返回PLAYHEAD_UNIT_REQUIRED，不得推断。chapter_ref / segment_ref只存typed ref和精确定位。
@@ -2775,7 +2781,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 ###### 11.7.5.2 唯一性、索引与并发
 
 - 正常记录唯一键：(principal_id, work_id, revision_id, scope_type, scope_ref)，仅覆盖ATTRIBUTED。
-- 幂等唯一键：(principal_id, idempotency_key)；若一个幂等键跨多个操作端点共用，则将endpoint/action纳入唯一键。
+- 幂等唯一键由独立append-only watch_session_mutation_receipts承载：(principal_id, idempotency_key)；该对象只保存请求指纹/动作/结果版本/最小响应快照，不保存当前进度playhead；WatchSession仍是唯一进度真源。
 - 读取索引：(principal_id, updated_at DESC)、(principal_id, work_id, revision_id, updated_at DESC)。
 - 每次更新要求expected_version = version；成功后递增version。版本冲突返回409，绝不覆盖新状态。
 - 进度写入至少携带Owner、Work、Revision、Chapter、version、idempotencyKey，符合PLAN §7.2 STC-05第5条；并保留B3 §W-02的Principal/Owner、work/revision、session/device scope与单位分离要求。
@@ -2791,6 +2797,45 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 5. 回滚不得把两行回填给任一用户；隔离证据与原始值完整保留。
 
 依据：PERSISTENCE_BINDING_CONTRACT.md §6.4；SECURITY_ACCESS_CONTRACT.md §12.4—§12.5；B3 §W-02/§W-03/§H-04/§H-05；PLAN §7.2 STC-05第5条；KAD1迁移文件头状态。
+
+
+###### 11.7.5.4 Session结束、完成与幂等回执
+
+**状态语义：** ACTIVE可继续保存；ENDED由用户显式结束后形成，不得被旧请求复活。completion_state默认NOT_MARKED；只有独立、明确的用户完成动作才可标记USER_MARKED_COMPLETE。END_SESSION只表示结束本次体验，不等于作品完成。ended_at由服务端写入。浏览器关闭、页面卸载、导航、末章到达、停留或超时不得推断用户结束/完成。
+
+**API-081动作语义（兼容现有GET/POST路径）：**
+1. SAVE_POSITION（旧POST缺省动作）：仅允许ACTIVE Session；写入精确chapter/segment/playhead_value/unit，要求expected_version与idempotency_key。
+2. END_SESSION：用户显式操作；同一事务内保存最终位置、写入ended_at、session_state=ENDED、exit_reason=USER_END及回执；completion_state仍为NOT_MARKED。
+3. MARK_COMPLETE：仅当产品明确提供并授权独立用户完成动作时可用；同一事务结束Session并标记USER_MARKED_COMPLETE。当前“结束本次体验”不得被解释为MARK_COMPLETE。
+4. ENDED Session不可被SAVE_POSITION更新。用户再次明确继续时创建新的ACTIVE Session；恢复前重新核验当前PublishedPointer、WorkRevision、WATCH consumer/purpose/scope、G5与rights。
+5. 每个写操作携带expected_version；冲突409。相同principal+idempotency_key+request_fingerprint重放原回执；同Key不同请求体返回409 IDEMPOTENCY_KEY_REUSED。UNKNOWN_COMMIT_RESULT先按幂等键查询回执，不盲目重试。
+6. 回执采用最小append-only逻辑对象watch_session_mutation_receipts，字段包括receipt_id、principal_id、watch_session_id、idempotency_key、action、request_fingerprint、result_version、response_snapshot、created_at；唯一键(principal_id,idempotency_key)。它只承担幂等/审计，不存当前playhead，不成为第二进度源。当前生产未发现通用幂等回执表，不借用Personal write_receipts。
+
+**授权与隔离：** owner_user_id由可信Session派生；principal_id必须与Owner映射一致；scope_ref由服务端生成/验证，不存明文设备指纹。活动Session与回执只向最小应用运行角色开放；anon/authenticated/service_role不得获得直接表访问。mohen_app_runtime必须无BYPASSRLS并由Owner/Principal restrictive策略隔离；DATABASE_URL实际连接角色施工前核实。WatchSession不等同Personal Resume；个人Resume只引用精确Session/Checkpoint，不复制进度，不绕过G6 Grant。
+
+###### 11.7.5.5 2026-12-20生产只读证据刷新
+
+来源：Supabase项目mohen-cloud（ref fwrhxddcpkibsnmddcfl）；本轮只读Catalog/Schema/GRANT/Policy/迁移账查询；未读取两条记录的原始值或个人内容。
+
+| 核验项 | 2026-12-20实际结果 |
+|---|---|
+| public.watch_sessions | 2行；列仅work_id uuid NOT NULL、playhead numeric NULL、updated_at timestamptz NOT NULL |
+| 主键/约束 | PRIMARY KEY(work_id)；未见Owner/Revision/device复合唯一键 |
+| RLS | enabled=true；forced=false；Policy=0 |
+| 表级GRANT | anon、authenticated、service_role均有SELECT/INSERT/UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER |
+| mohen_app_runtime | 角色存在，rolbypassrls=false；对watch_sessions无表级GRANT |
+| service_role | rolbypassrls=true；不得作为普通WATCH API运行身份 |
+| 迁移账 | supabase_migrations.schema_migrations最新版本20261209140000；未找到202611020900目标迁移记录 |
+
+两条历史行缺少可用于归属的Owner/Revision字段，保持LEGACY_UNATTRIBUTED；不查询/展示原始playhead，不回填、不删除、不并入Personal。Route的DATABASE_URL实际连接角色未由本轮证据确认，不能推断为mohen_app_runtime或service_role。
+
+###### 11.7.5.6 当前代码/目标迁移差异与施工前置
+
+- API Route Blob bacbfd73ff4af3a0118d7ab9e1aca0a85075d8f7按Owner/Work/Revision读写playhead，但资格检查调用listPublished而非listWatchEligible；未覆盖scope、chapter/segment、playhead_unit、expected_version、幂等回执或END_SESSION。
+- WatchGallery Blob 51ba93eb8ba40059a040885e0b1949223c2c60a9未调用/api/watch/sessions；进度仅在当前页面内。WatchResumeCard仅承载Demo/显式模型，不是Live API-081接线。
+- 迁移202611020900_kad1_watch_revision_isolation.sql Blob 0ad5228266f5226aa89341801e0cce014c15b945标注DESIGN TARGET / NOT APPLIED；只增加session_id/owner_user_id/revision_id和owner+work+revision唯一索引及基本RLS，未实现SESSION/DEVICE scope、playhead单位/章节/片段、CAS、幂等回执、结束状态或两条旧行quarantine。不得直接应用该文件作为完整施工迁移。
+- stc05-watch-gallery.spec.ts使用Mock目录并验证进度未接入；mab-m5-watch-revalidation.spec.ts使用synthetic work/mock目录验证作品重验；均不证明真实API-081、数据库写入、RLS或保存/退出/恢复E2E。当前树中未定位到独立API-081真实Route集成测试。
+- 后续实施前由Persistence/DB/Security/M5专业Owner核对真实迁移基线、完整目标字段、运行连接角色、备份、旧行隔离、最小RLS/GRANT和回滚；本轮不实施。
 
 ---
 
@@ -3195,6 +3240,14 @@ Supabase Security Advisor当前报告Critical：11张业务表RLS关闭，分别
 | H-16（真实浏览器/无障碍） | STC-06最终验收 | 真实浏览器、多视口、键盘、读屏和触控证据完成 | 文档/静态测试不得标浏览器PASS |
 | STC-06最终集成 | STC-06 | 按PLAN完成跨面整合、R-01—R-13回归、CI/部署/Owner签收分层 | STC-05不得提前接管全平台集成或最终签收 |
 | Vercel Preview/Production/别名切换 | Vercel/Release Platform Owner与STC-06 | STC-06全平台集成验收通过；生产发布另有明确Owner授权；部署SHA与已验收main SHA一致；Preview smoke、回滚/alias方案和监控证据齐备 | STC-05不得创建/升级Preview以冒充产品验收，不得promote/alias/部署生产，不得把CI Build PASS当作产品体验PASS |
+
+###### 11.8.7.1 2026-12-20 WATCH Session生产只读刷新
+
+本节只更新WATCH Session事实，不覆盖2026-12-06历史快照：
+- Supabase mohen-cloud ref fwrhxddcpkibsnmddcfl；public.watch_sessions为2行/3列/PK(work_id)，RLS开启但0 policy、未FORCE，anon/authenticated/service_role拥有表级全权限，mohen_app_runtime无表GRANT。
+- 目标迁移202611020900未进入生产迁移账；最新迁移20261209140000。
+- 两条记录未读取原始值，继续LEGACY_UNATTRIBUTED；不得回填。
+- 以上为只读目录证据，不代表Route真实请求通过，也不代表运行权限安全；应用DATABASE_URL角色尚未确认。
 
 ###### 11.8.8 未来施工顺序、测试和准出
 
