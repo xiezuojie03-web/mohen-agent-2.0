@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.57**
+- 内容版本：**V1.58**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -29,6 +29,7 @@
 - **V1.55（2026-12-20，MAB第五步第二阶段WP-G4-03 HOME跨工作面源端适配定点补充）：** 在中央§3.7新增C-07 HOME→Studio U0连接合同，并在既有Studio U0条款中建立引用；明确C-01/C-02只核HOME源端、HOM-015继承C-02、不扩展STC-05 §11.9.1责任；规定C-07只传最小ContextEnvelope/TypedRef/Revision/Source/Evidence/ReturnAnchor，Studio首份Brief由用户确认提交后才沿用既有Project/ResearchTask API；ProductLevel按SECURITY/API合同与G7真源核验，GL-013未解除时仅HOM-013本地HOLD，不创建roles.creator或新管理岗位。刷新当前HOME/EXP/WATCH/Studio代码与测试事实；未修改业务代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署。
 - **V1.56（2026-12-20，WP-G4-03工作包内独立反向复核定点补正）：** 保留C-07唯一连接ID及既有职责，补齐HOME来源/证据引用在U0确认后进入既有research_brief AssetRevision sourceRefs/dependencyRefs、payload及ResearchTask checkpoint/task snapshot的持久化合同；要求现有ResearchTask API校验并透传最小origin_context，幂等指纹覆盖来源上下文，避免同一请求键复用不同HOME来源。该补充复用现有API/Asset/Task JSON与引用关系，不新增API路径、数据库列/表或第二上下文库；未修改业务代码或生产对象。
 - **V1.57（2026-12-20，MAB第五步第二阶段WP-G4-04 Global Host/Context/Session连续性定点核验）：** 在既有§13.6.1原位刷新main工程事实，核验唯一Root Host、路由工作面识别、六个Adapter、Demo/Live隔离、TaskReceipt/ExecutionReceipt/Checkpoint层级及M5 ResearchTask/ResearchEvent接线；补充Adapter任务订阅尚未接通、Live Envelope/Receipt/消息反馈未接通、M5事件Route缺少private/no-store及Operator角色标签未体现动作范围Grant的工程差异。按SECURITY_ACCESS_CONTRACT §14.1修正既有Owner/Operator读取表达为Task Owner或有效动作范围Grant；不新增C-ID、Host/Agent/Task/Receipt/消息中心/API路径/Schema/表。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Runtime、Provider或部署。
+- **V1.58（2026-12-20，MAB第五步第二阶段WP-G4-05 Global Navigation/Account/Session定点核验）：** 在既有G-03与§2.2屏幕级参数表原位补齐AccountStatus展示边界、注册邀请码UI、登出撤销真实性及平板导航断点；在既有§2.3/§11.10补充全局字体缩放控制（100%—200%，仅当前应用会话状态、不新增服务端持久化）。明确ProductLevel/ManagementRole/ProjectRole/Owner/Content User/PrincipalStatus/LinkStatus分离，不重开身份架构或Owner既有裁决；GL-002仅导航呈现、不重审Admin服务端授权。未修改业务代码、API、Schema/Migration、RLS/GRANT、生产环境变量、生产数据或部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -282,11 +283,11 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **Owner正式裁决：** 普通用户移动主导航固定五项：HOME、EXP、Studio、WATCH、Personal Space；Admin通过账户/工作身份/授权入口进入，不占普通用户底栏。PDW文档中旧“五项/六入口”状态文字是Owner裁决前快照，不得重新打开或推测第六个底栏入口。
 - **D-01/D-02/D-03 裁决口径（2026-12-06，MAB-STC-01-DESIGN-RULING-01）：** ①“六入口”=五项移动底栏 + 独立墨痕锚点 = 六个可见入口，底栏仍为五项，R4 中间层六列规则已被末层五列规则覆盖；②Footer 的 R4 最终 30px/28px/0（桌面/平板/手机）紧凑单行信息条是唯一可见形态，`.footer-inner` 完整三组内容不常驻，必要入口（关于/帮助/来源与权利/隐私）必须由信息条真实链接或账户菜单承接，`/admin/sources` 是治理页、不得充当公开来源页；③墨痕入口桌面 bottom 42px，移动端 right 14px 与 bottom calc(80px + env(safe-area-inset-bottom))。逐项参数与验收见§11.2「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数」。
 - **专业合同：** SECURITY（真实身份/授权）、API（仅身份展示与操作接口）、H1/H2/H3（共享组件/可访问性）、EXPERIENCE（工作面状态）。
-- **当前工程事实：** GlobalNav已挂载；MobilePrimaryNav和GlobalFooter未证明在根壳完整装配；/api/session/me仅用于身份展示，不授权目标资源访问。
-- **施工处理：** KEEP现有GlobalNav、Session展示、登录/退出等有效能力；ADD统一MobilePrimaryNav与GlobalFooter接线；ADAPT桌面工作面入口、账户菜单、当前路由和五项移动导航。Admin入口只对真实获授权身份显示，显隐不构成授权。
-- **数据/API/事件/权限：** 无业务Schema；导航映射为呈现配置；Account/Role/ProductLevel只作展示摘要；每个Route/API服务端独立鉴权。Personal Space需登录；Admin须真实授权；不得把角色选择器/旧roles数组当权限。
+- **当前工程事实：** RootLayout已统一装配GlobalNav、MobilePrimaryNav、GlobalFooter及唯一MoHen Host；GlobalNav通过no-store /api/session/me刷新当前Session并在pathname/focus变化时重读；/api/session/me与/api/auth/me均未返回AccountStatus，账户菜单只显示email/username/roles摘要。注册API支持open/invite/closed且默认open（Owner 2026-10-30裁决），但注册页无invite_code输入；auth.ts与register Route顶部仍有旧“邀请制/默认关闭”注释。logout仅在MOHEN_REVOCABLE_SESSIONS_ENABLED=true时调用server revoke；Migration标注HP02 candidate，生产开关/应用状态未核实。five-ui.css仅在max-width:900px做紧凑处理，tablet 901—1279px仍沿用完整desktop导航；无全局font-scale控件。
+- **施工处理：** KEEP现有GlobalNav、MobilePrimaryNav、GlobalFooter、Session展示、登录/退出及五项移动底栏；ADAPT 768—1279px平板紧凑顶栏、账户菜单AccountStatus摘要、注册页可选邀请码输入和登出撤销状态表达；Admin入口只作呈现，只对现有获授权身份显示，显隐不构成授权。GL-018字号放大仅按§2.3形成设计，不在本包授权FE代码施工。
+- **数据/API/事件/权限：** 不新增业务Schema/API/Session真源。AccountStatus仅复用public.users.status，在既有/api/session/me与/api/auth/me响应中对有效的数据库账户提供account_status；env-admin虚拟身份不伪造数据库状态，inactive/deleted/anonymous不返回私有账户状态。Session authenticated状态与AccountStatus分离。ProductLevel继续受GL-013既有局部限制，不在账户摘要展示；ManagementRole/GovernanceGrant、ProjectRole、Project Owner、Content User、PrincipalStatus、LinkStatus各自保持既有定义，roles数组/岗位标签/Owner身份均不自动产生权限或ProductLevel。注册模式保持Owner 2026-10-30既有open默认裁决，环境覆盖不在MAB读取；仅补现有注册页邀请码输入，使用既有invalid_invite/registration_disabled响应，不新增模式API。登出只撤销当前Session token且仅在既有revocableSessionsEnabled开启并Migration有效时生效，不声称全设备撤销。
 - **依赖/责任：** 前端共享壳Owner；依赖G-01根壳、G-06视觉Token、AUTH-01身份合同。
-- **验收/回归：** 桌面HOME/EXP/Studio/WATCH及受权Admin入口；移动五项导航顺序/标签/当前状态；账户入口到Personal Space；Admin不进入普通用户底栏；320/390/768/1024/1440视口、safe-area、键盘/读屏/焦点回归。
+- **验收/回归：** Desktop≥1280、Tablet 768—1279、Mobile<768导航布局；移动五项顺序/标签/当前状态不变；Admin不进入普通用户底栏；AccountStatus只显示有效数据库账户状态，ProductLevel不显示；邀请码模式按既有API错误响应可输入；登出不得把cookie清除冒充服务端撤销；320/390/768/1024/1280/1440视口、safe-area、键盘/读屏/焦点及200%字号回归。
 - **失败/恢复/回滚：** Session未知时不伪造Owner；导航加载失败保留安全内容入口；回滚只回退共享导航/页尾呈现，不改账户或授权真源。
 - **HOLD/DEFER：** 无产品原则HOLD；浏览器/多视口/辅助技术仍H-16 NOT_RUN。
 - **专业授权门：** 只允许未来UI批次在授权范围内施工；不得因导航接入修改身份、Role、Grant、RLS或服务端权限。
@@ -392,10 +393,12 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 
 本节把 R4 最终父壳末层生效规则与 D-01/D-02/D-03 Owner 裁决（MAB-STC-01-DESIGN-RULING-01）转成可验收参数，并记录当前 main 代码事实。所有数值以 R4 末层生效规则为准；R4 中间层规则（`:358` 六列底栏、`:361` 移动锚点 66px+safe）已被末层规则（`:397` 五列底栏、`bottom:80px`）覆盖，不得再作为基线。
 
-| 组件 | 参数（桌面 / ≤900px / ≤680px） | 当前 main 实现事实 | 验收要点 |
+| 组件 | 参数（Desktop ≥1280px / Tablet 768—1279px / Mobile <768px） | 当前 main 实现事实 | 验收要点 |
 |---|---|---|---|
-| 桌面顶部导航 `.mo-nav` | 高 56 / 54 / 50px；浅纸暖白底 `rgba(255,254,250,.93)` + blur + `1px var(--mo-line)` 下边线；品牌字标 teal-700 `#2C665E`、22 / 22 / 19px；品牌副标 10px muted（手机隐藏，文案「历史文化 · 当下发现」）；导航项 12px、padding 7px 10px、radius 22px；激活态 teal-100 `#E3EEE8` 浅底 + teal-700 深青字 + 16×2px 短下划线 | five-ui.css `.mo-nav`/`.mo-nav__brand`/`.mo-nav__link` 已按此实现；`@media(max-width:900px)` 54px、`767px` 50px | 桌面实测高 56px；背景非 ink-900 深色；品牌 22px teal-700；导航 12px；激活浅底深青；手机 50px |
+| 全局顶部导航 `.mo-nav` | Desktop ≥1280px：高56px、完整品牌副标/四项主导航/搜索通知文字标签；Tablet 768—1279px：高54px紧凑单行顶栏，保留四项主导航，隐藏品牌副标与搜索/通知文字标签、缩小间距和padding；Mobile <768px：高50px，隐藏桌面主导航，由五项固定底栏承接 | 当前CSS仅@media(max-width:900px)设54px、max-width:767px转移动导航；901—1279px仍完整desktop；未实现完整tablet紧凑布局 | 768/900/1024/1279/1280边界无重叠/挤压；Tablet不出现五项底栏；Mobile仍固定五项且不含Admin |
 | 导航工具入口 | 图标 17px（手机 18px）+ 文字标签「搜索」「通知」；min-height 36px、padding 8px 11px、radius 22px；手机 34×34 只显图标；`cursor:pointer` | `.mo-nav__tool`/`.mo-nav__tool-label`/`.mo-nav__count` 已实现；账户入口保持头像形态（未登录显人形图标） | 三个工具入口均有 SVG；标签为「搜索」「通知」；cursor 为 pointer；窄屏标签隐藏 |
+| 账户菜单/身份摘要 | 仅有效数据库账户显示AccountStatus摘要；邮箱/用户名及既有角色标签分区呈现；ProductLevel不显示；env-admin/匿名不伪造数据库AccountStatus | GlobalNav现显示email/username/roles，/api/session/me与/api/auth/me未返回account_status | AccountStatus来自public.users.status；Session状态、ProductLevel、ManagementRole/Grant、ProjectRole、PrincipalStatus/LinkStatus不混用；无新账户详情页 |
+| 全局阅读字号 | A−/A+/重置；100/125/150/175/200%，默认100%；根壳单一状态覆盖六工作面/Host/导航/弹层/表单；仅当前应用会话，不新增服务端/账户持久化 | 当前无font-scale控件；five-ui.css大量固定px字号 | 200%字号与320px视口无裁切/遮挡/横向溢出；键盘/读屏可操作；重置回100% |
 | 主导航入口 | HOME / EXP / Studio / WATCH（Admin 仅对获授权身份显示）；**不含演示入口** | GlobalNav `NAV_ITEMS` 为四项；`/demo` 仍是独立演示入口页面，不再占用一级导航 | 主导航无「演示」链接；`/demo` 仍可直接访问 |
 | 全局页尾 `.mo-global-footer` | 高 30 / 28 / 0px；单行 9px；`.footer-inner` 不常驻（display:none）；信息条内真实链接：关于 `/about#about`、帮助 `/about#help`、来源与权利 `/about#rights`、隐私说明 `/about#privacy` | GlobalFooter 已收敛为单行信息条；`/about` 为公开信息页；手机端 Footer 隐藏，同组入口由账户菜单「关于与帮助」承接 | 桌面实测 30px；inner 不可见；链接为真实公开目标，无指向 `/` 的占位、无 `/admin/sources` |
 | 移动主导航 `.mo-mobile-nav` | 五项固定底栏（HOME/EXP/Studio/WATCH/Personal Space）；六列规则已废弃；独立墨痕锚点在底栏之外 | MobilePrimaryNav 五项 + 独立 Mark；`repeat(5, 1fr)` | 五项、顺序一致、`aria-current` 唯一；Mark 不计入底栏 |
@@ -417,6 +420,9 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - Desktop：≥1280px；Tablet：768—1279px；Mobile：<768px；最小支持宽度320px。
 - 验收宽度：1440、1280、1024、768、390、320px。
 - 所有关键操作可键盘到达；焦点顺序符合屏幕阅读顺序；按钮有可访问名称；状态变化使用合适的aria-live。
+- **全局字号缩放：** 在全局壳提供A−/A+/重置控件，五档100%、125%、150%、175%、200%，默认100%；对匿名与登录用户均可用。字号状态由根壳统一持有，在六工作面、GlobalNav、Host、弹层、表单间保持一致；仅当前应用会话有效，刷新/新会话回到100%，重置立即恢复100%。
+- 字号缩放只影响文字与必要行高，不放大图标/装饰图形；全局文本Token统一使用可缩放CSS变量/rem/em，禁止局部组件绕开根级缩放。浏览器自身缩放继续有效，不由应用覆盖。
+- 200%字号下核心内容、导航、表单、弹层和操作仍可用；320px视口不得裁切、遮挡或产生非必要横向滚动；触控目标≥44×44 CSS px；缩放按钮具备可访问名称、键盘焦点和aria-live当前比例播报。该设置不写入账户、API、数据库或Migration，不建立新偏好服务。
 - R4连续漫游支持暂停；遵守prefers-reduced-motion；移动端不得自动滚动抢夺阅读焦点。
 - 空状态、Demo状态、Live状态、HOLD、NOT_CONNECTED、ERROR必须使用不同状态标签和说明。
 

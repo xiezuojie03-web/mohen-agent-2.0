@@ -10084,3 +10084,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - CURRENT的G4摘要补入范围报告V0.7及GL-017/XWK-012 Live Host NOT_CONNECTED/HOLD限制，明确P1-02/E-04、A-G/E00依赖及G229/86/E2E/H-07/H-11仍待处理，但不阻断MAB依据准出。
 - AUTHORITY_INDEX将B3 V1.57内容覆盖范围补齐WP-G4-04，并把下一任务从WP-G4-04修正为WP-G4-05。
 - 不改变WP-G4-04报告、B3设计或工程结论，不重做前序工作包，不修改代码/生产数据。
+
+
+## 2026-12-20｜MAB第五步第二阶段 WP-G4-05 Global Navigation/Account/Session定点审查与准出
+
+- 起始main HEAD：df8ecffe446cd8a34daf7661401b017b66ffddaf；PLAN V6.21、TASK_EXECUTION_PROTOCOL V0.8、成果标准V1.3；G4范围报告V0.7；G1/G2/G3及WP-G4-01至WP-G4-04直接继承，不重审。
+- 适用范围7项：GL-001、GL-002（仅导航呈现依赖）、GL-004、GL-010、GL-011、GL-012、GL-018；GL-002 Admin服务端授权不重审，ProductLevel Approver/GL-013不重开。
+- 当前main证据：RootLayout 0461e4d696323d2177c0bdd64f49b6aba4672880；GlobalNav 445599b78908d0cf774965cbf38b7e2e8548e3f5；MobilePrimaryNav b7676b78c5a982f0e42375d233cf0c9e49f343d1；GlobalFooter 0b2b869cb17da2dad2e234d2c3850a69e7213d0e；five-ui.css 6244a8040705c255def9d97605e9a4a21b6ec8ae。
+- Account/Session API：/api/session/me 582bbe2d9667228ad78c7e315c6c99f21b69b112；/api/auth/me e9835467ec32c895a3d946ef959d8ab912f10069；两者均未返回account_status。GlobalNav只展示email/username/roles。
+- 注册：register Route db6357b20d3189bafbb3c9ed8915152c767f417c；register page b01e7295323686645e8ae184ed2be491d9d209eb；API支持open/invite/closed与invite_code，Owner 2026-10-30 open默认裁决保持；页面缺邀请码输入，旧注释仍写invite-only/default closed。
+- 登出：logout Route c745d8fac0a03fdb9d7eadb6285efa2bf83873c0；auth.ts 1d774d82cbe3fd8919125783f417d4663281b5f8；session.ts abecfa1bef76245add5c7f6d3721de6f92a04e73；revocation Migration 2792387a4f86d1924df3f27393c941a354a3c8f6（文件头HP02 candidate only）。revocableSessionsEnabled依环境flag；生产开关/应用状态未读取。
+- 设计补充：B3 V1.57→V1.58；G-03原位更新RootLayout装配、AccountStatus、注册/登出边界；§2.2更新Tablet 768—1279紧凑导航和账户菜单；§2.3/§11.10新增100/125/150/175/200%字号放大、默认/重置/六面一致、当前应用会话状态、无服务端持久化及200%+320px验收。
+- 身份边界：AccountStatus只复用public.users.status；Session authenticated与AccountStatus分离；ProductLevel/ManagementRole/ProjectRole/Owner/Content User/PrincipalStatus/LinkStatus不混淆；GL-013局部限制保持；不新增角色、API、表、Grant或账户页。
+- 处置：KEEP现有全局导航、五项移动底栏、RootLayout装配、现有Session/Auth/Registration/Logout API；ADAPT account_status字段、可选邀请码输入、登出撤销真实表达、Tablet紧凑导航；ADD仅B3字号缩放设计，不授权代码施工。
+- 工作包内独立复核PASS_WITH_LIMITATIONS；正式状态READY_WITH_LIMITATIONS；G4累计5/6，HOLD=0；下一WP-G4-06。
+- 未读取生产注册/邀请码/撤销环境变量；未确认生产Migration应用；未执行真实注册/登录/登出/撤销、浏览器多视口、键盘、读屏、触控测试；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/部署。第三阶段未启动，未向STC交付/派工/施工。

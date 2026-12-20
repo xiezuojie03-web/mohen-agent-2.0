@@ -1,13 +1,13 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-20（UTC+8；MAB第五步第二阶段WP-G4-03准出）
+更新时间：2026-12-20（UTC+8；MAB第五步第二阶段WP-G4-05准出）
 本文件只镜像状态，不定义工作范围、阶段顺序、准入/准出或授权。冲突时以PLAN及现行成果标准、正式工作包成果为准。
 
 ## 当前权威文件
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.57（含G3-01至G3-05及WP-G4-01/02/03/04定点补充）。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.58（含G3-01至G3-05及WP-G4-01/02/03/04/05定点补充）。
 - G1/G2准出矩阵：正文V2.3。
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。
@@ -18,8 +18,8 @@
 - G1：10/10 READY_WITH_LIMITATIONS；G2共享工作包WP-G1G2-02：READY_WITH_LIMITATIONS。
 - G1/G2组内工作包收敛、共享对象和组级交叉核对已完成；成果进入第二阶段全局证据限制汇总和跨组完整性核对。
 - G3：最终5/5工作包全部达到MAB依据准出条件；READY=0，READY_WITH_LIMITATIONS=5，HOLD=0。WAT-013/XWK-013分类7无任务准入，WAT-014/015/016/018无实施任务准入。G3组MAB依据审查完成，Live跨工作面E2E仍待STC。
-- G4：范围报告V0.7核定6包；WP-G4-01至WP-G4-04均READY_WITH_LIMITATIONS，G4累计4/6完成、工作包级HOLD=0；WP-G4-05、WP-G4-06待执行。GL-013仅限制HOM-013/C-07 Studio入口；GL-017/XWK-012 Live Host保持NOT_CONNECTED/HOLD，待P1-02/E-04及A-G/E00依赖核验和G229/86/E2E/H-07/H-11限制解除；这些不阻断MAB依据准出。HOM-001/HOM-002、D-02、H-18及个人数据授权限制保持原状态；第三阶段未启动。
-- 下一步：WP-G4-05｜Global Navigation、Account、Session定点审查；随后按既定顺序推进WP-G4-06，再依PLAN核定G5—G7。
+- G4：范围报告V0.8核定6包；WP-G4-01至WP-G4-05均READY_WITH_LIMITATIONS，G4累计5/6完成、工作包级HOLD=0；WP-G4-06待执行。GL-013仅限制HOM-013/C-07 Studio入口；GL-017/XWK-012 Live Host保持NOT_CONNECTED/HOLD，待P1-02/E-04及A-G/E00依赖核验和G229/86/E2E/H-07/H-11限制解除；这些不阻断MAB依据准出。GL-011生产注册模式、GL-012生产Session撤销开关/Migration应用、GL-018 H-16真实无障碍回归未核实，不阻断MAB依据准出。HOM-001/HOM-002、D-02、H-18及个人数据授权限制保持原状态；第三阶段未启动。
+- 下一步：WP-G4-06｜Global Search、Notification定点审查；随后依PLAN核定G5—G7。
 - MAB第二阶段G1—G7全部完成后，才进入第三阶段独立复核和一次性交付准备。第三阶段完成后，才一次性交付STC。
 - **禁止阶段倒置：** 不向STC提前分批交付、派工或施工；不要求STC先施工/先通过生产E2E才能判定MAB第二阶段工作包准出。
 
@@ -40,7 +40,7 @@
 ## CI与生产部署
 - 最近已记录的workflow run 50611198364中，MHKA工程权威路由Guard失败：NO_CROSS_TOOL_AUTHORITY及PLAN_RUNTIME_SCOPE_MISSING；Typecheck/Tests/Build均跳过。不得标记为通过。
 - 生产域名mohen-agent-2-0.vercel.app当前指向2026-12-11 READY部署commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；当前main核验基线不是该部署commit。
-- 本轮修改B3 C-03/C-02跨面合同、G3范围报告、WP-G3-05报告、AUTHORITY_INDEX及CURRENT；仅读取当前main代码与既有XWK-008报告，未修改业务代码、API、Schema、Storage、Grant、RLS/GRANT、Runtime或部署。
+- 本轮修改B3 G-03/§2.2/§2.3全局导航、账户状态、注册/登出及字号缩放设计；更新G4范围报告、WP-G4-05报告、AUTHORITY_INDEX、CURRENT和progress；仅审阅当前main代码与既有Migration文件，未修改业务代码、API、Schema、Storage、Grant、RLS/GRANT、Runtime、生产环境变量或部署。
 
 ## 唯一正确交接顺序
 MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完整性核对与一次性交付准备 → 一次性交付STC → STC按既有体系施工、集成、回归和真实验证 → MAB依据真实证据进行最终验收。
