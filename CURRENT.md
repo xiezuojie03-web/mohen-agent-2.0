@@ -10,7 +10,7 @@
 - MAB第五步分类与成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.2。
 - 执行协议：tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md V0.7。
 - 唯一308项策略表：tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv。
-- B3唯一工程设计依据：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前正文V1.43。
+- B3唯一工程设计依据：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前正文V1.44。
 - G1/G2准出矩阵：tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md，当前正文V1.9。
 
 ## MAB第五步当前状态
@@ -56,3 +56,13 @@
 - ADM-004普遍Owner终签假设已纠正；仅明确保留给Owner的具体场景继续HOLD。ADM-008/031真实生产验证限制继续保留。
 - WP-G1-02、WP-G1-08不受本次治理影响，原HOLD保持；G1/G2工作包数量与闭环状态不变。
 - 本专项只修改设计架构、权限合同、B3及G1/G2定点依据；未修改业务代码、Schema/Migration、RLS/GRANT、生产数据或部署。
+
+
+## 四类身份与审批生命周期专项（2026-12-20）
+
+- 统一合同：SECURITY_ACCESS_CONTRACT §15；MHKA-00 §2.2；MHKA-02 §15.4；B3 §2.6；Admin治理技术规范 §10.1—§10.4。
+- ProductLevel为平台级能力上限；等级申请不构成逐级晋升，审批人必须由平台政策指定，不得从项目Owner身份推导。无指定审批人时PENDING_AUTHORITY/HOLD。
+- ProjectMembership由项目Owner或明确授权的成员管理者处理；ManagementRole与GovernanceGrant分离；ReviewerCredential与GateCredential分别由专业政策指定主体认定。
+- 机器负责规则校验、状态/范围重验、审计与受控执行；Agent负责解释、材料整理、路由和代表真实主体发起；治理决定由对应政策指定的有权人员承担。Agent不因代操作取得用户或管理者权限。
+- 本专项未修改应用代码、Schema/Migration、RLS/GRANT、生产数据或部署；生命周期服务和人机职责的工程实现均未验证。
+- G1/G2工作包数量、闭环率和HOLD不变；WP-G1-02、WP-G1-08保持HOLD，ADM-004仅具体Owner保留事项保持HOLD；未启动G3或第三阶段。
