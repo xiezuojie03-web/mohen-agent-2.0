@@ -45,6 +45,12 @@
 
 此规则落实Owner于2026-12-16正式接受的岗位—权责—账户模型。机器权限执行由MHKA-05及SECURITY_ACCESS_CONTRACT负责。
 
+### 2.2｜平台等级、项目成员、管理授权与专业资格分离
+
+ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential及GateCredential是不同维度，可由同一自然人兼任，但不得相互自动推导。ProductLevel由平台级政策决定，不由项目Owner审批；项目成员由Project Owner或其明确授权的成员管理者处理；管理Grant由Owner签发或由Owner明确授权的GrantIssuer在委托上限内办理；Reviewer/Gate资格由对应专业政策指定的资格Issuer认定。缺少政策、审批主体或授权依据时保持PENDING_AUTHORITY/HOLD，不得由Agent、机器或普通Operator补位。
+
+机器可按批准规则校验条件、范围、期限、身份和冲突，并执行已批准的受控技术动作；Agent可解释、整理、建议、路由和代发起请求，但不取得治理权。人类决定由事项对应的有效政策/Grant指定主体作出。Owner保留项目所有权、管理授权边界和明确保留事项，不是所有等级、成员、内容审核或专业资格申请的默认终签人。详细生命周期以SECURITY_ACCESS_CONTRACT §15为准。
+
 ## 3｜变更与自主权
 
 **常规软件工程的变更控制在本治理层确定权限和生效条件，而不是在每份技术文件重新定义批准者。** 重大架构决策采用可追踪的决策记录（ADR或同等机制），区分 `PROPOSED → OWNER_APPROVED_DESIGN → ENGINEERING_APPLIED → RUNTIME_VERIFIED`；每项变更注明动机、替代方案、影响范围、风险、迁移/回滚条件以及唯一 Authority。ADR是决策证据，不是第七份总纲，也不能单独改写产品/知识规则。
