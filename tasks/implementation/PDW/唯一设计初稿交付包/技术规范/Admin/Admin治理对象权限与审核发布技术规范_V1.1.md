@@ -10,7 +10,7 @@ Admin是平台治理与运营工作面，不是普通内容管理后台。其核
 
 ## 2. 队列与治理任务
 
-治理信息架构包含八个工作区、四类治理队列和六条核心治理路径；精确命名、职责、队列进入/离开条件及路径见本规范第9.1—9.3节。PDW-04最终签收成果仅作来源追溯。
+治理信息架构包含八个工作区、四类治理队列和七条核心治理路径；精确命名、职责、队列进入/离开条件及路径见本规范第9.1—9.3节。PDW-04最终签收成果仅作来源追溯。
 
 按PDW-04最终信息架构组织治理队列、任务详情、对象上下文、归属与迁移轨迹。队列视图只提供治理任务的发现和处理入口；每项操作必须落到明确对象、版本、操作者、权限和决策记录。不得把队列数量或状态标签当成真实服务端完成凭证。
 
@@ -56,7 +56,9 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 - PDW-04正式入口：`tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md`，Blob `841610e20373b23a7762ec84bdbd3e26e6ea4a0e`，重点§3.1、§15—§21。
 - PDW-04 R7最终交付自检：`tasks/implementation/PDW/PDW-04_R7五层交付自检与正式收口报告_V0.1.md`，Blob `e33d7ae71d9a94905205ac198fc492fff2431511`。
 - PDW-04专项HTML R5：`tasks/implementation/PDW/prototypes/墨痕_PDW_全平台整合原型_PDW-04_Admin_R5_V0.1.html`，Blob `1479f99adb2ef4eb880804d30a13a026b1b309c5`（仅专项历史溯源）。
-- 适用专业合同：`specs/SECURITY_ACCESS_CONTRACT.md`、`specs/API_TOOL_CONTRACT.md`、`specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md`。
+- 适用上位章程：`governance/mhka/MHKA-00_Governance_Charter.md` §2.1（治理权归属与责任边界）、`governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §15.4（产品体验表达）。
+- 唯一身份/权限/授权/资格合同：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14；本规范只作Admin工作面派生表达。
+- 其他适用专业合同：`specs/API_TOOL_CONTRACT.md`、`specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md`。
 
 ## 9. 独立工程衔接补充（V1.1）
 
@@ -81,14 +83,14 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 
 | 队列 | 进入条件 | 责任主体与规则 |
 |---|---|---|
-| Agent自动处理队列 | 有明确规则、对象范围和有效授权，机器可可靠执行 | Agent自动处理并留痕；异常或需判断时升级 |
+| Agent自动处理队列 | 有明确规则、对象范围和有效授权，系统机器可可靠执行 | Agent负责理解/组织/路由或在授权范围内协作执行；系统机器按规则执行并留痕；异常或需人类判断时升级 |
 | Owner待决策队列 | 仅存在项目所有权、授权边界、Grant扩大/转授权边界或有效政策明确保留给Owner的人类判断/责任确认 | Owner处理并记录理由；一般ProductLevel、Membership、Reviewer/Gate资格及普通内容审批不得仅因进入Admin而默认转交Owner；可退回补证/暂缓 |
 | 独立审核/专业Gate等待队列 | 规则/合同/风险要求真实独立Reviewer或专业Gate，当前回执缺失 | 以硬性等待/阻断展示；Owner/Agent不得伪造通过 |
 | 异常与风险处理队列 | 执行失败/超时/未知、版本/对象不一致、权利/来源/依赖不明、权限异常、质检过期、冲突或重大风险 | Agent诊断和准备材料；Owner处置；需要时转独立主体 |
 
 可选治理协作者是任务责任分派方式，不是第五类队列；协作者缺席时应按事项政策指定替代责任人或保持HOLD，不得一概由Owner接管，也不得形成无授权自动通过。
 
-### 9.3 六条核心治理路径
+### 9.3 七条核心治理路径
 
 1. Studio提交精确WorkRevision → 冻结SubmissionSnapshot → 机器前置检查 → 适用Reviewer审核/专业Gate → 获授权Operator发布 → 精确PublishedPointer进入WATCH；仅在有效政策明确保留Owner责任时增加Owner责任确认。
 2. Reviewer要求修改/拒绝 → 记录精确修订和理由 → Studio创建新WorkRevision → 新SubmissionSnapshot → 重新质检/复审；旧修订和决定不覆盖。
@@ -96,7 +98,7 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 4. AssetRevision/权利/来源/资格变化 → 解析引用关系 → ImpactAssessment → 形成受影响作品复核任务 → 人工判断修订/复审/限制/撤回；依赖不完整时标未知，不把无回链解释为无影响。
 5. 用户/项目权限与资格请求按类型分流：ProductLevel由平台政策指定Approver处理；ProjectMembership由Owner或有效membership.approve Grant持有人处理；ManagementRole/GovernanceGrant由Owner或有效GrantIssuer处理；Reviewer/Gate Credential由对应专业政策指定Issuer处理。机器校验条件/范围/期限，Agent解释与路由；正式决定和记录写入回读后生效，缺少审批主体时PENDING_AUTHORITY/HOLD。不得以ProductLevel替代Membership、Grant或Credential。
 6. 授权/资格变更与审计：授予、续期、缩小、暂停、撤销、到期均按原授权主体/明确委托边界办理；每次记录requester、grantor/issuer、approver、executor、accountable human、对象/范围、动作、用途、期限、理由/证据、政策版本和结果；撤权后服务端即时重验并使旧Session/队列缓存失效。
-6. 从对象/任务/全局审计进入 → 按对象/用户/动作/时间/项目检索 → 读取精确版本和事件 → 展示执行主体、授权依据、决定、前后状态 → 关联后续任务/发布/撤回/权限变化。
+7. 从对象/任务/全局审计进入 → 按对象/用户/动作/时间/项目检索 → 读取精确版本和事件 → 展示请求发起者、授权主体、审批主体、实际执行者、最终责任主体及前后状态 → 关联后续任务/发布/撤回/权限变化。
 
 ### 9.4 对象与责任不变量
 

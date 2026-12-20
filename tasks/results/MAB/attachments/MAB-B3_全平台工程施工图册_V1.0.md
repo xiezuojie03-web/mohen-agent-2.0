@@ -213,10 +213,9 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 
 ### 1.2 M5与身份权限专业施工边界（继承原§3.8）
 
-**统一身份/授权工程映射（本节是派生施工约束，不定义第二套身份合同）：** 唯一身份、产品等级、成员资格、管理授权、Reviewer/Gate资格及其生命周期以`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14为准；治理权归属与人机责任原则见MHKA-00 §2.1，产品界面表达见MHKA-02 §15.4。工程文件只能将这些合同映射为请求上下文、权限校验、界面状态、API/数据引用和验收断言，不得自行增设角色、审批人或授权语义。
+**统一身份/授权工程映射（本节是派生施工约束，不定义第二套身份合同）：** 唯一身份、产品等级、成员资格、管理授权、Reviewer/Gate资格及其生命周期以`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14为准；治理权归属与人机责任原则见MHKA-00 §2.1，产品界面表达见MHKA-02 §15.4。§2.3只说明全平台请求上下文，不重复定义身份类别；本节只约束M5施工链如何调用统一合同，不得自行增设角色、审批人或授权语义。
 
-- 四个独立维度：ProductLevel（Reader/Explorer/Creator平台产品能力上限）；ProjectMembership/ProjectRole（具体Project成员资格）；ManagementRole/GovernanceGrant（岗位与实际治理权限）；ReviewerCredential/GateCredential（普通作品审核资格与专业Gate资格）。任何一项均不自动推导另一项。
-- 审批主体按事项路由：ProductLevel由平台政策指定的ProductLevel Approver；Membership由Project Owner或有效`membership.approve` Grant持有人；ManagementRole/GovernanceGrant由Owner或其明确授权且不超委托上限的GrantIssuer；Reviewer/Gate Credential由对应专业政策指定Issuer。缺少指定主体、有效授权或证据时进入`PENDING_AUTHORITY/HOLD`，不得默认转交Owner、Operator、Agent或机器。
+- 审批主体和授权条件按SECURITY_ACCESS_CONTRACT §14.1—§14.3执行：平台ProductLevel Approver、Project Owner/有效`membership.approve` Grant持有人、Owner/有效GrantIssuer、专业政策指定Credential Issuer分别处理对应事项；缺少指定主体、有效授权或证据时进入`PENDING_AUTHORITY/HOLD`，不得默认转交Owner、Operator、Agent或机器。
 - 每条请求/执行链必须区分requester、executor/actor、grantor/issuer、approver/decision maker和accountable human。Agent代发起时保留真实Principal、明确意图和委托/Grant引用；系统机器代执行时保留触发规则、执行身份、授权依据和Receipt。ActorRef、ContextEnvelope、前端岗位标签、队列状态均不是权限票据。
 - 服务端每次敏感请求重验Session、Principal/AccountStatus、ProjectMembership、有效Grant、Credential、对象/Revision、动作、用途、期限及撤权状态。UI隐藏按钮、岗位名称、ProductLevel、Agent建议或历史审批快照不能代替有效授权。
 - 内容链分离机器前置检查、ReviewerDecision、AssetReviewDecision、专业GateDecision、OwnerReleaseConfirmation及Operator发布/撤回动作。Creator（包括Owner本人作为Creator）不得审核自己的作品；普通审核与发布可按有效政策兼任但分别留痕；专业Gate独立签发。
@@ -7415,4 +7414,5 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 - **V1.43（2026-12-20）：** 依据MHKA-00 §2.1、MHKA-02 §15.4、SECURITY_ACCESS_CONTRACT §14及Owner 2026-12-16岗位—权责—账户正式决策，分离项目归属、管理授权与内容活动身份；修正P1发布责任表达和11.6.5角色矩阵。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
+- **V1.44（2026-12-20，四类身份与资格生命周期首轮补充，现由V1.45吸收整合）：** 在§2.6补充ProductLevel、ProjectMembership、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential的审批生命周期及机器/Agent/人员职责接口，并在附录D记录Owner/管理权限规则；该轮为过渡性补充。V1.45已将其有效内容回归原有§1.2、§2.3、§5.2、§11.6.5，删除平行§2.6和重复规范段，V1.44不再作为现行结构依据。
 - **V1.45（2026-12-20，身份与审批关系原架构定点整合）：** 将此前新增的四类身份/资格生命周期规则吸收到原第1章§1.2统一工程边界、§5.2统一技术实现合同及§3.4 Admin §11.6.5责任矩阵；将§2.3收敛为统一身份合同的上下文映射；删除平行§2.6及附录D中重复的V1.43规范性规则段。更新§0.4稳定条款索引，统一引用SECURITY_ACCESS_CONTRACT §12、§14。保留原Mapping/KNO/稳定ID及工程HOLD；仅修改架构施工图文档，不修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。

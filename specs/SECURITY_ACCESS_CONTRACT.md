@@ -246,13 +246,9 @@ PersonalDataGrant是个人数据读取/处理授权对象，唯一授权Owner为
 
 ### 12.3 治理权限与产品等级隔离
 
-四类身份/资格相互独立，可由同一自然人兼任，但不得相互推导或组成等级晋升链：ProductLevel是平台产品能力上限；ProjectMembership/ProjectRole是具体项目成员关系；ManagementRole是职责岗位，GovernanceGrant才是实际管理权限；ReviewerCredential与GateCredential分别是作品审核资格和专业Gate资格。治理主体授权继续使用Principal/Account、活跃会话、当前账户状态、项目范围、对象Owner、ACTIVE ProjectMembership/Role和有效GovernanceGrant组合判断。Operator、Reviewer、Owner Release Confirmation、AssetReviewDecision及独立专业Gate身份分别校验；任何前端入口、ProductLevel或Agent建议都不能代替服务端授权。
+ProductLevel只表达平台账户级产品能力上限，不授予ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential或GateCredential，也不能代替AccountStatus、对象Owner或服务端授权。四类身份/资格的模型、申请审批、生命周期、Issuer及责任边界统一见本合同§14.1—§14.4。任何前端入口、ProductLevel展示值、岗位名称、Agent建议或队列状态均不能代替服务端授权。
 
-ProjectMembership邀请必须绑定Project、受邀主体、范围和期限并由用户接受；本人申请加入由Project Owner或具备有效`membership.approve` Grant的成员管理者决定。Membership至少区分`PENDING`、`ACTIVE`、`SUSPENDED`、`LEFT`、`REVOKED`、`EXPIRED`；本人可退出，Owner或有效成员管理Grant持有人可暂停、移除或撤销。Membership变化后必须重新计算依赖该成员关系的权限。
-
-ReviewerCredential与GateCredential分别由相应专业政策指定的Issuer认定、续期、暂停、缩小范围、撤销或到期；资格记录必须限定审核类型/Gate、对象类型、专业范围、用途/消费者、有效期和签发主体。Reviewer资格不授予发布权，Gate资格不自动覆盖其他Gate；资格认定与具体对象的ReviewerDecision/GateDecision是不同动作。未指定Issuer、证据不足或利益冲突时保持`PENDING_AUTHORITY/HOLD`。
-
-账户停用、Membership变化、角色撤任、Grant撤销/到期或Credential失效后，敏感请求必须重新读取当前状态；旧Session、旧角色声明和缓存不得继续授权。
+受保护请求仍须组合校验Principal/Account、活跃会话、当前账户状态、项目范围、对象Owner、Membership、有效Grant/Credential、对象Revision、动作、用途、期限和撤权状态；授权失效后旧Session/角色声明/缓存不得继续授权。
 
 ### 12.4 EXP与WATCH对象级安全
 
@@ -327,9 +323,9 @@ Supabase目录核验发现以下五张Studio表RLS关闭：studio.work_revisions
 ### 14.1 身份与授权模型
 - Project Owner是项目归属主体及最高保留治理权责，不是日常管理操作岗位；可亲自承担管理岗位，也可授权其他主体承担管理岗位。Owner身份不自动使其成为所有日常管理岗位、Reviewer或专业Gate人员。
 - Content User是研究、认识、创作、浏览等内容活动身份；Creator是创作/投稿场景身份，不是管理岗位。内容活动不自动生成ProjectMembership、ManagementRole或GovernanceGrant。
-- ProjectMembership/ProjectRole绑定具体Project，表达成员资格和项目内普通身份；其申请、邀请、接受、审批、ACTIVE生效、退出、暂停、移除、撤销与到期依§12.3处理。成员资格不等于管理权限。
+- ProjectMembership/ProjectRole绑定具体Project，表达成员资格和项目内普通身份；邀请须绑定Project、受邀主体、范围和期限并由用户接受；本人申请加入由Project Owner或有效`membership.approve` Grant持有人决定。Membership至少区分`PENDING`、`ACTIVE`、`SUSPENDED`、`LEFT`、`REVOKED`、`EXPIRED`；本人可退出，Owner或有效成员管理Grant持有人可暂停、移除或撤销。成员资格不等于管理权限；成员关系变化后重新计算依赖权限。
 - ManagementRole表达职责岗位；GovernanceGrant才是实际治理权限依据。Grant须具名绑定grantee/Principal、issuer、authority_ref、Project/对象scope、allowed_actions、purpose、有效期、状态、转授权上限及撤回方式。角色名/岗位名称不得直接展开为通配权限；管理人员不因此成为Owner。
-- ProductLevel仅表达平台产品能力上限；ReviewerCredential与GateCredential分别表达作品审核和专业Gate资格。四类身份/资格并列独立，不相互替代。一个账户可兼任多个维度，但每次请求仍按活跃主体、项目、对象、动作、用途、期限和有效授权独立鉴权。
+- ProductLevel仅表达平台产品能力上限；ReviewerCredential与GateCredential分别表达作品审核和专业Gate资格。Credential由对应专业政策指定Issuer认定、续期、暂停、缩小范围、撤销或到期，记录必须限定资格类别/Gate、对象类型、专业范围、用途/消费者、有效期和签发主体。Reviewer资格不授予发布权，Gate资格不自动覆盖其他Gate；资格认定与具体对象的ReviewerDecision/GateDecision不同。四类身份/资格并列独立；一个账户可兼任多个维度，但每次请求仍按活跃主体、项目、对象、动作、用途、期限和有效授权独立鉴权。
 
 ### 14.2 Owner专属权责与可委托管理权限
 Owner保留项目所有权转移、管理Grant授权边界设定、初始任命、权限范围扩大、转授权边界批准和最终收回权。Owner可明确委托GrantIssuer在固定项目/对象、动作、用途和期限上限内签发、续期、缩小或撤销普通Grant；委托必须明确可办理的Grant类别、动作/对象/用途/期限上限，且不含扩大上限、改变授权政策或自行转授。只有原Grant明示`delegation_allowed`及动作、范围、期限上限时才可转授权。Grant授予、范围变更应先撤销旧范围再启用新范围；不得自我授权、越权转授或扩大scope。可按实际岗位组合授予账户/用户状态管理、成员与普通角色管理、内容审核、正式发布、发布撤回/处置、日常运营、项目配置/治理、审计查询；权限域可独立配置，不要求一项权限对应一个角色。全局平台配置权不得从单个项目Owner身份自动继承，必须独立授权。
