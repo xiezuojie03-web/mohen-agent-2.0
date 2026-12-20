@@ -9955,3 +9955,17 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 下一动作：等待Owner对WP-G1-02 D1—D7及ADM-004规则作出决定；待适当授权后由STC-03/06取得当前生产数据证据并完成WP-G1-08历史身份映射。不得以本轮局部成果宣告G1/G2组级完成。
 
 - GitHub实质成果提交SHA：ee930b1099417ffadc7d37f85467609de7b0f12e；随后状态镜像同步提交记录于CURRENT/AUTHORITY_INDEX/progress。
+
+
+## 2026-12-20｜平台Owner、管理角色与内容使用者统一治理专项
+
+- 已从main起始HEAD 1e5135eb0e42ea98aa7a1599eb0ef16ef5c4f64d读取现行施工计划、MHKA-00—05、SECURITY_ACCESS_CONTRACT、B3 V1.42、Admin治理规范、ADM-004报告、WP-G1-02/08报告、G1/G2矩阵及Owner 2026-12-16岗位—权责—账户正式决策。
+- 设计纠偏：Owner是项目归属/最高保留治理身份，不是日常管理操作岗位；Owner可亲自任职管理岗位，也可授权其他管理人员。管理权限不转移项目所有权。
+- 管理权限域：账户/用户、成员/普通角色、内容审核、正式发布、发布撤回/处置、运营、项目配置治理、审计查询。权限域可分别配置或组合，不按权限域机械增加角色；全局平台管理另行授权。
+- 内容使用者/Creator独立于管理岗位；创作不自动取得管理权限。管理人员/Owner仍可按普通内容规则研究、浏览、创作。
+- 审核/发布/撤回分别授权；普通内容允许同一管理人员兼任审核与发布；作者自审、高风险、利益冲突、专业Gate或法律/合同要求的独立控制除外。
+- ADM-004普遍Owner终签假设已纠正。OwnerReleaseConfirmation仅在有效产品政策明确保留Owner责任时触发；其具体适用场景仍HOLD。独立记录/服务缺失的工程事实不变。
+- 定点影响：WP-G1-02不受影响，原D1—D7 Owner待决HOLD保持；WP-G1-08不受影响，WorkRevision双链/生产历史映射HOLD保持。ADM-005/006/008/031及DLG-009仅修订角色/授权表达；原工程差异及运行限制不解除。
+- 正式修改：MHKA-00、MHKA-02、SECURITY_ACCESS_CONTRACT、B3 V1.43、Admin治理权限规范、WP-G1G2-02 G2八项报告、G1/G2准出矩阵、AUTHORITY_INDEX、CURRENT及专项报告。
+- 未修改业务代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未启动G3或MAB第三阶段。
+- 专项报告：tasks/results/MAB/MAB_第五步第二阶段平台Owner管理角色内容使用者统一治理专项报告_20261220_V1.0.md。
