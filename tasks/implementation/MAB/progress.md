@@ -10286,3 +10286,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - G6整体闭环：7/7工作包、31/31能力行，全部READY_WITH_LIMITATIONS；整体READY_WITH_LIMITATIONS。Owner待决MOH-005与PER-022/023保留；XWK-014及PER-019/020/025证据限制保留；Interest/Resume/Journey未接通；XWK-018迁移/备份交G7。
 - 正式报告：tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md；G6范围报告正文V0.7；B3 V1.66；同步AUTHORITY_INDEX、CURRENT、progress。未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署；未执行个人数据导出/删除、Grant写入或Studio Copy。
 - 下一步：按PLAN V6.21、CP-5 V2.1、308项策略表V0.2、B3 V1.66及G1—G6成果核定G7真实工作包分母。
+
+
+## 2026-12-20｜G7范围核定与WP-G7-01 Migration来源对账
+
+- 起始main HEAD：5bed38d79dc6b70bb252794980d664cc4e0ea6cd；PLAN V6.21、CP-5 V2.1、308项策略表V0.2、B3 V1.66、第四步权限安全能力映射V1.0、CP-4 V0.2。
+- G7按CP-5六类共享工程对象冻结6个工作包：Migration账本；生产角色/成员关系；RLS/GRANT/Policy/SECURITY DEFINER函数ACL；Storage/备份恢复；Runtime身份/连接工厂/Cloud Executor；Vercel部署源包。
+- 主要能力引用10项：GL-014、ADM-018、ADM-021、ADM-030、XWK-014、XWK-016、STD-C01、STD-C06、STD-C11、STD-D04；XWK-014与G6分责，G7只审平台身份底座；其他跨组对象不新增能力ID。
+- 当前main migration目录126个SQL文件（125个14位版本+1个历史无时间戳）；生产ledger 50条；精确匹配19、file-only 107、ledger-only 31。旧CP-4 84文件分母已过期。
+- 七个重点M5 Migration均未登记且来源UNRESOLVED_SOURCE；三份Personal Migration同样未登记、对应Schema/表已存在。未把file-only当待执行清单。
+- WP-G7-01 READY_WITH_LIMITATIONS；正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G7-01_Migration目录账本与生产Schema来源对账报告_20261220_V0.1.md。未执行Migration/DDL/DML/GRANT/REVOKE/生产数据/部署操作。
+- G7当前1/6；下一包WP-G7-02生产角色/成员关系/身份映射。

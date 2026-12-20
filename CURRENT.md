@@ -90,3 +90,10 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - Owner待决：MOH-005默认值/作用范围/同步规则；PER-022/023导出/删除/保留/LegalHold。接受前不准入工程/生产操作。
 - 能力级限制：XWK-014生产证据HOLD；PER-019/020/025分类7不准入；Interest/Resume/Journey服务未接通；WATCH生产Schema与API不一致；Studio Resume通用Route Owner边界交G7核验。
 - 下一步：按PLAN V6.21/CP-5 V2.1核定G7范围和真实工作包分母；不启动第三阶段或STC交接。
+
+
+## G7范围与当前执行状态（2026-12-20）
+- G7按CP-5六类共享工程对象冻结6个工作包：Migration、生产角色/成员关系、RLS/GRANT/Policy/函数ACL、Storage/备份恢复、Runtime身份/连接工厂/Cloud Executor、Vercel部署源包。
+- 主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；XWK-014与G6按消费者端/平台身份底座拆分，不重复计算；无新能力ID/Mapping。
+- WP-G7-01 READY_WITH_LIMITATIONS，G7累计1/6；当前main 126个migration SQL、生产ledger 50条、精确版本匹配19、file-only 107、ledger-only 31；7个重点M5及3个Personal Migration来源UNRESOLVED_SOURCE。
+- 后续依序WP-G7-02至WP-G7-06；G7范围报告：tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md。
