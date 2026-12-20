@@ -52,7 +52,7 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 
 
 ## G6当前状态（2026-12-20）
-- G6范围报告V0.2冻结31项能力、7个工作包；WP-G6-01（PER-001/PER-002/PER-024/GL-015/XWK-014）与WP-G6-02（7项Personal概览/档案/札记/偏好能力）均READY_WITH_LIMITATIONS，G6累计2/7；下一包WP-G6-03。
+- G6范围报告V0.2冻结31项能力、7个工作包；WP-G6-01（5项授权能力）、WP-G6-02（7项概览/档案/札记/偏好能力）、WP-G6-03（4项兴趣能力）均READY_WITH_LIMITATIONS，G6累计3/7；下一包WP-G6-04。
 - 生产PersonalDataGrant、GrantEvent、purpose registry、grantee registry均为0，默认DENY；identity/personal共19表全部启用RLS；4条Principal↔Account映射VERIFIED，但ProjectMembership/GovernanceGrant均0；XWK-014继续生产证据HOLD。未执行Grant写入或激活。
 - PER-022/023、XWK-007设计补充尚待相应工作包；MOH-005偏好提案已进入B3 V1.64，默认值/作用范围/跨设备同步待Owner正式接受，未接受前工程不准入；PER-019/020/025证据不足保持不准入。G7数据库/Migration/权限/运行身份范围尚未核定。
 
@@ -61,3 +61,8 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 生产个人对象聚合：saves 3、collections 8、collection_items 1、action_notes 7、tags 8、tag_assignments 1、write_receipts 12；未读取个人正文。LiveOverview已展示notes/saves/collections，tags已读取但未呈现。
 - PER-018已有POST/PATCH/单条软删除Route与Repository；Live创建/编辑交互未完整接通。单条札记软删除不等于用户级删除。
 - PER-019/020无完整关联/依据查看合同，保持分类7；MOH-005只补B3提案，Owner接受前不实施。
+
+
+## WP-G6-03兴趣服务状态（2026-12-20）
+- LiveInterestPanel只有RELATION/TIMELINE结构、来源说明与HOLD；候选服务未接入，不列候选，不提供确认/拒绝/隐藏操作。personal schema无兴趣对象表；未读取或推断任何个人兴趣。
+- 后续工程必须遵守用户确认后正式化；点击/停留/观看不单独构成兴趣。

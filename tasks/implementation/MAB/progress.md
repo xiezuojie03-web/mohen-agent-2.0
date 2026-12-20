@@ -10229,3 +10229,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - WP-G6-02结论READY_WITH_LIMITATIONS；PER-019/020/025继续证据HOLD。其他工作包不受MOH-005决策影响。
 - 同批更新B3 V1.64、G6范围报告V0.2、WP-G6-02报告、AUTHORITY_INDEX、CURRENT、progress。未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署；未读取个人内容。
 - G6累计2/7；下一包WP-G6-03。
+
+
+## 2026-12-20｜G6 WP-G6-03 Personal兴趣脉络/候选/用户确认定点审查
+
+- 起始main HEAD：a0580e5fd4a4d48c0fa2cd959c9b9404789e565f；能力分母PER-004/005/006/007共4项。
+- 设计依据：B3 V1.64 §11.7.1/§11.7.3/§11.7.4/§11.7.8；personal-behavior-contract.ts；LiveRegionPanels.tsx。
+- 当前main：LiveInterestPanel仅RELATION/TIMELINE视图切换、来源说明和候选HOLD；无真实Interest API/Repository/服务、无候选读取/确认/拒绝/隐藏写入；Personal schema未见兴趣对象表。没有真实候选数据链。
+- KEEP用户明确确认、来源分离和行为证据边界；ADAPT建立Personal Interest唯一服务、候选证据/Revision/不确定性、逐项确认生命周期、关系/时间视图与失效重评；ADD=无；不准入点击/停留/观看推断、Demo冒充Live、未经Grant读取私有数据。
+- 独立反向复核未把UI结构当成Live服务，未把来源枚举当成数据源，未把空服务解释为用户没有兴趣，未绕过Grant。
+- WP-G6-03 READY_WITH_LIMITATIONS；G6累计3/7。同步G6范围报告V0.3、AUTHORITY_INDEX、CURRENT、progress；未修改生产或工程。
+- 下一包WP-G6-04 Personal Resume与来源Checkpoint适配。
