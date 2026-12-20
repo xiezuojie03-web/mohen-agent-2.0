@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.48**
+- 内容版本：**V1.49**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -20,6 +20,7 @@
 - **V1.46（2026-12-20，Owner审批链去重规则定点核查与工程表达补充）：** 在既有§1.2、§2.3、§5.2及Admin §11.6.4—§11.6.5中引用SECURITY_ACCESS_CONTRACT §14.3.1，落实AccountRef识别、连续普通节点边界、最高适用节点Grant校验、独立责任不可合并、跳过记录与Admin/API呈现要求；更新B3-CL-IDENTITY-001。未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
 - **V1.47（2026-12-20，MAB第五步第二阶段G3-01/W-01定点补充）：** 补齐WAT-011公开依据链、引用/quote/display分层权限、精确Revision绑定、失败关闭与私有原件隔离；将WAT-021映射至既有PublishedPointer撤回与G5/P08精准失效；明确W-05/G6个人数据责任及D-01复杂媒介DEFER。未新增Mapping、API、Schema/Migration、RLS/GRANT或生产对象；未修改业务代码、生产数据、Runtime或部署。
 - **V1.48（2026-12-20，MAB第五步第二阶段G3-02/W-02/W-03定点补充）：** 按mohen-cloud生产只读目录/迁移账复核更新watch_sessions现状；补齐WAT-019显式结束/完成分离、幂等回执、expected_version、session/device scope及旧行隔离目标；确认KAD1目标迁移未应用且不足以直接施工。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage、Runtime或部署。
+- **V1.49（2026-12-20，MAB第五步第二阶段G3-03/W-04定点补充）：** 按mohen-cloud生产只读Storage/资产/rights数据补齐WAT-020媒资缺失、权利未知、原件对象不匹配和UI降级依据；明确access_view/display/quote分层、同Revision回退与私有原件失败关闭。未修改业务代码、Storage配置、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -2725,14 +2726,15 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **Mapping/最终裁决：** W-04；`ADAPT_EXTEND + KEEP`。
 - **设计来源：** R4 WATCH媒资呈现；WATCH规范V1.1 §2/§6/§9.2。
 - **专业合同：** KALC、API、SECURITY、PERSISTENCE。
-- **当前工程事实：** 当前服务端代理存在listWatchEligible、资产/原件/权利/hash守卫；真实云端Storage撤权/缓存行为未运行验证。
-- **施工处理：** KEEP服务端代理和逐请求守卫；仅在获授权真实测试发现具体缺口时，局部ADAPT存储适配/cache/no-store行为。
-- **数据/API/事件/权限：** 不直接暴露私有Storage URL；每次请求重验当前资格、用途、consumer、scope、rights和原件hash；短签URL不能替代撤权；不跨consumer借资格。
+- **当前工程事实：** 当前服务端代理存在listWatchEligible、资产/原件/权利/hash守卫；2026-12-20生产只读发现1个当前发布媒资引用的display=allowed资产没有对应mohen-private-originals对象元数据，private_originals 91条STORED_VERIFIED中83条无该Bucket对象匹配；实际配置后端与HTTP可用性仍未验证。
+- **施工处理：** KEEP服务端私有代理、逐请求资格/rights/original/hash守卫；ADAPT同一WorkRevision内的安全媒资降级与UI失败态。当前媒资不可用时依次选择同Revision内另一个显式引用且display=allowed/对象hash通过的媒资；否则回退到同Revision内独立获准的文字/旁白；若文字也不具备资格则停止消费。禁止跨Revision、跨作品、相似搜索、外部source_url或旧缓存替代。
+- **数据/API/事件/权限：** 媒资字节按watch→display显式allowed；出处/来源URL元数据另按access_view显式allowed；摘录按quote显式allowed，三者不可推导。rights_status=cleared或license非空不能替代rights-actions逐动作判定；缺失/unknown/restricted/denied均不展示。每次请求重验当前PublishedPointer/WorkRevision/G5/consumer/purpose/scope/rights/original state/Storage对象存在与SHA/长度；不暴露私有Storage URL，不跨consumer借资格。
 - **依赖/责任：** WATCH/M5媒资/Storage Owner；依赖G5资格、rights和原件Hash。
-- **验收/回归：** 每请求资格/用途/rights/hash；撤权后新请求拒绝；缓存不可复活旧字节；Storage失败失败关闭；R-09/R-10。
+- **验收/回归：** access_view/display/quote分层正反测试；缺失/rights unknown/denied/hash mismatch/Storage missing/transient failure均有安全状态；同Revision合法替代→文字/旁白→停止的回退顺序；不泄露原因/私有URL；撤权后新请求拒绝、缓存不复活；R-09/R-10。
 - **失败/恢复/回滚：** Storage/资格失败拒绝媒资；恢复重新核验；回滚关闭媒资入口，不公开原始URL。
-- **HOLD/DEFER：** 云端Storage/HTTP撤权保持NOT_RUN；D-01复杂媒介DEFER。
+- **HOLD/DEFER：** 当前发布引用的1个display=allowed媒资未匹配私有Bucket对象，且Storage后端环境变量/HTTP返回未验证；该媒资必须按不可用处理，直到真实对象与SHA核验通过。云端Storage/HTTP撤权保持NOT_RUN；D-01复杂媒介DEFER。
 - **专业授权门：** 不改Storage配置、公开URL或权限；需M5/WATCH/Storage授权。
+- **WAT-020｜媒资缺失/权利降级补充：** 媒资状态必须区分NOT_PROVIDED、UNAVAILABLE、RIGHTS_UNKNOWN/RESTRICTED、INTEGRITY_BLOCKED、STORAGE_UNAVAILABLE；这些内部原因码不得暴露可推断私有对象存在性的细节，公共界面统一给出安全的“媒体暂不可展示”状态。rights_status=cleared不能推导access_view/display/quote；来源元数据和source_url须access_view显式allowed，图片/原件字节须display显式allowed，摘录须quote显式allowed。图片请求失败时移除broken image并显示安全回退；若同Revision内文字/旁白仍获准则继续，否则停止消费。
 
 
 ##### W-05｜用户主动收藏、札记与继续体验
@@ -3207,6 +3209,7 @@ WATCH不得自行创建草稿、待审、已发布或撤回状态；这些状态
 | W-02 | R4继续观看/章节恢复。当前WatchGallery不调用API-081；Route存在但使用listPublished，物理列不匹配且缺少完整资格/rights/版本语义 | F：Live身份/Schema/RLS/GRANT HOLD；B：Route语义与消费资格不一致 | Demo先用DemoSession实现本Session进度；Live只在H-03/H-04/H-05解除后按API_TOOL §10.6和PERSISTENCE §6.4适配API-081，不新建并行进度API | WATCH/API/Persistence/DB/Security Owner；STC-05负责WATCH适配，专业Owner负责Schema/权限 | GET/POST跨用户/跨Revision/跨设备、撤权、并发、幂等、单位/章节和恢复正反测试；未解除前LIVE_HOLD |
 | W-03 | 目标迁移、Owner/Revision/设备隔离和历史孤儿隔离。当前目标迁移未应用；真实表三列、PK=work_id、2条历史记录无Owner/Revision、RLS true/0 policy | F：Schema/Migration/RLS/GRANT HOLD | 仅在独立DB/Security授权后，先核迁移账/备份/约束/调用方，再按既有目标迁移和专业合同执行；历史两行逻辑标记LEGACY_UNATTRIBUTED并隔离，不推测归属、不删除 | Persistence/DB/Security Owner；STC-05仅提出消费适配和验证 | 迁移前后对账、回滚演练、RLS/GRANT正反、匿名/跨用户/跨项目拒绝；本任务NOT_RUN |
 | W-04 | R4媒资展示、逐请求rights和撤权。现有媒体代理含合格资格/rights/original/hash守卫，但云端Storage撤权/缓存未实测 | A：服务端代理主体已存在；E/F：Storage和真实撤权证据未验证 | KEEP apps/web/app/api/works/media/[assetId]/route.ts；只在获授权隔离测试证明具体缺口时定点适配，不暴露私有URL、不改Storage配置 | STC-05/M5媒资/Storage Owner；依赖G5/rights/hash | 资格/rights撤销后新请求拒绝、缓存不复活、错误/重试；R-09/R-10；当前NOT_VERIFIED |
+| W-04/WAT-020 | 现有代理逐请求检查display_right/原件状态/hash；WatchGallery按rights_status=cleared和license呈现媒体，依据面板展示source_url但未显式检查access_view；图片加载失败无明确onError降级。生产有1个当前发布媒资引用的display=allowed资产无Bucket对象匹配 | B：媒资降级/状态表达缺口；E/F：依赖G5/rights/Storage对象和真实后端配置 | 保留私有代理；access_view/display/quote分层；同Revision合法媒资→同Revision获准文字/旁白→停止；无跨Revision/外部URL/旧缓存替代；客户端不泄露具体拒绝原因 | STC-05负责WATCH UI；M5媒资/Storage/Security Owner负责资产、rights与Storage真源；G5负责资格 | 权利缺失/撤销、对象缺失、hash错、Storage失败、同Revision替代、文字降级及停止路径正反E2E；no-store；不公开Storage key/URL |
 | W-05 | R4收藏/札记/继续体验。当前按钮禁用、个人服务不存在 | E/F：依赖STC-04与个人数据专业HOLD | 服务主体由STC-04负责；STC-05不新建Personal Repository/API/Schema，只按STC-04正式接口合同提供WATCH端Adapter和用户主动触发 | STC-04提供W-05/P-02/P-03；STC-05只负责C-05连接 | STC-04接口就绪后做C-05正反测试；当前HOLD/NOT_STARTED |
 
 分类含义沿用原B3：A完整实现只需UI适配；B部分实现需补交互/状态/逻辑；C缺前端组件/页面；D缺业务服务/API/数据契约；E依赖其他STC；F专业HOLD。上表不改变原40项Mapping分类及责任归属；同一Mapping可同时存在多种差距类型。
@@ -3248,6 +3251,23 @@ Supabase Security Advisor当前报告Critical：11张业务表RLS关闭，分别
 - 目标迁移202611020900未进入生产迁移账；最新迁移20261209140000。
 - 两条记录未读取原始值，继续LEGACY_UNATTRIBUTED；不得回填。
 - 以上为只读目录证据，不代表Route真实请求通过，也不代表运行权限安全；应用DATABASE_URL角色尚未确认。
+
+###### 11.8.7.2 2026-12-20 WATCH媒资/Storage生产只读刷新
+
+来源：Supabase项目mohen-cloud（ref fwrhxddcpkibsnmddcfl）；仅查询Storage bucket/object元数据、资产/原件聚合状态、rights动作计数、当前发布媒资引用数量和RLS/GRANT；未读取原件字节、Storage key、source_url或单条资产身份。
+
+| 核验项 | 实际结果 |
+|---|---|
+| Storage bucket | 仅mohen-private-originals；public=false；storage.objects共8个对象；RLS enabled、0 policy |
+| studio.private_originals | 97条；91 STORED_VERIFIED、6 PENDING；其中83条STORED_VERIFIED无mohen-private-originals对象元数据匹配 |
+| public.assets | 7条；access_view均缺失、quote均缺失；display=allowed 1条、display缺失6条 |
+| 当前Published WorkRevision | 6个当前修订、2个媒资引用、1个不同asset；该引用asset的display=allowed，但对应private_originals没有Bucket对象匹配 |
+| public.assets权限 | RLS enabled、0 policy；anon/authenticated/service_role表级全权限；mohen_app_runtime无表GRANT |
+| studio.private_originals权限 | RLS enabled、3 policies；mohen_app_runtime存在SELECT/INSERT授权 |
+| Storage对象访问 | Bucket私有；storage.objects RLS enabled、0 policy；服务端Storage helper使用MOHEN_PRIVATE_STORAGE_SERVICE_KEY读取，客户端不得直连 |
+| 运行后端 | 当前环境变量MOHEN_PRIVATE_ORIGINAL_LOCAL_FS及DATABASE_URL实际角色未核实；不能把数据库STORED_VERIFIED状态等同于Bucket对象存在/HTTP可读 |
+
+结论：当前发布媒资引用存在一个display=allowed但Bucket对象未匹配的资产；在对象存在、SHA/长度和实际HTTP读取核验通过前，按MEDIA_UNAVAILABLE处理，不得声称原件可展示。83条未匹配记录不得批量修复或更改STORED_VERIFIED状态；必须先确认正式存储后端与对象迁移证据。
 
 ###### 11.8.8 未来施工顺序、测试和准出
 

@@ -7,7 +7,7 @@
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.48（含G3-01/W-01及G3-02/W-02/W-03定点补充）。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.49（含G3-01/W-01、G3-02/W-02/W-03及G3-03/W-04定点补充）。
 - G1/G2准出矩阵：正文V2.3。
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。
@@ -17,8 +17,8 @@
 - G1/G2适用范围40项能力（G1 32、G2 8），共11个工作包；11/11均达到本阶段依据准出，状态均为READY_WITH_LIMITATIONS。
 - G1：10/10 READY_WITH_LIMITATIONS；G2共享工作包WP-G1G2-02：READY_WITH_LIMITATIONS。
 - G1/G2组内工作包收敛、共享对象和组级交叉核对已完成；成果进入第二阶段全局证据限制汇总和跨组完整性核对。
-- G3：现有4个候选工作包中WP-G3-01、WP-G3-02已准出READY_WITH_LIMITATIONS；WP-G3-03/04未执行；WAT-012/WAT-013跨面能力仍待定点映射，故G3最终包数尚未冻结，G3整体未完成。
-- 下一步：WP-G3-03；随后继续G3-04及剩余跨面能力映射，再推进G4—G7；不重复G1/G2或已准出的G3-01/G3-02。无依赖的其他组范围核对不受局部限制阻断。
+- G3：现有4个候选工作包中WP-G3-01/02/03已准出READY_WITH_LIMITATIONS；WP-G3-04未执行；WAT-012/WAT-013跨面能力仍待定点映射，故G3最终包数尚未冻结，G3整体未完成。
+- 下一步：WP-G3-04，先核定W-05/C-05与WAT-012/WAT-013的责任边界，再继续G4—G7；不重复G1/G2或已准出的G3-01/G3-02/G3-03。无依赖的其他组范围核对不受局部限制阻断。
 - MAB第二阶段G1—G7全部完成后，才进入第三阶段独立复核和一次性交付准备。第三阶段完成后，才一次性交付STC。
 - **禁止阶段倒置：** 不向STC提前分批交付、派工或施工；不要求STC先施工/先通过生产E2E才能判定MAB第二阶段工作包准出。
 
@@ -39,7 +39,7 @@
 ## CI与生产部署
 - 最近已记录的workflow run 50611198364中，MHKA工程权威路由Guard失败：NO_CROSS_TOOL_AUTHORITY及PLAN_RUNTIME_SCOPE_MISSING；Typecheck/Tests/Build均跳过。不得标记为通过。
 - 生产域名mohen-agent-2-0.vercel.app当前指向2026-12-11 READY部署commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；当前main核验基线不是该部署commit。
-- 本轮修改B3设计依据、G3范围报告、WP-G3-02报告、AUTHORITY_INDEX及CURRENT；仅对mohen-cloud执行只读Catalog/Schema/GRANT/Policy/迁移账查询，未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage或Runtime；未运行真实E2E。
+- 本轮修改B3设计依据、G3范围报告、WP-G3-03报告、AUTHORITY_INDEX及CURRENT；仅对mohen-cloud执行只读Storage/资产/rights/Policy/GRANT查询，未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage或Runtime；未运行真实E2E。
 
 ## 唯一正确交接顺序
 MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完整性核对与一次性交付准备 → 一次性交付STC → STC按既有体系施工、集成、回归和真实验证 → MAB依据真实证据进行最终验收。
