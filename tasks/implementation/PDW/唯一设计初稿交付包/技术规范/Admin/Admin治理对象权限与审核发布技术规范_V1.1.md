@@ -127,6 +127,6 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 
 ### 9.5 工程实现真实性与验收
 
-统一GovernanceTask/队列迁移、Owner Release Confirmation服务、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport聚合、完整Membership/Grant/Invite、跨域AuditEvent和平台健康聚合当前未实现或未证实。原型状态不得冒充生产能力。验收须逐项核对精确WorkRevision、快照、Finding、责任身份、授权依据、权利/Gate、发布指针和审计；版本变化、资格过期、权利未知、Reviewer利益冲突或专业Gate缺失均失败关闭。
+统一GovernanceTask/队列迁移、条件性OwnerReleaseConfirmation服务（仅当有效政策明确保留具体Owner决定时才需要）、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport聚合、完整Membership/Grant/Invite、跨域AuditEvent和平台健康聚合当前未实现或未证实。当前未发现有效政策明确设置OwnerReleaseConfirmation触发场景；因此该服务当前不属于普通发布必需能力，其未实现本身不构成当前发布链工程缺陷，也不得据此增加默认Owner终签门禁。若未来政策明确新增Owner保留场景，再按该政策补充精确对象、责任、决定和审计要求。原型状态不得冒充生产能力。验收须逐项核对精确WorkRevision、快照、Finding、责任身份、授权依据、权利/Gate、发布指针和审计；版本变化、资格过期、权利未知、Reviewer利益冲突或专业Gate缺失均失败关闭。
 
 本规范前文所列PDW-04正式入口、R3/R4/R5/R6/R7报告仅作来源追溯；八工作区、四队列、六路径、对象和责任规则已内化，无需回读PDW历史材料。
