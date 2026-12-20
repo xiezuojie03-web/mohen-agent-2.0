@@ -1,9 +1,9 @@
 # MAB第五步第二阶段｜G1 StudioWorkbench 32项能力与既有工作包覆盖映射核对报告
 
-版本：V1.0（状态更新：WP-G1-09/10及DLG-009并入后）｜日期：2026-12-19（UTC+8）
+版本：V1.1（B3 V1.46定点复核后）｜日期：2026-12-20（UTC+8）
 仓库/分支：xiezuojie03-web/mohen-agent-2.0 / main
 核对基线HEAD：e182af4e8579cc12ba4bf32624c0efa8b477e4cd
-唯一施工计划：tasks/implementation/MAB/PLAN.md V6.18 §4.2—§4.3
+唯一施工计划：tasks/implementation/MAB/PLAN.md V6.20 §4.2—§4.3
 核对性质：既有能力与工作包覆盖映射核对；不重做32项全量审计，不修改工程对象，不新增能力分类。
 
 ## 1. 核对结论
@@ -18,7 +18,7 @@
 - 尚需形成工作包：无新的G1独立工作包；DLG-009 FE-1至FE-4已并入既有WP-G1G2-02。G1整体仍受STD-B02/STD-005限制，G2范围仍需核对。
 - 继承无新任务：STD-002、STD-003、STD-004、STD-C11；既有E2E/生产限制继续保留。
 - 交叉引用覆盖：STD-C14由WP-G1-07的13类Asset浏览及WorkRevision/通用Asset分离边界承接；STD-R15分别由WP-G1-04（任务暂停/继续）和WP-G1-07（补证AssetRevision）承接。
-- 明确HOLD/不派工：STD-B02（Live Host受P1-02/E-04授权门限制）；STD-005（能力级B3设计依据映射不足，不能推定设计完整或直接派工）。
+- 能力/动作级限制：STD-B02的Live Host受P1-02/E-04专业Runtime授权门限制；STD-005的设计映射已由B3 V1.46补齐，13类资产真实投影/用户读取仍NOT_VERIFIED。两项不再作为组级范围HOLD。
 
 因此，G1 32项能力不存在未归属的独立工作包，但STD-B02和STD-005仍为HOLD，且所有工程/生产限制继续保留；G2目前只识别出WP-G1G2-02一个共享对象工作包，仍需完成G2剩余范围映射。
 
@@ -42,9 +42,9 @@
 | STD-C11 | 继承无新任务 | 308策略表KEEP_IMPLEMENTED_NO_NEW_TASK；U3保存/CAS作为依赖 | 不新建包；真实E2E限制保留 |
 | STD-D01 | 已纳入WP-G1-01 | 首批共享对象定点依据 | 继承；不重复 |
 | STD-002 | 继承无新任务 | 既有项目/工作面入口和绑定实现；E2E限制保留 | 不新建包 |
-| STD-005 | HOLD/不派工 | 能力级B3稳定条款映射不足；无证据证明可直接施工 | 先补能力级设计依据/定位，不推定无依赖 |
+| STD-005 | READY_WITH_LIMITATIONS | B3-CL-STUDIO-001 §3.3、§11.5.10 S-07及§11.5.11.1—.2已明确ProjectMaterialDrawer、来源资料、证据追溯及13类知识资产；生产资产类型和真实用户读取仍未验证 | 不新建包；STC-03/06按既有责任完成资产投影及真实验收 |
 | STD-B01 | 已纳入WP-G1-03 | 结构化委托 | 继承；不重复 |
-| STD-B02 | HOLD/不派工 | Live Host授权P1-02/E-04未获准 | 不接全局Host；等待既有授权门 |
+| STD-B02 | READY_WITH_LIMITATIONS | B3 V1.46 §13.6.1已明确Live Host及P1-02/E-04专业Runtime授权门；当前MohenHost.tsx Live分支未接通、不发送请求 | Live动作继续HOLD；STC-01/03在专业Runtime授权后实施，STC-06按既有职责验证 |
 | STD-B03 | 已纳入WP-G1-05 | 来源候选/获取/原件登记 | 继承；不重复 |
 | STD-B04 | 已纳入WP-G1-03 | 预算/时间/范围约束 | 继承；不重复 |
 | STD-B06 | 已纳入WP-G1-03 | U0确认与持久化回执 | 继承；不重复 |
@@ -89,7 +89,7 @@ STD-005不进入上述工作包，除非补齐能力级B3条款定位和设计�
 - 当前308项策略总表Blob SHA：8c1fff38ab6f3100313ac20e60cb1adcdc72babb。
 - 该CSV没有独立第二阶段WP执行状态字段；其能力分类、工程差异、处理策略与第一阶段step1_4历史准入字段承担不同职责。
 - step1_4_admission_status、step1_4_admitted_scope、step1_4_hold_or_limit保留第一阶段历史审查意义；不得将其中的旧线别/任务建议映射成G1—G7工作包，也不得作为当前工作包完成登记。
-- WP-G1-08依据B3 V1.42 §11.5.10 S-04确定publication.work_revisions正文真源、studio.work_revisions资格封套目标；但ST-07迁移及WATCH读取仍有studio_beats/私有Revision内容路径，双链一致性保持HOLD，需STC-03/06本地核验。第一阶段step1_4历史字段不作为当前施工合同。
+- WP-G1-08依据B3 V1.46 §11.5.10 S-04确定publication.work_revisions正文真源、studio.work_revisions资格封套目标；但ST-07迁移及WATCH读取仍有studio_beats/私有Revision内容路径，双链一致性保持HOLD，需STC-03/06本地核验。第一阶段step1_4历史字段不作为当前施工合同。
 - 本轮没有改变能力分类或策略，因此不修改308项CSV；工作包状态由各WP报告、progress.md、CURRENT.md及本映射报告同步。
 
 ## 5. 阶段状态与证据限制
@@ -106,3 +106,11 @@ STD-005不进入上述工作包，除非补齐能力级B3条款定位和设计�
 **下一任务：G2剩余范围—工作包覆盖核对。** 以CP-5的G2定义“Admin治理/正式发布源端”为边界，核验Reviewer、Gate、OwnerReleaseConfirmation、Operator发布责任及Legacy/formal决策真源是否均由WP-G1G2-02承接；如无未归属对象，形成G2范围收口结论并保留ADM-004的OWNER_DECISION_HOLD、MIGRATION_PROVENANCE_NOT_VERIFIED、RUNTIME_NOT_VERIFIED。不得重做ADM-004专项，不新建重复工作包，不启动G3—G7。
 
 本报告只完成G1能力覆盖映射，不代表G1或第二阶段整体完成。
+
+## 7. 2026-12-20当前状态补充
+
+B3 V1.46已补足STD-005能力级设计映射；当前生产137条AssetHead仅见4种asset_kind，10条UseEvent中9条为Agent读取、1条为cp2f-probe探测，不能证明真实用户Drawer读取或13类资产投影通过。STD-005当前为READY_WITH_LIMITATIONS，生产读取仍NOT_VERIFIED。
+
+STD-B02的B3 V1.46 §13.6.1设计依据完整；P1-02/E-04专业Runtime授权未取得，Live动作继续HOLD，责任沿用STC-01/03/06。两项均不再构成G1组级范围HOLD。
+
+G1 32/32能力覆盖完整；G1整体仍因WP-G1-08唯一工作包级HOLD而不能宣告组级完成。G2八项能力已由WP-G1G2-02承接；G3—G7未启动。

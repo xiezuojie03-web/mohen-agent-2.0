@@ -1,74 +1,47 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-20（UTC+8；MAB第五步第二阶段WP-G1-02/ADM-004专业判断纠偏）
-当前状态以GitHub仓库main最新提交为准；本镜像不固定记录旧HEAD。
-本文件只镜像当前状态，不定义工作范围、阶段顺序、准入规则或授权；唯一执行依据为 tasks/implementation/MAB/PLAN.md。
+更新时间：2026-12-20 17:54（UTC+8；MAB第五步第二阶段G1/G2生产证据复核）
+当前状态以GitHub仓库main最新提交和现行权威文件为准。本文件只镜像状态，不定义工作范围、阶段顺序、准入/准出或授权。
 
 ## 当前权威文件
-
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.20。
-- MAB第五步分类与成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.2。
-- 执行协议：tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md V0.7。
-- 唯一308项策略表：tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv。
-- B3唯一工程设计依据：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前正文V1.46。
-- G1/G2准出矩阵：tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md，当前正文V2.1。
+- 成果标准：MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.2；执行协议TASK_EXECUTION_PROTOCOL.md V0.7。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.46。
+- G1/G2准出矩阵：当前正文V2.2；G1/G2组级审查报告V0.3。
+- WP-G1-08生产历史映射补充报告V0.3；WP-G1G2-02八项能力报告V0.4；G1 32项能力覆盖映射报告V1.1。
 
-## MAB第五步当前状态
+## 当前阶段与组级状态
+- 当前阶段：MAB第五步第二阶段；本轮仅处理G1/G2，不启动G3—G7实际施工。
+- G1/G2适用范围40项能力（G1 32、G2 8），11个工作包。
+- 10/11工作包达到本阶段准出；唯一工作包级HOLD为WP-G1-08。
+- G1：9/10 READY_WITH_LIMITATIONS；WP-G1-08 HOLD。G2：WP-G1G2-02 READY_WITH_LIMITATIONS。
+- G1/G2整体HOLD，尚未达到组级正式闭环准出。
+- STD-B02/STD-005原范围级HOLD已重判为动作级限制，不再阻断组级范围。
+- WP-G1-02 D1—D7专业定义已确立，无Owner专业定义待决；ADM-004仅为未来有效政策明确保留具体Owner责任时的条件性机制，当前无Owner待决HOLD。
 
-- 第一阶段：308/308逐项记录完成；技术验收PASS_WITH_LIMITATIONS；Owner已接受遗留限制并正式收口。
-- 第二阶段：STARTED；当前G1/G2范围共40项能力、11个工作包（G1 32项/10包；G2 8项/1个共享包）。
-- 正式闭环：10/11工作包。已闭环：WP-G1-01、02、03、04、05、06、07、09、10及WP-G1G2-02，状态均为READY_WITH_LIMITATIONS。
-- 未闭环：WP-G1-08，保持HOLD。
-- WP-G1-02：H2七项导演判断D1—D7已由MHKA-02/04及H1/H2/H3专业合同确立；H1 limitations传递、A/B比较、H2→H3、U2选择回执等工程整改依据已形成，后续由STC-03在STC-06既有体系中实施/验证。
-- WP-G1-08：B3 V1.46明确Publication正文真源、Studio封套职责；当前WATCH/Admin读取路径仍消费封套正文快照；2026-12-19生产快照显示5条Studio封套与26条Publication正文无revision_id/work_id交集、formal_revision_id非空0。当前生产数据未实时复核，HOLD保留。
-- WP-G1-09/10：已完成Claim/Evidence→WorkRevision精确引用、MediaSelection→AssetRevision/rights/WorkRevision交叉依赖核验，正式READY_WITH_LIMITATIONS。
-- WP-G1G2-02：STD-D07、ADM-004/005/006/007/008/031、DLG-009八项能力均已收敛；ADM-004为条件性Owner保留机制，当前无有效政策触发场景，不设置默认终签门禁且无Owner待决HOLD；ADM-006 CHANGES_REQUESTED的UI/API动作缺口已定位；ADM-007依赖WP-G1-08。
-- G1组级：HOLD（9/10工作包闭环，WP-G1-08未闭环；STD-B02/STD-005范围级HOLD保留）。
-- G2共享工作包：READY_WITH_LIMITATIONS；ADM-004当前无Owner待决HOLD，条件性机制仅在未来政策明确触发时启用。
-- G1/G2整体：HOLD，尚不满足组级正式准出条件。
-- 第三阶段尚未启动；不自动转入G3，不启动STC-06实际施工或派工。
+## 当前生产只读证据（2026-12-20 17:54 UTC+8）
+Supabase项目mohen-cloud，本轮仅执行只读Schema、Migration Ledger及业务记录查询：
+- studio.work_revisions 5条；publication.work_revisions 26条；按revision_id及work_id+revision_id精确匹配均为0；formal_revision_id非空0。
+- studio.submission_snapshots 5条；publication.editorial_decisions 5条；publication.publication_snapshots 3条；publication.withdrawals 1条；publication.published_pointers 6条。
+- 3条PublicationSnapshot引用Studio封套Revision，不是Publication正式Revision。
+- 6条PublishedPointer均精确对应Publication正式Revision，但均无publication_id、studio_revision_id，且不匹配3条PublicationSnapshot。
+- Migration Ledger 50条，最新20261209140000；main存在20261123120000 Migration文件但生产Ledger无该版本；Schema已有formal_revision_id及validated外键，执行来源仍需核对。
+- 7条work_revision G5 GateAudit均由机器身份签发，valid_until已过期但current_valid仍为true；存在人类G5绑定，但未证明用于这些Revision。
+- control.work_publication_decisions 8条，其中7条为machine-reviewer；identity.governance_grants和identity.project_memberships均为0。
+- 资产数据137条AssetHead、4种asset_kind；10条UseEvent中9条为Agent读取、1条为探测记录，不能证明真实用户完成13类知识资产Drawer读取。
 
-## 当前断点与解除条件
+## 当前限制与责任
+1. WP-G1-08：唯一组级阻断。5条历史Studio封套保持unbound/HOLD；3条旧PublicationSnapshot及相关决定/投稿记录不得冒充正式Publication正文链；WATCH/Admin正文读取、Snapshot/Pointer关联、历史GET/Restore及CAS/幂等真实E2E须由STC-03实施、STC-06集成验证。
+2. STD-B02：B3 V1.46设计依据完整；P1-02/E-04专业Runtime授权未取得，Live动作继续HOLD。责任STC-01/03/06。
+3. STD-005：B3 V1.46能力级设计映射完整；13类资产投影、真实用户读取和跨Owner权限仍NOT_VERIFIED。责任STC-03/06。
+4. ADM-008：正式Revision指针身份存在，但PublicationSnapshot关联和真实发布/撤回E2E未通过。
+5. ADM-031：人类Gate绑定存在，但当前WorkRevision GateAudit为机器签发且过期；Reviewer/Operator有效身份与Grant链未证明，需STC-03/05/06整改验证。
+6. RLS：11张业务表RLS未启用；anon/authenticated对studio、publication、control schema均无USAGE权限且无直接表级CRUD授权。未证明普通匿名/认证用户可直接访问；不擅自修改RLS/GRANT。
 
-1. WP-G1-08：由STC-03/06在适当授权下取得当前生产Migration Ledger、Studio/Publication Revision、formal_revision_id、SubmissionSnapshot、PublishedPointer及WATCH读取证据；对历史封套只允许基于精确身份映射，无法证明的保持unbound/HOLD，不得弱匹配回填。
-2. ADM-008/031及WP-G1-09/10真实生产/E2E验证限制按各专项报告保留。
+## CI与生产部署
+- 核验基线HEAD 9372b806590190879ec0d1450eeea4c8bd2db95e的GitHub Actions失败：NO_CROSS_TOOL_AUTHORITY及PLAN_RUNTIME_SCOPE_MISSING；未将CI失败标记为通过。
+- 生产域名mohen-agent-2-0.vercel.app当前指向2026-12-11 READY部署commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；当前main核验基线不是该部署commit。
+- 本轮未部署，未修改业务代码、Schema/Migration、RLS/GRANT、生产数据或Runtime；未运行真实E2E。
 
-## 本轮正式成果
-
-- WP-G1-08正文真源/生产历史映射/WATCH读取补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision正文真源生产历史映射与WATCH读取交叉追溯补充报告_20261220_V0.1.md（当前正文V0.2）。
-- WP-G1-09/10跨包影响与准出：tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_10跨包影响核验与本阶段准出补充报告_20261220_V0.1.md。
-- G2八项能力收敛：tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2八项共享能力逐项收敛与正式准出报告_20261220_V0.1.md。
-- 平台Owner/管理角色/内容使用者统一治理：tasks/results/MAB/MAB_第五步第二阶段平台Owner管理角色内容使用者统一治理专项报告_20261220_V1.0.md（当前正文V1.1）。
-- G1/G2组级准出审查：tasks/results/MAB/MAB_第五步第二阶段G1_G2剩余工作包收敛与组级准出审查报告_20261220_V0.1.md（当前正文V0.2）。
-
-## 本轮新增正式成果
-
-- WP-G1-02专业定义权威性纠偏：D1—D7作为现行专业方法合同，不再提交Owner决定；WP-G1-02调整为READY_WITH_LIMITATIONS。
-- ADM-004专业治理判断：当前没有有效政策触发OwnerReleaseConfirmation，不设置普通发布默认Owner终签；原O-02至O-05 OWNER_DECISION_HOLD解除，ADM-004为READY_WITH_LIMITATIONS（条件性机制）。
-- G1/G2准出矩阵已更新至V2.1；权威索引已同步。当前唯一工作包级HOLD为WP-G1-08。
-
-## 执行边界
-
-本轮仅读取GitHub main、既有生产只读审计报告和历史Migration/代码证据；未连接/查询当前生产数据库，未修改业务代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署。未启动G3、第三阶段或STC-06施工。
-
-## 角色治理专项最新状态
-
-- Owner是项目归属/最高保留治理身份；可亲自任职管理岗位，也可授权其他管理人员。管理身份不转移项目所有权。
-- 管理权限按账户/用户、成员/普通角色、内容审核、正式发布、撤回处置、运营、项目配置治理、审计查询等权限域配置；权限域不等于固定角色数。全局平台管理须单独授权。
-- 内容使用者/Creator与管理岗位分离；创作不自动授予管理权，管理人员/Owner仍可按普通内容规则研究、浏览、创作。
-- 审核/发布/撤回可分别授权；普通内容允许同一管理人员兼任审核与发布，作者自审、高风险、利益冲突及专业Gate等必要独立控制除外。
-- ADM-004普遍Owner终签假设已纠正；当前未识别有效政策触发场景，不保留Owner待决HOLD，也不建立默认终签门禁；未来若政策明确保留具体事项，再定点启用条件性机制。ADM-008/031真实生产验证限制继续保留。
-- WP-G1-02专业定义HOLD已解除，当前READY_WITH_LIMITATIONS；WP-G1-08仍HOLD。G1/G2当前10/11工作包闭环。
-- 本专项只修改设计架构、权限合同、B3及G1/G2定点依据；未修改业务代码、Schema/Migration、RLS/GRANT、生产数据或部署。
-## 身份与审批关系架构定点整合（2026-12-20）
-
-- 唯一身份/权限/授权/资格合同：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14。
-- 治理权归属、Owner保留权及人类/Agent/机器责任原则：`governance/mhka/MHKA-00_Governance_Charter.md` §2.1。
-- 产品体验呈现：`governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §15.4。
-- 工程派生映射：B3 §1.2、§2.3、§5.2、§11.6.4—§11.6.5；Admin技术规范§3—§6、§9.2—§9.4。
-- 身份、等级、成员关系、管理授权、审核资格及审批生命周期统一以SECURITY_ACCESS_CONTRACT §12、§14为准；连续普通审批节点去重规则现由§14.3.1明确；API §10.5.1、B3及Admin技术规范只承担接口/工程/界面派生表达。
-- 本次定点核查已补齐AccountRef识别、连续可合并节点边界、最高适用节点Grant重验、不可合并责任、跳过审计和Admin/API呈现要求；未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。工程实现及生产运行验证仍NOT_VERIFIED。报告：tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md。
-- 本轮第二阶段输入同步与工作包影响核查报告：`tasks/results/MAB/MAB_第五步第二阶段Owner审批链去重规则输入同步与G1G2工作包影响核查报告_20261220_V1.0.md`，仅WP-G1G2-02受审批链去重规则实质影响。
-- 后续专业复核已将WP-G1-02调整为READY_WITH_LIMITATIONS，并解除ADM-004原O-02至O-05的Owner待决HOLD；当前仅WP-G1-08保持工作包级HOLD。G3—G7后续包按届时最新权威输入按需核查，不提前重构或暂停。当前输入：MHKA-02/04、SECURITY §14.3.1、API §10.5.1、B3 V1.46、Admin规范V1.5。
-- ProductLevel Approver及专业Credential Issuer仍须由对应政策正式指定；未指定时相关人工申请/资格认定保持PENDING_AUTHORITY/HOLD。相关Schema/API/RLS/GRANT/真实UI与E2E实现未因本次文档整合而视为完成。
-- G1/G2当前工作包数量不变，10/11闭环；仅WP-G1-08工作包级HOLD仍在。未启动G3、第三阶段或STC-06施工。
+## 下一步
+由STC-03按WP-G1-08 V0.3、G2 V0.4及准出矩阵完成既有工程整改；STC-06按既有授权完成真实集成与生产E2E。之后重新读取生产证据并复核WP-G1-08准出。在WP-G1-08解除前，不宣告G1/G2组级闭环，不启动G3—G7实际施工，不进入MAB第五步第三阶段。当前没有需要Owner重新确认的产品方向或Owner保留事项。
