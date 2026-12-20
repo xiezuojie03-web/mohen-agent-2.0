@@ -39,13 +39,16 @@
 - WP-G1-03本阶段必做事项复核与第三批闭环：`tasks/results/MAB/MAB_第五步第二阶段WP-G1-03本阶段必做事项复核与第三批闭环报告_20261220_V0.1.md`（确认Brief结构化、用户约束快照、U0回执及研究启动时序差异均已有定点整改依据，READY_WITH_LIMITATIONS）。
 - WP-G1-01本阶段必做事项复核与第一批闭环：`tasks/results/MAB/MAB_第五步第二阶段WP-G1-01本阶段必做事项复核与第一批闭环报告_20261220_V0.1.md`（继承首批报告并核对当前main代码Blob；确认现有排序API/CAS与投稿资格链、UI接线差异和预检投影差异；本阶段设计/整改依据闭环，READY_WITH_LIMITATIONS）。
 - G1/G2共享对象首批工作包报告：`tasks/results/MAB/MAB_第五步第二阶段G1_G2共享对象首批定点工作包编制与ADM004真源追溯报告_20261219_V0.1.md`（首批WP基线；ADM-004初步追溯历史结论由下列专项报告定点更新，其他工作包结论不变）。
+- G1/G2组级准出审查：`tasks/results/MAB/MAB_第五步第二阶段G1_G2剩余工作包收敛与组级准出审查报告_20261220_V0.1.md`（当前正文V0.2；WP-G1-02专业HOLD及ADM-004 Owner待决HOLD已解除，WP-G1-08为唯一工作包级HOLD）。
 - G1/G2定点依据向STC-06既有执行体系交接索引报告：`tasks/results/MAB/MAB_第五步第二阶段G1_G2定点依据向STC-06既有执行体系交接索引报告_20261219_V1.0.md`（仅作G1/G2局部依据目录和准备性衔接材料；其中“当前停止点为本地执行/下一项本地接收并实施”已被PLAN V6.18及成果标准V1.1纠正，不得作为当前有效任务路线或STC-06接收/施工授权）。
 - WP-G1G2-02 G2剩余范围核对与ADM-005/ADM-007定点补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2剩余范围核对与ADM005_ADM007定点补充报告_20261219_V1.0.md（G2仅识别一个共享工作包；ADM-005列表设计、ADM-007版本比较并入；ADM-004/DLG-009/ADM-006/STD-D07继承；ADM-008/031继承）。
+- WP-G1G2-02 G2八项能力收敛报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2八项共享能力逐项收敛与正式准出报告_20261220_V0.1.md`（当前正文V0.3；ADM-004当前无Owner待决HOLD，条件性机制仅在未来政策明确触发时启用）。
 - WP-G1G2-02 DLG-009跨工作面候选/正式成果投影范围补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_DLG-009跨工作面候选正式成果投影范围补充_20261219_V1.0.md（DLG-009 FE-1至FE-4并入既有WP；ADM-004 V1.0继承；WATCH仅只读交叉引用）。
 - WP-G1-10 视觉叙事与MediaSelection共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-10_视觉叙事与MediaSelection共享对象定点整改依据报告_20261219_V1.0.md（STD-C05；复用media_selection Asset kind；当前选择API继续HOLD；WorkRevision双链依赖保留）。
 - WP-G1-09 认识工作面Claim/证据/解释比较共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md（STD-I01/I05/I09；有限设计补充；Claim读取/U2生产闭环HOLD保留）。
 - G1 StudioWorkbench 32项能力与既有工作包覆盖映射核对：tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md（32项逐项映射；G1仍有认识/视觉叙事/DLG-009共享包待办；STD-B02/STD-005保持HOLD）。
 - WP-G1-08 WorkRevision历史差异与Fork恢复共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision历史差异与Fork恢复共享对象定点整改依据报告_20261219_V1.0.md（STD-C09/C13；有限补充语义差异/影响范围；B3要求publication正文+studio封套，但ST-07迁移/WATCH仍有studio私有Revision链，双链一致性HOLD）。
+- WP-G1-08正文真源/生产历史映射/WATCH读取补充：`tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision正文真源生产历史映射与WATCH读取交叉追溯补充报告_20261220_V0.1.md`（当前正文V0.2；当前生产Revision身份映射仍HOLD，作为下一批唯一工作包）。
 - WP-G1-07 研究观察/Asset浏览/补证/研究成果保存共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md（STD-R10/R12/R15补证/R16；复用既有13类Asset真源；真实运行限制保留）。
 - WP-G1-06 合格知识检索与研究缺口投影共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-06_合格知识检索与研究缺口投影共享对象定点整改依据报告_20261219_V1.0.md（STD-R01/R14；复用现有合格检索与Checkpoint/Event；跨Project L0—L4继续NOT_VERIFIED）。
 - WP-G1-05 Source/Original获取与用途权利视图共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-05_Source与Original获取及用途权利视图共享对象定点整改依据报告_20261219_V1.0.md（STD-B03/R13；复用既有来源链；生产启用/权利视图限制保留）。
