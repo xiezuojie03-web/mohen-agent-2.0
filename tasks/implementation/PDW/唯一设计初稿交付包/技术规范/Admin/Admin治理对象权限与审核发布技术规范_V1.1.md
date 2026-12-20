@@ -77,7 +77,7 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 
 ### 9.3 六条核心治理路径
 
-1. Studio提交精确WorkRevision → 冻结SubmissionSnapshot → 机器前置检查 → Reviewer审核（适用时）/Owner自创作品发布责任确认 → Operator在前置满足后发布 → 精确PublishedPointer进入WATCH。
+1. Studio提交精确WorkRevision → 冻结SubmissionSnapshot → 机器前置检查 → 适用Reviewer审核/专业Gate → 获授权Operator发布 → 精确PublishedPointer进入WATCH；仅在有效政策明确保留Owner责任时增加Owner责任确认。
 2. Reviewer要求修改/拒绝 → 记录精确修订和理由 → Studio创建新WorkRevision → 新SubmissionSnapshot → 重新质检/复审；旧修订和决定不覆盖。
 3. Asset/AssetRevision提交治理 → 机器结构/来源/权利/依赖预检 → 资产人工审核/存档决定 → 专业Gate独立核资格 → 形成可用范围；资产审核不等于专业Gate。
 4. AssetRevision/权利/来源/资格变化 → 解析引用关系 → ImpactAssessment → 形成受影响作品复核任务 → 人工判断修订/复审/限制/撤回；依赖不完整时标未知，不把无回链解释为无影响。
