@@ -1,6 +1,6 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-20（UTC+8；G1/G2剩余工作包收敛与组级准出审查）
+更新时间：2026-12-20（UTC+8；平台Owner/管理角色/内容使用者统一治理专项）
 本轮起始main HEAD：150b4f62a171c1937c3416c716716adf93335751；本轮实质成果提交：ee930b1099417ffadc7d37f85467609de7b0f12e。
 本文件只镜像当前状态，不定义工作范围、阶段顺序、准入规则或授权；唯一执行依据为 tasks/implementation/MAB/PLAN.md。
 
@@ -10,7 +10,7 @@
 - MAB第五步分类与成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.2。
 - 执行协议：tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md V0.7。
 - 唯一308项策略表：tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv。
-- B3唯一工程设计依据：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前正文V1.42。
+- B3唯一工程设计依据：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前正文V1.43。
 - G1/G2准出矩阵：tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md，当前正文V1.8。
 
 ## MAB第五步当前状态
@@ -45,3 +45,13 @@
 ## 执行边界
 
 本轮仅读取GitHub main、既有生产只读审计报告和历史Migration/代码证据；未连接/查询当前生产数据库，未修改业务代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署。未启动G3、第三阶段或STC-06施工。
+
+## 角色治理专项最新状态
+
+- Owner是项目归属/最高保留治理身份；可亲自任职管理岗位，也可授权其他管理人员。管理身份不转移项目所有权。
+- 管理权限按账户/用户、成员/普通角色、内容审核、正式发布、撤回处置、运营、项目配置治理、审计查询等权限域配置；权限域不等于固定角色数。全局平台管理须单独授权。
+- 内容使用者/Creator与管理岗位分离；创作不自动授予管理权，管理人员/Owner仍可按普通内容规则研究、浏览、创作。
+- 审核/发布/撤回可分别授权；普通内容允许同一管理人员兼任审核与发布，作者自审、高风险、利益冲突及专业Gate等必要独立控制除外。
+- ADM-004普遍Owner终签假设已纠正；仅明确保留给Owner的具体场景继续HOLD。ADM-008/031真实生产验证限制继续保留。
+- WP-G1-02、WP-G1-08不受本次治理影响，原HOLD保持；G1/G2工作包数量与闭环状态不变。
+- 本专项只修改设计架构、权限合同、B3及G1/G2定点依据；未修改业务代码、Schema/Migration、RLS/GRANT、生产数据或部署。
