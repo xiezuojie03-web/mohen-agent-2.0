@@ -9979,3 +9979,6 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 未修改Owner决策、MHKA-00 §2.1、MHKA-02 §15.4；未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage、Runtime或部署。工程实现及生产运行验证未执行，保持NOT_VERIFIED。
 - 独立复核：跨SECURITY、API、B3、Admin四份文件核对账户识别、连续边界、Grant验证、不可合并责任、审计、人机分工及Admin/API投影，文档一致性PASS。
 - 正式报告：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`。
+
+
+- **2026-12-20独立复核补正：** 明确`AccountRef`是现有Account稳定主键的合同级逻辑引用名，不新增物理Schema字段；复核报告中的MHKA-00起始Blob SHA已校正为`fad9dbb0f1108f7495238997b74e96f6db7ee1a2`。该补正不改变规则、权限边界或工程状态。
