@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段｜G4 HOME与Global Host范围核定及工作包分解报告
 
-版本：V0.1｜日期：2026-12-20（UTC+8）
+版本：V0.2｜日期：2026-12-20（UTC+8）
 输入main HEAD：`5e11218c322bab303adb9e643731e4a6afc5f76d`
 当前施工计划：PLAN V6.21
 G4组范围依据：CP-5第二阶段首批STC06施工输入与阶段门核对报告（正文V2.1）、308项能力最终处置策略总表、B3 V1.51、TASK_EXECUTION_PROTOCOL V0.8。
@@ -66,6 +66,8 @@ G4工作包按共享工程对象与实际代码调用链分组，不按308能力
 
 ## 6. 当前准出状态
 
-G4尚未开始逐包审查，6个工作包均为待执行。组内不因ProductLevel Approver指定尚未完成而整体HOLD；该事项只限制HOM-013 Studio入口的Live启用。
+截至起始main HEAD f0f84938ca34a340db4e7fda51040ee59fe099ed，WP-G4-01已完成本阶段设计依据与工程定点整改依据编制，准出状态为**READY_WITH_LIMITATIONS**；G4组内累计1/6工作包完成，剩余WP-G4-02至WP-G4-06共5包待执行。HOM-001/HOM-002生产证据限制保持NOT_VERIFIED；未查询生产内容、未运行真实Live E2E。GL-013 ProductLevel Approver指定仍只限制HOM-013 Studio入口，不阻断其他无依赖工作包。
 
-**下一任务：WP-G4-01｜HOME Live发现Feed、卡片投影与稀疏状态定点审查。**
+WP-G4-01正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md。本包已将B3原位更新至V1.52；当前G4范围表继续作为六个工作包的唯一范围/状态登记，不另建平行G4矩阵。
+
+**下一任务：WP-G4-02｜HOME多视角、多尺度、推荐与附近线索定点审查。**

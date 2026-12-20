@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.51**
+- 内容版本：**V1.52**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -23,6 +23,7 @@
 - **V1.49（2026-12-20，MAB第五步第二阶段G3-03/W-04定点补充）：** 按mohen-cloud生产只读Storage/资产/rights数据补齐WAT-020媒资缺失、权利未知、原件对象不匹配和UI降级依据；明确access_view/display/quote分层、同Revision回退与私有原件失败关闭。未修改业务代码、Storage配置、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
 - **V1.50（2026-12-20，MAB第五步第二阶段G3-04/W-05/C-05定点核对）：** 按当前main修正W-05旧工程事实：Personal API/Repository已存在，但Live WATCH Adapter仍NOT_CONNECTED；明确STC-04 Personal/Grant真源与STC-05 WATCH Adapter责任、XWK-009 B线准入边界及WAT-014/015/016/018未准入状态。未新增Personal API/Repository/Schema/Grant或业务代码。
 - **V1.51（2026-12-20，MAB第五步第二阶段G3-05/C-03定点核对）：** 复核当前main EXP/WATCH路由与XWK-008/WAT-012 B线准入范围；明确Live EXP↔WATCH尚未接通、Demo参数不能视为Live TypedRef；将C-02 HOME→WATCH当前Live源端空缺与W-01目标端责任准确分开；WAT-013/XWK-013分类7不新增任务。未新增API/Schema/事件表或业务代码。
+- **V1.52（2026-12-20，MAB第五步第二阶段WP-G4-01 HOME Live Feed定点补充）：** 定点修正G-02/H-01当前工程事实，明确27项为Demo设计夹具而非生产映射分母；补充L5 artifact_revision→TypedRef、逐卡来源/证据/资格/权利投影、G4-PL当下联系双门、PublishedWork独立卡片模型及READY/SPARSE/EMPTY/HOLD/ERROR语义；依据当前main源码精确列出Live摘要与逐卡消费差异。未查询生产内容、未修改业务代码/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -259,11 +260,11 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **Mapping/最终裁决：** G-02；`ADAPT_EXTEND + ADAPT`。本轮按B1.3校准：G-02只负责HOME数据/读模型接入；历史导航职责全部并入G-03，不新增或重编号Mapping。
 - **设计来源：** PDW-06 R4 HOME整合表达；HOME V1.1 §9.1—§9.6；MHKA-02 §13.3、MHKA-03；PDW-00全局规范只作为共享壳输入。
 - **专业合同：** KALC（资产/权利/修订）、API_TOOL（读取服务）、PERSISTENCE（只读模型物理绑定）、SECURITY（主体/授权）、EXPERIENCE（情境/状态）。
-- **当前工程事实：** 六类L5读模型存在；read-model-bridge只消费四类且EXP surfaces未传topicKey；G5 visual_stage当前0条；27项设计键精确匹配0；无已证明的HOME专属Feed。此为静态源码及B1只读DB证据，不是运行结果。
+- **当前工程事实（2026-12-20 main静态源码核验；未查询生产数据库）：** HOME已存在readHomeDiscoveryFeedAction与G5 visual_stage只读摘要链，按六个topicKey隔离世界投影，并读取同run的story/evidence/timeline/visual摘要；但Bridge未向HOME输出逐项artifact_revision、真实对象/修订、typed source/evidence refs、逐项资格/权利及present_connections，Feed只形成摘要而非Live卡片。生产G5记录数与当前内容覆盖本包未重查，保持NOT_VERIFIED。27项仅为Demo Fixture，不要求与生产对象一一匹配。
 - **施工处理：** KEEP六类L5读模型、Repository及合法资格Reader；ADAPT HOME主题/视角到既有读模型和Bridge；仅在证明无等价能力时提出最小Feed/API适配，不创建27张表、不复制L5、不把agent_context当公开展示模型。
 - **数据/API/事件/权限：** 每条展示项必须引用typed object、精确revision、source/evidence、认识/冲突状态、G5 visual_stage、purpose、consumer、scope、rights；按用户/主题/来源隔离。只读读取，不新增用户写入事件；API不得绕过G5或把无资格内容作为已证事实展示。
 - **依赖/责任：** HOME Owner、ReadModel/G5 Owner、API/Persistence/Security专业Owner；依赖六类L5真源、G5资格Reader及主题隔离证据。
-- **验收/回归：** 六发现视角逐一映射；27项稳定设计身份逐项绑定真实源/修订/资格；topicKey主题隔离；无证据/无资格显示UNKNOWN/不可用；撤权后新请求拒绝；回归R-02/R-03及相关数据/权限负例。
+- **验收/回归：** 六视角分别使用正式topicKey；27项Demo Fixture保持稳定身份/顺序并与Live隔离；Live逐卡独立绑定真实typed objectRef@revision、source/evidence、G5 visual_stage、purpose/scope/consumer及rights；topicKey隔离、撤权/修订失效拒绝；R-02/R-03及数据/权限负例。不得把27项Fixture当作27条生产内容映射分母。
 - **失败/恢复/回滚：** 读模型缺失、键不匹配或G5不合格时安全空态/UNKNOWN；不降级到全局最新投影；恢复后重读真源/资格；回滚仅撤销本次HOME适配，不回滚或改写L5/G5真源。
 - **HOLD/DEFER：** 27项映射、主题隔离及G5 visual_stage未证前，不得宣称HOME Feed可用；D-02缺证据语义推荐保持DEFER。
 - **专业授权门：** 本B3仅形成施工图；任何API、读模型、G5资格、Schema、权限或生产接线修改均需对应专业Owner和阶段C批次授权。
@@ -431,7 +432,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 ##### H-01｜HOME发现舞台与六视角策展Feed
 
 - **Mapping/分类：** H-01；`ADAPT_EXTEND + REPLACE`；REPLACE仅首页门户Hero/占位布局。
-- **当前证据：** E-27；首页为Hero、模式入口卡和占位内容。
+- **当前证据（2026-12-20 main静态源码核验）：** HomeDiscoveryStage已承载六视角与27项Demo舞台；Live模式调用readHomeDiscoveryFeedAction读取G5摘要，但不消费摘要生成Live卡片，当前Live卡片集合保持空。生产内容与正向运行证据未在本包查询/验证。
 - **目标行为：** 按PDW-01签收设计呈现六种发现视角、连续横向策展漫游、多尺度卡片、附近线索和27条设计数据所定义的内容结构；27条样例是设计数据，不可直接当生产内容。
 - **施工处理：** REPLACE首页局部组织；KEEP根壳、导航、合法内容消费者读模型；只读取当前已发布且符合purpose/rights/资格的内容。若读模型缺少字段，先提交最小数据需求并HOLD，不在本册虚构API。
 - **数据对象：** 卡片引用必须绑定精确内容对象/修订、来源引用、当前发布状态及必要媒资引用；策展排序是展示策略，不成为知识真源。
@@ -628,21 +629,40 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - 六个主题键按现有定义逐项隔离：`home-water-city`、`home-objects-life`、`home-ruins-civilization`、`home-writing-thought`、`home-art-people`、`home-exchange-journey`。专题请求必须使用对应topicKey；不得因专题无数据退回其他主题或全局最新投影。
 - “漫游全部”只能消费经过G5授权、保留各对象主题身份且不会跨topic串味的合法聚合结果；当前无证据证明无topicKey的全局最新投影等同全域策展Feed，不能直接把它当作完整HOME Live Feed。
 - 当前`readProductionRelationSummary(topicKey?)`返回的是摘要/故事种子/影像/实体字符串集合，不是满足逐卡身份和Revision要求的最终HOME ViewModel。尤其`home-perspectives.ts`当前以数组索引生成cardId、以topicKey代替对象引用，不能直接作为最终Live卡片身份合同。
-- G5 visual_stage当前无合格记录、27项设计身份与真实内容映射未证明时，Live必须显示完整舞台+诚实空态/资格状态；不得伪造27条Live卡片、不得用Fixture填充Live。
+- 本次WP-G4-01未重新查询生产G5 visual_stage记录，亦未为HOM-001/HOM-002制造生产触发或发起新的生产内容请求；既有生产证据限制保持NOT_VERIFIED。不得将历史观察时点的记录数表述为当前数量，也不得要求27项Demo Fixture与生产Live对象一一映射。
+
+**Live逐卡投影与状态语义补充（MAB WP-G4-01，V1.52）**
+
+1. **真实身份与修订。** Live卡片的cardId必须由真实对象身份及精确修订稳定确定，不得由数组下标、标题、topicKey、run内序号或展示顺序派生。objectRef必须是注册类型表中的LIVE TypedRef（type/id/revision）；可修订对象缺revision即拒绝作为正式卡片。现有TypedRefV1.revision在TypeScript接口中为可选字段，Live构造/校验边界必须额外强制必填，不得把类型可选误作业务可选。
+
+2. **L5版本来源。** 复用现有control.qualification_current.artifact_revision及control.artifact_revision_for(type,id)版本映射。现有迁移20261107200000_mab_m5_d02_d05_private_candidates.sql已为world_projection、story_seed、evidence_pointer、map_timeline_projection及present_connection定义基于完整物理行内容指纹的artifact_revision。读取时必须同时确认当前资格、对象ID、artifact_revision与当前对象内容指纹一致；不得以generated_at、请求时间、run_id或合成字符串代替revision。该映射是既有工程能力，不授权新增Schema或第二套资产注册表。
+
+3. **来源、证据、资格与权利。** Live sourceRefs/evidenceRefs必须保留原始资产/证据类型、ID、精确revision及locator，使用TypedRef或等价可验证引用；来源标题、展示文案、URL、read_model.story_seeds字符串及通用来源说明均不能替代引用。qualificationStatus必须与rightsStatus分开，至少能回指当前G5 decision/qualification ref、gate、consumer=visual_stage、purpose、scope、有效时点/依赖快照和拒绝原因；权利必须按实际展示/引用/改编等动作核验。缺失身份、修订、来源、证据、资格或权利中的必要项时，拒绝该卡片进入Live集合；不得用统一G5_QUALIFIED标签掩盖缺失字段。卡片updatedAt来自真实对象/投影的生成或更新时间，不得使用Feed请求时刻伪造内容更新时间。
+
+4. **当下联系。** world_projections.payload.present_connections只能作为所属对象卡片内的有界生活延展，不创建独立卡片真源。每条当下联系必须能解析到真实present_connection@artifact_revision及精确FindingRevision，并独立满足G4 purpose=PL/qualified_present_link、allowed_scope、consumer、上游ClaimRevision/G3快照、Evidence snapshot、方法/规则版本及当前有效性；父投影还须满足G5 visual_stage与展示权利。G5父投影PASS不能替代逐条G4-PL，G4-PL也不能扩大G5消费范围。Agent retrieve.ts检索上下文、agent_context、故事标题或静态文案均不得替代HOME视觉消费者的双门核验。缺少逐条引用/资格时，只隐藏当下联系，不把它改写为确定性事实；若卡片自身身份/资格也不完整，则整卡不显示。
+
+5. **公开作品卡片独立建模。** HOM-010公开作品发现必须使用独立PublishedWorkCardViewModel与精确WorkRef（work_id + revision_id），不得混入知识对象HomeCardViewModel。服务端复用唯一listWatchEligible()逐件当前资格目录，只向HOME投影允许公开的最小元数据（work_id、revision_id、title、允许公开的description、revision_no、published_at、source_schema）；不得把完整content、studio_beats、私有媒资或内部资格审计详情发送到HOME。沿用published_at DESC，不增加推荐/热度排序，不新建PublishedPointer或作品目录。HOME→WATCH完整C-02目标端接收/返回/恢复仍归STC-05；本包只形成HOME源端元数据卡片依据，不宣称端到端接通。
+
+6. **四态及内部HOLD语义。** 状态按每个专题和“漫游全部”分别计算，不能用summary.available或任一专题有摘要推导整个Feed READY。READY：本次请求范围读取完整，至少有一张满足全部身份/Revision/source/evidence/G5/rights条件的卡片，且该范围覆盖清单完整。SPARSE：存在至少一张合格卡片，但请求范围/专题覆盖不完整（例如漫游全部仅部分专题有合格内容，或部分专题读取不完整）；必须返回逐专题状态/缺口，不按任意卡片数量阈值判断。单专题完整读取且仅有一张合格卡片仍可为READY。EMPTY：读取成功且所选范围没有任何合格卡片；必须附原因码，区分无G5摘要、摘要可用但无完整逐卡输入、无当前合格卡片。ERROR：读取/资格服务/结构解析失败；不得回退旧缓存、Demo或其他主题。现有结果类型中的HOLD继续保留为内部资格/权利/Revision未决状态：有候选但关键依据不明时不得伪装EMPTY或ERROR，也不得展示候选；可与其他已合格专题并存并体现在SPARSE缺口中。所有状态均须保留原因和逐专题结果。
+
+7. **漫游全部与密度。** roam-all只能由六个topicKey的合格结果聚合，保留每张卡片原topic身份、对象/修订身份及资格，不得调用无topicKey的“全局最新投影”冒充全域Feed。当前没有经批准的数值密度/覆盖阈值；不得按卡片数量或摘要字符串数臆造“稀疏”门槛。D-02语义推荐继续DEFER；专题为空不从其他专题补位。
 
 
 ##### 11.3.5 HOME组件职责、当前代码事实与目标工程映射（E）
 
-**当前main代码事实（本轮实际读取，均为静态源码核验，不等同浏览器运行PASS）：**
+**当前main代码事实（2026-12-20起始HEAD f0f84938ca34a340db4e7fda51040ee59fe099ed；静态源码核验，不等同浏览器/生产运行PASS）：**
 
-| 当前文件 | 当前main Blob SHA | 已有事实 | 与R4/V1.8.3的差距及施工裁决 |
-|---|---|---|
-| `apps/web/app/page.tsx` | HOME入口；当前仍输出`mo-hero`门户Hero、`#discovery`发现区、`#modes`工作面入口卡；还含WATCH预览 | 需要按R4重组HOME主体，移除门户Hero/功能入口墙式主导结构；不得把STC-05的HOME→WATCH完整接线带入STC-02 |
-| `apps/web/app/components/HomeDiscoveryStage.tsx` | `d8e4a1da5cdf6774062f5fe3fb6c63e69221283d` | 有视角Tab、单视角Feed、6秒定时切换、键盘方向键切换视角；注释称“连续横向策展漫游” | 注释不代表实现。当前不是V1.8.3连续横向轨道；必须改造/替换主体渲染和状态机，不能只改注释、颜色或Tab样式 |
-| `apps/web/lib/home-perspectives.ts` | `eb273ec441f3923287a4c5d78749cc1b41eae8f3` | 已有六个视角key/topicKey及Feed推导；空态按G5结果处理 | 保留六个正式视角名称/主题键；改造数组索引cardId、topicKey伪装对象引用和仅摘要卡片的做法；不丢弃主题隔离 |
-| `apps/web/lib/read-model-bridge.ts` | 通过consumerContext('visual_stage')只读G5合格L5投影；支持topicKey前缀过滤，返回摘要集合 | KEEP为既有合法读取入口；其摘要不是完整HOME卡片合同，不得将摘要字符串、entity label或sourceTitle冒充typed objectRef/evidence |
-| `apps/web/app/five-ui.css` | `c5b56391a80cf0c39d86c3e9dc8b353b1ad72377` | 仍有`mo-hero`、`mo-mode-card`、`mo-discovery__tabs/cards`等旧门户/Tab/网格样式 | 定点替换HOME专属样式；避免影响其他工作面共享Token和组件 |
-| `apps/web/app/layout.tsx`及全局组件 | `0461e4d696323d2177c0bdd64f49b6aba4672880` | 已由STC-01装配GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHost、DemoModeBanner及MohenHostProvider | KEEP；HOME不得再建第二导航、页尾、移动底栏、Agent Host或Demo Provider |
+| 当前文件 | 当前main Blob SHA | 已有事实 | 与B3目标的差距/处置 |
+|---|---|---|---|
+| apps/web/app/components/HomeDiscoveryStage.tsx | 76833f4e1f0047ea182af0cc3b24fb3372cfef12 | Live模式调用readHomeDiscoveryFeedAction；收到非ERROR状态仍映射为empty，并将liveCards清空；当前只渲染Demo卡片。 | KEEP诚实空态保护；ADAPT为真实逐卡集合消费及逐专题状态，不得简单删除空态保护。 |
+| apps/web/app/actions/home-feed.ts | 8530ecca4e37a4ca5c92b4a720326f0cd592b9cb | 读取六个topicKey及roam-all摘要；全局available由任一摘要available决定，READY不代表存在合格卡片。 | ADAPT为逐专题卡片结果/状态；摘要可用仅表示摘要可读。 |
+| apps/web/lib/read-model-bridge.ts | 020b40af3123211432e81959641cc57f832bfc07 | 使用consumerContext(visual_stage)、qualification_allows及topicKey读取G5摘要；投影查询未返回q.artifact_revision，story/evidence只返回标题/陈述/摘录/来源标题，未返回逐项TypedRef、精确Revision、来源/证据引用及present_connections。 | ADAPT现有只读链投影真实ID、当前artifact_revision、source/evidence refs、资格/权利；复用既有版本映射，不新增L5真源。 |
+| apps/web/lib/home-card.ts | a109f46d03ef3446d0aa73a0ea2f948d72177ab9 | HomeCardViewModel有objectRef；sourceRefs/evidenceRefs为string[]；qualification仅为Demo状态或G5_QUALIFIED；没有rightsStatus/updatedAt；构造器只建立Demo卡。 | ADAPT现有ViewModel/构造边界；Live引用必须typed且完整；Demo模型继续隔离。 |
+| apps/web/lib/home-perspectives.ts | bff8fa825fbbeeabce3ab91c5aa548aa694cdee4 | derivePerspectiveFeed以数组下标生成cardId，以topicKey充当topicRef，以通用字符串充当sourceRef。 | 保留视角与topicKey定义；不得将该摘要函数直接用于Live卡片身份。 |
+| apps/web/app/lib/mohen/types.ts | 270a8e7bf99a74d9dd7b34fabc84a68c5217dc1c | TypedRefV1包含dataMode/type/id，但revision为可选字段。 | 在Live卡片构造/消费边界强制可修订对象revision必填；不以Demo引用替代Live。 |
+| apps/web/lib/publication.ts | 324e529f98f4d121082eba9b9b2f0e34ff9d9a83 | listWatchEligible复用listPublished并逐件复核当前watch资格；返回PublishedWork对象含完整content。 | 服务端复用唯一目录后仅投影允许公开的最小元数据；不得把完整作品正文传给HOME。 |
+| supabase/migrations/20261107200000_mab_m5_d02_d05_private_candidates.sql | 15e8169f65a439418b651fdfecb11c0931963ae3 | control.artifact_revision_for覆盖world_projection/story_seed/evidence_pointer/map_timeline_projection/present_connection并对完整行计算内容指纹。 | KEEP既有Revision来源；读取端须同时核当前G5资格及指纹，不新增版本表。 |
+| tests/e2e/stc02-home-discovery.spec.ts | 273a14eef0c594fae3be03cff116221b7492b12b | 存在Demo/Live空态等测试定义；本包未取得该测试执行日志。 | 测试定义不等于运行PASS；真实Live正向/撤权/跨主题E2E保持NOT_RUN/NOT_VERIFIED。 |
 
 **本批工程事实回填（MAB-STC-02-EXECUTE-01，提交`7675c9c3`；上表为更早HEAD的历史快照）：**
 
@@ -708,6 +728,8 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 | 全局组件 | 不重复装配GlobalNav/Footer/MobileNav/MohenHost；320px不溢出、不遮挡 | RootLayout调用链、各视口DOM/截图/键盘测试 |
 | 代码与样式隔离 | HOME改动不污染EXP/Studio/Admin/WATCH/Personal及全局Token | 相关工作面回归、样式作用域检查 |
 | 状态真实性 | Demo/Live分离；Live无数据不切Demo；Runtime未接通不显示运行态 | 网络/状态/错误路径测试和精确Commit |
+
+**Live Feed状态验收补充：** §11.3.4定义的READY/SPARSE/EMPTY/ERROR及内部HOLD必须按专题与漫游全部分别验收；READY不得由摘要available推导，SPARSE不得使用未批准的数量阈值，EMPTY须有原因码，ERROR不得回退Demo/旧缓存，HOLD不得展示未决候选。无真实Live运行回执时仅可确认设计/源码差异，不得标记运行PASS。
 
 **准出判定规则：**
 - HOME的Demo视觉与交互基线实现可单独判定DEMO_PASS；不得以Live数据缺失为由缩减Demo体验。
@@ -5928,11 +5950,11 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 - **设计来源：** R4 HOME；HOME V1.1 §9.1—9.6；MHKA-02 §13.3/03
 - **专业合同：** KALC、API、PERSISTENCE、SECURITY、EXPERIENCE
-- **当前工程事实：** 六类L5模型存在；Bridge只消费四类且未传topicKey；G5 visual_stage=0；27键精确匹配0；无已证HOME Feed。
+- **当前工程事实（2026-12-20 main静态源码核验；未查询生产数据库）：** G5 visual_stage只读摘要链和六专题topicKey已存在；HOME Feed按专题读取摘要，但缺逐项artifact_revision/TypedRef/source/evidence/rights/present_connections映射，前端Live卡片仍为空。生产G5当前数量和覆盖不在本包重查；27项仅为Demo Fixture，不构成生产映射分母。
 - **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`
 - **施工边界与数据/API/事件/权限：** KEEP六类L5/Repository/G5 Reader；适配六视角和27项typed ref、revision、source/evidence、认识状态、G5 visual_stage、purpose/consumer/scope/rights；不造27张表、不复制L5。
 - **依赖与责任角色：** HOME/ReadModel/G5/API/Persistence Owner；依赖合法读模型和主题隔离。
-- **验收与回归：** 六视角逐项映射、27项逐项匹配、topicKey隔离、资格/权利正反测试；R-02/R-03。
+- **验收与回归：** 六视角topicKey映射与隔离；27项Demo Fixture完整性及Live隔离；Live逐卡真实TypedRef@revision、来源/证据、G5/rights与用途/范围/消费者；撤权/失效/错主题负测；R-02/R-03。不得要求27项Fixture与生产对象一一匹配。
 - **失败、恢复与回滚：** 缺数据/资格显示空态或UNKNOWN；恢复重读真源；回滚仅撤HOME适配，不改L5/G5。
 - **HOLD/DEFER及解除条件：** HOME读模型/G5映射未证；D-02语义推荐DEFER。
 - **专业授权门：** 本轮不改API/读模型/DB/G5；后续须对应专业Owner授权。
@@ -6005,7 +6027,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 - **设计来源：** R4 HOME；HOME V1.1 §2/§9.1—9.4
 - **专业合同：** MHKA-02/03、KALC、API、PERSISTENCE
-- **当前工程事实：** 当前首页仍为门户/占位；六视角/Feed未接生产。
+- **当前工程事实（2026-12-20 main静态源码核验）：** 六视角/连续横向轨道与Demo舞台已存在；Live服务端摘要读取已接入G5 visual_stage，但逐卡TypedRef/Revision/来源/证据/资格/权利投影未形成，前端仍显式清空Live卡片。生产G5内容数量未重新查询。
 - **B2最终双轴裁决：** `ADAPT_EXTEND + REPLACE`
 - **施工边界与数据/API/事件/权限：** 仅局部替换门户主体为发现舞台；内容必须来自G-02合法读模型；不替换根壳、不新建内容真源。
 - **依赖与责任角色：** HOME Owner；依赖G-01/G-02/G-03/G-06及G5。
