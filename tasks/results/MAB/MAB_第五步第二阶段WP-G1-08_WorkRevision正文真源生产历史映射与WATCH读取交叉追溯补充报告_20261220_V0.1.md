@@ -1,6 +1,6 @@
 # MAB第五步第二阶段｜WP-G1-08 WorkRevision正文真源、生产历史映射与WATCH读取交叉追溯补充报告
 
-版本：V0.3｜日期：2026-12-20（UTC+8）
+版本：V0.4｜日期：2026-12-20（UTC+8）
 仓库/分支：xiezuojie03-web/mohen-agent-2.0 / main
 核验基线HEAD：9372b806590190879ec0d1450eeea4c8bd2db95e
 工作包：WP-G1-08｜STD-C09、STD-C13；STD-C11继承
@@ -9,7 +9,7 @@
 
 ## 1. 本轮结论
 
-**WP-G1-08当前状态：HOLD。**
+**WP-G1-08当前状态：READY_WITH_LIMITATIONS（MAB第二阶段设计/工程整改依据已形成；STC施工与生产验证限制保留）。**
 
 本轮继承2026-12-19既有审计，已于2026-12-20直接读取Supabase生产Schema、Migration Ledger及业务记录，并复核当前main代码和B3 V1.46；不重做全量Revision审计，不实施代码、Schema、Migration、权限、生产数据或部署变更。
 
@@ -18,7 +18,7 @@
 1. **规范性设计已明确：** B3 V1.46 §3.3 S-04及§11.5.10 S-04明确 publication.work_revisions 是正式WorkRevision正文真源；studio.work_revisions仅是Studio资格/发布封套和关联层，旧content/beats只能作为历史封套快照，不得成为第二正文真源。
 2. **当前代码差异已定位：** Studio正式资格准备会从Publication正文建立Studio封套并写入formal_revision_id；但WATCH发布列表及Admin已裁决列表仍从Studio封套读取content/title/beats，存在明确的正文读取职责偏差。
 3. **2026-12-20生产只读核验确认历史双链仍未建立：** studio.work_revisions有5行、publication.work_revisions有26行；按revision_id及work_id+revision_id精确匹配均为0，formal_revision_id非空0。三条PublicationSnapshot均关联Studio封套Revision，而不是Publication正式Revision。
-4. **HOLD继续成立：** 当前生产数据已足以确认问题；历史封套与正式Publication正文没有精确身份映射，WATCH/Admin仍有读取封套正文的代码路径，快照/指针关系不完整。MAB不修改生产数据，必须由STC-03/06按本报告定点整改后再验收。
+4. **本阶段依据准出成立：** 生产数据与代码差异已足以形成确定的整改目标和安全处理规则。5条无法精确映射的历史封套保持unbound并隔离，不弱匹配、不回填、不删除、不进入正式资格/发布/消费；WATCH/Admin正文读取归一、Snapshot/Pointer精确关联、历史GET/Restore、CAS/幂等及Migration差异均已定位到具体对象、代码/Schema落点、责任专业、禁止事项和验收判据。上述工程尚未实施及真实E2E未通过，属于MAB一次性交付后的STC施工/验证限制，不是MAB第二阶段未完成事项。
 
 本报告不把“设计目标明确”包装成“工程已经符合”，也不把2026-12-19历史生产快照冒充2026-12-20实时数据。
 
@@ -168,30 +168,42 @@ ST-08/ST-09历史生产数据与无隔离保护脚本fixture精确匹配；没�
 8. Admin已裁决列表从Publication正文读取；历史封套未关联时显示NOT_CONNECTED/HOLD。
 9. 验证失败、缺失、权限拒绝、超时和不一致均失败关闭，不返回伪成功。
 
-## 8. HOLD与解除条件
+## 8. 本阶段准出与交接后限制
 
-**HOLD对象：Studio历史Revision的正式正文映射、Studio封套资格绑定、Admin/WATCH精确正文消费及历史Restore的真实闭环。**
+### 8.1 MAB第二阶段已完成的依据工作
 
-解除条件：
-1. STC-03/06取得当前生产只读证据，确认当前Migration/Schema/数据/PublishedPointer状态；
-2. 对每条历史封套取得可追溯的精确formal_revision_id映射；无法映射的旧行明确隔离，不猜测回填；
-3. 由专业责任方按B3 V1.46完成唯一正文读取路径的定点实现/迁移设计，任何生产数据写入须另行授权；
-4. 完成历史GET、差异、Restore、CAS、幂等、刷新回读和新封套关联的真实测试；
-5. 完成Admin/WATCH同Revision读取、资格/权利/撤回复核和端到端验证；
-6. 若真实历史生产合同与B3规范目标发生不可调和冲突，再提交Owner/架构责任方正式裁决；目前不把明确的B3正文真源规则转交Owner重新选择。
+本工作包的MAB必做内容已经形成：
+1. 唯一正文真源、Studio资格封套职责及B3/Migration设计演变已明确；
+2. 当前代码中的WATCH/Admin正文读取偏差、Studio历史GET缺失、Restore字段不一致、Fork后封套绑定要求均定位到具体文件/API/服务；
+3. 生产历史数据现状已只读核验；无法精确映射的5条Studio封套明确采取unbound隔离，不进行弱匹配、回填、删除或伪造正式关联；
+4. SubmissionSnapshot、EditorialDecision、PublicationSnapshot、PublishedPointer、Withdrawal的身份关系和现有断点已明确；
+5. G1-08-A至G1-08-H已形成精确整改对象、目标、边界、责任/依赖、禁止事项、风险及验证/验收判据；
+6. STC-03专业实施责任、STC-05相关权利/发布责任、STC-06集成与真实验收责任已按既有责任链区分；不创建MAB施工任务号。
 
-本轮已执行Supabase生产只读核验，但未执行工程施工或生产写入。HOLD继续阻断上述Revision相关对象/动作，不阻断WP-G1-09/10中不依赖该链的设计依据收敛。
+### 8.2 交接后仍须实施/验证的限制
 
-## 9. 正式准出
+以下事项尚未在生产工程中完成，但不构成本工作包MAB依据缺口：
+- WATCH/Admin切换为Publication唯一正文读取源；
+- 历史GET、结构化差异、Fork/Restore、CAS/409、operation_id幂等和刷新回读实现；
+- 新Revision的Studio封套精确关联，以及SubmissionSnapshot/ReviewerDecision/PublicationSnapshot/PublishedPointer同一Revision身份链修复；
+- 5条unbound历史封套的隔离策略在实际代码/数据消费路径中落实；任何无法证明精确映射的旧记录继续隔离；
+- Migration Ledger与Schema执行来源的STC接手后只读核对。不得重跑旧Migration、补登记掩盖历史、弱匹配回填或未经授权写入生产数据；如确需工程变更，只能依据核实后的实际Schema形成前向、可审计、可回退的迁移方案，并另行取得所需授权；
+- WATCH资格、rights/purpose/consumer/scope、撤回拒绝消费以及Admin读取的真实正反向E2E。
 
-- WP-G1-08：**HOLD**。
-- 本阶段已完成：正文真源演变、Migration职责、代码读取差异、历史生产证据边界、精确整改落点、责任、依赖、验证方法和HOLD解除条件。
-- 未完成：当前生产数据映射、历史记录处置、真实Restore/比较/Watch消费验证。
-- 该包不能计入本阶段正式闭环；不得以本报告完成为由解除HOLD或宣告G1/G2组级准出。
+上述事项在一次性交付后由STC-03/05/06按原专业责任和既有授权实施、集成、回归与验证。MAB不提前派工、不分批交付、不跟踪施工进度，也不以施工结果作为第二阶段准出条件。
 
+### 8.3 仍然有效的动作级限制
+
+在STC完成并通过真实验证前：
+- 5条历史unbound封套不得用于正式资格、发布、历史恢复或公开消费；
+- 对无法解析到Publication正式Revision的对象必须显示NOT_CONNECTED/HOLD并失败关闭；
+- 依赖该身份链的Studio历史恢复/比较、MediaSelection写入、ADM-007比较、ADM-008发布/撤回闭环及WATCH精确消费继续受限；
+- 不得宣称当前生产链已PASS，不得用本报告的MAB准出结论代替工程验收。
+
+**工作包准出：READY_WITH_LIMITATIONS。** 本状态仅确认MAB设计与整改依据可交付，不代表代码、生产数据、Migration、部署或E2E已完成。
 
 ## 10. 2026-12-20生产只读复核补充
 
 观察时点：2026-12-20 17:54（UTC+8）。Studio Revision 5条、Publication Revision 26条，按revision_id及work_id+revision_id精确匹配均为0；formal_revision_id非空0。SubmissionSnapshot 5条、EditorialDecision 5条、PublicationSnapshot 3条、Withdrawal 1条。三条PublicationSnapshot引用Studio封套Revision而非Publication正式Revision。六条PublishedPointer均精确对应Publication正式Revision，但均无publication_id/studio_revision_id，且无一条与三条Snapshot精确匹配。
 
-生产Migration Ledger 50条，最新20261209140000；main存在20261123120000 Migration文件，但Ledger无该版本登记；Schema已有formal_revision_id及validated外键，Migration执行来源未闭合。当前main的WATCH和Admin读取仍存在Studio封套正文路径，Restore UI与Route字段不匹配。WP-G1-08继续HOLD；5条历史封套保持unbound/HOLD，不弱匹配、不回填、不删除。STC-03/06须完成报告§5、§8定点整改和真实E2E后重新准出。
+生产Migration Ledger 50条，最新20261209140000；main存在20261123120000 Migration文件但Ledger无该版本登记；Schema已有formal_revision_id及validated外键，执行来源未闭合。当前main的WATCH/Admin读取仍存在Studio封套正文路径，Restore UI与Route字段不匹配。该段仅记录真实工程与生产现状，不构成MAB HOLD：迁移来源差异按§8.2交接后只读核对及前向迁移原则处理；5条历史封套保持unbound隔离，不弱匹配、不回填、不删除。
