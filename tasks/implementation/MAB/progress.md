@@ -10172,3 +10172,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G5-03_历史空间证据S1-S5定点审查报告_20261220_V0.1.md；本批B3、报告、AUTHORITY_INDEX、CURRENT、progress同一原子提交。未运行当前E2E，未写生产数据，未向STC交接/派工/施工。
 - 状态：WP-G5-03 READY_WITH_LIMITATIONS；G5累计3/5，剩余2包；下一WP-G5-04。G1—G4累计22/22；G6/G7尚未核定分母。
 
+
+## 2026-12-20｜MAB第五步第二阶段WP-G5-04 EXP跨工作面接入、交接与返回定点审查
+
+- 起始main HEAD：d8e7ab175c1a273ef06e2cf6ebd4b7f6e039a9b0；PLAN V6.21；TASK_EXECUTION_PROTOCOL V0.8；G5范围报告V0.1；308项策略总表V0.2；B3 V1.61（Blob 14d323874d5c96b5674b8664b982aacb04de1407）。
+- 能力分母1项EXP-027；XWK连接分母4条：XWK-001 HOME→EXP、XWK-004 EXP→Studio、XWK-005 EXP→WATCH、XWK-008 WATCH→EXP。
+- XWK-004前序准入报告：tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百一十六批XWK-004_EXP_Studio分类纠偏及设计依据补充准入核验报告_20261218_V0.1.md（Blob b2018b66c558edc22db002dd8512e0aa2ad19384）；确认只审EXP源端，不重审Studio U0/G1目标端。
+- 当前代码证据：ExplorePage 72d3d87e035b855e830bf8d76d62bc1eb4611af4；ExploreWorkbench d03155de1620c57046b149f6f838a516daabc015；ExploreSession return route 825ddb37c4eb4e0a62a93285ac70dd96973e36eb；session POST ab46bbd67dcfcf750a37abbbdba7eb7e8b89e89a；StudioPage 2f6e4a0365518cb4661d5fb46aec7f83648f329b；StudioWorkbench 68369dce2026a6d193e994c1450b97eb5f8b9007；WatchGallery 51ba93eb8ba40059a040885e0b1949223c2c60a9；WatchPage 67a080089679d09e0ab78fcb378103b77810528a；ContextEnvelope/ReturnAnchor/TaskReceipt types 270a8e7bf99a74d9dd7b34fabc84a68c5217dc1c。
+- 工程差异：ExplorePage仅解析from=home/watch且来源对象硬编码DEMO；ExploreWorkbench的WATCH链接仅DEMO；Live WATCH相关探索入口disabled；StudioPage不解析EXP ContextEnvelope；EXP→Studio无Live入口；ExploreSession return API只返回origin_snapshot里的work_id，不含精确Revision/chapter；origin_snapshot写入无TypedRef/Revision schema校验。types.ts仅前端类型，不是权限凭证或运行能力。
+- C-08设计：新连接ID仅用于EXP→Studio U0；复用ContextEnvelopeV1/TypedRefV1/ReturnAnchorV1；用户明确发起和确认；只传用户选择的对象@Revision/source/evidence refs/问题范围；U0接收可编辑Brief草稿，只有用户确认目标/问题/范围并主动提交后才创建既有Project/ResearchTask；TaskReceipt只在真实Task创建后返回；目标端重核身份/项目权限/来源Revision/rights/qualification；ReturnAnchor只导航不授权；失效/取消/过期/拒绝不创建Task并返回EXP。
+- 边界：C-08不是X-05；不复用C-07/PD-05；不修改C-01/C-03；EXP-031仍CROSS_CUTTING_NO_SINGLE_MAPPING；不重审G1/G3/G4。
+- B3原位更新V1.61→V1.62：§3.7新增C-08，§11.4.10补齐EXP→Studio，§11.9增加旅程行；§10.9.4历史H2快照补充说明，避免旧API-018未接线事实被误读为当前main。
+- 处置：EXP-027 KEEP既有G-05合同，ADD C-08设计；无代码/API/Schema/Migration/RLS/GRANT/Runtime/部署修改，无测试运行，无生产写入。
+- 独立反向复核：能力1/1、XWK 4/4；C-08不创建新Mapping或HandoffReceipt；不自动创建Project/Task；ReturnAnchor/ContextEnvelope不是权限；没有把Demo交接认作Live；没有把EXP-031映射为X-05。
+- 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md；本批B3、报告、AUTHORITY_INDEX、CURRENT、progress同一原子提交。未向STC交接/派工/施工，未启动第三阶段。
+- 状态：WP-G5-04 READY_WITH_LIMITATIONS；G5累计4/5，剩余1包；下一WP-G5-05。G1—G4累计22/22；G6/G7尚未核定分母。
+

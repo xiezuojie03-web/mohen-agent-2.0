@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.61**
+- 内容版本：**V1.62**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -21,6 +21,7 @@
 - **V1.59（2026-12-20，MAB第五步第二阶段WP-G4-06）：** 在既有G-07 Mapping内定点补充GlobalSearch空结果/部分降级/错误状态区分、NotificationCenter现有cursor续页消费、通知异常显式重试及execution_receipts事件来源边界；刷新当前main工程事实和FE/API/Repository/Migration整改落点。保留GL-005生产证据HOLD；不新增搜索/通知服务、API、Schema/Migration、Role/Grant或事件总线，不修改代码、生产数据、Runtime或部署。
 - **V1.60（2026-12-20，MAB第五步第二阶段WP-G5-02）：** 在既有EXP §11.4.6/§11.4.7/§11.4.12原位补充EXP-023私有DiscoveryRecord A线设计；区分L7私有参与记录、Studio humanistic_insight工作资产、D04 L4 Finding/G4、PersonalSave与CandidateAccepted；明确不可变修订、证据引用、Owner私有权利、显式D04交接及不得自动晋级。同步刷新X-03当前Route Owner-only、Supabase explore_sessions RLS/Policy/GRANT/Migration Ledger事实。保留H-10/H-12；不新增Mapping/API/Schema/Migration/RLS/GRANT，不修改代码、生产数据、Runtime或部署。
 - **V1.61（2026-12-20，MAB第五步第二阶段WP-G5-03）：** 刷新X-04与§11.4.7/§11.4.12当前main工程事实：Live ExploreWorkbench已接入API-018并消费spatialEvidence；topic未传、visuals为空，S5原图叙事未得到当前Live证据；核验Supabase历史空间主张/关联/空间适用性为0、PostGIS未安装、H1/H2受控函数与角色权限边界。将旧UI未接API-018表述明确标记为历史快照；保留S1-S5既有启用门与H-18 PARTIAL/BLOCKED_REAL_DATA。无新设计、Mapping、API/Schema/Migration/RLS/GRANT或工程任务，不修改代码、生产数据、Runtime或部署。
+- **V1.62（2026-12-20，MAB第五步第二阶段WP-G5-04）：** 在既有G-05 ContextEnvelopeV1/TypedRefV1/ReturnAnchorV1/TaskReceipt合同内补充C-08（EXP→Studio U0，XWK-004）专属连接设计；明确EXP源端最小上下文、精确Revision/Source/Evidence引用、显式用户确认、Studio U0草稿与真实Task创建边界、幂等/失效/撤回/返回重核。更新§3.7、§11.4.10、§11.9；不新增Mapping/X-05，不复用C-07/PD-05，不改C-01/C-03或其他工作面责任。将§10.9.4旧H2快照中的API-018未接线描述标记为历史状态。EXP-031继续CROSS_CUTTING_NO_SINGLE_MAPPING。无代码/API/Schema/Migration/RLS/GRANT/Runtime/部署修改。
 - **V1.47（2026-12-20，MAB第五步第二阶段G3-01/W-01定点补充）：** 补齐WAT-011公开依据链、引用/quote/display分层权限、精确Revision绑定、失败关闭与私有原件隔离；将WAT-021映射至既有PublishedPointer撤回与G5/P08精准失效；明确W-05/G6个人数据责任及D-01复杂媒介DEFER。未新增Mapping、API、Schema/Migration、RLS/GRANT或生产对象；未修改业务代码、生产数据、Runtime或部署。
 - **V1.48（2026-12-20，MAB第五步第二阶段G3-02/W-02/W-03定点补充）：** 按mohen-cloud生产只读目录/迁移账复核更新watch_sessions现状；补齐WAT-019显式结束/完成分离、幂等回执、expected_version、session/device scope及旧行隔离目标；确认KAD1目标迁移未应用且不足以直接施工。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage、Runtime或部署。
 - **V1.49（2026-12-20，MAB第五步第二阶段G3-03/W-04定点补充）：** 按mohen-cloud生产只读Storage/资产/rights数据补齐WAT-020媒资缺失、权利未知、原件对象不匹配和UI降级依据；明确access_view/display/quote分层、同Revision回退与私有原件失败关闭。未修改业务代码、Storage配置、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
@@ -1227,10 +1228,15 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 - 本批只冻结兼容接口，不施工WATCH端能力。未来从WATCH进入EXP须传精确WorkRevision、chapterRef/播放时码、合法对象/来源引用和WATCH ReturnAnchor；返回时重验PublishedPointer、Revision、rights/qualification。
 - C-03仍归STC-05；不得为完成EXP自身能力而提前修改WATCH或创建第二进度/作品真源。
 
-**EXP→Studio / EXP→Personal Space**
+**EXP→Studio U0（C-08 / XWK-004；仅定义EXP源端）**
 
-- 只允许用户明确发起；传递最小已确认问题、对象/Revision、Claim/Source/Evidence引用、用户明确保存的认识及未决问题。
-- 不自动创建Project/正式作品，不自动写入个人兴趣/收藏/札记，不传递完整私聊历史、所有浏览轨迹或未授权媒资。目标工作面重新鉴权；相应Live能力按STC-03/04及专业授权门执行。
+- 用户明确发起后，复用G-05 ContextEnvelopeV1/TypedRefV1/ReturnAnchorV1；仅传递用户确认的问题/范围、对象@Revision、source/evidence refs和EXP返回锚点。
+- Studio U0只接收可编辑Brief草稿；只有用户明确确认研究目标、问题和范围并主动提交，才复用既有Project/ResearchTask链。进入U0或预览草稿不创建Project/Task；真实Task创建后才返回既有TaskReceipt。
+- ContextEnvelope/ReturnAnchor不是权限凭证；Studio目标端重新核验登录、ProductLevel、ProjectMembership/Role/Grant、来源Revision、rights/qualification。不得复用HOME→Studio的PD-05，不传完整EXP会话/Trail/Branch/Checkpoint或未确认Agent建议。C-08不新增API/Schema/Migration/RLS/GRANT，目标端实现不在本包重审。
+
+**EXP→Personal Space**
+
+- 只允许用户明确发起；不自动写入个人兴趣/收藏/札记，不传递完整私聊历史、所有浏览轨迹或未授权媒资。目标工作面重新鉴权；相应Live能力按既有Personal Space专业授权门执行。
 
 
 ##### 11.4.11 加载、空状态、异常、退出与响应式状态合同
@@ -3023,7 +3029,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - 当前WatchGallery.tsx有作品列表/选中作品阅读基础；未调用/api/watch/sessions，当前watch_sessions物理表缺少Owner和Revision，故Live进度保持HOLD。
 
 
-### 3.7 跨工作面旅程与唯一墨痕（C-01—C-07）
+### 3.7 跨工作面旅程与唯一墨痕（C-01—C-08）
 
 ##### C-01｜HOME→EXP
 
@@ -3104,6 +3110,23 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 
 **状态判定：** C-07设计合同已补齐；实际入口受GL-013 ProductLevel authority本地HOLD，Live HOME源卡当前为空；MAB第二阶段可形成完整设计/定点整改依据，不代表Studio入口运行PASS。
 
+
+##### C-08｜EXP→Studio U0（XWK-004 / EXP-027）
+
+- **连接身份与责任：** C-08是EXP→Studio U0专属连接ID，源端责任为EXP/STC-02，目标端复用既有Studio U0/G1；本节只冻结EXP源端输入与往返合同，不重审Studio U0目标端工程。C-08是跨工作面连接ID，不是308项能力Mapping，不是X-05。
+- **与相邻连接的边界：** XWK-001对应HOME→EXP/C-01；XWK-005对应EXP→WATCH/C-03；XWK-008对应WATCH→EXP/C-03；XWK-004对应EXP→Studio/C-08。C-01、C-03的既有合同保持不变；C-07是HOME→Studio且受PD-05约束，C-08不得复用或继承PD-05。
+- **触发条件：** 仅在用户于EXP明确选择“进入Studio起草研究Brief/以此对象开始研究”等动作并确认交接范围后发起。Agent建议、打开Studio、浏览停留、候选出现或自动推荐均不构成交接授权。
+- **最小上下文：** 复用G-05既有ContextEnvelopeV1，不新建Envelope类型。sourceSurface=exp、targetSurface=studio；actorRef为当前用户TypedRef；sessionRef可选且只作为会话引用；intent/purpose明确为studio_work；scope仅含用户本次确认的研究问题/范围；objectRefs为用户明确选择的对象TypedRef@Revision；sourceRefs/evidenceRefs仅含用户明确选择且可回查的TypedRef@Revision；returnAnchor为EXP安全站内ReturnAnchorV1；保留envelopeId、correlationId、contextVersion、expiresAt、invalidatedAt。禁止传递完整私聊历史、完整Trail/Branch/Checkpoint、未选择候选、原件字节、权限/Grant令牌或未授权个人数据。
+- **目标端行为边界：** Studio U0接收可编辑的Brief草稿上下文，用户可修改、补充或取消。进入U0、展示草稿、预览Envelope均不得自动创建Project或ResearchTask。只有用户明确确认研究目标、问题和范围并主动提交后，才复用Studio既有Project/ResearchTask创建链；真实Task创建成功后返回既有TaskReceipt。草稿不是TaskReceipt；不得新增HandoffReceipt或第二Task真源。
+- **来源谱系与Revision：** 所有object/source/evidence引用必须保留类型、精确Revision及来源工作面；目标端重新读取并核验对象存在、Revision仍有效、来源/证据未失效、权利/资格适用于本次研究目的。不得以标题/字符串/相似对象替代；Revision变化、来源撤回、资格失效或授权撤回时阻断交接，不得静默切换最新Revision。目标端来源谱系持久化复用其既有Task/Brief/AssetRevision合同；若既有合同不能承载，记录为后续专业差异并另行授权，不在本阶段新增表/字段/API。
+- **ReturnAnchor：** 使用现有ReturnAnchorV1字段：surface=exp、safe relative path、viewKey/cardId/cursor/scrollOffset、selectedRef精确TypedRef@Revision、panelState。ReturnAnchor只用于导航和恢复来源位置，不是身份凭证、权限、资格或Grant；Studio返回EXP时必须重新登录/核验来源Revision/rights。失效或过期时返回安全EXP入口并明确提示，不得恢复旧权限或自动选择相似对象。
+- **幂等与失败：** 使用Envelope已有correlationId/contextVersion处理重复提交；同一Envelope重试不得创建重复Project/ResearchTask。用户取消、目标端拒绝、过期、失效、权限/资格不足、Revision变化或网络失败时，不创建Project/ResearchTask；保留ReturnAnchor并返回EXP，显示明确原因和可继续动作。
+- **权限与隔离：** ContextEnvelope/ReturnAnchor均不是权限Token。Studio目标端必须独立核验登录、ProductLevel适用状态、ProjectMembership/ProjectRole/Grant、目标对象权限及来源/证据rights/qualification；不得从EXP Owner身份、Operator身份、Session或ReturnAnchor继承目标权限。未确认的Agent建议不得进入正式Brief来源。
+- **不准入：** 不创建新的Studio入口、Project/ResearchTask API、HandoffReceipt、ContextEnvelope、ReturnAnchor、Schema/Migration/RLS/GRANT或Runtime；不自动写Studio资产/正式知识；不改变C-04发布链；不将EXP私有会话整体写入Studio。
+- **与EXP-031的关系：** EXP-031仍按CROSS_CUTTING_NO_SINGLE_MAPPING处理，不创建X-05或任何替代Mapping；C-08只覆盖本条EXP→Studio明确旅程。
+
+**状态判定：** C-08设计补充完成；当前Live EXP→Studio交接未接通，属于已披露工程差异，不阻断MAB第二阶段设计审查准出；目标端Studio U0/G1不在本包重审范围。
+
 ---
 
 ##### 3.8 M5与身份权限专业施工边界（M5-01—M5-03、AUTH-01—AUTH-02）
@@ -3142,6 +3165,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 | HOME→EXP | perspectiveKey、cardId、typed objectRef、revision、sourceRefs、evidenceRefs | 原视角、原cardId、轨道位置、选中状态 |
 | HOME→WATCH | workId、revisionId、publishedPointerId、rights/qualification状态 | 原HOME卡片与轨道位置 |
 | EXP↔WATCH | explorationSessionId、focusRef、evidenceRefs、workId、revisionId、chapterRef | 原探索Focus、trail位置、章节位置 |
+| EXP→Studio U0（C-08） | 用户确认的ContextEnvelopeV1：actor/session refs、intent/purpose/scope、精确object/source/evidence TypedRefs@Revision | EXP ReturnAnchorV1（安全站内路径、selectedRef@Revision、view/card/cursor）；目标端重新鉴权；仅用户确认提交后创建既有Task并返回TaskReceipt |
 | Studio→Admin→WATCH | projectId、workId、workRevisionId、submissionSnapshotId、decisionId、publishedPointerId | Studio交付阶段/作品修订，或Admin任务详情 |
 | WATCH↔Personal Space | workId、revisionId、chapterRef、playhead、watchSessionId、明确的personalAction | 原作品/章节/进度 |
 | 任一工作面→MoHen | activeSurface、typedRefs、session/task refs、purpose、scope、returnAnchor | 原工作面、原对象和原视图状态 |
@@ -6874,6 +6898,8 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 **H-18后续责任与关闭条件：** EXP/Knowledge/Data/API/Persistence/Security专业Owner负责真实来源、数据填充、主张—证据关系、空间适用性和权利/资格；MHKA-03/05及空间数据专业Owner负责方法、有效范围、控制依据、空间参考、精度/不确定性和验证责任。真实材料和责任明确后，才评估必要物理字段、写入/采集服务、PostGIS/几何验证/投影需求；每项变更另经专业合同与Owner授权。完成真实数据正向验证后方可解除H-18。禁止补造坐标/控制点/精度/历史边界，禁止强制套合，禁止擅自安装PostGIS、新增Schema/GIS服务或回填生产数据。
 
 ##### 10.9.4 七项准出标准最终验收
+
+**历史快照说明（2026-12-03）：** 本节中的“ExploreWorkbench尚未接入API-018/空间面板UI接线尚未实施或运行”仅记录当时H2验收时的main状态，不代表当前main。当前Live API-018接线与空间面板状态见§6.1 X-04及§11.4.7的2026-12-20当前main刷新；历史H2测试结果仍只证明隔离Fixture/权限探针，不证明当前Live UI E2E或生产空间数据正向PASS。
 
 | 七项准出标准 | 最终结果 | 真实证据与判断 |
 |---|---|---|
