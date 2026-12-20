@@ -10011,3 +10011,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 原子成果/状态提交：`8506cc78300d5c40cf998083730c71ecbdeab13f`；定点历史事实与状态语义补正提交：`2b90fc3ec4d8cb275b727f5fda3d70c276d38f81`。
 - 限制：未查询当前生产G5逐卡记录；HOM-001/HOM-002限制保持NOT_VERIFIED；未运行测试/真实E2E；未修改业务代码、API、Schema/Migration、RLS/GRANT、Storage、生产数据、Runtime、Provider或部署。第三阶段未启动，未向STC交付/派工/施工。
 - G4状态：WP-G4-01 READY_WITH_LIMITATIONS，1/6完成、HOLD=0；下一任务WP-G4-02。G4-02至G4-06按既定顺序连续推进，随后按PLAN V6.21核定G5—G7。
+
+
+## 2026-12-20｜MAB第五步第二阶段 WP-G4-02 HOME多视图/多尺度/推荐/附近线索准出
+
+- 起始main HEAD：`7168649e2c8941649eff6b8c9ea0df72382109f2`；PLAN V6.21、TASK_EXECUTION_PROTOCOL V0.8、成果标准V1.3。G1/G2/G3及WP-G4-01直接继承，不重审。
+- 适用范围：HOM-005、HOM-006、HOM-007、HOM-008；四项均完成本阶段设计依据、当前main工程差异、定点整改依据、专业责任/依赖/限制/验收判据和工作包内交叉复核。
+- B3原位更新：V1.53→V1.54，Blob SHA `aee02bfd130fb536310a87e3625ca6933fb3a3dd`。在既有§11.3.2/§11.3.3/§11.3.6/§11.3.7内补充：六主题策展视角与空间/时间/关系知识视图区分；同一typed object@revision跨视图上下文；CARD_PATTERN视觉多尺度与语义层级图导航区分；策展发现/明确情境候选/确认兴趣个性化三类；对象关联/地理邻近/历史空间关系三类；位置权限与PersonalDataGrant分离；失败关闭及专业责任。
+- 新增唯一稳定条款ID：`B3-CL-HOME-NEARBY-001`，登记于B3 §0.4，正文在§11.3.3；未新建平行规范/章节/矩阵。恢复§10.1旧B3 V1.1自检表的2026-12-11历史快照行，当前工程事实只在§11.3.5和WP-G4-01/02报告引用。
+- 正式报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md`，Blob SHA `71f689405023eba7f5e65965f84dfb390e20c868`；状态READY_WITH_LIMITATIONS。
+- G4范围报告正文V0.4，Blob SHA `7fd040bd3bfe52f5ddbdd05099154309ddaa3ab8`；G4六包累计2/6完成，HOLD=0，下一包WP-G4-03。CURRENT Blob SHA `174ff01ef5c3ee5d1e41142a0c8d0721020dfb4a`；AUTHORITY_INDEX Blob SHA `1b46a00e9b2d8d2076166509f042ba9b2c5447fc`。
+- 成果与状态原子提交：`00041efcf47280abadca763eb347519e1e4abbfe`。
+- 关键限制：D-02自动语义推荐保持DEFER；PersonalDataGrant默认DENY；H-18空间证据真实数据限制保持；未读取设备/浏览器位置、未查询生产空间/个人数据、未启用推荐服务、未运行测试/E2E、未修改代码/API/Schema/Migration/RLS/GRANT/Storage/PostGIS/Provider/Runtime/部署。第三阶段未启动，未向STC交付/派工/施工。
+- G4状态：WP-G4-01、WP-G4-02均READY_WITH_LIMITATIONS；2/6完成、HOLD=0；下一任务WP-G4-03｜HOME跨工作面源端适配定点审查。
