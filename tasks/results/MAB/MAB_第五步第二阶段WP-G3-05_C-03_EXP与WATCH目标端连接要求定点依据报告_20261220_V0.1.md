@@ -12,19 +12,19 @@ C-03完整双向运行验收不在本包范围；STC-02拥有EXP来源/Focus/Sou
 
 ## 2. 权威依据
 
-PLAN V6.21 §4.2—§4.3、§5.2、§10；成果标准V1.3 §10；TASK_EXECUTION_PROTOCOL V0.8；B3 V1.51 C-03/§11.9.1—§11.9.2；第一阶段步骤1.4 XWK-008 B线定点整改准入报告（2026-12-19，Blob SHA `b76a3a12a13b26a1d3d742dc28c1c60a89edbfc1`）；WATCH规范V1.1；EXP规范V1.0；G-05 ContextEnvelope/TypedRef/ReturnAnchor/Receipt合同；G1/G2 WorkRevision/PublishedPointer与G5资格/rights合同。
+PLAN V6.21 §4.2—§4.3、§5.2、§10；成果标准V1.3 §10；TASK_EXECUTION_PROTOCOL V0.8；B3 V1.51 C-03/§11.9.1—§11.9.2；第一阶段步骤1.4 XWK-008 B线定点整改准入报告（2026-12-19，Blob SHA `e0a55a5cd28096a0da21486aa89e10e794d3a216`）；WATCH规范V1.1；EXP规范V1.0；G-05 ContextEnvelope/TypedRef/ReturnAnchor/Receipt合同；G1/G2 WorkRevision/PublishedPointer与G5资格/rights合同。
 
 ## 3. 当前main工程证据
 
 | 文件 | Blob SHA | 当前事实 |
 |---|---|---|
-| `apps/web/app/watch/page.tsx` | `31a10cfd2a24f4c7e4e6d3b7d0c9df87dbe6cc74` | 解析URL并调用parseWatchEntry；将入口上下文交给WatchGallery |
-| `apps/web/lib/watch-entry.ts` | `5bda2bb2dd26c977f9c82d4a54c3a6b0b93c60c1` | 支持home/explore/watch/admin来源类型；校验UUID/Demo引用、同站ReturnAnchor和安全fallback |
+| `apps/web/app/watch/page.tsx` | `67a080089679d09e0ab78fcb378103b77810528a` | 解析URL并调用parseWatchEntry；将入口上下文交给WatchGallery |
+| `apps/web/lib/watch-entry.ts` | `25053cf98c53058c846d857c291f152d3f13c5a7` | 支持home/explore/watch/admin来源类型；校验UUID/Demo引用、同站ReturnAnchor和安全fallback |
 | `apps/web/app/watch/WatchGallery.tsx` | `51ba93eb8ba40059a040885e0b1949223c2c60a9` | Live related exploration入口disabled；目标端根据当前合格目录匹配精确Work/Revision |
 | `apps/web/app/watch/WatchDemoGallery.tsx` | `ff04b1f8dffb4850b6f1b78b64ac77de678a5f27` | Demo构造/explore?from=watch与Demo对象参数，不是真实Live引用 |
-| `apps/web/app/explore/page.tsx` | `72d3b6a6c8bdc51a3b9e7f0b0a1a20a8f0c0a0a0` | 解析from=watch等参数，但当前对象引用dataMode固定DEMO |
-| `apps/web/app/explore/ExploreWorkbench.tsx` | `d1bb1d38a1a0f72a6d45b07f1bb9f91d1c93e7b1` | 消费Demo origin/returnAnchor，不接Live WorkRevision |
-| `apps/web/app/components/HomeDiscoveryStage.tsx` | `2b2f0e2d1d8c0f7c9a0b4d7e6f8c1a2b3c4d5e6f` | Live cards为空；Demo路径才构造from=home WatchHref |
+| `apps/web/app/explore/page.tsx` | `72d3d87e035b855e830bf8d76d62bc1eb4611af4` | 解析from=watch等参数，但当前对象引用dataMode固定DEMO |
+| `apps/web/app/explore/ExploreWorkbench.tsx` | `d03155de1620c57046b149f6f838a516daabc015` | 消费Demo origin/returnAnchor，不接Live WorkRevision |
+| `apps/web/app/components/HomeDiscoveryStage.tsx` | `76833f4e1f0047ea182af0cc3b24fb3372cfef12` | Live cards为空；Demo路径才构造from=home WatchHref |
 
 ## 4. 当前C-03状态与差异
 
