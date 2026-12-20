@@ -312,3 +312,30 @@ Supabase目录核验发现以下五张Studio表RLS关闭：studio.work_revisions
 - H-18应用运行角色不能直接SELECT `world.historical_space_claim_evidence`，但可EXECUTE `world.read_historical_space_evidence(text)`；函数所有者为postgres，底层关联数据不向应用角色直接开放。
 - 以上真实用户正向测试使用一次性隔离数据库，不使用生产用户或生产通知数据。生产数据库没有通知记录；未执行生产数据回填。
 - H2证据：H2报告§3—§6；隔离HTTP运行47089622117；生产角色只读探针见H2报告§5。
+
+
+## 14｜项目Owner、管理岗位与内容使用者权限治理
+
+### 14.1 身份与授权模型
+- Project Owner是项目归属主体及最高保留治理权责，不是日常管理操作岗位；可兼任管理岗位，也可授权其他主体承担管理岗位。
+- Management Role/GovernanceGrant表达管理权限，须明确grantee、project/scope、allowed_actions、purpose、有效期、授权来源和撤回方式。角色名只是岗位分类，实际权限以有效Grant为准。管理人员不因此成为Owner。
+- Content User是研究、认识、创作、浏览等内容活动身份；Creator是创作/投稿场景身份，不是管理岗位。内容活动不自动生成GovernanceGrant。
+- 一个账户可兼任多个岗位；每次请求仍按活跃身份、项目、对象、动作和有效授权独立鉴权。ProductLevel、Account、Project Membership、GovernanceGrant、Owner关系不得互相替代。
+
+### 14.2 Owner专属权责与可委托管理权限
+Owner保留项目所有权转移、管理Grant授予/调整/收回、转授权边界设置及项目级重大政策/架构/风险裁决。可按实际岗位组合授予：账户/用户状态管理、成员与普通角色管理、内容审核、正式发布、发布撤回/处置、日常运营、项目配置/治理、审计查询。权限域可独立配置，不要求一项权限对应一个角色。全局平台配置权不得从单个项目Owner身份自动继承，必须独立授权。
+
+### 14.3 审核、发布、撤回及职责制约
+- 内容审核、正式发布、发布撤回是不同动作权限，可分别授予；Owner不必亲自执行。
+- 同一管理人员可兼任普通内容审核与发布；高风险政策、利益冲突、作者自审、专业Gate、法律/合同或明确Owner政策要求时才强制独立复核。
+- 作者不得审核自己的作品。ReviewerDecision、Owner保留决定、专业Gate决定、Operator发布/撤回动作分别记录，任何一方不得代签另一方。
+- OwnerReleaseConfirmation不是所有作品发布的默认普遍前置条件。仅当有效产品政策明确将某项责任保留给Owner时才触发；缺少该确认只阻断对应保留事项。
+- 撤回/处置可由具备相应权限的管理人员执行；涉及Owner专属保留事项、跨项目/全局政策或不可逆风险时升级Owner。
+
+### 14.4 授权生命周期、审计与失败关闭
+授予/变更/撤回授权必须校验当前Owner或被明确授权的委托授权主体；默认禁止自我提升、越权转授或扩大scope。每次管理动作追加记录真实Actor、authority_ref、project/object/revision、action、reason/evidence、policy_version、idempotency_key、时间和结果。授权撤回、岗位撤任、账户停用、成员关系变化或Grant到期后，敏感请求重新读取当前状态；旧Session/旧角色声明不得继续授权。授权真源不可用或审计写入失败时，特权动作失败关闭。
+
+### 14.5 设计与运行状态分离
+本节是当前统一设计合同，不表示Admin UI、API、Grant数据模型、RLS/GRANT、会话撤权或生产审计已经完整实现。工程落地仍须按MHKA-05及API/PERSISTENCE合同和独立授权施工。
+
+来源：MHKA-00 §2.1；MHKA-02 §15.4；Owner 2026-12-16岗位—权责—账户正式决策；B3 §11.6.4—§11.6.6。
