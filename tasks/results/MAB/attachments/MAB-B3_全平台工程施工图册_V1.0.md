@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.49**
+- 内容版本：**V1.50**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -21,6 +21,7 @@
 - **V1.47（2026-12-20，MAB第五步第二阶段G3-01/W-01定点补充）：** 补齐WAT-011公开依据链、引用/quote/display分层权限、精确Revision绑定、失败关闭与私有原件隔离；将WAT-021映射至既有PublishedPointer撤回与G5/P08精准失效；明确W-05/G6个人数据责任及D-01复杂媒介DEFER。未新增Mapping、API、Schema/Migration、RLS/GRANT或生产对象；未修改业务代码、生产数据、Runtime或部署。
 - **V1.48（2026-12-20，MAB第五步第二阶段G3-02/W-02/W-03定点补充）：** 按mohen-cloud生产只读目录/迁移账复核更新watch_sessions现状；补齐WAT-019显式结束/完成分离、幂等回执、expected_version、session/device scope及旧行隔离目标；确认KAD1目标迁移未应用且不足以直接施工。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage、Runtime或部署。
 - **V1.49（2026-12-20，MAB第五步第二阶段G3-03/W-04定点补充）：** 按mohen-cloud生产只读Storage/资产/rights数据补齐WAT-020媒资缺失、权利未知、原件对象不匹配和UI降级依据；明确access_view/display/quote分层、同Revision回退与私有原件失败关闭。未修改业务代码、Storage配置、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
+- **V1.50（2026-12-20，MAB第五步第二阶段G3-04/W-05/C-05定点核对）：** 按当前main修正W-05旧工程事实：Personal API/Repository已存在，但Live WATCH Adapter仍NOT_CONNECTED；明确STC-04 Personal/Grant真源与STC-05 WATCH Adapter责任、XWK-009 B线准入边界及WAT-014/015/016/018未准入状态。未新增Personal API/Repository/Schema/Grant或业务代码。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -2739,16 +2740,16 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 
 ##### W-05｜用户主动收藏、札记与继续体验
 
-- **Mapping/最终裁决：** W-05；`NEW_ENGINEERING + ADD`；H-14/H-15。
+- **Mapping/最终裁决：** W-05；`NEW_ENGINEERING + ADD`仅指STC-05 WATCH→Personal Adapter/C-05连接，不代表重建Personal服务；H-14/H-15。
 - **设计来源：** R4 WATCH；WATCH规范V1.1 §4/§9.3；Personal Space规范V1.1 §8。
 - **专业合同：** SECURITY §12.2、API §10.1/§10.6、PERSISTENCE §6.1/§6.4、EXPERIENCE。
-- **当前工程事实：** WatchSession仅为WATCH侧局部进度对象；Personal页面只有静态五种行为契约，没有Personal Save/Note/Resume Repository/Service/API。/api/auth/me不是个人领域API。
-- **施工处理：** 只记录用户明确收藏、主动札记、显式继续体验；复用WorkRevision引用及个人空间唯一数据合同；新增服务只能在P-02/H-09授权后接线，不复制正文/进度真源。
+- **当前工程事实：** Personal Save/Note/Collection API与Repository已存在；`personal-api.ts`提供可信Session、TypedRef、Owner防覆盖、幂等键和no-store边界；但`personal-behavior-contract.ts`仍将所有watchEndpoint标记为NOT_CONNECTED，Live Watch收藏/札记/继续体验按钮disabled，Demo只写demoPersonalRepository。Personal API存在不等于C-05接通或W-05通过。
+- **施工处理：** 只允许STC-05接入现有STC-04正式Personal行为服务；不得新建Personal API/Repository/Schema/Grant或复制Personal真源。仅在用户明确动作、STC-04服务/Grant/Principal/Owner/Revision门通过后接线；复用WorkRevision TypedRef、精确Revision、chapterRef和安全ReturnAnchor。WAT-014/015/016/018当前无A/B/C实施任务，不得据此新增Live按钮或个人行为功能。
 - **数据/API/事件/权限：** 用户主动行为必须有明确事件/回执；观看/停留本身不等于兴趣；保存源对象typed ref和精确Revision；PersonalDataGrant默认DENY。
-- **依赖/责任：** WATCH/Personal Space Owner；依赖P-02/P-03/H-14/H-15。
+- **依赖/责任：** STC-04拥有Personal Save/Note/Resume服务、PersonalDataGrant、Principal/Owner/Revision与Receipt；STC-05仅拥有WATCH Adapter/C-05连接。依赖P-02/P-03及H-09/H-10/H-14/H-15；W-02工程门未通过前不得把playhead/WatchSession转换为Personal Resume。
 - **验收/回归：** 用户主动点击才写入；取消收藏/撤回札记有回执；幂等；目标端重验权限；无隐式兴趣推断；R-10/R-11。
 - **失败/恢复/回滚：** 未登录/无Grant不写；跨Owner拒绝；Revision变化后指向原精确对象并可显示失效；撤权后不可继续读；回滚关闭个人行为接线。
-- **HOLD/DEFER：** H-14/H-15保持HOLD。
+- **HOLD/DEFER：** H-09/H-10/H-14/H-15保持HOLD；WAT-014/015/016/018无A/B/C任务准入；XWK-009仅B线WATCH Adapter要求准入，不代表Personal Live接通。
 - **专业授权门：** 不新增个人API/表/权限；需Personal Space/Security/API/Persistence及阶段C授权。
 
 ##### 11.7.5 WATCH｜watch_sessions目标结构与两条历史记录隔离
