@@ -7,7 +7,7 @@
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.67（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.68（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
 - G1/G2准出矩阵：正文V2.3。
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。
@@ -92,12 +92,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 下一步：按PLAN V6.21/CP-5 V2.1核定G7范围和真实工作包分母；不启动第三阶段或STC交接。
 
 
-## G7范围与当前执行状态（2026-12-20；WP-G7-04已准出）
+## G7范围与当前执行状态（2026-12-20；WP-G7-05已准出）
 - G7按CP-5六类共享工程对象冻结6个工作包：Migration、生产角色/成员关系、RLS/GRANT/Policy/函数ACL、Storage/备份恢复、Runtime身份/连接工厂/Cloud Executor、Vercel部署源包。
 - 主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；XWK-014按G6消费者端/G7平台身份底座分责，不重复计数；无新能力ID/Mapping。
-- WP-G7-01至WP-G7-04均READY_WITH_LIMITATIONS，G7累计4/6；WP-G7-05、WP-G7-06未完成。Migration来源未决继承WP-G7-01，不重开。
-- WP-G7-04生产核验：mohen-private-originals private、versioning DISABLED、lifecycle NULL；private_originals 97条（91 verified/6 pending），verified中8条匹配Bucket对象key+size，83条未匹配；8个对象无SHA metadata，ETag不能代替SHA；Storage对象表RLS enabled/0 Policy，service_role BYPASSRLS；WAL归档活动不证明PITR/Restore Point，历史DB restore drill不包含Storage对象字节。
-- B3正文V1.67已在§11.8.7.2原位刷新；G7范围报告：tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md。
+- WP-G7-01至WP-G7-05均READY_WITH_LIMITATIONS，G7累计5/6；WP-G7-06未完成。Migration来源未决继承WP-G7-01，不重开。
+- WP-G7-05生产核验：Producer/Worker/Gate LOGIN角色分离；当前无mohen_%活动Session。Cloud Executor父控制面通过通用queryRows/DATABASE_URL直接更新control.production_runs，但无合格最小写角色/受控函数；DATABASE_URL与启用开关未在返回项目环境清单中观察到。17条cloud_dispatch中15条已claim，最新claim 2026-12-09；68条RUNNING均无finished_at，最晚started_at 2026-11-13。
+- Vercel环境清单101条总记录、37条production target、15条readable-secret标记；响应含截断警告，未解密Secret。最后READY部署commit 7c301d，生产别名仍指向该部署；Cloud Executor相关代码与当前main一致，当前main未部署。
+- B3正文V1.68已在§13.5、§13.6.1、§13.8原位补充；Cloud Executor运行态和Gate资格保持NOT_VERIFIED。
+- G7范围报告：tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md。
 
 
 ## 2026-12-20｜G7 WP-G7-02生产身份与角色映射审查
@@ -136,3 +138,18 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G7-04_Storage原件对象映射与备份恢复定点审查报告_20261220_V0.1.md；READY_WITH_LIMITATIONS。
 - 未执行Storage GET/上传/删除、原件恢复、数据库恢复、Schema/Migration/RLS/GRANT/Policy/环境变量或部署变更。
 - G7累计4/6；下一包WP-G7-05 Runtime身份、连接工厂与Cloud Executor。
+
+
+## 2026-12-20｜WP-G7-05 Runtime身份、连接工厂与Cloud Executor生产核验
+
+- 起始HEAD：c1c0b7a3e478fbe6a7262bc9f962ac1900e0e61a；生产数据库mohen-cloud / fwrhxddcpkibsnmddcfl / PostgreSQL 17.11；Vercel项目mohen-agent-2-0。
+- 依据：G7范围核定报告WP-G7-05；B3 §13.5/§13.6.1/§13.8；SECURITY_ACCESS_CONTRACT §12/§14；cloud-execution-readiness、cloud-production-server/runtime、Producer/Worker/Gate连接工厂。
+- 生产角色：mohen_m5_worker_login LOGIN/NOINHERIT，可SET app_runtime/private_worker；mohen_m5_producer_login LOGIN/INHERIT，仅继承mohen_producer；mohen_gate_signer_m5_machine独立。均未观察到SUPERUSER/BYPASSRLS；当前无mohen_%活动Session。
+- control.production_runs RLS enabled、Owner postgres，仅GateSigner机器SELECT；app_runtime/Producer/Worker/RunnerReader均无UPDATE。当前无claim/hold SECURITY DEFINER函数。Cloud Executor父控制面通过queryRows/DATABASE_URL直接UPDATE claim/hold；node-pg-client路径没有SQL只读命令限制，形成控制面写身份缺口。禁止以postgres/supabase_admin补足。
+- Vercel环境清单101条总记录、37条production target、15条readable-secret标记；响应有数组截断警告，未解密Secret。可见Cloud Executor URL/Credential、Producer/Worker URLs/Passwords、Gate Machine URL、Authority/Gate配置；DATABASE_URL、MOHEN_CLOUD_EXECUTION_ENABLED、Private Storage/Original Bridge配置未在返回记录观察到，部署级环境快照未取得。
+- 最后READY生产部署commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1，别名mohen-agent-2-0.vercel.app仍指向该部署；Cloud Executor相关代码与当前main Blob SHA一致；当前main未部署。最近30分钟无route runtime logs，最近7天无route runtime errors；不能据此宣称运行成功。
+- production_runs共152条；17条cloud_dispatch、15条已claim（14 HOLD/1 PASS），最新claim 2026-12-09 20:02:56 UTC；68条RUNNING均无finished_at，最晚started_at 2026-11-13。未自动修改Run状态。
+- B3原§13.5、§13.6.1、§13.8定点补充至V1.68；不新增平行规范。Cloud Executor父控制面必须改用独立最小身份或受控函数；configuration_ready不等于runtime_verified，Gate qualification保持NOT_VERIFIED。
+- 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G7-05_Runtime身份连接工厂与CloudExecutor生产核验报告_20261220_V0.1.md；READY_WITH_LIMITATIONS。
+- 未修改生产代码、数据库、Schema/Migration、RLS/GRANT、环境变量、部署或Run状态；无Owner产品决策待办。
+- G7累计5/6；下一包WP-G7-06 Vercel部署源包与部署安全。

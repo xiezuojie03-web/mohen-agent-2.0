@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.67**
+- 内容版本：**V1.68**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -5925,6 +5925,14 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 
 **逐表准出记录模板（每张表单独一行证据，不得合并）：** 实际列/约束/外键；RLS enabled/forced；现有Policy名称/角色/表达式；Schema USAGE；表级SELECT/INSERT/UPDATE/DELETE；函数EXECUTE及函数Owner；调用Route/Repository；合法Owner正例；匿名/跨Owner/跨Project/禁用账户/撤权负例；Gate/Execution/Operator最小权限；回滚与业务连续性。任何一项缺证据均为NOT_VERIFIED。以上生产安全修复仍需STC-00专业责任和独立Owner授权；本轮未执行任何SQL、DDL、GRANT或Policy变更。
 
+
+**Cloud Executor control-plane权限补充（2026-12-20，WP-G7-05）：**
+
+- `control.production_runs`当前RLS enabled、FORCE RLS=false、Owner为postgres；仅`mohen_gate_signer_m5_machine`存在SELECT Policy/SELECT权限；mohen_app_runtime、mohen_private_worker、mohen_producer、mohen_runner_reader_v2及现有Worker/Producer LOGIN均无该表UPDATE权限。当前未发现control Schema中专门的production_run claim/hold SECURITY DEFINER函数。
+- 现有`apps/web/app/api/internal/production-execute/route.ts`将通用`queryRows`注入Cloud Executor；`cloud-production-server.mjs`的claimCloudProductionRun、holdRun和readTerminal通过该接口直接UPDATE/SELECT control.production_runs。`queryRows`在Vercel使用`node-pg-client.mjs`的DATABASE_URL连接；该路径虽被定义为只读消费连接，但没有SQL只读命令限制。当前Vercel项目级环境变量清单未返回DATABASE_URL，且数据库角色权限中没有合格的最小控制面写角色。不得以postgres/supabase_admin补足。
+- **目标合同：** Web通用DATABASE_URL仅用于只读消费；Cloud Executor的run claim/read/hold必须使用独立最小控制面身份，或使用经固定search_path、严格调用者身份、精确run_id/architecture_generation/research_intent/scope/input_digest/status/claimed_at条件约束的SECURITY DEFINER函数。不得把GateSigner、GateReader、Producer、PrivateWorker或普通app_runtime角色直接升级为Cloud Control写角色；不得授予整表宽泛UPDATE。
+- claim仅能对已登记、状态RUNNING、摘要/范围完全匹配且尚未claim的单一run执行；hold/terminal只能更新同一run且遵循幂等与状态机；readTerminal只读。函数Owner、ACL、PUBLIC EXECUTE、search_path和审计必须纳入§13.5核验。
+
 ##### 13.6 Agent Runtime与M5真实执行接线
 
 **现有能力必须保留（2026-12-11当前事实）**
@@ -6024,6 +6032,16 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 
 **验收：** 至少以真实Owner测试账户创建一条真实ResearchTask，核对DB任务、事件、Brief Asset、Checkpoint、生产Run（若授权）、Delegation/ExecutionReceipt（若实际发生）、Host TaskReceipt与ReturnAnchor逐项同源；跨Owner读取必须拒绝；未知提交结果必须可对账；Demo/Live网络隔离必须保持。Host Live Runtime未接通前G-04/G-05/C-06仍FAIL，不得因本节合同写入而升级状态。
 
+
+**Runtime身份与Cloud Executor补充（2026-12-20，WP-G7-05）：**
+
+- Producer与Private Worker必须使用独立TLS连接URL，并在实际连接后核验`current_user`、`session_user`、LOGIN、角色成员关系、SET能力、SUPERUSER/BYPASSRLS及危险继承；仅配置URL/角色名不构成身份验证。
+- 当前生产角色结构：`mohen_m5_producer_login` LOGIN/INHERIT，仅继承mohen_producer；`mohen_m5_worker_login` LOGIN/NOINHERIT，仅可SET mohen_app_runtime与mohen_private_worker；Gate signer机器身份独立。上述角色均未观察到SUPERUSER/BYPASSRLS。代码中的assertProducerIdentity与assertPrivateWorkerIdentity已实现相应实际身份检查；Gate连接由withIndependentGateConnection独立校验。
+- Cloud Executor POST必须同时满足`MOHEN_CLOUD_EXECUTION_ENABLED=true`、内部Credential、完整配置预检；缺失即503。生产GET不得作为执行探针；GET探针仅限Preview。配置诊断`configuration_ready`不等于`runtime_verified`，Gate qualification未获独立真实证据前必须保持NOT_VERIFIED。
+- Runner子进程只接收Producer与Private Worker专用URL及必要服务端凭证；不得继承Web通用DATABASE_URL、Gate数据库/签发凭证、SUPABASE_SERVICE_ROLE_KEY或其他高权限Secret。当前代码已实现Gate凭证剔除及子进程环境白名单；控制面claim/hold连接仍须按上款独立收敛。
+- 2026-12-20生产观察：mohen_% LOGIN无活动数据库Session；control.production_runs共152条，其中68条RUNNING且finished_at为空（最晚started_at为2026-11-13）；17条带cloud_dispatch，15条已claim（14 HOLD、1 PASS），最新claim为2026-12-09 20:02:56 UTC。该数据不证明当前Cloud Executor仍在运行。
+- Vercel生产别名mohen-agent-2-0.vercel.app仍指向最后READY部署commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；当前main未部署。production-execute route、cloud-production-server、cloud-production-runtime、cloud-execution-readiness、node-pg-client、Producer/Worker身份代码在该READY部署与当前main的Blob SHA一致。当前无本轮部署或运行时调用证明。
+
 ##### 13.7 组件、状态和调用依赖
 
 每个页面组件必须声明：
@@ -6051,6 +6069,14 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 - Demo不需要生产密钥、付费模型或Provider凭证；任何Demo操作都不能调用外部模型。
 - Live运行所需环境变量必须在部署前逐项列出名称、用途、必需/可选、服务端/客户端范围；不得输出密钥值。
 - 缺失环境变量显示CONFIGURATION_HOLD，不得回退到Demo或伪造成功。
+
+
+- `DATABASE_URL`属于Web只读消费连接，不得用于Cloud Executor的claim/hold等DML；Cloud Control必须采用独立最小身份/受控函数，不得回退到postgres、supabase_admin或service_role。
+- Producer、Private Worker、Gate与Cloud Control必须分别使用独立连接工厂；所有远程DB连接要求`sslmode=verify-full`并核验实际登录身份。Cloud Runner子进程仅接收明确白名单变量，不继承父进程全部环境。
+- Cloud Executor的启用开关、内部URL、Credential、Producer/Worker连接、Execution Authority验证、Independent Gate验证、Private Storage凭证分别登记用途/必需性/运行面；任何缺项CONFIGURATION_HOLD，禁止Demo或通用数据库连接兜底。
+- 2026-12-20 Vercel项目环境变量只读清单返回101条总记录、其中37条target包含production；15条被Vercel元数据标记`readable-secret`。响应含数组截断警告（25项），hiddenProductionEnvCount=0；未解密任何Secret。MOHEN_CLOUD_EXECUTOR_URL/CREDENTIAL、Producer/Worker专用URL与Password、Gate Machine URL及Execution Authority/Independent Gate配置可见；DATABASE_URL、MOHEN_CLOUD_EXECUTION_ENABLED、MOHEN_PRIVATE_STORAGE_SERVICE_KEY、MOHEN_SUPABASE_URL、MOHEN_ORIGINAL_BRIDGE_SECRET/KEY_VERSION未在返回记录中观察到，须结合部署级环境快照确认，不把“未观察到”写成已验证缺失。
+- Vercel元数据出现readable-secret安全标记必须核实可见性和授权范围；未核实前保持HOLD。部署时记录deployment-specific环境变量清单、敏感级别和更新时间，不记录/导出Secret值。
+- `configuration_ready`只表示静态配置满足；只有真实生产连接、真实run claim/执行/终态回执、独立Gate证据、无高权凭证泄漏且Vercel部署/环境一致，才能将runtime_verified与Gate资格分别升级。
 
 ##### 13.9 测试与验收合同
 
@@ -7838,3 +7864,5 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - **V1.66（2026-12-20，WP-G6-07 XWK-007 Studio→Personal连接合同补充）：** 在唯一Personal §11.7下新增§11.7.14，固化Owner PD-06的Reference默认、Copy显式、Private Collection独立、Project资产不转移及删除/Grant/真源边界；不创建直接Mapping边或新Mapping ID。XWK-018既有设计保持，Migration/备份差异交G7核验。
 
 - **V1.67（2026-12-20，MAB第五步第二阶段WP-G7-04 Storage/备份/恢复当前事实定点刷新）：** 在既有§11.8.7.2原位补充Storage Bucket versioning/lifecycle、对象key/size与SHA证据边界、Storage Migration Ledger来源、当前WAL归档统计、托管备份历史限制、本地快照与数据库恢复演练覆盖范围；明确83条已验证原件未匹配云端对象不等于永久丢失，6条PENDING不等于已验证，8个对象仅key/size匹配且未做字节SHA验证；保留Owner 2026-12-09本地保留/不购买云端存储决策，不授权上传、删除、恢复或生产配置变更。未修改代码、API、Schema/Migration、RLS/GRANT、Storage对象、生产数据、Runtime、环境变量或部署。
+
+- **V1.68（2026-12-20，MAB第五步第二阶段WP-G7-05 Runtime身份/连接工厂/Cloud Executor定点补充）：** 在既有§13.5、§13.6.1、§13.8原位补充Cloud Control独立身份、control.production_runs最小claim/hold/read权限、Producer/Private Worker/Gate身份隔离、Cloud Executor启用与运行证据边界、Vercel环境变量敏感性及只读DATABASE_URL约束。明确当前通用queryRows路径被用于DML且缺少合格控制面写身份，未授权用postgres/supabase_admin补足；不新增平行规范、不修改生产代码/数据库/环境变量/部署。
