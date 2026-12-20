@@ -7,7 +7,7 @@
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.52（含G3-01至G3-05及WP-G4-01定点补充）。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.53（含G3-01至G3-05及WP-G4-01定点补充）。
 - G1/G2准出矩阵：正文V2.3。
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。

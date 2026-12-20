@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.52**
+- 内容版本：**V1.53**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -24,6 +24,7 @@
 - **V1.50（2026-12-20，MAB第五步第二阶段G3-04/W-05/C-05定点核对）：** 按当前main修正W-05旧工程事实：Personal API/Repository已存在，但Live WATCH Adapter仍NOT_CONNECTED；明确STC-04 Personal/Grant真源与STC-05 WATCH Adapter责任、XWK-009 B线准入边界及WAT-014/015/016/018未准入状态。未新增Personal API/Repository/Schema/Grant或业务代码。
 - **V1.51（2026-12-20，MAB第五步第二阶段G3-05/C-03定点核对）：** 复核当前main EXP/WATCH路由与XWK-008/WAT-012 B线准入范围；明确Live EXP↔WATCH尚未接通、Demo参数不能视为Live TypedRef；将C-02 HOME→WATCH当前Live源端空缺与W-01目标端责任准确分开；WAT-013/XWK-013分类7不新增任务。未新增API/Schema/事件表或业务代码。
 - **V1.52（2026-12-20，MAB第五步第二阶段WP-G4-01 HOME Live Feed定点补充）：** 定点修正G-02/H-01当前工程事实，明确27项为Demo设计夹具而非生产映射分母；补充L5 artifact_revision→TypedRef、逐卡来源/证据/资格/权利投影、G4-PL当下联系双门、PublishedWork独立卡片模型及READY/SPARSE/EMPTY/HOLD/ERROR语义；依据当前main源码精确列出Live摘要与逐卡消费差异。未查询生产内容、未修改业务代码/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署。
+- **V1.53（2026-12-20，WP-G4-01定点复核补正）：** 将B3历史E-01—E-65中的HOME早期工程事实明确限定为历史快照，更新G-02唯一Mapping状态行至2026-12-20 main核验结果；进一步明确READY/SPARSE/EMPTY/ERROR按专题与聚合范围的判定关系，区分空专题、资格HOLD和读取ERROR。未改变WP-G4-01范围/准出结论，未修改业务代码或生产对象。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -643,7 +644,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 
 5. **公开作品卡片独立建模。** HOM-010公开作品发现必须使用独立PublishedWorkCardViewModel与精确WorkRef（work_id + revision_id），不得混入知识对象HomeCardViewModel。服务端复用唯一listWatchEligible()逐件当前资格目录，只向HOME投影允许公开的最小元数据（work_id、revision_id、title、允许公开的description、revision_no、published_at、source_schema）；不得把完整content、studio_beats、私有媒资或内部资格审计详情发送到HOME。沿用published_at DESC，不增加推荐/热度排序，不新建PublishedPointer或作品目录。HOME→WATCH完整C-02目标端接收/返回/恢复仍归STC-05；本包只形成HOME源端元数据卡片依据，不宣称端到端接通。
 
-6. **四态及内部HOLD语义。** 状态按每个专题和“漫游全部”分别计算，不能用summary.available或任一专题有摘要推导整个Feed READY。READY：本次请求范围读取完整，至少有一张满足全部身份/Revision/source/evidence/G5/rights条件的卡片，且该范围覆盖清单完整。SPARSE：存在至少一张合格卡片，但请求范围/专题覆盖不完整（例如漫游全部仅部分专题有合格内容，或部分专题读取不完整）；必须返回逐专题状态/缺口，不按任意卡片数量阈值判断。单专题完整读取且仅有一张合格卡片仍可为READY。EMPTY：读取成功且所选范围没有任何合格卡片；必须附原因码，区分无G5摘要、摘要可用但无完整逐卡输入、无当前合格卡片。ERROR：读取/资格服务/结构解析失败；不得回退旧缓存、Demo或其他主题。现有结果类型中的HOLD继续保留为内部资格/权利/Revision未决状态：有候选但关键依据不明时不得伪装EMPTY或ERROR，也不得展示候选；可与其他已合格专题并存并体现在SPARSE缺口中。所有状态均须保留原因和逐专题结果。
+6. **四态及内部HOLD语义。** 状态按每个专题和“漫游全部”分别计算，不能用summary.available或任一专题有摘要推导整个Feed READY。READY：本次请求范围内所有预期专题分区均已成功读取，且每个预期专题至少有一张满足身份/Revision/source/evidence/G5/rights条件的卡片；单专题范围内至少一张合格卡即可READY。SPARSE：多专题请求中至少一个专题有合格卡，另一个或多个专题已成功读取但没有合格卡，或其专题状态为内部HOLD；必须返回逐专题状态/缺口，不按任意卡片数量阈值判断。专题读取失败须在逐专题状态中显示ERROR；若聚合仍有成功专题结果，整体为SPARSE并保留错误明细；若没有可用成功结果则整体ERROR。EMPTY：所选范围内所有专题均成功读取且没有任何合格卡；必须附原因码，区分无G5摘要、摘要可读但无完整逐卡输入、无当前合格卡。ERROR：读取/资格服务/结构解析失败且没有可用的部分成功结果；不得回退旧缓存、Demo或其他主题。现有结果类型中的HOLD继续保留为内部资格/权利/Revision未决状态：有候选但关键依据不明时不得伪装EMPTY或ERROR，也不得展示候选；可与其他已合格专题并存并体现在SPARSE逐专题缺口中。所有状态均须保留原因和逐专题结果。
 
 7. **漫游全部与密度。** roam-all只能由六个topicKey的合格结果聚合，保留每张卡片原topic身份、对象/修订身份及资格，不得调用无topicKey的“全局最新投影”冒充全域Feed。当前没有经批准的数值密度/覆盖阈值；不得按卡片数量或摘要字符串数臆造“稀疏”门槛。D-02语义推荐继续DEFER；专题为空不从其他专题补位。
 
@@ -6939,7 +6940,7 @@ B3施工图册自身Blob SHA、阶段B总报告Blob SHA和索引最终SHA在最�
 
 ENGINEERING_HANDOFF_CONTRACT（`specs/data-production/contracts/ENGINEERING_HANDOFF_CONTRACT.md`，Blob `cecfbfd8ee08a4513ff45342c9d9ff3514f909d7`）作为交接辅助规范保持不变，不计入B0.3八份增量修订合同。各Mapping按其实际领域只引用适用合同，不将合同列表当作所有条目均需全量适用。
 
-**关键工程事实继承：** E-01—E-65沿B1精确范围继承；B1 HEAD至B3起始HEAD的13个提交未改生产源码/测试/迁移/PDW/专业合同。关键事实包括：HOME六类L5模型有数据但G5 visual_stage=0、27项精确键匹配0、Bridge仅四类且未传topicKey；API-081 Route调用listPublished而非listWatchEligible；真实watch_sessions仅work_id/playhead/updated_at三列，RLS开启但0策略，存在2条无Owner/Revision历史行；explore_sessions RLS开启但无policy；10张业务表RLS关闭；EXP Operator跨Owner路径未关闭；Personal Space A—H服务未实现；PDW03-H13逐边证据校验未证明。以上是工程事实/阻断，不是本轮运行验证。 
+**关键工程事实继承（B1起始基线历史快照，不代表2026-12-20 main现状）：** E-01—E-65沿B1精确范围继承；B1 HEAD至B3起始HEAD的13个提交未改生产源码/测试/迁移/PDW/专业合同。该历史时点的HOME事实曾记录为G5 visual_stage=0、27项精确键匹配0、Bridge仅四类且未传topicKey；该HOME事实已由本册§11.3.5的2026-12-20 main静态源码复核替代，不得作为当前工程状态引用。其余API-081、watch_sessions、explore_sessions、RLS、EXP Operator、Personal Space及PDW03-H13事实继续按原核验时点和原报告范围理解。以上是历史工程证据，不是本轮运行验证。 
 
 
 ### A.2 M5→PDW生产能力接续审查事实快照（继承原§18.1、§18.2、§18.5；均为各自标注日期的历史时点，不代表2026-12-17实时状态）
@@ -7132,7 +7133,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 | 受B0—B2影响的施工图已实际修订 | PASS | G-02/G-03/G-04/G-05、X-01/X-02/X-03、A-02/A-03/A-04、W-01—W-05、P-01/P-02/P-03、C-03/C-04/C-05/C-06、M5/AUTH边界及§5/§6/§9均有正文变更 |
 | PDW03-H13逐边证据校验已落实 | PASS_WITH_LIMITATIONS | X-01/X-02/C-03及§9明确source/evidence ID、两端typed refs/revision、relation type/direction、provenance owner、认识/冲突状态和资格/权利快照；真实逐边运行测试NOT_RUN |
 | PDW05 U-006样例等级映射已纠正 | PASS_WITH_LIMITATIONS | B3施工图目标数据改为product_level=creator/显示Creator；R4签收HTML未修改，其模拟样例仍保留历史不一致，未来工程不得照抄 |
-| G-02 HOME六视角/27项数据/G5资格接入边界明确 | PASS_WITH_LIMITATIONS | 六类L5模型存在，但visual_stage=0、27键精确匹配0、Bridge四类且无topicKey；不宣称生产Feed完成 |
+| G-02 HOME六视角/27项数据/G5资格接入边界明确 | PASS_WITH_LIMITATIONS | 2026-12-20 main静态源码：G5 visual_stage只读摘要链与六topicKey已接入；逐卡TypedRef/Revision/来源/证据/权利投影尚未形成，HomeDiscoveryStage Live卡片仍为空；生产数据未重查 |
 | G-03桌面/移动导航/账户/页尾与Owner裁决一致 | PASS | Owner批准五项移动导航；Admin走账户/工作身份/授权入口；旧五/六入口HOLD快照已被正式回执取代 |
 | WATCH/API-081/Schema/RLS/历史孤儿边界完整 | PASS | Route/真实Schema差异、迁移未应用、RLS true/0 policy、两条LEGACY_UNATTRIBUTED记录明确保留 |
 | Personal Space A—H与PersonalDataGrant唯一真源完整 | PASS | Security唯一语义Owner；API只传操作；Persistence只物理绑定；默认DENY；A—H不等于八张表 |
