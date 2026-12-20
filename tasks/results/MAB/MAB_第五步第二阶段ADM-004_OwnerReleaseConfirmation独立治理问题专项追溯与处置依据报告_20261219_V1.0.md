@@ -240,3 +240,42 @@ ALTER TABLE "control"."consumption_blocks" ENABLE ROW LEVEL SECURITY;
 - 本报告不启动其他G2能力、G3工作包、第二阶段全局汇总或第三阶段独立复核。
 
 **最终状态：ADM-004专项追溯与处置依据编制完成；工程缺口已确认；设计适用条件保留OWNER_DECISION_HOLD；真实运行保持NOT_VERIFIED。到此停止。**
+
+## 10. 2026-12-20现行治理复核结论（取代此前Owner待决及默认工程缺口判断）
+
+本节是本专项当前有效结论，优先于此前第1、3、6、8、9节中将OwnerReleaseConfirmation列为当前必需发布门禁、将Owner=Creator视为默认触发条件、或要求Owner决定流程技术细节的表述。此前结论是2026-12-19在Owner/管理岗位关系统一治理前形成的历史审查快照，现按最新权威修正。
+
+### 10.1 现行政策核验
+
+已对照并读取：
+- MHKA-00 §2.1：Owner保留项目所有权、管理授权边界、任命/授权及重大治理事项；日常审核、发布、撤回可由获授权管理人员执行。
+- SECURITY_ACCESS_CONTRACT §14.2—§14.3：普通作品审核、专业Gate、发布/撤回与Owner明确保留事项分别履责；OwnerReleaseConfirmation仅在有效政策明确保留Owner责任的事项中触发，不是普遍发布前置条件。
+- MHKA-02 §15.4、B3 V1.46 §11.6.4 P1、Admin技术规范V1.5 §5/§9.3—§9.5：均采用条件性Owner决定表达，普通内容审核/发布由获授权管理人员依规则执行。
+- Owner正式决策MAB_Owner专项产品决策与岗位权责账户治理机制裁决_20261216_V0.1及2026-12-20治理整合成果：没有建立“Owner作为Creator即必须额外终签”的普遍规则。
+
+当前已核验的有效政策没有指定任何具体作品发布场景必须额外触发OwnerReleaseConfirmation。不能把“Owner保留最高治理权”扩张解释为“所有发布均须Owner终签”，也不能由Owner=Creator自动推导额外终签；Creator仍不得自审，Reviewer/Gate/Operator各自履行原有独立职责。
+
+### 10.2 当前工程判断
+
+此前确认的事实仍然成立：截至2026-12-19专项只读快照，未发现OwnerReleaseConfirmation独立服务、专用真源/Receipt或发布函数门禁。但在当前没有政策触发场景的前提下，这不再构成当前普通发布链的工程缺陷或必须整改项。不应为了补齐一个尚无适用政策的条件性机制而新增数据库对象、Route、Receipt或发布阻断逻辑。
+
+control.owner_reviews仍是通用Owner队列投影，不等于OwnerReleaseConfirmation；ReviewerDecision、GateDecision和Operator发布也不得伪装成Owner决定。若未来有效政策正式保留某一具体Owner决定，届时按精确WorkRevision/SubmissionSnapshot、真实Owner身份/授权、决定回执和发布门禁要求开展限定范围设计及工程实施。
+
+### 10.3 O-02至O-05处置
+
+原O-02至O-05涉及Owner终签适用范围、与Reviewer/Gate/Operator顺序、Owner=Creator例外及决定结果语义。这些内容中，流程职责与技术合同应由专业架构依据现行Owner/管理权限/Reviewer/Gate/Operator规则作出判断；已完成判断为：
+- 普通发布链：机器前置检查 → 独立Reviewer（按政策适用）→ 专业Gate（按资格/用途适用）→ 获授权Operator发布；审核与发布可按现行政策由同一非作者管理人员分别执行、分别留痕。
+- OwnerReleaseConfirmation不在普通发布链默认插入；仅当未来有效政策明确保留某个具体Owner决定时，作为该场景的独立决定，不替代Reviewer/Gate/Operator。
+- Owner=Creator仍不得审核自己的作品；不因Owner身份自动触发额外终签，也不得绕过适用Reviewer/Gate。
+- 当前未定义OwnerReleaseConfirmation的通用结果代码/状态机，因为当前没有已批准触发场景；不应为未触发机制预先设计一套发布状态机。
+
+O-02至O-05不再是当前Owner待决事项，OWNER_DECISION_HOLD解除。这不是替Owner制定未来保留政策；如Owner未来决定新增具体保留事项，政策本身仍由Owner作出，技术实现由专业责任方据此设计。
+
+### 10.4 当前准出与限制
+
+- ADM-004：READY_WITH_LIMITATIONS（条件性机制已明确）；当前无政策触发场景，无需创建OwnerReleaseConfirmation服务/Receipt/发布门禁。未来新增有效政策时按政策定点补充。
+- 原Owner终签服务缺失不再作为当前工程HOLD；历史Schema/迁移账本来源归因及旧快照真实运行状态仅在未来触发具体政策时再判断是否相关，不自动转为当前发布限制。
+- ADM-008真实发布/撤回E2E、ADM-031真实Gate签发/撤销E2E及WP-G1-08双Revision/生产映射限制均保持原状态，不受本次判断影响。
+- 本次未修改业务代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider或部署；未启动第三阶段或STC-06施工。
+
+最终处置：ADM-004当前专业设计/治理判断闭环；不再要求Owner回答技术问题；条件性Owner保留机制保留，当前不触发、不施工。
