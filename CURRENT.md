@@ -95,5 +95,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 ## G7范围与当前执行状态（2026-12-20）
 - G7按CP-5六类共享工程对象冻结6个工作包：Migration、生产角色/成员关系、RLS/GRANT/Policy/函数ACL、Storage/备份恢复、Runtime身份/连接工厂/Cloud Executor、Vercel部署源包。
 - 主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；XWK-014与G6按消费者端/平台身份底座拆分，不重复计算；无新能力ID/Mapping。
-- WP-G7-01 READY_WITH_LIMITATIONS，G7累计1/6；当前main 126个migration SQL、生产ledger 50条、精确版本匹配19、file-only 107、ledger-only 31；7个重点M5及3个Personal Migration来源UNRESOLVED_SOURCE。
+- WP-G7-01 READY_WITH_LIMITATIONS，G7累计2/6；当前main 126个migration SQL、生产ledger 50条、精确版本匹配19、file-only 107、ledger-only 31；7个重点M5及3个Personal Migration来源UNRESOLVED_SOURCE。
 - 后续依序WP-G7-02至WP-G7-06；G7范围报告：tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md。
+
+
+## WP-G7-02生产身份审查（2026-12-20）
+- 正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md；READY_WITH_LIMITATIONS。
+- 现行身份合同不重开：Owner/ManagementRole/ContentUser/ProductLevel/ReviewerCredential/GateCredential/Machine-Agent分离。
+- 生产：public.users 11（5 active/6 disabled）；Principal 4、Verified Account link 4；Project 35，Owner映射31/35；ProjectMembership/GovernanceGrant/AccessRequest/Event/Invite均0行。
+- 旧roles[]仍被auth.ts/guard.ts使用；2个active账户多角色，session无ActiveRole；canAccess仍为owner OR operator通用旁路。
+- Gate Reviewer Binding 56行，其中13行active但过期；Gate Service Credential 14行，其中1行未撤销但过期；两类凭证均有账户未映射到Verified Principal。
+- 下一包WP-G7-03 RLS/GRANT/Policy/SECURITY DEFINER函数ACL。

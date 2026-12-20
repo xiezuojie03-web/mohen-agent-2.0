@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段 G7｜数据库、权限、Runtime身份与部署安全范围核定及工作包分解报告
 
-版本：V0.1｜日期：2026-12-20（UTC+8）
+版本：V0.2｜日期：2026-12-20（UTC+8）
 核定main HEAD：5bed38d79dc6b70bb252794980d664cc4e0ea6cd
 唯一分支：main
 依据：PLAN V6.21 §4.2—§4.3；TASK_EXECUTION_PROTOCOL V0.8；CP-5 V2.1；308项能力最终处置策略表V0.2；第四步权限安全能力映射报告V1.0；CP-4 V0.2及其Migration/RLS/Runtime/Deployment只读增量报告；B3 V1.66。
@@ -89,3 +89,8 @@ CP-4旧报告的84文件基线已被当前main的126文件取代；不得沿用�
 ## 6. 本次范围核定结论
 
 **G7范围冻结为6个工作包，主要能力引用10项（9项G7独有，XWK-014跨G6/G7分责）。** 当前工作包完成数0/6；下一包WP-G7-01。六个共享工程对象范围完整覆盖CP-5 G7定义，不新增能力ID、Mapping或并行权威体系。
+
+
+## 7. WP-G7-02执行状态更新（V0.2）
+
+WP-G7-02覆盖GL-014、ADM-018、ADM-021、ADM-030、XWK-014、XWK-016，结论READY_WITH_LIMITATIONS；正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md。发现Principal映射4/11、Project Owner映射31/35、Membership/Grant/AccessRequest/Event/Invite均0行；旧roles[]仍参与Session授权并存在Operator跨Owner旁路；Gate Reviewer Binding 56行中13行active但过期，Gate Service Credential 14行中1行未撤销但过期。G7累计2/6，下一包WP-G7-03。

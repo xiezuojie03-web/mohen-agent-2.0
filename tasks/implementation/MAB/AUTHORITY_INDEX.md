@@ -112,7 +112,7 @@
 
 **当前生产证据：** 2026-12-20 17:54（UTC+8）Supabase生产只读核验事实见WP-G1-08 V0.4、G2 V0.4、组级审查V0.4及准出矩阵V2.3。未将只读事实解释为工程PASS。
 
-**下一任务：** G1—G6累计工作包34/34（G1—G4 22/22、G5 5/5、G6 7/7）；G6正式闭环报告READY_WITH_LIMITATIONS。G7范围已冻结6个工作包、10项能力引用（9项G7独有，XWK-014跨G6/G7分责）；WP-G7-01已READY_WITH_LIMITATIONS（1/6），下一包WP-G7-02。Migration来源、RLS/GRANT、Storage、Runtime身份和部署源包限制逐包核验。第三阶段未启动，不提前向STC交付、派工或施工。
+**下一任务：** G1—G6累计工作包34/34（G1—G4 22/22、G5 5/5、G6 7/7）；G6正式闭环报告READY_WITH_LIMITATIONS。G7范围已冻结6个工作包、10项能力引用（9项G7独有，XWK-014跨G6/G7分责）；WP-G7-01、WP-G7-02均READY_WITH_LIMITATIONS（2/6），下一包WP-G7-03。Migration来源、RLS/GRANT、Storage、Runtime身份和部署源包限制逐包核验。第三阶段未启动，不提前向STC交付、派工或施工。
 
 **阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.21 §4.2及成果标准V1.3 §10.2/§10.7。
 
@@ -131,5 +131,7 @@
 历史批次、旧版本计划、旧准入口径和旧Owner决策包只作为历史证据，保留在各自专项报告、执行记录和GitHub提交历史中。本索引不再复制旧任务路线或旧阶段定义。读取历史材料必须有当前具体问题作为依据，不得将历史文字当作现行任务指令。
 
 
-- **2026-12-20身份与审批关系唯一权威：** `specs/SECURITY_ACCESS_CONTRACT.md` §12、§14定义ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential及其审批/授权/生命周期规则；MHKA-00 §2.1定义治理权归属、Owner保留权与人机责任原则；MHKA-02 §15.4只定义用户可理解的产品体验表达。B3 §1.2、§2.3、§5.2、§11.6.5及Admin规范§3—§6、§9.2—§9.4（文件名保留V1.1，正文V1.4）是派生工程映射，不另建身份/审批真源。四类身份不相互推导；连续普通审批节点去重唯一语义见SECURITY_ACCESS_CONTRACT §14.3.1，API响应见API_TOOL_CONTRACT §10.5.1，B3/Admin文件仅作派生施工映射；未指定Approver/Issuer、最高节点Grant无效或审计链不完整时PENDING_AUTHORITY/HOLD；Agent/机器不构成独立治理审批主体。上述均为设计合同，不表示工程已实现。- G7数据库/权限/Runtime身份/部署安全范围核定：`tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md`（6个工作包、10项能力引用；按CP-5六类共享工程对象分解）。
+- **2026-12-20身份与审批关系唯一权威：** `specs/SECURITY_ACCESS_CONTRACT.md` §12、§14定义ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential及其审批/授权/生命周期规则；MHKA-00 §2.1定义治理权归属、Owner保留权与人机责任原则；MHKA-02 §15.4只定义用户可理解的产品体验表达。B3 §1.2、§2.3、§5.2、§11.6.5及Admin规范§3—§6、§9.2—§9.4（文件名保留V1.1，正文V1.4）是派生工程映射，不另建身份/审批真源。四类身份不相互推导；连续普通审批节点去重唯一语义见SECURITY_ACCESS_CONTRACT §14.3.1，API响应见API_TOOL_CONTRACT §10.5.1，B3/Admin文件仅作派生施工映射；未指定Approver/Issuer、最高节点Grant无效或审计链不完整时PENDING_AUTHORITY/HOLD；Agent/机器不构成独立治理审批主体。上述均为设计合同，不表示工程已实现。
+- G7数据库/权限/Runtime身份/部署安全范围核定：`tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md`（正文V0.2；6个工作包、10项能力引用；按CP-5六类共享工程对象分解）。
+- WP-G7-02生产Principal/Account/ProjectMembership/GovernanceGrant与机器身份定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；6项能力；Principal映射4/11、Project Owner映射31/35、Membership/Grant 0行；旧roles[]/Operator跨Owner旁路；Gate凭证有效期与Principal映射限制）。
 - WP-G7-01 Migration目录/生产账本/Schema来源对账：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-01_Migration目录账本与生产Schema来源对账报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；main 126 SQL/生产ledger 50/精确匹配19/file-only 107/ledger-only 31；七个重点M5与三份Personal Migration均未登记、来源未决；未执行生产Migration）。
