@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.58**
+- 内容版本：**V1.59**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -13,11 +13,12 @@
 - PDW-06 R4屏幕级体验基线：Blob SHA `0102249b419409ee6696347db81ce9527b0e9435`；PDW-00—06最终签收成果及R4依Owner决策MAB-PDW-RETRANSLATION-01仅作为本专项产品体验验收依据；全局产品语义权威为MHKA-02及其唯一详细体验下位合同；MHKA-00—05及专业合同继续承担技术约束。
 - **事实时效与权威优先级：** 本册较早章节保留B1/B2及各STC批次的原始设计合同和带日期/提交号的历史审计快照；其中“当前工程事实”仅代表其标注的历史核验时点，不自动代表2026-12-17现状。§8.3（原§15）、§13.3—§13.9、§14、§18.2和§18.5中的工程事实仍须连同各自证据日期、提交和验证范围阅读，不得仅因位于后部章节就视为2026-12-17实时事实；本次第五项独立复核与收口仅做文档及引用同步，不刷新生产代码、数据库、API、权限或运行证据。较早章节的设计目标继续有效，但与物理实现冲突时必须区分设计目标与实际状态。
 
-- 本轮修订日期：2026-12-17
+- 本轮修订日期：2026-12-20
 - V1.41增量（PLAN §3.3 B3第四项定点修正）：按Owner授权，将唯一B3施工图册重组为第0—9章及附录A—D；原有工作面、KNO、技术合同、Mapping、施工控制、验收、交接和历史证据按职责归位；WATCH与Personal Space分离；Studio/Admin历史补充归并；KNO按知识生产逻辑排序；建立稳定条款ID和新旧章节索引。保留40项Mapping及KNO原ID、全部既有HOLD/DEFER/NOT_RUN/NOT_VERIFIED、历史证据与Owner决策；不修改MHKA/专业合同定义、不改变生产工程事实、不授权代码/数据库/权限/Runtime/部署变更。
 - V1.42增量（PLAN §3.3 B3第五项独立复核与收口）：独立复核V1.41的权威归属、章节索引/引用、内容迁移继承、施工可执行性、40项Mapping及限制状态；删除§3.7重复标题；将原§15.2阶段C准入结论明确标注为2026-12-05历史快照；修正第9章当前施工入口、阅读路线、阶段C授权表述及版本指针；同步必要外部当前引用。保留40项Mapping、16个KNO稳定ID、11个B3稳定条款ID及全部既有限制；不改变设计语义、专业定义、生产工程事实或授权范围。
 - V1.43增量（2026-12-20，平台Owner/管理角色/内容使用者统一治理）：修正§11.6.4 P1发布责任路径及§11.6.5角色矩阵；明确项目所有权与管理Grant分离、Owner可委托管理、内容使用者身份独立、审核/发布/撤回权限组合及审计撤权要求。OwnerReleaseConfirmation仅在明确保留给Owner的事项触发。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
 - **V1.46（2026-12-20，Owner审批链去重规则定点核查与工程表达补充）：** 在既有§1.2、§2.3、§5.2及Admin §11.6.4—§11.6.5中引用SECURITY_ACCESS_CONTRACT §14.3.1，落实AccountRef识别、连续普通节点边界、最高适用节点Grant校验、独立责任不可合并、跳过记录与Admin/API呈现要求；更新B3-CL-IDENTITY-001。未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
+- **V1.59（2026-12-20，MAB第五步第二阶段WP-G4-06）：** 在既有G-07 Mapping内定点补充GlobalSearch空结果/部分降级/错误状态区分、NotificationCenter现有cursor续页消费、通知异常显式重试及execution_receipts事件来源边界；刷新当前main工程事实和FE/API/Repository/Migration整改落点。保留GL-005生产证据HOLD；不新增搜索/通知服务、API、Schema/Migration、Role/Grant或事件总线，不修改代码、生产数据、Runtime或部署。
 - **V1.47（2026-12-20，MAB第五步第二阶段G3-01/W-01定点补充）：** 补齐WAT-011公开依据链、引用/quote/display分层权限、精确Revision绑定、失败关闭与私有原件隔离；将WAT-021映射至既有PublishedPointer撤回与G5/P08精准失效；明确W-05/G6个人数据责任及D-01复杂媒介DEFER。未新增Mapping、API、Schema/Migration、RLS/GRANT或生产对象；未修改业务代码、生产数据、Runtime或部署。
 - **V1.48（2026-12-20，MAB第五步第二阶段G3-02/W-02/W-03定点补充）：** 按mohen-cloud生产只读目录/迁移账复核更新watch_sessions现状；补齐WAT-019显式结束/完成分离、幂等回执、expected_version、session/device scope及旧行隔离目标；确认KAD1目标迁移未应用且不足以直接施工。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage、Runtime或部署。
 - **V1.49（2026-12-20，MAB第五步第二阶段G3-03/W-04定点补充）：** 按mohen-cloud生产只读Storage/资产/rights数据补齐WAT-020媒资缺失、权利未知、原件对象不匹配和UI降级依据；明确access_view/display/quote分层、同Revision回退与私有原件失败关闭。未修改业务代码、Storage配置、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
@@ -341,6 +342,15 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **HOLD/DEFER及解除条件：** H-17通知本人隔离与生命周期专项已PASS/CLOSED；此关闭仅针对H-17，不代表B3七项标准整体PASS。
 - **专业授权门：** H1/H2已授权的通知Repository/API/Schema/RLS/Policy/GRANT范围已实施并验证；不因此扩大API-031搜索、其他通知类型或无关Schema/权限范围。
 
+
+
+**2026-12-20 WP-G4-06定点补充（B3 V1.59）：**
+- **搜索状态：** 现有搜索面板必须区分EMPTY、PARTIAL/DEGRADED与ERROR。只有所有适用来源请求正常完成且结果为零时才显示EMPTY；HTTP失败、无效响应或检索降级不得伪装成“没有找到”。降级时保留已成功来源的结果并提示部分来源不可用；完全失败提供可重试状态。重试沿用现有GET /api/search。
+- **通知分页：** API-022现有limit/cursor/next_cursor作为唯一分页接口。GlobalNav在首屏返回next_cursor时提供继续读取入口；续页按同一当前Principal请求，按(created_at,id)倒序追加并去重，unread_count以服务端返回为准。Session身份变化、401或面板重新初始化时清空列表、cursor和续页状态。
+- **通知异常恢复：** 401保持auth_required并清除私有缓存；503/其他可恢复失败保持ERROR，不得显示为空通知，现有面板提供显式重试动作，重试只刷新Session并调用既有GET /api/notifications。
+- **事件边界：** 当前已证通知生产源为studio.execution_receipts INSERT触发器，收件人取有效delegations.requester，event_key幂等且无历史回填。不得推定其他业务事件已接入；不新增事件总线、生产者或通知数据对象。
+- **当前main差异：** GlobalNav不检查搜索res.ok、不消费degraded；搜索异常catch后清空结果并与空态混淆。通知API/Repository已有cursor分页和本人Principal双重隔离，但GlobalNav只读取首屏、不消费next_cursor；通知错误可通过关闭再打开面板重试，但没有面板内显式重试按钮。具体代码Blob与整改验收见WP-G4-06报告。
+- **责任与边界：** FE/Global Experience负责GlobalNav状态、分页与恢复呈现；API/Data/Identity沿用API-031、API-022、L5/G5、public.notifications、signed Session、Repository与RLS真源；不新增API/Schema/Migration/Role/Grant/事件总线，不改变既有G5资格和通知事件语义。
 
 ### 2.2 全局底座、唯一MoHen与共享视觉合同（继承原§11.2）
 ##### 11.2 全局底座与唯一MoHen

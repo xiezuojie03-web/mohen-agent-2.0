@@ -10099,3 +10099,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 处置：KEEP现有全局导航、五项移动底栏、RootLayout装配、现有Session/Auth/Registration/Logout API；ADAPT account_status字段、可选邀请码输入、登出撤销真实表达、Tablet紧凑导航；ADD仅B3字号缩放设计，不授权代码施工。
 - 工作包内独立复核PASS_WITH_LIMITATIONS；正式状态READY_WITH_LIMITATIONS；G4累计5/6，HOLD=0；下一WP-G4-06。
 - 未读取生产注册/邀请码/撤销环境变量；未确认生产Migration应用；未执行真实注册/登录/登出/撤销、浏览器多视口、键盘、读屏、触控测试；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/部署。第三阶段未启动，未向STC交付/派工/施工。
+
+
+## 2026-12-20｜MAB第五步第二阶段 WP-G4-06 Global Search、Notification定点审查与G4闭环
+
+- 起始main HEAD：398bf820e1d9bd0ebfb94ae1d6cdf3c50deafc03；PLAN V6.21；TASK_EXECUTION_PROTOCOL V0.8；成果标准V1.3；B3 V1.58；G4范围报告V0.8；308项最终处置策略表V0.2。
+- 真实范围：WP-G4-06覆盖GL-005、GL-006、GL-007、GL-008、GL-009，共5项能力；G4原定6个工作包分母不变。
+- 当前main工程证据：GlobalNav 445599b78908d0cf774965cbf38b7e2e8548e3f5；/api/search 889350f839b7a98a459ead813aeb2c7274087c63；retrieve.ts 79ba042c6966a2e49d0f2f250c7b4d3fb9e8c8b9；publication.ts 324e529f98f4d121082eba9b9b2f0e34ff9d9a83；notifications Route 659a79f3814ea203fdfd736d00e601f2168470ce；notification Repository 86a57e800305db58e7854ec7d90bfc4b194967b5；H1 Migration 9012cbabb3491e89274df5ba88de198808306737。
+- 设计依据：B3 G-07；MHKA-02 §14.2—§14.3；EXPERIENCE_CONTRACT §10.2、§10.4—§10.6；SECURITY_ACCESS_CONTRACT §13；PERSISTENCE_BINDING_CONTRACT §7；API_TOOL_CONTRACT §11。
+- 差异：搜索FE不检查res.ok、不消费degraded，失败catch后清空结果并混同EMPTY；通知API/Repository已有cursor分页，但GlobalNav只读首屏、不消费next_cursor；通知错误可通过关闭再打开面板重试但没有显式重试按钮。当前通知事件生产源只证实studio.execution_receipts INSERT触发器；不推定全域事件覆盖。
+- 处置：GL-005 KEEP并继承生产证据HOLD；GL-006 ADAPT FE状态反馈/恢复；GL-007 ADAPT FE消费现有cursor续页、BE/DATA KEEP；GL-008 KEEP现有本人隔离和已读链；GL-009 ADAPT现有面板内显式重试。ADD=无；不新增API、Schema/Migration、Role/Grant、事件总线或生产者。
+- B3原位更新V1.58→V1.59：仅在既有G-07内补充EMPTY/PARTIAL/ERROR状态区分、通知cursor续页、显式重试及事件来源边界；无业务代码/Schema/权限/生产数据/Runtime/部署修改。
+- WP-G4-06正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md；结论READY_WITH_LIMITATIONS，工作包级HOLD=0。执行方分离式技术反向核查完成；不冒充第三阶段独立Reviewer签发。
+- G4范围报告正文V0.8→V0.9：六包全部READY_WITH_LIMITATIONS，6/6准出、HOLD=0，正式闭环。G1/G2 11包、G3 5包、G4 6包，G1—G4累计22/22已准出。
+- AUTHORITY_INDEX、CURRENT同步B3 V1.59、WP-G4-06报告和G4闭环状态；G5—G7真实分母未核定，不预填数量。下一动作：按PLAN/CP-5/308策略/B3核定G5范围及工作包分母。
+- 限制：GL-005生产搜索证据HOLD保留；当前HEAD搜索/通知真实浏览器E2E未运行；生产通知事件覆盖未核实；H2隔离PG17测试仅引用为历史证据。第三阶段未启动；未向STC交接、派工或施工。

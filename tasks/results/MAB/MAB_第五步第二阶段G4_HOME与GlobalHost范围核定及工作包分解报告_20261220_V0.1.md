@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段｜G4 HOME与Global Host范围核定及工作包分解报告
 
-版本：V0.8｜日期：2026-12-20（UTC+8）
+版本：V0.9｜日期：2026-12-20（UTC+8）
 输入main HEAD：`5e11218c322bab303adb9e643731e4a6afc5f76d`
 当前施工计划：PLAN V6.21
 G4组范围依据：CP-5第二阶段首批STC06施工输入与阶段门核对报告（正文V2.1）、308项能力最终处置策略总表、B3 V1.51、TASK_EXECUTION_PROTOCOL V0.8。
@@ -64,7 +64,7 @@ G4工作包按共享工程对象与实际代码调用链分组，不按308能力
 6. Owner决策只保留在ProductLevel Approver指定这一具体事项；不把已经批准的PD-01、Owner/管理角色关系重新提交讨论。
 7. 每完成一个工作包即定点写回B3/既有矩阵/当前状态并回读main；不积累至G4结束才写回。
 
-## 6. 当前准出状态
+## 6. WP-G4-05后的断点状态（V0.8历史快照）
 
 截至本次工作包起始main HEAD df8ecffe446cd8a34daf7661401b017b66ffddaf，WP-G4-01至WP-G4-04均为READY_WITH_LIMITATIONS；WP-G4-05覆盖GL-001、GL-002（仅导航呈现依赖）、GL-004、GL-010、GL-011、GL-012、GL-018，共7项能力，完成B3 G-03/§2.2/§2.3定点补充、当前main导航/账户/注册/登出/Session/CSS核验及工作包内独立反向复核，正式准出为**READY_WITH_LIMITATIONS**。G4组内累计5/6工作包完成，剩余WP-G4-06共1包待执行，工作包级HOLD=0。
 
@@ -73,3 +73,24 @@ WP-G4-05原位更新B3 V1.58：G-03补齐AccountStatus、邀请码与登出真�
 WP-G4-01正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md（正文V0.2）。WP-G4-02正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md。WP-G4-03正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md（正文V0.2）。WP-G4-04正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md。WP-G4-05正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md。当前G4范围表继续作为六个工作包的唯一范围/状态登记，不另建平行G4矩阵。
 
 **下一工作包：WP-G4-06｜Global Search、Notification定点审查。**
+
+## 7. WP-G4-06正式准出与G4组闭环（2026-12-20）
+
+本节为V0.9当前有效状态，覆盖§6的V0.8历史快照。WP-G4-06已按G4既定分母完成；不改变G4六包分母、不重开前五包。
+
+| 工作包 | 能力范围 | 当前准出 |
+|---|---|---|
+| WP-G4-01 | HOME LiveFeed/卡片投影/稀疏状态 | READY_WITH_LIMITATIONS |
+| WP-G4-02 | HOME多视图、多尺度、推荐与附近线索 | READY_WITH_LIMITATIONS |
+| WP-G4-03 | HOME跨工作面源端适配 | READY_WITH_LIMITATIONS |
+| WP-G4-04 | Global Host、Context、Session连续性 | READY_WITH_LIMITATIONS |
+| WP-G4-05 | Global Navigation、Account、Session | READY_WITH_LIMITATIONS |
+| WP-G4-06 | GL-005—GL-009 Global Search、Notification | READY_WITH_LIMITATIONS |
+
+**G4最终统计：6/6工作包达到MAB第二阶段依据准出，READY=0、READY_WITH_LIMITATIONS=6、HOLD=0、剩余=0。** G4正式闭环。GL-005生产搜索证据HOLD仍是能力级交接限制，不等同工作包级MAB HOLD。
+
+WP-G4-06正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md。该包在B3 G-07内补充搜索EMPTY/PARTIAL/ERROR区分、通知cursor续页、显式重试和事件来源边界；不新增API/Schema/Migration/事件总线，不修改代码或生产数据。
+
+**G1—G4阶段统计：** G1/G2共11包、G3共5包、G4共6包，合计22包，22/22已达到第二阶段依据准出；各包结论均为READY_WITH_LIMITATIONS。G5、G6、G7分母尚未在本报告中核定，不预填数量；下一步从G5范围核定开始，按PLAN V6.21及CP-5、308项策略表、B3和已有成果确认G5真实工作包分母后连续执行。
+
+本包未读取生产搜索/通知数据、未发起生产请求、未运行当前HEAD E2E，未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署。第三阶段尚未启动，未向STC交接、派工或施工。
