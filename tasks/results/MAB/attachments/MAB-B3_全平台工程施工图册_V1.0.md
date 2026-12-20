@@ -1671,7 +1671,7 @@ Creator / authenticated Session
 - **专业合同：** SECURITY §12.3、KALC、API、H1/H2/H3。
 - **历史工程事实（B1核验快照）：** Operator校验与部分正式发布链存在；当前独立低权Reviewer及独立Gate实际签发闭环未获证明；当时记录10张业务表RLS关闭。2026-12-11当前为11张，见§13.5。
 - **施工处理：** KEEP现有Owner责任、Operator治理路径、ReviewerDecision/OwnerReleaseConfirmation/专业Gate分离原则；不以一个status或同一身份合并三种决定。
-- **数据/API/事件/权限：** ReviewerDecision由独立Reviewer主体产生；OwnerReleaseConfirmation只记录Owner终签；G0—G5由独立Gate按资格合同签发。Owner=Creator的人文终签例外不等于Reviewer/Gate PASS。
+- **数据/API/事件/权限：** ReviewerDecision由独立Reviewer主体产生；OwnerReleaseConfirmation仅在Owner保留事项触发时记录Owner决定；G0—G5由独立Gate按资格合同签发。Owner=Creator仍按Creator规则处理，不取得自审资格，也不因Owner身份自动触发发布终签。
 - **依赖/责任：** M5 Gate/Reviewer Owner、Security/DB、Admin Owner；依赖独立身份、资格、审计和RLS。
 - **验收/回归：** Creator/Operator自审拒绝；独立Reviewer可审且撤权/过期后拒绝；资格与精确WorkRevision绑定；每次签发可审计；适用Owner保留决定与Gate分开验证。
 - **失败/恢复/回滚：** 独立资格不可用时停止正式发布；恢复必须重新核资格；回滚关闭发布入口但保留既有审计，不复活已撤资格。
@@ -6391,7 +6391,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 | 稳定问题ID | 阻断对象/当前事实与状态 | 责任角色 | 解除/重启条件及关闭证据 | B3处理要求/当前禁止动作 |
 |---|---|---|---|---|
-| H-01 | 独立G5资格链/正式Reviewer环境未形成可证明的独立签发闭环；HOLD | M5 Gate/Reviewer Owner | 独立低权Reviewer、当前资格、审计、正反及撤权回执；真实非生产环境验证 | Owner终签例外与Reviewer/Gate分开；不得Creator/Operator代签 |
+| H-01 | 独立G5资格链/正式Reviewer环境未形成可证明的独立签发闭环；HOLD | M5 Gate/Reviewer Owner | 独立低权Reviewer、当前资格、审计、正反及撤权回执；真实非生产环境验证 | 适用Owner保留决定与Reviewer/Gate分开；不得Creator/Operator代签 |
 | H-02 | Schema差异：works.project_id、director_plans绑定字段、work_revisions.formal_revision_id等；HOLD | M5数据/数据库Owner | 确认目标环境/迁移账/实际Schema；获授权后最小迁移、数据校验、RLS及回滚证据 | 只列字段/迁移依赖；不提供未批准DDL |
 | H-03 | API-081 Route用listPublished而非listWatchEligible，缺逐请求watch consumer资格/权利守卫；HOLD | WATCH/API Owner | 精确WorkRevision、当前G5/consumer资格、rights/revocation逐请求检查及HTTP正反验证 | 标明调用差异；不得写成已修复或可用 |
 | H-04 | watch_sessions迁移202611020900_kad1_watch_revision_isolation未应用；真实表仅work_id/playhead/updated_at；RLS开启但0策略；2条历史行无Owner/Revision；HOLD | Persistence/DB + WATCH/API + Security | 真实PG迁移账/Schema/约束/RLS策略；两条历史行隔离LEGACY_UNATTRIBUTED；获授权后迁移/回滚及跨用户PG/HTTP证据 | 不猜测旧行归属；列明迁移前置、隔离和回滚门 |
