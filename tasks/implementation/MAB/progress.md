@@ -10127,3 +10127,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 范围报告：tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md；G5总数5、已准出0、剩余5；唯一下一包WP-G5-01。
 - AUTHORITY_INDEX/CURRENT同步G5范围报告、5包分母及下一包；本次仅范围核定，不修改B3/代码/API/Schema/Migration/权限/生产数据/Runtime/部署。
 - G1—G4累计22/22已准出；G5→G6→G7顺序不变；第三阶段未启动、未向STC交接/派工/施工。
+
+## 2026-12-20｜MAB第五步第二阶段WP-G5-01 Live ExploreStage、时空/比较与关系证据读取定点审查
+
+- 起始main HEAD：9cbedd0dcd2d3499022e0a05da757922ea956de7；PLAN V6.21（Blob 913ddd321b11464ab68265fba1fd6bb06ada7f1e）；TASK_EXECUTION_PROTOCOL V0.8（Blob 80bb1d5a956be6a3793111d5ef265448f8697c3e）；B3 V1.59（Blob 2bc2e9eb6f1b8d835e18b7747616dfb17deb6fef）；G5范围报告V0.1；308项策略总表V0.2。
+- 本包冻结能力分母9项：EXP-001/002/004/006/009/011/013/018/030；9/9逐项审查。G5工作包分母仍为5，不改变G5范围核定结论。
+- 共享证据：ExploreWorkbench Blob d03155de1620c57046b149f6f838a516daabc015；ExplorePresentation 5dc40dfcc6592f93a6bce062365be307aa9a81f7；API-015 route 48658cd3c570b4b04570be3bbe84d602e04dec0b；API-018 route 19124b16f255e4f94f9e213fd6173afc74f8c378；API-019 route bb5802694c04d57f1051b5d7f6477749ccde34f5；retrieve.ts 79ba042c6966a2e49d0f2f250c7b4d3fb9e8c8b9；read-model-bridge 020b40af3123211432e81959641cc57f832bfc07；relation-edge-evidence 7ddb9164301ff8e2d09d37541d36c6bd51cd7620；spatial-evidence-view 24f8a7b4c4adf6b7eaf7b9686fa1e9350bdd609e；历史空间Repository ac6a24c522a231838e02b7d6fce70d7095c6ddbb。
+- 关键发现：API-015 route未传RetrieveOptions.qualification；retrieveMaterials默认空上下文并调用assertQualificationContext，缺上下文进入degraded/UNAVAILABLE；API-019仅返回timeline/coverage，不构成通用比较服务；Live调用API-018未传topic且只消费spatialEvidence，不消费timeline/relations/entities/visuals；relation SQL把字符串边固定标记SUPPORTED并映射FACT_EVIDENCED，Live未接入relation-edge-evidence逐边分类器；API-014详情继续423。
+- 逐项处置：EXP-001/002/004/006/009/011/013/030均ADAPT并形成定点整改要求；EXP-018 KEEP，不新增任务。B3 V1.59 X-01及B3-CL-API-001设计依据充分，本包不修改B3、不新增Mapping/API/Schema。
+- 准出结论：READY_WITH_LIMITATIONS。当前限制包括API-015资格上下文接线缺口、H-13/X-01逐边证据未满足与423 fail-closed、Live时间/比较未闭环、E2E NOT_RUN；H-12/H-18由WP-G5-02/03分别处理。没有将STC施工或生产E2E设为本阶段准出前置条件。
+- 独立反向复核：确认9项分母完整；未将分类7/EXP-017/019/EXP-031扩大进包；未将Demo、代码存在或测试文件存在当成Live运行PASS；未创建新Mapping或越权任务。
+- 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md；本批同一原子提交同步AUTHORITY_INDEX、CURRENT、progress。未修改308项策略表历史步骤1.4字段；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/Provider/部署；未运行测试或生产查询；未向STC交接/派工/施工。
+- 状态：G5 1/5 READY_WITH_LIMITATIONS，剩余4包；下一工作包WP-G5-02。G1—G4累计22/22；G6/G7尚未核定分母。
+
