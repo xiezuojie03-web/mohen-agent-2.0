@@ -23,7 +23,7 @@
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.3（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.60；含G3-01至G3-05、WP-G4-01至WP-G4-06及WP-G5-02 EXP-023 A线设计补充）。
+- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.61；含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充及WP-G5-03 X-04当前工程事实刷新）。
 - 唯一身份/权限/审批语义依据：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14，审批链去重唯一规则为§14.3.1；API派生表达为`specs/API_TOOL_CONTRACT.md` §10.5.1；Admin派生表达为`tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md`（当前正文V1.5）。
 - H1/H2/H3与I组件专业方法细则：`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`；上位为MHKA-02 §3/§8/§10及MHKA-04 §6。该合同是现行设计/专业方法依据，不代表工程实现或运行验收通过。
 - 2026-12-20审批链去重定点核查证据：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`；该报告是核查证据，不替代上述规范性合同。
@@ -80,9 +80,10 @@
 - WP-G4-04 Global Host、Context、Session连续性定点审查：tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md（READY_WITH_LIMITATIONS；GL-003/017、XWK-012；B3 V1.57原位刷新§13.6.1并对齐Task Owner/Grant/private,no-store；唯一Host/六Adapter/M5任务链复用，不新增Host/Agent/Task/Receipt/API/Schema；P1-02/E-04仅限制Live工程接线，非MAB HOLD）。
 - WP-G4-05 Global Navigation、Account、Session定点审查：tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md（READY_WITH_LIMITATIONS；GL-001/002仅导航呈现/GL-004/010/011/012/018；B3 V1.58原位更新G-03、§2.2/§2.3；AccountStatus复用public.users.status，ProductLevel不展示；open注册Owner裁决不变；登出撤销按既有开关/Migration如实表达；Tablet紧凑导航及100—200%字号缩放仅补设计；不新增角色/API/Schema/偏好服务，不重审Admin授权或身份架构）。
 - WP-G4-06 Global Search、Notification定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；GL-005生产证据HOLD继承；GL-006搜索错误/空态/degraded区分、GL-007通知cursor续页、GL-009面板内显式重试在B3 G-07原位补充；GL-008本人隔离/已读链KEEP；不新增API/Schema/Migration/事件总线）。
-- G5范围核定与工作包分解（正文V0.1；5个工作包；32项EXP能力母集；当前2/5，唯一下一包WP-G5-03）：`tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md`。G5=EXP对象/空间/Trail；EXP-017/019仅按B3-CL-HOST-001；EXP-031保持CROSS_CUTTING_NO_SINGLE_MAPPING；12项第7类不准入新任务。
+- G5范围核定与工作包分解（正文V0.1；5个工作包；32项EXP能力母集；当前3/5，唯一下一包WP-G5-04）：`tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md`。G5=EXP对象/空间/Trail；EXP-017/019仅按B3-CL-HOST-001；EXP-031保持CROSS_CUTTING_NO_SINGLE_MAPPING；12项第7类不准入新任务。
 - WP-G5-01 Live ExploreStage、时空/比较与关系证据读取定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；9/9能力逐项审查；继承B3 V1.59 X-01/B3-CL-API-001，无需新增B3设计补充；明确API-015可信资格上下文缺口、Live时间/比较消费及topic隔离差异、关系字符串SUPPORTED/FACT_EVIDENCED语义风险；API-014 423继续失败关闭；未运行E2E/未修改工程或生产系统）。
 - WP-G5-02 ExploreSession、Trail/Branch/Transition/Checkpoint与Owner会话定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；8/8能力逐项审查；B3 V1.60原位补充EXP-023私有DiscoveryRecord A线设计；EXP-032仅Owner元数据GET入口FE适配；当前Supabase explore_sessions 7列/1行/RLS开无policy，Owner Route层检查存在但DATABASE_URL角色与DB层隔离未证明；H-10/H-12保持HOLD；未运行E2E/未修改工程或生产系统）。
+- WP-G5-03 历史空间证据S1—S5定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G5-03_历史空间证据S1-S5定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；EXP-029 1/1审查；B3 V1.61刷新X-04当前main事实；Live已接API-018并消费spatialEvidence，但topic未传、visuals为空；生产主张/关联/空间适用证据0、PostGIS未安装；H-18 PARTIAL/BLOCKED_REAL_DATA；未运行当前E2E/未修改工程或生产系统）。
 
 - WP-G3-01 W-01正式作品消费、公开依据查看与撤权/资格重验：`tasks/results/MAB/MAB_第五步第二阶段WP-G3-01_W-01正式作品消费公开依据查看与撤权资格重验定点依据报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；B3 V1.47已补设计依据；生产HTTP/E2E与实时撤权仍为交接后验证限制）。
 
@@ -100,7 +101,7 @@
 
 **当前生产证据：** 2026-12-20 17:54（UTC+8）Supabase生产只读核验事实见WP-G1-08 V0.4、G2 V0.4、组级审查V0.4及准出矩阵V2.3。未将只读事实解释为工程PASS。
 
-**下一任务：** G4组6/6工作包已READY_WITH_LIMITATIONS并正式闭环；G5范围报告V0.1已核定5个工作包、32项EXP能力母集；WP-G5-01、WP-G5-02均READY_WITH_LIMITATIONS，G5累计2/5；下一包WP-G5-03，随后按既定顺序连续推进WP-G5-04至05，再核定G6/G7。G1/G2成果进入全局汇总和第三阶段独立复核；不提前向STC交付、派工或施工。
+**下一任务：** G4组6/6工作包已READY_WITH_LIMITATIONS并正式闭环；G5范围报告V0.1已核定5个工作包、32项EXP能力母集；WP-G5-01、WP-G5-02、WP-G5-03均READY_WITH_LIMITATIONS，G5累计3/5；下一包WP-G5-04，随后WP-G5-05，再核定G6/G7。G1/G2成果进入全局汇总和第三阶段独立复核；不提前向STC交付、派工或施工。
 
 **阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.21 §4.2及成果标准V1.3 §10.2/§10.7。
 

@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.60**
+- 内容版本：**V1.61**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -20,6 +20,7 @@
 - **V1.46（2026-12-20，Owner审批链去重规则定点核查与工程表达补充）：** 在既有§1.2、§2.3、§5.2及Admin §11.6.4—§11.6.5中引用SECURITY_ACCESS_CONTRACT §14.3.1，落实AccountRef识别、连续普通节点边界、最高适用节点Grant校验、独立责任不可合并、跳过记录与Admin/API呈现要求；更新B3-CL-IDENTITY-001。未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
 - **V1.59（2026-12-20，MAB第五步第二阶段WP-G4-06）：** 在既有G-07 Mapping内定点补充GlobalSearch空结果/部分降级/错误状态区分、NotificationCenter现有cursor续页消费、通知异常显式重试及execution_receipts事件来源边界；刷新当前main工程事实和FE/API/Repository/Migration整改落点。保留GL-005生产证据HOLD；不新增搜索/通知服务、API、Schema/Migration、Role/Grant或事件总线，不修改代码、生产数据、Runtime或部署。
 - **V1.60（2026-12-20，MAB第五步第二阶段WP-G5-02）：** 在既有EXP §11.4.6/§11.4.7/§11.4.12原位补充EXP-023私有DiscoveryRecord A线设计；区分L7私有参与记录、Studio humanistic_insight工作资产、D04 L4 Finding/G4、PersonalSave与CandidateAccepted；明确不可变修订、证据引用、Owner私有权利、显式D04交接及不得自动晋级。同步刷新X-03当前Route Owner-only、Supabase explore_sessions RLS/Policy/GRANT/Migration Ledger事实。保留H-10/H-12；不新增Mapping/API/Schema/Migration/RLS/GRANT，不修改代码、生产数据、Runtime或部署。
+- **V1.61（2026-12-20，MAB第五步第二阶段WP-G5-03）：** 刷新X-04与§11.4.7/§11.4.12当前main工程事实：Live ExploreWorkbench已接入API-018并消费spatialEvidence；topic未传、visuals为空，S5原图叙事未得到当前Live证据；核验Supabase历史空间主张/关联/空间适用性为0、PostGIS未安装、H1/H2受控函数与角色权限边界。将旧UI未接API-018表述明确标记为历史快照；保留S1-S5既有启用门与H-18 PARTIAL/BLOCKED_REAL_DATA。无新设计、Mapping、API/Schema/Migration/RLS/GRANT或工程任务，不修改代码、生产数据、Runtime或部署。
 - **V1.47（2026-12-20，MAB第五步第二阶段G3-01/W-01定点补充）：** 补齐WAT-011公开依据链、引用/quote/display分层权限、精确Revision绑定、失败关闭与私有原件隔离；将WAT-021映射至既有PublishedPointer撤回与G5/P08精准失效；明确W-05/G6个人数据责任及D-01复杂媒介DEFER。未新增Mapping、API、Schema/Migration、RLS/GRANT或生产对象；未修改业务代码、生产数据、Runtime或部署。
 - **V1.48（2026-12-20，MAB第五步第二阶段G3-02/W-02/W-03定点补充）：** 按mohen-cloud生产只读目录/迁移账复核更新watch_sessions现状；补齐WAT-019显式结束/完成分离、幂等回执、expected_version、session/device scope及旧行隔离目标；确认KAD1目标迁移未应用且不足以直接施工。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage、Runtime或部署。
 - **V1.49（2026-12-20，MAB第五步第二阶段G3-03/W-04定点补充）：** 按mohen-cloud生产只读Storage/资产/rights数据补齐WAT-020媒资缺失、权利未知、原件对象不匹配和UI降级依据；明确access_view/display/quote分层、同Revision回退与私有原件失败关闭。未修改业务代码、Storage配置、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
@@ -896,14 +897,14 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - **Mapping/最终裁决：** X-04；`NEW_ENGINEERING + ADD`；本轮新增Mapping。
 - **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4；MHKA-03 §12。
 - **专业合同：** DATA_CONTRACT §7、API_TOOL_CONTRACT §11.4、PERSISTENCE_BINDING_CONTRACT §7.1、SECURITY_ACCESS_CONTRACT §13.3；S1—S5是呈现规则，不新增五类物理对象或五张表。
-- **当前工程事实：** H1已新增`world.historical_space_claim_evidence`关联表、`world.read_historical_space_evidence(text)`只读服务及API-018；H2已验证认证API、空数据、隔离Fixture、关系语义、来源版本/权利/不确定性、运行角色权限及topic-scoped覆盖统计。生产主张/关联/空间适用证据均为0，PostGIS未安装。 UI落点`apps/web/app/explore/ExploreWorkbench.tsx`（Blob `eb903e1d504b58fc5b515176457a23855a5a8cec`）目前仅显示`summary.visuals`，尚未接入API-018的`spatialEvidence`。
-- **现有工程落点：** API-018路由`apps/web/app/api/explore/spatial/route.ts`；Repository `packages/data-access/src/historical-space-evidence-repository.mjs`；数据库函数`world.read_historical_space_evidence(text)`及关联表`world.historical_space_claim_evidence`；H2 Migration `supabase/migrations/20261203104507_h2_spatial_evidence_coverage_scope.sql`；H2测试`tests/e2e/h1-notifications-spatial.spec.ts`。当前UI落点为`apps/web/app/explore/ExploreWorkbench.tsx`（Blob `eb903e1d504b58fc5b515176457a23855a5a8cec`）：组件接收ProductionRelationSummary，空间面板仅展示`summary.visuals`，尚未调用API-018或消费`spatialEvidence`；该UI接线是B3基础施工明确任务，不得把API存在等同UI已接通。
+- **当前工程事实（2026-12-20 main/PG只读复核）：** H1/H2 Migration已在当前Supabase Ledger登记；Live ExploreWorkbench.tsx（Blob d03155de1620c57046b149f6f838a516daabc015）已调用API-018并把spatialEvidence交给ExploreSpatialPanel，旧版“尚未接入API-018”表述已过时。当前请求未传topic，且Workbench向面板传入visuals=[]；topic问题已在WP-G5-01记录，不在本包重复立项，S5原图叙事当前无Live呈现证据。生产历史主张0、关联0、空间适用证据0；PostGIS未安装；实体空间描述仍以文字位置为主。
+- **现有工程落点：** API-018路由apps/web/app/api/explore/spatial/route.ts（Blob 19124b16f255e4f94f9e213fd6173afc74f8c378）；Repository packages/data-access/src/historical-space-evidence-repository.mjs（Blob ac6a24c522a231838e02b7d6fce70d7095c6ddbb）；视图模型apps/web/lib/spatial-evidence-view.ts（Blob 24f8a7b4c4adf6b7eaf7b9686fa1e9350bdd609e）；面板apps/web/app/explore/ExploreSpatialPanel.tsx（Blob 50b5ff8e79a948e87df7735fb3931af10a8293c3）；Workbench当前main Blob d03155de1620c57046b149f6f838a516daabc015。Live调用API-018并消费spatialEvidence；不传topic、未把API summary.visuals传入面板（visuals=[]）；当前没有S5原图卡片。H1/H2 Migration与受控函数保持原位。
 - **目标行为：** 在现有EXP空间观察舞台中按证据支持程度选择S1全局配准、S2局部配准、S3锚点关联、S4解释性空间重建、S5原图叙事；五者是同一SpatialSurface的呈现子型，不新增导航/工作面/Agent/知识真源。
-- **B3基础施工范围：** 在`ExploreWorkbench.tsx`现有空间观察面板接入经Session认证的GET `/api/explore/spatial`，消费返回的`spatialEvidence.status/coverage/gaps/claims`；保留现有合格`summary.visuals`影像卡片，但明确影像卡片不等于空间主张或配准证据。实现加载态、`NO_SPATIAL_CLAIMS`空态、缺失字段/UNKNOWN说明、401登录态和503服务不可用态；不得以旧影像卡片掩盖空间证据缺失。区分文字位置/空间关系/几何主张；当前`geometryRenderable=false`时不渲染地图几何、不推算坐标、不套合、不回退到未经验证地图。该基础范围不依赖PostGIS。
+- **B3基础施工范围（当前main已实现的安全基础体验）：** Live ExploreWorkbench已调用经Session认证的GET /api/explore/spatial，消费spatialEvidence.status/coverage/gaps/claims；面板已有loading、NO_SPATIAL_CLAIMS、CLAIMS_PRESENT_UNVERIFIED、401/login_required及503/service_unavailable状态。当前Workbench不传topic且传入visuals=[]，故不形成主题隔离读取或S5原图呈现；topic缺口已由WP-G5-01记录，不在WP-G5-03重复立项。区分文字位置/空间关系/几何主张；geometryRenderable=false时不渲染地图几何、不推算坐标、不套合、不回退到未经验证地图。该安全基础体验不依赖PostGIS；本包不新增施工任务。
 - **S1—S5条件门：** S1须具备全幅控制依据、坐标参考、方法版本、有效范围和精度/误差资料；S2须具备局部控制依据与有效窗口且不得外推；S3须具备锚点身份、来源和明确关系且不得伪装坐标变换；S4须具备真实方法、时间范围、解释证据和不确定性披露；S5须核验原图材料来源/版本/原始定位及相应展示使用权利，保留原图空间，不强制现代坐标。缺少各自条件时不可启用。
 - **数据/API/事件/权限：** 按DATA_CONTRACT §7读取claim/source@revision/claim_kind/method@version/valid_extent/control_basis/spatial_reference/accuracy_uncertainty/temporal_scope/epistemic_status/rights/qualification refs；应用角色只能EXECUTE受控只读函数，不可直接读取关联表。缺失物理语义不得由开发平台猜测或补字段。
 - **依赖与责任角色：** EXP/Knowledge/Data/API/Persistence/Security Owner；真实来源/数据填充/审核由Data/Knowledge/EXP专业Owner明确；方法、有效范围、控制依据、空间参考、精度/不确定性和验证责任由MHKA-03/05及空间数据专业Owner明确。
-- **验收与回归：** H2隔离Fixture已验证supports/contradicts/contextualizes、缺失证据/版本/空间适用性/来源URI/权利、精度/时间/不确定性、文字位置不转坐标、几何不可渲染、topic无匹配统计归零及应用角色权限边界。ExploreWorkbench UI接线及加载/401/503/空数据/缺字段状态验收尚未运行，保持NOT_RUN；后续获授权批次按上述步骤验证。Fixture不构成生产真实数据正向验收。
+- **验收与回归：** H2隔离Fixture历史测试已验证supports/contradicts/contextualizes、缺失证据/版本/空间适用性/来源URI/权利、精度/时间/不确定性、文字位置不转坐标、几何不可渲染、topic无匹配统计归零及应用角色权限边界。当前main已有Live API-018与SpatialPanel接线代码，但本次未运行单元/E2E/浏览器测试；现有stc02-explore-spatial-evidence.spec.ts仅覆盖未认证拒绝，不构成完整Live UI验收，E2E仍NOT_RUN。Fixture不构成生产真实数据正向验收。
 - **HOLD/DEFER及解除条件：** H-18保持`PARTIAL / BLOCKED_REAL_DATA`，只阻断依赖真实空间数据/几何方法的高级能力启用，不阻断B3基础体验施工图准出。解除须具备真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/范围/控制依据/坐标参考/精度/不确定性，并完成生产数据正向验证。
 - **专业授权门：** 不补造坐标、控制点、精度、历史边界或来源权利；不强制套合；不安装PostGIS、不新增GIS服务/Schema/字段/写入入口、不回填生产数据。高级能力另需专业合同明确和Owner独立授权。
 
@@ -1103,7 +1104,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 
 ##### 11.4.7 EXP数据、API和持久化合同
 
-**当前生产代码/接口事实（起始main HEAD `1cf695b02dcc62b080115e01eafa4573b19b9f8e`）**
+**历史生产代码/接口快照（起始main HEAD `1cf695b02dcc62b080115e01eafa4573b19b9f8e`；仅记录当时状态，不代表当前main）**
 
 | 当前main文件 | Blob SHA | 已实现行为 | 明确未实现/限制 |
 |---|---|---|---|
@@ -1122,6 +1123,15 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 | `apps/web/lib/guard.ts` | `d97bb1ff003c0cce2c334b7183ba7d9479678d9d` | 资源路由登录+Owner检查 | 路由守卫不能替代数据库RLS/GRANT |
 | `apps/web/lib/ownership.ts` | `0c6645b473ff2281bd07820ea1c0450dd9c8dffb` | explore_sessions Owner字段检查 | Operator例外须Grant；不能仅凭isOperator放行EXP私有会话 |
 
+
+**2026-12-20当前main工程事实刷新（覆盖上方旧快照中的EXP空间接线状态）：**
+
+- Live ExploreWorkbench.tsx Blob d03155de1620c57046b149f6f838a516daabc015已请求API-018并把spatialEvidence传给ExploreSpatialPanel；因此“尚未接入API-018”只属于上方历史快照。面板当前可诚实呈现NO_SPATIAL_CLAIMS/CLAIMS_PRESENT_UNVERIFIED、缺字段、401/503；geometryRenderable仍为false。
+- 当前Live请求没有传topic；数据库函数收到NULL时按全量主张读取。生产主张当前为0，因此尚无实际混合数据，但未来有数据时必须使用主题范围。该共享接线缺口已由WP-G5-01记录，不在WP-G5-03重复立项。
+- Workbench向SpatialPanel传入visuals=[]，没有把API摘要中的影像传入面板；因此S5原图叙事当前无Live展示证据。S5仍只需原图来源/版本/原始定位/展示权利，不因PostGIS未安装而自动失效。
+- 当前Supabase连接项目只读数据：world.historical_space_claims=0；world.historical_space_claim_evidence=0；evidence.material_evidence=178，其中spatial_applicability非空=0；world.entities=106，其中spatial_scope非空=99、textual_position=98；PostGIS未安装。文字空间位置不等于S1—S5合格空间证据。
+- 权限：world.historical_space_claims RLS enabled、force=false，存在k3_artifact_read（仅mohen_gate_authority，USING true；该角色NOLOGIN且mohen_app_runtime不是其成员）；关联表RLS enabled+FORCE、无policy。mohen_app_runtime无底层表SELECT，仅有受控函数EXECUTE；world.read_historical_space_evidence(text)为SECURITY DEFINER、owner postgres、search_path=pg_catalog。anon/authenticated/service_role无底层表SELECT或函数EXECUTE。H1/H2 Migration均在当前Ledger登记。
+- 历史H2隔离PG17/HTTP/Chromium测试报告记录29项中28 passed、1 skipped；H2-H18-01至06 PASS，H2-H18-07因生产真实数据为0而BLOCKED。该结果是历史Fixture/角色测试，不是当前Live UI E2E或生产空间正向PASS；本次未运行测试、未写入生产数据。
 
 **2026-12-20 当前main与Supabase连接项目只读复核（不代表运行PASS）**
 
@@ -1260,7 +1270,7 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 | Trail/Branch/Back/Root | 当前exploration-model为纯内存模型，committed恒false；Demo仓库本地恢复；Live无Session绑定、事件Route或Trail/Branch存储 | Demo部分实现；Live H-12 HOLD | 保留Demo本地事件；Live事件/持久化只按§13.4目标合同另获授权后实施，不在本阶段施工；区分历史路径与知识关系 | Demo分支/回退/前进/根焦点；未来Live须有真实回执、幂等/409与Owner/RLS负测 |
 | ObservationState | model支持内存ObservationUpdated；无持久化，布局状态与观察未完整区分 | 部分实现；状态 | 临时观察与Trail隔离；Demo刷新按合同恢复；Live只按获批Observation bookmark合同 | 缩放/布局/证据开合不增加Trail |
 | Evidence随Focus同步 | 当前evidence列表/insight graph依问题生成，非统一Focus EvidenceContext | 部分实现；数据契约 | 绑定Focus/Claim/SourceVersion/Evidence/rights/qualification；焦点提交与证据投影一致 | Focus切换时旧证据不残留；撤权/版本失效负测 |
-| 空间/历史地图 | API-018和SpatialPanel可读空间主张并诚实显示缺口；无几何验证/投影 | 部分实现；真实数据/专业证据HOLD | 保留真实空间证据读路径；只有合法geometry/precision/source/rights时绘图；H-18高级能力保持HOLD | 无geometry不落点；未知/近似/历史图/精确状态区分 |
+| 空间/历史地图 | Live Workbench已调用API-018并消费spatialEvidence；topic未传、visuals=[]；SpatialPanel诚实显示NO_SPATIAL_CLAIMS/CLAIMS_PRESENT_UNVERIFIED；geometryRenderable=false | 部分实现；H-18真实数据/专业证据HOLD | KEEP现有受控只读服务与诚实降级；topic问题沿WP-G5-01既有整改依据，不在EXP-029重复立项；S5无原图呈现证据 | 无geometry不落点；S1-S5各自启用门；S5原图来源/版本/定位/权利可回查 |
 | 时间/比较/当代联系/未知 | 有时间投影、冲突和未决问题摘要；无完整Compare/PresentConnection动态Surface | 部分实现；前端/知识契约 | 按PDW-03 S02/S04/S05/S06实现按需表达；独立来源、时间口径和可比性说明 | 同时代/跨地域对照、不可比、当代独立来源、UNKNOWN用例 |
 | 会话创建/暂停/恢复 | POST创建Owner元数据；GET/PATCH仅基本元数据；Owner Route检查存在；ExplorePage无session_id入口；PG表仅7列，RLS开启无policy，部署DB角色未核 | 部分实现；EXP-032仅FE元数据入口适配；完整状态H-12 HOLD | 仅接收session_id并复用既有Owner GET读取intent/title/archived/origin_snapshot；不加列表/API/状态字段；完整状态仍待后续授权 | Owner读取/匿名与跨Owner拒绝；只恢复已有元数据；不声称恢复Focus/Trail/Branch/Checkpoint |
 | Query/Insight链路 | query调用runResearch(question)，insight-views调用generateInsightView(question) | 部分实现；Agent/证据 | Query纳入已核验Focus/Trail最小上下文；H-13证据回链未关闭前图边不得标正式历史关系 | 来源/证据稳定ID、端点归属和跨Owner负测 |
@@ -6256,13 +6266,13 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **Mapping/最终裁决：** X-04；`NEW_ENGINEERING + ADD`；本轮新增Mapping。
 - **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4；MHKA-03 §12。
 - **专业合同：** DATA_CONTRACT §7、API_TOOL_CONTRACT §11.4、PERSISTENCE_BINDING_CONTRACT §7.1、SECURITY_ACCESS_CONTRACT §13.3；S1—S5为呈现规则，不新增五类物理对象或五张表。
-- **当前工程事实与落点：** `apps/web/app/api/explore/spatial/route.ts`（API-018）已执行Session校验并并行读取既有EXP摘要与受控空间证据；`packages/data-access/src/historical-space-evidence-repository.mjs`将文字位置、空间关系、几何主张分开表达，当前统一`geometryRenderable=false`，缺失字段/来源版本/权利/资格如实标记；数据库只读函数为`world.read_historical_space_evidence(text)`，关联对象为`world.historical_space_claim_evidence`；H2 Migration为`supabase/migrations/20261203104507_h2_spatial_evidence_coverage_scope.sql`。测试落点：`tests/e2e/h1-notifications-spatial.spec.ts`。生产真实主张0、关联0、空间适用证据0，PostGIS未安装。
+- **当前工程事实与落点（2026-12-20 main/PG只读复核）：** API-018路由已执行Session校验并读取受控空间证据；Repository把文字位置、空间关系、几何主张分开表达，统一geometryRenderable=false，缺失字段/来源版本/权利/资格如实标记。Live Workbench已调用API-018并消费spatialEvidence，但未传topic且未向面板传入visuals（WP-G5-01已记录topic接线问题）；当前无S5原图呈现。生产历史主张0、关联0、空间适用证据0，PostGIS未安装；H1/H2受控函数和权限边界已在当前数据库复核。
 - **目标行为：** 在既有EXP空间观察舞台内按证据支持程度选择S1全局配准、S2局部配准、S3锚点关联、S4解释性空间重建、S5原图叙事；五者是同一SpatialSurface呈现子型，不新增导航、工作面、Agent或知识真源。
-- **B3基础施工范围（可直接接手）：** 在`ExploreWorkbench.tsx`现有空间观察面板接入经Session认证的GET `/api/explore/spatial`，消费`spatialEvidence.status/coverage/gaps/claims`；保留合格`summary.visuals`影像卡片，但明确影像不等于空间主张或配准证据。实现加载态、`NO_SPATIAL_CLAIMS`空态、缺失字段/UNKNOWN、401登录态和503服务不可用态；不得以旧影像卡片掩盖空间证据缺失。未验证几何始终`geometryRenderable=false`，不渲染地图几何、不推算坐标、不套合。该基础范围不依赖PostGIS。
+- **B3基础施工范围（当前main已实现的安全基础体验）：** Live ExploreWorkbench已调用经Session认证的GET /api/explore/spatial并消费spatialEvidence；当前topic未传、visuals=[]，S5原图叙事尚无Live呈现证据，topic缺口沿WP-G5-01既有依据处理。保留loading/NO_SPATIAL_CLAIMS/CLAIMS_PRESENT_UNVERIFIED/401/503诚实状态；未验证几何geometryRenderable=false，不渲染地图几何、不推算坐标、不套合。该安全基础体验不依赖PostGIS；本包不新增施工任务。
 - **S1—S5启用门：** S1仅在全幅控制依据、坐标参考、方法版本、有效范围及精度/误差资料齐备并经专业验证后开放；S2仅在局部控制依据和有效窗口齐备时开放，不得外推；S3仅在锚点身份、来源及明确关联关系可追溯时开放，不伪装坐标变换；S4仅在真实方法、时间范围、解释性证据及不确定性披露齐备时开放；S5仅在原图材料来源、版本、原始定位及对应展示/使用权利核验通过时开放，保持原图空间，不要求现代坐标。当前数据不足时各子型保持不可用/条件性，不得用Fixture作为生产开放依据。
 - **数据/API/事件/权限：** 按DATA_CONTRACT §7逻辑语义读取claim/source@revision/claim_kind/method@version/valid_extent/control_basis/spatial_reference/accuracy_uncertainty/temporal_scope/epistemic_status/rights/qualification refs；应用角色只能EXECUTE受控只读函数，不能直接读取关联表。现有返回字段/缺失标记不足以支撑的物理语义，不由开发平台猜测或补字段。
 - **依赖与责任角色：** EXP/Knowledge/Data/API/Persistence/Security Owner；真实来源、数据填充与审核责任由Data/Knowledge/EXP专业Owner明确；几何方法、坐标参考、有效范围、精度和验证责任由MHKA-03/05及空间数据专业Owner明确。
-- **验收与回归：** B3基础验收使用H2已通过的空数据/隔离Fixture/权限证据：认证API空数据返回`NO_SPATIAL_CLAIMS`；supports/contradicts/contextualizes关系表达；缺版本/来源URI/空间适用性/权利评估/精度/时间/不确定性时不得升级为已验证；文字位置不转坐标；未验证几何不可渲染；topic无匹配时覆盖计数归零；应用角色不能直接读取关联表。ExploreWorkbench UI接线及加载/401/503/空数据/缺字段状态验收尚未运行，保持NOT_RUN。生产真实数据正向验收仍BLOCKED，不得伪称通过。
+- **验收与回归：** H2隔离Fixture历史验证了认证API空数据NO_SPATIAL_CLAIMS、supports/contradicts/contextualizes关系、缺版本/来源URI/空间适用性/权利/精度/时间/不确定性降级、文字位置不转坐标、几何不可渲染、topic无匹配统计归零及应用角色不能直接读取关联表。当前main Live UI接线代码存在，但本次未运行完整UI E2E；H2历史测试不构成生产空间正向PASS。生产真实数据正向验收仍BLOCKED，不得伪称通过。
 - **HOLD/DEFER及解除条件：** H-18保持`PARTIAL / BLOCKED_REAL_DATA`，但仅阻断依赖真实空间数据、几何/配准方法及生产正向证据的高级能力启用，不阻断上述安全基础体验施工图准出。解除H-18须具备真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/有效范围/控制依据/坐标参考/精度与不确定性，并完成生产数据正向验证；PostGIS/几何验证/地图投影另行专业评估。
 - **专业授权门：** 不补造坐标、控制点、精度、历史边界或来源权利；不强制套合；不安装PostGIS、不新增GIS服务/Schema/字段/写入入口、不回填生产数据。任何高级能力实现须另有专业合同明确和Owner独立授权。
 

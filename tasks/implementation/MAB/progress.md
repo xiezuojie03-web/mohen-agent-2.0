@@ -10156,3 +10156,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md；本批B3、报告、AUTHORITY_INDEX、CURRENT、progress同一原子提交。测试未运行，E2E NOT_RUN；未向STC交接/派工/施工。
 - 状态：WP-G5-02 READY_WITH_LIMITATIONS；G5累计2/5，剩余3包；下一WP-G5-03。G1—G4累计22/22；G6/G7尚未核定分母。
 
+
+## 2026-12-20｜MAB第五步第二阶段WP-G5-03 历史空间证据S1—S5定点审查
+
+- 起始main HEAD：79ccfcaf95ffd7aa569d96f9ce518a9624e8e7b1；PLAN V6.21；TASK_EXECUTION_PROTOCOL V0.8；G5范围报告V0.1；308项策略总表V0.2；B3 V1.60（Blob aaff63bc244bb35421dc48876df26695d3e9a017）。
+- 工作包分母1；能力分母1项EXP-029；S1—S5是同一SpatialSurface五种证据呈现子型，不是五项能力/五套物理对象。
+- 当前main代码：ExploreWorkbench d03155de1620c57046b149f6f838a516daabc015；API-018 route 19124b16f255e4f94f9e213fd6173afc74f8c378；historical-space-evidence-repository ac6a24c522a231838e02b7d6fce70d7095c6ddbb；spatial-evidence-view 24f8a7b4c4adf6b7eaf7b9686fa1e9350bdd609e；ExploreSpatialPanel 50b5ff8e79a948e87df7735fb3931af10a8293c3；H1 Migration 9012cbabb3491e89274df5ba88de198808306737；H2 Migration 406fe973405be7ced1d90a798f80f0038a6118ac。
+- 旧B3“ExploreWorkbench未接API-018”事实已过时：当前Live已调用API-018并消费spatialEvidence；当前请求未传topic且传入visuals=[]，topic问题沿WP-G5-01记录，不重复立项；S5无当前Live原图呈现证据。
+- Supabase只读计数：world.historical_space_claims=0；world.historical_space_claim_evidence=0；evidence.material_evidence=178，spatial_applicability非空=0；world.entities=106，spatial_scope非空=99，textual_position=98；PostGIS未安装。文字位置不是S1-S5合格空间证据。
+- 权限核验：world.historical_space_claims RLS enabled/force=false，k3_artifact_read仅授予NOLOGIN mohen_gate_authority；关联表RLS enabled+FORCE、无policy；mohen_app_runtime无底层表SELECT、仅有受控函数EXECUTE；read_historical_space_evidence为SECURITY DEFINER、owner postgres；anon/authenticated/service_role无底层表SELECT或函数EXECUTE。H1/H2 Migration均已在当前Ledger登记。
+- 历史H2隔离测试：29项28 passed/1 skipped；H2-H18-01至06 PASS；H2-H18-07生产真实数据正向验证BLOCKED。该结果不是当前Live UI E2E或生产正向PASS；本次未运行测试。
+- 处置：EXP-029 KEEP现有诚实表达和受控只读服务；B3无新增设计补充/Mapping/工程任务；H-18保持PARTIAL/BLOCKED_REAL_DATA；S1-S4高级能力不启用；S5独立受原图来源/版本/定位/权利门约束。
+- B3原位更新V1.60→V1.61：刷新X-04两处当前工程事实、§11.4.7旧代码快照标记与当前main增量、§11.4.12空间矩阵行。仅文档事实刷新；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署。
+- 独立反向复核：确认1项能力分母；没有把S1-S5当五项能力；没有把textual_position、Fixture或历史测试当生产空间证据；没有把PostGIS缺失误判为S5唯一门槛；没有重复WP-G5-01 topic任务。
+- 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G5-03_历史空间证据S1-S5定点审查报告_20261220_V0.1.md；本批B3、报告、AUTHORITY_INDEX、CURRENT、progress同一原子提交。未运行当前E2E，未写生产数据，未向STC交接/派工/施工。
+- 状态：WP-G5-03 READY_WITH_LIMITATIONS；G5累计3/5，剩余2包；下一WP-G5-04。G1—G4累计22/22；G6/G7尚未核定分母。
+
