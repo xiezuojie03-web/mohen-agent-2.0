@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.54**
+- 内容版本：**V1.55**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -26,6 +26,7 @@
 - **V1.52（2026-12-20，MAB第五步第二阶段WP-G4-01 HOME Live Feed定点补充）：** 定点修正G-02/H-01当前工程事实，明确27项为Demo设计夹具而非生产映射分母；补充L5 artifact_revision→TypedRef、逐卡来源/证据/资格/权利投影、G4-PL当下联系双门、PublishedWork独立卡片模型及READY/SPARSE/EMPTY/HOLD/ERROR语义；依据当前main源码精确列出Live摘要与逐卡消费差异。未查询生产内容、未修改业务代码/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署。
 - **V1.53（2026-12-20，WP-G4-01定点复核补正）：** 将B3历史E-01—E-65中的HOME早期工程事实明确限定为历史快照，更新G-02唯一Mapping状态行至2026-12-20 main核验结果；进一步明确READY/SPARSE/EMPTY/ERROR按专题与聚合范围的判定关系，区分空专题、资格HOLD和读取ERROR。未改变WP-G4-01范围/准出结论，未修改业务代码或生产对象。
 - **V1.54（2026-12-20，MAB第五步第二阶段WP-G4-02 HOME多视图/多尺度/推荐/附近线索定点补充）：** 在既有§11.3.2/§11.3.3/§11.3.6/§11.3.7内补齐主题视角与知识视图区分、同对象跨视图上下文、语义层级图导航、三类推荐触发与D-02继续DEFER、三类附近线索及位置/空间证据授权边界；登记B3-CL-HOME-NEARBY-001；刷新当前HOME代码/测试事实，保留§10.1及§14历史快照时点。未读取用户设备位置、未查询生产空间数据、未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署。
+- **V1.55（2026-12-20，MAB第五步第二阶段WP-G4-03 HOME跨工作面源端适配定点补充）：** 在中央§3.7新增C-07 HOME→Studio U0连接合同，并在既有Studio U0条款中建立引用；明确C-01/C-02只核HOME源端、HOM-015继承C-02、不扩展STC-05 §11.9.1责任；规定C-07只传最小ContextEnvelope/TypedRef/Revision/Source/Evidence/ReturnAnchor，Studio首份Brief由用户确认提交后才沿用既有Project/ResearchTask API；ProductLevel按SECURITY/API合同与G7真源核验，GL-013未解除时仅HOM-013本地HOLD，不创建roles.creator或新管理岗位。刷新当前HOME/EXP/WATCH/Studio代码与测试事实；未修改业务代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -435,7 +436,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 ##### H-01｜HOME发现舞台与六视角策展Feed
 
 - **Mapping/分类：** H-01；`ADAPT_EXTEND + REPLACE`；REPLACE仅首页门户Hero/占位布局。
-- **当前证据（2026-12-20 main静态源码核验）：** HomeDiscoveryStage已承载六个主题视角、27项Demo舞台及仅用于视觉编排的CARD_PATTERN；Live模式调用readHomeDiscoveryFeedAction读取G5摘要，但不消费摘要生成Live卡片。当前没有空间/时间/关系知识视图模式、语义层级导航、推荐服务或位置查询；附近浮层只从Demo connections映射最多4条。生产内容与位置/空间证据未在本包查询/验证。
+- **当前证据（2026-12-20 main静态源码核验）：** HomeDiscoveryStage已承载六个主题视角、27项Demo舞台及视觉多尺度；C-01 buildExploreHref可从卡片构造对象/问题/来源/焦点/返回参数，C-02 linkForHomeSubject/buildWatchHref仅从Demo链接映射生成WATCH入口；Live卡片仍为空，未形成真实HOME→EXP/WATCH源端。当前没有HOME→Studio/C-07入口或Studio来源上下文传递。
 - **目标行为：** 按PDW-01签收设计呈现六种发现视角、连续横向策展漫游、多尺度卡片、附近线索和27条设计数据所定义的内容结构；27条样例是设计数据，不可直接当生产内容。
 - **施工处理：** REPLACE首页局部组织；KEEP根壳、导航、合法内容消费者读模型；只读取当前已发布且符合purpose/rights/资格的内容。若读模型缺少字段，先提交最小数据需求并HOLD，不在本册虚构API。
 - **数据对象：** 卡片引用必须绑定精确内容对象/修订、来源引用、当前发布状态及必要媒资引用；策展排序是展示策略，不成为知识真源。
@@ -718,21 +719,24 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 
 ##### 11.3.5 HOME组件职责、当前代码事实与目标工程映射（E）
 
-**当前main代码事实（2026-12-20 WP-G4-02核验HEAD 7168649e2c8941649eff6b8c9ea0df72382109f2；静态源码核验，不等同浏览器/生产运行PASS）：**
+**当前main代码事实（2026-12-20 WP-G4-03核验HEAD d626fd89b10ed5407a7ba39026534542e55a045f；静态源码核验，不等同浏览器/生产运行PASS）：**
 
 | 当前文件 | 当前main Blob SHA | 已有事实 | 与B3目标的差距/处置 |
 |---|---|---|---|
-| apps/web/app/components/HomeDiscoveryStage.tsx | 76833f4e1f0047ea182af0cc3b24fb3372cfef12 | 六个perspectiveKey仅是主题策展分组；CARD_PATTERN只定义视觉尺寸/位置；nearby从focused.connections映射Demo卡片最多4条；没有map/time/relation viewType、层级导航、推荐服务或位置读取；Live仍清空卡片。 | KEEP六主题/横向轨道/视觉多尺度/附近浮层；ADAPT知识视图与层级交互；不把视觉scale当语义层级。 |
-| apps/web/lib/home-card.ts | a109f46d03ef3446d0aa73a0ea2f948d72177ab9 | HomeCardViewModel有objectRef、connections:string[]；无parent/child refs、hierarchy path、relation predicate/direction、空间主张或推荐理由结构。 | ADAPT为基于现有typed refs/关系Claim的只读视图投影；不新增第二对象树或Schema。 |
-| apps/web/lib/home-demo-fixtures.ts | d5c63eb8e2d792868053a52635a10d09c765bd35 | 27项Demo Fixture；connections是对象ID字符串，没有关系类型/方向/证据/SpatialEvidenceClaim/坐标。 | KEEP Demo完整体验；不得将Fixture connections提升为Live事实关系或地理附近。 |
-| apps/web/lib/home-perspectives.ts | bff8fa825fbbeeabce3ab91c5aa548aa694cdee4 | 定义六个topicKey与专题摘要；不是map/time/relation视图模型，也不是语义层级解析器。 | KEEP主题分类；ADAPT与知识视图模式正交，不混淆topicKey与viewType。 |
-| apps/web/app/actions/home-feed.ts | 8530ecca4e37a4ca5c92b4a720326f0cd592b9cb | 读取六专题及roam-all的G5摘要；无viewType、位置上下文、附近范围或推荐候选参数/服务。 | 不新增API；只有现有G5结果可支撑时才提供对应只读视图数据。 |
-| apps/web/lib/read-model-bridge.ts | 020b40af3123211432e81959641cc57f832bfc07 | 可读取map_timeline_projection摘要及G5 visual_stage资格，但未输出HOME空间/时间视图结构、层级关系图、位置上下文或空间范围候选。 | 复用既有L5/G5；数据不完整时不伪造地图/时间/关系视图，不新增HOME附近服务。 |
-| tests/unit/stc02-home-perspectives.test.ts | 71870da94c114825045ea7341e9a7d8099beb6f2 | 覆盖六个topicKey、topic映射及摘要推导；不覆盖空间/时间/关系视图、语义层级/多父路径、推荐触发或位置授权。 | 补设计对应测试方案；本包不运行测试。 |
-| tests/e2e/stc02-home-discovery.spec.ts | 273a14eef0c594fae3be03cff116221b7492b12b | 覆盖Demo 27项、附近线索、视角/漫游/聚焦；不覆盖Live关系证据、位置权限、空间范围或推荐运行。 | 测试定义不等于运行PASS；真实E2E NOT_RUN。 |
-| tests/e2e/stc02-c01-home-exp-journey.spec.ts | 0acf9a7ec3576afa0f27031fbf8c3e0bfdf0617a | C-01测试显式使用Demo，覆盖对象/焦点/返回锚点；不证明语义层级导航或三类知识视图。 | 继承C-01，不重复施工；Live及层级验证NOT_RUN。 |
-| apps/web/app/lib/mohen/types.ts | 270a8e7bf99a74d9dd7b34fabc84a68c5217dc1c | TypedRefV1有dataMode/type/id，revision为可选字段。 | 多视图/层级切换始终绑定真实objectRef@revision；不以视图模式替换对象身份。 |
-| apps/web/lib/publication.ts | 324e529f98f4d121082eba9b9b2f0e34ff9d9a83 | listWatchEligible复用唯一发布目录并逐件复核watch资格；与本包多视图/附近服务无直接新增依赖。 | 保持G4-01独立PublishedWork模型；不把公开作品推荐混入D-02。 |
+| apps/web/app/components/HomeDiscoveryStage.tsx | 76833f4e1f0047ea182af0cc3b24fb3372cfef12 | C-01 buildExploreHref可组装topic/objectRef/revision/question/source/evidence/focus/ReturnAnchor；C-02 linkForHomeSubject/buildWatchHref只从Demo链接映射生成；无Studio入口/回调；Live卡片仍为空。 | KEEP C-01/C-02既有源端结构；ADAPT仅对G4-01合格Live对象/PublishedWork投影开放；新增C-07源端入口但受GL-013本地门控。 |
+| apps/web/lib/home-card.ts | a109f46d03ef3446d0aa73a0ea2f948d72177ab9 | HomeCardViewModel有objectRef/connections等Demo字段；未形成Live PublishedWorkCard集合。 | C-01仅用合格Knowledge TypedRef；C-02仅用PublishedWork WorkRef；C-07不得将Demo/PublishedWork误作Studio知识源。 |
+| apps/web/lib/home-demo-fixtures.ts | d5c63eb8e2d792868053a52635a10d09c765bd35 | 27项Demo Fixture及connections字符串只用于模拟。 | Demo不得触发真实EXP/WATCH/Studio Project/ResearchTask创建。 |
+| apps/web/app/explore/page.tsx | 72d3d87e035b855e830bf8d76d62bc1eb4611af4 | 可解析from=home及objectRef/revision/sourceRefs/evidenceRefs/topic/question/return等HOME参数。 | 作为C-01目标端既有输入，G5/EXP目标端不在本包重审；URL参数不是授权。 |
+| apps/web/app/lib/watch/watch-demo-links.ts | cd6a1a8e9498992d4b2962c041449ebd47672ebf | DEMO_WATCH_LINKS仅提供Demo对象到Demo Work链接映射。 | 不得把Demo链接作为Live PublishedWork来源。 |
+| apps/web/lib/watch-entry.ts | 25053cf98c53058c846d857c291f152d3f13c5a7 | 支持from=home、workId/revisionId和HOME返回锚点解析；目标端已有精确引用/拒绝行为。 | G3/WATCH目标端直接继承，不在本包重审。 |
+| apps/web/app/studio/page.tsx | 2f6e4a0365518cb4661d5fb46aec7f83648f329b | 路由仅处理demo/d00TaskId等既有参数；没有from=home/ContextEnvelope/ReturnAnchor来源解析。 | C-07当前不存在；G7 ProductLevel目标守卫不由HOME源端代替或补造。 |
+| apps/web/app/studio/StudioWorkbench.tsx | 68369dce2026a6d193e994c1450b97eb5f8b9007 | 现有Studio U0 briefDraft初始为空；首份Brief由用户提交后沿现有逻辑创建Project/ResearchTask；没有HOME sourceContext预填接口。 | C-07仅需最小U0预填适配；保留现有用户确认与创建流程，不自动建Project/Task。 |
+| apps/web/app/api/studio/projects/route.ts | fce4a26173e52de66e541057a7b6666435311e27 | 既有Project创建API。 | KEEP；仅在Studio U0用户确认后由目标端调用，本包不重审或修改。 |
+| apps/web/app/api/studio/research-tasks/route.ts | 3f525a7497bc1ac3ff3adea8deac8a291ae24311 | 既有ResearchTask创建API。 | KEEP；与Project创建沿既有U0流程配合，本包不新增API。 |
+| tests/e2e/stc02-c01-home-exp-journey.spec.ts | 0acf9a7ec3576afa0f27031fbf8c3e0bfdf0617a | C-01测试显式使用Demo，覆盖对象/焦点/返回锚点。 | 不证明Live HOME→EXP；目标端测试不重跑。 |
+| tests/unit/stc05-watch-entry.test.ts | 31ddfb23bac4f5d172bdd37a9c2d4e171aeed2c4 | 覆盖WATCH目标端from=home、Work/Revision解析与失败关闭。 | 仅继承G3目标端；不证明Live HOME源端。 |
+| tests/e2e/stc05-watch-gallery.spec.ts | e339545f880e3fe96fbd864056bdff0e566681de | 覆盖WATCH目标端Demo/资格状态和页面交互。 | G3目标端继承；不重审、不作为Live C-02证据。 |
+| tests/e2e/stc03-studio-five-stages.spec.ts | 3f17de93c0bd3bcf40adc3d0cbfb548cde8ab674 | 覆盖Studio五阶段/既有U0—U4目标体验；无HOME来源上下文交接场景。 | C-07缺少HOME→Studio源端测试定义；本包仅补验收判据，不运行测试。 |
 
 **本批工程事实回填（MAB-STC-02-EXECUTE-01，提交`7675c9c3`；上表为更早HEAD的历史快照）：**
 
@@ -784,6 +788,8 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - D-02自动语义推荐继续DEFER；任何推荐算法/候选服务的解禁不由HOME施工方自行决定。个人兴趣读取/处理仍受SECURITY_ACCESS_CONTRACT唯一PersonalDataGrant语义Owner约束，默认DENY；P-03个人兴趣脉络/相关个人数据服务仍归既有STC-04责任，HOME不得建立第二套兴趣库。
 - 用户设备位置默认不读取。未来若经独立授权启用，须同时满足浏览器/操作系统位置权限与产品内明确动作；若涉及个人数据处理，再独立满足PersonalDataGrant。该设计边界不授权本批请求定位、后台追踪或持久化。
 - H-18空间证据真实数据限制继续继承；EXP API-018不是HOME附近查询服务，不得直接调用或改作HOME地理附近服务。
+- C-01 HOME→EXP源端由STC-02维护，EXP/G5目标端合同直接继承；C-02 HOME→WATCH源端由STC-02维护，WATCH/G3目标端合同直接继承；HOM-015沿用C-02的同一WorkRef与ReturnAnchor，不新增第二条WATCH交接、API或状态真源。
+- C-07 HOME→Studio U0由STC-02负责源端上下文适配，STC-03继续负责既有Studio U0目标端；ProductLevel权威状态由G7既有专业Owner/服务提供。GL-013未解除时仅HOM-013入口本地HOLD，不扩大到C-01/C-02或其他工作包。
 
 
 ##### 11.3.7 HOME施工验收清单与准出证据
@@ -805,6 +811,8 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 | Demo隔离 | 27项全部可演示，显式模拟标识；无Live API/DB/Provider请求；可重置 | DemoSession测试、网络拦截和Fixture版本证据 |
 | Live资格 | 只呈现逐卡typed ref@revision、来源/证据、G5/rights合格内容；无资格时诚实空态 | G5逐对象证据、topic隔离正反测试；当前数据缺口保持HOLD |
 | HOME→EXP | 对象/问题/来源/焦点/returnAnchor完整传递；返回恢复原状态；撤权不复活 | C-01端到端Demo证据；Live未获准时标记NOT_RUN/HOLD |
+| HOME→WATCH（C-02） | 仅从合格Live PublishedWorkCard传递Work TypedRef（workId+revisionId）、必要发布追踪引用和ReturnAnchor；HOM-015复用同一连接 | Demo链接不得作为Live；目标端G3重新核验PublishedPointer/WorkRevision/G5/rights；返回恢复HOME原卡片/轨道；HOM-015不新增第二交接 |
+| HOME→Studio（C-07） | 用户明确选中合格Live知识对象并主动进入；最小ContextEnvelope/TypedRef@revision/source/evidence/用户问题/ReturnAnchor预填U0 Brief | Studio打开/草稿预填不创建对象；用户确认目标/问题/范围并提交首份Brief后才复用Project/ResearchTask API；GL-013未解除则HOM-013本地HOLD；不得roles.creator回退 |
 | 全局组件 | 不重复装配GlobalNav/Footer/MobileNav/MohenHost；320px不溢出、不遮挡 | RootLayout调用链、各视口DOM/截图/键盘测试 |
 | 代码与样式隔离 | HOME改动不污染EXP/Studio/Admin/WATCH/Personal及全局Token | 相关工作面回归、样式作用域检查 |
 | 状态真实性 | Demo/Live分离；Live无数据不切Demo；Runtime未接通不显示运行态 | 网络/状态/错误路径测试和精确Commit |
@@ -1303,6 +1311,7 @@ Creator / authenticated Session
 - **Mapping/分类：** S-01；`UI_ONLY + REPLACE`，仅替换Studio现有四阶段UI组织。
 - **当前证据（V1.8按当前main复核）：** StudioWorkbench已有五阶段标签及U Gate派生状态，但主DOM仍是chat/research/work三栏；五阶段导航不是五个可切换舞台。详见§11.5.1、§11.5.2、§11.5.9。
 - **目标行为：** 五阶段为委托、研究、认识、创作、交付；U0—U4分别是委托确认、研究充分性、认识/方向确认、作品版本确认、交付授权。全局墨痕 + Studio研究/创作舞台双组件。
+- **HOME来源上下文（C-07，STC-02源端合同）：** HOME仅可将用户明确选中的合格Live知识对象、精确objectRef@revision、来源/证据引用、主题/当前Focus、用户明确问题/意图、用户主动选择的关联对象及ReturnAnchor，经G-05既有ContextEnvelopeV1作为Studio U0可编辑Brief草稿的预填上下文。不得传整段浏览历史、未选择的附近线索、私有正文或其他用户数据；ContextEnvelope/URL/Receipt不授予权限。进入Studio或预填草稿本身不创建Project/ResearchTask；用户在U0明确确认研究目标、问题和范围并提交首份Brief后，才复用既有Project/ResearchTask API形成真实对象与回执。Studio目标端仍须重新核验AccountStatus、ProductLevel、Project Owner/Membership/Grant、来源权利、purpose/scope及精确Revision。
 - **施工处理：** REPLACE阶段导航/呈现和阶段映射；KEEP现有Workbench与服务入口；不改生产阶段和后端业务流程。
 - **状态与回退：** 每个U门须明确待用户确认、已确认、拒绝/返回、因依赖HOLD；不得将页面进入视为用户确认。重新打开项目需从服务端状态重建。
 - **验收：** 五阶段可达；每个U门均可确认/拒绝/返回；U门与D/L/G不混淆；双组件唯一墨痕宿主，不出现Studio第二Agent。
@@ -2964,7 +2973,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - 当前WatchGallery.tsx有作品列表/选中作品阅读基础；未调用/api/watch/sessions，当前watch_sessions物理表缺少Owner和Revision，故Live进度保持HOLD。
 
 
-### 3.7 跨工作面旅程与唯一墨痕（C-01—C-06）
+### 3.7 跨工作面旅程与唯一墨痕（C-01—C-07）
 
 ##### C-01｜HOME→EXP
 
@@ -3029,6 +3038,20 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 - **复用：** G-04/G-05共享组件/协议；各面只提供适配器。
 - **验收：** 同一用户跨面仍引用同一任务Root；不同用户/Project隔离；撤权清理受影响上下文；目标端重验权限；静音不影响任务。
 - **状态判定：** Adapter声明6/6不等于Runtime接通；Host Live任务/事件/Receipt链未完成，H-07/H-11继续HOLD。
+
+##### C-07｜HOME→Studio U0（XWK-003 / HOM-013）
+
+- **Mapping/分类：** C-07；NEW_ENGINEERING + ADD；源端责任STC-02，目标端复用STC-03既有Studio U0；ProductLevel前置由G7既有权威链提供。
+- **既有Owner决策：** PD-05已批准HOME从用户明确选择的历史/知识对象进入Studio，并将对象、时空背景、来源/证据和用户意图作为初始Brief上下文；用户明确确认研究目标、问题和范围后才创建Project/ResearchTask。本条落实既有决策，不重新发起Owner产品决策。
+- **触发：** 用户明确选择一张合格Live知识对象卡片并主动选择“以此为起点进入Studio/开始研究”。仅限当前HOME知识对象TypedRef；不得把PublishedWorkCard、Demo Fixture、字符串connections或未确认附近候选当作Studio知识来源。
+- **输入：** 精确typed objectRef@revision、source/evidence refs、topicKey/当前策展视角、用户明确输入的问题/意图、用户主动选择的关联对象（可选）、purpose=studio_work的G-05既有ContextEnvelopeV1及HOME ReturnAnchor。只传最小引用/摘要，不复制完整浏览历史、私有正文或无关个人数据。
+- **目标端：** Studio U0接收可编辑Brief草稿上下文；用户可修改、补充或取消。进入Studio/预填草稿不创建Project/ResearchTask；只有用户明确确认目标、问题、范围并提交首份Brief后，才复用现有/api/studio/projects与/api/studio/research-tasks创建真实Project/ResearchTask并返回既有回执。不得新增项目/任务API、Brief真源或第二Studio Agent。
+- **身份与权限：** ProductLevel的creator仅为平台账户级产品能力上限，不是ManagementRole、ProjectRole、Owner、Operator、Agent或独立写入凭据；按API_TOOL_CONTRACT §10.2读取G7权威current_product_level/level_status，并依SECURITY_ACCESS_CONTRACT §12.1、§12.3、§14.3重新校验。ProductLevel不授予ProjectMembership/ProjectRole/Grant。严禁用旧roles.creator、UI按钮、账户状态或Owner/Operator/Agent身份替代ProductLevel决定；不得由HOME创建/任命ProductLevel Approver。
+- **GL-013局部限制：** ProductLevel Approver指定/权威来源未解决时，HOM-013的C-07实际Studio入口保持HOLD_PRODUCTLEVEL_AUTHORITY_SOURCE_REQUIRED_NO_NEW_CREATOR_ROLE；不显示可执行的绕过入口，不创建Project/ResearchTask。该局部限制不阻断C-01 HOME→EXP、C-02 HOME→WATCH或其他无依赖G4工作包。
+- **返回与失败：** ReturnAnchor至少恢复原HOME主题、cardId、Focus、轨道位置和原对象Revision。用户取消/目标端不可用/产品等级未生效/来源Revision变化/权利撤回时，不创建Project/ResearchTask；返回原HOME上下文并明确原因，旧引用不得静默更新为新Revision。
+- **边界：** C-07是HOME→Studio U0源端适配，不是Studio→Admin→WATCH的C-04，不绕过Admin发布链，不创建第二Host/Agent，不扩大C-06唯一Host职责。C-07不属于STC-05 §11.9.1 C-02—C-05施工责任，不将其加入WATCH连接表。
+
+**状态判定：** C-07设计合同已补齐；实际入口受GL-013 ProductLevel authority本地HOLD，Live HOME源卡当前为空；MAB第二阶段可形成完整设计/定点整改依据，不代表Studio入口运行PASS。
 
 ---
 
