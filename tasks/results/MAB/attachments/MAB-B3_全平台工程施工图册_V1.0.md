@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.59**
+- 内容版本：**V1.60**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -19,6 +19,7 @@
 - V1.43增量（2026-12-20，平台Owner/管理角色/内容使用者统一治理）：修正§11.6.4 P1发布责任路径及§11.6.5角色矩阵；明确项目所有权与管理Grant分离、Owner可委托管理、内容使用者身份独立、审核/发布/撤回权限组合及审计撤权要求。OwnerReleaseConfirmation仅在明确保留给Owner的事项触发。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
 - **V1.46（2026-12-20，Owner审批链去重规则定点核查与工程表达补充）：** 在既有§1.2、§2.3、§5.2及Admin §11.6.4—§11.6.5中引用SECURITY_ACCESS_CONTRACT §14.3.1，落实AccountRef识别、连续普通节点边界、最高适用节点Grant校验、独立责任不可合并、跳过记录与Admin/API呈现要求；更新B3-CL-IDENTITY-001。未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
 - **V1.59（2026-12-20，MAB第五步第二阶段WP-G4-06）：** 在既有G-07 Mapping内定点补充GlobalSearch空结果/部分降级/错误状态区分、NotificationCenter现有cursor续页消费、通知异常显式重试及execution_receipts事件来源边界；刷新当前main工程事实和FE/API/Repository/Migration整改落点。保留GL-005生产证据HOLD；不新增搜索/通知服务、API、Schema/Migration、Role/Grant或事件总线，不修改代码、生产数据、Runtime或部署。
+- **V1.60（2026-12-20，MAB第五步第二阶段WP-G5-02）：** 在既有EXP §11.4.6/§11.4.7/§11.4.12原位补充EXP-023私有DiscoveryRecord A线设计；区分L7私有参与记录、Studio humanistic_insight工作资产、D04 L4 Finding/G4、PersonalSave与CandidateAccepted；明确不可变修订、证据引用、Owner私有权利、显式D04交接及不得自动晋级。同步刷新X-03当前Route Owner-only、Supabase explore_sessions RLS/Policy/GRANT/Migration Ledger事实。保留H-10/H-12；不新增Mapping/API/Schema/Migration/RLS/GRANT，不修改代码、生产数据、Runtime或部署。
 - **V1.47（2026-12-20，MAB第五步第二阶段G3-01/W-01定点补充）：** 补齐WAT-011公开依据链、引用/quote/display分层权限、精确Revision绑定、失败关闭与私有原件隔离；将WAT-021映射至既有PublishedPointer撤回与G5/P08精准失效；明确W-05/G6个人数据责任及D-01复杂媒介DEFER。未新增Mapping、API、Schema/Migration、RLS/GRANT或生产对象；未修改业务代码、生产数据、Runtime或部署。
 - **V1.48（2026-12-20，MAB第五步第二阶段G3-02/W-02/W-03定点补充）：** 按mohen-cloud生产只读目录/迁移账复核更新watch_sessions现状；补齐WAT-019显式结束/完成分离、幂等回执、expected_version、session/device scope及旧行隔离目标；确认KAD1目标迁移未应用且不足以直接施工。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage、Runtime或部署。
 - **V1.49（2026-12-20，MAB第五步第二阶段G3-03/W-04定点补充）：** 按mohen-cloud生产只读Storage/资产/rights数据补齐WAT-020媒资缺失、权利未知、原件对象不匹配和UI降级依据；明确access_view/display/quote分层、同Revision回退与私有原件失败关闭。未修改业务代码、Storage配置、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
@@ -881,7 +882,7 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - **Mapping/最终裁决：** X-03；`HOLD + ADAPT`；H-10。
 - **设计来源：** R4 EXP个人化情境；EXP规范V1.1 §1—§7；Personal Space规范V1.1 §3/§8；MHKA-02/03。
 - **专业合同：** SECURITY §12.1—§12.5、EXPERIENCE、API、PERSISTENCE。
-- **当前工程事实：** ownership helper允许Owner或Operator跨Owner；public.explore_sessions RLS开启但未发现policy；不能证明Operator跨Owner访问具备合法Grant。
+- **当前工程事实（2026-12-20 main/PG只读复核）：** 通用canAccess有Operator分支，但ExploreSession现有Route均显式Owner-only；public.explore_sessions RLS开启但无policy，mohen_app_runtime无表权限，service_role/postgres绕过RLS；DATABASE_URL部署角色未核实，数据库层Owner隔离未证明。H-10继续HOLD。详见§11.4.7当前main/PG复核。
 - **施工处理：** KEEP现有Session与Ownership实现作为定点适配入口；ADAPT为默认Owner-only；Operator例外必须具名、对象/用途/动作/期限限定、可撤回且可审计。涉及个人数据时必须遵循PersonalDataGrant唯一语义，不能用Role/Membership代替。
 - **数据/API/事件/权限：** 服务端从Session确定Principal；按session Owner、对象范围和有效Grant判定；不得信任客户端owner_id、UUID不可猜测或前端显隐。
 - **依赖/责任：** Identity/Security Owner与EXP Owner；依赖真实PG/RLS、Grant真源及会话失效机制。
@@ -1082,9 +1083,20 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 | DiscoveryCueSet | 1—3个有据候选、理由和用户选择 | 当前没有通用候选服务/候选状态交互；R4静态脚本的规则候选仅属原型模拟 |
 | EvidenceDrawer | 当前Focus对应Claim/SourceVersion/Evidence/权利/资格/未知 | 当前证据摘录、冲突和未决问题在右侧Narrative/内容域展示；需改为Focus绑定的独立抽屉 |
 | ExplorationPathNavigator | Trail、Branch、BACK/FORWARD/RETURN_START | 当前内存模型有transitions/branches定义，但生产UI未形成完整服务端路径操作 |
-| InsightCapture | 用户确认保存私人摘要/备注/未决问题 | 当前无EXP私人认识服务；Live保持个人数据授权/Schema门，Demo可在DemoSession中模拟 |
+| InsightCapture | 用户确认保存私人摘要/备注/未决问题 | EXP-023 DiscoveryRecord逻辑语义已在本节A线补充；当前仍无Live私人发现记录服务，Demo候选/PersonalSave不能替代DiscoveryRecord |
 | ExploreSpatialPanel | 诚实呈现空间证据状态；有合法geometry时才允许地图/空间表达 | 当前组件只呈现主张/证据字段与今貌照片，不生成地图几何；保留此安全降级 |
 | MohenHost / EXP Adapter | 全局墨痕唯一宿主；EXP提供最小Context和合法动作/返回锚点 | STC-01已提供唯一Host与Adapter V2；EXP当前Adapter只提供session/question、getAllowedActions空数组、空subscribeTaskState，Live Runtime未接线 |
+
+
+**EXP-023｜DiscoveryRecord私有发现记录（A线设计补充，DESIGN_ONLY）**
+
+1. **唯一身份与层级。** DiscoveryRecord是用户明确保存的私有观察、个人认识、解释草稿或未决问题，逻辑归属MHKA-03的L7参与记录语义；触发保存的SAVE_INSIGHT是L6体验事件。DiscoveryRecord不是Experience Contract八类核心Session状态对象，不是Focus/Candidate/Transition/Trail/Branch/ObservationState/EvidenceContext，也不是Checkpoint。
+2. **与相邻对象严格区分。** DiscoveryRecord（用户私有记录）≠ Studio 13类资产中的humanistic_insight（项目级工作资产）≠ D04 L4 Finding/PresentConnection（正式人文发现/解释对象）；PersonalSave/Bookmark/ReadLater/Follow只是收藏指针；CandidateAccepted只是探索路径转换。任何一项都不能代替另一项。
+3. **最低逻辑身份与引用。** 必须有稳定record_id、不可变record_revision及supersedes、Owner Principal、作者/创建时间、记录类型、用户原文/备注、认识类型、可选origin_session_ref/focus_ref、subject TypedRefs@Revision、source_refs@Revision及locator、claim_refs、evidence_refs、冲突/未决问题引用、rights/qualification引用快照和生命周期状态。引用不得以标题、裸字符串或数组下标替代；不得复制来源原件字节；AI生成内容必须保留来源归属，未被用户明确确认不得标为用户原创。
+4. **生命周期。** DRAFT为未保存临时输入；PRIVATE_SAVED由用户明确SAVE_INSIGHT产生，修改时追加新revision；HANDOFF_REQUESTED只表示用户明确请求既有D04流程接收；HANDED_OFF仅在D04既有请求真实接受后记录交接引用；WITHDRAWN表示用户撤回记录或交接意图。交接状态不等于D04产出，更不等于G4 PASS。
+5. **证据有效性与权利。** 来源/证据/资格有效性独立于记录生命周期，至少区分CURRENT/STALE/INVALIDATED/REPLACED/UNKNOWN。上游Revision、权利或资格失效时，用户自己的私有笔记可依法保留，但引用必须标记失效并阻断下游D04交接/消费，直到重新核验。默认OWNER_PRIVATE；Agent、Operator、Studio成员或其他主体不得因登录、角色或session_id自动读取；跨主体处理须有明确用户动作及适用PersonalDataGrant，逐项限定主体、范围、用途、动作、期限并可撤回。
+6. **D04交接与晋级边界。** DiscoveryRecord不得直接写入L3/L4/L5，不得直接成为D04 Finding或获得G4资格。用户明确handoff后只向既有D04受控请求提供引用；D04仍按A01—A12生产独立FindingRevision，G4仍由独立Reviewer决定。D04结果引用DiscoveryRecord为输入，但拥有自己的对象身份、Revision、证据链、认识状态与资格。Studio humanistic_insight亦不得直接转为D04 Finding或绕过G4。
+7. **物理实现边界。** 本补充只定义逻辑对象、修订、引用、生命周期、权利与交接语义；物理映射归PERSISTENCE_BINDING/MHKA-05。当前不指定新表或字段落地，不授权API、Schema、Migration、RLS/GRANT、Storage或生产施工。
 
 禁止把组件名称、静态DOM、CSS类、原型交互或Adapter注册视为目标能力已实现。
 
@@ -1109,6 +1121,15 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 | `apps/web/app/api/explore/spatial/route.ts` | `19124b16f255e4f94f9e213fd6173afc74f8c378` | 登录后读取topic范围空间证据和G5摘要，private no-store | 不从文字生成坐标；无经验证几何/投影时不渲染历史地图 |
 | `apps/web/lib/guard.ts` | `d97bb1ff003c0cce2c334b7183ba7d9479678d9d` | 资源路由登录+Owner检查 | 路由守卫不能替代数据库RLS/GRANT |
 | `apps/web/lib/ownership.ts` | `0c6645b473ff2281bd07820ea1c0450dd9c8dffb` | explore_sessions Owner字段检查 | Operator例外须Grant；不能仅凭isOperator放行EXP私有会话 |
+
+
+**2026-12-20 当前main与Supabase连接项目只读复核（不代表运行PASS）**
+
+- 当前ExploreSession Route的Owner检查：POST从服务端Session派生owner_user_id；GET/PATCH直接isOwnedBy；query/return/surfaces使用guardRoute(..., true)。通用canAccess仍有Operator分支，但上述Session Route未使用该分支。没有具名PersonalDataGrant时Operator跨Owner继续DENY。
+- 当前Supabase public.explore_sessions只有7列：session_id、intent、origin_snapshot、created_at、title、archived、owner_user_id；仅1行，owner_user_id为空0行。无Focus/Candidate/Transition/Trail/Branch/Checkpoint/state_version/state_payload或事件列。
+- RLS enabled=true、force_rls=false、policy_count=0。anon/authenticated虽有表级CRUD grant，但无RLS policy时行访问受RLS默认拒绝；mohen_app_runtime无该表权限；service_role/postgres有权限并绕过RLS。
+- node-pg-client通过DATABASE_URL直连；当前Session Route读取及Owner查询使用queryRows/queryValue，不使用createAppTransaction或mohen_app_runtime请求身份上下文。部署DATABASE_URL实际连接角色未读取，因此数据库层Owner隔离尚未证明；H-10保持HOLD。
+- 仓库存在202610281000_explore_sessions、202610291500_explore_session_manage、202610292000_content_ownership三份相关Migration；当前Supabase Migration Ledger共50条记录，但不含这三个版本。数据库表及列实际存在；其完整迁移来源无法由当前Ledger追溯。本次不推断未执行/手工执行，不重放Migration、不改Schema/RLS/GRANT。
 
 **Demo运行底座与EXP数据隔离：当前main额外核验事实**
 
@@ -1234,13 +1255,14 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 | 对象热点/局部展开 | R4有对象卡、SVG热点/局部目标；当前主要是关系图节点和文本实体列表 | 部分实现；前端交互 | 根据可用对象/媒介实现对象/局部可访问焦点入口；无geometry不得绘制历史精确位置 | 键盘/触控可达；节点身份和证据可回查 |
 | 动态Surface | 当前关系/时间/空间/故事以checkbox多域呈现 | 部分实现；UI/交互 | 按用户意图/对象/证据动态选择一个主要Surface；Compare/PresentConnection/UnknownGap按需出现 | 12类元素×10类意图规格抽测；不固定四Tab |
 | Discovery Cues | R4原型有固定金泽候选；生产无通用候选服务 | 未实现；Agent/前端候选 | Demo实现版本化确定性候选；Live候选服务待授权Runtime/G5；候选理由、证据和失效条件齐备 | 0—3候选；接受/拒绝/暂缓；拒绝不改Focus |
+| EXP-023私有DiscoveryRecord | 当前无Live私有发现记录服务；PersonalSave、Demo候选、Studio humanistic_insight与D04 L4 Finding身份不同 | A线设计补充完成；B线工程HOLD | 按§11.4.6 A线定义稳定身份/Revision/证据/权利/生命周期/显式D04交接；不新建物理Schema | 私有Owner边界、失效引用阻断handoff、独立D04 Finding与G4、无自动晋级 |
 | Demo/Live隔离与EXP Fixture | DemoSession/网络守卫/全局MoHen Demo已存在；Manifest V1仅有基础EXP TypedRef；ExplorePage服务端仍无条件读G5，Workbench客户端仍调用/api | 未实现；数据模式隔离/前端适配 | 新增EXP DemoRepository；Manifest升级并补全EXP对象/证据/候选/Trail Fixture；DemoSession独立保存expState；Demo不触发服务端G5读取或客户端/api；Live复用现有只读API | Demo首屏/操作/刷新/退出网络与状态测试；Live读取路径测试；跨模式引用拒绝 |
-| Trail/Branch/Back/Root | 内存model类型有transitions/branches；生产UI/服务端事件链缺失 | 部分实现；状态/事件 | 实现服务端事件API合同和Demo本地事件；区分历史路径与知识关系；不删除历史 | 分支/回退/前进/根焦点及幂等/409测试 |
+| Trail/Branch/Back/Root | 当前exploration-model为纯内存模型，committed恒false；Demo仓库本地恢复；Live无Session绑定、事件Route或Trail/Branch存储 | Demo部分实现；Live H-12 HOLD | 保留Demo本地事件；Live事件/持久化只按§13.4目标合同另获授权后实施，不在本阶段施工；区分历史路径与知识关系 | Demo分支/回退/前进/根焦点；未来Live须有真实回执、幂等/409与Owner/RLS负测 |
 | ObservationState | model支持内存ObservationUpdated；无持久化，布局状态与观察未完整区分 | 部分实现；状态 | 临时观察与Trail隔离；Demo刷新按合同恢复；Live只按获批Observation bookmark合同 | 缩放/布局/证据开合不增加Trail |
 | Evidence随Focus同步 | 当前evidence列表/insight graph依问题生成，非统一Focus EvidenceContext | 部分实现；数据契约 | 绑定Focus/Claim/SourceVersion/Evidence/rights/qualification；焦点提交与证据投影一致 | Focus切换时旧证据不残留；撤权/版本失效负测 |
 | 空间/历史地图 | API-018和SpatialPanel可读空间主张并诚实显示缺口；无几何验证/投影 | 部分实现；真实数据/专业证据HOLD | 保留真实空间证据读路径；只有合法geometry/precision/source/rights时绘图；H-18高级能力保持HOLD | 无geometry不落点；未知/近似/历史图/精确状态区分 |
 | 时间/比较/当代联系/未知 | 有时间投影、冲突和未决问题摘要；无完整Compare/PresentConnection动态Surface | 部分实现；前端/知识契约 | 按PDW-03 S02/S04/S05/S06实现按需表达；独立来源、时间口径和可比性说明 | 同时代/跨地域对照、不可比、当代独立来源、UNKNOWN用例 |
-| 会话创建/暂停/恢复 | POST创建Owner会话；GET仅基本字段；无完整Focus/Trail/Branch恢复 | 部分实现；数据/API | 沿用explore_sessions和§13.4事件/快照候选；补齐完整状态读取/恢复；Live写入须RLS/GRANT授权和真实测试 | 刷新/离开/恢复同一Session/Focus/Branch；过期重核 |
+| 会话创建/暂停/恢复 | POST创建Owner元数据；GET/PATCH仅基本元数据；Owner Route检查存在；ExplorePage无session_id入口；PG表仅7列，RLS开启无policy，部署DB角色未核 | 部分实现；EXP-032仅FE元数据入口适配；完整状态H-12 HOLD | 仅接收session_id并复用既有Owner GET读取intent/title/archived/origin_snapshot；不加列表/API/状态字段；完整状态仍待后续授权 | Owner读取/匿名与跨Owner拒绝；只恢复已有元数据；不声称恢复Focus/Trail/Branch/Checkpoint |
 | Query/Insight链路 | query调用runResearch(question)，insight-views调用generateInsightView(question) | 部分实现；Agent/证据 | Query纳入已核验Focus/Trail最小上下文；H-13证据回链未关闭前图边不得标正式历史关系 | 来源/证据稳定ID、端点归属和跨Owner负测 |
 | MoHen协作 | EXP Adapter V2已注册但allowedActions为空、subscribeTaskState为空；STC-01 Host Live保持HOLD | Demo可用/Live未接线；Agent授权HOLD | 复用唯一MohenHost；Demo用DemoMohenAdapter；Live仅在P1-02/Owner授权后接Runtime/Receipt | Demo零Live网络；Live真实事件/Receipt未授权前NOT_CONNECTED |
 | HOME返回/C-01 | topic/from/return及return API work_id存在；无cardId/cursor/轨道恢复 | 部分实现；跨面接口 | STC-02传typed objectRef@revision、source/evidence refs和ReturnAnchor；目标端重新核验 | HOME→EXP→HOME恢复原卡片/视角/轨道位置 |
@@ -6220,7 +6242,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 - **设计来源：** R4 EXP；EXP V1.1；PS V1.1 §3
 - **专业合同：** SECURITY、EXPERIENCE、API、PERSISTENCE
-- **当前工程事实：** ownership helper允许Operator跨Owner；explore_sessions RLS开但无policy。
+- **当前工程事实（2026-12-20 main/PG只读复核）：** 通用canAccess有Operator分支，但ExploreSession现有Route均显式Owner-only；public.explore_sessions RLS开启但无policy，mohen_app_runtime无表权限，service_role/postgres绕过RLS；DATABASE_URL部署角色未核实，数据库层Owner隔离未证明。H-10继续HOLD。详见§11.4.7当前main/PG复核。
 - **B2最终双轴裁决：** `HOLD + ADAPT`
 - **施工边界与数据/API/事件/权限：** 默认Owner-only；Operator例外具名、对象/用途/动作/期限限定且可撤回；个人数据按PersonalDataGrant唯一语义。
 - **依赖与责任角色：** Identity/Security/EXP Owner；依赖H-10与真实RLS。

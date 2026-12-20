@@ -10140,3 +10140,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md；本批同一原子提交同步AUTHORITY_INDEX、CURRENT、progress。未修改308项策略表历史步骤1.4字段；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/Provider/部署；未运行测试或生产查询；未向STC交接/派工/施工。
 - 状态：G5 1/5 READY_WITH_LIMITATIONS，剩余4包；下一工作包WP-G5-02。G1—G4累计22/22；G6/G7尚未核定分母。
 
+
+## 2026-12-20｜MAB第五步第二阶段WP-G5-02 ExploreSession、Trail/Branch/Transition/Checkpoint与Owner会话定点审查
+
+- 起始main HEAD：94454013c98732fb85841e0ddd618cc99870f2d7；PLAN V6.21；TASK_EXECUTION_PROTOCOL V0.8；G5范围报告V0.1；308项策略表V0.2；B3 V1.59（Blob 2bc2e9eb6f1b8d835e18b7747616dfb17deb6fef）。
+- 能力分母8项：EXP-016/017/019/020/021/022/023/032；8/8逐项审查。G5工作包总分母仍为5。
+- 源码证据：ExplorePage 72d3d87e035b855e830bf8d76d62bc1eb4611af4；ExploreWorkbench d03155de1620c57046b149f6f838a516daabc015；ExplorePresentation 5dc40dfcc6592f93a6bce062365be307aa9a81f7；exploration-model d3c00e405cb34fd1f2bf9b3c89eac5713c9b2ffe；sessions POST ab46bbd67dcfcf750a37abbbdba7eb7e8b89e89a；GET/PATCH fbf79069fea09b8675d87985e451256dc0238b4c；Owner guard d97bb1ff003c0cce2c334b7183ba7d9479678d9d；ownership 0c6645b473ff2281bd07820ea1c0450dd9c8dffb；node-pg-client 824a9f79e5cacf6825b015fd108c5337406281cd；DemoSession 0730af876ba2d6e7d666694ca06daa2433444b1a；Demo repository bd592f225a274f8fab99c3338f911cf26612bc97。
+- 工程结论：Live不调用sessions API；ExplorePage无session_id参数；现有GET仅返回session_id/intent/title/archived/origin_snapshot/created_at；PATCH仅改title/archived；没有GET sessions列表、/events、Checkpoint、Live Trail/Branch持久化。exploration-model是纯内存，committed恒false；Demo通过sessionStorage expState恢复，不等于Live。
+- Supabase只读证据：public.explore_sessions 7列、1行、owner_user_id空0；RLS enabled=true/force=false/policy_count=0；anon/authenticated表级CRUD grant存在但无policy时受RLS默认拒绝；mohen_app_runtime无表权限；service_role/postgres绕过RLS。部署DATABASE_URL实际角色未读取，Owner数据库隔离未证明。Migration Ledger 50条，不含仓库202610281000/202610291500/202610292000三份相关迁移版本，实际schema存在，迁移来源不能仅凭Ledger追溯。未读取会话内容，未写生产数据。
+- Owner Route结论：POST从当前Session派生Owner；GET/PATCH使用isOwnedBy；query/return/surfaces用guardRoute(...,true)；通用canAccess Operator分支未用于这些Session Route。H-10仍HOLD。
+- EXP-023设计缺口：新增私有DiscoveryRecord A线定义，归L7私有参与记录语义；区分Studio humanistic_insight、D04 L4 Finding/G4、PersonalSave与CandidateAccepted；定义record_id/revision、证据引用、状态、失效、Owner私有权利、显式D04 handoff和禁止自动晋级。无B线、无物理Schema/API授权。
+- 逐项处置：EXP-016仅FE临时面板状态；EXP-017/019继承B3-CL-HOST-001，不新增Host/偏好服务；EXP-020/021/022保留Demo，Live H-12 HOLD；EXP-023 A线设计补充；EXP-032仅FE session_id元数据GET适配，不新增API/状态恢复。
+- B3原位更新V1.59→V1.60：补充§11.4.6 EXP-023 A线设计、§11.4.7当前main/PG只读证据、§11.4.12差距矩阵；同步X-03两处当前工程事实。未新增Mapping；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/Provider/部署。
+- 独立反向复核：8项分母完整；未把Demo/类型定义当Live；未把通用Operator helper误判为Session Route放行；未声称DB层Owner隔离PASS；未将私有DiscoveryRecord晋级L4/G4；未把EXP-032扩大为完整恢复。
+- 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md；本批B3、报告、AUTHORITY_INDEX、CURRENT、progress同一原子提交。测试未运行，E2E NOT_RUN；未向STC交接/派工/施工。
+- 状态：WP-G5-02 READY_WITH_LIMITATIONS；G5累计2/5，剩余3包；下一WP-G5-03。G1—G4累计22/22；G6/G7尚未核定分母。
+
