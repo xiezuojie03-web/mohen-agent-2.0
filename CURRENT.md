@@ -1,113 +1,61 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-20（UTC+8；WP-G5-05正式准出，G5累计5/5并正式闭环）
-本文件只镜像状态，不定义工作范围、阶段顺序、准入/准出或授权。冲突时以PLAN及现行成果标准、正式工作包成果为准。
+更新时间：2026-12-21（UTC+8）
+核验基线：MAB第五步第二阶段G1—G7全局核对完成；当前main最新状态以本文件提交及正式成果报告为准。
+本文件只镜像状态，不定义施工范围、顺序、准入/准出或授权；冲突时以PLAN V6.21、成果标准V1.3及正式工作包成果为准。
 
 ## 当前权威文件
-- 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
-- MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
-- 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.69（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
-- G1/G2准出矩阵：正文V2.3。
-- G1/G2组级审查报告：正文V0.4。
-- WP-G1-08专项报告：正文V0.4。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21。
+- MAB第五步成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.3。
+- 执行协议：`tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` V0.8。
+- G1—G7共享工程对象映射：CP-5正文V2.1。
+- B3唯一工程施工图册：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前正文V1.69。
+- 308项唯一能力策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
+- G1/G2准出矩阵：正文V2.3；组级审查报告正文V0.4。
+- 第二阶段全局核对报告：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`。
 
-## 当前MAB阶段与G1—G6状态
-- 当前阶段：MAB第五步第二阶段，正在按G1—G7组织设计依据补充与工程定点整改依据编制。
-- G1/G2适用范围40项能力（G1 32、G2 8），共11个工作包；11/11均达到本阶段依据准出，状态均为READY_WITH_LIMITATIONS。
-- G1：10/10 READY_WITH_LIMITATIONS；G2共享工作包WP-G1G2-02：READY_WITH_LIMITATIONS。
-- G1/G2组内工作包收敛、共享对象和组级交叉核对已完成；成果进入第二阶段全局证据限制汇总和跨组完整性核对。
-- G3：最终5/5工作包全部达到MAB依据准出条件；READY=0，READY_WITH_LIMITATIONS=5，HOLD=0。WAT-013/XWK-013分类7无任务准入，WAT-014/015/016/018无实施任务准入。G3组MAB依据审查完成，Live跨工作面E2E仍待STC。
-- G4：范围报告V0.9核定6包；WP-G4-01至WP-G4-06均READY_WITH_LIMITATIONS，G4累计6/6完成、工作包级HOLD=0，G4正式闭环。GL-005生产搜索证据HOLD继续保留；GL-006搜索错误/空态/degraded区分、GL-007通知cursor续页、GL-009显式重试已形成B3 G-07定点整改依据；GL-008本人隔离/已读链KEEP。GL-013仅限制HOM-013/C-07 Studio入口；GL-017/XWK-012 Live Host保持NOT_CONNECTED/HOLD，待P1-02/E-04及A-G/E00依赖核验和G229/86/E2E/H-07/H-11限制解除；这些不阻断MAB依据准出。GL-011生产注册模式、GL-012生产Session撤销开关/Migration应用、GL-018 H-16真实无障碍回归未核实，不阻断MAB依据准出。HOM-001/HOM-002、D-02、H-18及个人数据授权限制保持原状态；第三阶段未启动。
-- G5：范围报告V0.2核定5个工作包、32项EXP能力母集（17类5、1类4、2类1、12类7）；WP-G5-01（9项能力）、WP-G5-02（8项能力）、WP-G5-03（1项能力）、WP-G5-04（1项能力/4条XWK连接）、WP-G5-05（EXP-031 1项能力）均READY_WITH_LIMITATIONS，G5累计5/5正式闭环、组级HOLD=0。WP-G5-05生产核验：invalidation_events 22条全部BLOCKED（20条Gate关联、2条P08样本）；964条dependency_edges两端Revision绑定均为0；qualification_current 64条（producer 62、watch 2、visual_stage 0）；EXP搜索缺可信资格上下文时fail-closed/degraded，空间Evidence明确NOT_VERIFIED。BLOCKED不等于传播完成；Gate资格祖先检查不等于领域修订依赖闭包；长期资格按Owner 2026-12-10裁决，不按日历到期误判。H-13/X-01、H-10、H-12、H-18、EXP-031生产传播、C-08仅设计未实现及E2E未运行均如实保留，不阻断MAB依据准出。下一步核定G6分母，G6/G7数量尚未冻结。
-- MAB第二阶段G1—G7全部完成后，才进入第三阶段独立复核和一次性交付准备。第三阶段完成后，才一次性交付STC。
-- **禁止阶段倒置：** 不向STC提前分批交付、派工或施工；不要求STC先施工/先通过生产E2E才能判定MAB第二阶段工作包准出。
+## MAB第五步当前阶段
+- 第一阶段：已正式收口，PASS_WITH_LIMITATIONS。
+- 第二阶段：已完成，整体结论PASS_WITH_LIMITATIONS。
+- G1/G2：11/11工作包完成。
+- G3：5/5工作包完成。
+- G4：6/6工作包完成。
+- G5：5/5工作包完成。
+- G6：7/7工作包完成。
+- G7：6/6工作包完成。
+- 合计：40/40工作包均为READY_WITH_LIMITATIONS；工作包级HOLD=0。
+- 308项能力母集：308行、308个唯一ID、无重复；七类分类合计36/3/0/39/177/15/38，未新增、删减或重编号能力。
+- 第二阶段全局证据限制、跨组共享对象、能力交叉引用、责任/依赖及验收判据已完成核对；执行方全局报告为PASS_WITH_LIMITATIONS。
 
-## WP-G1-08当前状态与交接后限制
-- MAB本阶段状态：READY_WITH_LIMITATIONS。正文唯一真源、Studio封套职责、生产历史现状、代码差异、Migration/Schema差异、定点整改落点、责任/依赖、禁止事项和验收判据已形成。
-- 生产只读事实（观察时点2026-12-20 17:54 UTC+8）：studio.work_revisions 5条、publication.work_revisions 26条，精确身份匹配0、formal_revision_id非空0；3条PublicationSnapshot引用Studio封套；6条PublishedPointer均对应Publication正式Revision但未与Snapshot精确关联；Migration Ledger 50条，最新20261209140000，main存在20261123120000 Migration文件但Ledger无该版本登记，Schema已有formal_revision_id及validated外键。
-- 5条无法精确映射的历史Studio封套保持unbound并隔离；不得弱匹配、回填、删除或进入正式资格/发布/消费。
-- WATCH/Admin正文读取归一、历史GET/Restore、CAS/幂等、Fork后封套绑定、Snapshot/Pointer一致性、Migration来源只读核对及真实E2E尚待STC接收完整交付包后按原专业责任施工/验证。
-- 上述未施工/未验证事项继续限制相关工程动作，不代表生产PASS；但不得再作为MAB第二阶段工作包HOLD或准出前置条件。
+## 当前唯一断点
+**MAB第五步第三阶段｜独立复核、成果完整性核对与一次性交付准备。**
 
-## 其他交接后动作级限制
-1. STD-B02：设计依据完整；P1-02/E-04专业Runtime授权未取得，Live动作HOLD。
-2. STD-005：13类资产设计映射完整；真实用户读取、生产投影及跨Owner权限NOT_VERIFIED。
-3. ADM-008：真实发布/撤回E2E、Snapshot/Pointer完整绑定和撤回后WATCH拒绝消费未验证。
-4. ADM-031：人类Gate签发/撤销及Reviewer/Operator有效身份授权链未验证。
-5. WP-G1-09/10、G2 ADM-007/008及G3 WATCH依赖精确Revision身份链的具体动作，在真实施工验证前继续受限；不阻断不依赖的MAB设计依据工作。
+按PLAN V6.21 §4.2依序执行：
+1. 3.1 设计增量独立复核；
+2. 3.2 工程整改依据独立复核；
+3. 3.3 跨能力/共享落点双向追溯；
+4. 3.4 一次性交付包收口。
 
-## CI与生产部署
-- 最近已记录的workflow run 50611198364中，MHKA工程权威路由Guard失败：NO_CROSS_TOOL_AUTHORITY及PLAN_RUNTIME_SCOPE_MISSING；Typecheck/Tests/Build均跳过。不得标记为通过。
-- 生产域名mohen-agent-2-0.vercel.app当前指向2026-12-11 READY部署commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；当前main核验基线不是该部署commit。
-- 本轮修改B3 G-03/§2.2/§2.3全局导航、账户状态、注册/登出及字号缩放设计；更新G4范围报告、WP-G4-05报告、AUTHORITY_INDEX、CURRENT和progress；仅审阅当前main代码与既有Migration文件，未修改业务代码、API、Schema、Storage、Grant、RLS/GRANT、Runtime、生产环境变量或部署。
+本轮执行方全局交叉核对不等于独立Reviewer签署。第三阶段须由与成果编制责任分离的独立Reviewer完成；未取得独立签署前，不得宣布第三阶段完成或向STC正式交付。不得提前分批交付、派工或施工。
 
-## 唯一正确交接顺序
-MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完整性核对与一次性交付准备 → 一次性交付STC → STC按既有体系施工、集成、回归和真实验证 → MAB依据真实证据进行最终验收。
+## 必须保留的全局证据限制
+- Migration：main 126个SQL文件、生产ledger 50条；精确版本匹配19、file-only 107、ledger-only 31；七个重点M5 Migration及三份Personal Migration来源仍未闭合。禁止据此自动补登记、重跑或回滚。
+- 身份与授权：Principal映射4/11、Project Owner映射31/35、Membership/GovernanceGrant等生产记录为0；旧roles[]与Operator跨Owner旁路、过期Gate凭证限制继续保留。
+- RLS/函数ACL：五张目标Studio表RLS/FORCE关闭；目标SECURITY DEFINER函数ACL及可信DB Actor绑定仍需后续定点整改和验证。不得把PUBLIC EXECUTE直接推断为匿名可访问。
+- Storage：97条private_originals中91条verified，仅8条匹配Bucket对象key与size，83条无对象匹配；SHA、异盘备份、Restore Point和完整Storage恢复未验证。
+- Runtime：Producer/Worker/Gate角色定义已分离，但无mohen_%活动Session；Cloud Executor父控制面最小写权限未建立，真实运行态NOT_VERIFIED。
+- Vercel：最后READY CLI源包6515项，仅返回500项；至少52个.secrets、2个.env、321个.secrets/tmp未返回文件及本地原件/数据库/备份目录进入源包。公开HTTP可达性NOT_VERIFIED；部署源包安全子状态HOLD。
+- 工作面限制：G1历史封套隔离；G3 Live撤权/消费E2E未验证；G4 GL-005生产证据HOLD；G5 H-13/X-01、H-10/H-12、H-18及EXP-031传播限制；G6 XWK-014证据HOLD及MOH-005/PER-022/PER-023待Owner接受的提案。
+- 上述限制按具体能力、对象、动作及下游依赖生效，不自动阻断无关范围，也不构成MAB工作包级HOLD。
 
+## Owner待决事项
+- MOH-005：个人偏好默认值、作用范围及同步规则。
+- PER-022/PER-023：个人数据导出/删除范围、交付与保留期限、LegalHold及备份清理规则。
+- 接受前不准入相应工程/生产动作。技术事项由专业责任方判断，不转交Owner替代专业判断。
 
-## WP-G5-05安全与跨组观察（2026-12-20）
-- Supabase Advisor提示control.artifact_content_columns、control.consumption_blocks未启用RLS；只读权限核对显示control schema对anon/authenticated无USAGE且未发现两表对其直接GRANT，当前证据不支持直接匿名/普通认证访问，但RLS关闭告警保留，由G7按原专业责任核验；未修改权限。
-- 当前下一动作：核定G6真实范围与工作包分母；不提前启动第三阶段或STC交接。
+## CI与生产部署（最近可回读记录）
+- 最近已记录workflow run 50611198364：MHKA工程权威路由Guard失败（NO_CROSS_TOOL_AUTHORITY及PLAN_RUNTIME_SCOPE_MISSING）；Typecheck/Tests/Build均跳过，不得标记通过。
+- 最近可回读的生产域名别名指向2026-12-11 READY部署commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；当前main与该部署commit不同。本轮未部署、未修改环境变量或生产配置。
 
-
-## G6当前状态（2026-12-20）
-- G6范围报告V0.2冻结31项能力、7个工作包；WP-G6-01（5项授权能力）、WP-G6-02（7项概览/档案/札记/偏好能力）、WP-G6-03（4项兴趣能力）、WP-G6-04（6项Resume/来源适配能力）均READY_WITH_LIMITATIONS，G6七个工作包全部READY_WITH_LIMITATIONS，31/31能力行已处置，G6正式闭环，整体结论READY_WITH_LIMITATIONS。下一步核定G7真实范围与工作包分母。
-- 生产PersonalDataGrant、GrantEvent、purpose registry、grantee registry均为0，默认DENY；identity/personal共19表全部启用RLS；4条Principal↔Account映射VERIFIED，但ProjectMembership/GovernanceGrant均0；XWK-014继续生产证据HOLD。未执行Grant写入或激活。
-- PER-022/023、XWK-007设计补充尚待相应工作包；MOH-005偏好提案已进入B3 V1.64，默认值/作用范围/跨设备同步待Owner正式接受，未接受前工程不准入；PER-019/020/025证据不足保持不准入。G7数据库/Migration/权限/运行身份范围尚未核定。
-
-
-## WP-G6-02补充状态（2026-12-20）
-- 生产个人对象聚合：saves 3、collections 8、collection_items 1、action_notes 7、tags 8、tag_assignments 1、write_receipts 12；未读取个人正文。LiveOverview已展示notes/saves/collections，tags已读取但未呈现。
-- PER-018已有POST/PATCH/单条软删除Route与Repository；Live创建/编辑交互未完整接通。单条札记软删除不等于用户级删除。
-- PER-019/020无完整关联/依据查看合同，保持分类7；MOH-005只补B3提案，Owner接受前不实施。
-
-
-## WP-G6-03兴趣服务状态（2026-12-20）
-- LiveInterestPanel只有RELATION/TIMELINE结构、来源说明与HOLD；候选服务未接入，不列候选，不提供确认/拒绝/隐藏操作。personal schema无兴趣对象表；未读取或推断任何个人兴趣。
-- 后续工程必须遵守用户确认后正式化；点击/停留/观看不单独构成兴趣。
-
-
-## WP-G6-04 Resume来源适配限制（2026-12-20）
-- Personal无resume_items/Resume API/Repository；typed_ref_registry仅work_revision。
-- EXP explore_sessions 1行且有owner_user_id，但无CheckpointRef/来源Revision；WATCH watch_sessions 2行仅work_id/playhead/updated_at，缺owner_user_id/revision_id；当前API-081代码要求上述列。
-- Studio research_tasks 63行均有owner_user_id及checkpoint，但通用Resume Route guardRoute默认canAccess允许Operator，普通resumeResearchTask路径未强制Owner；不得直接作为Personal Owner-only适配器。
-
-
-## WP-G6-05 Journey服务状态（2026-12-20）
-- LiveJourneyPanel只有HOLD说明和状态/操作列表；personal schema无Journey/Node/Checkpoint/Branch/Event对象；无Personal Journey API/Repository。
-- 用户创建/确认才形成正式Journey；Agent建议不自动入主线；分支不得覆盖主线；归档不得删除源业务对象。
-
-
-## WP-G6-06数据权利待决（2026-12-20）
-- B3 V1.65 §11.7.13为导出/删除提案，待Owner接受导出类别/格式/交付有效期、删除范围/保留期限/LegalHold/备份清理规则；接受前不准入工程与生产操作。
-- 当前仅有单对象软删除与部分关系行清理；无用户级导出/删除服务。未执行导出、删除或读取个人内容。
-
-
-## G6正式闭环（2026-12-20）
-- G6范围31项能力、7个工作包，7/7完成；整体结论READY_WITH_LIMITATIONS；正式报告：tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md。
-- B3 V1.66新增§11.7.14，固化Owner PD-06 Reference默认、Copy显式、Private Collection独立；无直接Mapping边。XWK-018设计完整，Migration账本/备份限制交G7。
-- Owner待决：MOH-005默认值/作用范围/同步规则；PER-022/023导出/删除/保留/LegalHold。接受前不准入工程/生产操作。
-- 能力级限制：XWK-014生产证据HOLD；PER-019/020/025分类7不准入；Interest/Resume/Journey服务未接通；WATCH生产Schema与API不一致；Studio Resume通用Route Owner边界交G7核验。
-- 下一步：按PLAN V6.21/CP-5 V2.1核定G7范围和真实工作包分母；不启动第三阶段或STC交接。
-
-
-## G7范围与当前执行状态（2026-12-20；WP-G7-01—06全部完成MAB审查）
-- G7按CP-5六类共享工程对象冻结6个工作包；主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；无新能力ID/Mapping。
-- WP-G7-01至WP-G7-06均READY_WITH_LIMITATIONS，累计6/6；各包的工程限制与准入条件已在正式报告中记录。
-- WP-G7-03生产只读核验：五张目标Studio表RLS/FORCE均OFF，Policy存在但不生效；普通Runtime无目标表直接CRUD，Gate Authority仅对studio.work_revisions有SELECT；五个目标SECURITY DEFINER函数postgres Owner、proacl NULL、PUBLIC默认EXECUTE有效；apply_execution_control有DB Actor/Owner校验，其余目标函数未发现等价调用者绑定。
-- WP-G7-04生产只读核验：mohen-private-originals为private、10MiB、versioning DISABLED、无lifecycle；97条private_originals中91 STORED_VERIFIED、6 PENDING，91条verified仅8条与Storage对象key及metadata size匹配，83条无Bucket对象匹配；8个对象无SHA metadata，仅有ETag；异盘备份与当前托管Restore Point未验证。
-- WP-G7-05生产只读核验：Producer/Worker/Gate LOGIN角色分离；当前无mohen_%活动Session。Cloud Executor父控制面仍用通用queryRows/DATABASE_URL对control.production_runs执行claim/hold DML；该表无合格最小写角色或受控函数。Cloud dispatch最新claim为2026-12-09；当前无运行态PASS证据。
-- WP-G7-06源包核验：最后READY CLI部署源包6515项、仅返回500项；可见至少52个.secrets文件、2个.env文件，另有321个.secrets/tmp文件及private-originals、本地数据库数据、scratch、backups等目录。GitHub commit tree未包含这些本地路径；.vercelignore未排除。源包公开HTTP可达性未验证，禁止宣称已公开泄露或已安全。
-- G7正式报告：WP-G7-01—06均登记在tasks/results/MAB下。B3唯一正文已定点更新至V1.69；没有新增平行规范或能力Mapping。
-- G7工程限制：Cloud Control最小权限边界、Storage对象映射/备份恢复、Vercel源包清理/Secret轮换均未施工，属于后续STC准入条件。第三阶段及STC一次性交接尚未启动。
-- 下一步：执行MAB第五步第二阶段G1—G7整体一致性核对、独立复核及正式闭环准出判断。
-
-
-## WP-G7-02生产身份审查（2026-12-20）
-- 正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md；READY_WITH_LIMITATIONS。
-- 现行身份合同不重开：Owner/ManagementRole/ContentUser/ProductLevel/ReviewerCredential/GateCredential/Machine-Agent分离。
-- 生产：public.users 11（5 active/6 disabled）；Principal 4、Verified Account link 4；Project 35，Owner映射31/35；ProjectMembership/GovernanceGrant/AccessRequest/Event/Invite均0行。
-- 旧roles[]仍被auth.ts/guard.ts使用；2个active账户多角色，session无ActiveRole；canAccess仍为owner OR operator通用旁路。
-- Gate Reviewer Binding 56行，其中13行active但过期；Gate Service Credential 14行，其中1行未撤销但过期；两类凭证均有账户未映射到Verified Principal。
-- WP-G7-03已在后续正式成果中准出（READY_WITH_LIMITATIONS），不再是当前待办；当前下一工作包为WP-G7-04 Storage、备份与恢复。
+## 执行边界
+本轮全局核对及状态同步未修改业务代码、API、Schema/Migration、RLS/GRANT、Storage对象、生产数据、Runtime、环境变量、Secret或部署；未创建STC任务号；未向STC提前交付、派工或施工。
