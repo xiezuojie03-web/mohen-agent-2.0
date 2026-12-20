@@ -23,7 +23,7 @@
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.3（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.50；含G3-01至G3-04定点补充）。
+- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.51；含G3-01至G3-05定点补充）。
 - 唯一身份/权限/审批语义依据：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14，审批链去重唯一规则为§14.3.1；API派生表达为`specs/API_TOOL_CONTRACT.md` §10.5.1；Admin派生表达为`tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md`（当前正文V1.5）。
 - H1/H2/H3与I组件专业方法细则：`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`；上位为MHKA-02 §3/§8/§10及MHKA-04 §6。该合同是现行设计/专业方法依据，不代表工程实现或运行验收通过。
 - 2026-12-20审批链去重定点核查证据：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`；该报告是核查证据，不替代上述规范性合同。
@@ -81,13 +81,15 @@
 
 - WP-G3-04 W-05/C-05 WATCH至Personal Adapter边界：`tasks/results/MAB/MAB_第五步第二阶段WP-G3-04_W-05_C-05_WATCH至Personal适配边界定点依据报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；复用第一阶段XWK-009 B线准入报告；Live Watch Adapter仍NOT_CONNECTED；不重建Personal服务、不准入WAT-014/015/016/018实施）。
 
+- WP-G3-05 C-03 EXP↔WATCH目标端连接要求：`tasks/results/MAB/MAB_第五步第二阶段WP-G3-05_C-03_EXP与WATCH目标端连接要求定点依据报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；WAT-012/XWK-008仅B线要求准入；WAT-013/XWK-013分类7无任务准入；Live C-03仍未接通，不构成MAB HOLD）。
+
 ## 4. 当前任务与启动入口
 
 **当前状态：** G1/G2组内第二阶段工作包准出已完成。40项适用能力、11个工作包均已形成READY_WITH_LIMITATIONS结论；WP-G1-08的生产修复、历史GET/Restore、Migration核对和真实E2E为一次性交付后的STC限制，不再列为MAB当前断点。
 
 **当前生产证据：** 2026-12-20 17:54（UTC+8）Supabase生产只读核验事实见WP-G1-08 V0.4、G2 V0.4、组级审查V0.4及准出矩阵V2.3。未将只读事实解释为工程PASS。
 
-**下一任务：** 接续WP-G3-05，完成C-03 EXP↔WATCH目标端连接要求及C-02入口定点回读；随后推进G4—G7。G1/G2成果进入全局汇总和第三阶段独立复核；不提前向STC交付、派工或施工。
+**下一任务：** G3组已完成；按PLAN V6.21与AUTHORITY_INDEX定位G4首个工作包并连续推进G4—G7。G1/G2成果进入全局汇总和第三阶段独立复核；不提前向STC交付、派工或施工。
 
 **阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.21 §4.2及成果标准V1.3 §10.2/§10.7。
 

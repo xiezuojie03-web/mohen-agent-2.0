@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.50**
+- 内容版本：**V1.51**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -22,6 +22,7 @@
 - **V1.48（2026-12-20，MAB第五步第二阶段G3-02/W-02/W-03定点补充）：** 按mohen-cloud生产只读目录/迁移账复核更新watch_sessions现状；补齐WAT-019显式结束/完成分离、幂等回执、expected_version、session/device scope及旧行隔离目标；确认KAD1目标迁移未应用且不足以直接施工。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage、Runtime或部署。
 - **V1.49（2026-12-20，MAB第五步第二阶段G3-03/W-04定点补充）：** 按mohen-cloud生产只读Storage/资产/rights数据补齐WAT-020媒资缺失、权利未知、原件对象不匹配和UI降级依据；明确access_view/display/quote分层、同Revision回退与私有原件失败关闭。未修改业务代码、Storage配置、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
 - **V1.50（2026-12-20，MAB第五步第二阶段G3-04/W-05/C-05定点核对）：** 按当前main修正W-05旧工程事实：Personal API/Repository已存在，但Live WATCH Adapter仍NOT_CONNECTED；明确STC-04 Personal/Grant真源与STC-05 WATCH Adapter责任、XWK-009 B线准入边界及WAT-014/015/016/018未准入状态。未新增Personal API/Repository/Schema/Grant或业务代码。
+- **V1.51（2026-12-20，MAB第五步第二阶段G3-05/C-03定点核对）：** 复核当前main EXP/WATCH路由与XWK-008/WAT-012 B线准入范围；明确Live EXP↔WATCH尚未接通、Demo参数不能视为Live TypedRef；将C-02 HOME→WATCH当前Live源端空缺与W-01目标端责任准确分开；WAT-013/XWK-013分类7不新增任务。未新增API/Schema/事件表或业务代码。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -2879,10 +2880,12 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 
 ##### C-03｜EXP↔WATCH
 
-- **Mapping/分类：** C-03；`ADAPT_EXTEND + ADAPT`。
-- **交接对象：** 用户显式选择的WorkRevision、章节/时码、Focus/Source和return anchor。
-- **复用：** X-01/X-02探索对象、W-01作品身份、G-05恢复引用。
-- **禁止/验收：** 不传递WATCH资格、不改作品正文、不将EXP私有会话写入作品；双向目标端重新鉴权；Checkpoint过期安全降级。
+- **Mapping/分类：** C-03；`ADAPT_EXTEND + ADAPT`；WAT-012/XWK-008仅B线交接要求准入，不代表Live代码准入。
+- **交接对象：** 用户显式选择的精确WorkRevision TypedRef、chapterRef/timecode、Focus/Source/evidenceRefs和returnAnchor；不得用对象标题、相似文本或Demo objectId替代。
+- **复用：** X-01/X-02探索对象、W-01作品身份、G-05 ContextEnvelope/TypedRef/ReturnAnchor/Receipt；不新增第二套跨面Envelope或事件账本。
+- **当前main事实：** Live WatchGallery相关探索入口disabled；WatchDemoGallery只生成`/explore?from=watch` Demo对象；ExplorePage将来源对象标为DEMO，不存在Live WorkRevision映射。WatchPage可解析`from=explore`并按精确Work/Revision匹配当前合格目录，但没有真实Live EXP来源。
+- **责任：** STC-05只负责WATCH端Adapter与目标端重新鉴权；STC-02负责EXP来源/Focus/Source/返回；G1/G2提供WorkRevision/PublishedPointer，G5提供资格与rights。
+- **禁止/验收：** 不传递WATCH资格或Grant、不改作品正文、不将EXP私有会话写入作品；双向目标端分别重新鉴权；Checkpoint过期安全降级。WAT-013/XWK-013为分类7、无A/B/C任务准入，不得推测来源锚点或新建实现任务。
 
 ##### C-04｜Studio→Admin→WATCH（HOLD）
 
@@ -3311,10 +3314,11 @@ Supabase Security Advisor当前报告Critical：11张业务表RLS关闭，分别
 
 **逐项边界补充：**
 
-- C-02：当前HOME预览卡存在，但现有E2E仅验证href含work、from=home和return=/，未证明每张卡都传递精确revisionId、cardId、perspectiveKey及轨道位置。C-02当前为PARTIAL；不得把HOME预览卡链接测试写成完整交接通过。
-- C-03：当前WatchEntry允许from=explore，但tests/e2e/stc05-watch-gallery.spec.ts明确验证EXP↔WATCH尚未接入；仅有来源标签不是双向连接。C-03当前为FAIL，依赖STC-02 EXP与H-13。
+- C-02：当前HomeDiscoveryStage的Live cards为空，只有Demo路径可由linkForHomeSubject/buildWatchHref生成链接；WatchPage目标端可解析from=home并按当前合格目录匹配精确Work/Revision。XWK-002仅B线要求；Live HOME源端尚未提供真实TypedRef/cardId/perspectiveKey/轨道位置，C-02仍PARTIAL。该源端属于STC-02，G3仅承担W-01目标端接收与失败关闭，不把Demo链接测试写成Live交接通过。
+- C-03：WatchPage/WatchEntry允许from=explore并执行精确Revision目标端匹配，但Live WatchGallery入口disabled，ExplorePage/WatchDemoGallery仍使用DEMO objectRef；无Live WorkRevision/Focus/Source双向连接。C-03运行态仍FAIL；XWK-008/WAT-012仅B线需求准入，依赖STC-02 EXP与H-13。
 - C-04：当前watch-entry.ts和单测明确拒绝from=studio/admin；这是当前安全失败关闭行为，不应提前放开。只有STC-03发布链、独立Reviewer/Operator和PublishedPointer真实链就绪后，才可添加经过合同批准的Admin来源入口；Studio不得直达WATCH绕过Admin。
 - C-05：当前收藏/札记/继续体验按钮禁用，符合HOLD；STC-05不得在WATCH新增个人服务。STC-04交付W-05服务后，STC-05只增加调用适配与跨面测试。
+- **C-03准入边界：** WAT-012与XWK-008仅允许B线目标端/接口要求；WAT-013与XWK-013分类7无A/B/C任务准入，不得据此新建源起点锚点、回链服务或Live入口。C-03运行态FAIL不构成MAB设计依据HOLD，因目标端精确引用、重新鉴权、失败与Checkpoint过期规则已明确；Live实施由STC-02/05后续按准入执行。
 - C-06：全局Host底座由STC-01负责；STC-05只维护WATCH Adapter提供当前工作面/对象/合法返回锚点。2026-12-11该E2E场景观察到WATCH进入时注册工作面1/6，是单次测试场景的历史观察；§13.6.1核验的6/6是全仓六工作面Adapter源码声明数。两者统计对象不同，不矛盾；均不证明Live Runtime接通。不得由STC-05重复实现Host或宣称Live Runtime已通。
 
 ###### 11.9.2 交接事件、状态与逐项验收
