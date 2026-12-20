@@ -10114,3 +10114,16 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - G4范围报告正文V0.8→V0.9：六包全部READY_WITH_LIMITATIONS，6/6准出、HOLD=0，正式闭环。G1/G2 11包、G3 5包、G4 6包，G1—G4累计22/22已准出。
 - AUTHORITY_INDEX、CURRENT同步B3 V1.59、WP-G4-06报告和G4闭环状态；G5—G7真实分母未核定，不预填数量。下一动作：按PLAN/CP-5/308策略/B3核定G5范围及工作包分母。
 - 限制：GL-005生产搜索证据HOLD保留；当前HEAD搜索/通知真实浏览器E2E未运行；生产通知事件覆盖未核实；H2隔离PG17测试仅引用为历史证据。第三阶段未启动；未向STC交接、派工或施工。
+
+
+## 2026-12-20｜MAB第五步第二阶段G5范围核定与工作包分母冻结
+
+- 起始main HEAD：c80219a46adced042645cfae986b7db4b7629611；PLAN V6.21；TASK_EXECUTION_PROTOCOL V0.8；CP-5正文V2.1；B3 V1.59（Blob SHA 2bc2e9eb6f1b8d835e18b7747616dfb17deb6fef）；308项策略表V0.2（Blob SHA 8c1fff38ab6f3100313ac20e60cb1adcdc72babb）。
+- CP-5 V2.1 G5定义：EXP对象/空间/Trail，关联对象、关系、事件、空间证据、Explore Session、Checkpoint和Owner会话；EXP-017按B3-CL-HOST-001，不为填充Mapping母集虚构能力关系。
+- 308项策略表共308数据行，EXP能力ID 32项：分类5=17、分类4=1、分类1=2、分类7=12。
+- G5工作包分母核定为5：WP-G5-01 X-01/B3-CL-API-001 Live ExploreStage/时空/比较/关系读取；WP-G5-02 X-02+X-03/B3-CL-HOST-001 Session/Trail/Checkpoint/Owner-only/DiscoveryRecord；WP-G5-03 X-04历史空间证据S1-S5；WP-G5-04 C-01/C-03及EXP→Studio专属连接设计补充，处理EXP-027及XWK-001/004/005/008的EXP端；WP-G5-05 EXP-031结果级失效降级（CROSS_CUTTING_NO_SINGLE_MAPPING，不新增Mapping）。
+- 第7类12项EXP-003/005/007/008/010/012/014/015/024/025/026/028保持KEEP_UNVERIFIED_NO_NEW_TASK；不按主题相似推断映射。EXP-017/019只按B3-CL-HOST-001；EXP-031不补造X-05等Mapping；EXP-023仅A线设计补充。
+- 跨组责任继承：XWK-001 G4源端/G5目标端；XWK-004 G5 EXP源端/G1 Studio目标端；XWK-005 G5 EXP源端/G3 WATCH目标端；XWK-008 G3 WATCH源端/G5 EXP目标端。C-01/C-03沿用既有B3；XWK-004拟在WP-G5-04补充C-08专属Mapping。
+- 范围报告：tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md；G5总数5、已准出0、剩余5；唯一下一包WP-G5-01。
+- AUTHORITY_INDEX/CURRENT同步G5范围报告、5包分母及下一包；本次仅范围核定，不修改B3/代码/API/Schema/Migration/权限/生产数据/Runtime/部署。
+- G1—G4累计22/22已准出；G5→G6→G7顺序不变；第三阶段未启动、未向STC交接/派工/施工。
