@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.55**
+- 内容版本：**V1.56**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -27,6 +27,7 @@
 - **V1.53（2026-12-20，WP-G4-01定点复核补正）：** 将B3历史E-01—E-65中的HOME早期工程事实明确限定为历史快照，更新G-02唯一Mapping状态行至2026-12-20 main核验结果；进一步明确READY/SPARSE/EMPTY/ERROR按专题与聚合范围的判定关系，区分空专题、资格HOLD和读取ERROR。未改变WP-G4-01范围/准出结论，未修改业务代码或生产对象。
 - **V1.54（2026-12-20，MAB第五步第二阶段WP-G4-02 HOME多视图/多尺度/推荐/附近线索定点补充）：** 在既有§11.3.2/§11.3.3/§11.3.6/§11.3.7内补齐主题视角与知识视图区分、同对象跨视图上下文、语义层级图导航、三类推荐触发与D-02继续DEFER、三类附近线索及位置/空间证据授权边界；登记B3-CL-HOME-NEARBY-001；刷新当前HOME代码/测试事实，保留§10.1及§14历史快照时点。未读取用户设备位置、未查询生产空间数据、未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署。
 - **V1.55（2026-12-20，MAB第五步第二阶段WP-G4-03 HOME跨工作面源端适配定点补充）：** 在中央§3.7新增C-07 HOME→Studio U0连接合同，并在既有Studio U0条款中建立引用；明确C-01/C-02只核HOME源端、HOM-015继承C-02、不扩展STC-05 §11.9.1责任；规定C-07只传最小ContextEnvelope/TypedRef/Revision/Source/Evidence/ReturnAnchor，Studio首份Brief由用户确认提交后才沿用既有Project/ResearchTask API；ProductLevel按SECURITY/API合同与G7真源核验，GL-013未解除时仅HOM-013本地HOLD，不创建roles.creator或新管理岗位。刷新当前HOME/EXP/WATCH/Studio代码与测试事实；未修改业务代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署。
+- **V1.56（2026-12-20，WP-G4-03工作包内独立反向复核定点补正）：** 保留C-07唯一连接ID及既有职责，补齐HOME来源/证据引用在U0确认后进入既有research_brief AssetRevision sourceRefs/dependencyRefs、payload及ResearchTask checkpoint/task snapshot的持久化合同；要求现有ResearchTask API校验并透传最小origin_context，幂等指纹覆盖来源上下文，避免同一请求键复用不同HOME来源。该补充复用现有API/Asset/Task JSON与引用关系，不新增API路径、数据库列/表或第二上下文库；未修改业务代码或生产对象。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -1426,7 +1427,7 @@ Creator / authenticated Session
 6. **操作反馈：** 保存委托、提交委托、打开项目资料、请全局墨痕澄清；提交成功必须显示Project/ResearchTask身份及服务端回执，失败保留草稿并显示原因，不显示虚假“已开始研究”。
 7. **U0：** 用户明确提交委托并收到真实Project/ResearchTask/Brief持久化回执后才确认。打开阶段、输入未提交或Demo保存不得确认U0。
 8. **异常/回退：** 无问题、范围冲突、权限不足、项目失效、Brief写入失败、重复提交、服务超时分别显示可读原因；允许返回修改委托，不启动下游任务。
-9. **衔接：** 将精确Project、Delegation/RootTask、Brief版本、来源范围与用户目标传入研究阶段；不得新建平行Project/Brief真源。
+9. **衔接：** 将精确Project、Delegation/RootTask、Brief版本、来源范围与用户目标传入研究阶段；若Brief来自HOME，须将用户确认的objectRef@revision、sourceRefs、evidence/dependencyRefs、问题/范围及安全ReturnAnchor绑定到既有research_brief AssetRevision payload/引用关系和ResearchTask checkpoint/task snapshot，幂等指纹覆盖该来源上下文；不得仅靠URL/前端状态维持谱系，不得新建平行Project/Brief真源。
 
 **B. 研究｜形成可追溯证据与研究充分性判断**
 
@@ -3046,6 +3047,7 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 - **触发：** 用户明确选择一张合格Live知识对象卡片并主动选择“以此为起点进入Studio/开始研究”。仅限当前HOME知识对象TypedRef；不得把PublishedWorkCard、Demo Fixture、字符串connections或未确认附近候选当作Studio知识来源。
 - **输入：** 精确typed objectRef@revision、source/evidence refs、topicKey/当前策展视角、用户明确输入的问题/意图、用户主动选择的关联对象（可选）、purpose=studio_work的G-05既有ContextEnvelopeV1及HOME ReturnAnchor。只传最小引用/摘要，不复制完整浏览历史、私有正文或无关个人数据。
 - **目标端：** Studio U0接收可编辑Brief草稿上下文；用户可修改、补充或取消。进入Studio/预填草稿不创建Project/ResearchTask；只有用户明确确认目标、问题、范围并提交首份Brief后，才复用现有/api/studio/projects与/api/studio/research-tasks创建真实Project/ResearchTask并返回既有回执。不得新增项目/任务API、Brief真源或第二Studio Agent。
+- **来源谱系持久化与幂等：** HOME来源上下文不能只停留在URL、前端状态或短暂ContextEnvelope。用户确认U0后，既有POST /api/studio/research-tasks须接收经schema校验的最小origin_context，并在服务端重新核验每个对象/Revision及其source/evidence引用；复用现有research_brief AssetRevision的payload、sourceRefs、dependencyRefs和ResearchTask checkpoint/task snapshot保存精确对象Revision、来源/证据引用、用户问题/范围、ReturnAnchor及确认结果。当前studio-research.ts的requestHash须覆盖规范化origin_context，防止相同idempotency_key绑定不同来源；重试沿用同一Task/Brief和同一来源谱系。现有实现的sourceRefs/dependencyRefs为空、checkpoint/task snapshot不含HOME来源，属于待定点适配，不代表已接通。不得新增API路径、表/列、第二Brief真源或第二上下文库；无法由既有Asset/Task引用合同承载的引用须先形成API/Persistence专业差异并另行授权。
 - **身份与权限：** ProductLevel的creator仅为平台账户级产品能力上限，不是ManagementRole、ProjectRole、Owner、Operator、Agent或独立写入凭据；按API_TOOL_CONTRACT §10.2读取G7权威current_product_level/level_status，并依SECURITY_ACCESS_CONTRACT §12.1、§12.3、§14.3重新校验。ProductLevel不授予ProjectMembership/ProjectRole/Grant。严禁用旧roles.creator、UI按钮、账户状态或Owner/Operator/Agent身份替代ProductLevel决定；不得由HOME创建/任命ProductLevel Approver。
 - **GL-013局部限制：** ProductLevel Approver指定/权威来源未解决时，HOM-013的C-07实际Studio入口保持HOLD_PRODUCTLEVEL_AUTHORITY_SOURCE_REQUIRED_NO_NEW_CREATOR_ROLE；不显示可执行的绕过入口，不创建Project/ResearchTask。该局部限制不阻断C-01 HOME→EXP、C-02 HOME→WATCH或其他无依赖G4工作包。
 - **返回与失败：** ReturnAnchor至少恢复原HOME主题、cardId、Focus、轨道位置和原对象Revision。用户取消/目标端不可用/产品等级未生效/来源Revision变化/权利撤回时，不创建Project/ResearchTask；返回原HOME上下文并明确原因，旧引用不得静默更新为新Revision。

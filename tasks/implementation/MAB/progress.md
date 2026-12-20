@@ -10040,3 +10040,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 成果与状态原子提交：`c09af26c664ae977d8c54b1e607bed080fdc6154`。
 - 未修改业务代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署；未运行测试/E2E；第三阶段未启动；未向STC交付/派工/施工。
 - 下一任务：WP-G4-04｜Global Host、Context、Session连续性定点审查。
+
+
+## 2026-12-20｜WP-G4-03工作包内独立反向复核与来源谱系持久化定点补正
+
+- 复核基线：main HEAD b18930d92bfe5f880134f98cf82b9b4b85bd5dd7；WP-G4-03原子提交c09af26c664ae977d8c54b1e607bed080fdc6154及后续progress同步提交b18930d92bfe5f880134f98cf82b9b4b85bd5dd7。
+- 独立反向复核确认C-07编号必要：C-01—C-06均不覆盖HOME→Studio U0；PD-05形成独立目标端/用户确认/Project与ResearchTask创建旅程，故保留C-07；不将其加入STC-05 §11.9.1。
+- 新证据差异：apps/web/lib/studio-research.ts当前requestHash不含HOME origin_context；initialCheckpoint/taskSnapshot不含来源上下文；research_brief AssetRevision saveRevision虽提供sourceRefs/dependencyRefs参数，当前均传空数组。
+- 定点补正：B3 V1.55→V1.56；在既有C-07与Studio U0原章节要求现有POST /api/studio/research-tasks接收并校验最小origin_context，sourceRefs/dependencyRefs、Brief payload、Task checkpoint/snapshot保存精确来源/证据/Revision/ReturnAnchor及用户确认结果；requestHash覆盖规范化来源上下文以防幂等串源。复用既有API/Asset/Task对象，不新增API路径、DB表/列或第二上下文库。
+- WP-G4-03报告正文V0.1→V0.2；工作包内独立反向复核PASS_WITH_LIMITATIONS，正式准出仍READY_WITH_LIMITATIONS，GL-013仅使HOM-013实际Studio入口保持局部HOLD；G4累计3/6，HOLD=0。
+- G4范围报告正文V0.5→V0.6；CURRENT/AUTHORITY_INDEX/progress同步B3 V1.56、报告V0.2和下一任务WP-G4-04。
+- 未修改业务代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署；未运行测试/E2E；第三阶段未启动；未向STC交付/派工/施工。
