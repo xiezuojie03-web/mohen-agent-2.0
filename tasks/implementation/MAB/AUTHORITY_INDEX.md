@@ -25,12 +25,13 @@
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
 - 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.46）。
 - 唯一身份/权限/审批语义依据：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14，审批链去重唯一规则为§14.3.1；API派生表达为`specs/API_TOOL_CONTRACT.md` §10.5.1；Admin派生表达为`tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md`（当前正文V1.5）。
+- H1/H2/H3与I组件专业方法细则：`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`；上位为MHKA-02 §3/§8/§10及MHKA-04 §6。该合同是现行设计/专业方法依据，不代表工程实现或运行验收通过。
 - 2026-12-20审批链去重定点核查证据：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`；该报告是核查证据，不替代上述规范性合同。
 - 第一阶段衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`（仅作第一阶段逐项核验与准入历史证据。其“责任施工主线”“步骤1.4准入状态/准入范围”“第二阶段处理建议”等列中的A/B/C标签、线别和建议仅保留历史追溯意义；不得用于第二阶段任务分组、派工、工作包分配、准入或现行统计。不得据此将A/B/C映射为G1—G7。第二阶段实际工作包须依据PLAN V6.18、七类能力母集/策略总表及G1—G7共享工程对象映射确定；保留V0.8原件，不覆盖、不改写）。
 - 第一阶段原始正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.0.md`（历史原始证据）。
 - 第一阶段当前正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.1.md`（技术独立验收PASS_WITH_LIMITATIONS；Owner已接受遗留限制，第一阶段正式收口。第6节现行任务组织规则已按PLAN V6.18更正为G1—G7及组内定点工作包；其余A/B/C历史统计、处理轨迹和验收证据保留，不构成第二阶段任务分类或组织方式）。
 - 第二阶段启动与首批定点依据报告：`tasks/results/MAB/MAB_第五步第二阶段启动及首批工程定点依据编制报告_20261219_V0.1.md`（正文V0.4；保留首批原始核验记录）。
-- G1/G2按成果标准V1.2逐工作包准出核验及共享对象唯一登记：`tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md`（当前正文V2.0；已同步2026-12-20 Owner审批链去重规则影响矩阵；G1 32项全部映射；WP-G1-01、WP-G1-03已完成本阶段批次闭环，状态READY_WITH_LIMITATIONS；WP-G1-02、WP-G1-08为HOLD，其余包状态见矩阵；G2唯一WP-G1G2-02为READY_WITH_LIMITATIONS；ADM-004仅对明确保留给Owner的具体事项HOLD；含G1/G2共享对象登记及对象级依赖表。该报告为当前准出矩阵，不替代原工作包报告）。
+- G1/G2按成果标准V1.2逐工作包准出核验及共享对象唯一登记：`tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md`（当前正文V2.1；G1 32项全部映射，WP-G1-02已完成专业定义权威性纠偏并为READY_WITH_LIMITATIONS，WP-G1-08仍为HOLD；G2唯一WP-G1G2-02为READY_WITH_LIMITATIONS，ADM-004当前无Owner待决HOLD，OwnerReleaseConfirmation仅保留未来政策明确触发时的条件性机制；G1/G2合计10/11工作包闭环。该报告为当前准出矩阵，不替代原工作包报告）。
 - WP-G1-07本阶段必做事项复核与第七批闭环：tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md（确认13类Asset真源/Revision/CAS/引用/UseEvent和L1阅读笔记物化已存在；Studio浏览/观察编辑/补证Task快照透传/研究成果主动归档差异已有定点整改依据，READY_WITH_LIMITATIONS）。
 - WP-G1-06本阶段必做事项复核与第六批闭环：tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md（确认G5 L5与Owner/Project G0—G4检索资格边界充分；独立只读入口及结构化缺口投影差异有精确整改依据，READY_WITH_LIMITATIONS）。
 - WP-G1-05本阶段必做事项复核与第五批闭环：`tasks/results/MAB/MAB_第五步第二阶段WP-G1-05本阶段必做事项复核与第五批闭环报告_20261220_V0.1.md`（确认受限来源选择/获取/登记链、九动作权利真源和Studio手动上传/权利矩阵缺口已有定点整改依据，READY_WITH_LIMITATIONS）。
@@ -50,8 +51,8 @@
 - WP-G1-05 Source/Original获取与用途权利视图共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-05_Source与Original获取及用途权利视图共享对象定点整改依据报告_20261219_V1.0.md（STD-B03/R13；复用既有来源链；生产启用/权利视图限制保留）。
 - WP-G1-04 ResearchTask状态与D链失败恢复共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-04_ResearchTask状态与D链失败恢复共享对象定点整改依据报告_20261219_V1.0.md（STD-008/DLG-008；STD-R15暂停/继续部分交叉引用；真实恢复E2E限制保留）。
 - WP-G1-03 结构化委托/U0确认共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-03_结构化委托与U0确认共享对象定点整改依据报告_20261219_V1.0.md（STD-B01/B04/B06；无新增设计补充；真实运行限制保留）。
-- WP-G1-02 DirectorPlan/H1-H2共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_DirectorPlan与H1H2导演判断共享对象定点整改依据报告_20261219_V1.0.md（继承报告）；本轮依据增补及Owner待决HOLD：tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_H1限制传递与H2七项导演判断规范性定义补充及Owner待决报告_20261220_V0.1.md。H1 limitations传递、A/B比较、H2→H3衔接及U2回执整改依据已补充；D1—D7规范性定义待Owner确认，WP-G1-02当前HOLD。
-- ADM-004专项追溯与处置依据报告：`tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md`（当前ADM-004结论：独立真源/正式发布门禁工程缺口已确认；设计适用范围/顺序OWNER_DECISION_HOLD；真实运行NOT_VERIFIED；作为WP-G1G2-02独立子项补充，不另建工作包）。
+- WP-G1-02 DirectorPlan/H1-H2共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_DirectorPlan与H1H2导演判断共享对象定点整改依据报告_20261219_V1.0.md（继承报告）；其后续专业复核已形成V0.2结论：D1—D7定义由MHKA-02/04及H1/H2/H3专业合同确立，不再作为Owner待决事项；WP-G1-02当前READY_WITH_LIMITATIONS。
+- ADM-004专项追溯与处置依据报告：`tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md`（V1.1现行结论：OwnerReleaseConfirmation仅为未来有效政策明确保留具体Owner决定时的条件性机制；当前无已识别触发政策，不建立默认终签门禁，原O-02至O-05 OWNER_DECISION_HOLD解除；ADM-004为READY_WITH_LIMITATIONS，不另建工作包）。
 - D1三项分类/主线冲突定点技术裁决：`tasks/results/MAB/MAB_第五步第一阶段D1三项分类与A_B整改主线冲突定点复核及技术裁决报告_20261219_V1.0.md`（历史纠偏证据；文件名保留原始命名，不构成现行第二阶段任务分类或组织方式）。
 - CP-1技术事项独立判断：`tasks/results/MAB/MAB_第五步第一阶段CP-1_Owner历史偏差与分类签认决策包_20261219_V0.1.md`（正文V1.0）。
 - 第二阶段准入核对表：`tasks/results/MAB/MAB_第五步第二阶段启动准入核对表_20261219_V1.0.md`（正文V2.2；READY_WITH_LIMITATIONS，Owner已确认，第二阶段已启动）。
@@ -73,9 +74,9 @@
 **当前任务：G1/G2剩余工作包收敛及组级准出审查已完成本轮可做范围。** 本轮核验基线HEAD 150b4f62a171c1937c3416c716716adf93335751；实质成果提交SHA ee930b1099417ffadc7d37f85467609de7b0f12e；正式结果见当前准出矩阵V1.8及下列补充报告。
 
 - G1 32项/10包；G2 8项/1个共享包；合计40项能力、11个工作包。
-- 正式闭环9/11：WP-G1-01、03、04、05、06、07、09、10及WP-G1G2-02，均为READY_WITH_LIMITATIONS。
-- 未闭环2/11：WP-G1-02、WP-G1-08，均为HOLD；G1组级HOLD。G2唯一共享包READY_WITH_LIMITATIONS，ADM-004子项OWNER_DECISION_HOLD。
-- WP-G1-02待Owner决定D1—D7规范性定义；ADM-004待Owner决定OwnerReleaseConfirmation适用范围、顺序、Owner=Creator例外和决定语义。
+- 正式闭环10/11：WP-G1-01、02、03、04、05、06、07、09、10及WP-G1G2-02，均为READY_WITH_LIMITATIONS。
+- 未闭环1/11：WP-G1-08为HOLD；G1组级HOLD。G2唯一共享包READY_WITH_LIMITATIONS，ADM-004当前无Owner待决HOLD。
+- WP-G1-02 D1—D7专业定义已确立；ADM-004当前无政策触发的OwnerReleaseConfirmation场景，未来新增保留政策再定点补充。
 - WP-G1-08已明确B3 V1.42唯一正文真源和当前WATCH/Admin读取差异；历史生产快照显示Studio封套与Publication正文未建立可证实关联。当前生产状态未实时核验，保持HOLD。
 - 不重做已闭环批次，不启动G3、第三阶段或STC-06实际施工。
 
