@@ -1,8 +1,9 @@
 # 墨痕H1/H2/H3历史叙事与I组件专业执行合同（B0.3增量修订）
 
-> 设计镜像声明：本文件是可交付的**完整目标规范正文**，仅当经Owner授权的工程原子切换及测试通过后在仓库生效。Library状态不等于GitHub/生产已生效；任何未授权操作继续HOLD。
+> **规范身份：** 本文件是H1/H2/H3历史编导方法与19个I组件的现行专业细则合同。上位语义权威为MHKA-02（产品与体验）及MHKA-04（Agent与专业能力）；MHKA-02 §3、§8、§10及MHKA-04 §6已明确引用本体系及其细则责任。本合同在GitHub main中作为现行设计/专业方法依据生效，不需要再把专业定义作为Owner个人待决事项。
+> **工程状态边界：** 本合同生效只表示设计与专业方法定义有效，不表示代码接线、结构化字段、UI呈现、测试/E2E或生产运行已实现/通过；这些仍按MAB与STC既有责任分别核验。Library副本状态不改变GitHub权威。
 
-**唯一上位：** MHKA-02/04；本文件定义历史编导方法、19组件能力与状态映射，`specs/EXPERIENCE_CONTRACT.md`独占ExperienceState/Action/Patch消费者机器接口，`MoHen_Narrative_Motif_Framework.md`为母题研究材料及相容方法来源，不是重叠接口权威。
+**唯一上位与职责：** MHKA-02/04；本文件定义历史编导方法、19组件能力与状态映射，`specs/EXPERIENCE_CONTRACT.md`独占ExperienceState/Action/Patch消费者机器接口，`MoHen_Narrative_Motif_Framework.md`为母题研究材料及相容方法来源，不是重叠接口权威。
 **UXD-01：** 暂停但未终止，六工作面F01—F06、62模块、152动作不因本合同缩水。
 
 ## 0｜专业体系与责任关系
