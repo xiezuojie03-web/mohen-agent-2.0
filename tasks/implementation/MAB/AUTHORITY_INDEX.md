@@ -23,7 +23,7 @@
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.2（第二阶段工作包准出、跨组协同、G1—G7并行推进及工作包逐批闭环强制规则）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.42）。
+- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.44）。
 - 第一阶段衔接矩阵：`tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv`（仅作第一阶段逐项核验与准入历史证据。其“责任施工主线”“步骤1.4准入状态/准入范围”“第二阶段处理建议”等列中的A/B/C标签、线别和建议仅保留历史追溯意义；不得用于第二阶段任务分组、派工、工作包分配、准入或现行统计。不得据此将A/B/C映射为G1—G7。第二阶段实际工作包须依据PLAN V6.18、七类能力母集/策略总表及G1—G7共享工程对象映射确定；保留V0.8原件，不覆盖、不改写）。
 - 第一阶段原始正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.0.md`（历史原始证据）。
 - 第一阶段当前正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.1.md`（技术独立验收PASS_WITH_LIMITATIONS；Owner已接受遗留限制，第一阶段正式收口。第6节现行任务组织规则已按PLAN V6.18更正为G1—G7及组内定点工作包；其余A/B/C历史统计、处理轨迹和验收证据保留，不构成第二阶段任务分类或组织方式）。
@@ -98,3 +98,6 @@
 
 
 - **2026-12-20统一角色治理权威：** 项目归属、管理岗位/治理授权、内容使用者身份以`governance/mhka/MHKA-00_Governance_Charter.md §2.1`、`governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md §15.4`及`specs/SECURITY_ACCESS_CONTRACT.md §14`为现行权威；Owner 2026-12-16岗位—权责—账户正式决策为产品来源。Admin下位规范及B3 V1.43按此承接。ADM-004及G1/G2影响修订见`tasks/results/MAB/MAB_第五步第二阶段平台Owner管理角色内容使用者统一治理专项报告_20261220_V1.0.md`。
+
+
+- **2026-12-20四类身份与审批生命周期统一合同：** SECURITY_ACCESS_CONTRACT §15为ProductLevel、ProjectMembership、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential的唯一生命周期与审批合同；MHKA-00 §2.2定义治理权归属，MHKA-02 §15.4定义产品体验，B3 §2.6与Admin规范§10.1—§10.4为工程/工作面派生合同。平台等级审批不得从项目Owner身份推导；无指定审批人/资格Issuer时PENDING_AUTHORITY/HOLD。机器与Agent职责不构成治理决定权。当前仅设计定义，未验证实现。
