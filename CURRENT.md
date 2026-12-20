@@ -38,7 +38,7 @@
 ## CI与生产部署
 - 最近已记录的workflow run 50611198364中，MHKA工程权威路由Guard失败：NO_CROSS_TOOL_AUTHORITY及PLAN_RUNTIME_SCOPE_MISSING；Typecheck/Tests/Build均跳过。不得标记为通过。
 - 生产域名mohen-agent-2-0.vercel.app当前指向2026-12-11 READY部署commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；当前main核验基线不是该部署commit。
-- 本轮仅修改MAB权威计划/成果标准/报告/矩阵/状态镜像；未部署，未修改业务代码、Schema/Migration、RLS/GRANT、生产数据或Runtime；未运行真实E2E。
+- 本轮仅修改MAB权威计划、成果标准、执行协议、权威索引、工作包报告、准出矩阵和状态镜像；未部署，未修改业务代码、Schema/Migration、RLS/GRANT、生产数据或Runtime；未运行真实E2E。
 
 ## 唯一正确交接顺序
 MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完整性核对与一次性交付准备 → 一次性交付STC → STC按既有体系施工、集成、回归和真实验证 → MAB依据真实证据进行最终验收。
