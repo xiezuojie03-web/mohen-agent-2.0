@@ -16,10 +16,10 @@ Admin是平台治理与运营工作面，不是普通内容管理后台。其核
 
 ## 3. 角色与权限分离
 
-- Creator负责创作/投稿，不因创作身份获得Reviewer或Operator权限。
-- Reviewer对具体作品修订作通过/拒绝决定；此决定不等于独立专业Gate签发。
-- Operator负责运营队列、发布/下架、账号状态和授权范围内的运营动作；不得代签独立Reviewer或专业Gate。
-- Owner保留平台治理裁决及明确的Owner Release Confirmation职责。
+- 内容使用者/Creator负责研究、认识、浏览、创作和投稿；内容活动不自动授予管理权限。
+- 项目Owner代表项目归属并保留项目级治理权责；Owner可亲自承担管理岗位，也可授权其他管理人员，不必亲自执行每次审核、发布或撤回。
+- 管理人员/Operator仅依据Owner授予的有效岗位/Grant，在限定项目、对象、动作和期限内执行账户管理、内容审核、发布、撤回及运营动作；管理身份不转移项目所有权。
+- Reviewer对具体作品修订作独立审核决定；作者不得自审；ReviewerDecision不等于独立专业Gate签发。
 - 专业Gate必须由合同要求的独立权限主体执行；UI隐藏按钮不能替代服务端授权。
 
 ## 4. 关键治理对象与决策边界
@@ -93,10 +93,24 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 - Agent CheckRun/Finding是机器结果，不是人工Decision；人工处置追加记录，不覆盖原始Finding。
 - PublishedPointer必须指向精确获准修订；跨域AuditEvent是追加式审计索引，不替代业务真源。
 
-责任边界：Owner是唯一最高治理身份并直接承担人类治理判断；Agent是受控协作者，不是Reviewer/Gate或最终人类责任主体；Reviewer审核精确作品修订且不得自审；资产审核是独立责任；专业Gate须由具备资格的真实主体签发。Owner可处理其有权完成的普通治理工作，但不能绕过硬性独立审核、专业Gate、权利或法定限制。Owner自创作品使用独立Owner Release Confirmation路径，不生成伪造ReviewerDecision。
+责任边界：Owner是项目归属与最高保留治理权主体，但不是日常管理操作的必然执行人；Owner可授权其他管理岗位。管理人员按有效Grant执行权限，不取得项目所有权。Reviewer审核精确作品修订且不得自审；资产审核是独立责任；专业Gate须由具备资格的真实主体签发。Owner自创作品按Creator规则处理，不因Owner身份自动获得自审资格；如适用政策明确保留Owner责任确认，应记录为OwnerReleaseConfirmation，不生成伪造ReviewerDecision。
 
 ### 9.5 工程实现真实性与验收
 
 统一GovernanceTask/队列迁移、Owner Release Confirmation服务、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport聚合、完整Membership/Grant/Invite、跨域AuditEvent和平台健康聚合当前未实现或未证实。原型状态不得冒充生产能力。验收须逐项核对精确WorkRevision、快照、Finding、责任身份、授权依据、权利/Gate、发布指针和审计；版本变化、资格过期、权利未知、Reviewer利益冲突或专业Gate缺失均失败关闭。
 
 本规范前文所列PDW-04正式入口、R3/R4/R5/R6/R7报告仅作来源追溯；八工作区、四队列、六路径、对象和责任规则已内化，无需回读PDW历史材料。
+
+
+## 10. 项目Owner、管理岗位与内容使用者统一治理（现行补充）
+
+本节承接MHKA-00 §2.1、MHKA-02 §15.4、SECURITY_ACCESS_CONTRACT §14及Owner 2026-12-16岗位—权责—账户正式决策；与本规范旧版中“Owner唯一最高治理身份并直接承担人类治理判断”的宽泛表述不一致处，以本节及现行MHKA/SECURITY合同为准。
+
+1. Owner是项目归属身份及最高保留治理权，不是日常业务操作岗位。Owner可兼任管理岗位，也可授权他人承担管理工作；管理人员不取得项目所有权。
+2. Owner保留项目所有权转移、管理Grant授予/调整/收回、转授权边界设置及项目级保留决策。管理人员只能在有效Grant范围内管理账户、成员、内容审核、发布、撤回、运营、项目配置和审计。
+3. 内容使用者/Creator与管理岗位分离。创作不自动取得管理权；管理人员仍享有普通内容使用者权益；Owner参与创作也按Creator规则执行。
+4. 审核、发布、撤回分别授权。普通内容允许同一管理人员兼任审核与发布；作者自审、高风险、利益冲突及专业Gate等必要独立控制除外。Owner不必亲自逐项审核/发布/撤回。
+5. OwnerReleaseConfirmation仅在有效产品政策明确保留Owner责任的事项中触发，不是所有作品发布的普遍默认门禁。ADM-004独立记录缺失仍是工程事实；具体适用范围和结果语义不得由技术执行方擅自推定。
+6. 授权、决策、发布和撤回记录真实Actor、授权来源、精确对象/修订、动作、理由/证据、时间、策略版本、结果和后续动作。撤权后重新鉴权，旧会话和队列投影不构成授权。
+
+本规范不表示相应Grant模型、UI/API、RLS/GRANT或生产审计已完成实现。
