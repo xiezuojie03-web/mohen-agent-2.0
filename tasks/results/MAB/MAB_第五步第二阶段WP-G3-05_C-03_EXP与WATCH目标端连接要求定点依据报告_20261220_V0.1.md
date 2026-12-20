@@ -12,7 +12,7 @@ C-03完整双向运行验收不在本包范围；STC-02拥有EXP来源/Focus/Sou
 
 ## 2. 权威依据
 
-PLAN V6.21 §4.2—§4.3、§5.2、§10；成果标准V1.3 §10；TASK_EXECUTION_PROTOCOL V0.8；B3 V1.51 C-03/§11.9.1—§11.9.2；第一阶段步骤1.4 XWK-008 B线定点整改准入报告（2026-12-19，Blob SHA `e0a55a5cd28096a0da21486aa89e10e794d3a216`）；WATCH规范V1.1；EXP规范V1.0；G-05 ContextEnvelope/TypedRef/ReturnAnchor/Receipt合同；G1/G2 WorkRevision/PublishedPointer与G5资格/rights合同。
+PLAN V6.20 §4.2—§4.3、§5.2、§10；成果标准V1.3 §10；TASK_EXECUTION_PROTOCOL V0.8；B3 V1.51 C-03/§11.9.1—§11.9.2；第一阶段步骤1.4 XWK-008 B线定点整改准入报告（2026-12-19，Blob SHA `e0a55a5cd28096a0da21486aa89e10e794d3a216`）；WATCH规范V1.1；EXP规范V1.0；G-05 ContextEnvelope/TypedRef/ReturnAnchor/Receipt合同；G1/G2 WorkRevision/PublishedPointer与G5资格/rights合同。
 
 ## 3. 当前main工程证据
 
@@ -71,4 +71,4 @@ G3最终5个工作包全部达到MAB第二阶段依据准出条件：READY=0，R
 
 ## 11. 下一步
 
-G3组MAB依据审查完成。按PLAN V6.21与AUTHORITY_INDEX定位G4首个工作包，继续MAB第五步第二阶段；不启动第三阶段、不向STC分批交付。
+G3组MAB依据审查完成。按PLAN V6.20与AUTHORITY_INDEX定位G4首个工作包，继续MAB第五步第二阶段；不启动第三阶段、不向STC分批交付。
