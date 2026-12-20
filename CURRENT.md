@@ -35,11 +35,11 @@
 
 ## 本轮正式成果
 
-- WP-G1-08正文真源/生产历史映射/WATCH读取补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision正文真源生产历史映射与WATCH读取交叉追溯补充报告_20261220_V0.1.md。
+- WP-G1-08正文真源/生产历史映射/WATCH读取补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision正文真源生产历史映射与WATCH读取交叉追溯补充报告_20261220_V0.1.md（当前正文V0.2）。
 - WP-G1-09/10跨包影响与准出：tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_10跨包影响核验与本阶段准出补充报告_20261220_V0.1.md。
 - G2八项能力收敛：tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2八项共享能力逐项收敛与正式准出报告_20261220_V0.1.md。
-- 平台Owner/管理角色/内容使用者统一治理：tasks/results/MAB/MAB_第五步第二阶段平台Owner管理角色内容使用者统一治理专项报告_20261220_V1.0.md。
-- G1/G2组级准出审查：tasks/results/MAB/MAB_第五步第二阶段G1_G2剩余工作包收敛与组级准出审查报告_20261220_V0.1.md。
+- 平台Owner/管理角色/内容使用者统一治理：tasks/results/MAB/MAB_第五步第二阶段平台Owner管理角色内容使用者统一治理专项报告_20261220_V1.0.md（当前正文V1.1）。
+- G1/G2组级准出审查：tasks/results/MAB/MAB_第五步第二阶段G1_G2剩余工作包收敛与组级准出审查报告_20261220_V0.1.md（当前正文V0.2）。
 
 ## 本轮新增正式成果
 
