@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段｜G5 EXP对象/空间/Trail范围核定及工作包分解报告
 
-版本：V0.1｜日期：2026-12-20（UTC+8）
+版本：V0.2｜日期：2026-12-20（UTC+8；G5五包全部准出）
 核验HEAD：c80219a46adced042645cfae986b7db4b7629611
 唯一施工计划：PLAN V6.21
 执行协议：TASK_EXECUTION_PROTOCOL V0.8
@@ -125,3 +125,20 @@ C-01与C-03已有B3条款；XWK-004的第一阶段报告明确指出B3 §3.7/§1
 - G5组级范围已冻结；后续只允许在工作包内按证据对现有边界作定点补充，不得重新定义组别、扩大能力分母或增加平行工作包。
 
 本报告提交main后，AUTHORITY_INDEX、progress、CURRENT同步更新；提交后回读确认。随后立即进入WP-G5-01，不等待额外确认。
+
+
+## 9. G5工作包执行闭环更新（V0.2）
+
+本节只更新冻结范围的执行状态，不改变第3—8节已核定的能力母集、五包分母、包内边界和不准入项。
+
+| 工作包 | 能力/连接分母 | 当前结论 | 正式成果 |
+|---|---|---|---|
+| WP-G5-01 | 9项能力 | READY_WITH_LIMITATIONS | tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md |
+| WP-G5-02 | 8项能力 | READY_WITH_LIMITATIONS | tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md |
+| WP-G5-03 | 1项能力 | READY_WITH_LIMITATIONS | tasks/results/MAB/MAB_第五步第二阶段WP-G5-03_历史空间证据S1-S5定点审查报告_20261220_V0.1.md |
+| WP-G5-04 | 1项能力、4条XWK连接 | READY_WITH_LIMITATIONS | tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md |
+| WP-G5-05 | EXP-031 1项能力 | READY_WITH_LIMITATIONS | tasks/results/MAB/MAB_第五步第二阶段WP-G5-05_资料资格失效结果级降级与真实工程保障定点审查报告_20261220_V0.1.md |
+
+**G5正式闭环：5/5工作包均已形成正式成果和执行方分离式反向复核；组级HOLD=0。** READY_WITH_LIMITATIONS不代表Live EXP资格消费、失效传播或E2E已经PASS。H-13/X-01、H-10/H-12、H-18、EXP-031生产传播限制按各包原文保留；不因G5闭环而解除。
+
+下一步按PLAN V6.21、CP-5 V2.1、308项策略表V0.2和B3 V1.63核定G6真实范围与工作包分母；G6/G7尚未核定分母，不预填数量。第三阶段未启动，未向STC交接、派工或施工。

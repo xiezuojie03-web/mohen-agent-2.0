@@ -10188,3 +10188,21 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md；本批B3、报告、AUTHORITY_INDEX、CURRENT、progress同一原子提交。未向STC交接/派工/施工，未启动第三阶段。
 - 状态：WP-G5-04 READY_WITH_LIMITATIONS；G5累计4/5，剩余1包；下一WP-G5-05。G1—G4累计22/22；G6/G7尚未核定分母。
 
+
+
+## 2026-12-20｜MAB第五步第二阶段WP-G5-05 资料/资格失效后的结果级降级与真实工程保障定点审查
+
+- 起始main HEAD：6b7d622dbfb147f39caac6c6fd1df9008ea6e8d4；PLAN V6.21；TASK_EXECUTION_PROTOCOL V0.8；成果标准V1.3；G5范围报告V0.1；B3 V1.62；308项策略表V0.2。
+- 范围：EXP-031 1/1，CROSS_CUTTING_NO_SINGLE_MAPPING；不新增Mapping/能力ID/第二依赖图。
+- 设计依据：B3 §11.4.8—§11.4.10、§19.14—§19.15；G0—G5 Machine Gate Contract §2/§5；PERSISTENCE_BINDING_CONTRACT §8；EXPERIENCE_CONTRACT §9.1—§9.4；API_TOOL_CONTRACT §10.3—§10.4；SECURITY_ACCESS_CONTRACT §12.4—§12.5；KALC §11/§13；MHKA-03 §1.1/§7.1/§7.3。沿用Owner 2026-12-10资格变化/长期资格裁决。
+- 当前main源码核验：API-015 route未传可信qualification上下文；retrieve.ts缺上下文fail-closed/degraded；ExploreWorkbench显示知识库不可用、无材料并允许重试，不用Demo兜底。API-018 readProductionRelationSummary使用visual_stage资格；spatialEvidence Repository将资格标为NOT_VERIFIED、rights为RAW_RIGHTS_METADATA_NOT_EVALUATED、几何不可渲染；UI保留no_spatial_claims/claims_present_unverified状态。
+- 生产只读：invalidation_events 22条全部BLOCKED：13 independent-gate-control、7 mab-m5-artifact-content-revision、2 P08 sample-trial-15；20条Gate关联事件有control_request及blocked_count，但affected_publication_revisions/dependency_paths均空；2条P08样本有6个Publication Revision/10消费者路径但为试验数据，不能作为真实传播。revoke_gate_qualification删除精确qualification_current投影行并写BLOCKED事件；qualification_allows/current_qualification_is_valid递归检查Gate candidate dependency_snapshot祖先，但不等于world.dependency_edges领域依赖闭包。
+- world.dependency_edges 964条；from_claim_revision_id/to_claim_revision_id均存在但两端非空计数均为0；964条仍为对象级旧边，不得弱匹配回填，按LEGACY_UNPINNED隔离。
+- qualification_current 64条：producer 62、watch 2、visual_stage 0；64条均关联independent_gate/PASS/current_valid。gate_audits 820条：109 independent_gate/PASS，均有valid_until且无long_term_basis；711 legacy_untrusted均无valid_until，不得解释为长期资格。当前只见mohen.six-stage.v1代际。Owner长期资格裁决不按日历到期误判；当前无生产independent_gate长期资格样本。
+- Supabase Advisor提示control.artifact_content_columns与control.consumption_blocks RLS关闭；权限只读核对显示control schema对anon/authenticated无USAGE且无直接表GRANT，当前不支持直接公开访问断言；作为G7纵深防御事项保留，不修改权限。
+- 处置：KEEP既有Gate/资格/事件/依赖真源及失败关闭路径；ADAPT逐结果失效状态、精确Revision依赖、受影响项阻断/无关合法项继续、服务端可信资格上下文及恢复审计；ADD=无；不准入实际Gate撤销、生产传播、Schema/API/Migration/RLS/GRANT/Runtime/部署修改。
+- 独立反向复核：未将BLOCKED认作完成；未将964对象级边认作修订级；未将711 legacy_untrusted误判为长期资格；未把visual_stage=0扩大为全平台G5资格为0；未将P08样本/代码存在/历史Gate PASS当成EXP真实传播PASS。
+- B3原位更新V1.62→V1.63：§19.15新增§19.15.8，回填当前生产事实与事件语义；未新增Mapping或第二真源。正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G5-05_资料资格失效结果级降级与真实工程保障定点审查报告_20261220_V0.1.md，结论READY_WITH_LIMITATIONS。
+- G5五个工作包全部READY_WITH_LIMITATIONS，5/5正式闭环，组级HOLD=0；限制仍保留，不代表生产传播或E2E PASS。G1—G4累计22/22，G1—G5累计27/27。
+- 同批更新G5范围报告V0.2、B3 V1.63、AUTHORITY_INDEX、CURRENT、progress及本WP报告；后续回读确认。未修改应用代码/API/Schema/Migration/RLS/GRANT/生产数据/Storage/Runtime/Provider/部署；未执行生产Gate撤销；未启动第三阶段或向STC交接/派工/施工。
+- 下一动作：按PLAN V6.21、CP-5 V2.1、308项策略表V0.2及B3 V1.63核定G6真实分母和工作包，不预填G6/G7数量。

@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.62**
+- 内容版本：**V1.63**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -4589,6 +4589,31 @@ world.dependency_edges的目标字段至少包括：
 964条dependency_edges缺ClaimRevision两端绑定、通用撤权传播未证实，均保持HOLD。KNO-011复用既有world.dependency_edges和Gate dependency_snapshot，不新建第二依赖图；来源可回溯必须落实到精确Revision和原件字节，而不是只到Source ID。
 
 
+##### 19.15.8 当前生产实现、失效事件语义与EXP结果级降级证据（2026-12-20）
+
+本节是对§19.15.1—§19.15.7的当前main/生产证据回填和施工解释，不另建依赖图、资格真源或失效事件体系。
+
+**Owner资格有效性裁决：** 2026-12-10正式裁决要求按内容、依赖、权利、范围、用途/消费者及策略版本变化触发复审；日历到期不是统一失效依据。长期资格必须具备明确依据和复审条件。不得把valid_until为空直接解释为过期，也不得把legacy_untrusted历史审计行解释为长期资格。
+
+**当前生产事实（mohen-cloud，2026-12-20只读核验）：**
+- control.invalidation_events共22条，全部disposition=BLOCKED；13条producer_method_id=independent-gate-control，7条为mab-m5-artifact-content-revision，2条为P08 sample-trial-15演练样本。
+- 20条Gate关联事件具有revoked_gate_audit_id、control_request_id及blocked_count；这只证明请求/直接资格投影删除可追溯。20条的affected_publication_revisions和dependency_paths均为空。2条P08样本虽包含6个Publication Revision和10条消费者/路径，但明确是sample-trial，不是真实业务传播证据。
+- BLOCKED是阻断/未完成处理状态，不是撤销传播完成状态。blocked_count仅记录直接删除的qualification_current投影行数，不代表受影响Publication/EXP/WATCH/缓存的处理数量。
+- control.revoke_gate_qualification通过独立Gate签发者绑定校验后删除精确gate_audit_id对应的qualification_current行并写入BLOCKED事件；该函数不填充Publication Revision和dependency_paths。control.qualification_allows调用current_qualification_is_valid，后者沿gate_candidates.dependency_snapshot递归检查Gate资格祖先。这是Gate资格依赖检查，不等于world.dependency_edges领域依赖闭包。
+- world.dependency_edges共964条；虽已存在from_claim_revision_id/to_claim_revision_id字段，但两端Revision绑定均为0。964条均不得作为修订级影响闭包输入，按LEGACY_UNPINNED隔离。
+- control.qualification_current共64条：producer 62、watch 2、visual_stage 0；64条均关联independent_gate/PASS/current_valid=true。gate_audits共820条，其中independent_gate/PASS 109条，均有valid_until且无非空long_term_basis；legacy_untrusted 711条均无valid_until，不能作为当前资格或长期资格。
+- 当前EXP API-015未向retrieveMaterials传入可信qualification上下文，检索失败关闭并返回空结果degraded；ExploreWorkbench显示知识库不可用、无材料并允许重试。API-018的visual_stage读模型依赖qualification_current，但当前visual_stage投影为0；空间Evidence读取仍将资格标为NOT_VERIFIED、原始权利元数据标为未评估，几何不可渲染。当前没有证据证明EXP逐项消费invalidation_events并完成结果级状态迁移。
+
+**强制解释：**
+1. Gate审计、当前资格投影、长期资格、领域依赖边、失效事件和消费者读取是不同层次；任何一层存在不代表下一层完成。
+2. BLOCKED不得解释为APPLIED、已撤销全部下游或传播完成；必须分别记录事件处理、Gate资格、Publication Revision、EXP/WATCH结果和缓存处理状态。
+3. 对象级依赖不得直接等同修订级依赖；旧边不弱匹配、不批量回填。
+4. 当前visual_stage=0只说明该消费者没有当前资格投影，不等于全平台G5资格为0；producer/watch仍有当前投影。
+5. 711条legacy_untrusted无valid_until历史行不属于长期资格；本次109条独立Gate审计中没有长期资格样本，不能据此认定长期签发路径已生产验收。
+6. EXP结果级目标是受影响项精准降级、无关合法项继续、每次读取重验并可追溯恢复；不得用全局空态掩盖部分失效，也不得用Demo替代。
+
+**安全提示：** Supabase Advisor对control.artifact_content_columns与control.consumption_blocks提示RLS未启用；本次权限只读核验显示control schema对anon/authenticated无USAGE，且未发现两表对anon/authenticated的直接表权限。因此当前证据不支持匿名/普通认证用户可直接访问这两表，但RLS关闭仍是纵深防御告警，留待G7按原数据库/安全专业责任核验；本节不授权修改RLS/GRANT。
+
 #### 19.16 KNO-012｜证据与反证并存：支持/反驳/语境化、来源独立性与竞争主张
 
 ##### 19.16.1 历史结论与当前生产事实
@@ -7730,3 +7755,6 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - **V1.43（2026-12-20）：** 依据MHKA-00 §2.1、MHKA-02 §15.4、SECURITY_ACCESS_CONTRACT §14及Owner 2026-12-16岗位—权责—账户正式决策，分离项目归属、管理授权与内容活动身份；修正P1发布责任表达和11.6.5角色矩阵。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
 - **V1.45（2026-12-20，身份与审批关系原架构定点整合）：** 在原第1章§1.2统一工程边界、§2.3请求上下文映射、§5.2统一技术实现合同及§3.4 Admin §11.6.5责任矩阵中统一落实身份、资格、授权和人机责任的工程约束；更新§0.4稳定条款索引，统一引用SECURITY_ACCESS_CONTRACT §12、§14。保留原Mapping/KNO/稳定ID及工程HOLD；仅修改架构施工图文档，不修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
 - **V1.46（2026-12-20，Owner审批链去重规则定点核查与工程表达补充）：** 在既有§1.2、§2.3、§5.2及Admin §11.6.4—§11.6.5中引用SECURITY_ACCESS_CONTRACT §14.3.1，落实AccountRef识别、连续普通节点边界、最高适用节点Grant校验、独立责任不可合并、跳过记录与Admin/API呈现要求；更新B3-CL-IDENTITY-001。未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
+
+
+- **V1.63（2026-12-20，WP-G5-05 EXP-031结果级失效与资格降级证据回填）：** 在唯一B3原§19.15内新增§19.15.8，回填当前生产invalidation_events、Gate资格投影、长期资格、964条对象级依赖边及EXP Live读取链证据；明确BLOCKED非传播完成、Gate dependency_snapshot与领域修订依赖边界、legacy_untrusted与长期资格区别、visual_stage=0的局部含义及RLS Advisor告警/实际GRANT边界。未新增Mapping/依赖图/资格真源/事件表；未修改代码、API、Schema/Migration、RLS/GRANT、生产数据、Runtime、Provider或部署。
