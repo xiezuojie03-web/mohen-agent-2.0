@@ -9996,3 +9996,18 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 本次仅同步权威版本、状态镜像与执行记录；未改变G4工作包范围、顺序、Owner决策边界或任何MAB阶段门；未修改业务代码、数据库、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
 - 同步文件：`tasks/implementation/MAB/PLAN.md`、`CURRENT.md`、`tasks/implementation/MAB/AUTHORITY_INDEX.md`、G4范围核定报告及本文件。
 - 本次采用单一Git提交原子更新；提交后按同一提交回读全部五个文件核验。
+
+
+## 2026-12-20｜MAB第五步第二阶段 WP-G4-01 HOME Live Feed定点审查与准出
+
+- 起始main HEAD：`f0f84938ca34a340db4e7fda51040ee59fe099ed`；施工计划PLAN V6.21、TASK_EXECUTION_PROTOCOL V0.8、成果标准V1.3；G1/G2/G3成果直接继承，不重审。
+- 适用范围：HOM-003/004/009/010/016；HOM-001/HOM-002仅登记既有生产证据限制，本包未制造生产触发、未发起新的生产内容请求、未查询生产内容。
+- 当前main源码核验：read-model-bridge已读取G5 visual_stage摘要及topicKey，但未输出逐项artifact_revision/TypedRef/source/evidence/rights/present_connections；home-feed以任一摘要available推导READY；HomeDiscoveryStage对所有非ERROR结果仍清空Live卡片；home-perspectives以数组序号及字符串引用构造摘要卡，不能作为Live身份；PublishedWork目录listWatchEligible逐件复核资格但返回完整content，HOME必须服务端最小元数据投影。
+- Revision依据：既有control.artifact_revision_for已覆盖world_projection/story_seed/evidence_pointer/map_timeline_projection/present_connection，可复用当前资格绑定的内容指纹；不需要新增版本表。G4-PL当下联系必须与父投影G5 visual_stage双门独立成立。
+- 设计纠偏：27项为Demo Fixture，不是生产对象映射分母；公开作品卡与知识对象卡分离；补充READY/SPARSE/EMPTY/HOLD/ERROR按专题与聚合范围的精确定义，不设置未经批准的数量密度阈值。
+- B3原位补充：正文V1.51→V1.53，Blob SHA `345677881f0eab5ff4b5c7dcfb2f118d0fe751a8`；修订G-02/H-01当前工程事实及唯一Mapping状态行，明确早期E-01—E-65中的HOME事实为历史快照。
+- 正式报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md`（正文V0.2，Blob SHA `5e789874b72ae39018526b9fdd3b45b38a9951b0`）；工作包内交叉复核PASS；正式状态READY_WITH_LIMITATIONS。
+- G4范围报告更新为正文V0.3（Blob SHA `885824c8449e1b5a2c24f6ada454d9950eee7ca8`），继续作为G4六包唯一范围/状态登记；没有另建平行G4矩阵。CURRENT Blob SHA `47691e34cdbaffdc771f3a6ca1c5101dd3af3407`；AUTHORITY_INDEX Blob SHA `b6ccc9198b8d9cd430794cec250a68bca90c9d0b`。
+- 原子成果/状态提交：`8506cc78300d5c40cf998083730c71ecbdeab13f`；定点历史事实与状态语义补正提交：`2b90fc3ec4d8cb275b727f5fda3d70c276d38f81`。
+- 限制：未查询当前生产G5逐卡记录；HOM-001/HOM-002限制保持NOT_VERIFIED；未运行测试/真实E2E；未修改业务代码、API、Schema/Migration、RLS/GRANT、Storage、生产数据、Runtime、Provider或部署。第三阶段未启动，未向STC交付/派工/施工。
+- G4状态：WP-G4-01 READY_WITH_LIMITATIONS，1/6完成、HOLD=0；下一任务WP-G4-02。G4-02至G4-06按既定顺序连续推进，随后按PLAN V6.21核定G5—G7。
