@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.44**
+- 内容版本：**V1.45**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.59
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -100,6 +100,7 @@
 | B3-CL-AGENT-001 | Skill身份、Agent调用、实际运行与独立Gate签发的证据层级 | 第4章KNO-004/005、5.2、7.1、8.3节 | 原§19.19.6、§19.20.7、§19.21.4 |
 | B3-CL-HIST-001 | 当前入口指针、历史冻结输入、工程事实时点与历史证据效力 | 第0.3—0.5节、附录A/C/D | 原文件头、§1、§19.0及历史记录 |
 | B3-CL-ACC-001 | 设计完成、代码存在、隔离验证、真实运行、生产验收、专业Gate及Owner签收层级 | 第7—8章 | 原§7、§10.9、§12、§13.9、§15、§19 |
+| B3-CL-IDENTITY-001 | 统一身份/资格合同的请求上下文、授权重验、人机责任链及Admin工程映射 | 第1.2、5.2、3.4节（§11.6.5） | 原§2.3、§2.6、§11.6.5、§13 |
 
 **三层定位规则：** 第一层保留Mapping/KNO及其他正式业务ID；第二层以B3-CL稳定条款ID定位可独立引用的规范性规则；第三层记录本版本章节位置。章节迁移只更新第三层，不重命名、合并或重编号第一、二层ID。历史审计继续引用当时版本、Blob SHA和原章节号。
 
@@ -180,17 +181,15 @@ RootLayout只负责一次装配和共享视觉承载，不负责业务授权、A
 | UI呈现状态 | 各工作面组件 | 本地状态；不得成为持久业务真源 |
 
 A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札记/兴趣/旅程不得混入L0—L5知识Truth、Studio项目资产或Admin治理审计。
+##### 2.3 身份与授权上下文映射
 
-##### 2.3 身份与授权层级
+身份、产品等级、项目成员资格、管理岗位/Grant、作品Reviewer资格和专业Gate资格的唯一语义及生命周期由`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14定义；本节只规定全平台装配与跨工作面传递的最小上下文，不形成第二套身份体系。
 
-- **Principal**是稳定个人数据主体；**Account**是认证/登录账户；二者分离。旧user_id、email或roles数组不得单独推定Principal归属。
-- **AccountStatus**控制账户是否可用；停用/退出/会话过期必须使后续受控请求失效。
-- **ProductLevel**只使用`reader`、`explorer`、`creator`三个无层号枚举；展示名称Reader、Explorer、Creator。不得使用L1/L2/L3编号，也不得映射MHKA-03知识数据层L0—L8。
-- **ProjectMembership/ProjectRole**绑定具体Project；等级不等于Membership，Membership不等于治理Grant或个人数据许可。
-- **GovernanceGrant**用于其合同明确的治理动作；**PersonalDataGrant**是个人数据读取/处理授权的唯一语义Owner，默认DENY，限定principal、grantee、data_scope、purpose、allowed_actions、期限及撤回。
-- **Owner**是具体对象归属；**Operator**是治理操作身份，不自动获得任意个人数据访问权；**Reviewer**和独立专业Gate资格必须分离。
-- **Owner与Creator为同一人时的人文终签例外**不等于独立Reviewer验收，不等于独立Gate PASS；Creator/Operator不得代签独立资格。
-- 每个请求按当前Session→Principal/Account→目标对象→Owner/Project→ACTIVE Membership/具名Grant→对象当前状态/Revision/rights/G5逐项判定。前端显隐不构成服务端授权。
+- 每个受保护请求由可信Session派生Principal/Account及当前账户状态；再按具体Project、对象Owner、ACTIVE Membership、有效GovernanceGrant或Credential、对象Revision、动作、用途、期限和当前撤权状态校验。客户端ActorRef、产品等级、岗位名称、导航入口或历史队列状态均不是权限凭据。
+- ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential分别承载平台能力、项目成员、管理权限和审核/专业资格；跨工作面仅传递经过服务端验证的引用/状态投影，不允许相互推导。
+- ContextEnvelope/TaskReceipt只携带最小业务情境与任务回执，不携带或替代授权。目标端必须重新鉴权，不继承来源页面已显示的权限。
+- Agent/Runner/系统机器的调用身份、触发规则、授权依据与真实人类Actor须可追溯；不得把Agent或机器显示为授权主体、人工审批人或专业签发人。
+
 
 ##### 2.4 最小交接Envelope、Receipt与Checkpoint责任
 
@@ -210,21 +209,18 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - 回滚只恢复仍合法的旧路由/呈现版本，不恢复旧权限、不重放已撤销Grant、不复活旧缓存；DB与对象存储回滚必须另经专业授权和真实演练。
 
 
-##### 2.6 四类身份与资格的生命周期及人机责任接口
 
-本节为全平台工程派生要求，身份/授权唯一语义归SECURITY_ACCESS_CONTRACT §12、§14—§15；MHKA-00定义治理权边界，MHKA-02定义产品体验。本节不得另建身份真源。
-
-- ProductLevel为平台账户级能力上限；reader为活跃账户基础能力，explorer/creator按平台政策申请或明示规则批准，不构成逐级晋升链。平台等级审批人须由平台政策指定并持平台级Grant；项目Owner/Operator不自动拥有此权。
-- ProjectMembership/ProjectRole绑定具体Project；邀请/申请、接受、审批、ACTIVE生效、退出/暂停/移除/撤销分别记录。ProjectRole不自动授予管理权限。
-- ManagementRole是职责岗位；GovernanceGrant是唯一管理权限依据。Grant必须绑定Principal、授权来源、项目/对象范围、动作、用途、期限、转授权上限和撤销状态。岗位名称不得展开为通配权限；全局平台权限另行授予。
-- ReviewerCredential与GateCredential分别认定和撤销。普通作品Reviewer不自动获得专业Gate资格；Gate资格按Gate代码、对象类型、专业范围、用途/消费者和期限约束。
-- 机器负责规则校验、身份/权限重验、冲突提示、留痕及执行已批准动作；Agent负责意图理解、材料组织、解释、建议和路由；治理决定由对应政策指定的有权人员承担。Agent代发起必须保留真实Actor和有效委托/Grant，不取得被代表者的治理权限。
-- 内容链分离机器前置检查、ReviewerDecision、AssetReviewDecision、专业GateDecision、OwnerReleaseConfirmation及Operator发布/撤回动作。作者（含Owner作为Creator）不得自审。
-- 未配置审批/资格Issuer、政策未覆盖、证据不足或利益冲突时标记PENDING_AUTHORITY/HOLD，禁止机器或Agent补位。申请、审批、授权和执行分别留痕。
-
-工程验收须分别证明等级决定、Membership、Grant、Credential、Session即时撤权、目标端重新鉴权、机器执行凭证和Agent真实Actor透传；静态页面或模拟审批不能替代真实权限测试。
 
 ### 1.2 M5与身份权限专业施工边界（继承原§3.8）
+
+**统一身份/授权工程映射（本节是派生施工约束，不定义第二套身份合同）：** 唯一身份、产品等级、成员资格、管理授权、Reviewer/Gate资格及其生命周期以`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14为准；治理权归属与人机责任原则见MHKA-00 §2.1，产品界面表达见MHKA-02 §15.4。工程文件只能将这些合同映射为请求上下文、权限校验、界面状态、API/数据引用和验收断言，不得自行增设角色、审批人或授权语义。
+
+- 四个独立维度：ProductLevel（Reader/Explorer/Creator平台产品能力上限）；ProjectMembership/ProjectRole（具体Project成员资格）；ManagementRole/GovernanceGrant（岗位与实际治理权限）；ReviewerCredential/GateCredential（普通作品审核资格与专业Gate资格）。任何一项均不自动推导另一项。
+- 审批主体按事项路由：ProductLevel由平台政策指定的ProductLevel Approver；Membership由Project Owner或有效`membership.approve` Grant持有人；ManagementRole/GovernanceGrant由Owner或其明确授权且不超委托上限的GrantIssuer；Reviewer/Gate Credential由对应专业政策指定Issuer。缺少指定主体、有效授权或证据时进入`PENDING_AUTHORITY/HOLD`，不得默认转交Owner、Operator、Agent或机器。
+- 每条请求/执行链必须区分requester、executor/actor、grantor/issuer、approver/decision maker和accountable human。Agent代发起时保留真实Principal、明确意图和委托/Grant引用；系统机器代执行时保留触发规则、执行身份、授权依据和Receipt。ActorRef、ContextEnvelope、前端岗位标签、队列状态均不是权限票据。
+- 服务端每次敏感请求重验Session、Principal/AccountStatus、ProjectMembership、有效Grant、Credential、对象/Revision、动作、用途、期限及撤权状态。UI隐藏按钮、岗位名称、ProductLevel、Agent建议或历史审批快照不能代替有效授权。
+- 内容链分离机器前置检查、ReviewerDecision、AssetReviewDecision、专业GateDecision、OwnerReleaseConfirmation及Operator发布/撤回动作。Creator（包括Owner本人作为Creator）不得审核自己的作品；普通审核与发布可按有效政策兼任但分别留痕；专业Gate独立签发。
+- 设计合同与工程事实分离：本节不证明Schema/API/RLS/GRANT/Session撤权/Agent Actor透传已实现，不授权本地施工、生产权限变更或部署。真实验收须按Security合同逐主体正反测试。
 
 
 ### 1.3 Live-first与M5既有能力保全原则
@@ -1835,6 +1831,8 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 | 管理人员/Operator | 仅在Owner授予的项目/对象/动作范围内执行账户管理、内容审核、发布/撤回、运营和审计 | 不得自我提升/未授权转授；不得代签Reviewer/Gate/Owner明确保留决定；不取得项目所有权 |
 | Agent | 预检、汇总、提出建议、执行已授权白名单动作 | 任何人工决定或资格签发 |
 | System/Runner | 按已授权生产/执行合同运行并产出Receipt | 改写用户/专业主体决定 |
+
+**治理身份与责任链的工程约束：** 上述角色标签仅用于表达责任类别，不是权限凭据。每个操作在服务端必须验证真实Session/Principal、ACTIVE Membership（如适用）、有效GovernanceGrant或Credential、精确对象/修订、动作、用途和期限。Admin审计视图应分别展示requester、approver/grantor、executor及accountable human；Agent/Runner执行时须显示其受托工具身份和授权来源，不得呈现为自主审批人。申请、决定、Grant/Credential正式记录、执行和回读生效分别记录；缺少指定审批人、授权链断裂、作者自审、利益冲突或审计失败时阻断对应动作。
 
 **当前已存在的Admin API：**
 - GET /api/works/submitted：Operator认证；读取待审核作品。
@@ -5203,6 +5201,8 @@ LIVE_TEST验收至少需要：真实测试账户登录；身份/角色与Owner/P
 ### 5.2 统一技术实现合同（继承原§13）
 #### 13. 统一技术实现合同
 
+**身份与授权的技术映射：** 本节及本章所有API、Session、ActorRef、Grant、Credential和权限字段均服从SECURITY_ACCESS_CONTRACT §12、§14的语义。请求必须从可信Session派生真实Principal/Account，不接受客户端自报Actor；服务端重新读取Membership、Grant、Credential及对象/Revision/动作/用途/期限状态。调用链应分别记录requester、grantor/issuer、approver、executor和accountable human；Agent/Runner只作为受约束执行者，不是授权或审批主体。审批、授权和执行结果写入并回读后方可生效；无法验证授权链或审计记录时失败关闭。
+
 ##### 13.1 公共类型与对象引用
 
 统一TypedRef：
@@ -7412,6 +7412,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 
-**项目Owner—管理权限—内容使用者统一规则（V1.43，规范性；与本册此前条款或历史快照存在不一致时，以本规则及MHKA-00 §2.1、MHKA-02 §15.4、SECURITY_ACCESS_CONTRACT §14为准）：** Owner代表项目归属并保留最高治理权，但不是必须亲自执行所有管理动作。Owner可以自己任职管理岗位，也可以授权其他管理人员；管理人员按Grant执行，不取得项目所有权。Owner专属权责为项目所有权转移、管理Grant授予/调整/收回、转授权边界设置及项目级保留决策。可授权权限域包括用户/账户、成员与普通角色、内容审核、正式发布、发布撤回/处置、运营、项目配置治理、审计查询；权限域不等于固定角色数，全局平台配置须单独授权。审核/发布/撤回分别授权；普通内容允许同一管理人员兼任审核与发布，作者自审、高风险、利益冲突、专业Gate或法律/合同要求的独立控制除外。OwnerReleaseConfirmation仅在明确有效政策保留给Owner的场景触发，不是所有作品发布的普遍前置条件。内容使用者身份独立于管理身份；Owner/管理人员参与创作仍遵循Creator规则。授权与管理动作须可追溯至Actor、authority_ref、对象/修订、动作、理由/证据、策略版本、时间和结果；撤权/到期后重新鉴权。
+
 
 - **V1.43（2026-12-20）：** 依据MHKA-00 §2.1、MHKA-02 §15.4、SECURITY_ACCESS_CONTRACT §14及Owner 2026-12-16岗位—权责—账户正式决策，分离项目归属、管理授权与内容活动身份；修正P1发布责任表达和11.6.5角色矩阵。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
+- **V1.45（2026-12-20，身份与审批关系原架构定点整合）：** 将此前新增的四类身份/资格生命周期规则吸收到原第1章§1.2统一工程边界、§5.2统一技术实现合同及§3.4 Admin §11.6.5责任矩阵；将§2.3收敛为统一身份合同的上下文映射；删除平行§2.6及附录D中重复的V1.43规范性规则段。更新§0.4稳定条款索引，统一引用SECURITY_ACCESS_CONTRACT §12、§14。保留原Mapping/KNO/稳定ID及工程HOLD；仅修改架构施工图文档，不修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。

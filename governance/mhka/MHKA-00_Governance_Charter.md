@@ -15,8 +15,6 @@
 
 ## 2｜五种责任身份与最终权力
 
-## 2｜五种责任身份与最终权力
-
 **项目 Owner（项目归属身份）**：代表项目所有权与最高保留治理权，最终决定使命、产品方向、核心体验、架构边界、重大成本及项目管理授权。Owner可亲自承担管理岗位，也可任命其他人承担管理岗位，并可调整、扩大、缩小或收回其授予的管理权责。Owner不因拥有项目而被要求亲自执行每一次审核、发布、撤回或日常运营操作。
 
 **工程开发者/开发总工程师**：可以主动识别风险、提出架构优化并对授权范围内的技术实现自主负责；其发现的真实工程问题必须连同影响与最小解决路线提交，不得静默降低产品需求或私自改变上位规范。工程开发工具可替换，不因某家工具或某段聊天获得独占架构资格。
@@ -45,11 +43,9 @@
 
 此规则落实Owner于2026-12-16正式接受的岗位—权责—账户模型。机器权限执行由MHKA-05及SECURITY_ACCESS_CONTRACT负责。
 
-### 2.2｜平台等级、项目成员、管理授权与专业资格分离
-
-ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential及GateCredential是不同维度，可由同一自然人兼任，但不得相互自动推导。ProductLevel由平台级政策决定，不由项目Owner审批；项目成员由Project Owner或其明确授权的成员管理者处理；管理Grant由Owner签发或由Owner明确授权的GrantIssuer在委托上限内办理；Reviewer/Gate资格由对应专业政策指定的资格Issuer认定。缺少政策、审批主体或授权依据时保持PENDING_AUTHORITY/HOLD，不得由Agent、机器或普通Operator补位。
-
-机器可按批准规则校验条件、范围、期限、身份和冲突，并执行已批准的受控技术动作；Agent可解释、整理、建议、路由和代发起请求，但不取得治理权。人类决定由事项对应的有效政策/Grant指定主体作出。Owner保留项目所有权、管理授权边界和明确保留事项，不是所有等级、成员、内容审核或专业资格申请的默认终签人。详细生命周期以SECURITY_ACCESS_CONTRACT §15为准。
+8. **四类身份与资格保持独立。** ProductLevel是平台账户级产品能力上限；ProjectMembership/ProjectRole是具体项目成员关系；ManagementRole是职责岗位，GovernanceGrant是实际治理授权；ReviewerCredential与GateCredential分别是作品审核资格和专业Gate资格。它们可由同一自然人兼任，但不得相互推导，不构成用户等级晋升链。具体生命周期、Issuer、审批与状态以SECURITY_ACCESS_CONTRACT §12、§14为唯一详细合同。
+9. **审批主体按事项归属，不默认Owner兜底。** ProductLevel由平台政策指定的ProductLevel Approver处理；Membership由Project Owner或有效成员管理Grant持有人处理；管理Grant由Owner或Owner明确授权且不超委托上限的GrantIssuer处理；Reviewer/Gate资格由对应专业政策指定Issuer处理。审批主体/Issuer未指定、授权链断裂、证据不足或利益冲突时保持`PENDING_AUTHORITY/HOLD`，不得由项目Owner、普通Operator、Agent或机器补位。
+10. **人类、Agent和系统机器是不同责任主体。** 人类有权人员作出需要人类承担的治理/专业决定并承担最终责任；Agent负责意图理解、解释、材料组织、建议、路由和在有效授权范围内代发起/协作执行，不自我授权、不代签；系统机器按批准政策执行身份与范围校验、状态/期限重验、调度、受控状态变更和不可覆盖留痕，不自行产生治理权。每项流程区分请求发起者、实际执行者、授权主体、审批主体和最终责任主体，并保留真实Actor与authority_ref。
 
 ## 3｜变更与自主权
 
