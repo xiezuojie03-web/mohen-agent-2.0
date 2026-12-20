@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.42**
+- 内容版本：**V1.43**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.59
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -1788,14 +1788,14 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 | 路径 | 必须完整表达的对象链/责任 | 当前main判定 | STC-03施工要求 |
 |---|---|---|---|
-| P1 Studio提交→机器预检→Owner责任确认→Reviewer/Gate→Operator发布→WATCH | 精确WorkRevision→SubmissionSnapshot→OwnerReleaseConfirmation→ReviewerDecision/Gate→PublishedPointer | PARTIAL | 保留现有提交/Reviewer/Operator发布链；OwnerReleaseConfirmation独立服务未证实；C-04 WATCH端到端归STC-05 |
+| P1 Studio提交→机器预检→适用Reviewer/专业Gate→获授权Operator发布→WATCH | 精确WorkRevision→SubmissionSnapshot→适用ReviewerDecision/专业Gate→Operator发布→PublishedPointer；仅在有效政策明确保留Owner决定时增加对应OwnerDecision引用 | PARTIAL | Owner身份不构成所有作品发布的普遍终签前置条件；OwnerReleaseConfirmation仅在明确保留事项触发，独立服务未证实；C-04 WATCH端到端归STC-05 |
 | P2 Reviewer退回/拒绝→Studio新Revision→新快照/复审 | 原Revision、Reviewer决定/理由、新Revision、CAS、重新提交 | LIVE（既有业务链） | 保留当前待修改/拒绝和Studio重新提交路径；每次均绑定精确Revision |
 | P3 资产治理→来源/权利/依赖预检→资产审核→专业Gate | AssetRevision、Source/Evidence、Rights、AssetReviewDecision、Archive、Gate | HOLD | 当前Inspector不等于资产审核/存档决定；未获授权不新增领域服务 |
 | P4 资产/来源/权利变化→影响分析→受影响作品复核 | AssetRevision变化、ImpactAssessment、受影响WorkRevision、Owner复核 | HOLD | 不以backlink/UseEvent片段冒充完整影响闭包；不自动下架作品 |
 | P5 用户/项目权限请求→Owner授权→Membership/Grant/Invite→审计/撤权 | Principal/Account/Project/Membership/GovernanceGrant/Invite/Session | HOLD | 当前账号启停/角色管理不等于完整Membership/Grant/Invite生命周期 |
 | P6 对象/任务/审计进入→精确版本/事件→主体/授权/决定/前后状态 | 原始业务记录、Receipt、GateAudit、Decision、AuditEvent索引 | HOLD | 分域审计存在；统一跨域AuditEvent索引未证实，不得伪造时间线 |
 
-六条路径中的Owner、Reviewer、Gate Authority、Operator、Agent、系统执行身份必须分离。Agent可以预检、汇总、提示证据缺口和提出建议；不得代替Owner/Reviewer/Gate作决定。Owner=Creator的人文终签例外也不等于Reviewer/Gate PASS。
+六条路径中的项目Owner、管理岗位/Operator、内容使用者/Creator、Reviewer、Gate Authority、Agent、系统执行身份必须区分。Owner是项目归属/保留治理身份，不是每次发布/撤回的默认执行者；管理人员按Owner授予的具体权限执行。Agent不得代替Owner明确保留的决定、Reviewer或Gate。作者不得自审。
 
 
 ##### 11.6.5 Admin数据对象、权限角色与既有API
@@ -1812,11 +1812,11 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 | 主体 | 允许责任 | 不得承担 |
 |---|---|---|
-| Creator | 创作、提交精确WorkRevision、回应退回 | 自审自签、签发Gate |
-| Owner | 对本人承担责任的产品/治理事项作正式决定 | 冒充独立Reviewer/Gate |
+| 内容使用者/Creator | 研究、认识、浏览、创作、提交精确WorkRevision、回应退回 | 不因内容活动自动获得管理权；不得自审自签或签发Gate |
+| Project Owner | 项目归属、项目级保留治理决定、管理岗位/Grant授予调整撤回 | 不必亲自执行日常审核/发布/撤回；不得冒充独立Reviewer/Gate |
 | Reviewer | 独立审核知识引用与媒体权利，提交ReviewerDecision | 执行Operator发布；由Owner/Operator代签 |
 | Gate Authority | 按G0—G5专业合同签发资格/撤销 | 由Agent或普通Operator代签 |
-| Operator | 在所有发布前置条件满足后执行发布/下架 | 代签Reviewer/Gate/Owner责任确认 |
+| 管理人员/Operator | 仅在Owner授予的项目/对象/动作范围内执行账户管理、内容审核、发布/撤回、运营和审计 | 不得自我提升/未授权转授；不得代签Reviewer/Gate/Owner明确保留决定；不取得项目所有权 |
 | Agent | 预检、汇总、提出建议、执行已授权白名单动作 | 任何人工决定或资格签发 |
 | System/Runner | 按已授权生产/执行合同运行并产出Receipt | 改写用户/专业主体决定 |
 
@@ -7394,3 +7394,8 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - **V1.41（2026-12-17，PLAN §3.3阶段B原B3工作项第四项结构重组与定点修正）：** 在原文档身份和路径内将B3重组为第0—9章及附录A—D；按职责归位工作面、KNO、专业技术合同、Mapping、施工控制、验收、交接和历史证据；保留40项Mapping、16个KNO稳定ID、11个B3稳定条款ID及全部限制。1,588个非空段落块迁移台账和执行结果见阶段B总报告§B3.13及迁移台账；迁移目标Blob SHA `7bf91bd3a2a34eeaafb68ba790cdc119ac8d71ff`是V1.41结构迁移写回快照，第四项收口指针修正提交`6f39120777c4795bc8af688ead2f92ac7457c57b`后，V1.41当前Blob SHA为`2322af373af6c9d157aee482bfb6061d1e502954`。
 - **V1.42（2026-12-17，PLAN §3.3阶段B原B3工作项第五项独立复核与收口）：** 独立复核权威归属、章节索引/引用、代表性内容迁移、施工可执行性、40项Mapping及限制状态；修正重复标题、历史准入快照标识、当前施工入口/阅读路线和阶段C授权表述；同步当前B3版本指针。未改变设计定义、Mapping/KNO身份、专业Gate、Owner授权或生产工程事实；未修改代码、数据库、权限、Runtime、生产数据或部署。
 
+
+
+**项目Owner—管理权限—内容使用者统一规则（V1.43，规范性）：** Owner代表项目归属并保留最高治理权，但不是必须亲自执行所有管理动作。Owner可以自己任职管理岗位，也可以授权其他管理人员；管理人员按Grant执行，不取得项目所有权。Owner专属权责为项目所有权转移、管理Grant授予/调整/收回、转授权边界设置及项目级保留决策。可授权权限域包括用户/账户、成员与普通角色、内容审核、正式发布、发布撤回/处置、运营、项目配置治理、审计查询；权限域不等于固定角色数，全局平台配置须单独授权。审核/发布/撤回分别授权；普通内容允许同一管理人员兼任审核与发布，作者自审、高风险、利益冲突、专业Gate或法律/合同要求的独立控制除外。OwnerReleaseConfirmation仅在明确有效政策保留给Owner的场景触发，不是所有作品发布的普遍前置条件。内容使用者身份独立于管理身份；Owner/管理人员参与创作仍遵循Creator规则。授权与管理动作须可追溯至Actor、authority_ref、对象/修订、动作、理由/证据、策略版本、时间和结果；撤权/到期后重新鉴权。
+
+- **V1.43（2026-12-20）：** 依据MHKA-00 §2.1、MHKA-02 §15.4、SECURITY_ACCESS_CONTRACT §14及Owner 2026-12-16岗位—权责—账户正式决策，分离项目归属、管理授权与内容活动身份；修正P1发布责任表达和11.6.5角色矩阵。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
