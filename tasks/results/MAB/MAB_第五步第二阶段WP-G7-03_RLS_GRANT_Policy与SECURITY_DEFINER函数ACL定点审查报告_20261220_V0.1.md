@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段 WP-G7-03｜RLS、GRANT、Policy与SECURITY DEFINER函数ACL定点审查报告
 
-版本：V0.2｜更新：2026-12-21（补充B3 V1.69继承影响判断，不重开工作包）
+版本：V0.3｜更新：2026-12-21（限定Studio表/函数设计依据范围并补充B3 V1.69继承影响）
 起始main HEAD：28cfee4d9b515b99fd7145dfc7c8d4978e011a2b
 生产只读目标：Supabase项目 `mohen-cloud`（ref `fwrhxddcpkibsnmddcfl`，PostgreSQL 17.11）
 能力引用：STD-C01、STD-C06、STD-C11、STD-D04
@@ -48,7 +48,7 @@ Mapping：AUTH-02、S-03、S-04。策略表中的原始能力分类、第三步�
 - SECURITY_ACCESS_CONTRACT §12、§14：可信Session派生主体，权限必须结合Account/Principal、Project、Owner、有效Membership/Grant、对象、动作与时点；Owner不自动等同管理岗位；Agent/机器不能冒充人类Actor或专业签发人。
 - API_TOOL_CONTRACT §10.5仅承载API传输与回读表达，不覆盖上述数据库权限语义。
 
-**设计依据完整，无需新增平行规范，也无需本包修改B3。** 本次发现均可在B3既有条款下形成精确整改依据。
+**本包五张Studio目标表/五个目标函数的设计依据完整，无需新增平行规范，也无需本包修改B3。** 此结论仅限本包Studio表/函数范围；B3 V1.68新增Cloud Control身份与`control.production_runs`最小claim/hold/read边界属于独立控制面，由WP-G7-05承接，不得以本包五表/五函数审查代替其核验。
 
 ## 3. 生产真实证据与核验结果
 

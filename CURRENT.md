@@ -12,7 +12,7 @@
 - B3唯一工程施工图册：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前正文V1.69。
 - 308项唯一能力策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
 - G1/G2准出矩阵：正文V2.3；组级审查报告正文V0.4。
-- 第二阶段全局核对报告：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`（当前正文V0.2）。
+- 第二阶段全局核对报告：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`（当前正文V0.3）。
 
 ## MAB第五步当前阶段
 - 第一阶段：已正式收口，PASS_WITH_LIMITATIONS。

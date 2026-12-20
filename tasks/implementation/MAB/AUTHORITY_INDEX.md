@@ -133,11 +133,11 @@
 
 - **2026-12-20身份与审批关系唯一权威：** `specs/SECURITY_ACCESS_CONTRACT.md` §12、§14定义ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential及其审批/授权/生命周期规则；MHKA-00 §2.1定义治理权归属、Owner保留权与人机责任原则；MHKA-02 §15.4只定义用户可理解的产品体验表达。B3 §1.2、§2.3、§5.2、§11.6.5及Admin规范§3—§6、§9.2—§9.4（文件名保留V1.1，正文V1.4）是派生工程映射，不另建身份/审批真源。四类身份不相互推导；连续普通审批节点去重唯一语义见SECURITY_ACCESS_CONTRACT §14.3.1，API响应见API_TOOL_CONTRACT §10.5.1，B3/Admin文件仅作派生施工映射；未指定Approver/Issuer、最高节点Grant无效或审计链不完整时PENDING_AUTHORITY/HOLD；Agent/机器不构成独立治理审批主体。上述均为设计合同，不表示工程已实现。
 - G7数据库/权限/Runtime身份/部署安全范围核定：`tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md`（正文V0.3；六个工作包全部READY_WITH_LIMITATIONS，6/6完成；10项既有能力引用，XWK-014跨G6/G7分责；生产与部署安全限制保留）。
-- 第二阶段G1—G7全局证据限制汇总与跨组完整性核对：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`（当前正文V0.2；PASS_WITH_LIMITATIONS；40/40工作包；补充纠正G7-02六项第6类能力准入边界、ADM-030引用及B3 V1.69六包继承核对；第三阶段尚未启动）。
+- 第二阶段G1—G7全局证据限制汇总与跨组完整性核对：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`（当前正文V0.3；PASS_WITH_LIMITATIONS；40/40工作包；补充纠正G7-02六项第6类能力准入边界、ADM-030引用及B3 V1.69六包继承核对；第三阶段尚未启动）。
 - WP-G7-02生产Principal/Account/ProjectMembership/GovernanceGrant与机器身份定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md`（当前正文V0.2；READY_WITH_LIMITATIONS；六项能力生产事实保留；六项仍第6类HOLD，不准入A/B/C整改；Principal映射4/11、Owner映射31/35、Membership/Grant 0行；旧roles[]/Operator旁路及Gate凭证限制）。
 - WP-G7-01 Migration目录/生产账本/Schema来源对账：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-01_Migration目录账本与生产Schema来源对账报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；main 126 SQL/生产ledger 50/精确匹配19/file-only 107/ledger-only 31；七个重点M5与三份Personal Migration均未登记、来源未决；未执行生产Migration）。
 
-- WP-G7-03 RLS/GRANT/Policy与SECURITY DEFINER函数ACL定点审查报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-03_RLS_GRANT_Policy与SECURITY_DEFINER函数ACL定点审查报告_20261220_V0.1.md`（当前正文V0.2；READY_WITH_LIMITATIONS；原五张Studio表/五函数结论保持；已补充B3 V1.68 Cloud Control最小写边界与G7-05责任承接，Cloud Control无合格最小写角色/受控函数仍为限制）。
+- WP-G7-03 RLS/GRANT/Policy与SECURITY DEFINER函数ACL定点审查报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-03_RLS_GRANT_Policy与SECURITY_DEFINER函数ACL定点审查报告_20261220_V0.1.md`（当前正文V0.3；READY_WITH_LIMITATIONS；原五张Studio表/五函数结论保持；已补充B3 V1.68 Cloud Control最小写边界与G7-05责任承接，Cloud Control无合格最小写角色/受控函数仍为限制）。
 
 - WP-G7-04 Storage原件、对象映射与备份恢复定点审查报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-04_Storage原件对象映射与备份恢复定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；mohen-private-originals private/versioning DISABLED/lifecycle NULL；91条verified中8条匹配Bucket对象key+size、83条无Bucket对象匹配；8个对象无SHA metadata，仅ETag；Storage表RLS enabled/0 Policy、service_role BYPASSRLS；历史DB恢复演练不覆盖Storage字节，异盘备份/当前托管Restore Point未验证；B3原§11.8.7.2刷新至V1.67；不上传/删除/恢复原件，不改变Owner存储决策）。
 
