@@ -7,7 +7,7 @@
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.68（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.69（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
 - G1/G2准出矩阵：正文V2.3。
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。
@@ -92,14 +92,16 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 下一步：按PLAN V6.21/CP-5 V2.1核定G7范围和真实工作包分母；不启动第三阶段或STC交接。
 
 
-## G7范围与当前执行状态（2026-12-20；WP-G7-05已准出）
+## G7范围与当前执行状态（2026-12-20；WP-G7-01—06全部完成MAB审查）
 - G7按CP-5六类共享工程对象冻结6个工作包；主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；无新能力ID/Mapping。
-- WP-G7-01至WP-G7-05均READY_WITH_LIMITATIONS，累计5/6；WP-G7-06未完成。
+- WP-G7-01至WP-G7-06均READY_WITH_LIMITATIONS，累计6/6；各包的工程限制与准入条件已在正式报告中记录。
 - WP-G7-03生产只读核验：五张目标Studio表RLS/FORCE均OFF，Policy存在但不生效；普通Runtime无目标表直接CRUD，Gate Authority仅对studio.work_revisions有SELECT；五个目标SECURITY DEFINER函数postgres Owner、proacl NULL、PUBLIC默认EXECUTE有效；apply_execution_control有DB Actor/Owner校验，其余目标函数未发现等价调用者绑定。
-- WP-G7-04生产只读核验：mohen-private-originals为private、10MiB、versioning DISABLED、无lifecycle；97条private_originals中91 STORED_VERIFIED、6 PENDING，91条verified仅8条与Storage对象key及metadata size匹配，83条无Bucket对象匹配；6条PENDING均无对象；8个对象无SHA metadata，仅有ETag；Storage表RLS enabled/0 Policy，service_role BYPASSRLS；WAL归档活动不证明PITR/Restore Point，历史DB恢复演练不包含Storage字节。
-- WP-G7-05生产只读核验：Producer/Worker/Gate LOGIN角色分离且角色属性符合代码身份检查；当前无mohen_%活动Session。Cloud Executor父控制面仍用通用queryRows/DATABASE_URL对control.production_runs执行claim/hold DML；该表无合格最小写角色或受控函数。项目环境清单返回101条总记录、37条production target、15条readable-secret标记；缺失配置/部署快照未全部证实。Cloud dispatch最新claim为2026-12-09；当前无运行态PASS证据。
-- WP-G7-05正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G7-05_Runtime身份连接工厂与CloudExecutor生产核验报告_20261220_V0.1.md。B3原§13.5、§13.6.1、§13.8定点补充至V1.68；Cloud Executor生产运行保持NOT_VERIFIED，不得用postgres/supabase_admin补足控制面写权限。
-- 下一工作包：WP-G7-06 Vercel部署源包与部署安全。第三阶段及STC一次性交接均未启动。
+- WP-G7-04生产只读核验：mohen-private-originals为private、10MiB、versioning DISABLED、无lifecycle；97条private_originals中91 STORED_VERIFIED、6 PENDING，91条verified仅8条与Storage对象key及metadata size匹配，83条无Bucket对象匹配；8个对象无SHA metadata，仅有ETag；异盘备份与当前托管Restore Point未验证。
+- WP-G7-05生产只读核验：Producer/Worker/Gate LOGIN角色分离；当前无mohen_%活动Session。Cloud Executor父控制面仍用通用queryRows/DATABASE_URL对control.production_runs执行claim/hold DML；该表无合格最小写角色或受控函数。Cloud dispatch最新claim为2026-12-09；当前无运行态PASS证据。
+- WP-G7-06源包核验：最后READY CLI部署源包6515项、仅返回500项；可见至少52个.secrets文件、2个.env文件，另有321个.secrets/tmp文件及private-originals、本地数据库数据、scratch、backups等目录。GitHub commit tree未包含这些本地路径；.vercelignore未排除。源包公开HTTP可达性未验证，禁止宣称已公开泄露或已安全。
+- G7正式报告：WP-G7-01—06均登记在tasks/results/MAB下。B3唯一正文已定点更新至V1.69；没有新增平行规范或能力Mapping。
+- G7工程限制：Cloud Control最小权限边界、Storage对象映射/备份恢复、Vercel源包清理/Secret轮换均未施工，属于后续STC准入条件。第三阶段及STC一次性交接尚未启动。
+- 下一步：执行MAB第五步第二阶段G1—G7整体一致性核对、独立复核及正式闭环准出判断。
 
 
 ## WP-G7-02生产身份审查（2026-12-20）

@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.68**
+- 内容版本：**V1.69**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -6078,6 +6078,18 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 - Vercel元数据出现readable-secret安全标记必须核实可见性和授权范围；未核实前保持HOLD。部署时记录deployment-specific环境变量清单、敏感级别和更新时间，不记录/导出Secret值。
 - `configuration_ready`只表示静态配置满足；只有真实生产连接、真实run claim/执行/终态回执、独立Gate证据、无高权凭证泄漏且Vercel部署/环境一致，才能将runtime_verified与Gate资格分别升级。
 
+
+**Vercel CLI部署源包边界补充（2026-12-20，WP-G7-06）：**
+
+- 当前生产部署来源为Vercel CLI；`vercel.json`明确`git.deploymentEnabled=false`。最后READY部署文件树报告6515项，接口只返回500项、6015项未列出；其中可见52个`.secrets`文件、2个`.env`文件（含一个真实`.env`和一个`.env.example`），另有`src/.secrets/tmp`目录321项未返回。
+- 同一部署源包还包含本地工作目录/数据：`src/work/private-originals`下81项、`src/tasks/results/MAB/ENGINEERING_DATA_UNIFICATION/backups`下74项，以及`src/work/pg-isolated/data/base`、`src/work/scratch/k3cluster/base`等本地数据库/测试集群数据目录。未读取任何Secret、原件、数据库页、备份或临时文件内容。
+- GitHub关联commit的递归树3411项，仅存在`.env.example`，没有`.secrets`、真实`.env`或上述本地work/private-originals/backup数据路径。Vercel源包与GitHub commit tree不一致，表明CLI上传包带入了Git版本之外的本地/忽略文件。
+- 当前`.gitignore`虽排除`.secrets/`、`.env`、`/work/`、备份、verification等，但`.vercelignore`仅排除`.mohen`、`.trae-html-share-packages`、`apps/web/.mohen`和`apps/web/.tmp_trigger.ts`，没有排除上述Secret、环境文件、私有原件、数据库数据、scratch和backup目录。当前部署结果证明仅依赖`.gitignore`不足以阻止CLI上传。
+- `apps/web/next.config.mjs`对production-execute与gate-review配置了有限的outputFileTracingIncludes；本次没有证据证明上述源包文件均进入Serverless Function bundle，也没有证据证明它们可通过公开HTTP路径读取。未执行Secret/原件路径GET，公开可达性保持NOT_VERIFIED。
+- 生产别名未启用Password Protection；SSO Protection仅覆盖Preview。该事实不等于源包文件已公开，但若任何敏感文件被静态路由暴露，将缺少生产层访问保护。
+
+**目标合同：** Vercel CLI生产部署必须从干净、隔离、可复现的staging目录上传；部署前以实际上传Manifest执行敏感文件denylist与允许文件allowlist。至少排除`.secrets/**`、真实`.env*`（仅允许`.env.example`）、`work/**`、private-originals、pg-isolated、scratch、数据库数据页、backups、verification、supabase/.temp、data/raw/staging/exports、工具缓存与本机凭据。不能把Git ignore当作Vercel CLI上传过滤证明。部署后回读完整文件树，确认敏感文件为0、工作/原件/备份/数据库数据目录为0；对曾进入源包的活动Credential完成范围核验和必要轮换。不得通过GET读取敏感路径验证；公开路径验证使用不返回内容的安全方法或隔离探针。
+
 ##### 13.9 测试与验收合同
 
 | 测试层 | 必测内容 | 通过证据 |
@@ -7866,3 +7878,5 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - **V1.67（2026-12-20，MAB第五步第二阶段WP-G7-04 Storage/备份/恢复当前事实定点刷新）：** 在既有§11.8.7.2原位补充Storage Bucket versioning/lifecycle、对象key/size与SHA证据边界、Storage Migration Ledger来源、当前WAL归档统计、托管备份历史限制、本地快照与数据库恢复演练覆盖范围；明确83条已验证原件未匹配云端对象不等于永久丢失，6条PENDING不等于已验证，8个对象仅key/size匹配且未做字节SHA验证；保留Owner 2026-12-09本地保留/不购买云端存储决策，不授权上传、删除、恢复或生产配置变更。未修改代码、API、Schema/Migration、RLS/GRANT、Storage对象、生产数据、Runtime、环境变量或部署。
 
 - **V1.68（2026-12-20，MAB第五步第二阶段WP-G7-05 Runtime身份/连接工厂/Cloud Executor定点补充）：** 在既有§13.5、§13.6.1、§13.8原位补充Cloud Control独立身份、control.production_runs最小claim/hold/read权限、Producer/Private Worker/Gate身份隔离、Cloud Executor启用与运行证据边界、Vercel环境变量敏感性及只读DATABASE_URL约束。明确当前通用queryRows路径被用于DML且缺少合格控制面写身份，未授权用postgres/supabase_admin补足；不新增平行规范、不修改生产代码/数据库/环境变量/部署。
+
+- **V1.69（2026-12-20，MAB第五步第二阶段WP-G7-06 Vercel部署源包与部署安全定点补充）：** 在既有§13.8原位补充CLI部署源包与Git commit tree差异、.vercelignore/.gitignore边界、.secrets/.env/work/private-originals/本地数据库/备份目录污染证据、公开可达性未验证限制及干净staging/denylist/allowlist/部署后完整文件树验收合同。未读取Secret、原件、数据库页或备份内容；未执行公开GET、环境变量变更、密钥轮换或部署。

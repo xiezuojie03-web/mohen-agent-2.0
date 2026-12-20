@@ -7,7 +7,7 @@
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.68（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.69（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
 - G1/G2准出矩阵：正文V2.3。
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。
@@ -92,14 +92,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 下一步：按PLAN V6.21/CP-5 V2.1核定G7范围和真实工作包分母；不启动第三阶段或STC交接。
 
 
-## G7范围与当前执行状态（2026-12-20；WP-G7-05已准出）
+## G7范围与当前执行状态（2026-12-20；WP-G7-01—06全部完成MAB审查）
 - G7按CP-5六类共享工程对象冻结6个工作包：Migration、生产角色/成员关系、RLS/GRANT/Policy/函数ACL、Storage/备份恢复、Runtime身份/连接工厂/Cloud Executor、Vercel部署源包。
 - 主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；XWK-014按G6消费者端/G7平台身份底座分责，不重复计数；无新能力ID/Mapping。
-- WP-G7-01至WP-G7-05均READY_WITH_LIMITATIONS，G7累计5/6；WP-G7-06未完成。Migration来源未决继承WP-G7-01，不重开。
-- WP-G7-05生产核验：Producer/Worker/Gate LOGIN角色分离；当前无mohen_%活动Session。Cloud Executor父控制面通过通用queryRows/DATABASE_URL直接更新control.production_runs，但无合格最小写角色/受控函数；DATABASE_URL与启用开关未在返回项目环境清单中观察到。17条cloud_dispatch中15条已claim，最新claim 2026-12-09；68条RUNNING均无finished_at，最晚started_at 2026-11-13。
-- Vercel环境清单101条总记录、37条production target、15条readable-secret标记；响应含截断警告，未解密Secret。最后READY部署commit 7c301d，生产别名仍指向该部署；Cloud Executor相关代码与当前main一致，当前main未部署。
-- B3正文V1.68已在§13.5、§13.6.1、§13.8原位补充；Cloud Executor运行态和Gate资格保持NOT_VERIFIED。
-- G7范围报告：tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md。
+- WP-G7-01至WP-G7-06均READY_WITH_LIMITATIONS，G7累计6/6；Migration来源未决继承WP-G7-01，不重开。
+- WP-G7-06生产源包：Vercel CLI deployment source；6515项、返回500、遗漏6015；至少52个.secrets、2个.env、321个.secrets/tmp未返回文件，另含private-originals 81项、本地数据库数据页、scratch和backups 74项。GitHub关联commit树不含这些本地路径；.vercelignore未排除；未读取文件内容、未做敏感路径GET，公开可达性NOT_VERIFIED。
+- Vercel生产环境清单101条总记录、37条production target、15条readable-secret标记；最后READY部署commit 7c301d；当前main未部署。源包安全子状态HOLD，必须清理和轮换有效Secret后重新验收。
+- B3正文V1.69已在§13.8原位补充；没有新增平行规范或Mapping。
+- 下一步：MAB第五步第二阶段整体一致性核对、独立复核和正式闭环判断。
 
 
 ## 2026-12-20｜G7 WP-G7-02生产身份与角色映射审查
@@ -153,3 +153,16 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G7-05_Runtime身份连接工厂与CloudExecutor生产核验报告_20261220_V0.1.md；READY_WITH_LIMITATIONS。
 - 未修改生产代码、数据库、Schema/Migration、RLS/GRANT、环境变量、部署或Run状态；无Owner产品决策待办。
 - G7累计5/6；下一包WP-G7-06 Vercel部署源包与部署安全。
+
+
+## 2026-12-20｜WP-G7-06 Vercel部署源包与部署安全定点审查
+
+- 起始HEAD：7924c42dd1fcf1b469079ddd0c7f44b44a8dd393；最后READY生产部署dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM，commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1。
+- 部署source=cli；vercel.json的git.deploymentEnabled=false；.gitignore排除.secrets/.env/work/backups，但.vercelignore只排除少数IDE/临时路径。
+- Vercel文件树6515项，仅返回500、遗漏6015；可见至少52个.secrets文件、2个.env文件；src/.secrets/tmp有321个未返回文件；work/private-originals 81项、ENGINEERING_DATA_UNIFICATION/backups 74项、pg-isolated/scratch数据库数据页等目录也在不完整目录中。
+- GitHub关联commit tree 3411项，仅有.env.example，无.secrets、真实.env或work/private-originals/backup路径；证明CLI源包与Git commit tree不一致，带入Git版本之外本地/忽略文件。
+- next.config.mjs的Function outputFileTracingIncludes是有限范围，未证明所有源包文件进入Function bundle；也未证明源包文件公网可读。生产Password Protection关闭、SSO仅Preview；未执行敏感路径GET，公开可达性NOT_VERIFIED。
+- 不读取Secret/原件/数据库页/备份内容，不解密环境变量，不部署、不改Alias、不轮换密钥。
+- B3 §13.8原位补充至V1.69：干净staging、.vercelignore denylist、完整source manifest、部署后完整文件树、Secret有效性核验/必要轮换、私有原件和数据库数据排除。
+- 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G7-06_Vercel部署源包与部署安全定点审查报告_20261220_V0.1.md；READY_WITH_LIMITATIONS；部署源包安全子状态HOLD。
+- G7累计6/6；进入MAB第五步第二阶段G1—G7整体一致性核对和正式闭环判断，不启动第三阶段/STC交接。
