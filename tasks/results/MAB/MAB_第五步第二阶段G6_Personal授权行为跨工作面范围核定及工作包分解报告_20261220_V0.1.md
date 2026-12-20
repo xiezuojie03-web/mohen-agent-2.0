@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段 G6｜Personal授权/行为/跨面范围核定及工作包分解报告
 
-版本：V0.5｜日期：2026-12-20（UTC+8；WP-G6-01至05完成）
+版本：V0.6｜日期：2026-12-20（UTC+8；WP-G6-01至06完成）
 核定main HEAD：82c93e4a9bc1f211ea309cf0411172142eccac7d
 依据：PLAN V6.21 §4.2—§4.3；TASK_EXECUTION_PROTOCOL V0.8；CP-5 V2.1；308项能力最终处置策略表V0.2；B3当前正文V1.63；G3/G4/G5已准出成果。
 原专业责任：STC-04。
@@ -112,3 +112,8 @@ WP-G6-04（PER-008/009/010/011、XWK-010、PER-025，6/6）READY_WITH_LIMITATION
 ## 11. WP-G6-05执行状态更新（V0.5）
 
 WP-G6-05（PER-012/013/014/015/016，5/5）READY_WITH_LIMITATIONS；正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G6-05_PersonalJourney阶段Checkpoint分支暂停恢复与归档生命周期定点审查报告_20261220_V0.1.md。当前LiveJourneyPanel只有设计结构和HOLD；Personal Journey API/Repository/表与Checkpoint/分支/状态事件均未实现。G6累计5/7，下一包WP-G6-06。
+
+
+## 12. WP-G6-06执行状态更新（V0.6）
+
+WP-G6-06（PER-022/PER-023，2/2）READY_WITH_LIMITATIONS；正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G6-06_Personal数据导出删除与跨对象关系清理定点设计审查报告_20261220_V0.1.md。B3 V1.65原位新增§11.7.13，标记PROPOSED/OWNER_ACCEPTANCE_REQUIRED；导出范围、交付、删除范围、保留期限、LegalHold和硬清除条件待Owner正式接受。未执行生产导出或删除。G6累计6/7，下一包WP-G6-07。

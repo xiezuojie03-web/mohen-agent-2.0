@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.64**
+- 内容版本：**V1.65**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -3020,6 +3020,41 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 4. **临时状态：** 当前muted/autoHint等局部状态仅代表当前会话临时UI状态；在唯一Preference真源读写与跨设备同步未实现前，不得称为已保存、已同步或跨会话有效。
 5. **默认与同步待决：** 默认静音值、主动提示默认值、账号级或设备级作用范围、跨设备同步/冲突处理、未来音频能力范围均须由Owner正式确认。未确认前不冻结默认值、不实现持久化或主动音频输出；产品安全降级由既有Host/Experience合同承担。
 6. **验收：** 两个开关独立；用户主动动作可追溯；读写失败不伪装为保存成功；跨设备状态只来自唯一Personal Preference真源；不新增存储/API；不把关闭主动提示误作撤销PersonalDataGrant。
+
+##### 11.7.13 PER-022 / PER-023｜个人数据导出、删除与关系清理（提案待Owner正式接受）
+
+**状态：PROPOSED / OWNER_ACCEPTANCE_REQUIRED。** 本节补足个人数据权利合同的对象/流程/权限/异常恢复边界；导出范围、交付策略、删除范围、保留期限和LegalHold规则须经Owner正式接受后才进入工程实施。
+
+**一、用户本人数据导出（PER-022）**
+1. 由可信Session→Account→Principal确定唯一Owner；客户端不得指定其他principal_id/owner_user_id。
+2. 先向用户展示导出范围预览、数据类别、源Revision、排除项和原因；请求具备幂等request_id、范围快照和策略版本。
+3. 导出只包含该Principal拥有的Personal对象正文/元数据、用户明确拥有的Preference、Grant状态及必要个人操作记录；来源业务对象仅输出TypedRef@Revision和可公开来源摘要，不复制Studio/EXP/WATCH/Knowledge/World原件、他人数据或未授权内容。
+4. Manifest记录数据类别、范围、源Revision、生成时间、排除项及完整性摘要；缺失/撤权/不可读取对象必须显式列出。
+5. 只向同一Principal提供短时、可撤销、可审计的私有下载入口；成功/失败/过期/撤销均有Receipt，不使用公开URL或未经验证的第三方交付。
+6. 文件格式、交付通道、下载有效期、重试/取消和文件保留策略由Owner确认；本节不指定天数或默认格式。
+
+**二、用户本人数据删除与关系清理（PER-023）**
+1. 区分单对象删除、Personal Space数据删除、账户停用/注销、PersonalDataGrant撤权；不得混成一个动作。
+2. 执行前预览Personal自有对象、关系行、Preference、Grant、Resume/Journey引用、缓存/派生副本和保留审计范围。
+3. 删除前阻断新消费并撤销该Principal相关Grant；再按依赖顺序清理Personal关系、自有副本及可删除缓存，写入幂等DeletionReceipt。
+4. 只清理Personal Owner拥有的内容；Reference只解除关系，Copy删除独立Personal副本；Studio/EXP/WATCH/Knowledge/World源对象、其他Owner资产和项目原件不得由Personal删除。
+5. 最小审计、Receipt、争议/法律保留记录与用户正文分离；LegalHold/RetentionHold必须显式阻断并说明原因，不得宣称全部删除完成。
+6. 软删除、延迟硬清除、不可逆清除、保留期限、LegalHold权限、备份清理窗口、删除后恢复窗口及账户注销范围均须Owner确认；本节不设保留天数或自动硬删除期限。
+7. 完成回执分别报告Personal正文、关系、Grant、缓存/派生副本、审计/法定保留和源对象状态，不以单一success掩盖部分完成。
+
+**三、Owner待决**
+- 导出类别及札记正文/Preference/Grant事件/操作历史是否包含；
+- 文件格式、交付通道、下载有效期、失败重试与文件保留；
+- 用户级删除是否包含账户注销、Preference、Grant、Resume/Journey和派生副本；
+- 软删除/硬清除条件与期限；
+- LegalHold/RetentionHold授权主体、依据、解除条件；
+- 备份清理窗口、审计/Receipt最小保留范围与期限。
+
+**四、验收与不准入**
+- 导出/删除必须Owner-only、范围预览、幂等、审计、失败恢复；
+- 删除先阻断消费/撤权，再清理Personal关系/副本/缓存；
+- Reference/Copy/ResumeItem/源对象/审计记录分别处理；
+- 未获Owner接受前不实现、不导出、不删除；不新增Mapping、API、表、列、Migration、Storage Bucket或第二套数据权利平台。
 
 ##### 11.8 WATCH｜策展作品世界与沉浸消费
 
@@ -7772,3 +7807,6 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 - **V1.64（2026-12-20，WP-G6-02 MOH-005静音/提示偏好定点补充）：** 在唯一Personal §11.7下新增§11.7.12，区分audio_muted与proactive_hints_enabled，明确用户主动动作、复用既有Preference域、不建第二Store、局部状态不等于持久化；默认值、作用范围、跨设备同步和音频能力标记为待Owner正式接受。未新增API/表/Mapping，未授权工程实施。
+
+
+- **V1.65（2026-12-20，WP-G6-06 PER-022/PER-023个人数据导出/删除定点补充）：** 在唯一Personal §11.7下新增§11.7.13，明确Owner本人导出范围、Manifest/私有交付/Receipt，个人数据删除与单对象删除/Grant撤权/源对象删除分离，Reference/Copy/ResumeItem边界，LegalHold/Retention与备份清理待Owner接受；未授权工程/生产操作，未新增API/Schema/Migration/Storage/Mapping。

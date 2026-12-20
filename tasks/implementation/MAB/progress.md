@@ -10263,3 +10263,15 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 独立反向复核未把枚举当数据模型、未把Studio/EXP/WATCH状态当Journey真源、未把Agent建议当用户确认。
 - WP-G6-05 READY_WITH_LIMITATIONS；G6累计5/7。同步G6范围报告V0.5、AUTHORITY_INDEX、CURRENT、progress；未修改工程/生产。
 - 下一包WP-G6-06个人数据导出/删除及跨对象关系清理。
+
+
+## 2026-12-20｜G6 WP-G6-06 Personal数据导出/删除定点设计审查
+
+- 起始main HEAD：55c06addf45638b63c60a7c2f5e7b8af62376439；能力分母PER-022/PER-023共2项。
+- 当前main：PersonalSpaceWorkbench明确导出HOLD；无ExportRequest/ExportJob、DeletionRequest/DeletionJob、私有下载/下载回执或用户级清理服务。personal-objects-repository仅支持单对象软删除及部分关系行清理；不能等同用户级删除。
+- 设计边界：导出仅含Owner自有Personal对象与允许元数据；源对象仅TypedRef@Revision/公开摘要，不复制Studio/EXP/WATCH/Knowledge/World原件。删除先阻断消费/撤销Grant，再清理Personal关系/副本/缓存；不删除源业务对象/其他Owner资产；审计/Receipt/LegalHold与正文分离。
+- B3原§11.7新增§11.7.13（V1.65），标记PROPOSED/OWNER_ACCEPTANCE_REQUIRED；导出范围/格式/交付有效期、删除范围/保留/LegalHold/备份清理窗口等待Owner正式接受；接受前不准入工程/生产操作。
+- KEEP现有单对象软删除/Receipt；ADAPT用户级导出/删除逻辑合同、范围预览、幂等、状态、回执、失败恢复；ADD=无；不准入实际导出/删除、硬清除、源对象删除、生产Schema/API/Migration/Storage/RLS/GRANT。
+- 独立反向复核未把单对象软删除当用户级删除、未把Grant撤权当删除、未把Personal引用解除扩大为源对象删除、未擅自设定保留期限或LegalHold权限。
+- WP-G6-06 READY_WITH_LIMITATIONS；G6累计6/7。同步B3 V1.65、G6范围报告V0.6、WP-G6-06报告、AUTHORITY_INDEX、CURRENT、progress；未读取个人内容或执行导出/删除。
+- 下一包WP-G6-07 Studio→Personal连接合同与Personal/world真源隔离。
