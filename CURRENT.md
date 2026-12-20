@@ -22,7 +22,7 @@
 - WP-G1-02：H1 limitations传递、A/B比较、H2→H3、U2选择回执的工程整改依据已形成；H2七项判断D1—D7规范性定义待Owner决定。
 - WP-G1-08：B3 V1.43明确Publication正文真源、Studio封套职责；当前WATCH/Admin读取路径仍消费封套正文快照；2026-12-19生产快照显示5条Studio封套与26条Publication正文无revision_id/work_id交集、formal_revision_id非空0。当前生产数据未实时复核，HOLD保留。
 - WP-G1-09/10：已完成Claim/Evidence→WorkRevision精确引用、MediaSelection→AssetRevision/rights/WorkRevision交叉依赖核验，正式READY_WITH_LIMITATIONS。
-- WP-G1G2-02：STD-D07、ADM-004/005/006/007/008/031、DLG-009八项能力均已收敛；ADM-004子项OWNER_DECISION_HOLD；ADM-006 CHANGES_REQUESTED的UI/API动作缺口已定位；ADM-007依赖WP-G1-08。
+- WP-G1G2-02：STD-D07、ADM-004/005/006/007/008/031、DLG-009八项能力均已收敛；ADM-004仅对明确保留给Owner的具体事项OWNER_DECISION_HOLD；ADM-006 CHANGES_REQUESTED的UI/API动作缺口已定位；ADM-007依赖WP-G1-08。
 - G1组级：HOLD（8/10工作包闭环，WP-G1-02/08未闭环）。
 - G2共享工作包：READY_WITH_LIMITATIONS；ADM-004子项HOLD。
 - G1/G2整体：HOLD，尚不满足组级正式准出条件。
