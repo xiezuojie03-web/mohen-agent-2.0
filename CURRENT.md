@@ -7,7 +7,7 @@
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.63（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.64（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
 - G1/G2准出矩阵：正文V2.3。
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。
@@ -52,6 +52,12 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 
 
 ## G6当前状态（2026-12-20）
-- G6范围报告V0.1已冻结31项能力、7个工作包；WP-G6-01（PER-001/PER-002/PER-024/GL-015/XWK-014）READY_WITH_LIMITATIONS，G6累计1/7；下一包WP-G6-02。
+- G6范围报告V0.2冻结31项能力、7个工作包；WP-G6-01（PER-001/PER-002/PER-024/GL-015/XWK-014）与WP-G6-02（7项Personal概览/档案/札记/偏好能力）均READY_WITH_LIMITATIONS，G6累计2/7；下一包WP-G6-03。
 - 生产PersonalDataGrant、GrantEvent、purpose registry、grantee registry均为0，默认DENY；identity/personal共19表全部启用RLS；4条Principal↔Account映射VERIFIED，但ProjectMembership/GovernanceGrant均0；XWK-014继续生产证据HOLD。未执行Grant写入或激活。
-- PER-022/023、XWK-007、MOH-005设计补充尚待相应工作包；PER-019/020/025证据不足保持不准入。G7数据库/Migration/权限/运行身份范围尚未核定。
+- PER-022/023、XWK-007设计补充尚待相应工作包；MOH-005偏好提案已进入B3 V1.64，默认值/作用范围/跨设备同步待Owner正式接受，未接受前工程不准入；PER-019/020/025证据不足保持不准入。G7数据库/Migration/权限/运行身份范围尚未核定。
+
+
+## WP-G6-02补充状态（2026-12-20）
+- 生产个人对象聚合：saves 3、collections 8、collection_items 1、action_notes 7、tags 8、tag_assignments 1、write_receipts 12；未读取个人正文。LiveOverview已展示notes/saves/collections，tags已读取但未呈现。
+- PER-018已有POST/PATCH/单条软删除Route与Repository；Live创建/编辑交互未完整接通。单条札记软删除不等于用户级删除。
+- PER-019/020无完整关联/依据查看合同，保持分类7；MOH-005只补B3提案，Owner接受前不实施。

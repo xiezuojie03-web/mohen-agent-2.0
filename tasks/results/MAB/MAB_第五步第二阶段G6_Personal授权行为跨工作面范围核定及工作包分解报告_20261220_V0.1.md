@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段 G6｜Personal授权/行为/跨面范围核定及工作包分解报告
 
-版本：V0.1｜日期：2026-12-20（UTC+8）
+版本：V0.2｜日期：2026-12-20（UTC+8；WP-G6-01/02完成）
 核定main HEAD：82c93e4a9bc1f211ea309cf0411172142eccac7d
 依据：PLAN V6.21 §4.2—§4.3；TASK_EXECUTION_PROTOCOL V0.8；CP-5 V2.1；308项能力最终处置策略表V0.2；B3当前正文V1.63；G3/G4/G5已准出成果。
 原专业责任：STC-04。
@@ -82,3 +82,18 @@ G6整体准出条件：7/7工作包均有正式成果和反向复核；31项能�
 **G6范围正式冻结：31项能力、7个工作包。** 当前工作包完成数0/7；下一包WP-G6-01。G7范围与分母尚未核定，不在本报告预填数量。
 
 本报告不授权生产代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/部署变更；不授权Grant申请、激活、撤回或Agent读取个人数据；不启动第三阶段；不向STC提前交付、派工或施工。
+
+
+## 8. G6执行状态更新（V0.2）
+
+| 工作包 | 分母 | 状态 | 成果 |
+|---|---:|---|---|
+| WP-G6-01 | 5 | READY_WITH_LIMITATIONS | tasks/results/MAB/MAB_第五步第二阶段WP-G6-01_PersonalDataGrant主体用途范围期限撤权与授权状态可见定点审查报告_20261220_V0.1.md |
+| WP-G6-02 | 7 | READY_WITH_LIMITATIONS | tasks/results/MAB/MAB_第五步第二阶段WP-G6-02_Personal概览个人档案札记偏好与现有个人对象定点审查报告_20261220_V0.1.md |
+| WP-G6-03 | 4 | 待执行 | 兴趣脉络/候选/用户确认 |
+| WP-G6-04 | 6 | 待执行 | Personal Resume/来源Checkpoint适配 |
+| WP-G6-05 | 5 | 待执行 | Personal Journey生命周期 |
+| WP-G6-06 | 2 | 待执行 | 个人数据导出/删除合同 |
+| WP-G6-07 | 2 | 待执行 | Studio→Personal与Personal/world真源分离 |
+
+当前G6累计2/7；WP-G6-02的MOH-005提案待Owner接受默认值/作用范围/同步规则，未获接受前不准入工程实施；PER-019/020/025继续证据HOLD。其他工作包不受此限制，继续依序推进。

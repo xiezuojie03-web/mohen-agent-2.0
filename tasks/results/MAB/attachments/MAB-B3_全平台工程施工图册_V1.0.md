@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.63**
+- 内容版本：**V1.64**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -3009,6 +3009,17 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - 后续实施前由Persistence/DB/Security/M5专业Owner核对真实迁移基线、完整目标字段、运行连接角色、备份、旧行隔离、最小RLS/GRANT和回滚；本轮不实施。
 
 ---
+
+##### 11.7.12 MOH-005｜静音与主动提示偏好（提案待Owner正式接受）
+
+**状态：PROPOSED / OWNER_ACCEPTANCE_REQUIRED。** 本节仅补足现有Personal Preference域的产品语义缺口；在Owner正式接受默认值、作用范围和同步规则前，不构成工程实施授权。
+
+1. **偏好分离：** `audio_muted`仅控制音频输出；`proactive_hints_enabled`仅控制非用户请求的主动提示。二者互不推导。静音不得被解释为隐藏所有视觉提示；关闭主动提示不得阻断用户主动发起的对话、查询或任务响应。
+2. **明确动作：** 两项偏好均只能由用户明确设置。不得根据点击、停留、浏览、Agent判断或兴趣候选自动改变偏好。
+3. **复用唯一域：** 复用API_TOOL_CONTRACT §10.1既有PersonalProfile/Preference逻辑对象；先检查现有服务能否承载，再确定接入。不得创建第二偏好Store、新表或未经复用核验的新Route。现有uiPreferences的dock/visibility/size/position继续作为界面布局状态，不等于声音/提示偏好。
+4. **临时状态：** 当前muted/autoHint等局部状态仅代表当前会话临时UI状态；在唯一Preference真源读写与跨设备同步未实现前，不得称为已保存、已同步或跨会话有效。
+5. **默认与同步待决：** 默认静音值、主动提示默认值、账号级或设备级作用范围、跨设备同步/冲突处理、未来音频能力范围均须由Owner正式确认。未确认前不冻结默认值、不实现持久化或主动音频输出；产品安全降级由既有Host/Experience合同承担。
+6. **验收：** 两个开关独立；用户主动动作可追溯；读写失败不伪装为保存成功；跨设备状态只来自唯一Personal Preference真源；不新增存储/API；不把关闭主动提示误作撤销PersonalDataGrant。
 
 ##### 11.8 WATCH｜策展作品世界与沉浸消费
 
@@ -7758,3 +7769,6 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 - **V1.63（2026-12-20，WP-G5-05 EXP-031结果级失效与资格降级证据回填）：** 在唯一B3原§19.15内新增§19.15.8，回填当前生产invalidation_events、Gate资格投影、长期资格、964条对象级依赖边及EXP Live读取链证据；明确BLOCKED非传播完成、Gate dependency_snapshot与领域修订依赖边界、legacy_untrusted与长期资格区别、visual_stage=0的局部含义及RLS Advisor告警/实际GRANT边界。未新增Mapping/依赖图/资格真源/事件表；未修改代码、API、Schema/Migration、RLS/GRANT、生产数据、Runtime、Provider或部署。
+
+
+- **V1.64（2026-12-20，WP-G6-02 MOH-005静音/提示偏好定点补充）：** 在唯一Personal §11.7下新增§11.7.12，区分audio_muted与proactive_hints_enabled，明确用户主动动作、复用既有Preference域、不建第二Store、局部状态不等于持久化；默认值、作用范围、跨设备同步和音频能力标记为待Owner正式接受。未新增API/表/Mapping，未授权工程实施。

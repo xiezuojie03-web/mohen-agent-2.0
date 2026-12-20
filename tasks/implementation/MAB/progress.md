@@ -10218,3 +10218,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - XWK-014仍为生产证据HOLD；不制造跨面身份/Grant样本。Grant用途/受托方注册及期限策略未获Owner签认前保持默认DENY；其他G6工作包继续推进。
 - 同批写入G6范围报告、WP-G6-01报告、AUTHORITY_INDEX、CURRENT、progress。未修改生产代码/API/Schema/Migration/RLS/GRANT/数据/Runtime/部署；未创建/撤销Grant或读取个人内容。
 - G6当前1/7，下一包WP-G6-02；G7待G6后核定。
+
+
+## 2026-12-20｜G6 WP-G6-02 Personal概览/札记/偏好定点审查
+
+- 起始main HEAD：d529b7c0b37b8c0db57d8f62c4049ff1fd928324；G6范围31项能力、7个工作包；本包分母7项：PER-003/017/018/019/020/021、MOH-005。
+- main核验：LiveOverview读取Principal/Saves/Collections/Notes/Tags/Grants；notes/saves/collections有Live呈现，live.tags未渲染；Interest/Resume/Journey保持HOLD。PER-018已有POST/PATCH/DELETE单条软删除API/Repository，但Live编辑UI不完整。PER-021显示认证username/email/roles，不等于PersonalProfile。PER-019/020无关联/依据查看合同，分类7不准入。
+- 生产只读聚合：personal_saves 3、personal_collections 8、collection_items 1、action_notes 7、tags 8、tag_assignments 1、write_receipts 12；未读取个人内容。Personal schema无profile/interest/resume/journey/export/deletion job对象。
+- MOH-005偏好现有uiPreferences仅布局状态；muted/autoHint仅局部状态，无持久化/跨设备同步/音频实现。B3原§11.7新增§11.7.12（V1.64），提出audio_muted与proactive_hints_enabled分离、复用既有Preference域、不建第二Store；默认值/作用范围/同步规则待Owner正式接受，工程不准入。
+- WP-G6-02结论READY_WITH_LIMITATIONS；PER-019/020/025继续证据HOLD。其他工作包不受MOH-005决策影响。
+- 同批更新B3 V1.64、G6范围报告V0.2、WP-G6-02报告、AUTHORITY_INDEX、CURRENT、progress。未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署；未读取个人内容。
+- G6累计2/7；下一包WP-G6-03。
