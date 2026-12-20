@@ -17,7 +17,6 @@
 - V1.41增量（PLAN §3.3 B3第四项定点修正）：按Owner授权，将唯一B3施工图册重组为第0—9章及附录A—D；原有工作面、KNO、技术合同、Mapping、施工控制、验收、交接和历史证据按职责归位；WATCH与Personal Space分离；Studio/Admin历史补充归并；KNO按知识生产逻辑排序；建立稳定条款ID和新旧章节索引。保留40项Mapping及KNO原ID、全部既有HOLD/DEFER/NOT_RUN/NOT_VERIFIED、历史证据与Owner决策；不修改MHKA/专业合同定义、不改变生产工程事实、不授权代码/数据库/权限/Runtime/部署变更。
 - V1.42增量（PLAN §3.3 B3第五项独立复核与收口）：独立复核V1.41的权威归属、章节索引/引用、内容迁移继承、施工可执行性、40项Mapping及限制状态；删除§3.7重复标题；将原§15.2阶段C准入结论明确标注为2026-12-05历史快照；修正第9章当前施工入口、阅读路线、阶段C授权表述及版本指针；同步必要外部当前引用。保留40项Mapping、16个KNO稳定ID、11个B3稳定条款ID及全部既有限制；不改变设计语义、专业定义、生产工程事实或授权范围。
 - V1.43增量（2026-12-20，平台Owner/管理角色/内容使用者统一治理）：修正§11.6.4 P1发布责任路径及§11.6.5角色矩阵；明确项目所有权与管理Grant分离、Owner可委托管理、内容使用者身份独立、审核/发布/撤回权限组合及审计撤权要求。OwnerReleaseConfirmation仅在明确保留给Owner的事项触发。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
-- V1.44增量（2026-12-20，平台身份与审批生命周期补充）：新增§2.6，落实ProductLevel、ProjectMembership、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential的审批主体、生命周期、人机责任和工程验证接口；明确平台等级审批不得从项目Owner身份推导，未指定审批人/资格Issuer时保持PENDING_AUTHORITY/HOLD。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -7414,5 +7413,4 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 - **V1.43（2026-12-20）：** 依据MHKA-00 §2.1、MHKA-02 §15.4、SECURITY_ACCESS_CONTRACT §14及Owner 2026-12-16岗位—权责—账户正式决策，分离项目归属、管理授权与内容活动身份；修正P1发布责任表达和11.6.5角色矩阵。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
-- **V1.44（2026-12-20，四类身份与资格生命周期首轮补充，现由V1.45吸收整合）：** 在§2.6补充ProductLevel、ProjectMembership、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential的审批生命周期及机器/Agent/人员职责接口，并在附录D记录Owner/管理权限规则；该轮为过渡性补充。V1.45已将其有效内容回归原有§1.2、§2.3、§5.2、§11.6.5，删除平行§2.6和重复规范段，V1.44不再作为现行结构依据。
-- **V1.45（2026-12-20，身份与审批关系原架构定点整合）：** 将此前新增的四类身份/资格生命周期规则吸收到原第1章§1.2统一工程边界、§5.2统一技术实现合同及§3.4 Admin §11.6.5责任矩阵；将§2.3收敛为统一身份合同的上下文映射；删除平行§2.6及附录D中重复的V1.43规范性规则段。更新§0.4稳定条款索引，统一引用SECURITY_ACCESS_CONTRACT §12、§14。保留原Mapping/KNO/稳定ID及工程HOLD；仅修改架构施工图文档，不修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
+- **V1.45（2026-12-20，身份与审批关系原架构定点整合）：** 在原第1章§1.2统一工程边界、§2.3请求上下文映射、§5.2统一技术实现合同及§3.4 Admin §11.6.5责任矩阵中统一落实身份、资格、授权和人机责任的工程约束；更新§0.4稳定条款索引，统一引用SECURITY_ACCESS_CONTRACT §12、§14。保留原Mapping/KNO/稳定ID及工程HOLD；仅修改架构施工图文档，不修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。

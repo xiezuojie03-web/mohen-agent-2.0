@@ -98,5 +98,3 @@
 
 
 - **2026-12-20身份与审批关系唯一权威：** `specs/SECURITY_ACCESS_CONTRACT.md` §12、§14定义ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential及其审批/授权/生命周期规则；MHKA-00 §2.1定义治理权归属、Owner保留权与人机责任原则；MHKA-02 §15.4只定义用户可理解的产品体验表达。B3 §1.2、§2.3、§5.2、§11.6.5及Admin规范§3—§6、§9.2—§9.4（文件名保留V1.1，正文V1.4）是派生工程映射，不另建身份/审批真源。四类身份不相互推导；未指定Approver/Issuer时PENDING_AUTHORITY/HOLD；Agent/机器不构成独立治理审批主体。上述均为设计合同，不表示工程已实现。
-- **历史执行记录：** `tasks/results/MAB/MAB_平台身份用户等级管理审批与机器Agent职责统一架构合同补充报告_20261220_V1.0.md`仅保留为2026-12-20专项核验/补充过程记录，不是现行身份权限合同权威源。
-- 本专项收口报告：`tasks/results/MAB/MAB_平台身份用户等级管理审批与机器Agent职责统一架构合同补充报告_20261220_V1.0.md`（四类身份关系、审批路径、人机责任矩阵、未解决审批主体和工程限制）。

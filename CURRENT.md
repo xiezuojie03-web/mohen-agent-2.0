@@ -10,7 +10,7 @@
 - MAB第五步分类与成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.2。
 - 执行协议：tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md V0.7。
 - 唯一308项策略表：tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv。
-- B3唯一工程设计依据：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前正文V1.44。
+- B3唯一工程设计依据：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md，当前正文V1.45。
 - G1/G2准出矩阵：tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md，当前正文V1.9。
 
 ## MAB第五步当前状态
@@ -62,6 +62,6 @@
 - 治理权归属、Owner保留权及人类/Agent/机器责任原则：`governance/mhka/MHKA-00_Governance_Charter.md` §2.1。
 - 产品体验呈现：`governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §15.4。
 - 工程派生映射：B3 §1.2、§2.3、§5.2、§11.6.5；Admin技术规范§3—§6、§9.2—§9.4。
-- 原新增平行章节已吸收到上述既有章节并删除；上一轮专项报告保留为历史执行记录，不再列为权威合同。
+- 身份、等级、成员关系、管理授权、审核资格及审批生命周期统一以SECURITY_ACCESS_CONTRACT §12、§14为准；其他文件仅承担治理原则、产品体验或工程映射职责。
 - ProductLevel Approver及专业Credential Issuer仍须由对应政策正式指定；未指定时相关人工申请/资格认定保持PENDING_AUTHORITY/HOLD。相关Schema/API/RLS/GRANT/真实UI与E2E实现未因本次文档整合而视为完成。
 - G1/G2原有工作包数量、闭环状态及HOLD均不变；未启动G3、第三阶段或STC-06施工。
