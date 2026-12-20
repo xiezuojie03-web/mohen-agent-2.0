@@ -9953,3 +9953,5 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 状态同步：准出矩阵更新V1.8；CURRENT、AUTHORITY_INDEX同步当前断点和报告入口。
 - 执行边界：未运行测试/E2E；未连接或查询当前生产数据库；未修改业务代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动G3、第三阶段或STC-06施工。
 - 下一动作：等待Owner对WP-G1-02 D1—D7及ADM-004规则作出决定；待适当授权后由STC-03/06取得当前生产数据证据并完成WP-G1-08历史身份映射。不得以本轮局部成果宣告G1/G2组级完成。
+
+- GitHub实质成果提交SHA：ee930b1099417ffadc7d37f85467609de7b0f12e；随后状态镜像同步提交记录于CURRENT/AUTHORITY_INDEX/progress。
