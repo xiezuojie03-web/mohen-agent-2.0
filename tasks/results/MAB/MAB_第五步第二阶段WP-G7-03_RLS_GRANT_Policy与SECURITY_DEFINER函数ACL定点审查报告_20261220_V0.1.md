@@ -1,10 +1,10 @@
 # 墨痕2.0｜MAB第五步第二阶段 WP-G7-03｜RLS、GRANT、Policy与SECURITY DEFINER函数ACL定点审查报告
 
-版本：V0.1｜日期：2026-12-20（UTC+8）
+版本：V0.2｜更新：2026-12-21（补充B3 V1.69继承影响判断，不重开工作包）
 起始main HEAD：28cfee4d9b515b99fd7145dfc7c8d4978e011a2b
 生产只读目标：Supabase项目 `mohen-cloud`（ref `fwrhxddcpkibsnmddcfl`，PostgreSQL 17.11）
 能力引用：STD-C01、STD-C06、STD-C11、STD-D04
-B3：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前正文V1.66，Blob SHA `0ce7f6157b9e40f040524374549b549f22c5bcdc`
+B3：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前正文V1.69，Blob SHA `d9ce91293b164bcd2b0a9fe0068c3b0a0d65baa9`；本报告原始审查基线为V1.66。
 策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`，Blob SHA `8c1fff38ab6f3100313ac20e60cb1adcdc72babb`
 
 ## 1. 准出结论
@@ -42,8 +42,8 @@ Mapping：AUTH-02、S-03、S-04。策略表中的原始能力分类、第三步�
 
 ### 2.3 设计依据充分性
 
-- B3 V1.66 §3.3 S-03/S-04：明确唯一D/L/G链、DirectorPlan、研究Snapshot、WorkRevision、CAS、SubmissionSnapshot与精确Revision关系。
-- B3 V1.66 §13.5.2（数据库权限矩阵及逐表准出模板）：明确每张表必须核验RLS enabled/forced、Policy角色及表达式、Schema USAGE、表级权限、函数EXECUTE与Owner、调用Route/Repository、Owner正反例、跨Owner/Project/禁用账户/撤权负例；SECURITY DEFINER必须核验固定search_path、PUBLIC默认EXECUTE、调用者身份派生和输入对象范围。
+- B3 V1.69 §3.3 S-03/S-04：明确唯一D/L/G链、DirectorPlan、研究Snapshot、WorkRevision、CAS、SubmissionSnapshot与精确Revision关系（本包对应条款在V1.66时已具备，后续V1.67—V1.69未改变该业务链定义）。
+- B3 V1.69 §13.5.2（数据库权限矩阵及逐表准出模板）：明确每张表必须核验RLS enabled/forced、Policy角色及表达式、Schema USAGE、表级权限、函数EXECUTE与Owner、调用Route/Repository、Owner正反例、跨Owner/Project/禁用账户/撤权负例；SECURITY DEFINER必须核验固定search_path、PUBLIC默认EXECUTE、调用者身份派生和输入对象范围。
 - B3 §13.5.2同时明确：普通Runtime不得通过宽泛表权限绕过对象范围；Policy必须同时覆盖USING与WITH CHECK；专业Gate/Execution/Operator角色不得相互复制权限；生产安全修复需STC-00专业责任和独立工程授权。
 - SECURITY_ACCESS_CONTRACT §12、§14：可信Session派生主体，权限必须结合Account/Principal、Project、Owner、有效Membership/Grant、对象、动作与时点；Owner不自动等同管理岗位；Agent/机器不能冒充人类Actor或专业签发人。
 - API_TOOL_CONTRACT §10.5仅承载API传输与回读表达，不覆盖上述数据库权限语义。
@@ -201,3 +201,14 @@ Schema USAGE：
 - 没有修改任何生产权限、数据库对象、代码或部署。
 
 **最终状态：READY_WITH_LIMITATIONS。** 本阶段依据工作已闭环；真实Runtime身份、生产函数调用情况、RLS/GRANT/Policy修复和生产正反向验证属于后续STC工程施工/验收限制。当前没有需要Owner作出的产品决策；技术结论由本包按现有B3和专业合同给出。
+
+
+## 7. B3 V1.69后续增量继承核对（2026-12-21）
+
+本包原始审查基线为B3 V1.66；当前唯一B3已更新至V1.69。按B3尾部增量记录逐项核对：
+
+1. **V1.67（Storage/备份/恢复）：** 更新既有§11.8.7.2，涉及Storage Bucket versioning/lifecycle、对象key/size与SHA、Storage Migration Ledger来源、WAL及备份恢复边界。该增量不改变本包五张Studio目标表和五个目标函数的RLS/GRANT/ACL事实；Storage对象与备份由WP-G7-04负责。该项不构成本包重开条件。
+2. **V1.68（Runtime/Cloud Executor）：** 在既有§13.5、§13.6.1、§13.8补充Cloud Control独立身份、`control.production_runs`最小claim/hold/read权限、Producer/Private Worker/Gate身份隔离及只读`DATABASE_URL`边界。此增量与本包数据库权限/函数ACL方法论直接相关，但Cloud Control对象不在本包五张Studio目标表范围内。WP-G7-05已核实`control.production_runs` RLS enabled、仅GateSigner SELECT、没有合格最小写角色或受控claim/hold函数，父控制面仍通过通用`queryRows`/`DATABASE_URL`执行DML；因此V1.68新增设计缺口已由WP-G7-05明确承接，不能把本包五函数ACL核验误读为Cloud Control ACL已完成。
+3. **V1.69（Vercel部署源包）：** 更新既有§13.8，增加CLI source package、`.gitignore/.vercelignore`、敏感目录allowlist/denylist与部署后完整文件树验收。该增量不改变数据库表RLS/GRANT或函数`proacl`事实；部署源包安全由WP-G7-06负责，保持独立HOLD。
+
+**继承结论：** 本包原五张Studio表、五个SECURITY DEFINER函数及其调用者校验差异结论继续有效；B3 V1.68新增Cloud Control控制面缺口已由WP-G7-05提供对象级证据和责任承接。G7-03仍为`READY_WITH_LIMITATIONS`，不重开工作包、不执行生产权限修改、不将生产安全判为PASS。

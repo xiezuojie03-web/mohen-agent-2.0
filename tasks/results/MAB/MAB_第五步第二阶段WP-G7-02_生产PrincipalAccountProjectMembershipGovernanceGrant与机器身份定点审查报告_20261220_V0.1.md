@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段 WP-G7-02｜生产Principal/Account/ProjectMembership/GovernanceGrant与机器身份定点审查报告
 
-版本：V0.1｜日期：2026-12-20（UTC+8）
+版本：V0.2｜更新：2026-12-21（仅定点纠正308策略边界与B3版本继承）
 起始main HEAD：bcda539776bd8ff05366308ea6519d490a8abaea
 能力引用：GL-014、ADM-018、ADM-021、ADM-030、XWK-014、XWK-016；XWK-014仅核平台Principal/Role底座，G6负责Personal消费者端重验。
 
@@ -8,12 +8,12 @@
 
 **WP-G7-02：READY_WITH_LIMITATIONS。** 当前架构权威已经明确Owner、管理角色/岗位、内容使用者、用户等级、Reviewer/Gate凭证及机器/Agent身份的分离；本包没有重新讨论或重写身份架构，而是以现行合同审查当前main代码与生产身份数据。发现当前生产数据和权限代码仍大量依赖旧`public.users.roles[]`，Principal映射不完整，ProjectMembership/GovernanceGrant无生产记录，且Operator仍存在跨Owner通用访问旁路。Gate Reviewer与机器Service Credential虽有真实记录，但账户到Principal映射不完整，部分有效期状态与active标志不一致。
 
-设计依据及整改边界已经明确，可准入后续定点工程整改；**当前生产身份/授权链不能据此认定为PASS**。本包不修改代码、Schema、Migration、RLS、GRANT或生产数据。
+本包确认的平台级身份架构合同可用于解释生产差异，但**不等于六项能力已完成能力级B3设计审查，也不构成工程整改准入**。308项策略表中GL-014、ADM-018、ADM-021、ADM-030、XWK-014、XWK-016仍全部为第6类“生产证据HOLD”；原步骤1.4记录均未准入A/B/C工程整改。G7-02在这些能力上的代码/数据发现只作为生产事实和技术差异证据保留，不改变七类主分类、不新增工程任务、不授权生产动作。六项能力逐项边界见§4.1。本包不修改代码、Schema、Migration、RLS、GRANT或生产数据。
 
 ## 2. 现行权威设计依据
 
 - `specs/SECURITY_ACCESS_CONTRACT.md` §12、§14.1—§14.5：Owner是项目所有权/最高治理权，不是日常管理岗位；ManagementRole/Position是管理岗位标签，实际权限必须来自可追溯GovernanceGrant；ContentUser/Creator是内容活动身份；ProductLevel独立；ReviewerCredential与GateCredential独立；Machine/Agent身份独立，不得冒充人类审批者。
-- B3 V1.66 §1.2、§2.3、§5.2、§11.6.4—§11.6.6：Account/Principal、Owner、管理授权、ProjectMembership、Gate/Reviewer与机器身份边界。
+- B3当前唯一版本V1.69（Blob SHA `d9ce91293b164bcd2b0a9fe0068c3b0a0d65baa9`）§1.2、§2.3、§5.2、§11.6.4—§11.6.6：Account/Principal、Owner、管理授权、ProjectMembership、Gate/Reviewer与机器身份边界。相关身份治理修订V1.43、V1.45、V1.46已包含在V1.66之前；V1.67—V1.69后续增量分别属于Storage/备份、Cloud Control/Runtime及部署源包，不推翻本包已核验的Account/Principal/Owner/Grant事实。V1.68新增Cloud Control机器身份属于WP-G7-05控制面核验边界，本包不宣称已验证该运行连接身份。
 - `tasks/results/MAB/MAB_第五步第二阶段平台Owner管理角色内容使用者统一治理专项报告_20261220_V1.0.md`（正文V1.1）：Owner/管理角色/岗位/内容使用者/用户等级/机器Agent职责已统一。
 - 308项策略表V0.2与第四步权限安全能力映射V1.0：GL-014、ADM-018、ADM-021、ADM-030、XWK-014、XWK-016均为既有能力，不新增Mapping或能力ID。
 
@@ -64,6 +64,8 @@
 
 ## 4. 六项能力逐项判断
 
+**下表是G7-02生产事实与技术差异观察，不是308项七类主分类、能力级B3审查结论或工程整改准入。** 对应能力的正式分类及步骤1.4处置，以308项策略总表V0.2和原准入记录为准。
+
 | 能力ID | 结论 | 主要差异 |
 |---|---|---|
 | GL-014 | PARTIAL / HOLD | Account→Principal仅4/11；Owner映射31/35；Session仍携带旧角色数组 |
@@ -73,7 +75,20 @@
 | XWK-014 | PARTIAL / HOLD | G6 Personal消费端设计已完成；平台身份/Grant/跨面复核基础记录缺失 |
 | XWK-016 | NOT_IMPLEMENTED_WITH_LEGACY_BYPASS | 多角色数组按any-of授权，缺少按请求激活/验证的角色上下文 |
 
-## 5. KEEP / ADAPT / ADD / 不准入
+### 4.1 与308项策略表及步骤1.4准入的最终对齐
+
+| 能力ID | 308项最终主分类 | 步骤1.4准入状态 | 本次G7-02发现的效力 |
+|---|---|---|---|
+| GL-014 | 第6类：生产证据HOLD | `HOLD_PRODUCTION_EVIDENCE_ONLY_KEEP_CLASS_6_NO_PRODUCTION_ACTION` | 仅作为生产身份/Account/Principal/Session证据；不转为设计补充或工程缺陷 |
+| ADM-018 | 第6类：生产证据HOLD | `KEEP_PRODUCTION_EVIDENCE_HOLD_NO_NEW_TASK` | 保留Operator旁路等生产事实；不新增A/B/C工程任务 |
+| ADM-021 | 第6类：生产证据HOLD | `KEEP_PRODUCTION_EVIDENCE_HOLD_NO_NEW_TASK` | 保留Membership/Grant与旧角色数组事实；不新增A/B/C工程任务 |
+| ADM-030 | 第6类：生产证据HOLD | `KEEP_PRODUCTION_EVIDENCE_HOLD_NO_NEW_TASK` | 保留多角色/ActiveRole证据缺口；不新增A/B/C工程任务 |
+| XWK-014 | 第6类：生产证据HOLD | `HOLD_PRODUCTION_EVIDENCE_NOT_VERIFIED` | G7仅核平台Principal/Role底座；G6仍负责Personal消费者端；不准入A/B/C整改 |
+| XWK-016 | 第6类：生产证据HOLD | `HOLD_PRODUCTION_EVIDENCE_ONLY_NO_A_B_C_ADMISSION_KEEP_CLASS_6` | 保留多角色授权/撤销链未证实；不准入A/B/C整改 |
+
+上述六项的`current_professional_design_basis`、`current_B3_stable_clause_id`及`current_B3_current_version`在策略表中仍为空，`design_coverage_and_gap`仍为“未完成能力级B3审查”。B3 V1.69的通用身份架构条款是平台级约束，不得回填成这六项已完成的能力级B3审查，也不得据此把第6类转为第5类。
+
+## 5. 技术观察、潜在方向与当前不准入边界
 
 ### KEEP
 - Owner继续由Project所有权字段表达，不把Owner改造成日常管理岗位。
@@ -82,8 +97,9 @@
 - `control.gate_reviewer_bindings`与`control.gate_service_credentials`分别表达Gate Reviewer凭证和机器服务凭证；不得与管理Grant混同。
 - `producer-identity.mjs`的数据库实际连接身份检查模式；运行会话证据由WP-G7-05核验。
 
-### ADAPT
-- 所有敏感请求先从可信Session/Account解析Verified Principal；无映射、映射冲突或账户禁用时默认拒绝，不回退到Account ID作为Principal。
+### ADAPT（技术方向记录，不构成当前准入）
+
+以下内容保留为平台级技术差异和未来可能需要核验的方向；不形成当前A/B/C整改任务。只有未来出现新的原始生产证据、策略表正式调整并取得相应阶段授权后，才可重新判断其工程处置。- 所有敏感请求先从可信Session/Account解析Verified Principal；无映射、映射冲突或账户禁用时默认拒绝，不回退到Account ID作为Principal。
 - 逐步停止用`public.users.roles[]`直接授予Operator/Reviewer通用权限；管理行为必须按Grant的资源、动作、用途、范围、有效期、签发者、撤销状态逐次判定。
 - 将Operator跨Owner旁路替换为明确Grant校验；Owner本人管理也必须使用Owner可授予的明确管理权限，不因Owner身份自动获得所有日常管理岗位。
 - 补齐ProjectMembership/GovernanceGrant签发、审批、撤销、过期、审计和并发版本控制服务；当前模块只有读取/部分撤销，不等于完整治理链。
@@ -92,7 +108,7 @@
 - ProductLevel、ReviewerCredential、GateCredential、ManagementRole、ContentUser、Machine/Agent分别建模；不以旧角色数组互相替代。
 - 为多角色用户建立每次请求的明确RoleContext/ActiveRole，验证该角色在当前资源、动作和Grant范围内有效；角色切换必须有审计与即时撤权机制。
 
-### ADD
+### ADD（架构约束记录，不形成新增工程任务）
 - 不新增平行身份库、第二套Owner体系、直接Mapping或新能力ID；优先补齐现有Principal/Account/Membership/Grant/AccessEvent模型及其调用合同。
 - 如现有GovernanceGrant表缺少明确authority_ref、delegation边界或Grant签发证据，先由G7-03对Schema/约束/权限差异形成定点准入，不在本包自行新增字段或Migration。
 
@@ -106,6 +122,8 @@
 - 未经授权修改用户/Owner/Principal映射、Membership、Grant、ReviewerBinding或ServiceCredential生产数据。
 
 ## 6. 专业责任与验收标准
+
+以下责任和验收条件只描述未来在取得独立授权后需要满足的专业边界；不解除六项能力的第6类HOLD，也不授权本阶段采集生产身份数据或实施工程整改。
 
 - Owner：项目所有权与管理Grant签发/委托边界；不替代Reviewer/Gate凭证签发。
 - 平台身份专业责任：Account/Principal/Session/ActiveRole/AccountStatus。
@@ -130,6 +148,15 @@
 
 反向复核确认：未把Owner当管理角色；未把Project Owner字段误当ProjectMembership；未把Gate Reviewer Binding/Service Credential当GovernanceGrant；未把Reviewer标签当Gate凭证；未把机器DB角色当人类审批者；未把4个Principal映射推广为全体账户已映射；未把31/35 Owner映射推广为所有Project均可用；未把active=true覆盖valid_until；未把角色数组any-of授权描述成ActiveRole；未因Grant表为空而声称系统默认拒绝已经落实（实际Operator旁路仍存在）。
 
-**最终状态：READY_WITH_LIMITATIONS。** 当前架构合同足以作为整改依据，但生产身份映射、Grant/Membership数据与签发服务、请求级ActiveRole、Operator旁路、Gate凭证Principal绑定及有效期清理尚未达到生产验收。需要STC按本报告定点整改并由G7复核；本包不执行整改。
+**最终状态：READY_WITH_LIMITATIONS（本包状态不变）。** G7-02生产核验事实与技术差异记录完整；六项能力仍按308项策略表保持第6类生产证据HOLD，当前不准入A/B/C工程整改。平台级身份架构合同可作为后续专业核验的通用约束，但不能替代六项能力级B3审查。Operator旁路、Principal映射、Membership/Grant、ActiveRole及Gate凭证差异作为已取得证据保留；本报告不授权STC施工、生产数据处理或生产权限变更。未来只有在新增证据足以改变能力级判定、策略表经正式更新且取得相应授权后，才重新确定处置路径。
 
 本包未修改代码/API/Schema/Migration/RLS/GRANT/生产身份数据；未读取个人隐私字段、凭证Token或Secret；未创建/撤销任何Grant/ReviewerBinding/ServiceCredential；未部署；未启动第三阶段或STC交接。
+
+
+## 8. 本次定点纠正记录（2026-12-21）
+
+- 原V0.1第1节“设计依据及整改边界已经明确，可准入后续定点工程整改”容易被误读为六项能力取得A/B/C整改准入；现明确改为“生产事实与技术差异证据”，不改变第6类HOLD。
+- 原V0.1第2节B3 V1.66引用更新为当前唯一B3 V1.69，并区分平台级身份架构约束与六项能力级B3审查状态。
+- 原V0.1第4节六项技术观察保留，不改写生产数据事实；新增308策略表与步骤1.4准入逐项对齐表。
+- 308项策略总表V0.2不修改；六项能力分类、准入字段及生产证据状态均保持原值。
+- 本次仅做文档语义纠偏与权威引用同步；未重做G7、未重做308项审计、未启动第三阶段、未修改任何生产系统或工程实现。

@@ -112,7 +112,7 @@
 
 **当前生产证据：** 2026-12-20 17:54（UTC+8）Supabase生产只读核验事实见WP-G1-08 V0.4、G2 V0.4、组级审查V0.4及准出矩阵V2.3。未将只读事实解释为工程PASS。
 
-**下一任务：** MAB第五步第三阶段独立复核、成果完整性核对与一次性交付准备，按PLAN V6.21 §4.2的3.1—3.4执行。第三阶段独立Reviewer须与成果编制责任分离；未取得独立签署前不得宣布第三阶段完成或向STC正式交付。
+**当前状态：** 第二阶段40/40工作包完成；G7-02策略边界纠偏、ADM-030引用修正及B3 V1.69六包继承核对已完成，见全局报告V0.2。第三阶段尚未启动；候选输入集已准备好，但须待Owner另行授权，并由与成果编制责任分离的独立Reviewer执行3.1—3.4。未取得独立签署前不得宣布第三阶段完成或向STC正式交付。
 
 **阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.21 §4.2及成果标准V1.3 §10.2/§10.7。
 
@@ -133,11 +133,11 @@
 
 - **2026-12-20身份与审批关系唯一权威：** `specs/SECURITY_ACCESS_CONTRACT.md` §12、§14定义ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential及其审批/授权/生命周期规则；MHKA-00 §2.1定义治理权归属、Owner保留权与人机责任原则；MHKA-02 §15.4只定义用户可理解的产品体验表达。B3 §1.2、§2.3、§5.2、§11.6.5及Admin规范§3—§6、§9.2—§9.4（文件名保留V1.1，正文V1.4）是派生工程映射，不另建身份/审批真源。四类身份不相互推导；连续普通审批节点去重唯一语义见SECURITY_ACCESS_CONTRACT §14.3.1，API响应见API_TOOL_CONTRACT §10.5.1，B3/Admin文件仅作派生施工映射；未指定Approver/Issuer、最高节点Grant无效或审计链不完整时PENDING_AUTHORITY/HOLD；Agent/机器不构成独立治理审批主体。上述均为设计合同，不表示工程已实现。
 - G7数据库/权限/Runtime身份/部署安全范围核定：`tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md`（正文V0.3；六个工作包全部READY_WITH_LIMITATIONS，6/6完成；10项既有能力引用，XWK-014跨G6/G7分责；生产与部署安全限制保留）。
-- 第二阶段G1—G7全局证据限制汇总与跨组完整性核对：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`（PASS_WITH_LIMITATIONS；G1—G7共40/40工作包准出；308项能力ID唯一；全局限制、共享对象、责任与依赖已汇总；执行方核对不替代第三阶段独立Reviewer签署）。
-- WP-G7-02生产Principal/Account/ProjectMembership/GovernanceGrant与机器身份定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；6项能力；Principal映射4/11、Project Owner映射31/35、Membership/Grant 0行；旧roles[]/Operator跨Owner旁路；Gate凭证有效期与Principal映射限制）。
+- 第二阶段G1—G7全局证据限制汇总与跨组完整性核对：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`（当前正文V0.2；PASS_WITH_LIMITATIONS；40/40工作包；补充纠正G7-02六项第6类能力准入边界、ADM-030引用及B3 V1.69六包继承核对；第三阶段尚未启动）。
+- WP-G7-02生产Principal/Account/ProjectMembership/GovernanceGrant与机器身份定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md`（当前正文V0.2；READY_WITH_LIMITATIONS；六项能力生产事实保留；六项仍第6类HOLD，不准入A/B/C整改；Principal映射4/11、Owner映射31/35、Membership/Grant 0行；旧roles[]/Operator旁路及Gate凭证限制）。
 - WP-G7-01 Migration目录/生产账本/Schema来源对账：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-01_Migration目录账本与生产Schema来源对账报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；main 126 SQL/生产ledger 50/精确匹配19/file-only 107/ledger-only 31；七个重点M5与三份Personal Migration均未登记、来源未决；未执行生产Migration）。
 
-- WP-G7-03 RLS/GRANT/Policy与SECURITY DEFINER函数ACL定点审查报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-03_RLS_GRANT_Policy与SECURITY_DEFINER函数ACL定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；生产mohen-cloud五张目标Studio表RLS/FORCE均OFF、Policy存在但不生效；app_runtime无直接表CRUD、Gate Authority仅对studio.work_revisions有SELECT；五个目标SECURITY DEFINER函数proacl NULL且PUBLIC EXECUTE有效，anon/auth无studio Schema USAGE；apply_execution_control具DB Actor/Owner校验，其余函数未见等价调用者绑定；B3 V1.66 §13.5.2设计充分，无需平行规范；Runtime身份依赖WP-G7-05）。
+- WP-G7-03 RLS/GRANT/Policy与SECURITY DEFINER函数ACL定点审查报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-03_RLS_GRANT_Policy与SECURITY_DEFINER函数ACL定点审查报告_20261220_V0.1.md`（当前正文V0.2；READY_WITH_LIMITATIONS；原五张Studio表/五函数结论保持；已补充B3 V1.68 Cloud Control最小写边界与G7-05责任承接，Cloud Control无合格最小写角色/受控函数仍为限制）。
 
 - WP-G7-04 Storage原件、对象映射与备份恢复定点审查报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-04_Storage原件对象映射与备份恢复定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；mohen-private-originals private/versioning DISABLED/lifecycle NULL；91条verified中8条匹配Bucket对象key+size、83条无Bucket对象匹配；8个对象无SHA metadata，仅ETag；Storage表RLS enabled/0 Policy、service_role BYPASSRLS；历史DB恢复演练不覆盖Storage字节，异盘备份/当前托管Restore Point未验证；B3原§11.8.7.2刷新至V1.67；不上传/删除/恢复原件，不改变Owner存储决策）。
 

@@ -1,6 +1,6 @@
 # 墨痕 2.0｜MAB第五步第一阶段步骤1.4｜第一百六十二批 ADM-030/031 两项施工准入核验报告
 
-> 日期：2026-12-18（UTC+8）｜仓库：`xiezuojie03-web/mohen-agent-2.0`｜分支：`main`
+> 日期：2026-12-18（UTC+8；2026-12-21引用纠正）｜报告版本：V0.2｜仓库：`xiezuojie03-web/mohen-agent-2.0`｜分支：`main`
 > 两项属于Owner/Reviewer/Operator/专业Gate身份与责任隔离域，按能力ID分别裁决。ADM-031的专业Gate服务不能借用作品EditorialDecision接口。
 
 ## 一、任务与基线
@@ -9,7 +9,8 @@
 - 起始main HEAD：`48c25ac99e9b03ed31e65fa3da92407808420708`。
 - 能力：ADM-030｜单Owner多角色隔离；ADM-031｜运营审核与知识Gate分离。
 - 计数：195/308 → 197/308。
-- 分类依据：`MAB_六项B3设计依据分类冲突定点复核与统一裁决报告_20261215_V0.2.md` Blob `d8c323319925dca6554a87a22e3d4657b68a6186`；该报告L56—67明确109条independent_gate记录存在Reviewer身份错误，且B3设计已完整。
+- **ADM-030分类依据：** `tasks/results/MAB/MAB_第四步全平台补充_第二批A_权限安全能力映射与审查明细_20261214_V1.0.md` §4.1 ADM-030，Blob `1ab3ecf8dfa84a05448890d33ce230ac288ac54b`；正式分类为第6类生产证据HOLD，步骤1.4准入为`KEEP_PRODUCTION_EVIDENCE_HOLD_NO_NEW_TASK`。
+- **ADM-031分类依据：** `MAB_六项B3设计依据分类冲突定点复核与统一裁决报告_20261215_V0.2.md`，Blob `d0463abe6784a39f38703b4cb3d66f336cdb04a0`；该报告范围仅含ADM-012、ADM-031、WAT-011、XWK-015、XWK-017、XWK-020，不含ADM-030。其第5类裁决只适用于ADM-031，不得回用于ADM-030。
 - B3依据：V1.42 §3.5 A-03、§11.6.14；SECURITY_ACCESS_CONTRACT §12.3；API_TOOL_CONTRACT §10.5；PERSISTENCE_BINDING_CONTRACT §6.3。
 - 关键现有源：`control.gate_candidates`、`control.gate_reviewer_bindings`、`control.gate_audits`、`control.qualification_current`、`control.gate_service_credentials`。
 
@@ -42,3 +43,8 @@
 - 计数：197/308。
 - 下一项：`ADM-001`，按唯一策略总表原始行序继续。
 - 报告路径：`tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百六十二批2项施工准入核验报告_20261218_V0.1.md`。
+
+
+## 纠正记录（2026-12-21）
+
+原V0.1将六项B3分类冲突报告误作为ADM-030分类依据；该报告范围不含ADM-030。现已将ADM-030分类依据纠正为第四步权限安全能力映射明细§4.1，并将六项冲突报告仅保留为ADM-031的分类依据。ADM-030原第6类生产证据HOLD及`KEEP_PRODUCTION_EVIDENCE_HOLD_NO_NEW_TASK`准入状态不变；ADM-031原第5类与B线准入状态不变。本次仅纠正引用追溯，不重审两项能力、不改变策略表、不新增工程任务。
