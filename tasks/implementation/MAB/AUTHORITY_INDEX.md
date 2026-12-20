@@ -28,7 +28,7 @@
 - 第一阶段原始正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.0.md`（历史原始证据）。
 - 第一阶段当前正式收口报告：`tasks/results/MAB/MAB_第五步第一阶段正式收口验收报告_20261219_V1.1.md`（技术独立验收PASS_WITH_LIMITATIONS；Owner已接受遗留限制，第一阶段正式收口。第6节现行任务组织规则已按PLAN V6.18更正为G1—G7及组内定点工作包；其余A/B/C历史统计、处理轨迹和验收证据保留，不构成第二阶段任务分类或组织方式）。
 - 第二阶段启动与首批定点依据报告：`tasks/results/MAB/MAB_第五步第二阶段启动及首批工程定点依据编制报告_20261219_V0.1.md`（正文V0.4；保留首批原始核验记录）。
-- G1/G2按成果标准V1.2逐工作包准出核验及共享对象唯一登记：`tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md`（当前正文V1.8；G1 32项全部映射；WP-G1-01、WP-G1-03已完成本阶段批次闭环，状态READY_WITH_LIMITATIONS；WP-G1-02、WP-G1-08为HOLD，其余包状态见矩阵；G2唯一WP-G1G2-02为READY_WITH_LIMITATIONS；ADM-004仅对明确保留给Owner的具体事项HOLD；含G1/G2共享对象登记及对象级依赖表。该报告为当前准出矩阵，不替代原工作包报告）。
+- G1/G2按成果标准V1.2逐工作包准出核验及共享对象唯一登记：`tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md`（当前正文V1.9；G1 32项全部映射；WP-G1-01、WP-G1-03已完成本阶段批次闭环，状态READY_WITH_LIMITATIONS；WP-G1-02、WP-G1-08为HOLD，其余包状态见矩阵；G2唯一WP-G1G2-02为READY_WITH_LIMITATIONS；ADM-004仅对明确保留给Owner的具体事项HOLD；含G1/G2共享对象登记及对象级依赖表。该报告为当前准出矩阵，不替代原工作包报告）。
 - WP-G1-07本阶段必做事项复核与第七批闭环：tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md（确认13类Asset真源/Revision/CAS/引用/UseEvent和L1阅读笔记物化已存在；Studio浏览/观察编辑/补证Task快照透传/研究成果主动归档差异已有定点整改依据，READY_WITH_LIMITATIONS）。
 - WP-G1-06本阶段必做事项复核与第六批闭环：tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md（确认G5 L5与Owner/Project G0—G4检索资格边界充分；独立只读入口及结构化缺口投影差异有精确整改依据，READY_WITH_LIMITATIONS）。
 - WP-G1-05本阶段必做事项复核与第五批闭环：`tasks/results/MAB/MAB_第五步第二阶段WP-G1-05本阶段必做事项复核与第五批闭环报告_20261220_V0.1.md`（确认受限来源选择/获取/登记链、九动作权利真源和Studio手动上传/权利矩阵缺口已有定点整改依据，READY_WITH_LIMITATIONS）。
