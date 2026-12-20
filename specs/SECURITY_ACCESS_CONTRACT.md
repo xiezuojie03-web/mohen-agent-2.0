@@ -339,3 +339,70 @@ Owner保留项目所有权转移、管理Grant授予/调整/收回、转授权�
 本节是当前统一设计合同，不表示Admin UI、API、Grant数据模型、RLS/GRANT、会话撤权或生产审计已经完整实现。工程落地仍须按MHKA-05及API/PERSISTENCE合同和独立授权施工。
 
 来源：MHKA-00 §2.1；MHKA-02 §15.4；Owner 2026-12-16岗位—权责—账户正式决策；B3 §11.6.4—§11.6.6。
+
+
+## 15｜四类身份与资格的生命周期及人机责任合同
+
+四类身份/资格并列独立，可由同一自然人兼任，但不得自动推导：ProductLevel是平台账户级产品能力上限；ProjectMembership/ProjectRole是具体项目成员关系；ManagementRole是职责岗位，GovernanceGrant才是实际治理权限；ReviewerCredential与GateCredential分别是作品审核和专业Gate资格。它们不是用户等级晋升链。
+
+### 15.1 产生条件、审批主体与正式记录
+
+| 对象 | 产生条件与申请主体 | 审批主体 | 正式记录与生效 |
+|---|---|---|---|
+| ProductLevel | 本人申请目标能力；活跃账户默认reader；explorer/creator可按平台政策申请，不要求逐级晋升 | 平台政策指定的ProductLevel Approver；政策明示的确定性规则可自动批准 | ProductLevelDecision、政策版本、理由、决定主体和时间；写入并回读后生效 |
+| ProjectMembership | Owner/有效成员管理者邀请并由用户接受，或本人申请加入 | Project Owner或持有效membership.approve Grant者 | Membership、Invite/Acceptance/Decision事件；状态ACTIVE并回读后生效 |
+| ManagementRole/GovernanceGrant | Owner任命岗位并确定最小权限范围 | Owner，或Owner明确授权且不超委托上限的GrantIssuer | RoleAssignment与独立GovernanceGrant；写入并回读后生效 |
+| ReviewerCredential | 自然人申请特定作品审核范围并提交能力/独立性证据 | 对应政策指定的ReviewerCredentialIssuer | 资格决定、范围、期限、签发者及状态记录 |
+| GateCredential | 自然人申请指定Gate、对象类型、专业范围和用途的资格 | 对应Gate政策指定的GateCredentialIssuer | 独立资格记录；具体GateDecision另行签发 |
+
+平台ProductLevel审批是平台级职责。项目Owner、项目Operator和成员管理者不因项目身份取得等级审批权。平台政策须指定ProductLevel Approver并授予平台级Grant；未指定时人工申请进入PENDING_AUTHORITY/HOLD，不得默认交Owner或Agent补位。Reviewer/Gate资格Issuer也必须由对应专业政策明确指定；缺失时保持HOLD。
+
+### 15.2 生命周期与变更撤销
+
+1. ProductLevel：reader为活跃账户基础能力；explorer/creator按平台政策自助规则或人工审批。可直接申请政策允许的目标等级，不要求逐级晋升。降级、暂停、撤销按平台政策由指定主体或明确规则处理。申请中不得提前获得目标能力。
+2. ProjectMembership：邀请绑定Project、受邀主体、范围和期限；邀请须由用户接受。申请加入由Owner或有效membership.approve Grant持有人决定。成员主动退出立即失效；暂停、移除、撤销由Owner或有效成员管理Grant持有人执行。Membership状态至少区分PENDING、ACTIVE、SUSPENDED、LEFT、REVOKED、EXPIRED。成员变化后重新计算依赖其身份的权限。
+3. ManagementRole/GovernanceGrant：岗位名称不自动产生权限。Grant必须具名绑定Principal、issuer、authority_ref、Project/对象范围、allowed_actions、purpose、有效期、状态和撤销依据。Owner可明确授权GrantIssuer办理限定范围内的普通授权；只有原Grant明示delegation_allowed及动作/范围/期限上限时才允许转授权。不得自我授权、扩大范围或擅自二次转授。权限变更先撤旧范围再启新范围。
+4. ReviewerCredential/GateCredential：两种资格分别申请、认定、续期、暂停、缩小范围、撤销和到期。资格Issuer必须由对应政策指定；审核资格不授予发布权，Gate资格只适用于明确Gate及其对象/专业范围/用途。资格认定与对具体对象作出的ReviewerDecision/GateDecision是不同动作。
+5. 所有变更追加记录真实Actor、决定主体、授权来源、对象/范围、理由/证据、政策版本、时间和结果；到期自动失效。账户停用、Membership变化、Grant撤销、Credential失效后，敏感请求重新鉴权，旧Session/缓存不得继续授权。
+
+### 15.3 内容审核、Gate、发布与撤回
+
+Creator提交精确WorkRevision → 机器前置检查格式/完整性/来源/权利/版本 → Agent整理证据、提示风险并路由 → 独立Reviewer按有效ReviewerCredential作ReviewerDecision → 如适用，专业人员按GateCredential签发GateDecision → 获有效GovernanceGrant的Operator执行发布 → 写入并回读精确PublishedPointer → WATCH按当前purpose/consumer/scope/rights/Gate重新核验。
+
+作者不得审核自己的作品；Owner作为Creator同样不得自审。Reviewer/Operator兼任作者或存在利益冲突时必须回避。普通内容可按有效政策由同一管理人员兼任Reviewer与Publisher，但审核与发布必须分别留痕。专业Gate必须独立签发。OwnerReleaseConfirmation只在政策明确保留Owner责任时触发，不替代Reviewer或Gate。具备publication.revoke Grant的Operator可执行撤回；Owner保留事项及重大例外升级Owner。机器可按明确规则先阻断非法消费，但不得伪造人类撤回决定。
+
+### 15.4 机器、Agent与有权人员责任矩阵
+
+| 环节 | 机器 | Agent | 有权人员 |
+|---|---|---|---|
+| 申请信息检查 | 校验身份、账户、格式、必填项、重复请求 | 解释字段、提示缺项、协助提交 | 对异常/虚假材料作判断 |
+| 申请条件校验 | 按批准政策和版本执行确定性规则 | 解释条件、整理证据 | 处理例外、证据不足和政策未覆盖事项 |
+| 申请解释与材料整理 | 完整性检查 | 理解意图、选路径、汇总材料、提示冲突 | 要求补证、限定或拒绝 |
+| 等级及成员资格审批 | 仅在明确规则下自动批准/拒绝并记录 | 路由、解释结果 | 平台ProductLevel Approver；项目Owner/有效成员管理Grant持有人 |
+| 管理权限授予与撤销 | 校验授权链、范围、动作、期限、依赖；执行已批准操作 | 准备草案、提示越权和转授权风险 | Owner或明确授权的GrantIssuer |
+| Reviewer/Gate资格认定 | 校验材料、政策、范围、期限和冲突 | 汇总证据并路由 | ReviewerCredentialIssuer / GateCredentialIssuer |
+| 内容前置检查 | 格式、完整性、来源、权利、修订和依赖检查 | 解释Finding、组织补证 | 处理机器不能判定的例外 |
+| 内容审核与专业判断 | 规则检查、风险提示，不伪造人工决定 | 汇总证据、对照政策，不代签 | 独立Reviewer；具备资格的专业Gate人员 |
+| 正式发布与撤回 | 重验Grant/资格/修订，执行已批准动作并留痕 | 代表真实主体发起请求、解释结果 | 获授权Operator；Owner仅处理保留事项 |
+| 权限持续校验 | 每次敏感请求重验Account、Membership、Grant、Credential和撤权状态 | 提醒到期、解释影响、协助续期/撤销 | Owner、GrantIssuer或资格Issuer决定变更 |
+| 审计与异常追溯 | 追加不可覆盖Actor、authority_ref、对象、动作、版本、时间、结果；检测异常 | 检索、归纳时间线、解释差异 | 有权人员确认调查和处置 |
+
+机器执行规则不等于拥有治理决定权。Agent负责理解、解释、组织、建议、路由和代发起，不因代表用户或管理人员操作而取得其治理权限。所有代发起操作必须保留真实Principal、明确意图、有效委托/Grant、目标对象和动作；Agent不得成为Grant grantee、Reviewer或Gate签发人。需要人工判断的事项由对应政策指定且授权有效的人承担。
+
+### 15.5 四条审批路径
+
+```text
+ProductLevel：本人申请目标等级 → 机器校验账户/政策条件 → Agent解释与整理 → 平台ProductLevel Approver或明确自动规则决定 → ProductLevelDecision → 回读生效 → 按政策变更/降级/撤销。
+
+ProjectMembership：Owner/有效成员管理者邀请并由用户接受，或本人申请 → 机器核验主体/Project/邀请/期限 → Agent补证路由 → Owner或有效membership.approve持有人决定 → Membership/ProjectRole回读生效 → 本人退出或Owner/授权者暂停/移除/撤销。
+
+ManagementRole/GovernanceGrant：Owner任命岗位并拟定最小Grant → 机器校验issuer链/scope/actions/purpose/期限/转授权上限 → Agent说明影响并提交 → Owner或有效GrantIssuer决定 → RoleAssignment+Grant回读生效 → 按边界转授权/变更/撤销/到期。
+
+Reviewer/Gate资格：申请人提交证据 → 机器校验完整性/政策/范围/冲突 → Agent汇总路由 → 对应CredentialIssuer认定 → 独立Credential回读生效 → 资格复核/缩小/暂停/撤销/到期。
+```
+
+申请、审批、授权、执行是四个不同动作。记录写入或回读失败不得提前生效；审批主体未配置、授权链断裂、利益冲突、证据不足或审计失败时进入PENDING_AUTHORITY/HOLD并失败关闭。
+
+### 15.6 设计与工程状态边界
+
+本节为设计合同，不表示ProductLevelDecision、Membership邀请/申请、GovernanceGrant/转授权、Reviewer/Gate Credential、Admin流程、Session即时撤权或机器/Agent权限透传已实现。Schema、API、RLS/GRANT、真实UI和E2E须在另行授权的工程批次实施验证。
