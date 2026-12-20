@@ -1,6 +1,6 @@
 # MAB第五步第二阶段｜WP-G1-08 WorkRevision正文真源、生产历史映射与WATCH读取交叉追溯补充报告
 
-版本：V0.1｜日期：2026-12-20（UTC+8）
+版本：V0.2｜日期：2026-12-20（UTC+8）
 仓库/分支：xiezuojie03-web/mohen-agent-2.0 / main
 核验基线HEAD：150b4f62a171c1937c3416c716716adf93335751
 工作包：WP-G1-08｜STD-C09、STD-C13；STD-C11继承
@@ -153,7 +153,7 @@ ST-08/ST-09历史生产数据与无隔离保护脚本fixture精确匹配；没�
 - WP-G1-10：MediaSelection必须绑定精确AssetRevision、Source refs、rights snapshot、Beat/slot及WorkRevision；在WP-G1-08正文身份与封套关系未验证前，选择写入、历史回读和WATCH消费联动保持HOLD。
 - WP-G1G2-02 / ADM-007：两个比较对象必须是同一Work下的精确Publication Revision；Studio封套字段缺失时显示NOT_CONNECTED，不拼接第二正文。
 - WP-G1G2-02 / STD-D07、ADM-008、DLG-009：SubmissionSnapshot、EditorialDecision、PublicationSnapshot、PublishedPointer和WATCH均沿用同一精确Revision身份；不得因封套与正文分离而建立第二指针/状态机。
-- ADM-004：OwnerReleaseConfirmation是独立治理决定，不由WorkRevision封套、ReviewerDecision、Gate或Operator发布动作替代；其适用条件/顺序继续Owner HOLD。
+- ADM-004：OwnerReleaseConfirmation仅为未来有效政策明确保留具体Owner决定时的条件性治理决定，不由WorkRevision封套、ReviewerDecision、Gate或Operator发布动作替代；当前无已识别触发政策，不构成WP-G1-08当前依赖或Owner HOLD。
 
 ## 7. 验证方法与验收判据
 
