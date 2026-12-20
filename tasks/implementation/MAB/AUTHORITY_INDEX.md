@@ -23,7 +23,7 @@
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.3（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.66；含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
+- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.69；含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
 - 唯一身份/权限/审批语义依据：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14，审批链去重唯一规则为§14.3.1；API派生表达为`specs/API_TOOL_CONTRACT.md` §10.5.1；Admin派生表达为`tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md`（当前正文V1.5）。
 - H1/H2/H3与I组件专业方法细则：`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`；上位为MHKA-02 §3/§8/§10及MHKA-04 §6。该合同是现行设计/专业方法依据，不代表工程实现或运行验收通过。
 - 2026-12-20审批链去重定点核查证据：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`；该报告是核查证据，不替代上述规范性合同。
@@ -81,7 +81,7 @@
 - WP-G4-05 Global Navigation、Account、Session定点审查：tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md（READY_WITH_LIMITATIONS；GL-001/002仅导航呈现/GL-004/010/011/012/018；B3 V1.58原位更新G-03、§2.2/§2.3；AccountStatus复用public.users.status，ProductLevel不展示；open注册Owner裁决不变；登出撤销按既有开关/Migration如实表达；Tablet紧凑导航及100—200%字号缩放仅补设计；不新增角色/API/Schema/偏好服务，不重审Admin授权或身份架构）。
 - WP-G4-06 Global Search、Notification定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；GL-005生产证据HOLD继承；GL-006搜索错误/空态/degraded区分、GL-007通知cursor续页、GL-009面板内显式重试在B3 G-07原位补充；GL-008本人隔离/已读链KEEP；不新增API/Schema/Migration/事件总线）。
 - G5范围核定与工作包分解（正文V0.2；5个工作包；32项EXP能力母集；5/5 READY_WITH_LIMITATIONS，G5正式闭环）：`tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md`。G5=EXP对象/空间/Trail；EXP-017/019仅按B3-CL-HOST-001；EXP-031保持CROSS_CUTTING_NO_SINGLE_MAPPING；12项第7类不准入新任务。
-- G6 Personal授权/行为/跨面范围核定：`tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面范围核定及工作包分解报告_20261220_V0.1.md`（31项能力、7个工作包；正文V0.2；当前2/7；WP-G6-01至WP-G6-07依序执行；XWK-009/WAT-014/015/016/018沿用G3边界，GL-014/XWK-016由G7负责，未重复计数）。
+- G6 Personal授权/行为/跨面范围核定：`tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md`（7/7工作包、31/31能力行完成；READY_WITH_LIMITATIONS；MOH-005、PER-022/PER-023待Owner接受；XWK-014及PER-019/020/025限制继续保留）。
 - WP-G6-01 PersonalDataGrant主体/用途/范围/期限/撤权与授权状态可见：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-01_PersonalDataGrant主体用途范围期限撤权与授权状态可见定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；5/5能力；Grant/GrantEvent/purpose/grantee生产记录均为0，默认DENY；XWK-014真实跨面授权证据HOLD；未执行Grant写入或生产权限变更）。
 - WP-G6-02 Personal概览、个人档案、札记、偏好与现有个人对象定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-02_Personal概览个人档案札记偏好与现有个人对象定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；7/7能力；Live tags已读取但未渲染，Profile仅认证身份，札记列表已接通但编辑UI不完整，MOH-005偏好提案已写入B3 V1.64并待Owner接受；PER-019/020/025继续证据HOLD；未修改工程/生产）。
 - WP-G6-03 Personal兴趣脉络、候选证据与用户确认定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-03_Personal兴趣脉络候选证据与用户确认定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；4/4能力；LiveInterestPanel仅有关系/时间视图结构与诚实HOLD；无Interest服务、候选生成或用户确认持久化；不根据点击/停留/观看推断兴趣；未修改工程/生产）。
@@ -108,11 +108,11 @@
 
 ## 4. 当前任务与启动入口
 
-**当前状态：** G1/G2组内第二阶段工作包准出已完成。40项适用能力、11个工作包均已形成READY_WITH_LIMITATIONS结论；WP-G1-08的生产修复、历史GET/Restore、Migration核对和真实E2E为一次性交付后的STC限制，不再列为MAB当前断点。
+**当前状态：** MAB第五步第二阶段G1—G7工作包及全局核对均已完成，整体PASS_WITH_LIMITATIONS；40/40工作包READY_WITH_LIMITATIONS，308项能力母集无重复ID。全局证据限制与跨组共享对象/能力关联/依赖/责任核对报告已形成。
 
 **当前生产证据：** 2026-12-20 17:54（UTC+8）Supabase生产只读核验事实见WP-G1-08 V0.4、G2 V0.4、组级审查V0.4及准出矩阵V2.3。未将只读事实解释为工程PASS。
 
-**下一任务：** G1—G6累计工作包34/34（G1—G4 22/22、G5 5/5、G6 7/7）；G6正式闭环报告READY_WITH_LIMITATIONS。G7范围已冻结6个工作包、10项能力引用（9项G7独有，XWK-014跨G6/G7分责）；WP-G7-01、WP-G7-02均READY_WITH_LIMITATIONS（2/6），下一包WP-G7-03。Migration来源、RLS/GRANT、Storage、Runtime身份和部署源包限制逐包核验。第三阶段未启动，不提前向STC交付、派工或施工。
+**下一任务：** MAB第五步第三阶段独立复核、成果完整性核对与一次性交付准备，按PLAN V6.21 §4.2的3.1—3.4执行。第三阶段独立Reviewer须与成果编制责任分离；未取得独立签署前不得宣布第三阶段完成或向STC正式交付。
 
 **阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.21 §4.2及成果标准V1.3 §10.2/§10.7。
 
@@ -132,7 +132,8 @@
 
 
 - **2026-12-20身份与审批关系唯一权威：** `specs/SECURITY_ACCESS_CONTRACT.md` §12、§14定义ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential及其审批/授权/生命周期规则；MHKA-00 §2.1定义治理权归属、Owner保留权与人机责任原则；MHKA-02 §15.4只定义用户可理解的产品体验表达。B3 §1.2、§2.3、§5.2、§11.6.5及Admin规范§3—§6、§9.2—§9.4（文件名保留V1.1，正文V1.4）是派生工程映射，不另建身份/审批真源。四类身份不相互推导；连续普通审批节点去重唯一语义见SECURITY_ACCESS_CONTRACT §14.3.1，API响应见API_TOOL_CONTRACT §10.5.1，B3/Admin文件仅作派生施工映射；未指定Approver/Issuer、最高节点Grant无效或审计链不完整时PENDING_AUTHORITY/HOLD；Agent/机器不构成独立治理审批主体。上述均为设计合同，不表示工程已实现。
-- G7数据库/权限/Runtime身份/部署安全范围核定：`tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md`（正文V0.2；6个工作包、10项能力引用；按CP-5六类共享工程对象分解）。
+- G7数据库/权限/Runtime身份/部署安全范围核定：`tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md`（正文V0.3；六个工作包全部READY_WITH_LIMITATIONS，6/6完成；10项既有能力引用，XWK-014跨G6/G7分责；生产与部署安全限制保留）。
+- 第二阶段G1—G7全局证据限制汇总与跨组完整性核对：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`（PASS_WITH_LIMITATIONS；G1—G7共40/40工作包准出；308项能力ID唯一；全局限制、共享对象、责任与依赖已汇总；执行方核对不替代第三阶段独立Reviewer签署）。
 - WP-G7-02生产Principal/Account/ProjectMembership/GovernanceGrant与机器身份定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；6项能力；Principal映射4/11、Project Owner映射31/35、Membership/Grant 0行；旧roles[]/Operator跨Owner旁路；Gate凭证有效期与Principal映射限制）。
 - WP-G7-01 Migration目录/生产账本/Schema来源对账：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-01_Migration目录账本与生产Schema来源对账报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；main 126 SQL/生产ledger 50/精确匹配19/file-only 107/ledger-only 31；七个重点M5与三份Personal Migration均未登记、来源未决；未执行生产Migration）。
 
