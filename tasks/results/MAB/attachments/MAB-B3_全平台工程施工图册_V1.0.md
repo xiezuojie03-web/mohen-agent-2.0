@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.46**
+- 内容版本：**V1.47**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.59
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - V1.22证据核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11历史起点；不代表当前main）
@@ -18,6 +18,7 @@
 - V1.42增量（PLAN §3.3 B3第五项独立复核与收口）：独立复核V1.41的权威归属、章节索引/引用、内容迁移继承、施工可执行性、40项Mapping及限制状态；删除§3.7重复标题；将原§15.2阶段C准入结论明确标注为2026-12-05历史快照；修正第9章当前施工入口、阅读路线、阶段C授权表述及版本指针；同步必要外部当前引用。保留40项Mapping、16个KNO稳定ID、11个B3稳定条款ID及全部既有限制；不改变设计语义、专业定义、生产工程事实或授权范围。
 - V1.43增量（2026-12-20，平台Owner/管理角色/内容使用者统一治理）：修正§11.6.4 P1发布责任路径及§11.6.5角色矩阵；明确项目所有权与管理Grant分离、Owner可委托管理、内容使用者身份独立、审核/发布/撤回权限组合及审计撤权要求。OwnerReleaseConfirmation仅在明确保留给Owner的事项触发。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
 - **V1.46（2026-12-20，Owner审批链去重规则定点核查与工程表达补充）：** 在既有§1.2、§2.3、§5.2及Admin §11.6.4—§11.6.5中引用SECURITY_ACCESS_CONTRACT §14.3.1，落实AccountRef识别、连续普通节点边界、最高适用节点Grant校验、独立责任不可合并、跳过记录与Admin/API呈现要求；更新B3-CL-IDENTITY-001。未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
+- **V1.47（2026-12-20，MAB第五步第二阶段G3-01/W-01定点补充）：** 补齐WAT-011公开依据链、引用/quote/display分层权限、精确Revision绑定、失败关闭与私有原件隔离；将WAT-021映射至既有PublishedPointer撤回与G5/P08精准失效；明确W-05/G6个人数据责任及D-01复杂媒介DEFER。未新增Mapping、API、Schema/Migration、RLS/GRANT或生产对象；未修改业务代码、生产数据、Runtime或部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -2681,6 +2682,9 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **失败/恢复/回滚：** 作品撤回或Revision失效时关闭进入并显示不可用；恢复时重新读指针/资格；回滚仅回退Gallery呈现，不恢复撤回作品。
 - **HOLD/DEFER：** D-01复杂媒介保持DEFER；D-02无证据语义推荐保持DEFER。
 - **专业授权门：** 不改发布真源、G5、API、媒资代理或rights；未来适配须M5/WATCH/API授权。
+- **WAT-011｜公开依据查看补充：** WATCH依据视图必须以当前PublishedPointer指向的精确WorkRevision为根，逐级绑定章节/Beat@Revision → ClaimRevision/ClaimRef → EvidenceRef → SourceVersion@Revision → L1 ReadUnit@Revision → RawItem/Original定位；每条边均须为可回读typed ref与精确修订，禁止按标题、Work ID、相似文本或来源URL弱匹配。视图分三层：①引用元数据（仅已明确公开字段）；②摘录/引文（适用consumer/purpose/scope与quote动作显式allowed）；③原件/媒资展示（watch消费资格、display动作显式allowed、资产verified、原件STORED_VERIFIED及SHA一致，并经服务端代理逐请求返回）。三层权限不得互相推导；缺失/unknown/restricted/denied不展示内容，只给出“未提供/当前不可用/权限不足”等真实状态。不得返回私有Studio研究材料、原始Storage key、私有URL、未公开SourceVersion/ReadUnit或不属于该WorkRevision的证据。
+- **WAT-021｜撤权与精准失效补充：** 正式撤回沿G2发布链追加withdrawal审计并在同一事务移除对应PublishedPointer。来源权利、scope、purpose、consumer、依赖或资格变化沿现有G5/P08合同精准识别受影响publication revision与consumer/purpose/scope，先阻断受影响消费并请求复核；未知依赖不得解释为无依赖，不全局清空无关对象。WATCH新目录、进入、媒资及恢复请求必须重验当前指针/资格/权利；旧PASS、旧列表缓存、返回锚点或已交付字节均不能恢复权限。
+- **G3/G6边界：** W-05收藏、札记、Personal Resume及PersonalDataGrant属于G6/STC-04个人数据真源；G3只负责WATCH目标端适配/交接引用，不建立个人Repository/API/Schema，不将WatchSession等同Personal Resume。WAT-005复杂媒介继续按D-01 DEFER。
 
 
 ##### W-02｜观看进度与API-081资格（HOLD）
@@ -3152,6 +3156,9 @@ WATCH不得自行创建草稿、待审、已发布或撤回状态；这些状态
 | Mapping | R4/专项要求与当前实现 | 差距分类 | 必要工程补充及代码落点 | 依赖/责任 | 验收证据 |
 |---|---|---|---|---|---|
 | W-01 | R4策展世界、首次/再次进入、沉浸阅读、章节/出处、相关探索。当前WatchGallery有作品列表/阅读/章节/出处和撤权重验，但无完整策展首页、精选组、Resume卡、Demo Repository和真实相关关系；当前API-025目录可复用 | B：既有实现需扩展交互/状态；C：缺少R4页面组件；E：跨面依赖 | 复用/api/works/published、listWatchEligible、publication.ts；新增WatchWorld/WorkCard/Reader/EvidenceDrawer/ViewModel；WatchGallery.tsx只做编排；Demo数据走watch-demo-repository.ts | STC-05；依赖PublishedPointer/WorkRevision/G5/rights；C-02/03分别依赖STC-02 | 首次进入、再次进入、空目录、撤回/修订失效、章节出处和Demo隔离E2E；R-09/R-10 |
+
+| W-01/WAT-011 | 当前依据页仅呈现媒资provenance字段/来源URL，未形成WorkRevision→Claim/Evidence→SourceVersion→ReadUnit→RawItem的公开证据链；公开目录Route未显示字段级allowlist | B：证据展示不完整；E：依赖G5/rights与上游证据精确绑定；安全边界需核 | 复用现有typed refs；服务端最小公开投影/字段allowlist；引用元数据、quote摘录、原件display分层判权；不复制原件、不公开Storage key/私有URL、不新增第二证据真源 | STC-05负责WATCH呈现；STC-03/知识资产Owner负责上游对象；G5/rights Owner负责资格/权利 | 精确Revision链逐边回读；缺失/unknown/撤权失败关闭；quote/display分层负例；跨Revision/跨Owner/私有原件不得泄露 |
+| W-01/WAT-021 | 正式撤回代码路径为append-only withdrawal + 同事务PublishedPointer移除；G5/P08已有依赖/rights/scope/purpose/consumer失效合同；当前生产撤权HTTP/E2E未验证 | A：设计依据已有；E：跨G2/G5/G7；F：真实生产撤权/缓存结果NOT_VERIFIED | 映射至W-01 + G5/P08既有合同，不新增失效表/第二撤回机制；逐项列明受影响publication revision与consumer/purpose/scope，先阻断再复核 | G2/STC-03负责发布撤回；G5/资格Owner负责资格失效；STC-05负责WATCH消费端拒绝 | 撤回/权利变化后新目录、媒资和恢复请求拒绝；无关对象不被全局误伤；旧审计保留；生产HTTP/缓存验证留后续 |
 | W-02 | R4继续观看/章节恢复。当前WatchGallery不调用API-081；Route存在但使用listPublished，物理列不匹配且缺少完整资格/rights/版本语义 | F：Live身份/Schema/RLS/GRANT HOLD；B：Route语义与消费资格不一致 | Demo先用DemoSession实现本Session进度；Live只在H-03/H-04/H-05解除后按API_TOOL §10.6和PERSISTENCE §6.4适配API-081，不新建并行进度API | WATCH/API/Persistence/DB/Security Owner；STC-05负责WATCH适配，专业Owner负责Schema/权限 | GET/POST跨用户/跨Revision/跨设备、撤权、并发、幂等、单位/章节和恢复正反测试；未解除前LIVE_HOLD |
 | W-03 | 目标迁移、Owner/Revision/设备隔离和历史孤儿隔离。当前目标迁移未应用；真实表三列、PK=work_id、2条历史记录无Owner/Revision、RLS true/0 policy | F：Schema/Migration/RLS/GRANT HOLD | 仅在独立DB/Security授权后，先核迁移账/备份/约束/调用方，再按既有目标迁移和专业合同执行；历史两行逻辑标记LEGACY_UNATTRIBUTED并隔离，不推测归属、不删除 | Persistence/DB/Security Owner；STC-05仅提出消费适配和验证 | 迁移前后对账、回滚演练、RLS/GRANT正反、匿名/跨用户/跨项目拒绝；本任务NOT_RUN |
 | W-04 | R4媒资展示、逐请求rights和撤权。现有媒体代理含合格资格/rights/original/hash守卫，但云端Storage撤权/缓存未实测 | A：服务端代理主体已存在；E/F：Storage和真实撤权证据未验证 | KEEP apps/web/app/api/works/media/[assetId]/route.ts；只在获授权隔离测试证明具体缺口时定点适配，不暴露私有URL、不改Storage配置 | STC-05/M5媒资/Storage Owner；依赖G5/rights/hash | 资格/rights撤销后新请求拒绝、缓存不复活、错误/重试；R-09/R-10；当前NOT_VERIFIED |
