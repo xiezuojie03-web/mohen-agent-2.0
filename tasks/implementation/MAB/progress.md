@@ -10024,3 +10024,19 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 成果与状态原子提交：`00041efcf47280abadca763eb347519e1e4abbfe`。
 - 关键限制：D-02自动语义推荐保持DEFER；PersonalDataGrant默认DENY；H-18空间证据真实数据限制保持；未读取设备/浏览器位置、未查询生产空间/个人数据、未启用推荐服务、未运行测试/E2E、未修改代码/API/Schema/Migration/RLS/GRANT/Storage/PostGIS/Provider/Runtime/部署。第三阶段未启动，未向STC交付/派工/施工。
 - G4状态：WP-G4-01、WP-G4-02均READY_WITH_LIMITATIONS；2/6完成、HOLD=0；下一任务WP-G4-03｜HOME跨工作面源端适配定点审查。
+
+
+## 2026-12-20｜MAB第五步第二阶段 WP-G4-03 HOME跨工作面源端适配准出
+
+- 起始main HEAD：`d626fd89b10ed5407a7ba39026534542e55a045f`；PLAN V6.21、TASK_EXECUTION_PROTOCOL V0.8、G4范围报告V0.4、B3 V1.54。
+- 适用范围：XWK-001/002/003；HOM-011/012/013/015。第一阶段第213/214/215批及第25/29/30/32批准入成果直接继承，不重做。
+- WP-G4-03：**READY_WITH_LIMITATIONS**。G4累计3/6工作包完成，工作包级HOLD=0。
+- B3原位更新：V1.54→V1.55，Blob SHA `7b26b2b33592d06a1b0c60fcd2b17db343b6e12d`。中央§3.7新增唯一连接ID C-07 HOME→Studio U0；在既有Studio U0条款增加C-07来源上下文引用；更新HOME当前工程事实、源端责任和验收判据。没有把C-07扩展进STC-05专属§11.9.1 C-02—C-05合同。
+- C-01/HOM-011与C-02/HOM-012仅审HOME源端；EXP/G5和WATCH/G3目标端继承，不重审。HOM-015沿用C-02同一WorkRef/ReturnAnchor，不新增第二条WATCH交接。
+- C-07/HOM-013落实Owner已批准PD-05：HOME只传用户明确选中的合格Live知识对象和最小ContextEnvelope/TypedRef@revision/source/evidence/ReturnAnchor；Studio U0预填可编辑Brief，用户确认目标/问题/范围并提交首份Brief后才沿用既有Project/ResearchTask API创建对象。ProductLevel creator是账户级产品能力，不是管理/项目角色；不得以roles.creator回退。
+- GL-013 ProductLevel Approver权威来源缺口仅使HOM-013/C-07实际Studio入口保持局部HOLD_PRODUCTLEVEL_AUTHORITY_SOURCE_REQUIRED_NO_NEW_CREATOR_ROLE；不阻断C-01/C-02/HOM-015或其他G4工作包。
+- 正式报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md`，Blob SHA `c45861f84d5ca1b8d1d114bdbce912bfec062a9c`。
+- G4范围报告V0.5，Blob SHA `49865e9ce03d773c5fe3de4950867516e7d5652a`；CURRENT Blob SHA `dbc2946159d7a4b41fce07dfa372fa03efb4a6c4`；AUTHORITY_INDEX Blob SHA `0d563084ca9c6e5c2748de88739dff6f2e1ee7d6`。
+- 成果与状态原子提交：`c09af26c664ae977d8c54b1e607bed080fdc6154`。
+- 未修改业务代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署；未运行测试/E2E；第三阶段未启动；未向STC交付/派工/施工。
+- 下一任务：WP-G4-04｜Global Host、Context、Session连续性定点审查。
