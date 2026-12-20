@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段｜G4 HOME与Global Host范围核定及工作包分解报告
 
-版本：V0.6｜日期：2026-12-20（UTC+8）
+版本：V0.7｜日期：2026-12-20（UTC+8）
 输入main HEAD：`5e11218c322bab303adb9e643731e4a6afc5f76d`
 当前施工计划：PLAN V6.21
 G4组范围依据：CP-5第二阶段首批STC06施工输入与阶段门核对报告（正文V2.1）、308项能力最终处置策略总表、B3 V1.51、TASK_EXECUTION_PROTOCOL V0.8。
@@ -66,8 +66,10 @@ G4工作包按共享工程对象与实际代码调用链分组，不按308能力
 
 ## 6. 当前准出状态
 
-截至起始main HEAD f0f84938ca34a340db4e7fda51040ee59fe099ed，WP-G4-01 READY_WITH_LIMITATIONS；截至WP-G4-02核验HEAD 7168649e2c8941649eff6b8c9ea0df72382109f2，WP-G4-02 READY_WITH_LIMITATIONS；截至WP-G4-03核验HEAD d626fd89b10ed5407a7ba39026534542e55a045f，WP-G4-03亦已完成源端设计依据与工程定点整改依据编制，状态为**READY_WITH_LIMITATIONS**。G4组内累计3/6工作包完成，剩余WP-G4-04至WP-G4-06共3包待执行，工作包级HOLD=0。HOM-013/C-07实际Studio入口仍有GL-013 ProductLevel authority局部HOLD；该限制不阻断C-01、C-02、HOM-015或其他G4工作包。HOM-001/HOM-002、D-02、H-18及PersonalDataGrant限制均保持原状态；未查询生产数据、未读取设备位置、未运行真实Live E2E。
+截至本次工作包起始main HEAD 7cb4c9b76fc3180bf6ae96d6bbe38afb2d644327，WP-G4-01、WP-G4-02、WP-G4-03均为READY_WITH_LIMITATIONS；WP-G4-04经B3既有Host/Context/Receipt设计依据核验、当前main六Adapter/Live与Demo差异审查、M5状态/事件Route访问与缓存边界核验及工作包内独立反向复核，正式准出为**READY_WITH_LIMITATIONS**。G4组内累计4/6工作包完成，剩余WP-G4-05、WP-G4-06共2包待执行，工作包级HOLD=0。
 
-WP-G4-01正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md（正文V0.2）。WP-G4-02正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md。WP-G4-03正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md（正文V0.2，工作包内独立反向复核补正）；本包将B3原位更新至V1.56，保留中央§3.7 C-07，并在Studio U0原章节补齐来源/证据谱系持久化及幂等合同；未扩展STC-05 §11.9.1责任。
+WP-G4-04覆盖GL-003、GL-017、XWK-012。B3原位更新至V1.57，仅在既有§13.6.1刷新当前main事实并将Task Owner/Grant/private,no-store访问要求对齐SECURITY_ACCESS_CONTRACT §14.1；未新增C-ID、Host、Agent、Task、Receipt、消息中心、API路径或Schema。Live Host仍受P1-02/E-04授权限制；status/events Route的Owner/Grant/no-store差异归既有API/G7专业责任，已形成定点整改依据，不构成本包MAB HOLD。未运行测试/E2E，未读取生产任务/事件/账户/个人数据，未修改业务代码或生产对象。
 
-**下一任务：WP-G4-04｜Global Host、Context、Session连续性定点审查。**
+WP-G4-01正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md（正文V0.2）。WP-G4-02正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md。WP-G4-03正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md（正文V0.2，工作包内独立反向复核补正）；本包将B3原位更新至V1.56，保留中央§3.7 C-07，并在Studio U0原章节补齐来源/证据谱系持久化及幂等合同；未扩展STC-05 §11.9.1责任。WP-G4-04正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md。当前G4范围表继续作为六个工作包的唯一范围/状态登记，不另建平行G4矩阵。
+
+**下一任务：WP-G4-05｜Global Navigation、Account、Session定点审查。**

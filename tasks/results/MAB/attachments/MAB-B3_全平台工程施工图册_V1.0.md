@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.56**
+- 内容版本：**V1.57**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -28,6 +28,7 @@
 - **V1.54（2026-12-20，MAB第五步第二阶段WP-G4-02 HOME多视图/多尺度/推荐/附近线索定点补充）：** 在既有§11.3.2/§11.3.3/§11.3.6/§11.3.7内补齐主题视角与知识视图区分、同对象跨视图上下文、语义层级图导航、三类推荐触发与D-02继续DEFER、三类附近线索及位置/空间证据授权边界；登记B3-CL-HOME-NEARBY-001；刷新当前HOME代码/测试事实，保留§10.1及§14历史快照时点。未读取用户设备位置、未查询生产空间数据、未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署。
 - **V1.55（2026-12-20，MAB第五步第二阶段WP-G4-03 HOME跨工作面源端适配定点补充）：** 在中央§3.7新增C-07 HOME→Studio U0连接合同，并在既有Studio U0条款中建立引用；明确C-01/C-02只核HOME源端、HOM-015继承C-02、不扩展STC-05 §11.9.1责任；规定C-07只传最小ContextEnvelope/TypedRef/Revision/Source/Evidence/ReturnAnchor，Studio首份Brief由用户确认提交后才沿用既有Project/ResearchTask API；ProductLevel按SECURITY/API合同与G7真源核验，GL-013未解除时仅HOM-013本地HOLD，不创建roles.creator或新管理岗位。刷新当前HOME/EXP/WATCH/Studio代码与测试事实；未修改业务代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署。
 - **V1.56（2026-12-20，WP-G4-03工作包内独立反向复核定点补正）：** 保留C-07唯一连接ID及既有职责，补齐HOME来源/证据引用在U0确认后进入既有research_brief AssetRevision sourceRefs/dependencyRefs、payload及ResearchTask checkpoint/task snapshot的持久化合同；要求现有ResearchTask API校验并透传最小origin_context，幂等指纹覆盖来源上下文，避免同一请求键复用不同HOME来源。该补充复用现有API/Asset/Task JSON与引用关系，不新增API路径、数据库列/表或第二上下文库；未修改业务代码或生产对象。
+- **V1.57（2026-12-20，MAB第五步第二阶段WP-G4-04 Global Host/Context/Session连续性定点核验）：** 在既有§13.6.1原位刷新main工程事实，核验唯一Root Host、路由工作面识别、六个Adapter、Demo/Live隔离、TaskReceipt/ExecutionReceipt/Checkpoint层级及M5 ResearchTask/ResearchEvent接线；补充Adapter任务订阅尚未接通、Live Envelope/Receipt/消息反馈未接通、M5事件Route缺少private/no-store及Operator角色标签未体现动作范围Grant的工程差异。按SECURITY_ACCESS_CONTRACT §14.1修正既有Owner/Operator读取表达为Task Owner或有效动作范围Grant；不新增C-ID、Host/Agent/Task/Receipt/消息中心/API路径/Schema/表。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Runtime、Provider或部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -5800,12 +5801,31 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 | 工作面Adapter | apps/web/app/lib/mohen/adapter-contract.ts | 六工作面注册；接口有getContext/getAllowedActions/getReturnAnchor/subscribeTaskState；注册本身不产生事件 | 各Adapter提供真实TypedRef、Project/Task上下文、合法动作和返回锚点；不得把注册数当作Runtime接通 |
 | 统一前端类型 | apps/web/app/lib/mohen/types.ts | ContextEnvelopeV1、TaskReceipt、ExecutionReceiptRef、CheckpointRef已定义 | 继续使用现有类型与体验合同语义，不创建平行Receipt |
 | M5研究任务 | apps/web/lib/studio-research.ts | createResearchTask持久化ResearchTask、Brief Asset、ResearchEvent、Checkpoint/Receipt；具幂等重放 | Host的研究委托复用现有创建服务及Route |
-| M5任务Route | /api/studio/research-tasks、/[id]/status、/[id]/events | 创建、状态读取、事件读取均已有Route；状态/事件读取必须通过现有Session/Owner guard | 不创建第二套Host专属ResearchTask API |
+| M5任务Route | /api/studio/research-tasks、/[id]/status、/[id]/events | 创建/状态/事件Route已存在；当前status/events使用通用Owner或Operator role guard，status仅no-store、events无private/no-store；Owner/Grant与缓存边界须按本节定点整改 | 不创建第二套Host专属ResearchTask API；状态/事件读取必须绑定Task Owner，跨Owner只允许有效动作范围Grant，统一private,no-store |
 | M5生产请求 | /api/studio/research-tasks/[id]/production | 既有受控生产请求/状态读取，检查任务状态、项目绑定、原件和恢复Run | 仅在任务/项目/原件/授权门满足时调用；不能由Host绕过Production Gate |
 | M5执行/Receipt | packages/data-access/src/studio-delegation-repository.mjs | 既有Delegation/ExecutionReceipt持久化、幂等和request/result hash核对 | 复用既有Delegation与Receipt；不新建Receipt表 |
 | Runner/Registry | pipelines/data-production/orchestrator/cloud-production-runtime.mjs、registry.mjs、specs/data-production/production-registry.json | 既有Cloud Production Runtime、唯一Registry和六Stage Owner校验 | 只能经既有受控入口；不直接由浏览器/Host启动CLI、Runner或Provider |
 | Agent理解/选择 | packages/agent-runtime/src/understand.ts、select.ts | 意图理解、材料选择与表达；本包声明不产生事实 | 只作为既有研究/体验链中的认知能力，不作为任务持久化或生产Runner |
 | Experience Engine | packages/experience-engine/src/experience-runtime.ts | 纯状态转换/重规划，无DB/网络 | 只负责体验状态派生；不得被描述为持久化Runtime |
+
+**2026-12-20 main实证增量（WP-G4-04；本节只刷新当前工程事实，不改变既有C-06设计语义）：**
+
+| 核验面 | 当前main证据 | 实际事实/差异 |
+|---|---|---|
+| 唯一Host装配 | apps/web/app/layout.tsx（0461e4d696323d2177c0bdd64f49b6aba4672880） | RootLayout只装配一个MohenHostProvider、GlobalNav和MohenHost；唯一Host结构已存在，保持KEEP |
+| 当前工作面识别 | apps/web/app/lib/mohen/host-context.tsx（725a7b80f755af1176f96c0351d80ec5cf2ccbeb）、GlobalNav.tsx（445599b78908d0cf774965cbf38b7e2e8548e3f5） | activeSurface按pathname识别HOME/EXP/Studio/WATCH/Personal/Admin；属于UI路由识别，不是Session/权限真源，不需另建CurrentWorkface服务 |
+| Host运行模式/情境 | host-context.tsx（同上） | mode由DemoSession是否存在决定；activeAdapter仅调用getContext；Live connection恒NOT_CONNECTED；Envelope仅从Demo handoffTrail取得；没有订阅activeAdapter.subscribeTaskState |
+| Host输入/交接/反馈 | MohenHost.tsx（dc02569d74e38bcf29cd48ebc1ba82385cd8d872）、host-context.tsx | Live输入仅显示未发送/未执行并保留输入；submitUserInput/confirmPendingAction/requestHandoff仅DEMO；messages/TaskReceipt仅来自Demo taskSnapshot；lastError固定null；Live无真实消息/操作反馈 |
+| Host状态 | host-state.ts（2a4d3ac0059be04dcb628a91cf25adb9c904d338） | Live任务状态缺省QUIET；仅面板打开/并列时显示OPEN/COLLABORATING；不会伪造RUNNING/COMPLETED，诚实边界保留 |
+| Adapter接口/类型 | adapter-contract.ts（2c41a65cfed4944e86263bf01a69844c62cf670a）、types.ts（270a8e7bf99a74d9dd7b34fabc84a68c5217dc1c） | ContextEnvelopeV1/TaskReceipt/ExecutionReceiptRef/CheckpointRef已有；六Adapter接口含getContext/getAllowedActions/getReturnAnchor/subscribeTaskState；接口声明不代表运行订阅 |
+| 六工作面Adapter | HomeDiscoveryStage.tsx（76833f4e1f0047ea182af0cc3b24fb3372cfef12）；ExploreWorkbench.tsx（d03155de1620c57046b149f6f838a516daabc015）；StudioWorkbench.tsx（68369dce2026a6d193e994c1450b97eb5f8b9007）；WatchGallery.tsx（51ba93eb8ba40059a040885e0b1949223c2c60a9）；PersonalSpaceWorkbench.tsx（c9028c9c460d20bc3581cd1ec7f433fffce2feff）；AdminWorkbench.tsx（ec6ff6b5bdac92bdab8c5a3023021f30188b2586） | 六个Adapter均getAllowedActions返回空列表、subscribeTaskState为空退订；HOME/EXP主要输出DEMO refs，Studio/Watch/Admin只提供局部对象上下文，Personal无对象refs；没有一个提供真实Task状态订阅 |
+| Demo隔离/存储 | DemoMohenAdapter.ts（6daa1dfb98761c15721b5d10ba6fc3bbf8242787）、demo-session.ts（0730af876ba2d6e7d666694ca06daa2433444b1a） | Demo任务与handoffTrail仅在独立DemoSession/sessionStorage中恢复；不得作为Live跨刷新/跨账户任务真源 |
+| M5任务/状态/事件 | apps/web/app/api/studio/research-tasks/route.ts（3f525a7497bc1ac3ff3adea8deac8a291ae24311）；[id]/status/route.ts（1f46a2efbd5b45e49bdc5ab61ef4ff535824a545）；[id]/events/route.ts（9e1a9b8bb9890f4963479ca3408779fbb02405ee）；apps/web/lib/studio-research.ts（f0cdf9f3537be2b035af1b469ffbae58a1333a29） | 既有ResearchTask/ResearchEvent/Brief/Checkpoint/状态与事件Route存在；Host应复用，不新建任务API或状态库 |
+| M5执行回执 | packages/data-access/src/studio-delegation-repository.mjs（bfeaf023a66b5cd8fa7a75ed4aaffdef371f4671） | 既有Delegation/ExecutionReceipt存储与幂等；Host只能引用真实回执，不把ResearchEvent/HTTP响应当ExecutionReceipt |
+| 状态/事件读取权限 | apps/web/lib/guard.ts（d97bb1ff003c0cce2c334b7183ba7d9479678d9d）、ownership.ts（0c6645b473ff2281bd07820ea1c0450dd9c8dffb）、session.ts（abecfa1bef76245add5c7f6d3721de6f92a04e73） | status/events Route调用guardRoute默认分支；canAccess为Owner或isOperatorSession，后者只检查session.r含operator，未在该调用中核验动作范围GovernanceGrant；getTaskEvents按task_id查询且无Owner过滤。status仅设置cache-control:no-store，events未设置private/no-store。与SECURITY §14.1及本节精确Task Owner/Grant、private,no-store要求存在差异 |
+| 通知边界 | GlobalNav.tsx（同上） | GlobalNav NotificationCenter已有loading/ready/auth_required/error状态；它是本人私有通知投影，不属于Host TaskReceipt/AgentMessage，不在本包重做 |
+
+**精确设计边界补充：** 当前工作面仍由路由识别，当前对象/来源/意图由对应Adapter提供；ContextEnvelope由Experience拥有、Agent只接收权限过滤后的Projection，TaskReceipt由真实ResearchTask/事件投影，ExecutionReceipt/Checkpoint由专业执行链拥有，物理恢复映射由Persistence拥有。Host不得持有或推导Principal/Account/Owner/ManagementRole/Grant/资格，不得将DemoSession、pathname、Adapter注册表或客户端ActorRef当作权限。状态/事件读取默认绑定Task Owner；跨Owner运营访问只能由既有SECURITY合同规定的具名、动作/对象/purpose/scope/期限受限Grant授权，Operator角色标签本身不授予跨Owner读取权。status/events响应均须private,no-store。
 
 **关键概念纠偏：** packages/agent-runtime是ADR-003理解/检索/选择层；packages/experience-engine是纯体验状态转换层。两者都不是M5持久任务调度、生产Runner、Registry、Gate或ExecutionReceipt服务。全局MoHen必须复用M5现有ResearchTask/ResearchEvent/Delegation/ProductionRun/ExecutionReceipt/Checkpoint，不得将这两个Package扩建成第二任务引擎。
 
@@ -5814,7 +5834,7 @@ Supabase Security Issues将以下11张业务表列为RLS未启用（Critical）�
 1. 用户在任一工作面打开唯一Host；Host从当前Adapter取得WorkfaceContext，包含dataMode=LIVE的TypedRef、source/evidence refs、projectRef（适用时）、taskRef（适用时）、intent/purpose/scope和站内ReturnAnchor。
 2. 客户端提交ContextEnvelopeV1及用户输入；ContextEnvelope只是上下文传输，不是权限Token。服务端忽略/拒绝客户端自报Actor/Principal/Owner/角色/Grant，重新从可信Session派生Account/Principal，并重验Project/对象Owner、Membership、Revision、资格、权利、Grant和上下文有效期。
 3. 研究委托复用POST /api/studio/research-tasks，请求最小字段沿用当前Route：prompt、topic、work_id（可空）、project_id及必需idempotency_key；服务端Project/Actor范围由Session和Project核验。请求/响应兼容当前Route，不为Host另建平行创建接口。
-4. 状态/事件读取复用GET /api/studio/research-tasks/{taskId}/status与GET /api/studio/research-tasks/{taskId}/events；必须保留当前Owner/Operator访问检查、private,no-store和精确Task Owner校验。事件Route若缺少Owner绑定，先修正既有Route，不得绕过它读取全局事件。
+4. 状态/事件读取复用GET /api/studio/research-tasks/{taskId}/status与GET /api/studio/research-tasks/{taskId}/events；响应必须private,no-store并校验精确Task Owner。默认仅允许可信Session对应的Task Owner；跨Owner读取只能在SECURITY_ACCESS_CONTRACT §14.1/§14.2定义的具名、动作/对象/purpose/scope/期限受限GovernanceGrant有效时允许，Operator/岗位标签本身不构成授权。当前Route的通用canAccess分支不等于Grant核验；若Owner/Grant绑定不足，先定点修正既有Route/Repository，不得绕过它读取全局事件。
 5. 只有研究任务状态、Project绑定、原件/来源、预算、D/L/G和Production Gate满足既有合同后，才调用POST /api/studio/research-tasks/{taskId}/production；续跑使用既有resume/checkpoint/runId路径，不创建新Runner或绕过Registry。
 6. Delegation与ExecutionReceipt从现有studio.delegations、studio.execution_receipts及其Repository读取；Checkpoint来自ResearchTask checkpoint/既有Checkpoint对象；Host只做可理解投影。
 7. /api/mohen/ask是同步问答接口，/api/mohen/materials是只读材料检索接口；二者均不能单独证明创建了持久ResearchTask、ProductionRun或ExecutionReceipt，不能生成“任务已完成”TaskReceipt。

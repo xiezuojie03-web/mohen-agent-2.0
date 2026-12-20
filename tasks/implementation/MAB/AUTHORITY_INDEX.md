@@ -23,7 +23,7 @@
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.3（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.56；含G3-01至G3-05及WP-G4-01/02/03定点补充）。
+- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.57；含G3-01至G3-05及WP-G4-01/02/03定点补充）。
 - 唯一身份/权限/审批语义依据：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14，审批链去重唯一规则为§14.3.1；API派生表达为`specs/API_TOOL_CONTRACT.md` §10.5.1；Admin派生表达为`tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md`（当前正文V1.5）。
 - H1/H2/H3与I组件专业方法细则：`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`；上位为MHKA-02 §3/§8/§10及MHKA-04 §6。该合同是现行设计/专业方法依据，不代表工程实现或运行验收通过。
 - 2026-12-20审批链去重定点核查证据：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`；该报告是核查证据，不替代上述规范性合同。
@@ -73,10 +73,11 @@
 7. 墨痕生产部署持续进行。安全/部署风险由专业责任方并行核验，优先采用不阻断正常发布的控制。
 
 - G3 WATCH范围核对报告：`tasks/results/MAB/MAB_第五步第二阶段G3_WATCH消费撤权与跨工作面共享对象范围核对报告_20261219_V0.1.md`（当前正文V0.6；G3最终5/5工作包均READY_WITH_LIMITATIONS，HOLD=0；G3组MAB依据审查完成，Live跨工作面E2E仍待STC）。
-- G4组范围核定：`tasks/results/MAB/MAB_第五步第二阶段G4_HOME与GlobalHost范围核定及工作包分解报告_20261220_V0.1.md`（正文V0.6；6个工作包；WP-G4-01/02/03 READY_WITH_LIMITATIONS，累计3/6；当前下一任务WP-G4-04）。
+- G4组范围核定：`tasks/results/MAB/MAB_第五步第二阶段G4_HOME与GlobalHost范围核定及工作包分解报告_20261220_V0.1.md`（正文V0.7；6个工作包；WP-G4-01/02/03/04 READY_WITH_LIMITATIONS，累计4/6；当前下一任务WP-G4-05）。
 - WP-G4-01 HOME Live发现Feed、卡片投影与稀疏状态定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；B3 V1.53原位补充；报告正文V0.2；明确G5逐卡TypedRef/Revision、source/evidence/rights、G4-PL双门、PublishedWork独立模型及状态语义；生产Live与E2E限制保留）。
 - WP-G4-02 HOME多视图、多尺度、推荐与附近线索定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；B3 V1.54原位补充；区分六主题视角与空间/时间/关系视图、视觉多尺度与语义层级、三类推荐与三类附近线索；D-02/H-18/PersonalDataGrant限制保留）。
 - WP-G4-03 HOME跨工作面源端适配定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md`（报告正文V0.2，READY_WITH_LIMITATIONS；B3 V1.56中央§3.7保留C-07 HOME→Studio U0，并在Studio U0原章节补齐来源/证据谱系持久化、幂等与确认边界；C-01/C-02仅审源端，HOM-015继承C-02；GL-013仅限制HOM-013实际Studio入口）。
+- WP-G4-04 Global Host、Context、Session连续性定点审查：tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md（READY_WITH_LIMITATIONS；GL-003/017、XWK-012；B3 V1.57原位刷新§13.6.1并对齐Task Owner/Grant/private,no-store；唯一Host/六Adapter/M5任务链复用，不新增Host/Agent/Task/Receipt/API/Schema；P1-02/E-04仅限制Live工程接线，非MAB HOLD）。
 - WP-G3-01 W-01正式作品消费、公开依据查看与撤权/资格重验：`tasks/results/MAB/MAB_第五步第二阶段WP-G3-01_W-01正式作品消费公开依据查看与撤权资格重验定点依据报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；B3 V1.47已补设计依据；生产HTTP/E2E与实时撤权仍为交接后验证限制）。
 
 - WP-G3-02 W-02/W-03 WatchSession进度隔离与结束回执：`tasks/results/MAB/MAB_第五步第二阶段WP-G3-02_W-02_W-03_WatchSession进度隔离与结束回执定点依据报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；mohen-cloud生产只读证据已刷新；B3 V1.48补齐WAT-019会话结束/完成分离；真实保存/恢复E2E及迁移施工仍为交接后限制）。

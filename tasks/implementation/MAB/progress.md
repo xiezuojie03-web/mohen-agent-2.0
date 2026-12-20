@@ -10059,3 +10059,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 修正AUTHORITY_INDEX中G4范围报告版本引用：V0.5→V0.6，与main正式范围报告正文一致。
 - 补明WP-G4-03正式报告正文版本V0.2，与同路径文件正文及B3 V1.56一致。
 - 本次仅修正索引镜像，不改变WP-G4-03结论、B3设计内容、工作包范围或后续顺序；不重做前序审查。
+
+
+## 2026-12-20｜MAB第五步第二阶段 WP-G4-04 Global Host/Context/Session连续性定点审查与准出
+
+- 起始main HEAD：7cb4c9b76fc3180bf6ae96d6bbe38afb2d644327；PLAN V6.21、TASK_EXECUTION_PROTOCOL V0.8、成果标准V1.3；G1/G2/G3及WP-G4-01/02/03直接继承，不重审。
+- 适用范围：GL-003、GL-017、XWK-012，共3项；G4范围报告V0.6的WP-G4-04工作包映射；不扩展G4-05导航/账户、G4-06搜索/通知范围。
+- 原设计依据：B3 §2.2—§2.5、§3.7 C-06、§13.6.1、§13.7—§13.9；EXPERIENCE_CONTRACT §9.3/§10.1/§10.3/§10.4；API_TOOL_CONTRACT §10.4/§10.7；AGENT_CONTRACT §7；AGENT_PRO KAD6.1；PERSISTENCE_BINDING_CONTRACT §4/§6.5；SECURITY_ACCESS_CONTRACT §14.1—§14.4；MOHEN_PRODUCT_EXPERIENCE_CONTRACT §9/§10.2。现有设计已充分，无新增平行规范。
+- 当前main代码核验：RootLayout layout.tsx 0461e4d696323d2177c0bdd64f49b6aba4672880；GlobalNav 445599b78908d0cf774965cbf38b7e2e8548e3f5；MohenHost dc02569d74e38bcf29cd48ebc1ba82385cd8d872；host-context 725a7b80f755af1176f96c0351d80ec5cf2ccbeb；host-state 2a4d3ac0059be04dcb628a91cf25adb9c904d338；types 270a8e7bf99a74d9dd7b34fabc84a68c5217dc1c；adapter-contract 2c41a65cfed4944e86263bf01a69844c62cf670a。
+- 六工作面Adapter：HOME 76833f4e1f0047ea182af0cc3b24fb3372cfef12；EXP d03155de1620c57046b149f6f838a516daabc015；Studio 68369dce2026a6d193e994c1450b97eb5f8b9007；WATCH 51ba93eb8ba40059a040885e0b1949223c2c60a9；Personal c9028c9c460d20bc3581cd1ec7f433fffce2feff；Admin ec6ff6b5bdac92bdab8c5a3023021f30188b2586。六Adapter当前allowedActions均空、subscribeTaskState均空退订；Host Provider未订阅task state。
+- Demo/Live：DemoMohenAdapter 6daa1dfb98761c15721b5d10ba6fc3bbf8242787、demo-session 0730af876ba2d6e7d666694ca06daa2433444b1a；DemoSession仅sessionStorage；Live恒NOT_CONNECTED，Envelope/TaskReceipt/messages/交接仅Demo，Live输入未发送，lastError固定null。
+- M5任务链：ResearchTask创建Route 3f525a7497bc1ac3ff3adea8deac8a291ae24311；status Route 1f46a2efbd5b45e49bdc5ab61ef4ff535824a545；events Route 9e1a9b8bb9890f4963479ca3408779fbb02405ee；studio-research.ts f0cdf9f3537be2b035af1b469ffbae58a1333a29；ExecutionReceipt repository bfeaf023a66b5cd8fa7a75ed4aaffdef371f4671。
+- 关键差异：Live Host无真实Envelope/TaskReceipt/AgentMessage/任务事件订阅；Demo requestHandoff将sourceRefs/evidenceRefs固定为空；六Adapter无Live allowedActions/task subscription；status/events Route默认canAccess允许Owner或Operator Session，Operator只按session.r角色标签识别，未在调用中核验动作范围Grant；status只no-store，events无private/no-store；getTaskEvents按task_id查询且无Owner过滤。
+- B3原位更新V1.56→V1.57：仅刷新既有§13.6.1工程事实，并把Owner/Grant/private,no-store要求对齐SECURITY_ACCESS_CONTRACT §14.1；未新增C-ID、Host、Agent、Task、Receipt、消息中心、API路径或Schema。
+- 处置：KEEP唯一Host/C-06、六Adapter、M5任务/事件/Receipt/Checkpoint、GlobalNav NotificationCenter独立；ADAPT Live Session/Envelope、真实TaskReceipt/事件订阅、反馈与恢复、Owner/Grant和private,no-store；ADD仅既有Provider/Adapter/Route/Repository适配，不新增对象/服务/存储。
+- 工作包内独立反向复核PASS_WITH_LIMITATIONS；P1-02/E-04仍限制Live工程接线，但不构成本包MAB HOLD。正式状态READY_WITH_LIMITATIONS；G4累计4/6，HOLD=0；下一WP-G4-05。
+- G4范围报告正文V0.6→V0.7；CURRENT/AUTHORITY_INDEX/progress同步B3 V1.57、WP-G4-04报告和下一任务。
+- 未运行测试/E2E；未读取生产任务/事件/账户/个人数据；未触发生产API；未修改业务代码、Schema/Migration、RLS/GRANT、Storage、Runtime、Provider、生产数据或部署。第三阶段未启动，未向STC交付/派工/施工。
