@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.53**
+- 内容版本：**V1.54**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -25,6 +25,7 @@
 - **V1.51（2026-12-20，MAB第五步第二阶段G3-05/C-03定点核对）：** 复核当前main EXP/WATCH路由与XWK-008/WAT-012 B线准入范围；明确Live EXP↔WATCH尚未接通、Demo参数不能视为Live TypedRef；将C-02 HOME→WATCH当前Live源端空缺与W-01目标端责任准确分开；WAT-013/XWK-013分类7不新增任务。未新增API/Schema/事件表或业务代码。
 - **V1.52（2026-12-20，MAB第五步第二阶段WP-G4-01 HOME Live Feed定点补充）：** 定点修正G-02/H-01当前工程事实，明确27项为Demo设计夹具而非生产映射分母；补充L5 artifact_revision→TypedRef、逐卡来源/证据/资格/权利投影、G4-PL当下联系双门、PublishedWork独立卡片模型及READY/SPARSE/EMPTY/HOLD/ERROR语义；依据当前main源码精确列出Live摘要与逐卡消费差异。未查询生产内容、未修改业务代码/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署。
 - **V1.53（2026-12-20，WP-G4-01定点复核补正）：** 将B3历史E-01—E-65中的HOME早期工程事实明确限定为历史快照，更新G-02唯一Mapping状态行至2026-12-20 main核验结果；进一步明确READY/SPARSE/EMPTY/ERROR按专题与聚合范围的判定关系，区分空专题、资格HOLD和读取ERROR。未改变WP-G4-01范围/准出结论，未修改业务代码或生产对象。
+- **V1.54（2026-12-20，MAB第五步第二阶段WP-G4-02 HOME多视图/多尺度/推荐/附近线索定点补充）：** 在既有§11.3.2/§11.3.3/§11.3.6/§11.3.7内补齐主题视角与知识视图区分、同对象跨视图上下文、语义层级图导航、三类推荐触发与D-02继续DEFER、三类附近线索及位置/空间证据授权边界；登记B3-CL-HOME-NEARBY-001；刷新当前HOME代码/测试事实，保留§10.1及§14历史快照时点。未读取用户设备位置、未查询生产空间数据、未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -108,6 +109,7 @@
 | B3-CL-HIST-001 | 当前入口指针、历史冻结输入、工程事实时点与历史证据效力 | 第0.3—0.5节、附录A/C/D | 原文件头、§1、§19.0及历史记录 |
 | B3-CL-ACC-001 | 设计完成、代码存在、隔离验证、真实运行、生产验收、专业Gate及Owner签收层级 | 第7—8章 | 原§7、§10.9、§12、§13.9、§15、§19 |
 | B3-CL-IDENTITY-001 | 统一身份/资格合同的请求上下文、授权重验、人机责任链、连续普通审批节点去重及Admin工程映射 | 第1.2、2.3、5.2、3.4节（§11.6.4—§11.6.5） | 原§2.3、§2.6、§11.6.4—§11.6.5、§13 |
+| B3-CL-HOME-NEARBY-001 | HOME附近线索三类语义、位置来源/授权、SpatialEvidenceClaim、范围/精度/时效与失败关闭边界 | §11.3.3、§11.3.6—§11.3.7 | 本次MAB WP-G4-02定点补充 |
 
 **三层定位规则：** 第一层保留Mapping/KNO及其他正式业务ID；第二层以B3-CL稳定条款ID定位可独立引用的规范性规则；第三层记录本版本章节位置。章节迁移只更新第三层，不重命名、合并或重编号第一、二层ID。历史审计继续引用当时版本、Blob SHA和原章节号。
 
@@ -433,7 +435,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 ##### H-01｜HOME发现舞台与六视角策展Feed
 
 - **Mapping/分类：** H-01；`ADAPT_EXTEND + REPLACE`；REPLACE仅首页门户Hero/占位布局。
-- **当前证据（2026-12-20 main静态源码核验）：** HomeDiscoveryStage已承载六视角与27项Demo舞台；Live模式调用readHomeDiscoveryFeedAction读取G5摘要，但不消费摘要生成Live卡片，当前Live卡片集合保持空。生产内容与正向运行证据未在本包查询/验证。
+- **当前证据（2026-12-20 main静态源码核验）：** HomeDiscoveryStage已承载六个主题视角、27项Demo舞台及仅用于视觉编排的CARD_PATTERN；Live模式调用readHomeDiscoveryFeedAction读取G5摘要，但不消费摘要生成Live卡片。当前没有空间/时间/关系知识视图模式、语义层级导航、推荐服务或位置查询；附近浮层只从Demo connections映射最多4条。生产内容与位置/空间证据未在本包查询/验证。
 - **目标行为：** 按PDW-01签收设计呈现六种发现视角、连续横向策展漫游、多尺度卡片、附近线索和27条设计数据所定义的内容结构；27条样例是设计数据，不可直接当生产内容。
 - **施工处理：** REPLACE首页局部组织；KEEP根壳、导航、合法内容消费者读模型；只读取当前已发布且符合purpose/rights/资格的内容。若读模型缺少字段，先提交最小数据需求并HOLD，不在本册虚构API。
 - **数据对象：** 卡片引用必须绑定精确内容对象/修订、来源引用、当前发布状态及必要媒资引用；策展排序是展示策略，不成为知识真源。
@@ -442,6 +444,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **验收：** 六视角切换、横向漫游/暂停、卡片对象/来源正确、多尺度响应、无权内容不显示、无数据空态；无证据语义推荐保持D-02 DEFER。
 
 ##### H-02｜漫游控制、对象身份与EXP返回
+- **当前工程事实（2026-12-20 main静态源码核验）：** 六个主题perspectiveKey和卡片视觉尺寸模式存在；没有同一对象跨空间/时间/关系视图的viewType/上下文保持合同，没有宏观主题→地方→对象→事件→材料线索的语义层级/多父路径导航；connections仍是Demo对象ID字符串；没有位置来源/授权/SpatialEvidenceClaim附近查询。D-02语义推荐仍DEFER，PersonalDataGrant默认DENY。
 
 - **Mapping/分类：** H-02；`ADAPT_EXTEND + ADAPT`。
 - **目标行为：** 支持自动漫游/暂停、触控/键盘控制、减少动态偏好；进入EXP后恢复原策展组/卡片/焦点。
@@ -554,6 +557,34 @@ HOME舞台不得把GlobalNav、Footer、MobilePrimaryNav或MohenHost再包一层
 必须核验：1440×900、1024×768、768×1024、390×844、320×720。320px不得产生页面级横向溢出。窄屏必须保留横向轨道的横向浏览能力，不得以改成纵向卡片流规避布局问题；移动端五项导航、安全区和MoHen抽屉不得遮挡卡片主要内容、控制入口或附近线索面板。
 
 
+
+
+###### 知识组织视图与主题视角区分（HOM-005）
+
+六个发现视角（江河与城市、器物与生活、文明与遗迹、文字与思想、艺术与人物、交流与远行）是同一知识世界的策展分组；“漫游全部”是总览入口，不是第七个视角。它们回答“从哪个主题发现”，不等于空间、时间、关系等知识组织视图。
+
+HOME在既有舞台内支持以下正交知识视图，不新增页面/路由或独立知识真源：
+
+1. **空间/地图视图：** 观察对象、地方、范围和空间变化。只有具备适用SpatialEvidenceClaim及相应G3资格的几何/锚点才可绘制；须区分全局配准、局部配准、锚点关联、解释性重建和原图叙事。文字地名/文字位置不转坐标；无有效几何时保留文字位置或UNKNOWN，不生成地图点、边界、距离或配准结果。
+2. **时间/演变视图：** 观察事件、时期、阶段、变化和同时代比较。保留时间精度、区间、约数、未知、竞争主张和来源；不得强制精确化、自动插值或制造历史连续性。
+3. **关系/比较视图：** 观察有依据的关系、共同问题、比较维度、差异和不可比项。沿用HOME规范V1.1 §9.3的HISTORICAL_FACT、RESEARCH_INTERPRETATION、EDITORIAL_JUXTAPOSITION、CONTEMPORARY_COMPARISON、USER_DISCOVERY语义；不得把策展并置、用户探索线索或主题共现显示为已证历史因果。
+
+**同一对象跨视图上下文合同：** 切换视图时保持同一typed objectRef及适用revision、topicKey/当前策展组、Focus、用户明确问题、source/evidence refs、必要观察状态和returnAnchor；切换只改变观察组织方式，不自动更换对象、修改认识状态、授予权限或扩大资格。目标视图重新核验当前来源、Revision、rights和资格。目标视图数据不足/失效时显示该视图不可用及原因，保留原对象/焦点，不静默切到其他语义不同的视图或Demo。
+
+空间、时间、关系三种视图只在其专业证据与资格满足时启用；HOME负责轻量观察和继续探索入口，完整配准、历史空间重建、复杂时间比较和多边关系研究仍进入EXP。不得把六个主题视角改为六个独立页面，也不得把空间/时间/关系视图固定成单一地图/时间轴/关系图门户。
+
+###### 内容尺度与语义层级导航（HOM-006）
+
+必须区分**卡片视觉多尺度**与**内容对象语义层级**。CARD_PATTERN的宽高、位置和材料比例只负责视觉节奏，不证明对象之间存在父子关系。
+
+内容导航可采用“宏观主题→地方/空间→具体对象→事件/变化→材料/具体线索”的典型递进路径，但它是可变的内容尺度路径，不是每个对象必须经过的固定五级树，也不是L0—L8知识生命周期层级。
+
+- 节点必须保留真实typed objectRef@revision；层级推进必须来自MHKA-03既有对象/事件/变化/RelationClaim及其合法谓词、方向、来源/证据、适用范围、认识状态、rights/qualification。
+- 允许多父路径、多个主题入口和横向交叉关系；必须标明当前路径和关系语义，支持面包屑/返回/路径切换，并检测循环或失效引用。不得强制单父树或因同名、分类、数据库外键、空间距离、语义相似度和Demo connections推断父子关系。
+- 只有已证实的结构关系可推进为父子导航；策展分组、研究解释、同时代比较和用户探索线索须保留各自语义，不得伪装为层级隶属。
+- 缺少关系证据时不显示子项路径；关系冲突、来源失效、Revision变化、权利/资格撤回时停止该路径并重新读取，不复活旧焦点。多入口对象返回时保留用户进入时的原路径/焦点。
+- HOME只呈现可理解的下一层线索和返回路径；深层对象关系分析进入EXP。不得为本功能新增第二套对象层级真源或持久化导航树。
+
 ##### 11.3.3 HOME交互行为合同与状态转换（C）
 
 | 行为 | 确定规则 | 验收结果 |
@@ -564,12 +595,16 @@ HOME舞台不得把GlobalNav、Footer、MobilePrimaryNav或MohenHost再包一层
 | 临时交互暂停 | 卡片悬停/键盘聚焦、附近线索面板打开、进入EXP、页面隐藏时暂停自动推进；离开临时状态后按原用户播放状态恢复，不覆盖用户明确暂停 | 面板/焦点操作期间轨道静止；用户暂停不会被自动恢复 |
 | 减少动态偏好 | prefers-reduced-motion启用时禁止自动流动及非必要平滑动效；必须监听偏好在页面运行期间的变化，不得只在首次挂载时读取一次 | 偏好切换后立即生效；关闭减少动态偏好不应覆盖用户此前的明确暂停状态 |
 | 视角切换 | 六视角名称、顺序、说明和分类逻辑保持V1.8.3；“漫游全部”为总览 | 切换只改变策展组/筛选，不把六视角变成六个孤立页面；按设计恢复该组的有效浏览位置 |
+| 知识组织视图切换 | 同一对象可在空间/时间/关系视图间切换；主题视角与知识视图是正交维度 | 保持typed object@revision、topic、Focus、question、source/evidence与returnAnchor；目标视图重新核资格，缺数据不静默替代 |
+| 多尺度层级导航 | 使用真实对象/事件/变化/RelationClaim关系，支持多父路径和交叉链接 | 有谓词/方向/证据/认识状态；支持面包屑、返回、循环检测；不得由DB外键/同名/距离/相似度推断 |
 | 卡片聚焦 | 点击/键盘激活卡片后显示当前对象的问题、身份、时代/地点、来源及限制；聚焦对象与当前卡片ID保持一致 | 关闭后焦点返回原卡片；不得只改变Tab或跳到无关页面 |
 | 附近线索 | 根据当前对象connections显示最多4个线索；它是对象关联的策展继续发现，不是地理附近搜索 | 没有可验证关系谓词/证据时使用“继续看看/策展线索”等中性语义；不得自动补随机对象或宣称因果、传播、影响、地理邻近 |
 | 浮层关闭 | Escape和关闭按钮均可关闭；关闭后焦点回到触发卡片 | 键盘可完成打开/选择/关闭/回焦点全流程 |
 | HOME→EXP | 用户显式发起；传递topic/object typed ref及精确revision、问题/意图、source/evidence refs、焦点、视角、轨道phase和origin/return anchor | 目标端重新核验权限、purpose、scope、资格和权利；不传递授权本身 |
 | EXP返回HOME | 恢复原视角、轨道phase、focus、question和必要观察状态；对象删除、撤权或revision失效时清除失效焦点并退回仍可访问的组/总览 | 不只恢复视角和phase；不得复活旧权限或已撤权素材 |
 | MoHen情境 | HOME向全局Host提供当前视角、对象、用户明确选定的问题及合法来源引用 | Host唯一；建议不自动变成用户决定；Live无Runtime事件时不显示RUNNING/COMPLETED |
+| 推荐/候选 | 策展发现可按既有明确策展顺序；明确情境候选与个人兴趣个性化须满足D-02/Grant前置 | 候选理由/来源/证据/资格可回查；用户明确接受前不改变Focus；D-02 DEFER期间不启用语义推荐 |
+| 地理附近 | 仅在用户明确请求并获浏览器/OS位置权限后，或手动选定地点时使用空间范围 | 位置来源/精度/范围/时效/退出可见；PersonalDataGrant另行核验；无权限/无证据不回退为虚构地理线索 |
 
 **行为优先级：** 本表优先于当前代码中“每6秒切换视角”的实现和注释。V1.8.3的自动漫游是轨道位置推进；视角切换由用户选择。不得把定时切换六个视角当成自动漫游实现。
 
@@ -582,6 +617,38 @@ HOME舞台不得把GlobalNav、Footer、MobilePrimaryNav或MohenHost再包一层
 - `correlationId/expiry`等按现有ContextEnvelope合同约束的字段。
 字段命名应映射B3 §13.1公共类型，不得新建平行Envelope。恢复时重新读取并校验对象当前revision/资格。
 
+
+
+
+###### 推荐、候选与附近线索边界（HOM-007/HOM-008）
+
+**HOM-007｜推荐类型与触发**
+
+推荐/发现呈现必须区分三类，不得统称“系统推荐”：
+
+1. **策展发现（EDITORIAL/CURATED）：** 基于明确的编辑策展顺序、主题组织或有依据的并置；不读取个人行为/私有兴趣。应标注“策展发现/继续看看”，不得伪装为“根据你的兴趣推荐”。
+2. **明确情境候选（EXPLICIT-CONTEXT CANDIDATE）：** 只有用户明确聚焦某对象/主题并主动提出继续探索/比较问题时，才可形成候选；必须说明候选为何出现、关系类型、source/evidence、认识状态、限制和当前资格。候选不等于历史事实，用户明确接受前不得改变Focus、Trail或跨工作面状态。
+3. **已确认兴趣个性化（CONFIRMED-INTEREST PERSONALIZATION）：** 只能使用用户明确确认的兴趣及当前ACTIVE PersonalDataGrant；Grant必须限定principal/grantee、data_scope、purpose、allowed_actions、期限和可撤回状态。PersonalDataGrant默认DENY；不得从点击、打开、停留、悬停、滚动、暂停或重复访问推断兴趣/认可，不得静默写入个人兴趣或跨会话复用已撤回数据。
+
+所有候选先执行对象身份、当前Revision、来源/证据、rights、资格、purpose/scope/consumer硬过滤，再考虑经授权的呈现顺序。当前D-02自动语义推荐保持DEFER；本条只定义类别、触发和解除条件，不启用推荐算法、Embedding/向量检索、个性化排序、推荐API、服务或个人兴趣数据读取。D-02解除前只允许既有明确策展组织，不得把候选类型设计误读为施工授权。
+
+**HOM-008｜三类附近线索与空间边界**
+
+“附近线索”必须区分三类，禁止混用：
+
+1. **对象关联/策展线索：** 由当前对象的真实关系引用或明确策展并置产生。当前HOME connections仅能作为Demo/策展继续发现入口；Live事实关系必须有合法RelationClaim/关系谓词、方向、来源/证据、认识状态和当前资格。无证时只能标注“策展线索/继续看看”，不得显示因果、传播、影响或地理距离。
+2. **地理邻近候选：** 以用户手动选择的地点/区域为默认中心；只有用户主动选择“使用当前位置/查找附近”等明确动作，并获得浏览器/操作系统位置权限后，才可请求本次目的所需的设备位置。须披露用途、精度/不确定性、空间范围、采集时间、有效期和停止方式；默认不后台追踪、不跨会话持久化、不建立位置画像、不向Provider外传。设备位置权限与PersonalDataGrant不是同一授权；若涉及个人数据读取/处理，还须另满足PersonalDataGrant。拒绝/撤回/过期时立即停止读取并清除可复用的位置上下文，提供手动地点替代。
+3. **历史/文化空间关系：** 必须以SpatialEvidenceClaim为语义约束，至少回指claim_ref、source_ref@revision、claim_kind、method_ref@version（适用时）、valid_extent、control_basis、spatial_reference（适用时）、accuracy_or_uncertainty、temporal_scope、epistemic_status、rights_and_qualification_refs及provenance。Geometry is a Claim；文字地名/文字位置不转换为坐标；视觉贴合、GIS距离或现代邻近不构成历史关系证据。
+
+地理接近只表示空间范围内的邻近候选，不表示历史关联、影响、传播、因果或同时发生。不得将对象关联线索、地理邻近候选和历史空间主张合并排序或使用同一事实标签。空间范围/距离只有在来源、精度和有效范围足够时才可表达；没有依据时不臆造半径、坐标、距离或精度。
+
+**B3-CL-HOME-NEARBY-001｜附近线索位置授权与空间证据合同**
+
+本稳定条款适用于HOME-08附近线索的来源、授权、空间证据、结果表达和失败关闭。当前main未实现设备位置读取、HOME地理范围查询或空间候选服务；本次MAB不授权读取用户设备位置、不请求浏览器定位、不新增空间服务/PostGIS/API/Schema/Migration/RLS/GRANT/Storage/Provider或生产数据。未来任何实现须先满足本条、G3空间证据专业合同、SECURITY_ACCESS_CONTRACT §12.2及对应Owner/专业授权。
+
+失效/失败处理至少覆盖：位置权限拒绝/撤回/过期、位置不可用/精度不足、手动地点身份不明、SpatialEvidenceClaim缺失/冲突/超出valid_extent或temporal_scope、来源/Revision变化、rights/qualification失效、空间范围不相交及服务不可用。失败时停止地理结果，不回退Demo/旧缓存，不把对象关系线索伪装成地理邻近；可保留仍合格的非地理策展线索。
+
+**推荐与附近线索的共同边界：** 资格/权利/证据硬过滤先于展示或排序；任何用户建议必须由用户明确接受后才改变Focus/路径；不得以算法相似、主题共现、点击/停留或距离推导历史事实。
 
 ##### 11.3.4 HOME 27项Demo Fixture身份清单与Live资格隔离（D）
 
@@ -651,19 +718,21 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 
 ##### 11.3.5 HOME组件职责、当前代码事实与目标工程映射（E）
 
-**当前main代码事实（2026-12-20起始HEAD f0f84938ca34a340db4e7fda51040ee59fe099ed；静态源码核验，不等同浏览器/生产运行PASS）：**
+**当前main代码事实（2026-12-20 WP-G4-02核验HEAD 7168649e2c8941649eff6b8c9ea0df72382109f2；静态源码核验，不等同浏览器/生产运行PASS）：**
 
 | 当前文件 | 当前main Blob SHA | 已有事实 | 与B3目标的差距/处置 |
 |---|---|---|---|
-| apps/web/app/components/HomeDiscoveryStage.tsx | 76833f4e1f0047ea182af0cc3b24fb3372cfef12 | Live模式调用readHomeDiscoveryFeedAction；收到非ERROR状态仍映射为empty，并将liveCards清空；当前只渲染Demo卡片。 | KEEP诚实空态保护；ADAPT为真实逐卡集合消费及逐专题状态，不得简单删除空态保护。 |
-| apps/web/app/actions/home-feed.ts | 8530ecca4e37a4ca5c92b4a720326f0cd592b9cb | 读取六个topicKey及roam-all摘要；全局available由任一摘要available决定，READY不代表存在合格卡片。 | ADAPT为逐专题卡片结果/状态；摘要可用仅表示摘要可读。 |
-| apps/web/lib/read-model-bridge.ts | 020b40af3123211432e81959641cc57f832bfc07 | 使用consumerContext(visual_stage)、qualification_allows及topicKey读取G5摘要；投影查询未返回q.artifact_revision，story/evidence只返回标题/陈述/摘录/来源标题，未返回逐项TypedRef、精确Revision、来源/证据引用及present_connections。 | ADAPT现有只读链投影真实ID、当前artifact_revision、source/evidence refs、资格/权利；复用既有版本映射，不新增L5真源。 |
-| apps/web/lib/home-card.ts | a109f46d03ef3446d0aa73a0ea2f948d72177ab9 | HomeCardViewModel有objectRef；sourceRefs/evidenceRefs为string[]；qualification仅为Demo状态或G5_QUALIFIED；没有rightsStatus/updatedAt；构造器只建立Demo卡。 | ADAPT现有ViewModel/构造边界；Live引用必须typed且完整；Demo模型继续隔离。 |
-| apps/web/lib/home-perspectives.ts | bff8fa825fbbeeabce3ab91c5aa548aa694cdee4 | derivePerspectiveFeed以数组下标生成cardId，以topicKey充当topicRef，以通用字符串充当sourceRef。 | 保留视角与topicKey定义；不得将该摘要函数直接用于Live卡片身份。 |
-| apps/web/app/lib/mohen/types.ts | 270a8e7bf99a74d9dd7b34fabc84a68c5217dc1c | TypedRefV1包含dataMode/type/id，但revision为可选字段。 | 在Live卡片构造/消费边界强制可修订对象revision必填；不以Demo引用替代Live。 |
-| apps/web/lib/publication.ts | 324e529f98f4d121082eba9b9b2f0e34ff9d9a83 | listWatchEligible复用listPublished并逐件复核当前watch资格；返回PublishedWork对象含完整content。 | 服务端复用唯一目录后仅投影允许公开的最小元数据；不得把完整作品正文传给HOME。 |
-| supabase/migrations/20261107200000_mab_m5_d02_d05_private_candidates.sql | 15e8169f65a439418b651fdfecb11c0931963ae3 | control.artifact_revision_for覆盖world_projection/story_seed/evidence_pointer/map_timeline_projection/present_connection并对完整行计算内容指纹。 | KEEP既有Revision来源；读取端须同时核当前G5资格及指纹，不新增版本表。 |
-| tests/e2e/stc02-home-discovery.spec.ts | 273a14eef0c594fae3be03cff116221b7492b12b | 存在Demo/Live空态等测试定义；本包未取得该测试执行日志。 | 测试定义不等于运行PASS；真实Live正向/撤权/跨主题E2E保持NOT_RUN/NOT_VERIFIED。 |
+| apps/web/app/components/HomeDiscoveryStage.tsx | 76833f4e1f0047ea182af0cc3b24fb3372cfef12 | 六个perspectiveKey仅是主题策展分组；CARD_PATTERN只定义视觉尺寸/位置；nearby从focused.connections映射Demo卡片最多4条；没有map/time/relation viewType、层级导航、推荐服务或位置读取；Live仍清空卡片。 | KEEP六主题/横向轨道/视觉多尺度/附近浮层；ADAPT知识视图与层级交互；不把视觉scale当语义层级。 |
+| apps/web/lib/home-card.ts | a109f46d03ef3446d0aa73a0ea2f948d72177ab9 | HomeCardViewModel有objectRef、connections:string[]；无parent/child refs、hierarchy path、relation predicate/direction、空间主张或推荐理由结构。 | ADAPT为基于现有typed refs/关系Claim的只读视图投影；不新增第二对象树或Schema。 |
+| apps/web/lib/home-demo-fixtures.ts | d5c63eb8e2d792868053a52635a10d09c765bd35 | 27项Demo Fixture；connections是对象ID字符串，没有关系类型/方向/证据/SpatialEvidenceClaim/坐标。 | KEEP Demo完整体验；不得将Fixture connections提升为Live事实关系或地理附近。 |
+| apps/web/lib/home-perspectives.ts | bff8fa825fbbeeabce3ab91c5aa548aa694cdee4 | 定义六个topicKey与专题摘要；不是map/time/relation视图模型，也不是语义层级解析器。 | KEEP主题分类；ADAPT与知识视图模式正交，不混淆topicKey与viewType。 |
+| apps/web/app/actions/home-feed.ts | 8530ecca4e37a4ca5c92b4a720326f0cd592b9cb | 读取六专题及roam-all的G5摘要；无viewType、位置上下文、附近范围或推荐候选参数/服务。 | 不新增API；只有现有G5结果可支撑时才提供对应只读视图数据。 |
+| apps/web/lib/read-model-bridge.ts | 020b40af3123211432e81959641cc57f832bfc07 | 可读取map_timeline_projection摘要及G5 visual_stage资格，但未输出HOME空间/时间视图结构、层级关系图、位置上下文或空间范围候选。 | 复用既有L5/G5；数据不完整时不伪造地图/时间/关系视图，不新增HOME附近服务。 |
+| tests/unit/stc02-home-perspectives.test.ts | 71870da94c114825045ea7341e9a7d8099beb6f2 | 覆盖六个topicKey、topic映射及摘要推导；不覆盖空间/时间/关系视图、语义层级/多父路径、推荐触发或位置授权。 | 补设计对应测试方案；本包不运行测试。 |
+| tests/e2e/stc02-home-discovery.spec.ts | 273a14eef0c594fae3be03cff116221b7492b12b | 覆盖Demo 27项、附近线索、视角/漫游/聚焦；不覆盖Live关系证据、位置权限、空间范围或推荐运行。 | 测试定义不等于运行PASS；真实E2E NOT_RUN。 |
+| tests/e2e/stc02-c01-home-exp-journey.spec.ts | 0acf9a7ec3576afa0f27031fbf8c3e0bfdf0617a | C-01测试显式使用Demo，覆盖对象/焦点/返回锚点；不证明语义层级导航或三类知识视图。 | 继承C-01，不重复施工；Live及层级验证NOT_RUN。 |
+| apps/web/app/lib/mohen/types.ts | 270a8e7bf99a74d9dd7b34fabc84a68c5217dc1c | TypedRefV1有dataMode/type/id，revision为可选字段。 | 多视图/层级切换始终绑定真实objectRef@revision；不以视图模式替换对象身份。 |
+| apps/web/lib/publication.ts | 324e529f98f4d121082eba9b9b2f0e34ff9d9a83 | listWatchEligible复用唯一发布目录并逐件复核watch资格；与本包多视图/附近服务无直接新增依赖。 | 保持G4-01独立PublishedWork模型；不把公开作品推荐混入D-02。 |
 
 **本批工程事实回填（MAB-STC-02-EXECUTE-01，提交`7675c9c3`；上表为更早HEAD的历史快照）：**
 
@@ -711,6 +780,11 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 - H-18高级空间能力继续PARTIAL/BLOCKED_REAL_DATA；HOME可以呈现已有合格基础内容，但不得以地图/空间可视化制造无证几何、距离或因果结论。
 - 任何与R4/V1.8.3的真实冲突，先记录原型位置、具体差异、用户体验影响、技术证据和最小替代方案，提交Owner；不得由施工执行方自行改设计。
 
+- HOME空间/时间/关系视图及语义层级导航属于STC-02的呈现/交互责任；底层Entity/Event/Change/RelationClaim/SpatialEvidenceClaim、来源、认识状态与G3/G5资格继续由原知识/数据/专业Owner负责，HOME不得自建或自签。
+- D-02自动语义推荐继续DEFER；任何推荐算法/候选服务的解禁不由HOME施工方自行决定。个人兴趣读取/处理仍受SECURITY_ACCESS_CONTRACT唯一PersonalDataGrant语义Owner约束，默认DENY；P-03个人兴趣脉络/相关个人数据服务仍归既有STC-04责任，HOME不得建立第二套兴趣库。
+- 用户设备位置默认不读取。未来若经独立授权启用，须同时满足浏览器/操作系统位置权限与产品内明确动作；若涉及个人数据处理，再独立满足PersonalDataGrant。该设计边界不授权本批请求定位、后台追踪或持久化。
+- H-18空间证据真实数据限制继续继承；EXP API-018不是HOME附近查询服务，不得直接调用或改作HOME地理附近服务。
+
 
 ##### 11.3.7 HOME施工验收清单与准出证据
 
@@ -722,6 +796,11 @@ S1仅表示设计源登记的馆藏目录身份已核对，当前仍是DESIGN_ON
 | 漫游控制 | 默认自动流动；暂停/恢复、手动拖动、键盘控制、焦点优先、减少动态偏好有效 | 交互测试；用户暂停不被自动恢复；reduced-motion运行时切换测试 |
 | 多尺度卡片 | 卡片比例/位置/内容类型有异质节奏；无等宽网格/统一封面墙 | CSS/DOM结构与浏览器实测 |
 | 附近线索 | 最多4条当前对象线索；无证关系不伪装因果/传播/地理距离 | 无连接、缺证据、撤权/失效对象的正反测试 |
+| 知识组织视图 | 空间/地图、时间/演变、关系/比较三视图；与六主题策展视角正交；同一对象@revision/焦点/问题/来源/返回锚点连续 | 三视图切换、视图数据缺失/失效、对象身份不变、撤权/Revision变化正反测试 |
+| 语义层级导航 | 可变尺度路径、真实RelationClaim、方向/谓词、来源/证据、多父路径/交叉关系及安全返回 | 无证父子、循环、多父、失效节点、Revision变化、焦点恢复测试 |
+| 推荐与个人兴趣 | 策展发现/明确情境候选/用户确认兴趣个性化分离；D-02未解除不启用语义推荐 | 点击/停留不推断兴趣；PersonalDataGrant默认DENY、范围/用途/动作/期限/撤回测试 |
+| 附近线索与位置 | 默认手动地点；设备位置须明确用户动作和浏览器/OS权限；不后台追踪/跨会话持久化 | 权限拒绝/撤回/过期、精度不足、手动地点、无空间证据和服务失败测试 |
+| 历史空间证据 | 仅按SpatialEvidenceClaim及其来源/Revision/有效范围/精度/认识状态/权利资格表达；Geometry is a Claim | 文字地名不转坐标；地理接近不等于历史关系；无证据时不画几何/距离 |
 | 对象聚焦 | 聚焦对象、来源/限制、关闭后的焦点恢复正确 | 键盘/触屏操作和焦点断言 |
 | Demo隔离 | 27项全部可演示，显式模拟标识；无Live API/DB/Provider请求；可重置 | DemoSession测试、网络拦截和Fixture版本证据 |
 | Live资格 | 只呈现逐卡typed ref@revision、来源/证据、G5/rights合格内容；无资格时诚实空态 | G5逐对象证据、topic隔离正反测试；当前数据缺口保持HOLD |
@@ -6028,7 +6107,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 - **设计来源：** R4 HOME；HOME V1.1 §2/§9.1—9.4
 - **专业合同：** MHKA-02/03、KALC、API、PERSISTENCE
-- **当前工程事实（2026-12-20 main静态源码核验）：** 六视角/连续横向轨道与Demo舞台已存在；Live服务端摘要读取已接入G5 visual_stage，但逐卡TypedRef/Revision/来源/证据/资格/权利投影未形成，前端仍显式清空Live卡片。生产G5内容数量未重新查询。
+- **当前工程事实（2026-12-20 main静态源码核验）：** 六个主题视角、连续横向轨道及CARD_PATTERN视觉多尺度和Demo舞台已存在；Live服务端摘要读取已接入G5 visual_stage，但逐卡TypedRef/Revision/来源/证据/资格/权利投影未形成，前端仍显式清空Live卡片；地图/时间/关系知识视图、语义层级、候选推荐和地理附近服务均未实现。生产G5/空间内容数量未重新查询。
 - **B2最终双轴裁决：** `ADAPT_EXTEND + REPLACE`
 - **施工边界与数据/API/事件/权限：** 仅局部替换门户主体为发现舞台；内容必须来自G-02合法读模型；不替换根壳、不新建内容真源。
 - **依赖与责任角色：** HOME Owner；依赖G-01/G-02/G-03/G-06及G5。
@@ -6041,7 +6120,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 
 - **设计来源：** R4 HOME；HOME V1.1 §9.3—9.6
 - **专业合同：** EXPERIENCE、API、AGENT、PERSISTENCE
-- **当前工程事实：** 自动流动/暂停/聚焦/附近线索/返回锚点为设计目标，生产Feed/恢复未接。
+- **当前工程事实（2026-12-20 main静态源码核验）：** 自动流动/暂停/聚焦/返回锚点和六主题切换已存在；多视图、语义层级和真实关系线索未实现；附近浮层仅映射Demo connections，未接位置/空间证据服务；没有推荐或个人兴趣读取链。
 - **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`
 - **施工边界与数据/API/事件/权限：** 适配连续横向策展卡片、自动流动/暂停、聚焦、附近线索；每卡typed ref+revision；ReturnAnchor只定位不授权。
 - **依赖与责任角色：** HOME/EXP Owner；依赖H-01/G-05。
@@ -7133,7 +7212,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 | 受B0—B2影响的施工图已实际修订 | PASS | G-02/G-03/G-04/G-05、X-01/X-02/X-03、A-02/A-03/A-04、W-01—W-05、P-01/P-02/P-03、C-03/C-04/C-05/C-06、M5/AUTH边界及§5/§6/§9均有正文变更 |
 | PDW03-H13逐边证据校验已落实 | PASS_WITH_LIMITATIONS | X-01/X-02/C-03及§9明确source/evidence ID、两端typed refs/revision、relation type/direction、provenance owner、认识/冲突状态和资格/权利快照；真实逐边运行测试NOT_RUN |
 | PDW05 U-006样例等级映射已纠正 | PASS_WITH_LIMITATIONS | B3施工图目标数据改为product_level=creator/显示Creator；R4签收HTML未修改，其模拟样例仍保留历史不一致，未来工程不得照抄 |
-| G-02 HOME六视角/27项数据/G5资格接入边界明确 | PASS_WITH_LIMITATIONS | 2026-12-20 main静态源码：G5 visual_stage只读摘要链与六topicKey已接入；逐卡TypedRef/Revision/来源/证据/权利投影尚未形成，HomeDiscoveryStage Live卡片仍为空；生产数据未重查 |
+| G-02 HOME六视角/27项数据/G5资格接入边界明确 | PASS_WITH_LIMITATIONS | 2026-12-11历史快照：六类L5模型存在，但visual_stage=0、27键精确匹配0、Bridge四类且无topicKey；该行不代表当前main；当前工程事实以§11.3.5及WP-G4-01报告为准 |
 | G-03桌面/移动导航/账户/页尾与Owner裁决一致 | PASS | Owner批准五项移动导航；Admin走账户/工作身份/授权入口；旧五/六入口HOLD快照已被正式回执取代 |
 | WATCH/API-081/Schema/RLS/历史孤儿边界完整 | PASS | Route/真实Schema差异、迁移未应用、RLS true/0 policy、两条LEGACY_UNATTRIBUTED记录明确保留 |
 | Personal Space A—H与PersonalDataGrant唯一真源完整 | PASS | Security唯一语义Owner；API只传操作；Persistence只物理绑定；默认DENY；A—H不等于八张表 |
