@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段 G7｜数据库、权限、Runtime身份与部署安全范围核定及工作包分解报告
 
-版本：V0.2｜日期：2026-12-20（UTC+8）
+版本：V0.3｜日期：2026-12-21（UTC+8；G7六个工作包全部完成MAB审查）
 核定main HEAD：5bed38d79dc6b70bb252794980d664cc4e0ea6cd
 唯一分支：main
 依据：PLAN V6.21 §4.2—§4.3；TASK_EXECUTION_PROTOCOL V0.8；CP-5 V2.1；308项能力最终处置策略表V0.2；第四步权限安全能力映射报告V1.0；CP-4 V0.2及其Migration/RLS/Runtime/Deployment只读增量报告；B3 V1.66。
@@ -88,9 +88,25 @@ CP-4旧报告的84文件基线已被当前main的126文件取代；不得沿用�
 
 ## 6. 本次范围核定结论
 
-**G7范围冻结为6个工作包，主要能力引用10项（9项G7独有，XWK-014跨G6/G7分责）。** 当前工作包完成数0/6；下一包WP-G7-01。六个共享工程对象范围完整覆盖CP-5 G7定义，不新增能力ID、Mapping或并行权威体系。
+**G7范围冻结为6个工作包，主要能力引用10项（9项G7独有，XWK-014跨G6/G7分责）。** 本节中的0/6为范围核定时的历史起点；最终执行状态以§8为准。六个共享工程对象范围完整覆盖CP-5 G7定义，不新增能力ID、Mapping或并行权威体系。
 
 
 ## 7. WP-G7-02执行状态更新（V0.2）
 
 WP-G7-02覆盖GL-014、ADM-018、ADM-021、ADM-030、XWK-014、XWK-016，结论READY_WITH_LIMITATIONS；正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md。发现Principal映射4/11、Project Owner映射31/35、Membership/Grant/AccessRequest/Event/Invite均0行；旧roles[]仍参与Session授权并存在Operator跨Owner旁路；Gate Reviewer Binding 56行中13行active但过期，Gate Service Credential 14行中1行未撤销但过期。G7累计2/6，下一包WP-G7-03。
+
+
+## 8. G7六个工作包最终闭环状态（V0.3，2026-12-21）
+
+| 工作包 | 共享工程对象 | 最终状态 | 正式成果 |
+|---|---|---|---|
+| WP-G7-01 | Migration目录/生产账本/Schema来源 | READY_WITH_LIMITATIONS | WP-G7-01 Migration目录账本与生产Schema来源对账报告 |
+| WP-G7-02 | 生产Principal/Account/ProjectMembership/GovernanceGrant与机器身份 | READY_WITH_LIMITATIONS | WP-G7-02生产身份与角色映射定点审查报告 |
+| WP-G7-03 | RLS/GRANT/Policy/SECURITY DEFINER函数ACL | READY_WITH_LIMITATIONS | WP-G7-03 RLS/GRANT/Policy与函数ACL定点审查报告 |
+| WP-G7-04 | Storage原件、对象映射、备份/恢复 | READY_WITH_LIMITATIONS | WP-G7-04 Storage原件对象映射与备份恢复定点审查报告 |
+| WP-G7-05 | Runtime身份/连接工厂/Cloud Executor | READY_WITH_LIMITATIONS | WP-G7-05 Runtime身份、连接工厂与Cloud Executor生产核验报告 |
+| WP-G7-06 | Vercel部署源包与敏感文件边界 | READY_WITH_LIMITATIONS | WP-G7-06 Vercel部署源包与部署安全定点审查报告 |
+
+**G7最终统计：6/6工作包完成；READY=0，READY_WITH_LIMITATIONS=6，HOLD=0。** 生产Migration来源、身份/权限、Storage/备份、Cloud Control最小权限、真实Runtime和Vercel部署源包安全限制继续保留；部署源包安全子状态HOLD不等于MAB工作包HOLD。第三阶段尚未开始，STC尚未接收或施工。
+
+本次更新只校正范围报告的最终执行状态，不改变六份工作包报告的证据、结论、生产限制或授权边界。
