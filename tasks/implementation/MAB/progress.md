@@ -10252,3 +10252,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 独立反向复核未把origin_snapshot当Checkpoint、未把WATCH旧行当Owner/Revision会话、未把Studio任务存在误判为Personal适配器PASS。
 - WP-G6-04 READY_WITH_LIMITATIONS；G6累计4/7。同步G6范围报告V0.4、AUTHORITY_INDEX、CURRENT、progress；未修改工程/生产、未执行恢复。
 - 下一包WP-G6-05 Personal Journey生命周期。
+
+
+## 2026-12-20｜G6 WP-G6-05 Personal Journey生命周期定点审查
+
+- 起始main HEAD：75139cf4747a674aae7180a1dfb5ba41a28b9454；能力分母PER-012/013/014/015/016共5项。
+- 设计依据：B3 V1.64 §11.7.1/§11.7.3/§11.7.4/§11.7.7/§11.7.8；LiveRegionPanels.tsx；308项策略表V0.2。
+- 当前main：LiveJourneyPanel只有HOLD、状态枚举和操作说明；无Personal Journey API/Repository/Service。生产personal schema无Journey/Node/Checkpoint/Branch/Event对象。
+- KEEP用户明确创建与操作、Checkpoint、主干/分支、暂停/恢复/归档可追溯；ADAPT唯一Personal Journey服务/状态机、精确来源Revision、幂等回执、恢复前Owner/Grant/rights校验；ADD=无；不准入Agent自动正式化、源对象删除、Demo冒充Live。
+- 独立反向复核未把枚举当数据模型、未把Studio/EXP/WATCH状态当Journey真源、未把Agent建议当用户确认。
+- WP-G6-05 READY_WITH_LIMITATIONS；G6累计5/7。同步G6范围报告V0.5、AUTHORITY_INDEX、CURRENT、progress；未修改工程/生产。
+- 下一包WP-G6-06个人数据导出/删除及跨对象关系清理。
