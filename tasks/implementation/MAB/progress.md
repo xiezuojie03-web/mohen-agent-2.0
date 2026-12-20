@@ -9936,3 +9936,20 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 同步：CURRENT更新下一任务WP-G1-08专项HOLD追溯；AUTHORITY_INDEX登记本报告并同步矩阵版本；progress追加本记录。
 - 执行边界：未运行测试/E2E；未查询或修改生产DB、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动第三阶段或STC-06接收/派工/施工。
 - 下一任务：WP-G1-08专项HOLD追溯与定点整改依据编制。
+
+
+## 2026-12-20｜G1/G2剩余工作包跨包核验、G2八项能力收敛与组级准出审查
+
+- 起始main HEAD：150b4f62a171c1937c3416c716716adf93335751。
+- 权威依据：PLAN V6.19；成果标准V1.2 §10.1—§10.7；TASK_EXECUTION_PROTOCOL V0.7；B3 V1.42。
+- 本轮继承：WP-G1-01/03/04/05/06/07六个正式闭环；WP-G1-02现行HOLD报告；WP-G1-08原V1.0；WP-G1-09/10 V1.0；WP-G1G2-02 ADM-004、G2剩余范围及DLG-009既有专项报告。
+- WP-G1-08新增证据：读取20261123120000正文权威归位Migration、20261123130000对称归位Migration、ST-07/ST-08/ST-09 Migration原文；确认B3 V1.42要求publication.work_revisions唯一正文，studio.work_revisions仅封套/关联，旧content/beats为历史快照。当前publication-watch-sql.mjs与publication.ts的WATCH/Admin已裁决列表仍从Studio封套读取正文快照，形成精确工程差异。
+- WP-G1-08生产证据：继承2026-12-19 ST08/ST09生产只读报告（26条Publication正文、5条Studio封套、两表revision_id/work_id交集均0、formal_revision_id非空0）；继承Migration全量对账报告（main 84、生产Ledger 50、版本匹配19；关键ST07/ST08/ST09及正文归位Migration无同版本登记）。本轮未查询当前生产DB，HOLD保留。
+- WP-G1-09：补充ClaimRevision/Evidence精确引用进入正式WorkRevision的要求；DirectorPlan.selected与U2认识选择保持独立；与WP-G1-08的正式Revision身份依赖已登记；READY_WITH_LIMITATIONS。
+- WP-G1-10：补充MediaSelection必须绑定AssetRevision、Source refs、逐动作rights snapshot、Beat/slot及精确WorkRevision；复用media_selection Asset kind；READY_WITH_LIMITATIONS。
+- G2 WP-G1G2-02：STD-D07、ADM-004/005/006/007/008/031、DLG-009八项逐项收敛。新增ADM-006事实：formalDecide支持CHANGES_REQUESTED，但API-062/signWorkPublication/Admin UI只支持approved/rejected；明确既有路径整改依据。DLG-009 FE-1至FE-4完整纳入，并纠正Owner终签顺序未冻结时的线性链表达；主包READY_WITH_LIMITATIONS，ADM-004子项HOLD。
+- 数量：G1 32项/10包；G2 8项/1包；合计40项/11包。正式闭环9/11；WP-G1-02、WP-G1-08两包HOLD。G1组级HOLD；G2唯一共享包READY_WITH_LIMITATIONS；G1/G2整体HOLD。
+- 新增报告：WP-G1-08正文真源/生产历史映射/WATCH读取补充；WP-G1-09/10跨包影响与准出补充；WP-G1G2-02八项能力逐项收敛与正式准出；G1/G2剩余工作包收敛与组级准出审查。
+- 状态同步：准出矩阵更新V1.8；CURRENT、AUTHORITY_INDEX同步当前断点和报告入口。
+- 执行边界：未运行测试/E2E；未连接或查询当前生产数据库；未修改业务代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、Provider、费用或部署；未启动G3、第三阶段或STC-06施工。
+- 下一动作：等待Owner对WP-G1-02 D1—D7及ADM-004规则作出决定；待适当授权后由STC-03/06取得当前生产数据证据并完成WP-G1-08历史身份映射。不得以本轮局部成果宣告G1/G2组级完成。
