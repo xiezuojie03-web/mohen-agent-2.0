@@ -10051,3 +10051,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - WP-G4-03报告正文V0.1→V0.2；工作包内独立反向复核PASS_WITH_LIMITATIONS，正式准出仍READY_WITH_LIMITATIONS，GL-013仅使HOM-013实际Studio入口保持局部HOLD；G4累计3/6，HOLD=0。
 - G4范围报告正文V0.5→V0.6；CURRENT/AUTHORITY_INDEX/progress同步B3 V1.56、报告V0.2和下一任务WP-G4-04。
 - 未修改业务代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署；未运行测试/E2E；第三阶段未启动；未向STC交付/派工/施工。
+
+
+## 2026-12-20｜WP-G4-03成果索引版本引用同步
+
+- 复核main HEAD：45922550e334c6efd6dd2f4a9b4b80c507f8227f。
+- 修正AUTHORITY_INDEX中G4范围报告版本引用：V0.5→V0.6，与main正式范围报告正文一致。
+- 补明WP-G4-03正式报告正文版本V0.2，与同路径文件正文及B3 V1.56一致。
+- 本次仅修正索引镜像，不改变WP-G4-03结论、B3设计内容、工作包范围或后续顺序；不重做前序审查。
