@@ -101,3 +101,4 @@
 
 
 - **2026-12-20四类身份与审批生命周期统一合同：** SECURITY_ACCESS_CONTRACT §15为ProductLevel、ProjectMembership、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential的唯一生命周期与审批合同；MHKA-00 §2.2定义治理权归属，MHKA-02 §15.4定义产品体验，B3 §2.6与Admin规范§10.1—§10.4为工程/工作面派生合同。平台等级审批不得从项目Owner身份推导；无指定审批人/资格Issuer时PENDING_AUTHORITY/HOLD。机器与Agent职责不构成治理决定权。当前仅设计定义，未验证实现。
+- 本专项收口报告：`tasks/results/MAB/MAB_平台身份用户等级管理审批与机器Agent职责统一架构合同补充报告_20261220_V1.0.md`（四类身份关系、审批路径、人机责任矩阵、未解决审批主体和工程限制）。
