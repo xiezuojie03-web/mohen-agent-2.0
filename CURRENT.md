@@ -1,7 +1,7 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-20（UTC+8；平台Owner/管理角色/内容使用者统一治理专项）
-本轮起始main HEAD：150b4f62a171c1937c3416c716716adf93335751；本轮实质成果提交：ee930b1099417ffadc7d37f85467609de7b0f12e。
+本专项起始main HEAD：1e5135eb0e42ea98aa7a1599eb0ef16ef5c4f64d；本专项连续提交后状态以当前main HEAD为准。
 本文件只镜像当前状态，不定义工作范围、阶段顺序、准入规则或授权；唯一执行依据为 tasks/implementation/MAB/PLAN.md。
 
 ## 当前权威文件
@@ -20,7 +20,7 @@
 - 正式闭环：9/11工作包。已闭环：WP-G1-01、03、04、05、06、07、09、10及WP-G1G2-02，状态均为READY_WITH_LIMITATIONS。
 - 未闭环：WP-G1-02、WP-G1-08，均为HOLD。
 - WP-G1-02：H1 limitations传递、A/B比较、H2→H3、U2选择回执的工程整改依据已形成；H2七项判断D1—D7规范性定义待Owner决定。
-- WP-G1-08：B3 V1.42明确Publication正文真源、Studio封套职责；当前WATCH/Admin读取路径仍消费封套正文快照；2026-12-19生产快照显示5条Studio封套与26条Publication正文无revision_id/work_id交集、formal_revision_id非空0。当前生产数据未实时复核，HOLD保留。
+- WP-G1-08：B3 V1.43明确Publication正文真源、Studio封套职责；当前WATCH/Admin读取路径仍消费封套正文快照；2026-12-19生产快照显示5条Studio封套与26条Publication正文无revision_id/work_id交集、formal_revision_id非空0。当前生产数据未实时复核，HOLD保留。
 - WP-G1-09/10：已完成Claim/Evidence→WorkRevision精确引用、MediaSelection→AssetRevision/rights/WorkRevision交叉依赖核验，正式READY_WITH_LIMITATIONS。
 - WP-G1G2-02：STD-D07、ADM-004/005/006/007/008/031、DLG-009八项能力均已收敛；ADM-004子项OWNER_DECISION_HOLD；ADM-006 CHANGES_REQUESTED的UI/API动作缺口已定位；ADM-007依赖WP-G1-08。
 - G1组级：HOLD（8/10工作包闭环，WP-G1-02/08未闭环）。
@@ -31,7 +31,7 @@
 ## 当前断点与解除条件
 
 1. WP-G1-02：Owner决定是否授权 H1_H2_H3_AND_COMPONENTS_CONTRACT.md §2 的D1—D7作为H2七项导演判断规范性定义；否则由Owner另行指定定义或要求修订B3/专业合同。
-2. ADM-004：Owner确认OwnerReleaseConfirmation适用范围、与Reviewer/Gate/Operator的准确顺序、Owner=Creator例外及决定结果语义。未确认前不得推断终签或发布门禁。
+2. ADM-004：Owner普遍终签假设已纠正；OwnerReleaseConfirmation仅适用于有效政策明确保留给Owner的具体事项。该等事项的场景、触发条件和结果语义仍待Owner决定；HOLD仅阻断对应事项，不阻断获授权管理人员执行普通审核/发布/撤回。
 3. WP-G1-08：由STC-03/06在适当授权下取得当前生产Migration Ledger、Studio/Publication Revision、formal_revision_id、SubmissionSnapshot、PublishedPointer及WATCH读取证据；对历史封套只允许基于精确身份映射，无法证明的保持unbound/HOLD，不得弱匹配回填。
 4. ADM-008/031及WP-G1-09/10真实生产/E2E验证限制按各专项报告保留。
 
@@ -40,6 +40,7 @@
 - WP-G1-08正文真源/生产历史映射/WATCH读取补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision正文真源生产历史映射与WATCH读取交叉追溯补充报告_20261220_V0.1.md。
 - WP-G1-09/10跨包影响与准出：tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_10跨包影响核验与本阶段准出补充报告_20261220_V0.1.md。
 - G2八项能力收敛：tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2八项共享能力逐项收敛与正式准出报告_20261220_V0.1.md。
+- 平台Owner/管理角色/内容使用者统一治理：tasks/results/MAB/MAB_第五步第二阶段平台Owner管理角色内容使用者统一治理专项报告_20261220_V1.0.md。
 - G1/G2组级准出审查：tasks/results/MAB/MAB_第五步第二阶段G1_G2剩余工作包收敛与组级准出审查报告_20261220_V0.1.md。
 
 ## 执行边界
