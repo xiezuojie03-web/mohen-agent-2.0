@@ -18,7 +18,7 @@
 - G1：10/10 READY_WITH_LIMITATIONS；G2共享工作包WP-G1G2-02：READY_WITH_LIMITATIONS。
 - G1/G2组内工作包收敛、共享对象和组级交叉核对已完成；成果进入第二阶段全局证据限制汇总和跨组完整性核对。
 - G3：最终5/5工作包全部达到MAB依据准出条件；READY=0，READY_WITH_LIMITATIONS=5，HOLD=0。WAT-013/XWK-013分类7无任务准入，WAT-014/015/016/018无实施任务准入。G3组MAB依据审查完成，Live跨工作面E2E仍待STC。
-- G4：范围核定6包；WP-G4-01至WP-G4-04均READY_WITH_LIMITATIONS，G4累计4/6完成、工作包级HOLD=0；WP-G4-05、WP-G4-06待执行。HOM-013/C-07实际Studio入口保留GL-013 ProductLevel authority局部HOLD，不阻断C-01/C-02/HOM-015或其他工作包；HOM-001/HOM-002、D-02、H-18及个人数据授权限制均未解除；第三阶段未启动。
+- G4：范围报告V0.7核定6包；WP-G4-01至WP-G4-04均READY_WITH_LIMITATIONS，G4累计4/6完成、工作包级HOLD=0；WP-G4-05、WP-G4-06待执行。GL-013仅限制HOM-013/C-07 Studio入口；GL-017/XWK-012 Live Host保持NOT_CONNECTED/HOLD，待P1-02/E-04及A-G/E00依赖核验和G229/86/E2E/H-07/H-11限制解除；这些不阻断MAB依据准出。HOM-001/HOM-002、D-02、H-18及个人数据授权限制保持原状态；第三阶段未启动。
 - 下一步：WP-G4-05｜Global Navigation、Account、Session定点审查；随后按既定顺序推进WP-G4-06，再依PLAN核定G5—G7。
 - MAB第二阶段G1—G7全部完成后，才进入第三阶段独立复核和一次性交付准备。第三阶段完成后，才一次性交付STC。
 - **禁止阶段倒置：** 不向STC提前分批交付、派工或施工；不要求STC先施工/先通过生产E2E才能判定MAB第二阶段工作包准出。

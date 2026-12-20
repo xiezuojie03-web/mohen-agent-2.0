@@ -10076,3 +10076,11 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 工作包内独立反向复核PASS_WITH_LIMITATIONS；P1-02/E-04仍限制Live工程接线，但不构成本包MAB HOLD。正式状态READY_WITH_LIMITATIONS；G4累计4/6，HOLD=0；下一WP-G4-05。
 - G4范围报告正文V0.6→V0.7；CURRENT/AUTHORITY_INDEX/progress同步B3 V1.57、WP-G4-04报告和下一任务。
 - 未运行测试/E2E；未读取生产任务/事件/账户/个人数据；未触发生产API；未修改业务代码、Schema/Migration、RLS/GRANT、Storage、Runtime、Provider、生产数据或部署。第三阶段未启动，未向STC交付/派工/施工。
+
+
+## 2026-12-20｜WP-G4-04准出后CURRENT/AUTHORITY_INDEX同步复核
+
+- 起始main HEAD：b4ccc376b1b02df5b957fc1f58ac42f218fcbe29。
+- CURRENT的G4摘要补入范围报告V0.7及GL-017/XWK-012 Live Host NOT_CONNECTED/HOLD限制，明确P1-02/E-04、A-G/E00依赖及G229/86/E2E/H-07/H-11仍待处理，但不阻断MAB依据准出。
+- AUTHORITY_INDEX将B3 V1.57内容覆盖范围补齐WP-G4-04，并把下一任务从WP-G4-04修正为WP-G4-05。
+- 不改变WP-G4-04报告、B3设计或工程结论，不重做前序工作包，不修改代码/生产数据。
