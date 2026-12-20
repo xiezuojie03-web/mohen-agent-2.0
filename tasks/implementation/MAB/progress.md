@@ -9985,3 +9985,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 
 
 - **2026-12-20报告证据表补全：** 定点核查报告已逐项补齐全部文件的完整路径、正文版本/Blob SHA、具体章节、原文规定与修订前支持程度，并增加修订后各规则项COMPLETE判定；不改变已提交的规范性内容及工程未验证限制。
+
+
+## 2026-12-20｜MAB第五步第二阶段G3/G4状态及权威版本同步纠偏
+
+- 核验起始main HEAD：`31a014b3c06328ce392654150d32509c5d2c764b`；唯一施工计划文件Blob SHA：`1de871ec41486a58f559c159c09eb5572480fd2a`。
+- 版本核验：PLAN文件头已标示V6.21，TASK_EXECUTION_PROTOCOL V0.8 §8亦正确引用V6.21；PLAN §7末尾版本说明仍残留V6.20，属于PLAN内部版本镜像不一致。本次将§7当前版本同步为V6.21，并将该段改为只声明当前正文权威性，不复制历史变更流水。未修改执行协议。
+- 状态镜像纠偏：CURRENT与AUTHORITY_INDEX中将当前有效PLAN版本引用从V6.20同步为V6.21；G4范围报告的输入main HEAD为`5e11218c322bab303adb9e643731e4a6afc5f76d`，该HEAD所含PLAN文件头同样为V6.21，故将报告中的“当前施工计划V6.20”纠正为V6.21。
+- 任务状态：G1/G2 11/11工作包完成；G3 5/5工作包READY_WITH_LIMITATIONS、HOLD=0；G4已核定6个工作包，尚未逐包审查，下一任务WP-G4-01。G5/G6/G7后续按PLAN和真实依赖核定；第三阶段未启动，未向STC分批交付、派工或施工。
+- 本次仅同步权威版本、状态镜像与执行记录；未改变G4工作包范围、顺序、Owner决策边界或任何MAB阶段门；未修改业务代码、数据库、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
+- 同步文件：`tasks/implementation/MAB/PLAN.md`、`CURRENT.md`、`tasks/implementation/MAB/AUTHORITY_INDEX.md`、G4范围核定报告及本文件。
+- 本次采用单一Git提交原子更新；提交后按同一提交回读全部五个文件核验。

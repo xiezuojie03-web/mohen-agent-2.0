@@ -1,10 +1,10 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-20（UTC+8；MAB第五步第二阶段G1/G2准出语义纠偏）
+更新时间：2026-12-20（UTC+8；MAB第五步第二阶段G4范围核定及权威版本同步）
 本文件只镜像状态，不定义工作范围、阶段顺序、准入/准出或授权。冲突时以PLAN及现行成果标准、正式工作包成果为准。
 
 ## 当前权威文件
-- 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.20。
+- 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
 - B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.51（含G3-01至G3-05定点补充）。
