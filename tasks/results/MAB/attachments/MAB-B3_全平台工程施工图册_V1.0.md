@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.65**
+- 内容版本：**V1.66**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -3055,6 +3055,20 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - 删除先阻断消费/撤权，再清理Personal关系/副本/缓存；
 - Reference/Copy/ResumeItem/源对象/审计记录分别处理；
 - 未获Owner接受前不实现、不导出、不删除；不新增Mapping、API、表、列、Migration、Storage Bucket或第二套数据权利平台。
+
+##### 11.7.14 XWK-007｜Studio→Personal Reference / Copy / Private Collection连接合同
+
+**依据：Owner正式决策MAB-OWNER-PD-20261216-01 §PD-06。** 本节将既有Owner决策定点整合进Personal唯一设计图册；XWK-007仍是跨工作面连接能力，不创建直接Mapping边或新的Mapping ID。
+
+1. **Reference默认：** 仅保存精确TypedRef@Revision与最小来源摘要；每次读取重新核验源Project可见性、源Owner/当前Membership、Revision、rights和consumer purpose。Reference不复制源正文、不转移所有权。
+2. **Copy显式：** 仅由用户明确点击/确认触发；源权利、Project策略和当前访问条件允许后，创建独立Personal-owned资产，保存source Ref/Revision、创建动作和来源谱系。不得后台自动复制、不得用Reference冒充Copy。
+3. **Private Collection独立：** Personal Collection是Principal私有容器，不是Project Collection；默认不对Project成员或其他Principal共享。
+4. **源端不转移：** Studio research_collection与reading_note始终保持Project资产及STC-03责任；Personal关系、Copy或删除不改变Studio源对象。
+5. **权利变化：** 源对象撤权、Project成员资格变化、Revision变化或rights变化时，Reference停止展示或重新评估；Copy是否可继续使用由复制时权利许可及后续权利规则决定，不得假定永久授权。
+6. **删除边界：** 删除Reference仅解除Personal关系；删除Copy仅删除独立Personal副本；二者都不得删除Studio源对象。
+7. **Grant边界：** PersonalDataGrant控制Agent/Provider读取Personal数据的用途/范围，不替代人类用户对Studio Project源对象的访问权；ProjectRole也不自动授予Agent读取Personal数据的Grant。
+8. **真源隔离：** Personal札记、收藏、标签、偏好、Journey和用户表达是个人数据/用户贡献，不自动成为Knowledge/World事实、Claim或Evidence；用户贡献必须经过独立证据/来源/资格流程。
+9. **验收：** Reference默认不复制；Copy必须显式且独立；Project Owner/Revision/rights可追溯；Personal与Project对象所有权分离；不创建新Mapping边。
 
 ##### 11.8 WATCH｜策展作品世界与沉浸消费
 
@@ -7810,3 +7824,6 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 
 - **V1.65（2026-12-20，WP-G6-06 PER-022/PER-023个人数据导出/删除定点补充）：** 在唯一Personal §11.7下新增§11.7.13，明确Owner本人导出范围、Manifest/私有交付/Receipt，个人数据删除与单对象删除/Grant撤权/源对象删除分离，Reference/Copy/ResumeItem边界，LegalHold/Retention与备份清理待Owner接受；未授权工程/生产操作，未新增API/Schema/Migration/Storage/Mapping。
+
+
+- **V1.66（2026-12-20，WP-G6-07 XWK-007 Studio→Personal连接合同补充）：** 在唯一Personal §11.7下新增§11.7.14，固化Owner PD-06的Reference默认、Copy显式、Private Collection独立、Project资产不转移及删除/Grant/真源边界；不创建直接Mapping边或新Mapping ID。XWK-018既有设计保持，Migration/备份差异交G7核验。

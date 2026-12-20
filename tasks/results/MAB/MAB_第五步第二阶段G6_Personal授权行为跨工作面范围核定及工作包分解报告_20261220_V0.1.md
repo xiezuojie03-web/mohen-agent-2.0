@@ -1,6 +1,6 @@
 # 墨痕2.0｜MAB第五步第二阶段 G6｜Personal授权/行为/跨面范围核定及工作包分解报告
 
-版本：V0.6｜日期：2026-12-20（UTC+8；WP-G6-01至06完成）
+版本：V0.7｜日期：2026-12-20（UTC+8；G6七包全部完成）
 核定main HEAD：82c93e4a9bc1f211ea309cf0411172142eccac7d
 依据：PLAN V6.21 §4.2—§4.3；TASK_EXECUTION_PROTOCOL V0.8；CP-5 V2.1；308项能力最终处置策略表V0.2；B3当前正文V1.63；G3/G4/G5已准出成果。
 原专业责任：STC-04。
@@ -117,3 +117,10 @@ WP-G6-05（PER-012/013/014/015/016，5/5）READY_WITH_LIMITATIONS；正式成果
 ## 12. WP-G6-06执行状态更新（V0.6）
 
 WP-G6-06（PER-022/PER-023，2/2）READY_WITH_LIMITATIONS；正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G6-06_Personal数据导出删除与跨对象关系清理定点设计审查报告_20261220_V0.1.md。B3 V1.65原位新增§11.7.13，标记PROPOSED/OWNER_ACCEPTANCE_REQUIRED；导出范围、交付、删除范围、保留期限、LegalHold和硬清除条件待Owner正式接受。未执行生产导出或删除。G6累计6/7，下一包WP-G6-07。
+
+
+## 13. G6整体闭环与准出（V0.7）
+
+G6七个工作包全部完成，能力分母31/31，工作包分母7/7；所有工作包结论均为READY_WITH_LIMITATIONS。正式整体闭环报告：tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md。
+
+G6组级结论READY_WITH_LIMITATIONS。MOH-005与PER-022/PER-023 Owner待决、XWK-014生产证据HOLD、PER-019/020/025分类7不准入、Interest/Resume/Journey未接通、XWK-018迁移账本/备份证据交G7等限制完整披露。上述限制不阻断G6设计依据准出；未授权任何工程/生产操作。

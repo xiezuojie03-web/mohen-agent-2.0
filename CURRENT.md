@@ -7,7 +7,7 @@
 - 唯一施工计划：tasks/implementation/MAB/PLAN.md V6.21。
 - MAB第五步成果标准：tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md V1.3。
 - 执行协议：TASK_EXECUTION_PROTOCOL.md V0.8。
-- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.65（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
+- B3工程设计依据：MAB-B3全平台工程施工图册，当前正文V1.66（含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
 - G1/G2准出矩阵：正文V2.3。
 - G1/G2组级审查报告：正文V0.4。
 - WP-G1-08专项报告：正文V0.4。
@@ -52,7 +52,7 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 
 
 ## G6当前状态（2026-12-20）
-- G6范围报告V0.2冻结31项能力、7个工作包；WP-G6-01（5项授权能力）、WP-G6-02（7项概览/档案/札记/偏好能力）、WP-G6-03（4项兴趣能力）、WP-G6-04（6项Resume/来源适配能力）均READY_WITH_LIMITATIONS，G6累计6/7；WP-G6-05（5项Journey生命周期能力）与WP-G6-06（2项导出/删除能力）均READY_WITH_LIMITATIONS；下一包WP-G6-07。
+- G6范围报告V0.2冻结31项能力、7个工作包；WP-G6-01（5项授权能力）、WP-G6-02（7项概览/档案/札记/偏好能力）、WP-G6-03（4项兴趣能力）、WP-G6-04（6项Resume/来源适配能力）均READY_WITH_LIMITATIONS，G6七个工作包全部READY_WITH_LIMITATIONS，31/31能力行已处置，G6正式闭环，整体结论READY_WITH_LIMITATIONS。下一步核定G7真实范围与工作包分母。
 - 生产PersonalDataGrant、GrantEvent、purpose registry、grantee registry均为0，默认DENY；identity/personal共19表全部启用RLS；4条Principal↔Account映射VERIFIED，但ProjectMembership/GovernanceGrant均0；XWK-014继续生产证据HOLD。未执行Grant写入或激活。
 - PER-022/023、XWK-007设计补充尚待相应工作包；MOH-005偏好提案已进入B3 V1.64，默认值/作用范围/跨设备同步待Owner正式接受，未接受前工程不准入；PER-019/020/025证据不足保持不准入。G7数据库/Migration/权限/运行身份范围尚未核定。
 
@@ -82,3 +82,11 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 ## WP-G6-06数据权利待决（2026-12-20）
 - B3 V1.65 §11.7.13为导出/删除提案，待Owner接受导出类别/格式/交付有效期、删除范围/保留期限/LegalHold/备份清理规则；接受前不准入工程与生产操作。
 - 当前仅有单对象软删除与部分关系行清理；无用户级导出/删除服务。未执行导出、删除或读取个人内容。
+
+
+## G6正式闭环（2026-12-20）
+- G6范围31项能力、7个工作包，7/7完成；整体结论READY_WITH_LIMITATIONS；正式报告：tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md。
+- B3 V1.66新增§11.7.14，固化Owner PD-06 Reference默认、Copy显式、Private Collection独立；无直接Mapping边。XWK-018设计完整，Migration账本/备份限制交G7。
+- Owner待决：MOH-005默认值/作用范围/同步规则；PER-022/023导出/删除/保留/LegalHold。接受前不准入工程/生产操作。
+- 能力级限制：XWK-014生产证据HOLD；PER-019/020/025分类7不准入；Interest/Resume/Journey服务未接通；WATCH生产Schema与API不一致；Studio Resume通用Route Owner边界交G7核验。
+- 下一步：按PLAN V6.21/CP-5 V2.1核定G7范围和真实工作包分母；不启动第三阶段或STC交接。

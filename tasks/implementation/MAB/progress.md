@@ -10275,3 +10275,14 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 独立反向复核未把单对象软删除当用户级删除、未把Grant撤权当删除、未把Personal引用解除扩大为源对象删除、未擅自设定保留期限或LegalHold权限。
 - WP-G6-06 READY_WITH_LIMITATIONS；G6累计6/7。同步B3 V1.65、G6范围报告V0.6、WP-G6-06报告、AUTHORITY_INDEX、CURRENT、progress；未读取个人内容或执行导出/删除。
 - 下一包WP-G6-07 Studio→Personal连接合同与Personal/world真源隔离。
+
+
+## 2026-12-20｜G6 WP-G6-07与G6整体闭环
+
+- 起始main HEAD：28c62d16a93b15cdd7f03c2d01e46394c4dec909；能力分母XWK-007/XWK-018共2项。
+- XWK-007：回溯Owner正式决策MAB-OWNER-PD-20261216-01 §PD-06；Reference默认、Copy用户显式、Private Collection独立；Studio research_collection/reading_note继续是Project资产。B3唯一Personal §11.7新增§11.7.14（V1.66），不创建直接Mapping边/新Mapping ID。
+- XWK-018：Personal与Knowledge/World真源分离设计已完整；personal typed_ref registry仅work_revision；三份Personal迁移文件未登记在生产Migration ledger、对应表已存在；备份/恢复证据不足，交G7核验，不在G6修改。
+- WP-G6-07 READY_WITH_LIMITATIONS；独立反向复核未混同Reference/Copy/Private Collection、未混同Personal与Project/World真源、未把Migration问题转为生产修改授权。
+- G6整体闭环：7/7工作包、31/31能力行，全部READY_WITH_LIMITATIONS；整体READY_WITH_LIMITATIONS。Owner待决MOH-005与PER-022/023保留；XWK-014及PER-019/020/025证据限制保留；Interest/Resume/Journey未接通；XWK-018迁移/备份交G7。
+- 正式报告：tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md；G6范围报告正文V0.7；B3 V1.66；同步AUTHORITY_INDEX、CURRENT、progress。未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署；未执行个人数据导出/删除、Grant写入或Studio Copy。
+- 下一步：按PLAN V6.21、CP-5 V2.1、308项策略表V0.2、B3 V1.66及G1—G6成果核定G7真实工作包分母。

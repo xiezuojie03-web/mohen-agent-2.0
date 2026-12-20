@@ -23,7 +23,7 @@
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.3（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.65；含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
+- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.66；含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
 - 唯一身份/权限/审批语义依据：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14，审批链去重唯一规则为§14.3.1；API派生表达为`specs/API_TOOL_CONTRACT.md` §10.5.1；Admin派生表达为`tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md`（当前正文V1.5）。
 - H1/H2/H3与I组件专业方法细则：`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`；上位为MHKA-02 §3/§8/§10及MHKA-04 §6。该合同是现行设计/专业方法依据，不代表工程实现或运行验收通过。
 - 2026-12-20审批链去重定点核查证据：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`；该报告是核查证据，不替代上述规范性合同。
@@ -88,6 +88,8 @@
 - WP-G6-04 Personal Resume与来源工作面Checkpoint适配定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-04_PersonalResume与来源工作面Checkpoint适配定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；6/6能力；EXP仅有origin_snapshot无CheckpointRef；WATCH生产表缺owner_user_id/revision_id；Studio研究任务有63条Owner/Checkpoint但通用Resume Route允许Operator且普通路径未强制Owner；不准直接复用；未修改工程/生产）。
 - WP-G6-05 Personal Journey阶段/Checkpoint/分支/暂停恢复/归档生命周期定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-05_PersonalJourney阶段Checkpoint分支暂停恢复与归档生命周期定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；5/5能力；LiveJourneyPanel仅静态HOLD，无Journey API/Repository/数据表/Checkpoint/分支或状态事件；Agent建议不得自动正式化；未修改工程/生产）。
 - WP-G6-06 Personal数据导出、删除与跨对象关系清理定点设计审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-06_Personal数据导出删除与跨对象关系清理定点设计审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；2/2能力；无ExportJob/DeletionRequest服务；现有单对象软删除不等于用户级删除；B3 V1.65原位新增§11.7.13，导出范围/交付/保留/LegalHold待Owner接受；未执行生产导出/删除）。
+- WP-G6-07 Studio→Personal连接合同与Personal/world真源隔离定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G6-07_Studio至Personal连接合同与PersonalWorld真源隔离定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；2/2能力；Owner PD-06 Reference/Copy/Private Collection边界已原位整合B3 V1.66 §11.7.14；无Studio来源TypedRef注册；XWK-018 Migration/备份限制交G7；无直接Mapping边）。
+- G6 Personal授权/行为/跨工作面整体闭环与准出：`tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；7/7工作包、31/31能力行；Owner待决与生产限制明确；不代表工程/生产PASS）。
 - WP-G5-01 Live ExploreStage、时空/比较与关系证据读取定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；9/9能力逐项审查；继承B3 V1.59 X-01/B3-CL-API-001，无需新增B3设计补充；明确API-015可信资格上下文缺口、Live时间/比较消费及topic隔离差异、关系字符串SUPPORTED/FACT_EVIDENCED语义风险；API-014 423继续失败关闭；未运行E2E/未修改工程或生产系统）。
 - WP-G5-02 ExploreSession、Trail/Branch/Transition/Checkpoint与Owner会话定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；8/8能力逐项审查；B3 V1.60原位补充EXP-023私有DiscoveryRecord A线设计；EXP-032仅Owner元数据GET入口FE适配；当前Supabase explore_sessions 7列/1行/RLS开无policy，Owner Route层检查存在但DATABASE_URL角色与DB层隔离未证明；H-10/H-12保持HOLD；未运行E2E/未修改工程或生产系统）。
 - WP-G5-03 历史空间证据S1—S5定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G5-03_历史空间证据S1-S5定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；EXP-029 1/1审查；B3 V1.61刷新X-04当前main事实；Live已接API-018并消费spatialEvidence，但topic未传、visuals为空；生产主张/关联/空间适用证据0、PostGIS未安装；H-18 PARTIAL/BLOCKED_REAL_DATA；未运行当前E2E/未修改工程或生产系统）。
@@ -110,7 +112,7 @@
 
 **当前生产证据：** 2026-12-20 17:54（UTC+8）Supabase生产只读核验事实见WP-G1-08 V0.4、G2 V0.4、组级审查V0.4及准出矩阵V2.3。未将只读事实解释为工程PASS。
 
-**下一任务：** G1—G5累计27/27；G6范围31项能力、7个工作包，WP-G6-01至WP-G6-06均READY_WITH_LIMITATIONS，累计6/7；下一包WP-G6-07。MOH-005偏好默认值/作用范围/同步规则，以及PER-022/023导出/删除范围/保留/LegalHold待Owner正式接受；未接受前不准入工程/生产操作。G7范围与分母尚未核定，G6完成后核定。第三阶段未启动，不提前向STC交付、派工或施工。
+**下一任务：** G1—G6累计工作包34/34（G1—G4 22/22、G5 5/5、G6 7/7）；G6正式闭环报告READY_WITH_LIMITATIONS。下一步按PLAN V6.21、CP-5 V2.1、308项策略表V0.2、B3 V1.66及G1—G6成果核定G7真实范围与工作包分母，不预填数量。MOH-005、PER-022/023 Owner待决继续保留；G7其他无依赖核验可继续。第三阶段未启动，不提前向STC交付、派工或施工。
 
 **阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.21 §4.2及成果标准V1.3 §10.2/§10.7。
 
