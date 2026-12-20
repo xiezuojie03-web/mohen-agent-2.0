@@ -1,7 +1,7 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-更新时间：2026-12-20（UTC+8；平台Owner/管理角色/内容使用者统一治理专项）
-本专项起始main HEAD：1e5135eb0e42ea98aa7a1599eb0ef16ef5c4f64d；本专项连续提交后状态以当前main HEAD为准。
+更新时间：2026-12-20（UTC+8；MAB第五步第二阶段Owner审批链输入同步）
+本轮输入同步起始main HEAD：a21216ba18cccd7ab2ad4fa21f66af0fcef7a1ed；后续同步提交及最终状态以当前main HEAD为准。
 本文件只镜像当前状态，不定义工作范围、阶段顺序、准入规则或授权；唯一执行依据为 tasks/implementation/MAB/PLAN.md。
 
 ## 当前权威文件
@@ -64,6 +64,7 @@
 - 工程派生映射：B3 §1.2、§2.3、§5.2、§11.6.4—§11.6.5；Admin技术规范§3—§6、§9.2—§9.4。
 - 身份、等级、成员关系、管理授权、审核资格及审批生命周期统一以SECURITY_ACCESS_CONTRACT §12、§14为准；连续普通审批节点去重规则现由§14.3.1明确；API §10.5.1、B3及Admin技术规范只承担接口/工程/界面派生表达。
 - 本次定点核查已补齐AccountRef识别、连续可合并节点边界、最高适用节点Grant重验、不可合并责任、跳过审计和Admin/API呈现要求；未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。工程实现及生产运行验证仍NOT_VERIFIED。报告：tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md。
+- 本轮第二阶段输入同步与工作包影响核查：`tasks/results/MAB/MAB_第五步第二阶段Owner审批链去重规则输入同步与G1G2工作包影响核查报告_20261220_V1.0.md`。仅WP-G1G2-02需要定点同步；其余G1/G2包无实质影响，既有准出状态维持。
 - MAB第五步第二阶段已按PLAN V6.20动态继承最新有效设计/权限/API/专业合同及B3；本轮影响核查仅要求WP-G1G2-02定点同步审批链输入与验收约束，其余G1/G2工作包无实质影响。G1/G2既有包状态、组级HOLD及ADM-004 O-02至O-05待决范围不变；G3—G7后续包按届时最新权威输入按需核查，不提前重构或暂停。当前输入：SECURITY §14.3.1、API §10.5.1、B3 V1.46、Admin规范V1.5。
 - ProductLevel Approver及专业Credential Issuer仍须由对应政策正式指定；未指定时相关人工申请/资格认定保持PENDING_AUTHORITY/HOLD。相关Schema/API/RLS/GRANT/真实UI与E2E实现未因本次文档整合而视为完成。
 - G1/G2原有工作包数量、闭环状态及HOLD均不变；未启动G3、第三阶段或STC-06施工。
