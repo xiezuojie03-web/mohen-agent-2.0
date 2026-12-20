@@ -1,6 +1,8 @@
-# CURRENT｜墨痕 2.0 当前工程状态
+# MAB执行进展记录｜历史状态镜像与追加式任务回执
 
-更新时间：2026-12-20（UTC+8；WP-G5-05正式准出，G5累计5/5并正式闭环）
+> 前文保留的是历史状态镜像，不是当前状态权威；当前状态只读根目录CURRENT.md。自本条之后按追加方式记录任务回执。
+
+历史镜像更新时间：2026-12-20（UTC+8；当时WP-G5-05正式准出，G5累计5/5并正式闭环）
 本文件只镜像状态，不定义工作范围、阶段顺序、准入/准出或授权。冲突时以PLAN及现行成果标准、正式工作包成果为准。
 
 ## 当前权威文件
@@ -166,3 +168,20 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - B3 §13.8原位补充至V1.69：干净staging、.vercelignore denylist、完整source manifest、部署后完整文件树、Secret有效性核验/必要轮换、私有原件和数据库数据排除。
 - 正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G7-06_Vercel部署源包与部署安全定点审查报告_20261220_V0.1.md；READY_WITH_LIMITATIONS；部署源包安全子状态HOLD。
 - G7累计6/6；进入MAB第五步第二阶段G1—G7整体一致性核对和正式闭环判断，不启动第三阶段/STC交接。
+
+
+---
+
+## 2026-12-21｜MAB第五步第二阶段G1—G7全局核对与阶段门更新
+
+- 起始main HEAD：6b2960f5998e5a37c1b0729b7927531a95eb27c8（WP-G7-06最后工作包成果）。
+- 权威输入：AGENTS.md Blob 17de0608cfc2bc7a02c58dc2a0d6ea71dc660a0c；PLAN V6.21；成果标准V1.3；TASK_EXECUTION_PROTOCOL V0.8；CP-5 V2.1；B3 V1.69。
+- 308项策略表Blob：8c1fff38ab6f3100313ac20e60cb1adcdc72babb；核对308行、308个唯一capability_id、无重复；七类分类统计36/3/0/39/177/15/38，合计308。
+- G1/G2 11/11、G3 5/5、G4 6/6、G5 5/5、G6 7/7、G7 6/6；合计40/40工作包，全部READY_WITH_LIMITATIONS。
+- 完成跨组共享对象/能力交叉引用/专业责任/依赖/证据限制去重核对；G7范围报告V0.2的0/6、2/6旧状态冲突已修正为V0.3最终6/6。
+- 正式成果：tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md；结论PASS_WITH_LIMITATIONS。
+- 状态同步：PLAN V6.21 §4.3更新为第二阶段COMPLETE_WITH_LIMITATIONS、第三阶段待独立复核；根CURRENT更新为第三阶段唯一断点；AUTHORITY_INDEX更新G6/G7状态、B3 V1.69和全局报告入口。
+- 变更提交序列：全局报告05edcedf68e1dc4cfda726f8317e21d3dd2277e0；G7范围报告V0.3 5d3ce5a5d040eaca852a6998ddb8f857cc1fcecd；PLAN 3cb6e37cee9b60a25915561c1893c52356900a65；CURRENT 8b040dabe8aa9dda527f3873d920c1d1f11c0a6a；AUTHORITY_INDEX 088f379ecaea0cde4df94bac4b6bee1c02caaf7c。
+- 本轮未修改业务代码、API、Schema/Migration、RLS/GRANT、Storage对象、生产数据、Runtime、环境变量、Secret或部署；未创建STC任务号、未向STC交付/派工/施工。
+- 未完成/下一任务：MAB第五步第三阶段3.1—3.4独立复核与一次性交付准备。执行方全局核对不等于独立Reviewer签署；第三阶段须由与成果编制责任分离的Reviewer完成。
+- Owner待决继承：MOH-005、PER-022/PER-023；接受前不准入对应工程/生产动作。技术事项不提交Owner代替专业判断。
