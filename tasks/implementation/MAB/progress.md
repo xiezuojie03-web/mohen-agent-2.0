@@ -108,3 +108,16 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - DB机器角色与人类Reviewer/ManagementRole分开；mohen_app_runtime NOLOGIN/NOBYPASSRLS，mohen_m5_worker_login LOGIN/NOINHERIT；未观察到mohen_*应用会话，实际运行身份交WP-G7-05。
 - WP-G7-02 READY_WITH_LIMITATIONS；正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md。无代码/Schema/Migration/RLS/GRANT/生产数据修改。
 - G7累计2/6；下一包WP-G7-03 RLS/GRANT/Policy/SECURITY DEFINER函数ACL。
+
+
+## 2026-12-20｜WP-G7-03 RLS/GRANT/Policy/函数ACL定点审查
+
+- 起始HEAD：28cfee4d9b515b99fd7145dfc7c8d4978e011a2b；生产只读目标：mohen-cloud / fwrhxddcpkibsnmddcfl / PostgreSQL 17.11。
+- 依据：B3 V1.66 §3.3 S-03/S-04、§13.5.2；SECURITY_ACCESS_CONTRACT §12/§14；策略表STD-C01/C06/C11/D04；Mapping AUTH-02/S-03/S-04。
+- 五张目标Studio表RLS/FORCE均OFF；Policy存在但因RLS OFF不生效。app_runtime无目标表直接CRUD，Gate Authority仅有studio.work_revisions SELECT；anon/authenticated无studio Schema USAGE。
+- 五个SECURITY DEFINER函数均postgres Owner、proacl NULL；PUBLIC默认EXECUTE有效。mohen_app_runtime及mohen_gate_authority有studio Schema USAGE与函数EXECUTE。apply_execution_control内部Actor/Owner校验；其余目标函数未发现等价DB调用者绑定。
+- 应用代码路径与DB函数路径已分开核对；formal-publication-chain.ts存在persist_private_submission_snapshot调用适配器；其他函数不因存在而推断生产请求已调用。Runtime身份和调用证据留WP-G7-05。
+- B3既有§13.5.2设计依据完整，无需B3增补；生产修复不属于MAB授权。WP-G7-03 READY_WITH_LIMITATIONS。
+- 正式成果：tasks/results/MAB/MAB_第五步第二阶段WP-G7-03_RLS_GRANT_Policy与SECURITY_DEFINER函数ACL定点审查报告_20261220_V0.1.md。
+- 未修改生产代码/API/Schema/Migration/RLS/GRANT/Policy/函数/生产数据/部署；未启动第三阶段或STC交接。
+- G7累计3/6；下一工作包WP-G7-04 Storage、备份与恢复。

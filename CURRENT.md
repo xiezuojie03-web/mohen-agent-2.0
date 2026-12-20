@@ -92,11 +92,13 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 下一步：按PLAN V6.21/CP-5 V2.1核定G7范围和真实工作包分母；不启动第三阶段或STC交接。
 
 
-## G7范围与当前执行状态（2026-12-20）
-- G7按CP-5六类共享工程对象冻结6个工作包：Migration、生产角色/成员关系、RLS/GRANT/Policy/函数ACL、Storage/备份恢复、Runtime身份/连接工厂/Cloud Executor、Vercel部署源包。
-- 主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；XWK-014与G6按消费者端/平台身份底座拆分，不重复计算；无新能力ID/Mapping。
-- WP-G7-01 READY_WITH_LIMITATIONS，G7累计2/6；当前main 126个migration SQL、生产ledger 50条、精确版本匹配19、file-only 107、ledger-only 31；7个重点M5及3个Personal Migration来源UNRESOLVED_SOURCE。
-- 后续依序WP-G7-02至WP-G7-06；G7范围报告：tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md。
+## G7范围与当前执行状态（2026-12-20；WP-G7-03已准出）
+- G7按CP-5六类共享工程对象冻结6个工作包；主要能力引用10项：GL-014、ADM-018/021/030、XWK-014/016、STD-C01/C06/C11/D04；无新能力ID/Mapping。
+- WP-G7-01、WP-G7-02、WP-G7-03均READY_WITH_LIMITATIONS，累计3/6；WP-G7-04、WP-G7-05、WP-G7-06未完成。
+- WP-G7-03生产只读核验：mohen-cloud PostgreSQL 17.11；studio.director_plans、work_revisions、submission_snapshots、execution_controls、execution_control_events五表RLS/FORCE均OFF；Policy文本存在但不生效；普通Runtime无五表直接CRUD，Gate Authority仅对studio.work_revisions有SELECT；五个目标SECURITY DEFINER函数Owner均postgres、proacl均NULL，PUBLIC默认EXECUTE有效，anon/authenticated无studio Schema USAGE，mohen_app_runtime与mohen_gate_authority有studio USAGE及函数EXECUTE。apply_execution_control有DB Actor/Owner校验，其他目标函数未发现等价调用者绑定。
+- 代码路径已区分：DirectorPlan应用路径在studio-director.ts直接写public.director_plans；WorkRevision应用路径写publication.work_revisions；formal-publication-chain.ts存在调用persist_private_submission_snapshot的适配器。未将函数存在推断为当前生产请求均已调用；实际Runtime身份及调用证据交WP-G7-05。
+- WP-G7-03正式报告：tasks/results/MAB/MAB_第五步第二阶段WP-G7-03_RLS_GRANT_Policy与SECURITY_DEFINER函数ACL定点审查报告_20261220_V0.1.md。B3 V1.66 §13.5.2已充分定义目标，不需新增平行规范或修改B3。
+- 下一工作包：WP-G7-04 Storage、备份与恢复。第三阶段及STC一次性交接均未启动。
 
 
 ## WP-G7-02生产身份审查（2026-12-20）
