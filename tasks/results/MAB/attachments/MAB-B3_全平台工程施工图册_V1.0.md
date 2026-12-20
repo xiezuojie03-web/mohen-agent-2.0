@@ -1656,7 +1656,7 @@ Creator / authenticated Session
 - **专业合同：** API §10.5、SECURITY §12.3、KALC §20、PERSISTENCE §6.3。
 - **当前工程事实：** Admin治理Route分散；未证明统一GovernanceTask/CheckRun/QualityReport/ImpactAssessment/Audit索引服务；publication相关表RLS关闭。
 - **施工处理：** ADD只读聚合/治理对象索引；KEEP作品审核、资格记录、发布记录、资产生命周期和分域审计原真源；不复制Receipt、不创建第二Gate或治理真源。
-- **数据/API/事件/权限：** GovernanceTask引用原对象ID/Revision；CheckRun/QualityReport引用实际测试证据；ReviewerDecision引用独立Reviewer主体；OwnerReleaseConfirmation独立记录Owner终签；AssetReviewDecision、ImpactAssessment及AuditEvent各自保留语义；队列为可重建投影，审计追加不可覆盖。
+- **数据/API/事件/权限：** GovernanceTask引用原对象ID/Revision；CheckRun/QualityReport引用实际测试证据；ReviewerDecision引用独立Reviewer主体；OwnerReleaseConfirmation仅在Owner保留事项触发时独立记录Owner决定；AssetReviewDecision、ImpactAssessment及AuditEvent各自保留语义；队列为可重建投影，审计追加不可覆盖。
 - **依赖/责任：** Admin/Governance Owner、Security/API/Persistence、各业务对象Owner；依赖H-01独立资格和H-09表级安全。
 - **验收/回归：** 原始对象可追溯；对象Revision变化时报告失效/需重评；重复动作幂等；并发决策拒绝覆盖；Operator不能代签Gate；跨角色正反授权测试。
 - **失败/恢复/回滚：** 原始证据缺失显示待补证而非PASS；投影可由原始事件重建；回滚只撤销聚合投影，不删除/覆盖原决策审计。
@@ -1673,7 +1673,7 @@ Creator / authenticated Session
 - **施工处理：** KEEP现有Owner责任、Operator治理路径、ReviewerDecision/OwnerReleaseConfirmation/专业Gate分离原则；不以一个status或同一身份合并三种决定。
 - **数据/API/事件/权限：** ReviewerDecision由独立Reviewer主体产生；OwnerReleaseConfirmation只记录Owner终签；G0—G5由独立Gate按资格合同签发。Owner=Creator的人文终签例外不等于Reviewer/Gate PASS。
 - **依赖/责任：** M5 Gate/Reviewer Owner、Security/DB、Admin Owner；依赖独立身份、资格、审计和RLS。
-- **验收/回归：** Creator/Operator自审拒绝；独立Reviewer可审且撤权/过期后拒绝；资格与精确WorkRevision绑定；每次签发可审计；Owner终签与Gate分开验证。
+- **验收/回归：** Creator/Operator自审拒绝；独立Reviewer可审且撤权/过期后拒绝；资格与精确WorkRevision绑定；每次签发可审计；适用Owner保留决定与Gate分开验证。
 - **失败/恢复/回滚：** 独立资格不可用时停止正式发布；恢复必须重新核资格；回滚关闭发布入口但保留既有审计，不复活已撤资格。
 - **HOLD/DEFER：** H-01/H-09保持HOLD。
 - **专业授权门：** 不启用Reviewer/Gate，不改权限/RLS；必须单独专业授权和真实非生产验证。
@@ -1929,7 +1929,7 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 |---|---|---|---|---|---|
 | STC03-A01 / A-01 | 八工作区、四队列、六路径一体化导航与治理首屏 | 八工作区导航已存在；四队列配置存在但三队列静态H-13，独立队列仅部分真实 | PARTIAL | KEEP八工作区导航；完善每区内容和队列入口；九旧入口按legacy映射无损归位 | 八区可达；旧入口功能不丢；四队列真实状态透明 |
 | STC03-A02 / A-02 | 四队列真实投影、任务详情、primary_queue和迁移事件 | 四队列只读责任投影、任务详情与部分写动作已接通（2026-12-10）；仍无统一GovernanceTask/primary_queue/迁移事件 | PARTIAL | 依§11.6.3先核对原始表和等价服务；未来经授权新增只读投影/任务服务，不复制真源 | 四队列源表可追溯；Owner空队列真实为空；迁移有事件 |
-| STC03-A03 / A-03 | Owner/Reviewer/Gate/Operator责任分离，决策详情与审计 | Reviewer/Operator部分发布链存在；OwnerReleaseConfirmation独立服务和完整Gate闭环未证实 | PARTIAL | 保留既有Reviewer/Operator API；Owner确认、Gate资格分开；补任务详情/授权/理由/证据 | 角色交叉负向测试；精确Revision决策记录 |
+| STC03-A03 / A-03 | Owner/Reviewer/Gate/Operator责任分离，决策详情与审计 | Reviewer/Operator部分发布链存在；OwnerReleaseConfirmation独立服务和完整Gate闭环未证实 | PARTIAL | 保留既有Reviewer/Operator API；适用Owner保留决定、Gate资格分开；补任务详情/授权/理由/证据 | 角色交叉负向测试；精确Revision决策记录 |
 | STC03-A04 / A-02 | 作品治理完整路径P1/P2 | submit/decided/reviewer/publish/unpublish API存在 | PARTIAL | 对齐WorkRevision、SubmissionSnapshot、ReviewerDecision、Owner确认、PublishedPointer，不创建第二正文/发布真源 | P1/P2逐路径；CAS/幂等/权限；发布精确Revision |
 | STC03-A05 / A-02 | 知识资产审核、权利、存档和影响分析 | KnowledgeAssetInspector可读取私有资产；缺AssetReviewDecision/Archive/ImpactAssessment | PARTIAL | 保留Inspector；区分13类Studio资产与public.assets图片目录；新增能力须单独授权 | Source/AssetRevision/Rights可回查；无自动下架 |
 | STC03-A06 / A-04 | Account/Role/Level与Membership/Grant/Invite分层 | /api/admin/users及状态/角色管理存在；Membership/Grant/Invite/申请/事件已建独立模型并迁出账户角色（2026-12-10） | PARTIAL | 保留Session/Account；未来独立授权模型，不将账户角色等同项目权限 | 跨Owner/Grant范围/过期/撤销/Invite未接受负向测试 |
@@ -2823,7 +2823,7 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **施工处理：** KEEP唯一Studio→Admin→Publication→WATCH真源链；ADAPT缺失的交接/聚合/消费呈现；不得复制Work、WorkRevision、PublicationSnapshot、Gate或作品库。
 - **数据/API/事件/权限：** 同一Creator/Project/Root/WorkRevision贯穿；ReviewerDecision、OwnerReleaseConfirmation、独立Gate分开；PublishedPointer必须指向精确WorkRevision；WATCH每次重新检查G5/consumer/purpose/scope/rights。
 - **依赖/责任：** Studio、Admin、Publication/WATCH、M5 Gate、Identity/DB、Agent Runtime Owner；依赖H-01/H-02/H-06/H-07/H-09。
-- **验收/回归：** 同一真实作品八维链路、独立Reviewer、Owner终签、发布/撤回、精确Revision消费、跨角色拒绝、撤权/恢复；不得用不同作品拼接PASS。
+- **验收/回归：** 同一真实作品八维链路、独立Reviewer、适用Owner保留决定、发布/撤回、精确Revision消费、跨角色拒绝、撤权/恢复；不得用不同作品拼接PASS。
 - **失败/恢复/回滚：** 任一Gate/权限/Revision失败则停止发布/消费；恢复重新核验同一作品链；回滚关闭新交接/发布入口并保留历史审计。
 - **HOLD/DEFER：** H-01/H-02/H-06/H-07/H-09保持HOLD。
 - **专业授权门：** 不改代码/API/DB/RLS/Gate/Registry/Runner/Runtime；必须按M5和阶段C批次独立授权。
@@ -6045,7 +6045,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **专业合同：** API §10.5、SECURITY §12.3、KALC §20、PERSISTENCE §6.3
 - **当前工程事实：** 治理Route分散；统一治理聚合对象服务未证；出版表RLS关闭。
 - **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`
-- **施工边界与数据/API/事件/权限：** ADD聚合/索引投影；保留ReviewerDecision、OwnerReleaseConfirmation、AssetReviewDecision、Gate和原始AuditEvent真源。
+- **施工边界与数据/API/事件/权限：** ADD聚合/索引投影；保留ReviewerDecision、适用OwnerReleaseConfirmation、AssetReviewDecision、Gate和原始AuditEvent真源。
 - **依赖与责任角色：** Admin/Governance/API/Security/Persistence Owner；依赖H-13/H-09。
 - **验收与回归：** 原始对象/Revision可追溯、报告过期识别、追加审计、幂等与角色负测；R-11/R-12。
 - **失败、恢复与回滚：** 证据缺失待补证；投影可重建；回滚聚合投影不删审计。
@@ -6058,9 +6058,9 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **专业合同：** SECURITY、KALC、API、H1/H2/H3
 - **当前工程事实：** Operator/发布链部分存在；独立Reviewer/Gate实际闭环未证明；10表RLS关闭。
 - **B2最终双轴裁决：** `HOLD + KEEP`
-- **施工边界与数据/API/事件/权限：** KEEP三种责任分离；OwnerReleaseConfirmation、ReviewerDecision、专业Gate不可合并。
+- **施工边界与数据/API/事件/权限：** KEEP三种责任分离；仅适用时的OwnerReleaseConfirmation、ReviewerDecision、专业Gate不可合并。
 - **依赖与责任角色：** M5 Gate/Reviewer、Security/DB、Admin Owner；依赖H-01/H-09。
-- **验收与回归：** Creator/Operator自审拒绝；独立Reviewer与Gate资格正反；Owner终签单独记录。
+- **验收与回归：** Creator/Operator自审拒绝；独立Reviewer与Gate资格正反；Owner保留决定（仅适用时）单独记录。
 - **失败、恢复与回滚：** 资格失败停止发布；恢复重验；回滚关闭入口不复活资格。
 - **HOLD/DEFER及解除条件：** H-01/H-09 HOLD。
 - **专业授权门：** 不启用Reviewer/Gate、不改RLS；需独立授权。
@@ -6229,7 +6229,7 @@ FORCE ROW LEVEL SECURITY须逐表核验表Owner、SECURITY DEFINER函数和维�
 - **B2最终双轴裁决：** `HOLD + ADAPT`
 - **施工边界与数据/API/事件/权限：** KEEP唯一Studio→Admin→Publication→WATCH链；局部适配交接，不复制作品/发布/Gate真源。
 - **依赖与责任角色：** Studio/Admin/Publication/WATCH/M5 Gate/Security Owner；依赖H-01/H-02/H-06/H-07/H-09。
-- **验收与回归：** 同一Creator/Project/Root/WorkRevision全链、独立Reviewer、Owner终签、G5/rights/撤权；R-06—R-10。
+- **验收与回归：** 同一Creator/Project/Root/WorkRevision全链、独立Reviewer、适用Owner保留决定、G5/rights/撤权；R-06—R-10。
 - **失败、恢复与回滚：** 任一安全/资格失败停止发布消费；恢复同一作品链；回滚关闭新交接，保留审计。
 - **HOLD/DEFER及解除条件：** H-01/H-02/H-06/H-07/H-09 HOLD。
 - **专业授权门：** 不改生产链、RLS、Gate、Runtime；需M5/阶段C授权。
@@ -7007,7 +7007,7 @@ M5→PDW生产能力接续审查已完成，并由2026-12-09独立审计报告`t
 | G-03桌面/移动导航/账户/页尾与Owner裁决一致 | PASS | Owner批准五项移动导航；Admin走账户/工作身份/授权入口；旧五/六入口HOLD快照已被正式回执取代 |
 | WATCH/API-081/Schema/RLS/历史孤儿边界完整 | PASS | Route/真实Schema差异、迁移未应用、RLS true/0 policy、两条LEGACY_UNATTRIBUTED记录明确保留 |
 | Personal Space A—H与PersonalDataGrant唯一真源完整 | PASS | Security唯一语义Owner；API只传操作；Persistence只物理绑定；默认DENY；A—H不等于八张表 |
-| Admin治理对象、Reviewer/Gate及Owner职责分离 | PASS | GovernanceTask等为聚合/引用；OwnerReleaseConfirmation/ReviewerDecision/Gate分离 |
+| Admin治理对象、Reviewer/Gate及Owner职责分离 | PASS | GovernanceTask等为聚合/引用；适用OwnerReleaseConfirmation/ReviewerDecision/Gate分离 |
 | M5唯一D/L/G、Gate、Registry、Runner及双主体Agent边界保留 | PASS | 未复制生产链；TaskReceipt/ExecutionReceipt/Checkpoint按合同分层 |
 | 所有HOLD/DEFER真实保留且未转为施工授权 | PASS | H-01—H-16/D-01—D-03逐项登记，解除条件/责任/禁止事项明确 |
 | 每项施工图具备依赖、责任、验收、失败恢复回滚和授权门 | PASS | §3分面图、§5阻断登记、§6依赖及§9逐项卡 |
