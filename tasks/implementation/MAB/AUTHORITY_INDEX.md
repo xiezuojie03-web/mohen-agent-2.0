@@ -95,3 +95,6 @@
 ## 6. 历史资料
 
 历史批次、旧版本计划、旧准入口径和旧Owner决策包只作为历史证据，保留在各自专项报告、执行记录和GitHub提交历史中。本索引不再复制旧任务路线或旧阶段定义。读取历史材料必须有当前具体问题作为依据，不得将历史文字当作现行任务指令。
+
+
+- **2026-12-20统一角色治理权威：** 项目归属、管理岗位/治理授权、内容使用者身份以`governance/mhka/MHKA-00_Governance_Charter.md §2.1`、`governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md §15.4`及`specs/SECURITY_ACCESS_CONTRACT.md §14`为现行权威；Owner 2026-12-16岗位—权责—账户正式决策为产品来源。Admin下位规范及B3 V1.43按此承接。ADM-004及G1/G2影响修订见`tasks/results/MAB/MAB_第五步第二阶段平台Owner管理角色内容使用者统一治理专项报告_20261220_V1.0.md`。
