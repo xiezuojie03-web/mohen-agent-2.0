@@ -107,4 +107,4 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 生产：public.users 11（5 active/6 disabled）；Principal 4、Verified Account link 4；Project 35，Owner映射31/35；ProjectMembership/GovernanceGrant/AccessRequest/Event/Invite均0行。
 - 旧roles[]仍被auth.ts/guard.ts使用；2个active账户多角色，session无ActiveRole；canAccess仍为owner OR operator通用旁路。
 - Gate Reviewer Binding 56行，其中13行active但过期；Gate Service Credential 14行，其中1行未撤销但过期；两类凭证均有账户未映射到Verified Principal。
-- 下一包WP-G7-03 RLS/GRANT/Policy/SECURITY DEFINER函数ACL。
+- WP-G7-03已在后续正式成果中准出（READY_WITH_LIMITATIONS），不再是当前待办；当前下一工作包为WP-G7-04 Storage、备份与恢复。
