@@ -17,6 +17,7 @@
 - V1.41增量（PLAN §3.3 B3第四项定点修正）：按Owner授权，将唯一B3施工图册重组为第0—9章及附录A—D；原有工作面、KNO、技术合同、Mapping、施工控制、验收、交接和历史证据按职责归位；WATCH与Personal Space分离；Studio/Admin历史补充归并；KNO按知识生产逻辑排序；建立稳定条款ID和新旧章节索引。保留40项Mapping及KNO原ID、全部既有HOLD/DEFER/NOT_RUN/NOT_VERIFIED、历史证据与Owner决策；不修改MHKA/专业合同定义、不改变生产工程事实、不授权代码/数据库/权限/Runtime/部署变更。
 - V1.42增量（PLAN §3.3 B3第五项独立复核与收口）：独立复核V1.41的权威归属、章节索引/引用、内容迁移继承、施工可执行性、40项Mapping及限制状态；删除§3.7重复标题；将原§15.2阶段C准入结论明确标注为2026-12-05历史快照；修正第9章当前施工入口、阅读路线、阶段C授权表述及版本指针；同步必要外部当前引用。保留40项Mapping、16个KNO稳定ID、11个B3稳定条款ID及全部既有限制；不改变设计语义、专业定义、生产工程事实或授权范围。
 - V1.43增量（2026-12-20，平台Owner/管理角色/内容使用者统一治理）：修正§11.6.4 P1发布责任路径及§11.6.5角色矩阵；明确项目所有权与管理Grant分离、Owner可委托管理、内容使用者身份独立、审核/发布/撤回权限组合及审计撤权要求。OwnerReleaseConfirmation仅在明确保留给Owner的事项触发。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
+- V1.44增量（2026-12-20，平台身份与审批生命周期补充）：新增§2.6，落实ProductLevel、ProjectMembership、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential的审批主体、生命周期、人机责任和工程验证接口；明确平台等级审批不得从项目Owner身份推导，未指定审批人/资格Issuer时保持PENDING_AUTHORITY/HOLD。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
