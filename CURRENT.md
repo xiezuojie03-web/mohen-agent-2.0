@@ -39,7 +39,7 @@ Supabase项目mohen-cloud，本轮仅执行只读Schema、Migration Ledger及业
 6. RLS：11张业务表RLS未启用；anon/authenticated对studio、publication、control schema均无USAGE权限且无直接表级CRUD授权。未证明普通匿名/认证用户可直接访问；不擅自修改RLS/GRANT。
 
 ## CI与生产部署
-- 核验基线HEAD 9372b806590190879ec0d1450eeea4c8bd2db95e的GitHub Actions失败：NO_CROSS_TOOL_AUTHORITY及PLAN_RUNTIME_SCOPE_MISSING；未将CI失败标记为通过。
+- 本轮文档写回commit 5d5c44477f8a0eed6c9380425f664d09e84d023c的workflow run 50611198364中，MHKA工程权威路由Guard失败：NO_CROSS_TOOL_AUTHORITY及PLAN_RUNTIME_SCOPE_MISSING；Typecheck/Tests/Build均跳过。
 - 生产域名mohen-agent-2-0.vercel.app当前指向2026-12-11 READY部署commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；当前main核验基线不是该部署commit。
 - 本轮未部署，未修改业务代码、Schema/Migration、RLS/GRANT、生产数据或Runtime；未运行真实E2E。
 

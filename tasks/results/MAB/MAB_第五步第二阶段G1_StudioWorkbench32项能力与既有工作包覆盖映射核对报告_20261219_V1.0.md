@@ -15,12 +15,12 @@
 当前结论：
 
 - 已形成工作包依据：WP-G1-01至WP-G1-10；另有G1/G2共享WP-G1G2-02承接STD-D07、ADM-006、ADM-004独立子项及DLG-009 FE子范围。
-- 尚需形成工作包：无新的G1独立工作包；DLG-009 FE-1至FE-4已并入既有WP-G1G2-02。G1整体仍受STD-B02/STD-005限制，G2范围仍需核对。
+- 尚需形成工作包：无新的G1独立工作包；DLG-009 FE-1至FE-4已并入既有WP-G1G2-02。G2八项能力已全部映射至唯一共享工作包WP-G1G2-02；G1组级唯一工作包级HOLD为WP-G1-08。
 - 继承无新任务：STD-002、STD-003、STD-004、STD-C11；既有E2E/生产限制继续保留。
 - 交叉引用覆盖：STD-C14由WP-G1-07的13类Asset浏览及WorkRevision/通用Asset分离边界承接；STD-R15分别由WP-G1-04（任务暂停/继续）和WP-G1-07（补证AssetRevision）承接。
 - 能力/动作级限制：STD-B02的Live Host受P1-02/E-04专业Runtime授权门限制；STD-005的设计映射已由B3 V1.46补齐，13类资产真实投影/用户读取仍NOT_VERIFIED。两项不再作为组级范围HOLD。
 
-因此，G1 32项能力不存在未归属的独立工作包，但STD-B02和STD-005仍为HOLD，且所有工程/生产限制继续保留；G2目前只识别出WP-G1G2-02一个共享对象工作包，仍需完成G2剩余范围映射。
+因此，G1 32项能力不存在未归属的独立工作包；STD-B02/STD-005原范围级HOLD已重判为动作级READY_WITH_LIMITATIONS；G2八项能力均由WP-G1G2-02承接。G1整体仍因WP-G1-08唯一工作包级HOLD而不能组级准出。
 
 ## 2. 32项覆盖矩阵
 
@@ -97,13 +97,13 @@ STD-005不进入上述工作包，除非补齐能力级B3条款定位和设计�
 - 第二阶段仍为STARTED / READY_WITH_LIMITATIONS。
 - WP-G1-01至WP-G1-10及WP-G1G2-02均为设计/工程定点整改依据编制成果，不代表本地工程施工已完成。
 - 未执行真实Owner E2E、生产DB/RLS/GRANT、Provider/Runtime或部署操作的工作包继续NOT_VERIFIED/NOT_RUN。
-- G229 G_HOLD_RETAINED、OWNER_DECISION_HOLD、MIGRATION_PROVENANCE_NOT_VERIFIED、RUNTIME_NOT_VERIFIED等按各报告继续保留。
-- G1整体尚未完成（STD-B02/STD-005 HOLD，工程/生产证据限制未解除）；G2目前仅识别WP-G1G2-02，剩余范围核对未完成；G3—G7未启动。
+- G229等第一阶段字段仅保留历史分类追溯意义；ADM-004当前无Owner待决HOLD。Migration来源、Runtime授权及真实生产E2E限制按当前矩阵V2.2和WP专项报告处理。
+- G1整体尚未完成，唯一工作包级HOLD为WP-G1-08；STD-B02/STD-005保留动作级限制。G2八项能力均由WP-G1G2-02承接；G3—G7未启动。
 - 本报告不启动第三阶段独立复核，不进行全局准出。
 
 ## 6. 下一任务
 
-**下一任务：G2剩余范围—工作包覆盖核对。** 以CP-5的G2定义“Admin治理/正式发布源端”为边界，核验Reviewer、Gate、OwnerReleaseConfirmation、Operator发布责任及Legacy/formal决策真源是否均由WP-G1G2-02承接；如无未归属对象，形成G2范围收口结论并保留ADM-004的OWNER_DECISION_HOLD、MIGRATION_PROVENANCE_NOT_VERIFIED、RUNTIME_NOT_VERIFIED。不得重做ADM-004专项，不新建重复工作包，不启动G3—G7。
+**当前后续任务：** G1/G2组级仍因WP-G1-08 HOLD未收口。由STC-03/06按WP-G1-08 V0.3完成正式Revision真源、历史对象隔离、WATCH/Admin读取、Restore/CAS/幂等及真实E2E；MAB随后重新核验。不启动G3—G7实际施工。
 
 本报告只完成G1能力覆盖映射，不代表G1或第二阶段整体完成。
 

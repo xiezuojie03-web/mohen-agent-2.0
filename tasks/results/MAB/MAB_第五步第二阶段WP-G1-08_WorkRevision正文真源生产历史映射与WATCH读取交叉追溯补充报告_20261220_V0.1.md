@@ -11,14 +11,14 @@
 
 **WP-G1-08当前状态：HOLD。**
 
-本轮没有重做全量Revision审计，而是继承2026-12-19 V1.0报告，针对其未充分展开的正文权威迁移、ST-07历史职责调整、WATCH读取、Admin读取、生产Migration Ledger和历史生产数据进行定点补充。
+本轮继承2026-12-19既有审计，已于2026-12-20直接读取Supabase生产Schema、Migration Ledger及业务记录，并复核当前main代码和B3 V1.46；不重做全量Revision审计，不实施代码、Schema、Migration、权限、生产数据或部署变更。
 
 结论分为四层：
 
 1. **规范性设计已明确：** B3 V1.46 §3.3 S-04及§11.5.10 S-04明确 publication.work_revisions 是正式WorkRevision正文真源；studio.work_revisions仅是Studio资格/发布封套和关联层，旧content/beats只能作为历史封套快照，不得成为第二正文真源。
 2. **当前代码差异已定位：** Studio正式资格准备会从Publication正文建立Studio封套并写入formal_revision_id；但WATCH发布列表及Admin已裁决列表仍从Studio封套读取content/title/beats，存在明确的正文读取职责偏差。
-3. **历史生产数据问题已由既有只读审计证实：** 2026-12-19生产快照中，studio.work_revisions有5行、publication.work_revisions有26行，两表revision_id交集0、work_id交集0，Studio formal_revision_id非空0；现有记录不能证明已建立正式一对一关联。
-4. **本阶段整改依据可以精确形成，但HOLD不能解除：** 生产Migration来源、现存历史Revision身份映射及当前生产数据状态仍未获得可证明的完整关联。不得按标题、Creator、Owner或其他弱信息推断映射；不得补写formal_revision_id、迁移、删除或覆盖历史记录。
+3. **2026-12-20生产只读核验确认历史双链仍未建立：** studio.work_revisions有5行、publication.work_revisions有26行；按revision_id及work_id+revision_id精确匹配均为0，formal_revision_id非空0。三条PublicationSnapshot均关联Studio封套Revision，而不是Publication正式Revision。
+4. **HOLD继续成立：** 当前生产数据已足以确认问题；历史封套与正式Publication正文没有精确身份映射，WATCH/Admin仍有读取封套正文的代码路径，快照/指针关系不完整。MAB不修改生产数据，必须由STC-03/06按本报告定点整改后再验收。
 
 本报告不把“设计目标明确”包装成“工程已经符合”，也不把2026-12-19历史生产快照冒充2026-12-20实时数据。
 
@@ -103,7 +103,7 @@ ST-08/ST-09数据库函数以studio.work_revisions承载资格/投稿身份及�
 
 ## 4. 历史生产证据与Migration来源
 
-### 4.1 2026-12-19生产只读快照
+### 4.1 2026-12-19生产只读快照（历史基线；当前状态以§10为准）
 
 ST-08/ST-09生产数据专项报告记录：
 - publication.work_revisions：26行；
