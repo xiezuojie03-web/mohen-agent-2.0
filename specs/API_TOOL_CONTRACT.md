@@ -227,6 +227,17 @@ API层只负责ContextEnvelope、TaskReceipt的序列化、校验、鉴权和跨
 
 Admin逻辑操作覆盖GovernanceTask创建/分派/领取/转队列/暂停/恢复/关闭、治理对象详情与精确修订读取、ReviewerDecision、OwnerReleaseConfirmation、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport、AuditEvent检索及Membership/Grant/Invite授权变更。GovernanceTask状态至少区分OPEN、TRIAGED、ASSIGNED、IN_PROGRESS、WAITING_OWNER、WAITING_INDEPENDENT_REVIEW、BLOCKED、COMPLETED、REJECTED、DEFERRED、CANCELLED；四类主队列（Agent自动、Owner待决策、独立审核/专业Gate等待、异常与风险）是责任分流投影，不是另一套业务对象状态。状态转换必须记录Actor、授权、原因、证据和版本。每个决策记录actor、authority_ref、target object@revision、decision、reason、evidence_refs、policy_version、idempotency_key和时间。队列状态与业务对象状态分离；机器Finding不等于人工Decision；运营作品审核不等于知识Gate；Owner发布责任确认不等于ReviewerDecision。接口必须按对象Owner/项目/角色/Grant授权，审计追加不可覆盖。
 
+### 10.5.1 同一账户连续普通审批节点去重的API表达
+
+审批链、可合并节点边界、AccountRef识别、最高适用节点与Grant验证、不可合并责任及失败关闭语义，唯一服从`SECURITY_ACCESS_CONTRACT §14.3.1`。本节只规定API如何传递和呈现结果，不另定义审批规则。
+
+- 治理任务详情/审批链读取应能返回去重前的原始有序节点快照、节点类型/岗位、稳定AccountRef引用、节点适用状态及策略版本；不得只返回去重后的简化链。
+- 当去重发生时，逻辑响应应同时表达实际审批节点/decisionRef、实际审批账户引用、被跳过节点列表、每个跳过原因、对应的最高适用节点，以及本次校验所依据的GrantRef/版本、对象Revision和policy_version。AccountRef/PrincipalRef仅以受控引用或经授权的展示摘要返回，不暴露凭据或敏感身份资料。
+- `SKIPPED_SAME_ACCOUNT`只表示同一账户的可合并普通审批节点被路由跳过，不等于该节点独立批准；不得为被跳过节点生成虚构ReviewerDecision、GateDecision或OwnerReleaseConfirmation。
+- API必须在敏感操作时重新校验可信Session、Principal/AccountStatus、Membership、目标节点Grant/Credential、对象/Revision、动作、用途、scope、期限、撤权及利益冲突。授权不足或链路不完整返回可解释的`PENDING_AUTHORITY/HOLD`/阻断结果，不得把较低节点决定映射为较高节点通过。
+- 原始链、跳过节点/原因、实际决定及Grant校验信息须写入现有权威决定/追加式审计来源并可回读。该逻辑表达不授权新增表、Schema、Migration或第二审批真源；若现有持久化无法完整留痕，相关去重能力保持HOLD，不得宣称已实现。
+- API只传递机器校验结果与有权人类决定；Agent可协助解释、提示和路由，不能成为approver或替代人类签署。
+
 ### 10.6 WATCH进度API-081目标修订
 
 API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作用域区分，不再以work_id作为唯一身份。兼容边界：现有POST/GET /api/watch/sessions路径、work_id、revision_id、playhead字段及当前成功响应顶层ok/playhead形状应先保持兼容；新增chapter_ref、playhead_unit、device_scope、expected_version、idempotency_key采用显式可选扩展或版本化迁移，不得静默破坏旧客户端。请求/响应最低语义：

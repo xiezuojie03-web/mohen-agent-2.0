@@ -9969,3 +9969,13 @@ Owner明确改变策略：PDW-00不再开展HOME、EXP、Studio、WATCH、Admin�
 - 正式修改：MHKA-00、MHKA-02、SECURITY_ACCESS_CONTRACT、B3 V1.43、Admin治理权限规范、WP-G1G2-02 G2八项报告、G1/G2准出矩阵、AUTHORITY_INDEX、CURRENT及专项报告。
 - 未修改业务代码、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未启动G3或MAB第三阶段。
 - 专项报告：tasks/results/MAB/MAB_第五步第二阶段平台Owner管理角色内容使用者统一治理专项报告_20261220_V1.0.md。
+
+## 2026-12-20｜Owner审批链去重规则定点核查与工程表达差异审查
+
+- 起始基准：GitHub main HEAD `43080e21b586a0ca81224eb7e6985a1499760d0c`；按该HEAD实际读取Owner决策、SECURITY_ACCESS_CONTRACT、MHKA-00/02、B3、Admin技术规范及API_TOOL_CONTRACT。
+- 原始判定：Owner决策§3.3已明确产品规则；SECURITY §12/§14有Account/Principal、Grant重验、责任链和失败关闭基础，但缺少去重算法；B3/Admin缺少稳定账户键、连续节点边界、最高节点授权验证、跳过原因及UI/API表达。
+- 定点修订：SECURITY §14.3新增§14.3.1；API §10.5新增§10.5.1；B3正文V1.45→V1.46，定点补充§1.2、§2.3、§5.2、§11.6.4—§11.6.5；Admin技术规范正文V1.4→V1.5，定点补充§3—§6、§9.2—§9.4。
+- 统一规则：AccountRef用于同账户识别；PrincipalRef用于自然人独立性/双人控制；仅合并连续且政策允许的普通审批节点；最高适用节点Grant通过后才可跳过低级节点；Reviewer/Gate/Owner保留决定/双人控制不可合并；原始链、跳过节点/原因、实际决定及Grant版本必须可追溯。
+- 未修改Owner决策、MHKA-00 §2.1、MHKA-02 §15.4；未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Storage、Runtime或部署。工程实现及生产运行验证未执行，保持NOT_VERIFIED。
+- 独立复核：跨SECURITY、API、B3、Admin四份文件核对账户识别、连续边界、Grant验证、不可合并责任、审计、人机分工及Admin/API投影，文档一致性PASS。
+- 正式报告：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`。

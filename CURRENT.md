@@ -61,7 +61,8 @@
 - 唯一身份/权限/授权/资格合同：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14。
 - 治理权归属、Owner保留权及人类/Agent/机器责任原则：`governance/mhka/MHKA-00_Governance_Charter.md` §2.1。
 - 产品体验呈现：`governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md` §15.4。
-- 工程派生映射：B3 §1.2、§2.3、§5.2、§11.6.5；Admin技术规范§3—§6、§9.2—§9.4。
-- 身份、等级、成员关系、管理授权、审核资格及审批生命周期统一以SECURITY_ACCESS_CONTRACT §12、§14为准；其他文件仅承担治理原则、产品体验或工程映射职责。
+- 工程派生映射：B3 §1.2、§2.3、§5.2、§11.6.4—§11.6.5；Admin技术规范§3—§6、§9.2—§9.4。
+- 身份、等级、成员关系、管理授权、审核资格及审批生命周期统一以SECURITY_ACCESS_CONTRACT §12、§14为准；连续普通审批节点去重规则现由§14.3.1明确；API §10.5.1、B3及Admin技术规范只承担接口/工程/界面派生表达。
+- 本次定点核查已补齐AccountRef识别、连续可合并节点边界、最高适用节点Grant重验、不可合并责任、跳过审计和Admin/API呈现要求；未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。工程实现及生产运行验证仍NOT_VERIFIED。报告：tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md。
 - ProductLevel Approver及专业Credential Issuer仍须由对应政策正式指定；未指定时相关人工申请/资格认定保持PENDING_AUTHORITY/HOLD。相关Schema/API/RLS/GRANT/真实UI与E2E实现未因本次文档整合而视为完成。
 - G1/G2原有工作包数量、闭环状态及HOLD均不变；未启动G3、第三阶段或STC-06施工。

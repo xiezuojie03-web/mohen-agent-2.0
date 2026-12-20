@@ -4,6 +4,7 @@
 
 > `status: DESIGN_CANDIDATE_NOT_APPLIED` · `owner: MHKA-05`，治理职责依MHKA-00、知识权利依MHKA-03、执行分责依MHKA-04。
 > 2026-12-20 B0.4：将此前独立§15中仍有效的身份/资格生命周期、审批主体与人机责任内容吸收到既有§12、§14；删除平行§15。§12承担Principal/Account/ProductLevel、Membership与授权上下文语义；§14承担项目Owner/管理授权、Reviewer/Gate资格、审核发布职责及完整Actor责任链。
+> 2026-12-20定点补充：在既有§14.3新增§14.3.1，承接Owner正式决策中的同一Account连续普通审批节点去重规则；该规则不扩大授权、不合并独立Reviewer/Gate/双人控制。
 
 ## 1. 身份与上下文
 
@@ -337,6 +338,30 @@ Owner保留项目所有权转移、管理Grant授权边界设定、初始任命�
 - 作者不得审核自己的作品；Owner作为Creator同样不得自审。Reviewer/Operator兼任作者或存在利益冲突时必须回避。普通内容可按有效政策由同一管理人员兼任Reviewer与Publisher，但审核和发布是不同动作并分别留痕；专业Gate必须独立签发。
 - ReviewerDecision、AssetReviewDecision、GateDecision、OwnerReleaseConfirmation、Operator发布/撤回动作分别记录，任何一方不得代签另一方。OwnerReleaseConfirmation仅在有效政策明确保留Owner责任的事项中触发，不是所有作品发布的普遍前置条件。
 - 撤回/处置可由具备`publication.revoke`等相应有效Grant的管理人员执行；涉及Owner专属保留事项、跨项目/全局政策或不可逆风险时升级Owner。机器可按明确规则先阻断非法消费，但不得伪造人类撤回决定。
+
+#### 14.3.1 同一账户连续普通审批节点去重（Owner 2026-12-16正式决策）
+
+本条把Owner决策文件§3.3转为唯一权限执行合同。去重是审批路由优化，不是授权授予、权限继承或审批责任合并。
+
+1. **身份识别键。** 只使用服务端从已验证Session解析并绑定的稳定`AccountRef/account_id`识别同一账户；不得使用岗位名称、ManagementRole、角色标签、用户名、显示名、邮箱或客户端ActorRef作去重键。`PrincipalRef/principal_id`是稳定自然人主体标识，用于验证账户归属、利益冲突和双人控制；不得仅因两个Account绑定同一Principal就把两个不同账户合并为同一账户审批节点。账户与Principal映射未验证、身份不一致或账户状态异常时不得去重。
+
+2. **连续节点与合并边界。** 先按适用政策生成完整、有序的原始审批链。仅当多个相邻节点均为政策明确标记为可合并的`ORDINARY_APPROVAL`普通审批节点，且由同一`AccountRef`承担时，才构成一个可去重连续段。中间出现其他账户节点、独立Reviewer、专业Gate、Owner明确保留决定、法定/合同/专业双人控制或其他不可合并节点时，连续段立即中断；不得跨越这些节点查找同账户并合并。不得仅凭“岗位相邻”或角色名称相似推定可合并。
+
+3. **最高适用节点与Grant验证。** 在该连续段内，按原始审批链的政策顺序、事项类型、项目/对象范围、动作、用途和有效期限确定最高适用岗位权责节点。执行去重前，必须针对该最高节点重新验证当前Session、AccountStatus、Principal绑定、ProjectMembership（如适用）、该节点所需有效GovernanceGrant/资格、Grant issuer/delegation链、对象与精确Revision、动作、用途、scope、期限及撤权状态。岗位任命、岗位标签、低级节点Grant或其他节点Grant均不能替代最高节点所需Grant；不得把低级Grant提升、映射或继承为高级权限。
+
+4. **授权不足时不得借去重补权。** 若最高适用节点所需Grant缺失、无效、过期、撤回、范围不符、授权链断裂或审批主体不明，该节点保持未完成并进入`PENDING_AUTHORITY/HOLD`。不得退而把较低节点的一次审批记作最高节点审批，不得把较低节点审批结果映射为高级节点已通过。可独立完成的低级节点只能按其自身授权和原节点责任处理，不能替代或消解未完成的高级节点。只有最高适用节点的授权验证通过，才允许跳过该连续段内同账户承担的低级普通节点。
+
+5. **实际审批。** 验证通过后，由该Account在最高适用岗位权责节点作出一次真实的人类审批决定；被跳过的低级节点仅标记为`SKIPPED_SAME_ACCOUNT`，不得生成伪造的独立审批意见、审批时间或审批人。最高节点审批不改变其授权范围，也不产生该Grant未授予的其他动作权限。
+
+6. **不可合并责任。** 独立Reviewer审查、专业Gate、Owner明确保留的独立治理决定、法律/合同/专业政策要求的双人控制，以及其他要求不同责任主体承担的节点，均为不可合并节点。它们必须保留独立节点、资格验证和独立决定/签发记录；普通审批去重不得将其跳过、代签或以同一普通审批结果抵扣。双人控制须按其政策验证不同自然人`PrincipalRef`；仅使用两个Account但实际属于同一Principal，不满足双人控制。Reviewer与Publisher在既有政策允许的普通内容场景下可以由同一非作者管理人员分别承担，但ReviewerDecision与发布动作仍须分别执行、分别授权、分别留痕；这不允许跳过Reviewer节点，也不改变专业Gate及法定双人控制的独立性。
+
+7. **完整审计。** 审计必须保留：去重前的完整有序审批链快照及其版本；每个节点的节点ID、岗位/权责节点、节点类型和原分配AccountRef；是否去重；被跳过节点ID、岗位、跳过原因和对应最高节点ID；实际审批节点、实际AccountRef/PrincipalRef、执行人、所用GrantRef及其版本/校验时点；目标对象/Revision、动作、用途、scope、政策版本、审批意见、决定结果和时间。审计只追加，不得用去重后的简化链覆盖原始链。
+
+8. **失败关闭。** Session/Principal/Account映射、Grant/Credential、审批链、政策版本、对象Revision、冲突检查或审计写入任一无法可靠验证时，不得执行自动跳过或批准；按异常类型进入`PENDING_AUTHORITY/HOLD`或对应阻断状态。不得由Agent、机器、Operator或较低节点补位。
+
+9. **人机分工。** 系统机器可按已批准政策生成审批链、识别连续相同AccountRef、校验节点类型/边界、重验Grant、计算可跳过节点并写入审计；Agent可解释规则、提示重复账户、展示拟跳过节点、组织证据和路由待决事项。Agent不得自行决定审批、授予Grant、改变节点可合并属性或代替人类审批人签署。最终审批由经验证且有权的人类账户完成。
+
+本条只定义权限与审批语义，不代表数据库字段、API、Admin界面、RLS/GRANT或生产运行已实现；下位API/Admin/B3文件只能引用并落实本条，不得另建规则。
 
 ### 14.4 授权生命周期、审计与失败关闭
 每条治理链必须分别记录请求发起者（requester）、实际执行者（executor/actor）、授权主体（grantor/issuer）、审批主体（approver/decision maker）和最终责任主体（accountable human）；Agent代发起或系统代执行时仍须保留真实自然人/组织主体及其明确意图、委托或Grant引用，不得把Agent或机器伪装为授权主体/审批主体。

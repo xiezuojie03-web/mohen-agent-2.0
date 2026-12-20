@@ -1,6 +1,6 @@
 # Admin治理对象、权限与审核发布技术规范
 
-版本：V1.4  
+版本：V1.5  
 文件身份：PDW-04已签收设计成果的工程继承整理件。  
 适用范围：Admin治理工作面、治理队列、对象审查、权限授予/撤回、审核发布与审计。
 
@@ -20,6 +20,7 @@ Admin是平台治理与运营工作面，不是普通内容管理后台。其核
 - **ProjectMembership/ProjectRole**绑定具体Project，表示成员资格和项目内普通身份；邀请须由用户接受，申请/邀请、审批、ACTIVE生效、退出、暂停、移除、撤销及到期分别留痕。成员资格不自动授予管理权限。
 - **ManagementRole/GovernanceGrant**分离：岗位/角色名描述职责，实际操作权限仅由有效Grant决定；Grant必须限定grantee、项目/对象、动作、用途、期限、issuer、authority_ref及转授权上限。Owner可任职管理，也可授权他人；管理人员不取得项目所有权。
 - **ReviewerCredential/GateCredential**分别是作品审核资格与专业Gate资格，由对应专业政策指定Issuer认定；ReviewerDecision与GateDecision仍是针对具体对象/修订的不同决定。
+- 普通审批节点去重只服从SECURITY_ACCESS_CONTRACT §14.3.1；不得按ManagementRole名称、Reviewer/Gate标签或UI角色显示值合并审批责任。
 - 内容使用者/Creator负责研究、认识、浏览、创作和投稿；内容活动不自动授予Membership、ManagementRole或GovernanceGrant。Owner/管理人员参与创作仍按Creator规则处理。
 - Reviewer对具体作品修订作独立审核决定；作者（包括Owner本人作为Creator）不得自审；ReviewerDecision不等于独立专业Gate签发。
 - 专业Gate必须由合同要求的独立资格主体执行；UI隐藏按钮不能替代服务端对Session、Membership、Grant、Credential和对象范围的重新鉴权。
@@ -27,6 +28,8 @@ Admin是平台治理与运营工作面，不是普通内容管理后台。其核
 ## 4. 关键治理对象与决策边界
 
 治理任务必须精确关联WorkRevision/SubmissionSnapshot/AssetRevision、Membership/Invite、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential、ReviewerDecision、OwnerReleaseConfirmation、AssetReviewDecision、质量检查/报告及审计事件。每项请求/决定/授权/执行应分别记录请求发起者（requester）、授权主体（grantor/issuer）、审批主体（approver/decision maker）、实际执行者（executor/actor）和最终责任主体（accountable human），并关联对象/修订、项目/范围、动作、用途、期限、政策版本、理由/证据、时间、结果和后续动作。Agent代发起或系统代执行不得覆盖真实主体与授权来源。对象的最终Schema、状态机、接口和唯一真源以SECURITY_ACCESS_CONTRACT及其他对应专业合同为准，本整理件不新增字段。
+
+**同一账户连续普通审批节点去重：** 其唯一权限语义见SECURITY_ACCESS_CONTRACT §14.3.1。本规范只约束Admin工作面如何呈现原始链、实际审批节点、被跳过节点/原因及授权依据，不以岗位名称或角色标签自行识别账户，也不另定义Grant或审批算法。
 
 ## 5. 审核、发布与撤回流程
 
@@ -40,11 +43,13 @@ Admin是平台治理与运营工作面，不是普通内容管理后台。其核
 
 审核通过不等于发布；OwnerReleaseConfirmation、ReviewerDecision、AssetReviewDecision、GateDecision、Operator发布/撤回动作分别记录。发布前必须核对精确修订、必要质量/权利/资格条件和正式发布指针；撤回/下架应针对精确修订或发布指针，失败关闭并保留审计。
 
+**连续普通审批节点去重的流程约束：** 仅对原始链中相邻、同一AccountRef、政策明确允许合并的普通审批节点执行去重；系统必须先验证最高适用节点所需Grant，不能用较低节点Grant补足高级权限。只有验证通过，才由同一账户在最高适用节点完成一次审批，并把低级节点记录为跳过。若最高节点Grant无效或缺失，不得把低级节点决定当作高级节点完成，相关高级节点保持PENDING_AUTHORITY/HOLD。独立Reviewer、专业Gate、Owner明确保留决定和双人控制均不得跳过或折叠为普通审批；Reviewer与Publisher在既有政策允许的普通内容场景下即使由同一非作者管理人员分别承担，也必须保留两个独立动作和审计记录。
+
 ## 6. 四类治理责任与人机分工
 
 - **人类有权人员：** 按事项对应的政策与有效Grant作出ProductLevel人工决定、Membership决定、Grant授予/变更、Reviewer/Gate资格认定、具体作品审核/专业判断及Owner保留事项，并承担相应最终责任。Owner只处理项目归属、管理授权边界和明确保留事项，不是所有流程默认终签人。
 - **Agent：** 理解意图、解释规则、选择路径、整理材料、提示缺项/冲突/风险、路由待决事项、代表真实主体发起已授权请求并解释结果；不得自我授权、把用户意图视为Grant、成为Grant grantee、冒充Reviewer/Gate签发人或替代人类治理决定。代发起必须保留真实Principal、明确意图和有效委托/Grant。
-- **系统机器：** 按批准政策执行身份/账户/条件校验、对象/动作/用途/范围/期限校验、Membership/Grant/Credential状态重验、冲突规则、队列调度、已批准操作的受控状态变更和不可覆盖审计；机器规则执行不等于机器拥有治理决定权。
+- **系统机器：** 按批准政策执行身份/账户/条件校验、对象/动作/用途/范围/期限校验、Membership/Grant/Credential状态重验、冲突规则、队列调度、已批准操作的受控状态变更和不可覆盖审计；机器可计算连续同AccountRef普通审批节点的去重结果，但不得作出人类审批决定；机器规则执行不等于机器拥有治理决定权。
 - 每项流程必须区分requester、grantor/issuer、approver、executor/actor和accountable human。授权依据缺失、审批主体未配置、证据不足、利益冲突、状态未知或审计失败时失败关闭；Agent/机器不得补位。
 
 ## 7. 未实现与未验证边界
@@ -61,6 +66,8 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 - 其他适用专业合同：`specs/API_TOOL_CONTRACT.md`、`specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md`。
 
 ## 9. 独立工程衔接补充（V1.1）
+
+> **V1.5定点补充（2026-12-20）：** 同一账户连续普通审批节点去重的唯一权限规则见SECURITY_ACCESS_CONTRACT §14.3.1；本文件仅规定Admin队列、详情、决定和审计的派生展示，不新增身份/授权语义。
 
 ### 9.1 三大治理业务域与八个工作区
 
@@ -90,6 +97,8 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 
 可选治理协作者是任务责任分派方式，不是第五类队列；协作者缺席时应按事项政策指定替代责任人或保持HOLD，不得一概由Owner接管，也不得形成无授权自动通过。
 
+审批链去重后仍须保留独立审核/专业Gate等待队列；任何不可合并节点缺少有效责任主体或资格时，必须以硬性等待/阻断展示，不得因同一账户在普通审批链中重复出现而清空等待队列。
+
 ### 9.3 七条核心治理路径
 
 1. Studio提交精确WorkRevision → 冻结SubmissionSnapshot → 机器前置检查 → 适用Reviewer审核/专业Gate → 获授权Operator发布 → 精确PublishedPointer进入WATCH；仅在有效政策明确保留Owner责任时增加Owner责任确认。
@@ -100,6 +109,8 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 6. 授权/资格变更与审计：授予、续期、缩小、暂停、撤销、到期均按原授权主体/明确委托边界办理；每次记录requester、grantor/issuer、approver、executor、accountable human、对象/范围、动作、用途、期限、理由/证据、政策版本和结果；撤权后服务端即时重验并使旧Session/队列缓存失效。
 7. 从对象/任务/全局审计进入 → 按对象/用户/动作/时间/项目检索 → 读取精确版本和事件 → 展示请求发起者、授权主体、审批主体、实际执行者、最终责任主体及前后状态 → 关联后续任务/发布/撤回/权限变化。
 
+审批链去重后仍须能回查原始链、跳过节点/原因、实际审批节点、AccountRef、GrantRef/版本和policy_version。
+
 ### 9.4 对象与责任不变量
 
 - ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential四类身份/资格并列独立，不相互推导；平台等级不是项目成员资格、管理权限或专业审核资格。
@@ -108,6 +119,8 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 - ReviewerDecision、OwnerReleaseConfirmation、AssetReviewDecision、Professional Gate Decision是不同决定类型，不得合并；资格认定与具体对象决定也必须分离。
 - Creator（包括Owner本人作为Creator）不得审核自己的作品；普通审核/发布是否可兼任依有效政策和利益冲突控制，专业Gate必须独立。
 - 每项请求/决定/授权/执行可追溯requester、grantor/issuer、approver、executor/actor、accountable human及authority_ref；Agent/机器不能成为实际授权/人工审批主体。
+- 去重审计必须同时可回查原始审批链、被跳过节点及原因、实际审批节点、AccountRef、所用GrantRef/版本和policy_version；只保留去重后的结果而无法还原原始链，视为审计不完整。
+- 同一AccountRef只用于识别同一账户；双人控制按政策核验不同PrincipalRef，不能用同一自然人的多个账户制造双人审批。
 - Agent CheckRun/Finding是机器结果，不是人工Decision；人工处置追加记录，不覆盖原始Finding。PublishedPointer必须指向精确获准修订；跨域AuditEvent是追加式审计索引，不替代业务真源。
 
 责任边界：Owner是项目归属与最高保留治理权主体，但不是日常管理操作的必然执行人；Owner可授权其他管理岗位。管理人员按有效Grant执行权限，不取得项目所有权。Reviewer审核精确作品修订且不得自审；资产审核是独立责任；专业Gate须由具备资格的真实主体签发。Owner自创作品按Creator规则处理，不因Owner身份自动获得自审资格；OwnerReleaseConfirmation仅在政策明确保留Owner责任时触发，不生成伪造ReviewerDecision。

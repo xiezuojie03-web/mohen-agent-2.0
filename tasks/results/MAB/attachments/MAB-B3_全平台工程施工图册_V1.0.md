@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.45**
+- 内容版本：**V1.46**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.59
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -17,6 +17,7 @@
 - V1.41增量（PLAN §3.3 B3第四项定点修正）：按Owner授权，将唯一B3施工图册重组为第0—9章及附录A—D；原有工作面、KNO、技术合同、Mapping、施工控制、验收、交接和历史证据按职责归位；WATCH与Personal Space分离；Studio/Admin历史补充归并；KNO按知识生产逻辑排序；建立稳定条款ID和新旧章节索引。保留40项Mapping及KNO原ID、全部既有HOLD/DEFER/NOT_RUN/NOT_VERIFIED、历史证据与Owner决策；不修改MHKA/专业合同定义、不改变生产工程事实、不授权代码/数据库/权限/Runtime/部署变更。
 - V1.42增量（PLAN §3.3 B3第五项独立复核与收口）：独立复核V1.41的权威归属、章节索引/引用、内容迁移继承、施工可执行性、40项Mapping及限制状态；删除§3.7重复标题；将原§15.2阶段C准入结论明确标注为2026-12-05历史快照；修正第9章当前施工入口、阅读路线、阶段C授权表述及版本指针；同步必要外部当前引用。保留40项Mapping、16个KNO稳定ID、11个B3稳定条款ID及全部既有限制；不改变设计语义、专业定义、生产工程事实或授权范围。
 - V1.43增量（2026-12-20，平台Owner/管理角色/内容使用者统一治理）：修正§11.6.4 P1发布责任路径及§11.6.5角色矩阵；明确项目所有权与管理Grant分离、Owner可委托管理、内容使用者身份独立、审核/发布/撤回权限组合及审计撤权要求。OwnerReleaseConfirmation仅在明确保留给Owner的事项触发。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
+- **V1.46（2026-12-20，Owner审批链去重规则定点核查与工程表达补充）：** 在既有§1.2、§2.3、§5.2及Admin §11.6.4—§11.6.5中引用SECURITY_ACCESS_CONTRACT §14.3.1，落实AccountRef识别、连续普通节点边界、最高适用节点Grant校验、独立责任不可合并、跳过记录与Admin/API呈现要求；更新B3-CL-IDENTITY-001。未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -99,7 +100,7 @@
 | B3-CL-AGENT-001 | Skill身份、Agent调用、实际运行与独立Gate签发的证据层级 | 第4章KNO-004/005、5.2、7.1、8.3节 | 原§19.19.6、§19.20.7、§19.21.4 |
 | B3-CL-HIST-001 | 当前入口指针、历史冻结输入、工程事实时点与历史证据效力 | 第0.3—0.5节、附录A/C/D | 原文件头、§1、§19.0及历史记录 |
 | B3-CL-ACC-001 | 设计完成、代码存在、隔离验证、真实运行、生产验收、专业Gate及Owner签收层级 | 第7—8章 | 原§7、§10.9、§12、§13.9、§15、§19 |
-| B3-CL-IDENTITY-001 | 统一身份/资格合同的请求上下文、授权重验、人机责任链及Admin工程映射 | 第1.2、5.2、3.4节（§11.6.5） | 原§2.3、§2.6、§11.6.5、§13 |
+| B3-CL-IDENTITY-001 | 统一身份/资格合同的请求上下文、授权重验、人机责任链、连续普通审批节点去重及Admin工程映射 | 第1.2、2.3、5.2、3.4节（§11.6.4—§11.6.5） | 原§2.3、§2.6、§11.6.4—§11.6.5、§13 |
 
 **三层定位规则：** 第一层保留Mapping/KNO及其他正式业务ID；第二层以B3-CL稳定条款ID定位可独立引用的规范性规则；第三层记录本版本章节位置。章节迁移只更新第三层，不重命名、合并或重编号第一、二层ID。历史审计继续引用当时版本、Blob SHA和原章节号。
 
@@ -188,6 +189,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - ProductLevel、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential分别承载平台能力、项目成员、管理权限和审核/专业资格；跨工作面仅传递经过服务端验证的引用/状态投影，不允许相互推导。
 - ContextEnvelope/TaskReceipt只携带最小业务情境与任务回执，不携带或替代授权。目标端必须重新鉴权，不继承来源页面已显示的权限。
 - Agent/Runner/系统机器的调用身份、触发规则、授权依据与真实人类Actor须可追溯；不得把Agent或机器显示为授权主体、人工审批人或专业签发人。
+- 去重身份只使用可信Session派生的AccountRef；PrincipalRef用于自然人身份/独立性核验，不得把同一Principal下不同Account自动合并。目标工作面必须重新鉴权，不能继承来源工作面的去重结果或历史审批缓存。
 
 
 ##### 2.4 最小交接Envelope、Receipt与Checkpoint责任
@@ -219,6 +221,7 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - 服务端每次敏感请求重验Session、Principal/AccountStatus、ProjectMembership、有效Grant、Credential、对象/Revision、动作、用途、期限及撤权状态。UI隐藏按钮、岗位名称、ProductLevel、Agent建议或历史审批快照不能代替有效授权。
 - 内容链分离机器前置检查、ReviewerDecision、AssetReviewDecision、专业GateDecision、OwnerReleaseConfirmation及Operator发布/撤回动作。Creator（包括Owner本人作为Creator）不得审核自己的作品；普通审核与发布可按有效政策兼任但分别留痕；专业Gate独立签发。
 - 设计合同与工程事实分离：本节不证明Schema/API/RLS/GRANT/Session撤权/Agent Actor透传已实现，不授权本地施工、生产权限变更或部署。真实验收须按Security合同逐主体正反测试。
+- 同一账户连续普通审批节点去重唯一按SECURITY_ACCESS_CONTRACT §14.3.1执行；本册不另定义去重身份键、可合并节点或授权语义。任何工程消费者必须以可信Session派生AccountRef，先验证最高适用节点Grant，再执行节点跳过；不可合并责任和审计字段按该合同保留。
 
 
 ### 1.3 Live-first与M5既有能力保全原则
@@ -1807,6 +1810,8 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 六条路径中的项目Owner、管理岗位/Operator、内容使用者/Creator、Reviewer、Gate Authority、Agent、系统执行身份必须区分。Owner是项目归属/保留治理身份，不是每次发布/撤回的默认执行者；管理人员按Owner授予的具体权限执行。Agent不得代替Owner明确保留的决定、Reviewer或Gate。作者不得自审。
 
+**连续普通审批节点去重：** 仅按SECURITY_ACCESS_CONTRACT §14.3.1识别同一AccountRef的连续普通审批节点；不得跨越Reviewer/Gate/Owner保留决定/双人控制节点。最高适用节点必须通过当前Grant校验，低级节点被跳过不代表其独立批准；高节点Grant不足时保持PENDING_AUTHORITY/HOLD，不得降级冒充完成。
+
 
 ##### 11.6.5 Admin数据对象、权限角色与既有API
 
@@ -1831,6 +1836,8 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 | System/Runner | 按已授权生产/执行合同运行并产出Receipt | 改写用户/专业主体决定 |
 
 **治理身份与责任链的工程约束：** 上述角色标签仅用于表达责任类别，不是权限凭据。每个操作在服务端必须验证真实Session/Principal、ACTIVE Membership（如适用）、有效GovernanceGrant或Credential、精确对象/修订、动作、用途和期限。Admin审计视图应分别展示requester、approver/grantor、executor及accountable human；Agent/Runner执行时须显示其受托工具身份和授权来源，不得呈现为自主审批人。申请、决定、Grant/Credential正式记录、执行和回读生效分别记录；缺少指定审批人、授权链断裂、作者自审、利益冲突或审计失败时阻断对应动作。
+
+**审批链详情与Admin呈现要求：** Admin任务详情必须同时呈现原始审批链、连续同账户节点识别结果、实际审批节点、被跳过节点及逐项原因、所依据的最高节点Grant/版本和当前阻断状态。独立Reviewer、专业Gate、Owner保留决定和双人控制须以独立节点/决定展示，不得隐藏在“已合并”折叠项中。前端只呈现服务端计算结果，不自行按岗位标签去重；Agent只提示和路由，不显示为审批人。API响应和审计字段按API_TOOL_CONTRACT §10.5.1执行。
 
 **当前已存在的Admin API：**
 - GET /api/works/submitted：Operator认证；读取待审核作品。
@@ -5201,6 +5208,8 @@ LIVE_TEST验收至少需要：真实测试账户登录；身份/角色与Owner/P
 
 **身份与授权的技术映射：** 本节及本章所有API、Session、ActorRef、Grant、Credential和权限字段均服从SECURITY_ACCESS_CONTRACT §12、§14的语义。请求必须从可信Session派生真实Principal/Account，不接受客户端自报Actor；服务端重新读取Membership、Grant、Credential及对象/Revision/动作/用途/期限状态。调用链应分别记录requester、grantor/issuer、approver、executor和accountable human；Agent/Runner只作为受约束执行者，不是授权或审批主体。审批、授权和执行结果写入并回读后方可生效；无法验证授权链或审计记录时失败关闭。
 
+**连续普通审批节点去重（派生施工约束）：** 按SECURITY_ACCESS_CONTRACT §14.3.1生成原始审批链，只允许相邻、同一AccountRef、政策明确可合并的普通审批节点去重；Reviewer/Gate/Owner保留决定/双人控制等不可合并节点构成边界。机器校验链与Grant，只有最高适用节点Grant有效时才跳过其低级重复节点；高节点授权不足时不得以低级审批补位。原始链、跳过节点与原因、实际审批节点及Grant版本均须进入现有追加式审计并可回读；不能完整留痕时HOLD，不新增Schema或审批真源。
+
 ##### 13.1 公共类型与对象引用
 
 统一TypedRef：
@@ -7414,3 +7423,4 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 
 - **V1.43（2026-12-20）：** 依据MHKA-00 §2.1、MHKA-02 §15.4、SECURITY_ACCESS_CONTRACT §14及Owner 2026-12-16岗位—权责—账户正式决策，分离项目归属、管理授权与内容活动身份；修正P1发布责任表达和11.6.5角色矩阵。未修改代码、Schema/Migration、RLS/GRANT、生产数据或部署。
 - **V1.45（2026-12-20，身份与审批关系原架构定点整合）：** 在原第1章§1.2统一工程边界、§2.3请求上下文映射、§5.2统一技术实现合同及§3.4 Admin §11.6.5责任矩阵中统一落实身份、资格、授权和人机责任的工程约束；更新§0.4稳定条款索引，统一引用SECURITY_ACCESS_CONTRACT §12、§14。保留原Mapping/KNO/稳定ID及工程HOLD；仅修改架构施工图文档，不修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
+- **V1.46（2026-12-20，Owner审批链去重规则定点核查与工程表达补充）：** 在既有§1.2、§2.3、§5.2及Admin §11.6.4—§11.6.5中引用SECURITY_ACCESS_CONTRACT §14.3.1，落实AccountRef识别、连续普通节点边界、最高适用节点Grant校验、独立责任不可合并、跳过记录与Admin/API呈现要求；更新B3-CL-IDENTITY-001。未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署。
