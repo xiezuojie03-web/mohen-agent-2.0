@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.43**
+- 内容版本：**V1.44**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V3.59
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -208,6 +208,20 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - 恢复时重新读取唯一真源并重验权利/资格/权限；Checkpoint过期、Revision变化或授权撤回时不得恢复旧上下文。
 - 回滚只恢复仍合法的旧路由/呈现版本，不恢复旧权限、不重放已撤销Grant、不复活旧缓存；DB与对象存储回滚必须另经专业授权和真实演练。
 
+
+##### 2.6 四类身份与资格的生命周期及人机责任接口
+
+本节为全平台工程派生要求，身份/授权唯一语义归SECURITY_ACCESS_CONTRACT §12、§14—§15；MHKA-00定义治理权边界，MHKA-02定义产品体验。本节不得另建身份真源。
+
+- ProductLevel为平台账户级能力上限；reader为活跃账户基础能力，explorer/creator按平台政策申请或明示规则批准，不构成逐级晋升链。平台等级审批人须由平台政策指定并持平台级Grant；项目Owner/Operator不自动拥有此权。
+- ProjectMembership/ProjectRole绑定具体Project；邀请/申请、接受、审批、ACTIVE生效、退出/暂停/移除/撤销分别记录。ProjectRole不自动授予管理权限。
+- ManagementRole是职责岗位；GovernanceGrant是唯一管理权限依据。Grant必须绑定Principal、授权来源、项目/对象范围、动作、用途、期限、转授权上限和撤销状态。岗位名称不得展开为通配权限；全局平台权限另行授予。
+- ReviewerCredential与GateCredential分别认定和撤销。普通作品Reviewer不自动获得专业Gate资格；Gate资格按Gate代码、对象类型、专业范围、用途/消费者和期限约束。
+- 机器负责规则校验、身份/权限重验、冲突提示、留痕及执行已批准动作；Agent负责意图理解、材料组织、解释、建议和路由；治理决定由对应政策指定的有权人员承担。Agent代发起必须保留真实Actor和有效委托/Grant，不取得被代表者的治理权限。
+- 内容链分离机器前置检查、ReviewerDecision、AssetReviewDecision、专业GateDecision、OwnerReleaseConfirmation及Operator发布/撤回动作。作者（含Owner作为Creator）不得自审。
+- 未配置审批/资格Issuer、政策未覆盖、证据不足或利益冲突时标记PENDING_AUTHORITY/HOLD，禁止机器或Agent补位。申请、审批、授权和执行分别留痕。
+
+工程验收须分别证明等级决定、Membership、Grant、Credential、Session即时撤权、目标端重新鉴权、机器执行凭证和Agent真实Actor透传；静态页面或模拟审批不能替代真实权限测试。
 
 ### 1.2 M5与身份权限专业施工边界（继承原§3.8）
 
