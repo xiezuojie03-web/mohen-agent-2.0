@@ -46,8 +46,8 @@
 - WP-G1G2-02 DLG-009跨工作面候选/正式成果投影范围补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_DLG-009跨工作面候选正式成果投影范围补充_20261219_V1.0.md（DLG-009 FE-1至FE-4并入既有WP；ADM-004 V1.0继承；WATCH仅只读交叉引用）。
 - WP-G1-10 视觉叙事与MediaSelection共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-10_视觉叙事与MediaSelection共享对象定点整改依据报告_20261219_V1.0.md（STD-C05；复用media_selection Asset kind；当前选择API继续HOLD；WorkRevision双链依赖保留）。
 - WP-G1-09 认识工作面Claim/证据/解释比较共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md（STD-I01/I05/I09；有限设计补充；Claim读取/U2生产闭环HOLD保留）。
-- G1 StudioWorkbench 32项能力与既有工作包覆盖映射核对：tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md（当前正文V1.1；32项逐项覆盖；STD-B02/STD-005原范围级HOLD已依据B3 V1.46重判为动作级READY_WITH_LIMITATIONS；G1唯一工作包级HOLD为WP-G1-08）。
-- WP-G1-08 WorkRevision历史差异与Fork恢复共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision历史差异与Fork恢复共享对象定点整改依据报告_20261219_V1.0.md（STD-C09/C13；有限补充语义差异/影响范围；B3要求publication正文+studio封套，但ST-07迁移/WATCH仍有studio私有Revision链，双链一致性HOLD）。
+- G1 StudioWorkbench 32项能力与既有工作包覆盖映射核对：tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md（当前正文V1.1；32项逐项覆盖；该报告保留原始范围映射证据，不单独定义当前工作包状态；当前准出以G1/G2矩阵V2.3 §14为准）。
+- WP-G1-08 WorkRevision历史差异与Fork恢复共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision历史差异与Fork恢复共享对象定点整改依据报告_20261219_V1.0.md（历史依据报告，记录当时双链一致性HOLD；当前状态及纠偏后的交接限制以WP-G1-08补充报告V0.4和G1/G2矩阵V2.3 §14为准，不得将本历史HOLD作为当前MAB工作包状态）。
 - WP-G1-08正文真源/生产历史映射/WATCH读取补充：`tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision正文真源生产历史映射与WATCH读取交叉追溯补充报告_20261220_V0.1.md`（当前正文V0.4；已完成生产只读核验、代码差异定位和G1-08-A至H定点整改依据；5条无法精确映射的历史封套保持unbound隔离；WP-G1-08为READY_WITH_LIMITATIONS，STC施工/真实E2E属于交接后限制）。
 - WP-G1-07 研究观察/Asset浏览/补证/研究成果保存共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md（STD-R10/R12/R15补证/R16；复用既有13类Asset真源；真实运行限制保留）。
 - WP-G1-06 合格知识检索与研究缺口投影共享对象定点整改依据：tasks/results/MAB/MAB_第五步第二阶段WP-G1-06_合格知识检索与研究缺口投影共享对象定点整改依据报告_20261219_V1.0.md（STD-R01/R14；复用现有合格检索与Checkpoint/Event；跨Project L0—L4继续NOT_VERIFIED）。
