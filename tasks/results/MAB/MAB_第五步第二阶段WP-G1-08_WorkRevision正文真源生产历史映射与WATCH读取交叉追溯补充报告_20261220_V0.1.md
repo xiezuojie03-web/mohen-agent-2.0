@@ -138,19 +138,19 @@ ST-08/ST-09历史生产数据与无隔离保护脚本fixture精确匹配；没�
 
 | 整改项 | 精确落点 | 整改目标 | 责任/依赖 |
 |---|---|---|---|
-| G1-08-A 正文读取归一 | publication-watch-sql.mjs、watch-studio-content.ts、publication.ts | WATCH与Admin正文读取只使用publication.work_revisions；Studio封套只提供资格/关联/权利元数据；封套缺失/不匹配失败关闭 | STC-03；依赖精确formal_revision_id映射 |
-| G1-08-B 封套身份关联 | studio-formal-qualification.ts、formal-publication-chain.ts、ST-07/正文权威Migration | 每个正式Studio Revision均以同一revision_id关联Publication正文；formal_revision_id缺失时不进入正式资格/发布消费 | STC-03；依赖真实生产历史数据映射 |
+| G1-08-A 正文读取归一 | publication-watch-sql.mjs、watch-studio-content.ts、publication.ts | WATCH与Admin正文读取只使用publication.work_revisions；Studio封套只提供资格/关联/权利元数据；封套缺失/不匹配失败关闭 | STC-03；消费时要求精确formal_revision_id；历史无法映射的封套保持隔离，不以映射旧数据作为MAB准出前置 |
+| G1-08-B 封套身份关联 | studio-formal-qualification.ts、formal-publication-chain.ts、ST-07/正文权威Migration | 新建/新资格封套必须以同一精确revision_id关联Publication正文；formal_revision_id缺失时不进入正式资格/发布消费；旧unbound记录不猜测回填 | STC-03；新链按精确身份建立，旧历史行按隔离规则处置 |
 | G1-08-C 历史读取 | revisions/route.ts、StudioWorkbench.tsx | 在现有Route提供受Owner/Project保护的GET历史读取；只从Publication正文读取；精确revision_id/revision_no及来源引用 | STC-03 |
 | G1-08-D 语义比较 | publication.ts、StudioWorkbench.tsx | 比较两个同Work精确Revision；正文/Beat/Plan/Claim/Evidence/Media/rights/资格/投稿影响分别展示；无法证明显示UNKNOWN | STC-03；依赖WP-G1-09/10引用合同 |
 | G1-08-E Fork/Restore | restore/route.ts、StudioWorkbench.tsx、forkWorkRevision | UI使用source_revision_id/expected_revision_no/operation_id；响应按revision_id/revision_no解析；新版本写Publication正文，旧版本不可变 | STC-03 |
 | G1-08-F Fork后资格封套 | studio-formal-qualification.ts、formal-publication-chain.ts | 新Revision在资格/投稿前建立同身份Studio封套；formal_revision_id精确关联；不继承旧G5/投稿/Reviewer/Owner/发布状态 | STC-03；STC-06集成验证 |
 | G1-08-G Admin/Watch消费 | publication.ts、publication-watch-sql.mjs、published/route.ts | Admin已裁决列表和WATCH都以Publication正文为唯一读取源；PublishedPointer仍唯一；资格、权利、撤回按原链逐请求复核 | STC-03；STC-05/06既有下游责任 |
-| G1-08-H 生产历史映射 | 生产Migration Ledger、studio/publication历史数据、历史脚本与审计记录 | 对每条现存封套取得可证明的正式Revision映射；无法证明的旧行保留unbound/HOLD并排除正式资格/公开消费；不得弱匹配 | STC-03/06；需单独授权只读生产核验 |
+| G1-08-H 生产历史映射 | 生产Migration Ledger、studio/publication历史数据、历史脚本与审计记录 | 先按精确身份核验；能够证明的才建立正式关联，无法证明的旧行保持unbound/隔离并排除正式资格/公开消费；不得弱匹配、回填或删除 | STC-03/06交接后只读核验；生产写入另行授权 |
 
 ## 6. 共享依赖与交叉影响
 
 - WP-G1-09：ClaimRevision/Evidence选择结果可独立形成受控读取和U2记录；若正式作品需要引用这些对象，必须将精确ClaimRevision/Evidence refs绑定到同一WorkRevision，不能只把H1 finding字符串当作证据身份。
-- WP-G1-10：MediaSelection必须绑定精确AssetRevision、Source refs、rights snapshot、Beat/slot及WorkRevision；在WP-G1-08正文身份与封套关系未验证前，选择写入、历史回读和WATCH消费联动保持HOLD。
+- WP-G1-10：MediaSelection必须绑定精确AssetRevision、Source refs、rights snapshot、Beat/slot及WorkRevision；在STC按精确Revision身份链完成施工和真实验证前，选择写入、历史回读和WATCH消费联动保持动作级HOLD；该动作限制不影响MAB依据准出。
 - WP-G1G2-02 / ADM-007：两个比较对象必须是同一Work下的精确Publication Revision；Studio封套字段缺失时显示NOT_CONNECTED，不拼接第二正文。
 - WP-G1G2-02 / STD-D07、ADM-008、DLG-009：SubmissionSnapshot、EditorialDecision、PublicationSnapshot、PublishedPointer和WATCH均沿用同一精确Revision身份；不得因封套与正文分离而建立第二指针/状态机。
 - ADM-004：OwnerReleaseConfirmation仅为未来有效政策明确保留具体Owner决定时的条件性治理决定，不由WorkRevision封套、ReviewerDecision、Gate或Operator发布动作替代；当前无已识别触发政策，不构成WP-G1-08当前依赖或Owner HOLD。
