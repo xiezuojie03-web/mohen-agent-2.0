@@ -19,6 +19,7 @@
 
 ## 2. 当前有效基线
 
+- **能力状态权威快照：根目录 `CAPABILITY_STATUS.md`**。记录墨痕当前已具备/已验证的能力、已决策不再提交Owner的事项、当前真实技术缺口与Owner保留权范围。任何"是否具备/是否已解决/是否提交Owner"判断的第一入口；执行方先读它，再读progress和历史HOLD清单，禁止把已验证能力或已决策事项重复提出。
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.26。
 - 当前状态镜像：根目录 `CURRENT.md`。
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。

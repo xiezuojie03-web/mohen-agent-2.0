@@ -8,6 +8,7 @@ Owner 已授权一次性交付并确认五条组织约束。MAB 第五步完整�
 
 ## 有效依据
 
+- [能力状态权威快照](CAPABILITY_STATUS.md)：墨痕当前已具备/已验证能力、已决策事项、真实缺口与Owner保留权的唯一权威快照；判断"是否已解决/是否具备/是否问Owner"先读它，禁止把已验证能力或已决策事项当缺口重复提出。
 - [PLAN](tasks/implementation/MAB/PLAN.md) V6.26 §3.4、§4.2，AGENTS §2，[协议](tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md) V1.1 §1，[索引](tasks/implementation/MAB/AUTHORITY_INDEX.md) §4。MAB 成果标准 V1.4。
 - [B3](tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md) V1.71。V1.69 是原核验基线，V1.70 已整合 PD-02/03/08。PersonalDataGrant 服从 SECURITY_ACCESS_CONTRACT §12.2。
 - 308 项母集及 40 包不重审。38 项限制性通过、2 项 HOLD。所有技术限制按实际动作传递，由原专业凭证据处理。
