@@ -96,13 +96,48 @@ async function callLlm(
   }
 }
 
-function parseJson(text: string): unknown | null {
+/** Repair unescaped ASCII double quotes that an LLM placed inside a JSON string
+ *  value (e.g. 以强化"可证实"的秩序感). A quote only closes a string when the next
+ *  non-space character is a JSON separator/closing token; otherwise it is escaped. */
+function repairInnerQuotes(json: string): string {
+  let out = "";
+  let inString = false;
+  for (let i = 0; i < json.length; i++) {
+    const ch = json[i];
+    if (!inString) {
+      if (ch === '"') inString = true;
+      out += ch;
+      continue;
+    }
+    if (ch === "\\") { out += ch + (json[i + 1] ?? ""); i++; continue; }
+    if (ch === '"') {
+      let j = i + 1;
+      while (j < json.length && /\s/.test(json[j])) j++;
+      const next = json[j];
+      if (next === undefined || next === "," || next === ":" || next === "}" || next === "]") {
+        inString = false;
+        out += ch;
+      } else {
+        out += '\\"';
+      }
+      continue;
+    }
+    out += ch;
+  }
+  return out;
+}
+
+export function parseJson(text: string): unknown | null {
   const m = text.match(/\{[\s\S]*\}/);
   if (!m) return null;
   try {
     return JSON.parse(m[0]);
   } catch {
-    return null;
+    try {
+      return JSON.parse(repairInnerQuotes(m[0]));
+    } catch {
+      return null;
+    }
   }
 }
 
@@ -293,7 +328,7 @@ export async function generateWorkPanels(
   const fullNarration = beats.map((b) => b.narration).filter(Boolean).join("\n\n");
 
   const system = `你是墨痕的视觉与音乐导演。基于给定的导演方案和真实材料，为一部短纪录片式历史作品设计画面风格与背景音乐方案。
-铁律：1. 禁止新增任何年份、地名、人物、关系、事件；2. 画面风格要克制、真实，符合历史纪录片的质感；3. 音乐方案必须诚实——无版权音乐就建议"静音 + 环境声"，不得虚构可用的音乐曲目。
+铁律：1. 禁止新增任何年份、地名、人物、关系、事件；2. 画面风格要克制、真实，符合历史纪录片的质感；3. 音乐方案必须诚实——无版权音乐就建议"静音 + 环境声"，不得虚构可用的音乐曲目；4. 所有字符串值内禁止出现英文双引号（"），需要引用时使用中文引号「」，确保输出是合法 JSON。
 只输出 JSON：{"visualStyle":{"style":"...","palette":"...","shot":"..."},"soundtrack":{"plan":"...","note":"..."}}，不要多余文字。`;
 
   const user = `导演方案：${plan.angle}\n真实材料：\n${facts.map((f) => "- " + f).join("\n")}`;

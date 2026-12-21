@@ -43,7 +43,21 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
   const panels = await getWorkPanels(id, auth);
   if (!panels) {
-    return NextResponse.json({ ok: false, reason: "plan_not_selected_or_no_beats" });
+    // 区分「方案未选定/无分镜」与「已选定但四面板生成失败」，避免把后者误报为前者。
+    const row = await getDirectorPlan(id);
+    const rawBeats = row?.beats;
+    let beatCount = 0;
+    if (Array.isArray(rawBeats)) beatCount = rawBeats.length;
+    else if (typeof rawBeats === "string") {
+      try {
+        const parsedBeats = JSON.parse(rawBeats);
+        beatCount = Array.isArray(parsedBeats) ? parsedBeats.length : 0;
+      } catch {
+        beatCount = 0;
+      }
+    }
+    const ready = Boolean(row?.selected) && beatCount > 0;
+    return NextResponse.json({ ok: false, reason: ready ? "panels_generation_failed" : "plan_not_selected_or_no_beats" });
   }
   return NextResponse.json({ ok: true, panels });
 }

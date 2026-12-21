@@ -31,3 +31,16 @@ it('rejects a truncated 出处 that is not an exact part of any fact',()=>{
   expect(parseBeatCandidates({beats:[{...beat,provenanceRefs:['私有原件证据候选']}]},[fact])).toBeNull();
   expect(parseBeatCandidates({beats:[{...beat,provenanceRefs:['出处：私有原件证据候选 · original-3']}]},[fact])).toBeNull();
 });
+import {parseJson} from '../../apps/web/lib/studio-creation';
+it('parses strict JSON without rewriting escaped quotes or backslashes',()=>{
+  const text='{"visualStyle":{"style":"他说\\"好\\"","palette":"p\\\\q","shot":"s"},"soundtrack":{"plan":"x","note":"y"}}';
+  expect(parseJson(text)).toEqual({visualStyle:{style:'他说"好"',palette:'p\\q',shot:'s'},soundtrack:{plan:'x',note:'y'}});
+});
+it('repairs unescaped ASCII double quotes inside a string value',()=>{
+  const text='{"visualStyle":{"style":"以强化"可证实"的秩序感；对"古桥与水网"仅以远景","palette":"p","shot":"s"},"soundtrack":{"plan":"x","note":"y"}}';
+  expect(parseJson(text)).toEqual({visualStyle:{style:'以强化"可证实"的秩序感；对"古桥与水网"仅以远景',palette:'p',shot:'s'},soundtrack:{plan:'x',note:'y'}});
+});
+it('returns null for text with no JSON object or with unrecoverable syntax',()=>{
+  expect(parseJson('不是 JSON')).toBeNull();
+  expect(parseJson('{"visualStyle":')).toBeNull();
+});
