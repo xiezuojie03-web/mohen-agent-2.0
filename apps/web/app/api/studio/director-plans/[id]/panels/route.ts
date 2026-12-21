@@ -32,7 +32,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const sids = typeof row.source_ids === "string" ? JSON.parse(row.source_ids) : row.source_ids;
     const sourceIds = Array.isArray(sids) ? sids.filter((s: unknown) => typeof s === "string") : [];
     const outcome = await grantForStudioLlm({
-      delegationId, projectId: row.project_id, sessionToken: signDatabaseSessionToken(session),
+      // Provider 调用最坏 30s 后再以该令牌写回执；默认 30s 令牌会过期，按既有 300s 先例放宽。
+      delegationId, projectId: row.project_id, sessionToken: signDatabaseSessionToken(session, 300_000),
       actions: ["llm_work_panels"], sourceIds, maxCalls: 1,
     });
     if (!("grant" in outcome))

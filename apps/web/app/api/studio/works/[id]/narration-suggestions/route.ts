@@ -35,7 +35,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       return NextResponse.json({ok:false,state:"HOLD",reason:"work_project_binding_missing"},
         {status:409,headers:{"Cache-Control":"no-store"}});
     const outcome = await grantForStudioLlm({
-      delegationId, projectId: binding.projectId, sessionToken: signDatabaseSessionToken(session),
+      // Provider 调用最坏 30s 后再以该令牌写回执；默认 30s 令牌会过期，按既有 300s 先例放宽。
+      delegationId, projectId: binding.projectId, sessionToken: signDatabaseSessionToken(session, 300_000),
       actions: ["llm_narration_suggest"], sourceIds: binding.sourceIds, maxCalls: 1,
     });
     if (!("grant" in outcome))

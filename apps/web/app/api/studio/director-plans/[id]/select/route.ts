@@ -37,7 +37,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const sids = typeof row.source_ids === "string" ? JSON.parse(row.source_ids) : row.source_ids;
     const sourceIds = Array.isArray(sids) ? sids.filter((s: unknown) => typeof s === "string") : [];
     const outcome = await grantForStudioLlm({
-      delegationId, projectId: row.project_id, sessionToken: signDatabaseSessionToken(session),
+      // H3 Provider 调用最坏 30s，回执在此之后用该令牌写入；默认 30s 令牌会过期，
+      // 按既有 300s 生产运行跨度先例显式放宽。
+      delegationId, projectId: row.project_id, sessionToken: signDatabaseSessionToken(session, 300_000),
       actions: ["llm_director_h3"], sourceIds, maxCalls: 1,
     });
     if (!("grant" in outcome))

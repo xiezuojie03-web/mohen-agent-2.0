@@ -37,7 +37,11 @@ export async function POST(req: Request) {
   if (projectId !== undefined) {
     if (typeof projectId !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(projectId))
       return NextResponse.json({ok:false,reason:"project_id_invalid"},{status:400,headers:{"Cache-Control":"no-store"}});
-    const sessionToken = signDatabaseSessionToken(session);
+    // 本路由在一次请求内顺序发起 H1+H2 两次 Provider 调用，每次最坏 30s，回执还要在
+    // 调用后以该令牌写入 studio.execution_receipts；默认 30s 令牌会在回执写入时过期，
+    // 造成 Provider 已计费却无回执（DISPATCH_RECEIPT_UNCERTAIN）。按既有 300s 生产
+    // 运行跨度先例（research-tasks/self-test-resume）显式放宽至 300s。
+    const sessionToken = signDatabaseSessionToken(session, 300_000);
     if (typeof delegationId === "string" && delegationId) {
       if (!(await isDirectorPlanProjectBindingReady()))
         return NextResponse.json({ok:false,state:"HOLD",reason:"project_binding_migration_required"},
