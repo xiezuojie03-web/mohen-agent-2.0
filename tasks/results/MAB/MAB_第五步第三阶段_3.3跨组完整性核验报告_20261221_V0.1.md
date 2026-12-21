@@ -104,3 +104,28 @@ Owner待接受的产品提案仅为：
 **保留：** 两项AI复核HOLD、生产/权限/部署限制、Owner待决提案及后续专业Gate要求。它们已明确归属、影响和解除条件，不属于未披露的跨组缺口。
 
 **3.3状态：PASS_WITH_LIMITATIONS；跨组核验记录完整，限制未解除。**
+
+
+## 9. 跨组问题ID双向追溯补充
+
+为避免只按对象类别归纳而丢失逐包证据，以下将主要跨组问题编号与共享对象映射关联。具体证据位置、代码/合同段落、影响动作和验收条件仍以相应逐包复核记录为准。
+
+| 跨组关系/对象 | 逐包问题ID | 涉及工作包与影响 |
+|---|---|---|
+| 身份/Operator/Task对象授权 | REV-G1-01-01；REV-G1-04-01；REV-G4-04-05/06；REV-G7-02-01/02 | Studio排序/投稿、ResearchTask状态/事件/恢复、Host Task消费、平台旧roles[]旁路；仅对应动作HOLD |
+| U0/Task/Brief/事件 | REV-G1-03-01；REV-G1-04-01；REV-G4-03-02—04；REV-G4-04-05/06 | HOME/EXP到Studio U0来源谱系、幂等请求指纹、U0回执与Task状态/事件权限 |
+| Admin/Gate/发布/Revision | REV-G1G2-02-01—03；REV-G3-01-01/02 | GateAudit有效期、ADM-004旧条件性Owner决定措辞、WP-G1-08状态表达精确性、Studio WATCH当前资格有效性及公开字段投影 |
+| HOME Feed/Host/跨面 | REV-G4-01-01—05；REV-G4-02-01—05；REV-G4-03-01—05；REV-G4-04-01—06；REV-G4-05-01—06；REV-G4-06-01—03 | Feed四态/逐专题、G4-PL、PublishedWorkCard、C-01/C-02/C-07、唯一Host/C-06、AccountStatus/导航/登出、Search/Notification |
+| EXP/空间/关系/资格 | REV-G5-01-01—07；REV-G5-02-01—06；REV-G5-03-01—05；REV-G5-04-01—05；REV-G5-05-01—07 | API-015可信资格、X-01逐边证据、topicKey隔离、Session/Trail/Checkpoint、S5 visuals、C-08、EXP-031结果级失效传播 |
+| Personal/来源工作面/用户权利 | REV-G6-01-01—06；REV-G6-02-01—06；REV-G6-03-01—06；REV-G6-04-01—06；REV-G6-05-01—06；REV-G6-06-01—05；REV-G6-07-01—05 | PersonalDataGrant、Personal对象/札记/兴趣、Resume/Journey、导出/删除、Reference/Copy及Studio/EXP/WATCH来源边界 |
+| Migration/数据库权限/Runtime | REV-G7-01-01—05；REV-G7-02-01—06；REV-G7-03-01—06；REV-G7-05-01—07 | Migration来源归因、旧roles[]、GovernanceGrant、RLS/Policy/GRANT/函数ACL、真实Runtime身份和只读通道 |
+| Storage/部署源包 | REV-G7-04-01—07；REV-G7-06-01—07 | 原件字节/SHA/备份恢复与CLI源包污染/过滤/部署后完整回读；二者有关联但不是同一对象或同一责任 |
+
+### 9.1 跨组新增处置点
+
+- **WP-G1G2-02：** REV-G1G2-02-01纠正GateAudit应用层有效期投影；REV-G1G2-02-02将ADM-004改为仅在有效政策明确保留Owner决定时条件触发；REV-G1G2-02-03纠正WP-G1-08工作包HOLD措辞，保持工作包READY_WITH_LIMITATIONS、动作级HOLD。
+- **WP-G3-01：** REV-G3-01-01指出Studio WATCH分支current_valid不能代替valid_until/当前QualificationReader；当前6条PublishedPointer没有匹配watch consumer资格记录，不能当作6件可公开消费作品。REV-G3-01-02要求公开作品字段级allowlist。
+- **WP-G4-04：** REV-G4-04-05/06确认status/events路由的Operator授权旁路及事件查询缺少Owner绑定，直接关联WP-G1-04 HOLD；Host不得以唯一入口身份绕过源端Task对象授权。
+- **WP-G5-01/WP-G5-03：** REV-G5-01-04与REV-G5-03-02指向同一topicKey缺失/全局投影回退，G5-03只继承，不重复立项。
+- **WP-G7-03/WP-G7-05：** REV-G7-03-06依赖真实Runtime身份名单；REV-G7-05-01/02指出queryRows/pgQueryRows写DML与只读通道合同冲突，不能先列出权限名单再假设身份安全。
+- **WP-G7-06：** REV-G7-06-01—07明确源包污染、.vercelignore缺口、CLI/Git源差异、完整文件树未返回、Secret有效性/公开可达性/Function bundle未验证。此处只保留HOLD，不执行安全修复或生产操作。
