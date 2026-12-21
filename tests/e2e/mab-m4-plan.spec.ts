@@ -159,7 +159,10 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  // 回到研究面板验证 HOLD：任务暂停时不得申请生产、状态如实呈现；
  // 行为语义由下方 production/resume 的 409 断言再次确认。
  await page.getByRole('tab').filter({hasText:'研究'}).first().click();
- await expect(page.getByRole('button',{name:'申请进入 D00—D05'})).toBeDisabled();
+ // 生产申请按钮文案随恢复后异步状态变化（申请进入 D00—D05 / 接收原件（D00） / 正在核对生产前提…），
+ // 但无 BOUND 原件且任务暂停时始终禁用；用文案正则定位并断言不可发起，保留"不得越关"语义。
+ const productionCta=page.getByRole('button',{name:/申请进入 D00—D05|接收原件（D00）|正在核对生产前提/});
+ await expect(productionCta.first()).toBeDisabled();
  await expect(page.getByText('研究委托仍处于暂停状态',{exact:false})).toBeVisible();
  // A held research task must not reserve a budget or start the original Runner.
  const productionHold=await owner.post(`/api/studio/research-tasks/${task}/production`);
