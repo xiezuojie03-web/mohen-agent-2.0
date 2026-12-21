@@ -6,7 +6,7 @@
 本文件只镜像状态，不定义施工范围、顺序、准入/准出或授权；冲突时以PLAN V6.25、成果标准V1.4、TASK_EXECUTION_PROTOCOL V1.0及正式成果为准。
 
 ## 当前权威文件
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.25（本次仅同步阶段状态，不改变范围、顺序、准入/准出和责任边界）。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.25（本次定点明确Owner技术自检/产品决策/下一步授权边界；不改变MAB施工范围、顺序、准入/准出或工程责任边界）。
 - 执行协议：`tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` V1.0。
 - MAB第五步成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4。
 - 权威输入索引：`tasks/implementation/MAB/AUTHORITY_INDEX.md`。
