@@ -159,4 +159,4 @@ Owner验收不等于G0—G5专业Gate签发，也不等于生产系统/部署安
 - [ ] Owner本人审阅并作出最终验收/退回/风险接受/保留限制决定。
 - [ ] Owner决定完成前，不得宣布MAB第五步整体闭环或交付STC-06。
 
-**提交Owner的建议：** 可进入Owner本人最终审阅；建议对38项PASS_WITH_LIMITATIONS按披露限制整体审阅，对WP-G1-01/WP-G1-04两项HOLD及MOH-005、PER-022/PER-023提案单独关注。此为AI审查建议，不是替Owner作出决定。
+**提交Owner的建议：** 可进入Owner本人最终审阅；建议对38项PASS_WITH_LIMITATIONS按披露限制整体审阅，并单独关注WP-G1-01/WP-G1-04两项工作包级HOLD、WP-G3-01资格路径动作级HOLD、WP-G7-06部署源包安全子状态HOLD/NOT_READY，以及PersonalDataGrant授权政策、MOH-005、PER-022/PER-023三组待接受事项。WP-G7-06后续凭据/部署安全授权另行由Credential Owner及部署/安全专业责任方提出。本建议是AI审查意见，不是替Owner作出决定。
