@@ -854,3 +854,39 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 执行：CAPABILITY_STATUS §5 明确职责边界（只做能力判定、不记施工过程）；§1 全部依据指针从 LOCAL-BUILD-LEDGER 改为 progress 各批次回执，仅一处保留 LOCAL-BUILD-LEDGER 为"历史追溯、非当前入口"；LOCAL-BUILD-LEDGER 开头降级为历史归档、不再要求新会话必读。
 - 核查：AGENTS/TASK_EXECUTION_PROTOCOL 无 LOCAL-BUILD-LEDGER 必读指针残留；CAPABILITY_STATUS 无虚构文件名残留。
 - 边界：本批为治理文件职责收敛，未改工程实现、未写生产、未解除HOLD、未关闭阶段C。
+
+## 2026-12-21｜STC-06 波次1｜四处代码缺陷回归修复 + Batch-09 两项Fixture失败定点复核（本地隔离库）
+
+- 授权：STC-06正式执行授权（2026-12-21）；Owner持续专项授权；技术/数据库/测试判断由执行方承担。
+- 基线同步：起始本地HEAD=L=`7366f5e702de8d17a77cf3faececa7e56185fd5d`；`git fetch origin main` 后远端T=`7db8a05825a15049d4046463e09792106a6e991e`（5提交）；本地0 ahead、无untracked/冲突，`git merge --ff-only origin/main` 快进成功；仅同步审计后新增/修改差异（含REMEDIATION.md），保留本地独有成果。未重跑Batch-00、未克隆、未强推。
+- 工作区：本批变更见下方各条；截至本条未提交，HEAD仍为`7db8a058...`（不逐批回云端同步）。
+
+### 波次1·四处代码缺陷（原缺陷可复现、修复后通过的行为证据）
+1. Batch-09投稿资格SQL语法（REV-G1G2-02-01）：`apps/web/lib/studio-formal-qualification.ts` 原 `currentAuditDep` 内联SQL用JS `//` 注释→PG 42601语法错误。修复：导出 `CURRENT_AUDIT_DEP_SQL`，`//`→`--`，保留 `valid_until` 有效期判断与 `current_valid` 同判。`packages/data-access/src/index.mjs` 导出 `renderSqlToPg`。证据：`tests/unit/stc06-w1-qualification-sql.test.mjs` 在真库名+`_test`隔离库事务内用真实 `renderSqlToPg` 执行EXPLAIN/有效/过期/撤销/版本不符/无资格/重签，事务回滚，5项PASS。
+2. Batch-13 HOME混合专题聚合：`apps/web/lib/home-perspectives.ts` 的 `aggregateHomeFeedStatus` 原遇任一ERROR/HOLD即整体ERROR/HOLD，清空合格专题；修复为存在READY即SPARSE，无READY再判ERROR/HOLD。`HomeDiscoveryStage.tsx` 保留五态呈现、不伪造Live卡。证据：`tests/unit/stc06-g13-home-feed-state.test.ts` 新增READY+ERROR/HOLD→SPARSE，PASS。
+3. Batch-07导演方案读回一致性：`apps/web/lib/studio-director.ts` 新增 `stableStringify`/`SelectionReadbackExpected`/`verifySelectionReadback`，`selectDirectorPlan` 返回 `{beats,expected}`；select路由读回不一致返回409 `selection_readback_mismatch`。证据：`tests/unit/stc06-g7-director-evidence.test.ts` 6项行为测试PASS（等长异内容/快照变化/格式非法/绑定变化拒绝，键序无关通过）；`studio-jsonb.test.ts` 同步更新为新返回契约（保留断言）。
+4. Batch-04通知分页重试保留：新建 `apps/web/lib/notification-pagination.ts` 纯逻辑（去重合并、`resolveRetryRequest` 从失败游标续、`applyNotificationPage`）；`GlobalNav.tsx` 首屏/续页/重试统一走helper，失败记游标、重试追加保留已加载页、账户切换丢弃旧请求。证据：`tests/unit/stc06-g4-notification-retry.test.ts` 6项PASS；typecheck因防御式可选字段报5处TS2322，helper `page` 参数放宽为 `Partial<NotificationPage>`（运行时 `??` 归一化不变），apps/web与全仓typecheck通过。
+
+### 波次1·Batch-09两项Fixture失败定点复核（区分样本状态 vs 代码回归）
+- 失败：`formal submit is idempotent and binds the exact revision`（`formalSubmit` 返回 `no_current_g5`）、`publish → WATCH visible → withdraw`（`formalPublish` 返回 `knowledge_not_current`）。
+- 隔离库实证（事务回滚，不写真库）：目标 work_revision `5c459bc3…` 与 director_plan `c17e3aea…` 的G5审计 `current_valid=true`、`artifact_revision` 与当前内容一致、reviewer绑定/政策/用户/依赖齐全；权威 `control.current_qualification_is_valid` 对两者均返回 `true`；唯一失败原因是 `valid_until=2026-11-29` 已过墙钟；审计行不可变（`SIGNED_AUDIT_IMMUTABLE`），无法"刷新"。对照实验：BASELINE 在事务内把该审计改为长期（valid_until=null/infinity）后 `persist_private_submission_snapshot` 即通过——证明唯一变量是日历判断。
+- 定性：**代码回归，不是过期样本**。Owner 2026-12-10裁决（迁移`20261210120000`/`20261210160000`）已把资格判定改为"随内容变化失效、不再按日历过期"并重写 `current_qualification_is_valid`/`read_gate_stage_qualification`；但 ST-07 `persist_private_work_revision`、ST-08 `persist_private_submission_snapshot`、ST-09 `decide_editorial`/`publish_exact_revision` 四个业务函数各自内联的 `now() < valid_until` 未同步，误判内容有效但墙钟到期的资格。
+- 修复：新增 `supabase/migrations/20261221170000_stc06_content_bound_formal_chain.sql`，用 `pg_get_functiondef` 原地把四个函数各1处内联日历判断替换为委托 `control.current_qualification_is_valid(ga.gate_audit_id)`（命中数≠1即abort，签名/search_path/ACL不变）；回滚文件 `supabase/rollback/20261221170000_stc06_content_bound_formal_chain.rollback.sql` 对称还原。`scripts/guards/check-isolated-db-fixtures.mjs` 以 M5_STUDIO_AXIS_DB_ONLY 登记该迁移。
+- 应用：迁移已应用到 `mohen_dev` 与 `mohen_dev_test` 两隔离库；四函数SHA256前后变化、每函数 `current_qualification_is_valid` 命中=1、残留 `now()<valid_until`=0；`ISOLATED_DB_FIXTURE_PREFLIGHT_PASS migrations=127`。
+- 复验：`tests/unit/mab-m5-formal-chain-wiring.test.ts` 4/4 PASS（原2失败转通过）；新增 `tests/unit/stc06-w1-formal-chain-content-bound.test.mjs` 4项PASS（四函数委托权威判定、过期G5被权威判为当前、投稿对内容有效过期G5成功、真正非当前G5仍被拒）。
+- 竞态处置：新测试初版与wiring测试并行发布/撤回同一WORK产生full-suite偶发冲突，已移除重复指针变更、仅保留幂等投稿断言（端到端发布/撤回由wiring测试独占）。full-suite连续两次 `172 files / 1243 tests PASS`。
+
+### 波次1·验证汇总与边界
+- 命令与结果：`pnpx vitest run --config vitest.unit.config.ts` → 172 files/1243 tests PASS（连续2次）；`pnpm -r typecheck` → 7/7 project Done；`node scripts/guards/check-isolated-db-fixtures.mjs` → PASS。
+- 环境/角色/部署：本地loopback隔离库`mohen_dev`/`mohen_dev_test`；应用角色为应用查询通道，G5签发链为独立机器/Reviewer角色，未代签、未扩权；未部署、未连生产写库、未调用Provider、未产生费用、未读个人数据。
+- 证据位置：上述测试文件、迁移/回滚文件、`scripts/guards/check-isolated-db-fixtures.mjs`、本条记录。
+- 遗留/HOLD：①独立认证HTTP套件7项失败（Studio委托1/WATCH5/知识资产1）未复验——当前环境缺 `MOHEN_TEST_PSQL`/`/workspace/` socket，记 DEFERRED_ENV，不得标通过或产品缺陷；②四处代码缺陷的"从真实投稿入口验证"仍需HTTP/Live层，隔离行为测试不代替；③Host/C-01—C-08/R-01—R-13/40项Mapping/R4及同一真实作品闭环未开始（波次2—7）；④H-09/H-04/GL-013/H-13/H-18/XWK-009/WP-G7-06按原专业链保留。责任：执行方按STC-01—05专业责任。
+- 阶段C：未关闭，直至Batch-20适用验收完成并经Owner正式签收。
+- 下一动作：核对HTTP测试环境依赖（`MOHEN_TEST_PSQL`/socket）；可跑则按REMEDIATION §3逐项修正7项准备的定位器/等待条件并保留行为断言复验，不可跑则保持DEFERRED_ENV并转入波次2真实环境/底座核查。
+
+### 波次1·权威测试路径补证（pnpm test 隔离库串行）
+- 追加原因：前述 full-suite 用 `vitest.unit.config.ts`（`fileParallelism` 未关、直连`mohen_dev`）出现 mab-m5-formal-chain-wiring 发布/撤回测试偶发竞态；根因为多个单测文件并行写共享 WORK 指针，非代码缺陷。权威路径为 `pnpm test` → `scripts/test-isolated.mjs` → `vitest.config.ts`（`fileParallelism:false` + db-guard 强制 `_test` 库）。
+- 权威结果：`pnpm test` 全量 165 files/1279 tests，1277 通过；其中 `mab-m5-formal-chain-wiring.test.ts` 4/4 PASS（含原2失败项）。`ISOLATION_VERDICT real_db_untouched=YES`（真库一行未动）。
+- 证据层级更正：两个新增 `.mjs` 行为测试 `stc06-w1-formal-chain-content-bound.test.mjs`（4/4 PASS）、`stc06-w1-qualification-sql.test.mjs`（5/5 PASS）仅在 `vitest.unit.config.ts`（include 含 `.mjs`）全量下通过（172 files/1243 tests PASS）；主 `vitest.config.ts` 的 include 仅 `tests/**/*.test.ts`，官方 `pnpm test` 未纳入这两个 `.mjs` 文件，不计入其 1279 tests。两者分属不同测试配置，不混算，避免证据层级混淆。
+- 2项残留失败（与STC-06无关、本批未修改）：`tests/unit/password-reset-mail.test.ts`（QQ SMTP mock）。根因为主 `vitest.config.ts` 未 alias `nodemailer`，`vi.mock('nodemailer')` 无法拦截实际导入；`vitest.unit.config.ts` 有该 alias 故同测试通过。属两条配置门禁的既有分叉，非本批引入；按原专业责任另行登记，不在STC-06波次1范围，不伪造通过。
+- 结论：STC-06波次1四处代码缺陷 + Batch-09两项Fixture失败在权威隔离串行路径下全部通过；真实投稿入口/HTTP/Live复验仍按DEFERRED_ENV与波次2—7推进。

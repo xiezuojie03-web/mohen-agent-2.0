@@ -11,11 +11,16 @@ const src = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
 describe("STC-06 Batch-09 REV-G1G2-02-01 过期 GateAudit 应用层同判", () => {
   it("currentAuditDep 查询同时校验 current_valid 与 valid_until 有效期", () => {
     const code = src("apps/web/lib/studio-formal-qualification.ts");
-    const start = code.indexOf("async function currentAuditDep");
-    const fn = code.slice(start, code.indexOf("ensureG5Signed", start));
-    expect(fn).toContain("current_valid");
-    expect(fn).toContain("valid_until is null or now() < valid_until");
-    expect(fn).toContain("REV-G1G2-02-01");
+    // Wave-1 修复将该 SQL 提取为导出的 CURRENT_AUDIT_DEP_SQL 常量，供 renderSqlToPg
+    // 在真实 PostgreSQL 执行；currentAuditDep 通过引用该常量执行同一模板。
+    const start = code.indexOf("export const CURRENT_AUDIT_DEP_SQL");
+    const sqlConst = code.slice(start, code.indexOf("async function currentAuditDep", start));
+    expect(sqlConst).toContain("current_valid");
+    expect(sqlConst).toContain("valid_until is null or now() < valid_until");
+    expect(sqlConst).toContain("REV-G1G2-02-01");
+    const startFn = code.indexOf("async function currentAuditDep");
+    const fn = code.slice(startFn, code.indexOf("ensureG5Signed", startFn));
+    expect(fn).toContain("CURRENT_AUDIT_DEP_SQL");
   });
 
   it("ensureG5Signed 复用 currentAuditDep 结果，过期审计不会被当作当前资格复用", () => {

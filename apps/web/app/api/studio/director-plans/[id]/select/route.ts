@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDirectorPlan, selectDirectorPlan } from "../../../../../../lib/studio-director";
+import { getDirectorPlan, selectDirectorPlan, verifySelectionReadback } from "../../../../../../lib/studio-director";
 import { grantForStudioLlm } from "../../../../../../lib/studio/dispatch-grant";
 import { guardRoute } from "../../../../../../lib/guard";
 import { getSession } from "../../../../../../lib/session";
@@ -49,23 +49,21 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (!result) {
     return NextResponse.json({ ok: false, reason: "plan_not_found_or_llm" });
   }
-  // WP-G1-02：选择后读回核对——确认 selected=which、beats 已持久化、研究快照绑定仍在，
-  // 再返回可回查回执。读回不一致或缺绑定时失败关闭，不以内存结果冒充已持久化回执。
+  // STC-06 Wave-1 REV-G1-02-READBACK：选择后读回核对——比较完整规范化内容、研究快照和版本绑定，
+  // 不再只比选项/条数/哈希格式。等长异内容、快照变化、并发竞争均失败关闭（409 明确拒绝），
+  // 不以内存结果或旧内容冒充已持久化回执。
   const persisted = await getDirectorPlan(id);
-  const beatsPersisted = Array.isArray(persisted?.beats)
-    ? persisted.beats : (() => { try { return JSON.parse(persisted?.beats ?? "[]"); } catch { return null; } })();
-  const snapshotHash = typeof persisted?.research_snapshot_hash === "string"
-    && /^[a-f0-9]{64}$/i.test(persisted.research_snapshot_hash) ? persisted.research_snapshot_hash : null;
-  if (!persisted || persisted.selected !== which || !Array.isArray(beatsPersisted)
-    || beatsPersisted.length !== result.beats.length || !snapshotHash) {
+  const readback = verifySelectionReadback(result.expected, persisted);
+  if (!readback.ok) {
     return NextResponse.json(
-      { ok: false, state: "HOLD", reason: "selection_readback_mismatch" },
+      { ok: false, state: "HOLD", reason: readback.reason },
       { status: 409, headers: { "Cache-Control": "no-store" } }
     );
   }
+  const snapshotHash = readback.snapshotHash;
   return NextResponse.json({
     ok: true, beats: result.beats,
-    plan_id: persisted.plan_id ?? id, selected: persisted.selected,
+    plan_id: persisted!.plan_id ?? id, selected: persisted!.selected,
     research_snapshot_hash: snapshotHash,
     project_id: persisted.project_id ?? null,
     delegation_id: persisted.delegation_id ?? null,

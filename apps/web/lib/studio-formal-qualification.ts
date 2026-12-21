@@ -83,20 +83,23 @@ async function artifactRevisionFor(objectType: "director_plan" | "work_revision"
   return typeof rev === "string" && HEX64.test(rev) ? rev : null;
 }
 
-async function currentAuditDep(objectType: "director_plan" | "work_revision", objectId: string, artifactRevision: string): Promise<AuditDep | null> {
-  const rows = await queryRows(
-    `select gate_audit_id::text as gate_audit_id, gate_code, stage, object_type, object_id::text as object_id,
+// REV-G1G2-02-01：与数据库 current_qualification_is_valid / decide_editorial /
+// publish_exact_revision 同判——过期审计（valid_until 已到）不得复用为当前资格。
+// 独立导出 SQL 模板，供 renderSqlToPg 在隔离 PostgreSQL 上做真实行为测试；
+// 必须是合法 SQL 注释（--），不得用 JS 的 // （会在 PG 解析阶段触发 42601 语法错误）。
+export const CURRENT_AUDIT_DEP_SQL = `select gate_audit_id::text as gate_audit_id, gate_code, stage, object_type, object_id::text as object_id,
             artifact_revision, qualification_digest
        from control.gate_audits
       where gate_code = 'G5' and object_type = :'ot' and object_id = :'oid'
         and result = 'PASS' and current_valid
-        // REV-G1G2-02-01：与数据库 current_qualification_is_valid / decide_editorial /
-        // publish_exact_revision 同判——过期审计（valid_until 已到）不得复用为当前资格。
+        -- REV-G1G2-02-01：与数据库 current_qualification_is_valid / decide_editorial /
+        -- publish_exact_revision 同判——过期审计（valid_until 已到）不得复用为当前资格。
         and (valid_until is null or now() < valid_until)
         and artifact_revision = :'rev'
-      order by signed_at desc limit 1`,
-    { ot: objectType, oid: objectId, rev: artifactRevision }
-  ) as unknown as AuditDep[];
+      order by signed_at desc limit 1`;
+
+async function currentAuditDep(objectType: "director_plan" | "work_revision", objectId: string, artifactRevision: string): Promise<AuditDep | null> {
+  const rows = await queryRows(CURRENT_AUDIT_DEP_SQL, { ot: objectType, oid: objectId, rev: artifactRevision }) as unknown as AuditDep[];
   return rows[0] ?? null;
 }
 

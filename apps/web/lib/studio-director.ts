@@ -146,12 +146,64 @@ export async function getDirectorPlan(planId: string) {
   return rows[0] ?? null;
 }
 
+// STC-06 Wave-1 REV-G1-02-READBACK：选择读回必须比较「预期」与「持久化」的完整规范化内容、
+// 研究快照和版本绑定，而不能只比选项、条数或哈希格式。等长异内容、快照变化、并发竞争都
+// 必须被拒绝，不能把旧内容保存成功。
+function stableStringify(value: unknown): string {
+  if (value === null || value === undefined) return "null";
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
+  if (typeof value === "object") {
+    const obj = value as Record<string, unknown>;
+    return `{${Object.keys(obj).sort().map((k) => `${JSON.stringify(k)}:${stableStringify(obj[k])}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+export type SelectionReadbackExpected = {
+  planId: string;
+  selected: "A" | "B";
+  beats: unknown;
+  researchSnapshotHash: string | null;
+  rootTaskRef: unknown;
+  projectId: unknown;
+  delegationId: unknown;
+};
+
+/**
+ * 纯函数：比较选择写入后的持久化行与预期是否一致（规范化内容 + 研究快照 + 版本绑定）。
+ * 返回拒绝原因时不报告成功；调用方据此失败关闭（409 明确拒绝）。
+ */
+export function verifySelectionReadback(
+  expected: SelectionReadbackExpected,
+  persisted: Record<string, unknown> | null,
+): { ok: true; snapshotHash: string } | { ok: false; reason: "selection_readback_mismatch" } {
+  const reject = { ok: false as const, reason: "selection_readback_mismatch" as const };
+  if (!persisted) return reject;
+  if (persisted.selected !== expected.selected) return reject;
+  const beatsPersisted = Array.isArray(persisted.beats)
+    ? persisted.beats
+    : (() => { try { return JSON.parse(String(persisted.beats ?? "[]")); } catch { return null; } })();
+  // 完整规范化内容比较：等长异内容也必须被识别为不一致。
+  if (!Array.isArray(beatsPersisted) || stableStringify(beatsPersisted) !== stableStringify(expected.beats)) return reject;
+  const snapshotHash = typeof persisted.research_snapshot_hash === "string" && /^[a-f0-9]{64}$/i.test(persisted.research_snapshot_hash)
+    ? persisted.research_snapshot_hash.toLowerCase() : null;
+  // 快照必须存在、格式合法且与选择时绑定的快照一致（变化即拒绝）。
+  if (!snapshotHash || !expected.researchSnapshotHash || snapshotHash !== expected.researchSnapshotHash.toLowerCase()) return reject;
+  // 版本/绑定字段不得被并发写入改变（并发竞争与刷新回读检测）。
+  const same = (a: unknown, b: unknown) => stableStringify(a ?? null) === stableStringify(b ?? null);
+  if (!same(persisted.root_task_ref, expected.rootTaskRef)) return reject;
+  if (!same(persisted.project_id, expected.projectId)) return reject;
+  if (!same(persisted.delegation_id, expected.delegationId)) return reject;
+  if (String(persisted.plan_id ?? "") !== expected.planId) return reject;
+  return { ok: true, snapshotHash };
+}
+
 /** 选定方案 A/B，生成节拍，更新持久化 */
 export async function selectDirectorPlan(
   planId: string,
   which: "A" | "B",
   auth?: unknown
-): Promise<{ beats: Beat[] } | null> {
+): Promise<{ beats: Beat[]; expected: SelectionReadbackExpected } | null> {
   const row = await getDirectorPlan(planId);
   if (!row) return null;
   const plan = which === "A" ? readJsonColumn<DirectorPlan>(row.plan_a, {} as DirectorPlan) : readJsonColumn<DirectorPlan>(row.plan_b, {} as DirectorPlan);
@@ -164,7 +216,13 @@ export async function selectDirectorPlan(
      where plan_id = :'id'`,
     { which, beats: JSON.stringify(beats), id: planId }
   );
-  return { beats };
+  // 预期值来自选择前读取的同一行：研究快照、根任务、项目/委托绑定原样带回，供读回核对。
+  const expected: SelectionReadbackExpected = {
+    planId, selected: which, beats,
+    researchSnapshotHash: typeof row.research_snapshot_hash === "string" ? row.research_snapshot_hash : null,
+    rootTaskRef: row.root_task_ref, projectId: row.project_id, delegationId: row.delegation_id,
+  };
+  return { beats, expected };
 }
 
 /** 生成作品四面板（API-X01）：需先选定方案并生成分镜。 */

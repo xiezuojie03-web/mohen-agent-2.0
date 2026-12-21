@@ -57,6 +57,20 @@ describe("STC-06 Batch-13 WP-G4-01 Feed 状态合同（REV-G4-01-01/05）", () =
     expect(aggregateHomeFeedStatus([])).toBe("EMPTY");
   });
 
+  it("REV-G4-01-AGG：READY+ERROR/HOLD 保留合格专题，聚合为 SPARSE 而非清空", () => {
+    const keys = HOME_PERSPECTIVES.map((p) => p.topicKey);
+    // 一个专题合格，另一专题读取失败：整体部分可用，合格专题不得被 ERROR 吞掉。
+    expect(aggregateHomeFeedStatus([topic(keys[0], "READY"), topic(keys[1], "ERROR")])).toBe("SPARSE");
+    expect(aggregateHomeFeedStatus([topic(keys[0], "READY"), topic(keys[1], "HOLD")])).toBe("SPARSE");
+    // 多合格 + 单一 HOLD/ERROR 仍是部分可用。
+    expect(aggregateHomeFeedStatus([
+      topic(keys[0], "READY"), topic(keys[1], "READY"), topic(keys[2], "HOLD"), topic(keys[3], "EMPTY"),
+    ])).toBe("SPARSE");
+    // 无 READY 时 ERROR/HOLD 仍按原合同暴露。
+    expect(aggregateHomeFeedStatus([topic(keys[0], "EMPTY"), topic(keys[1], "ERROR")])).toBe("ERROR");
+    expect(aggregateHomeFeedStatus([topic(keys[0], "EMPTY"), topic(keys[1], "HOLD")])).toBe("HOLD");
+  });
+
   it("home-feed.ts 不再用 some(available) 推导 READY，逐专题复用六视角 topicKey", () => {
     const src = source("apps/web/app/actions/home-feed.ts");
     expect(src).not.toMatch(/Object\.values\(summaries\)\.some/);
@@ -91,9 +105,12 @@ describe("STC-06 Batch-13 WP-G4-02 多视图/层级/推荐/附近 HOLD 留证", 
     expect(src).toMatch(/\$\{perspective\.key\}-story-\$\{i\}/);
   });
 
-  it("HomeDiscoveryStage 仍将 Live 非 ERROR 折叠为空态，不伪造 Live 卡片", () => {
+  it("HomeDiscoveryStage 保留 Live 五态、逐态呈现且不伪造 Live 卡片", () => {
     const src = source("apps/web/app/components/HomeDiscoveryStage.tsx");
-    expect(src).toMatch(/feed\.status === "ERROR" \? "error" : "empty"/);
+    expect(src).toMatch(/feed\.status\.toLowerCase\(\)/);
+    expect(src).toMatch(/"ready" \| "sparse" \| "empty" \| "hold" \| "error"/);
+    expect(src).toMatch(/liveStatus === "hold"/);
+    expect(src).toMatch(/liveStatus === "sparse" \|\| liveStatus === "ready"/);
     expect(src).toMatch(/setLiveCards\(\[\]\)/);
   });
 });

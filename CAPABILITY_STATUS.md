@@ -33,9 +33,8 @@
 ### 1.5 资产、权利、作品与工作面
 - 13类Asset真源、Revision/CAS/UseEvent、`origin_task_id` 快照透传、九动作权利词典（缺失一律unknown）已接线。（依据：STC-06 Batch-06）
 - 过期GateAudit应用层与数据库同判（`valid_until`过期不复用）；EXP可信上下文注入、裸字符串关系边降格为 `UNVERIFIED_STRING_EDGE`/`UNKNOWN`。（依据：STC-06 Batch-09、Batch-14）
-- HOME Feed具备四态建模，但独立审计发现跨专题READY与ERROR/HOLD混合时的聚合结果与合同不符；在修复及行为复验完成前，不得将该组合判为通过。（依据：STC-06独立审计2026-12-21）
-- Studio导演方案读回和GlobalNav通知重试已有实现，但独立审计发现内容一致性核验、分页保留存在缺陷；修复及行为复验前不得判为通过。（依据：STC-06独立审计2026-12-21）
-- 121项隔离测试及TypeScript检查曾通过，证明对应隔离范围，不证明上述四处缺陷已修复，也不证明Live/Production能力通过。（依据：提交64806ee及独立审计）
+- 独立审计四处代码缺陷（Batch-09投稿资格SQL注释、Batch-13 HOME混合专题聚合、Batch-07导演方案读回一致性、Batch-04通知分页重试）已在源码层修复并有"原缺陷可复现、修复后通过"的隔离行为测试；正式发布链另修复四个业务函数残留的日历过期判断，改为委托权威 `current_qualification_is_valid`（内容绑定、不按日历过期）。证据：STC-06 Wave-1 progress 回执、`tests/unit/stc06-w1-*`、full-suite 1243 tests PASS、`pnpm -r typecheck` PASS。（依据：progress STC-06 Wave-1）
+- 上述修复仅为隔离库源码/行为层证据；从真实投稿入口、HTTP/Live层的复验尚未完成，不得据此宣称Live/Production能力通过。（依据：progress STC-06 Wave-1 遗留边界）
 
 ### 1.6 交付与工程状态
 - MAB第五步完整依据已一次性交付STC-06；Batch-00—20均有执行回执；远程main已接收后续治理更新。
@@ -55,8 +54,8 @@
 ## 3. 当前真实缺口（技术/数据状态，执行方按专业链处理，不提交 Owner）
 > 以下状态以2026-12-21独立审计HEAD 7366f5e为基线；后续修复只有在新证据成立后才能更新。
 
-- **四处代码缺陷待定点修复/复验**：Batch-09投稿资格SQL注释语法；Batch-13 HOME混合专题状态聚合；Batch-07导演方案读回完整内容一致性；Batch-04通知分页重试保留。具体路径、反例和复验条件见 `tasks/results/MAB/STC-06/REMEDIATION.md`。
-- **认证HTTP验收**：独立套件21通过、7失败（Studio委托/研究启动1、WATCH消费/撤权/重验5、知识资产1）；需先对齐当前UI准备/定位步骤，再保留真实行为断言复验。另有Batch-09两项本地隔离Fixture失败需独立复跑。
+- **四处代码缺陷**：已在源码层修复并有隔离行为证据（见§1.5）；仍缺从真实投稿入口/HTTP层的复验，隔离测试不代替Live通过。
+- **认证HTTP验收**：独立套件21通过、7失败（Studio委托/研究启动1、WATCH消费/撤权/重验5、知识资产1）；需先对齐当前UI准备/定位步骤，再保留真实行为断言复验。当前本地环境缺 `MOHEN_TEST_PSQL`/`/workspace/` socket，记 DEFERRED_ENV，不得标通过或产品缺陷。Batch-09两项本地隔离Fixture失败（投稿资格/发布）已定点复核为代码回归（四个业务函数残留日历过期判断），已修复并复跑通过（mab-m5-formal-chain-wiring 4/4 + 内容绑定回归4项）。
 - **Host与跨面真实链**：Live Host曾固定为NOT_CONNECTED；C-01—C-08及R-01—R-13缺完整真实运行证据；40项Mapping需按Batch-20逐项关联当前修订与证据。
 - **同一真实作品闭环**：尚缺Creator、Project、Root、来源版本、Gate、WorkRevision、Pointer、Receipt、ReturnAnchor同链的完整集成/真实验证。
 - **环境与数据限制**：H-09（11张业务表RLS关闭）、H-04（WATCH会话迁移未入生产账）、GL-013、H-13/H-18、XWK-009及WP-G7-06源包安全HOLD等，按B3和原专业合同逐项处理；仅约束其真实影响动作。

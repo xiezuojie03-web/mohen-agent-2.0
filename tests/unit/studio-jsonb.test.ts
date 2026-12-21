@@ -30,7 +30,13 @@ for (const encoding of ["native", "psql"] as const) {
 
   it(`${encoding} JSON columns can be adopted into beats`, async () => {
     db.queryRows.mockResolvedValueOnce([row()]);
-    expect(await selectDirectorPlan("plan", "A")).toEqual({ beats: [{ ...beat, title: "从记录理解变化", narration: "有来源的陈述" }] });
+    // STC-06 Wave-1 Batch-07：selectDirectorPlan 现在同时返回完整规范化读回 expected，
+    // 供 select 路由做内容/研究快照/版本一致性校验（verifySelectionReadback）。
+    const result = await selectDirectorPlan("plan", "A");
+    expect(result).not.toBeNull();
+    expect(result!.beats).toEqual([{ ...beat, title: "从记录理解变化", narration: "有来源的陈述" }]);
+    expect(result!.expected).toMatchObject({ selected: "A", planId: "plan" });
+    expect(result!.expected.beats).toEqual(result!.beats);
   });
   it(`${encoding} JSON columns restore full work panels`, async () => {
     db.queryRows.mockResolvedValueOnce([row()]);

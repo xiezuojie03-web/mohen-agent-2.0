@@ -211,16 +211,20 @@ export function classifyTopicStatus(summary: ProductionRelationSummary): HomeFee
 
 /**
  * 由逐专题状态聚合整体状态，保留 topic 身份（roam-all 由六专题结果聚合，不独立升级）。
- * - 任一 ERROR（读取/资格/解析失败）先暴露；
- * - 任一内部 HOLD（资格/权利未证）次之，不得伪装成 EMPTY/ERROR 或展示候选；
- * - 全部专题 READY → READY；部分 READY → SPARSE；其余 → EMPTY。
+ * STC-06 Wave-1 REV-G4-01-AGG：修正「单个专题异常清空全部合格卡」——
+ * - 全部 READY → READY；
+ * - 至少一个 READY，其余为 EMPTY/ERROR/HOLD → SPARSE（部分可用）：合格专题被保留，
+ *   缺口以 SPARSE 表达；逐专题的 ERROR/HOLD 明细由 HomeTopicFeedState[] 原样上呈，
+ *   不在此处被整体 ERROR/HOLD 吞掉；
+ * - 无 READY 时：任一 ERROR → ERROR；否则任一 HOLD → HOLD；其余 → EMPTY。
+ * 这样 READY+EMPTY、READY+READY 保持合同语义，READY+ERROR、READY+HOLD 不再误清空合格卡。
  */
 export function aggregateHomeFeedStatus(states: readonly HomeTopicFeedState[]): HomeFeedStatus {
   if (states.length === 0) return "EMPTY";
-  if (states.some((s) => s.status === "ERROR")) return "ERROR";
-  if (states.some((s) => s.status === "HOLD")) return "HOLD";
   const ready = states.filter((s) => s.status === "READY").length;
   if (ready === states.length) return "READY";
   if (ready > 0) return "SPARSE";
+  if (states.some((s) => s.status === "ERROR")) return "ERROR";
+  if (states.some((s) => s.status === "HOLD")) return "HOLD";
   return "EMPTY";
 }

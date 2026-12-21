@@ -128,7 +128,9 @@ export default function HomeDiscoveryStage({
   initialPhase?: number | null;
 }) {
   const [dataMode, setDataMode] = useState<"DEMO" | "LIVE" | "loading">("loading");
-  const [liveStatus, setLiveStatus] = useState<"empty" | "error">("empty");
+  // STC-06 Wave-1 REV-G4-01-AGG：Live 状态保留 READY/SPARSE/EMPTY/HOLD/ERROR 五态，
+  // 不再把 SPARSE/HOLD 折叠成普通空态；合格专题由 feed.topics 原样保留，逐卡资格仍 fail-closed。
+  const [liveStatus, setLiveStatus] = useState<"ready" | "sparse" | "empty" | "hold" | "error">("empty");
   const [demoCards] = useState<HomeCardViewModel[]>(() => buildDemoHomeCards());
   const [liveCards, setLiveCards] = useState<HomeCardViewModel[]>([]);
 
@@ -179,7 +181,9 @@ export default function HomeDiscoveryStage({
       .then((feed) => {
         if (cancelled) return;
         // 当前 G5 无合格逐卡 typed ref，Live 卡片恒为空（诚实空态，不伪造）。
-        setLiveStatus(feed.status === "ERROR" ? "error" : "empty");
+        // 但整体状态仍逐态呈现：SPARSE 表示部分专题合格、HOLD 表示资格/权利未证，
+        // 两者不得被折叠为普通空态或读取失败；逐专题明细在 feed.topics 中保留。
+        setLiveStatus(feed.status.toLowerCase() as "ready" | "sparse" | "empty" | "hold" | "error");
         setLiveCards([]);
       })
       .catch(() => {
@@ -537,7 +541,11 @@ export default function HomeDiscoveryStage({
                   ? "当前视角暂无演示内容。"
                   : liveStatus === "error"
                     ? "读取真实发现内容失败。不会用设计样例或未验证内容充数。"
-                    : "暂无通过资格的内容：没有绑定真实来源、修订与公开展示资格的数据。不会用设计样例或未验证内容充数。"}
+                    : liveStatus === "hold"
+                      ? "部分专题的资格或权利尚未证实，暂不展示候选；其余已完成读取。不会用设计样例或未验证内容充数。"
+                      : liveStatus === "sparse" || liveStatus === "ready"
+                        ? "部分专题已有合格内容，但当前尚无逐卡可核验的已发布修订引用；按资格门禁不填充卡片。不会用设计样例充数。"
+                        : "暂无通过资格的内容：没有绑定真实来源、修订与公开展示资格的数据。不会用设计样例或未验证内容充数。"}
               </p>
             </div>
           ) : (

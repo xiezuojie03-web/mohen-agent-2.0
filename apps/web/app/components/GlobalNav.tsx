@@ -5,6 +5,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { buildWatchHref } from "../../lib/watch-entry";
 import { useMohenHost } from "../lib/mohen/host-context";
+import {
+  applyNotificationPage,
+  resolveRetryRequest,
+  type NotificationItem,
+} from "../../lib/notification-pagination";
 
 // 桌面主导航顺序（体验合同§1.2）：HOME、EXP、Studio、WATCH；
 // Personal Space经账户入口进入，Admin仅向获授权身份显示入口（显隐不构成授权）。
@@ -26,7 +31,7 @@ const ROLE_LABELS: Record<string, string> = {
 
 type SearchWorks = { work_id: string; revision_id: string; title: string; revision_no: string }[];
 type SearchKnowledge = { id: string; kind: string; snippet: string }[];
-type Notification = { id: string; type: string; title: string; body: string; read: boolean; created_at: string };
+type Notification = NotificationItem;
 type SessionUser = { user_id: string; email: string; username: string; roles: string[]; account_status?: string };
 
 // GL-006：搜索反馈必须与 HTTP 失败/来源降级/正常空态区分。
@@ -62,6 +67,10 @@ export default function GlobalNav() {
   const [notificationUnreadCount, setNotificationUnreadCount] = useState(0);
   const [notificationStatus, setNotificationStatus] = useState<"idle" | "loading" | "ready" | "auth_required" | "error">("idle");
   const [notificationCursor, setNotificationCursor] = useState<string | null>(null);
+  // GL-007/GL-009 REV-G4-06-RETRY：记录失败游标与请求发起时的 actor；
+  // 重试从失败游标续页并保留已加载页；账户切换时旧请求结果写回前被 actor 校验丢弃。
+  const notificationFailedCursorRef = useRef<string | null>(null);
+  const notificationActorRef = useRef<string | null>(null);
   const [notificationLoadingMore, setNotificationLoadingMore] = useState(false);
   const [logoutNotice, setLogoutNotice] = useState<"cookie_only" | "server_revoked" | "">("");
   const userIdRef = useRef<string | null>(null);
@@ -74,6 +83,7 @@ export default function GlobalNav() {
     // 演示模式：不读取真实账户身份（DemoActor 由固定横幅标识，不映射 public.users）。
     if (demoModeRef.current === "DEMO") {
       userIdRef.current = null;
+      notificationFailedCursorRef.current = null;
       setNotifications([]);
       setNotificationUnreadCount(0);
       setNotificationCursor(null);
@@ -85,6 +95,7 @@ export default function GlobalNav() {
       const response = await fetch("/api/session/me", { cache: "no-store" });
       if (!response.ok) {
         userIdRef.current = null;
+        notificationFailedCursorRef.current = null;
         setNotifications([]);
         setNotificationUnreadCount(0);
         setNotificationCursor(null);
@@ -97,6 +108,7 @@ export default function GlobalNav() {
       const nextUserId = nextUser?.user_id ?? null;
       if (!nextUser || !nextUserId) {
         userIdRef.current = null;
+        notificationFailedCursorRef.current = null;
         setUser(null);
         setNotifications([]);
         setNotificationUnreadCount(0);
@@ -107,6 +119,7 @@ export default function GlobalNav() {
       }
       if (userIdRef.current !== nextUserId) {
         userIdRef.current = nextUserId;
+        notificationFailedCursorRef.current = null;
         setNotifications([]);
         setNotificationUnreadCount(0);
         setNotificationCursor(null);
@@ -118,6 +131,7 @@ export default function GlobalNav() {
     } catch {
       // If identity cannot be refreshed, discard private notification state rather than reuse it.
       userIdRef.current = null;
+      notificationFailedCursorRef.current = null;
       setNotifications([]);
       setNotificationUnreadCount(0);
       setNotificationCursor(null);
@@ -142,6 +156,7 @@ export default function GlobalNav() {
     if (prev === null || prev === demoMode) return;
     if (demoMode === "DEMO") {
       userIdRef.current = null;
+      notificationFailedCursorRef.current = null;
       setUser(null);
       setNotifications([]);
       setNotificationUnreadCount(0);
@@ -221,6 +236,8 @@ export default function GlobalNav() {
       setNotificationCursor(null);
       return;
     }
+    notificationActorRef.current = userIdRef.current;
+    notificationFailedCursorRef.current = null;
     setNotificationStatus("loading");
     try {
       const res = await fetch("/api/notifications", { cache: "no-store" });
@@ -230,6 +247,7 @@ export default function GlobalNav() {
         setNotifications([]);
         setNotificationUnreadCount(0);
         setNotificationCursor(null);
+        notificationFailedCursorRef.current = null;
         setNotificationStatus("auth_required");
         return;
       }
@@ -239,14 +257,19 @@ export default function GlobalNav() {
         unread_count?: number;
         next_cursor?: string | null;
       };
-      setNotifications(json.notifications ?? []);
-      setNotificationUnreadCount(Number(json.unread_count ?? 0));
-      setNotificationCursor(typeof json.next_cursor === "string" ? json.next_cursor : null);
+      // 首屏读取：账户若在请求期间切换则丢弃结果，不写回新账户。
+      if (notificationActorRef.current !== userIdRef.current) return;
+      const applied = applyNotificationPage({ current: [], page: json, append: false });
+      setNotifications(applied.notifications);
+      setNotificationUnreadCount(applied.unreadCount);
+      setNotificationCursor(applied.cursor);
       setNotificationStatus("ready");
     } catch {
+      if (notificationActorRef.current !== userIdRef.current) return;
       setNotifications([]);
       setNotificationUnreadCount(0);
       setNotificationCursor(null);
+      notificationFailedCursorRef.current = null;
       setNotificationStatus("error");
     }
   }
@@ -254,9 +277,11 @@ export default function GlobalNav() {
   // GL-007：续页按 next_cursor 追加，稳定倒序、去重；不漏不重。
   async function loadMoreNotifications() {
     if (!notificationCursor || notificationLoadingMore) return;
+    const cursor = notificationCursor;
+    notificationActorRef.current = userIdRef.current;
     setNotificationLoadingMore(true);
     try {
-      const res = await fetch("/api/notifications?cursor=" + encodeURIComponent(notificationCursor), { cache: "no-store" });
+      const res = await fetch("/api/notifications?cursor=" + encodeURIComponent(cursor), { cache: "no-store" });
       if (res.status === 401) {
         await refreshSession();
         setNotificationStatus("auth_required");
@@ -268,41 +293,57 @@ export default function GlobalNav() {
         unread_count?: number;
         next_cursor?: string | null;
       };
-      const page = json.notifications ?? [];
-      setNotifications((current) => {
-        const seen = new Set(current.map((n) => n.id));
-        return [...current, ...page.filter((n) => !seen.has(n.id))];
-      });
-      setNotificationUnreadCount(Number(json.unread_count ?? 0));
-      setNotificationCursor(typeof json.next_cursor === "string" ? json.next_cursor : null);
+      if (notificationActorRef.current !== userIdRef.current) return;
+      setNotifications((current) => applyNotificationPage({ current, page: json, append: true }).notifications);
+      const applied = applyNotificationPage({ current: [], page: json, append: false });
+      setNotificationUnreadCount(applied.unreadCount);
+      setNotificationCursor(applied.cursor);
+      notificationFailedCursorRef.current = null;
     } catch {
+      if (notificationActorRef.current !== userIdRef.current) return;
+      // 失败游标 = 本次尝试的游标；保留已加载页，重试从此游标继续而非回到首屏。
+      notificationFailedCursorRef.current = cursor;
       setNotificationStatus("error");
     } finally {
       setNotificationLoadingMore(false);
     }
   }
 
-  // GL-009：面板内显式重试，只刷新 Session 并重新调用现有 GET，不清空已有项。
+  // GL-009 REV-G4-06-RETRY：面板内显式重试。续页失败后从失败游标继续并保留已加载页，
+  // 首屏失败才从首屏重读；账户切换时旧请求结果被丢弃，不写回新账户。
   async function retryNotifications() {
     const sessionState = await refreshSession();
     if (sessionState !== "authenticated") {
       setNotificationStatus(sessionState === "unauthenticated" ? "auth_required" : "error");
       return;
     }
+    const actor = userIdRef.current;
+    const retry = resolveRetryRequest({
+      failedCursor: notificationFailedCursorRef.current,
+      hasLoadedPages: true,
+    });
+    notificationActorRef.current = actor;
     setNotificationStatus("loading");
     try {
-      const res = await fetch("/api/notifications", { cache: "no-store" });
+      const url = retry.cursor
+        ? "/api/notifications?cursor=" + encodeURIComponent(retry.cursor)
+        : "/api/notifications";
+      const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) throw new Error("NOTIFICATION_RETRY_FAILED");
       const json = (await res.json()) as {
         notifications?: Notification[];
         unread_count?: number;
         next_cursor?: string | null;
       };
-      setNotifications(json.notifications ?? []);
-      setNotificationUnreadCount(Number(json.unread_count ?? 0));
-      setNotificationCursor(typeof json.next_cursor === "string" ? json.next_cursor : null);
+      if (notificationActorRef.current !== userIdRef.current || actor !== userIdRef.current) return;
+      setNotifications((current) => applyNotificationPage({ current, page: json, append: retry.append }).notifications);
+      const applied = applyNotificationPage({ current: [], page: json, append: false });
+      setNotificationUnreadCount(applied.unreadCount);
+      setNotificationCursor(applied.cursor);
+      notificationFailedCursorRef.current = null;
       setNotificationStatus("ready");
     } catch {
+      if (notificationActorRef.current !== userIdRef.current || actor !== userIdRef.current) return;
       setNotificationStatus("error");
     }
   }

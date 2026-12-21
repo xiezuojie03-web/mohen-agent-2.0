@@ -1,4 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
+import { verifySelectionReadback, type SelectionReadbackExpected } from "../../apps/web/lib/studio-director";
 
 // STC-06 Batch-07 隔离反例：WP-G1-02 U2 选择读回核对回执 + H1 finding 证据边界，
 // WP-G1-09 Claim 读取 HOLD（app_runtime 无 SELECT 权限）。不连接生产、不调用 Provider。
@@ -15,10 +16,14 @@ vi.mock("../../apps/web/lib/guard", () => ({ guardRoute: m.guardRoute }));
 vi.mock("../../apps/web/lib/session", () => ({ getSession: m.getSession }));
 vi.mock("../../apps/web/lib/auth", () => ({ signDatabaseSessionToken: m.signDatabaseSessionToken }));
 vi.mock("../../apps/web/lib/studio/dispatch-grant", () => ({ grantForStudioLlm: m.grantForStudioLlm }));
-vi.mock("../../apps/web/lib/studio-director", () => ({
-  getDirectorPlan: m.getDirectorPlan,
-  selectDirectorPlan: m.selectDirectorPlan,
-}));
+vi.mock("../../apps/web/lib/studio-director", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../apps/web/lib/studio-director")>();
+  return {
+    ...actual,
+    getDirectorPlan: m.getDirectorPlan,
+    selectDirectorPlan: m.selectDirectorPlan,
+  };
+});
 
 import { POST as selectPlan } from "../../apps/web/app/api/studio/director-plans/[id]/select/route";
 
@@ -34,12 +39,17 @@ const persistedRow = {
   research_snapshot_hash: snapshotHash, project_id: "project", delegation_id: "delegation",
   root_task_ref: "root",
 };
+const expected: SelectionReadbackExpected = {
+  planId, selected: "A", beats: [{ title: "章", narration: "文" }],
+  researchSnapshotHash: snapshotHash, projectId: "project", delegationId: "delegation",
+  rootTaskRef: "root",
+};
 
 beforeEach(() => {
   for (const fn of [m.getSession, m.signDatabaseSessionToken, m.guardRoute,
     m.grantForStudioLlm, m.getDirectorPlan, m.selectDirectorPlan]) fn.mockReset();
   m.guardRoute.mockResolvedValue(null);
-  m.selectDirectorPlan.mockResolvedValue({ beats: [{ title: "章", narration: "文" }] });
+  m.selectDirectorPlan.mockResolvedValue({ beats: [{ title: "章", narration: "文" }], expected });
   m.getDirectorPlan.mockResolvedValue({ ...persistedRow });
 });
 
@@ -94,6 +104,41 @@ describe("STC-06 Batch-07 WP-G1-02 U2 选择读回核对回执", () => {
     expect(res.status).toBe(200);
     expect((await res.json()).reason).toBe("plan_not_found_or_llm");
     expect(m.getDirectorPlan).not.toHaveBeenCalled();
+  });
+});
+
+describe("STC-06 Wave-1 REV-G1-02-READBACK 完整规范化内容读回核对（行为测试）", () => {
+  it("一致内容返回读回成功并携带快照哈希", () => {
+    expect(verifySelectionReadback(expected, { ...persistedRow })).toEqual({ ok: true, snapshotHash });
+  });
+
+  it("等长异内容被拒绝——不再只比条数", () => {
+    const differentContent = [{ title: "章", narration: "完全不同的正文" }];
+    expect(verifySelectionReadback(expected, { ...persistedRow, beats: differentContent }))
+      .toEqual({ ok: false, reason: "selection_readback_mismatch" });
+  });
+
+  it("键顺序不同但内容一致视为相同（规范化比较）", () => {
+    const reordered = [{ narration: "文", title: "章" }];
+    expect(verifySelectionReadback(expected, { ...persistedRow, beats: reordered })).toEqual({ ok: true, snapshotHash });
+  });
+
+  it("研究快照变化被拒绝（并发竞争/刷新回读）", () => {
+    const changedSnapshot = "b".repeat(64);
+    expect(verifySelectionReadback(expected, { ...persistedRow, research_snapshot_hash: changedSnapshot }))
+      .toEqual({ ok: false, reason: "selection_readback_mismatch" });
+  });
+
+  it("快照格式非法被拒绝，不报告旧保存成功", () => {
+    expect(verifySelectionReadback(expected, { ...persistedRow, research_snapshot_hash: "not-a-hash" }))
+      .toEqual({ ok: false, reason: "selection_readback_mismatch" });
+  });
+
+  it("并发根任务/绑定变更被拒绝", () => {
+    expect(verifySelectionReadback(expected, { ...persistedRow, root_task_ref: "concurrent-root" }))
+      .toEqual({ ok: false, reason: "selection_readback_mismatch" });
+    expect(verifySelectionReadback(expected, { ...persistedRow, project_id: "other-project" }))
+      .toEqual({ ok: false, reason: "selection_readback_mismatch" });
   });
 });
 

@@ -157,7 +157,8 @@ export async function runMany(items) {
 
 // 把 :'name' 占位符转 node pg 的 $n 参数化（读路径切 node pg 时使用）。
 // 只匹配带引号的 :'name'，避免与 ::int / ::jsonb 类型转换语法冲突。
-function renderSqlToPg(sql, params) {
+// STC-06 Wave-1：导出供隔离库行为测试以真实 renderSqlToPg 转换后执行，锁定 SQL 注释语法。
+export function renderSqlToPg(sql, params) {
   const pgParams = [];
   let i = 0;
   const pgSql = sql.replace(/:'([^']+)'/g, (_m, name) => {
