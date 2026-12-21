@@ -913,3 +913,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
   - notebook：`知识资产治理` 按钮可访问名含序号前缀「04」（`AdminWorkbench.tsx:722-723` 的 `<span>04</span><span>知识资产治理</span>`），`exact:true` 不匹配；改为 `/知识资产治理/` 非精确匹配。
 - 认证凭据说明：本机 `credential.helper=manager`（Windows Git Credential Manager），`git credential fill` 可取 username `xiezuojie03-web` + 40字符 token；后台任务内该命令受非交互会话影响取空导致轮询空输出，前台调用正常。认证API限额5000/小时。日志下载到工作区临时文件 `ci_jobs211.json`/`ci_job211.log`（待清理）。
 - 待办：提交推送触发 run #212 复验这2项；全通过前不宣称波次1 HTTP收尾完成，阶段C不关闭。
+
+### 波次1·HTTP run #212—#214 与 ST-01 真实缺陷/定位器定性
+- run #212（commit `785df50a`）：**27 passed / 1 failed**，notebook 转通过；仅 m4-plan ST-01 的 `委托已保存，研究暂停，尚未完成。` 文案即使 exact:false 仍找不到。
+- 三轮诊断（临时 console.log，均已清理）锁定真相：
+  - run #213 诊断：`status=hold ok=true receiptCount=0 bodyHasText=false`——API 完全正确（hold/ok=true），但页面 `.studio__receipt` 数量为0，旧回执文案根本不渲染。
+  - run #214 第一次增强诊断因 `inputValue()` 等待不存在的元素导致 test timeout（输入控件已消失=UI 已进入新状态）。
+  - run #215 文本级诊断：`url=/studio hasReceiptLabel=false hasSaved=false hasPause=false hasModelGap=true hasContinue=true`，body 显示「研究仍在暂停：先继续原委托」「研究模型尚未接通」「继续研究」按钮、「当前研究底稿 TEST_ONLY…」，且 01 委托 U0 已确认、02 研究 U1 依赖HOLD。
+- 定性：这是**测试断言过时，非产品缺陷**。产品行为（自 `1fb271bf` 起）为提交委托后自动进入 stage 1 研究面板并以「研究仍在暂停：先继续原委托」+「研究委托仍处于暂停状态」呈现 HOLD；旧 stage 0 回执文案「委托已保存，研究暂停，尚未完成。」已被产品替换。委托已保存、研究因前提缺失暂停、未越关的行为语义全部真实成立。
+- 修复：ST-01 首条断言改为 stage 1 HOLD 文案「研究仍在暂停：先继续原委托」+「研究委托仍处于暂停状态」status；保留「研究模型尚未接通」「继续研究 enabled」「外发同意 count=0」；「生成方案/提交审核 disabled」属 stage 2/4 不在 HOLD 当前 stage 1 渲染，其未越关语义由下方 checkpoint/research_events DB 断言（无 production_requested）完整覆盖。诊断日志全部清理。
+- 提交链：`785df50a`→`30c00385`(诊断)→`dee03d92`(增强诊断)→`2e2edf34`(文本诊断)→`f0da5c50`(最终修正并清理诊断)。最新推送 `f0da5c50` 触发复验，待 run 结果。
+- 经验：本机 HTTP 测试无法本地跑（无 Linux socket），诊断靠 CI 日志；`git credential fill` 须在前台取（后台非交互会话取空）；认证 API JSON 带空格，用 python 解析而非 grep 裸匹配。日志临时文件 `ci_j*.log/json` 已随进度清理。
