@@ -40,7 +40,8 @@
 
 当前需要Owner明确接受或修改的产品/授权提案分为三组：
 
-- **PersonalDataGrant授权政策（WP-G6-01）：** Grant授权粒度、默认期限、purpose/受托方注册政策的正式签认。既有Grant默认DENY继续有效；未形成正式政策前不得将REQUESTED视为ACTIVE，也不得默认扩大用途或受托方。\n- **MOH-005（B3 §11.7.12）：** audio_muted与proactive_hints_enabled的默认值、账号级/设备级作用范围、跨设备同步与冲突规则、未来音频范围。未接受前不得持久化或实施。
+- **PersonalDataGrant授权政策（WP-G6-01）：** Grant授权粒度、默认期限、purpose/受托方注册政策的正式签认。既有Grant默认DENY继续有效；未形成正式政策前不得将REQUESTED视为ACTIVE，也不得默认扩大用途或受托方。
+- **MOH-005（B3 §11.7.12）：** audio_muted与proactive_hints_enabled的默认值、账号级/设备级作用范围、跨设备同步与冲突规则、未来音频范围。未接受前不得持久化或实施。
 - **PER-022/PER-023（B3 §11.7.13）：** 用户本人数据导出/删除的对象范围、格式与交付、有效期/重试/保留、LegalHold、备份清理及审计/Receipt最小保留。既有MAB-OWNER-PD-20261216-01不等于对本提案全部细节的接受；未接受前不得实施。
 
 ADM-004当前无Owner待决：仅在有效政策明确保留特定Owner决定时条件触发，不设置默认终签。GL-013 ProductLevel authority source属于既有平台专业权威来源问题，局部限制HOM-013/C-07，不将其误写成新增Owner产品选择题。WP-G7-06后续提出的凭据有效性确认、清洁部署源包整改/完整回读及Production保护策略属于后续安全/部署授权事项，须由对应Credential Owner/部署与安全责任方提出明确范围；不得把它们误写成已经获得本轮施工授权。
