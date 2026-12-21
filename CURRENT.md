@@ -30,7 +30,8 @@
 
 ## 当前必须保留的HOLD
 1. WP-G1-01 / REV-G1-01-01：排序写入/投稿入口旧roles[] Operator跨Owner授权旁路；仅受影响动作HOLD。
-2. WP-G1-04 / REV-G1-04-01：Task status/events/resume旧roles[] Operator跨Owner授权旁路；仅受影响状态/事件读取与恢复动作HOLD。\n3. WP-G3-01 / REV-G3-01-01：Studio WATCH资格路径仅依赖current_valid，未证明valid_until/当前QualificationReader；该分支动作HOLD，6条PublishedPointer无匹配watch consumer资格记录，不得视为6件可公开消费作品。
+2. WP-G1-04 / REV-G1-04-01：Task status/events/resume旧roles[] Operator跨Owner授权旁路；仅受影响状态/事件读取与恢复动作HOLD。
+3. WP-G3-01 / REV-G3-01-01：Studio WATCH资格路径仅依赖current_valid，未证明valid_until/当前QualificationReader；该分支动作HOLD，6条PublishedPointer无匹配watch consumer资格记录，不得视为6件可公开消费作品。
 4. WP-G7-06：Vercel CLI部署源包安全子状态HOLD / NOT_READY；源包包含敏感路径已确认，但公开可达性、Secret有效性、Function bundle及完整文件树未验证。
 5. G7-01 Migration来源未决；G7-02六项能力第6类生产证据HOLD；G7-03生产RLS/GRANT/函数ACL未重查；G7-04生产对象字节/SHA/备份恢复未重验；G7-05生产Runtime身份/环境未验证。
 6. G1-08历史封套、G3 WATCH/媒资/撤权、G4 Live Host/Feed/Search/Notification、G5 EXP topic/关系/空间/Session、G6 Personal授权/Interest/Resume/Journey/导出删除等，按各包证据保持HOLD/NOT_CONNECTED/NOT_VERIFIED/NOT_RUN/DEFER。
