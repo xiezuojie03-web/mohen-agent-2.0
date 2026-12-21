@@ -588,3 +588,7 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - B3 V1.70 §3、§7.3、§11.7.12—14、§13、§16、§18.6 `84b1de3c4947a9555aff0f99d79768dd56521cb7`。策略与承接矩阵 `8c1fff38ab6f3100313ac20e60cb1adcdc72babb`、`16fc88c4fc282ce3c9bf72d5bf652626e725fbdf`。40包台账、3.1—3.4 依次为 `981e6e3539d9dca739d61853f08ee4fdedbd08ec`、`52aca0fdb51506bc837dbaaff349290b5bd2df53`、`e0a5caa6c25b705d7157b3d9517a51bc5f7c71fb`、`00bdf66e6c8827b1b04a7f46210db8298ddbca25`、`40bb384c5b20f8a876e664e7868d48fef0fe3a02`。逐包依据、复核与工程位置见 [来源索引](../../results/MAB/STC-06/Sources.md) 及各卡。XWK-009 原始来源已按 Blob 定位。
 - MAB 依据交付 PASS_WITH_LIMITATIONS。核对两表同一308个 ID、40对原件与复核、每包一个主入口、3.2 的13个整改条目、C-01—08 和独立的13项回归。首批流程在临时 Git 仓库模拟无差异、增改删改名、暂存、未暂存、分叉、未跟踪及忽略路径冲突。未操作用户工作区。原策略表、复核历史和产品语义不变。
 - WP-G1-01/04 复核 HOLD、WP-G3-01 动作 HOLD、WP-G7-06 源包 HOLD/NOT_READY、生产证据及其他限制原样保留。未创建或派发本地任务，未实施代码、生产验证、数据库、权限、部署或付费操作。下一动作由本地执行 Batch-00，实际接收以本地回执为准。
+
+### STC06-HANDOFF-01｜环境交接页入口修正
+
+- 基线 `9dd00a70a312db1a7c3e4b9aab4a90706f44e469`，交付提交31份文件均已回读并匹配 Blob。CI 50723763388 的 check-authority-routing.mjs 报 HANDOFF_NO_MHKA_DECISION。仅在 ENGINEERING_HANDOFF_CURRENT.md 恢复 AGENTS.md 入口及 MHKA-00—05 上位依据指向，保留 PLAN.md。未修改检查器、批次、授权或技术限制。修正随同一总包接收，CI 结果以本提交运行记录为准。
