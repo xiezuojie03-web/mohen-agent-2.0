@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜权威输入与MAB当前任务索引
 
-> 本文件只负责导航。**唯一全景施工计划为 `tasks/implementation/MAB/PLAN.md` V6.21。** 本索引、CURRENT、分类标准、策略表及专项报告均不得改变PLAN定义的工作范围、阶段顺序、准入/准出或责任边界。
+> 本文件只负责导航。**唯一全景施工计划为 `tasks/implementation/MAB/PLAN.md` V6.22。** 本索引、CURRENT、分类标准、策略表及专项报告均不得改变PLAN定义的工作范围、阶段顺序、准入/准出或责任边界。
 
 ## 1. 权威分工
 
@@ -10,7 +10,7 @@
 | 根目录 `AGENTS.md` | 仓库级执行规则和权威关系 |
 | 根目录 `CURRENT.md` | 当前状态镜像，不定义计划或授权 |
 | 本文件 | 当前任务导航，不定义阶段、不保留历史任务指令 |
-| `TASK_EXECUTION_PROTOCOL.md` V0.8 | 读取深度、执行安全、冲突处理、G1—G7局部依赖推进及状态同步要求 |
+| `TASK_EXECUTION_PROTOCOL.md` V0.9 | 读取深度、执行安全、冲突处理、G1—G7局部依赖推进及状态同步要求 |
 | `MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` | MAB第五步分类、证据及成果质量标准；从属于PLAN |
 | 308项策略总表 | 唯一逐项分类与处理状态登记 |
 | B3工程图册及专业合同 | 设计与专业技术依据 |
@@ -18,9 +18,9 @@
 
 ## 2. 当前有效基线
 
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.22。
 - 当前状态镜像：根目录 `CURRENT.md`。
-- MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.3（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
+- MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
 - 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.69；含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
@@ -40,7 +40,7 @@
 - WP-G1-01本阶段必做事项复核与第一批闭环：`tasks/results/MAB/MAB_第五步第二阶段WP-G1-01本阶段必做事项复核与第一批闭环报告_20261220_V0.1.md`（继承首批报告并核对当前main代码Blob；确认现有排序API/CAS与投稿资格链、UI接线差异和预检投影差异；本阶段设计/整改依据闭环，READY_WITH_LIMITATIONS）。
 - G1/G2共享对象首批工作包报告：`tasks/results/MAB/MAB_第五步第二阶段G1_G2共享对象首批定点工作包编制与ADM004真源追溯报告_20261219_V0.1.md`（首批WP基线；ADM-004初步追溯历史结论由下列专项报告定点更新，其他工作包结论不变）。
 - G1/G2组级准出审查：`tasks/results/MAB/MAB_第五步第二阶段G1_G2剩余工作包收敛与组级准出审查报告_20261220_V0.1.md`（当前正文V0.4；G1/G2组内11/11工作包均READY_WITH_LIMITATIONS，组内第二阶段依据收敛完成；不代表MAB第二阶段G1—G7全局完成）。
-- G1/G2定点依据向STC-06既有执行体系交接索引报告：`tasks/results/MAB/MAB_第五步第二阶段G1_G2定点依据向STC-06既有执行体系交接索引报告_20261219_V1.0.md`（仅作G1/G2局部依据目录和准备性衔接材料；其中“当前停止点为本地执行/下一项本地接收并实施”已被PLAN V6.21、成果标准V1.3及TASK_EXECUTION_PROTOCOL V0.8纠正，不得作为当前有效任务路线或STC-06接收/施工授权）。
+- G1/G2定点依据向STC-06既有执行体系交接索引报告：`tasks/results/MAB/MAB_第五步第二阶段G1_G2定点依据向STC-06既有执行体系交接索引报告_20261219_V1.0.md`（仅作G1/G2局部依据目录和准备性衔接材料；其中“当前停止点为本地执行/下一项本地接收并实施”已被PLAN V6.22、成果标准V1.4及TASK_EXECUTION_PROTOCOL V0.9纠正，不得作为当前有效任务路线或STC-06接收/施工授权）。
 - WP-G1G2-02 G2剩余范围核对与ADM-005/ADM-007定点补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2剩余范围核对与ADM005_ADM007定点补充报告_20261219_V1.0.md（G2仅识别一个共享工作包；ADM-005列表设计、ADM-007版本比较并入；ADM-004/DLG-009/ADM-006/STD-D07继承；ADM-008/031继承）。
 - WP-G1G2-02 G2八项能力收敛报告：`tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2八项共享能力逐项收敛与正式准出报告_20261220_V0.1.md`（当前正文V0.4；ADM-004当前无Owner待决HOLD，条件性机制仅在未来政策明确触发时启用）。
 - WP-G1G2-02 DLG-009跨工作面候选/正式成果投影范围补充：tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_DLG-009跨工作面候选正式成果投影范围补充_20261219_V1.0.md（DLG-009 FE-1至FE-4并入既有WP；ADM-004 V1.0继承；WATCH仅只读交叉引用）。
@@ -114,7 +114,7 @@
 
 **当前状态：** 第二阶段40/40工作包完成；G7-02策略边界纠偏、ADM-030引用修正及B3 V1.69六包继承核对已完成，见第二阶段全局报告V0.3。Owner于2026-12-21明确单人运作最高原则及第三阶段“AI辅助独立技术复核 + Owner最终验收”机制；此前以缺少具名第二自然人Reviewer为由判定BLOCKED的结论已纠正。第三阶段仍为NOT_STARTED（尚未开展实质审查），不再以第二自然人Reviewer作为启动门。机制依据见MHKA-00 §1.1、SECURITY_ACCESS_CONTRACT §14.3.2、PLAN V6.22 §4.2—§4.3及TASK_EXECUTION_PROTOCOL §7。
 
-**阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.21 §4.2及成果标准V1.3 §10.2/§10.7。
+**阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.22 §4.2及成果标准V1.4 §10.2/§10.7。
 
 **本轮执行边界：** 仅只读生产核验与文档纠偏；未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署；未运行真实E2E。CI失败和当前生产部署状态见CURRENT.md。
 
