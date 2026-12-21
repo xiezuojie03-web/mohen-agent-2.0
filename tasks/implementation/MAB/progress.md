@@ -249,3 +249,20 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - GitHub写入：复核记录提交`4260e6de0f3fffd5b4eb969569d92ba2e7cff799`；40包台账提交`7b58b38b86783e196f21295d337539ec2ea48ed6`；CURRENT状态镜像提交`248930ca446a3c2436b9431beaf20491705b8d21`；AUTHORITY_INDEX同步提交`be15ba66b057d778ab3134083b782b01556ea334`。
 - 本批只读技术复核与文档记录；未修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/Secret/部署；未执行生产操作、未创建STC任务、未向STC交付/派工/施工。
 - 下一工作包：WP-G1-02。继续逐包核验，完成G1组后再按PLAN顺序推进其余组；同时在第三阶段3.3完成跨组共享对象双向核验。Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段G1/G2首批11包独立技术复核完成
+
+- 复核基线：从第三阶段启动main HEAD `91e8b24c4dc850586c56c91fc23afaf0105d3adf`继续；本批覆盖G1-01至G1-10及唯一共享包WP-G1G2-02，未重做第二阶段，也未重审308项母集。
+- 批次完成：11/40形成独立AI技术复核记录；G1 10/10、G2唯一共享包1/1；结果分布2 HOLD、9 PASS_WITH_LIMITATIONS；Owner最终验收0/40提交。
+- HOLD：WP-G1-01发现REV-G1-01-01（排序/投稿写入路由旧roles[] Operator跨Owner旁路）；WP-G1-04发现REV-G1-04-01（ResearchTask status/events/resume路由同源旁路，服务读取/恢复缺少明确Owner主体绑定）。两个HOLD只约束对应动作，不扩大为全部40包阻断。
+- PASS_WITH_LIMITATIONS：WP-G1-02/03/05/06/07/08/09/10及WP-G1G2-02。各自独立记录已说明第二阶段依据、原始代码/合同、证据、限制、依赖和验收判据。
+- 重要生产只读证据：
+  - WP-G1-07：只读核验studio.projects、asset_heads、asset_revisions、asset_links、use_events的RLS/Policy及mohen_app_runtime权限；五表Owner Policy启用，runtime非superuser/非BYPASSRLS，无继承角色；发现studio-asset-repository.mjs旧RLS注释与当前生产状态不一致。
+  - WP-G1-08：生产publication.work_revisions=26、studio.work_revisions=5、Revision/Work ID交集0、formal_revision_id非空0；3条PUBLIC Snapshot引用Studio Revision；6条PublishedPointer指向Publication Revision但无Snapshot关联；Migration Ledger 50条，最新20261209140000，20261123120000/20261123130000未登记。
+  - WP-G1-09：world.claim_revisions与claim_evidence_links均启用RLS；mohen_app_runtime无Claim/Entity/Relation读取权限；97条ClaimRevision无独立epistemic_status列，claim_evidence_links仅7条，90条ClaimRevision无直接Evidence link。
+  - WP-G1G2-02：生产OwnerReleaseConfirmation对象/Receipt不存在，但当前ADM-004无具体触发政策，不设置默认Owner终签；7条work_revision G5 GateAudit均由机器身份签发且valid_until过期，数据库资格/发布函数拒绝过期审计；应用层currentAuditDep未检查valid_until，存在状态投影不一致；identity.governance_grants/project_memberships均0。
+- 文档同步问题：G1/G2共享报告V0.4中“WP-G1-08仍HOLD”需明确为“工作包READY_WITH_LIMITATIONS、依赖动作继续HOLD”；旧DLG-009 V1.0的无条件OwnerReleaseConfirmation HOLD措辞受ADM-004当前V1.1条件性规则取代。已在WP-G1G2-02独立复核记录中列出定点处置。
+- 写入记录：WP-G1-01—WP-G1-10及WP-G1G2-02各自独立记录已写入main；40包总台账已更新至11/40；CURRENT及AUTHORITY_INDEX同步提交完成（progress本记录为本批进度归档）。
+- 本批生产查询仅为Supabase系统目录、权限函数定义和聚合计数SELECT；未读取用户正文/个人内容/Token/Secret；未执行任何生产写SQL、DDL、RLS/GRANT、Migration、Storage、API、Provider、费用或部署操作。
+- 下一工作包：WP-G3-01。继续按PLAN V6.22顺序逐包复核，之后推进G4—G7并开展3.3跨组共享对象全量核验；Owner最终验收仍未提交。
