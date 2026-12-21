@@ -829,3 +829,13 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 迁移账：supabase_migrations.schema_migrations 50 条，最新 20261209140000；目标 202611020900_kad1_watch_revision_isolation 仍不在账（B3 H-04 一致，未变）。
 - 结论：本机具备连接真实环境条件，数据链真实存在；但最小闭环的起点不是"直接消费现有作品"，而必须先让一部作品走完真实 G5 独立签发并生成带当前有效 watch 资格的发布指针。H-09（11表RLS）、H-04（WATCH会话迁移）、G5/watch 资格缺口、GL-013、H-13/H-18 等按原专业链保留，未解除。
 - 边界：本批未写生产/未迁移/未配权限/未创建修订或发布指针/未调用Provider/未产生费用/未部署/未读个人数据；未解除任何HOLD、未关闭阶段C。下一动作：按最小闭环从"真实作品G5独立签发"起点准备，仍先只读核证签发前置与独立Reviewer路径。
+
+## 2026-12-21｜STC-06｜核查更正：独立Reviewer与专业Gate早已解决（READ_ONLY）
+
+- 触发：Owner指出独立Reviewer/Gate/账户等问题此前多轮已解决，要求核实清楚为何反复提出。
+- 核实结论：Owner印象正确。`tasks/implementation/MAB/LOCAL-BUILD-LEDGER.md` §3「M3独立Gate」8项全部勾选完成：3.1 Owner登记为唯一Reviewer（G0–G5绑定+专用signer mohen_gate_signer_m5_owner，VERIFY_3_ROLE_OWNER_SIGNER PASS）；3.2 G0–G4规则评审器逐阶段PASS；3.3 G5独立签发PASS；3.4 qualification_allows逐请求true；3.5 revoke_gate_qualification生效；3.6 VERIFY_5M_ALL_PASS（重签作品出现/撤权消失/再签恢复）；3.7-3.8 Producer/Operator代签被拒、旧PASS不复活。
+- 生产库只读印证：control.gate_reviewer_bindings 56条、gate_service_credentials 14条；current_qualification_is_valid/qualification_allows/read_gate_stage_qualification/revoke_gate_qualification 函数齐全。
+- 更正：上一轮把"必须先让作品走完真实G5独立签发"当作待解决前提，系未先读LOCAL-BUILD-LEDGER即下结论，核查顺序错误。该能力2026-11已配置并验证通过。
+- 真实定位：6个发布指针当前无有效watch资格，根因为资格有效期到期/撤权后需重签（G5/watch一条valid_until=2026-12-12已过期），非签发能力缺失；属续签动作。
+- 反复提出原因（如实记录）：①将治理/能力已解决事项（授权、体验目标、独立Reviewer、Gate体系）与数据状态（H-09 RLS关闭、资格到期、WATCH会话迁移不在账）混为一谈，后者属技术问题应按OWNER_WORKING_AGREEMENT §6由执行方自行处理；②先读B3历史HOLD清单、未先读已完成构建台账，把历史限制当当前未解决。
+- 边界：本批仅只读核查与记录，未写生产、未续签、未迁移、未配权限、未解除HOLD、未关闭阶段C。后续按"能力已具备"前提推进，不再把已解决事项重复提交Owner。
