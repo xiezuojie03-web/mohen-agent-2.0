@@ -36,10 +36,10 @@
 5. G1-08历史封套、G3 WATCH/媒资/撤权、G4 Live Host/Feed/Search/Notification、G5 EXP topic/关系/空间/Session、G6 Personal授权/Interest/Resume/Journey/导出删除等，按各包证据保持HOLD/NOT_CONNECTED/NOT_VERIFIED/NOT_RUN/DEFER。
 
 ## Owner待接受的产品提案
-- MOH-005（B3 §11.7.12）：audio_muted与proactive_hints_enabled默认值、账号级/设备级作用范围、跨设备同步/冲突规则及未来音频范围。
+- PersonalDataGrant授权政策（WP-G6-01）：Grant授权粒度、默认期限、purpose/受托方注册政策正式签认；默认DENY继续有效。\n- MOH-005（B3 §11.7.12）：audio_muted与proactive_hints_enabled默认值、账号级/设备级作用范围、跨设备同步/冲突规则及未来音频范围。
 - PER-022/PER-023（B3 §11.7.13）：用户本人数据导出/删除范围、格式/交付/有效期/重试/保留、LegalHold、备份清理及审计/Receipt保留细节。
 - 未正式接受前不得实施对应工程或生产操作。ADM-004当前无Owner待决，只在有效政策明确保留特定Owner决定时条件触发。
-- 技术事项（权限旁路、Migration来源、RLS/GRANT、Storage/备份、Runtime身份、部署源包）由对应专业责任方作技术判断，不转交Owner替代专业判断。
+- 技术事项（权限旁路、Migration来源、RLS/GRANT、Storage/备份、Runtime身份、部署源包）由对应专业责任方作技术判断，不转交Owner替代专业判断。WP-G7-06后续凭据确认、清洁源包/完整回读、Production保护策略需另行授权，不属于本轮实施范围。
 
 ## 必须保留的全局证据限制
 - Migration：main 126个SQL文件、生产ledger 50条、精确版本匹配19、file-only 107、ledger-only 31；七个重点M5及三份Personal Migration来源未决。禁止自动补登记、重跑、回滚或生产写入。
