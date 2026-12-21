@@ -83,12 +83,12 @@
 
 ## 6. Owner决策与技术责任分流
 
-Owner待接受的产品提案仅为：
+Owner待接受的产品/授权提案包括：
 
-- MOH-005：个人偏好默认值、作用范围、同步/冲突规则及未来音频范围。
+- PersonalDataGrant授权政策（WP-G6-01）：Grant授权粒度、默认期限、purpose/受托方注册政策的正式签认；默认DENY继续有效。\n- MOH-005：个人偏好默认值、作用范围、同步/冲突规则及未来音频范围。
 - PER-022/PER-023：用户本人数据导出/删除范围、交付/保留、LegalHold、备份清理及审计Receipt细节。
 
-技术判断由对应专业责任方承担：Operator旁路、Migration来源、RLS/GRANT/函数ACL、Storage/备份、Runtime身份、Vercel部署源包均不改写为Owner技术选择题。Owner只决定产品方向/业务政策/范围优先级，并对披露限制作最终接受或退回。
+技术判断由对应专业责任方承担：Operator旁路、Migration来源、RLS/GRANT/函数ACL、Storage/备份、Runtime身份、Vercel部署源包均不改写为Owner技术选择题。WP-G7-06另有后续安全/部署授权事项（凭据有效性确认、清洁源包与完整回读、Production保护策略），须由Credential Owner及部署/安全责任方另行明确提出并取得适当授权；本轮未授权、未执行。Owner只决定产品方向/业务政策/范围优先级，并对披露限制作最终接受或退回。
 
 ## 7. 证据限制与未验证项
 
