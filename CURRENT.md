@@ -8,7 +8,7 @@ MAB第五步已完成一次性交付；本地执行方已记录Batch-00—20共2
 
 一次性差异同步已完成：本地HEAD从审计基线 `7366f5e702de8d17a77cf3faececa7e56185fd5d` 快进到最新main `7db8a05825a15049d4046463e09792106a6e991e`（5提交，仅审计后新增/修改差异，保留本地成果）。
 
-STC-06波次1已施工：审计四处代码缺陷（Batch-09 SQL注释、Batch-13 HOME聚合、Batch-07导演读回、Batch-04通知重试）源码层修复并有隔离行为测试；Batch-09两项Fixture失败定点复核为代码回归（四个发布链业务函数残留日历过期判断），新增迁移 `20261221170000_stc06_content_bound_formal_chain.sql` 改为委托权威内容绑定判定，已应用到两隔离库并复跑通过。full-suite 172 files/1243 tests PASS（连续2次）、`pnpm -r typecheck` PASS、隔离fixture guard PASS。仍缺HTTP/Live层复验及波次2—7真实运行证据；详见 `tasks/results/MAB/STC-06/REMEDIATION.md` 与progress STC-06 Wave-1回执。本批变更截至本条未提交，HEAD仍为 `7db8a058...`。
+STC-06波次1已施工并已提交推送：审计四处代码缺陷（Batch-09 SQL注释、Batch-13 HOME聚合、Batch-07导演读回、Batch-04通知重试）源码层修复并有隔离行为测试；Batch-09两项Fixture失败定点复核为代码回归（四个发布链业务函数残留日历过期判断），新增迁移 `20261221170000_stc06_content_bound_formal_chain.sql` 改为委托权威内容绑定判定，已应用到两隔离库并复跑通过。full-suite 172 files/1243 tests PASS（连续2次）、官方 `pnpm test` 串行隔离路径 1277/1279 PASS（2项mail失败与STC-06无关）、`pnpm -r typecheck` PASS、隔离fixture guard PASS。21文件变更已提交为 `1cf8e245944f05ecab1c00231f0c726b3bc16629` 并推送 origin/main，HEAD由 `7db8a058...` 前进到 `1cf8e245...`。推送触发 MAB M1 isolated HTTP CI run #210（`https://github.com/xiezuojie03-web/mohen-agent-2.0/actions/runs/50762968906`），用于复验原7项HTTP失败，状态 In progress、结果待回读；此前DEFERRED_ENV系本机Windows无Linux socket所致，已改由CI的ubuntu-24.04容器承担，非产品缺陷。仍缺HTTP/Live层复验结论及波次2—7真实运行证据；详见 `tasks/results/MAB/STC-06/REMEDIATION.md` 与progress STC-06 Wave-1回执。
 
 ## 有效依据
 
@@ -26,7 +26,7 @@ STC-06波次1已施工：审计四处代码缺陷（Batch-09 SQL注释、Batch-1
 
 ## 当前下一动作
 
-1. 波次1收尾：核对HTTP测试环境依赖（`MOHEN_TEST_PSQL`、`/workspace/` socket）；可用则按REMEDIATION §3逐项修正7项HTTP失败（Studio委托1/WATCH5/知识资产1）的准备/定位器/等待条件并保留真实行为断言复验，不可用则保持DEFERRED_ENV并在progress标注。
+1. 波次1收尾：run #210 已回读=21 passed/7 failed（与基线一致，四处代码修复无回归），7项根因已定位为测试准备/定位器失配（WATCH5须点作品卡片选中、Studio委托label变更、Admin知识资产入口更名），已按真实界面修3个测试文件并保留全部行为断言；下一步提交推送触发新一轮CI，拿到7项全通过日志前不宣称成功、不伪造通过。
 2. 波次2起按真实依赖连续推进：真实环境与底座（Batch-01—04）、Studio真实生产、Admin/WATCH发布消费、HOME/EXP、Personal/Host、全平台集成与Batch-20 Owner验收准备。
 3. 波次4完成后安排Owner受控线上核心闭环体验（检查点，非阶段C准出）。
 4. 每波按真实证据准出并更新progress/CAPABILITY_STATUS/本文件；阶段C保持未关闭，直至Batch-20适用验收完成并经Owner正式签收。

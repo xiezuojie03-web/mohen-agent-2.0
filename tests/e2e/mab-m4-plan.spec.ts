@@ -53,12 +53,14 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  expect((await owner.post('/api/auth/register',{data:{email:`research-hold-${randomUUID()}@example.invalid`,username:'合成研究作者',password:randomUUID()}})).status()).toBe(200);
  await page.goto('/studio');
  const prompt='TEST_ONLY 研究隋唐运河与江南水路如何连接，逐项保留来源身份、修订与不确定性 '+randomUUID();
- await page.getByLabel('向墨痕委托或提问').fill(prompt);
+ // 定位器跟当前真实界面：Studio 综合台委托输入框 aria-label 为「创作委托：想做什么」，
+ // 发送按钮为「提交委托」。行为断言不变——仍验证后台建项目、单次 research-tasks 请求与 HOLD。
+ await page.getByLabel('创作委托：想做什么',{exact:true}).fill(prompt);
  // 项目对用户隐形：第一句话发出时客户端在后台建立研究底稿，研究任务必须绑定到同一个新项目。
  const projectResponse=page.waitForResponse(r=>r.url().endsWith('/api/studio/projects')&&r.request().method()==='POST');
  const requestWait=page.waitForRequest(r=>r.url().endsWith('/api/studio/research-tasks')&&r.method()==='POST');
  const responseWait=page.waitForResponse(r=>r.url().endsWith('/api/studio/research-tasks')&&r.request().method()==='POST');
- await page.getByRole('button',{name:'发送',exact:true}).click();
+ await page.getByRole('button',{name:'提交委托',exact:true}).click();
  const project=(await(await projectResponse).json()).project;
  const [request,response]=await Promise.all([requestWait,responseWait]);
  const requestBody=request.postDataJSON();

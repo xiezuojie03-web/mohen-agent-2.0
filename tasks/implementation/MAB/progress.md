@@ -890,3 +890,18 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 证据层级更正：两个新增 `.mjs` 行为测试 `stc06-w1-formal-chain-content-bound.test.mjs`（4/4 PASS）、`stc06-w1-qualification-sql.test.mjs`（5/5 PASS）仅在 `vitest.unit.config.ts`（include 含 `.mjs`）全量下通过（172 files/1243 tests PASS）；主 `vitest.config.ts` 的 include 仅 `tests/**/*.test.ts`，官方 `pnpm test` 未纳入这两个 `.mjs` 文件，不计入其 1279 tests。两者分属不同测试配置，不混算，避免证据层级混淆。
 - 2项残留失败（与STC-06无关、本批未修改）：`tests/unit/password-reset-mail.test.ts`（QQ SMTP mock）。根因为主 `vitest.config.ts` 未 alias `nodemailer`，`vi.mock('nodemailer')` 无法拦截实际导入；`vitest.unit.config.ts` 有该 alias 故同测试通过。属两条配置门禁的既有分叉，非本批引入；按原专业责任另行登记，不在STC-06波次1范围，不伪造通过。
 - 结论：STC-06波次1四处代码缺陷 + Batch-09两项Fixture失败在权威隔离串行路径下全部通过；真实投稿入口/HTTP/Live复验仍按DEFERRED_ENV与波次2—7推进。
+
+### 波次1·HTTP复验环境定性与CI触发（Owner授权走A）
+- Owner质疑此前"DEFERRED_ENV等Linux环境"的抛回方式；查证定性：`scripts/test-mab-http.mjs` 最早提交 `c032ec64`（2026-11-02），第9—10行要求 `MOHEN_TEST_PSQL` + `MOHEN_TEST_SOCKET` 以 `/workspace/` 开头，第13行要求 `mohen.test_instance=codex-k3-isolated`，均为首版自带、非STC-06新增。所谓"此前真实验过"指 GitHub Actions Ubuntu 容器（`.github/workflows/mab-m1-isolated-http.yml`：docker postgres:17 + socket bind mount + `pnpm test:mab:http`），非本机Windows；本机从无该环境，故本机复验才暴露门槛。表述不严谨已向Owner更正。
+- 环境提供方案：A=推main触发现成CI（零脚本改动、证据与历史可比，Owner已批准）；B=本机WSL2+Docker复现CI（本机gh/WSL/Docker探测命令被安全策略拒，未确认已装）；C=改脚本支持Windows TCP loopback（改验收工具、证据降级，未授权不做）。
+- 提交与推送：21文件变更（四处缺陷修复+内容绑定迁移/回滚+行为测试+证据表述更正）提交为 `1cf8e245944f05ecab1c00231f0c726b3bc16629`，`git push origin main` 成功（7db8a058..1cf8e245）。触发 MAB M1 isolated HTTP CI run #210（https://github.com/xiezuojie03-web/mohen-agent-2.0/actions/runs/50762968906），commit 1cf8e24，状态 In progress；HTTP 7项真实结果待回读，不预设通过。
+- 隔离链一致性查证：HTTP脚本 `test-mab-http.mjs` 用手写迁移清单（第39—100行）；新增 `20261221170000_stc06_content_bound_formal_chain.sql` 在 guard 中登记为 `M5_STUDIO_AXIS_DB_ONLY`（第75行，不进k3/mab-http链，由专门隔离脚本单独应用），此项修复的是Batch-09两项Fixture失败而非HTTP 7项，两者不同，无需进HTTP链。HTTP 7项失败定位为测试准备/定位器/等待条件，待CI日志逐项核验。
+
+### 波次1·HTTP run #210 结果回读与7项定位器定点修复
+- 日志获取：匿名 GitHub API 触发 403 限流（每小时60次），网页日志需登录；Owner指出凭据此前已存——查证本机 `credential.helper=manager`（Windows Git Credential Manager），凭据一直在（username `xiezuojie03-web`，40字符token），此前用匿名curl未走Git凭据通道是执行方疏漏，已更正。用 `git credential fill` 取凭据认证后下载 job 日志成功（HTTP 200，108310字节），认证API限额5000/小时。
+- run #210 真实结果：**21 passed / 7 failed**（与REMEDIATION基线完全一致，四处代码修复未引入回归，也未覆盖这7项）。7项精确分组与根因（均为测试准备/定位器失配，非产品缺陷）：
+  - WATCH 5项（`mab-m5-watch-revalidation.spec.ts`）：`page.goto('/watch')` 后 `getByText('撤权前的正文')` 找不到。根因：当前产品首屏 `selected=null`（`WatchGallery.tsx:96`），显示作品浏览页，须点作品卡片经 `selectWork→revalidate(w)` 选中后才渲染正文（`:253/:329-333/:538`）；旧测试假设进入即显示正文。
+  - Studio委托 1项（`mab-m4-plan.spec.ts:56`）：`getByLabel('向墨痕委托或提问')` 找不到，实际 `aria-label="创作委托：想做什么"`（`StudioWorkbench.tsx:1855`）；发送按钮旧 `发送` 实为 `提交委托`。
+  - 知识资产 1项（`mab-notebook.spec.ts:217`）：`getByRole('button',{name:'知识资产'})` 找不到，Admin 已重八工作区，入口按钮为 `知识资产治理`（`admin-workspaces.ts:15`），旧「知识资产」现为标题。
+- 修复原则：只改测试准备/定位器/等待，保留全部行为断言。WATCH 5项在 goto 后补点作品卡片（`name:/合成撤权作品/`）选中正文；撤权/失败用可变 `allowed`/`failOnce` 状态控制而非读取次数（消除 focus/pageshow 额外重验的计数竞态）；reads 断言放宽为 `>1`/`>2`。m4-plan 改两处定位器，notebook 改一处。三项经 `playwright --list` 解析通过（10 tests in 3 files），未跑真实浏览器（本机无socket）。
+- 待办：提交推送触发新一轮CI复验7项；未拿到通过日志前不宣称修复成功，阶段C不关闭。
