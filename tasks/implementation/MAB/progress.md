@@ -227,3 +227,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - ChatGPT/当前执行会话不得代替独立Reviewer。未开展3.1—3.4实质审查，未对40个工作包作独立裁定；第三阶段保持NOT_STARTED，启动门BLOCKED。
 - 正式启动核验记录：tasks/results/MAB/MAB_第五步第三阶段启动资格核验记录_20261221_V0.1.md；创建提交：04a4750931a9936318d70e3b2a19265788733cb6。
 - 本次同步CURRENT、AUTHORITY_INDEX及progress；未修改PLAN、第二阶段成果、308策略表或B3；未修改代码/数据库/权限/Storage/Runtime/生产数据/部署；未创建STC任务或交付/派工/施工。
+
+
+## 2026-12-21｜单人运作最高原则与MAB第三阶段复核机制定点修订
+
+- 起始main HEAD：4bf59384b11c6cdee897a26313fa5f9c219fe5a0；本轮连续文档提交后最新HEAD以GitHub main为准。
+- Owner正式裁决：MAB-OWNER-GOV-20261221-01。墨痕长期单人运作；Owner可兼任多个身份、管理角色和岗位，岗位/Grant/账户分别定义、授权、审计；不得要求虚构第二自然人或第二账户。
+- 架构修订：MHKA-00 §1.1设为最高原则并强化§2.1；MHKA-01—05开篇统一继承；MHKA-04 §8、MHKA-05 §5/§7定点补充；SECURITY_ACCESS_CONTRACT B0.5更新§1/§14.1并新增§14.3.2。
+- MAB权威修订：PLAN V6.22将第三阶段明确为AI辅助独立技术复核+Owner最终验收；TASK_EXECUTION_PROTOCOL V0.9更新§7；成果标准V1.4更新§9；AGENTS加入最高组织原则。
+- 状态纠偏：上一轮“缺少具名第二自然人Reviewer即第三阶段BLOCKED”属于制度解释错误，已由Owner裁决纠正。第三阶段仍NOT_STARTED，未开展40个工作包实质复核，Owner尚未验收。启动核验记录正文V0.2保留V0.1错误结论作为历史证据，但不再作为有效启动门；CURRENT/AUTHORITY_INDEX已同步。
+- 正式文件：Owner裁决文件 tasks/results/MAB/MAB_Owner单人运作最高原则及第三阶段审查机制正式裁决_20261221_V1.0.md；定点修订报告 tasks/results/MAB/MAB_单人运作模式下第三阶段独立审查机制定点修订报告_20261221_V1.0.md。
+- 未重做G1—G7、未重审308项、未改策略表/B3；未修改生产代码、API、数据库、Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未创建STC施工任务、未分批交付或派工。
