@@ -18,12 +18,12 @@
 
 ## 2. 当前有效基线
 
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.23。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.25。
 - 当前状态镜像：根目录 `CURRENT.md`。
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.69；含G3-01至G3-05、WP-G4-01至WP-G4-06、WP-G5-02 EXP-023 A线设计补充、WP-G5-03 X-04当前工程事实刷新及WP-G5-04 C-08 EXP→Studio设计补充）。
+- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.70；PD-02/03/08决策继承已整合至§11.7.12—§11.7.13；第三阶段原始技术核验的B3证据基线V1.69保留为历史核验时点，不改写为V1.70核验）。
 - 唯一身份/权限/审批语义依据：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14，审批链去重唯一规则为§14.3.1；API派生表达为`specs/API_TOOL_CONTRACT.md` §10.5.1；Admin派生表达为`tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md`（当前正文V1.5）。
 - H1/H2/H3与I组件专业方法细则：`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`；上位为MHKA-02 §3/§8/§10及MHKA-04 §6。该合同是现行设计/专业方法依据，不代表工程实现或运行验收通过。
 - 2026-12-20审批链去重定点核查证据：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`；该报告是核查证据，不替代上述规范性合同。
@@ -110,7 +110,7 @@
 
 ## 4. 当前任务与Owner验收入口
 
-**当前权威状态：** MAB第五步第二阶段G1—G7共40/40工作包完成；第三阶段40/40 AI辅助独立技术复核完成（38 PASS_WITH_LIMITATIONS、2 HOLD）；3.1—3.3综合审查和3.4 Owner验收材料准备完成。Owner最终决定仍为PENDING_OWNER_DECISION。
+**当前权威状态：** MAB第五步第二阶段G1—G7共40/40工作包完成；第三阶段40/40 AI辅助独立技术复核完成（38 PASS_WITH_LIMITATIONS、2 HOLD）；3.1—3.3综合审查和3.4材料准备完成。技术自检总体结论PASS_WITH_LIMITATIONS；当前只等待Owner决定是否授权一次性交付STC-06，不要求Owner复核技术内容。
 
 **第三阶段正式成果：**
 - 40包总台账：`tasks/results/MAB/MAB_第五步第三阶段_40包AI辅助独立技术复核总台账_20261221_V0.1.md`。
@@ -119,18 +119,15 @@
 - 3.3跨组完整性核验：`tasks/results/MAB/MAB_第五步第三阶段_3.3跨组完整性核验报告_20261221_V0.1.md`。
 - 3.4 Owner最终验收准备材料：`tasks/results/MAB/MAB_第五步第三阶段_3.4_Owner最终验收准备材料_20261221_V0.1.md`。
 
-**Owner审阅前必须原样披露：**
-- WP-G1-01 REV-G1-01-01与WP-G1-04 REV-G1-04-01两个动作级授权HOLD；
-- WP-G3-01 REV-G3-01-01 Studio WATCH资格路径动作级HOLD；WP-G7-06生产部署源包安全HOLD/NOT_READY；
-- G7 Migration、生产权限、Storage/备份、Runtime等证据限制；
-- PersonalDataGrant授权粒度/默认期限/purpose与受托方注册政策、MOH-005及PER-022/PER-023待Owner正式接受的产品/授权提案。
-具体对象、影响、证据与验收边界以3.1—3.4报告和40包总台账为准。
+**技术限制必须由执行方完整披露并负责：** WP-G1-01、WP-G1-04两项工作包级AI复核HOLD；WP-G3-01资格路径动作级HOLD；WP-G7-06部署源包安全HOLD/NOT_READY；以及G7 Migration、生产权限、Storage/备份、Runtime等NOT_VERIFIED/NOT_RUN/DEFER限制。它们按对象、动作和依赖进入交付包，不要求Owner逐项判断或解除。
 
-**Owner职责：** Owner是唯一人类最终验收/风险接受主体；AI只提供技术事实核验和建议。不得要求第二自然人Reviewer、第二账户或虚构组织；不得让AI冒充自然人Reviewer、专业Gate或Owner。Owner最终验收不替代G0—G5专业Gate。
+**产品决策状态：** PD-02、PD-03、PD-08均已OWNER_ACCEPTED并整合至B3 V1.70及SECURITY/API/PERSISTENCE合同；PersonalDataGrant语义由SECURITY_ACCESS_CONTRACT §12.2约束，默认DENY。当前未识别新的、尚未被现行架构覆盖的产品方向待决事项。若后续确有新产品权利/体验/业务规则选择，才单独提交Owner。
+
+**Owner职责：** Owner决定产品方向、产品权利/业务规则取舍及是否授权下一步一次性交付；不承担逐包技术审查。技术事实、技术证据、工程缺口和专业处置由AI及对应专业责任方判断。不得要求第二自然人Reviewer、第二账户或虚构组织；不得让AI冒充自然人Reviewer、专业Gate或Owner。Owner授权交接不替代G0—G5专业Gate，也不解除任何技术HOLD。
 
 **阶段边界：** MAB第二、第三阶段只形成设计增量、工程定点整改依据、跨组完整性核验和一次性交付准备。Owner最终验收前不向STC-06正式交付、派工或施工；STC接收后才按既有体系实施工程变更、集成和真实验证。
 
-**当前唯一等待事项：** Owner本人审阅3.4材料并作出正式接受、退回、风险接受或保留限制决定。不得由AI代签，不得提前宣布MAB第五步整体闭环。
+**当前唯一等待事项：** 技术自检已完成并形成PASS_WITH_LIMITATIONS结论；等待Owner决定是否授权MAB第五步完整成果一次性交付STC-06。除非出现新的产品方向/产品权利/体验/业务规则选择，不再提交技术问题要求Owner审核。不得由AI代替Owner作授权决定，不得提前宣布MAB第五步整体闭环。
  
 ## 5. 稳定产品与工程边界
 
