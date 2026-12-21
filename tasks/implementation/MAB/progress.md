@@ -560,3 +560,11 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - PLAN更新为V6.23，仅同步第三阶段完成状态与Owner等待点，不改变任务范围、顺序、阶段门、责任边界或生产安全约束。
 - 写回仅限审查文档；未修改生产代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/环境变量/Secret/部署/保护设置；未创建STC任务、未提前交付/派工/施工。
 - 当前停止点：READY_FOR_OWNER_REVIEW；等待Owner本人审阅并作出正式决定。MAB第五步整体尚未闭环，STC-06尚未接收。
+
+
+## 2026-12-21｜Owner待决事项清单补充纠偏
+
+- 在逐包复核记录回读中补充核实WP-G6-01明确列出的Owner待决事项：PersonalDataGrant授权粒度、默认期限及purpose/受托方注册政策正式签认。
+- 该项与MOH-005、PER-022/PER-023并列纳入Owner验收材料；默认DENY继续有效，未签认前不得将REQUESTED视为ACTIVE或扩大Agent/Provider用途。
+- 同步修订3.1、3.3、3.4报告、40包总台账、CURRENT及AUTHORITY_INDEX；WP-G3-01 REV-G3-01-01的动作级HOLD及WP-G7-06部署源包安全子状态HOLD/NOT_READY另行披露，不增加2个工作包级AI复核HOLD的统计。
+- WP-G7-06提出的凭据确认、清洁源包/完整回读及Production保护策略属于后续安全/部署授权事项；Credential Owner及部署/安全专业责任方与项目Owner职责分开。本轮未授权或执行这些操作。
