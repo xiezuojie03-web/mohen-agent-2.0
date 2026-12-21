@@ -18,12 +18,12 @@
 
 | 组别/工作包 | 设计复核结论 | 唯一权威依据与收敛结果 | 必须保留的限制 |
 |---|---|---|---|
-| G1：WP-G1-01—10 | 设计增量PASS | Studio Project、ResearchTask、Brief、DirectorPlan、WorkRevision、Asset、Source/Original、Claim/Evidence、MediaSelection沿用B3 V1.69及既有专业合同；不新增第二正文、第二Revision、第二Asset/Claim/Media真源 | WP-G1-01、WP-G1-04的具体授权动作HOLD；WP-G1-08双Revision历史映射及其下游动作限制继续传递；G229/G_HOLD、资格与生产限制不解除 |
+| G1：WP-G1-01—10 | 设计增量PASS | Studio Project、ResearchTask、Brief、DirectorPlan、WorkRevision、Asset、Source/Original、Claim/Evidence、MediaSelection沿用B3 V1.70及既有专业合同；不新增第二正文、第二Revision、第二Asset/Claim/Media真源 | WP-G1-01、WP-G1-04的具体授权动作HOLD；WP-G1-08双Revision历史映射及其下游动作限制继续传递；G229/G_HOLD、资格与生产限制不解除 |
 | G1/G2：WP-G1G2-02 | 设计增量PASS | Admin审核、Reviewer/Gate、formal publication、撤回及精确Revision比较沿用现有发布链；ADM-004仅在有效政策明确保留Owner决定时触发，不设默认Owner终签节点 | 资格/Reviewer有效期、生产Grant及真实发布消费验证限制保留；旧“WP-G1-08工作包HOLD”措辞不得恢复，当前是包级READY_WITH_LIMITATIONS、具体动作HOLD |
 | G3：WP-G3-01—05 | 设计增量PASS | PublishedPointer、PublicationSnapshot、精确WorkRevision消费、WatchSession、逐请求资格/权利重验及C-03/C-05目标端边界沿用B3 V1.69 | Studio WATCH当前资格有效期路径、进度/结束回执、媒资读取、Personal Adapter及EXP↔WATCH Live连接未验证或HOLD |
 | G4：WP-G4-01—06 | 设计增量PASS | HOME六视角、Live Feed四态、G4-PL/G5双门、语义层级/推荐/附近线索、C-01/C-02/C-06/C-07源端、唯一Host、Session、Search/Notification沿用B3原位补充 | GL-013仅限制HOM-013/C-07实际Studio入口；P1-02/E-04未授权时Host保持NOT_CONNECTED；GL-005生产搜索证据HOLD；多视口、Live Feed、通知E2E未验证 |
 | G5：WP-G5-01—05 | 设计增量PASS | EXP对象/关系逐边证据、topic隔离、时空证据、Trail/Branch/Checkpoint、C-08 EXP→Studio及EXP-031跨域依赖沿用B3 V1.69；不新增X-05、第二关系图或第二资格真源 | API-015可信资格上下文、H-10/H-12、H-13/X-01、H-18、D-02、EXP-031结果级传播和Live状态限制继续保留 |
-| G6：WP-G6-01—07 | 设计增量PASS_WITH_LIMITATIONS | PersonalDataGrant、Principal、Personal对象、兴趣/Resume/Journey、Reference/Copy、Studio/WATCH/EXP来源边界沿用B3 §11.7；不新增第二Personal Profile、Preference Store、Journey服务或个人数据授权语义 | MOH-005待Owner正式接受；PER-022/PER-023 §11.7.13仍为PROPOSED / OWNER_ACCEPTANCE_REQUIRED；PER-019/020/025分类7证据限制、XWK-014生产证据HOLD继续 |
+| G6：WP-G6-01—07 | 设计增量PASS_WITH_LIMITATIONS | PersonalDataGrant、Principal、Personal对象、兴趣/Resume/Journey、Reference/Copy、Studio/WATCH/EXP来源边界沿用B3 §11.7；不新增第二Personal Profile、Preference Store、Journey服务或个人数据授权语义 | MOH-005、PER-022/PER-023产品决策已由Owner接受，现行约束已整合至B3 V1.70 §11.7.12—§11.7.13及SECURITY/API/PERSISTENCE合同；旧提案状态仅作历史执行记录，不再构成Owner待决。PER-019/020/025分类7证据限制、XWK-014生产证据HOLD继续 |
 | G7：WP-G7-01—06 | 设计增量PASS_WITH_LIMITATIONS | Migration来源归因、身份/权限、RLS/GRANT/函数ACL、Storage/原件/备份、Runtime/Cloud Executor、部署源包安全沿用既有DB/Persistence/Security/Runtime合同与B3 §13 | Migration来源未决；生产身份/权限/Storage/备份/Runtime未重验；Vercel CLI部署源包安全HOLD/NOT_READY |
 
 ## 3. 需要明确继承的设计增量
