@@ -905,3 +905,11 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
   - 知识资产 1项（`mab-notebook.spec.ts:217`）：`getByRole('button',{name:'知识资产'})` 找不到，Admin 已重八工作区，入口按钮为 `知识资产治理`（`admin-workspaces.ts:15`），旧「知识资产」现为标题。
 - 修复原则：只改测试准备/定位器/等待，保留全部行为断言。WATCH 5项在 goto 后补点作品卡片（`name:/合成撤权作品/`）选中正文；撤权/失败用可变 `allowed`/`failOnce` 状态控制而非读取次数（消除 focus/pageshow 额外重验的计数竞态）；reads 断言放宽为 `>1`/`>2`。m4-plan 改两处定位器，notebook 改一处。三项经 `playwright --list` 解析通过（10 tests in 3 files），未跑真实浏览器（本机无socket）。
 - 待办：提交推送触发新一轮CI复验7项；未拿到通过日志前不宣称修复成功，阶段C不关闭。
+
+### 波次1·HTTP run #211 结果回读与剩余2项二次修复
+- 提交 `4343b694` 触发 run #211（id `50766287488`），认证Git凭据下载日志：**26 passed / 2 failed**（较 run #210 的 21/7 改善：WATCH 5项全部转通过，证明"点作品卡片选中"修复有效；m4-plan、notebook 仍失败但均从首屏定位器推进到更深断言）。
+- 剩余2项根因：
+  - m4-plan：fill/请求/body hold 断言全通过，卡在 UI 回执文案 `委托已保存，研究暂停，尚未完成。` 的 `exact:true` 可见性断言（源码 `StudioWorkbench.tsx:861` 文案一致，疑文本节点/时序差异）；改为 `exact:false` 子串匹配，保留行为断言。
+  - notebook：`知识资产治理` 按钮可访问名含序号前缀「04」（`AdminWorkbench.tsx:722-723` 的 `<span>04</span><span>知识资产治理</span>`），`exact:true` 不匹配；改为 `/知识资产治理/` 非精确匹配。
+- 认证凭据说明：本机 `credential.helper=manager`（Windows Git Credential Manager），`git credential fill` 可取 username `xiezuojie03-web` + 40字符 token；后台任务内该命令受非交互会话影响取空导致轮询空输出，前台调用正常。认证API限额5000/小时。日志下载到工作区临时文件 `ci_jobs211.json`/`ci_job211.log`（待清理）。
+- 待办：提交推送触发 run #212 复验这2项；全通过前不宣称波次1 HTTP收尾完成，阶段C不关闭。

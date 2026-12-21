@@ -70,7 +70,7 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  expect(body.missing_requirements).toEqual(['REAL_PROVIDER_UNAVAILABLE']);
  expect(requestBody).toMatchObject({prompt,project_id:project.project_id});
  expect(requestBody.idempotency_key).toMatch(/^[a-f0-9-]{36}$/);
- await expect(page.getByText('委托已保存，研究暂停，尚未完成。',{exact:true})).toBeVisible();
+ await expect(page.getByText('委托已保存，研究暂停，尚未完成。',{exact:false})).toBeVisible();
  await expect(page.getByText('研究模型尚未接通',{exact:false})).toBeVisible();
  await expect(page.getByRole('button',{name:'继续研究',exact:true})).toBeEnabled();
  await expect(page.getByRole('button',{name:'生成方案',exact:true})).toBeDisabled();

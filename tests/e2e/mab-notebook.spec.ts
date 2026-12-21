@@ -216,7 +216,8 @@ test('all thirteen asset kinds keep exact private revisions and canonical write 
   await api.post('/api/auth/logout');expect((await api.post('/api/auth/login',{data:{email,password}})).status()).toBe(200);
   await page.goto('/admin');
   // 定位器跟当前真实界面：Admin 已重八工作区导航，入口按钮为「知识资产治理」（旧「知识资产」现为标题）。
-  await page.getByRole('button',{name:'知识资产治理',exact:true}).click();
+  // 按钮可访问名含序号「04」前缀（<span>04</span><span>知识资产治理</span>），故用非精确匹配。
+  await page.getByRole('button',{name:/知识资产治理/}).click();
   const panel=page.getByRole('region',{name:'本人有权访问的受限知识资产'});
   await expect(panel.getByText('13类隔离矩阵',{exact:true})).toBeVisible();
   const card=panel.getByText('research_brief · 修订 2',{exact:true}).locator('..');
