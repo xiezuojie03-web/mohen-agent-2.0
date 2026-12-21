@@ -342,3 +342,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-06_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为22/40，结论2 HOLD、20 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读复核；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署/外部配置；未新增事件总线/通知服务/搜索服务/数据对象；未创建STC任务或交付/派工/施工。
 - 下一工作包：WP-G4后续适用包已完成至G4-06；按正式清单进入G5-01，继续逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G5-01独立技术复核
+
+- 起始main HEAD：`8934f5d429d6577bc9bd80d6a66fc7bea51aa0ee`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G5-01报告（Blob `c4bae722a664bcc2113045f670781f8e6e4394b6`）、B3 V1.69 X-01/EXP舞台/空间证据条款、EXP规范V1.1、当前main ExploreWorkbench、API-015/018/019/014、retrieve/read-model/qualification链、relation-edge-evidence、spatial-evidence-view/Repository、G5 read-model Repository。
+- 独立结论：WP-G5-01 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认API-015未传可信qualification上下文，retrieveMaterials降级为UNAVAILABLE；关系SQL裸字符串固定SUPPORTED并映射FACT_EVIDENCED，逐边分类器未接入；API-014 423 fail-closed；ExploreWorkbench空间请求未传topicKey，Live未消费完整timeline/relations/visuals；API-019只返回时间投影，不是比较服务；空间Repository geometryRenderable=false。
+- 本包能力分母9项EXP-001/002/004/006/009/011/013/018/030，唯一Mapping X-01；未扩展至G5其他工作包或308母集。H-13/X-01、H-18、D-02及G229 G_HOLD等既有边界保留。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-01_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为23/40，结论2 HOLD、21 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核；未运行HTTP/数据库/生产API/E2E/浏览器，未读取生产历史空间数据；未修改代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/Secret/部署；未创建STC任务或交付/派工/施工。
+- 下一工作包：WP-G5-02；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
