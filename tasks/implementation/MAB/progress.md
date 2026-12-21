@@ -238,3 +238,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 状态纠偏：上一轮“缺少具名第二自然人Reviewer即第三阶段BLOCKED”属于制度解释错误，已由Owner裁决纠正。第三阶段仍NOT_STARTED，未开展40个工作包实质复核，Owner尚未验收。启动核验记录正文V0.2保留V0.1错误结论作为历史证据，但不再作为有效启动门；CURRENT/AUTHORITY_INDEX已同步。
 - 正式文件：Owner裁决文件 tasks/results/MAB/MAB_Owner单人运作最高原则及第三阶段审查机制正式裁决_20261221_V1.0.md；定点修订报告 tasks/results/MAB/MAB_单人运作模式下第三阶段独立审查机制定点修订报告_20261221_V1.0.md。
 - 未重做G1—G7、未重审308项、未改策略表/B3；未修改生产代码、API、数据库、Migration、RLS/GRANT、Storage、Runtime、生产数据或部署；未创建STC施工任务、未分批交付或派工。
+
+
+## 2026-12-21｜MAB第五步第三阶段启动与WP-G1-01首包独立复核
+
+- 第三阶段启动基线HEAD：`91e8b24c4dc850586c56c91fc23afaf0105d3adf`；确认main最新提交、PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作正式裁决及定点修订报告。
+- 建立40包独立审查台账：`tasks/results/MAB/MAB_第五步第三阶段_40包AI辅助独立技术复核总台账_20261221_V0.1.md`；40/40分母完整，当前1/40形成复核记录。
+- WP-G1-01逐项反向核验：重新读取当前B3 V1.69、StudioWorkbench、beat-order Route、studio-director、stages Route、submissions Route、publication、guard、ownership、session及SECURITY_ACCESS_CONTRACT。核实第二阶段报告引用的排序/CAS代码Blob与当前main一致；发现REV-G1-01-01：beat-order及submission路由通用guardRoute允许旧roles[] Operator跨Owner旁路，未证明对象Owner/ACTIVE Membership/动作级GovernanceGrant，超出第二阶段报告已明确的整改边界。
+- WP-G1-01 AI技术复核意见：HOLD（仅受影响排序写入/投稿动作）；第二阶段READY_WITH_LIMITATIONS历史状态不改写；无Owner产品方向待决；未推断匿名访问或已发生生产数据泄露。独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G1-01_AI辅助独立技术复核记录_20261221_V0.1.md`。
+- GitHub写入：复核记录提交`4260e6de0f3fffd5b4eb969569d92ba2e7cff799`；40包台账提交`7b58b38b86783e196f21295d337539ec2ea48ed6`；CURRENT状态镜像提交`248930ca446a3c2436b9431beaf20491705b8d21`；AUTHORITY_INDEX同步提交`be15ba66b057d778ab3134083b782b01556ea334`。
+- 本批只读技术复核与文档记录；未修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/Secret/部署；未执行生产操作、未创建STC任务、未向STC交付/派工/施工。
+- 下一工作包：WP-G1-02。继续逐包核验，完成G1组后再按PLAN顺序推进其余组；同时在第三阶段3.3完成跨组共享对象双向核验。Owner最终验收尚未提交。
