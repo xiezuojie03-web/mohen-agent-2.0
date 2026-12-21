@@ -8,6 +8,8 @@
 
 ## 1. 身份与上下文
 
+**单人运作最高原则（继承MHKA-00 §1.1）：** 当前墨痕以Owner一名真实自然人长期经营为默认前提；同一Principal/真实账户可兼任多个身份、ManagementRole与Position，岗位及其GovernanceGrant必须分别配置、审计和撤回。不得要求增加虚构自然人、第二账户或把管理身份压缩为一种。每次鉴权仍基于当前活跃角色、Grant、项目/对象、动作、用途和时点。单人运作不豁免作品作者自审限制、利益冲突、G0—G5专业Gate及适用法律/合同明确要求的双人/外部专业控制；MAB项目内部技术复核按AI辅助复核+Owner最终验收规则，不伪装自然人Reviewer。
+
 访问判断至少包括：认证用户/服务、活跃角色、项目、对象及其Owner、操作、用途和时点、来源/素材权利、目标消费者、数据认识/资格状态。多角色同一人每次按当前活动角色审计，不允许Owner或运营者身份直接绕过专业Gate。禁止靠前端隐藏按钮或仓库README判断授权成功。
 
 ## 2. 最小操作分权（目标义务，不表示真实数据库策略已经配置）
@@ -326,7 +328,7 @@ Supabase目录核验发现以下五张Studio表RLS关闭：studio.work_revisions
 - Content User是研究、认识、创作、浏览等内容活动身份；Creator是创作/投稿场景身份，不是管理岗位。内容活动不自动生成ProjectMembership、ManagementRole或GovernanceGrant。
 - ProjectMembership/ProjectRole绑定具体Project，表达成员资格和项目内普通身份；邀请须绑定Project、受邀主体、范围和期限并由用户接受；本人申请加入由Project Owner或有效`membership.approve` Grant持有人决定。Membership至少区分`PENDING`、`ACTIVE`、`SUSPENDED`、`LEFT`、`REVOKED`、`EXPIRED`；本人可退出，Owner或有效成员管理Grant持有人可暂停、移除或撤销。成员资格不等于管理权限；成员关系变化后重新计算依赖权限。
 - ManagementRole表达职责岗位；GovernanceGrant才是实际治理权限依据。Grant须具名绑定grantee/Principal、issuer、authority_ref、Project/对象scope、allowed_actions、purpose、有效期、状态、转授权上限及撤回方式。角色名/岗位名称不得直接展开为通配权限；管理人员不因此成为Owner。
-- ProductLevel仅表达平台产品能力上限；ReviewerCredential与GateCredential分别表达作品审核和专业Gate资格。Credential由对应专业政策指定Issuer认定、续期、暂停、缩小范围、撤销或到期，记录必须限定资格类别/Gate、对象类型、专业范围、用途/消费者、有效期和签发主体。Reviewer资格不授予发布权，Gate资格不自动覆盖其他Gate；资格认定与具体对象的ReviewerDecision/GateDecision不同。四类身份/资格并列独立；一个账户可兼任多个维度，但每次请求仍按活跃主体、项目、对象、动作、用途、期限和有效授权独立鉴权。
+- ProductLevel仅表达平台产品能力上限；ReviewerCredential与GateCredential分别表达作品审核和专业Gate资格。Credential由对应专业政策指定Issuer认定、续期、暂停、缩小范围、撤销或到期，记录必须限定资格类别/Gate、对象类型、专业范围、用途/消费者、有效期和签发主体。Reviewer资格不授予发布权，Gate资格不自动覆盖其他Gate；资格认定与具体对象的ReviewerDecision/GateDecision不同。四类身份/资格并列独立；一个账户可兼任多个维度，但每次请求仍按活跃主体、项目、对象、动作、用途、期限和有效授权独立鉴权。 当前单人运作是长期组织前提：账户兼任多个维度不意味着ManagementRole只有一个；多个管理岗位及Grant可同时存在并分别配置，不以不同自然人数量作为岗位数量上限。
 
 ### 14.2 Owner专属权责与可委托管理权限
 Owner保留项目所有权转移、管理Grant授权边界设定、初始任命、权限范围扩大、转授权边界批准和最终收回权。Owner可明确委托GrantIssuer在固定项目/对象、动作、用途和期限上限内签发、续期、缩小或撤销普通Grant；委托必须明确可办理的Grant类别、动作/对象/用途/期限上限，且不含扩大上限、改变授权政策或自行转授。只有原Grant明示`delegation_allowed`及动作、范围、期限上限时才可转授权。Grant授予、范围变更应先撤销旧范围再启用新范围；不得自我授权、越权转授或扩大scope。可按实际岗位组合授予账户/用户状态管理、成员与普通角色管理、内容审核、正式发布、发布撤回/处置、日常运营、项目配置/治理、审计查询；权限域可独立配置，不要求一项权限对应一个角色。全局平台配置权不得从单个项目Owner身份自动继承，必须独立授权。
@@ -338,6 +340,17 @@ Owner保留项目所有权转移、管理Grant授权边界设定、初始任命�
 - 作者不得审核自己的作品；Owner作为Creator同样不得自审。Reviewer/Operator兼任作者或存在利益冲突时必须回避。普通内容可按有效政策由同一管理人员兼任Reviewer与Publisher，但审核和发布是不同动作并分别留痕；专业Gate必须独立签发。
 - ReviewerDecision、AssetReviewDecision、GateDecision、OwnerReleaseConfirmation、Operator发布/撤回动作分别记录，任何一方不得代签另一方。OwnerReleaseConfirmation仅在有效政策明确保留Owner责任的事项中触发，不是所有作品发布的普遍前置条件。
 - 撤回/处置可由具备`publication.revoke`等相应有效Grant的管理人员执行；涉及Owner专属保留事项、跨项目/全局政策或不可逆风险时升级Owner。机器可按明确规则先阻断非法消费，但不得伪造人类撤回决定。
+
+#### 14.3.2｜单人运作下的项目内部技术复核与Owner验收
+
+1. **适用范围：** 本条适用于MAB等项目内部设计依据、工程整改依据、能力映射、架构一致性和交付完整性的质量复核；不适用于作品发布审核、ReviewerCredential/GateCredential认定、G0—G5专业Gate签发、法律/合同明确要求的外部审计或法定双人控制。
+2. **复核方式：** 在Owner单人运作且无第二名真实自然人Reviewer的情况下，允许由ChatGPT/受托AI承担AI辅助独立技术复核：必须从当前权威源、原始证据和每项正式成果重新追溯，逐项记录证据、判断、差异、限制和建议；审查过程须与原成果编制步骤分开，不得仅复述原报告或将编制者自我陈述当证据。自动化检查可辅助，但须说明工具和覆盖边界。
+3. **主体披露：** 复核记录必须真实标注执行主体为AI辅助技术复核/ChatGPT，不得标记为具名自然人Reviewer、FORMAL_INDEPENDENT_REVIEWER_PASS或专业Gate签发；不得生成虚构账号、签名、资格或责任人。
+4. **Owner最终责任：** Owner审阅AI复核报告、未解决差异和风险后，作出项目内部最终验收、风险接受、退回整改或保留限制的决定。AI不得代替Owner签署或自动宣布Owner验收通过。
+5. **结论分层：** AI复核结论与Owner验收结论分别记录。AI可给出技术复核意见；Owner决定项目内部是否接受成果及限制。任何PASS_WITH_LIMITATIONS不得被改写为生产安全PASS或专业Gate PASS。
+6. **外部强制事项：** 若某个具体事项确有适用法律、合同、行业规范或专业政策要求不同自然人、外部审计或具备资质人员签署，只对该事项保留对应外部责任要求和HOLD/限制；不得把这一要求扩张为所有MAB工作包或全平台普遍第二人门槛。
+7. **阶段边界：** 本条不授权生产代码、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据、环境变量或部署变更；不改变STC-06一次性交付及专业Gate责任。
+
 
 #### 14.3.1 同一账户连续普通审批节点去重（Owner 2026-12-16正式决策）
 
