@@ -816,3 +816,16 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 治理固化结论：唯一体验目标=线上生产可访问真实闭环；1—8 项真实环境动作为持续专项授权，不再逐次询问；仍不豁免不伪造PASS/不泄密/不超范围公众开放/专业Gate真实/可回滚底线；真正Owner保留权仅新增产品方向/业务规则/权利取舍/公众开放范围/单人裁决未覆盖治理事项。
 - 边界：本次仅源码级成果与治理文件的本地验证与提交；不连接生产库、不迁移、不配权限、不调用Provider、不部署、不产生费用；未解除任何HOLD、未关闭阶段C。真实生产闭环按最小链另行推进。
 - 提交SHA：`64806ee4230e9fdaeda91781d7bdb111cc0c94be`（起始HEAD 429819ac93b2081770ead3d55d6844fe7d4f4a31）；已推送 origin/main，回读本地与远端一致、0/0无分叉、工作区干净。
+
+## 2026-12-21｜STC-06｜真实生产闭环只读环境核查（READ_ONLY，未写生产）
+
+- 授权：依 OWNER_WORKING_AGREEMENT §6 持续专项授权，执行真实环境只读核查；全程 BEGIN TRANSACTION READ ONLY + 8s 超时，仅查配置存在性/目录元数据/状态计数，不读业务正文、不读个人数据、不打印凭据值、不写生产。
+- 本地配置：.env/.env.local/apps/web/.env.local 齐全；DATABASE_URL 指向本地 127.0.0.1:5432/mohen_dev；生产库凭据在 .secrets/supabase-db-url.txt，目标 aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres（ref fwrhxddcpkibsnmddcfl）。G5上下文、独立Gate验证凭据、Provider(DEEPSEEK/MOHEN_LLM_*)、私有原件、注册模式、Owner邮箱/Setup Token 键名齐全。
+- 连通性：本地库与生产库均只读连接成功（current_database=postgres user=postgres）。
+- 生产数据真实存在（仅计数）：public.users 11（active 5/disabled 6）；publication.works 18、work_revisions 26、published_pointers 6；control.gate_audits 820、production_runs 152、qualification_current 64；identity.principals 4、memberships 0、governance_grants 0；personal.grants 0（默认DENY符合预期）。
+- RLS：业务 schema 130 表中 119 开启、11 关闭；关闭的 11 表与 B3 H-09 清单逐表吻合（control.artifact_content_columns/consumption_blocks、publication.editorial_decisions/publication_schedules/publication_snapshots/withdrawals、studio.director_plans/execution_control_events/execution_controls/submission_snapshots/work_revisions），未见擅自变更；部分表虽有 policy 但 RLS 关闭时不生效，属既定 H-09 HOLD。
+- 资格门决定性事实：6 个发布指针逐一用 control.qualification_current 判定（G5/consumer=watch/未过期），可 WATCH 消费指针数 = 0/6，与 B3「6 个发布指针当前均无有效 G5」一致。qualification_current 中 G5/watch 仅 2 行（1 过期），均不绑定这 6 个指针。发布指针 source_schema=publication 2 个、null 4 个（历史差异保留）。
+- 资格函数存在：control.current_qualification_is_valid / qualification_allows / read_gate_stage_qualification / revoke_gate_qualification。
+- 迁移账：supabase_migrations.schema_migrations 50 条，最新 20261209140000；目标 202611020900_kad1_watch_revision_isolation 仍不在账（B3 H-04 一致，未变）。
+- 结论：本机具备连接真实环境条件，数据链真实存在；但最小闭环的起点不是"直接消费现有作品"，而必须先让一部作品走完真实 G5 独立签发并生成带当前有效 watch 资格的发布指针。H-09（11表RLS）、H-04（WATCH会话迁移）、G5/watch 资格缺口、GL-013、H-13/H-18 等按原专业链保留，未解除。
+- 边界：本批未写生产/未迁移/未配权限/未创建修订或发布指针/未调用Provider/未产生费用/未部署/未读个人数据；未解除任何HOLD、未关闭阶段C。下一动作：按最小闭环从"真实作品G5独立签发"起点准备，仍先只读核证签发前置与独立Reviewer路径。
