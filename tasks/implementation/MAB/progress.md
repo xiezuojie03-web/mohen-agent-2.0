@@ -375,3 +375,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-03_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为25/40，结论2 HOLD、23 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读复核；未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署；未安装PostGIS、未配准/推算/重建几何；未创建STC任务或交付/派工/施工。
 - 下一工作包：WP-G5-04；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G5-04独立技术复核
+
+- 起始main HEAD：`fa6245a11dcbdfd9bcb1e99655eb4c8c1f79d217`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G5-04报告（Blob `ff0d87df890a2acd74ed82ce068fdaa0f1cfecac`）、B3 V1.69 C-08/§3.7/§11.4/§11.9、308策略表EXP-027/EXP-031行，以及当前ExplorePage/ExploreWorkbench/StudioPage/StudioWorkbench/ContextEnvelopeV1/ReturnAnchorV1/WatchEntry/WatchGallery。
+- 独立结论：WP-G5-04 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认C-08为EXP→Studio U0专属连接ID，不是Mapping/X-05；C-07是HOME→Studio且受PD-05约束，不能继承。ExplorePage/ExploreOrigin仅支持home/watch来源，StudioPage无from=exp/origin_context，U0无EXP来源预填；类型存在不代表Live跨面能力。
+- 四条XWK连接分母4/4：本包仅审EXP端；C-01/C-03既有目标/源端责任不重审。EXP-031继续CROSS_CUTTING_NO_SINGLE_MAPPING。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-04_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为26/40，结论2 HOLD、24 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核；未运行浏览器/E2E，未创建Project/ResearchTask或生产数据；未修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/部署；未创建STC任务或交付/派工/施工。
+- 下一工作包：WP-G5-05；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
