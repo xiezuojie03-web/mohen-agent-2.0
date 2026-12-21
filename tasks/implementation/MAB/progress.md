@@ -320,3 +320,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-04_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为20/40，结论2 HOLD、18 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读复核；未修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/生产数据/环境变量/Secret/部署；未创建STC任务或交付/派工/施工。
 - 下一工作包：WP-G4-05；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G4-05独立技术复核
+
+- 起始main HEAD：`e0c95f58e5553a3a762cc4848aa13dd3212b3404`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G4-05报告（Blob `3973d6b35fe99b6a3b89fd26b69e6ad724392361`）、B3 V1.69 G-03/§2.2/§2.3/§11.10、MHKA-02五项移动底栏Owner裁决及SECURITY/API/PERSISTENCE相关合同；读取RootLayout、GlobalNav/MobilePrimaryNav/GlobalFooter/CSS、Session/Auth/Register/Login/Logout API、Auth/Session实现及Session Revocation Migration。
+- 独立结论：WP-G4-05 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认AccountStatus未进入两个身份API/GlobalNav；Tablet断点未实现；邀请码API支持但UI无输入；登出服务端撤销依赖feature flag和候选Migration；全局字号缩放仅有设计、无实现。Owner open默认注册和五项移动底栏裁决保持；Admin导航显隐不等于服务端授权；GL-013不重开。
+- 未读取生产注册模式/邀请码/Session撤销flag/生产用户数据/Migration Ledger；未执行真实注册、登录、登出、撤销、多视口、键盘、读屏或触控测试。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-05_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为21/40，结论2 HOLD、19 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核；未修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/Secret/部署；未改变Owner既有裁决或身份架构；未创建STC任务或交付/派工/施工。
+- 下一工作包：WP-G4-06；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
