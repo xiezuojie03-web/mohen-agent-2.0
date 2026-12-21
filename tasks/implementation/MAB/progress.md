@@ -509,3 +509,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G7-03_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为37/40，结论2 HOLD、35 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读复核；未执行SQL/权限变更/生产E2E；未修改代码/API/Schema/Migration/RLS/GRANT/Policy/函数/生产数据/部署；未新增权限服务/平行规范；未创建STC任务或交付/派工/施工。
 - 下一工作包：WP-G7-04；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G7-04独立技术复核
+
+- 起始main HEAD：`62ef71c45e0d21c6771041be42c89210cf57b80f`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G7-04报告（Blob `4665a8b371fc1b4ab9ddff945753c3a0023a7e28`）、B3 V1.69 §11.8.7.2、PERSISTENCE合同V2.2、当前PrivateOriginal Repository/Storage adapter/Media Route、开发Bucket Migration及local-backup/backup-restore-drill脚本。
+- 独立结论：WP-G7-04 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认PENDING→上传→服务端回读SHA/长度→STORED_VERIFIED、x-upsert=false、下载前再次readVerified、MEDIA_UNAVAILABLE失败关闭；Bucket Migration明确development environment；本地备份脚本数据库dump+原件目录同Snapshot，建议异盘但无运行回执；恢复演练脚本明确不触碰Storage对象字节。
+- 本轮未连接Supabase/未读取对象字节/原件正文/生产Bucket/登记表/Storage权限/生产Migration Ledger/WAL/托管Restore Point/备份文件；83/8/6对象数量及历史备份状态只作历史快照，不作为本轮新鲜确认；不推断永久丢失/字节完整/可恢复。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G7-04_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为38/40，结论2 HOLD、36 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核；未执行上传/删除/恢复/配置变更/生产E2E；未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署；未创建STC任务或交付/派工/施工。
+- 下一工作包：WP-G7-05；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
