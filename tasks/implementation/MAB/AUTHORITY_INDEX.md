@@ -121,9 +121,9 @@
 
 **Owner审阅前必须原样披露：**
 - WP-G1-01 REV-G1-01-01与WP-G1-04 REV-G1-04-01两个动作级授权HOLD；
-- WP-G7-06生产部署源包安全HOLD/NOT_READY；
+- WP-G3-01 REV-G3-01-01 Studio WATCH资格路径动作级HOLD；WP-G7-06生产部署源包安全HOLD/NOT_READY；
 - G7 Migration、生产权限、Storage/备份、Runtime等证据限制；
-- MOH-005及PER-022/PER-023待Owner正式接受的产品提案。
+- PersonalDataGrant授权粒度/默认期限/purpose与受托方注册政策、MOH-005及PER-022/PER-023待Owner正式接受的产品/授权提案。
 具体对象、影响、证据与验收边界以3.1—3.4报告和40包总台账为准。
 
 **Owner职责：** Owner是唯一人类最终验收/风险接受主体；AI只提供技术事实核验和建议。不得要求第二自然人Reviewer、第二账户或虚构组织；不得让AI冒充自然人Reviewer、专业Gate或Owner。Owner最终验收不替代G0—G5专业Gate。
