@@ -35,7 +35,7 @@
 4. G7-01 Migration来源未决；G7-02六项能力第6类生产证据HOLD；G7-03生产RLS/GRANT/函数ACL未重查；G7-04生产对象字节/SHA/备份恢复未重验；G7-05生产Runtime身份/环境未验证。
 5. G1-08历史封套、G3 WATCH/媒资/撤权、G4 Live Host/Feed/Search/Notification、G5 EXP topic/关系/空间/Session、G6 Personal授权/Interest/Resume/Journey/导出删除等，按各包证据保持HOLD/NOT_CONNECTED/NOT_VERIFIED/NOT_RUN/DEFER。
 
-## Owner待接受的产品提案
+## Owner待接受的产品/授权提案
 - PersonalDataGrant授权政策（WP-G6-01）：Grant授权粒度、默认期限、purpose/受托方注册政策正式签认；默认DENY继续有效。\n- MOH-005（B3 §11.7.12）：audio_muted与proactive_hints_enabled默认值、账号级/设备级作用范围、跨设备同步/冲突规则及未来音频范围。
 - PER-022/PER-023（B3 §11.7.13）：用户本人数据导出/删除范围、格式/交付/有效期/重试/保留、LegalHold、备份清理及审计/Receipt保留细节。
 - 未正式接受前不得实施对应工程或生产操作。ADM-004当前无Owner待决，只在有效政策明确保留特定Owner决定时条件触发。
