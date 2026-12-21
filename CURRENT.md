@@ -2,11 +2,11 @@
 
 更新时间：2026-12-21（UTC+8）
 本轮修订起始HEAD：4bf59384b11c6cdee897a26313fa5f9c219fe5a0；MAB第五步第二阶段G1—G7全局核对完成；2026-12-21按Owner单人运作裁决定点修订第三阶段复核机制，尚未开展第三阶段实质审查。
-本文件只镜像状态，不定义施工范围、顺序、准入/准出或授权；冲突时以PLAN V6.21、成果标准V1.4及正式工作包成果为准。
+本文件只镜像状态，不定义施工范围、顺序、准入/准出或授权；冲突时以PLAN V6.22、成果标准V1.4及正式工作包成果为准。
 
 ## 当前权威文件
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.22。
-- MAB第五步成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.3。
+- MAB第五步成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4。
 - 执行协议：`tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` V0.9。
 - G1—G7共享工程对象映射：CP-5正文V2.1。
 - B3唯一工程施工图册：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前正文V1.69。
