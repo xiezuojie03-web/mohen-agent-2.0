@@ -248,6 +248,8 @@ PersonalDataGrant是个人数据读取/处理授权对象，唯一授权Owner为
 
 状态至少为REQUESTED、ACTIVE、SUSPENDED、REVOKED、EXPIRED、REJECTED。默认DENY；授权必须限定主体、受托方、数据范围、用途、动作和期限。撤回后阻止后续读取、推断、外传和缓存复用；撤回前已产生的合法审计记录按保留政策处理，不自动删除源业务对象。PersonalDataGrant不授予D/L/G写入、项目Membership、作品发布、Gate签发或第三方Provider外传许可；外传另按来源权利、项目授权和Provider政策校验。
 
+**与个人数据导出/删除及偏好合同的关系：** PD-02导出和PD-08删除是用户本人数据权利，不由PersonalDataGrant创设或替代；Grant只约束Agent/Provider读取或处理个人数据。导出/删除流程如涉及Agent/Provider消费，必须在相应动作前按本节重验Grant主体、受托方、范围、用途、动作、期限及状态；撤权/过期后拒绝后续消费并处理可撤销缓存。MOH-005偏好开关不是Grant、Consent或授权凭证。B3/API/Persistence不得重新定义Grant状态机或授权语义；本节继续是PersonalDataGrant唯一语义Owner。
+
 ### 12.3 治理权限与产品等级隔离
 
 ProductLevel只表达平台账户级产品能力上限，不授予ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential或GateCredential，也不能代替AccountStatus、对象Owner或服务端授权。四类身份/资格的模型、申请审批、生命周期、Issuer及责任边界统一见本合同§14.1—§14.4。任何前端入口、ProductLevel展示值、岗位名称、Agent建议或队列状态均不能代替服务端授权。
