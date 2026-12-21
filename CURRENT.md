@@ -4,7 +4,7 @@
 
 ## 当前断点
 
-本地HEAD `6a3d1b2a`（docs：波次3动作级补证回执；本段检查点回执随后提交）。当前线上部署 `mohen-agent-2-0-ivnmhzx4x-napoles1.vercel.app`（Ready，别名 `mohen-agent-2-0.vercel.app`）。阶段C保持未关闭。Owner 2026-12-21 已纠正：原计划中需要 Owner 体验的「受控线上核心闭环检查点」改由执行方真实线上验证并汇报，最终阶段 C 正式签收仍归 Owner，其余按原计划有序执行。
+本地HEAD `a0b30c27`（`fix(explore): pass entry topicKey to live spatial evidence read for topic isolation`，已 `git push origin main`；波次5文档回执随后提交）。当前线上部署 `mohen-agent-2-0-6rf5xz2w7-napoles1.vercel.app`（Ready，别名 `mohen-agent-2-0.vercel.app`）。阶段C保持未关闭。Owner 2026-12-21 已纠正：原计划中需要 Owner 体验的「受控线上核心闭环检查点」改由执行方真实线上验证并汇报，最终阶段 C 正式签收仍归 Owner，其余按原计划有序执行。
 
 - 波次1已准出：四处代码缺陷 + Batch-09两项Fixture失败 + 原HTTP 21通过/7失败（CI run #225 → 28 passed / 0 failed）已闭合；详见 progress STC-06 Wave-1。
 - 波次2已准出：备份/还原/哈希（`PRE_WAVE3` 与当前时点均 PASS）、运行身份/权限/迁移来源/对象字节/Host 等逐项核实并如实登记对象级限制；详见 progress STC-06 Wave-2 与写前段。
@@ -13,6 +13,7 @@
 - 波次3动作级补证已完成：在测试项目 `b62fa88e…` 上经与 Studio 页面同路径的自然语言请求真实 HTTP 走通「研究任务 `6dcc223c…` → research-read（snapshot `7b0ad724…`）→ 外发同意 `f92ad21a…` → 导演方案 `2d93916e…`（facts 2）→ 选案 A（4 beats）→ 四面板 → 作品 `b7334ac0-aa67-46f3-ad09-763bfc17ed66` / 修订 2 `98030499-0a89-4176-b0a2-091b815543a8` → 投稿 `formal:true` → plan G5 `1b3d3789…` / work_revision G5 `e4dc50c0…` → peer 批准 `38176060…` → 发布 `424c6727…` → WATCH 目录/detail/eligibility 可见」；新作品现为生产 WATCH 唯一可消费作品（原 `931d4ae0…` 仍撤回态）。期间修复两处真实生产缺陷：H3 溯源标识按「出处部分/正文片段精确唯一」归一化（`3f601672`，部署 `mohen-agent-2-0-np68mopuz-napoles1`）；四面板 LLM JSON 值内未转义英文双引号保守修复、提示词禁止值内英文双引号、路由区分 `panels_generation_failed` 与 `plan_not_selected_or_no_beats`（`d8d7f033`，单测 3 文件 51 tests PASS、typecheck/build PASS，部署 `mohen-agent-2-0-ivnmhzx4x-napoles1`，`/panels` 200 复验完整）。Studio 页面重开历史任务时按 `materialRead HOLD / MATERIAL_BASIS_REQUIRED` 置 `materialsPending` 并禁用生成方案的既有守卫未改；在同一项目重新提问可继续（记录为观察到的限制）。详见 progress「波次3·动作级补证」。
 
 - 受控线上核心体验检查点已完成（执行方代 Owner 真实线上验证，2026-12-21T14:29Z，Chromium 非 Demo）：WATCH `/watch` 匿名 200 列出本轮自然语言链新作品（「先立一份可证实清单…」、Studio 作品·已发布、版本 2、当前合格·打开时重验），控制台错误 0；Studio `/studio`（QA 登录 200）正常渲染五阶段/委托输入/如实空态，控制台错误 0；Admin `/admin`（peer 登录 200）正常渲染治理工作面（成员·运营·审核、数据读取已接通、八工作区与队列），控制台错误 0；HOME `/` 匿名 200 显示诚实空态「暂无通过资格的内容…」（与 WATCH 1 件已发布并存，登记为波次 5 输入观察）。结论：核心闭环体验检查点通过，非阶段 C 准出、不替代 Batch-20、不宣称线上真人验收。证据：progress「受控线上核心体验检查点」；`.mohen/_online_checkpoint_result.json` 与 `.mohen/checkpoint/*.png`（临时不入库）。
+- 波次5已完成（工程与边界准出，含对象级限制）：修复 Live 空间读取未传入口 topicKey 的主题隔离缺口（`a0b30c27`，`page.tsx` 计算 `topicRef=topic ?? perspective?.topicKey` 写入 `origin.topicKey`，`ExploreWorkbench` 改用 `spatialEvidenceUrl(origin.topicKey)` 并在面板标注主题/未指定主题，新增 2 条单测；相关单测 10 文件 78 tests PASS、typecheck/build PASS、部署 `mohen-agent-2-0-6rf5xz2w7-napoles1`）。生产真实 HTTP：匿名 explore 全端点 401；QA 登录 search 200 `{materials:0,degraded:true}`、伪造范围参数结果相同（不提权）、spatial/compare 200 `available:false` 覆盖全 0、entities/events/relations 423 `qualified_projection_required`；异主探索会话 `c2d5c9b5…` 对 QA/peer 的 GET/PATCH/query/return/share/surfaces/insight-views 全 403 且行未变。真实浏览器（Chromium）：EXP 匿名显示登录提示且无 Demo 注入；QA 登录 `/explore?from=home&topic=home-water-city&question=万安桥` 请求 `/api/explore/spatial?topic=home-water-city` 200（topic 已传），页面「LIVE · 降级无材料」+ HOLD 说明，证据抽屉显示「空间证据 · 主题 home-water-city」「空间观察：当前知识库还没有登记的历史空间主张…」与 4 条缺口、不画地图；无 topic 时标注「未指定主题（全局只读投影）」；from=watch 返回锚点精确 `/watch?work_id=b7334ac0-…&chapter=2`；HOME 匿名 200 诚实空态。生产 `control.qualification_current` 无 consumer=agent/visual_stage 当前 G5，公开检索上下文未配置（实测 degraded）→ 真实知识发现正向展示（HOME 逐卡/EXP 命中/时间/比较/关系详情）为对象级 HOLD，其余多视图/推荐/附近、C-01/C-02 Live 源端、C-07（GL-013）、C-08、探索会话持久化（H-10/H-12）、H-18 空间真实数据、EXP-031 生产真实失效降级动作级未触发均如实登记；Demo 不计 Live。详见 progress「波次5」。
 
 ## 有效依据
 
@@ -34,4 +35,4 @@
 2. 波次2已准出：真实环境与底座核实完成——备份/还原/哈希当前时点演练 PASS，写前 `PRE_WAVE3` PASS；其余底座项复用 G7/G4 当前正式证据，限制项如实登记为对象级限制，不扩大停工、不伪造消除。
 3. 波次3连续生产链主链已走通至提交快照（见当前断点与progress Wave-3）；未全量重放的 WP 细项记为动作级待补证，不宣称全部 WP 通过。
 4. 波次4已准出（含对象级限制，见当前断点与 progress STC-06 Wave-4）：同一作品审核决定→发布→WATCH 消费→撤回拒绝已在生产真实 HTTP 证实；Batch-17 WATCH 会话/进度与 Personal 继续体验为对象级 HOLD，WAT-020 私有媒资真实字节为动作级未触发，不得伪造。
-5. 受控线上核心体验检查点已完成（执行方代 Owner 真实验证并汇报，见断点与 progress）；下一步进入波次 5（HOME 与 EXP 真实体验，Batch-13—15/18，STC-02）：真实知识发现、逐卡资格、对象/证据/时间/空间/关系探索、失效降级、返回锚点及跨面交接，Demo 不计 Live 通过；每波按真实证据准出并更新 progress/CAPABILITY_STATUS/本文件；阶段 C 保持未关闭，直至 Batch-20 适用验收完成并经 Owner 正式签收。
+5. 受控线上核心体验检查点已完成（执行方代 Owner 真实验证并汇报，见断点与 progress）；波次5（HOME 与 EXP 真实体验）已完成工程与边界验证（见断点与 progress 波次5），真实知识发现正向展示为对象级 HOLD；下一步进入波次 6（Personal 与全局 Host 协作：Batch-04 Host 部分、10—12、17 的个人恢复部分、19；STC-01/04/05），每波按真实证据准出并更新 progress/CAPABILITY_STATUS/本文件；阶段 C 保持未关闭，直至 Batch-20 适用验收完成并经 Owner 正式签收。

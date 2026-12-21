@@ -1060,3 +1060,46 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
   - **HOME（匿名，200，观察记录）**：`/` 返回 200，页面显示「暂无通过资格的内容：没有绑定真实来源、修订与公开展示资格的数据。不会用设计样例或未验证内容充数。」——与 WATCH 已列出 1 件已发布作品并存，说明 HOME 走独立资格/读模型而非直接消费 WATCH 指针；作为波次 5（Batch-13—15/18）真实体验的输入观察登记，不在本检查点判 PASS/FAIL。
 - 结论：**受控线上核心闭环体验检查点（执行方代验）通过**——WATCH 可看到经真实 Studio 自然语言链创作、审核、发布的作品，Studio 与 Admin 页面真实可用、无控制台错误、无伪造数据；不等同阶段 C 最终准出，不替代 Batch-20 验收，不宣称线上真人验收。
 - 下一动作：进入波次 5（HOME 与 EXP 真实体验，Batch-13—15/18，STC-02）：真实知识发现、逐卡资格、对象/证据/时间/空间/关系探索、失效降级、返回锚点及跨面交接；Demo 不计 Live 通过。阶段 C 保持未关闭。
+
+### 波次5·HOME与EXP真实体验（Batch-13—15/18，STC-02）｜Live边界实测、主题隔离修复与真实数据依赖HOLD
+
+- 依据/读取：REMEDIATION §4 波次5「真实知识发现、逐卡资格、对象/证据/时间/空间/关系探索、失效降级、返回锚点及跨面交接；Demo不计Live通过」；原卡 Batch-13（WP-G4-01/G4-02）、Batch-14（WP-G5-01/G5-03/G5-05）、Batch-15（WP-G5-02）、Batch-18（WP-G4-03/WP-G5-04）；对应第三阶段独立复核记录与第二阶段报告；目标代码 `home-feed.ts`、`home-perspectives.ts`、`HomeDiscoveryStage.tsx`、`read-model-bridge.ts`、`explore/page.tsx`、`ExploreWorkbench.tsx`、`spatial-evidence-view.ts`、`relation-edge-evidence.ts`、`exploration-model.ts`、`api/explore/**`、`historical-space-evidence-repository.mjs`、`invalidation.mjs`。全程未连接生产写入、未调用 Provider、未创建/修改会话或研究任务；凭据不回显。
+- 基线单测：`stc06-g13-home-feed-state`、`stc06-g14-explore-qualification`、`stc06-g14-relation-downgrade`、`stc06-g15-exp-session-hold`、`stc06-g18-cross-workface-hold`、`stc02-home-perspectives`、`stc02-exploration-model`、`stc02-relation-edge-evidence`、`stc02-spatial-evidence-view`、`stc02-demo-exp-fixture`、`stc02-exp-session-owner-only` 9 文件 73 tests PASS（全部隔离，无生产读写）。
+
+#### 本轮代码修复（1 项，真实主题隔离缺口）
+
+- **Live 空间读取未传入口 topicKey（WP-G5-01 REV-G5-01 APT「Live时间/空间读取按实际入口主题传递 topicKey」）**：修复前 `ExploreWorkbench` LIVE 分支固定请求 `/api/explore/spatial`（不带 topic），而 `readProductionRelationSummary(topicKey?)` 不传时退回「全局最新」投影，存在把全局投影当作具体主题结果的隔离缺口。修复（提交 `a0b30c27`，部署 `mohen-agent-2-0-6rf5xz2w7-napoles1.vercel.app`，别名 `mohen-agent-2-0.vercel.app`）：
+  - `apps/web/app/explore/page.tsx` 计算 `topicRef = topic ?? perspective?.topicKey ?? null` 并写入 `origin.topicKey`（HOME 视角 key 反查 topicKey；显式 `topic` 参数原样保留；两者皆无才为空）。
+  - `apps/web/app/explore/ExploreWorkbench.tsx` `ExploreOrigin` 增 `topicKey`，LIVE 空间请求改用 `spatialEvidenceUrl(origin.topicKey)`；证据面板标题如实标注「主题 xxx」或「未指定主题（全局只读投影）」，不冒充具体主题。
+  - `apps/web/lib/spatial-evidence-view.ts` 新增纯函数 `spatialEvidenceUrl(topicKey)`（trim/限长120/encodeURIComponent；空则返回无 topic 路径）。
+  - `tests/unit/stc02-spatial-evidence-view.test.ts` 新增 2 条行为/契约断言（URL 编码与空值；页面传 topicKey 且 Workbench 经 helper 请求）。相关单测 10 文件 **78 tests PASS**；`pnpm --filter @mohen/web typecheck` PASS；`CODEBUDDY_SAFE_DELETE_ENABLED=0 pnpm --filter @mohen/web build` PASS。
+
+#### 生产真实 HTTP 探针（`.mohen/_w5_step1_result.json` 临时不入库；`https://mohen-agent-2-0.vercel.app`）
+
+- 匿名：`/api/explore/search`（有/无 q）、`/api/explore/spatial`、`/api/explore/spatial/compare`、`/api/explore/entities|relations/:id`、`GET /api/explore/sessions/:id`、`POST .../query|return|share` 全部 **401 `login_required`**（无任何数据泄露）。
+- QA 登录：`GET /api/explore/search?q=金泽` 与 `q=桥` 均 200 `{ok:true, materials:0, degraded:true}`（服务端受信公开检索上下文不可用时的显式降级，不返回伪成功空集）；伪造 query 参数 `consumer=producer&purpose_namespace=data-production...&scope={requested_action:read}` 与普通请求结果完全一致（客户端参数不参与授权，未提权）。
+- QA 登录：`GET /api/explore/spatial`、`?topic=jinze`、`?topic=__no_such_topic__` 均 200 `available:false`、coverage 全 0（无当前视觉舞台合格投影）；`/api/explore/spatial/compare` 200 `available:false`、timeline null；`/api/explore/entities|events|relations/:id` 登录后 **423 `qualified_projection_required`**（API-014 保留）。
+- 探索会话 owner-only：现存会话 `c2d5c9b5-fb97-45d1-8b05-1ccf2264010c`（owner `270bcecf-…`，非 QA/peer）——QA 与 peer 的 `GET /sessions/:id`、QA 的 `PATCH`、`POST /query|return|share`、`GET /surfaces`、`POST /insight-views` 全部 **403 `forbidden`**；探针后只读回读该行仍 `intent="探索金泽古桥"、title=null、archived=false、origin={}`，未被修改或新增；未调用 `POST /api/explore/sessions`（避免写入）。
+- 生产数据状态（只读 SQL）：`control.qualification_current` 仅有 G0—G4 `producer`、G5 `producer`（26）、G5 `watch`（2）；**无任何 consumer=`agent` 或 `visual_stage` 的当前 G5 资格**；`read_model.world_projections` 共 20 行（历史/生产投影），`public.explore_sessions` 1 行；`.secrets/vercel-prod.env` 未见 `MOHEN_PUBLIC_AGENT_QUALIFICATION_CONTEXT`（Vercel 实际环境变量清单未单独拉取，存在状态以 HTTP 实测 `degraded:true` 为行为证据）。
+
+#### 真实浏览器核验（Chromium/Playwright；`.mohen/_w5_step2_result.json`、`_w5_step3_result.json`、`.mohen/checkpoint/*.png`）
+
+- **EXP 匿名** `/explore?from=home&topic=home-water-city&question=万安桥` 200：请求 `/api/explore/spatial?topic=home-water-city`(401) 与 `/api/explore/search?q=万安桥`(401)；页面如实显示「请先登录后再检索真实知识库（401）；未登录时不展示替代内容」「来自首页「江河与城市」视角」「起点：首页策展漫游」，**无 Demo 内容注入**；控制台仅两条 401 资源错误（预期）。
+- **EXP QA 登录** 同 URL 200：请求 `/api/explore/search?q=万安桥`(200) 与 `/api/explore/spatial?topic=home-water-city`(200，**topic 已传递**）；页面显示「LIVE · 降级无材料」「知识库当前不可用：这次检索没有返回任何材料」与「推理与证据闭环（H-13）、会话持久化（H-12）仍保持专业 HOLD」，无 Demo 注入、无控制台错误。打开「依据与原件」：显示「空间证据 · GET /api/explore/spatial · 主题 home-water-city」「空间观察：当前知识库还没有登记的历史空间主张，因此这里不生成任何地图」，并列出 4 条诚实缺口（无空间主张、无空间适用性证据、PostGIS 未安装、几何验证未实现），不绘制任何地图。
+- **EXP QA 无 topic** `/explore` 200：仅请求 `/api/explore/spatial`(200)，起点「自由探索」，面板标注「未指定主题（全局只读投影）」，如实空态。
+- **EXP from=watch 返回锚点**：`/explore?from=watch&object=entity:…&return=/watch?work_id=b7334ac0-…&chapter=2` 200，显示「起点：作品世界（WATCH）」，「返回来处」链接精确为 `/watch?work_id=b7334ac0-aa67-46f3-ad09-763bfc17ed66&chapter=2`（C-03 返回保留精确来源与章节）。
+- **HOME 匿名** `/` 200：「暂无通过资格的内容：没有绑定真实来源、修订与公开展示资格的数据。不会用设计样例或未验证内容充数。」六视角入口存在，无控制台错误。
+
+#### 逐WP/能力结论（Demo不计Live通过）
+
+- WP-G4-01（Batch-13 HOM-003/004/009/010/016/001/002）：Feed 四态与逐专题聚合（READY/SPARSE/EMPTY/ERROR/HOLD、READY+ERROR/HOLD 保留合格专题）已有隔离行为证据并 PASS；Live 卡片 fail-closed 恒空、不伪造；生产 HOME 实测诚实空态。**真实逐卡 Live 展示为对象级 HOLD**（生产无当前 `visual_stage` G5 合格投影；L5 payload 逐卡 TypedRef/Revision/来源证据字段未接入）；HOM-001/002 继续保留生产证据 HOLD。
+- WP-G4-02（HOM-005/006/007/008）：多视图/多尺度层级/推荐/附近仍为 Demo 行为，Live 服务未建；D-02 DEFER、H-18 缺证不绘制。**对象级 HOLD**（不把 Demo 算 Live）。
+- WP-G4-03（C-01/C-02/C-07；XWK-001..003/HOM-011/012/013/015）：`exploreHref`/`watchHref` 参数构造有隔离测试；C-01/C-02 Live 源端（HOME 合格卡片）未形成；C-07 HOME→Studio U0 入口因 GL-013 局部 HOLD、当前无 `from=studio`/`origin_context`（源码与测试留证）。**C-01/C-02 Live 源端与 C-07 对象级 HOLD**。
+- WP-G5-01（EXP-001/002/004/006/009/011/013/018/030）：API-015 服务端受信上下文接线与失败降级已实测（客户端伪造范围无效）；关系裸字符串降级 `UNKNOWN` 有 retrieve 行为测试；实体/事件/关系详情 423 实测保留；Live 无会话/路径持久化、只读检索与空间证据如实呈现；主题隔离缺口本轮已修复并实测 topic 传递。**真实检索命中/时间轴与通用比较 Live 呈现为对象级 HOLD**（生产无当前 `agent` G5 资格与公开检索环境上下文；比较服务按合同不准入，只有只读投影）。
+- WP-G5-03（EXP-029）：空间证据只读、几何永不可渲染、缺口如实列出；生产 API 200 且 `NO_SPATIAL_CLAIMS` 面板实测；H-18 仍 BLOCKED_REAL_DATA，不引入 PostGIS/不猜边界。
+- WP-G5-05（EXP-031）：`computePreciseInvalidation` 既有隔离测试（单条失效只降级受影响条目、依赖未知失败关闭）与源码契约留证；**生产真实单条失效降级未触发（无当前合格公开投影对象可失效），记动作级未触发**（不伪造）。
+- WP-G5-02（Batch-15 EXP-016/017/019/020/021/022/023/032）：探索会话异主/无权 Operator 拒绝已在生产逐端点 403 实测（GET/PATCH/query/return/share/surfaces/insight-views），匿名 401；Row 未被改动；Live 会话/路径/Trail/Branch/Checkpoint 持久化与 DiscoveryRecord 写入保持对象级 HOLD（H-10/H-12；内存模型 committed 恒 false，Demo 仅 sessionStorage）。
+- WP-G5-04（Batch-18 EXP-027/XWK-001/004/005/008）：C-03 返回锚点实测保留；C-01 入口按 topic/object/revision/evidence/source 传递且不传权限；ContextEnvelopeV1/ReturnAnchorV1 仅前端类型不是凭据；无 X-05；C-08 EXP→Studio Live 入口未接通（对象级 HOLD，StudioPage 无相应接收）。
+- 写后/边界：本轮生产仅执行只读探针与登录会话（未写业务行；`explore_sessions` 行回读未变）；未调用 Provider、未产生费用、未改迁移账（仍 52 条）、未部署数据/DDL；已部署代码提交 `a0b30c27`（前端 topic 传递，无 API 契约破坏）。阶段 C 保持未关闭；不宣称线上真人验收；不把 Demo/隔离测试冒充 Live PASS。
+- 准出判断：**波次5工程与边界验证准出（含对象级限制）**——Live 诚实空态/降级、匿名与异主拒绝、423 保留、主题隔离、返回锚点均经生产真实 HTTP/浏览器证实；真实知识发现的正向展示（HOME 合格卡、EXP 命中/时间/比较/关系详情）受生产当前无公开 G5(agent/visual_stage) 资格与公开检索上下文未配置的真实依赖限制，按对象级 HOLD 登记，解除条件：由原数据生产/独立 Gate 责任方为公开知识对象签发当前 G5 并配置服务端受信检索上下文后重验；不伪造正向结果。
+- 下一动作：波次 6（Personal 与全局 Host 协作：Batch-04 Host 部分、10—12、17 的个人恢复部分、19；STC-01/04/05）。
