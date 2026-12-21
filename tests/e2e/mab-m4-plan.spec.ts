@@ -139,10 +139,17 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  const restoreRow=page.locator('.studio__rename').filter({hasText:projectTitle});
  // reopenProject 在页面有临时内容时经 startNewConversation 弹 confirm；接受它才继续恢复。
  // 并等待 /api/studio/tasks 恢复请求完成后再断言，消除异步时序抖动。
- page.once('dialog',d=>void d.accept());
+ // 恢复流程可能触发多个确认（startNewConversation 清空确认等）；持续 accept，避免
+ // once 被非预期 dialog 消耗后主确认被默认 dismiss、reopenProject 提前 return。
+ page.on('dialog',d=>void d.accept());
  const restoreTasks=page.waitForResponse(r=>r.url().endsWith('/api/studio/tasks')&&r.request().method()==='GET'&&r.status()===200);
  await restoreRow.getByRole('button',{name:'继续',exact:true}).click();
  await restoreTasks;
+ // 恢复为异步链（GET tasks→status→production→setDelegation）；给回执渲染时间，
+ // 并输出恢复后页面文本用于定位。行为断言保持不变。
+ await page.waitForTimeout(2500);
+ const diagBody=await page.locator('body').innerText();
+ console.log('DIAG_ST01_RESTORE',JSON.stringify({receiptCount:await page.locator('.studio__receipt').count(),hasPrompt:diagBody.includes(prompt),bodyHead:diagBody.slice(0,1400),errors:await page.locator('.studio__error').allInnerTexts(),notices:await page.locator('.studio__drawer-note').allInnerTexts()}));
  // 恢复后委托内容渲染在「委托：{prompt}」回执里（studio__receipt-brief），故用非精确匹配。
  await expect(page.getByText(prompt,{exact:false})).toBeVisible({timeout:15000});
  // 定位器跟当前真实界面：持久任务恢复后，委托回执显示「已恢复这份研究任务的原始问题。」
