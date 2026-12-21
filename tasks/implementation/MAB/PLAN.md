@@ -456,6 +456,7 @@ MAB是STC-06进行中的专项，不是STC-06之外的独立阶段。STC-06负�
 ## 6. 唯一权威输入与专项索引
 
 - 仓库规则入口：`AGENTS.md`。
+- 工程接续方法按需查 `.agents/skills/mohen-dev-continuation/SKILL.md`，从属本计划，沿用§4.2的本地批次边界。
 - 唯一全景施工计划：本文件 `tasks/implementation/MAB/PLAN.md`。
 - 当前状态镜像：根目录 `CURRENT.md`。
 - 任务导航：`tasks/implementation/MAB/AUTHORITY_INDEX.md`。

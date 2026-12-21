@@ -65,6 +65,8 @@ MAB-ENG-01历史交接书仅作为2026-11-02历史材料，效力见AUTHORITY_IN
 
 ## 6. 按需资料
 
+- 跨开发工具接续按需定位 `.agents/skills/mohen-dev-continuation/SKILL.md`，仅用于已授权的工程任务。STC-06 本地读取与同步适用§2首段。
+
 - `tasks/implementation/MAB/OWNER_WORKING_AGREEMENT.md`：需要确认Owner协作、汇报或本机环境约定时读取；不改变PLAN。
 - `tasks/implementation/MAB/ENGINEERING_HANDOFF_CURRENT.md`：仅在执行平台/宿主/环境切换或专用交接时读取。
 - `tasks/implementation/MAB/target-diff.csv`：需要定位工程目标与代码路径差异时读取。

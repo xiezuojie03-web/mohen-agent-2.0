@@ -597,3 +597,7 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 
 - 基线 `50c15b34bb083ecdd791dbd2a9dac833b7bc5b24`。CI 50723886236 提示 NO_CROSS_TOOL_AUTHORITY 与 PLAN_RUNTIME_SCOPE_MISSING。与初始 main `9b2a6c47ff1c51349a0520e1419cfda53178ac9b` 比对确认原索引、协议、计划已缺对应显式表达。依 OWNERSHIP_MAP 和 AGENTS 的现行分工，定点补回 MHKA 导航、单写入和 M8 运行边界，保持原阶段、交付范围和准入不变。未改检查器、架构定义或工程代码。
 - 使用原始检查器和实际6份 MHKA、5份归档与归档清单在临时目录复现两项报错，定点补回后得到 MHKA_AUTHORITY_ROUTE_PASS。提交后完整 CI 独立记录。
+
+### STC06-HANDOFF-01｜本地开发方法按需指向
+
+- 基线 `b91fed8ad7142962a5d4b43164c0a234e3bea573`，CI 50724033609 的 MHKA 路由已通过，下一项静态检查提示 AGENTS 与 PLAN 缺少既有开发方法的唯一路径。初始 main 同样缺失。按 OWNERSHIP_MAP 补回两处按需导航，保留 STC-06 本地读取例外。临时目录用原检查器复现并确认 MHKA 与开发方法两项检查通过。无新增必读或产品能力，未改 CI 或检查器。
