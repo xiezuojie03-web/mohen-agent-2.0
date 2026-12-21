@@ -70,15 +70,16 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  expect(body.missing_requirements).toEqual(['REAL_PROVIDER_UNAVAILABLE']);
  expect(requestBody).toMatchObject({prompt,project_id:project.project_id});
  expect(requestBody.idempotency_key).toMatch(/^[a-f0-9-]{36}$/);
- // 临时诊断：等 UI 稳定后打印委托入口/回执/URL，区分"产品缺陷"与"测试定位器/时序"。
- await page.waitForTimeout(1500);
+ // 临时诊断：等 UI 稳定后打印委托相关文本，区分"产品缺陷"与"测试定位器/时序"。
+ await page.waitForTimeout(2000);
+ const diagBody=await page.locator('body').innerText();
  console.log('DIAG_ST01 status=',body.status,'ok=',body.ok,'url=',page.url(),
-   'inputVal=',JSON.stringify(await page.getByLabel('创作委托：想做什么',{exact:true}).inputValue().catch(()=>'<missing>')),
-   'receiptCount=',await page.locator('.studio__receipt').count(),
-   'receiptText=',JSON.stringify(await page.locator('.studio__receipt').allInnerTexts()),
-   'starters=',await page.locator('.studio__starters').count(),
-   'pauseText=',(await page.locator('body').innerText()).includes('研究暂停'),
-   'sendBtn=',await page.getByRole('button',{name:'提交委托',exact:true}).count());
+   'hasReceiptLabel=',diagBody.includes('当前委托回执'),
+   'hasSaved=',diagBody.includes('委托已保存'),
+   'hasPause=',diagBody.includes('研究暂停'),
+   'hasModelGap=',diagBody.includes('研究模型尚未接通'),
+   'hasContinue=',diagBody.includes('继续研究'),
+   'delegationSnippet=',JSON.stringify(diagBody.slice(0,600)));
  await expect(page.getByText('委托已保存，研究暂停，尚未完成。',{exact:false})).toBeVisible();
  await expect(page.getByText('研究模型尚未接通',{exact:false})).toBeVisible();
  await expect(page.getByRole('button',{name:'继续研究',exact:true})).toBeEnabled();
