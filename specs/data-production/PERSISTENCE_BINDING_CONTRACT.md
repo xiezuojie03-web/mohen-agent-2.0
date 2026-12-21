@@ -82,6 +82,8 @@ DB与对象存储不共享事务：先元数据`PENDING`→上传不可变对象
 - G收藏札记：PersonalSave/Collection/ActionNote/Tag属于个人域；Studio Project内research_collection/reading_note仍属项目资产，不能共用真源。
 - H Agent与授权：AgentSuggestion、AgentActionReceipt、PersonalDataGrant、ConsentRevocation分属建议/受托回执/授权/撤回语义；授权唯一语义由SECURITY_ACCESS定义，持久化层只绑定字段、版本、审计和撤回状态。
 
+**个人数据生命周期绑定（继承B3 §11.7.12—§11.7.13）：** Preference继续绑定既有Personal Preference真源，不因MOH-005增加第二Store/独立表；账号级偏好与工作面/会话临时覆盖须在持久化语义上区分，临时覆盖不得覆盖账号级默认值。导出任务/临时文件/下载凭据/回执（如后续工程确需持久化）必须绑定唯一Principal、范围与策略快照、源Revision、完整性信息、创建/到期/撤销状态及最小审计；默认下载有效期7天，提前撤销或到期后触发临时副本和凭据清理。删除请求/回执须绑定Principal、范围快照、依赖清理状态、Reference/Copy类别、Grant撤权状态、缓存/派生副本、LegalHold/RetentionHold和保留原因；不得以无差别级联删除源工作面对象、其他Owner资产或证据链。以上为逻辑持久化约束，不预设表名/字段或授权新增Schema/Migration。
+
 不得因为A—H对象目录而创建八张表或将个人对象写入L0—L5知识层、13类Studio资产或Admin治理记录。可按聚合边界存储，但每类对象须保持Owner、生命周期、隐私和删除/导出策略可区分。
 
 ### 6.2 EXP八类对象与事件
