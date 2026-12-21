@@ -36,12 +36,12 @@ MAB第五步第三阶段已完成40个第二阶段工作包的AI辅助独立技�
 | HOLD | 2 | 受影响动作/依据仍需保留HOLD；不改写第二阶段工作包原状态 |
 | 合计 | 40 | 逐包全部形成独立AI复核记录 |
 
-**两项HOLD：**
+**两项工作包级AI复核HOLD：**
 
 1. **WP-G1-01｜REV-G1-01-01：** beat-order排序写入与投稿入口沿用旧roles[] Operator跨Owner旁路；对象Owner、ACTIVE Membership及有效动作范围Grant未在相关调用链充分证明。仅受影响排序写入/投稿动作HOLD。不是对匿名可访问或已发生数据泄露的断言。
 2. **WP-G1-04｜REV-G1-04-01：** Task status/events/resume入口存在旧roles[] Operator跨Owner旁路，缺对象级授权与服务层可信主体校验。仅受影响Task状态/事件读取及恢复动作HOLD，不扩大为整个G1或G1—G7阻断。
 
-两项HOLD存在共同的旧角色授权根因，但具体路由、对象、动作和验收用例不同，必须保留各自记录；G7-02平台身份问题仍按308策略第6类生产证据HOLD处理，不自动转为六项能力的工程整改准入。
+两项HOLD存在共同的旧角色授权根因，但具体路由、对象、动作和验收用例不同，必须保留各自记录；G7-02平台身份问题仍按308策略第6类生产证据HOLD处理，不自动转为六项能力的工程整改准入。\n\n**其他动作级/子系统HOLD（不增加工作包级AI复核HOLD数量）：** WP-G3-01 REV-G3-01-01：Studio WATCH资格路径仅依赖current_valid，未证明valid_until/当前QualificationReader；该分支保持HOLD，当前6条PublishedPointer无匹配watch consumer资格记录，不得视为6件可公开消费作品。WP-G7-06生产部署源包安全子状态HOLD/NOT_READY；源包包含敏感路径已确认，但公开可达性、Secret有效性、Function bundle及完整文件树未验证。G7-02六项能力第6类生产证据HOLD、G7-01 Migration来源未决、G7-03生产权限未重验、G7-04字节/SHA/备份未重验、G7-05生产身份未验证均按原工作包记录保留。
 
 ## 3. 3.1设计增量综合清单
 
@@ -90,9 +90,9 @@ MAB第五步第三阶段已完成40个第二阶段工作包的AI辅助独立技�
 
 没有发现需要新增能力ID、Mapping、第二数据真源或平行服务/状态机的证据。跨组关系的设计和责任映射已明确，不代表Live接口、生产权限、数据或E2E已通过。
 
-## 6. Owner需要明确接受或修改的产品提案
+## 6. Owner需要明确接受或修改的产品/授权提案
 
-### 6.1 MOH-005｜个人偏好
+### 6.1 PersonalDataGrant授权政策｜WP-G6-01\n\n第三阶段WP-G6-01记录明确列出Owner待决事项：\n\n- Grant授权粒度；\n- 默认期限；\n- purpose/受托方注册政策的正式签认。\n\n现有默认DENY继续有效；REQUESTED不等于ACTIVE，Agent/Provider不得在授权策略未明确时读取个人数据。该事项属于Personal数据授权政策选择，不是由AI替Owner决定的技术实现。\n\n### 6.2 MOH-005｜个人偏好
 
 B3 §11.7.12状态为PROPOSED / OWNER_ACCEPTANCE_REQUIRED。需由Owner接受或修改：
 
@@ -103,7 +103,7 @@ B3 §11.7.12状态为PROPOSED / OWNER_ACCEPTANCE_REQUIRED。需由Owner接受或
 
 未正式接受前不得持久化或实施。不得由Agent根据浏览行为推断用户偏好。
 
-### 6.2 PER-022/PER-023｜用户本人数据导出与删除
+### 6.3 PER-022/PER-023｜用户本人数据导出与删除
 
 B3 §11.7.13状态为PROPOSED / OWNER_ACCEPTANCE_REQUIRED。需由Owner接受或修改：
 
@@ -114,7 +114,7 @@ B3 §11.7.13状态为PROPOSED / OWNER_ACCEPTANCE_REQUIRED。需由Owner接受或
 - LegalHold的授权主体、触发和解除规则；
 - 备份清理窗口及审计/Receipt最小保留范围和期限。
 
-既有MAB-OWNER-PD-20261216-01不等于对上述全部细节的正式接受。未接受前PER-022/PER-023不得工程实施或生产操作。
+既有MAB-OWNER-PD-20261216-01不等于对上述全部细节的正式接受。未接受前PER-022/PER-023不得工程实施或生产操作。\n\n### 6.4 后续安全/部署授权事项（不等于本轮授权）\n\nWP-G7-06还记录了后续独立安全/部署处置前需要明确的授权事项：\n\n- Credential Owner确认进入CLI源包的凭据是否仍有效；如需轮换，必须单独授权并形成回执。项目Owner不自动等于每个Credential Owner。\n- 清洁部署源包整改：扩展过滤/allowlist、隔离staging、完整Manifest、部署后完整文件树回读；由部署/安全专业责任方提出实施方案并取得适当授权。\n- 是否要求Production额外Password/SSO/IP保护，属于Owner发布/安全政策决定；现有配置事实不自动产生修改授权。\n\n以上事项不属于本轮审查/材料准备授权范围，不得据此读取Secret、GET敏感路径、修改配置或部署。
 
 ### 6.3 不属于Owner产品选择题的事项
 
