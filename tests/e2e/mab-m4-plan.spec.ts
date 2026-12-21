@@ -139,7 +139,9 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  const restoreRow=page.locator('.studio__rename').filter({hasText:projectTitle});
  await restoreRow.getByRole('button',{name:'继续',exact:true}).click();
  await expect(page.getByText(prompt,{exact:true})).toBeVisible();
- await expect(page.getByText('已从受授权的持久任务恢复',{exact:false})).toBeVisible();
+ // 定位器跟当前真实界面：持久任务恢复后，委托回执显示「已恢复这份研究任务的原始问题。」
+ // （StudioWorkbench.tsx:357 的 delegation.judgement），而非旧提示文案「已从受授权的持久任务恢复」。
+ await expect(page.getByText('已恢复这份研究任务的原始问题',{exact:false})).toBeVisible();
  // HOLD 任务不得申请生产：当前界面该按钮仍渲染但禁用（无 BOUND 原件 + 任务暂停），
  // 行为语义由下方 production/resume 的 409 断言再次确认。
  await expect(page.getByRole('button',{name:'申请进入 D00—D05'})).toBeDisabled();
