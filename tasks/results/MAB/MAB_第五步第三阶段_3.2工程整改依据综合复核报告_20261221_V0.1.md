@@ -56,3 +56,26 @@
 跨组共享对象、上下游责任、接口/数据/状态流、权限边界、证据限制传递及验收判据已形成可追溯的综合映射。未发现需要新增能力ID、平行数据真源、第二状态机或重分配STC-01—05专业责任的证据。
 
 **3.3状态：PASS_WITH_LIMITATIONS。** 仍存在明确的对象级HOLD、生产/权限/部署证据限制和Owner待决事项；它们已被定位并传递，不得写成“跨组所有工程关系已运行通过”。
+
+
+## 6. 40包逐包问题ID与综合条目追溯索引
+
+以下索引将第三阶段逐包记录中的REV编号映射到本报告R-01—R-13综合条目；没有REV编号的工作包仍以其完整复核记录为证据，不因未编号而遗漏。
+
+| 综合条目 | 第三阶段问题ID/逐包来源 |
+|---|---|
+| R-01 身份与对象级授权 | WP-G1-01 REV-G1-01-01；WP-G1-04 REV-G1-04-01；WP-G4-04 REV-G4-04-05/06；WP-G7-02 REV-G7-02-01/02 |
+| R-02 ResearchTask/U0/Checkpoint/Event | WP-G1-03 REV-G1-03-01；WP-G1-04 REV-G1-04-01；WP-G1-06/G1-09继承REV-G1-04-01；WP-G4-04 REV-G4-04-05/06 |
+| R-03 DirectorPlan/WorkRevision/正式发布 | WP-G1G2-02 REV-G1G2-02-01/02/03；WP-G1-02、WP-G1-08、WP-G1-10完整记录作为对应设计/工程边界证据 |
+| R-04 Asset/Source/Original/Rights | WP-G1-07 REV-G1-07-01；WP-G3-03、WP-G1-05/07/10完整记录；WP-G7-04 REV-G7-04-01—07 |
+| R-05 WorkRevision/Publication/WATCH精确消费 | WP-G1G2-02 REV-G1G2-02-01/02/03；WP-G3-01 REV-G3-01-01/02；WP-G1-08、WP-G1-10完整记录 |
+| R-06 WATCH Session/媒资/跨面Adapter | WP-G3-01—05全部复核记录；其中WP-G3-01 REV-G3-01-01/02；其余无独立REV编号的接口/状态限制以原记录为准 |
+| R-07 HOME Feed/Host/Session/Search/Notification | WP-G4-01 REV-G4-01-01—05；WP-G4-02 REV-G4-02-01—05；WP-G4-03 REV-G4-03-01—05；WP-G4-04 REV-G4-04-01—06；WP-G4-05 REV-G4-05-01—06；WP-G4-06 REV-G4-06-01—03 |
+| R-08 EXP检索/关系/空间/Session/Trail | WP-G5-01 REV-G5-01-01—07；WP-G5-02 REV-G5-02-01—06；WP-G5-03 REV-G5-03-01—05；WP-G5-04 REV-G5-04-01—05；WP-G5-05 REV-G5-05-01—07 |
+| R-09 Personal授权/对象/Resume/Journey | WP-G6-01 REV-G6-01-01—06；WP-G6-02 REV-G6-02-01—06；WP-G6-03 REV-G6-03-01—06；WP-G6-04 REV-G6-04-01—06；WP-G6-05 REV-G6-05-01—06；WP-G6-06 REV-G6-06-01—05；WP-G6-07 REV-G6-07-01—05 |
+| R-10 Migration/Schema/RLS/GRANT/Function ACL | WP-G7-01 REV-G7-01-01—05；WP-G7-02 REV-G7-02-01—06；WP-G7-03 REV-G7-03-01—06 |
+| R-11 Storage/备份恢复 | WP-G7-04 REV-G7-04-01—07；WP-G1-05/07/10、WP-G3-03的来源/媒资依赖记录 |
+| R-12 Runtime/Cloud Executor | WP-G7-05 REV-G7-05-01—07；WP-G7-03 REV-G7-03-06身份先行依赖 |
+| R-13 Vercel CLI部署源包 | WP-G7-06 REV-G7-06-01—07 |
+
+**说明：** REV编号用于定位独立复核发现，不代表13个综合条目均为新增能力或已授权施工任务。逐包记录中的PASS_WITH_LIMITATIONS、HOLD、NOT_VERIFIED、NOT_RUN、DEFER及生产历史快照语义原样有效；本索引不覆盖、不改写逐包结论。
