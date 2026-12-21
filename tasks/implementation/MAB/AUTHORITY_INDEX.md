@@ -114,7 +114,7 @@
 
 **当前生产证据：** 2026-12-20 17:54（UTC+8）Supabase生产只读核验事实见WP-G1-08 V0.4、G2 V0.4、组级审查V0.4及准出矩阵V2.3。未将只读事实解释为工程PASS。
 
-**当前状态：** 第二阶段40/40工作包完成；G7-02策略边界纠偏、ADM-030引用修正及B3 V1.69六包继承核对已完成，见第二阶段全局报告V0.3。Owner于2026-12-21明确单人运作最高原则及第三阶段“AI辅助独立技术复核 + Owner最终验收”机制；此前以缺少具名第二自然人Reviewer为由判定BLOCKED的结论已纠正。第三阶段已正式启动；40包总台账已建立，当前30/40有独立AI复核记录（2 HOLD、28 PASS_WITH_LIMITATIONS），WP-G1-01意见HOLD（REV-G1-01-01，排序/投稿路由Operator跨Owner权限旁路），其余39包待逐项复核。Owner最终验收尚未提交。机制依据见MHKA-00 §1.1、SECURITY_ACCESS_CONTRACT §14.3.2、PLAN V6.22 §4.2—§4.3及TASK_EXECUTION_PROTOCOL §7。
+**当前状态：** 第二阶段40/40工作包完成；G7-02策略边界纠偏、ADM-030引用修正及B3 V1.69六包继承核对已完成，见第二阶段全局报告V0.3。Owner于2026-12-21明确单人运作最高原则及第三阶段“AI辅助独立技术复核 + Owner最终验收”机制；此前以缺少具名第二自然人Reviewer为由判定BLOCKED的结论已纠正。第三阶段已正式启动；40包总台账已建立，当前31/40有独立AI复核记录（2 HOLD、29 PASS_WITH_LIMITATIONS），WP-G1-01意见HOLD（REV-G1-01-01，排序/投稿路由Operator跨Owner权限旁路），其余39包待逐项复核。Owner最终验收尚未提交。机制依据见MHKA-00 §1.1、SECURITY_ACCESS_CONTRACT §14.3.2、PLAN V6.22 §4.2—§4.3及TASK_EXECUTION_PROTOCOL §7。
 
 **阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.22 §4.2及成果标准V1.4 §10.2/§10.7。
 
@@ -187,3 +187,5 @@
 - **WP-G6-02第三阶段AI辅助独立技术复核记录：** `tasks/results/MAB/MAB_第五步第三阶段_WP-G6-02_AI辅助独立技术复核记录_20261221_V0.1.md`；PASS_WITH_LIMITATIONS；Personal概览/札记/Profile/Preference差异已独立核验；PER-019/020分类7 HOLD、MOH-005 Owner提案状态保留。
 
 - **WP-G6-03第三阶段AI辅助独立技术复核记录：** `tasks/results/MAB/MAB_第五步第三阶段_WP-G6-03_AI辅助独立技术复核记录_20261221_V0.1.md`；PASS_WITH_LIMITATIONS；PER-004—PER-007设计/Live结构/服务未接入边界已独立核验；不将点击/停留/观看推断为兴趣。
+
+- **WP-G6-04第三阶段AI辅助独立技术复核记录：** `tasks/results/MAB/MAB_第五步第三阶段_WP-G6-04_AI辅助独立技术复核记录_20261221_V0.1.md`；PASS_WITH_LIMITATIONS；Personal Resume/EXP/WATCH/Studio来源Checkpoint及Owner-only恢复边界已独立核验；PER-025分类7保留。

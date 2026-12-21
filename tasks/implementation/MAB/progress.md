@@ -430,3 +430,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-03_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为30/40，结论2 HOLD、28 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读复核；未生成/确认/拒绝/隐藏兴趣候选，未运行生产E2E；未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署；未新增兴趣表/API/Mapping/第二真源；未创建STC任务或交付/派工/施工。
 - 下一工作包：WP-G6-04；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G6-04独立技术复核
+
+- 起始main HEAD：`78a084de654f0a5650c6090fe2f387d461345e8c`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G6-04报告（Blob `7843f9cbf3d926386133d8bc9aa56b6ece0051c2`）、B3 V1.69 §11.7.4/§11.7.5/§11.7.7/§11.7.8/§11.7.11、API_TOOL/PERSISTENCE/SECURITY合同、Personal LiveResumePanel/PersonalSpaceWorkbench、EXP Session Routes、WATCH Session Route、Studio Resume Route/studio-research/guardRoute及Personal Objects Repository。
+- 独立结论：WP-G6-04 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认Personal Resume UI仅HOLD，无服务/Repository/API；EXP只有Owner Session/origin_snapshot，不是Checkpoint；WATCH代码要求Owner+Work+Revision，但生产Schema缺列仅继承第二阶段历史读数、本轮未重验；Studio Resume Route未传ownerOnly=true，guardRoute默认Operator分支，resumeResearchTask普通查询无Owner条件，不能作为Personal Owner-only恢复适配器。
+- 本轮未连接Supabase/未查询生产WATCH/EXP/Studio/Personal数据或Migration Ledger；PER-025分类7不准入；不执行Resume或跨面恢复。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-04_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为31/40，结论2 HOLD、29 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核；未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署；未新建Resume API/Schema/Source Registry；未创建STC任务或交付/派工/施工。
+- 下一工作包：WP-G6-05；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
