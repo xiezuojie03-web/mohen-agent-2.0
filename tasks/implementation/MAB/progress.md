@@ -309,3 +309,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-03_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为19/40，结论2 HOLD、17 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读复核；未修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/部署，未运行测试/E2E，未创建Project/ResearchTask或生产数据；未改变PD-05/GL-013决定；未创建STC任务或交付/派工/施工。
 - 下一工作包：WP-G4-04；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G4-04独立技术复核
+
+- 起始main HEAD：`0fd5bca0ae54731331a648725677234bc9a558fb`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G4-04报告（Blob `78533583c44d6e65aa77964031e8ea8cf9fdcb93`）、B3 V1.69 §2.2—§2.5/C-06/§13.6.1、EXPERIENCE/AGENT/AGENT_PROFESSIONAL_CAPABILITIES/PERSISTENCE专业合同，以及唯一Root Host、Host Provider/UI、六个Adapter、M5 Task/Events/ExecutionReceipt Repository、status/events Route、guard/ownership/session。
+- 独立结论：WP-G4-04 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认唯一Host结构存在；Live Host NOT_CONNECTED；六Adapter getAllowedActions均空、subscribeTaskState均为空退订；DemoSession/sessionStorage仅为Demo真源；M5 ResearchTask/ResearchEvent/Delegation/ExecutionReceipt/Checkpoint已存在并应复用。确认status Route仅no-store未private，events Route无private/no-store；guardRoute默认Operator role标签可跨Owner访问，getTaskEvents仅按task_id查询无Owner过滤。
+- P1-02/E-04未授权真实Runtime接线是后续工程运行限制，不构成本包MAB HOLD；未读取生产Task/ResearchEvent/账户/个人数据，未调用生产API，未运行E2E。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-04_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为20/40，结论2 HOLD、18 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核；未修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/生产数据/环境变量/Secret/部署；未创建STC任务或交付/派工/施工。
+- 下一工作包：WP-G4-05；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
