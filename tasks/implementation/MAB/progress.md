@@ -924,3 +924,17 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 修复：ST-01 首条断言改为 stage 1 HOLD 文案「研究仍在暂停：先继续原委托」+「研究委托仍处于暂停状态」status；保留「研究模型尚未接通」「继续研究 enabled」「外发同意 count=0」；「生成方案/提交审核 disabled」属 stage 2/4 不在 HOLD 当前 stage 1 渲染，其未越关语义由下方 checkpoint/research_events DB 断言（无 production_requested）完整覆盖。诊断日志全部清理。
 - 提交链：`785df50a`→`30c00385`(诊断)→`dee03d92`(增强诊断)→`2e2edf34`(文本诊断)→`f0da5c50`(最终修正并清理诊断)。最新推送 `f0da5c50` 触发复验，待 run 结果。
 - 经验：本机 HTTP 测试无法本地跑（无 Linux socket），诊断靠 CI 日志；`git credential fill` 须在前台取（后台非交互会话取空）；认证 API JSON 带空格，用 python 解析而非 grep 裸匹配。日志临时文件 `ci_j*.log/json` 已随进度清理。
+
+### 波次1·HTTP run #220—#221 与 ST-01 恢复态 stage 根因闭合
+- run #220（commit `508be021`，id `50774925803`）：**27 passed / 1 failed**。ST-01 失败点从 line 146 推进到 line 147（`exact:true`→`false` 生效，但 prompt 仍找不到）。
+- 一次性诊断（commit `0b7bb94c`，run #221，id `50776414627`）：在恢复流程后输出 `DIAG_ST01_RESTORE`，决定性证据：`receiptCount=0`、`hasPrompt=false`，但 body 已恢复任务（「研究任务 `0b10a365…` 已受理」「研究状态：暂停」「还缺：需要重新核对来源、权利和独立知识资格」），`errors=[]`。
+- 根因定性（**测试断言放错 stage，非产品缺陷**）：诊断 body 实为 **stage 1 研究面板**（01 委托 U0 已确认、02 研究 U1 依赖HOLD、正文「研究仍在暂停：先继续原委托」）。产品 `reopenProject` 恢复成功后自动停在 stage 1（`StudioWorkbench.tsx:1874`），而委托全文 prompt 与 judgement「已恢复这份研究任务的原始问题」只在 **stage 0 的「当前委托回执」**（`studio__receipt-brief`，line 1817）渲染；gaps 能从 stage 1 面板渲染（line 2000/2166）证明 `delegation` 已正确恢复。旧断言在 stage 1 找 stage 0 的 prompt/judgement，必然失败。
+- 修复：`38c96e4d` —— 恢复后先点 `getByRole('tab').filter({hasText:'委托'})` 切回 stage 0，断言 `委托：{prompt}` 回执 + judgement；再点 `研究` tab 回 stage 1，断言「申请进入 D00—D05」禁用 +「研究委托仍处于暂停状态」可见。移除诊断日志，保留 dialog 持续 accept 与异步等待。行为断言全部保留，均为恢复后真实可见信号。
+- 认证 API URL 教训：`API` 变量已含 `/actions`，查询 workflow runs 须用 `$BASE/workflows/...`，误写 `$API/actions/workflows/...` 会 404 空转。run 列表 total_count 221。
+- run #222（commit `38c96e4d`，id `50778411343`）：**27 passed / 1 failed**，但失败从 line 147 推进到 line 154，且变为 strict mode violation——prompt 精确匹配到 2 个元素（`<dd>` 项目概览标题 + `<p class=studio__receipt-brief>委托：…`）。这证明 stage 切换修复生效、委托全文已真实渲染，仅剩定位器不唯一。
+- 修复 `fd2258de`：line 154 改为 `page.locator('.studio__receipt-brief').filter({hasText:prompt})`，精确定位委托回执，语义更准（直接断言恢复的委托内容）。
+- run #223（commit `fd2258de`，id `50778922106`）：**27 passed / 1 failed**，prompt 回执 + judgement 断言均已通过，推进到 line 162「申请进入 D00—D05」`toBeDisabled()` → `element(s) not found`。根因：按钮文案随恢复态异步变化（`productionBusy`→「正在核对生产前提…」、`production`非空→「接收原件（D00）」、`StudioWorkbench.tsx:2082`），旧精确文案定位失效；该按钮始终 disabled（无 BOUND 原件 + 任务暂停），且"不得越关"语义由下方 production/resume 409 断言真实覆盖。
+- 修复 `027bcef6`：生产按钮改用文案正则定位断言 disabled——run #224（id `50779575003`）仍 27/1，元素不存在。查源码 `StudioWorkbench.tsx:2047`：生产申请表单（含 D00—D05 按钮）仅在 `currentResearch.status !== "hold"` 渲染，HOLD 时只渲染暂停状态 +「继续研究」。故"按钮禁用"断言本身错误——按钮根本不该出现。
+- 修复 `dcb52418`（最终）：HOLD 态断言改为「申请进入 D00—D05」`toHaveCount(0)` + 「研究委托仍处于暂停状态」可见 +「继续研究」可见，符合真实 UI 条件，配合下方 production/resume 409 完整覆盖"不得越关"语义。
+- **run #225 最终结果（commit `dcb52418`，id `50780289325`，https://github.com/xiezuojie03-web/mohen-agent-2.0/actions/runs/50780289325）：`28 passed / 0 failed`，conclusion=success，耗时 1.2m。原独立 HTTP 验收 21 通过/7 失败 → 28/28 全部通过。** 7 项修复全部落在测试准备/定位器/等待条件（WATCH 点作品卡片选中、Studio 委托 label、知识资产入口更名、ST-01 按真实 stage 切换与 HOLD 态呈现），全部行为断言保留，未改产品行为、未伪造通过。波次1 HTTP/Live 层复验完成。
+- 边界：28/28 为隔离合成实例的认证 HTTP + Chromium 真实浏览器结果；不等于生产/线上真人验收。四处代码缺陷与内容绑定修复、Batch-09 两项 Fixture、HTTP 7 项均已闭合；波次2—7 真实运行证据仍未开始，阶段C保持未关闭直至 Batch-20 适用验收并经 Owner 签收。

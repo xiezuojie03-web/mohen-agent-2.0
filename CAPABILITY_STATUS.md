@@ -34,7 +34,7 @@
 - 13类Asset真源、Revision/CAS/UseEvent、`origin_task_id` 快照透传、九动作权利词典（缺失一律unknown）已接线。（依据：STC-06 Batch-06）
 - 过期GateAudit应用层与数据库同判（`valid_until`过期不复用）；EXP可信上下文注入、裸字符串关系边降格为 `UNVERIFIED_STRING_EDGE`/`UNKNOWN`。（依据：STC-06 Batch-09、Batch-14）
 - 独立审计四处代码缺陷（Batch-09投稿资格SQL注释、Batch-13 HOME混合专题聚合、Batch-07导演方案读回一致性、Batch-04通知分页重试）已在源码层修复并有"原缺陷可复现、修复后通过"的隔离行为测试；正式发布链另修复四个业务函数残留的日历过期判断，改为委托权威 `current_qualification_is_valid`（内容绑定、不按日历过期）。证据：STC-06 Wave-1 progress 回执、`tests/unit/stc06-w1-*`、full-suite 1243 tests PASS、`pnpm -r typecheck` PASS。（依据：progress STC-06 Wave-1）
-- 上述修复仅为隔离库源码/行为层证据；从真实投稿入口、HTTP/Live层的复验尚未完成，不得据此宣称Live/Production能力通过。（依据：progress STC-06 Wave-1 遗留边界）
+- 上述修复已有隔离库源码/行为层证据，并在 CI 的认证 HTTP + Chromium 真实浏览器套件 run #225 达成 28/28（含从真实投稿入口走通的 ST-01 链路）；该结果属隔离合成实例，仍不等于生产/线上真人验收，不得据此宣称 Live/Production 能力通过。（依据：progress STC-06 Wave-1 回执）
 
 ### 1.6 交付与工程状态
 - MAB第五步完整依据已一次性交付STC-06；Batch-00—20均有执行回执；远程main已接收后续治理更新。
@@ -55,7 +55,7 @@
 > 以下状态以2026-12-21独立审计HEAD 7366f5e为基线；后续修复只有在新证据成立后才能更新。
 
 - **四处代码缺陷**：已在源码层修复并有隔离行为证据（见§1.5）；仍缺从真实投稿入口/HTTP层的复验，隔离测试不代替Live通过。
-- **认证HTTP验收**：独立套件21通过、7失败（Studio委托/研究启动1、WATCH消费/撤权/重验5、知识资产1）；需先对齐当前UI准备/定位步骤，再保留真实行为断言复验。当前本地环境缺 `MOHEN_TEST_PSQL`/`/workspace/` socket，记 DEFERRED_ENV，不得标通过或产品缺陷。Batch-09两项本地隔离Fixture失败（投稿资格/发布）已定点复核为代码回归（四个业务函数残留日历过期判断），已修复并复跑通过（mab-m5-formal-chain-wiring 4/4 + 内容绑定回归4项）。
+- **认证HTTP验收**：已闭合——独立套件原21通过/7失败，经定位器/等待条件修复（保留全部行为断言、未改产品行为）在 CI run #225（commit `dcb52418`）达成 **28 passed / 0 failed success**（隔离合成实例 + Chromium 真实浏览器）；本机 Windows 无 `/workspace/` socket 的 DEFERRED_ENV 已由 CI ubuntu-24.04 容器承担，非产品缺陷。此为隔离合成实例结果，不等于生产线上真人验收。Batch-09两项本地隔离Fixture失败（投稿资格/发布）已定点复核为代码回归（四个业务函数残留日历过期判断），已修复并复跑通过（mab-m5-formal-chain-wiring 4/4 + 内容绑定回归4项）。
 - **Host与跨面真实链**：Live Host曾固定为NOT_CONNECTED；C-01—C-08及R-01—R-13缺完整真实运行证据；40项Mapping需按Batch-20逐项关联当前修订与证据。
 - **同一真实作品闭环**：尚缺Creator、Project、Root、来源版本、Gate、WorkRevision、Pointer、Receipt、ReturnAnchor同链的完整集成/真实验证。
 - **环境与数据限制**：H-09（11张业务表RLS关闭）、H-04（WATCH会话迁移未入生产账）、GL-013、H-13/H-18、XWK-009及WP-G7-06源包安全HOLD等，按B3和原专业合同逐项处理；仅约束其真实影响动作。
