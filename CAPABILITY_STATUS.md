@@ -58,7 +58,7 @@
 - **认证HTTP验收**：已闭合——独立套件原21通过/7失败，经定位器/等待条件修复（保留全部行为断言、未改产品行为）在 CI run #225（commit `dcb52418`）达成 **28 passed / 0 failed success**（隔离合成实例 + Chromium 真实浏览器）；本机 Windows 无 `/workspace/` socket 的 DEFERRED_ENV 已由 CI ubuntu-24.04 容器承担，非产品缺陷。此为隔离合成实例结果，不等于生产线上真人验收。Batch-09两项本地隔离Fixture失败（投稿资格/发布）已定点复核为代码回归（四个业务函数残留日历过期判断），已修复并复跑通过（mab-m5-formal-chain-wiring 4/4 + 内容绑定回归4项）。
 - **Host与跨面真实链**：Live Host曾固定为NOT_CONNECTED；C-01—C-08及R-01—R-13缺完整真实运行证据；40项Mapping需按Batch-20逐项关联当前修订与证据。
 - **同一真实作品闭环**：尚缺Creator、Project、Root、来源版本、Gate、WorkRevision、Pointer、Receipt、ReturnAnchor同链的完整集成/真实验证。
-- **环境与数据限制**：H-09（11张业务表RLS关闭）、H-04（WATCH会话迁移未入生产账）、GL-013、H-13/H-18、XWK-009及WP-G7-06源包安全HOLD等，按B3和原专业合同逐项处理；仅约束其真实影响动作。
+- **环境与数据限制**：H-09（11张业务表RLS关闭）、H-04（WATCH会话迁移未入生产账）、GL-013、H-13/H-18、XWK-009及WP-G7-06源包安全HOLD等，按B3和原专业合同逐项处理；仅约束其真实影响动作。备份/还原/哈希已于 2026-12-21 当前时点刷新演练 PASS（生产自管 Schema 135 表逐表一致、dump SHA256 `ee4f9f1d…`、迁移账 50 条一致；证据 `tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261221.json`），可作为后续写生产动作的可回滚基线；不证明 Storage 对象字节/PITR/原地恢复。
 - **WATCH资格状态**：2026-12-21只读核查时6条历史PublishedPointer均无当前有效watch资格；这属于具体指针/资格数据状态，不代表G5独立签发能力缺失。不得直接将旧指针视为可消费作品或统一续签。
 
 ## 4. 仍需 Owner 保留权的唯一范围

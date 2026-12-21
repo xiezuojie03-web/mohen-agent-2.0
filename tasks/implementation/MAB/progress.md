@@ -938,3 +938,25 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 修复 `dcb52418`（最终）：HOLD 态断言改为「申请进入 D00—D05」`toHaveCount(0)` + 「研究委托仍处于暂停状态」可见 +「继续研究」可见，符合真实 UI 条件，配合下方 production/resume 409 完整覆盖"不得越关"语义。
 - **run #225 最终结果（commit `dcb52418`，id `50780289325`，https://github.com/xiezuojie03-web/mohen-agent-2.0/actions/runs/50780289325）：`28 passed / 0 failed`，conclusion=success，耗时 1.2m。原独立 HTTP 验收 21 通过/7 失败 → 28/28 全部通过。** 7 项修复全部落在测试准备/定位器/等待条件（WATCH 点作品卡片选中、Studio 委托 label、知识资产入口更名、ST-01 按真实 stage 切换与 HOLD 态呈现），全部行为断言保留，未改产品行为、未伪造通过。波次1 HTTP/Live 层复验完成。
 - 边界：28/28 为隔离合成实例的认证 HTTP + Chromium 真实浏览器结果；不等于生产/线上真人验收。四处代码缺陷与内容绑定修复、Batch-09 两项 Fixture、HTTP 7 项均已闭合；波次2—7 真实运行证据仍未开始，阶段C保持未关闭直至 Batch-20 适用验收并经 Owner 签收。
+
+### 波次2·真实环境与底座（STC-01）｜备份/还原/哈希当前时点证据刷新
+- 授权：OWNER_WORKING_AGREEMENT §6 持续专项授权（只读核验、备份/还原/哈希比对）；REMEDIATION §5.6 写生产前须完整备份+可验证还原+哈希凭证。本批纯只读导出生产 + 本机临时库还原，不写生产、不动 RLS/GRANT/Storage 对象字节、临时库用完即删。
+- 命令：`node scripts/backup-restore-drill.mjs --out tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261221.json`（生产自管 Schema pg_dump custom → 本机 PG18 临时库还原 → 135 表逐表行数/内容摘要 + 目录计数 + 迁移账比对）。
+- 结果：**BACKUP_RESTORE_DRILL_PASS**；135 表 prod/restored 全一致，mismatched=0/missing=0/extra=0，catalog diff={}，迁移账 50 条最新 `20261209140000` 两端 identical=true；dump 1,630,552 bytes，SHA256 `ee4f9f1d65c0c099ec1aed488ba9682a2da5961b8b9dd538bf90dc5178bfb141`。证据：`tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261221.json`。
+- 对比 12-09 演练（125 表 / 48 迁移 / dump 1,485,573B / SHA `da0ffa45…`）：本次 135 表 / 50 迁移，反映生产库真实增长；两次均 PASS，还原链可复现。
+- 关键事实：生产迁移账最新仍为 `20261209140000`——波次1新增 `20261221170000_stc06_content_bound_formal_chain.sql` 未进生产，符合其 `M5_STUDIO_AXIS_DB_ONLY` 定性（仅隔离库 Fixture 修复，不进生产链）。生产当前稳定、可完整还原，可作为后续写生产动作的可回滚基线。
+- 边界/限制（脚本 limits）：证明自管 Schema 结构+数据可从 dump 完整还原且逐表一致；不证明 Supabase 托管备份/PITR 保留周期（无 Management API 凭据，NOT_VERIFIED）、不证明 Storage 对象字节可还原（不在 DB dump 内）、不证明生产可原地恢复/灾难切换（须 Owner 授权）。未写生产/未迁移/未配权限/未部署/未读业务正文/未读个人数据/未打印凭据。
+- 下一动作：波次2剩余底座项（真实运行身份、DB权限、迁移来源、对象字节与SHA、干净部署包、唯一Host接入）逐项核对当前真实证据；已知限制（WP-G7-06 部署源包安全 HOLD、H-09 RLS、H-04 WATCH会话迁移、Storage 对象字节）按 CAPABILITY_STATUS/B3 判定，不照抄过期 HOLD、不擅自解除。
+
+#### 波次2·底座项逐项核对与准出结论（READ_ONLY）
+- 逐项真实证据（均为 12-20/12-21 当前版本、未过期，复用不重做）：
+  - 真实运行身份：WP-G7-02/05 已核——mohen_app_runtime NOLOGIN/NOBYPASSRLS、mohen_m5_worker_login LOGIN/NOINHERIT、Reviewer 专用 signer；未观察到 mohen_* 应用会话，实际运行连接身份以部署级为准（G7-05 READY_WITH_LIMITATIONS）。
+  - 数据库权限：WP-G7-03 已核——应用代码路径与 DB 函数路径分开，B3 §13.5.2 完整；生产修复不属 MAB，Cloud Control 最小写身份缺口由 G7-05 承接（READY_WITH_LIMITATIONS）。
+  - 迁移来源：WP-G7-01 未决（继承，不重开）；生产迁移账当前 50 条最新 `20261209140000`，波次1 `20261221170000` 未进生产（M5_STUDIO_AXIS_DB_ONLY 定性一致）。
+  - 对象字节与 SHA：WP-G7-04 已核——Bucket mohen-private-originals private/10MiB/versioning DISABLED；97 条 private_originals 中 8 对象与 DB key+size 匹配、83 verified 未匹配、6 pending 无对象；91 条 asset_revision refs 中仅 8 条有对象；8 对象仅 ETag 无 SHA metadata、未读字节。属已知真实限制，不在本批消除。
+  - 备份/恢复：本批当前时点演练 PASS（见上条）。
+  - 干净部署包：WP-G7-06 部署源包安全 HOLD——Vercel CLI 源包含 .secrets/.env/private-originals/backups 等本地忽略文件，与 GitHub commit tree（3411 项、仅 .env.example）不一致；未读文件内容、未做敏感路径 GET，公开可达性 NOT_VERIFIED。属真实安全限制，须专门部署源包清理动作（写/部署动作，不在只读波次2范围），不擅自解除。
+  - 唯一 Host 接入：WP-G4-04 已核——唯一 Host/六 Adapter/M5 任务链复用，不新增 Host/Agent/Task/Receipt/API/Schema；P1-02/E-04 仅限制 Live 工程接线（READY_WITH_LIMITATIONS）。
+- 准出结论：波次2「核实真实运行身份、数据库权限、迁移来源、对象字节与SHA、备份/恢复、干净部署包、唯一Host接入，每项有真实环境证据」——核实目标已达成（每项均有 G7/G4 当前正式证据 + 本批备份演练当前证据），限制项如实登记为对象级 HOLD/LIMITATION，不扩大为全局停工、不伪造消除。备份/恢复/哈希为当前时点新证据；其余复用未过期真实证据。
+- 边界：本批全程只读导出生产 + 本机临时库还原，未写生产/未迁移/未配权限/未改 Storage 对象字节/未部署/未读业务正文/未读个人数据/未打印凭据；未解除任何 HOLD、未关闭阶段C。
+- 下一动作：波次3 Studio真实生产（Batch-05—08，STC-03及所需STC-01/02依赖）——从持久 U0、合法来源/原件、研究启动、认识/导演、作品正文与 Revision 到可投稿的连续真实项目证据；写生产前须用本批备份基线、按对象备份/还原/哈希，未满足依赖只阻塞对应动作。

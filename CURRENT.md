@@ -27,6 +27,7 @@ STC-06波次1已施工、提交推送并全部复验通过：审计四处代码�
 ## 当前下一动作
 
 1. 波次1已准出：run #225=28 passed/0 failed success，HTTP 7项全部闭合（详见progress Wave-1回执），四处代码缺陷+Batch-09 Fixture+HTTP 7项均已复验通过。
-2. 波次2起按真实依赖连续推进：真实环境与底座（Batch-01—04）、Studio真实生产、Admin/WATCH发布消费、HOME/EXP、Personal/Host、全平台集成与Batch-20 Owner验收准备。
+2. 波次2已准出：真实环境与底座核实完成——备份/还原/哈希当前时点演练 PASS（生产自管Schema 135表逐表一致、dump SHA256 ee4f9f1d…、迁移账50条一致，证据 `tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261221.json`）；其余底座项复用 G7/G4 当前正式证据，限制项（迁移来源未决、Storage对象字节8匹配83未匹配、WP-G7-06部署源包安全HOLD、H-09 RLS、H-04 WATCH会话迁移）如实登记为对象级限制，不扩大停工、不伪造消除。备份基线已建立，可作后续写生产可回滚起点。
+3. 波次3起按真实依赖连续推进：Studio真实生产（Batch-05—08）、Admin/WATCH发布消费、HOME/EXP、Personal/Host、全平台集成与Batch-20 Owner验收准备；写生产前用波次2备份基线按对象备份/还原/哈希。
 3. 波次4完成后安排Owner受控线上核心闭环体验（检查点，非阶段C准出）。
 4. 每波按真实证据准出并更新progress/CAPABILITY_STATUS/本文件；阶段C保持未关闭，直至Batch-20适用验收完成并经Owner正式签收。
