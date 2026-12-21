@@ -389,7 +389,7 @@ MAB是STC-06进行中的专项，不是STC-06之外的独立阶段。STC-06负�
   - `tasks/results/MAB/MAB_第五步第三阶段_3.2工程整改依据综合复核报告_20261221_V0.1.md`
   - `tasks/results/MAB/MAB_第五步第三阶段_3.3跨组完整性核验报告_20261221_V0.1.md`
   - `tasks/results/MAB/MAB_第五步第三阶段_3.4_Owner最终验收准备材料_20261221_V0.1.md`
-- 第三阶段当前状态：READY_FOR_OWNER_REVIEW；Owner最终决定尚未作出。AI复核主体不冒充自然人Reviewer、专业Gate或Owner；2项HOLD、38项限制性通过及全部证据限制原样保留。
+- 第三阶段当前状态：READY_FOR_OWNER_REVIEW（技术审查已完成，当前仅等待Owner产品方向决策〔如有〕及下一步授权，不要求Owner复核技术内容）；AI复核主体不冒充自然人Reviewer、专业Gate或Owner；2项HOLD、38项限制性通过及全部证据限制原样保留。
 - MAB内不存在实际施工授权阶段；第二阶段、第三阶段均为设计与整改依据工作。Owner最终验收前不向STC正式交付、派工或施工。
 
 **当前执行任务：** 第三阶段审查与Owner验收材料准备已完成，当前唯一等待事项为Owner本人审阅并作出接受、退回、风险接受或保留限制的正式决定。Owner决定前不得宣布MAB第五步整体闭环，不得提前向STC-06交付；实际工程实施仍属于Owner验收及正式一次性交接之后的本地执行工作。
