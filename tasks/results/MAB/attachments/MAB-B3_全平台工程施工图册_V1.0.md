@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.69**
+- 内容版本：**V1.70**
 - 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.21（当前main权威；本册仅提供B3设计依据）
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.24（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - V1.22证据核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11历史起点；不代表当前main）
@@ -3010,53 +3010,49 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 
 ---
 
-##### 11.7.12 MOH-005｜静音与主动提示偏好（提案待Owner正式接受）
+##### 11.7.12 MOH-005｜声音输出与主动提示偏好（Owner决策已接受）
+ 
+**产品决策状态：OWNER_ACCEPTED｜依据：MAB-OWNER-PD-20261216-01 §PD-03。** 本节是现行产品约束；不得再将MOH-005整体标记为PROPOSED或OWNER_ACCEPTANCE_REQUIRED。产品行为已接受不代表Preference读写、跨设备同步或音频能力已实现。
 
-**状态：PROPOSED / OWNER_ACCEPTANCE_REQUIRED。** 本节仅补足现有Personal Preference域的产品语义缺口；在Owner正式接受默认值、作用范围和同步规则前，不构成工程实施授权。
+1. **唯一偏好真源：** 复用现有Personal Preference逻辑域及API_TOOL_CONTRACT §10.1、PERSISTENCE_BINDING_CONTRACT §6.1的既有定义。Preference是账号级偏好真源；不得建立第二套Preference Store、新表或未经既有合同核验的新API/Route。现有uiPreferences的dock/visibility/size/position仅为界面布局状态，不是声音/提示偏好。
+2. **作用层级：** 账号级设置构成长期默认偏好；工作面或会话级设置仅可形成当前工作面/会话的临时覆盖。临时覆盖不得静默回写或改变账号级长期偏好。离开相应工作面/会话后，不得将临时值伪装为新的账号默认值。
+3. **声音与提示分离：** `audio_muted`只控制音频输出；`proactive_hints_enabled`只控制非用户请求的主动提示。二者互不推导。静音不等于关闭视觉提示；关闭主动提示不阻断用户主动发起的对话、查询或任务响应。
+4. **提示类型控制：** 研究建议、一般主动提示、任务通知、审批通知、安全/权限/治理通知应按类型区分。用户可降低或关闭非必要研究建议和一般主动提示；普通静音或主动提示关闭不得屏蔽必须送达的安全、权限、治理及关键审批通知。必须送达类别的具体渠道和投递保障由通知/Host专业合同定义。
+5. **用户控制与追溯：** 偏好只能由用户明确设置；不得根据点击、停留、浏览、Agent判断或兴趣候选自动修改。偏好变更应可查看、可恢复，并记录作用范围及变更来源。
+6. **默认值边界：** Owner接受了账号级默认偏好及临时覆盖机制，但未在PD-03中指定`audio_muted`或`proactive_hints_enabled`的固定布尔默认值；不得把未指定值伪装成Owner已决定。具体初始值如需产品新增选择，应先检查既有产品默认配置；只有确实构成新产品行为选择时才提交Owner。
+7. **技术实现与验收：** 跨设备同步、并发冲突处理、版本/更新时间、失败回退和音频输出能力由API/Persistence/Host专业合同及工程验证定义，不属于本节新增Owner待决。未完成真实读写与同步验证前，局部muted/autoHint状态不得宣称已保存、已跨设备同步或跨会话生效；读写失败不得伪装成功。不得把关闭主动提示误作撤销PersonalDataGrant。
 
-1. **偏好分离：** `audio_muted`仅控制音频输出；`proactive_hints_enabled`仅控制非用户请求的主动提示。二者互不推导。静音不得被解释为隐藏所有视觉提示；关闭主动提示不得阻断用户主动发起的对话、查询或任务响应。
-2. **明确动作：** 两项偏好均只能由用户明确设置。不得根据点击、停留、浏览、Agent判断或兴趣候选自动改变偏好。
-3. **复用唯一域：** 复用API_TOOL_CONTRACT §10.1既有PersonalProfile/Preference逻辑对象；先检查现有服务能否承载，再确定接入。不得创建第二偏好Store、新表或未经复用核验的新Route。现有uiPreferences的dock/visibility/size/position继续作为界面布局状态，不等于声音/提示偏好。
-4. **临时状态：** 当前muted/autoHint等局部状态仅代表当前会话临时UI状态；在唯一Preference真源读写与跨设备同步未实现前，不得称为已保存、已同步或跨会话有效。
-5. **默认与同步待决：** 默认静音值、主动提示默认值、账号级或设备级作用范围、跨设备同步/冲突处理、未来音频能力范围均须由Owner正式确认。未确认前不冻结默认值、不实现持久化或主动音频输出；产品安全降级由既有Host/Experience合同承担。
-6. **验收：** 两个开关独立；用户主动动作可追溯；读写失败不伪装为保存成功；跨设备状态只来自唯一Personal Preference真源；不新增存储/API；不把关闭主动提示误作撤销PersonalDataGrant。
+##### 11.7.13 PER-022 / PER-023｜个人数据导出、删除与关系清理（Owner决策已接受）
 
-##### 11.7.13 PER-022 / PER-023｜个人数据导出、删除与关系清理（提案待Owner正式接受）
+**产品决策状态：OWNER_ACCEPTED｜依据：MAB-OWNER-PD-20261216-01 §PD-02、§PD-08。** 本节将个人数据导出与删除作为相互关联但操作独立的用户数据权利。不得再将已接受的权利、范围原则或PD-02明确参数标记为PROPOSED / OWNER_ACCEPTANCE_REQUIRED。尚未确定的技术保留参数和工程状态须单独标示，不得反向阻断已接受的用户权利。
 
-**状态：PROPOSED / OWNER_ACCEPTANCE_REQUIRED。** 本节补足个人数据权利合同的对象/流程/权限/异常恢复边界；导出范围、交付策略、删除范围、保留期限和LegalHold规则须经Owner正式接受后才进入工程实施。
+**一、个人数据导出（PER-022 / PD-02）**
 
-**一、用户本人数据导出（PER-022）**
-1. 由可信Session→Account→Principal确定唯一Owner；客户端不得指定其他principal_id/owner_user_id。
-2. 先向用户展示导出范围预览、数据类别、源Revision、排除项和原因；请求具备幂等request_id、范围快照和策略版本。
-3. 导出只包含该Principal拥有的Personal对象正文/元数据、用户明确拥有的Preference、Grant状态及必要个人操作记录；来源业务对象仅输出TypedRef@Revision和可公开来源摘要，不复制Studio/EXP/WATCH/Knowledge/World原件、他人数据或未授权内容。
-4. Manifest记录数据类别、范围、源Revision、生成时间、排除项及完整性摘要；缺失/撤权/不可读取对象必须显式列出。
-5. 只向同一Principal提供短时、可撤销、可审计的私有下载入口；成功/失败/过期/撤销均有Receipt，不使用公开URL或未经验证的第三方交付。
-6. 文件格式、交付通道、下载有效期、重试/取消和文件保留策略由Owner确认；本节不指定天数或默认格式。
+1. **权利与范围选择：** 用户可自主选择导出其有权导出的个人资料、个人成果、研究记录、对话/会话等数据类别；在导出前展示类别、范围、源Revision、排除项及排除原因。由可信Session→Account→Principal确定唯一请求主体，客户端不得指定或覆盖其他`principal_id/owner_user_id`。
+2. **格式与容器：** 导出包采用ZIP容器；按数据类型使用Markdown、JSON、CSV及合法可导出的原始文件格式。Manifest记录数据类别、范围、源Revision、生成时间、排除项/原因及完整性摘要。
+3. **权利排除：** 用户发起导出不自动授予其导出第三方原始资料、其他项目成员个人资料、Studio/EXP/WATCH/Knowledge/World源资产原件或其他受限/未授权内容的权利。对来源业务对象仅按既有权利输出TypedRef@Revision及可公开来源摘要；不得复制源原件、他人数据或未授权内容。
+4. **交付与有效期：** 仅向同一Principal提供私有、可撤销、可审计的下载入口，不使用公开URL或未经验证的第三方交付。默认下载链接有效期为**7天**；用户可提前撤销。法律、合同或安全要求更短时从其规定。
+5. **临时副本清理与审计：** 链接到期或撤销后，应清理临时导出副本；保留必要的最小化操作审计记录。若技术实现无法按期清理，必须如实报告并保持受限，不得假称已删除。成功、失败、过期、撤销均应有可追溯Receipt/审计记录。
+6. **工程状态：** 导出范围预览、权限复核、任务状态、文件完整性、失败重试/取消、到期/撤销处理、临时副本清理及审计均为设计要求；本节不表示Export API/Job、文件存储或下载服务已经实现。
 
-**二、用户本人数据删除与关系清理（PER-023）**
-1. 区分单对象删除、Personal Space数据删除、账户停用/注销、PersonalDataGrant撤权；不得混成一个动作。
-2. 执行前预览Personal自有对象、关系行、Preference、Grant、Resume/Journey引用、缓存/派生副本和保留审计范围。
-3. 删除前阻断新消费并撤销该Principal相关Grant；再按依赖顺序清理Personal关系、自有副本及可删除缓存，写入幂等DeletionReceipt。
-4. 只清理Personal Owner拥有的内容；Reference只解除关系，Copy删除独立Personal副本；Studio/EXP/WATCH/Knowledge/World源对象、其他Owner资产和项目原件不得由Personal删除。
-5. 最小审计、Receipt、争议/法律保留记录与用户正文分离；LegalHold/RetentionHold必须显式阻断并说明原因，不得宣称全部删除完成。
-6. 软删除、延迟硬清除、不可逆清除、保留期限、LegalHold权限、备份清理窗口、删除后恢复窗口及账户注销范围均须Owner确认；本节不设保留天数或自动硬删除期限。
-7. 完成回执分别报告Personal正文、关系、Grant、缓存/派生副本、审计/法定保留和源对象状态，不以单一success掩盖部分完成。
+**二、个人数据删除与关系清理（PER-023 / PD-08）**
 
-**三、Owner待决**
-- 导出类别及札记正文/Preference/Grant事件/操作历史是否包含；
-- 文件格式、交付通道、下载有效期、失败重试与文件保留；
-- 用户级删除是否包含账户注销、Preference、Grant、Resume/Journey和派生副本；
-- 软删除/硬清除条件与期限；
-- LegalHold/RetentionHold授权主体、依据、解除条件；
-- 备份清理窗口、审计/Receipt最小保留范围与期限。
+1. **用户删除权与请求范围：** 用户有权删除其有权删除的个人数据。请求范围应区分收藏、个人上传资料、个人创作、单项资产、整个Personal空间及账户/账户注销；这些是可区分的请求对象，不得默认合并成一个无差别级联删除动作。
+2. **范围预览：** 执行前向用户展示将处理的Personal自有对象、关系行、Preference、Grant、Resume/Journey引用、缓存/索引/派生副本及可能保留的审计记录，说明影响和不能删除/暂缓处理的原因。
+3. **关系与依赖清理：** 按依赖顺序阻断待删除个人数据的新消费，处理相关Grant撤权，并清理该Principal拥有且可删除的Personal关系、自有副本、缓存/索引/派生副本，避免留下可继续访问的孤儿关系。删除请求、执行状态和回执应可幂等、可追溯；部分完成不得以单一success掩盖。
+4. **Reference与Copy：** 删除Reference只解除Personal侧关系，不删除源资产；删除Copy只处理独立Personal-owned副本。Studio/EXP/WATCH/Knowledge/World源对象、其他Owner资产、项目原件、证据链及发布指针不得因Personal删除而被无差别级联删除。
+5. **必要审计与保留例外：** 必须保留的审计记录应有明确法律、合同或安全依据，并尽可能最小化、去标识化；审计保留不得成为保留无关个人正文的借口。删除回执应区分已删除、等待备份周期清除、依据明确暂时保留及无法删除的具体原因/复核路径。
+6. **技术参数与合规实现：** 备份清理窗口、软删除后的延迟硬删除、不可逆清除条件、LegalHold/RetentionHold授权与解除、恢复窗口、审计/Receipt保留期限及账户注销的具体技术流程，依据适用法律和现有专业合同由Security/Persistence/DB专业责任方提出方案并验证。技术参数未验证不构成重新提请Owner确认删除权的理由；若专业核验发现确实新增了产品权利或政策选择，再单独提交。
+7. **工程状态：** 现有单对象软删除不等于用户级删除完成；本节不表示DeletionRequest/Job、跨对象清理、备份清除或生产删除已实现。未验证前不得对用户宣称删除已完整完成。
 
-**四、验收与不准入**
-- 导出/删除必须Owner-only、范围预览、幂等、审计、失败恢复；
-- 删除先阻断消费/撤权，再清理Personal关系/副本/缓存；
-- Reference/Copy/ResumeItem/源对象/审计记录分别处理；
-- 未获Owner接受前不实现、不导出、不删除；不新增Mapping、API、表、列、Migration、Storage Bucket或第二套数据权利平台。
+**三、导出与删除的共同约束**
 
-##### 11.7.14 XWK-007｜Studio→Personal Reference / Copy / Private Collection连接合同
+- 两项权利均限于当前可信Principal及其依法/依约可控制的数据；均须范围可见、权限检查、排除项说明、状态/回执和最小审计。
+- 导出是生成用户可取回的数据副本；删除是处理用户数据及其个人关系。导出成功不代表删除，删除/撤权也不代表源业务资产所有权转移。
+- PersonalDataGrant仅按SECURITY_ACCESS_CONTRACT §12.2控制Agent/Provider对个人数据的授权读取/处理，不替代用户本人导出/删除权利，也不替代源Project访问权。Grant的唯一语义Owner仍为SECURITY_ACCESS_CONTRACT。
+- 不新增第二套个人数据权利平台、Preference Store、Mapping、API、表、列、Migration或Storage Bucket；如专业核验确实证明现有服务不能承载，先形成最小差异依据并按既有授权治理。
+
+##### 11.7.14 XWK-007｜Studio→Personal Reference / Copy / Private Collection连接合同##### 11.7.14 XWK-007｜Studio→Personal Reference / Copy / Private Collection连接合同
 
 **依据：Owner正式决策MAB-OWNER-PD-20261216-01 §PD-06。** 本节将既有Owner决策定点整合进Personal唯一设计图册；XWK-007仍是跨工作面连接能力，不创建直接Mapping边或新的Mapping ID。
 
