@@ -4,11 +4,12 @@
 
 ## 当前断点
 
-本地HEAD `028cf3ab`（`git push origin main` 已完成）。当前线上部署 `mohen-agent-2-0-2cvfldhnx-napoles1.vercel.app`（Ready，别名 `mohen-agent-2-0.vercel.app`）。阶段C保持未关闭。
+本地HEAD `11962740`（docs 提交，`git push origin main` 已完成；波次4无代码改动，证据随本次 docs 提交记录）。当前线上部署 `mohen-agent-2-0-2cvfldhnx-napoles1.vercel.app`（Ready，别名 `mohen-agent-2-0.vercel.app`）。阶段C保持未关闭。
 
 - 波次1已准出：四处代码缺陷 + Batch-09两项Fixture失败 + 原HTTP 21通过/7失败（CI run #225 → 28 passed / 0 failed）已闭合；详见 progress STC-06 Wave-1。
 - 波次2已准出：备份/还原/哈希（`PRE_WAVE3` 与当前时点均 PASS）、运行身份/权限/迁移来源/对象字节/Host 等逐项核实并如实登记对象级限制；详见 progress STC-06 Wave-2 与写前段。
 - 波次3已产出连续真实生产链证据：对测试项目 `b62fa88e-50ba-4fb2-adb0-e72ef6173fe4`（已有 D00—D05 与 1 条 STORED_VERIFIED 原件）真实 HTTP 完成 research-read（snapshot_hash `7b0ad724…`，L0—L5 覆盖与 gaps）→ dispatch-authorizations（delegation `672012b7-5bb8-4461-b94d-896908a193fc`，6 条回执）→ director-plans（plan `a1750f0f-4224-479b-9a97-10d612d23548`）→ select（A，4 beats）→ works（`931d4ae0-ce89-4509-8cb8-d2d484cba730`）/ CAS 409 / revision 2（`0a5702a8-8f52-4e50-b6dd-4069f8270996`）→ submit **200 `formal:true`**；库内新增 plan G5 `d93d353e-7142-4706-bb50-a1e951cbed0d`、work_revision G5 `0ed57264-b81d-4a30-8fb5-910491f8122c`（机器签发独立登录）与 ST-08 提交快照 `f3eb5939-4bf0-3b85-90fb-20cd05b26488`。期间修复三处真实阻塞：四路由令牌TTL（`127fc79a`）、`mohen_gate_authority` 正文表读策略迁移 `20261221193500`（已应用生产，迁移账 51 条）、机器签发改专用低权限连接池并补齐评审器内容绑定（`028cf3ab`）。快照 `publication_eligible=false`、5 条 gaps（原件媒体权利四动作 unknown + 知识用途 production 非 publication），仅证明「Studio 生产→投稿快照」主链接通；G1-03 幂等/改约束、G1-05/G1-07/G1-09/G1-10 细项本波未全量重放，保留动作级待补证。详见 progress STC-06 Wave-3。
+- 波次4已准出（含对象级限制）：对同一作品 `931d4ae0-ce89-4509-8cb8-d2d484cba730`/修订 `0a5702a8-8f52-4e50-b6dd-4069f8270996` 真实 HTTP 完成独立 operator/reviewer 审核决定（负向 401/自审400/未裁决不可发布/display unknown 时 `publish_eligibility_hold`/重复批准幂等）→ 按 Owner 2026-11-24「批准公开」仅落库上海地名志·金泽 `display=allowed`（来源 `ecb7b3a3…`，其余三动作仍 unknown 入 gaps）→ 批准 → 发布 → WATCH 目录/detail/program/eligibility 可见（4 beats、media 0、无私有字段）→ 撤回 200 → 目录 0/detail 404/eligibility 不通过 → 撤回后重发 200 → 再撤 200 → 重复撤回幂等；库内 `editorial_decisions` 1 条（`df2bcf05…` APPROVED）、`publication_snapshots` 2 条（gaps 3：download/adapt/redistribute unknown）、`withdrawals` 2 条、studio 指针终态 0；同修订重复投稿幂等（快照 1→1），回滚事务诊断证实退回 `CHANGES_REQUESTED` 后 `publishable=false`、发布被拒 `PUBLISH_DECISION_REQUIRED`、同修订重提只返回原快照；发布侧 4 项与 WATCH 判据 4 场景负向经回滚事务诊断符合预期。生产对齐三项：迁移 `20261221170000`（内容绑定正式链，迁移账 **52 条**）、`published_pointers` ST09 §5 约束/触发器（`STC06_PROD_PUBLISHED_POINTERS_ST09_ALIGN_20261221.sql`）、ST08/ST09 四表 RLS 与函数/表 ACL 收回 PUBLIC EXECUTE（`STC06_PROD_ST08_ST09_ACL_RLS_ALIGN_20261221.sql`）；写前 `PRE_WAVE4`（dump SHA256 `25d324b7…`，51 条）与写后 `POST_WAVE4`（`f5c95b2d…`，52 条）备份/还原演练均 PASS。Batch-17 WATCH 会话/进度与 Personal 继续体验为对象级 HOLD（KAD1 隔离迁移未应用、前端未接线、生产表旧 3 列且 RLS 无策略；按 WAT-010 禁止真实写读，仅做不触碰该表的 7 项负向 HTTP）；WAT-020 私有媒资真实字节/错误哈希/越权为本作品 media 为空下的动作级未触发；ADM-008/WAT-021 证据 HOLD 继承。详见 progress STC-06 Wave-4。
 
 ## 有效依据
 
@@ -29,5 +30,5 @@
 1. 波次1已准出：run #225=28 passed/0 failed success，HTTP 7项全部闭合（详见progress Wave-1回执），四处代码缺陷+Batch-09 Fixture+HTTP 7项均已复验通过。
 2. 波次2已准出：真实环境与底座核实完成——备份/还原/哈希当前时点演练 PASS，写前 `PRE_WAVE3` PASS；其余底座项复用 G7/G4 当前正式证据，限制项如实登记为对象级限制，不扩大停工、不伪造消除。
 3. 波次3连续生产链主链已走通至提交快照（见当前断点与progress Wave-3）；未全量重放的 WP 细项记为动作级待补证，不宣称全部 WP 通过。
-4. 下一步进入波次4（Batch-09/16/17，Admin 审核、发布与撤回、WATCH 正式消费）：先基于 `PRE_WAVE3` 之后的真实写入刷新生产备份/还原基线，再沿同一作品 `931d4ae0…`/修订 `0a5702a8…` 做审核决定→发布→WATCH 消费→撤回拒绝；快照 5 条 gaps（媒体权利四动作 unknown、知识用途 production 非 publication）须按对象级真实依赖处理，不得绕过 Gate 或伪造可发布。
-5. 波次4完成后再安排Owner受控线上核心闭环体验（检查点，非阶段C准出）；每波按真实证据准出并更新progress/CAPABILITY_STATUS/本文件；阶段C保持未关闭，直至Batch-20适用验收完成并经Owner正式签收。
+4. 波次4已准出（含对象级限制，见当前断点与 progress STC-06 Wave-4）：同一作品审核决定→发布→WATCH 消费→撤回拒绝已在生产真实 HTTP 证实；Batch-17 WATCH 会话/进度与 Personal 继续体验为对象级 HOLD，WAT-020 私有媒资真实字节为动作级未触发，不得伪造。
+5. 下一步：安排 Owner 在受控线上环境体验 Studio→Admin→WATCH 核心闭环（产品体验检查点，非阶段 C 准出）；随后进入波次 5（HOME 与 EXP 真实体验，Batch-13—15/18）；每波按真实证据准出并更新 progress/CAPABILITY_STATUS/本文件；阶段 C 保持未关闭，直至 Batch-20 适用验收完成并经 Owner 正式签收。
