@@ -211,6 +211,10 @@ API-043、API-044 的目标 GET 不存在（同路径现有 POST 继续保留）
 
 当前API目录中GET /api/auth/me与GET /api/session/me仅返回认证账户、角色和会话状态；POST /api/auth/register仅创建认证账户；这些接口不是Personal Space个人资料/兴趣/旅程/收藏/Resume API。当前仓库未发现专属Personal Space领域Route。故本节列出的操作组是本代目标API合同，B1须先核验既有服务/Repository等价性；只有不存在等价能力时才冻结唯一HTTP路径并新增Route，不得为界面按钮机械地一项一接口。每个请求必须包含可信会话主体；客户端不得提交或覆盖principal_ref/owner_user_id作为归属依据。所有个人对象按Principal Owner隔离，源业务引用必须包含source_type、source_id及适用的source_revision/WorkRevision/ExploreSession版本。跨面恢复只传引用和最小恢复摘要，目标工作面重新核权。AgentSuggestion为候选，必须用户确认才成为正式兴趣/旅程节点；AgentActionReceipt记录受托动作，不代表用户同意或授权。个人数据默认私有；分享是单独、明确、可撤销的动作。
 
+**用户个人数据权利与偏好接口行为（继承B3 §11.7.12—§11.7.13）：** 既有Personal逻辑操作组还须覆盖用户本人数据导出请求/范围预览/状态/下载回执/撤销，以及个人数据删除请求/范围预览/状态/删除回执与部分完成原因；它们是逻辑操作要求，不代表当前已存在对应HTTP Route、ExportJob或DeletionJob。请求主体只能由可信Session→Account→Principal确定，客户端不得指定其他Principal。导出响应必须体现用户选择的类别、排除项/原因、ZIP包及各类文件格式、下载链接有效期（默认7天）、提前撤销和到期清理状态；不得返回第三方原始资料、他人数据或未授权源资产。删除响应须区分Personal自有正文、关系、Reference、Copy、Grant、缓存/派生副本、审计/LegalHold及源对象状态；Reference解除关系不删除源资产，Copy只处理独立Personal副本。API必须如实表达失败、部分完成、待备份清理和保留阻断，不得把请求受理或软删除响应伪装成全部删除完成。
+
+MOH-005沿用同一PersonalProfile/Preference逻辑对象：账号级偏好为长期默认值，工作面/会话级覆盖仅限临时上下文且不得反写账号偏好；声音静音、主动提示及各提示类型独立表达。API层负责可信主体、作用范围、版本/并发和状态读写；跨设备同步/冲突解决策略由专业合同定义。不得新增第二套Preference Store或因产品决策已接受而推断接口已经实现。PersonalDataGrant请求/查询/撤回继续引用SECURITY_ACCESS_CONTRACT §12.2，不在API层另立授权语义。
+
 ### 10.2 ProductLevel机器语义
 
 ProductLevel枚举为reader、explorer、creator，语义为产品能力上限。API响应可返回current_product_level、level_status及申请/审核回执；不得返回或解释为数据库role、ProjectMembership、GovernanceGrant、Operator/Reviewer或Gate资格。资源访问仍由SECURITY_ACCESS合同所列身份、对象Owner、项目、动作、purpose/scope和权利/资格策略判定。旧L1/L2/L3文案不得继续作为机器枚举；兼容层只允许显式映射和迁移，不能把旧值直接解释为知识层或授权。
