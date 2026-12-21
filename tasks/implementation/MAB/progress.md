@@ -543,3 +543,20 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G7-06_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为40/40，结论2 HOLD、38 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读Vercel metadata/部署路径与GitHub文件；未打开.env/.secrets/私有原件/备份/数据库页，未读取/解密Secret，未发起敏感路径GET，未执行部署/Promotion/Alias/环境变量/Secret/保护设置变更；未修改任何生产系统。
 - G1—G7全部40个适用工作包逐项AI辅助独立技术复核完成。下一步转入3.3跨组完整性核验与3.4 Owner验收准备；Owner最终验收门仍未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段3.1—3.4综合收敛与Owner验收准备
+
+- 本轮核验起点main HEAD：`219a26ab4fcfb44d09c8a888bdf2789af420660e`；先确认该SHA仍为当前main最新HEAD，再开始读取权威输入。
+- 入口文件：AGENTS.md、PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作正式裁决及独立审查机制定点修订、40包总台账、CURRENT、AUTHORITY_INDEX、progress。
+- 逐项读取40份第三阶段AI复核记录和40份对应第二阶段正式成果，并对照第二阶段全局报告V0.3、CP-5 V2.1、B3 V1.69及相关专业合同。
+- 3.1设计增量综合复核完成：PASS_WITH_LIMITATIONS；不新增平行规范、数据真源或状态机；MOH-005、PER-022/PER-023提案待Owner接受。
+- 3.2工程整改依据综合复核完成：PASS_WITH_LIMITATIONS；形成R-01—R-13共13个共享工程对象整改依据归并组；原问题ID、工程落点、专业责任、依赖、目标状态和验收判据保留。
+- 3.3跨组完整性核验完成：PASS_WITH_LIMITATIONS；核对G1—G7共享对象、主责/消费组、C-01—C-08源端/目标端、身份/权限/审批、数据/状态流、依赖、限制传播及重复/遗漏/矛盾/责任断裂。
+- 3.4 Owner最终验收材料准备完成；40/40工作包均纳入材料。Owner最终决定仍为PENDING_OWNER_DECISION；本轮未代替Owner接受、退回或风险接受。
+- 保留两项AI复核HOLD：WP-G1-01 REV-G1-01-01（排序/投稿对象级授权）；WP-G1-04 REV-G1-04-01（Task status/events/resume对象级授权）。WP-G7-06部署源包安全HOLD/NOT_READY及所有生产证据限制原样保留。
+- 重要证据边界：Vercel源包包含敏感路径已确认，但公开可达性、Secret有效性、Function bundle和完整文件树未验证；未读取Secret/私有原件/备份/个人内容/数据库敏感页，未发起敏感路径GET。
+- 正式新增成果：3.1、3.2、3.3、3.4四份报告；正式更新40包总台账、PLAN状态块、CURRENT、AUTHORITY_INDEX及本进度记录。
+- PLAN更新为V6.23，仅同步第三阶段完成状态与Owner等待点，不改变任务范围、顺序、阶段门、责任边界或生产安全约束。
+- 写回仅限审查文档；未修改生产代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/环境变量/Secret/部署/保护设置；未创建STC任务、未提前交付/派工/施工。
+- 当前停止点：READY_FOR_OWNER_REVIEW；等待Owner本人审阅并作出正式决定。MAB第五步整体尚未闭环，STC-06尚未接收。
