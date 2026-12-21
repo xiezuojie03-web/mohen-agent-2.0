@@ -51,6 +51,9 @@ export default async function ExplorePage({
     : returnKey
       ? perspectiveByKey(returnKey)
       : null;
+  // WP-G5-01：入口主题引用 = 显式 topic 参数，或 HOME 视角绑定的 topicKey；
+  // 只有两者都缺失时才为空（此时 Live 空间读取不冒充任何具体主题）。
+  const topicRef = topic ?? perspective?.topicKey ?? null;
 
   const trackPhase = phaseRaw != null && Number.isFinite(Number(phaseRaw)) ? Number(phaseRaw) : null;
 
@@ -80,6 +83,7 @@ export default async function ExplorePage({
           evidenceRefs: pickList(params.evidence),
           sourceRefs: pickList(params.source),
           trackPhase,
+          topicKey: topicRef,
         }
       : params.from === "watch"
         ? {
@@ -96,6 +100,7 @@ export default async function ExplorePage({
             evidenceRefs: null,
             sourceRefs: null,
             trackPhase: null,
+            topicKey: topicRef,
             returnPath: watchReturn,
           }
         : {
@@ -108,6 +113,7 @@ export default async function ExplorePage({
             evidenceRefs: null,
             sourceRefs: null,
             trackPhase: null,
+            topicKey: topicRef,
           };
 
   return <ExploreWorkbench origin={origin} />;

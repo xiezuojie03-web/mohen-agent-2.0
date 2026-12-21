@@ -32,7 +32,7 @@ import { isDemoMode } from "../lib/mohen/demo/demo-session";
 import { buildWatchHref } from "../../lib/watch-entry";
 import { linkForExpObject } from "../lib/watch/watch-demo-links";
 import ExploreSpatialPanel from "./ExploreSpatialPanel";
-import { deriveSpatialPanelState, type SpatialPanelState } from "../../lib/spatial-evidence-view";
+import { deriveSpatialPanelState, spatialEvidenceUrl, type SpatialPanelState } from "../../lib/spatial-evidence-view";
 import {
   notifyWorkfaceContextChange,
   registerWorkfaceAdapter,
@@ -53,6 +53,8 @@ export interface ExploreOrigin {
   evidenceRefs: string[] | null;
   sourceRefs: string[] | null;
   trackPhase: number | null;
+  /** WP-G5-01：入口主题键（typed ref），Live 空间/时间读取据此隔离，避免静默回退全局最新投影。 */
+  topicKey?: string | null;
   /** C-03：来自 WATCH 时的返回来处（仅接受 /watch 站内路径）。 */
   returnPath?: string | null;
 }
@@ -215,7 +217,7 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
     setLiveSpatial({ kind: "loading" });
     (async () => {
       try {
-        const response = await fetch("/api/explore/spatial", {
+        const response = await fetch(spatialEvidenceUrl(origin.topicKey), {
           headers: { accept: "application/json" },
           cache: "no-store",
         });
@@ -245,7 +247,7 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
     return () => {
       cancelled = true;
     };
-  }, [dataMode, liveSpatialNonce]);
+  }, [dataMode, liveSpatialNonce, origin.topicKey]);
 
   const retryLiveSearch = useCallback(() => {
     void runLiveSearch(liveQuery);
@@ -726,7 +728,9 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
         }
         evidence={
           <>
-            <p className="explore__section-title">空间证据 · GET /api/explore/spatial</p>
+            <p className="explore__section-title">
+              空间证据 · GET /api/explore/spatial{origin.topicKey ? ` · 主题 ${origin.topicKey}` : " · 未指定主题（全局只读投影）"}
+            </p>
             {liveSpatial.kind === "error" ? (
               <div className="explore__spatial-note explore__spatial-note--strong" role="status">
                 <p>

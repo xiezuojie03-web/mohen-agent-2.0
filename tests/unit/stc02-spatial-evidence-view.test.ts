@@ -121,3 +121,27 @@ describe("stc02 spatial-evidence-view labels", () => {
     assert.equal(describeStatusToken("SOMETHING_ELSE"), "SOMETHING_ELSE");
   });
 });
+
+// STC-06 Batch-14 WP-G5-01（REV-G5-01 Live主题隔离）：Live 空间读取按入口 topic 请求，编码不注入额外参数。
+import { spatialEvidenceUrl } from "../../apps/web/lib/spatial-evidence-view";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
+const srcOf = (rel: string): string => readFileSync(new URL(rel, `file://${repoRoot}/`), "utf8");
+
+describe("stc02 spatialEvidenceUrl topic isolation (WP-G5-01)", () => {
+  it("passes encoded topic when present; omits topic when absent", () => {
+    assert.equal(spatialEvidenceUrl("home-water-city"), "/api/explore/spatial?topic=home-water-city");
+    assert.equal(spatialEvidenceUrl(" 金泽 桥 "), `/api/explore/spatial?topic=${encodeURIComponent("金泽 桥")}`);
+    assert.equal(spatialEvidenceUrl(null), "/api/explore/spatial");
+    assert.equal(spatialEvidenceUrl(undefined), "/api/explore/spatial");
+    assert.equal(spatialEvidenceUrl("   "), "/api/explore/spatial");
+  });
+  it("Explore page passes topicKey and Workbench fetches via spatialEvidenceUrl (source contract)", () => {
+    const page = srcOf("apps/web/app/explore/page.tsx");
+    const wb = srcOf("apps/web/app/explore/ExploreWorkbench.tsx");
+    assert.match(page, /topicKey:\s*topicRef/);
+    assert.match(wb, /fetch\(spatialEvidenceUrl\(origin\.topicKey\)/);
+    assert.doesNotMatch(wb, /fetch\("\/api\/explore\/spatial"/);
+  });
+});

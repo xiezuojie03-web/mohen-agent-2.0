@@ -102,6 +102,12 @@ function toEvidenceView(raw: unknown): SpatialEvidenceView {
 
 const DEFAULT_GAP = "NO_HISTORICAL_SPACE_CLAIMS";
 
+/** WP-G5-01 主题隔离：Live 空间读取按入口主题传 topic；无主题才走全局只读投影（不冒充某主题结果）。 */
+export function spatialEvidenceUrl(topicKey: string | null | undefined): string {
+  const topic = typeof topicKey === "string" ? topicKey.trim().slice(0, 120) : "";
+  return topic ? `/api/explore/spatial?topic=${encodeURIComponent(topic)}` : "/api/explore/spatial";
+}
+
 export function deriveSpatialPanelState(payload: unknown): SpatialPanelState {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     return { kind: "service_unavailable" };
