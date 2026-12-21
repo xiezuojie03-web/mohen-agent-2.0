@@ -151,7 +151,8 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  // 验证 HOLD 呈现。两者都是被恢复状态在不同 stage 的真实可见信号，非源码存在。
  await page.waitForTimeout(1500);
  await page.getByRole('tab').filter({hasText:'委托'}).first().click();
- await expect(page.getByText(prompt,{exact:false})).toBeVisible({timeout:15000});
+ // 委托全文同时出现在项目概览 dd 与委托回执 p；精确定位回执，断言恢复的委托内容。
+ await expect(page.locator('.studio__receipt-brief').filter({hasText:prompt})).toBeVisible({timeout:15000});
  // 持久任务恢复后，委托回执显示「已恢复这份研究任务的原始问题。」
  // （StudioWorkbench.tsx:357 的 delegation.judgement），而非旧提示文案「已从受授权的持久任务恢复」。
  await expect(page.getByText('已恢复这份研究任务的原始问题',{exact:false})).toBeVisible();
