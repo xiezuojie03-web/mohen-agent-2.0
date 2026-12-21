@@ -498,3 +498,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G7-02_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为36/40，结论2 HOLD、34 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读复核；未读取Token/Secret，未创建/撤销Grant或凭证，未执行生产E2E；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/Provider/部署；未新增工程任务；未创建STC任务或交付/派工/施工。
 - 下一工作包：WP-G7-03；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G7-03独立技术复核
+
+- 起始main HEAD：`4bb856c57cb005d3f73461d76593c143a4644fac`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G7-03 V0.3报告（Blob `acabcc882037d1feaaa9eaa69f3dd4920c8fed91`）、B3 V1.69 §13.5.2、SECURITY合同、七个M5/控制/Personal Migration原文、Studio API/Repository调用链及当前main代码搜索。
+- 独立结论：WP-G7-03 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认Migration源码存在ENABLE/FORCE RLS、Policy、GRANT/REVOKE与SECURITY DEFINER不同组合；必须逐表逐函数核验。当前main GitHub搜索未找到五个生产目标函数定义；应用DirectorPlan路径写public.director_plans，formalSubmit路径调用persist_private_submission_snapshot；不得把API guard等同函数内Actor绑定。
+- 本轮未连接Supabase/未查询生产pg_class/pg_policies/pg_proc/pg_roles/有效权限/真实请求；第二阶段五表RLS/Policy/GRANT、五函数proacl/PUBLIC EXECUTE/Actor绑定差异仅继承历史快照，不作为本轮新鲜确认。WP-G7-05实际Runtime身份先行依赖保留；不执行生产权限修复。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G7-03_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为37/40，结论2 HOLD、35 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核；未执行SQL/权限变更/生产E2E；未修改代码/API/Schema/Migration/RLS/GRANT/Policy/函数/生产数据/部署；未新增权限服务/平行规范；未创建STC任务或交付/派工/施工。
+- 下一工作包：WP-G7-04；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
