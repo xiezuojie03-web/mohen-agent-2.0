@@ -592,3 +592,8 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 ### STC06-HANDOFF-01｜环境交接页入口修正
 
 - 基线 `9dd00a70a312db1a7c3e4b9aab4a90706f44e469`，交付提交31份文件均已回读并匹配 Blob。CI 50723763388 的 check-authority-routing.mjs 报 HANDOFF_NO_MHKA_DECISION。仅在 ENGINEERING_HANDOFF_CURRENT.md 恢复 AGENTS.md 入口及 MHKA-00—05 上位依据指向，保留 PLAN.md。未修改检查器、批次、授权或技术限制。修正随同一总包接收，CI 结果以本提交运行记录为准。
+
+### STC06-HANDOFF-01｜跨工具权威及投运边界核对
+
+- 基线 `50c15b34bb083ecdd791dbd2a9dac833b7bc5b24`。CI 50723886236 提示 NO_CROSS_TOOL_AUTHORITY 与 PLAN_RUNTIME_SCOPE_MISSING。与初始 main `9b2a6c47ff1c51349a0520e1419cfda53178ac9b` 比对确认原索引、协议、计划已缺对应显式表达。依 OWNERSHIP_MAP 和 AGENTS 的现行分工，定点补回 MHKA 导航、单写入和 M8 运行边界，保持原阶段、交付范围和准入不变。未改检查器、架构定义或工程代码。
+- 使用原始检查器和实际6份 MHKA、5份归档与归档清单在临时目录复现两项报错，定点补回后得到 MHKA_AUTHORITY_ROUTE_PASS。提交后完整 CI 独立记录。
