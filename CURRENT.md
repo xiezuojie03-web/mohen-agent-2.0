@@ -7,7 +7,7 @@
 
 ## 当前权威文件
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.25（本次仅同步阶段状态，不改变范围、顺序、准入/准出和责任边界）。
-- 执行协议：`tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` V0.9。
+- 执行协议：`tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` V1.0。
 - MAB第五步成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4。
 - 权威输入索引：`tasks/implementation/MAB/AUTHORITY_INDEX.md`。
 - 308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
@@ -20,7 +20,7 @@
 - 3.1设计增量综合复核：完成，PASS_WITH_LIMITATIONS。该轮逐包/综合核验执行时以B3 V1.69为证据基线；Owner决策继承治理后当前唯一B3为V1.70，PD-02/03/08已整合并由现行专业合同承载；未发现需新建平行规范/真源/状态机的证据。
 - 3.2工程整改依据综合复核：完成，PASS_WITH_LIMITATIONS。形成13个共享工程对象整改依据归并条目；仅作为后续专业执行依据，不代表已实施整改。
 - 3.3跨组完整性核验：完成，PASS_WITH_LIMITATIONS。G1—G7共享对象、责任、C-01—C-08接口、权限边界、数据/状态流、依赖和限制传播已形成完整映射；工程运行限制仍保留。
-- 3.4 Owner最终验收准备：材料已形成，具备提交Owner本人审阅的条件；Owner最终验收仍为NOT_SUBMITTED / PENDING_OWNER_DECISION。
+- 3.4 Owner验收准备：材料已形成；技术自检总体结论PASS_WITH_LIMITATIONS，等待Owner决定是否授权成果一次性交付STC-06，不要求Owner复核技术内容。
 - 正式成果：
   - `tasks/results/MAB/MAB_第五步第三阶段_40包AI辅助独立技术复核总台账_20261221_V0.1.md`
   - `tasks/results/MAB/MAB_第五步第三阶段_3.1设计增量综合复核报告_20261221_V0.1.md`
@@ -36,10 +36,10 @@
 5. G7-01 Migration来源未决；G7-02六项能力第6类生产证据HOLD；G7-03生产RLS/GRANT/函数ACL未重查；G7-04生产对象字节/SHA/备份恢复未重验；G7-05生产Runtime身份/环境未验证。
 6. G1-08历史封套、G3 WATCH/媒资/撤权、G4 Live Host/Feed/Search/Notification、G5 EXP topic/关系/空间/Session、G6 Personal授权/Interest/Resume/Journey/导出删除等，按各包证据保持HOLD/NOT_CONNECTED/NOT_VERIFIED/NOT_RUN/DEFER。
 
-## Owner待接受的产品/授权提案
+## Owner既有产品决策与授权边界
 - **PD-02、PD-03、PD-08：** Owner已正式接受，已整合进入B3 V1.70 §11.7.12—§11.7.13及SECURITY/API/PERSISTENCE现行合同；不再属于Owner待决，不得因WP-G6旧报告或技术实现未完成而重复提请。
 - **PersonalDataGrant：** SECURITY_ACCESS_CONTRACT §12.2继续为唯一语义Owner，默认DENY及既定授权维度/期限/撤权/审计规则有效。具体技术策略、状态校验、数据结构、消费端检查和验收由AI/专业责任方判断；只有发现真实未定义的新产品授权范围时才单独研究，不将技术细节转交Owner。
-- 本轮不新增Owner待决事项。若后续证据显示确有新产品权利/体验选择，按PLAN V6.24 §1.1第7项和TASK_EXECUTION_PROTOCOL V1.0 §10定点识别，不重复打开已接受决策。
+- 本轮不新增Owner待决事项。若后续证据显示确有新产品权利/体验选择，按PLAN V6.25 §1.1第7项和TASK_EXECUTION_PROTOCOL V1.0 §10定点识别，不重复打开已接受决策。
 
 ## 必须保留的全局证据限制
 - Migration：main 126个SQL文件、生产ledger 50条、精确版本匹配19、file-only 107、ledger-only 31；七个重点M5及三份Personal Migration来源未决。禁止自动补登记、重跑、回滚或生产写入。
