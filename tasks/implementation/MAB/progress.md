@@ -960,3 +960,11 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 准出结论：波次2「核实真实运行身份、数据库权限、迁移来源、对象字节与SHA、备份/恢复、干净部署包、唯一Host接入，每项有真实环境证据」——核实目标已达成（每项均有 G7/G4 当前正式证据 + 本批备份演练当前证据），限制项如实登记为对象级 HOLD/LIMITATION，不扩大为全局停工、不伪造消除。备份/恢复/哈希为当前时点新证据；其余复用未过期真实证据。
 - 边界：本批全程只读导出生产 + 本机临时库还原，未写生产/未迁移/未配权限/未改 Storage 对象字节/未部署/未读业务正文/未读个人数据/未打印凭据；未解除任何 HOLD、未关闭阶段C。
 - 下一动作：波次3 Studio真实生产（Batch-05—08，STC-03及所需STC-01/02依赖）——从持久 U0、合法来源/原件、研究启动、认识/导演、作品正文与 Revision 到可投稿的连续真实项目证据；写生产前须用本批备份基线、按对象备份/还原/哈希，未满足依赖只阻塞对应动作。
+
+### 波次3·写生产前准备：部署源包卫生修复上线 + 备份基线刷新 + 只读现状核查（STC-01/STC-03）
+- 触发：波次2登记 WP-G7-06（部署源包含 `.secrets`/`.env` 等本地忽略文件）与生产部署落后 main（12-11 部署 `7c301d14`，距 HEAD 775 文件差异，其中 Studio 链路 11 文件）。写生产前须以当前 main 部署并保持源包洁净。
+- `.vercelignore` 修复：由 4 行扩为 20 行，新增排除 `.secrets`、`.vercel`、`.env`、`.env.local`、`.env.*.local`、`apps/web/.env.local`、`work`、`node_modules`、`.next`、`**/.next`、`*.log`、`.tmp*`、`.playwright-cli`、`test-results`、`coverage`、`.trae`；提交 `d9e235ed` 推送 main。本地 `pnpm --filter @mohen/web build` PASS（`CODEBUDDY_SAFE_DELETE_ENABLED=0`）。
+- 部署：Vercel CLI（`vercel-token.txt`，仅经临时脚本调用、不回显凭据）`deploy --prod --yes` → 部署 `dpl_3HHRwiGq3YC97vXF4TQikfR7qtPJ` READY，commit `d9e235edad`，别名 `mohen-agent-2-0.vercel.app`；上传源包 3822 文件，探测 `.secrets`=0、`.env` 仅 `.env.example`、无 `.mohen`/顶层 `node_modules`/`ci_j*`/`.tmp*`/`apps/web/.env.local`。WP-G7-06 由此从"源包含本地密钥/数据"收口为本次源包洁净；历史旧部署是否曾被读取仍为独立安全问题，不在本条宣称已验证。
+- 备份基线刷新（写生产前）：`node scripts/backup-restore-drill.mjs --out tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261221_PRE_WAVE3.json` → `BACKUP_RESTORE_DRILL_PASS`；135 表逐表一致，dump 1,630,552 bytes，SHA256 `15a1debe498f53080e53d6d0c94b29dc774c743cb18394cd7d4fcc13c8e7b6f2`，迁移账 50 条一致（latest `20261209140000`）。
+- 生产只读现状（脱敏 SQL 查询，只读事务）：测试身份 `stc06.qa@mohen.test`；12-21 新建项目 `bf4b8096…` 无来源/原件；12-09 D00—D05 贯通 QA 项目 `b62fa88e…` 现存 1 条 `STORED_VERIFIED` 私有原件 `9319780f…`（sha256 `b6f03053…`，text/plain 1015B）+ 2 条 source：`00851eea…`（上海地名志，machine_read=allowed、external_processing=unknown）、`ecb7b3a3…`（金泽 dmz，external_processing=allowed，12-09 D02 单次已授权）；`studio.delegations` 仅 1 条 D02 委托 `bc572b42…`（过期 12-16，actions=["d02_material_observation"]）；`publication.works`/`public.director_plans` 均 0；`studio.projects` b62fa88e 为 ACTIVE（另查 12-09 其余 QA 项目有 1 条 works 项目但非本项目）。
+- 边界：本段仅部署、备份演练与只读查询；未改生产业务数据、未调用 Provider、未产生费用。下一动作：对 `b62fa88e` 以 ST-04 显式外发授权取 delegation → 导演方案 → 选案 → 作品/Revision → 投稿，逐项记录真实 HTTP 与库内状态。
