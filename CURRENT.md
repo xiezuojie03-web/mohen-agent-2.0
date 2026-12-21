@@ -4,11 +4,11 @@
 
 ## 当前断点
 
-MAB第五步已完成一次性交付；本地执行方已记录Batch-00—20共21条回执，并在提交 `64806ee4230e9fdaeda91781d7bdb111cc0c94be` 写回main。后续治理提交已将能力状态快照纳入必读入口。当前不是“等待本地接收/重新执行Batch-00”的状态。
+本地HEAD `028cf3ab`（`git push origin main` 已完成）。当前线上部署 `mohen-agent-2-0-2cvfldhnx-napoles1.vercel.app`（Ready，别名 `mohen-agent-2-0.vercel.app`）。阶段C保持未关闭。
 
-一次性差异同步已完成：本地HEAD从审计基线 `7366f5e702de8d17a77cf3faececa7e56185fd5d` 快进到最新main `7db8a05825a15049d4046463e09792106a6e991e`（5提交，仅审计后新增/修改差异，保留本地成果）。
-
-STC-06波次1已施工、提交推送并全部复验通过：审计四处代码缺陷（Batch-09 SQL注释、Batch-13 HOME聚合、Batch-07导演读回、Batch-04通知重试）源码层修复并有隔离行为测试；Batch-09两项Fixture失败定点复核为代码回归（四个发布链业务函数残留日历过期判断），新增迁移 `20261221170000_stc06_content_bound_formal_chain.sql` 改为委托权威内容绑定判定，已应用到两隔离库并复跑通过。full-suite 172 files/1243 tests PASS（连续2次）、官方 `pnpm test` 串行隔离路径 1277/1279 PASS（2项mail失败与STC-06无关）、`pnpm -r typecheck` PASS、隔离fixture guard PASS。原21文件变更提交 `1cf8e245`。独立 HTTP 验收经多轮定位器/等待条件修复（全部改测试准备、保留行为断言、未改产品行为），最终在 commit `dcb52418` 的 MAB M1 isolated HTTP CI run #225（`https://github.com/xiezuojie03-web/mohen-agent-2.0/actions/runs/50780289325`）达成 **28 passed / 0 failed、conclusion=success**——原独立HTTP 21通过/7失败已全部闭合。HEAD 现为 `dcb52418...`。此前DEFERRED_ENV系本机Windows无Linux socket所致，已由CI的ubuntu-24.04容器承担，非产品缺陷。仍缺波次2—7真实运行证据；详见 `tasks/results/MAB/STC-06/REMEDIATION.md` 与progress STC-06 Wave-1回执。
+- 波次1已准出：四处代码缺陷 + Batch-09两项Fixture失败 + 原HTTP 21通过/7失败（CI run #225 → 28 passed / 0 failed）已闭合；详见 progress STC-06 Wave-1。
+- 波次2已准出：备份/还原/哈希（`PRE_WAVE3` 与当前时点均 PASS）、运行身份/权限/迁移来源/对象字节/Host 等逐项核实并如实登记对象级限制；详见 progress STC-06 Wave-2 与写前段。
+- 波次3已产出连续真实生产链证据：对测试项目 `b62fa88e-50ba-4fb2-adb0-e72ef6173fe4`（已有 D00—D05 与 1 条 STORED_VERIFIED 原件）真实 HTTP 完成 research-read（snapshot_hash `7b0ad724…`，L0—L5 覆盖与 gaps）→ dispatch-authorizations（delegation `672012b7-5bb8-4461-b94d-896908a193fc`，6 条回执）→ director-plans（plan `a1750f0f-4224-479b-9a97-10d612d23548`）→ select（A，4 beats）→ works（`931d4ae0-ce89-4509-8cb8-d2d484cba730`）/ CAS 409 / revision 2（`0a5702a8-8f52-4e50-b6dd-4069f8270996`）→ submit **200 `formal:true`**；库内新增 plan G5 `d93d353e-7142-4706-bb50-a1e951cbed0d`、work_revision G5 `0ed57264-b81d-4a30-8fb5-910491f8122c`（机器签发独立登录）与 ST-08 提交快照 `f3eb5939-4bf0-3b85-90fb-20cd05b26488`。期间修复三处真实阻塞：四路由令牌TTL（`127fc79a`）、`mohen_gate_authority` 正文表读策略迁移 `20261221193500`（已应用生产，迁移账 51 条）、机器签发改专用低权限连接池并补齐评审器内容绑定（`028cf3ab`）。快照 `publication_eligible=false`、5 条 gaps（原件媒体权利四动作 unknown + 知识用途 production 非 publication），仅证明「Studio 生产→投稿快照」主链接通；G1-03 幂等/改约束、G1-05/G1-07/G1-09/G1-10 细项本波未全量重放，保留动作级待补证。详见 progress STC-06 Wave-3。
 
 ## 有效依据
 
@@ -27,7 +27,7 @@ STC-06波次1已施工、提交推送并全部复验通过：审计四处代码�
 ## 当前下一动作
 
 1. 波次1已准出：run #225=28 passed/0 failed success，HTTP 7项全部闭合（详见progress Wave-1回执），四处代码缺陷+Batch-09 Fixture+HTTP 7项均已复验通过。
-2. 波次2已准出：真实环境与底座核实完成——备份/还原/哈希当前时点演练 PASS（生产自管Schema 135表逐表一致、dump SHA256 ee4f9f1d…、迁移账50条一致，证据 `tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261221.json`）；其余底座项复用 G7/G4 当前正式证据，限制项（迁移来源未决、Storage对象字节8匹配83未匹配、WP-G7-06部署源包安全HOLD、H-09 RLS、H-04 WATCH会话迁移）如实登记为对象级限制，不扩大停工、不伪造消除。备份基线已建立，可作后续写生产可回滚起点。
-3. 波次3起按真实依赖连续推进：Studio真实生产（Batch-05—08）、Admin/WATCH发布消费、HOME/EXP、Personal/Host、全平台集成与Batch-20 Owner验收准备；写生产前用波次2备份基线按对象备份/还原/哈希。
-3. 波次4完成后安排Owner受控线上核心闭环体验（检查点，非阶段C准出）。
-4. 每波按真实证据准出并更新progress/CAPABILITY_STATUS/本文件；阶段C保持未关闭，直至Batch-20适用验收完成并经Owner正式签收。
+2. 波次2已准出：真实环境与底座核实完成——备份/还原/哈希当前时点演练 PASS，写前 `PRE_WAVE3` PASS；其余底座项复用 G7/G4 当前正式证据，限制项如实登记为对象级限制，不扩大停工、不伪造消除。
+3. 波次3连续生产链主链已走通至提交快照（见当前断点与progress Wave-3）；未全量重放的 WP 细项记为动作级待补证，不宣称全部 WP 通过。
+4. 下一步进入波次4（Batch-09/16/17，Admin 审核、发布与撤回、WATCH 正式消费）：先基于 `PRE_WAVE3` 之后的真实写入刷新生产备份/还原基线，再沿同一作品 `931d4ae0…`/修订 `0a5702a8…` 做审核决定→发布→WATCH 消费→撤回拒绝；快照 5 条 gaps（媒体权利四动作 unknown、知识用途 production 非 publication）须按对象级真实依赖处理，不得绕过 Gate 或伪造可发布。
+5. 波次4完成后再安排Owner受控线上核心闭环体验（检查点，非阶段C准出）；每波按真实证据准出并更新progress/CAPABILITY_STATUS/本文件；阶段C保持未关闭，直至Batch-20适用验收完成并经Owner正式签收。
