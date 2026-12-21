@@ -70,6 +70,8 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  expect(body.missing_requirements).toEqual(['REAL_PROVIDER_UNAVAILABLE']);
  expect(requestBody).toMatchObject({prompt,project_id:project.project_id});
  expect(requestBody.idempotency_key).toMatch(/^[a-f0-9-]{36}$/);
+ // 临时诊断：回执文案不可见时打印真实 DOM，区分"产品缺陷"与"测试定位器"。
+ console.log('DIAG_ST01_RECEIPT status=',body.status,'ok=',body.ok,'receiptCount=',await page.locator('.studio__receipt').count(),'receiptText=',JSON.stringify(await page.locator('.studio__receipt').allInnerTexts()),'bodyHasText=',(await page.locator('body').innerText()).includes('委托已保存'));
  await expect(page.getByText('委托已保存，研究暂停，尚未完成。',{exact:false})).toBeVisible();
  await expect(page.getByText('研究模型尚未接通',{exact:false})).toBeVisible();
  await expect(page.getByRole('button',{name:'继续研究',exact:true})).toBeEnabled();
