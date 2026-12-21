@@ -21,11 +21,8 @@ function isLocalHost(url) {
   return /@(127\.0\.0\.1|localhost)(:\d+)?\//.test(url);
 }
 
-/** 惰性单例 pg Pool（进程级复用，避免 serverless 每次冷启动连库开销） */
-export function getNodePgPool() {
-  if (_pool) return _pool;
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL 未设置（serverless 消费层需显式注入）");
+/** 按连接串构建池配置（主库与专用身份连接共用同一 SSL/覆盖/池化规则）。 */
+function buildPgPool(url, fallbackMax) {
   const local = isLocalHost(url);
   const connection = new URL(url);
   // Allow rotation without manually editing/escaping a connection URI.
@@ -59,10 +56,10 @@ export function getNodePgPool() {
   // 而 serverless 每个实例各持一个池，池上限 5 会让少数几个热实例吃满预算，
   // 其余请求（含中间件的会话校验）全部拿不到连接并直接失败。
   // 因此远端默认每实例 2 条，并让空闲连接快速归还；本机开发不受此限。
-  const maxClients = Number(process.env.MOHEN_PG_POOL_MAX ?? (local ? 5 : 2));
-  _pool = new pg.Pool({
+  const maxClients = Number(process.env.MOHEN_PG_POOL_MAX ?? (local ? 5 : fallbackMax));
+  return {
     connectionString: connection.toString(),
-    max: Number.isFinite(maxClients) && maxClients > 0 ? maxClients : 2,
+    max: Number.isFinite(maxClients) && maxClients > 0 ? maxClients : fallbackMax,
     idleTimeoutMillis: local ? 30_000 : 5_000,
     allowExitOnIdle: !local,
     // 池化器会主动关闭空闲连接；keepAlive 让本地 socket 及时感知。
@@ -74,8 +71,28 @@ export function getNodePgPool() {
     // 远端（Supabase 等）强制 SSL；本机 PG 明文即可
     ssl,
     ...(sslnegotiation ? { sslnegotiation } : {}),
-  });
+  };
+}
+
+/** 惰性单例 pg Pool（进程级复用，避免 serverless 每次冷启动连库开销） */
+export function getNodePgPool() {
+  if (_pool) return _pool;
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("DATABASE_URL 未设置（serverless 消费层需显式注入）");
+  _pool = new pg.Pool(buildPgPool(url, 2));
   return _pool;
+}
+
+let _machinePool = null;
+
+/** 机器签发专用池：连接独立低权限登录 mohen_gate_signer_m5_machine
+ *  （MOHEN_GATE_MACHINE_DATABASE_URL），不得复用主 DATABASE_URL 连接池。 */
+export function getMachineGateSignerPool() {
+  if (_machinePool) return _machinePool;
+  const url = process.env.MOHEN_GATE_MACHINE_DATABASE_URL;
+  if (!url) throw new Error("MOHEN_GATE_MACHINE_DATABASE_URL 未设置（机器签发需要独立签发登录）");
+  _machinePool = new pg.Pool(buildPgPool(url, 1));
+  return _machinePool;
 }
 
 // 对端（池化器）已断开但本地仍复用的连接、以及拿不到连接的瞬时失败：
@@ -120,4 +137,4 @@ export async function pgRun(sql, params = []) {
   await pool.query(sql, params);
 }
 
-export default { getNodePgPool, pgQueryRows, pgQueryValue, pgRun };
+export default { getNodePgPool, getMachineGateSignerPool, pgQueryRows, pgQueryValue, pgRun };

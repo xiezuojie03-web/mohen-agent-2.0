@@ -80,6 +80,21 @@ export interface ImportedMaterialRepository {
 }
 export declare function createImportedMaterialRepository(pool: {connect: Function}): ImportedMaterialRepository;
 export declare function getNodePgPool(): {connect: Function; query(sql: string, params?: unknown[]): Promise<{rows: Array<Record<string, unknown>>}>; end(): Promise<void>};
+export declare function getMachineGateSignerPool(): {connect: Function; query(sql: string, params?: unknown[]): Promise<{rows: Array<Record<string, unknown>>}>; end(): Promise<void>};
+export interface GateAuthorityDecision {
+  candidateId: string;
+  requestId: string;
+  result: string;
+  ruleVersion: string;
+  validUntil: string;
+  receipt: Record<string, unknown>;
+  expectedAuditId?: string | null;
+}
+export interface GateAuthorityRepository {
+  decide(decision: GateAuthorityDecision, sessionToken: string): Promise<string>;
+  revoke(input: {auditId: string; requestId: string; reason: string}, sessionToken: string): Promise<number>;
+}
+export declare function createGateAuthorityRepository(pool: {connect: Function}): GateAuthorityRepository;
 
 export interface StudioStoredRevision {
   revision_id: string;

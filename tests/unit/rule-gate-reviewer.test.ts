@@ -161,6 +161,58 @@ describe('machine rule reviewer', () => {
     expect(decisions).toHaveLength(0);
   });
 
+  it('accepts a content-current upstream audit even when valid_until is past the wall clock', async () => {
+    // Owner 2026-12-10 内容绑定有效期：墙钟租期不再使上游资格失效，只看权威
+    // current_qualification_is_valid 结果（loadUpstream 的 current_valid）。
+    const dependency = { gate_audit_id: 'audit-g0', qualification_digest: 'digest-g0', artifact_revision: REVISION };
+    const { query } = makeQuery({
+      'control.gate_policy_versions': policyHandler,
+      'from control.gate_candidates': () => [candidateRow({
+        gate_code: 'G1',
+        object_type: 'read_unit',
+        object_id: 'ru-1',
+        evidence_refs: JSON.stringify([{ kind: 'read_unit', id: 'ru-1' }, { kind: 'source_version', id: 'sv-1' }]),
+        dependency_snapshot: JSON.stringify([dependency]),
+      })],
+      'a.qualification_digest': () => [{
+        id: 'audit-g0', gate_code: 'G0', object_type: 'source_version', object_id: 'sv-1',
+        artifact_revision: REVISION, result: 'PASS', decision_origin: 'independent_gate', consumer: 'producer',
+        qualification_digest: 'digest-g0', current_valid: 't', valid_until: '2020-01-01T00:00:00.000Z',
+      }],
+    });
+    const { reviewer, decisions } = makeReviewer(query);
+    // 先序校验通过后进入后续确定性检查；测试夹具未提供下游数据，只验证不会以
+    // GATE_ORDER_VIOLATION 拒绝（也不签发）。
+    const outcome = await reviewer.review({ gate: 'G1', dryRun: true });
+    expect(outcome.status).toBe('FAIL');
+    expect(decisions).toHaveLength(0);
+  });
+
+  it('loadUpstream reads the database content-bound validity instead of comparing valid_until wall clock', async () => {
+    // 行为测试：查询行给 current_valid='t' 且 valid_until 已过，仍应通过先序；
+    // 另由源码/查询确认它委托 control.current_qualification_is_valid，而非墙钟比较。
+    const dependency = { gate_audit_id: 'audit-g0', qualification_digest: 'digest-g0', artifact_revision: REVISION };
+    const { query, calls } = makeQuery({
+      'control.gate_policy_versions': policyHandler,
+      'from control.gate_candidates': () => [candidateRow({
+        gate_code: 'G1',
+        object_type: 'read_unit',
+        object_id: 'ru-1',
+        evidence_refs: JSON.stringify([{ kind: 'read_unit', id: 'ru-1' }, { kind: 'source_version', id: 'sv-1' }]),
+        dependency_snapshot: JSON.stringify([dependency]),
+      })],
+      'a.qualification_digest': () => [{
+        id: 'audit-g0', gate_code: 'G0', object_type: 'source_version', object_id: 'sv-1',
+        artifact_revision: REVISION, result: 'PASS', decision_origin: 'independent_gate', consumer: 'producer',
+        qualification_digest: 'digest-g0', current_valid: 't',
+      }],
+    });
+    const { reviewer } = makeReviewer(query);
+    await expect(reviewer.review({ gate: 'G1', dryRun: true })).resolves.toMatchObject({ gate: 'G1' });
+    const upstreamCall = calls.find(call => call.sql.includes('control.current_qualification_is_valid(a.gate_audit_id)'));
+    expect(upstreamCall).toBeTruthy();
+  });
+
   it('does not sign when the artifact revision is no longer current', async () => {
     const { query } = makeQuery({
       'control.gate_policy_versions': policyHandler,

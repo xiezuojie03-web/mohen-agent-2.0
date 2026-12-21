@@ -4,17 +4,17 @@
 //   plan 封套(studio.director_plans) → plan G5 → work 封套(studio.work_revisions)
 //   → work revision G5，然后 submitWork 走 formalSubmit(ST-08)/decide/publish(ST-09)。
 // 与 batch24-26 脚本完全同一条「候选提交 → 独立机器评审 → control.sign_gate_candidate」
-// 路径：机器签发用独立 pg 会话（set role mohen_gate_signer_m5_machine + 机器会话令牌），
-// Producer(应用) 与 Reviewer(机器签发角色) 分离，非自签。仅在 loopback 隔离库启用，
-// 非隔离库失败关闭（不签发、不投稿）。
+// 路径：机器签发用独立低权限签发连接（MOHEN_GATE_MACHINE_DATABASE_URL，
+// mohen_gate_signer_m5_machine 登录）+ 机器会话令牌，走唯一权威签发仓库
+// control.sign_gate_candidate；Producer(应用) 与 Reviewer(机器签发) 分离，非自签。
+// 主库连接身份无权 SET ROLE 到机器角色，也不能用主池冒充签发身份。
 import { createHash, createHmac, randomUUID } from "node:crypto";
-import { queryRows, getNodePgPool } from "@mohen/data-access";
+import { queryRows, getMachineGateSignerPool, createGateAuthorityRepository } from "@mohen/data-access";
 import { readJsonColumn } from "./db-json";
 
 const UUID_RE = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const HEX64 = /^[a-f0-9]{64}$/i;
 const MACHINE_SIGNER_USER_ID = "b0a11000-0000-4000-8000-0000000000a1";
-const MACHINE_SIGNER_ROLE = "mohen_gate_signer_m5_machine";
 const sha = (v: string) => createHash("sha256").update(v).digest("hex");
 
 type AuditDep = {
@@ -47,32 +47,25 @@ function machineSessionToken(): string {
   return `${payload}.${sig}`;
 }
 
-/** 独立机器签发会话：与 Producer(应用查询通道) 分离，同一事务内 SET ROLE + 机器令牌。 */
+/** 独立机器签发会话：专用低权限签发登录池 + 机器令牌，与 Producer(应用查询通道) 分离。
+ *  连接本身即 mohen_gate_signer_m5_machine（session_user=current_user），不再从主池 SET ROLE。 */
+let signerAuthority: ReturnType<typeof createGateAuthorityRepository> | null = null;
+function machineSignerAuthority() {
+  if (!signerAuthority) signerAuthority = createGateAuthorityRepository(getMachineGateSignerPool());
+  return signerAuthority;
+}
+
 async function machineDecide(d: {
   candidateId: string; requestId: string; result: string; ruleVersion: string;
   validUntil: string; receipt: Record<string, unknown>; expectedAuditId: string | null;
 }): Promise<string> {
-  const pool = getNodePgPool();
-  const client = await pool.connect();
-  try {
-    await client.query("begin");
-    await client.query(`set role ${MACHINE_SIGNER_ROLE}`);
-    // Transaction-local: the machine identity never leaks beyond this commit.
-    await client.query("select set_config('mohen.session_token', $1, true)", [machineSessionToken()]);
-    const r = await client.query(
-      "select control.sign_gate_candidate($1,$2,$3,$4,$5,$6::jsonb,$7) as gate_audit_id",
-      [d.candidateId, d.requestId, d.result, d.ruleVersion, d.validUntil,
-       JSON.stringify(d.receipt), d.expectedAuditId]);
-    await client.query("commit");
-    await client.query("reset role");
-    return String(r.rows[0].gate_audit_id);
-  } catch (error) {
-    try { await client.query("rollback"); } catch { /* already aborted */ }
-    try { await client.query("reset role"); } catch { /* session released below */ }
-    throw error;
-  } finally {
-    client.release();
-  }
+  const auditId = await machineSignerAuthority().decide({
+    candidateId: d.candidateId, requestId: d.requestId, result: d.result,
+    ruleVersion: d.ruleVersion, validUntil: d.validUntil, receipt: d.receipt,
+    expectedAuditId: d.expectedAuditId,
+  }, machineSessionToken());
+  if (typeof auditId !== "string" || !auditId) throw new Error("GATE_DECISION_NOT_PERSISTED");
+  return auditId;
 }
 
 async function artifactRevisionFor(objectType: "director_plan" | "work_revision", objectId: string): Promise<string | null> {

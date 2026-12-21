@@ -49,6 +49,8 @@ const K3_CHAIN_EXEMPT = new Map([
     "仅 HTTP 链（STC-04 G2 Grant 与追加式审计）；依赖 personal_01 的 identity.principals"],
   ["20261208122000_personal_03_personal_objects.sql",
     "仅 HTTP 链（STC-04 G3 四类个人对象）；typed ref 解析器在迁移期即要求 publication.work_revisions，k3 链无该业务对象"],
+  ["20261221193500_stc06_formal_body_gate_authority_read.sql",
+    "仅 HTTP 链（STC-06 Wave-3 正式正文表 gate_authority 读取策略）；k3 链不含 public.director_plans / publication.work_revisions 业务对象，进 k3 链会因表缺失中断"],
 ]);
 const UNCHAINED = new Map([
   // Supabase-managed Storage schema/API is absent from disposable vanilla

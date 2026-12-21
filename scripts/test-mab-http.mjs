@@ -97,7 +97,11 @@ try {
     '20261210150000_grant_gate_authority_studio_work_revision_read.sql',
     '20261210160000_gate_long_term_qualification.sql',
     '20261211100000_admin_14_access_governance.sql',
-    '20261211110000_admin_13_quality_rules_and_actions.sql');
+    '20261211110000_admin_13_quality_rules_and_actions.sql',
+    // STC-06 Wave-3 生产缺陷修复：public.director_plans / publication.work_revisions 补
+    // mohen_gate_authority 的 SELECT 策略，否则 control.artifact_revision_for 在 RLS 下
+    // 返回 NULL，Studio 投稿资格链失败关闭（409 qualification_unavailable）。
+    '20261221193500_stc06_formal_body_gate_authority_read.sql');
   for(const name of names)execFileSync(psql,[...base,'-d',database,'-f',path.join(migrations,name)],{stdio:['ignore','pipe','pipe']});
 
   const h1Probe=query(database, `select concat_ws('|',

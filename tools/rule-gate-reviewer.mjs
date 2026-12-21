@@ -607,12 +607,12 @@ async function checkWorkRevisionBinding(ctx) {
       return { ok: false, reason: "work_revision_payload_director_plan_mismatch" };
     }
 
-    // 校验 director_plan 确实有 G5 PASS current
+    // 校验 director_plan 确实有 G5 PASS 当前资格（内容绑定有效性，不按墙钟租期过期）
     const dpG5 = await ctx.query(
       `select ga.gate_audit_id::text as ga_id from control.gate_audits ga
        where ga.object_type='director_plan' and ga.object_id=:'dp'
          and ga.gate_code='G5' and ga.result='PASS' and ga.current_valid
-         and (ga.valid_until is null or ga.valid_until > now())
+         and control.current_qualification_is_valid(ga.gate_audit_id)
        order by ga.signed_at desc limit 1`,
       { dp: dpPlanId }
     );
@@ -798,12 +798,13 @@ export function createRuleGateReviewer({
       const rows = await query(`select a.gate_audit_id::text as id, a.gate_code as gate_code, a.object_type as object_type,
           a.object_id::text as object_id, a.artifact_revision as artifact_revision, a.result as result,
           a.decision_origin as decision_origin, a.consumer as consumer, a.qualification_digest as qualification_digest,
-          a.current_valid as current_valid, a.valid_until as valid_until, a.signed_at as signed_at
+          control.current_qualification_is_valid(a.gate_audit_id) as current_valid, a.signed_at as signed_at
         from control.gate_audits a where a.gate_audit_id = :'id'`, { id: dependency.gate_audit_id });
       const row = rows[0];
       if (!row) throw Error(`GATE_ORDER_VIOLATION:${upstreamGate}_audit_missing:${dependency.gate_audit_id}`);
-      // 用简单 current 条件：PASS + 未撤销 + 未过期
-      const auditValid = flag(row.current_valid) && (row.valid_until ? text(row.valid_until) > new Date().toISOString() : true);
+      // 内容绑定有效性（Owner 2026-12-10 裁决 / current_qualification_is_valid）：
+      // 上游是否仍当前只看内容、依赖与撤权状态，不按 valid_until 墙钟租期判定。
+      const auditValid = flag(row.current_valid);
       if (text(row.gate_code) === upstreamGate && !auditValid) sawNonCurrentUpstream = true;
       const checks = {
         gate_code_ok: text(row.gate_code) === upstreamGate,

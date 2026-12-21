@@ -296,7 +296,8 @@ export {
   PERSONAL_OBJECT_REASONS,
 } from './personal-objects-repository.mjs';
 export { createHistoricalSpaceEvidenceRepository, classifyHistoricalSpaceEvidence, summarizeHistoricalSpaceEvidence } from './historical-space-evidence-repository.mjs';
-export { getNodePgPool } from './node-pg-client.mjs';
+export { getNodePgPool, getMachineGateSignerPool } from './node-pg-client.mjs';
+export { createGateAuthorityRepository } from './gate-authority-repository.mjs';
 export { createStudioAssetRepository } from './studio-asset-repository.mjs';
 // Shared trusted app transaction: SET LOCAL mohen_app_runtime, verify signed session.
 export {createAppTransaction} from './app-transaction.mjs';
