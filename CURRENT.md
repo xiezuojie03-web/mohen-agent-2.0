@@ -3,7 +3,7 @@
 更新时间：2026-12-21（UTC+8）
 本轮文档核验起点HEAD：`219a26ab4fcfb44d09c8a888bdf2789af420660e`
 本轮状态：MAB第五步第三阶段3.1—3.4审查与Owner验收材料准备已完成；Owner最终决定尚未作出。
-本文件只镜像状态，不定义施工范围、顺序、准入/准出或授权；冲突时以PLAN V6.23、成果标准V1.4、TASK_EXECUTION_PROTOCOL V0.9及正式成果为准。
+本文件只镜像状态，不定义施工范围、顺序、准入/准出或授权；冲突时以PLAN V6.24、成果标准V1.4、TASK_EXECUTION_PROTOCOL V1.0及正式成果为准。
 
 ## 当前权威文件
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.23（本次仅同步阶段状态，不改变范围、顺序、准入/准出和责任边界）。
@@ -11,7 +11,7 @@
 - MAB第五步成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4。
 - 权威输入索引：`tasks/implementation/MAB/AUTHORITY_INDEX.md`。
 - 308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- B3唯一工程施工图册：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前正文V1.69。
+- B3唯一工程施工图册：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前正文V1.70。
 - Owner单人运作最高原则：`tasks/results/MAB/MAB_Owner单人运作最高原则及第三阶段审查机制正式裁决_20261221_V1.0.md`；定点修订：`tasks/results/MAB/MAB_单人运作模式下第三阶段独立审查机制定点修订报告_20261221_V1.0.md`。
 
 ## MAB第五步当前阶段
@@ -37,11 +37,9 @@
 6. G1-08历史封套、G3 WATCH/媒资/撤权、G4 Live Host/Feed/Search/Notification、G5 EXP topic/关系/空间/Session、G6 Personal授权/Interest/Resume/Journey/导出删除等，按各包证据保持HOLD/NOT_CONNECTED/NOT_VERIFIED/NOT_RUN/DEFER。
 
 ## Owner待接受的产品/授权提案
-- PersonalDataGrant授权政策（WP-G6-01）：Grant授权粒度、默认期限、purpose/受托方注册政策正式签认；默认DENY继续有效。
-- MOH-005（B3 §11.7.12）：audio_muted与proactive_hints_enabled默认值、账号级/设备级作用范围、跨设备同步/冲突规则及未来音频范围。
-- PER-022/PER-023（B3 §11.7.13）：用户本人数据导出/删除范围、格式/交付/有效期/重试/保留、LegalHold、备份清理及审计/Receipt保留细节。
-- 未正式接受前不得实施对应工程或生产操作。ADM-004当前无Owner待决，只在有效政策明确保留特定Owner决定时条件触发。
-- 技术事项（权限旁路、Migration来源、RLS/GRANT、Storage/备份、Runtime身份、部署源包）由对应专业责任方作技术判断，不转交Owner替代专业判断。WP-G7-06后续凭据确认、清洁源包/完整回读、Production保护策略需另行授权，不属于本轮实施范围。
+- **PD-02、PD-03、PD-08：** Owner已正式接受，已整合进入B3 V1.70 §11.7.12—§11.7.13及SECURITY/API/PERSISTENCE现行合同；不再属于Owner待决，不得因WP-G6旧报告或技术实现未完成而重复提请。
+- **PersonalDataGrant：** SECURITY_ACCESS_CONTRACT §12.2继续为唯一语义Owner，默认DENY及既定授权维度/期限/撤权/审计规则有效。具体技术策略、状态校验、数据结构、消费端检查和验收由AI/专业责任方判断；只有发现真实未定义的新产品授权范围时才单独研究，不将技术细节转交Owner。
+- 本轮不新增Owner待决事项。若后续证据显示确有新产品权利/体验选择，按PLAN V6.24 §1.1第7项和TASK_EXECUTION_PROTOCOL V1.0 §10定点识别，不重复打开已接受决策。
 
 ## 必须保留的全局证据限制
 - Migration：main 126个SQL文件、生产ledger 50条、精确版本匹配19、file-only 107、ledger-only 31；七个重点M5及三份Personal Migration来源未决。禁止自动补登记、重跑、回滚或生产写入。
@@ -58,3 +56,10 @@
 ## 执行边界与停止点
 本轮仅审查GitHub文档、第二阶段正式成果、第三阶段复核记录、当前main源码/配置证据及既有只读核验结果，并写回MAB正式审查文档。未修改生产代码、API、数据库、Schema/Migration、RLS/GRANT、Storage、生产数据、Runtime、环境变量、Secret、部署或安全保护设置；未读取Secret/私有原件/个人内容/备份/数据库敏感页；未发起敏感路径GET。
 **最终停止点：第三阶段3.1—3.4审查与Owner验收材料准备完成，等待Owner本人审阅和决定。MAB第五步整体尚未闭环，STC-06尚未接收或施工。**
+
+
+## Owner既有产品决策继承治理（2026-12-21）
+- PD-02/PD-03/PD-08：OWNER_ACCEPTED，现行约束见B3 V1.70 §11.7.12—§11.7.13。
+- PersonalDataGrant唯一语义Owner：SECURITY_ACCESS_CONTRACT §12.2；API/Persistence/B3不得另立授权制度。
+- 后续任务入口：PLAN V6.24、TASK_EXECUTION_PROTOCOL V1.0、AUTHORITY_INDEX §7及上述现行设计/专业合同。
+- 本轮只完成设计/合同继承与治理修订；不代表导出、删除、偏好同步、Grant消费端校验或备份清理已实现/验证。
