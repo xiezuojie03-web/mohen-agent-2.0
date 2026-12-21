@@ -1,7 +1,7 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-21（UTC+8）
-第三阶段启动核验HEAD：91e8b24c4dc850586c56c91fc23afaf0105d3adf；首批审查记录及40包总台账已写入main；CURRENT、AUTHORITY_INDEX、progress及第三阶段审查台账已完成本轮同步并回读验证。
+第三阶段启动核验HEAD：91e8b24c4dc850586c56c91fc23afaf0105d3adf；首批审查记录及40包总台账已写入main；G1/G2首批11包复核记录及台账已写入；CURRENT/AUTHORITY_INDEX/progress本轮状态同步待完成（SYNC_PENDING）。
 本文件只镜像状态，不定义施工范围、顺序、准入/准出或授权；冲突时以PLAN V6.22、成果标准V1.4及正式工作包成果为准。
 
 ## 当前权威文件
