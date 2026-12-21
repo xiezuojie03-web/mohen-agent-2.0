@@ -1,88 +1,58 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
 更新时间：2026-12-21（UTC+8）
-第三阶段当前核验HEAD：c3d3345b8aee5fdc685f7f305410a9341fe6e787；G1/G2及G3-01—04共15包已有独立复核记录；本轮WP-G3-05复核完成后为16/40，2 HOLD、14 PASS_WITH_LIMITATIONS；CURRENT、AUTHORITY_INDEX、progress按本轮批次同步。
-本文件只镜像状态，不定义施工范围、顺序、准入/准出或授权；冲突时以PLAN V6.22、成果标准V1.4及正式工作包成果为准。
+本轮文档核验起点HEAD：`219a26ab4fcfb44d09c8a888bdf2789af420660e`
+本轮状态：MAB第五步第三阶段3.1—3.4审查与Owner验收材料准备已完成；Owner最终决定尚未作出。
+本文件只镜像状态，不定义施工范围、顺序、准入/准出或授权；冲突时以PLAN V6.23、成果标准V1.4、TASK_EXECUTION_PROTOCOL V0.9及正式成果为准。
 
 ## 当前权威文件
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.22。
-- MAB第五步成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.23（本次仅同步阶段状态，不改变范围、顺序、准入/准出和责任边界）。
 - 执行协议：`tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` V0.9。
-- G1—G7共享工程对象映射：CP-5正文V2.1。
+- MAB第五步成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4。
+- 权威输入索引：`tasks/implementation/MAB/AUTHORITY_INDEX.md`。
+- 308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
 - B3唯一工程施工图册：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`，当前正文V1.69。
-- 308项唯一能力策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- G1/G2准出矩阵：正文V2.3；组级审查报告正文V0.4。
-- 第二阶段全局核对报告：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`（当前正文V0.3）。
+- Owner单人运作最高原则：`tasks/results/MAB/MAB_Owner单人运作最高原则及第三阶段审查机制正式裁决_20261221_V1.0.md`；定点修订：`tasks/results/MAB/MAB_单人运作模式下第三阶段独立审查机制定点修订报告_20261221_V1.0.md`。
 
 ## MAB第五步当前阶段
-- 单人运作最高原则与第三阶段审查机制：Owner裁决MAB-OWNER-GOV-20261221-01；修订报告 `tasks/results/MAB/MAB_单人运作模式下第三阶段独立审查机制定点修订报告_20261221_V1.0.md`。
-- 第一阶段：已正式收口，PASS_WITH_LIMITATIONS。
-- 第二阶段：已完成，整体结论PASS_WITH_LIMITATIONS。
-- G1/G2：11/11工作包完成。
-- G3：5/5工作包完成。
-- G4：6/6工作包完成。
-- G5：5/5工作包完成。
-- G6：7/7工作包完成。
-- G7：6/6工作包完成。
-- 合计：40/40工作包均为READY_WITH_LIMITATIONS；工作包级HOLD=0。
-- 308项能力母集：308行、308个唯一ID、无重复；七类分类合计36/3/0/39/177/15/38，未新增、删减或重编号能力。
-- 第二阶段全局证据限制、跨组共享对象、能力交叉引用、责任/依赖及验收判据已完成核对；执行方全局报告为PASS_WITH_LIMITATIONS。
+- 第二阶段：COMPLETE_WITH_LIMITATIONS；40/40工作包均达到原依据准出状态READY_WITH_LIMITATIONS。
+- 第三阶段逐包复核：40/40记录完成；AI意见38 PASS_WITH_LIMITATIONS、2 HOLD。AI意见不是自然人Reviewer签署、专业Gate签发或Owner验收。
+- 3.1设计增量综合复核：完成，PASS_WITH_LIMITATIONS。唯一设计依据沿用B3 V1.69及现行专业合同；未发现需新建平行规范/真源/状态机的证据。
+- 3.2工程整改依据综合复核：完成，PASS_WITH_LIMITATIONS。形成13个共享工程对象整改依据归并条目；仅作为后续专业执行依据，不代表已实施整改。
+- 3.3跨组完整性核验：完成，PASS_WITH_LIMITATIONS。G1—G7共享对象、责任、C-01—C-08接口、权限边界、数据/状态流、依赖和限制传播已形成完整映射；工程运行限制仍保留。
+- 3.4 Owner最终验收准备：材料已形成，具备提交Owner本人审阅的条件；Owner最终验收仍为NOT_SUBMITTED / PENDING_OWNER_DECISION。
+- 正式成果：
+  - `tasks/results/MAB/MAB_第五步第三阶段_40包AI辅助独立技术复核总台账_20261221_V0.1.md`
+  - `tasks/results/MAB/MAB_第五步第三阶段_3.1设计增量综合复核报告_20261221_V0.1.md`
+  - `tasks/results/MAB/MAB_第五步第三阶段_3.2工程整改依据综合复核报告_20261221_V0.1.md`
+  - `tasks/results/MAB/MAB_第五步第三阶段_3.3跨组完整性核验报告_20261221_V0.1.md`
+  - `tasks/results/MAB/MAB_第五步第三阶段_3.4_Owner最终验收准备材料_20261221_V0.1.md`
 
-## 当前唯一断点
-**MAB第五步第三阶段已正式启动，当前处于逐包AI辅助独立技术复核阶段。** 复核机制为“AI辅助独立技术复核 + Owner最终验收”；不要求第二自然人、第二账户或虚构外部Reviewer。
+## 当前必须保留的HOLD
+1. WP-G1-01 / REV-G1-01-01：排序写入/投稿入口旧roles[] Operator跨Owner授权旁路；仅受影响动作HOLD。
+2. WP-G1-04 / REV-G1-04-01：Task status/events/resume旧roles[] Operator跨Owner授权旁路；仅受影响状态/事件读取与恢复动作HOLD。
+3. WP-G7-06：Vercel CLI部署源包安全子状态HOLD / NOT_READY；源包包含敏感路径已确认，但公开可达性、Secret有效性、Function bundle及完整文件树未验证。
+4. G7-01 Migration来源未决；G7-02六项能力第6类生产证据HOLD；G7-03生产RLS/GRANT/函数ACL未重查；G7-04生产对象字节/SHA/备份恢复未重验；G7-05生产Runtime身份/环境未验证。
+5. G1-08历史封套、G3 WATCH/媒资/撤权、G4 Live Host/Feed/Search/Notification、G5 EXP topic/关系/空间/Session、G6 Personal授权/Interest/Resume/Journey/导出删除等，按各包证据保持HOLD/NOT_CONNECTED/NOT_VERIFIED/NOT_RUN/DEFER。
 
-- 40包总台账：`tasks/results/MAB/MAB_第五步第三阶段_40包AI辅助独立技术复核总台账_20261221_V0.1.md`。
-- 当前进度：40/40已形成独立复核记录；结论分布2 HOLD、38 PASS_WITH_LIMITATIONS；G1—G7全部适用工作包均已逐项完成AI辅助独立技术复核；3.3跨组完整性核验及3.4 Owner验收准备仍待完成。
-- WP-G1-01记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G1-01_AI辅助独立技术复核记录_20261221_V0.1.md`；发现REV-G1-01-01，旧roles[] Operator跨Owner旁路未在该包工程依据中精确约束。
-- WP-G3-05记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G3-05_AI辅助独立技术复核记录_20261221_V0.1.md`；C-03设计/整改依据复核PASS_WITH_LIMITATIONS，Live双向连接NOT_CONNECTED/NOT_VERIFIED。
-- WP-G4-01记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；Live逐卡Feed、G4-PL、公开作品卡片及完整四态仍有证据/实现限制。
-- WP-G4-02记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；Live多视图/语义层级/推荐/地理附近未接通或未验证；D-02、H-18、PersonalDataGrant默认DENY保留。
-- WP-G4-03记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-03_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；C-07设计合同PASS但GL-013实际入口LOCAL_HOLD，来源谱系/幂等实现未接通。
-- WP-G4-04记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-04_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；Live Host/Adapter/跨面Task未接通，status/events访问与缓存边界需定点整改。
-- WP-G4-05记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-05_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；AccountStatus、邀请码UI、Tablet断点、字号缩放未接通，Session撤销生产状态未核验。
-- WP-G4-06记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-06_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；GL-005生产证据HOLD继承；搜索反馈、通知cursor续页与错误重试FE差异已确认。
-- WP-G5-01记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-01_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；API-015资格上下文、逐边关系证据、topic隔离、时空/比较限制已独立核验；H-13/H-18/D-02保留。
-- WP-G5-02记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-02_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；EXP-023 A线设计PASS/B线HOLD，H-12完整Live状态持久化HOLD，H-10数据库Owner隔离本轮未重验。
-- WP-G5-03记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-03_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；X-04/S1—S5合同完整，H-18真实数据限制继承，topic问题归WP-G5-01，S5未接通。
-- WP-G5-04记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-04_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；C-08设计合同PASS但EXP Live源端未接通，C-07/PD-05不继承，EXP-031不建X-05。
-- WP-G5-05记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-05_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；EXP逐结果失效传播未接通，BLOCKED非传播完成，生产Gate撤销/修订级依赖数据本轮未重验。
-- WP-G6-01记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-01_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；Grant激活503 HOLD、GL-015只读字段投影缺项、XWK-014生产证据HOLD，生产数据本轮未重验。
-- WP-G6-02记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-02_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；Tags/札记列表/Live创建编辑/Profile差异已核验；PER-019/020分类7 HOLD；MOH-005待Owner接受。
-- WP-G6-03记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-03_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；兴趣/关系/候选/确认服务均未接入，H-14/H-15保留。
-- WP-G6-04记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-04_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；Personal Resume服务未接通，Studio通用Resume Route非Owner-only，WATCH生产Schema差异本轮未重验。
-- WP-G6-05记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-05_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；PER-012—016均为Live未接通；单一Journey aggregate设计与五项职责边界已独立核验。
-- WP-G6-06记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-06_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS（提案级）、工程整改依据PASS_WITH_LIMITATIONS；导出/用户级删除服务未接通，B3 §11.7.13待Owner正式接受。
-- WP-G6-07记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-07_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；XWK-007 Studio→Personal连接合同PASS但Live未接通；XWK-018生产Migration/备份证据限制归G7。
-- Owner最终验收：NOT_SUBMITTED；不得将AI技术意见视为Owner验收或生产安全PASS。
-
-按PLAN V6.22 §4.2依序执行3.1设计增量、3.2工程整改依据、3.3跨能力/共享落点核验、3.4 Owner验收准备与一次性交付包收口。不得抽样，不得重做第二阶段或308项母集。
-
-按PLAN V6.22 §4.2依序执行：
-1. 3.1 设计增量独立复核；
-2. 3.2 工程整改依据独立复核；
-3. 3.3 跨能力/共享落点双向追溯；
-4. 3.4 一次性交付包收口。
-
-当前已完成40/40包独立复核；3.3跨组完整性核验及3.4 Owner验收准备未完成。不得宣布第三阶段完成或向STC正式交付；不得提前分批交付、派工或施工。
+## Owner待接受的产品提案
+- MOH-005（B3 §11.7.12）：audio_muted与proactive_hints_enabled默认值、账号级/设备级作用范围、跨设备同步/冲突规则及未来音频范围。
+- PER-022/PER-023（B3 §11.7.13）：用户本人数据导出/删除范围、格式/交付/有效期/重试/保留、LegalHold、备份清理及审计/Receipt保留细节。
+- 未正式接受前不得实施对应工程或生产操作。ADM-004当前无Owner待决，只在有效政策明确保留特定Owner决定时条件触发。
+- 技术事项（权限旁路、Migration来源、RLS/GRANT、Storage/备份、Runtime身份、部署源包）由对应专业责任方作技术判断，不转交Owner替代专业判断。
 
 ## 必须保留的全局证据限制
-- Migration：main 126个SQL文件、生产ledger 50条；精确版本匹配19、file-only 107、ledger-only 31；七个重点M5 Migration及三份Personal Migration来源仍未闭合。禁止据此自动补登记、重跑或回滚。
-- 身份与授权：Principal映射4/11、Project Owner映射31/35、Membership/GovernanceGrant等生产记录为0；旧roles[]与Operator跨Owner旁路、过期Gate凭证限制继续保留。
-- RLS/函数ACL：五张目标Studio表RLS/FORCE关闭；目标SECURITY DEFINER函数ACL及可信DB Actor绑定仍需后续定点整改和验证。不得把PUBLIC EXECUTE直接推断为匿名可访问。
-- Storage：97条private_originals中91条verified，仅8条匹配Bucket对象key与size，83条无对象匹配；SHA、异盘备份、Restore Point和完整Storage恢复未验证。
-- Runtime：Producer/Worker/Gate角色定义已分离，但无mohen_%活动Session；Cloud Executor父控制面最小写权限未建立，真实运行态NOT_VERIFIED。
-- Vercel：最后READY CLI源包6515项，仅返回500项；至少52个.secrets、2个.env、321个.secrets/tmp未返回文件及本地原件/数据库/备份目录进入源包。公开HTTP可达性NOT_VERIFIED；部署源包安全子状态HOLD。
-- 工作面限制：G1历史封套隔离；G3 Live撤权/消费E2E未验证；G4 GL-005生产证据HOLD；G5 H-13/X-01、H-10/H-12、H-18及EXP-031传播限制；G6 XWK-014证据HOLD及MOH-005/PER-022/PER-023待Owner接受的提案。
-- 上述限制按具体能力、对象、动作及下游依赖生效，不自动阻断无关范围，也不构成MAB工作包级HOLD。
+- Migration：main 126个SQL文件、生产ledger 50条、精确版本匹配19、file-only 107、ledger-only 31；七个重点M5及三份Personal Migration来源未决。禁止自动补登记、重跑、回滚或生产写入。
+- Storage：83/8/6等对象数字是历史快照；生产对象映射、SHA、Bucket/RLS、备份/恢复本轮未重验。
+- Runtime：readiness runtime_verified=false、Gate NOT_VERIFIED；queryRows/pgQueryRows写DML只读通道差异未修复；生产身份/环境未验证。
+- Vercel：last READY为2026-12-11 CLI部署；路径清单6515项仅返回500、遗漏6015、20目录不完整，包含.env及至少52个.secrets路径；公开HTTP可达性/凭据有效性/Function bundle未验证。
+- 工作面限制按能力、对象、动作和下游依赖生效，不自动扩大为全组/全局HOLD。
 
-## Owner待决事项
-- MOH-005：个人偏好默认值、作用范围及同步规则。
-- PER-022/PER-023：个人数据导出/删除范围、交付与保留期限、LegalHold及备份清理规则。
-- 接受前不准入相应工程/生产动作。技术事项由专业责任方判断，不转交Owner替代专业判断。
+## CI与生产部署
+- 本轮未执行部署、Promotion、Alias变更、环境变量/Secret变更或保护配置修改。
+- 当前main与最后READY生产部署commit不同；不能将main文档状态描述为生产已部署或运行PASS。
+- 最近可回读CI状态与部署历史沿用既有CURRENT/工作包记录；本轮未重新触发CI或生产操作。
 
-## CI与生产部署（最近可回读记录）
-- 最近已记录workflow run 50611198364：MHKA工程权威路由Guard失败（NO_CROSS_TOOL_AUTHORITY及PLAN_RUNTIME_SCOPE_MISSING）；Typecheck/Tests/Build均跳过，不得标记通过。
-- 最近可回读的生产域名别名指向2026-12-11 READY部署commit 7c301d1496083bfec0f6b0be48b0950047ce1bb1；当前main与该部署commit不同。本轮未部署、未修改环境变量或生产配置。
-
-## 执行边界
-本轮第三阶段只读复核及正式审查记录写入；未修改业务代码、API、数据库、Schema/Migration、RLS/GRANT、Storage对象、生产数据、Runtime、环境变量、Secret或部署；未创建STC任务号；未向STC提前交付、派工或施工。CURRENT/AUTHORITY_INDEX/progress同步尚待本轮收尾完成。
+## 执行边界与停止点
+本轮仅审查GitHub文档、第二阶段正式成果、第三阶段复核记录、当前main源码/配置证据及既有只读核验结果，并写回MAB正式审查文档。未修改生产代码、API、数据库、Schema/Migration、RLS/GRANT、Storage、生产数据、Runtime、环境变量、Secret、部署或安全保护设置；未读取Secret/私有原件/个人内容/备份/数据库敏感页；未发起敏感路径GET。
+**最终停止点：第三阶段3.1—3.4审查与Owner验收材料准备完成，等待Owner本人审阅和决定。MAB第五步整体尚未闭环，STC-06尚未接收或施工。**
