@@ -75,6 +75,7 @@
 - G3 WATCH范围核对报告：`tasks/results/MAB/MAB_第五步第二阶段G3_WATCH消费撤权与跨工作面共享对象范围核对报告_20261219_V0.1.md`（当前正文V0.6；G3最终5/5工作包均READY_WITH_LIMITATIONS，HOLD=0；G3组MAB依据审查完成，Live跨工作面E2E仍待STC）。
 - G4组范围核定：`tasks/results/MAB/MAB_第五步第二阶段G4_HOME与GlobalHost范围核定及工作包分解报告_20261220_V0.1.md`（正文V0.9；6个工作包全部READY_WITH_LIMITATIONS，6/6准出、HOLD=0；G4正式闭环）。
 - WP-G4-01 HOME Live发现Feed、卡片投影与稀疏状态定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；B3 V1.53原位补充；报告正文V0.2；明确G5逐卡TypedRef/Revision、source/evidence/rights、G4-PL双门、PublishedWork独立模型及状态语义；生产Live与E2E限制保留）。
+- **WP-G4-01第三阶段AI辅助独立技术复核记录：** `tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md`；PASS_WITH_LIMITATIONS；确认Feed READY推导、Live逐卡投影、G4-PL双门、PublishedWork独立投影及四态/roam-all差异；生产/E2E证据限制保留。
 - WP-G4-02 HOME多视图、多尺度、推荐与附近线索定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；B3 V1.54原位补充；区分六主题视角与空间/时间/关系视图、视觉多尺度与语义层级、三类推荐与三类附近线索；D-02/H-18/PersonalDataGrant限制保留）。
 - WP-G4-03 HOME跨工作面源端适配定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md`（报告正文V0.2，READY_WITH_LIMITATIONS；B3 V1.56中央§3.7保留C-07 HOME→Studio U0，并在Studio U0原章节补齐来源/证据谱系持久化、幂等与确认边界；C-01/C-02仅审源端，HOM-015继承C-02；GL-013仅限制HOM-013实际Studio入口）。
 - WP-G4-04 Global Host、Context、Session连续性定点审查：tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md（READY_WITH_LIMITATIONS；GL-003/017、XWK-012；B3 V1.57原位刷新§13.6.1并对齐Task Owner/Grant/private,no-store；唯一Host/六Adapter/M5任务链复用，不新增Host/Agent/Task/Receipt/API/Schema；P1-02/E-04仅限制Live工程接线，非MAB HOLD）。
@@ -113,7 +114,7 @@
 
 **当前生产证据：** 2026-12-20 17:54（UTC+8）Supabase生产只读核验事实见WP-G1-08 V0.4、G2 V0.4、组级审查V0.4及准出矩阵V2.3。未将只读事实解释为工程PASS。
 
-**当前状态：** 第二阶段40/40工作包完成；G7-02策略边界纠偏、ADM-030引用修正及B3 V1.69六包继承核对已完成，见第二阶段全局报告V0.3。Owner于2026-12-21明确单人运作最高原则及第三阶段“AI辅助独立技术复核 + Owner最终验收”机制；此前以缺少具名第二自然人Reviewer为由判定BLOCKED的结论已纠正。第三阶段已正式启动；40包总台账已建立，当前16/40有独立AI复核记录（2 HOLD、14 PASS_WITH_LIMITATIONS），WP-G1-01意见HOLD（REV-G1-01-01，排序/投稿路由Operator跨Owner权限旁路），其余39包待逐项复核。Owner最终验收尚未提交。机制依据见MHKA-00 §1.1、SECURITY_ACCESS_CONTRACT §14.3.2、PLAN V6.22 §4.2—§4.3及TASK_EXECUTION_PROTOCOL §7。
+**当前状态：** 第二阶段40/40工作包完成；G7-02策略边界纠偏、ADM-030引用修正及B3 V1.69六包继承核对已完成，见第二阶段全局报告V0.3。Owner于2026-12-21明确单人运作最高原则及第三阶段“AI辅助独立技术复核 + Owner最终验收”机制；此前以缺少具名第二自然人Reviewer为由判定BLOCKED的结论已纠正。第三阶段已正式启动；40包总台账已建立，当前17/40有独立AI复核记录（2 HOLD、15 PASS_WITH_LIMITATIONS），WP-G1-01意见HOLD（REV-G1-01-01，排序/投稿路由Operator跨Owner权限旁路），其余39包待逐项复核。Owner最终验收尚未提交。机制依据见MHKA-00 §1.1、SECURITY_ACCESS_CONTRACT §14.3.2、PLAN V6.22 §4.2—§4.3及TASK_EXECUTION_PROTOCOL §7。
 
 **阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.22 §4.2及成果标准V1.4 §10.2/§10.7。
 
@@ -137,7 +138,7 @@
 - G7数据库/权限/Runtime身份/部署安全范围核定：`tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md`（正文V0.3；六个工作包全部READY_WITH_LIMITATIONS，6/6完成；10项既有能力引用，XWK-014跨G6/G7分责；生产与部署安全限制保留）。
 - MAB第五步第三阶段启动资格核验纠偏记录：`tasks/results/MAB/MAB_第五步第三阶段启动资格核验记录_20261221_V0.1.md`（当前正文V0.2；撤销“第二自然人Reviewer缺失即BLOCKED”的误判；第三阶段仍NOT_STARTED）。
 - 第二阶段G1—G7全局证据限制汇总与跨组完整性核对：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`（当前正文V0.3；PASS_WITH_LIMITATIONS；40/40工作包；补充纠正G7-02六项第6类能力准入边界、ADM-030引用及B3 V1.69六包继承核对；第三阶段尚未启动）。
-- **MAB第五步第三阶段40包AI辅助独立技术复核总台账：** `tasks/results/MAB/MAB_第五步第三阶段_40包AI辅助独立技术复核总台账_20261221_V0.1.md`；正式分母40包，当前16/40形成独立记录（2 HOLD、14 PASS_WITH_LIMITATIONS），Owner最终验收未提交。
+- **MAB第五步第三阶段40包AI辅助独立技术复核总台账：** `tasks/results/MAB/MAB_第五步第三阶段_40包AI辅助独立技术复核总台账_20261221_V0.1.md`；正式分母40包，当前17/40形成独立记录（2 HOLD、15 PASS_WITH_LIMITATIONS），Owner最终验收未提交。
 - **WP-G1-01第三阶段AI辅助独立技术复核记录：** `tasks/results/MAB/MAB_第五步第三阶段_WP-G1-01_AI辅助独立技术复核记录_20261221_V0.1.md`；AI意见HOLD，发现REV-G1-01-01（排序/投稿路由旧roles[] Operator跨Owner旁路）；仅受影响动作HOLD，不改变第二阶段READY_WITH_LIMITATIONS状态。
 - **WP-G1-02第三阶段AI辅助独立技术复核记录：** `tasks/results/MAB/MAB_第五步第三阶段_WP-G1-02_AI辅助独立技术复核记录_20261221_V0.1.md`；PASS_WITH_LIMITATIONS；D1—D7旧Owner待决已由矩阵V2.3解除。
 - **WP-G1-03第三阶段AI辅助独立技术复核记录：** `tasks/results/MAB/MAB_第五步第三阶段_WP-G1-03_AI辅助独立技术复核记录_20261221_V0.1.md`；PASS_WITH_LIMITATIONS；U0回执与研究启动顺序差异经独立核验。
