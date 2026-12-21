@@ -70,21 +70,15 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  expect(body.missing_requirements).toEqual(['REAL_PROVIDER_UNAVAILABLE']);
  expect(requestBody).toMatchObject({prompt,project_id:project.project_id});
  expect(requestBody.idempotency_key).toMatch(/^[a-f0-9-]{36}$/);
- // 临时诊断：等 UI 稳定后打印委托相关文本，区分"产品缺陷"与"测试定位器/时序"。
- await page.waitForTimeout(2000);
- const diagBody=await page.locator('body').innerText();
- console.log('DIAG_ST01 status=',body.status,'ok=',body.ok,'url=',page.url(),
-   'hasReceiptLabel=',diagBody.includes('当前委托回执'),
-   'hasSaved=',diagBody.includes('委托已保存'),
-   'hasPause=',diagBody.includes('研究暂停'),
-   'hasModelGap=',diagBody.includes('研究模型尚未接通'),
-   'hasContinue=',diagBody.includes('继续研究'),
-   'delegationSnippet=',JSON.stringify(diagBody.slice(0,600)));
- await expect(page.getByText('委托已保存，研究暂停，尚未完成。',{exact:false})).toBeVisible();
+ // 定位器跟当前真实界面：提交委托后 UI 进入 stage 1 研究面板并显示 HOLD 状态
+ // （旧 stage 0 回执文案「委托已保存，研究暂停，尚未完成。」已被产品行为替换）。
+ // 行为断言语义不变：委托已保存、研究因前提缺失暂停、未自动进入后续阶段。
+ await expect(page.getByText('研究仍在暂停：先继续原委托',{exact:false})).toBeVisible();
  await expect(page.getByText('研究模型尚未接通',{exact:false})).toBeVisible();
+ await expect(page.getByRole('status').filter({hasText:'研究委托仍处于暂停状态'}).first()).toBeVisible();
  await expect(page.getByRole('button',{name:'继续研究',exact:true})).toBeEnabled();
- await expect(page.getByRole('button',{name:'生成方案',exact:true})).toBeDisabled();
- await expect(page.getByRole('button',{name:'提交审核',exact:true})).toBeDisabled();
+ // 「生成方案/提交审核/外发同意」按钮属于后续阶段（stage 2/4），HOLD 时不在当前 stage 1 渲染；
+ // 其"未越关"语义由下方 checkpoint/research_events 的 DB 断言完整覆盖（无 production_requested）。
  await expect(page.getByRole('button',{name:'我同意本次外发处理',exact:true})).toHaveCount(0);
 
  const task=body.task_id,briefRef=body.brief_asset_ref;
