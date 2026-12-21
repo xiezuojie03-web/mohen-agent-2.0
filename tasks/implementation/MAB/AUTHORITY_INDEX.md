@@ -112,7 +112,7 @@
 
 **当前生产证据：** 2026-12-20 17:54（UTC+8）Supabase生产只读核验事实见WP-G1-08 V0.4、G2 V0.4、组级审查V0.4及准出矩阵V2.3。未将只读事实解释为工程PASS。
 
-**当前状态：** 第二阶段40/40工作包完成；G7-02策略边界纠偏、ADM-030引用修正及B3 V1.69六包继承核对已完成，见第二阶段全局报告V0.3。Owner于2026-12-21明确单人运作最高原则及第三阶段“AI辅助独立技术复核 + Owner最终验收”机制；此前以缺少具名第二自然人Reviewer为由判定BLOCKED的结论已纠正。第三阶段仍为NOT_STARTED（尚未开展实质审查），不再以第二自然人Reviewer作为启动门。机制依据见MHKA-00 §1.1、SECURITY_ACCESS_CONTRACT §14.3.2、PLAN V6.22 §4.2—§4.3及TASK_EXECUTION_PROTOCOL §7。
+**当前状态：** 第二阶段40/40工作包完成；G7-02策略边界纠偏、ADM-030引用修正及B3 V1.69六包继承核对已完成，见第二阶段全局报告V0.3。Owner于2026-12-21明确单人运作最高原则及第三阶段“AI辅助独立技术复核 + Owner最终验收”机制；此前以缺少具名第二自然人Reviewer为由判定BLOCKED的结论已纠正。第三阶段已正式启动；40包总台账已建立，当前1/40有独立AI复核记录，WP-G1-01意见HOLD（REV-G1-01-01，排序/投稿路由Operator跨Owner权限旁路），其余39包待逐项复核。Owner最终验收尚未提交。机制依据见MHKA-00 §1.1、SECURITY_ACCESS_CONTRACT §14.3.2、PLAN V6.22 §4.2—§4.3及TASK_EXECUTION_PROTOCOL §7。
 
 **阶段边界（强制）：** MAB第二阶段形成完整设计依据与工程定点整改依据；MAB第三阶段独立复核并准备完整交付包；两阶段完成后一次性交付STC。STC接手后才实施代码/数据/Migration变更、集成、回归和真实E2E。任何专项报告、CURRENT或索引中的旧文字不得将STC施工/生产E2E改写为MAB准出前置条件；冲突时执行PLAN V6.22 §4.2及成果标准V1.4 §10.2/§10.7。
 
@@ -136,6 +136,8 @@
 - G7数据库/权限/Runtime身份/部署安全范围核定：`tasks/results/MAB/MAB_第五步第二阶段G7_数据库权限Runtime身份与部署安全范围核定及工作包分解报告_20261220_V0.1.md`（正文V0.3；六个工作包全部READY_WITH_LIMITATIONS，6/6完成；10项既有能力引用，XWK-014跨G6/G7分责；生产与部署安全限制保留）。
 - MAB第五步第三阶段启动资格核验纠偏记录：`tasks/results/MAB/MAB_第五步第三阶段启动资格核验记录_20261221_V0.1.md`（当前正文V0.2；撤销“第二自然人Reviewer缺失即BLOCKED”的误判；第三阶段仍NOT_STARTED）。
 - 第二阶段G1—G7全局证据限制汇总与跨组完整性核对：`tasks/results/MAB/MAB_第五步第二阶段G1-G7全局证据限制汇总与跨组完整性核对报告_20261221_V0.1.md`（当前正文V0.3；PASS_WITH_LIMITATIONS；40/40工作包；补充纠正G7-02六项第6类能力准入边界、ADM-030引用及B3 V1.69六包继承核对；第三阶段尚未启动）。
+- **MAB第五步第三阶段40包AI辅助独立技术复核总台账：** `tasks/results/MAB/MAB_第五步第三阶段_40包AI辅助独立技术复核总台账_20261221_V0.1.md`；正式分母40包，当前1/40形成独立记录，Owner最终验收未提交。
+- **WP-G1-01第三阶段AI辅助独立技术复核记录：** `tasks/results/MAB/MAB_第五步第三阶段_WP-G1-01_AI辅助独立技术复核记录_20261221_V0.1.md`；AI意见HOLD，发现REV-G1-01-01（排序/投稿路由旧roles[] Operator跨Owner旁路）；仅受影响动作HOLD，不改变第二阶段READY_WITH_LIMITATIONS状态。
 - WP-G7-02生产Principal/Account/ProjectMembership/GovernanceGrant与机器身份定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md`（当前正文V0.2；READY_WITH_LIMITATIONS；六项能力生产事实保留；六项仍第6类HOLD，不准入A/B/C整改；Principal映射4/11、Owner映射31/35、Membership/Grant 0行；旧roles[]/Operator旁路及Gate凭证限制）。
 - WP-G7-01 Migration目录/生产账本/Schema来源对账：`tasks/results/MAB/MAB_第五步第二阶段WP-G7-01_Migration目录账本与生产Schema来源对账报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；main 126 SQL/生产ledger 50/精确匹配19/file-only 107/ledger-only 31；七个重点M5与三份Personal Migration均未登记、来源未决；未执行生产Migration）。
 
