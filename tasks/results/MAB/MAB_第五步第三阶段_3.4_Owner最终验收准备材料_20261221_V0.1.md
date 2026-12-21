@@ -19,7 +19,7 @@ MAB第五步第三阶段已完成40个第二阶段工作包的AI辅助独立技�
 | 3.1设计增量综合复核 | PASS_WITH_LIMITATIONS |
 | 3.2工程整改依据综合复核 | PASS_WITH_LIMITATIONS |
 | 3.3跨组完整性核验 | PASS_WITH_LIMITATIONS |
-| 3.4 Owner验收材料 | 已准备，待Owner审阅 |
+| 3.4 Owner验收材料 | 已准备，待Owner决定是否授权下一步 |
 | Owner最终验收 | NOT_SUBMITTED / PENDING_OWNER_DECISION |
 | MAB第五步整体闭环 | 尚未成立 |
 | STC-06正式交付 | 尚未发生 |
@@ -47,7 +47,7 @@ MAB第五步第三阶段已完成40个第二阶段工作包的AI辅助独立技�
 
 ## 3. 3.1设计增量综合清单
 
-3.1报告结论PASS_WITH_LIMITATIONS。40包所需设计依据均已在B3 V1.69、MHKA及现行专业合同中找到唯一权威落点；没有证据支持新增平行设计规范、第二数据真源、第二状态机或重分配原STC-01—05责任。
+3.1报告结论PASS_WITH_LIMITATIONS。40包所需设计依据在原始技术核验基线B3 V1.69、MHKA及现行专业合同中均找到唯一权威落点；随后Owner决策继承治理已将PD-02/03/08纳入当前B3 V1.70及SECURITY/API/PERSISTENCE合同。没有证据支持新增平行设计规范、第二数据真源、第二状态机或重分配原STC-01—05责任。
 
 核心设计边界：
 
@@ -160,7 +160,7 @@ Owner验收不等于G0—G5专业Gate签发，也不等于生产系统/部署安
 - [x] 3.1设计增量综合复核报告形成。
 - [x] 3.2工程整改依据综合复核报告形成。
 - [x] 3.3跨组完整性核验报告形成。
-- [x] 3.4 Owner验收材料、限制清单和Owner待决提案汇总形成。
+- [x] 3.4材料、技术限制清单、已接受Owner决策及后续专业授权边界汇总形成。
 - [x] CURRENT、AUTHORITY_INDEX、progress、PLAN及总台账同步并回读。
 - [ ] Owner本人审阅并作出最终验收/退回/风险接受/保留限制决定。
 - [ ] Owner决定完成前，不得宣布MAB第五步整体闭环或交付STC-06。
