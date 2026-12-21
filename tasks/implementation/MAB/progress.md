@@ -847,3 +847,10 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 根治动作：新建仓库根 `CAPABILITY_STATUS.md`（能力状态唯一权威快照），含§1已具备且已验证能力、§2已决策不再提交Owner事项、§3当前真实技术缺口、§4 Owner保留权唯一范围、§5依据与维护。接入五处强制必读：AGENTS §1、AGENTS §2 STC-06首段、STC-06 README、AUTHORITY_INDEX §2、CURRENT 有效依据、TASK_EXECUTION_PROTOCOL 开头；LOCAL-BUILD-LEDGER 开头反向指向。
 - 效果：判断"是否具备/是否已解决/是否问Owner"的第一入口统一为 CAPABILITY_STATUS.md，先于progress与历史HOLD清单；已验证能力与已决策事项禁止重复提出。
 - 边界：本批为治理文件与索引同步，未改工程实现、未写生产、未解除HOLD、未关闭阶段C。提交SHA见本条之后回读记录。
+
+## 2026-12-21｜治理职责收敛：能力判定与施工记录分工（Owner裁定）
+
+- Owner裁定：①能力判定只归 CAPABILITY_STATUS.md（结论式）；②施工记录不进 CAPABILITY_STATUS.md，LOCAL-BUILD-LEDGER 与 progress 二选一保留 progress（追加式过程证据账）；③保留 CAPABILITY_STATUS.md 新建文档并确保必读。
+- 执行：CAPABILITY_STATUS §5 明确职责边界（只做能力判定、不记施工过程）；§1 全部依据指针从 LOCAL-BUILD-LEDGER 改为 progress 各批次回执，仅一处保留 LOCAL-BUILD-LEDGER 为"历史追溯、非当前入口"；LOCAL-BUILD-LEDGER 开头降级为历史归档、不再要求新会话必读。
+- 核查：AGENTS/TASK_EXECUTION_PROTOCOL 无 LOCAL-BUILD-LEDGER 必读指针残留；CAPABILITY_STATUS 无虚构文件名残留。
+- 边界：本批为治理文件职责收敛，未改工程实现、未写生产、未解除HOLD、未关闭阶段C。
