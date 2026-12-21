@@ -386,3 +386,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-04_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为26/40，结论2 HOLD、24 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读复核；未运行浏览器/E2E，未创建Project/ResearchTask或生产数据；未修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/Provider/部署；未创建STC任务或交付/派工/施工。
 - 下一工作包：WP-G5-05；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G5-05独立技术复核
+
+- 起始main HEAD：`e7dc31b59a6e8dbe60612f69611a1d064da2427d`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G5-05报告（Blob `a9bdebfd25600069c3e290956507f80c8abb435c`）、B3 V1.69 §11.4.8—§11.4.10/§19.14—§19.15、308策略表EXP-031行、EXP-015/search/retrieve/Workbench、API-018/ReadModel/SpatialEvidence、computePreciseInvalidation、invalidation_events/dependency_edges Migration、内容绑定资格与长期资格Migration。
+- 独立结论：WP-G5-05 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认API-015缺可信qualification上下文，retrieve失败关闭/degraded；Live UI明确提示降级并可重试；当前没有逐结果失效原因/精准阻断/合法剩余内容继续/恢复统一闭环；invalidation_events仅UNASSESSED/BLOCKED语义；computePreciseInvalidation是纯函数，不等于传播执行；Gate dependency_snapshot与领域修订依赖分离；长期资格Migration支持long_term_basis/re_review_on。
+- 本轮未连接Supabase/未查询生产表、函数、Migration Ledger；第二阶段生产行数/事件数/资格数/修订边填充与函数运行结果不作为本轮新鲜确认；独立Gate撤销/生产传播保持HOLD。EXP-031仍CROSS_CUTTING_NO_SINGLE_MAPPING，不创建X-05。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-05_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为27/40，结论2 HOLD、25 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核；未执行Gate撤销/资格变更/生产E2E，未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署；未新增Mapping/依赖图/资格表/失效事件表/平行API；未创建STC任务或交付/派工/施工。
+- G1—G5适用工作包已逐包完成复核；下一步进入G6-01，继续按正式清单逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
