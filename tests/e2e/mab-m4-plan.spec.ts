@@ -132,11 +132,17 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  const taskIndex=await owner.get('/api/studio/tasks');
  expect(taskIndex.status()).toBe(200);
  expect((await taskIndex.json()).tasks.find((t:{task_id:string})=>t.task_id===task).project_id).toBe(project.project_id);
- await page.getByRole('button',{name:'研究底稿',exact:true}).click();
- await page.getByRole('button',{name:'继续',exact:true}).click();
+ // 定位器跟当前真实界面：reload 后经「以往研究档案」展开，再点对应项目的「继续」恢复持久任务。
+ // 项目标题由 ensureProject 取 prompt 前40字符（见 StudioWorkbench.tsx:274）。
+ await page.getByRole('button',{name:'以往研究档案',exact:true}).click();
+ const projectTitle=prompt.replace(/\s+/g,' ').trim().slice(0,40);
+ const restoreRow=page.locator('.studio__rename').filter({hasText:projectTitle});
+ await restoreRow.getByRole('button',{name:'继续',exact:true}).click();
  await expect(page.getByText(prompt,{exact:true})).toBeVisible();
  await expect(page.getByText('已从受授权的持久任务恢复',{exact:false})).toBeVisible();
- await expect(page.getByRole('button',{name:'申请进入 D00—D05'})).toHaveCount(0);
+ // HOLD 任务不得申请生产：当前界面该按钮仍渲染但禁用（无 BOUND 原件 + 任务暂停），
+ // 行为语义由下方 production/resume 的 409 断言再次确认。
+ await expect(page.getByRole('button',{name:'申请进入 D00—D05'})).toBeDisabled();
  await expect(page.getByText('研究委托仍处于暂停状态',{exact:false})).toBeVisible();
  // A held research task must not reserve a budget or start the original Runner.
  const productionHold=await owner.post(`/api/studio/research-tasks/${task}/production`);
