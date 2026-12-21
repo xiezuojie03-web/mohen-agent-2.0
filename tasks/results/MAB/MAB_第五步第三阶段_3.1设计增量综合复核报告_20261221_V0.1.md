@@ -1,0 +1,55 @@
+# MAB第五步第三阶段｜3.1设计增量综合复核报告
+
+- 版本：V0.1
+- 核验基线：main HEAD `219a26ab4fcfb44d09c8a888bdf2789af420660e`
+- 依据：PLAN V6.22 §4.2—§4.3；成果标准V1.4；TASK_EXECUTION_PROTOCOL V0.9
+- 复核主体：ChatGPT / AI辅助独立技术复核；非自然人Reviewer、非专业Gate签发、非Owner验收
+- 范围：G1—G7全部40个第二阶段工作包及其对应第三阶段逐包复核记录；不重做第二阶段，不重新审计308项母集
+
+## 1. 综合结论
+
+**3.1设计增量综合复核：PASS_WITH_LIMITATIONS。**
+
+40包逐项复核中，未发现需要新建第二套规范、平行数据真源、平行状态机或未经授权改变产品方向的普遍性设计缺口。各工作包设计增量均可回归到现行B3 V1.69、MHKA-00—05、专业合同及既有Owner正式裁决。已完成的设计补充应继续在原权威文件原位继承，不因第三阶段复核再次复制或重开。
+
+本结论不表示所有工程能力已实现，不解除任何HOLD、NOT_VERIFIED、NOT_RUN、DEFER或生产证据限制。
+
+## 2. G1—G7设计增量复核收敛
+
+| 组别/工作包 | 设计复核结论 | 唯一权威依据与收敛结果 | 必须保留的限制 |
+|---|---|---|---|
+| G1：WP-G1-01—10 | 设计增量PASS | Studio Project、ResearchTask、Brief、DirectorPlan、WorkRevision、Asset、Source/Original、Claim/Evidence、MediaSelection沿用B3 V1.69及既有专业合同；不新增第二正文、第二Revision、第二Asset/Claim/Media真源 | WP-G1-01、WP-G1-04的具体授权动作HOLD；WP-G1-08双Revision历史映射及其下游动作限制继续传递；G229/G_HOLD、资格与生产限制不解除 |
+| G1/G2：WP-G1G2-02 | 设计增量PASS | Admin审核、Reviewer/Gate、formal publication、撤回及精确Revision比较沿用现有发布链；ADM-004仅在有效政策明确保留Owner决定时触发，不设默认Owner终签节点 | 资格/Reviewer有效期、生产Grant及真实发布消费验证限制保留；旧“WP-G1-08工作包HOLD”措辞不得恢复，当前是包级READY_WITH_LIMITATIONS、具体动作HOLD |
+| G3：WP-G3-01—05 | 设计增量PASS | PublishedPointer、PublicationSnapshot、精确WorkRevision消费、WatchSession、逐请求资格/权利重验及C-03/C-05目标端边界沿用B3 V1.69 | Studio WATCH当前资格有效期路径、进度/结束回执、媒资读取、Personal Adapter及EXP↔WATCH Live连接未验证或HOLD |
+| G4：WP-G4-01—06 | 设计增量PASS | HOME六视角、Live Feed四态、G4-PL/G5双门、语义层级/推荐/附近线索、C-01/C-02/C-06/C-07源端、唯一Host、Session、Search/Notification沿用B3原位补充 | GL-013仅限制HOM-013/C-07实际Studio入口；P1-02/E-04未授权时Host保持NOT_CONNECTED；GL-005生产搜索证据HOLD；多视口、Live Feed、通知E2E未验证 |
+| G5：WP-G5-01—05 | 设计增量PASS | EXP对象/关系逐边证据、topic隔离、时空证据、Trail/Branch/Checkpoint、C-08 EXP→Studio及EXP-031跨域依赖沿用B3 V1.69；不新增X-05、第二关系图或第二资格真源 | API-015可信资格上下文、H-10/H-12、H-13/X-01、H-18、D-02、EXP-031结果级传播和Live状态限制继续保留 |
+| G6：WP-G6-01—07 | 设计增量PASS_WITH_LIMITATIONS | PersonalDataGrant、Principal、Personal对象、兴趣/Resume/Journey、Reference/Copy、Studio/WATCH/EXP来源边界沿用B3 §11.7；不新增第二Personal Profile、Preference Store、Journey服务或个人数据授权语义 | MOH-005待Owner正式接受；PER-022/PER-023 §11.7.13仍为PROPOSED / OWNER_ACCEPTANCE_REQUIRED；PER-019/020/025分类7证据限制、XWK-014生产证据HOLD继续 |
+| G7：WP-G7-01—06 | 设计增量PASS_WITH_LIMITATIONS | Migration来源归因、身份/权限、RLS/GRANT/函数ACL、Storage/原件/备份、Runtime/Cloud Executor、部署源包安全沿用既有DB/Persistence/Security/Runtime合同与B3 §13 | Migration来源未决；生产身份/权限/Storage/备份/Runtime未重验；Vercel CLI部署源包安全HOLD/NOT_READY |
+
+## 3. 需要明确继承的设计增量
+
+1. **身份与授权分层。** Account/Principal/Session、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential/GateCredential、机器/Agent身份分别定义；Owner所有权不自动等于管理Grant，Operator标签不等于跨Owner动作授权。唯一规范为SECURITY_ACCESS_CONTRACT §12、§14；B3为派生映射。
+2. **Studio与发布双对象链。** WorkRevision正文与资格/发布封套不得合并；Admin决策、PublishedPointer、PublicationSnapshot及WATCH精确消费分别履行源端和目标端职责。
+3. **资格、权利与消费上下文。** G0—G5专业Gate、rights、consumer、purpose、scope、Revision及撤权逐请求复核；HOME/EXP/WATCH/Personal只按各自用途消费，不签发上游资格。
+4. **唯一Host与跨工作面连接。** C-01—C-08按既定源端/目标端分责；ContextEnvelope、TypedRef、ReturnAnchor不是授权凭据，目标端必须重新鉴权。
+5. **EXP关系与资格依赖分离。** 领域依赖边、来源/证据谱系、Gate资格祖先链不是同一对象；精确Revision绑定不足时保持UNKNOWN/隔离，不弱匹配。
+6. **Personal数据自主权。** PersonalDataGrant默认DENY；用户本人导出/删除、Agent用途授权、Project资产、源对象及审计保留分别处理。
+7. **基础设施与生产证据边界。** Migration文件存在不证明生产执行；RLS开关不等于权限有效；Bucket/对象登记不等于字节完整；Runtime角色定义不等于生产会话验证；部署源包包含敏感路径不等于公开泄露。
+
+## 4. Owner产品决策边界
+
+当前仅保留两组需要Owner明确接受或修改的既有提案：
+
+- **MOH-005（B3 §11.7.12）：** audio_muted与proactive_hints_enabled的默认值、账号级/设备级作用范围、跨设备同步与冲突规则、未来音频范围。未接受前不得持久化或实施。
+- **PER-022/PER-023（B3 §11.7.13）：** 用户本人数据导出/删除的对象范围、格式与交付、有效期/重试/保留、LegalHold、备份清理及审计/Receipt最小保留。既有MAB-OWNER-PD-20261216-01不等于对本提案全部细节的接受；未接受前不得实施。
+
+ADM-004当前无Owner待决：仅在有效政策明确保留特定Owner决定时条件触发，不设置默认终签。GL-013 ProductLevel authority source属于既有平台专业权威来源问题，局部限制HOM-013/C-07，不将其误写成新增Owner产品选择题。
+
+## 5. 结论与后续边界
+
+- 本轮无需修改B3 V1.69或新建设计规范；已存在的设计增量继续由B3唯一真源承载。
+- 不得将设计依据PASS推导为工程实现、生产运行、专业Gate或Owner验收PASS。
+- 3.1复核不授权任何代码、API、数据库、Schema/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署变更。
+- 原STC-01—05专业责任不转移；MAB只形成设计增量与工程整改依据，不实施工程整改。
+
+**3.1状态：完成，PASS_WITH_LIMITATIONS。**
