@@ -397,3 +397,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-05_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为27/40，结论2 HOLD、25 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读复核；未执行Gate撤销/资格变更/生产E2E，未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署；未新增Mapping/依赖图/资格表/失效事件表/平行API；未创建STC任务或交付/派工/施工。
 - G1—G5适用工作包已逐包完成复核；下一步进入G6-01，继续按正式清单逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G6-01独立技术复核
+
+- 起始main HEAD：`941eaa6ace17f69ae772bc4e4523196cfd87d6c2`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G6-01报告（Blob `7186c80062a194026325d6e7c38384928a5f2c6b`）、B3 V1.69 §11.7.2/§11.7.3/§11.7.6/§11.7.7/§11.7.8、SECURITY §12.1—§12.5、API_TOOL §10.1、PERSISTENCE §6.1/§6.5、308策略表PER-001/PER-002/PER-024/GL-015/XWK-014五行，以及当前Principal/Grant/Approve/Revoke/Events Routes、PersonalGrantRepository、PersonalSpaceWorkbench/MyAccessPanel、Grant Migration/单测定义。
+- 独立结论：WP-G6-01 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认可信Session→Account→Principal、Grant申请REQUESTED、Approve固定503 GRANT_ACTIVATION_HOLD、Revoke/Events Repository路径存在；Live仅显示granteeType/ref/purpose/status/actions，缺data_scope/consent/issued/expires/revoked/policyVersion/grantVersion/auditRef；MyAccessPanel项目/平台权限与PersonalDataGrant分离。
+- 第二阶段/B3记录生产Grant/事件/用途/受托方注册表0行及RLS/GRANT状态；本轮未连接Supabase，不作为新鲜生产确认。XWK-014生产证据HOLD，Grant授权粒度/默认期限与用途/受托方注册政策仍待Owner签认；不执行Grant申请/激活/撤回，不创建样本。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-01_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为28/40，结论2 HOLD、26 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核；未查询生产Grant/Principal/角色/权限/个人数据，未执行生产E2E；未修改代码/API/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/Provider/部署；未创建STC任务或交付/派工/施工。
+- 下一工作包：WP-G6-02；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。

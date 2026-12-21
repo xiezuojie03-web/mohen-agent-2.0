@@ -32,7 +32,7 @@
 **MAB第五步第三阶段已正式启动，当前处于逐包AI辅助独立技术复核阶段。** 复核机制为“AI辅助独立技术复核 + Owner最终验收”；不要求第二自然人、第二账户或虚构外部Reviewer。
 
 - 40包总台账：`tasks/results/MAB/MAB_第五步第三阶段_40包AI辅助独立技术复核总台账_20261221_V0.1.md`。
-- 当前进度：27/40已形成独立复核记录；结论分布2 HOLD、25 PASS_WITH_LIMITATIONS；WP-G3-05、WP-G4-01—06、WP-G5-01—05均为PASS_WITH_LIMITATIONS；尚余13包未形成独立复核记录。
+- 当前进度：28/40已形成独立复核记录；结论分布2 HOLD、26 PASS_WITH_LIMITATIONS；WP-G3-05、WP-G4-01—06、WP-G5-01—05、WP-G6-01均为PASS_WITH_LIMITATIONS；尚余12包未形成独立复核记录。
 - WP-G1-01记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G1-01_AI辅助独立技术复核记录_20261221_V0.1.md`；发现REV-G1-01-01，旧roles[] Operator跨Owner旁路未在该包工程依据中精确约束。
 - WP-G3-05记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G3-05_AI辅助独立技术复核记录_20261221_V0.1.md`；C-03设计/整改依据复核PASS_WITH_LIMITATIONS，Live双向连接NOT_CONNECTED/NOT_VERIFIED。
 - WP-G4-01记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；Live逐卡Feed、G4-PL、公开作品卡片及完整四态仍有证据/实现限制。
@@ -46,6 +46,7 @@
 - WP-G5-03记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-03_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；X-04/S1—S5合同完整，H-18真实数据限制继承，topic问题归WP-G5-01，S5未接通。
 - WP-G5-04记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-04_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；C-08设计合同PASS但EXP Live源端未接通，C-07/PD-05不继承，EXP-031不建X-05。
 - WP-G5-05记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G5-05_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；EXP逐结果失效传播未接通，BLOCKED非传播完成，生产Gate撤销/修订级依赖数据本轮未重验。
+- WP-G6-01记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G6-01_AI辅助独立技术复核记录_20261221_V0.1.md`；设计增量PASS、工程整改依据PASS_WITH_LIMITATIONS；Grant激活503 HOLD、GL-015只读字段投影缺项、XWK-014生产证据HOLD，生产数据本轮未重验。
 - Owner最终验收：NOT_SUBMITTED；不得将AI技术意见视为Owner验收或生产安全PASS。
 
 按PLAN V6.22 §4.2依序执行3.1设计增量、3.2工程整改依据、3.3跨能力/共享落点核验、3.4 Owner验收准备与一次性交付包收口。不得抽样，不得重做第二阶段或308项母集。
@@ -56,7 +57,7 @@
 3. 3.3 跨能力/共享落点双向追溯；
 4. 3.4 一次性交付包收口。
 
-当前已完成27/40包独立复核；尚余13包、3.3跨组完整性核验及3.4 Owner验收准备未完成。不得宣布第三阶段完成或向STC正式交付；不得提前分批交付、派工或施工。
+当前已完成28/40包独立复核；尚余12包、3.3跨组完整性核验及3.4 Owner验收准备未完成。不得宣布第三阶段完成或向STC正式交付；不得提前分批交付、派工或施工。
 
 ## 必须保留的全局证据限制
 - Migration：main 126个SQL文件、生产ledger 50条；精确版本匹配19、file-only 107、ledger-only 31；七个重点M5 Migration及三份Personal Migration来源仍未闭合。禁止据此自动补登记、重跑或回滚。
