@@ -331,3 +331,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-05_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为21/40，结论2 HOLD、19 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
 - 本批只读复核；未修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/Secret/部署；未改变Owner既有裁决或身份架构；未创建STC任务或交付/派工/施工。
 - 下一工作包：WP-G4-06；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G4-06独立技术复核
+
+- 起始main HEAD：`9fa239ba639bc0ef0e366dda2bbe75b1fd6a8151`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G4-06报告（Blob `bf0cbc01b9286a9e25439eb93717f8f68adece21`）、B3 V1.69 G-07/V1.59定点补充、308策略表GL-005—GL-009五行（Blob `8c1fff38ab6f3100313ac20e60cb1adcdc72babb`）、EXPERIENCE §10、SECURITY §13、PERSISTENCE §7、API_TOOL §11，以及GlobalNav/search API/retrieve/publication/notifications API/Repository/Migration。
+- 独立结论：WP-G4-06 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认搜索前端不检查res.ok/不消费degraded、catch清空结果并混淆空态；通知API/Repository已有cursor与本人隔离，但GlobalNav未消费next_cursor；通知错误无面板内显式重试。GL-008现有已读链保持KEEP；H2隔离浏览器历史证据不升级为当前HEAD或生产PASS；通知事件源仅确认studio.execution_receipts INSERT触发器。
+- GL-005生产证据HOLD原样继承；未发起生产搜索/通知请求，未读取生产通知表/业务事件，未运行当前HEAD E2E。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-06_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为22/40，结论2 HOLD、20 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据/Runtime/部署/外部配置；未新增事件总线/通知服务/搜索服务/数据对象；未创建STC任务或交付/派工/施工。
+- 下一工作包：WP-G4后续适用包已完成至G4-06；按正式清单进入G5-01，继续逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
