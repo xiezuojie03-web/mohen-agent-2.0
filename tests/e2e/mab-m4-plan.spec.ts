@@ -145,18 +145,19 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  const restoreTasks=page.waitForResponse(r=>r.url().endsWith('/api/studio/tasks')&&r.request().method()==='GET'&&r.status()===200);
  await restoreRow.getByRole('button',{name:'继续',exact:true}).click();
  await restoreTasks;
- // 恢复为异步链（GET tasks→status→production→setDelegation）；给回执渲染时间，
- // 并输出恢复后页面文本用于定位。行为断言保持不变。
- await page.waitForTimeout(2500);
- const diagBody=await page.locator('body').innerText();
- console.log('DIAG_ST01_RESTORE',JSON.stringify({receiptCount:await page.locator('.studio__receipt').count(),hasPrompt:diagBody.includes(prompt),bodyHead:diagBody.slice(0,1400),errors:await page.locator('.studio__error').allInnerTexts(),notices:await page.locator('.studio__drawer-note').allInnerTexts()}));
- // 恢复后委托内容渲染在「委托：{prompt}」回执里（studio__receipt-brief），故用非精确匹配。
+ // 恢复为异步链（GET tasks→status→production→setDelegation），给回执渲染时间。
+ // 真实产品恢复后自动停在 stage 1 研究面板；委托全文只在 stage 0「当前委托回执」
+ // (studio__receipt-brief) 渲染。切回委托 tab 验证恢复的委托内容与判定，再回研究 tab
+ // 验证 HOLD 呈现。两者都是被恢复状态在不同 stage 的真实可见信号，非源码存在。
+ await page.waitForTimeout(1500);
+ await page.getByRole('tab').filter({hasText:'委托'}).first().click();
  await expect(page.getByText(prompt,{exact:false})).toBeVisible({timeout:15000});
- // 定位器跟当前真实界面：持久任务恢复后，委托回执显示「已恢复这份研究任务的原始问题。」
+ // 持久任务恢复后，委托回执显示「已恢复这份研究任务的原始问题。」
  // （StudioWorkbench.tsx:357 的 delegation.judgement），而非旧提示文案「已从受授权的持久任务恢复」。
  await expect(page.getByText('已恢复这份研究任务的原始问题',{exact:false})).toBeVisible();
- // HOLD 任务不得申请生产：当前界面该按钮仍渲染但禁用（无 BOUND 原件 + 任务暂停），
+ // 回到研究面板验证 HOLD：任务暂停时不得申请生产、状态如实呈现；
  // 行为语义由下方 production/resume 的 409 断言再次确认。
+ await page.getByRole('tab').filter({hasText:'研究'}).first().click();
  await expect(page.getByRole('button',{name:'申请进入 D00—D05'})).toBeDisabled();
  await expect(page.getByText('研究委托仍处于暂停状态',{exact:false})).toBeVisible();
  // A held research task must not reserve a budget or start the original Runner.
