@@ -196,19 +196,40 @@ export async function generateDirectorPlans(
   return generateDirectorPlansFromFacts(facts, brief, auth);
 }
 
+/** H3 may copy only the exact 「（出处：…）」 part or the exact snippet of one
+ *  material instead of the whole fact string. Resolve it back to that single
+ *  source fact; never widen beyond the facts actually passed in. */
+function resolveBeatProvenanceRef(ref: string, facts: string[]): string | null {
+  if (facts.includes(ref)) return ref;
+  const matches = facts.filter((fact) => {
+    const m = /（出处：([\s\S]+)）$/.exec(fact);
+    if (!m) return false;
+    const snippet = fact.slice(0, m.index);
+    return ref === m[1] || (snippet.length > 0 && ref === snippet);
+  });
+  return matches.length === 1 ? matches[0] : null;
+}
+
 export function parseBeatCandidates(value: unknown, facts: string[]): Beat[] | null {
   const parsed = value as { beats?: Array<Partial<Beat>> } | null;
   if (!Array.isArray(parsed?.beats) || !parsed.beats.length) return null;
-  const allowed = new Set(facts);
   let previous = -1;
+  const normalized: Beat[] = [];
   for (const beat of parsed.beats) {
     if (!beat || !nonempty(beat.title) || !nonempty(beat.narration) || !nonempty(beat.visual)
       || !Number.isSafeInteger(beat.directorTimecodeMs) || beat.directorTimecodeMs! < 0
       || beat.directorTimecodeMs! <= previous || !strings(beat.provenanceRefs)
-      || !beat.provenanceRefs.length || !beat.provenanceRefs.every(ref => allowed.has(ref))) return null;
+      || !beat.provenanceRefs.length) return null;
+    const refs: string[] = [];
+    for (const ref of beat.provenanceRefs) {
+      const resolved = resolveBeatProvenanceRef(ref, facts);
+      if (!resolved) return null;
+      refs.push(resolved);
+    }
     previous = beat.directorTimecodeMs!;
+    normalized.push({ ...(beat as Beat), provenanceRefs: refs });
   }
-  return parsed.beats as Beat[];
+  return normalized;
 }
 
 /** H3：生成章节 + 旁白（基于选定方案 + 真实材料），带导演时码与溯源 */
@@ -216,7 +237,7 @@ export async function generateBeats(plan: DirectorPlan, facts: string[], auth?: 
   if (directorExternalProcessingBlocker(auth)) return null;
   if (!validPlan(plan) || !strings(facts) || !facts.length) return null;
   const system = `你是墨痕的创作编导。基于给定的真实历史材料和一个选定的讲故事方案，生成这部短作品的分镜章节。
-铁律：1. 只能使用材料里的事实，禁止新增任何年份、地名、人物、关系、事件；2. 每章给出 title（标题）、narration（旁白，2-3句话，纪录片口吻，只讲有据内容）、visual（画面建议，1句，基于材料里的对象）、directorTimecodeMs（导演时码，毫秒，从0递增，各章间隔约5000-15000）、provenanceRefs（逐项原样引用输入真实材料列表中的完整字符串，不得自编标识符）；3. 共 3-5 章；时码是播放时间，不是历史年代。4. 只输出 JSON：{"beats":[{"title":"...","narration":"...","visual":"...","directorTimecodeMs":0,"provenanceRefs":["..."]}]}，不要多余文字。`;
+铁律：1. 只能使用材料里的事实，禁止新增任何年份、地名、人物、关系、事件；2. 每章给出 title（标题）、narration（旁白，2-3句话，纪录片口吻，只讲有据内容）、visual（画面建议，1句，基于材料里的对象）、directorTimecodeMs（导演时码，毫秒，从0递增，各章间隔约5000-15000）、provenanceRefs（每项必须整条原样复制输入真实材料列表中的某一条完整字符串，包含句末的（出处：…）整段；不得截断、改写或自编标识符）；3. 共 3-5 章；时码是播放时间，不是历史年代。4. 只输出 JSON：{"beats":[{"title":"...","narration":"...","visual":"...","directorTimecodeMs":0,"provenanceRefs":["..."]}]}，不要多余文字。`;
 
   const user = `真实材料：\n${facts.map((f) => "- " + f).join("\n")}\n\n选定方案：${plan.angle}\n结构要点：${plan.points.join("；")}`;
   const text = await callLlm(system, user, 0.7, auth, "llm_director_h3");

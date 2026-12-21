@@ -12,3 +12,22 @@ it('rejects reversed timecodes',()=>{expect(parseBeatCandidates({beats:[{...beat
 it('preserves an input reference without inventing an identity',()=>{expect(parseBeatCandidates({beats:[beat]},['record-1'])).toEqual([beat]);});
 it('returns complete, structurally valid director candidates without attesting history',()=>{expect(parseDirectorCandidates({planA:plan,planB:{...plan,angle:'alternate'}})).toEqual({planA:plan,planB:{...plan,angle:'alternate'}});});
 it('rejects a malformed saved plan',()=>{expect(parseDirectorCandidates({planA:{angle:'bad'},planB:plan})).toBeNull();});
+it('resolves an exact 出处-only provenance ref back to the single source fact',()=>{
+  const fact='正文事实。（出处：私有原件证据候选 · original-1 / read unit r1 / evidence e1）';
+  const beats=parseBeatCandidates({beats:[{...beat,provenanceRefs:['私有原件证据候选 · original-1 / read unit r1 / evidence e1']}]},[fact]);
+  expect(beats).toEqual([{...beat,provenanceRefs:[fact]}]);
+});
+it('resolves an exact snippet-only provenance ref back to the single source fact',()=>{
+  const fact='正文事实。（出处：私有原件证据候选 · original-2）';
+  const beats=parseBeatCandidates({beats:[{...beat,provenanceRefs:['正文事实。']}]},[fact]);
+  expect(beats).toEqual([{...beat,provenanceRefs:[fact]}]);
+});
+it('rejects an ambiguous 出处 shared by two facts',()=>{
+  const facts=['甲。（出处：共享出处）','乙。（出处：共享出处）'];
+  expect(parseBeatCandidates({beats:[{...beat,provenanceRefs:['共享出处']}]},facts)).toBeNull();
+});
+it('rejects a truncated 出处 that is not an exact part of any fact',()=>{
+  const fact='正文事实。（出处：私有原件证据候选 · original-3）';
+  expect(parseBeatCandidates({beats:[{...beat,provenanceRefs:['私有原件证据候选']}]},[fact])).toBeNull();
+  expect(parseBeatCandidates({beats:[{...beat,provenanceRefs:['出处：私有原件证据候选 · original-3']}]},[fact])).toBeNull();
+});
