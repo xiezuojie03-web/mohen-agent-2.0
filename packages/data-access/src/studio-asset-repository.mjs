@@ -103,8 +103,11 @@ export function createStudioAssetRepository(pool) {
   const transaction = createAppTransaction(pool, 'STUDIO_IDENTITY_REQUIRED');
   return {
     listProjects(sessionToken) {
-      // 工作区列表必须按当前身份作用域：studio.projects 的 RLS 当前未启用，
-      // 且存在一条 qual=true 的宽松策略，只依赖 RLS 会把他人项目一并返回（跨 Owner 读取）。
+      // REV-G1-07-01 注释纠偏：生产 catalog 只读核验显示 studio.projects 当前
+      // RLS ON 且 owner policy 对 mohen_app_runtime 有效（非 superuser、无 BYPASSRLS）。
+      // 但显式 owner 过滤仍保留为 defense-in-depth：不依赖单一 RLS 状态，避免
+      // 环境/策略变化或宽松 qual 策略导致跨 Owner 读取。此处按身份作用域过滤，
+      // 与 Owner RLS 各司其职；不得据此删除过滤或擅自改 RLS/Policy/GRANT。
       return transaction(sessionToken, async client => (await client.query(`select project_id,project_title,research_scope,lifecycle_status,
         created_at::text as created_at from studio.projects
         where owner_user_id = control.current_app_user_id()

@@ -19,6 +19,9 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [inviteCode, setInviteCode] = useState("");
+  // GL-011：仅在 API 返回 invalid_invite 时显示邀请码输入，不探测环境配置。
+  const [needInvite, setNeedInvite] = useState(false);
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -30,13 +33,15 @@ export default function RegisterPage() {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, username, password }),
+        body: JSON.stringify({ email, username, password, invite_code: inviteCode }),
       });
       const json = (await res.json()) as { ok?: boolean; reason?: string };
       if (!res.ok || !json.ok) {
+        setNeedInvite(json.reason === "invalid_invite");
         setErr(REASON_ZH[json.reason ?? ""] ?? "注册失败，请重试");
         return;
       }
+      setNeedInvite(false);
       router.push("/");
       router.refresh();
     } catch {
@@ -93,11 +98,26 @@ export default function RegisterPage() {
           />
         </div>
 
+        {needInvite && (
+          <div className="auth-field">
+            <label htmlFor="invite_code">邀请码</label>
+            <input
+              id="invite_code"
+              className="auth-input"
+              type="text"
+              autoComplete="off"
+              value={inviteCode}
+              onChange={(e) => setInviteCode(e.target.value)}
+              placeholder="请输入邀请码"
+            />
+          </div>
+        )}
+
         <button className="auth-btn" type="submit" disabled={loading}>
           {loading ? "注册中…" : "注册"}
         </button>
 
-        {err && <p className="auth-err">{err}</p>}
+        {err && <p className="auth-err" role="alert">{err}</p>}
 
         <p className="auth-switch">
           已有账号？<Link href="/login">去登录</Link>

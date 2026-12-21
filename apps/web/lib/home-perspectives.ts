@@ -173,3 +173,54 @@ export function derivePerspectiveFeed(
   }
   return { kind: "CONTENT", perspective, cards };
 }
+
+// ---- STC-06 Batch-13 / WP-G4-01 REV-G4-01-01、REV-G4-01-05：Feed 四态状态合同 ----
+// B3 V1.69 §11.3.4/§13.3：READY 要求请求范围内每个预期专题成功读取且至少有一张完整合格卡；
+// SPARSE 保留逐专题成功/空/HOLD/ERROR 明细；EMPTY 仅全部成功读取但无合格卡；ERROR 按读取失败；
+// 内部 HOLD（资格/权利未证）不得伪装成普通 EMPTY/ERROR 或展示候选。
+// 关键纪律：摘要 available/storyCount/数组下标/Demo Fixture 都不能证明"完整合格卡"。
+
+/** HOME 发现 Feed 对外四态 + 内部 HOLD。 */
+export type HomeFeedStatus = "READY" | "SPARSE" | "EMPTY" | "HOLD" | "ERROR";
+
+/** 单专题读取状态明细：保留 topic 身份，不串味。 */
+export interface HomeTopicFeedState {
+  topicKey: string;
+  status: HomeFeedStatus;
+  /** G5 摘要是否可读（不等于存在完整合格卡）。 */
+  summaryAvailable: boolean;
+  /** 当前可证明的完整合格卡数量。 */
+  qualifiedCardCount: number;
+}
+
+/**
+ * 完整合格卡计数（B3：稳定 cardId + 精确 TypedRef@Revision + 来源/证据/权利 + 当前 G5）。
+ * 当前 read-model-bridge 只输出摘要（entities/relations/storyCount/available…），
+ * 不含逐卡 artifact_revision / TypedRef / source / evidence / rights 资格字段，故任何摘要
+ * 都不能证明存在完整合格卡，恒为 0——这是 fail-closed 诚实保护，不是待修缺陷。
+ * 待 bridge 输出逐卡资格字段后再在此按 B3 核证计数，绝不用 available 等摘要信号替代。
+ */
+export function countQualifiedCards(_summary: ProductionRelationSummary): number {
+  return 0;
+}
+
+/** 单专题状态：只有可证明的完整合格卡才可能进入 READY；否则诚实 EMPTY。 */
+export function classifyTopicStatus(summary: ProductionRelationSummary): HomeFeedStatus {
+  return countQualifiedCards(summary) > 0 ? "READY" : "EMPTY";
+}
+
+/**
+ * 由逐专题状态聚合整体状态，保留 topic 身份（roam-all 由六专题结果聚合，不独立升级）。
+ * - 任一 ERROR（读取/资格/解析失败）先暴露；
+ * - 任一内部 HOLD（资格/权利未证）次之，不得伪装成 EMPTY/ERROR 或展示候选；
+ * - 全部专题 READY → READY；部分 READY → SPARSE；其余 → EMPTY。
+ */
+export function aggregateHomeFeedStatus(states: readonly HomeTopicFeedState[]): HomeFeedStatus {
+  if (states.length === 0) return "EMPTY";
+  if (states.some((s) => s.status === "ERROR")) return "ERROR";
+  if (states.some((s) => s.status === "HOLD")) return "HOLD";
+  const ready = states.filter((s) => s.status === "READY").length;
+  if (ready === states.length) return "READY";
+  if (ready > 0) return "SPARSE";
+  return "EMPTY";
+}

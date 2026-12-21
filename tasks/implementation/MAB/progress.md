@@ -601,3 +601,217 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 ### STC06-HANDOFF-01｜本地开发方法按需指向
 
 - 基线 `b91fed8ad7142962a5d4b43164c0a234e3bea573`，CI 50724033609 的 MHKA 路由已通过，下一项静态检查提示 AGENTS 与 PLAN 缺少既有开发方法的唯一路径。初始 main 同样缺失。按 OWNERSHIP_MAP 补回两处按需导航，保留 STC-06 本地读取例外。临时目录用原检查器复现并确认 MHKA 与开发方法两项检查通过。无新增必读或产品能力，未改 CI 或检查器。
+
+## 2026-12-21｜STC-06｜Batch-00 本地全项目差异同步
+
+- `e0b00dd917f2f2ef5a1dfcc8e264f6a64cfd645c → 429819ac93b2081770ead3d55d6844fe7d4f4a31 → 429819ac93b2081770ead3d55d6844fe7d4f4a31｜新增550/修改23/删除0/改名0（落地路径573）｜本地独有成果零冲突保留：无未跟踪、无同名目录、无符号链接、无大小写冲突，.mohen 与 node_modules 及62711个被忽略文件未动｜HEAD=T、索引与受控工作区差异=0、B3 与 STC-06 全批次入口及 AGENTS/PLAN/索引/协议到位｜下一卡 Batch-01`。
+- 起点 L 为本地 main 落后1提交的干净工作区，origin 指向 xiezuojie03-web/mohen-agent-2.0，无未结束合并/冲突/变基。一次性 `git fetch --no-tags origin main` 得 FETCH_HEAD=T，与已核验交付提交一致且含 README/Batch-00 入口；L 是 T 祖先、本地无分叉提交，按条件执行 `git merge --ff-only T`，未重新克隆、整目录覆盖、强制覆盖或清理。
+- 依据 AGENTS §2 STC-06 本地专用入口：首次仅读 README 与 Batch-00，免除每窗通读四件套、逐批远程查验与逐批推送。本批不安装依赖、不启动业务、不执行生产操作；交付的38项限制性通过、2项HOLD及 WATCH 资格/CLI 源包等限制原样保留，本批仅对齐受控差异，未解除任何 HOLD。
+
+## 2026-12-21｜STC-06｜Batch-01 对象授权与两组受限操作
+
+- WP-G7-02（GL-014/ADM-018/ADM-021/ADM-030/XWK-014/XWK-016）：按独立复核记录 V0.1 与策略表核证，六项均第6类生产证据 HOLD、步骤1.4不准入工程整改；旧 roles[]/Operator 旁路、Admin 治理无 Grant 签发/成员创建函数等代码差异可确认，但生产 Account/Principal/Membership/Grant/ReviewerBinding/ServiceCredential 与 DB 连接身份未查询，历史快照不作新鲜确认。**仅核证，未改代码、未查生产、未转类、未新增工程任务。**
+- WP-G1-01（REV-G1-01-01）：`beat-order/route.ts`、`submissions/route.ts` 守卫由默认 `guardRoute(params,table)` 改为 `guardRoute(params,table,true)`，收紧为对象 Owner 校验，旧 roles[] operator 不再跨 Owner 写入/投稿。既有 `reorderBeats` CAS、提交资格链、409/错误语义原样继承，未新增排序服务或第二正文。
+- WP-G1-04（REV-G1-04-01）：`status/route.ts` 由 `canAccess(...,isOperatorSession)` 改为 `canAccess(...,false)`；`events/route.ts` 改 `guardRoute(...,true)` 且响应补 `cache-control:no-store`；`resume/route.ts` 改 `guardRoute(...,true)`。production Route 的 `canAccess(...,false)`/owner 严格模式保持未动。5条入口均为逐请求最小 Owner 校验，服务层按 id 直查的私有 checkpoint/event/payload 不再被跨 Owner 读取或恢复。
+- 依据：B3 S-02「完整 Membership 合同未激活时继续用已验证最小 Owner 路径，不得自建 Membership Schema」；Batch-01「只收紧五条入口及对应服务，禁止全局放行/全局删除角色/新身份体系」。未修改全局 `guard.ts`/`ownership.ts`/`session.ts`/`auth.ts`，未新建 Grant/Membership 正向。
+- 隔离反例：新增 `tests/unit/stc06-g1-owner-boundary.test.ts`，证明 ownerOnly 守卫拒绝异主 Operator 且不调用 canAccess 旁路、匿名在归属查询前拒绝、五条入口均传 `ownerOnly=true`、status 用 `canAccess(...,false)` 且 403 不读任务、Owner 正向与私有 no-store。
+- 验证：受影响 6 个单测文件 54 项全通过（含新增 9 项反例）；`pnpm --filter @mohen/web typecheck` 通过；ReadLints 五文件无诊断。未运行生产 HTTP/DB/E2E，未连接 Supabase，未改 Schema/Migration/RLS/GRANT/Storage/Runtime/Secret/部署，未解除任何生产证据 HOLD。
+- 遗留限制（不夸大）：本次仅落实最小 Owner 路径；ACTIVE Membership / 专项 GovernanceGrant 正向、真实跨账户 E2E、生产可达性仍按 G7-02 第6类 HOLD 与 WP-G1-01/04 原限制保留。合法 ACTIVE 成员按合同正向、撤销/过期 Grant 拒绝等待 G7 专业凭生产证据在独立授权下解除，本批不自建身份体系替代。
+- 下一卡 Batch-02（迁移来源、运行身份与数据库权限）：按目录顺序读取，仍在既有授权内，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-02 迁移来源、运行身份与数据库权限（离线核对）
+
+- 本卡为离线核对，明确禁止补登记/重跑/回滚/发起 Run/改权限。三包独立复核结论均 PASS_WITH_LIMITATIONS，无仓内代码施工项；按复核「不在本包修代码、生产权限修复须另行授权」执行，仅核证并留证。
+- WP-G7-01：本地离线核对 `supabase/migrations/*.sql` 共126个，14位84/12位41/3位1（008），与复核记录一致；卡列十个迁移文件全部存在。7个重点M5与3份Personal的 `git hash-object` 与复核列示比对：9/10 精确一致；`20261123120000_mab_m5_st05_st07_project_and_body_authority.sql` 实际 blob `1673db8ede4333e5990a5aab6ef9b857745baf5c`，复核原件列示 `1673db8ede4333e5990a5ab6ef9b857745baf5c`（少了1个 a，为复核记录笔误），实际 `git hash-object`=`git rev-parse HEAD:` 一致，仓库源文件未变。该文件差异仅为历史报告表达，不触发生产动作；七个M5与三份Personal来源保持 UNRESOLVED_SOURCE/HOLD。
+- WP-G7-05：源码核对确认 `holdRun`（cloud-production-server.mjs L51-52）与 `claimCloudProductionRun`（cloud-production-runtime.mjs L18-23）经 `db.queryRows` 执行 `UPDATE control.production_runs`；`pgQueryRows`（node-pg-client.mjs L93-101）直接 `pool.query` 且对瞬时错误重试，无只读事务/语句白名单，queryRows 名称不构成只读保证；readiness（cloud-execution-readiness.mjs L80）固定 `runtime_verified:false`、`gate_qualification:'NOT_VERIFIED'`。写通道隔离问题作为定点整改依据保留，本批不改代码。
+- WP-G7-03：五个生产目标函数（apply_execution_control / persist_private_director_plan / persist_private_submission_snapshot / persist_private_work_revision / private_work_rights_summary）在当前 main 的 SQL 定义数=0，仅有调用/引用（如 formal-publication-chain.ts L112），与复核 REV-G7-03-03 一致：生产函数源/ACL/来源缺口保持。源码确认 Migration 存在 RLS/FORCE/Policy/GRANT/SECURITY DEFINER 多种组合，须逐表逐函数核验。
+- 未连接 Supabase/未查生产 ledger/Schema/pg_policies/pg_proc/pg_roles/有效权限，未查询 Vercel 环境或 Secret，未补登记/重跑/回滚/DDL/DML/GRANT/RLS/函数替换/生产数据/Runtime/部署，未改任何代码文件，未解除任何生产证据 HOLD。生产权限修复、写通道隔离、Migration 来源闭合均由 DB/Security/Runtime 专业责任方在另行授权下执行。
+- 下一卡 Batch-03（原件恢复与发布包检查）：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-03 原件恢复与发布包检查（隔离核对）
+
+- 本卡两项独立，明确不接触线上私有内容/凭据/敏感路径、不部署。两份独立复核均 PASS_WITH_LIMITATIONS，无仓内可执行施工项；按复核执行隔离核对与留证，不读取任何 Secret/原件正文/备份内容。
+- WP-G7-04：源码核对确认私有原件状态链与字节验证边界存在——media 路由（works/media/[assetId]/route.ts）先核 Published/rights/Asset/原件状态/Hash/MIME，`original_state=STORED_VERIFIED` 才经 `storage.readVerified(key,sha256,byte_size)` 代理且 `cache-control:no-store`；`backup-restore-drill.mjs` 注释明确只还原自管 Schema 到临时库、不触碰 Storage 对象字节、不证明 mohen-private-originals 可还原；Bucket Migration 仅开发环境。83/8/6 对象映射、WAL/托管备份/异盘副本均为历史快照，未重新查询、未读字节、未重算 SHA，来源 HOLD 与 MEDIA_UNAVAILABLE/G229 限制保持。
+- WP-G7-06：`.vercelignore` blob `b662e9dc...` 仅4条工具目录规则，未排除真实 .env/.secrets/private-originals/备份/verification 等；`.gitignore` 有敏感排除但不阻止 CLI 上传；`vercel.json` 关闭 Git 自动部署（git.deploymentEnabled=false）。CLI 源包污染（含 .env 与至少52个 .secrets 路径、6515 文件仅返回500）为历史 CONFIRMED 快照，本批不部署、不打开敏感文件、不发起敏感路径 GET、不轮换 Secret。公开可达性/凭据有效性/Function bundle/完整文件树仍 NOT_VERIFIED。
+- 保守边界：`.vercelignore` 扩展与清洁 staging、完整 Manifest、部署后全量回读属于复核列示的 Owner 待授权事项（清洁部署源包整改与验证）及部署相关动作，未经专项授权本批不修改、不部署；源包安全状态保持 HOLD/NOT_READY，限制该包不扩大为全平台禁发。
+- 未连接 Supabase/未读 Storage 字节/生产Bucket/对象/数据库/备份，未读取环境变量/Secret，未上传/删除/恢复/配置/部署，未改任何代码文件，未解除任何生产证据 HOLD。
+- 下一卡 Batch-04（全局导航、唯一墨痕与消息）：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-04 全局导航、唯一墨痕与消息
+
+- WP-G4-05（GL-001/002/004/010/011/012/018）：在现有 API/UI/CSS 定点整改。`/api/session/me`、`/api/auth/me` 对有效数据库账户新增 `account_status`（来源 public.users.status），env-admin 虚拟身份不伪造、inactive/匿名不返回私有状态；GlobalNav 账户菜单展示账户状态摘要，与 Session authenticated 分离，不展示 ProductLevel。注册页在 API 返回 `invalid_invite` 时才显示邀请码输入并随原请求提交 `invite_code`，open 默认裁决不变、不探测环境配置；错误提示加 role=alert。登出 API 响应新增如实字段 `server_revoked`（flag 关闭=false 仅清当前 cookie；开启且撤销成功=true；撤销失败仍 503 不清 cookie），GlobalNav 据此区分“当前浏览器退出/服务端撤销”，不宣称全设备登出。five-ui.css 新增 768—1279px 平板紧凑导航（保留四项、隐藏品牌副标与搜索/通知标签、不启用移动底栏）及新增 UI 元素样式。
+- WP-G4-06（GL-005—009）：GlobalNav `runSearch` 检查 `res.ok`/`json.ok` 与 `degraded`，区分 idle/loading/ok/empty/degraded/error，失败不清空成“没有找到”；通知 `openNotify` 保存 `next_cursor`，新增 `loadMoreNotifications`（按 cursor 追加、按 id 去重、不漏不重）与面板内显式 `retryNotifications`（GL-009，只刷新 Session 并重调现有 GET，不清空已有项）；账户/模式/错误切换处同步清空 cursor。GL-005 生产证据 HOLD 原样保留，通知已读/RLS/本人隔离未改。
+- WP-G4-04：核证唯一 MohenHostProvider/Host 结构存在、六 Adapter 接口存在且 Live 连接恒 `NOT_CONNECTED`；status/events 的 Owner/no-store 修复已在 Batch-01 承接，本批不重复改。Live 真接入受 P1-02/E-04 Runtime 授权门约束，保持 NOT_CONNECTED/HOLD，禁止 Demo 代发。
+- 字号控制（GL-018）专业判断为受限项，本批未实施：B3 G-03 当前正文明确「GL-018字号放大仅按§2.3形成设计，不在本包授权FE代码施工」，两阶段复核均记「设计PASS、实现NOT_CONNECTED、未授权代码施工」；全站 app/*.css 有487处固定px字号，合规实现需全站文本Token rem 化（五档/不放大装饰/不覆盖浏览器缩放/仅会话态/aria-live），远超本批定点边界，zoom 捷径违反 B3 红线。设计参数已在 B3 §2.3/§11.10 完整形成，FE 施工须专项授权后作为横切可访问性任务执行，本批不擅自实现。
+- 验证：新增 `tests/unit/stc06-g4-account-session.test.ts` 7项（account_status 仅有效账户/不伪造、登出撤销状态如实）；受影响 6 个单测文件 59 项全通过；`pnpm --filter @mohen/web typecheck` 通过；ReadLints 无诊断。未运行真实浏览器多视口/键盘/读屏/触控与生产 E2E；未连接 Supabase、未读生产环境配置、未改生产数据/Schema/Migration/RLS/GRANT/Storage/Runtime/Secret/部署。
+- 下一卡 Batch-05（Studio 委托、启动与知识缺口）：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-05 Studio 委托、启动与知识缺口（代码级核证，费用链受限）
+
+- 两包独立复核均 PASS_WITH_LIMITATIONS、整改依据完整，但完整实施触及研究启动链与费用触发（runResearch 在同请求内调用 Provider/扣费），强依赖真实 Owner/ACTIVE Project/Provider/Receipt 与 DB 回读 E2E；当前处「离线、不启动业务、不连生产、不调用 Provider/不产生费用」边界，按 AGENTS §5 不把源码存在冒充真实运行 PASS，故本批做代码级核证并精确定位断点，不擅自改动费用触发链。未改任何代码文件。
+- WP-G1-03（REV-G1-03-01，STD-B01/B04/B06）：代码事实与复核一致——StudioWorkbench L680 `setDelegation({brief:text})` 在 API 请求前执行、L1257 `userSentDelegation=Boolean(delegation?.brief)` 派生 U0、L1526 据此显示“委托已确认”；`/api/studio/research-tasks/route.ts` 仅收 prompt/topic/work_id/project_id/idempotency_key、budgetCeiling 传 undefined；`studio-research.ts` L131 request_hash 仅覆盖 owner/project/prompt/topic/work_id/projectScope，L220—221 先写 brief_asset_saved 再写 research_started 并接着 runResearch，无独立 U0 确认回执。待实施断点（需真实运行环境授权验证）：API 接收并校验结构化 Brief 与用户约束字段→纳入 request_hash/BriefRevision/Checkpoint→保存 U0 确认事件与回执且绑定 Project/Task/Owner/BriefRevision/Actor/幂等Key→U0 回执先于 research_started→前端 U0 仅由服务端回执派生→失败/超时/未确认不启动研究。不改默认预算政策、不新建 Brief 真源。
+- WP-G1-06（STD-R01/R14）：代码事实一致——`research.ts` L375—394 将 decision.gaps/discoveryGaps/knowledgeRoute 缺口合并为 finalGaps 字符串；`material-score.ts` GapReport 仅聚合统计与 nextQueries，无逐项缺口 ID/对象/Revision/责任/状态/关闭证据；无“不创建 ResearchTask、不调用 Provider”的独立只读检索入口；`knowledge-routing.mjs` 对 shared coverage 保持 SOURCE_GAP_UNCONFIRMED、`retrieve-formal.ts` sharedQualifiedCoverage 恒 NOT_VERIFIED。本包依赖 WP-G1-04 的 status/events 对象级授权（已在 Batch-01 收紧），新入口须自行按 B3 S-02 校验 Session/Owner/ACTIVE Project/consumer/purpose/scope/资格。待实施断点：独立只读检索入口（复用 G5 L5 与 Owner/Project G0—G4，自建权限校验）+ 逐项结构化缺口投影与关闭/重开回执链；跨 Project 低层复用未证保持受限，不把空结果当全库无来源。
+- 未连接 Supabase/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未运行真实 Owner E2E；未解除任何 HOLD。
+- 下一卡 Batch-06（来源、原件与研究资产）：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-06 来源、原件与研究资产（复用现有 fail-closed API 的接线）
+
+- 两包独立复核均 PASS_WITH_LIMITATIONS、第二阶段 READY_WITH_LIMITATIONS，整改依据充分且复用既有对象。依卡面「手动上传、候选获取和用途视图缺接线」「资料抽屉接13类资产浏览/观察编辑/主动归档，补证透传 Task 快照，复用 Head/Revision/Link/UseEvent/CAS」及「仅限所列动作，既有迁移只作证据」，在既有授权内做可离线验证的接线与契约补全，不新建服务/权利规则/资产库。
+- WP-G1-07（REV-G1-07-01，STD-R10/R12/R15补证/R16）：`assets/route.ts` POST 透传 `origin_task_id`/`origin_task_snapshot`（Repository `saveRevision` 已含 requireId/快照校验且 fail-closed，缺失保持 null/{}，Route 不重算不伪造）；`studio-asset-repository.mjs` 注释纠偏为「生产 catalog 显示 studio.projects RLS ON、owner policy 对 mohen_app_runtime 有效（非 superuser/无 BYPASSRLS），但保留显式 owner 过滤作 defense-in-depth」，未删过滤、未改 RLS/Policy/GRANT。StudioWorkbench「13类知识资产」Tab 接 `GET /api/studio/assets?browse=1`（q/kind/cursor 筛选续页、详情、references 九动作 decision、use_events 真源投影），空/失败/DEMO 未投影如实显示，不前端重算权利、不把空结果说成全库无资产。
+- WP-G1-05（STD-B03/R13）：StudioWorkbench 新增受控上传控件接 `POST /api/studio/attachments`（file/project_id/idempotency_key/rights_declared FormData），成功展示服务端真源回执 original_id/revision_id/sha256/byte_size 且 rights 恒 `declared_unverified`，上传后递增刷新键重读私有原件清单；大小/类型/Origin/SHA/开关的 fail-closed 全在服务端，前端如实呈现失败原因不伪造成功。候选选择/Commons/SHL 受限获取链已接线且 Owner/Project 绑定正确（复核确认无 WP-G1-04 式跨 Owner 缺口），本批未改费用链。
+- 隔离反例：新增 `tests/unit/stc06-g6-asset-rights.test.ts` 11 项（Task 快照透传/缺失默认值/拒绝非 human origin/no-store/匿名先拒；九动作唯一词典/缺失 unknown/仅显式 allowed 放行/未知动作名不推断；上传 rights 声明源码契约）。
+- 验证：新增 11 项 + 相关既有 60 项（assets route/attachment/rights 词典/history）全通过；STC-06 三批隔离测试合计 27 项通过；`tsc --noEmit` 通过；ReadLints 四文件无诊断。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：生产 Storage 开关、bucket/策略、Migration Ledger、真实 Owner 上传/获取/下载/登记回读、九动作 decision 正向消费、research-read 用户观察编辑与 research_collection 主动保存均 NOT_VERIFIED，按 G7 与两包原限制保留 HOLD；DEMO 模式对 assets/attachments POST 未投影（404 如实显示为不可用）；观察编辑/主动归档的完整写入工作流依赖真实 Owner/Project/Source refs 与 E2E，本批接线只到浏览/详情/九动作投影与受控上传回执，不冒充已验收。未连接 Supabase/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-07：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-07 认识、证据比较与导演决策（受权限/费用边界约束）
+
+- 两包独立复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS。按「禁止为读 Claim 放宽全库权限、真实模型及费用须在既有授权内」判定边界：WP-G1-09 生产 app_runtime 对 world.claim_revisions/claim_evidence_links/entities/relation_claims/changes 均无 SELECT 权限，复核明令禁止宽泛 GRANT/RLS 或复用 GateAuthority 角色；I01/I05/I09 真实读取与 U2 回执全链 HOLD，本批只做代码级核证定位，不放宽权限、不伪造投影。
+- WP-G1-09（STD-I01/I05/I09）：核证 `studio-research-read.ts` 全文无 claim_revisions/claim_evidence_links 查询，StudioWorkbench 抽屉无 Claim 受控投影，`selectDirectorPlan` 仅 A/B 导演方向不等同 I09 认识选择；生产 97 条 ClaimRevision 仅 7 条有直接 Evidence link、无独立 epistemic_status 列，安全读取/资格证据不足保持 HOLD/NOT_VERIFIED。断点（需独立授权）：Owner/Project 最小受控 Claim 只读合同（Project/Task/Actor/purpose/scope/审计）→ 精确 Revision 比较投影 → I09 独立 U2 事件回执（继承 REV-G1-04-01 权限边界）；不新建第二 Claim/Evidence/Gate 真源。
+- WP-G1-02（STD-C01/C02/C03）：具备条件两项落地——(1) H1 finding 接收与展示：`StudioWorkbench` plans state 增加 `finding?: H1Finding`，接收 director-plans API 已返回的 finding，在 A/B 方案同屏展示共用历史问题/认识增量/支持范围/证据限制，缺项显示 UNKNOWN 且标注「不得据此升格为事实」；DEMO 恢复快照无 finding 则如实不显示。(2) U2 选择读回核对回执：`director-plans/[id]/select/route.ts` 在 selectDirectorPlan 后重新 `getDirectorPlan` 读回，核对 selected=which、beats 条数一致、research_snapshot_hash 绑定存在，返回 plan_id/selected/snapshot/project/delegation/root 回执，不一致返回 409 selection_readback_mismatch 失败关闭；不改 selectDirectorPlan 返回形状以免破坏既有契约。
+- WP-G1-02 受限项（未实施）：D1—D7 逐项结构化判断与证据边界、A/B 同维度多维比较差异、H2→H3 已确认判断传递均触及真实模型 prompt/费用链与 stub H1 限制，须在受控 Provider/Grant 授权下实施；本批不擅自改费用链、不预设新表/新状态机。D1—D7 规范性定义已由现行合同确立（复核历史裁定纠偏），不重新带回 Owner 待决 HOLD。
+- 隔离反例：新增 `tests/unit/stc06-g7-director-evidence.test.ts` 9 项（U2 回执一致/selected 不符/快照缺失/beats 不符/读回缺失/选择失败不读回；finding 展示与 API 源码契约；Claim 读取 HOLD 源码核证）。
+- 验证：新增 9 项 + 导演相关既有 51 项（studio-jsonb/director-plan-body-authority/project-binding/project-route/director-commit）全通过；`tsc --noEmit` 通过；ReadLints 三文件无诊断。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：Claim/Evidence 安全读取、I01/I05 解释比较、I09 U2 生产回执、D1—D7 结构化、A/B 多维比较、H2→H3 传递、真实 Provider 调用均 NOT_VERIFIED/HOLD；本批 finding 展示与 U2 回执仅代码级与隔离测试验证，不冒充生产 PASS。未连接 Supabase/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-08：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-08 作品正文、修订与选材（离线核证，动作级 HOLD）
+
+- 两包独立复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS，但下游动作全部动作级 HOLD，无具备条件的仓内施工项。按卡面「02 来源与权限未证时不得改历史数据」「禁止按时间或标题猜配/回填/消费」「当前选择入口 503/HOLD 必须保留到依赖满足」执行离线核证留证，不改代码、不碰生产数据。
+- WP-G1-08（STD-C09/C13/C11）：核证确认唯一正文真源为 `publication.work_revisions`，`forkWorkRevision` 只从 publication 正文读源、具备 CAS（`where max(revision_no)=expected`）/幂等（operationId）/不可变（insert 新 revision、`on conflict do nothing`）/canonicalUuid 校验；`studio.work_revisions` 仅为资格封套。发现 UI 三处契约偏差（revisions 仅 POST 无 GET、saveNewRevision 发 body_text 而 Route 要 plan_id、restore 发 revision_id/读 camelCase 而 Route 要 source_revision_id/返 snake_case）——但历史 GET/Restore/Fork 全链在复核 §5 列为动作级 HOLD，生产 26 条 Publication Revision 与 5 条 Studio Revision 交集 0、formal_revision_id 非空 0、无精确关联，且 restore 按钮依赖恒空的 revisionList（GET 缺失）而不可达。故不修这些 UI 契约使其「看起来可用」（会构成动作级 HOLD 的未授权消费），保持原状并留证。WATCH/Admin 封面正文归一、封套快照复制语义、5 条 unbound 旧封套隔离、Migration Ledger 来源差异（20261123120000/130000 未登记）均按 HOLD 保留，不回填/弱匹配/重跑/删除。
+- WP-G1-10（STD-C05/C06）：核证 `media-selection` POST 固定 503/HOLD 且不写 MediaSelection、`media-candidates` 仅返回 REGISTERED_CANDIDATES/selection_state=HOLD、`selectMediaCandidates` 只返回 title/license/author/intended_use 无稳定 asset_id/revision_id/rights_snapshot；多分镜主预览仅第一 Beat、文字风格/配乐方案不等于真实媒资。复核明确固定 503 是正确失败关闭而非待修缺陷，依赖 WP-G1-08 双链一致性未解除前选择写入/历史回读/WATCH 消费继续 HOLD。本批不改 503、不新增媒体 Provider/表/AssetKind/播放服务。
+- 核证留证：新增 `tests/unit/stc06-g8-body-media-hold.test.ts` 7 项（media-selection 503、候选 HOLD、候选无稳定身份、revisions 无 GET、fork 唯一正文真源、fork CAS/幂等/不可变、formal_revision_id 精确绑定），锁定既有 fail-closed 保护防误开放。
+- 验证：新增 7 项 + 媒资边界既有 4 项全通过；`tsc --noEmit` 通过。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：WATCH/Admin 正文归一、历史 Revision GET、Restore、Fork 后资格封套关联、三条 PUBLIC Snapshot 与六条 PublishedPointer 精确关联、5 条 unbound 封套映射、MediaSelection 真实写入与多分镜媒资消费均 NOT_VERIFIED/HOLD；本批仅源码与契约核证，不冒充生产 PASS。未连接 Supabase/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-09：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-09 Admin 审核、发布与撤回
+
+- 复核 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS；八项共享能力（STD-D07/ADM-004/005/006/007/008/031/DLG-009）设计依据成立。按卡面「过期、撤权、作者自审、缺独立 Reviewer 回执均不得发布」「无触发政策不加 Owner 默认终签」，实施具备条件的一项应用层安全修复，其余动作级 HOLD 保留。
+- REV-G1G2-02-01（具备条件，已修）：`studio-formal-qualification.ts` 的 `currentAuditDep` 原 SQL 只筛 `current_valid`，会把过期 G5 审计当作当前资格复用；复核生产 7 条 G5 work_revision 审计 current_valid=true 但 valid_until 全过期、`current_qualification_is_valid` 全返 false。在 SQL 增加与数据库 decide_editorial/publish_exact_revision 同判的 `(valid_until is null or now() < valid_until)`，过期审计返回 null → ensureG5Signed 走重新签发/HOLD；应用层只收紧不放宽，不改数据库、不碰生产数据。
+- REV-G1G2-02-02/03（文档措辞，非本仓代码施工项）：ADM-004 为条件性 Owner 终签机制、当前无触发政策不设默认终签；WP-G1-08 工作包 READY_WITH_LIMITATIONS、其具体 Revision 消费/恢复/发布动作继续 HOLD。作为权威措辞记录，不新建 OwnerReleaseConfirmation/Membership/Grant，不改准出状态。
+- 动作级 HOLD（未实施，依复核）：ADM-006 CHANGES_REQUESTED（gates/decisions Route 仍只 approved/rejected）、ADM-007 双 Revision 精确比较（依赖 WP-G1-08 正文归一）、ADM-008 发布/撤回与 ADM-031 角色隔离（依赖真实 Reviewer/Operator/Gate/有效 Grant 与生产 E2E；当前 governance_grants=0、project_memberships=0、7 条 G5 审计机器签发且过期）；DLG-009 FE-1—FE-4 跨工作面 E2E 未验证。当前 7 条 G5 审计不得声称人类专业 Gate PASS，G0—G5 独立签发责任保持。
+- 隔离反例：新增 `tests/unit/stc06-g9-gate-validity.test.ts` 5 项（currentAuditDep 同判有效期、ensureG5Signed 不复用过期审计、数据库 HOLD 不放宽、gates/decisions 仍 approved/rejected、未新建 Owner 终签/Membership）。
+- 验证：新增 5 项全通过；`tsc --noEmit` 通过；ReadLints 无诊断。既有 `mab-m5-formal-chain-wiring.test.ts` 2 项在隔离库 fixture（硬编码 M5 WORK/REVISION）上失败，经核查其调用链为 `formal-publication-chain.ts`、与本批改动函数 `studio-formal-qualification.ts` 无调用关系，属本地隔离库数据状态问题，非本批回归。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：重写期审计修复仅源码与隔离测试验证；真实 Reviewer/Operator/Owner/Gate 跨工作面 E2E、有效 Grant、正式发布/撤回、双 Revision 比较均 NOT_VERIFIED/HOLD。未连接 Supabase 生产库/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-10：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-10 个人授权、概览与偏好
+
+- 两包复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS；按「默认 DENY、REQUESTED 不等于 ACTIVE、既往产品决策直接继承」实施既有只读字段投影补足，不新增 API/表/列/Migration/RLS/GRANT、不开放激活、不碰生产个人数据。
+- WP-G6-01（REV-G6-01-01—06，PER-001/002/024/GL-015/XWK-014）：GL-015 授权状态可见——`PersonalSpaceWorkbench` 的 `LiveGrantRow` 扩展并渲染 scopeMode/issuedAt/expiresAt/revokedAt+revocationReason/policyVersion/grantVersion/auditRef（均来自 grants GET 摘要真源），dataScope/consentBasis 不在 list 摘要中故如实标「未在摘要中提供」；REQUESTED 状态附「尚未生效、默认 DENY」说明。Principal 可信 Session 链、默认 DENY、空 scope 非通配、客户端不得覆盖 Owner 均核证存在且未改。Approve 仍固定 503 GRANT_ACTIVATION_HOLD，未开放；XWK-014 跨面授权、生产 Grant/注册表/RLS/GRANT、撤权即时 E2E、Owner 待签认的授权粒度/期限/用途受托方政策均 HOLD。
+- WP-G6-02（REV-G6-02-01—06，PER-003/017/018/021/019/020/MOH-005）：PER-003 新增「我标记的标签」面板渲染已读取的 live.tags（不据浏览推断兴趣）；PER-017 札记列表加「查看全部 N 条」展开切换，>5 条可找回，复用已加载列表不新增 API；PER-018 札记 POST/PATCH/DELETE 与 Repository（幂等/expected_version CAS/软删除）核证存在，Live 创建/编辑交互未完整接线列为受限断点（本批未做，避免冒充）；PER-021 认证身份≠PersonalProfile，未新建 Profile 真源；PER-019/020 分类 7 证据 HOLD、MOH-005 待 Owner 正式接受（audio_muted/proactive_hints_enabled 仅会话局部状态），本批未持久化、未实施。
+- 隔离反例：新增 `tests/unit/stc06-g10-personal-visibility.test.ts` 5 项（Grant 字段投影与 REQUESTED 说明、Approve 503、Principal 防覆盖与空 scope 非空配、Tags 渲染与札记展开、未新建 Profile/Preference）。
+- 验证：新增 5 项 + 个人 Grant 既有 5 项全通过；`tsc --noEmit` 通过；ReadLints 无诊断。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：生产 Grant/个人对象数据、撤权即时拒绝、跨面授权、札记创建/编辑 E2E、PersonalProfile、Preference 持久化均 NOT_VERIFIED/HOLD；本批仅源码与隔离测试验证，不冒充生产 PASS。未连接 Supabase 生产库/未读个人内容/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-11：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-11 兴趣证据与旅程（离线核证，服务未接入 HOLD）
+
+- 两包复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS，且明确「服务未接入是工程限制非设计缺口，本包不新增物理 Schema/API 或施工授权」。当前仓库无 interest/journey 的 API/Repository/Service/持久化对象路径，H-14/H-15、G229 G_HOLD 保留。无具备条件的仓内施工项，按离线核证留证，不改代码、不碰生产数据、不自建第二兴趣/旅程真源。
+- WP-G6-03（REV-G6-03-01—06，PER-004—007）：核证 LiveInterestPanel 仅有 RELATION/TIMELINE 视图结构与诚实 HOLD、候选区「候选未接入」不列候选；personal-behavior-contract 为静态合同（显式用户动作 + 默认 DENY），InterestPanel 属 Demo 不计 Live；个人域常量标记 H-14/H-15 未接入。兴趣主线/关系/候选生成/确认拒绝隐藏全部 Live NOT_CONNECTED；点击/曝光/停留/观看不构成正式兴趣，Agent 候选不得在 Grant 默认 DENY 或 G2 未通过时读取个人内容。不新增兴趣表/API/Mapping。
+- WP-G6-05（REV-G6-05-01—06，PER-012—016）：核证 LiveJourneyPanel 显示 NOT_CONNECTED/HOLD 与状态枚举，创建/编辑/分支/接受候选/暂停/恢复/归档/重开均标注服务未接入时不可用；JourneyPanel 仅 Demo 本地状态；personal-objects-repository 无 Journey aggregate 操作。五项能力共用单一 Journey aggregate，PER-012 基础能力须先具备，PER-013—016 依赖之；源端 EXP/Studio/WATCH Checkpoint 与 Personal Journey 分离，不弱匹配。不新增 Journey 表/服务。
+- 核证留证：新增 `tests/unit/stc06-g11-interest-journey-hold.test.ts` 6 项（候选区 HOLD、显式动作+默认 DENY+H-14/H-15、无 interest API、旅程操作不可用、无 journey API、Repository 无 Journey），锁定诚实 HOLD 防误接。
+- 验证：新增 6 项 + 行为合同既有 6 项全通过。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：兴趣候选/确认链、旅程创建/分支/暂停/恢复/归档全链、真实持久化与 E2E 均 NOT_CONNECTED/NOT_VERIFIED/HOLD；本批仅源码与契约核证，不冒充生产 PASS。未连接 Supabase 生产库/未读个人内容/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-12：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-12 私有收藏、导出与删除（离线核证，服务未接入 HOLD）
+
+- 两包复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS；按卡面「只用隔离测试对象，禁止真实导出或删除」「服务缺失保留 NOT_CONNECTED」执行离线核证留证。无具备条件的仓内施工项，不改代码、不碰生产数据、不新增 API/Schema/Migration/Storage/施工授权。
+- WP-G6-07（REV-G6-07-01—05，XWK-007/XWK-018）：XWK-007 Studio→Personal 连接当前 NOT_CONNECTED——typed_ref_registry 只登记 work_revision，Studio research_collection/reading_note/DirectorPlan/Task 来源类型无注册证据，当前 main 无 Adapter/ReturnAnchor/Receipt/handoff 路径；补齐需新增 API/Schema/施工授权，复核明确本包不新增，属后续 G6/G7 责任。Reference 默认精确到修订、每读重验，Copy 须显式动作+独立权利，Private Collection 独立于 Studio Project，删除收藏不删来源——均为设计边界，未实现不伪称。XWK-018 Personal 与 Knowledge/World 真源分离设计成立、未登记 TypedRef 默认拒绝、无 Grant/purpose/grantee 默认 DENY；生产 Migration Ledger 缺席/备份恢复证据不足归 G7，不盲目重放迁移。
+- WP-G6-06（REV-G6-06-01—05，PER-022/023）：导出/用户级删除是 B3 §11.7.13 PROPOSED / OWNER_ACCEPTANCE_REQUIRED 提案，复核明确「未正式接受前不准入工程实施或生产操作」，当前无 ExportRequest/Job/Receipt、DeletionRequest/Job/Receipt 路径；Repository 仅单对象软删除与关系行解除，不等于用户级删除。PersonalDataGrant 撤权≠导出/删除授权；Reference/Copy/Resume/源业务对象/他人资产分开，Personal 删除不级联删源对象。既有 PD-20261216-01 不替代对 §11.7.13 具体范围/交付/保留/LegalHold/备份细节的正式接受。
+- 核证留证：新增 `tests/unit/stc06-g12-export-delete-hold.test.ts` 6 项（work_revision 唯一注册、未登记拒绝、Personal 只写 personal 域、Studio 来源类型未注册、无导出/删除 API、Repository 软删除不级联源对象、导出删除未接入），锁定 HOLD 防误接。
+- 验证：新增 6 项全通过。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：Studio→Personal Reference/Copy、用户级导出/下载/Receipt、删除/关系清理/DeletionReceipt、LegalHold/备份清理均 NOT_CONNECTED/OWNER_ACCEPTANCE_REQUIRED；本批仅源码与契约核证，不冒充生产 PASS。未连接 Supabase 生产库/未读个人内容/未调用 Provider/未产生费用/未执行真实导出删除/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-13：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-13 HOME 发现、视图与附近（状态合同修正 + 离线核证）
+
+- 两包独立复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS。按卡面「摘要 available 不能推导 READY」「仅限所列动作，既有迁移只作证据」「追溯 3.2 整改条目 R-07」，对具备条件的后端状态合同做修正，其余 Live 依赖动作离线核证留证，不改 Live 卡片、不碰生产数据、不新增 API/Schema/服务。
+- WP-G4-01（REV-G4-01-01/05，HOM-016 等）——具备条件已修：`home-feed.ts` 原以「任一 summary.available」推导整体 READY，与 B3「请求范围内逐专题读取成功且每个预期专题至少一张完整合格卡」不一致。改为逐专题判定 + 聚合——在 `home-perspectives.ts` 新增纯函数 `countQualifiedCards`（当前 read-model-bridge 仅输出摘要、无逐卡 artifact_revision/TypedRef/source/evidence/rights，故恒 0，fail-closed）、`classifyTopicStatus`（摘要可读仍判 EMPTY，不升格 READY）、`aggregateHomeFeedStatus`（六专题聚合：ERROR 优先→HOLD→全 READY→SPARSE→EMPTY）；`home-feed.ts` 六专题 topicKey 直接复用 `HOME_PERSPECTIVES`，roam-all 摘要保留兼容字段但状态由六专题聚合得出，`available` 仅 READY/SPARSE 为真。UI 仍按 `feed.status==="ERROR"` 二分空态、`liveCards=[]` 不变，不伪造 Live 卡片。
+- WP-G4-01 动作级 HOLD（未实施，依复核）：REV-G4-01-02 Live 逐卡投影（缺逐卡 TypedRef@Revision/来源/证据/权利/G5）、REV-G4-01-03 HOM-009 G4-PL 当下联系（缺 FindingRevision/逐条资格）、REV-G4-01-04 HOM-010 公开作品独立 WorkRef 最小投影（N/A 未证）、REV-G4-01-05 前端四态 UI 展示（当前空态折叠保护保留）；HOM-001/002 生产证据 HOLD 原样继承。
+- WP-G4-02（REV-G4-02-01—05，HOM-005/006/007/008）——离线核证留证，不改代码：多视图/语义层级/推荐/附近全部 NOT_CONNECTED；CARD_PATTERN 仅视觉尺寸非语义层级；`derivePerspectiveFeed` 卡片 ID 仍用数组下标（非 Live 稳定身份）；`home-card.ts` connections 仍 string[] 无 RelationClaim/SpatialEvidenceClaim；`home-feed.ts` 无 viewType/位置授权/推荐参数。D-02 保持 DEFER、H-18 空间证据 HOLD、PersonalDataGrant 默认 DENY，复核明令不新增 HOME 附近 API/位置/层级 Schema/Migration/RLS/GRANT/PostGIS/推荐服务/Embedding。
+- 隔离反例：新增 `tests/unit/stc06-g13-home-feed-state.test.ts` 9 项（四态 fail-closed、摘要不升格 READY、六专题聚合、roam-all 聚合、some(available) 源码契约、WP-G4-02 HOLD 留证）。
+- 验证：新增 9 项 + 既有 `stc02-home-perspectives` 7 项共 16 项全通过；`tsc --noEmit` 退出码 0；ReadLints 三文件无诊断。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：Live 逐卡 Feed、G4-PL 当下联系、公开作品卡、前端四态 UI、多视图/层级/推荐/附近、真实空间数据与 E2E 均 NOT_CONNECTED/NOT_VERIFIED/HOLD；本批仅后端状态合同源码与隔离测试验证，不冒充生产 PASS。未连接 Supabase 生产库/未读设备位置/未读个人兴趣/未调用 Provider/推荐算法/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-14：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-14 EXP 证据、空间与失效（可信上下文接线 + 关系降格 + 离线核证）
+
+- 三包独立复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS。按卡面「API-015 服务端注入可信 consumer/purpose/scope，裸字符串不得提升为 SUPPORTED/FACT_EVIDENCED」「仅限所列动作，既有迁移只作证据」「追溯 3.2 整改条目 R-08」，对具备条件的检索资格接线与关系认识档位做修正，其余依赖生产数据/位置授权/事件传播的动作离线核证留证，不改数据、不碰生产、不新增 API/Schema/比较服务/GIS。
+- WP-G5-01（REV-G5-01-01/02/05-01，X-01）——具备条件已修：(1) `explore/search/route.ts`（API-015）注入 `publicAgentContext()` 作为 `retrieveMaterials` 的可信 qualification，与 `/api/mohen/materials` 同一服务端受信来源；客户端 q 只作检索词不参与授权，未配置上下文时传 undefined 由 retrieve 层失败关闭返回 degraded，既不放大权限也不把 HTTP 200 当检索成功。(2) `retrieve.ts` 关系裸字符串源头 vstatus 由 `SUPPORTED` 改为 `UNVERIFIED_STRING_EDGE`（mapEpistemic 不识别→UNKNOWN），并在 TS 层用 X-01 `classifyRelationEdge` 双重保险：未验证字符串边 epistemic 恒 UNKNOWN，绝不升格 FACT_EVIDENCED；非关系类 SUPPORTED 映射不变，不误伤 claim/evidence。
+- WP-G5-01 动作级 HOLD（未实施，依复核）：REV-G5-01-03 API-014 关系详情 423 fail-closed 保留；REV-G5-01-04 主题隔离（ExploreWorkbench spatial 请求未传 topic，API-018/repository 后端已支持 topic 参数，前端绑定入口主题涉及「探索是否锁定入口主题」的产品语义，列断点，不擅自改）；REV-G5-01-05/06 时间 Surface 完整消费、API-019 仅现有时间投影非通用比较（NOT_CONNECTED，不宣传）；REV-G5-01-07 空间证据 geometryRenderable=false 不渲染几何。H-13/H-18/D-02 各自限制原样继承。
+- WP-G5-03（REV-G5-03-01—05，X-04/S1—S5）——离线核证留证，不改代码：复核明确「本包不需要新增设计或工程任务」，API-018/Repository/SpatialPanel/View 为 KEEP；geometryRenderable 仅严格 true 可显示、无实证不画 S5、不把空间关系当几何、不用坐标猜历史边界；H-18 保持 BLOCKED_REAL_DATA，不引入 PostGIS；生产空间数据/PostGIS 状态本轮未查，不伪造正向证据。
+- WP-G5-05（REV-G5-05-01—07，EXP-031）——离线核证留证，不改代码：结果级逐项失效传播/合法剩余结果继续消费/恢复为 NOT_CONNECTED；invalidation_events disposition 仅 UNASSESSED/BLOCKED，BLOCKED≠APPLIED；Gate dependency_snapshot 资格祖先≠领域修订依赖图；from/to_claim_revision_id 字段存在不证明生产已绑定；长期资格 long_term_basis/re_review_on 支持、valid_until 空不等于过期缺陷；独立 Gate 撤销/生产事件传播 HOLD。EXP-031 仍 CROSS_CUTTING_NO_SINGLE_MAPPING，不创建 X-05。
+- 隔离反例：新增 `tests/unit/stc06-g14-explore-qualification.test.ts` 4 项（可信上下文注入、客户端 q 不进授权、未配置失败关闭、缺 query/guard 拒绝不调用检索）+ `tests/unit/stc06-g14-relation-downgrade.test.ts` 5 项（关系边 UNKNOWN 不升格、SQL 源头降格与 TS 双保险源码契约、非关系映射不误伤、空间/失效 HOLD 留证）。
+- 验证：新增 9 项 + 相关既有 30 项（qualified-retrieve 11/relation-edge 5/spatial-evidence 8/public-consumers 6）共 39 项全通过；`tsc --noEmit` 退出码 0；ReadLints 五文件无诊断。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：API-015 真实生产 G5 资格/HTTP 运行、关系逐边 qualified projection、API-014 423 生产回读、API-018 真实空间数据、S1—S5 正向证据、结果级失效传播、生产 Gate 撤销/事件 APPLIED 均 NOT_VERIFIED/HOLD；本批仅源码接线与隔离测试验证，不冒充生产 PASS。未连接 Supabase 生产库/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-15：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-15 EXP 私有会话与路径（离线核证，全包 HOLD）
+
+- 单工作包 WP-G5-02 独立复核 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS；第二阶段明确「不把 H-12 全量 Session/Trail/Branch/Checkpoint 持久化、EXP-032 完整状态恢复、EXP-023 B线工程或 Owner 数据库权限施工纳入准入」。复核确认本包全部 Live 依赖均 HOLD，无具备条件的仓内施工项，按离线核证留证，不改代码、不碰生产、不新增 API/Schema/物理状态字段/DiscoveryRecord 服务。
+- WP-G5-02（REV-G5-02-01—06，X-02/X-03/B3-CL-HOST-001，8项能力）：核证事实——探索模型 `exploration-model.ts` committed 恒 false、带 event_id/idempotency_key/expected_session_version 但无 Live COMMITTED 回执；`demo-session.ts` 仅 sessionStorage（mohen:demo-session:v1）非 Live 账户会话；`explore/page.tsx` 未接收 session_id，Workbench 未调用 Owner GET；Owner sessions query/surfaces/return Routes 保留 `guardRoute(..., "public.explore_sessions", true)` ownerOnly 守卫（既有 X-03 测试覆盖异主/无权 Operator 403）；无会话列表/events/checkpoint/trail API、无 DiscoveryRecord Live 服务。EXP-016/017/019 局部临时/Host 继承、EXP-020/021/022 Demo 路径模型均保持；EXP-023 仅 A线设计（B线 HOLD），EXP-032 仅允许未来 FE 复用现有 Owner GET 元数据，不扩大为完整状态恢复。
+- 未实施（依复核 HOLD）：H-10 数据库 RLS/GRANT/部署连接角色本轮未重验，不得写成数据库 Owner 隔离 PASS；H-12 Live Trail/Branch/Transition/Checkpoint 持久化 NOT_CONNECTED；EXP-023 B线工程 HOLD；D03 高级自动分支 DEFER；不将 Demo 刷新恢复/Trail-Branch 内存成功描述为 Live。
+- 核证留证：新增 `tests/unit/stc06-g15-exp-session-hold.test.ts` 5 项（committed 恒 false、Demo sessionStorage、page 无 session_id、return 路由 ownerOnly 守卫、无 DiscoveryRecord/events/checkpoint/trail API）。
+- 验证：新增 5 项 + 既有 `stc02-exp-session-owner-only` 8 项共 13 项全通过；ReadLints 无诊断。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：数据库 Owner 隔离、Live 会话/路径持久化、DiscoveryRecord 服务、FE session 元数据入口、跨用户 E2E 均 NOT_VERIFIED/HOLD；本批仅源码与契约核证，不冒充生产 PASS。未连接 Supabase 生产库/未读生产会话/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-16：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-16 WATCH 正式消费与私有媒资（离线核证，资格语义 HOLD）
+
+- 两包独立复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS；卡面「只改消费及代理，禁止代签资格或放宽权利」。复核确认 WP-G3-01 Studio WATCH 资格语义变更（REV-G3-01-01）需专业判断 + 真实正反测试才解除 HOLD，WP-G3-03 媒资 route 已是正确 fail-closed（KEEP），无具备条件的仓内施工项，按离线核证留证，不改代码、不改数据、不代签资格、不放宽权利。
+- WP-G3-01（REV-G3-01-01/02，W-01/WAT-001/004/005/011/021、XWK-017）：核证事实——`STUDIO_REVISION_WATCHABLE_SQL` 仍仅用 `ga.current_valid`（复核生产 7 条 G5 work_revision 审计 current_valid=true 但 valid_until 全过期、current_qualification_is_valid 全 false），缺 valid_until/当前资格重验；但该分支签发 audit 的 consumer=producer，WATCH 消费需 consumer=watch，purpose/scope 语义需专业判断，且当前生产无 Studio Pointer（source_schema=studio 0 条），无法在本环境真实正反验证，故动作 HOLD 不擅自改 SQL。legacy 路径 `work-qualification-reader.mjs` 已用 qualification_allows + rights_valid_until>statement_timestamp() + decision_origin=independent_gate 完整重验，缺资格失败关闭；`listWatchEligible` 逐件重验、异常按拒绝。REV-G3-01-02 字段级 allowlist 未证明已泄露，真实响应字段测试 HOLD。WAT-021 撤回证据 HOLD、D-01 复杂媒介 DEFER 原样继承。
+- WP-G3-03（W-04/WAT-020）：核证 `media/[assetId]/route.ts` 逐请求核 listWatchEligible + display_right=allowed + Original STORED_VERIFIED + asset/original SHA 一致 + 图片类型 + no-store/nosniff/CSP，失败统一 404（KEEP 保护，不改）。九动作词典 watch→display/agent→access_view/evidence_on_demand→quote 唯一且不互推；当前生产 7 条 public.assets access_view/quote 均缺失、仅 1 条 display=allowed 且无对应 Bucket 对象，媒资真实 HTTP 读取 NOT_VERIFIED。G303-A（access_view 显式才显示 source_url）需服务端 access_view 字段，本批不新增字段；G303-C 图片 onError 安全降级涉及 UI 状态链，均列受限断点。
+- 核证留证：新增 `tests/unit/stc06-g16-watch-consumption-hold.test.ts` 6 项（Studio SQL current_valid 缺口已知 HOLD 留证、legacy Reader 有效期/allowlist、listWatchEligible 异常拒绝、媒资 route 逐请求核验、九动作分层、WatchGallery 未冒充 access_view 留证）。
+- 验证：新增 6 项 + 相关既有 17 项（qualified-retrieve 11/public-consumers 6）共 23 项全通过；ReadLints 无诊断。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：Studio WATCH 目录/媒资消费、公开字段 allowlist 真实响应、媒资对象存在/HTTP 读取、撤权即时拒绝、public.assets 运行角色/RLS/GRANT、access_view/quote 正向消费均 NOT_VERIFIED/HOLD；本批仅源码与契约核证，不冒充生产 PASS。未连接 Supabase 生产库/未读作品正文/未读原件字节/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-17：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-17 WATCH 进度与个人继续体验（离线核证，全包 HOLD）
+
+- 两包独立复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS。WP-G3-02 整条 Route/Schema 不匹配、运行角色未知、真实写读未证明隔离前禁止；WP-G6-04 Personal Resume 服务未接通、Schema 差异归 G7、Studio resume Owner-only 已在本会话 Batch-01 收紧（复核基于旧基线 HEAD）。无具备条件的仓内施工项，按离线核证留证，不改代码、不改 Schema/Migration/RLS/GRANT、不碰生产。
+- WP-G3-02（WAT-010/017/019、XWK-015）：核证 API-081 `watch/sessions/route.ts` 资格预检仍用 `listPublished()` 而非 `listWatchEligible()`（G302-A 已知缺口），且生产表仅 work_id/playhead/updated_at 三列、无 owner/revision、`202611020900` DESIGN TARGET/NOT APPLIED 未登记、2 条旧行 LEGACY_UNATTRIBUTED 隔离、app_runtime 无表 GRANT；WatchGallery 未调用 API-081（UI 未接线）；无 session_state/ended_at/completion_state/exit_reason，END_SESSION/MARK_COMPLETE 不能原样开放。WAT-010 证据 HOLD、真实保存/恢复/结束 E2E NOT_VERIFIED 原样继承。
+- WP-G6-04（PER-008/009/010/011/025、XWK-010）：核证 LiveResumePanel 仅 NOT_CONNECTED/HOLD 结构、无 Personal Resume 服务/Repository/API/ResumeItem；EXP origin_snapshot 非完整 Checkpoint、WATCH 生产 Schema 差异继承、通用 Studio resume Route 已于 Batch-01 由 `guardRoute(params,"public.research_tasks",true)` 收紧为 Owner-only（REV-G6-04-04 已继承修复）；PER-025 分类 7 不准入。XWK-010 跨面恢复闭环 NOT_CONNECTED。
+- 核证留证：新增 `tests/unit/stc06-g17-watch-progress-resume-hold.test.ts` 7 项（API-081 listPublished 缺口 HOLD 留证、WatchRevision Migration NOT APPLIED、WatchGallery 未接线、LiveResumePanel HOLD、Repository 无 ResumeItem、Studio resume 已 Owner-only、PER-025 不新增）。
+- 验证：新增 7 项全通过；ReadLints 无诊断。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：WatchSession 进度读写/结束回执、生产 Schema/RLS/GRANT/Runtime、两条历史行归属、Personal Resume 服务与三类来源适配、真实恢复 E2E 均 NOT_VERIFIED/HOLD；本批仅源码与契约核证，不冒充生产 PASS。未连接 Supabase 生产库/未读历史行 playhead/未读个人内容/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-18：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-18 HOME/EXP 到目标工作面（离线核证，交接未接通 HOLD）
+
+- 两包独立复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS。WP-G4-03 C-01/C-02 Live 源端未接通（Live 卡片为空）、C-07 因 GL-013 ProductLevel 权威来源未解决局部 HOLD（Owner/平台政策主体问题，AI 不代替）；WP-G5-04 C-08 EXP→Studio Live 入口未实现，复核明确本包不新增施工授权/API/Schema/Runtime。无具备条件的仓内施工项，按离线核证留证，不改代码、不创建 Project/ResearchTask、不复制目标业务。
+- WP-G4-03（XWK-001/002/003、HOM-011/012/013/015）：核证 C-01 `exploreHref` 已传 topic/object/revision/evidence/source/question（不传 token/secret/grant），C-02 `watchHref` 用 linkForHomeSubject + buildWatchHref 传 WorkRef/ReturnAnchor 且注明关系边不授予资格；两者基于 Demo 卡片、Live 卡片为空（Batch-13 已确认），不宣称 Live 源端接通。C-07 无 HOME→Studio U0 入口，ResearchTask Route 未接 origin_context、requestHash 未覆盖来源谱系（REV-G4-03-02/03/04）均列未接通断点；GL-013 ProductLevel Approver 权威未解决，HOM-013/C-07 保持 LOCAL_HOLD，不扩大为 G4 全局阻断。
+- WP-G5-04（EXP-027、XWK-001/004/005/008）：核证 ExploreOrigin.from 仅 home/watch/null、StudioPage 无 from=exp/origin_context、Studio U0 无 EXP 来源预填；ContextEnvelopeV1/ReturnAnchorV1/TaskReceipt 仅前端类型/Demo 状态非权限凭据。C-08 设计合同 PASS 但 Live 入口未接通，不新增第二 Envelope/HandoffReceipt/Task/Brief 真源、不创建 X-05、C-08 不继承 C-07/PD-05 权利；EXP-031 保持 CROSS_CUTTING_NO_SINGLE_MAPPING。
+- 核证留证：新增 `tests/unit/stc06-g18-cross-workface-hold.test.ts` 7 项（C-01 参数传递且不传权限、C-02 WorkRef+ReturnAnchor、HOME 无 Studio 入口、ExploreOrigin from 边界、StudioPage 无 EXP 接收、Envelope 仅类型、无 X-05）。
+- 验证：新增 7 项全通过；ReadLints 无诊断。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：C-01/C-02 Live 源端、C-07 Studio 入口与来源谱系幂等、C-08 EXP→Studio 交接、真实跨面 Envelope/Receipt、目标端 Project/ResearchTask 创建均 NOT_CONNECTED/NOT_VERIFIED/LOCAL_HOLD；本批仅源码与契约核证，不冒充生产 PASS。未连接 Supabase 生产库/未创建 Project/ResearchTask 或生产数据/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-19：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-19 WATCH 双向交接与个人行为（离线核证，全包 HOLD）
+
+- 两包独立复核均 PASS_WITH_LIMITATIONS、READY_WITH_LIMITATIONS。WP-G3-05 C-03 EXP↔WATCH Live 双向未接通、WAT-012/XWK-008 仅 B 线准入；WP-G3-04 WATCH→Personal Live Adapter 不存在、XWK-009 B 线及 H-09/H-10/H-14/H-15 专业 Gate 未闭合，WAT-014/015/016/018 不准入。复核均明确"实际 Live 实施属后续 STC 工作，不是 MAB 本阶段准出前置"，无具备条件的仓内施工项，按离线核证留证，不改代码、不写 Personal、不扩大未准入能力。
+- WP-G3-05（WAT-012/XWK-008、C-03）：核证 `watch-entry.ts` 仅解析导航引用（home/search/explore/admin 白名单 + UUID/Demo 校验 + 同源 ReturnAnchor），不产生跨面授权/Receipt；WatchGallery Live「相关探索」Tab disabled 并注明 C-03 未接通；EXP explore page objectRef 固定 dataMode=DEMO，无 Live WorkRevision/Focus/Source 双向映射。WAT-013/XWK-013 分类7 无准入，不扩展为起源锚点/回链服务。
+- WP-G3-04（XWK-009、C-05/W-05）：核证 `personal-behavior-contract.ts` 中 WATCH 来源保持 NOT_CONNECTED；WatchGallery 无 `/api/personal` 真实写入调用、收藏/札记/分享/继续体验入口禁用；`personal-api.ts` 用 parseTypedRef + hasOwnerOverride 拒绝客户端覆盖 Owner（Owner 只来自可信 Session），Personal API/Repository 独立存在不代表 WATCH 已获得写入权限。W-05 不自动采集观看/停留/进度为个人行为，必须用户显式动作；撤权/Receipt/跨用户禁止事项按原合同。
+- 核证留证：新增 `tests/unit/stc06-g19-watch-bidirectional-hold.test.ts` 6 项（watch-entry 仅解析不授权、WATCH 相关探索 disabled、EXP objectRef DEMO、personal-behavior WATCH NOT_CONNECTED、WatchGallery 无 personal 写入、Personal API 拒绝 Owner 覆盖）。首次断言误用 Grant 字面（源码中由 Repository 层处理），已按源码事实修正为 hasOwnerOverride 契约。
+- 验证：新增 6 项全通过；ReadLints 无诊断。未运行真实浏览器/生产 E2E。
+- 遗留限制（不夸大）：C-03 Live 双向交接/双向 Receipt、WATCH→Personal Adapter、Real Grant/Receipt/撤权端到端均 NOT_CONNECTED/HOLD；测试定义/禁用按钮/Demo 不构成运行 PASS。未连接 Supabase 生产库/未写 Personal/未读用户个人数据/未调用 Provider/未产生费用/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD。
+- 下一卡 Batch-20：按目录顺序读取，仅做具备条件动作。
+
+## 2026-12-21｜STC-06｜Batch-20 同一作品的集成与验收（最终准出，环境不具备，NOT_RUN/NOT_VERIFIED）
+
+- 卡面要求用经批准的测试账户/新测试项目/同一作品串起 Creator→Project→Root→来源版本→Gate→WorkRevision→Pointer→Receipt→ReturnAnchor，覆盖 C-01—C-08 八条连接正向与拒绝路径、R-01—R-13 逐项回归、R4 场景响应式/键盘/读屏/触屏，真实写生产前须有备份/还原/哈希证据；卡面明确「未跑 NOT_RUN、缺证 NOT_VERIFIED、未接通 NOT_CONNECTED、延期 DEFER，不得以 Demo/单端成功/部署 READY 抵销缺项，只有实际签收后才关闭阶段 C」。
+- 本执行环境不具备准出条件：离线、不连 Supabase 生产库、无经批准测试账户/新测试项目/同一作品、无部署 ID/生产身份/真实 Provider/CI、无独立 Reviewer 与专业 Gate 签发、无 Owner 最终签收。按卡面纪律不伪造真实旅程证据、不以本批源码级修改或隔离测试冒充生产 PASS、不接触存量用户数据、不执行真实写生产/备份还原/费用/部署。最终集成准出整体 NOT_RUN/NOT_VERIFIED，阶段 C 不关闭。
+- 上游准出与环境授权核证：README 载明 40 包复核为 38 项限制性通过、2 项 HOLD（01），另有 WATCH 资格动作 HOLD（16）、CLI 源包 HOLD/NOT_READY（03）；本会话 Batch-00—19 逐卡登记的生产证据、权限、Runtime、Storage、部署、真实 E2E、逐卡资格、跨面交接缺口均按原 HOLD 保留，未凭源码存在或静态配置解除任何 HOLD。R-01—R-13 所需真实浏览器/HTTP/Agent/Provider/CI 证据本地未取证。
+- 全批最终校验（本地可核范围）：一次性运行 18 个 STC-06 隔离测试文件共 121 项全通过（Batch-01—19 新增 + 既有）；`tsc --noEmit` 退出码 0；HEAD 仍为交付基线 429819ac93b2081770ead3d55d6844fe7d4f4a31，本地改动未提交（符合授权内「同步后以本地连续执行为主，不逐批回云同步」）；progress 已登记 Batch-00—20 共 21 条批次回执。上述仅证明本地源码级一致性与隔离测试通过，不构成最终集成准出或阶段 C 关闭。
+- 遗留（需环境/授权/专业/Owner 方能推进）：经批准测试身份与新测试项目、完整备份/还原/哈希证据、C-01—C-08 真实正向与拒绝路径、R-01—R-13 全量回归、R4 场景可访问性、生产 Gate/独立 Reviewer 签发、Owner 最终签收；GL-013 ProductLevel 权威来源、H-09/H-10/H-12/H-13/H-14/H-15/H-18、XWK-009 B 线及 2 项 HOLD 包按原专业链保留。
+- 本批未连接生产库/未读用户个人内容/未调用 Provider/未产生费用/未执行真实写生产或备份还原/未改生产数据、Schema、Migration、RLS、GRANT、Storage、Runtime、Secret、部署；未解除任何 HOLD；未关闭阶段 C。STC-06 本地连续执行授权范围内工作到此完成，后续最终集成验收须另获真实环境与专业/Owner 授权。
+
+## 2026-12-21｜STC-06｜本地成果写回main与治理授权固化（提交前验证）
+
+- 决策：Owner明确"先提交云端再往下推进"，并固化长期决策避免逐次询问。本地 HEAD 与 origin/main 均为 429819ac93b2081770ead3d55d6844fe7d4f4a31（0/0 无分叉），push 为干净快进。
+- 提交前验证：18 个 STC-06 隔离测试文件共 121 项全通过；`pnpm --filter @mohen/web typecheck`（tsc --noEmit）退出码 0；工作区无敏感/临时文件。
+- 本次提交内容：Batch-00—20 本地连续执行成果（21 条回执、代码修复、18 个隔离测试文件）、`AGENTS.md` §6 指针与 `OWNER_WORKING_AGREEMENT.md` §6 持续专项授权固化。
+- 治理固化结论：唯一体验目标=线上生产可访问真实闭环；1—8 项真实环境动作为持续专项授权，不再逐次询问；仍不豁免不伪造PASS/不泄密/不超范围公众开放/专业Gate真实/可回滚底线；真正Owner保留权仅新增产品方向/业务规则/权利取舍/公众开放范围/单人裁决未覆盖治理事项。
+- 边界：本次仅源码级成果与治理文件的本地验证与提交；不连接生产库、不迁移、不配权限、不调用Provider、不部署、不产生费用；未解除任何HOLD、未关闭阶段C。真实生产闭环按最小链另行推进。

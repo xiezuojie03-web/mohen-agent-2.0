@@ -64,6 +64,16 @@ interface LiveGrantRow {
   status: string;
   purposeCode: string;
   allowedActions: string[];
+  // REV-G6-01-03：只读投影 Grant 摘要已有字段；dataScope/consentBasis 不在 list 摘要中，
+  // 由 UI 如实标注「未在摘要中提供」；不新增 API/表/列、不开放 Approve。
+  scopeMode?: string;
+  issuedAt?: string | null;
+  expiresAt?: string | null;
+  revokedAt?: string | null;
+  revocationReason?: string | null;
+  policyVersion?: string;
+  grantVersion?: number;
+  auditRef?: string | null;
 }
 interface LivePrincipalRow {
   principal_id: string;
@@ -388,6 +398,8 @@ function LiveOverview({
 }) {
   const loading = live.state === "LOADING";
   const failed = (key: string) => live.failures.includes(key);
+  // REV-G6-02-02：札记超过 5 条仍可找回；展开只作用于已加载列表，不新增 API。
+  const [notesExpanded, setNotesExpanded] = useState(false);
   const overviewState = derivePersonalRegionState("overview");
   const interestState = derivePersonalRegionState("interest");
   const continueState = derivePersonalRegionState("continue");
@@ -500,6 +512,27 @@ function LiveOverview({
           </section>
 
           <LiveDataPanel
+            id="personal-live-tags"
+            title="我标记的标签"
+            sub="只呈现你已经读取的标签，不代表兴趣推断"
+            failed={failed("tags")}
+            count={live.tags.length}
+          >
+            {live.tags.length === 0 ? (
+              <p className="personal__empty-note">还没有标签。标签由你主动标记，不会据浏览行为推断。</p>
+            ) : (
+              <ul className="personal__tag-list">
+                {live.tags.map((tag) => (
+                  <li key={tag.id} className="personal__tag">
+                    <span className="personal__tag-name">{tag.tagName}</span>
+                    {tag.colorToken && <span className="personal__tag-color">{tag.colorToken}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </LiveDataPanel>
+
+          <LiveDataPanel
             id="personal-live-notes"
             title="最近留下的札记"
             sub="你明确写下的个人内容，默认私有"
@@ -509,16 +542,23 @@ function LiveOverview({
             {live.notes.length === 0 ? (
               <p className="personal__empty-note">还没有札记。札记属于你的创作内容，默认私有。</p>
             ) : (
-              <ul className="personal__note-list">
-                {live.notes.slice(0, 5).map((note) => (
-                  <li key={note.id} className="personal__note">
-                    <span className="personal__note-body">{note.noteTitle ?? "未命名札记"}</span>
-                    <span className="personal__recent-meta">
-                      {note.noteStatus} · {new Date(note.updatedAt).toLocaleString("zh-CN")}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul className="personal__note-list">
+                  {(notesExpanded ? live.notes : live.notes.slice(0, 5)).map((note) => (
+                    <li key={note.id} className="personal__note">
+                      <span className="personal__note-body">{note.noteTitle ?? "未命名札记"}</span>
+                      <span className="personal__recent-meta">
+                        {note.noteStatus} · {new Date(note.updatedAt).toLocaleString("zh-CN")}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {live.notes.length > 5 && (
+                  <button type="button" className="personal__link-btn" onClick={() => setNotesExpanded((v) => !v)}>
+                    {notesExpanded ? "收起" : `查看全部 ${live.notes.length} 条札记`}
+                  </button>
+                )}
+              </>
             )}
           </LiveDataPanel>
 
@@ -691,6 +731,21 @@ function LiveControl({
                 </span>
                 <span className="personal__status">{grant.status}</span>
                 <span className="personal__grant-meta">允许动作：{grant.allowedActions.join("、") || "无"}</span>
+                {/* REV-G6-01-03：补可见主体/范围/用途/期限/撤权/版本/审计；REQUESTED 不等于 ACTIVE。 */}
+                <dl className="personal__grant-detail">
+                  <div><dt>数据范围</dt><dd>{grant.scopeMode ?? "未在摘要中提供"}</dd></div>
+                  <div><dt>同意依据</dt><dd>未在摘要中提供</dd></div>
+                  <div><dt>签发时间</dt><dd>{grant.issuedAt ?? "—"}</dd></div>
+                  <div><dt>有效期至</dt><dd>{grant.expiresAt ?? "未设定"}</dd></div>
+                  <div><dt>撤权</dt><dd>
+                    {grant.revokedAt ? `已撤权 ${grant.revokedAt}${grant.revocationReason ? ` · ${grant.revocationReason}` : ""}` : "未撤权"}
+                  </dd></div>
+                  <div><dt>策略/授权版本</dt><dd>{grant.policyVersion ?? "—"} / {grant.grantVersion ?? "—"}</dd></div>
+                  <div><dt>审计引用</dt><dd>{grant.auditRef ?? "—"}</dd></div>
+                </dl>
+                {grant.status === "REQUESTED" && (
+                  <p className="personal__grant-note">这是授权申请，尚未生效；默认 DENY，不授予任何读取能力。</p>
+                )}
               </li>
             ))}
           </ul>

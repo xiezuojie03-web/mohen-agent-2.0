@@ -90,6 +90,9 @@ async function currentAuditDep(objectType: "director_plan" | "work_revision", ob
        from control.gate_audits
       where gate_code = 'G5' and object_type = :'ot' and object_id = :'oid'
         and result = 'PASS' and current_valid
+        // REV-G1G2-02-01：与数据库 current_qualification_is_valid / decide_editorial /
+        // publish_exact_revision 同判——过期审计（valid_until 已到）不得复用为当前资格。
+        and (valid_until is null or now() < valid_until)
         and artifact_revision = :'rev'
       order by signed_at desc limit 1`,
     { ot: objectType, oid: objectId, rev: artifactRevision }

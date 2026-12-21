@@ -296,6 +296,45 @@ body {
   color: var(--mo-ink-900);
   padding: 4px 2px;
 }
+/* GL-010 账户状态摘要：仅有效数据库账户显示，来源 public.users.status。 */
+.mo-nav__account-status {
+  font-size: 12px;
+  color: var(--mo-muted);
+  padding: 2px 2px 6px;
+}
+/* GL-012 登出提示：区分当前浏览器退出与服务端撤销，不冒充全设备登出。 */
+.mo-nav__logout-notice {
+  margin: 0;
+  padding: 8px clamp(14px, 2.4vw, 34px);
+  font-size: 12px;
+  color: var(--mo-ink-700);
+  background: var(--mo-paper-100);
+  border-bottom: 1px solid var(--mo-line);
+}
+/* GL-007/009 通知续页与面板内显式重试。 */
+.mo-nav__retry,
+.mo-nav__more {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 6px 12px;
+  min-height: 44px;
+  font-family: var(--mo-font-ui);
+  font-size: 13px;
+  color: var(--mo-teal-700);
+  background: var(--mo-surface);
+  border: 1px solid var(--mo-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.mo-nav__retry:hover,
+.mo-nav__more:hover {
+  background: var(--mo-paper-100);
+}
+.mo-nav__retry:disabled,
+.mo-nav__more:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 .mo-nav__user-action {
   display: block;
   font-size: 13px;
@@ -914,6 +953,27 @@ body {
   color: var(--mo-teal-700);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+/* GL-004 平板紧凑导航：768—1279px 保留四项桌面工作面入口，隐藏品牌副标与
+   搜索/通知文字标签、收紧间距；不启用五项移动底栏，Admin仍从账户入口进入。 */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .mo-nav {
+    height: 54px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .mo-nav__brand span {
+    display: none;
+  }
+  .mo-nav__tool-label {
+    display: none;
+  }
+  .mo-nav__links {
+    gap: 2px;
+  }
+  .mo-nav__link {
+    padding: 6px 8px;
+  }
 }
 @media (max-width: 900px) {
   .mo-nav {

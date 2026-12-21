@@ -1216,3 +1216,48 @@
     font-size: 18px;
   }
 }
+
+/* STC-06 Batch-10：Grant 摘要字段、标签与札记展开投影。沿用既有令牌，不新增字号档位。 */
+.personal__grant-detail {
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 4px 12px;
+}
+.personal__grant-detail > div {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.personal__grant-detail dt {
+  color: var(--mo-muted, #6b7280);
+  flex: 0 0 auto;
+}
+.personal__grant-detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.personal__grant-note {
+  margin: 6px 0 0;
+  color: var(--mo-muted, #6b7280);
+}
+.personal__tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.personal__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--mo-line, #d1d5db);
+  border-radius: 999px;
+}
+.personal__tag-color {
+  font-size: 0.85em;
+  color: var(--mo-muted, #6b7280);
+}

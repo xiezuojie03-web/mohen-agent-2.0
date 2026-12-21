@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { AgentDecision, Material } from "@mohen/agent-runtime";
 import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
-import type { Beat, DirectorPlan, WorkPanels } from "../../lib/studio-creation";
+import type { Beat, DirectorPlan, WorkPanels, H1Finding } from "../../lib/studio-creation";
 import { STAGE_LABELS, deriveActiveStage, deriveUGates } from "../../lib/studio-ugates";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
 import type { TypedRefV1 } from "../lib/mohen/types";
@@ -12,6 +12,24 @@ import { useMohenHost } from "../lib/mohen/host-context";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
 import { DEMO_WORKBENCH_DISCLAIMER, demoFetch, readStudioDemoSnapshot, setDemoStudioDirectionReturned, setDemoStudioGateMarks } from "../lib/mohen/demo/workface-demo-api";
 
+// WP-G1-07：13类资产只读投影行。只投影真源返回的身份/版本/认识类别/状态字段，
+// 不据 payload 在前端推断权利或资格；九动作 decision 由 references 接口按真源返回。
+type StudioAssetRow = {
+  asset_id:string;revision_id:string;asset_kind:string;
+  epistemic_class?:string;content_state?:string;access_state?:string;
+  validation?:{status?:string};revision_no?:number;
+  payload?:Record<string,unknown>;
+};
+// WP-G1-05：受控上传回执。rights_status 恒为 declared_unverified（用户声明≠许可核验/G0）。
+type StudioUploadReceipt = {
+  original_id:string;asset_id:string;revision_id:string;sha256:string;byte_size:number;
+  state:string;rights_status:"declared_unverified";
+};
+// WP-G1-05：attachments POST 响应包（含失败原因）。显式声明避免内联交叉类型在 TSX 中的解析歧义。
+type StudioUploadApiBody = {
+  ok?:boolean;reason?:string;original_id?:string;asset_id?:string;revision_id?:string;
+  sha256?:string;byte_size?:number;state?:string;rights_status?:string;
+};
 type StudioProject = {project_id:string;project_title:string;research_scope?:unknown};
 // The existing Runner writes only bounded terminal diagnostics. A D00
 // candidate or an empty status is never equivalent to an independent G0 PASS.
@@ -355,7 +373,9 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   }
 
   // 创作流程状态
-  const [plans, setPlans] = useState<{ planId: string; planA: DirectorPlan; planB: DirectorPlan; facts: string[]; brief: string } | null>(null);
+  // WP-G1-02：finding 是服务端 H1 研究结论（历史问题/认识增量/支持范围/限制），
+  // 随 DirectorPlan 一同持久化并回传；前端如实展示其证据边界，不把候选提升为史实。
+  const [plans, setPlans] = useState<{ planId: string; planA: DirectorPlan; planB: DirectorPlan; facts: string[]; brief: string; finding?: H1Finding } | null>(null);
   const [previewPlan, setPreviewPlan] = useState<"A" | "B" | null>(null);
   const [adoptedDefinition, setAdoptedDefinition] = useState<DirectorPlan | null>(null);
   const [adoptedBrief, setAdoptedBrief] = useState("");
@@ -535,6 +555,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     original_id:string;file_name:string;sha256:string;content_type:string;
     registration_state:"BOUND"|"UNBOUND";source_version_id:string|null;
   }>>([]);
+  // WP-G1-05：上传成功后递增此键，触发上方私有原件 effect 重读清单。
+  const [sourceRefreshKey,setSourceRefreshKey]=useState(0);
   const [sourceChoice,setSourceChoice]=useState("");
   const [sourcePage,setSourcePage]=useState("");
   const [sourceReadError,setSourceReadError]=useState<string|null>(null);
@@ -563,7 +585,110 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       }catch{if(!controller.signal.aborted)setSourceReadError("项目私有原件或正式来源登记暂时无法核验；不得自动启动D00。");}
     })();
     return()=>controller.abort();
-  },[projectId,currentResearch?.taskId,acquiredOriginalId]);
+  },[projectId,currentResearch?.taskId,acquiredOriginalId,sourceRefreshKey]);
+
+  // WP-G1-07：资料抽屉「13类知识资产」只读投影。复用 GET /api/studio/assets（browse/详情/history/
+  // references/use_events），真源按当前 Owner RLS 返回；不新建第二资产库、不在前端重算权利。
+  // 未登录 / DEMO 未投影 / 读取失败都如实呈现，绝不把空结果说成「项目没有资产」。
+  const [assetBrowse,setAssetBrowse]=useState<{
+    projectId:string;assets:StudioAssetRow[];nextCursor:string|null;loading:boolean;error:string|null;
+  }>({projectId:"",assets:[],nextCursor:null,loading:false,error:null});
+  const [assetQuery,setAssetQuery]=useState("");
+  const [assetKind,setAssetKind]=useState("");
+  const [assetDetail,setAssetDetail]=useState<{asset:StudioAssetRow;references:Record<string,unknown>|null;error:string|null}|null>(null);
+  const assetKinds=[
+    "research_brief","source_anchor","reading_note","evidence_note","spacetime_candidate",
+    "relation_hypothesis","humanistic_insight","research_collection","director_plan","media_selection",
+    "work_revision","citation_snapshot","consented_feedback",
+  ];
+  const loadAssetBrowse=useCallback(async(targetProjectId:string,opts:{q?:string;kind?:string;cursor?:string;append?:boolean}={})=>{
+    if(!targetProjectId)return;
+    setAssetBrowse(prev=>({...prev,projectId:targetProjectId,loading:true,error:null}));
+    const params=new URLSearchParams({project_id:targetProjectId,browse:"1",limit:"20"});
+    if(opts.q)params.set("q",opts.q);
+    if(opts.kind)params.set("kind",opts.kind);
+    if(opts.cursor)params.set("cursor",opts.cursor);
+    try{
+      const response=await apiFetch(`/api/studio/assets?${params.toString()}`,{cache:"no-store"});
+      const body=await response.json() as {
+        ok?:boolean;assets?:StudioAssetRow[];next_cursor?:string|null;reason?:string;
+      };
+      if(!response.ok||body.ok!==true||!Array.isArray(body.assets))throw Error("asset_unavailable");
+      setAssetBrowse(prev=>({
+        projectId:targetProjectId,
+        assets:opts.append?[...prev.assets,...body.assets!]:body.assets!,
+        nextCursor:typeof body.next_cursor==="string"?body.next_cursor:null,
+        loading:false,error:null,
+      }));
+    }catch{
+      // 404(demo_route_not_projected)/503/401 统一为「投影不可用」，不伪造空列表。
+      setAssetBrowse({projectId:targetProjectId,assets:[],nextCursor:null,loading:false,error:"资产只读投影当前不可用。"});
+    }
+  },[apiFetch]);
+  const openAssetDetail=useCallback(async(asset:StudioAssetRow)=>{
+    if(!projectId)return;
+    setAssetDetail({asset,references:null,error:null});
+    // references 接口按 revision 返回九动作 decision 与引用报告；失败单独呈现，不影响列表。
+    const params=new URLSearchParams({project_id:projectId,asset_id:asset.asset_id,revision_id:asset.revision_id,references:"1"});
+    try{
+      const response=await apiFetch(`/api/studio/assets?${params.toString()}`,{cache:"no-store"});
+      const body=await response.json() as {ok?:boolean;references?:Record<string,unknown>};
+      if(!response.ok||body.ok!==true||!body.references)throw Error("references_unavailable");
+      setAssetDetail({asset,references:body.references,error:null});
+    }catch{
+      setAssetDetail({asset,references:null,error:"引用与九动作决策当前不可用。"});
+    }
+  },[apiFetch,projectId]);
+  const reloadSources=useCallback(()=>{
+    // 上传成功后重取私有原件清单：复用既有 effect 依赖（fingerprint 递增触发重读）。
+    setSourceRefreshKey(k=>k+1);
+  },[]);
+
+  // WP-G1-05：受控手动上传。复用 POST /api/studio/attachments（开关/大小/类型/Origin/SHA 全在服务端
+  // fail-closed）；前端仅勾选 rights_declared 并透传，成功展示真实回执、rights 恒 declared_unverified。
+  const [uploadBusy,setUploadBusy]=useState(false);
+  const [uploadReceipt,setUploadReceipt]=useState<StudioUploadReceipt|null>(null);
+  const [uploadError,setUploadError]=useState<string|null>(null);
+  const [rightsDeclared,setRightsDeclared]=useState(false);
+  const uploadFileRef=useRef<HTMLInputElement|null>(null);
+  const submitManualUpload=useCallback(async(file:File,projectIdForUpload:string)=>{
+    if(!projectIdForUpload||!rightsDeclared||uploadBusy){
+      setUploadError("请先勾选权利声明并选择研究底稿。");return;
+    }
+    setUploadBusy(true);setUploadError(null);setUploadReceipt(null);
+    const idempotencyKey=`studio-upload:${projectIdForUpload}:${crypto.randomUUID()}`;
+    const form=new FormData();
+    form.set("file",file);
+    form.set("project_id",projectIdForUpload);
+    form.set("idempotency_key",idempotencyKey);
+    form.set("rights_declared","true");
+    try{
+      // 同源 POST 由浏览器自动携带 Origin；attachments 服务端按 Host/Origin 校验，前端不伪造该头。
+      const response=await apiFetch("/api/studio/attachments",{method:"POST",body:form});
+      const body=await response.json() as StudioUploadApiBody;
+      if(!response.ok||body.ok!==true||typeof body.original_id!=="string"||typeof body.revision_id!=="string"){
+        const known:Record<string,string>={
+          private_original_storage_unavailable:"私有原件存储当前不可用，未登记。",
+          file_too_large:"文件超过体积上限，未登记。",
+          invalid_original:"文件类型或参数不符合要求，未登记。",
+          origin_not_allowed:"上传来源校验未通过，未登记。",
+        };
+        setUploadError(known[body.reason??""]??"未能登记原件，可重试同一文件。");return;
+      }
+      setUploadReceipt({
+        original_id:body.original_id!,asset_id:body.asset_id??"",revision_id:body.revision_id!,
+        sha256:body.sha256??"",byte_size:body.byte_size??0,
+        state:body.state??"STORED",rights_status:"declared_unverified",
+      });
+      reloadSources();
+    }catch{
+      setUploadError("未能登记原件，可重试同一文件。");
+    }finally{
+      setUploadBusy(false);
+      if(uploadFileRef.current)uploadFileRef.current.value="";
+    }
+  },[apiFetch,rightsDeclared,uploadBusy,reloadSources]);
+
   const productionPollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   useEffect(() => () => {
     if (productionPollRef.current !== null) clearInterval(productionPollRef.current);
@@ -993,11 +1118,12 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         planA?: DirectorPlan;
         planB?: DirectorPlan;
         facts?: string[];
+        finding?: H1Finding;
       };
       if (res.ok && json.ok && json.planA && json.planB && json.plan_id) {
         setNeedsAuthorization(false);
         setDirectionReturned(false);
-        setPlans({ planId: json.plan_id, planA: json.planA, planB: json.planB, facts: json.facts ?? [], brief });
+        setPlans({ planId: json.plan_id, planA: json.planA, planB: json.planB, facts: json.facts ?? [], finding: json.finding, brief });
       } else if (json.reason === "external_processing_not_authorized") {
         setNeedsAuthorization(true);
         setPlansError("导演生成需要把项目材料发给外部 AI 处理。这是唯一的外发环节：仅限本项目已绑定来源，30 分钟内有效，预算上限 1 美元，逐次调用留回执。");
@@ -1356,6 +1482,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const openDrawer = (tab: DrawerTab) => {
     setDrawerTab(tab);
     setDrawerOpen(true);
+    // WP-G1-07：首次进入资产 Tab 时按当前底稿读取只读投影；DEMO/未登录会如实显示不可用。
+    if (tab === "assets" && projectId) void loadAssetBrowse(projectId, { q: assetQuery, kind: assetKind });
   };
   useEffect(() => {
     if (!drawerOpen) return;
@@ -2099,7 +2227,25 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
             {generating && <div className="studio__typing">墨痕在构思两种方案…</div>}
 
             {plans && (
-              <div className="studio__ab">
+              <div className="studio__ab-wrap">
+                {/* WP-G1-02：H1 研究结论的证据边界与 A/B 方案同屏展示，缺项显示 UNKNOWN，
+                    不把研究候选提升为史实；两方案基于同一 finding 与快照比较。 */}
+                <div className="studio__h1-finding" aria-label="方案共同的研究依据与边界">
+                  <p className="studio__drawer-note">
+                    两套方案基于同一份 H1 研究结论；以下为共用证据边界，不是已签发史实。
+                  </p>
+                  <dl className="studio__facts">
+                    <div><dt>历史问题</dt><dd>{plans.finding?.historicalQuestion || <span className="is-unknown">未提供</span>}</dd></div>
+                    <div><dt>认识增量</dt><dd>{plans.finding?.understandingDelta || <span className="is-unknown">未提供</span>}</dd></div>
+                    <div><dt>支持范围</dt><dd>{plans.finding?.supportScope || <span className="is-unknown">未提供</span>}</dd></div>
+                    <div><dt>证据限制</dt><dd>
+                      {plans.finding?.limitations?.length
+                        ? plans.finding.limitations.join("；")
+                        : <span className="is-unknown">未提供限制说明（不得据此升格为事实）</span>}
+                    </dd></div>
+                  </dl>
+                </div>
+                <div className="studio__ab">
                 <button
                   className={`studio__plan studio__plan--a studio__plan--select${selectedPlan === "A" && adoptedPlanId === plans.planId ? " is-selected" : ""}`}
                   disabled={submitBusy || generating || directing}
@@ -2139,6 +2285,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                     <div><dt>导演取舍</dt><dd>{plans.planB.directorDecisions?.length ? plans.planB.directorDecisions.join("；") : <span className="is-unknown">未提供</span>}</dd></div>
                   </dl>
                 </button>
+              </div>
               </div>
             )}
             {previewPlan && plans && <div className="studio__plan-preview" aria-label="方案比较预览">
@@ -2668,9 +2815,122 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                 <>
                   <h3>13 类知识资产</h3>
                   <p className="studio__drawer-note">
-                    资产正文与 13 类身份按 studio.asset_heads / asset_revisions 真源读取，本工作面当前未接入该只读投影，
-                    因此这里不列出任何资产条目，也不以研究材料冒充实物资产。
+                    资产身份与版本按 studio.asset_heads / asset_revisions 真源只读投影；权利与资格由真源 decision 给出，
+                    本页不重算、不据空结果放行用途，也不以研究材料冒充实物资产。
                   </p>
+                  {!projectId && (
+                    <p className="studio__drawer-note">请先建立研究底稿，再登记原件与浏览资产。</p>
+                  )}
+                  {projectId && (
+                    <>
+                      <div className="studio__asset-toolbar">
+                        <input aria-label="检索资产" value={assetQuery}
+                          onChange={e=>setAssetQuery(e.target.value)} placeholder="按标题或标识检索" />
+                        <select aria-label="按资产类别筛选" value={assetKind} onChange={e=>setAssetKind(e.target.value)}>
+                          <option value="">全部 13 类</option>
+                          {assetKinds.map(k=><option key={k} value={k}>{k}</option>)}
+                        </select>
+                        <button type="button" className="studio__quiet-btn"
+                          disabled={assetBrowse.loading}
+                          onClick={()=>{setAssetDetail(null);void loadAssetBrowse(projectId,{q:assetQuery,kind:assetKind});}}>
+                          {assetBrowse.loading ? "读取中…" : "检索资产"}
+                        </button>
+                      </div>
+                      {assetBrowse.error && <p role="alert" className="studio__drawer-note">{assetBrowse.error}</p>}
+                      {!assetBrowse.error && !assetBrowse.loading &&
+                        assetBrowse.projectId === projectId && assetBrowse.assets.length === 0 && (
+                        <p className="studio__drawer-note">当前底稿暂无可投影的资产。这不代表其他底稿或全库没有资产。</p>
+                      )}
+                      {assetBrowse.projectId === projectId && assetBrowse.assets.map(asset => (
+                        <div className="studio__material" key={asset.revision_id}>
+                          <details>
+                            <summary className="studio__material-summary">
+                              <span className="studio__material-badge">{asset.asset_kind}</span>
+                              <span className="studio__material-snippet">
+                                {typeof asset.payload?.title === "string" ? asset.payload.title
+                                  : typeof asset.payload?.file_name === "string" ? asset.payload.file_name : asset.asset_id}
+                              </span>
+                              <span className="studio__material-source">
+                                {asset.epistemic_class ?? "—"} · rev {asset.revision_no ?? "?"}
+                              </span>
+                            </summary>
+                            <button type="button" className="studio__link-btn" disabled={assetDetail?.asset.revision_id === asset.revision_id}
+                              onClick={()=>void openAssetDetail(asset)}>查看引用与九动作决策</button>
+                            {assetDetail?.asset.revision_id === asset.revision_id && (
+                              <div className="studio__asset-detail">
+                                {assetDetail.error && <p role="alert" className="studio__drawer-note">{assetDetail.error}</p>}
+                                {assetDetail.references && (() => {
+                                  const refs = assetDetail.references;
+                                  const decision = refs.decision;
+                                  const entries = decision && typeof decision === "object"
+                                    ? Object.entries(decision as Record<string, unknown>) : [];
+                                  return (
+                                    <>
+                                      <p className="studio__drawer-note">
+                                        修订 {assetDetail.asset.revision_id} · 内容状态 {assetDetail.asset.content_state ?? "—"} ·
+                                        访问状态 {assetDetail.asset.access_state ?? "—"}
+                                      </p>
+                                      <h4>九动作消费决策（真源 fail-closed）</h4>
+                                      {entries.length === 0 ? (
+                                        <p className="studio__drawer-note">真源未返回决策；一律按不可消费处理，不推断放行。</p>
+                                      ) : (
+                                        <ul className="studio__drawer-list">
+                                          {entries.map(([action, disposition]) => (
+                                            <li key={action}>{action}：
+                                              {disposition && typeof disposition === "object" && "disposition" in disposition
+                                                ? String((disposition as {disposition:unknown}).disposition)
+                                                : "UNKNOWN"}
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      )}
+                                    </>
+                                  );
+                                })()}
+                              </div>
+                            )}
+                          </details>
+                        </div>
+                      ))}
+                      {assetBrowse.projectId === projectId && assetBrowse.nextCursor && (
+                        <button type="button" className="studio__quiet-btn" disabled={assetBrowse.loading}
+                          onClick={()=>void loadAssetBrowse(projectId,
+                            {q:assetQuery,kind:assetKind,cursor:assetBrowse.nextCursor!,append:true})}>
+                          加载更多资产
+                        </button>
+                      )}
+                    </>
+                  )}
+
+                  <h3>受控上传私有原件（WP-G1-05）</h3>
+                  <p className="studio__drawer-note">
+                    字节经服务端校验后私有保存；上传成功仅表示原件已入账，权利声明（rights_declared）不是许可核验，也不等于 G0 通过。
+                    来源不明、哈希不符或体积超限会在服务端失败关闭。
+                  </p>
+                  {!projectId && <p className="studio__drawer-note">请先建立研究底稿，再登记原件。</p>}
+                  {projectId && (
+                    <div className="studio__asset-toolbar">
+                      <label className="studio__drawer-note">
+                        <input type="checkbox" checked={rightsDeclared} onChange={e=>setRightsDeclared(e.target.checked)} />
+                        我声明对该材料持有本项目内的处理权利（仅用户声明，非许可核验）
+                      </label>
+                      <input ref={uploadFileRef} type="file" aria-label="选择私有原件文件"
+                        accept="application/pdf,text/plain,image/png,image/jpeg,image/webp,application/octet-stream"
+                        disabled={!rightsDeclared || uploadBusy}
+                        onChange={e=>{const file=e.target.files?.[0];if(file)void submitManualUpload(file,projectId);}} />
+                      {uploadBusy && <p role="status" className="studio__drawer-note">正在校验并私有保存原件…</p>}
+                      {uploadError && <p role="alert" className="studio__drawer-note">{uploadError}</p>}
+                      {uploadReceipt && (
+                        <ul className="studio__drawer-list">
+                          <li>原件 ID：{uploadReceipt.original_id}</li>
+                          <li>修订 ID：{uploadReceipt.revision_id}</li>
+                          <li>SHA-256：{uploadReceipt.sha256}</li>
+                          <li>字节数：{uploadReceipt.byte_size}</li>
+                          <li>权利状态：{uploadReceipt.rights_status}（声明未核验，不构成 G0）</li>
+                        </ul>
+                      )}
+                    </div>
+                  )}
                   <p className="studio__drawer-note">
                     本轮研究实际产生的材料见「来源资料」；导演方案见「导演方案」；作品修订见「创作」与「交付」阶段。
                   </p>

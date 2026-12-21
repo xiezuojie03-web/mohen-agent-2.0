@@ -27,7 +27,17 @@ const ROLE_LABELS: Record<string, string> = {
 type SearchWorks = { work_id: string; revision_id: string; title: string; revision_no: string }[];
 type SearchKnowledge = { id: string; kind: string; snippet: string }[];
 type Notification = { id: string; type: string; title: string; body: string; read: boolean; created_at: string };
-type SessionUser = { user_id: string; email: string; username: string; roles: string[] };
+type SessionUser = { user_id: string; email: string; username: string; roles: string[]; account_status?: string };
+
+// GL-006：搜索反馈必须与 HTTP 失败/来源降级/正常空态区分。
+type SearchStatus = "idle" | "loading" | "ok" | "empty" | "degraded" | "error";
+
+const ROLE_LABELS_ACCOUNT: Record<string, string> = {
+  active: "正常",
+  inactive: "未激活",
+  disabled: "已停用",
+  deleted: "已删除",
+};
 
 type ToolMenu = "" | "search" | "notify" | "user";
 
@@ -46,11 +56,14 @@ export default function GlobalNav() {
   const [searchQ, setSearchQ] = useState("");
   const [works, setWorks] = useState<SearchWorks>([]);
   const [knowledge, setKnowledge] = useState<SearchKnowledge>([]);
-  const [searched, setSearched] = useState(false);
+  const [searchStatus, setSearchStatus] = useState<SearchStatus>("idle");
   const [searching, setSearching] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [notificationUnreadCount, setNotificationUnreadCount] = useState(0);
   const [notificationStatus, setNotificationStatus] = useState<"idle" | "loading" | "ready" | "auth_required" | "error">("idle");
+  const [notificationCursor, setNotificationCursor] = useState<string | null>(null);
+  const [notificationLoadingMore, setNotificationLoadingMore] = useState(false);
+  const [logoutNotice, setLogoutNotice] = useState<"cookie_only" | "server_revoked" | "">("");
   const userIdRef = useRef<string | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const searchBtnRef = useRef<HTMLButtonElement>(null);
@@ -63,6 +76,7 @@ export default function GlobalNav() {
       userIdRef.current = null;
       setNotifications([]);
       setNotificationUnreadCount(0);
+      setNotificationCursor(null);
       setNotificationStatus("idle");
       setOpenMenu((current) => current === "notify" ? "" : current);
       return "unauthenticated" as const;
@@ -73,6 +87,7 @@ export default function GlobalNav() {
         userIdRef.current = null;
         setNotifications([]);
         setNotificationUnreadCount(0);
+        setNotificationCursor(null);
         setNotificationStatus("error");
         setOpenMenu((current) => current === "notify" ? "" : current);
         return "unavailable" as const;
@@ -85,6 +100,7 @@ export default function GlobalNav() {
         setUser(null);
         setNotifications([]);
         setNotificationUnreadCount(0);
+        setNotificationCursor(null);
         setNotificationStatus("idle");
         setOpenMenu((current) => current === "notify" ? "" : current);
         return "unauthenticated" as const;
@@ -93,6 +109,7 @@ export default function GlobalNav() {
         userIdRef.current = nextUserId;
         setNotifications([]);
         setNotificationUnreadCount(0);
+        setNotificationCursor(null);
         setNotificationStatus("idle");
         setOpenMenu((current) => current === "notify" ? "" : current);
       }
@@ -103,6 +120,7 @@ export default function GlobalNav() {
       userIdRef.current = null;
       setNotifications([]);
       setNotificationUnreadCount(0);
+      setNotificationCursor(null);
       setNotificationStatus("error");
       setOpenMenu((current) => current === "notify" ? "" : current);
       return "unavailable" as const;
@@ -127,6 +145,7 @@ export default function GlobalNav() {
       setUser(null);
       setNotifications([]);
       setNotificationUnreadCount(0);
+      setNotificationCursor(null);
       setNotificationStatus("idle");
       setOpenMenu((current) => (current === "notify" || current === "user") ? "" : current);
     } else {
@@ -160,15 +179,29 @@ export default function GlobalNav() {
     const q = searchQ.trim();
     if (!q) return;
     setSearching(true);
-    setSearched(true);
+    setSearchStatus("loading");
     try {
-      const res = await fetch("/api/search?q=" + encodeURIComponent(q));
-      const json = (await res.json()) as { ok?: boolean; works?: SearchWorks; knowledge?: SearchKnowledge };
-      setWorks(json.works ?? []);
-      setKnowledge(json.knowledge ?? []);
+      const res = await fetch("/api/search?q=" + encodeURIComponent(q), { cache: "no-store" });
+      if (!res.ok) throw new Error("SEARCH_HTTP_FAILED");
+      const json = (await res.json()) as {
+        ok?: boolean;
+        works?: SearchWorks;
+        knowledge?: SearchKnowledge;
+        degraded?: boolean;
+      };
+      if (json.ok === false) throw new Error("SEARCH_FAILED");
+      const foundWorks = json.works ?? [];
+      const foundKnowledge = json.knowledge ?? [];
+      setWorks(foundWorks);
+      setKnowledge(foundKnowledge);
+      const hasResults = foundWorks.length > 0 || foundKnowledge.length > 0;
+      // 只有所有适用来源正常完成且零结果才算 EMPTY；degraded 时即使有部分结果也如实提示。
+      setSearchStatus(json.degraded ? "degraded" : hasResults ? "ok" : "empty");
     } catch {
+      // 失败不得伪装成“没有找到”：清空结果并进入 error。
       setWorks([]);
       setKnowledge([]);
+      setSearchStatus("error");
     } finally {
       setSearching(false);
     }
@@ -185,6 +218,7 @@ export default function GlobalNav() {
       setNotificationStatus(sessionState === "unauthenticated" ? "auth_required" : "error");
       setNotifications([]);
       setNotificationUnreadCount(0);
+      setNotificationCursor(null);
       return;
     }
     setNotificationStatus("loading");
@@ -195,17 +229,80 @@ export default function GlobalNav() {
         setUser(null);
         setNotifications([]);
         setNotificationUnreadCount(0);
+        setNotificationCursor(null);
         setNotificationStatus("auth_required");
         return;
       }
       if (!res.ok) throw new Error("NOTIFICATION_READ_FAILED");
-      const json = (await res.json()) as { notifications?: Notification[]; unread_count?: number };
+      const json = (await res.json()) as {
+        notifications?: Notification[];
+        unread_count?: number;
+        next_cursor?: string | null;
+      };
       setNotifications(json.notifications ?? []);
       setNotificationUnreadCount(Number(json.unread_count ?? 0));
+      setNotificationCursor(typeof json.next_cursor === "string" ? json.next_cursor : null);
       setNotificationStatus("ready");
     } catch {
       setNotifications([]);
       setNotificationUnreadCount(0);
+      setNotificationCursor(null);
+      setNotificationStatus("error");
+    }
+  }
+
+  // GL-007：续页按 next_cursor 追加，稳定倒序、去重；不漏不重。
+  async function loadMoreNotifications() {
+    if (!notificationCursor || notificationLoadingMore) return;
+    setNotificationLoadingMore(true);
+    try {
+      const res = await fetch("/api/notifications?cursor=" + encodeURIComponent(notificationCursor), { cache: "no-store" });
+      if (res.status === 401) {
+        await refreshSession();
+        setNotificationStatus("auth_required");
+        return;
+      }
+      if (!res.ok) throw new Error("NOTIFICATION_PAGE_FAILED");
+      const json = (await res.json()) as {
+        notifications?: Notification[];
+        unread_count?: number;
+        next_cursor?: string | null;
+      };
+      const page = json.notifications ?? [];
+      setNotifications((current) => {
+        const seen = new Set(current.map((n) => n.id));
+        return [...current, ...page.filter((n) => !seen.has(n.id))];
+      });
+      setNotificationUnreadCount(Number(json.unread_count ?? 0));
+      setNotificationCursor(typeof json.next_cursor === "string" ? json.next_cursor : null);
+    } catch {
+      setNotificationStatus("error");
+    } finally {
+      setNotificationLoadingMore(false);
+    }
+  }
+
+  // GL-009：面板内显式重试，只刷新 Session 并重新调用现有 GET，不清空已有项。
+  async function retryNotifications() {
+    const sessionState = await refreshSession();
+    if (sessionState !== "authenticated") {
+      setNotificationStatus(sessionState === "unauthenticated" ? "auth_required" : "error");
+      return;
+    }
+    setNotificationStatus("loading");
+    try {
+      const res = await fetch("/api/notifications", { cache: "no-store" });
+      if (!res.ok) throw new Error("NOTIFICATION_RETRY_FAILED");
+      const json = (await res.json()) as {
+        notifications?: Notification[];
+        unread_count?: number;
+        next_cursor?: string | null;
+      };
+      setNotifications(json.notifications ?? []);
+      setNotificationUnreadCount(Number(json.unread_count ?? 0));
+      setNotificationCursor(typeof json.next_cursor === "string" ? json.next_cursor : null);
+      setNotificationStatus("ready");
+    } catch {
       setNotificationStatus("error");
     }
   }
@@ -248,6 +345,7 @@ export default function GlobalNav() {
       if (!response.ok) throw new Error("NOTIFICATION_UPDATE_FAILED");
       setNotifications((current) => current.map((item) => ({ ...item, read: true })));
       setNotificationUnreadCount(0);
+      setNotificationCursor(null);
     } catch {
       setNotificationStatus("error");
     }
@@ -257,8 +355,10 @@ export default function GlobalNav() {
     setLogoutError(false);
     try {
       const response = await fetch("/api/auth/logout", { method: "POST" });
-      const result = await response.json();
+      const result = await response.json() as { ok?: boolean; server_revoked?: boolean };
       if (!response.ok || result.ok !== true) throw new Error("LOGOUT_NOT_ACKNOWLEDGED");
+      // GL-012：如实呈现当前浏览器退出与服务端撤销的区别，不冒充全设备登出。
+      setLogoutNotice(result.server_revoked === true ? "server_revoked" : "cookie_only");
     } catch {
       setLogoutError(true);
       return;
@@ -267,6 +367,7 @@ export default function GlobalNav() {
     setUser(null);
     setNotifications([]);
     setNotificationUnreadCount(0);
+    setNotificationCursor(null);
     setNotificationStatus("idle");
     setOpenMenu("");
     router.push("/");
@@ -275,7 +376,6 @@ export default function GlobalNav() {
 
   const roles = user?.roles ?? [];
   const isOperator = roles.includes("operator") || roles.includes("reviewer");
-  const hasResults = works.length > 0 || knowledge.length > 0;
   const visibleNav = isOperator
     ? [...NAV_ITEMS, { href: "/admin", label: "运营管理 Admin" }]
     : NAV_ITEMS;
@@ -361,6 +461,14 @@ export default function GlobalNav() {
         </div>
       </nav>
 
+      {logoutNotice && (
+        <p className="mo-nav__logout-notice" role="status">
+          {logoutNotice === "server_revoked"
+            ? "已退出当前浏览器，并撤销本设备会话令牌。"
+            : "已退出当前浏览器（未启用服务端会话撤销）。其他设备会话不受影响。"}
+        </p>
+      )}
+
       {openMenu === "search" && (
         <div className="mo-nav__panel" role="dialog" aria-label="搜索面板">
           <div className="mo-nav__search-row">
@@ -378,8 +486,17 @@ export default function GlobalNav() {
               {searching ? "…" : "搜索"}
             </button>
           </div>
-          {searched && !hasResults && (
+          {searchStatus === "loading" && (
+            <div className="mo-nav__empty" role="status">正在搜索…</div>
+          )}
+          {searchStatus === "error" && (
+            <div className="mo-nav__empty" role="alert">搜索暂不可用，请重试。</div>
+          )}
+          {searchStatus === "empty" && (
             <div className="mo-nav__empty">没有找到匹配的作品或知识。</div>
+          )}
+          {searchStatus === "degraded" && (
+            <div className="mo-nav__empty" role="status">部分来源暂不可用，以下为已找到的结果。</div>
           )}
           {works.length > 0 && (
             <div className="mo-nav__result-group">
@@ -421,19 +538,34 @@ export default function GlobalNav() {
           ) : notificationStatus === "auth_required" ? (
             <div className="mo-nav__empty">请先登录后查看通知。</div>
           ) : notificationStatus === "error" ? (
-            <div className="mo-nav__empty" role="alert">通知暂不可用，请重新打开查看。</div>
+            <div className="mo-nav__empty" role="alert">
+              通知暂不可用。
+              <button type="button" className="mo-nav__retry" onClick={() => void retryNotifications()}>重试</button>
+            </div>
           ) : notifications.length === 0 ? (
             <div className="mo-nav__empty">暂无通知。</div>
           ) : (
-            notifications.map((n) => (
-              <div key={n.id} className={"mo-nav__notify" + (n.read ? " is-read" : "")}>
-                <strong>{n.title}</strong>
-                <span>{n.body}</span>
-                {n.read ? <small>已读</small> : (
-                  <button type="button" onClick={() => void markNotificationRead(n.id)}>标记已读</button>
-                )}
-              </div>
-            ))
+            <>
+              {notifications.map((n) => (
+                <div key={n.id} className={"mo-nav__notify" + (n.read ? " is-read" : "")}>
+                  <strong>{n.title}</strong>
+                  <span>{n.body}</span>
+                  {n.read ? <small>已读</small> : (
+                    <button type="button" onClick={() => void markNotificationRead(n.id)}>标记已读</button>
+                  )}
+                </div>
+              ))}
+              {notificationCursor && (
+                <button
+                  type="button"
+                  className="mo-nav__more"
+                  disabled={notificationLoadingMore}
+                  onClick={() => void loadMoreNotifications()}
+                >
+                  {notificationLoadingMore ? "加载中…" : "加载更多"}
+                </button>
+              )}
+            </>
           )}
         </div>
       )}
@@ -446,6 +578,11 @@ export default function GlobalNav() {
               <div className="mo-nav__user-line">
                 {roles.map((r) => ROLE_LABELS[r] || r).join(" · ") || "成员"}
               </div>
+              {user.account_status && (
+                <div className="mo-nav__account-status" aria-label="账户状态">
+                  账户状态：{ROLE_LABELS_ACCOUNT[user.account_status] ?? user.account_status}
+                </div>
+              )}
               <Link href="/personal" className="mo-nav__user-action">
                 个人空间 Personal Space
               </Link>

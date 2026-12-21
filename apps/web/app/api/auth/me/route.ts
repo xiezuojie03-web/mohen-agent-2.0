@@ -22,6 +22,8 @@ export async function GET(req: NextRequest) {
   if (!user || user.status !== "active") {
     return NextResponse.json({ authenticated: false, user: null });
   }
+  // GL-010：account_status 只取自 public.users.status，且仅对有效数据库账户返回。
+  // env-admin 虚拟身份不查库、不伪造数据库账户状态；Session 有效与账户状态分离。
   return NextResponse.json({
     authenticated: true,
     user: {
@@ -29,6 +31,7 @@ export async function GET(req: NextRequest) {
       email: user.email,
       username: user.username,
       roles: user.roles,
+      account_status: user.status,
     },
   });
 }

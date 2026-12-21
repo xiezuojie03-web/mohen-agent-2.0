@@ -1390,3 +1390,49 @@
     font-size: 9px;
   }
 }
+
+/* STC-06 Batch-06：资产抽屉的只读投影与受控上传控件。使用既有令牌，不新增字号档位。 */
+.studio__asset-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.studio__asset-toolbar input[type="text"],
+.studio__asset-toolbar input:not([type]),
+.studio__asset-toolbar select {
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--mo-line);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+.studio__asset-toolbar label.studio__drawer-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.studio__asset-detail {
+  margin: 8px 0 4px;
+  padding: 8px 10px;
+  border-left: 2px solid var(--mo-teal-600);
+  background: rgba(0, 0, 0, 0.02);
+}
+.studio__asset-detail h4 {
+  margin: 6px 0 4px;
+}
+
+/* STC-06 Batch-07：A/B 共用 H1 研究结论的证据边界投影。 */
+.studio__ab-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.studio__h1-finding {
+  padding: 8px 10px;
+  border-left: 2px solid var(--mo-teal-600);
+  background: rgba(0, 0, 0, 0.02);
+}

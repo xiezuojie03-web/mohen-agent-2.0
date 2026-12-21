@@ -7,7 +7,8 @@ export const dynamic = "force-dynamic";
 
 // POST /api/studio/works/:id/beat-order —— 管理分镜章节顺序（对齐 FA-025-02，重排即新修订 CAS）
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const denied = await guardRoute(params, "publication.works");
+  // REV-G1-01-01：排序写入按对象 Owner 放行；旧 roles[] operator 不再跨 Owner 写入。
+  const denied = await guardRoute(params, "publication.works", true);
   if (denied) return denied;
   const { id } = await params;
   let expected_revision_no: unknown;

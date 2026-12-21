@@ -16,6 +16,7 @@
 
 import { queryRows, assertQualificationContext, type PgRow, type QualificationReadOptions } from "@mohen/data-access";
 import type { EpistemicTag, Material } from "@mohen/agent-runtime";
+import { classifyRelationEdge } from "../relation-edge-evidence";
 
 export const MAX_LIMIT = 24;
 const SNIPPET_MAX = 220;
@@ -203,12 +204,15 @@ from (
 
     -- P0-1 修复：把 world_projection.payload.relations（真实关系三元组）解析为 relation 类材料。
     -- 三元组形如「万安桥—sister_bridge_with—普济桥」，snippet 先存原文，再由 TS 层人话化 + 拆 entityIds。
+    -- STC-06 Batch-14 / REV-G5-01-02：payload.relations 是裸三元组字符串，不含逐边
+    -- source_id/evidence_id/端点 Revision 等字段；不得仅凭父投影 G5 资格就标 SUPPORTED。
+    -- 降为 UNVERIFIED_STRING_EDGE，mapEpistemic 不识别 → UNKNOWN，与 X-01 分类器语义一致。
     select
       (p.projection_id::text || '-rel-' || r.ord::text)       as id,
       'relation'::text                                        as kind,
       r.rel_txt                                               as snippet,
       '已发布世界投影（真实产出）'::text                          as source_ref,
-      'SUPPORTED'::text                                       as vstatus,
+      'UNVERIFIED_STRING_EDGE'::text                          as vstatus,
       coalesce(p.payload->>'time_hint', '')                   as time_hint,
       '0.700'::text                                           as conf,
       r.rel_txt                                               as entity_txt
@@ -430,7 +434,12 @@ export async function retrieveMaterials(
         if (r.kind === "relation") {
           const h = humanizeRelation(r.snippet ?? "", opts.objectAliases ?? {});
           if (!h) return null;
-          return { ...toMaterial(r), kind: "relation" as const, snippet: h.snippet, entityIds: h.entityIds };
+          // STC-06 Batch-14 / REV-G5-01-02：裸字符串关系边无论父投影 vstatus 如何，
+          // 只要 X-01 分类器判为未验证（缺逐边证据），认识档位一律不升格为 FACT_EVIDENCED。
+          const edge = classifyRelationEdge(r.snippet ?? "");
+          const base = toMaterial(r);
+          const epistemic: EpistemicTag = edge && !edge.isVerified ? "UNKNOWN" : base.epistemic;
+          return { ...base, kind: "relation" as const, snippet: h.snippet, entityIds: h.entityIds, epistemic };
         }
         const m = toMaterial(r);
         // agent_context 的 summary 是「判断摘要 + 拒绝清单 + 待证问题」的机器拼接，

@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 
 // POST /api/studio/works/:id/submissions —— 提交审核（对齐 FA-022-01）
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const denied = await guardRoute(params, "publication.works");
+  // REV-G1-01-01：投稿写入按对象 Owner 放行；旧 roles[] operator 不再跨 Owner 投稿。
+  const denied = await guardRoute(params, "publication.works", true);
   if (denied) return denied;
   const { id } = await params;
   let revisionId: string | undefined;

@@ -67,7 +67,7 @@ MAB-ENG-01历史交接书仅作为2026-11-02历史材料，效力见AUTHORITY_IN
 
 - 跨开发工具接续按需定位 `.agents/skills/mohen-dev-continuation/SKILL.md`，仅用于已授权的工程任务。STC-06 本地读取与同步适用§2首段。
 
-- `tasks/implementation/MAB/OWNER_WORKING_AGREEMENT.md`：需要确认Owner协作、汇报或本机环境约定时读取；不改变PLAN。
+- `tasks/implementation/MAB/OWNER_WORKING_AGREEMENT.md`：需要确认Owner协作、汇报或本机环境约定时读取；不改变PLAN。其§6记录Owner已明确事项与持续专项授权（线上生产闭环体验目标，及真实环境只读核验/测试账户/备份还原哈希/迁移/RLS-GRANT/Provider费用/部署的持续授权）——执行方据此推进，不再逐次询问体验层级或授权范围；但仍保留该节不豁免的底线与Owner保留权事项。
 - `tasks/implementation/MAB/ENGINEERING_HANDOFF_CURRENT.md`：仅在执行平台/宿主/环境切换或专用交接时读取。
 - `tasks/implementation/MAB/target-diff.csv`：需要定位工程目标与代码路径差异时读取。
 - 历史M5交互导航JSON/MD/HTML已停用，不作为AI必读文件、施工依据或状态来源。
