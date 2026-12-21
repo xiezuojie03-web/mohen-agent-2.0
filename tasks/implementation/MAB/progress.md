@@ -288,3 +288,13 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为17/40，结论2 HOLD、15 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX修正最新进度；progress追加本批证据与边界。
 - 本批只读复核与文档写回；未执行生产查询、测试、API/DB写入、代码/API/Schema/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/Secret/部署变更；未重审308项母集、未改分类策略、未创建STC任务或交付/派工/施工。
 - 下一工作包：WP-G4-02；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
+
+
+## 2026-12-21｜MAB第五步第三阶段WP-G4-02独立技术复核
+
+- 起始main HEAD：`6159eeecb46382a588732bf8c00b3eca96d0a7ae`；PLAN V6.22、TASK_EXECUTION_PROTOCOL V0.9、成果标准V1.4、Owner单人运作裁决及定点修订机制继续有效。
+- 独立读取第二阶段WP-G4-02报告（Blob `71f689405023eba7f5e65965f84dfb390e20c868`）、B3 V1.69（Blob `d9ce91293b164bcd2b0a9fe0068c3b0a0d65baa9`）、HOME规范V1.1、体验合同§3、MHKA-02 §15.1、MHKA-03 §4—§5、DATA_CONTRACT §7—§7.2、SECURITY_ACCESS_CONTRACT §12.2，以及HomeDiscoveryStage/HomeCard/DemoFixture/HomePerspective/Feed/ReadModelBridge与相关测试定义。
+- 独立结论：WP-G4-02 PASS_WITH_LIMITATIONS；设计增量PASS；工程整改依据PASS_WITH_LIMITATIONS。确认六主题视角≠知识观察视图、视觉CARD_PATTERN≠语义层级；Demo connections仅为字符串关系ID；Live多视图/层级/推荐/附近无实现证据。D-02保持DEFER；H-18空间证据限制、PersonalDataGrant默认DENY；设备位置未请求/未读取，生产空间数据未查询。
+- 新增独立记录：`tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md`。40包台账更新为18/40，结论2 HOLD、16 PASS_WITH_LIMITATIONS；CURRENT/AUTHORITY_INDEX同步；progress追加本批证据与边界。
+- 本批只读复核与文档写回；未请求/读取设备位置或个人兴趣数据，未查询生产空间数据，未调用推荐算法/Embedding/Provider，未运行E2E；未修改代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/Runtime/生产数据/环境变量/Secret/部署；未改变D-02策略或308分类；未创建STC任务或交付/派工/施工。
+- 下一工作包：WP-G4-03；继续按PLAN V6.22逐包复核，3.3跨组完整双向核验另行形成正式成果；Owner最终验收尚未提交。
