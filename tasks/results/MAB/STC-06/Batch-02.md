@@ -1,0 +1,52 @@
+# 02｜迁移来源、运行身份与数据库权限
+
+STC-00／DB、安全、Runtime。00 后离线核对。先分清迁移来源与当前效果，再按真实连接角色定权限。生产仅用已有获准证据，禁止补登记、重跑、回滚、发起 Run 或改权限。
+
+## WP-G7-01 · REV-G7-01-01 至 05
+
+STD-C01 STD-C06 STD-C11 STD-D04 XWK-018
+
+- 依据见 B3 AUTH-02@6769、§11.7.8。
+- 定位 `supabase/migrations/20261123120000_mab_m5_st05_st07_project_and_body_authority.sql` → `supabase/migrations/20261208121000_personal_02_grant_and_audit.sql` → `supabase/migrations/20261208122000_personal_03_personal_objects.sql`
+- 按本卡附列十个文件精确版本比对 ledger、实际对象、执行人及审计。历史分母 126（14位84、12位41、3位1），生产 ledger 50，匹配19、仅文件107、仅登记31。
+- **验收**　每项分列来源与效果。仅文件不等于待执行，七个 M5 与三个 Personal 来源未证继续 UNRESOLVED_SOURCE。确需改动仅形成前向方案和回退条件。
+- [整改原件](../MAB_第五步第二阶段WP-G7-01_Migration目录账本与生产Schema来源对账报告_20261220_V0.1.md) · [独立复核](../MAB_第五步第三阶段_WP-G7-01_AI辅助独立技术复核记录_20261221_V0.1.md)
+
+## WP-G7-05 · REV-G7-05-01 至 07
+
+DLG-007 DLG-008 DLG-009 MOH-014
+
+- 依据见 B3 §13.5、§13.6.1、§13.8。
+- 定位 `apps/web/app/api/internal/production-execute/route.ts` → `pipelines/data-production/orchestrator/cloud-production-server.mjs` → `pipelines/data-production/orchestrator/cloud-production-runtime.mjs` → `packages/data-access/src/node-pg-client.mjs` → `pipelines/data-production/orchestrator/cloud-execution-readiness.mjs` → `packages/data-access/src/producer-identity.mjs` → `packages/data-access/src/private-worker-pool.mjs` → `packages/data-access/src/gate-service-connection.mjs`
+- 搜索 `holdRun` L51、`claimCloudProductionRun` L15。
+- claimCloudProductionRun 与 holdRun 经 queryRows/pgQueryRows 写 control.production_runs。将受控状态写入与 Web 只读查询分开，逐一确认 Producer、Worker、Gate 与控制身份及子进程环境白名单。
+- **验收**　隔离验证只读通道拒写，专用身份只能执行允许的状态转换，重复认领无二次执行。runtime_verified=false、Gate NOT_VERIFIED 不能靠配置存在变为通过。
+- [整改原件](../MAB_第五步第二阶段WP-G7-05_Runtime身份连接工厂与CloudExecutor生产核验报告_20261220_V0.1.md) · [独立复核](../MAB_第五步第三阶段_WP-G7-05_AI辅助独立技术复核记录_20261221_V0.1.md)
+
+## WP-G7-03 · REV-G7-03-01 至 06
+
+STD-C01 STD-C06 STD-C11 STD-D04
+
+- 依据见 B3 §13.5.1、AUTH-02@6769、SEC §12。
+- 定位 `apps/web/lib/studio-director.ts` → `apps/web/app/api/studio/works/[id]/revisions/route.ts` → `apps/web/lib/formal-publication-chain.ts` → `supabase/migrations/20261123120000_mab_m5_st05_st07_project_and_body_authority.sql`
+- 搜索 `formalSubmit` L102。
+- 逐项核 studio 下 director_plans、work_revisions、submission_snapshots、execution_controls、execution_control_events。区分直写与函数调用。查 apply_execution_control、persist_private_director_plan、persist_private_submission_snapshot、persist_private_work_revision、private_work_rights_summary。
+- **验收**　逐角色列 USAGE、表权限、RLS/FORCE、Policy、函数 Owner/search_path/EXECUTE 与可信 Actor。拒绝越项目、伪造主体与宽泛执行。五函数仓内定义未定位，历史生产快照不能替代当前证据。
+- [整改原件](../MAB_第五步第二阶段WP-G7-03_RLS_GRANT_Policy与SECURITY_DEFINER函数ACL定点审查报告_20261220_V0.1.md) · [独立复核](../MAB_第五步第三阶段_WP-G7-03_AI辅助独立技术复核记录_20261221_V0.1.md)
+
+### 仅核以下迁移来源
+
+在 `supabase/migrations/` 下按文件名精确匹配。
+
+- `20261114120000_mab_m5_director_plan.sql`
+- `20261114150000_mab_m5_st07_work_revision.sql`
+- `20261114180000_mab_m5_st08_submission_snapshot.sql`
+- `20261114190000_mab_m5_st09_editorial_publish_withdraw.sql`
+- `20261123120000_mab_m5_st05_st07_project_and_body_authority.sql`
+- `20261123130000_mab_m5_director_plan_formal_body_authority.sql`
+- `20261210150000_grant_gate_authority_studio_work_revision_read.sql`
+- `20261208120000_personal_01_identity_principal_mapping.sql`
+- `20261208121000_personal_02_grant_and_audit.sql`
+- `20261208122000_personal_03_personal_objects.sql`
+
+仅限所列动作，既有迁移只作证据。追溯 3.2 整改条目 R-10、R-12。

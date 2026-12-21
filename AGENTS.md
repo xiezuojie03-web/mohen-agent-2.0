@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜仓库级权威入口与AI施工规则
 
-> 本文件是所有正式任务的第一层强制入口。每个新执行窗口启动时，完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL一次；CURRENT读取顶部摘要及当前活动阶段/任务状态块。同一窗口连续分批执行时，以文件Blob SHA为复用依据：先核对main HEAD及入口文件SHA，未变化则沿用本窗口已读取内容，不重复全文读取；SHA变化时只重读受影响文件及相关章节，权威关系或施工范围变化时再完整复核。
+> 本文件是所有正式任务的第一层强制入口。STC-06本地接手按§2首段执行。其余任务每个新执行窗口启动时，完整读取本文件、PLAN、AUTHORITY_INDEX和TASK_EXECUTION_PROTOCOL一次；CURRENT读取顶部摘要及当前活动阶段/任务状态块。同一窗口连续分批执行时，以文件Blob SHA为复用依据：先核对main HEAD及入口文件SHA，未变化则沿用本窗口已读取内容，不重复全文读取；SHA变化时只重读受影响文件及相关章节，权威关系或施工范围变化时再完整复核。
 
 ## 1. 权威分工
 
@@ -16,7 +16,9 @@
 
 ## 2. 每个执行窗口的入口读取与批次复用
 
-每个新执行窗口从GitHub `main` 最新HEAD开始，建立一次权威入口快照：
+**STC-06本地专用入口优先适用**（PLAN §4.2 STC06-HANDOFF-01）。首次只取 `tasks/results/MAB/STC-06/README.md` 和 Batch-00，后续窗口按本地断点只读当前卡、直接适用条款、目标代码与必要回执。免除下文及执行协议中每窗通读四件套、每批远程查验与逐批推送要求。已核对的本地基线加本地变更用于连续执行，正式写回main前仍须核对远端HEAD、目标Blob与冲突。§1及§4—5的权威分工、安全与证据边界继续适用。
+
+其他任务每个新执行窗口从GitHub `main` 最新HEAD开始，建立一次权威入口快照：
 
 1. 完整读取本文件、`tasks/implementation/MAB/PLAN.md`、`tasks/implementation/MAB/AUTHORITY_INDEX.md`、`tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md`；读取根目录`CURRENT.md`顶部摘要和当前活动任务块。
 2. 记录五份入口文件的Blob SHA、PLAN版本、CURRENT核验HEAD及窗口起始HEAD。

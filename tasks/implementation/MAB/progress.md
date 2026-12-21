@@ -579,3 +579,12 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 技术自检结论：PASS_WITH_LIMITATIONS。40包逐项意见仍为38 PASS_WITH_LIMITATIONS、2 HOLD；WP-G1-01、WP-G1-04工作包级HOLD，WP-G3-01动作级HOLD、WP-G7-06部署源包安全HOLD/NOT_READY及所有生产证据限制原样保留。Owner授权交接不解除任何HOLD，不代表工程实现或生产验收通过。
 - 自检边界：只校正文档基线和责任表达；未重跑技术复核、未改变任何工作包技术结论、未修改业务代码/API/数据库/Schema/Migration/RLS/GRANT/Storage/生产数据/Runtime/环境变量/Secret/部署；未读取Secret/个人内容/私有原件/备份，未发起敏感路径GET；未创建STC任务或提前交付。
 - 当前停止点：技术自检及验收材料同步完成；等待Owner仅决定是否授权MAB第五步完整成果一次性交付STC-06。
+
+## 2026-12-21｜STC06-HANDOFF-01｜MAB 完整依据一次性交付
+
+- Owner 本轮原始授权摘录「我同意授权一次性交付STC-06」「我希望本地和云端做一次性同步，我说的精准是同步差异部分，不要同步没有差异的部分」「同步基线的动作是工程批次的一部分，只不过是第一个工作」「同意以上五条作为STC-06交付组织的正式约束，再开始编制实际交付总包和批次工作包。」
+- 起点 main `9b2a6c47ff1c51349a0520e1419cfda53178ac9b`。在同一变更中先将组织约束落实于 PLAN §4.2、AGENTS §2、协议 §1 和 B3 本地交接入口，再按原责任编制完整总包。同步 AUTHORITY_INDEX、CURRENT 和环境交接。提交消息 `docs(mab): deliver STC-06 local delta sync, 40 WP inputs and integration checks`，终点 SHA 和提交后回读按协议 §4 由同一提交对象核验。
+- 入口及主证据原 Blob（按列示顺序）。AGENTS、PLAN V6.25、索引、协议 V1.0、CURRENT、progress 断点和标准 V1.4 分别为 `d420d98738d98d0d857427f3bba98f1e7c8de382`、`b6f3354180b5cd6e86a3b60bf8f161cc670b3492`、`394a84b478df831370d1a2c900d44e17c26e7abc`、`b78a834053e8968c3755a7891ed397d44f0a003d`、`67c9c346976a457a57c6cee9c0c43143875089a1`、`527aad772cea1c5298eae97c329057b9e8d61794`、`4fb87309b66323b93c4f9c1120a06f13ab6cbcaa`。
+- B3 V1.70 §3、§7.3、§11.7.12—14、§13、§16、§18.6 `84b1de3c4947a9555aff0f99d79768dd56521cb7`。策略与承接矩阵 `8c1fff38ab6f3100313ac20e60cb1adcdc72babb`、`16fc88c4fc282ce3c9bf72d5bf652626e725fbdf`。40包台账、3.1—3.4 依次为 `981e6e3539d9dca739d61853f08ee4fdedbd08ec`、`52aca0fdb51506bc837dbaaff349290b5bd2df53`、`e0a5caa6c25b705d7157b3d9517a51bc5f7c71fb`、`00bdf66e6c8827b1b04a7f46210db8298ddbca25`、`40bb384c5b20f8a876e664e7868d48fef0fe3a02`。逐包依据、复核与工程位置见 [来源索引](../../results/MAB/STC-06/Sources.md) 及各卡。XWK-009 原始来源已按 Blob 定位。
+- MAB 依据交付 PASS_WITH_LIMITATIONS。核对两表同一308个 ID、40对原件与复核、每包一个主入口、3.2 的13个整改条目、C-01—08 和独立的13项回归。首批流程在临时 Git 仓库模拟无差异、增改删改名、暂存、未暂存、分叉、未跟踪及忽略路径冲突。未操作用户工作区。原策略表、复核历史和产品语义不变。
+- WP-G1-01/04 复核 HOLD、WP-G3-01 动作 HOLD、WP-G7-06 源包 HOLD/NOT_READY、生产证据及其他限制原样保留。未创建或派发本地任务，未实施代码、生产验证、数据库、权限、部署或付费操作。下一动作由本地执行 Batch-00，实际接收以本地回执为准。

@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.70**
-- 正式状态：`V1.30_MAB_STEP5_DESIGN_SUPPLEMENT_IN_PROGRESS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.24（当前main权威；本册仅提供B3设计依据）
+- 内容版本：**V1.71**
+- 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.26（当前main权威；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - V1.22证据核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11历史起点；不代表当前main）
@@ -7098,22 +7098,16 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 - 仓库：xiezuojie03-web/mohen-agent-2.0
 - 分支：main
-- 当前施工计划：tasks/implementation/MAB/PLAN.md V3.59
-- 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.42）
+- 当前施工计划：tasks/implementation/MAB/PLAN.md V6.26
+- 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.71）
 - 唯一阶段B总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.13）
 - PDW屏幕级体验基线：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html
 - 生产环境：https://mohen-agent-2-0.vercel.app
 - Supabase项目：fwrhxddcpkibsnmddcfl
 
-##### 16.2 必须读取的文件顺序
+##### 16.2 按批读取
 
-1. 根AGENTS.md。
-2. tasks/implementation/MAB/PLAN.md V3.59。
-3. 本B3第0—9章及附录A—D；先按§0.4稳定条款ID与§0.5新旧章节索引定位。原§11—§19编号只作为历史迁移标签，不再作为当前章节入口。
-4. 阶段B唯一总报告V1.13 §B3.9—§B3.14；只读取当前任务涉及的结论、限制和证据，不重做前序任务。
-5. PDW-06 R4及相关PDW-00—06签收成果仅在当前任务确实引用时作为设计来源；不重审已签收的PDW阶段A，不通读PDW历史过程文件。
-6. MHKA-00—05及EXPERIENCE_CONTRACT、API_TOOL_CONTRACT、PERSISTENCE_BINDING_CONTRACT、SECURITY_ACCESS_CONTRACT、AGENT_CONTRACT、AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT、DATA_CONTRACT、KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT：只读取当前设计事项直接适用的完整定义、例外、边界和验收条款。
-7. 当前代码中的组件、API、Repository、Migration和测试仅在当前任务涉及代码/运行事实核验时定向读取；本B3施工图及其修订本身不构成代码、数据库或生产操作授权。
+STC-06本地入口依AGENTS §2及PLAN §4.2 STC06-HANDOFF-01，见 [总包](../STC-06/README.md)。只定位当前卡对应的Mapping、稳定条款、直接专业合同与源码。旧编号可作检索词，按§0.4—0.5定位现行正文。涉及屏幕体验时只对照R4相应场景和直接签收要求。出现定义、例外或证据冲突，再沿该项引用核对原件，无须通读本册或阶段B报告。
 
 ##### 16.3 施工边界
 
@@ -7133,7 +7127,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 ##### 16.4 施工交付格式
 
-每个STC任务必须交付：
+每个STC任务在原回执中按下列项目提供证据。已有证据直接链接，未适用项合并说明，未验证项保留状态。无需为每张卡重复编写十份材料。
 1. 修改文件清单和Commit；
 2. 设计基线逐项映射；
 3. 组件装配图/状态转换/数据源；
@@ -7147,7 +7141,7 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 ##### 16.5 最终交接判定
 
-本B3 V1.42是当前唯一全平台工程施工图册，按PLAN V3.59 §3.4及Mapping责任映射服务于STC-00—06。阶段C已按既有Owner授权进入工程实施与验证；本次B3更新不创建、撤销或扩大阶段C授权。STC-06仍承担全平台真实系统集成、回归、最终验收与Owner签收职责，当前集成验收尚未完成；MAB第五步是STC-06内嵌专项，与PLAN §3.3的B3工作项第五项不是同一任务。任何代码、数据库/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署操作仍须按PLAN及专业合同取得相应任务级/专项授权；HOLD/DEFER/NOT_RUN/NOT_VERIFIED及G0—G5专业Gate均不因B3修订自动解除。Demo/UI施工不得绕过真实权限与数据安全要求。
+本B3 V1.71是当前唯一全平台工程施工图册，按PLAN V6.26 §3.4及Mapping责任映射服务于STC-00—06。阶段C已按既有Owner授权进入工程实施与验证；本次B3更新不创建、撤销或扩大阶段C授权。STC-06仍承担全平台真实系统集成、回归、最终验收与Owner签收职责，当前集成验收尚未完成；MAB第五步是STC-06内嵌专项，与PLAN §3.3的B3工作项第五项不是同一任务。任何代码、数据库/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署操作仍须按PLAN及专业合同取得相应任务级/专项授权；HOLD/DEFER/NOT_RUN/NOT_VERIFIED及G0—G5专业Gate均不因B3修订自动解除。Demo/UI施工不得绕过真实权限与数据安全要求。
 
 ---
 
