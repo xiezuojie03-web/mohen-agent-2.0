@@ -6,7 +6,7 @@
 
 **STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY**。阶段C未关闭，暂不提交Owner最终签收。MAB已交付，旧波次回执保留为分项证据。
 
-本地连续施工中（STC06-HOST-20261222 生效）：已完成全局墨痕 Live 接线工程实施（preview→确认→既有 M5 研究任务→status/events 投影→TaskReceipt/检查点/幂等/重连/无权清理；六面订阅同一 store；status/events/resume 私有 no-store 与 Owner-only）；并已修匿名 WATCH 公开出处泄露（服务端白名单投影剔除内部标识/文件名/UUID，studio 出处改取面向读者的著录位置与版本）与 Personal 札记清空/免手填UUID（清空正文明确拒绝并提示，新建改为选择本人作品精确修订）。隔离单测 179 文件 1304 项、web typecheck/build 通过。仅 Studio 可经全局墨痕新建本人项目发起委托；HOME/EXP/Admin/WATCH/Personal 适配器尚无本人项目绑定 `projectRef`，Live 委托按规则拒绝。生产真实验证、部署与六面协作实测 **NOT_RUN**，G-04/G-05/C-06 尚无生产通过证据。MOH-005、PER-022/023 决策已接受，不重问。
+本地连续施工中（STC06-HOST-20261222 生效）：已完成全局墨痕 Live 接线工程实施（preview→确认→既有 M5 研究任务→status/events 投影→TaskReceipt/检查点/幂等/重连/无权清理；六面订阅同一 store；status/events/resume 私有 no-store 与 Owner-only）；并已修匿名 WATCH 公开出处泄露（服务端白名单投影剔除内部标识/文件名/UUID，studio 出处改取面向读者的著录位置与版本）、Personal 札记清空/免手填UUID（清空正文明确拒绝并提示，新建改为选择本人作品精确修订）与 G5 应用层残留日历过期条件（改为委托权威 `control.current_qualification_is_valid`）。隔离单测 179 文件 1303 项（含隔离库真实 SQL 执行）、web typecheck/build 通过。仅 Studio 可经全局墨痕新建本人项目发起委托；HOME/EXP/Admin/WATCH/Personal 适配器尚无本人项目绑定 `projectRef`，Live 委托按规则拒绝。生产真实验证、部署与六面协作实测 **NOT_RUN**，G-04/G-05/C-06 尚无生产通过证据。MOH-005、PER-022/023 决策已接受，不重问。
 
 ## 下一动作
 

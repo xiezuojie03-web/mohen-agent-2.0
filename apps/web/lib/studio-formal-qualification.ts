@@ -76,8 +76,8 @@ async function artifactRevisionFor(objectType: "director_plan" | "work_revision"
   return typeof rev === "string" && HEX64.test(rev) ? rev : null;
 }
 
-// REV-G1G2-02-01：与数据库 current_qualification_is_valid / decide_editorial /
-// publish_exact_revision 同判——过期审计（valid_until 已到）不得复用为当前资格。
+// REV-G1G2-02-01 / Owner 2026-12-10 内容绑定资格：与数据库 current_qualification_is_valid
+// 同判——资格随内容/依赖/撤权变化失效，不再按 valid_until 墙钟日历过期。
 // 独立导出 SQL 模板，供 renderSqlToPg 在隔离 PostgreSQL 上做真实行为测试；
 // 必须是合法 SQL 注释（--），不得用 JS 的 // （会在 PG 解析阶段触发 42601 语法错误）。
 export const CURRENT_AUDIT_DEP_SQL = `select gate_audit_id::text as gate_audit_id, gate_code, stage, object_type, object_id::text as object_id,
@@ -85,9 +85,8 @@ export const CURRENT_AUDIT_DEP_SQL = `select gate_audit_id::text as gate_audit_i
        from control.gate_audits
       where gate_code = 'G5' and object_type = :'ot' and object_id = :'oid'
         and result = 'PASS' and current_valid
-        -- REV-G1G2-02-01：与数据库 current_qualification_is_valid / decide_editorial /
-        -- publish_exact_revision 同判——过期审计（valid_until 已到）不得复用为当前资格。
-        and (valid_until is null or now() < valid_until)
+        -- REV-G1G2-02-01：委托权威内容绑定判定，不再内联墙钟日历到期条件。
+        and control.current_qualification_is_valid(gate_audit_id)
         and artifact_revision = :'rev'
       order by signed_at desc limit 1`;
 

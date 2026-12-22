@@ -1325,3 +1325,15 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 验证命令与结果：`npx vitest run --config vitest.unit.config.ts` 179 文件 1304 项全部通过；`pnpm --filter @mohen/web typecheck` 通过；`pnpm --filter @mohen/web build` 通过（exit 0）。
 - 限制与责任：仍为本地隔离单测/静态断言，无生产 HTTP/浏览器实测；未部署、未改数据库、未写生产；匿名 WATCH 的最终生产复验（含来源权利变化后限制展示）仍待环境。`personal_action_notes` 表正文非空约束未改（不新增迁移），因此清空正文改为明确拒绝+提示，删除整条走既有软删除。`docs`/`progress` 保持为主状态 STC06_INTEGRATION_ACCEPTANCE_NOT_READY。
 - 下一动作：继续 REMEDIATION §3 其余项（H-09 RLS 逐表复核、材料资格重验、HOME/EXP 真实投影、WATCH 会话 H-04、R4 平板/桌面/辅助技术实测、六面最小合法情境）并在具备环境后做真实生产验证。
+
+## 2026-12-22｜STC-06｜统一 G5 内容绑定判据（应用层去除残留日历过期条件；隔离库真实 SQL 验证）
+
+- 卡/WP：Batch-01/09 / STC-03 联 STC-06（REMEDIATION §3「统一G5内容绑定判据」）。起点为上一提交 `2f4e3855`（已推送 main）。
+- 依据：Owner 2026-12-10 裁决（`20261210120000_gate_qualification_content_bound_validity.sql`）——资格随内容/依赖/撤权变化失效，不按 `valid_until` 墙钟日历过期；数据库权威判定为 `control.current_qualification_is_valid(gate_audit_id)`。
+- 实际变更：
+  1. `apps/web/lib/studio-formal-qualification.ts` `CURRENT_AUDIT_DEP_SQL`：将残留的 `and (valid_until is null or now() < valid_until)` 替换为 `and control.current_qualification_is_valid(gate_audit_id)`，与数据库正式链（decide_editorial/publish_exact_revision 等）同判；注释同步更新，保持合法 `--` SQL 注释与 REV-G1G2-02-01 标记。
+  2. `tests/unit/stc06-g9-gate-validity.test.ts`：更新为校验委托权威内容绑定判定、且不再含墙钟日历条件（旧断言锁定的是已撤销的日历语义）。
+  3. `tests/unit/stc06-w1-qualification-sql.test.mjs`：改为只读行为测试——经 renderSqlToPg 在隔离库 `_test` 上 EXPLAIN + 实际执行，验证内容有效的 G5（即使 valid_until 已过墙钟）可被取回、版本不符/不存在返回空、无日历过滤；不再写入合成 gate_audits fixture。
+- 验证命令与结果：目标测试（`stc06-g9-gate-validity.test.ts` 5 项、`stc06-w1-qualification-sql.test.mjs` 4 项）通过（隔离库真实执行）；全量单测 179 文件 1303 项全部通过；`pnpm --filter @mohen/web typecheck` 与 `pnpm --filter @mohen/web build` 通过（exit 0）。
+- 限制与责任：仅应用层 SQL 模板与测试更新，未改数据库函数/迁移、未部署；生产真实 HTTP/浏览器复验未做（NOT_RUN）；生产库 `_test` 隔离执行属本地隔离证据，不等同生产验证。
+- 下一动作：继续 REMEDIATION §3 剩余项（H-09 RLS 逐表复核、材料资格重验/同项目续办、HOME/EXP 真实投影、WATCH 会话 H-04、R4 平板/桌面/辅助技术实测、六面最小合法情境与协作）并在具备环境后做真实生产验证。
