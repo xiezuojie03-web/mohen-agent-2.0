@@ -908,6 +908,10 @@ export interface WatchProgressItem {
   playheadUnit: string;
   deviceScope: string;
   rowVersion: number;
+  sessionState?: "ACTIVE" | "ENDED";
+  endedAt?: string | null;
+  completionState?: "NOT_MARKED" | "USER_MARKED_COMPLETE";
+  exitReason?: "USER_END" | "USER_MARKED_COMPLETE" | null;
   updatedAt: string;
 }
 export interface WatchSessionRepository {
@@ -916,10 +920,19 @@ export interface WatchSessionRepository {
   }): Promise<{ item: WatchProgressItem | null }>;
   listOwnProgress(sessionToken: string, options?: { limit?: number }): Promise<{ items: WatchProgressItem[] }>;
   saveProgress(sessionToken: string, input: {
+    action?: "SAVE_POSITION" | "END_SESSION";
     workId: string; revisionId: string;
     chapterRef?: string | null; playhead: number; playheadUnit?: string | null;
     deviceScope?: string | null; expectedVersion?: number | null; idempotencyKey?: string | null;
-  }): Promise<{ item: WatchProgressItem; rowVersion: number; replayed: boolean }>;
+  }): Promise<{
+    item: WatchProgressItem | null;
+    replay?: Record<string, unknown>;
+    rowVersion: number;
+    replayed: boolean;
+    action?: "SAVE_POSITION" | "END_SESSION";
+    receiptId?: string | null;
+    alreadyEnded?: boolean;
+  }>;
 }
 export declare function createWatchSessionRepository(pool: { connect: Function }): WatchSessionRepository;
 export declare const WATCH_PLAYHEAD_UNITS: readonly string[];

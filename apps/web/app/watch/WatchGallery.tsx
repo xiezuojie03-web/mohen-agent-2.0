@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { PublishedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import { WATCH_ENTRY_FROM_LABELS, type WatchEntry } from "../../lib/watch-entry";
-import { WATCH_PROGRESS_DEFAULT_SCOPE, buildWatchProgressPayload, decideWatchRestore, resolveRestoredChapter } from "../../lib/watch-progress";
+import { WATCH_PROGRESS_DEFAULT_SCOPE, buildWatchProgressPayload, buildWatchSessionEndPayload, decideWatchRestore, newWatchIdempotencyKey, resolveRestoredChapter } from "../../lib/watch-progress";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
 import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import { isDemoMode, subscribeDemoSession } from "../lib/mohen/demo/demo-session";
@@ -112,6 +112,10 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
   const [progressState, setProgressState] = useState<"restoring" | "ready" | "guest" | "failed">("restoring");
   const [progressNotice, setProgressNotice] = useState("");
   const progressHydratedRef = useRef("");
+  // WAT-017 / WAT-019：行版本用于 CAS 与 END_SESSION；结束本次体验只由用户显式点击触发，不等同作品完成。
+  const [sessionEnded, setSessionEnded] = useState(false);
+  const [sessionBusy, setSessionBusy] = useState(false);
+  const sessionVersionRef = useRef<number | null>(null);
 
   // C-06 适配器V2：WATCH 只向唯一墨痕宿主提供最小情境（含当前已发布作品的精确 typed ref）与返回锚点；
   // 真实协作动作接线授权前 getAllowedActions 为诚实空列表，不产生事件/回执。
@@ -234,6 +238,8 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
     chapterAppliedRef.current = false;
     manualChapterRef.current = false;
     setProgressNotice("");
+    setSessionEnded(false);
+    sessionVersionRef.current = null;
   }, [selected?.work_id, selected?.revision_id]);
 
   // API-081：按 本人 + 精确作品修订 + device_scope 读取已存进度；未登录仅当前页面有效，不写共享记录。
@@ -265,6 +271,17 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
         }
         const json: unknown = await response.json();
         if (cancelled) return;
+        const state = json && typeof json === "object"
+          ? (json as { session_state?: unknown; row_version?: unknown })
+          : {};
+        sessionVersionRef.current = typeof state.row_version === "number" ? state.row_version : null;
+        if (state.session_state === "ENDED") {
+          setSessionEnded(true);
+          setProgressNotice("上次体验已结束。如需继续观看，请点「继续观看」新建一次观看记录；结束本次体验不代表作品已完成。");
+          setProgressState("ready");
+          progressHydratedRef.current = key;
+          return;
+        }
         const restored = resolveRestoredChapter(json, beats.length);
         const decision = decideWatchRestore(restored, {
           hasEntryChapter,
@@ -285,34 +302,58 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
   }, [selected?.work_id, selected?.revision_id, beats.length, entry?.chapter, entry?.workId, entryFailed]);
 
   // API-081：恢复完成后，章节变化时保存进度到 API-081（按本人 + 精确修订 + 设备作用域）。
+  // 携带 expected_version（CAS）与幂等键；已结束的 Session 不再自动保存（ENDED 不复活）。
   useEffect(() => {
     if (!selected || beats.length === 0) return;
     const workId = selected.work_id;
     const revisionId = selected.revision_id;
     const key = `${workId}:${revisionId}`;
-    if (progressState !== "ready" || progressHydratedRef.current !== key) return;
+    if (progressState !== "ready" || progressHydratedRef.current !== key || sessionEnded) return;
     const timer = window.setTimeout(() => {
       fetch("/api/watch/sessions", {
         method: "POST",
         headers: { "content-type": "application/json" },
         cache: "no-store",
-        body: JSON.stringify(buildWatchProgressPayload(workId, revisionId, current, WATCH_PROGRESS_DEFAULT_SCOPE)),
+        body: JSON.stringify(buildWatchProgressPayload(workId, revisionId, current, WATCH_PROGRESS_DEFAULT_SCOPE, {
+          expectedVersion: sessionVersionRef.current,
+          idempotencyKey: newWatchIdempotencyKey(),
+        })),
       })
-        .then((response) => {
+        .then(async (response) => {
           if (response.status === 401) {
             setProgressState("guest");
             return;
           }
+          if (response.status === 409) {
+            let reason = "";
+            try {
+              reason = ((await response.json()) as { reason?: string }).reason ?? "";
+            } catch { /* ignore */ }
+            if (reason === "SESSION_ENDED") {
+              setSessionEnded(true);
+              setProgressNotice("本次观看已结束，当前章节仅在页面内有效；如需继续请点「继续观看」。");
+              return;
+            }
+            setProgressState("failed");
+            setProgressNotice("进度版本冲突：已有较新的保存，当前章节未覆盖；请刷新页面重新同步。");
+            return;
+          }
           if (!response.ok) {
             setProgressNotice("进度未能保存（作品可能已撤回或资格失效）；当前章节仅在页面内有效。");
+            return;
           }
+          try {
+            const payload = (await response.json()) as { row_version?: unknown; session_state?: unknown };
+            if (typeof payload.row_version === "number") sessionVersionRef.current = payload.row_version;
+            if (payload.session_state === "ENDED") setSessionEnded(true);
+          } catch { /* 响应缺省不覆盖已存版本 */ }
         })
         .catch(() => {
           setProgressNotice("进度未能保存（网络不可用）；当前章节仅在页面内有效。");
         });
     }, 700);
     return () => window.clearTimeout(timer);
-  }, [selected?.work_id, selected?.revision_id, beats.length, current, progressState]);
+  }, [selected?.work_id, selected?.revision_id, beats.length, current, progressState, sessionEnded]);
 
   // C-03 章节/时码入口：仅在入口引用的作品被选中后应用一次，越界安全降级到末章。
   useEffect(() => {
@@ -363,6 +404,83 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
   async function openEvidence() {
     setPlaying(false);
     if (await revalidate()) setSidePanel("evidence");
+  }
+
+  // WAT-019：显式结束本次体验（原子保存最终位置 + ENDED + 回执）；只由用户点击触发，不等同作品完成。
+  async function endSession() {
+    if (!selected || sessionBusy) return;
+    setSessionBusy(true);
+    try {
+      const response = await fetch("/api/watch/sessions", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify(buildWatchSessionEndPayload(selected.work_id, selected.revision_id, current, {
+          expectedVersion: sessionVersionRef.current ?? 0,
+          idempotencyKey: newWatchIdempotencyKey(),
+          deviceScope: WATCH_PROGRESS_DEFAULT_SCOPE,
+        })),
+      });
+      if (response.status === 401) {
+        setProgressState("guest");
+        return;
+      }
+      if (!response.ok) {
+        let reason = "";
+        try {
+          reason = ((await response.json()) as { reason?: string }).reason ?? "";
+        } catch { /* ignore */ }
+        if (reason === "VERSION_CONFLICT") {
+          setProgressState("failed");
+          setProgressNotice("进度版本冲突：结束未生效，请刷新页面后重试。");
+          return;
+        }
+        setProgressNotice("结束本次体验未能保存（作品可能已撤回或资格失效）。");
+        return;
+      }
+      const payload = (await response.json()) as { row_version?: unknown };
+      if (typeof payload.row_version === "number") sessionVersionRef.current = payload.row_version;
+      setSessionEnded(true);
+      setProgressNotice(`已结束本次体验并保存最终位置（第 ${current + 1} 章）；这不代表作品已完成。如需继续观看请点「继续观看」。`);
+    } catch {
+      setProgressNotice("结束本次体验未能保存（网络不可用）。");
+    } finally {
+      setSessionBusy(false);
+    }
+  }
+
+  // WAT-019：用户再次明确继续时新建 ACTIVE Session（旧 ENDED 行保留，不复活）。
+  async function continueAfterEnd() {
+    if (!selected || sessionBusy) return;
+    setSessionBusy(true);
+    try {
+      const response = await fetch("/api/watch/sessions", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify(buildWatchProgressPayload(selected.work_id, selected.revision_id, current, WATCH_PROGRESS_DEFAULT_SCOPE, {
+          expectedVersion: 0,
+          idempotencyKey: newWatchIdempotencyKey(),
+        })),
+      });
+      if (response.status === 401) {
+        setProgressState("guest");
+        setSessionEnded(false);
+        return;
+      }
+      if (!response.ok) {
+        setProgressNotice("无法新建本次观看记录（作品可能已撤回或资格失效）。");
+        return;
+      }
+      const payload = (await response.json()) as { row_version?: unknown };
+      sessionVersionRef.current = typeof payload.row_version === "number" ? payload.row_version : null;
+      setSessionEnded(false);
+      setProgressNotice("已新建本次观看记录，进度将继续保存。");
+    } catch {
+      setProgressNotice("无法新建本次观看记录（网络不可用）。");
+    } finally {
+      setSessionBusy(false);
+    }
   }
 
   if (loading) {
@@ -537,6 +655,14 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
               </button>
             </div>
 
+            <div className="watch__session" style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 8 }}>
+              {progressState === "ready" && (sessionEnded ? (
+                <button className="watch__ctrl" onClick={() => void continueAfterEnd()} disabled={sessionBusy} aria-label="继续观看">继续观看</button>
+              ) : (
+                <button className="watch__ctrl" onClick={() => void endSession()} disabled={sessionBusy} aria-label="结束本次体验">结束本次体验</button>
+              ))}
+            </div>
+
             {/* 章节轴 */}
             <div className="watch__timeline" aria-label="章节位置">
               <div className="watch__timeline-progress" style={{ width: `${progress}%` }} />
@@ -636,7 +762,7 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
           <div className="watch__info">
             <strong>观看说明</strong>
             观看消费的是已发布作品；未绑定原件的作品以文字描述呈现，已绑定真实原件的作品同时展示原件扫描页，可在「依据」中核对来源。
-            观看进度：登录后按「本人 + 精确作品修订 + 设备作用域」保存与恢复章节位置；每次读写重新核验当前 WATCH 资格，作品撤回、资格失效或修订变化后不再恢复。
+            观看进度：登录后按「本人 + 精确作品修订 + 设备作用域」保存与恢复章节位置；每次读写重新核验当前 WATCH 资格，作品撤回、资格失效或修订变化后不再恢复。“结束本次体验”只由你主动点击触发，会保存最终位置并结束本次观看记录（不代表作品已完成）；结束后旧记录不会复活，点“继续观看”会新建一次观看记录。
             未登录时章节位置仅在当前页面内有效，不写入共享记录。{progressNotice ? ` ${progressNotice}` : ""}
           </div>
         </aside>

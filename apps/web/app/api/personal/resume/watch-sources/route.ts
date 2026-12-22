@@ -26,6 +26,8 @@ export async function GET() {
     const { items } = await repository.listOwnProgress(token, { limit: 20 });
     const sources = [];
     for (const item of items) {
+      // 已显式结束的观看 Session 不再作为可恢复来源（WAT-019：ENDED 不复活旧行，继续需新建 ACTIVE）。
+      if (item.sessionState === "ENDED") continue;
       if (!isWatchEligibleRevision(eligible, item.workId, item.revisionId)) continue;
       const work = eligible.find((entry) => entry.work_id === item.workId && entry.revision_id === item.revisionId);
       sources.push({

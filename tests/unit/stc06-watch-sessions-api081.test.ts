@@ -31,6 +31,7 @@ describe("STC-06 API-081 请求解析（兼容旧字段 + 显式可选扩展 + �
     expect(parsed).toEqual({
       ok: true,
       value: {
+        action: "SAVE_POSITION",
         workId: WORK,
         revisionId: REVISION,
         chapterRef: null,

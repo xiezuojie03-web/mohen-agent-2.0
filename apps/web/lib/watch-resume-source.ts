@@ -18,7 +18,7 @@ export interface WatchResumeProgressReader {
   readProgress(
     sessionToken: string,
     input: { workId: string; revisionId: string; deviceScope?: string | null },
-  ): Promise<{ item: { rowVersion: number } | null }>;
+  ): Promise<{ item: { rowVersion: number; sessionState?: string } | null }>;
 }
 
 export interface WatchResumeVerifierDeps {
@@ -81,6 +81,10 @@ export function createWatchResumeVerifier(deps: WatchResumeVerifierDeps): Person
     if (!item) {
       // 本人 + 精确修订 + 设备作用域下已无观看进度行：Checkpoint 已不可用。
       return { ok: false, reasonCode: "CHECKPOINT_INVALID", markInvalid: true };
+    }
+    if (item.sessionState === "ENDED") {
+      // 用户已显式结束本次体验：结束的 Session 不作为可恢复 Checkpoint（不自动复活旧行）。
+      return { ok: false, reasonCode: "CHECKPOINT_INVALID" };
     }
     if (Number(item.rowVersion) !== shaped.watchSessionVersion) {
       // 观看进度版本已推进：来源 Revision 已变化，禁止静默切换到新版本。

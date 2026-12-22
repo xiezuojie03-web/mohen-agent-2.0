@@ -1,0 +1,45 @@
+{
+  "specialty": "MAB-STC06-BACKUP-RESTORE-DRILL-01",
+  "scope": "生产自管 Schema 全量导出 → 本机临时库还原 → 逐表行数/内容摘要比对",
+  "tag": "PRE_WATCH_END",
+  "performed_at": "2026-12-22T14:15:41.098Z",
+  "production": {
+    "schemas": [
+      "control",
+      "evidence",
+      "identity",
+      "mab_backup",
+      "meaning",
+      "personal",
+      "public",
+      "publication",
+      "read_model",
+      "source",
+      "studio",
+      "world"
+    ],
+    "ledger_schema": "supabase_migrations"
+  },
+  "export": {
+    "format": "pg_dump custom",
+    "file": ".mohen/backup/drill-mxys6xvk/database.dump",
+    "bytes": 1746867,
+    "sha256": "495fb532ac5e4194da40a0ecc8c58ed5d933c2662efc2559745aa3f5b6fb80ea",
+    "tables": 152
+  },
+  "restore": {
+    "target": "本机 PostgreSQL 临时库（演练后删除）",
+    "database": "dropped_after_drill",
+    "note": "还原以 --no-owner --no-privileges 进行，仅比对表集合/行数/内容摘要；不比对属主与 GRANT。",
+    "exit": 0
+  },
+  "compare": {
+    "tables_prod": 152,
+    "tables_restored": 152,
+    "missing": [],
+    "extra": [],
+    "mismatched": []
+  },
+  "verdict": "BACKUP_RESTORE_DRILL_PASS",
+  "finished_at": "2026-12-22T14:16:44.705Z"
+}

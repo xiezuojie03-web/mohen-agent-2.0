@@ -1,0 +1,51 @@
+{
+  "title": "STC-06 Batch-17 WP-G3-02 WAT-017 / WAT-019 / XWK-015 观看会话结束状态与幂等回执隔离库真实集成验证",
+  "ranAt": "2026-12-22T14:06:07.090Z",
+  "database": "mohen_dev_test (isolated local; synthetic users only)",
+  "migration": "supabase/migrations/20261222180000_stc06_watch_session_end_state.sql",
+  "repository": "packages/data-access/src/watch-session-repository.mjs",
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "name": "应用迁移 20261222180000 到隔离库 mohen_dev_test（可重入两次）",
+      "pass": true
+    },
+    {
+      "name": "SAVE_POSITION 新建 ACTIVE + 追加最小幂等回执（不含 playhead/chapter_ref）",
+      "pass": true
+    },
+    {
+      "name": "幂等回执回放：同键同摘要返回原结果版本且不写新进度；同键异摘要 409 IDEMPOTENCY_KEY_REUSED",
+      "pass": true
+    },
+    {
+      "name": "END_SESSION 校验：缺版本/缺幂等键/过时 CAS 拒绝且不改状态",
+      "pass": true
+    },
+    {
+      "name": "END_SESSION 原子保存最终位置、ENDED、ended_at、USER_END、completion_state=NOT_MARKED 并写回执",
+      "pass": true
+    },
+    {
+      "name": "重复结束幂等：同键重放原回执、新键同版本返回 alreadyEnded 且不递增版本/不新增行",
+      "pass": true
+    },
+    {
+      "name": "ENDED 不复活：SAVE_POSITION 缺版本 SESSION_ENDED、旧版本 VERSION_CONFLICT；expected_version=0 显式继续新建 ACTIVE",
+      "pass": true
+    },
+    {
+      "name": "无活动行时 END_SESSION：expected_version=0 可直接创建 ENDED 并写回执；expected_version>0 冲突",
+      "pass": true
+    },
+    {
+      "name": "跨用户隔离：PEER 进度与回执独立；QA 越权写 PEER 回执/删除均被 RLS/权限拒绝",
+      "pass": true
+    },
+    {
+      "name": "回执 append-only 与权限矩阵：owner UPDATE/DELETE/TRUNCATE 拒绝；Runtime 仅 SELECT/INSERT；匿名零权限",
+      "pass": true
+    }
+  ]
+}

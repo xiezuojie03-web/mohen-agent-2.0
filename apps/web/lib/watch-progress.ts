@@ -11,7 +11,11 @@ const OWNER_OVERRIDE_KEYS = ["owner_user_id", "ownerUserId", "principal_id", "pr
 
 export type WatchProgressParse<T> = { ok: true; value: T } | { ok: false; status: number; reason: string };
 
+export type WatchSessionAction = "SAVE_POSITION" | "END_SESSION";
+export const WATCH_SESSION_ACTIONS: readonly WatchSessionAction[] = ["SAVE_POSITION", "END_SESSION"] as const;
+
 export interface WatchProgressSaveInput {
+  action: WatchSessionAction;
   workId: string;
   revisionId: string;
   chapterRef: string | null;
@@ -53,6 +57,14 @@ export function parseWatchSessionSaveInput(
   headerIdempotencyKey?: string | null,
 ): WatchProgressParse<WatchProgressSaveInput> {
   if (hasWatchOwnerOverride(input)) return { ok: false, status: 403, reason: "PRINCIPAL_MISMATCH" };
+  const rawAction = input.action === undefined || input.action === null || input.action === ""
+    ? "SAVE_POSITION"
+    : String(input.action);
+  if (!(WATCH_SESSION_ACTIONS as readonly string[]).includes(rawAction)) {
+    // MARK_COMPLETE 当前未获产品授权，不开放；其它未知动作一律拒绝。
+    return { ok: false, status: 400, reason: "ACTION_NOT_ALLOWED" };
+  }
+  const action = rawAction as WatchSessionAction;
   const workId = typeof input.work_id === "string" ? input.work_id.trim() : "";
   const revisionId = typeof input.revision_id === "string" ? input.revision_id.trim() : "";
   if (!workId || !revisionId || !validWatchPlayhead(input.playhead)) {
@@ -89,9 +101,14 @@ export function parseWatchSessionSaveInput(
     if (!UUID_RE.test(rawKey)) return { ok: false, status: 400, reason: "TYPED_REF_INVALID" };
     idempotencyKey = rawKey;
   }
+  if (action === "END_SESSION") {
+    if (expectedVersion === null) return { ok: false, status: 400, reason: "VERSION_REQUIRED" };
+    if (!idempotencyKey) return { ok: false, status: 400, reason: "IDEMPOTENCY_KEY_REQUIRED" };
+  }
   return {
     ok: true,
     value: {
+      action,
       workId,
       revisionId,
       chapterRef,
@@ -128,7 +145,11 @@ export function watchSessionErrorResponse(error: unknown): { status: number; rea
   const message = error instanceof Error ? error.message : "";
   if (message === "VERSION_CONFLICT") return { status: 409, reason: "VERSION_CONFLICT" };
   if (message === "IDEMPOTENCY_KEY_REUSED") return { status: 409, reason: "IDEMPOTENCY_KEY_REUSED" };
+  if (message === "SESSION_ENDED") return { status: 409, reason: "SESSION_ENDED" };
   if (message === "TYPED_REF_INVALID") return { status: 400, reason: "TYPED_REF_INVALID" };
+  if (message === "ACTION_NOT_ALLOWED") return { status: 400, reason: "ACTION_NOT_ALLOWED" };
+  if (message === "VERSION_REQUIRED") return { status: 400, reason: "VERSION_REQUIRED" };
+  if (message === "IDEMPOTENCY_KEY_REQUIRED") return { status: 400, reason: "IDEMPOTENCY_KEY_REQUIRED" };
   if (message === "WATCH_IDENTITY_SESSION_REQUIRED") return { status: 401, reason: "login_required" };
   return { status: 503, reason: "watch_service_unavailable" };
 }
@@ -171,14 +192,20 @@ export function decideWatchRestore(
   return { applyChapter: restored, notice: `已恢复上次观看进度：第 ${restored + 1} 章。`, skippedManual: false };
 }
 
+export interface WatchProgressMeta {
+  expectedVersion?: number | null;
+  idempotencyKey?: string | null;
+}
+
 /** 构造保存请求体：仅发送精确修订、章节序号与设备作用域，不发送任何 Owner 字段。 */
 export function buildWatchProgressPayload(
   workId: string,
   revisionId: string,
   chapterIndex: number,
   deviceScope = WATCH_PROGRESS_DEFAULT_SCOPE,
+  meta?: WatchProgressMeta,
 ): Record<string, unknown> {
-  return {
+  const payload: Record<string, unknown> = {
     work_id: workId,
     revision_id: revisionId,
     chapter_ref: String(chapterIndex),
@@ -186,4 +213,34 @@ export function buildWatchProgressPayload(
     playhead_unit: "CHAPTER_INDEX",
     device_scope: deviceScope,
   };
+  if (meta && meta.expectedVersion !== undefined && meta.expectedVersion !== null) {
+    payload.expected_version = meta.expectedVersion;
+  }
+  if (meta && typeof meta.idempotencyKey === "string" && meta.idempotencyKey) {
+    payload.idempotency_key = meta.idempotencyKey;
+  }
+  return payload;
+}
+
+/** 构造 END_SESSION 请求体（WAT-019）：显式结束本次体验，原子保存最终位置；必须带版本与幂等键。 */
+export function buildWatchSessionEndPayload(
+  workId: string,
+  revisionId: string,
+  chapterIndex: number,
+  options: { expectedVersion: number; idempotencyKey: string; deviceScope?: string },
+): Record<string, unknown> {
+  return {
+    action: "END_SESSION",
+    ...buildWatchProgressPayload(workId, revisionId, chapterIndex, options.deviceScope ?? WATCH_PROGRESS_DEFAULT_SCOPE, {
+      expectedVersion: options.expectedVersion,
+      idempotencyKey: options.idempotencyKey,
+    }),
+  };
+}
+
+/** 客户端幂等键生成（仅用于本人写请求去重，不是身份凭证）。 */
+export function newWatchIdempotencyKey(): string {
+  const cryptoObj = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+  if (cryptoObj && typeof cryptoObj.randomUUID === "function") return cryptoObj.randomUUID();
+  return "00000000-0000-4000-8000-" + Date.now().toString(16).padStart(12, "0").slice(-12);
 }
