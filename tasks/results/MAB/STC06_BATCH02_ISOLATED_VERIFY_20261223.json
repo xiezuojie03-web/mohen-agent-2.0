@@ -1,0 +1,579 @@
+{
+  "title": "STC-06 Batch-02 WP-G7-05/WP-G7-03 隔离库真实角色验证（Cloud Control 写入边界 + Studio 函数 EXECUTE 最小权限）",
+  "ranAt": "2026-12-22T16:40:14.351Z",
+  "database": "mohen_dev_test (isolated local; synthetic production_runs rows only)",
+  "migrations": [
+    "supabase/migrations/20261223120000_stc06_cloud_control_write_boundary.sql",
+    "supabase/migrations/20261223121000_stc06_studio_function_execute_least_privilege.sql",
+    "supabase/migrations/20261223122000_stc06_cloud_control_runtime_membership.sql"
+  ],
+  "rollbacks": [
+    "supabase/rollback/20261223120000_stc06_cloud_control_write_boundary.rollback.sql",
+    "supabase/rollback/20261223121000_stc06_studio_function_execute_least_privilege.rollback.sql",
+    "supabase/rollback/20261223122000_stc06_cloud_control_runtime_membership.rollback.sql"
+  ],
+  "port": "packages/data-access/src/cloud-control.mjs",
+  "checks": [
+    {
+      "name": "阶段 0：隔离库预置回滚归一、清理残留合成行并记录迁移前基线",
+      "pass": true,
+      "detail": {
+        "roleAbsent": true,
+        "policiesBefore": 2
+      }
+    },
+    {
+      "name": "阶段 1：应用三份迁移各两次（幂等），角色属性/列级权限/RLS/策略/运行时 SET 成员与函数 ACL 生效",
+      "pass": true,
+      "detail": {
+        "idempotentApply": "twice each",
+        "privileges": {
+          "usage": true,
+          "sel_run": true,
+          "sel_status": true,
+          "sel_meta": true,
+          "sel_mode": false,
+          "upd_status": true,
+          "upd_finished": true,
+          "upd_stage": true,
+          "upd_meta": true,
+          "upd_intent": false,
+          "upd_scope": false,
+          "ins": false,
+          "del": false,
+          "tr": false,
+          "gate_sel": false,
+          "gate_upd": false,
+          "anon_usage": false,
+          "auth_usage": false
+        },
+        "rls": {
+          "relrowsecurity": true,
+          "relforcerowsecurity": false
+        },
+        "policies": [
+          {
+            "policyname": "cloud_control_claim_hold",
+            "roles": "{mohen_cloud_control}",
+            "cmd": "UPDATE",
+            "qual": "(status = 'RUNNING'::text)",
+            "with_check": "(status = ANY (ARRAY['RUNNING'::text, 'HOLD'::text]))"
+          },
+          {
+            "policyname": "cloud_control_read",
+            "roles": "{mohen_cloud_control}",
+            "cmd": "SELECT",
+            "qual": "true",
+            "with_check": null
+          },
+          {
+            "policyname": "m5_machine_reviewer_read",
+            "roles": "{mohen_gate_signer_m5_machine}",
+            "cmd": "SELECT",
+            "qual": "true",
+            "with_check": null
+          },
+          {
+            "policyname": "producer_run_progress",
+            "roles": "{mohen_producer}",
+            "cmd": "ALL",
+            "qual": "true",
+            "with_check": "true"
+          }
+        ],
+        "runtime_membership": {
+          "set_rows": 1
+        }
+      }
+    },
+    {
+      "name": "阶段 2：准备合成 RUNNING/HOLD 记录（仅 c1000000-* 合成行）",
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "run_id": "c1000000-0000-4000-8000-000000000001",
+            "status": "RUNNING",
+            "metadata": "{\"cloud_dispatch\": {\"input_digest\": \"1111111111111111111111111111111111111111111111111111111111111111\"}}"
+          },
+          {
+            "run_id": "c1000000-0000-4000-8000-000000000002",
+            "status": "RUNNING",
+            "metadata": "{\"cloud_dispatch\": {\"input_digest\": \"2222222222222222222222222222222222222222222222222222222222222222\"}}"
+          },
+          {
+            "run_id": "c1000000-0000-4000-8000-000000000003",
+            "status": "RUNNING",
+            "metadata": "{\"cloud_dispatch\": {\"claimed_at\": \"2026-12-01T00:00:00Z\", \"input_digest\": \"3333333333333333333333333333333333333333333333333333333333333333\"}}"
+          },
+          {
+            "run_id": "c1000000-0000-4000-8000-000000000004",
+            "status": "HOLD",
+            "metadata": "{\"m5_terminal\": {\"stage\": \"D02\", \"disposition\": \"HOLD\", \"reason_code\": \"WAITING_GATE\"}}"
+          },
+          {
+            "run_id": "c1000000-0000-4000-8000-000000000005",
+            "status": "RUNNING",
+            "metadata": "{\"cloud_dispatch\": {\"input_digest\": \"5555555555555555555555555555555555555555555555555555555555555555\"}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "阶段 3：隔离验证只读通道拒写（READ ONLY 事务拒绝 UPDATE；readTerminal 只读返回终态/未知 run）",
+      "pass": true,
+      "detail": {
+        "writeError": "不能在一个只读模式的事务中执行UPDATE",
+        "terminal": {
+          "run_id": "c1000000-0000-4000-8000-000000000004",
+          "status": "HOLD",
+          "stage": "D02",
+          "reason_code": "WAITING_GATE"
+        },
+        "running": {
+          "run_id": "c1000000-0000-4000-8000-000000000001",
+          "status": "RUNNING",
+          "stage": "D00",
+          "reason_code": null
+        },
+        "unknownRun": null
+      }
+    },
+    {
+      "name": "阶段 4：专用身份 claim 只允许精确匹配未认领 RUNNING 一次；重复/错摘要/错意图/错范围/跨 run/已认领/非 RUNNING 全部 false",
+      "pass": true,
+      "detail": {
+        "firstClaim": true,
+        "repeatClaim": false,
+        "claimed_at": "2026-12-23 00:40:14.680953+08",
+        "negatives": {
+          "wrongDigest": false,
+          "wrongIntent": false,
+          "wrongScope": false,
+          "crossRun": false,
+          "alreadyClaimed": false,
+          "nonRunning": false
+        }
+      }
+    },
+    {
+      "name": "阶段 5：hold 只允许 RUNNING→HOLD，写终态/原因/诊断；重复 hold 与已 HOLD 行不写入；另一 RUNNING 行独立认领后 hold",
+      "pass": true,
+      "detail": {
+        "held": {
+          "status": "HOLD",
+          "finished": true,
+          "current_stage": "D00",
+          "terminal": {
+            "stage": "D00",
+            "disposition": "HOLD",
+            "reason_code": "CLOUD_EXECUTOR_SETUP_FAILED"
+          },
+          "diag": "executor diagnostic detail",
+          "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "claimed_at": "2026-12-23 00:40:14.680953+08"
+        },
+        "repeatHeld": false,
+        "terminalHeld": false,
+        "deadline": {
+          "status": "HOLD",
+          "current_stage": "D01",
+          "finished": true,
+          "terminal": {
+            "stage": "D01",
+            "disposition": "HOLD",
+            "reason_code": "CLOUD_EXECUTOR_DEADLINE"
+          },
+          "diag": null
+        },
+        "preHoldStatus": "RUNNING"
+      }
+    },
+    {
+      "name": "阶段 6：专用身份越权边界——列外读取/更新、INSERT/DELETE、PASS 状态转换、其它表、角色提升均拒绝",
+      "pass": true,
+      "detail": {
+        "colRead": "对表 production_runs 权限不够",
+        "colUpdate": "对表 production_runs 权限不够",
+        "insert": "对表 production_runs 权限不够",
+        "delete": "对表 production_runs 权限不够",
+        "passTransition": "新行违背了表\"production_runs\"的行级安全策略",
+        "holdRowUpdateRows": 0,
+        "runningRowUpdateRows": 1,
+        "otherTable": "对表 session_verification_keys 权限不够",
+        "escalate": {
+          "m": false,
+          "s": false
+        }
+      }
+    },
+    {
+      "name": "阶段 7：Studio 五函数 ACL 正反例（app_runtime 仅可执行 apply_execution_control 一函数，其余四函数仅属主；apply_execution_control 无令牌拒绝 STUDIO_IDENTITY_REQUIRED；无绑定函数/高层角色/匿名拒绝）",
+      "pass": true,
+      "detail": {
+        "applyAsAppRuntime": "STUDIO_IDENTITY_REQUIRED",
+        "directorPlanAsAppRuntime": "对函数 persist_private_director_plan 权限不够",
+        "workRevisionAsAppRuntime": "对函数 persist_private_work_revision 权限不够",
+        "submissionSnapshotAsAppRuntime": "对函数 persist_private_submission_snapshot 权限不够",
+        "applyAsGateAuthority": "对模式 studio 权限不够",
+        "applyAsAnon": "对模式 studio 权限不够",
+        "applyAsServiceRole": "对模式 studio 权限不够"
+      }
+    },
+    {
+      "name": "阶段 8：回滚演练——依次回滚成员/函数/角色三迁移恢复原策略/角色/PUBLIC 默认执行；端口因角色缺失失败关闭；再重放恢复目标态",
+      "pass": true,
+      "detail": {
+        "afterRollback": {
+          "role": null,
+          "policies": [
+            "m5_machine_reviewer_read",
+            "producer_run_progress"
+          ],
+          "publicExecute": {
+            "studio.apply_execution_control(text,jsonb)": true,
+            "studio.persist_private_director_plan(uuid,uuid,text,uuid[],uuid[],uuid[],uuid[],jsonb,jsonb,jsonb)": true,
+            "studio.persist_private_submission_snapshot(uuid,uuid,uuid,text)": false,
+            "studio.persist_private_work_revision(uuid,uuid,integer,integer,uuid,text,text,jsonb,jsonb,jsonb,uuid)": false,
+            "studio.private_work_rights_summary(uuid,uuid,text[])": false
+          },
+          "portError": "角色 \"mohen_cloud_control\" 不存在"
+        },
+        "afterReapply": {
+          "role": "mohen_cloud_control",
+          "cloudPolicies": 2
+        }
+      }
+    },
+    {
+      "name": "阶段 9：清理合成行与夹具授权，复核零残留",
+      "pass": true,
+      "detail": {
+        "syntheticRowsLeft": 0,
+        "role": {
+          "rolname": "mohen_cloud_control",
+          "rolcanlogin": false,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        "policies": [
+          {
+            "policyname": "cloud_control_claim_hold",
+            "roles": "{mohen_cloud_control}"
+          },
+          {
+            "policyname": "cloud_control_read",
+            "roles": "{mohen_cloud_control}"
+          },
+          {
+            "policyname": "m5_machine_reviewer_read",
+            "roles": "{mohen_gate_signer_m5_machine}"
+          },
+          {
+            "policyname": "producer_run_progress",
+            "roles": "{mohen_producer}"
+          }
+        ]
+      }
+    }
+  ],
+  "pre_state": {
+    "cloud_control_role": null,
+    "rls": {
+      "relrowsecurity": false,
+      "relforcerowsecurity": false
+    },
+    "policies": [
+      {
+        "policyname": "m5_machine_reviewer_read",
+        "roles": "{mohen_gate_signer_m5_machine}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "policyname": "producer_run_progress",
+        "roles": "{mohen_producer}",
+        "cmd": "ALL",
+        "qual": "true",
+        "with_check": "true"
+      }
+    ],
+    "function_acl": {
+      "acl": [
+        {
+          "fn": "studio.apply_execution_control(text,jsonb)",
+          "acl": [
+            "postgres=X/postgres",
+            "=X/postgres"
+          ],
+          "owner": "postgres",
+          "secdef": true,
+          "config": [
+            "search_path=pg_catalog",
+            "jit=off"
+          ]
+        },
+        {
+          "fn": "studio.persist_private_director_plan(uuid,uuid,text,uuid[],uuid[],uuid[],uuid[],jsonb,jsonb,jsonb)",
+          "acl": [
+            "postgres=X/postgres",
+            "=X/postgres"
+          ],
+          "owner": "postgres",
+          "secdef": true,
+          "config": [
+            "search_path=public, studio, read_model, meaning, world, control",
+            "jit=off"
+          ]
+        },
+        {
+          "fn": "studio.persist_private_submission_snapshot(uuid,uuid,uuid,text)",
+          "acl": [
+            "postgres=X/postgres",
+            "mohen_app_runtime=X/postgres"
+          ],
+          "owner": "postgres",
+          "secdef": true,
+          "config": [
+            "search_path=public, studio, read_model, meaning, world, control",
+            "jit=off"
+          ]
+        },
+        {
+          "fn": "studio.persist_private_work_revision(uuid,uuid,integer,integer,uuid,text,text,jsonb,jsonb,jsonb,uuid)",
+          "acl": [
+            "postgres=X/postgres",
+            "mohen_app_runtime=X/postgres"
+          ],
+          "owner": "postgres",
+          "secdef": true,
+          "config": [
+            "search_path=public, studio, read_model, meaning, world, control",
+            "jit=off"
+          ]
+        },
+        {
+          "fn": "studio.private_work_rights_summary(uuid,uuid,text[])",
+          "acl": [
+            "postgres=X/postgres"
+          ],
+          "owner": "postgres",
+          "secdef": true,
+          "config": [
+            "search_path=public, studio, source, control",
+            "jit=off"
+          ]
+        }
+      ],
+      "matrix": {
+        "studio.apply_execution_control(text,jsonb)": {
+          "postgres": true,
+          "mohen_app_runtime": true,
+          "mohen_gate_authority": true,
+          "mohen_gate_signer_m5_machine": true,
+          "mohen_producer": true,
+          "mohen_private_worker": true,
+          "mohen_editorial_operator": true,
+          "mohen_execution_authority": true,
+          "anon": true,
+          "authenticated": true,
+          "service_role": true
+        },
+        "studio.persist_private_director_plan(uuid,uuid,text,uuid[],uuid[],uuid[],uuid[],jsonb,jsonb,jsonb)": {
+          "postgres": true,
+          "mohen_app_runtime": true,
+          "mohen_gate_authority": true,
+          "mohen_gate_signer_m5_machine": true,
+          "mohen_producer": true,
+          "mohen_private_worker": true,
+          "mohen_editorial_operator": true,
+          "mohen_execution_authority": true,
+          "anon": true,
+          "authenticated": true,
+          "service_role": true
+        },
+        "studio.persist_private_work_revision(uuid,uuid,integer,integer,uuid,text,text,jsonb,jsonb,jsonb,uuid)": {
+          "postgres": true,
+          "mohen_app_runtime": true,
+          "mohen_gate_authority": false,
+          "mohen_gate_signer_m5_machine": false,
+          "mohen_producer": false,
+          "mohen_private_worker": true,
+          "mohen_editorial_operator": false,
+          "mohen_execution_authority": false,
+          "anon": false,
+          "authenticated": false,
+          "service_role": false
+        },
+        "studio.persist_private_submission_snapshot(uuid,uuid,uuid,text)": {
+          "postgres": true,
+          "mohen_app_runtime": true,
+          "mohen_gate_authority": false,
+          "mohen_gate_signer_m5_machine": false,
+          "mohen_producer": false,
+          "mohen_private_worker": true,
+          "mohen_editorial_operator": false,
+          "mohen_execution_authority": false,
+          "anon": false,
+          "authenticated": false,
+          "service_role": false
+        },
+        "studio.private_work_rights_summary(uuid,uuid,text[])": {
+          "postgres": true,
+          "mohen_app_runtime": false,
+          "mohen_gate_authority": false,
+          "mohen_gate_signer_m5_machine": false,
+          "mohen_producer": false,
+          "mohen_private_worker": false,
+          "mohen_editorial_operator": false,
+          "mohen_execution_authority": false,
+          "anon": false,
+          "authenticated": false,
+          "service_role": false
+        }
+      },
+      "publicExecute": {
+        "studio.apply_execution_control(text,jsonb)": true,
+        "studio.persist_private_director_plan(uuid,uuid,text,uuid[],uuid[],uuid[],uuid[],jsonb,jsonb,jsonb)": true,
+        "studio.persist_private_submission_snapshot(uuid,uuid,uuid,text)": false,
+        "studio.persist_private_work_revision(uuid,uuid,integer,integer,uuid,text,text,jsonb,jsonb,jsonb,uuid)": false,
+        "studio.private_work_rights_summary(uuid,uuid,text[])": false
+      }
+    },
+    "app_runtime_studio_usage": false
+  },
+  "acl_matrix": {
+    "studio.apply_execution_control(text,jsonb)": {
+      "postgres": true,
+      "mohen_app_runtime": true,
+      "mohen_gate_authority": false,
+      "mohen_gate_signer_m5_machine": false,
+      "mohen_producer": false,
+      "mohen_private_worker": true,
+      "mohen_editorial_operator": false,
+      "mohen_execution_authority": false,
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    "studio.persist_private_director_plan(uuid,uuid,text,uuid[],uuid[],uuid[],uuid[],jsonb,jsonb,jsonb)": {
+      "postgres": true,
+      "mohen_app_runtime": false,
+      "mohen_gate_authority": false,
+      "mohen_gate_signer_m5_machine": false,
+      "mohen_producer": false,
+      "mohen_private_worker": false,
+      "mohen_editorial_operator": false,
+      "mohen_execution_authority": false,
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    "studio.persist_private_work_revision(uuid,uuid,integer,integer,uuid,text,text,jsonb,jsonb,jsonb,uuid)": {
+      "postgres": true,
+      "mohen_app_runtime": false,
+      "mohen_gate_authority": false,
+      "mohen_gate_signer_m5_machine": false,
+      "mohen_producer": false,
+      "mohen_private_worker": false,
+      "mohen_editorial_operator": false,
+      "mohen_execution_authority": false,
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    "studio.persist_private_submission_snapshot(uuid,uuid,uuid,text)": {
+      "postgres": true,
+      "mohen_app_runtime": false,
+      "mohen_gate_authority": false,
+      "mohen_gate_signer_m5_machine": false,
+      "mohen_producer": false,
+      "mohen_private_worker": false,
+      "mohen_editorial_operator": false,
+      "mohen_execution_authority": false,
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    "studio.private_work_rights_summary(uuid,uuid,text[])": {
+      "postgres": true,
+      "mohen_app_runtime": false,
+      "mohen_gate_authority": false,
+      "mohen_gate_signer_m5_machine": false,
+      "mohen_producer": false,
+      "mohen_private_worker": false,
+      "mohen_editorial_operator": false,
+      "mohen_execution_authority": false,
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    }
+  },
+  "function_acl_rows": [
+    {
+      "fn": "studio.apply_execution_control(text,jsonb)",
+      "acl": [
+        "postgres=X/postgres",
+        "mohen_app_runtime=X/postgres"
+      ],
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=pg_catalog",
+        "jit=off"
+      ]
+    },
+    {
+      "fn": "studio.persist_private_director_plan(uuid,uuid,text,uuid[],uuid[],uuid[],uuid[],jsonb,jsonb,jsonb)",
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=public, studio, read_model, meaning, world, control",
+        "jit=off"
+      ]
+    },
+    {
+      "fn": "studio.persist_private_submission_snapshot(uuid,uuid,uuid,text)",
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=public, studio, read_model, meaning, world, control",
+        "jit=off"
+      ]
+    },
+    {
+      "fn": "studio.persist_private_work_revision(uuid,uuid,integer,integer,uuid,text,text,jsonb,jsonb,jsonb,uuid)",
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=public, studio, read_model, meaning, world, control",
+        "jit=off"
+      ]
+    },
+    {
+      "fn": "studio.private_work_rights_summary(uuid,uuid,text[])",
+      "acl": [
+        "postgres=X/postgres"
+      ],
+      "owner": "postgres",
+      "secdef": true,
+      "config": [
+        "search_path=public, studio, source, control",
+        "jit=off"
+      ]
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "ok": true
+}

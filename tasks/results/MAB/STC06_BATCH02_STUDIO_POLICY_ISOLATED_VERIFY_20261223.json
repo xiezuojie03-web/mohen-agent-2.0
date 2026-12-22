@@ -1,0 +1,424 @@
+{
+  "title": "STC-06 Batch-02 迁移 20261223123000 隔离库真实角色演练（Studio 五表运行时策略/GRANT 最小化）",
+  "ranAt": "2026-12-22T16:52:49.886Z",
+  "database": "mohen_dev_test (isolated local)",
+  "migrations": [
+    "supabase/migrations/20261223123000_stc06_studio_runtime_policy_least_privilege.sql"
+  ],
+  "rollbacks": [
+    "supabase/rollback/20261223123000_stc06_studio_runtime_policy_least_privilege.rollback.sql"
+  ],
+  "checks": [
+    {
+      "name": "阶段 0：预置生产同构基线（原策略/五表 RLS on/生产实测表权限），记录隔离库原基线",
+      "pass": true,
+      "detail": {
+        "rlsBefore": {
+          "director_plans": false,
+          "execution_control_events": false,
+          "execution_controls": false,
+          "submission_snapshots": false,
+          "work_revisions": false
+        },
+        "policiesBefore": 10,
+        "prodLikeGrants": 11
+      }
+    },
+    {
+      "name": "阶段 1：应用迁移两次（幂等）——宽泛策略被 Owner/ACTIVE Project 策略替换，execution_authority 权限撤销",
+      "pass": true,
+      "detail": {
+        "policies": [
+          {
+            "tablename": "director_plans",
+            "policyname": "director_plans_app_runtime_owner",
+            "roles": "{mohen_app_runtime}",
+            "cmd": "ALL",
+            "qual": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = director_plans.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+            "with_check": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = director_plans.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))"
+          },
+          {
+            "tablename": "director_plans",
+            "policyname": "director_plans_gate_authority_read",
+            "roles": "{mohen_gate_authority}",
+            "cmd": "SELECT",
+            "qual": "true",
+            "with_check": null
+          },
+          {
+            "tablename": "execution_control_events",
+            "policyname": "studio_execution_event_owner",
+            "roles": "{mohen_app_runtime}",
+            "cmd": "SELECT",
+            "qual": "(EXISTS ( SELECT 1\n   FROM (studio.delegations d\n     JOIN studio.projects p ON ((p.project_id = d.project_id)))\n  WHERE ((d.delegation_id = execution_control_events.delegation_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+            "with_check": null
+          },
+          {
+            "tablename": "execution_controls",
+            "policyname": "studio_execution_owner",
+            "roles": "{mohen_app_runtime}",
+            "cmd": "SELECT",
+            "qual": "(EXISTS ( SELECT\n   FROM (studio.delegations d\n     JOIN studio.projects p USING (project_id))\n  WHERE ((d.delegation_id = execution_controls.delegation_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+            "with_check": null
+          },
+          {
+            "tablename": "submission_snapshots",
+            "policyname": "submission_snapshots_app_runtime_owner",
+            "roles": "{mohen_app_runtime}",
+            "cmd": "ALL",
+            "qual": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = submission_snapshots.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+            "with_check": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = submission_snapshots.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))"
+          },
+          {
+            "tablename": "submission_snapshots",
+            "policyname": "submission_snapshots_gate_authority_read",
+            "roles": "{mohen_gate_authority}",
+            "cmd": "SELECT",
+            "qual": "true",
+            "with_check": null
+          },
+          {
+            "tablename": "work_revisions",
+            "policyname": "work_revisions_app_runtime_owner",
+            "roles": "{mohen_app_runtime}",
+            "cmd": "ALL",
+            "qual": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = work_revisions.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+            "with_check": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = work_revisions.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))"
+          },
+          {
+            "tablename": "work_revisions",
+            "policyname": "work_revisions_gate_authority_read",
+            "roles": "{mohen_gate_authority}",
+            "cmd": "SELECT",
+            "qual": "true",
+            "with_check": null
+          }
+        ],
+        "execAuthorityPrivs": {
+          "c_sel": false,
+          "c_ins": false,
+          "c_upd": false,
+          "e_sel": false,
+          "e_ins": false
+        },
+        "appRuntimePrivs": {
+          "dp_sel": true,
+          "wr_upd": true,
+          "ss_ins": true,
+          "ev_sel": true
+        }
+      }
+    },
+    {
+      "name": "阶段 2：app_runtime 真实主体正反例（Owner 可见/可改本人项目；跨 Owner 不可见/不可改/插入被 RLS 拒绝；无令牌/伪造令牌不可见）",
+      "pass": true,
+      "detail": {
+        "owner_used": {
+          "uid": "10d2f8c8-acf3-410e-8533-dcdf6201b35c",
+          "project": "255782fd-abcc-4e10-a34f-61ac574029d7"
+        },
+        "other_owner_project": "a2b0cf23-edba-42ec-8c44-0911eb52855e",
+        "expected_as_owner": {
+          "plans": 1,
+          "works": 1,
+          "snaps": 1,
+          "events": 0
+        },
+        "observed_as_owner": {
+          "plans": 1,
+          "works": 1,
+          "snaps": 1,
+          "events": 0,
+          "total_plans_owner_visible": 10
+        },
+        "cross_owner": {
+          "plans_other": 0,
+          "works_other": 0,
+          "update_other_rows": 0,
+          "insert_other_code": "42501"
+        },
+        "own_mutations": {
+          "update_rows": 1,
+          "insert_own_ok": true
+        },
+        "no_token_plans": 0,
+        "forged_token_plans": 0,
+        "execution_authority_denied": {
+          "code": "42501",
+          "error": "对模式 studio 权限不够"
+        }
+      }
+    },
+    {
+      "name": "阶段 3：回滚恢复原宽泛策略与 execution_authority 原权限；再重放迁移恢复目标态",
+      "pass": true,
+      "detail": {
+        "afterRollback": {
+          "policies": [
+            {
+              "tablename": "director_plans",
+              "policyname": "director_plans_app_runtime_rw",
+              "roles": "{mohen_app_runtime}",
+              "cmd": "ALL",
+              "qual": "true",
+              "with_check": "true"
+            },
+            {
+              "tablename": "director_plans",
+              "policyname": "director_plans_gate_authority_read",
+              "roles": "{mohen_gate_authority}",
+              "cmd": "SELECT",
+              "qual": "true",
+              "with_check": null
+            },
+            {
+              "tablename": "execution_control_events",
+              "policyname": "studio_execution_event_authority",
+              "roles": "{mohen_execution_authority}",
+              "cmd": "ALL",
+              "qual": "true",
+              "with_check": "true"
+            },
+            {
+              "tablename": "execution_control_events",
+              "policyname": "studio_execution_event_owner",
+              "roles": "{mohen_app_runtime}",
+              "cmd": "SELECT",
+              "qual": "(EXISTS ( SELECT 1\n   FROM studio.execution_controls c\n  WHERE (c.delegation_id = execution_control_events.delegation_id)))",
+              "with_check": null
+            },
+            {
+              "tablename": "execution_controls",
+              "policyname": "studio_execution_authority",
+              "roles": "{mohen_execution_authority}",
+              "cmd": "ALL",
+              "qual": "true",
+              "with_check": "true"
+            },
+            {
+              "tablename": "execution_controls",
+              "policyname": "studio_execution_owner",
+              "roles": "{mohen_app_runtime}",
+              "cmd": "SELECT",
+              "qual": "(EXISTS ( SELECT\n   FROM (studio.delegations d\n     JOIN studio.projects p USING (project_id))\n  WHERE ((d.delegation_id = execution_controls.delegation_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+              "with_check": null
+            },
+            {
+              "tablename": "submission_snapshots",
+              "policyname": "submission_snapshots_app_runtime_rw",
+              "roles": "{mohen_app_runtime}",
+              "cmd": "ALL",
+              "qual": "true",
+              "with_check": "true"
+            },
+            {
+              "tablename": "submission_snapshots",
+              "policyname": "submission_snapshots_gate_authority_read",
+              "roles": "{mohen_gate_authority}",
+              "cmd": "SELECT",
+              "qual": "true",
+              "with_check": null
+            },
+            {
+              "tablename": "work_revisions",
+              "policyname": "work_revisions_app_runtime_rw",
+              "roles": "{mohen_app_runtime}",
+              "cmd": "ALL",
+              "qual": "true",
+              "with_check": "true"
+            },
+            {
+              "tablename": "work_revisions",
+              "policyname": "work_revisions_gate_authority_read",
+              "roles": "{mohen_gate_authority}",
+              "cmd": "SELECT",
+              "qual": "true",
+              "with_check": null
+            }
+          ],
+          "execAuthority": {
+            "c_upd": true,
+            "e_ins": true
+          }
+        },
+        "afterReapply": {
+          "appRuntimePolicies": [
+            {
+              "tablename": "director_plans",
+              "policyname": "director_plans_app_runtime_owner"
+            },
+            {
+              "tablename": "submission_snapshots",
+              "policyname": "submission_snapshots_app_runtime_owner"
+            },
+            {
+              "tablename": "work_revisions",
+              "policyname": "work_revisions_app_runtime_owner"
+            }
+          ],
+          "execAuthoritySelect": false
+        }
+      }
+    }
+  ],
+  "pre_state": {
+    "rls": {
+      "director_plans": false,
+      "execution_control_events": false,
+      "execution_controls": false,
+      "submission_snapshots": false,
+      "work_revisions": false
+    },
+    "policies": [
+      {
+        "tablename": "director_plans",
+        "policyname": "director_plans_app_runtime_rw",
+        "roles": "{mohen_app_runtime}",
+        "cmd": "ALL",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "director_plans",
+        "policyname": "director_plans_gate_authority_read",
+        "roles": "{mohen_gate_authority}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "tablename": "execution_control_events",
+        "policyname": "studio_execution_event_authority",
+        "roles": "{mohen_execution_authority}",
+        "cmd": "ALL",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "execution_control_events",
+        "policyname": "studio_execution_event_owner",
+        "roles": "{mohen_app_runtime}",
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM studio.execution_controls c\n  WHERE (c.delegation_id = execution_control_events.delegation_id)))",
+        "with_check": null
+      },
+      {
+        "tablename": "execution_controls",
+        "policyname": "studio_execution_authority",
+        "roles": "{mohen_execution_authority}",
+        "cmd": "ALL",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "execution_controls",
+        "policyname": "studio_execution_owner",
+        "roles": "{mohen_app_runtime}",
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT\n   FROM (studio.delegations d\n     JOIN studio.projects p USING (project_id))\n  WHERE ((d.delegation_id = execution_controls.delegation_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+        "with_check": null
+      },
+      {
+        "tablename": "submission_snapshots",
+        "policyname": "submission_snapshots_app_runtime_rw",
+        "roles": "{mohen_app_runtime}",
+        "cmd": "ALL",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "submission_snapshots",
+        "policyname": "submission_snapshots_gate_authority_read",
+        "roles": "{mohen_gate_authority}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "tablename": "work_revisions",
+        "policyname": "work_revisions_app_runtime_rw",
+        "roles": "{mohen_app_runtime}",
+        "cmd": "ALL",
+        "qual": "true",
+        "with_check": "true"
+      },
+      {
+        "tablename": "work_revisions",
+        "policyname": "work_revisions_gate_authority_read",
+        "roles": "{mohen_gate_authority}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      }
+    ]
+  },
+  "policies_after_mig": [
+    {
+      "tablename": "director_plans",
+      "policyname": "director_plans_app_runtime_owner",
+      "roles": "{mohen_app_runtime}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = director_plans.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = director_plans.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))"
+    },
+    {
+      "tablename": "director_plans",
+      "policyname": "director_plans_gate_authority_read",
+      "roles": "{mohen_gate_authority}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "tablename": "execution_control_events",
+      "policyname": "studio_execution_event_owner",
+      "roles": "{mohen_app_runtime}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM (studio.delegations d\n     JOIN studio.projects p ON ((p.project_id = d.project_id)))\n  WHERE ((d.delegation_id = execution_control_events.delegation_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+      "with_check": null
+    },
+    {
+      "tablename": "execution_controls",
+      "policyname": "studio_execution_owner",
+      "roles": "{mohen_app_runtime}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT\n   FROM (studio.delegations d\n     JOIN studio.projects p USING (project_id))\n  WHERE ((d.delegation_id = execution_controls.delegation_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+      "with_check": null
+    },
+    {
+      "tablename": "submission_snapshots",
+      "policyname": "submission_snapshots_app_runtime_owner",
+      "roles": "{mohen_app_runtime}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = submission_snapshots.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = submission_snapshots.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))"
+    },
+    {
+      "tablename": "submission_snapshots",
+      "policyname": "submission_snapshots_gate_authority_read",
+      "roles": "{mohen_gate_authority}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "tablename": "work_revisions",
+      "policyname": "work_revisions_app_runtime_owner",
+      "roles": "{mohen_app_runtime}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = work_revisions.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = work_revisions.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))"
+    },
+    {
+      "tablename": "work_revisions",
+      "policyname": "work_revisions_gate_authority_read",
+      "roles": "{mohen_gate_authority}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    }
+  ],
+  "passed": 4,
+  "total": 4,
+  "ok": true
+}

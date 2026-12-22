@@ -1,12 +1,12 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-2026-12-23（UTC+8）· 本轮按 STC-06 唯一顺序完成 Batch-01（对象授权与两组受限操作），已推送提交 `1eacfd32`；当前生产部署 `mohen-agent-2-0-fh7pcq6mc-napoles1`（别名 `mohen-agent-2-0.vercel.app`，READY）；生产库迁移账 60 条（本卡未新增迁移）。
+2026-12-23（UTC+8）· 按 STC-06 唯一顺序完成 Batch-02（迁移来源、运行身份与数据库权限），已推送提交 `42ea1d56`；当前生产部署 `mohen-agent-2-0-qarnhj8gs-napoles1`（别名 `mohen-agent-2-0.vercel.app`，READY）；生产库迁移账 64 条（本卡新增 4 条：`20261223120000`/`20261223121000`/`20261223122000`/`20261223123000`）。
 
 ## 当前断点
 
 **STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY**。阶段C未关闭，不提交Owner最终签收。
 
-**当前唯一主施工Batch = Batch-02｜迁移来源、运行身份与数据库权限。** Batch-01 已按原卡整卡准出（提交 `1eacfd32`，部署 `mohen-agent-2-0-fh7pcq6mc-napoles1`，证据见 progress 2026-12-23 回执与 `STC06_BATCH01_*` / `STC06_BATCH01_RESUME_R2_*` / `STC06_BATCH01_RECONCILE_*` / `STC06_G702_PROD_READONLY_*` JSON）。Batch-06 的 D00 动态令牌 403 及独立服务部署权限问题保留在 Batch-06 原卡（项目 `ca12b00c…`/任务 `0b287f41…`/run `d7e37393…`），尚未到达该卡，不构成 Batch-02 当前阻断。
+**当前唯一主施工Batch = Batch-03｜原件恢复与发布包检查。** Batch-02 已按原卡整卡准出（提交 `42ea1d56`，部署 `mohen-agent-2-0-qarnhj8gs-napoles1`，迁移 4 条，证据见 progress 2026-12-23 Batch-02 回执与 `STC06_BATCH02_*` / `STC06_BACKUP_RESTORE_DRILL_20261223_PRE_BATCH02*.json`）。Batch-06 的 D00 动态令牌 403 及独立服务部署权限问题保留在 Batch-06 原卡（项目 `ca12b00c…`/任务 `0b287f41…`/run `d7e37393…`），尚未到达该卡，不构成 Batch-03 当前阻断。
 
 **本轮增量（Batch-12 / Batch-17，提交 `ac59c1b9`，生产部署 `mohen-agent-2-0-eu6rzartg-napoles1`）：** ① WAT-010 慢恢复竞态已修：恢复 GET 晚于手动切章时保留用户所选章节并如实提示（`decideWatchRestore`），生产 Playwright/Chromium 复验（延迟 3.5s GET + 先点第 3 章）通过，`已保留你刚选择的章节`，并保存 `playhead=2/row_version=13`；② PER-022/PER-023 范围闭合：P-03 六表（兴趣主题/候选/关系、Resume、旅程、领域事件）纳入导出类别 `personal_experience`、删除预览计数与受控删除函数（迁移 `20261222170000`，新增 skip 类别 `EXPERIENCE`，事件触发器仅在受控删除上下文放行本人 DELETE）；隔离库 8/8 PASS、写前备份还原演练 `PRE_P03_ED` PASS（152 表、dump SHA256 `9ebb453b…`）、生产迁移已应用并回读、生产只读预览核验 PASS。阶段C未准出，D00 外部阻断保持；其余 §3 项继续按原卡推进。
 
@@ -16,15 +16,15 @@
 
 ## 当前唯一主施工Batch
 
-**Batch-01｜对象授权与两组受限操作：整卡准出（2026-12-23）。** 五入口（beat-order、submissions、status、events、resume）逐请求按对象 Owner + ACTIVE 项目 + 精确修订/任务绑定；新增用户 PAUSE/STOP 入口与真实 ResearchEvent 时间线；production GET 同步收紧为 Owner-only。同主允许、异主 Operator（旧 roles[] 含 operator+reviewer）、撤权（项目停用）、错修订/旧版本/非法排序拒绝、无资格不能投稿、暂停从原检查点恢复一次、重试不重复执行、未知回执先对账均由隔离单测与生产真实 HTTP 证明；WP-G7-02 仅核证并保留六项第 6 类生产证据 HOLD。证据：提交 `1eacfd32`，progress 2026-12-23 回执，`tasks/results/MAB/STC06_BATCH01_PROD_VERIFY_20261222.json`、`STC06_BATCH01_RESUME_R2_PROD_VERIFY_20261222.json`、`STC06_BATCH01_RECONCILE_PROD_VERIFY_20261222.json`、`STC06_G702_PROD_READONLY_VERIFY_20261222.json`。遗留限制（不阻断本卡）：未做生产断连注入；生产无 Membership/Grant 与请求级岗位切换机制；排序 UI/预检界面语义归 Batch-08。
+**Batch-02｜迁移来源、运行身份与数据库权限：整卡准出（2026-12-23）。** WP-G7-01（仅核来源，不补造账本）：生产账本基线 60 条 vs 仓内 136 条，精确匹配 29、账本专有 31、仅本地 107；本卡仅核的十个 M5/Personal 来源文件全部继续 `UNRESOLVED_SOURCE`，未补登、未重放、未回滚；本卡新增 4 条迁移均为 WP-G7-03/05 授权内的权限/策略定点整改且真实执行入账（账本 64），不涉及来源未清文件的补账或回滚。WP-G7-05（DLG-007 核补充）：新建专用无登录角色 `mohen_cloud_control`（NOLOGIN/NOBYPASSRLS，列级 SELECT 8 列/UPDATE 4 列，`control.production_runs` RLS 启用、仅 `cloud_control_read`+`cloud_control_claim_hold` 两策略，`m5_machine_reviewer_read` 保留），新增事务级端口 `packages/data-access/src/cloud-control.mjs`（claim/hold 固定 SQL、readTerminal READ ONLY 事务、无通用 queryRows 回退），server/runtime/route 缺端口即失败关闭；`postgres` 仅获 SET 成员（无 INHERIT/ADMIN）；隔离演练 10/10 PASS（只读通道拒写 SQLSTATE 25006、重复认领不二次写入、回滚后端口失败关闭）；生产真实角色正反例通过（只读回读/允许列读写本人 RUNNING 行回滚、HOLD 行 0 行、`status='PASS'` 被 RLS 42501、越列/INSERT/DELETE/他表/他 schema 42501）；`runtime_verified=false`、`gate_qualification='NOT_VERIFIED'` 保持。WP-G7-03：生产五函数定义已定位（仓内迁移与生产 `pg_get_functiondef` 比对：三函数相同，两函数仅差已入账 `20261221170000` 的 `control.current_qualification_is_valid`），五函数 Owner=postgres、SECURITY DEFINER、search_path 在位；撤销 PUBLIC/匿名/服务/非调用职责 EXECUTE，仅 `apply_execution_control` 授予 `mohen_app_runtime`（内部 `control.current_app_user_id()`+Owner/ACTIVE Project 绑定），其余四函数仅属主；Studio 五表 RLS 已启用（FORCE off），三表 app_runtime ALL true 策略已替换为 Owner/ACTIVE Project 范围、执行事件 SELECT 绑定 Owner，`execution_authority` 两条 ALL true 策略及直接表权限已撤销（生产实测该角色无登录成员且 postgres 无 SET 资格）；迁移 4 隔离演练 4/4 PASS（真实 Owner 令牌正例、跨 Owner 0 行、他项目插入 42501、无令牌/伪造令牌 0 行、回滚/重放）；生产实测伪造令牌与无令牌调用均 `STUDIO_IDENTITY_REQUIRED`/0 行，四函数 app_runtime 调用 42501，执行角色表权限零。写前备份还原演练两次 PASS（`PRE_BATCH02` 153 表 sha256 `e3290abe…`；`PRE_BATCH02_R2` 153 表 sha256 `e66cc622…`）；生产迁移 4 条已应用并回读；生产 `control.production_runs` 153 行（FAILED 16/HOLD 55/PASS 14/RUNNING 68）与全部 md5 前后不变。余项/限制（不阻断本卡）：四函数体内未补 DB 可信 Actor 绑定（已收敛仅属主，重授权前须先补）；Vercel 运行时 `DATABASE_URL` 明文未直接读取（本地脱敏）；Producer/Worker/Gate 活动会话未观测（以角色成员关系与代码级身份检查/子进程环境白名单为证）；未发起真实生产 Cloud Run；生产回滚未执行（只做隔离回滚演练）。证据：提交 `42ea1d56`，progress 2026-12-23 Batch-02 回执，`STC06_BATCH02_ISOLATED_VERIFY_20261223.json`、`STC06_BATCH02_STUDIO_POLICY_ISOLATED_VERIFY_20261223.json`、`STC06_BATCH02_PROD_VERIFY_20261223.json`、`STC06_BACKUP_RESTORE_DRILL_20261223_PRE_BATCH02.json`、`STC06_BACKUP_RESTORE_DRILL_20261223_PRE_BATCH02_R2.json`。
 
-**下一张唯一允许启动的卡：Batch-02｜迁移来源、运行身份与数据库权限。** Batch-00 已完成一次性差异同步，Batch-03 至 Batch-20 不得因历史局部实现或证据推定整卡准出，必须按 README 固定顺序逐卡收口。既有 Batch-12、Batch-17 局部实现、迁移、测试与生产证据保留为可继承成果，但不代表这些卡整卡准出，也不授权跨卡施工。Batch-06 的 D00 动态令牌 403 及独立服务部署权限问题保留在 Batch-06 原卡，尚未到达，不构成 Batch-02 当前阻断。
+**下一张唯一允许启动的卡：Batch-03｜原件恢复与发布包检查。** Batch-00—02 已按固定顺序收口，Batch-04 至 Batch-20 不得因历史局部实现或证据推定整卡准出，必须按 README 固定顺序逐卡收口。既有 Batch-12、Batch-17 局部实现、迁移、测试与生产证据保留为可继承成果，但不代表这些卡整卡准出，也不授权跨卡施工。Batch-06 的 D00 动态令牌 403 及独立服务部署权限问题保留在 Batch-06 原卡，尚未到达，不构成 Batch-03 当前阻断。
 
 ## 下一动作
 
-1. 读取 `tasks/results/MAB/STC-06/Batch-02.md` 与其 WP 原件/复核（G7-01 迁移来源、G7-03 RLS/GRANT/Policy/函数 ACL、G7-05 运行连接身份及卡内其他主责），先继承已有迁移账、RLS/GRANT 对齐证据与 2026-12-22 生产只读实测，再逐项核对当前差额。
-2. 只完成 Batch-02 范围内的实现、测试、授权内验证及证据回执；若本卡适用必验项存在真实阻断，完成卡内其他可执行动作后立即停止全部后续 Batch 施工，不得跳卡。
-3. Batch-02 整卡准出后，下一张唯一允许卡为 Batch-03（原件恢复与发布包检查）；后续严格按 README 与 PLAN 固定顺序推进。
+1. 读取 `tasks/results/MAB/STC-06/Batch-03.md` 与其 WP 原件/复核（WP-G7-06 部署源包与 Vercel 绑定、WP-G7-04 Storage/备份相关本卡范围及卡内其他主责），先继承已有部署/备份/Storage 证据与当前生产只读实测，再逐项核对当前差额。
+2. 只完成 Batch-03 范围内的实现、测试、授权内验证及证据回执；若本卡适用必验项存在真实阻断，完成卡内其他可执行动作后立即停止全部后续 Batch 施工，不得跳卡。
+3. Batch-03 整卡准出后，下一张唯一允许卡为 Batch-04（全局导航、唯一墨痕与消息）；后续严格按 README 与 PLAN 固定顺序推进。
 
 **历史断点纠正：** 此前 CURRENT 曾将 Batch-06 写为当前施工卡，是沿用历史跨 Batch 施工断点；已按「除 00 外逐卡完成、逐卡准出」纠正为按唯一顺序推进（现为 Batch-02）。Batch-06 不得再被当作当前施工入口。
 

@@ -1,0 +1,1870 @@
+{
+  "specialty": "MAB-STC06-BATCH02-PROD-VERIFY-01",
+  "scope": "Batch-02 / WP-G7-03、WP-G7-05 生产迁移后回读与真实角色正反例（数据零提交）",
+  "performed_at": "2026-12-22T16:55:10.054Z",
+  "nature": "生产只读回读 + 受限角色 SET LOCAL ROLE + 一律 ROLLBACK 的真实对象正反例；非隔离库、非 Fixture",
+  "ok": true,
+  "steps": {
+    "env": {
+      "db": "postgres",
+      "usr": "postgres",
+      "pg": "PostgreSQL 17.11 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+      "version": "undefined"
+    },
+    "ledger": {
+      "count": 64,
+      "top5": [
+        {
+          "version": "20261223123000",
+          "name": "stc06_studio_runtime_policy_least_privilege"
+        },
+        {
+          "version": "20261223122000",
+          "name": "stc06_cloud_control_runtime_membership"
+        },
+        {
+          "version": "20261223121000",
+          "name": "stc06_studio_function_execute_least_privilege"
+        },
+        {
+          "version": "20261223120000",
+          "name": "stc06_cloud_control_write_boundary"
+        },
+        {
+          "version": "20261222180000",
+          "name": "stc06_watch_session_end_state"
+        }
+      ]
+    },
+    "runtime_membership": {
+      "postgres_can_set": true,
+      "postgres_set_rows": 1,
+      "postgres_inherit_rows": 0,
+      "other_member_rows": 0
+    },
+    "role_attrs": {
+      "rolname": "mohen_cloud_control",
+      "rolsuper": false,
+      "rolinherit": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolconnlimit": -1
+    },
+    "role_membership": {
+      "member_app": false,
+      "set_app": false,
+      "member_pg": false,
+      "member_gate": false,
+      "member_m5": false,
+      "member_editorial": false,
+      "member_exec": false
+    },
+    "production_runs": {
+      "rls": {
+        "relrowsecurity": true,
+        "relforcerowsecurity": false
+      },
+      "policies": [
+        {
+          "policyname": "cloud_control_claim_hold",
+          "roles": [
+            "mohen_cloud_control"
+          ],
+          "cmd": "UPDATE",
+          "qual": "(status = 'RUNNING'::text)",
+          "with_check": "(status = ANY (ARRAY['RUNNING'::text, 'HOLD'::text]))"
+        },
+        {
+          "policyname": "cloud_control_read",
+          "roles": [
+            "mohen_cloud_control"
+          ],
+          "cmd": "SELECT",
+          "qual": "true",
+          "with_check": null
+        },
+        {
+          "policyname": "m5_machine_reviewer_read",
+          "roles": [
+            "mohen_gate_signer_m5_machine"
+          ],
+          "cmd": "SELECT",
+          "qual": "true",
+          "with_check": null
+        }
+      ],
+      "columns": [
+        {
+          "column": "run_id",
+          "select": true,
+          "update": false
+        },
+        {
+          "column": "research_intent",
+          "select": true,
+          "update": false
+        },
+        {
+          "column": "scope",
+          "select": true,
+          "update": false
+        },
+        {
+          "column": "execution_mode",
+          "select": false,
+          "update": false
+        },
+        {
+          "column": "status",
+          "select": true,
+          "update": true
+        },
+        {
+          "column": "current_stage",
+          "select": true,
+          "update": true
+        },
+        {
+          "column": "started_at",
+          "select": false,
+          "update": false
+        },
+        {
+          "column": "finished_at",
+          "select": true,
+          "update": true
+        },
+        {
+          "column": "metadata",
+          "select": true,
+          "update": true
+        },
+        {
+          "column": "architecture_generation",
+          "select": true,
+          "update": false
+        }
+      ],
+      "privileges": {
+        "cc_usage": true,
+        "cc_ins": false,
+        "cc_del": false,
+        "cc_trunc": false,
+        "cc_table_select": false,
+        "cc_table_update": false,
+        "cc_ref": false,
+        "cc_trig": false,
+        "anon_sel": false,
+        "auth_sel": false,
+        "service_sel": false,
+        "anon_usage": false,
+        "auth_usage": false,
+        "service_usage": false,
+        "m5_sel": true,
+        "m5_upd": false,
+        "m5_ins": false,
+        "m5_del": false,
+        "prod_ins": false,
+        "prod_upd": false
+      }
+    },
+    "schema_usage": [
+      {
+        "rolname": "anon",
+        "studio": false,
+        "control": false
+      },
+      {
+        "rolname": "authenticated",
+        "studio": false,
+        "control": false
+      },
+      {
+        "rolname": "mohen_app_runtime",
+        "studio": true,
+        "control": true
+      },
+      {
+        "rolname": "mohen_cloud_control",
+        "studio": false,
+        "control": true
+      },
+      {
+        "rolname": "mohen_editorial_operator",
+        "studio": false,
+        "control": false
+      },
+      {
+        "rolname": "mohen_execution_authority",
+        "studio": false,
+        "control": false
+      },
+      {
+        "rolname": "mohen_gate_authority",
+        "studio": true,
+        "control": true
+      },
+      {
+        "rolname": "mohen_gate_signer",
+        "studio": false,
+        "control": true
+      },
+      {
+        "rolname": "mohen_gate_signer_m5_machine",
+        "studio": true,
+        "control": true
+      },
+      {
+        "rolname": "mohen_private_worker",
+        "studio": false,
+        "control": true
+      },
+      {
+        "rolname": "mohen_producer",
+        "studio": false,
+        "control": true
+      },
+      {
+        "rolname": "postgres",
+        "studio": true,
+        "control": true
+      },
+      {
+        "rolname": "service_role",
+        "studio": false,
+        "control": false
+      }
+    ],
+    "studio_function_acl": {
+      "defs": [
+        {
+          "fn": "studio.apply_execution_control(text,jsonb)",
+          "owner": "postgres",
+          "prosecdef": true,
+          "proconfig": [
+            "search_path=pg_catalog",
+            "jit=off"
+          ],
+          "proacl": [
+            "postgres=X/postgres",
+            "mohen_app_runtime=X/postgres"
+          ]
+        },
+        {
+          "fn": "studio.persist_private_director_plan(uuid,uuid,text,uuid[],uuid[],uuid[],uuid[],jsonb,jsonb,jsonb)",
+          "owner": "postgres",
+          "prosecdef": true,
+          "proconfig": [
+            "search_path=public, studio, read_model, meaning, world, control",
+            "jit=off"
+          ],
+          "proacl": [
+            "postgres=X/postgres"
+          ]
+        },
+        {
+          "fn": "studio.persist_private_submission_snapshot(uuid,uuid,uuid,text)",
+          "owner": "postgres",
+          "prosecdef": true,
+          "proconfig": [
+            "search_path=public, studio, read_model, meaning, world, control",
+            "jit=off"
+          ],
+          "proacl": [
+            "postgres=X/postgres"
+          ]
+        },
+        {
+          "fn": "studio.persist_private_work_revision(uuid,uuid,integer,integer,uuid,text,text,jsonb,jsonb,jsonb,uuid)",
+          "owner": "postgres",
+          "prosecdef": true,
+          "proconfig": [
+            "search_path=public, studio, read_model, meaning, world, control",
+            "jit=off"
+          ],
+          "proacl": [
+            "postgres=X/postgres"
+          ]
+        },
+        {
+          "fn": "studio.private_work_rights_summary(uuid,uuid,text[])",
+          "owner": "postgres",
+          "prosecdef": true,
+          "proconfig": [
+            "search_path=public, studio, source, control",
+            "jit=off"
+          ],
+          "proacl": [
+            "postgres=X/postgres"
+          ]
+        }
+      ],
+      "matrix": {
+        "studio.apply_execution_control(text,jsonb)": {
+          "anon": false,
+          "authenticated": false,
+          "mohen_app_runtime": true,
+          "mohen_cloud_control": false,
+          "mohen_editorial_operator": false,
+          "mohen_execution_authority": false,
+          "mohen_gate_authority": false,
+          "mohen_gate_signer": false,
+          "mohen_gate_signer_m5_machine": false,
+          "mohen_private_worker": false,
+          "mohen_producer": false,
+          "postgres": true,
+          "service_role": false
+        },
+        "studio.persist_private_director_plan(uuid,uuid,text,uuid[],uuid[],uuid[],uuid[],jsonb,jsonb,jsonb)": {
+          "anon": false,
+          "authenticated": false,
+          "mohen_app_runtime": false,
+          "mohen_cloud_control": false,
+          "mohen_editorial_operator": false,
+          "mohen_execution_authority": false,
+          "mohen_gate_authority": false,
+          "mohen_gate_signer": false,
+          "mohen_gate_signer_m5_machine": false,
+          "mohen_private_worker": false,
+          "mohen_producer": false,
+          "postgres": true,
+          "service_role": false
+        },
+        "studio.persist_private_submission_snapshot(uuid,uuid,uuid,text)": {
+          "anon": false,
+          "authenticated": false,
+          "mohen_app_runtime": false,
+          "mohen_cloud_control": false,
+          "mohen_editorial_operator": false,
+          "mohen_execution_authority": false,
+          "mohen_gate_authority": false,
+          "mohen_gate_signer": false,
+          "mohen_gate_signer_m5_machine": false,
+          "mohen_private_worker": false,
+          "mohen_producer": false,
+          "postgres": true,
+          "service_role": false
+        },
+        "studio.persist_private_work_revision(uuid,uuid,integer,integer,uuid,text,text,jsonb,jsonb,jsonb,uuid)": {
+          "anon": false,
+          "authenticated": false,
+          "mohen_app_runtime": false,
+          "mohen_cloud_control": false,
+          "mohen_editorial_operator": false,
+          "mohen_execution_authority": false,
+          "mohen_gate_authority": false,
+          "mohen_gate_signer": false,
+          "mohen_gate_signer_m5_machine": false,
+          "mohen_private_worker": false,
+          "mohen_producer": false,
+          "postgres": true,
+          "service_role": false
+        },
+        "studio.private_work_rights_summary(uuid,uuid,text[])": {
+          "anon": false,
+          "authenticated": false,
+          "mohen_app_runtime": false,
+          "mohen_cloud_control": false,
+          "mohen_editorial_operator": false,
+          "mohen_execution_authority": false,
+          "mohen_gate_authority": false,
+          "mohen_gate_signer": false,
+          "mohen_gate_signer_m5_machine": false,
+          "mohen_private_worker": false,
+          "mohen_producer": false,
+          "postgres": true,
+          "service_role": false
+        }
+      }
+    },
+    "studio_tables": {
+      "tables": [
+        {
+          "relname": "director_plans",
+          "owner": "postgres",
+          "rls": true,
+          "force_rls": false,
+          "acl": [
+            "postgres=arwdDxtm/postgres",
+            "mohen_app_runtime=arwd/postgres",
+            "mohen_gate_authority=r/postgres"
+          ]
+        },
+        {
+          "relname": "execution_control_events",
+          "owner": "postgres",
+          "rls": true,
+          "force_rls": false,
+          "acl": [
+            "postgres=arwdDxtm/postgres",
+            "mohen_app_runtime=r/postgres"
+          ]
+        },
+        {
+          "relname": "execution_controls",
+          "owner": "postgres",
+          "rls": true,
+          "force_rls": false,
+          "acl": [
+            "postgres=arwdDxtm/postgres",
+            "mohen_app_runtime=r/postgres"
+          ]
+        },
+        {
+          "relname": "submission_snapshots",
+          "owner": "postgres",
+          "rls": true,
+          "force_rls": false,
+          "acl": [
+            "postgres=arwdDxtm/postgres",
+            "mohen_app_runtime=ar/postgres",
+            "mohen_gate_authority=r/postgres",
+            "mohen_editorial_operator=r/postgres"
+          ]
+        },
+        {
+          "relname": "work_revisions",
+          "owner": "postgres",
+          "rls": true,
+          "force_rls": false,
+          "acl": [
+            "postgres=arwdDxtm/postgres",
+            "mohen_gate_authority=r/postgres",
+            "mohen_editorial_operator=r/postgres",
+            "mohen_app_runtime=arwd/postgres"
+          ]
+        }
+      ],
+      "policies": [
+        {
+          "tablename": "director_plans",
+          "policyname": "director_plans_app_runtime_owner",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "cmd": "ALL",
+          "qual": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = director_plans.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+          "with_check": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = director_plans.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))"
+        },
+        {
+          "tablename": "director_plans",
+          "policyname": "director_plans_gate_authority_read",
+          "roles": [
+            "mohen_gate_authority"
+          ],
+          "cmd": "SELECT",
+          "qual": "true",
+          "with_check": null
+        },
+        {
+          "tablename": "execution_control_events",
+          "policyname": "studio_execution_event_owner",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM (studio.delegations d\n     JOIN studio.projects p ON ((p.project_id = d.project_id)))\n  WHERE ((d.delegation_id = execution_control_events.delegation_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+          "with_check": null
+        },
+        {
+          "tablename": "execution_controls",
+          "policyname": "studio_execution_owner",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT\n   FROM (studio.delegations d\n     JOIN studio.projects p USING (project_id))\n  WHERE ((d.delegation_id = execution_controls.delegation_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+          "with_check": null
+        },
+        {
+          "tablename": "submission_snapshots",
+          "policyname": "submission_snapshots_app_runtime_owner",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "cmd": "ALL",
+          "qual": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = submission_snapshots.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+          "with_check": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = submission_snapshots.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))"
+        },
+        {
+          "tablename": "submission_snapshots",
+          "policyname": "submission_snapshots_gate_authority_read",
+          "roles": [
+            "mohen_gate_authority"
+          ],
+          "cmd": "SELECT",
+          "qual": "true",
+          "with_check": null
+        },
+        {
+          "tablename": "work_revisions",
+          "policyname": "work_revisions_app_runtime_owner",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "cmd": "ALL",
+          "qual": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = work_revisions.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))",
+          "with_check": "(EXISTS ( SELECT 1\n   FROM studio.projects p\n  WHERE ((p.project_id = work_revisions.project_id) AND (p.owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id)) AND (p.lifecycle_status = 'ACTIVE'::text))))"
+        },
+        {
+          "tablename": "work_revisions",
+          "policyname": "work_revisions_editorial_operator_read",
+          "roles": [
+            "mohen_editorial_operator"
+          ],
+          "cmd": "SELECT",
+          "qual": "true",
+          "with_check": null
+        },
+        {
+          "tablename": "work_revisions",
+          "policyname": "work_revisions_gate_authority_read",
+          "roles": [
+            "mohen_gate_authority"
+          ],
+          "cmd": "SELECT",
+          "qual": "true",
+          "with_check": null
+        }
+      ],
+      "privileges": [
+        {
+          "rolname": "anon",
+          "tbl": "director_plans",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "authenticated",
+          "tbl": "director_plans",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_app_runtime",
+          "tbl": "director_plans",
+          "sel": true,
+          "ins": true,
+          "upd": true,
+          "del": true,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_cloud_control",
+          "tbl": "director_plans",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_editorial_operator",
+          "tbl": "director_plans",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_execution_authority",
+          "tbl": "director_plans",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_authority",
+          "tbl": "director_plans",
+          "sel": true,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_signer",
+          "tbl": "director_plans",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_signer_m5_machine",
+          "tbl": "director_plans",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_private_worker",
+          "tbl": "director_plans",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_producer",
+          "tbl": "director_plans",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "postgres",
+          "tbl": "director_plans",
+          "sel": true,
+          "ins": true,
+          "upd": true,
+          "del": true,
+          "trunc": true,
+          "refs": true,
+          "trig": true
+        },
+        {
+          "rolname": "service_role",
+          "tbl": "director_plans",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "anon",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "authenticated",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_app_runtime",
+          "tbl": "execution_control_events",
+          "sel": true,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_cloud_control",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_editorial_operator",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_execution_authority",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_authority",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_signer",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_signer_m5_machine",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_private_worker",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_producer",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "postgres",
+          "tbl": "execution_control_events",
+          "sel": true,
+          "ins": true,
+          "upd": true,
+          "del": true,
+          "trunc": true,
+          "refs": true,
+          "trig": true
+        },
+        {
+          "rolname": "service_role",
+          "tbl": "execution_control_events",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "anon",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "authenticated",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_app_runtime",
+          "tbl": "execution_controls",
+          "sel": true,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_cloud_control",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_editorial_operator",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_execution_authority",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_authority",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_signer",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_signer_m5_machine",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_private_worker",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_producer",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "postgres",
+          "tbl": "execution_controls",
+          "sel": true,
+          "ins": true,
+          "upd": true,
+          "del": true,
+          "trunc": true,
+          "refs": true,
+          "trig": true
+        },
+        {
+          "rolname": "service_role",
+          "tbl": "execution_controls",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "anon",
+          "tbl": "submission_snapshots",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "authenticated",
+          "tbl": "submission_snapshots",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_app_runtime",
+          "tbl": "submission_snapshots",
+          "sel": true,
+          "ins": true,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_cloud_control",
+          "tbl": "submission_snapshots",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_editorial_operator",
+          "tbl": "submission_snapshots",
+          "sel": true,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_execution_authority",
+          "tbl": "submission_snapshots",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_authority",
+          "tbl": "submission_snapshots",
+          "sel": true,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_signer",
+          "tbl": "submission_snapshots",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_signer_m5_machine",
+          "tbl": "submission_snapshots",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_private_worker",
+          "tbl": "submission_snapshots",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_producer",
+          "tbl": "submission_snapshots",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "postgres",
+          "tbl": "submission_snapshots",
+          "sel": true,
+          "ins": true,
+          "upd": true,
+          "del": true,
+          "trunc": true,
+          "refs": true,
+          "trig": true
+        },
+        {
+          "rolname": "service_role",
+          "tbl": "submission_snapshots",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "anon",
+          "tbl": "work_revisions",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "authenticated",
+          "tbl": "work_revisions",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_app_runtime",
+          "tbl": "work_revisions",
+          "sel": true,
+          "ins": true,
+          "upd": true,
+          "del": true,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_cloud_control",
+          "tbl": "work_revisions",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_editorial_operator",
+          "tbl": "work_revisions",
+          "sel": true,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_execution_authority",
+          "tbl": "work_revisions",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_authority",
+          "tbl": "work_revisions",
+          "sel": true,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_signer",
+          "tbl": "work_revisions",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_gate_signer_m5_machine",
+          "tbl": "work_revisions",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_private_worker",
+          "tbl": "work_revisions",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "mohen_producer",
+          "tbl": "work_revisions",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        },
+        {
+          "rolname": "postgres",
+          "tbl": "work_revisions",
+          "sel": true,
+          "ins": true,
+          "upd": true,
+          "del": true,
+          "trunc": true,
+          "refs": true,
+          "trig": true
+        },
+        {
+          "rolname": "service_role",
+          "tbl": "work_revisions",
+          "sel": false,
+          "ins": false,
+          "upd": false,
+          "del": false,
+          "trunc": false,
+          "refs": false,
+          "trig": false
+        }
+      ],
+      "counts": [
+        {
+          "tbl": "director_plans",
+          "n": 5
+        },
+        {
+          "tbl": "work_revisions",
+          "n": 7
+        },
+        {
+          "tbl": "submission_snapshots",
+          "n": 7
+        },
+        {
+          "tbl": "execution_controls",
+          "n": 4
+        },
+        {
+          "tbl": "execution_control_events",
+          "n": 11
+        }
+      ]
+    },
+    "real_role_tests": {
+      "cloud_control": {
+        "selectVisibleCount": {
+          "role": "mohen_cloud_control",
+          "ok": true,
+          "code": null,
+          "error": null,
+          "rows": [
+            {
+              "n": 153
+            }
+          ],
+          "rowCount": 1,
+          "committed": false
+        },
+        "selectHoldRows": {
+          "role": "mohen_cloud_control",
+          "ok": true,
+          "code": null,
+          "error": null,
+          "rows": [
+            {
+              "n": 55
+            }
+          ],
+          "rowCount": 1,
+          "committed": false
+        },
+        "selectAllowedColumns": {
+          "role": "mohen_cloud_control",
+          "ok": true,
+          "code": null,
+          "error": null,
+          "rows": [
+            {
+              "run_id": "02739241-b9a7-4f1d-9277-a9cc1f6b170d",
+              "status": "RUNNING",
+              "current_stage": null,
+              "digest": null
+            }
+          ],
+          "rowCount": 1,
+          "committed": false
+        },
+        "selectDeniedColumn": {
+          "role": "mohen_cloud_control",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for table production_runs",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "updateDeniedColumn": {
+          "role": "mohen_cloud_control",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for table production_runs",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "insertDenied": {
+          "role": "mohen_cloud_control",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for table production_runs",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "deleteDenied": {
+          "role": "mohen_cloud_control",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for table production_runs",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "updateAllowedRunning": {
+          "role": "mohen_cloud_control",
+          "ok": true,
+          "code": null,
+          "error": null,
+          "rows": [],
+          "rowCount": 1,
+          "committed": false
+        },
+        "updateHoldInvisible": {
+          "role": "mohen_cloud_control",
+          "ok": true,
+          "code": null,
+          "error": null,
+          "rows": [],
+          "rowCount": 0,
+          "committed": false
+        },
+        "statusPassDenied": {
+          "role": "mohen_cloud_control",
+          "ok": false,
+          "code": "42501",
+          "error": "new row violates row-level security policy for table \"production_runs\"",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "otherTableDenied": {
+          "role": "mohen_cloud_control",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for table session_verification_keys",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "otherSchemaDenied": {
+          "role": "mohen_cloud_control",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for schema studio",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        }
+      },
+      "studio": {
+        "applyAsAppRuntime": {
+          "role": "mohen_app_runtime",
+          "ok": false,
+          "code": "P0001",
+          "error": "STUDIO_IDENTITY_REQUIRED",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "applyWithForgedToken": {
+          "role": "mohen_app_runtime",
+          "ok": false,
+          "code": "P0001",
+          "error": "STUDIO_IDENTITY_REQUIRED",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "noTokenDirectorPlans": {
+          "role": "mohen_app_runtime",
+          "ok": true,
+          "code": null,
+          "error": null,
+          "rows": [
+            {
+              "n": 0
+            }
+          ],
+          "rowCount": 1,
+          "committed": false
+        },
+        "forgedTokenDirectorPlans": {
+          "role": "mohen_app_runtime",
+          "ok": true,
+          "code": null,
+          "error": null,
+          "rows": [
+            {
+              "n": 0
+            }
+          ],
+          "rowCount": 1,
+          "committed": false
+        },
+        "noTokenUpdateRows": {
+          "role": "mohen_app_runtime",
+          "ok": true,
+          "code": null,
+          "error": null,
+          "rows": [],
+          "rowCount": 0,
+          "committed": false
+        },
+        "studioPlanTotalVisibleAsPostgres": 5,
+        "directorPlanAsAppRuntime": {
+          "role": "mohen_app_runtime",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for function persist_private_director_plan",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "workRevisionAsAppRuntime": {
+          "role": "mohen_app_runtime",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for function persist_private_work_revision",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "submissionSnapshotAsAppRuntime": {
+          "role": "mohen_app_runtime",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for function persist_private_submission_snapshot",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "rightsSummaryAsAppRuntime": {
+          "role": "mohen_app_runtime",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for function private_work_rights_summary",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "applyAsAnon": {
+          "role": "anon",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for schema studio",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "applyAsServiceRole": {
+          "role": "service_role",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for schema studio",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "applyAsGateAuthority": {
+          "role": "mohen_gate_authority",
+          "ok": false,
+          "code": "42501",
+          "error": "permission denied for function apply_execution_control",
+          "rows": null,
+          "rowCount": null,
+          "committed": false
+        },
+        "gateSignerExecuteByAcl": true
+      },
+      "tested_rows": {
+        "running": "02739241-b9a7-4f1d-9277-a9cc1f6b170d",
+        "hold": "06512899-d17f-4863-97e5-940bebcd9be4"
+      }
+    },
+    "identity_inventory": {
+      "roles": [
+        {
+          "rolname": "mohen_app_runtime",
+          "rolcanlogin": false,
+          "rolinherit": true,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_cloud_control",
+          "rolcanlogin": false,
+          "rolinherit": false,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_d00_authority_login",
+          "rolcanlogin": true,
+          "rolinherit": true,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_d01_attestor_login",
+          "rolcanlogin": true,
+          "rolinherit": true,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_editorial_operator",
+          "rolcanlogin": false,
+          "rolinherit": true,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_execution_authority",
+          "rolcanlogin": false,
+          "rolinherit": true,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_gate_authority",
+          "rolcanlogin": false,
+          "rolinherit": false,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_gate_signer",
+          "rolcanlogin": false,
+          "rolinherit": true,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_gate_signer_m5_machine",
+          "rolcanlogin": true,
+          "rolinherit": true,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_m5_producer_login",
+          "rolcanlogin": true,
+          "rolinherit": true,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_m5_worker_login",
+          "rolcanlogin": true,
+          "rolinherit": false,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_private_worker",
+          "rolcanlogin": false,
+          "rolinherit": true,
+          "rolsuper": false,
+          "rolbypassrls": false
+        },
+        {
+          "rolname": "mohen_producer",
+          "rolcanlogin": false,
+          "rolinherit": true,
+          "rolsuper": false,
+          "rolbypassrls": false
+        }
+      ],
+      "memberships": [
+        {
+          "role_": "mohen_app_runtime",
+          "member_": "mohen_m5_worker_login",
+          "member_can_login": true,
+          "admin": false,
+          "inherit": false,
+          "set_": true
+        },
+        {
+          "role_": "mohen_app_runtime",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_app_runtime",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": false,
+          "inherit": false,
+          "set_": true
+        },
+        {
+          "role_": "mohen_cloud_control",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_cloud_control",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": false,
+          "inherit": false,
+          "set_": true
+        },
+        {
+          "role_": "mohen_d00_authority_login",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_d01_attestor_login",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_editorial_operator",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_execution_authority",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_gate_authority",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_gate_authority",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": false,
+          "inherit": true,
+          "set_": true
+        },
+        {
+          "role_": "mohen_gate_signer",
+          "member_": "mohen_gate_signer_m5_machine",
+          "member_can_login": true,
+          "admin": false,
+          "inherit": true,
+          "set_": true
+        },
+        {
+          "role_": "mohen_gate_signer",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_gate_signer_m5_machine",
+          "member_": "mohen_d01_attestor_login",
+          "member_can_login": true,
+          "admin": false,
+          "inherit": true,
+          "set_": true
+        },
+        {
+          "role_": "mohen_gate_signer_m5_machine",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_m5_producer_login",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_m5_worker_login",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_private_worker",
+          "member_": "mohen_m5_worker_login",
+          "member_can_login": true,
+          "admin": false,
+          "inherit": false,
+          "set_": true
+        },
+        {
+          "role_": "mohen_private_worker",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        },
+        {
+          "role_": "mohen_producer",
+          "member_": "mohen_m5_producer_login",
+          "member_can_login": true,
+          "admin": false,
+          "inherit": true,
+          "set_": false
+        },
+        {
+          "role_": "mohen_producer",
+          "member_": "postgres",
+          "member_can_login": true,
+          "admin": true,
+          "inherit": false,
+          "set_": false
+        }
+      ],
+      "active_sessions": [
+        {
+          "usename": "authenticator",
+          "application_name": "PostgREST 14.18",
+          "n": 1
+        },
+        {
+          "usename": "pgbouncer",
+          "application_name": "",
+          "n": 1
+        },
+        {
+          "usename": "pgbouncer",
+          "application_name": "Supavisor (auth_query)",
+          "n": 1
+        },
+        {
+          "usename": "postgres",
+          "application_name": "pg_net 0.20.4",
+          "n": 1
+        },
+        {
+          "usename": "postgres",
+          "application_name": "Supavisor",
+          "n": 1
+        },
+        {
+          "usename": "supabase_admin",
+          "application_name": "",
+          "n": 1
+        },
+        {
+          "usename": "supabase_admin",
+          "application_name": "pg_cron scheduler",
+          "n": 1
+        },
+        {
+          "usename": "supabase_admin",
+          "application_name": "postgres_exporter",
+          "n": 1
+        }
+      ],
+      "execution_authority_reach": {
+        "postgres_can_set": false,
+        "login_members_excluding_postgres": 0,
+        "postgres_set_rows": 0
+      },
+      "note": "pg_stat_activity 仅见 Supabase 平台/管理会话；未见 mohen_* 登录角色活动会话。Producer/Worker/Gate 的登录角色成员关系来自 pg_roles/pg_auth_members 实测；其独立连接工厂与子进程环境白名单属代码级身份检查（producer-identity.mjs / private-worker-pool.mjs / gate-service-connection.mjs / cloud-execution-readiness.mjs）。"
+    },
+    "data_integrity": {
+      "total_before": 153,
+      "total_after": 153,
+      "by_status": [
+        {
+          "status": "FAILED",
+          "n": 16,
+          "claimed": 0,
+          "row_md5": "1f7b584e9ad6ca26d809f75a21e274ee"
+        },
+        {
+          "status": "HOLD",
+          "n": 55,
+          "claimed": 15,
+          "row_md5": "9708206a1cedb7b45cc6c7b75543eebd"
+        },
+        {
+          "status": "PASS",
+          "n": 14,
+          "claimed": 1,
+          "row_md5": "b7469226cd8b23eddf66013a92179759"
+        },
+        {
+          "status": "RUNNING",
+          "n": 68,
+          "claimed": 0,
+          "row_md5": "39d372c053ac3d0299e0c828ab3961a1"
+        }
+      ],
+      "unchanged": true
+    }
+  },
+  "assertions": 261
+}
