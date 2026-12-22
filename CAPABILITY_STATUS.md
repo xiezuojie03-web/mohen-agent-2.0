@@ -12,8 +12,10 @@
 
 ### 1.1 底座、身份与授权边界
 - 账号体系、注册/登录/会话/登出、邀请码、账户状态投影均已实现；登出服务端撤销按既有开关与迁移如实表达。（依据：progress STC-06 Batch-04）
-- 五条跨 Owner 入口已收紧为 Owner-only，旧 `roles[]` 的 Operator 跨 Owner 旁路已阻断。（依据：STC-06 Batch-01）
+- 五条跨 Owner 入口已收紧为 Owner-only：beat-order、submissions、status、events、resume 逐请求按对象 Owner + 同 Owner 的 ACTIVE 项目 + 精确修订/任务绑定，旧 `roles[]` 的 Operator 跨 Owner 旁路在这些入口及同文件 production GET、新增 pause/stop 上不再放行；排序/投稿/状态/事件/恢复的对象级授权正反例（同主允许、异主 operator 标签拒绝且零写入、撤权/停用项目拒绝、错修订/旧版本/非法排序拒绝、缺资格拒绝投稿）已隔离单测与生产真实 HTTP 验证。（依据：progress STC-06 Batch-01 2026-12-23；`STC06_BATCH01_PROD_VERIFY_20261222.json`）
+- 研究任务用户 PAUSE/STOP 与系统 HOLD 已分离：用户在本人 ACTIVE 项目内对 HOLD 任务可暂停/停止，写 checkpoint.userState 并追加真实 ResearchEvent（`user_paused`/`user_stopped`）；重复暂停/停止幂等回放、已停止后暂停/续跑被拒、STOP 保留历史且不可续跑、暂停后从原检查点真实续跑一次、重试 409 不重复执行、未知回执 `reconciliation_required` 先对账；Studio 已接入真实事件时间线与失败责任提示，status/events/resume/pause/stop 响应 `private, no-store`。（依据：progress STC-06 Batch-01 2026-12-23；`STC06_BATCH01_RESUME_R2_PROD_VERIFY_20261222.json`、`STC06_BATCH01_RECONCILE_PROD_VERIFY_20261222.json`）
 - 岗位/权责/账户三层模型：同一自然人可兼任多岗位，岗位与 Grant 分别定义、授权、审计、撤回。（依据：MHKA-00 §1.1、§2；MAB-OWNER-GOV-20261221-01）
+- 生产身份/治理现状（仅只读核证）：4 ACTIVE Principal 与 4 VERIFIED 主账户链接；`identity.project_memberships`/`governance_grants`/`access_requests`/`access_events`/`invites` 均 0 行；`control.gate_reviewer_bindings` 56 行（当前有效 36）、`control.gate_service_credentials` 14 行（当前有效 1）；`users.roles` 仍为聚合标签、无请求级 ActiveRole/岗位切换机制，Admin 治理模块仍无 Grant 签发/Membership 创建函数。WP-G7-02 六项（GL-014/ADM-018/ADM-021/ADM-030/XWK-014/XWK-016）保持第 6 类生产证据 HOLD，未新增工程。（依据：progress STC-06 Batch-01 2026-12-23；`STC06_G702_PROD_READONLY_VERIFY_20261222.json`）
 
 ### 1.2 真实数据生产链（M3 D链）
 - D00—D05 经 `run.mjs` 真实端到端落库，候选一律 UNASSESSED 待门签；6 个 M5 方法唯一绑定，其余 57 个显式 HOLD（无 `TO_VERIFY_IN_M0` 残留）；适配器指向真实私有证据适配器。（依据：progress M3 D链批次回执）

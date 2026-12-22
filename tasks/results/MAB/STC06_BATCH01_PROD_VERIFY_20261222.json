@@ -1,0 +1,1413 @@
+{
+ "verifiedAt": "2026-12-22T15:56:18.362Z",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "constraint": "STC-06 Batch-01 production verification: writes only on QA test account's own test tasks/work/project; project lifecycle temporarily ARCHIVED then restored to ACTIVE in finally; real resume on QA hold task spends authorized test budget",
+ "checks": [
+  {
+   "name": "部署 READY 且 commit 与本地 main HEAD 1eacfd32 一致",
+   "pass": true,
+   "detail": {
+    "id": "dpl_FQJUz8hMtXraYBHkDYfKcePkS72V",
+    "url": "mohen-agent-2-0-fh7pcq6mc-napoles1.vercel.app",
+    "alias": [
+     "mohen-agent-2-0.vercel.app",
+     "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "target": "production",
+    "commitSha": "1eacfd32251c011a4745034e93a372be479859d0",
+    "commitRef": "main"
+   }
+  },
+  {
+   "name": "WP-G7-02 生产身份只读证据采集成功（4 Principal/4 账户链接/0 Membership/0 Grant/14 凭证/56 ReviewerBinding；仅证据，不转类）",
+   "pass": true,
+   "detail": {
+    "principals": [
+     {
+      "principal_status": "ACTIVE",
+      "n": 4
+     }
+    ],
+    "memberships": 0,
+    "grants": 0,
+    "users_roles": [
+     {
+      "roles": "member",
+      "status": "active",
+      "n": 1
+     },
+     {
+      "roles": "member",
+      "status": "disabled",
+      "n": 6
+     },
+     {
+      "roles": "member|creator|operator|reviewer",
+      "status": "active",
+      "n": 2
+     },
+     {
+      "roles": "member|operator|reviewer",
+      "status": "active",
+      "n": 1
+     },
+     {
+      "roles": "reviewer",
+      "status": "active",
+      "n": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "WP-G7-02 生产 users.roles 仍为聚合角色标签（QA/PEER 同时含 operator|reviewer 标签），无请求级 ActiveRole 数据",
+   "pass": true,
+   "detail": [
+    {
+     "user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+     "email": "20195689@qq.com",
+     "roles": "member|creator|operator|reviewer",
+     "status": "active"
+    },
+    {
+     "user_id": "b0a11000-0000-4000-8000-0000000000a1",
+     "email": "machine-reviewer@mohen.local",
+     "roles": "reviewer",
+     "status": "active"
+    },
+    {
+     "user_id": "40942627-33b9-41d3-bc86-8fa73eba7a0f",
+     "email": "qa.agent@mohen.test",
+     "roles": "member",
+     "status": "active"
+    },
+    {
+     "user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a",
+     "email": "stc06.peer@mohen.test",
+     "roles": "member|operator|reviewer",
+     "status": "active"
+    },
+    {
+     "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+     "email": "stc06.qa@mohen.test",
+     "roles": "member|creator|operator|reviewer",
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "name": "匿名访问 beat-order/submissions/status/events/resume/pause/stop/production(GET,POST) 全部 401 login_required",
+   "pass": true,
+   "detail": [
+    {
+     "method": "POST",
+     "path": "/api/studio/works/:id/beat-order",
+     "status": 401,
+     "reason": "login_required"
+    },
+    {
+     "method": "POST",
+     "path": "/api/studio/works/:id/submissions",
+     "status": 401,
+     "reason": "login_required"
+    },
+    {
+     "method": "GET",
+     "path": "/api/studio/research-tasks/:id/status",
+     "status": 401,
+     "reason": "login_required"
+    },
+    {
+     "method": "GET",
+     "path": "/api/studio/research-tasks/:id/events",
+     "status": 401,
+     "reason": "login_required"
+    },
+    {
+     "method": "POST",
+     "path": "/api/studio/research-tasks/:id/resume",
+     "status": 401,
+     "reason": "login_required"
+    },
+    {
+     "method": "POST",
+     "path": "/api/studio/research-tasks/:id/pause",
+     "status": 401,
+     "reason": "login_required"
+    },
+    {
+     "method": "POST",
+     "path": "/api/studio/research-tasks/:id/stop",
+     "status": 401,
+     "reason": "login_required"
+    },
+    {
+     "method": "GET",
+     "path": "/api/studio/research-tasks/:id/production",
+     "status": 401,
+     "reason": "login_required"
+    },
+    {
+     "method": "POST",
+     "path": "/api/studio/research-tasks/:id/production",
+     "status": 401,
+     "reason": "login_required"
+    }
+   ]
+  },
+  {
+   "name": "QA 与 PEER 真实登录 200（PEER 旧 roles[] 含 operator+reviewer 标签）",
+   "pass": true,
+   "detail": {
+    "qa": "stc06.qa@mohen.test",
+    "peer": "stc06.peer@mohen.test"
+   }
+  },
+  {
+   "name": "QA 读取自己任务 status 200，private, no-store，user_state=null，返回 task/receipts/next_allowed_actions",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "ok": true,
+    "user_state": null,
+    "cacheControl": "private, no-store",
+    "next_allowed_actions": [
+     "return_anchor"
+    ]
+   }
+  },
+  {
+   "name": "QA 读取自己任务 events 200，private, no-store，真实事件时间线含 stage/event/payload/created_at",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "cacheControl": "private, no-store",
+    "events": [
+     {
+      "stage": "studio",
+      "event": "task_created",
+      "at": "2026-12-09 03:31:14.88153+00"
+     },
+     {
+      "stage": "studio",
+      "event": "brief_asset_saved",
+      "at": "2026-12-09 03:31:17.988205+00"
+     },
+     {
+      "stage": "D04",
+      "event": "research_started",
+      "at": "2026-12-09 03:31:18.209608+00"
+     },
+     {
+      "stage": "research",
+      "event": "prerequisites_hold",
+      "at": "2026-12-09 03:31:18.874529+00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "QA 读取自己任务 production（OwnerOnly 收紧后正向）200",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "ok": true,
+    "production": null,
+    "reason": "no_production"
+   }
+  },
+  {
+   "name": "QA（operator+reviewer 标签）访问另一真实 Owner 任务 status/events 均 403 forbidden，不泄露 payload",
+   "pass": true,
+   "detail": {
+    "status": {
+     "status": 403,
+     "ok": false,
+     "reason": "forbidden",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "private, no-store"
+    },
+    "events": {
+     "status": 403,
+     "ok": false,
+     "reason": "forbidden",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "public, max-age=0, must-revalidate"
+    }
+   }
+  },
+  {
+   "name": "QA 暂停自己 hold 任务 200：user_state=PAUSED、replayed=false、事件 +1（user_paused）、private no-store",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 200,
+     "ok": true,
+     "reason": null,
+     "user_state": "PAUSED",
+     "replayed": false,
+     "cacheControl": "private, no-store"
+    },
+    "before": {
+     "status": "hold",
+     "checkpoint_md5": "da3139ce92c2c44aa4549bd90ff8a800",
+     "user_state": null,
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 4
+    },
+    "after": {
+     "status": "hold",
+     "checkpoint_md5": "66f470bc56e72000b928662baeec4811",
+     "user_state": "PAUSED",
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 5
+    }
+   }
+  },
+  {
+   "name": "重复暂停幂等回放：replayed=true 且不再写事件/检查点（事件数与 checkpoint md5 不变）",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 200,
+     "ok": true,
+     "reason": null,
+     "user_state": "PAUSED",
+     "replayed": true,
+     "cacheControl": "private, no-store"
+    },
+    "after": {
+     "status": "hold",
+     "checkpoint_md5": "66f470bc56e72000b928662baeec4811",
+     "user_state": "PAUSED",
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 5
+    }
+   }
+  },
+  {
+   "name": "暂停后 status.user_state=PAUSED 且 next_allowed_actions 仅 return_anchor；events 含 user_paused（actor=QA）",
+   "pass": true,
+   "detail": {
+    "user_state": "PAUSED",
+    "next_allowed_actions": [
+     "return_anchor"
+    ],
+    "pauseEvent": {
+     "id": "d7534e34-b8bc-4935-a14e-bf43b5d6e883",
+     "stage": "studio",
+     "event": "user_paused",
+     "payload": {
+      "at": "2026-12-22T15:56:45.787Z",
+      "user_state": "PAUSED",
+      "actor_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+      "previous_user_state": null
+     },
+     "created_at": "2026-12-22 15:56:46.133057+00"
+    }
+   }
+  },
+  {
+   "name": "暂停后真实续跑：resume 返回 200 或明确 hold（不视为成功），清除 userState，追加真实 resumed 事件，预算受原 ceiling 约束",
+   "pass": false,
+   "detail": {
+    "response": {
+     "status": 200,
+     "ok": true,
+     "reason": null,
+     "cacheControl": "private, no-store"
+    },
+    "after": {
+     "status": "done",
+     "checkpoint_md5": "47b623d287df11420ea2e68709b744fb",
+     "user_state": null,
+     "hold_reason": null,
+     "spent": "4",
+     "ceiling": "16",
+     "events": 7
+    },
+    "resumedEvent": {
+     "stage": "D04",
+     "event": "resumed",
+     "at": "2026-12-22 15:56:53.114664+00"
+    },
+    "doneEvent": {
+     "stage": "D04",
+     "event": "research_done"
+    }
+   }
+  },
+  {
+   "name": "恢复后立即重试被拒（409），检查点/预算/事件数完全不变（不重复执行）",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 409,
+     "reason": "not_hold"
+    },
+    "before": {
+     "status": "done",
+     "checkpoint_md5": "47b623d287df11420ea2e68709b744fb",
+     "user_state": null,
+     "hold_reason": null,
+     "spent": "4",
+     "ceiling": "16",
+     "events": 7
+    },
+    "after": {
+     "status": "done",
+     "checkpoint_md5": "47b623d287df11420ea2e68709b744fb",
+     "user_state": null,
+     "hold_reason": null,
+     "spent": "4",
+     "ceiling": "16",
+     "events": 7
+    }
+   }
+  },
+  {
+   "name": "QA 停止自己 hold 任务 200：user_state=STOPPED、replayed=false、status 仍为 hold、事件 +1、既有历史保留",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 200,
+     "ok": true,
+     "reason": null,
+     "user_state": "STOPPED",
+     "replayed": false,
+     "cacheControl": "private, no-store"
+    },
+    "before": {
+     "status": "hold",
+     "checkpoint_md5": "b3b1781f27229e93cf72421225ee4cb4",
+     "user_state": null,
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 4
+    },
+    "after": {
+     "status": "hold",
+     "checkpoint_md5": "b621ab6ff8973ff66be099d56093c00b",
+     "user_state": "STOPPED",
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 5
+    }
+   }
+  },
+  {
+   "name": "重复停止幂等回放：replayed=true 且不再写事件/检查点",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 200,
+     "ok": true,
+     "reason": null,
+     "user_state": "STOPPED",
+     "replayed": true,
+     "cacheControl": "private, no-store"
+    },
+    "after": {
+     "status": "hold",
+     "checkpoint_md5": "b621ab6ff8973ff66be099d56093c00b",
+     "user_state": "STOPPED",
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 5
+    }
+   }
+  },
+  {
+   "name": "已停止后暂停 409 task_stopped、续跑 409 task_stopped，均不写入（checkpoint/events 不变）",
+   "pass": true,
+   "detail": {
+    "pause": {
+     "status": 409,
+     "ok": false,
+     "reason": "task_stopped",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "private, no-store"
+    },
+    "resume": {
+     "status": 409,
+     "ok": false,
+     "reason": "task_stopped",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "private, no-store"
+    },
+    "after": {
+     "status": "hold",
+     "checkpoint_md5": "b621ab6ff8973ff66be099d56093c00b",
+     "user_state": "STOPPED",
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 5
+    }
+   }
+  },
+  {
+   "name": "停止后 status.user_state=STOPPED；events 含 user_stopped，历史事件（含此前 4 条）全部保留",
+   "pass": true,
+   "detail": {
+    "user_state": "STOPPED",
+    "events": [
+     {
+      "stage": "studio",
+      "event": "task_created"
+     },
+     {
+      "stage": "studio",
+      "event": "brief_asset_saved"
+     },
+     {
+      "stage": "D04",
+      "event": "research_started"
+     },
+     {
+      "stage": "research",
+      "event": "prerequisites_hold"
+     },
+     {
+      "stage": "studio",
+      "event": "user_stopped"
+     }
+    ],
+    "stopEvent": {
+     "id": "6d8ff759-5198-4bc0-91f4-7fb988033221",
+     "stage": "studio",
+     "event": "user_stopped",
+     "payload": {
+      "at": "2026-12-22T15:57:27.287Z",
+      "terminal": true,
+      "user_state": "STOPPED",
+      "actor_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+      "previous_user_state": null
+     },
+     "created_at": "2026-12-22 15:57:27.611983+00"
+    }
+   }
+  },
+  {
+   "name": "PEER（旧 roles[] 含 operator+reviewer）对 QA 任务 status/events/production/resume/pause/stop 全部 403 forbidden，响应无 task/events，任务零写入",
+   "pass": true,
+   "detail": {
+    "status": {
+     "status": 403,
+     "ok": false,
+     "reason": "forbidden",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "private, no-store"
+    },
+    "events": {
+     "status": 403,
+     "ok": false,
+     "reason": "forbidden",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    "production": {
+     "status": 403,
+     "ok": false,
+     "reason": "forbidden",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    "resume": {
+     "status": 403,
+     "ok": false,
+     "reason": "forbidden",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    "pause": {
+     "status": 403,
+     "ok": false,
+     "reason": "forbidden",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    "stop": {
+     "status": 403,
+     "ok": false,
+     "reason": "forbidden",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    "after": {
+     "status": "hold",
+     "checkpoint_md5": "53ae1bef10285d2c11025ddc792a2e56",
+     "user_state": null,
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 4
+    }
+   }
+  },
+  {
+   "name": "PEER（operator+reviewer 标签）对 QA 作品 beat-order/submissions 均 403 forbidden，作品修订数与摘要不变（零写入）",
+   "pass": true,
+   "detail": {
+    "beat": {
+     "status": 403,
+     "ok": false,
+     "reason": "forbidden",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    "submission": {
+     "status": 403,
+     "ok": false,
+     "reason": "forbidden",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    "before": {
+     "n": 14,
+     "max_rev": 14,
+     "digest": "aab856dbf1ff30032bd7ed4997821f49"
+    },
+    "after": {
+     "n": 14,
+     "max_rev": 14,
+     "digest": "aab856dbf1ff30032bd7ed4997821f49"
+    }
+   }
+  },
+  {
+   "name": "QA 排序非法输入（缺项/重复/越界/负索引）400、旧版本 409 version_conflict；全部零写入（修订数与摘要不变）",
+   "pass": true,
+   "detail": {
+    "badResults": [
+     {
+      "label": "缺项 [0]",
+      "status": 400,
+      "reason": "no_revision_or_invalid_order"
+     },
+     {
+      "label": "重复 [0,0]",
+      "status": 400,
+      "reason": "no_revision_or_invalid_order"
+     },
+     {
+      "label": "越界 [0,2]",
+      "status": 400,
+      "reason": "no_revision_or_invalid_order"
+     },
+     {
+      "label": "负索引 [-1,0]",
+      "status": 400,
+      "reason": "no_revision_or_invalid_order"
+     },
+     {
+      "label": "旧版本 expected=3",
+      "status": 409,
+      "reason": "version_conflict",
+      "revision_no": 4
+     }
+    ],
+    "before": {
+     "n": 4,
+     "max_rev": 4,
+     "digest": "c252bf618ed588364d4f642a4cc8cd42"
+    },
+    "after": {
+     "n": 4,
+     "max_rev": 4,
+     "digest": "c252bf618ed588364d4f642a4cc8cd42"
+    }
+   }
+  },
+  {
+   "name": "QA 合法全序 [1,0] 只追加一次新修订（revision_no=5）：旧修订 4 原样保留，新修订 beats 顺序反转且 provenanceRefs 保留",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 200,
+     "ok": true,
+     "revision_id": "0f891442-4c15-47d7-a8a7-8eb8de454bbb",
+     "revision_no": 5
+    },
+    "before": {
+     "n": 4,
+     "max_rev": 4,
+     "digest": "c252bf618ed588364d4f642a4cc8cd42"
+    },
+    "after": {
+     "n": 5,
+     "max_rev": 5,
+     "digest": "10f93c90d3b5e60ab47774cbec07f750"
+    },
+    "oldRev4": {
+     "revision_no": 4,
+     "status": "draft",
+     "content_md5": "5d701deb5c4081ad19c055904c973bc1"
+    },
+    "oldRev4After": {
+     "revision_no": 4,
+     "status": "draft",
+     "content_md5": "5d701deb5c4081ad19c055904c973bc1"
+    },
+    "titlesOld": [
+     "第一章 万安桥",
+     "第二章 普济桥"
+    ],
+    "titlesNew": [
+     "第二章 普济桥",
+     "第一章 万安桥"
+    ]
+   }
+  },
+  {
+   "name": "以旧版本号重复相同排序 409 version_conflict，不再追加修订（只追加一次）",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 409,
+     "ok": false,
+     "reason": "version_conflict",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    "revision_no": 5,
+    "after": {
+     "n": 5,
+     "max_rev": 5,
+     "digest": "10f93c90d3b5e60ab47774cbec07f750"
+    }
+   }
+  },
+  {
+   "name": "QA 对自己作品精确修订投稿：绑定通过但资格链不满足 → 409 qualification_unavailable，修订仍 draft 且零写入",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 409,
+     "body": {
+      "ok": false,
+      "reason": "qualification_unavailable",
+      "detail": "director_source_required"
+     }
+    },
+    "revStatus": "draft",
+    "after": {
+     "n": 5,
+     "max_rev": 5,
+     "digest": "10f93c90d3b5e60ab47774cbec07f750"
+    }
+   }
+  },
+  {
+   "name": "QA 把别的作品的修订投到本作品 → 409 revision_not_bound，零写入",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 409,
+     "body": {
+      "ok": false,
+      "reason": "revision_not_bound"
+     }
+    },
+    "after": {
+     "n": 5,
+     "max_rev": 5,
+     "digest": "10f93c90d3b5e60ab47774cbec07f750"
+    }
+   }
+  },
+  {
+   "name": "QA 对带 director_source 的项目作品投稿：资格链缺 G4 依赖 → 409 qualification_unavailable（detail 为资格原因），修订仍 draft、零写入",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 409,
+     "body": {
+      "ok": false,
+      "reason": "qualification_unavailable",
+      "detail": "g4_dependency_required"
+     }
+    },
+    "revStatus": "draft",
+    "after": {
+     "n": 14,
+     "max_rev": 14,
+     "digest": "aab856dbf1ff30032bd7ed4997821f49"
+    }
+   }
+  },
+  {
+   "name": "撤权（项目 lifecycle=ARCHIVED）后：QA 对自己作品排序/投稿均 403 forbidden，零写入",
+   "pass": true,
+   "detail": {
+    "before": {
+     "n": 5,
+     "max_rev": 5,
+     "digest": "10f93c90d3b5e60ab47774cbec07f750"
+    },
+    "after": {
+     "n": 5,
+     "max_rev": 5,
+     "digest": "10f93c90d3b5e60ab47774cbec07f750"
+    },
+    "beat": {
+     "status": 403,
+     "reason": "forbidden"
+    },
+    "submissions": {
+     "status": 403,
+     "reason": "forbidden"
+    }
+   }
+  },
+  {
+   "name": "撤权（任务项目 ARCHIVED）后：QA status 404 task_not_found、events 403 forbidden、pause 403 task_not_accessible、resume 404 task_not_found；均无数据/零写入",
+   "pass": true,
+   "detail": {
+    "before": {
+     "status": "hold",
+     "checkpoint_md5": "53ae1bef10285d2c11025ddc792a2e56",
+     "user_state": null,
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 4
+    },
+    "after": {
+     "status": "hold",
+     "checkpoint_md5": "53ae1bef10285d2c11025ddc792a2e56",
+     "user_state": null,
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 4
+    },
+    "status": {
+     "status": 404,
+     "reason": "task_not_found",
+     "hasTask": false
+    },
+    "events": {
+     "status": 403,
+     "reason": "forbidden",
+     "hasEvents": false
+    },
+    "pause": {
+     "status": 403,
+     "reason": "task_not_accessible"
+    },
+    "resume": {
+     "status": 404,
+     "reason": "task_not_found"
+    }
+   }
+  },
+  {
+   "name": "恢复项目 ACTIVE 后 QA status 恢复 200（撤权状态可回滚，非永久破坏）",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "ok": true
+   }
+  },
+  {
+   "name": "收尾：身份/授权表仍全为 0 行，两个临时停用项目均已恢复 ACTIVE",
+   "pass": true,
+   "detail": {
+    "projects": [
+     {
+      "project_id": "10fa476e-1300-4665-aa87-3e9eb6a2c322",
+      "lifecycle_status": "ACTIVE"
+     },
+     {
+      "project_id": "f1748c26-db29-4b14-8e0c-500305b305c1",
+      "lifecycle_status": "ACTIVE"
+     }
+    ],
+    "tasks": {
+     "resumeTask": {
+      "status": "done",
+      "checkpoint_md5": "47b623d287df11420ea2e68709b744fb",
+      "user_state": null,
+      "hold_reason": null,
+      "spent": "4",
+      "ceiling": "16",
+      "events": 7
+     },
+     "stopTask": {
+      "status": "hold",
+      "checkpoint_md5": "b621ab6ff8973ff66be099d56093c00b",
+      "user_state": "STOPPED",
+      "hold_reason": "research_prerequisites",
+      "spent": "0",
+      "ceiling": "16",
+      "events": 5
+     },
+     "foreignTask": {
+      "status": "hold",
+      "checkpoint_md5": "53ae1bef10285d2c11025ddc792a2e56",
+      "user_state": null,
+      "hold_reason": "research_prerequisites",
+      "spent": "0",
+      "ceiling": "16",
+      "events": 4
+     }
+    },
+    "works": {
+     "reorderWork": {
+      "n": 5,
+      "max_rev": 5,
+      "digest": "10f93c90d3b5e60ab47774cbec07f750"
+     },
+     "submitWork": {
+      "n": 14,
+      "max_rev": 14,
+      "digest": "aab856dbf1ff30032bd7ed4997821f49"
+     }
+    }
+   }
+  }
+ ],
+ "g702": {
+  "identity": {
+   "principals": [
+    {
+     "principal_status": "ACTIVE",
+     "n": 4
+    }
+   ],
+   "principal_accounts": [
+    {
+     "link_status": "VERIFIED",
+     "is_primary": true,
+     "n": 4
+    }
+   ],
+   "project_memberships_total": 0,
+   "governance_grants_total": 0,
+   "access_requests_total": 0,
+   "access_events_total": 0,
+   "invites_total": 0,
+   "users_roles": [
+    {
+     "roles": "member",
+     "status": "active",
+     "n": 1
+    },
+    {
+     "roles": "member",
+     "status": "disabled",
+     "n": 6
+    },
+    {
+     "roles": "member|creator|operator|reviewer",
+     "status": "active",
+     "n": 2
+    },
+    {
+     "roles": "member|operator|reviewer",
+     "status": "active",
+     "n": 1
+    },
+    {
+     "roles": "reviewer",
+     "status": "active",
+     "n": 1
+    }
+   ],
+   "active_accounts": [
+    {
+     "user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+     "email": "20195689@qq.com",
+     "roles": "member|creator|operator|reviewer",
+     "status": "active"
+    },
+    {
+     "user_id": "b0a11000-0000-4000-8000-0000000000a1",
+     "email": "machine-reviewer@mohen.local",
+     "roles": "reviewer",
+     "status": "active"
+    },
+    {
+     "user_id": "40942627-33b9-41d3-bc86-8fa73eba7a0f",
+     "email": "qa.agent@mohen.test",
+     "roles": "member",
+     "status": "active"
+    },
+    {
+     "user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a",
+     "email": "stc06.peer@mohen.test",
+     "roles": "member|operator|reviewer",
+     "status": "active"
+    },
+    {
+     "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+     "email": "stc06.qa@mohen.test",
+     "roles": "member|creator|operator|reviewer",
+     "status": "active"
+    }
+   ],
+   "principal_links": [
+    {
+     "principal_id": "af87e60e-665c-467f-a299-52fef133880f",
+     "account_user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+     "email": "20195689@qq.com",
+     "link_status": "VERIFIED",
+     "principal_status": "ACTIVE"
+    },
+    {
+     "principal_id": "3c807cee-e428-4ed7-a3a9-b13fbccc216c",
+     "account_user_id": "40942627-33b9-41d3-bc86-8fa73eba7a0f",
+     "email": "qa.agent@mohen.test",
+     "link_status": "VERIFIED",
+     "principal_status": "ACTIVE"
+    },
+    {
+     "principal_id": "a60ed09e-379c-4ca4-8f73-5d1a851f33bf",
+     "account_user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a",
+     "email": "stc06.peer@mohen.test",
+     "link_status": "VERIFIED",
+     "principal_status": "ACTIVE"
+    },
+    {
+     "principal_id": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff",
+     "account_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+     "email": "stc06.qa@mohen.test",
+     "link_status": "VERIFIED",
+     "principal_status": "ACTIVE"
+    }
+   ],
+   "reviewer_bindings": [
+    {
+     "reviewer_user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+     "email": "20195689@qq.com",
+     "user_roles": "member|creator|operator|reviewer",
+     "bindings": 27,
+     "active_current": 21,
+     "expired": 6
+    },
+    {
+     "reviewer_user_id": "b0a11000-0000-4000-8000-0000000000a1",
+     "email": "machine-reviewer@mohen.local",
+     "user_roles": "reviewer",
+     "bindings": 29,
+     "active_current": 15,
+     "expired": 14
+    }
+   ],
+   "reviewer_bindings_by_gate": [
+    {
+     "gate_code": "G0",
+     "active": true,
+     "expired": false,
+     "n": 4,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G0",
+     "active": true,
+     "expired": true,
+     "n": 4,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G1",
+     "active": true,
+     "expired": false,
+     "n": 4,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G1",
+     "active": true,
+     "expired": true,
+     "n": 4,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G2",
+     "active": true,
+     "expired": false,
+     "n": 4,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G2",
+     "active": true,
+     "expired": true,
+     "n": 3,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G3",
+     "active": true,
+     "expired": false,
+     "n": 7,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G3",
+     "active": true,
+     "expired": true,
+     "n": 3,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G4",
+     "active": true,
+     "expired": false,
+     "n": 9,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G4",
+     "active": true,
+     "expired": true,
+     "n": 3,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G5",
+     "active": true,
+     "expired": false,
+     "n": 8,
+     "reviewers": 2
+    },
+    {
+     "gate_code": "G5",
+     "active": true,
+     "expired": true,
+     "n": 3,
+     "reviewers": 2
+    }
+   ],
+   "service_credentials": [
+    {
+     "capability": "consume",
+     "revoked": false,
+     "expired": false,
+     "n": 1,
+     "db_identities": 1
+    },
+    {
+     "capability": "consume",
+     "revoked": false,
+     "expired": true,
+     "n": 7,
+     "db_identities": 2
+    },
+    {
+     "capability": "consume",
+     "revoked": true,
+     "expired": false,
+     "n": 1,
+     "db_identities": 1
+    },
+    {
+     "capability": "consume",
+     "revoked": true,
+     "expired": true,
+     "n": 5,
+     "db_identities": 3
+    }
+   ],
+   "helper_session": {
+    "current_user": "postgres",
+    "session_user": "postgres",
+    "current_database": "postgres",
+    "is_super": false,
+    "bypass_rls": true
+   },
+   "mohen_roles": [
+    {
+     "rolname": "mohen_app",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": false
+    },
+    {
+     "rolname": "mohen_app_runtime",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": false
+    },
+    {
+     "rolname": "mohen_d00_authority_login",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": true
+    },
+    {
+     "rolname": "mohen_d00_gate_reader_login",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": true
+    },
+    {
+     "rolname": "mohen_d00_grant_journal",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": false
+    },
+    {
+     "rolname": "mohen_d01_attestor_login",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": true
+    },
+    {
+     "rolname": "mohen_d01_authority_login",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": true
+    },
+    {
+     "rolname": "mohen_editorial_operator",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": false
+    },
+    {
+     "rolname": "mohen_execution_authority",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": false
+    },
+    {
+     "rolname": "mohen_gate_authority",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": false
+    },
+    {
+     "rolname": "mohen_gate_reader",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": false
+    },
+    {
+     "rolname": "mohen_gate_signer",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": false
+    },
+    {
+     "rolname": "mohen_gate_signer_m5_machine",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": true
+    },
+    {
+     "rolname": "mohen_m5_producer_login",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": true
+    },
+    {
+     "rolname": "mohen_m5_worker_login",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": true
+    },
+    {
+     "rolname": "mohen_private_worker",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": false
+    },
+    {
+     "rolname": "mohen_producer",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": false
+    },
+    {
+     "rolname": "mohen_runner_reader_v2",
+     "rolsuper": false,
+     "rolbypassrls": false,
+     "rolcanlogin": true
+    }
+   ]
+  },
+  "codeBlobs": {
+   "apps/web/lib/auth.ts": "1d774d82cbe3fd8919125783f417d4663281b5f8",
+   "apps/web/lib/session.ts": "abecfa1bef76245add5c7f6d3721de6f92a04e73",
+   "apps/web/lib/ownership.ts": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb",
+   "apps/web/lib/guard.ts": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d",
+   "apps/web/lib/admin-access-governance.ts": "69d654e71795ef93885436f5cdea6a91849554fe",
+   "apps/web/app/api/admin/access-governance/route.ts": "6554733091dda93908a6226344f96dd581950d22",
+   "apps/web/app/api/admin/users/route.ts": "4131fd45574a4e91d9c8c84fc8696cc11ab27d98",
+   "packages/data-access/src/producer-identity.mjs": "623521feb2acf4921f70a9cd6cc380d858c0069a",
+   "apps/web/lib/studio-object-authorization.ts": "6a7198c0dcde5f48d61b3f734b39416e6a4c2874"
+  }
+ },
+ "deployment": {
+  "id": "dpl_FQJUz8hMtXraYBHkDYfKcePkS72V",
+  "url": "mohen-agent-2-0-fh7pcq6mc-napoles1.vercel.app",
+  "alias": [
+   "mohen-agent-2-0.vercel.app",
+   "mohen-agent-2-0-napoles1.vercel.app"
+  ],
+  "readyState": "READY",
+  "target": "production",
+  "commitSha": "1eacfd32251c011a4745034e93a372be479859d0",
+  "commitRef": "main"
+ },
+ "revocation": {
+  "projectBefore": "ACTIVE",
+  "setArchived": "ARCHIVED",
+  "work": {
+   "before": {
+    "n": 5,
+    "max_rev": 5,
+    "digest": "10f93c90d3b5e60ab47774cbec07f750"
+   },
+   "after": {
+    "n": 5,
+    "max_rev": 5,
+    "digest": "10f93c90d3b5e60ab47774cbec07f750"
+   },
+   "beat": {
+    "status": 403,
+    "reason": "forbidden"
+   },
+   "submissions": {
+    "status": 403,
+    "reason": "forbidden"
+   }
+  },
+  "taskProjectBefore": "ACTIVE",
+  "taskSetArchived": "ARCHIVED",
+  "task": {
+   "before": {
+    "status": "hold",
+    "checkpoint_md5": "53ae1bef10285d2c11025ddc792a2e56",
+    "user_state": null,
+    "hold_reason": "research_prerequisites",
+    "spent": "0",
+    "ceiling": "16",
+    "events": 4
+   },
+   "after": {
+    "status": "hold",
+    "checkpoint_md5": "53ae1bef10285d2c11025ddc792a2e56",
+    "user_state": null,
+    "hold_reason": "research_prerequisites",
+    "spent": "0",
+    "ceiling": "16",
+    "events": 4
+   },
+   "status": {
+    "status": 404,
+    "reason": "task_not_found",
+    "hasTask": false
+   },
+   "events": {
+    "status": 403,
+    "reason": "forbidden",
+    "hasEvents": false
+   },
+   "pause": {
+    "status": 403,
+    "reason": "task_not_accessible"
+   },
+   "resume": {
+    "status": 404,
+    "reason": "task_not_found"
+   }
+  },
+  "restored": "ACTIVE",
+  "restoredStatus": {
+   "status": 200,
+   "ok": true
+  },
+  "finally": {
+   "workProject": "ACTIVE",
+   "taskProject": "ACTIVE"
+  }
+ },
+ "after": {
+  "project_memberships_total": 0,
+  "governance_grants_total": 0,
+  "access_requests_total": 0,
+  "access_events_total": 0,
+  "invites_total": 0,
+  "projects": [
+   {
+    "project_id": "10fa476e-1300-4665-aa87-3e9eb6a2c322",
+    "lifecycle_status": "ACTIVE"
+   },
+   {
+    "project_id": "f1748c26-db29-4b14-8e0c-500305b305c1",
+    "lifecycle_status": "ACTIVE"
+   }
+  ],
+  "tasks": {
+   "resumeTask": {
+    "status": "done",
+    "checkpoint_md5": "47b623d287df11420ea2e68709b744fb",
+    "user_state": null,
+    "hold_reason": null,
+    "spent": "4",
+    "ceiling": "16",
+    "events": 7
+   },
+   "stopTask": {
+    "status": "hold",
+    "checkpoint_md5": "b621ab6ff8973ff66be099d56093c00b",
+    "user_state": "STOPPED",
+    "hold_reason": "research_prerequisites",
+    "spent": "0",
+    "ceiling": "16",
+    "events": 5
+   },
+   "foreignTask": {
+    "status": "hold",
+    "checkpoint_md5": "53ae1bef10285d2c11025ddc792a2e56",
+    "user_state": null,
+    "hold_reason": "research_prerequisites",
+    "spent": "0",
+    "ceiling": "16",
+    "events": 4
+   }
+  },
+  "works": {
+   "reorderWork": {
+    "n": 5,
+    "max_rev": 5,
+    "digest": "10f93c90d3b5e60ab47774cbec07f750"
+   },
+   "submitWork": {
+    "n": 14,
+    "max_rev": 14,
+    "digest": "aab856dbf1ff30032bd7ed4997821f49"
+   }
+  }
+ },
+ "allPass": false,
+ "passedChecks": 29,
+ "totalChecks": 30
+}

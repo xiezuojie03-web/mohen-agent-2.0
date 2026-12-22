@@ -1,12 +1,12 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-2026-12-22（UTC+8）· 本轮自 main `4fc44353`（云端施工体系校准）本地连续施工，已推送提交 `5bf1e939`；当前生产部署 `mohen-agent-2-0-gwswg751n-napoles1`（别名 `mohen-agent-2-0.vercel.app`，READY）。生产库迁移账 60 条（本轮应用 `20261222180000`，写前备份还原演练 `PRE_WATCH_END` PASS）。
+2026-12-23（UTC+8）· 本轮按 STC-06 唯一顺序完成 Batch-01（对象授权与两组受限操作），已推送提交 `1eacfd32`；当前生产部署 `mohen-agent-2-0-fh7pcq6mc-napoles1`（别名 `mohen-agent-2-0.vercel.app`，READY）；生产库迁移账 60 条（本卡未新增迁移）。
 
 ## 当前断点
 
 **STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY**。阶段C未关闭，不提交Owner最终签收。
 
-**Batch-06｜主项目D00动态执行受阻。** 项目 `ca12b00c-34df-4b15-a650-7876d3af69fe`，任务 `0b287f41-7d06-4702-9b52-4e896ad88ce6`，原件 84f942a5…，作品 667253ab…，运行 `d7e37393-d1c8-433d-9efa-ff499a96a21a`。批准已登记，领取动态令牌返回403（EXECUTION_DYNAMIC_TOKEN_REJECTED → CLOUD_EXECUTOR_PROCESS_FAILED）。本轮复核 `mohen-d00-authority`/`mohen-gate-signer` 线上响应仍为旧版，现有 Vercel 令牌对两个项目仍 404/403，无部署权。主站READY不能证明两服务已更新。
+**当前唯一主施工Batch = Batch-02｜迁移来源、运行身份与数据库权限。** Batch-01 已按原卡整卡准出（提交 `1eacfd32`，部署 `mohen-agent-2-0-fh7pcq6mc-napoles1`，证据见 progress 2026-12-23 回执与 `STC06_BATCH01_*` / `STC06_BATCH01_RESUME_R2_*` / `STC06_BATCH01_RECONCILE_*` / `STC06_G702_PROD_READONLY_*` JSON）。Batch-06 的 D00 动态令牌 403 及独立服务部署权限问题保留在 Batch-06 原卡（项目 `ca12b00c…`/任务 `0b287f41…`/run `d7e37393…`），尚未到达该卡，不构成 Batch-02 当前阻断。
 
 **本轮增量（Batch-12 / Batch-17，提交 `ac59c1b9`，生产部署 `mohen-agent-2-0-eu6rzartg-napoles1`）：** ① WAT-010 慢恢复竞态已修：恢复 GET 晚于手动切章时保留用户所选章节并如实提示（`decideWatchRestore`），生产 Playwright/Chromium 复验（延迟 3.5s GET + 先点第 3 章）通过，`已保留你刚选择的章节`，并保存 `playhead=2/row_version=13`；② PER-022/PER-023 范围闭合：P-03 六表（兴趣主题/候选/关系、Resume、旅程、领域事件）纳入导出类别 `personal_experience`、删除预览计数与受控删除函数（迁移 `20261222170000`，新增 skip 类别 `EXPERIENCE`，事件触发器仅在受控删除上下文放行本人 DELETE）；隔离库 8/8 PASS、写前备份还原演练 `PRE_P03_ED` PASS（152 表、dump SHA256 `9ebb453b…`）、生产迁移已应用并回读、生产只读预览核验 PASS。阶段C未准出，D00 外部阻断保持；其余 §3 项继续按原卡推进。
 
@@ -16,18 +16,17 @@
 
 ## 当前唯一主施工Batch
 
-**Batch-01｜对象授权与两组受限操作。** Batch-00仅完成一次性差异同步，按现有状态记录视为已完成。Batch-01至Batch-20均不得因历史上曾有局部代码实现、生产验证或跨卡施工记录而推定整卡准出；当前重新按唯一顺序逐卡收口。
+**Batch-01｜对象授权与两组受限操作：整卡准出（2026-12-23）。** 五入口（beat-order、submissions、status、events、resume）逐请求按对象 Owner + ACTIVE 项目 + 精确修订/任务绑定；新增用户 PAUSE/STOP 入口与真实 ResearchEvent 时间线；production GET 同步收紧为 Owner-only。同主允许、异主 Operator（旧 roles[] 含 operator+reviewer）、撤权（项目停用）、错修订/旧版本/非法排序拒绝、无资格不能投稿、暂停从原检查点恢复一次、重试不重复执行、未知回执先对账均由隔离单测与生产真实 HTTP 证明；WP-G7-02 仅核证并保留六项第 6 类生产证据 HOLD。证据：提交 `1eacfd32`，progress 2026-12-23 回执，`tasks/results/MAB/STC06_BATCH01_PROD_VERIFY_20261222.json`、`STC06_BATCH01_RESUME_R2_PROD_VERIFY_20261222.json`、`STC06_BATCH01_RECONCILE_PROD_VERIFY_20261222.json`、`STC06_G702_PROD_READONLY_VERIFY_20261222.json`。遗留限制（不阻断本卡）：未做生产断连注入；生产无 Membership/Grant 与请求级岗位切换机制；排序 UI/预检界面语义归 Batch-08。
 
-此前Batch-12、Batch-17已有的局部实现、迁移、测试及生产证据全部保留，作为未来推进到对应Batch时的可继承成果；它们不代表Batch-12或Batch-17整卡准出，也不授权当前继续施工这些卡。Batch-06的D00动态令牌403及独立服务部署权限问题保留在Batch-06原卡，尚未到达该卡，不构成Batch-01当前施工阻断。
+**下一张唯一允许启动的卡：Batch-02｜迁移来源、运行身份与数据库权限。** Batch-00 已完成一次性差异同步，Batch-03 至 Batch-20 不得因历史局部实现或证据推定整卡准出，必须按 README 固定顺序逐卡收口。既有 Batch-12、Batch-17 局部实现、迁移、测试与生产证据保留为可继承成果，但不代表这些卡整卡准出，也不授权跨卡施工。Batch-06 的 D00 动态令牌 403 及独立服务部署权限问题保留在 Batch-06 原卡，尚未到达，不构成 Batch-02 当前阻断。
 
 ## 下一动作
 
-1. 从Batch-01开始，按[01原卡](tasks/results/MAB/STC-06/Batch-01.md)逐项核验五个受限入口、主体与岗位、Grant、暂停/恢复、幂等和跨项目隔离。
-2. 先继承已有guardRoute、getSession及岗位判断实现和原复核证据；对原卡标记HOLD或PASS_WITH_LIMITATIONS的施工承接项，逐项核当前实际差额。拒绝路径通过不能替代同主体合法允许的正向证据。
-3. 只完成Batch-01范围内的实现、测试、授权内验证及证据回执。若本卡适用必验项存在真实阻断，完成本卡其他可执行动作后停止全部后续Batch施工；不得转做Batch-02或任何其他卡。
-4. Batch-01按原卡全部适用条件正式整卡准出后，下一张唯一允许启动的卡为Batch-02。后续严格按README及PLAN固定顺序逐卡推进。
+1. 读取 `tasks/results/MAB/STC-06/Batch-02.md` 与其 WP 原件/复核（G7-01 迁移来源、G7-03 RLS/GRANT/Policy/函数 ACL、G7-05 运行连接身份及卡内其他主责），先继承已有迁移账、RLS/GRANT 对齐证据与 2026-12-22 生产只读实测，再逐项核对当前差额。
+2. 只完成 Batch-02 范围内的实现、测试、授权内验证及证据回执；若本卡适用必验项存在真实阻断，完成卡内其他可执行动作后立即停止全部后续 Batch 施工，不得跳卡。
+3. Batch-02 整卡准出后，下一张唯一允许卡为 Batch-03（原件恢复与发布包检查）；后续严格按 README 与 PLAN 固定顺序推进。
 
-**历史断点纠正：** 此前CURRENT曾将Batch-06写为当前施工卡，是沿用历史跨Batch施工断点；该状态不符合本轮刚确立的“除00外逐卡完成、逐卡准出”组织方式，现已纠正为Batch-01。Batch-06不得再被当作当前施工入口。
+**历史断点纠正：** 此前 CURRENT 曾将 Batch-06 写为当前施工卡，是沿用历史跨 Batch 施工断点；已按「除 00 外逐卡完成、逐卡准出」纠正为按唯一顺序推进（现为 Batch-02）。Batch-06 不得再被当作当前施工入口。
 
 ## 可继承证据与未通过范围
 

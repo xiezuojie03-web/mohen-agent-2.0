@@ -1,0 +1,119 @@
+{
+ "verifiedAt": "2026-12-22T16:01:11.000Z",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "task": "264f3b0f-a060-4b3e-b758-cfb232674ba0",
+ "checks": [
+  {
+   "name": "部署 READY",
+   "pass": true,
+   "detail": {
+    "id": "dpl_FQJUz8hMtXraYBHkDYfKcePkS72V",
+    "url": "mohen-agent-2-0-fh7pcq6mc-napoles1.vercel.app",
+    "readyState": "READY",
+    "commitSha": "1eacfd32251c011a4745034e93a372be479859d0"
+   }
+  },
+  {
+   "name": "QA 登录 200",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "测试任务为 QA 的 hold 任务、无 userState、未被标记对账、预算 0/16",
+   "pass": true,
+   "detail": {
+    "status": "hold",
+    "checkpoint_md5": "b4d8a7e20e07c102072fb678ec2b1ec8",
+    "user_state": null,
+    "hold_reason": "research_prerequisites",
+    "retry_rec": "false",
+    "spent": "0",
+    "ceiling": "16",
+    "events": 4
+   }
+  },
+  {
+   "name": "临时置入 retry_requires_reconciliation=true（仅 QA 测试任务检查点）",
+   "pass": true,
+   "detail": {
+    "status": "hold",
+    "checkpoint_md5": "3e346308236b40d18728aa5ac7d8cda4",
+    "user_state": null,
+    "hold_reason": "research_prerequisites",
+    "retry_rec": "true",
+    "spent": "0",
+    "ceiling": "16",
+    "events": 4
+   }
+  },
+  {
+   "name": "上轮费用/回执未知时续跑被拒 409 reconciliation_required、private no-store，不触发外部调用/预算/事件/状态变化",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 409,
+     "ok": false,
+     "reason": "reconciliation_required",
+     "user_state": null,
+     "replayed": null,
+     "cacheControl": "private, no-store"
+    },
+    "before": {
+     "status": "hold",
+     "checkpoint_md5": "3e346308236b40d18728aa5ac7d8cda4",
+     "user_state": null,
+     "hold_reason": "research_prerequisites",
+     "retry_rec": "true",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 4
+    },
+    "after": {
+     "status": "hold",
+     "checkpoint_md5": "3e346308236b40d18728aa5ac7d8cda4",
+     "user_state": null,
+     "hold_reason": "research_prerequisites",
+     "retry_rec": "true",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 4
+    }
+   }
+  },
+  {
+   "name": "还原：原检查点逐字节恢复（retry_requires_reconciliation=false，status=hold，预算 0，无 userState）",
+   "pass": true,
+   "detail": {
+    "status": "hold",
+    "checkpoint_md5": "b4d8a7e20e07c102072fb678ec2b1ec8",
+    "user_state": null,
+    "hold_reason": "research_prerequisites",
+    "retry_rec": "false",
+    "spent": "0",
+    "ceiling": "16",
+    "events": 4
+   }
+  }
+ ],
+ "deployment": {
+  "id": "dpl_FQJUz8hMtXraYBHkDYfKcePkS72V",
+  "url": "mohen-agent-2-0-fh7pcq6mc-napoles1.vercel.app",
+  "readyState": "READY",
+  "commitSha": "1eacfd32251c011a4745034e93a372be479859d0"
+ },
+ "restored": {
+  "status": "hold",
+  "checkpoint_md5": "b4d8a7e20e07c102072fb678ec2b1ec8",
+  "user_state": null,
+  "hold_reason": "research_prerequisites",
+  "retry_rec": "false",
+  "spent": "0",
+  "ceiling": "16",
+  "events": 4
+ },
+ "allPass": true,
+ "passedChecks": 6,
+ "totalChecks": 6
+}

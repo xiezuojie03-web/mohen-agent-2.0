@@ -1,0 +1,563 @@
+{
+ "verifiedAt": "2026-12-22T15:56:18.362Z",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "wp": "WP-G7-02",
+ "nature": "仅核生产证据（第6类生产证据HOLD）；不新增工程整改，不改变六项能力分类",
+ "abilities": [
+  "GL-014",
+  "ADM-018",
+  "ADM-021",
+  "ADM-030",
+  "XWK-014",
+  "XWK-016"
+ ],
+ "policy": "308策略表 V0.2：六项均为第6类生产证据HOLD，步骤1.4不准入A/B/C工程整改（继承REV-G7-02-01至06）",
+ "deployment": {
+  "id": "dpl_FQJUz8hMtXraYBHkDYfKcePkS72V",
+  "url": "mohen-agent-2-0-fh7pcq6mc-napoles1.vercel.app",
+  "alias": [
+   "mohen-agent-2-0.vercel.app",
+   "mohen-agent-2-0-napoles1.vercel.app"
+  ],
+  "readyState": "READY",
+  "target": "production",
+  "commitSha": "1eacfd32251c011a4745034e93a372be479859d0",
+  "commitRef": "main"
+ },
+ "productionIdentity": {
+  "principals": [
+   {
+    "principal_status": "ACTIVE",
+    "n": 4
+   }
+  ],
+  "principal_accounts": [
+   {
+    "link_status": "VERIFIED",
+    "is_primary": true,
+    "n": 4
+   }
+  ],
+  "project_memberships_total": 0,
+  "governance_grants_total": 0,
+  "access_requests_total": 0,
+  "access_events_total": 0,
+  "invites_total": 0,
+  "users_roles": [
+   {
+    "roles": "member",
+    "status": "active",
+    "n": 1
+   },
+   {
+    "roles": "member",
+    "status": "disabled",
+    "n": 6
+   },
+   {
+    "roles": "member|creator|operator|reviewer",
+    "status": "active",
+    "n": 2
+   },
+   {
+    "roles": "member|operator|reviewer",
+    "status": "active",
+    "n": 1
+   },
+   {
+    "roles": "reviewer",
+    "status": "active",
+    "n": 1
+   }
+  ],
+  "active_accounts": [
+   {
+    "user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+    "email": "20195689@qq.com",
+    "roles": "member|creator|operator|reviewer",
+    "status": "active"
+   },
+   {
+    "user_id": "b0a11000-0000-4000-8000-0000000000a1",
+    "email": "machine-reviewer@mohen.local",
+    "roles": "reviewer",
+    "status": "active"
+   },
+   {
+    "user_id": "40942627-33b9-41d3-bc86-8fa73eba7a0f",
+    "email": "qa.agent@mohen.test",
+    "roles": "member",
+    "status": "active"
+   },
+   {
+    "user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a",
+    "email": "stc06.peer@mohen.test",
+    "roles": "member|operator|reviewer",
+    "status": "active"
+   },
+   {
+    "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "email": "stc06.qa@mohen.test",
+    "roles": "member|creator|operator|reviewer",
+    "status": "active"
+   }
+  ],
+  "principal_links": [
+   {
+    "principal_id": "af87e60e-665c-467f-a299-52fef133880f",
+    "account_user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+    "email": "20195689@qq.com",
+    "link_status": "VERIFIED",
+    "principal_status": "ACTIVE"
+   },
+   {
+    "principal_id": "3c807cee-e428-4ed7-a3a9-b13fbccc216c",
+    "account_user_id": "40942627-33b9-41d3-bc86-8fa73eba7a0f",
+    "email": "qa.agent@mohen.test",
+    "link_status": "VERIFIED",
+    "principal_status": "ACTIVE"
+   },
+   {
+    "principal_id": "a60ed09e-379c-4ca4-8f73-5d1a851f33bf",
+    "account_user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a",
+    "email": "stc06.peer@mohen.test",
+    "link_status": "VERIFIED",
+    "principal_status": "ACTIVE"
+   },
+   {
+    "principal_id": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff",
+    "account_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "email": "stc06.qa@mohen.test",
+    "link_status": "VERIFIED",
+    "principal_status": "ACTIVE"
+   }
+  ],
+  "reviewer_bindings": [
+   {
+    "reviewer_user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+    "email": "20195689@qq.com",
+    "user_roles": "member|creator|operator|reviewer",
+    "bindings": 27,
+    "active_current": 21,
+    "expired": 6
+   },
+   {
+    "reviewer_user_id": "b0a11000-0000-4000-8000-0000000000a1",
+    "email": "machine-reviewer@mohen.local",
+    "user_roles": "reviewer",
+    "bindings": 29,
+    "active_current": 15,
+    "expired": 14
+   }
+  ],
+  "reviewer_bindings_by_gate": [
+   {
+    "gate_code": "G0",
+    "active": true,
+    "expired": false,
+    "n": 4,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G0",
+    "active": true,
+    "expired": true,
+    "n": 4,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G1",
+    "active": true,
+    "expired": false,
+    "n": 4,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G1",
+    "active": true,
+    "expired": true,
+    "n": 4,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G2",
+    "active": true,
+    "expired": false,
+    "n": 4,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G2",
+    "active": true,
+    "expired": true,
+    "n": 3,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G3",
+    "active": true,
+    "expired": false,
+    "n": 7,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G3",
+    "active": true,
+    "expired": true,
+    "n": 3,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G4",
+    "active": true,
+    "expired": false,
+    "n": 9,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G4",
+    "active": true,
+    "expired": true,
+    "n": 3,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G5",
+    "active": true,
+    "expired": false,
+    "n": 8,
+    "reviewers": 2
+   },
+   {
+    "gate_code": "G5",
+    "active": true,
+    "expired": true,
+    "n": 3,
+    "reviewers": 2
+   }
+  ],
+  "service_credentials": [
+   {
+    "capability": "consume",
+    "revoked": false,
+    "expired": false,
+    "n": 1,
+    "db_identities": 1
+   },
+   {
+    "capability": "consume",
+    "revoked": false,
+    "expired": true,
+    "n": 7,
+    "db_identities": 2
+   },
+   {
+    "capability": "consume",
+    "revoked": true,
+    "expired": false,
+    "n": 1,
+    "db_identities": 1
+   },
+   {
+    "capability": "consume",
+    "revoked": true,
+    "expired": true,
+    "n": 5,
+    "db_identities": 3
+   }
+  ],
+  "helper_session": {
+   "current_user": "postgres",
+   "session_user": "postgres",
+   "current_database": "postgres",
+   "is_super": false,
+   "bypass_rls": true
+  },
+  "mohen_roles": [
+   {
+    "rolname": "mohen_app",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+   },
+   {
+    "rolname": "mohen_app_runtime",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+   },
+   {
+    "rolname": "mohen_d00_authority_login",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": true
+   },
+   {
+    "rolname": "mohen_d00_gate_reader_login",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": true
+   },
+   {
+    "rolname": "mohen_d00_grant_journal",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+   },
+   {
+    "rolname": "mohen_d01_attestor_login",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": true
+   },
+   {
+    "rolname": "mohen_d01_authority_login",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": true
+   },
+   {
+    "rolname": "mohen_editorial_operator",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+   },
+   {
+    "rolname": "mohen_execution_authority",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+   },
+   {
+    "rolname": "mohen_gate_authority",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+   },
+   {
+    "rolname": "mohen_gate_reader",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+   },
+   {
+    "rolname": "mohen_gate_signer",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+   },
+   {
+    "rolname": "mohen_gate_signer_m5_machine",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": true
+   },
+   {
+    "rolname": "mohen_m5_producer_login",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": true
+   },
+   {
+    "rolname": "mohen_m5_worker_login",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": true
+   },
+   {
+    "rolname": "mohen_private_worker",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+   },
+   {
+    "rolname": "mohen_producer",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": false
+   },
+   {
+    "rolname": "mohen_runner_reader_v2",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "rolcanlogin": true
+   }
+  ]
+ },
+ "codeBlobsAtHead": {
+  "apps/web/lib/auth.ts": "1d774d82cbe3fd8919125783f417d4663281b5f8",
+  "apps/web/lib/session.ts": "abecfa1bef76245add5c7f6d3721de6f92a04e73",
+  "apps/web/lib/ownership.ts": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb",
+  "apps/web/lib/guard.ts": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d",
+  "apps/web/lib/admin-access-governance.ts": "69d654e71795ef93885436f5cdea6a91849554fe",
+  "apps/web/app/api/admin/access-governance/route.ts": "6554733091dda93908a6226344f96dd581950d22",
+  "apps/web/app/api/admin/users/route.ts": "4131fd45574a4e91d9c8c84fc8696cc11ab27d98",
+  "packages/data-access/src/producer-identity.mjs": "623521feb2acf4921f70a9cd6cc380d858c0069a",
+  "apps/web/lib/studio-object-authorization.ts": "6a7198c0dcde5f48d61b3f734b39416e6a4c2874"
+ },
+ "directCodeFacts": [
+  "SessionPayload.r 仍为签发时写入的 roles[] 静态数组；无请求级 ActiveRole/RoleContext",
+  "isOperatorSession/isReviewerSession 按 roles[] 标签判断；canAccess 仍为 owner===uid || isOperator",
+  "guardRoute 默认 ownerOnly=false 走 Operator 旁路；Batch-01 五入口(beat-order/submissions/status/events/resume)+pause/stop/production GET 已显式 ownerOnly/绑定范围",
+  "admin-access-governance 仅含读取/审批/撤销/邀请/请求，无 GovernanceGrant 签发与 ProjectMembership 创建函数",
+  "producer-identity.mjs 仅为运行身份断言代码，不证明 Vercel 实际数据库连接身份"
+ ],
+ "productionObservations": {
+  "accountsWithOperatorReviewerTags": [
+   {
+    "user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+    "email": "20195689@qq.com",
+    "roles": "member|creator|operator|reviewer",
+    "status": "active"
+   },
+   {
+    "user_id": "b0a11000-0000-4000-8000-0000000000a1",
+    "email": "machine-reviewer@mohen.local",
+    "roles": "reviewer",
+    "status": "active"
+   },
+   {
+    "user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a",
+    "email": "stc06.peer@mohen.test",
+    "roles": "member|operator|reviewer",
+    "status": "active"
+   },
+   {
+    "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "email": "stc06.qa@mohen.test",
+    "roles": "member|creator|operator|reviewer",
+    "status": "active"
+   }
+  ],
+  "principals": "4 ACTIVE，均 VERIFIED 主账户链接",
+  "projectMemberships": 0,
+  "governanceGrants": 0,
+  "accessRequests": 0,
+  "accessEvents": 0,
+  "invites": 0,
+  "reviewerBindings": "56 行，均 active=true；按 valid_until 判 20 行已过期（当前有效 36 行）；绑定评审主体 2 个（Owner 账户 20195689@qq.com 与 machine-reviewer@mohen.local）",
+  "serviceCredentials": "14 行 capability=consume；未撤销 8、已撤销 6；未过期 2、已过期 12；当前有效 1",
+  "helperDbSession": {
+   "current_user": "postgres",
+   "session_user": "postgres",
+   "current_database": "postgres",
+   "is_super": false,
+   "bypass_rls": true
+  },
+  "helperDbSessionNote": "该行为本地只读助手经 DATABASE_URL 的会话（postgres），不代表 Vercel 运行时连接身份；运行时连接身份未在本次只读查询中验证",
+  "roleSwitch": "生产无请求级岗位切换/ActiveRole 机制；roles[] 在登录签发时整体生效。旧 roles[] 的 operator+reviewer 标签在 Batch-01 五入口已不再授予跨 Owner 访问"
+ },
+ "fiveEntryAuthorizationEvidence": {
+  "foreignOperatorTaskEntry": {
+   "status": {
+    "status": 403,
+    "ok": false,
+    "reason": "forbidden",
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "private, no-store"
+   },
+   "events": {
+    "status": 403,
+    "ok": false,
+    "reason": "forbidden",
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "public, max-age=0, must-revalidate"
+   },
+   "production": {
+    "status": 403,
+    "ok": false,
+    "reason": "forbidden",
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "public, max-age=0, must-revalidate"
+   },
+   "resume": {
+    "status": 403,
+    "ok": false,
+    "reason": "forbidden",
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "public, max-age=0, must-revalidate"
+   },
+   "pause": {
+    "status": 403,
+    "ok": false,
+    "reason": "forbidden",
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "public, max-age=0, must-revalidate"
+   },
+   "stop": {
+    "status": 403,
+    "ok": false,
+    "reason": "forbidden",
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "public, max-age=0, must-revalidate"
+   },
+   "after": {
+    "status": "hold",
+    "checkpoint_md5": "53ae1bef10285d2c11025ddc792a2e56",
+    "user_state": null,
+    "hold_reason": "research_prerequisites",
+    "spent": "0",
+    "ceiling": "16",
+    "events": 4
+   }
+  },
+  "foreignOperatorWorkEntry": {
+   "beat": {
+    "status": 403,
+    "ok": false,
+    "reason": "forbidden",
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "public, max-age=0, must-revalidate"
+   },
+   "submission": {
+    "status": 403,
+    "ok": false,
+    "reason": "forbidden",
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "public, max-age=0, must-revalidate"
+   },
+   "before": {
+    "n": 14,
+    "max_rev": 14,
+    "digest": "aab856dbf1ff30032bd7ed4997821f49"
+   },
+   "after": {
+    "n": 14,
+    "max_rev": 14,
+    "digest": "aab856dbf1ff30032bd7ed4997821f49"
+   }
+  },
+  "qaVsAnotherOwnerTask": {
+   "status": {
+    "status": 403,
+    "ok": false,
+    "reason": "forbidden",
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "private, no-store"
+   },
+   "events": {
+    "status": 403,
+    "ok": false,
+    "reason": "forbidden",
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "public, max-age=0, must-revalidate"
+   }
+  }
+ },
+ "limitations": [
+  "未实现/未验证请求级 ActiveRole：同账户切换岗位不能继承上一请求权限在缺少岗位切换机制的前提下无法正向验证（记为生产缺证，保留第6类HOLD）",
+  "生产无 ProjectMembership/GovernanceGrant/AccessRequest/AccessEvent/Invite 行，因此撤权/授权范围正向无法在真实 Grant 上验证；仅以项目 lifecycle=ARCHIVED 作为撤权等价负例",
+  "Vercel 实际数据库运行连接身份未由只读 SQL 直接取证（仅列 pg_roles 属性与本地助手会话）",
+  "ReviewerBinding/ServiceCredential 仅聚合统计，不验证单个凭证使用情况"
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "verifiedAt": "2026-12-22T15:59:13.132Z",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "task": "3e4a3b37-e52e-4aef-8d5b-2d70672f1a36",
+ "note": "修正首轮脚本事件计数口径（成功续跑追加 resumed + research_done 共 +2）后的独立二次验证；首轮原始证据见 STC06_BATCH01_PROD_VERIFY_20261222.json",
+ "checks": [
+  {
+   "name": "部署 READY 且 commit=1eacfd32 前缀一致",
+   "pass": true,
+   "detail": {
+    "id": "dpl_FQJUz8hMtXraYBHkDYfKcePkS72V",
+    "url": "mohen-agent-2-0-fh7pcq6mc-napoles1.vercel.app",
+    "readyState": "READY",
+    "commitSha": "1eacfd32251c011a4745034e93a372be479859d0",
+    "commitRef": "main"
+   }
+  },
+  {
+   "name": "QA 登录 200",
+   "pass": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  {
+   "name": "第二验证任务当前为 QA 的 hold 任务（userState=null，预算 0/16，历史事件保留）",
+   "pass": true,
+   "detail": {
+    "status": "hold",
+    "checkpoint_md5": "53ae1bef10285d2c11025ddc792a2e56",
+    "user_state": null,
+    "hold_reason": "research_prerequisites",
+    "spent": "0",
+    "ceiling": "16",
+    "events": 4
+   }
+  },
+  {
+   "name": "QA 读取 status 200（private, no-store，user_state=null）",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "ok": true,
+    "reason": null,
+    "user_state": null,
+    "replayed": null,
+    "cacheControl": "private, no-store"
+   }
+  },
+  {
+   "name": "暂停 200：user_state=PAUSED、replayed=false、事件 +1、status 仍 hold、预算不变",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 200,
+     "ok": true,
+     "reason": null,
+     "user_state": "PAUSED",
+     "replayed": false,
+     "cacheControl": "private, no-store"
+    },
+    "before": {
+     "status": "hold",
+     "checkpoint_md5": "53ae1bef10285d2c11025ddc792a2e56",
+     "user_state": null,
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 4
+    },
+    "after": {
+     "status": "hold",
+     "checkpoint_md5": "c7f491ac7b19d4b86c1e963dd2b288d2",
+     "user_state": "PAUSED",
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 5
+    }
+   }
+  },
+  {
+   "name": "重复暂停幂等：replayed=true，检查点与事件数不变",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 200,
+     "ok": true,
+     "reason": null,
+     "user_state": "PAUSED",
+     "replayed": true,
+     "cacheControl": "private, no-store"
+    },
+    "after": {
+     "status": "hold",
+     "checkpoint_md5": "c7f491ac7b19d4b86c1e963dd2b288d2",
+     "user_state": "PAUSED",
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 5
+    }
+   }
+  },
+  {
+   "name": "暂停后 status.user_state=PAUSED 且 next_allowed_actions=[return_anchor]；events 含 user_paused 且历史事件完整",
+   "pass": true,
+   "detail": {
+    "user_state": "PAUSED",
+    "next_allowed_actions": [
+     "return_anchor"
+    ],
+    "events": [
+     {
+      "stage": "studio",
+      "event": "task_created",
+      "at": "2026-12-09 03:50:30.878749+00"
+     },
+     {
+      "stage": "studio",
+      "event": "brief_asset_saved",
+      "at": "2026-12-09 03:50:34.024503+00"
+     },
+     {
+      "stage": "D04",
+      "event": "research_started",
+      "at": "2026-12-09 03:50:34.247131+00"
+     },
+     {
+      "stage": "research",
+      "event": "prerequisites_hold",
+      "at": "2026-12-09 03:50:34.917573+00"
+     },
+     {
+      "stage": "studio",
+      "event": "user_paused",
+      "at": "2026-12-22 15:59:23.299663+00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "暂停后真实续跑一次：200 或明确 hold；清除 userState；追加 resumed（成功再追加 research_done，共 +2）；预算不超过原 ceiling",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 200,
+     "ok": true,
+     "reason": null,
+     "cacheControl": "private, no-store"
+    },
+    "beforeResume": {
+     "status": "hold",
+     "checkpoint_md5": "c7f491ac7b19d4b86c1e963dd2b288d2",
+     "user_state": "PAUSED",
+     "hold_reason": "research_prerequisites",
+     "spent": "0",
+     "ceiling": "16",
+     "events": 5
+    },
+    "afterResume": {
+     "status": "done",
+     "checkpoint_md5": "eda8983c07a7c317b6515f8dae92c655",
+     "user_state": null,
+     "hold_reason": null,
+     "spent": "4",
+     "ceiling": "16",
+     "events": 7
+    },
+    "resumedEvent": {
+     "stage": "D04",
+     "event": "resumed",
+     "at": "2026-12-22 15:59:30.196964+00"
+    },
+    "doneEvent": {
+     "stage": "D04",
+     "event": "research_done",
+     "at": "2026-12-22 15:59:54.1704+00"
+    },
+    "eventsAfter": [
+     {
+      "stage": "studio",
+      "event": "task_created",
+      "at": "2026-12-09 03:50:30.878749+00"
+     },
+     {
+      "stage": "studio",
+      "event": "brief_asset_saved",
+      "at": "2026-12-09 03:50:34.024503+00"
+     },
+     {
+      "stage": "D04",
+      "event": "research_started",
+      "at": "2026-12-09 03:50:34.247131+00"
+     },
+     {
+      "stage": "research",
+      "event": "prerequisites_hold",
+      "at": "2026-12-09 03:50:34.917573+00"
+     },
+     {
+      "stage": "studio",
+      "event": "user_paused",
+      "at": "2026-12-22 15:59:23.299663+00"
+     },
+     {
+      "stage": "D04",
+      "event": "resumed",
+      "at": "2026-12-22 15:59:30.196964+00"
+     },
+     {
+      "stage": "D04",
+      "event": "research_done",
+      "at": "2026-12-22 15:59:54.1704+00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "恢复成功后立即重试被拒 409，检查点/预算/事件数完全不变（不重复执行、不重复计费）",
+   "pass": true,
+   "detail": {
+    "response": {
+     "status": 409,
+     "reason": "not_hold"
+    },
+    "beforeRetry": {
+     "status": "done",
+     "checkpoint_md5": "eda8983c07a7c317b6515f8dae92c655",
+     "user_state": null,
+     "hold_reason": null,
+     "spent": "4",
+     "ceiling": "16",
+     "events": 7
+    },
+    "afterRetry": {
+     "status": "done",
+     "checkpoint_md5": "eda8983c07a7c317b6515f8dae92c655",
+     "user_state": null,
+     "hold_reason": null,
+     "spent": "4",
+     "ceiling": "16",
+     "events": 7
+    }
+   }
+  },
+  {
+   "name": "续跑后 status 与数据库一致（status=done 或 hold，user_state=null）",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "task_status": "done",
+    "user_state": null
+   }
+  }
+ ],
+ "deployment": {
+  "id": "dpl_FQJUz8hMtXraYBHkDYfKcePkS72V",
+  "url": "mohen-agent-2-0-fh7pcq6mc-napoles1.vercel.app",
+  "readyState": "READY",
+  "commitSha": "1eacfd32251c011a4745034e93a372be479859d0",
+  "commitRef": "main"
+ },
+ "allPass": true,
+ "passedChecks": 10,
+ "totalChecks": 10
+}
