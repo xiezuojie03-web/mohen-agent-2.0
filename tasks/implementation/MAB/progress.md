@@ -1150,3 +1150,98 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 复跑单测：`npx vitest run --config vitest.unit.config.ts` 10 文件（`stc06-g11-interest-journey-hold`、`stc06-g12-export-delete-hold`、`stc06-g17-watch-progress-resume-hold`、`stc06-g19-watch-bidirectional-hold`、`stc06-g18-cross-workface-hold`、`stc06-g20-wave6-personal`、`stc04-personal-behavior-contract`、`stc04-personal-grant`、`stc04-personal-objects`、`stc06-g1-owner-boundary`）**64 tests PASS**。
 - 波次6准出：**准出（含对象级限制）**——唯一 Host 跨面保持与 Live 诚实边界、个人授权摘要与札记 Live 编辑/跨用户拒绝生产实测有效；Personal 其余能力按合同对象级 HOLD 登记（解除条件：Owner 签认 MOH-005/§11.7.13 具体范围并形成对应服务合同后本地实施；Runtime 事件接线获 P1-02/E-04 授权；WATCH 个人行为与 Resume 准入另由原责任链处理），不扩大为全局停工。
 - 下一动作：波次7（全平台集成与 Owner 验收准备；Batch-20 及全部适用卡、C-01—C-08、R-01—R-13、40 项 Mapping、R4 可访问性）。
+
+### 波次7·全平台集成与Owner验收准备（Batch-20及全部适用卡、C-01—C-08、R-01—R-13、40项Mapping、R4可访问性）
+
+- 依据/读取：REMEDIATION §4 波次7「用同一组获准测试身份、新测试项目和同一作品完成C-01—C-08正向/拒绝路径、R-01—R-13、40项Mapping适用核验及R4可访问性；形成完整证据包，具备Owner最终验收条件」及 §6「最终按原Batch-20……技术证据充分后提交Owner正式验收，不得提前标记阶段C关闭」；原卡 Batch-20（C-01—C-08、R-01—R-13、R4）；B3 §6.1（40项Mapping）、§7.1—§7.3、§11.10；复用同一组测试身份 QA `stc06.qa@mohen.test`、peer `stc06.peer@mohen.test`、测试项目 `b62fa88e-50ba-4fb2-adb0-e72ef6173fe4`、同一作品 `b7334ac0-aa67-46f3-ad09-763bfc17ed66`/修订2 `98030499-0a89-4176-b0a2-091b815543a8`；未调用 Provider、未写业务数据（仅 QA 测试身份登录会话与既有个人札记探针已在前批登记；本批生产只读+登录）、未改迁移账（仍52条）、未解除任何对象级 HOLD、凭据不回显。
+
+#### R4 实测发现与修复（提交 `a3b1a294`，部署 `mohen-agent-2-0-7u7e0qmh2-napoles1.vercel.app`，别名 `mohen-agent-2-0.vercel.app`）
+
+- **缺陷1（R-12/320px横向溢出）**：真实 Chromium 在 320×640 视口下 `/admin`（peer 登录，工作面板加载后）页面级横向溢出 33px（`documentElement.scrollWidth=353`）。根因：`AdminWorkbench.tsx` 中「负责人周视角」「统一治理任务投影」「五类复审变化」三张数据表未包入 `.admin__table-wrap`，表格最小内容宽度超出面板。修复：三处表格包裹 `.admin__table-wrap`（既有 overflow-x:auto 容器，不改结构语义）。
+- **缺陷2（R-12/移动触控目标）**：移动宽度（320/390）多个主控件高度不足 44px：全局壳 `.mo-nav__brand` 41×24、`.mo-nav__tool` 34×34；HOME `.mo-discovery__play` 42、`.mo-discovery__dock-btn` 35；STUDIO `.studio__head-btn` 38、`.studio__quiet-btn` 32 等；EXP `.r4-exp-tools` 控件 34；ADMIN `.admin__tool-link` 30。修复：`five-ui.css`/`studio.css`/`explore.css`/`admin.css` 在 `@media (max-width: 767px)` 下将导航工具、按钮/输入、暂停漫游、Studio 头按钮/安静按钮、EXP 工具按钮、Admin 工具链接触控高度提升至 44px（宽度按需 44px）。
+- 新增隔离单测 `tests/unit/stc06-g20-wave7-r4.test.ts`（3 tests：Admin 全部 7 张表均在 `.admin__table-wrap` 内、各样式移动端 44px 约束、reduced-motion/focus-visible 基线保留）。相关 5 文件 **25 tests PASS**；`pnpm --filter @mohen/web typecheck` PASS；`pnpm --filter @mohen/web build` PASS。`node .mohen/_deploy_prod.mjs` 部署 Ready 并验证别名已生效。
+
+#### 生产真实浏览器核验（`.mohen/_w7_a11y.mjs`、`_w7_recheck.mjs`、`_w7_cross.mjs`、`_w7_detail.mjs` 结果 JSON 均为 `.mohen/` 临时文件，不入库）
+
+- **修复后全量视口复测**（6 工作面 × 320/390/768/1440）：全部 200，console/page 错误 0，`.mohen-host` 恒 1；320/390 移动宽度下 HOME/EXP/WATCH/PERSONAL/ADMIN 主要交互控件 `<44px` 数量均为 0（STUDIO 320 仅剩 2 个行内文字链接「忘记密码？」「去注册」70×19/42×19，非核心控件；STUDIO 390 为 0），320 页面级 `overflowX` 全 0（ADMIN 修复前 33 → 修复后 0）。
+- **可访问性（修复前全量采样 + 修复后复测）**：6 工作面 × 6 视口（1440/1280/1024/768/390/320）交互控件均有可访问名称（unnamed=0）、图片缺失 alt=0、各面 h1=1、存在 aria-live/status/alert 区域（0—3 个/面）；键盘 Tab 8 次在 `/`、`/watch`、`/studio` 全部可见焦点环（8/8，focusVisible=true、在视口内）；`prefers-reduced-motion: reduce` 模拟下 `/`、`/explore`、`/watch` 运行中动画数均为 0、无自动滚动（scrollY=0）。
+- **残留限制（不伪造PASS）**：桌面/平板宽度（768/1440）全局顶栏链接/工具按钮仍为 28—36px（指针密度布局，低于 44px）；未运行读屏软件（NVDA/VoiceOver）实际朗读，仅 DOM 角色/名称/aria-live 与键盘/减少动态/视口实测；字号缩放 GL-018 依 B3 G-03「不在本包授权FE代码施工」保持 NOT_CONNECTED，未实现。以上登记为 R-12 对象级限制。
+
+#### C-01—C-08 连接核验（生产真实浏览器，同一作品/身份）
+
+| 连接 | 正向实测 | 拒绝/边界实测 | 结论 |
+|---|---|---|---|
+| C-01 HOME→EXP | EXP `from=home&topic=home-water-city&question=万安桥` 200，显示「来自首页「江河与城市」视角」，检索 `degraded:true`、命中0、如实空态 | Live HOME 正文链接 0（如实空态，无伪造卡），匿名/登录一致 | 目标端契约验证PASS；**Live源端（HOME逐卡→EXP链接）对象级HOLD**（同 H-01/G-02） |
+| C-02 HOME→WATCH | 精确 `work=b7334ac0…&revision=98030499…&from=admin&chapter=2` 200，显示目标作品标题与章节 | 不存在作品 `work=00000000-0000-4000-8000-000000000000&from=home` 200 显示「指定作品当前不可消费：该作品已被撤回、资格失效或尚未发布；系统已拒绝进入」，不把不存在作品当可消费对象（仅下方列出当前合格作品） | 目标端精确修订与拒绝路径PASS；**Live HOME→WATCH 策展链接对象级HOLD**（同 H-01/G-02） |
+| C-03 EXP↔WATCH | EXP `from=watch&...&return=<encode(/watch?work=…&chapter=2)>` 200，显示「起点：作品世界（WATCH）」，返回来处保留精确 `/watch?work=b7334ac0…&chapter=2` | WATCH 页「相关探索」按钮 disabled；无 Live WATCH↔EXP 双向 Receipt | 返回锚点保留PASS（同波次5）；**Live 双向自动/个人路径 NOT_CONNECTED/HOLD**（WAT-013/XWK-013 分类7；WP-G3-05） |
+| C-04 Studio→Admin→WATCH | WATCH 200 显示作品标题、章节，资格重验通过（波次3/4 已证同一作品/revision 自然语言→投稿→审核→发布→WATCH） | 波次4 已证撤回后 WATCH 拒绝、重发恢复、幂等、自审400、未裁决发布拒、display unknown 暂停；本轮不撤回唯一可消费作品 | **PASS（生产真实链，波次3/4/7 证据）**；继承 H-09 RLS 限制与字段级差距 |
+| C-05 WATCH↔Personal | WATCH 页含「个人收藏与继续」区，按钮「收藏」「札记」「继续体验」均 disabled，文案注明 H-09/H-10/H-14/H-15 未关闭；观看/停留不自动成兴趣或收藏 | 无活跃个人行为写入；本批未直写个人表 | **对象级HOLD / NOT_CONNECTED**（按原责任链） |
+| C-06 六面↔Host | 六工作面（HOME/EXP/STUDIO/WATCH/PERSONAL/ADMIN）直开均 1 个 `.mohen-host`；客户端切换 `/explore`→`/watch` 保持同一 Host 实例（DOM 标记保留）；wave6 已验证 `/studio` `/admin` 同样保持 | 匿名/跨面不会生成第二个 Host；Live 提交不发送、输入保留、无 `/api/mohen/*` 请求（波次6） | 单宿主结构PASS；**Live任务续接/断连恢复 NOT_CONNECTED**（P1-02/E-04；H-07/H-11） |
+| C-07 HOME→Studio | 无 Live HOME→Studio 入口（正文 Studio 链接0） | GL-013 ProductLevel 局部 HOLD 未解除 | **不接受验收/未接通**（原卡明示 GL-013 未清不启用） |
+| C-08 EXP→Studio | EXP 内容区无 `/studio` 链接（排除全局面包屑/导航）；Studio 无 EXP 接收 | 无 X-05/Envelope 伪交接 | **对象级HOLD / NOT_CONNECTED**（WP-G5-04；不新增第二真源） |
+
+#### R-01—R-13 回归结论（证据关联见上及前序波次 progress）
+
+- R-01 根壳/导航/Host/Footer/MobileNav 唯一：**生产浏览器核实**（六工作面 host=1、footer=1、mobileNav=1、globalFooter=1；header 语义在 Personal/Admin 为1、其余面内容含 GlobalNav 但非 `<header>` 元素，记为语义标签差异）。PASS_WITH_LIMIT。
+- R-02 Host 控制/状态/回执/断连降级：**诚实边界PASS（波次6）**；真实任务状态轴与回执未接通（H-07/H-11）→ PARTIAL/HOLD。
+- R-03 工作面职责与40项Mapping：见下表，40/40 逐项结果（多为限制性通过/对象HOLD），不将 HOLD 计为PASS。
+- R-04 对象/修订/锚点/恢复：精确works+revision加载与拒绝、EXP返回锚点编码保留实测；真实Checkpoint/恢复服务未接通（G-05/G-06）→ PARTIAL。
+- R-05 身份/成员/委托/撤权/跨Owner：波次1/4/6 生产实测匿名401、跨用户403/404、owner-only、自审400、撤回/重发幂等；H-09/H-10/H-14 仍 HOLD → PASS_WITH_LIMIT。
+- R-06 Studio真实原件/D-L-G/导演/修订/CAS：波次3 生产真实生产链（原件、外发同意、plan G5、work_revision G5、投稿快照、CAS 409）→ PASS_WITH_LIMIT（H-09 等继承）。
+- R-07 审核/独立Gate/审计/撤回/拒自审：波次4 生产真实链（peer 批准、自审400、撤回200、重复撤回幂等、审计记录）→ PASS_WITH_LIMIT。
+- R-08 WATCH 指针/G5/权利/消费者/范围/媒资重验：波次4 发布/WATCH/撤回/资格拒绝实测；本作品 media=0，私有媒资真实字节/错误哈希/越权动作级未触发（WAT-020）→ PASS_WITH_LIMIT。
+- R-09 API-081 进度与个人行为隔离：WATCH 收藏/札记/继续体验 disabled、无 API-081 写读；H-03—H-05/H-10/H-14/H-15 未关闭 → HOLD。
+- R-10 Candidate/路径/分支/UNKNOWN/恢复：EXP 关系 423、空间证据诚实缺口、降级只读；Live 会话/路径/分支持久化未实现（H-10/H-12）→ HOLD。
+- R-11 个人数据Grant/隐私/导出删除保留：波次6 生产验证 grants 默认DENY、Approve 503 HOLD、札记/收藏/标签/会话隔离；导出/删除与 MOH-005 待 Owner（§11.7.12/§11.7.13）→ PARTIAL/HOLD。
+- R-12 响应式/键盘/读屏/触屏/reduced-motion：**本轮真实 Chromium 实测通过范围**见上（6面×6视口、溢出0、焦点、键盘、减少动态、移动触控44px修复后达标、可访问名称/alt/aria-live）；残留：桌面/平板控控件 28—36px、无读屏软件、GL-018未授权 → PASS_WITH_LIMIT。
+- R-13 持久环境/HTTP/浏览器/Agent/Provider/CI：CI #225 28/28（隔离认证HTTP+Chromium）、生产 HTTP/Chromium 多批实测、备份还原哈希演练（wave4）、Provider 真实调用（波次3 Studio外发）、Agent Runtime 未接通 → PASS_WITH_LIMIT（不宣称 Agent Live/线上真人验收）。
+
+#### 40项Mapping适用核验（基于当前证据与仍生效HOLD；不把对象HOLD计为PASS）
+
+- G-01 根壳：限制性通过（波次7 六面壳唯一实测；H-16 读屏软件未跑）
+- G-02 HOME L5/G5读模型：**对象级HOLD**（Live 无合格投影，逐卡TypedRef未接）
+- G-03 导航/账户/页尾：限制性通过（波次6/7 响应式与账户状态；GL-018 字号缩放未授权未实现）
+- G-04 唯一Host：**HOLD**（单实例实测通过，Runtime 未接通 H-07/H-11）
+- G-05 ContextEnvelope/Receipt/Checkpoint：**HOLD**（仅类型/声明，Runtime 未接）
+- G-06 Token/可访问性：限制性通过（本批 R4 修复；读屏软件未跑）
+- G-07 GlobalSearch/Notification：限制性通过（既有 H-17 PASS/CLOSED 与隔离证据；全平台搜索回归仍 degraded）
+- H-01 HOME发现Feed：**HOLD**（Live 空态；D-02 DEFER）
+- H-02 漫游/返回锚点：部分通过（漫游/返回实测；多视图/推荐/附近未实现，D-02/H-11 HOLD）
+- X-01 EXP舞台/逐边证据：**HOLD**（关系详情423 fail-closed；H-13 未验证）
+- X-02 Candidate/Trail/Branch/Checkpoint：**HOLD**（仅部分会话模型；H-12）
+- X-03 EXP会话Owner-only：部分通过（Route owner-only 403实测；DB层隔离未证，H-10）
+- X-04 历史空间证据：部分通过（只读+缺口诚实；H-18 真实数据HOLD）
+- S-01 Studio五阶段/U0—U4：限制性通过（波次3真实链；S-01部分U0持久化细节继承H-08）
+- S-02 Project/Owner/Membership：**HOLD**（Membership/RLS H-02/H-09）
+- S-03 D/L/G生产链：限制性通过（波次3 真实链；生产RLS H-09 未关闭）
+- S-04 DirectorPlan/WorkRevision/CAS：限制性通过（波次3 CAS/快照实测；H-02/H-06/H-08/H-09 保留）
+- A-01 Admin八工作区：限制性通过（生产渲染/本轮320溢出修复；治理对象H-13未实现）
+- A-02 治理聚合对象：**HOLD**（H-13 NOT_IMPLEMENTED；H-09）
+- A-03 Owner/Reviewer/Gate：限制性通过（CAPABILITY §1.3 已证独立Gate；波次4 审核发布链）
+- A-04 ProductLevel/Membership/Invite：部分通过（邀请码UI/账户状态已有；GL-013/H-14/H-09 HOLD）
+- P-01 Personal Space五区/路由：限制性通过（生产 /personal Live 与个人对象接口200实测）
+- P-02 PersonalDataGrant真源/隐私：限制性通过（grants列表/事件/默认DENY/Approve 503实测；XWK-014/H-09/H-10 保留）
+- P-03 兴趣/Resume/Journey/收藏札记：部分通过（收藏/札记/标签/私有集合生产实测；兴趣/Resume/Journey 未实现 H-14/H-15）
+- W-01 WATCH策展/PublishedPointer/沉浸：限制性通过（生产发布消费与撤回实测；D-01/D-02 DEFER）
+- W-02 观看进度/API-081：**HOLD**（H-03—H-05；按钮禁用实测）
+- W-03 watch_sessions迁移/RLS/孤儿：**HOLD**（H-04/H-05；迁移未应用）
+- W-04 私有媒资代理/权利：**HOLD/NOT_VERIFIED**（本作品media=0，动作级未触发；云端Storage还原未证）
+- W-05 WATCH个人行为：**HOLD**（按钮disabled，服务未接 H-14/H-15）
+- C-01 HOME→EXP：目标端部分通过；Live源端 **HOLD**
+- C-02 HOME→WATCH：目标端限制性通过；Live源端 **HOLD**
+- C-03 EXP↔WATCH：返回锚点通过；Live双向 **HOLD/NOT_CONNECTED**
+- C-04 Studio→Admin→WATCH：**限制性通过**（波次3/4/7 生产真实链）
+- C-05 WATCH↔Personal：**HOLD**（C-05 DEFER）
+- C-06 六面↔Host：单实例通过；Live任务链 **HOLD/NOT_CONNECTED**
+- M5-01 D/L/G→发布消费链：限制性通过（波次3/4 同一真实作品）；H-09 保留
+- M5-02 Agent+Provider双主体：部分通过（波次3真实外发）；Host Agent Runtime H-07 HOLD
+- M5-03 H1/H2/H3与19组件：部分通过（本批可访问性/布局实测；H-08/H-16 全量未关）
+- AUTH-01 Session/Principal/Account/Owner/Project/Membership：限制性通过（生产登录/匿名/跨用户/owner-only实测；H-09/H-10/H-14 保留）
+- AUTH-02 私有Schema/RLS/migration/API-081安全：**HOLD**（H-02/H-04/H-09/H-10 未关闭）
+
+#### 波次7准出与阶段C
+
+- 本批产出：全平台集成验收准备证据包（同一测试身份/项目/作品、生产部署 `mohen-agent-2-0-7u7e0qmh2-napoles1`、提交 `a3b1a294`；R4 真实浏览器实测与两处修复；C-01—C-08/R-01—R-13/40项Mapping逐项结论；对象级HOLD清单与解除条件）。不把 Demo/隔离测试/部署READY 冒充生产PASS，不把 HOLD 计为PASS。
+- 准出判断：**波次7验收准备准出（工程与证据层）**；阶段 C 保持**未关闭**，按 REMEDIATION §6/原卡 Batch-20 提交 Owner 正式签收，只有 Owner 实际签收后才关闭阶段 C。
+- 未关闭/对象级HOLD（逐项责任）：H-09（11张业务表RLS关闭）、H-04（WATCH会话迁移未入生产账）、H-10（EXP DB层Owner隔离未证）、H-12（EXP会话持久化）、H-13（推理与证据闭环）、H-14/H-15（Personal兴趣/Journey/Resume，G229）、H-18（真实空间数据）、H-03/H-05、XWK-009 B线、XWK-014生产证据、GL-013（ProductLevel）、H-07/H-11（Host Runtime/P1-02/E-04）、MOH-005/§11.7.13 Owner待决、GL-018字号缩放未授权、WAT-020 动作级未触发、云端Storage对象字节还原未证、读屏软件实际运行未做。解除条件与责任均按原专业链，不由本批单方解除。
+- 下一动作：向 Owner 提交阶段 C 正式验收（计划内 Owner 保留权）；在此之前保持限制登记、不关闭阶段 C、不宣称线上真人验收。
