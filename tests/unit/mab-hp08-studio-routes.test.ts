@@ -4,7 +4,7 @@ const {guardRoute,getTaskStatus,resumeResearchTask,appendResearchMessage}=vi.hoi
   resumeResearchTask:vi.fn(),appendResearchMessage:vi.fn(),
 }));
 vi.mock("../../apps/web/lib/guard",()=>({guardRoute}));
-vi.mock("../../apps/web/lib/session",()=>({getSession:async()=>({userId:"fixture-owner"})}));
+vi.mock("../../apps/web/lib/session",()=>({getSession:async()=>({uid:"fixture-owner",userId:"fixture-owner"})}));
 vi.mock("../../apps/web/lib/auth",()=>({signDatabaseSessionToken:()=>"fixture-database-session"}));
 vi.mock("../../apps/web/lib/studio-research",()=>({
   getTaskStatus,resumeResearchTask,appendResearchMessage,
@@ -28,7 +28,7 @@ describe("HP08 Studio HTTP explicit budget and anti-replay",()=>{
     const res=await resume(post("/api/studio/research-tasks/"+taskId+"/resume",{}) as never,{params});
     expect(res.status).toBe(409);
     expect((await res.json()).reason).toBe("resume_step_checkpoint_required");
-    expect(resumeResearchTask).toHaveBeenCalledWith(taskId,undefined,"fixture-database-session",undefined);
+    expect(resumeResearchTask).toHaveBeenCalledWith(taskId,undefined,"fixture-database-session",undefined,"fixture-owner");
   });
   it("does not use appendResearchMessage to replay a budget HOLD",async()=>{
     resumeResearchTask.mockResolvedValue({
@@ -37,7 +37,7 @@ describe("HP08 Studio HTTP explicit budget and anti-replay",()=>{
     const res=await resume(post("/api/studio/research-tasks/"+taskId+"/resume",{}) as never,{params});
     expect(res.status).toBe(409);
     expect((await res.json()).reason).toBe("reconciliation_required");
-    expect(resumeResearchTask).toHaveBeenCalledWith(taskId,undefined,"fixture-database-session",undefined);
+    expect(resumeResearchTask).toHaveBeenCalledWith(taskId,undefined,"fixture-database-session",undefined,"fixture-owner");
     expect(appendResearchMessage).not.toHaveBeenCalled();
   });
   it("rejects resume of a non-held task rather than running charged research again",async()=>{

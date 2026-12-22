@@ -3,6 +3,11 @@ import { beforeEach, expect, it, vi } from "vitest";
 const db = vi.hoisted(() => ({ queryRows: vi.fn(), queryValue: vi.fn(), run: vi.fn() }));
 const access = vi.hoisted(() => ({ session: vi.fn(), allowed: vi.fn(), guard: vi.fn() }));
 const qual = vi.hoisted(() => ({ ensureStudioWorkQualification: vi.fn() }));
+const workAuth = vi.hoisted(() => ({ verifyStudioWorkActor: vi.fn() }));
+vi.mock("../../apps/web/lib/studio-object-authorization", () => ({
+  verifyStudioWorkActor: workAuth.verifyStudioWorkActor,
+  canonicalActorId: (v: unknown) => typeof v === "string" ? v.toLowerCase() : null,
+}));
 vi.mock("../../packages/data-access/src/index.mjs", () => db);
 vi.mock("../../apps/web/lib/session", () => ({ getSession: access.session, isOperatorSession: () => false }));
 vi.mock("../../apps/web/lib/ownership", () => ({ canAccess: access.allowed }));
@@ -35,7 +40,8 @@ const boundProject = (owner = true) => {
   db.queryRows.mockResolvedValueOnce(owner ? [{ project_id: project }] : []);
 };
 beforeEach(() => {
-  vi.clearAllMocks();
+  vi.resetAllMocks();
+  workAuth.verifyStudioWorkActor.mockResolvedValue({ ok: true, workId: work, ownerUserId: "creator", projectId: project });
   access.session.mockResolvedValue({ uid: "creator", r: ["creator"] });
   access.allowed.mockResolvedValue(true);
   access.guard.mockResolvedValue(null);
@@ -68,10 +74,27 @@ for (const [name, submit] of [["public", submitPublic], ["studio", submitStudio]
     expect(await r.json()).toEqual({ ok: true, work_id: work, revision_id: revision, status: "submitted" });
   });
   it(`${name} submission preserves legacy no-body requests but binds the resolved revision`, async () => {
+    if (name === "studio") {
+      db.queryRows.mockResolvedValueOnce([{ revision_id: revision }]);
+    }
     db.queryRows.mockResolvedValueOnce([{ work_id: work, revision_id: revision, status: "submitted" }]);
     const r = await submit(req(), params());
     expect(r.status).toBe(200);
     expect(await r.json()).toMatchObject({ revision_id: revision, status: "submitted" });
+  });
+}
+
+for (const [reason, status, message] of [
+  ["forbidden", 403, "forbidden"],
+  ["project_binding_required", 409, "project_binding_required"],
+  ["revision_not_bound", 409, "revision_not_bound"],
+] as const) {
+  it(`studio submission rejects ${message} without writing any revision`, async () => {
+    workAuth.verifyStudioWorkActor.mockResolvedValueOnce({ ok: false, reason });
+    const r = await submitStudio(req({ revision_id: revision }), params());
+    expect(r.status).toBe(status);
+    expect(await r.json()).toEqual({ ok: false, reason });
+    expect(db.queryRows).not.toHaveBeenCalled();
   });
 }
 

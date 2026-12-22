@@ -1,7 +1,7 @@
 import {signDatabaseSessionToken} from "../../../../../../lib/auth";
 import { NextResponse } from "next/server";
 import { getTaskReceipts, getTaskStatus } from "../../../../../../lib/studio-research";
-import { computeResearchNextAllowedActions } from "../../../../../../lib/research-task-view";
+import { computeResearchNextAllowedActions, readResearchUserState } from "../../../../../../lib/research-task-view";
 import { canAccess } from "../../../../../../lib/ownership";
 import { getSession } from "../../../../../../lib/session";
 
@@ -23,12 +23,19 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (!allowed) {
     return privateJson({ ok: false, reason: "forbidden" }, { status: 403 });
   }
-  const task = await getTaskStatus(id,signDatabaseSessionToken(session));
+  // 逐层绑定 Task→Project→主体：服务层查询自带 Owner/ACTIVE Project 范围。
+  const task = await getTaskStatus(id, signDatabaseSessionToken(session), session.uid);
   if (!task) {
     return privateJson({ ok: false, reason: "task_not_found" }, { status: 404 });
   }
-  const receipts = await getTaskReceipts(id);
+  const receipts = await getTaskReceipts(id, session.uid);
   const { status, checkpoint } = task as { status?: unknown; checkpoint?: unknown };
   const nextAllowedActions = computeResearchNextAllowedActions({ status, checkpoint }, receipts);
-  return privateJson({ ok: true, task, receipts, next_allowed_actions: nextAllowedActions });
+  return privateJson({
+    ok: true,
+    task,
+    receipts,
+    next_allowed_actions: nextAllowedActions,
+    user_state: readResearchUserState(checkpoint),
+  });
 }

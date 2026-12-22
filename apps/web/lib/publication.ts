@@ -8,6 +8,7 @@ import { requireIndependentWorkPublicationG5, requireCurrentWorkConsumerQualific
 import { PUBLISHED_WORKS_SQL, STUDIO_REVISION_WATCHABLE_SQL, LEGACY_PUBLISHED_WORKS_SQL, isAbsentStudioPublicationSchema } from "./publication-watch-sql.mjs";
 import { formalSubmit, formalPublish, formalWithdraw, getFormalRevision, getLatestFormalRevisionByWork, listFormalSubmitted, listFormalPendingReview } from "./formal-publication-chain";
 import { ensureStudioWorkQualification } from "./studio-formal-qualification";
+import { verifyStudioWorkActor, canonicalActorId } from "./studio-object-authorization";
 import { createHash, randomUUID } from "node:crypto";
 
 const canonicalUuid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) ? id.toLowerCase() : null;
@@ -142,7 +143,7 @@ export async function createWork(title: string, creator: string, ownerUserId: st
 
 export type SubmissionResult =
   | { ok: true; work_id: string; revision_id: string; status: "submitted"; formal?: true }
-  | { ok: false; reason: "revision_required" | "revision_not_submittable" | "knowledge_not_qualified" | "rights_not_allowed" | "not_latest_revision" | "submission_unavailable" | "qualification_unavailable"; detail?: string };
+  | { ok: false; reason: "revision_required" | "revision_not_submittable" | "knowledge_not_qualified" | "rights_not_allowed" | "not_latest_revision" | "submission_unavailable" | "qualification_unavailable" | "forbidden" | "project_binding_required" | "revision_not_bound"; detail?: string };
 
 /** Submit a specific saved revision; legacy callers resolve the latest revision once.
  *  Formal objects (studio envelope → authoritative body) travel the ST-08 snapshot chain. */
@@ -192,6 +193,50 @@ export async function submitWork(
     return { ok: false, reason: "revision_not_submittable" };
   }
   return { ok: true, work_id: wid, revision_id: rid, status: "submitted" };
+}
+
+/**
+ * REV-G1-01-01：Studio 投稿的逐请求对象级绑定。
+ * 先绑定「可信主体=作品 Owner、同 Owner 且 ACTIVE 的项目、属于该作品的精确修订」，
+ * 绑定失败立即拒绝且不触发资格链或任何写入；通过后才进入既有资格/正式投稿链。
+ */
+export async function submitOwnedWork(
+  workId: string,
+  revisionId: string | undefined,
+  actorUserId: string
+): Promise<SubmissionResult> {
+  const wid = canonicalUuid(workId);
+  if (!wid) return { ok: false, reason: "forbidden" };
+  if (revisionId !== undefined && !canonicalUuid(revisionId)) return { ok: false, reason: "revision_required" };
+  let rid = revisionId === undefined ? null : canonicalUuid(revisionId);
+  if (!rid) {
+    const actor = canonicalActorId(actorUserId);
+    if (!actor) return { ok: false, reason: "forbidden" };
+    const latest = await queryRows(
+      `select r.revision_id::text as revision_id
+         from publication.work_revisions r
+         join publication.works w on w.work_id = r.work_id
+        where r.work_id = :'work'::uuid
+          and w.owner_user_id = :'actor'::uuid
+          and exists (
+            select 1 from studio.projects p
+             where p.project_id = w.project_id
+               and p.owner_user_id = w.owner_user_id
+               and p.lifecycle_status = 'ACTIVE'
+          )
+        order by r.revision_no desc limit 1`,
+      { work: wid, actor }
+    );
+    rid = latest.length ? canonicalUuid(String(latest[0].revision_id)) : null;
+    if (!rid) {
+      const binding = await verifyStudioWorkActor(wid, actorUserId);
+      return { ok: false, reason: binding.ok ? "revision_required" : binding.reason };
+    }
+  } else {
+    const binding = await verifyStudioWorkActor(wid, actorUserId, rid);
+    if (!binding.ok) return { ok: false, reason: binding.reason };
+  }
+  return submitWork(wid, rid, actorUserId);
 }
 
 /**

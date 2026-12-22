@@ -15,7 +15,7 @@ vi.mock("../../packages/data-access/src/index.mjs",()=>({
 vi.mock("../../packages/data-access/src/private-source-registration-repository.mjs",()=>({
  createPrivateSourceRegistrationRepository:()=>({lookup:s.registration}),
 }));
-import {POST} from "../../apps/web/app/api/studio/research-tasks/[id]/production/route";
+import {POST,GET} from "../../apps/web/app/api/studio/research-tasks/[id]/production/route";
 const owner="123e4567-e89b-42d3-a456-426614174001";
 const taskId="123e4567-e89b-42d3-a456-426614174002";
 const project="123e4567-e89b-42d3-a456-426614174003";
@@ -169,4 +169,22 @@ it("rejects a non-boolean renew_authorization before any source lookup",async()=
  expect(res.status).toBe(400);
  expect((await res.json()).reason).toBe("production_authorization_request_invalid");
  expect(s.production).not.toHaveBeenCalled();
+});
+// REV-G1-04-01：GET 生产状态同样不保留 Operator 旁路，且按主体范围读取任务。
+function getReq(){return GET(new Request("http://test.invalid/api/studio/research-tasks/"+taskId+"/production"),{params:Promise.resolve({id:taskId})});}
+it("GET production rejects anonymous and non-owner callers with ownerOnly access",async()=>{
+ s.session.mockResolvedValueOnce(null);
+ expect((await getReq()).status).toBe(401);
+ s.access.mockResolvedValueOnce(false);
+ const denied=await getReq();
+ expect(denied.status).toBe(403);
+ expect(s.access).toHaveBeenCalledWith("public.research_tasks",taskId,owner,false);
+ expect(s.task).not.toHaveBeenCalled();
+});
+it("GET production reads the task scoped to the session owner",async()=>{
+ s.task.mockResolvedValueOnce({task_id:taskId,status:"hold",checkpoint:{studio:{project_id:project}}});
+ const res=await getReq();
+ expect(res.status).toBe(200);
+ expect(s.task).toHaveBeenCalledWith(taskId,"owner-session",owner);
+ expect((await res.json()).reason).toBe("no_production");
 });

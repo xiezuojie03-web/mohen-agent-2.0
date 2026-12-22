@@ -6,7 +6,7 @@ import { signDatabaseSessionToken } from "../../../../../../lib/auth";
 import { createPrivateOriginalRepository, getNodePgPool, queryRows } from "@mohen/data-access";
 import type { ProductionOriginal, ProductionEndStage, StageResume } from "../../../../../../lib/studio-production";
 import { createPrivateSourceRegistrationRepository } from "../../../../../../../../packages/data-access/src/private-source-registration-repository.mjs";
-import { getSession, isOperatorSession } from "../../../../../../lib/session";
+import { getSession } from "../../../../../../lib/session";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -158,11 +158,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
   }
   const { id } = await params;
-  const allowed = await canAccess("public.research_tasks", id, session.uid, isOperatorSession(session));
+  // REV-G1-04-01：生产状态与运行快照同属私有读取，Operator 不得跨 Owner 旁路。
+  const allowed = await canAccess("public.research_tasks", id, session.uid, false);
   if (!allowed) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }
-  const task = await getTaskStatus(id);
+  const task = await getTaskStatus(id, signDatabaseSessionToken(session), session.uid);
   if (!task) {
     return NextResponse.json({ ok: false, reason: "task_not_found" }, { status: 404 });
   }

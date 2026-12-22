@@ -29,7 +29,7 @@ vi.mock("../../apps/web/lib/studio-research", () => ({
   resumeResearchTask: m.resumeResearchTask,
 }));
 vi.mock("../../apps/web/lib/studio-director", () => ({ reorderBeats: m.reorderBeats }));
-vi.mock("../../apps/web/lib/publication", () => ({ submitWork: m.submitWork }));
+vi.mock("../../apps/web/lib/publication", () => ({ submitOwnedWork: m.submitWork, submitWork: m.submitWork }));
 
 import { POST as beatOrder } from "../../apps/web/app/api/studio/works/[id]/beat-order/route";
 import { POST as submissions } from "../../apps/web/app/api/studio/works/[id]/submissions/route";
@@ -64,6 +64,7 @@ beforeEach(() => {
   m.resumeResearchTask.mockResolvedValue({ status: "done" });
   m.reorderBeats.mockResolvedValue({ revisionId: "r", revisionNo: 2, conflict: false });
   m.submitWork.mockResolvedValue({ ok: true, work_id: id, revision_id: "r", status: "submitted" });
+  m.getTaskEvents.mockResolvedValue([]);
 });
 
 describe("STC-06 Batch-01 最小 Owner 边界", () => {
@@ -107,13 +108,49 @@ describe("STC-06 Batch-01 最小 Owner 边界", () => {
     const res = await status(get() as never, { params });
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("private, no-store");
-    expect(m.getTaskStatus).toHaveBeenCalledWith(id, "server-signed");
-    expect(m.getTaskReceipts).toHaveBeenCalledWith(id);
+    expect(m.getTaskStatus).toHaveBeenCalledWith(id, "server-signed", "owner");
+    expect(m.getTaskReceipts).toHaveBeenCalledWith(id, "owner");
   });
 
   it("events 正向响应带 private, no-store", async () => {
     const res = await events(get() as never, { params });
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("private, no-store");
+  });
+
+  it("events 读取带可信主体范围，不跨 Owner 返回 payload", async () => {
+    await events(get() as never, { params });
+    expect(m.getTaskStatus).toHaveBeenCalledWith(id, "server-signed", "owner");
+    expect(m.getTaskEvents).toHaveBeenCalledWith(id, "owner");
+  });
+
+  it("events 在任务范围不可读（项目停用/异主）时返回 403，不读取事件 payload", async () => {
+    m.getTaskStatus.mockResolvedValueOnce(null);
+    const res = await events(get() as never, { params });
+    expect(res.status).toBe(403);
+    expect((await res.json()).reason).toBe("forbidden");
+    expect(m.getTaskEvents).not.toHaveBeenCalled();
+  });
+
+  it("beat-order 以可信主体调用 reorderBeats；forbidden 映射 403 且不报告修订", async () => {
+    m.reorderBeats.mockResolvedValue({ revisionId: "", revisionNo: 0, conflict: false, forbidden: true });
+    const res = await beatOrder(post({ expected_revision_no: 1, order: [0] }), { params });
+    expect(m.reorderBeats).toHaveBeenCalledWith(id, 1, [0], "owner");
+    expect(res.status).toBe(403);
+  });
+
+  it("submissions 以可信主体调用 submitOwnedWork；forbidden 映射 403", async () => {
+    m.submitWork.mockResolvedValue({ ok: false, reason: "forbidden" });
+    const res = await submissions(post({ revision_id: "r" }), { params });
+    expect(m.submitWork).toHaveBeenCalledWith(id, "r", "owner");
+    expect(res.status).toBe(403);
+  });
+
+  it("resume 路由按可信主体范围读取任务并传给恢复服务", async () => {
+    m.resumeResearchTask.mockResolvedValue({ status: "done" });
+    const res = await resume(post({}), { params });
+    expect(res.status).toBe(200);
+    expect(m.getTaskStatus).toHaveBeenCalledWith(id, "server-signed", "owner");
+    expect(m.resumeResearchTask).toHaveBeenCalledWith(id, undefined, "server-signed", undefined, "owner");
   });
 });

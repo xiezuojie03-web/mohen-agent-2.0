@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { reorderBeats } from "../../../../../../lib/studio-director";
 import { guardRoute } from "../../../../../../lib/guard";
+import { getSession } from "../../../../../../lib/session";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,6 +12,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const denied = await guardRoute(params, "publication.works", true);
   if (denied) return denied;
   const { id } = await params;
+  const session = await getSession();
+  if (!session) return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
   let expected_revision_no: unknown;
   let order: unknown;
   try {
@@ -23,8 +26,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (!Number.isInteger(Number(expected_revision_no)) || !Array.isArray(order)) {
     return NextResponse.json({ ok: false, reason: "expected_revision_no_and_order_required" }, { status: 400 });
   }
-  const result = await reorderBeats(id, Number(expected_revision_no), order.map(Number));
-  if (!result) return NextResponse.json({ ok: false, reason: "no_revision_or_invalid_order" }, { status: 400 });
+  // 逐请求绑定可信主体=作品 Owner、同 Owner 的 ACTIVE 项目与精确修订；失败关闭。
+  const result = await reorderBeats(id, Number(expected_revision_no), order.map(Number), session.uid);
+  if (result && result.forbidden) return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
+  if (!result || result.invalidOrder) return NextResponse.json({ ok: false, reason: "no_revision_or_invalid_order" }, { status: 400 });
   if (result.conflict) return NextResponse.json({ ok: false, reason: "version_conflict", revision_no: result.revisionNo }, { status: 409 });
   return NextResponse.json({ ok: true, revision_id: result.revisionId, revision_no: result.revisionNo });
 }

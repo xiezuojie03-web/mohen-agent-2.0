@@ -16,7 +16,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const denied = await guardRoute(params, "public.research_tasks", true);
   if (denied) return denied;
   const { id } = await params;
-  const task = await getTaskStatus(id);
+  const session=await getSession();
+  if(!session)return privateJson({ok:false,reason:"login_required"},401);
+  // REV-G1-04-01：任务读取同样带 Task→Project→主体范围，与 status/events 一致。
+  const task = await getTaskStatus(id, signDatabaseSessionToken(session), session.uid);
   if (!task) {
     return privateJson({ ok: false, reason: "task_not_found" }, 404);
   }
@@ -46,9 +49,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (additionalCeiling !== undefined) {
     return privateJson({ok:false,reason:"additional_budget_requires_authorization"},409);
   }
-  const session=await getSession();
-  if(!session)return privateJson({ok:false,reason:"login_required"},401);
-  const result = await resumeResearchTask(id,undefined,signDatabaseSessionToken(session),recoverUnderstanding?session.uid:undefined);
+  const result = await resumeResearchTask(id,undefined,signDatabaseSessionToken(session),recoverUnderstanding?session.uid:undefined,session.uid);
+  if (result.holdReason === "task_not_accessible")
+    return privateJson({ ok: false, reason: "forbidden" }, 403);
   if (result.holdReason === "understanding_recovered")
     return privateJson({ok:true,recovered:true});
   if (result.status !== "done") {

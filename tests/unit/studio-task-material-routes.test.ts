@@ -16,7 +16,7 @@ it('fails closed materials but keeps completed operational status visible with p
  expect(m.headers.get('cache-control')).toBe('no-store');expect(s.headers.get('cache-control')).toBe('private, no-store');
  expect(await m.json()).toMatchObject({ok:false,materials:[],reason:'MATERIAL_REVOKED_OR_CHANGED'});
  expect(await s.json()).toMatchObject({ok:true,task:{status:'done',checkpoint:{production:{run_id:'run'}}}});
- expect(d.get).toHaveBeenCalledWith('task','server-token');
+ expect(d.get).toHaveBeenCalledWith('task','server-token','owner');
 });
 it.each([false,true])('reads current JSON checkpoint string=%s',async encoded=>{
  d.guard.mockResolvedValue(null);d.session.mockResolvedValue({uid:'owner',r:[]});

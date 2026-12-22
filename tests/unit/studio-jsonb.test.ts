@@ -63,8 +63,12 @@ for (const encoding of ["native", "psql"] as const) {
     expect(saved.beats).toEqual([{ ...beat, narration: "修改后的表达" }, otherBeat]);
   });
   it(`${encoding} JSON columns can reorder beats without changing their references`, async () => {
-    db.queryRows.mockResolvedValueOnce([{ revision_no: 1, title: "作品", description: "", content: encode({ beats: [beat, otherBeat] }) }]);
-    expect(await reorderBeats("work", 1, [1, 0])).toMatchObject({ conflict: false, revisionNo: 2 });
+    const actor = "123e4567-e89b-42d3-a456-4266141740a1";
+    const workId = "123e4567-e89b-42d3-a456-4266141740c1";
+    db.queryRows
+      .mockResolvedValueOnce([{ owner_user_id: actor, project_id: "123e4567-e89b-42d3-a456-4266141740b1", project_active: true }])
+      .mockResolvedValueOnce([{ revision_no: 1, title: "作品", description: "", content: encode({ beats: [beat, otherBeat] }) }]);
+    expect(await reorderBeats(workId, 1, [1, 0], actor)).toMatchObject({ conflict: false, revisionNo: 2 });
     expect(JSON.parse(db.queryRows.mock.calls.find(([sql]) => sql.includes("insert into publication.work_revisions"))![1].content).beats).toEqual([otherBeat, beat]);
   });
   it(`${encoding} JSON columns retain provenance checks but require independent G5 before publication`, async () => {

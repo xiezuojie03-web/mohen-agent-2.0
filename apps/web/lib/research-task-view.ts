@@ -22,6 +22,14 @@ function parseCheckpoint(raw: unknown): Record<string, unknown> {
   return asRecord(raw);
 }
 
+export type ResearchUserState = "PAUSED" | "STOPPED";
+
+/** 用户主动 PAUSE/STOP（与系统 HOLD 分离；来自 checkpoint.userState，不由前端按钮推断）。 */
+export function readResearchUserState(checkpoint: unknown): ResearchUserState | null {
+  const state = parseCheckpoint(checkpoint).userState;
+  return state === "PAUSED" || state === "STOPPED" ? state : null;
+}
+
 export function computeResearchNextAllowedActions(
   task: ResearchTaskViewInput,
   receipts: unknown,

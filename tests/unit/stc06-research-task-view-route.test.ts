@@ -49,7 +49,8 @@ describe("STC-06 research task status route: receipts + server next actions", ()
     expect(body.task.task_id).toBe(TASK);
     expect(body.receipts).toEqual([{ receipt_id: RECEIPT, kind: "checkpoint", stage: "D04", status: "settled" }]);
     expect(body.next_allowed_actions).toEqual(["open_result", "return_anchor"]);
-    expect(m.getTaskReceipts).toHaveBeenCalledWith(TASK);
+    expect(m.getTaskStatus).toHaveBeenCalledWith(TASK, "server-signed", "owner");
+    expect(m.getTaskReceipts).toHaveBeenCalledWith(TASK, "owner");
   });
 
   it("hold task exposes only return_anchor and never resume/retry automatically", async () => {
@@ -73,5 +74,31 @@ describe("STC-06 research task status route: receipts + server next actions", ()
     expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(m.getTaskStatus).not.toHaveBeenCalled();
     expect(m.getTaskReceipts).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["PAUSED", "PAUSED"],
+    ["STOPPED", "STOPPED"],
+  ])("exposes server-side user_state %s separately from system HOLD", async (userState, expected) => {
+    m.getTaskStatus.mockResolvedValue({
+      task_id: TASK,
+      status: "hold",
+      checkpoint: { holdReason: "research_prerequisites", userState, userStateAt: "t", userStateBy: "owner" },
+    });
+    const res = await status(req() as never, { params });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.user_state).toBe(expected);
+    expect(body.next_allowed_actions).toEqual(["return_anchor"]);
+  });
+
+  it("returns null user_state for a plain system HOLD", async () => {
+    m.getTaskStatus.mockResolvedValue({
+      task_id: TASK,
+      status: "hold",
+      checkpoint: { holdReason: "research_prerequisites" },
+    });
+    const body = await (await status(req() as never, { params })).json();
+    expect(body.user_state).toBeNull();
   });
 });

@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import { readStudioResearchProject } from "./studio-research-read";
 import { readJsonColumn } from "./db-json";
+import { verifyStudioWorkActor } from "./studio-object-authorization";
 import { queryRows, queryValue, run } from "@mohen/data-access";
 import {
   generateDirectorPlans,
@@ -486,15 +487,20 @@ export async function reviseBeat(
   return appendEditedRevision(workId, curNo, latest[0], newContent);
 }
 
-/** 分镜重排：按 order（新顺序对应的原始下标全排列）重排 beats，生成新修订（CAS）。 */
+/** 分镜重排：按 order（新顺序对应的原始下标全排列）重排 beats，生成新修订（CAS）。
+ * REV-G1-01-01：逐请求绑定可信主体=作品 Owner、同 Owner 的 ACTIVE 项目与精确修订；
+ * 绑定失败返回 forbidden 且不读取/不写入任何修订。 */
 export async function reorderBeats(
   workId: string,
   expectedRevisionNo: number,
-  order: number[]
-): Promise<{ revisionId: string; revisionNo: number; conflict: boolean } | null> {
+  order: number[],
+  actorUserId: string
+): Promise<{ revisionId: string; revisionNo: number; conflict: boolean; forbidden?: boolean; invalidOrder?: boolean } | null> {
+  const binding = await verifyStudioWorkActor(workId, actorUserId);
+  if (!binding.ok) return { revisionId: "", revisionNo: 0, conflict: false, forbidden: true };
   const latest = await queryRows(
     "select revision_id::text as rid, revision_no, title, description, content from publication.work_revisions where work_id = :'id' order by revision_no desc limit 1",
-    { id: workId }
+    { id: binding.workId }
   );
   if (!latest.length) return null;
   const curNo = Number(latest[0].revision_no);
@@ -507,8 +513,8 @@ export async function reorderBeats(
     order.length === beats.length &&
     order.every((n) => Number.isInteger(n) && n >= 0 && n < beats.length) &&
     new Set(order).size === order.length;
-  if (!valid) return null;
+  if (!valid) return { revisionId: "", revisionNo: curNo, conflict: false, invalidOrder: true };
 
   const newContent = { ...content, beats: order.map((i) => beats[i]) };
-  return appendEditedRevision(workId, curNo, latest[0], newContent);
+  return appendEditedRevision(binding.workId, curNo, latest[0], newContent);
 }

@@ -9,6 +9,7 @@ import { understand, type AgentDecision, type Material, type Understanding } fro
 import { readJsonColumn } from "./db-json";
 import { createHash, randomUUID } from "node:crypto";
 import { studioAssetStore } from "./studio-assets";
+import { canonicalActorId, ownedResearchTaskPredicate } from "./studio-object-authorization";
 import {ResearchPrerequisiteHold} from './mohen-agent/research-prerequisites';
 import {
   createBudget,
@@ -28,6 +29,10 @@ async function addEvent(taskId: string, stage: string, event: string, payload: u
     { id: taskId, stage, event, payload: JSON.stringify(payload ?? {}) }
   );
 }
+
+const RESEARCH_UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+const isResearchUuid = (value: unknown): value is string =>
+  typeof value === "string" && RESEARCH_UUID.test(value);
 
 export interface CreatedTask {
   taskId: string;
@@ -693,11 +698,22 @@ export async function resumeResearchTask(
   taskId: string,
   additionalCeiling?: number,
   sessionToken?: string,
-  recoveryOwnerId?: string
+  recoveryOwnerId?: string,
+  actorUserId?: string
 ): Promise<CreatedTask> {
+  // REV-G1-04-01：服务层显式绑定 Task→Project→可信主体（Owner），查询自带范围。
+  const actor = canonicalActorId(actorUserId);
+  const recoveryOwner = recoveryOwnerId === undefined ? undefined : canonicalActorId(recoveryOwnerId);
+  if (!isResearchUuid(taskId) || !actor || (recoveryOwnerId !== undefined && recoveryOwner !== actor)) {
+    return { taskId, status: "hold", decision: null, degraded: false, holdReason: "task_not_accessible", researchLeads: [] };
+  }
   const row = await queryRows(
-    "select prompt, topic, checkpoint from public.research_tasks where task_id = :'id' and status = 'hold'",
-    { id: taskId }
+    `select t.prompt, t.topic, t.checkpoint
+       from public.research_tasks t
+      where t.task_id = :'id' and t.status = 'hold'
+        and t.owner_user_id = :'owner'
+        and ${ownedResearchTaskPredicate()}`,
+    { id: taskId, owner: actor }
   );
   if (!row.length) {
     return { taskId, status: "hold", decision: null, degraded: false, holdReason: "not_hold", researchLeads: [] };
@@ -710,6 +726,9 @@ export async function resumeResearchTask(
   catch { return {taskId,status:"hold",decision:null,degraded:false,holdReason:"budget_checkpoint_invalid",researchLeads:[]}; }
   if (!saved || typeof saved !== "object" || Array.isArray(saved))
     return {taskId,status:"hold",decision:null,degraded:false,holdReason:"budget_checkpoint_invalid",researchLeads:[]};
+  // 用户 STOP 是非破坏性终态：保留全部历史，但同一任务永不再续跑。
+  if (saved.userState === "STOPPED")
+    return { taskId, status: "hold", decision: null, degraded: false, holdReason: "task_stopped", researchLeads: [] };
   const studioContext=saved.studio&&typeof saved.studio==='object'&&!Array.isArray(saved.studio)
     ?{...saved.studio as Record<string,unknown>}:{};
   // A tool may have executed and charged without a committed receipt.
@@ -791,9 +810,11 @@ export async function resumeResearchTask(
   }
   const recoveryRef = canRecoverUnderstanding ? randomUUID() : null;
   if (recoveryRef) studioContext.legacy_understanding_attempt = recoveryRef;
+  // 续跑声明会清除用户暂停标记；成功或新的系统 HOLD 由各自的新 checkpoint 承接。
+  const { userState: _userState, userStateAt: _userStateAt, userStateBy: _userStateBy, ...savedWithoutUserState } = saved;
   // Persist uncertainty before any external invocation. A process crash must
   // not leave a zero-spend checkpoint which can be reset and replayed blindly.
-  const next = {...saved,studio:studioContext,holdReason:"resume_claimed",resume_claim_ref:recoveryRef ?? randomUUID(),
+  const next = {...savedWithoutUserState,studio:studioContext,holdReason:"resume_claimed",resume_claim_ref:recoveryRef ?? randomUUID(),
     retry_requires_reconciliation:true};
   const claimed = await queryRows(
     "update public.research_tasks set status = 'running', checkpoint = :'next'::jsonb, updated_at = now() " +
@@ -961,11 +982,26 @@ export function listResearchTasks(ownerUserId: string) {
   );
 }
 
-export async function getTaskStatus(taskId: string, sessionToken?: string):Promise<Record<string,unknown>|null> {
-  const rows = await queryRows(
-    "select task_id::text as task_id, topic, prompt, status, checkpoint, created_at::text as created_at, updated_at::text as updated_at from public.research_tasks where task_id = :'id'",
-    { id: taskId }
-  );
+export async function getTaskStatus(taskId: string, sessionToken?: string, ownerUserId?: string):Promise<Record<string,unknown>|null> {
+  let rows: Array<Record<string, unknown>>;
+  if (ownerUserId !== undefined) {
+    // REV-G1-04-01：带范围的 Task→Project→主体查询；异主/项目停用/缺失一律读不到。
+    const owner = canonicalActorId(ownerUserId);
+    if (!owner || !isResearchUuid(taskId)) return null;
+    rows = await queryRows(
+      `select t.task_id::text as task_id, t.topic, t.prompt, t.status, t.checkpoint,
+              t.created_at::text as created_at, t.updated_at::text as updated_at
+         from public.research_tasks t
+        where t.task_id = :'id' and t.owner_user_id = :'owner'
+          and ${ownedResearchTaskPredicate()}`,
+      { id: taskId, owner }
+    );
+  } else {
+    rows = await queryRows(
+      "select task_id::text as task_id, topic, prompt, status, checkpoint, created_at::text as created_at, updated_at::text as updated_at from public.research_tasks where task_id = :'id'",
+      { id: taskId }
+    );
+  }
   const task=rows[0];
   if(!task)return null;
   const {currentTaskCheckpoint}=await import('./studio-task-material-read');
@@ -973,19 +1009,108 @@ export async function getTaskStatus(taskId: string, sessionToken?: string):Promi
   return {...task,checkpoint:typeof task.checkpoint==='string'?JSON.stringify(checkpoint):checkpoint};
 }
 
-export async function getTaskEvents(taskId: string) {
+export async function getTaskEvents(taskId: string, ownerUserId: string) {
+  // REV-G1-04-01：事件 payload 为私有数据，只按 Task→Project→Owner 带范围读取。
+  const owner = canonicalActorId(ownerUserId);
+  if (!owner || !isResearchUuid(taskId)) return [];
   return queryRows(
-    "select id::text as id, stage, event, payload, created_at::text as created_at from public.research_events where task_id = :'id' order by created_at asc",
-    { id: taskId }
+    `select e.id::text as id, e.stage, e.event, e.payload, e.created_at::text as created_at
+       from public.research_events e
+       join public.research_tasks t on t.task_id = e.task_id
+      where e.task_id = :'id' and t.owner_user_id = :'owner'
+        and ${ownedResearchTaskPredicate()}
+      order by e.created_at asc`,
+    { id: taskId, owner }
   );
 }
 
 /** 既有研究任务回执投影（public.study_asset_receipts，只读、按 Owner 路由调用）。 */
-export async function getTaskReceipts(taskId: string) {
+export async function getTaskReceipts(taskId: string, ownerUserId?: string) {
+  if (ownerUserId === undefined) {
+    return queryRows(
+      "select receipt_id::text as receipt_id, kind, stage, tool_id, cost, output_locator, status, created_at::text as created_at from public.study_asset_receipts where task_id = :'id' order by created_at asc",
+      { id: taskId }
+    );
+  }
+  const owner = canonicalActorId(ownerUserId);
+  if (!owner || !isResearchUuid(taskId)) return [];
   return queryRows(
-    "select receipt_id::text as receipt_id, kind, stage, tool_id, cost, output_locator, status, created_at::text as created_at from public.study_asset_receipts where task_id = :'id' order by created_at asc",
-    { id: taskId }
+    `select r.receipt_id::text as receipt_id, r.kind, r.stage, r.tool_id, r.cost, r.output_locator, r.status, r.created_at::text as created_at
+       from public.study_asset_receipts r
+       join public.research_tasks t on t.task_id = r.task_id
+      where r.task_id = :'id' and t.owner_user_id = :'owner'
+        and ${ownedResearchTaskPredicate()}
+      order by r.created_at asc`,
+    { id: taskId, owner }
   );
+}
+
+export type ResearchUserState = "PAUSED" | "STOPPED";
+
+export type ResearchUserControlResult =
+  | { ok: true; userState: ResearchUserState; replayed: boolean }
+  | { ok: false; reason: "task_not_accessible" | "task_not_hold" | "task_stopped" | "task_checkpoint_invalid" | "task_state_conflict" };
+
+/**
+ * WP-G1-04：用户主动 PAUSE/STOP 与系统 HOLD 分离（B3 §11.5.11.3 B）。
+ * 只接受 Owner 本人、ACTIVE 项目内的 HOLD 任务；在安全 Checkpoint 边界写入
+ * userState 并追加真实 ResearchEvent（user_paused / user_stopped），不动 status 枚举。
+ * STOP 为非破坏性终态：保留历史，resume 永久拒绝；重复请求幂等回放、不重复写事件。
+ */
+export async function setResearchTaskUserState(
+  taskId: string,
+  actorUserId: string,
+  nextState: ResearchUserState
+): Promise<ResearchUserControlResult> {
+  const actor = canonicalActorId(actorUserId);
+  if (!actor || !isResearchUuid(taskId)) return { ok: false, reason: "task_not_accessible" };
+  const rows = await queryRows(
+    `select t.status, t.checkpoint
+       from public.research_tasks t
+      where t.task_id = :'id' and t.owner_user_id = :'owner'
+        and ${ownedResearchTaskPredicate()}`,
+    { id: taskId, owner: actor }
+  );
+  if (rows.length !== 1) return { ok: false, reason: "task_not_accessible" };
+  let saved: Record<string, unknown>;
+  try { saved = readJsonColumn<Record<string, unknown>>(rows[0].checkpoint, {}); }
+  catch { return { ok: false, reason: "task_checkpoint_invalid" }; }
+  if (!saved || typeof saved !== "object" || Array.isArray(saved))
+    return { ok: false, reason: "task_checkpoint_invalid" };
+  const current = saved.userState;
+  if (current === "STOPPED") {
+    return nextState === "STOPPED"
+      ? { ok: true, userState: "STOPPED", replayed: true }
+      : { ok: false, reason: "task_stopped" };
+  }
+  if (String(rows[0].status ?? "") !== "hold") return { ok: false, reason: "task_not_hold" };
+  if (current === nextState) return { ok: true, userState: nextState, replayed: true };
+  const next = { ...saved, userState: nextState, userStateAt: new Date().toISOString(), userStateBy: actor };
+  const updated = await queryRows(
+    `update public.research_tasks
+        set checkpoint = :'next'::jsonb, updated_at = now()
+      where task_id = :'id' and owner_user_id = :'owner'
+        and status = 'hold' and checkpoint = :'expected'::jsonb
+      returning task_id`,
+    { id: taskId, owner: actor, next: JSON.stringify(next), expected: JSON.stringify(saved) }
+  );
+  if (updated.length !== 1) return { ok: false, reason: "task_state_conflict" };
+  await addEvent(taskId, "studio", nextState === "PAUSED" ? "user_paused" : "user_stopped", {
+    actor_user_id: actor,
+    user_state: nextState,
+    at: next.userStateAt,
+    previous_user_state: current ?? null,
+    ...(nextState === "STOPPED" ? { terminal: true } : {}),
+  });
+  return { ok: true, userState: nextState, replayed: false };
+}
+
+export function pauseResearchTask(taskId: string, actorUserId: string) {
+  return setResearchTaskUserState(taskId, actorUserId, "PAUSED");
+}
+
+export function stopResearchTask(taskId: string, actorUserId: string) {
+  return setResearchTaskUserState(taskId, actorUserId, "STOPPED");
 }
 
 export async function getTaskStageEvents(taskId: string, stage: string) {

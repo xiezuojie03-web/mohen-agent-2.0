@@ -88,6 +88,76 @@ const EXAMPLES = [
   "我想做一部关于金泽古桥与寺院的作品",
 ];
 
+// WP-G1-04：用户主动 PAUSE/STOP 与系统 HOLD 分离的显示映射（只读服务端 user_state，不由按钮推断）。
+type ResearchUserControlState = "PAUSED" | "STOPPED";
+function asUserControlState(value: unknown): ResearchUserControlState | undefined {
+  return value === "PAUSED" || value === "STOPPED" ? value : undefined;
+}
+const RESEARCH_EVENT_LABELS: Record<string, string> = {
+  task_created: "已建立研究任务",
+  brief_asset_saved: "研究委托已保存为不可变底稿",
+  brief_asset_persistence_hold: "底稿保存暂停（未落库）",
+  research_started: "开始研究",
+  retrieved: "完成资料检索",
+  research_done: "研究结束",
+  prerequisites_hold: "前提未满足，系统暂停（HOLD）",
+  budget_hold: "预算不足，系统暂停（HOLD）",
+  execution_uncertain: "工具执行结果未知，等待对账",
+  receipt_uncertain: "回执写入不确定，等待对账",
+  resumed: "继续原研究委托",
+  message_appended: "追加追问并继续",
+  user_paused: "用户主动暂停",
+  user_stopped: "用户主动停止（不可续跑）",
+  production_started: "D00 生产已启动",
+  production_cloud_dispatch_requested: "已请求云端 D00 执行",
+  production_cloud_result: "云端执行返回结果",
+  production_finished: "生产阶段完成",
+  production_failed: "生产阶段失败",
+  production_process_error: "生产进程异常",
+  production_resume_dispatched: "已派发续跑",
+  production_resume_failed: "续跑派发失败",
+  production_d00_authorization_unavailable: "D00 执行授权不可用",
+  production_authority_start_failed: "D00 执行权威启动失败",
+};
+const PRODUCTION_STAGE_RESPONSIBILITY: Record<string, string> = {
+  D00: "D00 原件接收（来源版本 / G0）",
+  D01: "D01 来源读取（G1）",
+  D02: "D02 材料证据（G2）",
+  D03: "D03 关系与主张（G3）",
+  D04: "D04 发现与判断（G4）",
+  D05: "D05 知识资格与发布准备（G5 独立签发）",
+};
+function researchEventDetail(payload: unknown): string {
+  let value = payload;
+  if (typeof value === "string") {
+    try { value = JSON.parse(value); } catch { return ""; }
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)) return "";
+  const p = value as Record<string, unknown>;
+  const bits: string[] = [];
+  if (typeof p.run_id === "string") bits.push(`run ${p.run_id.slice(0, 8)}`);
+  if (typeof p.reason === "string") bits.push(`原因 ${p.reason}`);
+  if (typeof p.reason_code === "string") bits.push(`原因码 ${p.reason_code}`);
+  if (typeof p.holdReason === "string") bits.push(`暂停原因 ${p.holdReason}`);
+  if (Array.isArray(p.missingRequirements) && p.missingRequirements.length)
+    bits.push(`缺 ${p.missingRequirements.map(String).join("、")}`);
+  if (typeof p.materials === "number") bits.push(`材料 ${p.materials} 条`);
+  if (typeof p.user_state === "string") bits.push(`用户状态 ${p.user_state}`);
+  if (typeof p.stage === "string") bits.push(`阶段 ${p.stage}`);
+  return bits.length ? ` · ${bits.join(" · ")}` : "";
+}
+/** DLG-008：把真实生产失败投影到责任阶段、门与补正边界，不伪造 PASS。 */
+function productionFailureNote(production: StudioProductionReadback | null): string | null {
+  if (!production || production.status === "RUNNING" || production.status === "PASS") return null;
+  const stage = production.terminal?.stage ?? production.current_stage ?? null;
+  if (!stage) return null;
+  const owner = PRODUCTION_STAGE_RESPONSIBILITY[stage] ?? `阶段 ${stage}`;
+  const gate = production.terminal?.gate_code ?? "独立资格未确认";
+  const reason = production.terminal?.reason_code ?? "原因未持久核实";
+  const verification = production.terminal?.verification_error ? `（${production.terminal.verification_error}）` : "";
+  return `失败责任节点：${owner}（${gate}）。原因：${reason}${verification}。补正后须重新核验该门并只从该阶段继续，不得越级。`;
+}
+
 // B3 V1.21 §11.5.11.2 第2条：旧 `studio__col--*` 与「左/中/右栏」语义不再具有布局权威。
 // 阶段头只表达「当前阶段的主任务与说明」，不表达任何列位。
 function StageHead({ no, title, desc }: { no: string; title: string; desc: string }) {
@@ -319,6 +389,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/status`, { cache: "no-store" });
         const body = await response.json() as {
           ok?: boolean;
+          user_state?: string | null;
           task?: { task_id?: string; prompt?: string; status?: string; checkpoint?: unknown };
         };
         if (cancelled || !response.ok || body.ok !== true || body.task?.task_id !== taskId) return;
@@ -350,7 +421,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         const taskStatus = body.task.status === "done" ? "done" : "hold";
         const prompt = body.task.prompt ?? hostReceipt.title.replace(/^研究委托：/, "");
         lastTaskIdRef.current = taskId;
-        setCurrentResearch({ taskId, status: taskStatus, materialsPending: materialHold || !decision });
+        setCurrentResearch({ taskId, status: taskStatus, materialsPending: materialHold || !decision, userState: asUserControlState(body.user_state) });
         setDelegation({
           brief: prompt,
           judgement: decision?.mohenLine ?? "全局墨痕已回读该研究任务；材料仍待当前资格核验。",
@@ -467,12 +538,12 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       const tasksBody=await tasksResponse.json() as {ok?:boolean;tasks?:SavedResearchTask[]};
       if (!tasksResponse.ok || !tasksBody.ok || !Array.isArray(tasksBody.tasks)) throw new Error("已保存研究任务暂时无法读取。");
       const task=tasksBody.tasks.find(t=>t.project_id===project.project_id);
-      let restored:{taskId:string;status:"done"|"hold";prompt:string;decision:AgentDecision|null;materialsPending:boolean}|null=null;
+      let restored:{taskId:string;status:"done"|"hold";prompt:string;decision:AgentDecision|null;materialsPending:boolean;userState?:ResearchUserControlState}|null=null;
       let priorProduction:StudioProductionReadback|null=null;
       let priorD00Authorization:StudioD00AuthorizationReadback|null=null;
       if (task) {
         const statusResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/status`,{cache:"no-store"});
-        const statusBody=await statusResponse.json() as {ok?:boolean;task?:{
+        const statusBody=await statusResponse.json() as {ok?:boolean;user_state?:string|null;task?:{
           task_id?:string;prompt?:string;status?:string;checkpoint?:unknown
         }};
         if (!statusResponse.ok || !statusBody.ok || !statusBody.task || statusBody.task.task_id!==task.task_id)
@@ -493,7 +564,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         const validDecision=!unavailable&&decision&&typeof decision==="object"&&!Array.isArray(decision)
           ?decision as AgentDecision:null;
         restored={taskId:task.task_id,status:statusBody.task.status==="done"?"done":"hold",
-          prompt:statusBody.task.prompt??task.prompt,decision:validDecision,materialsPending:!validDecision};
+          prompt:statusBody.task.prompt??task.prompt,decision:validDecision,materialsPending:!validDecision,
+          userState:asUserControlState(statusBody.user_state)};
         const prodResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/production`,{cache:"no-store"});
         if (prodResponse.ok) {
           const p=await prodResponse.json() as {ok?:boolean;production?:StudioProductionReadback|null;d00_authorization?:StudioD00AuthorizationReadback|null};
@@ -614,7 +686,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       }
       if (restored) {
         lastTaskIdRef.current=restored.taskId;
-        setCurrentResearch({taskId:restored.taskId,status:restored.status,materialsPending:restored.materialsPending});
+        setCurrentResearch({taskId:restored.taskId,status:restored.status,materialsPending:restored.materialsPending,userState:restored.userState});
         setDelegation({
           brief: restored.prompt,
           judgement: restored.decision?.mohenLine ?? "已恢复这份研究任务的原始问题。历史材料尚未通过当前读取复核，不能直接作为合格知识使用。",
@@ -736,12 +808,52 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [resumeD01Eligible, setResumeD01Eligible] = useState(false);
   // 下一阶段只有在其前置门确为 CURRENT 时才由服务端给出；缺省即不可续跑。
   const [resumeFromStage, setResumeFromStage] = useState<string | null>(null);
-  const [currentResearch, setCurrentResearch] = useState<{ taskId: string; status: "done" | "hold"; materialsPending?: boolean } | null>(null);
+  const [currentResearch, setCurrentResearch] = useState<{ taskId: string; status: "done" | "hold"; materialsPending?: boolean; userState?: ResearchUserControlState } | null>(null);
+  // WP-G1-04：真实 ResearchEvent 时间线（只读取服务端事件，不用五节点摘要冒充历史）。
+  const [researchEvents, setResearchEvents] = useState<Array<{ id: string; stage: string; event: string; payload?: unknown; created_at: string }>>([]);
+  const [researchEventsError, setResearchEventsError] = useState(false);
+  const [userControlBusy, setUserControlBusy] = useState<"pause" | "stop" | null>(null);
+  const [userControlMsg, setUserControlMsg] = useState<string | null>(null);
   // 任务引用同步给唯一宿主（只用于读取同一既有任务，不产生事件）；任务变化时通知上下文重读。
   useEffect(() => {
     researchTaskIdRef.current = currentResearch?.taskId ?? lastTaskIdRef.current ?? "";
     notifyWorkfaceContextChange();
   }, [currentResearch?.taskId, currentResearch?.status]);
+  // 读取该研究任务的真实 ResearchEvent 时间线（Owner 私有，no-store）；失败如实标 ERROR，不冒充空。
+  useEffect(() => {
+    const taskId = currentResearch?.taskId;
+    if (demo || !taskId) {
+      setResearchEvents([]);
+      setResearchEventsError(false);
+      return;
+    }
+    let cancelled = false;
+    setResearchEventsError(false);
+    void (async () => {
+      try {
+        const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/events`, { cache: "no-store" });
+        const body = await response.json() as {
+          ok?: boolean;
+          events?: Array<{ id: string; stage: string; event: string; payload?: unknown; created_at: string }>;
+        };
+        if (cancelled) return;
+        if (!response.ok || body.ok !== true || !Array.isArray(body.events)) {
+          setResearchEvents([]);
+          setResearchEventsError(true);
+          return;
+        }
+        setResearchEvents(body.events);
+      } catch {
+        if (!cancelled) {
+          setResearchEvents([]);
+          setResearchEventsError(true);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [demo, apiFetch, currentResearch?.taskId, currentResearch?.status, currentResearch?.userState]);
   const [sourceChoices, setSourceChoices] = useState<{
     taskId: string; candidates: {id: string; title: string; provider: string}[];
     selectedId: string | null; saving: boolean; error: string | null;
@@ -1311,6 +1423,10 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
 
   async function continueResearch(recoverUnderstanding = false) {
     if (busy || currentResearch?.status !== "hold") return;
+    if (currentResearch.userState === "STOPPED") {
+      setResumeNotice("这份研究已由你停止：历史与回执保留，不能续跑。");
+      return;
+    }
     const {taskId} = currentResearch;
     const path = `/api/studio/research-tasks/${encodeURIComponent(taskId)}`;
     setBusy(true);
@@ -1324,9 +1440,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         setCanRequestUnderstandingRecovery(result.reason === "resume_step_checkpoint_required" ? taskId : null);
         setResumeNotice(result.reason === "research_prerequisites"
           ? "研究仍在暂停，模型或知识读取前提尚未就绪。"
-          : result.reason === "resume_step_checkpoint_required"
-            ? "原委托已有执行回执，须从已完成步骤之后恢复。当前不能重复运行已完成的步骤。"
-            : "研究暂时无法继续，请查看已保存任务的状态。");
+          : result.reason === "task_stopped"
+            ? "这份研究已停止，不能续跑。"
+            : result.reason === "resume_step_checkpoint_required"
+              ? "原委托已有执行回执，须从已完成步骤之后恢复。当前不能重复运行已完成的步骤。"
+              : "研究暂时无法继续，请查看已保存任务的状态。");
         return;
       }
       if (recoverUnderstanding) {
@@ -1335,17 +1453,21 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         return;
       }
       const status = await apiFetch(`${path}/status`, {cache:"no-store"});
-      const {task} = await status.json() as {task?:{task_id?:string;status?:string;checkpoint?:unknown}};
+      const statusBody = await status.json() as {user_state?:string|null;task?:{task_id?:string;status?:string;checkpoint?:unknown}};
+      const task = statusBody.task;
       const raw = task?.checkpoint;
       const checkpoint = (typeof raw === "string" ? JSON.parse(raw) : raw) as
         {decision?:AgentDecision;materialRead?:{state?:string}} | undefined;
       const decision = checkpoint?.decision;
       if (!status.ok || task?.task_id !== taskId || task.status !== "done") {
+        setCurrentResearch((current) => current && current.taskId === taskId
+          ? { ...current, userState: asUserControlState(statusBody.user_state) ?? current.userState }
+          : current);
         setResumeNotice("续跑已提交，请通过资料台重新打开本项目，核对最新状态。");
         return;
       }
       const materialsPending = checkpoint?.materialRead?.state === "HOLD" || !decision?.mohenLine;
-      setCurrentResearch({taskId,status:"done",materialsPending});
+      setCurrentResearch({taskId,status:"done",materialsPending,userState:asUserControlState(statusBody.user_state)});
       if (materialsPending || !decision) {
         setResumeNotice("原委托已完成查找。可在待验证候选中选择来源，材料仍待核验。");
         return;
@@ -1363,6 +1485,35 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setResumeNotice("未能确认续跑结果，请通过资料台核对原任务状态。");
     } finally {
       setBusy(false);
+    }
+  }
+
+  /** WP-G1-04：用户主动暂停/停止（服务端在安全检查点边界持久化并追加真实事件）。 */
+  async function controlResearch(action: "pause" | "stop") {
+    if (!currentResearch || currentResearch.status !== "hold" || userControlBusy || busy) return;
+    const taskId = currentResearch.taskId;
+    setUserControlBusy(action);
+    setUserControlMsg(null);
+    try {
+      const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/${action}`, { method: "POST" });
+      const body = await response.json() as { ok?: boolean; reason?: string; user_state?: string; replayed?: boolean };
+      if (!response.ok || body.ok !== true) {
+        setUserControlMsg(body.reason === "task_stopped"
+          ? "这份研究已停止，不能续跑。"
+          : body.reason === "task_not_hold"
+            ? "只有处于暂停（hold）检查点的任务才能由你暂停或停止。"
+            : "操作未生效，请刷新后核对任务状态。");
+        return;
+      }
+      const nextState = action === "pause" ? "PAUSED" : "STOPPED";
+      setCurrentResearch((current) => current && current.taskId === taskId ? { ...current, userState: nextState } : current);
+      setUserControlMsg(action === "pause"
+        ? "已由你暂停：当前检查点与回执保留，可稍后继续原委托一次。"
+        : "已停止这份研究：历史与回执保留，不能再续跑。");
+    } catch {
+      setUserControlMsg("操作结果未确认，请刷新后核对任务状态。");
+    } finally {
+      setUserControlBusy(null);
     }
   }
 
@@ -2364,7 +2515,9 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               <small>U1 · 研究充分性（{gates[1].statusLabel}）</small>
               <strong>
                 {researchHold
-                  ? "研究仍在暂停：先继续原委托"
+                  ? currentResearch?.userState === "STOPPED"
+                    ? "研究已停止：不可续跑，需重新发起委托"
+                    : "研究仍在暂停：先继续原委托"
                   : evidenceAccepted
                     ? "已接受当前证据边界，可进入认识"
                     : canGeneratePlans
@@ -2408,10 +2561,37 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               已报出 {gaps.length} 项缺口；权利与独立 G0—G5 资格仍由各自服务核验。
             </p>
           )}
-          <p className="studio__drawer-note">
-            暂停／停止研究：本工作面没有独立的暂停/停止入口，任务状态由服务端决定（当前为
-            {currentResearch ? (currentResearch.status === "hold" ? "暂停" : "已结束") : "尚无任务"}）。
-          </p>
+          <div className="studio__research-block" aria-label="研究暂停与停止">
+            <p className="studio__drawer-note">
+              {currentResearch
+                ? currentResearch.userState === "STOPPED"
+                  ? "这份研究已由你停止：历史与回执保留，同一任务不可再续跑。"
+                  : currentResearch.userState === "PAUSED"
+                    ? "这份研究已由你暂停：检查点与回执保留，可继续原委托一次。"
+                    : currentResearch.status === "hold"
+                      ? "当前是系统暂停（HOLD，前提或预算待就绪）；你可以继续原委托、主动暂停或停止这份研究。"
+                      : "研究已结束（服务端 done），无需暂停或停止。"
+                : "尚无研究任务。"}
+            </p>
+            {currentResearch && currentResearch.status === "hold" && currentResearch.userState !== "STOPPED" && (
+              <div className="studio__gate-strip-actions">
+                {currentResearch.userState !== "PAUSED" && (
+                  <button type="button" className="studio__ghost-btn" disabled={busy || userControlBusy !== null}
+                    onClick={() => void controlResearch("pause")}>
+                    {userControlBusy === "pause" ? "正在暂停…" : "暂停这份研究"}
+                  </button>
+                )}
+                <button type="button" className="studio__link-btn studio__link-btn--muted" disabled={busy || userControlBusy !== null}
+                  onClick={() => {
+                    if (window.confirm("停止后这份研究保留全部历史，但同一任务不能再次续跑。确认停止？"))
+                      void controlResearch("stop");
+                  }}>
+                  {userControlBusy === "stop" ? "正在停止…" : "停止这份研究"}
+                </button>
+              </div>
+            )}
+            {userControlMsg && <p className="studio__drawer-note" role="status">{userControlMsg}</p>}
+          </div>
 
           <div className="studio__nodes" aria-label="研究五节点进展">
             {researchNodes.map((node) => (
@@ -2427,15 +2607,40 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           </div>
 
           {/* §11.5.11.3 B.3：五节点只是进度摘要，不能冒充真实事件历史。
-              ResearchEvent 时间线读取投影尚未接入，因此这里只列本页确实收到的真实回执。 */}
+              ResearchEvent 时间线接入既有 events API（Owner 私有、no-store、按 created_at 升序）。 */}
           <StageBlock
-            title="研究事件轨迹（真实回执）"
-            state="NOT_CONNECTED"
-            note="ResearchEvent 时间线读取投影尚未接入；五节点进度不是事件历史。以下只列本工作面确实收到的真实回执。"
+            title="研究事件轨迹（真实 ResearchEvent）"
+            state={demo ? "NOT_CONNECTED" : researchEventsError ? "ERROR" : researchEvents.length ? undefined : "EMPTY"}
+            note={demo
+              ? "演示模式不读取真实研究事件。"
+              : researchEventsError
+                ? "事件时间线读取失败，不能当作没有事件。"
+                : "来自服务端的真实 ResearchEvent（按时间升序）；五节点只是进度摘要，不冒充事件历史；用户暂停/停止与系统 HOLD 分开标注。"}
+          >
+            {researchEvents.length > 0 ? (
+              <ol className="studio__drawer-list">
+                {researchEvents.map((event) => (
+                  <li key={event.id}>
+                    <time dateTime={event.created_at}>{event.created_at}</time>
+                    {" · ["}{event.stage}{"] "}
+                    {RESEARCH_EVENT_LABELS[event.event] ?? event.event}
+                    {researchEventDetail(event.payload)}
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="studio__drawer-note">该任务尚无事件记录，或尚未读取到真实事件。</p>
+            )}
+          </StageBlock>
+
+          <StageBlock
+            title="本工作面收到的真实回执摘要"
+            state="CONFIRMED"
+            note="此处只汇总本页实际收到的回执，不能替代上方事件时间线。"
           >
             <ol className="studio__drawer-list">
               <li>委托回执：{delegation?.taskRef ? `研究任务 ${delegation.taskRef} 已受理` : "尚未收到服务端受理回执"}</li>
-              <li>研究状态：{currentResearch ? (currentResearch.status === "hold" ? "暂停（服务端 hold）" : currentResearch.materialsPending ? "材料待核验" : "已结束") : "尚未建立研究任务"}</li>
+              <li>研究状态：{currentResearch ? (currentResearch.userState === "STOPPED" ? "已由用户停止（不可续跑）" : currentResearch.userState === "PAUSED" ? "已由用户暂停" : currentResearch.status === "hold" ? "系统暂停（服务端 hold）" : currentResearch.materialsPending ? "材料待核验" : "已结束") : "尚未建立研究任务"}</li>
               <li>来源选择：{activeSourceChoices?.selectedId ? `已选定候选 ${activeSourceChoices.selectedId}` : "尚未选定来源候选"}</li>
               <li>原件获取：{sourceAcquisition?.message ?? "尚未申请原件核验"}</li>
               <li>受控生产：{production ? `${production.status}（${production.terminal?.stage ?? production.current_stage ?? "阶段未确认"}）` : "尚未申请 D00—D05"}</li>
@@ -2526,9 +2731,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
             <div className="studio__research-block" aria-label="正式知识生产申请">
               <h3>正式知识生产 · D00—D05</h3>
               <p className="studio__drawer-note">研究委托与研究线索不会自动变为合格史实。申请后须按来源、独立 G0—G5 资格及项目授权逐门核验；本步不发布作品。</p>
-              {currentResearch.status === "hold"
+              {currentResearch.userState === "STOPPED"
+                ? <p role="status" className="studio__drawer-note">这份研究已由你停止：历史与回执保留，不能继续或重新执行；如需新研究请重新发起委托。</p>
+                : currentResearch.status === "hold"
                 ? <>
-                    <p role="status" className="studio__drawer-note">研究委托仍处于暂停状态。前提就绪后，可继续原委托。</p>
+                    <p role="status" className="studio__drawer-note">研究委托仍处于暂停状态{currentResearch.userState === "PAUSED" ? "（由你主动暂停）" : "（系统 HOLD）"}。前提就绪后，可继续原委托。</p>
                     <button className="studio__ghost-btn" disabled={busy || reopening}
                       onClick={() => void continueResearch()}>{busy ? "正在继续…" : "继续研究"}</button>
                     {canRequestUnderstandingRecovery === currentResearch.taskId && (
@@ -2612,6 +2819,9 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                 : production.status === "PASS"
                   ? `本次已执行工序结束（${production.terminal?.stage ?? production.current_stage ?? "未确认阶段"}）；不代表D00—D05或整部作品准出。`
                   : `本次受控生产${production.status === "HOLD" ? "暂停" : "未通过"}（${production.terminal?.stage ?? production.current_stage ?? "阶段未确认"} / ${production.terminal?.gate_code ?? "独立资格未确认"}）${production.terminal?.reason_code ? "：" + production.terminal.reason_code : "；具体原因未持久核实"}${production.terminal?.verification_error ? "（" + production.terminal.verification_error + "）" : ""}。未取得独立知识资格，不得作为合格材料使用。`}
+              {productionFailureNote(production) && (
+                <p className="studio__drawer-note">{productionFailureNote(production)}</p>
+              )}
             </div>
           )}
 
@@ -2726,7 +2936,9 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
             {!plans && !generating && (
               <div className="studio__empty">
                 {currentResearch?.status === "hold"
-                  ? "这份研究仍在暂停。继续原委托并取得研究结果后，才能生成导演方案。"
+                  ? currentResearch.userState === "STOPPED"
+                    ? "这份研究已由你停止：历史保留但不可续跑，需重新发起委托后才能生成方案。"
+                    : "这份研究仍在暂停。继续原委托并取得研究结果后，才能生成导演方案。"
                   : currentResearch?.materialsPending
                     ? "材料仍待核验：可先回研究阶段选择并保存真实原件；也可先按当前证据边界生成方案（候选不等于史实）。"
                     : "研究完成后，可以在这里生成并比较两种导演方案。"}

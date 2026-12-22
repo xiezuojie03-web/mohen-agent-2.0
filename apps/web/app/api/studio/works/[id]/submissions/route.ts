@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { submitWork } from "../../../../../../lib/publication";
+import { submitOwnedWork } from "../../../../../../lib/publication";
 import { guardRoute } from "../../../../../../lib/guard";
 import { getSession } from "../../../../../../lib/session";
 
@@ -24,9 +24,16 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     }
   } catch { return NextResponse.json({ ok: false, reason: "bad_request" }, { status: 400 }); }
   const session = await getSession();
+  if (!session) return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
   try {
-    const result = await submitWork(id, revisionId, session?.uid);
-    return NextResponse.json(result, { status: result.ok ? 200 : result.reason === "revision_required" ? 400 : 409 });
+    // 逐请求绑定可信主体=作品 Owner、同 Owner 的 ACTIVE 项目与精确修订；失败关闭且不写。
+    const result = await submitOwnedWork(id, revisionId, session.uid);
+    const status = result.ok ? 200
+      : result.reason === "forbidden" ? 403
+      : result.reason === "revision_required" ? 400
+      : result.reason === "project_binding_required" || result.reason === "revision_not_bound" ? 409
+      : 409;
+    return NextResponse.json(result, { status });
   } catch {
     return NextResponse.json({ ok: false, reason: "submission_unavailable" }, { status: 503 });
   }

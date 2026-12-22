@@ -71,7 +71,7 @@ describe("HP08 task-level budget and safe restart boundaries",()=>{
   it('rechecks zero-spend prerequisite HOLD through the existing CAS without inventing funding',async()=>{
     queryRows.mockResolvedValueOnce([{prompt:'original commission',topic:'generic',checkpoint:{studio,holdReason:'research_prerequisites',holdAt:{toolId:'llm-understand'},budgetSpent:0,reserved:0,ceiling:8}}]).mockResolvedValueOnce([{task_id:taskId}]);
     runResearch.mockRejectedValue(new ResearchPrerequisiteHold(['REAL_PROVIDER_UNAVAILABLE']));
-    expect(await resumeResearchTask(taskId,undefined,sessionToken)).toMatchObject({taskId,status:'hold',holdReason:'research_prerequisites'});
+    expect(await resumeResearchTask(taskId,undefined,sessionToken,undefined,owner)).toMatchObject({taskId,status:'hold',holdReason:'research_prerequisites'});
     expect(runResearch).toHaveBeenCalledOnce();
     expect(queryRows.mock.calls[1][0]).toContain("status = 'hold'");
     expect(JSON.parse(checkpointWrites().at(-1)![1].cp).budgetSpent).toBe(0);
@@ -92,7 +92,7 @@ describe("HP08 task-level budget and safe restart boundaries",()=>{
     queryRows.mockResolvedValueOnce([{prompt: "研究朱家角", topic: "generic", checkpoint}])
       .mockResolvedValueOnce([{task_id: taskId}]);
 
-    expect(await resumeResearchTask(taskId, undefined, sessionToken)).toMatchObject({taskId, status: "done"});
+    expect(await resumeResearchTask(taskId, undefined, sessionToken, undefined, owner)).toMatchObject({taskId, status: "done"});
     expect(runResearch.mock.calls.at(-1)?.[3]).toMatchObject({projectId, sessionToken, settledUnderstanding: understanding});
     expect(JSON.parse(checkpointWrites().at(-1)![1].cp).budgetSpent).toBe(1);
   });
@@ -142,7 +142,7 @@ describe("HP08 task-level budget and safe restart boundaries",()=>{
         budgetSpent:1,reserved:0,ceiling:8,
       }),
     }]);
-    const task=await resumeResearchTask(taskId,10);
+    const task=await resumeResearchTask(taskId,10,undefined,undefined,owner);
     expect(task).toMatchObject({status:"hold",holdReason:"reconciliation_required"});
     expect(runResearch).not.toHaveBeenCalled();
     expect(run).not.toHaveBeenCalled();
@@ -153,7 +153,7 @@ describe("HP08 task-level budget and safe restart boundaries",()=>{
       prompt:"prior",topic:"generic",
       checkpoint:JSON.stringify({holdAt:{toolId:"llm-polish"},budgetSpent:3,reserved:0,ceiling:8}),
     }]);
-    const task=await resumeResearchTask(taskId,5);
+    const task=await resumeResearchTask(taskId,5,undefined,undefined,owner);
     expect(task.holdReason).toBe("resume_step_checkpoint_required");
     expect(runResearch).not.toHaveBeenCalled();
   });
@@ -163,20 +163,20 @@ describe("HP08 task-level budget and safe restart boundaries",()=>{
       prompt:"prior",topic:"generic",
       checkpoint:JSON.stringify({holdAt:{toolId:"llm-understand"},budgetSpent:0,reserved:0,ceiling:8}),
     }]);
-    const task=await resumeResearchTask(taskId,3);
+    const task=await resumeResearchTask(taskId,3,undefined,undefined,owner);
     expect(task).toMatchObject({status:"hold",holdReason:"additional_budget_requires_authorization"});
     expect(runResearch).not.toHaveBeenCalled();
   });
 
   it("does not accept a client number as authority to increase the saved ceiling",async()=>{
     queryRows.mockResolvedValueOnce([{prompt:"prior",topic:"generic",checkpoint:{holdReason:"budget",holdAt:{toolId:"llm-understand"},budgetSpent:0,reserved:0,ceiling:8}}]);
-    const task=await resumeResearchTask(taskId,1000);
+    const task=await resumeResearchTask(taskId,1000,undefined,undefined,owner);
     expect(task).toMatchObject({status:"hold",holdReason:"additional_budget_requires_authorization"});
     expect(runResearch).not.toHaveBeenCalled();expect(run).not.toHaveBeenCalled();
   });
   it("claims a zero-spend first-step resume using only the saved ceiling",async()=>{
     queryRows.mockResolvedValueOnce([{prompt:"prior",topic:"generic",checkpoint:{studio,holdReason:"budget",holdAt:{toolId:"llm-understand"},budgetSpent:0,reserved:0,ceiling:8}}]).mockResolvedValueOnce([{task_id:taskId}]);
-    const task=await resumeResearchTask(taskId,undefined,sessionToken);
+    const task=await resumeResearchTask(taskId,undefined,sessionToken,undefined,owner);
     expect(task.status).toBe("done");expect(runResearch.mock.calls[0][2].budget.ceiling).toBe(8);
     expect(queryRows.mock.calls[1][0]).toContain("status = 'hold'");
     const claimed=JSON.parse(queryRows.mock.calls[1][1].next);
@@ -184,7 +184,7 @@ describe("HP08 task-level budget and safe restart boundaries",()=>{
   });
   it("does not invoke any tool when another resume already claimed the checkpoint",async()=>{
     queryRows.mockResolvedValueOnce([{prompt:"prior",topic:"generic",checkpoint:{holdReason:"budget",holdAt:{toolId:"llm-understand"},budgetSpent:0,reserved:0,ceiling:8}}]).mockResolvedValueOnce([]);
-    const task=await resumeResearchTask(taskId);
+    const task=await resumeResearchTask(taskId,undefined,undefined,undefined,owner);
     expect(task).toMatchObject({status:"hold",holdReason:"task_state_conflict"});
     expect(runResearch).not.toHaveBeenCalled();expect(run).not.toHaveBeenCalled();
   });
@@ -193,7 +193,7 @@ describe("HP08 task-level budget and safe restart boundaries",()=>{
     const checkpoint:Record<string,unknown>={holdReason:"budget",holdAt:{toolId:"llm-understand"},budgetSpent:0,reserved:0,ceiling:8};
     delete checkpoint[field];
     queryRows.mockResolvedValueOnce([{prompt:"prior",topic:"generic",checkpoint}]).mockResolvedValueOnce([{task_id:taskId}]);
-    expect(await resumeResearchTask(taskId)).toMatchObject({status:"hold",holdReason:"resume_step_checkpoint_required"});
+    expect(await resumeResearchTask(taskId,undefined,undefined,undefined,owner)).toMatchObject({status:"hold",holdReason:"resume_step_checkpoint_required"});
     expect(runResearch).not.toHaveBeenCalled();
   });
   it("prevents budget-less follow-up on legacy tasks, with no model invocation",async()=>{
