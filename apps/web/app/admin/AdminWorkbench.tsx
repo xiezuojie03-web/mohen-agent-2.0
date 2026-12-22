@@ -26,6 +26,7 @@ import {
 } from "../../lib/admin-workspaces";
 import type { ZoneState } from "../../lib/admin-workspaces";
 import { registerWorkfaceAdapterIfAbsent, notifyWorkfaceContextChange } from "../lib/mohen/adapter-contract";
+import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import type { TypedRefV1 } from "../lib/mohen/types";
 import Link from "next/link";
 import { buildWatchHref } from "../../lib/watch-entry";
@@ -157,7 +158,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
       },
       getAllowedActions: () => [],
       getReturnAnchor: () => ({ surface: "admin", path: "/admin" }),
-      subscribeTaskState: () => () => {},
+      subscribeTaskState: (listener) => subscribeLiveTaskState(listener),
     });
   }, []);
 

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
+import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import { isDemoMode, subscribeDemoSession } from "../lib/mohen/demo/demo-session";
 import {
   PERSONAL_DOMAINS,
@@ -206,7 +207,7 @@ export default function PersonalSpaceWorkbench() {
       }),
       getAllowedActions: () => [],
       getReturnAnchor: () => ({ surface: "personal", path: "/personal", viewKey: activeRef.current }),
-      subscribeTaskState: () => () => {},
+      subscribeTaskState: (listener) => subscribeLiveTaskState(listener),
     });
     return () => unregisterWorkfaceAdapter("personal");
   }, [demo]);

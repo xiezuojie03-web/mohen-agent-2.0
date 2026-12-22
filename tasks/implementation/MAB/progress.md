@@ -1279,3 +1279,34 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - `tasks/results/MAB/STC-06/Batch-17.md` · `4095c191e0d7d28e877d2bc4c3948005aa4f5fa1`
 - `tasks/results/MAB/STC-06/Batch-20.md` · `2fa17a1a49f5166a35253c2ac3c742d16806ebc0`
 - `tasks/implementation/MAB/progress.md` · `fa2b328516875df14f356eb6b3c7881115f0d4b9`
+
+## 2026-12-22｜STC-06｜WP-G4-04 / WP-G1-04 / C-06 / G-04 / G-05 / M5-02｜全局墨痕 Live 真实研究任务接线（本地工程实施，隔离测试通过，生产验证 NOT_RUN）
+
+- 卡/WP：Batch-04 WP-G4-04（REV-G4-04-01—06，GL-003/GL-017/XWK-012）、Batch-01 WP-G1-04、Batch-15 C-06、B3 §13.6.1 及 G-04/G-05/C-06/M5-02；REMEDIATION §2 首步与 §3「STC-06 联各面/20」R4 断言判据修复。授权依据：OWNER_WORKING_AGREEMENT §6 STC06-HOST-20261222（Owner 本轮启动指令生效）。
+- 起点与同步：本地起点/远端 `origin/main` 均为 `9bfb87bd7c668170a7ade0fb562d3ae5efb48873`（`git fetch origin main` 后无新增提交，左右计数 0/0），按 README 第 1 步一次增量同步（前次 ff-only 已到该基线），无未提交旧改动、无冲突。
+- 提交：本回执随本轮本地提交写入；提交前复跑全量单元测试、web typecheck 与 build 均通过。
+
+### 实际变更（仅工程源码/测试/状态文档，未改数据库、未部署）
+
+- 新增 `apps/web/app/lib/mohen/live-task.ts`：Live 委托纯函数——合法情境判定 `liveDelegationBlockReason`（须真实工作面上下文；Studio 可按既有入口新建本人项目，其他面须本人 LIVE projectRef，不猜项目、不借权）、委托预览 `livePreviewProposal`（须用户确认）、请求体构造 `buildLiveResearchTaskBody`（对齐既有 `POST /api/studio/research-tasks` 字段）与 `buildLiveProjectBody`；`deriveLiveTaskView` 按 §13.6.1 把 status/events/receipts 投影为 `TaskReceipt`+消息：running→RUNNING；hold(材料 HOLD)→WAITING_INPUT；hold 无材料→BLOCKED；done 且材料 CURRENT、有 decision 对象且存在 `kind=checkpoint,status=settled` 回执→COMPLETED；done 其他→PARTIAL（progress 注明回执未核实）；未知→BLOCKED；`checkpointRef` 取最后 checkpoint 回执；`resultRefs` 取 `checkpoint.studio.brief_asset_ref`（LIVE/research_brief）；`executionReceiptRefs=[]`（研究任务当前无 studio.execution_receipts，不把事件/HTTP 响应当执行回执）；`nextAllowedActions` 仅接受服务端白名单内枚举。
+- 新增 `apps/web/app/lib/mohen/live-task-store.ts`：模块级单例 Live 任务 store（`createLiveTaskStore` 可注入 fetch/uuid/轮询，`getLiveHostTaskStore`、`subscribeLiveTaskState`）。流程：preview→确认后 POST；拒绝/未确认/超时不会发送；同一 text/surface/projectId 重复预览保留同一幂等键；网络失败/超时/5xx 按「结果未知」保留 pending 与同一幂等键，再确认用同 key 重试对账；4xx 已知拒绝清 pending 报错；401 清私有投影并停止轮询；403/404 清回执；轮询并发去重；网络失败保留最后一次真实回执并报错，恢复后清除；终态（done/hold）停轮询；`adoptTask` 不覆盖已有任务，仅接管无任务时工作面提供的 taskRef。
+- 重写 `apps/web/app/lib/mohen/host-context.tsx`：移除 `LIVE_HOLD_REASON`；Live 模式读 liveStore 快照，`connection = isDemoMode ? "DEMO_ADAPTER" : "LIVE_TASK"`、`holdReason=null`；`submitUserInput` 先 preview、`confirmPendingAction` 调 confirmPending；订阅 `activeAdapter.subscribeTaskState`，切面清理旧订阅；`contextTaskRefId`（LIVE research_task）接 `adoptTask`；`window online`/`visibilitychange` 触发 refresh；Demo 模式清理 live 状态、凭据隔离不变。
+- `apps/web/app/components/MohenHost.tsx`：Live 区改为真实接线界面（消息、空态说明、`TaskConfirmation`、错误 alert、`TaskStatus receipt simulated=false`、真实结果/检查点回执与边界说明）；`submit()` 使用 `host.submitUserInput(text)`，被拒保留输入；按钮随 `livePhase==="sending"` 显示发送中；Demo 区保持原 Demo 行为。
+- `apps/web/app/lib/mohen/types.ts`（`MohenConnection` 增加 `LIVE_TASK`）、`host-state.ts`（open/有任务/Demo/Live 可见状态派生；Live 无任务 QUIET）、`MohenShared.tsx`（`StatusBadge` 支持 `LIVE_TASK`→「已接入 · M5 研究任务」）。
+- 新增 `apps/web/app/lib/research-task-view.ts` `computeResearchNextAllowedActions`；`apps/web/lib/studio-research.ts` 新增 `getTaskReceipts`；`status/route.ts` 收紧为 Owner-only `cache-control: private, no-store` 并返回 `receipts` 与 `next_allowed_actions`；`events/route.ts`、`resume/route.ts` 响应头统一 `private, no-store`。
+- 六面 `subscribeTaskState` 统一接入 `subscribeLiveTaskState`：`HomeDiscoveryStage.tsx`、`ExploreWorkbench.tsx`、`StudioWorkbench.tsx`、`AdminWorkbench.tsx`、`WatchGallery.tsx`、`PersonalSpaceWorkbench.tsx`；Studio 适配器输出 `taskRef`（LIVE research_task）并在任务变化时通知重读情境。
+- 测试：新增 `tests/unit/stc06-live-host-integration.test.ts`（18 项）、`tests/unit/stc06-research-task-view-route.test.ts`（3 项）；更新 `stc06-g20-wave6-personal.test.ts`（Host Live 接入断言）、`stc06-g1-owner-boundary.test.ts` 与 `studio-task-material-routes.test.ts`（private,no-store / receipts 断言）、`stc06-g20-wave7-r4.test.ts`（修复原 `indexOf(字符串)` 恒真断言，改为逐表遍历所有 `admin__table-wrap`，并新增「移除末表包裹必须失败」反例）。
+
+### 验证命令与结果（本地隔离）
+
+- `npx vitest run --config vitest.unit.config.ts`：177 文件、1290 项全部通过（含上述新增/更新测试）。
+- `pnpm --filter @mohen/web typecheck`：通过（exit 0）。
+- `pnpm --filter @mohen/web build`：通过（exit 0，约 110s；Next.js 产物生成；无源码错误）。
+
+### 限制与责任（NOT_RUN / NOT_VERIFIED）
+
+- 本轮为本地工程实施与隔离单测（fetch 以测试替身注入，未连真实数据库/会话/Provider/部署环境）；本机无生产凭据环境变量，生产验证、真实 HTTP/浏览器实测、部署均为 **NOT_RUN**。
+- 六面扩展：当前仅 Studio 可经全局墨痕发起新的真实研究委托；HOME/EXP/Admin/WATCH/Personal 适配器尚无本人项目绑定（`projectRef`），Live 提交时按规则明确拒绝并说明，不猜项目、不把返回锚点当授权；各面「提交最小合法情境」的上下文接入与真实协作正反例仍待按 Batch-04/20 继续实施与实测。
+- 真实执行回执：研究任务暂无 `studio.execution_receipts`，`executionReceiptRefs` 保持空，done+结果+CURRENT 材料但无已结算 checkpoint 回执时按 PARTIAL 显示，不冒充 COMPLETED。
+- 集成验收、生产验证与 Owner 最终签收未进行；主状态保持 STC06_INTEGRATION_ACCEPTANCE_NOT_READY；未达到最终准出，不关闭阶段 C。
+- 下一动作：继续 REMEDIATION §3 剩余工程（H-09 RLS 逐表复核与权限、STC-01/04 搜索/通知/提示交互、STC-03 材料资格重验、匿名内部文件名收紧、HOME/EXP 真实投影、Personal 偏好 MOH-005 与导出删除 PER-022/023、H-04 watch_sessions、R4 平板/桌面/辅助技术实测），并在具备环境后执行真实生产验证；正式写回 main 前再次核验远端变化与冲突。

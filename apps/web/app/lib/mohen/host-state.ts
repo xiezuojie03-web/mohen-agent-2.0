@@ -53,10 +53,9 @@ export function createInitialHostState(): HostState {
 /**
  * 可见状态推导（§11.2 十态 + 诚实连接态，纯函数便于测试）。
  * 顺序即优先级：
- *   1. 用户主动展开 → OPEN（浮动）或 COLLABORATING（并列）——在 Live 模式下同样生效，
- *      使「用户主动展开 Host 后状态与实际 UI 一致」（修复 E-1）。
- *   2. Live 未接线 → 恒为 QUIET（诚实 HOLD，绝不显示 RUNNING/COMPLETED）。
- *   3. Demo 有任务 → 由 TaskReceipt 状态推导。
+ *   1. 用户主动展开 → OPEN（浮动）或 COLLABORATING（并列）。
+ *   2. 有 TaskReceipt（Demo 模拟或 Live 真实研究回执）→ 按回执状态派生。
+ *   3. Live 无任务 → QUIET（不伪造 RUNNING/COMPLETED）。
  *   4. Demo 轻提示 → HINT。
  */
 export function computeMohenVisibleState(input: {
@@ -71,8 +70,8 @@ export function computeMohenVisibleState(input: {
   if (input.open) {
     return input.presentation === "docked" ? "COLLABORATING" : "OPEN";
   }
-  if (input.mode === "LIVE") return "QUIET";
   if (input.taskState) return visibleStateForReceipt(input.taskState);
+  if (input.mode === "LIVE") return "QUIET";
   if (!input.muted && input.autoHint && input.hint) return "HINT";
   return "QUIET";
 }

@@ -15,6 +15,7 @@ import {
 } from "./mohen/MohenShared";
 import { DEMO_DISCLAIMER, DEMO_MOHEN_SUGGESTIONS } from "../lib/mohen/demo/demo-fixtures";
 import { notifySuggestionAdopted } from "../lib/mohen/adapter-contract";
+import { visibleStateForReceipt } from "../lib/mohen/demo/DemoMohenAdapter";
 import { WORKFACE_LABELS, WORKFACE_IDS, type WorkfaceId } from "../lib/mohen/types";
 
 const SURFACE_PATHS: Record<WorkfaceId, string> = {
@@ -26,26 +27,17 @@ const SURFACE_PATHS: Record<WorkfaceId, string> = {
   admin: "/admin",
 };
 
-// 全局唯一墨痕宿主（G-04/C-06，B3 §11.2 + PDW-00 §9.2 + R4屏幕基线）。
+// 全局唯一墨痕宿主（G-04/C-06，B3 §11.2 + §13.6.1 + PDW-00 §9.2 + R4屏幕基线）。
 // 唯一实例挂载于根布局；当前工作面只向它提供活动上下文与适配器。
-// Live（未获Runtime授权）：只呈现诚实的未接入/HOLD，不请求任何 /api/mohen/*，
-// 不产生事件或Receipt，绝不显示 RUNNING/COMPLETED。
+// Live（STC06-HOST-20261222）：接入既有 M5 研究任务（复用既有 API/事件/回执），
+// 经用户明确确认后提交；未经确认不发送，不伪造 RUNNING/COMPLETED。
 // Demo：由确定性DemoMohenAdapter驱动建议/确认/模拟任务/Receipt/结果返回与跨面交接，
 // 所有产出持续标记「模拟」，不冒充真实Provider执行。
-
-// E-04：普通用户可见的 Live 表达只给白话服务状态。
-// 工程原文（LIVE_HOLD_REASON：Runtime 授权门/适配器/事件接线）保留在 host-context 供审计与适配层，
-// 不作为普通面板主体呈现。
-const LIVE_USER_TITLE = "墨痕暂时无法回应";
-const LIVE_USER_DETAIL =
-  "连接还没有接通。你可以先把想说的写在这里；当前不会发送，也不会执行任何任务。";
-const LIVE_UNSENT_NOTICE = "未发送：墨痕当前无法接收请求，这段内容只留在本页面。";
 
 export default function MohenHost() {
   const host = useMohenHost();
   const router = useRouter();
   const [input, setInput] = useState("");
-  const [liveNotice, setLiveNotice] = useState<string | null>(null);
   const [handoffTarget, setHandoffTarget] = useState<WorkfaceId>("home");
   const anchorRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -86,17 +78,15 @@ export default function MohenHost() {
     ? DEMO_MOHEN_SUGGESTIONS.find((s) => s.surface === host.activeSurface) ?? null
     : null;
   const resultReady = host.receipt?.state === "COMPLETED";
+  const liveSending = !isDemo && host.livePhase === "sending";
 
   function submit() {
     const text = input.trim();
     if (!text) return;
-    if (!isDemo) {
-      // Live 未接通：保留用户输入，明确未发送/未执行，不产生任务或回执。
-      setLiveNotice(LIVE_UNSENT_NOTICE);
-      return;
-    }
-    host.submitUserInput(text);
-    setInput("");
+    // Live：仅生成待确认委托；真正发送只在用户确认后由 Host 运行态发起。
+    // 被拒（如当前工作面没有绑定项目）时保留输入，不静默丢弃、不伪造已发送。
+    const accepted = host.submitUserInput(text);
+    if (accepted) setInput("");
   }
 
   function adoptSuggestion() {
@@ -108,6 +98,8 @@ export default function MohenHost() {
       notifySuggestionAdopted(host.activeSurface, suggestion.suggestionId);
     }
   }
+
+  const liveBadge = !isDemo && host.receipt ? visibleStateForReceipt(host.receipt.state) : null;
 
   return (
     <div className={`mohen-host${host.docked ? " mohen-host--docked" : ""}`}>
@@ -131,6 +123,7 @@ export default function MohenHost() {
               </div>
               <div className="mohen-host__head-tools">
                 {isDemo ? <StatusBadge state="SIMULATED" /> : <StatusBadge state={host.connection} />}
+                {liveBadge && <StatusBadge state={liveBadge} />}
                 {host.dockedCapable && (
                   <button
                     type="button"
@@ -205,9 +198,69 @@ export default function MohenHost() {
               />
 
               {!isDemo && (
-                <section className="mohen-host__hold" role="status" aria-live="polite">
-                  <strong>{LIVE_USER_TITLE}</strong>
-                  <p className="mohen-host__hold-reason">{LIVE_USER_DETAIL}</p>
+                <section className="mohen-host__live" aria-label="真实研究协作区">
+                  {host.messages.length > 0 && (
+                    <div className="mohen-host__messages" aria-live="polite">
+                      {host.messages.map((message) => (
+                        <div key={message.id} className={`mohen-host__message mohen-host__message--${message.role}`}>
+                          <span>{message.text}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {!host.receipt && !host.pendingConfirmation && !host.lastError && (
+                    <section className="mohen-host__hold" role="status" aria-live="polite">
+                      <strong>已接入真实研究任务</strong>
+                      <p className="mohen-host__hold-reason">
+                        写下想研究的问题：提交前会先请你确认，未经确认不会发送、执行或计费。
+                      </p>
+                    </section>
+                  )}
+
+                  {host.pendingConfirmation && (
+                    <TaskConfirmation
+                      proposal={host.pendingConfirmation}
+                      simulated={false}
+                      onConfirm={() => host.confirmPendingAction(true)}
+                      onReject={() => host.confirmPendingAction(false)}
+                    />
+                  )}
+
+                  {host.lastError && (
+                    <p className="mohen-host__meta mohen-host__live-error" role="alert">
+                      {host.lastError}
+                    </p>
+                  )}
+
+                  {host.receipt && <TaskStatus receipt={host.receipt} simulated={false} />}
+
+                  {host.receipt && (
+                    <div className="mohen-host__result">
+                      <small>结果与回执 · 真实研究任务</small>
+                      {host.receipt.resultRefs.length > 0 && (
+                        <div className="mohen-host__result-refs">
+                          {host.receipt.resultRefs.map((ref) => (
+                            <EvidenceLabel
+                              key={`${ref.type}:${ref.id}:${ref.revision ?? ""}`}
+                              label={`${ref.type} ${ref.id}${ref.revision ? `@${ref.revision}` : ""}`}
+                            />
+                          ))}
+                        </div>
+                      )}
+                      {(host.receipt.executionReceiptRefs.length > 0 || host.receipt.checkpointRef) && (
+                        <p className="mohen-host__receipt-line">
+                          {host.receipt.executionReceiptRefs.length > 0
+                            ? `执行回执：${host.receipt.executionReceiptRefs.map((r) => r.receiptId).join("、")} · `
+                            : ""}
+                          检查点：{host.receipt.checkpointRef?.ref ?? "尚无持久检查点回执"}
+                        </p>
+                      )}
+                      <p className="mohen-host__boundary-note">
+                        以上任务、事件与回执来自既有 M5 研究任务与真实服务；未确认、失败或未核实的结果不会标记为完成。
+                      </p>
+                    </div>
+                  )}
                 </section>
               )}
 
@@ -339,7 +392,7 @@ export default function MohenHost() {
               )}
 
               {/* 统一面板骨架（E-05）：Demo 与 Live 共用同一输入区。
-                  Live 未接通时保留用户输入并明示「未发送/未执行」，不假装接入 Runtime。 */}
+                  Live 提交前先展示确认；被拒或失败时如实显示原因并保留输入，不假装已发送。 */}
               <form
                 className="mohen-host__input"
                 onSubmit={(e) => {
@@ -351,20 +404,18 @@ export default function MohenHost() {
                   value={input}
                   onChange={(e) => {
                     setInput(e.target.value);
-                    if (liveNotice) setLiveNotice(null);
                   }}
-                  placeholder={isDemo ? "对墨痕说点什么（演示对话）…" : "写下你想问墨痕的…（当前不会发送）"}
-                  aria-label={isDemo ? "演示对话输入" : "墨痕输入（当前未接通）"}
+                  placeholder={isDemo ? "对墨痕说点什么（演示对话）…" : "对墨痕说点什么…（提交前会请你确认）"}
+                  aria-label={isDemo ? "演示对话输入" : "墨痕输入"}
                 />
-                <button type="submit" className="mohen-host__ctrl mohen-host__ctrl--primary" disabled={!input.trim()}>
-                  {isDemo ? "发送" : "发送（未接通）"}
+                <button
+                  type="submit"
+                  className="mohen-host__ctrl mohen-host__ctrl--primary"
+                  disabled={!input.trim() || liveSending}
+                >
+                  {isDemo ? "发送" : liveSending ? "发送中…" : "发送"}
                 </button>
               </form>
-              {!isDemo && liveNotice && (
-                <p className="mohen-host__meta" role="status">
-                  {liveNotice}
-                </p>
-              )}
             </div>
           </MohenPanel>
         </div>

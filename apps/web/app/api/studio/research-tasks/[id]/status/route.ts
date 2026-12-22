@@ -1,6 +1,7 @@
 import {signDatabaseSessionToken} from "../../../../../../lib/auth";
 import { NextResponse } from "next/server";
-import { getTaskStatus } from "../../../../../../lib/studio-research";
+import { getTaskReceipts, getTaskStatus } from "../../../../../../lib/studio-research";
+import { computeResearchNextAllowedActions } from "../../../../../../lib/research-task-view";
 import { canAccess } from "../../../../../../lib/ownership";
 import { getSession } from "../../../../../../lib/session";
 
@@ -8,7 +9,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // API-039 GET /api/studio/research-tasks/:id/status —— 研究任务状态（对齐 FA-016-01 五节点进展）
-const privateJson=(body:unknown,options:{status?:number}={})=>NextResponse.json(body,{...options,headers:{"cache-control":"no-store"}});
+// REV-G1-04-01 / B3 §13.6.1：状态/回执为私有数据，只按对象 Owner 放行；响应 private, no-store。
+const privateJson=(body:unknown,options:{status?:number}={})=>NextResponse.json(body,{...options,headers:{"cache-control":"private, no-store"}});
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
@@ -25,5 +27,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (!task) {
     return privateJson({ ok: false, reason: "task_not_found" }, { status: 404 });
   }
-  return privateJson({ ok: true, task });
+  const receipts = await getTaskReceipts(id);
+  const { status, checkpoint } = task as { status?: unknown; checkpoint?: unknown };
+  const nextAllowedActions = computeResearchNextAllowedActions({ status, checkpoint }, receipts);
+  return privateJson({ ok: true, task, receipts, next_allowed_actions: nextAllowedActions });
 }

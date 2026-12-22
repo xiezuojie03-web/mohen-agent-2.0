@@ -22,6 +22,7 @@ import {
   registerWorkfaceAdapter,
   unregisterWorkfaceAdapter,
 } from "../lib/mohen/adapter-contract";
+import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 
 // 自动漫游每帧推进的像素（约 0.9px/帧 @60fps ≈ 54px/s），轨道位置连续推进，非定时切换视角。
 const ROAM_SPEED_PX_PER_FRAME = 0.9;
@@ -269,7 +270,7 @@ export default function HomeDiscoveryStage({
         cardId: focusRef.current ?? undefined,
         cursor: phaseRef.current.toFixed(4),
       }),
-      subscribeTaskState: () => () => {},
+      subscribeTaskState: (listener) => subscribeLiveTaskState(listener),
     });
     return () => unregisterWorkfaceAdapter("home");
   }, [demoCards]);

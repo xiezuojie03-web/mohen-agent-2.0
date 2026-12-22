@@ -38,6 +38,7 @@ import {
   registerWorkfaceAdapter,
   unregisterWorkfaceAdapter,
 } from "../lib/mohen/adapter-contract";
+import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 
 /** 事件草稿：身份字段、版本、Actor 与时间由 commit() 统一派生。 */
 type EventSeed = { type: ExplorationEvent["type"] } & Record<string, unknown>;
@@ -325,7 +326,7 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
             }
           : undefined,
       }),
-      subscribeTaskState: () => () => {},
+      subscribeTaskState: (listener) => subscribeLiveTaskState(listener),
       // P2-02：墨痕建议被用户明确采纳后，EXP 只把它变成「待用户确认的候选」，
       // 不直接移动舞台；舞台改变仍须用户在 EXP 中确认候选。
       onSuggestionAdopted: () => {

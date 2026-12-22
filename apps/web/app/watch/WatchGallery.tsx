@@ -6,6 +6,7 @@ import type { PublishedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import { WATCH_ENTRY_FROM_LABELS, type WatchEntry } from "../../lib/watch-entry";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
+import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import { isDemoMode, subscribeDemoSession } from "../lib/mohen/demo/demo-session";
 import WatchDemoGallery from "./WatchDemoGallery";
 import WatchWorld from "./components/WatchWorld";
@@ -140,7 +141,7 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
             viewKey: String(currentRef.current),
           }
         : { surface: "watch", path: "/watch" }),
-      subscribeTaskState: () => () => {},
+      subscribeTaskState: (listener) => subscribeLiveTaskState(listener),
     });
     return () => unregisterWorkfaceAdapter("watch");
   }, []);

@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { usePathname, useRouter } from "next/navigation";
 import {
   listRegisteredWorkfaces,
+  notifyWorkfaceContextChange,
   subscribeWorkfaceRegistry,
   type WorkfaceAdapter,
 } from "./adapter-contract";
@@ -21,6 +22,12 @@ import {
 } from "./demo/demo-session";
 import { installDemoNetworkGuard, uninstallDemoNetworkGuard } from "./demo/demo-network-guard";
 import { DEMO_MOHEN_SUGGESTIONS, DEMO_TYPED_REFS } from "./demo/demo-fixtures";
+import { isLiveUuid } from "./live-task";
+import {
+  getLiveHostTaskStore,
+  type LiveTaskPhase,
+  type LiveTaskSnapshot,
+} from "./live-task-store";
 import type {
   AgentMessage,
   ContextEnvelopeV1,
@@ -35,10 +42,10 @@ import type {
   WorkfaceId,
 } from "./types";
 
-// §11.2 诚实态：Live 接线（P1-02/E-04）授权前，宿主只显示未接入/HOLD，
-// 不产生任何任务、事件或回执，绝不显示 RUNNING 或 COMPLETED。
-export const LIVE_HOLD_REASON =
-  "真实 Agent Runtime 事件接线尚未获得专业授权（P1-02/E-04）。当前只展示未接入状态，不产生任务、事件或回执。";
+// §11.2 + §13.6.1（STC06-HOST-20261222）：Live 分支已接入既有 M5 研究任务
+// （POST /api/studio/research-tasks 与其 status/events 既有 Route），不另建任务/回执真源。
+// 任何真实委托必须经用户明确确认才发送；未确认/拒绝/失败不产生任务；租户/身份/权限
+// 始终由服务端重新派生，宿主不持有或推导 Principal/Owner/角色/资格。
 
 const SURFACE_FROM_PATH: Array<[string, WorkfaceId]> = [
   ["/explore", "exp"],
@@ -95,6 +102,16 @@ function receiptFromSnapshot(
   };
 }
 
+const IDLE_LIVE_SNAPSHOT: LiveTaskSnapshot = {
+  phase: "idle",
+  pendingProposal: null,
+  receipt: null,
+  messages: [],
+  taskId: null,
+  error: null,
+  lastReadAt: null,
+};
+
 export interface HostContextValue {
   mode: "LIVE" | "DEMO";
   connection: MohenConnection;
@@ -122,13 +139,14 @@ export interface HostContextValue {
   dockWidth: number;
   setPresentationMode: (mode: HostPresentation) => void;
   setDockWidth: (width: number) => void;
-  // 任务与交接（Demo由确定性Mock适配器驱动；Live恒为null）
+  // 任务与交接（Demo由确定性Mock适配器驱动；Live复用既有M5研究任务Route）
   messages: AgentMessage[];
   receipt: TaskReceipt | null;
   envelope: ContextEnvelopeV1 | null;
   handoffTrail: DemoHandoffRecord[];
   pendingConfirmation: Proposal | null;
-  submitUserInput: (text: string) => void;
+  livePhase: LiveTaskPhase;
+  submitUserInput: (text: string) => boolean;
   confirmPendingAction: (accept: boolean) => void;
   requestHandoff: (targetSurface: WorkfaceId) => void;
   returnToOrigin: () => void;
@@ -170,6 +188,20 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
   // 真正进入并列协作：仅在并列工作面 + 宽视口 + 面板展开时生效。
   const docked = open && presentation === "docked" && dockedCapable && isWide;
 
+  // Live 任务运行态（唯一实例，跨工作面保留同一任务的一份有效订阅）。
+  const liveStore = useMemo(() => getLiveHostTaskStore(), []);
+  const [liveSnapshot, setLiveSnapshot] = useState<LiveTaskSnapshot>(() => {
+    try {
+      return liveStore.getSnapshot();
+    } catch {
+      return IDLE_LIVE_SNAPSHOT;
+    }
+  });
+  useEffect(() => {
+    setLiveSnapshot(liveStore.getSnapshot());
+    return liveStore.subscribe(() => setLiveSnapshot(liveStore.getSnapshot()));
+  }, [liveStore]);
+
   // 注册表订阅 + 首次重读（子组件注册 effect 先于本 effect 执行）。
   const [adapters, setAdapters] = useState<WorkfaceAdapter[]>(() => listRegisteredWorkfaces());
   useEffect(() => {
@@ -195,6 +227,11 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
       uninstallDemoNetworkGuard();
     };
   }, [mode]);
+
+  // 进入 Demo 时清除 Live 私有投影（不把真实任务回执带入演示态）。
+  useEffect(() => {
+    if (mode === "DEMO") liveStore.clear();
+  }, [mode, liveStore]);
 
   // Demo适配器生命周期：进入时创建并恢复快照；退出时销毁。
   useEffect(() => {
@@ -248,40 +285,95 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeAdapter, activeSurface, registryVersion]);
 
+  // 切面时只保留当前工作面的一份任务订阅；卸载/切换即退订（不产生事件或回执）。
+  useEffect(() => {
+    if (!activeAdapter || typeof activeAdapter.subscribeTaskState !== "function") return;
+    const unsubscribe = activeAdapter.subscribeTaskState(() => {
+      // 订阅变化统一转为上下文重读；真实任务/事件真源仍在既有 Route。
+      notifyWorkfaceContextChange();
+    });
+    return () => {
+      if (typeof unsubscribe === "function") unsubscribe();
+    };
+  }, [activeAdapter]);
+
+  // 工作面提供真实任务引用时（如重开 Studio 的历史任务），在尚无跟踪任务时接管读取。
+  const contextTaskRefId = useMemo(() => {
+    const ref = activeContext?.taskRef;
+    if (!ref) return null;
+    if (ref.dataMode !== "LIVE" || ref.type !== "research_task") return null;
+    return isLiveUuid(ref.id) ? ref.id : null;
+  }, [activeContext]);
+  useEffect(() => {
+    if (mode !== "LIVE" || !contextTaskRefId) return;
+    liveStore.adoptTask(contextTaskRefId, activeSurface ?? undefined);
+  }, [mode, contextTaskRefId, activeSurface, liveStore]);
+
+  // 断线重连/回到页面前台：重读既有 Route（受 Owner 保护的 status/events），不新建任务。
+  useEffect(() => {
+    if (mode !== "LIVE" || typeof window === "undefined") return;
+    const refreshActive = () => {
+      if (liveStore.getSnapshot().taskId) void liveStore.refresh();
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") refreshActive();
+    };
+    window.addEventListener("online", refreshActive);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("online", refreshActive);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [mode, liveStore]);
+
+  const isDemoMode = mode === "DEMO";
+
   // 条件轻提示（DEMO）：切换工作面且无任务时给出该工作面建议；用户忽略后不再提示该面。
   useEffect(() => {
-    if (mode !== "DEMO" || !activeSurface || taskSnapshot) {
+    if (!isDemoMode || !activeSurface || taskSnapshot) {
       return;
     }
     if (dismissedHintSurfaceRef.current === activeSurface) return;
     const suggestion = DEMO_MOHEN_SUGGESTIONS.find((s) => s.surface === activeSurface);
     setHint(suggestion ? `${suggestion.title}：${suggestion.summary}` : null);
-  }, [mode, activeSurface, taskSnapshot, registryVersion]);
+  }, [isDemoMode, activeSurface, taskSnapshot, registryVersion]);
 
-  // 可见状态（§11.2 十态 + 诚实连接态）。open 优先于 Live 未接线（修复 E-1）；
-  // 并列协作时呈现 COLLABORATING，浮层展开呈现 OPEN。
+  const messages = useMemo<AgentMessage[]>(
+    () => (isDemoMode ? taskSnapshot?.messages ?? [] : liveSnapshot.messages),
+    [isDemoMode, taskSnapshot, liveSnapshot.messages],
+  );
+  const receipt = useMemo<TaskReceipt | null>(
+    () => (isDemoMode ? (taskSnapshot ? receiptFromSnapshot(taskSnapshot) : null) : liveSnapshot.receipt),
+    [isDemoMode, taskSnapshot, liveSnapshot.receipt],
+  );
+
+  // 可见状态（§11.2 十态 + 诚实连接态）：open 优先；有真实回执时按回执状态派生。
   const visibleState = useMemo<MohenVisibleState>(
     () =>
       computeMohenVisibleState({
         mode,
         open,
         presentation: docked ? "docked" : "overlay",
-        taskState: taskSnapshot?.state ?? null,
+        taskState: receipt?.state ?? null,
         muted,
         autoHint,
         hint,
       }),
-    [mode, open, docked, taskSnapshot, muted, autoHint, hint]
+    [mode, open, docked, receipt, muted, autoHint, hint]
   );
 
-  const connection: MohenConnection = mode === "DEMO" ? "DEMO_ADAPTER" : "NOT_CONNECTED";
-  const holdReason = mode === "LIVE" ? LIVE_HOLD_REASON : null;
+  // Live 分支已接入既有 M5 研究任务 Route；Demo 仍使用确定性演示适配器。
+  const connection: MohenConnection = isDemoMode ? "DEMO_ADAPTER" : "LIVE_TASK";
+  const holdReason: string | null = null;
 
-  const messages = useMemo<AgentMessage[]>(() => taskSnapshot?.messages ?? [], [taskSnapshot]);
-  const receipt = useMemo<TaskReceipt | null>(() => (taskSnapshot ? receiptFromSnapshot(taskSnapshot) : null), [taskSnapshot]);
   const pendingConfirmation = useMemo<Proposal | null>(
-    () => (taskSnapshot?.state === "AWAITING_USER_CONFIRMATION" ? taskSnapshot.proposal : null),
-    [taskSnapshot]
+    () =>
+      isDemoMode
+        ? taskSnapshot?.state === "AWAITING_USER_CONFIRMATION"
+          ? taskSnapshot.proposal
+          : null
+        : liveSnapshot.pendingProposal,
+    [isDemoMode, taskSnapshot, liveSnapshot.pendingProposal],
   );
   const handoffTrail = useMemo<DemoHandoffRecord[]>(() => session?.handoffTrail ?? [], [session]);
   const envelope = useMemo<ContextEnvelopeV1 | null>(
@@ -322,33 +414,47 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
   }, [activeSurface]);
 
   const submitUserInput = useCallback(
-    (text: string) => {
-      if (mode !== "DEMO" || !adapterRef.current) return;
+    (text: string): boolean => {
       const trimmed = text.trim();
-      if (!trimmed) return;
+      if (!trimmed) return false;
       setHint(null);
-      adapterRef.current.createTask({
-        surface: activeSurface ?? "home",
-        userInput: trimmed,
-        intent: "user_requested",
-        purpose: "demo_experience",
-        scope: ["demo:simulated"],
+      if (isDemoMode) {
+        if (!adapterRef.current) return false;
+        adapterRef.current.createTask({
+          surface: activeSurface ?? "home",
+          userInput: trimmed,
+          intent: "user_requested",
+          purpose: "demo_experience",
+          scope: ["demo:simulated"],
+        });
+        return true;
+      }
+      // Live：先生成待确认委托，未经用户确认不发送任何请求。
+      const result = liveStore.previewSubmission({
+        text: trimmed,
+        context: activeContext,
+        surface: activeSurface,
       });
+      return result.ok;
     },
-    [mode, activeSurface]
+    [isDemoMode, activeSurface, activeContext, liveStore]
   );
 
   const confirmPendingAction = useCallback(
     (accept: boolean) => {
-      if (mode !== "DEMO" || !adapterRef.current) return;
-      adapterRef.current.confirmAction(accept);
+      if (isDemoMode) {
+        if (!adapterRef.current) return;
+        adapterRef.current.confirmAction(accept);
+        return;
+      }
+      void liveStore.confirmPending(accept);
     },
-    [mode]
+    [isDemoMode, liveStore]
   );
 
   const requestHandoff = useCallback(
     (targetSurface: WorkfaceId) => {
-      if (mode !== "DEMO") return;
+      if (!isDemoMode) return;
       const now = readDemoSession();
       const sourceSurface = activeSurface ?? "home";
       const anchor = activeContext?.returnAnchor ?? { surface: sourceSurface, path: "/" };
@@ -374,7 +480,7 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
       };
       appendDemoHandoff(buildDemoHandoffRecord(envelopeV1));
     },
-    [mode, activeSurface, activeContext, taskSnapshot]
+    [isDemoMode, activeSurface, activeContext, taskSnapshot]
   );
 
   const returnToOrigin = useCallback(() => {
@@ -415,7 +521,7 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
       connection,
       visibleState,
       holdReason,
-      lastError: null,
+      lastError: isDemoMode ? null : liveSnapshot.error,
       adapters,
       registeredCount: adapters.length,
       activeSurface,
@@ -440,6 +546,7 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
       envelope,
       handoffTrail,
       pendingConfirmation,
+      livePhase: isDemoMode ? "idle" : liveSnapshot.phase,
       submitUserInput,
       confirmPendingAction,
       requestHandoff,
@@ -450,11 +557,12 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
       resetDemo,
     }),
     [
-      mode, connection, visibleState, holdReason, adapters, activeSurface, activeContext,
-      open, muted, autoHint, hint, openPanel, closePanel, toggleMuted, toggleAutoHint, dismissHint,
-      presentation, docked, dockedCapable, dockWidth, setPresentationMode, setDockWidth,
-      messages, receipt, envelope, handoffTrail, pendingConfirmation, submitUserInput,
-      confirmPendingAction, requestHandoff, returnToOrigin, session, enterDemo, exitDemo, resetDemo,
+      mode, connection, visibleState, holdReason, isDemoMode, liveSnapshot.error, liveSnapshot.phase,
+      adapters, activeSurface, activeContext, open, muted, autoHint, hint, openPanel, closePanel,
+      toggleMuted, toggleAutoHint, dismissHint, presentation, docked, dockedCapable, dockWidth,
+      setPresentationMode, setDockWidth, messages, receipt, envelope, handoffTrail,
+      pendingConfirmation, submitUserInput, confirmPendingAction, requestHandoff, returnToOrigin,
+      session, enterDemo, exitDemo, resetDemo,
     ]
   );
 

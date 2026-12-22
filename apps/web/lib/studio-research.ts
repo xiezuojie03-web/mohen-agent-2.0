@@ -871,6 +871,14 @@ export async function getTaskEvents(taskId: string) {
   );
 }
 
+/** 既有研究任务回执投影（public.study_asset_receipts，只读、按 Owner 路由调用）。 */
+export async function getTaskReceipts(taskId: string) {
+  return queryRows(
+    "select receipt_id::text as receipt_id, kind, stage, tool_id, cost, output_locator, status, created_at::text as created_at from public.study_asset_receipts where task_id = :'id' order by created_at asc",
+    { id: taskId }
+  );
+}
+
 export async function getTaskStageEvents(taskId: string, stage: string) {
   return queryRows(
     "select id::text as id, stage, event, payload, created_at::text as created_at from public.research_events where task_id = :'id' and stage = :'stage' order by created_at asc",

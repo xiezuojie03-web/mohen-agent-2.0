@@ -7,6 +7,7 @@ import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
 import type { Beat, DirectorPlan, WorkPanels, H1Finding } from "../../lib/studio-creation";
 import { STAGE_LABELS, deriveActiveStage, deriveUGates } from "../../lib/studio-ugates";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
+import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import type { TypedRefV1 } from "../lib/mohen/types";
 import { useMohenHost } from "../lib/mohen/host-context";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
@@ -175,6 +176,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const projectIdRef = useRef("");
   const stageRef = useRef(0);
   const revisionRef = useRef<{ workId: string; revisionId: string } | null>(null);
+  // 当前研究任务引用（仅用于宿主读取同一既有任务的状态/事件，不产生新任务）。
+  const researchTaskIdRef = useRef("");
   useEffect(() => {
     registerWorkfaceAdapterIfAbsent({
       id: "studio",
@@ -207,6 +210,9 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           projectRef: projectIdRef.current
             ? { dataMode: demo ? "DEMO" : "LIVE", type: "project", id: projectIdRef.current, sourceSurface: "studio" }
             : undefined,
+          taskRef: researchTaskIdRef.current
+            ? { dataMode: demo ? "DEMO" : "LIVE", type: "research_task", id: researchTaskIdRef.current, sourceSurface: "studio" }
+            : undefined,
           intent: "creation",
           purpose: "studio_work",
           scope: [STAGE_LABELS[stageRef.current] ?? "委托"],
@@ -216,7 +222,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       },
       getAllowedActions: () => [],
       getReturnAnchor: () => ({ surface: "studio", path: "/studio" }),
-      subscribeTaskState: () => () => {},
+      subscribeTaskState: (listener) => subscribeLiveTaskState(listener),
     });
   }, []);
   // Owner 决定：研究「项目」对用户隐形。页面不再要求选择或命名项目；用户发出第一句话时
@@ -468,6 +474,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   // 下一阶段只有在其前置门确为 CURRENT 时才由服务端给出；缺省即不可续跑。
   const [resumeFromStage, setResumeFromStage] = useState<string | null>(null);
   const [currentResearch, setCurrentResearch] = useState<{ taskId: string; status: "done" | "hold"; materialsPending?: boolean } | null>(null);
+  // 任务引用同步给唯一宿主（只用于读取同一既有任务，不产生事件）；任务变化时通知上下文重读。
+  useEffect(() => {
+    researchTaskIdRef.current = currentResearch?.taskId ?? lastTaskIdRef.current ?? "";
+    notifyWorkfaceContextChange();
+  }, [currentResearch?.taskId, currentResearch?.status]);
   const [sourceChoices, setSourceChoices] = useState<{
     taskId: string; candidates: {id: string; title: string; provider: string}[];
     selectedId: string | null; saving: boolean; error: string | null;

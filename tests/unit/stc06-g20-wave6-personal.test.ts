@@ -117,29 +117,32 @@ describe("STC-06 Wave-6 WP-G6-02 札记正文读取与 Live 创建/编辑/删除
   });
 });
 
-describe("STC-06 Wave-6 Host Live 诚实边界（P1-02/E-04 未授权保持 NOT_CONNECTED）", () => {
-  it("唯一 Host Provider 在 Live 下连接恒 NOT_CONNECTED，且不自行构造事件/回执", () => {
+describe("STC-06 Wave-6 Host Live 边界（STC06-HOST-20261222 已补明授权后转为真实接入）", () => {
+  it("唯一 Host Provider 的 Live 分支接入既有 M5 研究任务运行态，不再停留在未接线 HOLD", () => {
     const host = src("apps/web/app/lib/mohen/host-context.tsx");
-    expect(host).toContain('mode === "DEMO" ? "DEMO_ADAPTER" : "NOT_CONNECTED"');
-    expect(host).toContain("P1-02/E-04");
-    expect(host).toContain("LIVE_HOLD_REASON");
-    expect(host).toContain('if (mode !== "DEMO" || !adapterRef.current) return;');
+    expect(host).toContain("getLiveHostTaskStore");
+    expect(host).toContain("previewSubmission");
+    expect(host).toContain("confirmPending");
+    expect(host).toContain('isDemoMode ? "DEMO_ADAPTER" : "LIVE_TASK"');
+    expect(host).not.toContain("LIVE_HOLD_REASON");
   });
 
-  it("Host 面板 Live 提交只提示未发送、不请求 /api/mohen/*，保留输入不回显凭据", () => {
+  it("Host 面板 Live 提交复用既有 Route、经确认才发送，不请求 /api/mohen/*，被拒时保留输入", () => {
     const ui = src("apps/web/app/components/MohenHost.tsx");
-    expect(ui).toContain("未发送：墨痕当前无法接收请求，这段内容只留在本页面。");
-    expect(ui).toContain("墨痕输入（当前未接通）");
-    expect(ui).toContain("发送（未接通）");
+    expect(ui).toContain("host.submitUserInput(text)");
+    expect(ui).toContain("TaskConfirmation");
+    expect(ui).toContain("simulated={false}");
+    expect(ui).toContain('aria-label={isDemo ? "演示对话输入" : "墨痕输入"}');
     expect(ui).not.toMatch(/fetch\(\s*["'`]\/api\/mohen/);
+    expect(ui).not.toContain("未发送：墨痕当前无法接收请求，这段内容只留在本页面。");
   });
 
-  it("研究任务 status/events 保持对象 Owner 私有与 no-store", () => {
+  it("研究任务 status/events 保持对象 Owner 私有与 private, no-store", () => {
     const status = src("apps/web/app/api/studio/research-tasks/[id]/status/route.ts");
     expect(status).toContain('canAccess("public.research_tasks", id, session.uid, false)');
-    expect(status).toContain('"cache-control":"no-store"');
+    expect(status).toContain('"cache-control":"private, no-store"');
     const events = src("apps/web/app/api/studio/research-tasks/[id]/events/route.ts");
     expect(events).toContain('guardRoute(params, "public.research_tasks", true)');
-    expect(events).toContain('"cache-control": "no-store"');
+    expect(events).toContain('"cache-control": "private, no-store"');
   });
 });

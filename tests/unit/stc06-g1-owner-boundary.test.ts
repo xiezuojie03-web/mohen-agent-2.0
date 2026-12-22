@@ -10,6 +10,7 @@ const m = vi.hoisted(() => ({
   guardRoute: vi.fn(),
   getTaskEvents: vi.fn(),
   getTaskStatus: vi.fn(),
+  getTaskReceipts: vi.fn(),
   resumeResearchTask: vi.fn(),
   reorderBeats: vi.fn(),
   submitWork: vi.fn(),
@@ -24,7 +25,8 @@ vi.mock("../../apps/web/lib/ownership", () => ({
 vi.mock("../../apps/web/lib/guard", () => ({ guardRoute: m.guardRoute }));
 vi.mock("../../apps/web/lib/auth", () => ({ signDatabaseSessionToken: m.signDatabaseSessionToken }));
 vi.mock("../../apps/web/lib/studio-research", () => ({
-  getTaskEvents: m.getTaskEvents, getTaskStatus: m.getTaskStatus, resumeResearchTask: m.resumeResearchTask,
+  getTaskEvents: m.getTaskEvents, getTaskStatus: m.getTaskStatus, getTaskReceipts: m.getTaskReceipts,
+  resumeResearchTask: m.resumeResearchTask,
 }));
 vi.mock("../../apps/web/lib/studio-director", () => ({ reorderBeats: m.reorderBeats }));
 vi.mock("../../apps/web/lib/publication", () => ({ submitWork: m.submitWork }));
@@ -48,7 +50,7 @@ const realGuard = (await vi.importActual<typeof import("../../apps/web/lib/guard
 
 beforeEach(() => {
   for (const fn of [m.getSession, m.isOperatorSession, m.canAccess, m.isOwnedBy, m.guardRoute,
-    m.getTaskEvents, m.getTaskStatus, m.resumeResearchTask, m.reorderBeats, m.submitWork,
+    m.getTaskEvents, m.getTaskStatus, m.getTaskReceipts, m.resumeResearchTask, m.reorderBeats, m.submitWork,
     m.signDatabaseSessionToken]) fn.mockReset();
   m.getSession.mockResolvedValue({ uid: "owner", r: ["operator"] });
   m.isOperatorSession.mockReturnValue(true);
@@ -58,6 +60,7 @@ beforeEach(() => {
   m.signDatabaseSessionToken.mockReturnValue("server-signed");
   m.getTaskEvents.mockResolvedValue([]);
   m.getTaskStatus.mockResolvedValue({ status: "hold" });
+  m.getTaskReceipts.mockResolvedValue([]);
   m.resumeResearchTask.mockResolvedValue({ status: "done" });
   m.reorderBeats.mockResolvedValue({ revisionId: "r", revisionNo: 2, conflict: false });
   m.submitWork.mockResolvedValue({ ok: true, work_id: id, revision_id: "r", status: "submitted" });
@@ -100,16 +103,17 @@ describe("STC-06 Batch-01 最小 Owner 边界", () => {
     expect(m.getTaskStatus).not.toHaveBeenCalled();
   });
 
-  it("status Owner 正向返回私有 no-store 响应", async () => {
+  it("status Owner 正向返回私有 private, no-store 响应", async () => {
     const res = await status(get() as never, { params });
     expect(res.status).toBe(200);
-    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(m.getTaskStatus).toHaveBeenCalledWith(id, "server-signed");
+    expect(m.getTaskReceipts).toHaveBeenCalledWith(id);
   });
 
-  it("events 正向响应带 no-store", async () => {
+  it("events 正向响应带 private, no-store", async () => {
     const res = await events(get() as never, { params });
     expect(res.status).toBe(200);
-    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
   });
 });

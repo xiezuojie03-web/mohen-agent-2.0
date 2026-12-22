@@ -7,6 +7,8 @@ import { guardRoute } from "../../../../../../lib/guard";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const privateJson=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{"cache-control":"private, no-store"}});
+
 // Resume stays within the persisted ceiling; client numbers cannot grant credit.
 // Unknown provider costs / settlement receipts require reconciliation first.
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -16,10 +18,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   const task = await getTaskStatus(id);
   if (!task) {
-    return NextResponse.json({ ok: false, reason: "task_not_found" }, { status: 404 });
+    return privateJson({ ok: false, reason: "task_not_found" }, 404);
   }
   if (task.status !== "hold") {
-    return NextResponse.json({ ok: false, reason: "not_hold" }, { status: 409 });
+    return privateJson({ ok: false, reason: "not_hold" }, 409);
   }
 
   let additionalCeiling: unknown;
@@ -35,26 +37,22 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     if (recoverUnderstanding && req.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json")
       throw new Error("BAD_REQUEST");
   } catch {
-    return NextResponse.json({ ok: false, reason: "bad_request" }, { status: 400 });
+    return privateJson({ ok: false, reason: "bad_request" }, 400);
   }
   if (additionalCeiling !== undefined && (typeof additionalCeiling !== "number" || !Number.isFinite(additionalCeiling) ||
       additionalCeiling <= 0)) {
-    return NextResponse.json({ ok: false, reason: "additional_budget_required" }, { status: 400 });
+    return privateJson({ ok: false, reason: "additional_budget_required" }, 400);
   }
   if (additionalCeiling !== undefined) {
-    return NextResponse.json({ok:false,reason:"additional_budget_requires_authorization"},
-      {status:409,headers:{"cache-control":"no-store"}});
+    return privateJson({ok:false,reason:"additional_budget_requires_authorization"},409);
   }
   const session=await getSession();
-  if(!session)return NextResponse.json({ok:false,reason:"login_required"},{status:401});
+  if(!session)return privateJson({ok:false,reason:"login_required"},401);
   const result = await resumeResearchTask(id,undefined,signDatabaseSessionToken(session),recoverUnderstanding?session.uid:undefined);
   if (result.holdReason === "understanding_recovered")
-    return NextResponse.json({ok:true,recovered:true},{headers:{"cache-control":"no-store"}});
+    return privateJson({ok:true,recovered:true});
   if (result.status !== "done") {
-    return NextResponse.json(
-      { ok: false, reason: result.holdReason || "resume_hold" },
-      { status: 409, headers: { "cache-control": "no-store" } }
-    );
+    return privateJson({ ok: false, reason: result.holdReason || "resume_hold" }, 409);
   }
-  return NextResponse.json({ ok: true }, { headers: { "cache-control": "no-store" } });
+  return privateJson({ ok: true });
 }

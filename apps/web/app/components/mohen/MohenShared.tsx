@@ -20,11 +20,18 @@ const STATE_META: Record<MohenVisibleState, { label: string; tone: "quiet" | "hi
   ERROR: { label: "错误", tone: "danger" },
 };
 
-export function StatusBadge({ state, simulated = false, className = "" }: { state: MohenVisibleState | "NOT_CONNECTED" | "HOLD" | "DEMO_ADAPTER" | "SIMULATED"; simulated?: boolean; className?: string }) {
+export function StatusBadge({ state, simulated = false, className = "" }: { state: MohenVisibleState | "NOT_CONNECTED" | "HOLD" | "DEMO_ADAPTER" | "SIMULATED" | "LIVE_TASK"; simulated?: boolean; className?: string }) {
   if (state === "NOT_CONNECTED" || state === "HOLD") {
     return (
       <span className={`mohen-status-badge mohen-status-badge--warn ${className}`} data-simulated={simulated || undefined}>
         {state === "HOLD" ? "HOLD" : "未接入"}
+      </span>
+    );
+  }
+  if (state === "LIVE_TASK") {
+    return (
+      <span className={`mohen-status-badge mohen-status-badge--ok ${className}`} data-simulated={simulated || undefined}>
+        已接入 · M5 研究任务
       </span>
     );
   }

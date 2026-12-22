@@ -175,8 +175,9 @@ export type MohenVisibleState = (typeof MOHEN_VISIBLE_STATES)[number];
  * 连接状态（§11.2 诚实态）：
  * 没有Runtime事件时必须是 NOT_CONNECTED/HOLD，不得显示 RUNNING 或 COMPLETED。
  * DEMO_ADAPTER 只代表本地确定性Mock适配器，不代表真实Agent Runtime或Provider已运行。
+ * LIVE_TASK 表示已接入既有 M5 研究任务 Route（STC06-HOST-20261222）；不等同任何单次任务成功。
  */
-export type MohenConnection = "NOT_CONNECTED" | "HOLD" | "DEMO_ADAPTER";
+export type MohenConnection = "NOT_CONNECTED" | "HOLD" | "DEMO_ADAPTER" | "LIVE_TASK";
 
 /** 工作面提供给唯一宿主的最小情境（C-06：工作面只供最小情境，不建第二任务真源）。 */
 export interface WorkfaceContext {
