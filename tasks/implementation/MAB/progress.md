@@ -1680,3 +1680,25 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 测试与类型（本地）：全量单测 `npx vitest run --config vitest.unit.config.ts` **184 文件 1409 项 PASS**（含新增 `stc06-d00-authorization-sql.test.mjs`，更新 `studio-cloud-production.test.ts`、`studio-private-source-production-route.test.ts`、`mab-hp08-production-reservation.test.ts`）；`pnpm --filter @mohen/web typecheck` PASS；`node --test tests/data-production/d00-*.test.mjs`（前序 8 项）PASS。
 - 边界：未改 Owner 保留权事项、未自签任一 Gate、未绕过独立权威/权限；生产写入仅限测试账户在测试项目 `ca12b00c…` 及其任务/授权/运行/研究事件/原件与预算预留范围内；未改生产 `DATABASE_URL`/环境变量；独立服务部署未执行（无权限）。阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`，不据此宣称 5.1—5.3 整体验收或阶段 C 准出。
 - 下一动作：① 独立服务部署权到位后按“恢复入口”完成动态 D00→D01—D05→G0—G5→投稿→审核→发布→WATCH；② 5.2 生产真实浏览器复验（重开、继续修改、保存、409 冲突、恢复历史、重新确认、交付、投稿失败页面提示与恢复入口）；③ 其余 §3 项：六工作面真实 Host 协作与 C-01—C-08、HOME/EXP、Admin 四队列、WATCH/Personal、G-02、R4、Batch-20。
+
+## 2026-12-22｜STC-06 本地连续施工（5.2 生产复验与投稿资格绕道修复）
+
+- 起点 main `f16b65f4`；提交 `f02ade3f` 已推送 GitHub main；部署 `f02ade3f` → `mohen-agent-2-0-bbfy16sip-napoles1`（`DEPLOY_EXIT=0`，别名 `mohen-agent-2-0.vercel.app`，READY）。主对象不变：项目 `ca12b00c-34df-4b15-a650-7876d3af69fe`、任务 `0b287f41-7d06-4702-9b52-4e896ad88ce6`、原件 `84f942a5-202c-49db-ac0b-b56678eef0ed`、作品 `667253ab-c080-4434-ab47-d626636116aa`。
+- 缺陷定位（只读生产库查询 `.mohen/_stc06_52_rev_diag.mjs`、`.mohen/_stc06_52_plan_diag2.mjs`）：恢复历史 rev1 生成 rev6 后重新确认失败的真实原因是 `restoreRevision` 用源修订标题（16 字，`金泽古桥与水网：从万安桥到普济桥`）/brief 计算 `savedWork.snapshot`，但未同步页内 `workTitle`（仍为 rev3 的 47 字方案标题）等状态；`confirmWorkVersion` 以 `currentWorkSnapshot(workTitle.trim())` 重算快照，因标题差异判定“内容已更改”，落入 H-08 报错分支，阻断重新确认→交付→投稿。另发现 rev1/rev6 无 `director_source` 而作品已绑定工作室项目，`ensureStudioWorkQualification` 将其按 legacy 修订直通原投稿路径，可绕过 D00—D05/G4/G5 正式资格。
+- 代码修复（提交 `f02ade3f`）：
+  1. `apps/web/app/studio/StudioWorkbench.tsx`：`restoreRevision` 统一恢复口径（`bound` 判定、`restoredTitle`/`sourceBrief`/`effectivePlot` 同时写入页内状态与 `savedWork.snapshot`，恢复已绑定方案时同步 `selectedPlan`/`adoptedPlanId`；历史标题、brief、beats 与源修订一致），`confirmWorkVersion` 在草稿与已保存修订不一致时改为指引先保存新修订（不再声称缺少正文写入合同）；投稿失败恢复入口扩展至 `g4_dependency_required`/`qualified_projection_required`/`verified_original_required`/`machine_signing_isolation_required`（前往研究阶段完成正式生产）与 `director_source_required`/`plan_project_binding_required`（前往创作阶段恢复已绑定方案的修订），并新增对应错误映射。
+  2. `apps/web/app/api/studio/works/[id]/revisions/route.ts`：`brief` 优先回读源修订 `content.brief`，缺失时回退导演方案 brief；恢复旧版草稿不再丢失内容 brief。
+  3. `apps/web/lib/studio-formal-qualification.ts`：仅未绑定工作室项目（`project_id` 为空）且无 `director_source` 的 legacy 作品保留原直通路径；已绑定项目的 Studio 修订缺少有效 `director_source` 时失败关闭返回 `director_source_required`，不能借 legacy 分支跳过正式生产与 G4/G5。
+  4. 新增 `tests/unit/stc06-52-revision-reconfirm.test.ts`（4 项）：项目内缺 `director_source` 失败关闭、legacy 无项目路径不变、修订历史回读 `content.brief`、StudioWorkbench 恢复/确认口径源码断言。
+- 测试与类型（本地）：目标单测 5 文件 51 项 PASS；全量 `npx vitest run --config vitest.unit.config.ts` **185 文件 1413 项 PASS**；`pnpm --filter @mohen/web typecheck` PASS。
+- 生产真实浏览器复验（Playwright/Chromium 1360×900，`stc06.qa@mohen.test`；`.mohen/_stc06_52_prod_ui_probe.mjs` → `.mohen/_stc06_52_prod_ui_probe_result.json`，最终运行）：
+  - 重开：落在阶段 3、原始委托可见、恢复提示与分镜正文可见、修订列表 11 版；此前一轮（最新为无绑定旧版草稿 rev6 时）验证如实不伪造选案（`导演来源 未采纳`、确认按钮禁用）。
+  - 继续修改保存：rev11→rev12（已绑定方案，含新旁白；提示“已保存为第 12 版不可变修订…请在创作阶段重新确认此版本后再提交”）。
+  - 并发编辑：API `rewrite-beat expected 12` 得 rev13；UI 仍按 rev12 保存 → POST 409 `version_conflict`，提示“版本冲突：服务上已是第 13 版，未覆盖任何内容；请核对最新修订后再修改”，无覆盖。
+  - 恢复历史：点击第 5 版“恢复到此版”→ 新修订 rev14（不覆盖历史）；回读 `directorSource.planId=d0210ac4-9cec-4b6b-9d5e-5698cf8b3f66`、`selected=A`，标题与 beats 与源修订一致，页面标题输入与方案显示同步。
+  - 重新确认：按钮可用，点击后提示“已确认精确修订 cf6d551a-100d-4806-a695-f714ff5a2645；提交审核在「交付」阶段另行授权。”，U3 显示“已确认”，精确修订 ID 显示一致。
+  - 交付预检：内容完整/精确修订已确认（Work 667253ab… · Revision cf6d551a…）/来源与证据引用/项目与权限/提交材料均“已确认 · 本页可核验且已满足”，媒资权利/知识资格如实“未接入”，授权提交按钮可用。
+  - 授权提交：`POST /api/works/667253ab…/submit {revision_id:"cf6d551a…"}` 返回 **409** `{ok:false,reason:"qualification_unavailable",detail:"g4_dependency_required"}`（已登记 HOLD run `d7e37393…` 后进入 G4 依赖判定）；页面显示“投稿暂未成功：项目缺少当前有效的独立 G4 审查签发，暂不能投稿。已确认的作品修订已保留。”；恢复入口 `role=group[aria-label='投稿失败后的恢复入口']` 可见，按钮“前往研究阶段完成正式生产”“重新核验并重试提交”，点击前者回到阶段 1（`data-stage="1"`）；提交后 rev11—rev14 状态仍全部 `draft`。
+  - 资格绕道修复生产实测（`.mohen/_stc06_52_unbound_submit_probe.mjs` → `_stc06_52_unbound_submit_probe_result.json`）：对无 `director_source` 的旧版 fork 修订 `c1042bd0-a213-4305-8dd3-ffb0464a8f62` 调用 `POST /api/works/667253ab…/submit` → **409** `{ok:false,reason:"qualification_unavailable",detail:"director_source_required"}`；该修订仍 `draft`，作品无任何 `submitted` 修订。
+- 边界：未改生产 `DATABASE_URL`/环境变量/独立服务配置；生产写入仅限测试账户在测试项目 `ca12b00c…` 的作品修订（rev7—rev14，均为不可变 draft）范围；未撤回或改动既有已发布作品；未自签任何 Gate；阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`。
+- 下一动作：① 独立服务部署权到位后按恢复入口完成动态 D00→D01—D05→G0—G5→投稿→审核→发布→WATCH；② 其余 §3 可继续项：WATCH 观看进度生产正向写入与 `WatchGallery` 页面续看、C-05 收藏/札记/撤权、六工作面 Host 真实协作与 C-01—C-08、HOME/EXP 真实合格投影、Admin 四队列、Personal 面板生产正向验收、G-02、R4 辅助技术/真机/200% 缩放、Batch-20。
