@@ -1,60 +1,112 @@
-import { cookies } from "next/headers";
-import { OPERATOR_COOKIE } from "../../../../lib/auth";
-import { listPublished } from "../../../../lib/publication";
 import { NextResponse } from "next/server";
-import { queryRows } from "@mohen/data-access";
+import { createWatchSessionRepository, getNodePgPool } from "@mohen/data-access";
 import { getSession } from "../../../../lib/session";
-import { validPlayhead } from "../../../../lib/kad1-policy.mjs";
+import { personalTokenOf } from "../../../../lib/personal-api";
+import { listWatchEligible } from "../../../../lib/publication";
+import {
+  isWatchEligibleRevision,
+  parseWatchSessionQuery,
+  parseWatchSessionSaveInput,
+  watchSessionErrorResponse,
+} from "../../../../lib/watch-progress";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// API-081 POST/GET /api/watch/sessions —— 观看进度（时码保存/恢复，对齐 FA-033-01）
-// KAD1 生成代（交付包 20261102 目标，吸收②批）：会话按 (owner_user_id, work_id, revision_id)
-// 隔离，逐请求核发布指针；行级安全要求 owner=当前会话验证身份，匿名/越权/未发布一律拒绝。
+// API-081 POST/GET /api/watch/sessions —— 观看进度（H-04 / STC-06）
+// 作用域：本人（可信 Session → 数据库会话 token → control.current_app_user_id()）+ 精确 work_id + 精确 revision_id + device_scope。
+// 每次读写在 Route 层先经 listWatchEligible() 逐请求重核当前 WATCH consumer 资格/权利/撤权状态，
+// 未发布/撤回/资格失效一律 404 not_published；不信任客户端 Owner，不接受 owner 覆盖字段。
+// 历史缺 Owner/Revision 的行已隔离到 public.watch_sessions_legacy_unattributed，不参与读取/恢复。
+const NO_STORE = {
+  "Cache-Control": "private, no-store, max-age=0",
+  Pragma: "no-cache",
+};
+
+function fail(reason: string, status: number) {
+  return NextResponse.json({ ok: false, reason }, { status, headers: NO_STORE });
+}
+
 export async function POST(req: Request) {
-  const s = await getSession();
-  if (!s) return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
-  let b: { work_id?: unknown; revision_id?: unknown; playhead?: unknown };
+  const session = await getSession();
+  if (!session) return fail("login_required", 401);
+  let body: Record<string, unknown>;
   try {
-    b = await req.json();
+    const parsed: unknown = await req.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return fail("bad_request", 400);
+    body = parsed as Record<string, unknown>;
   } catch {
-    return NextResponse.json({ ok: false, reason: "bad_request" }, { status: 400 });
+    return fail("bad_request", 400);
   }
-  if (typeof b.work_id !== "string" || typeof b.revision_id !== "string" || !validPlayhead(b.playhead)) {
-    return NextResponse.json({ ok: false, reason: "work_revision_playhead_required" }, { status: 400 });
+  const input = parseWatchSessionSaveInput(body, req.headers.get("idempotency-key"));
+  if (!input.ok) return fail(input.reason, input.status);
+  const value = input.value;
+  try {
+    const eligible = isWatchEligibleRevision(await listWatchEligible(), value.workId, value.revisionId);
+    if (!eligible) return fail("not_published", 404);
+    const repository = createWatchSessionRepository(getNodePgPool());
+    const result = await repository.saveProgress(personalTokenOf(session), {
+      workId: value.workId,
+      revisionId: value.revisionId,
+      chapterRef: value.chapterRef,
+      playhead: value.playhead,
+      playheadUnit: value.playheadUnit,
+      deviceScope: value.deviceScope,
+      expectedVersion: value.expectedVersion,
+      idempotencyKey: value.idempotencyKey,
+    });
+    return NextResponse.json(
+      {
+        ok: true,
+        work_id: value.workId,
+        revision_id: value.revisionId,
+        playhead: result.item.playhead,
+        chapter_ref: result.item.chapterRef,
+        playhead_unit: result.item.playheadUnit,
+        device_scope: result.item.deviceScope,
+        row_version: result.rowVersion,
+        updated_at: result.item.updatedAt,
+        replayed: result.replayed,
+      },
+      { status: 200, headers: NO_STORE },
+    );
+  } catch (error) {
+    const mapped = watchSessionErrorResponse(error);
+    return fail(mapped.reason, mapped.status);
   }
-  const eligible = (await listPublished()).some((w) => w.work_id === b.work_id && w.revision_id === b.revision_id);
-  if (!eligible) return NextResponse.json({ ok: false, reason: "not_published" }, { status: 404 });
-  const token = (await cookies()).get(OPERATOR_COOKIE)?.value;
-  const rows = await queryRows(
-    `with context as materialized(select set_config('mohen.session_token',:'token',true))
-     insert into public.watch_sessions(owner_user_id,work_id,revision_id,playhead)
-     select :'uid',p.work_id,p.revision_id,:'ph'::numeric from publication.published_pointers p cross join context
-     where p.work_id=:'wid' and p.revision_id=:'rid'
-     on conflict(owner_user_id,work_id,revision_id) where owner_user_id is not null and revision_id is not null
-     do update set playhead=excluded.playhead,updated_at=now() returning work_id::text as work_id`,
-    { token, uid: s.uid, wid: b.work_id, rid: b.revision_id, ph: String(b.playhead) }
-  );
-  if (!rows.length) return NextResponse.json({ ok: false, reason: "not_published" }, { status: 404 });
-  return NextResponse.json({ ok: true });
 }
 
 export async function GET(req: Request) {
-  const s = await getSession();
-  if (!s) return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
-  const q = new URL(req.url).searchParams;
-  const wid = q.get("work_id");
-  const rid = q.get("revision_id");
-  if (!wid || !rid) return NextResponse.json({ ok: false, reason: "work_revision_required" }, { status: 400 });
-  const eligible = (await listPublished()).some((w) => w.work_id === wid && w.revision_id === rid);
-  if (!eligible) return NextResponse.json({ ok: false, reason: "not_published" }, { status: 404 });
-  const token = (await cookies()).get(OPERATOR_COOKIE)?.value;
-  const rows = await queryRows(
-    `with context as materialized(select set_config('mohen.session_token',:'token',true))
-     select s.playhead from public.watch_sessions s join publication.published_pointers p on p.work_id=s.work_id and p.revision_id=s.revision_id
-     cross join context where s.owner_user_id=:'uid' and s.work_id=:'wid' and s.revision_id=:'rid'`,
-    { token, uid: s.uid, wid, rid }
-  );
-  return NextResponse.json({ ok: true, playhead: rows[0]?.playhead ?? null });
+  const session = await getSession();
+  if (!session) return fail("login_required", 401);
+  const parsed = parseWatchSessionQuery(new URL(req.url).searchParams);
+  if (!parsed.ok) return fail(parsed.reason, parsed.status);
+  const value = parsed.value;
+  try {
+    const eligible = isWatchEligibleRevision(await listWatchEligible(), value.workId, value.revisionId);
+    if (!eligible) return fail("not_published", 404);
+    const repository = createWatchSessionRepository(getNodePgPool());
+    const { item } = await repository.readProgress(personalTokenOf(session), {
+      workId: value.workId,
+      revisionId: value.revisionId,
+      deviceScope: value.deviceScope,
+    });
+    return NextResponse.json(
+      {
+        ok: true,
+        work_id: value.workId,
+        revision_id: value.revisionId,
+        playhead: item?.playhead ?? null,
+        chapter_ref: item?.chapterRef ?? null,
+        playhead_unit: item?.playheadUnit ?? null,
+        device_scope: value.deviceScope,
+        row_version: item?.rowVersion ?? null,
+        updated_at: item?.updatedAt ?? null,
+      },
+      { status: 200, headers: NO_STORE },
+    );
+  } catch (error) {
+    const mapped = watchSessionErrorResponse(error);
+    return fail(mapped.reason, mapped.status);
+  }
 }

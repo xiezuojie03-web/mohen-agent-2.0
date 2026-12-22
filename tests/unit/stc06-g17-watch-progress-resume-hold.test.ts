@@ -10,23 +10,32 @@ const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 const source = (rel: string): string => readFileSync(new URL(rel, `file://${repoRoot}/`), "utf8");
 
 describe("STC-06 Batch-17 WP-G3-02 WatchSession 进度隔离（G302-A—G 留证）", () => {
-  it("API-081 资格预检仍用 listPublished 非 listWatchEligible（已知缺口，动作 HOLD）", () => {
+  it("API-081 资格预检改经 listWatchEligible（逐请求当前 WATCH 资格/权利/撤权），仍拒绝匿名", () => {
     const src = source("apps/web/app/api/watch/sessions/route.ts");
-    // 复核：生产表缺 owner/revision 列、运行角色未知、真实写读未证明隔离前禁止。
-    // 本测试记录该 Route 未擅自改为可用，防止无授权的真实写读。
-    expect(src).toContain("listPublished");
-    expect(src).not.toContain("listWatchEligible");
-    expect(src).toMatch(/login_required/);
+    expect(src).toContain("listWatchEligible");
+    expect(src).not.toMatch(/listPublished\(\)/);
+    expect(src).toContain("isWatchEligibleRevision");
+    expect(src).toContain("login_required");
+    expect(src).toContain("watchSessionErrorResponse");
   });
 
-  it("目标 WatchRevision 隔离 Migration 标注 DESIGN TARGET / NOT APPLIED", () => {
-    const src = source("supabase/migrations/202611020900_kad1_watch_revision_isolation.sql");
-    expect(src).toMatch(/DESIGN TARGET|NOT APPLIED|not applied/i);
+  it("H-04 watch_sessions 合规迁移已新增：隔离 LEGACY_UNATTRIBUTED 旧行并重建本人+修订+设备作用域表", () => {
+    const oldDesign = source("supabase/migrations/202611020900_kad1_watch_revision_isolation.sql");
+    expect(oldDesign).toMatch(/DESIGN TARGET|NOT APPLIED/i);
+    const src = source("supabase/migrations/20261222150000_stc06_watch_sessions_owner_revision.sql");
+    expect(src).toContain("LEGACY_UNATTRIBUTED");
+    expect(src).toContain("watch_sessions_legacy_unattributed");
+    expect(src).toContain("owner_user_id = control.current_app_user_id()");
+    expect(src).toContain("watch_sessions_owner_revision_device_key");
+    expect(src).not.toMatch(/grant[^;]*delete[^;]*to\s+mohen_app_runtime/i);
   });
 
-  it("WatchGallery 未直接调用 /api/watch/sessions（UI 未接线）", () => {
+  it("WatchGallery 已接线 /api/watch/sessions 保存与恢复章节进度", () => {
     const src = source("apps/web/app/watch/WatchGallery.tsx");
-    expect(src).not.toMatch(/\/api\/watch\/sessions/);
+    expect(src).toContain("/api/watch/sessions");
+    expect(src).toContain("buildWatchProgressPayload");
+    expect(src).toContain("resolveRestoredChapter");
+    expect(src).not.toMatch(/\/api\/personal/);
   });
 });
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { PublishedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import { WATCH_ENTRY_FROM_LABELS, type WatchEntry } from "../../lib/watch-entry";
+import { WATCH_PROGRESS_DEFAULT_SCOPE, buildWatchProgressPayload, resolveRestoredChapter } from "../../lib/watch-progress";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
 import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import { isDemoMode, subscribeDemoSession } from "../lib/mohen/demo/demo-session";
@@ -105,6 +106,10 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
   const [entryContext, setEntryContext] = useState<{ from: string; returnAnchor: string | null } | null>(null);
   const entryConsumedRef = useRef(false);
   const chapterAppliedRef = useRef(false);
+  // API-081 观看进度：本人 + 精确作品修订 + 设备作用域；先恢复后保存，未经恢复完成不写回以免覆盖已存进度。
+  const [progressState, setProgressState] = useState<"restoring" | "ready" | "guest" | "failed">("restoring");
+  const [progressNotice, setProgressNotice] = useState("");
+  const progressHydratedRef = useRef("");
 
   // C-06 适配器V2：WATCH 只向唯一墨痕宿主提供最小情境（含当前已发布作品的精确 typed ref）与返回锚点；
   // 真实协作动作接线授权前 getAllowedActions 为诚实空列表，不产生事件/回执。
@@ -225,7 +230,84 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
     setCurrent(0);
     setPlaying(false);
     chapterAppliedRef.current = false;
+    setProgressNotice("");
   }, [selected?.work_id, selected?.revision_id]);
+
+  // API-081：按 本人 + 精确作品修订 + device_scope 读取已存进度；未登录仅当前页面有效，不写共享记录。
+  useEffect(() => {
+    if (!selected || beats.length === 0) return;
+    const workId = selected.work_id;
+    const revisionId = selected.revision_id;
+    const key = `${workId}:${revisionId}`;
+    let cancelled = false;
+    progressHydratedRef.current = "";
+    setProgressState("restoring");
+    const hasEntryChapter = Boolean(
+      entry?.chapter != null && entry?.workId === workId && entryConsumedRef.current && !entryFailed,
+    );
+    const query = `work_id=${encodeURIComponent(workId)}&revision_id=${encodeURIComponent(revisionId)}&device_scope=${WATCH_PROGRESS_DEFAULT_SCOPE}`;
+    fetch(`/api/watch/sessions?${query}`, { cache: "no-store", signal: AbortSignal.timeout(8_000) })
+      .then(async (response) => {
+        if (cancelled) return;
+        if (response.status === 401) {
+          setProgressState("guest");
+          progressHydratedRef.current = key;
+          return;
+        }
+        if (!response.ok) {
+          setProgressState("failed");
+          setProgressNotice("进度服务暂时不可用：当前章节仅在页面内有效。");
+          progressHydratedRef.current = key;
+          return;
+        }
+        const json: unknown = await response.json();
+        if (cancelled) return;
+        const restored = resolveRestoredChapter(json, beats.length);
+        if (restored !== null && !hasEntryChapter) {
+          setCurrent(restored);
+          setProgressNotice(`已恢复上次观看进度：第 ${restored + 1} 章。`);
+        }
+        setProgressState("ready");
+        progressHydratedRef.current = key;
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setProgressState("failed");
+        setProgressNotice("进度服务暂时不可用：当前章节仅在页面内有效。");
+        progressHydratedRef.current = key;
+      });
+    return () => { cancelled = true; };
+  }, [selected?.work_id, selected?.revision_id, beats.length, entry?.chapter, entry?.workId, entryFailed]);
+
+  // API-081：恢复完成后，章节变化时保存进度到 API-081（按本人 + 精确修订 + 设备作用域）。
+  useEffect(() => {
+    if (!selected || beats.length === 0) return;
+    const workId = selected.work_id;
+    const revisionId = selected.revision_id;
+    const key = `${workId}:${revisionId}`;
+    if (progressState !== "ready" || progressHydratedRef.current !== key) return;
+    const timer = window.setTimeout(() => {
+      fetch("/api/watch/sessions", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify(buildWatchProgressPayload(workId, revisionId, current, WATCH_PROGRESS_DEFAULT_SCOPE)),
+      })
+        .then((response) => {
+          if (response.status === 401) {
+            setProgressState("guest");
+            return;
+          }
+          if (!response.ok) {
+            setProgressNotice("进度未能保存（作品可能已撤回或资格失效）；当前章节仅在页面内有效。");
+          }
+        })
+        .catch(() => {
+          setProgressNotice("进度未能保存（网络不可用）；当前章节仅在页面内有效。");
+        });
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [selected?.work_id, selected?.revision_id, beats.length, current, progressState]);
 
   // C-03 章节/时码入口：仅在入口引用的作品被选中后应用一次，越界安全降级到末章。
   useEffect(() => {
@@ -547,7 +629,8 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
           <div className="watch__info">
             <strong>观看说明</strong>
             观看消费的是已发布作品；未绑定原件的作品以文字描述呈现，已绑定真实原件的作品同时展示原件扫描页，可在「依据」中核对来源。
-            观看进度与继续观看尚未接入（W-02/W-03 HOLD：H-03—H-05 未关闭）；本页章节位置仅在当前页面内有效，不会被保存或恢复。
+            观看进度：登录后按「本人 + 精确作品修订 + 设备作用域」保存与恢复章节位置；每次读写重新核验当前 WATCH 资格，作品撤回、资格失效或修订变化后不再恢复。
+            未登录时章节位置仅在当前页面内有效，不写入共享记录。{progressNotice ? ` ${progressNotice}` : ""}
           </div>
         </aside>
       </div>

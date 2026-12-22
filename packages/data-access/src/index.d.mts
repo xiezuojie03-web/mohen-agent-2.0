@@ -885,6 +885,35 @@ export declare function isValidJourneyCheckpoint(
   sourceRef?: { sourceType: string; sourceId: string; sourceRevision: string } | null,
 ): { journeyId: string; journeyRevision: number } | null;
 
+// H-04 / API-081 观看进度（public.watch_sessions，本人 + 精确修订 + 设备作用域）
+export interface WatchProgressItem {
+  id: string;
+  workId: string;
+  revisionId: string;
+  chapterRef: string | null;
+  playhead: number;
+  playheadUnit: string;
+  deviceScope: string;
+  rowVersion: number;
+  updatedAt: string;
+}
+export interface WatchSessionRepository {
+  readProgress(sessionToken: string, input: {
+    workId: string; revisionId: string; deviceScope?: string | null;
+  }): Promise<{ item: WatchProgressItem | null }>;
+  saveProgress(sessionToken: string, input: {
+    workId: string; revisionId: string;
+    chapterRef?: string | null; playhead: number; playheadUnit?: string | null;
+    deviceScope?: string | null; expectedVersion?: number | null; idempotencyKey?: string | null;
+  }): Promise<{ item: WatchProgressItem; rowVersion: number; replayed: boolean }>;
+}
+export declare function createWatchSessionRepository(pool: { connect: Function }): WatchSessionRepository;
+export declare const WATCH_PLAYHEAD_UNITS: readonly string[];
+export declare const WATCH_DEFAULT_DEVICE_SCOPE: string;
+export declare const WATCH_DEVICE_SCOPE_RE: RegExp;
+export declare const WATCH_CHAPTER_REF_MAX: number;
+export declare function validWatchPlayhead(value: unknown): boolean;
+
 export interface HistoricalSpaceEvidenceResult {
   status: 'NO_SPATIAL_CLAIMS' | 'CLAIMS_PRESENT_UNVERIFIED';
   available: boolean;

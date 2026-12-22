@@ -1,0 +1,35 @@
+{
+  "title": "STC-06 H-04 / API-081 观看进度隔离库真实集成验证（public.watch_sessions）",
+  "ranAt": "2026-12-22T05:36:31.799Z",
+  "database": "mohen_dev_test (isolated local; synthetic users only)",
+  "migration": "supabase/migrations/20261222150000_stc06_watch_sessions_owner_revision.sql",
+  "repository": "packages/data-access/src/watch-session-repository.mjs",
+  "passed": 6,
+  "total": 6,
+  "checks": [
+    {
+      "name": "H-04 迁移结果：旧三列行隔离 LEGACY_UNATTRIBUTED、新表列齐全、Runtime 零权限读隔离表",
+      "pass": true
+    },
+    {
+      "name": "API-081 保存/恢复：首次插入 version 1、同键同摘要幂等回放、同键异摘要拒绝、CAS 冲突",
+      "pass": true
+    },
+    {
+      "name": "API-081 设备作用域与精确修订隔离：同作品不同修订/不同设备互不覆盖",
+      "pass": true
+    },
+    {
+      "name": "API-081 参数校验：非法 UUID/负数/单位/设备作用域/章节超长/幂等键/空会话一致拒绝",
+      "pass": true
+    },
+    {
+      "name": "跨用户隔离：同作品同修订各自独立进度；QA 身份越权写 PEER 被 RLS 拒绝、更新影响 0 行",
+      "pass": true
+    },
+    {
+      "name": "权限矩阵与只读/写入边界：Runtime 无 DELETE、事件表外的匿名等角色零权限、Runtime 可见行仅本人",
+      "pass": true
+    }
+  ]
+}

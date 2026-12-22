@@ -348,6 +348,14 @@ export {
   isPlainJsonEnvelope,
   isValidJourneyCheckpoint,
 } from './personal-experience-repository.mjs';
+export {
+  createWatchSessionRepository,
+  WATCH_PLAYHEAD_UNITS,
+  WATCH_DEFAULT_DEVICE_SCOPE,
+  WATCH_DEVICE_SCOPE_RE,
+  WATCH_CHAPTER_REF_MAX,
+  validWatchPlayhead,
+} from './watch-session-repository.mjs';
 export { createHistoricalSpaceEvidenceRepository, classifyHistoricalSpaceEvidence, summarizeHistoricalSpaceEvidence } from './historical-space-evidence-repository.mjs';
 export { getNodePgPool, getMachineGateSignerPool } from './node-pg-client.mjs';
 export { createGateAuthorityRepository } from './gate-authority-repository.mjs';
