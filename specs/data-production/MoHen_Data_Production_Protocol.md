@@ -83,6 +83,12 @@ L7/L8参与/新痕迹要回流则经D00；当下贡献不直接写历史Truth。
 
 1. **结构验证层**：原`registry.mjs`保留六阶段计数和对齐检查，在同函数增加原路径`production-registry.schema.json`校验；校验正确版本`4.0-target`、架构`mohen.six-stage.v1`、逐阶段唯一、Dn/Ln/Gn一致、完整Job和引用字段。不允许新建平行注册表。当前六Job关闭与`DESIGN_TARGET_NOT_APPLIED`可被设计工具读取，**不得表示可实际运行**。
 2. **全局及单Job执行授权层**：执行请求需独立检查当前环境授权、全局`activation`、`status`、Job的`execution_policy.enabled`及相应`attended/unattended/batch/interactive`、操作者执行范围、预算及`gate_reviewer_binding`合法有效。任何一项不符即`BLOCKED`。历史`activation.enabled=true`不得绕过Job禁用或工程暂停。
+
+   **新项目首次运行与续办（2026-12-22，MHKA-04 §2、§4、§8，MHKA-05 专业生产引擎，SECURITY_ACCESS_CONTRACT §14）。** 创作者确认委托及适用的材料、用途、外发与费用边界后，Agent 仅代发请求。服务端重验当前身份、项目授权、Root、原件权利与版本、页位、真实字节及方法计划，经受控 Production Tool 请求有权主体按现行政策作出执行决定。已有授权仅在其明确范围内复用，需单独决定时在原任务呈现对象、范围、责任主体和续办入口。不得用工程授权、U0、原件登记或 Agent 自批代替执行许可。
+
+   首次 D00 在派发前核对获准 run 与规范输入摘要，逐阶段由独立执行授权方按当前 Registry、Job、模式、范围、时效及撤权状态校验授权，保留决定和消费回执。拒绝、过期、输入变更或结果未知不得沿用旧批准。按原任务对账，已登记运行仅凭匹配的阶段许可续办，未登记且确认未执行才可重新申请。执行许可不产生 G0，候选仍按独立 G0—G5 合同逐对象审查。
+
+   单个 run 的部署配置仅能证明特定输入的受控绑定。正常新项目须能通过产品发起、查看待批或拒绝原因并续办，无需创作者编辑环境变量或逐项目重新部署。复用原授权服务、Registry、Runner 和审计链，禁止通配放行或新增平行生产链。此为验收要求，未证明现网已具备。
 3. **绕过CLI保护层**：`orchestrator.mjs`每调用`loadExecutor`之前重新校验Job/模式/资格/撤权/不可变快照和调用主体，避免外部直接导入`runProduction`规避`run.mjs`预检。已有`STAGE_CONTRACTS[stage].output`和恢复输入校验不得删除。
 4. **生产者与签发者分权层**：`layer1-adapters.mjs`和现有`data-production-repository.mjs/recordGate`直接写`control.gate_audits`正式PASS的实现需定向改为候选提交；具有独立审查角色的专用服务按原G0—G5机器规则、资格schema、时间/版本/用途/消费者/依赖签发。Gate历史审计与当前投影逻辑分离；绝不因Stage PASS自动资格PASS。
 5. **运行记录一致性层**：`run.mjs`当前onStage/终态写入异常被catch后仍可能退出0；未来必须区分业务run结果与审计写库状态。终态记录失败不得作为完整可审计PASS发布，需明确`runtime_record_consistency=FAIL`及恢复操作，保留所有已产生的真实证据。

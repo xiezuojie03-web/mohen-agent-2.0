@@ -1655,3 +1655,11 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
   - 素材质量限制继承：新项目仅有 1 条 `source_anchor` 项目候选（尚无 L1/L2 已签发阅读单元），导演方案内容诚实但只基于该元描述材料。
 - 边界：本轮未新增数据库迁移、未改 RLS/GRANT、未改 D00 预批准/机器签发配置；生产写入仅限测试账户在测试项目（`ca12b00c…`、`10fa476e-…` 及其任务/委托/方案/作品修订/门或凭证回调）范围内；未向公众开放新对象；未将 `b7334ac0…` 等既有已发布作品撤回或改动；未宣告 G-04/G-05/C-06 或阶段 C 准出。
 - 下一动作：① 由 Owner/治理侧决定是否按既有 D00 预批准流程为 `ca12b00c…` 更新绑定（并重部署）后跑正式生产，再续完投稿→独立审核→发布→WATCH→撤回→恢复；或在已具 D05 资格的 `b62fa88e…` 上用当前代码完成同一旅程的治理段；② P1 六工作面（HOME/EXP/Admin/WATCH/Personal）真实 Host 协作与 C-01—C-08 正反例；③ REMEDIATION §3 剩余项；④ 记录提交本地改动。
+
+
+## 2026-12-22｜STC-06 云端审计纠偏 V1.3（接替上条下一动作）
+
+- 起点 main 749092e8e50269e189686b4e8cc246badf7d5a78，提交消息 STC-06: reconcile V1.2 gaps and clarify D00 authorization and Studio continuity。提交及最终 HEAD 以 Git 历史为准。Owner 本轮授权限云端核查、定点纠偏及交接。原 V1.2 未整体验收，保留既有回执，不再执行上条二选一。
+- 同 SHA 核对 AGENTS、MAB PLAN/索引/执行协议及工作协议§6、MHKA-00/02—05、生产协议§10、G0—G5合同、SECURITY §14、API与持久化合同。MHKA-04 的项目授权 Production Tool 与独立 Gate 分权不要求创作者逐次部署。studio-production.ts、d00-approved-run.mjs 和 execution-authority.mjs 分别体现入口、精确绑定与逐阶段校验。拒绝不证明具体配置内容，不代替 G0。
+- M5-02/03、G-04/05、C-06：继承 Studio 首轮、真实登记和有限材料创作，核对 studio-research.ts 对账条件、StudioWorkbench.tsx 重开与确认、studio-formal-qualification.ts 依赖选择。预算未知结果、续作、同源资格、投稿页面与生产授权按 REMEDIATION §2.2 补差。主对象 ca12b00c…，旧项目仅回归。P1 六面与 C-01—08、各面已启动功能、G-02、R4、Batch-20 仍按§3；阻断按§4逐项处理。
+- 原位修改生产协议§10、STC-06 README/REMEDIATION、CAPABILITY_STATUS、CURRENT 与本回执。静态核对范围、主对象和授权边界，提交后逐文件回读。未取得本地原始探针，生产独立复验 NOT_VERIFIED；本轮测试、构建、部署 NOT_RUN，未改运行配置、代码或生产数据。阶段 C 未准出。
