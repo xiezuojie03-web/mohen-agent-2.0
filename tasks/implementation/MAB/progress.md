@@ -1337,3 +1337,50 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 验证命令与结果：目标测试（`stc06-g9-gate-validity.test.ts` 5 项、`stc06-w1-qualification-sql.test.mjs` 4 项）通过（隔离库真实执行）；全量单测 179 文件 1303 项全部通过；`pnpm --filter @mohen/web typecheck` 与 `pnpm --filter @mohen/web build` 通过（exit 0）。
 - 限制与责任：仅应用层 SQL 模板与测试更新，未改数据库函数/迁移、未部署；生产真实 HTTP/浏览器复验未做（NOT_RUN）；生产库 `_test` 隔离执行属本地隔离证据，不等同生产验证。
 - 下一动作：继续 REMEDIATION §3 剩余项（H-09 RLS 逐表复核、材料资格重验/同项目续办、HOME/EXP 真实投影、WATCH 会话 H-04、R4 平板/桌面/辅助技术实测、六面最小合法情境与协作）并在具备环境后做真实生产验证。
+
+## 2026-12-22｜STC-06｜H-09 剩余 7 表 RLS/授权生产对齐 + WATCH 公开投影生产二次修复 + 生产真实验证
+
+- 卡/WP：STC-00 / Batch-01、02、03（H-09 逐表核查、迁移对账、备份/部署）；STC-05 联 STC-03 / Batch-16（匿名公开投影）；STC-04 / Batch-10—12（札记生产复验）。依据 REMEDIATION §2—3。起点 `41ab9d47`（与远端 main 一致），提交 `dda989d9`、`90f01ea8`，部署 `dpl_5VWz9jxhLAjnYL5diH1HqAEpKY29`（`mohen-agent-2-0-g85padicz-napoles1.vercel.app`，别名 `mohen-agent-2-0.vercel.app`，commit `90f01ea8`，state READY）。
+
+### 一、H-09 剩余 7 张关闭 RLS 表（生产写入前备份 → 对齐 → 逐角色验证）
+
+- 生产写入前备份演练：`node scripts/backup-restore-drill.mjs --out tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261222_PRE_RLS.json` → `BACKUP_RESTORE_DRILL_PASS`，tables=135、mismatched=0、catalog_diff=0、ledger_ok=true、dump_sha256=`2ba4f6ad0e07780a06f46ecf2b1c911bb62eab7f79f0fc7ebc034aac4ae6438e`。不覆盖 Storage 对象字节/PITR/原地恢复。
+- 只读核查（2026-12-22）：业务 Schema 130+ 表中仅 7 张 `relrowsecurity=false`：`control.artifact_content_columns`、`control.consumption_blocks`、`publication.publication_schedules`、`studio.director_plans`、`studio.execution_control_events`、`studio.execution_controls`、`studio.work_revisions`。其中 5 张策略已存在（仅开关未开），`consumption_blocks`（属主 mohen_gate_authority）、`publication_schedules`（属主 postgres）按迁移无策略；生产此前仅属主 postgres 持有表授权，缺迁移原文的角色授权。
+- 新增并应用迁移 `supabase/migrations/20261222100000_stc06_h09_rls_remaining7_align.sql`（经 `.mohen/_apply_prod_migration.mjs`，同一事务记账）：启用 7 表 RLS；按 20261109120000 / 20261114120000 / 20261104013351 / 20261114150000 / 20261114190000 补齐并收紧表授权；为 20261114190000 已授予 SELECT 却遗漏策略的 `mohen_editorial_operator` 补 `work_revisions_editorial_operator_read` 只读策略；`consumption_blocks`/`publication_schedules` 启用 RLS 且不设允许性策略（默认拒绝）。不改表结构、函数体、触发器或业务数据。
+- 生产回读：7 表全部 `relrowsecurity=t`；12 个业务 Schema 关闭 RLS 表计数 = 0；迁移账 52 → 53（最新 `20261222100000 stc06_h09_rls_remaining7_align`）。
+- 逐角色实测（`SET LOCAL ROLE` + 事务回滚，不写业务行）：
+  - `mohen_app_runtime`：`studio.work_revisions` SELECT 7 行、`studio.director_plans` SELECT 5 行、`studio.execution_controls` SELECT 0 行（允许，按 owner 策略范围）；INSERT `execution_controls` 被拒（permission denied）；`publication.publication_schedules` / `control.consumption_blocks` / `control.artifact_content_columns` SELECT 均被拒；`studio.work_revisions` UPDATE（where false）允许。
+  - `mohen_gate_authority`：`control.artifact_content_columns` SELECT 258 行、`studio.director_plans` SELECT 5 行、`control.consumption_blocks`（属主）SELECT 0 行允许；`publication.publication_schedules` 被拒。
+  - `anon` / `authenticated`：`studio.*` / `publication.*` 均被拒（schema/table 权限拒绝）。
+  - 权限矩阵（`has_table_privilege`）确认：`anon`、`authenticated`、`service_role`、`mohen_producer`、`mohen_gate_signer` 对 7 表零权限；`director_plans` app_runtime S,I,U,D + gate_authority S；`execution_controls` execution_authority S,I,U、app_runtime S；`execution_control_events` execution_authority S,I、app_runtime S；`work_revisions` app_runtime S,I,U,D、editorial_operator S、gate_authority S；`artifact_content_columns` 仅 gate_authority S；`publication_schedules` 无业务角色授权（仅属主 postgres）。`editorial_operator`/`producer`/`gate_signer` 无 LOGIN 凭据可 `SET ROLE`，以目录权限矩阵佐证；属主函数（postgres BYPASSRLS / consumption_blocks 属主）不受影响。
+- 迁移来源对账（Batch-02）：生产迁移账 53 条（原 52 条 + 本次 1 条），本地 `supabase/migrations` 共 128 个文件。账内 31 个原生产专有版本（如 `20261102094218 mab_m1_private_preflight_backup`、`20261119120000 p4_direct_schema_transfer_9_tables_3_columns` 等）无同名本地文件，属早期生产专用命名；本地较多迁移文件（如 20261104/20261114 系列）系直接对齐生产对象而未入账。本次不重放、不改账内旧记录，仅追加本次幂等迁移；对账明细留本回执，后续逐对象核验按需进行。
+
+### 二、WATCH 匿名公开投影：生产复验发现残留泄露并二次修复
+
+- 生产复验（部署 `dda989d9` 后匿名 HTTP）：`/api/public/works` 与 `/api/public/works/{id}` 的 `studio_beats` 字段原样透传 `studio.work_revisions.beats` 原文，出现「私有原件证据候选 · shl-dmz-b6f030537b16.json.txt · Private original 9319780f-… / read unit b2dfc424-… / evidence 07…」「Studio project asset 8b4606ae-…@7f…」；正文内嵌「（出处：…）」亦可能带内部著录。`/program`、`/eligibility`、`/related` 无命中。
+- 修复（`90f01ea8`）：
+  1. `apps/web/lib/watch-public-projection.ts` 新增 `scrubEmbeddedProvenance`：把标题/旁白/画面内嵌「（出处：…）」出处部分按 `readerProvenanceRef` 清洗，仅有内部标识时整段移除，再清零残留 UUID/命名空间 ID/内部文件名/修订串；`projectBeat` 对 title/narration/visual 应用该清洗。
+  2. 新增 `projectWatchPublicStudioBeats`：对 `studio_beats` 按同一白名单字段（title/narration/visual/directorTimecodeMs/清洗后 provenanceRefs）输出 JSON，非数组/非 JSON 返回 null。
+  3. `apps/web/lib/publication.ts` `listPublished()` 在返回行中同时投影 `studio_beats`（匿名目录/详情/节目单/分享/相关/搜索共用）。
+- 测试：`tests/unit/stc06-watch-public-projection.test.ts` 新增 2 项（内嵌出处清洗、studio_beats 白名单投影）；`npx vitest run --config vitest.unit.config.ts tests/unit/stc06-watch-public-projection.test.ts tests/unit/watch-studio-content.test.ts` → 13 项 PASS；全部 STC-06 单测 28 文件 194 项 PASS；`pnpm --filter @mohen/web typecheck` PASS；Vercel 生产构建/部署 READY。
+- 部署后生产复验（匿名 HTTP，`mohen-agent-2-0.vercel.app`）：`/api/public/works`（1 部作品）、`/{id}`、`/program`、`/eligibility`、`/related` 对内部标识（命名空间 ID/UUID/内部文件名/私有原件/Studio project asset/read unit）扫描 **0 命中**；`/share` 仅含公开 `work_id` 于 `share_url`（公开契约字段，非内部出处）。
+
+### 三、生产真实身份验证（QA / PEER，仅测试对象）
+
+- 身份：QA `2029d87a-…` 登录 200、PEER `8909fac2-…` 登录 200，`/api/session/me` 均 200。
+- 跨主拒绝：`GET /api/studio/works` QA 2 条、PEER 0 条且不含 QA 作品；QA 读取自身研究任务 `6dcc223c-…/status` 200（`cache-control: private, no-store`），PEER 同请求 403 `forbidden`，匿名 401 `login_required`。匿名 `/personal` 307 → `/login`。
+- Personal 札记（QA 测试札记 `fcdc0f31-76e1-43ec-bd1d-13418fd7eaa2`，目标 `b7334ac0…`/`98030499…`）：
+  - 创建 POST 201（无需手填 UUID，target_ref source_id=work_id、source_revision=revision_id，幂等键新值）；返回字段含 `id/targetSourceType/targetSourceId/targetSourceRevision/noteTitle/noteBody/noteStatus/visibility/rowVersion/createdAt/updatedAt/deletedAt`。
+  - PATCH 清空正文 `note_body:""` → 422 `TYPED_REF_INVALID`；纯空白 `"   "` → 422 `TYPED_REF_INVALID`（不再静默保留旧值后报成功）。
+  - PATCH 陈旧版本 `expected_version+99` → 409 `VERSION_CONFLICT`；显式 `note_title:null` → 200（rowVersion 1→2，正文保留）。
+  - 越权：PEER PATCH → 404 `RESOURCE_NOT_FOUND`；PEER DELETE（带 expected_version）→ 404 `RESOURCE_NOT_FOUND`（不改库）。
+  - QA 软删除 → 200 `noteStatus:"DELETED"`、`deletedAt` 写入（rowVersion 3）；列表不再包含；重复删除 → 404。
+  - 边界：DELETE 未带 `expected_version` 时路由先返回 409 `VERSION_CONFLICT`（既有 CAS 契约，非越权泄露）。
+- 部署版本对应：Vercel 最新生产部署 `dpl_5VWz9jxhLAjnYL5diH1HqAEpKY29`（`mohen-agent-2-0-g85padicz-napoles1.vercel.app`）`state=READY`、`meta.githubCommitSha=90f01ea810c1be1494eb8808180b24cdce909f0a`（= main HEAD），别名已指向该项。
+
+### 四、未完成/限制（如实登记，不阻断后续继续施工）
+
+- 本次只完成 Group 1（数据库安全/备份/部署/运行身份）与 WATCH 公开投影、Personal 札记的生产验证，以及六面 Host 仍为既有接线（`STC06-HOST-20261222` 的 Live 研究任务已在源码接线，但生产六面真实委托仅 Studio 可行，其余面缺本人项目绑定 `projectRef`）。
+- **未施工/未验证**：六面最小合法情境与协作正反例（HOME/EXP/Admin/WATCH/Personal 仍不能经全局墨痕发起本人委托）；HOME 逐卡合格投影与 `countQualifiedCards`（生产 `control.qualification_current` 无 `visual_stage`/`agent` G5 资格，且无 `G5|visual_stage` 候选，真实合格知识卡片无法产生，需走专业 Gate 数据生产链）；EXP 路径/分支/失效恢复；材料资格重验与同项目续办；搜索/通知/提示交互（G-02）；Personal 偏好 MOH-005、导出 PER-022、删除 PER-023、兴趣/旅程/授权生命周期；H-04 `watch_sessions` 迁移与 API-081 页面接线；WAT-020 真实媒资字节；R4 平板/桌面/键盘/读屏/触屏/减少动态效果实测；Batch-20 的 8 连接 / 13 回归 / 40 Mapping / R4 逐项判定。
+- 阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS` / `STC06_INTEGRATION_ACCEPTANCE_NOT_READY`，不提交 Owner 最终签收，不关闭阶段 C。
+- 下一动作：按 REMEDIATION §3 继续独立工程——六面合法情境（各面真实对象上下文 + 用户确认选本人项目）、HOME 逐卡投影与合格数据链、Personal MOH-005/PER-022/023、H-04 watch_sessions 与 API-081、R4 真机/浏览器辅助技术验证；生产每次写入前刷新备份演练并按本次方式留证。
