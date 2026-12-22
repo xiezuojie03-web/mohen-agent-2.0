@@ -4,12 +4,12 @@
 
 ## 在仓库根目录查一个能力
 
-PowerShell 示例仅向执行窗口返回目标行所需字段。先搜卡，再按需查策略；没有独立卡的能力沿用原处置，不据此推断已完成、遗漏或新增任务。
+PowerShell 示例仅向执行窗口返回目标行所需字段。命中“主责能力”行即唯一归口；其他命中均为配合动作、依赖或边界。下表保留原WP映射，非进度或授权。按需查策略并以现行B3及最新证据核余项。
 
 ```powershell
 $id = 'STD-C07'
 $root = 'tasks/results/MAB'
-Select-String -Path "$root/STC-06/Batch-*.md" -SimpleMatch $id -Encoding UTF8 | Select-Object Filename,LineNumber
+Select-String -Path "$root/STC-06/Batch-*.md" -SimpleMatch $id -Encoding UTF8 | Where-Object { $_.Line.Contains("主责能力（") } | Select-Object Filename,LineNumber
 Import-Csv -LiteralPath 'tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv' -Encoding UTF8 | Where-Object capability_id -eq $id | Select-Object capability_id,capability_name,final_primary_classification,current_B3_stable_clause_id,step1_4_admitted_scope,step1_4_hold_or_limit,step1_4_report_locator
 ```
 

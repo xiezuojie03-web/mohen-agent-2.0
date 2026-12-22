@@ -2103,3 +2103,11 @@ Owner同意当轮校准。输入 main a1569f7dd3541a0adc4be33799b226b08d4fa387�
 | XWK-013 | 来源锚点与返回锚点 | 旧 | 19 | 7 |  |
 
 自检：308个唯一ID、39列、13域、21卡及40个WP标题。提交 STC-06: reconcile capability evidence and product acceptance in existing guidance，变更 CURRENT.md、REMEDIATION.md、本回执。Git历史确定提交SHA。保留主项目阻断及阶段C未准出。下一步按CURRENT与指引§2—4推进，优先回原任务，阻断时并行做不受阻动作，不等待全表复审。
+
+## 2026-12-22｜STC-06 现有Batch施工体系优化、依赖校准与产品验收归位
+
+Owner本轮授权限六项施工依据调整。起始与提交前核验 main `0c70dd4442cbce722385c3ab5c659d2ffa47b4a1`。依据同版AGENTS、PLAN §3.4/4.2、索引、协议§4—6、工作协议§6、CURRENT、能力快照、原卡与Sources、整改指引及原回执、原策略表308行。提交 STC-06: align existing Batch ownership, dependencies and acceptance without redispatch。本次Git历史确定提交SHA，不自引用回填。
+
+- PLAN V6.28、执行协议V1.3、AGENTS、AUTHORITY_INDEX、CURRENT、README、Sources、REMEDIATION及21张原卡原位校准。WP原件、复核与能力母集未改。原余量回执中卡号与星号只保留历史参考，现行唯一归口查原卡“主责能力”行。归口负责核清和补差，不改变适用设计、专业权限、延期或证据状态。
+- 核验21张卡原名和标题、逐卡WP章节及依据/定位/搜索行，保留40个唯一WP与80条原件/复核链接。01—19主责数依次为 5、1、2、39、17、31、32、23、46、11、10、4、11、20、9、14、10、15、8，与策略表精确集合比对308/308，无重无漏。00负责同步，20负责集成，不重复认领。四次体验消费已有证据，不重新派工。
+- 本轮未执行代码、迁移、部署、生产验证或Owner体验。既有D00令牌403及其他限制保持，阶段C未准出。后续按根目录CURRENT续接，不重做无变化工程。
