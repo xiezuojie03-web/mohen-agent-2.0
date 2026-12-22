@@ -1103,3 +1103,43 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 写后/边界：本轮生产仅执行只读探针与登录会话（未写业务行；`explore_sessions` 行回读未变）；未调用 Provider、未产生费用、未改迁移账（仍 52 条）、未部署数据/DDL；已部署代码提交 `a0b30c27`（前端 topic 传递，无 API 契约破坏）。阶段 C 保持未关闭；不宣称线上真人验收；不把 Demo/隔离测试冒充 Live PASS。
 - 准出判断：**波次5工程与边界验证准出（含对象级限制）**——Live 诚实空态/降级、匿名与异主拒绝、423 保留、主题隔离、返回锚点均经生产真实 HTTP/浏览器证实；真实知识发现的正向展示（HOME 合格卡、EXP 命中/时间/比较/关系详情）受生产当前无公开 G5(agent/visual_stage) 资格与公开检索上下文未配置的真实依赖限制，按对象级 HOLD 登记，解除条件：由原数据生产/独立 Gate 责任方为公开知识对象签发当前 G5 并配置服务端受信检索上下文后重验；不伪造正向结果。
 - 下一动作：波次 6（Personal 与全局 Host 协作：Batch-04 Host 部分、10—12、17 的个人恢复部分、19；STC-01/04/05）。
+
+### 波次6·Personal与全局Host协作（第一段）｜授权摘要/札记正文与Live编辑接线、Host诚实边界生产实测（Batch-04/10—12/17个人恢复/19部分，STC-04/05）
+
+- 依据/读取：REMEDIATION §4 波次6「唯一Host真实任务续接、断连恢复；个人授权、偏好、兴趣、收藏、札记、进度、导出/删除按合同运行；WATCH个人行为只由用户主动触发，撤权和跨用户拒绝有效」；原卡 Batch-04（WP-G4-04）、Batch-10（WP-G6-01/02）、Batch-11（WP-G6-03）、Batch-12（WP-G6-04/05）、Batch-17个人恢复部分（WP-G6-06/07）、Batch-19（WP-G3-04/05）；B3 §11.7.12—§11.7.14；目标代码 `personal-grant-repository.mjs`、`personal-objects-repository.mjs`、`PersonalSpaceWorkbench.tsx`、`MohenHost.tsx`、`host-context.tsx`、`api/personal/**`、`api/studio/research-tasks/[id]/status|events`。全程未改 DDL/迁移（生产迁移账仍 52 条），未调用 Provider，未新建 Profile/Preference 表或服务，凭据不回显。
+
+#### 本段代码变更（提交 `9ba7b2ca`，已 push origin main）
+
+- **WP-G6-01（PER-001/002/024、GL-015、XWK-014）授权摘要字段补全**：`packages/data-access/src/personal-grant-repository.mjs` `list` SQL 增选 `data_scope`、`consent_basis`，`mapRow` 投影 `dataScope`/`consentBasis`；`apps/web/app/personal/PersonalSpaceWorkbench.tsx` `LiveControl` 授权详情增「范围明细」「同意依据」两项（缺失时如实显示「未在摘要中提供」），保留「这是授权申请，尚未生效；默认 DENY，不授予任何读取能力。」；`REQUESTED` 仍不等于 `ACTIVE`，Approve 仍 503 `GRANT_ACTIVATION_HOLD`。
+- **WP-G6-02（PER-003/017—021、MOH-005）札记正文与 Live 编辑接线**：`packages/data-access/src/personal-objects-repository.mjs` `NOTE_COLUMNS`/`NOTE_MAP` 增 `note_body`→`noteBody`；`PersonalSpaceWorkbench.tsx` 新增 `LiveNotesManager`（沿用既有 `POST/PATCH/DELETE /api/personal/action-notes[/:id]` 与 `expected_version` 乐观并发、`idempotency_key`，串行调用、`cache:"no-store"`、不提交 `owner_user_id`/`principal_id`）：列表首 5 条 +「查看全部」/收起、正文预览、编辑（标题/正文/状态）「保存修改」、单条软删除「札记已删除（单条软删除，不删除源对象）」、新建（源类型 `work_revision`/源ID/修订/标题/正文）「写入札记」；失败显示「操作未完成（reason）」。`personal.css` 增 textarea 样式。不新建札记表/接口/关联。
+- 单测：新增 `tests/unit/stc06-g20-wave6-personal.test.ts`（7 tests：仓库投影与 SQL、UI 接线与 `expected_version`、无 owner 提交、Approve HOLD 503、Host Live 诚实边界与 status/events owner-only 守卫）。相关单测 15 文件 **89 tests PASS**；`pnpm --filter @mohen/web typecheck` PASS；`CODEBUDDY_SAFE_DELETE_ENABLED=0 pnpm --filter @mohen/web build` PASS。
+- 部署：`node .mohen/_deploy_prod.mjs` → `mohen-agent-2-0-euootb7zt-napoles1.vercel.app` Ready（别名 `mohen-agent-2-0.vercel.app`）。
+
+#### 生产真实HTTP探针（`.mohen/_w6_step1.mjs` → `_w6_step1_result.json`，2026-12-22T00:26:43Z，`mohen-agent-2-0.vercel.app`）
+
+- 匿名：`/api/personal/principal|grants|saves|collections|action-notes|tags`、grant revoke、events 全 **401 `login_required`**。
+- QA（`stc06.qa@mohen.test`）登录 200；principal 200 `ACTIVE`/`VERIFIED`；grants 0 条（含 `dataScope`/`consentBasis` 投影字段）、saves 1、collections 7、action-notes 6（含 `noteBody`、`rowVersion`）、tags 7。
+- 授权负向：创建带 `principal_id` → **403 `PRINCIPAL_MISMATCH`**；空 `data_scope` → **422 `TYPED_REF_INVALID`**；未签认用途 `personal_note` → **422 `PURPOSE_NOT_ALLOWED`**（默认 DENY）；Approve → **503 `grant_activation_hold`**；不存在 grant revoke → **404 `RESOURCE_NOT_FOUND`**；不存在 grant events → 200 `{events:0}`（未改库）。
+- 札记生命周期：带 `owner_user_id` → **403 `PRINCIPAL_MISMATCH`**；无效修订 → **409 `SOURCE_REVISION_INVALID`**；创建 → **201 `receipt:"COMMITTED"` `rowVersion:1`**；同 `idempotency-key` 重放 → 201 `replayed:true` 同 id；错 `expected_version:99` → **409 `VERSION_CONFLICT`**；编辑 CAS → 200 `nextVersion:2` `noteStatus:"DRAFT"`；删除 → 200 `noteStatus:"DELETED"`；删除后列表不再出现（单条软删除，源对象未删）。
+- 跨用户（peer `stc06.peer@mohen.test`）：对 QA 札记 PATCH/DELETE 均 **404 `RESOURCE_NOT_FOUND`**（不改库、不暴露存在性），peer 列表不含 QA 札记。
+
+#### 生产真实Chromium探针（`.mohen/_w6_step2_browser.mjs` → `_w6_step2_result.json`，2026-12-22T00:29:16Z）
+
+- **Personal Live（QA）**：`/personal` 200，6 个 `/api/personal/*` 请求全 200；页面列出 12 个札记项（含正文预览），「新建札记」「查看全部」「编辑」按钮（5 个）、新建表单（含「写入札记」）、编辑表单（含「保存修改」）均可见；控制区「个人数据授权」「当前没有任何授权记录」「个人行为契约（W-05）」「账户身份」及 WATCH 端点「未接入」；console 错误 0。
+- **全局 Host Live（QA）**：HOME 仅 1 个 Host 实例；打开面板显示「墨痕暂时无法回应」「发送（未接通）」，输入探针文本点击发送后显示「未发送：墨痕当前无法接收请求，这段内容只留在本页面。」、输入保留、无 RUNNING/COMPLETED 文案、`/api/mohen/*` 请求 0；客户端导航 `/explore`、`/watch`、`/studio`、`/admin` 后均 `hosts:1`、同一 Host 实例保持（`sealKept:true`）；console 错误 0。（`/personal` 在导航列表中因账户菜单遮挡停留于 `/studio`，属探针点击方式，非产品缺陷；Personal 页已在上一项单独验证。）
+- **匿名 `/personal`**：重定向 `/login` 且有登录表单，无个人数据。
+
+#### 逐WP/能力结论与保留限制（不伪造PASS）
+
+- WP-G6-01：LiveGrant 摘要字段补全并生产实测；Approve 仍 HOLD（XWK-014 生产证据 HOLD；purpose/grantee 注册表未签认前默认 DENY 已实测 422）。
+- WP-G6-02：札记正文读取、Live 新建/编辑/软删除与幂等/CAS/跨用户拒绝生产实测有效；PER-019/020 分类 7 HOLD；MOH-005 §11.7.12 仍 `PROPOSED / OWNER_ACCEPTANCE_REQUIRED`（偏好默认值、作用范围、跨设备同步待 Owner；未新建 Profile/Preference 表或服务，不提交 Owner 重复决策以外事项）。
+- WP-G6-03（PER-004—007）：兴趣服务/候选/确认未实现，H-14/H-15 保留；点击/停留/观看不自动成为正式兴趣（未实现即无自动生成）。
+- WP-G6-05（PER-012—016）：Journey 仅 Live 结构 + HOLD，无 API/Repository/表（未实现，登记对象级 HOLD）。
+- WP-G6-04（PER-008—011、XWK-010、PER-025）：Personal Resume 未接通；EXP `origin_snapshot` 不等于 Checkpoint；WATCH 生产表仅旧 3 列（缺 `owner_user_id`/`revision_id`）；Studio 通用 resume Route 已在 Batch-01 收紧 ownerOnly（`tests/unit/stc06-g1-owner-boundary.test.ts` 锁定）；PER-025 分类 7。**对象级 HOLD**。
+- WP-G6-06（PER-022/023）：导出/删除服务缺失；B3 §11.7.13 为 `PROPOSED / OWNER_ACCEPTANCE_REQUIRED`（范围、法律保留、交付策略待 Owner）；现有 Repository 仅单对象软删除，不等于用户级删除。**对象级 HOLD**。
+- WP-G6-07（XWK-007/018）：B3 §11.7.14 已固化 Owner PD-06（Reference 默认、Copy 须显式动作、Private Collection 独立、源端 Studio 资产不转移、用户贡献不自动成为事实、不新增 Mapping）；`personal.typed_ref_registry` 仅启用 `work_revision`（本段创建札记只走 `work_revision`）。
+- WP-G4-04（GL-003/017、XWK-012）：本段生产实测确认唯一 Host 实例跨面保持、Live 未接通诚实提示、不产生 `/api/mohen/*` 请求、无 Demo 代发；六适配器 `getAllowedActions`/`subscribeTaskState` 空、Live connection 恒 `NOT_CONNECTED`（P1-02/E-04 未授权保留）；status/events Route 保持 `ownerOnly=true` + `no-store`。
+- WP-G3-04/05（WAT-012/XWK-008/XWK-009/XWK-013、GL-015/H-10）：WATCH 个人行为按钮仍 disabled（C-05 DEFER：H-03—H-05/H-09/H-10/H-14/H-15 未关闭）；Live WATCH 个人行为端点 `NOT_CONNECTED`；WAT-013/XWK-013 分类 7 不准入；WAT-014/015/016/018 未准入；本段未启用任何 WATCH 个人行为，未直写个人表。
+- 写后/边界：本轮生产仅执行身份登录与探针写入 1 条测试札记（创建→编辑→软删除，源对象未动；属获准测试身份 QA 的个人数据），未改迁移账（仍 52 条）、未部署数据/DDL、未调用 Provider。
+- 准出判断：**波次6第一段准出**（授权摘要字段与札记 Live 编辑生产实测有效、Host Live 诚实边界与唯一实例生产实测、跨用户拒绝有效）；波次6剩余项（Personal Resume/Journey/WATCH 进度对象级 HOLD、MOH-005 与 §11.7.13 Owner 待决、Host 真连接未授权）按对象级 HOLD 登记，继续按计划检查可施工项后进入波次 7。
+- 下一动作：继续波次 6 剩余具备条件的仓内项（按原卡逐项核实或登记对象级 HOLD），随后进入波次 7（Batch-20 及全部适用卡、C-01—C-08、R-01—R-13、40 项 Mapping、R4 可访问性）。
