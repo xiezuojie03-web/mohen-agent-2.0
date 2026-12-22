@@ -1143,3 +1143,10 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 写后/边界：本轮生产仅执行身份登录与探针写入 1 条测试札记（创建→编辑→软删除，源对象未动；属获准测试身份 QA 的个人数据），未改迁移账（仍 52 条）、未部署数据/DDL、未调用 Provider。
 - 准出判断：**波次6第一段准出**（授权摘要字段与札记 Live 编辑生产实测有效、Host Live 诚实边界与唯一实例生产实测、跨用户拒绝有效）；波次6剩余项（Personal Resume/Journey/WATCH 进度对象级 HOLD、MOH-005 与 §11.7.13 Owner 待决、Host 真连接未授权）按对象级 HOLD 登记，继续按计划检查可施工项后进入波次 7。
 - 下一动作：继续波次 6 剩余具备条件的仓内项（按原卡逐项核实或登记对象级 HOLD），随后进入波次 7（Batch-20 及全部适用卡、C-01—C-08、R-01—R-13、40 项 Mapping、R4 可访问性）。
+
+### 波次6·剩余项核实与波次准出｜无新增可施工仓内缺口，对象级HOLD登记（Batch-11/12/17个人恢复/19）
+
+- 核实范围（读源码+既有隔离测试，未改代码）：WP-G6-01/02 复核记录所列工程整改点（Live 授权摘要字段、标签呈现、札记超5条展开、札记 Live 编辑）已在既有施工及波次6第一段闭合；WP-G6-03/05（兴趣/Journey 无 API/Repository/表）、WP-G6-04（Personal Resume 未接通；Studio 通用 resume Route 已 `guardRoute(params, "public.research_tasks", true)` ownerOnly；WATCH 生产表旧3列缺 `owner_user_id`/`revision_id`）、WP-G6-06（导出/删除服务缺失，B3 §11.7.13 `PROPOSED/OWNER_ACCEPTANCE_REQUIRED`）、WP-G6-07（`personal.typed_ref_registry` 仅 `work_revision`，Studio source_type/Copy 未接通）、WP-G4-04（六适配器空、Live 恒 `NOT_CONNECTED`，P1-02/E-04 未授权）、WP-G3-04/05（WATCH 个人行为按钮 disabled、C-05 DEFER；Live 往返 `NOT_CONNECTED`，WAT-013/XWK-013 分类7不准入）经源码与测试核对保持对象级 HOLD，无可由 STC-06 在本授权内补齐的仓内缺口，未启用任何受限能力、未改 DDL/迁移（仍52条）、未调用 Provider。
+- 复跑单测：`npx vitest run --config vitest.unit.config.ts` 10 文件（`stc06-g11-interest-journey-hold`、`stc06-g12-export-delete-hold`、`stc06-g17-watch-progress-resume-hold`、`stc06-g19-watch-bidirectional-hold`、`stc06-g18-cross-workface-hold`、`stc06-g20-wave6-personal`、`stc04-personal-behavior-contract`、`stc04-personal-grant`、`stc04-personal-objects`、`stc06-g1-owner-boundary`）**64 tests PASS**。
+- 波次6准出：**准出（含对象级限制）**——唯一 Host 跨面保持与 Live 诚实边界、个人授权摘要与札记 Live 编辑/跨用户拒绝生产实测有效；Personal 其余能力按合同对象级 HOLD 登记（解除条件：Owner 签认 MOH-005/§11.7.13 具体范围并形成对应服务合同后本地实施；Runtime 事件接线获 P1-02/E-04 授权；WATCH 个人行为与 Resume 准入另由原责任链处理），不扩大为全局停工。
+- 下一动作：波次7（全平台集成与 Owner 验收准备；Batch-20 及全部适用卡、C-01—C-08、R-01—R-13、40 项 Mapping、R4 可访问性）。
