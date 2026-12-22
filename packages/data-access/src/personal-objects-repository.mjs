@@ -64,7 +64,7 @@ const ITEM_COLUMNS =
   'collection_item_id::text as id, collection_id::text as collection_id, source_type, source_id, source_revision, ' +
   'position_key, added_at::text as added_at, row_version::text as row_version';
 const NOTE_COLUMNS =
-  'note_id::text as id, target_source_type, target_source_id, target_source_revision, note_title, ' +
+  'note_id::text as id, target_source_type, target_source_id, target_source_revision, note_title, note_body, ' +
   'note_status, visibility, row_version::text as row_version, created_at::text as created_at, ' +
   'updated_at::text as updated_at, deleted_at::text as deleted_at';
 const TAG_COLUMNS =
@@ -96,7 +96,8 @@ const ITEM_MAP = {
 };
 const NOTE_MAP = {
   id: 'id', target_source_type: 'targetSourceType', target_source_id: 'targetSourceId',
-  target_source_revision: 'targetSourceRevision', note_title: 'noteTitle', note_status: 'noteStatus',
+  target_source_revision: 'targetSourceRevision', note_title: 'noteTitle', note_body: 'noteBody',
+  note_status: 'noteStatus',
   visibility: 'visibility', row_version: 'rowVersion', created_at: 'createdAt', updated_at: 'updatedAt',
   deleted_at: 'deletedAt',
 };

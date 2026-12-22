@@ -49,7 +49,9 @@ interface LiveCollectionRow {
 interface LiveNoteRow {
   id: string;
   noteTitle: string | null;
+  noteBody?: string | null;
   noteStatus: string;
+  rowVersion?: number;
   updatedAt: string;
 }
 interface LiveTagRow {
@@ -64,9 +66,11 @@ interface LiveGrantRow {
   status: string;
   purposeCode: string;
   allowedActions: string[];
-  // REV-G6-01-03：只读投影 Grant 摘要已有字段；dataScope/consentBasis 不在 list 摘要中，
-  // 由 UI 如实标注「未在摘要中提供」；不新增 API/表/列、不开放 Approve。
+  // REV-G6-01-03：只读投影 Grant 摘要已有字段；dataScope/consentBasis 自 Wave-6 起随摘要返回，
+  // 缺失时仍如实标注「未在摘要中提供」；不新增 API/表/列、不开放 Approve。
   scopeMode?: string;
+  dataScope?: Record<string, unknown> | null;
+  consentBasis?: string | null;
   issuedAt?: string | null;
   expiresAt?: string | null;
   revokedAt?: string | null;
@@ -398,8 +402,6 @@ function LiveOverview({
 }) {
   const loading = live.state === "LOADING";
   const failed = (key: string) => live.failures.includes(key);
-  // REV-G6-02-02：札记超过 5 条仍可找回；展开只作用于已加载列表，不新增 API。
-  const [notesExpanded, setNotesExpanded] = useState(false);
   const overviewState = derivePersonalRegionState("overview");
   const interestState = derivePersonalRegionState("interest");
   const continueState = derivePersonalRegionState("continue");
@@ -539,27 +541,7 @@ function LiveOverview({
             failed={failed("notes")}
             count={live.notes.length}
           >
-            {live.notes.length === 0 ? (
-              <p className="personal__empty-note">还没有札记。札记属于你的创作内容，默认私有。</p>
-            ) : (
-              <>
-                <ul className="personal__note-list">
-                  {(notesExpanded ? live.notes : live.notes.slice(0, 5)).map((note) => (
-                    <li key={note.id} className="personal__note">
-                      <span className="personal__note-body">{note.noteTitle ?? "未命名札记"}</span>
-                      <span className="personal__recent-meta">
-                        {note.noteStatus} · {new Date(note.updatedAt).toLocaleString("zh-CN")}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                {live.notes.length > 5 && (
-                  <button type="button" className="personal__link-btn" onClick={() => setNotesExpanded((v) => !v)}>
-                    {notesExpanded ? "收起" : `查看全部 ${live.notes.length} 条札记`}
-                  </button>
-                )}
-              </>
-            )}
+            <LiveNotesManager live={live} onChanged={onRetry} />
           </LiveDataPanel>
 
           <LiveDataPanel
@@ -612,6 +594,229 @@ function LiveOverview({
           </LiveDataPanel>
         </div>
       </div>
+    </div>
+  );
+}
+
+function noteBodyPreview(text: string | null | undefined): string {
+  const trimmed = (text ?? "").replace(/\s+/g, " ").trim();
+  if (!trimmed) return "（未填写正文）";
+  return trimmed.length > 60 ? `${trimmed.slice(0, 60)}…` : trimmed;
+}
+
+// 波次6：PER-017/018 Live 札记交互接既有 POST/PATCH/DELETE API（Owner 来自可信 Session，
+// CAS 使用 expected_version，删除为单条软删除；不新建札记表/接口/关联）。
+function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChanged: () => void }) {
+  const notes = live.notes;
+  // REV-G6-02-02：札记超过 5 条仍可找回；展开只作用于已加载列表，不新增 API。
+  const [notesExpanded, setNotesExpanded] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editBody, setEditBody] = useState("");
+  const [editStatus, setEditStatus] = useState("SAVED");
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [newSourceId, setNewSourceId] = useState("");
+  const [newSourceRevision, setNewSourceRevision] = useState("");
+  const [newTitle, setNewTitle] = useState("");
+  const [newBody, setNewBody] = useState("");
+
+  async function callNote(path: string, method: "POST" | "PATCH" | "DELETE", body: Record<string, unknown>) {
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch(path, {
+        method,
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const payload = (await res.json().catch(() => ({}))) as { ok?: boolean; reason?: string };
+      if (!res.ok || payload.ok !== true) {
+        setError(`操作未完成（${payload.reason ?? `HTTP ${res.status}`}）`);
+        return false;
+      }
+      return true;
+    } catch {
+      setError("操作未完成（网络错误）");
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function startEdit(note: LiveNoteRow) {
+    setEditingId(note.id);
+    setEditTitle(note.noteTitle ?? "");
+    setEditBody(note.noteBody ?? "");
+    setEditStatus(note.noteStatus);
+    setNotice(null);
+    setError(null);
+  }
+
+  async function saveEdit(note: LiveNoteRow) {
+    if (typeof note.rowVersion !== "number") {
+      setError("缺少版本号，无法校验 CAS，已停止保存");
+      return;
+    }
+    const ok = await callNote(`/api/personal/action-notes/${note.id}`, "PATCH", {
+      note_title: editTitle.trim() || null,
+      note_body: editBody.trim() || null,
+      note_status: editStatus,
+      expected_version: note.rowVersion,
+    });
+    if (ok) {
+      setEditingId(null);
+      setNotice("札记已保存（CAS 版本递增）");
+      onChanged();
+    }
+  }
+
+  async function removeNote(note: LiveNoteRow) {
+    if (typeof note.rowVersion !== "number") {
+      setError("缺少版本号，无法校验 CAS，已停止删除");
+      return;
+    }
+    const ok = await callNote(`/api/personal/action-notes/${note.id}`, "DELETE", {
+      expected_version: note.rowVersion,
+    });
+    if (ok) {
+      if (editingId === note.id) setEditingId(null);
+      setNotice("札记已删除（单条软删除，不删除源对象）");
+      onChanged();
+    }
+  }
+
+  async function createNote() {
+    const sourceId = newSourceId.trim();
+    const sourceRevision = newSourceRevision.trim();
+    const bodyText = newBody.trim();
+    if (!sourceId || !sourceRevision || !bodyText) {
+      setError("新建札记需要精确 works Revision 引用与正文；空范围不解释为通配符");
+      return;
+    }
+    const ok = await callNote("/api/personal/action-notes", "POST", {
+      target_ref: {
+        source_type: "work_revision",
+        source_id: sourceId,
+        source_revision: sourceRevision,
+      },
+      note_title: newTitle.trim() || null,
+      note_body: bodyText,
+      note_status: "SAVED",
+      idempotency_key: typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : undefined,
+    });
+    if (ok) {
+      setCreating(false);
+      setNewSourceId("");
+      setNewSourceRevision("");
+      setNewTitle("");
+      setNewBody("");
+      setNotice("札记已写入（Owner 来自可信会话，默认私有）");
+      onChanged();
+    }
+  }
+
+  return (
+    <div className="personal__notes-live">
+      {notice && <p className="personal__access-ok" role="status">{notice}</p>}
+      {error && <p className="personal__access-err" role="alert">{error}</p>}
+      {notes.length === 0 ? (
+        <p className="personal__empty-note">还没有札记。札记属于你的创作内容，默认私有。</p>
+      ) : (
+        <>
+          <ul className="personal__note-list">
+            {(notesExpanded ? notes : live.notes.slice(0, 5)).map((note) => (
+              <li key={note.id} className="personal__note">
+                {editingId === note.id ? (
+                  <div className="personal__access-form">
+                    <label className="personal__access-field">
+                      <span>标题</span>
+                      <input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} aria-label="札记标题" />
+                    </label>
+                    <label className="personal__access-field">
+                      <span>正文</span>
+                      <textarea value={editBody} onChange={(e) => setEditBody(e.target.value)} rows={3} aria-label="札记正文" />
+                    </label>
+                    <label className="personal__access-field">
+                      <span>状态</span>
+                      <select value={editStatus} onChange={(e) => setEditStatus(e.target.value)} aria-label="札记状态">
+                        <option value="DRAFT">草稿</option>
+                        <option value="SAVED">已保存</option>
+                        <option value="HIDDEN">隐藏</option>
+                      </select>
+                    </label>
+                    <button type="button" className="personal__access-send" disabled={busy} onClick={() => saveEdit(note)}>
+                      {busy ? "保存中…" : "保存修改"}
+                    </button>
+                    <button type="button" className="personal__link-btn" disabled={busy} onClick={() => setEditingId(null)}>
+                      取消
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <span className="personal__note-body">
+                      {note.noteTitle ?? "未命名札记"}
+                      {note.noteBody ? ` · ${noteBodyPreview(note.noteBody)}` : ""}
+                    </span>
+                    <span className="personal__recent-meta">
+                      {note.noteStatus} · {new Date(note.updatedAt).toLocaleString("zh-CN")}
+                    </span>
+                    <button type="button" className="personal__link-btn" disabled={busy} onClick={() => startEdit(note)}>
+                      编辑
+                    </button>
+                    <button type="button" className="personal__link-btn" disabled={busy} onClick={() => removeNote(note)}>
+                      删除
+                    </button>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+          {notes.length > 5 && (
+            <button type="button" className="personal__link-btn" onClick={() => setNotesExpanded((v) => !v)}>
+              {notesExpanded ? "收起" : `查看全部 ${notes.length} 条札记`}
+            </button>
+          )}
+        </>
+      )}
+      {creating ? (
+        <div className="personal__access-form">
+          <p className="personal__empty-note">新建札记引用精确源对象与修订（当前 TypedRef 仅登记 work_revision）。</p>
+          <label className="personal__access-field">
+            <span>作品 ID</span>
+            <input value={newSourceId} onChange={(e) => setNewSourceId(e.target.value)} aria-label="札记源作品 ID" placeholder="work_id（UUID）" />
+          </label>
+          <label className="personal__access-field">
+            <span>修订 ID</span>
+            <input value={newSourceRevision} onChange={(e) => setNewSourceRevision(e.target.value)} aria-label="札记源修订 ID" placeholder="revision_id（UUID）" />
+          </label>
+          <label className="personal__access-field">
+            <span>标题</span>
+            <input value={newTitle} onChange={(e) => setNewTitle(e.target.value)} aria-label="新札记标题" />
+          </label>
+          <label className="personal__access-field">
+            <span>正文</span>
+            <textarea value={newBody} onChange={(e) => setNewBody(e.target.value)} rows={3} aria-label="新札记正文" />
+          </label>
+          <button type="button" className="personal__access-send" disabled={busy} onClick={createNote}>
+            {busy ? "写入中…" : "写入札记"}
+          </button>
+          <button type="button" className="personal__link-btn" disabled={busy} onClick={() => setCreating(false)}>
+            取消
+          </button>
+        </div>
+      ) : (
+        <button type="button" className="personal__link-btn" onClick={() => setCreating(true)}>
+          新建札记
+        </button>
+      )}
     </div>
   );
 }
@@ -734,7 +939,8 @@ function LiveControl({
                 {/* REV-G6-01-03：补可见主体/范围/用途/期限/撤权/版本/审计；REQUESTED 不等于 ACTIVE。 */}
                 <dl className="personal__grant-detail">
                   <div><dt>数据范围</dt><dd>{grant.scopeMode ?? "未在摘要中提供"}</dd></div>
-                  <div><dt>同意依据</dt><dd>未在摘要中提供</dd></div>
+                  <div><dt>范围明细</dt><dd>{grant.dataScope ? JSON.stringify(grant.dataScope) : "未在摘要中提供"}</dd></div>
+                  <div><dt>同意依据</dt><dd>{grant.consentBasis ?? "未在摘要中提供"}</dd></div>
                   <div><dt>签发时间</dt><dd>{grant.issuedAt ?? "—"}</dd></div>
                   <div><dt>有效期至</dt><dd>{grant.expiresAt ?? "未设定"}</dd></div>
                   <div><dt>撤权</dt><dd>

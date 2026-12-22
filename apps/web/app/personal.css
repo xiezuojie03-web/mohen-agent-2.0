@@ -913,7 +913,8 @@
   min-width: 96px;
 }
 .personal__access-field input,
-.personal__access-field select {
+.personal__access-field select,
+.personal__access-field textarea {
   flex: 1;
   min-width: 180px;
   border: 1px solid var(--mo-line);
@@ -924,8 +925,13 @@
   outline: none;
   background: #fff;
 }
+.personal__access-field textarea {
+  resize: vertical;
+  min-height: 72px;
+}
 .personal__access-field input:focus,
-.personal__access-field select:focus {
+.personal__access-field select:focus,
+.personal__access-field textarea:focus {
   border-color: var(--mo-admin, #0f766e);
 }
 .personal__access-send {
