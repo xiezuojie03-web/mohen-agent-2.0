@@ -678,6 +678,213 @@ export interface PersonalDeletionRepository {
 export declare function createPersonalDeletionRepository(pool: { connect: Function }): PersonalDeletionRepository;
 export declare const PERSONAL_DELETION_REASONS: string[];
 
+// P-03 个人体验：兴趣脉络 / 继续体验 Resume / 我的旅程（B3 V1.72 §11.7.11）。
+export interface PersonalInterestExpression { text: string; expression_kind: string; added_at?: string; }
+export interface PersonalInterestTopic {
+  id: string;
+  title: string;
+  description: string | null;
+  topicStatus: string;
+  expressions: PersonalInterestExpression[];
+  evidenceRefs: unknown[];
+  rowVersion: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+}
+export interface PersonalInterestRelation {
+  id: string;
+  fromTopicId: string;
+  toTopicId: string;
+  relationType: string;
+  relationNote: string | null;
+  evidenceRefs: unknown[];
+  rowVersion: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+}
+export interface PersonalInterestCandidate {
+  id: string;
+  proposedTitle: string;
+  explanation: string;
+  evidenceRefs: unknown[];
+  candidateSource: string;
+  candidateStatus: string;
+  createdByActorRef: string;
+  acceptedTopicId: string | null;
+  candidateVersion: number;
+  createdAt: string;
+  updatedAt: string;
+  decidedAt: string | null;
+}
+export interface PersonalResumeItem {
+  id: string;
+  sourceSurface: string;
+  sourceType: string;
+  sourceId: string;
+  sourceRevision: string;
+  checkpointRef: Record<string, unknown>;
+  focusRef: Record<string, unknown> | null;
+  recoverySummary: string;
+  nextStep: string | null;
+  returnAnchor: Record<string, unknown>;
+  resumeStatus: string;
+  lastRecoveredAt: string | null;
+  rowVersion: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+}
+export interface PersonalJourneyNode {
+  node_id: string;
+  title: string;
+  summary?: string | null;
+  stage?: string | null;
+  branch_id?: string | null;
+  parent_node_id?: string | null;
+  checkpoint_ref?: unknown;
+  confirmed?: boolean;
+  [key: string]: unknown;
+}
+export interface PersonalJourneyState {
+  confirmed_nodes: PersonalJourneyNode[];
+  candidate_nodes: PersonalJourneyNode[];
+  edges: Array<Record<string, unknown>>;
+  branches: Array<Record<string, unknown>>;
+  stages: Array<Record<string, unknown>>;
+  unresolved_questions: string[];
+  current_branch_id: string | null;
+}
+export interface PersonalJourney {
+  id: string;
+  title: string;
+  goal: string | null;
+  description: string | null;
+  journeyStatus: string;
+  journeyState: PersonalJourneyState;
+  rowVersion: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+}
+export interface PersonalDomainEvent {
+  id: string;
+  aggregateType: string;
+  aggregateId: string;
+  aggregateVersion: number;
+  eventType: string;
+  actorType: string;
+  actorRef: string;
+  eventRefs: unknown[];
+  occurredAt: string;
+}
+export interface PersonalResumeRegistry {
+  resolveCheckpoint(surface: string, checkpoint: unknown, sourceRef?: {
+    sourceType: string; sourceId: string; sourceRevision: string;
+  }): { ok: boolean; reasonCode?: string; checkpoint?: unknown };
+  authorizeRecovery?(input: {
+    principalId: string; item: PersonalResumeItem; sourceRef: { sourceType: string; sourceId: string; sourceRevision: string };
+    checkpoint: unknown;
+  }): { ok: boolean; reasonCode?: string; markInvalid?: boolean };
+  buildRecoveryContext?(input: {
+    principalId: string; item: PersonalResumeItem; checkpoint: unknown; base: Record<string, unknown>;
+  }): Record<string, unknown>;
+  recordRecoveryAttempt?(input: { resumeItemId: string; sourceSurface: string; status: string }): Record<string, unknown> | null;
+}
+export interface PersonalExperienceRepository {
+  listInterests(sessionToken: string): Promise<{
+    items: PersonalInterestTopic[]; relations: PersonalInterestRelation[]; nextCursor: string | null;
+  }>;
+  createInterest(sessionToken: string, input: {
+    title: string; description?: string | null;
+    expression: { text: string; expression_kind: string }; idempotencyKey?: string | null;
+  }): Promise<{ item: PersonalInterestTopic; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
+  getInterest(sessionToken: string, interestId: string): Promise<{ item: PersonalInterestTopic; rowVersion: number }>;
+  updateInterest(sessionToken: string, interestId: string, input: {
+    title?: string; description?: string | null; topicStatus?: string; expectedVersion: number; idempotencyKey?: string | null;
+  }): Promise<{ item: PersonalInterestTopic; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
+  removeInterest(sessionToken: string, interestId: string, expectedVersion: number, idempotencyKey?: string | null):
+    Promise<{ item: PersonalInterestTopic; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
+  listCandidates(sessionToken: string): Promise<{
+    items: PersonalInterestCandidate[]; nextCursor: string | null; closedReason: string;
+  }>;
+  decideCandidate(sessionToken: string, candidateId: string, input: {
+    decision: string; expectedVersion: number; idempotencyKey?: string | null;
+  }): Promise<{
+    candidate: PersonalInterestCandidate; topic: PersonalInterestTopic | null;
+    rowVersion: number; receiptId?: string | null; replayed: boolean;
+  }>;
+  createRelation(sessionToken: string, input: {
+    fromTopicId: string; toTopicId: string; relationType?: string; relationNote?: string | null; idempotencyKey?: string | null;
+  }): Promise<{ item: PersonalInterestRelation; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
+  removeRelation(sessionToken: string, relationId: string, expectedVersion: number):
+    Promise<{ item: PersonalInterestRelation; rowVersion: number; replayed: boolean }>;
+  listResumeItems(sessionToken: string): Promise<{ items: PersonalResumeItem[]; nextCursor: string | null }>;
+  createResumeItem(sessionToken: string, input: {
+    sourceSurface: string;
+    sourceRef: { sourceType: string; sourceId: string; sourceRevision: string };
+    checkpointRef: Record<string, unknown>;
+    focusRef?: Record<string, unknown> | null;
+    recoverySummary: string;
+    nextStep?: string | null;
+    returnAnchor: Record<string, unknown>;
+    idempotencyKey?: string | null;
+  }, registry?: PersonalResumeRegistry): Promise<{
+    item: PersonalResumeItem; rowVersion: number; receiptId?: string | null; replayed: boolean;
+  }>;
+  getResumeItem(sessionToken: string, resumeItemId: string): Promise<{ item: PersonalResumeItem; rowVersion: number }>;
+  updateResumeItem(sessionToken: string, resumeItemId: string, input: {
+    recoverySummary?: string; nextStep?: string | null; focusRef?: Record<string, unknown> | null;
+    returnAnchor?: Record<string, unknown>; resumeStatus?: string; expectedVersion: number;
+    idempotencyKey?: string | null;
+  }): Promise<{ item: PersonalResumeItem; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
+  deleteResumeItem(sessionToken: string, resumeItemId: string, expectedVersion: number, idempotencyKey?: string | null):
+    Promise<{ item: PersonalResumeItem; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
+  recoverResumeItem(sessionToken: string, resumeItemId: string, registry?: PersonalResumeRegistry, idempotencyKey?: string | null):
+    Promise<{
+      status: 'READY' | 'BLOCKED'; reason_code?: string; recovery_context?: Record<string, unknown>;
+      return_anchor?: Record<string, unknown>; row_version?: number; receipt_id?: string | null; replayed?: boolean;
+    }>;
+  listJourneys(sessionToken: string): Promise<{ items: PersonalJourney[]; nextCursor: string | null }>;
+  createJourney(sessionToken: string, input: {
+    title: string; goal?: string | null; description?: string | null; idempotencyKey?: string | null;
+  }): Promise<{ item: PersonalJourney; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
+  getJourney(sessionToken: string, journeyId: string): Promise<{ item: PersonalJourney; rowVersion: number }>;
+  updateJourney(sessionToken: string, journeyId: string, input: {
+    title?: string; goal?: string | null; description?: string | null;
+    expectedVersion: number; idempotencyKey?: string | null;
+  }): Promise<{ item: PersonalJourney; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
+  deleteJourney(sessionToken: string, journeyId: string, expectedVersion: number, idempotencyKey?: string | null):
+    Promise<{ item: PersonalJourney; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
+  commandJourney(sessionToken: string, journeyId: string, input: {
+    command: string; payload: Record<string, unknown>;
+    expectedVersion: number; idempotencyKey?: string | null;
+  }): Promise<{ item: PersonalJourney; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
+  listDomainEvents(sessionToken: string, aggregateType?: string | null, aggregateId?: string | null):
+    Promise<PersonalDomainEvent[]>;
+}
+export declare function createPersonalExperienceRepository(pool: { connect: Function }): PersonalExperienceRepository;
+export declare const PERSONAL_INTEREST_TOPIC_STATUSES: readonly string[];
+export declare const PERSONAL_CANDIDATE_DECISIONS: readonly string[];
+export declare const PERSONAL_CANDIDATE_STATUSES: readonly string[];
+export declare const PERSONAL_RESUME_SOURCE_SURFACES: readonly string[];
+export declare const PERSONAL_RESUME_READY_SURFACES: readonly string[];
+export declare const PERSONAL_RESUME_STATUSES: readonly string[];
+export declare const PERSONAL_JOURNEY_STATUSES: readonly string[];
+export declare const PERSONAL_JOURNEY_COMMANDS: readonly string[];
+export declare const PERSONAL_JOURNEY_EDGE_TYPES: readonly string[];
+export declare const PERSONAL_EXPERIENCE_REASONS: readonly string[];
+export declare function emptyJourneyState(): PersonalJourneyState;
+export declare function isValidReturnAnchor(anchor: unknown): boolean;
+export declare function isValidTypedRef(ref: unknown): boolean;
+export declare function isPlainJsonEnvelope(value: unknown, maxBytes: number, maxDepth?: number): boolean;
+export declare function isValidJourneyCheckpoint(
+  surface: string,
+  checkpoint: unknown,
+  sourceRef?: { sourceType: string; sourceId: string; sourceRevision: string } | null,
+): { journeyId: string; journeyRevision: number } | null;
+
 export interface HistoricalSpaceEvidenceResult {
   status: 'NO_SPATIAL_CLAIMS' | 'CLAIMS_PRESENT_UNVERIFIED';
   available: boolean;

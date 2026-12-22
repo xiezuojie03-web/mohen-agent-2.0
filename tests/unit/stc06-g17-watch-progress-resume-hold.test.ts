@@ -31,10 +31,15 @@ describe("STC-06 Batch-17 WP-G3-02 WatchSession 进度隔离（G302-A—G 留证
 });
 
 describe("STC-06 Batch-17 WP-G6-04 Personal Resume（REV-G6-04-01—06 留证）", () => {
-  it("LiveResumePanel 仅 HOLD 结构，无 Personal Resume 服务/Repository 调用", () => {
+  it("LiveResumePanel 已接 Personal Resume API（P-03 本地交付），WATCH 来源仍未启用且不直连 watch_sessions", () => {
     const src = source("apps/web/app/personal/components/LiveRegionPanels.tsx");
-    expect(src).toMatch(/NOT_CONNECTED|HOLD|未接入/);
-    expect(src).not.toMatch(/personal[-_]resume|ResumeItem/i);
+    expect(src).toContain("/api/personal/resume");
+    expect(src).toContain("来源暂不可恢复");
+    expect(src).not.toMatch(/\/api\/watch\/sessions/);
+    const registry = source("apps/web/lib/personal-resume-source-registry.ts");
+    expect(registry).toContain("createPersonalResumeSourceRegistry");
+    expect(registry).toMatch(/WATCH[\s\S]*?enabled:\s*false/);
+    expect(registry).not.toMatch(/from\s+public\.watch_sessions/i);
   });
 
   it("Personal 对象 Repository 无 ResumeItem/Resume Registry（留证）", () => {

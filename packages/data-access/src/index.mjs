@@ -329,6 +329,25 @@ export {
   createPersonalDeletionRepository,
   PERSONAL_DELETION_REASONS,
 } from './personal-deletion-repository.mjs';
+// P-03 个人体验：兴趣脉络 / 继续体验 Resume / 我的旅程（B3 V1.72 §11.7.11）。
+export {
+  createPersonalExperienceRepository,
+  PERSONAL_EXPERIENCE_REASONS,
+  PERSONAL_INTEREST_TOPIC_STATUSES,
+  PERSONAL_CANDIDATE_DECISIONS,
+  PERSONAL_CANDIDATE_STATUSES,
+  PERSONAL_RESUME_SOURCE_SURFACES,
+  PERSONAL_RESUME_READY_SURFACES,
+  PERSONAL_RESUME_STATUSES,
+  PERSONAL_JOURNEY_STATUSES,
+  PERSONAL_JOURNEY_COMMANDS,
+  PERSONAL_JOURNEY_EDGE_TYPES,
+  emptyJourneyState,
+  isValidReturnAnchor,
+  isValidTypedRef,
+  isPlainJsonEnvelope,
+  isValidJourneyCheckpoint,
+} from './personal-experience-repository.mjs';
 export { createHistoricalSpaceEvidenceRepository, classifyHistoricalSpaceEvidence, summarizeHistoricalSpaceEvidence } from './historical-space-evidence-repository.mjs';
 export { getNodePgPool, getMachineGateSignerPool } from './node-pg-client.mjs';
 export { createGateAuthorityRepository } from './gate-authority-repository.mjs';

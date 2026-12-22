@@ -2,48 +2,77 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-// STC-06 Batch-11 离线核证留证：WP-G6-03 兴趣证据、WP-G6-05 旅程生命周期。
-// 两包复核 PASS_WITH_LIMITATIONS、服务未接入是工程限制非设计缺口，本包不新增 Schema/API/施工授权。
-// 本测试锁定诚实 HOLD 保护，防止把点击/停留/Demo 误接为正式兴趣或旅程。
+// STC-06 Batch-11 离线核证留证（P-03 更新）：WP-G6-03 兴趣证据、WP-G6-05 旅程生命周期。
+// 原 Batch-11 记录「服务未接入 HOLD」；P-03 本地施工级合同（B3 §11.7.11）已在隔离库交付
+// interests / resume / journeys 真实 API 与 Repository。本文件改为锁定：
+//   1) Live 面板已接真实 API 且仍禁止把点击/停留/Demo 当作正式兴趣或自动转正；
+//   2) Agent 候选生成关闭（G2 消费链未通过），候选必须经用户确认；
+//   3) 残余 HOLD 仍在（生产 DDL/RLS/GRANT、EXP/WATCH/STUDIO 来源适配器）。
 const src = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
 
-describe("STC-06 Batch-11 WP-G6-03 兴趣服务未接入 HOLD", () => {
-  it("LiveInterestPanel 候选区为未接入 HOLD，不列候选", () => {
+describe("STC-06 Batch-11 WP-G6-03 兴趣（P-03 本地交付 + 残余 HOLD）", () => {
+  it("LiveInterestPanel 已接真实兴趣 API，候选仍须用户确认且候选生成关闭", () => {
     const code = src("apps/web/app/personal/components/LiveRegionPanels.tsx");
-    expect(code).toContain("候选未接入");
-    expect(code).toContain("候选服务未接入，这里不列出任何候选");
+    expect(code).toContain("/api/personal/interests");
+    expect(code).toContain("/api/personal/interests/candidates/");
+    expect(code).toContain("候选生成关闭 · G2 消费链未通过");
+    expect(code).toContain("推测 · 待确认");
     expect(code).toContain("只有你确认后才成为正式兴趣");
+    expect(code).not.toContain("候选服务未接入，这里不列出任何候选");
   });
 
   it("行为合同要求显式用户动作 + 默认 DENY，点击/停留/观看不自动生成兴趣", () => {
     const code = src("apps/web/lib/personal-behavior-contract.ts");
     expect(code).toMatch(/interest-confirm|interestConfirm/);
     expect(code).toContain("DENY");
+    expect(code).toContain("AGENT_CANDIDATE_GENERATION_CLOSED_UNTIL_G2_CONSUMPTION_CHAIN");
+    expect(code).toContain("点击、曝光、停留与观看不单独立项");
     const constants = src("apps/web/lib/personal-space.ts");
     expect(constants).toContain("H-14");
     expect(constants).toContain("H-15");
+    expect(constants).toContain("P-03·Agent候选生成关闭（G2 链路未通过）");
   });
 
-  it("当前仓库无 Live interest API/Repository（服务未接入）", () => {
+  it("兴趣 API / Repository / 隔离迁移已在本机仓库（本地施工级）", () => {
     const base = resolve(process.cwd(), "apps/web/app/api/personal");
-    expect(existsSync(resolve(base, "interests"))).toBe(false);
+    expect(existsSync(resolve(base, "interests/route.ts"))).toBe(true);
+    expect(existsSync(resolve(base, "interests/[interestId]/route.ts"))).toBe(true);
+    expect(existsSync(resolve(base, "interests/candidates/route.ts"))).toBe(true);
+    expect(existsSync(resolve(base, "interests/candidates/[candidateId]/decision/route.ts"))).toBe(true);
+    expect(existsSync(resolve(process.cwd(), "packages/data-access/src/personal-experience-repository.mjs"))).toBe(true);
+    expect(existsSync(resolve(process.cwd(), "supabase/migrations/20261222140000_stc06_personal_experience_p03.sql"))).toBe(true);
   });
 });
 
-describe("STC-06 Batch-11 WP-G6-05 旅程服务未接入 HOLD", () => {
-  it("LiveJourneyPanel 创建/分支/暂停/恢复/归档均标注服务未接入时不可用", () => {
+describe("STC-06 Batch-11 WP-G6-05 旅程（P-03 本地交付 + 残余 HOLD）", () => {
+  it("LiveJourneyPanel 已接真实旅程 API，候选节点不自动成为正式节点", () => {
     const code = src("apps/web/app/personal/components/LiveRegionPanels.tsx");
-    expect(code).toContain("未接入 HOLD");
-    expect(code).toContain("服务未接入时全部不可用");
+    expect(code).toContain("/api/personal/journeys");
+    expect(code).toContain("/commands");
+    expect(code).toContain("候选节点（待你确认，不自动成为正式节点）");
+    expect(code).toContain("不记录隐式行为");
+    expect(code).not.toContain("服务未接入时全部不可用");
   });
 
-  it("当前仓库无 Live journey API/Repository（服务未接入）", () => {
+  it("旅程 API 与 Repository 已在本机仓库（本地施工级）", () => {
     const base = resolve(process.cwd(), "apps/web/app/api/personal");
-    expect(existsSync(resolve(base, "journeys"))).toBe(false);
+    expect(existsSync(resolve(base, "journeys/route.ts"))).toBe(true);
+    expect(existsSync(resolve(base, "journeys/[journeyId]/route.ts"))).toBe(true);
+    expect(existsSync(resolve(base, "journeys/[journeyId]/commands/route.ts"))).toBe(true);
   });
 
-  it("personal-objects-repository 无 Journey aggregate 操作", () => {
+  it("personal-objects-repository 无 Journey aggregate 操作（P-03 独立 Repository）", () => {
     const code = src("packages/data-access/src/personal-objects-repository.mjs");
     expect(code).not.toMatch(/journey/i);
+  });
+
+  it("P-03 生产 DDL/RLS/GRANT 仍为 HOLD，未被标记为已应用于生产", () => {
+    const migration = src("supabase/migrations/20261222140000_stc06_personal_experience_p03.sql");
+    expect(migration).toContain("先只应用本地隔离 PG（mohen_dev_test）");
+    expect(migration).toContain("HOLD/NOT_AUTHORIZED");
+    expect(migration).toContain("本迁移不自动应用生产库");
+    const space = src("apps/web/lib/personal-space.ts");
+    expect(space).toContain("P-03 生产 DDL/RLS/GRANT 仍待授权");
+    expect(space).toContain("P-03 生产 DDL 待授权");
   });
 });

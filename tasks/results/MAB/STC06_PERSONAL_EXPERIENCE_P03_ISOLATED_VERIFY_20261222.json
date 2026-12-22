@@ -1,0 +1,47 @@
+{
+  "title": "STC-06 P-03 Personal 兴趣脉络/继续体验/我的旅程 隔离库真实集成验证（B3 §11.7.11）",
+  "ranAt": "2026-12-22T05:17:01.497Z",
+  "database": "mohen_dev_test (isolated local; synthetic principals only)",
+  "migration": "supabase/migrations/20261222140000_stc06_personal_experience_p03.sql",
+  "sourceAccess": "packages/data-access/src/personal-experience-repository.mjs",
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "name": "P-03 兴趣：创建主题+首条表达、幂等回放/复用、同名活动主题合并",
+      "pass": true
+    },
+    {
+      "name": "P-03 兴趣：列表/单读同 Owner 隔离、CAS 冲突、隐藏与事件版本连续",
+      "pass": true
+    },
+    {
+      "name": "P-03 候选：仅 PENDING 可决定；ACCEPT 同事务创建/复用正式兴趣；跨 Owner 隐藏",
+      "pass": true
+    },
+    {
+      "name": "P-03 兴趣关系：同 Owner 两端、禁自环/重复/跨 Owner；移除后事件追加",
+      "pass": true
+    },
+    {
+      "name": "P-03 兴趣删除：软删除并解除关系、跨 Owner 拒绝、列表无悬空关系",
+      "pass": true
+    },
+    {
+      "name": "P-03 Journey：创建/节点/边/分支/阶段/状态生命周期与 CAS/幂等",
+      "pass": true
+    },
+    {
+      "name": "P-03 Resume：来源适配器限制、合法锚点/Checkpoint、去重与幂等、恢复 READY/BLOCKED",
+      "pass": true
+    },
+    {
+      "name": "P-03 安全边界：RLS 本人策略、Runtime 无 DELETE、事件仅追加、匿名无权限、过期会话拒绝",
+      "pass": true
+    },
+    {
+      "name": "P-03 隔离数据一致性核对：事件数量、Owner 归属与无跨 Owner 行",
+      "pass": true
+    }
+  ]
+}

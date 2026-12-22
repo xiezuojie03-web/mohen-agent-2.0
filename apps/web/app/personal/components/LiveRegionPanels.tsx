@@ -1,86 +1,491 @@
 "use client";
 
-import { useState } from "react";
-import { derivePersonalRegionState } from "../../../lib/personal-space";
+import { useState, type FormEvent } from "react";
+import {
+  PERSONAL_CANDIDATE_DECISIONS,
+  PERSONAL_INTEREST_SOURCE_DESCRIPTORS,
+  PERSONAL_JOURNEY_COMMANDS,
+  describeResumeSourceSurface,
+} from "../../../lib/personal-behavior-contract";
+import type {
+  PersonalInterestCandidateView,
+  PersonalInterestRelationView,
+  PersonalInterestTopicView,
+  PersonalJourneyView,
+  PersonalResumeItemView,
+} from "../../../lib/personal-space";
 
-// STC-04 P-03：Live 模式的兴趣脉络 / 继续体验 / 我的旅程。
-// B3 §11.7.1 第4—6条规定了这三屏的 R4 结构（双视图、来源区分、候选生命周期、
-// Resume 的 TypedRef/Revision/Checkpoint 与目标端重验、Journey 的多旅程与状态生命周期），
-// 但兴趣/继续/旅程服务仍未接入（H-14/H-15）：这里只交付结构与诚实 HOLD，
-// 不列出任何推断项，也不以空态冒充「已接通但没有数据」。
+// STC-04 P-03：Live 模式的兴趣脉络 / 继续体验 / 我的旅程（B3 V1.72 §11.7.11）。
+// 本地施工级合同已接入真实 P-03 API：兴趣主题/表达、候选确认链、Resume 索引与恢复核验、Journey 原子命令。
+// 诚实边界：
+//  - Agent 候选生成在 G2 消费链通过前关闭：只陈列服务端已产生的候选，不按行为推断补齐；
+//  - Resume 首版仅个人旅程（JOURNEY）来源适配器启用；EXP/WATCH/STUDIO 一律显示来源暂不可恢复；
+//  - 写入失败如实显示错误码，不伪装成功或空数据。
 
-const INTEREST_VIEWS = [
-  { key: "RELATION", label: "关系地图" },
-  { key: "TIMELINE", label: "时间演变" },
-] as const;
+export interface LiveP03Data {
+  interests: PersonalInterestTopicView[];
+  interestRelations: PersonalInterestRelationView[];
+  interestCandidates: PersonalInterestCandidateView[];
+  resumeItems: PersonalResumeItemView[];
+  journeys: PersonalJourneyView[];
+  failedKeys: string[];
+  onChanged: () => void;
+}
 
-type InterestView = (typeof INTEREST_VIEWS)[number]["key"];
+function newKey(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (ch) => {
+    const r = (Math.random() * 16) | 0;
+    const v = ch === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
 
-const INTEREST_VIEW_NOTES: Record<InterestView, string> = {
-  RELATION: "关系地图视图：已确认兴趣之间的关系、关联对象与证据。当前没有任何已确认兴趣，因此不绘制节点。",
-  TIMELINE: "时间演变视图：已确认兴趣随时间的形成与调整。当前没有任何已确认兴趣，因此不绘制时间线。",
+async function p03Request<T = Record<string, unknown>>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(path, { cache: "no-store", credentials: "same-origin", ...init });
+  const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!res.ok || body.ok !== true) {
+    const code = typeof body.reason_code === "string"
+      ? body.reason_code
+      : typeof body.reason === "string" ? body.reason : `HTTP_${res.status}`;
+    throw new Error(code);
+  }
+  return body as T;
+}
+
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : "PERSONAL_SERVICE_UNAVAILABLE";
+}
+
+function formatTime(value: string | null | undefined): string {
+  if (!value) return "—";
+  try { return new Date(value).toLocaleString("zh-CN"); } catch { return value; }
+}
+
+const TOPIC_STATUS_LABEL: Record<string, string> = {
+  ACTIVE: "生效中",
+  SUPPRESSED: "已隐藏",
+  ARCHIVED: "已归档",
 };
 
-const INTEREST_SOURCES = [
-  { key: "EXPRESSION", label: "主动表达", note: "你明确说出的关注，可以直接成为正式兴趣。" },
-  { key: "ORGANIZE", label: "主动整理", note: "你主动收藏、归类或写下札记时形成的关注。" },
-  { key: "EVIDENCE", label: "合格行为证据", note: "只有在满足证据标准时才作为依据；点击、停留与观看不单独立项。" },
-  { key: "CANDIDATE", label: "Agent 候选", note: "服务端建议，标注「推测 · 待确认」，你确认后才正式化。" },
-];
+const CANDIDATE_STATUS_LABEL: Record<string, string> = {
+  PENDING: "推测 · 待确认",
+  ACCEPTED: "已确认",
+  REJECTED: "已拒绝",
+  HIDDEN: "已隐藏",
+  WITHDRAWN: "已撤回",
+  EXPIRED: "已过期",
+};
 
-const RESUME_TARGETS = [
+const CANDIDATE_SOURCE_LABEL: Record<string, string> = {
+  QUALIFIED_EVIDENCE: "合格证据",
+  AGENT_SUGGESTION: "Agent 建议",
+};
+
+const DECISION_LABEL: Record<string, string> = {
+  ACCEPT: "确认成为正式兴趣",
+  REJECT: "拒绝",
+  HIDE: "隐藏",
+  WITHDRAW: "撤回",
+};
+
+const RESUME_SURFACES = [
   { key: "ALL", label: "全部" },
+  { key: "JOURNEY", label: "个人旅程" },
   { key: "EXP", label: "探索 EXP" },
   { key: "WATCH", label: "观看 WATCH" },
   { key: "STUDIO", label: "创作 Studio" },
-  { key: "JOURNEY", label: "个人旅程" },
 ] as const;
 
-type ResumeTarget = (typeof RESUME_TARGETS)[number]["key"];
+const RESUME_STATUS_LABEL: Record<string, string> = {
+  ACTIVE: "可继续",
+  PAUSED: "已暂停",
+  COMPLETED: "已完成",
+  SOURCE_INVALID: "来源已失效",
+};
 
-const JOURNEY_STATUSES = ["草稿", "进行中", "暂停", "归档"];
+const JOURNEY_STATUS_LABEL: Record<string, string> = {
+  DRAFT: "草稿",
+  IN_PROGRESS: "进行中",
+  PAUSED: "暂停",
+  ARCHIVED: "归档",
+};
 
-export function LiveInterestPanel() {
-  const [view, setView] = useState<InterestView>("RELATION");
-  const state = derivePersonalRegionState("interest");
+const JOURNEY_COMMAND_LABEL: Record<string, string> = {
+  ADD_NODE: "新增确认节点",
+  MOVE_NODE: "移动节点",
+  REMOVE_NODE: "移除节点",
+  ADD_EDGE: "新增关系边",
+  REMOVE_EDGE: "移除关系边",
+  CREATE_BRANCH: "创建分支",
+  SWITCH_BRANCH: "切换分支",
+  SET_STAGE: "设置阶段",
+  PAUSE: "暂停",
+  RESUME: "恢复",
+  ARCHIVE: "归档",
+  REOPEN: "重开",
+  ACCEPT_CANDIDATE: "接受候选节点",
+  REJECT_CANDIDATE: "拒绝候选节点",
+};
+
+// ---------- 兴趣脉络 ----------
+export function LiveInterestPanel({ data }: { data: LiveP03Data }) {
+  const [view, setView] = useState<"RELATION" | "TIMELINE">("RELATION");
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [expressionText, setExpressionText] = useState("");
+  const [expressionKind, setExpressionKind] = useState("USER_STATEMENT");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const failed = data.failedKeys.includes("interests");
+  const activeTopics = data.interests.filter((item) => item.topicStatus === "ACTIVE");
+  const topicTitle = new Map(data.interests.map((item) => [item.id, item.title]));
+  const pendingCandidates = data.interestCandidates.filter((item) => item.candidateStatus === "PENDING");
+  const decidedCandidates = data.interestCandidates.filter((item) => item.candidateStatus !== "PENDING");
+
+  async function run(action: () => Promise<void>) {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      await action();
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function submitCreate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void run(async () => {
+      const result = await p03Request<{ replayed?: boolean; row_version?: number }>("/api/personal/interests", {
+        method: "POST",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({
+          title: title.trim(),
+          ...(description.trim() ? { description: description.trim() } : {}),
+          expression: { text: expressionText.trim(), expression_kind: expressionKind },
+        }),
+      });
+      setTitle("");
+      setDescription("");
+      setExpressionText("");
+      setNotice(result.replayed ? "已按幂等键回放同一主题（未重复创建）。" : `已保存正式兴趣（版本 ${result.row_version ?? 1}）。`);
+      data.onChanged();
+    });
+  }
+
+  function hideTopic(topic: PersonalInterestTopicView) {
+    void run(async () => {
+      await p03Request(`/api/personal/interests/${topic.id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({ topic_status: "SUPPRESSED", expected_version: topic.rowVersion }),
+      });
+      setNotice("已隐藏该兴趣主题（仍保留记录，可再次查看）。");
+      data.onChanged();
+    });
+  }
+
+  function removeTopic(topic: PersonalInterestTopicView) {
+    void run(async () => {
+      await p03Request(`/api/personal/interests/${topic.id}`, {
+        method: "DELETE",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({ expected_version: topic.rowVersion }),
+      });
+      setNotice("已移除该兴趣主题（软删除，不删除任何源对象）。");
+      data.onChanged();
+    });
+  }
+
+  function decide(candidate: PersonalInterestCandidateView, decision: string) {
+    void run(async () => {
+      const result = await p03Request<{ replayed?: boolean }>(
+        `/api/personal/interests/candidates/${candidate.id}/decision`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+          body: JSON.stringify({ decision, expected_version: candidate.candidateVersion }),
+        },
+      );
+      setNotice(`${DECISION_LABEL[decision] ?? decision}：${result.replayed ? "已回放既有决定" : "已记录事件与回执"}。`);
+      data.onChanged();
+    });
+  }
+
+  const timeline = data.interests
+    .flatMap((topic) => topic.expressions.map((expression) => ({
+      topicTitle: topic.title,
+      topicStatus: topic.topicStatus,
+      text: expression.text,
+      kind: expression.expression_kind,
+      addedAt: expression.added_at ?? topic.createdAt,
+    })))
+    .sort((a, b) => (a.addedAt < b.addedAt ? 1 : -1));
 
   return (
     <div className="personal__interest">
       <div className="personal__view-toggle" role="group" aria-label="兴趣视图切换">
-        {INTEREST_VIEWS.map((item) => (
-          <button
-            key={item.key}
-            type="button"
-            className={`personal__view-toggle-btn${view === item.key ? " is-active" : ""}`}
-            aria-pressed={view === item.key}
-            onClick={() => setView(item.key)}
-          >
-            {item.label}
-          </button>
-        ))}
+        <button
+          type="button"
+          className={`personal__view-toggle-btn${view === "RELATION" ? " is-active" : ""}`}
+          aria-pressed={view === "RELATION"}
+          onClick={() => setView("RELATION")}
+        >
+          关系地图
+        </button>
+        <button
+          type="button"
+          className={`personal__view-toggle-btn${view === "TIMELINE" ? " is-active" : ""}`}
+          aria-pressed={view === "TIMELINE"}
+          onClick={() => setView("TIMELINE")}
+        >
+          时间演变
+        </button>
       </div>
 
-      <div className="personal__empty">
+      {failed && (
         <p className="personal__empty-note">
-          <span className="personal__status">未接入 HOLD · {state.holdId}</span>
-          {state.note}
+          <span className="personal__status">读取失败</span>
+          兴趣脉络服务未返回，这里不展示缓存或推断内容。
         </p>
-        <p className="personal__empty-detail">{INTEREST_VIEW_NOTES[view]}</p>
-      </div>
+      )}
+      {error && (
+        <p className="personal__empty-note" role="alert">
+          <span className="personal__status">操作被拒绝 · {error}</span>
+          失败已如实显示；未写入任何推断数据。
+        </p>
+      )}
+      {notice && <p className="personal__empty-note" role="status">{notice}</p>}
+
+      <section className="personal__panel-card" aria-labelledby="personal-live-interest-form">
+        <div className="personal__panel-head">
+          <div>
+            <h2 className="personal__panel-title" id="personal-live-interest-form">
+              写下你主动关注的兴趣
+            </h2>
+            <p className="personal__panel-sub">
+              只有你的明确表达才会成为正式兴趣；点击、停留与观看不会被当作兴趣。
+            </p>
+          </div>
+          <span className="personal__status">P-03 · 真实服务</span>
+        </div>
+        <form className="personal__form" onSubmit={submitCreate}>
+          <label className="personal__field">
+            <span>兴趣标题</span>
+            <input
+              type="text"
+              value={title}
+              maxLength={120}
+              onChange={(event) => setTitle(event.target.value)}
+              placeholder="例如：金泽古桥的建造年代"
+              required
+            />
+          </label>
+          <label className="personal__field">
+            <span>说明（可选）</span>
+            <input
+              type="text"
+              value={description}
+              maxLength={2000}
+              onChange={(event) => setDescription(event.target.value)}
+              placeholder="为什么关注这个主题"
+            />
+          </label>
+          <label className="personal__field">
+            <span>这次表达</span>
+            <input
+              type="text"
+              value={expressionText}
+              maxLength={1000}
+              onChange={(event) => setExpressionText(event.target.value)}
+              placeholder="用一句话写下你此刻的关注"
+              required
+            />
+          </label>
+          <label className="personal__field">
+            <span>表达类型</span>
+            <select value={expressionKind} onChange={(event) => setExpressionKind(event.target.value)}>
+              <option value="USER_STATEMENT">主动陈述</option>
+              <option value="USER_ORGANIZE">主动整理</option>
+            </select>
+          </label>
+          <button type="submit" className="personal__primary-btn" disabled={busy}>
+            {busy ? "保存中…" : "保存到正式兴趣"}
+          </button>
+        </form>
+      </section>
+
+      {view === "RELATION" ? (
+        <div className="personal__interest">
+          <section className="personal__panel-card" aria-labelledby="personal-live-interest-topics">
+            <div className="personal__panel-head">
+              <div>
+                <h2 className="personal__panel-title" id="personal-live-interest-topics">
+                  已确认的正式兴趣（{activeTopics.length}）
+                </h2>
+                <p className="personal__panel-sub">只承载你明确表达或确认的主题；候选不混入这里</p>
+              </div>
+            </div>
+            {data.interests.length === 0 ? (
+              <p className="personal__empty-note">
+                还没有正式兴趣。你主动写下的主题会出现在这里；这里不按浏览痕迹补齐。
+              </p>
+            ) : (
+              <ul className="personal__save-list">
+                {data.interests.map((topic) => (
+                  <li key={topic.id} className="personal__save">
+                    <span className="personal__save-label">
+                      {topic.title}
+                      <span className="personal__status">{TOPIC_STATUS_LABEL[topic.topicStatus] ?? topic.topicStatus}</span>
+                    </span>
+                    {topic.description && <span className="personal__empty-detail">{topic.description}</span>}
+                    <span className="personal__save-revision">
+                      表达 {topic.expressions.length} 条 · 版本 {topic.rowVersion} · 更新 {formatTime(topic.updatedAt)}
+                    </span>
+                    <span className="personal__recent-meta">
+                      {topic.topicStatus === "ACTIVE" && (
+                        <button type="button" className="personal__link-btn" disabled={busy} onClick={() => hideTopic(topic)}>
+                          隐藏
+                        </button>
+                      )}
+                      <button type="button" className="personal__link-btn" disabled={busy} onClick={() => removeTopic(topic)}>
+                        移除记录
+                      </button>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="personal__panel-card" aria-labelledby="personal-live-interest-relations">
+            <div className="personal__panel-head">
+              <div>
+                <h2 className="personal__panel-title" id="personal-live-interest-relations">
+                  兴趣之间的关系（{data.interestRelations.length}）
+                </h2>
+                <p className="personal__panel-sub">关系两端必须属于你本人，禁止自环与重复活动关系</p>
+              </div>
+            </div>
+            {data.interestRelations.length === 0 ? (
+              <p className="personal__empty-note">
+                尚未建立兴趣之间的关系。关系只在两端都是你的生效主题时展示；不根据点击自动连线。
+              </p>
+            ) : (
+              <ul className="personal__save-list">
+                {data.interestRelations.map((relation) => (
+                  <li key={relation.id} className="personal__save">
+                    <span className="personal__save-label">
+                      {topicTitle.get(relation.fromTopicId) ?? relation.fromTopicId.slice(0, 8)}
+                      {" → "}
+                      {topicTitle.get(relation.toTopicId) ?? relation.toTopicId.slice(0, 8)}
+                    </span>
+                    <span className="personal__save-revision">
+                      {relation.relationType}{relation.relationNote ? ` · ${relation.relationNote}` : ""} · 版本 {relation.rowVersion}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+      ) : (
+        <section className="personal__panel-card" aria-labelledby="personal-live-interest-timeline">
+          <div className="personal__panel-head">
+            <div>
+              <h2 className="personal__panel-title" id="personal-live-interest-timeline">
+                时间演变（{timeline.length} 条表达）
+              </h2>
+              <p className="personal__panel-sub">按你的主动表达记录回看兴趣的形成与调整</p>
+            </div>
+          </div>
+          {timeline.length === 0 ? (
+            <p className="personal__empty-note">还没有表达记录。这里不绘制推断的时间线。</p>
+          ) : (
+            <ul className="personal__save-list">
+              {timeline.map((entry, index) => (
+                <li key={`${entry.topicTitle}-${index}`} className="personal__save">
+                  <span className="personal__save-label">{entry.topicTitle}</span>
+                  <span className="personal__empty-detail">{entry.text}</span>
+                  <span className="personal__save-revision">
+                    {entry.kind} · {TOPIC_STATUS_LABEL[entry.topicStatus] ?? entry.topicStatus} · {formatTime(entry.addedAt)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
 
       <section className="personal__panel-card" aria-labelledby="personal-live-interest-candidates">
         <div className="personal__panel-head">
           <div>
             <h2 className="personal__panel-title" id="personal-live-interest-candidates">
-              待确认候选
+              待确认候选（{pendingCandidates.length}）
             </h2>
-            <p className="personal__panel-sub">候选来自 Agent 建议，标注「推测 · 待确认」</p>
+            <p className="personal__panel-sub">
+              候选标注「推测 · 待确认」，只有你确认后才成为正式兴趣
+            </p>
           </div>
-          <span className="personal__status">候选未接入</span>
+          <span className="personal__status">候选生成关闭 · G2 消费链未通过</span>
         </div>
         <p className="personal__empty-note">
-          候选服务未接入，这里不列出任何候选。候选应可查看依据并逐一确认/拒绝/隐藏，只有你确认后才成为正式兴趣。
+          Agent 候选生成在 G2 消费链通过前关闭：这里只列出服务端已产生的候选，不按行为推断补齐，
+          也不会自动成为正式兴趣。确认（ACCEPT）会在同一事务内创建或复用正式兴趣。
         </p>
+        {pendingCandidates.length > 0 && (
+          <ul className="personal__save-list">
+            {pendingCandidates.map((candidate) => (
+              <li key={candidate.id} className="personal__save">
+                <span className="personal__save-label">
+                  {candidate.proposedTitle}
+                  <span className="personal__status">{CANDIDATE_SOURCE_LABEL[candidate.candidateSource] ?? candidate.candidateSource}</span>
+                </span>
+                <span className="personal__empty-detail">{candidate.explanation}</span>
+                <span className="personal__save-revision">
+                  依据引用 {candidate.evidenceRefs.length} 条 · 版本 {candidate.candidateVersion} · 创建 {formatTime(candidate.createdAt)}
+                </span>
+                <span className="personal__recent-meta">
+                  {PERSONAL_CANDIDATE_DECISIONS.map((decision) => (
+                    <button
+                      key={decision}
+                      type="button"
+                      className="personal__link-btn"
+                      disabled={busy}
+                      onClick={() => decide(candidate, decision)}
+                    >
+                      {DECISION_LABEL[decision]}
+                    </button>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {decidedCandidates.length > 0 && (
+          <>
+            <p className="personal__panel-sub">决定历史</p>
+            <ul className="personal__save-list">
+              {decidedCandidates.map((candidate) => (
+                <li key={candidate.id} className="personal__save">
+                  <span className="personal__save-label">
+                    {candidate.proposedTitle}
+                    <span className="personal__status">{CANDIDATE_STATUS_LABEL[candidate.candidateStatus] ?? candidate.candidateStatus}</span>
+                  </span>
+                  <span className="personal__save-revision">
+                    决定时间 {formatTime(candidate.decidedAt)}
+                    {candidate.acceptedTopicId ? ` · 已转为正式兴趣 ${candidate.acceptedTopicId.slice(0, 8)}` : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
 
       <section className="personal__panel-card" aria-labelledby="personal-live-interest-sources">
@@ -93,7 +498,7 @@ export function LiveInterestPanel() {
           </div>
         </div>
         <ul className="personal__empty-list">
-          {INTEREST_SOURCES.map((source) => (
+          {PERSONAL_INTEREST_SOURCE_DESCRIPTORS.map((source) => (
             <li key={source.key}>
               <strong>{source.label}</strong>
               {source.note}
@@ -105,69 +510,733 @@ export function LiveInterestPanel() {
   );
 }
 
-export function LiveResumePanel() {
-  const [filter, setFilter] = useState<ResumeTarget>("ALL");
-  const state = derivePersonalRegionState("continue");
-  const filterLabel = RESUME_TARGETS.find((target) => target.key === filter)?.label ?? "全部";
+// ---------- 继续体验 Resume ----------
+export function LiveResumePanel({ data }: { data: LiveP03Data }) {
+  const [filter, setFilter] = useState<string>("ALL");
+  const [journeyId, setJourneyId] = useState("");
+  const [summary, setSummary] = useState("");
+  const [nextStep, setNextStep] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [recoveryResult, setRecoveryResult] = useState<string | null>(null);
+
+  const failed = data.failedKeys.includes("resume");
+  const filters = RESUME_SURFACES.map((surface) => {
+    const info = surface.key === "ALL" ? null : describeResumeSourceSurface(surface.key);
+    return {
+      key: surface.key,
+      label: surface.label,
+      ready: info ? info.ready : true,
+      note: info ? info.note : "全部来源（未就绪来源的条目恢复时会被阻断）。",
+    };
+  });
+  const selectedFilter = filters.find((surface) => surface.key === filter) ?? filters[0];
+  const visibleItems = filter === "ALL"
+    ? data.resumeItems
+    : data.resumeItems.filter((item) => item.sourceSurface === filter);
+  const journeyOptions = data.journeys.filter((journey) => journey.journeyStatus !== "ARCHIVED");
+  const selectedJourney = journeyOptions.find((journey) => journey.id === journeyId) ?? null;
+
+  async function run(action: () => Promise<void>) {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      await action();
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function submitCreate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!selectedJourney) {
+      setError("请选择一个未归档的个人旅程作为恢复来源。");
+      return;
+    }
+    void run(async () => {
+      const anchor = {
+        surface: "personal",
+        path: `/personal?region=journey&journey=${selectedJourney.id}`,
+        viewKey: "journey",
+      };
+      const result = await p03Request<{ replayed?: boolean; row_version?: number }>("/api/personal/resume", {
+        method: "POST",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({
+          source_surface: "JOURNEY",
+          source_ref: {
+            source_type: "journey",
+            source_id: selectedJourney.id,
+            source_revision: String(selectedJourney.rowVersion),
+          },
+          checkpoint_ref: { journey_id: selectedJourney.id, journey_revision: selectedJourney.rowVersion },
+          recovery_summary: summary.trim(),
+          ...(nextStep.trim() ? { next_step: nextStep.trim() } : {}),
+          return_anchor: anchor,
+        }),
+      });
+      setSummary("");
+      setNextStep("");
+      setNotice(result.replayed ? "已按幂等键或去重回放既有 Resume 索引（未重复创建）。" : "已建立 Resume 索引（保存精确 Revision 与 Checkpoint 引用）。");
+      data.onChanged();
+    });
+  }
+
+  function recover(item: PersonalResumeItemView) {
+    void run(async () => {
+      const result = await p03Request<{
+        status: string;
+        reason_code?: string;
+        return_anchor?: Record<string, unknown>;
+      }>(`/api/personal/resume/${item.id}/recover`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      if (result.status === "READY") {
+        const anchorPath = typeof result.return_anchor?.path === "string" ? result.return_anchor.path : "—";
+        setRecoveryResult(`READY · 目标端已重核主体与精确 Revision · 返回锚点 ${anchorPath}`);
+      } else {
+        const detail = result.reason_code === "SOURCE_NOT_READY"
+          ? "来源暂不可恢复（对应源适配器未启用）"
+          : result.reason_code === "SOURCE_REVISION_INVALID"
+            ? "来源 Revision 已变化，禁止静默切换"
+            : result.reason_code === "CHECKPOINT_INVALID"
+              ? "Checkpoint 引用无效或来源已不可用"
+              : "恢复被阻断";
+        setRecoveryResult(`BLOCKED · ${result.reason_code ?? "RECOVERY_BLOCKED"} · ${detail}`);
+      }
+      data.onChanged();
+    });
+  }
+
+  function markStatus(item: PersonalResumeItemView, status: "PAUSED" | "COMPLETED" | "ACTIVE") {
+    void run(async () => {
+      await p03Request(`/api/personal/resume/${item.id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({ resume_status: status, expected_version: item.rowVersion }),
+      });
+      setNotice(`已更新 Resume 状态为 ${RESUME_STATUS_LABEL[status] ?? status}。`);
+      data.onChanged();
+    });
+  }
+
+  function removeItem(item: PersonalResumeItemView) {
+    void run(async () => {
+      await p03Request(`/api/personal/resume/${item.id}`, {
+        method: "DELETE",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({ expected_version: item.rowVersion }),
+      });
+      setNotice("已移除 Resume 索引（不修改源 Checkpoint）。");
+      data.onChanged();
+    });
+  }
 
   return (
     <div className="personal__resume">
       <div className="personal__filter" role="group" aria-label="继续体验筛选">
-        {RESUME_TARGETS.map((target) => (
+        {filters.map((surface) => (
           <button
-            key={target.key}
+            key={surface.key}
             type="button"
-            className={`personal__filter-btn${filter === target.key ? " is-active" : ""}`}
-            aria-pressed={filter === target.key}
-            onClick={() => setFilter(target.key)}
+            className={`personal__filter-btn${filter === surface.key ? " is-active" : ""}`}
+            aria-pressed={filter === surface.key}
+            onClick={() => setFilter(surface.key)}
           >
-            {target.label}
+            {surface.label}
+            {!surface.ready && " · 未就绪"}
           </button>
         ))}
       </div>
 
-      <div className="personal__empty">
+      {failed && (
         <p className="personal__empty-note">
-          <span className="personal__status">未接入 HOLD · {state.holdId}</span>
-          {state.note}
+          <span className="personal__status">读取失败</span>
+          继续体验服务未返回，这里不展示缓存或推断内容。
         </p>
+      )}
+      {error && (
+        <p className="personal__empty-note" role="alert">
+          <span className="personal__status">操作被拒绝 · {error}</span>
+          失败已如实显示；未伪造恢复成功。
+        </p>
+      )}
+      {notice && <p className="personal__empty-note" role="status">{notice}</p>}
+      {recoveryResult && <p className="personal__empty-note" role="status">{recoveryResult}</p>}
+
+      <section className="personal__panel-card" aria-labelledby="personal-live-resume-sources">
+        <div className="personal__panel-head">
+          <div>
+            <h2 className="personal__panel-title" id="personal-live-resume-sources">
+              来源适配器状态
+            </h2>
+            <p className="personal__panel-sub">
+              只有已由源码与隔离测试证明具备 Checkpoint 读取/恢复服务的来源才启用
+            </p>
+          </div>
+          <span className="personal__status">P-03 · 真实服务</span>
+        </div>
+        <ul className="personal__empty-list">
+          {filters.filter((surface) => surface.key !== "ALL").map((surface) => (
+            <li key={surface.key}>
+              <strong>
+                {surface.label} · {surface.ready ? "已启用" : "来源暂不可恢复"}
+              </strong>
+              {surface.note}
+            </li>
+          ))}
+        </ul>
         <p className="personal__empty-detail">
-          当前筛选：{filterLabel}。该来源下没有可恢复的体验——继续体验服务未接入，这里不按浏览痕迹推断或补齐恢复项。
+          当前筛选：{selectedFilter.label}。{selectedFilter.note}
         </p>
-        <p className="personal__empty-detail">
-          每一项恢复都必须带源 TypedRef、精确 Revision、Checkpoint（焦点/章节位置）、下一步与目标工作面、返回锚点；
-          新 Revision 并列呈现由你选择，禁止静默切换；目标端恢复时重新核验 Owner、Principal、Revision、
-          ACL/Membership、Grant、资格、权利与撤权，任一项缺失即标为不可恢复。
-        </p>
-      </div>
+      </section>
+
+      <section className="personal__panel-card" aria-labelledby="personal-live-resume-form">
+        <div className="personal__panel-head">
+          <div>
+            <h2 className="personal__panel-title" id="personal-live-resume-form">
+              建立 Resume 索引
+            </h2>
+            <p className="personal__panel-sub">
+              只保存源 TypedRef、精确 Revision、Checkpoint 引用、合法站内返回锚点与最小恢复摘要
+            </p>
+          </div>
+        </div>
+        {journeyOptions.length === 0 ? (
+          <p className="personal__empty-note">
+            还没有可用作恢复来源的个人旅程。请先到「我的旅程」创建一个未归档的旅程，再回来建立 Resume 索引；
+            探索 EXP、观看 WATCH、创作 Studio 来源适配器未启用（来源暂不可恢复）。
+          </p>
+        ) : (
+          <form className="personal__form" onSubmit={submitCreate}>
+            <label className="personal__field">
+              <span>来源：个人旅程</span>
+              <select value={journeyId} onChange={(event) => setJourneyId(event.target.value)} required>
+                <option value="">选择个人旅程</option>
+                {journeyOptions.map((journey) => (
+                  <option key={journey.id} value={journey.id}>
+                    {journey.title}（{JOURNEY_STATUS_LABEL[journey.journeyStatus] ?? journey.journeyStatus} · 版本 {journey.rowVersion}）
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="personal__field">
+              <span>恢复摘要（最小）</span>
+              <input
+                type="text"
+                value={summary}
+                maxLength={2000}
+                onChange={(event) => setSummary(event.target.value)}
+                placeholder="例如：整理金泽古桥线索到第二阶段"
+                required
+              />
+            </label>
+            <label className="personal__field">
+              <span>下一步（可选）</span>
+              <input
+                type="text"
+                value={nextStep}
+                maxLength={1000}
+                onChange={(event) => setNextStep(event.target.value)}
+                placeholder="继续时要做的下一件事"
+              />
+            </label>
+            {selectedJourney && (
+              <p className="personal__empty-detail">
+                将绑定：journey {selectedJourney.id.slice(0, 8)} · 精确 Revision {selectedJourney.rowVersion} ·
+                Checkpoint {`{journey_id, journey_revision}`} · 返回锚点 /personal?region=journey
+              </p>
+            )}
+            <button type="submit" className="personal__primary-btn" disabled={busy}>
+              {busy ? "保存中…" : "建立 Resume 索引"}
+            </button>
+          </form>
+        )}
+      </section>
+
+      <section className="personal__panel-card" aria-labelledby="personal-live-resume-items">
+        <div className="personal__panel-head">
+          <div>
+            <h2 className="personal__panel-title" id="personal-live-resume-items">
+              我的继续体验（{visibleItems.length}）
+            </h2>
+            <p className="personal__panel-sub">
+              每项恢复都在目标端重新核验 Owner/Principal、Revision、资格与撤权
+            </p>
+          </div>
+        </div>
+        {visibleItems.length === 0 ? (
+          <p className="personal__empty-note">
+            当前筛选下没有可恢复的体验。这里不按浏览痕迹推断或补齐恢复项。
+          </p>
+        ) : (
+          <ul className="personal__save-list">
+            {visibleItems.map((item) => (
+              <li key={item.id} className="personal__save">
+                <span className="personal__save-label">
+                  来源 {item.sourceSurface} · {RESUME_STATUS_LABEL[item.resumeStatus] ?? item.resumeStatus}
+                </span>
+                <span className="personal__empty-detail">{item.recoverySummary}</span>
+                {item.nextStep && <span className="personal__empty-detail">下一步：{item.nextStep}</span>}
+                <span className="personal__save-revision">
+                  {item.sourceType}@{item.sourceId.slice(0, 8)} · 精确 Revision {item.sourceRevision} · 版本 {item.rowVersion} ·
+                  上次恢复 {formatTime(item.lastRecoveredAt)}
+                </span>
+                <span className="personal__recent-meta">
+                  <button type="button" className="personal__link-btn" disabled={busy} onClick={() => recover(item)}>
+                    继续（恢复）
+                  </button>
+                  {item.resumeStatus === "ACTIVE" && (
+                    <button type="button" className="personal__link-btn" disabled={busy} onClick={() => markStatus(item, "PAUSED")}>
+                      暂停
+                    </button>
+                  )}
+                  {item.resumeStatus === "PAUSED" && (
+                    <button type="button" className="personal__link-btn" disabled={busy} onClick={() => markStatus(item, "ACTIVE")}>
+                      恢复为可继续
+                    </button>
+                  )}
+                  {item.resumeStatus !== "COMPLETED" && (
+                    <button type="button" className="personal__link-btn" disabled={busy} onClick={() => markStatus(item, "COMPLETED")}>
+                      标记完成
+                    </button>
+                  )}
+                  <button type="button" className="personal__link-btn" disabled={busy} onClick={() => removeItem(item)}>
+                    移除索引
+                  </button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
 
-export function LiveJourneyPanel() {
-  const state = derivePersonalRegionState("journey");
+// ---------- 我的旅程 ----------
+export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
+  const [title, setTitle] = useState("");
+  const [goal, setGoal] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [nodeTitles, setNodeTitles] = useState<Record<string, string>>({});
+  const [branchNames, setBranchNames] = useState<Record<string, string>>({});
+
+  const failed = data.failedKeys.includes("journeys");
+
+  async function run(action: () => Promise<void>) {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      await action();
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function submitCreate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void run(async () => {
+      const result = await p03Request<{ replayed?: boolean; row_version?: number }>("/api/personal/journeys", {
+        method: "POST",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({
+          title: title.trim(),
+          ...(goal.trim() ? { goal: goal.trim() } : {}),
+        }),
+      });
+      setTitle("");
+      setGoal("");
+      setNotice(result.replayed ? "已按幂等键回放同一旅程。" : `已创建旅程（版本 ${result.row_version ?? 1} · 草稿）。`);
+      data.onChanged();
+    });
+  }
+
+  function command(journey: PersonalJourneyView, name: string, payload: Record<string, unknown>) {
+    void run(async () => {
+      await p03Request(`/api/personal/journeys/${journey.id}/commands`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({ command: name, payload, expected_version: journey.rowVersion }),
+      });
+      setNotice(`已执行命令：${JOURNEY_COMMAND_LABEL[name] ?? name}。`);
+      data.onChanged();
+    });
+  }
+
+  function rename(journey: PersonalJourneyView) {
+    if (typeof window === "undefined") return;
+    const next = window.prompt("新的旅程标题", journey.title);
+    if (next === null) return;
+    const trimmed = next.trim();
+    if (!trimmed) {
+      setError("TYPED_REF_INVALID");
+      return;
+    }
+    void run(async () => {
+      await p03Request(`/api/personal/journeys/${journey.id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({ title: trimmed, expected_version: journey.rowVersion }),
+      });
+      setNotice("已更新旅程标题。");
+      data.onChanged();
+    });
+  }
+
+  function removeJourney(journey: PersonalJourneyView) {
+    void run(async () => {
+      await p03Request(`/api/personal/journeys/${journey.id}`, {
+        method: "DELETE",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({ expected_version: journey.rowVersion }),
+      });
+      setNotice("已归档并移除该旅程（软删除，不删除任何源对象）。");
+      data.onChanged();
+    });
+  }
+
+  const nodeTitle = (journey: PersonalJourneyView, nodeId: string) => {
+    const node = journey.journeyState.confirmed_nodes.find((item) => item.node_id === nodeId);
+    return node?.title ?? nodeId.slice(0, 8);
+  };
 
   return (
     <div className="personal__journey">
-      <div className="personal__empty">
-        <p className="personal__empty-note">
-          <span className="personal__status">未接入 HOLD · {state.holdId}</span>
-          {state.note}
-        </p>
-        <p className="personal__empty-detail">
-          旅程记录支持多旅程与主干/分支节点，每个节点带阶段、Checkpoint 与未解决问题；Agent 建议不会自动成为正式节点。
-        </p>
+      <section className="personal__panel-card" aria-labelledby="personal-live-journey-status">
+        <div className="personal__panel-head">
+          <div>
+            <h2 className="personal__panel-title" id="personal-live-journey-status">
+              旅程说明
+            </h2>
+            <p className="personal__panel-sub">
+              你主导创建与整理；Agent 只能提出候选节点，经你确认后才成为正式节点；不记录隐式行为。
+            </p>
+          </div>
+          <span className="personal__status">P-03 · 真实服务</span>
+        </div>
         <ul className="personal__empty-list">
           <li>
             <strong>状态</strong>
-            {JOURNEY_STATUSES.join(" / ")}
+            {Object.values(JOURNEY_STATUS_LABEL).join(" / ")}
           </li>
           <li>
-            <strong>可操作</strong>
-            创建、编辑、分支、接受候选、暂停、恢复、归档、重开与回顾（服务未接入时全部不可用）
+            <strong>可用命令</strong>
+            {PERSONAL_JOURNEY_COMMANDS.map((name) => JOURNEY_COMMAND_LABEL[name] ?? name).join("、")}
           </li>
         </ul>
-      </div>
+      </section>
+
+      {failed && (
+        <p className="personal__empty-note">
+          <span className="personal__status">读取失败</span>
+          旅程服务未返回，这里不展示缓存或推断内容。
+        </p>
+      )}
+      {error && (
+        <p className="personal__empty-note" role="alert">
+          <span className="personal__status">操作被拒绝 · {error}</span>
+          失败已如实显示；冲突不会覆盖较新版本（409 VERSION_CONFLICT）。
+        </p>
+      )}
+      {notice && <p className="personal__empty-note" role="status">{notice}</p>}
+
+      <section className="personal__panel-card" aria-labelledby="personal-live-journey-form">
+        <div className="personal__panel-head">
+          <div>
+            <h2 className="personal__panel-title" id="personal-live-journey-form">
+              创建新旅程
+            </h2>
+            <p className="personal__panel-sub">每个旅程是一个聚合；支持多旅程与主干/分支节点</p>
+          </div>
+        </div>
+        <form className="personal__form" onSubmit={submitCreate}>
+          <label className="personal__field">
+            <span>旅程标题</span>
+            <input
+              type="text"
+              value={title}
+              maxLength={200}
+              onChange={(event) => setTitle(event.target.value)}
+              placeholder="例如：金泽古桥与寺院的线索梳理"
+              required
+            />
+          </label>
+          <label className="personal__field">
+            <span>目标（可选）</span>
+            <input
+              type="text"
+              value={goal}
+              maxLength={2000}
+              onChange={(event) => setGoal(event.target.value)}
+              placeholder="这次探索想弄清什么"
+            />
+          </label>
+          <button type="submit" className="personal__primary-btn" disabled={busy}>
+            {busy ? "保存中…" : "创建旅程"}
+          </button>
+        </form>
+      </section>
+
+      {data.journeys.length === 0 ? (
+        <p className="personal__empty-note">
+          还没有旅程。创建后可添加确认节点、关系边、分支与阶段；候选节点不会自动成为正式节点。
+        </p>
+      ) : (
+        data.journeys.map((journey) => {
+          const state = journey.journeyState;
+          const statusLabel = JOURNEY_STATUS_LABEL[journey.journeyStatus] ?? journey.journeyStatus;
+          return (
+            <section key={journey.id} className="personal__panel-card" aria-labelledby={`journey-${journey.id}`}>
+              <div className="personal__panel-head">
+                <div>
+                  <h2 className="personal__panel-title" id={`journey-${journey.id}`}>
+                    {journey.title}
+                    <span className="personal__status">{statusLabel} · 版本 {journey.rowVersion}</span>
+                  </h2>
+                  <p className="personal__panel-sub">
+                    {journey.goal ? `目标：${journey.goal}` : "未填写目标"} · 更新 {formatTime(journey.updatedAt)}
+                  </p>
+                </div>
+                <span className="personal__recent-meta">
+                  <button type="button" className="personal__link-btn" disabled={busy} onClick={() => rename(journey)}>
+                    重命名
+                  </button>
+                  {journey.journeyStatus !== "ARCHIVED" && (
+                    <>
+                      <button type="button" className="personal__link-btn" disabled={busy} onClick={() => command(journey, "PAUSE", {})}>
+                        暂停
+                      </button>
+                      <button type="button" className="personal__link-btn" disabled={busy} onClick={() => command(journey, "ARCHIVE", {})}>
+                        归档
+                      </button>
+                    </>
+                  )}
+                  {journey.journeyStatus === "PAUSED" && (
+                    <button type="button" className="personal__link-btn" disabled={busy} onClick={() => command(journey, "RESUME", {})}>
+                      恢复进行
+                    </button>
+                  )}
+                  {journey.journeyStatus === "ARCHIVED" && (
+                    <button type="button" className="personal__link-btn" disabled={busy} onClick={() => command(journey, "REOPEN", {})}>
+                      重开
+                    </button>
+                  )}
+                  <button type="button" className="personal__link-btn" disabled={busy} onClick={() => removeJourney(journey)}>
+                    删除
+                  </button>
+                </span>
+              </div>
+
+              <p className="personal__empty-detail">
+                确认节点 {state.confirmed_nodes.length} · 候选节点 {state.candidate_nodes.length} ·
+                关系边 {state.edges.length} · 分支 {state.branches.length} · 阶段 {state.stages.length} ·
+                未解决的问题 {state.unresolved_questions.length}
+              </p>
+
+              {state.confirmed_nodes.length > 0 && (
+                <ul className="personal__save-list">
+                  {state.confirmed_nodes.map((node) => (
+                    <li key={node.node_id} className="personal__save">
+                      <span className="personal__save-label">
+                        {node.title}
+                        {node.stage && <span className="personal__status">{node.stage}</span>}
+                      </span>
+                      {node.summary && <span className="personal__empty-detail">{node.summary}</span>}
+                      <span className="personal__save-revision">
+                        节点 {node.node_id.slice(0, 8)}
+                        {node.parent_node_id ? ` · 上级 ${node.parent_node_id.slice(0, 8)}` : ""}
+                        {node.branch_id ? ` · 分支 ${node.branch_id.slice(0, 8)}` : ""}
+                      </span>
+                      <span className="personal__recent-meta">
+                        <button
+                          type="button"
+                          className="personal__link-btn"
+                          disabled={busy}
+                          onClick={() => command(journey, "REMOVE_NODE", { node_id: node.node_id })}
+                        >
+                          移除节点
+                        </button>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {state.candidate_nodes.length > 0 && (
+                <>
+                  <p className="personal__panel-sub">候选节点（待你确认，不自动成为正式节点）</p>
+                  <ul className="personal__save-list">
+                    {state.candidate_nodes.map((node) => (
+                      <li key={node.node_id} className="personal__save">
+                        <span className="personal__save-label">
+                          {node.title}
+                          <span className="personal__status">推测 · 待确认</span>
+                        </span>
+                        {node.summary && <span className="personal__empty-detail">{node.summary}</span>}
+                        <span className="personal__recent-meta">
+                          <button
+                            type="button"
+                            className="personal__link-btn"
+                            disabled={busy}
+                            onClick={() => command(journey, "ACCEPT_CANDIDATE", { candidate_node_id: node.node_id })}
+                          >
+                            接受候选
+                          </button>
+                          <button
+                            type="button"
+                            className="personal__link-btn"
+                            disabled={busy}
+                            onClick={() => command(journey, "REJECT_CANDIDATE", { candidate_node_id: node.node_id })}
+                          >
+                            拒绝候选
+                          </button>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              {state.edges.length > 0 && (
+                <ul className="personal__save-list">
+                  {state.edges.map((edge) => {
+                    const edgeId = String(edge.edge_id ?? "");
+                    const fromId = String(edge.from_node_id ?? "");
+                    const toId = String(edge.to_node_id ?? "");
+                    return (
+                      <li key={edgeId} className="personal__save">
+                        <span className="personal__save-label">
+                          {nodeTitle(journey, fromId)} → {nodeTitle(journey, toId)}
+                        </span>
+                        <span className="personal__save-revision">边 {edgeId.slice(0, 8)} · {String(edge.edge_type ?? "FOLLOWS")}</span>
+                        <span className="personal__recent-meta">
+                          <button
+                            type="button"
+                            className="personal__link-btn"
+                            disabled={busy}
+                            onClick={() => command(journey, "REMOVE_EDGE", { edge_id: edgeId })}
+                          >
+                            移除边
+                          </button>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+
+              {state.branches.length > 0 && (
+                <ul className="personal__save-list">
+                  {state.branches.map((branch) => {
+                    const branchId = String(branch.branch_id ?? "");
+                    const active = state.current_branch_id === branchId;
+                    return (
+                      <li key={branchId} className="personal__save">
+                        <span className="personal__save-label">
+                          {String(branch.name ?? "分支")}
+                          <span className="personal__status">{active ? "当前分支" : "分支"}</span>
+                        </span>
+                        <span className="personal__recent-meta">
+                          {!active && (
+                            <button
+                              type="button"
+                              className="personal__link-btn"
+                              disabled={busy}
+                              onClick={() => command(journey, "SWITCH_BRANCH", { branch_id: branchId })}
+                            >
+                              切换到此分支
+                            </button>
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+
+              {state.unresolved_questions.length > 0 && (
+                <ul className="personal__empty-list">
+                  {state.unresolved_questions.map((question, index) => (
+                    <li key={`${journey.id}-q-${index}`}>
+                      <strong>未解决</strong>
+                      {question}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {journey.journeyStatus !== "ARCHIVED" && (
+                <div className="personal__form">
+                  <label className="personal__field">
+                    <span>新增确认节点</span>
+                    <input
+                      type="text"
+                      value={nodeTitles[journey.id] ?? ""}
+                      maxLength={200}
+                      placeholder="节点标题（由你确认）"
+                      onChange={(event) => setNodeTitles((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="personal__primary-btn"
+                    disabled={busy}
+                    onClick={() => {
+                      const value = (nodeTitles[journey.id] ?? "").trim();
+                      if (!value) {
+                        setError("TYPED_REF_INVALID");
+                        return;
+                      }
+                      command(journey, "ADD_NODE", { title: value });
+                      setNodeTitles((prev) => ({ ...prev, [journey.id]: "" }));
+                    }}
+                  >
+                    添加节点
+                  </button>
+                  <label className="personal__field">
+                    <span>创建分支</span>
+                    <input
+                      type="text"
+                      value={branchNames[journey.id] ?? ""}
+                      maxLength={80}
+                      placeholder="分支名称"
+                      onChange={(event) => setBranchNames((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="personal__primary-btn"
+                    disabled={busy}
+                    onClick={() => {
+                      const value = (branchNames[journey.id] ?? "").trim();
+                      if (!value) {
+                        setError("TYPED_REF_INVALID");
+                        return;
+                      }
+                      command(journey, "CREATE_BRANCH", { name: value });
+                      setBranchNames((prev) => ({ ...prev, [journey.id]: "" }));
+                    }}
+                  >
+                    创建分支
+                  </button>
+                </div>
+              )}
+            </section>
+          );
+        })
+      )}
     </div>
   );
 }

@@ -9,7 +9,12 @@ import {
   PERSONAL_REGIONS,
   PERSONAL_SERVICES,
   derivePersonalRegionState,
+  type PersonalInterestCandidateView,
+  type PersonalInterestRelationView,
+  type PersonalInterestTopicView,
+  type PersonalJourneyView,
   type PersonalRegionKey,
+  type PersonalResumeItemView,
 } from "../../lib/personal-space";
 import { PERSONAL_BEHAVIOR_CONTRACTS, derivePersonalBehaviorWiring } from "../../lib/personal-behavior-contract";
 import type { PersonalDemoSnapshot } from "../lib/personal/demo-personal-fixtures";
@@ -110,8 +115,9 @@ interface LivePreferenceEventRow {
   changedAt: string;
 }
 
-// G1—G3 已真实接入的读取面：Principal / Save / Collection / ActionNote / Tag / Grant / 本人作品修订 / 账号偏好。
-// 兴趣、继续体验、旅程仍无服务，保持诚实 HOLD，不由本地缓存冒充；导出/删除控制区按需单独读取。
+// G1—G3 已真实接入的读取面：Principal / Save / Collection / ActionNote / Tag / Grant / 本人作品修订 / 账号偏好；
+// P-03 个人体验（兴趣脉络 / 继续体验 Resume / 我的旅程）读取真实 /api/personal/interests|resume|journeys。
+// 安全来源适配器未启用与 Agent 候选生成关闭处如实标注，不由本地缓存冒充。
 interface LivePersonalData {
   state: "LOADING" | "READY" | "PARTIAL" | "ERROR";
   principal: LivePrincipalRow | null;
@@ -124,6 +130,11 @@ interface LivePersonalData {
   preferences: LivePreferenceRow | null;
   preferenceEvents: LivePreferenceEventRow[];
   preferencePersisted: boolean;
+  interests: PersonalInterestTopicView[];
+  interestRelations: PersonalInterestRelationView[];
+  interestCandidates: PersonalInterestCandidateView[];
+  resumeItems: PersonalResumeItemView[];
+  journeys: PersonalJourneyView[];
   failures: string[];
 }
 
@@ -139,6 +150,11 @@ const EMPTY_LIVE_DATA: LivePersonalData = {
   preferences: null,
   preferenceEvents: [],
   preferencePersisted: false,
+  interests: [],
+  interestRelations: [],
+  interestCandidates: [],
+  resumeItems: [],
+  journeys: [],
   failures: [],
 };
 
@@ -186,6 +202,20 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
       }),
       "preferences",
     ),
+    // P-03 个人体验：兴趣脉络（主题/关系/候选）。
+    () => read(
+      "/api/personal/interests",
+      (b) => ({
+        items: (b.items ?? []) as PersonalInterestTopicView[],
+        relations: (b.relations ?? []) as PersonalInterestRelationView[],
+        candidates: (b.candidates ?? []) as PersonalInterestCandidateView[],
+      }),
+      "interests",
+    ),
+    // P-03 继续体验 Resume 索引。
+    () => read("/api/personal/resume", (b) => (b.items ?? []) as PersonalResumeItemView[], "resume"),
+    // P-03 我的旅程。
+    () => read("/api/personal/journeys", (b) => (b.items ?? []) as PersonalJourneyView[], "journeys"),
   ];
   // 每个请求在服务端要过「中间件会话校验＋路由会话校验＋仓储查询」三次数据库往返，
   // 而远端每实例连接上限为 2：页内再并发就会互相抢连接并把依赖失败显示成空数据。
@@ -193,7 +223,10 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
   const results: unknown[] = [];
   for (const task of tasks) results.push(await task());
 
-  const [principal, saves, collections, notes, tags, grants, works, preferencesResult] = results as [
+  const [
+    principal, saves, collections, notes, tags, grants, works, preferencesResult,
+    interestsResult, resumeItems, journeys,
+  ] = results as [
     LivePrincipalRow | null,
     LiveSaveRow[] | null,
     LiveCollectionRow[] | null,
@@ -202,10 +235,17 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     LiveGrantRow[] | null,
     LiveWorkOption[] | null,
     { preferences: LivePreferenceRow | null; events: LivePreferenceEventRow[]; persisted: boolean } | null,
+    {
+      items: PersonalInterestTopicView[];
+      relations: PersonalInterestRelationView[];
+      candidates: PersonalInterestCandidateView[];
+    } | null,
+    PersonalResumeItemView[] | null,
+    PersonalJourneyView[] | null,
   ];
 
   const state: LivePersonalData["state"] =
-    failures.length === 0 ? "READY" : failures.length >= 8 ? "ERROR" : "PARTIAL";
+    failures.length === 0 ? "READY" : failures.length >= tasks.length ? "ERROR" : "PARTIAL";
 
   return {
     state,
@@ -219,6 +259,11 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     preferences: preferencesResult?.preferences ?? null,
     preferenceEvents: preferencesResult?.events ?? [],
     preferencePersisted: preferencesResult?.persisted === true,
+    interests: interestsResult?.items ?? [],
+    interestRelations: interestsResult?.relations ?? [],
+    interestCandidates: interestsResult?.candidates ?? [],
+    resumeItems: resumeItems ?? [],
+    journeys: journeys ?? [],
     failures,
   };
 }
@@ -343,7 +388,8 @@ export default function PersonalSpaceWorkbench() {
     };
   }, [demo, reloadToken]);
 
-  // 个人行为接线：收藏/札记/专题集服务已接通，兴趣/继续/旅程仍无服务；WATCH 个人关系端点未接入。
+  // 个人行为接线：P-03 兴趣/继续/旅程已接入真实服务；WATCH 个人关系端点仍未接入（STC-05），
+  // 且 Resume 首版未启用 WATCH 来源适配器。
   const wiring = derivePersonalBehaviorWiring({
     personalServiceConnected: live.state === "READY" || live.state === "PARTIAL",
     grantServiceConnected: live.principal?.principal_status === "ACTIVE" && !live.failures.includes("grants"),
@@ -367,7 +413,7 @@ export default function PersonalSpaceWorkbench() {
             <p className="personal__intro">
               {demo
                 ? "让过去的探索留下线索，让新的发现继续生长。演示模式下所有个人数据均为模拟夹具，不写真实业务。"
-                : "让过去的探索留下线索，让新的发现继续生长。收藏、专题集与札记读取你自己账户的真实数据；兴趣、继续体验与我的旅程未接入时如实标注。"}
+                : "让过去的探索留下线索，让新的发现继续生长。收藏、专题集、札记与 P-03 兴趣脉络、继续体验、我的旅程读取你自己账户的真实数据；未启用来源与待授权项如实标注。"}
             </p>
           </header>
 
@@ -409,7 +455,7 @@ export default function PersonalSpaceWorkbench() {
       <p className="personal__wiring" role="status">
         {demo
           ? "演示模式：个人行为接线为模拟，不写真实业务；WATCH 个人关系端点 未接入（STC-05）。"
-          : `个人行为接线：收藏、专题集、札记与个人数据授权${wiring.connected ? "已全部接通" : "已接通真实服务"}；WATCH 个人关系端点 ${wiring.watchEndpoint === "CONNECTED" ? "已接通" : "未接入（STC-05）"}。`}
+          : `个人行为接线：收藏、专题集、札记、个人数据授权与 P-03 兴趣脉络、继续体验、我的旅程${wiring.connected ? "已全部接通" : "已接通真实服务"}；继续体验首版仅个人旅程来源启用，Agent 候选生成关闭；WATCH 个人关系端点 ${wiring.watchEndpoint === "CONNECTED" ? "已接通" : "未接入（STC-05）"}。`}
       </p>
     </main>
   );
@@ -455,10 +501,22 @@ function renderLiveZone(
       />
     );
   }
-  // 兴趣/继续/旅程：按 B3 §11.7.1 第4—6条交付 R4 结构，服务未接入处保持诚实 HOLD。
-  if (active === "interest") return <LiveInterestPanel />;
-  if (active === "continue") return <LiveResumePanel />;
-  return <LiveJourneyPanel />;
+  // 兴趣/继续/旅程：P-03 本地施工级合同已接入真实 API（§11.7.11）；
+  // Agent 候选生成关闭与未启用来源适配器在面板内诚实标注，Demo 分支仍只读 Demo Fixture。
+  if (active === "interest" || active === "continue" || active === "journey") {
+    const p03 = {
+      interests: live.interests,
+      interestRelations: live.interestRelations,
+      interestCandidates: live.interestCandidates,
+      resumeItems: live.resumeItems,
+      journeys: live.journeys,
+      failedKeys: live.failures,
+      onChanged: onRetry,
+    };
+    if (active === "interest") return <LiveInterestPanel data={p03} />;
+    if (active === "continue") return <LiveResumePanel data={p03} />;
+    return <LiveJourneyPanel data={p03} />;
+  }
 }
 
 const RELATION_LABELS: Record<string, string> = {
@@ -482,6 +540,12 @@ function LiveOverview({
   const interestState = derivePersonalRegionState("interest");
   const continueState = derivePersonalRegionState("continue");
   const journeyState = derivePersonalRegionState("journey");
+  const activeInterests = live.interests.filter((item) => item.topicStatus === "ACTIVE");
+  const pendingCandidates = live.interestCandidates.filter((item) => item.candidateStatus === "PENDING");
+  const resumableItems = live.resumeItems.filter(
+    (item) => item.resumeStatus === "ACTIVE" || item.resumeStatus === "PAUSED",
+  );
+  const openJourneys = live.journeys.filter((item) => item.journeyStatus !== "ARCHIVED");
 
   return (
     <div className="personal__overview">
@@ -509,9 +573,17 @@ function LiveOverview({
         <div className="personal__overview-col">
           <article className="personal__thread-card">
             <span className="personal__thread-eyebrow">YOUR CURRENT THREAD</span>
-            <p className="personal__thread-quote">你的主动表达与已确认主线还读不到：兴趣脉络服务未接入。</p>
+            <p className="personal__thread-quote">
+              {failed("interests")
+                ? "兴趣脉络读取失败，这里不展示缓存或推断内容。"
+                : activeInterests.length > 0
+                  ? `当前主线：${activeInterests[0].title}（共 ${activeInterests.length} 个生效兴趣）`
+                  : "还没有由你确认的正式兴趣主题；你主动写下的关注会出现在这里。"}
+            </p>
             <p className="personal__thread-subline">
-              <span className="personal__status">未接入 HOLD · {interestState.holdId}</span>
+              <span className="personal__status">
+                {interestState.status === "CONNECTED" ? "已接入 · P-03" : `未接入 HOLD · ${interestState.holdId}`}
+              </span>
               兴趣必须由你确认；点击、停留与观看不会被当作兴趣。
             </p>
           </article>
@@ -528,10 +600,32 @@ function LiveOverview({
                 查看继续体验 →
               </button>
             </div>
-            <div className="personal__hold-block">
-              <span className="personal__status">未接入 HOLD · {continueState.holdId}</span>
-              <p className="personal__hold-note">{continueState.note}</p>
-            </div>
+            {failed("resume") ? (
+              <div className="personal__hold-block">
+                <span className="personal__status">读取失败</span>
+                <p className="personal__hold-note">继续体验服务未返回，这里不把失败当作「没有数据」。</p>
+              </div>
+            ) : resumableItems.length > 0 ? (
+              <ul className="personal__save-list">
+                {resumableItems.slice(0, 3).map((item) => (
+                  <li key={item.id} className="personal__save">
+                    <span className="personal__save-label">{item.recoverySummary}</span>
+                    <span className="personal__save-revision">
+                      {item.sourceSurface} · 精确 Revision {item.sourceRevision}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="personal__hold-block">
+                <span className="personal__status">
+                  {continueState.status === "PARTIAL" ? "部分接入 · P-03" : `未接入 HOLD · ${continueState.holdId}`}
+                </span>
+                <p className="personal__hold-note">
+                  还没有继续体验条目。首版仅个人旅程来源启用；探索/观看/创作来源暂不可恢复。
+                </p>
+              </div>
+            )}
           </section>
 
           <section className="personal__panel-card" aria-labelledby="personal-live-interest">
@@ -546,10 +640,28 @@ function LiveOverview({
                 展开脉络 →
               </button>
             </div>
-            <div className="personal__hold-block">
-              <span className="personal__status">未接入 HOLD · {interestState.holdId}</span>
-              <p className="personal__hold-note">{interestState.note}</p>
-            </div>
+            {failed("interests") ? (
+              <div className="personal__hold-block">
+                <span className="personal__status">读取失败</span>
+                <p className="personal__hold-note">兴趣脉络服务未返回，这里不把失败当作「没有兴趣」。</p>
+              </div>
+            ) : activeInterests.length > 0 ? (
+              <ul className="personal__save-list">
+                {activeInterests.slice(0, 3).map((topic) => (
+                  <li key={topic.id} className="personal__save">
+                    <span className="personal__save-label">{topic.title}</span>
+                    <span className="personal__save-revision">
+                      表达 {topic.expressions.length} 条 · 版本 {topic.rowVersion}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="personal__hold-block">
+                <span className="personal__status">已接入 · P-03</span>
+                <p className="personal__hold-note">还没有正式兴趣主题；候选不混入正式兴趣，也不按行为推断补齐。</p>
+              </div>
+            )}
           </section>
         </div>
 
@@ -562,12 +674,28 @@ function LiveOverview({
                 </h2>
                 <p className="personal__panel-sub">墨痕提出的候选，等你决定</p>
               </div>
-              <span className="personal__status">候选未接入</span>
+              <span className="personal__status">候选生成关闭 · G2 消费链未通过</span>
             </div>
             <div className="personal__hold-block">
-              <p className="personal__hold-note">
-                Agent 候选只来自服务端建议，只有你确认后才成为正式兴趣；候选服务未接入时这里不列出任何候选，也不按行为推断补齐。
-              </p>
+              {failed("interests") ? (
+                <p className="personal__hold-note">候选列表读取失败，这里不展示缓存或推断内容。</p>
+              ) : pendingCandidates.length > 0 ? (
+                <ul className="personal__save-list">
+                  {pendingCandidates.slice(0, 3).map((candidate) => (
+                    <li key={candidate.id} className="personal__save">
+                      <span className="personal__save-label">
+                        {candidate.proposedTitle} · 推测 · 待确认
+                      </span>
+                      <span className="personal__save-revision">{candidate.explanation}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="personal__hold-note">
+                  当前没有待你确认的候选。Agent 候选生成在 G2 消费链通过前关闭；候选不按行为推断补齐，
+                  只有你确认后才成为正式兴趣。
+                </p>
+              )}
             </div>
           </section>
 
@@ -583,10 +711,30 @@ function LiveOverview({
                 全部旅程 →
               </button>
             </div>
-            <div className="personal__hold-block">
-              <span className="personal__status">未接入 HOLD · {journeyState.holdId}</span>
-              <p className="personal__hold-note">{journeyState.note}</p>
-            </div>
+            {failed("journeys") ? (
+              <div className="personal__hold-block">
+                <span className="personal__status">读取失败</span>
+                <p className="personal__hold-note">旅程服务未返回，这里不把失败当作「没有旅程」。</p>
+              </div>
+            ) : openJourneys.length > 0 ? (
+              <ul className="personal__save-list">
+                {openJourneys.slice(0, 3).map((journey) => (
+                  <li key={journey.id} className="personal__save">
+                    <span className="personal__save-label">{journey.title}</span>
+                    <span className="personal__save-revision">
+                      {journey.journeyStatus} · 确认节点 {journey.journeyState.confirmed_nodes.length} · 版本 {journey.rowVersion}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="personal__hold-block">
+                <span className="personal__status">
+                  {journeyState.status === "CONNECTED" ? "已接入 · P-03" : `未接入 HOLD · ${journeyState.holdId}`}
+                </span>
+                <p className="personal__hold-note">还没有旅程。你可以在「我的旅程」创建一个由你主导的旅程。</p>
+              </div>
+            )}
           </section>
 
           <LiveDataPanel
@@ -1939,13 +2087,16 @@ function LiveControl({
   onRetry: () => void;
   onPreferencesApplied: (preferences: LivePreferenceRow, event: LivePreferenceEventRow | null) => void;
 }) {
-  // 真实服务状态：只有已落地的能力标为已接通，其余继续诚实 HOLD。
+  // 真实服务状态：P-03 兴趣/继续体验/旅程与既有服务按真实读取结果标记；失败或未授权处保持诚实 HOLD。
   const connected = new Set<string>();
   if (live.principal?.principal_status === "ACTIVE") {
     connected.add("favorites");
     connected.add("export");
   }
   if (!live.failures.includes("grants")) connected.add("grant");
+  if (!live.failures.includes("interests")) connected.add("interest");
+  if (!live.failures.includes("resume")) connected.add("resume");
+  if (!live.failures.includes("journeys")) connected.add("journey");
   return (
     <div className="personal__control">
       <section className="personal__control-section" aria-labelledby="personal-identity-heading">
@@ -2107,13 +2258,15 @@ function LiveControl({
         <h2 className="personal__panel-title" id="personal-services-heading">
           个人服务状态
         </h2>
-        <p className="personal__panel-desc">收藏、专题集、札记与标签已真实接通；账号级偏好（MOH-005 / PD-03）与个人数据导出/删除（PER-022/PER-023 / PD-02/PD-08）已接通真实服务；兴趣、继续体验与旅程仍标记 HOLD。</p>
+        <p className="personal__panel-desc">收藏、专题集、札记与标签已真实接通；账号级偏好（MOH-005 / PD-03）、个人数据导出/删除（PER-022/PER-023 / PD-02/PD-08）与 P-03 兴趣脉络/继续体验/我的旅程已接通真实服务；继续体验首版仅个人旅程来源启用，探索/观看/创作来源显示来源暂不可恢复；Agent 候选生成在 G2 消费链通过前关闭；PersonalDataGrant 激活保持 HOLD（XWK-014 有效授权未证前默认 DENY，503 不算成功）；P-03 生产 DDL/RLS/GRANT 待授权。</p>
         <ul className="personal__services">
           {PERSONAL_SERVICES.map((service) => (
             <li key={service.key} className="personal__service">
               <strong className="personal__service-name">{service.label}</strong>
               <span className="personal__status">
-                {connected.has(service.key) ? `已接通 · ${service.label}` : `未接入 HOLD · ${service.holdId}`}
+                {connected.has(service.key)
+                  ? (service.status === "PARTIAL" ? `部分接通 · ${service.label}` : `已接通 · ${service.label}`)
+                  : `未接入 HOLD · ${service.holdId}`}
               </span>
               <span className="personal__service-note">{service.note}</span>
             </li>

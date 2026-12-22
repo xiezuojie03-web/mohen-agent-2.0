@@ -76,3 +76,86 @@ export function derivePersonalBehaviorWiring(input: PersonalBehaviorWiringInput)
   if (missing.length === 0) return { connected: true, watchEndpoint: "CONNECTED", missing: [] };
   return { connected: false, watchEndpoint: "NOT_CONNECTED", missing };
 }
+
+// ---------- P-03 兴趣脉络 / 继续体验 / 我的旅程 领域常量（B3 V1.72 §11.7.11） ----------
+export const PERSONAL_INTEREST_TOPIC_STATUSES = ["ACTIVE", "SUPPRESSED", "ARCHIVED"] as const;
+export const PERSONAL_CANDIDATE_SOURCES = ["QUALIFIED_EVIDENCE", "AGENT_SUGGESTION"] as const;
+export const PERSONAL_CANDIDATE_STATUSES = [
+  "PENDING", "ACCEPTED", "REJECTED", "HIDDEN", "WITHDRAWN", "EXPIRED",
+] as const;
+export const PERSONAL_CANDIDATE_DECISIONS = ["ACCEPT", "REJECT", "HIDE", "WITHDRAW"] as const;
+export const PERSONAL_RESUME_SOURCE_SURFACES = ["EXP", "WATCH", "STUDIO", "JOURNEY"] as const;
+export const PERSONAL_RESUME_READY_SURFACES = ["JOURNEY"] as const;
+export const PERSONAL_RESUME_STATUSES = ["ACTIVE", "PAUSED", "COMPLETED", "SOURCE_INVALID"] as const;
+export const PERSONAL_JOURNEY_STATUSES = ["DRAFT", "IN_PROGRESS", "PAUSED", "ARCHIVED"] as const;
+export const PERSONAL_JOURNEY_EDGE_TYPES = ["FOLLOWS", "RELATED_TO"] as const;
+export const PERSONAL_JOURNEY_COMMANDS = [
+  "ADD_NODE", "MOVE_NODE", "REMOVE_NODE", "ADD_EDGE", "REMOVE_EDGE",
+  "CREATE_BRANCH", "SWITCH_BRANCH", "SET_STAGE",
+  "PAUSE", "RESUME", "ARCHIVE", "REOPEN",
+  "ACCEPT_CANDIDATE", "REJECT_CANDIDATE",
+] as const;
+export type PersonalCandidateDecision = (typeof PERSONAL_CANDIDATE_DECISIONS)[number];
+export type PersonalResumeSourceSurface = (typeof PERSONAL_RESUME_SOURCE_SURFACES)[number];
+export type PersonalJourneyCommand = (typeof PERSONAL_JOURNEY_COMMANDS)[number];
+
+// 兴趣来源必须可区分：主动表达/整理、合格行为证据与 Agent 候选不可混同。
+export interface PersonalInterestSourceDescriptor {
+  key: "EXPRESSION" | "ORGANIZE" | "EVIDENCE" | "CANDIDATE";
+  label: string;
+  note: string;
+  formalWithoutUserConfirmation: boolean;
+}
+
+export const PERSONAL_INTEREST_SOURCE_DESCRIPTORS: PersonalInterestSourceDescriptor[] = [
+  {
+    key: "EXPRESSION",
+    label: "主动表达",
+    note: "你明确写下的关注，直接形成正式兴趣主题（POST /api/personal/interests）。",
+    formalWithoutUserConfirmation: false,
+  },
+  {
+    key: "ORGANIZE",
+    label: "主动整理",
+    note: "你主动收藏、归类或写下札记时留下的明确动作；不根据次数自动升级为兴趣。",
+    formalWithoutUserConfirmation: false,
+  },
+  {
+    key: "EVIDENCE",
+    label: "合格行为证据",
+    note: "只有在满足证据标准、可核验 TypedRef 时才作为依据；点击、曝光、停留与观看不单独立项。",
+    formalWithoutUserConfirmation: false,
+  },
+  {
+    key: "CANDIDATE",
+    label: "Agent 候选",
+    note: "标为「推测 · 待确认」；只有经你确认（ACCEPT）才在同一事务成为正式兴趣。",
+    formalWithoutUserConfirmation: false,
+  },
+];
+
+// G2 消费链未通过前关闭 Agent 候选生成（§11.7.11.5）；候选只陈列、由用户决定，绝不自动生成或自动转正。
+export const AGENT_CANDIDATE_GENERATION_CLOSED_REASON = "AGENT_CANDIDATE_GENERATION_CLOSED_UNTIL_G2_CONSUMPTION_CHAIN";
+
+export function isAgentCandidateGenerationOpen(grantConsumptionChainVerified: boolean): boolean {
+  return grantConsumptionChainVerified === true;
+}
+
+export function describeResumeSourceSurface(surface: string): { ready: boolean; label: string; note: string } {
+  switch (surface) {
+    case "JOURNEY":
+      return {
+        ready: true,
+        label: "个人旅程",
+        note: "个人旅程来源已启用：恢复前重查主体与精确 Revision。",
+      };
+    case "EXP":
+      return { ready: false, label: "探索 EXP", note: "探索正式 Session/Checkpoint 服务未通过；来源暂不可恢复。" };
+    case "WATCH":
+      return { ready: false, label: "观看 WATCH", note: "待 STC-05 API-081/Watch 服务通过后才启用；不直连 watch_sessions；来源暂不可恢复。" };
+    case "STUDIO":
+      return { ready: false, label: "创作 Studio", note: "M5 Checkpoint/TaskReceipt 尚不可授权解析；来源暂不可恢复。" };
+    default:
+      return { ready: false, label: surface, note: "未登记来源适配器；来源暂不可恢复。" };
+  }
+}

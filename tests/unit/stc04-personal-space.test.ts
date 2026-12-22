@@ -39,26 +39,47 @@ describe("STC-04 personal space structure", () => {
     assert.ok(PERSONAL_DOMAINS.every((d) => d.code && d.name && d.note));
   });
 
-  it("marks every personal service honestly NOT_CONNECTED with a HOLD id", () => {
+  it("marks every personal service honestly with a real status and HOLD id", () => {
     assert.equal(PERSONAL_SERVICES.length, 6);
     for (const service of PERSONAL_SERVICES) {
-      assert.match(service.holdId, /H-09|H-10|H-14|H-15/);
+      assert.ok(service.holdId.length > 0);
       assert.ok(service.note.length > 0);
+      assert.ok(
+        service.status === "CONNECTED" || service.status === "PARTIAL" || service.status === "HOLD",
+        `${service.key} status`,
+      );
     }
+    const statusByKey = Object.fromEntries(PERSONAL_SERVICES.map((s) => [s.key, s.status]));
+    assert.deepEqual(statusByKey, {
+      interest: "CONNECTED",
+      resume: "PARTIAL",
+      journey: "CONNECTED",
+      favorites: "CONNECTED",
+      grant: "PARTIAL",
+      export: "CONNECTED",
+    });
     const grant = PERSONAL_SERVICES.find((s) => s.key === "grant");
     assert.ok(grant);
     assert.ok(grant.note.includes("默认 DENY"));
     assert.ok(grant.note.includes("可撤回"));
     assert.ok(grant.note.includes("阻止后续读取、推断、外传与缓存复用"));
+    assert.ok(grant.note.includes("503 不算成功"));
   });
 
-  it("derives every region as NOT_CONNECTED without inventing data", () => {
+  it("derives each region from real service status without inventing data", () => {
     for (const region of PERSONAL_REGION_KEYS) {
       const state = derivePersonalRegionState(region);
-      assert.equal(state.status, "NOT_CONNECTED");
+      assert.ok(state.status === "CONNECTED" || state.status === "PARTIAL" || state.status === "NOT_CONNECTED");
       assert.ok(state.holdId.length > 0);
       assert.ok(state.note.length > 0);
     }
+    assert.equal(derivePersonalRegionState("overview").status, "PARTIAL");
+    assert.equal(derivePersonalRegionState("interest").status, "CONNECTED");
+    assert.equal(derivePersonalRegionState("continue").status, "PARTIAL");
+    assert.equal(derivePersonalRegionState("journey").status, "CONNECTED");
+    assert.equal(derivePersonalRegionState("control").status, "PARTIAL");
+    assert.ok(derivePersonalRegionState("continue").holdId.includes("EXP/WATCH/STUDIO"));
+    assert.ok(derivePersonalRegionState("continue").note.includes("来源暂不可恢复"));
   });
 
   it("keeps the no-implicit-interest guardrail in the interest region", () => {
