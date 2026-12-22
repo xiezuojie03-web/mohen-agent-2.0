@@ -2371,3 +2371,33 @@ body[data-mohen-docked="true"] .mo-shell-main {
     display: none;
   }
 }
+
+/* STC-06 Wave-7 R4 无障碍（B3 §11.10）：≤767px 触控目标 ≥44×44 CSS px。
+   仅移动布局生效，不改桌面密度；字号缩放 GL-018 按 G-03 授权门另行处理。 */
+@media (max-width: 767px) {
+  .mo-nav__brand {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .mo-nav__tool {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="tab"] {
+    min-height: 44px;
+  }
+  .mo-discovery__play,
+  .r4-curated .mo-discovery__play.r4-flow-toggle {
+    min-height: 44px;
+    height: 44px;
+  }
+}

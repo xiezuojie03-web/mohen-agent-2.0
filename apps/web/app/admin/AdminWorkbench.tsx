@@ -1075,28 +1075,30 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                       近 8 周合计：新进 {g.totals.newCount} · 关闭 {g.totals.closedCount} · 当前积压 {g.totals.backlogEnd}
                       {g.totals.avgDwellHours == null ? " · 平均停留不可算" : ` · 平均停留 ${g.totals.avgDwellHours} 小时`}
                     </p>
-                    <table className="admin__table">
-                      <thead>
-                        <tr><th>周</th><th>新进</th><th>关闭</th><th>周末积压</th><th>平均停留</th></tr>
-                      </thead>
-                      <tbody>
-                        {g.weeks.map((w) => (
-                          <tr key={`${g.group}-${w.weekStart}`}>
-                            <td className="admin__mono">{w.label}</td>
-                            <td>{w.newCount}</td>
-                            <td>{w.closedCount}</td>
-                            <td>{w.backlogEnd}</td>
-                            <td>
-                              {w.avgDwellHours == null
-                                ? "不可算"
-                                : w.avgDwellHours === 0
-                                  ? `不足 1 小时（${w.dwellSampleSize} 件）`
-                                  : `${w.avgDwellHours} 小时（${w.dwellSampleSize} 件）`}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                    <div className="admin__table-wrap">
+                      <table className="admin__table">
+                        <thead>
+                          <tr><th>周</th><th>新进</th><th>关闭</th><th>周末积压</th><th>平均停留</th></tr>
+                        </thead>
+                        <tbody>
+                          {g.weeks.map((w) => (
+                            <tr key={`${g.group}-${w.weekStart}`}>
+                              <td className="admin__mono">{w.label}</td>
+                              <td>{w.newCount}</td>
+                              <td>{w.closedCount}</td>
+                              <td>{w.backlogEnd}</td>
+                              <td>
+                                {w.avgDwellHours == null
+                                  ? "不可算"
+                                  : w.avgDwellHours === 0
+                                    ? `不足 1 小时（${w.dwellSampleSize} 件）`
+                                    : `${w.avgDwellHours} 小时（${w.dwellSampleSize} 件）`}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                     <p className="admin__hint">口径：{g.basis}</p>
                     {g.gaps.map((gap) => (
                       <p className="admin__hint" key={gap}>不可算说明：{gap}</p>
@@ -1337,21 +1339,23 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                   <div className="admin__empty">读取中…</div>
                 ) : (
                   <>
-                    <table className="admin__table">
-                      <thead>
-                        <tr><th>队列</th><th>待办</th><th>样本内超时限</th><th>最近进展</th></tr>
-                      </thead>
-                      <tbody>
-                        {(overview.queues ?? []).map((q) => (
-                          <tr key={q.key}>
-                            <td>{GOVERNANCE_QUEUES.find((x) => x.key === q.key)?.label ?? q.key}</td>
-                            <td><strong>{q.total}</strong></td>
-                            <td>{q.overdue}</td>
-                            <td className="admin__mono">{q.lastAt ? q.lastAt.slice(0, 16) : "—"}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                    <div className="admin__table-wrap">
+                      <table className="admin__table">
+                        <thead>
+                          <tr><th>队列</th><th>待办</th><th>样本内超时限</th><th>最近进展</th></tr>
+                        </thead>
+                        <tbody>
+                          {(overview.queues ?? []).map((q) => (
+                            <tr key={q.key}>
+                              <td>{GOVERNANCE_QUEUES.find((x) => x.key === q.key)?.label ?? q.key}</td>
+                              <td><strong>{q.total}</strong></td>
+                              <td>{q.overdue}</td>
+                              <td className="admin__mono">{q.lastAt ? q.lastAt.slice(0, 16) : "—"}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                     <p className="admin__asset-meta">
                       共 {(overview.queues ?? []).reduce((s, q) => s + q.total, 0)} 件待办，其中列出样本内 {overview.overdueTasks} 件超过承诺时限。
                       每件只有一个队列归属，编号为原始行主键前 8 位，可在沟通与审计中引用。
@@ -1372,25 +1376,27 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                   这里只说明「允许什么决定、不得什么」，决定本身须在对象所属业务面按身份作出，管理台不代做。
                   当前仍有效、已声明复审条件的长期资格 {(overview?.reReview?.declaredLongTerm ?? 0)} 条（未触发不计任务）。
                 </p>
-                <table className="admin__table">
-                  <thead>
-                    <tr>
-                      <th>变化类型</th><th>复核工作面</th><th>进入主队列</th><th>件数</th><th>允许决定</th><th>不得</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {(overview?.reReview?.buckets ?? []).map((b) => (
-                      <tr key={b.type}>
-                        <td>{b.label}</td>
-                        <td>{b.workface}</td>
-                        <td>{GOVERNANCE_QUEUES.find((x) => x.key === b.queue)?.label ?? b.queue}</td>
-                        <td><strong>{b.n}</strong></td>
-                        <td>{b.allowed.join(" / ")}</td>
-                        <td>{b.forbidden}</td>
+                <div className="admin__table-wrap">
+                  <table className="admin__table">
+                    <thead>
+                      <tr>
+                        <th>变化类型</th><th>复核工作面</th><th>进入主队列</th><th>件数</th><th>允许决定</th><th>不得</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {(overview?.reReview?.buckets ?? []).map((b) => (
+                        <tr key={b.type}>
+                          <td>{b.label}</td>
+                          <td>{b.workface}</td>
+                          <td>{GOVERNANCE_QUEUES.find((x) => x.key === b.queue)?.label ?? b.queue}</td>
+                          <td><strong>{b.n}</strong></td>
+                          <td>{b.allowed.join(" / ")}</td>
+                          <td>{b.forbidden}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
                 <p className="admin__hint">{overview?.reReview?.note}</p>
               </div>
             </>

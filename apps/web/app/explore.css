@@ -1636,3 +1636,14 @@
     max-height: 56vh;
   }
 }
+
+/* STC-06 Wave-7 R4 无障碍（B3 §11.10）：移动端触控目标 ≥44×44 CSS px。 */
+@media (max-width: 767px) {
+  .r4-exp .r4-exp-tools > *,
+  .r4-exp .r4-exp-tools .r4-exp-tool-btn {
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
