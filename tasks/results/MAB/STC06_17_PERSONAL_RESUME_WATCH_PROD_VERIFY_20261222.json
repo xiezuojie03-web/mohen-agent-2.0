@@ -1,0 +1,129 @@
+{
+  "title": "STC-06 Batch-17 WP-G6-04 WATCH 来源 Resume 适配生产真实验证（PER-010 / XWK-010）",
+  "ranAt": "2026-12-22T13:56:05.822Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "deployment": "mohen-agent-2-0-3xom76g6l-napoles1",
+  "commit": "d9df5506",
+  "scope": "QA 测试账号 + 已发布测试作品 b7334ac0… / 98030499…；仅写 QA 本人观看进度引用与个人 Resume 索引（测试后软删除）",
+  "verdict": true,
+  "checks": {
+    "login": {
+      "status": 200,
+      "url": "https://mohen-agent-2-0.vercel.app/login"
+    },
+    "watchProgressBefore": {
+      "status": 200,
+      "ok": true,
+      "playhead": 2,
+      "chapter_ref": "2",
+      "device_scope": "default",
+      "row_version": 13,
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "watchSources": {
+      "status": 200,
+      "ok": true,
+      "count": 1,
+      "matched": {
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "device_scope": "default",
+        "watch_session_version": 13,
+        "chapter_ref": "2",
+        "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "negativeWrongVersion": {
+      "status": 409,
+      "ok": false,
+      "reason_code": "SOURCE_REVISION_INVALID",
+      "noNewItem": true
+    },
+    "createResume": {
+      "status": 201,
+      "ok": true,
+      "replayed": false,
+      "item_id": "044bcc4f-aa67-4394-beaf-3150bd3876e4",
+      "sourceSurface": "WATCH",
+      "sourceType": "work_revision",
+      "checkpointRef": {
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "device_scope": "default",
+        "watch_session_version": 13
+      },
+      "returnAnchor": {
+        "path": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8",
+        "surface": "watch",
+        "viewKey": "watch"
+      },
+      "containsPlayhead": false,
+      "containsChapter": false,
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "recover": {
+      "status": 200,
+      "ok": true,
+      "state": "READY",
+      "reason_code": null,
+      "adapter": "WATCH",
+      "source_type": "work_revision",
+      "source_revision": "98030499-0a89-4176-b0a2-091b815543a8",
+      "checkpoint_ref": {
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "device_scope": "default",
+        "watch_session_version": 13
+      },
+      "return_anchor": {
+        "path": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8",
+        "surface": "watch",
+        "viewKey": "watch"
+      },
+      "row_version": null,
+      "contextHasPlayhead": false,
+      "contextHasChapter": false
+    },
+    "personalUi": {
+      "sourceStatusShowsWatchEnabled": true,
+      "sourceStatusMentionsNoDirectTable": true,
+      "watchOptionCount": 2,
+      "uiSelectedWatch": true,
+      "createHttpStatus": 201,
+      "createOk": true,
+      "createReplayed": true,
+      "formNoticeShown": true,
+      "recoverHttpStatus": 200,
+      "recoverState": "READY",
+      "readyTextShown": true,
+      "anchorHref": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8",
+      "anchorHrefIsWatchExactRevision": true,
+      "itemShowsWatchSource": true,
+      "itemShowsBlockedReason": false,
+      "panelSnippet": "我的继续体验（0）\n\n每项恢复都在目标端重新核验 Owner/Principal、Revision、资格与撤权\n\n当前筛选下没有可恢复的体验。这里不按浏览痕迹推断或补齐恢复项。"
+    }
+  },
+  "cleanup": {
+    "deletedItemId": "044bcc4f-aa67-4394-beaf-3150bd3876e4",
+    "deleteStatus": 200,
+    "deleteOk": true,
+    "listNoLongerContains": true,
+    "watchProgressUnchanged": true,
+    "note": "仅删除 QA 测试账号本次建立的 WATCH Resume 索引（软删除），未修改或删除源观看进度。"
+  },
+  "httpErrors": [
+    {
+      "m": "GET",
+      "path": "/api/personal/preferences",
+      "s": 401
+    },
+    {
+      "m": "POST",
+      "path": "/api/personal/resume",
+      "s": 409
+    }
+  ],
+  "error": null,
+  "boundary": "未修改或删除源观看进度；未修改生产环境变量、独立服务、真实用户数据或其他业务对象。测试创建的 QA Resume 索引已通过 DELETE /api/personal/resume/[id] 软删除（deleted_at 非空，保留 append-only 事件）。"
+}
