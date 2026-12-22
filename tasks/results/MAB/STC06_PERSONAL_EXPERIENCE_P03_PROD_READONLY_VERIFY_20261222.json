@@ -1,0 +1,561 @@
+{
+  "verifiedAt": "2026-12-22T05:27:55.565Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "production zero-side-effect read-only verification; no personal P-03 rows created",
+  "checks": [
+    {
+      "name": "部署状态 READY 且 commit 与本地 main HEAD 一致",
+      "pass": true,
+      "detail": {
+        "id": "dpl_6baFXP8GbpD8MwXFx9FPEgdCjhiU",
+        "url": "mohen-agent-2-0-1ydl22hh3-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "target": "production",
+        "commitSha": "78aa0d1f3a9b0a326114c8fcf3afc3c7a416192f",
+        "commitRef": "main"
+      }
+    },
+    {
+      "name": "核验前生产 P-03 六表与写入回执为 0 行",
+      "pass": true,
+      "detail": {
+        "topics": 0,
+        "candidates": 0,
+        "relations": 0,
+        "resume_items": 0,
+        "journeys": 0,
+        "domain_events": 0,
+        "p03_receipts": 0
+      }
+    },
+    {
+      "name": "19 个 P-03 路由/方法组合匿名访问均为 401（中间件拒绝，路由可达）",
+      "pass": true,
+      "detail": [
+        {
+          "method": "GET",
+          "path": "/api/personal/interests",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/interests",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/interests/11111111-1111-4111-8111-111111111111",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/personal/interests/11111111-1111-4111-8111-111111111111",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/personal/interests/11111111-1111-4111-8111-111111111111?expected_version=1",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/interests/candidates",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/interests/candidates/11111111-1111-4111-8111-111111111111/decision",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/resume",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/resume",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/resume/11111111-1111-4111-8111-111111111111",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/personal/resume/11111111-1111-4111-8111-111111111111",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/personal/resume/11111111-1111-4111-8111-111111111111?expected_version=1",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/resume/11111111-1111-4111-8111-111111111111/recover",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/journeys",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/journeys",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/journeys/11111111-1111-4111-8111-111111111111",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/personal/journeys/11111111-1111-4111-8111-111111111111",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/personal/journeys/11111111-1111-4111-8111-111111111111?expected_version=1",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/journeys/11111111-1111-4111-8111-111111111111/commands",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "name": "QA GET /api/personal/interests 只读 200（空列表 + 候选生成关闭）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "items": [],
+          "relations": [],
+          "candidates": [],
+          "nextCursor": null,
+          "candidate_generation_closed": true
+        },
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA GET 候选列表只读 200（候选生成关闭原因明示）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "items": [],
+          "candidates": [],
+          "nextCursor": null,
+          "candidate_generation_closed": true,
+          "closed_reason": "AGENT_CANDIDATE_GENERATION_CLOSED_UNTIL_G2_CONSUMPTION_CHAIN"
+        }
+      }
+    },
+    {
+      "name": "QA GET /api/personal/resume 只读 200（空列表）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "items": [],
+          "nextCursor": null
+        }
+      }
+    },
+    {
+      "name": "QA GET /api/personal/journeys 只读 200（空列表）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "items": [],
+          "nextCursor": null
+        }
+      }
+    },
+    {
+      "name": "POST 兴趣缺 Idempotency-Key → 422 TYPED_REF_INVALID（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "reason": "TYPED_REF_INVALID",
+        "reason_code": "TYPED_REF_INVALID"
+      }
+    },
+    {
+      "name": "POST 兴趣非 UUID Idempotency-Key → 422 TYPED_REF_INVALID（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "reason": "TYPED_REF_INVALID",
+        "reason_code": "TYPED_REF_INVALID"
+      }
+    },
+    {
+      "name": "POST 兴趣携带 principal_id → 403 PRINCIPAL_MISMATCH（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "PRINCIPAL_MISMATCH",
+        "reason_code": "PRINCIPAL_MISMATCH"
+      }
+    },
+    {
+      "name": "POST 兴趣未知字段 → 422 TYPED_REF_INVALID（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "reason": "TYPED_REF_INVALID",
+        "reason_code": "TYPED_REF_INVALID"
+      }
+    },
+    {
+      "name": "POST 旅程携带 owner_user_id → 403 PRINCIPAL_MISMATCH（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "PRINCIPAL_MISMATCH",
+        "reason_code": "PRINCIPAL_MISMATCH"
+      }
+    },
+    {
+      "name": "POST 旅程缺标题 → 422 TYPED_REF_INVALID（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "reason": "TYPED_REF_INVALID",
+        "reason_code": "TYPED_REF_INVALID"
+      }
+    },
+    {
+      "name": "PATCH 不存在兴趣 → 404 RESOURCE_NOT_FOUND",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "RESOURCE_NOT_FOUND",
+        "reason_code": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "DELETE 不存在兴趣 → 404 RESOURCE_NOT_FOUND",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "RESOURCE_NOT_FOUND",
+        "reason_code": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "PATCH 不存在旅程 → 404 RESOURCE_NOT_FOUND",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "RESOURCE_NOT_FOUND",
+        "reason_code": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "命令非法旅程 ID → 404 RESOURCE_NOT_FOUND",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "RESOURCE_NOT_FOUND",
+        "reason_code": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "命令不存在旅程 → 404 RESOURCE_NOT_FOUND",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "RESOURCE_NOT_FOUND",
+        "reason_code": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "恢复不存在 Resume → 404 RESOURCE_NOT_FOUND",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "RESOURCE_NOT_FOUND",
+        "reason_code": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "恢复请求带非幂等键字段 → 422 TYPED_REF_INVALID",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "reason": "TYPED_REF_INVALID",
+        "reason_code": "TYPED_REF_INVALID"
+      }
+    },
+    {
+      "name": "PATCH 不存在 Resume → 404 RESOURCE_NOT_FOUND",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "RESOURCE_NOT_FOUND",
+        "reason_code": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "GET 不存在兴趣 → 404 RESOURCE_NOT_FOUND",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "RESOURCE_NOT_FOUND",
+        "reason_code": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "PEER 本人只读列表均 200 且为空，与 QA 相互隔离",
+      "pass": true,
+      "detail": {
+        "interests": 0,
+        "resume": 0,
+        "journeys": 0
+      }
+    },
+    {
+      "name": "QA 列表在 PEER 读取后仍未受影响",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "items": 0
+      }
+    },
+    {
+      "name": "核验后生产 P-03 六表与写入回执仍为 0 行（零副作用）",
+      "pass": true,
+      "detail": {
+        "topics": 0,
+        "candidates": 0,
+        "relations": 0,
+        "resume_items": 0,
+        "journeys": 0,
+        "domain_events": 0,
+        "p03_receipts": 0
+      }
+    }
+  ],
+  "deployment": {
+    "id": "dpl_6baFXP8GbpD8MwXFx9FPEgdCjhiU",
+    "url": "mohen-agent-2-0-1ydl22hh3-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "target": "production",
+    "commitSha": "78aa0d1f3a9b0a326114c8fcf3afc3c7a416192f",
+    "commitRef": "main"
+  },
+  "dbBefore": {
+    "topics": 0,
+    "candidates": 0,
+    "relations": 0,
+    "resume_items": 0,
+    "journeys": 0,
+    "domain_events": 0,
+    "p03_receipts": 0
+  },
+  "anonymous": [
+    {
+      "method": "GET",
+      "path": "/api/personal/interests",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/interests",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/interests/11111111-1111-4111-8111-111111111111",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/personal/interests/11111111-1111-4111-8111-111111111111",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/personal/interests/11111111-1111-4111-8111-111111111111?expected_version=1",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/interests/candidates",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/interests/candidates/11111111-1111-4111-8111-111111111111/decision",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/resume",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/resume",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/resume/11111111-1111-4111-8111-111111111111",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/personal/resume/11111111-1111-4111-8111-111111111111",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/personal/resume/11111111-1111-4111-8111-111111111111?expected_version=1",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/resume/11111111-1111-4111-8111-111111111111/recover",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/journeys",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/journeys",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/journeys/11111111-1111-4111-8111-111111111111",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/personal/journeys/11111111-1111-4111-8111-111111111111",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/personal/journeys/11111111-1111-4111-8111-111111111111?expected_version=1",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/journeys/11111111-1111-4111-8111-111111111111/commands",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    }
+  ],
+  "dbAfter": {
+    "topics": 0,
+    "candidates": 0,
+    "relations": 0,
+    "resume_items": 0,
+    "journeys": 0,
+    "domain_events": 0,
+    "p03_receipts": 0
+  },
+  "allPassed": true
+}
