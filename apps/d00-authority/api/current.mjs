@@ -5,6 +5,20 @@ import {createIndependentGateService} from '../../../pipelines/data-production/o
 import {independentGatePoolOptions} from '../../../pipelines/data-production/orchestrator/independent-gate-service-runtime.mjs';
 
 let handle;
+let readerPool;
+
+async function runInApprovedScope(runId){
+ const approvedRuns=String(process.env.MOHEN_D00_GATE_APPROVED_RUN_ID??'')
+  .split(/[\s,]+/).map(v=>v.trim()).filter(Boolean);
+ if(approvedRuns.includes(runId))return {ok:true};
+ try{
+  const result=await readerPool.query('select control.d00_execution_run_in_scope($1::uuid) as ok',[runId]);
+  const value=result?.rows?.[0]?.ok;
+  return {ok:value===true||value==='t'};
+ }catch{
+  return {ok:false,unavailable:true};
+ }
+}
 
 export default async function current(req,res){
  res.setHeader('content-type','application/json');
@@ -22,7 +36,7 @@ export default async function current(req,res){
  try{
   if(!handle){
    const options=independentGatePoolOptions(process.env.MOHEN_D00_GATE_READER_DATABASE_URL,{ca:process.env.MOHEN_D00_AUTHORITY_DATABASE_CA});
-   const readerPool=new pg.Pool({...options,max:2});
+   readerPool=new pg.Pool({...options,max:2});
    readerPool.on('error',()=>{});
    handle=createIndependentGateService({readOnly:true,readerPool});
   }
@@ -34,14 +48,6 @@ export default async function current(req,res){
    if(typeof value==='string')headers.set(name,value);
   }
   const incoming=new Request(url,{method:'POST',headers,body:Readable.toWeb(req),duplex:'half'});
-  // 预批准 run 可以是逗号分隔的集合：D00/G0 与后续阶段的 G1…G5 都属于同一条 run，
-  // 因此不能把读服务钉在单一 run + 单一 D00/G0 上。这里只做"服务范围"预过滤，
-  // 真正的 CURRENT 资格仍由 read_gate_stage_qualification 在库内判定。
-  const approvedRuns=String(process.env.MOHEN_D00_GATE_APPROVED_RUN_ID??'')
-    .split(/[\s,]+/).map(v=>v.trim()).filter(Boolean);
-  if(!approvedRuns.length){
-   res.statusCode=503;res.end('{"ok":false,"reason":"gate_run_not_configured"}');return;
-  }
   let body;
   try{body=await readBoundedGateJson(incoming,{maxBytes:4096});}
   catch(error){
@@ -50,9 +56,16 @@ export default async function current(req,res){
   }
   // 阶段与门禁必须成对（D00→G0、D01→G1…）；具体候选是否 CURRENT 由库内判定。
   const stageGate={D00:'G0',D01:'G1',D02:'G2',D03:'G3',D04:'G4',D05:'G5'};
-  if(typeof body?.run_id!=='string'||!approvedRuns.includes(body.run_id)||
-     typeof body?.stage!=='string'||stageGate[body.stage]!==body.gate_code){
+  if(typeof body?.run_id!=='string'||typeof body?.stage!=='string'||stageGate[body.stage]!==body.gate_code){
    res.statusCode=403;res.end('{"ok":false,"reason":"gate_run_scope_denied"}');return;
+  }
+  // Run scope comes from the legacy deployment allow-list and/or a live D00
+  // execution authorization bound to this exact run; never a wildcard.
+  const scope=await runInApprovedScope(body.run_id);
+  if(!scope.ok){
+   res.statusCode=scope.unavailable?503:403;
+   res.end(scope.unavailable?'{"ok":false,"reason":"gate_run_scope_unavailable"}':'{"ok":false,"reason":"gate_run_scope_denied"}');
+   return;
   }
   headers.delete('content-length');
   const result=await handle(new Request(url,{method:'POST',headers,body:JSON.stringify(body)}));

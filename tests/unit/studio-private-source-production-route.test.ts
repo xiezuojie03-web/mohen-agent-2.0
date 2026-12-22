@@ -83,7 +83,7 @@ it("passes only rechecked source/version/locator to the existing governed Runner
    originalId,pageNumber:3,sourceVersionId,sha256:bytesSha,
    assetRevisionId,contentType:"image/jpeg",byteSize:125,
    uploadStartedAt:"2026-11-10T00:00:00.000Z",uploadVerifiedAt:"2026-11-10T00:01:00.000Z",
- },"owner-session",undefined,undefined);
+ },"owner-session",undefined,undefined,undefined);
 });
 const runId="123e4567-e89b-42d3-a456-426614174007";
 it("rejects an unsupported from_stage before any original lookup",async()=>{
@@ -118,7 +118,7 @@ it("passes the checkpoint-bound run as resume to requestProduction",async()=>{
  expect(res.status).toBe(200);
  expect((await res.json()).run_id).toBe(runId);
  expect(s.production).toHaveBeenCalledWith(taskId,owner,undefined,undefined,expect.anything(),"owner-session",
-   undefined,{runId,fromStage:"D01"});
+   undefined,{runId,fromStage:"D01"},undefined);
 });
 // 每个阶段都必须能单独推进：阶段令牌由该阶段自己的独立授权签发，一次一枚。
 it("resumes a later stage as its own single-stage dispatch",async()=>{
@@ -128,12 +128,45 @@ it("resumes a later stage as its own single-stage dispatch",async()=>{
  const res=await submit({original_id:originalId,page_number:3,from_stage:"D04",to_stage:"D04"});
  expect(res.status).toBe(200);
  expect(s.production).toHaveBeenCalledWith(taskId,owner,undefined,undefined,expect.anything(),"owner-session",
-   "D04",{runId,fromStage:"D04"});
+   "D04",{runId,fromStage:"D04"},undefined);
 });
 it("starts a fresh run as D00 intake only",async()=>{
  s.production.mockResolvedValueOnce({ok:true,run_id:runId});
  const res=await submit({original_id:originalId,page_number:3,to_stage:"D00"});
  expect(res.status).toBe(200);
  expect(s.production).toHaveBeenCalledWith(taskId,owner,undefined,undefined,expect.anything(),"owner-session",
-   "D00",undefined);
+   "D00",undefined,undefined);
+});
+it("returns 202 pending with the authorization id when D00 execution awaits operator approval",async()=>{
+ s.production.mockResolvedValueOnce({ok:false,reason:"production_d00_execution_authorization_pending",
+   run_id:"",authorization_id:"123e4567-e89b-42d3-a456-4266141740bb",authorization_status:"pending"});
+ const res=await submit({original_id:originalId,page_number:3,to_stage:"D00"});
+ expect(res.status).toBe(202);
+ const body=await res.json();
+ expect(body.ok).toBe(false);
+ expect(body.pending).toBe(true);
+ expect(body.reason).toBe("production_d00_execution_authorization_pending");
+ expect(body.authorization_id).toBe("123e4567-e89b-42d3-a456-4266141740bb");
+ expect(body.authorization_status).toBe("pending");
+});
+it("forwards renew_authorization only when explicitly true and surfaces the prior decision",async()=>{
+ s.production.mockResolvedValueOnce({ok:false,reason:"production_d00_execution_authorization_rejected",
+   run_id:"",authorization_id:"123e4567-e89b-42d3-a456-4266141740bb",
+   authorization_status:"rejected",decision_reason:"材料范围待核"});
+ const rejected=await submit({original_id:originalId,page_number:3,to_stage:"D00"});
+ expect(rejected.status).toBe(409);
+ const rejectedBody=await rejected.json();
+ expect(rejectedBody.decision_reason).toBe("材料范围待核");
+ expect(s.production.mock.calls.at(-1)?.[8]).toBeUndefined();
+ s.production.mockResolvedValueOnce({ok:false,reason:"production_d00_execution_authorization_pending",
+   run_id:"",authorization_id:"123e4567-e89b-42d3-a456-4266141740cc",authorization_status:"pending"});
+ const renewed=await submit({original_id:originalId,page_number:3,to_stage:"D00",renew_authorization:true});
+ expect(renewed.status).toBe(202);
+ expect(s.production.mock.calls.at(-1)?.[8]).toEqual({renewAuthorization:true});
+});
+it("rejects a non-boolean renew_authorization before any source lookup",async()=>{
+ const res=await submit({original_id:originalId,page_number:3,to_stage:"D00",renew_authorization:"yes"});
+ expect(res.status).toBe(400);
+ expect((await res.json()).reason).toBe("production_authorization_request_invalid");
+ expect(s.production).not.toHaveBeenCalled();
 });

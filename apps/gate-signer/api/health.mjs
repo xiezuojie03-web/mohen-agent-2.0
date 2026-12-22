@@ -25,12 +25,12 @@ export default async function health(req, res) {
     process.env.MOHEN_GATE_SIGNER_VERIFY_CREDENTIAL.length >= 32 &&
     Boolean(process.env.MOHEN_GATE_MACHINE_DATABASE_URL) &&
     typeof process.env.MOHEN_DATABASE_SESSION_SECRET === "string" &&
-    process.env.MOHEN_DATABASE_SESSION_SECRET.length >= 32 &&
-    runs.length > 0;
+    process.env.MOHEN_DATABASE_SESSION_SECRET.length >= 32;
   return sendJson(res, configured ? 200 : 503, {
     ok: configured,
     service: "mohen-gate-signer",
     approved_run_count: runs.length,
+    dynamic_run_scope: Boolean(process.env.MOHEN_GATE_MACHINE_DATABASE_URL),
     auto_sign_gates: gates,
     signer_db_configured: Boolean(process.env.MOHEN_GATE_MACHINE_DATABASE_URL),
     session_secret_configured: typeof process.env.MOHEN_DATABASE_SESSION_SECRET === "string" &&

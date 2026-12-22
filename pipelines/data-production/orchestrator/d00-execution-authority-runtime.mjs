@@ -5,6 +5,7 @@ import {once} from 'node:events';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createD00ExecutionAuthorizer} from './d00-execution-authorizer.mjs';
 import {createD00ExecutionAuthorityHandler} from './d00-execution-authority-http.mjs';
+import {createD00ExecutionAuthorizationStore} from './d00-execution-authorizations.mjs';
 import {createD00ExecutionJournal} from './d00-execution-journal.mjs';
 import {createIndependentHttpsServer,independentGatePoolOptions} from './independent-gate-service-runtime.mjs';
 import {loadRegistry} from './registry.mjs';
@@ -35,11 +36,15 @@ export async function startD00ExecutionAuthorityRuntime({env=process.env}={}){
  pool.on('error',()=>{});
  let server;
  try{
+  const store=createD00ExecutionAuthorizationStore(pool);
+  const journal={...createD00ExecutionJournal(pool),
+   consumeAuthorization:args=>store.consumeAuthorization(args)};
   const authority=createD00ExecutionAuthorizer({
    registry:loadRegistry(projectRoot),
    approval:JSON.parse(approvalJson),
+   approvalResolver:runId=>store.readApproval(runId),
    privateKey:createPrivateKey(signingKey),
-   journal:createD00ExecutionJournal(pool),
+   journal,
   });
   const handle=createD00ExecutionAuthorityHandler({
    authority,issueCredential:env.MOHEN_D00_AUTHORITY_ISSUE_CREDENTIAL,

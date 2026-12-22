@@ -3,6 +3,7 @@ import {Readable} from 'node:stream';
 import pg from 'pg';
 import {createD00ExecutionAuthorizer} from '../../pipelines/data-production/orchestrator/d00-execution-authorizer.mjs';
 import {createD00ExecutionAuthorityHandler} from '../../pipelines/data-production/orchestrator/d00-execution-authority-http.mjs';
+import {createD00ExecutionAuthorizationStore} from '../../pipelines/data-production/orchestrator/d00-execution-authorizations.mjs';
 import {createD00ExecutionJournal} from '../../pipelines/data-production/orchestrator/d00-execution-journal.mjs';
 import {independentGatePoolOptions} from '../../pipelines/data-production/orchestrator/independent-gate-service-runtime.mjs';
 import registry from '../../specs/data-production/production-registry.json' with {type:'json'};
@@ -14,13 +15,23 @@ function configure(env){
  const pool=new pg.Pool({...options,max:2});
  pool.on('error',()=>{});
  try{
+  // Product path executes through DB-bound per-run authorizations; the legacy
+  // deployment-pinned single-run approval remains supported only when present.
+  let approval;
+  if(typeof env.MOHEN_D00_AUTHORITY_APPROVAL==='string'&&env.MOHEN_D00_AUTHORITY_APPROVAL.trim()!==''){
+   approval=JSON.parse(env.MOHEN_D00_AUTHORITY_APPROVAL);
+  }
+  const store=createD00ExecutionAuthorizationStore(pool);
+  const journal={...createD00ExecutionJournal(pool),
+   consumeAuthorization:args=>store.consumeAuthorization(args)};
   return createD00ExecutionAuthorityHandler({
    issueCredential:env.MOHEN_D00_AUTHORITY_ISSUE_CREDENTIAL,
    verifyCredential:env.MOHEN_D00_AUTHORITY_VERIFY_CREDENTIAL,
    authority:createD00ExecutionAuthorizer({
-    registry,approval:JSON.parse(env.MOHEN_D00_AUTHORITY_APPROVAL),
+    registry,...(approval!==undefined?{approval}:{}),
+    approvalResolver:runId=>store.readApproval(runId),
     privateKey:createPrivateKey(env.MOHEN_D00_AUTHORITY_SIGNING_KEY),
-    journal:createD00ExecutionJournal(pool),
+    journal,
    }),
   });
  }catch(error){

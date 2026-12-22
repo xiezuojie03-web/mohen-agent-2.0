@@ -44,6 +44,19 @@ type StudioProductionReadback = {
     reason_code:string|null;verification_error:string|null;
   }|null;
 };
+// D00 执行授权回读：产品内申请—运营批准—消费的真实状态，不是页面自行推断的放行。
+type StudioD00AuthorizationReadback = {
+  authorization_id:string;
+  status:"pending"|"approved"|"rejected"|"revoked"|"expired"|"consumed";
+  requested_at:string|null;
+  decided_at:string|null;
+  decision_reason:string|null;
+  revocation_reason:string|null;
+  expires_at:string|null;
+  consumed_at:string|null;
+  run_id:string|null;
+  can_renew:boolean;
+};
 
 // E-06（B3 §11.5.6 / PDW-00 §9.2.1）：Studio 不实例化局部 Agent、第二消息线程或常驻聊天区。
 // 这里只保留「当前研究委托」的单次回执（委托原话、研究判断、缺口、材料、任务编号），
@@ -456,6 +469,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       const task=tasksBody.tasks.find(t=>t.project_id===project.project_id);
       let restored:{taskId:string;status:"done"|"hold";prompt:string;decision:AgentDecision|null;materialsPending:boolean}|null=null;
       let priorProduction:StudioProductionReadback|null=null;
+      let priorD00Authorization:StudioD00AuthorizationReadback|null=null;
       if (task) {
         const statusResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/status`,{cache:"no-store"});
         const statusBody=await statusResponse.json() as {ok?:boolean;task?:{
@@ -482,8 +496,9 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           prompt:statusBody.task.prompt??task.prompt,decision:validDecision,materialsPending:!validDecision};
         const prodResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/production`,{cache:"no-store"});
         if (prodResponse.ok) {
-          const p=await prodResponse.json() as {ok?:boolean;production?:StudioProductionReadback|null};
+          const p=await prodResponse.json() as {ok?:boolean;production?:StudioProductionReadback|null;d00_authorization?:StudioD00AuthorizationReadback|null};
           if(p.ok&&p.production)priorProduction=p.production;
+          if(p.ok&&p.d00_authorization)priorD00Authorization=p.d00_authorization;
         }
       }
       if (!startNewConversation()) return;
@@ -612,6 +627,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           taskRef: restored.taskId,
         });
         setProduction(priorProduction);
+        setD00Authorization(priorD00Authorization);
         setResumeD01Eligible(false);
         pollProduction(restored.taskId);
         setResumeNotice("已从受授权的持久任务恢复；材料按当前资格重新核验，未自动启动或重发任何模型请求。");
@@ -716,6 +732,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
 
   // 生产进度（委托后异步 D00–D05 生产，轮询 control.production_runs）
   const [production, setProduction] = useState<StudioProductionReadback | null>(null);
+  const [d00Authorization, setD00Authorization] = useState<StudioD00AuthorizationReadback | null>(null);
   const [resumeD01Eligible, setResumeD01Eligible] = useState(false);
   // 下一阶段只有在其前置门确为 CURRENT 时才由服务端给出；缺省即不可续跑。
   const [resumeFromStage, setResumeFromStage] = useState<string | null>(null);
@@ -1196,6 +1213,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setSourceChoice("");setSourcePage("");
     lastTaskIdRef.current = null;
     setProduction(null);
+    setD00Authorization(null);
     setResumeD01Eligible(false);
     setProductionError(null);
     setDelegation({ brief: text });
@@ -1358,9 +1376,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           const body = (await response.json()) as {
             ok?: boolean;
             production?: StudioProductionReadback | null;
+            d00_authorization?: StudioD00AuthorizationReadback | null;
             resume_d01_eligible?: boolean;
             resume_from_stage?: string | null;
           };
+          if (body.d00_authorization !== undefined) setD00Authorization(body.d00_authorization);
           if (!response.ok || !body.ok || !body.production) {
             stopProductionPoll();
             setProduction({ status: "UNKNOWN", current_stage: null });
@@ -1380,7 +1400,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     }, 2000);
   }
 
-  async function requestFormalProduction(endStage?: "D00", fromStage?: "D01" | "D02" | "D03" | "D04" | "D05") {
+  async function requestFormalProduction(endStage?: "D00", fromStage?: "D01" | "D02" | "D03" | "D04" | "D05", renewAuthorization?: boolean) {
     if (!currentResearch || currentResearch.status !== "done" || productionBusy || busy ||
         projectBusy || production?.status === "RUNNING") return;
     const taskId = currentResearch.taskId;
@@ -1398,9 +1418,34 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/production`, {
         method: "POST", headers: { "content-type": "application/json" },
         body:JSON.stringify({original_id:source.original_id,page_number:pageNumber,
-          ...(targetStage ? {to_stage:targetStage} : {}),...(fromStage ? {from_stage:fromStage} : {})}),cache: "no-store",
+          ...(targetStage ? {to_stage:targetStage} : {}),...(fromStage ? {from_stage:fromStage} : {}),
+          ...(renewAuthorization ? {renew_authorization:true} : {})}),cache: "no-store",
       });
-      const result = (await response.json()) as { ok?: boolean; run_id?: string; reason?: string };
+      const result = (await response.json()) as {
+        ok?: boolean; run_id?: string; reason?: string;
+        pending?: boolean; authorization_id?: string; authorization_status?: string;
+        decision_reason?: string | null;
+      };
+      if (result.authorization_id) {
+        const authStatus = (["pending","approved","rejected","revoked","expired","consumed"] as const).find(
+          (value) => value === result.authorization_status);
+        setD00Authorization((previous) => {
+          const prior = previous?.authorization_id === result.authorization_id ? previous : null;
+          const status = authStatus ?? (prior ? prior.status : "pending");
+          return {
+            authorization_id: result.authorization_id as string,
+            status,
+            requested_at: prior ? prior.requested_at : null,
+            decided_at: prior ? prior.decided_at : null,
+            decision_reason: result.decision_reason ?? (prior ? prior.decision_reason : null),
+            revocation_reason: prior ? prior.revocation_reason : null,
+            expires_at: prior ? prior.expires_at : null,
+            consumed_at: prior ? prior.consumed_at : null,
+            run_id: prior ? prior.run_id : null,
+            can_renew: ["rejected","revoked","expired","consumed"].includes(status),
+          };
+        });
+      }
       if (!response.ok || !result.ok || !result.run_id) {
         const reasons: Record<string, string> = {
           task_not_ready: "研究委托仍在暂停或审查中，不能申请正式生产",
@@ -1428,13 +1473,22 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           production_resume_run_scope_mismatch: "已有运行的原件/页码与当前选择不一致",
           production_resume_no_reservation: "未找到可复用的原预算预留，不能续跑",
           production_resume_run_dispatched: "续跑 D01 已派发",
+          production_d00_execution_authorization_pending: "D00 执行授权申请正在等待运营批准；批准后回到这里再点一次即可继续",
+          production_d00_execution_authorization_rejected: "D00 执行授权申请未获批准；查看审批说明后可重新申请",
+          production_d00_execution_authorization_revoked: "D00 执行授权已被撤回；可重新申请",
+          production_d00_execution_authorization_expired: "D00 执行授权已过期；可重新申请",
+          production_d00_execution_authorization_consumed: "D00 执行授权已被使用；如需新运行须重新申请",
+          production_d00_execution_authorization_stale: "D00 执行授权与当前输入或版本不一致；可重新申请",
         };
         if(result.run_id){
           setProduction({ status: "UNKNOWN", current_stage: null });
           pollProduction(taskId);
         }
-        const operation = result.run_id ? "已登记运行，正在核对回执" : "正式生产未启动";
-        setProductionError(`${operation}：${reasons[result.reason ?? ""] ?? result.reason ?? "受控生产前提不满足"}。研究委托与已有资料仍保留。`);
+        const knownReason = result.reason ? reasons[result.reason] : undefined;
+        const detail = knownReason ?? result.reason ?? "受控生产前提不满足";
+        const withDecision = result.decision_reason ? `${detail}（审批说明：${result.decision_reason}）` : detail;
+        const operation = result.run_id ? "已登记运行，正在核对回执" : result.pending ? "D00 执行授权申请已记录" : "正式生产未启动";
+        setProductionError(`${operation}：${withDecision}。研究委托与已有资料仍保留。`);
         return;
       }
       setProduction({ status: "RUNNING", current_stage: null });
@@ -1797,6 +1851,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setVersionMsg(null);
     setVersionErr(false);
     setProduction(null);
+    setD00Authorization(null);
     setResumeD01Eligible(false);
     setMediaCandidates(null);
     creationRequests.current.clear();
@@ -2507,6 +2562,33 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                       onClick={() => void requestFormalProduction("D00")}>
                       {productionBusy ? "正在核对生产前提…" : production ? "接收原件（D00）" : "申请进入 D00—D05"}
                     </button>
+                    {d00Authorization && (
+                      <div className="studio__drawer-note" role="status" aria-label="D00 执行授权状态">
+                        {d00Authorization.status === "pending" && (
+                          <p>D00 执行授权：已提交申请，等待运营批准。批准后回到这里再次点击申请按钮即可开始。</p>
+                        )}
+                        {d00Authorization.status === "approved" && (
+                          <p>D00 执行授权：已批准{d00Authorization.expires_at ? `，有效至 ${d00Authorization.expires_at}` : ""}；点击申请按钮将消耗本次授权并开始 D00。</p>
+                        )}
+                        {d00Authorization.status === "rejected" && (
+                          <p>D00 执行授权：未获批准{d00Authorization.decision_reason ? `（${d00Authorization.decision_reason}）` : ""}。</p>
+                        )}
+                        {d00Authorization.status === "revoked" && (
+                          <p>D00 执行授权：已被撤回{d00Authorization.revocation_reason ? `（${d00Authorization.revocation_reason}）` : ""}。</p>
+                        )}
+                        {d00Authorization.status === "expired" && <p>D00 执行授权：已过期。</p>}
+                        {d00Authorization.status === "consumed" && <p>D00 执行授权：已被本次运行使用。</p>}
+                        {d00Authorization.can_renew && (
+                          <button type="button" className="studio__link-btn"
+                            disabled={productionBusy || busy || projectBusy || production?.status==="RUNNING"||
+                              !privateSources.some(x=>x.original_id===sourceChoice&&x.registration_state==="BOUND")||
+                              !Number.isSafeInteger(Number(sourcePage))||Number(sourcePage)<1}
+                            onClick={() => void requestFormalProduction("D00", undefined, true)}>
+                            {productionBusy ? "正在重新申请…" : "重新申请 D00 执行授权"}
+                          </button>
+                        )}
+                      </div>
+                    )}
                     {production && (resumeFromStage || resumeD01Eligible) &&
                       <button type="button" className="studio__ghost-btn"
                         disabled={productionBusy || busy || projectBusy || production?.status==="RUNNING"||

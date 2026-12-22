@@ -14,6 +14,7 @@ import AccessGovernance from "./AccessGovernance";
 import QualityGovernance from "./QualityGovernance";
 import ExecutionReadiness from './ExecutionReadiness';
 import EngagementStats from './EngagementStats';
+import D00AuthorizationQueue from './D00AuthorizationQueue';
 import {
   ADMIN_WORKSPACES,
   DECISION_IDENTITIES,
@@ -2275,6 +2276,10 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
               <div className="admin__panel">
                 <h2>系统设置与运行状态 {legacyChip(["系统设置"])}</h2>
                 <ExecutionReadiness enabled={isOperator} />
+              </div>
+              <div className="admin__panel">
+                <h2>D00 执行授权 {legacyChip(["执行授权"])}</h2>
+                <D00AuthorizationQueue enabled={isOperator || isReviewer} />
               </div>
               <div className="admin__panel">
                 <h2>数据统计 {legacyChip(["数据统计"])}</h2>

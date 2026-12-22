@@ -13,7 +13,15 @@ import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { getVercelOidcToken } from "@vercel/oidc";
-import { resolveD00ApprovedRun } from "../../../pipelines/data-production/orchestrator/d00-approved-run.mjs";
+import { resolveD00ApprovedRun, d00InputDigest } from "../../../pipelines/data-production/orchestrator/d00-approved-run.mjs";
+import {
+  createPendingD00Authorization,
+  markD00AuthorizationExpired,
+  readD00HoldEpoch,
+  readLatestD00AuthorizationForInput,
+  readOpenD00Authorization,
+  sweepExpiredD00Authorizations,
+} from "./studio-d00-authorization";
 import {createCloudProductionDispatch} from "../../../pipelines/data-production/orchestrator/cloud-production-dispatch.mjs";
 import {cloudProductionInputDigest} from "../../../pipelines/data-production/orchestrator/cloud-production-runtime.mjs";
 import { run as dbRun, queryRows } from "@mohen/data-access";
@@ -48,6 +56,53 @@ export interface ProductionTrigger {
   runId: string;
   started: boolean;
   reason?: string;
+  authorizationId?: string;
+  authorizationStatus?: string;
+  decisionReason?: string | null;
+}
+
+export interface D00RegistryPolicy {
+  registryDigest: string;
+  requiredConditions: string[];
+  expectedConditions: Record<string, boolean>;
+}
+
+/** 当前 Registry 的 D00 执行策略（批准时必须逐项确认的 enable_requires 与摘要）。 */
+export function d00RegistryPolicy(): D00RegistryPolicy | null {
+  try {
+    const registry = loadRegistry(resolveProjectRoot()) as unknown as {
+      status?: string;
+      activation?: { enabled?: boolean };
+      architecture_generation?: string;
+      jobs?: Array<{
+        stage?: string;
+        job_id?: string;
+        execution_policy?: { enabled?: boolean; attended?: boolean; enable_requires?: unknown };
+      }>;
+    };
+    if (registry.status !== "ACTIVE_AUTHORIZED" || registry.activation?.enabled !== true ||
+        typeof registry.architecture_generation !== "string" || !registry.architecture_generation) {
+      return null;
+    }
+    const job = Array.isArray(registry.jobs)
+      ? registry.jobs.find((entry) => entry?.stage === "D00" && entry?.job_id === "d00.source-intake")
+      : undefined;
+    const policy = job?.execution_policy;
+    const required = Array.isArray(policy?.enable_requires)
+      ? policy.enable_requires.filter((value): value is string =>
+          typeof value === "string" && value.length > 0)
+      : [];
+    if (!policy || policy.enabled !== true || policy.attended !== true || required.length === 0) {
+      return null;
+    }
+    return {
+      registryDigest: executionDigest(registry),
+      requiredConditions: required,
+      expectedConditions: Object.fromEntries(required.map((key) => [key, true])),
+    };
+  } catch {
+    return null;
+  }
 }
 /** Exact Owner-RLS validated project original, not a client assertion. */
 export interface ProductionOriginal {
@@ -161,12 +216,113 @@ export async function failProductionRun(runId: string, reason = "PRODUCTION_PROC
  * 生产进度与终态由 run.mjs 内部回写 control.production_runs。
  */
 export interface StageResume { runId: string; fromStage: "D01" | "D02" | "D03" | "D04" | "D05" }
+
+type D00StageInput = {
+  research_intent: string;
+  scope: {
+    project_id: string; root_task_id: string; original_id: string; page_number: number;
+    source_version_id: string; asset_revision_id: string; raw_sha256: string;
+    upload_started_at: string; upload_verified_at: string;
+  };
+  consumer_method_plan: { methods: Array<{ method_id: string; method_version: string }> };
+};
+
+type D00AuthorizationResolution =
+  | { kind: "approved"; authorizationId: string; runId: string }
+  | { kind: "pending"; authorizationId: string }
+  | { kind: "blocked"; reason: string; authorizationId?: string; status?: string; decisionReason?: string | null }
+  | { kind: "unavailable" };
+
+/**
+ * 产品化 D00 首次执行授权：复用既有 DB 授权表与独立授权服务。
+ * - 已有同任务同输入的 approved（未过期、未撤权、Registry/hold epoch 仍一致）→ 用其精确 run_id 派发；
+ * - 仍 pending → 返回待批（不登记运行、不保留预算）；
+ * - 最近为 rejected/revoked/expired/consumed 且未显式重新申请 → 如实返回原因；
+ * - 无 open 且显式续办 → 为同一输入新建 pending（run_id 新生成，仍须有权主体批准）。
+ */
+async function resolveD00ExecutionAuthorization(params: {
+  taskId: string; projectId: string; source: ProductionOriginal; stageInput: D00StageInput;
+  requestedBy?: string; renewAuthorization?: boolean;
+}): Promise<D00AuthorizationResolution> {
+  try {
+    const inputDigest = d00InputDigest(params.stageInput);
+    const policy = d00RegistryPolicy();
+    if (!policy) return { kind: "unavailable" };
+    await sweepExpiredD00Authorizations(params.taskId);
+    const open = await readOpenD00Authorization(params.taskId, inputDigest);
+    if (open?.status === "approved") {
+      const epoch = await readD00HoldEpoch();
+      if (open.registryDigest !== policy.registryDigest) {
+        await markD00AuthorizationExpired({ authorizationId: open.authorizationId, actor: "system:policy-change", reason: "registry_digest_changed" });
+      } else if (!epoch || open.holdEpoch !== epoch) {
+        await markD00AuthorizationExpired({ authorizationId: open.authorizationId, actor: "system:policy-change", reason: "hold_epoch_changed" });
+      } else {
+        return { kind: "approved", authorizationId: open.authorizationId, runId: open.runId };
+      }
+    } else if (open?.status === "pending") {
+      return { kind: "pending", authorizationId: open.authorizationId };
+    }
+    const latest = await readLatestD00AuthorizationForInput(params.taskId, inputDigest);
+    if (latest && !params.renewAuthorization) {
+      if (latest.status === "rejected") {
+        return { kind: "blocked", reason: "production_d00_execution_authorization_rejected",
+          authorizationId: latest.authorizationId, status: latest.status, decisionReason: latest.decisionReason };
+      }
+      if (latest.status === "revoked") {
+        return { kind: "blocked", reason: "production_d00_execution_authorization_revoked",
+          authorizationId: latest.authorizationId, status: latest.status, decisionReason: latest.revocationReason };
+      }
+      if (latest.status === "expired") {
+        return { kind: "blocked", reason: "production_d00_execution_authorization_expired",
+          authorizationId: latest.authorizationId, status: latest.status, decisionReason: latest.decisionReason };
+      }
+      if (latest.status === "consumed") {
+        return { kind: "blocked", reason: "production_d00_execution_authorization_consumed",
+          authorizationId: latest.authorizationId, status: latest.status };
+      }
+      if (latest.status === "approved") {
+        return { kind: "blocked", reason: "production_d00_execution_authorization_expired",
+          authorizationId: latest.authorizationId, status: "expired" };
+      }
+    }
+    let requestedBy = typeof params.requestedBy === "string" && /^[0-9a-f-]{36}$/i.test(params.requestedBy)
+      ? params.requestedBy : "";
+    if (!requestedBy) {
+      const ownerRows = await queryRows(
+        "select owner_user_id::text as owner_user_id from public.research_tasks where task_id=:'id'::uuid",
+        { id: params.taskId },
+      );
+      requestedBy = typeof ownerRows?.[0]?.owner_user_id === "string" ? ownerRows[0].owner_user_id : "";
+    }
+    if (!requestedBy) return { kind: "unavailable" };
+    try {
+      const created = await createPendingD00Authorization({
+        taskId: params.taskId, projectId: params.projectId, requestedBy,
+        originalId: params.source.originalId, pageNumber: params.source.pageNumber,
+        sourceVersionId: params.source.sourceVersionId, assetRevisionId: params.source.assetRevisionId,
+        rawSha256: params.source.sha256, inputDigest, registryDigest: policy.registryDigest,
+      });
+      if (!created) return { kind: "unavailable" };
+      return { kind: "pending", authorizationId: created.authorizationId };
+    } catch {
+      const raced = await readOpenD00Authorization(params.taskId, inputDigest);
+      if (raced?.status === "approved") {
+        return { kind: "approved", authorizationId: raced.authorizationId, runId: raced.runId };
+      }
+      if (raced?.status === "pending") return { kind: "pending", authorizationId: raced.authorizationId };
+      return { kind: "unavailable" };
+    }
+  } catch {
+    return { kind: "unavailable" };
+  }
+}
+
 // Every dispatch is one stage: the run either starts at D00 under the Owner's
-// pre-approved binding, or resumes one stage with that stage's own independent
+// live approved binding, or resumes one stage with that stage's own independent
 // grant. A wider range would need a second stage token the authority never
 // signed for this run.
 export type ProductionEndStage = "D00" | "D01" | "D02" | "D03" | "D04" | "D05";
-export async function triggerProduction(taskId: string, intent: string, projectId: string, source?:ProductionOriginal, ownerSessionToken?:string, endStage?:ProductionEndStage, resume?:StageResume): Promise<ProductionTrigger> {
+export async function triggerProduction(taskId: string, intent: string, projectId: string, source?:ProductionOriginal, ownerSessionToken?:string, endStage?:ProductionEndStage, resume?:StageResume, options?: { requestedBy?: string; renewAuthorization?: boolean }): Promise<ProductionTrigger> {
   if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(projectId))
     return { runId: "", started: false, reason: "production_project_binding_required" };
   const projectRoot = resolveProjectRoot();
@@ -198,20 +354,37 @@ export async function triggerProduction(taskId: string, intent: string, projectI
   const stageInput={research_intent:intent,scope,
     consumer_method_plan:{methods:[{method_id:methodId,method_version:"v1"}]}};
   let approvedRun: string | null = null;
-  try {
-    // A fresh run always begins at D00 and therefore always needs the Owner's
-    // pre-approved binding (run_id + exact input digest). Only a resumed run
-    // reuses an already-registered run and is authorized by its stage grant.
-    if (cloud && !resume) approvedRun = resolveD00ApprovedRun(process.env.MOHEN_D00_APPROVED_RUN,stageInput);
-  } catch {
-    return {runId:"",started:false,reason:"production_d00_approval_binding_required"};
+  let authorizationId: string | undefined;
+  if (cloud && !resume) {
+    // 既有单 run 部署绑定仅作受控测试恢复后备；正常产品路径走 DB 申请/批准授权。
+    try { approvedRun = resolveD00ApprovedRun(process.env.MOHEN_D00_APPROVED_RUN, stageInput); }
+    catch { approvedRun = null; }
+    if (!approvedRun) {
+      const resolution = await resolveD00ExecutionAuthorization({
+        taskId, projectId, source, stageInput,
+        requestedBy: options?.requestedBy,
+        renewAuthorization: options?.renewAuthorization === true,
+      });
+      if (resolution.kind === "approved") {
+        approvedRun = resolution.runId;
+        authorizationId = resolution.authorizationId;
+      } else if (resolution.kind === "pending") {
+        return {
+          runId: "", started: false, reason: "production_d00_execution_authorization_pending",
+          authorizationId: resolution.authorizationId, authorizationStatus: "pending",
+        };
+      } else if (resolution.kind === "blocked") {
+        return {
+          runId: "", started: false, reason: resolution.reason,
+          authorizationId: resolution.authorizationId,
+          authorizationStatus: resolution.status,
+          decisionReason: resolution.decisionReason ?? null,
+        };
+      } else {
+        return { runId: "", started: false, reason: "production_d00_approval_binding_required" };
+      }
+    }
   }
-  // An explicitly requested stage can only ever be authorized for the run named
-  // in the pre-approved binding. Dispatching anyway would register a run whose
-  // D00 token the authority will refuse — start honestly instead of leaving a
-  // doomed RUNNING record behind.
-  if (cloud && !resume && endStage !== undefined && approvedRun === null)
-    return {runId:"",started:false,reason:"production_d00_approval_binding_required"};
   const runId = resume?.runId ?? approvedRun ?? randomUUID();
   const cloudInput={run_id:runId,...stageInput,owner_session_token:ownerSessionToken,
     ...(endStage ? {to_stage:endStage} : {}),...(resume ? {from_stage:resume.fromStage} : {})};
@@ -260,7 +433,8 @@ export async function triggerProduction(taskId: string, intent: string, projectI
   } catch (e) {
     console.error(`[studio-production] 关联 run_id 失败 task=${taskId}:`, e);
   }
-  await addEvent(taskId, "D00", cloud?"production_cloud_dispatch_requested":"production_started", { run_id: runId, mode: EXECUTION_MODE });
+  await addEvent(taskId, "D00", cloud?"production_cloud_dispatch_requested":"production_started",
+    { run_id: runId, mode: EXECUTION_MODE, ...(authorizationId ? { authorization_id: authorizationId } : {}) });
 
   if(cloud){
     try{

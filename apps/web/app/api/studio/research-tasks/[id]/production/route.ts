@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getTaskStatus, requestProduction } from "../../../../../../lib/studio-research";
+import { readLatestD00Authorization } from "../../../../../../lib/studio-d00-authorization";
 import { canAccess } from "../../../../../../lib/ownership";
 import { signDatabaseSessionToken } from "../../../../../../lib/auth";
 import { createPrivateOriginalRepository, getNodePgPool, queryRows } from "@mohen/data-access";
@@ -67,6 +68,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (data.to_stage !== undefined && data.from_stage !== undefined &&
       stageNumber(data.to_stage as string) < stageNumber(data.from_stage as string))
     return NextResponse.json({ok:false,reason:"production_stage_conflict"},{status:400});
+  if (data.renew_authorization !== undefined && typeof data.renew_authorization !== "boolean")
+    return NextResponse.json({ok:false,reason:"production_authorization_request_invalid"},{status:400});
+  const renewAuthorization = data.renew_authorization === true;
   const endStage = data.to_stage as ProductionEndStage | undefined;
   const resumeFromStage = data.from_stage as StageResume["fromStage"] | undefined;
   const resumeRunId = resumeFromStage !== undefined
@@ -114,16 +118,34 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
 
   const result = await requestProduction(id, session.uid, undefined, undefined, source, ownerSessionToken, endStage,
-    resumeFromStage !== undefined ? { runId: resumeRunId as string, fromStage: resumeFromStage } : undefined);
+    resumeFromStage !== undefined ? { runId: resumeRunId as string, fromStage: resumeFromStage } : undefined,
+    renewAuthorization ? { renewAuthorization: true } : undefined);
   if (!result.ok) {
+    const authorizationReasons = [
+      "production_d00_execution_authorization_rejected",
+      "production_d00_execution_authorization_revoked",
+      "production_d00_execution_authorization_expired",
+      "production_d00_execution_authorization_consumed",
+      "production_d00_execution_authorization_stale",
+    ];
+    const pending = result.reason === "production_d00_execution_authorization_pending";
     const status = result.reason === "task_not_found" ? 404
       : result.reason === "task_not_ready" ? 409
       : result.reason === "forbidden" || result.reason === "production_project_forbidden" ? 403
       : result.reason === "production_d00_cloud_executor_required" ? 503
+      : pending ? 202
+      : result.reason && authorizationReasons.includes(result.reason) ? 409
       : result.reason === "production_project_binding_required" ? 409
       : result.reason?.startsWith("production_private_")||result.reason?.startsWith("production_acquisition_")?409
       : 400;
-    return NextResponse.json({ ok: false, reason: result.reason, ...(result.run_id ? { run_id: result.run_id } : {}) }, { status });
+    return NextResponse.json({
+      ok: false, reason: result.reason,
+      ...(pending ? { pending: true } : {}),
+      ...(result.run_id ? { run_id: result.run_id } : {}),
+      ...(result.authorization_id ? { authorization_id: result.authorization_id } : {}),
+      ...(result.authorization_status ? { authorization_status: result.authorization_status } : {}),
+      ...(result.decision_reason != null ? { decision_reason: result.decision_reason } : {}),
+    }, { status });
   }
 
   return NextResponse.json({ ok: true, run_id: result.run_id });
@@ -152,9 +174,29 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   else if (typeof checkpoint === "string") {
     try { checkpointObj = JSON.parse(checkpoint) as Record<string, unknown>; } catch { checkpointObj = null; }
   }
+  let d00Authorization: Record<string, unknown> | null = null;
+  try {
+    const latest = await readLatestD00Authorization(id);
+    if (latest) {
+      const effectiveStatus = latest.status === "approved" && latest.expiresAt &&
+        Date.parse(latest.expiresAt) <= Date.now() ? "expired" : latest.status;
+      d00Authorization = {
+        authorization_id: latest.authorizationId,
+        status: effectiveStatus,
+        requested_at: latest.requestedAt,
+        decided_at: latest.decidedAt,
+        decision_reason: latest.decisionReason,
+        revocation_reason: latest.revocationReason,
+        expires_at: latest.expiresAt,
+        consumed_at: latest.consumedAt,
+        run_id: ["approved", "consumed"].includes(latest.status) ? latest.runId : null,
+        can_renew: ["rejected", "revoked", "expired", "consumed"].includes(effectiveStatus),
+      };
+    }
+  } catch { d00Authorization = null; }
   const runId = checkpointObj?.production_run_id as string | undefined ?? null;
   if (!runId) {
-    return NextResponse.json({ ok: true, production: null, reason: "no_production" });
+    return NextResponse.json({ ok: true, production: null, reason: "no_production", d00_authorization: d00Authorization });
   }
 
   const { getProductionStatus } = await import("../../../../../../lib/studio-production");
@@ -179,5 +221,5 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const resumeFromStage = Object.keys(NEXT_STAGE_OF)
     .find((stage) => !qualifiedStages.has(NEXT_STAGE_OF[stage].stage)) ?? null;
   return NextResponse.json({ ok: true, production, resume_d01_eligible: qualifiedStages.has("D00"),
-    resume_from_stage: resumeFromStage });
+    resume_from_stage: resumeFromStage, d00_authorization: d00Authorization });
 }

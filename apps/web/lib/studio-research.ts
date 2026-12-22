@@ -353,6 +353,12 @@ export const DEFINITIVE_PRERUN_REFUSALS = Object.freeze([
   "production_private_owner_session_required",
   "production_private_read_method_unavailable",
   "production_d00_approval_binding_required",
+  "production_d00_execution_authorization_pending",
+  "production_d00_execution_authorization_rejected",
+  "production_d00_execution_authorization_revoked",
+  "production_d00_execution_authorization_expired",
+  "production_d00_execution_authorization_consumed",
+  "production_d00_execution_authorization_stale",
   "production_project_binding_required",
   "production_project_forbidden",
   "production_d00_cloud_executor_required",
@@ -499,8 +505,12 @@ export async function requestProduction(
   source?: ProductionOriginal,
   ownerSessionToken?:string,
   endStage?:ProductionEndStage,
-  resume?:{ runId: string; fromStage: "D01" | "D02" | "D03" | "D04" | "D05" }
-): Promise<{ ok: boolean; reason?: string; run_id?: string }> {
+  resume?:{ runId: string; fromStage: "D01" | "D02" | "D03" | "D04" | "D05" },
+  options?: { renewAuthorization?: boolean }
+): Promise<{
+  ok: boolean; reason?: string; run_id?: string; pending?: boolean;
+  authorization_id?: string; authorization_status?: string; decision_reason?: string | null;
+}> {
   if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(ownerUserId))
     return { ok: false, reason: "forbidden" };
   const rows = await queryRows(
@@ -614,8 +624,15 @@ export async function requestProduction(
     return { ok: false, reason: "production_reservation_receipt_uncertain" };
   }
 
-  let trig: { runId: string; started: boolean; reason?: string };
-  try { trig = await triggerProduction(taskId, intent, projectId, source, ownerSessionToken, endStage); }
+  let trig: {
+    runId: string; started: boolean; reason?: string;
+    authorizationId?: string; authorizationStatus?: string; decisionReason?: string | null;
+  };
+  try {
+    trig = await triggerProduction(taskId, intent, projectId, source, ownerSessionToken, endStage, undefined, {
+      requestedBy: ownerUserId, renewAuthorization: options?.renewAuthorization === true,
+    });
+  }
   catch {
     trig = { runId: "", started: false, reason: "production_start_uncertain" };
   }
@@ -657,7 +674,13 @@ export async function requestProduction(
     } catch {
       // Preserve the existing reservation even if HOLD write also fails.
     }
-    return { ok: false, reason: trig.reason || "production_start_uncertain", run_id: trig.runId };
+    return {
+      ok: false, reason: trig.reason || "production_start_uncertain", run_id: trig.runId,
+      ...(trig.reason === "production_d00_execution_authorization_pending" ? { pending: true } : {}),
+      ...(trig.authorizationId ? { authorization_id: trig.authorizationId } : {}),
+      ...(trig.authorizationStatus ? { authorization_status: trig.authorizationStatus } : {}),
+      ...(trig.decisionReason !== undefined ? { decision_reason: trig.decisionReason } : {}),
+    };
   }
 
   // The cost remains reserved until the real Runner result is reconciled.

@@ -115,9 +115,25 @@ async function decideThroughAuthority(decision, sessionToken) {
   return getAuthority().decide(decision, sessionToken);
 }
 
+async function runInApprovedScope(query, runId, cfg) {
+  if (cfg.approvedRuns.includes(runId)) return true;
+  // Product path: per-run scope comes from the live D00 execution authorization
+  // bound to this exact run; the legacy env list remains only a fallback.
+  try {
+    const rows = await query(
+      "select control.d00_execution_run_in_scope(:'id'::uuid) as ok",
+      { id: runId }
+    );
+    const value = Array.isArray(rows) ? rows[0]?.ok : null;
+    return value === true || value === "t";
+  } catch {
+    return false;
+  }
+}
+
 async function autoSign(query, request, cfg) {
   const { run_id, gate_code } = request;
-  if (!cfg.approvedRuns.includes(run_id)) return null;
+  if (!(await runInApprovedScope(query, run_id, cfg))) return null;
   if (!cfg.autoSignGates.has(gate_code)) return null;
   if (!RULE_VERSION_BY_GATE[gate_code]) return null;
 
@@ -148,7 +164,7 @@ async function autoSign(query, request, cfg) {
 export default async function verify(req, res) {
   const cfg = config();
   if (!cfg.enabled || !cfg.credential || !cfg.signerDbConfigured || !cfg.sessionSecretConfigured ||
-      cfg.approvedRuns.length === 0 || cfg.autoSignGates.size === 0) {
+      cfg.autoSignGates.size === 0) {
     return sendJson(res, 503, { ok: false, reason: "signer_not_configured" });
   }
   if (req.method !== "POST") {
