@@ -83,7 +83,9 @@ export function getConnection() {
 //   加 E 前缀后，反斜杠转义在两种设置下都成立，行为不再依赖服务端会话参数。
 function renderSql(sql, params) {
   if (!params) return sql;
-  return sql.replace(/:'([^']+)'/g, (_m, name) => {
+  // 占位符名只允许标识符：否则字面量末尾的冒号引号（如 'user:' || :'actor'）会被
+  // 贪婪匹配吞成一个占位符，生成损坏的 SQL 并造成参数个数不符。
+  return sql.replace(/:'([A-Za-z_][A-Za-z0-9_]*)'/g, (_m, name) => {
     const v = params[name];
     if (v === null || v === undefined) return "NULL";
     return `E'${String(v).replace(/\\/g, "\\\\").replace(/'/g, "''")}'`;
@@ -161,7 +163,9 @@ export async function runMany(items) {
 export function renderSqlToPg(sql, params) {
   const pgParams = [];
   let i = 0;
-  const pgSql = sql.replace(/:'([^']+)'/g, (_m, name) => {
+  // 与 renderSql 同口径：占位符名只允许标识符，避免 'user:' || :'actor' 里的冒号引号
+  // 被贪婪匹配成伪占位符（否则占位符数会少于参数数，prepared statement 直接报错）。
+  const pgSql = sql.replace(/:'([A-Za-z_][A-Za-z0-9_]*)'/g, (_m, name) => {
     pgParams.push(params && name in params ? params[name] : null);
     i += 1;
     return `$${i}`;
