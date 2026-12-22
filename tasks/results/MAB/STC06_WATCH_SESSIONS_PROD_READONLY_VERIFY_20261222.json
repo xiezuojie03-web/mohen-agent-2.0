@@ -1,0 +1,464 @@
+{
+  "verifiedAt": "2026-12-22T05:49:45.449Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "production zero-side-effect read-only verification; no public.watch_sessions rows written",
+  "checks": [
+    {
+      "name": "部署状态 READY、指向生产别名且 commit 与本地 main HEAD 一致",
+      "pass": true,
+      "detail": {
+        "id": "dpl_6VDcDdfL1sGPn3d4zwHScpcGF7LY",
+        "url": "mohen-agent-2-0-7t97d8ef0-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "target": "production",
+        "commitSha": "cc4ae5ad5c28a46490f80808be71820ad710ac60",
+        "commitRef": "main"
+      }
+    },
+    {
+      "name": "public.watch_sessions 列结构与迁移定义一致（13 列）",
+      "pass": true,
+      "detail": [
+        "watch_session_id",
+        "owner_user_id",
+        "work_id",
+        "revision_id",
+        "chapter_ref",
+        "playhead",
+        "playhead_unit",
+        "device_scope",
+        "row_version",
+        "last_write_key",
+        "last_write_digest",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    {
+      "name": "watch_sessions 与 legacy 隔离表均启用 RLS",
+      "pass": true,
+      "detail": [
+        {
+          "relname": "watch_sessions",
+          "relrowsecurity": true
+        },
+        {
+          "relname": "watch_sessions_legacy_unattributed",
+          "relrowsecurity": true
+        }
+      ]
+    },
+    {
+      "name": "watch_sessions 策略数 2，legacy 隔离表无策略",
+      "pass": true,
+      "detail": [
+        {
+          "tablename": "watch_sessions",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "name": "Runtime 对 watch_sessions 仅 SELECT/INSERT/UPDATE（无 DELETE）",
+      "pass": true,
+      "detail": [
+        {
+          "table_name": "watch_sessions",
+          "grantee": "mohen_app_runtime",
+          "privs": "INSERT,SELECT,UPDATE"
+        },
+        {
+          "table_name": "watch_sessions",
+          "grantee": "postgres",
+          "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+        },
+        {
+          "table_name": "watch_sessions_legacy_unattributed",
+          "grantee": "postgres",
+          "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+        }
+      ]
+    },
+    {
+      "name": "anon/authenticated/service_role/PUBLIC 对 watch_sessions 零权限",
+      "pass": true,
+      "detail": [
+        {
+          "table_name": "watch_sessions",
+          "grantee": "mohen_app_runtime",
+          "privs": "INSERT,SELECT,UPDATE"
+        },
+        {
+          "table_name": "watch_sessions",
+          "grantee": "postgres",
+          "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+        },
+        {
+          "table_name": "watch_sessions_legacy_unattributed",
+          "grantee": "postgres",
+          "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+        }
+      ]
+    },
+    {
+      "name": "Runtime 对 legacy 隔离表零权限",
+      "pass": true,
+      "detail": [
+        {
+          "table_name": "watch_sessions",
+          "grantee": "mohen_app_runtime",
+          "privs": "INSERT,SELECT,UPDATE"
+        },
+        {
+          "table_name": "watch_sessions",
+          "grantee": "postgres",
+          "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+        },
+        {
+          "table_name": "watch_sessions_legacy_unattributed",
+          "grantee": "postgres",
+          "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+        }
+      ]
+    },
+    {
+      "name": "迁移账含 20261222150000（总数 57）",
+      "pass": true,
+      "detail": {
+        "n": 57,
+        "maxv": "20261222150000",
+        "has_h04": true
+      }
+    },
+    {
+      "name": "核验前 public.watch_sessions 为 0 行；legacy 隔离表 2 行且均 LEGACY_UNATTRIBUTED、原作品 ID 非空",
+      "pass": true,
+      "detail": {
+        "ws_rows": 0,
+        "legacy_rows": 2,
+        "legacy_marked": 2,
+        "legacy_with_work": 2
+      }
+    },
+    {
+      "name": "匿名 GET /api/watch/sessions → 401 login_required（no-store）",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "匿名 POST /api/watch/sessions → 401 login_required",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA GET 缺参数 → 400 work_revision_required",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "work_revision_required",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA GET 非法 device_scope → 400 TYPED_REF_INVALID",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "TYPED_REF_INVALID",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 空体 → 400 work_revision_playhead_required",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "work_revision_playhead_required",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 携带 owner_user_id → 403 PRINCIPAL_MISMATCH（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "PRINCIPAL_MISMATCH",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 携带 principal_id → 403 PRINCIPAL_MISMATCH（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "PRINCIPAL_MISMATCH",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST playhead 负数 → 400 work_revision_playhead_required",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "work_revision_playhead_required",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST chapter_ref 超长 → 400 TYPED_REF_INVALID",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "TYPED_REF_INVALID",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 非法 playhead_unit → 400 TYPED_REF_INVALID",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "TYPED_REF_INVALID",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 非法 device_scope → 400 TYPED_REF_INVALID",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "TYPED_REF_INVALID",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST expected_version 负数 → 409 VERSION_CONFLICT",
+      "pass": true,
+      "detail": {
+        "status": 409,
+        "reason": "VERSION_CONFLICT",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 非 UUID Idempotency-Key → 400 TYPED_REF_INVALID",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "TYPED_REF_INVALID",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA GET 不存在/不合格作品 → 404 not_published",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "not_published",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "对生产已发布指针只读探测均返回 200（空进度）或 404 not_published，无 5xx/其他",
+      "pass": true,
+      "detail": [
+        {
+          "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+          "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+          "source_schema": "studio",
+          "status": 200,
+          "reason": null,
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "work_id": "01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+          "revision_id": "71a73d24-7515-437c-87d8-12efe8ac528e",
+          "source_schema": "publication",
+          "status": 404,
+          "reason": "not_published",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "work_id": "5b42577e-a4d6-4024-b1f9-99d0d788c9ec",
+          "revision_id": "825a56c9-ccb8-45fa-a0ba-c55df6b67f04",
+          "source_schema": "publication",
+          "status": 404,
+          "reason": "not_published",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "work_id": "4e519b72-0473-4d3e-b637-8097e24f0db0",
+          "revision_id": "a9fd72bc-e757-4c3b-bde7-7de0df48c2ab",
+          "source_schema": "publication",
+          "status": 404,
+          "reason": "not_published",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "work_id": "20f1f373-81fb-490c-ba7c-ac72cc2537ba",
+          "revision_id": "23c76f13-f69c-49fb-b147-ab1d426fa59c",
+          "source_schema": "publication",
+          "status": 404,
+          "reason": "not_published",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "work_id": "7818d595-feee-4860-ad0a-25052df1c763",
+          "revision_id": "34c95ef1-5af4-4f78-9873-8c35dd351f3f",
+          "source_schema": "publication",
+          "status": 404,
+          "reason": "not_published",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "work_id": "cdc6212b-1410-4c4b-b08e-db32da4edffa",
+          "revision_id": "2baa5211-a21d-498f-a87d-c7627359e15d",
+          "source_schema": "publication",
+          "status": 404,
+          "reason": "not_published",
+          "cacheControl": "private, no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "name": "QA GET 合格作品 + 错误修订 → 404 not_published（精确修订绑定）",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "not_published",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 合格作品携带 principal_id → 403 PRINCIPAL_MISMATCH（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "PRINCIPAL_MISMATCH",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "核验后 watch_sessions 仍为 0 行、legacy 隔离表仍为 2 行（零副作用）",
+      "pass": true,
+      "detail": {
+        "ws_rows": 0,
+        "legacy_rows": 2,
+        "legacy_marked": 2,
+        "legacy_with_work": 2
+      }
+    }
+  ],
+  "deployment": {
+    "id": "dpl_6VDcDdfL1sGPn3d4zwHScpcGF7LY",
+    "url": "mohen-agent-2-0-7t97d8ef0-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "target": "production",
+    "commitSha": "cc4ae5ad5c28a46490f80808be71820ad710ac60",
+    "commitRef": "main"
+  },
+  "dbBefore": {
+    "ws_rows": 0,
+    "legacy_rows": 2,
+    "legacy_marked": 2,
+    "legacy_with_work": 2
+  },
+  "publishedProbes": [
+    {
+      "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+      "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+      "source_schema": "studio",
+      "status": 200,
+      "reason": null,
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "work_id": "01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+      "revision_id": "71a73d24-7515-437c-87d8-12efe8ac528e",
+      "source_schema": "publication",
+      "status": 404,
+      "reason": "not_published",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "work_id": "5b42577e-a4d6-4024-b1f9-99d0d788c9ec",
+      "revision_id": "825a56c9-ccb8-45fa-a0ba-c55df6b67f04",
+      "source_schema": "publication",
+      "status": 404,
+      "reason": "not_published",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "work_id": "4e519b72-0473-4d3e-b637-8097e24f0db0",
+      "revision_id": "a9fd72bc-e757-4c3b-bde7-7de0df48c2ab",
+      "source_schema": "publication",
+      "status": 404,
+      "reason": "not_published",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "work_id": "20f1f373-81fb-490c-ba7c-ac72cc2537ba",
+      "revision_id": "23c76f13-f69c-49fb-b147-ab1d426fa59c",
+      "source_schema": "publication",
+      "status": 404,
+      "reason": "not_published",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "work_id": "7818d595-feee-4860-ad0a-25052df1c763",
+      "revision_id": "34c95ef1-5af4-4f78-9873-8c35dd351f3f",
+      "source_schema": "publication",
+      "status": 404,
+      "reason": "not_published",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "work_id": "cdc6212b-1410-4c4b-b08e-db32da4edffa",
+      "revision_id": "2baa5211-a21d-498f-a87d-c7627359e15d",
+      "source_schema": "publication",
+      "status": 404,
+      "reason": "not_published",
+      "cacheControl": "private, no-store, max-age=0"
+    }
+  ],
+  "eligiblePublishedCount": 1,
+  "dbAfter": {
+    "ws_rows": 0,
+    "legacy_rows": 2,
+    "legacy_marked": 2,
+    "legacy_with_work": 2
+  },
+  "allPassed": true
+}
