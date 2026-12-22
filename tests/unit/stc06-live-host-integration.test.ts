@@ -231,8 +231,7 @@ describe("STC-06 Live 委托：确认后复用既有 M5 Route 并保持幂等", 
     expect(calls.filter((call) => call.input === "/api/studio/research-tasks")).toHaveLength(1);
   });
 
-  it("结果未知时保留同一幂等键，重试对账而不重复创建任务", async () => {
-    const researchCalls: Array<Record<string, unknown>> = [];
+  it("结果未知时保留同一幂等键，重试对账而不重复创建任务", async () => {    const researchCalls: Array<Record<string, unknown>> = [];
     let failFirst = true;
     const store = createLiveTaskStore({
       pollIntervalMs: 0,
@@ -267,6 +266,42 @@ describe("STC-06 Live 委托：确认后复用既有 M5 Route 并保持幂等", 
     expect(researchCalls[0].idempotency_key).toBe(researchCalls[1].idempotency_key);
     expect(researchCalls[0]).toEqual(researchCalls[1]);
     expect(store.getSnapshot().pendingProposal).toBeNull();
+  });
+
+  it("研究委托创建使用独立长超时，慢响应不误报为结果未知且不重复创建", async () => {
+    const created: Array<Record<string, unknown>> = [];
+    const store = createLiveTaskStore({
+      pollIntervalMs: 0,
+      requestTimeoutMs: 30,
+      createTimeoutMs: 600,
+      uuid: (() => {
+        const ids = [TASK_A, REVISION_ID];
+        return () => ids.shift() as string;
+      })(),
+      fetchImpl: async (input, init) => {
+        if (input === "/api/studio/research-tasks") {
+          created.push(JSON.parse(String(init?.body ?? "{}")));
+          await new Promise<void>((resolve, reject) => {
+            const signal = init?.signal;
+            const timer = setTimeout(resolve, 140);
+            signal?.addEventListener("abort", () => {
+              clearTimeout(timer);
+              reject(new Error("aborted"));
+            });
+          });
+          return jsonResponse({ ok: true, status: "hold", task_id: TASK_A });
+        }
+        if (input.endsWith(`/${TASK_A}/status`)) return jsonResponse(statusPayload({ task: { status: "hold" } }));
+        if (input.endsWith(`/${TASK_A}/events`)) return jsonResponse(eventsPayload);
+        return jsonResponse({ ok: false }, 404);
+      },
+    });
+    store.previewSubmission({ text: "慢响应的研究委托", context: studioContext(), surface: "studio" });
+    const result = await store.confirmPending(true);
+    expect(result).toEqual({ ok: true, taskId: TASK_A });
+    expect(created).toHaveLength(1);
+    expect(store.getSnapshot().taskId).toBe(TASK_A);
+    expect(store.getSnapshot().error).toBeNull();
   });
 
   it("幂等冲突/业务拒绝清理待确认，不留下误发任务", async () => {

@@ -138,6 +138,42 @@ describe("HP08 paid production preflight and atomic budget reservation",()=>{
     expect(JSON.parse(calls[1][1].payload).retry_requires_reconciliation).toBe(true);
   });
 
+  it("在登记任何运行之前被拒的派发会释放预留并留下拒绝回执",async()=>{
+    const order:string[]=[];
+    queryRows.mockImplementation(async(sql:string,params:Record<string,string>)=>{
+      if(sql.startsWith("select prompt, status, checkpoint"))return [{
+        prompt:"historical materials",status:"done",checkpoint:JSON.stringify(prior),
+      }];
+      if(sql.includes("from studio.projects"))return [{project_id:projectId}];
+      if(sql.includes("set checkpoint = :'released'::jsonb")||params.released){
+        const released=JSON.parse(params.released);
+        expect(released.productionReservation).toBeUndefined();
+        expect(released.reserved).toBe(0);
+        order.push("release");
+        return [{task_id:taskId}];
+      }
+      if(sql.includes("set checkpoint = :'next'::jsonb")){
+        expect(JSON.parse(params.next).productionReservation).toBeTruthy();
+        order.push("reserve");
+        return [{task_id:taskId}];
+      }
+      throw Error("UNEXPECTED_SQL:"+sql);
+    });
+    run.mockImplementation(async (_sql:string,params:Record<string,string>)=>{
+      order.push(`receipt:${params.status}`);
+    });
+    triggerProduction.mockResolvedValueOnce({
+      started:false,runId:"",reason:"production_d00_approval_binding_required",
+    });
+    expect(await requestProduction(taskId,ownerId)).toEqual({
+      ok:false,reason:"production_d00_approval_binding_required",run_id:"",
+    });
+    expect(order).toEqual(["reserve","receipt:reserved","release","receipt:hold"]);
+    const holdPayload=JSON.parse(run.mock.calls[1][1].payload);
+    expect(holdPayload.reconciliation).toBe("rejected_before_run_registration");
+    expect(holdPayload.retry_requires_reconciliation).toBeUndefined();
+  });
+
   it("reconciles a local-spawn startup failure that produced nothing, then re-reserves",async()=>{
     const runId="123e4567-e89b-42d3-a456-426614174004";
     const invocation="123e4567-e89b-42d3-a456-426614174005";

@@ -346,6 +346,45 @@ type ReconciliationResult =
 /** 释放"派发未被接手"的零成本保留。只认执行器未 claim / 执行器不可用这类
  * 从未真正执行的原因；一旦 Runner 跑过（settled）一律拒绝，避免在这里退真账。
  */
+/** 释放一笔未被执行的生产预留：CAS 清除 checkpoint 残留并留下对账回执。 */
+async function releaseProductionReservation(
+  taskId: string,
+  saved: Record<string, unknown>,
+  reservation: Record<string, unknown>,
+  invocationId: string,
+  runId: string | null,
+  cost: number,
+  reconciliation: string,
+): Promise<ReconciliationResult> {
+  const reservedNow = Number(saved.reserved ?? 0);
+  const next: Record<string, unknown> = {
+    ...saved,
+    reserved: Math.max(0, (Number.isFinite(reservedNow) ? reservedNow : 0) - cost),
+  };
+  delete next.productionReservation;
+  const claimed = await queryRows(
+    `update public.research_tasks
+        set checkpoint = :'next'::jsonb, updated_at = now()
+      where task_id = :'id' and status = 'done' and checkpoint = :'previous'::jsonb
+      returning task_id`,
+    { id: taskId, previous: JSON.stringify(saved), next: JSON.stringify(next) },
+  );
+  if (!claimed.length) return { ok: false, reason: "production_reservation_conflict" };
+  try {
+    await writeReceipt({
+      taskId, kind: "tool", stage: "D00",
+      toolId: String(reservation.tool_id ?? "production-d00-intake"), cost, status: "hold",
+      payload: {
+        invocation_id: invocationId, run_id: runId,
+        reconciliation, released: cost,
+      },
+    });
+  } catch {
+    // 回执照写失败不回滚已生效的对账；保留 checkpoint 事实。
+  }
+  return { ok: true, checkpoint: next };
+}
+
 export async function reconcileUnclaimedProduction(
   taskId: string,
   saved: Record<string, unknown>,
@@ -359,8 +398,28 @@ export async function reconcileUnclaimedProduction(
   const cost = Number(r.cost);
   const invocationId = typeof r.invocation_id === "string" ? r.invocation_id : "";
   const runId = typeof saved.production_run_id === "string" ? saved.production_run_id : "";
-  if (!Number.isFinite(cost) || cost < 0 || !invocationId || !/^[0-9a-f-]{36}$/i.test(runId))
+  if (!Number.isFinite(cost) || cost < 0 || !invocationId)
     return { ok: false, reason: "production_reservation_reconciliation_required" };
+  // 派发在登记任何运行之前就被拒（例如 D00 服务端预批准绑定未配置）：没有 run 可执行，
+  // 仅凭同 invocation_id、未绑定 run_id 的 hold 回执释放；任何已 settled 的回执都拒绝。
+  if (!/^[0-9a-f-]{36}$/i.test(runId)) {
+    const refused = await queryRows(
+      `select 1 from public.study_asset_receipts
+        where task_id = :'id'::uuid and payload->>'invocation_id' = :'inv'
+          and status = 'hold' and coalesce(payload->>'run_id','') = ''
+        limit 1`,
+      { id: taskId, inv: invocationId },
+    );
+    const everSettled = await queryRows(
+      `select 1 from public.study_asset_receipts
+        where task_id = :'id'::uuid and payload->>'invocation_id' = :'inv' and status = 'settled'
+        limit 1`,
+      { id: taskId, inv: invocationId },
+    );
+    if (!refused.length || everSettled.length)
+      return { ok: false, reason: "production_reservation_reconciliation_required" };
+    return releaseProductionReservation(taskId, saved, r, invocationId, null, cost, "rejected_before_run_registration");
+  }
   const runs = await queryRows(
     `select status, coalesce(metadata->'m5_terminal'->>'reason_code','') as reason_code
        from control.production_runs where run_id = :'id'::uuid`,
@@ -400,33 +459,7 @@ export async function reconcileUnclaimedProduction(
     { id: taskId, inv: invocationId },
   );
   if (settled.length) return { ok: false, reason: "production_reservation_reconciliation_required" };
-  const reservedNow = Number(saved.reserved ?? 0);
-  const next: Record<string, unknown> = {
-    ...saved,
-    reserved: Math.max(0, (Number.isFinite(reservedNow) ? reservedNow : 0) - cost),
-  };
-  delete next.productionReservation;
-  const claimed = await queryRows(
-    `update public.research_tasks
-        set checkpoint = :'next'::jsonb, updated_at = now()
-      where task_id = :'id' and status = 'done' and checkpoint = :'previous'::jsonb
-      returning task_id`,
-    { id: taskId, previous: JSON.stringify(saved), next: JSON.stringify(next) },
-  );
-  if (!claimed.length) return { ok: false, reason: "production_reservation_conflict" };
-  try {
-    await writeReceipt({
-      taskId, kind: "tool", stage: "D00",
-      toolId: String(r.tool_id ?? "production-d00-intake"), cost, status: "hold",
-      payload: {
-        invocation_id: invocationId, run_id: runId,
-        reconciliation: "unclaimed_dispatch_released", released: cost,
-      },
-    });
-  } catch {
-    // 回执照写失败不回滚已生效的对账；保留 checkpoint 事实。
-  }
-  return { ok: true, checkpoint: next };
+  return releaseProductionReservation(taskId, saved, r, invocationId, runId, cost, "unclaimed_dispatch_released");
 }
 
 export async function requestProduction(
@@ -558,6 +591,35 @@ export async function requestProduction(
     trig = { runId: "", started: false, reason: "production_start_uncertain" };
   }
   if (!trig.started) {
+    // 派发在登记任何运行之前就被拒（runId 为空且原因明确是登记前拒绝）：没有 run 会执行，
+    // 预留直接释放回原额度，避免一次被拒就把任务永久锁在“待对账”。其他未知/启动失败保留预留。
+    const preRunRefusals = [
+      "production_private_owner_session_required",
+      "production_private_read_method_unavailable",
+      "production_d00_approval_binding_required",
+      "production_project_binding_required",
+      "production_d00_cloud_executor_required",
+      "production_cloud_executor_not_configured",
+    ];
+    let releasedBeforeRun = false;
+    if (!trig.runId && preRunRefusals.includes(trig.reason ?? "")) {
+      const released: Record<string, unknown> = {
+        ...saved,
+        reserved: Number.isFinite(Number(saved.reserved)) ? Number(saved.reserved) : 0,
+      };
+      delete released.productionReservation;
+      try {
+        const freed = await queryRows(
+          `update public.research_tasks set checkpoint = :'released'::jsonb, updated_at = now()
+            where task_id = :'id' and status = 'done' and checkpoint = :'next'::jsonb
+            returning task_id`,
+          { id: taskId, next: JSON.stringify(nextCheckpoint), released: JSON.stringify(released) }
+        );
+        releasedBeforeRun = freed.length > 0;
+      } catch {
+        releasedBeforeRun = false;
+      }
+    }
     try {
       await writeReceipt({
         taskId, kind: "tool", stage: "D00",
@@ -565,7 +627,9 @@ export async function requestProduction(
         payload: {
           invocation_id: invocationId, run_id: trig.runId || null,
           reason: trig.reason || "production_not_started",
-          retry_requires_reconciliation: true,
+          ...(releasedBeforeRun
+            ? { reconciliation: "rejected_before_run_registration", released: spec.cost }
+            : { retry_requires_reconciliation: true }),
         },
       });
     } catch {

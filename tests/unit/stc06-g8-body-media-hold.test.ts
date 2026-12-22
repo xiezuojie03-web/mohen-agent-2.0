@@ -31,10 +31,22 @@ describe("STC-06 Batch-08 WP-G1-10 媒资选择 HOLD 保护", () => {
 });
 
 describe("STC-06 Batch-08 WP-G1-08 正文真源与 CAS 保护", () => {
-  it("revisions Route 只有 POST，无历史 GET（历史读取 HOLD）", () => {
+  it("revisions Route 同时提供 POST 与 Owner 绑定的历史 GET（只读 publication.work_revisions，private no-store）", () => {
     const code = src("apps/web/app/api/studio/works/[id]/revisions/route.ts");
     expect(code).toContain("export async function POST");
-    expect(code).not.toContain("export async function GET");
+    expect(code).toContain("export async function GET");
+    expect(code).toContain("from publication.work_revisions");
+    expect(code).toContain("owner_user_id=:'uid'");
+    expect(code).toContain('"Cache-Control": "no-store"');
+  });
+
+  it("Studio Live 修订读取/恢复不再保留 H-08 占位，改稿走 rewrite-beat CAS 合同", () => {
+    const code = src("apps/web/app/studio/StudioWorkbench.tsx");
+    expect(code).not.toContain("本工作面未授权变更");
+    expect(code).toContain("/rewrite-beat");
+    expect(code).toContain("source_revision_id");
+    expect(code).toContain("expected_revision_no");
+    expect(code).toContain("version_conflict");
   });
 
   it("forkWorkRevision 只从 publication.work_revisions 读源（唯一正文真源）", () => {

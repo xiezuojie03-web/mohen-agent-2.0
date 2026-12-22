@@ -8,6 +8,7 @@ import type { Beat, DirectorPlan, WorkPanels, H1Finding } from "../../lib/studio
 import { STAGE_LABELS, deriveActiveStage, deriveUGates } from "../../lib/studio-ugates";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
 import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
+import { subscribeHostTaskSync } from "../lib/mohen/host-task-sync";
 import type { TypedRefV1 } from "../lib/mohen/types";
 import { useMohenHost } from "../lib/mohen/host-context";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
@@ -158,6 +159,8 @@ interface StudioRevisionView {
   title: string;
   bodyText: string;
   savedAt: string;
+  status?: string;
+  beats?: Beat[];
 }
 
 export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId?: string; demo?: boolean } = {}) {
@@ -230,6 +233,102 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [projects,setProjects]=useState<StudioProject[]>([]);
   const [projectId,setProjectId]=useState("");
   projectIdRef.current = projectId;
+  // C-06 / STC06-HOST-20261222：全局墨痕受理的研究委托与 Studio 同源同步。
+  // 只回读同一个既有研究任务与项目，不另建任务或消息；授权仍由服务端逐请求重验。
+  const syncedHostTaskRef = useRef("");
+  useEffect(() => {
+    if (demo) return;
+    return subscribeHostTaskSync((event) => {
+      if (event.surface !== "studio" || !event.projectId) return;
+      const createdProjectId = event.projectId;
+      setProjects((current) => current.some((item) => item.project_id === createdProjectId)
+        ? current
+        : [{ project_id: createdProjectId, project_title: "研究底稿" }, ...current]);
+      setProjectId((current) => current || createdProjectId);
+      void (async () => {
+        try {
+          const response = await apiFetch("/api/studio/projects", { cache: "no-store" });
+          const body = await response.json() as { ok?: boolean; projects?: StudioProject[] };
+          if (response.ok && body.ok === true && Array.isArray(body.projects)) {
+            setProjects(body.projects);
+          }
+        } catch {
+          /* 项目清单稍后仍可由用户刷新/重读；此处不伪造已保存标题。 */
+        }
+      })();
+    });
+  }, [demo, apiFetch]);
+  const hostReceipt = host.receipt;
+  useEffect(() => {
+    if (demo || !hostReceipt || hostReceipt.surface !== "studio") return;
+    if (hostReceipt.state === "RUNNING") return;
+    const taskId = hostReceipt.taskId;
+    const receiptState = hostReceipt.state;
+    if (syncedHostTaskRef.current === `${taskId}:${receiptState}`) return;
+    syncedHostTaskRef.current = `${taskId}:${receiptState}`;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const response = await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(taskId)}/status`, { cache: "no-store" });
+        const body = await response.json() as {
+          ok?: boolean;
+          task?: { task_id?: string; prompt?: string; status?: string; checkpoint?: unknown };
+        };
+        if (cancelled || !response.ok || body.ok !== true || body.task?.task_id !== taskId) return;
+        const raw = body.task.checkpoint;
+        let checkpoint: Record<string, unknown> = {};
+        try {
+          const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) checkpoint = parsed as Record<string, unknown>;
+        } catch {
+          checkpoint = {};
+        }
+        const studio = checkpoint.studio && typeof checkpoint.studio === "object"
+          ? checkpoint.studio as Record<string, unknown>
+          : {};
+        const boundProjectId = typeof studio.project_id === "string" ? studio.project_id : "";
+        if (boundProjectId && /^[0-9a-f-]{36}$/i.test(boundProjectId)) {
+          setProjectId(boundProjectId);
+          setProjects((current) => current.some((item) => item.project_id === boundProjectId)
+            ? current
+            : [{ project_id: boundProjectId, project_title: "研究底稿" }, ...current]);
+        }
+        const read = checkpoint.materialRead && typeof checkpoint.materialRead === "object"
+          ? checkpoint.materialRead as Record<string, unknown>
+          : {};
+        const decision = checkpoint.decision && typeof checkpoint.decision === "object" && !Array.isArray(checkpoint.decision)
+          ? checkpoint.decision as AgentDecision
+          : null;
+        const materialHold = read.state === "HOLD";
+        const taskStatus = body.task.status === "done" ? "done" : "hold";
+        const prompt = body.task.prompt ?? hostReceipt.title.replace(/^研究委托：/, "");
+        lastTaskIdRef.current = taskId;
+        setCurrentResearch({ taskId, status: taskStatus, materialsPending: materialHold || !decision });
+        setDelegation({
+          brief: prompt,
+          judgement: decision?.mohenLine ?? "全局墨痕已回读该研究任务；材料仍待当前资格核验。",
+          ...(decision ? { materials: decision.materials, gaps: decision.gaps, clarify: decision.clarifyQuestion } : {
+            gaps: ["材料仍待当前资格核验：外部线索不是已签发事实；请选择并保存真实原件，再接受证据边界并生成方案。"],
+          }),
+          taskRef: taskId,
+        });
+        setResumeNotice("已从全局墨痕回读同一研究任务与回执；未重复创建任务或发起新请求。");
+        if (!decision && boundProjectId) {
+          const projectMaterials = await loadProjectMaterials(boundProjectId);
+          if (!cancelled && projectMaterials.length > 0) {
+            setDelegation((previous) => previous && previous.taskRef === taskId
+              ? { ...previous, materials: projectMaterials }
+              : previous);
+          }
+        }
+      } catch {
+        /* 回读失败不修改现有页面状态；任务真源仍在服务端。 */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [demo, hostReceipt, apiFetch]);
   // 项目切换通知宿主重读情境；不产生事件或回执。
   useEffect(() => {
     notifyWorkfaceContextChange();
@@ -355,6 +454,47 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       }
       if (!startNewConversation()) return;
       setProjectId(project.project_id);
+      const restoredMaterials = restored && !restored.decision
+        ? await loadProjectMaterials(project.project_id)
+        : [];
+      // 重新打开项目：回读本人绑定作品的最新不可变修订（只读既有 WorkRevision 真源）。
+      let restoredWork: { workId:string; revisionId:string; revisionNo:number; title:string; status:string; beats:Beat[]; revisions:StudioRevisionView[] } | null = null;
+      try {
+        const worksResponse = await apiFetch(`/api/studio/works?project_id=${encodeURIComponent(project.project_id)}`, { cache: "no-store" });
+        const worksBody = await worksResponse.json() as { ok?: boolean; works?: Array<{ work_id?: string; title?: string; status?: string }> };
+        const projectWork = worksResponse.ok && worksBody.ok === true && Array.isArray(worksBody.works) ? worksBody.works[0] : null;
+        if (projectWork?.work_id) {
+          const revResponse = await apiFetch(`/api/studio/works/${encodeURIComponent(projectWork.work_id)}/revisions`, { cache: "no-store" });
+          const revBody = await revResponse.json() as { ok?: boolean; revisions?: StudioRevisionView[] };
+          if (revResponse.ok && revBody.ok === true && Array.isArray(revBody.revisions) && revBody.revisions.length) {
+            const latest = revBody.revisions[revBody.revisions.length - 1];
+            restoredWork = {
+              workId: projectWork.work_id,
+              revisionId: latest.revisionId,
+              revisionNo: latest.revisionNo,
+              title: latest.title || projectWork.title || "",
+              status: latest.status || projectWork.status || "draft",
+              beats: Array.isArray(latest.beats) ? latest.beats as Beat[] : [],
+              revisions: revBody.revisions,
+            };
+          }
+        }
+      } catch { /* 作品回读失败不阻断研究任务恢复；不伪造任何修订。 */ }
+      if (restoredWork) {
+        setWorkTitle(restoredWork.title);
+        setBeats(restoredWork.beats.length ? restoredWork.beats : null);
+        setRevisionList(restoredWork.revisions);
+        setRevisionError(null);
+        setSavedWork({
+          workId: restoredWork.workId,
+          revisionId: restoredWork.revisionId,
+          revisionNo: restoredWork.revisionNo,
+          snapshot: JSON.stringify({ title: restoredWork.title, content: { brief: "", plan: null, beats: restoredWork.beats } }),
+        });
+        if (restoredWork.status === "submitted") setSubmitted(true);
+        setStagePinned(true);
+        setStage(3);
+      }
       if (restored) {
         lastTaskIdRef.current=restored.taskId;
         setCurrentResearch({taskId:restored.taskId,status:restored.status,materialsPending:restored.materialsPending});
@@ -363,7 +503,10 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           judgement: restored.decision?.mohenLine ?? "已恢复这份研究任务的原始问题。历史材料尚未通过当前读取复核，不能直接作为合格知识使用。",
           ...(restored.decision
             ? { materials: restored.decision.materials, gaps: restored.decision.gaps, clarify: restored.decision.clarifyQuestion }
-            : { gaps: ["需要重新核对来源、权利和独立知识资格"] }),
+            : {
+                ...(restoredMaterials.length ? { materials: restoredMaterials } : {}),
+                gaps: ["需要重新核对来源、权利和独立知识资格"],
+              }),
           taskRef: restored.taskId,
         });
         setProduction(priorProduction);
@@ -410,7 +553,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [submitErr, setSubmitErr] = useState(false);
   const submitLock = useRef(false);
   const creationRequests = useRef(new Map<string, string>());
-  const [savedWork, setSavedWork] = useState<{ workId: string; revisionId: string; snapshot: string } | null>(null);
+  const [savedWork, setSavedWork] = useState<{ workId: string; revisionId: string; revisionNo?: number; snapshot: string } | null>(null);
   const [submitted, setSubmitted] = useState(false);
   // §11.5.11.3 B.7：U1 只由用户显式「接受当前证据边界并进入认识」确认；生成方案不再是 U1。
   const [evidenceAccepted, setEvidenceAccepted] = useState(false);
@@ -506,6 +649,19 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   }, [sourceTaskId, currentResearch?.status]);
 
   const [sourceAcquisition, setSourceAcquisition] = useState<{taskId:string; busy:boolean; message:string; originalId?:string} | null>(null);
+  async function loadProjectMaterials(taskProjectId: string): Promise<AgentDecision["materials"]> {
+    if (!taskProjectId) return [];
+    try {
+      const response = await apiFetch("/api/studio/research-read", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ project_id: taskProjectId }),
+      });
+      const body = await response.json() as { ok?: boolean; materials?: AgentDecision["materials"] };
+      return response.ok && body.ok === true && Array.isArray(body.materials) ? body.materials : [];
+    } catch {
+      return [];
+    }
+  }
   async function acquireSource(taskId: string) {
     setSourceAcquisition({taskId, busy:true, message:"正在核验许可并保存原件…"});
     try {
@@ -532,6 +688,12 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setSourceAcquisition({taskId, busy:false, originalId, message:originalId
         ? "原件已私有保存，来源登记已回读。"
         : reasons[body.reason] ?? "暂时无法确认保存，可重试同一来源。"});
+      if (originalId && projectId) {
+        const projectMaterials = await loadProjectMaterials(projectId);
+        if (projectMaterials.length > 0) {
+          setDelegation((previous) => previous ? { ...previous, materials: projectMaterials } : previous);
+        }
+      }
     } catch {
       setSourceAcquisition({taskId, busy:false, message:"暂时无法确认保存，可重试同一来源。"});
     }
@@ -729,17 +891,21 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     return () => controller.abort();
   }, [savedWork?.workId]);
 
-  // S-04：版本历史 / 正文编辑 / 恢复（Demo 投影；Live 属 H-08 专业 HOLD）。
+  // S-04 / H-08：版本历史 / 局部改稿 / 恢复——真实页面统一走既有 WorkRevision 真源与 CAS 合同。
   const [revisionList, setRevisionList] = useState<StudioRevisionView[] | null>(null);
   const [revisionError, setRevisionError] = useState<string | null>(null);
   const [editBody, setEditBody] = useState("");
   const [editBusy, setEditBusy] = useState(false);
   const [restoreMsg, setRestoreMsg] = useState<string | null>(null);
   const [diffBaseNo, setDiffBaseNo] = useState<number | null>(null);
+  // Live 局部改稿：对当前精确修订逐段编辑（title / narration / visual），改动即新不可变修订（CAS）。
+  const [editBeatIndex, setEditBeatIndex] = useState(0);
+  const [editBeatTitle, setEditBeatTitle] = useState("");
+  const [editBeatNarration, setEditBeatNarration] = useState("");
+  const [editBeatVisual, setEditBeatVisual] = useState("");
 
   useEffect(() => {
     if (!savedWork) { setRevisionList(null); setRevisionError(null); setEditBody(""); setDiffBaseNo(null); return; }
-    if (!demo) { setRevisionList(null); setRevisionError("真实修订历史读取/恢复属 H-08 专业 HOLD，本工作面未授权变更。"); return; }
     const controller = new AbortController();
     void (async () => {
       try {
@@ -757,14 +923,33 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     return () => controller.abort();
   }, [savedWork?.workId, savedWork?.revisionId, demo, apiFetch]);
 
-  async function reloadRevisions(workId: string) {
+  useEffect(() => {
+    if (!savedWork || demo) return;
+    const list = beats ?? [];
+    if (!list.length) return;
+    const idx = Math.min(editBeatIndex, list.length - 1);
+    const beat = list[idx];
+    if (!beat) return;
+    setEditBeatIndex(idx);
+    setEditBeatTitle(typeof beat.title === "string" ? beat.title : "");
+    setEditBeatNarration(typeof beat.narration === "string" ? beat.narration : "");
+    setEditBeatVisual(typeof beat.visual === "string" ? beat.visual : "");
+  }, [savedWork?.revisionId, beats, editBeatIndex, savedWork, demo]);
+
+  async function reloadRevisions(workId: string): Promise<StudioRevisionView[] | null> {
     const response = await apiFetch(`/api/studio/works/${encodeURIComponent(workId)}/revisions`, { cache: "no-store" });
     const body = await response.json() as { ok?: boolean; revisions?: StudioRevisionView[] };
     if (response.ok && body.ok === true && Array.isArray(body.revisions)) {
       setRevisionList(body.revisions);
       const current = body.revisions[body.revisions.length - 1];
       if (current) setEditBody(current.bodyText);
+      return body.revisions;
     }
+    return null;
+  }
+
+  function liveSnapshotFor(nextBeats: Beat[], title: string): string {
+    return JSON.stringify({ title, content: { brief: adoptedBrief, plan: adoptedDefinition, beats: nextBeats } });
   }
 
   async function saveNewRevision() {
@@ -772,17 +957,62 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setEditBusy(true);
     setRestoreMsg(null);
     try {
-      const res = await apiFetch(`/api/studio/works/${encodeURIComponent(savedWork.workId)}/revisions`, {
+      if (demo) {
+        const res = await apiFetch(`/api/studio/works/${encodeURIComponent(savedWork.workId)}/revisions`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ body_text: editBody }),
+        });
+        const body = await res.json() as { ok?: boolean; revisionId?: string; revisionNo?: number };
+        if (body.ok !== true || typeof body.revisionId !== "string" || !body.revisionId) throw new Error();
+        setSavedWork((prev) => (prev ? { ...prev, revisionId: body.revisionId as string, revisionNo: body.revisionNo } : prev));
+        setRestoreMsg(`已保存第 ${body.revisionNo} 版（旧正文不可覆盖）。`);
+        await reloadRevisions(savedWork.workId);
+        return;
+      }
+      const list = beats ?? [];
+      const old = list[editBeatIndex];
+      if (!old) throw new Error("beat_required");
+      const patch: Record<string, string> = {};
+      const nextTitle = editBeatTitle.trim();
+      const nextNarration = editBeatNarration.trim();
+      const nextVisual = editBeatVisual.trim();
+      if (nextTitle && nextTitle !== (old.title ?? "")) patch.title = nextTitle;
+      if (nextNarration && nextNarration !== (old.narration ?? "")) patch.narration = nextNarration;
+      if (nextVisual && nextVisual !== (old.visual ?? "")) patch.visual = nextVisual;
+      if (Object.keys(patch).length === 0) {
+        setRestoreMsg("没有检测到改动；原修订保持不变。");
+        return;
+      }
+      const expected = savedWork.revisionNo ?? revisionList?.[revisionList.length - 1]?.revisionNo ?? 1;
+      const res = await apiFetch(`/api/studio/works/${encodeURIComponent(savedWork.workId)}/rewrite-beat`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ body_text: editBody }),
+        body: JSON.stringify({ expected_revision_no: expected, beat_diff: [{ index: editBeatIndex, patch }] }),
       });
-      const body = await res.json() as { ok?: boolean; revisionId?: string; revisionNo?: number };
-      if (body.ok !== true || typeof body.revisionId !== "string" || !body.revisionId) throw new Error();
-      setSavedWork((prev) => (prev ? { ...prev, revisionId: body.revisionId as string } : prev));
-      setRestoreMsg(`已保存第 ${body.revisionNo} 版（旧正文不可覆盖）。`);
+      const body = await res.json() as { ok?: boolean; revision_id?: string; revision_no?: number; reason?: string };
+      if (res.status === 409 || body.reason === "version_conflict") {
+        setRestoreMsg(`版本冲突：服务上已是第 ${body.revision_no ?? "更新"} 版，未覆盖任何内容；请核对最新修订后再修改。`);
+        await reloadRevisions(savedWork.workId);
+        return;
+      }
+      if (!res.ok || body.ok !== true || typeof body.revision_id !== "string" || !body.revision_id) {
+        setRestoreMsg(body.reason === "invalid_beat_diff" ? "改动不合法（标题/旁白不能为空），未创建新修订。" : "保存新修订失败，原修订已保留。");
+        return;
+      }
+      const nextBeats = list.map((beat, index) => (index === editBeatIndex ? { ...beat, ...patch } : beat));
+      const title = workTitle.trim() || revisionList?.[revisionList.length - 1]?.title || "";
+      setBeats(nextBeats);
+      setSavedWork((prev) => (prev ? {
+        ...prev,
+        revisionId: body.revision_id as string,
+        revisionNo: body.revision_no,
+        snapshot: liveSnapshotFor(nextBeats, title),
+      } : prev));
+      setVersionConfirmed(false);
       await reloadRevisions(savedWork.workId);
-    } catch { setRestoreMsg("保存新版本失败，原修订已保留。"); }
+      setRestoreMsg(`已保存为第 ${body.revision_no} 版不可变修订（历史修订未覆盖）；请在创作阶段重新确认此版本后再提交。`);
+    } catch { setRestoreMsg(demo ? "保存新版本失败，原修订已保留。" : "保存新修订失败，原修订已保留。"); }
     finally { setEditBusy(false); }
   }
 
@@ -793,12 +1023,48 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       const res = await apiFetch(`/api/studio/works/${encodeURIComponent(savedWork.workId)}/restore`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ revision_id: revisionId }),
+        body: JSON.stringify(demo
+          ? { revision_id: revisionId }
+          : {
+              source_revision_id: revisionId,
+              expected_revision_no: revisionList?.[revisionList.length - 1]?.revisionNo,
+              operation_id: crypto.randomUUID(),
+            }),
       });
-      const body = await res.json() as { ok?: boolean; revisionId?: string; revisionNo?: number };
-      if (body.ok !== true || typeof body.revisionId !== "string" || !body.revisionId) throw new Error();
-      setSavedWork((prev) => (prev ? { ...prev, revisionId: body.revisionId as string } : prev));
-      setRestoreMsg(`已恢复到新修订 ${body.revisionNo}（历史正文未覆盖）。`);
+      const body = await res.json() as { ok?: boolean; revisionId?: string; revisionNo?: number; revision_id?: string; revision_no?: number; reason?: string };
+      if (res.status === 409 || body.reason === "version_conflict") {
+        setRestoreMsg(`版本冲突：服务上已是第 ${body.revision_no ?? "更新"} 版，未恢复；已刷新最新修订列表。`);
+        await reloadRevisions(savedWork.workId);
+        return;
+      }
+      if (body.ok !== true) throw new Error(body.reason ?? "restore_failed");
+      if (demo) {
+        if (typeof body.revisionId !== "string" || !body.revisionId) throw new Error();
+        setSavedWork((prev) => (prev ? { ...prev, revisionId: body.revisionId as string, revisionNo: body.revisionNo } : prev));
+        setRestoreMsg(`已恢复到新修订 ${body.revisionNo}（历史正文未覆盖）。`);
+        await reloadRevisions(savedWork.workId);
+        return;
+      }
+      const newRevisionId = body.revision_id;
+      const newRevisionNo = body.revision_no;
+      if (typeof newRevisionId !== "string" || !newRevisionId) throw new Error();
+      const sourceRevision = revisionList?.find((item) => item.revisionId === revisionId);
+      if (Array.isArray(sourceRevision?.beats)) {
+        const restoredBeats = sourceRevision.beats as Beat[];
+        const title = sourceRevision.title || workTitle.trim();
+        setBeats(restoredBeats);
+        if (!workTitle.trim() && sourceRevision.title) setWorkTitle(sourceRevision.title);
+        setSavedWork((prev) => (prev ? {
+          ...prev,
+          revisionId: newRevisionId,
+          revisionNo: newRevisionNo,
+          snapshot: liveSnapshotFor(restoredBeats, title),
+        } : prev));
+      } else {
+        setSavedWork((prev) => (prev ? { ...prev, revisionId: newRevisionId, revisionNo: newRevisionNo } : prev));
+      }
+      setVersionConfirmed(false);
+      setRestoreMsg(`已基于指定历史版本创建新修订 ${newRevisionNo}（不覆盖历史）；请在创作阶段重新确认此版本后再提交。`);
       await reloadRevisions(savedWork.workId);
     } catch { setRestoreMsg("恢复失败，原修订未受影响。"); }
   }
@@ -1066,7 +1332,9 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   // 委托原话来自当前研究委托回执（E-06：不存在第二消息线程）。
   const lastUserBrief = delegation?.brief || undefined;
 
-  const canGeneratePlans = currentResearch?.status === "done" && !currentResearch.materialsPending && Boolean(lastUserBrief);
+  // 任务完成即可进入认识阶段：材料待核验只作为如实提示，不冒充已签发事实。
+  // 外部处理仍由服务端逐请求核验已绑定来源、权利与委托（未保存原件会明确拒绝）。
+  const canGeneratePlans = currentResearch?.status === "done" && Boolean(lastUserBrief);
   const hasWorkDraft = Boolean(selectedPlan && adoptedPlanId && beats?.length);
 
   async function authorizeExternal(): Promise<string | null> {
@@ -1263,7 +1531,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       const created = (await createRes.json()) as { ok?: boolean; work_id?: string; revision_id?: string };
       if (created.ok !== true || typeof created.work_id !== "string" || !created.work_id ||
           typeof created.revision_id !== "string" || !created.revision_id) throw new Error("creation_not_acknowledged");
-      let saved = { workId: created.work_id, revisionId: created.revision_id, snapshot };
+      let saved: { workId: string; revisionId: string; revisionNo?: number; snapshot: string } = { workId: created.work_id, revisionId: created.revision_id, snapshot };
       setSavedWork(saved);
 
       const revisionRes = await apiFetch(`/api/studio/works/${encodeURIComponent(saved.workId)}/revisions`, {
@@ -1279,7 +1547,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       const revision = await revisionRes.json() as { ok?: boolean; revisionId?: string; revisionNo?: number };
       if (revision.ok !== true || typeof revision.revisionId !== "string" || !revision.revisionId ||
           revision.revisionNo !== 2) throw new Error("revision_not_acknowledged");
-      saved = { ...saved, revisionId: revision.revisionId };
+      saved = { ...saved, revisionId: revision.revisionId, revisionNo: revision.revisionNo };
       setSavedWork(saved);
       setVersionConfirmed(true);
       if (demo) setDemoStudioGateMarks({ versionConfirmed: true });
@@ -1325,7 +1593,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ revision_id: savedWork.revisionId }),
       });
-      if (!res.ok) throw new Error("submission_unavailable");
+      if (!res.ok) {
+        const failure = await res.json().catch(() => null) as { reason?: string; detail?: string } | null;
+        const detail = typeof failure?.detail === "string" && /^[a-z0-9_]{1,64}$/.test(failure.detail) ? failure.detail : "";
+        throw new Error(detail ? `qualification:${detail}` : "submission_unavailable");
+      }
       const result = await res.json() as { ok?: boolean; work_id?: string; revision_id?: string; status?: string };
       if (result.ok !== true || result.work_id !== savedWork.workId ||
           result.revision_id !== savedWork.revisionId || result.status !== "submitted") throw new Error("submission_not_acknowledged");
@@ -1334,8 +1606,27 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setSubmitErr(false);
       setSubmitted(true);
       if (demo) setDemoStudioGateMarks({});
-    } catch {
-      setSubmitMsg("投稿暂未成功，已确认的作品修订已保留，可以重试。");
+    } catch (error) {
+      const code = error instanceof Error ? error.message : "";
+      const detailKey = code.startsWith("qualification:") ? code.slice("qualification:".length) : "";
+      const detailText: Record<string, string> = {
+        production_run_required: "这个项目尚未完成正式生产（D00—D05）与独立门签发，暂不能投稿",
+        g4_dependency_required: "项目缺少当前有效的独立 G4 审查签发，暂不能投稿",
+        qualified_projection_required: "项目缺少当前有效的合格投影（G5），暂不能投稿",
+        verified_original_required: "项目缺少已核验的正式原件，暂不能投稿",
+        work_project_binding_required: "作品未绑定项目，暂不能投稿",
+        plan_project_binding_required: "导演方案与项目不一致，暂不能投稿",
+        plan_artifact_revision_unavailable: "无法确认导演方案的正式指纹，暂不能投稿",
+        work_artifact_revision_unavailable: "无法确认此修订的正式指纹，暂不能投稿",
+        machine_signing_isolation_required: "当前环境未启用独立机器签发，暂不能投稿",
+        content_hash_invalid: "修订内容指纹缺失，暂不能投稿",
+        revision_content_unreadable: "修订内容无法读取，暂不能投稿",
+        revision_not_found: "找不到该修订，暂不能投稿",
+        revision_id_invalid: "修订标识无效，暂不能投稿",
+      };
+      const gateRelated = detailKey.startsWith("gate_review") || detailKey === "gate_audit_not_found_after_signing";
+      const hint = detailText[detailKey] ?? (gateRelated ? "独立门复核尚未通过，暂不能投稿" : "投稿资格核验未通过，暂不能投稿");
+      setSubmitMsg(detailKey ? `投稿暂未成功：${hint}。已确认的作品修订已保留。` : "投稿暂未成功，已确认的作品修订已保留，可以重试。");
       setSubmitErr(true);
     } finally {
       submitLock.current = false;
@@ -1637,6 +1928,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           {nextGate.status === "rejected" ? nextGate.returnHint : nextGate.confirmHint}
         </p>
       )}
+      {resumeNotice && <p role="status" className="studio__drawer-note">{resumeNotice}</p>}
 
       <main
         id="studioStageRoot"
@@ -1809,7 +2101,6 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           )}
 
           {projectError&&<p role="alert" className="studio__error">{projectError}</p>}
-          {resumeNotice&&<p role="status" className="studio__drawer-note">{resumeNotice}</p>}
 
           <div className="studio__thread">
             {!delegation && (
@@ -1899,7 +2190,9 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                   : evidenceAccepted
                     ? "已接受当前证据边界，可进入认识"
                     : canGeneratePlans
-                      ? "当前证据是否足以进入认识，由你判断"
+                      ? currentResearch?.materialsPending
+                        ? "材料仍待核验；接受当前证据边界或补充真实原件"
+                        : "当前证据是否足以进入认识，由你判断"
                       : "研究材料尚未就绪，不能接受证据边界"}
               </strong>
               <span>
@@ -2230,7 +2523,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                 {currentResearch?.status === "hold"
                   ? "这份研究仍在暂停。继续原委托并取得研究结果后，才能生成导演方案。"
                   : currentResearch?.materialsPending
-                    ? "来源和材料核验后，可以生成导演方案。"
+                    ? "材料仍待核验：可先回研究阶段选择并保存真实原件；也可先按当前证据边界生成方案（候选不等于史实）。"
                     : "研究完成后，可以在这里生成并比较两种导演方案。"}
               </div>
             )}
@@ -2613,6 +2906,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                   );
                 })()}
 
+                {demo ? (
                 <div className="studio__panel studio__edit">
                   <h3>编辑正文并保存新版本</h3>
                   <textarea
@@ -2628,6 +2922,57 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                     </button>
                   </div>
                 </div>
+                ) : (
+                <div className="studio__panel studio__edit">
+                  <h3>局部改稿并保存为新修订</h3>
+                  {(!beats || beats.length === 0) ? (
+                    <p className="studio__drawer-note">当前修订没有可逐段编辑的分镜；未创建任何新修订。</p>
+                  ) : (
+                    <>
+                      <label htmlFor="studioEditBeat">修改哪一段</label>
+                      <select
+                        id="studioEditBeat"
+                        value={Math.min(editBeatIndex, beats.length - 1)}
+                        onChange={(e) => setEditBeatIndex(Number(e.target.value))}
+                      >
+                        {beats.map((beat, index) => (
+                          <option key={index} value={index}>第 {index + 1} 段：{beat.title || "未命名"}</option>
+                        ))}
+                      </select>
+                      <label htmlFor="studioEditBeatTitle">段落标题</label>
+                      <input
+                        id="studioEditBeatTitle"
+                        value={editBeatTitle}
+                        onChange={(e) => setEditBeatTitle(e.target.value)}
+                      />
+                      <label htmlFor="studioEditBeatNarration">旁白文字</label>
+                      <textarea
+                        id="studioEditBeatNarration"
+                        className="studio__edit-area"
+                        value={editBeatNarration}
+                        onChange={(e) => setEditBeatNarration(e.target.value)}
+                        rows={5}
+                      />
+                      <label htmlFor="studioEditBeatVisual">画面描述</label>
+                      <textarea
+                        id="studioEditBeatVisual"
+                        className="studio__edit-area"
+                        value={editBeatVisual}
+                        onChange={(e) => setEditBeatVisual(e.target.value)}
+                        rows={3}
+                      />
+                      <div className="studio__rev-actions">
+                        <button type="button" className="studio__ghost-btn" disabled={editBusy} onClick={saveNewRevision}>
+                          {editBusy ? "保存中…" : "保存为新修订"}
+                        </button>
+                      </div>
+                      <p className="studio__drawer-note">
+                        改动只生成新的不可变修订（CAS 校验当前版本）；历史修订不被覆盖，需重新确认精确版本后再提交。
+                      </p>
+                    </>
+                  )}
+                </div>
+                )}
                 {restoreMsg && <p className="studio__gap" role="status">{restoreMsg}</p>}
               </>
             )}

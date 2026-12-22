@@ -19,6 +19,7 @@ import {
   type LiveTaskEventsPayload,
   type LiveTaskStatusPayload,
 } from "./live-task";
+import { publishHostTaskSync } from "./host-task-sync";
 
 export type LiveTaskPhase = "idle" | "preview" | "sending" | "polling" | "settled" | "error";
 
@@ -56,8 +57,13 @@ export interface LiveTaskStoreOptions {
   uuid?: () => string;
   /** 轮询间隔（毫秒）；<= 0 时不自动轮询（仅手动/恢复刷新）。 */
   pollIntervalMs?: number;
-  /** 单次请求超时（毫秒）；超时按「结果未知」处理，不自动重发。 */
+  /** 常规请求超时（毫秒）；状态/事件/项目入口等短请求。 */
   requestTimeoutMs?: number;
+  /**
+   * 研究委托创建请求超时（毫秒）。既有 M5 研究任务在该 Route 内同步执行模型理解与检索，
+   * 生产实测单次可达数十秒；沿用 20s 会把已完成任务误报为「结果未知」并丢失回执。
+   */
+  createTimeoutMs?: number;
   now?: () => string;
 }
 
@@ -97,12 +103,15 @@ export function createLiveTaskStore(options: LiveTaskStoreOptions = {}): LiveTas
     options.fetchImpl ?? ((input, init) => globalThis.fetch(input, init));
   const uuid = options.uuid ?? newLiveIdempotencyKey;
   const pollIntervalMs = options.pollIntervalMs ?? 2500;
-  const requestTimeoutMs = options.requestTimeoutMs ?? 20000;
+  const requestTimeoutMs = options.requestTimeoutMs ?? 30000;
+  const createTimeoutMs = options.createTimeoutMs ?? 150000;
   const now = options.now ?? (() => new Date().toISOString());
 
   let snapshot: LiveTaskSnapshot = { ...IDLE_SNAPSHOT };
   let pending: PendingDelegation | null = null;
   let taskSurface: WorkfaceId = "studio";
+  /** 当前跟踪任务所属的本人项目（仅用于工作面情境同步；不作为授权依据）。 */
+  let lastProjectId: string | null = null;
   let timer: ReturnType<typeof setInterval> | null = null;
   let disposed = false;
   let refreshing = false;
@@ -137,10 +146,11 @@ export function createLiveTaskStore(options: LiveTaskStoreOptions = {}): LiveTas
   async function requestJson(
     input: string,
     init?: RequestInit,
+    timeoutMs: number = requestTimeoutMs,
   ): Promise<{ ok: boolean; status: number; body: unknown } | { unknown: true }> {
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timeout = controller && requestTimeoutMs > 0
-      ? setTimeout(() => controller.abort(), requestTimeoutMs)
+    const timeout = controller && timeoutMs > 0
+      ? setTimeout(() => controller.abort(), timeoutMs)
       : null;
     try {
       const response = await fetchImpl(input, {
@@ -248,6 +258,16 @@ export function createLiveTaskStore(options: LiveTaskStoreOptions = {}): LiveTas
         error: null,
         lastReadAt: now(),
       });
+      if (terminal) {
+        publishHostTaskSync({
+          surface: taskSurface,
+          taskId,
+          projectId: lastProjectId,
+          text: "",
+          state: "settled",
+          receiptState: derived.receipt.state,
+        });
+      }
     } finally {
       refreshing = false;
     }
@@ -324,7 +344,7 @@ export function createLiveTaskStore(options: LiveTaskStoreOptions = {}): LiveTas
         if ("unknown" in projectResult) {
           emit({
             phase: "error",
-            error: "提交结果未知（网络中断或超时）。再次确认会沿用同一委托标识核对，不会重复创建项目、任务或计费。",
+            error: "提交结果未知（网络中断或超时）。再次确认会沿用同一委托标识核对，不会重复创建任务或计费（也不会重复创建项目）。",
           });
           return { ok: false, reason: "unknown_commit" };
         }
@@ -336,8 +356,7 @@ export function createLiveTaskStore(options: LiveTaskStoreOptions = {}): LiveTas
           ? (projectResult.body as { ok?: unknown; reason?: unknown; project?: { project_id?: unknown } })
           : null;
         const createdId = projectBodyResp?.project?.project_id;
-        if (!projectResult.ok || projectBodyResp?.ok !== true || typeof createdId !== "string" || !isLiveUuid(createdId)) {
-          const reason = typeof projectBodyResp?.reason === "string" ? projectBodyResp.reason : "";
+        if (!projectResult.ok || projectBodyResp?.ok !== true || typeof createdId !== "string" || !isLiveUuid(createdId)) {          const reason = typeof projectBodyResp?.reason === "string" ? projectBodyResp.reason : "";
           const known = LIVE_ERROR_TEXT[reason];
           if (known || (projectResult.status >= 400 && projectResult.status < 500)) {
             clearPending();
@@ -350,7 +369,7 @@ export function createLiveTaskStore(options: LiveTaskStoreOptions = {}): LiveTas
           }
           emit({
             phase: "error",
-            error: "提交结果未知（服务暂不可用）。再次确认会沿用同一标识核对，不会重复创建项目、任务或计费。",
+            error: "提交结果未知（服务暂不可用）。再次确认会沿用同一标识核对，不会重复创建任务或计费（也不会重复创建项目）。",
           });
           return { ok: false, reason: "project_create_unknown" };
         }
@@ -367,11 +386,11 @@ export function createLiveTaskStore(options: LiveTaskStoreOptions = {}): LiveTas
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json" },
         body: JSON.stringify(body),
-      });
+      }, createTimeoutMs);
       if ("unknown" in createResult) {
         emit({
           phase: "error",
-          error: "提交结果未知（网络中断或超时）。再次确认会用同一委托标识查询/核对既有任务，不会重复创建任务或计费。",
+          error: "提交结果未知（网络中断、超时或服务暂不可用）。原委托未丢失：再次点击「确认执行」会用同一委托标识向服务核对，不会重复创建任务或计费（也不会重复创建项目）。",
         });
         return { ok: false, reason: "unknown_commit" };
       }
@@ -387,6 +406,7 @@ export function createLiveTaskStore(options: LiveTaskStoreOptions = {}): LiveTas
         clearPending();
         stopPolling();
         taskSurface = current.surface;
+        lastProjectId = projectId;
         emit({
           pendingProposal: null,
           taskId,
@@ -394,6 +414,13 @@ export function createLiveTaskStore(options: LiveTaskStoreOptions = {}): LiveTas
           messages: [],
           phase: "polling",
           error: null,
+        });
+        publishHostTaskSync({
+          surface: current.surface,
+          taskId,
+          projectId,
+          text: current.text,
+          state: "created",
         });
         await refresh();
         ensurePolling();
@@ -412,13 +439,13 @@ export function createLiveTaskStore(options: LiveTaskStoreOptions = {}): LiveTas
       }
       emit({
         phase: "error",
-        error: "提交结果未知（服务暂不可用）。再次确认会用同一委托标识核对，不会重复创建任务或计费。",
+        error: "提交结果未知（服务暂不可用）。原委托未丢失：再次点击「确认执行」会用同一委托标识向服务核对，不会重复创建任务或计费（也不会重复创建项目）。",
       });
       return { ok: false, reason: "unknown_commit" };
     } catch {
       emit({
         phase: "error",
-        error: "提交结果未知。再次确认会用同一委托标识核对，不会重复创建任务或计费。",
+        error: "提交结果未知。原委托未丢失：再次点击「确认执行」会用同一委托标识向服务核对，不会重复创建任务或计费（也不会重复创建项目）。",
       });
       return { ok: false, reason: "unknown_commit" };
     } finally {

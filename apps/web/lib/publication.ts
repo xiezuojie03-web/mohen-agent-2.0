@@ -142,7 +142,7 @@ export async function createWork(title: string, creator: string, ownerUserId: st
 
 export type SubmissionResult =
   | { ok: true; work_id: string; revision_id: string; status: "submitted"; formal?: true }
-  | { ok: false; reason: "revision_required" | "revision_not_submittable" | "knowledge_not_qualified" | "rights_not_allowed" | "not_latest_revision" | "submission_unavailable" | "qualification_unavailable" };
+  | { ok: false; reason: "revision_required" | "revision_not_submittable" | "knowledge_not_qualified" | "rights_not_allowed" | "not_latest_revision" | "submission_unavailable" | "qualification_unavailable"; detail?: string };
 
 /** Submit a specific saved revision; legacy callers resolve the latest revision once.
  *  Formal objects (studio envelope → authoritative body) travel the ST-08 snapshot chain. */
@@ -164,7 +164,7 @@ export async function submitWork(
   // plan G5 + work envelope + work revision G5) before any submission snapshot.
   // Legacy revisions pass through unchanged; a missing prerequisite fails closed.
   const qualification = await ensureStudioWorkQualification(rid);
-  if (!qualification.ok) return { ok: false, reason: "qualification_unavailable" };
+  if (!qualification.ok) return { ok: false, reason: "qualification_unavailable", detail: qualification.reason };
 
   // Formal chain: the exact revision has a studio envelope bound to the
   // authoritative body. Freeze an immutable ST-08 submission snapshot.
@@ -589,10 +589,11 @@ export function getLatestRevision(workId: string) {
 }
 
 /** 列出当前用户的作品（含最新修订号/修订 ID/状态），供 Studio 作品列表与 Personal 札记选择。
- *  ownerUserId 为空时仅返回无主数据（兼容旧数据）。 */
-export function listWorks(ownerUserId: string) {
+ *  ownerUserId 为空时仅返回无主数据（兼容旧数据）。projectId 可选：仅返回该本人项目绑定的作品。 */
+export function listWorks(ownerUserId: string, projectId?: string) {
   return queryRows(
     `select w.work_id::text as work_id, w.title as title, w.creator as creator,
+            w.project_id::text as project_id,
             coalesce(max(r.revision_no), 0)::text as revision_no,
             (select r2.revision_id::text from publication.work_revisions r2
               where r2.work_id = w.work_id order by r2.revision_no desc limit 1) as revision_id,
@@ -601,9 +602,10 @@ export function listWorks(ownerUserId: string) {
      from publication.works w
      left join publication.work_revisions r on r.work_id = w.work_id
      where w.owner_user_id = :'owner'
-     group by w.work_id, w.title, w.creator
+       ${projectId ? "and w.project_id = :'project'::uuid" : ""}
+     group by w.work_id, w.title, w.creator, w.project_id
      order by w.created_at desc`,
-    { owner: ownerUserId }
+    projectId ? { owner: ownerUserId, project: projectId } : { owner: ownerUserId }
   );
 }
 

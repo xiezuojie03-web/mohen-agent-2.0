@@ -18,7 +18,7 @@ beforeEach(() => {
 
 it("fails closed when the studio qualification chain is unavailable", async () => {
   qual.ensureStudioWorkQualification.mockResolvedValueOnce({ ok: false, reason: "machine_signing_isolation_required" });
-  expect(await submitWork(work, revision)).toEqual({ ok: false, reason: "qualification_unavailable" });
+  expect(await submitWork(work, revision)).toEqual({ ok: false, reason: "qualification_unavailable", detail: "machine_signing_isolation_required" });
   expect(db.queryRows).not.toHaveBeenCalled();
 });
 

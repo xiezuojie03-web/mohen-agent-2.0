@@ -89,3 +89,45 @@ describe("零成本 D00 接收的预留对账",()=>{
     expect(result).toEqual({ok:false,reason:"production_reservation_reconciliation_required"});
   });
 });
+
+describe("登记任何运行之前被拒的预留对账",()=>{
+  function backendBeforeRun({refused,settled}:{refused:boolean;settled:boolean}){
+    queryRows.mockImplementation(async(sql:string)=>{
+      if(sql.includes("from public.study_asset_receipts")){
+        if(sql.includes("status = 'settled'"))return settled?[{1:1}]:[];
+        if(sql.includes("status = 'hold'"))return refused?[{1:1}]:[];
+        return [];
+      }
+      if(sql.includes("update public.research_tasks"))return [{task_id:taskId}];
+      throw Error("UNEXPECTED_SQL "+sql.slice(0,80));
+    });
+  }
+
+  it("无 run 绑定但存在未绑定 run_id 的 hold 回执时释放，并标记 rejected_before_run_registration",async()=>{
+    backendBeforeRun({refused:true,settled:false});
+    const result=await reconcileUnclaimedProduction(taskId,saved(0,{production_run_id:undefined}));
+    expect(result.ok).toBe(true);
+    if(!result.ok)return;
+    const checkpoint=result.checkpoint as Record<string,unknown>;
+    expect(checkpoint.productionReservation).toBeUndefined();
+    expect(checkpoint.reserved).toBe(0);
+    const receipt=writeReceipt.mock.calls[0][0] as {status:string;payload:Record<string,unknown>};
+    expect(receipt.status).toBe("hold");
+    expect(receipt.payload.run_id).toBeNull();
+    expect(receipt.payload.reconciliation).toBe("rejected_before_run_registration");
+  });
+
+  it("无 run 绑定且没有拒绝回执时仍拒绝释放",async()=>{
+    backendBeforeRun({refused:false,settled:false});
+    const result=await reconcileUnclaimedProduction(taskId,saved(0,{production_run_id:undefined}));
+    expect(result).toEqual({ok:false,reason:"production_reservation_reconciliation_required"});
+    expect(writeReceipt).not.toHaveBeenCalled();
+  });
+
+  it("无 run 绑定但同 invocation 已 settled 时拒绝释放",async()=>{
+    backendBeforeRun({refused:true,settled:true});
+    const result=await reconcileUnclaimedProduction(taskId,saved(0,{production_run_id:undefined}));
+    expect(result).toEqual({ok:false,reason:"production_reservation_reconciliation_required"});
+    expect(writeReceipt).not.toHaveBeenCalled();
+  });
+});
