@@ -1,0 +1,142 @@
+{
+ "at": "2026-12-22T10:44:30.799Z",
+ "work": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+ "revision": "98030499-0a89-4176-b0a2-091b815543a8",
+ "checks": {
+  "before": {
+   "status": 200,
+   "body": {
+    "ok": true,
+    "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+    "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+    "playhead": 0,
+    "chapter_ref": "0",
+    "playhead_unit": "CHAPTER_INDEX",
+    "device_scope": "default",
+    "row_version": 8,
+    "updated_at": "2026-12-22 10:43:40.979124+00"
+   },
+   "cacheControl": "private, no-store, max-age=0"
+  },
+  "opened": {
+   "chapterCount": 4,
+   "activeAtOpen": "01\n先把四条钉牢\n导演时码 00:00",
+   "selectedWorkActive": 1
+  },
+  "afterChapter3": {
+   "active": "03\n不写桥网关系的原因\n导演时码 00:23",
+   "api": {
+    "status": 200,
+    "body": {
+     "ok": true,
+     "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+     "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+     "playhead": 2,
+     "chapter_ref": "2",
+     "playhead_unit": "CHAPTER_INDEX",
+     "device_scope": "default",
+     "row_version": 10,
+     "updated_at": "2026-12-22 10:44:51.189737+00"
+    },
+    "cacheControl": "private, no-store, max-age=0"
+   },
+   "waitedMs": 7683
+  },
+  "afterReload": {
+   "active": "03\n不写桥网关系的原因\n导演时码 00:23",
+   "restoredNotice": true,
+   "noticeSnippet": "已恢复上次观看进度：第 3 章。",
+   "api": {
+    "status": 200,
+    "body": {
+     "ok": true,
+     "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+     "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+     "playhead": 2,
+     "chapter_ref": "2",
+     "playhead_unit": "CHAPTER_INDEX",
+     "device_scope": "default",
+     "row_version": 10,
+     "updated_at": "2026-12-22 10:44:51.189737+00"
+    },
+    "cacheControl": "private, no-store, max-age=0"
+   }
+  },
+  "afterSecondChange": {
+   "active": "01\n先把四条钉牢\n导演时码 00:00",
+   "api": {
+    "status": 200,
+    "body": {
+     "ok": true,
+     "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+     "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+     "playhead": 0,
+     "chapter_ref": "0",
+     "playhead_unit": "CHAPTER_INDEX",
+     "device_scope": "default",
+     "row_version": 12,
+     "updated_at": "2026-12-22 10:45:08.75945+00"
+    },
+    "cacheControl": "private, no-store, max-age=0"
+   },
+   "waitedMs": 6905
+  }
+ },
+ "posts": [
+  {
+   "status": 200,
+   "request": {
+    "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+    "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+    "chapter_ref": "0",
+    "playhead": 0,
+    "playhead_unit": "CHAPTER_INDEX",
+    "device_scope": "default"
+   },
+   "body": null
+  },
+  {
+   "status": 200,
+   "request": {
+    "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+    "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+    "chapter_ref": "2",
+    "playhead": 2,
+    "playhead_unit": "CHAPTER_INDEX",
+    "device_scope": "default"
+   },
+   "body": null
+  },
+  {
+   "status": 200,
+   "request": {
+    "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+    "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+    "chapter_ref": "2",
+    "playhead": 2,
+    "playhead_unit": "CHAPTER_INDEX",
+    "device_scope": "default"
+   },
+   "body": null
+  },
+  {
+   "status": 200,
+   "request": {
+    "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+    "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+    "chapter_ref": "0",
+    "playhead": 0,
+    "playhead_unit": "CHAPTER_INDEX",
+    "device_scope": "default"
+   },
+   "body": null
+  }
+ ],
+ "httpErrors": [
+  {
+   "m": "GET",
+   "path": "/api/personal/preferences",
+   "s": 401
+  }
+ ]
+}

@@ -1702,3 +1702,17 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
   - 资格绕道修复生产实测（`.mohen/_stc06_52_unbound_submit_probe.mjs` → `_stc06_52_unbound_submit_probe_result.json`）：对无 `director_source` 的旧版 fork 修订 `c1042bd0-a213-4305-8dd3-ffb0464a8f62` 调用 `POST /api/works/667253ab…/submit` → **409** `{ok:false,reason:"qualification_unavailable",detail:"director_source_required"}`；该修订仍 `draft`，作品无任何 `submitted` 修订。
 - 边界：未改生产 `DATABASE_URL`/环境变量/独立服务配置；生产写入仅限测试账户在测试项目 `ca12b00c…` 的作品修订（rev7—rev14，均为不可变 draft）范围；未撤回或改动既有已发布作品；未自签任何 Gate；阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`。
 - 下一动作：① 独立服务部署权到位后按恢复入口完成动态 D00→D01—D05→G0—G5→投稿→审核→发布→WATCH；② 其余 §3 可继续项：WATCH 观看进度生产正向写入与 `WatchGallery` 页面续看、C-05 收藏/札记/撤权、六工作面 Host 真实协作与 C-01—C-08、HOME/EXP 真实合格投影、Admin 四队列、Personal 面板生产正向验收、G-02、R4 辅助技术/真机/200% 缩放、Batch-20。
+
+## 2026-12-22｜STC-06 H-04 / API-081 观看进度生产正向写入与页面续看复验
+
+- 对象与范围：生产部署同 `f02ade3f`（`mohen-agent-2-0-bbfy16sip-napoles1`）；测试账户 QA `stc06.qa@mohen.test`（uid `2029d87a-8222-468e-94a2-dced6d5ed81d`）；当前生产仅有的 WATCH 合格已发布 studio 作品 `b7334ac0-aa67-46f3-ad09-763bfc17ed66` / 精确修订 `98030499-0a89-4176-b0a2-091b815543a8`（4 章）。不新建接口/迁移，不改既有历史隔离行。
+- 真实浏览器复验（Playwright/Chromium 1360×900，`/` → `/login` → `/watch?work=…&revision=…`；`.mohen/_stc06_watch_progress_prod_probe.mjs` → `.mohen/_stc06_watch_progress_prod_probe_result.json`，脱敏副本 `tasks/results/MAB/STC06_WATCH_PROGRESS_PROD_POSITIVE_VERIFY_20261222.json`）：等首屏“资格目录→进度恢复 GET→恢复完成”结束后操作（避免把生产 GET 约 3 秒的恢复响应误判成恢复失败）：
+  1. 打开作品：4 个章节按钮、当前第 01 章、作品列表选中 1 项；首屏自动保存 `POST /api/watch/sessions` 200（请求体仅 `work_id/revision_id/chapter_ref/playhead/playhead_unit/device_scope`，无 Owner 字段）。
+  2. 点击第 3 章（索引 2）：页面章节切换为“03 不写桥网关系的原因”；`GET /api/watch/sessions?work_id=…&revision_id=…&device_scope=default` 返回 `playhead:2`、`chapter_ref:"2"`、`playhead_unit:"CHAPTER_INDEX"`、`device_scope:"default"`、`row_version:10`、`Cache-Control: private, no-store, max-age=0`。
+  3. 刷新页面：恢复 GET 后界面当前章节直接为“03 不写桥网关系的原因”，页面提示“已恢复上次观看进度：第 3 章。”。
+  4. 恢复后再点击第 1 章：页面切回 01，API 返回 `playhead:0`、`chapter_ref:"0"`、`row_version:12`（继续保存推进版本）。
+  5. 控制台/网络仅见登录前 `/api/personal/preferences` 401（既有），观看进度 GET/POST 全 200。
+- 生产库只读回核（`.mohen/_stc06_watch_sessions_row_check.mjs`）：`public.watch_sessions` 物理行为 1 行：`owner_user_id=2029d87a-8222-468e-94a2-dced6d5ed81d`（= QA 本人）、`work_id=b7334ac0…`、`revision_id=98030499…`、`device_scope=default`、`chapter_ref=0`、`playhead=0`、`playhead_unit=CHAPTER_INDEX`、`row_version=12`、`updated_at=2026-12-22 10:45:08.75945+00`；`public.watch_sessions_legacy_unattributed` 仍 2 行隔离未动。
+- 观察（不改代码、不作为缺陷判定）：首屏恢复 GET 响应由生产走会话/资格校验约需 1—4 秒，在此期间若用户已点击章节，稍后返回的恢复结果会把章节重置为已保存位置（恢复优先）。探针须等恢复完成再交互；该时序是否需调整留待真实体验评审。
+- 边界：生产写入仅 QA 在 `watch_sessions` 的本人一行（`default` 设备作用域）；未修改已发布作品/修订；未开展跨设备并发写入与撤权后页面级恢复实测；C-05 收藏/札记/继续体验按钮仍按页面 DEFER 禁用（未接入）。
+- 下一动作见上条（独立服务部署权恢复入口、其余 §3 可继续项）。

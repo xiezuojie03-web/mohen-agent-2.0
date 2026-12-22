@@ -1,0 +1,186 @@
+{
+ "at": "2026-12-22T10:37:35.398Z",
+ "projectId": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+ "workId": "667253ab-c080-4434-ab47-d626636116aa",
+ "checks": {
+  "reopen": {
+   "landedStage3": true,
+   "originalPromptShown": true,
+   "restoredTaskNotice": true,
+   "latestNo": 11,
+   "latestUnbound": false,
+   "restoredBeatsText": true,
+   "restoredRevisionCount": 11,
+   "restoreButtonCount": 11,
+   "restoredRevisionLatest": true,
+   "unboundHonest": null
+  },
+  "saveAfterContinue": "已保存为第 12 版不可变修订（历史修订未覆盖）；请在创作阶段重新确认此版本后再提交。",
+  "afterContinueApi": {
+   "count": 12,
+   "latestNo": 12,
+   "latestHasNewText": true,
+   "planId": "d0210ac4-9cec-4b6b-9d5e-5698cf8b3f66",
+   "selected": "A"
+  },
+  "concurrentEdit": {
+   "status": 200,
+   "revision_no": 13,
+   "ok": true
+  },
+  "conflictMessage": "版本冲突：服务上已是第 13 版，未覆盖任何内容；请核对最新修订后再修改。",
+  "afterConflict": {
+   "count": 13,
+   "latestNo": 13,
+   "latestUnbound": false,
+   "latestId": "d91d10ed-343d-4f9d-94d3-16e8737f0ff2"
+  },
+  "restore": {
+   "sourceNo": 5,
+   "message": "已基于指定历史版本创建新修订 14（不覆盖历史）；请在创作阶段重新确认此版本后再提交。"
+  },
+  "afterRestore": {
+   "count": 14,
+   "latestNo": 14,
+   "latestId": "cf6d551a-100d-4806-a695-f714ff5a2645",
+   "planId": "d0210ac4-9cec-4b6b-9d5e-5698cf8b3f66",
+   "selected": "A",
+   "titleMatchesSource": true,
+   "beatsMatchSource": true,
+   "titleInputSynced": "把镜头对准一支尚未被读懂的引用：这不是讲三座桥的故事，而是讲我们此刻究竟掌握着什么、还缺什么。",
+   "sourceTitle": "把镜头对准一支尚未被读懂的引用：这不是讲三座桥的故事，而是讲我们此刻究竟掌握着什么、还缺什么。",
+   "stagePlanShown": true
+  },
+  "reconfirm": {
+   "enabled": true,
+   "msg": "已确认精确修订 cf6d551a-100d-4806-a695-f714ff5a2645；提交审核在「交付」阶段另行授权。",
+   "gateText": "U3 · 作品版本确认（已确认）\n已确认精确修订 cf6d551a-100d-4806-a695-f714ff5a2645\n只确认版本、不提交审核；内容再改需重新确认，历史修订不被覆盖。\n已确认当前版本\n进入交付",
+   "confirmedIdShown": true
+  },
+  "deliveryPreflight": "内容完整\n已采纳导演方案 d0210ac4-9cec-4b6b-9d5e-5698cf8b3f66 · 4 章 · 标题「把镜头对准一支尚未被读懂的引用：这不是讲三座桥的故事，而是讲我们此刻究竟掌握着什么、还缺什么。」\n已确认 · 本页可核验且已满足\n精确修订已确认\nWork 667253ab-c080-4434-ab47-d626636116aa · Revision cf6d551a-100d-4806-a695-f714ff5a2645（已确认）\n已确认 · 本页可核验且已满足\n来源与证据引用\n本次研究回执携带 1 条可回查引用；逐项使用权仍按服务端核验。\n已确认 · 本页可核验且已满足\n媒资权利\n正式媒资选择与逐动作许可绑定服务仍返回 HOLD（media_selection_requires_current_rights_and_revision_binding）；本页不代判、不伪称已授权。\n未接入\n知识资格（G4／G",
+  "submitDisabled": false,
+  "submitMsg": "投稿暂未成功：项目缺少当前有效的独立 G4 审查签发，暂不能投稿。已确认的作品修订已保留。 | 查看已发布作品 ↗",
+  "recoveryGroupVisible": true,
+  "recoveryButtons": [
+   "前往研究阶段完成正式生产",
+   "重新核验并重试提交"
+  ],
+  "backToResearchStage": true,
+  "afterSubmitRevisions": [
+   {
+    "no": 11,
+    "status": "draft",
+    "id": "2630a9c2-97c3-442b-917b-be59436eefa5"
+   },
+   {
+    "no": 12,
+    "status": "draft",
+    "id": "a0ee9395-f4d0-4f8c-8ce8-894990745a68"
+   },
+   {
+    "no": 13,
+    "status": "draft",
+    "id": "d91d10ed-343d-4f9d-94d3-16e8737f0ff2"
+   },
+   {
+    "no": 14,
+    "status": "draft",
+    "id": "cf6d551a-100d-4806-a695-f714ff5a2645"
+   }
+  ]
+ },
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: the server responded with a status of 409 ()",
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: the server responded with a status of 409 ()"
+ ],
+ "responses": {
+  "mutations": [
+   {
+    "path": "667253ab-c080-4434-ab47-d626636116aa/rewrite-beat",
+    "status": 200,
+    "reason": null,
+    "revision_no": 12
+   },
+   {
+    "path": "667253ab-c080-4434-ab47-d626636116aa/rewrite-beat",
+    "status": 200,
+    "reason": null,
+    "revision_no": 13
+   },
+   {
+    "path": "667253ab-c080-4434-ab47-d626636116aa/rewrite-beat",
+    "status": 409,
+    "reason": "version_conflict",
+    "revision_no": 13
+   },
+   {
+    "path": "667253ab-c080-4434-ab47-d626636116aa/restore",
+    "status": 200,
+    "reason": null,
+    "revision_no": 14
+   }
+  ],
+  "submit": {
+   "status": 409,
+   "body": {
+    "ok": false,
+    "reason": "qualification_unavailable",
+    "detail": "g4_dependency_required"
+   }
+  }
+ },
+ "httpErrors": [
+  {
+   "m": "GET",
+   "path": "/api/personal/preferences",
+   "s": 401
+  },
+  {
+   "m": "GET",
+   "path": "/api/studio/works/667253ab-c080-4434-ab47-d626636116aa/revisions",
+   "s": 401
+  },
+  {
+   "m": "GET",
+   "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/status",
+   "s": 401
+  },
+  {
+   "m": "GET",
+   "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/production",
+   "s": 401
+  },
+  {
+   "m": "GET",
+   "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/production",
+   "s": 401
+  },
+  {
+   "m": "GET",
+   "path": "/api/studio/works/667253ab-c080-4434-ab47-d626636116aa/revisions",
+   "s": 401
+  },
+  {
+   "m": "POST",
+   "path": "/api/studio/works/667253ab-c080-4434-ab47-d626636116aa/rewrite-beat",
+   "s": 409
+  },
+  {
+   "m": "GET",
+   "path": "/api/studio/works/667253ab-c080-4434-ab47-d626636116aa/revisions",
+   "s": 401
+  },
+  {
+   "m": "POST",
+   "path": "/api/works/667253ab-c080-4434-ab47-d626636116aa/submit",
+   "s": 409
+  }
+ ]
+}
