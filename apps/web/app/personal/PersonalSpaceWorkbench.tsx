@@ -236,6 +236,20 @@ export default function PersonalSpaceWorkbench() {
   // 依赖失败时允许用户重试读取，不把一次失败固化成「没有数据」。
   const [reloadToken, setReloadToken] = useState(0);
   const reloadLive = useCallback(() => setReloadToken((value) => value + 1), []);
+  // 偏好保存/恢复成功后只把新版本与事件回填到已加载数据，不整页重读（不打断提示与表单）。
+  const applyPreferencesResult = useCallback(
+    (preferences: LivePreferenceRow, event: LivePreferenceEventRow | null) => {
+      setLive((previous) => ({
+        ...previous,
+        preferences,
+        preferencePersisted: true,
+        preferenceEvents: event && !previous.preferenceEvents.some((item) => item.eventId === event.eventId)
+          ? [event, ...previous.preferenceEvents].slice(0, 20)
+          : previous.preferenceEvents,
+      }));
+    },
+    [],
+  );
   const activeRef = useRef(active);
   activeRef.current = active;
 
@@ -388,7 +402,7 @@ export default function PersonalSpaceWorkbench() {
         >
           {demo && snapshot
             ? renderDemoZone(active, snapshot, setActive)
-            : renderLiveZone(active, identity, identityState, live, setActive, reloadLive)}
+            : renderLiveZone(active, identity, identityState, live, setActive, reloadLive, applyPreferencesResult)}
         </section>
       </div>
 
@@ -427,9 +441,20 @@ function renderLiveZone(
   live: LivePersonalData,
   onGoZone: (zone: PersonalRegionKey) => void,
   onRetry: () => void,
+  onPreferencesApplied: (preferences: LivePreferenceRow, event: LivePreferenceEventRow | null) => void,
 ) {
   if (active === "overview") return <LiveOverview live={live} onGoZone={onGoZone} onRetry={onRetry} />;
-  if (active === "control") return <LiveControl identity={identity} identityState={identityState} live={live} onRetry={onRetry} />;
+  if (active === "control") {
+    return (
+      <LiveControl
+        identity={identity}
+        identityState={identityState}
+        live={live}
+        onRetry={onRetry}
+        onPreferencesApplied={onPreferencesApplied}
+      />
+    );
+  }
   // 兴趣/继续/旅程：按 B3 §11.7.1 第4—6条交付 R4 结构，服务未接入处保持诚实 HOLD。
   if (active === "interest") return <LiveInterestPanel />;
   if (active === "continue") return <LiveResumePanel />;
@@ -986,11 +1011,13 @@ function LivePreferencesManager({
   events,
   persisted,
   onChanged,
+  onPreferencesApplied,
 }: {
   preferences: LivePreferenceRow;
   events: LivePreferenceEventRow[];
   persisted: boolean;
   onChanged: () => void;
+  onPreferencesApplied: (preferences: LivePreferenceRow, event: LivePreferenceEventRow | null) => void;
 }) {
   const [base, setBase] = useState<LivePreferenceRow>(preferences);
   const [audioMuted, setAudioMuted] = useState(preferences.audioMuted);
@@ -1071,7 +1098,9 @@ function LivePreferencesManager({
         setNotice(`偏好没有变化，版本保持 ${body.preferences?.rowVersion ?? base.rowVersion}（未递增）。`);
       }
       notifyHostPreferencesChanged();
-      onChanged();
+      if (body.preferences) {
+        onPreferencesApplied(body.preferences, ((body as { event?: LivePreferenceEventRow | null }).event) ?? null);
+      }
     } catch {
       setError("偏好未保存（网络错误）；账号级偏好没有被修改。");
     } finally {
@@ -1121,7 +1150,9 @@ function LivePreferencesManager({
         setNotice(`当前状态已与版本 ${targetVersion} 一致，未递增版本。`);
       }
       notifyHostPreferencesChanged();
-      onChanged();
+      if (body.preferences) {
+        onPreferencesApplied(body.preferences, ((body as { event?: LivePreferenceEventRow | null }).event) ?? null);
+      }
     } catch {
       setError("未恢复（网络错误）；账号级偏好没有被修改。");
     } finally {
@@ -1217,11 +1248,13 @@ function LiveControl({
   identityState,
   live,
   onRetry,
+  onPreferencesApplied,
 }: {
   identity: MeUser | null;
   identityState: "LOADING" | "READY" | "ERROR";
   live: LivePersonalData;
   onRetry: () => void;
+  onPreferencesApplied: (preferences: LivePreferenceRow, event: LivePreferenceEventRow | null) => void;
 }) {
   // 真实服务状态：只有 G1—G3 落地的能力标为已接通，其余继续诚实 HOLD。
   const connected = new Set<string>();
@@ -1296,6 +1329,7 @@ function LiveControl({
             events={live.preferenceEvents}
             persisted={live.preferencePersisted}
             onChanged={onRetry}
+            onPreferencesApplied={onPreferencesApplied}
           />
         )}
       </section>
