@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -27,33 +27,41 @@ function auditAdminTables(source: string): { total: number; unwrapped: number[] 
 }
 
 describe("STC-06 Wave-7 R4 无障碍与响应式约束", () => {
-  it("Admin 的每张数据表都包在 .admin__table-wrap 中（320px 无页面级横向溢出）", () => {
-    const src = read("apps/web/app/admin/AdminWorkbench.tsx");
-    const { total, unwrapped } = auditAdminTables(src);
-    const wraps = src.match(/className="admin__table-wrap"/g) ?? [];
-    expect(total).toBeGreaterThanOrEqual(7);
-    expect(wraps.length).toBeGreaterThanOrEqual(total);
-    expect(unwrapped).toEqual([]);
-    for (const idx of [...src.matchAll(/<table className="admin__table">/g)].map((m) => m.index ?? -1)) {
-      const before = src.slice(Math.max(0, idx - 200), idx);
-      expect(before).toMatch(/<div className="admin__table-wrap">\s*$/);
+  it("Admin 的每张数据表都包在 .admin__table-wrap 中（含子组件，320px 无页面级横向溢出）", () => {
+    const adminDir = path.join(ROOT, "apps/web/app/admin");
+    const files = readdirSync(adminDir).filter((f) => f.endsWith(".tsx") && readFileSync(path.join(adminDir, f), "utf8").includes('<table className="admin__table">'));
+    expect(files.length).toBeGreaterThanOrEqual(7);
+    let totalTables = 0;
+    for (const file of files) {
+      const src = readFileSync(path.join(adminDir, file), "utf8");
+      const { total, unwrapped } = auditAdminTables(src);
+      expect(total, `${file} table count`).toBeGreaterThanOrEqual(1);
+      expect(unwrapped, `${file} unwrapped tables`).toEqual([]);
+      const wraps = src.match(/className="admin__table-wrap"/g) ?? [];
+      expect(wraps.length, `${file} wraps`).toBeGreaterThanOrEqual(total);
+      totalTables += total;
     }
+    // AdminWorkbench 主面板七表 + 各子组件表格（AccessGovernance/EngagementStats/ExecutionReadiness/GovernanceLedger/GovernanceRecordsIndex/QualityGovernance）。
+    expect(totalTables).toBeGreaterThanOrEqual(7);
   });
 
   it("移除末表包裹的反例必须被同一判据判为失败（防止只复查首表/恒真断言）", () => {
-    const src = read("apps/web/app/admin/AdminWorkbench.tsx");
-    const wrapToken = '<div className="admin__table-wrap">';
-    const lastWrap = src.lastIndexOf(wrapToken);
-    expect(lastWrap).toBeGreaterThan(-1);
-    const mutated =
-      src.slice(0, lastWrap) +
-      '<div className="admin__table-unwrapped">' +
-      src.slice(lastWrap + wrapToken.length);
-    const audit = auditAdminTables(mutated);
-    expect(audit.total).toBeGreaterThanOrEqual(7);
-    expect(audit.unwrapped).toHaveLength(1);
-    // 其余 6 张表仍通过，只有被移除包裹的那张（末表）失败：证明不是恒真或只查首表。
-    expect(audit.unwrapped[0]).toBeGreaterThan(lastWrap);
+    const adminDir = path.join(ROOT, "apps/web/app/admin");
+    const files = readdirSync(adminDir).filter((f) => f.endsWith(".tsx") && readFileSync(path.join(adminDir, f), "utf8").includes('<table className="admin__table">'));
+    for (const file of files) {
+      const src = readFileSync(path.join(adminDir, file), "utf8");
+      const wrapToken = '<div className="admin__table-wrap">';
+      const lastWrap = src.lastIndexOf(wrapToken);
+      expect(lastWrap, `${file} last wrap`).toBeGreaterThan(-1);
+      const mutated =
+        src.slice(0, lastWrap) +
+        '<div className="admin__table-unwrapped">' +
+        src.slice(lastWrap + wrapToken.length);
+      const audit = auditAdminTables(mutated);
+      expect(audit.total, `${file} mutated total`).toBeGreaterThanOrEqual(1);
+      expect(audit.unwrapped, `${file} mutated unwrapped`).toHaveLength(1);
+      expect(audit.unwrapped[0], `${file} mutated index`).toBeGreaterThan(lastWrap);
+    }
   });
 
   it("五套全局壳样式在移动端把关键触控目标提升到 44px", () => {

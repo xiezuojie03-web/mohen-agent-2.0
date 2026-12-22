@@ -301,7 +301,7 @@ export default function AccessGovernance({ enabled }: { enabled: boolean }) {
         {snap.memberships.length === 0 ? (
           <div className="admin__empty">当前没有成员资格记录（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>账户</th><th>项目</th><th>角色</th><th>状态</th><th>期限</th><th>撤销</th></tr>
             </thead>
@@ -339,7 +339,7 @@ export default function AccessGovernance({ enabled }: { enabled: boolean }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
 
@@ -351,7 +351,7 @@ export default function AccessGovernance({ enabled }: { enabled: boolean }) {
         {snap.grants.length === 0 ? (
           <div className="admin__empty">当前没有授权记录（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>账户</th><th>动作</th><th>用途</th><th>状态</th><th>期限</th><th>撤销</th></tr>
             </thead>
@@ -389,7 +389,7 @@ export default function AccessGovernance({ enabled }: { enabled: boolean }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
 
@@ -449,7 +449,7 @@ export default function AccessGovernance({ enabled }: { enabled: boolean }) {
         {snap.invites.length === 0 ? (
           <div className="admin__empty">当前没有邀请记录（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>邮箱</th><th>项目</th><th>动作</th><th>状态</th><th>到期</th><th>令牌</th><th>撤销</th></tr>
             </thead>
@@ -484,7 +484,7 @@ export default function AccessGovernance({ enabled }: { enabled: boolean }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
 
@@ -493,7 +493,7 @@ export default function AccessGovernance({ enabled }: { enabled: boolean }) {
         {decidedRequests.length === 0 ? (
           <div className="admin__empty">还没有已决定的请求（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>账户</th><th>动作</th><th>状态</th><th>决定</th><th>理由</th></tr>
             </thead>
@@ -508,7 +508,7 @@ export default function AccessGovernance({ enabled }: { enabled: boolean }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
 
@@ -520,7 +520,7 @@ export default function AccessGovernance({ enabled }: { enabled: boolean }) {
         {snap.events.length === 0 ? (
           <div className="admin__empty">还没有权限变更记录（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>时间</th><th>事件</th><th>操作者</th><th>对象</th><th>理由</th></tr>
             </thead>
@@ -535,7 +535,7 @@ export default function AccessGovernance({ enabled }: { enabled: boolean }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
     </>

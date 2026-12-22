@@ -79,7 +79,7 @@ export default function ExecutionReadiness({enabled}:{enabled:boolean}) {
 
       <h3>③ 未接入（NOT CONNECTED · HOLD）</h3>
       <p className="admin__asset-meta">以下服务没有真实健康来源，因此不给「正常」也不给「故障」，一律保持 HOLD。</p>
-      <table className="admin__table">
+      <div className="admin__table-wrap"><table className="admin__table">
         <thead><tr><th>服务</th><th>为什么不能报健康</th><th>状态</th></tr></thead>
         <tbody>
           {runtime.not_connected.map((s)=><tr key={s.id}>
@@ -88,7 +88,7 @@ export default function ExecutionReadiness({enabled}:{enabled:boolean}) {
             <td><span className="admin__pill is-warn">未接入 HOLD</span></td>
           </tr>)}
         </tbody>
-      </table>
+      </table></div>
 
       <h3>任务执行（真实 control.production_runs）</h3>
       {runtime.task_execution.state==='LIVE'?<>

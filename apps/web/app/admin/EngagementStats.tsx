@@ -36,13 +36,13 @@ export default function EngagementStats({enabled}:{enabled:boolean}) {
     </p>
     <button type="button" disabled={busy} onClick={()=>void load()}>{busy?'读取中…':'刷新'}</button>
     {error&&<p role="alert">{error}</p>}
-    {data&&<table className="admin__table">
+    {data&&<div className="admin__table-wrap"><table className="admin__table">
       <thead><tr><th>指标</th><th>累计</th></tr></thead>
       <tbody>
         <tr><td>观看</td><td><strong>{data.views}</strong></td></tr>
         <tr><td>收藏</td><td><strong>{data.favorites}</strong></td></tr>
         <tr><td>评论</td><td><strong>{data.comments}</strong></td></tr>
       </tbody>
-    </table>}
+    </table></div>}
   </section>;
 }

@@ -102,7 +102,7 @@ export default function GovernanceRecordsIndex({ enabled }: { enabled: boolean }
         {actions.length === 0 ? (
           <div className="admin__empty">还没有记录过治理动作（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>时间</th><th>动作</th><th>任务</th><th>源表</th><th>决定</th><th>效果</th><th>理由</th><th>操作者</th></tr>
             </thead>
@@ -125,7 +125,7 @@ export default function GovernanceRecordsIndex({ enabled }: { enabled: boolean }
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
 
@@ -140,7 +140,7 @@ export default function GovernanceRecordsIndex({ enabled }: { enabled: boolean }
         {audit.entries.length === 0 ? (
           <div className="admin__empty">四个域当前都没有可合并的记录（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>时间</th><th>域</th><th>事件/结论</th><th>主体</th><th>对象</th><th>域状态</th></tr>
             </thead>
@@ -156,7 +156,7 @@ export default function GovernanceRecordsIndex({ enabled }: { enabled: boolean }
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
         <p className="admin__hint">{audit.note}</p>
       </div>
@@ -172,7 +172,7 @@ export default function GovernanceRecordsIndex({ enabled }: { enabled: boolean }
         {quality.groups.length === 0 ? (
           <div className="admin__empty">当前没有任何检查记录（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>来源</th><th>检查项/指标</th><th>结果</th><th>件数</th><th>最近一次</th></tr>
             </thead>
@@ -191,7 +191,7 @@ export default function GovernanceRecordsIndex({ enabled }: { enabled: boolean }
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
         <p className="admin__hint">{quality.note}</p>
       </div>
@@ -203,7 +203,7 @@ export default function GovernanceRecordsIndex({ enabled }: { enabled: boolean }
         ) : migration.entries.length === 0 ? (
           <div className="admin__empty">迁移账本可读，但没有任何行（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead><tr><th>版本</th><th>名称</th><th>应用时间</th></tr></thead>
             <tbody>
               {migration.entries.map((m) => (
@@ -214,7 +214,7 @@ export default function GovernanceRecordsIndex({ enabled }: { enabled: boolean }
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
         <p className="admin__hint">{migration.note}</p>
       </div>

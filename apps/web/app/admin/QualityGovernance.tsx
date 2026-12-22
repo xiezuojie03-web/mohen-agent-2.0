@@ -170,7 +170,7 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
         {snap.approvals.length === 0 ? (
           <div className="admin__empty">还没有批准的机审范围（真实为空；空 = 没有机审被授权作为通过依据）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>门</th><th>检查项</th><th>依据</th><th>状态</th><th>批准</th><th>有效期</th><th>撤销</th></tr>
             </thead>
@@ -201,7 +201,7 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
         <div className="admin__sub-panel">
           <h3>批准机审范围（Owner）</h3>
@@ -234,7 +234,7 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
         {snap.checkRuns.length === 0 ? (
           <div className="admin__empty">还没有机器检查记录（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>时间</th><th>检查项</th><th>对象</th><th>结果</th><th>规则版本</th><th>机器身份</th><th>人工决定</th></tr>
             </thead>
@@ -255,7 +255,7 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
       <div className="admin__panel">
@@ -265,7 +265,7 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
         ) : snap.readQualityChecks.length === 0 ? (
           <div className="admin__empty">还没有读质量检查记录（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>时间</th><th>指标</th><th>总体</th><th>抽样</th><th>错误</th><th>实际</th><th>结果</th></tr>
             </thead>
@@ -282,7 +282,7 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
       <div className="admin__panel">
@@ -304,7 +304,7 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
         {snap.rules.length === 0 ? (
           <div className="admin__empty">还没有质量规则（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>编码</th><th>名称</th><th>范围</th><th>严重度</th><th>政策版本</th><th>状态</th><th>签发</th><th>退休</th></tr>
             </thead>
@@ -342,7 +342,7 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
         <div className="admin__sub-panel">
           <h3>签发新规则（Owner）</h3>
@@ -386,7 +386,7 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
         {snap.escalations.length === 0 ? (
           <div className="admin__empty">还没有升级规则（真实为空）。</div>
         ) : (
-          <table className="admin__table">
+          <div className="admin__table-wrap"><table className="admin__table">
             <thead>
               <tr><th>编码</th><th>触发</th><th>阈值（小时）</th><th>目标队列</th><th>依据</th><th>状态</th><th>退休</th></tr>
             </thead>
@@ -417,7 +417,7 @@ export default function QualityGovernance({ enabled }: { enabled: boolean }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
         <div className="admin__sub-panel">
           <h3>签发升级规则（Owner）</h3>
