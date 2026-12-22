@@ -152,8 +152,9 @@ export type StudioQualificationResult =
   | { ok: false; reason: string };
 
 /**
- * 在投稿（submitWork）前为 studio 作品补齐资格链。legacy 修订（无导演方案绑定）
- * 返回 ok（原路径不变）；studio 修订缺任何前提时失败关闭，作品保留、不投稿。
+ * 在投稿（submitWork）前为 studio 作品补齐资格链。仅未绑定工作室项目的旧版作品
+ * （无 director_source 且无 project_id）走原 legacy 路径；已绑定项目的 Studio 修订
+ * 缺任何前提（包括缺少导演方案绑定，如恢复自旧版草稿）时失败关闭，作品保留、不投稿。
  */
 export async function ensureStudioWorkQualification(revisionId: string): Promise<StudioQualificationResult> {
   if (!UUID_RE.test(revisionId)) return { ok: false, reason: "revision_id_invalid" };
@@ -172,13 +173,16 @@ export async function ensureStudioWorkQualification(revisionId: string): Promise
   try { content = readJsonColumn<Record<string, unknown>>(body.content, {}); } catch { return { ok: false, reason: "revision_content_unreadable" }; }
   const directorSource = content.director_source as { plan_id?: unknown; selected?: unknown } | undefined;
   const planIdRaw = directorSource?.plan_id;
+  const projectId = body.project_id && UUID_RE.test(body.project_id) ? body.project_id.toLowerCase() : null;
   if (typeof planIdRaw !== "string" || !UUID_RE.test(planIdRaw)) {
-    // Legacy/non-studio revision: untouched legacy submission path.
-    return { ok: true, revisionId, planId: "", planG5: "", workG5: "" };
+    // 未绑定工作室项目的旧作品才走 legacy 投稿路径。已绑定项目的 Studio 作品
+    // （含由旧版草稿 fork/恢复出的、缺少 director_source 的修订）必须失败关闭，
+    // 不能借 legacy 分支跳过正式生产与 G4/G5 资格。
+    if (!projectId) return { ok: true, revisionId, planId: "", planG5: "", workG5: "" };
+    return { ok: false, reason: "director_source_required" };
   }
   const planId = planIdRaw.toLowerCase();
   const selectedSide = typeof directorSource?.selected === "string" ? directorSource.selected : "";
-  const projectId = body.project_id && UUID_RE.test(body.project_id) ? body.project_id.toLowerCase() : null;
   if (!projectId) return { ok: false, reason: "work_project_binding_required" };
 
   const planRows = await queryRows(

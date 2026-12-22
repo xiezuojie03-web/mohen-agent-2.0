@@ -1169,32 +1169,32 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       const newRevisionNo = body.revision_no;
       if (typeof newRevisionId !== "string" || !newRevisionId) throw new Error();
       const sourceRevision = revisionList?.find((item) => item.revisionId === revisionId);
-      // 精确恢复该历史修订绑定的导演来源与正文；旧版没有绑定则保持当前内容，不伪造。
+      // 精确恢复该历史修订绑定的导演来源与正文；旧版没有绑定则保持当前选案，不伪造绑定。
       const sourcePlan = sourceRevision?.plan && typeof sourceRevision.plan === "object" ? sourceRevision.plan as DirectorPlan : null;
       const sourcePlanId = sourceRevision?.directorSource?.planId ?? null;
       const sourceSelected = sourceRevision?.directorSource?.selected === "A" || sourceRevision?.directorSource?.selected === "B"
         ? sourceRevision.directorSource?.selected as "A" | "B" : null;
+      const bound = sourceRevision?.directorSource?.projectId === projectId && Boolean(sourcePlanId) && Boolean(sourceSelected) && Boolean(sourcePlan);
       const sourceBrief = typeof sourceRevision?.brief === "string" ? sourceRevision.brief : adoptedBrief;
-      if (sourceRevision?.directorSource?.projectId === projectId && sourcePlanId && sourceSelected && sourcePlan) {
+      const effectivePlot = bound && sourcePlan ? sourcePlan : adoptedDefinition;
+      if (bound && sourcePlanId && sourceSelected) {
         setSelectedPlan(sourceSelected);
         setAdoptedPlanId(sourcePlanId);
-        setAdoptedDefinition(sourcePlan);
-        setAdoptedBrief(sourceBrief);
       }
       if (Array.isArray(sourceRevision?.beats)) {
         const restoredBeats = sourceRevision.beats as Beat[];
-        const title = sourceRevision.title || workTitle.trim();
-        const effectivePlot = sourceRevision?.directorSource?.projectId === projectId && sourcePlanId && sourceSelected && sourcePlan
-          ? sourcePlan : adoptedDefinition;
-        const effectiveBrief = sourceRevision?.directorSource?.projectId === projectId && sourcePlanId && sourceSelected && sourcePlan
-          ? sourceBrief : adoptedBrief;
+        // 新版修订由服务端复制源修订的标题/正文/方案；页内状态须同步为同一口径，
+        // 否则随后的「确认并保存此版本」会把标题差异误判成内容已更改。
+        const restoredTitle = (sourceRevision.title || workTitle).trim() || workTitle.trim();
+        setWorkTitle(restoredTitle);
+        setAdoptedDefinition(effectivePlot);
+        setAdoptedBrief(sourceBrief);
         setBeats(restoredBeats);
-        if (!workTitle.trim() && sourceRevision.title) setWorkTitle(sourceRevision.title);
         setSavedWork((prev) => (prev ? {
           ...prev,
           revisionId: newRevisionId,
           revisionNo: newRevisionNo,
-          snapshot: revisionSnapshotValue(title, effectiveBrief, effectivePlot, restoredBeats),
+          snapshot: revisionSnapshotValue(restoredTitle, sourceBrief, effectivePlot, restoredBeats),
         } : prev));
       } else {
         setSavedWork((prev) => (prev ? { ...prev, revisionId: newRevisionId, revisionNo: newRevisionNo } : prev));
@@ -1685,8 +1685,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setVersionErr(false);
     try {
       if (savedWork) {
-        // 内容已变化但既有修订已存在：Live 缺少等价正文写入合同（H-08），不伪造新修订。
-        setVersionMsg("内容已更改。当前实现尚无与既有修订合同等价的正文写入路径（H-08），已保留原修订；未创建新版本。");
+        // 当前草稿与已保存修订的内容快照不一致：不伪造新修订，也不绕过既有修订合同。
+        setVersionMsg("当前内容与已保存的修订不一致：请先在下方保存为新修订（或恢复历史版本生成新修订），再确认该精确修订；原修订已保留，未覆盖。");
         setVersionErr(true);
         return;
       }
@@ -1785,6 +1785,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       const detailKey = code.startsWith("qualification:") ? code.slice("qualification:".length) : "";
       const detailText: Record<string, string> = {
         production_run_required: "这个项目尚未完成正式生产（D00—D05）与独立门签发，暂不能投稿",
+        director_source_required: "这份修订缺少可核验的导演方案绑定（例如恢复自未绑定方案的旧版草稿），请恢复一个已绑定导演方案的修订后再投稿",
         g4_dependency_required: "项目缺少当前有效的独立 G4 审查签发，暂不能投稿",
         qualified_projection_required: "项目缺少当前有效的合格投影（G5），暂不能投稿",
         verified_original_required: "项目缺少已核验的正式原件，暂不能投稿",
@@ -3257,13 +3258,23 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           )}
           {submitErr && submitRecovery && (
             <div className="studio__rev-actions" role="group" aria-label="投稿失败后的恢复入口">
-              {submitRecovery === "production_run_required" && (
+              {["production_run_required", "g4_dependency_required", "qualified_projection_required",
+                "verified_original_required", "machine_signing_isolation_required"].includes(submitRecovery ?? "") && (
                 <button
                   type="button"
                   className="studio__ghost-btn"
                   onClick={() => { setStagePinned(true); setStage(1); }}
                 >
                   前往研究阶段完成正式生产
+                </button>
+              )}
+              {["director_source_required", "plan_project_binding_required"].includes(submitRecovery ?? "") && (
+                <button
+                  type="button"
+                  className="studio__ghost-btn"
+                  onClick={() => { setStagePinned(true); setStage(3); }}
+                >
+                  前往创作阶段恢复已绑定方案的修订
                 </button>
               )}
               <button

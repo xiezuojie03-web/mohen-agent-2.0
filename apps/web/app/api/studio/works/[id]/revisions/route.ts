@@ -85,7 +85,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
         savedAt: typeof row.created_at === "string" ? row.created_at : "",
         directorSource,
         plan,
-        brief: typeof row.plan_brief === "string" ? row.plan_brief : "",
+        brief: typeof content.brief === "string" && content.brief
+          ? content.brief
+          : typeof row.plan_brief === "string" ? row.plan_brief : "",
       };
     }).reverse();
     return privateJson({ ok: true, work_id: id, revisions });
