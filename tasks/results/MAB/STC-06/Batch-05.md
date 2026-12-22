@@ -12,7 +12,20 @@ STC-03。00 后处理委托。任务读取与恢复依赖 01，真实执行身�
 
 ## WP-G1-03 · REV-G1-03-01
 
-STD-B01 STD-B04 STD-B06
+<a id="wp-g1-03-scope"></a>
+
+**施工承接**　主核 12 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜STD-001 STD-002 STD-003 STD-004
+- 核补充范围｜STD-007
+- 定点整改｜AST-001 STD-006 STD-B01 STD-B02 STD-B04 STD-B05 STD-B06
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- STD-001 STD-002 STD-003 STD-004 STD-006 STD-007｜S-01/02，固定本人项目和Root，在五阶段切换只保留一座舞台与一个Host。重开读回真实进展，错项目拒读。04供适配合同。
+- STD-B02 STD-B05 AST-001｜S-01，追问只补缺失字段，确认绑定不可变委托版本。编辑后旧确认失效，重放同次确认不多建委托资产。
+
+**原整改与关联范围**　STD-B01 STD-B04 STD-B06
 
 - 依据见 B3 S-01@1365+6431/S-02@1375+6444、§11.5.3。
 - 定位 `apps/web/app/studio/StudioWorkbench.tsx` → `apps/web/app/api/studio/research-tasks/route.ts` → `apps/web/lib/studio-research.ts` → `supabase/migrations/202610280920_research_tasks.sql`
@@ -23,7 +36,17 @@ STD-B01 STD-B04 STD-B06
 
 ## WP-G1-06
 
-STD-R01 STD-R14
+<a id="wp-g1-06-scope"></a>
+
+**施工承接**　主核 5 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜STD-R01 STD-R04 STD-R05 STD-R06 STD-R14
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- STD-R04 STD-R05 STD-R06｜S-03/M5-02，按缺口回读研究计划、内外协作边界、阶段与任务事件。拒绝外发时不调用外部服务；断线重连后不得重复扣费。R04的节点回执不授权外部执行；R06状态归一只限既有任务与事件。
+
+**原整改与关联范围**　STD-R01 STD-R14
 
 - 依据见 B3 S-03@1385+6457、M5-01@6717。
 - 定位 `apps/web/lib/mohen-agent/knowledge-routing.mjs` → `apps/web/lib/mohen-agent/retrieve.ts` → `apps/web/lib/mohen-agent/retrieve-formal.ts` → `apps/web/app/api/studio/research-read/route.ts` → `apps/web/lib/studio-research-read.ts`

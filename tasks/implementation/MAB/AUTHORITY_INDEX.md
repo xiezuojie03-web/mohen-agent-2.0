@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜权威输入与MAB当前任务索引
 
-> 本文件只负责导航。**唯一全景施工计划为 `tasks/implementation/MAB/PLAN.md` V6.28。** 本索引、CURRENT、分类标准、策略表及专项报告均不得改变PLAN定义的工作范围、阶段顺序、准入/准出或责任边界。
+> 本文件只负责导航。**唯一全景施工计划为 `tasks/implementation/MAB/PLAN.md` V6.29。** 本索引、CURRENT、分类标准、策略表及专项报告均不得改变PLAN定义的工作范围、阶段顺序、准入/准出或责任边界。
 
 ## 1. 权威分工
 
@@ -20,7 +20,7 @@
 ## 2. 当前有效基线
 
 - **能力状态权威快照：根目录 `CAPABILITY_STATUS.md`**。记录墨痕当前已具备/已验证的能力、已决策不再提交Owner的事项、当前真实技术缺口与Owner保留权范围。任何"是否具备/是否已解决/是否提交Owner"判断的第一入口；执行方先读它，再读progress和历史HOLD清单，禁止把已验证能力或已决策事项重复提出。
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.28。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.29。
 - 当前状态镜像：根目录 `CURRENT.md`。
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
@@ -112,7 +112,7 @@
 
 ## 4. STC-06交付入口
 
-- STC06-HANDOFF-01｜Owner于2026-12-21授权一次性交付并确认五条组织约束，原文摘录见同日progress。适用PLAN §4.2、AGENTS §2及协议§1。唯一总入口 [STC-06](../../results/MAB/STC-06/README.md)。本地首项 Batch-00。
+- STC06-HANDOFF-01｜Owner于2026-12-21授权一次性交付并确认五条组织约束，原文摘录见同日progress。适用PLAN §4.2、AGENTS §2及协议§1。唯一总入口 [STC-06](../../results/MAB/STC-06/README.md)。本地首项 Batch-00。按[现行WP施工条款索引](../../results/MAB/STC-06/Sources.md)定位各包主核ID、原件及复核。
 - **STC06-HOST-20261222**｜Owner 2026-12-22 明确补充 P1-02/E-04 授权，另行启动本地后生效。原答复与范围见 [工作协议 §6](OWNER_WORKING_AGREEMENT.md) 和同日 progress。顺序及准出见 PLAN §3.4，障碍分类见执行协议 §5。断点只见根目录CURRENT。按需追溯Host时查 Batch-04 / WP-G4-04，联读 Batch-01 / WP-G1-04 和 B3 §13.6.1。G-04/G-05联合实施，C-06和M5-02验同源链，Batch-20按B3 §18.6判定。
 - WP-G3-04的XWK-009原始依据已定位 `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百二十九批XWK-009_WATCH至PersonalSpace交接B线定点整改准入核验报告_20261219_V0.1.md`，Blob `54964f419aa949f3c71cb024b7653394fc0153ff`，仅限交接要求。
 - 下列复核材料只供按对象追溯。3.2中R-07的HOME归STC-02、Host归STC-01，按PLAN §3.4。R-09与旧台账的待签表述以§7现行合同取代。
@@ -157,4 +157,4 @@
 - **接口约束：** `specs/API_TOOL_CONTRACT.md` §10.1，包含Preference及用户本人导出/删除的逻辑操作要求；条款不表示对应API/Job已实现。
 - **持久化约束：** `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` §6.1、§6.5，约束Preference真源、个人数据生命周期、临时导出副本、删除关系与备份/审计状态；不预设新表或Migration。
 - **原始决策追溯：** `tasks/results/MAB/MAB_Owner专项产品决策与岗位权责账户治理机制裁决_20261216_V0.1.md`（MAB-OWNER-PD-20261216-01 §PD-02/03/08）。该报告仅为历史来源/追溯证据，不是后续执行必须反复读取的日常规则入口。
-- **继承执行规则：** PLAN V6.28 §1.1第7项及§4.3；TASK_EXECUTION_PROTOCOL V1.3 §10。若旧报告、旧CURRENT或旧工作包仍保留待决文字，先修正状态镜像；不得重复要求Owner确认。
+- **继承执行规则：** PLAN V6.29 §1.1第7项及§4.3；TASK_EXECUTION_PROTOCOL V1.3 §10。若旧报告、旧CURRENT或旧工作包仍保留待决文字，先修正状态镜像；不得重复要求Owner确认。

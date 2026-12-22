@@ -10,7 +10,16 @@ STC-04，Studio 负责来源重验。10 确定本人，08 提供来源版本，0
 
 ## WP-G6-07 · REV-G6-07-01 至 05
 
-XWK-007 XWK-018
+<a id="wp-g6-07-scope"></a>
+
+**施工承接**　主核 2 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 核补充范围｜XWK-007
+- 定点整改｜XWK-018
+
+**复用**　XWK-018 ← [WP-G7-01](Batch-02.md#wp-g7-01-scope)。共享证据按动作引用。
+
+**原整改与关联范围**　XWK-007 XWK-018
 
 - 依据见 B3 §11.7.14、§11.7.8。
 - 定位 `apps/web/app/studio/StudioWorkbench.tsx` → `apps/web/app/api/personal/saves/route.ts` → `apps/web/app/api/personal/collections/[collectionId]/items/route.ts` → `packages/data-access/src/personal-objects-repository.mjs` → `supabase/migrations/20261208122000_personal_03_personal_objects.sql`
@@ -21,7 +30,13 @@ XWK-007 XWK-018
 
 ## WP-G6-06 · REV-G6-06-01 至 05
 
-PER-022 PER-023
+<a id="wp-g6-06-scope"></a>
+
+**施工承接**　主核 2 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 核补充范围｜PER-022 PER-023
+
+**原整改与关联范围**　PER-022 PER-023
 
 - 依据见 B3 §11.7.13、API §10.1、持久化 §6.5。
 - 定位 `apps/web/app/personal/PersonalSpaceWorkbench.tsx` → `packages/data-access/src/personal-objects-repository.mjs` → `apps/web/app/api/personal/saves/route.ts` → `apps/web/app/api/personal/collections/route.ts` → `apps/web/app/api/personal/action-notes/route.ts` → `apps/web/app/api/personal/tags/route.ts`

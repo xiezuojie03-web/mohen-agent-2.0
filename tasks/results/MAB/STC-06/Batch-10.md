@@ -10,7 +10,16 @@ STC-04，Host 只消费偏好。00 后可先核界面，真实 Grant 依赖 01�
 
 ## WP-G6-01 · REV-G6-01-01 至 06
 
-PER-001 PER-002 PER-024 GL-015 XWK-014
+<a id="wp-g6-01-scope"></a>
+
+**施工承接**　主核 4 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜PER-001
+- 定点整改｜GL-015 PER-002 PER-024
+
+**配合**　XWK-014 → [WP-G7-02](Batch-01.md#wp-g7-02-scope)。只交本包对应动作的证据。
+
+**原整改与关联范围**　PER-001 PER-002 PER-024 GL-015 XWK-014
 
 - 依据见 B3 P-02@2278+6548、SEC §12.2。
 - 定位 `apps/web/app/api/personal/principal/route.ts` → `apps/web/app/api/personal/grants/route.ts` → `apps/web/app/api/personal/grants/[grantId]/approve/route.ts` → `apps/web/app/api/personal/grants/[grantId]/revoke/route.ts` → `apps/web/app/api/personal/grants/[grantId]/events/route.ts` → `packages/data-access/src/personal-grant-repository.mjs` → `apps/web/app/personal/MyAccessPanel.tsx` → `tests/unit/stc04-personal-grant.test.mjs` → `apps/web/app/personal/PersonalSpaceWorkbench.tsx`
@@ -21,7 +30,15 @@ PER-001 PER-002 PER-024 GL-015 XWK-014
 
 ## WP-G6-02 · REV-G6-02-01 至 06
 
-PER-003 PER-017 PER-018 PER-021 MOH-005 PER-019 PER-020
+<a id="wp-g6-02-scope"></a>
+
+**施工承接**　主核 7 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 核补充范围｜MOH-005
+- 定点整改｜PER-003 PER-017 PER-018 PER-021
+- 追溯不增项｜PER-019 PER-020
+
+**原整改与关联范围**　PER-003 PER-017 PER-018 PER-021 MOH-005 PER-019 PER-020
 
 - 依据见 B3 P-01@2263+6535/P-03@2293+6561、§11.7.12、API §10.1、持久化 §6.1。
 - 定位 `apps/web/app/personal/PersonalSpaceWorkbench.tsx` → `apps/web/app/personal/page.tsx` → `apps/web/app/api/personal/action-notes/route.ts` → `apps/web/app/api/personal/action-notes/[noteId]/route.ts` → `apps/web/app/api/personal/tags/route.ts` → `packages/data-access/src/personal-objects-repository.mjs`

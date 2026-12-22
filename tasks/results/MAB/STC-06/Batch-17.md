@@ -10,7 +10,15 @@ STC-05 管进度，STC-04 管恢复入口。API-081 需 02 身份与 Schema 证�
 
 ## WP-G3-02
 
-WAT-010 WAT-017 WAT-019 XWK-015
+<a id="wp-g3-02-scope"></a>
+
+**施工承接**　主核 4 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 核补充范围｜WAT-019
+- 定点整改｜WAT-017 XWK-015
+- 仅核生产证据｜WAT-010
+
+**原整改与关联范围**　WAT-010 WAT-017 WAT-019 XWK-015
 
 - 依据见 B3 W-02@2861+6587/W-03@2877+6600、API §10.6—10.7、持久化 §6.4。
 - 定位 `apps/web/app/api/watch/sessions/route.ts` → `packages/data-access/src/index.mjs` → `supabase/migrations/202610280950_watch_sessions.sql` → `supabase/migrations/202611020900_kad1_watch_revision_isolation.sql` → `apps/web/app/watch/WatchGallery.tsx` → `apps/web/app/watch/components/WatchResumeCard.tsx`
@@ -21,7 +29,14 @@ WAT-010 WAT-017 WAT-019 XWK-015
 
 ## WP-G6-04 · REV-G6-04-01 至 06
 
-PER-008 PER-009 PER-010 PER-011 XWK-010 PER-025
+<a id="wp-g6-04-scope"></a>
+
+**施工承接**　主核 6 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜PER-008 PER-009 PER-010 PER-011 XWK-010
+- 追溯不增项｜PER-025
+
+**原整改与关联范围**　PER-008 PER-009 PER-010 PER-011 XWK-010 PER-025
 
 - 依据见 B3 P-03@2293+6561、§11.7.11.4。
 - 定位 `apps/web/app/personal/components/LiveRegionPanels.tsx` → `apps/web/app/personal/PersonalSpaceWorkbench.tsx` → `apps/web/app/api/explore/sessions/[id]/route.ts` → `apps/web/app/api/watch/sessions/route.ts` → `apps/web/app/api/studio/research-tasks/[id]/resume/route.ts` → `apps/web/lib/studio-research.ts`

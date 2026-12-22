@@ -10,7 +10,17 @@ STC-04。10 提供主体，02 约束持久化。先核已有 P-03 合同，只�
 
 ## WP-G6-03 · REV-G6-03-01 至 06
 
-PER-004 PER-005 PER-006 PER-007
+<a id="wp-g6-03-scope"></a>
+
+**施工承接**　主核 5 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜KNO-008 PER-004 PER-005 PER-006 PER-007
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- KNO-008｜§19.2，兴趣与主动参与分域。仅核主体、明确同意、用途、署名及撤回边界，按原受限状态处理。点击、观看均不能生成参与记录或知识事实。
+
+**原整改与关联范围**　PER-004 PER-005 PER-006 PER-007
 
 - 依据见 B3 P-03@2293+6561、§11.7.11.2—11.7.11.3。
 - 定位 `apps/web/app/personal/components/LiveRegionPanels.tsx` → `apps/web/lib/personal-behavior-contract.ts` → `apps/web/app/personal/PersonalSpaceWorkbench.tsx` → `tests/unit/stc04-personal-behavior-contract.test.ts`
@@ -21,7 +31,13 @@ PER-004 PER-005 PER-006 PER-007
 
 ## WP-G6-05 · REV-G6-05-01 至 06
 
-PER-012 PER-013 PER-014 PER-015 PER-016
+<a id="wp-g6-05-scope"></a>
+
+**施工承接**　主核 5 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜PER-012 PER-013 PER-014 PER-015 PER-016
+
+**原整改与关联范围**　PER-012 PER-013 PER-014 PER-015 PER-016
 
 - 依据见 B3 P-03@2293+6561、§11.7.11.3—11.7.11.6。
 - 定位 `apps/web/app/personal/components/LiveRegionPanels.tsx` → `apps/web/app/personal/components/JourneyPanel.tsx` → `apps/web/app/personal/PersonalSpaceWorkbench.tsx` → `apps/web/lib/personal-space.ts`

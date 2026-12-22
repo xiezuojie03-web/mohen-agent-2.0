@@ -10,7 +10,21 @@ STC-02 负责来源，STC-03/05 负责目标。13、14 供源，05 确认 U0，1
 
 ## WP-G4-03 · REV-G4-03-01 至 05
 
-XWK-001 XWK-002 XWK-003 HOM-011 HOM-012 HOM-013 HOM-015
+<a id="wp-g4-03-scope"></a>
+
+**施工承接**　主核 9 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 核补充范围｜XWK-003
+- 定点整改｜HOM-011 HOM-012 HOM-013 HOM-015 XWK-001 XWK-002
+- 追溯不增项｜HOM-014 XWK-013
+
+**复用**　XWK-001 ← [WP-G5-04](Batch-18.md#wp-g5-04-scope)。共享证据按动作引用。
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- HOM-014 XWK-013｜C-01/H-02，核已有来源与返回锚点，回首页恢复焦点。过期对象降级，不据锚点授权。
+
+**原整改与关联范围**　XWK-001 XWK-002 XWK-003 HOM-011 HOM-012 HOM-013 HOM-015
 
 - 依据见 B3 §3.7 C-01@3090+6639/C-02@3097+6652/C-07@3154。
 - 定位 `apps/web/app/components/HomeDiscoveryStage.tsx` → `apps/web/lib/home-card.ts` → `apps/web/app/page.tsx` → `apps/web/app/studio/page.tsx` → `apps/web/app/api/studio/research-tasks/route.ts` → `apps/web/lib/studio-research.ts`
@@ -21,7 +35,21 @@ XWK-001 XWK-002 XWK-003 HOM-011 HOM-012 HOM-013 HOM-015
 
 ## WP-G5-04 · REV-G5-04-01 至 05
 
-EXP-027 XWK-001 XWK-004 XWK-005 XWK-008
+<a id="wp-g5-04-scope"></a>
+
+**施工承接**　主核 6 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 核补充范围｜XWK-004
+- 定点整改｜EXP-027 XWK-005
+- 追溯不增项｜EXP-025 EXP-026 STD-010
+
+**配合**　XWK-008 → [WP-G3-05](Batch-19.md#wp-g3-05-scope)，XWK-001 → [WP-G4-03](Batch-18.md#wp-g4-03-scope)。只交本包对应动作的证据。
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- EXP-025 EXP-026 STD-010｜C-03/08，核EXP目标引用与Studio交入确认。05独立确认任务，19核观看返回。禁止携带权限或生成第二委托真源。
+
+**原整改与关联范围**　EXP-027 XWK-001 XWK-004 XWK-005 XWK-008
 
 - 依据见 B3 §3.7 C-01@3090+6639/C-03@3104+6665/C-08@3170。
 - 定位 `apps/web/app/explore/page.tsx` → `apps/web/app/explore/ExploreWorkbench.tsx` → `apps/web/app/lib/mohen/types.ts` → `apps/web/app/studio/page.tsx` → `apps/web/app/studio/StudioWorkbench.tsx`

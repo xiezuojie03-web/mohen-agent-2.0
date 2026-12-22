@@ -10,7 +10,22 @@ STC-05。依赖 09 合法发布、08 正文、03 字节。只改消费及代理�
 
 ## WP-G3-01 · REV-G3-01-01 至 02
 
-WAT-001 WAT-004 WAT-005 WAT-011 WAT-021 XWK-017
+<a id="wp-g3-01-scope"></a>
+
+**施工承接**　主核 13 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜WAT-007 WAT-008
+- 核补充范围｜WAT-002 WAT-009 WAT-011
+- 定点整改｜WAT-001 WAT-004 WAT-005 XWK-006 XWK-017
+- 仅核生产证据｜WAT-006 WAT-021
+- 追溯不增项｜WAT-003
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- WAT-002 WAT-003 WAT-007 WAT-008 WAT-009 XWK-006｜W-01/C-04，09供发布指针，核分类、详情、目录、章节跳转及精确修订。节目时码与历史时间分离。撤回后旧深链拒读。
+- WAT-006｜W-01/02，17提供位置回执，仅核播放控制与位置回执的生产证据，停止和续看区分，错版不覆盖。第6类不由本条开工。
+
+**原整改与关联范围**　WAT-001 WAT-004 WAT-005 WAT-011 WAT-021 XWK-017
 
 - 依据见 B3 W-01@2843+6574、C-04@3113+6678、§11.8.6。
 - 定位 `apps/web/app/api/works/published/route.ts` → `apps/web/lib/publication-watch-sql.mjs` → `apps/web/lib/publication.ts` → `apps/web/lib/work-publish-qualification.ts` → `packages/data-access/src/work-qualification-reader.mjs` → `apps/web/app/watch/WatchGallery.tsx` → `tests/e2e/mab-m5-watch-revalidation.spec.ts`
@@ -22,7 +37,13 @@ WAT-001 WAT-004 WAT-005 WAT-011 WAT-021 XWK-017
 
 ## WP-G3-03
 
-WAT-020
+<a id="wp-g3-03-scope"></a>
+
+**施工承接**　主核 1 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 核补充范围｜WAT-020
+
+**原整改与关联范围**　WAT-020
 
 - 依据见 B3 W-04@2893+6613、§11.8.7.2。
 - 定位 `apps/web/app/api/works/media/[assetId]/route.ts` → `packages/data-access/src/rights-actions.mjs` → `packages/data-access/src/private-original-storage.mjs` → `apps/web/app/watch/WatchGallery.tsx` → `tests/e2e/private-original-http.spec.ts`

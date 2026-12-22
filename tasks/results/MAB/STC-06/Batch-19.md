@@ -10,7 +10,20 @@ STC-05 负责适配，STC-02/04 各守源端。18 供 EXP 来源，16 负责消�
 
 ## WP-G3-05
 
-WAT-012 XWK-008
+<a id="wp-g3-05-scope"></a>
+
+**施工承接**　主核 3 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜WAT-012 XWK-008
+- 追溯不增项｜WAT-013
+
+**复用**　XWK-008 ← [WP-G5-04](Batch-18.md#wp-g5-04-scope)。共享证据按动作引用。
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- WAT-013｜C-03，仅核起源锚点与版本限制，无法验证时保留未接通，不新增写入。
+
+**原整改与关联范围**　WAT-012 XWK-008
 
 - 依据见 B3 C-03@3104+6665、W-01@2843+6574。
 - 定位 `apps/web/app/watch/page.tsx` → `apps/web/lib/watch-entry.ts` → `apps/web/app/watch/WatchGallery.tsx` → `apps/web/app/explore/ExploreWorkbench.tsx`
@@ -21,7 +34,17 @@ WAT-012 XWK-008
 
 ## WP-G3-04
 
-XWK-009
+<a id="wp-g3-04-scope"></a>
+
+**施工承接**　主核 5 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜WAT-014 WAT-015 WAT-016 WAT-018 XWK-009
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- WAT-014 WAT-015 WAT-016 WAT-018｜C-05/W-05，按原DEFER核收藏、稍后继续、札记及个人入口处于安全禁用。解除须另有适用依据，不能由进度保存推定个人写入获准。
+
+**原整改与关联范围**　XWK-009
 
 - 依据见 B3 C-05@3127+6691、W-05@2909+6626、SEC §12.2。
 - 定位 `apps/web/app/watch/WatchGallery.tsx` → `apps/web/lib/personal-api.ts` → `apps/web/lib/personal-behavior-contract.ts` → `apps/web/app/api/personal/saves/route.ts` → `apps/web/app/api/personal/collections/[collectionId]/items/route.ts`

@@ -10,7 +10,15 @@ STC-00／DB、安全、Runtime。先离线对账、只读核实实际连接角�
 
 ## WP-G7-01 · REV-G7-01-01 至 05
 
-STD-C01 STD-C06 STD-C11 STD-D04 XWK-018
+<a id="wp-g7-01-scope"></a>
+
+**施工承接**　共用工程保障。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+**独立交付**　交付迁移来源、账本与实际结构差异给07/08/12。仅核来源，禁止补造账本。
+
+**配合**　STD-C01 → [WP-G1-02](Batch-07.md#wp-g1-02-scope)，STD-C11 → [WP-G1-08](Batch-08.md#wp-g1-08-scope)，STD-C06 → [WP-G1-10](Batch-08.md#wp-g1-10-scope)，XWK-018 → [WP-G6-07](Batch-12.md#wp-g6-07-scope)，STD-D04 → [WP-G1-08](Batch-08.md#wp-g1-08-scope)。只交本包对应动作的证据。
+
+**原整改与关联范围**　STD-C01 STD-C06 STD-C11 STD-D04 XWK-018
 
 - 依据见 B3 AUTH-02@6769、§11.7.8。
 - 定位 `supabase/migrations/20261123120000_mab_m5_st05_st07_project_and_body_authority.sql` → `supabase/migrations/20261208121000_personal_02_grant_and_audit.sql` → `supabase/migrations/20261208122000_personal_03_personal_objects.sql`
@@ -20,7 +28,15 @@ STD-C01 STD-C06 STD-C11 STD-D04 XWK-018
 
 ## WP-G7-05 · REV-G7-05-01 至 07
 
-DLG-007 DLG-008 DLG-009 MOH-014
+<a id="wp-g7-05-scope"></a>
+
+**施工承接**　主核 1 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 核补充范围｜DLG-007
+
+**配合**　DLG-008 → [WP-G1-04](Batch-01.md#wp-g1-04-scope)，DLG-009 → [WP-G1G2-02](Batch-09.md#wp-g1g2-02-scope)，MOH-014 → [WP-G4-04](Batch-04.md#wp-g4-04-scope)。只交本包对应动作的证据。
+
+**原整改与关联范围**　DLG-007 DLG-008 DLG-009 MOH-014
 
 - 依据见 B3 §13.5、§13.6.1、§13.8。
 - 定位 `apps/web/app/api/internal/production-execute/route.ts` → `pipelines/data-production/orchestrator/cloud-production-server.mjs` → `pipelines/data-production/orchestrator/cloud-production-runtime.mjs` → `packages/data-access/src/node-pg-client.mjs` → `pipelines/data-production/orchestrator/cloud-execution-readiness.mjs` → `packages/data-access/src/producer-identity.mjs` → `packages/data-access/src/private-worker-pool.mjs` → `packages/data-access/src/gate-service-connection.mjs`
@@ -31,7 +47,15 @@ DLG-007 DLG-008 DLG-009 MOH-014
 
 ## WP-G7-03 · REV-G7-03-01 至 06
 
-STD-C01 STD-C06 STD-C11 STD-D04
+<a id="wp-g7-03-scope"></a>
+
+**施工承接**　共用工程保障。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+**独立交付**　向07/08交实际执行角色与函数ACL正反例，不能用迁移存在代替有效权限。
+
+**配合**　STD-C01 → [WP-G1-02](Batch-07.md#wp-g1-02-scope)，STD-C11 → [WP-G1-08](Batch-08.md#wp-g1-08-scope)，STD-C06 → [WP-G1-10](Batch-08.md#wp-g1-10-scope)，STD-D04 → [WP-G1-08](Batch-08.md#wp-g1-08-scope)。只交本包对应动作的证据。
+
+**原整改与关联范围**　STD-C01 STD-C06 STD-C11 STD-D04
 
 - 依据见 B3 §13.5.1、AUTH-02@6769、SEC §12。
 - 定位 `apps/web/lib/studio-director.ts` → `apps/web/app/api/studio/works/[id]/revisions/route.ts` → `apps/web/lib/formal-publication-chain.ts` → `supabase/migrations/20261123120000_mab_m5_st05_st07_project_and_body_authority.sql`

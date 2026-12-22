@@ -10,7 +10,17 @@ STC-03／安全，平台证据由 STC-00 核验。00 后可先做隔离反例。
 
 ## WP-G7-02 · REV-G7-02-01 至 06
 
-GL-014 ADM-018 ADM-021 ADM-030 XWK-014 XWK-016
+<a id="wp-g7-02-scope"></a>
+
+**施工承接**　主核 3 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 仅核生产证据｜GL-014 XWK-014 XWK-016
+
+**配合**　ADM-018 → [WP-G1G2-02](Batch-09.md#wp-g1g2-02-scope)，ADM-021 → [WP-G1G2-02](Batch-09.md#wp-g1g2-02-scope)，ADM-030 → [WP-G1G2-02](Batch-09.md#wp-g1g2-02-scope)。只交本包对应动作的证据。
+
+**复用**　XWK-014 ← [WP-G6-01](Batch-10.md#wp-g6-01-scope)。共享证据按动作引用。
+
+**原整改与关联范围**　GL-014 ADM-018 ADM-021 ADM-030 XWK-014 XWK-016
 
 - 依据见 B3 AUTH-01@6756、SEC §12、§14。
 - 定位 `apps/web/lib/guard.ts` → `apps/web/lib/session.ts` → `apps/web/lib/ownership.ts` → `apps/web/lib/admin-access-governance.ts`
@@ -21,7 +31,15 @@ GL-014 ADM-018 ADM-021 ADM-030 XWK-014 XWK-016
 
 ## WP-G1-01 · REV-G1-01-01
 
-STD-C07 STD-D01
+<a id="wp-g1-01-scope"></a>
+
+**施工承接**　共用工程保障。原复核 HOLD，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+**独立交付**　向08交付排序、预检与提交的对象级授权正反例。权限拒绝不证明正文或交付通过。
+
+**配合**　STD-C07 → [WP-G1-08](Batch-08.md#wp-g1-08-scope)，STD-D01 → [WP-G1-08](Batch-08.md#wp-g1-08-scope)。只交本包对应动作的证据。
+
+**原整改与关联范围**　STD-C07 STD-D01
 
 - 依据见 B3 S-02@1375+6444/S-04@1395+6470、SEC §12、§14。
 - 定位 `apps/web/app/api/studio/works/[id]/beat-order/route.ts` → `apps/web/app/api/studio/works/[id]/submissions/route.ts` → `apps/web/lib/studio-director.ts` → `apps/web/lib/publication.ts` → `apps/web/app/studio/StudioWorkbench.tsx`
@@ -32,7 +50,17 @@ STD-C07 STD-D01
 
 ## WP-G1-04 · REV-G1-04-01
 
-STD-008 DLG-008 STD-R15
+<a id="wp-g1-04-scope"></a>
+
+**施工承接**　主核 2 项。原复核 HOLD，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜DLG-008 STD-008
+
+**配合**　STD-R15 → [WP-G1-07](Batch-06.md#wp-g1-07-scope)。只交本包对应动作的证据。
+
+**复用**　DLG-008 ← [WP-G7-05](Batch-02.md#wp-g7-05-scope)。共享证据按动作引用。
+
+**原整改与关联范围**　STD-008 DLG-008 STD-R15
 
 - 依据见 B3 S-03@1385+6457、§13.6.1、SEC §12。
 - 定位 `apps/web/app/api/studio/research-tasks/[id]/status/route.ts` → `apps/web/app/api/studio/research-tasks/[id]/events/route.ts` → `apps/web/app/api/studio/research-tasks/[id]/resume/route.ts` → `apps/web/lib/studio-research.ts` → `apps/web/app/studio/StudioWorkbench.tsx`

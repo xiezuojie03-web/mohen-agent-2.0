@@ -10,7 +10,14 @@ STC-02。沿用 04 全局壳。公开作品卡依赖 16，个性化依赖 10、1
 
 ## WP-G4-01 · REV-G4-01-01 至 05
 
-HOM-003 HOM-004 HOM-009 HOM-010 HOM-016 HOM-001 HOM-002
+<a id="wp-g4-01-scope"></a>
+
+**施工承接**　主核 7 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜HOM-003 HOM-004 HOM-009 HOM-010 HOM-016
+- 仅核生产证据｜HOM-001 HOM-002
+
+**原整改与关联范围**　HOM-003 HOM-004 HOM-009 HOM-010 HOM-016 HOM-001 HOM-002
 
 - 依据见 B3 G-02@269+6274、H-01@457+6351/H-02@468+6364。
 - 定位 `apps/web/app/actions/home-feed.ts` → `apps/web/lib/read-model-bridge.ts` → `apps/web/lib/home-card.ts` → `apps/web/app/components/HomeDiscoveryStage.tsx` → `tests/e2e/stc02-home-discovery.spec.ts`
@@ -21,7 +28,13 @@ HOM-003 HOM-004 HOM-009 HOM-010 HOM-016 HOM-001 HOM-002
 
 ## WP-G4-02 · REV-G4-02-01 至 05
 
-HOM-005 HOM-006 HOM-007 HOM-008
+<a id="wp-g4-02-scope"></a>
+
+**施工承接**　主核 4 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 核补充范围｜HOM-005 HOM-006 HOM-007 HOM-008
+
+**原整改与关联范围**　HOM-005 HOM-006 HOM-007 HOM-008
 
 - 依据见 B3 H-01@457+6351/H-02@468+6364、X-04@896+6416。
 - 定位 `apps/web/app/components/HomeDiscoveryStage.tsx` → `apps/web/lib/home-perspectives.ts` → `apps/web/lib/home-card.ts` → `tests/unit/stc02-home-perspectives.test.ts`

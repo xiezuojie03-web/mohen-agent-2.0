@@ -10,7 +10,21 @@ STC-03／知识与创作。05、06 提供研究快照，02 约束读取身份。
 
 ## WP-G1-09
 
-STD-I01 STD-I05 STD-I09
+<a id="wp-g1-09-scope"></a>
+
+**施工承接**　主核 27 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜KNO-004 KNO-005 KNO-010 KNO-012 KNO-013 KNO-014 KNO-015 KNO-016 KNO-017 KNO-018
+- 核补充范围｜DLG-004 DLG-005
+- 定点整改｜AST-005 AST-006 AST-007 GAT-004 GAT-005 STD-I01 STD-I02 STD-I03 STD-I04 STD-I05 STD-I06 STD-I07 STD-I08 STD-I09 STD-I10
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- DLG-004 DLG-005 KNO-004 KNO-005 GAT-004 GAT-005｜§19.19—21，接06合格证据，D03主张与D04解释分别绑定版本及G3/G4。错来源或用途拒绝，恢复沿原检查点。只消费独立签发。
+- KNO-014 KNO-015 KNO-016 KNO-017 KNO-018 STD-I03 STD-I04 AST-005 AST-006｜§19.6/9—14，核实体、事件、关系方向、时间精度和空间依据。时空候选与关系假设可回查，不确定位置不得生成精确边界。
+- KNO-010 KNO-012 KNO-013 STD-I02 STD-I06 STD-I07 STD-I08 STD-I10 AST-007｜§19.16—18、M5-03，区分事实、解释、五母题线索、当下联系和未决问题。核洞察回查、正反证并存、资格变化后降级，不把体验写成史实。
+
+**原整改与关联范围**　STD-I01 STD-I05 STD-I09
 
 - 依据见 B3 S-03@1385+6457/S-04@1395+6470、M5-03@1406+6743。
 - 定位 `apps/web/lib/studio-research-read.ts` → `apps/web/app/studio/StudioWorkbench.tsx` → `apps/web/lib/studio-director.ts` → `supabase/migrations/20261122190000_artifact_revision_claim_revision.sql`
@@ -21,7 +35,19 @@ STD-I01 STD-I05 STD-I09
 
 ## WP-G1-02
 
-STD-C01 STD-C02 STD-C03
+<a id="wp-g1-02-scope"></a>
+
+**施工承接**　主核 5 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜AST-009 STD-C01 STD-C02 STD-C03 STD-C04
+
+**复用**　STD-C01 ← [WP-G7-01](Batch-02.md#wp-g7-01-scope)、[WP-G7-03](Batch-02.md#wp-g7-03-scope)。共享证据按动作引用。
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- STD-C04 AST-009｜S-04/M5-03，H2确认绑定导演方案与研究快照，H3只收该版节拍。改选后旧版不得覆盖，重开核对选案与节拍一致。
+
+**原整改与关联范围**　STD-C01 STD-C02 STD-C03
 
 - 依据见 B3 S-04@1395+6470、M5-03@1406+6743、H1_H2_H3_AND_COMPONENTS_CONTRACT。
 - 定位 `apps/web/lib/studio-creation.ts` → `apps/web/app/api/studio/director-plans/route.ts` → `apps/web/app/api/studio/director-plans/[id]/select/route.ts` → `apps/web/lib/studio-director.ts` → `apps/web/app/studio/StudioWorkbench.tsx`

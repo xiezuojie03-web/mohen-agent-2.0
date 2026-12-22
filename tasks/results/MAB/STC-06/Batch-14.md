@@ -10,7 +10,19 @@ STC-02／知识资格。沿用 04 底座。14 独占检索中的 topicKey、逐�
 
 ## WP-G5-01 · REV-G5-01-01 至 07
 
-EXP-001 EXP-002 EXP-004 EXP-006 EXP-009 EXP-011 EXP-013 EXP-018 EXP-030
+<a id="wp-g5-01-scope"></a>
+
+**施工承接**　主核 16 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜EXP-018
+- 定点整改｜EXP-001 EXP-002 EXP-004 EXP-006 EXP-009 EXP-011 EXP-013 EXP-030
+- 追溯不增项｜EXP-003 EXP-005 EXP-010 EXP-012 EXP-014 EXP-015 EXP-028
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- EXP-003 EXP-005 EXP-010 EXP-012 EXP-014 EXP-015 EXP-028｜X-01/02，核焦点、人物事件地点关系及典籍线索。展开收起证据面板不丢舞台焦点；证据不足不得升级为确定关系。
+
+**原整改与关联范围**　EXP-001 EXP-002 EXP-004 EXP-006 EXP-009 EXP-011 EXP-013 EXP-018 EXP-030
 
 - 依据见 B3 X-01@854+6377、B3-CL-API-001。
 - 定位 `apps/web/app/api/explore/search/route.ts` → `apps/web/lib/mohen-agent/retrieve.ts` → `packages/data-access/src/qualification-read-context.mjs` → `apps/web/lib/relation-edge-evidence.ts` → `apps/web/app/explore/ExploreWorkbench.tsx` → `apps/web/app/api/explore/spatial/compare/route.ts` → `tests/unit/stc02-relation-edge-evidence.test.ts`
@@ -22,7 +34,18 @@ EXP-001 EXP-002 EXP-004 EXP-006 EXP-009 EXP-011 EXP-013 EXP-018 EXP-030
 
 ## WP-G5-03 · REV-G5-03-01 至 05
 
-EXP-029
+<a id="wp-g5-03-scope"></a>
+
+**施工承接**　主核 3 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜EXP-029
+- 追溯不增项｜EXP-007 EXP-008
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- EXP-007 EXP-008｜X-04，核地图线索、原图与历史地图的来源、图版和定位精度。缺空间依据时保留文字线索，不虚构几何。
+
+**原整改与关联范围**　EXP-029
 
 - 依据见 B3 X-04@896+6416、S1—S5。
 - 定位 `apps/web/app/api/explore/spatial/route.ts` → `apps/web/lib/spatial-evidence-view.ts` → `packages/data-access/src/historical-space-evidence-repository.mjs` → `apps/web/app/explore/ExploreSpatialPanel.tsx` → `tests/unit/stc02-spatial-evidence-view.test.ts` → `tests/e2e/stc02-explore-spatial-evidence.spec.ts` → `apps/web/app/explore/ExploreWorkbench.tsx`
@@ -33,7 +56,13 @@ EXP-029
 
 ## WP-G5-05 · REV-G5-05-01 至 07
 
-EXP-031
+<a id="wp-g5-05-scope"></a>
+
+**施工承接**　主核 1 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜EXP-031
+
+**原整改与关联范围**　EXP-031
 
 - 依据见 B3 §19.15.8。
 - 定位 `packages/data-access/src/invalidation.mjs` → `supabase/migrations/202610170800_invalidation_events.sql` → `supabase/migrations/202610170700_dependency_edges_align.sql` → `apps/web/lib/read-model-bridge.ts` → `apps/web/app/explore/ExploreWorkbench.tsx`

@@ -12,7 +12,23 @@ STC-03／来源权利。依赖 05 的项目身份。03 约束字节与备份，0
 
 ## WP-G1-05
 
-STD-B03 STD-R13
+<a id="wp-g1-05-scope"></a>
+
+**施工承接**　主核 16 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜KNO-002 KNO-003 KNO-009
+- 核补充范围｜DLG-001 DLG-002 DLG-003
+- 定点整改｜STD-B03 STD-R02 STD-R03 STD-R07 STD-R08 STD-R13
+- 追溯不增项｜AST-002 GAT-001 GAT-002 GAT-003
+
+**复用**　KNO-002 ← [WP-G7-04](Batch-03.md#wp-g7-04-scope)，KNO-003 ← [WP-G7-04](Batch-03.md#wp-g7-04-scope)，DLG-001 ← [WP-G7-04](Batch-03.md#wp-g7-04-scope)，DLG-002 ← [WP-G7-04](Batch-03.md#wp-g7-04-scope)，DLG-003 ← [WP-G7-04](Batch-03.md#wp-g7-04-scope)。共享证据按动作引用。
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- STD-R02 STD-R03 STD-R07 STD-R08 AST-002 KNO-009｜S-03、§19.8，按授权显示项目覆盖及截断，分开外部候选、L8线索和正式原件。核登记回执、哈希、来源与读取定位，未授权字节不落库。R02复用本人读取接口，仅补界面；R03账本按已核Schema，R07不把通用上传冒充来源登记，R08只在获准生产运行中写读取单元。
+- DLG-001 DLG-002 DLG-003 KNO-002 KNO-003 GAT-001 GAT-002 GAT-003｜M5-01、§19.5/7，03供原件，02供执行身份。逐段核D00接收、D01读取单元、D02观察及G0—G2签发，错版或缺资格回责任阶段，不能用登记成功代签。
+
+**原整改与关联范围**　STD-B03 STD-R13
 
 - 依据见 B3 S-03@1385+6457、§11.8.7.2。
 - 定位 `apps/web/app/studio/StudioWorkbench.tsx` → `apps/web/app/api/studio/attachments/route.ts` → `apps/web/app/api/studio/research-tasks/[id]/source-selection/route.ts` → `apps/web/app/api/studio/research-tasks/[id]/source-acquisition/route.ts` → `packages/data-access/src/private-source-registration-repository.mjs` → `packages/data-access/src/rights-actions.mjs`
@@ -23,7 +39,23 @@ STD-B03 STD-R13
 
 ## WP-G1-07 · REV-G1-07-01
 
-STD-R10 STD-R12 STD-R15 STD-R16
+<a id="wp-g1-07-scope"></a>
+
+**施工承接**　主核 15 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜KNO-011 KNO-023
+- 核补充范围｜KNO-021
+- 定点整改｜AST-003 AST-008 AST-014 KNO-020 STD-R09 STD-R10 STD-R11 STD-R12 STD-R15 STD-R16
+- 追溯不增项｜AST-004 STD-005
+
+**复用**　STD-R15 ← [WP-G1-04](Batch-01.md#wp-g1-04-scope)。共享证据按动作引用。
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- STD-005 STD-R09 STD-R11 AST-003 AST-004 AST-008｜S-03、§19.15—18，资料抽屉按准入展示阅读笔记、证据笔记与集合。抽查主张到原件的定位、反证与异主拒绝。私有候选与G5按需证据分开，反证比较不得自动裁决。07处理认识判断，禁止由笔记直接生成事实。
+- KNO-011 KNO-020 KNO-021 KNO-023 AST-014｜S-03、§19.15，核资产版本、来源链、依赖和复用。替换一条来源仅重算受影响下游，未变化引用不改版，依赖未知不能放行。
+
+**原整改与关联范围**　STD-R10 STD-R12 STD-R15 STD-R16
 
 - 依据见 B3 S-03@1385+6457、§11.5.9。
 - 定位 `apps/web/app/studio/StudioWorkbench.tsx` → `apps/web/app/api/studio/assets/route.ts` → `packages/data-access/src/studio-asset-repository.mjs` → `apps/web/lib/studio-research-read.ts`

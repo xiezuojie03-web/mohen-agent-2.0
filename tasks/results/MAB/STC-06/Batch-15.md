@@ -10,7 +10,19 @@ STC-02。只在 14 有效结果范围内展示，身份依赖 01、02。可独�
 
 ## WP-G5-02 · REV-G5-02-01 至 06
 
-EXP-016 EXP-017 EXP-019 EXP-020 EXP-021 EXP-022 EXP-023 EXP-032
+<a id="wp-g5-02-scope"></a>
+
+**施工承接**　主核 9 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 核补充范围｜EXP-023
+- 定点整改｜EXP-016 EXP-017 EXP-019 EXP-020 EXP-021 EXP-022 EXP-032
+- 追溯不增项｜EXP-024
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- EXP-024｜X-02/03，沿获准焦点继续探索，核分支归属与原路径返回；无权对象不得沿旧会话继续。
+
+**原整改与关联范围**　EXP-016 EXP-017 EXP-019 EXP-020 EXP-021 EXP-022 EXP-023 EXP-032
 
 - 依据见 B3 X-02@868+6390/X-03@882+6403、B3-CL-HOST-001。
 - 定位 `apps/web/app/api/explore/sessions/route.ts` → `apps/web/app/api/explore/sessions/[id]/route.ts` → `apps/web/app/api/explore/sessions/[id]/query/route.ts` → `apps/web/app/api/explore/sessions/[id]/return/route.ts` → `apps/web/app/explore/ExploreWorkbench.tsx` → `apps/web/lib/exploration-model.ts` → `tests/unit/stc02-exp-session-owner-only.test.ts`

@@ -12,7 +12,24 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 
 ## WP-G1-08
 
-STD-C09 STD-C13 STD-C11
+<a id="wp-g1-08-scope"></a>
+
+**施工承接**　主核 20 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜STD-C13
+- 核补充范围｜STD-C09 STD-D06 STD-D08
+- 定点整改｜AST-011 AST-015 STD-C07 STD-C08 STD-C10 STD-C11 STD-C12 STD-C14 STD-D01 STD-D02 STD-D03 STD-D04 STD-D05 XWK-020
+- 追溯不增项｜AST-012 STD-009
+
+**复用**　STD-C07 ← [WP-G1-01](Batch-01.md#wp-g1-01-scope)，STD-D01 ← [WP-G1-01](Batch-01.md#wp-g1-01-scope)，STD-C11 ← [WP-G7-01](Batch-02.md#wp-g7-01-scope)、[WP-G7-03](Batch-02.md#wp-g7-03-scope)，STD-D04 ← [WP-G7-01](Batch-02.md#wp-g7-01-scope)、[WP-G7-03](Batch-02.md#wp-g7-03-scope)。共享证据按动作引用。
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- STD-C07 STD-C08 STD-C10 STD-C12 AST-011｜S-04，01核结构写权。对选定段落口述修改，比较精确版本，拒绝不改正文，采纳只增一版，冲突不得覆盖。02核函数权限。
+- STD-009 STD-C14 STD-D08 AST-012 AST-015 XWK-020｜S-03/04，分离研究与作品输出。续研不回写旧稿，引用快照锁定来源与版本。变更后重验受影响依赖，不按标题猜配。
+- STD-D01 STD-D02 STD-D03 STD-D04 STD-D05 STD-D06｜S-04/C-04，01核投稿鉴权，02核函数权限，09接精确快照。核选版、预检、阻断提示、退回补改、重提与回执。预检通过不能替代发布资格。
+
+**原整改与关联范围**　STD-C09 STD-C13 STD-C11
 
 - 依据见 B3 S-04@1395+6470、§11.5.10。
 - 定位 `apps/web/app/api/studio/works/[id]/revisions/route.ts` → `apps/web/app/api/studio/works/[id]/revisions/[rev]/route.ts` → `apps/web/app/api/studio/works/[id]/restore/route.ts` → `apps/web/lib/studio-director.ts` → `apps/web/lib/publication.ts` → `apps/web/lib/studio-formal-qualification.ts` → `apps/web/lib/formal-publication-chain.ts`
@@ -23,7 +40,19 @@ STD-C09 STD-C13 STD-C11
 
 ## WP-G1-10
 
-STD-C05 STD-C06
+<a id="wp-g1-10-scope"></a>
+
+**施工承接**　主核 3 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜AST-010 STD-C05 STD-C06
+
+**复用**　STD-C06 ← [WP-G7-01](Batch-02.md#wp-g7-01-scope)、[WP-G7-03](Batch-02.md#wp-g7-03-scope)。共享证据按动作引用。
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- AST-010｜S-04，逐分镜核媒体资产版本、用途权利和替换记录。候选不得当作已选，缺许可保留拒绝并验证无写入。
+
+**原整改与关联范围**　STD-C05 STD-C06
 
 - 依据见 B3 S-04@1395+6470、M5-03@1406+6743。
 - 定位 `apps/web/app/api/studio/works/[id]/media-candidates/route.ts` → `apps/web/app/api/studio/works/[id]/media-selection/route.ts` → `apps/web/lib/studio-director.ts` → `packages/data-access/src/studio-asset-repository.mjs` → `packages/data-access/src/rights-actions.mjs` → `tests/unit/studio-media-boundary.test.ts`

@@ -10,7 +10,20 @@ STC-01负责唯一Host与适配，STC-03负责既有M5任务服务，STC-00保�
 
 ## WP-G4-05 · REV-G4-05-01 至 06
 
-GL-001 GL-002 GL-004 GL-010 GL-011 GL-012 GL-018
+<a id="wp-g4-05-scope"></a>
+
+**施工承接**　主核 9 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜GL-001
+- 核补充范围｜GL-013 GL-018
+- 定点整改｜GL-002 GL-004 GL-010 GL-011 GL-012
+- 追溯不增项｜GL-016
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- GL-013 GL-016｜G-03，等级申请与登录分开，核原路返回焦点和拒绝回退。GL-013受限时只限制相应申请及C-07，禁止擅改注册策略。
+
+**原整改与关联范围**　GL-001 GL-002 GL-004 GL-010 GL-011 GL-012 GL-018
 
 - 依据见 B3 G-01@256+6261/G-03@283+6287/G-06@328+6326。
 - 定位 `apps/web/app/layout.tsx` → `apps/web/app/components/GlobalNav.tsx` → `apps/web/app/components/MobilePrimaryNav.tsx` → `apps/web/app/api/session/me/route.ts` → `apps/web/app/register/page.tsx` → `apps/web/app/api/auth/logout/route.ts`
@@ -21,7 +34,26 @@ GL-001 GL-002 GL-004 GL-010 GL-011 GL-012 GL-018
 
 ## WP-G4-04 · REV-G4-04-01 至 06
 
-GL-003 GL-017 XWK-012
+<a id="wp-g4-04-scope"></a>
+
+**施工承接**　主核 25 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 继承核差｜MOH-001 MOH-003 MOH-004
+- 先核设计｜KNO-007
+- 核补充范围｜MOH-002 MOH-007 MOH-015 MOH-016 MOH-017 MOH-020
+- 定点整改｜AST-013 GL-003 GL-017 MOH-006 MOH-008 MOH-010 MOH-011 MOH-012 MOH-014 MOH-019 XWK-012 XWK-019
+- 追溯不增项｜MOH-009 MOH-013 MOH-018
+
+**复用**　MOH-014 ← [WP-G7-05](Batch-02.md#wp-g7-05-scope)。共享证据按动作引用。
+
+**本轮补充的对象、动作及验法**（受上列准入边界约束，不追改原复核）
+
+- MOH-001 MOH-002 MOH-003 MOH-004 MOH-019｜G-04，核唯一宿主、展开收起、并列尺寸与小屏降级。切面不得另起会话或改写舞台对象，重复挂载须检出。
+- MOH-006 MOH-007 MOH-008 MOH-009 MOH-013 MOH-014｜G-05/C-06，各面适配器只交最小合法情境，逐面核焦点版本、交接、刷新和撤权清理。02供运行身份，目标面重验，不能将情境当授权。
+- MOH-010 MOH-011 MOH-012 MOH-018 MOH-020 XWK-019｜G-04/05，意图不明先澄清，再预览和显式确认。核采纳、忽略、失败恢复与重试幂等，拒绝或未确认无业务写入。
+- MOH-015 MOH-016 MOH-017 AST-013 KNO-007｜M5-02，区分提示偏好、会话、同意反馈资产和运行记录。核同主体任务事件回放与换号清理。反馈不得推定同意，AST-013按复核限制，L6仅核设计缺口，禁止新建第二事件账。
+
+**原整改与关联范围**　GL-003 GL-017 XWK-012
 
 - 依据见 B3 G-04@299+6300/G-05@312+6313、C-06@3145+6704、§13.6.1。
 - 定位 `apps/web/app/lib/mohen/host-context.tsx` → `apps/web/app/components/MohenHost.tsx` → `apps/web/app/lib/mohen/adapter-contract.ts` → `apps/web/app/lib/mohen/host-state.ts` → `apps/web/lib/studio-research.ts`
@@ -34,7 +66,14 @@ GL-003 GL-017 XWK-012
 
 ## WP-G4-06 · REV-G4-06-01 至 03
 
-GL-005 GL-006 GL-007 GL-008 GL-009
+<a id="wp-g4-06-scope"></a>
+
+**施工承接**　主核 5 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
+
+- 定点整改｜GL-006 GL-007 GL-008 GL-009
+- 仅核生产证据｜GL-005
+
+**原整改与关联范围**　GL-005 GL-006 GL-007 GL-008 GL-009
 
 - 依据见 B3 G-07@335+6339。
 - 定位 `apps/web/app/components/GlobalNav.tsx` → `apps/web/app/api/search/route.ts` → `apps/web/app/api/notifications/route.ts` → `packages/data-access/src/notification-repository.mjs`
