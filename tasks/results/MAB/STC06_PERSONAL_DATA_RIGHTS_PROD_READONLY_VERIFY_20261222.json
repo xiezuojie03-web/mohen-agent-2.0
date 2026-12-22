@@ -1,0 +1,397 @@
+{
+  "verifiedAt": "2026-12-22T04:35:40.055Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "production zero-side-effect read-only verification; no real export generated and no real deletion performed",
+  "checks": [
+    {
+      "name": "部署状态 READY 且 commit 与本地 main HEAD 一致",
+      "pass": true,
+      "detail": {
+        "id": "dpl_Ea3gcWfvrr4fYVAgGpyCYGDC4btS",
+        "url": "mohen-agent-2-0-51f09c5bk-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "target": "production",
+        "commitSha": "6e55cd4225cbc36bf6c66b5dee9dd790020b1df8",
+        "commitRef": "main"
+      }
+    },
+    {
+      "name": "核验前生产无导出/删除/持有数据行",
+      "pass": true,
+      "detail": {
+        "export_requests": 0,
+        "export_receipts": 0,
+        "deletion_requests": 0,
+        "deletion_receipts": 0,
+        "hold_flags": 0,
+        "data_rights_receipts": 0
+      }
+    },
+    {
+      "name": "12 个导出/删除路由匿名访问均为 401（中间件/会话拒绝，路由可达）",
+      "pass": true,
+      "detail": [
+        {
+          "method": "GET",
+          "path": "/api/personal/exports",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/exports/preview",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/exports",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/exports/11111111-1111-4111-8111-111111111111",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/exports/11111111-1111-4111-8111-111111111111/revoke",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/exports/11111111-1111-4111-8111-111111111111/credential",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/exports/11111111-1111-4111-8111-111111111111/download?token=x",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/deletions",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/deletions/preview?scope=PERSONAL_SPACE",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/deletions",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/deletions/11111111-1111-4111-8111-111111111111",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/deletions/11111111-1111-4111-8111-111111111111/retry",
+          "status": 401,
+          "reason": "login_required",
+          "cacheControl": "private, no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "name": "QA 导出范围预览只读 200（8 类可选、7 天有效、2 类不可用诚实列出）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "policyVersion": "personal-data-rights-v1",
+        "categories": 8,
+        "unavailable": 2,
+        "validityDays": 7
+      }
+    },
+    {
+      "name": "QA 导出列表只读 200（无既有请求/临时包）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "exports": 0,
+        "cleanedExpired": 0
+      }
+    },
+    {
+      "name": "QA 删除列表只读 200（无既有删除请求）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "deletions": 0
+      }
+    },
+    {
+      "name": "QA 整个 Personal 空间删除预览只读 200（摘要/保留例外/备份周期/来源对象/不支持账户注销）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "policyVersion": "personal-data-rights-v1",
+        "digestPrefix": "354b83a560b5",
+        "estimatedDeletions": {
+          "saves": 1,
+          "collections": 7,
+          "collectionItems": 0,
+          "actionNotes": 8,
+          "tags": 7,
+          "tagAssignments": 0,
+          "preferenceCurrent": 1,
+          "preferenceEvents": 9
+        },
+        "grantsToRevoke": 0,
+        "exportPackagesToPurge": 0,
+        "retained": [
+          "personal_data_grants",
+          "write_receipts",
+          "data_rights_receipts",
+          "preference_change_events"
+        ],
+        "backupNotice": "PENDING_BACKUP_CYCLE",
+        "sourceObjects": "UNTOUCHED",
+        "unsupported": [
+          "ACCOUNT"
+        ],
+        "requiresConfirmation": true
+      }
+    },
+    {
+      "name": "账户注销范围明确拒绝 422 ACTION_NOT_ALLOWED",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "body": {
+          "ok": false,
+          "reason": "ACTION_NOT_ALLOWED",
+          "reason_code": "ACTION_NOT_ALLOWED"
+        }
+      }
+    },
+    {
+      "name": "非法单对象范围参数 422 TYPED_REF_INVALID",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "body": {
+          "ok": false,
+          "reason": "TYPED_REF_INVALID",
+          "reason_code": "TYPED_REF_INVALID"
+        }
+      }
+    },
+    {
+      "name": "导出请求携带 owner_user_id 被拒 403 PRINCIPAL_MISMATCH（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "body": {
+          "ok": false,
+          "reason": "PRINCIPAL_MISMATCH",
+          "reason_code": "PRINCIPAL_MISMATCH"
+        }
+      }
+    },
+    {
+      "name": "删除请求携带 owner_user_id 被拒 403 PRINCIPAL_MISMATCH（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "body": {
+          "ok": false,
+          "reason": "PRINCIPAL_MISMATCH",
+          "reason_code": "PRINCIPAL_MISMATCH"
+        }
+      }
+    },
+    {
+      "name": "删除请求 scope=ACCOUNT 被拒 422 ACTION_NOT_ALLOWED（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "body": {
+          "ok": false,
+          "reason": "ACTION_NOT_ALLOWED",
+          "reason_code": "ACTION_NOT_ALLOWED"
+        }
+      }
+    },
+    {
+      "name": "删除请求未二次确认被拒 422 CONFIRMATION_REQUIRED（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "body": {
+          "ok": false,
+          "reason": "CONFIRMATION_REQUIRED",
+          "reason_code": "CONFIRMATION_REQUIRED"
+        }
+      }
+    },
+    {
+      "name": "PEER 本人导出/删除列表与预览只读 200，与 QA 相互隔离（无共享请求）",
+      "pass": true,
+      "detail": {
+        "exportsStatus": 200,
+        "exports": 0,
+        "deletionsStatus": 200,
+        "deletions": 0,
+        "previewStatus": 200,
+        "digestPrefix": "3e90f09966d3"
+      }
+    },
+    {
+      "name": "核验后生产仍无任何导出/删除/持有数据行或写入回执（零副作用）",
+      "pass": true,
+      "detail": {
+        "export_requests": 0,
+        "export_receipts": 0,
+        "deletion_requests": 0,
+        "deletion_receipts": 0,
+        "hold_flags": 0,
+        "data_rights_receipts": 0
+      }
+    }
+  ],
+  "deployment": {
+    "id": "dpl_Ea3gcWfvrr4fYVAgGpyCYGDC4btS",
+    "url": "mohen-agent-2-0-51f09c5bk-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "target": "production",
+    "commitSha": "6e55cd4225cbc36bf6c66b5dee9dd790020b1df8",
+    "commitRef": "main"
+  },
+  "dbBefore": {
+    "export_requests": 0,
+    "export_receipts": 0,
+    "deletion_requests": 0,
+    "deletion_receipts": 0,
+    "hold_flags": 0,
+    "data_rights_receipts": 0
+  },
+  "anonymous": [
+    {
+      "method": "GET",
+      "path": "/api/personal/exports",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/exports/preview",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/exports",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/exports/11111111-1111-4111-8111-111111111111",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/exports/11111111-1111-4111-8111-111111111111/revoke",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/exports/11111111-1111-4111-8111-111111111111/credential",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/exports/11111111-1111-4111-8111-111111111111/download?token=x",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/deletions",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/deletions/preview?scope=PERSONAL_SPACE",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/deletions",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/deletions/11111111-1111-4111-8111-111111111111",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/deletions/11111111-1111-4111-8111-111111111111/retry",
+      "status": 401,
+      "reason": "login_required",
+      "cacheControl": "private, no-store, max-age=0"
+    }
+  ],
+  "dbAfter": {
+    "export_requests": 0,
+    "export_receipts": 0,
+    "deletion_requests": 0,
+    "deletion_receipts": 0,
+    "hold_flags": 0,
+    "data_rights_receipts": 0
+  },
+  "allPassed": true
+}
