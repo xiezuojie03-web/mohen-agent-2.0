@@ -1618,3 +1618,14 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 未覆盖/未验证：生产未执行 Grant 创建/激活/撤回（生产注册表为空、默认 DENY；审批端点固定 503 HOLD，XWK-014 有效授权未证前不开放，503 不算激活成功）；生产 Grant 行生命周期仅隔离库真实 PG 验证；授权“越范围”的消费端匹配与缓存复用拒绝依赖后续消费方实现，本轮仅验证 `current_grant_allows` 的本人/用途/动作/期限重验与 `data_scope`/`allowed_actions` 存储；未新增 API/迁移；`suspend_personal_data_grant` 无 HTTP 路由（仅数据库受控函数）；P-03 新表纳入导出/删除仍 HOLD；未做审批端点真实激活（按 HOLD 不允许）。
 - 阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`，不据此宣称 Batch-10 或 Batch-20 通过，不提交 Owner 最终签收。
 - 下一动作：按 REMEDIATION §3 继续——C-05 WATCH 收藏/札记/撤权与 Resume WATCH 来源评估启用、P-03 新表纳入导出/删除、六面最小合法情境与协作正反例、HOME 逐卡合格投影与 `countQualifiedCards`、WAT-020 真实媒资字节、材料资格重验与同项目续办、G-02 搜索/通知/提示交互、EXP 路径/失效恢复；R4 仍需真实读屏软件、真机与 200% 缩放补证（`NOT_VERIFIED`/`NOT_RUN`）；Batch-20 逐项判定。
+
+
+## 2026-12-22｜STC-06剩余任务优先级与功能完整性交接校准（云端文档工作）
+
+- 起始核验：本轮读取 GitHub main HEAD `7b174818bee95760f4390b1f5dba1c011c28cd0b`；部署代码版本仍为 `cc4ae5ad`（READY）。明确区分 main 文档核验基线与生产部署代码版本。未修改代码、数据库、生产数据、环境变量或部署。
+- 依据：PLAN V6.27 §3.4；AGENTS §1—5；CURRENT；CAPABILITY_STATUS；STC-06 README、REMEDIATION、Batch-20及现有progress证据。
+- 问题裁定：原 REMEDIATION V1.1 的部分施工表述已落后于实际成果（MOH-005、PER-022/023、P-03、H-04/API-081、Grant等已有实现/隔离验证/生产只读核验），容易把“已完成的工程接线”与“尚未完成的生产正向操作/页面验收”混淆。不是重开旧批次的依据。
+- 正式校准：REMEDIATION 升为 V1.2，明确 CURRENT/CAPABILITY_STATUS/最新progress和实际证据决定真实断点；以Studio自然语言创作链为P0，随后完成唯一Host六工作面真实协作，再按原卡补齐HOME/EXP/Studio/Admin/WATCH/Personal功能闭环、G-02与R4，最终回到Batch-20。没有新建阶段、工作包或平行队列，PLAN V6.27总体路线不变。
+- 新增执行原则：一个功能启动后，在授权范围内尽量完成用户可操作的端到端闭环，不以数据库/API/占位页面作为功能完成；遇到外部依赖、权利或安全阻断，完成可独立部分并记录责任、解除条件和恢复入口。已完成实现与有效证据直接继承，不重复施工。
+- 同步文件：`tasks/results/MAB/STC-06/REMEDIATION.md`（V1.2，提交 `35eee6181ca411c3863f6e285e91331830745cb6`）；`tasks/results/MAB/STC-06/README.md`（本地唯一入口更新，提交 `e09b79457061160aaa07a288100d9adcafb780ab`）；根目录 `CURRENT.md`（区分起始main核验HEAD与部署代码SHA，重排下一动作，提交 `617d988a35d2bf403901915a255606d6b3aabe44`）。
+- 状态：仅完成云端文档校准；STC06仍为 `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`。未宣告任何代码功能、六面接入或阶段C准出。Owner另行启动后由本地执行方按更新后的唯一入口连续施工。
