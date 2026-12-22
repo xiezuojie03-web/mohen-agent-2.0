@@ -232,7 +232,7 @@ type D00AuthorizationResolution =
   | { kind: "approved"; authorizationId: string; runId: string }
   | { kind: "pending"; authorizationId: string }
   | { kind: "blocked"; reason: string; authorizationId?: string; status?: string; decisionReason?: string | null }
-  | { kind: "unavailable" };
+  | { kind: "unavailable"; error?: string };
 
 /**
  * 产品化 D00 首次执行授权：复用既有 DB 授权表与独立授权服务。
@@ -248,7 +248,7 @@ async function resolveD00ExecutionAuthorization(params: {
   try {
     const inputDigest = d00InputDigest(params.stageInput);
     const policy = d00RegistryPolicy();
-    if (!policy) return { kind: "unavailable" };
+    if (!policy) return { kind: "unavailable", error: "d00_registry_policy_unavailable" };
     await sweepExpiredD00Authorizations(params.taskId);
     const open = await readOpenD00Authorization(params.taskId, inputDigest);
     if (open?.status === "approved") {
@@ -295,7 +295,7 @@ async function resolveD00ExecutionAuthorization(params: {
       );
       requestedBy = typeof ownerRows?.[0]?.owner_user_id === "string" ? ownerRows[0].owner_user_id : "";
     }
-    if (!requestedBy) return { kind: "unavailable" };
+    if (!requestedBy) return { kind: "unavailable", error: "requested_by_missing" };
     try {
       const created = await createPendingD00Authorization({
         taskId: params.taskId, projectId: params.projectId, requestedBy,
@@ -303,7 +303,7 @@ async function resolveD00ExecutionAuthorization(params: {
         sourceVersionId: params.source.sourceVersionId, assetRevisionId: params.source.assetRevisionId,
         rawSha256: params.source.sha256, inputDigest, registryDigest: policy.registryDigest,
       });
-      if (!created) return { kind: "unavailable" };
+      if (!created) return { kind: "unavailable", error: "create_pending_returned_null" };
       return { kind: "pending", authorizationId: created.authorizationId };
     } catch (error) {
       console.error(`[studio-production] createPendingD00Authorization failed: ${error instanceof Error ? error.message : String(error)}`);
@@ -312,11 +312,11 @@ async function resolveD00ExecutionAuthorization(params: {
         return { kind: "approved", authorizationId: raced.authorizationId, runId: raced.runId };
       }
       if (raced?.status === "pending") return { kind: "pending", authorizationId: raced.authorizationId };
-      return { kind: "unavailable" };
+      return { kind: "unavailable", error: `create_pending_failed:${error instanceof Error ? error.message : String(error)}`.slice(0, 300) };
     }
   } catch (error) {
     console.error(`[studio-production] resolveD00ExecutionAuthorization failed: ${error instanceof Error ? error.message : String(error)}`);
-    return { kind: "unavailable" };
+    return { kind: "unavailable", error: `resolve_failed:${error instanceof Error ? error.message : String(error)}`.slice(0, 300) };
   }
 }
 
@@ -384,6 +384,8 @@ export async function triggerProduction(taskId: string, intent: string, projectI
           decisionReason: resolution.decisionReason ?? null,
         };
       } else {
+        const diagnostic = resolution.error ?? "unknown";
+        await addEvent(taskId, "D00", "production_d00_authorization_unavailable", { error: diagnostic });
         return { runId: "", started: false, reason: "production_d00_approval_binding_required" };
       }
     }

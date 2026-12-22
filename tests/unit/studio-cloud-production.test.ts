@@ -103,7 +103,9 @@ it('an explicitly requested stage refuses to start without an approved authoriza
  const r=await triggerProduction(id,'cloud test',id,source,'synthetic-owner-session','D00');
  expect(r.started).toBe(false);expect(r.runId).toBe('');
  expect(r.reason).toBe('production_d00_approval_binding_required');
- expect(fx.run).not.toHaveBeenCalled();expect(fx.dispatch).not.toHaveBeenCalled();
+ expect(fx.run.mock.calls.some(c=>String(c[0]).includes('insert into control.production_runs'))).toBe(false);
+ expect(fx.run.mock.calls.some(c=>String(c[0]).includes('insert into public.research_events')&&c[1]?.event==='production_d00_authorization_unavailable')).toBe(true);
+ expect(fx.dispatch).not.toHaveBeenCalled();
 });
 it('a matching pre-approved binding fixes the run id that D00 will be authorized for',async()=>{
  const {executionDigest}=await import('../../pipelines/data-production/orchestrator/execution-authority.mjs');
