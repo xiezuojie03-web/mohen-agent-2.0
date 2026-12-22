@@ -4,13 +4,23 @@ import {cloudProductionInputDigest,claimCloudProductionRun,executeCloudProductio
 const id=()=>randomUUID();
 const input=()=>({run_id:id(),research_intent:'cloud scope fixture',scope:{project_id:id(),root_task_id:id(),original_id:id(),page_number:1},consumer_method_plan:{methods:[{method_id:'C01',method_version:'v1'}]},owner_session_token:'test-owner'});
 test('claim uses existing production run with exact frozen input, after Owner original verification',async()=>{
- const e=input();let verified=false;const db={queryRows:async(sql,params)=>{assert.equal(verified,true);assert.match(sql,/cloud_dispatch/);assert.match(sql,/scope=.*::jsonb/);assert.match(sql,/is null/);assert.equal(params.digest,cloudProductionInputDigest(e));return [{run_id:e.run_id}];}};
- assert.equal(await claimCloudProductionRun({db,input:e,verifyOwnerOriginal:async v=>{assert.equal(v,e);verified=true;}}),true);
+ const e=input();let verified=false,seen=null;
+ const control={claim:async i=>{assert.equal(verified,true);seen=i;return true;}};
+ assert.equal(await claimCloudProductionRun({control,input:e,verifyOwnerOriginal:async v=>{assert.equal(v,e);verified=true;}}),true);
+ assert.equal(seen.run_id,e.run_id);assert.equal(seen.research_intent,e.research_intent);
+ assert.deepEqual(seen.scope,e.scope);assert.equal(seen.digest,cloudProductionInputDigest(e));
 });
 test('Owner denial, frozen-scope mismatch and repeat claims never authorize execution',async()=>{
- const e=input();let queries=0;const db={queryRows:async()=>{queries++;return [];}};
- await assert.rejects(()=>claimCloudProductionRun({db,input:e,verifyOwnerOriginal:async()=>{throw Error('OWNER_DENIED');}}),/OWNER_DENIED/);assert.equal(queries,0);
- assert.equal(await claimCloudProductionRun({db,input:e,verifyOwnerOriginal:async()=>{}}),false);
+ const e=input();let claims=0;const control={claim:async()=>{claims++;return false;}};
+ await assert.rejects(()=>claimCloudProductionRun({control,input:e,verifyOwnerOriginal:async()=>{throw Error('OWNER_DENIED');}}),/OWNER_DENIED/);assert.equal(claims,0);
+ assert.equal(await claimCloudProductionRun({control,input:e,verifyOwnerOriginal:async()=>{}}),false);
+ assert.equal(claims,1);
+});
+test('claim requires the dedicated Cloud Control port and never falls back to queryRows',async()=>{
+ const e=input();let verified=false,queries=0;
+ await assert.rejects(()=>claimCloudProductionRun({db:{queryRows:async()=>{queries++;return [{run_id:e.run_id}];}},input:e,verifyOwnerOriginal:async()=>{verified=true;}}),/CLOUD_CONTROL_REQUIRED/);
+ assert.equal(verified,false);assert.equal(queries,0);
+ await assert.rejects(()=>claimCloudProductionRun({control:{},input:e,verifyOwnerOriginal:async()=>{}}),/CLOUD_CONTROL_REQUIRED/);
 });
 test('short-lived Owner token is not part of immutable work identity and is never persisted',()=>{
  const e=input(),first=cloudProductionInputDigest(e);assert.equal(first,cloudProductionInputDigest({...e,owner_session_token:'renewed-token'}));

@@ -4,28 +4,39 @@ import {createCloudProductionDispatch} from '../../pipelines/data-production/orc
 const credential='synthetic-dispatch-credential-at-least-32';
 function input(){return {run_id:randomUUID(),research_intent:'fixture',scope:{project_id:randomUUID(),root_task_id:randomUUID(),original_id:randomUUID(),page_number:1},consumer_method_plan:{methods:[{method_id:'C01',method_version:'v1'}]},owner_session_token:'synthetic-owner'};}
 const environment={MOHEN_CLOUD_EXECUTION_ENABLED:'true',MOHEN_CLOUD_EXECUTOR_CREDENTIAL:credential,MOHEN_PRODUCER_DATABASE_URL:'postgresql://mohen_producer:synthetic@db.invalid/test'};
+function controlPort({claim,hold,readTerminal}={}){
+ return {
+  claim:claim??(async()=>true),
+  hold:hold??(async()=>true),
+  readTerminal:readTerminal??(async runId=>({run_id:runId,status:'HOLD',stage:'D00',reason_code:null})),
+ };
+}
+test('missing dedicated Cloud Control port refuses before any request, Owner lookup or durable claim',async()=>{
+ let touched=0;const handle=createCloudProductionServer({environment,projectRoot:process.cwd(),verifyOwnerOriginal:async()=>{touched++;}});
+ const response=await handle(new Request('https://worker.invalid/execute',{method:'POST',body:'{}'}));
+ assert.equal(response.status,503);assert.equal(touched,0);
+ assert.equal((await response.json()).reason,'cloud_executor_not_configured');
+});
 test('default cloud server refuses incomplete independent authority before claiming any durable run',async()=>{
- let queries=0;const e=input();const handle=createCloudProductionServer({environment,projectRoot:process.cwd(),verifyOwnerOriginal:async()=>{},db:{queryRows:async()=>{queries++;return [{run_id:e.run_id}];}}});
+ let claims=0;const e=input();const handle=createCloudProductionServer({environment,projectRoot:process.cwd(),verifyOwnerOriginal:async()=>{},control:controlPort({claim:async()=>{claims++;return true;}})});
  const dispatch=createCloudProductionDispatch({url:'https://worker.invalid/execute',credential,fetchImpl:async(u,o)=>handle(new Request(u,o))});
- await assert.rejects(()=>dispatch(e),/CLOUD_EXECUTOR_UNCERTAIN/);assert.equal(queries,0);
+ await assert.rejects(()=>dispatch(e),/CLOUD_EXECUTOR_UNCERTAIN/);assert.equal(claims,0);
 });
 test('post-claim setup failure becomes durable HOLD without replaying the same claimed run',async()=>{
- const e=input();let status='RUNNING',claimed=false,reason;
+ const e=input();let status='RUNNING',claimed=false,reason,claims=0;
  const handle=createCloudProductionServer({environment,projectRoot:process.cwd(),verifyOwnerOriginal:async()=>{},
   execute:async()=>{throw Error('untrusted secret error must not appear');},
   verifyProducerConnection:async()=>{},
-  db:{queryRows:async(sql,p)=>{
-    if(sql.startsWith('update')&&sql.includes('claimed_at')){if(claimed)return [];claimed=true;return [{run_id:e.run_id}];}
-    if(sql.startsWith('update')&&sql.includes("status='HOLD'")){
-      assert.match(sql,/'reason_code',:'reason'::text/);
-      status='HOLD';reason=p.reason;return [{run_id:e.run_id}];
-    }
-    return [{run_id:e.run_id,status,current_stage:'D00',terminal:{reason_code:reason}}];
-  }}});
+  control:controlPort({
+   claim:async()=>{claims++;if(claimed)return false;claimed=true;return true;},
+   hold:async i=>{assert.equal(i.run_id,e.run_id);status='HOLD';reason=i.reason;return true;},
+   readTerminal:async runId=>({run_id:runId,status,stage:'D00',reason_code:reason}),
+  })});
  const dispatch=createCloudProductionDispatch({url:'https://worker.invalid/execute',credential,fetchImpl:async(u,o)=>handle(new Request(u,o))});
  const result=await dispatch(e);assert.equal(status,'HOLD');assert.equal(result.status,'HOLD');assert.equal(result.reason_code,'CLOUD_EXECUTOR_SETUP_FAILED');
  assert.equal(JSON.stringify(result).includes('untrusted secret'),false);
  await assert.rejects(()=>dispatch(e),/CLOUD_EXECUTOR_ALREADY_CLAIMED/);
+ assert.equal(claims,2);
 });
 
 
@@ -35,7 +46,7 @@ test('invalid actual Producer TLS login is denied before claiming a run',async()
    verifyOwnerOriginal:async()=>{ownerChecks++;},
    verifyProducerConnection:async()=>{preflight++;throw Error('sensitive connection failure, do not expose');},
    execute:async()=>{executed++;return {run_id:e.run_id,status:'HOLD',stage:'D00'};},
-   db:{queryRows:async()=>{claims++;return [{run_id:e.run_id}];}}});
+   control:controlPort({claim:async()=>{claims++;return true;}})});
  const dispatch=createCloudProductionDispatch({url:'https://worker.invalid/execute',credential,
    fetchImpl:async(url,options)=>handle(new Request(url,options))});
  await assert.rejects(()=>dispatch(e),/CLOUD_EXECUTOR_UNCERTAIN/);
@@ -50,7 +61,7 @@ test('Owner validation still precedes Producer preflight and run claim',async()=
  const handle=createCloudProductionServer({environment,projectRoot:process.cwd(),
    verifyOwnerOriginal:async()=>{throw Error('OWNER_DENIED');},
    verifyProducerConnection:async()=>{probes++;},execute:async()=>{},
-   db:{queryRows:async()=>{claims++;return [{run_id:e.run_id}];}}});
+   control:controlPort({claim:async()=>{claims++;return true;}})});
  const dispatch=createCloudProductionDispatch({url:'https://worker.invalid/execute',credential,
    fetchImpl:async(url,options)=>handle(new Request(url,options))});
  await assert.rejects(()=>dispatch(e),/CLOUD_EXECUTOR_UNCERTAIN/);
@@ -62,7 +73,7 @@ test('passing Producer preflight preserves one-time claim and bounded terminal',
  const handle=createCloudProductionServer({environment,projectRoot:process.cwd(),
    verifyOwnerOriginal:async()=>{},verifyProducerConnection:async()=>{probes++;},
    execute:async()=>{executed++;return {run_id:e.run_id,status:'HOLD',stage:'D00',reason_code:'WAITING_GATE'};},
-   db:{queryRows:async()=>{claimed++;return [{run_id:e.run_id}];}}});
+   control:controlPort({claim:async()=>{claimed++;return true;}})});
  const dispatch=createCloudProductionDispatch({url:'https://worker.invalid/execute',credential,
    fetchImpl:async(url,options)=>handle(new Request(url,options))});
  const result=await dispatch(e);
@@ -109,7 +120,7 @@ test('both server preflight pools accept split secrets with verified TLS before 
   MOHEN_PRIVATE_WORKER_DATABASE_URL:'postgresql://fixture_worker@db.invalid/test?sslmode=verify-full',
   MOHEN_PRIVATE_WORKER_DATABASE_PASSWORD:'test@worker',
  }),projectRoot:process.cwd(),
- db:{queryRows:async()=>{claims++;return [{run_id:e.run_id}];}}});
+ control:controlPort({claim:async()=>{claims++;return true;}})});
  const dispatch=createCloudProductionDispatch({url:'https://worker.invalid/execute',credential,
   fetchImpl:async(url,options)=>handle(new Request(url,options))});
  await assert.rejects(()=>dispatch(e),/CLOUD_EXECUTOR_UNCERTAIN/);

@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';
 import {getVercelOidcToken} from '@vercel/oidc';
-import {queryRows} from '@mohen/data-access';
+import {createCloudControlPort} from '@mohen/data-access';
 import {createCloudProductionServer} from '../../../../../../pipelines/data-production/orchestrator/cloud-production-server.mjs';
 import {probeCloudProductionRunner} from '../../../../../../pipelines/data-production/orchestrator/cloud-production-runtime.mjs';
 // @ts-expect-error .mjs module has no emitted declaration
@@ -56,8 +56,9 @@ export async function POST(request:Request){
   const environment:Record<string,string|undefined>=token?{...process.env,MOHEN_D00_PREVIEW_OIDC_TOKEN:token}:{...process.env};
   for(const key of EXECUTION_FORBIDDEN)delete environment[key];
   const resumeProvider=resumeProviderFor(environment);
+  // 受控状态写入与 Web 只读查询分离：Cloud Control 仅经专用最小权限端口调用。
   // @ts-expect-error .mjs module has no emitted declaration
-  return await createCloudProductionServer({environment,projectRoot:root(),db:{queryRows},resumeProvider})(request);
+  return await createCloudProductionServer({environment,projectRoot:root(),control:createCloudControlPort(),resumeProvider})(request);
  }
  catch{console.error('cloud_production_executor_unavailable');return Response.json({ok:false,reason:'cloud_executor_unavailable'},{status:503});}
 }

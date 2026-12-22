@@ -387,6 +387,7 @@ export { createStudioDelegationRepository } from './studio-delegation-repository
 export {assessStudioReceiptCandidates} from './studio-candidate-assessment.mjs';
 
 export {createStudioExecutionRepository} from './studio-execution-repository.mjs';
+export {createCloudControlPort} from './cloud-control.mjs';
 export {createStudioCandidateReceiver} from './studio-receive-candidate.mjs';
 export {createWorkQualificationReader,workContentDigest} from './work-qualification-reader.mjs';
 

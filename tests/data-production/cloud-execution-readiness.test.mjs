@@ -60,7 +60,14 @@ test('readiness reports bounded component codes without secret values or runtime
 });
 test('server rejects incomplete default execution before any Owner lookup or durable claim',async()=>{
   let touched=false;const env=cloudEnvironment();delete env.MOHEN_INDEPENDENT_GATE_VERIFY_CREDENTIAL;
-  const handler=createCloudProductionServer({environment:env,projectRoot:process.cwd(),db:{queryRows:async()=>{touched=true;}},verifyOwnerOriginal:async()=>{touched=true;}});
+  const control={claim:async()=>{touched=true;return true;},hold:async()=>{touched=true;return true;},readTerminal:async()=>{touched=true;return null;}};
+  const handler=createCloudProductionServer({environment:env,projectRoot:process.cwd(),control,verifyOwnerOriginal:async()=>{touched=true;}});
+  const response=await handler(new Request('https://worker.invalid/execute',{method:'POST'}));
+  assert.equal(response.status,503);assert.equal(touched,false);
+  assert.equal((await response.json()).reason,'cloud_executor_not_configured');
+});
+test('server without the dedicated Cloud Control port stays closed',async()=>{
+  let touched=false;const handler=createCloudProductionServer({environment:cloudEnvironment(),projectRoot:process.cwd(),verifyOwnerOriginal:async()=>{touched=true;}});
   const response=await handler(new Request('https://worker.invalid/execute',{method:'POST'}));
   assert.equal(response.status,503);assert.equal(touched,false);
   assert.equal((await response.json()).reason,'cloud_executor_not_configured');

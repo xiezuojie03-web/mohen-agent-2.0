@@ -12,17 +12,14 @@ export function cloudProductionInputDigest(v){
   consumer_method_plan:v.consumer_method_plan,...(v.to_stage===undefined?{}:{to_stage:v.to_stage}),
   ...(from==='D00'?{}:{from_stage:from})});
 }
-export async function claimCloudProductionRun({db,input,verifyOwnerOriginal}){
+export async function claimCloudProductionRun({control,input,verifyOwnerOriginal}){
  if(typeof verifyOwnerOriginal!=='function')throw Error('CLOUD_OWNER_VERIFIER_REQUIRED');
+ // Cloud Control 写入必须经专用最小权限端口，不得复用 Web 通用 queryRows/DATABASE_URL。
+ if(!control||typeof control.claim!=='function')throw Error('CLOUD_CONTROL_REQUIRED');
  await verifyOwnerOriginal(input);
- const rows=await db.queryRows(`update control.production_runs
-   set metadata=jsonb_set(metadata,'{cloud_dispatch,claimed_at}',to_jsonb(now()::text),true)
-   where run_id=:'id'::uuid and architecture_generation='mohen.six-stage.v1' and status='RUNNING'
-     and research_intent=:'intent' and scope=:'scope'::jsonb
-     and metadata->'cloud_dispatch'->>'input_digest'=:'digest'
-     and metadata->'cloud_dispatch'->>'claimed_at' is null
-   returning run_id::text as run_id`,{id:input.run_id,intent:input.research_intent,scope:JSON.stringify(input.scope),digest:cloudProductionInputDigest(input)});
- return rows.length===1&&rows[0].run_id===input.run_id;
+ const claimed=await control.claim({run_id:input.run_id,research_intent:input.research_intent,
+  scope:input.scope,digest:cloudProductionInputDigest(input)});
+ return claimed===true;
 }
 export function awaitProductionChild(command,args,options,{timeoutMs=240000,startupProbe=false}={}){
  return new Promise((resolve,reject)=>{

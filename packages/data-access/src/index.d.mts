@@ -145,6 +145,31 @@ export declare function createAppTransaction(pool:{connect:Function},identityErr
     query(sql:string,params?:unknown[]):Promise<{rows:Array<Record<string,any>>}>;
   },actorId:string)=>Promise<T>)=>Promise<T>;
 
+/** Cloud Control 最小写入端口（专用角色 mohen_cloud_control，仅 claim/hold/readTerminal）。 */
+export interface CloudControlRunClaimInput {
+  run_id: string;
+  research_intent: string;
+  scope: Record<string, unknown>;
+  digest: string;
+}
+export interface CloudControlRunHoldInput {
+  run_id: string;
+  reason: string;
+  diagnostic?: string;
+}
+export interface CloudControlTerminal {
+  run_id: string;
+  status: string;
+  stage: string;
+  reason_code: string | null;
+}
+export interface CloudControlPort {
+  claim(input: CloudControlRunClaimInput): Promise<boolean>;
+  hold(input: CloudControlRunHoldInput): Promise<boolean>;
+  readTerminal(runId: string): Promise<CloudControlTerminal | null>;
+}
+export declare function createCloudControlPort(options?: { pool?: { connect: Function } | null }): CloudControlPort;
+
 
 export interface PrivateOriginalRecord {
  original_id:string;project_id:string;asset_id:string;asset_revision_id:string|null;
