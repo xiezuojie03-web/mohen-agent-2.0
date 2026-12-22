@@ -1,9 +1,9 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.72**
+- 内容版本：**V1.73**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.27（当前main权威；本册仅提供B3设计依据）
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
 - 仓库/分支：`xiezuojie03-web/mohen-agent-2.0` / `main`
 - V1.22证据核查基线main HEAD：`4d1907e3e1c8a3a2bd61ab0efae8167a3b44f561`（2026-12-11历史起点；不代表当前main）
@@ -3125,6 +3125,8 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - **专业授权门：** 不改代码/API/DB/RLS/Gate/Registry/Runner/Runtime；必须按M5和阶段C批次独立授权。
 
 ##### C-05｜WATCH↔个人空间（HOLD/DEFER）
+
+**实施核对**　下列工程事实为原审查截面。现况按同对象最新回执核差，WatchSession进度、Personal服务和WATCH主动行为分别取证。按Batch-19所引原裁决逐动作核解除条件，服务存在或安全禁用均不能证明跨面正向通过。
 
 - **Mapping/最终裁决：** C-05；`HOLD + DEFER`；H-03—H-05/H-09/H-10/H-14/H-15。
 - **设计来源：** R4 WATCH与Personal Space；WATCH规范V1.1 §4/§9.3—§9.5；Personal Space规范V1.1 §8。
@@ -7098,8 +7100,8 @@ H2报告V1.0 §5—§10及H2 Migration回读证明：认证API、空数据路径
 
 - 仓库：xiezuojie03-web/mohen-agent-2.0
 - 分支：main
-- 当前施工计划：tasks/implementation/MAB/PLAN.md V6.27
-- 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本V1.72）
+- 当前施工计划：tasks/implementation/MAB/PLAN.md（main现行正文）
+- 唯一B3施工图：tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md（内容版本见本册首页）
 - 唯一阶段B总报告：tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md（内容版本V1.13）
 - PDW屏幕级体验基线：tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html
 - 生产环境：https://mohen-agent-2-0.vercel.app
@@ -7141,7 +7143,7 @@ STC-06本地入口依AGENTS §2及PLAN §4.2 STC06-HANDOFF-01，见 [总包](../
 
 ##### 16.5 最终交接判定
 
-本B3 V1.72是当前唯一全平台工程施工图册，按PLAN V6.27 §3.4及Mapping责任映射服务于STC-00—06。阶段C已按既有Owner授权进入工程实施与验证；本次B3更新不创建、撤销或扩大阶段C授权。STC-06仍承担全平台真实系统集成、回归、最终验收与Owner签收职责，当前集成验收尚未完成；MAB第五步是STC-06内嵌专项，与PLAN §3.3的B3工作项第五项不是同一任务。任何代码、数据库/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署操作仍须按PLAN及专业合同取得相应任务级/专项授权；HOLD/DEFER/NOT_RUN/NOT_VERIFIED及G0—G5专业Gate均不因B3修订自动解除。Demo/UI施工不得绕过真实权限与数据安全要求。
+本B3是当前唯一全平台工程施工图册，按现行PLAN §3.4及Mapping责任映射服务于STC-00—06。阶段C已按既有Owner授权进入工程实施与验证；本次B3更新不创建、撤销或扩大阶段C授权。STC-06仍承担全平台真实系统集成、回归、最终验收与Owner签收职责，当前集成验收尚未完成；MAB第五步是STC-06内嵌专项，与PLAN §3.3的B3工作项第五项不是同一任务。任何代码、数据库/Migration、RLS/GRANT、Storage、Runtime、生产数据或部署操作仍须按PLAN及专业合同取得相应任务级/专项授权；HOLD/DEFER/NOT_RUN/NOT_VERIFIED及G0—G5专业Gate均不因B3修订自动解除。Demo/UI施工不得绕过真实权限与数据安全要求。
 
 ---
 

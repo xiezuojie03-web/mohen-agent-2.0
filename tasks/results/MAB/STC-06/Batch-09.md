@@ -6,6 +6,8 @@ STC-03／治理与专业 Gate。投稿发布链依赖 01 投稿、02 身份、08
 
 **主责能力（46）**　ADM-001 ADM-002 ADM-003 ADM-004 ADM-005 ADM-006 ADM-007 ADM-008 ADM-009 ADM-010 ADM-011 ADM-012 ADM-013 ADM-014 ADM-015 ADM-016 ADM-017 ADM-018 ADM-019 ADM-020 ADM-021 ADM-022 ADM-023 ADM-024 ADM-025 ADM-026 ADM-027 ADM-028 ADM-029 ADM-030 ADM-031 ADM-032 DLG-006 DLG-009 GAT-006 GAT-007 GAT-008 GAT-009 GAT-010 KNO-006 KNO-022 KNO-024 KNO-025 KNO-026 STD-D07 XWK-011
 
+**[已有实现与余项](README.md#reuse)**　复用 formalPublish、formalWithdraw 和旧修订的审核、撤回拒读证据。查四队列、影响评估、权限与审计差额，页面可见的决定理由不能充当已持久化记录。新项目另核同版提交。
+
 **整卡准出**　覆盖全部ADM。逐区核总览与队列、任务迁移、版本比较、知识与权利矩阵、撤权影响、岗位和等级、质控审计、运行诊断。接Admin墨痕，实测单人多岗、退回重提、D05/G5分用途签发、发布与撤回。 D00授权与作品终签分离。专业签发不得自代。禁止作者自审、虚构审计、增加默认Owner终签或将未接通显示为零。 按[统一准出](README.md#card-close)核对本卡每项适用证据，未通过列余项。
 
 ## WP-G1G2-02 · REV-G1G2-02-01 至 03

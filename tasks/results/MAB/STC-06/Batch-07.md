@@ -6,6 +6,8 @@ STC-03／知识与创作。05、06 提供研究快照，02 约束读取身份。
 
 **主责能力（32）**　AST-005 AST-006 AST-007 AST-009 DLG-004 DLG-005 GAT-004 GAT-005 KNO-004 KNO-005 KNO-010 KNO-012 KNO-013 KNO-014 KNO-015 KNO-016 KNO-017 KNO-018 STD-C01 STD-C02 STD-C03 STD-C04 STD-I01 STD-I02 STD-I03 STD-I04 STD-I05 STD-I06 STD-I07 STD-I08 STD-I09 STD-I10
 
+**[已有实现与余项](README.md#reuse)**　复用 readStudioResearchProject 和 studio-director 现有读取、选案逻辑。已有有限材料操作只作分项证据，补合法来源、Claim同维比较和导演判断传递，不因主项目阻断重造读取层。
+
 **整卡准出**　核D03—D04、G3/G4、事实与解释分离、证据反查、时空关系和多解比较。实测方案差异、导演判断、U2确认及节拍传递，交08同版结果。 禁止扩大Claim读取权。缺模型、资格或依据仅限对应动作，候选与占位不能通过。 按[统一准出](README.md#card-close)核对本卡每项适用证据，未通过列余项。
 
 ## WP-G1-09
