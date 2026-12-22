@@ -100,7 +100,8 @@ export function d00RegistryPolicy(): D00RegistryPolicy | null {
       requiredConditions: required,
       expectedConditions: Object.fromEntries(required.map((key) => [key, true])),
     };
-  } catch {
+  } catch (error) {
+    console.error(`[studio-production] d00RegistryPolicy failed: ${error instanceof Error ? error.message : String(error)}`);
     return null;
   }
 }
@@ -304,7 +305,8 @@ async function resolveD00ExecutionAuthorization(params: {
       });
       if (!created) return { kind: "unavailable" };
       return { kind: "pending", authorizationId: created.authorizationId };
-    } catch {
+    } catch (error) {
+      console.error(`[studio-production] createPendingD00Authorization failed: ${error instanceof Error ? error.message : String(error)}`);
       const raced = await readOpenD00Authorization(params.taskId, inputDigest);
       if (raced?.status === "approved") {
         return { kind: "approved", authorizationId: raced.authorizationId, runId: raced.runId };
@@ -312,7 +314,8 @@ async function resolveD00ExecutionAuthorization(params: {
       if (raced?.status === "pending") return { kind: "pending", authorizationId: raced.authorizationId };
       return { kind: "unavailable" };
     }
-  } catch {
+  } catch (error) {
+    console.error(`[studio-production] resolveD00ExecutionAuthorization failed: ${error instanceof Error ? error.message : String(error)}`);
     return { kind: "unavailable" };
   }
 }
