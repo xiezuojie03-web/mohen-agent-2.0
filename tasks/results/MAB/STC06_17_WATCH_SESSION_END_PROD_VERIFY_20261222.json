@@ -1,0 +1,758 @@
+{
+  "at": "2026-12-22T14:20:08.807Z",
+  "work": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+  "revision": "98030499-0a89-4176-b0a2-091b815543a8",
+  "scope": "end_probe",
+  "checks": {
+    "login": {
+      "status": 200,
+      "url": "https://mohen-agent-2-0.vercel.app/login"
+    },
+    "before": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": null,
+        "chapter_ref": null,
+        "playhead_unit": null,
+        "device_scope": "end_probe",
+        "row_version": null,
+        "session_state": null,
+        "ended_at": null,
+        "completion_state": null,
+        "exit_reason": null,
+        "updated_at": null
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "saveActive": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 1,
+        "chapter_ref": "1",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 1,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:20:23.401304+00"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "advance": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 2,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:20:27.486525+00"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "replay": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": null,
+        "chapter_ref": null,
+        "playhead_unit": null,
+        "device_scope": "end_probe",
+        "row_version": 2,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": true,
+        "replayed_without_progress": true,
+        "updated_at": null
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "replayConflict": {
+      "status": 409,
+      "body": {
+        "ok": false,
+        "reason": "IDEMPOTENCY_KEY_REUSED"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "endStale": {
+      "status": 409,
+      "body": {
+        "ok": false,
+        "reason": "VERSION_CONFLICT"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "endSession": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "action": "END_SESSION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 3,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:20:44.566868+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:20:44.566868+00"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "endReplay": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "action": "END_SESSION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": null,
+        "chapter_ref": null,
+        "playhead_unit": null,
+        "device_scope": "end_probe",
+        "row_version": 3,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:20:44.566868+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "already_ended": false,
+        "replayed": true,
+        "replayed_without_progress": true,
+        "updated_at": null
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "endRepeat": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "action": "END_SESSION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 3,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:20:44.566868+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "already_ended": true,
+        "replayed": true,
+        "updated_at": "2026-12-22 14:20:44.566868+00"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "saveOnEndedNoVersion": {
+      "status": 409,
+      "body": {
+        "ok": false,
+        "reason": "SESSION_ENDED"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "saveOnEndedStale": {
+      "status": 409,
+      "body": {
+        "ok": false,
+        "reason": "VERSION_CONFLICT"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "readEnded": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 3,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:20:44.566868+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "updated_at": "2026-12-22 14:20:44.566868+00"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "sourcesAfterEnd": {
+      "status": 200,
+      "scopes": [
+        "default"
+      ],
+      "items": [
+        {
+          "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+          "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+          "device_scope": "default",
+          "watch_session_version": 13,
+          "chapter_ref": "2",
+          "updated_at": "2026-12-22 13:32:31.772918+00",
+          "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。"
+        }
+      ]
+    },
+    "continueNew": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 0,
+        "chapter_ref": "0",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 1,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:21:08.713587+00"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "sourcesAfterContinue": {
+      "status": 200,
+      "scopes": [
+        "end_probe",
+        "default"
+      ],
+      "items": [
+        {
+          "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+          "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+          "device_scope": "end_probe",
+          "watch_session_version": 1,
+          "chapter_ref": "0",
+          "updated_at": "2026-12-22 14:21:08.713587+00",
+          "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。"
+        },
+        {
+          "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+          "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+          "device_scope": "default",
+          "watch_session_version": 13,
+          "chapter_ref": "2",
+          "updated_at": "2026-12-22 13:32:31.772918+00",
+          "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。"
+        }
+      ]
+    },
+    "cleanupEnd": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "action": "END_SESSION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 0,
+        "chapter_ref": "0",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 2,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:21:15.522298+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:21:15.522298+00"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "sourcesFinal": {
+      "status": 200,
+      "scopes": [
+        "default"
+      ]
+    },
+    "uiDefaultBefore": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "default",
+        "row_version": 14,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "updated_at": "2026-12-22 14:21:30.500002+00"
+      },
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    "uiAfterEnd": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "action": "END_SESSION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "default",
+        "row_version": 15,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:21:34.844867+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:21:34.844867+00"
+      },
+      "noticeShown": true,
+      "notCompleteShown": true,
+      "continueVisible": true,
+      "defaultAfterEnd": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+          "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+          "playhead": 2,
+          "chapter_ref": "2",
+          "playhead_unit": "CHAPTER_INDEX",
+          "device_scope": "default",
+          "row_version": 15,
+          "session_state": "ENDED",
+          "ended_at": "2026-12-22 14:21:34.844867+00",
+          "completion_state": "NOT_MARKED",
+          "exit_reason": "USER_END",
+          "updated_at": "2026-12-22 14:21:34.844867+00"
+        },
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    "uiAfterContinue": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "default",
+        "row_version": 1,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:21:41.873978+00"
+      },
+      "noticeShown": true,
+      "endButtonVisible": true,
+      "defaultAfterContinue": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+          "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+          "playhead": 2,
+          "chapter_ref": "2",
+          "playhead_unit": "CHAPTER_INDEX",
+          "device_scope": "default",
+          "row_version": 2,
+          "session_state": "ACTIVE",
+          "ended_at": null,
+          "completion_state": "NOT_MARKED",
+          "exit_reason": null,
+          "updated_at": "2026-12-22 14:21:46.697516+00"
+        },
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    }
+  },
+  "posts": [
+    {
+      "status": 200,
+      "action": "SAVE_POSITION",
+      "scope": "end_probe",
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 1,
+        "chapter_ref": "1",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 1,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:20:23.401304+00"
+      }
+    },
+    {
+      "status": 200,
+      "action": "SAVE_POSITION",
+      "scope": "end_probe",
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 2,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:20:27.486525+00"
+      }
+    },
+    {
+      "status": 200,
+      "action": "SAVE_POSITION",
+      "scope": "end_probe",
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": null,
+        "chapter_ref": null,
+        "playhead_unit": null,
+        "device_scope": "end_probe",
+        "row_version": 2,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": true,
+        "replayed_without_progress": true,
+        "updated_at": null
+      }
+    },
+    {
+      "status": 409,
+      "action": "SAVE_POSITION",
+      "scope": "end_probe",
+      "body": {
+        "ok": false,
+        "reason": "IDEMPOTENCY_KEY_REUSED"
+      }
+    },
+    {
+      "status": 409,
+      "action": "END_SESSION",
+      "scope": "end_probe",
+      "body": {
+        "ok": false,
+        "reason": "VERSION_CONFLICT"
+      }
+    },
+    {
+      "status": 200,
+      "action": "END_SESSION",
+      "scope": "end_probe",
+      "body": {
+        "ok": true,
+        "action": "END_SESSION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 3,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:20:44.566868+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:20:44.566868+00"
+      }
+    },
+    {
+      "status": 200,
+      "action": "END_SESSION",
+      "scope": "end_probe",
+      "body": {
+        "ok": true,
+        "action": "END_SESSION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": null,
+        "chapter_ref": null,
+        "playhead_unit": null,
+        "device_scope": "end_probe",
+        "row_version": 3,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:20:44.566868+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "already_ended": false,
+        "replayed": true,
+        "replayed_without_progress": true,
+        "updated_at": null
+      }
+    },
+    {
+      "status": 200,
+      "action": "END_SESSION",
+      "scope": "end_probe",
+      "body": {
+        "ok": true,
+        "action": "END_SESSION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 3,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:20:44.566868+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "already_ended": true,
+        "replayed": true,
+        "updated_at": "2026-12-22 14:20:44.566868+00"
+      }
+    },
+    {
+      "status": 409,
+      "action": "SAVE_POSITION",
+      "scope": "end_probe",
+      "body": {
+        "ok": false,
+        "reason": "SESSION_ENDED"
+      }
+    },
+    {
+      "status": 409,
+      "action": "SAVE_POSITION",
+      "scope": "end_probe",
+      "body": {
+        "ok": false,
+        "reason": "VERSION_CONFLICT"
+      }
+    },
+    {
+      "status": 200,
+      "action": "SAVE_POSITION",
+      "scope": "end_probe",
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 0,
+        "chapter_ref": "0",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 1,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:21:08.713587+00"
+      }
+    },
+    {
+      "status": 200,
+      "action": "END_SESSION",
+      "scope": "end_probe",
+      "body": {
+        "ok": true,
+        "action": "END_SESSION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 0,
+        "chapter_ref": "0",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "end_probe",
+        "row_version": 2,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:21:15.522298+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:21:15.522298+00"
+      }
+    },
+    {
+      "status": 200,
+      "action": "SAVE_POSITION",
+      "scope": "default",
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "default",
+        "row_version": 14,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:21:30.500002+00"
+      }
+    },
+    {
+      "status": 200,
+      "action": "END_SESSION",
+      "scope": "default",
+      "body": {
+        "ok": true,
+        "action": "END_SESSION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "default",
+        "row_version": 15,
+        "session_state": "ENDED",
+        "ended_at": "2026-12-22 14:21:34.844867+00",
+        "completion_state": "NOT_MARKED",
+        "exit_reason": "USER_END",
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:21:34.844867+00"
+      }
+    },
+    {
+      "status": 200,
+      "action": "SAVE_POSITION",
+      "scope": "default",
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "default",
+        "row_version": 1,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:21:41.873978+00"
+      }
+    },
+    {
+      "status": 200,
+      "action": "SAVE_POSITION",
+      "scope": "default",
+      "body": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "default",
+        "row_version": 2,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-22 14:21:46.697516+00"
+      }
+    }
+  ],
+  "httpErrors": [
+    {
+      "m": "GET",
+      "path": "/api/personal/preferences",
+      "s": 401
+    },
+    {
+      "m": "POST",
+      "path": "/api/watch/sessions",
+      "s": 409
+    },
+    {
+      "m": "POST",
+      "path": "/api/watch/sessions",
+      "s": 409
+    },
+    {
+      "m": "POST",
+      "path": "/api/watch/sessions",
+      "s": 409
+    },
+    {
+      "m": "POST",
+      "path": "/api/watch/sessions",
+      "s": 409
+    }
+  ],
+  "verdict": true
+}
