@@ -85,8 +85,14 @@ interface LivePrincipalRow {
   principal_status: string;
   link_status: string;
 }
+interface LiveWorkOption {
+  work_id: string;
+  title: string;
+  revision_no?: string;
+  revision_id?: string | null;
+}
 
-// G1—G3 已真实接入的读取面：Principal / Save / Collection / ActionNote / Tag / Grant。
+// G1—G3 已真实接入的读取面：Principal / Save / Collection / ActionNote / Tag / Grant / 本人作品修订。
 // 兴趣、继续体验、旅程、导出仍无服务，保持诚实 HOLD，不由本地缓存冒充。
 interface LivePersonalData {
   state: "LOADING" | "READY" | "PARTIAL" | "ERROR";
@@ -96,6 +102,7 @@ interface LivePersonalData {
   notes: LiveNoteRow[];
   tags: LiveTagRow[];
   grants: LiveGrantRow[];
+  works: LiveWorkOption[];
   failures: string[];
 }
 
@@ -107,6 +114,7 @@ const EMPTY_LIVE_DATA: LivePersonalData = {
   notes: [],
   tags: [],
   grants: [],
+  works: [],
   failures: [],
 };
 
@@ -142,6 +150,8 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     () => read("/api/personal/action-notes", (b) => (b.notes ?? []) as LiveNoteRow[], "notes"),
     () => read("/api/personal/tags", (b) => (b.tags ?? []) as LiveTagRow[], "tags"),
     () => read("/api/personal/grants", (b) => (b.grants ?? []) as LiveGrantRow[], "grants"),
+    // 免手填 UUID：读取本人作品与最新精确修订，供新建札记选择（与 Studio 列表同一真源）。
+    () => read("/api/studio/works", (b) => (b.works ?? []) as LiveWorkOption[], "works"),
   ];
   // 每个请求在服务端要过「中间件会话校验＋路由会话校验＋仓储查询」三次数据库往返，
   // 而远端每实例连接上限为 2：页内再并发就会互相抢连接并把依赖失败显示成空数据。
@@ -149,17 +159,18 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
   const results: unknown[] = [];
   for (const task of tasks) results.push(await task());
 
-  const [principal, saves, collections, notes, tags, grants] = results as [
+  const [principal, saves, collections, notes, tags, grants, works] = results as [
     LivePrincipalRow | null,
     LiveSaveRow[] | null,
     LiveCollectionRow[] | null,
     LiveNoteRow[] | null,
     LiveTagRow[] | null,
     LiveGrantRow[] | null,
+    LiveWorkOption[] | null,
   ];
 
   const state: LivePersonalData["state"] =
-    failures.length === 0 ? "READY" : failures.length >= 6 ? "ERROR" : "PARTIAL";
+    failures.length === 0 ? "READY" : failures.length >= 7 ? "ERROR" : "PARTIAL";
 
   return {
     state,
@@ -169,6 +180,7 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     notes: notes ?? [],
     tags: tags ?? [],
     grants: grants ?? [],
+    works: works ?? [],
     failures,
   };
 }
@@ -619,10 +631,33 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
-  const [newSourceId, setNewSourceId] = useState("");
-  const [newSourceRevision, setNewSourceRevision] = useState("");
+  const [newSourceKey, setNewSourceKey] = useState("");
   const [newTitle, setNewTitle] = useState("");
   const [newBody, setNewBody] = useState("");
+
+  // 免手填 UUID：可选对象=本人作品的最新精确修订（/api/studio/works）与本人已保存的作品修订引用。
+  const sourceOptions: Array<{ key: string; label: string }> = [];
+  const seenSourceKeys = new Set<string>();
+  const addSourceOption = (workId: string, revisionId: string, label: string) => {
+    if (!workId || !revisionId) return;
+    const key = `${workId}|${revisionId}`;
+    if (seenSourceKeys.has(key)) return;
+    seenSourceKeys.add(key);
+    sourceOptions.push({ key, label });
+  };
+  for (const work of live.works ?? []) {
+    if (!work.revision_id) continue;
+    addSourceOption(
+      work.work_id,
+      work.revision_id,
+      `${work.title || "未命名作品"}（版本 ${work.revision_no || "?"} · 修订 ${work.revision_id.slice(0, 8)}）`,
+    );
+  }
+  for (const save of live.saves ?? []) {
+    if (save.sourceType === "work_revision") {
+      addSourceOption(save.sourceId, save.sourceRevision, save.labelSnapshot || `已保存修订 ${save.sourceRevision.slice(0, 8)}`);
+    }
+  }
 
   async function callNote(path: string, method: "POST" | "PATCH" | "DELETE", body: Record<string, unknown>) {
     setBusy(true);
@@ -664,9 +699,15 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
       setError("缺少版本号，无法校验 CAS，已停止保存");
       return;
     }
+    const bodyText = editBody.trim();
+    if (!bodyText) {
+      // 表约束要求正文非空；清空正文不能静默保留旧值后报「已保存」。
+      setError("札记正文不能为空；如需移除整条札记请使用删除。");
+      return;
+    }
     const ok = await callNote(`/api/personal/action-notes/${note.id}`, "PATCH", {
       note_title: editTitle.trim() || null,
-      note_body: editBody.trim() || null,
+      note_body: bodyText,
       note_status: editStatus,
       expected_version: note.rowVersion,
     });
@@ -693,11 +734,14 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
   }
 
   async function createNote() {
-    const sourceId = newSourceId.trim();
-    const sourceRevision = newSourceRevision.trim();
+    const [sourceId, sourceRevision] = newSourceKey.split("|");
     const bodyText = newBody.trim();
-    if (!sourceId || !sourceRevision || !bodyText) {
-      setError("新建札记需要精确 works Revision 引用与正文；空范围不解释为通配符");
+    if (!sourceId || !sourceRevision) {
+      setError("请选择要关联的本人作品修订后再新建札记");
+      return;
+    }
+    if (!bodyText) {
+      setError("新建札记需要填写正文（正文不可为空）");
       return;
     }
     const ok = await callNote("/api/personal/action-notes", "POST", {
@@ -715,8 +759,7 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
     });
     if (ok) {
       setCreating(false);
-      setNewSourceId("");
-      setNewSourceRevision("");
+      setNewSourceKey("");
       setNewTitle("");
       setNewBody("");
       setNotice("札记已写入（Owner 来自可信会话，默认私有）");
@@ -753,7 +796,17 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
                         <option value="HIDDEN">隐藏</option>
                       </select>
                     </label>
-                    <button type="button" className="personal__access-send" disabled={busy} onClick={() => saveEdit(note)}>
+                    {!editBody.trim() && (
+                      <p className="personal__access-err" role="alert">
+                        札记正文不能为空；如需移除整条札记请使用删除。
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      className="personal__access-send"
+                      disabled={busy || !editBody.trim()}
+                      onClick={() => saveEdit(note)}
+                    >
                       {busy ? "保存中…" : "保存修改"}
                     </button>
                     <button type="button" className="personal__link-btn" disabled={busy} onClick={() => setEditingId(null)}>
@@ -789,15 +842,26 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
       )}
       {creating ? (
         <div className="personal__access-form">
-          <p className="personal__empty-note">新建札记引用精确源对象与修订（当前 TypedRef 仅登记 work_revision）。</p>
-          <label className="personal__access-field">
-            <span>作品 ID</span>
-            <input value={newSourceId} onChange={(e) => setNewSourceId(e.target.value)} aria-label="札记源作品 ID" placeholder="work_id（UUID）" />
-          </label>
-          <label className="personal__access-field">
-            <span>修订 ID</span>
-            <input value={newSourceRevision} onChange={(e) => setNewSourceRevision(e.target.value)} aria-label="札记源修订 ID" placeholder="revision_id（UUID）" />
-          </label>
+          <p className="personal__empty-note">新建札记关联本人作品的精确修订（无需手填 UUID）。</p>
+          {sourceOptions.length === 0 ? (
+            <p className="personal__empty-note">当前账号没有可选的作品修订；请先在 Studio 创建作品修订。</p>
+          ) : (
+            <label className="personal__access-field">
+              <span>关联作品修订</span>
+              <select
+                value={newSourceKey}
+                onChange={(e) => setNewSourceKey(e.target.value)}
+                aria-label="札记关联作品修订"
+              >
+                <option value="">请选择作品修订</option>
+                {sourceOptions.map((option) => (
+                  <option key={option.key} value={option.key}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="personal__access-field">
             <span>标题</span>
             <input value={newTitle} onChange={(e) => setNewTitle(e.target.value)} aria-label="新札记标题" />
@@ -806,7 +870,12 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
             <span>正文</span>
             <textarea value={newBody} onChange={(e) => setNewBody(e.target.value)} rows={3} aria-label="新札记正文" />
           </label>
-          <button type="button" className="personal__access-send" disabled={busy} onClick={createNote}>
+          <button
+            type="button"
+            className="personal__access-send"
+            disabled={busy || !newSourceKey || !newBody.trim()}
+            onClick={createNote}
+          >
             {busy ? "写入中…" : "写入札记"}
           </button>
           <button type="button" className="personal__link-btn" disabled={busy} onClick={() => setCreating(false)}>

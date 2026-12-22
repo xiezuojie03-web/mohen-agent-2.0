@@ -1,5 +1,6 @@
 import { createPersonalObjectsRepository, getNodePgPool } from "@mohen/data-access";
 import { getSession } from "../../../../../lib/session";
+import { parseNotePatch } from "../../../../../lib/personal-note-patch";
 import {
   UUID_RE, failureOf, hasOwnerOverride, parseExpectedVersion, personalFail, personalJson,
   personalTokenOf, readObject,
@@ -23,17 +24,15 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ noteId
   if (hasOwnerOverride(input)) return personalFail("PRINCIPAL_MISMATCH");
   const expectedVersion = parseExpectedVersion(input);
   if (expectedVersion === null) return personalFail("VERSION_CONFLICT");
-  const noteStatus = typeof input.note_status === "string" ? input.note_status : null;
-  if (noteStatus !== null && !NOTE_STATUS.has(noteStatus)) return personalFail("TYPED_REF_INVALID");
-  const noteBody = typeof input.note_body === "string" ? input.note_body.trim() : null;
-  if (noteBody !== null && !noteBody) return personalFail("TYPED_REF_INVALID");
+  const parsed = parseNotePatch(input, NOTE_STATUS);
+  if (!parsed.ok) return personalFail(parsed.reason);
 
   try {
     const repository = createPersonalObjectsRepository(getNodePgPool());
     const note = await repository.updateNote(token, noteId, {
-      noteTitle: typeof input.note_title === "string" ? input.note_title : null,
-      noteBody,
-      noteStatus,
+      noteTitle: parsed.fields.noteTitle,
+      noteBody: parsed.fields.noteBody,
+      noteStatus: parsed.fields.noteStatus,
       expectedVersion,
     });
     return personalJson({ ok: true, note, receipt: "COMMITTED" });

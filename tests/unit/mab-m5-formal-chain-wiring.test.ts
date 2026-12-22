@@ -69,7 +69,7 @@ it.skipIf(!IS_ISOLATED)("publish → WATCH visible → withdraw → WATCH hidden
 
   const after = await listWatchEligible();
   expect(after.some((w) => w.work_id === WORK && w.revision_id === REVISION)).toBe(false);
-});
+}, 15000);
 
 it.skipIf(!IS_ISOLATED)("rejects a publish without an APPROVED decision on a fresh work", async () => {
   const { formalPublish } = await import("../../apps/web/lib/formal-publication-chain");

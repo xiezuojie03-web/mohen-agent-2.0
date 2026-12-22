@@ -26,7 +26,7 @@ describe("studioContentForWatch", () => {
       narration: "低田均科正耗平米三斗六升五合",
       visual: "著录位置：卷十一田赋门低田科则条 · 版本/年代：清康熙刻本",
       directorTimecodeMs: 0,
-      provenanceRefs: ["read_unit:e065f45a"],
+      provenanceRefs: ["卷十一田赋门低田科则条（清康熙刻本）"],
     });
     expect(parsed.beats[1].directorTimecodeMs).toBe(30000);
     expect(parsed.beats[2].directorTimecodeMs).toBe(70000);

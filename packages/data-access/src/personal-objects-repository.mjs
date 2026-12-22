@@ -390,13 +390,26 @@ export function createPersonalObjectsRepository(pool) {
 
     async updateNote(sessionToken, noteId, input) {
       return guarded(sessionToken, async (client) => {
+        // undefined = 不修改；null/空 = 显式写入（清空标题）。body 受表约束不得为空，由接口层拒绝。
+        const hasTitle = input.noteTitle !== undefined;
+        const hasBody = input.noteBody !== undefined;
         const { rows } = await client.query(
-          `update personal.personal_action_notes set note_title = coalesce($2, note_title), ` +
-          'note_body = coalesce($3, note_body), note_status = coalesce($4, note_status), ' +
+          `update personal.personal_action_notes set ` +
+          'note_title = case when $6::boolean then $2::text else note_title end, ' +
+          'note_body = case when $7::boolean then $3::text else note_body end, ' +
+          'note_status = coalesce($4, note_status), ' +
           'row_version = row_version + 1, updated_at = now() ' +
           `where note_id = $1::uuid and deleted_at is null and row_version = $5::bigint ` +
           'and principal_id = identity.current_app_principal_id() returning ' + NOTE_COLUMNS,
-          [noteId, input.noteTitle ?? null, input.noteBody ?? null, input.noteStatus ?? null, input.expectedVersion],
+          [
+            noteId,
+            hasTitle ? (input.noteTitle ?? null) : null,
+            hasBody ? (input.noteBody ?? null) : null,
+            input.noteStatus ?? null,
+            input.expectedVersion,
+            hasTitle,
+            hasBody,
+          ],
         );
         if (!rows.length) await throwConflictOrNotFound(client, 'note', noteId);
         return shape(rows[0], NOTE_MAP);

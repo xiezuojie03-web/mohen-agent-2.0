@@ -414,6 +414,7 @@ export async function cancelSchedule(scheduleId: string): Promise<boolean> {
  * （title/narration/visual/导演时码）。映射规则见 `watch-studio-content`，
  * 不补写任何史料。 */
 import { studioContentForWatch } from "./watch-studio-content";
+import { projectWatchPublicContent } from "./watch-public-projection";
 export { studioContentForWatch };
 
 /** 读已发布作品（WATCH 消费）。同一张公开指针表同时承载 legacy 作品与
@@ -429,9 +430,14 @@ export async function listPublished(): Promise<PublishedWork[]> {
     if (!isAbsentStudioPublicationSchema(error)) throw error;
     rows = (await queryRows(LEGACY_PUBLISHED_WORKS_SQL)) as unknown as PublishedWork[];
   }
-  return rows.map((row) => (row.source_schema === "studio"
-    ? { ...row, content: studioContentForWatch(row.content, row.studio_beats) }
-    : row));
+  return rows.map((row) => {
+    const content = row.source_schema === "studio"
+      ? studioContentForWatch(row.content, row.studio_beats)
+      : row.content;
+    // 公开 WATCH 投影：服务端白名单剔除内部标识（read_unit/evidence/原件文件名/UUID 等），
+    // 匿名目录、详情、节目单、分享、相关、搜索共用同一份投影。
+    return { ...row, content: projectWatchPublicContent(content) };
+  });
 }
 
 /**
@@ -576,11 +582,14 @@ export function getLatestRevision(workId: string) {
   );
 }
 
-/** 列出当前用户的作品（含最新修订号/状态），供 Studio 作品列表。ownerUserId 为空时仅返回无主数据（兼容旧数据）。 */
+/** 列出当前用户的作品（含最新修订号/修订 ID/状态），供 Studio 作品列表与 Personal 札记选择。
+ *  ownerUserId 为空时仅返回无主数据（兼容旧数据）。 */
 export function listWorks(ownerUserId: string) {
   return queryRows(
     `select w.work_id::text as work_id, w.title as title, w.creator as creator,
             coalesce(max(r.revision_no), 0)::text as revision_no,
+            (select r2.revision_id::text from publication.work_revisions r2
+              where r2.work_id = w.work_id order by r2.revision_no desc limit 1) as revision_id,
             (select r2.status from publication.work_revisions r2
               where r2.work_id = w.work_id order by r2.revision_no desc limit 1) as status
      from publication.works w

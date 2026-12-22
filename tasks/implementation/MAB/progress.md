@@ -1310,3 +1310,18 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 真实执行回执：研究任务暂无 `studio.execution_receipts`，`executionReceiptRefs` 保持空，done+结果+CURRENT 材料但无已结算 checkpoint 回执时按 PARTIAL 显示，不冒充 COMPLETED。
 - 集成验收、生产验证与 Owner 最终签收未进行；主状态保持 STC06_INTEGRATION_ACCEPTANCE_NOT_READY；未达到最终准出，不关闭阶段 C。
 - 下一动作：继续 REMEDIATION §3 剩余工程（H-09 RLS 逐表复核与权限、STC-01/04 搜索/通知/提示交互、STC-03 材料资格重验、匿名内部文件名收紧、HOME/EXP 真实投影、Personal 偏好 MOH-005 与导出删除 PER-022/023、H-04 watch_sessions、R4 平板/桌面/辅助技术实测），并在具备环境后执行真实生产验证；正式写回 main 前再次核验远端变化与冲突。
+
+## 2026-12-22｜STC-06｜匿名 WATCH 公开出处收紧 & Personal 札记清空/免手填UUID（本地工程实施，隔离测试通过，生产 NOT_RUN）
+
+- 卡/WP：Batch-16 / STC-05 联 STC-03（匿名参考资料内部文件名与标识收紧）、Batch-10—12 / STC-04（札记清空风险与免手填 UUID）；依据 REMEDIATION §3 对应行。起点为上一提交 `0b38027b`（已推送 main）。
+- 实际变更：
+  1. 新增 `apps/web/lib/watch-public-projection.ts`：公开 WATCH 内容白名单投影 `projectWatchPublicContent` + 出处清洗 `readerProvenanceRef`。只输出读者字段（beats 的 title/narration/visual/directorTimecodeMs/清洗后 provenanceRefs；media 仅白名单字段与 provenance 白名单键），剔除命名空间标识（`read_unit:`/`projection:`/`evidence:`/`asset:` 等）、UUID、`@修订串`、内部文件名（含扩展名）、内部标签段（Private original / Studio project asset / read unit / 私有原件证据候选 / L1 阅读定位 / original-N）；清洗后无读者可读内容的出处直接省略，不补造。
+  2. `apps/web/lib/watch-studio-content.ts`：studio frames→beats 的 provenanceRefs 改为取自 reader-facing 的 location/time_scope（如「卷十一田赋门低田科则条（清康熙刻本）」），绝不输出 `material_refs`。
+  3. `apps/web/lib/publication.ts`：`listPublished` 对所有已发布作品（studio/legacy）应用 `projectWatchPublicContent`（匿名目录/详情/节目单/分享/相关/搜索共用）；`listWorks` 增加最新 `revision_id`（精确修订选择用，additive）。
+  4. `apps/web/lib/personal-note-patch.ts`（新增）+ `action-notes/[noteId]/route.ts`：PATCH 字段语义明确——缺省=不修改；`note_title` 显式 null/空=清空标题；`note_body` 显式清空或空白明确拒绝 `TYPED_REF_INVALID`（表约束 note_body 非空，不再静默保留旧值后报「已保存」）。
+  5. `packages/data-access/src/personal-objects-repository.mjs` `updateNote`：用 CASE 布尔标志区分「未提供」与「显式清空」写入。
+  6. `apps/web/app/personal/PersonalSpaceWorkbench.tsx`：`LivePersonalData` 增加 `works` 读取（`GET /api/studio/works`，顺序读取，纳入 failures；失败阈值 6→7）；新建札记改为下拉选择本人作品修订（含已保存的 work_revision 引用），移除手填 UUID 输入框；正文为空时明确提示并禁用保存，保存仍带 `expected_version` CAS。
+  7. 测试：新增 `tests/unit/stc06-watch-public-projection.test.ts`（7 项）、`tests/unit/stc06-personal-notes-fix.test.ts`（7 项）；更新 `tests/unit/watch-studio-content.test.ts`（旧断言 `read_unit:e065f45a` 本身就是缺陷形状，改为读者可读出处）；`tests/unit/mab-m5-formal-chain-wiring.test.ts` P08 用例增加 15s 显式超时（本地 dev 库真实查询在并行全量负载下超过默认 5s，单独运行 3.4s 通过；仅稳定超时，不改断言语义）。
+- 验证命令与结果：`npx vitest run --config vitest.unit.config.ts` 179 文件 1304 项全部通过；`pnpm --filter @mohen/web typecheck` 通过；`pnpm --filter @mohen/web build` 通过（exit 0）。
+- 限制与责任：仍为本地隔离单测/静态断言，无生产 HTTP/浏览器实测；未部署、未改数据库、未写生产；匿名 WATCH 的最终生产复验（含来源权利变化后限制展示）仍待环境。`personal_action_notes` 表正文非空约束未改（不新增迁移），因此清空正文改为明确拒绝+提示，删除整条走既有软删除。`docs`/`progress` 保持为主状态 STC06_INTEGRATION_ACCEPTANCE_NOT_READY。
+- 下一动作：继续 REMEDIATION §3 其余项（H-09 RLS 逐表复核、材料资格重验、HOME/EXP 真实投影、WATCH 会话 H-04、R4 平板/桌面/辅助技术实测、六面最小合法情境）并在具备环境后做真实生产验证。

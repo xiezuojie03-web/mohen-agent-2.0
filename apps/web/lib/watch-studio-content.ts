@@ -52,8 +52,15 @@ export function studioContentForWatch(contentJson: string, beatsJson: string | n
     const timeScope = text(frame?.time_scope);
     const durationMs = typeof beat.duration_ms === "number" && Number.isFinite(beat.duration_ms) && beat.duration_ms > 0
       ? beat.duration_ms : 0;
-    const provenanceRefs = Array.isArray(frame?.material_refs)
-      ? (frame.material_refs as unknown[]).map(text).filter((ref) => ref.length > 0)
+    // 公开出处只取面向读者的著录位置/版本年代（frame location/time_scope）。
+    // material_refs（read_unit:... / projection:... 等）是内部标识，绝不进入公开内容。
+    const hasMaterialRefs = Array.isArray(frame?.material_refs)
+      && (frame.material_refs as unknown[]).some((ref) => text(ref).length > 0);
+    const readerSource = hasMaterialRefs
+      ? [location, timeScope].filter((part) => part.length > 0).join(" · ")
+      : "";
+    const provenanceRefs = readerSource
+      ? [timeScope && location ? `${location}（${timeScope}）` : readerSource]
       : [];
 
     chapters.push({
