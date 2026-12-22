@@ -1,0 +1,37 @@
+{
+ "at": "2026-12-22T04:05:28.383Z",
+ "checks": {
+  "initial": {
+   "initialStatus": "账号级偏好已持久化（版本 6） · 最近更新 2026/12/22 11:59:49",
+   "audioBefore": true,
+   "hintsBefore": true
+  },
+  "save": {
+   "notice": "偏好已保存到账号（版本 7）。临时覆盖不会改变账号设置。",
+   "status": "账号级偏好已持久化（版本 7） · 最近更新 2026/12/22 12:05:57"
+  },
+  "afterReload": {
+   "status": "账号级偏好已持久化（版本 7） · 最近更新 2026/12/22 12:05:57",
+   "audio": false,
+   "hints": true
+  },
+  "restore": {
+   "notice": "已恢复到版本 2 的状态（新版本 8，恢复事件已记录）。",
+   "status": "账号级偏好已持久化（版本 8） · 最近更新 2026/12/22 12:06:21"
+  },
+  "afterRestoreReload": {
+   "status": "账号级偏好已持久化（版本 8） · 最近更新 2026/12/22 12:06:21",
+   "audio": true,
+   "hints": false
+  },
+  "reset": {
+   "notice": "偏好已保存到账号（版本 9）。临时覆盖不会改变账号设置。",
+   "status": "账号级偏好已持久化（版本 9） · 最近更新 2026/12/22 12:06:47"
+  }
+ },
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: the server responded with a status of 401 ()"
+ ],
+ "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tab', { name: '个人资料与控制' })\u001b[22m\n"
+}

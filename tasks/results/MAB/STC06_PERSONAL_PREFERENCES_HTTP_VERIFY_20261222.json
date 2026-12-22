@@ -1,0 +1,298 @@
+{
+ "at": "2026-12-22T03:54:54.819Z",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "checks": {
+  "anonGet": {
+   "status": 401
+  },
+  "anonPut": {
+   "status": 401
+  },
+  "qaInitial": {
+   "status": 200,
+   "cacheControl": "private, no-store, max-age=0",
+   "persisted": false,
+   "preferences": {
+    "audioMuted": false,
+    "proactiveHintsEnabled": true,
+    "promptTypes": {
+     "research_suggestion": true,
+     "general_proactive": true
+    },
+    "rowVersion": 0,
+    "source": "ACCOUNT_DEFAULT",
+    "updatedAt": null
+   },
+   "eventCount": 0,
+   "defaults": {
+    "audioMuted": false,
+    "proactiveHintsEnabled": true,
+    "promptTypes": {
+     "research_suggestion": true,
+     "general_proactive": true
+    }
+   },
+   "mandatory": [
+    "task_notification",
+    "approval_notification",
+    "security_governance"
+   ]
+  },
+  "ownerOverride": {
+   "status": 403,
+   "reason": "PRINCIPAL_MISMATCH"
+  },
+  "missingExpectedVersion": {
+   "status": 409,
+   "reason": "VERSION_CONFLICT"
+  },
+  "mandatoryDisable": {
+   "status": 422,
+   "reason": "PREFERENCE_NOT_ALLOWED"
+  },
+  "badType": {
+   "status": 422,
+   "reason": "TYPED_REF_INVALID"
+  },
+  "emptyBody": {
+   "status": 422,
+   "reason": "TYPED_REF_INVALID"
+  },
+  "firstSave": {
+   "status": 200,
+   "cacheControl": "private, no-store, max-age=0",
+   "audioMuted": true,
+   "proactiveHintsEnabled": true,
+   "promptTypes": {
+    "research_suggestion": true,
+    "general_proactive": true
+   },
+   "rowVersion": 1,
+   "source": "ACCOUNT_PERSISTED",
+   "changed": true,
+   "replayed": false,
+   "receipt": "COMMITTED",
+   "eventSource": "USER_EXPLICIT",
+   "eventVersion": 1,
+   "restoredFrom": null
+  },
+  "replay": {
+   "status": 200,
+   "audioMuted": true,
+   "proactiveHintsEnabled": true,
+   "promptTypes": {
+    "research_suggestion": true,
+    "general_proactive": true
+   },
+   "rowVersion": 1,
+   "source": "ACCOUNT_PERSISTED",
+   "changed": false,
+   "replayed": true,
+   "receipt": "NO_CHANGE"
+  },
+  "idempotencyReuse": {
+   "status": 409,
+   "reason": "IDEMPOTENCY_KEY_REUSED"
+  },
+  "staleVersion": {
+   "status": 409,
+   "reason": "VERSION_CONFLICT"
+  },
+  "noChange": {
+   "status": 200,
+   "audioMuted": true,
+   "proactiveHintsEnabled": true,
+   "promptTypes": {
+    "research_suggestion": true,
+    "general_proactive": true
+   },
+   "rowVersion": 1,
+   "source": "ACCOUNT_PERSISTED",
+   "changed": false,
+   "replayed": false,
+   "receipt": "NO_CHANGE"
+  },
+  "secondSave": {
+   "status": 200,
+   "audioMuted": true,
+   "proactiveHintsEnabled": false,
+   "promptTypes": {
+    "research_suggestion": true,
+    "general_proactive": true
+   },
+   "rowVersion": 2,
+   "source": "ACCOUNT_PERSISTED",
+   "changed": true,
+   "replayed": false,
+   "receipt": "COMMITTED",
+   "eventSource": "USER_EXPLICIT",
+   "eventVersion": 2,
+   "restoredFrom": null
+  },
+  "thirdSave": {
+   "status": 200,
+   "audioMuted": true,
+   "proactiveHintsEnabled": false,
+   "promptTypes": {
+    "research_suggestion": false,
+    "general_proactive": true
+   },
+   "rowVersion": 3,
+   "source": "ACCOUNT_PERSISTED",
+   "changed": true,
+   "replayed": false,
+   "receipt": "COMMITTED",
+   "eventSource": "USER_EXPLICIT",
+   "eventVersion": 3,
+   "restoredFrom": null
+  },
+  "restoreToV1": {
+   "status": 200,
+   "audioMuted": true,
+   "proactiveHintsEnabled": true,
+   "promptTypes": {
+    "research_suggestion": true,
+    "general_proactive": true
+   },
+   "rowVersion": 4,
+   "source": "ACCOUNT_PERSISTED",
+   "changed": true,
+   "replayed": false,
+   "receipt": "COMMITTED",
+   "eventSource": "USER_RESTORE",
+   "eventVersion": 4,
+   "restoredFrom": 1
+  },
+  "restoreSameState": {
+   "status": 200,
+   "audioMuted": true,
+   "proactiveHintsEnabled": true,
+   "promptTypes": {
+    "research_suggestion": true,
+    "general_proactive": true
+   },
+   "rowVersion": 4,
+   "source": "ACCOUNT_PERSISTED",
+   "changed": false,
+   "replayed": false,
+   "receipt": "NO_CHANGE"
+  },
+  "restoreMissing": {
+   "status": 404,
+   "reason": "RESOURCE_NOT_FOUND"
+  },
+  "restoreStale": {
+   "status": 409,
+   "reason": "VERSION_CONFLICT"
+  },
+  "qaReset": {
+   "status": 200,
+   "audioMuted": false,
+   "proactiveHintsEnabled": true,
+   "promptTypes": {
+    "research_suggestion": true,
+    "general_proactive": true
+   },
+   "rowVersion": 5,
+   "source": "ACCOUNT_PERSISTED",
+   "changed": true,
+   "replayed": false,
+   "receipt": "COMMITTED",
+   "eventSource": "USER_EXPLICIT",
+   "eventVersion": 5,
+   "restoredFrom": null
+  },
+  "qaAfter": {
+   "status": 200,
+   "persisted": true,
+   "preferences": {
+    "audioMuted": false,
+    "proactiveHintsEnabled": true,
+    "promptTypes": {
+     "research_suggestion": true,
+     "general_proactive": true
+    },
+    "rowVersion": 5,
+    "source": "ACCOUNT_PERSISTED",
+    "updatedAt": "2026-12-22 03:55:36.411972+00"
+   },
+   "events": [
+    {
+     "v": 5,
+     "src": "USER_EXPLICIT",
+     "from": null,
+     "at": "2026-12-22 03:55:36.411972+00"
+    },
+    {
+     "v": 4,
+     "src": "USER_RESTORE",
+     "from": 1,
+     "at": "2026-12-22 03:55:26.169355+00"
+    },
+    {
+     "v": 3,
+     "src": "USER_EXPLICIT",
+     "from": null,
+     "at": "2026-12-22 03:55:23.478913+00"
+    },
+    {
+     "v": 2,
+     "src": "USER_EXPLICIT",
+     "from": null,
+     "at": "2026-12-22 03:55:20.782032+00"
+    },
+    {
+     "v": 1,
+     "src": "USER_EXPLICIT",
+     "from": null,
+     "at": "2026-12-22 03:55:08.032543+00"
+    }
+   ]
+  },
+  "peerInitial": {
+   "status": 200,
+   "persisted": false,
+   "rowVersion": 0,
+   "eventCount": 0
+  },
+  "peerSave": {
+   "status": 200,
+   "audioMuted": true,
+   "proactiveHintsEnabled": true,
+   "promptTypes": {
+    "research_suggestion": true,
+    "general_proactive": true
+   },
+   "rowVersion": 1,
+   "source": "ACCOUNT_PERSISTED",
+   "changed": true,
+   "replayed": false,
+   "receipt": "COMMITTED",
+   "eventSource": "USER_EXPLICIT",
+   "eventVersion": 1,
+   "restoredFrom": null
+  },
+  "peerReset": {
+   "status": 200,
+   "audioMuted": false,
+   "proactiveHintsEnabled": true,
+   "promptTypes": {
+    "research_suggestion": true,
+    "general_proactive": true
+   },
+   "rowVersion": 2,
+   "source": "ACCOUNT_PERSISTED",
+   "changed": true,
+   "replayed": false,
+   "receipt": "COMMITTED",
+   "eventSource": "USER_EXPLICIT",
+   "eventVersion": 2,
+   "restoredFrom": null
+  },
+  "qaUnaffectedByPeer": {
+   "status": 200,
+   "rowVersion": 5,
+   "audioMuted": false
+  }
+ }
+}

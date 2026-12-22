@@ -1,0 +1,15 @@
+{
+ "at": "2026-12-22T04:07:56.183Z",
+ "checks": {
+  "status": "账号级偏好已持久化（版本 9） · 最近更新 2026/12/22 12:06:47",
+  "audio": false,
+  "hints": true,
+  "eventRows": 9,
+  "restoreButtons": 8,
+  "hostOverrideBadge": 0,
+  "mandatoryNote": 1
+ },
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 401 ()"
+ ]
+}
