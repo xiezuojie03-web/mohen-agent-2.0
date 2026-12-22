@@ -14,11 +14,16 @@
 
 **本轮增量（Batch-17 / WP-G3-02，提交 `5bf1e939`，生产部署 `mohen-agent-2-0-gwswg751n-napoles1`）：** WAT-017 / WAT-019 / XWK-015 观看会话结束状态与幂等回执（迁移 `20261222180000`，迁移账 60）。`public.watch_sessions` 增 `session_state`（ACTIVE/ENDED）、`ended_at`、`completion_state`（NOT_MARKED/USER_MARKED_COMPLETE）、`exit_reason`，唯一约束改为仅覆盖 ACTIVE 的部分唯一索引（ENDED 历史与新 ACTIVE 并存）；新建 append-only `public.watch_session_mutation_receipts`（唯一 `(owner_user_id, idempotency_key)`，最小快照不含 playhead/chapter_ref，Runtime 仅 SELECT/INSERT，触发器拒绝 UPDATE/DELETE/TRUNCATE）。Repository/Route：`action` 支持 `SAVE_POSITION`（默认）与 `END_SESSION`（必须带 `expected_version`+幂等键），END_SESSION 同事务写最终位置、`ended_at`、ENDED、`USER_END`、`completion_state='NOT_MARKED'` 与回执；同键回放原结果（`replayed_without_progress:true`）、异摘要 409 `IDEMPOTENCY_KEY_REUSED`；ENDED 后 SAVE_POSITION 缺版本 409 `SESSION_ENDED`、旧版本 409 `VERSION_CONFLICT`、`expected_version=0` 视为显式继续并新建 ACTIVE；`MARK_COMPLETE` 未授权不接受。`WatchGallery` 新增显式「结束本次体验」/「继续观看」按钮与提示（无 `sendBeacon`/`beforeunload` 结束推断）；Personal Resume WATCH 来源对 ENDED 返回 `CHECKPOINT_INVALID` 且来源列表排除 ENDED。全量单测 189 文件 1443 项 PASS、typecheck PASS；隔离库 **10/10 PASS**（`STC06_WATCH_SESSION_END_ISOLATED_VERIFY_20261222.json`）；写前备份还原演练 `PRE_WATCH_END` **PASS**（152 表、dump SHA256 `495fb532…`）；生产迁移已应用回读；生产真实验证 **verdict true**（`STC06_17_WATCH_SESSION_END_PROD_VERIFY_20261222.json`：`end_probe` 作用域全链路 + 默认作用域真实点击结束/继续；生产 `default` 作用域终态为原行 ENDED v15 + 新 ACTIVE v2，`end_probe` 留 2 条 ENDED 历史行）。
 
+## 当前唯一主施工Batch
+
+**Batch-06｜来源、原件与研究资产。** 当前唯一允许施工的Batch。Batch-00已完成首次差异同步；此后必须遵循PLAN §3.4及STC-06/README固定顺序，当前Batch未整卡准出不得启动07或任何其他Batch。Batch-12、17此前产生的有效工程成果仅作为历史实现与证据继承，不代表允许继续跨卡施工，也不代表其整卡已经准出。
+
 ## 下一动作
 
-1. 经[唯一入口](tasks/results/MAB/STC-06/README.md)按00仅纳入未同步差异，按[原卡复用规则](tasks/results/MAB/STC-06/README.md#reuse)继承有效证据，先回读同项目、Root、任务、原件版本、运行与预算。按[06 的 WP-G1-05](tasks/results/MAB/STC-06/Batch-06.md#wp-g1-05-scope)核来源、执行与资格交接，联查02运行身份、03两独立服务目标/权限/线上版本与请求绑定。获准且具备权限后按原保护规则对齐、验证及保留回滚。核清旧运行及幂等边界才按生产协议§10续办，必要时使用 renew_authorization 经09重新批准，禁止盲目重发。
-2. 若该外部阻断仍在，先做06中可独立的权利与证据缺口，再接09治理队列及04与各面适配、17慢恢复等已具备条件的动作。不要等待凭据停工。解除后即回原任务接D00—D05及G0—G5，按同一来源与修订重验受影响的认识、改稿、提交、审核、发布和消费。不能拼接 b62fa88e… 或其他旧项目。
-3. 最近体验目标为真实创作交付。主链仍缺正式研究、合格证据成稿及可提交的精确交付回执。其余三项目标亦未整体核准。按[PLAN §3.4](tasks/implementation/MAB/PLAN.md)触发体验，不据此派工。
+1. 只在Batch-06内继续。按[06原卡](tasks/results/MAB/STC-06/Batch-06.md)及[复用规则](tasks/results/MAB/STC-06/README.md#reuse)核验同一Project/Root/任务/原件版本/Run与预算，先确认已有批准、运行和幂等状态。
+2. 针对WP-G1-05，联查Batch-02运行身份、Batch-03两个独立服务的部署目标/权限/线上版本及请求绑定；复核动态令牌403的真实原因。仅在已有授权和权限范围内执行修复、受控部署、回读和回滚验证，不重复创建项目、任务、Run或扣费。
+3. 在Batch-06内部完成所有不依赖该403阻断、且属于本卡整卡准出范围的来源、权利、原件、研究资产及资格交接动作，并逐项记录证据。若D00动态执行仍是本卡适用必验项且无法解除，Batch-06保持未准出，**停止全部后续Batch施工**；不得转做Batch-09、04、12、17或其他卡。阻断解除后回到同一对象续接并完成本卡整卡准出。
+4. 只有Batch-06按原卡标准正式整卡准出，才允许进入固定顺序中的Batch-07。四次产品体验仍按PLAN §3.4触发，不构成跳卡或并行施工授权。
 
 ## 可继承证据与未通过范围
 
