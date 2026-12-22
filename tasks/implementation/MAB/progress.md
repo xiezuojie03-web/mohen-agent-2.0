@@ -1384,3 +1384,19 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - **未施工/未验证**：六面最小合法情境与协作正反例（HOME/EXP/Admin/WATCH/Personal 仍不能经全局墨痕发起本人委托）；HOME 逐卡合格投影与 `countQualifiedCards`（生产 `control.qualification_current` 无 `visual_stage`/`agent` G5 资格，且无 `G5|visual_stage` 候选，真实合格知识卡片无法产生，需走专业 Gate 数据生产链）；EXP 路径/分支/失效恢复；材料资格重验与同项目续办；搜索/通知/提示交互（G-02）；Personal 偏好 MOH-005、导出 PER-022、删除 PER-023、兴趣/旅程/授权生命周期；H-04 `watch_sessions` 迁移与 API-081 页面接线；WAT-020 真实媒资字节；R4 平板/桌面/键盘/读屏/触屏/减少动态效果实测；Batch-20 的 8 连接 / 13 回归 / 40 Mapping / R4 逐项判定。
 - 阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS` / `STC06_INTEGRATION_ACCEPTANCE_NOT_READY`，不提交 Owner 最终签收，不关闭阶段 C。
 - 下一动作：按 REMEDIATION §3 继续独立工程——六面合法情境（各面真实对象上下文 + 用户确认选本人项目）、HOME 逐卡投影与合格数据链、Personal MOH-005/PER-022/023、H-04 watch_sessions 与 API-081、R4 真机/浏览器辅助技术验证；生产每次写入前刷新备份演练并按本次方式留证。
+
+## 2026-12-22｜STC-06｜R4 真实浏览器实测（平板/桌面/键盘/触屏/减少动态效果/Admin 逐表）与 Admin 子组件表格修复
+
+- 卡/WP：STC-06 联各面 / Batch-20 R4（B3 §11.10、PDW-06 R4）。提交 `4af97781`，部署 `dpl_8sXmHGS47svBuYBUzX1Hv3Q95cUj`（`mohen-agent-2-0-43eu2cisw-napoles1.vercel.app`，别名 `mohen-agent-2-0.vercel.app`，READY，commit `4af97781`）。
+- 方法：Playwright Chromium headless 访问生产 URL（`mohen-agent-2-0.vercel.app`，带既有 bypass 头），匿名访问 HOME/WATCH，QA 访问 Studio/EXP/Personal，PEER 访问 Admin；视口 1360×900（桌面）、820×1180（平板）、390×844（手机，isMobile+hasTouch）。证据：`.mohen/_r4_verify_20261222_result.json`、`.mohen/_r4_admin_20261222_result.json`、截图 `.mohen/r4_shots/*.png`（临时不入库，关键结果记本回执）。
+- 实测结果（12 组页面×视口）：
+  - 全部 HTTP 200；`documentElement.scrollWidth - innerWidth = 0`（无页面级横向溢出）；`nav.mo-nav` = 1、`.mohen-host` = 1（单一导航/单一全局墨痕）；console 错误 0、pageerror 0。
+  - WATCH 桌面/手机匿名可见已发布作品（「先立一份可证实清单…」）；HOME 三视口诚实显示「暂无通过资格的内容」（无合格 `visual_stage` G5，不伪造卡片）。
+  - 键盘（HOME 桌面）：14 次 Tab 得到 14 个不同焦点（品牌 → 导航链接 → 搜索/通知/用户 → 发现舞台 → 播放/左右浏览…），焦点样式均为可见 `outline solid 2px rgb(44,102,94)`；/login Tab 顺序先导航品牌/链接后表单（记录，不单独判失败）。
+  - 减少动态效果：`prefers-reduced-motion: reduce` 下播放按钮 `aria-pressed="false"`，轨道 `scrollLeft` 1.5s 内保持 0（自动漫游已停）。
+  - 触屏目标（390×844）：`.mo-nav__tool` 3 个均 44×44、`.mo-discovery__play`/`.r4-flow-toggle` 76×44（≥44 达标）；`.mo-nav__link` 在移动端隐藏（0×0，移动导航为底部五项而非桌面链接，不计触控失败）。
+  - Admin 逐表：实测发现 Admin 子组件表格未包 `.admin__table-wrap`（静态测试此前只查 `AdminWorkbench.tsx` 7 处，漏掉子组件 16 张表）。已修复（`4af97781`）：`AccessGovernance.tsx`(5)、`EngagementStats.tsx`(1)、`ExecutionReadiness.tsx`(1)、`GovernanceRecordsIndex.tsx`(4)、`QualityGovernance.tsx`(5) 共 16 张表包入 `.admin__table-wrap`（`GovernanceLedger.tsx` 原已包裹）。
+  - 修复后实测：桌面/平板 zone 02/03/07/08 渲染表格 1+2+2+2 张，全部 `parentElement === .admin__table-wrap` 且 `overflow-x: auto`；手机 zone 02/03/07/08 渲染 1+2+1+1 张，全部包裹；三视口 `pageOverflowX=0`。（数据异步加载，需等表格出现后判定；初次短等待曾见 0 表，延长等待后确认渲染且包裹。）
+  - 静态测试：`tests/unit/stc06-g20-wave7-r4.test.ts` 改为遍历 `apps/web/app/admin/*.tsx` 全部含 `admin__table` 的文件逐表审计，并对每个文件做「移除末表包裹 → 判据必须报 unwrapped=1」反例；4 项 PASS；`pnpm --filter @mohen/web typecheck` PASS；全部 STC-06 单测 28 文件 194 项在本轮改动前通过，本次仅改 R4 测试与 admin 包裹，R4 测试 4 项 PASS。
+- R4 判定（如实）：桌面/平板视口布局、键盘焦点、触屏目标尺寸、减少动态效果、Admin 全表包裹与无页面溢出 **PASS（自动化浏览器实测）**；**真实读屏软件 NOT_VERIFIED**（自动化断言不代替读屏，`screenReader="NOT_VERIFIED"`）；Android/iOS 真机与 200% 缩放未测（NOT_RUN）；故 R4 整体不得标 PASS。
+- 下一步：真实读屏与真机/缩放的补充验证需具备相应环境；继续 README/REMEDIATION §3 其余工程与 Batch-20 逐项判定，未达准出前不提交最终验收。
