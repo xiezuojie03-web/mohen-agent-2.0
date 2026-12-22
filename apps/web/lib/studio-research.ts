@@ -339,13 +339,40 @@ export async function selectResearchAcquisitionCandidate(taskId: string, ownerUs
  * D 阶段触发（governed interface，CR-16）：从 Studio 经受控接口发起生产，不逐主题改代码。
  * 真实触发：child_process spawn `run.mjs`（唯一生产入口），异步跑 D00–D05；run_id 关联 research_task。
  */
-type ReconciliationResult =
+export type ReconciliationResult =
   | { ok: true; checkpoint: Record<string, unknown> }
   | { ok: false; reason: string };
 
-/** 释放"派发未被接手"的零成本保留。只认执行器未 claim / 执行器不可用这类
- * 从未真正执行的原因；一旦 Runner 跑过（settled）一律拒绝，避免在这里退真账。
+/**
+ * 明确“登记任何运行之前被拒”的闭合判据。首次派发释放与后续对账共用同一判据：
+ * 只有服务端在创建/登记 control.production_runs 之前同步返回的原因才属于此类。
+ * 超时、结果未知、登记失败/不确定、派发不确定、已登记运行均不在集合内，
+ * 必须保留预留并查证，不得仅凭空 run_id 与 hold 回执释放。
  */
+export const DEFINITIVE_PRERUN_REFUSALS = Object.freeze([
+  "production_private_owner_session_required",
+  "production_private_read_method_unavailable",
+  "production_d00_approval_binding_required",
+  "production_project_binding_required",
+  "production_project_forbidden",
+  "production_d00_cloud_executor_required",
+  "production_cloud_executor_not_configured",
+  "production_entry_missing",
+  "production_registry_not_active",
+  "production_registry_invalid",
+  "production_job_disabled",
+  "production_private_adapter_not_bound",
+  "production_acquisition_receipt_required",
+  "production_input_binding_required",
+  "production_original_binding_invalid",
+  "production_original_selection_required",
+] as const);
+
+export function isDefinitivePreRunRefusal(reason: unknown): boolean {
+  return typeof reason === "string" &&
+    (DEFINITIVE_PRERUN_REFUSALS as readonly string[]).includes(reason);
+}
+
 /** 释放一笔未被执行的生产预留：CAS 清除 checkpoint 残留并留下对账回执。 */
 async function releaseProductionReservation(
   taskId: string,
@@ -400,15 +427,17 @@ export async function reconcileUnclaimedProduction(
   const runId = typeof saved.production_run_id === "string" ? saved.production_run_id : "";
   if (!Number.isFinite(cost) || cost < 0 || !invocationId)
     return { ok: false, reason: "production_reservation_reconciliation_required" };
-  // 派发在登记任何运行之前就被拒（例如 D00 服务端预批准绑定未配置）：没有 run 可执行，
-  // 仅凭同 invocation_id、未绑定 run_id 的 hold 回执释放；任何已 settled 的回执都拒绝。
+  // 派发在登记任何运行之前就被明确拒绝（例如 D00 服务端预批准绑定未配置）：没有 run 可执行。
+  // 只有 hold 回执的 reason 命中统一“明确登记前拒绝”闭合判据才可释放；空 run_id 本身
+  // 不足以证明未执行（production_start_uncertain 等同样可能没有 run_id）。任何 settled 回执都拒绝。
   if (!/^[0-9a-f-]{36}$/i.test(runId)) {
     const refused = await queryRows(
       `select 1 from public.study_asset_receipts
         where task_id = :'id'::uuid and payload->>'invocation_id' = :'inv'
           and status = 'hold' and coalesce(payload->>'run_id','') = ''
+          and payload->>'reason' = any(string_to_array(:'reasons', ','))
         limit 1`,
-      { id: taskId, inv: invocationId },
+      { id: taskId, inv: invocationId, reasons: DEFINITIVE_PRERUN_REFUSALS.join(",") },
     );
     const everSettled = await queryRows(
       `select 1 from public.study_asset_receipts
@@ -591,18 +620,11 @@ export async function requestProduction(
     trig = { runId: "", started: false, reason: "production_start_uncertain" };
   }
   if (!trig.started) {
-    // 派发在登记任何运行之前就被拒（runId 为空且原因明确是登记前拒绝）：没有 run 会执行，
-    // 预留直接释放回原额度，避免一次被拒就把任务永久锁在“待对账”。其他未知/启动失败保留预留。
-    const preRunRefusals = [
-      "production_private_owner_session_required",
-      "production_private_read_method_unavailable",
-      "production_d00_approval_binding_required",
-      "production_project_binding_required",
-      "production_d00_cloud_executor_required",
-      "production_cloud_executor_not_configured",
-    ];
+    // 派发在登记任何运行之前就被明确拒绝（runId 为空且原因命中统一闭合判据）：没有 run
+    // 会执行，预留直接释放回原额度，避免一次被拒就把任务永久锁在“待对账”。
+    // 超时、结果未知、运行登记不确定（runId 非空或原因不在判据内）一律保留预留。
     let releasedBeforeRun = false;
-    if (!trig.runId && preRunRefusals.includes(trig.reason ?? "")) {
+    if (!trig.runId && isDefinitivePreRunRefusal(trig.reason)) {
       const released: Record<string, unknown> = {
         ...saved,
         reserved: Number.isFinite(Number(saved.reserved)) ? Number(saved.reserved) : 0,

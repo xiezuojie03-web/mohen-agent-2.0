@@ -161,6 +161,40 @@ interface StudioRevisionView {
   savedAt: string;
   status?: string;
   beats?: Beat[];
+  directorSource?: {
+    planId?: string | null;
+    selected?: "A" | "B" | null;
+    projectId?: string | null;
+    rootTaskRef?: string | null;
+    researchSnapshotHash?: string | null;
+    delegationId?: string | null;
+  } | null;
+  plan?: DirectorPlan | null;
+  brief?: string;
+}
+
+// 修订内容快照与持久化 content.plan 的规范字段保持一致；恢复/改稿/确认共用同一口径，
+// 避免重开后因可选字段差异被误判成“内容已变化”。
+function snapshotPlan(plan: unknown): Pick<DirectorPlan, "angle" | "points" | "cover" | "directorDecisions"> | null {
+  if (!plan || typeof plan !== "object" || Array.isArray(plan)) return null;
+  const p = plan as Record<string, unknown>;
+  return {
+    angle: typeof p.angle === "string" ? p.angle : "",
+    points: Array.isArray(p.points) ? p.points as string[] : [],
+    cover: typeof p.cover === "string" ? p.cover : "",
+    directorDecisions: Array.isArray(p.directorDecisions) ? p.directorDecisions as string[] : [],
+  };
+}
+
+function revisionSnapshotValue(title: string, brief: string, plan: unknown, beats: Beat[]): string {
+  return JSON.stringify({ title, content: { brief, plan: snapshotPlan(plan), beats } });
+}
+
+function parseJsonField<T>(value: unknown, fallback: T): T {
+  if (typeof value === "string") {
+    try { return JSON.parse(value) as T; } catch { return fallback; }
+  }
+  return (value ?? fallback) as T;
 }
 
 export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId?: string; demo?: boolean } = {}) {
@@ -458,7 +492,13 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         ? await loadProjectMaterials(project.project_id)
         : [];
       // 重新打开项目：回读本人绑定作品的最新不可变修订（只读既有 WorkRevision 真源）。
-      let restoredWork: { workId:string; revisionId:string; revisionNo:number; title:string; status:string; beats:Beat[]; revisions:StudioRevisionView[] } | null = null;
+      type RestoredWork = {
+        workId:string; revisionId:string; revisionNo:number; title:string; status:string; beats:Beat[];
+        revisions:StudioRevisionView[]; planId:string|null; selected:"A"|"B"|null;
+        plan:DirectorPlan|null; brief:string;
+      };
+      let restoredWork: RestoredWork | null = null;
+      let restoredPlanContext: { planId:string; planA:DirectorPlan; planB:DirectorPlan; facts:string[]; brief:string; finding?:H1Finding } | null = null;
       try {
         const worksResponse = await apiFetch(`/api/studio/works?project_id=${encodeURIComponent(project.project_id)}`, { cache: "no-store" });
         const worksBody = await worksResponse.json() as { ok?: boolean; works?: Array<{ work_id?: string; title?: string; status?: string }> };
@@ -468,6 +508,38 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           const revBody = await revResponse.json() as { ok?: boolean; revisions?: StudioRevisionView[] };
           if (revResponse.ok && revBody.ok === true && Array.isArray(revBody.revisions) && revBody.revisions.length) {
             const latest = revBody.revisions[revBody.revisions.length - 1];
+            const source = latest.directorSource ?? null;
+            const sourcePlan = latest.plan && typeof latest.plan === "object" && !Array.isArray(latest.plan)
+              ? latest.plan as DirectorPlan : null;
+            // 只接受属于当前项目、且选中侧与修订绑定一致的导演方案；不伪造选案或空计划占位。
+            const boundPlanId = source?.planId && source.projectId === project.project_id &&
+              (source.selected === "A" || source.selected === "B") ? source.planId : null;
+            const boundSelected = boundPlanId ? source?.selected as "A"|"B" : null;
+            let planForAdoption: DirectorPlan | null = null;
+            let briefForAdoption = typeof latest.brief === "string" ? latest.brief : "";
+            if (boundPlanId && boundSelected) {
+              try {
+                const planRes = await apiFetch(`/api/studio/director-plans/${encodeURIComponent(boundPlanId)}`, { cache: "no-store" });
+                const planBody = await planRes.json() as { ok?: boolean; plan?: Record<string, unknown> };
+                const row = planBody.ok === true && planBody.plan && typeof planBody.plan === "object" ? planBody.plan : null;
+                if (row && (row.project_id === undefined || row.project_id === null || row.project_id === project.project_id)) {
+                  const planA = parseJsonField<DirectorPlan | null>(row.plan_a, null);
+                  const planB = parseJsonField<DirectorPlan | null>(row.plan_b, null);
+                  const chosen = boundSelected === "B" ? planB : planA;
+                  if (chosen && typeof chosen.angle === "string" && typeof chosen.cover === "string" && Array.isArray(chosen.points)) {
+                    planForAdoption = chosen;
+                    if (typeof row.brief === "string") briefForAdoption = row.brief;
+                    if (planA && planB) restoredPlanContext = {
+                      planId: boundPlanId, planA, planB,
+                      facts: parseJsonField<string[]>(row.facts, []),
+                      brief: briefForAdoption,
+                      ...(row.finding ? { finding: parseJsonField<H1Finding | undefined>(row.finding, undefined) } : {}),
+                    };
+                  }
+                }
+              } catch { /* 方案读回失败时退回修订自身保存的 scheme，不阻断其他恢复 */ }
+              if (!planForAdoption && sourcePlan) planForAdoption = sourcePlan;
+            }
             restoredWork = {
               workId: projectWork.work_id,
               revisionId: latest.revisionId,
@@ -476,6 +548,10 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               status: latest.status || projectWork.status || "draft",
               beats: Array.isArray(latest.beats) ? latest.beats as Beat[] : [],
               revisions: revBody.revisions,
+              planId: boundPlanId,
+              selected: boundSelected,
+              plan: planForAdoption,
+              brief: briefForAdoption,
             };
           }
         }
@@ -485,12 +561,38 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         setBeats(restoredWork.beats.length ? restoredWork.beats : null);
         setRevisionList(restoredWork.revisions);
         setRevisionError(null);
-        setSavedWork({
-          workId: restoredWork.workId,
-          revisionId: restoredWork.revisionId,
-          revisionNo: restoredWork.revisionNo,
-          snapshot: JSON.stringify({ title: restoredWork.title, content: { brief: "", plan: null, beats: restoredWork.beats } }),
-        });
+        setVersionConfirmed(false);
+        if (restoredPlanContext) {
+          setPlans(restoredPlanContext);
+          setPreviewPlan(null);
+        } else {
+          setPlans(null);
+          setPreviewPlan(null);
+        }
+        if (restoredWork.planId && restoredWork.selected && restoredWork.plan) {
+          setSelectedPlan(restoredWork.selected);
+          setAdoptedPlanId(restoredWork.planId);
+          setAdoptedDefinition(restoredWork.plan);
+          setAdoptedBrief(restoredWork.brief);
+          setSavedWork({
+            workId: restoredWork.workId,
+            revisionId: restoredWork.revisionId,
+            revisionNo: restoredWork.revisionNo,
+            snapshot: revisionSnapshotValue(restoredWork.title, restoredWork.brief, restoredWork.plan, restoredWork.beats),
+          });
+        } else {
+          // 历史修订没有可验证的导演方案绑定：如实保留修订可读，但不伪造选案来解锁确认/提交。
+          setSelectedPlan(null);
+          setAdoptedPlanId(null);
+          setAdoptedDefinition(null);
+          setAdoptedBrief("");
+          setSavedWork({
+            workId: restoredWork.workId,
+            revisionId: restoredWork.revisionId,
+            revisionNo: restoredWork.revisionNo,
+            snapshot: revisionSnapshotValue(restoredWork.title, "", null, restoredWork.beats),
+          });
+        }
         if (restoredWork.status === "submitted") setSubmitted(true);
         setStagePinned(true);
         setStage(3);
@@ -551,6 +653,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [submitBusy, setSubmitBusy] = useState(false);
   const [submitMsg, setSubmitMsg] = useState<string | null>(null);
   const [submitErr, setSubmitErr] = useState(false);
+  const [submitRecovery, setSubmitRecovery] = useState<string | null>(null);
   const submitLock = useRef(false);
   const creationRequests = useRef(new Map<string, string>());
   const [savedWork, setSavedWork] = useState<{ workId: string; revisionId: string; revisionNo?: number; snapshot: string } | null>(null);
@@ -949,7 +1052,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   }
 
   function liveSnapshotFor(nextBeats: Beat[], title: string): string {
-    return JSON.stringify({ title, content: { brief: adoptedBrief, plan: adoptedDefinition, beats: nextBeats } });
+    return revisionSnapshotValue(title, adoptedBrief, adoptedDefinition, nextBeats);
   }
 
   async function saveNewRevision() {
@@ -1049,16 +1152,32 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       const newRevisionNo = body.revision_no;
       if (typeof newRevisionId !== "string" || !newRevisionId) throw new Error();
       const sourceRevision = revisionList?.find((item) => item.revisionId === revisionId);
+      // 精确恢复该历史修订绑定的导演来源与正文；旧版没有绑定则保持当前内容，不伪造。
+      const sourcePlan = sourceRevision?.plan && typeof sourceRevision.plan === "object" ? sourceRevision.plan as DirectorPlan : null;
+      const sourcePlanId = sourceRevision?.directorSource?.planId ?? null;
+      const sourceSelected = sourceRevision?.directorSource?.selected === "A" || sourceRevision?.directorSource?.selected === "B"
+        ? sourceRevision.directorSource?.selected as "A" | "B" : null;
+      const sourceBrief = typeof sourceRevision?.brief === "string" ? sourceRevision.brief : adoptedBrief;
+      if (sourceRevision?.directorSource?.projectId === projectId && sourcePlanId && sourceSelected && sourcePlan) {
+        setSelectedPlan(sourceSelected);
+        setAdoptedPlanId(sourcePlanId);
+        setAdoptedDefinition(sourcePlan);
+        setAdoptedBrief(sourceBrief);
+      }
       if (Array.isArray(sourceRevision?.beats)) {
         const restoredBeats = sourceRevision.beats as Beat[];
         const title = sourceRevision.title || workTitle.trim();
+        const effectivePlot = sourceRevision?.directorSource?.projectId === projectId && sourcePlanId && sourceSelected && sourcePlan
+          ? sourcePlan : adoptedDefinition;
+        const effectiveBrief = sourceRevision?.directorSource?.projectId === projectId && sourcePlanId && sourceSelected && sourcePlan
+          ? sourceBrief : adoptedBrief;
         setBeats(restoredBeats);
         if (!workTitle.trim() && sourceRevision.title) setWorkTitle(sourceRevision.title);
         setSavedWork((prev) => (prev ? {
           ...prev,
           revisionId: newRevisionId,
           revisionNo: newRevisionNo,
-          snapshot: liveSnapshotFor(restoredBeats, title),
+          snapshot: revisionSnapshotValue(title, effectiveBrief, effectivePlot, restoredBeats),
         } : prev));
       } else {
         setSavedWork((prev) => (prev ? { ...prev, revisionId: newRevisionId, revisionNo: newRevisionNo } : prev));
@@ -1474,7 +1593,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   // 当前作品的精确内容快照：标题 + 导演来源 + 分镜。任何变化都要求重新确认版本（§11.5.11.3 D.7）。
   function currentWorkSnapshot(title: string): { content: { brief: string; plan: DirectorPlan | null; beats: Beat[] }; snapshot: string } {
     const content = { brief: adoptedBrief, plan: adoptedDefinition, beats: beats ?? [] };
-    return { content, snapshot: JSON.stringify({ title, content }) };
+    return { content, snapshot: revisionSnapshotValue(title, adoptedBrief, adoptedDefinition, beats ?? []) };
   }
 
   // §11.5.11.3 D.7（U3）：创作阶段对当前精确修订「确认并保存此版本」。
@@ -1587,6 +1706,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setSubmitBusy(true);
     setSubmitMsg(null);
     setSubmitErr(false);
+    setSubmitRecovery(null);
     try {
       const res = await apiFetch(`/api/works/${encodeURIComponent(savedWork.workId)}/submit`, {
         method: "POST",
@@ -1626,6 +1746,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       };
       const gateRelated = detailKey.startsWith("gate_review") || detailKey === "gate_audit_not_found_after_signing";
       const hint = detailText[detailKey] ?? (gateRelated ? "独立门复核尚未通过，暂不能投稿" : "投稿资格核验未通过，暂不能投稿");
+      setSubmitRecovery(detailKey || "submission_unavailable");
       setSubmitMsg(detailKey ? `投稿暂未成功：${hint}。已确认的作品修订已保留。` : "投稿暂未成功，已确认的作品修订已保留，可以重试。");
       setSubmitErr(true);
     } finally {
@@ -1667,6 +1788,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setWorkTitle("");
     setSubmitMsg(null);
     setSubmitErr(false);
+    setSubmitRecovery(null);
     setSubmitted(false);
     setSavedWork(null);
     setEvidenceAccepted(false);
@@ -3049,6 +3171,27 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           {submitMsg && (
             <div className="studio__submit-msg" style={{ color: submitErr ? "#b0413e" : "#2f6b4f", fontWeight: 600 }}>
               {submitMsg}
+            </div>
+          )}
+          {submitErr && submitRecovery && (
+            <div className="studio__rev-actions" role="group" aria-label="投稿失败后的恢复入口">
+              {submitRecovery === "production_run_required" && (
+                <button
+                  type="button"
+                  className="studio__ghost-btn"
+                  onClick={() => { setStagePinned(true); setStage(1); }}
+                >
+                  前往研究阶段完成正式生产
+                </button>
+              )}
+              <button
+                type="button"
+                className="studio__ghost-btn"
+                disabled={submitBusy || !versionConfirmed || deliveryBlocked > 0}
+                onClick={() => void submitWork()}
+              >
+                {submitBusy ? "重试中…" : "重新核验并重试提交"}
+              </button>
             </div>
           )}
           {/* C-04：Studio 只把用户带到「已发布作品」的入口，不直达某件作品、不绕过 Admin 治理与发布指针。 */}

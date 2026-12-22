@@ -91,19 +91,24 @@ describe("零成本 D00 接收的预留对账",()=>{
 });
 
 describe("登记任何运行之前被拒的预留对账",()=>{
-  function backendBeforeRun({refused,settled}:{refused:boolean;settled:boolean}){
-    queryRows.mockImplementation(async(sql:string)=>{
+  function backendBeforeRun({refused,settled,reason="production_d00_approval_binding_required",claim=true}:{
+    refused:boolean;settled:boolean;reason?:string;claim?:boolean;
+  }){
+    queryRows.mockImplementation(async(sql:string,params:Record<string,string>)=>{
       if(sql.includes("from public.study_asset_receipts")){
         if(sql.includes("status = 'settled'"))return settled?[{1:1}]:[];
-        if(sql.includes("status = 'hold'"))return refused?[{1:1}]:[];
+        if(sql.includes("status = 'hold'")){
+          const allowed=(params.reasons??"").split(",");
+          return refused&&allowed.includes(reason)?[{1:1}]:[];
+        }
         return [];
       }
-      if(sql.includes("update public.research_tasks"))return [{task_id:taskId}];
+      if(sql.includes("update public.research_tasks"))return claim?[{task_id:taskId}]:[];
       throw Error("UNEXPECTED_SQL "+sql.slice(0,80));
     });
   }
 
-  it("无 run 绑定但存在未绑定 run_id 的 hold 回执时释放，并标记 rejected_before_run_registration",async()=>{
+  it("无 run 绑定但存在明确登记前拒绝的 hold 回执时释放，并标记 rejected_before_run_registration",async()=>{
     backendBeforeRun({refused:true,settled:false});
     const result=await reconcileUnclaimedProduction(taskId,saved(0,{production_run_id:undefined}));
     expect(result.ok).toBe(true);
@@ -115,6 +120,54 @@ describe("登记任何运行之前被拒的预留对账",()=>{
     expect(receipt.status).toBe("hold");
     expect(receipt.payload.run_id).toBeNull();
     expect(receipt.payload.reconciliation).toBe("rejected_before_run_registration");
+  });
+
+  it("有费用的明确登记前拒绝同样只释放一次并保持余额与审计一致",async()=>{
+    backendBeforeRun({refused:true,settled:false});
+    const payload=saved(5,{production_run_id:undefined,reserved:5,budgetSpent:3});
+    const result=await reconcileUnclaimedProduction(taskId,payload);
+    expect(result.ok).toBe(true);
+    if(!result.ok)return;
+    const checkpoint=result.checkpoint as Record<string,unknown>;
+    expect(checkpoint.reserved).toBe(0);
+    expect(checkpoint.budgetSpent).toBe(3);
+    const receipt=writeReceipt.mock.calls[0][0] as {cost:number;status:string;payload:Record<string,unknown>};
+    expect(receipt.cost).toBe(5);
+    expect(receipt.payload.released).toBe(5);
+  });
+
+  it("无 run 绑定但只有结果未知/请求超时/登记不确定的 hold 回执时不得释放",async()=>{
+    for(const reason of [
+      "production_start_uncertain",
+      "production_cloud_dispatch_uncertain",
+      "production_run_register_failed",
+      "production_spawn_failed",
+      "production_cloud_executor_timeout",
+    ]){
+      queryRows.mockReset();writeReceipt.mockReset();writeReceipt.mockResolvedValue(undefined);
+      backendBeforeRun({refused:true,settled:false,reason});
+      const result=await reconcileUnclaimedProduction(taskId,saved(0,{production_run_id:undefined}));
+      expect(result).toEqual({ok:false,reason:"production_reservation_reconciliation_required"});
+      expect(writeReceipt).not.toHaveBeenCalled();
+    }
+  });
+
+  it("并发对账只有一个赢家能释放并写回执",async()=>{
+    backendBeforeRun({refused:true,settled:false});
+    queryRows.mockImplementation(async(sql:string,params:Record<string,string>)=>{
+      if(sql.includes("from public.study_asset_receipts")){
+        if(sql.includes("status = 'settled'"))return [];
+        if(sql.includes("status = 'hold'")){
+          return (params.reasons??"").split(",").includes("production_d00_approval_binding_required")?[{1:1}]:[];
+        }
+        return [];
+      }
+      if(sql.includes("update public.research_tasks"))return []; // 另一对账已先 CAS 成功
+      throw Error("UNEXPECTED_SQL "+sql.slice(0,80));
+    });
+    const result=await reconcileUnclaimedProduction(taskId,saved(0,{production_run_id:undefined}));
+    expect(result).toEqual({ok:false,reason:"production_reservation_conflict"});
+    expect(writeReceipt).not.toHaveBeenCalled();
   });
 
   it("无 run 绑定且没有拒绝回执时仍拒绝释放",async()=>{

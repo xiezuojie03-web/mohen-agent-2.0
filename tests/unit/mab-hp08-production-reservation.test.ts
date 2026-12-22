@@ -214,6 +214,31 @@ describe("HP08 paid production preflight and atomic budget reservation",()=>{
     expect(triggerProduction).toHaveBeenCalled();
   });
 
+  it("结果未知、超时或运行登记不确定时保留预留，不得凭空 run_id 释放",async()=>{
+    for(const reason of ["production_start_uncertain","production_cloud_dispatch_uncertain","production_run_register_failed","production_spawn_failed","production_cloud_executor_timeout"]){
+      queryRows.mockReset();run.mockReset();
+      queryRows.mockImplementation(async(sql:string)=>{
+        if(sql.startsWith("select prompt, status, checkpoint"))return [{
+          prompt:"historical materials",status:"done",checkpoint:JSON.stringify(prior),
+        }];
+        if(sql.includes("from studio.projects"))return [{project_id:projectId}];
+        if(sql.includes("set checkpoint = :'next'::jsonb"))return [{task_id:taskId}];
+        if(sql.includes("set checkpoint = :'released'::jsonb"))throw Error("MUST_NOT_RELEASE:"+reason);
+        throw Error("UNEXPECTED_SQL:"+sql);
+      });
+      run.mockResolvedValue(undefined);
+      triggerProduction.mockResolvedValueOnce({started:false,runId:"",reason});
+      const outcome=await requestProduction(taskId,ownerId);
+      expect(outcome.ok).toBe(false);
+      expect(outcome.reason).toBe(reason);
+      const hold=run.mock.calls.find(c=>c[1]?.status==="hold");
+      expect(hold).toBeTruthy();
+      const payload=JSON.parse(hold![1].payload);
+      expect(payload.retry_requires_reconciliation).toBe(true);
+      expect(payload.reconciliation).toBeUndefined();
+    }
+  });
+
   it("denies a foreign or archived project before budget reservation and Runner",async()=>{
     queryRows.mockImplementation(async(sql:string)=>{
       if(sql.startsWith("select prompt, status, checkpoint"))return [{

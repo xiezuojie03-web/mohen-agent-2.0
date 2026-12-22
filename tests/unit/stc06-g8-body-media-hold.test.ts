@@ -40,6 +40,33 @@ describe("STC-06 Batch-08 WP-G1-08 正文真源与 CAS 保护", () => {
     expect(code).toContain('"Cache-Control": "no-store"');
   });
 
+  it("修订历史 GET 回传精确导演来源/方案/委托 brief，供重开恢复且不猜测", () => {
+    const code = src("apps/web/app/api/studio/works/[id]/revisions/route.ts");
+    expect(code).toContain("directorSource");
+    expect(code).toContain("director_source");
+    expect(code).toContain("plan_brief");
+    expect(code).toContain("brief:");
+    expect(code).toContain("researchSnapshotHash");
+  });
+
+  it("Studio 重开恢复真实选案与方案绑定，保持确认/提交按钮的条件判断，不伪造选案", () => {
+    const code = src("apps/web/app/studio/StudioWorkbench.tsx");
+    expect(code).toContain("revisionSnapshotValue");
+    expect(code).toContain("boundPlanId");
+    expect(code).toContain("setSelectedPlan(restoredWork.selected)");
+    expect(code).toContain("setAdoptedPlanId(restoredWork.planId)");
+    expect(code).toContain("历史修订没有可验证的导演方案绑定");
+    expect(code).toContain("if (!selectedPlan || !adoptedPlanId || !beats || beats.length === 0)");
+  });
+
+  it("投稿失败提供如实缺项提示与恢复入口", () => {
+    const code = src("apps/web/app/studio/StudioWorkbench.tsx");
+    expect(code).toContain("投稿失败后的恢复入口");
+    expect(code).toContain("重新核验并重试提交");
+    expect(code).toContain("前往研究阶段完成正式生产");
+    expect(code).toContain("production_run_required");
+  });
+
   it("Studio Live 修订读取/恢复不再保留 H-08 占位，改稿走 rewrite-beat CAS 合同", () => {
     const code = src("apps/web/app/studio/StudioWorkbench.tsx");
     expect(code).not.toContain("本工作面未授权变更");

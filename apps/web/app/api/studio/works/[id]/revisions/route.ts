@@ -46,11 +46,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     );
     if (!owned.length) return privateJson({ ok: false, reason: "forbidden" }, { status: 403 });
     const rows = await queryRows(
-      `select revision_id::text as revision_id, revision_no, title, status, content,
-              created_at::text as created_at
-         from publication.work_revisions
-        where work_id=:'wid'
-        order by revision_no desc limit 50`,
+      `select r.revision_id::text as revision_id, r.revision_no, r.title, r.status, r.content,
+              r.created_at::text as created_at,
+              d.brief as plan_brief
+         from publication.work_revisions r
+         left join public.director_plans d
+           on d.plan_id::text = r.content->'director_source'->>'plan_id'
+        where r.work_id=:'wid'
+        order by r.revision_no desc limit 50`,
       { wid: id }
     );
     const revisions = rows.map((row) => {
@@ -59,6 +62,19 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       const bodyText = beatBodyText(beats)
         || (typeof content.body_text === "string" ? content.body_text : "")
         || (typeof content.description === "string" ? content.description : "");
+      const rawSource = content.director_source;
+      const source = rawSource && typeof rawSource === "object" && !Array.isArray(rawSource)
+        ? rawSource as Record<string, unknown> : null;
+      const directorSource = source ? {
+        planId: typeof source.plan_id === "string" ? source.plan_id : null,
+        selected: source.selected === "A" || source.selected === "B" ? source.selected : null,
+        projectId: typeof source.project_id === "string" ? source.project_id : null,
+        rootTaskRef: typeof source.root_task_ref === "string" ? source.root_task_ref : null,
+        researchSnapshotHash: typeof source.research_snapshot_hash === "string" ? source.research_snapshot_hash : null,
+        delegationId: typeof source.delegation_id === "string" ? source.delegation_id : null,
+      } : null;
+      const plan = content.plan && typeof content.plan === "object" && !Array.isArray(content.plan)
+        ? content.plan : null;
       return {
         revisionId: String(row.revision_id),
         revisionNo: Number(row.revision_no),
@@ -67,6 +83,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
         bodyText,
         beats,
         savedAt: typeof row.created_at === "string" ? row.created_at : "",
+        directorSource,
+        plan,
+        brief: typeof row.plan_brief === "string" ? row.plan_brief : "",
       };
     }).reverse();
     return privateJson({ ok: true, work_id: id, revisions });
