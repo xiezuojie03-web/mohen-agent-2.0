@@ -102,7 +102,7 @@ export const PERSONAL_SERVICES: PersonalServiceState[] = [
     key: "export",
     label: "导出、删除与撤回",
     holdId: "H-14",
-    note: "尚未接入；不以本地缓存冒充服务端个人数据。",
+    note: "已接通真实服务（PER-022/PER-023 · PD-02/PD-08）：本人自选类别导出 ZIP+Manifest、默认 7 天私有可撤销下载与到期清理；删除先撤 Grant 再按依赖清理 Personal 自有数据，LegalHold/备份周期/最小审计分别列示。",
   },
 ];
 
@@ -117,7 +117,7 @@ export interface PersonalRegionState {
 const REGION_NOTES: Record<PersonalRegionKey, { holdId: string; note: string }> = {
   overview: {
     holdId: "H-14/H-15",
-    note: "探索概览只汇总真实接入的个人数据：收藏、专题集与札记来自你自己的明确动作；兴趣脉络、继续体验与我的旅程仍未接入，这里不展示任何伪造的兴趣、进度或收藏。",
+    note: "探索概览只汇总真实接入的个人数据：收藏、专题集与札记来自你自己的明确动作；个人数据导出与删除（PER-022/PER-023）已接通真实服务；兴趣脉络、继续体验与我的旅程仍未接入，这里不展示任何伪造的兴趣、进度或收藏。",
   },
   interest: {
     holdId: "H-14/H-15",
@@ -133,7 +133,7 @@ const REGION_NOTES: Record<PersonalRegionKey, { holdId: string; note: string }> 
   },
   control: {
     holdId: "H-09/H-10/H-14",
-    note: "个人资料与控制尚未接入完整服务：仅展示账户身份信息；PersonalDataGrant 默认 DENY，导出/删除/撤回不可用。",
+    note: "个人资料与控制：已接入账户身份展示、账号级偏好、PersonalDataGrant 默认 DENY 与撤权、个人数据导出与删除（PER-022/PER-023，范围预览/二次确认/回执）。兴趣、继续体验、旅程与账户注销仍未接入。",
   },
 };
 

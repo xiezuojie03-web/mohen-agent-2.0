@@ -111,7 +111,7 @@ interface LivePreferenceEventRow {
 }
 
 // G1—G3 已真实接入的读取面：Principal / Save / Collection / ActionNote / Tag / Grant / 本人作品修订 / 账号偏好。
-// 兴趣、继续体验、旅程、导出仍无服务，保持诚实 HOLD，不由本地缓存冒充。
+// 兴趣、继续体验、旅程仍无服务，保持诚实 HOLD，不由本地缓存冒充；导出/删除控制区按需单独读取。
 interface LivePersonalData {
   state: "LOADING" | "READY" | "PARTIAL" | "ERROR";
   principal: LivePrincipalRow | null;
@@ -1243,6 +1243,689 @@ function LivePreferencesManager({
   );
 }
 
+interface ExportCategoryView {
+  key: string;
+  label: string;
+  description: string;
+  formats: string[];
+  itemCount: number;
+}
+interface ExportPreviewView {
+  policyVersion: string;
+  validityDays: number;
+  categories: ExportCategoryView[];
+  exclusions: Array<{ key: string; reason: string; detail: string }>;
+  unavailableCategories: Array<{ key: string; label: string; reason: string; detail: string }>;
+  sourceRevisions: Array<{ ref: string }>;
+  sourceRevisionsTruncated: boolean;
+}
+interface ExportRowView {
+  exportId: string;
+  status: string;
+  categories: string[];
+  packageSha256: string | null;
+  packageSizeBytes: number | null;
+  temporaryCopyState: string;
+  expiresAt: string;
+  revokedAt: string | null;
+  revocationReason: string | null;
+  purgedAt: string | null;
+  failureReason: string | null;
+  rowVersion: number;
+  createdAt: string;
+}
+interface DeletionPreviewView {
+  previewDigest: string;
+  scope: string;
+  targetType: string | null;
+  targetId: string | null;
+  target: { type?: string; label?: string | null } | null;
+  estimatedDeletions: Record<string, number>;
+  willProcess: {
+    grantsToRevoke: Array<{ grantId: string; status: string; purposeCode: string }>;
+    exportPackagesToPurge: number;
+    cacheDerivedCopies: { count: number; detail: string };
+  };
+  impact: { blockedWhole: boolean; skippedCategories: string[]; exportsHeld: boolean; heldScopes: string[] };
+  holds: Array<{ holdId: string; holdType: string; scope: string; reason: string; authorityRef: string; placedBy: string }>;
+  retained: Array<{ key: string; label: string; count: number; basis: string; reviewPath: string }>;
+  backupNotice: { status: string; detail: string; reviewPath: string };
+  sourceObjects: { action: string; detail: string };
+  unsupported: Array<{ label: string; reason: string; detail: string; reviewPath: string }>;
+  confirmationInstruction: string;
+}
+interface DeletionRowView {
+  deletionId: string;
+  scope: string;
+  targetType: string | null;
+  targetId: string | null;
+  status: string;
+  previewSummary: Record<string, unknown>;
+  result: Record<string, unknown>;
+  rowVersion: number;
+  createdAt: string;
+  completedAt: string | null;
+}
+
+function makeIdempotencyKey(): string | undefined {
+  return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : undefined;
+}
+
+const DELETION_STATUS_LABEL: Record<string, string> = {
+  COMPLETED: "已完成",
+  PARTIAL: "部分完成（有暂留/保留例外）",
+  BLOCKED: "被 LegalHold / RetentionHold 阻断",
+  FAILED: "执行失败（已回滚，可重试）",
+};
+
+const EXPORT_STATUS_LABEL: Record<string, string> = {
+  READY: "可下载",
+  REVOKED: "已撤销",
+  EXPIRED: "已到期并清理",
+  FAILED: "生成失败",
+};
+
+function LiveExportManager() {
+  const [preview, setPreview] = useState<ExportPreviewView | null>(null);
+  const [exports, setExports] = useState<ExportRowView[]>([]);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [tokens, setTokens] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const refresh = useCallback(async () => {
+    const [previewRes, listRes] = await Promise.all([
+      fetch("/api/personal/exports/preview", { cache: "no-store", credentials: "same-origin" }),
+      fetch("/api/personal/exports", { cache: "no-store", credentials: "same-origin" }),
+    ]);
+    const previewBody = (await previewRes.json().catch(() => ({}))) as Partial<ExportPreviewView> & { reason?: string };
+    if (previewRes.ok && Array.isArray(previewBody.categories)) {
+      setPreview(previewBody as ExportPreviewView);
+      setSelected((previous) => {
+        if (previous.size > 0) return previous;
+        return new Set((previewBody.categories ?? []).map((item) => item.key));
+      });
+    } else {
+      setError(`导出预览读取失败（${previewBody.reason ?? `HTTP ${previewRes.status}`}）`);
+    }
+    const listBody = (await listRes.json().catch(() => ({}))) as { ok?: boolean; exports?: ExportRowView[]; reason?: string };
+    if (listRes.ok && listBody.ok === true) {
+      setExports(listBody.exports ?? []);
+    } else {
+      setError(`导出记录读取失败（${listBody.reason ?? `HTTP ${listRes.status}`}）`);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  function toggleCategory(key: string) {
+    setSelected((previous) => {
+      const next = new Set(previous);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  }
+
+  async function createExport() {
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch("/api/personal/exports", {
+        method: "POST",
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ categories: [...selected], idempotency_key: makeIdempotencyKey() }),
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        ok?: boolean; reason?: string; export?: ExportRowView; downloadToken?: string | null;
+        downloadPath?: string | null; validityDays?: number;
+      };
+      if (!res.ok || body.ok !== true) {
+        setError(`导出生成失败（${body.reason ?? `HTTP ${res.status}`}）；未生成可下载包，已记录失败回执。`);
+        await refresh();
+        return;
+      }
+      if (body.export && body.downloadToken) {
+        setTokens((previous) => ({ ...previous, [body.export!.exportId]: body.downloadToken as string }));
+      }
+      setNotice(`导出包已生成（ZIP + Manifest），默认有效期 ${body.validityDays ?? 7} 天；到期或撤销后服务端临时副本会清空。`);
+      await refresh();
+    } catch {
+      setError("导出请求失败（网络错误）；未生成可下载包。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function downloadExport(exportId: string) {
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      let token = tokens[exportId];
+      if (!token) {
+        const credentialRes = await fetch(`/api/personal/exports/${exportId}/credential`, {
+          method: "POST", cache: "no-store", credentials: "same-origin",
+        });
+        const credentialBody = (await credentialRes.json().catch(() => ({}))) as { ok?: boolean; token?: string; reason?: string };
+        if (!credentialRes.ok || credentialBody.ok !== true || !credentialBody.token) {
+          setError(`无法签发下载凭据（${credentialBody.reason ?? `HTTP ${credentialRes.status}`}）`);
+          await refresh();
+          return;
+        }
+        token = credentialBody.token;
+        setTokens((previous) => ({ ...previous, [exportId]: token as string }));
+      }
+      const res = await fetch(`/api/personal/exports/${exportId}/download?token=${encodeURIComponent(token)}`, {
+        cache: "no-store", credentials: "same-origin",
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { reason?: string };
+        setError(`下载被拒绝（${body.reason ?? `HTTP ${res.status}`}）`);
+        setTokens((previous) => {
+          const next = { ...previous };
+          delete next[exportId];
+          return next;
+        });
+        await refresh();
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `mohen-personal-export-${exportId}.zip`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setNotice(`已开始下载导出包（${Math.round(blob.size / 1024)} KB）；下载回执已记录。`);
+      await refresh();
+    } catch {
+      setError("下载失败（网络错误）；未记录成功下载。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function revokeExport(row: ExportRowView) {
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch(`/api/personal/exports/${row.exportId}/revoke`, {
+        method: "POST",
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ reason: "用户提前撤销导出", expected_version: row.rowVersion }),
+      });
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; reason?: string };
+      if (!res.ok || body.ok !== true) {
+        setError(`撤销失败（${body.reason ?? `HTTP ${res.status}`}）`);
+      } else {
+        setNotice("导出已撤销：服务端临时 ZIP 副本已清空，此前的下载凭据立即失效。");
+        setTokens((previous) => {
+          const next = { ...previous };
+          delete next[row.exportId];
+          return next;
+        });
+      }
+      await refresh();
+    } catch {
+      setError("撤销请求失败（网络错误）。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="personal__access-form">
+      {notice && <p className="personal__access-ok" role="status">{notice}</p>}
+      {error && <p className="personal__access-err" role="alert">{error}</p>}
+      <p className="personal__empty-note">
+        PER-022 / PD-02：只导出你本人有权导出的 Personal 数据类别。导出前可查看范围、源 Revision、排除项及原因；
+        导出包为 ZIP 容器 + Manifest（JSON/CSV/Markdown），仅提供同主体私有、可撤销、可审计的下载入口，默认有效期 7 天。
+        来源业务对象只输出 TypedRef@Revision 与最小摘要，不复制源原件、他人数据或未授权内容。
+      </p>
+      {!preview ? (
+        <p className="personal__empty-note">正在读取导出范围预览…</p>
+      ) : (
+        <>
+          <fieldset className="personal__access-form">
+            <legend>选择导出类别（预览中的数量为当前有效记录）</legend>
+            {preview.categories.map((category) => (
+              <label key={category.key} className="personal__access-field">
+                <span>
+                  {category.label}（{category.key}）· {category.itemCount} 项 · 格式 {category.formats.join("/")}
+                  <br />
+                  <span className="personal__recent-meta">{category.description}</span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={selected.has(category.key)}
+                  onChange={() => toggleCategory(category.key)}
+                  aria-label={`选择导出类别 ${category.label}`}
+                />
+              </label>
+            ))}
+          </fieldset>
+          <button
+            type="button"
+            className="personal__access-send"
+            disabled={busy || selected.size === 0}
+            onClick={() => void createExport()}
+          >
+            {busy ? "处理中…" : "生成导出包（ZIP + Manifest）"}
+          </button>
+          <h3 className="personal__panel-sub">排除项与原因</h3>
+          <ul className="personal__note-list">
+            {preview.exclusions.map((item) => (
+              <li key={item.key} className="personal__note">
+                <span className="personal__note-body">[{item.reason}] {item.detail}</span>
+              </li>
+            ))}
+            {preview.unavailableCategories.map((item) => (
+              <li key={item.key} className="personal__note">
+                <span className="personal__note-body">[{item.reason}] {item.label}：{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+          <h3 className="personal__panel-sub">
+            源 Revision（{preview.sourceRevisions.length}{preview.sourceRevisionsTruncated ? "+" : ""}）
+          </h3>
+          {preview.sourceRevisions.length === 0 ? (
+            <p className="personal__empty-note">当前没有可列出的来源对象修订引用。</p>
+          ) : (
+            <ul className="personal__note-list">
+              {preview.sourceRevisions.slice(0, 20).map((item) => (
+                <li key={item.ref} className="personal__note">
+                  <span className="personal__note-body">{item.ref}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+      <h3 className="personal__panel-sub">我的导出记录</h3>
+      {exports.length === 0 ? (
+        <p className="personal__empty-note">还没有导出记录。</p>
+      ) : (
+        <ul className="personal__note-list">
+          {exports.map((row) => (
+            <li key={row.exportId} className="personal__note">
+              <span className="personal__note-body">
+                {EXPORT_STATUS_LABEL[row.status] ?? row.status} · 类别 [{row.categories.join(", ")}] · 创建 {new Date(row.createdAt).toLocaleString("zh-CN")}
+                {" · "}有效期至 {new Date(row.expiresAt).toLocaleString("zh-CN")}
+                {row.packageSizeBytes != null ? ` · ${Math.round(row.packageSizeBytes / 1024)} KB` : ""}
+                {row.packageSha256 ? ` · SHA-256 ${row.packageSha256.slice(0, 12)}…` : ""}
+                {` · 临时副本：${row.temporaryCopyState === "PRESENT" ? "存在（到期/撤销后清空）" : "已清空"}`}
+                {row.revocationReason ? ` · 撤销原因：${row.revocationReason}` : ""}
+                {row.failureReason ? ` · 失败原因：${row.failureReason}` : ""}
+              </span>
+              <span className="personal__recent-meta">
+                <button
+                  type="button"
+                  className="personal__link-btn"
+                  disabled={busy || row.status !== "READY"}
+                  onClick={() => void downloadExport(row.exportId)}
+                >
+                  下载导出包
+                </button>
+                <button
+                  type="button"
+                  className="personal__link-btn"
+                  disabled={busy || row.status !== "READY"}
+                  onClick={() => void revokeExport(row)}
+                >
+                  撤销并清理临时副本
+                </button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function LiveDeletionManager({ live }: { live: LivePersonalData }) {
+  const [scope, setScope] = useState<"ITEM" | "PERSONAL_SPACE">("ITEM");
+  const [itemKey, setItemKey] = useState("");
+  const [preview, setPreview] = useState<DeletionPreviewView | null>(null);
+  const [confirmed, setConfirmed] = useState(false);
+  const [confirmText, setConfirmText] = useState("");
+  const [deletions, setDeletions] = useState<DeletionRowView[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const itemOptions = [
+    ...live.saves.map((item) => ({ value: `SAVE:${item.id}`, label: `收藏 · ${item.labelSnapshot ?? item.id}` })),
+    ...live.collections.map((item) => ({ value: `COLLECTION:${item.id}`, label: `专题集 · ${item.title}` })),
+    ...live.notes.map((item) => ({ value: `ACTION_NOTE:${item.id}`, label: `研究记录（札记）· ${item.noteTitle ?? item.id}` })),
+    ...live.tags.map((item) => ({ value: `TAG:${item.id}`, label: `标签 · ${item.tagName}` })),
+  ];
+
+  const refreshList = useCallback(async () => {
+    const res = await fetch("/api/personal/deletions", { cache: "no-store", credentials: "same-origin" });
+    const body = (await res.json().catch(() => ({}))) as { ok?: boolean; deletions?: DeletionRowView[]; reason?: string };
+    if (res.ok && body.ok === true) setDeletions(body.deletions ?? []);
+    else setError(`删除记录读取失败（${body.reason ?? `HTTP ${res.status}`}）`);
+  }, []);
+
+  useEffect(() => {
+    void refreshList();
+  }, [refreshList]);
+
+  function resetPreview() {
+    setPreview(null);
+    setConfirmed(false);
+    setConfirmText("");
+  }
+
+  async function loadPreview() {
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    resetPreview();
+    try {
+      const query = new URLSearchParams({ scope });
+      if (scope === "ITEM") {
+        const [targetType, targetId] = itemKey.split(":");
+        if (!targetType || !targetId) {
+          setError("请先选择要删除的单个对象。");
+          return;
+        }
+        query.set("target_type", targetType);
+        query.set("target_id", targetId);
+      }
+      const res = await fetch(`/api/personal/deletions/preview?${query.toString()}`, {
+        cache: "no-store", credentials: "same-origin",
+      });
+      const body = (await res.json().catch(() => ({}))) as Partial<DeletionPreviewView> & { ok?: boolean; reason?: string };
+      if (!res.ok || body.ok !== true) {
+        setError(`范围预览失败（${body.reason ?? `HTTP ${res.status}`}）`);
+        return;
+      }
+      setPreview(body as DeletionPreviewView);
+    } catch {
+      setError("范围预览请求失败（网络错误）。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function executeDeletion() {
+    if (!preview) return;
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const payload: Record<string, unknown> = {
+        scope: preview.scope,
+        preview_digest: preview.previewDigest,
+        confirm: true,
+        confirmation_text: confirmText.trim(),
+        idempotency_key: makeIdempotencyKey(),
+      };
+      if (preview.scope === "ITEM") {
+        payload.target_type = preview.targetType;
+        payload.target_id = preview.targetId;
+      }
+      const res = await fetch("/api/personal/deletions", {
+        method: "POST",
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        ok?: boolean; reason?: string; deletion?: DeletionRowView; receipt?: { receiptType?: string };
+      };
+      if (body.deletion) {
+        const status = body.deletion.status;
+        const message = `删除结果：${DELETION_STATUS_LABEL[status] ?? status}（回执 ${body.receipt?.receiptType ?? "—"}）。`;
+        if (res.ok && body.ok === true) setNotice(message);
+        else setError(`${message} 原因：${body.reason ?? `HTTP ${res.status}`}`);
+      } else {
+        setError(`删除请求失败（${body.reason ?? `HTTP ${res.status}`}）`);
+      }
+      resetPreview();
+      await refreshList();
+    } catch {
+      setError("删除请求失败（网络错误）；范围状态未确认，请刷新记录核对。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function retryDeletion(row: DeletionRowView) {
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch(`/api/personal/deletions/${row.deletionId}/retry`, {
+        method: "POST",
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ idempotency_key: makeIdempotencyKey() }),
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        ok?: boolean; reason?: string; deletion?: DeletionRowView; receipt?: { receiptType?: string; detail?: Record<string, unknown> };
+      };
+      if (body.deletion) {
+        const status = body.deletion.status;
+        const outcome = String(body.receipt?.detail?.outcome ?? status);
+        setNotice(`重试结果：${DELETION_STATUS_LABEL[outcome] ?? outcome}（回执 ${body.receipt?.receiptType ?? "RETRY"}）。`);
+      } else {
+        setError(`重试失败（${body.reason ?? `HTTP ${res.status}`}）`);
+      }
+      await refreshList();
+    } catch {
+      setError("重试请求失败（网络错误）。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const blocked = preview?.impact.blockedWhole === true;
+
+  return (
+    <div className="personal__access-form">
+      {notice && <p className="personal__access-ok" role="status">{notice}</p>}
+      {error && <p className="personal__access-err" role="alert">{error}</p>}
+      <p className="personal__empty-note">
+        PER-023 / PD-08：删除分为单对象（收藏/专题集/研究记录/标签）与整个 Personal 空间；账户停用/注销属于身份服务，
+        不在本服务范围并单独列示。执行前必须查看范围预览并二次确认；执行顺序为：先撤销未终结 Grant（阻断新消费）→
+        按依赖顺序不可逆清除 Personal 自有对象/关系/偏好 → 撤销并清理导出临时包；来源业务对象、项目原件、证据链、
+        发布指针与其他用户数据不会被删除。LegalHold / RetentionHold、备份周期与最小审计分别列示，不以单一成功掩盖。
+      </p>
+      <label className="personal__access-field">
+        <span>删除范围</span>
+        <select
+          value={scope}
+          onChange={(e) => {
+            setScope(e.target.value === "PERSONAL_SPACE" ? "PERSONAL_SPACE" : "ITEM");
+            resetPreview();
+          }}
+          aria-label="删除范围"
+        >
+          <option value="ITEM">单个对象（收藏 / 专题集 / 研究记录 / 标签）</option>
+          <option value="PERSONAL_SPACE">整个 Personal 空间</option>
+        </select>
+      </label>
+      {scope === "ITEM" && (
+        <label className="personal__access-field">
+          <span>选择要删除的对象</span>
+          <select
+            value={itemKey}
+            onChange={(e) => {
+              setItemKey(e.target.value);
+              resetPreview();
+            }}
+            aria-label="选择要删除的对象"
+          >
+            <option value="">请选择…</option>
+            {itemOptions.map((option) => (
+              <option key={option.value} value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      <button
+        type="button"
+        className="personal__access-send"
+        disabled={busy || (scope === "ITEM" && !itemKey)}
+        onClick={() => void loadPreview()}
+      >
+        {busy ? "读取中…" : "查看删除范围预览"}
+      </button>
+
+      {preview && (
+        <div className="personal__hold-block">
+          <h3 className="personal__panel-sub">
+            范围预览（{preview.scope === "ITEM"
+              ? `单对象 ${preview.targetType ?? ""} · ${preview.target?.label ?? preview.targetId ?? ""}`
+              : "整个 Personal 空间"}）
+          </h3>
+          {blocked ? (
+            <p className="personal__access-err" role="alert">
+              当前存在活动 LegalHold / RetentionHold，整个范围将被阻断（BLOCKED，不执行任何删除）。
+              请在下方查看持有依据与复核路径。
+            </p>
+          ) : preview.impact.skippedCategories.length > 0 || preview.impact.exportsHeld ? (
+            <p className="personal__empty-note" role="status">
+              部分范围被保留持有暂留：{preview.impact.skippedCategories.join("、") || "无内容类别"}
+              {preview.impact.exportsHeld ? " · 导出临时包暂留" : ""}；其余范围可执行，结果为 PARTIAL 并逐项回执。
+            </p>
+          ) : null}
+          <p className="personal__empty-note">
+            预计清理 Personal 自有数据：收藏 {preview.estimatedDeletions.saves ?? 0}、专题集 {preview.estimatedDeletions.collections ?? 0}、
+            专题集条目 {preview.estimatedDeletions.collectionItems ?? 0}、研究记录 {preview.estimatedDeletions.actionNotes ?? 0}、
+            标签 {preview.estimatedDeletions.tags ?? 0}、标签关联 {preview.estimatedDeletions.tagAssignments ?? 0}、
+            账号偏好 {preview.estimatedDeletions.preferenceCurrent ?? 0}、偏好变更 {preview.estimatedDeletions.preferenceEvents ?? 0}。
+          </p>
+          <p className="personal__empty-note">
+            将撤销未终结授权：{preview.willProcess.grantsToRevoke.length} 条
+            {preview.willProcess.grantsToRevoke.length > 0
+              ? `（${preview.willProcess.grantsToRevoke.map((grant) => `${grant.purposeCode}/${grant.status}`).join("、")}）`
+              : ""}
+            ；将撤销并清除导出临时包：{preview.willProcess.exportPackagesToPurge} 个；缓存/派生副本：{preview.willProcess.cacheDerivedCopies.count}（{preview.willProcess.cacheDerivedCopies.detail}）。
+          </p>
+          {preview.holds.length > 0 && (
+            <ul className="personal__note-list">
+              {preview.holds.map((hold) => (
+                <li key={hold.holdId} className="personal__note">
+                  <span className="personal__note-body">
+                    [{hold.holdType}] 范围 {hold.scope} · 依据 {hold.authorityRef} · 原因 {hold.reason}（登记 {hold.placedBy}）
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <h4 className="personal__panel-sub">可能保留的最小审计（不含正文）</h4>
+          <ul className="personal__note-list">
+            {preview.retained.map((item) => (
+              <li key={item.key} className="personal__note">
+                <span className="personal__note-body">
+                  {item.label}（{item.count}）：{item.basis} · 复核路径：{item.reviewPath}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="personal__empty-note">
+            备份周期：{preview.backupNotice.status} · {preview.backupNotice.detail}（复核：{preview.backupNotice.reviewPath}）
+          </p>
+          <p className="personal__empty-note">
+            来源对象：{preview.sourceObjects.action} · {preview.sourceObjects.detail}
+          </p>
+          {preview.unsupported.map((item) => (
+            <p key={item.reason} className="personal__empty-note">
+              未支持范围 · {item.label}：{item.detail}（复核路径：{item.reviewPath}）
+            </p>
+          ))}
+          <p className="personal__access-err">{preview.confirmationInstruction}</p>
+          <label className="personal__access-field">
+            <span>我已阅读上述范围与影响，确认执行不可逆删除</span>
+            <input
+              type="checkbox"
+              checked={confirmed}
+              onChange={(e) => setConfirmed(e.target.checked)}
+              aria-label="确认执行不可逆删除"
+            />
+          </label>
+          <label className="personal__access-field">
+            <span>二次确认：输入“确认删除”</span>
+            <input
+              type="text"
+              value={confirmText}
+              onChange={(e) => setConfirmText(e.target.value)}
+              placeholder="确认删除"
+              aria-label="输入确认文本"
+            />
+          </label>
+          <button
+            type="button"
+            className="personal__access-send"
+            disabled={busy || !confirmed || confirmText.trim().length === 0}
+            onClick={() => void executeDeletion()}
+          >
+            {busy ? "执行中…" : "确认执行删除"}
+          </button>
+        </div>
+      )}
+
+      <h3 className="personal__panel-sub">我的删除记录与回执</h3>
+      {deletions.length === 0 ? (
+        <p className="personal__empty-note">还没有删除请求记录。</p>
+      ) : (
+        <ul className="personal__note-list">
+          {deletions.map((row) => {
+            const deleted = (row.result?.deleted ?? {}) as Record<string, unknown>;
+            const grants = (row.result?.grants ?? {}) as Record<string, unknown>;
+            const exportsInfo = (row.result?.exports ?? {}) as Record<string, unknown>;
+            const skipped = Array.isArray(row.result?.skippedCategories) ? (row.result.skippedCategories as string[]) : [];
+            return (
+              <li key={row.deletionId} className="personal__note">
+                <span className="personal__note-body">
+                  {DELETION_STATUS_LABEL[row.status] ?? row.status} · {row.scope}
+                  {row.scope === "ITEM" ? ` · ${row.targetType ?? ""}` : ""}
+                  {" · "}创建 {new Date(row.createdAt).toLocaleString("zh-CN")}
+                  {` · 已删：收藏 ${deleted.saves ?? 0} / 专题集 ${deleted.collections ?? 0} / 条目 ${deleted.collectionItems ?? 0} / 研究记录 ${deleted.actionNotes ?? 0} / 标签 ${deleted.tags ?? 0} / 关联 ${deleted.tagAssignments ?? 0} / 偏好 ${deleted.preferenceCurrent ?? 0} / 偏好事件 ${deleted.preferenceEvents ?? 0}`}
+                  {` · 授权撤销 ${grants.revokedCount ?? 0} · 导出临时包清除 ${exportsInfo.purged ?? 0}`}
+                  {skipped.length > 0 ? ` · 暂留类别：${skipped.join("、")}` : ""}
+                  {row.result?.failedReason ? ` · 失败原因：${String(row.result.failedReason)}` : ""}
+                  {row.status === "COMPLETED" ? " · 备份副本等待备份周期清除（未配置自动到期清理）" : ""}
+                </span>
+                {row.status !== "COMPLETED" && (
+                  <span className="personal__recent-meta">
+                    <button
+                      type="button"
+                      className="personal__link-btn"
+                      disabled={busy}
+                      onClick={() => void retryDeletion(row)}
+                    >
+                      重试未完成项
+                    </button>
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function LiveControl({
   identity,
   identityState,
@@ -1256,9 +1939,12 @@ function LiveControl({
   onRetry: () => void;
   onPreferencesApplied: (preferences: LivePreferenceRow, event: LivePreferenceEventRow | null) => void;
 }) {
-  // 真实服务状态：只有 G1—G3 落地的能力标为已接通，其余继续诚实 HOLD。
+  // 真实服务状态：只有已落地的能力标为已接通，其余继续诚实 HOLD。
   const connected = new Set<string>();
-  if (live.principal?.principal_status === "ACTIVE") connected.add("favorites");
+  if (live.principal?.principal_status === "ACTIVE") {
+    connected.add("favorites");
+    connected.add("export");
+  }
   if (!live.failures.includes("grants")) connected.add("grant");
   return (
     <div className="personal__control">
@@ -1375,6 +2061,27 @@ function LiveControl({
         )}
       </section>
 
+      <section className="personal__control-section" aria-labelledby="personal-export-heading">
+        <h2 className="personal__panel-title" id="personal-export-heading">
+          导出我的个人数据（PER-022 / PD-02）
+        </h2>
+        <p className="personal__panel-desc">
+          用户自选类别 → 查看范围与排除项 → 生成 ZIP+Manifest → 默认 7 天私有可撤销下载；成功、失败、过期、撤销均记录回执。
+        </p>
+        <LiveExportManager />
+      </section>
+
+      <section className="personal__control-section" aria-labelledby="personal-deletion-heading">
+        <h2 className="personal__panel-title" id="personal-deletion-heading">
+          删除我的个人数据（PER-023 / PD-08）
+        </h2>
+        <p className="personal__panel-desc">
+          单对象或整个 Personal 空间删除：先范围预览与二次确认 → 先撤 Grant 阻断新消费 → 按依赖清理 Personal 自有对象/关系/偏好/导出临时包；
+          LegalHold、RetentionHold、备份周期与最小审计分别列示。账户停用/注销不在本服务范围。
+        </p>
+        <LiveDeletionManager live={live} />
+      </section>
+
       {/* 项目与平台权限：本人提交申请、接受邀请、查看自己的权限（不与管理台共用入口）。 */}
       <MyAccessPanel />
 
@@ -1400,7 +2107,7 @@ function LiveControl({
         <h2 className="personal__panel-title" id="personal-services-heading">
           个人服务状态
         </h2>
-        <p className="personal__panel-desc">收藏、专题集、札记与标签已真实接通；账号级偏好（MOH-005 / PD-03）已接通真实服务；兴趣、继续体验、旅程与导出仍标记 HOLD。</p>
+        <p className="personal__panel-desc">收藏、专题集、札记与标签已真实接通；账号级偏好（MOH-005 / PD-03）与个人数据导出/删除（PER-022/PER-023 / PD-02/PD-08）已接通真实服务；兴趣、继续体验与旅程仍标记 HOLD。</p>
         <ul className="personal__services">
           {PERSONAL_SERVICES.map((service) => (
             <li key={service.key} className="personal__service">

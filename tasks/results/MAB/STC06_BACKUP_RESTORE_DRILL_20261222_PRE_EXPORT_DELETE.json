@@ -1,0 +1,96 @@
+{
+ "specialty": "MAB-STC06-BACKUP-RESTORE-DRILL-01",
+ "scope": "生产自管 Schema 全量导出 → 本机临时库还原 → 逐表行数/内容摘要比对",
+ "performed_at": "2026-12-22T04:30:12.957Z",
+ "finished_at": "2026-12-22T04:32:45.997Z",
+ "production": {
+  "server_version_family": "PostgreSQL 17.x",
+  "schemas": [
+   "control",
+   "evidence",
+   "identity",
+   "mab_backup",
+   "meaning",
+   "personal",
+   "public",
+   "publication",
+   "read_model",
+   "source",
+   "studio",
+   "world"
+  ],
+  "ledger_schema": "supabase_migrations"
+ },
+ "export": {
+  "format": "pg_dump custom",
+  "file": ".mohen/backup/drill-20261222T04301/database.dump",
+  "bytes": 1685840,
+  "sha256": "eec41cbbebd8c58aa8d27ff83a52ab3d8d264593fa0a9c9175c312bbab1b20b1",
+  "tables": 137
+ },
+ "restore": {
+  "target": "本机 PostgreSQL 18 临时库（演练后删除）",
+  "database": "dropped_after_drill",
+  "role_stubs": [
+   "mohen_app_runtime",
+   "mohen_d00_grant_journal",
+   "mohen_d01_attestor_login",
+   "mohen_editorial_operator",
+   "mohen_execution_authority",
+   "mohen_gate_authority",
+   "mohen_gate_signer",
+   "mohen_gate_signer_m5_machine",
+   "mohen_private_worker",
+   "mohen_producer"
+  ],
+  "note": "dump 不含集群级角色；策略定义引用角色以 NOLOGIN 空角色占位，仅用于还原策略定义，不赋予数据访问。"
+ },
+ "compare": {
+  "tables_prod": 137,
+  "tables_restored": 137,
+  "missing": [],
+  "extra": [],
+  "mismatched": [],
+  "catalog": {
+   "prod": {
+    "columns": 1487,
+    "constraints": 651,
+    "functions": 115,
+    "indexes": 280,
+    "policies": 178,
+    "tables": 137,
+    "triggers": 50,
+    "views": 2
+   },
+   "drill": {
+    "columns": 1487,
+    "constraints": 651,
+    "functions": 115,
+    "indexes": 280,
+    "policies": 178,
+    "tables": 137,
+    "triggers": 50,
+    "views": 2
+   },
+   "diff": {}
+  },
+  "migration_ledger": {
+   "prod": {
+    "migrations": 54,
+    "latest": "20261222110000"
+   },
+   "drill": {
+    "migrations": 54,
+    "latest": "20261222110000"
+   },
+   "identical": true
+  }
+ },
+ "limits": [
+  "本演练证明：自管 Schema 结构+数据可从 dump 完整还原且逐表一致。",
+  "不证明：Supabase 托管备份/PITR 保留周期（无 Management API 凭据，NOT_VERIFIED）。",
+  "不证明：Storage 对象字节（mohen-private-originals）可还原；对象字节不在数据库 dump 内。",
+  "不证明：生产库可原地恢复或可用于灾难切换；生产恢复仍须 Owner 授权。"
+ ],
+ "verdict": "BACKUP_RESTORE_DRILL_PASS"
+}

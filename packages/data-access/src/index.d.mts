@@ -494,6 +494,190 @@ export declare const ACCOUNT_PREFERENCE_DEFAULTS: {
 export declare const ACCOUNT_PREFERENCE_MUTABLE_PROMPT_TYPES: readonly string[];
 export declare const ACCOUNT_PREFERENCE_MANDATORY_PROMPT_TYPES: readonly string[];
 
+export interface PersonalExportCategoryPreview {
+  key: string;
+  label: string;
+  description: string;
+  formats: string[];
+  itemCount: number;
+  detail: Record<string, number>;
+}
+export interface PersonalExportRecord {
+  exportId: string;
+  status: 'READY' | 'REVOKED' | 'EXPIRED' | 'FAILED';
+  categories: string[];
+  scope: Record<string, unknown>;
+  manifest: Record<string, unknown>;
+  exclusions: Array<Record<string, unknown>>;
+  policyVersion: string;
+  packageSha256: string | null;
+  packageSizeBytes: number | null;
+  temporaryCopyState: 'PRESENT' | 'PURGED' | 'NONE';
+  expiresAt: string;
+  revokedAt: string | null;
+  revocationReason: string | null;
+  purgedAt: string | null;
+  failureReason: string | null;
+  rowVersion: number;
+  createdAt: string;
+  updatedAt: string;
+}
+export interface PersonalExportReceipt {
+  receiptId: string;
+  exportId: string;
+  receiptType: string;
+  detail: Record<string, unknown>;
+  occurredAt: string;
+}
+export interface PersonalExportPreview {
+  ok: true;
+  policyVersion: string;
+  schemaVersion: string;
+  validityDays: number;
+  defaultCategories: string[];
+  categories: PersonalExportCategoryPreview[];
+  exclusions: Array<Record<string, unknown>>;
+  unavailableCategories: Array<Record<string, unknown>>;
+  sourceRevisions: Array<{ sourceType: string; sourceId: string; sourceRevision: string; ref: string }>;
+  sourceRevisionsTruncated: boolean;
+  delivery: Record<string, unknown>;
+}
+export interface PersonalExportRepository {
+  preview(sessionToken: string): Promise<PersonalExportPreview>;
+  listExports(sessionToken: string): Promise<{ exports: PersonalExportRecord[]; cleaned: number }>;
+  getExport(sessionToken: string, exportId: string): Promise<{
+    export: PersonalExportRecord; receipts: PersonalExportReceipt[]; cleaned: number;
+  }>;
+  createExport(sessionToken: string, input: {
+    categories: string[]; idempotencyKey?: string | null;
+  }): Promise<{
+    export: PersonalExportRecord;
+    receipt: PersonalExportReceipt | null;
+    receipts: PersonalExportReceipt[];
+    downloadToken: string | null;
+    downloadPath: string | null;
+    replayed: boolean;
+  }>;
+  revokeExport(sessionToken: string, exportId: string, input: {
+    reason: string; expectedVersion?: number | null;
+  }): Promise<{
+    export: PersonalExportRecord;
+    receipt: PersonalExportReceipt | null;
+    receipts: PersonalExportReceipt[];
+    replayed: boolean;
+  }>;
+  issueDownloadCredential(sessionToken: string, exportId: string): Promise<Record<string, unknown>>;
+  downloadExport(sessionToken: string, exportId: string, token: string): Promise<Record<string, unknown>>;
+}
+export declare function createPersonalExportRepository(
+  pool: { connect: Function },
+  options?: Record<string, unknown>,
+): PersonalExportRepository;
+export declare const PERSONAL_EXPORT_REASONS: string[];
+export declare const PERSONAL_DATA_RIGHTS_POLICY_VERSION: string;
+export declare const PERSONAL_EXPORT_CATEGORIES: readonly Array<Record<string, unknown>>;
+export declare const PERSONAL_EXPORT_CATEGORY_KEYS: readonly string[];
+export declare const PERSONAL_EXPORT_EXCLUSIONS: readonly Array<Record<string, unknown>>;
+export declare const PERSONAL_EXPORT_UNAVAILABLE_CATEGORIES: readonly Array<Record<string, unknown>>;
+export declare const PERSONAL_EXPORT_VALIDITY_DAYS: number;
+export declare const PERSONAL_EXPORT_SCHEMA_VERSION: string;
+export declare const PERSONAL_EXPORT_MAX_PACKAGE_BYTES: number;
+export declare function buildExportPackage(input: Record<string, unknown>): {
+  categories: string[];
+  scope: Record<string, unknown>;
+  exclusions: Array<Record<string, unknown>>;
+  manifest: Record<string, unknown>;
+  files: Array<{ path: string; content: string }>;
+};
+export declare function normalizeExportCategories(categories: unknown): string[];
+export declare function canonicalJson(value: unknown): string;
+export declare function sha256Hex(value: unknown): string;
+export declare function digestOf(value: unknown): string;
+export declare function toCsv(headers: string[], rows: Array<Record<string, unknown>>): string;
+export declare function buildZip(
+  entries: Array<{ path: string; data: Buffer | Uint8Array | string }>,
+  options?: { mtime?: Date },
+): Buffer;
+export declare function crc32(input: Buffer | Uint8Array | string): number;
+
+export interface PersonalDeletionPreview {
+  ok: true;
+  policyVersion: string;
+  previewDigest: string;
+  scope: 'ITEM' | 'PERSONAL_SPACE';
+  targetType: string | null;
+  targetId: string | null;
+  target: Record<string, unknown> | null;
+  targetExists: boolean | null;
+  estimatedDeletions: Record<string, number>;
+  relations: Record<string, number>;
+  willProcess: Record<string, unknown>;
+  impact: Record<string, unknown>;
+  holds: Array<Record<string, unknown>>;
+  retained: Array<Record<string, unknown>>;
+  backupNotice: Record<string, unknown>;
+  sourceObjects: Record<string, unknown>;
+  unsupported: Array<Record<string, unknown>>;
+  requiresConfirmation: boolean;
+  confirmationInstruction: string;
+}
+export interface PersonalDeletionRecord {
+  deletionId: string;
+  scope: 'ITEM' | 'PERSONAL_SPACE';
+  targetType: string | null;
+  targetId: string | null;
+  status: 'COMPLETED' | 'PARTIAL' | 'BLOCKED' | 'FAILED';
+  previewDigest: string;
+  previewSummary: Record<string, unknown>;
+  result: Record<string, unknown>;
+  rowVersion: number;
+  createdAt: string;
+  completedAt: string | null;
+  updatedAt: string;
+}
+export interface PersonalDeletionReceipt {
+  receiptId: string;
+  deletionId: string;
+  receiptType: 'COMPLETED' | 'PARTIAL' | 'BLOCKED' | 'FAILED' | 'RETRY';
+  detail: Record<string, unknown>;
+  occurredAt: string;
+}
+export interface PersonalDeletionRepository {
+  preview(sessionToken: string, input: {
+    scope: string; targetType?: string | null; targetId?: string | null;
+  }): Promise<PersonalDeletionPreview>;
+  listDeletions(sessionToken: string): Promise<{ deletions: PersonalDeletionRecord[] }>;
+  getDeletion(sessionToken: string, deletionId: string): Promise<{
+    deletion: PersonalDeletionRecord; receipts: PersonalDeletionReceipt[];
+  }>;
+  createDeletion(sessionToken: string, input: {
+    scope: string;
+    targetType?: string | null;
+    targetId?: string | null;
+    previewDigest: string;
+    confirmed: boolean;
+    confirmationText: string;
+    idempotencyKey?: string | null;
+  }): Promise<{
+    deletion: PersonalDeletionRecord;
+    receipt: PersonalDeletionReceipt | null;
+    receipts: PersonalDeletionReceipt[];
+    replayed: boolean;
+    failed: boolean;
+  }>;
+  retryDeletion(sessionToken: string, deletionId: string, input?: {
+    idempotencyKey?: string | null;
+  }): Promise<{
+    deletion: PersonalDeletionRecord;
+    receipt: PersonalDeletionReceipt | null;
+    receipts: PersonalDeletionReceipt[];
+    replayed: boolean;
+    failed: boolean;
+  }>;
+}
+export declare function createPersonalDeletionRepository(pool: { connect: Function }): PersonalDeletionRepository;
+export declare const PERSONAL_DELETION_REASONS: string[];
+
 export interface HistoricalSpaceEvidenceResult {
   status: 'NO_SPATIAL_CLAIMS' | 'CLAIMS_PRESENT_UNVERIFIED';
   available: boolean;

@@ -303,6 +303,32 @@ export {
   ACCOUNT_PREFERENCE_MUTABLE_PROMPT_TYPES,
   ACCOUNT_PREFERENCE_MANDATORY_PROMPT_TYPES,
 } from './personal-preferences-repository.mjs';
+// PER-022/PER-023（PD-02/PD-08）个人数据导出与删除（B3 §11.7.13）。
+export {
+  createPersonalExportRepository,
+  PERSONAL_EXPORT_REASONS,
+} from './personal-export-repository.mjs';
+export {
+  PERSONAL_DATA_RIGHTS_POLICY_VERSION,
+  PERSONAL_EXPORT_CATEGORIES,
+  PERSONAL_EXPORT_CATEGORY_KEYS,
+  PERSONAL_EXPORT_EXCLUSIONS,
+  PERSONAL_EXPORT_UNAVAILABLE_CATEGORIES,
+  PERSONAL_EXPORT_VALIDITY_DAYS,
+  PERSONAL_EXPORT_SCHEMA_VERSION,
+  PERSONAL_EXPORT_MAX_PACKAGE_BYTES,
+  buildExportPackage,
+  normalizeExportCategories,
+  canonicalJson,
+  sha256Hex,
+  digestOf,
+  toCsv,
+} from './personal-export-package.mjs';
+export { buildZip, crc32 } from './personal-export-zip.mjs';
+export {
+  createPersonalDeletionRepository,
+  PERSONAL_DELETION_REASONS,
+} from './personal-deletion-repository.mjs';
 export { createHistoricalSpaceEvidenceRepository, classifyHistoricalSpaceEvidence, summarizeHistoricalSpaceEvidence } from './historical-space-evidence-repository.mjs';
 export { getNodePgPool, getMachineGateSignerPool } from './node-pg-client.mjs';
 export { createGateAuthorityRepository } from './gate-authority-repository.mjs';

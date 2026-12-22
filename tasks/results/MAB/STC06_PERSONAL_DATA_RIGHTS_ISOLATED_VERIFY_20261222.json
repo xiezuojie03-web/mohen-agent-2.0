@@ -1,0 +1,86 @@
+{
+  "verifiedAt": "2026-12-22T04:30:01.772Z",
+  "environment": "local isolated database mohen_dev_test (127.0.0.1:5432), synthetic principals only",
+  "contract": "PER-022 export (PD-02) / PER-023 deletion (PD-08) / B3 §11.7.13 / API_TOOL_CONTRACT §10.1 / PERSISTENCE_BINDING_CONTRACT §6.1/§6.5",
+  "totalChecks": 17,
+  "passedChecks": 17,
+  "allPassed": true,
+  "checks": [
+    {
+      "name": "PER-022 预览：8 类可选、计数、排除项、不可用类别与来源 Revision",
+      "pass": true
+    },
+    {
+      "name": "PER-022 生成导出：ZIP+Manifest、7 天有效期、只存凭据哈希、幂等与冲突",
+      "pass": true
+    },
+    {
+      "name": "PER-022 私有下载：ZIP 内容、Manifest 完整性、仅本人、错误凭据拒绝",
+      "pass": true
+    },
+    {
+      "name": "PER-022 重新签发凭据：旧凭据立即失效，新凭据可下载，写 CREDENTIAL_ISSUED",
+      "pass": true
+    },
+    {
+      "name": "PER-022 撤销：版本冲突、清空临时副本、幂等、撤销后下载/签发/撤销均拒绝",
+      "pass": true
+    },
+    {
+      "name": "PER-022 到期清理：READY 过期即置 EXPIRED、清空字节并写 EXPIRED_CLEANED 回执",
+      "pass": true
+    },
+    {
+      "name": "PER-022 回执仅追加：UPDATE/DELETE/TRUNCATE 触发 APPEND_ONLY_AUDIT",
+      "pass": true
+    },
+    {
+      "name": "PER-022 幂等写入回执不复制正文；生成新导出临时包供后续删除清理",
+      "pass": true
+    },
+    {
+      "name": "PER-023 预览：范围计数/将撤 Grant/将清导出包/保留审计/备份周期/来源对象/不支持账户注销",
+      "pass": true
+    },
+    {
+      "name": "PER-023 二次确认校验：未确认/空文本/摘要不符均拒绝且不写请求",
+      "pass": true
+    },
+    {
+      "name": "PER-023 LEGAL_HOLD(ALL)：整单 BLOCKED，不撤 Grant、不清理、不清导出，数据完全不变",
+      "pass": true
+    },
+    {
+      "name": "PER-023 RETENTION_HOLD(TAGS)：PARTIAL 仅暂留类别、其余清理并撤 Grant/清导出，如实回执",
+      "pass": true
+    },
+    {
+      "name": "PER-023 重试：未完成请求重新清理并追加 RETRY 回执；已完成幂等重放不再追加",
+      "pass": true
+    },
+    {
+      "name": "PER-023 ITEM 四类对象：先撤 Grant 再仅清理目标及依赖关系，不触碰其他自有对象与源对象",
+      "pass": true
+    },
+    {
+      "name": "PER-023 回执仅追加与最小审计：UPDATE/DELETE/TRUNCATE 拒绝，回执/结果不含被删正文",
+      "pass": true
+    },
+    {
+      "name": "PER-023 隔离与权限：跨 Principal 不可见不可重试；Runtime 无 DELETE/审计改写/持有写入；anon 等零权限；RLS 仅见本人",
+      "pass": true
+    },
+    {
+      "name": "权限矩阵与 RLS 后置回读（5 表启用 RLS、本人策略存在、触发器存在、函数 SECURITY DEFINER）",
+      "pass": true
+    }
+  ],
+  "principalIsolation": "QA/PEER synthetic principals: cross-principal export/deletion read/download/revoke/retry rejected; PEER data untouched by QA deletion.",
+  "boundaries": {
+    "productionUntouched": true,
+    "mohenDevUntouched": true,
+    "realUserDataExportedOrDeleted": false,
+    "tokensOrSecretsRecorded": false,
+    "cleanup": "synthetic rows and temporary session verification key restored/removed after run"
+  }
+}
