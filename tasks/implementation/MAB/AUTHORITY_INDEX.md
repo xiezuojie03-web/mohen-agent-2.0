@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜权威输入与MAB当前任务索引
 
-> 本文件只负责导航。**唯一全景施工计划为 `tasks/implementation/MAB/PLAN.md` V6.26。** 本索引、CURRENT、分类标准、策略表及专项报告均不得改变PLAN定义的工作范围、阶段顺序、准入/准出或责任边界。
+> 本文件只负责导航。**唯一全景施工计划为 `tasks/implementation/MAB/PLAN.md` V6.27。** 本索引、CURRENT、分类标准、策略表及专项报告均不得改变PLAN定义的工作范围、阶段顺序、准入/准出或责任边界。
 
 ## 1. 权威分工
 
@@ -11,7 +11,7 @@
 | 根目录 `AGENTS.md` | 仓库级执行规则和权威关系 |
 | 根目录 `CURRENT.md` | 当前状态镜像，不定义计划或授权 |
 | 本文件 | 当前任务导航，不定义阶段、不保留历史任务指令 |
-| `TASK_EXECUTION_PROTOCOL.md` V1.1 | 读取深度、执行安全、冲突处理、G1—G7局部依赖推进及状态同步要求 |
+| `TASK_EXECUTION_PROTOCOL.md` V1.2 | 读取深度、执行安全、冲突处理、G1—G7局部依赖推进及状态同步要求 |
 | `MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` | MAB第五步分类、证据及成果质量标准；从属于PLAN |
 | 308项策略总表 | 唯一逐项分类与处理状态登记 |
 | B3工程图册及专业合同 | 设计与专业技术依据 |
@@ -20,12 +20,12 @@
 ## 2. 当前有效基线
 
 - **能力状态权威快照：根目录 `CAPABILITY_STATUS.md`**。记录墨痕当前已具备/已验证的能力、已决策不再提交Owner的事项、当前真实技术缺口与Owner保留权范围。任何"是否具备/是否已解决/是否提交Owner"判断的第一入口；执行方先读它，再读progress和历史HOLD清单，禁止把已验证能力或已决策事项重复提出。
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.26。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.27。
 - 当前状态镜像：根目录 `CURRENT.md`。
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.4（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.71；PD-02/03/08决策继承已整合至§11.7.12—§11.7.13；第三阶段原始技术核验的B3证据基线V1.69保留为历史核验时点，不改写为V1.71核验）。
+- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.72；PD-02/03/08决策继承已整合至§11.7.12—§11.7.13；第三阶段原始技术核验的B3证据基线V1.69保留为历史核验时点，不改写为V1.71核验）。
 - 唯一身份/权限/审批语义依据：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14，审批链去重唯一规则为§14.3.1；API派生表达为`specs/API_TOOL_CONTRACT.md` §10.5.1；Admin派生表达为`tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md`（当前正文V1.5）。
 - H1/H2/H3与I组件专业方法细则：`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`；上位为MHKA-02 §3/§8/§10及MHKA-04 §6。该合同是现行设计/专业方法依据，不代表工程实现或运行验收通过。
 - 2026-12-20审批链去重定点核查证据：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`；该报告是核查证据，不替代上述规范性合同。
@@ -80,7 +80,7 @@
 - **WP-G4-01第三阶段AI辅助独立技术复核记录：** `tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md`；PASS_WITH_LIMITATIONS；确认Feed READY推导、Live逐卡投影、G4-PL双门、PublishedWork独立投影及四态/roam-all差异；生产/E2E证据限制保留。
 - WP-G4-02 HOME多视图、多尺度、推荐与附近线索定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；B3 V1.54原位补充；区分六主题视角与空间/时间/关系视图、视觉多尺度与语义层级、三类推荐与三类附近线索；D-02/H-18/PersonalDataGrant限制保留）。
 - WP-G4-03 HOME跨工作面源端适配定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md`（报告正文V0.2，READY_WITH_LIMITATIONS；B3 V1.56中央§3.7保留C-07 HOME→Studio U0，并在Studio U0原章节补齐来源/证据谱系持久化、幂等与确认边界；C-01/C-02仅审源端，HOM-015继承C-02；GL-013仅限制HOM-013实际Studio入口）。
-- WP-G4-04 Global Host、Context、Session连续性定点审查：tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md（READY_WITH_LIMITATIONS；GL-003/017、XWK-012；B3 V1.57原位刷新§13.6.1并对齐Task Owner/Grant/private,no-store；唯一Host/六Adapter/M5任务链复用，不新增Host/Agent/Task/Receipt/API/Schema；P1-02/E-04仅限制Live工程接线，非MAB HOLD）。
+- WP-G4-04 Global Host、Context、Session连续性定点审查：tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md（READY_WITH_LIMITATIONS；GL-003/017、XWK-012；B3 V1.57原位刷新§13.6.1并对齐Task Owner/Grant/private,no-store；唯一Host/六Adapter/M5任务链复用，不新增Host/Agent/Task/Receipt/API/Schema；原P1-02/E-04授权状态已更新，见§4；实际连接仍待施工）。
 - WP-G4-05 Global Navigation、Account、Session定点审查：tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md（READY_WITH_LIMITATIONS；GL-001/002仅导航呈现/GL-004/010/011/012/018；B3 V1.58原位更新G-03、§2.2/§2.3；AccountStatus复用public.users.status，ProductLevel不展示；open注册Owner裁决不变；登出撤销按既有开关/Migration如实表达；Tablet紧凑导航及100—200%字号缩放仅补设计；不新增角色/API/Schema/偏好服务，不重审Admin授权或身份架构）。
 - WP-G4-06 Global Search、Notification定点审查：`tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md`（READY_WITH_LIMITATIONS；GL-005生产证据HOLD继承；GL-006搜索错误/空态/degraded区分、GL-007通知cursor续页、GL-009面板内显式重试在B3 G-07原位补充；GL-008本人隔离/已读链KEEP；不新增API/Schema/Migration/事件总线）。
 - G5范围核定与工作包分解（正文V0.2；5个工作包；32项EXP能力母集；5/5 READY_WITH_LIMITATIONS，G5正式闭环）：`tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md`。G5=EXP对象/空间/Trail；EXP-017/019仅按B3-CL-HOST-001；EXP-031保持CROSS_CUTTING_NO_SINGLE_MAPPING；12项第7类不准入新任务。
@@ -113,6 +113,7 @@
 ## 4. STC-06交付入口
 
 - STC06-HANDOFF-01｜Owner于2026-12-21授权一次性交付并确认五条组织约束，原文摘录见同日progress。适用PLAN §4.2、AGENTS §2及协议§1。唯一总入口 [STC-06](../../results/MAB/STC-06/README.md)。本地首项 Batch-00。
+- **STC06-HOST-20261222**｜Owner 2026-12-22 明确补充 P1-02/E-04 授权，另行启动本地后生效。原答复与范围见 [工作协议 §6](OWNER_WORKING_AGREEMENT.md) 和同日 progress。顺序及准出见 PLAN §3.4，障碍分类见执行协议 §5。唯一总入口下的 REMEDIATION §2—4 仅导航，差异同步后从 Batch-04 / WP-G4-04 开始，联读 Batch-01 / WP-G1-04 和 B3 §13.6.1。G-04/G-05联合实施，C-06和M5-02验同源链，Batch-20按B3 §18.6判定。
 - WP-G3-04的XWK-009原始依据已定位 `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百二十九批XWK-009_WATCH至PersonalSpace交接B线定点整改准入核验报告_20261219_V0.1.md`，Blob `54964f419aa949f3c71cb024b7653394fc0153ff`，仅限交接要求。
 - 下列复核材料只供按对象追溯。3.2中R-07的HOME归STC-02、Host归STC-01，按PLAN §3.4。R-09与旧台账的待签表述以§7现行合同取代。
 
@@ -127,7 +128,7 @@
 
 **产品决策状态：** PD-02、PD-03、PD-08均已OWNER_ACCEPTED并整合至B3 V1.71及SECURITY/API/PERSISTENCE合同；PersonalDataGrant语义由SECURITY_ACCESS_CONTRACT §12.2约束，默认DENY。当前未识别新的、尚未被现行架构覆盖的产品方向待决事项。若后续确有新产品权利/体验/业务规则选择，才单独提交Owner。
 
-**Owner职责：** Owner决定产品方向、产品权利/业务规则取舍及是否授权下一步一次性交付；不承担逐包技术审查。技术事实、技术证据、工程缺口和专业处置由AI及对应专业责任方判断。不得要求第二自然人Reviewer、第二账户或虚构组织；不得让AI冒充自然人Reviewer、专业Gate或Owner。Owner授权交接不替代G0—G5专业Gate，也不解除任何技术HOLD。
+**Owner职责：** Owner决定产品方向、产品权利/业务规则取舍及最终产品验收签收；不承担逐包技术审查。技术事实、技术证据、工程缺口和专业处置由AI及对应专业责任方判断。不得要求第二自然人Reviewer、第二账户或虚构组织；不得让AI冒充自然人Reviewer、专业Gate或Owner。Owner授权交接不替代G0—G5专业Gate，也不解除任何技术HOLD。
 
 ## 5. 稳定产品与工程边界
 
@@ -151,9 +152,9 @@
 
 ## 7. Owner既有产品决策现行约束入口（2026-12-21）
 
-- **现行设计正文：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` V1.71 §11.7.12 MOH-005、§11.7.13 PER-022/PER-023。PD-02、PD-03、PD-08均为OWNER_ACCEPTED；不得再从旧WP-G6报告的提案/待决状态恢复Owner待决。
+- **现行设计正文：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` V1.72 §11.7.12 MOH-005、§11.7.13 PER-022/PER-023。PD-02、PD-03、PD-08均为OWNER_ACCEPTED；不得再从旧WP-G6报告的提案/待决状态恢复Owner待决。
 - **安全授权唯一语义：** `specs/SECURITY_ACCESS_CONTRACT.md` §12.2 PersonalDataGrant。默认DENY、Principal/Grantee/Data Scope/Purpose/Allowed Actions/期限、撤权和审计均以此为约束；B3/API/Persistence只引用或承载，不重复定义授权状态机。
 - **接口约束：** `specs/API_TOOL_CONTRACT.md` §10.1，包含Preference及用户本人导出/删除的逻辑操作要求；条款不表示对应API/Job已实现。
 - **持久化约束：** `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` §6.1、§6.5，约束Preference真源、个人数据生命周期、临时导出副本、删除关系与备份/审计状态；不预设新表或Migration。
 - **原始决策追溯：** `tasks/results/MAB/MAB_Owner专项产品决策与岗位权责账户治理机制裁决_20261216_V0.1.md`（MAB-OWNER-PD-20261216-01 §PD-02/03/08）。该报告仅为历史来源/追溯证据，不是后续执行必须反复读取的日常规则入口。
-- **继承执行规则：** PLAN V6.26 §1.1第7项及§4.3；TASK_EXECUTION_PROTOCOL V1.1 §10。若旧报告、旧CURRENT或旧工作包仍保留待决文字，先修正状态镜像；不得重复要求Owner确认。
+- **继承执行规则：** PLAN V6.27 §1.1第7项及§4.3；TASK_EXECUTION_PROTOCOL V1.2 §10。若旧报告、旧CURRENT或旧工作包仍保留待决文字，先修正状态镜像；不得重复要求Owner确认。

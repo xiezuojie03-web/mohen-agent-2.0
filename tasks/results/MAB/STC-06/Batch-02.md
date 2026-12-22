@@ -1,6 +1,6 @@
 # 02｜迁移来源、运行身份与数据库权限
 
-STC-00／DB、安全、Runtime。00 后离线核对。先分清迁移来源与当前效果，再按真实连接角色定权限。生产仅用已有获准证据，禁止补登记、重跑、回滚、发起 Run 或改权限。
+STC-00／DB、安全、Runtime。先离线对账、只读核实实际连接角色。来源核查时禁止补登记、重跑、回滚、发起 Run 或改权限。必要整改按工作协议§6和B3 §18.6另行过专业门，在同一轮连续执行，先做隔离演练、备份还原及哈希核对，留回滚路径。
 
 ## WP-G7-01 · REV-G7-01-01 至 05
 
@@ -9,7 +9,7 @@ STD-C01 STD-C06 STD-C11 STD-D04 XWK-018
 - 依据见 B3 AUTH-02@6769、§11.7.8。
 - 定位 `supabase/migrations/20261123120000_mab_m5_st05_st07_project_and_body_authority.sql` → `supabase/migrations/20261208121000_personal_02_grant_and_audit.sql` → `supabase/migrations/20261208122000_personal_03_personal_objects.sql`
 - 按本卡附列十个文件精确版本比对 ledger、实际对象、执行人及审计。历史分母 126（14位84、12位41、3位1），生产 ledger 50，匹配19、仅文件107、仅登记31。
-- **验收**　每项分列来源与效果。仅文件不等于待执行，七个 M5 与三个 Personal 来源未证继续 UNRESOLVED_SOURCE。确需改动仅形成前向方案和回退条件。
+- **验收**　每项分列来源与效果。仅文件不等于待执行，七个 M5 与三个 Personal 来源未证继续 UNRESOLVED_SOURCE。逐对象复核最新 ledger。来源未清的对象不执行相关生产迁移或回滚，不阻断其他已满足条件的整改。
 - [整改原件](../MAB_第五步第二阶段WP-G7-01_Migration目录账本与生产Schema来源对账报告_20261220_V0.1.md) · [独立复核](../MAB_第五步第三阶段_WP-G7-01_AI辅助独立技术复核记录_20261221_V0.1.md)
 
 ## WP-G7-05 · REV-G7-05-01 至 07

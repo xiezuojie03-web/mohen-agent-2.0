@@ -9,8 +9,8 @@ WAT-010 WAT-017 WAT-019 XWK-015
 - 依据见 B3 W-02@2861+6587/W-03@2877+6600、API §10.6—10.7、持久化 §6.4。
 - 定位 `apps/web/app/api/watch/sessions/route.ts` → `packages/data-access/src/index.mjs` → `supabase/migrations/202610280950_watch_sessions.sql` → `supabase/migrations/202611020900_kad1_watch_revision_isolation.sql` → `apps/web/app/watch/WatchGallery.tsx` → `apps/web/app/watch/components/WatchResumeCard.tsx`
 - 搜索 `WatchLiveGallery` L91。
-- 历史 Schema 缺 Owner/Revision 绑定，2条旧行隔离。先核 RLS、GRANT 与接口，再按主体、会话和修订区分 SAVE_POSITION、END_SESSION 与完成。
-- **验收**　结束时原子保存末位置和回执，重复结束幂等，过时 CAS 拒绝，ENDED 不复活。WAT-010 证据 HOLD，未证明隔离前禁止真实写读。
+- 历史 Schema 缺 Owner/Revision 绑定，2条旧行隔离。先核 RLS、GRANT 与接口，再按主体、会话和修订区分 SAVE_POSITION、END_SESSION 与完成。 按02/03核实当前三列旧表与策略，先做前向迁移演练和历史隔离，再由原专业落实获准整改、验证API-081。
+- **验收**　结束时原子保存末位置和回执，重复结束幂等，过时 CAS 拒绝，ENDED 不复活。WAT-010未证明隔离前禁止真实业务读写。补齐后实测同人同修订续看、异主异版拒绝、撤权与恢复。
 - [整改原件](../MAB_第五步第二阶段WP-G3-02_W-02_W-03_WatchSession进度隔离与结束回执定点依据报告_20261220_V0.1.md) · [独立复核](../MAB_第五步第三阶段_WP-G3-02_AI辅助独立技术复核记录_20261221_V0.1.md)
 
 ## WP-G6-04 · REV-G6-04-01 至 06

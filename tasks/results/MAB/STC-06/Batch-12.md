@@ -21,7 +21,7 @@ PER-022 PER-023
 - 定位 `apps/web/app/personal/PersonalSpaceWorkbench.tsx` → `packages/data-access/src/personal-objects-repository.mjs` → `apps/web/app/api/personal/saves/route.ts` → `apps/web/app/api/personal/collections/route.ts` → `apps/web/app/api/personal/action-notes/route.ts` → `apps/web/app/api/personal/tags/route.ts`
 - 搜索 `LiveDataPanel` L580。
 - 单对象软删除不能代替用户级清理。按已接受的 PD-02/08 分设本人导出与删除。预览范围、排除项与版本，ZIP 含 Manifest，私有可撤销下载默认7天或更短。删除分范围、二次确认，先停消费和撤 Grant，再清关系、缓存及副本。
-- **验收**　异主、过期、撤销均拒绝下载，临时副本清理留证。重试不重复，LegalHold、备份延迟、审计例外分别列示，不误删他人或来源对象。服务缺失保留 NOT_CONNECTED。
+- **验收**　异主、过期、撤销均拒绝下载，临时副本清理留证。重试不重复，LegalHold、备份延迟、审计例外分别列示，不误删他人或来源对象。PD-02/08（PER-022/023）已决。服务缺失由本专业补实现和隔离验证，不操作真实用户数据，生产限制单列。
 - [整改原件](../MAB_第五步第二阶段WP-G6-06_Personal数据导出删除与跨对象关系清理定点设计审查报告_20261220_V0.1.md) · [独立复核](../MAB_第五步第三阶段_WP-G6-06_AI辅助独立技术复核记录_20261221_V0.1.md)
 
 仅限所列动作，既有迁移只作证据。追溯 3.2 整改条目 R-09、R-11。

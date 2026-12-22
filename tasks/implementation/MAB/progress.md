@@ -1245,3 +1245,37 @@ MAB第二阶段G1—G7全部完成 → MAB第三阶段独立复核、成果完�
 - 准出判断：**波次7验收准备准出（工程与证据层）**；阶段 C 保持**未关闭**，按 REMEDIATION §6/原卡 Batch-20 提交 Owner 正式签收，只有 Owner 实际签收后才关闭阶段 C。
 - 未关闭/对象级HOLD（逐项责任）：H-09（11张业务表RLS关闭）、H-04（WATCH会话迁移未入生产账）、H-10（EXP DB层Owner隔离未证）、H-12（EXP会话持久化）、H-13（推理与证据闭环）、H-14/H-15（Personal兴趣/Journey/Resume，G229）、H-18（真实空间数据）、H-03/H-05、XWK-009 B线、XWK-014生产证据、GL-013（ProductLevel）、H-07/H-11（Host Runtime/P1-02/E-04）、MOH-005/§11.7.13 Owner待决、GL-018字号缩放未授权、WAT-020 动作级未触发、云端Storage对象字节还原未证、读屏软件实际运行未做。解除条件与责任均按原专业链，不由本批单方解除。
 - 下一动作：向 Owner 提交阶段 C 正式验收（计划内 Owner 保留权）；在此之前保持限制登记、不关闭阶段 C、不宣称线上真人验收。
+
+
+## 2026-12-22｜STC06-HOST-20261222｜云端施工依据纠偏与交付前复核
+
+- 任务范围为STC-06施工阻断根源纠偏、全局墨痕真实接入及剩余工程执行依据定点修订。起点和提交前核验基线 `eb0a1fdb2206fa527ed5a774dbcbf7d892ca27d9`。提交消息「docs(STC-06): 补明全局墨痕接入授权，纠正施工断点与真实准出要求」。终点SHA以本记录所在Git提交及main回读为准，按执行协议§4不做自引用回填。
+- Owner确认范围为唯一Host复用M5的任务、事件、回执、检查点，六面接入及必要受控部署与真实验证。保留身份、权利、Gate、费用边界与回滚要求，不扩大公众开放，本轮只改云端文档。Owner原答复「同意补明上述专项授权，本地由我另行启动」。工作协议§6收录，另行启动本地后生效。
+- 纠正波次7“下一动作提交签收”。依据12月22日质量检验、波次3—7回执与对应提交原件，撤回准备材料足以送签、偏好和导出删除待决的判断。15项限制性通过、7项部分、18项挂起或未核验仅为40项Mapping原状态。H-09按7表复核，保护性拒绝与功能正向结果分列。两个旧作品分开取证，尚无全局墨痕发起的新项目完整链。技术缺口由本地原责任连续实施。
+- 变更覆盖PLAN §3.4/4.3、B3 §2/13.6.1及Mapping和§18、协议§5、权威入口和原卡。反向复核从Batch-20退查C-06、G-04/G-05、M5-02、01/04和授权，再从README按启动顺序核可执行性。复用已有壳，首条任务不等六面完工。验证未确认、仅HTTP回执、仅断连提示、两件作品拼接、缺读屏证据或仅登记HOLD均不能获得完整准出。核对21张卡导航、40项Mapping ID、8条连接、13项回归、B3标题行与相对链接。文档检查通过；本轮未运行产品、未变更数据库或部署、未启动本地，运行验收未通过。
+- 下一动作待Owner另行启动本地，按 `tasks/results/MAB/STC-06/README.md` 一次增量对齐，先04的WP-G4-04，再按依赖连续补齐并回20。保留安全门、真实外部阻断和已批准延期。主状态 STC06_INTEGRATION_ACCEPTANCE_NOT_READY。
+- 本提交变更路径与读取时Blob（同一main基线，含本回执）。其余卡只按原卡引用，未重开MAB。
+
+- `AGENTS.md` · `75d35f97acb4ac19716c15283e1c4065f11d84f3`
+- `CURRENT.md` · `920a94da35fe4605d5bd27c5ce9fc96c9fe3ac33`
+- `CAPABILITY_STATUS.md` · `3d9f3082f9c11b697de59cdf405bd9e1358e7362`
+- `tasks/implementation/MAB/PLAN.md` · `fb455990adef59973a2d435499b23770647b9562`
+- `tasks/implementation/MAB/AUTHORITY_INDEX.md` · `fb22d9464db861d7f307d5c589472e082d293370`
+- `tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md` · `d72301b69c9a70766019b90a1b46903b6d8dc7ea`
+- `tasks/implementation/MAB/OWNER_WORKING_AGREEMENT.md` · `be1b240e7d198bc1d98abf56ae884f1f063d62d3`
+- `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` · `4f55343840329b7df331b5911c34b2bc94408f14`
+- `tasks/results/MAB/STC-06/README.md` · `65cbe6b5bdb8f1e750e2743dcb82be65da1ff282`
+- `tasks/results/MAB/STC-06/REMEDIATION.md` · `fdd4513fa2c105bfc0748fe4c66e17f6f9a55f2c`
+- `tasks/results/MAB/STC-06/Batch-00.md` · `b97639b9233f375d6aa712327d5b124a342df124`
+- `tasks/results/MAB/STC-06/Batch-01.md` · `05772f0b3b39b3b9fa3ac3508ee55b56ac606177`
+- `tasks/results/MAB/STC-06/Batch-02.md` · `876f82043c36a8de1e706f736df267c4f0386923`
+- `tasks/results/MAB/STC-06/Batch-03.md` · `d805b5a98bfab74e8313ecbc8b34d82e0e2b401f`
+- `tasks/results/MAB/STC-06/Batch-04.md` · `a568eae926dca6ec3e74621c68a6547c0ee9078d`
+- `tasks/results/MAB/STC-06/Batch-09.md` · `781abb1c6376a18e5d26f2f7a69c23821a2161b9`
+- `tasks/results/MAB/STC-06/Batch-10.md` · `076890d1c5c2b3ba715c58dee879532053278dd3`
+- `tasks/results/MAB/STC-06/Batch-12.md` · `569bfbaf2f97ea00b542ea1084851cefe3a95fae`
+- `tasks/results/MAB/STC-06/Batch-13.md` · `eb70cf6b52dd85d81d0a5c144211b6601253e0ca`
+- `tasks/results/MAB/STC-06/Batch-16.md` · `118b6e01226736a931a14e9cf99d6827cbbc0b2b`
+- `tasks/results/MAB/STC-06/Batch-17.md` · `4095c191e0d7d28e877d2bc4c3948005aa4f5fa1`
+- `tasks/results/MAB/STC-06/Batch-20.md` · `2fa17a1a49f5166a35253c2ac3c742d16806ebc0`
+- `tasks/implementation/MAB/progress.md` · `fa2b328516875df14f356eb6b3c7881115f0d4b9`

@@ -10,8 +10,8 @@ WAT-001 WAT-004 WAT-005 WAT-011 WAT-021 XWK-017
 - 定位 `apps/web/app/api/works/published/route.ts` → `apps/web/lib/publication-watch-sql.mjs` → `apps/web/lib/publication.ts` → `apps/web/lib/work-publish-qualification.ts` → `packages/data-access/src/work-qualification-reader.mjs` → `apps/web/app/watch/WatchGallery.tsx` → `tests/e2e/mab-m5-watch-revalidation.spec.ts`
 - 搜索 `revalidate` L158。
 - 搜索 `listWatchEligible` L449。
-- Studio 分支仅用 current_valid，动作 HOLD。要按精确指针、正文修订、有效期、当前 watch 消费资格及撤回状态重验。响应及 content 按公开字段白名单输出。
-- **验收**　过期、撤回、错版本、无 watch 资格均不可见，私有引用不外发。历史6条指针不能算可消费。WAT-021 保留证据 HOLD，复杂媒介 D-01 DEFER。
+- 复核现有 publication-watch-sql.mjs 与正文、参考资料、媒体接口。按精确指针、修订、当前G5、watch消费范围和撤回状态逐请求重验。服务端对白名单外字段默认拒绝，含嵌套引用、附件名、私有ID与内部路径。获准引文和来源展示须各有权利依据。
+- **验收**　仅来源权利变化而作品未撤回时也须及时限制受影响展示，其他合格作品仍可读。查匿名及登录响应、缓存与页面，覆盖过期、撤回、错版、无资格、真实私有媒体撤权。不能以无媒体样本或六条历史指针放行。WAT-021按原范围补证，复杂媒介 D-01 DEFER。
 - [整改原件](../MAB_第五步第二阶段WP-G3-01_W-01正式作品消费公开依据查看与撤权资格重验定点依据报告_20261220_V0.1.md) · [独立复核](../MAB_第五步第三阶段_WP-G3-01_AI辅助独立技术复核记录_20261221_V0.1.md)
 
 ## WP-G3-03

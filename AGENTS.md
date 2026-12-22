@@ -18,7 +18,7 @@
 
 ## 2. 每个执行窗口的入口读取与批次复用
 
-**STC-06本地专用入口优先适用**（PLAN §4.2 STC06-HANDOFF-01）。首次取 `tasks/results/MAB/STC-06/README.md`、Batch-00，并并行读取根目录 `CAPABILITY_STATUS.md`（能力状态权威快照，防止把已解决能力/已决策事项当缺口重复提出）。后续窗口按本地断点只读当前卡、直接适用条款、目标代码与必要回执；判断能力是否已解决时回读 `CAPABILITY_STATUS.md`。免除下文及执行协议中每窗通读四件套、每批远程查验与逐批推送要求。已核对的本地基线加本地变更用于连续执行，正式写回main前仍须核对远端HEAD、目标Blob与冲突。§1及§4—5的权威分工、安全与证据边界继续适用。
+**STC-06本地专用入口优先适用**（PLAN §4.2 STC06-HANDOFF-01）。Owner另行启动本地后，首次取 `tasks/results/MAB/STC-06/README.md`、Batch-00，并并行读取根目录 `CAPABILITY_STATUS.md`（能力状态权威快照，防止把已解决能力/已决策事项当缺口重复提出）。按该README做一次增量差异同步，优先执行Batch-04唯一Host接入，授权查工作协议§6。后续窗口按本地断点只读当前卡、直接适用条款、目标代码与必要回执；判断能力是否已解决时回读 `CAPABILITY_STATUS.md`。免除下文及执行协议中每窗通读四件套、每批远程查验与逐批推送要求。已核对的本地基线加本地变更用于连续执行，正式写回main前仍须核对远端HEAD、目标Blob与冲突。§1及§4—5的权威分工、安全与证据边界继续适用。
 
 其他任务每个新执行窗口从GitHub `main` 最新HEAD开始，建立一次权威入口快照：
 
@@ -69,7 +69,7 @@ MAB-ENG-01历史交接书仅作为2026-11-02历史材料，效力见AUTHORITY_IN
 
 - 跨开发工具接续按需定位 `.agents/skills/mohen-dev-continuation/SKILL.md`，仅用于已授权的工程任务。STC-06 本地读取与同步适用§2首段。
 
-- `tasks/implementation/MAB/OWNER_WORKING_AGREEMENT.md`：需要确认Owner协作、汇报或本机环境约定时读取；不改变PLAN。其§6记录Owner已明确事项与持续专项授权（线上生产闭环体验目标，及真实环境只读核验/测试账户/备份还原哈希/迁移/RLS-GRANT/Provider费用/部署的持续授权）——执行方据此推进，不再逐次询问体验层级或授权范围；但仍保留该节不豁免的底线与Owner保留权事项。
+- `tasks/implementation/MAB/OWNER_WORKING_AGREEMENT.md`：需要确认Owner协作、汇报或本机环境约定时读取；不改变PLAN。其§6记录Owner已明确事项与持续专项授权（线上生产闭环体验目标，及真实环境只读核验/测试账户/备份还原哈希/迁移/RLS-GRANT/Provider费用/部署的持续授权及STC06-HOST-20261222全局Host接入既有M5 Runtime的范围与生效点）——执行方据此推进，不再逐次询问体验层级或授权范围；但仍保留该节不豁免的底线与Owner保留权事项。
 - `tasks/implementation/MAB/ENGINEERING_HANDOFF_CURRENT.md`：仅在执行平台/宿主/环境切换或专用交接时读取。
 - `tasks/implementation/MAB/target-diff.csv`：需要定位工程目标与代码路径差异时读取。
 - 历史M5交互导航JSON/MD/HTML已停用，不作为AI必读文件、施工依据或状态来源。
