@@ -78,7 +78,7 @@ describe("STC-04 personal space structure", () => {
     assert.equal(derivePersonalRegionState("continue").status, "PARTIAL");
     assert.equal(derivePersonalRegionState("journey").status, "CONNECTED");
     assert.equal(derivePersonalRegionState("control").status, "PARTIAL");
-    assert.ok(derivePersonalRegionState("continue").holdId.includes("EXP/WATCH/STUDIO"));
+    assert.ok(derivePersonalRegionState("continue").holdId.includes("EXP/STUDIO"));
     assert.ok(derivePersonalRegionState("continue").note.includes("来源暂不可恢复"));
   });
 

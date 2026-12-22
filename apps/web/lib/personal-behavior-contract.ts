@@ -85,7 +85,7 @@ export const PERSONAL_CANDIDATE_STATUSES = [
 ] as const;
 export const PERSONAL_CANDIDATE_DECISIONS = ["ACCEPT", "REJECT", "HIDE", "WITHDRAW"] as const;
 export const PERSONAL_RESUME_SOURCE_SURFACES = ["EXP", "WATCH", "STUDIO", "JOURNEY"] as const;
-export const PERSONAL_RESUME_READY_SURFACES = ["JOURNEY"] as const;
+export const PERSONAL_RESUME_READY_SURFACES = ["JOURNEY", "WATCH"] as const;
 export const PERSONAL_RESUME_STATUSES = ["ACTIVE", "PAUSED", "COMPLETED", "SOURCE_INVALID"] as const;
 export const PERSONAL_JOURNEY_STATUSES = ["DRAFT", "IN_PROGRESS", "PAUSED", "ARCHIVED"] as const;
 export const PERSONAL_JOURNEY_EDGE_TYPES = ["FOLLOWS", "RELATED_TO"] as const;
@@ -152,7 +152,11 @@ export function describeResumeSourceSurface(surface: string): { ready: boolean; 
     case "EXP":
       return { ready: false, label: "探索 EXP", note: "探索正式 Session/Checkpoint 服务未通过；来源暂不可恢复。" };
     case "WATCH":
-      return { ready: false, label: "观看 WATCH", note: "待 STC-05 API-081/Watch 服务通过后才启用；不直连 watch_sessions；来源暂不可恢复。" };
+      return {
+        ready: true,
+        label: "观看 WATCH",
+        note: "观看来源已启用：恢复前经 WATCH 正式 Checkpoint 服务重核本人、精确作品修订、设备作用域与当前发布资格；不直连 watch_sessions。",
+      };
     case "STUDIO":
       return { ready: false, label: "创作 Studio", note: "M5 Checkpoint/TaskReceipt 尚不可授权解析；来源暂不可恢复。" };
     default:

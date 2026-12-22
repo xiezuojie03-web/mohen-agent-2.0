@@ -1,6 +1,8 @@
 // STC-04 P-01/P-02/P-03（体验合同§7 / B3 V1.72 §3.6/§11.7.11）：个人空间五区域、A—H 个人对象责任与诚实服务状态。
-// P-03 本地施工级合同（§11.7.11）已在本机隔离交付：兴趣脉络 / 继续体验 Resume / 我的旅程接入真实
-// Personal API 与 Repository；生产 DDL/RLS/GRANT、Agent 候选生成与 EXP/WATCH/Studio 来源适配器仍为 HOLD。
+// P-03 个人体验合同（§11.7.11）已接入真实 Personal API 与 Repository；P-03 六表已应用生产并纳入导出/删除
+// （迁移 20261222140000 / 20261222170000）。继续体验 Resume 已启用个人旅程 JOURNEY 与观看 WATCH 来源
+// （WATCH 恢复前经 WATCH 正式 Checkpoint 服务重核，不直连观看表）；探索 EXP、创作 Studio 来源适配器与
+// Agent 候选生成仍为 HOLD/未启用。
 // 五区结构、领域常量与 DTO 投影保持纯函数（不混 React/网络/DB），供 Live 面板与测试共用。
 export const PERSONAL_REGION_KEYS = ["overview", "interest", "continue", "journey", "control"] as const;
 export type PersonalRegionKey = (typeof PERSONAL_REGION_KEYS)[number];
@@ -83,8 +85,8 @@ export const PERSONAL_SERVICES: PersonalServiceState[] = [
     key: "resume",
     label: "继续体验（Resume）",
     status: "PARTIAL",
-    holdId: "P-03·EXP/WATCH/STUDIO 来源适配器未启用",
-    note: "已接入真实 Resume 索引与恢复核验（P-03）：只保存源 TypedRef、精确 Revision、Checkpoint 引用与合法站内返回锚点；首版仅个人旅程来源启用，探索 EXP、观看 WATCH、创作 Studio 显示「来源暂不可恢复」；恢复前逐次重核主体与精确 Revision。",
+    holdId: "P-03·EXP/STUDIO 来源适配器未启用",
+    note: "已接入真实 Resume 索引与恢复核验（P-03）：只保存源 TypedRef、精确 Revision、Checkpoint 引用与合法站内返回锚点；个人旅程 JOURNEY 与观看 WATCH 来源已启用（观看恢复前经 WATCH 正式 Checkpoint 服务重核本人、作品修订、设备作用域与发布资格，不直连观看表），探索 EXP、创作 Studio 显示「来源暂不可恢复」；恢复前逐次重核主体与精确 Revision。",
   },
   {
     key: "journey",
@@ -112,7 +114,7 @@ export const PERSONAL_SERVICES: PersonalServiceState[] = [
     label: "导出、删除与撤回",
     status: "CONNECTED",
     holdId: "H-14",
-    note: "已接通真实服务（PER-022/PER-023 · PD-02/PD-08）：本人自选类别导出 ZIP+Manifest、默认 7 天私有可撤销下载与到期清理；删除先撤 Grant 再按依赖清理 Personal 自有数据，LegalHold/备份周期/最小审计分别列示；P-03 新表纳入导出/删除另行登记 HOLD。",
+    note: "已接通真实服务（PER-022/PER-023 · PD-02/PD-08）：本人自选类别导出 ZIP+Manifest、默认 7 天私有可撤销下载与到期清理；删除先撤 Grant 再按依赖清理 Personal 自有数据，LegalHold/备份周期/最小审计分别列示；P-03 六个个人体验表已纳入导出与删除（迁移 20261222170000）。",
   },
 ];
 
@@ -127,8 +129,8 @@ export interface PersonalRegionState {
 const REGION_NOTES: Record<PersonalRegionKey, PersonalRegionState> = {
   overview: {
     status: "PARTIAL",
-    holdId: "P-03·生产待授权",
-    note: "探索概览只汇总真实接入的个人数据：收藏、专题集与札记来自你的明确动作；兴趣脉络、继续体验与我的旅程自 P-03 起接入真实个人服务（继续体验仅个人旅程来源启用）；账号级偏好与导出/删除已接通；不展示任何伪造的兴趣、进度或收藏；P-03 生产 DDL/RLS/GRANT 仍待授权。",
+    holdId: "P-03·EXP/STUDIO 来源适配器未启用",
+    note: "探索概览只汇总真实接入的个人数据：收藏、专题集与札记来自你的明确动作；兴趣脉络、继续体验与我的旅程自 P-03 起接入真实个人服务（继续体验已启用个人旅程与观看 WATCH 来源，探索/创作来源暂不可恢复）；账号级偏好与导出/删除已接通，P-03 六表已纳入导出/删除；不展示任何伪造的兴趣、进度或收藏。",
   },
   interest: {
     status: "CONNECTED",
@@ -137,8 +139,8 @@ const REGION_NOTES: Record<PersonalRegionKey, PersonalRegionState> = {
   },
   continue: {
     status: "PARTIAL",
-    holdId: "P-03·EXP/WATCH/STUDIO 来源适配器未启用",
-    note: "继续体验已接入真实 Resume 索引与恢复核验（P-03）：恢复关联精确源对象与修订，并在目标端重新核验对象、主体、权限、权利与资格；首版仅个人旅程来源启用，其余来源显示来源暂不可恢复。",
+    holdId: "P-03·EXP/STUDIO 来源适配器未启用",
+    note: "继续体验已接入真实 Resume 索引与恢复核验（P-03）：恢复关联精确源对象与修订，并在目标端重新核验对象、主体、权限、权利与资格；已启用个人旅程 JOURNEY 与观看 WATCH 来源（观看来源恢复前经 WATCH 正式 Checkpoint 服务重核），探索 EXP、创作 Studio 来源暂不可恢复。",
   },
   journey: {
     status: "CONNECTED",
@@ -148,7 +150,7 @@ const REGION_NOTES: Record<PersonalRegionKey, PersonalRegionState> = {
   control: {
     status: "PARTIAL",
     holdId: "H-09/H-10/H-14",
-    note: "个人资料与控制：已接入账户身份展示、账号级偏好（MOH-005）、PersonalDataGrant 默认 DENY 与撤权、个人数据导出与删除（PER-022/PER-023）；个人数据授权激活保持 HOLD，账户注销仍未接入；P-03 生产 DDL 待授权。",
+    note: "个人资料与控制：已接入账户身份展示、账号级偏好（MOH-005）、PersonalDataGrant 默认 DENY 与撤权、个人数据导出与删除（PER-022/PER-023，含 P-03 六表）；个人数据授权激活保持 HOLD，账户注销仍未接入。",
   },
 };
 

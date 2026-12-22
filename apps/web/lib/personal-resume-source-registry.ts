@@ -1,11 +1,19 @@
-import { isValidJourneyCheckpoint, type PersonalResumeItem, type PersonalResumeRegistry } from "@mohen/data-access";
+import {
+  isValidJourneyCheckpoint,
+  resolveWatchResumeCheckpoint,
+  type PersonalResumeItem,
+  type PersonalResumeRegistry,
+} from "@mohen/data-access";
 
 // P-03 源模块 Checkpoint 适配器注册表（B3 V1.72 §11.7.11.4）。
 // 职责：只登记「已由源码 + 隔离测试证明具备 Checkpoint 读取/恢复服务」的来源；
 // 适配器实现 resolveCheckpoint / authorizeRecovery / buildRecoveryContext / recordRecoveryAttempt。
-// 首版仅启用 JOURNEY（个人旅程自身聚合：personal.journeys 行可按 Principal 重查主体与精确 Revision）。
-// EXP / WATCH / STUDIO 尚未具备已验证的源服务：一律 SOURCE_NOT_READY，显示「来源暂不可恢复」，不伪造成功；
-// WATCH 绝不直连 public.watch_sessions；HOME 卡片、浏览历史、浏览器 URL、猜测的 M5 task ID 都不是 Checkpoint。
+// 已启用来源：
+//  - JOURNEY（个人旅程自身聚合：personal.journeys 行可按 Principal 重查主体与精确 Revision）；
+//  - WATCH（H-04 / API-081 已验证：只保存 WATCH 正式 Checkpoint 引用，恢复时由 WATCH 来源服务
+//    重核本人 + 精确 work/revision + device scope + 当前发布资格；绝不直连 public.watch_sessions）；
+// EXP / STUDIO 尚未具备已验证的源服务：一律 SOURCE_NOT_READY，显示「来源暂不可恢复」，不伪造成功；
+// HOME 卡片、浏览历史、浏览器 URL、猜测的 M5 task ID 都不是 Checkpoint。
 // ContextEnvelope 不是权限凭证：重核 Owner/Principal/Revision 始终由 Repository 在目标端执行。
 
 export type ResumeSourceSurface = "EXP" | "WATCH" | "STUDIO" | "JOURNEY";
@@ -36,9 +44,9 @@ export const RESUME_SOURCE_ADAPTERS: ResumeSourceAdapterDescriptor[] = [
   {
     surface: "WATCH",
     label: "观看 WATCH",
-    enabled: false,
-    reasonCode: "SOURCE_NOT_READY",
-    note: "待 STC-05 API-081/Watch 服务通过后才启用；不直连 public.watch_sessions；来源暂不可恢复。",
+    enabled: true,
+    reasonCode: null,
+    note: "WATCH 来源已启用：恢复前经 WATCH 正式 Checkpoint 服务重核本人、精确作品修订、设备作用域与发布资格；不直连 public.watch_sessions。",
   },
   {
     surface: "STUDIO",
@@ -71,9 +79,22 @@ export interface ResumeSourceAdapter {
   }): Record<string, unknown> | null;
 }
 
+export interface PersonalResumeSourceVerifier {
+  (input: {
+    surface: string;
+    checkpoint: unknown;
+    sourceRef?: { sourceType: string; sourceId: string; sourceRevision: string };
+  }): Promise<{ ok: boolean; reasonCode?: string; markInvalid?: boolean }>;
+}
+
 export interface PersonalResumeSourceRegistry extends PersonalResumeRegistry {
   descriptors: ResumeSourceAdapterDescriptor[];
   getAdapter(surface: string): ResumeSourceAdapter | null;
+  verifySource(input: {
+    surface: string;
+    checkpoint: unknown;
+    sourceRef?: { sourceType: string; sourceId: string; sourceRevision: string };
+  }): Promise<{ ok: boolean; reasonCode?: string; markInvalid?: boolean }>;
 }
 
 function disabledAdapter(descriptor: ResumeSourceAdapterDescriptor): ResumeSourceAdapter {
@@ -118,12 +139,39 @@ const JOURNEY_ADAPTER: ResumeSourceAdapter = {
   },
 };
 
-export function createPersonalResumeSourceRegistry(): PersonalResumeSourceRegistry {
+const WATCH_ADAPTER: ResumeSourceAdapter = {
+  surface: "WATCH",
+  descriptor: RESUME_SOURCE_ADAPTERS.find((item) => item.surface === "WATCH")!,
+  resolveCheckpoint(checkpoint, sourceRef) {
+    return resolveWatchResumeCheckpoint(checkpoint, sourceRef ?? null);
+  },
+  authorizeRecovery({ item }) {
+    if (item.sourceSurface !== "WATCH") return { ok: false, reasonCode: "SOURCE_NOT_READY" };
+    if (item.resumeStatus === "COMPLETED" || item.resumeStatus === "SOURCE_INVALID") {
+      return { ok: false, reasonCode: "RECOVERY_BLOCKED" };
+    }
+    return { ok: true };
+  },
+  buildRecoveryContext({ base }) {
+    return { ...base, adapter: "WATCH" };
+  },
+  recordRecoveryAttempt({ resumeItemId }) {
+    return { adapter: "WATCH", resume_item_id: resumeItemId };
+  },
+};
+
+export function createPersonalResumeSourceRegistry(options?: {
+  verifySource?: PersonalResumeSourceVerifier;
+}): PersonalResumeSourceRegistry {
   const adapters = new Map<string, ResumeSourceAdapter>();
   for (const descriptor of RESUME_SOURCE_ADAPTERS) {
     adapters.set(
       descriptor.surface,
-      descriptor.surface === "JOURNEY" ? JOURNEY_ADAPTER : disabledAdapter(descriptor),
+      descriptor.surface === "JOURNEY"
+        ? JOURNEY_ADAPTER
+        : descriptor.surface === "WATCH"
+          ? WATCH_ADAPTER
+          : disabledAdapter(descriptor),
     );
   }
   return {
@@ -155,6 +203,14 @@ export function createPersonalResumeSourceRegistry(): PersonalResumeSourceRegist
       const adapter = adapters.get(input.sourceSurface);
       if (!adapter) return null;
       return adapter.recordRecoveryAttempt(input);
+    },
+    verifySource(input) {
+      const adapter = adapters.get(input.surface);
+      if (!adapter || !adapter.descriptor.enabled) return Promise.resolve({ ok: false, reasonCode: "SOURCE_NOT_READY" });
+      // JOURNEY 由 Repository 在本人事务内直接重查 personal.journeys；外部来源（WATCH）必须提供源端校验器。
+      if (input.surface === "JOURNEY") return Promise.resolve({ ok: true });
+      if (!options?.verifySource) return Promise.resolve({ ok: false, reasonCode: "SOURCE_NOT_READY" });
+      return options.verifySource(input);
     },
   };
 }

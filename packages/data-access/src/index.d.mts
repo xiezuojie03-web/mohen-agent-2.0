@@ -791,6 +791,10 @@ export interface PersonalResumeRegistry {
     principalId: string; item: PersonalResumeItem; checkpoint: unknown; base: Record<string, unknown>;
   }): Record<string, unknown>;
   recordRecoveryAttempt?(input: { resumeItemId: string; sourceSurface: string; status: string }): Record<string, unknown> | null;
+  verifySource?(input: {
+    surface: string; checkpoint: unknown;
+    sourceRef?: { sourceType: string; sourceId: string; sourceRevision: string };
+  }): Promise<{ ok: boolean; reasonCode?: string; markInvalid?: boolean }> | { ok: boolean; reasonCode?: string; markInvalid?: boolean };
 }
 export interface PersonalExperienceRepository {
   listInterests(sessionToken: string): Promise<{
@@ -884,6 +888,15 @@ export declare function isValidJourneyCheckpoint(
   checkpoint: unknown,
   sourceRef?: { sourceType: string; sourceId: string; sourceRevision: string } | null,
 ): { journeyId: string; journeyRevision: number } | null;
+export declare function resolveWatchResumeCheckpoint(
+  checkpoint: unknown,
+  sourceRef?: { sourceType: string; sourceId: string; sourceRevision: string } | null,
+): { ok: boolean; reasonCode?: string; checkpoint?: { workId: string; revisionId: string; deviceScope: string; watchSessionVersion: number } };
+export declare function isValidWatchCheckpoint(
+  surface: string,
+  checkpoint: unknown,
+  sourceRef?: { sourceType: string; sourceId: string; sourceRevision: string } | null,
+): { workId: string; revisionId: string; deviceScope: string; watchSessionVersion: number } | null;
 
 // H-04 / API-081 观看进度（public.watch_sessions，本人 + 精确修订 + 设备作用域）
 export interface WatchProgressItem {
@@ -901,6 +914,7 @@ export interface WatchSessionRepository {
   readProgress(sessionToken: string, input: {
     workId: string; revisionId: string; deviceScope?: string | null;
   }): Promise<{ item: WatchProgressItem | null }>;
+  listOwnProgress(sessionToken: string, options?: { limit?: number }): Promise<{ items: WatchProgressItem[] }>;
   saveProgress(sessionToken: string, input: {
     workId: string; revisionId: string;
     chapterRef?: string | null; playhead: number; playheadUnit?: string | null;

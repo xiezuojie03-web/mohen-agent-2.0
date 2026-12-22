@@ -2,6 +2,7 @@ import { createPersonalExperienceRepository, getNodePgPool } from "@mohen/data-a
 import { getSession } from "../../../../../../lib/session";
 import { UUID_RE, personalTokenOf } from "../../../../../../lib/personal-api";
 import { createPersonalResumeSourceRegistry } from "../../../../../../lib/personal-resume-source-registry";
+import { createWatchResumeVerifier } from "../../../../../../lib/watch-resume-source";
 import {
   experienceFail, experienceFailureOf, experienceJson, parseIdempotencyKey, readExperienceBody,
   rejectOwnerOverride,
@@ -41,7 +42,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ resumeI
   if (!idempotency.ok) return experienceFail(idempotency.reason);
   try {
     const repository = createPersonalExperienceRepository(getNodePgPool());
-    const registry = createPersonalResumeSourceRegistry();
+    const registry = createPersonalResumeSourceRegistry({
+      verifySource: createWatchResumeVerifier({ token }),
+    });
     const result = await repository.recoverResumeItem(token, resumeItemId, registry, idempotency.value);
     const response: Record<string, unknown> = { ok: true, status: result.status };
     if (result.reason_code !== undefined) response.reason_code = result.reason_code;

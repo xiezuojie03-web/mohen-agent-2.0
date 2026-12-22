@@ -43,7 +43,7 @@ import {
 
 // STC-06 P-03 Personal 兴趣脉络/继续体验/我的旅程（B3 V1.72 §11.7.11）：
 // 锁定本地施工级 API 边界（字段白名单/幂等键/expected_version/拒绝任意整包状态）、
-// 源适配器首版仅 JOURNEY、Agent 候选生成关闭、以及真实服务状态投影。
+// 源适配器启用 JOURNEY 与 WATCH（WATCH 经源端校验器注入）、Agent 候选生成关闭、以及真实服务状态投影。
 // 真实 RLS/GRANT/触发器/集成验证见隔离库证据 STC06_PERSONAL_EXPERIENCE_P03_ISOLATED_VERIFY_20261222.json。
 const src = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
 
@@ -112,7 +112,7 @@ describe("STC-06 P-03 共享纯函数（return anchor / typed ref / checkpoint /
       "PAUSE", "RESUME", "ARCHIVE", "REOPEN",
       "ACCEPT_CANDIDATE", "REJECT_CANDIDATE",
     ]);
-    expect([...PERSONAL_RESUME_READY_SURFACES]).toEqual(["JOURNEY"]);
+    expect([...PERSONAL_RESUME_READY_SURFACES]).toEqual(["JOURNEY", "WATCH"]);
     expect(PERSONAL_EXPERIENCE_REASONS).toContain("IDEMPOTENCY_KEY_REUSED");
     expect(PERSONAL_EXPERIENCE_REASONS).toContain("JOURNEY_INVALID_TRANSITION");
     expect(PERSONAL_EXPERIENCE_REASONS).toContain("RETURN_ANCHOR_INVALID");
@@ -299,27 +299,43 @@ describe("STC-06 P-03 领域契约：候选关闭、来源适配器仅 JOURNEY�
     expect(candidate?.note).toContain("只有经你确认");
   });
 
-  it("describes resume sources: only JOURNEY ready, EXP/WATCH/STUDIO not recoverable", () => {
+  it("describes resume sources: JOURNEY and WATCH ready, EXP/STUDIO not recoverable", () => {
     expect(describeResumeSourceSurface("JOURNEY").ready).toBe(true);
-    for (const surface of ["EXP", "WATCH", "STUDIO"]) {
+    expect(describeResumeSourceSurface("WATCH").ready).toBe(true);
+    expect(describeResumeSourceSurface("WATCH").note).toContain("不直连 watch_sessions");
+    expect(describeResumeSourceSurface("WATCH").note).toContain("WATCH 正式 Checkpoint 服务");
+    for (const surface of ["EXP", "STUDIO"]) {
       const described = describeResumeSourceSurface(surface);
       expect(described.ready).toBe(false);
       expect(described.note).toContain("来源暂不可恢复");
     }
-    expect(describeResumeSourceSurface("WATCH").note).toContain("不直连 watch_sessions");
     expect(describeResumeSourceSurface("OTHER").ready).toBe(false);
   });
 
-  it("resume registry enables only JOURNEY and never touches watch_sessions", () => {
+  it("resume registry enables JOURNEY and WATCH, requires a source verifier for WATCH, and never touches watch_sessions directly", () => {
     expect(RESUME_SOURCE_ADAPTERS.map((item) => item.surface)).toEqual(["JOURNEY", "EXP", "WATCH", "STUDIO"]);
-    expect(RESUME_SOURCE_ADAPTERS.filter((item) => item.enabled).map((item) => item.surface)).toEqual(["JOURNEY"]);
+    expect(RESUME_SOURCE_ADAPTERS.filter((item) => item.enabled).map((item) => item.surface)).toEqual(["JOURNEY", "WATCH"]);
     for (const item of RESUME_SOURCE_ADAPTERS.filter((entry) => !entry.enabled)) {
       expect(item.reasonCode).toBe("SOURCE_NOT_READY");
     }
 
     const registry = createPersonalResumeSourceRegistry();
     expect(registry.resolveCheckpoint("EXP", { journey_id: JOURNEY_ID, journey_revision: 1 })).toEqual({ ok: false, reasonCode: "SOURCE_NOT_READY" });
-    expect(registry.resolveCheckpoint("WATCH", {})).toEqual({ ok: false, reasonCode: "SOURCE_NOT_READY" });
+    expect(registry.resolveCheckpoint("WATCH", {})).toEqual({ ok: false, reasonCode: "CHECKPOINT_INVALID" });
+    expect(registry.resolveCheckpoint("WATCH", {
+      work_id: "33333333-3333-4333-8333-333333333333",
+      revision_id: "44444444-4444-4444-8444-444444444444",
+      device_scope: "default",
+      watch_session_version: 3,
+    })).toEqual({
+      ok: true,
+      checkpoint: {
+        workId: "33333333-3333-4333-8333-333333333333",
+        revisionId: "44444444-4444-4444-8444-444444444444",
+        deviceScope: "default",
+        watchSessionVersion: 3,
+      },
+    });
     expect(registry.resolveCheckpoint("JOURNEY", { journey_id: "bad", journey_revision: 1 }, null)).toEqual({ ok: false, reasonCode: "CHECKPOINT_INVALID" });
     expect(registry.resolveCheckpoint("JOURNEY", { journey_id: JOURNEY_ID, journey_revision: 1 }, { sourceType: "journey", sourceId: JOURNEY_ID, sourceRevision: "9" })).toEqual({ ok: false, reasonCode: "SOURCE_REVISION_INVALID" });
     expect(registry.resolveCheckpoint("JOURNEY", { journey_id: JOURNEY_ID, journey_revision: 1 }, { sourceType: "work_revision", sourceId: JOURNEY_ID, sourceRevision: "1" })).toEqual({ ok: false, reasonCode: "TYPED_REF_INVALID" });
@@ -331,11 +347,16 @@ describe("STC-06 P-03 领域契约：候选关闭、来源适配器仅 JOURNEY�
       resumeStatus: "ACTIVE",
     };
     expect(registry.authorizeRecovery({ item: baseItem as never })).toEqual({ ok: true });
+    expect(registry.authorizeRecovery({ item: { ...baseItem, sourceSurface: "WATCH" } as never })).toEqual({ ok: true });
     expect(registry.authorizeRecovery({ item: { ...baseItem, resumeStatus: "COMPLETED" } as never })).toEqual({ ok: false, reasonCode: "RECOVERY_BLOCKED" });
     expect(registry.authorizeRecovery({ item: { ...baseItem, sourceSurface: "EXP" } as never })).toEqual({ ok: false, reasonCode: "SOURCE_NOT_READY" });
     expect(registry.buildRecoveryContext({ item: baseItem as never, checkpoint: {}, base: { k: 1 } })).toEqual({ k: 1, adapter: "JOURNEY" });
     expect(registry.recordRecoveryAttempt({ resumeItemId: baseItem.id, sourceSurface: "JOURNEY", status: "READY" })).toEqual({
       adapter: "JOURNEY",
+      resume_item_id: baseItem.id,
+    });
+    expect(registry.recordRecoveryAttempt({ resumeItemId: baseItem.id, sourceSurface: "WATCH", status: "READY" })).toEqual({
+      adapter: "WATCH",
       resume_item_id: baseItem.id,
     });
 
@@ -354,16 +375,17 @@ describe("STC-06 P-03 领域契约：候选关闭、来源适配器仅 JOURNEY�
     expect(byKey("grant")?.status).toBe("PARTIAL");
     expect(byKey("export")?.status).toBe("CONNECTED");
     expect(byKey("resume")?.note).toContain("来源暂不可恢复");
+    expect(byKey("resume")?.note).toContain("观看 WATCH");
     expect(byKey("grant")?.note).toContain("默认 DENY");
     expect(byKey("grant")?.note).toContain("XWK-014");
-    expect(byKey("export")?.note).toContain("P-03 新表纳入导出/删除另行登记 HOLD");
+    expect(byKey("export")?.note).toContain("P-03 六个个人体验表已纳入导出与删除");
 
     expect(derivePersonalRegionState("overview").status).toBe("PARTIAL");
     expect(derivePersonalRegionState("interest").status).toBe("CONNECTED");
     expect(derivePersonalRegionState("continue").status).toBe("PARTIAL");
     expect(derivePersonalRegionState("journey").status).toBe("CONNECTED");
     expect(derivePersonalRegionState("control").status).toBe("PARTIAL");
-    expect(derivePersonalRegionState("continue").holdId).toContain("EXP/WATCH/STUDIO");
+    expect(derivePersonalRegionState("continue").holdId).toContain("EXP/STUDIO");
   });
 });
 

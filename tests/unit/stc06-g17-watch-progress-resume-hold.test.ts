@@ -40,15 +40,21 @@ describe("STC-06 Batch-17 WP-G3-02 WatchSession 进度隔离（G302-A—G 留证
 });
 
 describe("STC-06 Batch-17 WP-G6-04 Personal Resume（REV-G6-04-01—06 留证）", () => {
-  it("LiveResumePanel 已接 Personal Resume API（P-03 本地交付），WATCH 来源仍未启用且不直连 watch_sessions", () => {
+  it("LiveResumePanel 已接 Personal Resume API（P-03 本地交付），WATCH 来源经校验器启用且不直连 watch_sessions", () => {
     const src = source("apps/web/app/personal/components/LiveRegionPanels.tsx");
     expect(src).toContain("/api/personal/resume");
     expect(src).toContain("来源暂不可恢复");
     expect(src).not.toMatch(/\/api\/watch\/sessions/);
     const registry = source("apps/web/lib/personal-resume-source-registry.ts");
     expect(registry).toContain("createPersonalResumeSourceRegistry");
-    expect(registry).toMatch(/WATCH[\s\S]*?enabled:\s*false/);
+    expect(registry).toMatch(/WATCH[\s\S]*?enabled:\s*true/);
     expect(registry).not.toMatch(/from\s+public\.watch_sessions/i);
+    const verifier = source("apps/web/lib/watch-resume-source.ts");
+    expect(verifier).toContain("createWatchResumeVerifier");
+    expect(verifier).toContain("createWatchSessionRepository");
+    expect(verifier).toContain("listWatchEligible");
+    expect(verifier).not.toMatch(/from\s+public\.watch_sessions/i);
+    expect(verifier).not.toMatch(/\.query\s*\(/);
   });
 
   it("Personal 对象 Repository 无 ResumeItem/Resume Registry（留证）", () => {

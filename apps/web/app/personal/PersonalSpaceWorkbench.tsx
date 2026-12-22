@@ -17,6 +17,7 @@ import {
   type PersonalResumeItemView,
 } from "../../lib/personal-space";
 import { PERSONAL_BEHAVIOR_CONTRACTS, derivePersonalBehaviorWiring } from "../../lib/personal-behavior-contract";
+import type { WatchResumeSourceView } from "../../lib/watch-resume";
 import type { PersonalDemoSnapshot } from "../lib/personal/demo-personal-fixtures";
 import { readPersonalDemoState, subscribePersonalDemoState } from "../lib/personal/demo-personal-session";
 import DemoOverviewPanel from "./components/OverviewPanel";
@@ -135,6 +136,7 @@ interface LivePersonalData {
   interestCandidates: PersonalInterestCandidateView[];
   resumeItems: PersonalResumeItemView[];
   journeys: PersonalJourneyView[];
+  watchSources: WatchResumeSourceView[];
   failures: string[];
 }
 
@@ -155,6 +157,7 @@ const EMPTY_LIVE_DATA: LivePersonalData = {
   interestCandidates: [],
   resumeItems: [],
   journeys: [],
+  watchSources: [],
   failures: [],
 };
 
@@ -214,6 +217,12 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     ),
     // P-03 继续体验 Resume 索引。
     () => read("/api/personal/resume", (b) => (b.items ?? []) as PersonalResumeItemView[], "resume"),
+    // P-03 观看 WATCH 来源发现（经 WATCH 正式服务读取本人进度，仅返回当前合格作品修订）。
+    () => read(
+      "/api/personal/resume/watch-sources",
+      (b) => (b.sources ?? []) as WatchResumeSourceView[],
+      "watchSources",
+    ),
     // P-03 我的旅程。
     () => read("/api/personal/journeys", (b) => (b.items ?? []) as PersonalJourneyView[], "journeys"),
   ];
@@ -225,8 +234,8 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
 
   const [
     principal, saves, collections, notes, tags, grants, works, preferencesResult,
-    interestsResult, resumeItems, journeys,
-  ] = results as [
+    interestsResult, resumeItems, watchSources, journeys,
+  ] = results as unknown as [
     LivePrincipalRow | null,
     LiveSaveRow[] | null,
     LiveCollectionRow[] | null,
@@ -241,6 +250,7 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
       candidates: PersonalInterestCandidateView[];
     } | null,
     PersonalResumeItemView[] | null,
+    WatchResumeSourceView[] | null,
     PersonalJourneyView[] | null,
   ];
 
@@ -263,6 +273,7 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     interestRelations: interestsResult?.relations ?? [],
     interestCandidates: interestsResult?.candidates ?? [],
     resumeItems: resumeItems ?? [],
+    watchSources: watchSources ?? [],
     journeys: journeys ?? [],
     failures,
   };
@@ -388,8 +399,8 @@ export default function PersonalSpaceWorkbench() {
     };
   }, [demo, reloadToken]);
 
-  // 个人行为接线：P-03 兴趣/继续/旅程已接入真实服务；WATCH 个人关系端点仍未接入（STC-05），
-  // 且 Resume 首版未启用 WATCH 来源适配器。
+  // 个人行为接线：P-03 兴趣/继续/旅程已接入真实服务；Resume 已启用 JOURNEY 与 WATCH 来源适配器
+  // （WATCH 来源经 WATCH 正式 Checkpoint 服务校验）；WATCH 个人关系端点（收藏/札记）仍未接入（STC-05 C-05）。
   const wiring = derivePersonalBehaviorWiring({
     personalServiceConnected: live.state === "READY" || live.state === "PARTIAL",
     grantServiceConnected: live.principal?.principal_status === "ACTIVE" && !live.failures.includes("grants"),
@@ -455,7 +466,7 @@ export default function PersonalSpaceWorkbench() {
       <p className="personal__wiring" role="status">
         {demo
           ? "演示模式：个人行为接线为模拟，不写真实业务；WATCH 个人关系端点 未接入（STC-05）。"
-          : `个人行为接线：收藏、专题集、札记、个人数据授权与 P-03 兴趣脉络、继续体验、我的旅程${wiring.connected ? "已全部接通" : "已接通真实服务"}；继续体验首版仅个人旅程来源启用，Agent 候选生成关闭；WATCH 个人关系端点 ${wiring.watchEndpoint === "CONNECTED" ? "已接通" : "未接入（STC-05）"}。`}
+          : `个人行为接线：收藏、专题集、札记、个人数据授权与 P-03 兴趣脉络、继续体验、我的旅程${wiring.connected ? "已全部接通" : "已接通真实服务"}；继续体验已启用个人旅程与观看 WATCH 来源（探索/创作来源暂不可恢复），Agent 候选生成关闭；WATCH 个人关系端点（收藏/札记）${wiring.watchEndpoint === "CONNECTED" ? "已接通" : "未接入（STC-05）"}。`}
       </p>
     </main>
   );
@@ -510,6 +521,7 @@ function renderLiveZone(
       interestCandidates: live.interestCandidates,
       resumeItems: live.resumeItems,
       journeys: live.journeys,
+      watchSources: live.watchSources,
       failedKeys: live.failures,
       onChanged: onRetry,
     };
@@ -622,7 +634,7 @@ function LiveOverview({
                   {continueState.status === "PARTIAL" ? "部分接入 · P-03" : `未接入 HOLD · ${continueState.holdId}`}
                 </span>
                 <p className="personal__hold-note">
-                  还没有继续体验条目。首版仅个人旅程来源启用；探索/观看/创作来源暂不可恢复。
+                  还没有继续体验条目。已启用个人旅程与观看 WATCH 来源；探索 EXP、创作 Studio 来源暂不可恢复。
                 </p>
               </div>
             )}
@@ -2261,7 +2273,7 @@ function LiveControl({
         <h2 className="personal__panel-title" id="personal-services-heading">
           个人服务状态
         </h2>
-        <p className="personal__panel-desc">收藏、专题集、札记与标签已真实接通；账号级偏好（MOH-005 / PD-03）、个人数据导出/删除（PER-022/PER-023 / PD-02/PD-08）与 P-03 兴趣脉络/继续体验/我的旅程已接通真实服务；继续体验首版仅个人旅程来源启用，探索/观看/创作来源显示来源暂不可恢复；Agent 候选生成在 G2 消费链通过前关闭；PersonalDataGrant 激活保持 HOLD（XWK-014 有效授权未证前默认 DENY，503 不算成功）；P-03 生产 DDL/RLS/GRANT 待授权。</p>
+        <p className="personal__panel-desc">收藏、专题集、札记与标签已真实接通；账号级偏好（MOH-005 / PD-03）、个人数据导出/删除（PER-022/PER-023 / PD-02/PD-08，含 P-03 六表）与 P-03 兴趣脉络/继续体验/我的旅程已接通真实服务；继续体验已启用个人旅程与观看 WATCH 来源（观看经 WATCH 正式 Checkpoint 服务重核，不直连观看表），探索/创作来源显示来源暂不可恢复；Agent 候选生成在 G2 消费链通过前关闭；PersonalDataGrant 激活保持 HOLD（XWK-014 有效授权未证前默认 DENY，503 不算成功）。</p>
         <ul className="personal__services">
           {PERSONAL_SERVICES.map((service) => (
             <li key={service.key} className="personal__service">

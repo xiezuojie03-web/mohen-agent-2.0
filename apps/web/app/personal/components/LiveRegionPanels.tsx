@@ -7,6 +7,7 @@ import {
   PERSONAL_JOURNEY_COMMANDS,
   describeResumeSourceSurface,
 } from "../../../lib/personal-behavior-contract";
+import { buildWatchResumeCreatePayload, type WatchResumeSourceView } from "../../../lib/watch-resume";
 import type {
   PersonalInterestCandidateView,
   PersonalInterestRelationView,
@@ -19,7 +20,8 @@ import type {
 // 本地施工级合同已接入真实 P-03 API：兴趣主题/表达、候选确认链、Resume 索引与恢复核验、Journey 原子命令。
 // 诚实边界：
 //  - Agent 候选生成在 G2 消费链通过前关闭：只陈列服务端已产生的候选，不按行为推断补齐；
-//  - Resume 首版仅个人旅程（JOURNEY）来源适配器启用；EXP/WATCH/STUDIO 一律显示来源暂不可恢复；
+//  - Resume 已启用个人旅程（JOURNEY）与观看（WATCH）来源适配器；观看来源经 WATCH 正式 Checkpoint 服务
+//    重核本人/作品修订/设备作用域/发布资格，不复制进度；EXP/STUDIO 一律显示来源暂不可恢复；
 //  - 写入失败如实显示错误码，不伪装成功或空数据。
 
 export interface LiveP03Data {
@@ -28,6 +30,7 @@ export interface LiveP03Data {
   interestCandidates: PersonalInterestCandidateView[];
   resumeItems: PersonalResumeItemView[];
   journeys: PersonalJourneyView[];
+  watchSources: WatchResumeSourceView[];
   failedKeys: string[];
   onChanged: () => void;
 }
@@ -513,15 +516,19 @@ export function LiveInterestPanel({ data }: { data: LiveP03Data }) {
 // ---------- 继续体验 Resume ----------
 export function LiveResumePanel({ data }: { data: LiveP03Data }) {
   const [filter, setFilter] = useState<string>("ALL");
+  const [sourceKind, setSourceKind] = useState<"JOURNEY" | "WATCH">("JOURNEY");
   const [journeyId, setJourneyId] = useState("");
+  const [watchKey, setWatchKey] = useState("");
   const [summary, setSummary] = useState("");
   const [nextStep, setNextStep] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [recoveryResult, setRecoveryResult] = useState<string | null>(null);
+  const [recovery, setRecovery] = useState<{ ok: boolean; text: string; anchorPath: string | null } | null>(null);
 
   const failed = data.failedKeys.includes("resume");
+  const watchSourcesFailed = data.failedKeys.includes("watchSources");
+  const watchSources = data.watchSources ?? [];
   const filters = RESUME_SURFACES.map((surface) => {
     const info = surface.key === "ALL" ? null : describeResumeSourceSurface(surface.key);
     return {
@@ -537,6 +544,10 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
     : data.resumeItems.filter((item) => item.sourceSurface === filter);
   const journeyOptions = data.journeys.filter((journey) => journey.journeyStatus !== "ARCHIVED");
   const selectedJourney = journeyOptions.find((journey) => journey.id === journeyId) ?? null;
+  const selectedWatch = watchSources.find(
+    (source) => `${source.work_id}|${source.revision_id}|${source.device_scope}` === watchKey,
+  ) ?? null;
+  const hasAnySource = journeyOptions.length > 0 || watchSources.length > 0;
 
   async function run(action: () => Promise<void>) {
     setBusy(true);
@@ -553,20 +564,33 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
 
   function submitCreate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!selectedJourney) {
+    if (sourceKind === "WATCH" && !selectedWatch) {
+      setError("请选择一个本人观看进度作为恢复来源。");
+      return;
+    }
+    if (sourceKind === "JOURNEY" && !selectedJourney) {
       setError("请选择一个未归档的个人旅程作为恢复来源。");
       return;
     }
     void run(async () => {
-      const anchor = {
-        surface: "personal",
-        path: `/personal?region=journey&journey=${selectedJourney.id}`,
-        viewKey: "journey",
-      };
-      const result = await p03Request<{ replayed?: boolean; row_version?: number }>("/api/personal/resume", {
-        method: "POST",
-        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
-        body: JSON.stringify({
+      let payload: Record<string, unknown>;
+      if (sourceKind === "WATCH" && selectedWatch) {
+        payload = buildWatchResumeCreatePayload(
+          {
+            workId: selectedWatch.work_id,
+            revisionId: selectedWatch.revision_id,
+            deviceScope: selectedWatch.device_scope,
+            watchSessionVersion: selectedWatch.watch_session_version,
+          },
+          { recoverySummary: summary.trim(), nextStep: nextStep.trim() || null },
+        );
+      } else if (selectedJourney) {
+        const anchor = {
+          surface: "personal",
+          path: `/personal?region=journey&journey=${selectedJourney.id}`,
+          viewKey: "journey",
+        };
+        payload = {
           source_surface: "JOURNEY",
           source_ref: {
             source_type: "journey",
@@ -577,11 +601,24 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
           recovery_summary: summary.trim(),
           ...(nextStep.trim() ? { next_step: nextStep.trim() } : {}),
           return_anchor: anchor,
-        }),
+        };
+      } else {
+        return;
+      }
+      const result = await p03Request<{ replayed?: boolean; row_version?: number }>("/api/personal/resume", {
+        method: "POST",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify(payload),
       });
       setSummary("");
       setNextStep("");
-      setNotice(result.replayed ? "已按幂等键或去重回放既有 Resume 索引（未重复创建）。" : "已建立 Resume 索引（保存精确 Revision 与 Checkpoint 引用）。");
+      setNotice(
+        result.replayed
+          ? "已按幂等键或去重回放既有 Resume 索引（未重复创建）。"
+          : sourceKind === "WATCH"
+            ? "已建立观看 WATCH Resume 索引（保存精确作品修订、设备作用域与 Checkpoint 版本引用；不复制播放进度）。"
+            : "已建立 Resume 索引（保存精确 Revision 与 Checkpoint 引用）。",
+      );
       data.onChanged();
     });
   }
@@ -597,18 +634,27 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({}),
       });
+      const rawPath = typeof result.return_anchor?.path === "string" ? result.return_anchor.path : null;
+      const anchorPath = rawPath && rawPath.startsWith("/") && !rawPath.startsWith("//") ? rawPath : null;
       if (result.status === "READY") {
-        const anchorPath = typeof result.return_anchor?.path === "string" ? result.return_anchor.path : "—";
-        setRecoveryResult(`READY · 目标端已重核主体与精确 Revision · 返回锚点 ${anchorPath}`);
+        setRecovery({
+          ok: true,
+          text: `READY · 目标端已重核主体与精确 Revision · 返回锚点 ${anchorPath ?? "—"}`,
+          anchorPath,
+        });
       } else {
         const detail = result.reason_code === "SOURCE_NOT_READY"
           ? "来源暂不可恢复（对应源适配器未启用）"
           : result.reason_code === "SOURCE_REVISION_INVALID"
-            ? "来源 Revision 已变化，禁止静默切换"
+            ? "来源 Revision 已变化或已失效，禁止静默切换"
             : result.reason_code === "CHECKPOINT_INVALID"
               ? "Checkpoint 引用无效或来源已不可用"
               : "恢复被阻断";
-        setRecoveryResult(`BLOCKED · ${result.reason_code ?? "RECOVERY_BLOCKED"} · ${detail}`);
+        setRecovery({
+          ok: false,
+          text: `BLOCKED · ${result.reason_code ?? "RECOVERY_BLOCKED"} · ${detail} · 返回锚点 ${anchorPath ?? "—"}`,
+          anchorPath,
+        });
       }
       data.onChanged();
     });
@@ -668,7 +714,19 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
         </p>
       )}
       {notice && <p className="personal__empty-note" role="status">{notice}</p>}
-      {recoveryResult && <p className="personal__empty-note" role="status">{recoveryResult}</p>}
+      {recovery && (
+        <p className="personal__empty-note" role="status">
+          {recovery.text}
+          {recovery.anchorPath && (
+            <>
+              {" "}
+              <a className="personal__link-btn" href={recovery.anchorPath}>
+                打开返回锚点
+              </a>
+            </>
+          )}
+        </p>
+      )}
 
       <section className="personal__panel-card" aria-labelledby="personal-live-resume-sources">
         <div className="personal__panel-head">
@@ -708,24 +766,61 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
             </p>
           </div>
         </div>
-        {journeyOptions.length === 0 ? (
+        {!hasAnySource ? (
           <p className="personal__empty-note">
-            还没有可用作恢复来源的个人旅程。请先到「我的旅程」创建一个未归档的旅程，再回来建立 Resume 索引；
-            探索 EXP、观看 WATCH、创作 Studio 来源适配器未启用（来源暂不可恢复）。
+            还没有可用作恢复来源的个人旅程或观看进度。请先到「我的旅程」创建一个未归档的旅程，或在 WATCH 观看并保存进度后回来；
+            探索 EXP、创作 Studio 来源适配器未启用（来源暂不可恢复）。
           </p>
         ) : (
           <form className="personal__form" onSubmit={submitCreate}>
             <label className="personal__field">
-              <span>来源：个人旅程</span>
-              <select value={journeyId} onChange={(event) => setJourneyId(event.target.value)} required>
-                <option value="">选择个人旅程</option>
-                {journeyOptions.map((journey) => (
-                  <option key={journey.id} value={journey.id}>
-                    {journey.title}（{JOURNEY_STATUS_LABEL[journey.journeyStatus] ?? journey.journeyStatus} · 版本 {journey.rowVersion}）
-                  </option>
-                ))}
+              <span>来源类型</span>
+              <select
+                value={sourceKind}
+                onChange={(event) => setSourceKind(event.target.value === "WATCH" ? "WATCH" : "JOURNEY")}
+              >
+                <option value="JOURNEY">个人旅程（JOURNEY）</option>
+                <option value="WATCH">观看 WATCH（本人观看进度）</option>
               </select>
             </label>
+            {sourceKind === "JOURNEY" ? (
+              <label className="personal__field">
+                <span>来源：个人旅程</span>
+                <select value={journeyId} onChange={(event) => setJourneyId(event.target.value)} required>
+                  <option value="">选择个人旅程</option>
+                  {journeyOptions.map((journey) => (
+                    <option key={journey.id} value={journey.id}>
+                      {journey.title}（{JOURNEY_STATUS_LABEL[journey.journeyStatus] ?? journey.journeyStatus} · 版本 {journey.rowVersion}）
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : watchSourcesFailed ? (
+              <p className="personal__empty-note">
+                观看 WATCH 来源读取失败，这里不展示缓存或推断内容；已有的 Resume 索引仍可恢复（恢复时由 WATCH 正式服务重核）。
+              </p>
+            ) : watchSources.length === 0 ? (
+              <p className="personal__empty-note">
+                还没有本人观看进度可供绑定。请先到 WATCH 观看作品并保存进度；这里只列出当前合格发布的精确作品修订，已撤回/资格失效的作品不会出现。
+              </p>
+            ) : (
+              <label className="personal__field">
+                <span>来源：观看 WATCH 进度</span>
+                <select value={watchKey} onChange={(event) => setWatchKey(event.target.value)} required>
+                  <option value="">选择观看进度</option>
+                  {watchSources.map((source) => {
+                    const key = `${source.work_id}|${source.revision_id}|${source.device_scope}`;
+                    return (
+                      <option key={key} value={key}>
+                        {source.title || `作品 ${source.work_id.slice(0, 8)}`}（修订 {source.revision_id.slice(0, 8)} ·
+                        设备 {source.device_scope} · {source.chapter_ref ? `上次第 ${source.chapter_ref} 章` : "进度版本"}{" "}
+                        {source.watch_session_version}）
+                      </option>
+                    );
+                  })}
+                </select>
+              </label>
+            )}
             <label className="personal__field">
               <span>恢复摘要（最小）</span>
               <input
@@ -747,10 +842,17 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
                 placeholder="继续时要做的下一件事"
               />
             </label>
-            {selectedJourney && (
+            {sourceKind === "JOURNEY" && selectedJourney && (
               <p className="personal__empty-detail">
                 将绑定：journey {selectedJourney.id.slice(0, 8)} · 精确 Revision {selectedJourney.rowVersion} ·
                 Checkpoint {`{journey_id, journey_revision}`} · 返回锚点 /personal?region=journey
+              </p>
+            )}
+            {sourceKind === "WATCH" && selectedWatch && (
+              <p className="personal__empty-detail">
+                将绑定：work_revision {selectedWatch.work_id.slice(0, 8)} · 精确 Revision {selectedWatch.revision_id.slice(0, 8)} ·
+                Checkpoint {`{work_id, revision_id, device_scope, watch_session_version}`} · 返回锚点 /watch?work=…&amp;revision=…
+                （不复制播放进度；恢复前由 WATCH 正式服务重核当前发布资格与进度版本）
               </p>
             )}
             <button type="submit" className="personal__primary-btn" disabled={busy}>

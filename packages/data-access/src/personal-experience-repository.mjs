@@ -7,7 +7,8 @@
  *   - §11.7.11.3 API 资源合同：仅本人可读写（RLS）、写操作 CAS expected_version、
  *     幂等键同 Digest 回放 / 异 Digest IDEMPOTENCY_KEY_REUSED、write_receipts 持久回执；
  *   - §11.7.11.4 源模块 Checkpoint 适配器：Resume 首版仅启用已由源码+隔离测试证实的来源
- *     （JOURNEY：个人旅程自身行）；EXP/WATCH/STUDIO 未就绪一律 SOURCE_NOT_READY，
+ *     （JOURNEY：个人旅程自身行；WATCH：经注入的 WATCH 正式 Checkpoint 服务校验）；
+ *     EXP/STUDIO 未就绪一律 SOURCE_NOT_READY，
  *     不直连 public.watch_sessions、不伪造恢复成功；
  *   - §11.7.11.5 安全与生命周期：只删个人关系/聚合（软删除），不删源对象；事件只追加。
  *
@@ -26,9 +27,10 @@ export const PERSONAL_CANDIDATE_STATUSES = Object.freeze([
   'PENDING', 'ACCEPTED', 'REJECTED', 'HIDDEN', 'WITHDRAWN', 'EXPIRED',
 ]);
 export const PERSONAL_RESUME_SOURCE_SURFACES = Object.freeze(['EXP', 'WATCH', 'STUDIO', 'JOURNEY']);
-// 首版唯一已由源码与隔离测试证明具备 Checkpoint 读取/恢复服务的来源：
-// 个人旅程自身（同一 personal.journeys 聚合，可逐次重查 Owner/Principal/Revision）。
-export const PERSONAL_RESUME_READY_SURFACES = Object.freeze(['JOURNEY']);
+// 已由源码与隔离测试证明具备 Checkpoint 读取/恢复服务的来源：
+// 个人旅程自身（同一 personal.journeys 聚合，可逐次重查 Owner/Principal/Revision）；
+// 观看 WATCH（经注入的 WATCH 正式 Checkpoint 服务重核本人/作品修订/设备作用域/发布资格，不直连观看表）。
+export const PERSONAL_RESUME_READY_SURFACES = Object.freeze(['JOURNEY', 'WATCH']);
 export const PERSONAL_RESUME_STATUSES = Object.freeze(['ACTIVE', 'PAUSED', 'COMPLETED', 'SOURCE_INVALID']);
 export const PERSONAL_JOURNEY_STATUSES = Object.freeze(['DRAFT', 'IN_PROGRESS', 'PAUSED', 'ARCHIVED']);
 export const PERSONAL_JOURNEY_COMMANDS = Object.freeze([
@@ -302,6 +304,44 @@ export function isValidJourneyCheckpoint(surface, checkpoint, sourceRef) {
   if (sourceRef.sourceId.trim() !== checkpoint.journey_id) return null;
   if (String(sourceRef.sourceRevision).trim() !== String(revision)) return null;
   return { journeyId: checkpoint.journey_id, journeyRevision: revision };
+}
+
+// WATCH 来源 Checkpoint 引用（P-03 Resume，PER-010 / XWK-010）：
+// 只保存 WATCH 正式 Checkpoint 的引用（作品修订 + 设备作用域 + 观看进度行版本），
+// 不复制 playhead / 章节正文；来源真源始终是 WATCH（public.watch_sessions + API-081 服务）。
+export function resolveWatchResumeCheckpoint(checkpoint, sourceRef) {
+  if (!isPlainObject(checkpoint) || jsonSize(checkpoint) > 2048) {
+    return { ok: false, reasonCode: 'CHECKPOINT_INVALID' };
+  }
+  const allowed = new Set(['work_id', 'revision_id', 'device_scope', 'watch_session_version']);
+  if (Object.keys(checkpoint).some((key) => !allowed.has(key))) {
+    return { ok: false, reasonCode: 'CHECKPOINT_INVALID' };
+  }
+  const workId = typeof checkpoint.work_id === 'string' ? checkpoint.work_id.trim() : '';
+  const revisionId = typeof checkpoint.revision_id === 'string' ? checkpoint.revision_id.trim() : '';
+  const deviceScope = typeof checkpoint.device_scope === 'string' ? checkpoint.device_scope.trim() : '';
+  const version = Number(checkpoint.watch_session_version);
+  if (!UUID_RE.test(workId) || !UUID_RE.test(revisionId)) {
+    return { ok: false, reasonCode: 'CHECKPOINT_INVALID' };
+  }
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(deviceScope)) {
+    return { ok: false, reasonCode: 'CHECKPOINT_INVALID' };
+  }
+  if (!Number.isInteger(version) || version < 1) {
+    return { ok: false, reasonCode: 'CHECKPOINT_INVALID' };
+  }
+  const shaped = { workId, revisionId, deviceScope, watchSessionVersion: version };
+  if (!sourceRef) return { ok: true, checkpoint: shaped };
+  if (sourceRef.sourceType !== 'work_revision') return { ok: false, reasonCode: 'TYPED_REF_INVALID' };
+  if (String(sourceRef.sourceId).trim() !== workId) return { ok: false, reasonCode: 'SOURCE_REVISION_INVALID' };
+  if (String(sourceRef.sourceRevision).trim() !== revisionId) return { ok: false, reasonCode: 'SOURCE_REVISION_INVALID' };
+  return { ok: true, checkpoint: shaped };
+}
+
+export function isValidWatchCheckpoint(surface, checkpoint, sourceRef) {
+  if (surface !== 'WATCH') return null;
+  const result = resolveWatchResumeCheckpoint(checkpoint, sourceRef);
+  return result.ok ? result.checkpoint : null;
 }
 
 function validateExpression(expression) {
@@ -873,6 +913,27 @@ export function createPersonalExperienceRepository(pool) {
     return { ok: true };
   }
 
+  // 非 JOURNEY 来源统一经注册表注入的源端校验器（WATCH 经 WATCH 正式 Checkpoint 服务；
+  // 不在 Personal 事务内直连来源表）。缺少校验器或异常一律失败关闭。
+  async function verifyExternalCheckpoint(registry, surface, checkpoint, sourceRef) {
+    if (!registry || typeof registry.verifySource !== 'function') {
+      return { ok: false, reasonCode: 'SOURCE_NOT_READY', invalidSource: false };
+    }
+    try {
+      const result = await registry.verifySource({ surface, checkpoint, sourceRef });
+      if (!result || result.ok !== true) {
+        return {
+          ok: false,
+          reasonCode: result?.reasonCode ?? 'RECOVERY_BLOCKED',
+          invalidSource: result?.markInvalid === true || result?.invalidSource === true,
+        };
+      }
+      return { ok: true };
+    } catch {
+      return { ok: false, reasonCode: 'SOURCE_NOT_READY', invalidSource: false };
+    }
+  }
+
   async function createResumeItem(sessionToken, input, registry) {
     const parsed = validateResumeCreate(input);
     if (!PERSONAL_RESUME_READY_SURFACES.includes(parsed.sourceSurface)) throw new Error('SOURCE_NOT_READY');
@@ -904,6 +965,13 @@ export function createPersonalExperienceRepository(pool) {
       if (parsed.sourceSurface === 'JOURNEY') {
         const verification = await verifyJourneyCheckpoint(client, principalId, resolved.checkpoint, parsed.sourceRef);
         if (!verification.ok) throw new Error(verification.reasonCode);
+      } else {
+        const verification = await verifyExternalCheckpoint(registry, parsed.sourceSurface, resolved.checkpoint, parsed.sourceRef);
+        if (!verification.ok) {
+          const code = verification.reasonCode ?? 'CHECKPOINT_INVALID';
+          throw new Error(['CHECKPOINT_INVALID', 'SOURCE_NOT_READY', 'TYPED_REF_INVALID', 'SOURCE_REVISION_INVALID'].includes(code)
+            ? code : 'CHECKPOINT_INVALID');
+        }
       }
       // 按 Principal + source ref + Checkpoint ref 去重：已有活动索引则返回既有项（不重复建、不重复发事件）。
       const { rows: existing } = await client.query(
@@ -1141,9 +1209,11 @@ export function createPersonalExperienceRepository(pool) {
       if (!authorization?.ok) {
         return block(authorization?.reasonCode ?? 'RECOVERY_BLOCKED', { markInvalid: authorization?.markInvalid === true });
       }
-      const verification = await verifyJourneyCheckpoint(client, principalId, resolved.checkpoint, sourceRef);
+      const verification = current.sourceSurface === 'JOURNEY'
+        ? await verifyJourneyCheckpoint(client, principalId, resolved.checkpoint, sourceRef)
+        : await verifyExternalCheckpoint(registry, current.sourceSurface, resolved.checkpoint, sourceRef);
       if (!verification.ok) {
-        return block(verification.reasonCode, { markInvalid: verification.invalidSource });
+        return block(verification.reasonCode, { markInvalid: verification.invalidSource === true });
       }
 
       const context = {

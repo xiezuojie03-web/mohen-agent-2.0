@@ -2,6 +2,7 @@ import { createPersonalExperienceRepository, getNodePgPool } from "@mohen/data-a
 import { getSession } from "../../../../lib/session";
 import { personalTokenOf } from "../../../../lib/personal-api";
 import { createPersonalResumeSourceRegistry } from "../../../../lib/personal-resume-source-registry";
+import { createWatchResumeVerifier } from "../../../../lib/watch-resume-source";
 import {
   experienceFail, experienceFailureOf, experienceJson,
   parseIdempotencyKey, parseResumeCreate, readExperienceBody, rejectOwnerOverride,
@@ -12,7 +13,8 @@ export const dynamic = "force-dynamic";
 
 // P-03 继续体验 Resume 索引（B3 V1.72 §11.7.11.3/§11.7.11.4）。
 // 只保存源 TypedRef、精确 Revision、Checkpoint 引用、合法站内 ReturnAnchor 与最小恢复摘要；
-// 不复制源 playhead/任务状态；创建须经注册适配器验证来源（首版仅 JOURNEY；EXP/WATCH/STUDIO 为 SOURCE_NOT_READY）。
+// 不复制源 playhead/任务状态；创建须经注册适配器验证来源
+// （JOURNEY 与 WATCH 已启用：WATCH 经 WATCH 正式 Checkpoint 服务重核本人/修订/设备作用域/发布资格；EXP/STUDIO 为 SOURCE_NOT_READY）。
 export async function GET() {
   const session = await getSession();
   if (!session) return experienceFail("AUTH_REQUIRED");
@@ -39,7 +41,9 @@ export async function POST(req: Request) {
   if (!parsed.ok) return experienceFail(parsed.reason);
   try {
     const repository = createPersonalExperienceRepository(getNodePgPool());
-    const registry = createPersonalResumeSourceRegistry();
+    const registry = createPersonalResumeSourceRegistry({
+      verifySource: createWatchResumeVerifier({ token }),
+    });
     const result = await repository.createResumeItem(token, {
       sourceSurface: parsed.value.sourceSurface,
       sourceRef: parsed.value.sourceRef,

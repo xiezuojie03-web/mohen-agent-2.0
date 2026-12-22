@@ -351,6 +351,8 @@ export {
   isValidTypedRef,
   isPlainJsonEnvelope,
   isValidJourneyCheckpoint,
+  isValidWatchCheckpoint,
+  resolveWatchResumeCheckpoint,
 } from './personal-experience-repository.mjs';
 export {
   createWatchSessionRepository,

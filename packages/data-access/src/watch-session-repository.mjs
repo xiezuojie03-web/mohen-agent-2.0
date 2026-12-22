@@ -113,6 +113,20 @@ export function createWatchSessionRepository(pool) {
     });
   }
 
+  async function listOwnProgress(sessionToken, options = {}) {
+    const requested = Number.isInteger(options.limit) ? options.limit : 20;
+    const limit = Math.max(1, Math.min(50, requested));
+    return transaction(sessionToken, async (client) => {
+      const { rows } = await client.query(
+        `select ${COLUMNS} from public.watch_sessions ` +
+        'where owner_user_id = control.current_app_user_id() ' +
+        'order by updated_at desc, watch_session_id limit $1',
+        [limit],
+      );
+      return { items: rows.map(shape) };
+    });
+  }
+
   async function saveProgress(sessionToken, input) {
     const target = validateSave(input);
     try {
@@ -163,5 +177,5 @@ export function createWatchSessionRepository(pool) {
     }
   }
 
-  return { readProgress, saveProgress };
+  return { readProgress, listOwnProgress, saveProgress };
 }

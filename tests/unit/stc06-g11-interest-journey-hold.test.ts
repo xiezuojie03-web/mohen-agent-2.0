@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 // interests / resume / journeys 真实 API 与 Repository。本文件改为锁定：
 //   1) Live 面板已接真实 API 且仍禁止把点击/停留/Demo 当作正式兴趣或自动转正；
 //   2) Agent 候选生成关闭（G2 消费链未通过），候选必须经用户确认；
-//   3) 残余 HOLD 仍在（生产 DDL/RLS/GRANT、EXP/WATCH/STUDIO 来源适配器）。
+//   3) 残余 HOLD 仍在（Agent 候选生成关闭、EXP/STUDIO 来源适配器未启用）；P-03 六表已应用生产并纳入导出/删除。
 const src = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
 
 describe("STC-06 Batch-11 WP-G6-03 兴趣（P-03 本地交付 + 残余 HOLD）", () => {
@@ -66,13 +66,13 @@ describe("STC-06 Batch-11 WP-G6-05 旅程（P-03 本地交付 + 残余 HOLD）",
     expect(code).not.toMatch(/journey/i);
   });
 
-  it("P-03 生产 DDL/RLS/GRANT 仍为 HOLD，未被标记为已应用于生产", () => {
-    const migration = src("supabase/migrations/20261222140000_stc06_personal_experience_p03.sql");
-    expect(migration).toContain("先只应用本地隔离 PG（mohen_dev_test）");
-    expect(migration).toContain("HOLD/NOT_AUTHORIZED");
-    expect(migration).toContain("本迁移不自动应用生产库");
+  it("P-03 六表已应用生产并纳入导出/删除，个人空间不再声称 P-03 生产 DDL 待授权", () => {
+    const exportDelete = src("supabase/migrations/20261222170000_stc06_personal_p03_export_delete.sql");
+    expect(exportDelete).toContain("personal.resume_items");
+    expect(exportDelete).toContain("EXPERIENCE");
     const space = src("apps/web/lib/personal-space.ts");
-    expect(space).toContain("P-03 生产 DDL/RLS/GRANT 仍待授权");
-    expect(space).toContain("P-03 生产 DDL 待授权");
+    expect(space).not.toContain("P-03 生产 DDL/RLS/GRANT 仍待授权");
+    expect(space).not.toContain("P-03 生产 DDL 待授权");
+    expect(space).toContain("P-03 六表已应用生产并纳入导出/删除");
   });
 });
