@@ -1,0 +1,76 @@
+{
+  "title": "STC-06 PersonalDataGrant 授权生命周期隔离库真实集成验证（B3 §11.7.3 / Batch-10 WP-G6-01）",
+  "ranAt": "2026-12-22T05:57:43.978Z",
+  "database": "mohen_dev_test (isolated local; synthetic principals only)",
+  "sourceAccess": "packages/data-access/src/personal-grant-repository.mjs + personal.personal_*_grant* 受控函数",
+  "fixtures": {
+    "purpose": "research_summary",
+    "grantee": "agent:demo",
+    "note": "复用隔离库既有测试夹具注册表行，不新增/不修改注册表；固定隔离库默认 DENY 分支以未登记用途/受托方/动作验证"
+  },
+  "fixtureAlignment": {
+    "isolatedFunctionAclBefore": [
+      {
+        "proname": "activate_personal_data_grant",
+        "acl": null
+      },
+      {
+        "proname": "create_personal_data_grant",
+        "acl": null
+      },
+      {
+        "proname": "current_grant_allows",
+        "acl": null
+      },
+      {
+        "proname": "expire_due_personal_data_grants",
+        "acl": null
+      },
+      {
+        "proname": "revoke_personal_data_grant",
+        "acl": null
+      },
+      {
+        "proname": "suspend_personal_data_grant",
+        "acl": null
+      }
+    ],
+    "note": "隔离库 mohen_dev_test 既有 Grant 函数 proacl 为默认（PUBLIC EXECUTE），与生产只读核实的契约不一致；脚本仅在该隔离库按生产契约补齐函数 ACL（5 个受控入口授予 mohen_app_runtime、到期维护不授予 Runtime 且收回 PUBLIC/anon/authenticated/service_role）后再验证行为与边界；未改生产。"
+  },
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "name": "授权默认 DENY 与权限边界：未登记用途/受托方/动作拒绝，Runtime 仅 SELECT 且不可执行到期维护",
+      "pass": true
+    },
+    {
+      "name": "创建申请 REQUESTED 无读取能力：请求期限不写入授权窗口、事件与列表本人可见、跨 Owner 不可见不可撤回",
+      "pass": true
+    },
+    {
+      "name": "激活前置拒绝与 CAS：错版本/空期限/已过期/超 30 天/空同意或策略均拒绝且不改变 REQUESTED 状态",
+      "pass": true
+    },
+    {
+      "name": "激活 ACTIVE 与消费端重验：本人+用途+动作+期限内为真，错动作/错用途/异主为假，二次激活拒绝，版本与事件递增",
+      "pass": true
+    },
+    {
+      "name": "撤权即时生效与 CAS：空原因/错版本/异主拒绝，撤回后 current_grant_allows 立即为假，终态拒绝再激活/再撤回",
+      "pass": true
+    },
+    {
+      "name": "暂停状态机：REQUESTED 不可暂停，ACTIVE 暂停后读取立即拒绝，暂停态不可激活/再暂停，可转撤回",
+      "pass": true
+    },
+    {
+      "name": "到期即时失效与维护投影：不依赖定时任务读取即拒绝，expire_due_personal_data_grants 投影 EXPIRED 并追加事件，Runtime 不可执行",
+      "pass": true
+    },
+    {
+      "name": "审计可回读且仅追加：事件不可 UPDATE/DELETE/TRUNCATE，Runtime 不可改事件，回读形状固定且无内容载荷，全部归属本人",
+      "pass": true
+    }
+  ]
+}

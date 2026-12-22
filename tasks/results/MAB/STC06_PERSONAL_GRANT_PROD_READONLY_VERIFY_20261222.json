@@ -1,0 +1,362 @@
+{
+  "verifiedAt": "2026-12-22T05:58:39.730Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "production zero-side-effect read-only verification; no PersonalDataGrant rows or events created",
+  "checks": [
+    {
+      "name": "部署状态 READY 且代码 commit 与预期部署一致（cc4ae5ad）",
+      "pass": true,
+      "detail": {
+        "id": "dpl_6VDcDdfL1sGPn3d4zwHScpcGF7LY",
+        "url": "mohen-agent-2-0-7t97d8ef0-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "target": "production",
+        "commitSha": "cc4ae5ad5c28a46490f80808be71820ad710ac60",
+        "commitRef": "main"
+      }
+    },
+    {
+      "name": "核验前生产 Grant/事件/用途注册表/受托方注册表均 0 行（默认 DENY）",
+      "pass": true,
+      "detail": {
+        "grants": 0,
+        "events": 0,
+        "purposes": 0,
+        "grantees": 0
+      }
+    },
+    {
+      "name": "生产受控函数 ACL：5 个入口仅 postgres+mohen_app_runtime，到期维护仅 postgres+mohen_app",
+      "pass": true,
+      "detail": [
+        {
+          "proname": "activate_personal_data_grant",
+          "owner": "postgres",
+          "acl": "postgres=X/postgres | mohen_app_runtime=X/postgres"
+        },
+        {
+          "proname": "create_personal_data_grant",
+          "owner": "postgres",
+          "acl": "postgres=X/postgres | mohen_app_runtime=X/postgres"
+        },
+        {
+          "proname": "current_grant_allows",
+          "owner": "postgres",
+          "acl": "postgres=X/postgres | mohen_app_runtime=X/postgres"
+        },
+        {
+          "proname": "expire_due_personal_data_grants",
+          "owner": "postgres",
+          "acl": "postgres=X/postgres | mohen_app=X/postgres"
+        },
+        {
+          "proname": "revoke_personal_data_grant",
+          "owner": "postgres",
+          "acl": "postgres=X/postgres | mohen_app_runtime=X/postgres"
+        },
+        {
+          "proname": "suspend_personal_data_grant",
+          "owner": "postgres",
+          "acl": "postgres=X/postgres | mohen_app_runtime=X/postgres"
+        }
+      ]
+    },
+    {
+      "name": "生产表权限：Runtime 对 Grant/事件仅 SELECT（无 I/U/D），注册表与 anon/authenticated/service_role 零权限",
+      "pass": true,
+      "detail": {
+        "g_sel": true,
+        "g_ins": false,
+        "g_upd": false,
+        "g_del": false,
+        "e_sel": true,
+        "e_ins": false,
+        "e_upd": false,
+        "e_del": false,
+        "p_sel": false,
+        "gr_sel": false,
+        "anon_sel": false,
+        "auth_sel": false,
+        "svc_sel": false
+      }
+    },
+    {
+      "name": "5 个 Grant 路由/方法经匿名访问均 401 login_required（中间件拒绝，路由可达）",
+      "pass": true,
+      "detail": [
+        {
+          "method": "GET",
+          "path": "/api/personal/grants",
+          "status": 401,
+          "reason": "login_required",
+          "reason_code": null,
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/grants",
+          "status": 401,
+          "reason": "login_required",
+          "reason_code": null,
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/grants/11111111-1111-4111-8111-111111111111/approve",
+          "status": 401,
+          "reason": "login_required",
+          "reason_code": null,
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "POST",
+          "path": "/api/personal/grants/11111111-1111-4111-8111-111111111111/revoke",
+          "status": 401,
+          "reason": "login_required",
+          "reason_code": null,
+          "cacheControl": "private, no-store, max-age=0"
+        },
+        {
+          "method": "GET",
+          "path": "/api/personal/grants/11111111-1111-4111-8111-111111111111/events",
+          "status": 401,
+          "reason": "login_required",
+          "reason_code": null,
+          "cacheControl": "private, no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "name": "QA GET /api/personal/grants 只读 200（空列表、no-store）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "grants": []
+        },
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST approve 固定 503 GRANT_ACTIVATION_HOLD（503 不算激活成功，不落库）",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "ok": false,
+          "reason": "grant_activation_hold",
+          "reason_code": "GRANT_ACTIVATION_HOLD",
+          "hold_reason": "Owner 尚未签认授权粒度与默认期限（B3 V1.15 §11.7.9.2 第2项）"
+        },
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA GET 不存在 Grant 的事件只读 200 且空（RLS 隐藏不泄露）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "events": []
+        }
+      }
+    },
+    {
+      "name": "QA POST 撤回不存在 Grant → 404 RESOURCE_NOT_FOUND",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "RESOURCE_NOT_FOUND",
+        "reason_code": "RESOURCE_NOT_FOUND",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 撤回携带 principal_id → 403 PRINCIPAL_MISMATCH",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "PRINCIPAL_MISMATCH",
+        "reason_code": "PRINCIPAL_MISMATCH",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 创建 Grant（未登记用途/注册表为空）→ 422 PURPOSE_NOT_ALLOWED（默认 DENY，不落库）",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "body": {
+          "ok": false,
+          "reason": "PURPOSE_NOT_ALLOWED",
+          "reason_code": "PURPOSE_NOT_ALLOWED"
+        }
+      }
+    },
+    {
+      "name": "QA POST 创建 Grant 携带 principal_id → 403 PRINCIPAL_MISMATCH（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "PRINCIPAL_MISMATCH",
+        "reason_code": "PRINCIPAL_MISMATCH",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 创建 Grant 空动作 → 422 ACTION_NOT_ALLOWED（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "reason": "ACTION_NOT_ALLOWED",
+        "reason_code": "ACTION_NOT_ALLOWED",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "QA POST 创建 Grant 空范围（不解释为通配符）→ 422 TYPED_REF_INVALID（不落库）",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "reason": "TYPED_REF_INVALID",
+        "reason_code": "TYPED_REF_INVALID",
+        "ok": false,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "核验后生产 Grant/事件/用途注册表/受托方注册表仍 0 行（零副作用）",
+      "pass": true,
+      "detail": {
+        "grants": 0,
+        "events": 0,
+        "purposes": 0,
+        "grantees": 0
+      }
+    }
+  ],
+  "deployment": {
+    "id": "dpl_6VDcDdfL1sGPn3d4zwHScpcGF7LY",
+    "url": "mohen-agent-2-0-7t97d8ef0-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "target": "production",
+    "commitSha": "cc4ae5ad5c28a46490f80808be71820ad710ac60",
+    "commitRef": "main"
+  },
+  "dbBefore": {
+    "grants": 0,
+    "events": 0,
+    "purposes": 0,
+    "grantees": 0
+  },
+  "functionAcls": [
+    {
+      "proname": "activate_personal_data_grant",
+      "owner": "postgres",
+      "acl": "postgres=X/postgres | mohen_app_runtime=X/postgres"
+    },
+    {
+      "proname": "create_personal_data_grant",
+      "owner": "postgres",
+      "acl": "postgres=X/postgres | mohen_app_runtime=X/postgres"
+    },
+    {
+      "proname": "current_grant_allows",
+      "owner": "postgres",
+      "acl": "postgres=X/postgres | mohen_app_runtime=X/postgres"
+    },
+    {
+      "proname": "expire_due_personal_data_grants",
+      "owner": "postgres",
+      "acl": "postgres=X/postgres | mohen_app=X/postgres"
+    },
+    {
+      "proname": "revoke_personal_data_grant",
+      "owner": "postgres",
+      "acl": "postgres=X/postgres | mohen_app_runtime=X/postgres"
+    },
+    {
+      "proname": "suspend_personal_data_grant",
+      "owner": "postgres",
+      "acl": "postgres=X/postgres | mohen_app_runtime=X/postgres"
+    }
+  ],
+  "tablePrivileges": {
+    "g_sel": true,
+    "g_ins": false,
+    "g_upd": false,
+    "g_del": false,
+    "e_sel": true,
+    "e_ins": false,
+    "e_upd": false,
+    "e_del": false,
+    "p_sel": false,
+    "gr_sel": false,
+    "anon_sel": false,
+    "auth_sel": false,
+    "svc_sel": false
+  },
+  "anonymous": [
+    {
+      "method": "GET",
+      "path": "/api/personal/grants",
+      "status": 401,
+      "reason": "login_required",
+      "reason_code": null,
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/grants",
+      "status": 401,
+      "reason": "login_required",
+      "reason_code": null,
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/grants/11111111-1111-4111-8111-111111111111/approve",
+      "status": 401,
+      "reason": "login_required",
+      "reason_code": null,
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/personal/grants/11111111-1111-4111-8111-111111111111/revoke",
+      "status": 401,
+      "reason": "login_required",
+      "reason_code": null,
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/personal/grants/11111111-1111-4111-8111-111111111111/events",
+      "status": 401,
+      "reason": "login_required",
+      "reason_code": null,
+      "cacheControl": "private, no-store, max-age=0"
+    }
+  ],
+  "dbAfter": {
+    "grants": 0,
+    "events": 0,
+    "purposes": 0,
+    "grantees": 0
+  },
+  "allPassed": true
+}
