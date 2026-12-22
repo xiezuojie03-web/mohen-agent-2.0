@@ -159,7 +159,13 @@ async function countExportable(client, principalId) {
     '(select count(*)::int from personal.personal_tags where principal_id = $1::uuid and deleted_at is null) as tags, ' +
     '(select count(*)::int from personal.personal_tag_assignments where principal_id = $1::uuid) as tag_assignments, ' +
     '(select count(*)::int from personal.personal_data_grants where principal_id = $1::uuid) as grants, ' +
-    '(select count(*)::int from personal.personal_data_grant_events where principal_id = $1::uuid) as grant_events',
+    '(select count(*)::int from personal.personal_data_grant_events where principal_id = $1::uuid) as grant_events, ' +
+    '(select count(*)::int from personal.interest_topics where principal_id = $1::uuid and deleted_at is null) as interest_topics, ' +
+    '(select count(*)::int from personal.interest_candidates where principal_id = $1::uuid) as interest_candidates, ' +
+    '(select count(*)::int from personal.interest_relations where principal_id = $1::uuid and deleted_at is null) as interest_relations, ' +
+    '(select count(*)::int from personal.resume_items where principal_id = $1::uuid and deleted_at is null) as resume_items, ' +
+    '(select count(*)::int from personal.journeys where principal_id = $1::uuid and deleted_at is null) as journeys, ' +
+    '(select count(*)::int from personal.domain_events where principal_id = $1::uuid) as domain_events',
     [principalId],
   );
   const row = rows[0] ?? {};
@@ -175,6 +181,12 @@ async function countExportable(client, principalId) {
     tagAssignments: Number(row.tag_assignments ?? 0),
     grants: Number(row.grants ?? 0),
     grantEvents: Number(row.grant_events ?? 0),
+    interestTopics: Number(row.interest_topics ?? 0),
+    interestCandidates: Number(row.interest_candidates ?? 0),
+    interestRelations: Number(row.interest_relations ?? 0),
+    resumeItems: Number(row.resume_items ?? 0),
+    journeys: Number(row.journeys ?? 0),
+    domainEvents: Number(row.domain_events ?? 0),
   };
 }
 
@@ -441,6 +453,131 @@ async function loadExportData(client, categories, principalId) {
     }));
   }
 
+  if (selected.has('personal_experience')) {
+    const { rows: topicRows } = await client.query(
+      'select interest_topic_id::text as id, title, description, topic_status, expressions, evidence_refs, ' +
+      'row_version::text as row_version, created_at::text as created_at, updated_at::text as updated_at ' +
+      'from personal.interest_topics where principal_id = $1::uuid and deleted_at is null ' +
+      'order by created_at asc, interest_topic_id asc',
+      [principalId],
+    );
+    const { rows: candidateRows } = await client.query(
+      'select interest_candidate_id::text as id, proposed_title, explanation, evidence_refs, candidate_source, ' +
+      'candidate_status, created_by_actor_ref, accepted_topic_id::text as accepted_topic_id, ' +
+      'candidate_version::text as candidate_version, created_at::text as created_at, ' +
+      'updated_at::text as updated_at, decided_at::text as decided_at ' +
+      'from personal.interest_candidates where principal_id = $1::uuid order by created_at asc, interest_candidate_id asc',
+      [principalId],
+    );
+    const { rows: relationRows } = await client.query(
+      'select interest_relation_id::text as id, from_topic_id::text as from_topic_id, to_topic_id::text as to_topic_id, ' +
+      'relation_type, relation_note, evidence_refs, row_version::text as row_version, ' +
+      'created_at::text as created_at, updated_at::text as updated_at ' +
+      'from personal.interest_relations where principal_id = $1::uuid and deleted_at is null ' +
+      'order by created_at asc, interest_relation_id asc',
+      [principalId],
+    );
+    const { rows: resumeRows } = await client.query(
+      'select resume_item_id::text as id, source_surface, source_type, source_id, source_revision, checkpoint_ref, ' +
+      'focus_ref, recovery_summary, next_step, return_anchor, resume_status, last_recovered_at::text as last_recovered_at, ' +
+      'row_version::text as row_version, created_at::text as created_at, updated_at::text as updated_at ' +
+      'from personal.resume_items where principal_id = $1::uuid and deleted_at is null ' +
+      'order by created_at asc, resume_item_id asc',
+      [principalId],
+    );
+    const { rows: journeyRows } = await client.query(
+      'select journey_id::text as id, title, goal, description, journey_status, journey_state, ' +
+      'row_version::text as row_version, created_at::text as created_at, updated_at::text as updated_at ' +
+      'from personal.journeys where principal_id = $1::uuid and deleted_at is null ' +
+      'order by created_at asc, journey_id asc',
+      [principalId],
+    );
+    const { rows: eventRows } = await client.query(
+      'select domain_event_id::text as id, aggregate_type, aggregate_id::text as aggregate_id, ' +
+      'aggregate_version::text as aggregate_version, event_type, actor_type, actor_ref, event_refs, ' +
+      'occurred_at::text as occurred_at from personal.domain_events ' +
+      'where principal_id = $1::uuid order by occurred_at asc, domain_event_id asc',
+      [principalId],
+    );
+    data.personalExperience = {
+      interestTopics: topicRows.map((row) => ({
+        id: row.id,
+        title: row.title,
+        description: row.description ?? null,
+        topicStatus: row.topic_status,
+        expressions: parseJson(row.expressions) ?? [],
+        evidenceRefs: parseJson(row.evidence_refs) ?? [],
+        rowVersion: Number(row.row_version),
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+      })),
+      interestCandidates: candidateRows.map((row) => ({
+        id: row.id,
+        proposedTitle: row.proposed_title,
+        explanation: row.explanation,
+        evidenceRefs: parseJson(row.evidence_refs) ?? [],
+        candidateSource: row.candidate_source,
+        candidateStatus: row.candidate_status,
+        createdByActorRef: row.created_by_actor_ref,
+        acceptedTopicId: row.accepted_topic_id ?? null,
+        candidateVersion: Number(row.candidate_version),
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+        decidedAt: row.decided_at ?? null,
+      })),
+      interestRelations: relationRows.map((row) => ({
+        id: row.id,
+        fromTopicId: row.from_topic_id,
+        toTopicId: row.to_topic_id,
+        relationType: row.relation_type,
+        relationNote: row.relation_note ?? null,
+        evidenceRefs: parseJson(row.evidence_refs) ?? [],
+        rowVersion: Number(row.row_version),
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+      })),
+      resumeItems: resumeRows.map((row) => ({
+        id: row.id,
+        sourceSurface: row.source_surface,
+        sourceType: row.source_type,
+        sourceId: row.source_id,
+        sourceRevision: row.source_revision,
+        checkpointRef: parseJson(row.checkpoint_ref) ?? {},
+        focusRef: parseJson(row.focus_ref) ?? null,
+        recoverySummary: row.recovery_summary,
+        nextStep: row.next_step ?? null,
+        returnAnchor: parseJson(row.return_anchor) ?? {},
+        resumeStatus: row.resume_status,
+        lastRecoveredAt: row.last_recovered_at ?? null,
+        rowVersion: Number(row.row_version),
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+      })),
+      journeys: journeyRows.map((row) => ({
+        id: row.id,
+        title: row.title,
+        goal: row.goal ?? null,
+        description: row.description ?? null,
+        journeyStatus: row.journey_status,
+        journeyState: parseJson(row.journey_state) ?? null,
+        rowVersion: Number(row.row_version),
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+      })),
+      domainEvents: eventRows.map((row) => ({
+        id: row.id,
+        aggregateType: row.aggregate_type,
+        aggregateId: row.aggregate_id,
+        aggregateVersion: Number(row.aggregate_version),
+        eventType: row.event_type,
+        actorType: row.actor_type,
+        actorRef: row.actor_ref,
+        eventRefs: parseJson(row.event_refs) ?? [],
+        occurredAt: row.occurred_at,
+      })),
+    };
+  }
+
   return data;
 }
 
@@ -520,6 +657,17 @@ export function createPersonalExportRepository(pool, options = {}) {
         detail = { grants: counts.grants, events: counts.grantEvents };
       } else if (category.key === 'source_references') {
         itemCount = refCount;
+      } else if (category.key === 'personal_experience') {
+        itemCount = counts.interestTopics + counts.interestCandidates + counts.interestRelations
+          + counts.resumeItems + counts.journeys + counts.domainEvents;
+        detail = {
+          interestTopics: counts.interestTopics,
+          interestCandidates: counts.interestCandidates,
+          interestRelations: counts.interestRelations,
+          resumeItems: counts.resumeItems,
+          journeys: counts.journeys,
+          domainEvents: counts.domainEvents,
+        };
       }
       return { ...category, formats: [...category.formats], itemCount, detail };
     });

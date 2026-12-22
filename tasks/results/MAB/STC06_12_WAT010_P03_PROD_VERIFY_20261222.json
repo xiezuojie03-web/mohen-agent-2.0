@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-22T13:32:11.364Z",
+  "work": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+  "revision": "98030499-0a89-4176-b0a2-091b815543a8",
+  "checks": {
+    "login": {
+      "status": 200,
+      "url": "https://mohen-agent-2-0.vercel.app/login",
+      "cookies": [
+        "mohen_role"
+      ]
+    },
+    "beforeClickActive": "01\n先把四条钉牢\n导演时码 00:00",
+    "afterManualClick": "01\n先把四条钉牢\n导演时码 00:00",
+    "restoreGetStatus": 200,
+    "restoreBody": {
+      "ok": true,
+      "playhead": 0,
+      "playhead_unit": "CHAPTER_INDEX"
+    },
+    "afterLateRestoreActive": "03\n不写桥网关系的原因\n导演时码 00:23",
+    "manualKept": true,
+    "manualNoticeShown": true,
+    "falseRestoreNotice": false,
+    "savedAfterManual": {
+      "ok": true,
+      "playhead": 2,
+      "row_version": 13
+    },
+    "delayedGets": 2,
+    "exportPreview": {
+      "status": 200,
+      "ok": true,
+      "categoryFound": true,
+      "itemCount": 0,
+      "detail": {
+        "interestTopics": 0,
+        "interestCandidates": 0,
+        "interestRelations": 0,
+        "resumeItems": 0,
+        "journeys": 0,
+        "domainEvents": 0
+      },
+      "defaultCategoriesIncludes": true
+    },
+    "deletionPreview": {
+      "status": 200,
+      "ok": true,
+      "p03": {
+        "interestTopics": 0,
+        "interestCandidates": 0,
+        "interestRelations": 0,
+        "resumeItems": 0,
+        "journeys": 0,
+        "domainEvents": 0
+      },
+      "digest": "c2d7c3122bdf6040",
+      "skippedCategories": []
+    }
+  },
+  "httpErrors": [
+    {
+      "m": "GET",
+      "path": "/api/personal/preferences",
+      "s": 401
+    }
+  ],
+  "verdict": true
+}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { PublishedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import { WATCH_ENTRY_FROM_LABELS, type WatchEntry } from "../../lib/watch-entry";
-import { WATCH_PROGRESS_DEFAULT_SCOPE, buildWatchProgressPayload, resolveRestoredChapter } from "../../lib/watch-progress";
+import { WATCH_PROGRESS_DEFAULT_SCOPE, buildWatchProgressPayload, decideWatchRestore, resolveRestoredChapter } from "../../lib/watch-progress";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
 import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import { isDemoMode, subscribeDemoSession } from "../lib/mohen/demo/demo-session";
@@ -106,6 +106,8 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
   const [entryContext, setEntryContext] = useState<{ from: string; returnAnchor: string | null } | null>(null);
   const entryConsumedRef = useRef(false);
   const chapterAppliedRef = useRef(false);
+  // WAT-010：用户已手动切章/翻页时，迟到的恢复响应不得覆盖当前章节。
+  const manualChapterRef = useRef(false);
   // API-081 观看进度：本人 + 精确作品修订 + 设备作用域；先恢复后保存，未经恢复完成不写回以免覆盖已存进度。
   const [progressState, setProgressState] = useState<"restoring" | "ready" | "guest" | "failed">("restoring");
   const [progressNotice, setProgressNotice] = useState("");
@@ -230,6 +232,7 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
     setCurrent(0);
     setPlaying(false);
     chapterAppliedRef.current = false;
+    manualChapterRef.current = false;
     setProgressNotice("");
   }, [selected?.work_id, selected?.revision_id]);
 
@@ -263,10 +266,12 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
         const json: unknown = await response.json();
         if (cancelled) return;
         const restored = resolveRestoredChapter(json, beats.length);
-        if (restored !== null && !hasEntryChapter) {
-          setCurrent(restored);
-          setProgressNotice(`已恢复上次观看进度：第 ${restored + 1} 章。`);
-        }
+        const decision = decideWatchRestore(restored, {
+          hasEntryChapter,
+          manuallySelected: manualChapterRef.current,
+        });
+        if (decision.applyChapter !== null) setCurrent(decision.applyChapter);
+        if (decision.notice) setProgressNotice(decision.notice);
         setProgressState("ready");
         progressHydratedRef.current = key;
       })
@@ -338,10 +343,12 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
     await revalidate(w);
   }
   async function goTo(i: number) {
+    manualChapterRef.current = true;
     setPlaying(false);
     if (i >= 0 && i < beats.length && await revalidate()) setCurrent(i);
   }
   async function togglePlay() {
+    manualChapterRef.current = true;
     if (playing) { setPlaying(false); return; }
     if (beats.length === 0 || !await revalidate()) return;
     if (current >= beats.length - 1 && !playing) setCurrent(0);

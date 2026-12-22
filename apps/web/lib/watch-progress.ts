@@ -147,6 +147,30 @@ export function resolveRestoredChapter(payload: unknown, beatCount: number): num
   return index;
 }
 
+// WAT-010：恢复响应可能晚于用户手动切章（首屏需核验身份/资格），
+// 用户已主动选择章节时保留当前章节，不用较早保存的进度覆盖，并如实提示。
+export interface WatchRestoreDecision {
+  applyChapter: number | null;
+  notice: string | null;
+  skippedManual: boolean;
+}
+
+export function decideWatchRestore(
+  restored: number | null,
+  options: { hasEntryChapter?: boolean; manuallySelected?: boolean } = {},
+): WatchRestoreDecision {
+  if (options.hasEntryChapter) return { applyChapter: null, notice: null, skippedManual: false };
+  if (restored === null) return { applyChapter: null, notice: null, skippedManual: false };
+  if (options.manuallySelected) {
+    return {
+      applyChapter: null,
+      notice: `已保留你刚选择的章节，未用上次观看进度（第 ${restored + 1} 章）覆盖。`,
+      skippedManual: true,
+    };
+  }
+  return { applyChapter: restored, notice: `已恢复上次观看进度：第 ${restored + 1} 章。`, skippedManual: false };
+}
+
 /** 构造保存请求体：仅发送精确修订、章节序号与设备作用域，不发送任何 Owner 字段。 */
 export function buildWatchProgressPayload(
   workId: string,

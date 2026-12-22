@@ -29,7 +29,7 @@ const ITEM_CATEGORY = Object.freeze({
   ACTION_NOTE: 'ACTION_NOTES',
   TAG: 'TAGS',
 });
-const CONTENT_HOLD_SCOPES = ['SAVES', 'COLLECTIONS', 'ACTION_NOTES', 'TAGS', 'PREFERENCES'];
+const CONTENT_HOLD_SCOPES = ['SAVES', 'COLLECTIONS', 'ACTION_NOTES', 'TAGS', 'PREFERENCES', 'EXPERIENCE'];
 
 const DELETION_COLUMNS =
   'deletion_id::text as deletion_id, scope, target_type, target_id::text as target_id, status, ' +
@@ -85,6 +85,8 @@ function zeroBreakdown() {
   return {
     saves: 0, collections: 0, collectionItems: 0, actionNotes: 0, tags: 0, tagAssignments: 0,
     preferenceCurrent: 0, preferenceEvents: 0,
+    interestTopics: 0, interestCandidates: 0, interestRelations: 0,
+    resumeItems: 0, journeys: 0, domainEvents: 0,
   };
 }
 
@@ -333,7 +335,13 @@ async function buildPreviewInTx(client, principalId, input, options = {}) {
       '(select count(*)::int from personal.personal_tags where principal_id = $1::uuid) as tags, ' +
       '(select count(*)::int from personal.personal_tag_assignments where principal_id = $1::uuid) as tag_assignments, ' +
       '(select count(*)::int from personal.account_preferences where principal_id = $1::uuid) as preference_current, ' +
-      '(select count(*)::int from personal.preference_change_events where principal_id = $1::uuid) as preference_events',
+      '(select count(*)::int from personal.preference_change_events where principal_id = $1::uuid) as preference_events, ' +
+      '(select count(*)::int from personal.interest_topics where principal_id = $1::uuid) as interest_topics, ' +
+      '(select count(*)::int from personal.interest_candidates where principal_id = $1::uuid) as interest_candidates, ' +
+      '(select count(*)::int from personal.interest_relations where principal_id = $1::uuid) as interest_relations, ' +
+      '(select count(*)::int from personal.resume_items where principal_id = $1::uuid) as resume_items, ' +
+      '(select count(*)::int from personal.journeys where principal_id = $1::uuid) as journeys, ' +
+      '(select count(*)::int from personal.domain_events where principal_id = $1::uuid) as domain_events',
       [principalId],
     );
     const row = rows[0] ?? {};
@@ -346,6 +354,12 @@ async function buildPreviewInTx(client, principalId, input, options = {}) {
       tagAssignments: Number(row.tag_assignments ?? 0),
       preferenceCurrent: Number(row.preference_current ?? 0),
       preferenceEvents: Number(row.preference_events ?? 0),
+      interestTopics: Number(row.interest_topics ?? 0),
+      interestCandidates: Number(row.interest_candidates ?? 0),
+      interestRelations: Number(row.interest_relations ?? 0),
+      resumeItems: Number(row.resume_items ?? 0),
+      journeys: Number(row.journeys ?? 0),
+      domainEvents: Number(row.domain_events ?? 0),
     };
   }
 

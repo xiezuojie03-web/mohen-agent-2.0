@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "应用迁移 20261222170000 到隔离库 mohen_dev_test（可重入）",
+      "pass": true
+    },
+    {
+      "name": "导出预览：personal_experience 计入 QA 六表数量（不含 PEER）",
+      "pass": true
+    },
+    {
+      "name": "导出生成：ZIP 含 P-03 六类文件且仅本人数据",
+      "pass": true
+    },
+    {
+      "name": "domain_events 只追加：owner 直接 UPDATE 仍拒绝 APPEND_ONLY_EVENT",
+      "pass": true
+    },
+    {
+      "name": "删除预览：PERSONAL_SPACE 统计 P-03 六表",
+      "pass": true
+    },
+    {
+      "name": "EXPERIENCE 分类保留持有：不跳过时拒绝，跳过时为 PARTIAL 并暂留 P-03 行",
+      "pass": true
+    },
+    {
+      "name": "解除持有后 PERSONAL_SPACE 删除：P-03 六表仅清本人，PEER 行完整保留",
+      "pass": true
+    },
+    {
+      "name": "Runtime 仍无 P-03 表 / domain_events DELETE 权限（越权拒绝）",
+      "pass": true
+    }
+  ]
+}

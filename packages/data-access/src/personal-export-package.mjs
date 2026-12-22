@@ -66,6 +66,12 @@ export const PERSONAL_EXPORT_CATEGORIES = Object.freeze([
     description: '你的 Personal 记录所引用的来源业务对象修订标识与最小摘要；不复制 Studio/EXP/WATCH/Knowledge/World 原件。',
     formats: Object.freeze(['json']),
   }),
+  Object.freeze({
+    key: 'personal_experience',
+    label: '个人体验：兴趣脉络、继续体验索引与旅程',
+    description: '你本人确认的兴趣主题/候选/关系、继续体验 Resume 索引、个人旅程与领域事件（P-03）；只含你名下的 Personal 自有记录。',
+    formats: Object.freeze(['json']),
+  }),
 ]);
 
 export const PERSONAL_EXPORT_CATEGORY_KEYS = Object.freeze(PERSONAL_EXPORT_CATEGORIES.map((item) => item.key));
@@ -282,6 +288,17 @@ function categoryEntries(category, data, context) {
       note: '仅输出 TypedRef@Revision 与引用来源类别；不复制 Studio/EXP/WATCH/Knowledge/World 源资产原件。',
       references: context.sourceReferences,
     }));
+  } else if (category === 'personal_experience') {
+    const experience = data.personalExperience ?? {};
+    add('personal_experience/interest-topics.json', jsonFile({ topics: experience.interestTopics ?? [] }));
+    add('personal_experience/interest-candidates.json', jsonFile({ candidates: experience.interestCandidates ?? [] }));
+    add('personal_experience/interest-relations.json', jsonFile({ relations: experience.interestRelations ?? [] }));
+    add('personal_experience/resume-items.json', jsonFile({ resumeItems: experience.resumeItems ?? [] }));
+    add('personal_experience/journeys.json', jsonFile({ journeys: experience.journeys ?? [] }));
+    add('personal_experience/domain-events.json', jsonFile({
+      note: 'P-03 领域事件为本人 Personal 域事件日志；不替代授权事件或生产执行回执。',
+      domainEvents: experience.domainEvents ?? [],
+    }));
   }
   return files;
 }
@@ -296,6 +313,15 @@ function itemCountOf(category, data, context) {
     case 'tags': return data.tags?.length ?? 0;
     case 'grants': return (data.grants?.length ?? 0) + (data.grantEvents?.length ?? 0);
     case 'source_references': return context.sourceReferences.length;
+    case 'personal_experience': {
+      const experience = data.personalExperience ?? {};
+      return (experience.interestTopics?.length ?? 0)
+        + (experience.interestCandidates?.length ?? 0)
+        + (experience.interestRelations?.length ?? 0)
+        + (experience.resumeItems?.length ?? 0)
+        + (experience.journeys?.length ?? 0)
+        + (experience.domainEvents?.length ?? 0);
+    }
     default: return 0;
   }
 }

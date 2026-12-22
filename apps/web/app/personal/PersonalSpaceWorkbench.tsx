@@ -1959,7 +1959,10 @@ function LiveDeletionManager({ live }: { live: LivePersonalData }) {
             预计清理 Personal 自有数据：收藏 {preview.estimatedDeletions.saves ?? 0}、专题集 {preview.estimatedDeletions.collections ?? 0}、
             专题集条目 {preview.estimatedDeletions.collectionItems ?? 0}、研究记录 {preview.estimatedDeletions.actionNotes ?? 0}、
             标签 {preview.estimatedDeletions.tags ?? 0}、标签关联 {preview.estimatedDeletions.tagAssignments ?? 0}、
-            账号偏好 {preview.estimatedDeletions.preferenceCurrent ?? 0}、偏好变更 {preview.estimatedDeletions.preferenceEvents ?? 0}。
+            账号偏好 {preview.estimatedDeletions.preferenceCurrent ?? 0}、偏好变更 {preview.estimatedDeletions.preferenceEvents ?? 0}、
+            兴趣主题 {preview.estimatedDeletions.interestTopics ?? 0}、兴趣候选 {preview.estimatedDeletions.interestCandidates ?? 0}、
+            兴趣关系 {preview.estimatedDeletions.interestRelations ?? 0}、继续体验索引 {preview.estimatedDeletions.resumeItems ?? 0}、
+            个人旅程 {preview.estimatedDeletions.journeys ?? 0}、领域事件 {preview.estimatedDeletions.domainEvents ?? 0}。
           </p>
           <p className="personal__empty-note">
             将撤销未终结授权：{preview.willProcess.grantsToRevoke.length} 条
