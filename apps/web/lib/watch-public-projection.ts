@@ -83,13 +83,41 @@ export function readerProvenanceRef(raw: string): string | null {
   return segments.join(" · ");
 }
 
+/**
+ * 面向读者的正文（标题/旁白/画面说明）内嵌的「（出处：…）」著录：
+ * 出处部分可读时替换为清洗后的读者来源；仅有内部标识时整段移除，
+ * 再把残留的命名空间 ID / UUID / 内部文件名清零，绝不把内部编号当成品。
+ */
+export function scrubEmbeddedProvenance(text: string): string {
+  if (typeof text !== "string") return "";
+  let value = text;
+  const replaceSource = (match: string, inner: string): string => {
+    const cleaned = readerProvenanceRef(`（出处：${inner}）`);
+    return cleaned ? `（出处：${cleaned}）` : "";
+  };
+  value = value
+    .replace(/（出处：([\s\S]*?)）/g, replaceSource)
+    .replace(/\(出处：([\s\S]*?)\)/g, replaceSource);
+  value = value
+    .replace(UUID_PATTERN, " ")
+    .replace(NAMESPACED_ID, " ")
+    .replace(FILE_NAME, " ")
+    .replace(REVISION_AT, " ");
+  return value
+    .replace(/[ \t]+/g, " ")
+    .replace(/[ \t]+（/g, "（")
+    .replace(/（\s*）/g, "")
+    .replace(/[ \t]+([，。；：、])/g, "$1")
+    .trim();
+}
+
 function projectBeat(raw: unknown): Record<string, unknown> | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const beat = raw as Record<string, unknown>;
   const out: Record<string, unknown> = {};
-  if (typeof beat.title === "string") out.title = beat.title;
-  if (typeof beat.narration === "string") out.narration = beat.narration;
-  if (typeof beat.visual === "string") out.visual = beat.visual;
+  if (typeof beat.title === "string") out.title = scrubEmbeddedProvenance(beat.title);
+  if (typeof beat.narration === "string") out.narration = scrubEmbeddedProvenance(beat.narration);
+  if (typeof beat.visual === "string") out.visual = scrubEmbeddedProvenance(beat.visual);
   if (typeof beat.directorTimecodeMs === "number" && Number.isFinite(beat.directorTimecodeMs)) {
     out.directorTimecodeMs = beat.directorTimecodeMs;
   }
@@ -163,4 +191,27 @@ export function projectWatchPublicContent(contentJson: string): string {
     if (media.length > 0) out.media = media;
   }
   return JSON.stringify(out);
+}
+
+/**
+ * 公开 WATCH 的 `studio_beats` 投影：该列是 studio.work_revisions.beats 原文，
+ * 目录/详情接口若原样透传会带出内部出处（私有原件文件名/read unit/UUID 等）。
+ * 与 content.beats 同口径白名单输出；非 JSON 数组按 null 返回（不原样透传）。
+ */
+export function projectWatchPublicStudioBeats(raw: string | null | undefined): string | null {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  let list: unknown[] | null = null;
+  if (Array.isArray(parsed)) list = parsed;
+  else if (parsed && typeof parsed === "object" && Array.isArray((parsed as Record<string, unknown>).beats)) {
+    list = (parsed as Record<string, unknown>).beats as unknown[];
+  }
+  if (!list) return null;
+  const beats = list.map(projectBeat).filter((beat): beat is Record<string, unknown> => beat !== null);
+  return JSON.stringify(beats);
 }

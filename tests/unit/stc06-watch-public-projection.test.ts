@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   projectWatchPublicContent,
+  projectWatchPublicStudioBeats,
   readerProvenanceRef,
+  scrubEmbeddedProvenance,
 } from "../../apps/web/lib/watch-public-projection";
 import { studioContentForWatch } from "../../apps/web/lib/watch-studio-content";
 
@@ -119,5 +121,46 @@ describe("projectWatchPublicContent（公开内容白名单）", () => {
     expect(projected).not.toMatch(/read_unit|frames|material_refs/);
     const parsed = JSON.parse(projected) as { beats: Array<{ provenanceRefs?: string[] }> };
     expect(parsed.beats[0].provenanceRefs).toEqual(["卷十一田赋门低田科则条（清康熙刻本）"]);
+  });
+
+  // STC-06 2026-12-22：生产复验发现 /api/public/works 目录/详情把 studio_beats 原文
+  // 与正文内嵌「（出处：…）」内部著录原样透传；以下锁定修复后的公开投影口径。
+  it("正文内嵌内部出处置录被清除，读者可读出处保留清洗后文本", () => {
+    expect(
+      scrubEmbeddedProvenance("金泽镇位于县境西南部。（出处：私有原件证据候选 · shl-dmz-b6f030537b16.json.txt · Private original 9319780f-c4d4-4db4-85e4-3c8626eb11e9 / read unit b2dfc424-5ad5-4dc0-3af5-e6d66513fb24 / evidence 07）")
+    ).toBe("金泽镇位于县境西南部。");
+    expect(scrubEmbeddedProvenance("低田均科。（出处：光绪《青浦县志》 · evidence:123e4567-e89b-42d3-a456-426614174000）"))
+      .toBe("低田均科。（出处：光绪《青浦县志》）");
+    expect(scrubEmbeddedProvenance("普通旁白，无内部标识。")).toBe("普通旁白，无内部标识。");
+  });
+
+  it("studio_beats 经白名单投影：内部键/内部标识清零，仅保留读者字段", () => {
+    const rawStudioBeats = JSON.stringify([
+      {
+        title: "先把四条钉牢",
+        visual: "航拍画面",
+        narration: "金泽镇位于县境西南部。（出处：Private original 9319780f-c4d4-4db4-85e4-3c8626eb11e9 / read unit b2dfc424-5ad5-4dc0-3af5-e6d66513fb24）",
+        provenanceRefs: [
+          "私有原件证据候选 · shl-dmz-b6f030537b16.json.txt · Private original 9319780f-c4d4-4db4-85e4-3c8626eb11e9 / read unit b2dfc424-5ad5-4dc0-3af5-e6d66513fb24",
+          "Studio project asset 8b4606ae-bf7c-441a-862f-578535de9885@7f0a1",
+          "光绪《青浦县志》 · read_unit:e065f45a",
+        ],
+        directorTimecodeMs: 0,
+        internal_only: "不应出现",
+      },
+    ]);
+    const projected = projectWatchPublicStudioBeats(rawStudioBeats);
+    expect(projected).not.toBeNull();
+    expect(projected).not.toMatch(/Private original|read unit|read_unit|Studio project asset|\.json\.txt|\.pdf|[0-9a-f]{8}-[0-9a-f]{4}-/i);
+    const parsed = JSON.parse(projected as string) as Array<Record<string, unknown>>;
+    expect(parsed[0]).toEqual({
+      title: "先把四条钉牢",
+      visual: "航拍画面",
+      narration: "金泽镇位于县境西南部。",
+      directorTimecodeMs: 0,
+      provenanceRefs: ["光绪《青浦县志》"],
+    });
+    expect(projectWatchPublicStudioBeats(null)).toBeNull();
+    expect(projectWatchPublicStudioBeats("not-json")).toBeNull();
   });
 });
