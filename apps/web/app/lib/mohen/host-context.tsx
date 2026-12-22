@@ -24,6 +24,14 @@ import { installDemoNetworkGuard, uninstallDemoNetworkGuard } from "./demo/demo-
 import { DEMO_MOHEN_SUGGESTIONS, DEMO_TYPED_REFS } from "./demo/demo-fixtures";
 import { isLiveUuid } from "./live-task";
 import {
+  defaultAccountPreferences,
+  parseAccountPreferencesPayload,
+  resolveEffectivePreferences,
+  type AccountPreferences,
+  type EffectivePreferences,
+  type PreferenceOverride,
+} from "./preferences";
+import {
   getLiveHostTaskStore,
   type LiveTaskPhase,
   type LiveTaskSnapshot,
@@ -127,6 +135,12 @@ export interface HostContextValue {
   muted: boolean;
   autoHint: boolean;
   hint: string | null;
+  // MOH-005/PD-03：账号级偏好真源（/api/personal/preferences）；muted/autoHint 是叠加当前工作面临时覆盖后的生效值。
+  accountPreferences: AccountPreferences;
+  accountPreferenceState: "LOADING" | "READY" | "DEFAULT_ONLY" | "DEMO";
+  preferenceOverride: PreferenceOverride | null;
+  preferenceScope: EffectivePreferences["scope"];
+  reloadAccountPreferences: () => void;
   openPanel: () => void;
   closePanel: () => void;
   toggleMuted: () => void;
@@ -170,8 +184,12 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<DemoSessionV1 | null>(() => readDemoSession());
   const [registryVersion, setRegistryVersion] = useState(0);
   const [open, setOpen] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const [autoHint, setAutoHint] = useState(true);
+  // MOH-005/PD-03：账号级偏好来自唯一真源（/api/personal/preferences）；局部切换只形成当前工作面临时覆盖。
+  const [accountPreferences, setAccountPreferences] = useState<AccountPreferences>(() => defaultAccountPreferences());
+  const [accountPreferenceState, setAccountPreferenceState] =
+    useState<HostContextValue["accountPreferenceState"]>("LOADING");
+  const [preferenceOverride, setPreferenceOverride] = useState<PreferenceOverride | null>(null);
+  const [preferenceReloadToken, setPreferenceReloadToken] = useState(0);
   const [hint, setHint] = useState<string | null>(null);
   const dismissedHintSurfaceRef = useRef<WorkfaceId | null>(null);
   const [taskSnapshot, setTaskSnapshot] = useState<ReturnType<DemoMohenAdapter["snapshot"]>>(null);
@@ -328,6 +346,60 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
 
   const isDemoMode = mode === "DEMO";
 
+  // MOH-005/PD-03：账号级偏好只能来自本人在 Personal 控制区的显式保存；Host 只读取消费，不写偏好。
+  useEffect(() => {
+    if (isDemoMode) {
+      setPreferenceOverride(null);
+      setAccountPreferenceState("DEMO");
+      return;
+    }
+    let cancelled = false;
+    setAccountPreferenceState("LOADING");
+    (async () => {
+      try {
+        const res = await fetch("/api/personal/preferences", { cache: "no-store", credentials: "same-origin" });
+        if (!res.ok) throw new Error("PREFERENCES_HTTP_ERROR");
+        const body = await res.json().catch(() => null);
+        const parsed = parseAccountPreferencesPayload(body);
+        if (!parsed) throw new Error("PREFERENCES_SHAPE_INVALID");
+        if (!cancelled) {
+          setAccountPreferences(parsed);
+          setAccountPreferenceState("READY");
+        }
+      } catch {
+        // 读取失败不伪装为已保存：回退既有产品默认配置并如实标记 DEFAULT_ONLY。
+        if (!cancelled) {
+          setAccountPreferences(defaultAccountPreferences());
+          setAccountPreferenceState("DEFAULT_ONLY");
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isDemoMode, preferenceReloadToken]);
+
+  // 本人在 Personal 控制区显式保存/恢复账号级偏好后，Host 重新读取唯一真源（只消费，不写）。
+  useEffect(() => {
+    if (isDemoMode || typeof window === "undefined") return;
+    const onPreferencesChanged = () => setPreferenceReloadToken((value) => value + 1);
+    window.addEventListener("mohen:account-preferences-changed", onPreferencesChanged);
+    return () => window.removeEventListener("mohen:account-preferences-changed", onPreferencesChanged);
+  }, [isDemoMode]);
+
+  // 离开工作面后临时覆盖失效，恢复账号级设置（不把临时值伪装成新的账号默认）。
+  useEffect(() => {
+    setPreferenceOverride(null);
+  }, [activeSurface]);
+
+  const effectivePreferences = useMemo<EffectivePreferences>(
+    () => resolveEffectivePreferences(accountPreferences, preferenceOverride, activeSurface),
+    [accountPreferences, preferenceOverride, activeSurface]
+  );
+  const muted = effectivePreferences.audioMuted;
+  const autoHint = effectivePreferences.proactiveHintsEnabled;
+  const reloadAccountPreferences = useCallback(() => setPreferenceReloadToken((value) => value + 1), []);
+
   // 条件轻提示（DEMO）：切换工作面且无任务时给出该工作面建议；用户忽略后不再提示该面。
   useEffect(() => {
     if (!isDemoMode || !activeSurface || taskSnapshot) {
@@ -406,8 +478,24 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
   const setDockWidth = useCallback((width: number) => {
     setDockWidthState(Math.min(520, Math.max(320, width)));
   }, []);
-  const toggleMuted = useCallback(() => setMuted((v) => !v), []);
-  const toggleAutoHint = useCallback(() => setAutoHint((v) => !v), []);
+  // MOH-005：Host 面板上的静音/自动提示只形成当前工作面临时覆盖，不回写账号级偏好；
+  // 关闭主动提示不阻断用户主动发起的对话/任务（submitUserInput 不受 autoHint/audioMuted 影响）。
+  const toggleMuted = useCallback(() => {
+    setPreferenceOverride((previous) => {
+      const base = previous && previous.surface === activeSurface ? previous : { surface: activeSurface };
+      const current = typeof base.audioMuted === "boolean" ? base.audioMuted : accountPreferences.audioMuted;
+      return { ...base, audioMuted: !current };
+    });
+  }, [activeSurface, accountPreferences.audioMuted]);
+  const toggleAutoHint = useCallback(() => {
+    setPreferenceOverride((previous) => {
+      const base = previous && previous.surface === activeSurface ? previous : { surface: activeSurface };
+      const current = typeof base.proactiveHintsEnabled === "boolean"
+        ? base.proactiveHintsEnabled
+        : accountPreferences.proactiveHintsEnabled;
+      return { ...base, proactiveHintsEnabled: !current };
+    });
+  }, [activeSurface, accountPreferences.proactiveHintsEnabled]);
   const dismissHint = useCallback(() => {
     setHint(null);
     if (activeSurface) dismissedHintSurfaceRef.current = activeSurface;
@@ -530,6 +618,11 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
       muted,
       autoHint,
       hint,
+      accountPreferences,
+      accountPreferenceState,
+      preferenceOverride,
+      preferenceScope: effectivePreferences.scope,
+      reloadAccountPreferences,
       openPanel,
       closePanel,
       toggleMuted,
@@ -558,7 +651,9 @@ export function MohenHostProvider({ children }: { children: ReactNode }) {
     }),
     [
       mode, connection, visibleState, holdReason, isDemoMode, liveSnapshot.error, liveSnapshot.phase,
-      adapters, activeSurface, activeContext, open, muted, autoHint, hint, openPanel, closePanel,
+      adapters, activeSurface, activeContext, open, muted, autoHint, hint,
+      accountPreferences, accountPreferenceState, preferenceOverride, effectivePreferences.scope, reloadAccountPreferences,
+      openPanel, closePanel,
       toggleMuted, toggleAutoHint, dismissHint, presentation, docked, dockedCapable, dockWidth,
       setPresentationMode, setDockWidth, messages, receipt, envelope, handoffTrail,
       pendingConfirmation, submitUserInput, confirmPendingAction, requestHandoff, returnToOrigin,

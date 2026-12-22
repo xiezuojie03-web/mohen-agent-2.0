@@ -91,8 +91,26 @@ interface LiveWorkOption {
   revision_no?: string;
   revision_id?: string | null;
 }
+// MOH-005 / PD-03：账号级偏好（唯一真源 /api/personal/preferences）。
+interface LivePreferenceRow {
+  audioMuted: boolean;
+  proactiveHintsEnabled: boolean;
+  promptTypes: { research_suggestion: boolean; general_proactive: boolean };
+  rowVersion: number;
+  source: "ACCOUNT_PERSISTED" | "ACCOUNT_DEFAULT";
+  updatedAt: string | null;
+}
+interface LivePreferenceEventRow {
+  eventId: string;
+  changeSource: "USER_EXPLICIT" | "USER_RESTORE";
+  rowVersion: number;
+  beforeState: Record<string, unknown> | null;
+  afterState: Record<string, unknown>;
+  restoredFromVersion: number | null;
+  changedAt: string;
+}
 
-// G1—G3 已真实接入的读取面：Principal / Save / Collection / ActionNote / Tag / Grant / 本人作品修订。
+// G1—G3 已真实接入的读取面：Principal / Save / Collection / ActionNote / Tag / Grant / 本人作品修订 / 账号偏好。
 // 兴趣、继续体验、旅程、导出仍无服务，保持诚实 HOLD，不由本地缓存冒充。
 interface LivePersonalData {
   state: "LOADING" | "READY" | "PARTIAL" | "ERROR";
@@ -103,6 +121,9 @@ interface LivePersonalData {
   tags: LiveTagRow[];
   grants: LiveGrantRow[];
   works: LiveWorkOption[];
+  preferences: LivePreferenceRow | null;
+  preferenceEvents: LivePreferenceEventRow[];
+  preferencePersisted: boolean;
   failures: string[];
 }
 
@@ -115,6 +136,9 @@ const EMPTY_LIVE_DATA: LivePersonalData = {
   tags: [],
   grants: [],
   works: [],
+  preferences: null,
+  preferenceEvents: [],
+  preferencePersisted: false,
   failures: [],
 };
 
@@ -152,6 +176,16 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     () => read("/api/personal/grants", (b) => (b.grants ?? []) as LiveGrantRow[], "grants"),
     // 免手填 UUID：读取本人作品与最新精确修订，供新建札记选择（与 Studio 列表同一真源）。
     () => read("/api/studio/works", (b) => (b.works ?? []) as LiveWorkOption[], "works"),
+    // MOH-005 账号级偏好真源（含最近变更事件）。
+    () => read(
+      "/api/personal/preferences",
+      (b) => ({
+        preferences: (b.preferences ?? null) as LivePreferenceRow | null,
+        events: (b.events ?? []) as LivePreferenceEventRow[],
+        persisted: b.persisted === true,
+      }),
+      "preferences",
+    ),
   ];
   // 每个请求在服务端要过「中间件会话校验＋路由会话校验＋仓储查询」三次数据库往返，
   // 而远端每实例连接上限为 2：页内再并发就会互相抢连接并把依赖失败显示成空数据。
@@ -159,7 +193,7 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
   const results: unknown[] = [];
   for (const task of tasks) results.push(await task());
 
-  const [principal, saves, collections, notes, tags, grants, works] = results as [
+  const [principal, saves, collections, notes, tags, grants, works, preferencesResult] = results as [
     LivePrincipalRow | null,
     LiveSaveRow[] | null,
     LiveCollectionRow[] | null,
@@ -167,10 +201,11 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     LiveTagRow[] | null,
     LiveGrantRow[] | null,
     LiveWorkOption[] | null,
+    { preferences: LivePreferenceRow | null; events: LivePreferenceEventRow[]; persisted: boolean } | null,
   ];
 
   const state: LivePersonalData["state"] =
-    failures.length === 0 ? "READY" : failures.length >= 7 ? "ERROR" : "PARTIAL";
+    failures.length === 0 ? "READY" : failures.length >= 8 ? "ERROR" : "PARTIAL";
 
   return {
     state,
@@ -181,6 +216,9 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     tags: tags ?? [],
     grants: grants ?? [],
     works: works ?? [],
+    preferences: preferencesResult?.preferences ?? null,
+    preferenceEvents: preferencesResult?.events ?? [],
+    preferencePersisted: preferencesResult?.persisted === true,
     failures,
   };
 }
@@ -391,7 +429,7 @@ function renderLiveZone(
   onRetry: () => void,
 ) {
   if (active === "overview") return <LiveOverview live={live} onGoZone={onGoZone} onRetry={onRetry} />;
-  if (active === "control") return <LiveControl identity={identity} identityState={identityState} live={live} />;
+  if (active === "control") return <LiveControl identity={identity} identityState={identityState} live={live} onRetry={onRetry} />;
   // 兴趣/继续/旅程：按 B3 §11.7.1 第4—6条交付 R4 结构，服务未接入处保持诚实 HOLD。
   if (active === "interest") return <LiveInterestPanel />;
   if (active === "continue") return <LiveResumePanel />;
@@ -932,14 +970,258 @@ function LiveDataPanel({
   );
 }
 
+// MOH-005 / PD-03：账号级偏好编辑器。唯一真源 /api/personal/preferences；
+// 只有用户显式保存才写入；无变化不递增版本；版本冲突不覆盖；变更记录可查看与恢复。
+function preferenceStateSummary(state: Record<string, unknown> | null | undefined): string {
+  if (!state) return "—";
+  const audio = state.audio_muted === true ? "静音开" : "静音关";
+  const hints = state.proactive_hints_enabled === true ? "主动提示开" : "主动提示关";
+  const promptTypes = (state.prompt_types ?? {}) as Record<string, unknown>;
+  const types = `研究建议${promptTypes.research_suggestion === false ? "关" : "开"} / 一般主动提示${promptTypes.general_proactive === false ? "关" : "开"}`;
+  return `${audio} · ${hints} · ${types}`;
+}
+
+function LivePreferencesManager({
+  preferences,
+  events,
+  persisted,
+  onChanged,
+}: {
+  preferences: LivePreferenceRow;
+  events: LivePreferenceEventRow[];
+  persisted: boolean;
+  onChanged: () => void;
+}) {
+  const [base, setBase] = useState<LivePreferenceRow>(preferences);
+  const [audioMuted, setAudioMuted] = useState(preferences.audioMuted);
+  const [hintsEnabled, setHintsEnabled] = useState(preferences.proactiveHintsEnabled);
+  const [researchSuggestions, setResearchSuggestions] = useState(preferences.promptTypes.research_suggestion);
+  const [generalProactive, setGeneralProactive] = useState(preferences.promptTypes.general_proactive);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  // 服务端版本推进（本页保存、其他设备修改后重读）时，以服务端值为准重置表单。
+  useEffect(() => {
+    if (preferences.rowVersion === base.rowVersion) return;
+    setBase(preferences);
+    setAudioMuted(preferences.audioMuted);
+    setHintsEnabled(preferences.proactiveHintsEnabled);
+    setResearchSuggestions(preferences.promptTypes.research_suggestion);
+    setGeneralProactive(preferences.promptTypes.general_proactive);
+  }, [preferences, base.rowVersion]);
+
+  const dirty =
+    audioMuted !== base.audioMuted
+    || hintsEnabled !== base.proactiveHintsEnabled
+    || researchSuggestions !== base.promptTypes.research_suggestion
+    || generalProactive !== base.promptTypes.general_proactive;
+
+  function newIdempotencyKey(): string | undefined {
+    return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : undefined;
+  }
+
+  function notifyHostPreferencesChanged() {
+    if (typeof window !== "undefined") window.dispatchEvent(new Event("mohen:account-preferences-changed"));
+  }
+
+  async function savePreferences() {
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch("/api/personal/preferences", {
+        method: "PUT",
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          expected_version: base.rowVersion,
+          audio_muted: audioMuted,
+          proactive_hints_enabled: hintsEnabled,
+          prompt_types: { research_suggestion: researchSuggestions, general_proactive: generalProactive },
+          idempotency_key: newIdempotencyKey(),
+        }),
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        ok?: boolean; reason?: string; changed?: boolean; preferences?: LivePreferenceRow;
+      };
+      if (!res.ok || body.ok !== true) {
+        if (body.reason === "VERSION_CONFLICT") {
+          setError("偏好未保存：账号偏好已在其他位置更新（版本冲突）。已重新读取最新版本，请确认后再保存。");
+          onChanged();
+        } else if (body.reason === "PREFERENCE_NOT_ALLOWED") {
+          setError("偏好未保存：任务、审批、安全与治理通知始终送达，不能通过偏好关闭。");
+        } else {
+          setError(`偏好未保存（${body.reason ?? `HTTP ${res.status}`}）`);
+        }
+        return;
+      }
+      if (body.preferences) {
+        const saved = body.preferences;
+        setBase(saved);
+        setAudioMuted(saved.audioMuted);
+        setHintsEnabled(saved.proactiveHintsEnabled);
+        setResearchSuggestions(saved.promptTypes.research_suggestion);
+        setGeneralProactive(saved.promptTypes.general_proactive);
+      }
+      if (body.changed === true) {
+        setNotice(`偏好已保存到账号（版本 ${body.preferences?.rowVersion ?? "?"}）。临时覆盖不会改变账号设置。`);
+      } else {
+        setNotice(`偏好没有变化，版本保持 ${body.preferences?.rowVersion ?? base.rowVersion}（未递增）。`);
+      }
+      notifyHostPreferencesChanged();
+      onChanged();
+    } catch {
+      setError("偏好未保存（网络错误）；账号级偏好没有被修改。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function restoreVersion(targetVersion: number) {
+    setBusy(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const res = await fetch("/api/personal/preferences/restore", {
+        method: "POST",
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          target_version: targetVersion,
+          expected_version: base.rowVersion,
+          idempotency_key: newIdempotencyKey(),
+        }),
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        ok?: boolean; reason?: string; changed?: boolean; preferences?: LivePreferenceRow;
+      };
+      if (!res.ok || body.ok !== true) {
+        if (body.reason === "VERSION_CONFLICT") {
+          setError("未恢复：账号偏好版本已变化，已重新读取最新版本。");
+          onChanged();
+        } else {
+          setError(`未恢复（${body.reason ?? `HTTP ${res.status}`}）`);
+        }
+        return;
+      }
+      if (body.preferences) {
+        const saved = body.preferences;
+        setBase(saved);
+        setAudioMuted(saved.audioMuted);
+        setHintsEnabled(saved.proactiveHintsEnabled);
+        setResearchSuggestions(saved.promptTypes.research_suggestion);
+        setGeneralProactive(saved.promptTypes.general_proactive);
+      }
+      if (body.changed === true) {
+        setNotice(`已恢复到版本 ${targetVersion} 的状态（新版本 ${body.preferences?.rowVersion ?? "?"}，恢复事件已记录）。`);
+      } else {
+        setNotice(`当前状态已与版本 ${targetVersion} 一致，未递增版本。`);
+      }
+      notifyHostPreferencesChanged();
+      onChanged();
+    } catch {
+      setError("未恢复（网络错误）；账号级偏好没有被修改。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="personal__access-form">
+      {notice && <p className="personal__access-ok" role="status">{notice}</p>}
+      {error && <p className="personal__access-err" role="alert">{error}</p>}
+      <p className="personal__empty-note" role="status">
+        {persisted
+          ? `账号级偏好已持久化（版本 ${base.rowVersion}）`
+          : "尚未保存到账号：当前展示既有产品默认配置（未持久化，不声称跨设备同步）"}
+        {base.updatedAt ? ` · 最近更新 ${new Date(base.updatedAt).toLocaleString("zh-CN")}` : ""}
+      </p>
+      <label className="personal__access-field">
+        <span>静音音频输出（audio_muted）—— 只控制声音，不关闭视觉提示</span>
+        <input
+          type="checkbox"
+          checked={audioMuted}
+          onChange={(e) => setAudioMuted(e.target.checked)}
+          aria-label="静音音频输出"
+        />
+      </label>
+      <label className="personal__access-field">
+        <span>允许主动轻提示（proactive_hints_enabled）—— 只控制墨痕主动发起的提示，不影响你主动发起的对话或任务</span>
+        <input
+          type="checkbox"
+          checked={hintsEnabled}
+          onChange={(e) => setHintsEnabled(e.target.checked)}
+          aria-label="允许主动轻提示"
+        />
+      </label>
+      <label className="personal__access-field">
+        <span>研究建议</span>
+        <input
+          type="checkbox"
+          checked={researchSuggestions}
+          onChange={(e) => setResearchSuggestions(e.target.checked)}
+          aria-label="研究建议"
+        />
+      </label>
+      <label className="personal__access-field">
+        <span>一般主动提示</span>
+        <input
+          type="checkbox"
+          checked={generalProactive}
+          onChange={(e) => setGeneralProactive(e.target.checked)}
+          aria-label="一般主动提示"
+        />
+      </label>
+      <p className="personal__empty-note">
+        始终送达（不可关闭）：任务通知、审批通知、安全 / 权限 / 治理通知。
+      </p>
+      <button type="button" className="personal__access-send" disabled={busy || !dirty} onClick={savePreferences}>
+        {busy ? "保存中…" : "保存账号偏好"}
+      </button>
+      <h3 className="personal__panel-sub">变更记录与恢复</h3>
+      {events.length === 0 ? (
+        <p className="personal__empty-note">还没有保存过账号级偏好；首次保存后会记录版本与来源。</p>
+      ) : (
+        <ul className="personal__note-list">
+          {events.map((event) => (
+            <li key={event.eventId} className="personal__note">
+              <span className="personal__note-body">
+                版本 {event.rowVersion} · {event.changeSource === "USER_RESTORE"
+                  ? `恢复自版本 ${event.restoredFromVersion ?? "?"}`
+                  : "用户修改"} · {preferenceStateSummary(event.afterState)}
+              </span>
+              <span className="personal__recent-meta">{new Date(event.changedAt).toLocaleString("zh-CN")}</span>
+              {event.rowVersion !== base.rowVersion && (
+                <button
+                  type="button"
+                  className="personal__link-btn"
+                  disabled={busy}
+                  onClick={() => restoreVersion(event.rowVersion)}
+                >
+                  恢复到此版本
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function LiveControl({
   identity,
   identityState,
   live,
+  onRetry,
 }: {
   identity: MeUser | null;
   identityState: "LOADING" | "READY" | "ERROR";
   live: LivePersonalData;
+  onRetry: () => void;
 }) {
   // 真实服务状态：只有 G1—G3 落地的能力标为已接通，其余继续诚实 HOLD。
   const connected = new Set<string>();
@@ -985,6 +1267,37 @@ function LiveControl({
             </dd>
           </div>
         </dl>
+      </section>
+
+      <section className="personal__control-section" aria-labelledby="personal-preferences-heading">
+        <h2 className="personal__panel-title" id="personal-preferences-heading">
+          偏好设置（账号级）
+        </h2>
+        <p className="personal__panel-desc">
+          MOH-005 / PD-03：静音只控制音频输出，不关闭视觉提示；主动提示只控制墨痕主动发起的轻提示，
+          不影响你主动发起的对话或任务。任务、审批、安全与治理通知始终送达，不能被普通静音或偏好关闭。
+          偏好只由你在这里显式保存，不根据点击、停留或浏览自动改变。
+        </p>
+        {live.failures.includes("preferences") ? (
+          <div className="personal__hold-block">
+            <span className="personal__status">读取失败 · 可重试</span>
+            <p className="personal__hold-note">
+              账号级偏好服务这次没有返回数据，不把它当作默认值，也不允许在未知版本上保存。
+              <button type="button" className="personal__link-btn" onClick={onRetry}>
+                重试读取
+              </button>
+            </p>
+          </div>
+        ) : live.state === "LOADING" || !live.preferences ? (
+          <p className="personal__empty-note">正在读取账号级偏好…</p>
+        ) : (
+          <LivePreferencesManager
+            preferences={live.preferences}
+            events={live.preferenceEvents}
+            persisted={live.preferencePersisted}
+            onChanged={onRetry}
+          />
+        )}
       </section>
 
       <section className="personal__control-section" aria-labelledby="personal-grants-heading">
@@ -1053,7 +1366,7 @@ function LiveControl({
         <h2 className="personal__panel-title" id="personal-services-heading">
           个人服务状态
         </h2>
-        <p className="personal__panel-desc">收藏、专题集、札记与标签已真实接通；兴趣、继续体验、旅程与导出仍标记 HOLD。</p>
+        <p className="personal__panel-desc">收藏、专题集、札记与标签已真实接通；账号级偏好（MOH-005 / PD-03）已接通真实服务；兴趣、继续体验、旅程与导出仍标记 HOLD。</p>
         <ul className="personal__services">
           {PERSONAL_SERVICES.map((service) => (
             <li key={service.key} className="personal__service">

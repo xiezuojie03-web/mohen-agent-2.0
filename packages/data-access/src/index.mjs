@@ -295,6 +295,14 @@ export {
   createPersonalObjectsRepository,
   PERSONAL_OBJECT_REASONS,
 } from './personal-objects-repository.mjs';
+// MOH-005/PD-03 账号级偏好（B3 §11.7.12）。
+export {
+  createPersonalPreferencesRepository,
+  PERSONAL_PREFERENCE_REASONS,
+  ACCOUNT_PREFERENCE_DEFAULTS,
+  ACCOUNT_PREFERENCE_MUTABLE_PROMPT_TYPES,
+  ACCOUNT_PREFERENCE_MANDATORY_PROMPT_TYPES,
+} from './personal-preferences-repository.mjs';
 export { createHistoricalSpaceEvidenceRepository, classifyHistoricalSpaceEvidence, summarizeHistoricalSpaceEvidence } from './historical-space-evidence-repository.mjs';
 export { getNodePgPool, getMachineGateSignerPool } from './node-pg-client.mjs';
 export { createGateAuthorityRepository } from './gate-authority-repository.mjs';

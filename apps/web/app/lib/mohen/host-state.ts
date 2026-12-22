@@ -56,13 +56,15 @@ export function createInitialHostState(): HostState {
  *   1. 用户主动展开 → OPEN（浮动）或 COLLABORATING（并列）。
  *   2. 有 TaskReceipt（Demo 模拟或 Live 真实研究回执）→ 按回执状态派生。
  *   3. Live 无任务 → QUIET（不伪造 RUNNING/COMPLETED）。
- *   4. Demo 轻提示 → HINT。
+ *   4. Demo 轻提示 → HINT（仅由主动提示开关 autoHint 控制；MOH-005/PD-03：静音只控制音频输出，
+ *      不关闭视觉提示）。
  */
 export function computeMohenVisibleState(input: {
   mode: "LIVE" | "DEMO";
   open: boolean;
   presentation: HostPresentation;
   taskState: TaskReceiptState | null;
+  /** 仅音频输出静音（MOH-005）；不影响视觉轻提示。 */
   muted: boolean;
   autoHint: boolean;
   hint: string | null;
@@ -72,6 +74,6 @@ export function computeMohenVisibleState(input: {
   }
   if (input.taskState) return visibleStateForReceipt(input.taskState);
   if (input.mode === "LIVE") return "QUIET";
-  if (!input.muted && input.autoHint && input.hint) return "HINT";
+  if (input.autoHint && input.hint) return "HINT";
   return "QUIET";
 }

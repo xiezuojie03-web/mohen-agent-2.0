@@ -46,9 +46,23 @@ describe("STC-06 Batch-10 WP-G6-02 概览/札记投影", () => {
     expect(code).toContain("查看全部");
   });
 
-  it("不新建 Profile/Preference 表或服务，MOH-005 不冒充持久化偏好", () => {
+  it("MOH-005 已按 PD-03 持久化到账号级真源，静音与主动提示分离且不冒充已有布局偏好", () => {
     const code = src("apps/web/app/personal/PersonalSpaceWorkbench.tsx");
+    // 不把账号认证字段冒充完整档案；账号级偏好走独立真源 /api/personal/preferences。
     expect(code).not.toMatch(/create.*personal_profile/i);
-    expect(code).not.toMatch(/audio_muted.*=.*true/);
+    expect(code).toContain("/api/personal/preferences");
+    expect(code).toContain("静音音频输出（audio_muted）");
+    expect(code).toContain("允许主动轻提示（proactive_hints_enabled）");
+    expect(code).toContain("只控制声音，不关闭视觉提示");
+    expect(code).toContain("任务通知、审批通知、安全 / 权限 / 治理通知。");
+    // 偏好不根据点击/停留/浏览自动写入。
+    expect(code).toContain("不根据点击、停留或浏览自动改变");
+    // 账号偏好不得由客户端写死为 true 的默认勾选。
+    expect(code).not.toMatch(/audio_muted\s*[:=]\s*true/);
+    const repo = src("packages/data-access/src/personal-preferences-repository.mjs");
+    expect(repo).toContain("personal.account_preferences");
+    expect(repo).toContain("personal.preference_change_events");
+    expect(repo).toContain("audioMuted: input.audioMuted === undefined ? base.audioMuted : input.audioMuted === true");
+    expect(repo).toContain("proactiveHintsEnabled: input.proactiveHintsEnabled === undefined");
   });
 });

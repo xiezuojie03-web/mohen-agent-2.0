@@ -447,6 +447,53 @@ export interface PersonalObjectsRepository {
 export declare function createPersonalObjectsRepository(pool: {connect: Function}): PersonalObjectsRepository;
 export declare const PERSONAL_OBJECT_REASONS: string[];
 
+export interface PersonalAccountPreferences {
+  audioMuted: boolean;
+  proactiveHintsEnabled: boolean;
+  promptTypes: { research_suggestion: boolean; general_proactive: boolean };
+  rowVersion: number;
+  source: 'ACCOUNT_PERSISTED' | 'ACCOUNT_DEFAULT';
+  updatedAt: string | null;
+}
+export interface PersonalPreferenceEvent {
+  eventId: string;
+  resourceType: string;
+  scope: 'ACCOUNT';
+  changeSource: 'USER_EXPLICIT' | 'USER_RESTORE';
+  rowVersion: number;
+  beforeState: Record<string, unknown> | null;
+  afterState: Record<string, unknown>;
+  restoredFromVersion: number | null;
+  changedAt: string;
+}
+export interface PersonalPreferencesRepository {
+  getPreferences(sessionToken: string): Promise<{ preferences: PersonalAccountPreferences; persisted: boolean }>;
+  listPreferenceEvents(sessionToken: string): Promise<PersonalPreferenceEvent[]>;
+  updatePreferences(sessionToken: string, input: {
+    expectedVersion: number;
+    audioMuted?: boolean;
+    proactiveHintsEnabled?: boolean;
+    promptTypes?: { research_suggestion?: boolean; general_proactive?: boolean };
+    idempotencyKey?: string | null;
+  }): Promise<{
+    preferences: PersonalAccountPreferences; changed: boolean; replayed: boolean; event: PersonalPreferenceEvent | null;
+  }>;
+  restorePreferenceVersion(sessionToken: string, input: {
+    targetVersion: number; expectedVersion: number; idempotencyKey?: string | null;
+  }): Promise<{
+    preferences: PersonalAccountPreferences; changed: boolean; replayed: boolean; event: PersonalPreferenceEvent | null;
+  }>;
+}
+export declare function createPersonalPreferencesRepository(pool: {connect: Function}): PersonalPreferencesRepository;
+export declare const PERSONAL_PREFERENCE_REASONS: string[];
+export declare const ACCOUNT_PREFERENCE_DEFAULTS: {
+  readonly audioMuted: boolean;
+  readonly proactiveHintsEnabled: boolean;
+  readonly promptTypes: { readonly research_suggestion: boolean; readonly general_proactive: boolean };
+};
+export declare const ACCOUNT_PREFERENCE_MUTABLE_PROMPT_TYPES: readonly string[];
+export declare const ACCOUNT_PREFERENCE_MANDATORY_PROMPT_TYPES: readonly string[];
+
 export interface HistoricalSpaceEvidenceResult {
   status: 'NO_SPATIAL_CLAIMS' | 'CLAIMS_PRESENT_UNVERIFIED';
   available: boolean;

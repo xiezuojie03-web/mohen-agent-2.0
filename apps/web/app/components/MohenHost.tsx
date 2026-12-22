@@ -139,20 +139,25 @@ export default function MohenHost() {
                   type="button"
                   className="mohen-host__mini-ctrl"
                   aria-pressed={host.muted}
-                  title="静音/恢复提示"
+                  title="临时静音音频（仅当前工作面会话，不改账号偏好；视觉提示不受影响）"
                   onClick={host.toggleMuted}
                 >
-                  {host.muted ? "恢复提示" : "静音"}
+                  {host.muted ? "恢复声音" : "静音"}
                 </button>
                 <button
                   type="button"
                   className="mohen-host__mini-ctrl"
                   aria-pressed={host.autoHint}
-                  title="开启/关闭自动轻提示"
+                  title="开启/关闭主动轻提示（仅当前工作面会话，不改账号偏好）"
                   onClick={host.toggleAutoHint}
                 >
                   自动提示
                 </button>
+                {host.preferenceScope === "SURFACE_OVERRIDE" && (
+                  <span className="mohen-host__meta" role="status" title="临时覆盖仅当前工作面会话有效，离开后恢复账号级偏好">
+                    临时覆盖
+                  </span>
+                )}
                 <button type="button" className="mohen-host__mini-ctrl" aria-label="收起面板" onClick={host.closePanel}>
                   收起
                 </button>

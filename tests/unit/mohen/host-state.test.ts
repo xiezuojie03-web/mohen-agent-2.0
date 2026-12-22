@@ -88,13 +88,19 @@ describe("STC-01-R host-state visible state", () => {
     );
   });
 
-  it("Demo hint only when not muted and autoHint enabled", () => {
+  it("Demo hint follows autoHint only; audio mute does not hide visual hints (MOH-005/PD-03)", () => {
     assert.equal(
       computeMohenVisibleState({ mode: "DEMO", open: false, presentation: "overlay", taskState: null, muted: false, autoHint: true, hint: "tip" }),
       "HINT"
     );
+    // 静音只控制音频输出，不关闭视觉提示（B3 §11.7.12 第3条）。
     assert.equal(
       computeMohenVisibleState({ mode: "DEMO", open: false, presentation: "overlay", taskState: null, muted: true, autoHint: true, hint: "tip" }),
+      "HINT"
+    );
+    // 主动提示关闭时才不显示自动轻提示。
+    assert.equal(
+      computeMohenVisibleState({ mode: "DEMO", open: false, presentation: "overlay", taskState: null, muted: false, autoHint: false, hint: "tip" }),
       "QUIET"
     );
   });
