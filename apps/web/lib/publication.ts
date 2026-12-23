@@ -624,11 +624,14 @@ export async function listSubmitted(): Promise<SubmittedWork[]> {
 
 /** 读某作品最新修订（用于审核详情） */
 export function getLatestRevision(workId: string) {
+  // Order by the qualified integer column, not the text alias `revision_no`:
+  // PostgreSQL resolves a bare ORDER BY name to the output alias, which would
+  // sort '9' > '15' lexicographically once a work has 10+ revisions.
   return queryRows(
-    `select revision_id::text as revision_id, title, description, status, content,
-            revision_no::text as revision_no, created_at::text as created_at
-     from publication.work_revisions where work_id = :'wid'
-     order by revision_no desc limit 1`,
+    `select r.revision_id::text as revision_id, r.title, r.description, r.status, r.content,
+            r.revision_no::text as revision_no, r.created_at::text as created_at
+     from publication.work_revisions r where r.work_id = :'wid'
+     order by r.revision_no desc limit 1`,
     { wid: workId }
   );
 }
