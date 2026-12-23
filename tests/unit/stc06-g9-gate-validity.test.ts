@@ -40,10 +40,12 @@ describe("STC-06 Batch-09 REV-G1G2-02-01 资格判定统一（内容绑定，不
 });
 
 describe("STC-06 Batch-09 WP-G1G2-02 其余动作级 HOLD 核证留证", () => {
-  it("gates/decisions Route 仍只接受 approved/rejected（CHANGES_REQUESTED 属 HOLD）", () => {
+  it("gates/decisions Route 接受 approved/changes_requested/rejected 并回读 decision_id（ADM-006 已接通正式链）", () => {
     const code = src("apps/web/app/api/governance/gates/decisions/route.ts");
-    expect(code).toContain("approved");
-    expect(code).toContain("rejected");
+    expect(code).toContain('"approved"');
+    expect(code).toContain('"changes_requested"');
+    expect(code).toContain('"rejected"');
+    expect(code).toContain("decision_id");
   });
 
   it("身份治理真源（OwnerReleaseConfirmation/Membership/Grant）未被本批新建", () => {

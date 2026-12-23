@@ -531,8 +531,17 @@ export async function listWatchEligible(): Promise<PublishedWork[]> {
 
 /** 读待作品 Reviewer 审核的submitted修订；已作approved/rejected决定的精确修订不得重复在待审队列展示。 */
 export interface DecidedWork extends SubmittedWork {
+  decision_id: string | null;
   decision: "APPROVED" | "CHANGES_REQUESTED" | "REJECTED";
   decision_at: string;
+  /** 已持久化的编辑裁决真源字段（不是页面本地输入）。 */
+  operator_id: string | null;
+  notes: string | null;
+  submission_snapshot_id: string | null;
+  submission_snapshot_hash: string | null;
+  submission_artifact_revision: string | null;
+  knowledge_gate_audit_id: string | null;
+  rights_gaps: string[];
   /** 发布指针当前是否正指向该修订（已发布 = 不再需要运营发布按钮）。 */
   published: boolean;
 }
@@ -545,7 +554,13 @@ export function listDecidedWorks() {
             d.work_id::text as work_id, d.revision_id::text as revision_id,
             r.title as title, r.revision_no::text as revision_no,
             ss.created_at::text as created_at, r.content::text as content,
-            d.decision as decision, d.created_at::text as decision_at,
+            d.decision_id::text as decision_id, d.decision as decision, d.created_at::text as decision_at,
+            d.operator_id as operator_id, d.notes as notes,
+            d.submission_snapshot_id::text as submission_snapshot_id,
+            ss.content_hash as submission_snapshot_hash,
+            ss.artifact_revision as submission_artifact_revision,
+            d.knowledge_gate_audit_id::text as knowledge_gate_audit_id,
+            coalesce(d.rights_gaps, '[]'::jsonb)::text as rights_gaps,
             exists (
               select 1 from publication.published_pointers p
                where p.work_id = d.work_id and p.studio_revision_id = d.revision_id
@@ -570,6 +585,19 @@ export function listDecidedWorks() {
             ? decision
             : "APPROVED",
         decision_at: String(r.decision_at),
+        decision_id: r.decision_id ? String(r.decision_id) : null,
+        operator_id: r.operator_id ? String(r.operator_id) : null,
+        notes: r.notes ? String(r.notes) : null,
+        submission_snapshot_id: r.submission_snapshot_id ? String(r.submission_snapshot_id) : null,
+        submission_snapshot_hash: r.submission_snapshot_hash ? String(r.submission_snapshot_hash) : null,
+        submission_artifact_revision: r.submission_artifact_revision ? String(r.submission_artifact_revision) : null,
+        knowledge_gate_audit_id: r.knowledge_gate_audit_id ? String(r.knowledge_gate_audit_id) : null,
+        rights_gaps: (() => {
+          try {
+            const parsed = JSON.parse(String(r.rights_gaps ?? "[]"));
+            return Array.isArray(parsed) ? parsed.map((g: unknown) => String(g)) : [];
+          } catch { return []; }
+        })(),
         // data-access 可能把 pg boolean 回成文本 "t"/"f"，必须归一成真布尔
         published: pub === true || pub === "t" || pub === "true",
       } as DecidedWork;

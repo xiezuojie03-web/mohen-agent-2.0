@@ -19,18 +19,19 @@ export async function verifyReviewer(token: string | undefined | null): Promise<
   return hasRole(token, "reviewer");
 }
 
-/** 独立 Reviewer 签核作品发布（approved / rejected），reviewer 传真实标识（邮箱/user_id）。 */
+/** 独立 Reviewer 签核作品发布（approved / changes_requested / rejected）。
+ *  reviewer 传真实标识（邮箱/user_id）；正式链返回可回读的 editorial_decision_id。 */
 export async function signWorkPublication(
   workId: string,
   revisionId: string | null,
-  decision: "approved" | "rejected",
+  decision: "approved" | "changes_requested" | "rejected",
   reviewer: string,
   note?: string
-): Promise<{ ok: boolean; reason?: string }> {
+): Promise<{ ok: boolean; reason?: string; decisionId?: string; formal?: boolean }> {
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   if (!uuid.test(workId)) return { ok: false, reason: "invalid_work_id" };
   if (!revisionId || !uuid.test(revisionId)) return { ok: false, reason: "revision_id_required" };
-  if (decision !== "approved" && decision !== "rejected")
+  if (decision !== "approved" && decision !== "changes_requested" && decision !== "rejected")
     return { ok: false, reason: "invalid_decision" };
   if (!reviewer || reviewer === "unknown-reviewer")
     return { ok: false, reason: "reviewer_identity_required" };
@@ -41,14 +42,23 @@ export async function signWorkPublication(
   // land an "approved" row and hide the work from the pending queue.
   const formal = await getFormalRevision(revisionId, workId);
   if (formal) {
-    const mapped = decision === "approved" ? "APPROVED" : "REJECTED";
+    const mapped = decision === "approved"
+      ? "APPROVED"
+      : decision === "changes_requested" ? "CHANGES_REQUESTED" : "REJECTED";
     const res = await formalDecide(workId, revisionId, mapped, reviewer, note ?? "");
     if (!res.ok) return { ok: false, reason: res.reason };
     // 正式链的编辑裁决就是作品级 Reviewer 决策；legacy 的
     // control.work_publication_decisions 只服务于 publication.work_revisions
     // submitted 行（纯 formal 修订在 legacy 表是 draft），再写会失败并
     // 掩盖已落库的编辑裁决。
-    return { ok: true };
+    return { ok: true, decisionId: res.decisionId, formal: true };
+  }
+
+  // Legacy decision table only constrains approved/rejected. CHANGES_REQUESTED
+  // is fail-closed here: never silently downgrade it into REJECTED, never alter
+  // the legacy schema; it requires a frozen formal submission snapshot.
+  if (decision === "changes_requested") {
+    return { ok: false, reason: "changes_requested_requires_formal_submission" };
   }
 
   // Atomic INSERT ... SELECT pins the decision to a currently submitted

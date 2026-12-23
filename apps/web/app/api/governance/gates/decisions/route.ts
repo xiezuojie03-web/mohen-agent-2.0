@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
   if (!validUuid(revision_id)) {
     return NextResponse.json({ ok: false, reason: "revision_id_required" }, { status: 400 });
   }
-  if (decision !== "approved" && decision !== "rejected") {
+  if (decision !== "approved" && decision !== "changes_requested" && decision !== "rejected") {
     return NextResponse.json({ ok: false, reason: "invalid_decision" }, { status: 400 });
   }
 
@@ -63,5 +63,8 @@ export async function POST(req: NextRequest) {
   if (!result.ok) {
     return NextResponse.json({ ok: false, reason: result.reason }, { status: 400 });
   }
-  return NextResponse.json({ ok: true, decision, reviewer }, { headers: { "cache-control": "no-store" } });
+  return NextResponse.json(
+    { ok: true, decision, reviewer, ...(result.decisionId ? { decision_id: result.decisionId } : {}) },
+    { headers: { "cache-control": "no-store" } }
+  );
 }

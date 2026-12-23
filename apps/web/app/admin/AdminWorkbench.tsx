@@ -220,6 +220,28 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   // A-02（B3 §11.6.3）：选中治理任务后展示对象身份、精确 Revision、权限依据与可执行动作。
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [decisionReason, setDecisionReason] = useState("");
+  // ADM-007：精确双 Revision 比较（只读，直读 Publication 正文真源）
+  const [compareWorkId, setCompareWorkId] = useState("");
+  const [compareBase, setCompareBase] = useState("");
+  const [compareTarget, setCompareTarget] = useState("");
+  const [compareResult, setCompareResult] = useState<{
+    source?: string;
+    work_id?: string;
+    base?: { revision_id: string; revision_no: string; title: string | null; content_hash: string | null; beat_count: number; qualification: string | null; depends_on_director_plan: string | null; rights_acknowledged: boolean | null };
+    target?: { revision_id: string; revision_no: string; title: string | null; content_hash: string | null; beat_count: number; qualification: string | null; depends_on_director_plan: string | null; rights_acknowledged: boolean | null };
+    diff?: {
+      title_changed: boolean;
+      content_hash_changed: boolean;
+      qualification_changed: boolean;
+      director_plan_changed: boolean;
+      beats: { added: number[]; removed: number[]; changed: number[]; unchanged_count: number };
+      provenance_refs: { base_only: string[]; target_only: string[]; identical: boolean };
+      media: { base_only: string[]; target_only: string[]; identical: boolean };
+      rights_acknowledged: { base: boolean | null; target: boolean | null; changed: boolean };
+    };
+  } | null>(null);
+  const [compareError, setCompareError] = useState<string | null>(null);
+  const [compareLoading, setCompareLoading] = useState(false);
   // 读取时间在挂载后写入，避免服务端/客户端时间不同造成水合不一致（HYD-01 同类缺陷）。
   const [queueReadAt, setQueueReadAt] = useState<string | null>(null);
   useEffect(() => {
@@ -488,21 +510,69 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
     setPending([]);
   }
 
-  async function decide(workId: string, revisionId: string, decision: "approved" | "rejected") {
+  async function decide(
+    workId: string,
+    revisionId: string,
+    decision: "approved" | "changes_requested" | "rejected",
+    note?: string
+  ) {
     setFeedback(null);
     const res = await apiFetch("/api/governance/gates/decisions", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ work_id: workId, revision_id: revisionId, decision }),
+      body: JSON.stringify({
+        work_id: workId,
+        revision_id: revisionId,
+        decision,
+        ...(note && note.trim() ? { note: note.trim() } : {}),
+      }),
     });
-    const json = (await res.json()) as { ok?: boolean; reason?: string };
+    const json = (await res.json()) as { ok?: boolean; reason?: string; decision_id?: string };
     if (res.ok && json.ok) {
-      setFeedback({ ok: true, text: decision === "approved" ? "已签核通过，可交给运营发布。" : "已签核拒绝。" });
+      setFeedback({
+        ok: true,
+        text: `${decision === "approved" ? "已签核通过，可交给运营发布" : decision === "changes_requested" ? "已退回修改，理由已持久化" : "已签核拒绝"}${json.decision_id ? `（裁决 ${json.decision_id}）` : ""}。`,
+      });
+      setDecisionReason("");
     } else {
-      setFeedback({ ok: false, text: json.reason === "reviewer_forbidden" ? "无独立审核权限" : json.reason === "operator_conflict_self_review" ? "不能签核自己创作的作品（不代签、不自审）" : "签核失败" });
+      const reasonText: Record<string, string> = {
+        reviewer_forbidden: "无独立审核权限",
+        operator_conflict_self_review: "不能签核自己创作的作品（不代签、不自审）",
+        changes_requested_requires_formal_submission: "非冻结投稿修订不支持退回修改（不得降级为拒绝）",
+        submission_required: "该修订缺少冻结投稿快照，不能裁决",
+      };
+      setFeedback({ ok: false, text: reasonText[json.reason ?? ""] ?? `签核失败（${json.reason ?? "unknown"}）` });
     }
     await refreshPending();
     if (isOperator) await refreshDecided();
+  }
+
+  async function runCompare() {
+    setCompareError(null);
+    setCompareResult(null);
+    if (!compareWorkId.trim() || !compareBase.trim() || !compareTarget.trim()) {
+      setCompareError("请填写同一 Work 与两个精确 Revision。");
+      return;
+    }
+    setCompareLoading(true);
+    try {
+      const qs = new URLSearchParams({
+        work_id: compareWorkId.trim(),
+        base_revision_id: compareBase.trim(),
+        target_revision_id: compareTarget.trim(),
+      });
+      const res = await apiFetch(`/api/admin/works/compare?${qs.toString()}`);
+      const json = await res.json();
+      if (!res.ok || json.ok !== true) {
+        setCompareError(`比较失败（${String(json.reason ?? "unknown")}）；不生成差异视图。`);
+        return;
+      }
+      setCompareResult(json);
+    } catch {
+      setCompareError("比较请求失败；不生成差异视图。");
+    } finally {
+      setCompareLoading(false);
+    }
   }
 
   async function publish(workId: string) {
@@ -604,13 +674,16 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
           placeholder="例如：某条引用缺少可回查来源"
         />
         <p className="admin__asset-meta">
-          理由字段当前不被既有 gate decisions 接口接收，因此只在本页可见、不写入真源；该缺口如实登记为 HOLD，不伪造已持久化。
+          理由随决定写入 publication.editorial_decisions.notes，并可在「已裁决」列表回读同一 decision_id；页面输入不充当已持久化记录。
         </p>
         <div className="admin__decision-actions">
-          <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "approved")}>
+          <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "approved", decisionReason)}>
             确认签核通过
           </button>
-          <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "rejected")}>
+          <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "changes_requested", decisionReason)}>
+            退回修改
+          </button>
+          <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "rejected", decisionReason)}>
             退回并拒绝
           </button>
         </div>
@@ -1297,6 +1370,9 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                                   <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "approved")}>
                                     签核通过
                                   </button>
+                                  <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "changes_requested")}>
+                                    退回修改
+                                  </button>
                                   <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "rejected")}>
                                     拒绝
                                   </button>
@@ -1586,7 +1662,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                     <div className="admin__table-wrap">
                       <table className="admin__table">
                         <thead>
-                          <tr><th>Work</th><th>精确 Revision</th><th>标题</th><th>修订号</th><th>当前状态</th><th>Creator／项目</th></tr>
+                          <tr><th>Work</th><th>精确 Revision</th><th>标题</th><th>修订号</th><th>当前状态</th><th>Creator／项目</th><th>已持久化裁决／理由</th></tr>
                         </thead>
                         <tbody>
                           {decided.map((d) => (
@@ -1605,6 +1681,20 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                                       : "已拒绝"}
                               </td>
                               <td>未记录</td>
+                              <td>
+                                {d.decision_id ? (
+                                  <>
+                                    <span className="admin__mono">{d.decision_id.slice(0, 8)}</span>
+                                    {" · "}{d.decision}
+                                    {d.operator_id ? ` · ${d.operator_id}` : ""}
+                                    {d.notes ? ` · 理由：${d.notes}` : " · 理由：未填写"}
+                                    {d.submission_snapshot_id ? ` · 快照 ${d.submission_snapshot_id.slice(0, 8)}` : ""}
+                                    {d.submission_snapshot_hash ? ` · 冻结哈希 ${d.submission_snapshot_hash.slice(0, 12)}` : ""}
+                                    {d.knowledge_gate_audit_id ? ` · G5 ${d.knowledge_gate_audit_id.slice(0, 8)}` : ""}
+                                    {d.rights_gaps.length ? ` · 权利缺口 ${d.rights_gaps.length} 项` : " · 权利缺口 0 项"}
+                                  </>
+                                ) : "无真源裁决记录（不填零）"}
+                              </td>
                             </tr>
                           ))}
                           {submitted
@@ -1628,30 +1718,79 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                 <AdminLayer
                   order={2}
                   title="内容与版本（章节预览、版本比较）"
-                  state="partial"
-                  note="章节/Beat 预览直读修订正文；两个精确 Revision 之间的正文差异比较服务尚未接通，本页不生成差异视图，也不把当前修订冒充基准版本。"
+                  state={isOperator ? "live" : "partial"}
+                  note="章节/Beat 与双修订差异均只读直读 studio.work_revisions 正文真源；跨 Work、非法标识或缺修订一律失败关闭，不把当前修订冒充基准版本，也不拼接页面封套。"
                 >
                   {!isOperator ? (
                     <div className="admin__empty">需要运营权限才能读取作品内容。</div>
                   ) : submitted.length === 0 && decided.length === 0 ? (
                     <div className="admin__empty">没有可预览的修订行。</div>
                   ) : (
-                    <ul className="admin__layer-list">
-                      {[...decided, ...submitted.filter((s) => !decided.some((d) => d.revision_id === s.revision_id))].map((w) => (
-                        <li key={`content-${w.revision_id}`}>
-                          {w.title || "未命名作品"} · 精确修订 <span className="admin__mono">{w.revision_id.slice(0, 8)}</span> · Beat {parseBeats(w.content).length} 段
-                        </li>
-                      ))}
-                    </ul>
+                    <>
+                      <ul className="admin__layer-list">
+                        {[...decided, ...submitted.filter((s) => !decided.some((d) => d.revision_id === s.revision_id))].map((w) => (
+                          <li key={`content-${w.revision_id}`}>
+                            {w.title || "未命名作品"} · 精确修订 <span className="admin__mono">{w.revision_id.slice(0, 8)}</span> · Beat {parseBeats(w.content).length} 段
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="admin__decision-actions" style={{ flexWrap: "wrap", marginTop: 12 }}>
+                        <input className="admin__login-input" aria-label="Work UUID" placeholder="Work UUID" value={compareWorkId} onChange={(e) => setCompareWorkId(e.target.value)} />
+                        <input className="admin__login-input" aria-label="基准 Revision UUID" placeholder="基准 Revision UUID" value={compareBase} onChange={(e) => setCompareBase(e.target.value)} />
+                        <input className="admin__login-input" aria-label="目标 Revision UUID" placeholder="目标 Revision UUID" value={compareTarget} onChange={(e) => setCompareTarget(e.target.value)} />
+                        <button className="admin__send" disabled={compareLoading} onClick={() => void runCompare()}>
+                          {compareLoading ? "比较中…" : "比较两个精确修订"}
+                        </button>
+                      </div>
+                      {compareError ? <p className="admin__asset-meta">{compareError}</p> : null}
+                      {compareResult?.diff ? (
+                        <div className="admin__table-wrap">
+                          <table className="admin__table">
+                            <thead>
+                              <tr><th>比较项</th><th>基准（{compareResult.base?.revision_no}）</th><th>目标（{compareResult.target?.revision_no}）</th><th>差异</th></tr>
+                            </thead>
+                            <tbody>
+                              <tr><td>修订身份</td><td className="admin__mono">{compareResult.base?.revision_id}</td><td className="admin__mono">{compareResult.target?.revision_id}</td><td>{compareResult.diff.content_hash_changed ? "内容哈希已变" : "内容哈希一致"}</td></tr>
+                              <tr><td>标题</td><td>{compareResult.base?.title || "未命名"}</td><td>{compareResult.target?.title || "未命名"}</td><td>{compareResult.diff.title_changed ? "已变更" : "一致"}</td></tr>
+                              <tr><td>Beat 结构</td><td>{compareResult.base?.beat_count} 段</td><td>{compareResult.target?.beat_count} 段</td><td>新增 [{compareResult.diff.beats.added.join(",")}] · 删除 [{compareResult.diff.beats.removed.join(",")}] · 改写 [{compareResult.diff.beats.changed.join(",")}] · 未变 {compareResult.diff.beats.unchanged_count} 段</td></tr>
+                              <tr><td>来源证据引用</td><td>{compareResult.base?.beat_count ?? 0} 段 Beat 的 provenanceRefs</td><td>{compareResult.target?.beat_count ?? 0} 段 Beat 的 provenanceRefs</td><td>{compareResult.diff.provenance_refs.identical ? "一致" : `仅基准 ${compareResult.diff.provenance_refs.base_only.length} 项 / 仅目标 ${compareResult.diff.provenance_refs.target_only.length} 项`}</td></tr>
+                              <tr><td>媒体引用</td><td>以正文 media 真源为准</td><td>以正文 media 真源为准</td><td>{compareResult.diff.media.identical ? "一致" : `仅基准 ${compareResult.diff.media.base_only.length} 项 / 仅目标 ${compareResult.diff.media.target_only.length} 项`}</td></tr>
+                              <tr><td>权利与资格引用</td><td>{String(compareResult.base?.rights_acknowledged ?? "未声明")} · {compareResult.base?.qualification ?? "未记录"}</td><td>{String(compareResult.target?.rights_acknowledged ?? "未声明")} · {compareResult.target?.qualification ?? "未记录"}</td><td>{compareResult.diff.rights_acknowledged.changed || compareResult.diff.qualification_changed ? "已变更" : "一致"}</td></tr>
+                              <tr><td>导演方案绑定</td><td className="admin__mono">{compareResult.base?.depends_on_director_plan ?? "未绑定"}</td><td className="admin__mono">{compareResult.target?.depends_on_director_plan ?? "未绑定"}</td><td>{compareResult.diff.director_plan_changed ? "已变更" : "一致"}</td></tr>
+                            </tbody>
+                          </table>
+                          <p className="admin__asset-meta">真源：{compareResult.source}（只读比较，未新建比较结果表）。</p>
+                        </div>
+                      ) : null}
+                    </>
                   )}
                 </AdminLayer>
 
                 <AdminLayer
                   order={3}
                   title="投稿快照（snapshot ID／冻结时间／内容哈希／当时 Gate 与权利状态）"
-                  state="not_connected"
-                  note="SubmissionSnapshot 的快照身份、冻结时间、内容哈希与当时 Gate/权利状态未暴露到本页读取路径；不以「已提交」字样代替快照身份，也不以当前资格回填历史快照。"
-                />
+                  state={isOperator ? "partial" : "not_connected"}
+                  note="已裁决行直读 studio.submission_snapshots 的快照身份、冻结时间、内容哈希与产物修订；当时 Gate/权利快照全文未在本页展开，不以当前资格回填历史快照，也不以「已提交」代替快照身份。"
+                >
+                  {isOperator && decided.length > 0 ? (
+                    <div className="admin__table-wrap">
+                      <table className="admin__table">
+                        <thead><tr><th>精确 Revision</th><th>快照 ID</th><th>冻结时间</th><th>冻结内容哈希</th><th>当时产物修订</th></tr></thead>
+                        <tbody>
+                          {decided.map((d) => (
+                            <tr key={`snapshot-${d.revision_id}`}>
+                              <td className="admin__mono">{d.revision_id.slice(0, 8)}</td>
+                              <td className="admin__mono">{d.submission_snapshot_id ?? "无快照记录"}</td>
+                              <td>{d.created_at}</td>
+                              <td className="admin__mono">{d.submission_snapshot_hash ?? "未记录"}</td>
+                              <td className="admin__mono">{d.submission_artifact_revision ?? "未记录"}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
+                </AdminLayer>
 
                 <AdminLayer
                   order={4}
@@ -1691,8 +1830,8 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                         </tr>
                         <tr>
                           <td>媒体权利</td>
-                          <td><span className="admin__state admin__state--not-connected">未接入</span></td>
-                          <td>无媒体权利判断来源，未知权利既不算允许也不算拒绝。</td>
+                          <td><span className="admin__state admin__state--partial">部分接通</span></td>
+                          <td>已裁决行回读逐动作 rights_gaps；未知权利既不算允许也不算拒绝，发布资格按当前权利实时重验。</td>
                         </tr>
                         <tr>
                           <td>Owner 责任确认</td>
