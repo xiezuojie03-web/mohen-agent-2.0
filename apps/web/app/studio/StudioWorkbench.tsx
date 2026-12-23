@@ -19,6 +19,14 @@ import {
   type ResearchConstraints,
   type BriefMetaState,
 } from "../../lib/studio-research-brief";
+import {
+  OBSERVATION_KINDS,
+  buildObservationWriteRequest,
+  buildResearchCollectionWriteRequest,
+  projectRightsDecisions,
+  type ObservationKind,
+  type StudioBoundOriginal,
+} from "../../lib/studio-observation-archive";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
 import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import { subscribeHostTaskSync } from "../lib/mohen/host-task-sync";
@@ -1191,6 +1199,107 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       if(uploadFileRef.current)uploadFileRef.current.value="";
     }
   },[apiFetch,rightsDeclared,uploadBusy,reloadSources]);
+
+  // WP-G1-07：用户观察编辑与研究成果主动归档写入既有 13 类 AssetRevision。
+  // 必须绑定 BOUND 私有原件/来源版本引用；编辑已有资产时携带当前 revision 作 CAS，
+  // 补证/归档透传真实 Task 快照；保存后重读资产列表，旧版本不可变。
+  const [observationKind,setObservationKind]=useState<ObservationKind>("reading_note");
+  const [observationTitle,setObservationTitle]=useState("");
+  const [observationBody,setObservationBody]=useState("");
+  const [observationAssetId,setObservationAssetId]=useState("");
+  const [observationExpectedRevisionId,setObservationExpectedRevisionId]=useState<string|null>(null);
+  const [observationOriginalId,setObservationOriginalId]=useState("");
+  const [observationBusy,setObservationBusy]=useState(false);
+  const [observationError,setObservationError]=useState<string|null>(null);
+  const [observationReceipt,setObservationReceipt]=useState<{
+    asset_id:string;revision_id:string;revision_no?:number;content_hash?:string;
+  }|null>(null);
+  const [collectionTitle,setCollectionTitle]=useState("");
+  const [collectionSummary,setCollectionSummary]=useState("");
+  const [collectionAssetId,setCollectionAssetId]=useState("");
+  const [collectionExpectedRevisionId,setCollectionExpectedRevisionId]=useState<string|null>(null);
+  const [collectionBusy,setCollectionBusy]=useState(false);
+  const [collectionError,setCollectionError]=useState<string|null>(null);
+  const [collectionReceipt,setCollectionReceipt]=useState<{
+    asset_id:string;revision_id:string;revision_no?:number;content_hash?:string;
+  }|null>(null);
+  const boundOriginals=privateSources.filter(
+    (item): item is StudioBoundOriginal => item.registration_state==="BOUND" && Boolean(item.source_version_id)
+  );
+  const submitObservationEdit=useCallback(async(targetProjectId:string)=>{
+    const original=boundOriginals.find(item=>item.original_id===observationOriginalId)??boundOriginals[0];
+    if(!original){setObservationError("请先完成合法原件登记并绑定来源版本，再保存观察。");return;}
+    if(observationBusy)return;
+    setObservationBusy(true);setObservationError(null);setObservationReceipt(null);
+    try{
+      const assetId=observationAssetId||crypto.randomUUID();
+      const request=buildObservationWriteRequest({
+        projectId:targetProjectId,assetId,kind:observationKind,
+        expectedRevisionId:observationExpectedRevisionId,idempotencyKey:`studio-observation:${assetId}:${crypto.randomUUID()}`,
+        title:observationTitle,body:observationBody,original,
+        originTask:currentResearch,
+      });
+      const response=await apiFetch("/api/studio/assets",{
+        method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(request),
+      });
+      const body=await response.json() as {
+        ok?:boolean;reason?:string;asset?:{asset_id?:string;revision_id?:string;revision_no?:number;content_hash?:string};
+      };
+      if(!response.ok||body.ok!==true||!body.asset?.asset_id||!body.asset?.revision_id){
+        setObservationError(`观察保存未完成：${body.reason??"asset_unavailable"}`);return;
+      }
+      const asset={asset_id:body.asset.asset_id,revision_id:body.asset.revision_id,
+        revision_no:body.asset.revision_no,content_hash:body.asset.content_hash};
+      setObservationAssetId(asset.asset_id);
+      setObservationExpectedRevisionId(asset.revision_id);
+      setObservationOriginalId(original.original_id);
+      setObservationReceipt({asset_id:asset.asset_id,revision_id:asset.revision_id,
+        revision_no:asset.revision_no,content_hash:asset.content_hash});
+      await loadAssetBrowse(targetProjectId,{q:assetQuery,kind:assetKind});
+    }catch{
+      setObservationError("观察保存未完成，未覆盖既有修订。");
+    }finally{setObservationBusy(false);}
+  },[apiFetch,boundOriginals,currentResearch,loadAssetBrowse,observationAssetId,
+    observationBody,observationBusy,observationExpectedRevisionId,observationKind,observationOriginalId,
+    observationTitle,assetQuery,assetKind]);
+  const submitResearchCollection=useCallback(async(targetProjectId:string)=>{
+    if(!boundOriginals.length){setCollectionError("请先完成合法原件登记并绑定来源版本，再归档研究成果。");return;}
+    if(collectionBusy)return;
+    setCollectionBusy(true);setCollectionError(null);setCollectionReceipt(null);
+    try{
+      const assetId=collectionAssetId||crypto.randomUUID();
+      const request=buildResearchCollectionWriteRequest({
+        projectId:targetProjectId,assetId,expectedRevisionId:collectionExpectedRevisionId,
+        idempotencyKey:`studio-collection:${assetId}:${crypto.randomUUID()}`,
+        title:collectionTitle,summary:collectionSummary,
+        originals:observationOriginalId
+          ? boundOriginals.filter(item=>item.original_id===observationOriginalId)
+          : boundOriginals.slice(0,10),
+        dependencyRevisionIds:observationExpectedRevisionId?[observationExpectedRevisionId]:undefined,
+        originTask:currentResearch,
+      });
+      const response=await apiFetch("/api/studio/assets",{
+        method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(request),
+      });
+      const body=await response.json() as {
+        ok?:boolean;reason?:string;asset?:{asset_id?:string;revision_id?:string;revision_no?:number;content_hash?:string};
+      };
+      if(!response.ok||body.ok!==true||!body.asset?.asset_id||!body.asset?.revision_id){
+        setCollectionError(`成果归档未完成：${body.reason??"asset_unavailable"}`);return;
+      }
+      const asset={asset_id:body.asset.asset_id,revision_id:body.asset.revision_id,
+        revision_no:body.asset.revision_no,content_hash:body.asset.content_hash};
+      setCollectionAssetId(asset.asset_id);
+      setCollectionExpectedRevisionId(asset.revision_id);
+      setCollectionReceipt({asset_id:asset.asset_id,revision_id:asset.revision_id,
+        revision_no:asset.revision_no,content_hash:asset.content_hash});
+      await loadAssetBrowse(targetProjectId,{q:assetQuery,kind:assetKind});
+    }catch{
+      setCollectionError("成果归档未完成，未覆盖既有修订。");
+    }finally{setCollectionBusy(false);}
+  },[apiFetch,boundOriginals,collectionAssetId,collectionBusy,collectionExpectedRevisionId,
+    collectionSummary,collectionTitle,currentResearch,loadAssetBrowse,observationExpectedRevisionId,
+    observationOriginalId,assetQuery,assetKind]);
 
   const productionPollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   useEffect(() => () => {
@@ -4035,25 +4144,29 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                                 {assetDetail.error && <p role="alert" className="studio__drawer-note">{assetDetail.error}</p>}
                                 {assetDetail.references && (() => {
                                   const refs = assetDetail.references;
-                                  const decision = refs.decision;
-                                  const entries = decision && typeof decision === "object"
-                                    ? Object.entries(decision as Record<string, unknown>) : [];
+                                  const entries = projectRightsDecisions(refs.decision as Record<string, unknown> | null);
+                                  const sourceReport = refs.source as {resolved?:number;blocked?:number;total?:number}|undefined;
+                                  const dependencyReport = refs.dependency as {resolved?:number;blocked?:number;total?:number}|undefined;
                                   return (
                                     <>
                                       <p className="studio__drawer-note">
                                         修订 {assetDetail.asset.revision_id} · 内容状态 {assetDetail.asset.content_state ?? "—"} ·
                                         访问状态 {assetDetail.asset.access_state ?? "—"}
                                       </p>
+                                      <p className="studio__drawer-note">
+                                        来源引用 {sourceReport?.resolved ?? 0}/{sourceReport?.total ?? 0} 可解析
+                                        （阻断 {sourceReport?.blocked ?? 0}）· 依赖引用 {dependencyReport?.resolved ?? 0}/
+                                        {dependencyReport?.total ?? 0} 可解析（阻断 {dependencyReport?.blocked ?? 0}）
+                                      </p>
                                       <h4>九动作消费决策（真源 fail-closed）</h4>
                                       {entries.length === 0 ? (
                                         <p className="studio__drawer-note">真源未返回决策；一律按不可消费处理，不推断放行。</p>
                                       ) : (
                                         <ul className="studio__drawer-list">
-                                          {entries.map(([action, disposition]) => (
-                                            <li key={action}>{action}：
-                                              {disposition && typeof disposition === "object" && "disposition" in disposition
-                                                ? String((disposition as {disposition:unknown}).disposition)
-                                                : "UNKNOWN"}
+                                          {entries.map(entry => (
+                                            <li key={entry.action}>{entry.action}：{entry.disposition}
+                                              {entry.right ? `（权利 ${entry.right}）` : ""}
+                                              {entry.blockers.length ? ` · ${entry.blockers.join(",")}` : ""}
                                             </li>
                                           ))}
                                         </ul>
@@ -4061,6 +4174,24 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                                     </>
                                   );
                                 })()}
+                                {(asset.asset_kind==="reading_note"||asset.asset_kind==="evidence_note"||
+                                  asset.asset_kind==="research_collection") && (
+                                  <button type="button" className="studio__link-btn"
+                                    onClick={()=>{
+                                      if(asset.asset_kind==="research_collection"){
+                                        setCollectionAssetId(asset.asset_id);
+                                        setCollectionExpectedRevisionId(asset.revision_id);
+                                        setCollectionTitle(typeof asset.payload?.title==="string"?asset.payload.title:"");
+                                        setCollectionSummary(typeof asset.payload?.summary==="string"?asset.payload.summary:"");
+                                      }else{
+                                        setObservationKind(asset.asset_kind as ObservationKind);
+                                        setObservationAssetId(asset.asset_id);
+                                        setObservationExpectedRevisionId(asset.revision_id);
+                                        setObservationTitle(typeof asset.payload?.title==="string"?asset.payload.title:"");
+                                        setObservationBody(typeof asset.payload?.body==="string"?asset.payload.body:"");
+                                      }
+                                    }}>以此修订继续编辑（CAS 新版本）</button>
+                                )}
                               </div>
                             )}
                           </details>
@@ -4104,6 +4235,79 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                         </ul>
                       )}
                     </div>
+                  )}
+                  {projectId && (
+                    <>
+                      <h3>观察与笔记编辑（WP-G1-07）</h3>
+                      <p className="studio__drawer-note">
+                        观察/证据笔记属 observation 类资产，必须绑定已核验登记的 BOUND 原件与来源版本；
+                        保存形成新不可变修订，不覆盖旧版，不据笔记直接生成事实或资格。
+                      </p>
+                      <div className="studio__asset-toolbar">
+                        <select aria-label="观察资产类别" value={observationKind}
+                          onChange={e=>{setObservationKind(e.target.value as ObservationKind);setObservationAssetId("");setObservationExpectedRevisionId(null);}}>
+                          {OBSERVATION_KINDS.map(k=><option key={k} value={k}>{k}</option>)}
+                        </select>
+                        <select aria-label="绑定来源原件" value={observationOriginalId}
+                          onChange={e=>setObservationOriginalId(e.target.value)}>
+                          <option value="">自动使用首个 BOUND 原件</option>
+                          {boundOriginals.map(item=><option key={item.original_id} value={item.original_id}>
+                            {item.file_name||item.original_id}
+                          </option>)}
+                        </select>
+                        <input aria-label="观察标题" value={observationTitle}
+                          onChange={e=>setObservationTitle(e.target.value)} placeholder="观察标题" />
+                        <textarea aria-label="观察正文" value={observationBody}
+                          onChange={e=>setObservationBody(e.target.value)} placeholder="记录所见原文与定位，不写事实裁决" rows={3} />
+                        <button type="button" className="studio__quiet-btn" disabled={observationBusy}
+                          onClick={()=>void submitObservationEdit(projectId)}>
+                          {observationBusy?"保存中…":observationExpectedRevisionId?"保存观察新修订":"保存观察"}
+                        </button>
+                        {observationAssetId && (
+                          <button type="button" className="studio__link-btn"
+                            onClick={()=>{setObservationAssetId("");setObservationExpectedRevisionId(null);setObservationTitle("");setObservationBody("");}}>
+                            改为新建观察
+                          </button>
+                        )}
+                      </div>
+                      {observationError && <p role="alert" className="studio__drawer-note">{observationError}</p>}
+                      {observationReceipt && (
+                        <ul className="studio__drawer-list">
+                          <li>观察资产：{observationReceipt.asset_id}</li>
+                          <li>修订：{observationReceipt.revision_id}（rev {observationReceipt.revision_no ?? "?"}）</li>
+                          <li>内容哈希：{observationReceipt.content_hash ?? "—"}</li>
+                        </ul>
+                      )}
+                      <h3>主动归档研究成果（WP-G1-07）</h3>
+                      <p className="studio__drawer-note">
+                        明确触发后保存为既有 research_collection 资产修订，绑定当前 Task 快照与已核验来源/依赖引用；
+                        旧成果不覆盖，归档不等于 G5 或可发布资格。
+                      </p>
+                      <div className="studio__asset-toolbar">
+                        <input aria-label="成果归档标题" value={collectionTitle}
+                          onChange={e=>setCollectionTitle(e.target.value)} placeholder="成果标题" />
+                        <textarea aria-label="成果归档摘要" value={collectionSummary}
+                          onChange={e=>setCollectionSummary(e.target.value)} placeholder="研究对象与可核验来源范围摘要" rows={3} />
+                        <button type="button" className="studio__quiet-btn" disabled={collectionBusy}
+                          onClick={()=>void submitResearchCollection(projectId)}>
+                          {collectionBusy?"归档中…":collectionExpectedRevisionId?"保存成果新修订":"归档本次研究成果"}
+                        </button>
+                        {collectionAssetId && (
+                          <button type="button" className="studio__link-btn"
+                            onClick={()=>{setCollectionAssetId("");setCollectionExpectedRevisionId(null);setCollectionTitle("");setCollectionSummary("");}}>
+                            改为新建成果
+                          </button>
+                        )}
+                      </div>
+                      {collectionError && <p role="alert" className="studio__drawer-note">{collectionError}</p>}
+                      {collectionReceipt && (
+                        <ul className="studio__drawer-list">
+                          <li>成果资产：{collectionReceipt.asset_id}</li>
+                          <li>修订：{collectionReceipt.revision_id}（rev {collectionReceipt.revision_no ?? "?"}）</li>
+                          <li>内容哈希：{collectionReceipt.content_hash ?? "—"}</li>
+                        </ul>
+                      )}
+                    </>
                   )}
                   <p className="studio__drawer-note">
                     本轮研究实际产生的材料见「来源资料」；导演方案见「导演方案」；作品修订见「创作」与「交付」阶段。
