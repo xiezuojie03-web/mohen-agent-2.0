@@ -1,0 +1,61 @@
+{
+ "schema": "mohen.stc06.batch09-prod-verify.v1",
+ "at": "2026-12-23T14:06:48.541Z",
+ "card": "tasks/results/MAB/STC-06/Batch-09.md",
+ "wp": "WP-G1G2-02 / REV-G1G2-02-01 至 03",
+ "commit": "cc533e899988bc07019fe8cdd2e4a3302971bff0",
+ "deployment": "dpl_ABFWsZpA9jVW1r7DKjxyfTTNLwa5",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "deploy_checks": {
+  "source": "DEPLOY_SOURCE_VERIFIED",
+  "tracing": "FUNCTION_TRACING_INCLUDES_CLEAN",
+  "source_file_count": 929,
+  "sensitive_zero": true,
+  "alias_bound": true
+ },
+ "tests": {
+  "unit_full": "201 files passed | 2 skipped, 1632 passed | 2 skipped",
+  "typecheck": "PASS",
+  "lint": "no diagnostics"
+ },
+ "verdict": "BATCH09_LIMITED_CARD_PASS",
+ "next_unique_card": "Batch-10",
+ "implemented_and_production_verified": {
+  "ADM_006_CHANGES_REQUESTED": "独立 Reviewer 退回修改进入 publication.editorial_decisions（CHANGES_REQUESTED），理由持久化并按 decision_id 回读；同裁决重放幂等；退回后发布被 decision_required 拒绝；非冻结 legacy 修订退回失败关闭不改旧约束",
+  "ADM_006_REAPPROVAL_CYCLE": "修复 formalDecide 全生命周期幂等键吞掉重批的缺陷，按当前裁决周期生成新 decision_id；作者自审在幂等回放路径亦拒绝 operator_conflict_self_review",
+  "ADM_007_EXACT_COMPARE": "新增 GET /api/admin/works/compare，逐条整行读取 Publication 正文真源（正式 studio.work_revisions / 历史 publication.work_revisions），比较标题、内容哈希、Beat、provenanceRefs、媒体、权利与导演方案；跨 Work/非法标识/缺失修订失败关闭；只读无新表",
+  "ADM_005_STD_D07_SNAPSHOT_DECISION_READBACK": "DecidedWork 回读 decision_id、operator_id、持久化 notes、submission_snapshot_id、冻结内容哈希、产物修订、知识门审计与逐动作 rights_gaps",
+  "ADM_008_ADM_031_PUBLISH_WITHDRAW_SEPARATION": "单人多岗 tester：QA（creator+reviewer）自审被拒；peer（reviewer+operator）独立裁决；退回→拒绝发布→批准→发布→WATCH 200→撤回→WATCH 404→重复撤回幂等→重发恢复；rights_gaps 3 项如实保留；专业 G5 与运营审核分离",
+  "ADMIN_HOST_AND_ZONES": "Admin 唯一 Host 1/唯一导航 1；18 个 Admin 只读区 200；退回修改按钮 3 个真实渲染；零浏览器自动写入；登录前 401 会话探针如实保留"
+ },
+ "evidence": {
+  "http_verdict": "BATCH09_PROD_CHAIN_PASS",
+  "browser_verdict": "BATCH09_ADMIN_BROWSER_PASS",
+  "key_ids": {
+   "self_review_rejected": "400 operator_conflict_self_review，裁决数未变",
+   "changes_requested_decision": "fb1060af-5caf-6a5e-bef6-55b8300ee249",
+   "approved_decision": "4f5a4170-26af-9272-f1d0-e10e0f20028a",
+   "submission_snapshot": "dbbb0373-1ef7-20f0-2540-22b09effd3d2",
+   "knowledge_gate_audit": "e4dc50c0-9710-44e7-9296-8e9ee4ef527a",
+   "publish_restored_pointer": "b84d08d2-8097-47ad-b900-e9b5f40b50aa",
+   "compared_revisions": [
+    "801c6dfe-cc54-4cbe-894a-199c563895ba",
+    "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01"
+   ]
+  },
+  "artifacts": [
+   "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+   ".mohen/_batch09_prod_verify_20261223.json",
+   ".mohen/_batch09_browser_verify_20261223.json",
+   ".mohen/out/verify_deploy_cc533e89.json"
+  ]
+ },
+ "limitations": [
+  "ADM-018/ADM-021/ADM-030 与 GL-014/XWK-014/XWK-016 属 CAPABILITY_STATUS §1.1 与 WP-G7-02 第6类生产证据 HOLD（governance_grants=0、project_memberships=0、users.roles 为聚合标签）；按单人 Owner 原则不虚构第二自然人/账户，未新增 Grant/Membership 工程",
+  "ADM-004 OwnerReleaseConfirmation 为条件性机制，当前无触发政策，不设置默认 Owner 终签（WP-G1G2-02 独立复核 §2.2）",
+  "ADM-023—028 的跨域统一 AuditEvent 索引、完整 ImpactAssessment、CheckRun/QualityReport 统一读模型仍 HOLD；页面如实标未接入，不显示为零",
+  "DLG-009 FE-1—FE-4 同一作品的 Studio→Admin→WATCH 全链 E2E 未闭合：Batch-08 的新作品 667253ab… 投稿快照 publication_eligible=false（media display/download/adapt/redistribute unknown、知识用途 m5-remediation）；Batch-09 发布/撤回链在既有合格作品 b7334ac0…/98030499… 上实证，跨作品交接分开留证",
+  "KNO-006/KNO-024/KNO-025/KNO-026/DLG-006/GAT-006 六类 L5 表达按消费者/用途分用途签发仅部分接通：当前无 consumer=agent/visual_stage 的 G5 资格，公开检索 degraded；D05/G5 与 G0—G4 独立门 PASS 已继承 Batch-06/08",
+  "Admin 墨痕唯一 Host 生产单实例已核，六面真实协作正反例仍按 STC06-HOST-20261222 在 Batch-20 合验；生产 Admin 浏览器登录前 401 会话探针 1 条、无页面错误/对话框/自动写入"
+ ]
+}
