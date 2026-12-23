@@ -1,0 +1,218 @@
+{
+ "schema": "mohen.stc06.batch10.prod-verify.v1",
+ "batch": "Batch-10",
+ "card_wps": [
+  "WP-G6-01",
+  "WP-G6-02"
+ ],
+ "capabilities": [
+  "GL-015",
+  "MOH-005",
+  "PER-001",
+  "PER-002",
+  "PER-003",
+  "PER-017",
+  "PER-018",
+  "PER-019",
+  "PER-020",
+  "PER-021",
+  "PER-024"
+ ],
+ "recorded_at": "2026-12-23T23:40:04.689Z",
+ "source_commit": "8cd71fa9015f562d4b3bf136350e3fd1cb8017a0",
+ "deployment_id": "dpl_5CAppkUXdLeSRteVtGqbuAK98VZX",
+ "deployment_url": "mohen-agent-2-0-eqf0s2la4-napoles1.vercel.app",
+ "deploy_verdict": "DEPLOY_SOURCE_VERIFIED",
+ "deploy_tree": {
+  "total_files": 1326,
+  "mapping": "src_prefix",
+  "source_file_count": 929,
+  "build_output_count": 397,
+  "missing": [],
+  "extra": [],
+  "missing_count": 0,
+  "extra_count": 0,
+  "sensitive_hits": []
+ },
+ "probe_verdict": true,
+ "checks": {
+  "anonymous_personal_redirects_login": {
+   "ok": true,
+   "detail": null
+  },
+  "anonymous_personal_apis_401": {
+   "ok": true,
+   "detail": null
+  },
+  "unique_host_on_personal": {
+   "ok": true,
+   "detail": 1
+  },
+  "unique_nav_on_personal": {
+   "ok": true,
+   "detail": 1
+  },
+  "five_personal_regions": {
+   "ok": true,
+   "detail": null
+  },
+  "overview_renders": {
+   "ok": true,
+   "detail": null
+  },
+  "tags_panel": {
+   "ok": true,
+   "detail": null
+  },
+  "notes_hold_note": {
+   "ok": true,
+   "detail": null
+  },
+  "control_accountStatus": {
+   "ok": true,
+   "detail": null
+  },
+  "control_profileBoundary": {
+   "ok": true,
+   "detail": null
+  },
+  "control_layering": {
+   "ok": true,
+   "detail": null
+  },
+  "control_preferences": {
+   "ok": true,
+   "detail": null
+  },
+  "control_grantDeny": {
+   "ok": true,
+   "detail": null
+  },
+  "control_privacy": {
+   "ok": true,
+   "detail": null
+  },
+  "control_identity_and_gate": {
+   "ok": true,
+   "detail": null
+  },
+  "principal_active_200": {
+   "ok": true,
+   "detail": null
+  },
+  "grants_readonly_200": {
+   "ok": true,
+   "detail": null
+  },
+  "notes_target_shape": {
+   "ok": true,
+   "detail": null
+  },
+  "preferences_readonly_200": {
+   "ok": true,
+   "detail": null
+  },
+  "approve_503_hold": {
+   "ok": true,
+   "detail": null
+  },
+  "revoke_nonexistent_fail_closed": {
+   "ok": true,
+   "detail": null
+  },
+  "owner_override_403": {
+   "ok": true,
+   "detail": null
+  },
+  "invalid_note_422": {
+   "ok": true,
+   "detail": null
+  },
+  "no_auto_write_browser": {
+   "ok": true,
+   "detail": null
+  },
+  "console_errors_no_unexpected": {
+   "ok": true,
+   "detail": "[]"
+  }
+ },
+ "api": {
+  "anonymous": {
+   "principal": 401,
+   "grants": 401
+  },
+  "principal": {
+   "status": 200,
+   "ok": true,
+   "status_value": "ACTIVE"
+  },
+  "grants": {
+   "status": 200,
+   "count": 0
+  },
+  "notes": {
+   "status": 200,
+   "count": 6
+  },
+  "preferences": {
+   "status": 200,
+   "ok": true
+  },
+  "approve": {
+   "status": 503,
+   "reason": "GRANT_ACTIVATION_HOLD"
+  },
+  "revoke_nonexistent": {
+   "status": 404,
+   "reason": "RESOURCE_NOT_FOUND"
+  },
+  "owner_override": {
+   "status": 403,
+   "reason": "PRINCIPAL_MISMATCH"
+  },
+  "invalid_note": {
+   "status": 422,
+   "reason": "TYPED_REF_INVALID"
+  }
+ },
+ "browser": {
+  "login_status": 200,
+  "session_authenticated": true,
+  "after_login_url": "https://mohen-agent-2-0.vercel.app/",
+  "login_writes": [
+   "POST /api/auth/login"
+  ],
+  "personal_url": "https://mohen-agent-2-0.vercel.app/personal",
+  "shell_count": 1,
+  "host_count": 1,
+  "nav_count": 1,
+  "tabs": [
+   "探索概览",
+   "兴趣脉络",
+   "继续体验",
+   "我的旅程",
+   "个人资料与控制"
+  ],
+  "control": {
+   "accountStatus": true,
+   "profileBoundary": true,
+   "layering": true,
+   "preferences": true,
+   "grantDeny": true,
+   "privacy": true
+  },
+  "non_get_after_login": [],
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "console_errors_prelogin_401": 1
+ },
+ "limitations": [
+  "只读与拒绝路径验证；未创建/修改任何个人数据、账号偏好或授权。",
+  "PersonalDataGrant 激活保持 503 GRANT_ACTIVATION_HOLD；生产 purpose/grantee 注册表为空，未执行正向授权创建/激活/撤回（仅隔离库 8/8 与生产只读 15/15 既有证据）。",
+  "PER-019 札记多对象关联与 PER-020 依据查看保持分类7 HOLD，仅呈现 target_ref 关联与不构成授权说明。",
+  "PER-024 账户注销仍 ACCOUNT_CLOSURE_NOT_IMPLEMENTED，按原合同与准入处理。",
+  "浏览器登录前 401 会话探针 1 条如实保留；界面浏览未产生非 GET 请求。"
+ ]
+}
