@@ -1,0 +1,104 @@
+{
+  "schema": "mohen.stc06.batch07.prod-verify.v1",
+  "at": "2026-12-23T12:02:00Z",
+  "card": "Batch-07｜认识、证据比较与导演决策",
+  "verdict": "BATCH07_D03_D04_U2_H3_PASS_WITH_STUDIO_L3_L4_CANDIDATE_GAP",
+  "production_base": "https://mohen-agent-2-0.vercel.app",
+  "deployment": {
+    "id": "dpl_FxfybW1N72bKtrKjomX72kkpEWoe",
+    "commit": "ddee7a715b42fce529e74bbf02d18f6b3f3cc691",
+    "source_verdict": "DEPLOY_SOURCE_VERIFIED",
+    "tracing_verdict": "FUNCTION_TRACING_INCLUDES_CLEAN"
+  },
+  "inherited_run": {
+    "run_id": "7ce6a081",
+    "object_project": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+    "root_task": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+    "gates": [
+      { "gate": "G3", "audit_id": "09957c05-30e0-46d1-8278-a2f5fefc8e41", "result": "PASS", "origin": "independent_gate", "current_valid": true, "checks": { "claim_support": true, "identity_version": true }, "checked_at": "2026-12-23T11:03:35.108Z" },
+      { "gate": "G4", "audit_id": "252fa662-2e69-410e-ac39-c5b54aa899c6", "result": "PASS", "origin": "independent_gate", "current_valid": true, "checks": { "finding_grounding": true, "identity_version": true }, "checked_at": "2026-12-23T11:04:25.588Z" }
+    ]
+  },
+  "fact_interpretation_and_backlinks": {
+    "d03_change_id": "d09d9c61-d6b2-561a-f096-ad90d5936533",
+    "d03_claim_revision_id": "803f1d11-8362-ac47-f6fa-66ce0d20207a",
+    "d03_claim_qualification": "UNASSESSED",
+    "d03_claim_evidence_link_id": "a18826a4-1131-ecbf-a804-c83b546bcd87",
+    "d03_evidence_id": "673886e8-7607-c002-8b69-538f8f7cce1f",
+    "d03_support_type": "supports",
+    "d04_finding_id": "ca70aedd-91ff-03f2-2af4-c3af64eb9de0",
+    "d04_finding_type": "bounded_interpretive_finding",
+    "d04_maturity": "candidate",
+    "d04_supporting_world_objects": [{ "id": "803f1d11-8362-ac47-f6fa-66ce0d20207a", "kind": "claim_revision" }],
+    "d04_counter_view_or_alternative": ["方志为概述性材料，人口与面积等数字未提供独立统计口径与年代；该描述不等同于独立史实核定。"],
+    "d04_missing_evidence": ["人口与面积数据的统计年代与口径", "所提及产业、桥梁、水道与设施的具体年代、位置及旁证"],
+    "separation": "D03 世界主张修订以 G2 材料观察为证据并回查；D04 仅从当前 G3 合格 claim_revision 确定性派生有界解释，明确 candidate/UNASSESSED 与反例、缺证；未把候选提升为史实。"
+  },
+  "director_u2": {
+    "delegation_id": "3d5e139d-7209-4f61-bf56-26d9e1fa08f6",
+    "delegation_budget_usd": "1.000000",
+    "delegation_expires_at": "2026-12-23T11:36:27.361Z",
+    "spent_usd": "0.007808",
+    "actual_provider": "deepseek",
+    "model": "deepseek-flash",
+    "plan_id": "2ff83246-eb3c-4665-b1e8-6f8716a10fca",
+    "research_snapshot_hash": "ce71bc6953e8439b80e23e9ecdb22258e97a42f0945a31a9b269b51bc1686c5b",
+    "h1_finding": { "receipt_id": "c7f7796e-d0e5-4561-a7e5-839661a29e83", "motifCodes": ["M4"], "limitations_count": 4 },
+    "h2_plan_ab": { "receipt_id": "9b1fd864-e0f4-45ab-9dc8-f2fbc4b35cec", "difference": "方案A顺叙地名/得名视角（D1/D2/D3），方案B倒叙证据清单视角（D4/D5/D6）；共享同一研究快照与事实集。" },
+    "first_h3_failure": {
+      "receipt_id": "698201b3-d086-4b84-9a6f-fab1937f9602",
+      "api_result": { "ok": false, "reason": "plan_not_found_or_llm" },
+      "root_cause": "模型逐字抄录长 provenanceRefs 时把输入事实中的 read unit b06d2a53-b459-3be7-c399-dcb8bcac03f5 抄成 ...03f5f，严格精确匹配失败关闭，selected/beats 保持空。",
+      "fix": "e9e87b01：H3 改为编号事实列表与严格下标别名（[0]/0），服务端确定性解析为原事实，不放宽溯源护栏；保留长串抄错拒绝单测。"
+    },
+    "h3_success": {
+      "receipt_id": "83c44068-8daf-4e0b-8b2a-79917aa3be3b",
+      "api_result": { "ok": true, "selected": "A", "beats": 4, "research_snapshot_hash": "ce71bc6953e8439b80e23e9ecdb22258e97a42f0945a31a9b269b51bc1686c5b" },
+      "beat_titles": ["古名白苎里", "湖荡泽地", "穑人获泽如金", "未答之问"],
+      "timecodes_ms": [0, 11000, 24000, 38000],
+      "provenance_aliases_used": ["[0]", "[0]", "[0]", "[1]"],
+      "provenance_readback": "4 章 provenanceRefs 均等于输入 facts 中的完整原文字符串，零改写、零自编标识符、零扩大事实集。",
+      "readback": { "selected": "A", "beats": 4, "research_snapshot_hash": "ce71bc6953e8439b80e23e9ecdb22258e97a42f0945a31a9b269b51bc1686c5b" }
+    },
+    "panels": {
+      "first_failure": {
+        "receipt_id": "ac3f04d3-9fa4-4dab-bf5a-8449eb670c83",
+        "api_result": { "ok": false, "reason": "panels_generation_failed" },
+        "root_cause": "模型输出 JSON 虽 finish_reason=stop 但缺少最外层闭合花括号，parseJson 失败关闭，未静默补全结构。",
+        "fix": "ddee7a71：精简字段长度并明确要求完整闭合 JSON；新增截断 JSON 仍拒收单测。"
+      },
+      "success": {
+        "receipt_id": "46fec584-37d2-47f3-9706-5dd66d9373a7",
+        "api_result": { "ok": true, "storyStructure": 4, "voiceover": true, "visualStyle": true, "soundtrack": true },
+        "readback_after_panels": { "selected": "A", "beats": 4, "research_snapshot_hash": "ce71bc6953e8439b80e23e9ecdb22258e97a42f0945a31a9b269b51bc1686c5b" }
+      }
+    }
+  },
+  "claim_read_rights_unchanged": {
+    "method": "生产库 information_schema.role_table_grants 与 pg_policies 只读核对",
+    "grants": {
+      "world.claim_revisions": ["postgres:ALL", "mohen_gate_authority:SELECT", "mohen_gate_signer_m5_machine:SELECT"],
+      "world.claim_evidence_links": ["postgres:ALL", "mohen_gate_signer_m5_machine:SELECT"],
+      "meaning.claim_revisions": ["postgres:ALL"],
+      "meaning.findings": ["postgres:ALL", "mohen_gate_authority:SELECT", "mohen_gate_signer_m5_machine:SELECT"]
+    },
+    "policies": {
+      "meaning.findings": ["k3_artifact_read", "m5_machine_reviewer_read"],
+      "world.claim_evidence_links": ["m5_machine_reviewer_read"],
+      "world.claim_revisions": ["k3_gate_authority_read", "m5_machine_reviewer_read"],
+      "meaning.claim_revisions": []
+    },
+    "conclusion": "无 mohen_app_runtime/authenticated/anon/public 读取授权；本卡未新增 GRANT、未放宽 Claim 读取权。"
+  },
+  "local_checks": {
+    "targeted_unit": "3 files 33 tests PASS",
+    "full_unit": "199 passed | 2 skipped (201), 1624 passed | 2 skipped (1626), --testTimeout=15000",
+    "typecheck": "pnpm -r typecheck PASS"
+  },
+  "limitations": [
+    "Studio readStudioResearchProject 当前投影 L3.project_candidates=0、L4.project_candidates=0（项目尚无 spacetime_candidate/relation_hypothesis/humanistic_insight 资产）；这是 Studio 项目候选资产空缺，与协议层 D03/G3、D04/G4 独立门 PASS 分属不同对象，未将 G3/G4 PASS 夸大为 Studio L3/L4 候选已投影。",
+    "run 7ce6a081 的 D05/G5 与正式发布资格仍归 Batch-08，本卡未执行 G5、未提交 Owner 签收。",
+    "U2/H3 与四面板在委托 3d5e139d 到期（2026-12-23T11:36:27Z）前全部完成；两次失败回执按真实计费保留，未重发旧运行或伪造回执。",
+    "本卡未改数据库迁移/RLS/GRANT，Claim 读取权按原边界继承。"
+  ]
+}
