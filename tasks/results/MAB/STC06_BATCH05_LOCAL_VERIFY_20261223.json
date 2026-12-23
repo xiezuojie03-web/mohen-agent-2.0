@@ -1,0 +1,22 @@
+{
+ "schema": "mohen.stc06-batch05-local-verify.v1",
+ "at": "2026-12-23T04:38:24.899Z",
+ "commit": "d0e9ccf1429ef481c273af0d53eafb5022a83842",
+ "targeted_tests": {
+  "files": 5,
+  "passed": 89,
+  "description": "stc06-batch05-brief-u0/knowledge-read/research-gaps/routes + studio-production-reconciliation"
+ },
+ "full_unit_tests_ci": true,
+ "full_unit": {
+  "files": 200,
+  "passed": 1616,
+  "skipped": 2,
+  "failed": 0,
+  "skipped_reason": "K3 Wikimedia Commons 实网冒烟与 CI 环境跳过项"
+ },
+ "typecheck": "PASS",
+ "fix": "briefMetaFromNormalized/rawBriefFromForm 抽至 apps/web/lib/studio-research-brief.ts 并保留 topic，修复重开服务端 Brief 后草稿指纹不一致导致 U0 回执显示未确认",
+ "deploy_source": "DEPLOY_SOURCE_VERIFIED (926 files, digest f3c0a4585a1d3068667093604000f6e0196decc8d3a5dc3e0218c008e5ea73f7)",
+ "tracing": "FUNCTION_TRACING_INCLUDES_CLEAN"
+}

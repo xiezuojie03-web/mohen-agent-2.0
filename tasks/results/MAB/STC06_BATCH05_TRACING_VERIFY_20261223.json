@@ -1,0 +1,25 @@
+{
+ "schema": "mohen.deploy-function-tracing-check.v1",
+ "checked_at": "2026-12-23T05:22:01.752Z",
+ "tracing_root_matches_repo": true,
+ "routes_with_tracing_includes": [
+  "/api/admin/d00-authorizations",
+  "/api/admin/d00-authorizations/[id]/decision",
+  "/api/admin/d00-authorizations/[id]/events",
+  "/api/admin/d00-authorizations/[id]/revoke",
+  "/api/internal/gate-review",
+  "/api/internal/production-execute",
+  "/api/studio/research-tasks/*/production",
+  "/api/studio/research-tasks/[id]/production"
+ ],
+ "include_entry_count": 276,
+ "by_classification": {
+  "approved": 113,
+  "dependency": 163
+ },
+ "sensitive_hits": [],
+ "unexpected_entries": [],
+ "local_workspace_artifacts": [],
+ "local_external_artifacts": [],
+ "verdict": "FUNCTION_TRACING_INCLUDES_CLEAN"
+}

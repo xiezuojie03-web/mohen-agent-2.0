@@ -1,0 +1,254 @@
+{
+ "at": "2026-12-23T04:11:06.835Z",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "checks": {
+  "anonymous": {
+   "status": 401,
+   "reason": "login_required",
+   "cacheControl": "private, no-store, max-age=0"
+  },
+  "login": {
+   "qa": {
+    "status": 200,
+    "ok": true,
+    "hasCookie": true
+   },
+   "peer": {
+    "status": 200,
+    "ok": true,
+    "hasCookie": true
+   }
+  },
+  "qaProjects": {
+   "status": 200,
+   "count": 17,
+   "projects": [
+    {
+     "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+     "lifecycle_status": "ACTIVE",
+     "title": null,
+     "updated_at": null
+    },
+    {
+     "project_id": "10fa476e-1300-4665-aa87-3e9eb6a2c322",
+     "lifecycle_status": "ACTIVE",
+     "title": null,
+     "updated_at": null
+    },
+    {
+     "project_id": "9a8ab23e-8ab5-4586-853c-d1d6c6226cdc",
+     "lifecycle_status": "ACTIVE",
+     "title": null,
+     "updated_at": null
+    },
+    {
+     "project_id": "201e4b61-4fee-4f23-9624-3fb078967ab7",
+     "lifecycle_status": "ACTIVE",
+     "title": null,
+     "updated_at": null
+    },
+    {
+     "project_id": "bf4b8096-3ba8-4f44-a972-ed366081001a",
+     "lifecycle_status": "ACTIVE",
+     "title": null,
+     "updated_at": null
+    },
+    {
+     "project_id": "bfbb034d-e5bc-4df3-aa2f-4927f22527a4",
+     "lifecycle_status": "ACTIVE",
+     "title": null,
+     "updated_at": null
+    },
+    {
+     "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+     "lifecycle_status": "ACTIVE",
+     "title": null,
+     "updated_at": null
+    },
+    {
+     "project_id": "10007de4-ba96-46d6-9f67-beb603399ea1",
+     "lifecycle_status": "ACTIVE",
+     "title": null,
+     "updated_at": null
+    }
+   ]
+  },
+  "qaTasks": {
+   "status": 200,
+   "count": 20,
+   "tasks": [
+    {
+     "task_id": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+     "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+     "status": "done",
+     "prompt": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。"
+    },
+    {
+     "task_id": "ce2648dc-7a54-4dd6-973d-467e64b079a3",
+     "project_id": "9a8ab23e-8ab5-4586-853c-d1d6c6226cdc",
+     "status": "done",
+     "prompt": "请讲一讲金泽古镇的桥梁与水网，并注明哪些有材料可证、哪些仍待查证。"
+    },
+    {
+     "task_id": "3a6d3d6c-bac5-46f8-ab40-fdf68009d963",
+     "project_id": "201e4b61-4fee-4f23-9624-3fb078967ab7",
+     "status": "done",
+     "prompt": "请根据可核验材料，讲一讲金泽古镇的水网与古桥，并说明哪些仍待查证。"
+    },
+    {
+     "task_id": "6dcc223c-88a9-4d8d-9ebd-48bd6b91217f",
+     "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+     "status": "done",
+     "prompt": "请根据本项目已保存的真实材料，讲一讲金泽古镇的古桥与市镇水网：哪些有材料能证实，"
+    },
+    {
+     "task_id": "2437fbb0-fa3e-4c75-8f2f-95c167027411",
+     "project_id": "bf4b8096-3ba8-4f44-a972-ed366081001a",
+     "status": "done",
+     "prompt": "金泽的万安桥是什么来历？"
+    },
+    {
+     "task_id": "e25243c2-3d26-4e96-9035-1aabfaea8e5e",
+     "project_id": "bf4b8096-3ba8-4f44-a972-ed366081001a",
+     "status": "done",
+     "prompt": "金泽古镇水网与古桥（如万安桥、普济桥）之间的关系，需要可核验的来源线索。"
+    },
+    {
+     "task_id": "54fac059-b672-456e-aa68-cb7750b54caf",
+     "project_id": "bfbb034d-e5bc-4df3-aa2f-4927f22527a4",
+     "status": "done",
+     "prompt": "寺和桥真的有关系吗？"
+    },
+    {
+     "task_id": "4f3d9849-0ec7-455a-ac2e-bb323d3d2626",
+     "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+     "status": "done",
+     "prompt": "金泽古镇水系与市镇形态的关系，需要可核验的来源线索。"
+    }
+   ]
+  },
+  "invalidProject": {
+   "status": 400,
+   "reason": "project_id_required"
+  },
+  "missingProject": {
+   "status": 404,
+   "reason": "project_not_found"
+  },
+  "emptyQuery": {
+   "status": 400,
+   "reason": "query_required"
+  },
+  "tooManyTerms": {
+   "status": 400,
+   "reason": "query_too_many_terms"
+  },
+  "qaKnowledgeRead": {
+   "status": 200,
+   "ok": true,
+   "reason": null,
+   "cacheControl": "no-store",
+   "terms": [
+    "金泽",
+    "古桥"
+   ],
+   "read_only": {
+    "task_created": false,
+    "provider_called": false,
+    "persisted": false,
+    "discovery_triggered": false
+   },
+   "g5": {
+    "coverage": "COMPLETE",
+    "degraded": false,
+    "count": 0,
+    "refs": []
+   },
+   "formal": {
+    "coverage": "COMPLETE",
+    "shared_coverage": "NOT_VERIFIED",
+    "degraded": false,
+    "truncated": false,
+    "count": 0,
+    "failure_code": null
+   },
+   "snapshot": {
+    "available": true,
+    "degraded": false,
+    "failure_code": null
+   },
+   "route": {
+    "disposition": "QUALIFICATION_REQUIRED",
+    "next_action": "CHECK_L0_SOURCE_RIGHTS_AND_G0",
+    "reason": "ORIGINAL_STORED_BUT_CURRENT_G0_NOT_ESTABLISHED",
+    "should_discover_sources": false,
+    "may_reuse_l5": false,
+    "may_reuse_formal": false,
+    "production_started": false,
+    "gate_signed": false,
+    "external_processing_allowed": false,
+    "coverage": {
+     "qualified_l5": 0,
+     "project_l0": 1,
+     "l5_coverage": "COMPLETE",
+     "project_l1_read_units": 0,
+     "project_l2_links": 0,
+     "project_asset_candidates": 0,
+     "blocked_asset_candidates": 0,
+     "current_formal_l0_l4_refs": 0,
+     "project_formal_l0_l4_coverage": "VERIFIED_COMPLETE",
+     "shared_l0_l4_coverage": "NOT_VERIFIED"
+    }
+   },
+   "degraded": false,
+   "gaps": [
+    {
+     "gap_id": "rg_c694244efd225d25",
+     "kind": "QUALIFICATION_GAP",
+     "status": "OPEN",
+     "blocking": true,
+     "responsibility": "qualification",
+     "next_action": "CHECK_L0_SOURCE_RIGHTS_AND_G0",
+     "statement": "项目内已有来源或研究候选，但尚未证明本次用途所需独立资格；先定向核验，不重新获取。",
+     "close_evidence": 0
+    }
+   ]
+  },
+  "peerOnQaProject": {
+   "status": 404,
+   "reason": "project_not_found",
+   "ok": false,
+   "hasRefs": false,
+   "mentionsQaProjectId": false,
+   "cacheControl": "no-store"
+  },
+  "existingTaskStatus": {
+   "status": 200,
+   "taskStatus": "done",
+   "nextAllowedActions": [
+    "return_anchor"
+   ],
+   "cacheControl": "private, no-store",
+   "hasU0Receipt": false,
+   "briefSchema": null
+  },
+  "existingTaskEvents": {
+   "status": 200,
+   "count": 8,
+   "names": [
+    "task_created",
+    "brief_asset_saved",
+    "research_started",
+    "retrieved",
+    "research_done",
+    "production_d00_authorization_unavailable",
+    "production_cloud_dispatch_requested",
+    "production_cloud_result"
+   ]
+  },
+  "peerExistingTaskStatus": {
+   "status": 403,
+   "reason": "forbidden"
+  }
+ }
+}

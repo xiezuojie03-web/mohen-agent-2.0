@@ -1,0 +1,352 @@
+{
+ "at": "2026-12-23T04:12:18.149Z",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+ "checks": {
+  "login": {
+   "qa": {
+    "status": 200,
+    "ok": true,
+    "hasCookie": true
+   },
+   "peer": {
+    "status": 200,
+    "ok": true,
+    "hasCookie": true
+   }
+  },
+  "idempotency_key": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+  "invalidBriefOverBudget": {
+   "status": 400,
+   "reason": "brief_invalid",
+   "issues": [
+    {
+     "field": "constraints.budget_ceiling",
+     "code": "above_policy"
+    }
+   ],
+   "missing": []
+  },
+  "invalidBriefMissingQuestion": {
+   "status": 400,
+   "reason": "brief_invalid",
+   "issues": [
+    {
+     "field": "question",
+     "code": "missing"
+    }
+   ]
+  },
+  "anonymousCreate": {
+   "status": 401,
+   "reason": "login_required"
+  },
+  "peerCreateOnQaProject": {
+   "status": 404,
+   "reason": "project_not_found",
+   "taskCreated": false
+  },
+  "workForbidden": {
+   "status": 403,
+   "reason": "work_forbidden"
+  },
+  "create": {
+   "status": 200,
+   "ok": true,
+   "reason": null,
+   "cacheControl": "no-store",
+   "resultStatus": "hold",
+   "hold_reason": "budget",
+   "missing_requirements": [],
+   "task_id": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+   "brief_asset_ref": {
+    "asset_id": "e0dae309-0b48-5e80-a242-05f096339c81",
+    "revision_id": "8068e849-0186-42d7-bb04-e6fd65e9e75e",
+    "revision_no": 1
+   },
+   "brief_missing_fields": [],
+   "brief_missing_constraints": [],
+   "u0_confirmed": true,
+   "u0_receipt": {
+    "schema": "mohen.studio-u0-confirmation.v1",
+    "receipt_id": "23e41f5a-7c38-56ee-a5c5-b278563010c6",
+    "task_id": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+    "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+    "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "actor_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "brief_asset_id": "e0dae309-0b48-5e80-a242-05f096339c81",
+    "brief_asset_revision_id": "8068e849-0186-42d7-bb04-e6fd65e9e75e",
+    "brief_asset_revision_no": 1,
+    "request_id": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+    "idempotency_key": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+    "request_hash": "b7ea37f2269c3d1ce57dce746e0dbaa26a1adecfe28b4bb4fd94d461deee052a",
+    "brief_schema": "mohen.studio-research-brief.v2",
+    "confirmed_at": "2026-12-23T04:12:33.470Z"
+   },
+   "gap_projection": [
+    {
+     "gap_id": "rg_757645266232f12d",
+     "kind": "EXECUTION_HOLD",
+     "status": "OPEN",
+     "blocking": true,
+     "responsibility": "owner",
+     "next_action": "AUTHORIZE_BUDGET_OR_ADJUST_SCOPE",
+     "statement": "研究预算不足，已在执行前暂停"
+    }
+   ],
+   "replayed": false,
+   "degenerate": false
+  },
+  "replay": {
+   "status": 200,
+   "ok": true,
+   "resultStatus": "hold",
+   "hold_reason": "budget",
+   "task_id": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+   "replayed": true,
+   "u0_receipt_id": "23e41f5a-7c38-56ee-a5c5-b278563010c6",
+   "sameReceipt": true,
+   "sameTask": true,
+   "brief_asset_ref": {
+    "asset_id": "e0dae309-0b48-5e80-a242-05f096339c81",
+    "revision_id": "8068e849-0186-42d7-bb04-e6fd65e9e75e",
+    "revision_no": 1
+   }
+  },
+  "constraintChangedConflict": {
+   "status": 409,
+   "ok": false,
+   "reason": "STUDIO_RESEARCH_TASK_IDEMPOTENCY_CONFLICT",
+   "task_id": null
+  },
+  "statusReadback": {
+   "status": 200,
+   "cacheControl": "private, no-store",
+   "taskStatus": "hold",
+   "holdReason": "budget",
+   "budgetSpent": 1,
+   "reserved": 0,
+   "ceiling": 1,
+   "studioState": "U0_CONFIRMED",
+   "briefSchema": "mohen.studio-research-brief.v2",
+   "briefAssetRef": {
+    "asset_id": "e0dae309-0b48-5e80-a242-05f096339c81",
+    "revision_id": "8068e849-0186-42d7-bb04-e6fd65e9e75e",
+    "revision_no": 1
+   },
+   "briefSnapshot": {
+    "schema": "mohen.studio-research-brief.v2",
+    "question": {
+     "state": "user_specified",
+     "value": "请仅依据本项目已保存的材料，说明金泽古桥与水网的关系，并标明哪些可证实、哪些仍待查证。"
+    },
+    "topic": {
+     "state": "user_specified",
+     "value": "jinze"
+    },
+    "fields": {
+     "objects": {
+      "state": "user_specified",
+      "value": [
+       "万安桥",
+       "普济桥"
+      ]
+     },
+     "audience": {
+      "state": "user_specified",
+      "value": "地方文史读者"
+     },
+     "output_form": {
+      "state": "user_specified",
+      "value": "研究底稿"
+     },
+     "spatial_scope": {
+      "state": "user_specified",
+      "value": "金泽古镇"
+     },
+     "temporal_scope": {
+      "state": "user_specified",
+      "value": "明清至近代"
+     },
+     "expression_goal": {
+      "state": "user_specified",
+      "value": "区分可证实与待查证的判断"
+     },
+     "acceptance_criteria": {
+      "state": "user_specified",
+      "value": "每个判断都需要可复核的出处或明确标注未见来源"
+     },
+     "comparison_dimensions": {
+      "state": "user_specified",
+      "value": [
+       "建造年代",
+       "空间位置",
+       "与寺院的关系"
+      ]
+     }
+    },
+    "constraints": {
+     "time_limit": {
+      "value": "本次请求内",
+      "source": "user"
+     },
+     "budget_ceiling": {
+      "value": 1,
+      "source": "user"
+     },
+     "research_scope": {
+      "value": "仅本项目已保存材料",
+      "source": "user"
+     },
+     "external_processing": {
+      "value": "local_only",
+      "source": "user"
+     }
+    },
+    "missing_fields": [],
+    "missing_constraints": []
+   },
+   "effective_constraints": {
+    "budget_ceiling": 1,
+    "external_processing": "local_only"
+   },
+   "u0_receipt": {
+    "schema": "mohen.studio-u0-confirmation.v1",
+    "receipt_id": "23e41f5a-7c38-56ee-a5c5-b278563010c6",
+    "task_id": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+    "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+    "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "actor_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "brief_asset_id": "e0dae309-0b48-5e80-a242-05f096339c81",
+    "brief_asset_revision_id": "8068e849-0186-42d7-bb04-e6fd65e9e75e",
+    "brief_asset_revision_no": 1,
+    "request_id": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+    "idempotency_key": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+    "request_hash": "b7ea37f2269c3d1ce57dce746e0dbaa26a1adecfe28b4bb4fd94d461deee052a",
+    "brief_schema": "mohen.studio-research-brief.v2",
+    "confirmed_at": "2026-12-23T04:12:33.470Z"
+   },
+   "gapProjection": {
+    "schema": "mohen.studio-research-gaps.v1",
+    "gaps": [
+     {
+      "gap_id": "rg_757645266232f12d",
+      "kind": "EXECUTION_HOLD",
+      "status": "OPEN",
+      "blocking": true,
+      "responsibility": "owner",
+      "next_action": "AUTHORIZE_BUDGET_OR_ADJUST_SCOPE",
+      "statement": "研究预算不足，已在执行前暂停"
+     }
+    ],
+    "history": [
+     {
+      "gap_id": "rg_757645266232f12d",
+      "event": "opened",
+      "actor": "research_d04",
+      "basis": "OBSERVED_IN_CURRENT_RESEARCH_RESULT"
+     }
+    ]
+   },
+   "receipts": [
+    {
+     "kind": "checkpoint",
+     "stage": "U0",
+     "toolId": null,
+     "status": "settled",
+     "cost": "0"
+    },
+    {
+     "kind": "tool",
+     "stage": "tool",
+     "toolId": "retrieve-local",
+     "status": "reserved",
+     "cost": "0"
+    },
+    {
+     "kind": "tool",
+     "stage": "tool",
+     "toolId": "retrieve-local",
+     "status": "settled",
+     "cost": "0"
+    },
+    {
+     "kind": "tool",
+     "stage": "tool",
+     "toolId": "llm-understand",
+     "status": "reserved",
+     "cost": "1"
+    },
+    {
+     "kind": "tool",
+     "stage": "tool",
+     "toolId": "llm-understand",
+     "status": "settled",
+     "cost": "1"
+    },
+    {
+     "kind": "tool",
+     "stage": "tool",
+     "toolId": "retrieve-local",
+     "status": "reserved",
+     "cost": "0"
+    },
+    {
+     "kind": "tool",
+     "stage": "tool",
+     "toolId": "retrieve-local",
+     "status": "settled",
+     "cost": "0"
+    },
+    {
+     "kind": "checkpoint",
+     "stage": "hold",
+     "toolId": null,
+     "status": "hold",
+     "cost": "0"
+    }
+   ],
+   "nextAllowedActions": [
+    "return_anchor"
+   ]
+  },
+  "events": {
+   "status": 200,
+   "count": 6,
+   "names": [
+    "studio:task_created",
+    "studio:brief_asset_saved",
+    "U0:u0_confirmed",
+    "D04:research_started",
+    "D04:budget_hold",
+    "research:research_gap_opened"
+   ],
+   "u0BeforeStart": true,
+   "briefBeforeU0": true,
+   "startCount": 1,
+   "u0ConfirmedCount": 1,
+   "researchStartedPayload": {
+    "u0_receipt_id": "23e41f5a-7c38-56ee-a5c5-b278563010c6",
+    "brief_asset_ref": {
+     "asset_id": "e0dae309-0b48-5e80-a242-05f096339c81",
+     "revision_id": "8068e849-0186-42d7-bb04-e6fd65e9e75e",
+     "revision_no": 1
+    }
+   },
+   "gapEvents": [
+    "research_gap_opened"
+   ]
+  },
+  "taskAccess": {
+   "peerStatus": 403,
+   "peerReason": "forbidden",
+   "anonStatus": 401,
+   "anonReason": "login_required"
+  },
+  "taskCount": {
+   "before": 20,
+   "after": 21,
+   "delta": 1
+  }
+ }
+}
