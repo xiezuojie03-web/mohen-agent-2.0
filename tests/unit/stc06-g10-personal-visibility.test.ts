@@ -36,7 +36,7 @@ describe("STC-06 Batch-10 WP-G6-01 授权状态可见（GL-015）", () => {
   });
 });
 
-describe("STC-06 Batch-10 WP-G6-02 概览/札记投影", () => {
+describe("STC-06 Batch-10 概览/札记投影", () => {
   it("Tags 已渲染，札记超过 5 条可展开查看（复用已加载列表）", () => {
     const code = src("apps/web/app/personal/PersonalSpaceWorkbench.tsx");
     expect(code).toContain('id="personal-live-tags"');
@@ -64,5 +64,49 @@ describe("STC-06 Batch-10 WP-G6-02 概览/札记投影", () => {
     expect(repo).toContain("personal.preference_change_events");
     expect(repo).toContain("audioMuted: input.audioMuted === undefined ? base.audioMuted : input.audioMuted === true");
     expect(repo).toContain("proactiveHintsEnabled: input.proactiveHintsEnabled === undefined");
+  });
+
+  it("PER-017/019 札记列表呈现源对象修订引用，关联不构成读取依据或授权，PER-019/020 保持 HOLD", () => {
+    const code = src("apps/web/app/personal/PersonalSpaceWorkbench.tsx");
+    expect(code).toContain("targetSourceType");
+    expect(code).toContain("targetSourceRevision");
+    expect(code).toContain("仅指向修订，不代表可读取依据或授权");
+    expect(code).toContain("札记多对象关联（PER-019）与札记依据查看（PER-020）");
+    expect(code).toContain("保持 HOLD");
+    const repo = src("packages/data-access/src/personal-objects-repository.mjs");
+    expect(repo).toContain("target_source_type, target_source_id, target_source_revision");
+    expect(repo).toContain("target_source_type: 'targetSourceType'");
+    expect(repo).toContain("target_source_revision: 'targetSourceRevision'");
+  });
+
+  it("PER-002 访问门：Personal 页面登录门 + 主体非 ACTIVE 拒绝（PRINCIPAL_MISMATCH）", () => {
+    const page = src("apps/web/app/personal/page.tsx");
+    expect(page).toContain("getSession()");
+    expect(page).toContain('redirect("/login")');
+    const route = src("apps/web/app/api/personal/principal/route.ts");
+    expect(route).toContain("identity.principalStatus !== \"ACTIVE\"");
+    expect(route).toContain("PRINCIPAL_MISMATCH");
+    const workbench = src("apps/web/app/personal/PersonalSpaceWorkbench.tsx");
+    expect(workbench).toContain("未登录访问个人空间会转到登录页");
+    expect(workbench).toContain("非 ACTIVE 时一律拒绝（PRINCIPAL_MISMATCH）");
+  });
+
+  it("PER-021/024 Account/Principal/AccountStatus 分层与 PersonalProfile 边界、隐私透明度面板", () => {
+    const workbench = src("apps/web/app/personal/PersonalSpaceWorkbench.tsx");
+    expect(workbench).toContain("account_status?: string");
+    expect(workbench).toContain('id="personal-privacy-heading"');
+    expect(workbench).toContain("基本资料（PersonalProfile）");
+    expect(workbench).toContain("不把 username / email / roles 冒充你自述的个人资料");
+    expect(workbench).toContain("ProductLevel（不在本区推断或展示）");
+    expect(workbench).toContain("GovernanceGrant（平台治理授权未接入本区）");
+    expect(workbench).toContain("PersonalDataGrant（见下方“个人数据授权”，默认 DENY）");
+    expect(workbench).toContain("删除个人记录不删除源 EXP / Studio / WATCH");
+    expect(workbench).toContain("ACCOUNT_CLOSURE_NOT_IMPLEMENTED");
+    expect(workbench).toContain("503 不算授权成功");
+    // 接个人空间墨痕：适配器注册在 Personal 工作面内，保持唯一全局墨痕，不新建第二套入口。
+    expect(workbench).toContain("registerWorkfaceAdapterIfAbsent");
+    expect(workbench).toContain('id: "personal"');
+    expect(workbench).toContain("surface: \"personal\"");
+    expect(workbench).toContain("returnAnchor: { surface: \"personal\", path: \"/personal\"");
   });
 });

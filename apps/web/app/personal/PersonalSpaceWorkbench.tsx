@@ -33,6 +33,8 @@ interface MeUser {
   email: string;
   username: string;
   roles: string[];
+  // GL-010：账户状态只来自 public.users.status（AccountStatus），与 Principal/Grant 等分层表达。
+  account_status?: string;
 }
 
 interface LiveSaveRow {
@@ -60,6 +62,10 @@ interface LiveNoteRow {
   noteStatus: string;
   rowVersion?: number;
   updatedAt: string;
+  // PER-017/019：列表摘要已返回的源对象引用字段；只用于展示指向哪个修订，不代表读取依据或授权。
+  targetSourceType?: string | null;
+  targetSourceId?: string | null;
+  targetSourceRevision?: string | null;
 }
 interface LiveTagRow {
   id: string;
@@ -1045,6 +1051,12 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
                     <span className="personal__recent-meta">
                       {note.noteStatus} · {new Date(note.updatedAt).toLocaleString("zh-CN")}
                     </span>
+                    {/* PER-017/019：关联可见性 = 展示本人札记指向的源对象与精确修订；仅指向，不读取源内容、不构成授权。 */}
+                    <span className="personal__recent-meta">
+                      关联源对象：{note.targetSourceType ?? "未提供"}@{note.targetSourceId ? note.targetSourceId.slice(0, 8) : "—"}
+                      {note.targetSourceRevision ? ` · 修订 ${note.targetSourceRevision.slice(0, 8)}` : ""}
+                      （仅指向修订，不代表可读取依据或授权）
+                    </span>
                     <button type="button" className="personal__link-btn" disabled={busy} onClick={() => startEdit(note)}>
                       编辑
                     </button>
@@ -1063,6 +1075,10 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
           )}
         </>
       )}
+      <p className="personal__empty-note">
+        札记当前只保存一个源对象修订引用（target_ref）；札记多对象关联（PER-019）与札记依据查看（PER-020）
+        在能力级证据补齐前保持 HOLD，不把引用当作读取依据或授权，也不据此回读源内容。
+      </p>
       {creating ? (
         <div className="personal__access-form">
           <p className="personal__empty-note">新建札记关联本人作品的精确修订（无需手填 UUID）。</p>
@@ -2120,7 +2136,8 @@ function LiveControl({
         </h2>
         <p className="personal__panel-desc">
           以下为账户身份展示（来自认证接口，非个人领域数据）。PersonalDataGrant 默认 DENY，
-          未授权时不向任何服务提供个人数据。
+          未授权时不向任何服务提供个人数据。访问门：未登录访问个人空间会转到登录页；只有个人主体状态为 ACTIVE
+          的账户可读写个人域，非 ACTIVE 时一律拒绝（PRINCIPAL_MISMATCH）；注册按当前账户与邀请码规则执行。
         </p>
         <dl className="personal__identity">
           <div className="personal__identity-row">
@@ -2142,6 +2159,16 @@ function LiveControl({
             </dd>
           </div>
           <div className="personal__identity-row">
+            <dt>账户状态</dt>
+            <dd>
+              {identityState === "LOADING"
+                ? "加载中…"
+                : identityState === "READY" && identity
+                  ? (identity.account_status ?? "未由身份接口提供")
+                  : "身份读取失败"}
+            </dd>
+          </div>
+          <div className="personal__identity-row">
             <dt>个人主体</dt>
             <dd>
               {live.state === "LOADING"
@@ -2152,6 +2179,16 @@ function LiveControl({
             </dd>
           </div>
         </dl>
+        {/* PER-021：明确认证身份卡片与 PersonalProfile 的边界，不以 username/email/roles 冒充用户自述档案。 */}
+        <p className="personal__hold-note">
+          基本资料（PersonalProfile）由独立的 PersonalProfile 契约管理；当前没有接入独立的个人资料服务，
+          本区只展示账户身份与个人主体状态，不把 username / email / roles 冒充你自述的个人资料，也不复制账户身份真源。
+        </p>
+        <p className="personal__hold-note">
+          分层表达：Account（账户身份，见上）、Principal（个人主体状态，见上）、AccountStatus（账户状态，见上）、
+          ProductLevel（不在本区推断或展示）、Membership（在下方“项目与平台权限”单独呈现）、
+          GovernanceGrant（平台治理授权未接入本区）、PersonalDataGrant（见下方“个人数据授权”，默认 DENY）。
+        </p>
       </section>
 
       <section className="personal__control-section" aria-labelledby="personal-preferences-heading">
@@ -2225,6 +2262,51 @@ function LiveControl({
             ))}
           </ul>
         )}
+      </section>
+
+      <section className="personal__control-section" aria-labelledby="personal-privacy-heading">
+        <h2 className="personal__panel-title" id="personal-privacy-heading">
+          隐私与数据管理（PER-024）
+        </h2>
+        <p className="personal__panel-desc">
+          默认 DENY：个人数据只由你本人的可信会话读取；项目成员关系、平台角色或 Agent 推断都不构成个人数据授权。
+          本面板只做透明度说明，不新增接口、不放宽默认 DENY。
+        </p>
+        <ul className="personal__domains">
+          <li className="personal__domain">
+            <strong className="personal__domain-code">数据</strong>
+            <span className="personal__domain-name">本人私有</span>
+            <span className="personal__domain-note">
+              收藏、专题集、札记、标签、兴趣、继续体验、旅程、账号级偏好与导出/删除回执均只属于本人，默认仅本人可见；
+              札记正文不进入全局墨痕情境或授权令牌。
+            </span>
+          </li>
+          <li className="personal__domain">
+            <strong className="personal__domain-code">授权</strong>
+            <span className="personal__domain-name">按主体/受托方/用途/范围/动作/期限</span>
+            <span className="personal__domain-note">
+              PersonalDataGrant 逐请求重验主体、受托方、用途、数据范围、允许动作与期限；未登记用途或受托方、无授权、
+              过期、暂停或已撤回一律拒绝，撤回后禁止继续读取、推断、外传或缓存复用；激活端点保持 HOLD（XWK-014
+              与用途/受托方注册未签认前维持 DENY/503，503 不算授权成功）。
+            </span>
+          </li>
+          <li className="personal__domain">
+            <strong className="personal__domain-code">导出删除</strong>
+            <span className="personal__domain-name">仅个人域记录</span>
+            <span className="personal__domain-note">
+              导出与删除（PER-022/PER-023）只处理个人域记录：删除个人记录不删除源 EXP / Studio / WATCH /
+              WorkRevision / 治理审计；LegalHold 阻断、RetentionHold 按类暂留、备份周期与最小审计分别如实呈现。
+            </span>
+          </li>
+          <li className="personal__domain">
+            <strong className="personal__domain-code">注销</strong>
+            <span className="personal__domain-name">按原合同与准入</span>
+            <span className="personal__domain-note">
+              账户停用/注销属于身份服务，不在个人空间数据删除范围；当前未实现账户注销流程（ACCOUNT_CLOSURE_NOT_IMPLEMENTED），
+              按原合同与准入另行处理，不作虚假完成表示。
+            </span>
+          </li>
+        </ul>
       </section>
 
       <section className="personal__control-section" aria-labelledby="personal-export-heading">
