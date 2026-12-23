@@ -154,3 +154,23 @@ it("fails inventory closed if source-registration lookup fails for reasons other
  expect(response.status).toBe(503);
  expect(JSON.stringify(await response.json())).not.toContain("permission denied");
 });
+it("marks an original UNBOUND when DB registration helper reports NOT_BOUND, without hiding BOUND siblings",async()=>{
+ const other="22222222-2222-4222-8222-222222222222";
+ state.list.mockResolvedValue([
+  {original_id:id,project_id:id,asset_revision_id:id,file_name:"unbound.txt",
+   content_type:"text/plain",sha256:"a".repeat(64),byte_size:32,state:"STORED_VERIFIED"},
+  {original_id:other,project_id:id,asset_revision_id:other,file_name:"bound.txt",
+   content_type:"text/plain",sha256:"b".repeat(64),byte_size:64,state:"STORED_VERIFIED"},
+ ]);
+ state.registration.mockImplementation(async(original)=>{
+  if(original===other)return{original_id:other,project_id:id,source_version_id:other,
+   asset_revision_id:other,content_type:"text/plain",sha256:"b".repeat(64),byte_size:64};
+  throw new Error("PRIVATE_SOURCE_REGISTRATION_NOT_BOUND");
+ });
+ const response=await GET(new Request("http://test.invalid/api/studio/attachments?project_id="+id));
+ expect(response.status).toBe(200);
+ expect((await response.json()).originals).toMatchObject([
+  {original_id:id,registration_state:"UNBOUND",source_version_id:null},
+  {original_id:other,registration_state:"BOUND",source_version_id:other},
+ ]);
+});

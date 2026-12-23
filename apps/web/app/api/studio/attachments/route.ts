@@ -10,6 +10,10 @@ export const dynamic = "force-dynamic";
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ALLOWED=new Set(["application/pdf","text/plain","image/png","image/jpeg","image/webp","application/octet-stream"]);
 const noStore={"Cache-Control":"no-store"};
+// Absent/invalid L0 registration means this original is UNBOUND, never a reason
+// to hide every other original in the project. Any other SQL/RLS error still
+// propagates to fail the whole inventory closed.
+const ABSENT_REGISTRATION=new Set(["PRIVATE_SOURCE_REGISTRATION_INVALID","PRIVATE_SOURCE_REGISTRATION_NOT_BOUND"]);
 function fail(reason:string,status:number){return NextResponse.json({ok:false,reason},{status,headers:noStore});}
 function errorResult(e:unknown){
  const code=e instanceof Error?e.message:"";
@@ -129,9 +133,7 @@ export async function GET(req:Request){
        registrationState="BOUND";sourceVersionId=registration.source_version_id;
      }
     }catch(error){
-     // The existing helper reports absent/invalid registration by this exact
-     // code; all other SQL/RLS errors must propagate, not become "no source".
-     if(!(error instanceof Error&&error.message==="PRIVATE_SOURCE_REGISTRATION_INVALID"))throw error;
+     if(!(error instanceof Error&&ABSENT_REGISTRATION.has(error.message)))throw error;
     }
     checked.push({
      original_id:original.original_id,project_id:original.project_id,
