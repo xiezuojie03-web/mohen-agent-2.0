@@ -75,6 +75,7 @@ node_modules
 /sources/
 /supabase/
 /tasks/
+tasks/*
 /tests/
 /vitest*.config.ts
 /apps/d00-authority/
