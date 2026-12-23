@@ -231,11 +231,18 @@ export async function generateDirectorPlans(
   return generateDirectorPlansFromFacts(facts, brief, auth);
 }
 
-/** H3 may copy only the exact 「（出处：…）」 part or the exact snippet of one
- *  material instead of the whole fact string. Resolve it back to that single
- *  source fact; never widen beyond the facts actually passed in. */
+/** H3 may reference one numbered input fact by its strict index alias ("[0]"/"0"),
+ *  or copy only the exact 「（出处：…）」 part or the exact snippet of one material
+ *  instead of the whole fact string. Resolve it back to that single source fact;
+ *  never widen beyond the facts actually passed in. Long verbatim copies are
+ *  error-prone for LLMs, so the numbered alias is the primary path. */
 function resolveBeatProvenanceRef(ref: string, facts: string[]): string | null {
   if (facts.includes(ref)) return ref;
+  const indexAlias = /^(?:\[(\d+)\]|(\d+))$/.exec(ref.trim());
+  if (indexAlias) {
+    const idx = Number(indexAlias[1] ?? indexAlias[2]);
+    return Number.isSafeInteger(idx) && idx >= 0 && idx < facts.length ? facts[idx] : null;
+  }
   const matches = facts.filter((fact) => {
     const m = /（出处：([\s\S]+)）$/.exec(fact);
     if (!m) return false;
@@ -272,9 +279,9 @@ export async function generateBeats(plan: DirectorPlan, facts: string[], auth?: 
   if (directorExternalProcessingBlocker(auth)) return null;
   if (!validPlan(plan) || !strings(facts) || !facts.length) return null;
   const system = `你是墨痕的创作编导。基于给定的真实历史材料和一个选定的讲故事方案，生成这部短作品的分镜章节。
-铁律：1. 只能使用材料里的事实，禁止新增任何年份、地名、人物、关系、事件；2. 每章给出 title（标题）、narration（旁白，2-3句话，纪录片口吻，只讲有据内容）、visual（画面建议，1句，基于材料里的对象）、directorTimecodeMs（导演时码，毫秒，从0递增，各章间隔约5000-15000）、provenanceRefs（每项必须整条原样复制输入真实材料列表中的某一条完整字符串，包含句末的（出处：…）整段；不得截断、改写或自编标识符）；3. 共 3-5 章；时码是播放时间，不是历史年代。4. 只输出 JSON：{"beats":[{"title":"...","narration":"...","visual":"...","directorTimecodeMs":0,"provenanceRefs":["..."]}]}，不要多余文字。`;
+铁律：1. 只能使用材料里的事实，禁止新增任何年份、地名、人物、关系、事件；2. 每章给出 title（标题）、narration（旁白，2-3句话，纪录片口吻，只讲有据内容）、visual（画面建议，1句，基于材料里的对象）、directorTimecodeMs（导演时码，毫秒，从0递增，各章间隔约5000-15000）、provenanceRefs（每项必须是「真实材料」编号列表中的编号字符串，如 "[0]" 或 "[1]"；服务端据此精确解析为该条完整原文事实，禁止抄写整条原文、截断、改写或自编标识符）；3. 共 3-5 章；时码是播放时间，不是历史年代。4. 只输出 JSON：{"beats":[{"title":"...","narration":"...","visual":"...","directorTimecodeMs":0,"provenanceRefs":["[0]"]}]}，不要多余文字。`;
 
-  const user = `真实材料：\n${facts.map((f) => "- " + f).join("\n")}\n\n选定方案：${plan.angle}\n结构要点：${plan.points.join("；")}`;
+  const user = `真实材料：\n${facts.map((f, i) => `[${i}] ${f}`).join("\n")}\n\n选定方案：${plan.angle}\n结构要点：${plan.points.join("；")}`;
   const text = await callLlm(system, user, 0.7, auth, "llm_director_h3");
   if (!text) return null;
   return parseBeatCandidates(parseJson(text), facts);

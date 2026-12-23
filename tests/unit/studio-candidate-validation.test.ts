@@ -31,6 +31,16 @@ it('rejects a truncated 出处 that is not an exact part of any fact',()=>{
   expect(parseBeatCandidates({beats:[{...beat,provenanceRefs:['私有原件证据候选']}]},[fact])).toBeNull();
   expect(parseBeatCandidates({beats:[{...beat,provenanceRefs:['出处：私有原件证据候选 · original-3']}]},[fact])).toBeNull();
 });
+it('resolves numbered provenance aliases deterministically to the exact input facts',()=>{
+  const facts=['甲事实。（出处：original-a / read unit r1 / evidence e1）','乙事实。（出处：original-b）'];
+  expect(parseBeatCandidates({beats:[{...beat,provenanceRefs:['[0]']}, {...beat,title:'第二章',directorTimecodeMs:8000,provenanceRefs:['1']}]},facts))
+    .toEqual([{...beat,provenanceRefs:[facts[0]]},{...beat,title:'第二章',directorTimecodeMs:8000,provenanceRefs:[facts[1]]}]);
+});
+it('rejects out-of-range numbered aliases and corrupted verbatim provenance copies',()=>{
+  const fact='在县境西南部。古名白苎里。（出处：私有原件证据候选 · shl-dmz-b6f030537b16.json.txt · Private original 84f942a5 / read unit b06d2a53-b459-3be7-c399-dcb8bcac03f5 / evidence 673886e8）';
+  for(const ref of ['[2]','[-1]','[0.5]','在县境西南部。古名白苎里。（出处：私有原件证据候选 · shl-dmz-b6f030537b16.json.txt · Private original 84f942a5 / read unit b06d2a53-b459-3be7-c399-dcb8bcac03f5f / evidence 673886e8）'])
+    expect(parseBeatCandidates({beats:[{...beat,provenanceRefs:[ref]}]},[fact])).toBeNull();
+});
 import {parseJson} from '../../apps/web/lib/studio-creation';
 it('parses strict JSON without rewriting escaped quotes or backslashes',()=>{
   const text='{"visualStyle":{"style":"他说\\"好\\"","palette":"p\\\\q","shot":"s"},"soundtrack":{"plan":"x","note":"y"}}';
