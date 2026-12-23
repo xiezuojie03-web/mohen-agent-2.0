@@ -131,5 +131,10 @@
    "effect": "Use /api/works/media/[assetId] fail-closed behavior: per-request eligibility, display right, STORED_VERIFIED, SHA equality, MIME whitelist, same owner/project; revoked/missing/wrong-byte/foreign/crop-mismatch all 404 with no-store/nosniff; no public URL or storage key exposure."
   }
  ],
- "verdict": "KNO019_BATCH03_PARTIAL_PROXY_BOUNDARY_WITH_LIMITATIONS"
+ "verdict": "KNO019_BATCH03_PARTIAL_PROXY_BOUNDARY_WITH_LIMITATIONS",
+ "deployed_baseline": {
+  "commit": "c96370cc979fa90b827d7401f12b377c507e584e",
+  "deployment_id": "dpl_HZvaxNYkCAYFSPc4d8zWYTUqGx5Z",
+  "route_fix_deployed": true
+ }
 }

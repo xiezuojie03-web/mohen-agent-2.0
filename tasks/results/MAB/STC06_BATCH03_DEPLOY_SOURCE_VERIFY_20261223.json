@@ -1,14 +1,14 @@
 {
  "schema": "mohen.stc06.batch03.wp-g7-06.deploy-source-verification.v1",
- "generated_at": "2026-12-23T01:45:34.251Z",
+ "generated_at": "2026-12-23T02:19:26.581Z",
  "work_package": "WP-G7-06",
  "capability_ids": [],
  "scope": "clean source package manifest, clean staging, dry-run plan match, controlled production deployment, deployment tree readback, alias rollback test, post-deploy reads, function tracing include verification",
- "source_commit": "fe86351051a04e12ab2a18a73dbbd0a7efa68377",
+ "source_commit": "c96370cc979fa90b827d7401f12b377c507e584e",
  "manifest": {
   "file_count": 921,
-  "total_bytes": 53922066,
-  "digest": "196f4287dbd26e2bbe0beb64b7628b43600088597e87f42d4e4dacd7ce50cf42",
+  "total_bytes": 53923398,
+  "digest": "b523d99bf1c0fef62d957d989f2c4c9742a8dde38cff0a6ebc5c572a257954ba",
   "allowlist": [
    ".env.example",
    ".vercelignore",
@@ -28,19 +28,18 @@
   "file_hashes_sha256_available_in_local_manifest": true
  },
  "staging_dry_run": {
-  "base_path_note": "dry run base path is local staging dir (not disclosed)",
   "file_count": 921,
-  "total_size": 53922066,
+  "total_size": 53923398,
   "ignored_count": 0,
   "planned_matches_manifest": true
  },
  "deployment": {
-  "deployment_id": "dpl_J2VoQj45VAHR928xZRnTHDNNVaFx",
-  "deployment_url": "mohen-agent-2-0-o5vbm6dd7-napoles1.vercel.app",
+  "deployment_id": "dpl_HZvaxNYkCAYFSPc4d8zWYTUqGx5Z",
+  "deployment_url": "mohen-agent-2-0-7ndjm940z-napoles1.vercel.app",
   "ready_state": "READY",
   "source": "cli",
-  "author_commit_meta": {
-   "githubCommitSha": "fe86351051a04e12ab2a18a73dbbd0a7efa68377",
+  "commit_meta": {
+   "githubCommitSha": "c96370cc979fa90b827d7401f12b377c507e584e",
    "githubCommitRef": "main"
   },
   "tree": {
@@ -60,7 +59,7 @@
    "rows": [
     {
      "alias": "mohen-agent-2-0.vercel.app",
-     "deploymentId": "dpl_J2VoQj45VAHR928xZRnTHDNNVaFx"
+     "deploymentId": "dpl_HZvaxNYkCAYFSPc4d8zWYTUqGx5Z"
     }
    ]
   },
@@ -74,8 +73,8 @@
   "verdict": "DEPLOY_SOURCE_VERIFIED"
  },
  "rollback_test": {
-  "target_deployment_id": "dpl_4jcCdioYnuuxhNoHGmB9it2Czfbf",
-  "target_commit": "456ab7cc502a3611199d02c07b158138436863d1",
+  "target_deployment_id": "dpl_J2VoQj45VAHR928xZRnTHDNNVaFx",
+  "target_commit": "fe86351051a04e12ab2a18a73dbbd0a7efa68377",
   "alias_switched": true,
   "alias_bound_to_target": true,
   "checks": {
@@ -86,11 +85,12 @@
    "alias_bound": true
   },
   "verdict": "DEPLOY_SOURCE_VERIFIED",
-  "restored_to": "dpl_J2VoQj45VAHR928xZRnTHDNNVaFx",
+  "restored_to": "dpl_HZvaxNYkCAYFSPc4d8zWYTUqGx5Z",
   "restored_verified": true,
   "http_reads_after_restore": {
    "status": 200
-  }
+  },
+  "rollback_http": 200
  },
  "post_deploy_http_reads": [
   {
@@ -106,13 +106,22 @@
    "status": 200
   },
   {
-   "url": "https://mohen-agent-2-0-o5vbm6dd7-napoles1.vercel.app/",
+   "url": "https://mohen-agent-2-0-7ndjm940z-napoles1.vercel.app/",
    "status": 200
+  },
+  {
+   "url": "https://mohen-agent-2-0.vercel.app/api/works/media/dd0ffa3b-db10-4673-9fa8-eed17e7e3246",
+   "status": 404,
+   "documented_expected": "local-only original missing from cloud backend; fail closed"
+  },
+  {
+   "url": "https://mohen-agent-2-0.vercel.app/api/works/media/00000000-0000-4000-8000-000000000000",
+   "status": 404
   }
  ],
  "function_tracing_includes": {
   "schema": "mohen.deploy-function-tracing-check.v1",
-  "checked_at": "2026-12-23T01:45:33.830Z",
+  "checked_at": "2026-12-23T02:19:08.846Z",
   "tracing_root_matches_repo": true,
   "routes_with_tracing_includes": [
    "/api/admin/d00-authorizations",
