@@ -6,6 +6,15 @@ import type { AgentDecision, Material } from "@mohen/agent-runtime";
 import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
 import type { Beat, DirectorPlan, WorkPanels, H1Finding } from "../../lib/studio-creation";
 import { STAGE_LABELS, deriveActiveStage, deriveUGates } from "../../lib/studio-ugates";
+import {
+  normalizeResearchBrief,
+  researchBriefFingerprint,
+  STRUCTURED_BRIEF_FIELD_LABELS,
+  RESEARCH_CONSTRAINT_LABELS,
+  type NormalizedResearchBrief,
+  type StructuredBriefFieldKey,
+  type ResearchConstraints,
+} from "../../lib/studio-research-brief";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
 import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import { subscribeHostTaskSync } from "../lib/mohen/host-task-sync";
@@ -61,6 +70,30 @@ type StudioD00AuthorizationReadback = {
 // E-06（B3 §11.5.6 / PDW-00 §9.2.1）：Studio 不实例化局部 Agent、第二消息线程或常驻聊天区。
 // 这里只保留「当前研究委托」的单次回执（委托原话、研究判断、缺口、材料、任务编号），
 // 不保存对话双方消息，也不构成与全局墨痕并列的第二个协作身份。
+type U0ReceiptView = {
+  schema?: string;
+  receipt_id: string;
+  task_id: string;
+  project_id?: string;
+  brief_asset_id?: string;
+  brief_asset_revision_id?: string;
+  request_hash?: string;
+  confirmed_at?: string;
+};
+
+type StructuredGapView = {
+  gap_id: string;
+  kind: string;
+  statement: string;
+  missing_condition?: string;
+  blocking?: boolean;
+  responsibility?: string;
+  next_action?: string;
+  affected_refs?: string[];
+  status: "OPEN" | "RESOLVED";
+  close_evidence?: Array<{ kind?: string; ref?: string; layer?: string }>;
+};
+
 type DelegationReceipt = {
   brief: string;
   judgement?: string;
@@ -69,7 +102,95 @@ type DelegationReceipt = {
   clarify?: string | null;
   degraded?: boolean;
   taskRef?: string;
+  /** 服务端持久化的 U0 回执（先于 research_started）；前端 U0 确认只由它派生。 */
+  u0Receipt?: U0ReceiptView | null;
+  /** 提交时表单草稿键；字段/约束改动后与当前草稿键不一致，旧确认立即失效。 */
+  confirmedDraftKey?: string;
+  gapProjection?: StructuredGapView[] | null;
+  briefMissingFields?: string[];
 };
+
+type BriefMetaState = {
+  objects: string;
+  temporal_scope: string;
+  spatial_scope: string;
+  comparison_dimensions: string;
+  output_form: string;
+  audience: string;
+  expression_goal: string;
+  acceptance_criteria: string;
+  budget_ceiling: string;
+  time_limit: string;
+  research_scope: string;
+  external_processing: "allowed" | "local_only";
+};
+
+const EMPTY_BRIEF_META: BriefMetaState = {
+  objects: "", temporal_scope: "", spatial_scope: "", comparison_dimensions: "",
+  output_form: "", audience: "", expression_goal: "", acceptance_criteria: "",
+  budget_ceiling: "", time_limit: "", research_scope: "", external_processing: "allowed",
+};
+
+function briefListFromInput(text: string): string[] | undefined {
+  const items = text.split(/[,，、;；\n]+/).map((item) => item.trim()).filter(Boolean);
+  return items.length ? items : undefined;
+}
+
+function briefBudgetFromInput(text: string): number | undefined {
+  const trimmed = text.trim();
+  if (!trimmed) return undefined;
+  const value = Number(trimmed);
+  return Number.isFinite(value) ? value : Number.NaN;
+}
+
+/** 表单 → 结构化 Brief 原始输入（只搬用户输入；空字段保持缺省，不代填）。 */
+function rawBriefFromForm(question: string, meta: BriefMetaState) {
+  return {
+    question,
+    objects: briefListFromInput(meta.objects),
+    temporal_scope: meta.temporal_scope,
+    spatial_scope: meta.spatial_scope,
+    comparison_dimensions: briefListFromInput(meta.comparison_dimensions),
+    output_form: meta.output_form,
+    audience: meta.audience,
+    expression_goal: meta.expression_goal,
+    acceptance_criteria: meta.acceptance_criteria,
+    constraints: {
+      budget_ceiling: briefBudgetFromInput(meta.budget_ceiling),
+      time_limit: meta.time_limit,
+      research_scope: meta.research_scope,
+      external_processing: meta.external_processing,
+    },
+  };
+}
+
+function briefMetaFromNormalized(brief: NormalizedResearchBrief): BriefMetaState {
+  const list = (value: string | string[] | null): string => {
+    if (Array.isArray(value)) return value.join("、");
+    return value ?? "";
+  };
+  const constraints: ResearchConstraints = brief.constraints;
+  return {
+    objects: list(brief.fields.objects.value),
+    temporal_scope: brief.fields.temporal_scope.value ?? "",
+    spatial_scope: brief.fields.spatial_scope.value ?? "",
+    comparison_dimensions: list(brief.fields.comparison_dimensions.value),
+    output_form: brief.fields.output_form.value ?? "",
+    audience: brief.fields.audience.value ?? "",
+    expression_goal: brief.fields.expression_goal.value ?? "",
+    acceptance_criteria: brief.fields.acceptance_criteria.value ?? "",
+    budget_ceiling: constraints.budget_ceiling.value === null ? "" : String(constraints.budget_ceiling.value),
+    time_limit: constraints.time_limit.value ?? "",
+    research_scope: constraints.research_scope.value ?? "",
+    external_processing: constraints.external_processing.value,
+  };
+}
+
+function draftBriefKey(question: string, meta: BriefMetaState): { key: string; brief: NormalizedResearchBrief | null } {
+  const normalized = normalizeResearchBrief(rawBriefFromForm(question, meta));
+  if (normalized.ok) return { key: researchBriefFingerprint(normalized.brief), brief: normalized.brief };
+  return { key: "invalid:" + JSON.stringify({ question, ...meta }), brief: null };
+}
 
 const TABS = ["分镜与脚本", "故事结构", "画面风格", "配音旁白", "背景音乐"];
 // B3 §11.5.2 第3条：五阶段是可操作阶段入口，每项带阶段语义与当前状态。
@@ -420,15 +541,31 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         const materialHold = read.state === "HOLD";
         const taskStatus = body.task.status === "done" ? "done" : "hold";
         const prompt = body.task.prompt ?? hostReceipt.title.replace(/^研究委托：/, "");
+        // WP-G1-03：刷新/重开只从服务端 checkpoint 回读结构化 Brief 与 U0 回执，不凭本地文本确认。
+        const restoredBrief = studio.brief_snapshot && typeof studio.brief_snapshot === "object" && !Array.isArray(studio.brief_snapshot)
+          ? studio.brief_snapshot as NormalizedResearchBrief : null;
+        const restoredReceipt = studio.u0_receipt && typeof studio.u0_receipt === "object" && !Array.isArray(studio.u0_receipt)
+          ? studio.u0_receipt as U0ReceiptView : null;
+        const restoredGapProjection = (checkpoint.gapProjection && typeof checkpoint.gapProjection === "object"
+          && Array.isArray((checkpoint.gapProjection as { gaps?: unknown }).gaps))
+          ? (checkpoint.gapProjection as { gaps: StructuredGapView[] }).gaps : null;
+        if (restoredBrief) {
+          setBriefDraft(restoredBrief.question?.value ?? prompt);
+          setBriefMeta(briefMetaFromNormalized(restoredBrief));
+        }
         lastTaskIdRef.current = taskId;
         setCurrentResearch({ taskId, status: taskStatus, materialsPending: materialHold || !decision, userState: asUserControlState(body.user_state) });
         setDelegation({
-          brief: prompt,
+          brief: restoredBrief?.question?.value ?? prompt,
           judgement: decision?.mohenLine ?? "全局墨痕已回读该研究任务；材料仍待当前资格核验。",
           ...(decision ? { materials: decision.materials, gaps: decision.gaps, clarify: decision.clarifyQuestion } : {
             gaps: ["材料仍待当前资格核验：外部线索不是已签发事实；请选择并保存真实原件，再接受证据边界并生成方案。"],
           }),
           taskRef: taskId,
+          u0Receipt: restoredReceipt && restoredReceipt.task_id === taskId ? restoredReceipt : null,
+          ...(restoredBrief && restoredReceipt && restoredReceipt.task_id === taskId
+            ? { confirmedDraftKey: researchBriefFingerprint(restoredBrief) } : {}),
+          gapProjection: restoredGapProjection,
         });
         setResumeNotice("已从全局墨痕回读同一研究任务与回执；未重复创建任务或发起新请求。");
         if (!decision && boundProjectId) {
@@ -470,6 +607,24 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   // 当前研究委托的单次回执（替代原本地消息线程）；briefDraft 是委托表单字段，不是聊天输入。
   const [delegation, setDelegation] = useState<DelegationReceipt|null>(null);
   const [briefDraft, setBriefDraft] = useState("");
+  // WP-G1-03：结构化 Brief 的其余字段与用户约束（STD-B01/STD-B04）；缺省由服务端记 not_specified。
+  const [briefMeta, setBriefMeta] = useState<BriefMetaState>(EMPTY_BRIEF_META);
+  const [briefError, setBriefError] = useState<string|null>(null);
+  // WP-G1-06：独立只读合格知识检索（不建任务、不调模型、不写库）。
+  const [knowledgeQuery, setKnowledgeQuery] = useState("");
+  const [knowledgeBusy, setKnowledgeBusy] = useState(false);
+  const [knowledgeError, setKnowledgeError] = useState<string|null>(null);
+  const [knowledgeResult, setKnowledgeResult] = useState<{
+    queryTerms: string[];
+    g5: { coverage: string; count: number; degraded: boolean; refs: Array<{ id: string; epistemic: string; source_ref: string }> };
+    formal: { coverage: string; sharedCoverage: string; count: number; degraded: boolean; refs: Array<{ layer: string; gate: string; objectId: string; revision: string }> };
+    disposition: string;
+    nextAction: string;
+    mayReuseL5: boolean;
+    mayReuseFormal: boolean;
+    externalProcessingAllowed: boolean;
+    gaps: StructuredGapView[];
+  } | null>(null);
   const [busy, setBusy] = useState(false);
   // 外部线索的许可/权利提示（research_leads.acquisition_candidate），FA-019-02。
   const [leadRights, setLeadRights] = useState<Record<string, { license: string; rights: string; availability: string }>>({});
@@ -538,7 +693,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       const tasksBody=await tasksResponse.json() as {ok?:boolean;tasks?:SavedResearchTask[]};
       if (!tasksResponse.ok || !tasksBody.ok || !Array.isArray(tasksBody.tasks)) throw new Error("已保存研究任务暂时无法读取。");
       const task=tasksBody.tasks.find(t=>t.project_id===project.project_id);
-      let restored:{taskId:string;status:"done"|"hold";prompt:string;decision:AgentDecision|null;materialsPending:boolean;userState?:ResearchUserControlState}|null=null;
+      let restored:{taskId:string;status:"done"|"hold";prompt:string;decision:AgentDecision|null;materialsPending:boolean;userState?:ResearchUserControlState;briefSnapshot?:NormalizedResearchBrief|null;u0Receipt?:U0ReceiptView|null;gapProjection?:StructuredGapView[]|null}|null=null;
       let priorProduction:StudioProductionReadback|null=null;
       let priorD00Authorization:StudioD00AuthorizationReadback|null=null;
       if (task) {
@@ -565,7 +720,13 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           ?decision as AgentDecision:null;
         restored={taskId:task.task_id,status:statusBody.task.status==="done"?"done":"hold",
           prompt:statusBody.task.prompt??task.prompt,decision:validDecision,materialsPending:!validDecision,
-          userState:asUserControlState(statusBody.user_state)};
+          userState:asUserControlState(statusBody.user_state),
+          briefSnapshot:(studio as Record<string,unknown>).brief_snapshot && typeof (studio as Record<string,unknown>).brief_snapshot==="object"
+            ? (studio as Record<string,unknown>).brief_snapshot as NormalizedResearchBrief : null,
+          u0Receipt:(studio as Record<string,unknown>).u0_receipt && typeof (studio as Record<string,unknown>).u0_receipt==="object"
+            ? (studio as Record<string,unknown>).u0_receipt as U0ReceiptView : null,
+          gapProjection:(checkpoint.gapProjection && typeof checkpoint.gapProjection==="object" && Array.isArray((checkpoint.gapProjection as {gaps?:unknown}).gaps))
+            ? (checkpoint.gapProjection as {gaps:StructuredGapView[]}).gaps : null};
         const prodResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/production`,{cache:"no-store"});
         if (prodResponse.ok) {
           const p=await prodResponse.json() as {ok?:boolean;production?:StudioProductionReadback|null;d00_authorization?:StudioD00AuthorizationReadback|null};
@@ -687,8 +848,13 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       if (restored) {
         lastTaskIdRef.current=restored.taskId;
         setCurrentResearch({taskId:restored.taskId,status:restored.status,materialsPending:restored.materialsPending,userState:restored.userState});
+        const restoredReceipt = restored.u0Receipt && restored.u0Receipt.task_id === restored.taskId ? restored.u0Receipt : null;
+        if (restored.briefSnapshot) {
+          setBriefDraft(restored.briefSnapshot.question?.value ?? restored.prompt);
+          setBriefMeta(briefMetaFromNormalized(restored.briefSnapshot));
+        }
         setDelegation({
-          brief: restored.prompt,
+          brief: restored.briefSnapshot?.question?.value ?? restored.prompt,
           judgement: restored.decision?.mohenLine ?? "已恢复这份研究任务的原始问题。历史材料尚未通过当前读取复核，不能直接作为合格知识使用。",
           ...(restored.decision
             ? { materials: restored.decision.materials, gaps: restored.decision.gaps, clarify: restored.decision.clarifyQuestion }
@@ -697,6 +863,10 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                 gaps: ["需要重新核对来源、权利和独立知识资格"],
               }),
           taskRef: restored.taskId,
+          u0Receipt: restoredReceipt,
+          ...(restored.briefSnapshot && restoredReceipt
+            ? { confirmedDraftKey: researchBriefFingerprint(restored.briefSnapshot) } : {}),
+          gapProjection: restored.gapProjection ?? null,
         });
         setProduction(priorProduction);
         setD00Authorization(priorD00Authorization);
@@ -1320,6 +1490,14 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   async function ask(q: string) {
     const text = q.trim();
     if (!text || busy || projectBusy || submitLock.current) return;
+    const draft = draftBriefKey(text, briefMeta);
+    if (!draft.brief) {
+      const normalized = normalizeResearchBrief(rawBriefFromForm(text, briefMeta));
+      const issues = normalized.ok ? [] : normalized.issues;
+      setBriefError("委托字段需要修正：" + issues.map((issue) => `${issue.field}（${issue.code}）`).join("、"));
+      return;
+    }
+    setBriefError(null);
     stopProductionPoll();
     setCurrentResearch(null);
     setSourceChoice("");setSourcePage("");
@@ -1328,29 +1506,34 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setD00Authorization(null);
     setResumeD01Eligible(false);
     setProductionError(null);
-    setDelegation({ brief: text });
-    setBriefDraft("");
+    // WP-G1-03：提交前不再本地写“已确认”；U0 只由服务端持久化回执派生（响应带 u0_receipt 才置 confirmedDraftKey）。
     setBusy(true);
     try {
+      const briefInput = rawBriefFromForm(text, briefMeta);
       // 用户不选项目：第一句话时后台自动建立研究底稿并绑定本次创作。
       const activeProjectId = projectId || await ensureProject(text);
       if (!activeProjectId) return;
-      const fingerprint=JSON.stringify({projectId:activeProjectId,prompt:text,topic:"generic"});
+      const fingerprint=JSON.stringify({projectId:activeProjectId,prompt:text,topic:"generic",briefKey:draft.key});
       if(requestAttempt.current?.fingerprint!==fingerprint)
         requestAttempt.current={fingerprint,id:crypto.randomUUID()};
       const res = await apiFetch("/api/studio/research-tasks", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ prompt: text, topic: "generic", project_id: activeProjectId, idempotency_key: requestAttempt.current.id }),
+        body: JSON.stringify({ brief: briefInput, topic: "generic", project_id: activeProjectId, idempotency_key: requestAttempt.current.id }),
       });
       const json = (await res.json()) as {
         ok?: boolean;
+        reason?: string;
         degraded?: boolean;
         decision?: AgentDecision;
         task_id?: string;
         status?: 'done'|'hold';
         hold_reason?: string;
         missing_requirements?: string[];
+        brief_missing_fields?: string[];
+        brief_missing_constraints?: string[];
+        u0_receipt?: U0ReceiptView | null;
+        gap_projection?: { gaps?: StructuredGapView[] } | null;
         production?: { ok?: boolean; run_id?: string; reason?: string } | null;
         research_leads?: Array<{ id: string; acquisition_candidate?: { provider_license_hint?: string; provider_rights_hint?: string; content_availability?: string } }>;
       };
@@ -1368,12 +1551,23 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         setLeadRights(map);
       }
       if(res.ok&&json.ok)requestAttempt.current=null;
-      if (res.ok && json.ok && json.task_id) {
+      // 服务端持久化的 U0 回执必须绑定同一 task_id；没有回执就不确认 U0。
+      const u0Receipt = json.u0_receipt && json.task_id && json.u0_receipt.task_id === json.task_id ? json.u0_receipt : null;
+      const gapProjection = Array.isArray(json.gap_projection?.gaps) ? json.gap_projection!.gaps! : null;
+      const confirmedKey = u0Receipt ? draft.key : undefined;
+      if (!res.ok || !json.ok) {
+        setBriefError(json.reason === "brief_invalid" || json.reason === "brief_fields_missing"
+          ? "委托字段未通过校验：未创建任务，也未启动研究。请修正字段或约束后重试。"
+          : "研究委托未被服务端受理：未确认 U0，也未启动研究。");
+        setDelegation({ brief: text, judgement: "委托未被服务端受理：尚未确认，也未启动研究。", u0Receipt: null, gapProjection });
+        return;
+      }
+      if (json.task_id) {
         lastTaskIdRef.current = json.task_id;
         if (json.status === "done" || json.status === "hold")
           setCurrentResearch({ taskId: json.task_id, status: json.status });
       }
-      if (res.ok && json.ok && json.status === 'hold') {
+      if (json.status === 'hold') {
         const missing:Record<string,string>={
           REAL_PROVIDER_UNAVAILABLE:'研究模型尚未接通',
           SOURCE_ACQUISITION_UNAVAILABLE:'合法来源获取服务尚未接通',
@@ -1381,11 +1575,17 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           PERSISTENT_TOOL_LEDGER_REQUIRED:'需要持久研究委托与预算核准',
           PROVIDER_UNDERSTANDING_NOT_VERIFIED:'研究模型未返回可核实的理解结果',
           SOURCE_OR_QUALIFICATION_UNAVAILABLE:'来源获取或当前知识资格服务暂时不可用，有限结果已保留',
+          U0_CONFIRMATION_RECEIPT_FAILED:'U0 确认回执未能持久化，研究未启动',
         };
         setDelegation({
           brief: text,
-          judgement: "委托已保存，研究暂停，尚未完成。",
+          judgement: u0Receipt
+            ? "委托已保存，U0 已由服务端回执确认；研究暂停，尚未完成。"
+            : "委托已保存，但未收到持久化 U0 回执：尚未确认 U0，也未启动研究。",
           taskRef: json.task_id,
+          u0Receipt,
+          ...(confirmedKey ? { confirmedDraftKey: confirmedKey } : {}),
+          gapProjection,
           gaps: json.missing_requirements?.length
             ? json.missing_requirements.map((code) => missing[code] ?? "相关执行前提尚未满足")
             : [
@@ -1398,7 +1598,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       }
       const decision = res.ok && json.ok ? json.decision : undefined;
       if (!decision) {
-        setDelegation({ brief: text, judgement: "这一下没接上，可以再问一次。" });
+        setDelegation({ brief: text, judgement: "这一下没接上，可以再问一次。", u0Receipt, ...(confirmedKey ? { confirmedDraftKey: confirmedKey } : {}), ...(json.task_id ? { taskRef: json.task_id } : {}), gapProjection });
         return;
       }
       setDelegation({
@@ -1409,11 +1609,15 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         clarify: decision.clarifyQuestion,
         degraded: !!json.degraded,
         ...(json.task_id ? { taskRef: json.task_id } : {}),
+        u0Receipt,
+        ...(confirmedKey ? { confirmedDraftKey: confirmedKey } : {}),
+        gapProjection,
       });
       // ST-01 saves research/brief only. ST-04 is a separate Creator action:
       // never infer that production has started from the research response.
     } catch {
-      setDelegation({ brief: text, judgement: "这一下没接上，可以再问一次。" });
+      setBriefError("网络或服务异常：未收到 U0 回执，尚未确认，也未启动研究。");
+      setDelegation({ brief: text, judgement: "这一下没接上，可以再问一次。", u0Receipt: null });
     } finally {
       setBusy(false);
     }
@@ -1961,6 +2165,55 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     }
   }
 
+  // WP-G1-06 / STD-R01：独立只读合格知识检索（不建任务、不调模型、不写库、不触发 D00）。
+  async function runKnowledgeRead() {
+    const query = knowledgeQuery.trim();
+    if (!query) { setKnowledgeError("请输入要检索的词（不联想、不补词）。"); return; }
+    if (!projectId) { setKnowledgeError("请先有当前研究项目（底稿）再进行项目范围只读检索。"); return; }
+    setKnowledgeBusy(true);
+    setKnowledgeError(null);
+    try {
+      const res = await apiFetch("/api/studio/knowledge-read", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ project_id: projectId, query }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        reason?: string;
+        query?: { terms?: string[] };
+        g5_l5?: { coverage?: string; count?: number; degraded?: boolean; refs?: Array<{ id: string; epistemic: string; source_ref: string }> };
+        project_formal?: { coverage?: string; shared_coverage?: string; count?: number; degraded?: boolean; refs?: Array<{ layer: string; gate: string; objectId: string; revision: string }> };
+        knowledge_route?: { disposition?: string; next_action?: string; may_reuse_l5?: boolean; may_reuse_formal?: boolean };
+        gaps?: { gaps?: StructuredGapView[] };
+      };
+      if (!res.ok || !json.ok) {
+        setKnowledgeResult(null);
+        setKnowledgeError(json.reason === "project_not_found" ? "当前项目不可读取：只允许本人的 ACTIVE 项目。"
+          : json.reason === "query_required" ? "请输入检索词。"
+          : json.reason === "AGENT_QUALIFICATION_CONTEXT_REQUIRED" ? "当前研究用途的知识读取资格尚未配置，未返回任何结果。"
+          : "只读检索暂不可用，未返回任何结果。");
+        return;
+      }
+      setKnowledgeResult({
+        queryTerms: json.query?.terms ?? [],
+        g5: { coverage: json.g5_l5?.coverage ?? "UNAVAILABLE", count: json.g5_l5?.count ?? 0, degraded: !!json.g5_l5?.degraded, refs: json.g5_l5?.refs ?? [] },
+        formal: { coverage: json.project_formal?.coverage ?? "UNAVAILABLE", sharedCoverage: json.project_formal?.shared_coverage ?? "NOT_VERIFIED", count: json.project_formal?.count ?? 0, degraded: !!json.project_formal?.degraded, refs: json.project_formal?.refs ?? [] },
+        disposition: json.knowledge_route?.disposition ?? "UNKNOWN",
+        nextAction: json.knowledge_route?.next_action ?? "",
+        mayReuseL5: !!json.knowledge_route?.may_reuse_l5,
+        mayReuseFormal: !!json.knowledge_route?.may_reuse_formal,
+        externalProcessingAllowed: false,
+        gaps: json.gaps?.gaps ?? [],
+      });
+    } catch {
+      setKnowledgeResult(null);
+      setKnowledgeError("只读检索请求失败，未返回任何结果。");
+    } finally {
+      setKnowledgeBusy(false);
+    }
+  }
+
   function startNewConversation(): boolean {
     if (busy || generating || directing || submitBusy || submitLock.current || productionBusy || production?.status === "RUNNING") return false;
     const hasLocalContent = Boolean(delegation) || Boolean(plans) || Boolean(beats?.length) || Boolean(workTitle.trim());
@@ -1977,6 +2230,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setProjectId("");
     projectAttempt.current=null;
     setBriefDraft("");
+    setBriefMeta(EMPTY_BRIEF_META);
+    setBriefError(null);
+    setKnowledgeQuery("");
+    setKnowledgeError(null);
+    setKnowledgeResult(null);
     setPlans(null);
     setPreviewPlan(null);
     setDirectionReturned(false);
@@ -2011,7 +2269,30 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   }
 
   // S-01：五阶段与 U0—U4 全部由真实页面状态派生；页面打开不算确认，高亮不代表知识资格通过。
-  const userSentDelegation = Boolean(delegation?.brief);
+  // WP-G1-03：U0 只由服务端持久化回执（u0_receipt 绑定同一 task_id）派生；字段/约束一改，草稿键变化，旧确认立即失效。
+  const currentDraft = draftBriefKey(briefDraft, briefMeta);
+  const u0ReceiptBound = Boolean(
+    delegation?.u0Receipt &&
+    delegation.taskRef &&
+    delegation.u0Receipt.task_id === delegation.taskRef &&
+    delegation.confirmedDraftKey &&
+    delegation.confirmedDraftKey === currentDraft.key
+  );
+  const userSentDelegation = u0ReceiptBound;
+  const confirmedBrief = userSentDelegation ? currentDraft.brief : null;
+  const briefValueText = (value: string | string[] | null | undefined): string | null =>
+    Array.isArray(value) ? (value.length ? value.join("、") : null) : (value && value.trim() ? value : null);
+  const showBriefValue = (value: string | string[] | null | undefined) =>
+    briefValueText(value) ?? <span className="is-unknown">未记录</span>;
+  const constraintText = (key: keyof ResearchConstraints): string => {
+    const constraint = confirmedBrief?.constraints[key];
+    if (!constraint) return "未记录";
+    if (constraint.source !== "user") return "未填写（按系统默认）";
+    if (key === "external_processing") {
+      return constraint.value === "local_only" ? "用户确认：仅本地处理（不调用外部检索）" : "用户确认：允许受控外部检索";
+    }
+    return `用户确认：${String(constraint.value)}`;
+  };
   const researchHold = currentResearch?.status === "hold";
   // §11.5.11.3 B.7／D.7／E.7：U1、U3、U4 三个关口互不代替。
   // evidenceAccepted 只由「接受当前证据边界」写入；versionConfirmed 只由创作阶段保存精确修订写入；
@@ -2283,8 +2564,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           <div className="studio__gate-strip" role="group" aria-label="委托阶段决策">
             <div className="studio__gate-strip-main">
               <small>U0 · 委托确认（{gates[0].statusLabel}）</small>
-              <strong>{userSentDelegation ? "委托已确认，可以进入研究" : "先说明你想创作什么历史作品"}</strong>
-              <span>发出第一句委托才算确认；打开页面或切换阶段都不算。</span>
+              <strong>{userSentDelegation ? "委托已确认，可以进入研究" : delegation?.taskRef ? "已提交，但尚未取得有效的服务端 U0 回执：未确认" : "先说明你想创作什么历史作品"}</strong>
+              <span>U0 只由服务端持久化的确认回执派生；提交前的输入、打开页面或切换阶段都不算确认。{delegation?.taskRef && !userSentDelegation ? "字段或约束已修改、或回执缺失，旧确认已失效，请重新提交。" : ""}</span>
             </div>
             <div className="studio__gate-strip-actions">
               <button type="button" className="studio__ghost-btn" disabled={!userSentDelegation}
@@ -2333,60 +2614,64 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               </button>
             </StageBlock>
 
-            <StageBlock title="研究范围" note="范围由委托内容界定；未填写的维度按未记录处理，不由系统代填。">
+            <StageBlock title="研究范围" note="范围由委托内容界定；未填写的维度按未记录处理，不由系统代填。只有取得服务端 U0 回执后的字段才显示为已确认。">
               <dl className="studio__facts">
                 <div>
                   <dt>研究问题</dt>
-                  <dd>{delegation?.brief || <span className="is-unknown">未记录</span>}</dd>
+                  <dd>{confirmedBrief?.question.value || <span className="is-unknown">未记录</span>}</dd>
                 </div>
                 <div>
                   <dt>对象／主题</dt>
-                  <dd>
-                    {typeof (currentProject?.research_scope as { topic?: unknown } | undefined)?.topic === "string"
-                      ? String((currentProject?.research_scope as { topic?: string }).topic)
-                      : <span className="is-unknown">未记录</span>}
-                  </dd>
+                  <dd>{showBriefValue(confirmedBrief?.fields.objects.value)}</dd>
                 </div>
                 <div>
                   <dt>时间范围</dt>
-                  <dd><span className="is-unknown">未记录</span></dd>
+                  <dd>{showBriefValue(confirmedBrief?.fields.temporal_scope.value)}</dd>
                 </div>
                 <div>
                   <dt>空间范围</dt>
-                  <dd><span className="is-unknown">未记录</span></dd>
+                  <dd>{showBriefValue(confirmedBrief?.fields.spatial_scope.value)}</dd>
                 </div>
                 <div>
                   <dt>比较维度</dt>
-                  <dd><span className="is-unknown">未记录</span></dd>
+                  <dd>{showBriefValue(confirmedBrief?.fields.comparison_dimensions.value)}</dd>
                 </div>
                 <div>
-                  <dt>来源偏好／权利限制</dt>
-                  <dd><span className="is-unknown">未记录</span></dd>
+                  <dt>研究范围约束</dt>
+                  <dd>{constraintText("research_scope")}</dd>
                 </div>
               </dl>
             </StageBlock>
 
-            <StageBlock title="成果形式与验收预期" note="成果类型、受众与验收标准尚未形成结构化字段，按未记录呈现。">
+            <StageBlock title="成果形式与验收预期" note="字段来自服务端保存的结构化 Brief；未填写的保持未记录，用户确认值与系统默认值分开标注。">
               <dl className="studio__facts">
                 <div>
-                  <dt>作品类型</dt>
-                  <dd><span className="is-unknown">未记录</span></dd>
+                  <dt>成果形式</dt>
+                  <dd>{showBriefValue(confirmedBrief?.fields.output_form.value)}</dd>
                 </div>
                 <div>
                   <dt>目标受众</dt>
-                  <dd><span className="is-unknown">未记录</span></dd>
+                  <dd>{showBriefValue(confirmedBrief?.fields.audience.value)}</dd>
                 </div>
                 <div>
                   <dt>表达目标</dt>
-                  <dd><span className="is-unknown">未记录</span></dd>
+                  <dd>{showBriefValue(confirmedBrief?.fields.expression_goal.value)}</dd>
                 </div>
                 <div>
                   <dt>验收预期</dt>
-                  <dd><span className="is-unknown">未记录</span></dd>
+                  <dd>{showBriefValue(confirmedBrief?.fields.acceptance_criteria.value)}</dd>
                 </div>
                 <div>
-                  <dt>预算／外部处理限制</dt>
-                  <dd><span className="is-unknown">未记录</span></dd>
+                  <dt>预算上限</dt>
+                  <dd>{constraintText("budget_ceiling")}</dd>
+                </div>
+                <div>
+                  <dt>时间限制</dt>
+                  <dd>{constraintText("time_limit")}</dd>
+                </div>
+                <div>
+                  <dt>外部处理限制</dt>
+                  <dd>{constraintText("external_processing")}</dd>
                 </div>
                 <div>
                   <dt>已绑定资料</dt>
@@ -2446,6 +2731,15 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               <div className="studio__receipt" role="status" aria-live="polite">
                 <div className="studio__receipt-label">当前委托回执</div>
                 <p className="studio__receipt-brief">委托：{delegation.brief}</p>
+                {delegation.u0Receipt && delegation.taskRef === delegation.u0Receipt.task_id ? (
+                  <p className="studio__receipt-meta">
+                    U0 确认回执：{delegation.u0Receipt.receipt_id} · 研究任务 {delegation.u0Receipt.task_id}
+                    {delegation.u0Receipt.brief_asset_revision_id ? ` · Brief 修订 ${delegation.u0Receipt.brief_asset_revision_id}` : ""}
+                    {" "}（服务端已持久化，先于研究启动）
+                  </p>
+                ) : (
+                  <p className="studio__receipt-meta">U0 回执：未取得（尚未确认，也未据此进入研究）</p>
+                )}
                 {delegation.judgement && <p className="studio__receipt-body">{delegation.judgement}</p>}
                 {delegation.taskRef && (
                   <p className="studio__receipt-meta">研究任务编号：{delegation.taskRef}</p>
@@ -2456,6 +2750,18 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                 )}
                 {delegation.gaps && delegation.gaps.length > 0 && (
                   <p className="studio__receipt-meta">仍缺：{delegation.gaps.join("、")}</p>
+                )}
+                {delegation.gapProjection && delegation.gapProjection.length > 0 && (
+                  <ul className="studio__receipt-meta" aria-label="结构化研究缺口">
+                    {delegation.gapProjection.map((gap) => (
+                      <li key={gap.gap_id}>
+                        [{gap.status === "RESOLVED" ? "已关闭" : "未关闭"}] {gap.statement}
+                        （{gap.kind} · {gap.blocking ? "阻断" : "非阻断"} · 责任：{gap.responsibility ?? "未记录"}
+                        {gap.next_action ? ` · 下一步：${gap.next_action}` : ""}
+                        {gap.close_evidence?.length ? ` · 关闭证据：${gap.close_evidence.map((e) => e.ref ?? e.kind ?? "引用").join("、")}` : ""}）
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
             )}
@@ -2473,6 +2779,78 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               ))}
             </div>
           )}
+
+          {/* WP-G1-03 / STD-B01：结构化委托字段。未填写的保持缺省（服务端记 not_specified），不猜测补齐。 */}
+          <details className="studio__brief-details">
+            <summary>结构化委托字段与约束（未填写的保持“未记录”，不会由系统代填）</summary>
+            <div className="studio__brief-grid">
+              {(Object.keys(STRUCTURED_BRIEF_FIELD_LABELS) as StructuredBriefFieldKey[]).map((key) => (
+                <label key={key}>
+                  <span>{STRUCTURED_BRIEF_FIELD_LABELS[key]}</span>
+                  <input
+                    value={briefMeta[key]}
+                    disabled={busy}
+                    aria-label={`委托字段：${STRUCTURED_BRIEF_FIELD_LABELS[key]}`}
+                    onChange={(e) => setBriefMeta((prev) => ({ ...prev, [key]: e.target.value }))}
+                  />
+                </label>
+              ))}
+              <label>
+                <span>{RESEARCH_CONSTRAINT_LABELS.budget_ceiling}（1—16，留空按系统默认）</span>
+                <input
+                  value={briefMeta.budget_ceiling}
+                  inputMode="numeric"
+                  disabled={busy}
+                  aria-label={`委托约束：${RESEARCH_CONSTRAINT_LABELS.budget_ceiling}`}
+                  onChange={(e) => setBriefMeta((prev) => ({ ...prev, budget_ceiling: e.target.value }))}
+                />
+              </label>
+              <label>
+                <span>{RESEARCH_CONSTRAINT_LABELS.time_limit}（留空按系统默认）</span>
+                <input
+                  value={briefMeta.time_limit}
+                  disabled={busy}
+                  aria-label={`委托约束：${RESEARCH_CONSTRAINT_LABELS.time_limit}`}
+                  onChange={(e) => setBriefMeta((prev) => ({ ...prev, time_limit: e.target.value }))}
+                />
+              </label>
+              <label>
+                <span>{RESEARCH_CONSTRAINT_LABELS.research_scope}（留空按系统默认）</span>
+                <input
+                  value={briefMeta.research_scope}
+                  disabled={busy}
+                  aria-label={`委托约束：${RESEARCH_CONSTRAINT_LABELS.research_scope}`}
+                  onChange={(e) => setBriefMeta((prev) => ({ ...prev, research_scope: e.target.value }))}
+                />
+              </label>
+              <label>
+                <span>{RESEARCH_CONSTRAINT_LABELS.external_processing}</span>
+                <select
+                  value={briefMeta.external_processing}
+                  disabled={busy}
+                  aria-label={`委托约束：${RESEARCH_CONSTRAINT_LABELS.external_processing}`}
+                  onChange={(e) => setBriefMeta((prev) => ({
+                    ...prev,
+                    external_processing: e.target.value === "local_only" ? "local_only" : "allowed",
+                  }))}
+                >
+                  <option value="allowed">允许按缺口受控外部检索（默认）</option>
+                  <option value="local_only">仅本地处理（不调用外部检索）</option>
+                </select>
+              </label>
+            </div>
+            {currentDraft.brief && (currentDraft.brief.missing_fields.length > 0 || currentDraft.brief.missing_constraints.length > 0) && (
+              <p className="studio__drawer-note">
+                尚未填写（保持未记录，不代填）：
+                {[
+                  ...currentDraft.brief.missing_fields.map((key) => STRUCTURED_BRIEF_FIELD_LABELS[key as StructuredBriefFieldKey] ?? key),
+                  ...currentDraft.brief.missing_constraints.map((key) => RESEARCH_CONSTRAINT_LABELS[key.replace("constraints.", "") as keyof ResearchConstraints] ?? key),
+                ].join("、")}
+              </p>
+            )}
+          </details>
+
+          {briefError && <p role="alert" className="studio__error">{briefError}</p>}
 
           <div className="studio__composer">
             <input
@@ -2561,6 +2939,70 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               已报出 {gaps.length} 项缺口；权利与独立 G0—G5 资格仍由各自服务核验。
             </p>
           )}
+          <div className="studio__research-block" aria-label="独立只读知识检索">
+            <p className="studio__drawer-note">
+              独立只读检索：不创建研究任务、不调用模型、不写库、不触发 D00；G5 L5 与当前项目 G0—G4 分开呈现，共享 L0—L4 覆盖保持 NOT_VERIFIED。
+            </p>
+            <div className="studio__composer">
+              <input
+                value={knowledgeQuery}
+                onChange={(e) => setKnowledgeQuery(e.target.value)}
+                disabled={knowledgeBusy}
+                aria-label="独立只读检索词"
+                placeholder="输入检索词（不联想、不补词）"
+              />
+              <button
+                type="button"
+                className="studio__send"
+                disabled={knowledgeBusy || !knowledgeQuery.trim()}
+                onClick={() => void runKnowledgeRead()}
+              >
+                {knowledgeBusy ? "检索中…" : "只读检索"}
+              </button>
+            </div>
+            {knowledgeError && <p role="alert" className="studio__error">{knowledgeError}</p>}
+            {knowledgeResult && (
+              <div className="studio__receipt" role="status" aria-live="polite">
+                <p className="studio__receipt-meta">
+                  检索词：{knowledgeResult.queryTerms.join("、")} · 知识路由：{knowledgeResult.disposition}
+                  {knowledgeResult.nextAction ? ` → ${knowledgeResult.nextAction}` : ""}
+                </p>
+                <p className="studio__receipt-meta">
+                  G5 L5 合格读模型：{knowledgeResult.g5.count} 条 · 覆盖 {knowledgeResult.g5.coverage}
+                  {knowledgeResult.g5.degraded ? " · 降级" : ""}
+                </p>
+                {knowledgeResult.g5.refs.length > 0 && (
+                  <ul className="studio__receipt-meta">
+                    {knowledgeResult.g5.refs.map((ref) => (
+                      <li key={ref.id}>{ref.epistemic} · {ref.source_ref}</li>
+                    ))}
+                  </ul>
+                )}
+                <p className="studio__receipt-meta">
+                  当前项目 G0—G4 正式知识：{knowledgeResult.formal.count} 条 · 覆盖 {knowledgeResult.formal.coverage}
+                  {knowledgeResult.formal.degraded ? " · 降级" : ""} · 共享 L0—L4：{knowledgeResult.formal.sharedCoverage}
+                </p>
+                {knowledgeResult.formal.refs.length > 0 && (
+                  <ul className="studio__receipt-meta">
+                    {knowledgeResult.formal.refs.map((ref) => (
+                      <li key={`${ref.layer}:${ref.objectId}@${ref.revision}`}>{ref.layer} · {ref.gate} · {ref.objectId}@{ref.revision}</li>
+                    ))}
+                  </ul>
+                )}
+                {knowledgeResult.gaps.length > 0 && (
+                  <ul className="studio__receipt-meta" aria-label="只读检索缺口">
+                    {knowledgeResult.gaps.map((gap) => (
+                      <li key={gap.gap_id}>
+                        {gap.statement}（{gap.kind} · {gap.blocking ? "阻断" : "非阻断"}
+                        {gap.next_action ? ` · 下一步：${gap.next_action}` : ""}）
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
+
           <div className="studio__research-block" aria-label="研究暂停与停止">
             <p className="studio__drawer-note">
               {currentResearch

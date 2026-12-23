@@ -12,6 +12,24 @@ import { studioAssetStore } from "./studio-assets";
 import { canonicalActorId, ownedResearchTaskPredicate } from "./studio-object-authorization";
 import {ResearchPrerequisiteHold} from './mohen-agent/research-prerequisites';
 import {
+  normalizeResearchBrief,
+  stableStringify,
+  STUDIO_RESEARCH_BRIEF_SCHEMA,
+  type NormalizedResearchBrief,
+} from "./studio-research-brief";
+import {
+  ROUTE_SATISFIABLE_GAP_KINDS,
+  buildGapCandidates,
+  gapCloseEvidenceForRoute,
+  knowledgeRouteGapText,
+  readResearchGapProjection,
+  reconcileResearchGapProjection,
+  type GapCandidateInput,
+  type ResearchGapEvidenceRef,
+  type ResearchGapHistoryEntry,
+  type ResearchGapProjection,
+} from "./mohen-agent/research-gaps";
+import {
   createBudget,
   useTool,
   writeReceipt,
@@ -34,6 +52,23 @@ const RESEARCH_UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]
 const isResearchUuid = (value: unknown): value is string =>
   typeof value === "string" && RESEARCH_UUID.test(value);
 
+export interface U0Receipt {
+  schema: "mohen.studio-u0-confirmation.v1";
+  receipt_id: string;
+  task_id: string;
+  project_id: string;
+  owner_user_id: string;
+  actor_user_id: string;
+  brief_asset_id: string;
+  brief_asset_revision_id: string;
+  brief_asset_revision_no: number;
+  request_id: string;
+  idempotency_key: string;
+  request_hash: string;
+  brief_schema: string;
+  confirmed_at: string;
+}
+
 export interface CreatedTask {
   taskId: string;
   status: "done" | "hold";
@@ -46,6 +81,10 @@ export interface CreatedTask {
   materialRead?: {state:string;reason?:string};
   briefAssetRef?: {asset_id:string;revision_id:string;revision_no:number};
   knowledgeRoute?: import("./mohen-agent/knowledge-routing.mjs").StudioKnowledgeRouting;
+  /** 服务端已持久化的 U0 确认回执；前端 U0 确认只由该回执派生。 */
+  u0Receipt?: U0Receipt;
+  /** 结构化研究缺口投影（STD-R14）；不含新表，随 Task checkpoint 持久化。 */
+  gapProjection?: ResearchGapProjection;
 }
 
 type StudioBriefBinding = {
@@ -54,6 +93,90 @@ type StudioBriefBinding = {
   sessionToken: string;
   idempotencyKey: string;
 };
+
+function studioOf(checkpoint: Record<string, unknown>): Record<string, unknown> {
+  const studio = checkpoint.studio;
+  return studio && typeof studio === "object" && !Array.isArray(studio)
+    ? (studio as Record<string, unknown>)
+    : {};
+}
+
+function u0ReceiptOf(studio: Record<string, unknown>): U0Receipt | undefined {
+  const raw = studio.u0_receipt;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const value = raw as Record<string, unknown>;
+  if (
+    value.schema !== "mohen.studio-u0-confirmation.v1" ||
+    typeof value.task_id !== "string" ||
+    typeof value.brief_asset_revision_id !== "string" ||
+    typeof value.request_hash !== "string"
+  )
+    return undefined;
+  return value as unknown as U0Receipt;
+}
+
+/** U0 回执确认的任务/版本仍在等待启动时，同键重放可继续；其他 HOLD 是终态，不重启研究。 */
+const U0_AWAITING_HOLD_REASONS = ["u0_confirmation_pending", "u0_receipt_persistence_failed", "research_start_pending"];
+function isAwaitingU0(studio: Record<string, unknown>, saved: Record<string, unknown>): boolean {
+  const state = typeof studio.state === "string" ? studio.state : "";
+  if (state === "BRIEF_PENDING") return true;
+  if (state !== "BRIEF_SAVED" && state !== "U0_CONFIRMED") return false;
+  return U0_AWAITING_HOLD_REASONS.includes(String(saved.holdReason ?? ""));
+}
+
+function projectGapState(
+  previousRaw: unknown,
+  input: GapCandidateInput & { evidence?: ResearchGapEvidenceRef[]; qualifiedRead?: boolean },
+  meta: { at: string; actor: string }
+): { projection: ResearchGapProjection; events: ResearchGapHistoryEntry[] } {
+  const previous = readResearchGapProjection(previousRaw);
+  const candidates = buildGapCandidates(input);
+  const evidence = input.evidence ?? [];
+  return reconcileResearchGapProjection(previous, candidates, {
+    at: meta.at,
+    actor: meta.actor,
+    affectedRefs: input.affectedRefs,
+    satisfied: input.qualifiedRead
+      ? { kinds: ROUTE_SATISFIABLE_GAP_KINDS, evidence }
+      : { kinds: [], evidence: [] },
+    validRefs: input.qualifiedRead ? evidence.map((item) => item.ref) : undefined,
+  });
+}
+
+async function recordGapEvents(taskId: string, events: ResearchGapHistoryEntry[]): Promise<void> {
+  for (const entry of events) {
+    await addEvent(taskId, "research", `research_gap_${entry.event}`, entry);
+  }
+}
+
+function buildBriefPayload(
+  brief: NormalizedResearchBrief,
+  context: { taskId: string; projectId: string; workId: string | null; projectScope: Record<string, unknown>; topic: TopicKey; requestHash: string; ownerUserId: string }
+) {
+  return {
+    schema: STUDIO_RESEARCH_BRIEF_SCHEMA,
+    question: brief.question.value,
+    topic: context.topic,
+    purpose: "research_and_creation",
+    audience: brief.fields.audience.value,
+    audience_state: brief.fields.audience.state === "user_specified" ? "specified" : "not_specified",
+    project_scope: context.projectScope,
+    work_id: context.workId,
+    task_id: context.taskId,
+    request_id: context.taskId,
+    request_hash: context.requestHash,
+    owner_user_id: context.ownerUserId,
+    structured: brief.fields,
+    brief_fields: {
+      question: brief.question,
+      topic: brief.topic,
+      ...brief.fields,
+    },
+    constraints: brief.constraints,
+    missing_fields: brief.missing_fields,
+    missing_constraints: brief.missing_constraints,
+  };
+}
 
 function deterministicUuid(seed:string):string {
   const chars=createHash('sha256').update(seed).digest('hex').slice(0,32).split('');
@@ -76,6 +199,7 @@ async function taskResult(taskId:string,status:string,saved:Record<string,unknow
   const {currentTaskCheckpoint}=await import("./studio-task-material-read");
   const checkpoint=await currentTaskCheckpoint(saved,sessionToken);
   const normalized=status==='done'?'done':'hold';
+  const studio=studioOf(saved);
   return {
     taskId,status:normalized,decision:normalized==='done'?(checkpoint.decision as AgentDecision??null):null,
     degraded:checkpoint.degraded===true,
@@ -83,69 +207,86 @@ async function taskResult(taskId:string,status:string,saved:Record<string,unknow
       (status==='running'?'task_in_progress':undefined),
     missingRequirements:Array.isArray(checkpoint.missingRequirements)?checkpoint.missingRequirements.map(String):[],
     researchLeads:Array.isArray(checkpoint.researchLeads)?checkpoint.researchLeads as Material[]:[],
-    replayed,knowledgeRoute:checkpoint.knowledgeRoute as CreatedTask['knowledgeRoute'],briefAssetRef:briefRef(checkpoint.studio),
+    replayed,knowledgeRoute:checkpoint.knowledgeRoute as CreatedTask['knowledgeRoute'],briefAssetRef:briefRef(saved.studio),
     materialRead:checkpoint.materialRead as CreatedTask["materialRead"],
+    u0Receipt:u0ReceiptOf(studio),
+    gapProjection:readResearchGapProjection(saved.gapProjection),
   };
 }
 
 async function holdResearchPrerequisites(
   taskId:string,prompt:string,topic:TopicKey,budget:BudgetState,error:ResearchPrerequisiteHold,
-  studioContext:Record<string,unknown>={}
+  studioContext:Record<string,unknown>={}, gapProjection?:ResearchGapProjection
 ):Promise<CreatedTask> {
   const checkpoint={prompt,topic,holdReason:'research_prerequisites',missingRequirements:error.missingRequirements,
     partial_result:error.partialResult,budgetSpent:budget.spent,reserved:budget.reserved,ceiling:budget.ceiling,
     holdAt:{toolId:error.settledUnderstanding?'retrieve-local':'llm-understand'},
-    settledUnderstanding:error.settledUnderstanding,retry_requires_reconciliation:false,studio:studioContext};
+    settledUnderstanding:error.settledUnderstanding,retry_requires_reconciliation:false,studio:studioContext,
+    ...(gapProjection?{gapProjection}:{})};
   await run("update public.research_tasks set status = 'hold', checkpoint = :'cp'::jsonb, updated_at = now() where task_id = :'id'",
     {id:taskId,cp:JSON.stringify(checkpoint)});
   await writeReceipt({taskId,kind:'checkpoint',stage:'hold',status:'hold',payload:checkpoint});
   await addEvent(taskId,'research','prerequisites_hold',{missingRequirements:error.missingRequirements,budgetSpent:budget.spent,reserved:budget.reserved});
   return {taskId,status:'hold',decision:null,degraded:true,holdReason:'research_prerequisites',
-    missingRequirements:error.missingRequirements,researchLeads:[],briefAssetRef:briefRef(studioContext)};
+    missingRequirements:error.missingRequirements,researchLeads:[],briefAssetRef:briefRef(studioContext),
+    u0Receipt:u0ReceiptOf(studioContext), gapProjection};
 }
 
 /** External tool output/cost is uncertain; preserve reservation and never blindly replay. */
 async function holdUncertainTool(
   taskId:string,prompt:string,topic:TopicKey,budget:BudgetState,
-  error:ToolExecutionUncertainError|ToolReceiptPersistenceError,studioContext:Record<string,unknown>={}
+  error:ToolExecutionUncertainError|ToolReceiptPersistenceError,studioContext:Record<string,unknown>={},
+  gapProjection?:ResearchGapProjection
 ):Promise<CreatedTask> {
   const holdReason=error instanceof ToolReceiptPersistenceError?'receipt_uncertain':'execution_uncertain';
   const checkpoint={prompt,topic,holdReason,budgetSpent:budget.spent,reserved:budget.reserved,ceiling:budget.ceiling,
-    toolId:error.toolId,invocationId:error.invocationId,retry_requires_reconciliation:true,studio:studioContext};
+    toolId:error.toolId,invocationId:error.invocationId,retry_requires_reconciliation:true,studio:studioContext,
+    ...(gapProjection?{gapProjection}:{})};
   await run("update public.research_tasks set status='hold',checkpoint=:'cp'::jsonb,updated_at=now() where task_id=:'id'",
     {id:taskId,cp:JSON.stringify(checkpoint)});
   await writeReceipt({taskId,kind:'checkpoint',stage:'hold',status:'hold',payload:checkpoint});
   await addEvent(taskId,'D04',holdReason,{toolId:error.toolId,invocationId:error.invocationId,
     budgetSpent:budget.spent,reserved:budget.reserved});
   return {taskId,status:'hold',decision:null,degraded:false,holdReason,researchLeads:[],
-    briefAssetRef:briefRef(studioContext)};
+    briefAssetRef:briefRef(studioContext), u0Receipt:u0ReceiptOf(studioContext), gapProjection};
 }
 
-/** ST-01: persist one immutable project-scoped brief before any research/provider call.
+/** ST-01: persist one immutable project-scoped structured brief before any research/provider call.
  * The request UUID is also the task ID, so an acknowledgement retry resolves the same task.
+ * WP-G1-03 / STD-B06：U0 确认回执先持久化并绑定 Project/Task/Owner/Brief 资产+修订/请求与幂等键/Actor/时间，
+ * 之后才写 research_started 并调用 runResearch；Brief 或 U0 回执失败保持 HOLD，绝不启动研究。
  */
 export async function createResearchTask(
   prompt:string,topic:TopicKey,ownerUserId:string,workId?:string,budgetCeiling?:number,
-  binding?:StudioBriefBinding
+  binding?:StudioBriefBinding, briefInput?:unknown
 ):Promise<CreatedTask> {
   if(!binding||typeof binding.sessionToken!=='string'||!binding.sessionToken||
     !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(binding.projectId)||
     !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(binding.idempotencyKey))
     throw new Error('STUDIO_PROJECT_REQUIRED');
   const taskId=binding.idempotencyKey;
-  const requestHash=createHash('sha256').update(JSON.stringify({
-    ownerUserId,projectId:binding.projectId,prompt,topic,workId:workId??null,
-    projectScope:binding.projectScope,
+  const normalized= briefInput!==undefined
+    ? normalizeResearchBrief(briefInput,{resolvedTopic:topic})
+    : normalizeResearchBrief({question:prompt,topic},{resolvedTopic:topic});
+  if(!normalized.ok)
+    throw new Error('STUDIO_BRIEF_INVALID:'+normalized.issues.map(issue=>`${issue.field}:${issue.code}`).join(','));
+  const brief=normalized.brief;
+  const question=brief.question.value;
+  const requestHash=createHash('sha256').update(stableStringify({
+    ownerUserId,projectId:binding.projectId,workId:workId??null,
+    projectScope:binding.projectScope,brief,
   })).digest('hex');
   const briefAssetId=deterministicUuid('mohen.studio.research_brief.v1:'+taskId);
-  const budget=createBudget(budgetCeiling);
+  const effectiveCeiling=brief.constraints.budget_ceiling.value??budgetCeiling;
+  const budget=createBudget(effectiveCeiling);
   const initialStudio={
     schema:'mohen.studio-workflow-request.v1',request_id:taskId,request_hash:requestHash,
     project_id:binding.projectId,brief_asset_id:briefAssetId,brief_asset_ref:null,state:'BRIEF_PENDING',
   };
-  const initialCheckpoint={prompt,topic,work_id:workId??null,holdReason:'brief_asset_pending',
+  const initialCheckpoint={prompt:question,topic,work_id:workId??null,holdReason:'brief_asset_pending',
     budgetSpent:budget.spent,reserved:budget.reserved,ceiling:budget.ceiling,studio:initialStudio};
 
+  let priorStudio:Record<string,unknown>={};
   let existing=await queryRows(
     "select task_id::text as task_id,owner_user_id::text as owner_user_id,status,checkpoint from public.research_tasks where task_id=:'id'",
     {id:taskId});
@@ -153,67 +294,128 @@ export async function createResearchTask(
     if(existing[0].owner_user_id!==ownerUserId)throw new Error('STUDIO_RESEARCH_TASK_NOT_FOUND');
     let saved:Record<string,unknown>;
     try{saved=readJsonColumn<Record<string,unknown>>(existing[0].checkpoint,{});}catch{throw new Error('STUDIO_RESEARCH_TASK_IDEMPOTENCY_CONFLICT');}
-    const studio=saved.studio&&typeof saved.studio==='object'&&!Array.isArray(saved.studio)
-      ?saved.studio as Record<string,unknown>:{};
+    const studio=studioOf(saved);
     if(studio.request_hash!==requestHash||studio.project_id!==binding.projectId)
       throw new Error('STUDIO_RESEARCH_TASK_IDEMPOTENCY_CONFLICT');
-    const pending=existing[0].status==='hold'&&studio.state==='BRIEF_PENDING';
+    const pending=existing[0].status==='hold'&&isAwaitingU0(studio,saved);
     if(!pending)return taskResult(taskId,String(existing[0].status),saved,true,binding.sessionToken);
+    priorStudio=studio;
   } else {
     const inserted=await queryRows(
       "insert into public.research_tasks(task_id,work_id,topic,prompt,status,owner_user_id,checkpoint) " +
       "values(:'id',:'work',:'topic',:'prompt','hold',:'owner',:'cp'::jsonb) on conflict(task_id) do nothing returning task_id::text as task_id",
-      {id:taskId,work:workId??null,topic,prompt,owner:ownerUserId,cp:JSON.stringify(initialCheckpoint)});
-    if(inserted.length)await addEvent(taskId,'studio','task_created',{prompt,topic,project_id:binding.projectId,request_hash:requestHash});
+      {id:taskId,work:workId??null,topic,prompt:question,owner:ownerUserId,cp:JSON.stringify(initialCheckpoint)});
+    if(inserted.length)await addEvent(taskId,'studio','task_created',{prompt:question,topic,project_id:binding.projectId,request_hash:requestHash,brief_schema:brief.schema});
     else {
       existing=await queryRows(
         "select task_id::text as task_id,owner_user_id::text as owner_user_id,status,checkpoint from public.research_tasks where task_id=:'id'",
         {id:taskId});
       if(!existing.length||existing[0].owner_user_id!==ownerUserId)throw new Error('STUDIO_RESEARCH_TASK_NOT_FOUND');
       const saved=readJsonColumn<Record<string,unknown>>(existing[0].checkpoint,{});
-      const studio=saved.studio&&typeof saved.studio==='object'&&!Array.isArray(saved.studio)
-        ?saved.studio as Record<string,unknown>:{};
+      const studio=studioOf(saved);
       if(studio.request_hash!==requestHash||studio.project_id!==binding.projectId)
         throw new Error('STUDIO_RESEARCH_TASK_IDEMPOTENCY_CONFLICT');
-      if(!(existing[0].status==='hold'&&studio.state==='BRIEF_PENDING'))
+      if(!(existing[0].status==='hold'&&isAwaitingU0(studio,saved)))
         return taskResult(taskId,String(existing[0].status),saved,true,binding.sessionToken);
+      priorStudio=studio;
     }
   }
 
   // Replaying the same request reuses both the task UUID and brief asset UUID/key.
-  const briefPayload={
-    schema:'mohen.studio-research-brief.v1',question:prompt,topic,purpose:'research_and_creation',
-    audience:null,audience_state:'not_specified',project_scope:binding.projectScope,work_id:workId??null,
-  };
+  const briefPayload=buildBriefPayload(brief,{taskId,projectId:binding.projectId,workId:workId??null,
+    projectScope:binding.projectScope,topic,requestHash,ownerUserId});
   const taskSnapshot={schema:'mohen.studio-task-snapshot.v1',task_id:taskId,owner_user_id:ownerUserId,
-    project_id:binding.projectId,request_hash:requestHash,prompt,topic,work_id:workId??null};
-  let brief;
+    project_id:binding.projectId,request_hash:requestHash,prompt:question,topic,work_id:workId??null,brief_schema:brief.schema};
+  let briefRevision;
   try {
-    brief=await studioAssetStore().saveRevision({
+    briefRevision=await studioAssetStore().saveRevision({
       projectId:binding.projectId,assetId:briefAssetId,kind:'research_brief',expectedRevisionId:null,
       idempotencyKey:'st01:brief:'+taskId,payload:briefPayload,sourceRefs:[],dependencyRefs:[],
       originTaskId:taskId,originTaskSnapshot:taskSnapshot,
     },binding.sessionToken);
   } catch(error) {
+    const failureCode=error instanceof Error&&/^STUDIO_[A-Z0-9_]+$/.test(error.message)?error.message:'ASSET_PERSISTENCE_UNAVAILABLE';
+    const gap=projectGapState(undefined,{missingRequirements:['RESEARCH_BRIEF_ASSET_PERSISTENCE_FAILED'],affectedRefs:[`task:${taskId}`]},
+      {at:new Date().toISOString(),actor:'studio_u0'});
     const failureCheckpoint={...initialCheckpoint,holdReason:'brief_asset_persistence_failed',
-      failureCode:error instanceof Error&&/^STUDIO_[A-Z0-9_]+$/.test(error.message)?error.message:'ASSET_PERSISTENCE_UNAVAILABLE'};
+      failureCode,studio:{...initialStudio,brief_snapshot:brief},gapProjection:gap.projection};
     await run("update public.research_tasks set status='hold',checkpoint=:'cp'::jsonb,updated_at=now() where task_id=:'id' and status='hold'",
       {id:taskId,cp:JSON.stringify(failureCheckpoint)});
-    await addEvent(taskId,'studio','brief_asset_persistence_hold',{failureCode:failureCheckpoint.failureCode});
+    await addEvent(taskId,'studio','brief_asset_persistence_hold',{failureCode});
+    await recordGapEvents(taskId,gap.events);
     return {taskId,status:'hold',decision:null,degraded:false,holdReason:'brief_asset_persistence_failed',
-      missingRequirements:['RESEARCH_BRIEF_ASSET_PERSISTENCE_FAILED'],researchLeads:[]};
+      missingRequirements:['RESEARCH_BRIEF_ASSET_PERSISTENCE_FAILED'],researchLeads:[],gapProjection:gap.projection};
   }
 
-  const studioContext={...initialStudio,state:'BRIEF_SAVED',brief_asset_ref:{
-    asset_id:brief.asset_id,revision_id:brief.revision_id,revision_no:brief.revision_no,
-  }};
-  const runningCheckpoint={...initialCheckpoint,holdReason:'research_running',studio:studioContext};
-  const claimed=await queryRows(
-    "update public.research_tasks set status='running',checkpoint=:'cp'::jsonb,updated_at=now() " +
-    "where task_id=:'id' and owner_user_id=:'owner' and status='hold' " +
-    "and checkpoint->'studio'->>'request_hash'=:'hash' and checkpoint->'studio'->>'state'='BRIEF_PENDING' " +
-    "returning task_id::text as task_id",
-    {id:taskId,owner:ownerUserId,hash:requestHash,cp:JSON.stringify(runningCheckpoint)});
+  // 读回核对：持久化返回的 Brief 修订必须属于同一确定性资产且修订 ID/号合法；不一致不继续、不启动。
+  const briefVerified=!!briefRevision&&typeof briefRevision.asset_id==='string'&&briefRevision.asset_id===briefAssetId&&
+    typeof briefRevision.revision_id==='string'&&isResearchUuid(briefRevision.revision_id)&&
+    typeof briefRevision.revision_no==='number'&&Number.isInteger(briefRevision.revision_no)&&briefRevision.revision_no>=1;
+  if(!briefVerified){
+    const gap=projectGapState(undefined,{missingRequirements:['RESEARCH_BRIEF_BINDING_UNVERIFIED'],affectedRefs:[`task:${taskId}`]},
+      {at:new Date().toISOString(),actor:'studio_u0'});
+    const failureCheckpoint={...initialCheckpoint,holdReason:'brief_binding_unverified',studio:{...initialStudio,brief_snapshot:briefRevision},gapProjection:gap.projection};
+    await run("update public.research_tasks set status='hold',checkpoint=:'cp'::jsonb,updated_at=now() where task_id=:'id' and status='hold'",
+      {id:taskId,cp:JSON.stringify(failureCheckpoint)});
+    await addEvent(taskId,'studio','brief_binding_unverified',{task_id:taskId,project_id:binding.projectId});
+    await recordGapEvents(taskId,gap.events);
+    return {taskId,status:'hold',decision:null,degraded:false,holdReason:'brief_binding_unverified',
+      missingRequirements:['RESEARCH_BRIEF_BINDING_UNVERIFIED'],researchLeads:[],gapProjection:gap.projection};
+  }
+  const savedBriefRef={asset_id:briefRevision.asset_id,revision_id:briefRevision.revision_id,revision_no:briefRevision.revision_no};
+  const studioContext={
+    ...initialStudio,state:'BRIEF_SAVED',brief_asset_ref:savedBriefRef,
+    brief_schema:brief.schema,brief_snapshot:brief,brief_question:question,
+    effective_constraints:{budget_ceiling:budget.ceiling,external_processing:brief.constraints.external_processing.value},
+  };
+  if(String(priorStudio.state??'BRIEF_PENDING')==='BRIEF_PENDING')
+    await addEvent(taskId,'studio','brief_asset_saved',savedBriefRef);
+
+  // STD-B06 U0：回执绑定 Project/Task/Owner/Brief 资产+修订/请求与幂等键/Actor/时间；先回执后启动。
+  const priorReceipt=u0ReceiptOf(priorStudio);
+  const receipt:U0Receipt=priorReceipt??{
+    schema:'mohen.studio-u0-confirmation.v1',
+    receipt_id:deterministicUuid('mohen.studio.u0_confirmation.v1:'+taskId),
+    task_id:taskId,project_id:binding.projectId,owner_user_id:ownerUserId,actor_user_id:ownerUserId,
+    brief_asset_id:briefRevision.asset_id,brief_asset_revision_id:briefRevision.revision_id,brief_asset_revision_no:briefRevision.revision_no,
+    request_id:taskId,idempotency_key:taskId,request_hash:requestHash,brief_schema:brief.schema,
+    confirmed_at:new Date().toISOString(),
+  };
+  const confirmedStudio={...studioContext,state:'U0_CONFIRMED',u0_receipt:receipt};
+  const runningCheckpoint={...initialCheckpoint,holdReason:'research_running',studio:confirmedStudio};
+  const u0FailureHold=async (error:unknown):Promise<CreatedTask>=>{
+    const failureCode=error instanceof Error&&/^STUDIO_[A-Z0-9_]+$/.test(error.message)?error.message:'U0_RECEIPT_PERSISTENCE_UNAVAILABLE';
+    const failedStudio={...studioContext,...(priorReceipt?{state:'U0_CONFIRMED',u0_receipt:priorReceipt}:{})};
+    const gap=projectGapState(undefined,{missingRequirements:['U0_CONFIRMATION_RECEIPT_FAILED'],
+      affectedRefs:[`task:${taskId}`,`brief:${briefRevision.asset_id}@${briefRevision.revision_id}`]},
+      {at:new Date().toISOString(),actor:'studio_u0'});
+    const failedCheckpoint={...initialCheckpoint,holdReason:'u0_receipt_persistence_failed',studio:failedStudio,gapProjection:gap.projection};
+    try{
+      await run("update public.research_tasks set status='hold',checkpoint=:'cp'::jsonb,updated_at=now() where task_id=:'id' and status='hold'",
+        {id:taskId,cp:JSON.stringify(failedCheckpoint)});
+      await addEvent(taskId,'U0','u0_confirmation_persistence_failed',{failureCode,task_id:taskId,request_hash:requestHash});
+      await recordGapEvents(taskId,gap.events);
+    }catch{ /* 保持 HOLD 结果；不写 research_started、不启动研究 */ }
+    return {taskId,status:'hold',decision:null,degraded:false,holdReason:'u0_receipt_persistence_failed',
+      missingRequirements:['U0_CONFIRMATION_RECEIPT_FAILED'],researchLeads:[],
+      briefAssetRef:savedBriefRef,u0Receipt:priorReceipt,gapProjection:gap.projection};
+  };
+  if(!priorReceipt){
+    try{
+      await writeReceipt({taskId,kind:'checkpoint',stage:'U0',status:'settled',payload:receipt});
+      await addEvent(taskId,'U0','u0_confirmed',receipt);
+    }catch(error){ return u0FailureHold(error); }
+  }
+  let claimed;
+  try{
+    claimed=await queryRows(
+      "update public.research_tasks set status='running',checkpoint=:'cp'::jsonb,updated_at=now() " +
+      "where task_id=:'id' and owner_user_id=:'owner' and status='hold' " +
+      "and checkpoint->'studio'->>'request_hash'=:'hash' " +
+      "and checkpoint->'studio'->>'state' in ('BRIEF_PENDING','BRIEF_SAVED','U0_CONFIRMED') " +
+      "returning task_id::text as task_id",
+      {id:taskId,owner:ownerUserId,hash:requestHash,cp:JSON.stringify(runningCheckpoint)});
+  }catch(error){ return u0FailureHold(error); }
   if(!claimed.length) {
     const current=await queryRows(
       "select status,checkpoint from public.research_tasks where task_id=:'id' and owner_user_id=:'owner'",
@@ -222,38 +424,60 @@ export async function createResearchTask(
     const cp=readJsonColumn<Record<string,unknown>>(current[0].checkpoint,{});
     return taskResult(taskId,String(current[0].status),cp,true,binding.sessionToken);
   }
-  await addEvent(taskId,'studio','brief_asset_saved',studioContext.brief_asset_ref as Record<string,unknown>);
-  await addEvent(taskId,'D04','research_started',{project_id:binding.projectId,brief_asset_ref:studioContext.brief_asset_ref});
+  await addEvent(taskId,'D04','research_started',{project_id:binding.projectId,brief_asset_ref:savedBriefRef,u0_receipt_id:receipt.receipt_id});
 
   const ledger:Ledger={taskId,budget};
   try {
-    const {decision,degraded,researchLeads,knowledgeRoute}=await runResearch(prompt,topic,ledger,
-      {projectId:binding.projectId,sessionToken:binding.sessionToken});
+    const {decision,degraded,researchLeads,knowledgeRoute,qualifiedL5Refs,formalRefs}=await runResearch(question,topic,ledger,
+      {projectId:binding.projectId,sessionToken:binding.sessionToken,externalProcessing:brief.constraints.external_processing.value});
     if(degraded)throw new ResearchPrerequisiteHold(['SOURCE_OR_QUALIFICATION_UNAVAILABLE'],{decision,degraded,researchLeads});
     await addEvent(taskId,'D04','retrieved',{materials:decision.materials.length,externalLeads:researchLeads.length,degraded,
       route:knowledgeRoute?.disposition??'NOT_AVAILABLE'});
-    const checkpoint={prompt,topic,degraded,decision,researchLeads,knowledgeRoute,budgetSpent:budget.spent,
-      reserved:budget.reserved,ceiling:budget.ceiling,studio:studioContext};
+    const evidence=gapCloseEvidenceForRoute({qualifiedL5Refs,formalRefs});
+    const routeGapText=knowledgeRouteGapText(knowledgeRoute);
+    const gap=projectGapState(undefined,{
+      decisionGaps:decision.gaps.filter((item)=>item!==routeGapText),knowledgeRoute,degraded,
+      evidence,qualifiedRead:true,affectedRefs:evidence.map((item)=>item.ref),
+    },{at:new Date().toISOString(),actor:'research_d04'});
+    const checkpoint={prompt:question,topic,degraded,decision,researchLeads,knowledgeRoute,budgetSpent:budget.spent,
+      reserved:budget.reserved,ceiling:budget.ceiling,studio:confirmedStudio,gapProjection:gap.projection};
     await run("update public.research_tasks set status='done',checkpoint=:'cp'::jsonb,updated_at=now() where task_id=:'id'",
       {id:taskId,cp:JSON.stringify(checkpoint)});
     await writeReceipt({taskId,kind:'checkpoint',stage:'D04',status:'settled',
       payload:{budgetSpent:budget.spent,externalLeads:researchLeads.length}});
     await addEvent(taskId,'D04','research_done',{verdict:decision.verdict});
-    return {taskId,status:'done',decision,degraded,researchLeads,knowledgeRoute,briefAssetRef:briefRef(studioContext)};
+    await recordGapEvents(taskId,gap.events);
+    return {taskId,status:'done',decision,degraded,researchLeads,knowledgeRoute,briefAssetRef:savedBriefRef,
+      u0Receipt:receipt,gapProjection:gap.projection};
   } catch(error) {
-    if(error instanceof ResearchPrerequisiteHold)
-      return holdResearchPrerequisites(taskId,prompt,topic,budget,error,studioContext);
-    if(error instanceof ToolExecutionUncertainError||error instanceof ToolReceiptPersistenceError)
-      return holdUncertainTool(taskId,prompt,topic,budget,error,studioContext);
+    const meta={at:new Date().toISOString(),actor:'research_d04'};
+    if(error instanceof ResearchPrerequisiteHold) {
+      const partialGaps=Array.isArray((error.partialResult?.decision as {gaps?:unknown}|undefined)?.gaps)
+        ? ((error.partialResult!.decision as {gaps:string[]}).gaps) : [];
+      const gap=projectGapState(undefined,{missingRequirements:error.missingRequirements,
+        decisionGaps:partialGaps,degraded:error.partialResult?.degraded===true,affectedRefs:[`task:${taskId}`]},meta);
+      const result=await holdResearchPrerequisites(taskId,question,topic,budget,error,confirmedStudio,gap.projection);
+      await recordGapEvents(taskId,gap.events);
+      return result;
+    }
+    if(error instanceof ToolExecutionUncertainError||error instanceof ToolReceiptPersistenceError) {
+      const holdReason=error instanceof ToolReceiptPersistenceError?'receipt_uncertain':'execution_uncertain';
+      const gap=projectGapState(undefined,{executionHoldReason:holdReason,affectedRefs:[`task:${taskId}`]},meta);
+      const result=await holdUncertainTool(taskId,question,topic,budget,error,confirmedStudio,gap.projection);
+      await recordGapEvents(taskId,gap.events);
+      return result;
+    }
     if(error instanceof BudgetHoldError) {
-      const checkpoint={prompt,topic,budgetSpent:budget.spent,reserved:budget.reserved,ceiling:budget.ceiling,
-        holdReason:'budget',holdAt:error.checkpoint,studio:studioContext};
+      const gap=projectGapState(undefined,{executionHoldReason:'budget',affectedRefs:[`task:${taskId}`]},meta);
+      const checkpoint={prompt:question,topic,budgetSpent:budget.spent,reserved:budget.reserved,ceiling:budget.ceiling,
+        holdReason:'budget',holdAt:error.checkpoint,studio:confirmedStudio,gapProjection:gap.projection};
       await run("update public.research_tasks set status='hold',checkpoint=:'cp'::jsonb,updated_at=now() where task_id=:'id'",
         {id:taskId,cp:JSON.stringify(checkpoint)});
       await writeReceipt({taskId,kind:'checkpoint',stage:'hold',status:'hold',payload:checkpoint});
       await addEvent(taskId,'D04','budget_hold',checkpoint);
+      await recordGapEvents(taskId,gap.events);
       return {taskId,status:'hold',decision:null,degraded:false,holdReason:'budget',researchLeads:[],
-        briefAssetRef:briefRef(studioContext)};
+        briefAssetRef:savedBriefRef,u0Receipt:receipt,gapProjection:gap.projection};
     }
     throw error;
   }
@@ -384,6 +608,9 @@ export function isDefinitivePreRunRefusal(reason: unknown): boolean {
     (DEFINITIVE_PRERUN_REFUSALS as readonly string[]).includes(reason);
 }
 
+/** 可产生预算预留的已登记生产工具（对账时核验与预留同一工具）。 */
+const PRODUCTION_RESERVATION_TOOLS = ["production-d00-intake", "production-run"] as const;
+
 /** 释放一笔未被执行的生产预留：CAS 清除 checkpoint 残留并留下对账回执。 */
 async function releaseProductionReservation(
   taskId: string,
@@ -435,20 +662,28 @@ export async function reconcileUnclaimedProduction(
     return { ok: false, reason: "production_reservation_reconciliation_required" };
   const cost = Number(r.cost);
   const invocationId = typeof r.invocation_id === "string" ? r.invocation_id : "";
-  const runId = typeof saved.production_run_id === "string" ? saved.production_run_id : "";
-  if (!Number.isFinite(cost) || cost < 0 || !invocationId)
+  const toolId = typeof r.tool_id === "string" ? r.tool_id : "";
+  if (!Number.isFinite(cost) || cost < 0 || !isResearchUuid(invocationId) ||
+      !(PRODUCTION_RESERVATION_TOOLS as readonly string[]).includes(toolId))
     return { ok: false, reason: "production_reservation_reconciliation_required" };
+  // 畸形运行标识同样保持预留查证：不把无法核验的标识当作“未登记运行”。
+  const rawRunId = saved.production_run_id;
+  if (rawRunId !== undefined && rawRunId !== null && rawRunId !== "" && !isResearchUuid(rawRunId))
+    return { ok: false, reason: "production_reservation_reconciliation_required" };
+  const runId = typeof rawRunId === "string" ? rawRunId : "";
   // 派发在登记任何运行之前就被明确拒绝（例如 D00 服务端预批准绑定未配置）：没有 run 可执行。
-  // 只有 hold 回执的 reason 命中统一“明确登记前拒绝”闭合判据才可释放；空 run_id 本身
-  // 不足以证明未执行（production_start_uncertain 等同样可能没有 run_id）。任何 settled 回执都拒绝。
-  if (!/^[0-9a-f-]{36}$/i.test(runId)) {
+  // 只有同一任务、同一调用、同一工具、D00 阶段、终态为 hold 且 reason 命中统一
+  // “明确登记前拒绝”闭合判据、run_id 为空且从未 settled 的回执才可释放；空 run_id
+  // 本身不足以证明未执行（production_start_uncertain 等同样可能没有 run_id）。
+  if (!runId) {
     const refused = await queryRows(
       `select 1 from public.study_asset_receipts
-        where task_id = :'id'::uuid and payload->>'invocation_id' = :'inv'
+        where task_id = :'id'::uuid and kind = 'tool' and stage = 'D00' and tool_id = :'tool'
+          and payload->>'invocation_id' = :'inv'
           and status = 'hold' and coalesce(payload->>'run_id','') = ''
           and payload->>'reason' = any(string_to_array(:'reasons', ','))
         limit 1`,
-      { id: taskId, inv: invocationId, reasons: DEFINITIVE_PRERUN_REFUSALS.join(",") },
+      { id: taskId, inv: invocationId, tool: toolId, reasons: DEFINITIVE_PRERUN_REFUSALS.join(",") },
     );
     const everSettled = await queryRows(
       `select 1 from public.study_asset_receipts
@@ -731,6 +966,9 @@ export async function resumeResearchTask(
     return { taskId, status: "hold", decision: null, degraded: false, holdReason: "task_stopped", researchLeads: [] };
   const studioContext=saved.studio&&typeof saved.studio==='object'&&!Array.isArray(saved.studio)
     ?{...saved.studio as Record<string,unknown>}:{};
+  const priorGapRaw=saved.gapProjection;
+  const savedBrief=(studioContext.brief_snapshot??null) as {constraints?:{external_processing?:{value?:unknown}}}|null;
+  const externalProcessing=savedBrief?.constraints?.external_processing?.value==='local_only'?'local_only':'allowed';
   // A tool may have executed and charged without a committed receipt.
   // Such checkpoints cannot be restarted by adding budget.
   if (saved.retry_requires_reconciliation === true ||
@@ -843,32 +1081,56 @@ export async function resumeResearchTask(
       ), studioContext);
       return { ...result, holdReason: valid ? "understanding_recovered" : result.holdReason };
     }
-    const { decision, degraded, researchLeads, knowledgeRoute } = await runResearch(prompt, topic, ledger,
-      {projectId:studioContext.project_id,sessionToken,...(canResumeFormalRead?{settledUnderstanding:understanding}:{})});
+    const { decision, degraded, researchLeads, knowledgeRoute, qualifiedL5Refs, formalRefs } = await runResearch(prompt, topic, ledger,
+      {projectId:studioContext.project_id,sessionToken,externalProcessing,...(canResumeFormalRead?{settledUnderstanding:understanding}:{})});
     if (degraded) throw new ResearchPrerequisiteHold(['SOURCE_OR_QUALIFICATION_UNAVAILABLE'],{decision,degraded,researchLeads});
-    const checkpoint = { prompt, topic, degraded, decision, researchLeads, knowledgeRoute, budgetSpent: budget.spent, reserved: budget.reserved, ceiling: budget.ceiling, studio:studioContext };
+    const evidence=gapCloseEvidenceForRoute({qualifiedL5Refs,formalRefs});
+    const routeGapText=knowledgeRouteGapText(knowledgeRoute);
+    const gap=projectGapState(priorGapRaw,{decisionGaps:(decision.gaps??[]).filter((item)=>item!==routeGapText),
+      knowledgeRoute,degraded,evidence,qualifiedRead:true,affectedRefs:evidence.map((item)=>item.ref)},
+      {at:new Date().toISOString(),actor:'research_resume'});
+    const checkpoint = { prompt, topic, degraded, decision, researchLeads, knowledgeRoute, budgetSpent: budget.spent, reserved: budget.reserved, ceiling: budget.ceiling, studio:studioContext, gapProjection:gap.projection };
     await run(
       "update public.research_tasks set status = 'done', checkpoint = :'cp'::jsonb, updated_at = now() where task_id = :'id'",
       { id: taskId, cp: JSON.stringify(checkpoint) }
     );
     await writeReceipt({ taskId, kind: "checkpoint", stage: "D04", status: "settled", payload: { budgetSpent: budget.spent } });
     await addEvent(taskId, "D04", "research_done", { verdict: decision.verdict });
-    return { taskId, status: "done", decision, degraded, researchLeads, knowledgeRoute };
+    await recordGapEvents(taskId,gap.events);
+    return { taskId, status: "done", decision, degraded, researchLeads, knowledgeRoute,
+      briefAssetRef:briefRef(studioContext), u0Receipt:u0ReceiptOf(studioContext), gapProjection:gap.projection };
   } catch (e) {
-    if (e instanceof ResearchPrerequisiteHold)
-      return holdResearchPrerequisites(taskId,prompt,topic,budget,
+    if (e instanceof ResearchPrerequisiteHold) {
+      const partialGaps=Array.isArray((e.partialResult?.decision as {gaps?:unknown}|undefined)?.gaps)
+        ? ((e.partialResult!.decision as {gaps:string[]}).gaps) : [];
+      const gap=projectGapState(priorGapRaw,{missingRequirements:e.missingRequirements,decisionGaps:partialGaps,
+        degraded:e.partialResult?.degraded===true,affectedRefs:[`task:${taskId}`]},{at:new Date().toISOString(),actor:'research_resume'});
+      const result=await holdResearchPrerequisites(taskId,prompt,topic,budget,
         canResumeFormalRead && budget.spent === spent && budget.reserved === 0
-          ? new ResearchPrerequisiteHold(e.missingRequirements,e.partialResult,understanding) : e,studioContext);
-    if (e instanceof ToolExecutionUncertainError || e instanceof ToolReceiptPersistenceError)
-      return holdUncertainTool(taskId!, prompt, topic, budget, e,studioContext);
+          ? new ResearchPrerequisiteHold(e.missingRequirements,e.partialResult,understanding) : e,studioContext,gap.projection);
+      await recordGapEvents(taskId,gap.events);
+      return result;
+    }
+    if (e instanceof ToolExecutionUncertainError || e instanceof ToolReceiptPersistenceError) {
+      const holdReason=e instanceof ToolReceiptPersistenceError?'receipt_uncertain':'execution_uncertain';
+      const gap=projectGapState(priorGapRaw,{executionHoldReason:holdReason,affectedRefs:[`task:${taskId}`]},
+        {at:new Date().toISOString(),actor:'research_resume'});
+      const result=await holdUncertainTool(taskId!, prompt, topic, budget, e,studioContext,gap.projection);
+      await recordGapEvents(taskId,gap.events);
+      return result;
+    }
     if (e instanceof BudgetHoldError) {
-      const checkpoint = { prompt, topic, budgetSpent: budget.spent, reserved: budget.reserved, ceiling: budget.ceiling, holdReason: "budget", holdAt: e.checkpoint, studio:studioContext };
+      const gap=projectGapState(priorGapRaw,{executionHoldReason:'budget',affectedRefs:[`task:${taskId}`]},
+        {at:new Date().toISOString(),actor:'research_resume'});
+      const checkpoint = { prompt, topic, budgetSpent: budget.spent, reserved: budget.reserved, ceiling: budget.ceiling, holdReason: "budget", holdAt: e.checkpoint, studio:studioContext, gapProjection:gap.projection };
       await run(
         "update public.research_tasks set status = 'hold', checkpoint = :'cp'::jsonb, updated_at = now() where task_id = :'id'",
         { id: taskId, cp: JSON.stringify(checkpoint) }
       );
       await writeReceipt({ taskId, kind: "checkpoint", stage: "hold", status: "hold", payload: checkpoint });
-      return { taskId, status: "hold", decision: null, degraded: false, holdReason: "budget", researchLeads: [] };
+      await recordGapEvents(taskId,gap.events);
+      return { taskId, status: "hold", decision: null, degraded: false, holdReason: "budget", researchLeads: [],
+        briefAssetRef:briefRef(studioContext), u0Receipt:u0ReceiptOf(studioContext), gapProjection:gap.projection };
     }
     const checkpoint = {prompt,topic,budgetSpent:budget.spent,reserved:budget.reserved,
       ceiling:budget.ceiling,holdReason:"research_failed_review_required",resume_claim_ref:next.resume_claim_ref,retry_requires_reconciliation:true,studio:studioContext};

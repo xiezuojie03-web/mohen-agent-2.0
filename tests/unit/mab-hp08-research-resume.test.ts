@@ -24,8 +24,10 @@ const studio={project_id:projectId};
 const sessionToken="synthetic-signed-session";
 function prepareBoundTask(){
   queryRows.mockResolvedValueOnce([]).mockResolvedValueOnce([{task_id:taskId}]).mockResolvedValueOnce([{task_id:taskId}]);
-  saveRevision.mockResolvedValue({asset_id:"123e4567-e89b-42d3-a456-426614174004",
-    revision_id:"123e4567-e89b-42d3-a456-426614174005",revision_no:1});
+  // 持久化返回的 Brief 修订必须属于请求的确定性资产（WP-G1-03 读回核对）。
+  saveRevision.mockImplementation(async (input:{assetId?:string})=>({
+    asset_id:input?.assetId, revision_id:"123e4567-e89b-42d3-a456-426614174005", revision_no:1,
+  }));
 }
 function createBoundTask(prompt:string,ceiling?:number){
   prepareBoundTask();

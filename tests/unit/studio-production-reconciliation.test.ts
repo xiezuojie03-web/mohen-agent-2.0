@@ -184,3 +184,88 @@ describe("登记任何运行之前被拒的预留对账",()=>{
     expect(writeReceipt).not.toHaveBeenCalled();
   });
 });
+
+describe("预算不变量（05）：对账标识、同工具阶段与只释放一次",()=>{
+  function backendMatched({tool="production-d00-intake",claim=true}:{tool?:string;claim?:boolean}={}){
+    const seen:string[]=[];
+    queryRows.mockImplementation(async(sql:string,params:Record<string,string>)=>{
+      seen.push(sql);
+      if(sql.includes("from public.study_asset_receipts")){
+        if(sql.includes("status = 'settled'"))return [];
+        if(sql.includes("status = 'hold'")){
+          const matched=params.tool===tool&&
+            sql.includes("kind = 'tool'")&&sql.includes("stage = 'D00'")&&sql.includes("tool_id = :'tool'");
+          return matched?[{1:1}]:[];
+        }
+        return [];
+      }
+      if(sql.includes("update public.research_tasks"))return claim?[{task_id:taskId}]:[];
+      throw Error("UNEXPECTED_SQL "+sql.slice(0,80));
+    });
+    return seen;
+  }
+
+  it("派发拒绝后的对账按同任务/调用/工具/D00阶段/hold终态核对回执",async()=>{
+    const seen=backendMatched();
+    const result=await reconcileUnclaimedProduction(taskId,saved(0,{production_run_id:undefined}));
+    expect(result.ok).toBe(true);
+    const holdQuery=seen.find(sql=>sql.includes("status = 'hold'"))??"";
+    expect(holdQuery).toContain("task_id = :'id'::uuid");
+    expect(holdQuery).toContain("payload->>'invocation_id' = :'inv'");
+    expect(holdQuery).toContain("kind = 'tool'");
+    expect(holdQuery).toContain("stage = 'D00'");
+    expect(holdQuery).toContain("tool_id = :'tool'");
+    expect(holdQuery).toContain("status = 'hold'");
+  });
+
+  it("同一调用但记录属于另一工具时不释放",async()=>{
+    backendMatched({tool:"production-run"});
+    const result=await reconcileUnclaimedProduction(taskId,saved(0,{production_run_id:undefined}));
+    expect(result).toEqual({ok:false,reason:"production_reservation_reconciliation_required"});
+    expect(writeReceipt).not.toHaveBeenCalled();
+  });
+
+  it("畸形调用标识保持预留并查证",async()=>{
+    const payload=saved(0,{production_run_id:undefined});
+    (payload.productionReservation as Record<string,unknown>).invocation_id="not-a-uuid";
+    const result=await reconcileUnclaimedProduction(taskId,payload);
+    expect(result).toEqual({ok:false,reason:"production_reservation_reconciliation_required"});
+    expect(queryRows).not.toHaveBeenCalled();
+    expect(writeReceipt).not.toHaveBeenCalled();
+  });
+
+  it("畸形或未登记的工具标识保持预留并查证",async()=>{
+    for(const tool of ["", "unknown-tool"]){
+      queryRows.mockReset();
+      const payload=saved(0,{production_run_id:undefined});
+      (payload.productionReservation as Record<string,unknown>).tool_id=tool;
+      const result=await reconcileUnclaimedProduction(taskId,payload);
+      expect(result).toEqual({ok:false,reason:"production_reservation_reconciliation_required"});
+      expect(queryRows).not.toHaveBeenCalled();
+      expect(writeReceipt).not.toHaveBeenCalled();
+    }
+  });
+
+  it("畸形运行标识保持预留并查证，不进入空 run_id 释放分支",async()=>{
+    queryRows.mockReset();writeReceipt.mockReset();writeReceipt.mockResolvedValue(undefined);
+    backendMatched();
+    const result=await reconcileUnclaimedProduction(taskId,saved(0,{production_run_id:"malformed-run-id"}));
+    expect(result).toEqual({ok:false,reason:"production_reservation_reconciliation_required"});
+    expect(writeReceipt).not.toHaveBeenCalled();
+  });
+
+  it("成功释放后的重复对账不会再次释放或重复记审计",async()=>{
+    backendMatched();
+    const first=await reconcileUnclaimedProduction(taskId,saved(0,{production_run_id:undefined}));
+    expect(first.ok).toBe(true);
+    if(!first.ok)return;
+    const released=first.checkpoint as Record<string,unknown>;
+    expect(released.productionReservation).toBeUndefined();
+    expect(writeReceipt).toHaveBeenCalledTimes(1);
+    queryRows.mockClear();writeReceipt.mockClear();
+    const second=await reconcileUnclaimedProduction(taskId,released);
+    expect(second).toEqual({ok:false,reason:"production_reservation_reconciliation_required"});
+    expect(queryRows).not.toHaveBeenCalled();
+    expect(writeReceipt).not.toHaveBeenCalled();
+  });
+});

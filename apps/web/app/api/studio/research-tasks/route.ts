@@ -5,6 +5,7 @@ import {canAccess} from "../../../../lib/ownership";
 import {getSession,isOperatorSession} from "../../../../lib/session";
 import {signDatabaseSessionToken} from "../../../../lib/auth";
 import {studioAssetStore} from "../../../../lib/studio-assets";
+import {normalizeResearchBrief} from "../../../../lib/studio-research-brief";
 
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -13,18 +14,41 @@ function privateJson(body:unknown,status=200){
   return NextResponse.json(body,{status,headers:{"cache-control":"no-store"}});
 }
 
-// API-067 / ST-01: task, project and immutable research_brief are one request lineage.
-// The caller supplies only an idempotency UUID; project scope and actor are server-derived.
+// API-067 / ST-01 / WP-G1-03：task、project 与不可变 research_brief 属同一次请求谱系；
+// U0 确认回执（绑定 Project/Task/Owner/Brief 资产+修订/请求与幂等键）持久化后才启动研究。
+// 调用方只提供幂等 UUID；项目作用域与行为主体由服务端派生。
+// 结构化 Brief（STD-B01）与用户约束（STD-B04）缺失字段显式记 not_specified，绝不由自由文本猜测补齐。
 export async function POST(req:Request){
   const session=await getSession();
   if(!session)return privateJson({ok:false,reason:"login_required"},401);
-  let prompt:unknown,topic:unknown,work_id:unknown,project_id:unknown,idempotency_key:unknown;
+  let body:Record<string,unknown>;
   try{
-    const body=await req.json() as {prompt?:unknown;topic?:unknown;work_id?:unknown;project_id?:unknown;idempotency_key?:unknown};
-    prompt=body.prompt;topic=body.topic;work_id=body.work_id;project_id=body.project_id;idempotency_key=body.idempotency_key;
+    const parsed=await req.json();
+    if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return privateJson({ok:false,reason:"bad_request"},400);
+    body=parsed as Record<string,unknown>;
   }catch{return privateJson({ok:false,reason:"bad_request"},400);}
-  if(typeof prompt!=="string"||!prompt.trim())return privateJson({ok:false,reason:"prompt_required"},400);
-  if(prompt.trim().length>2000)return privateJson({ok:false,reason:"prompt_too_long"},400);
+
+  const prompt=body.prompt;
+  const topicRaw=body.topic;
+  const work_id=body.work_id;
+  const project_id=body.project_id;
+  const idempotency_key=body.idempotency_key;
+  const structured=body.brief;
+  const hasStructured=structured!==undefined&&structured!==null;
+
+  const legacyInput = !hasStructured && typeof prompt==="string" && prompt.trim()
+    ? {question:prompt,topic:typeof topicRaw==="string"?topicRaw:undefined}
+    : undefined;
+  const briefInput = hasStructured ? structured : legacyInput;
+  if(briefInput===undefined)
+    return privateJson({ok:false,reason:"brief_fields_missing",missing:["question"],issues:[{field:"question",code:"missing"}]},400);
+
+  // topic 由服务端归一（resolveTopic），结构化/既有入口同口径。
+  const topicKey=resolveTopic(typeof topicRaw==="string"?topicRaw:(briefInput as {topic?:unknown}).topic);
+  const normalized=normalizeResearchBrief(briefInput,{resolvedTopic:topicKey});
+  if(!normalized.ok)
+    return privateJson({ok:false,reason:"brief_invalid",missing:normalized.missing,issues:normalized.issues},400);
+
   if(typeof project_id!=="string"||!uuid.test(project_id))return privateJson({ok:false,reason:"project_id_required"},400);
   if(typeof idempotency_key!=="string"||!uuid.test(idempotency_key))
     return privateJson({ok:false,reason:"idempotency_key_required"},400);
@@ -42,21 +66,21 @@ export async function POST(req:Request){
   const project=projects.find(item=>item.project_id===project_id);
   if(!project)return privateJson({ok:false,reason:"project_not_found"},404);
   const projectScope=project.research_scope&&typeof project.research_scope==="object"&&!Array.isArray(project.research_scope)
-    ?project.research_scope as Record<string,unknown>:{};
+    ? project.research_scope as Record<string,unknown> : {};
 
   let created;
   try{
-    created=await createResearchTask(prompt.trim(),resolveTopic(topic),session.uid,workId,undefined,{
+    created=await createResearchTask(normalized.brief.question.value,topicKey,session.uid,workId,undefined,{
       projectId:project.project_id,projectScope,sessionToken,idempotencyKey:idempotency_key,
-    });
+    },briefInput);
   }catch(error){
     const reason=error instanceof Error?error.message:"";
     if(reason==="STUDIO_RESEARCH_TASK_IDEMPOTENCY_CONFLICT")
       return privateJson({ok:false,reason},409);
     if(reason==="STUDIO_RESEARCH_TASK_NOT_FOUND")
       return privateJson({ok:false,reason:"task_not_found"},404);
-    if(reason==="STUDIO_PROJECT_REQUIRED")
-      return privateJson({ok:false,reason},400);
+    if(reason==="STUDIO_PROJECT_REQUIRED"||reason.startsWith("STUDIO_BRIEF_INVALID"))
+      return privateJson({ok:false,reason:"brief_invalid",detail:reason},400);
     throw error;
   }
 
@@ -65,7 +89,12 @@ export async function POST(req:Request){
   return privateJson({
     ok:true,status:created.status,hold_reason:created.holdReason??null,
     missing_requirements:created.missingRequirements??[],task_id:created.taskId,
-    brief_asset_ref:created.briefAssetRef??null,replayed:created.replayed===true,
+    brief_asset_ref:created.briefAssetRef??null,brief_revision:created.briefAssetRef??null,
+    brief_missing_fields:normalized.brief.missing_fields,
+    brief_missing_constraints:normalized.brief.missing_constraints,
+    u0_receipt:created.u0Receipt??null,u0_confirmed:Boolean(created.u0Receipt),
+    gap_projection:created.gapProjection??null,
+    replayed:created.replayed===true,
     degraded:created.degraded,decision:created.decision,research_leads:created.researchLeads,
     knowledge_route:created.knowledgeRoute??null,production:null,
   });

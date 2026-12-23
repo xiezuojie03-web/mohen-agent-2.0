@@ -15,6 +15,7 @@ import { retrieveMaterials, type RetrieveResult } from "./retrieve";
 import { retrieveQualifiedFormalProject, type FormalQualifiedRead } from "./retrieve-formal";
 import { readStudioResearchProject } from "../studio-research-read";
 import { planStudioKnowledgeRoute, type StudioKnowledgeRouting } from "./knowledge-routing.mjs";
+import { KNOWLEDGE_ROUTE_GAP_TEXT } from "./research-gaps";
 import { extractExternalEntities, type ShlMaterial } from "./retrieve-shl";
 import { discoverExternalSources } from "./source-discovery";
 import { useTool, BudgetHoldError, ToolExecutionUncertainError, ToolReceiptPersistenceError, type Ledger } from "../studio/tool-ledger";
@@ -102,12 +103,17 @@ export interface ResearchResult {
   /** 外部检索线索（上海图书馆等），与本地合格知识分开，供前端如实标注呈现 */
   researchLeads: ExternalResearchLead[];
   knowledgeRoute?: StudioKnowledgeRouting;
+  /** 本次确实读到的合格引用：只来自 G5 L5 与 Owner/Project G0—G4 正式 Gate 回读 */
+  qualifiedL5Refs?: string[];
+  formalRefs?: Array<{ layer: string; gate: string; objectId: string; revision: string }>;
 }
 
 export interface StudioResearchContext {
   projectId: string;
   sessionToken: string;
   settledUnderstanding?: Understanding;
+  /** STD-B04 用户确认的外部处理限制：local_only 时不调用外部检索服务。 */
+  externalProcessing?: "allowed" | "local_only";
 }
 
 export const TOPIC_NAMES = { jinze: "金泽", a001: "绿之丘", generic: "通用" } as const;
@@ -337,8 +343,9 @@ export async function runResearch(
   let researchLeads: ExternalResearchLead[] = [];
   let discoveryGaps: string[] = [];
   // Non-Studio ask keeps its prior behavior. Studio only discovers external
-  // leads when a complete qualified inventory has established a source gap.
-  if (!studioContext || knowledgeRoute?.should_discover_sources) {
+  // leads when a complete qualified inventory has established a source gap
+  // AND the user-confirmed constraints do not restrict external processing.
+  if (!studioContext || (knowledgeRoute?.should_discover_sources && studioContext.externalProcessing !== "local_only")) {
     externalEntities = await useTool(ledger, "llm-extract-entities", () =>
       extractExternalEntities(question)
     );
@@ -380,17 +387,13 @@ export async function runResearch(
     if (!finalGaps.includes(gap)) finalGaps.push(gap);
   }
   if (knowledgeRoute && !knowledgeRoute.may_reuse_l5) {
-    const routeGap: Record<string,string> = {
-      QUALIFICATION_REQUIRED:"项目内已有来源或研究候选，但尚未证明本次用途所需独立资格；先定向核验，不重新获取。",
-      PROJECT_SOURCE_GAP_CONFIRMED:"当前Project的Owner/Project授权正式知识检索已完整、未截断且没有合格来源；仅确认项目范围缺口，可以启动受控D00来源发现，不代表跨Project共享库已完整检索。",
-      SOURCE_GAP_UNCONFIRMED:"当前项目和G5读模型未查到可直接引用的知识，但合法共享L0—L4尚未完成检索，不能判定全库缺来源。",
-      HOLD:"知识检索范围或当前资格未能可靠核对，暂停来源调度。",
-      SOURCE_GAP_CONFIRMED:"已完成授权范围检索且确认缺少来源，可以启动受控D00来源发现。",
-      QUALIFIED_INPUT_AVAILABLE:"现有正式L0/L1已获本次项目用途的独立资格；只评估下一必要D阶段，不能重做D00或省略读取/权利前提。",
-    };
-    const gap=routeGap[knowledgeRoute.disposition];
+    const gap = KNOWLEDGE_ROUTE_GAP_TEXT[knowledgeRoute.disposition];
     if(gap && !finalGaps.includes(gap)) finalGaps.push(gap);
   }
+  const formalRefs = (formalRead?.refs ?? []).map((r) => ({
+    layer: String(r.layer), gate: String(r.gate), objectId: String(r.objectId), revision: String(r.revision),
+  }));
   return { decision: { ...decision, gaps: finalGaps }, degraded,
-    researchLeads,...(knowledgeRoute?{knowledgeRoute}:{}) };
+    researchLeads,...(knowledgeRoute?{knowledgeRoute}:{}),
+    qualifiedL5Refs: qualifiedL5.map((m) => String(m.id)), formalRefs };
 }
