@@ -154,8 +154,39 @@ export async function formalDecide(
   notes: string
 ): Promise<FormalDecisionResult> {
   if (!operatorId.trim()) return { ok: false, reason: "operator_required" };
-  const decisionId = stableUuid(`decision:${revisionId}:${decision}`);
-  const idem = `web-decide:${revisionId}:${decision}:${operatorId}`;
+  // 幂等按「当前裁决周期」而非修订全生命周期：退回修改（CHANGES_REQUESTED）后
+  // 重新批准（APPROVED）必须生成新的真源记录，不得被历史 APPROVED 的同键重放吞掉。
+  // 同一当前裁决重复提交仍返回同一 decision_id。
+  try {
+    const latestRows = await queryRows(
+      `select decision_id::text as decision_id, decision
+         from publication.editorial_decisions
+        where revision_id = :'rid'::uuid
+        order by created_at desc limit 1`,
+      { rid: revisionId }
+    );
+    const latest = latestRows[0];
+    if (latest && String(latest.decision) === decision) {
+      return { ok: true, decisionId: String(latest.decision_id), formal: true };
+    }
+    const cycle = latest?.decision_id ? String(latest.decision_id) : "initial";
+    const decisionId = stableUuid(`decision:${revisionId}:${decision}:${cycle}`);
+    const idem = `web-decide:${revisionId}:${decision}:${operatorId}:${cycle}`;
+    return await invokeFormalDecide(decisionId, workId, revisionId, decision, operatorId, notes, idem);
+  } catch (e) {
+    return mapDecideError(e);
+  }
+}
+
+async function invokeFormalDecide(
+  decisionId: string,
+  workId: string,
+  revisionId: string,
+  decision: "APPROVED" | "CHANGES_REQUESTED" | "REJECTED",
+  operatorId: string,
+  notes: string,
+  idem: string
+): Promise<FormalDecisionResult> {
   try {
     const rows = await queryRows(
       `select publication.decide_editorial(
@@ -173,6 +204,15 @@ export async function formalDecide(
     if (/REVISION_NOT_FOUND/.test(msg)) return { ok: false, reason: "revision_not_found" };
     return { ok: false, reason: "decision_unavailable" };
   }
+}
+
+function mapDecideError(e: unknown): FormalDecisionResult {
+  const msg = e instanceof Error ? e.message : String(e);
+  if (/OPERATOR_CONFLICT/.test(msg)) return { ok: false, reason: "operator_conflict_self_review" };
+  if (/SUBMISSION_REQUIRED|SUBMISSION_STALE/.test(msg)) return { ok: false, reason: "submission_required" };
+  if (/KNOWLEDGE_NOT_CURRENT|artifact_revision_moved/.test(msg)) return { ok: false, reason: "knowledge_not_current" };
+  if (/REVISION_NOT_FOUND/.test(msg)) return { ok: false, reason: "revision_not_found" };
+  return { ok: false, reason: "decision_unavailable" };
 }
 
 export type FormalPublishResult =

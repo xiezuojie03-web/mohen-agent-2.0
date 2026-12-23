@@ -109,14 +109,30 @@ describe("STC-06 Batch-09 ADM-006 退回修改与理由持久化（正式链）"
     mocks.queryRows
       // getFormalRevision
       .mockResolvedValueOnce([{ revision_id: BASE, work_id: WORK }])
+      // formalDecide 当前裁决周期查询
+      .mockResolvedValueOnce([])
       // formalDecide -> publication.decide_editorial
       .mockResolvedValueOnce([{ result: JSON.stringify({ decision_id: "decision-1", decision: "CHANGES_REQUESTED" }) }]);
     const result = await signWorkPublication(WORK, BASE, "changes_requested", "stc06.peer@mohen.test", "引用缺少来源");
     expect(result).toEqual({ ok: true, decisionId: "decision-1", formal: true });
-    const sql = String(mocks.queryRows.mock.calls[1][0]);
+    const sql = String(mocks.queryRows.mock.calls[2][0]);
     expect(sql).toContain("publication.decide_editorial");
-    expect(mocks.queryRows.mock.calls[1][1]).toMatchObject({ dec: "CHANGES_REQUESTED", notes: "引用缺少来源" });
+    expect(mocks.queryRows.mock.calls[2][1]).toMatchObject({ dec: "CHANGES_REQUESTED", notes: "引用缺少来源" });
     expect(formalDecide).toBeTypeOf("function");
+  });
+
+  it("退回后重新批准按新裁决周期生成新记录，不被历史 APPROVED 幂等键吞掉；同裁决重放仍幂等", async () => {
+    const prior = "e3b84d7d-1e28-c551-7986-9f3a27f93b19";
+    mocks.queryRows
+      .mockResolvedValueOnce([{ decision_id: prior, decision: "CHANGES_REQUESTED" }])
+      .mockResolvedValueOnce([{ result: JSON.stringify({ decision_id: "decision-approved-2", decision: "APPROVED" }) }]);
+    const reapprove = await formalDecide(WORK, BASE, "APPROVED", "stc06.peer@mohen.test", "补核通过");
+    expect(reapprove).toEqual({ ok: true, decisionId: "decision-approved-2", formal: true });
+    expect(String(mocks.queryRows.mock.calls[1][1].idem)).toContain(prior);
+
+    mocks.queryRows.mockResolvedValueOnce([{ decision_id: "decision-approved-2", decision: "APPROVED" }]);
+    expect(await formalDecide(WORK, BASE, "APPROVED", "stc06.peer@mohen.test", "重复提交"))
+      .toEqual({ ok: true, decisionId: "decision-approved-2", formal: true });
   });
 
   it("非冻结投稿的 legacy 修订请求退回修改失败关闭，不降级为 REJECTED、不改 legacy 约束", async () => {

@@ -161,7 +161,7 @@ export async function compareExactWorkRevisions(input: {
   // 1) 正式 Studio 修订真源（含 qualification / content_hash / 权利引用 / 导演方案绑定）
   const formalRows = await queryRows(
     `select work_id::text as work_id, revision_id::text as revision_id,
-            revision_no::text as revision_no, title, status, qualification,
+            revision_no::text as revision_no, title, publication_status as status, qualification,
             content_hash, created_at::text as created_at, content::text as content,
             source_and_rights_refs::text as source_and_rights_refs,
             depends_on_director_plan::text as depends_on_director_plan

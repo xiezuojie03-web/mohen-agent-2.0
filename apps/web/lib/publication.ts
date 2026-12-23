@@ -595,7 +595,10 @@ export function listDecidedWorks() {
         rights_gaps: (() => {
           try {
             const parsed = JSON.parse(String(r.rights_gaps ?? "[]"));
-            return Array.isArray(parsed) ? parsed.map((g: unknown) => String(g)) : [];
+            return Array.isArray(parsed)
+              ? parsed.map((g: unknown) =>
+                  g && typeof g === "object" && "code" in g ? String((g as { code: unknown }).code) : String(g))
+              : [];
           } catch { return []; }
         })(),
         // data-access 可能把 pg boolean 回成文本 "t"/"f"，必须归一成真布尔
