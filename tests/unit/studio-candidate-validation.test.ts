@@ -53,4 +53,5 @@ it('repairs unescaped ASCII double quotes inside a string value',()=>{
 it('returns null for text with no JSON object or with unrecoverable syntax',()=>{
   expect(parseJson('不是 JSON')).toBeNull();
   expect(parseJson('{"visualStyle":')).toBeNull();
+  expect(parseJson('{"visualStyle":{"style":"节制的纪录片质感"},"soundtrack":{"plan":"静音 + 环境声"}\n')).toBeNull();
 });
