@@ -227,8 +227,8 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   const [compareResult, setCompareResult] = useState<{
     source?: string;
     work_id?: string;
-    base?: { revision_id: string; revision_no: string; title: string | null; content_hash: string | null; beat_count: number; qualification: string | null; depends_on_director_plan: string | null; rights_acknowledged: boolean | null };
-    target?: { revision_id: string; revision_no: string; title: string | null; content_hash: string | null; beat_count: number; qualification: string | null; depends_on_director_plan: string | null; rights_acknowledged: boolean | null };
+    base?: { source_table: string; revision_id: string; revision_no: string; title: string | null; content_hash: string | null; beat_count: number; qualification: string | null; depends_on_director_plan: string | null; rights_acknowledged: boolean | null };
+    target?: { source_table: string; revision_id: string; revision_no: string; title: string | null; content_hash: string | null; beat_count: number; qualification: string | null; depends_on_director_plan: string | null; rights_acknowledged: boolean | null };
     diff?: {
       title_changed: boolean;
       content_hash_changed: boolean;
@@ -1719,7 +1719,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                   order={2}
                   title="内容与版本（章节预览、版本比较）"
                   state={isOperator ? "live" : "partial"}
-                  note="章节/Beat 与双修订差异均只读直读 studio.work_revisions 正文真源；跨 Work、非法标识或缺修订一律失败关闭，不把当前修订冒充基准版本，也不拼接页面封套。"
+                  note="章节/Beat 与双修订差异只读直读 Publication 正文真源（正式 studio.work_revisions／历史 publication.work_revisions，每条整行单源）；跨 Work、非法标识或缺修订一律失败关闭，不把当前修订冒充基准版本，也不拼接页面封套。"
                 >
                   {!isOperator ? (
                     <div className="admin__empty">需要运营权限才能读取作品内容。</div>
@@ -1759,7 +1759,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                               <tr><td>导演方案绑定</td><td className="admin__mono">{compareResult.base?.depends_on_director_plan ?? "未绑定"}</td><td className="admin__mono">{compareResult.target?.depends_on_director_plan ?? "未绑定"}</td><td>{compareResult.diff.director_plan_changed ? "已变更" : "一致"}</td></tr>
                             </tbody>
                           </table>
-                          <p className="admin__asset-meta">真源：{compareResult.source}（只读比较，未新建比较结果表）。</p>
+                          <p className="admin__asset-meta">真源：基准 {compareResult.base?.source_table} · 目标 {compareResult.target?.source_table}（逐条整行读取，未拼接两表字段或页面封套，未新建比较结果表）。</p>
                         </div>
                       ) : null}
                     </>

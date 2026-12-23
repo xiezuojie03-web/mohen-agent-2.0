@@ -24,6 +24,7 @@ const TARGET = "22222222-2222-4222-8222-222222222222";
 
 function side(overrides: Partial<RevisionCompareSide> = {}): RevisionCompareSide {
   return {
+    source_table: "studio.work_revisions",
     work_id: WORK,
     revision_id: BASE,
     revision_no: "15",
@@ -85,12 +86,14 @@ describe("STC-06 Batch-09 ADM-007 精确双修订比较（只读正文真源）"
   });
 
   it("跨 Work 或缺失修订只读回 404，不猜测不拼封套", async () => {
-    mocks.queryRows.mockResolvedValueOnce([{
-      work_id: WORK, revision_id: BASE, revision_no: "15", title: "金泽水网",
-      status: "draft", qualification: null, content_hash: "hash-15",
-      created_at: "2026-12-23T12:00:00Z", content: "{}",
-      source_and_rights_refs: null, depends_on_director_plan: null,
-    }]);
+    mocks.queryRows
+      .mockResolvedValueOnce([{
+        source_table: "studio.work_revisions", work_id: WORK, revision_id: BASE, revision_no: "15",
+        title: "金泽水网", status: "draft", qualification: null, content_hash: "hash-15",
+        created_at: "2026-12-23T12:00:00Z", content: "{}",
+        source_and_rights_refs: null, depends_on_director_plan: null,
+      }])
+      .mockResolvedValueOnce([]);
     const result = await compareExactWorkRevisions({ work_id: WORK, base_revision_id: BASE, target_revision_id: TARGET });
     expect(result).toEqual({ ok: false, status: 404, reason: "revision_work_mismatch_or_not_found" });
   });

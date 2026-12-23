@@ -1,14 +1,16 @@
 // apps/web/lib/admin-work-revision-compare.ts — ADM-007 精确双修订比较（只读）
 //
-// 唯一正文真源为 studio.work_revisions（Publication 正文表），绝不拼接 Studio 页面封套
-// 或把当前修订冒充基准版本。只读、不新建比较结果表、不修改任何行；跨 Work、
-// 非法修订标识、缺修订一律失败关闭。
+// 唯一正文真源为 Publication 正文表：正式修订读 studio.work_revisions；
+// 历史修订只读 publication.work_revisions。每条修订只从其中一张真源整行读取，
+// 绝不拼接两表字段或 Studio 页面封套，并把 source_table 如实回传。
+// 只读、不新建比较结果表、不修改任何行；跨 Work、非法修订标识、缺修订一律失败关闭。
 import { queryRows } from "@mohen/data-access";
 import { readJsonColumn } from "./db-json";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface RevisionCompareSide {
+  source_table: "studio.work_revisions" | "publication.work_revisions";
   work_id: string;
   revision_id: string;
   revision_no: string;
@@ -100,13 +102,14 @@ export function diffRevisionSides(base: RevisionCompareSide, target: RevisionCom
   };
 }
 
-function toSide(row: Record<string, unknown>): RevisionCompareSide {
+function toSide(row: Record<string, unknown>, sourceTable: RevisionCompareSide["source_table"]): RevisionCompareSide {
   const content = readJsonColumn<Record<string, unknown>>(row.content, {});
   const beats = objectArray(content.beats);
   const media = objectArray(content.media);
   const rights = content.rights_acknowledged;
   const directorSource = content.director_source;
   return {
+    source_table: sourceTable,
     work_id: String(row.work_id),
     revision_id: String(row.revision_id),
     revision_no: String(row.revision_no),
@@ -131,7 +134,7 @@ export type CompareResult =
   | {
       ok: true;
       schema: "mohen.admin-work-revision-compare.v1";
-      source: "studio.work_revisions";
+      source: "publication_revision_truth_tables";
       work_id: string;
       base: RevisionCompareSide;
       target: RevisionCompareSide;
@@ -152,7 +155,11 @@ export async function compareExactWorkRevisions(input: {
   if (base_revision_id === target_revision_id) {
     return { ok: false, status: 400, reason: "identical_revision_selector" };
   }
-  const rows = await queryRows(
+  const params = { wid: work_id as string, base: base_revision_id as string, target: target_revision_id as string };
+  const byId = new Map<string, RevisionCompareSide>();
+
+  // 1) 正式 Studio 修订真源（含 qualification / content_hash / 权利引用 / 导演方案绑定）
+  const formalRows = await queryRows(
     `select work_id::text as work_id, revision_id::text as revision_id,
             revision_no::text as revision_no, title, status, qualification,
             content_hash, created_at::text as created_at, content::text as content,
@@ -161,9 +168,30 @@ export async function compareExactWorkRevisions(input: {
        from studio.work_revisions
       where work_id = :'wid'::uuid
         and revision_id in (:'base'::uuid, :'target'::uuid)`,
-    { wid: work_id as string, base: base_revision_id as string, target: target_revision_id as string }
+    params
   );
-  const byId = new Map((rows as Array<Record<string, unknown>>).map((r) => [String(r.revision_id), toSide(r)]));
+  for (const r of formalRows as Array<Record<string, unknown>>) {
+    byId.set(String(r.revision_id), toSide(r, "studio.work_revisions"));
+  }
+
+  // 2) 历史 Publication 修订真源：仅为不在正式表中的精确修订补读整行，不拼接字段
+  const missing = [base_revision_id, target_revision_id].filter((id) => !byId.has(id as string));
+  if (missing.length) {
+    const legacyRows = await queryRows(
+      `select work_id::text as work_id, revision_id::text as revision_id,
+              revision_no::text as revision_no, title, status,
+              created_at::text as created_at, content::text as content
+         from publication.work_revisions
+        where work_id = :'wid'::uuid
+          and revision_id in (:'base'::uuid, :'target'::uuid)`,
+      params
+    );
+    for (const r of legacyRows as Array<Record<string, unknown>>) {
+      const id = String(r.revision_id);
+      if (missing.includes(id)) byId.set(id, toSide(r, "publication.work_revisions"));
+    }
+  }
+
   const base = byId.get(base_revision_id as string);
   const target = byId.get(target_revision_id as string);
   if (!base || !target) {
@@ -172,7 +200,7 @@ export async function compareExactWorkRevisions(input: {
   return {
     ok: true,
     schema: "mohen.admin-work-revision-compare.v1",
-    source: "studio.work_revisions",
+    source: "publication_revision_truth_tables",
     work_id: work_id as string,
     base,
     target,
