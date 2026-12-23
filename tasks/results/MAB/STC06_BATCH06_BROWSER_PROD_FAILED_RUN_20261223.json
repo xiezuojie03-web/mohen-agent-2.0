@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-23T07:49:22.232Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+  "checks": {
+    "project": {
+      "found": true,
+      "title": "STC-06 Live 六阶段 QA 项目（C01 文本）"
+    },
+    "loginUrl": "https://mohen-agent-2-0.vercel.app/"
+  },
+  "error": "page.waitForSelector: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button:has-text(\"以往研究档案\")') to be visible\u001b[22m\n",
+  "failureDiagnostic": {
+    "apiBodies": [],
+    "requests": [
+      "GET /api/studio/projects",
+      "GET /api/studio/tasks",
+      "GET /api/studio/research-tasks/c43a9519-4f0f-45f3-ba53-9efa757a5598/status",
+      "GET /api/studio/research-tasks/c43a9519-4f0f-45f3-ba53-9efa757a5598/production",
+      "POST /api/studio/research-read",
+      "GET /api/studio/works",
+      "GET /api/studio/works/b7334ac0-aa67-46f3-ad09-763bfc17ed66/revisions",
+      "GET /api/studio/director-plans/2d93916e-77a8-48f7-a706-38ce897e10d8",
+      "GET /api/studio/research-tasks/c43a9519-4f0f-45f3-ba53-9efa757a5598/events",
+      "GET /api/studio/research-tasks/c43a9519-4f0f-45f3-ba53-9efa757a5598/source-selection",
+      "GET /api/studio/attachments",
+      "GET /api/studio/works/b7334ac0-aa67-46f3-ad09-763bfc17ed66/media-candidates"
+    ],
+    "errors": [
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()"
+    ],
+    "alerts": [
+      ""
+    ],
+    "drawerText": ""
+  },
+  "verdict": "BATCH06_BROWSER_VERIFY_FAILED"
+}

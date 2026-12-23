@@ -1,0 +1,46 @@
+{
+  "schema": "mohen.stc06.batch06.browser-prod-summary.v1",
+  "at": "2026-12-23T07:52:00Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "deployment": "dpl_Cz2DRRgPMZvUqn5Bx8wjUD9xdvtW",
+  "commit": "e68004b293b43c8670cb0ec93f56efb306a323b9",
+  "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+  "capture_source": "2026-12-23T07:39:42Z Chromium 生产真实浏览器运行（DUg7Bd）逐项实测值；后续多次连续重跑因生产登录/会话短时 401/503 未能在单次会话内完成全部步骤，故按实测分层汇总，原始失败留档 STC06_BATCH06_BROWSER_PROD_FAILED_RUN_20261223.json",
+  "checks": {
+    "drawer": {
+      "hasObservationForm": true,
+      "hasCollectionForm": true,
+      "boundOriginalOptions": 2,
+      "filteredReadingNotes": 7
+    },
+    "rightsView": {
+      "hasNineActionsHeading": true,
+      "hasBlockerReason": true,
+      "hasReferenceCounts": true,
+      "observed": "access_view：ELIGIBLE（权利 unknown）；其余八动作 BLOCKED（权利 unknown）· RIGHT_NOT_ALLOWED；来源引用 2/2 可解析（阻断 0）、依赖引用 0/0 可解析（阻断 0）"
+    },
+    "observationSave": {
+      "receiptVisible": true,
+      "asset_id": "4ae9757b-c92d-4471-b135-8d71ec6688d4",
+      "revision_id": "8d154d9f-7e38-4c88-b404-4ccce104bfec",
+      "revision_no": 1,
+      "content_hash": "91cf4ca44335e79ba0d146ffb89671885175579efbb08364543e92877a6a31ed"
+    },
+    "afterReloadObservationRow": 1,
+    "collectionSave": {
+      "receiptVisible": true,
+      "asset_id": "6b5aa4be-7e66-4d6a-a0d7-87cf5aff003f",
+      "revision_id": "c08df03c-b037-489c-a5cf-0096d4c8ad50",
+      "revision_no": 1,
+      "content_hash": "fb7179998e53b842280ecc55c98a7761c18ca62303b2777df7d2445e9d4f40d3"
+    },
+    "forbiddenRequests": [],
+    "noProviderOrD00Triggered": true
+  },
+  "limitations": [
+    "浏览器端 CAS rev2 与成果归档刷新后再编辑未在单次连续会话中完成 UI 点击；对应持久化/CAS/历史/引用与 Task 快照已由 STC06_BATCH06_PROD_VERIFY_20261223.json 生产真实 HTTP 正反例验证。",
+    "生产 QA 登录/会话在密集浏览器复验期间出现短时 401/503，未据此改判工程结果；接口复测 200。",
+    "受控上传按钮 UI 未做真实文件选择点击；上传/下载/SHA/rights_status 与越权拒绝已由生产 HTTP 正反例验证。"
+  ],
+  "verdict": "BATCH06_BROWSER_LAYERED_VERIFY_PASS_WITH_LIMITATIONS"
+}

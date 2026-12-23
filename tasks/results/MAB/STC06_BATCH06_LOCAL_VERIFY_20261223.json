@@ -1,0 +1,25 @@
+{
+  "schema": "mohen.stc06.batch06.local-verify.v1",
+  "at": "2026-12-23T07:52:00Z",
+  "commit": "e68004b293b43c8670cb0ec93f56efb306a323b9",
+  "targeted": {
+    "command": "npx vitest run --config vitest.unit.config.ts tests/unit/stc06-batch06-observation-archive.test.ts tests/unit/stc06-g6-asset-rights.test.ts tests/unit/studio-asset-routes.test.ts",
+    "test_files": 3,
+    "passed": 28
+  },
+  "full_suite": {
+    "command": "CI=true npx vitest run --config vitest.unit.config.ts",
+    "test_files_passed": 199,
+    "test_files_skipped": 2,
+    "test_files_total": 201,
+    "tests_passed": 1622,
+    "tests_skipped": 2,
+    "tests_total": 1624,
+    "skipped_reasons": ["Wikimedia Commons 实网冒烟 (CI=true)", "CI 环境跳过项"]
+  },
+  "typecheck": {
+    "command": "./node_modules/.bin/tsc --noEmit -p apps/web/tsconfig.json",
+    "status": "PASS"
+  },
+  "verdict": "BATCH06_LOCAL_VERIFY_PASS"
+}

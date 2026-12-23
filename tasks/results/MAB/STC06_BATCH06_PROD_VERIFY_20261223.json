@@ -1,0 +1,462 @@
+{
+  "at": "2026-12-23T07:19:27.644Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+  "checks": {
+    "login": {
+      "qa": {
+        "status": 200,
+        "ok": true,
+        "hasCookie": true
+      },
+      "peer": {
+        "status": 200,
+        "ok": true,
+        "hasCookie": true
+      }
+    },
+    "anonymous": {
+      "attachments": 401,
+      "assets": 401,
+      "assetsPost": 401
+    },
+    "crossOwner": {
+      "attachments": {
+        "ok": true,
+        "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+        "originals": []
+      },
+      "assetsBrowse": {
+        "ok": true,
+        "assets": [],
+        "next_cursor": null
+      },
+      "assetExact": 404
+    },
+    "boundOriginal": {
+      "status": 200,
+      "cacheControl": "no-store",
+      "found": true,
+      "registration_state": "BOUND",
+      "source_version_id": "1b6eceaf-9309-4fe3-bacc-a8614f0a64ff",
+      "sha256": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+      "shaMatches": true
+    },
+    "uploadNoRights": {
+      "status": 400,
+      "json": {
+        "ok": false,
+        "reason": "invalid_original"
+      }
+    },
+    "uploadBadOrigin": {
+      "status": 403,
+      "json": {
+        "ok": false,
+        "reason": "origin_not_allowed"
+      }
+    },
+    "uploadPositive": {
+      "status": 201,
+      "rights_status": "declared_unverified",
+      "state": "STORED_VERIFIED",
+      "shaMatches": true,
+      "byteMatches": true,
+      "original_id": "e99e37bd-bafd-492c-87e6-8b411cc75646",
+      "asset_revision_id": "22e08dbb-eb9c-41b0-8391-dd6ecb7f82fe",
+      "ownerDownloadStatus": 200,
+      "ownerDownloadSha": "d66d226425a99cba674a0867d50ed473c7b8d6a3a3b42e4937ebf764f8a711ab",
+      "ownerDownloadMatches": true,
+      "peerDownloadStatus": 404,
+      "cacheControl": "no-store"
+    },
+    "assetReadback": {
+      "browseStatus": 200,
+      "browseCount": 2,
+      "nextCursor": true,
+      "nextPageStatus": 200,
+      "nextPageCount": 2,
+      "kindFilterStatus": 200,
+      "kindFilterValues": [
+        "reading_note",
+        "reading_note",
+        "reading_note"
+      ],
+      "cacheControl": "no-store",
+      "referencesStatus": 200,
+      "nineActions": 9,
+      "accessView": {
+        "right": "unknown",
+        "action": "access_view",
+        "source": {
+          "items": [
+            {
+              "id": "9319780f-c484-4db4-85e4-3c8626eb11e9",
+              "type": "private_original",
+              "status": "RESOLVED",
+              "target": "studio.private_originals",
+              "revision": "7f61929a-cd40-48c5-a540-781dfdeff868",
+              "revision_check": "UNVERIFIED"
+            },
+            {
+              "id": "b2dfc424-5ad5-4dc0-3af5-e6d66513fb24",
+              "type": "source_read_unit",
+              "status": "RESOLVED",
+              "target": "source.read_units",
+              "revision": "c003685bb6a404d1f4824bb0aac9cfdf8b6174b50a7f8b1fcf128c78f00f8954",
+              "revision_check": "UNVERIFIED"
+            }
+          ],
+          "total": 2,
+          "status": "OK",
+          "blocked": 0,
+          "resolved": 2,
+          "blocked_items": [],
+          "revision_verified": 0
+        },
+        "blockers": [],
+        "asset_kind": "reading_note",
+        "dependency": {
+          "items": [
+            {
+              "id": "1b6eceaf-9309-4fe3-bacc-a8614f0a64ff",
+              "type": "source_version",
+              "status": "RESOLVED",
+              "target": "source.source_versions",
+              "revision": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+              "revision_check": "MATCH"
+            },
+            {
+              "id": "6c69abd0-5128-4a4a-829a-7d1b6d842fb6",
+              "type": "raw_item",
+              "status": "RESOLVED",
+              "target": "source.raw_items",
+              "revision": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+              "revision_check": "MATCH"
+            }
+          ],
+          "total": 2,
+          "status": "OK",
+          "blocked": 0,
+          "resolved": 2,
+          "blocked_items": [],
+          "revision_verified": 2
+        },
+        "disposition": "ELIGIBLE",
+        "access_state": "RESTRICTED",
+        "content_state": "WORKING",
+        "source_origin": "STORED_SOURCE_REFS",
+        "epistemic_class": "observation",
+        "verified_original_bindings": 0
+      },
+      "display": {
+        "right": "unknown",
+        "action": "display",
+        "source": {
+          "items": [
+            {
+              "id": "9319780f-c484-4db4-85e4-3c8626eb11e9",
+              "type": "private_original",
+              "status": "RESOLVED",
+              "target": "studio.private_originals",
+              "revision": "7f61929a-cd40-48c5-a540-781dfdeff868",
+              "revision_check": "UNVERIFIED"
+            },
+            {
+              "id": "b2dfc424-5ad5-4dc0-3af5-e6d66513fb24",
+              "type": "source_read_unit",
+              "status": "RESOLVED",
+              "target": "source.read_units",
+              "revision": "c003685bb6a404d1f4824bb0aac9cfdf8b6174b50a7f8b1fcf128c78f00f8954",
+              "revision_check": "UNVERIFIED"
+            }
+          ],
+          "total": 2,
+          "status": "OK",
+          "blocked": 0,
+          "resolved": 2,
+          "blocked_items": [],
+          "revision_verified": 0
+        },
+        "blockers": [
+          "RIGHT_NOT_ALLOWED"
+        ],
+        "asset_kind": "reading_note",
+        "dependency": {
+          "items": [
+            {
+              "id": "1b6eceaf-9309-4fe3-bacc-a8614f0a64ff",
+              "type": "source_version",
+              "status": "RESOLVED",
+              "target": "source.source_versions",
+              "revision": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+              "revision_check": "MATCH"
+            },
+            {
+              "id": "6c69abd0-5128-4a4a-829a-7d1b6d842fb6",
+              "type": "raw_item",
+              "status": "RESOLVED",
+              "target": "source.raw_items",
+              "revision": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+              "revision_check": "MATCH"
+            }
+          ],
+          "total": 2,
+          "status": "OK",
+          "blocked": 0,
+          "resolved": 2,
+          "blocked_items": [],
+          "revision_verified": 2
+        },
+        "disposition": "BLOCKED",
+        "access_state": "RESTRICTED",
+        "content_state": "WORKING",
+        "source_origin": "STORED_SOURCE_REFS",
+        "epistemic_class": "observation",
+        "verified_original_bindings": 0
+      },
+      "sourceReport": {
+        "items": [
+          {
+            "id": "9319780f-c484-4db4-85e4-3c8626eb11e9",
+            "type": "private_original",
+            "status": "RESOLVED",
+            "target": "studio.private_originals",
+            "revision": "7f61929a-cd40-48c5-a540-781dfdeff868",
+            "revision_check": "UNVERIFIED"
+          },
+          {
+            "id": "b2dfc424-5ad5-4dc0-3af5-e6d66513fb24",
+            "type": "source_read_unit",
+            "status": "RESOLVED",
+            "target": "source.read_units",
+            "revision": "c003685bb6a404d1f4824bb0aac9cfdf8b6174b50a7f8b1fcf128c78f00f8954",
+            "revision_check": "UNVERIFIED"
+          }
+        ],
+        "total": 2,
+        "status": "OK",
+        "blocked": 0,
+        "resolved": 2,
+        "blocked_items": [],
+        "revision_verified": 0
+      },
+      "dependencyReport": {
+        "items": [
+          {
+            "id": "1b6eceaf-9309-4fe3-bacc-a8614f0a64ff",
+            "type": "source_version",
+            "status": "RESOLVED",
+            "target": "source.source_versions",
+            "revision": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+            "revision_check": "MATCH"
+          },
+          {
+            "id": "6c69abd0-5128-4a4a-829a-7d1b6d842fb6",
+            "type": "raw_item",
+            "status": "RESOLVED",
+            "target": "source.raw_items",
+            "revision": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+            "revision_check": "MATCH"
+          }
+        ],
+        "total": 2,
+        "status": "OK",
+        "blocked": 0,
+        "resolved": 2,
+        "blocked_items": [],
+        "revision_verified": 2
+      },
+      "useEventsStatus": 200,
+      "useEventCount": 0
+    },
+    "observationWrite": {
+      "emptyRefs": {
+        "status": 400,
+        "reason": "STUDIO_SOURCE_REFERENCE_REQUIRED"
+      },
+      "danglingRef": {
+        "status": 409,
+        "reason": "STUDIO_REFERENCE_UNRESOLVED:private_original:NOT_FOUND"
+      },
+      "rev1": {
+        "status": 200,
+        "asset_id": "b5e96f39-cc1a-4527-b272-6d2f2f16e0d3",
+        "revision_id": "a2764f19-893b-4506-a04a-7f6a27979e7e",
+        "revision_no": 1,
+        "content_hash": "f5f7f1a3e4b9aba938dff60187b8b58164abc2af7e65c54e76f570c0559f8589"
+      },
+      "idempotentReplaySameRevision": true,
+      "staleCasOnWrongHead": {
+        "status": 409,
+        "reason": "STUDIO_REVISION_CONFLICT",
+        "conflictExpected": true
+      },
+      "rev2": {
+        "status": 200,
+        "revision_id": "c9cb59d7-5954-49ee-90d3-62fd738b2fbf",
+        "revision_no": 2,
+        "supersedes": "a2764f19-893b-4506-a04a-7f6a27979e7e"
+      },
+      "historyRevNumbers": [
+        2,
+        1
+      ],
+      "rev1BodyImmutable": true,
+      "nineActions": 9,
+      "accessView": {
+        "right": "unknown",
+        "action": "access_view",
+        "source": {
+          "items": [
+            {
+              "id": "9319780f-c484-4db4-85e4-3c8626eb11e9",
+              "type": "private_original",
+              "status": "RESOLVED",
+              "target": "studio.private_originals",
+              "revision": null,
+              "revision_check": "UNVERIFIED"
+            },
+            {
+              "id": "1b6eceaf-9309-4fe3-bacc-a8614f0a64ff",
+              "type": "source_version",
+              "status": "RESOLVED",
+              "target": "source.source_versions",
+              "revision": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+              "revision_check": "MATCH"
+            }
+          ],
+          "total": 2,
+          "status": "OK",
+          "blocked": 0,
+          "resolved": 2,
+          "blocked_items": [],
+          "revision_verified": 1
+        },
+        "blockers": [],
+        "asset_kind": "reading_note",
+        "dependency": {
+          "items": [
+            {
+              "id": "38e1695f-f8b2-4238-b9c6-1048d738344e",
+              "type": "asset_revision",
+              "status": "RESOLVED",
+              "target": "studio.asset_revisions",
+              "revision": null,
+              "revision_check": "UNVERIFIED"
+            }
+          ],
+          "total": 1,
+          "status": "OK",
+          "blocked": 0,
+          "resolved": 1,
+          "blocked_items": [],
+          "revision_verified": 0
+        },
+        "disposition": "ELIGIBLE",
+        "access_state": "RESTRICTED",
+        "content_state": "WORKING",
+        "source_origin": "STORED_SOURCE_REFS",
+        "epistemic_class": "observation",
+        "verified_original_bindings": 0
+      },
+      "display": {
+        "right": "unknown",
+        "action": "display",
+        "source": {
+          "items": [
+            {
+              "id": "9319780f-c484-4db4-85e4-3c8626eb11e9",
+              "type": "private_original",
+              "status": "RESOLVED",
+              "target": "studio.private_originals",
+              "revision": null,
+              "revision_check": "UNVERIFIED"
+            },
+            {
+              "id": "1b6eceaf-9309-4fe3-bacc-a8614f0a64ff",
+              "type": "source_version",
+              "status": "RESOLVED",
+              "target": "source.source_versions",
+              "revision": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+              "revision_check": "MATCH"
+            }
+          ],
+          "total": 2,
+          "status": "OK",
+          "blocked": 0,
+          "resolved": 2,
+          "blocked_items": [],
+          "revision_verified": 1
+        },
+        "blockers": [
+          "RIGHT_NOT_ALLOWED"
+        ],
+        "asset_kind": "reading_note",
+        "dependency": {
+          "items": [
+            {
+              "id": "38e1695f-f8b2-4238-b9c6-1048d738344e",
+              "type": "asset_revision",
+              "status": "RESOLVED",
+              "target": "studio.asset_revisions",
+              "revision": null,
+              "revision_check": "UNVERIFIED"
+            }
+          ],
+          "total": 1,
+          "status": "OK",
+          "blocked": 0,
+          "resolved": 1,
+          "blocked_items": [],
+          "revision_verified": 0
+        },
+        "disposition": "BLOCKED",
+        "access_state": "RESTRICTED",
+        "content_state": "WORKING",
+        "source_origin": "STORED_SOURCE_REFS",
+        "epistemic_class": "observation",
+        "verified_original_bindings": 0
+      },
+      "cacheControl": "no-store"
+    },
+    "collectionWrite": {
+      "badOriginTask": {
+        "status": 400,
+        "reason": "STUDIO_ID_INVALID"
+      },
+      "status": 200,
+      "asset_kind": "research_collection",
+      "revision_id": "0c64682b-e3a8-4082-a673-92d5dc090963",
+      "origin_task_id": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+      "origin_task_snapshot_task_id": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+      "source_refs_count": 2,
+      "dependency_refs_count": 1
+    },
+    "d00ExternalBlocker": {
+      "readinessStatus": 200,
+      "readiness": {
+        "ok": true,
+        "journal": "ready",
+        "gateReader": "ready"
+      },
+      "signerStatus": 200,
+      "health": {
+        "ok": true,
+        "service": "mohen-gate-signer",
+        "approved_run_count": 4,
+        "auto_sign_gates": [
+          "G0",
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ],
+        "signer_db_configured": true,
+        "session_secret_configured": true
+      }
+    }
+  },
+  "verdict": "BATCH06_PROD_HTTP_CHECKS_DONE"
+}
