@@ -109,8 +109,8 @@ describe("STC-06 Batch-09 ADM-006 退回修改与理由持久化（正式链）"
     mocks.queryRows
       // getFormalRevision
       .mockResolvedValueOnce([{ revision_id: BASE, work_id: WORK }])
-      // formalDecide 当前裁决周期查询
-      .mockResolvedValueOnce([])
+      // formalDecide 当前裁决周期与 creator 查询
+      .mockResolvedValueOnce([{ creator_id: "stc06.qa@mohen.test" }])
       // formalDecide -> publication.decide_editorial
       .mockResolvedValueOnce([{ result: JSON.stringify({ decision_id: "decision-1", decision: "CHANGES_REQUESTED" }) }]);
     const result = await signWorkPublication(WORK, BASE, "changes_requested", "stc06.peer@mohen.test", "引用缺少来源");
@@ -124,15 +124,26 @@ describe("STC-06 Batch-09 ADM-006 退回修改与理由持久化（正式链）"
   it("退回后重新批准按新裁决周期生成新记录，不被历史 APPROVED 幂等键吞掉；同裁决重放仍幂等", async () => {
     const prior = "e3b84d7d-1e28-c551-7986-9f3a27f93b19";
     mocks.queryRows
-      .mockResolvedValueOnce([{ decision_id: prior, decision: "CHANGES_REQUESTED" }])
+      .mockResolvedValueOnce([{ creator_id: "stc06.qa@mohen.test", decision_id: prior, decision: "CHANGES_REQUESTED" }])
       .mockResolvedValueOnce([{ result: JSON.stringify({ decision_id: "decision-approved-2", decision: "APPROVED" }) }]);
     const reapprove = await formalDecide(WORK, BASE, "APPROVED", "stc06.peer@mohen.test", "补核通过");
     expect(reapprove).toEqual({ ok: true, decisionId: "decision-approved-2", formal: true });
     expect(String(mocks.queryRows.mock.calls[1][1].idem)).toContain(prior);
 
-    mocks.queryRows.mockResolvedValueOnce([{ decision_id: "decision-approved-2", decision: "APPROVED" }]);
+    mocks.queryRows.mockResolvedValueOnce([{ creator_id: "stc06.qa@mohen.test", decision_id: "decision-approved-2", decision: "APPROVED" }]);
     expect(await formalDecide(WORK, BASE, "APPROVED", "stc06.peer@mohen.test", "重复提交"))
       .toEqual({ ok: true, decisionId: "decision-approved-2", formal: true });
+  });
+
+  it("作者自审在同裁决幂等回放路径也必须拒绝（不绕过 OPERATOR_CONFLICT）", async () => {
+    mocks.queryRows.mockResolvedValueOnce([{
+      creator_id: "stc06.qa@mohen.test",
+      decision_id: "e3b84d7d-1e28-c551-7986-9f3a27f93b19",
+      decision: "CHANGES_REQUESTED",
+    }]);
+    expect(await formalDecide(WORK, BASE, "CHANGES_REQUESTED", "stc06.qa@mohen.test", "自审"))
+      .toEqual({ ok: false, reason: "operator_conflict_self_review" });
+    expect(mocks.queryRows).toHaveBeenCalledTimes(1);
   });
 
   it("非冻结投稿的 legacy 修订请求退回修改失败关闭，不降级为 REJECTED、不改 legacy 约束", async () => {

@@ -159,17 +159,28 @@ export async function formalDecide(
   // 同一当前裁决重复提交仍返回同一 decision_id。
   try {
     const latestRows = await queryRows(
-      `select decision_id::text as decision_id, decision
-         from publication.editorial_decisions
-        where revision_id = :'rid'::uuid
-        order by created_at desc limit 1`,
+      `select wr.creator_id as creator_id,
+              d.decision_id::text as decision_id, d.decision as decision
+         from studio.work_revisions wr
+         left join lateral (
+           select decision_id, decision
+             from publication.editorial_decisions
+            where revision_id = wr.revision_id
+            order by created_at desc limit 1
+         ) d on true
+        where wr.revision_id = :'rid'::uuid`,
       { rid: revisionId }
     );
     const latest = latestRows[0];
-    if (latest && String(latest.decision) === decision) {
+    if (!latest) return { ok: false, reason: "revision_not_found" };
+    // 即使同裁决幂等回放，作者自审也必须先被拒绝，不得绕过数据库 OPERATOR_CONFLICT 校验。
+    if (String(latest.creator_id ?? "") === operatorId) {
+      return { ok: false, reason: "operator_conflict_self_review" };
+    }
+    if (latest.decision_id && String(latest.decision) === decision) {
       return { ok: true, decisionId: String(latest.decision_id), formal: true };
     }
-    const cycle = latest?.decision_id ? String(latest.decision_id) : "initial";
+    const cycle = latest.decision_id ? String(latest.decision_id) : "initial";
     const decisionId = stableUuid(`decision:${revisionId}:${decision}:${cycle}`);
     const idem = `web-decide:${revisionId}:${decision}:${operatorId}:${cycle}`;
     return await invokeFormalDecide(decisionId, workId, revisionId, decision, operatorId, notes, idem);
