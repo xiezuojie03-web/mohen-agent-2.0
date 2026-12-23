@@ -64,6 +64,18 @@ export function resolveRetryRequest(input: {
  * 把一次分页结果应用到状态。仅在「请求发起时的 actor」与「当前 actor」一致时调用，
  * 账户切换时调用方必须丢弃旧结果（本函数不写 actor，只产出下一状态）。
  */
+/**
+ * 续页/重试失败的呈现判定（GL-007/GL-009）：已有加载项时保持 ready 并标记 pageError，
+ * 不把已加载通知从界面抹掉；只有首屏失败（尚无已加载项）才进入整体 error。
+ */
+export function resolveNotificationFailureState(input: {
+  hasLoadedItems: boolean;
+}): { status: "ready" | "error"; pageError: boolean } {
+  return input.hasLoadedItems
+    ? { status: "ready", pageError: true }
+    : { status: "error", pageError: false };
+}
+
 export function applyNotificationPage(input: {
   current: readonly NotificationItem[];
   // 网络响应解析为防御式可选字段；本函数用 ?? 归一化，不要求调用方断言必填。

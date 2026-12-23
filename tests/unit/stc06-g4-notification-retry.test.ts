@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import {
   applyNotificationPage,
   mergeNotificationPage,
+  resolveNotificationFailureState,
   resolveRetryRequest,
   type NotificationItem,
   type NotificationPage,
@@ -65,5 +68,24 @@ describe("STC-06 Wave-1 REV-G4-06-RETRY GL-009 失败游标续页", () => {
     // helper 只产出纯状态，不含任何 actor 字段；是否落盘由调用方决定。
     expect(Object.keys(applied).sort()).toEqual(["cursor", "notifications", "unreadCount"]);
     expect(applied.notifications.map((x) => x.id)).toEqual(["acct-a-1", "acct-b-1"]);
+  });
+});
+
+describe("STC-06 Batch-04 GL-007/GL-009 续页失败保留已加载项", () => {
+  it("已有加载项时续页失败保持 ready 并标记 pageError（不整体替换为错误态）", () => {
+    const state = resolveNotificationFailureState({ hasLoadedItems: true });
+    expect(state).toEqual({ status: "ready", pageError: true });
+  });
+  it("首屏失败（尚无加载项）才进入整体 error", () => {
+    expect(resolveNotificationFailureState({ hasLoadedItems: false })).toEqual({ status: "error", pageError: false });
+  });
+  it("GlobalNav 在 pageError 时仍渲染已加载通知并在列表下方原位重试", () => {
+    const src = readFileSync(resolve(process.cwd(), "apps/web/app/components/GlobalNav.tsx"), "utf8");
+    expect(src).toContain("resolveNotificationFailureState");
+    expect(src).toContain("notificationPageError ?");
+    expect(src).toContain("加载更多通知失败。");
+    expect(src).toContain("setNotificationPageError");
+    // 续页失败分支不得再把整体状态置为 error（保留已加载项）
+    expect(src).not.toContain("notificationFailedCursorRef.current = cursor;" + String.fromCharCode(10) + "      setNotificationStatus(\"error\");");
   });
 });

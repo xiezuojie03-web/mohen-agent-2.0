@@ -5,11 +5,16 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { buildWatchHref } from "../../lib/watch-entry";
 import { useMohenHost } from "../lib/mohen/host-context";
+import { classifySearchResult, type SearchStatus } from "../../lib/search-feedback";
 import {
   applyNotificationPage,
+  resolveNotificationFailureState,
   resolveRetryRequest,
   type NotificationItem,
 } from "../../lib/notification-pagination";
+
+// GL-006：搜索请求超时上限；超时与网络失败同样进入 ERROR（不得伪装成空结果）。
+const SEARCH_TIMEOUT_MS = 8000;
 
 // 桌面主导航顺序（体验合同§1.2）：HOME、EXP、Studio、WATCH；
 // Personal Space经账户入口进入，Admin仅向获授权身份显示入口（显隐不构成授权）。
@@ -34,8 +39,7 @@ type SearchKnowledge = { id: string; kind: string; snippet: string }[];
 type Notification = NotificationItem;
 type SessionUser = { user_id: string; email: string; username: string; roles: string[]; account_status?: string };
 
-// GL-006：搜索反馈必须与 HTTP 失败/来源降级/正常空态区分。
-type SearchStatus = "idle" | "loading" | "ok" | "empty" | "degraded" | "error";
+// GL-006：搜索反馈必须与 HTTP 失败/来源降级/正常空态区分（SearchStatus 来自 lib/search-feedback）。
 
 const ROLE_LABELS_ACCOUNT: Record<string, string> = {
   active: "正常",
@@ -72,6 +76,8 @@ export default function GlobalNav() {
   const notificationFailedCursorRef = useRef<string | null>(null);
   const notificationActorRef = useRef<string | null>(null);
   const [notificationLoadingMore, setNotificationLoadingMore] = useState(false);
+  // GL-009 续页失败：保留已加载通知并在列表下方原位重试，不把整块列表替换成错误态。
+  const [notificationPageError, setNotificationPageError] = useState(false);
   const [logoutNotice, setLogoutNotice] = useState<"cookie_only" | "server_revoked" | "">("");
   const userIdRef = useRef<string | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -87,6 +93,7 @@ export default function GlobalNav() {
       setNotifications([]);
       setNotificationUnreadCount(0);
       setNotificationCursor(null);
+      setNotificationPageError(false);
       setNotificationStatus("idle");
       setOpenMenu((current) => current === "notify" ? "" : current);
       return "unauthenticated" as const;
@@ -99,6 +106,7 @@ export default function GlobalNav() {
         setNotifications([]);
         setNotificationUnreadCount(0);
         setNotificationCursor(null);
+        setNotificationPageError(false);
         setNotificationStatus("error");
         setOpenMenu((current) => current === "notify" ? "" : current);
         return "unavailable" as const;
@@ -113,6 +121,7 @@ export default function GlobalNav() {
         setNotifications([]);
         setNotificationUnreadCount(0);
         setNotificationCursor(null);
+        setNotificationPageError(false);
         setNotificationStatus("idle");
         setOpenMenu((current) => current === "notify" ? "" : current);
         return "unauthenticated" as const;
@@ -123,6 +132,7 @@ export default function GlobalNav() {
         setNotifications([]);
         setNotificationUnreadCount(0);
         setNotificationCursor(null);
+        setNotificationPageError(false);
         setNotificationStatus("idle");
         setOpenMenu((current) => current === "notify" ? "" : current);
       }
@@ -135,6 +145,7 @@ export default function GlobalNav() {
       setNotifications([]);
       setNotificationUnreadCount(0);
       setNotificationCursor(null);
+      setNotificationPageError(false);
       setNotificationStatus("error");
       setOpenMenu((current) => current === "notify" ? "" : current);
       return "unavailable" as const;
@@ -161,6 +172,7 @@ export default function GlobalNav() {
       setNotifications([]);
       setNotificationUnreadCount(0);
       setNotificationCursor(null);
+      setNotificationPageError(false);
       setNotificationStatus("idle");
       setOpenMenu((current) => (current === "notify" || current === "user") ? "" : current);
     } else {
@@ -195,8 +207,13 @@ export default function GlobalNav() {
     if (!q) return;
     setSearching(true);
     setSearchStatus("loading");
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeout = controller ? setTimeout(() => controller.abort(), SEARCH_TIMEOUT_MS) : null;
     try {
-      const res = await fetch("/api/search?q=" + encodeURIComponent(q), { cache: "no-store" });
+      const res = await fetch("/api/search?q=" + encodeURIComponent(q), {
+        cache: "no-store",
+        signal: controller?.signal,
+      });
       if (!res.ok) throw new Error("SEARCH_HTTP_FAILED");
       const json = (await res.json()) as {
         ok?: boolean;
@@ -209,15 +226,15 @@ export default function GlobalNav() {
       const foundKnowledge = json.knowledge ?? [];
       setWorks(foundWorks);
       setKnowledge(foundKnowledge);
-      const hasResults = foundWorks.length > 0 || foundKnowledge.length > 0;
       // 只有所有适用来源正常完成且零结果才算 EMPTY；degraded 时即使有部分结果也如实提示。
-      setSearchStatus(json.degraded ? "degraded" : hasResults ? "ok" : "empty");
+      setSearchStatus(classifySearchResult({ worksCount: foundWorks.length, knowledgeCount: foundKnowledge.length, degraded: json.degraded }));
     } catch {
       // 失败不得伪装成“没有找到”：清空结果并进入 error。
       setWorks([]);
       setKnowledge([]);
       setSearchStatus("error");
     } finally {
+      if (timeout) clearTimeout(timeout);
       setSearching(false);
     }
   }
@@ -234,6 +251,7 @@ export default function GlobalNav() {
       setNotifications([]);
       setNotificationUnreadCount(0);
       setNotificationCursor(null);
+      setNotificationPageError(false);
       return;
     }
     notificationActorRef.current = userIdRef.current;
@@ -247,6 +265,7 @@ export default function GlobalNav() {
         setNotifications([]);
         setNotificationUnreadCount(0);
         setNotificationCursor(null);
+        setNotificationPageError(false);
         notificationFailedCursorRef.current = null;
         setNotificationStatus("auth_required");
         return;
@@ -269,6 +288,7 @@ export default function GlobalNav() {
       setNotifications([]);
       setNotificationUnreadCount(0);
       setNotificationCursor(null);
+      setNotificationPageError(false);
       notificationFailedCursorRef.current = null;
       setNotificationStatus("error");
     }
@@ -285,6 +305,7 @@ export default function GlobalNav() {
       if (res.status === 401) {
         await refreshSession();
         setNotificationStatus("auth_required");
+        setNotificationPageError(false);
         return;
       }
       if (!res.ok) throw new Error("NOTIFICATION_PAGE_FAILED");
@@ -299,11 +320,14 @@ export default function GlobalNav() {
       setNotificationUnreadCount(applied.unreadCount);
       setNotificationCursor(applied.cursor);
       notificationFailedCursorRef.current = null;
+      setNotificationPageError(false);
     } catch {
       if (notificationActorRef.current !== userIdRef.current) return;
       // 失败游标 = 本次尝试的游标；保留已加载页，重试从此游标继续而非回到首屏。
       notificationFailedCursorRef.current = cursor;
-      setNotificationStatus("error");
+      const failure = resolveNotificationFailureState({ hasLoadedItems: notifications.length > 0 });
+      setNotificationStatus(failure.status);
+      setNotificationPageError(failure.pageError);
     } finally {
       setNotificationLoadingMore(false);
     }
@@ -315,15 +339,22 @@ export default function GlobalNav() {
     const sessionState = await refreshSession();
     if (sessionState !== "authenticated") {
       setNotificationStatus(sessionState === "unauthenticated" ? "auth_required" : "error");
+      setNotificationPageError(false);
       return;
     }
     const actor = userIdRef.current;
     const retry = resolveRetryRequest({
       failedCursor: notificationFailedCursorRef.current,
-      hasLoadedPages: true,
+      hasLoadedPages: notifications.length > 0,
     });
     notificationActorRef.current = actor;
-    setNotificationStatus("loading");
+    if (retry.append) {
+      // 续页重试：保留已加载列表，仅标记正在加载。
+      setNotificationPageError(false);
+      setNotificationLoadingMore(true);
+    } else {
+      setNotificationStatus("loading");
+    }
     try {
       const url = retry.cursor
         ? "/api/notifications?cursor=" + encodeURIComponent(retry.cursor)
@@ -341,10 +372,20 @@ export default function GlobalNav() {
       setNotificationUnreadCount(applied.unreadCount);
       setNotificationCursor(applied.cursor);
       notificationFailedCursorRef.current = null;
+      setNotificationPageError(false);
       setNotificationStatus("ready");
     } catch {
       if (notificationActorRef.current !== userIdRef.current || actor !== userIdRef.current) return;
-      setNotificationStatus("error");
+      if (retry.append) {
+        const failure = resolveNotificationFailureState({ hasLoadedItems: true });
+        setNotificationStatus(failure.status);
+        setNotificationPageError(failure.pageError);
+      } else {
+        setNotificationStatus("error");
+        setNotificationPageError(false);
+      }
+    } finally {
+      if (retry.append) setNotificationLoadingMore(false);
     }
   }
 
@@ -387,6 +428,7 @@ export default function GlobalNav() {
       setNotifications((current) => current.map((item) => ({ ...item, read: true })));
       setNotificationUnreadCount(0);
       setNotificationCursor(null);
+      setNotificationPageError(false);
     } catch {
       setNotificationStatus("error");
     }
@@ -409,6 +451,7 @@ export default function GlobalNav() {
     setNotifications([]);
     setNotificationUnreadCount(0);
     setNotificationCursor(null);
+    setNotificationPageError(false);
     setNotificationStatus("idle");
     setOpenMenu("");
     router.push("/");
@@ -596,7 +639,12 @@ export default function GlobalNav() {
                   )}
                 </div>
               ))}
-              {notificationCursor && (
+              {notificationPageError ? (
+                <div className="mo-nav__empty" role="alert">
+                  加载更多通知失败。
+                  <button type="button" className="mo-nav__retry" onClick={() => void retryNotifications()}>重试</button>
+                </div>
+              ) : notificationCursor ? (
                 <button
                   type="button"
                   className="mo-nav__more"
@@ -605,7 +653,7 @@ export default function GlobalNav() {
                 >
                   {notificationLoadingMore ? "加载中…" : "加载更多"}
                 </button>
-              )}
+              ) : null}
             </>
           )}
         </div>
