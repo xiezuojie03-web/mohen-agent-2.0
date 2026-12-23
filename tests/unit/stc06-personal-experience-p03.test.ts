@@ -24,6 +24,7 @@ import {
   parseJourneyPatch,
   parseResumeCreate,
   parseResumePatch,
+  parseRelationCreate,
 } from "../../apps/web/lib/personal-experience-api";
 import {
   AGENT_CANDIDATE_GENERATION_CLOSED_REASON,
@@ -150,6 +151,24 @@ describe("STC-06 P-03 API 解析边界（字段白名单 / 幂等键 / expected_
     expect(parseInterestPatch({ topic_status: "DONE", expected_version: 1 })).toEqual({ ok: false, reason: "TYPED_REF_INVALID" });
     expect(parseInterestPatch({ title: "x", expected_version: 0 })).toEqual({ ok: false, reason: "VERSION_CONFLICT" });
     expect(parseInterestPatch({ title: "x", expected_version: 1, owner_user_id: "u" })).toEqual({ ok: false, reason: "TYPED_REF_INVALID" });
+  });
+
+  it("relation create (PER-005): two distinct UUID topics, RELATED_TO only, optional bounded note", () => {
+    const to = "22222222-2222-4222-8222-222222222222";
+    expect(parseRelationCreate({ from_topic_id: JOURNEY_ID, to_topic_id: to, relation_note: "  同一条线索  " })).toEqual({
+      ok: true,
+      value: {
+        fromTopicId: JOURNEY_ID,
+        toTopicId: to,
+        relationType: "RELATED_TO",
+        relationNote: "同一条线索",
+      },
+    });
+    expect(parseRelationCreate({ from_topic_id: JOURNEY_ID, to_topic_id: JOURNEY_ID })).toEqual({ ok: false, reason: "TYPED_REF_INVALID" });
+    expect(parseRelationCreate({ from_topic_id: "bad", to_topic_id: to })).toEqual({ ok: false, reason: "TYPED_REF_INVALID" });
+    expect(parseRelationCreate({ from_topic_id: JOURNEY_ID, to_topic_id: to, relation_type: "PART_OF" })).toEqual({ ok: false, reason: "TYPED_REF_INVALID" });
+    expect(parseRelationCreate({ from_topic_id: JOURNEY_ID, to_topic_id: to, relation_note: "x".repeat(501) })).toEqual({ ok: false, reason: "TYPED_REF_INVALID" });
+    expect(parseRelationCreate({ from_topic_id: JOURNEY_ID, to_topic_id: to, owner_user_id: "u" })).toEqual({ ok: false, reason: "TYPED_REF_INVALID" });
   });
 
   it("candidate decision: whitelist decisions and version", () => {
@@ -428,11 +447,13 @@ describe("STC-06 P-03 源码与迁移边界（本地施工级，生产 DDL/RLS/G
     expect(repo).toContain("CANDIDATE_NOT_PENDING");
   });
 
-  it("exposes 10 route files guarded by trusted session + owner override rejection", () => {
+  it("exposes 12 route files guarded by trusted session + owner override rejection", () => {
     const base = "apps/web/app/api/personal";
     const routes = [
       "interests/route.ts",
       "interests/[interestId]/route.ts",
+      "interests/relations/route.ts",
+      "interests/relations/[relationId]/route.ts",
       "interests/candidates/route.ts",
       "interests/candidates/[candidateId]/decision/route.ts",
       "resume/route.ts",
@@ -448,8 +469,8 @@ describe("STC-06 P-03 源码与迁移边界（本地施工级，生产 DDL/RLS/G
       const code = readFileSync(full, "utf8");
       expect(code, route).toContain("getSession");
       expect(code, route).toContain('experienceFail("AUTH_REQUIRED")');
-      // 只读路由（候选列表）不涉及写请求 Owner 覆盖；其余写路由必须显式拒绝。
-      if (route !== "interests/candidates/route.ts") {
+      // 只读路由（候选列表）与仅用 parseDeleteExpectedVersion（内含 Owner 覆盖拒绝）的 DELETE 路由不直接出现该调用。
+      if (route !== "interests/candidates/route.ts" && route !== "interests/relations/[relationId]/route.ts") {
         expect(code, route).toContain("rejectOwnerOverride");
       }
     }

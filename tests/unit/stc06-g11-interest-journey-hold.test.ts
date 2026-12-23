@@ -21,6 +21,35 @@ describe("STC-06 Batch-11 WP-G6-03 兴趣（P-03 本地交付 + 残余 HOLD）",
     expect(code).not.toContain("候选服务未接入，这里不列出任何候选");
   });
 
+  it("PER-005 兴趣关系已从仅展示补齐为本人主动建立/解除（真实关系路由 + Live 控件）", () => {
+    const code = src("apps/web/app/personal/components/LiveRegionPanels.tsx");
+    expect(code).toContain("/api/personal/interests/relations");
+    expect(code).toContain("建立兴趣关系");
+    expect(code).toContain("解除关系");
+    expect(code).toContain("至少需要两个生效中的正式兴趣才能建立关系");
+    expect(code).toContain("不根据点击自动连线");
+    const base = resolve(process.cwd(), "apps/web/app/api/personal/interests/relations");
+    expect(existsSync(resolve(base, "route.ts"))).toBe(true);
+    expect(existsSync(resolve(base, "[relationId]/route.ts"))).toBe(true);
+    const api = src("apps/web/lib/personal-experience-api.ts");
+    expect(api).toContain("parseRelationCreate");
+    expect(api).toContain("RELATED_TO");
+  });
+
+  it("KNO-008 兴趣与主动参与分域：P-03 只写个人兴趣/旅程表，不写 L7 参与或知识/发布真源", () => {
+    const repo = src("packages/data-access/src/personal-experience-repository.mjs");
+    expect(repo).not.toMatch(/insert\s+into\s+(studio|world|knowledge|publication|public)\./i);
+    expect(repo).not.toMatch(/update\s+(studio|world|knowledge|publication|public)\./i);
+    expect(repo).toContain("不从点击/曝光/停留推断兴趣");
+    const contract = src("apps/web/lib/personal-behavior-contract.ts");
+    expect(contract).toContain("点击、曝光、停留与观看不单独立项");
+    // L7 既有受控同意边界（consented_feedback）仍须显式同意与可撤回；不得由兴趣/旅程动作代签。
+    const studio = src("packages/data-access/src/studio-asset-repository.mjs");
+    expect(studio).toContain("payload.consent !== true || payload.withdrawal_allowed !== true");
+    expect(studio).toContain("STUDIO_FEEDBACK_CONSENT_REQUIRED");
+    expect(studio).toContain("withdrawFeedback");
+  });
+
   it("行为合同要求显式用户动作 + 默认 DENY，点击/停留/观看不自动生成兴趣", () => {
     const code = src("apps/web/lib/personal-behavior-contract.ts");
     expect(code).toMatch(/interest-confirm|interestConfirm/);
@@ -52,6 +81,19 @@ describe("STC-06 Batch-11 WP-G6-05 旅程（P-03 本地交付 + 残余 HOLD）",
     expect(code).toContain("候选节点（待你确认，不自动成为正式节点）");
     expect(code).toContain("不记录隐式行为");
     expect(code).not.toContain("服务未接入时全部不可用");
+  });
+
+  it("PER-013/014/015/016 旅程阶段、关系边、Checkpoint 引用与分支原线保留可在 Live 页面操作", () => {
+    const code = src("apps/web/app/personal/components/LiveRegionPanels.tsx");
+    expect(code).toContain("设置阶段");
+    expect(code).toContain("新增关系边");
+    expect(code).toContain("节点 Checkpoint 引用（可选，JSON 对象）");
+    expect(code).toContain("Checkpoint 引用");
+    expect(code).toContain("阶段与 Checkpoint 引用（只保存引用，不复制源业务状态）");
+    expect(code).toContain("保留原线，不覆盖");
+    expect(code).toContain("ADD_EDGE");
+    expect(code).toContain("SET_STAGE");
+    expect(code).toContain("CHECKPOINT_INVALID");
   });
 
   it("旅程 API 与 Repository 已在本机仓库（本地施工级）", () => {

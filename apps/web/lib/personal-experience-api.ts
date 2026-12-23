@@ -187,6 +187,42 @@ export function parseInterestPatch(input: Record<string, unknown>): ParseResult<
   return { ok: true, value };
 }
 
+/** 兴趣关系（PER-005）：两端均为本人 ACTIVE 主题，首版仅 RELATED_TO；不接受任意状态覆盖。 */
+export interface RelationCreateInput {
+  fromTopicId: string;
+  toTopicId: string;
+  relationType: string;
+  relationNote: string | null;
+}
+
+export function parseRelationCreate(input: Record<string, unknown>): ParseResult<RelationCreateInput> {
+  const unknown = ensureOnlyKeys(input, [
+    "from_topic_id", "to_topic_id", "relation_type", "relation_note", "idempotency_key",
+  ]);
+  if (unknown) return fail(unknown);
+  if (typeof input.from_topic_id !== "string" || !UUID_RE.test(input.from_topic_id)) return fail("TYPED_REF_INVALID");
+  if (typeof input.to_topic_id !== "string" || !UUID_RE.test(input.to_topic_id)) return fail("TYPED_REF_INVALID");
+  if (input.from_topic_id === input.to_topic_id) return fail("TYPED_REF_INVALID");
+  const relationType = input.relation_type === undefined ? "RELATED_TO" : input.relation_type;
+  if (relationType !== "RELATED_TO") return fail("TYPED_REF_INVALID");
+  let relationNote: string | null = null;
+  if (input.relation_note !== undefined && input.relation_note !== null) {
+    if (typeof input.relation_note !== "string") return fail("TYPED_REF_INVALID");
+    const trimmed = input.relation_note.trim();
+    if (trimmed.length > 500) return fail("TYPED_REF_INVALID");
+    relationNote = trimmed.length ? trimmed : null;
+  }
+  return {
+    ok: true,
+    value: {
+      fromTopicId: input.from_topic_id,
+      toTopicId: input.to_topic_id,
+      relationType,
+      relationNote,
+    },
+  };
+}
+
 /** DELETE：expected_version 可放请求体或查询串；不接受 Owner 覆盖字段。 */
 export async function parseDeleteExpectedVersion(
   req: Request,

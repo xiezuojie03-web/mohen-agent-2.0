@@ -138,6 +138,9 @@ export function LiveInterestPanel({ data }: { data: LiveP03Data }) {
   const [description, setDescription] = useState("");
   const [expressionText, setExpressionText] = useState("");
   const [expressionKind, setExpressionKind] = useState("USER_STATEMENT");
+  const [relationFrom, setRelationFrom] = useState("");
+  const [relationTo, setRelationTo] = useState("");
+  const [relationNote, setRelationNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -216,6 +219,43 @@ export function LiveInterestPanel({ data }: { data: LiveP03Data }) {
         },
       );
       setNotice(`${DECISION_LABEL[decision] ?? decision}：${result.replayed ? "已回放既有决定" : "已记录事件与回执"}。`);
+      data.onChanged();
+    });
+  }
+
+  function addRelation(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!relationFrom || !relationTo) {
+      setError("请选择两个你本人生效中的正式兴趣。");
+      return;
+    }
+    if (relationFrom === relationTo) {
+      setError("TYPED_REF_INVALID");
+      return;
+    }
+    void run(async () => {
+      const result = await p03Request<{ replayed?: boolean }>("/api/personal/interests/relations", {
+        method: "POST",
+        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
+        body: JSON.stringify({
+          from_topic_id: relationFrom,
+          to_topic_id: relationTo,
+          relation_type: "RELATED_TO",
+          ...(relationNote.trim() ? { relation_note: relationNote.trim() } : {}),
+        }),
+      });
+      setRelationNote("");
+      setNotice(result.replayed ? "已按幂等键回放既有兴趣关系（未重复创建）。" : "已建立兴趣关系（两端均为你本人生效中的主题，可随时解除）。");
+      data.onChanged();
+    });
+  }
+
+  function removeRelation(relation: PersonalInterestRelationView) {
+    void run(async () => {
+      await p03Request(`/api/personal/interests/relations/${relation.id}?expected_version=${relation.rowVersion}`, {
+        method: "DELETE",
+      });
+      setNotice("已解除该兴趣关系（软删除关系，不删除兴趣主题或任何源对象）。");
       data.onChanged();
     });
   }
@@ -375,6 +415,49 @@ export function LiveInterestPanel({ data }: { data: LiveP03Data }) {
                 <p className="personal__panel-sub">关系两端必须属于你本人，禁止自环与重复活动关系</p>
               </div>
             </div>
+            {activeTopics.length < 2 ? (
+              <p className="personal__empty-note">
+                至少需要两个生效中的正式兴趣才能建立关系；候选或被隐藏的主题不会出现在可选两端。
+              </p>
+            ) : (
+              <form className="personal__form" onSubmit={addRelation} aria-label="建立兴趣关系">
+                <label className="personal__field">
+                  <span>从（起点主题）</span>
+                  <select value={relationFrom} onChange={(event) => setRelationFrom(event.target.value)} required>
+                    <option value="">选择起点主题</option>
+                    {activeTopics.map((topic) => (
+                      <option key={`rel-from-${topic.id}`} value={topic.id}>
+                        {topic.title}（版本 {topic.rowVersion}）
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="personal__field">
+                  <span>到（终点主题）</span>
+                  <select value={relationTo} onChange={(event) => setRelationTo(event.target.value)} required>
+                    <option value="">选择终点主题</option>
+                    {activeTopics.map((topic) => (
+                      <option key={`rel-to-${topic.id}`} value={topic.id}>
+                        {topic.title}（版本 {topic.rowVersion}）
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="personal__field">
+                  <span>关系说明（可选）</span>
+                  <input
+                    type="text"
+                    value={relationNote}
+                    maxLength={500}
+                    onChange={(event) => setRelationNote(event.target.value)}
+                    placeholder="为什么把这两个兴趣关联起来"
+                  />
+                </label>
+                <button type="submit" className="personal__primary-btn" disabled={busy}>
+                  {busy ? "保存中…" : "建立兴趣关系"}
+                </button>
+              </form>
+            )}
             {data.interestRelations.length === 0 ? (
               <p className="personal__empty-note">
                 尚未建立兴趣之间的关系。关系只在两端都是你的生效主题时展示；不根据点击自动连线。
@@ -390,6 +473,16 @@ export function LiveInterestPanel({ data }: { data: LiveP03Data }) {
                     </span>
                     <span className="personal__save-revision">
                       {relation.relationType}{relation.relationNote ? ` · ${relation.relationNote}` : ""} · 版本 {relation.rowVersion}
+                    </span>
+                    <span className="personal__recent-meta">
+                      <button
+                        type="button"
+                        className="personal__link-btn"
+                        disabled={busy}
+                        onClick={() => removeRelation(relation)}
+                      >
+                        解除关系
+                      </button>
                     </span>
                   </li>
                 ))}
@@ -930,7 +1023,14 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [nodeTitles, setNodeTitles] = useState<Record<string, string>>({});
+  const [nodeStages, setNodeStages] = useState<Record<string, string>>({});
+  const [nodeCheckpoints, setNodeCheckpoints] = useState<Record<string, string>>({});
   const [branchNames, setBranchNames] = useState<Record<string, string>>({});
+  const [stageInputs, setStageInputs] = useState<Record<string, string>>({});
+  const [stageNodes, setStageNodes] = useState<Record<string, string>>({});
+  const [edgeFrom, setEdgeFrom] = useState<Record<string, string>>({});
+  const [edgeTo, setEdgeTo] = useState<Record<string, string>>({});
+  const [edgeTypes, setEdgeTypes] = useState<Record<string, string>>({});
 
   const failed = data.failedKeys.includes("journeys");
 
@@ -1160,6 +1260,9 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                         节点 {node.node_id.slice(0, 8)}
                         {node.parent_node_id ? ` · 上级 ${node.parent_node_id.slice(0, 8)}` : ""}
                         {node.branch_id ? ` · 分支 ${node.branch_id.slice(0, 8)}` : ""}
+                        {node.checkpoint_ref
+                          ? ` · Checkpoint 引用 ${JSON.stringify(node.checkpoint_ref).slice(0, 120)}（仅引用，不复制源内容）`
+                          : ""}
                       </span>
                       <span className="personal__recent-meta">
                         <button
@@ -1239,6 +1342,29 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                 </ul>
               )}
 
+              {state.stages.length > 0 && (
+                <>
+                  <p className="personal__panel-sub">阶段与 Checkpoint 引用（只保存引用，不复制源业务状态）</p>
+                  <ul className="personal__save-list">
+                    {state.stages.map((stage) => {
+                      const stageId = String(stage.stage_id ?? "");
+                      const nodeId = typeof stage.node_id === "string" ? stage.node_id : "";
+                      return (
+                        <li key={stageId} className="personal__save">
+                          <span className="personal__save-label">
+                            {String(stage.stage ?? "")}
+                            <span className="personal__status">阶段</span>
+                          </span>
+                          <span className="personal__save-revision">
+                            阶段 {stageId.slice(0, 8)}{nodeId ? ` · 关联节点 ${nodeTitle(journey, nodeId)}` : ""}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              )}
+
               {state.branches.length > 0 && (
                 <ul className="personal__save-list">
                   {state.branches.map((branch) => {
@@ -1249,6 +1375,11 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                         <span className="personal__save-label">
                           {String(branch.name ?? "分支")}
                           <span className="personal__status">{active ? "当前分支" : "分支"}</span>
+                        </span>
+                        <span className="personal__save-revision">
+                          {typeof branch.from_node_id === "string" && branch.from_node_id
+                            ? `起点节点 ${nodeTitle(journey, branch.from_node_id)} · 保留原线，不覆盖`
+                            : "分支起点：主线（不覆盖原线）"}
                         </span>
                         <span className="personal__recent-meta">
                           {!active && (
@@ -1291,6 +1422,26 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                       onChange={(event) => setNodeTitles((prev) => ({ ...prev, [journey.id]: event.target.value }))}
                     />
                   </label>
+                  <label className="personal__field">
+                    <span>节点阶段（可选）</span>
+                    <input
+                      type="text"
+                      value={nodeStages[journey.id] ?? ""}
+                      maxLength={64}
+                      placeholder="例如：线索梳理"
+                      onChange={(event) => setNodeStages((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                    />
+                  </label>
+                  <label className="personal__field">
+                    <span>节点 Checkpoint 引用（可选，JSON 对象）</span>
+                    <input
+                      type="text"
+                      value={nodeCheckpoints[journey.id] ?? ""}
+                      maxLength={1024}
+                      placeholder='例如：{"note":"人工确认节点"}——只保存引用，不复制源内容'
+                      onChange={(event) => setNodeCheckpoints((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                    />
+                  </label>
                   <button
                     type="button"
                     className="personal__primary-btn"
@@ -1301,8 +1452,31 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                         setError("TYPED_REF_INVALID");
                         return;
                       }
-                      command(journey, "ADD_NODE", { title: value });
+                      const stage = (nodeStages[journey.id] ?? "").trim();
+                      const rawCheckpoint = (nodeCheckpoints[journey.id] ?? "").trim();
+                      let checkpoint: Record<string, unknown> | null = null;
+                      if (rawCheckpoint) {
+                        try {
+                          const parsed: unknown = JSON.parse(rawCheckpoint);
+                          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+                            setError("CHECKPOINT_INVALID");
+                            return;
+                          }
+                          checkpoint = parsed as Record<string, unknown>;
+                        } catch {
+                          setError("CHECKPOINT_INVALID");
+                          return;
+                        }
+                      }
+                      const payload: Record<string, unknown> = {
+                        title: value,
+                        ...(stage ? { stage } : {}),
+                        ...(checkpoint ? { checkpoint_ref: checkpoint } : {}),
+                      };
+                      command(journey, "ADD_NODE", payload);
                       setNodeTitles((prev) => ({ ...prev, [journey.id]: "" }));
+                      setNodeStages((prev) => ({ ...prev, [journey.id]: "" }));
+                      setNodeCheckpoints((prev) => ({ ...prev, [journey.id]: "" }));
                     }}
                   >
                     添加节点
@@ -1332,6 +1506,117 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                     }}
                   >
                     创建分支
+                  </button>
+
+                  {state.confirmed_nodes.length >= 2 && (
+                    <>
+                      <p className="personal__empty-detail">
+                        新增关系边（两端必须是你已确认的节点；不会根据点击或浏览自动连线）
+                      </p>
+                      <label className="personal__field">
+                        <span>关系边起点</span>
+                        <select
+                          value={edgeFrom[journey.id] ?? ""}
+                          onChange={(event) => setEdgeFrom((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                        >
+                          <option value="">选择起点节点</option>
+                          {state.confirmed_nodes.map((node) => (
+                            <option key={`edge-from-${journey.id}-${node.node_id}`} value={node.node_id}>
+                              {node.title}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="personal__field">
+                        <span>关系边终点</span>
+                        <select
+                          value={edgeTo[journey.id] ?? ""}
+                          onChange={(event) => setEdgeTo((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                        >
+                          <option value="">选择终点节点</option>
+                          {state.confirmed_nodes.map((node) => (
+                            <option key={`edge-to-${journey.id}-${node.node_id}`} value={node.node_id}>
+                              {node.title}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="personal__field">
+                        <span>关系边类型</span>
+                        <select
+                          value={edgeTypes[journey.id] ?? "FOLLOWS"}
+                          onChange={(event) => setEdgeTypes((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                        >
+                          <option value="FOLLOWS">顺序（FOLLOWS）</option>
+                          <option value="RELATED_TO">相关（RELATED_TO）</option>
+                        </select>
+                      </label>
+                      <button
+                        type="button"
+                        className="personal__primary-btn"
+                        disabled={busy}
+                        onClick={() => {
+                          const from = edgeFrom[journey.id] ?? "";
+                          const to = edgeTo[journey.id] ?? "";
+                          if (!from || !to || from === to) {
+                            setError("TYPED_REF_INVALID");
+                            return;
+                          }
+                          command(journey, "ADD_EDGE", {
+                            from_node_id: from,
+                            to_node_id: to,
+                            edge_type: edgeTypes[journey.id] ?? "FOLLOWS",
+                          });
+                          setEdgeFrom((prev) => ({ ...prev, [journey.id]: "" }));
+                          setEdgeTo((prev) => ({ ...prev, [journey.id]: "" }));
+                        }}
+                      >
+                        添加关系边
+                      </button>
+                    </>
+                  )}
+
+                  <label className="personal__field">
+                    <span>设置阶段</span>
+                    <input
+                      type="text"
+                      value={stageInputs[journey.id] ?? ""}
+                      maxLength={64}
+                      placeholder="阶段名称（由你确认）"
+                      onChange={(event) => setStageInputs((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                    />
+                  </label>
+                  <label className="personal__field">
+                    <span>阶段关联节点（可选）</span>
+                    <select
+                      value={stageNodes[journey.id] ?? ""}
+                      onChange={(event) => setStageNodes((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                    >
+                      <option value="">不关联具体节点</option>
+                      {state.confirmed_nodes.map((node) => (
+                        <option key={`stage-node-${journey.id}-${node.node_id}`} value={node.node_id}>
+                          {node.title}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button
+                    type="button"
+                    className="personal__primary-btn"
+                    disabled={busy}
+                    onClick={() => {
+                      const stage = (stageInputs[journey.id] ?? "").trim();
+                      if (!stage) {
+                        setError("TYPED_REF_INVALID");
+                        return;
+                      }
+                      const nodeId = stageNodes[journey.id] ?? "";
+                      command(journey, "SET_STAGE", { stage, ...(nodeId ? { node_id: nodeId } : {}) });
+                      setStageInputs((prev) => ({ ...prev, [journey.id]: "" }));
+                      setStageNodes((prev) => ({ ...prev, [journey.id]: "" }));
+                    }}
+                  >
+                    设置阶段
                   </button>
                 </div>
               )}
