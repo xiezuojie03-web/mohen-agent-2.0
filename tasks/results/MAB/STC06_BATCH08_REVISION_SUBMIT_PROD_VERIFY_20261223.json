@@ -1,0 +1,72 @@
+{
+  "schema": "mohen.stc06.batch08.revision-submit.prod-verify.v1",
+  "at": "2026-12-23T13:05:00Z",
+  "card": "Batch-08｜作品正文、修订与选材",
+  "verdict": "BATCH08_LIMITED_CARD_PASS",
+  "production_base": "https://mohen-agent-2-0.vercel.app",
+  "defect_fixed": {
+    "id": "STC06-BATCH08-LATEST-REVISION-ORDER",
+    "symptom": "作品超过 9 版后 /api/studio/works/:id/preview 与 Admin 详情回退到第 9 版而非最新第 15 版。",
+    "root_cause": "apps/web/lib/publication.ts getLatestRevision 的 SELECT 输出别名 revision_no::text 与 ORDER BY revision_no 同名，PostgreSQL 解析为文本字典序（'9' > '15'）。",
+    "fix": "9126e2f3：表别名限定 order by r.revision_no desc（整数列）；新增 tests/unit/stc06-batch08-latest-revision.test.ts 隔离库 1→12 版回归测试。",
+    "prod_readback": "rev15 801c6dfe… / content_hash b474d03c… / director_source 2ff83246… / snapshot ce71bc69… / 4 beats"
+  },
+  "same_version_chain": {
+    "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+    "work_id": "667253ab-c080-4434-ab47-d626636116aa",
+    "director_plan": "2ff83246-eb3c-4665-b1e8-6f8716a10fca",
+    "research_snapshot_hash": "ce71bc6953e8439b80e23e9ecdb22258e97a42f0945a31a9b269b51bc1686c5b",
+    "run_id": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514",
+    "d05_g5": "PASS / 2e679f07-8f35-4b20-a9f1-b680ceb72baf",
+    "revisions": [
+      { "no": 15, "id": "801c6dfe-cc54-4cbe-894a-199c563895ba", "action": "commitWorkRevision 绑定新方案，同请求幂等不增版" },
+      { "no": 16, "id": "fb1c63c9-d7ab-4567-a2ce-f240293a588e", "action": "rewrite-beat 口述局部改稿" },
+      { "no": 17, "id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01", "action": "forkWorkRevision 恢复 rev15 为新版本，同 operation_id 幂等回放" }
+    ],
+    "negative_cases": [
+      { "case": "rewrite-beat 陈旧 expected_revision_no=14", "status": 409, "reason": "version_conflict", "revision_no": 15 },
+      { "case": "restore 陈旧 expected_revision_no=15", "status": 409, "reason": "version_conflict", "revision_no": 17 },
+      { "case": "restore 非 UUID operation_id", "status": 400, "reason": "invalid_source" },
+      { "case": "submit 未绑定导演来源 rev10", "status": 409, "reason": "qualification_unavailable", "detail": "director_source_required" },
+      { "case": "media-selection", "status": 503, "reason": "media_selection_requires_current_rights_and_revision_binding" }
+    ],
+    "formal_submission": {
+      "status": 200,
+      "ok": true,
+      "formal": true,
+      "snapshot_id": "98808e50-8117-43e2-93de-de623d9cc515",
+      "revision_id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01",
+      "knowledge_gate_audit_id": "b33fa8e3-63dd-4cba-a935-c565e9f94160",
+      "plan_g5_audit_id": "27a541d1-0164-42ce-a807-683222657060",
+      "world_projection": "c8e355be-fd16-2b16-894f-036fd3c40097",
+      "publication_eligible": false,
+      "honest_gaps": [
+        "rights_action_not_allowed:display/download/adapt/redistribute (value=unknown)",
+        "knowledge_purpose_is_production_not_publication (m5-remediation v1)"
+      ]
+    }
+  },
+  "browser_reopen": {
+    "script": ".mohen/_batch08_browser_verify_20261223.mjs",
+    "evidence": ".mohen/_batch08_browser_verify_20261223.json",
+    "restored": {
+      "U2": "已确认",
+      "hasWorkDraft": true,
+      "work_id": "667253ab-c080-4434-ab47-d626636116aa",
+      "revision_id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01",
+      "director_source": "2ff83246-eb3c-4665-b1e8-6f8716a10fca",
+      "CAS_version": 17,
+      "beats": 4,
+      "U3_unchanged_confirm": "已确认精确修订 c2b1a0d4…；无 POST /revisions，不增版",
+      "U4_preflight": "5 项已确认，媒资权利与知识资格如实标未接入，授权提交按钮可见"
+    },
+    "no_auto_write": true,
+    "dialogs": [],
+    "console_errors": ["401×2 登录前会话探针", "503×1 media-candidates HOLD（设计内）"]
+  },
+  "limitations": [
+    "项目 ca12b00c… 的任务 0b287f41… 建立于 Batch-05 U0 持久化回执之前，浏览器重开时 U0/U1 如实显示待确认；U2→U3→U4 已由作品修订与导演方案绑定恢复，未回填或伪造 U0 回执。",
+    "media-selection 维持 503/HOLD；正式投稿快照明确 publication_eligible=false（display/download/adapt/redistribute 权利未知、知识用途为生产非发布），公开资格归 Batch-09/16，不冒充已可发布。",
+    "本卡未执行在全新 U0 持久化项目上重跑 U0→U4 全链（Batch-05 项目 b62fa88e… 的任务因预算上限 HOLD 无材料链）；除上述限制外，本卡适用必验已通过。"
+  ]
+}
