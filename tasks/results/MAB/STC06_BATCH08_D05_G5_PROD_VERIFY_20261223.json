@@ -1,0 +1,43 @@
+{
+  "schema": "mohen.stc06.batch08.d05-g5.prod-verify.v1",
+  "at": "2026-12-23T12:10:00Z",
+  "card": "Batch-08｜作品正文、修订与选材",
+  "verdict": "BATCH08_D05_G5_PASS_CARD_IN_PROGRESS",
+  "production_base": "https://mohen-agent-2-0.vercel.app",
+  "run": {
+    "run_id": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514",
+    "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+    "root_task_id": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+    "original_id": "84f942a5-202c-49db-ac0b-b56678eef0ed",
+    "page_number": 1,
+    "d05_dispatch": { "status": 200, "ok": true, "run_id": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514" },
+    "d05_status": { "status": 200, "stage": "D05", "gate_code": "G5", "disposition": "PASS", "independent_gate_audit_id": "2e679f07-8f35-4b20-a9f1-b680ceb72baf" },
+    "g5_audit": {
+      "gate_audit_id": "2e679f07-8f35-4b20-a9f1-b680ceb72baf",
+      "result": "PASS",
+      "decision_origin": "independent_gate",
+      "current_valid": true,
+      "object_type": "world_projection",
+      "object_id": "c8e355be-fd16-2b16-894f-036fd3c40097",
+      "artifact_revision": "eda34d7451781aed4846a9c22d902ded6989831f088003b06a22beaf5fa60298",
+      "qualification_digest": "c89aad55b32dbf3e8b9d9fd87aff61dd4511c91886df4df220cc693bce7b839a",
+      "consumer": "producer",
+      "allowed_scope": { "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe" },
+      "checks": { "rights_by_operation": true, "work_revision_binding": true },
+      "evidence_refs": [{ "id": "c8e355be-fd16-2b16-894f-036fd3c40097", "kind": "world_projection" }, { "id": "ca70aedd-91ff-03f2-2af4-c3af64eb9de0", "kind": "finding" }]
+    },
+    "all_gates": ["G0:5f03878f", "G1:5108835c", "G2:ccf7fab0", "G3:09957c05", "G4:252fa662", "G5:2e679f07"],
+    "all_independent_valid_pass": true
+  },
+  "negative_case": {
+    "request": "POST /api/studio/research-tasks/0b287f41…/production {to_stage:'D05',from_stage:'D05'} without original_id/page_number",
+    "status": 409,
+    "reason": "production_original_selection_required",
+    "effect": "零写入、零重发，run 维持 D04/G4 PASS"
+  },
+  "limitations": [
+    "本回执仅闭合 run 7ce6a081 的 D05/G5 独立门 PASS 与资格前置；Batch-08 其余 WP-G1-08/WP-G1-10 动作（新方案同版作品修订、口述改稿/CAS/恢复、重开续作浏览器、媒体选材 503/HOLD、受控提交与失败返工）尚未在本窗口逐项复验，Batch-08 仍为施工中、未整卡准出。",
+    "既有作品 667253ab… 最新修订 rev14 仍绑定 Batch-07 之前的导演方案 d0210ac4…（research_snapshot_hash 9bf616ab…），尚未生成绑定 Batch-07 新方案 2ff83246…（ce71bc69…）的同版正文修订；未据此宣称交 08 同版结果已完成或进行受控提交。"
+  ],
+  "evidence_file": ".mohen/_batch08_d05_verify_20261223.json"
+}
