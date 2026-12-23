@@ -149,6 +149,7 @@ export interface LiveTaskStatusPayload {
   task?: LiveTaskStatusTask | null;
   receipts?: unknown;
   next_allowed_actions?: unknown;
+  user_state?: unknown;
 }
 
 export interface LiveTaskEventRow {
@@ -284,6 +285,10 @@ function describeEvent(event: LiveTaskEventRow): string | null {
       return "已追加新的研究追问。";
     case "resumed":
       return "已从持久检查点恢复原任务。";
+    case "user_paused":
+      return "你已暂停该研究任务；恢复前不会继续执行，也不会自动重启。";
+    case "user_stopped":
+      return "你已停止该研究任务；它不会自动重启，历史、回执与检查点保留。";
     case "production_resume_dispatched":
       return "已派发受控生产续跑。";
     case "production_resume_failed":
@@ -374,11 +379,20 @@ export function deriveLiveTaskView(input: {
   const degraded = checkpoint.degraded === true;
   const prompt = typeof task.prompt === "string" ? task.prompt : "";
 
+  const rawUserState = checkpoint.userState ?? status.user_state;
+  const userState = rawUserState === "STOPPED" || rawUserState === "PAUSED" ? rawUserState : null;
+
   let state: TaskReceiptState;
   let progress: string | undefined;
   let blockedReason: string | undefined;
 
-  if (rawStatus === "running") {
+  if (userState === "STOPPED") {
+    state = "STOPPED";
+    progress = "你已停止该研究任务；它不会自动重启，历史、回执与检查点保留。";
+  } else if (userState === "PAUSED") {
+    state = "WAITING_INPUT";
+    progress = "你已暂停该研究任务；恢复前不会继续执行，也不会自动重启。";
+  } else if (rawStatus === "running") {
     state = "RUNNING";
     progress = "任务正在由既有 M5 研究链执行。";
   } else if (rawStatus === "hold") {

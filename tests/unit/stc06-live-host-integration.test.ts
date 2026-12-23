@@ -452,6 +452,75 @@ describe("STC-06 TaskReceipt 映射规则（§13.6.1）", () => {
   });
 });
 
+describe("STC-06 Live 用户暂停/停止（WP-G4-04 验收：不得自动重启）", () => {
+  it("用户已停止时派生 STOPPED，说明不会自动重启并保留历史", () => {
+    const view = deriveLiveTaskView({
+      taskId: TASK_A,
+      surface: "studio",
+      status: {
+        ...statusPayload({
+          task: { status: "hold", checkpoint: { userState: "STOPPED", holdReason: "research_prerequisites" } },
+          next_allowed_actions: ["return_anchor"],
+        }),
+        user_state: "STOPPED",
+      },
+      events: {
+        ok: true,
+        events: [{ id: "e9", stage: "studio", event: "user_stopped", payload: {}, created_at: "2026-12-22T00:00:02.000Z" }],
+      },
+    });
+    expect(view?.receipt.state).toBe("STOPPED");
+    expect(view?.receipt.progress).toContain("不会自动重启");
+    expect(view?.receipt.blockedReason).toBeUndefined();
+    expect(view?.receipt.nextAllowedActions).toEqual(["return_anchor"]);
+    expect(view?.messages.some((m) => m.text.includes("你已停止该研究任务"))).toBe(true);
+  });
+
+  it("用户已暂停时派生 WAITING_INPUT，不冒充运行或完成", () => {
+    const view = deriveLiveTaskView({
+      taskId: TASK_A,
+      surface: "studio",
+      status: {
+        ...statusPayload({
+          task: { status: "hold", checkpoint: { userState: "PAUSED" } },
+        }),
+        user_state: "PAUSED",
+      },
+      events: {
+        ok: true,
+        events: [{ id: "e8", stage: "studio", event: "user_paused", payload: {}, created_at: "2026-12-22T00:00:02.000Z" }],
+      },
+    });
+    expect(view?.receipt.state).toBe("WAITING_INPUT");
+    expect(view?.receipt.progress).toContain("你已暂停该研究任务");
+    expect(view?.messages.some((m) => m.text.includes("也不会自动重启"))).toBe(true);
+  });
+
+  it("停止后刷新只读状态与事件，不调用暂停/停止/恢复或重建任务", async () => {
+    const calls: string[] = [];
+    const store = createLiveTaskStore({
+      pollIntervalMs: 0,
+      fetchImpl: async (input) => {
+        calls.push(String(input));
+        if (String(input).endsWith(`/${TASK_A}/status`)) {
+          return jsonResponse({
+            ...statusPayload({ task: { status: "hold", checkpoint: { userState: "STOPPED" } }, next_allowed_actions: ["return_anchor"] }),
+            user_state: "STOPPED",
+          });
+        }
+        if (String(input).endsWith(`/${TASK_A}/events`)) return jsonResponse(eventsPayload);
+        return jsonResponse({ ok: false }, 404);
+      },
+    });
+    store.adoptTask(TASK_A, "studio");
+    await new Promise((r) => setTimeout(r, 10));
+    await store.refresh();
+    expect(store.getSnapshot().receipt?.state).toBe("STOPPED");
+    expect(calls.some((c) => /resume|pause|\/stop/i.test(c))).toBe(false);
+    expect(calls.every((c) => c.endsWith(`/${TASK_A}/status`) || c.endsWith(`/${TASK_A}/events`))).toBe(true);
+  });
+});
+
 describe("STC-06 Live 轮询/恢复/跨面订阅边界", () => {
   it("并发刷新只发一份状态订阅请求；网络失败保留最后真实回执，恢复后清错", async () => {
     let releaseStatus: (value: Response) => void = () => {};
