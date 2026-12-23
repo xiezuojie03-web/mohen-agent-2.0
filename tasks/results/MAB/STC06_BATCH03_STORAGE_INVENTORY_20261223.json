@@ -1,0 +1,1942 @@
+{
+ "observed_at": "2026-12-23T02:06:00.147Z",
+ "bucket": {
+  "id": "mohen-private-originals",
+  "public": false,
+  "file_size_limit": 10485760,
+  "allowed_mime_types": [
+   "application/pdf",
+   "text/plain",
+   "image/png",
+   "image/jpeg",
+   "image/webp",
+   "application/octet-stream"
+  ],
+  "versioning_status": "DISABLED",
+  "lifecycle_configuration": null,
+  "lifecycle_configuration_generation": null
+ },
+ "storage_rls": {
+  "policies": 0,
+  "tables": [
+   {
+    "relname": "buckets",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false
+   },
+   {
+    "relname": "objects",
+    "relrowsecurity": true,
+    "relforcerowsecurity": false
+   }
+  ]
+ },
+ "counts": {
+  "private_originals": 98,
+  "by_state_location": {
+   "STORED_VERIFIED:CLOUD_AND_LOCAL_VERIFIED": 9,
+   "PENDING:NO_VERIFIED_BYTES": 6,
+   "STORED_VERIFIED:NO_VERIFIED_BYTES": 2,
+   "STORED_VERIFIED:LOCAL_VERIFIED_ONLY": 81
+  },
+  "storage_objects_listed": 9,
+  "storage_objects_fetched_ok": 9,
+  "local_files": 90,
+  "unregistered_candidates": 0,
+  "published_media_refs": 2,
+  "published_media_missing_asset": 0
+ },
+ "items": [
+  {
+   "ref": "dce27091368a0a1c",
+   "key_ref": "2051ef5ba4ab60cc",
+   "state": "STORED_VERIFIED",
+   "sha256": "c27f34147536b1a232acc53a1c7b19bae93d38e91597ae0235799c69a17f47e2",
+   "byte_size": 1014,
+   "content_type": "text/plain",
+   "location": "CLOUD_AND_LOCAL_VERIFIED",
+   "cloud": {
+    "listed": true,
+    "fetch_status": 200,
+    "bytes_ok": true
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "repo_storage_cache"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "2781af9fd616d5cc",
+   "key_ref": "23acba566ea17835",
+   "state": "STORED_VERIFIED",
+   "sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+   "byte_size": 846106,
+   "content_type": "image/jpeg",
+   "location": "CLOUD_AND_LOCAL_VERIFIED",
+   "cloud": {
+    "listed": true,
+    "fetch_status": 200,
+    "bytes_ok": true
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "repo_storage_cache"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "c20c0d0929e7bc04",
+   "key_ref": "4b40e7ef2600ae13",
+   "state": "PENDING",
+   "sha256": "3b47ed4b4779aed20ce4e97235ac471553131ced1863e1f7b0efcb3db61da9c4",
+   "byte_size": 236005,
+   "content_type": "image/jpeg",
+   "location": "NO_VERIFIED_BYTES",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "present": false
+   },
+   "asset_revision_ref_ok": false,
+   "revision_present": false
+  },
+  {
+   "ref": "e75fce110ac9bbba",
+   "key_ref": "0961e3379e1411ec",
+   "state": "STORED_VERIFIED",
+   "sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+   "byte_size": 846106,
+   "content_type": "image/jpeg",
+   "location": "CLOUD_AND_LOCAL_VERIFIED",
+   "cloud": {
+    "listed": true,
+    "fetch_status": 200,
+    "bytes_ok": true
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "repo_storage_cache"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "f277ead1d26c61c2",
+   "key_ref": "6a36e61fa98435aa",
+   "state": "STORED_VERIFIED",
+   "sha256": "c34b186372cb530c4aec238a9f56611e5c74fee8c9ccf8a01e79efdc976b02c5",
+   "byte_size": 63,
+   "content_type": "text/plain",
+   "location": "CLOUD_AND_LOCAL_VERIFIED",
+   "cloud": {
+    "listed": true,
+    "fetch_status": 200,
+    "bytes_ok": true
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "repo_storage_cache"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "23bff9586bdc4ec8",
+   "key_ref": "09f30d20c0a73a69",
+   "state": "STORED_VERIFIED",
+   "sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+   "byte_size": 846106,
+   "content_type": "image/jpeg",
+   "location": "CLOUD_AND_LOCAL_VERIFIED",
+   "cloud": {
+    "listed": true,
+    "fetch_status": 200,
+    "bytes_ok": true
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "repo_storage_cache"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "2bbfee7482782bcc",
+   "key_ref": "698efd7ebcb5b644",
+   "state": "STORED_VERIFIED",
+   "sha256": "99dae89a9c8f2b6951aff32be91eee4dc1c8b8887caacbb5475bab0caeb5f7b4",
+   "byte_size": 362221,
+   "content_type": "image/jpeg",
+   "location": "NO_VERIFIED_BYTES",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "present": false
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "29eb9ce14a5edef4",
+   "key_ref": "dabc1dbc83543fd8",
+   "state": "STORED_VERIFIED",
+   "sha256": "df02c071321692bb38c9ba10d30ffd2c2cf9408b1a55f0abe6dcdeb3a7b6f30b",
+   "byte_size": 418285,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "7e443d90cb23f11e",
+   "key_ref": "959b1676dddf4c8f",
+   "state": "STORED_VERIFIED",
+   "sha256": "c4ee3cf95dc7dd3a954bc8c5144d9282f3f7337bf8c83f03d2e7284724fb5492",
+   "byte_size": 417719,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "d781138d56bb4a3c",
+   "key_ref": "9e94a2d31a727f6b",
+   "state": "STORED_VERIFIED",
+   "sha256": "aaf972858ed70dbdbb7916313156ea0030cfcfb8e20f69ed8b2eda0335980fed",
+   "byte_size": 401923,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "0f6ef8ca01f743a2",
+   "key_ref": "902e21fbbd34bd5a",
+   "state": "STORED_VERIFIED",
+   "sha256": "0959b1679520f639608fcc4deba37c0af7a4423c11a73778bba291cd0f5b2805",
+   "byte_size": 411197,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "8a91de95c3371c94",
+   "key_ref": "d9d0d0a4689f3e3a",
+   "state": "STORED_VERIFIED",
+   "sha256": "8b41620b37e53effd7ef157dd600585ab85e3b05859e67e007facb7f2b087eb8",
+   "byte_size": 385247,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "59598ef5fd0e58a5",
+   "key_ref": "691452c4ff9f2f27",
+   "state": "STORED_VERIFIED",
+   "sha256": "56fd219de4e03ad38777a90140c5102ad3973098627013cc5b853ce0a601c75e",
+   "byte_size": 399063,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "770c559509a8e63f",
+   "key_ref": "18af58282e122a2c",
+   "state": "STORED_VERIFIED",
+   "sha256": "eba960f4f1eef2c0821242140b344e052ea9cf9c448a17e29ddc44f843561b8a",
+   "byte_size": 405462,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "174861ed809ce44d",
+   "key_ref": "527beca6457a216e",
+   "state": "STORED_VERIFIED",
+   "sha256": "f93cb575814794c0e35111b72c61b9fd545d69f0a7add683555947d3f9f47784",
+   "byte_size": 406049,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "b4119ebfc41c60fd",
+   "key_ref": "2680f4de4c537a16",
+   "state": "STORED_VERIFIED",
+   "sha256": "2c018445e83b9ed2ada044cf439657f6bb26c9d8321b37b3990aee6167eb5e55",
+   "byte_size": 393674,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "886af3aaa0f8dafb",
+   "key_ref": "ac016a0710996597",
+   "state": "STORED_VERIFIED",
+   "sha256": "5361252366874a31e641a4f994a30cdcc0d17054ea0e2e3c010a1e8d2422a2bf",
+   "byte_size": 394342,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "8017e53fb0434eee",
+   "key_ref": "3a6226fbb474ca82",
+   "state": "STORED_VERIFIED",
+   "sha256": "88ab2217f68482135e1ab3d3f1b2096bb15c7f86ea0572cfb3f9cf1d85863628",
+   "byte_size": 413870,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "f90d093d07f32ced",
+   "key_ref": "e183d8454250622a",
+   "state": "STORED_VERIFIED",
+   "sha256": "77cde7abbddbf89c7e73ee24c578f6dd0607d9bd09a8ea73faaa44b4440862b0",
+   "byte_size": 411810,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "de1d5eeff98d0228",
+   "key_ref": "dda75e355724e7c0",
+   "state": "STORED_VERIFIED",
+   "sha256": "d9eaa98665e44ea997726f886f31f3570df7a84ea64f7cdc5c1c5f6fc170b845",
+   "byte_size": 422006,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "8afcd0258b00a633",
+   "key_ref": "86a2f6cd76439268",
+   "state": "STORED_VERIFIED",
+   "sha256": "c3e92602ee03df061d974bef7bd80c9be2e51dce5e1c8febe9f877974a5c1282",
+   "byte_size": 396841,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "bdff75ccd1309881",
+   "key_ref": "3503b160d7088e1c",
+   "state": "STORED_VERIFIED",
+   "sha256": "d8e474a672e720b4e19fd9d4859192a49a2fc026c710712acc458f78ae54c4e1",
+   "byte_size": 397393,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "5f62890179f5f066",
+   "key_ref": "e497f3573ce351c0",
+   "state": "STORED_VERIFIED",
+   "sha256": "80401340027cd303a01ab5df9445df143b77f3f7fbaf1be4d4056043ed4b5325",
+   "byte_size": 395865,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "2efc04a03dc01dc2",
+   "key_ref": "a1286ac2205b76fa",
+   "state": "STORED_VERIFIED",
+   "sha256": "c1c54aadc0accdce50e8052f486a03037fac0ff1ff26ca447363402fe74497be",
+   "byte_size": 391561,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "865efb64e1aeda21",
+   "key_ref": "a69cbb5420c36ce0",
+   "state": "STORED_VERIFIED",
+   "sha256": "e1b59a1ee4a6f1b54165694c726ce19e362ed07da8f3c7a01f073db2817be574",
+   "byte_size": 414740,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "e25412ff00e78991",
+   "key_ref": "ccff0f5f328b119d",
+   "state": "STORED_VERIFIED",
+   "sha256": "aa2655adbe43bbcd959ec0430276757b6adba41611bb31859c759224bdd8b57a",
+   "byte_size": 400711,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "fc94f471af80ebef",
+   "key_ref": "ecd55cad4d80f955",
+   "state": "STORED_VERIFIED",
+   "sha256": "ddf9eadb13e44a7b80be110ec474d7ab84da3f299dabcc75cfeb8c8cb2df6d58",
+   "byte_size": 404975,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "b72afb649fa9e729",
+   "key_ref": "14bf5e13aa5503ff",
+   "state": "STORED_VERIFIED",
+   "sha256": "4c1c10bc8f8574a6470fc4a5e683743cc72c1a073895ad9e1cf3598e1524dffb",
+   "byte_size": 415990,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "8166bcdd53e3ae44",
+   "key_ref": "64ec220f8e753e53",
+   "state": "STORED_VERIFIED",
+   "sha256": "093c317b4a07018693eb196bfcd448284a0556bed984f40897088a6128d0025b",
+   "byte_size": 406877,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "00922c10663cd3ff",
+   "key_ref": "5c47d97fbaa88ca1",
+   "state": "STORED_VERIFIED",
+   "sha256": "c92ad5f6a3bf6116ff6ea2f67e9cac56f153bbc1db90e0dfda0b2f3962e07ffd",
+   "byte_size": 396656,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "34e0d7b952e5cbd6",
+   "key_ref": "06b9dd98f6b61972",
+   "state": "STORED_VERIFIED",
+   "sha256": "a3620803d51664a2e3332d08772de207b182a0459de6edbd676ac961c5bdf189",
+   "byte_size": 395905,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "822885ff4df1445a",
+   "key_ref": "5a7c6c871485622d",
+   "state": "STORED_VERIFIED",
+   "sha256": "04cadb62a80f08932eead12de228456d78d175f8679acd921c8d7c578b79b4b3",
+   "byte_size": 324953,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "b35fe6dc57ce6785",
+   "key_ref": "a2464406c38a8da2",
+   "state": "STORED_VERIFIED",
+   "sha256": "d230512776785abdac0db3c225741a38d333c73d4df5515f76672379cb576d68",
+   "byte_size": 885782,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "0db2654b4f00cc97",
+   "key_ref": "98cca62e136094ef",
+   "state": "STORED_VERIFIED",
+   "sha256": "62ed3ec3a284c9ec82f940cbe96a734bd100263d60c1346087484fd9310c286d",
+   "byte_size": 395154,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "30b3f32ac18b2603",
+   "key_ref": "799c9163ee515d97",
+   "state": "STORED_VERIFIED",
+   "sha256": "c204c13f22047ffa1d23c824bbb49485ff3552c46faa3d13d3a0185c7e5fb1ea",
+   "byte_size": 399600,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "55cd2498c3919254",
+   "key_ref": "b8d8437932cf8d23",
+   "state": "STORED_VERIFIED",
+   "sha256": "726603a776bcbbebd8cf4cd58ee632002d80df1a333e229474479ab4167a63fb",
+   "byte_size": 411447,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "ca4907b016802259",
+   "key_ref": "bbd2c81a82a42cdd",
+   "state": "STORED_VERIFIED",
+   "sha256": "13ee8b58390a16bd8032e48159dc25b0ae75517216b39d92f364558ac77aacfa",
+   "byte_size": 897274,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "73db97837a32909b",
+   "key_ref": "7799c7cfa66e8b0f",
+   "state": "STORED_VERIFIED",
+   "sha256": "5e09760c5dfba15e5693c13d9cd49ddf0e833f3c44cd6001e191da8122e01950",
+   "byte_size": 219626,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "1ed77af21061bd91",
+   "key_ref": "6640a5b804c6fa58",
+   "state": "STORED_VERIFIED",
+   "sha256": "a643314ce67b1b99aca41dc9c776e17c1047f1515995cf13ca7fa14a32170721",
+   "byte_size": 406885,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "b621e093564726f3",
+   "key_ref": "c127edf293e71bc4",
+   "state": "STORED_VERIFIED",
+   "sha256": "1a230fbf61cdb2701e599d8841425b58a0988b696011882fd5452990dde029eb",
+   "byte_size": 418508,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "f8712249d1689e93",
+   "key_ref": "92c626e756c3fe9f",
+   "state": "STORED_VERIFIED",
+   "sha256": "8c8d42ab5592c565be100874ea4b6c4bbcb26d7c9876f3d4896e05baba9168c5",
+   "byte_size": 386217,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "daf3c4083d7e9e04",
+   "key_ref": "896eb633195ec381",
+   "state": "STORED_VERIFIED",
+   "sha256": "4b3bdd720e4c46f79eab4d9f787dade3937747814452e7d98cbafee580b62760",
+   "byte_size": 408652,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "da1abf4650156728",
+   "key_ref": "393a3a91348837ad",
+   "state": "STORED_VERIFIED",
+   "sha256": "5b5cb02715cfcddc7477144f1b279f6c12329d45e34d11f9536fdc349380cf6e",
+   "byte_size": 406113,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "99163071fa5ec849",
+   "key_ref": "4d7644edd1f0aec7",
+   "state": "STORED_VERIFIED",
+   "sha256": "e5e185dfce324ea521586b682ca8bf9f566d4125eaae929e8f688109c01a4a45",
+   "byte_size": 406842,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "171b62ff704d9088",
+   "key_ref": "cb65042d5efad568",
+   "state": "STORED_VERIFIED",
+   "sha256": "7b513772d97fccbdaf5aa6bca88eda23664f6b96c7f411ab8e81097d351e31f4",
+   "byte_size": 289918,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "ea519a9379771cd7",
+   "key_ref": "fef92d6d7ca8b9e6",
+   "state": "STORED_VERIFIED",
+   "sha256": "01e744dc17894f7a019bb9c9cc8f4a593d7cec35ce9627aa1bcc4eb8627bc665",
+   "byte_size": 387009,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "d0cb01264561b1f4",
+   "key_ref": "e3bdf2db11ab412c",
+   "state": "STORED_VERIFIED",
+   "sha256": "39b368a64207ad0b306016010f67d036924270495df924dc6bca92e2fcdb93b2",
+   "byte_size": 403415,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "3c338bbc78785332",
+   "key_ref": "696707cf382b4ba0",
+   "state": "STORED_VERIFIED",
+   "sha256": "7866e30a3eb915135c7fba4f1bf156fe771188c50a8f1c072025aab43902d30e",
+   "byte_size": 396684,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "76252e006a6f00f0",
+   "key_ref": "ea4cc74597f34f9f",
+   "state": "STORED_VERIFIED",
+   "sha256": "3215011593932743a22a413195f6949c7407f55bcb6c641771bc72e131e7ebee",
+   "byte_size": 409466,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "9863a63bb627f0bf",
+   "key_ref": "a8228ea1cbd78f59",
+   "state": "STORED_VERIFIED",
+   "sha256": "4de3f6b4be2587679c7b14d619011c369b2912bb2748e9228bf76f5acef63fc1",
+   "byte_size": 403277,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "70e28509f20949ed",
+   "key_ref": "4c94febeb6813306",
+   "state": "STORED_VERIFIED",
+   "sha256": "6541ebc8f67668ece7610fbce6c2925495fc6739bd1b5bc42ec5c6a40b5a4232",
+   "byte_size": 415778,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "0b20a24e3c9d1ade",
+   "key_ref": "ff9f476fa7ee964f",
+   "state": "STORED_VERIFIED",
+   "sha256": "d042bc237fdf0726ca609211565698b42c679e84ea00794cba6ac336e5e21d8b",
+   "byte_size": 388824,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "b2fec6762db9addf",
+   "key_ref": "097280324e2d7937",
+   "state": "STORED_VERIFIED",
+   "sha256": "a1b93d0abc504fe43552c1c77529b95fdf89a1049dd4ac310217fee55ce4e950",
+   "byte_size": 419627,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "2390f2d871378eb9",
+   "key_ref": "f37be81913fe35d6",
+   "state": "STORED_VERIFIED",
+   "sha256": "18f7a5b5475bb704f8f80c55d9abbd1b8fb893bfaed853a244830fe782b85965",
+   "byte_size": 399470,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "37868ed656692928",
+   "key_ref": "36628bd4901bc237",
+   "state": "STORED_VERIFIED",
+   "sha256": "7178eee7db6fc5e49950d6ff48931fac225fbbae063b4e3e5c1d6ba43b52ce6e",
+   "byte_size": 416472,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "ebd3cc94922ff710",
+   "key_ref": "cbb912151bbd6452",
+   "state": "STORED_VERIFIED",
+   "sha256": "8faba484359dec81ce8a9859b6b03a729e609cbd81327325bb25b60558f84197",
+   "byte_size": 410774,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "912885be1efb3eca",
+   "key_ref": "653bc8d57eecd1d9",
+   "state": "STORED_VERIFIED",
+   "sha256": "a759f763f62eb71dcd48db7a4c01279a056f9d6c29bc59ad4298c5b4fb96ca64",
+   "byte_size": 414767,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "a5cd311dd8442260",
+   "key_ref": "f978356e637d1e80",
+   "state": "STORED_VERIFIED",
+   "sha256": "810d979c31251ae18ea082156d8107a83af5b98766aafb6d2c1f36fd7d59c929",
+   "byte_size": 413236,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "9516fee378fb8558",
+   "key_ref": "c81f8eed21459352",
+   "state": "STORED_VERIFIED",
+   "sha256": "f900c33073cf35741b916318b72840af696f9ba65e42fd4c3daec3dd181ad286",
+   "byte_size": 690947,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "7a72566fe344c9cb",
+   "key_ref": "48fca88349aa91c4",
+   "state": "STORED_VERIFIED",
+   "sha256": "5c748ef4530b161e65a8d483ffc3fda7a39e7a49e94ea9611f07e932a69ba9fa",
+   "byte_size": 404708,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "52a8f6945e2d0ef3",
+   "key_ref": "1ea4bba253ee614f",
+   "state": "STORED_VERIFIED",
+   "sha256": "a70da1ff476156cf835a0785c7e97a5ec671910770f3f064bd5f9cc5813d95c6",
+   "byte_size": 407075,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "a7ab763c11c11d25",
+   "key_ref": "50e0df2b24aa7e7c",
+   "state": "STORED_VERIFIED",
+   "sha256": "b5c64b6344355c3e4cd0abd1356a4fec14550e385478db0cefb9f92257c3cf34",
+   "byte_size": 412922,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "155309a6733d1834",
+   "key_ref": "52b49f2526a362e6",
+   "state": "STORED_VERIFIED",
+   "sha256": "54d36398cdcf86c207924365172c6b839592216c0826f2c8f9901a99fc1091eb",
+   "byte_size": 407157,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "811e59eb1b3cd68f",
+   "key_ref": "1b505341ca6beecf",
+   "state": "STORED_VERIFIED",
+   "sha256": "a98303d2a81a2ab23d19c047d5cd28e24f941a5c763a61add19a80539fbaf004",
+   "byte_size": 405755,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "15539761f72d125c",
+   "key_ref": "b479caa8cfc80152",
+   "state": "STORED_VERIFIED",
+   "sha256": "9a3ea9bc2f993f099864af12355dac7b77f7eb5b5660b2c7bb822165cbb6d14d",
+   "byte_size": 413924,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "820d6132e80bb953",
+   "key_ref": "e3c5544c5b7e6a37",
+   "state": "STORED_VERIFIED",
+   "sha256": "99dae89a9c8f2b6951aff32be91eee4dc1c8b8887caacbb5475bab0caeb5f7b4",
+   "byte_size": 362221,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "e07cbb53d52e3b09",
+   "key_ref": "4b778a0d1e27e7ef",
+   "state": "STORED_VERIFIED",
+   "sha256": "03c6fd44dcc378fc7feeeab085c4daf3509ecccf40ef68d4aa359e3dc4bbc212",
+   "byte_size": 454685,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "e3fb6ff60348be16",
+   "key_ref": "ba235f862aed6c32",
+   "state": "STORED_VERIFIED",
+   "sha256": "3b47ed4b4779aed20ce4e97235ac471553131ced1863e1f7b0efcb3db61da9c4",
+   "byte_size": 236005,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "7e4b90387cc56943",
+   "key_ref": "5bdfa790b115a994",
+   "state": "STORED_VERIFIED",
+   "sha256": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+   "byte_size": 1015,
+   "content_type": "text/plain",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "8f40c10df8f115db",
+   "key_ref": "49ccd42440e933b9",
+   "state": "STORED_VERIFIED",
+   "sha256": "36bf2f5242d6faf4b4a7257eae5b6e7caafb249d75e3fabe4a7e5b1c7bb9e4ad",
+   "byte_size": 408049,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "078de466cb283b93",
+   "key_ref": "6696c0cce3f2c9bd",
+   "state": "STORED_VERIFIED",
+   "sha256": "c6cc8ae84920fefb06422e22a8b3d7c038fe0f431aa64fb5e7cbcbd8a17c5388",
+   "byte_size": 402116,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "89a806435aa09c26",
+   "key_ref": "a8e1b1fb018c7c31",
+   "state": "STORED_VERIFIED",
+   "sha256": "cb11f2f1cb3417fb27e55b85d2297f2b5cadde99d1ac9d71b665a1eb7a6d84d8",
+   "byte_size": 412496,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "a1e3d9786ea945fc",
+   "key_ref": "b280b2f2114c0485",
+   "state": "STORED_VERIFIED",
+   "sha256": "13fa4447dc076393a84269c350db4f09b218a7870e8de7c90a93b0f3258a96fa",
+   "byte_size": 417210,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "fe2ceb701c3b5829",
+   "key_ref": "28e7ce0ea78f9cc6",
+   "state": "STORED_VERIFIED",
+   "sha256": "341b45a37e210a9866635e222206f1db154151c63036bda2f76ca3bb97f77475",
+   "byte_size": 416019,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "3dbd06e6fb540ed5",
+   "key_ref": "d76e6ee03fd82fe5",
+   "state": "STORED_VERIFIED",
+   "sha256": "627ee78dbad240e74d0d65a034fc6b208c71865863b2ef8d8c0ee8d6152d4944",
+   "byte_size": 426720,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "7d0328dd3fda3aa7",
+   "key_ref": "33db2b910b404e18",
+   "state": "STORED_VERIFIED",
+   "sha256": "7cd5d21a7657011fa5d9633cb51252854ace24065eeb584ec6fcba49ceae4a91",
+   "byte_size": 398194,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "60908835bd1886cf",
+   "key_ref": "950d51441ebf5c65",
+   "state": "STORED_VERIFIED",
+   "sha256": "fa0ba17a0ebec871953af01e2b3d3e788e57d73bf5dc7af3309d7d4ccbd89ff5",
+   "byte_size": 417194,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "9b3a37c1015b71c6",
+   "key_ref": "a9a384dd731ebefe",
+   "state": "STORED_VERIFIED",
+   "sha256": "1ec0ecfee992a1a1e28efeebf4303458b21696ea42fb4a8d0280102b19def711",
+   "byte_size": 320242,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "00928b2b53f87972",
+   "key_ref": "1b863dc7fd8bfddc",
+   "state": "STORED_VERIFIED",
+   "sha256": "b976a9b9cbcb8abd53e511ae3efd8222cd66c8adabe138800ef30fac7b25dbb6",
+   "byte_size": 413180,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "3142fcac2a44dc11",
+   "key_ref": "c09649406d8a6d35",
+   "state": "STORED_VERIFIED",
+   "sha256": "3ce29d9978cad35b6a6a987e11e1aa4dcb150f4285e7db5181a61735c8d16ed0",
+   "byte_size": 416655,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "aacad11c168b08e2",
+   "key_ref": "c7544dca07efaa9c",
+   "state": "STORED_VERIFIED",
+   "sha256": "5bf03719bc8638f1979840386abf339b0f4f3585e8fa696625c1d92c0306829f",
+   "byte_size": 415145,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "c328419150cf67e3",
+   "key_ref": "71894db82e720d82",
+   "state": "STORED_VERIFIED",
+   "sha256": "8d8b3af32533a2104bbc967cb48a3c2017d3ab9cb6049772d16bc80447cc6c49",
+   "byte_size": 419260,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "3f8eefeffa8fa8a7",
+   "key_ref": "d3b9f8bbee8ee177",
+   "state": "STORED_VERIFIED",
+   "sha256": "0f40471047f55647da4918b26ba67f613750f0c42d2513245f2062f2d9405cd1",
+   "byte_size": 417628,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "dabd9e53eb72022e",
+   "key_ref": "ec38fded4c187131",
+   "state": "STORED_VERIFIED",
+   "sha256": "6df3897eaf983549de5140f2b83a0284806e04a547b69cacb95893eb8ed82ff0",
+   "byte_size": 408778,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "729da68c297fb3d5",
+   "key_ref": "15340ad71cd57551",
+   "state": "STORED_VERIFIED",
+   "sha256": "75107530b2e7616b6cbd0dbf8079950bbbec9072bc1be3448763e2c6298fb809",
+   "byte_size": 418610,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "abbc89dbe21f4cc7",
+   "key_ref": "ed39ef134340070b",
+   "state": "STORED_VERIFIED",
+   "sha256": "51567a09b6a3125e054f2944925290ee24297ae6e1b1d1e11bcf949692fb76ea",
+   "byte_size": 396142,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "08bf3d991c8d0deb",
+   "key_ref": "a3cabad31857d4a0",
+   "state": "STORED_VERIFIED",
+   "sha256": "35be770d7fcc2c24be910620199e7e273f818d0ed4984d7cb19d361d5d98a307",
+   "byte_size": 760948,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "491817abf08f724e",
+   "key_ref": "37f2e50f9a037748",
+   "state": "STORED_VERIFIED",
+   "sha256": "7dccbdb147e387a08c6e08043439a67795091355202ddd21ab7f93e944aa9922",
+   "byte_size": 365676,
+   "content_type": "image/jpeg",
+   "location": "LOCAL_VERIFIED_ONLY",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "local_originals_dir"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "def63b372bc99f81",
+   "key_ref": "8243e583f533de78",
+   "state": "STORED_VERIFIED",
+   "sha256": "47178ce6046540323b39f68216814f0be356449f0548080521370442468124f7",
+   "byte_size": 1121,
+   "content_type": "text/plain",
+   "location": "NO_VERIFIED_BYTES",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "present": false
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "02ea4e9887e9877a",
+   "key_ref": "44f054f5fecde647",
+   "state": "STORED_VERIFIED",
+   "sha256": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+   "byte_size": 1015,
+   "content_type": "text/plain",
+   "location": "CLOUD_AND_LOCAL_VERIFIED",
+   "cloud": {
+    "listed": true,
+    "fetch_status": 200,
+    "bytes_ok": true
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "repo_storage_cache"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "191b9c791c937119",
+   "key_ref": "1732efcc631dc7f0",
+   "state": "STORED_VERIFIED",
+   "sha256": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+   "byte_size": 1015,
+   "content_type": "text/plain",
+   "location": "CLOUD_AND_LOCAL_VERIFIED",
+   "cloud": {
+    "listed": true,
+    "fetch_status": 200,
+    "bytes_ok": true
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "repo_storage_cache"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "c139e3bfe86bab87",
+   "key_ref": "dc59b1380c78c828",
+   "state": "STORED_VERIFIED",
+   "sha256": "273222eef548dfbbd1d5cf45633bca28abd312c03c53f818be7226b8fb5b6777",
+   "byte_size": 1259,
+   "content_type": "text/plain",
+   "location": "CLOUD_AND_LOCAL_VERIFIED",
+   "cloud": {
+    "listed": true,
+    "fetch_status": 200,
+    "bytes_ok": true
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "repo_storage_cache"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "66e1984f10411e84",
+   "key_ref": "3c56b492386c62a1",
+   "state": "PENDING",
+   "sha256": "99dae89a9c8f2b6951aff32be91eee4dc1c8b8887caacbb5475bab0caeb5f7b4",
+   "byte_size": 362221,
+   "content_type": "image/jpeg",
+   "location": "NO_VERIFIED_BYTES",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "present": false
+   },
+   "asset_revision_ref_ok": false,
+   "revision_present": false
+  },
+  {
+   "ref": "581444059387df20",
+   "key_ref": "62f56dafcf4debc4",
+   "state": "STORED_VERIFIED",
+   "sha256": "3a1a7f565c8f57328da9350c3be2f75751d26876af6c0d39663ca5ac6b7e6651",
+   "byte_size": 260342,
+   "content_type": "image/jpeg",
+   "location": "CLOUD_AND_LOCAL_VERIFIED",
+   "cloud": {
+    "listed": true,
+    "fetch_status": 200,
+    "bytes_ok": true
+   },
+   "local": {
+    "bytes_ok": true,
+    "source": "repo_storage_cache"
+   },
+   "asset_revision_ref_ok": true,
+   "revision_present": true
+  },
+  {
+   "ref": "957694f9d7f038c8",
+   "key_ref": "4b26e043325da237",
+   "state": "PENDING",
+   "sha256": "99dae89a9c8f2b6951aff32be91eee4dc1c8b8887caacbb5475bab0caeb5f7b4",
+   "byte_size": 362221,
+   "content_type": "image/jpeg",
+   "location": "NO_VERIFIED_BYTES",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "present": false
+   },
+   "asset_revision_ref_ok": false,
+   "revision_present": false
+  },
+  {
+   "ref": "2a345b424243de43",
+   "key_ref": "86bb450e3f9a333d",
+   "state": "PENDING",
+   "sha256": "99dae89a9c8f2b6951aff32be91eee4dc1c8b8887caacbb5475bab0caeb5f7b4",
+   "byte_size": 362221,
+   "content_type": "image/jpeg",
+   "location": "NO_VERIFIED_BYTES",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "present": false
+   },
+   "asset_revision_ref_ok": false,
+   "revision_present": false
+  },
+  {
+   "ref": "388991ae5e4c6ece",
+   "key_ref": "c5eb0b353121055a",
+   "state": "PENDING",
+   "sha256": "99dae89a9c8f2b6951aff32be91eee4dc1c8b8887caacbb5475bab0caeb5f7b4",
+   "byte_size": 362221,
+   "content_type": "image/jpeg",
+   "location": "NO_VERIFIED_BYTES",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "present": false
+   },
+   "asset_revision_ref_ok": false,
+   "revision_present": false
+  },
+  {
+   "ref": "62beb89cc24a20a4",
+   "key_ref": "9f0eb20e50aa1718",
+   "state": "PENDING",
+   "sha256": "99dae89a9c8f2b6951aff32be91eee4dc1c8b8887caacbb5475bab0caeb5f7b4",
+   "byte_size": 362221,
+   "content_type": "image/jpeg",
+   "location": "NO_VERIFIED_BYTES",
+   "cloud": {
+    "listed": false
+   },
+   "local": {
+    "present": false
+   },
+   "asset_revision_ref_ok": false,
+   "revision_present": false
+  }
+ ],
+ "unregistered_candidates": [],
+ "published_media": [
+  {
+   "work_digest": "8e087fe852b49d2f",
+   "pointer": true,
+   "asset_digest": "73b29c3b7f5ffcf0",
+   "asset_found": true,
+   "asset_status": "verified",
+   "display_right": "allowed",
+   "original_digest": "820d6132e80bb953",
+   "owner_matches_work": true,
+   "project_matches_work": false
+  },
+  {
+   "work_digest": "05378c50610bdfbd",
+   "pointer": true,
+   "asset_digest": "73b29c3b7f5ffcf0",
+   "asset_found": true,
+   "asset_status": "verified",
+   "display_right": "allowed",
+   "original_digest": "820d6132e80bb953",
+   "owner_matches_work": true,
+   "project_matches_work": false
+  }
+ ],
+ "objects": [
+  {
+   "storage_key_digest": "2051ef5ba4ab60cc",
+   "meta_size": 1014,
+   "fetch_status": 200,
+   "fetched": 1014,
+   "fetched_sha256": "c27f34147536b1a232acc53a1c7b19bae93d38e91597ae0235799c69a17f47e2",
+   "meta_sha_present": false,
+   "created_at": "2026-12-09T13:33:02.126Z",
+   "version": "7cc3997b-fb1a-4faa-a680-1ec78d358e3f"
+  },
+  {
+   "storage_key_digest": "23acba566ea17835",
+   "meta_size": 846106,
+   "fetch_status": 200,
+   "fetched": 846106,
+   "fetched_sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+   "meta_sha_present": false,
+   "created_at": "2026-12-09T06:48:00.019Z",
+   "version": "a7767505-ba25-40e9-9e9d-dbde6fcabe17"
+  },
+  {
+   "storage_key_digest": "0961e3379e1411ec",
+   "meta_size": 846106,
+   "fetch_status": 200,
+   "fetched": 846106,
+   "fetched_sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+   "meta_sha_present": false,
+   "created_at": "2026-12-09T04:36:50.327Z",
+   "version": "bf6ac6fe-9f2d-4f1f-93a9-575693df7170"
+  },
+  {
+   "storage_key_digest": "6a36e61fa98435aa",
+   "meta_size": 63,
+   "fetch_status": 200,
+   "fetched": 63,
+   "fetched_sha256": "c34b186372cb530c4aec238a9f56611e5c74fee8c9ccf8a01e79efdc976b02c5",
+   "meta_sha_present": false,
+   "created_at": "2026-12-08T23:11:49.888Z",
+   "version": "5e32b48d-7a61-4671-a55f-6f45cecf467d"
+  },
+  {
+   "storage_key_digest": "09f30d20c0a73a69",
+   "meta_size": 846106,
+   "fetch_status": 200,
+   "fetched": 846106,
+   "fetched_sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+   "meta_sha_present": false,
+   "created_at": "2026-12-09T09:38:09.113Z",
+   "version": "6b091508-519f-410b-af72-12622c41808c"
+  },
+  {
+   "storage_key_digest": "44f054f5fecde647",
+   "meta_size": 1015,
+   "fetch_status": 200,
+   "fetched": 1015,
+   "fetched_sha256": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+   "meta_sha_present": false,
+   "created_at": "2026-12-09T14:08:01.867Z",
+   "version": "26aa3905-fb56-4e68-8414-c076941131e0"
+  },
+  {
+   "storage_key_digest": "1732efcc631dc7f0",
+   "meta_size": 1015,
+   "fetch_status": 200,
+   "fetched": 1015,
+   "fetched_sha256": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+   "meta_sha_present": false,
+   "created_at": "2026-12-22T07:13:57.795Z",
+   "version": "ff13be4a-f975-4f33-b9d9-e87138a0c56e"
+  },
+  {
+   "storage_key_digest": "dc59b1380c78c828",
+   "meta_size": 1259,
+   "fetch_status": 200,
+   "fetched": 1259,
+   "fetched_sha256": "273222eef548dfbbd1d5cf45633bca28abd312c03c53f818be7226b8fb5b6777",
+   "meta_sha_present": false,
+   "created_at": "2026-11-21T14:06:24.034Z",
+   "version": "6de910b3-b05f-4be6-ae06-588eef96bd76"
+  },
+  {
+   "storage_key_digest": "62f56dafcf4debc4",
+   "meta_size": 260342,
+   "fetch_status": 200,
+   "fetched": 260342,
+   "fetched_sha256": "3a1a7f565c8f57328da9350c3be2f75751d26876af6c0d39663ca5ac6b7e6651",
+   "meta_sha_present": false,
+   "created_at": "2026-11-19T23:45:38.804Z",
+   "version": "72d3a225-faba-4527-a436-9b95a61f7cd8"
+  }
+ ]
+}

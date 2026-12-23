@@ -1,0 +1,161 @@
+{
+ "schema": "mohen.stc06.batch03.original-backup-restore-drill.v1",
+ "performed_at": "2026-12-23T02:12:19.591Z",
+ "finished_at": "2026-12-23T02:12:42.201Z",
+ "snapshot": {
+  "name": "20261223T01521",
+  "label": "primary",
+  "ok": true,
+  "manifest_schema": "mohen.local-backup-manifest.v1",
+  "snapshot": "20261223T01521",
+  "database": {
+   "bytes": 1832318,
+   "sha256": "a53226b9a795ef7fef58c9cfb92f53a760d5a5292a8ea87af724dbf77d007edd"
+  },
+  "originals": {
+   "manifest_files": 90,
+   "verified_files": 90,
+   "bytes": 36283633,
+   "coverage": {
+    "registered_stored_verified": 92,
+    "covered_byte_identical": 90,
+    "absent_locally": 2,
+    "mismatch": 0,
+    "absent_sample": [
+     "ada2dd72-fb63-4fc2-bd8a-d2b92c899958/d57b9599-c629-41a7-9206-880f554bff9d.bin",
+     "b1ecefa4-3320-4932-94b4-e57e16a2779c/1cc126eb-7aac-42ce-b5d5-61c7a0d6ac53.bin"
+    ],
+    "note": "absent_locally 表示库内登记为已存储、但本机原件目录里没有该文件；这类原件字节当前不可恢复。"
+   },
+   "warnings": [
+    "ORIGINALS_ABSENT_LOCALLY=2"
+   ]
+  }
+ },
+ "alternate_volume_copy": {
+  "ok": true,
+  "label": "alternate_volume",
+  "manifest_schema": "mohen.local-backup-manifest.v1",
+  "snapshot": "20261223T01521",
+  "database": {
+   "bytes": 1832318,
+   "sha256": "a53226b9a795ef7fef58c9cfb92f53a760d5a5292a8ea87af724dbf77d007edd"
+  },
+  "originals": {
+   "manifest_files": 90,
+   "verified_files": 90,
+   "bytes": 36283633,
+   "coverage": {
+    "registered_stored_verified": 92,
+    "covered_byte_identical": 90,
+    "absent_locally": 2,
+    "mismatch": 0,
+    "absent_sample": [
+     "ada2dd72-fb63-4fc2-bd8a-d2b92c899958/d57b9599-c629-41a7-9206-880f554bff9d.bin",
+     "b1ecefa4-3320-4932-94b4-e57e16a2779c/1cc126eb-7aac-42ce-b5d5-61c7a0d6ac53.bin"
+    ],
+    "note": "absent_locally 表示库内登记为已存储、但本机原件目录里没有该文件；这类原件字节当前不可恢复。"
+   },
+   "warnings": [
+    "ORIGINALS_ABSENT_LOCALLY=2"
+   ]
+  },
+  "volume": "C:"
+ },
+ "database_restore": {
+  "dump_format": "pg_dump custom",
+  "dump_bytes": 1832318,
+  "dump_sha256": "a53226b9a795ef7fef58c9cfb92f53a760d5a5292a8ea87af724dbf77d007edd",
+  "restored_target": "local temporary database (dropped after drill)",
+  "exported_tables": 153,
+  "restored_tables": 153,
+  "missing": [],
+  "extra": [],
+  "mismatched": [],
+  "catalog": {
+   "prod": {
+    "columns": 1684,
+    "constraints": 772,
+    "functions": 123,
+    "indexes": 328,
+    "policies": 195,
+    "tables": 153,
+    "triggers": 59,
+    "views": 2
+   },
+   "drill": {
+    "columns": 1684,
+    "constraints": 772,
+    "functions": 123,
+    "indexes": 328,
+    "policies": 195,
+    "tables": 153,
+    "triggers": 59,
+    "views": 2
+   },
+   "diff": {}
+  },
+  "migration_ledger": {
+   "prod": {
+    "migrations": 64,
+    "latest": "20261223123000"
+   },
+   "drill": {
+    "migrations": 64,
+    "latest": "20261223123000"
+   },
+   "identical": true
+  }
+ },
+ "object_restore": {
+  "restored_files": 90,
+  "restored_hash_ok": 90,
+  "restored_bytes": 36283633,
+  "restored_private_originals_total": 98,
+  "restored_non_verified_rows": 6,
+  "restored_stored_verified_rows": 92,
+  "db_byte_identical_covered": 90,
+  "db_missing_bytes": 2,
+  "db_missing_key_refs": [
+   "698efd7ebcb5b644",
+   "8243e583f533de78"
+  ],
+  "asset_revision_ref_mismatches": 0,
+  "asset_revision_ref_mismatch_refs": [],
+  "cross_owner_public_media_refs": 0
+ },
+ "fail_closed_checks": {
+  "missing_original": "ORIGINAL_NOT_FOUND",
+  "corrupted_bytes": "ORIGINAL_INTEGRITY_FAILED",
+  "cross_owner_public_media_refs": 0,
+  "restored_db_not_attached_to_runtime": true,
+  "public_server_started": false,
+  "default_consumption_closed": true
+ },
+ "post_restore_defaults": {
+  "restored_db_is_isolated_temporary": true,
+  "runtime_attached": false,
+  "public_http_enabled": false,
+  "note": "Restore drill runs entirely on a temporary local DB and temporary objects directory; no production endpoint or consumer was pointed at restored data. Reopening consumption requires separate re-verification."
+ },
+ "limits": [
+  "Two STORED_VERIFIED original records have no bytes in local originals, backup cache, or cloud bucket; they are counted as absent and not recoverable by this snapshot.",
+  "Alternate-drive-letter copy verified bytes only; it is on a partition of the same physical disk when no second physical disk is present.",
+  "Does not prove Supabase managed PITR/Restore Point availability.",
+  "Does not prove in-place production recovery or reopen gates/consumers automatically."
+ ],
+ "verdict": "ORIGINAL_BACKUP_RESTORE_DRILL_PASS_WITH_LIMITATIONS",
+ "physical_disk_assessment": {
+  "observed_via": "Get-Disk/Get-Partition",
+  "disk_count": 1,
+  "disk_number": 0,
+  "model": "KXG50ZNV512G TOSHIBA",
+  "size_gb": 476.9,
+  "drive_letters_on_disk_0": [
+   "C:",
+   "D:"
+  ],
+  "off_physical_disk_copy_available": false,
+  "note": "C: copy is a different volume but on the same physical disk; not disk-loss protection."
+ }
+}

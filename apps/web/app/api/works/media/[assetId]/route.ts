@@ -26,26 +26,29 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ass
   if (!UUID.test(assetId)) return notFound();
   try {
     const works = await listWatchEligible();
-    const referenced = works.some((work) => {
+    const referencingWorkIds: string[] = [];
+    for (const work of works) {
       let content: WorkContent = {};
       try {
         content = readJsonColumn<WorkContent>(work.content, {});
       } catch {
-        return false;
+        continue;
       }
-      if (!Array.isArray(content.media)) return false;
-      return content.media.some((item) => {
+      if (!Array.isArray(content.media)) continue;
+      const referencesAsset = content.media.some((item) => {
         if (!item || typeof item !== "object") return false;
         return String((item as MediaRef).asset_id ?? "").toLowerCase() === assetId.toLowerCase();
       });
-    });
-    if (!referenced) return notFound();
+      if (referencesAsset && typeof work.work_id === "string") referencingWorkIds.push(work.work_id);
+    }
+    if (referencingWorkIds.length === 0) return notFound();
 
     const rows = await queryRows(
       `select a.content_sha256 as asset_sha256, a.status as asset_status,
           a.rights_by_action->>'display' as display_right,
           o.sha256 as original_sha256, o.byte_size, o.content_type,
-          o.state as original_state, o.storage_key
+          o.state as original_state, o.storage_key,
+          o.owner_user_id::text as original_owner, o.project_id::text as original_project
          from public.assets a
          join studio.private_originals o on o.original_id = a.original_id
         where a.asset_id = :'id'::uuid`,
@@ -58,6 +61,27 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ass
     if (row.asset_sha256 !== row.original_sha256) return notFound();
     const contentType = String(row.content_type ?? "");
     if (!IMAGE_TYPES.has(contentType)) return notFound();
+
+    // 异主拒绝：引用作品必须与原件归属同一 Owner；作品带 Project 时还须与原件 Project 相同。
+    const originalOwner = String(row.original_owner ?? "").toLowerCase();
+    const originalProject = row.original_project ? String(row.original_project).toLowerCase() : null;
+    if (!UUID.test(originalOwner)) return notFound();
+    let ownerBound = false;
+    for (const workId of referencingWorkIds) {
+      if (!UUID.test(workId)) continue;
+      const owners = await queryRows(
+        `select w.owner_user_id::text as owner_user_id, w.project_id::text as project_id
+           from publication.works w where w.work_id = :'wid'::uuid`,
+        { wid: workId }
+      );
+      const owner = owners[0];
+      if (!owner || String(owner.owner_user_id ?? "").toLowerCase() !== originalOwner) continue;
+      const workProject = owner.project_id ? String(owner.project_id).toLowerCase() : null;
+      if (workProject !== null && workProject !== originalProject) continue;
+      ownerBound = true;
+      break;
+    }
+    if (!ownerBound) return notFound();
 
     const storage = process.env.MOHEN_PRIVATE_ORIGINAL_LOCAL_FS === "true"
       ? createLocalPrivateOriginalStorage()

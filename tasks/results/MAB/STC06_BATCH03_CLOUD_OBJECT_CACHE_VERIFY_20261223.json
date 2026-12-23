@@ -1,0 +1,82 @@
+{
+ "schema": "mohen.stc06.batch03.cloud-object-cache.v1",
+ "observed_at": "2026-12-23T01:51:38.736Z",
+ "bucket": "mohen-private-originals",
+ "objects_listed": 9,
+ "objects_verified_and_cached": 9,
+ "cache_dir_digest": "50d669a949c0e42a",
+ "items": [
+  {
+   "key_ref": "2051ef5ba4ab60cc",
+   "original_ref": "dce27091368a0a1c",
+   "bytes": 1014,
+   "sha256": "c27f34147536b1a232acc53a1c7b19bae93d38e91597ae0235799c69a17f47e2",
+   "verified_against_db": true,
+   "cache_status": "written"
+  },
+  {
+   "key_ref": "23acba566ea17835",
+   "original_ref": "2781af9fd616d5cc",
+   "bytes": 846106,
+   "sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+   "verified_against_db": true,
+   "cache_status": "written"
+  },
+  {
+   "key_ref": "0961e3379e1411ec",
+   "original_ref": "e75fce110ac9bbba",
+   "bytes": 846106,
+   "sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+   "verified_against_db": true,
+   "cache_status": "written"
+  },
+  {
+   "key_ref": "6a36e61fa98435aa",
+   "original_ref": "f277ead1d26c61c2",
+   "bytes": 63,
+   "sha256": "c34b186372cb530c4aec238a9f56611e5c74fee8c9ccf8a01e79efdc976b02c5",
+   "verified_against_db": true,
+   "cache_status": "unchanged"
+  },
+  {
+   "key_ref": "09f30d20c0a73a69",
+   "original_ref": "23bff9586bdc4ec8",
+   "bytes": 846106,
+   "sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+   "verified_against_db": true,
+   "cache_status": "written"
+  },
+  {
+   "key_ref": "44f054f5fecde647",
+   "original_ref": "02ea4e9887e9877a",
+   "bytes": 1015,
+   "sha256": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+   "verified_against_db": true,
+   "cache_status": "written"
+  },
+  {
+   "key_ref": "1732efcc631dc7f0",
+   "original_ref": "191b9c791c937119",
+   "bytes": 1015,
+   "sha256": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+   "verified_against_db": true,
+   "cache_status": "written"
+  },
+  {
+   "key_ref": "dc59b1380c78c828",
+   "original_ref": "c139e3bfe86bab87",
+   "bytes": 1259,
+   "sha256": "273222eef548dfbbd1d5cf45633bca28abd312c03c53f818be7226b8fb5b6777",
+   "verified_against_db": true,
+   "cache_status": "unchanged"
+  },
+  {
+   "key_ref": "62f56dafcf4debc4",
+   "original_ref": "581444059387df20",
+   "bytes": 260342,
+   "sha256": "3a1a7f565c8f57328da9350c3be2f75751d26876af6c0d39663ca5ac6b7e6651",
+   "verified_against_db": true,
+   "cache_status": "unchanged"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "mohen.stc06.batch03.kno019.handoff.v1",
+ "generated_at": "2026-12-23T02:13:46.255Z",
+ "work_package": "WP-G7-04",
+ "capability_id": "KNO-019",
+ "scope": "B3 19.13-14 partial evidence: separate image version/original locator/depicted object/license; verify same-image different-crop and post-revocation proxy denial; handoff evidence to Batch-08 and Batch-16",
+ "production_readonly_facts": {
+  "observed_at": "2026-12-23T02:06:00.147Z",
+  "world_visual_objects": {
+   "total": 14,
+   "visual_type_counts": {
+    "today_photo": 14
+   },
+   "maturity_counts": {
+    "candidate": 14
+   },
+   "nonnull_subject_entity": 14,
+   "nonempty_space_scope": 0,
+   "nonempty_correspondence_claim": 14,
+   "claim_revisions_subject_kind_visual_object": 0,
+   "claim_revisions_total": 97,
+   "asset_ref_pattern": "local public path (apps/web/public/production-assets/*), not AssetRevision identity"
+  },
+  "public_assets": {
+   "total": 7,
+   "with_original_id": 1,
+   "distinct_originals": 1,
+   "with_page_locator": 7,
+   "license_distribution": {
+    "CC BY-SA 3.0": 4,
+    "CC BY-SA 4.0": 2,
+    "PD-old": 1
+   }
+  },
+  "studio_asset_revisions": {
+   "total": 147,
+   "with_rights_by_action": 147,
+   "original_material": 92
+  },
+  "private_originals": {
+   "total": 98,
+   "stored_verified": 92,
+   "stored_verified_with_recoverable_bytes": 90,
+   "stored_verified_without_verified_bytes": 2,
+   "pending": 6
+  },
+  "published_media_refs": [
+   {
+    "work_digest": "8e087fe852b49d2f",
+    "pointer": true,
+    "asset_digest": "73b29c3b7f5ffcf0",
+    "asset_found": true,
+    "asset_status": "verified",
+    "display_right": "allowed",
+    "original_digest": "820d6132e80bb953",
+    "owner_matches_work": true,
+    "project_matches_work": false
+   },
+   {
+    "work_digest": "05378c50610bdfbd",
+    "pointer": true,
+    "asset_digest": "73b29c3b7f5ffcf0",
+    "asset_found": true,
+    "asset_status": "verified",
+    "display_right": "allowed",
+    "original_digest": "820d6132e80bb953",
+    "owner_matches_work": true,
+    "project_matches_work": false
+   }
+  ],
+  "crop_or_derivative_schema": {
+   "present": false,
+   "note": "public.assets/studio.asset_revisions/world.visual_objects have no crop, parent_asset_ref or visual_object revision rows for visual crops in current production snapshot."
+  }
+ },
+ "proxy_boundary_evidence": {
+  "unit_test_file": "tests/unit/stc06-batch03-media-proxy.test.ts",
+  "isolated_tests_passed": 6,
+  "cases": [
+   "same-owner verified referenced original returns 200 with no-store/nosniff/CSP",
+   "display right revoked on next request returns 404 without byte read",
+   "missing object ORIGINAL_NOT_FOUND returns 404",
+   "corrupted/mismatched bytes ORIGINAL_INTEGRITY_FAILED returns 404",
+   "foreign owner/project reference returns 404 before byte read",
+   "same original crop/derivative hash mismatch or unreferenced variant returns 404"
+  ],
+  "production_http_probe": [
+   {
+    "target": "published media asset linked to local-only verified original",
+    "status": 404,
+    "headers": {
+     "cache-control": "no-store",
+     "x-content-type-options": "nosniff"
+    }
+   },
+   {
+    "target": "unknown UUID asset",
+    "status": 404
+   },
+   {
+    "target": "malformed asset id",
+    "status": 404
+   }
+  ],
+  "production_positive_media_not_available": "published asset original bytes are local-only (not in cloud bucket) and legacy G5 eligibility is not currently satisfied; proxy fails closed with 404"
+ },
+ "same_image_different_crop": {
+  "full_variant_derivative_storage_implemented": false,
+  "tested_behavior": "proxy binds asset content_sha256 to the original sha256 and rejects crop/derivative variants whose hash differs; each asset_id must be independently referenced and ownership-bound; no fallback to original bytes for another crop",
+  "status": "FAIL_CLOSED_PARTIAL"
+ },
+ "revocation": {
+  "tested_level": "isolated route test (re-reads listWatchEligible and display right every request; revocation immediately returns 404)",
+  "production_live_revocation_executed": false,
+  "reason": "No production data mutation performed in this batch; production write revocation verification belongs to authorized WATCH/media flows in Batch-16."
+ },
+ "limitations": [
+  "Full KNO-019 VisualObjectRevision, VisualCorrespondenceClaim, multi-modal locator schemas and license/rights-by-action separation are not implemented in production; world.visual_objects has 14 today_photo candidates and 0 visual_object claim revisions.",
+  "Current media route intentionally serves only the verified whole original bound to asset_id; crop/derivative assets require their own verified bytes and hashes, which are not currently registered.",
+  "Production live revoked-rights denial was not exercised with a production data mutation; isolated route test covers the code path."
+ ],
+ "handoffs": [
+  {
+   "to": "Batch-08",
+   "capability_focus": "works/revisions/media selection",
+   "effect": "Media selection remains HOLD per existing Batch-08 constraints; any selected media must pass asset hash/original/owner/project/rights checks; crop/derivative versions are not yet supported and must not be treated as the original."
+  },
+  {
+   "to": "Batch-16",
+   "capability_focus": "WATCH consumption and private media",
+   "effect": "Use /api/works/media/[assetId] fail-closed behavior: per-request eligibility, display right, STORED_VERIFIED, SHA equality, MIME whitelist, same owner/project; revoked/missing/wrong-byte/foreign/crop-mismatch all 404 with no-store/nosniff; no public URL or storage key exposure."
+  }
+ ],
+ "verdict": "KNO019_BATCH03_PARTIAL_PROXY_BOUNDARY_WITH_LIMITATIONS"
+}

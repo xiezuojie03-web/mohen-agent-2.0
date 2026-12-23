@@ -1,0 +1,149 @@
+{
+ "schema": "mohen.stc06.batch03.wp-g7-06.deploy-source-verification.v1",
+ "generated_at": "2026-12-23T01:45:34.251Z",
+ "work_package": "WP-G7-06",
+ "capability_ids": [],
+ "scope": "clean source package manifest, clean staging, dry-run plan match, controlled production deployment, deployment tree readback, alias rollback test, post-deploy reads, function tracing include verification",
+ "source_commit": "fe86351051a04e12ab2a18a73dbbd0a7efa68377",
+ "manifest": {
+  "file_count": 921,
+  "total_bytes": 53922066,
+  "digest": "196f4287dbd26e2bbe0beb64b7628b43600088597e87f42d4e4dacd7ce50cf42",
+  "allowlist": [
+   ".env.example",
+   ".vercelignore",
+   "AGENTS.md",
+   "package.json",
+   "pnpm-lock.yaml",
+   "pnpm-workspace.yaml",
+   "vercel.json",
+   "apps/web",
+   "packages",
+   "pipelines",
+   "tools",
+   "specs"
+  ],
+  "disallowed": 0,
+  "sensitive": 0,
+  "file_hashes_sha256_available_in_local_manifest": true
+ },
+ "staging_dry_run": {
+  "base_path_note": "dry run base path is local staging dir (not disclosed)",
+  "file_count": 921,
+  "total_size": 53922066,
+  "ignored_count": 0,
+  "planned_matches_manifest": true
+ },
+ "deployment": {
+  "deployment_id": "dpl_J2VoQj45VAHR928xZRnTHDNNVaFx",
+  "deployment_url": "mohen-agent-2-0-o5vbm6dd7-napoles1.vercel.app",
+  "ready_state": "READY",
+  "source": "cli",
+  "author_commit_meta": {
+   "githubCommitSha": "fe86351051a04e12ab2a18a73dbbd0a7efa68377",
+   "githubCommitRef": "main"
+  },
+  "tree": {
+   "total_files": 1314,
+   "mapping": "src_prefix",
+   "source_file_count": 921,
+   "build_output_count": 393,
+   "missing": [],
+   "extra": [],
+   "missing_count": 0,
+   "extra_count": 0,
+   "sensitive_hits": []
+  },
+  "aliases": {
+   "alias": "mohen-agent-2-0.vercel.app",
+   "bound": true,
+   "rows": [
+    {
+     "alias": "mohen-agent-2-0.vercel.app",
+     "deploymentId": "dpl_J2VoQj45VAHR928xZRnTHDNNVaFx"
+    }
+   ]
+  },
+  "checks": {
+   "ready": true,
+   "commit_matches": true,
+   "source_files_exact": true,
+   "sensitive_zero": true,
+   "alias_bound": true
+  },
+  "verdict": "DEPLOY_SOURCE_VERIFIED"
+ },
+ "rollback_test": {
+  "target_deployment_id": "dpl_4jcCdioYnuuxhNoHGmB9it2Czfbf",
+  "target_commit": "456ab7cc502a3611199d02c07b158138436863d1",
+  "alias_switched": true,
+  "alias_bound_to_target": true,
+  "checks": {
+   "ready": true,
+   "commit_matches": true,
+   "source_files_exact": true,
+   "sensitive_zero": true,
+   "alias_bound": true
+  },
+  "verdict": "DEPLOY_SOURCE_VERIFIED",
+  "restored_to": "dpl_J2VoQj45VAHR928xZRnTHDNNVaFx",
+  "restored_verified": true,
+  "http_reads_after_restore": {
+   "status": 200
+  }
+ },
+ "post_deploy_http_reads": [
+  {
+   "url": "https://mohen-agent-2-0.vercel.app/",
+   "status": 200
+  },
+  {
+   "url": "https://mohen-agent-2-0.vercel.app/login",
+   "status": 200
+  },
+  {
+   "url": "https://mohen-agent-2-0.vercel.app/admin",
+   "status": 200
+  },
+  {
+   "url": "https://mohen-agent-2-0-o5vbm6dd7-napoles1.vercel.app/",
+   "status": 200
+  }
+ ],
+ "function_tracing_includes": {
+  "schema": "mohen.deploy-function-tracing-check.v1",
+  "checked_at": "2026-12-23T01:45:33.830Z",
+  "tracing_root_matches_repo": true,
+  "routes_with_tracing_includes": [
+   "/api/admin/d00-authorizations",
+   "/api/admin/d00-authorizations/[id]/decision",
+   "/api/admin/d00-authorizations/[id]/events",
+   "/api/admin/d00-authorizations/[id]/revoke",
+   "/api/internal/gate-review",
+   "/api/internal/production-execute",
+   "/api/studio/research-tasks/*/production",
+   "/api/studio/research-tasks/[id]/production"
+  ],
+  "include_entry_count": 278,
+  "by_classification": {
+   "approved": 112,
+   "dependency": 166
+  },
+  "sensitive_hits": [],
+  "unexpected_entries": [],
+  "local_workspace_artifacts": [],
+  "local_external_artifacts": [],
+  "verdict": "FUNCTION_TRACING_INCLUDES_CLEAN",
+  "fix": "outputFileTracingIncludes now restricted to repository-approved roots; absolute/temp SQL paths and .mohen copies excluded"
+ },
+ "old_contaminated_package": {
+  "deployment_id": "dpl_5LYw6pbhmu7angjPXA6hkHcDDvjM",
+  "status": "HOLD_NOT_REUSED",
+  "reused": false
+ },
+ "limitations": [
+  "Function bundle binary contents are not downloadable via public Vercel API; function inputs verified through outputFileTracingIncludes and full deployment build-output tree path readback.",
+  "Public page HTTP 200 proves readability only, not credential validity or authorization.",
+  "Historical contaminated CLI deployment remains in deployment history and was not reused or promoted."
+ ]
+}
