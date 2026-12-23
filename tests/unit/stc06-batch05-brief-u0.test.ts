@@ -16,6 +16,8 @@ import {
   STRUCTURED_BRIEF_FIELD_KEYS,
   normalizeResearchBrief,
   researchBriefFingerprint,
+  briefMetaFromNormalized,
+  rawBriefFromForm,
   stableStringify,
   type NormalizedResearchBrief,
 } from "../../apps/web/lib/studio-research-brief";
@@ -466,5 +468,28 @@ describe("WP-G1-06 / STD-R14 任务续跑时的缺口关闭与重开",()=>{
       sql.includes("research_events")&&params.event==="research_gap_opened");
     expect(openedEvent).toBeTruthy();
     expect(JSON.parse(String(openedEvent![1].payload))).toMatchObject({event:"opened",actor:"research_resume"});
+  });
+
+  it("重开服务端 Brief（含非默认 topic）后表单草稿指纹与服务端一致，改约束即失效",()=>{
+    const server=normalizeResearchBrief({
+      question:"请仅依据本项目已保存的材料，说明金泽古桥与水网的关系，并标明哪些可证实、哪些仍待查证。",
+      topic:"jinze",objects:["万安桥","普济桥"],audience:"地方文史读者",output_form:"研究底稿",
+      spatial_scope:"金泽古镇",temporal_scope:"明清至近代",expression_goal:"区分可证实与待查证的判断",
+      acceptance_criteria:"每个判断都需要可复核的出处或明确标注未见来源",
+      comparison_dimensions:["建造年代","空间位置","与寺院的关系"],
+      constraints:{budget_ceiling:1,time_limit:"本次请求内",research_scope:"仅本项目已保存材料",external_processing:"local_only"},
+    },{resolvedTopic:"jinze"});
+    expect(server.ok).toBe(true);
+    if(!server.ok)return;
+    const meta=briefMetaFromNormalized(server.brief);
+    expect(meta.topic).toBe("jinze");
+    const rebuilt=normalizeResearchBrief(rawBriefFromForm(server.brief.question.value,meta));
+    expect(rebuilt.ok).toBe(true);
+    if(!rebuilt.ok)return;
+    expect(researchBriefFingerprint(rebuilt.brief)).toBe(researchBriefFingerprint(server.brief));
+    const changed=normalizeResearchBrief(rawBriefFromForm(server.brief.question.value,{...meta,budget_ceiling:"2"}));
+    expect(changed.ok).toBe(true);
+    if(!changed.ok)return;
+    expect(researchBriefFingerprint(changed.brief)).not.toBe(researchBriefFingerprint(server.brief));
   });
 });

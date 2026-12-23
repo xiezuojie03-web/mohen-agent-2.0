@@ -310,3 +310,83 @@ export const RESEARCH_CONSTRAINT_LABELS: Record<keyof ResearchConstraints, strin
   research_scope: "研究范围",
   external_processing: "外部处理限制",
 };
+
+/** Studio 表单字段与服务端 Brief 快照的双向映射（含 topic，确保重开后草稿指纹与服务端一致）。 */
+export type BriefMetaState = {
+  topic: string;
+  objects: string;
+  temporal_scope: string;
+  spatial_scope: string;
+  comparison_dimensions: string;
+  output_form: string;
+  audience: string;
+  expression_goal: string;
+  acceptance_criteria: string;
+  budget_ceiling: string;
+  time_limit: string;
+  research_scope: string;
+  external_processing: "allowed" | "local_only";
+};
+
+export const EMPTY_BRIEF_META: BriefMetaState = {
+  topic: "", objects: "", temporal_scope: "", spatial_scope: "", comparison_dimensions: "",
+  output_form: "", audience: "", expression_goal: "", acceptance_criteria: "",
+  budget_ceiling: "", time_limit: "", research_scope: "", external_processing: "allowed",
+};
+
+function briefListFromInput(text: string): string[] | undefined {
+  const items = text.split(/[,，、;；\n]+/).map((item) => item.trim()).filter(Boolean);
+  return items.length ? items : undefined;
+}
+
+function briefBudgetFromInput(text: string): number | undefined {
+  const trimmed = text.trim();
+  if (!trimmed) return undefined;
+  const value = Number(trimmed);
+  return Number.isFinite(value) ? value : Number.NaN;
+}
+
+/** 表单 → 结构化 Brief 原始输入（只搬用户输入；空字段保持缺省，不代填）。 */
+export function rawBriefFromForm(question: string, meta: BriefMetaState) {
+  return {
+    question,
+    topic: meta.topic || undefined,
+    objects: briefListFromInput(meta.objects),
+    temporal_scope: meta.temporal_scope,
+    spatial_scope: meta.spatial_scope,
+    comparison_dimensions: briefListFromInput(meta.comparison_dimensions),
+    output_form: meta.output_form,
+    audience: meta.audience,
+    expression_goal: meta.expression_goal,
+    acceptance_criteria: meta.acceptance_criteria,
+    constraints: {
+      budget_ceiling: briefBudgetFromInput(meta.budget_ceiling),
+      time_limit: meta.time_limit,
+      research_scope: meta.research_scope,
+      external_processing: meta.external_processing,
+    },
+  };
+}
+
+export function briefMetaFromNormalized(brief: NormalizedResearchBrief): BriefMetaState {
+  const list = (value: string | string[] | null): string => {
+    if (Array.isArray(value)) return value.join("、");
+    return value ?? "";
+  };
+  const constraints: ResearchConstraints = brief.constraints;
+  return {
+    topic: brief.topic.value,
+    objects: list(brief.fields.objects.value),
+    temporal_scope: brief.fields.temporal_scope.value ?? "",
+    spatial_scope: brief.fields.spatial_scope.value ?? "",
+    comparison_dimensions: list(brief.fields.comparison_dimensions.value),
+    output_form: brief.fields.output_form.value ?? "",
+    audience: brief.fields.audience.value ?? "",
+    expression_goal: brief.fields.expression_goal.value ?? "",
+    acceptance_criteria: brief.fields.acceptance_criteria.value ?? "",
+    budget_ceiling: constraints.budget_ceiling.value === null ? "" : String(constraints.budget_ceiling.value),
+    time_limit: constraints.time_limit.value ?? "",
+    research_scope: constraints.research_scope.value ?? "",
+    external_processing: constraints.external_processing.value,
+  };
+}
