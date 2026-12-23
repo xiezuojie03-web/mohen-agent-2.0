@@ -1,0 +1,134 @@
+{
+  "schema": "mohen.stc06.batch06.dynamic-d00-g2.prod-verify.v1",
+  "at": "2026-12-23T10:59:00Z",
+  "batch": "Batch-06",
+  "main_head": "ac2fdef2344913ea4c0841a23ba110becc9785ad",
+  "authority": [
+    "OWNER_WORKING_AGREEMENT.md §6 sustained deployment / Provider / RLS-GRANT authorization",
+    "STC-06 README.md §18 and #card-close",
+    "Batch-06.md 正式生产（05/06）",
+    "specs/data-production/MoHen_Data_Production_Protocol.md §10 item 2",
+    "tasks/implementation/MAB/progress.md 2026-12-23 云端独立服务部署访问权消障与源包构建回执"
+  ],
+  "independent_service_deployments": {
+    "mohen-d00-authority": {
+      "deployment": "dpl_9kTwBbw3tivgunnReSMa4wpG8URn",
+      "domain": "https://mohen-d00-authority.vercel.app",
+      "readiness": { "status": 200, "body": { "ok": true, "journal": "ready", "gateReader": "ready" } }
+    },
+    "mohen-gate-signer": {
+      "deployment": "dpl_HRHqmp8dcRvuNqx359LQ2PGm8Hk1",
+      "domain": "https://mohen-gate-signer.vercel.app",
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "service": "mohen-gate-signer",
+          "approved_run_count": 4,
+          "dynamic_run_scope": true,
+          "auto_sign_gates": ["G0", "G1", "G2", "G3", "G4", "G5"],
+          "signer_db_configured": true,
+          "session_secret_configured": true
+        }
+      }
+    }
+  },
+  "target": {
+    "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+    "root_task_id": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+    "original_id": "84f942a5-202c-49db-ac0b-b56678eef0ed",
+    "source_version_id": "e322afad-0c61-4174-bb1a-ee8347ab34e5",
+    "source_id": "504e6ec9-0c8e-4428-a64e-ceda0c22054b",
+    "page_number": 1,
+    "input_digest": "dfa9956382acbb683fa362476438f111458741b6f257f8f9ee8fab2254fb0a5e",
+    "registry_digest": "869dcaaf40c1cd70ef8324f702b196cd013214da3e2880749f1eeaf13910b597",
+    "hold_epoch": "d00-auth-20261121-b12"
+  },
+  "dynamic_authorization": {
+    "negative_without_renew": {
+      "status": 409,
+      "reason": "production_d00_execution_authorization_revoked",
+      "authorization_id": "566b0cb9-4865-405b-a64a-3ad94d4c8715",
+      "old_hold_run_untouched": "d7e37393-d1c8-433d-9efa-ff499a96a21a"
+    },
+    "renew": {
+      "status": 202,
+      "reason": "production_d00_execution_authorization_pending",
+      "authorization_id": "d4e39a2a-68b5-4876-b80c-0ba837509928",
+      "bound_run_id": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514"
+    },
+    "required_conditions": [
+      "user_engineering_authorization",
+      "M0_environment_and_bindings_verified",
+      "isolation_and_contract_tests_pass",
+      "no_formal_hold_bypass"
+    ],
+    "approve": { "status": 200, "valid_minutes": 120, "all_conditions_true": true },
+    "trigger": { "status": 200, "run_id": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514" },
+    "consumption": {
+      "status": "consumed",
+      "consumed_at": "2026-12-23 10:48:20.356998+00",
+      "journal_count_before": 8,
+      "journal_count_after": 9
+    },
+    "negative_retrigger_after_consumption": {
+      "status": 400,
+      "reason": "production_reservation_reconciliation_required",
+      "duplicate_run_created": false
+    }
+  },
+  "stage_handoff": {
+    "D00": { "status": "PASS", "gate": "G0", "audit_id": "5f03878f-df60-48d1-b5b8-4d884fd29f39", "decision_origin": "independent_gate", "current_valid": true, "checked_at": "2026-12-23T10:48:47.405514Z" },
+    "D01": { "status": "PASS", "gate": "G1", "audit_id": "5108835c-cb42-4a4f-948c-bb0e12eccb90", "decision_origin": "independent_gate", "current_valid": true, "checked_at": "2026-12-23T10:50:06.714433Z" },
+    "D02": { "status": "PASS", "gate": "G2", "audit_id": "ccf7fab0-49f4-445d-8d87-aef36a187d7e", "decision_origin": "independent_gate", "current_valid": true, "checked_at": "2026-12-23T10:58:21.237584Z" }
+  },
+  "d02_fail_closed_and_minimum_unblock": {
+    "first_attempt": { "disposition": "HOLD", "reason_code": "PRIVATE_D02_GENERATION_NOT_READY", "verification_error": "PRIVATE_D02_DELEGATION_SCOPE_INVALID", "provider_calls": 0 },
+    "delegation": {
+      "delegation_id": "f399d919-6dc8-4dbc-a03e-0223cfef4fd0",
+      "idempotency_key": "5fe03066-c56b-4589-ae52-cb1bf7176c8b",
+      "request_hash": "9f1e67013b1f41b8823ffd06d50647bf8224e3bad42fb902824cc0f2ce2fa67d",
+      "allowed_actions": ["d02_material_observation"],
+      "source_ids": ["504e6ec9-0c8e-4428-a64e-ceda0c22054b"],
+      "budget_limit_usd": 0.05,
+      "max_calls": 1,
+      "expires_at": "2026-12-30 10:52:49.138376+00",
+      "delegations_before": 31,
+      "delegations_after": 32,
+      "delegation_ids_sha256_before": "1d5ed1476e610fafcfd2f8c767c950a86ca6d6530b389c0385303aa1796570fd",
+      "delegation_ids_sha256_after": "8b7d24306d5460d3f96e253ee0ae2b02fc8ab072492915ebb2910d2cd92ab86a",
+      "precedent": "tasks/results/STC06_D02_PROVIDER_DELEGATION_20261209.sql"
+    },
+    "second_attempt": { "disposition": "HOLD", "reason_code": "PRIVATE_D02_GENERATION_NOT_READY", "verification_error": "TRANSFER_DENIED", "provider_calls": 0 },
+    "rights_decision": {
+      "source_id": "504e6ec9-0c8e-4428-a64e-ceda0c22054b",
+      "pinned_version_snapshot_unchanged": { "access_view": "allowed", "machine_read": "allowed", "retain": "allowed", "quote": "allowed" },
+      "evidence_sha256_before": "325c52b04f91ef3209b76fcb54b9ba2bfde751129efbb056849b1cdb6ad3caa4",
+      "external_processing_decision": { "decision": "allowed", "decided_by": "owner", "decided_at": "2026-12-23", "scope": "STC-06 Batch-06 QA run 7ce6a081 / D02 material observation / single call", "budget_cap_usd": 0.05, "delegation_id": "f399d919-6dc8-4dbc-a03e-0223cfef4fd0", "authority": "OWNER_WORKING_AGREEMENT §6", "precedent": "tasks/results/STC06_D02_PROVIDER_DELEGATION_20261209.sql" },
+      "effective_rights_after": { "access_view": "allowed", "machine_read": "allowed", "retain": "allowed", "quote": "allowed", "external_processing": "allowed" }
+    },
+    "final_attempt": { "disposition": "PASS", "gate": "G2", "audit_id": "ccf7fab0-49f4-445d-8d87-aef36a187d7e" }
+  },
+  "main_redeploy_for_delegation_env": {
+    "env_key": "MOHEN_PRIVATE_D02_DELEGATION_ID",
+    "env_target": ["production"],
+    "env_value": "f399d919-6dc8-4dbc-a03e-0223cfef4fd0",
+    "deployment": "dpl_AskK8SNyMeGQRCsAWCRRBfWG1ZN1",
+    "deployment_url": "https://mohen-agent-2-0-2spu18zs6-napoles1.vercel.app",
+    "alias": "mohen-agent-2-0.vercel.app",
+    "source_manifest_digest": "ab00eaec6f309cc9552505eb35dad86bde530bc72f8227f1b4e7bf5885c54fcd",
+    "source_file_count": 927,
+    "verdicts": ["DEPLOY_SOURCE_VERIFIED", "FUNCTION_TRACING_INCLUDES_CLEAN"],
+    "cjk_workaround_restored": 11
+  },
+  "inherited_negative_cases": {
+    "production_protocol_10_2": "2026-12-22 apply/reject/revoke/expire/renew positive and negative chain (progress.md:1678); 403 EXECUTION_DYNAMIC_TOKEN_REJECTED on old run d7e37393 as pre-deployment negative",
+    "batch06_wp_g1_05_g1_07": "STC06_BATCH06_PROD_VERIFY_20261223.json and STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json"
+  },
+  "limits": [
+    "D03—D05 / G3—G5 on run 7ce6a081 are downstream Batch-07/08 scope, not claimed here",
+    "Different-input second-project controlled recovery was not re-executed in this window; negative binding/scope/expiry/revocation/retry cases were verified on the exact main object and inherited from 2026-12-22 receipts",
+    "No Gate was self-signed, no old run or old budget was re-dispatched, no production public exposure change"
+  ],
+  "verdict": "BATCH06_DYNAMIC_D00_D02_G0_G2_PASS"
+}
