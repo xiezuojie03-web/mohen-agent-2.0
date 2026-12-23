@@ -1,0 +1,79 @@
+{
+ "schema": "mohen.stc06.batch04.deploy-source-verify.v1",
+ "generated_at": "2026-12-23T03:26:15.700Z",
+ "work_package": "Batch-04 (WP-G4-04 / WP-G4-05 / WP-G4-06)",
+ "source_commit": "1ed1e9b21517ba0653bfc77ae528fd0dc7798bc7",
+ "manifest": {
+  "source_commit": "1ed1e9b21517ba0653bfc77ae528fd0dc7798bc7",
+  "file_count": 922,
+  "total_bytes": 53927753,
+  "digest": "cc39ca3042021c3e6a93b0e315395b03511dbaae19075b894b508169a144b9a4",
+  "allowlist": [
+   ".env.example",
+   ".vercelignore",
+   "AGENTS.md",
+   "package.json",
+   "pnpm-lock.yaml",
+   "pnpm-workspace.yaml",
+   "vercel.json",
+   "apps/web",
+   "packages",
+   "pipelines",
+   "tools",
+   "specs"
+  ]
+ },
+ "deployment": {
+  "deployment_id": "dpl_GosDvJw2BQXGbDAt5XvkD76FZvxx",
+  "deployment_url": "mohen-agent-2-0-dsrhfy264-napoles1.vercel.app",
+  "ready_state": "READY",
+  "alias": "mohen-agent-2-0.vercel.app",
+  "alias_bound": true,
+  "commit_meta": {
+   "githubCommitSha": "1ed1e9b21517ba0653bfc77ae528fd0dc7798bc7",
+   "githubCommitRef": "main"
+  },
+  "tree": {
+   "total_files": 1315,
+   "mapping": "src_prefix",
+   "source_file_count": 922,
+   "build_output_count": 393,
+   "missing": [],
+   "extra": [],
+   "missing_count": 0,
+   "extra_count": 0,
+   "sensitive_hits": []
+  },
+  "checks": {
+   "ready": true,
+   "commit_matches": true,
+   "source_files_exact": true,
+   "sensitive_zero": true,
+   "alias_bound": true
+  },
+  "verdict": "DEPLOY_SOURCE_VERIFIED"
+ },
+ "function_tracing": {
+  "schema": "mohen.deploy-function-tracing-check.v1",
+  "checked_at": "2026-12-23T03:19:45.362Z",
+  "verdict": "FUNCTION_TRACING_INCLUDES_CLEAN",
+  "include_entry_count": 276,
+  "by_classification": {
+   "approved": 113,
+   "dependency": 163
+  },
+  "sensitive_hits": [],
+  "unexpected_entries": [],
+  "local_workspace_artifacts": 0,
+  "note": "check-deploy-tracing.mjs 的 APPROVED 补齐根 package.json 与 pnpm-workspace.yaml（与 next.config traceAllowedFiles 及部署源包 allowlist 一致）；仅工具检查脚本改动，未进入运行时代码。"
+ },
+ "prior_deploy_reference": {
+  "deployment_id": "dpl_8ihkGjgnYnrRVUrHPTFGRDbmzcpd",
+  "commit": "9fb4a406cb352aadeda80c36fbf79df5ac3e7c71",
+  "note": "同窗口首次 Batch-04 修复部署（搜索/通知）已被本次 1ed1e9b2 部署取代。"
+ },
+ "database": {
+  "migrations_added": 0,
+  "production_business_writes": 0
+ }
+}

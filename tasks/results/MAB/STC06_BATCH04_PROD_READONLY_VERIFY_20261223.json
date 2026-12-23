@@ -1,0 +1,267 @@
+{
+ "schema": "mohen.stc06.batch04.prod-readonly-verify.v1",
+ "generated_at": "2026-12-23T03:26:15.700Z",
+ "work_package": "WP-G4-06 (GL-005/GL-006/GL-007/GL-008/GL-009) + WP-G4-05 (GL-010)",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "captured_at": "2026-12-23T03:17:30.853Z",
+ "scope": "生产只读 HTTP 探针：公开作品/搜索、匿名拒绝、账户状态、通知分页与跨账号隔离；不写业务数据。",
+ "checks": {
+  "publicWorks": {
+   "status": 200,
+   "ok": true,
+   "keys": [
+    "ok",
+    "works"
+   ],
+   "count": 1,
+   "titles": [
+    {
+     "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+     "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+     "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。"
+    }
+   ]
+  },
+  "searchHit": {
+   "query": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。",
+   "status": 200,
+   "ok": true,
+   "degraded": true,
+   "worksCount": 1,
+   "works": [
+    {
+     "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+     "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+     "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。"
+    }
+   ],
+   "knowledgeCount": 0,
+   "cacheControl": "no-store"
+  },
+  "searchMiss": {
+   "status": 200,
+   "ok": true,
+   "degraded": true,
+   "worksCount": 0,
+   "knowledgeCount": 0
+  },
+  "searchEmptyQuery": {
+   "status": 400,
+   "reason": "query_required"
+  },
+  "anonymousNotifications": {
+   "status": 401,
+   "reason": "login_required",
+   "cacheControl": "private, no-store, max-age=0"
+  },
+  "anonymousAdminNavigation": {
+   "status": 401,
+   "reason": "login_required"
+  },
+  "login": {
+   "qa": {
+    "status": 200,
+    "ok": true,
+    "hasCookie": true,
+    "roles": [
+     "member",
+     "creator",
+     "operator",
+     "reviewer"
+    ]
+   },
+   "peer": {
+    "status": 200,
+    "ok": true,
+    "hasCookie": true,
+    "roles": [
+     "member",
+     "operator",
+     "reviewer"
+    ]
+   }
+  },
+  "sessionMe": {
+   "qa": {
+    "status": 200,
+    "authenticated": true,
+    "account_status": "active",
+    "roles": [
+     "member",
+     "creator",
+     "operator",
+     "reviewer"
+    ],
+    "product_level_present": false
+   },
+   "authMeQa": {
+    "status": 200,
+    "account_status": "active",
+    "roles": [
+     "member",
+     "creator",
+     "operator",
+     "reviewer"
+    ]
+   },
+   "peer": {
+    "status": 200,
+    "authenticated": true,
+    "account_status": "active",
+    "roles": [
+     "member",
+     "operator",
+     "reviewer"
+    ]
+   }
+  },
+  "adminNavigation": {
+   "qa": {
+    "status": 200,
+    "reason": null
+   },
+   "peer": {
+    "status": 200,
+    "ok": true,
+    "navCount": 5
+   }
+  },
+  "notifications": {
+   "qa": {
+    "status": 200,
+    "ok": true,
+    "count": 17,
+    "unread_count": 17,
+    "next_cursor": null,
+    "cacheControl": "private, no-store, max-age=0",
+    "ids": [
+     {
+      "id": "dfa4cd5b-bbe0-45b0-a854-9185457ee793",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "9a9822ec-4868-474a-9aac-5fc2ac5b9adc",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "4bd3d99f-1b15-43b1-8303-e6535d9ff628",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "e84daa3d-55c3-4acd-9cf3-8db51875cf8f",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "9681dd70-2f01-45d1-899a-5d9ef4c58e54",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "7cd3bc43-452b-4889-937c-381a3a25549f",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "e75d5155-c5e1-4a08-8f54-7d9eb9912e9c",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "2b4b0730-665a-42b7-a1d4-a73f897c50c7",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "02665ec8-8e0c-478e-8466-e8914d9d26e7",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "053cd267-d561-4309-890e-d8e595a31bd3",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "ad990b27-5b05-4b5e-bc06-fd55ca54c87a",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "9bf476eb-f591-4c70-8849-e5234656266e",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "83dbbc76-db5c-4a38-af9d-d9c21f8c89b2",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "51c8e426-0487-4d74-a791-15d5eac65e42",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "274d1a67-9ff6-410b-9c80-6b5672eadda2",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "9ef6f9f5-a708-40db-b87c-12af973641d0",
+      "title": "委托执行结果已返回",
+      "read": false
+     },
+     {
+      "id": "a3f1a1e3-2db1-4e8f-a47a-c33e695e5447",
+      "title": "委托执行结果已返回",
+      "read": false
+     }
+    ]
+   },
+   "peer": {
+    "status": 200,
+    "ok": true,
+    "count": 0,
+    "unread_count": 0,
+    "next_cursor": null,
+    "cacheControl": "private, no-store, max-age=0",
+    "ids": []
+   }
+  },
+  "notificationPagination": {
+   "pages": 17,
+   "seenCount": 17,
+   "duplicate": false,
+   "distinctIds": true,
+   "totalInFirstPage": 17
+  },
+  "crossAccountPatch": {
+   "status": 404,
+   "reason": "notification_not_found",
+   "qaUnreadBefore": 17,
+   "qaUnreadAfter": 17,
+   "qaFirstReadBefore": false,
+   "qaFirstReadAfter": false
+  },
+  "notificationValidation": {
+   "badLimit": {
+    "status": 400,
+    "reason": "invalid_limit"
+   },
+   "badCursor": {
+    "status": 400,
+    "reason": "invalid_cursor"
+   }
+  },
+  "searchAuthenticated": {
+   "status": 200,
+   "degraded": true,
+   "worksCount": 1,
+   "knowledgeCount": 0
+  }
+ }
+}

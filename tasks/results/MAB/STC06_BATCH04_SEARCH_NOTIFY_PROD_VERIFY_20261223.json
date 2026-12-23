@@ -1,0 +1,174 @@
+{
+ "schema": "mohen.stc06.batch04.search-notify-prod-verify.v1",
+ "generated_at": "2026-12-23T03:26:15.700Z",
+ "work_package": "WP-G4-06 (GL-005/GL-006/GL-007/GL-008/GL-009)",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "captured_at": {
+  "suite1": "2026-12-23T03:22:42.516Z",
+  "suite2": "2026-12-23T03:24:37.577Z"
+ },
+ "scope": "生产 Playwright Chromium：真实搜索命中/降级/空态/失败重试/8s 超时/保留查询词/结果链接 return，通知真实列表、cursor 续页、续页失败保留已加载项与面板内重试、首屏错误重试、401 提示、点击重新鉴权不发请求、QA→PEER 换号不串读。",
+ "suite1_intercepted_and_real": {
+  "searchRealHit": {
+   "error": "page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=\"dialog\"][aria-label=\"搜索面板\"]') to be visible\u001b[22m\n"
+  },
+  "searchErrorRetry": {
+   "attempts": 2,
+   "errorText": "搜索 搜索暂不可用，请重试。",
+   "showsErrorNot": true,
+   "queryKept": "可证实清单",
+   "afterRetryHasResult": true,
+   "afterRetryDegradedNotice": true,
+   "afterRetryText": "搜索 部分来源暂不可用，以下为已找到的结果。 作品 先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。"
+  },
+  "searchEmptyIntercepted": {
+   "intercepted": true,
+   "query": "测试空",
+   "status": 200,
+   "text": "搜索 没有找到匹配的作品或知识。",
+   "links": []
+  },
+  "searchTimeout": {
+   "intercepted": true,
+   "timeoutSeen": true,
+   "elapsedMs": 8233,
+   "textAtTimeout": "搜索 搜索暂不可用，请重试。",
+   "notShownAsEmpty": true
+  },
+  "notifyReal": {
+   "status": 200,
+   "itemCount": 17,
+   "hasUnreadHead": true,
+   "hasLoadMore": false,
+   "panelHead": "通知 · 17条未读全部已读 委托执行结果已返回 执行状态：ACCEPT_AS_CANDIDATE 标记已读 委托执行结果已返回 执行状态：ACCEPT_AS_CANDIDATE 标记已读 委托执行结果已返回 执行状态：ACCEPT_AS_CANDIDATE 标记已读 委托执行结果已返回 执行状态：ACCEPT_AS_",
+   "errors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ]
+  },
+  "notifyPagination": {
+   "intercepted": true,
+   "seenUrls": [
+    "",
+    "?cursor=CURSOR_P2",
+    "?cursor=CURSOR_P2"
+   ],
+   "page2Attempts": 2,
+   "before": {
+    "items": 0,
+    "loadMoreVisible": false,
+    "loadMoreText": "加载更多",
+    "titles": [
+     "第一页-1",
+     "第一页-2"
+    ]
+   },
+   "afterFail": {
+    "itemsStillVisible": 2,
+    "titlesStillVisible": [
+     "第一页-1",
+     "第一页-2"
+    ],
+    "hasInlineError": true,
+    "hasRetryButton": true,
+    "stillShowsWholeError": false,
+    "panelText": "通知 · 2条未读全部已读 第一页-1 探针载荷 标记已读 第一页-2 探针载荷 标记已读 加载更多通知失败。重试"
+   },
+   "afterRetry": {
+    "items": 3,
+    "titles": [
+     "第一页-1",
+     "第一页-2",
+     "第二页-3"
+    ],
+    "noMoreButton": true,
+    "panelText": "通知 · 2条未读全部已读 第一页-1 探针载荷 标记已读 第一页-2 探针载荷 标记已读 第二页-3 探针载荷 标记已读"
+   },
+   "dedupOk": true
+  },
+  "notifyFirstPageError": {
+   "intercepted": true,
+   "calls": 2,
+   "errorText": "通知 通知暂不可用。重试",
+   "isErrorNotEmpty": true,
+   "retrySucceeded": true
+  },
+  "notify401": {
+   "intercepted": true,
+   "panelText": "通知 请先登录后查看通知。",
+   "authRequired": true,
+   "noItems": true
+  },
+  "notifyReauthOnClick": {
+   "panelText": "通知 请先登录后查看通知。",
+   "authRequired": true,
+   "notifyRequestCount": 0,
+   "noStaleItems": true
+  },
+  "notifyAccountSwitch": {
+   "qaItems": 0,
+   "peerItems": 0,
+   "peerText": "通知 正在读取通知…",
+   "noStaleQaItems": true
+  }
+ },
+ "suite2_fixups": {
+  "searchRealHit": {
+   "status": 200,
+   "text": "搜索 部分来源暂不可用，以下为已找到的结果。 作品 先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。",
+   "links": [
+    {
+     "tag": "A",
+     "href": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&from=search&return=%2F",
+     "text": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。"
+    }
+   ],
+   "degradedNoticeShown": true,
+   "notEmptyNotice": true,
+   "hasWorkLink": true
+  },
+  "searchRealZero": {
+   "status": 200,
+   "text": "搜索 部分来源暂不可用，以下为已找到的结果。",
+   "degradedNoticeShown": true,
+   "notShownAsEmpty": true,
+   "resultLinks": 0
+  },
+  "searchEscapeFocus": {
+   "dialogOpen": false,
+   "activeLabel": "搜索"
+  },
+  "notifyPaginationHappy": {
+   "intercepted": true,
+   "calls": 2,
+   "first": {
+    "items": 2,
+    "titles": [
+     "第一页-1",
+     "第一页-2"
+    ],
+    "loadMoreVisible": true,
+    "loadMoreText": "加载更多"
+   },
+   "second": {
+    "items": 3,
+    "titles": [
+     "第一页-1",
+     "第一页-2",
+     "第二页-3"
+    ],
+    "noMoreButton": true,
+    "panelText": "通知 · 2条未读全部已读 第一页-1 探针载荷 标记已读 第一页-2 探针载荷 标记已读 第二页-3 探针载荷 标记已读"
+   },
+   "dedupOk": true
+  },
+  "notifyAccountSwitch": {
+   "qaItems": 17,
+   "qaHead": "通知 · 17条未读全部已读",
+   "peerItems": 0,
+   "peerText": "通知 暂无通知。",
+   "peerShowsEmpty": true,
+   "noStaleQaItems": true
+  }
+ },
+ "note": "suite1 中 searchRealHit、notifyPagination.before、notifyAccountSwitch 的异常为探针等待时序问题；suite2 以等待响应与可见态复测同一行为全部通过。GL-005 生产证据 HOLD 按 308 策略表维持，本次只读探针仅作补证不改判。"
+}

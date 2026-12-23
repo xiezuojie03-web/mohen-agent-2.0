@@ -1,0 +1,363 @@
+{
+ "schema": "mohen.stc06.batch04.host-prod-verify.v1",
+ "generated_at": "2026-12-23T03:26:15.700Z",
+ "work_package": "WP-G4-04 (GL-003/GL-017/XWK-012；MOH-001—020/AST-013/KNO-007 的 Batch-04 公共 Host/适配合同分项)",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "captured_at": "2026-12-23T03:21:09.592Z",
+ "scope": "生产 Playwright Chromium：六工作面唯一 Host/导航/移动底栏/印章计数、Live 面板接线、情境摘要、Studio 输入预览需确认且拒绝零写、其余五面诚实拒绝并保留输入、无 /api/mohen/* 请求、跨面单一 Host。",
+ "cross_surface_shell": {
+  "sequence": [
+   {
+    "hostCount": 1,
+    "navCount": 1,
+    "mobileNavCount": 1,
+    "sealCount": 1
+   },
+   {
+    "hostCount": 1,
+    "navCount": 1,
+    "mobileNavCount": 1,
+    "sealCount": 1
+   },
+   {
+    "hostCount": 1,
+    "navCount": 1,
+    "mobileNavCount": 1,
+    "sealCount": 1
+   }
+  ],
+  "singleHostEverywhere": true
+ },
+ "surfaces": {
+  "home": {
+   "path": "/",
+   "shell": {
+    "hostCount": 1,
+    "globalNavCount": 1,
+    "mobileNavCount": 1,
+    "sealCount": 1,
+    "hasSecondChat": 0,
+    "title": "让历史文化，流动起来。"
+   },
+   "panelShowsLiveRealTask": true,
+   "contextSummary": "当前页面情境 · 辅助上下文 首页 HOME 意图：auto_roaming 当前页面只补充局部工作情境，不替代墨痕的全局视野。",
+   "afterSubmit": {
+    "hasConfirmation": false,
+    "confirmationText": "",
+    "errorText": "当前工作面（首页 HOME）没有绑定本人的研究项目；请先到 Studio 选择或新建研究项目。墨痕不会猜测项目，也不会借用其他工作面的权限。",
+    "inputValue": "Batch-04 公共机制核验：请勿提交的探针请求"
+   },
+   "afterReject": null,
+   "studioWriteRequests": [],
+   "mohenApiRequests": [],
+   "errors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ]
+  },
+  "exp": {
+   "path": "/explore",
+   "shell": {
+    "hostCount": 1,
+    "globalNavCount": 1,
+    "mobileNavCount": 1,
+    "sealCount": 1,
+    "hasSecondChat": 0,
+    "title": "从具体问题出发，检索真实知识库"
+   },
+   "panelShowsLiveRealTask": true,
+   "contextSummary": "当前页面情境 · 辅助上下文 探索 EXP 当前页面只补充局部工作情境，不替代墨痕的全局视野。",
+   "afterSubmit": {
+    "hasConfirmation": false,
+    "confirmationText": "",
+    "errorText": "当前工作面（探索 EXP）没有绑定本人的研究项目；请先到 Studio 选择或新建研究项目。墨痕不会猜测项目，也不会借用其他工作面的权限。",
+    "inputValue": "Batch-04 公共机制核验：请勿提交的探针请求"
+   },
+   "afterReject": null,
+   "studioWriteRequests": [],
+   "mohenApiRequests": [],
+   "errors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ]
+  },
+  "studio": {
+   "path": "/studio",
+   "shell": {
+    "hostCount": 1,
+    "globalNavCount": 1,
+    "mobileNavCount": 1,
+    "sealCount": 1,
+    "hasSecondChat": 0,
+    "title": "让研究逐渐成为一件有依据的作品。"
+   },
+   "panelShowsLiveRealTask": true,
+   "contextSummary": "当前页面情境 · 辅助上下文 创作 Studio 意图：creation 当前页面只补充局部工作情境，不替代墨痕的全局视野。",
+   "afterSubmit": {
+    "hasConfirmation": true,
+    "confirmationText": "需要你确认 · 墨痕不会自动执行确认提交真实研究委托将就「Batch-04 公共机制核验：请勿提交的探针请求」提交一条真实研究任务；未经你确认不会发送或计费。影响范围：在 Studio 建立本次研究底稿（项目）并绑定为本人所有、调用既有 M5 研究任务与受控研究模型/检索（受预算与既有外发同意边界约束）、写入研究任务、事件与回执记录（不复用演示数据，不产生第二任务引擎）确认执行拒绝",
+    "errorText": "",
+    "inputValue": ""
+   },
+   "afterReject": {
+    "hasConfirmation": false,
+    "errorText": ""
+   },
+   "studioWriteRequests": [],
+   "mohenApiRequests": [],
+   "errors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ]
+  },
+  "watch": {
+   "path": "/watch",
+   "shell": {
+    "hostCount": 1,
+    "globalNavCount": 1,
+    "mobileNavCount": 1,
+    "sealCount": 1,
+    "hasSecondChat": 0,
+    "title": "在作品中，继续发现"
+   },
+   "panelShowsLiveRealTask": true,
+   "contextSummary": "当前页面情境 · 辅助上下文 观看 WATCH 意图：browsing_work 当前页面只补充局部工作情境，不替代墨痕的全局视野。",
+   "afterSubmit": {
+    "hasConfirmation": false,
+    "confirmationText": "",
+    "errorText": "当前工作面（观看 WATCH）没有绑定本人的研究项目；请先到 Studio 选择或新建研究项目。墨痕不会猜测项目，也不会借用其他工作面的权限。",
+    "inputValue": "Batch-04 公共机制核验：请勿提交的探针请求"
+   },
+   "afterReject": null,
+   "studioWriteRequests": [],
+   "mohenApiRequests": [],
+   "errors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ]
+  },
+  "personal": {
+   "path": "/personal",
+   "shell": {
+    "hostCount": 1,
+    "globalNavCount": 1,
+    "mobileNavCount": 1,
+    "sealCount": 1,
+    "hasSecondChat": 0,
+    "title": "个人空间"
+   },
+   "panelShowsLiveRealTask": true,
+   "contextSummary": "当前页面情境 · 辅助上下文 个人空间 Personal Space 意图：personal_overview 当前页面只补充局部工作情境，不替代墨痕的全局视野。",
+   "afterSubmit": {
+    "hasConfirmation": false,
+    "confirmationText": "",
+    "errorText": "当前工作面（个人空间 Personal Space）没有绑定本人的研究项目；请先到 Studio 选择或新建研究项目。墨痕不会猜测项目，也不会借用其他工作面的权限。",
+    "inputValue": "Batch-04 公共机制核验：请勿提交的探针请求"
+   },
+   "afterReject": null,
+   "studioWriteRequests": [],
+   "mohenApiRequests": [],
+   "errors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ]
+  },
+  "admin": {
+   "path": "/admin",
+   "shell": {
+    "hostCount": 1,
+    "globalNavCount": 1,
+    "mobileNavCount": 1,
+    "sealCount": 1,
+    "hasSecondChat": 0,
+    "title": "治理工作面"
+   },
+   "panelShowsLiveRealTask": true,
+   "contextSummary": "当前页面情境 · 辅助上下文 运营管理 Admin 意图：governance_overview 当前页面只补充局部工作情境，不替代墨痕的全局视野。",
+   "afterSubmit": {
+    "hasConfirmation": false,
+    "confirmationText": "",
+    "errorText": "当前工作面（运营管理 Admin）没有绑定本人的研究项目；请先到 Studio 选择或新建研究项目。墨痕不会猜测项目，也不会借用其他工作面的权限。",
+    "inputValue": "Batch-04 公共机制核验：请勿提交的探针请求"
+   },
+   "afterReject": null,
+   "studioWriteRequests": [],
+   "mohenApiRequests": [],
+   "errors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ]
+  }
+ },
+ "prior_real_delegation": {
+  "date": "2026-12-22",
+  "account": "QA stc06.qa@mohen.test",
+  "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+  "task_id": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+  "evidence": "progress.md 2026-12-22 STC-06 本地执行窗口（Host→Studio 自然语言委托：previewShown=true、未确认 POST=0、确认后 1 次 POST /api/studio/projects + 1 次 POST /api/studio/research-tasks、任务 WAITING_INPUT、Studio 跨面同步与原委托显示）。",
+  "code_relation": "live-task-store.ts / host-context.tsx / MohenHost.tsx / live-task.ts 自提交 bca8c75d 后未再改动（除本轮新增 user_state 映射，见 1ed1e9b2）；研究任务创建 Route 未改。"
+ },
+ "current_task_readonly": {
+  "at": "2026-12-23T03:18:33.821Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "task": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+  "checks": {
+   "login": {
+    "qa": {
+     "httpStatus": 200,
+     "ok": true
+    },
+    "peer": {
+     "httpStatus": 200,
+     "ok": true
+    }
+   },
+   "statusQa": {
+    "httpStatus": 200,
+    "cacheControl": "private, no-store",
+    "ok": true,
+    "responseKeys": [
+     "ok",
+     "task",
+     "receipts",
+     "next_allowed_actions",
+     "user_state"
+    ],
+    "taskId": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+    "taskStatus": "done",
+    "holdReason": null,
+    "taskKeys": [
+     "task_id",
+     "topic",
+     "prompt",
+     "status",
+     "checkpoint",
+     "created_at",
+     "updated_at"
+    ],
+    "nextAllowedActions": [
+     "return_anchor"
+    ],
+    "receiptsCount": 51,
+    "receiptsByKindStatus": {
+     "tool/reserved": 24,
+     "tool/settled": 6,
+     "checkpoint/settled": 1,
+     "tool/hold": 20
+    },
+    "settledCheckpoints": [
+     {
+      "status": "settled",
+      "hasRef": true
+     }
+    ],
+    "hasDecision": false,
+    "userState": null
+   },
+   "eventsQa": {
+    "httpStatus": 200,
+    "cacheControl": "private, no-store",
+    "ok": true,
+    "responseKeys": [
+     "ok",
+     "events"
+    ],
+    "eventsCount": 8,
+    "eventKeys": [
+     "id",
+     "stage",
+     "event",
+     "payload",
+     "created_at"
+    ],
+    "eventTypeSample": [
+     "task_created",
+     "brief_asset_saved",
+     "research_started",
+     "retrieved",
+     "research_done",
+     "production_d00_authorization_unavailable",
+     "production_cloud_dispatch_requested",
+     "production_cloud_result"
+    ],
+    "eventStages": [
+     "studio",
+     "studio",
+     "D04",
+     "D04",
+     "D04",
+     "D00",
+     "D00",
+     "D00"
+    ]
+   },
+   "status_peer": {
+    "httpStatus": 403,
+    "cacheControl": "private, no-store",
+    "ok": false,
+    "reason": "forbidden"
+   },
+   "events_peer": {
+    "httpStatus": 403,
+    "cacheControl": "public, max-age=0, must-revalidate",
+    "ok": false,
+    "reason": "forbidden"
+   },
+   "status_anon": {
+    "httpStatus": 401,
+    "cacheControl": "private, no-store, max-age=0",
+    "ok": false,
+    "reason": "login_required"
+   },
+   "events_anon": {
+    "httpStatus": 401,
+    "cacheControl": "private, no-store, max-age=0",
+    "ok": false,
+    "reason": "login_required"
+   }
+  }
+ },
+ "user_pause_stop_handling": {
+  "source_commit": "1ed1e9b21517ba0653bfc77ae528fd0dc7798bc7",
+  "change": "deriveLiveTaskView 读取 checkpoint.userState / status.user_state，STOPPED→TaskReceipt.state=STOPPED、PAUSED→WAITING_INPUT，并映射 user_paused/user_stopped 事件文案；刷新只 GET status/events，不调用暂停/停止/恢复/重建。",
+  "tests": "tests/unit/stc06-live-host-integration.test.ts 新增 3 项，文件共 22 项 PASS。",
+  "production_browser": "NOT_RUN（未对生产任务执行 pause/stop 写入；由单测与只读任务状态核验覆盖）。"
+ },
+ "limitations": [
+  "HOME/EXP/Admin/WATCH/Personal 五面尚无本人项目绑定 projectRef，Live 提交按规则诚实拒绝；按 README 顺序，五面业务接线由 Batch-05/09/10/13/14/16 各自负责，Batch-20 最终合验，不构成本卡阻断。",
+  "生产真实委托任务 0b287f41 当前 status=done、51 条回执（tool/reserved 24、tool/settled 6、tool/hold 20、checkpoint/settled 1）、8 条事件；事件含 production_d00_authorization_unavailable / production_cloud_dispatch_requested / production_cloud_result，D00 生产授权阻断属 Batch-06 既定范围，不在本卡改判。",
+  "用户主动暂停/停止在 Host 面板的展示仅经单测验证，未在生产浏览器做真实 PAUSED/STOPPED 写入复验（避免改写既有任务状态）；studio 页面既有 WP-G1-04 控件逻辑未改。"
+ ],
+ "restore_and_reconnect": {
+  "scope": "生产 Playwright Chromium：QA 登录 /studio → 以往研究档案重开项目 ca12b00c（真实任务 0b287f41 的回读）；断网/on-line 只读刷新；刷新页面后重开恢复。",
+  "first_open": {
+   "statusGets": 1,
+   "panelTitleAndState": "研究委托：请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。\nWAITING_INPUT\n\n任务 0b287f41-7d06-4702-9b52-4e896ad88ce6\n\n原委托已完成查找，但材料仍待核验：任务已暂停，等待前提条件满足。 材料状态：部分材料已被撤回或内容已变化。 可在 Studio 选择来源或补充原件后再读回结果。\n\n可执行动作：return_anchor",
+   "liveRegionText": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。\n研究委托：请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。\nWAITING_INPUT\n\n任务 0b287f41-7d06-4702-9b52-4e896ad88ce6\n\n原委托已完成查找，但材料仍待核验：任务已暂停，等待前提条件满足。 材料状态：部分材料已被撤回或内容已变化。 可在 Studio 选择来源或补充原件后再读回结果。\n\n可执行动作：return_anchor\n\n结果与回执 · 真实研究任务\nresearch_brief 07b75f4d-93ed-5a11-9194-d06f4135f905@a5cd76f9-b8e1-4f32-b1ba-f2eb91f7a2aa\n\n检查点：study_asset_receipts/829499e3-cd36-4f2a-8f94-f56bca342b00\n\n以上任务、事件与回执来自既有 M5 研究任务与真实服务；未确认、失败或未核实的结果不会标记为完成。",
+   "research_brief_ref_shown": true,
+   "checkpoint_ref_shown": true,
+   "next_allowed_action_shown": true
+  },
+  "offline_online": {
+   "afterOnlineStatusGets": [
+    {
+     "t": 1797996834622,
+     "method": "GET",
+     "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/status",
+     "status": 200
+    }
+   ],
+   "note": "首次脚本在并发 Studio 自身的请求中捕获到一条 401/500（Studio 页面同时调用 production/status），随后 diag 隔离测量 online 只触发一次 GET status 200；online 后状态刷新返回 200。",
+   "panelAfterOnlineSnippet": "墨痕 全局智能伙伴 · 全局视野优先 已接入 · M5 研究任务 等待输入 浮动 静音 自动提示 收起 面板宽度 400px 全局视野 · 第一优先级 我关注的是你在墨痕中的整体探索与创作脉络。跨工作面的主题联系、长期目标、 已形成的认识与仍待解决的问题，构成持续理解的主线。 当前页面情境 · 辅助上下文 创作 Studio 对象：project ca12b00c-34df-4b15-a650-7876d3af69fe、work_revision cf6d551a-100d-4806-a695-f714ff5a2645@cf6d551a-100d-4806-a695-f714ff5a2645 意图：creation 当前页面只补充局部工作情境，不替代墨痕的全局视野。 请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。 委托已受理并保存：请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。 研究底稿已保存为不可变资产。 研究任务",
+   "sameTaskStillShown": false
+  },
+  "refresh_restore_after_reload": {
+   "studioStatusResponses": [
+    200,
+    200
+   ],
+   "dialogVisibleAfterSeal": true,
+   "stateShown": "研究委托：请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。\nWAITING_INPUT\n\n任务 0b287f41-7d06-4702-9b52-4e896ad88ce6\n\n原委托已完成查找，但材料仍待核验：任务已暂停，等待前提条件满足。 材料状态：部分材料已被撤回或内容已变化。 可在 Studio 选择来源或补充原件后再读回结果。\n\n可执行动作：return_anchor",
+   "panelShowsCheckpointAndBrief": true,
+   "panelSnippet": "墨痕 全局智能伙伴 · 全局视野优先 已接入 · M5 研究任务 等待输入 浮动 静音 自动提示 收起 面板宽度 400px 全局视野 · 第一优先级 我关注的是你在墨痕中的整体探索与创作脉络。跨工作面的主题联系、长期目标、 已形成的认识与仍待解决的问题，构成持续理解的主线。 当前页面情境 · 辅助上下文 创作 Studio 对象：project ca12b00c-34df-4b15-a650-7876d3af69fe、work_revision cf6d551a-100d-4806-a695-f714ff5a2645@cf6d551a-100d-4806-a695-f714ff5a2645 意图：creation 当前页面只补充局部工作情境，不替代墨痕的全局视野。 请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。 研究委托：请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。 WAITING_INPUT 任务 0b287f41-7d06-4702-9b52-4e896ad88ce6 原委托已完成查找，但材料仍待核验：任务已暂停，等待前提条件满足。 材料状态：部分材料已被撤回或内容已变化。 可在 Studio 选择来源或"
+  },
+  "non_get_api_requests_during_probe": [
+   "POST /api/studio/research-read"
+  ],
+  "note": "POST /api/studio/research-read 为 Studio 回读项目材料的既有只读读取接口（非业务写入）；期间无 projects/research-tasks 创建、无 pause/stop/resume 调用。"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "mohen.stc06.batch04.local-verify.v1",
+ "generated_at": "2026-12-23T03:26:15.700Z",
+ "work_package": "Batch-04 本地工程验证",
+ "commits": [
+  "9fb4a406cb352aadeda80c36fbf79df5ac3e7c71",
+  "1ed1e9b21517ba0653bfc77ae528fd0dc7798bc7"
+ ],
+ "changes": [
+  "apps/web/lib/search-feedback.ts 新增 classifySearchResult（ok/empty/degraded），GlobalNav 搜索新增 8s AbortController 超时与 HTTP 失败提示保留查询词。",
+  "apps/web/lib/notification-pagination.ts 新增 resolveNotificationFailureState；GlobalNav 通知续页失败保留已加载项、内联“加载更多通知失败。重试”，各切换处重置 pageError。",
+  "apps/web/app/lib/mohen/live-task.ts：deriveLiveTaskView 读取 userState（STOPPED→STOPPED，PAUSED→WAITING_INPUT，文案说明不会自动重启），describeEvent 映射 user_paused/user_stopped。",
+  "scripts/check-deploy-tracing.mjs：APPROVED 增加根 package.json / pnpm-workspace.yaml，与 next.config traceAllowedFiles 及部署源包 allowlist 一致。"
+ ],
+ "unit_tests": {
+  "command": "pnpm test:unit",
+  "files_passed": null,
+  "files_total": null,
+  "tests_passed": null,
+  "tests_total": null,
+  "log_tail": [
+   "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m196 passed\u001b[39m\u001b[22m\u001b[90m (196)\u001b[39m",
+   "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1539 passed\u001b[39m\u001b[22m\u001b[90m (1539)\u001b[39m",
+   "\u001b[2m   Start at \u001b[22m 10:59:36",
+   "\u001b[2m   Duration \u001b[22m 61.75s\u001b[2m (transform 16.51s, setup 0ms, collect 74.45s, tests 105.42s, environment 149ms, prepare 94.48s)\u001b[22m"
+  ]
+ },
+ "typecheck": {
+  "command": "pnpm --filter @mohen/web typecheck",
+  "verdict": "PASS"
+ },
+ "targeted": {
+  "tests/unit/stc06-batch04-search-feedback.test.ts": "4 PASS",
+  "tests/unit/stc06-g4-notification-retry.test.ts": "9 PASS",
+  "tests/unit/stc06-live-host-integration.test.ts": "22 PASS"
+ }
+}

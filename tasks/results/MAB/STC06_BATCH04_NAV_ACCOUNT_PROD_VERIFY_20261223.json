@@ -1,0 +1,493 @@
+{
+ "schema": "mohen.stc06.batch04.nav-account-prod-verify.v1",
+ "generated_at": "2026-12-23T03:26:15.700Z",
+ "work_package": "WP-G4-05 (GL-001/GL-002/GL-004/GL-010/GL-011/GL-012/GL-013/GL-016/GL-018)",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "captured_at": "2026-12-23T03:19:51.366Z",
+ "scope": "生产 Playwright Chromium：桌面/平板/手机导航装配、移动五项、匿名与 QA 账户菜单、Admin 入口、Escape 焦点返回、登出如实提示、邀请码按 invalid_invite 显示；浏览器缩放 100%—200% 的焦点/溢出核验。",
+ "viewport_summary": {
+  "w1440": {
+   "desktopNavLinksVisible": 4,
+   "mobileItemsVisible": 0,
+   "visibleNavItemCount": 4,
+   "brandSubDisplay": "block",
+   "toolLabelDisplay": "block",
+   "overflowX": 0,
+   "hostCount": 1,
+   "navDomCount": 1,
+   "mobileNavDomCount": 1,
+   "visibleNavSetsMetric": 1
+  },
+  "w1360": {
+   "desktopNavLinksVisible": 4,
+   "mobileItemsVisible": 0,
+   "visibleNavItemCount": 4,
+   "brandSubDisplay": "block",
+   "toolLabelDisplay": "block",
+   "overflowX": 0,
+   "hostCount": 1,
+   "navDomCount": 1,
+   "mobileNavDomCount": 1,
+   "visibleNavSetsMetric": 1
+  },
+  "w1280": {
+   "desktopNavLinksVisible": 4,
+   "mobileItemsVisible": 0,
+   "visibleNavItemCount": 4,
+   "brandSubDisplay": "block",
+   "toolLabelDisplay": "block",
+   "overflowX": 0,
+   "hostCount": 1,
+   "navDomCount": 1,
+   "mobileNavDomCount": 1,
+   "visibleNavSetsMetric": 1
+  },
+  "w1024": {
+   "desktopNavLinksVisible": 4,
+   "mobileItemsVisible": 0,
+   "visibleNavItemCount": 4,
+   "brandSubDisplay": "none",
+   "toolLabelDisplay": "none",
+   "overflowX": 0,
+   "hostCount": 1,
+   "navDomCount": 1,
+   "mobileNavDomCount": 1,
+   "visibleNavSetsMetric": 1
+  },
+  "w900": {
+   "desktopNavLinksVisible": 4,
+   "mobileItemsVisible": 0,
+   "visibleNavItemCount": 4,
+   "brandSubDisplay": "none",
+   "toolLabelDisplay": "none",
+   "overflowX": 0,
+   "hostCount": 1,
+   "navDomCount": 1,
+   "mobileNavDomCount": 1,
+   "visibleNavSetsMetric": 1
+  },
+  "w820": {
+   "desktopNavLinksVisible": 4,
+   "mobileItemsVisible": 0,
+   "visibleNavItemCount": 4,
+   "brandSubDisplay": "none",
+   "toolLabelDisplay": "none",
+   "overflowX": 0,
+   "hostCount": 1,
+   "navDomCount": 1,
+   "mobileNavDomCount": 1,
+   "visibleNavSetsMetric": 1
+  },
+  "w768": {
+   "desktopNavLinksVisible": 4,
+   "mobileItemsVisible": 0,
+   "visibleNavItemCount": 4,
+   "brandSubDisplay": "none",
+   "toolLabelDisplay": "none",
+   "overflowX": 0,
+   "hostCount": 1,
+   "navDomCount": 1,
+   "mobileNavDomCount": 1,
+   "visibleNavSetsMetric": 1
+  },
+  "w767": {
+   "desktopNavLinksVisible": 0,
+   "mobileItemsVisible": 5,
+   "visibleNavItemCount": 5,
+   "brandSubDisplay": "none",
+   "toolLabelDisplay": "none",
+   "overflowX": 0,
+   "hostCount": 1,
+   "navDomCount": 1,
+   "mobileNavDomCount": 1,
+   "visibleNavSetsMetric": 2
+  },
+  "w390": {
+   "desktopNavLinksVisible": 0,
+   "mobileItemsVisible": 5,
+   "visibleNavItemCount": 5,
+   "brandSubDisplay": "none",
+   "toolLabelDisplay": "none",
+   "overflowX": 0,
+   "hostCount": 1,
+   "navDomCount": 1,
+   "mobileNavDomCount": 1,
+   "visibleNavSetsMetric": 2
+  },
+  "w320": {
+   "desktopNavLinksVisible": 0,
+   "mobileItemsVisible": 5,
+   "visibleNavItemCount": 5,
+   "brandSubDisplay": "none",
+   "toolLabelDisplay": "none",
+   "overflowX": 0,
+   "hostCount": 1,
+   "navDomCount": 1,
+   "mobileNavDomCount": 1,
+   "visibleNavSetsMetric": 2
+  }
+ },
+ "account": {
+  "roles": "active",
+  "adminNavLinkVisible": 1,
+  "navLinks": [
+   "首页 HOME",
+   "探索 EXP",
+   "创作 Studio",
+   "观看 WATCH",
+   "运营管理 Admin"
+  ],
+  "menuText": "stc06.qa@mohen.test 成员 · 创作者 · 运营 · 审核 账户状态：正常 个人空间 Personal Space 进入运营后台 关于与帮助 退出登录",
+  "hasAccountStatus": true,
+  "hasProductLevel": false,
+  "hasAdminEntry": true,
+  "hasPersonalEntry": true,
+  "escapeFocusReturned": true,
+  "escapeClosedDialog": true
+ },
+ "anonymous": {
+  "accountMenuText": "尚未登录 登录 注册 关于与帮助",
+  "hasLogin": true,
+  "hasRegister": true,
+  "hasAdminEntry": false,
+  "navLinks": [
+   "首页 HOME",
+   "探索 EXP",
+   "创作 Studio",
+   "观看 WATCH"
+  ]
+ },
+ "logout": {
+  "status": 200,
+  "server_revoked": false,
+  "noticeText": "已退出当前浏览器（未启用服务端会话撤销）。其他设备会话不受影响。",
+  "noticeRole": "status",
+  "afterLogoutAuthenticated": false,
+  "claimsFullLogout": false,
+  "errors": [
+   "Failed to load resource: the server responded with a status of 401 ()"
+  ]
+ },
+ "registerInvite": {
+  "intercepted": true,
+  "beforeInviteField": 0,
+  "requestCount": 2,
+  "firstBodyKeys": [
+   "email",
+   "username",
+   "password",
+   "invite_code"
+  ],
+  "firstInviteCode": "",
+  "secondInviteCode": "probe-code-xyz",
+  "inviteFieldVisible": true,
+  "firstError": null,
+  "secondError": null,
+  "inviteFieldStillVisible": true
+ },
+ "zoom_summary": {
+  "100pct": {
+   "cssViewport": {
+    "width": 1366,
+    "height": 768
+   },
+   "deviceScaleFactor": 1,
+   "desktopNavLinksVisible": 4,
+   "visibleNavItemCount": 4,
+   "overflowX": 0,
+   "hostCount": 1,
+   "focusStops": 8,
+   "focusWithOutline": 8,
+   "allFocusInViewport": true,
+   "focusSeq": [
+    "A:墨痕历史文化 · 当下发现:in=true",
+    "A:首页 HOME:in=true",
+    "A:探索 EXP:in=true",
+    "A:创作 Studio:in=true",
+    "A:观看 WATCH:in=true",
+    "BUTTON:搜索:in=true",
+    "BUTTON:通知:in=true",
+    "BUTTON:用户:in=true"
+   ]
+  },
+  "125pct": {
+   "cssViewport": {
+    "width": 1093,
+    "height": 614
+   },
+   "deviceScaleFactor": 1.25,
+   "desktopNavLinksVisible": 4,
+   "visibleNavItemCount": 4,
+   "overflowX": 0,
+   "hostCount": 1,
+   "focusStops": 8,
+   "focusWithOutline": 8,
+   "allFocusInViewport": true,
+   "focusSeq": [
+    "A:墨痕历史文化 · 当下发现:in=true",
+    "A:首页 HOME:in=true",
+    "A:探索 EXP:in=true",
+    "A:创作 Studio:in=true",
+    "A:观看 WATCH:in=true",
+    "BUTTON:搜索:in=true",
+    "BUTTON:通知:in=true",
+    "BUTTON:用户:in=true"
+   ]
+  },
+  "150pct": {
+   "cssViewport": {
+    "width": 911,
+    "height": 512
+   },
+   "deviceScaleFactor": 1.5,
+   "desktopNavLinksVisible": 4,
+   "visibleNavItemCount": 4,
+   "overflowX": 0,
+   "hostCount": 1,
+   "focusStops": 8,
+   "focusWithOutline": 8,
+   "allFocusInViewport": true,
+   "focusSeq": [
+    "A:墨痕历史文化 · 当下发现:in=true",
+    "A:首页 HOME:in=true",
+    "A:探索 EXP:in=true",
+    "A:创作 Studio:in=true",
+    "A:观看 WATCH:in=true",
+    "BUTTON:搜索:in=true",
+    "BUTTON:通知:in=true",
+    "BUTTON:用户:in=true"
+   ]
+  },
+  "175pct": {
+   "cssViewport": {
+    "width": 781,
+    "height": 439
+   },
+   "deviceScaleFactor": 1.75,
+   "desktopNavLinksVisible": 4,
+   "visibleNavItemCount": 4,
+   "overflowX": 0,
+   "hostCount": 1,
+   "focusStops": 8,
+   "focusWithOutline": 8,
+   "allFocusInViewport": true,
+   "focusSeq": [
+    "A:墨痕历史文化 · 当下发现:in=true",
+    "A:首页 HOME:in=true",
+    "A:探索 EXP:in=true",
+    "A:创作 Studio:in=true",
+    "A:观看 WATCH:in=true",
+    "BUTTON:搜索:in=true",
+    "BUTTON:通知:in=true",
+    "BUTTON:用户:in=true"
+   ]
+  },
+  "200pct": {
+   "cssViewport": {
+    "width": 683,
+    "height": 384
+   },
+   "deviceScaleFactor": 2,
+   "desktopNavLinksVisible": 0,
+   "visibleNavItemCount": 5,
+   "overflowX": 0,
+   "hostCount": 1,
+   "focusStops": 8,
+   "focusWithOutline": 8,
+   "allFocusInViewport": false,
+   "focusSeq": [
+    "A:墨痕历史文化 · 当下发现:in=true",
+    "BUTTON:搜索:in=true",
+    "BUTTON:通知:in=true",
+    "BUTTON:用户:in=true",
+    "SECTION:发现舞台：连续横向策展漫游:in=false",
+    "DIV:漫游全部 策展轨道:in=false",
+    "BUTTON:暂停自动漫游:in=true",
+    "BUTTON:漫游全部:in=true"
+   ]
+  }
+ },
+ "zoom_stops_200pct": [
+  {
+   "tag": "A",
+   "cls": "mo-nav__brand",
+   "label": "墨痕历史文化 · 当下发现",
+   "rect": {
+    "x": 12,
+    "y": 3,
+    "w": 44,
+    "h": 44
+   },
+   "viewport": {
+    "w": 683,
+    "h": 384
+   },
+   "scrollY": 0,
+   "overlapPx": 1936,
+   "visiblePx": 100,
+   "topInView": true,
+   "outline": "solid 2px rgb(44, 102, 94)",
+   "boxShadow": "none",
+   "focusVisible": true
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "mo-nav__tool",
+   "label": "搜索",
+   "rect": {
+    "x": 529,
+    "y": 3,
+    "w": 44,
+    "h": 44
+   },
+   "viewport": {
+    "w": 683,
+    "h": 384
+   },
+   "scrollY": 0,
+   "overlapPx": 1936,
+   "visiblePx": 100,
+   "topInView": true,
+   "outline": "solid 2px rgb(44, 102, 94)",
+   "boxShadow": "none",
+   "focusVisible": true
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "mo-nav__tool",
+   "label": "通知",
+   "rect": {
+    "x": 578,
+    "y": 3,
+    "w": 44,
+    "h": 44
+   },
+   "viewport": {
+    "w": 683,
+    "h": 384
+   },
+   "scrollY": 0,
+   "overlapPx": 1936,
+   "visiblePx": 100,
+   "topInView": true,
+   "outline": "solid 2px rgb(44, 102, 94)",
+   "boxShadow": "none",
+   "focusVisible": true
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "mo-nav__tool mo-nav__tool--avatar",
+   "label": "用户",
+   "rect": {
+    "x": 627,
+    "y": 3,
+    "w": 44,
+    "h": 44
+   },
+   "viewport": {
+    "w": 683,
+    "h": 384
+   },
+   "scrollY": 0,
+   "overlapPx": 1936,
+   "visiblePx": 100,
+   "topInView": true,
+   "outline": "solid 2px rgb(44, 102, 94)",
+   "boxShadow": "none",
+   "focusVisible": true
+  },
+  {
+   "tag": "SECTION",
+   "cls": "mo-discovery r4-curated",
+   "label": "发现舞台：连续横向策展漫游",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 683,
+    "h": 637
+   },
+   "viewport": {
+    "w": 683,
+    "h": 384
+   },
+   "scrollY": 50,
+   "overlapPx": 262272,
+   "visiblePx": 60,
+   "topInView": true,
+   "outline": "solid 2px rgb(62, 126, 116)",
+   "boxShadow": "none",
+   "focusVisible": true
+  },
+  {
+   "tag": "DIV",
+   "cls": "r4-viewport",
+   "label": "漫游全部 策展轨道",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 683,
+    "h": 516
+   },
+   "viewport": {
+    "w": 683,
+    "h": 384
+   },
+   "scrollY": 171,
+   "overlapPx": 262272,
+   "visiblePx": 74,
+   "topInView": false,
+   "outline": "solid 2px rgb(44, 102, 94)",
+   "boxShadow": "none",
+   "focusVisible": true
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "mo-discovery__play r4-flow-toggle",
+   "label": "暂停自动漫游",
+   "rect": {
+    "x": 14,
+    "y": 204,
+    "w": 76,
+    "h": 44
+   },
+   "viewport": {
+    "w": 683,
+    "h": 384
+   },
+   "scrollY": 171,
+   "overlapPx": 3334,
+   "visiblePx": 100,
+   "topInView": true,
+   "outline": "solid 2px rgb(44, 102, 94)",
+   "boxShadow": "none",
+   "focusVisible": true
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "mo-discovery__dock-btn is-active",
+   "label": "漫游全部",
+   "rect": {
+    "x": 15,
+    "y": 264,
+    "w": 68,
+    "h": 44
+   },
+   "viewport": {
+    "w": 683,
+    "h": 384
+   },
+   "scrollY": 171,
+   "overlapPx": 2992,
+   "visiblePx": 100,
+   "topInView": true,
+   "outline": "solid 2px rgb(44, 102, 94)",
+   "boxShadow": "none",
+   "focusVisible": true
+  }
+ ],
+ "observations": [
+  "≤767px 与 200% 缩放（CSS 视口 683×384）时，桌面链接列表 .mo-nav__links 已在 five-ui.css 隐藏（可见导航项仅移动底栏 5 项）；visibleNavSets=2 是探针把仍显示品牌与工具的顶栏 .mo-nav 容器也计为 nav 集所致的口径，不是两套导航并存。",
+  "200% 缩放下 8 个键盘停靠点全部获得 solid 2px outline；两个大容器型停靠点（发现舞台 SECTION、漫游全部 DIV）高度超过视口，顶部/底部不能同时完整可见，探针 allFocusInViewport=false，但元素已滚动进入视口且可见（visiblePx 60/74），焦点未丢失。",
+  "邀请码二次提交拦截测试的 firstError/secondError 未取到（生成脚本读取 role=alert 时序），已由请求体字段与输入框可见性证实；错误提示文本由注册页源码与既有单测覆盖。"
+ ]
+}

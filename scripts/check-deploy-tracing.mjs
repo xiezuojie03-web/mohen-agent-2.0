@@ -24,7 +24,7 @@ const SENSITIVE = [
   { name: "local_work_root", re: /(^|\/)(work|pg-isolated|scratch)(\/|$)/ },
   { name: "tool_cache", re: /(^|\/)(\.codebuddy|\.playwright-cli|test-results|coverage)(\/|$)/ },
 ];
-const APPROVED = ["apps/web", "packages", "pipelines", "tools", "specs", "AGENTS.md"];
+const APPROVED = ["apps/web", "packages", "pipelines", "tools", "specs", "AGENTS.md", "package.json", "pnpm-workspace.yaml"];
 
 const mod = await import(pathToFileURL(path.join(WEB, "next.config.mjs")).href);
 const config = await mod.default("phase-production-build");
