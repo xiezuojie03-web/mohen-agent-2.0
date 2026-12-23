@@ -39,7 +39,16 @@ export default async function configure(phase){
     }
     nextConfig.outputFileTracingIncludes["/api/internal/production-execute"].push("cloud-runner-dependencies/*.cjs");
   }
+  // WP-G7-06：只允许仓库内批准来源的追踪依赖进入函数包；nodeFileTrace 在本地工作区
+  // 可能命中绝对临时文件（系统 Temp 的 SQL 转储）或 .mohen 工作副本，必须剔除。
+  const traceAllowedRoots=["apps/","packages/","pipelines/","tools/","specs/","node_modules/"];
+  const traceAllowedFiles=new Set(["AGENTS.md","package.json","pnpm-workspace.yaml"]);
   const {fileList}=await nodeFileTrace([root+"pipelines/data-production/run.mjs",root+"apps/web/lib/studio/provider-dispatcher.ts"],{base:root,processCwd:root});
-  nextConfig.outputFileTracingIncludes["/api/internal/production-execute"].push(...Array.from(fileList,f=>"../../"+f));
+  const traceIncludes=Array.from(fileList).filter((file)=>{
+    const normalized=String(file).replaceAll("\\","/");
+    if(path.isAbsolute(file)||/^[A-Za-z]:\//.test(normalized)||normalized.split("/").includes(".."))return false;
+    return traceAllowedRoots.some(prefix=>normalized.startsWith(prefix))||traceAllowedFiles.has(normalized);
+  }).map((file)=>"../../"+String(file).replaceAll("\\","/"));
+  nextConfig.outputFileTracingIncludes["/api/internal/production-execute"].push(...traceIncludes);
   return nextConfig;
 }

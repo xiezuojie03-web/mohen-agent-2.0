@@ -52,6 +52,7 @@ const classified = normalized.map((item) => ({ ...item, classification: classify
 const sensitive = classified.filter((item) => item.classification.startsWith("sensitive:"));
 const unexpected = classified.filter((item) => item.classification === "unexpected");
 const localArtifacts = classified.filter((item) => item.classification === "local_workspace_artifact");
+const localExternal = classified.filter((item) => item.classification === "local_external_artifact");
 const summary = (item) => ({ route: item.route, entry: item.entry, resolved: item.resolved });
 const evidence = {
   schema: "mohen.deploy-function-tracing-check.v1",
@@ -67,7 +68,8 @@ const evidence = {
   sensitive_hits: sensitive.map(summary),
   unexpected_entries: unexpected.map(summary),
   local_workspace_artifacts: localArtifacts.map(summary),
-  verdict: sensitive.length === 0 && unexpected.length === 0 && path.resolve(config.outputFileTracingRoot ?? "") === ROOT
+  local_external_artifacts: localExternal.map(summary),
+  verdict: sensitive.length === 0 && unexpected.length === 0 && localArtifacts.length === 0 && localExternal.length === 0 && path.resolve(config.outputFileTracingRoot ?? "") === ROOT
     ? "FUNCTION_TRACING_INCLUDES_CLEAN"
     : "FUNCTION_TRACING_INCLUDES_MISMATCH",
 };
