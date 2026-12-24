@@ -183,6 +183,12 @@ export function derivePerspectiveFeed(
 /** HOME 发现 Feed 对外四态 + 内部 HOLD。 */
 export type HomeFeedStatus = "READY" | "SPARSE" | "EMPTY" | "HOLD" | "ERROR";
 
+/** EMPTY 原因码（B3 §11.3.4）：区分无可用 G5 摘要、摘要可读但无完整逐卡输入、无当前合格卡。 */
+export type HomeTopicEmptyReason =
+  | "NO_G5_SUMMARY"
+  | "SUMMARY_WITHOUT_QUALIFIED_CARD_INPUT"
+  | "NO_QUALIFIED_CARDS";
+
 /** 单专题读取状态明细：保留 topic 身份，不串味。 */
 export interface HomeTopicFeedState {
   topicKey: string;
@@ -191,6 +197,8 @@ export interface HomeTopicFeedState {
   summaryAvailable: boolean;
   /** 当前可证明的完整合格卡数量。 */
   qualifiedCardCount: number;
+  /** 仅 EMPTY 状态附带原因码；READY/ERROR/HOLD 不伪装成 EMPTY 原因。 */
+  emptyReason?: HomeTopicEmptyReason;
 }
 
 /**
@@ -207,6 +215,12 @@ export function countQualifiedCards(_summary: ProductionRelationSummary): number
 /** 单专题状态：只有可证明的完整合格卡才可能进入 READY；否则诚实 EMPTY。 */
 export function classifyTopicStatus(summary: ProductionRelationSummary): HomeFeedStatus {
   return countQualifiedCards(summary) > 0 ? "READY" : "EMPTY";
+}
+
+/** EMPTY 原因码：无可用 G5 摘要 vs 摘要可读但缺逐卡 typed ref@revision/来源/证据/权利字段。 */
+export function topicEmptyReason(summary: ProductionRelationSummary): HomeTopicEmptyReason | undefined {
+  if (classifyTopicStatus(summary) !== "EMPTY") return undefined;
+  return summary.available ? "SUMMARY_WITHOUT_QUALIFIED_CARD_INPUT" : "NO_G5_SUMMARY";
 }
 
 /**

@@ -5,6 +5,7 @@
 // 本模块是纯函数，不访问 fetch/API/Supabase/Storage/Provider。
 
 import type { TypedRefV1 } from "../app/lib/mohen/types";
+import { buildWatchHref } from "./watch-entry";
 import {
   HOME_DEMO_ALL_ORDER,
   HOME_DEMO_ITEMS,
@@ -94,4 +95,99 @@ export function demoCardsForPerspective(
 ): HomeCardViewModel[] {
   if (perspectiveKey === "roam-all") return cards;
   return cards.filter((c) => c.perspectiveKey === perspectiveKey);
+}
+
+// ---- STC-06 Batch-13 HOM-010：公开作品独立 PublishedWorkCardViewModel ----
+// 策略表准入：仅映射 listWatchEligible() 最小公开元数据（work_id/revision_id/title/
+// description/revision_no/published_at/source_schema）为独立模型与精确 WorkRef；
+// 绝不混入 HomeCardViewModel，绝不携带 content、studio_beats、媒资或内部审计字段。
+
+export interface PublishedWorkRef {
+  work_id: string;
+  revision_id: string;
+}
+
+export interface PublishedWorkCardViewModel {
+  /** 稳定卡片 ID：由精确 work_id + revision_id 派生，不用数组下标。 */
+  cardId: string;
+  kind: "published_work";
+  workRef: PublishedWorkRef;
+  title: string;
+  description: string;
+  revision_no: string;
+  published_at: string;
+  source_schema: string;
+}
+
+export function publishedWorkCardId(workId: string, revisionId: string): string {
+  return `published-work:${workId.toLowerCase()}@${revisionId.toLowerCase()}`;
+}
+
+/** 单件合格公开作品 → 最小元数据卡；身份或标题缺失时返回 null，不补造。 */
+export function projectPublishedWorkCard(input: {
+  work_id?: unknown;
+  revision_id?: unknown;
+  title?: unknown;
+  description?: unknown;
+  revision_no?: unknown;
+  published_at?: unknown;
+  source_schema?: unknown;
+}): PublishedWorkCardViewModel | null {
+  if (!input || typeof input !== "object") return null;
+  if (typeof input.work_id !== "string" || input.work_id.trim().length === 0) return null;
+  if (typeof input.revision_id !== "string" || input.revision_id.trim().length === 0) return null;
+  if (typeof input.title !== "string" || input.title.trim().length === 0) return null;
+  const workId = input.work_id.toLowerCase();
+  const revisionId = input.revision_id.toLowerCase();
+  return {
+    cardId: publishedWorkCardId(workId, revisionId),
+    kind: "published_work",
+    workRef: { work_id: workId, revision_id: revisionId },
+    title: input.title,
+    description: typeof input.description === "string" ? input.description : "",
+    revision_no: input.revision_no == null ? "" : String(input.revision_no),
+    published_at: typeof input.published_at === "string" ? input.published_at : "",
+    source_schema:
+      typeof input.source_schema === "string" && input.source_schema.length > 0
+        ? input.source_schema
+        : "publication",
+  };
+}
+
+/**
+ * 批量映射：逐件过滤身份不完整项（混合失效只剔除失效件），按 cardId 去重，
+ * 严格保留输入顺序（listWatchEligible 源自 published_at DESC SQL，不新增排序）。
+ */
+export function projectPublishedWorkCards(works: readonly unknown[]): PublishedWorkCardViewModel[] {
+  const out: PublishedWorkCardViewModel[] = [];
+  const seen = new Set<string>();
+  for (const item of works) {
+    const card = item && typeof item === "object"
+      ? projectPublishedWorkCard(item as Record<string, unknown>)
+      : null;
+    if (card && !seen.has(card.cardId)) {
+      seen.add(card.cardId);
+      out.push(card);
+    }
+  }
+  return out;
+}
+
+/**
+ * HOM-010 源端最小观看入口：仅传精确 work/revision、from=home 与同源 HOME 返回锚点。
+ * 目标端每次进入仍经 listWatchEligible 重验；完整 C-02 ContextEnvelope/返回恢复归 Batch-18。
+ */
+export function publishedWorkWatchHref(
+  card: PublishedWorkCardViewModel,
+  perspectiveKey: string,
+  phase: number,
+): string {
+  const returnParams = new URLSearchParams();
+  returnParams.set("return", perspectiveKey);
+  returnParams.set("focus", card.cardId);
+  returnParams.set("phase", phase.toFixed(4));
+  return buildWatchHref(
+    { work_id: card.workRef.work_id, revision_id: card.workRef.revision_id },
+    { from: "home", returnAnchor: `/?${returnParams.toString()}` },
+  );
 }

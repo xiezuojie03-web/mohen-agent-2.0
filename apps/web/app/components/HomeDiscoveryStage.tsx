@@ -10,11 +10,17 @@ import {
 import {
   buildDemoHomeCards,
   demoCardsForPerspective,
+  publishedWorkWatchHref,
   type HomeCardViewModel,
+  type PublishedWorkCardViewModel,
 } from "../../lib/home-card";
 import { HOME_DEMO_DISCLAIMER } from "../../lib/home-demo-fixtures";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
-import { readHomeDiscoveryFeedAction } from "../actions/home-feed";
+import {
+  readHomeDiscoveryFeedAction,
+  type HomePublishedWorksStatus,
+} from "../actions/home-feed";
+import type { TypedRefV1 } from "../lib/mohen/types";
 import { buildWatchHref } from "../../lib/watch-entry";
 import { linkForHomeSubject } from "../lib/watch/watch-demo-links";
 import {
@@ -134,6 +140,10 @@ export default function HomeDiscoveryStage({
   const [liveStatus, setLiveStatus] = useState<"ready" | "sparse" | "empty" | "hold" | "error">("empty");
   const [demoCards] = useState<HomeCardViewModel[]>(() => buildDemoHomeCards());
   const [liveCards, setLiveCards] = useState<HomeCardViewModel[]>([]);
+  // HOM-010：公开作品卡独立于知识对象 liveCards 存放与渲染，绝不混入同一卡片真源。
+  const [livePublishedWorks, setLivePublishedWorks] = useState<PublishedWorkCardViewModel[]>([]);
+  const [publishedWorksStatus, setPublishedWorksStatus] = useState<HomePublishedWorksStatus | "loading">("loading");
+  const [liveFeedSettled, setLiveFeedSettled] = useState(false);
 
   const validInitial =
     initialPerspective && PERSPECTIVES.some((p) => p.key === initialPerspective)
@@ -168,11 +178,12 @@ export default function HomeDiscoveryStage({
   const lastProgrammaticScrollAtRef = useRef(0);
   const lastFocusCardRef = useRef<HTMLElement | null>(null);
 
-  // 数据模式判定 + Live 读取（仅 Live 模式调用服务端 G5 读模型）。
+  // 数据模式判定 + Live 读取（仅 Live 模式调用服务端 G5 读模型与 listWatchEligible 投影）。
   useEffect(() => {
     let cancelled = false;
     if (isDemoMode()) {
       setDataMode("DEMO");
+      setLiveFeedSettled(true);
       return () => {
         cancelled = true;
       };
@@ -181,14 +192,25 @@ export default function HomeDiscoveryStage({
     readHomeDiscoveryFeedAction()
       .then((feed) => {
         if (cancelled) return;
-        // 当前 G5 无合格逐卡 typed ref，Live 卡片恒为空（诚实空态，不伪造）。
+        // G5 知识专题无逐卡 typed ref@revision/来源/证据/权利字段时 Live 知识卡仍为空（诚实空态，不伪造）。
         // 但整体状态仍逐态呈现：SPARSE 表示部分专题合格、HOLD 表示资格/权利未证，
         // 两者不得被折叠为普通空态或读取失败；逐专题明细在 feed.topics 中保留。
         setLiveStatus(feed.status.toLowerCase() as "ready" | "sparse" | "empty" | "hold" | "error");
         setLiveCards([]);
+        // HOM-010：只接收服务端已按 listWatchEligible 投影的最小元数据卡，客户端不再加工正文。
+        setLivePublishedWorks(Array.isArray(feed.publishedWorks) ? feed.publishedWorks : []);
+        setPublishedWorksStatus(
+          feed.publishedWorksStatus ?? (Array.isArray(feed.publishedWorks) && feed.publishedWorks.length > 0 ? "ready" : "empty"),
+        );
+        setLiveFeedSettled(true);
       })
       .catch(() => {
-        if (!cancelled) setLiveStatus("error");
+        if (!cancelled) {
+          setLiveStatus("error");
+          setPublishedWorksStatus("error");
+          setLivePublishedWorks([]);
+          setLiveFeedSettled(true);
+        }
       });
     return () => {
       cancelled = true;
@@ -209,22 +231,70 @@ export default function HomeDiscoveryStage({
     if (reducedMotion) setPlaying(false);
   }, [reducedMotion]);
 
+  const cards = dataMode === "DEMO" ? demoCardsForPerspective(demoCards, perspectiveKey) : liveCards;
+
   // C-06 适配器：HOME 只向唯一墨痕宿主提供最小情境与返回锚点。
+  // 焦点按当前 cards 集合或当前合格公开作品集合解析，保留卡片原始 dataMode 与精确引用。
+  const dataModeRef = useRef(dataMode);
+  dataModeRef.current = dataMode;
+  const cardsRef = useRef(cards);
+  cardsRef.current = cards;
+  const publishedWorksRef = useRef(livePublishedWorks);
+  publishedWorksRef.current = livePublishedWorks;
+
   useEffect(() => {
     registerWorkfaceAdapter({
       id: "home",
       label: "首页 HOME",
       getContext: () => {
+        const mode = dataModeRef.current === "DEMO" ? "DEMO" : "LIVE";
         const focused = focusRef.current
-          ? demoCards.find((card) => card.cardId === focusRef.current)
+          ? cardsRef.current.find((card) => card.cardId === focusRef.current)
           : undefined;
+        const focusedWork = mode === "LIVE" && !focused && focusRef.current
+          ? publishedWorksRef.current.find((card) => card.cardId === focusRef.current)
+          : undefined;
+
+        if (focusedWork) {
+          // HOM-010：公开作品向墨痕交精确 Work TypedRef（type=work, id=work_id, revision=revision_id），
+          // 不冒充知识对象，也不携带演示来源或知识探索上下文。
+          const workRef: TypedRefV1 = {
+            dataMode: "LIVE",
+            type: "work",
+            id: focusedWork.workRef.work_id,
+            revision: focusedWork.workRef.revision_id,
+            sourceSurface: "home",
+          };
+          return {
+            surface: "home",
+            label: "首页 HOME",
+            typedObjectRefs: [workRef],
+            sourceRefs: [],
+            evidenceRefs: [],
+            intent: playingRef.current ? "auto_roaming" : "browsing_work",
+            purpose: "published_work_discovery",
+            scope: [],
+            returnAnchor: {
+              surface: "home",
+              path: "/",
+              viewKey: perspectiveRef.current,
+              cardId: focusedWork.cardId,
+              cursor: phaseRef.current.toFixed(4),
+              selectedRef: workRef,
+              panelState: "open" as const,
+            },
+            updatedAt: new Date().toISOString(),
+          };
+        }
+
+        const kDataMode = focused?.objectRef.dataMode ?? mode;
         return {
           surface: "home",
           label: "首页 HOME",
           typedObjectRefs: focused
             ? [
                 {
-                  dataMode: "DEMO",
+                  dataMode: kDataMode,
                   type: focused.objectRef.type,
                   id: focused.objectRef.id,
                   revision: focused.objectRef.revision,
@@ -233,16 +303,18 @@ export default function HomeDiscoveryStage({
               ]
             : [],
           sourceRefs: (focused?.sourceRefs ?? []).map((ref, index) => ({
-            dataMode: "DEMO" as const,
+            dataMode: kDataMode,
             type: "source",
-            id: `demo:source/home-${focused?.cardId ?? "none"}-${index}`,
+            id: kDataMode === "DEMO" ? `demo:source/home-${focused?.cardId ?? "none"}-${index}` : ref,
           })),
           evidenceRefs: focused
-            ? [{ dataMode: "DEMO", type: "evidence", id: `demo:evidence/${focused.cardId}` }]
+            ? focused.evidenceRefs.map((id) => ({ dataMode: kDataMode, type: "evidence", id }))
             : [],
           intent: playingRef.current ? "auto_roaming" : "browsing",
           purpose: "discovery",
-          scope: focused ? [`demo:qualification/${focused.qualification}`] : [],
+          scope: focused
+            ? [kDataMode === "DEMO" ? `demo:qualification/${focused.qualification}` : focused.qualification]
+            : [],
           returnAnchor: {
             surface: "home",
             path: "/",
@@ -251,13 +323,13 @@ export default function HomeDiscoveryStage({
             cursor: phaseRef.current.toFixed(4),
             selectedRef: focused
               ? {
-                  dataMode: "DEMO",
+                  dataMode: kDataMode,
                   type: focused.objectRef.type,
                   id: focused.objectRef.id,
                   revision: focused.objectRef.revision,
                 }
               : undefined,
-            panelState: focusRef.current ? "open" : "closed",
+            panelState: focusRef.current ? ("open" as const) : ("closed" as const),
           },
           updatedAt: new Date().toISOString(),
         };
@@ -277,9 +349,7 @@ export default function HomeDiscoveryStage({
 
   useEffect(() => {
     notifyWorkfaceContextChange();
-  }, [perspectiveKey, playing, focusedCardId]);
-
-  const cards = dataMode === "DEMO" ? demoCardsForPerspective(demoCards, perspectiveKey) : liveCards;
+  }, [perspectiveKey, playing, focusedCardId, dataMode, livePublishedWorks, liveCards]);
 
   /** 一份卡片集合的宽度（含与下一集合之间的 gap）；用于无缝循环与轨道位置换算。 */
   const loopWidth = useCallback((): number => {
@@ -294,6 +364,8 @@ export default function HomeDiscoveryStage({
     const track = trackRef.current;
     if (!track) return;
     const restore = () => {
+      // Live Feed 未落定前不判定初始焦点是否失效，防止异步返回前误清公开作品焦点。
+      if (dataMode !== "DEMO" && !liveFeedSettled) return;
       if (initialPhase != null && Number.isFinite(initialPhase)) {
         const width = loopWidth();
         if (width > 0) {
@@ -319,7 +391,7 @@ export default function HomeDiscoveryStage({
     const raf = window.requestAnimationFrame(restore);
     return () => window.cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialFocus, initialPhase, perspectiveKey, dataMode]);
+  }, [initialFocus, initialPhase, perspectiveKey, dataMode, liveFeedSettled]);
 
   // 自动漫游：轨道位置连续推进（rAF），悬停/聚焦/拖拽/滚动时临时静止。
   // 无缝循环：卡片集合渲染两份，越过一份宽度后按集合宽度回卷，末端不跳回 0。
@@ -427,6 +499,15 @@ export default function HomeDiscoveryStage({
   }, []);
 
   const isDemo = dataMode === "DEMO";
+  const focusedWork =
+    dataMode === "LIVE" && focusedCardId
+      ? livePublishedWorks.find((c) => c.cardId === focusedCardId) ?? null
+      : null;
+  function openWorkFocus(card: PublishedWorkCardViewModel, trigger: HTMLElement | null) {
+    lastFocusCardRef.current = trigger;
+    pauseTemporarily();
+    setFocusedCardId(card.cardId);
+  }
   const theme = PERSPECTIVE_THEME[perspectiveKey] ?? "cross";
   const activePerspective = PERSPECTIVES.find((p) => p.key === perspectiveKey) ?? ROAM_ALL_PERSPECTIVE;
   const canLoop = cards.length > 1;
@@ -496,6 +577,7 @@ export default function HomeDiscoveryStage({
   }
 
   return (
+    <>
     <section
       className="mo-discovery r4-curated"
       data-theme={theme}
@@ -668,5 +750,117 @@ export default function HomeDiscoveryStage({
         </aside>
       )}
     </section>
+
+    {/* HOM-010：独立公开作品分区，仅在 Live 模式渲染；与六知识专题轨道/状态严格分离，不进入 Demo。 */}
+    {dataMode === "LIVE" && (
+      <section
+        className="mo-published-works"
+        aria-label="公开作品发现"
+        data-testid="home-published-works"
+        data-status={publishedWorksStatus}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && focusedWork) {
+            e.preventDefault();
+            closeFocus();
+          }
+        }}
+      >
+        <div className="mo-published-works__head">
+          <p className="mo-published-works__kicker">已发布作品 · 实时资格审查</p>
+          <h2>公开作品</h2>
+          <p>仅展示当前通过发布与观看资格审查的作品，按发布时间倒序排列；作品在观看页每次进入都会重新核验资格。</p>
+        </div>
+
+        {publishedWorksStatus === "loading" ? (
+          <p className="mo-published-works__status" role="status">正在读取公开作品…</p>
+        ) : publishedWorksStatus === "error" ? (
+          <p className="mo-published-works__status mo-published-works__status--error" role="alert">
+            读取公开作品失败，请稍后重试。不会用演示样例或未验证作品替代。
+          </p>
+        ) : livePublishedWorks.length === 0 ? (
+          <p className="mo-published-works__status" role="status" data-testid="home-published-works-empty">
+            当前暂无通过观看资格审查的公开作品；已发布但未通过当前资格或已撤回的作品不会出现在这里。
+          </p>
+        ) : (
+          <ul className="mo-published-works__grid" data-testid="home-published-works-grid">
+            {livePublishedWorks.map((card) => (
+              <li key={card.cardId} className="mo-published-works__item">
+                <article
+                  id={`discovery-card-${card.cardId}`}
+                  tabIndex={-1}
+                  className={`mo-published-works__card${focusedWork?.cardId === card.cardId ? " is-focused" : ""}`}
+                  data-testid="home-published-work-card"
+                  data-work-id={card.workRef.work_id}
+                  data-revision-id={card.workRef.revision_id}
+                >
+                  <p className="mo-published-works__meta">
+                    修订 {card.revision_no || "—"} · {card.source_schema === "studio" ? "创作发布作品" : "公开作品"}
+                  </p>
+                  <h3>{card.title}</h3>
+                  <p className="mo-published-works__desc">{card.description || "（该作品未提供公开简介）"}</p>
+                  <p className="mo-published-works__time">
+                    发布时间：<time dateTime={card.published_at}>{card.published_at}</time>
+                  </p>
+                  <div className="mo-published-works__actions">
+                    <button
+                      type="button"
+                      className="mo-published-works__detail-btn"
+                      aria-expanded={focusedWork?.cardId === card.cardId}
+                      onClick={(e) => openWorkFocus(card, e.currentTarget)}
+                    >
+                      详情
+                    </button>
+                    <Link
+                      className="mo-btn mo-btn--primary mo-published-works__watch-link"
+                      data-testid="home-published-work-watch-link"
+                      href={publishedWorkWatchHref(card, perspectiveKey, phaseRef.current)}
+                    >
+                      进入观看 ↗
+                    </Link>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {focusedWork && (
+          <aside
+            className="mo-published-works__detail"
+            role="dialog"
+            aria-modal="false"
+            aria-label={focusedWork.title}
+            data-testid="home-published-work-detail"
+          >
+            <button
+              type="button"
+              className="mo-published-works__close"
+              aria-label="关闭公开作品详情"
+              onClick={closeFocus}
+            >
+              ×
+            </button>
+            <p className="mo-published-works__kicker">公开作品 · WorkRef</p>
+            <h3>{focusedWork.title}</h3>
+            <p className="mo-published-works__desc">{focusedWork.description || "（该作品未提供公开简介）"}</p>
+            <p className="mo-published-works__meta">
+              work_id：{focusedWork.workRef.work_id} · revision_id：{focusedWork.workRef.revision_id}
+            </p>
+            <p className="mo-published-works__meta">来源链：{focusedWork.source_schema} · 修订 {focusedWork.revision_no || "—"}</p>
+            <p className="mo-published-works__note">进入观看后由观看页重新核验当前发布与观看资格；若作品已撤回或失效将无法观看。</p>
+            <div className="mo-published-works__actions">
+              <Link
+                className="mo-btn mo-btn--primary mo-published-works__watch-link"
+                data-testid="home-published-work-detail-watch-link"
+                href={publishedWorkWatchHref(focusedWork, perspectiveKey, phaseRef.current)}
+              >
+                进入观看 ↗
+              </Link>
+            </div>
+          </aside>
+        )}
+      </section>
+    )}
+    </>
   );
 }
