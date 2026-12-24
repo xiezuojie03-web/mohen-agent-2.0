@@ -1,0 +1,744 @@
+{
+ "schema": "mohen.stc06.batch11.prod-verify.v1",
+ "batch": "Batch-11",
+ "card_wps": [
+  "WP-G6-03",
+  "WP-G6-05"
+ ],
+ "capabilities": [
+  "KNO-008",
+  "PER-004",
+  "PER-005",
+  "PER-006",
+  "PER-007",
+  "PER-012",
+  "PER-013",
+  "PER-014",
+  "PER-015",
+  "PER-016"
+ ],
+ "recorded_at": "2026-12-24T00:52:34.155Z",
+ "source_commit": "9e3def0b4daaa36d1aea9a131c6c3769332a0579",
+ "deployment_id": "dpl_FShrwV5LzW73fXo2c3wnN7npZPqc",
+ "deployment_url": "mohen-agent-2-0-1xn3xnnuf-napoles1.vercel.app",
+ "deploy_verdict": "DEPLOY_SOURCE_VERIFIED",
+ "deployment_tree": {
+  "total_files": 1332,
+  "mapping": "src_prefix",
+  "source_file_count": 931,
+  "build_output_count": 401,
+  "missing": [],
+  "extra": [],
+  "missing_count": 0,
+  "extra_count": 0,
+  "sensitive_hits": []
+ },
+ "host": "https://mohen-agent-2-0.vercel.app",
+ "fixture_prefix": "STC06-B11-MY0U1W8W",
+ "probe_verdict": true,
+ "checks": {
+  "candidate_fixture_seeded_for_qa_principal_only": {
+   "ok": true,
+   "detail": {
+    "accept": {
+     "id": "4ef4db8b-b4d8-492d-90ff-bfbfa1d76d48",
+     "v": "1"
+    },
+    "reject": {
+     "id": "008c9855-addd-4308-911f-53145a1841a5",
+     "v": "1"
+    }
+   }
+  },
+  "anonymous_p03_write_and_read_401": {
+   "ok": true,
+   "detail": {
+    "relation_post": 401,
+    "journeys_get": 401
+   }
+  },
+  "qa_login_and_session": {
+   "ok": true,
+   "detail": {
+    "login": 200,
+    "me": true
+   }
+  },
+  "peer_login": {
+   "ok": true,
+   "detail": {
+    "login": 200
+   }
+  },
+  "interest_panel_live_controls_visible": {
+   "ok": true,
+   "detail": null
+  },
+  "ui_create_two_formal_interests": {
+   "ok": true,
+   "detail": {
+    "createA": 201,
+    "createB": 201,
+    "itemCount": 2
+   }
+  },
+  "interest_refresh_persists_topics": {
+   "ok": true,
+   "detail": {
+    "reloadHasA": true,
+    "reloadHasB": true
+   }
+  },
+  "ui_create_interest_relation": {
+   "ok": true,
+   "detail": {
+    "status": 201,
+    "rel": {
+     "id": "813da737-21ed-43d3-a4c9-ad695278f329",
+     "rowVersion": 1
+    },
+    "relShown": true
+   }
+  },
+  "interest_relation_refresh_persists": {
+   "ok": true,
+   "detail": null
+  },
+  "stale_version_patch_409": {
+   "ok": true,
+   "detail": {
+    "status": 409,
+    "code": "VERSION_CONFLICT"
+   }
+  },
+  "self_relation_422": {
+   "ok": true,
+   "detail": {
+    "status": 422,
+    "code": "TYPED_REF_INVALID"
+   }
+  },
+  "owner_override_403": {
+   "ok": true,
+   "detail": {
+    "status": 403,
+    "code": "PRINCIPAL_MISMATCH"
+   }
+  },
+  "peer_cross_owner_rejected_404": {
+   "ok": true,
+   "detail": {
+    "stale_patch": {
+     "status": 409,
+     "code": "VERSION_CONFLICT"
+    },
+    "self_relation": {
+     "status": 422,
+     "code": "TYPED_REF_INVALID"
+    },
+    "owner_override": {
+     "status": 403,
+     "code": "PRINCIPAL_MISMATCH"
+    },
+    "peer_patch": {
+     "status": 404,
+     "code": "RESOURCE_NOT_FOUND"
+    },
+    "peer_delete": {
+     "status": 404,
+     "code": "RESOURCE_NOT_FOUND"
+    },
+    "peer_relation": {
+     "status": 404,
+     "code": "RESOURCE_NOT_FOUND"
+    },
+    "peer_candidate": {
+     "status": 404,
+     "code": "RESOURCE_NOT_FOUND"
+    },
+    "peerLeak": false
+   }
+  },
+  "interest_page_state_matches_api_after_negative": {
+   "ok": true,
+   "detail": null
+  },
+  "ui_remove_relation_keeps_topics": {
+   "ok": true,
+   "detail": {
+    "relations": 0,
+    "items": 2
+   }
+  },
+  "relation_idempotent_replay_no_duplicate": {
+   "ok": true,
+   "detail": {
+    "first": {
+     "status": 201,
+     "replayed": false,
+     "id": "27bd17f5-ec18-4ac2-a23d-e2817c5c8410"
+    },
+    "replay": {
+     "status": 200,
+     "replayed": true,
+     "id": "27bd17f5-ec18-4ac2-a23d-e2817c5c8410"
+    },
+    "duplicate": {
+     "status": 409,
+     "code": "VERSION_CONFLICT"
+    }
+   }
+  },
+  "relation_duplicate_409": {
+   "ok": true,
+   "detail": {
+    "status": 409,
+    "code": "VERSION_CONFLICT"
+   }
+  },
+  "relation_delete_once_then_404": {
+   "ok": true,
+   "detail": {
+    "first": 200,
+    "second": 404
+   }
+  },
+  "interest_idempotent_replay_same_row": {
+   "ok": true,
+   "detail": {
+    "first": {
+     "status": 201,
+     "replayed": false,
+     "id": "4418069e-01d0-4ceb-9246-782c4e3a8b11",
+     "row_version": 1
+    },
+    "replay": {
+     "status": 201,
+     "replayed": true,
+     "id": "4418069e-01d0-4ceb-9246-782c4e3a8b11",
+     "row_version": 1
+    }
+   }
+  },
+  "ui_candidate_accept_creates_formal_interest": {
+   "ok": true,
+   "detail": {
+    "http": 200,
+    "status": "ACCEPTED",
+    "acceptedTopicId": "44ec9073-6cfd-4ff2-aefa-f62551b83f1e",
+    "formalTopicCreated": true
+   }
+  },
+  "ui_candidate_reject_not_formal": {
+   "ok": true,
+   "detail": {
+    "http": 200,
+    "status": "REJECTED",
+    "acceptedTopicId": null,
+    "formalTopicLeaked": false
+   }
+  },
+  "candidate_decision_history_refresh_and_labels": {
+   "ok": true,
+   "detail": {
+    "acceptedShownConfirmed": true,
+    "rejectShownRejected": true,
+    "rejectNotConfirmed": true,
+    "acceptedNotRejected": true,
+    "rejLiText": "STC06-B11-MY0U1W8W-候选拒绝-水道已拒绝\n决定时间 2026/12/24 08:42:13",
+    "accLiText": "STC06-B11-MY0U1W8W-候选确认-寺院已确认\n决定时间 2026/12/24 08:41:43 · 已转为正式兴趣 44ec9073"
+   }
+  },
+  "candidate_redecide_non_pending_409": {
+   "ok": true,
+   "detail": {
+    "status": 409,
+    "code": "CANDIDATE_NOT_PENDING"
+   }
+  },
+  "ui_create_journey": {
+   "ok": true,
+   "detail": {
+    "status": 201,
+    "journey": {
+     "id": "635a2c71-0d7a-4344-862c-fc28ee460b25",
+     "status": "DRAFT",
+     "version": 1
+    }
+   }
+  },
+  "ui_add_confirmed_node_with_stage_and_checkpoint_ref": {
+   "ok": true,
+   "detail": {
+    "status": "IN_PROGRESS",
+    "version": 4,
+    "nodes": 3,
+    "node1Checkpoint": {
+     "note": "QA-B11 checkpoint ref"
+    },
+    "node1Stage": "线索梳理"
+   }
+  },
+  "ui_add_journey_edge": {
+   "ok": true,
+   "detail": {
+    "http": 200,
+    "edges": 1
+   }
+  },
+  "ui_set_journey_stage_linked_node": {
+   "ok": true,
+   "detail": {
+    "http": 200,
+    "stages": [
+     {
+      "stage": "阶段一-线索整理",
+      "node_id": "8d4bee16-d50f-4855-b5ab-b9c9a1c1d34a",
+      "stage_id": "d61dfc90-cab5-4931-9624-bbc17f5ccb12"
+     }
+    ],
+    "stageShown": true
+   }
+  },
+  "ui_branch_created_and_adds_node_on_branch": {
+   "ok": true,
+   "detail": {
+    "branchA": {
+     "id": "b8241c3a-01f4-4472-891b-3259d418aba2",
+     "from": null
+    },
+    "node4Branch": "b8241c3a-01f4-4472-891b-3259d418aba2"
+   }
+  },
+  "ui_switch_branch_preserves_original_and_branch_a_nodes": {
+   "ok": true,
+   "detail": {
+    "current": true,
+    "node5Branch": "d1fed010-87ef-4be5-b76b-c899f1c4a6b5",
+    "node4ABranch": "b8241c3a-01f4-4472-891b-3259d418aba2",
+    "node3Main": true,
+    "node1StillMain": true,
+    "nodeCount": 5
+   }
+  },
+  "journey_pause_refresh_persists": {
+   "ok": true,
+   "detail": {
+    "status": "PAUSED"
+   }
+  },
+  "journey_archive_refresh_no_silent_revival": {
+   "ok": true,
+   "detail": {
+    "status": "ARCHIVED",
+    "archivedUiHiddenForm": true,
+    "resumeArchived": {
+     "status": 409,
+     "code": "JOURNEY_INVALID_TRANSITION"
+    }
+   }
+  },
+  "journey_reopen_restores_in_progress_with_history": {
+   "ok": true,
+   "detail": {
+    "status": "IN_PROGRESS",
+    "nodes": 5,
+    "edges": 1,
+    "stages": 1,
+    "branches": 2
+   }
+  },
+  "journey_stale_command_409": {
+   "ok": true,
+   "detail": {
+    "status": 409,
+    "code": "VERSION_CONFLICT"
+   }
+  },
+  "journey_command_replay_no_duplicate": {
+   "ok": true,
+   "detail": {
+    "first": {
+     "status": 200,
+     "replayed": false,
+     "row_version": 16
+    },
+    "replay": {
+     "status": 200,
+     "replayed": true,
+     "row_version": 16
+    },
+    "replayNodes": 1
+   }
+  },
+  "cleanup_soft_deletes_fixture_topics_and_journey": {
+   "ok": true,
+   "detail": {
+    "journeyDelete": 200,
+    "topicDeletes": [
+     {
+      "id": "44ec9073-6cfd-4ff2-aefa-f62551b83f1e",
+      "title": "STC06-B11-MY0U1W8W-候选确认-寺院",
+      "status": 200
+     },
+     {
+      "id": "4418069e-01d0-4ceb-9246-782c4e3a8b11",
+      "title": "STC06-B11-MY0U1W8W-幂等回放-主题",
+      "status": 200
+     },
+     {
+      "id": "cb0bca4c-6c51-4397-97b3-7b78bc88a511",
+      "title": "STC06-B11-MY0U1W8W-兴趣B-寺院布局",
+      "status": 200
+     },
+     {
+      "id": "53424c9c-c1ff-42b1-b8c4-3d6858e9afea",
+      "title": "STC06-B11-MY0U1W8W-兴趣A-古桥建造",
+      "status": 200
+     }
+    ],
+    "peerDeleteDeletedJourney": 404
+   }
+  },
+  "db_l7_consented_feedback_unchanged_zero": {
+   "ok": true,
+   "detail": {
+    "before": {
+     "interest_topics": 0,
+     "interest_candidates": 0,
+     "interest_relations": 0,
+     "resume_items": 2,
+     "journeys": 0,
+     "domain_events": 105,
+     "active_interest_topics": 0,
+     "active_relations": 0,
+     "active_journeys": 0,
+     "studio_asset_heads": 163,
+     "consented_feedback_heads": 0
+    },
+    "after": {
+     "interest_topics": 4,
+     "interest_candidates": 2,
+     "interest_relations": 2,
+     "resume_items": 2,
+     "journeys": 1,
+     "domain_events": 136,
+     "active_interest_topics": 0,
+     "active_relations": 0,
+     "active_journeys": 0,
+     "studio_asset_heads": 163,
+     "consented_feedback_heads": 0
+    }
+   }
+  },
+  "p03_candidate_events_appended": {
+   "ok": true,
+   "detail": [
+    {
+     "event_type": "CANDIDATE_ACCEPTED",
+     "n": 1
+    },
+    {
+     "event_type": "CANDIDATE_REJECTED",
+     "n": 1
+    }
+   ]
+  },
+  "journey_lifecycle_events_appended": {
+   "ok": true,
+   "detail": [
+    "JOURNEY_ARCHIVED",
+    "JOURNEY_BRANCH_CREATED",
+    "JOURNEY_BRANCH_SWITCHED",
+    "JOURNEY_CREATED",
+    "JOURNEY_EDGE_ADDED",
+    "JOURNEY_NODE_ADDED",
+    "JOURNEY_PAUSED",
+    "JOURNEY_REOPENED",
+    "JOURNEY_RESUMED",
+    "JOURNEY_STAGE_SET"
+   ]
+  },
+  "console_errors_zero_except_expected_prelogin_401": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "api": {
+  "created_topics": {
+   "a": {
+    "id": "53424c9c-c1ff-42b1-b8c4-3d6858e9afea",
+    "rowVersion": 1
+   },
+   "b": {
+    "id": "cb0bca4c-6c51-4397-97b3-7b78bc88a511",
+    "rowVersion": 1
+   }
+  },
+  "relation_created": {
+   "id": "813da737-21ed-43d3-a4c9-ad695278f329",
+   "from": "53424c9c-c1ff-42b1-b8c4-3d6858e9afea",
+   "to": "cb0bca4c-6c51-4397-97b3-7b78bc88a511",
+   "relationType": "RELATED_TO",
+   "rowVersion": 1
+  },
+  "negative": {
+   "stale_patch": {
+    "status": 409,
+    "code": "VERSION_CONFLICT"
+   },
+   "self_relation": {
+    "status": 422,
+    "code": "TYPED_REF_INVALID"
+   },
+   "owner_override": {
+    "status": 403,
+    "code": "PRINCIPAL_MISMATCH"
+   },
+   "peer_patch": {
+    "status": 404,
+    "code": "RESOURCE_NOT_FOUND"
+   },
+   "peer_delete": {
+    "status": 404,
+    "code": "RESOURCE_NOT_FOUND"
+   },
+   "peer_relation": {
+    "status": 404,
+    "code": "RESOURCE_NOT_FOUND"
+   },
+   "peer_candidate": {
+    "status": 404,
+    "code": "RESOURCE_NOT_FOUND"
+   }
+  },
+  "relation_replay": {
+   "first": {
+    "status": 201,
+    "replayed": false,
+    "id": "27bd17f5-ec18-4ac2-a23d-e2817c5c8410"
+   },
+   "replay": {
+    "status": 200,
+    "replayed": true,
+    "id": "27bd17f5-ec18-4ac2-a23d-e2817c5c8410"
+   },
+   "duplicate": {
+    "status": 409,
+    "code": "VERSION_CONFLICT"
+   }
+  },
+  "interest_replay": {
+   "first": {
+    "status": 201,
+    "replayed": false,
+    "id": "4418069e-01d0-4ceb-9246-782c4e3a8b11",
+    "row_version": 1
+   },
+   "replay": {
+    "status": 201,
+    "replayed": true,
+    "id": "4418069e-01d0-4ceb-9246-782c4e3a8b11",
+    "row_version": 1
+   }
+  },
+  "candidates": {
+   "accept": {
+    "http": 200,
+    "status": "ACCEPTED",
+    "acceptedTopicId": "44ec9073-6cfd-4ff2-aefa-f62551b83f1e",
+    "formalTopicCreated": true
+   },
+   "reject": {
+    "http": 200,
+    "status": "REJECTED",
+    "acceptedTopicId": null,
+    "formalTopicLeaked": false
+   }
+  },
+  "journey_after_nodes": {
+   "status": "IN_PROGRESS",
+   "version": 4,
+   "nodes": 3,
+   "node1Checkpoint": {
+    "note": "QA-B11 checkpoint ref"
+   },
+   "node1Stage": "线索梳理"
+  },
+  "journey_replay": {
+   "first": {
+    "status": 200,
+    "replayed": false,
+    "row_version": 16
+   },
+   "replay": {
+    "status": 200,
+    "replayed": true,
+    "row_version": 16
+   },
+   "replayNodes": 1
+  },
+  "cleanup": {
+   "journeyDelete": 200,
+   "topicDeletes": [
+    {
+     "id": "44ec9073-6cfd-4ff2-aefa-f62551b83f1e",
+     "title": "STC06-B11-MY0U1W8W-候选确认-寺院",
+     "status": 200
+    },
+    {
+     "id": "4418069e-01d0-4ceb-9246-782c4e3a8b11",
+     "title": "STC06-B11-MY0U1W8W-幂等回放-主题",
+     "status": 200
+    },
+    {
+     "id": "cb0bca4c-6c51-4397-97b3-7b78bc88a511",
+     "title": "STC06-B11-MY0U1W8W-兴趣B-寺院布局",
+     "status": 200
+    },
+    {
+     "id": "53424c9c-c1ff-42b1-b8c4-3d6858e9afea",
+     "title": "STC06-B11-MY0U1W8W-兴趣A-古桥建造",
+     "status": 200
+    }
+   ],
+   "peerDeleteDeletedJourney": 404
+  }
+ },
+ "browser": {
+  "login_status": 200,
+  "session_authenticated": true,
+  "interest_tab_visible_titles": [
+   "STC06-B11-MY0U1W8W-兴趣B-寺院布局生效中",
+   "STC06-B11-MY0U1W8W-兴趣A-古桥建造生效中",
+   "STC06-B11-MY0U1W8W-候选拒绝-水道合格证据",
+   "STC06-B11-MY0U1W8W-候选确认-寺院Agent 建议"
+  ],
+  "journey_stage_and_checkpoint_visible": true,
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "console_errors_excluding_expected_prelogin_401": [],
+  "after_login_writes": [
+   "POST /api/personal/interests",
+   "POST /api/personal/interests",
+   "POST /api/personal/interests/relations",
+   "DELETE /api/personal/interests/relations/813da737-21ed-43d3-a4c9-ad695278f329",
+   "POST /api/personal/interests/candidates/4ef4db8b-b4d8-492d-90ff-bfbfa1d76d48/decision",
+   "POST /api/personal/interests/candidates/008c9855-addd-4308-911f-53145a1841a5/decision",
+   "POST /api/personal/journeys",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands",
+   "POST /api/personal/journeys/635a2c71-0d7a-4344-862c-fc28ee460b25/commands"
+  ]
+ },
+ "db": {
+  "before": {
+   "interest_topics": 0,
+   "interest_candidates": 0,
+   "interest_relations": 0,
+   "resume_items": 2,
+   "journeys": 0,
+   "domain_events": 105,
+   "active_interest_topics": 0,
+   "active_relations": 0,
+   "active_journeys": 0,
+   "studio_asset_heads": 163,
+   "consented_feedback_heads": 0
+  },
+  "seeded_candidates": {
+   "accept": {
+    "id": "4ef4db8b-b4d8-492d-90ff-bfbfa1d76d48",
+    "v": "1"
+   },
+   "reject": {
+    "id": "008c9855-addd-4308-911f-53145a1841a5",
+    "v": "1"
+   }
+  },
+  "after": {
+   "interest_topics": 4,
+   "interest_candidates": 2,
+   "interest_relations": 2,
+   "resume_items": 2,
+   "journeys": 1,
+   "domain_events": 136,
+   "active_interest_topics": 0,
+   "active_relations": 0,
+   "active_journeys": 0,
+   "studio_asset_heads": 163,
+   "consented_feedback_heads": 0
+  },
+  "candidate_decision_events": [
+   {
+    "event_type": "CANDIDATE_ACCEPTED",
+    "n": 1
+   },
+   {
+    "event_type": "CANDIDATE_REJECTED",
+    "n": 1
+   }
+  ],
+  "journey_events": [
+   {
+    "event_type": "JOURNEY_ARCHIVED",
+    "n": 2
+   },
+   {
+    "event_type": "JOURNEY_BRANCH_CREATED",
+    "n": 2
+   },
+   {
+    "event_type": "JOURNEY_BRANCH_SWITCHED",
+    "n": 1
+   },
+   {
+    "event_type": "JOURNEY_CREATED",
+    "n": 1
+   },
+   {
+    "event_type": "JOURNEY_EDGE_ADDED",
+    "n": 1
+   },
+   {
+    "event_type": "JOURNEY_NODE_ADDED",
+    "n": 6
+   },
+   {
+    "event_type": "JOURNEY_PAUSED",
+    "n": 1
+   },
+   {
+    "event_type": "JOURNEY_REOPENED",
+    "n": 1
+   },
+   {
+    "event_type": "JOURNEY_RESUMED",
+    "n": 1
+   },
+   {
+    "event_type": "JOURNEY_STAGE_SET",
+    "n": 1
+   }
+  ]
+ },
+ "limitations": [
+  "候选生成仍关闭（G2 消费链未通过）：为核验用户确认/拒绝 UI，向 QA 测试主体直接写入 2 条 PENDING 测试夹具候选（非 Agent 生成、非用户真实兴趣），决定后保留为已决定测试历史；正式兴趣/旅程夹具行已通过接口软删除，事件账按只追加保留。",
+  "全部正向写入仅限 QA 测试账户（Owner 2026-12-09 授权）；peer 账户仅用于跨 Owner 拒绝（404）。",
+  "旅程候选节点接受/拒绝（ACCEPT_CANDIDATE/REJECT_CANDIDATE）无创建候选节点的生产 API，未在生产页面另测；隔离库 9/9 已覆盖。",
+  "P-03 源适配器仅 JOURNEY/WATCH 启用；EXP/STUDIO 来源仍 SOURCE_NOT_READY（Batch-14/15/17 范围）。",
+  "KNO-008：P-03 只写 personal 域，不写 Studio/L7/知识/发布真源；既有 consented_feedback 仅校验显式 consent=true 与 withdrawal_allowed=true 并保留撤回终态修订，完整 consent_snapshot 用途/署名/可见性/Reviewer 受控写入/P08 撤回传播仍为原受限分类5余项，本卡仅核边界、不扩范围。生产 consented_feedback 资产 heads=0 前后不变。",
+  "生产单次 UI 操作后页面顺序重载多个服务读取较慢（约 30 秒）；断言均等待刷新完成，未把加载中状态当结果。"
+ ]
+}

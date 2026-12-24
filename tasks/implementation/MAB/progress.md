@@ -2354,3 +2354,24 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 生产真实 HTTP + 浏览器核验（`STC06_BATCH10_PERSONAL_PROD_VERIFY_20261224.json`，verdict true，25/25）：匿名访问 `/personal` 重定向 `/login`、匿名 `principal/grants` 401；QA 登录后唯一 Host 1／导航 1、五区完整；概览渲染标签「我标记的标签」与 PER-019/020 HOLD 说明；控制区显示账户状态、PersonalProfile 边界、分层、偏好（账号级）、授权默认 DENY/PURPOSE_NOT_ALLOWED、隐私与数据管理（PER-024）与账户注销限制；API：`principal` 200 ACTIVE、`grants` 200 0 条、`action-notes` 200（6 条，均含 targetSource* 投影）、`preferences` 200、`approve` 503 `GRANT_ACTIVATION_HOLD`、不存在 Grant 撤权 404 `RESOURCE_NOT_FOUND`、Owner 覆盖 403 `PRINCIPAL_MISMATCH`、空正文 422 `TYPED_REF_INVALID`；界面浏览零非 GET 请求，登录前 401 会话探针 1 条如实保留。生产正向偏好/札记增改删/导出删除/P-03 正向写入按既有回执继承（本轮未重写个人数据）。
 - 限制（如实保留，不阻断下一卡）：PersonalDataGrant 激活维持 503 HOLD（XWK-014 有效授权与用途/受托方注册未签认，生产注册表 0 行，未执行正向授权创建/激活/撤回；生命周期隔离 8/8 与生产只读 15/15 为既有证据）；PER-019 多对象关联、PER-020 依据查看保持分类 7 HOLD；账户注销未实现按原合同与准入另行处理；跨面统一授权状态、生产 Grant 撤权即时 E2E 仍 NOT_VERIFIED/归原责任链。
 - 判定：**Batch-10 限制性整卡准出**；按 README 唯一顺序，下一张唯一允许卡 **Batch-11**。第一次 Owner 体验节点已触发但 Owner 暂未给出验收结论，按用户指令不将验收节点作为阻碍继续按计划施工；阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`。
+
+## 2026-12-24｜STC-06 Batch-11 兴趣证据与旅程（WP-G6-03 / WP-G6-05）：关系写入闭环、Journey 阶段/边/Checkpoint 引用与生产正向核验，限制性整卡准出
+
+- 起点 `99b6a4e3`（Batch-10 收口文档；Owner 暂未给出验收结论，按用户指令不将验收节点作为阻碍、继续唯一顺序）。按 `README.md` 进入 `Batch-11.md`（主责 KNO-008 / PER-004—007 / PER-012—016；WP-G6-03 / WP-G6-05），读取原审查报告、独立复核记录、B3 §11.7.11、308策略表对应行、CURRENT/CAPABILITY_STATUS、相关源码与既有回执。
+- 动工前核差：继承 P-03 六表、`personal-experience-repository.mjs`、10 条 P-03 API 路由、三 Live 面板（兴趣/Resume/旅程）及隔离库 9/9、生产只读验证。真实缺口：① PER-005 兴趣关系仅有仓储与展示，无 HTTP/UI 写入闭环；② Journey Live 缺节点阶段、关系边、Checkpoint 引用操作与展示；③ 生产正向页面操作（刷新保持、冲突、幂等回放、异主拒绝、候选确认/拒绝）未做。
+- 定点整改（提交 `9e3def0b`）：
+  - `apps/web/lib/personal-experience-api.ts` 新增 `parseRelationCreate`（两端 UUID、禁止自环、仅 RELATED_TO、可选 ≤500 备注、未知字段拒绝）；
+  - 新增 `POST /api/personal/interests/relations`（会话→Principal、Owner 覆盖拒绝、必带 UUID 幂等键、新 201/回放 200）与 `DELETE /api/personal/interests/relations/[relationId]`（`parseDeleteExpectedVersion` CAS 软解除）；
+  - `apps/web/app/personal/components/LiveRegionPanels.tsx`：`LiveInterestPanel` 新增本人关系建立表单（仅 ACTIVE 主题可选，需 ≥2 个）与解除按钮；`LiveJourneyPanel` 新增节点阶段与可选 Checkpoint 引用 JSON（客户端校验 `CHECKPOINT_INVALID`，服务端仍校验；仅保存引用不复制源内容）、节点/阶段/分支展示（Checkpoint 引用、分支起点、保留原线）、关系边表单（ADD_EDGE，FOLLOWS/RELATED_TO）与阶段表单（SET_STAGE，可关联节点）；
+  - KNO-008 边界核证：P-03 只写 `personal.*`，不写 studio/world/knowledge/publication；行为合同保持「点击、曝光、停留与观看不单独立项」；既有 L7 consented_feedback 仍须显式 `consent=true` + `withdrawal_allowed=true` 并保留撤回终态，未由 P-03 代签或自动生成（完整 consent_snapshot 用途/署名/可见性、Reviewer 受控写入、P08 撤回传播为原分类5余项，不扩范围）；
+  - 测试：`tests/unit/stc06-g11-interest-journey-hold.test.ts` 10 项、`tests/unit/stc06-personal-experience-p03.test.ts` 24 项（含 12 路由清单与 relation 解析）；相关 10 文件 93 项 PASS、`apps/web` `tsc --noEmit` PASS。
+- 干净源包与部署：931 文件 54,090,383 字节 digest `323107db7e188ddb1ad502d918d702b8aecce9735b62bcc2ceb9c02ccf4c21e7`；主站部署 `dpl_FShrwV5LzW73fXo2c3wnN7npZPqc`（commit `9e3def0b`，别名 `mohen-agent-2-0.vercel.app`），部署树 1332 = 931 源 + 401 构建产物、missing/extra/sensitive 0、`DEPLOY_SOURCE_VERIFIED`（`STC06_BATCH11_DEPLOY_SOURCE_VERIFY_20261224.json`）。
+- 生产 HTTP+浏览器核验（`STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json`，verdict true，39/39）：
+  - 匿名 P-03 读写 401；QA 登录后 Live 兴趣面板控件可见；浏览器创建两个正式兴趣并刷新保持；建立/解除关系并刷新保持；候选测试夹具经 UI「确认成为正式兴趣」→ ACCEPTED 且同事务生成正式兴趣，「拒绝」→ REJECTED 且不生成正式兴趣；刷新后各自显示「已确认」/「已拒绝」，拒绝项不显示为确认；再次决定被拒候选 409 CANDIDATE_NOT_PENDING；
+  - 冲突/拒绝：过期版本 PATCH 409 VERSION_CONFLICT、自环关系 422 TYPED_REF_INVALID、Owner 覆盖 403 PRINCIPAL_MISMATCH、peer 跨 Owner 读/改/删/关系/候选决定全部 404 且列表无泄漏；关系重复 409、同键回放 200 replayed 同行；兴趣创建同键回放 replayed 同行同版本；
+  - 旅程浏览器：创建旅程；UI 添加确认节点（阶段「线索梳理」+ Checkpoint 引用 `{note:"QA-B11 checkpoint ref"}`）；添加关系边 FOLLOWS；设置阶段并关联节点；创建分支 A 并在 A 上加节点（节点 4 branch=A）；创建分支 B、切换后加节点（节点 5 branch=B），原主线节点（节点 1/3）仍 branch=null、分支 A 节点保留；暂停→刷新保持；恢复→归档→刷新显示归档且编辑表单消失；归档后 RESUME 409 JOURNEY_INVALID_TRANSITION（无静默复活）；重开后节点 5/边 1/阶段 1/分支 2 全保留；过期版本命令 409 VERSION_CONFLICT；同键 ADD_NODE 回放 replayed 同行版本、节点只 1 次；
+  - 数据库：P-03 操作仅追加 personal 域事件；`studio.asset_heads` 163 前后不变、`consented_feedback` 0 前后不变；候选 ACCEPTED/REJECTED 与旅程生命周期事件已追加核对；控制台仅登录前 401 探针 1 条、无其他错误；非 GET 请求仅为本次用户主动操作；
+  - 清理：夹具兴趣主题（4 条）与旅程（1 条）经 API 软删除；PENDING 候选测试夹具保留为已决定历史（2 条，非 Agent 生成、非用户真实兴趣），事件账追加保留；此前失败探测轮次的夹具行已清理（事件账只追加保留）。
+- 继承：P-03 隔离库 9/9（兴趣/候选/关系/Resume/Journey/RLS/事件）、生产只读验证、WATCH Resume 与 WAT-010 既有证据；Resume 来源适配器仅 JOURNEY/WATCH（EXP/STUDIO 仍 SOURCE_NOT_READY，归 Batch-14/15/17）。本卡不新增迁移（迁移账 64 条不变）、不新增表或跨卡模型。
+- 限制（不阻断下一卡，如实保留）：候选生成仍关闭（G2 消费链未通过），生产候选为直接写入的 QA 测试夹具；旅程候选节点接受/拒绝无生产创建 API，未另做生产页面核验（隔离库已覆盖）；EXP/Studio 源适配器、完整 L7 consent_snapshot/Reviewer 受控写入与 P08 撤回传播按原分类/后续卡保留；R4 读屏/真机未重做。
+- 判定：**Batch-11 限制性整卡准出**；按 `README.md` 唯一顺序，下一张唯一允许卡 = **Batch-12（私有收藏、导出与删除）**。阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`，不提交 Owner 最终签收。
