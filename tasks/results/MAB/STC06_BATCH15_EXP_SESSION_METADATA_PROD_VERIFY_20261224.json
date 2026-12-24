@@ -1,0 +1,753 @@
+{
+ "schema": "mohen.stc06.batch15.prod-verify.v1",
+ "batch": "Batch-15",
+ "card_wps": [
+  "WP-G5-02"
+ ],
+ "capabilities": [
+  "EXP-016",
+  "EXP-017",
+  "EXP-019",
+  "EXP-020",
+  "EXP-021",
+  "EXP-022",
+  "EXP-023",
+  "EXP-024",
+  "EXP-032"
+ ],
+ "recorded_at": "2026-12-24T02:53:06.812Z",
+ "source_commit": "88d4eeebcd50623b9194145f74717c9f8d5e1c01",
+ "deployment_id": "dpl_5a1eFWK5JPekPXt2QFrN8H9LHCzZ",
+ "deployment_url": "mohen-agent-2-0-nozxrkxtv-napoles1.vercel.app",
+ "deployment_commit_meta": {
+  "githubCommitSha": "88d4eeebcd50623b9194145f74717c9f8d5e1c01",
+  "githubCommitRef": "main"
+ },
+ "deployment_tree": {
+  "total_files": 1343,
+  "mapping": "src_prefix",
+  "source_file_count": 936,
+  "build_output_count": 407,
+  "missing": [],
+  "extra": [],
+  "missing_count": 0,
+  "extra_count": 0,
+  "sensitive_hits": []
+ },
+ "aliases": {
+  "alias": "mohen-agent-2-0.vercel.app",
+  "bound": true,
+  "rows": [
+   {
+    "alias": "mohen-agent-2-0.vercel.app",
+    "deploymentId": "dpl_5a1eFWK5JPekPXt2QFrN8H9LHCzZ"
+   }
+  ]
+ },
+ "deploy_verdict": "DEPLOY_SOURCE_VERIFIED",
+ "host": "https://mohen-agent-2-0.vercel.app",
+ "probe_started_at": "2026-12-24T02:51:39.162Z",
+ "probe_finished_at": "2026-12-24T02:52:39.358Z",
+ "probe_verdict": true,
+ "probe_summary": {
+  "total": 18,
+  "passed": 18,
+  "failed": 0
+ },
+ "checks": {
+  "anonymous_all_session_endpoints_401": {
+   "ok": true,
+   "detail": {
+    "GET /api/explore/sessions/:id": {
+     "status": 401,
+     "reason": "login_required"
+    },
+    "PATCH /api/explore/sessions/:id": {
+     "status": 401,
+     "reason": "login_required"
+    },
+    "POST /api/explore/sessions/:id/query": {
+     "status": 401,
+     "reason": "login_required"
+    },
+    "POST /api/explore/sessions/:id/return": {
+     "status": 401,
+     "reason": "login_required"
+    },
+    "POST /api/explore/sessions/:id/share": {
+     "status": 401,
+     "reason": "login_required"
+    },
+    "GET /api/explore/sessions/:id/surfaces": {
+     "status": 401,
+     "reason": "login_required"
+    },
+    "POST /api/explore/sessions/:id/insight-views": {
+     "status": 401,
+     "reason": "login_required"
+    },
+    "POST /api/explore/sessions": {
+     "status": 401,
+     "reason": "login_required"
+    }
+   }
+  },
+  "browser_anonymous_session_entry_shows_401_no_metadata": {
+   "ok": true,
+   "detail": {
+    "shows_401": true,
+    "no_meta_shown": true
+   }
+  },
+  "qa_login_and_session": {
+   "ok": true,
+   "detail": {
+    "loginStatus": 200,
+    "me": true
+   }
+  },
+  "qa_create_own_session_via_existing_api": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "ok": true,
+    "session_id": "c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd"
+   }
+  },
+  "owner_get_metadata_only_no_owner_field": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "ok": true,
+    "keys": [
+     "archived",
+     "created_at",
+     "intent",
+     "origin_snapshot",
+     "session_id",
+     "title"
+    ],
+    "intent": "STC-06 Batch-15 探索会话元数据入口核验（测试对象 my0ytmvt）",
+    "has_owner_field": false
+   }
+  },
+  "qa_cross_owner_all_session_endpoints_403": {
+   "ok": true,
+   "detail": {
+    "GET /api/explore/sessions/:id": {
+     "status": 403,
+     "reason": "forbidden"
+    },
+    "PATCH /api/explore/sessions/:id": {
+     "status": 403,
+     "reason": "forbidden"
+    },
+    "POST /api/explore/sessions/:id/query": {
+     "status": 403,
+     "reason": "forbidden"
+    },
+    "POST /api/explore/sessions/:id/return": {
+     "status": 403,
+     "reason": "forbidden"
+    },
+    "POST /api/explore/sessions/:id/share": {
+     "status": 403,
+     "reason": "forbidden"
+    },
+    "GET /api/explore/sessions/:id/surfaces": {
+     "status": 403,
+     "reason": "forbidden"
+    },
+    "POST /api/explore/sessions/:id/insight-views": {
+     "status": 403,
+     "reason": "forbidden"
+    }
+   }
+  },
+  "qa_nonexistent_session_rejected_fail_closed": {
+   "ok": true,
+   "detail": {
+    "status": 403,
+    "reason": "forbidden"
+   }
+  },
+  "peer_login_and_session": {
+   "ok": true,
+   "detail": {
+    "loginStatus": 200,
+    "me": true
+   }
+  },
+  "peer_cannot_read_or_patch_qa_session_403": {
+   "ok": true,
+   "detail": {
+    "get": 403,
+    "patch": 403
+   }
+  },
+  "browser_owner_session_metadata_entry": {
+   "ok": true,
+   "detail": {
+    "requests": [
+     "GET /api/explore/spatial",
+     "GET /api/explore/sessions/c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd"
+    ],
+    "non_get": [],
+    "session_meta_title": true,
+    "intent_visible": true,
+    "metadata_note": true,
+    "owner_uid_not_exposed": true,
+    "no_demo_injection": true
+   }
+  },
+  "browser_owner_entry_no_console_or_http_errors": {
+   "ok": true,
+   "detail": {
+    "consoleErrors": [],
+    "httpErrors": []
+   }
+  },
+  "browser_cross_owner_session_403_no_metadata": {
+   "ok": true,
+   "detail": {
+    "forbidden_text": true,
+    "no_metadata": true,
+    "no_other_intent": true
+   }
+  },
+  "browser_missing_session_403_no_metadata": {
+   "ok": true,
+   "detail": {
+    "forbidden_text": true,
+    "no_metadata": true
+   }
+  },
+  "qa_test_session_archived_via_existing_patch": {
+   "ok": true,
+   "detail": {
+    "patch_status": 200,
+    "archived": true,
+    "title": "STC-06 Batch-15 测试会话（已归档）"
+   }
+  },
+  "browser_only_expected_403_errors_on_negative_session_probes": {
+   "ok": true,
+   "detail": {
+    "expectedPaths": [
+     "/api/explore/sessions/c2d5c9b5-fb97-45d1-8b05-1ccf2264010c",
+     "/api/explore/sessions/00000000-0000-4000-8000-000000000000"
+    ],
+    "httpErrors": [
+     {
+      "status": 403,
+      "path": "/api/explore/sessions/c2d5c9b5-fb97-45d1-8b05-1ccf2264010c"
+     },
+     {
+      "status": 403,
+      "path": "/api/explore/sessions/00000000-0000-4000-8000-000000000000"
+     }
+    ],
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 ()",
+     "Failed to load resource: the server responded with a status of 403 ()"
+    ],
+    "unexpectedHttp": [],
+    "unexpectedConsole": []
+   }
+  },
+  "db_existing_sessions_unchanged_and_only_qa_test_row_added": {
+   "ok": true,
+   "detail": {
+    "existingUnchanged": true,
+    "added": [
+     {
+      "session_id": "c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd",
+      "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+      "title": "STC-06 Batch-15 测试会话（已归档）",
+      "archived": true
+     }
+    ],
+    "qa_row": {
+     "session_id": "c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd",
+     "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+     "intent": "STC-06 Batch-15 探索会话元数据入口核验（测试对象 my0ytmvt）",
+     "title": "STC-06 Batch-15 测试会话（已归档）",
+     "archived": true,
+     "origin_snapshot": "{\"note\": \"stc06-batch15-metadata-probe\"}",
+     "created_at": "2026-12-24 02:52:01.147064+00"
+    }
+   }
+  },
+  "db_qualification_current_unchanged_no_agent_or_visual_stage": {
+   "ok": true,
+   "detail": [
+    {
+     "gate_code": "G0",
+     "consumer": "producer",
+     "object_type": "source_version",
+     "n": 11
+    },
+    {
+     "gate_code": "G1",
+     "consumer": "producer",
+     "object_type": "read_unit",
+     "n": 10
+    },
+    {
+     "gate_code": "G2",
+     "consumer": "producer",
+     "object_type": "material_evidence",
+     "n": 8
+    },
+    {
+     "gate_code": "G3",
+     "consumer": "producer",
+     "object_type": "claim_revision",
+     "n": 8
+    },
+    {
+     "gate_code": "G4",
+     "consumer": "producer",
+     "object_type": "finding",
+     "n": 8
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "object_type": "agent_context",
+     "n": 3
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "object_type": "director_plan",
+     "n": 6
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "object_type": "story_seed",
+     "n": 3
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "object_type": "work_revision",
+     "n": 8
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "object_type": "world_projection",
+     "n": 9
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "watch",
+     "object_type": "story_seed",
+     "n": 1
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "watch",
+     "object_type": "world_projection",
+     "n": 1
+    }
+   ]
+  },
+  "db_migrations_unchanged_65": {
+   "ok": true,
+   "detail": 65
+  }
+ },
+ "api": {
+  "anonymous": {
+   "GET /api/explore/sessions/:id": {
+    "status": 401,
+    "reason": "login_required"
+   },
+   "PATCH /api/explore/sessions/:id": {
+    "status": 401,
+    "reason": "login_required"
+   },
+   "POST /api/explore/sessions/:id/query": {
+    "status": 401,
+    "reason": "login_required"
+   },
+   "POST /api/explore/sessions/:id/return": {
+    "status": 401,
+    "reason": "login_required"
+   },
+   "POST /api/explore/sessions/:id/share": {
+    "status": 401,
+    "reason": "login_required"
+   },
+   "GET /api/explore/sessions/:id/surfaces": {
+    "status": 401,
+    "reason": "login_required"
+   },
+   "POST /api/explore/sessions/:id/insight-views": {
+    "status": 401,
+    "reason": "login_required"
+   },
+   "POST /api/explore/sessions": {
+    "status": 401,
+    "reason": "login_required"
+   }
+  },
+  "created_session": {
+   "status": 200,
+   "ok": true,
+   "session_id": "c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd"
+  },
+  "owner_get": {
+   "status": 200,
+   "ok": true,
+   "keys": [
+    "archived",
+    "created_at",
+    "intent",
+    "origin_snapshot",
+    "session_id",
+    "title"
+   ],
+   "intent": "STC-06 Batch-15 探索会话元数据入口核验（测试对象 my0ytmvt）",
+   "has_owner_field": false
+  },
+  "cross_owner": {
+   "GET /api/explore/sessions/:id": {
+    "status": 403,
+    "reason": "forbidden"
+   },
+   "PATCH /api/explore/sessions/:id": {
+    "status": 403,
+    "reason": "forbidden"
+   },
+   "POST /api/explore/sessions/:id/query": {
+    "status": 403,
+    "reason": "forbidden"
+   },
+   "POST /api/explore/sessions/:id/return": {
+    "status": 403,
+    "reason": "forbidden"
+   },
+   "POST /api/explore/sessions/:id/share": {
+    "status": 403,
+    "reason": "forbidden"
+   },
+   "GET /api/explore/sessions/:id/surfaces": {
+    "status": 403,
+    "reason": "forbidden"
+   },
+   "POST /api/explore/sessions/:id/insight-views": {
+    "status": 403,
+    "reason": "forbidden"
+   }
+  },
+  "missing_session": {
+   "status": 403,
+   "reason": "forbidden"
+  },
+  "peer_on_qa_session": {
+   "get": 403,
+   "patch": 403
+  },
+  "archived_after": {
+   "patch_status": 200,
+   "archived": true,
+   "title": "STC-06 Batch-15 测试会话（已归档）"
+  }
+ },
+ "browser": {
+  "anonymous_entry": {
+   "shows_401": true,
+   "no_meta_shown": true
+  },
+  "pre_login_errors": {
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ],
+   "httpErrors": [
+    {
+     "status": 401,
+     "path": "/api/personal/preferences"
+    }
+   ]
+  },
+  "owner_entry": {
+   "requests": [
+    "GET /api/explore/spatial",
+    "GET /api/explore/sessions/c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd"
+   ],
+   "non_get": [],
+   "session_meta_title": true,
+   "intent_visible": true,
+   "metadata_note": true,
+   "owner_uid_not_exposed": true,
+   "no_demo_injection": true
+  },
+  "owner_entry_errors": {
+   "consoleErrors": [],
+   "httpErrors": []
+  },
+  "cross_owner_entry": {
+   "forbidden_text": true,
+   "no_metadata": true,
+   "no_other_intent": true
+  },
+  "missing_entry": {
+   "forbidden_text": true,
+   "no_metadata": true
+  },
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 403 ()",
+   "Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "http_errors": [
+   {
+    "status": 403,
+    "path": "/api/explore/sessions/c2d5c9b5-fb97-45d1-8b05-1ccf2264010c"
+   },
+   {
+    "status": 403,
+    "path": "/api/explore/sessions/00000000-0000-4000-8000-000000000000"
+   }
+  ],
+  "non_get_requests": [
+   "POST /api/auth/login"
+  ],
+  "negative_probe_errors": {
+   "expectedPaths": [
+    "/api/explore/sessions/c2d5c9b5-fb97-45d1-8b05-1ccf2264010c",
+    "/api/explore/sessions/00000000-0000-4000-8000-000000000000"
+   ],
+   "httpErrors": [
+    {
+     "status": 403,
+     "path": "/api/explore/sessions/c2d5c9b5-fb97-45d1-8b05-1ccf2264010c"
+    },
+    {
+     "status": 403,
+     "path": "/api/explore/sessions/00000000-0000-4000-8000-000000000000"
+    }
+   ],
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "Failed to load resource: the server responded with a status of 403 ()"
+   ],
+   "unexpectedHttp": [],
+   "unexpectedConsole": []
+  }
+ },
+ "db": {
+  "before_sessions": [
+   {
+    "session_id": "9c14d94e-1046-4dad-bd56-e8cdd0ed7935",
+    "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "intent": "STC-06 Batch-15 探索会话元数据入口核验（测试对象 my0ys4f4）",
+    "title": "STC-06 Batch-15 测试会话（已归档）",
+    "archived": true,
+    "origin_snapshot": "{\"note\": \"stc06-batch15-metadata-probe\"}",
+    "created_at": "2026-12-24 02:50:51.241644+00"
+   },
+   {
+    "session_id": "c2d5c9b5-fb97-45d1-8b05-1ccf2264010c",
+    "owner_user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+    "intent": "探索金泽古桥",
+    "title": null,
+    "archived": false,
+    "origin_snapshot": "{}",
+    "created_at": "2026-10-28 16:55:43.616497+00"
+   }
+  ],
+  "qualification": [
+   {
+    "gate_code": "G0",
+    "consumer": "producer",
+    "object_type": "source_version",
+    "n": 11
+   },
+   {
+    "gate_code": "G1",
+    "consumer": "producer",
+    "object_type": "read_unit",
+    "n": 10
+   },
+   {
+    "gate_code": "G2",
+    "consumer": "producer",
+    "object_type": "material_evidence",
+    "n": 8
+   },
+   {
+    "gate_code": "G3",
+    "consumer": "producer",
+    "object_type": "claim_revision",
+    "n": 8
+   },
+   {
+    "gate_code": "G4",
+    "consumer": "producer",
+    "object_type": "finding",
+    "n": 8
+   },
+   {
+    "gate_code": "G5",
+    "consumer": "producer",
+    "object_type": "agent_context",
+    "n": 3
+   },
+   {
+    "gate_code": "G5",
+    "consumer": "producer",
+    "object_type": "director_plan",
+    "n": 6
+   },
+   {
+    "gate_code": "G5",
+    "consumer": "producer",
+    "object_type": "story_seed",
+    "n": 3
+   },
+   {
+    "gate_code": "G5",
+    "consumer": "producer",
+    "object_type": "work_revision",
+    "n": 8
+   },
+   {
+    "gate_code": "G5",
+    "consumer": "producer",
+    "object_type": "world_projection",
+    "n": 9
+   },
+   {
+    "gate_code": "G5",
+    "consumer": "watch",
+    "object_type": "story_seed",
+    "n": 1
+   },
+   {
+    "gate_code": "G5",
+    "consumer": "watch",
+    "object_type": "world_projection",
+    "n": 1
+   }
+  ],
+  "rls_grants": {
+   "rel": {
+    "relname": "explore_sessions",
+    "rls": true,
+    "force_rls": false
+   },
+   "policies": [],
+   "grants": [
+    {
+     "grantee": "anon",
+     "privileges": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+    },
+    {
+     "grantee": "authenticated",
+     "privileges": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+    },
+    {
+     "grantee": "postgres",
+     "privileges": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+    },
+    {
+     "grantee": "service_role",
+     "privileges": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+    }
+   ]
+  },
+  "other_owner_session": {
+   "session_id": "c2d5c9b5-fb97-45d1-8b05-1ccf2264010c",
+   "owner_user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75"
+  },
+  "migrations_count": 65,
+  "after_sessions": [
+   {
+    "session_id": "9c14d94e-1046-4dad-bd56-e8cdd0ed7935",
+    "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "intent": "STC-06 Batch-15 探索会话元数据入口核验（测试对象 my0ys4f4）",
+    "title": "STC-06 Batch-15 测试会话（已归档）",
+    "archived": true,
+    "origin_snapshot": "{\"note\": \"stc06-batch15-metadata-probe\"}",
+    "created_at": "2026-12-24 02:50:51.241644+00"
+   },
+   {
+    "session_id": "c2d5c9b5-fb97-45d1-8b05-1ccf2264010c",
+    "owner_user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+    "intent": "探索金泽古桥",
+    "title": null,
+    "archived": false,
+    "origin_snapshot": "{}",
+    "created_at": "2026-10-28 16:55:43.616497+00"
+   },
+   {
+    "session_id": "c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd",
+    "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "intent": "STC-06 Batch-15 探索会话元数据入口核验（测试对象 my0ytmvt）",
+    "title": "STC-06 Batch-15 测试会话（已归档）",
+    "archived": true,
+    "origin_snapshot": "{\"note\": \"stc06-batch15-metadata-probe\"}",
+    "created_at": "2026-12-24 02:52:01.147064+00"
+   }
+  ],
+  "qa_row": {
+   "session_id": "c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd",
+   "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+   "intent": "STC-06 Batch-15 探索会话元数据入口核验（测试对象 my0ytmvt）",
+   "title": "STC-06 Batch-15 测试会话（已归档）",
+   "archived": true,
+   "origin_snapshot": "{\"note\": \"stc06-batch15-metadata-probe\"}",
+   "created_at": "2026-12-24 02:52:01.147064+00"
+  },
+  "added_rows": [
+   {
+    "session_id": "c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd",
+    "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "title": "STC-06 Batch-15 测试会话（已归档）",
+    "archived": true
+   }
+  ]
+ },
+ "code_change": {
+  "commit": "88d4eeebcd50623b9194145f74717c9f8d5e1c01",
+  "files": [
+   "apps/web/lib/explore-session-meta.ts（新增：只读会话元数据白名单解析、HTTP 状态分示、状态文案）",
+   "apps/web/app/explore/page.tsx（可选 session_id 入口并传入 home/watch/自由探索三种 origin）",
+   "apps/web/app/explore/ExploreWorkbench.tsx（仅 LIVE 分支按 encodeURIComponent + no-store 调既有 GET /api/explore/sessions/:id；401/403/404 分示；仅展示元数据；不恢复焦点/轨迹/分支/检查点；不暴露 owner_user_id；Demo 模式不读取）",
+   "tests/unit/stc06-g15-exp-metadata-entry.test.ts（新增 5 项：状态分示、白名单解析、非法响应拒绝、page 入口、Workbench 只读契约）",
+   "tests/unit/stc06-g15-exp-session-hold.test.ts（更新 EXP-032 断言为仅只读元数据入口；H-10/H-12/EXP-023 B线/完整恢复仍 HOLD）"
+  ],
+  "new_api_or_schema": false,
+  "new_migration": false
+ },
+ "isolated_unit_tests": {
+  "command": "pnpm test:unit tests/unit/stc06-g15-exp-metadata-entry.test.ts tests/unit/stc06-g15-exp-session-hold.test.ts tests/unit/stc02-exp-session-owner-only.test.ts tests/unit/stc02-exploration-model.test.ts tests/unit/stc02-spatial-evidence-view.test.ts tests/unit/stc06-g14-relation-downgrade.test.ts",
+  "files": 6,
+  "tests": 50,
+  "passed": 50,
+  "failed": 0,
+  "web_typecheck": "PASS",
+  "web_build": "PASS（CODEBUDDY_SAFE_DELETE_ENABLED=0 pnpm --filter @mohen/web build）",
+  "ran_at": "2026-12-24T10:37:57+08:00"
+ },
+ "inherited_evidence": {
+  "wave5_exp_session_owner_only": "tasks/implementation/MAB/progress.md 2026-12-22/23 波次5回执（生产 403/401 与行未改实测）",
+  "prior_hold_tests": "tests/unit/stc06-g15-exp-session-hold.test.ts（原 HOLD 留证，已更新 EXP-032 断言）、tests/unit/stc02-exp-session-owner-only.test.ts（8）",
+  "prior_batch14_evidence": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json（生产只读 20/20，探索会话异主 403 已测）",
+  "deploy_source_verify": "tasks/results/MAB/STC06_BATCH15_DEPLOY_SOURCE_VERIFY_20261224.json（DEPLOY_SOURCE_VERIFIED，dpl_5a1eFWK5JPekPXt2QFrN8H9LHCzZ，commit 88d4eeeb）"
+ },
+ "limitations": [
+  "生产 DB public.explore_sessions：RLS 启用但 force_rls=false、policies 0、表级 grants 存在 anon/authenticated/service_role/postgres，mohen_app_runtime 无表权限；生产部署 DATABASE_URL 实际连接角色未读取，数据库层 Owner 隔离（H-10）继续 HOLD；本卡仅实测应用层 Owner 守卫（匿名 401、跨主/peer 403）与既有连接路径，不改权限/RLS/GRANT。",
+  "本卡为 EXP-032 仅 FE 只读元数据入口：不恢复 Focus/Trail/Branch/Transition/Checkpoint/ObservationState/EvidenceContext，不新增会话列表、/events、Checkpoint 或 Trail/Branch API；完整 Live 状态持久化与重开（H-12）继续 HOLD；EXP-023 仅 A 线逻辑设计，B 线 DiscoveryRecord 服务未建（HOLD）；D03 高级自动分支继续 DEFER。",
+  "EXP-016/017/019 仅页面本地状态与唯一 Host SPA 行为，无跨刷新/跨设备偏好存储；EXP-020/021/022 仅 Demo 路径/分支/回退模型，内存分支、URL 与 Demo 存储不证明 Live 持久恢复；EXP-024 追溯核证，不新增项。",
+  "生产探针创建了 2 条 QA 测试会话（session_id 9c14d94e-1046-4dad-bd56-e8cdd0ed7935 与 c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd；因首轮负向探测断言口径修正后重跑各产生 1 条），均经既有 PATCH 归档为「STC-06 Batch-15 测试会话（已归档）」；既有异主会话 c2d5c9b5-fb97-45d1-8b05-1ccf2264010c 未被修改；无会话删除 API，测试行保留为已归档测试对象；未改其它生产业务行。",
+  "不存在的 session_id 经既有 GET 返回 403 forbidden（Owner 检查先于存在性判断，失败关闭不泄露存在性）；FE 的 404 分支由单测覆盖，生产未返回 404。",
+  "浏览器登录前存在既有 /api/personal/preferences 401 单条（pre_login_errors）；QA 正向 session_id 元数据入口页面控制台/HTTP 错误 0；跨主与不存在会话负向页面仅出现预期 403 资源错误（2 条）。",
+  "未新增迁移（生产迁移账仍 65 条）、未调用 Provider、未产生费用；未将 Demo/隔离测试冒充 Live 持久化 PASS。"
+ ],
+ "verdict": "BATCH15_PROD_VERIFY_PASS_WITH_LIMITATIONS"
+}
