@@ -44,7 +44,7 @@ V0.9是A01—A15及A16/A17事实、证据、责任分类和遗留事项的唯一
 ## A16首轮核验结果（进行中，不构成最终结论）
 
 - 308项主核能力ID：308/308覆盖，无遗漏/重复；36个主核WP承接308项，另4个共享保障WP无主核ID。
-- 308→40Mapping：60项有能力级直接关系记录；243项只有WP级候选Mapping，仍须逐能力确认；4项无直接/候选Mapping待裁定；EXP-031有3.3明确“不建Mapping”依据。直接/候选关系集合覆盖40/40个Mapping ID。
+- 308→40Mapping：以当前V0.8关系矩阵为准，90项VERIFIED_EDGE_PRESENT、35项仅有未验证Mapping提及、8项已建立Mapping ID但该能力无已验证边且另有引用、3项已建立Mapping ID但该能力无已验证边、1项新V1.42引用未纳入V1.39审查、171项无Mapping ID引用且无已验证边。当前B3明确Mapping引用涉及69项能力/26个Mapping ID；策略表任意字段涉及131项能力/37个有效Mapping ID；历史已验证边60项/15个Mapping ID。2026-12-19独立复核的71项当前/历史直接关系候选中69项验证、2项无直接边（EXP-017、XWK-007）。G-06、H-02、M5-02、P-01、X-03、X-04六个Mapping无单一能力级直接边，须按复合/横切范围判断，不自动视为漏映射。WP卡Mapping引用仅是WP级候选，不得复制为能力级直接边；40项Mapping整体验收仍0/40。
 - 40个WP：40/40已逐项列出；原独立复核为38项PASS_WITH_LIMITATIONS、2项HOLD；Batch-20矩阵关闭字段为20项UNKNOWN、20项“受限或仍有动作缺口”，不能作为最终WP状态。
 - 40项Mapping：完整核验0/40；8条连接仅C-02在已验证范围内通过；13项回归中R-03未通过、R-10未验证，其余多为部分通过或带限制。
 - 生产Supabase只读审计：visual_stage/agent当前有效G5授权均为0，G5候选均为0；其历史legacy_untrusted Gate记录不能作为有效资格。核心Gate候选选择/Stage资格服务当前以producer为唯一消费方，未形成知识消费者独立签发链。项目成员/治理Grant、Personal数据Grant均为0；explore_sessions虽启用RLS但Policy为0。
