@@ -481,10 +481,18 @@ export async function listPublished(): Promise<PublishedWork[]> {
       : row.content;
     // 公开 WATCH 投影：服务端白名单剔除内部标识（read_unit/evidence/原件文件名/UUID 等），
     // 匿名目录、详情、节目单、分享、相关、搜索共用同一份投影。
-    const projected: PublishedWork = { ...row, content: projectWatchPublicContent(content) };
-    // studio_beats 是 studio.work_revisions.beats 原文；同样必须经白名单投影，
-    // 否则目录/详情会透传内部出处（私有原件文件名/read unit/UUID）。
-    if (typeof row.studio_beats === "string" && row.studio_beats.length > 0) {
+    // REV-G3-01-02：顶层字段显式 allowlist（不展开 SQL 行），content 与 studio_beats 同样经白名单。
+    const projected: PublishedWork = {
+      work_id: row.work_id,
+      revision_id: row.revision_id,
+      title: row.title,
+      description: row.description ?? '',
+      revision_no: row.revision_no,
+      published_at: row.published_at,
+      content: projectWatchPublicContent(content),
+      source_schema: row.source_schema ?? 'publication',
+    };
+    if (typeof row.studio_beats === 'string' && row.studio_beats.length > 0) {
       projected.studio_beats = projectWatchPublicStudioBeats(row.studio_beats);
     }
     return projected;

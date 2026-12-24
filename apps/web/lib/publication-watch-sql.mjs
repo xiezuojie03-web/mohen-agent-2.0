@@ -59,14 +59,22 @@ export function isAbsentStudioPublicationSchema(error) {
      /column (?:p\.(?:studio_revision_id|source_schema|publication_id)|r\.beats) does not exist/.test(message));
 }
 
-/** Current recheck for one studio work revision. It repeats exactly the
- * conditions `publication.publish_exact_revision` refused to publish without:
- * the pointer still holds this exact revision + its publication snapshot, the
- * revision has not been withdrawn, an independent G5 PASS on the work revision
- * is still current, and the artifact revision has not moved since publication.
- * Media rights cannot be re-read here: `studio.private_work_rights_summary` is
- * restricted to the editorial operator role, so withdrawal stays the runtime
- * kill switch for rights. */
+/** Current recheck for one studio work revision. It repeats the conditions
+ * `publication.publish_exact_revision` refuses to publish without, re-checked
+ * per request on the server owner connection (`queryRows`):
+ * - pointer still holds this exact revision + PUBLIC publication snapshot,
+ *   and the publication has not been withdrawn;
+ * - an independent G5 PASS on the work revision is still current per the
+ *   authoritative `control.qualification_allows` (which includes
+ *   `current_qualification_is_valid` — content/dependency/binding integrity —
+ *   and P08 `consumption_blocks`), bound to the published artifact revision;
+ * - source originals' `display` right is still explicitly allowed via the same
+ *   `studio.private_work_rights_summary` the publish gate used (Owner 2026-12-10
+ *   rule: validity follows content/dependency/rights changes, not calendar
+ *   `valid_until`; consumer binding of publish G5 stays `producer` and is never
+ *   re-signed or relaxed here).
+ * `private_work_rights_summary` EXECUTE is owner-only (migration 20261223121000);
+ * callers run this via server-side `queryRows` and treat any error as refusal. */
 export const STUDIO_REVISION_WATCHABLE_SQL = `
     select 1 as ok
     from publication.published_pointers p
@@ -75,6 +83,7 @@ export const STUDIO_REVISION_WATCHABLE_SQL = `
     where p.source_schema = 'studio'
       and p.work_id = :'wid' and p.studio_revision_id = :'rid'
       and s.revision_id = r.revision_id
+      and s.scope = 'PUBLIC'
       and not exists (
         select 1 from publication.withdrawals wd where wd.publication_id = p.publication_id
       )
@@ -82,5 +91,21 @@ export const STUDIO_REVISION_WATCHABLE_SQL = `
         select 1 from control.gate_audits ga
         where ga.object_type = 'work_revision' and ga.object_id = r.revision_id
           and ga.gate_code = 'G5' and ga.result = 'PASS' and ga.current_valid
+          and ga.decision_origin = 'independent_gate'
+          and control.qualification_allows(
+            ga.gate_audit_id, ga.consumer, ga.purpose_namespace,
+            ga.purpose_code, ga.purpose_version, ga.allowed_scope
+          )
+          and ga.artifact_revision = s.artifact_revision
       )
-      and control.artifact_revision_for('work_revision', r.revision_id) = s.artifact_revision`;
+      and control.artifact_revision_for('work_revision', r.revision_id) = s.artifact_revision
+      and not exists (
+        select 1
+        from jsonb_array_elements(
+          coalesce(
+            studio.private_work_rights_summary(r.revision_id, r.project_id, array['display']) -> 'gaps',
+            '[]'::jsonb
+          )
+        ) as rights_gap(value)
+        where rights_gap.value ->> 'action' = 'display'
+      )`;

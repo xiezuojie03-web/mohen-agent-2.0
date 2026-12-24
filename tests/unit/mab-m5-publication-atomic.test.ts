@@ -183,7 +183,7 @@ describe("MAB M5 publish revision/pointer atomic transition", () => {
     expect(statement).toContain("from publication.withdrawals wd");
   });
   it("studio published revisions are rechecked by the publish-gate conditions, not the legacy binding bridge",async()=>{
-    const studioWork={work_id:wid,revision_id:rid,content:JSON.stringify({beats:[]}),source_schema:"studio"};
+    const studioWork={work_id:wid,revision_id:rid,description:"",published_at:"2026-12-23T00:00:00.000Z",content:JSON.stringify({beats:[]}),source_schema:"studio"};
     queryRows.mockImplementation(async (sql:string)=>String(sql).includes("where p.source_schema = 'studio'")
       && String(sql).includes("control.artifact_revision_for") ? [{ok:1}] : [studioWork]);
     await expect(listWatchEligible()).resolves.toEqual([studioWork]);

@@ -357,7 +357,7 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
 
   // C-03 章节/时码入口：仅在入口引用的作品被选中后应用一次，越界安全降级到末章。
   useEffect(() => {
-    if (chapterAppliedRef.current || !entry?.chapter || entry.chapter == null || !selected || beats.length === 0) return;
+    if (chapterAppliedRef.current || !entry || entry.chapter == null || !selected || beats.length === 0) return;
     if (entryConsumedRef.current && !entryFailed && entry.workId === selected.work_id) {
       chapterAppliedRef.current = true;
       setCurrent(Math.min(entry.chapter, beats.length - 1));

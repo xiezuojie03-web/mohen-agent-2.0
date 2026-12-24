@@ -46,3 +46,21 @@ it('each response rechecks current qualification; a previously allowed revision 
  const second=await detail(request,context);expect(second.status).toBe(404);
  expect(eligible).toHaveBeenCalledTimes(2);expect(raw).not.toHaveBeenCalled();
 });
+
+it('share builds exact WATCH entry link compatible with parseWatchEntry (work + revision)', async () => {
+ const wid='b7334ac0-aa67-46f3-ad09-763bfc17ed66';
+ const rid='98030499-0a89-4176-b0a2-091b815543a8';
+ eligible.mockResolvedValue([{...allowed, work_id: wid, revision_id: rid}]);
+ const response=await share(new Request('http://localhost/api/public/works/'+wid+'/share'), {params: Promise.resolve({id: wid})});
+ expect(response.status).toBe(200);
+ const body=await response.json();
+ const u=new URL('https://example.test'+body.share_url);
+ const { parseWatchEntry } = await import('../../apps/web/lib/watch-entry');
+ const entry = parseWatchEntry({
+   work: u.searchParams.get('work') ?? undefined,
+   revision: u.searchParams.get('revision') ?? undefined,
+ });
+ expect(entry.workId).toBe(wid);
+ expect(entry.revisionId).toBe(rid);
+ expect(body.share_url).not.toContain('work_id=');
+});

@@ -2,20 +2,30 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-// STC-06 Batch-16 / WP-G3-01 + WP-G3-03 离线核证留证：
-// Studio WATCH 资格语义变更需专业判断+真实正反测试（HOLD），媒资 route 已是正确 fail-closed（KEEP）。
-// 锁定既有保护防误开放。不连接生产、不改数据、不代签资格、不放宽权利。
+// STC-06 Batch-16 / WP-G3-01 + WP-G3-03 消费与代理契约核证：
+// Studio WATCH SQL 已对齐发布权威 publish_exact_revision + Owner 2026-12-10 内容绑定资格 +
+// P08 consumption_blocks（qualification_allows）+ 逐请求来源 display 权利重验；
+// 媒资 route 保持 fail-closed 守卫；WAT-020/011 等 A 线设计准入边界不擅自扩 B 线代码。
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 const source = (rel: string): string => readFileSync(new URL(rel, `file://${repoRoot}/`), "utf8");
 
-describe("STC-06 Batch-16 WP-G3-01 Studio/legacy WATCH 资格（REV-G3-01-01/02）", () => {
-  it("Studio WATCH SQL 仍仅用 current_valid（已知缺口，动作 HOLD，不伪造修复）", () => {
+describe("STC-06 Batch-16 WP-G3-01 Studio/legacy WATCH 资格（REV-G3-01-01/02 定点收口）", () => {
+  it("Studio WATCH SQL 重验 independent_gate、qualification_allows、artifact_revision 与 PUBLIC 快照", () => {
     const src = source("apps/web/lib/publication-watch-sql.mjs");
-    // 复核确认当前生产无 Studio Pointer，且资格 consumer 语义需专业判断；
-    // 本测试记录当前事实，防止无验证地把它当作已修复或已可消费。
     expect(src).toContain("STUDIO_REVISION_WATCHABLE_SQL");
-    expect(src).toMatch(/ga\.current_valid|current_valid/);
+    expect(src).toContain("ga.current_valid");
+    expect(src).toContain("ga.decision_origin = 'independent_gate'");
+    expect(src).toContain("control.qualification_allows(");
+    expect(src).toContain("ga.artifact_revision = s.artifact_revision");
+    expect(src).toContain("control.artifact_revision_for('work_revision', r.revision_id) = s.artifact_revision");
+    expect(src).toContain("and s.scope = 'PUBLIC'");
+  });
+
+  it("Studio WATCH SQL 逐请求重验来源 display 权利（private_work_rights_summary 仅 display 动作）", () => {
+    const src = source("apps/web/lib/publication-watch-sql.mjs");
+    expect(src).toContain("studio.private_work_rights_summary(r.revision_id, r.project_id, array['display'])");
+    expect(src).toContain("rights_gap.value ->> 'action' = 'display'");
   });
 
   it("legacy 资格 Reader 保留有效期与 qualification_allows 重验", () => {
@@ -26,15 +36,16 @@ describe("STC-06 Batch-16 WP-G3-01 Studio/legacy WATCH 资格（REV-G3-01-01/02�
     expect(src).toContain("decision_origin='independent_gate'");
   });
 
-  it("listWatchEligible 逐件重验，异常按拒绝而非放行", () => {
+  it("listWatchEligible 逐件重验，异常按拒绝而非放行；listPublished 显式顶层白名单", () => {
     const src = source("apps/web/lib/publication.ts");
     expect(src).toMatch(/Unknown current qualification is a refusal, not eligibility/);
     expect(src).toContain("STUDIO_REVISION_WATCHABLE_SQL");
     expect(src).toContain("requireCurrentWorkConsumerQualification");
+    expect(src).toContain("projectWatchPublicContent(content)");
   });
 });
 
-describe("STC-06 Batch-16 WP-G3-03 私有媒资逐请求核验（G303-A—F 留证）", () => {
+describe("STC-06 Batch-16 WP-G3-03 私有媒资逐请求核验（G303-B/E/F 守卫保持）", () => {
   it("媒资代理逐请求核 display_right/Original SHA/状态/类型，失败关闭 404", () => {
     const src = source("apps/web/app/api/works/media/[assetId]/route.ts");
     expect(src).toContain("listWatchEligible");
@@ -42,7 +53,7 @@ describe("STC-06 Batch-16 WP-G3-03 私有媒资逐请求核验（G303-A—F 留�
     expect(src).toContain("STORED_VERIFIED");
     expect(src).toContain("asset_sha256 !== row.original_sha256");
     expect(src).toContain("IMAGE_TYPES");
-    expect(src).toContain("cache-control\": \"no-store");
+    expect(src).toContain('cache-control": "no-store');
     expect(src).toContain("content-security-policy");
   });
 
@@ -53,11 +64,10 @@ describe("STC-06 Batch-16 WP-G3-03 私有媒资逐请求核验（G303-A—F 留�
     expect(src).toMatch(/evidence_on_demand:\s*['"]quote['"]/);
   });
 
-  it("WatchGallery 未以 rights_status/license 冒充 access_view 来源元数据授权（留证）", () => {
+  it("WAT-020 策略行为 A 线设计准入：不借 G303-A 名义在无 access_view 字段时伪造授权展示", () => {
     const src = source("apps/web/app/watch/WatchGallery.tsx");
-    // 当前 parseMedia 仅凭 rights_status=cleared/license 过滤，未显式 access_view；
-    // 复核列为 G303-A，需服务端 access_view 字段（本批不新增字段），如实留证。
     expect(src).toMatch(/rights_status === "cleared"/);
     expect(src).not.toContain("access_view");
+    expect(src).toContain("entry.chapter == null");
   });
 });
