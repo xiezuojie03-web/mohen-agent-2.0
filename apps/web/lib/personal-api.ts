@@ -47,6 +47,10 @@ const REASON_STATUS: Record<string, number> = {
   JOURNEY_INVALID_TRANSITION: 409,
   CHECKPOINT_INVALID: 422,
   RETURN_ANCHOR_INVALID: 422,
+  // G6 Studio→Personal（B3 §11.7.14）：撤权/不可见按 404 防枚举，权利未显式允许 403，源修订变更 409。
+  SOURCE_NOT_VISIBLE: 404,
+  SOURCE_RIGHTS_NOT_ALLOWED: 403,
+  SOURCE_REVISION_CHANGED: 409,
 };
 
 export function personalJson(body: unknown, status = 200) {

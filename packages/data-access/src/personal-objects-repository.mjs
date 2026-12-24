@@ -52,21 +52,24 @@ function normalizeTagName(name) {
   return name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('zh-CN');
 }
 
+// B3 §11.7.14：引用/收藏/札记每次读取经 typed_ref_state 重验来源（撤权不可见/修订变更/有效）。
 const SAVE_COLUMNS =
   'save_id::text as id, source_type, source_id, source_revision, relation_type, status, label_snapshot, ' +
   'row_version::text as row_version, created_at::text as created_at, updated_at::text as updated_at, ' +
-  'deleted_at::text as deleted_at';
+  "deleted_at::text as deleted_at, personal.typed_ref_state(source_type, source_id, source_revision) as source_state";
 const COLLECTION_COLUMNS =
   'collection_id::text as id, title, description, visibility, status, cover_ref, ' +
   'row_version::text as row_version, created_at::text as created_at, updated_at::text as updated_at, ' +
   'deleted_at::text as deleted_at';
 const ITEM_COLUMNS =
   'collection_item_id::text as id, collection_id::text as collection_id, source_type, source_id, source_revision, ' +
-  'position_key, added_at::text as added_at, row_version::text as row_version';
+  "position_key, added_at::text as added_at, row_version::text as row_version, " +
+  "personal.typed_ref_state(source_type, source_id, source_revision) as source_state";
 const NOTE_COLUMNS =
   'note_id::text as id, target_source_type, target_source_id, target_source_revision, note_title, note_body, ' +
   'note_status, visibility, row_version::text as row_version, created_at::text as created_at, ' +
-  'updated_at::text as updated_at, deleted_at::text as deleted_at';
+  "updated_at::text as updated_at, deleted_at::text as deleted_at, " +
+  "personal.typed_ref_state(target_source_type, target_source_id, target_source_revision) as source_state";
 const TAG_COLUMNS =
   'tag_id::text as id, tag_name, normalized_name, color_token, row_version::text as row_version, ' +
   'created_at::text as created_at, updated_at::text as updated_at, deleted_at::text as deleted_at';
@@ -84,6 +87,7 @@ const SAVE_MAP = {
   id: 'id', source_type: 'sourceType', source_id: 'sourceId', source_revision: 'sourceRevision',
   relation_type: 'relationType', status: 'status', label_snapshot: 'labelSnapshot',
   row_version: 'rowVersion', created_at: 'createdAt', updated_at: 'updatedAt', deleted_at: 'deletedAt',
+  source_state: 'sourceState',
 };
 const COLLECTION_MAP = {
   id: 'id', title: 'title', description: 'description', visibility: 'visibility', status: 'status',
@@ -93,13 +97,14 @@ const COLLECTION_MAP = {
 const ITEM_MAP = {
   id: 'id', collection_id: 'collectionId', source_type: 'sourceType', source_id: 'sourceId',
   source_revision: 'sourceRevision', position_key: 'positionKey', added_at: 'addedAt', row_version: 'rowVersion',
+  source_state: 'sourceState',
 };
 const NOTE_MAP = {
   id: 'id', target_source_type: 'targetSourceType', target_source_id: 'targetSourceId',
   target_source_revision: 'targetSourceRevision', note_title: 'noteTitle', note_body: 'noteBody',
   note_status: 'noteStatus',
   visibility: 'visibility', row_version: 'rowVersion', created_at: 'createdAt', updated_at: 'updatedAt',
-  deleted_at: 'deletedAt',
+  deleted_at: 'deletedAt', source_state: 'sourceState',
 };
 const TAG_MAP = {
   id: 'id', tag_name: 'tagName', normalized_name: 'normalizedName', color_token: 'colorToken',
@@ -107,7 +112,8 @@ const TAG_MAP = {
 };
 
 const DB_REASONS = [
-  'TYPED_REF_INVALID', 'SOURCE_REVISION_INVALID', 'VERSION_CONFLICT', 'IDEMPOTENCY_KEY_REUSED',
+  'TYPED_REF_INVALID', 'SOURCE_REVISION_INVALID', 'SOURCE_NOT_VISIBLE', 'SOURCE_REVISION_CHANGED',
+  'SOURCE_RIGHTS_NOT_ALLOWED', 'VERSION_CONFLICT', 'IDEMPOTENCY_KEY_REUSED',
   'GRANT_DENIED', 'RESOURCE_NOT_FOUND', 'IDENTITY_NOT_READY', 'PRINCIPAL_MISMATCH',
 ];
 

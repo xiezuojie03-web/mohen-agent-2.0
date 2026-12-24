@@ -472,6 +472,57 @@ export interface PersonalObjectsRepository {
 export declare function createPersonalObjectsRepository(pool: {connect: Function}): PersonalObjectsRepository;
 export declare const PERSONAL_OBJECT_REASONS: string[];
 
+// G6 Studio→Personal 引用/复制与个人副本（B3 §11.7.14 / XWK-007 / XWK-018）。
+export interface StudioPersonalSave {
+  id: string;
+  sourceType: string;
+  sourceId: string;
+  sourceRevision: string;
+  relationType: string;
+  status: string;
+  labelSnapshot: string | null;
+  rowVersion: number;
+  createdAt: string;
+  updatedAt: string;
+}
+export interface StudioPersonalCopy {
+  id: string;
+  sourceType: string;
+  sourceId: string;
+  sourceRevision: string;
+  sourceRevisionNo: number | null;
+  sourceProjectId: string | null;
+  title: string | null;
+  copyText: string | null;
+  copyPayload: Record<string, unknown>;
+  rightsSnapshot: Record<string, unknown>;
+  provenance: Record<string, unknown>;
+  status: string;
+  rowVersion: number;
+  createdAt: string;
+  updatedAt: string;
+  sourceState?: string;
+}
+export interface StudioPersonalRepository {
+  createConnection(sessionToken: string, input: {
+    action: 'REFERENCE' | 'COPY';
+    sourceRef: PersonalTypedRef;
+    idempotencyKey?: string | null;
+  }): Promise<{
+    mode: 'REFERENCE' | 'COPY';
+    save?: StudioPersonalSave;
+    copy?: StudioPersonalCopy;
+    resourceId: string;
+    sourceState: string;
+    replayed: boolean;
+    receiptId: string;
+  }>;
+  listCopies(sessionToken: string): Promise<StudioPersonalCopy[]>;
+  removeCopy(sessionToken: string, copyId: string, expectedVersion: number): Promise<StudioPersonalCopy>;
+}
+export declare function createStudioPersonalRepository(pool: {connect: Function}): StudioPersonalRepository;
+export declare const STUDIO_SOURCE_KINDS: Readonly<Record<'studio_research_collection' | 'studio_reading_note', string>>;
+
 export interface PersonalAccountPreferences {
   audioMuted: boolean;
   proactiveHintsEnabled: boolean;

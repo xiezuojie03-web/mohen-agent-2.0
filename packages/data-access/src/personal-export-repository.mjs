@@ -165,6 +165,7 @@ async function countExportable(client, principalId) {
     '(select count(*)::int from personal.interest_relations where principal_id = $1::uuid and deleted_at is null) as interest_relations, ' +
     '(select count(*)::int from personal.resume_items where principal_id = $1::uuid and deleted_at is null) as resume_items, ' +
     '(select count(*)::int from personal.journeys where principal_id = $1::uuid and deleted_at is null) as journeys, ' +
+    '(select count(*)::int from personal.personal_copies where principal_id = $1::uuid and deleted_at is null) as copies, ' +
     '(select count(*)::int from personal.domain_events where principal_id = $1::uuid) as domain_events',
     [principalId],
   );
@@ -186,6 +187,7 @@ async function countExportable(client, principalId) {
     interestRelations: Number(row.interest_relations ?? 0),
     resumeItems: Number(row.resume_items ?? 0),
     journeys: Number(row.journeys ?? 0),
+    copies: Number(row.copies ?? 0),
     domainEvents: Number(row.domain_events ?? 0),
   };
 }
@@ -198,6 +200,9 @@ const SOURCE_REFERENCES_SQL =
   'where principal_id = $1::uuid ' +
   'union ' +
   'select target_source_type, target_source_id, target_source_revision from personal.personal_action_notes ' +
+  'where principal_id = $1::uuid and deleted_at is null ' +
+  'union ' +
+  'select source_type, source_id, source_revision from personal.personal_copies ' +
   'where principal_id = $1::uuid and deleted_at is null';
 
 async function countSourceReferences(client, principalId) {
@@ -340,6 +345,34 @@ async function loadExportData(client, categories, principalId) {
     data.saves = rows.map(shapeSave);
   }
 
+  if (selected.has('personal_copies')) {
+    const { rows } = await client.query(
+      'select copy_id::text as id, source_type, source_id, source_revision, source_revision_no, ' +
+      'source_project_id::text as source_project_id, title, copy_text, copy_payload, rights_snapshot, ' +
+      'provenance, status, row_version::text as row_version, created_at::text as created_at, ' +
+      'updated_at::text as updated_at from personal.personal_copies ' +
+      'where principal_id = $1::uuid and deleted_at is null order by created_at asc, copy_id asc',
+      [principalId],
+    );
+    data.copies = rows.map((row) => ({
+      id: row.id,
+      sourceType: row.source_type,
+      sourceId: row.source_id,
+      sourceRevision: row.source_revision,
+      sourceRevisionNo: row.source_revision_no == null ? null : Number(row.source_revision_no),
+      sourceProjectId: row.source_project_id ?? null,
+      title: row.title ?? null,
+      copyText: row.copy_text ?? null,
+      copyPayload: parseJson(row.copy_payload) ?? {},
+      rightsSnapshot: parseJson(row.rights_snapshot) ?? {},
+      provenance: parseJson(row.provenance) ?? {},
+      status: row.status,
+      rowVersion: Number(row.row_version),
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    }));
+  }
+
   if (selected.has('collections')) {
     const { rows: collectionRows } = await client.query(
       'select collection_id::text as id, title, description, visibility, status, ' +
@@ -441,7 +474,10 @@ async function loadExportData(client, categories, principalId) {
       'where principal_id = $1::uuid ' +
       'union all ' +
       'select target_source_type, target_source_id, target_source_revision, \'action_notes\'::text as from_ref ' +
-      'from personal.personal_action_notes where principal_id = $1::uuid and deleted_at is null' +
+      'from personal.personal_action_notes where principal_id = $1::uuid and deleted_at is null ' +
+      'union all ' +
+      'select source_type, source_id, source_revision, \'copies\'::text as from_ref ' +
+      'from personal.personal_copies where principal_id = $1::uuid and deleted_at is null' +
       ') r order by source_type asc, source_id asc, source_revision asc',
       [principalId],
     );
@@ -668,6 +704,9 @@ export function createPersonalExportRepository(pool, options = {}) {
           journeys: counts.journeys,
           domainEvents: counts.domainEvents,
         };
+      } else if (category.key === 'personal_copies') {
+        itemCount = counts.copies;
+        detail = { copies: counts.copies };
       }
       return { ...category, formats: [...category.formats], itemCount, detail };
     });

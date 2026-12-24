@@ -1150,6 +1150,47 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setAssetDetail({asset,references:null,error:"引用与九动作决策当前不可用。"});
     }
   },[apiFetch,projectId]);
+  // G6 Studio→Personal（B3 §11.7.14 / XWK-007）：Reference 默认只登记精确 TypedRef@Revision；Copy 仅用户显式动作
+  // 且源权利 retain 显式允许时才形成独立个人副本；失败按真实 reason 呈现，不推断放行、不自动触发。
+  const [personalHandoff,setPersonalHandoff]=useState<{
+    revisionId:string;busy:"REFERENCE"|"COPY"|null;notice:string|null;error:string|null;
+  }|null>(null);
+  const connectPersonal=useCallback(async(asset:StudioAssetRow,action:"REFERENCE"|"COPY")=>{
+    const sourceType=asset.asset_kind==="research_collection"?"studio_research_collection"
+      :asset.asset_kind==="reading_note"?"studio_reading_note":null;
+    if(!sourceType){setPersonalHandoff({revisionId:asset.revision_id,busy:null,notice:null,error:"仅研究专题集与研读笔记支持引用/复制到个人空间。"});return;}
+    setPersonalHandoff({revisionId:asset.revision_id,busy:action,notice:null,error:null});
+    try{
+      const idempotencyKey=typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():undefined;
+      const response=await apiFetch("/api/personal/studio-refs",{
+        method:"POST",headers:{"content-type":"application/json"},
+        body:JSON.stringify({
+          action,
+          source_ref:{source_type:sourceType,source_id:asset.asset_id,source_revision:asset.revision_id},
+          ...(idempotencyKey?{idempotency_key:idempotencyKey}:{}),
+        }),
+      });
+      const body=await response.json().catch(()=>({})) as {ok?:boolean;reason?:string;replayed?:boolean;sourceState?:string};
+      if(!response.ok||body.ok!==true){
+        const reason=body.reason??`HTTP ${response.status}`;
+        const message=reason==="SOURCE_RIGHTS_NOT_ALLOWED"?"源权利未显式允许保留/复制，未创建副本（不推断放行）。"
+          :reason==="SOURCE_REVISION_CHANGED"?"来源修订已变更，请刷新资产后重新操作。"
+          :reason==="SOURCE_NOT_VISIBLE"?"来源当前不可见（可能已撤权或不属于当前账户）。"
+          :reason==="TYPED_REF_INVALID"?"来源引用不合法（未登记或与资产类别不符）。"
+          :reason==="PRINCIPAL_MISMATCH"?"仅来源项目所有者本人可操作。"
+          :reason==="AUTH_REQUIRED"?"请先登录后再操作个人空间。"
+          :`操作未完成（${reason}）`;
+        setPersonalHandoff({revisionId:asset.revision_id,busy:null,notice:null,error:message});
+        return;
+      }
+      const notice=action==="REFERENCE"
+        ?`已引用到个人空间（Reference）：只登记精确引用 ${asset.asset_id.slice(0,8)}@${asset.revision_id.slice(0,8)}，不复制正文${body.replayed?"（重复提交已幂等返回）":""}。`
+        :`已显式复制为独立个人副本（Copy）：仅属于你；删除副本不删除 Studio 源对象${body.replayed?"（重复提交已幂等返回）":""}。`;
+      setPersonalHandoff({revisionId:asset.revision_id,busy:null,notice,error:null});
+    }catch{
+      setPersonalHandoff({revisionId:asset.revision_id,busy:null,notice:null,error:"操作未完成（网络错误）"});
+    }
+  },[apiFetch]);
   const reloadSources=useCallback(()=>{
     // 上传成功后重取私有原件清单：复用既有 effect 依赖（fingerprint 递增触发重读）。
     setSourceRefreshKey(k=>k+1);
@@ -4191,6 +4232,30 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                                         setObservationBody(typeof asset.payload?.body==="string"?asset.payload.body:"");
                                       }
                                     }}>以此修订继续编辑（CAS 新版本）</button>
+                                )}
+                                {(asset.asset_kind==="reading_note"||asset.asset_kind==="research_collection") && (
+                                  <div className="studio__personal-handoff">
+                                    <button type="button" className="studio__link-btn"
+                                      disabled={personalHandoff?.revisionId===asset.revision_id&&personalHandoff.busy!==null}
+                                      onClick={()=>void connectPersonal(asset,"REFERENCE")}>
+                                      {personalHandoff?.revisionId===asset.revision_id&&personalHandoff.busy==="REFERENCE"
+                                        ?"正在引用…":"引用到个人空间（Reference）"}
+                                    </button>
+                                    <button type="button" className="studio__link-btn"
+                                      disabled={personalHandoff?.revisionId===asset.revision_id&&personalHandoff.busy!==null}
+                                      onClick={()=>void connectPersonal(asset,"COPY")}>
+                                      {personalHandoff?.revisionId===asset.revision_id&&personalHandoff.busy==="COPY"
+                                        ?"正在复制…":"显式复制为个人副本（Copy）"}
+                                    </button>
+                                    <p className="studio__drawer-note">
+                                      默认只引用该精确修订，不复制正文；复制是独立个人副本且需源权利显式允许 retain，
+                                      不转移项目资产；删除个人副本不影响本处源对象。
+                                    </p>
+                                    {personalHandoff?.revisionId===asset.revision_id&&personalHandoff.notice&&
+                                      <p role="status" className="studio__drawer-note">{personalHandoff.notice}</p>}
+                                    {personalHandoff?.revisionId===asset.revision_id&&personalHandoff.error&&
+                                      <p role="alert" className="studio__drawer-note">{personalHandoff.error}</p>}
+                                  </div>
                                 )}
                               </div>
                             )}

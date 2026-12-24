@@ -46,6 +46,23 @@ interface LiveSaveRow {
   status: string;
   labelSnapshot: string | null;
   updatedAt: string;
+  // B3 §11.7.14：读时经 typed_ref_state 重验来源，VALID / SOURCE_REVISION_CHANGED / SOURCE_NOT_VISIBLE。
+  sourceState?: string | null;
+}
+interface LiveCopyRow {
+  id: string;
+  sourceType: string;
+  sourceId: string;
+  sourceRevision: string;
+  sourceRevisionNo: number | null;
+  sourceProjectId: string | null;
+  title: string | null;
+  copyText: string | null;
+  status: string;
+  rowVersion: number;
+  updatedAt: string;
+  // B3 §11.7.14：每次读取重验来源可见性与当前修订，不假定永久授权。
+  sourceState?: string | null;
 }
 interface LiveCollectionRow {
   id: string;
@@ -129,6 +146,7 @@ interface LivePersonalData {
   state: "LOADING" | "READY" | "PARTIAL" | "ERROR";
   principal: LivePrincipalRow | null;
   saves: LiveSaveRow[];
+  copies: LiveCopyRow[];
   collections: LiveCollectionRow[];
   notes: LiveNoteRow[];
   tags: LiveTagRow[];
@@ -150,6 +168,7 @@ const EMPTY_LIVE_DATA: LivePersonalData = {
   state: "LOADING",
   principal: null,
   saves: [],
+  copies: [],
   collections: [],
   notes: [],
   tags: [],
@@ -195,6 +214,8 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
   const tasks: Array<() => Promise<unknown>> = [
     () => read("/api/personal/principal", (b) => b as unknown as LivePrincipalRow, "principal"),
     () => read("/api/personal/saves", (b) => (b.saves ?? []) as LiveSaveRow[], "saves"),
+    // G6 Studio→Personal：本人显式复制的独立个人副本（每次读取经来源状态重验）。
+    () => read("/api/personal/copies", (b) => (b.copies ?? []) as LiveCopyRow[], "copies"),
     () => read("/api/personal/collections", (b) => (b.collections ?? []) as LiveCollectionRow[], "collections"),
     () => read("/api/personal/action-notes", (b) => (b.notes ?? []) as LiveNoteRow[], "notes"),
     () => read("/api/personal/tags", (b) => (b.tags ?? []) as LiveTagRow[], "tags"),
@@ -239,11 +260,12 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
   for (const task of tasks) results.push(await task());
 
   const [
-    principal, saves, collections, notes, tags, grants, works, preferencesResult,
+    principal, saves, copies, collections, notes, tags, grants, works, preferencesResult,
     interestsResult, resumeItems, watchSources, journeys,
   ] = results as unknown as [
     LivePrincipalRow | null,
     LiveSaveRow[] | null,
+    LiveCopyRow[] | null,
     LiveCollectionRow[] | null,
     LiveNoteRow[] | null,
     LiveTagRow[] | null,
@@ -267,6 +289,7 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     state,
     principal,
     saves: saves ?? [],
+    copies: copies ?? [],
     collections: collections ?? [],
     notes: notes ?? [],
     tags: tags ?? [],
@@ -804,8 +827,39 @@ function LiveOverview({
                     </span>
                     <span className="personal__save-revision">
                       源对象 {save.sourceType}@{save.sourceRevision.slice(0, 8)} · {save.status}
+                      {typeof save.sourceState === "string" && save.sourceState !== "VALID"
+                        ? ` · ${copySourceStateLabel(save.sourceState)}`
+                        : ""}
                     </span>
                     <span className="personal__recent-meta">{new Date(save.updatedAt).toLocaleString("zh-CN")}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </LiveDataPanel>
+
+          <LiveDataPanel
+            id="personal-live-copies"
+            title="个人副本（Studio 显式复制）"
+            sub="你明确复制的独立个人副本；删除副本不删除 Studio 源对象"
+            failed={failed("copies")}
+            count={live.copies.length}
+          >
+            {live.copies.length === 0 ? (
+              <p className="personal__empty-note">
+                还没有个人副本。只有在 Studio 的研究专题集或研读笔记里由你明确选择「显式复制为个人副本（Copy）」时才会创建；
+                默认只做引用（Reference），不复制正文。
+              </p>
+            ) : (
+              <ul className="personal__save-list">
+                {live.copies.map((copy) => (
+                  <li key={copy.id} className="personal__save">
+                    <span className="personal__save-label">{copy.title ?? "未命名副本"} · 独立个人副本</span>
+                    <span className="personal__save-revision">
+                      来源 {copy.sourceType}@{copy.sourceRevision.slice(0, 8)} · {copy.status} · {copySourceStateLabel(copy.sourceState)}
+                    </span>
+                    <span className="personal__recent-meta">{new Date(copy.updatedAt).toLocaleString("zh-CN")}</span>
+                    <LiveCopyDeleteButton copy={copy} onChanged={onRetry} />
                   </li>
                 ))}
               </ul>
@@ -844,6 +898,62 @@ function noteBodyPreview(text: string | null | undefined): string {
   const trimmed = (text ?? "").replace(/\s+/g, " ").trim();
   if (!trimmed) return "（未填写正文）";
   return trimmed.length > 60 ? `${trimmed.slice(0, 60)}…` : trimmed;
+}
+
+// B3 §11.7.14：Personal 引用/副本每次读取经 typed_ref_state 重验；失效只提示，不假定永久授权。
+function copySourceStateLabel(state: string | null | undefined): string {
+  if (state === "VALID") return "来源有效";
+  if (state === "SOURCE_REVISION_CHANGED") return "来源已有新修订 · 待重新评估";
+  if (state === "SOURCE_NOT_VISIBLE") return "来源不可见 · 已撤权";
+  return "来源状态未提供";
+}
+
+// G6 Studio→Personal：删除个人副本只解除本人的独立副本（软删除 + CAS），不删除也不修改 Studio 源对象。
+function LiveCopyDeleteButton({ copy, onChanged }: { copy: LiveCopyRow; onChanged: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function removeCopy() {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const idempotencyKey = makeIdempotencyKey();
+      const res = await fetch(`/api/personal/copies/${encodeURIComponent(copy.id)}`, {
+        method: "DELETE",
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          expected_version: copy.rowVersion,
+          ...(idempotencyKey ? { idempotency_key: idempotencyKey } : {}),
+        }),
+      });
+      const payload = (await res.json().catch(() => ({}))) as { ok?: boolean; reason?: string };
+      if (!res.ok || payload.ok !== true) {
+        setError(`删除副本未完成（${payload.reason ?? `HTTP ${res.status}`}）`);
+        return;
+      }
+      onChanged();
+    } catch {
+      setError("删除副本未完成（网络错误）");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <button type="button" className="personal__link-btn" disabled={busy} onClick={() => void removeCopy()}>
+        {busy ? "正在删除副本…" : "删除副本（不影响 Studio 源对象）"}
+      </button>
+      {error && (
+        <span role="alert" className="personal__hold-note">
+          {error}
+        </span>
+      )}
+    </>
+  );
 }
 
 // 波次6：PER-017/018 Live 札记交互接既有 POST/PATCH/DELETE API（Owner 来自可信 Session，
@@ -2355,7 +2465,7 @@ function LiveControl({
         <h2 className="personal__panel-title" id="personal-services-heading">
           个人服务状态
         </h2>
-        <p className="personal__panel-desc">收藏、专题集、札记与标签已真实接通；账号级偏好（MOH-005 / PD-03）、个人数据导出/删除（PER-022/PER-023 / PD-02/PD-08，含 P-03 六表）与 P-03 兴趣脉络/继续体验/我的旅程已接通真实服务；继续体验已启用个人旅程与观看 WATCH 来源（观看经 WATCH 正式 Checkpoint 服务重核，不直连观看表），探索/创作来源显示来源暂不可恢复；Agent 候选生成在 G2 消费链通过前关闭；PersonalDataGrant 激活保持 HOLD（XWK-014 有效授权未证前默认 DENY，503 不算成功）。</p>
+        <p className="personal__panel-desc">收藏、专题集、札记与标签已真实接通；账号级偏好（MOH-005 / PD-03）、个人数据导出/删除（PER-022/PER-023 / PD-02/PD-08，含 P-03 六表与 Studio 显式复制的个人副本）与 P-03 兴趣脉络/继续体验/我的旅程已接通真实服务；Studio→Personal 连接（XWK-007）已接通真实服务：默认只做精确修订引用，复制必须由你明确动作且源权利显式允许 retain，删除副本不删除 Studio 源对象；继续体验已启用个人旅程与观看 WATCH 来源（观看经 WATCH 正式 Checkpoint 服务重核，不直连观看表），探索/创作来源显示来源暂不可恢复；Agent 候选生成在 G2 消费链通过前关闭；PersonalDataGrant 激活保持 HOLD（XWK-014 有效授权未证前默认 DENY，503 不算成功）。</p>
         <ul className="personal__services">
           {PERSONAL_SERVICES.map((service) => (
             <li key={service.key} className="personal__service">

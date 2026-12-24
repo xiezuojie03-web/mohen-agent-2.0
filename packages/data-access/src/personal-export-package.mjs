@@ -72,6 +72,12 @@ export const PERSONAL_EXPORT_CATEGORIES = Object.freeze([
     description: '你本人确认的兴趣主题/候选/关系、继续体验 Resume 索引、个人旅程与领域事件（P-03）；只含你名下的 Personal 自有记录。',
     formats: Object.freeze(['json']),
   }),
+  Object.freeze({
+    key: 'personal_copies',
+    label: '个人副本（Studio 显式复制）',
+    description: '你明确复制为独立个人资产的 Studio 研究专题集/研读笔记副本（B3 §11.7.14），含复制时精确来源修订、内容快照、权利快照与来源谱系；不等于源项目资产。',
+    formats: Object.freeze(['json']),
+  }),
 ]);
 
 export const PERSONAL_EXPORT_CATEGORY_KEYS = Object.freeze(PERSONAL_EXPORT_CATEGORIES.map((item) => item.key));
@@ -120,9 +126,9 @@ export const PERSONAL_EXPORT_UNAVAILABLE_CATEGORIES = Object.freeze([
   }),
   Object.freeze({
     key: 'uploads_and_copies',
-    label: '个人上传资料与个人创作副本',
+    label: '个人上传资料',
     reason: 'NO_STORED_DATA',
-    detail: '当前 Personal 域没有已登记的个人上传/独立 Copy 存储（Studio→Personal 连接未接通），无可导出数据。',
+    detail: '当前 Personal 域没有已登记的个人上传资料存储，无可导出数据；Studio 显式复制形成的个人副本见「个人副本（Studio 显式复制）」类别。',
   }),
 ]);
 
@@ -212,6 +218,9 @@ function buildSourceReferences(data) {
     }, 'action_notes');
   }
   for (const ref of data.referenceSources ?? []) add(ref, ref.from ?? 'source');
+  for (const copy of data.copies ?? []) {
+    add({ sourceType: copy.sourceType, sourceId: copy.sourceId, sourceRevision: copy.sourceRevision }, 'copies');
+  }
   return [...map.values()]
     .map((ref) => ({ ...ref, referencedBy: ref.referencedBy.sort() }))
     .sort((a, b) => `${a.sourceType}|${a.sourceId}|${a.sourceRevision}`.localeCompare(`${b.sourceType}|${b.sourceId}|${b.sourceRevision}`));
@@ -288,6 +297,12 @@ function categoryEntries(category, data, context) {
       note: '仅输出 TypedRef@Revision 与引用来源类别；不复制 Studio/EXP/WATCH/Knowledge/World 源资产原件。',
       references: context.sourceReferences,
     }));
+  } else if (category === 'personal_copies') {
+    add('personal_copies/copies.json', jsonFile({
+      policy: 'INDEPENDENT_PERSONAL_COPY',
+      note: 'Studio 显式复制的独立个人副本：含复制时来源 TypedRef@Revision、内容快照、权利快照与来源谱系；删除副本不删除 Studio 源对象。',
+      copies: data.copies ?? [],
+    }));
   } else if (category === 'personal_experience') {
     const experience = data.personalExperience ?? {};
     add('personal_experience/interest-topics.json', jsonFile({ topics: experience.interestTopics ?? [] }));
@@ -313,6 +328,7 @@ function itemCountOf(category, data, context) {
     case 'tags': return data.tags?.length ?? 0;
     case 'grants': return (data.grants?.length ?? 0) + (data.grantEvents?.length ?? 0);
     case 'source_references': return context.sourceReferences.length;
+    case 'personal_copies': return data.copies?.length ?? 0;
     case 'personal_experience': {
       const experience = data.personalExperience ?? {};
       return (experience.interestTopics?.length ?? 0)

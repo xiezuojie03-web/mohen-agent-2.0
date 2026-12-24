@@ -7,12 +7,18 @@ import { resolve } from "node:path";
 // 其余行为合同详见 stc06-g12-personal-export-delete.test.ts。
 const src = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
 
-describe("STC-06 Batch-12 WP-G6-07 Studio→Personal / 真源隔离 HOLD", () => {
-  it("当前无 Studio→Personal handoff/Adapter 服务路径（XWK-007 NOT_CONNECTED）", () => {
-    // 只登记 work_revision，无 Studio 来源类型注册证据。
-    const migration = src("supabase/migrations/20261208122000_personal_03_personal_objects.sql");
-    expect(migration).toContain("values ('work_revision'");
-    expect(migration).toContain("未登记或未对该用途开放的 source_type 一律拒绝");
+describe("STC-06 Batch-12 WP-G6-07 Studio→Personal / 真源隔离（Batch-12 已接通 Reference/Copy）", () => {
+  it("基础迁移仅登记 work_revision；Studio 来源类型由 Batch-12 迁移单独登记（不改写历史迁移）", () => {
+    const base = src("supabase/migrations/20261208122000_personal_03_personal_objects.sql");
+    expect(base).toContain("values ('work_revision'");
+    expect(base).toContain("未登记或未对该用途开放的 source_type 一律拒绝");
+    expect(base).not.toContain("'research_collection'");
+    expect(base).not.toContain("'reading_note'");
+    const batch12 = src("supabase/migrations/20261224120000_stc06_batch12_studio_personal_connection.sql");
+    expect(batch12).toContain("values ('studio_research_collection', true, true, true, true, true)");
+    expect(batch12).toContain("('studio_reading_note', true, true, true, true, true)");
+    expect(batch12).toContain("SOURCE_NOT_VISIBLE");
+    expect(batch12).toContain("SOURCE_REVISION_CHANGED");
   });
 
   it("未登记 TypedRef 默认拒绝，Personal 只写 personal 域", () => {
@@ -21,10 +27,17 @@ describe("STC-06 Batch-12 WP-G6-07 Studio→Personal / 真源隔离 HOLD", () =>
     expect(repo).not.toMatch(/insert\s+into\s+(world|knowledge)\./i);
   });
 
-  it("Studio 来源类型（research_collection/reading_note）未注册为可 Save 类型", () => {
-    const migration = src("supabase/migrations/20261208122000_personal_03_personal_objects.sql");
-    expect(migration).not.toContain("'research_collection'");
-    expect(migration).not.toContain("'reading_note'");
+  it("Studio→Personal 连接服务只读 Studio 源，不写 Studio/Knowledge/World/Publication 真源", () => {
+    const repo = src("packages/data-access/src/studio-personal-repository.mjs");
+    expect(repo).toMatch(/from studio\.asset_heads/);
+    expect(repo).toContain("personal.personal_copies");
+    expect(repo).toContain("SOURCE_RIGHTS_NOT_ALLOWED");
+    expect(repo).toContain("personal.typed_ref_state");
+    expect(repo).not.toMatch(/(insert\s+into|update\s+|delete\s+from)\s+(studio|world|knowledge|publication)\./i);
+    const api = resolve(process.cwd(), "apps/web/app/api/personal");
+    expect(existsSync(resolve(api, "studio-refs", "route.ts"))).toBe(true);
+    expect(existsSync(resolve(api, "copies", "route.ts"))).toBe(true);
+    expect(existsSync(resolve(api, "copies", "[copyId]", "route.ts"))).toBe(true);
   });
 });
 

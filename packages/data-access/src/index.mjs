@@ -299,6 +299,11 @@ export {
   createPersonalObjectsRepository,
   PERSONAL_OBJECT_REASONS,
 } from './personal-objects-repository.mjs';
+// G6 Studio→Personal 引用/复制与个人副本（B3 §11.7.14 / XWK-007 / XWK-018）。
+export {
+  createStudioPersonalRepository,
+  STUDIO_SOURCE_KINDS,
+} from './studio-personal-repository.mjs';
 // MOH-005/PD-03 账号级偏好（B3 §11.7.12）。
 export {
   createPersonalPreferencesRepository,

@@ -86,7 +86,7 @@ function zeroBreakdown() {
     saves: 0, collections: 0, collectionItems: 0, actionNotes: 0, tags: 0, tagAssignments: 0,
     preferenceCurrent: 0, preferenceEvents: 0,
     interestTopics: 0, interestCandidates: 0, interestRelations: 0,
-    resumeItems: 0, journeys: 0, domainEvents: 0,
+    resumeItems: 0, journeys: 0, domainEvents: 0, copies: 0,
   };
 }
 
@@ -341,6 +341,7 @@ async function buildPreviewInTx(client, principalId, input, options = {}) {
       '(select count(*)::int from personal.interest_relations where principal_id = $1::uuid) as interest_relations, ' +
       '(select count(*)::int from personal.resume_items where principal_id = $1::uuid) as resume_items, ' +
       '(select count(*)::int from personal.journeys where principal_id = $1::uuid) as journeys, ' +
+      '(select count(*)::int from personal.personal_copies where principal_id = $1::uuid) as copies, ' +
       '(select count(*)::int from personal.domain_events where principal_id = $1::uuid) as domain_events',
       [principalId],
     );
@@ -360,6 +361,7 @@ async function buildPreviewInTx(client, principalId, input, options = {}) {
       resumeItems: Number(row.resume_items ?? 0),
       journeys: Number(row.journeys ?? 0),
       domainEvents: Number(row.domain_events ?? 0),
+      copies: Number(row.copies ?? 0),
     };
   }
 
