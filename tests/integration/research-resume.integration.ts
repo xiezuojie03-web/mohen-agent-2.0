@@ -39,7 +39,7 @@ it('allows one atomic resume winner across independent PostgreSQL connections',a
  expect(results.filter(r=>r.status==='done')).toHaveLength(1);
  expect(results.filter(r=>r.status==='hold')).toHaveLength(1);expect(model.run).toHaveBeenCalledTimes(1);
  expect(model.run.mock.calls[0][2].budget.ceiling).toBe(8);
- expect(model.run.mock.calls[0][3]).toEqual({projectId,sessionToken:mockResearchSession});
+ expect(model.run.mock.calls[0][3]).toEqual({projectId,sessionToken:mockResearchSession,externalProcessing:'allowed'});
  expect(Number(await queryValue("select count(*) from public.research_events where task_id=:'id' and event='resumed'",{id:taskId}))).toBe(1);
 });
 it('preserves a durable prerequisite HOLD when a resumed research result is degraded',async()=>{

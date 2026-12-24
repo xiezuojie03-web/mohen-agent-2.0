@@ -80,8 +80,9 @@ test('Studio wiring uses existing Owner-scoped project read and does not promote
  const pre=readFileSync(new URL('../../apps/web/lib/mohen-agent/research-prerequisites.ts',import.meta.url),'utf8');
  assert.match(research,/readStudioResearchProject\(studioContext\.projectId,studioContext\.sessionToken/);
  assert.match(research,/sharedL0L4CoverageComplete:false/);
- assert.match(research,/if \(!studioContext \|\| knowledgeRoute\?\.should_discover_sources\)/);
- assert.match(task,/\{projectId:binding\.projectId,sessionToken:binding\.sessionToken\}/);
+ // Studio 仅在确认合格库存缺口且未声明 external_processing=local_only 时发起外部来源发现（local_only 收紧）。
+ assert.match(research,/if \(!studioContext \|\| \(knowledgeRoute\?\.should_discover_sources && studioContext\.externalProcessing !== "local_only"\)\)/);
+ assert.match(task,/\{projectId:binding\.projectId,sessionToken:binding\.sessionToken(?:,|\})/);
  assert.match(task,/knowledgeRoute/);
  assert.doesNotMatch(pre,/missing\.push\('SOURCE_ACQUISITION_UNAVAILABLE'\)/);
 });
