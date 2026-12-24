@@ -25,7 +25,7 @@ export interface WatchEntry {
   chapter: number | null;
 }
 
-function safeReturnAnchor(raw: string): string | null {
+export function safeReturnAnchor(raw: string): string | null {
   if (raw.length > MAX_RETURN_ANCHOR_LENGTH) return null;
   if (!raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/\\")) return null;
   // eslint-disable-next-line no-control-regex

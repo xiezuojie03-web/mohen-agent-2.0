@@ -25,11 +25,13 @@ import {
   resetDemoExpState,
   selectDemoSurface,
   DEMO_EXP_ACTOR,
+  type DemoExpEntry,
   type DemoExplorationObject,
   type DemoSurfaceKind,
 } from "../lib/exploration/demo-exploration-repository";
 import { isDemoMode } from "../lib/mohen/demo/demo-session";
 import { buildWatchHref } from "../../lib/watch-entry";
+import { buildExploreSelfHref, resolveExploreReturnHref } from "../../lib/explore-entry";
 import { linkForExpObject } from "../lib/watch/watch-demo-links";
 import ExploreSpatialPanel from "./ExploreSpatialPanel";
 import { deriveSpatialPanelState, spatialEvidenceUrl, type SpatialPanelState } from "../../lib/spatial-evidence-view";
@@ -57,10 +59,13 @@ export interface ExploreOrigin {
   perspectiveLabel: string | null;
   cardId: string | null;
   question: string | null;
-  objectRef: { dataMode: string; type: string; id: string; revision?: string } | null;
+  /** URL 交入的对象引用（不含 dataMode：模式由运行时 isDemoMode() 决定，URL 不可自报模式）。 */
+  objectRef: { type: string; id: string; revision?: string } | null;
   evidenceRefs: string[] | null;
   sourceRefs: string[] | null;
   trackPhase: number | null;
+  /** C-03：WATCH 交入或返回链中的章节序号（导航引用，不是观看授权）。 */
+  chapter?: number | null;
   /** WP-G5-01：入口主题键（typed ref），Live 空间/时间读取据此隔离，避免静默回退全局最新投影。 */
   topicKey?: string | null;
   /** EXP-032（WP-G5-02）：可选探索会话引用，仅用于 Live 只读元数据入口，不是权限凭据。 */
@@ -101,13 +106,15 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
   const [dataMode, setDataMode] = useState<"DEMO" | "LIVE" | "loading">("loading");
   const [model, setModel] = useState<ExplorationModelState | null>(null);
   const [entryStatus, setEntryStatus] = useState<string | null>(null);
+  const [entryReason, setEntryReason] = useState<string | null>(null);
   const [evidenceOpen, setEvidenceOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [surfaceIntent, setSurfaceIntent] = useState<string | null>(origin.question);
   const [surfaceOverride, setSurfaceOverride] = useState<DemoSurfaceKind | null>(null);
 
+  // 仅在 isDemoMode() 分支传给本地 Demo 仓库：DEMO 模式与来源表面如实标注（watch 来源不再冒充 home）。
   const originRef = origin.objectRef;
-  const originEntry = useMemo(
+  const originEntry = useMemo<DemoExpEntry>(
     () => ({
       intent: origin.question,
       returnAnchor: {
@@ -118,16 +125,16 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
       },
       originRef: originRef
         ? {
-            dataMode: "DEMO" as const,
+            dataMode: "DEMO",
             type: originRef.type,
             id: originRef.id,
             revision: originRef.revision,
-            sourceSurface: "home" as const,
+            sourceSurface: origin.from === "watch" ? "watch" : "home",
           }
         : null,
       evidenceRefs: origin.evidenceRefs,
     }),
-    [origin.question, origin.perspectiveKey, origin.cardId, origin.trackPhase, originRef, origin.evidenceRefs],
+    [origin.from, origin.question, origin.perspectiveKey, origin.cardId, origin.trackPhase, originRef, origin.evidenceRefs],
   );
 
   const focusRef = useRef<FocusState | null>(null);
@@ -151,6 +158,7 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
       const resolved = getOrCreateDemoExpState(originEntry);
       setModel(resolved.state);
       setEntryStatus(resolved.status);
+      setEntryReason(resolved.reason ?? null);
       anchorRef.current = readDemoEntryAnchor();
     } else {
       setDataMode("LIVE");
@@ -588,63 +596,86 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
     const resolved = getOrCreateDemoExpState(originEntry);
     setModel(resolved.state);
     setEntryStatus(resolved.status);
+    setEntryReason(resolved.reason ?? null);
+    anchorRef.current = readDemoEntryAnchor();
     setSurfaceOverride(null);
     setNotice(null);
   }
 
-  const returnHref = useMemo(() => {
-    // C-03：来自 WATCH 时原路返回同一作品与章节（返回锚点已在 page 侧限定为 /watch 站内路径）。
-    if (origin.from === "watch" && origin.returnPath) return origin.returnPath;
-    const anchor = anchorRef.current ?? (origin.perspectiveKey || origin.cardId
-      ? {
+  // EXP-027：当前 URL 入口锚点优先于旧 sessionStorage 锚点；WATCH 来源走严格校验的 /watch 返回路径。
+  const returnHref = useMemo(
+    () =>
+      resolveExploreReturnHref(
+        {
+          from: origin.from,
           perspectiveKey: origin.perspectiveKey,
           cardId: origin.cardId,
           trackPhase: origin.trackPhase,
           question: origin.question,
-          originRef: null,
-        }
-      : null);
-    if (!anchor) return null;
-    const params = new URLSearchParams();
-    if (anchor.perspectiveKey) params.set("return", anchor.perspectiveKey);
-    if (anchor.cardId) {
-      params.set("card", anchor.cardId);
-      params.set("focus", anchor.cardId);
-    }
-    // 与 HOME 写入口一致的规范化小数位（toFixed(4)），保证往返位置可稳定恢复。
-    if (anchor.trackPhase != null && Number.isFinite(anchor.trackPhase)) {
-      params.set("phase", anchor.trackPhase.toFixed(4));
-    }
-    if (anchor.question) params.set("question", anchor.question);
-    const query = params.toString();
-    return query ? `/?${query}` : "/";
+          returnPath: origin.returnPath,
+        },
+        anchorRef.current,
+      ),
+    [
+      origin.from,
+      origin.returnPath,
+      origin.perspectiveKey,
+      origin.cardId,
+      origin.trackPhase,
+      origin.question,
+      model?.session.sessionId,
+    ],
+  );
+
+  // C-03：当前探索对象 → 其对应演示作品（只在存在关系边时出现，不推测推荐）。
+  // EXP→WATCH 传精确 WorkRevision 引用与回到 EXP 当前上下文的 returnAnchor（EXP-027 返回锚点适配），
+  // 不把返回地址伪装成 from=watch 新交入；WATCH 目标端与消费侧适配/反向返回分别由 Batch-16/19 核验。
+  const watchLink = useMemo(() => {
+    if (dataMode !== "DEMO") return null;
+    const link = linkForExpObject(object?.subjectRef ?? null);
+    if (!link || !object) return null;
+    const selfHref = buildExploreSelfHref(
+      {
+        from: origin.from,
+        perspectiveKey: origin.perspectiveKey,
+        cardId: origin.cardId,
+        trackPhase: origin.trackPhase,
+        question: origin.question,
+        returnPath: origin.returnPath,
+        topicKey: origin.topicKey,
+        chapter: origin.chapter ?? null,
+        objectRef: origin.objectRef,
+        evidenceRefs: origin.evidenceRefs,
+      },
+      {
+        id: object.subjectRef,
+        type: origin.objectRef?.id === object.subjectRef ? origin.objectRef.type : "entity",
+        revision: object.sourceRevision,
+        evidenceRefs: object.evidenceRefs,
+      },
+    );
+    return {
+      link,
+      selfHref,
+      href: buildWatchHref(
+        { work_id: link.workId, revision_id: link.revision },
+        { from: "explore", returnAnchor: selfHref, chapter: link.chapter },
+      ),
+    };
   }, [
+    dataMode,
+    object,
     origin.from,
-    origin.returnPath,
     origin.perspectiveKey,
     origin.cardId,
     origin.trackPhase,
     origin.question,
-    model?.session.sessionId,
+    origin.returnPath,
+    origin.topicKey,
+    origin.chapter,
+    origin.objectRef,
+    origin.evidenceRefs,
   ]);
-
-  // C-03：当前探索对象 → 其对应演示作品（只在存在关系边时出现，不推测推荐）。
-  const watchLink = useMemo(() => {
-    if (dataMode !== "DEMO") return null;
-    const link = linkForExpObject(object?.subjectRef ?? null);
-    if (!link) return null;
-    const returnParams = new URLSearchParams();
-    returnParams.set("from", "watch");
-    returnParams.set("object", object?.subjectRef ?? "");
-    returnParams.set("return", origin.from === "home" ? returnHref ?? "/" : "/explore");
-    return {
-      link,
-      href: buildWatchHref(
-        { work_id: link.workId, revision_id: link.revision },
-        { from: "explore", returnAnchor: `/explore?${returnParams.toString()}`, chapter: link.chapter },
-      ),
-    };
-  }, [dataMode, object?.subjectRef, origin.from, returnHref]);
 
   if (dataMode === "loading") {
     return <div className="explore r4-exp" aria-busy="true" />;
@@ -681,6 +712,32 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
         pathControls={<span className="explore__path-note">Live 会话与路径持久化未获授权（H-12/H-13）</span>}
         narrative={
           <>
+            {(origin.objectRef || (origin.sourceRefs && origin.sourceRefs.length > 0) || (origin.evidenceRefs && origin.evidenceRefs.length > 0) || origin.chapter != null) && (
+              <section
+                className="explore__origin-refs"
+                aria-label="入口交入引用"
+                data-object-mode="LIVE"
+                data-entry-object={origin.objectRef?.id ?? ""}
+              >
+                <p className="explore__section-title">入口交入引用（LIVE · 未作为已核验焦点）</p>
+                {origin.objectRef && (
+                  <p className="explore__note">
+                    对象引用：{origin.objectRef.type}:{origin.objectRef.id} @ {origin.objectRef.revision ?? "未指定修订"}
+                  </p>
+                )}
+                {origin.chapter != null && <p className="explore__note">交入章节：{origin.chapter}</p>}
+                {origin.sourceRefs && origin.sourceRefs.length > 0 && (
+                  <p className="explore__note">来源引用：{origin.sourceRefs.join("、")}</p>
+                )}
+                {origin.evidenceRefs && origin.evidenceRefs.length > 0 && (
+                  <p className="explore__note">证据引用：{origin.evidenceRefs.join("、")}</p>
+                )}
+                <p className="explore__note">
+                  URL 引用不是权限凭证；Live 下未经资格/Revision/来源重核通过前不绑定为当前焦点、不推导 WATCH 作品入口，
+                  对象详情 423 与 H-12 会话持久化 HOLD 保持不变。
+                </p>
+              </section>
+            )}
             <section className="explore__session-meta" aria-label="探索会话元数据">
               <p className="explore__section-title">
                 会话元数据 · GET /api/explore/sessions{origin.sessionId ? `/${origin.sessionId}` : "（未传入 session_id）"}
@@ -969,13 +1026,19 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
               {origin.trackPhase != null ? <> · 轨道位置 {origin.trackPhase.toFixed(3)}</> : null}
             </div>
           )}
-          <p className="r4-exp-caption__note">
+          <p
+            className="r4-exp-caption__note"
+            data-entry-status={entryStatus ?? undefined}
+            data-origin-mode="DEMO"
+            data-return-href={returnHref ?? undefined}
+          >
             演示模式 · 对象为模拟夹具，不代表正式知识结论或 G5 资格
             {entryUnbound
               ? " · 该策展主题尚未绑定来源与证据，无法形成可核验焦点；未编造来源、未静默替换为其他对象"
               : entryUnresolved
                 ? " · 交入对象不可用，未静默替换为其他对象"
                 : ""}
+            {(entryUnbound || entryUnresolved) && entryReason ? `（${entryReason}）` : ""}
           </p>
         </>
       }

@@ -97,6 +97,7 @@ function exploreHref(card: HomeCardViewModel, perspectiveKey: string, phase: num
   const perspective = PERSPECTIVES.find((p) => p.key === perspectiveKey);
   if (perspective?.topicKey) params.set("topic", perspective.topicKey);
   params.set("card", card.cardId);
+  params.set("focus", card.cardId);
   params.set("object", card.objectRef.id);
   params.set("objectType", card.objectRef.type);
   if (card.objectRef.revision) params.set("revision", card.objectRef.revision);

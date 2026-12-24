@@ -493,27 +493,51 @@ function isStoredExpState(value: unknown): value is StoredExpState {
  * - 存档有效：恢复 Session/Focus/Trail/Branch/Observation（刷新与路由往返都可靠）；
  * - Fixture 版本变化：丢弃失效 EXP 状态（显式、可测试），不静默沿用旧引用。
  */
-export function getOrCreateDemoExpState(entry: DemoExpEntry): { state: ExplorationModelState; status: DemoExpEntryResolution["status"] } {
+export function getOrCreateDemoExpState(entry: DemoExpEntry): {
+  state: ExplorationModelState;
+  status: DemoExpEntryResolution["status"];
+  reason: string | null;
+} {
   const session = readDemoSession();
   const raw = session?.expState ?? null;
   if (isStoredExpState(raw) && raw.expFixtureVersion === EXP_DEMO_FIXTURE_VERSION) {
     // 入口交入新对象：以交入对象为初始 Focus（不沿用旧会话的无关焦点）。
     const resolved = resolveDemoEntryRef(entry.originRef, entry.evidenceRefs);
-    if (entry.originRef && resolved.ok && resolved.object) {
+    if (entry.originRef) {
+      if (!resolved.ok || !resolved.object) {
+        // 过期修订/证据不符/未知对象：本次入口显式拒绝并保持 HOLD（无焦点），
+        // 不静默回退展示旧会话焦点；同时不覆写原有效存档（不丢原 Session），保留安全返回锚点由调用方提供。
+        return { state: createDemoExpSession(entry), status: resolved.status, reason: resolved.reason };
+      }
       const currentRef = raw.model.focus?.subjectRef ?? null;
       if (currentRef !== resolved.object.subjectRef) {
-        return { state: startSessionFromEntry(entry, resolved.object), status: "ORIGIN_RESOLVED" };
+        return {
+          state: startSessionFromEntry(entry, resolved.object),
+          status: "ORIGIN_RESOLVED",
+          reason: null,
+        };
+      }
+      // 同一对象但从不同视角/卡片/轨道位置再次进入：刷新本次入口返回锚点，不沿用旧视角锚点。
+      if (entry.returnAnchor) {
+        persistDemoExpState(raw.model, {
+          perspectiveKey: entry.returnAnchor.perspectiveKey,
+          cardId: entry.returnAnchor.cardId,
+          trackPhase: entry.returnAnchor.trackPhase,
+          question: entry.returnAnchor.question,
+          originRef: entry.originRef,
+        });
       }
     }
-    return { state: raw.model, status: "RESUMED" };
+    return { state: raw.model, status: "RESUMED", reason: null };
   }
   const resolved = resolveDemoEntryRef(entry.originRef, entry.evidenceRefs);
   if (!resolved.ok) {
-    return { state: createDemoExpSession(entry), status: resolved.status };
+    return { state: createDemoExpSession(entry), status: resolved.status, reason: resolved.reason };
   }
   return {
     state: startSessionFromEntry(entry, resolved.object),
     status: entry.originRef ? "ORIGIN_RESOLVED" : "NEW",
+    reason: null,
   };
 }
 

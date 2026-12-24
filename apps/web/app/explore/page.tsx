@@ -1,13 +1,13 @@
 import ExploreWorkbench, { type ExploreOrigin } from "./ExploreWorkbench";
 import { perspectiveByKey, perspectiveByTopicKey } from "../../lib/home-perspectives";
+import { clampTrackPhase, safeExploreReturnAnchor } from "../../lib/explore-entry";
 
 export const metadata = { title: "探索 EXP · 墨痕" };
 
-// C-01：EXP 入口只消费 typed refs（from/return/topic/card/object/objectType/revision/phase/question），
+// C-01：EXP 入口只消费 typed refs（from/return/topic/card/focus/object/objectType/revision/phase/chapter/question），
 // 不接收敏感内容、不接收权限或资格本身；目标端重新核验对象与来源。
-// Demo/Live 隔离：本 Server Component 不读取生产 G5/read_model；
-// 数据模式判定与数据读取由 ExploreWorkbench（客户端）按 DemoSession 分流，
-// Demo 走本地仓库、Live 才走既有只读 API（H-12/H-13 未关闭前不默认接通 Agent 推理）。
+// URL 参数不声明对象 dataMode：DEMO/LIVE 由客户端运行时 isDemoMode() 判定，
+// Demo 分支才构造 DEMO TypedRef 交本地仓库，Live 分支只保留为未核验交入引用（显式区分 DEMO 与 Live）。
 export default async function ExplorePage({
   searchParams,
 }: {
@@ -18,10 +18,12 @@ export default async function ExplorePage({
     card?: string;
     focus?: string;
     question?: string;
+    intent?: string;
     object?: string;
     objectType?: string;
     revision?: string;
     phase?: string;
+    chapter?: string;
     evidence?: string;
     source?: string;
     /** EXP-032（WP-G5-02）：可选会话引用，仅作 Live 只读元数据入口，不是权限凭据。 */
@@ -29,24 +31,31 @@ export default async function ExplorePage({
   }>;
 }) {
   const params = await searchParams;
-  const pick = (value: string | undefined): string | null =>
-    typeof value === "string" && value.trim().length > 0 ? value.trim() : null;
+  const pick = (value: string | undefined, maxLength = 200): string | null =>
+    typeof value === "string" && value.trim().length > 0 ? value.trim().slice(0, maxLength) : null;
   const pickList = (value: string | undefined): string[] | null => {
-    const raw = pick(value);
+    const raw = pick(value, 1200);
     if (!raw) return null;
-    const list = raw.split("|").map((item) => item.trim()).filter(Boolean);
+    const list = raw
+      .split("|")
+      .map((item) => item.trim().slice(0, 160))
+      .filter(Boolean)
+      .slice(0, 20);
     return list.length > 0 ? list : null;
   };
 
-  const returnKey = pick(params.return);
-  const topic = pick(params.topic) ?? undefined;
+  const returnKey = pick(params.return, 120);
+  const topic = pick(params.topic, 120) ?? undefined;
   const cardRaw = pick(params.card);
   const focusRaw = pick(params.focus);
-  const question = pick(params.question);
-  const objectId = pick(params.object);
-  const objectType = pick(params.objectType);
-  const revision = pick(params.revision);
-  const phaseRaw = pick(params.phase);
+  const question = pick(params.question, 300) ?? pick(params.intent, 300);
+  const objectId = pick(params.object, 160);
+  const objectType = pick(params.objectType, 60);
+  const revision = pick(params.revision, 160);
+  const phaseRaw = pick(params.phase, 32);
+  const chapterRaw = pick(params.chapter, 16);
+  const chapterValue = chapterRaw != null && /^\d+$/.test(chapterRaw) ? Number.parseInt(chapterRaw, 10) : Number.NaN;
+  const chapter = Number.isFinite(chapterValue) && chapterValue >= 0 && chapterValue <= 100_000 ? chapterValue : null;
   // EXP-032：只接收既有 Owner GET 的会话元数据入口；不据此恢复任何未持久化状态。
   const sessionId = pick(params.session_id)?.slice(0, 120) ?? null;
 
@@ -59,13 +68,11 @@ export default async function ExplorePage({
   // 只有两者都缺失时才为空（此时 Live 空间读取不冒充任何具体主题）。
   const topicRef = topic ?? perspective?.topicKey ?? null;
 
-  const trackPhase = phaseRaw != null && Number.isFinite(Number(phaseRaw)) ? Number(phaseRaw) : null;
+  const trackPhase = clampTrackPhase(phaseRaw != null && Number.isFinite(Number(phaseRaw)) ? Number(phaseRaw) : null);
 
-  // C-03：只接受站内 /watch 路径作为返回来处，拒绝外部地址与协议相对地址。
-  const watchReturn =
-    typeof params.return === "string" && params.return.startsWith("/watch") && !params.return.startsWith("//")
-      ? params.return
-      : null;
+  // C-03 / EXP-027：只接受严格安全的站内返回路径（复用 WATCH safeReturnAnchor 规则并限定 pathname）。
+  // 来自 WATCH 的来源返回锚点限定 /watch，保留精确 work/revision/chapter；拒绝外域、//、反斜杠与控制字符。
+  const watchReturn = safeExploreReturnAnchor(params.return, ["/watch"]);
 
   const origin: ExploreOrigin =
     params.from === "home"
@@ -73,12 +80,11 @@ export default async function ExplorePage({
           from: "home",
           perspectiveKey: returnKey,
           perspectiveLabel: perspective?.label ?? null,
-          cardId: cardRaw,
+          cardId: cardRaw ?? focusRaw,
           question,
           objectRef:
             objectId && objectType
               ? {
-                  dataMode: "DEMO",
                   type: objectType,
                   id: objectId,
                   revision: revision ?? undefined,
@@ -87,6 +93,7 @@ export default async function ExplorePage({
           evidenceRefs: pickList(params.evidence),
           sourceRefs: pickList(params.source),
           trackPhase,
+          chapter,
           topicKey: topicRef,
           sessionId,
         }
@@ -97,14 +104,15 @@ export default async function ExplorePage({
             from: "watch",
             perspectiveKey: null,
             perspectiveLabel: null,
-            cardId: null,
+            cardId: cardRaw,
             question,
             objectRef: objectId
-              ? { dataMode: "DEMO", type: objectType ?? "entity", id: objectId, revision: revision ?? undefined }
+              ? { type: objectType ?? "entity", id: objectId, revision: revision ?? undefined }
               : null,
-            evidenceRefs: null,
-            sourceRefs: null,
+            evidenceRefs: pickList(params.evidence),
+            sourceRefs: pickList(params.source),
             trackPhase: null,
+            chapter,
             topicKey: topicRef,
             sessionId,
             returnPath: watchReturn,
@@ -119,6 +127,7 @@ export default async function ExplorePage({
             evidenceRefs: null,
             sourceRefs: null,
             trackPhase: null,
+            chapter: null,
             topicKey: topicRef,
             sessionId,
           };
