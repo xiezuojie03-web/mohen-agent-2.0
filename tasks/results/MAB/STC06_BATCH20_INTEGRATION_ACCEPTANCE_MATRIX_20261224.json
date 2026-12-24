@@ -1,0 +1,1377 @@
+{
+ "schema": "mohen.stc06.batch20-integration-acceptance-matrix.v1",
+ "generated_at": "2026-12-24T06:41:40.160Z",
+ "card": "Batch-20",
+ "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+ "git_blob_sha1": {
+  "AGENTS.md": "881132dbbb325204f9ea74f115a16fc1e1757fe3",
+  "CAPABILITY_STATUS.md": "f9361416231a0ba8f89397c54ff3e5865b09ef5b",
+  "tasks/implementation/MAB/PLAN.md": "53dc039b490f81c27bf9efc83575bff392551bf2",
+  "CURRENT.md": "68e70647b50727837a7e3d722f181c98acbceac2",
+  "tasks/results/MAB/STC-06/Batch-20.md": "b6c23008a52098148f77c3442ef8c8028b47925e",
+  "tasks/results/MAB/STC-06/README.md": "8b753fc9b80a8029bed646210282921b615703ca",
+  "tasks/results/MAB/STC-06/Sources.md": "885d55d184c9d8c608ef7e9ae10d6801bda44446",
+  "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv": "6d40e23b6afecfbeacda97b5f5a226d227a68330"
+ },
+ "ci_and_deploy_evidence": {
+  "ci_workflow": {
+   "run_id": 51526234448,
+   "head_sha": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+   "conclusion": "success"
+  },
+  "isolated_http_workflow": {
+   "run_id": 51526234288,
+   "head_sha": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+   "conclusion": "success",
+   "note": "含 ST-01 mab-m4-plan.spec.ts 在内的 9 个 spec 通过"
+  },
+  "isolated_db_workflow": {
+   "run_id": 51524844310,
+   "head_sha": "58e20b0512cca44263b108b4bc78bb758073f652",
+   "conclusion": "success",
+   "note": "此后提交仅改测试断言/公开查询函数与文档证据，未改迁移或数据库测试脚本"
+  },
+  "local_unit_ci_env": {
+   "command": "CI=true pnpm test:unit",
+   "files_passed": 208,
+   "files_skipped": 2,
+   "tests_passed": 1723,
+   "tests_skipped": 2
+  },
+  "local_sandbox_limits": [
+   "wmic.exe 被安全中心程序黑名单拦截（禁止绕过）",
+   "tls fixture .pem 路径读取被沙箱拦截",
+   "非 CI 模式 commons-materials.test.ts 外网冒烟因沙箱网络降级失败（CI=true 按设计跳过且 GitHub Actions 全绿）"
+  ],
+  "guards": {
+   "guard:isolated-db-fixtures": "PASS (migrations=141 chained_or_declared=all)",
+   "guard:k3-traceability": "PASS",
+   "guard:auth:strict": "PASS (routes=184 missing_route_auth=0; 同步刷新了此前未回写的 36 条 protected 路由矩阵行)",
+   "check-deploy-tracing.mjs": "FUNCTION_TRACING_INCLUDES_CLEAN (include_entry_count=277)",
+   "guard:docs": "CURRENT.md 65/180 OK；仅历史遗留 specs/EXPERIENCE_CONTRACT.md 260>200（本卡未改该文件）"
+  },
+  "production_deployment": {
+   "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+   "deployment_url": "https://mohen-agent-2-0-bvpgu7ctf-napoles1.vercel.app",
+   "alias": "https://mohen-agent-2-0.vercel.app",
+   "manifest_files": 938,
+   "deployment_tree_files": 1345,
+   "digest": "5bcdac61cdc0573c6d50864fe8dc578e4274100f280a9d4f3a071b68d2a4dccf",
+   "verdict": "DEPLOY_SOURCE_VERIFIED",
+   "migrations_applied_count": 65,
+   "production_verify_evidence": "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json",
+   "production_verify_verdict": true,
+   "production_verify_pass_count": "10/10"
+  }
+ },
+ "management_scope": {
+  "total_wp": 40,
+  "total_main_capability_ids": 308,
+  "unique_main_capability_ids": 308,
+  "duplicate_across_wp": [],
+  "diff_with_strategy_csv_missing": [],
+  "diff_with_strategy_csv_extra": [],
+  "sources_md_main_count_sum": 308,
+  "sources_md_per_wp_mismatches": [],
+  "shared_support_wps_without_main_ids": [
+   "WP-G1-01",
+   "WP-G7-01",
+   "WP-G7-03",
+   "WP-G7-06"
+  ],
+  "shared_support_wp_conclusions": {
+   "WP-G1-01": "已整卡准出（Batch-01）：提交排序/预检/投稿对象级授权正反例交付 WP-G1-08，独立结论见 Batch-01 回执。",
+   "WP-G7-01": "已整卡准出（Batch-02）：迁移来源核对完成，历史 5 份来源未清文件保持 UNRESOLVED_SOURCE 未补登/未重放，独立结论见 Batch-02 回执。",
+   "WP-G7-03": "已整卡准出（Batch-02）：五函数与 Studio 五表权限/RLS 收紧生产实测通过；explore_sessions H-10 缺口单列未关闭。",
+   "WP-G7-06": "已整卡准出（Batch-03）：清洁源包 allowlist 与 DEPLOY_SOURCE_VERIFIED 机制已落地并在 Batch-20 再次实证。"
+  },
+  "per_wp_disposition": {
+   "WP-G1-01": {
+    "source_card": "Batch-01",
+    "main_count": 0,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": []
+   },
+   "WP-G1-02": {
+    "source_card": "Batch-07",
+    "main_count": 5,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G1-03": {
+    "source_card": "Batch-05",
+    "main_count": 12,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G1-04": {
+    "source_card": "Batch-01",
+    "main_count": 2,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G1-05": {
+    "source_card": "Batch-06",
+    "main_count": 16,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G1-06": {
+    "source_card": "Batch-05",
+    "main_count": 5,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G1-07": {
+    "source_card": "Batch-06",
+    "main_count": 15,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G1-08": {
+    "source_card": "Batch-08",
+    "main_count": 20,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G1-09": {
+    "source_card": "Batch-07",
+    "main_count": 27,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G1-10": {
+    "source_card": "Batch-08",
+    "main_count": 3,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G1G2-02": {
+    "source_card": "Batch-09",
+    "main_count": 46,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "2 设计依据缺项",
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "6 生产证据HOLD，暂不能完成判定",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G3-01": {
+    "source_card": "Batch-16",
+    "main_count": 13,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "6 生产证据HOLD，暂不能完成判定",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G3-02": {
+    "source_card": "Batch-17",
+    "main_count": 4,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "6 生产证据HOLD，暂不能完成判定"
+    ]
+   },
+   "WP-G3-03": {
+    "source_card": "Batch-16",
+    "main_count": 1,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "4 设计依据部分覆盖"
+    ]
+   },
+   "WP-G3-04": {
+    "source_card": "Batch-19",
+    "main_count": 5,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G3-05": {
+    "source_card": "Batch-19",
+    "main_count": 3,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G4-01": {
+    "source_card": "Batch-13",
+    "main_count": 7,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整",
+     "6 生产证据HOLD，暂不能完成判定"
+    ]
+   },
+   "WP-G4-02": {
+    "source_card": "Batch-13",
+    "main_count": 4,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "4 设计依据部分覆盖"
+    ]
+   },
+   "WP-G4-03": {
+    "source_card": "Batch-18",
+    "main_count": 9,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G4-04": {
+    "source_card": "Batch-04",
+    "main_count": 25,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "2 设计依据缺项",
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G4-05": {
+    "source_card": "Batch-04",
+    "main_count": 9,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G4-06": {
+    "source_card": "Batch-04",
+    "main_count": 5,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整",
+     "6 生产证据HOLD，暂不能完成判定"
+    ]
+   },
+   "WP-G5-01": {
+    "source_card": "Batch-14",
+    "main_count": 16,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G5-02": {
+    "source_card": "Batch-15",
+    "main_count": 9,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G5-03": {
+    "source_card": "Batch-14",
+    "main_count": 3,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G5-04": {
+    "source_card": "Batch-18",
+    "main_count": 6,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G5-05": {
+    "source_card": "Batch-14",
+    "main_count": 1,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G6-01": {
+    "source_card": "Batch-10",
+    "main_count": 4,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "1 设计依据完整",
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G6-02": {
+    "source_card": "Batch-10",
+    "main_count": 7,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G6-03": {
+    "source_card": "Batch-11",
+    "main_count": 5,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G6-04": {
+    "source_card": "Batch-17",
+    "main_count": 6,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整",
+     "7 证据不足，待核实"
+    ]
+   },
+   "WP-G6-05": {
+    "source_card": "Batch-11",
+    "main_count": 5,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G6-06": {
+    "source_card": "Batch-12",
+    "main_count": 2,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "4 设计依据部分覆盖"
+    ]
+   },
+   "WP-G6-07": {
+    "source_card": "Batch-12",
+    "main_count": 2,
+    "wp_closeout_status": "CARD_LIMITED_OR_FULL_CLOSED_ACTION_GAPS_REMAIN",
+    "strategy_classes": [
+     "4 设计依据部分覆盖",
+     "5 工程实现缺陷，但设计依据完整"
+    ]
+   },
+   "WP-G7-01": {
+    "source_card": "Batch-02",
+    "main_count": 0,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": []
+   },
+   "WP-G7-02": {
+    "source_card": "Batch-01",
+    "main_count": 3,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "6 生产证据HOLD，暂不能完成判定"
+    ]
+   },
+   "WP-G7-03": {
+    "source_card": "Batch-02",
+    "main_count": 0,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": []
+   },
+   "WP-G7-04": {
+    "source_card": "Batch-03",
+    "main_count": 2,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "1 设计依据完整"
+    ]
+   },
+   "WP-G7-05": {
+    "source_card": "Batch-02",
+    "main_count": 1,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": [
+     "4 设计依据部分覆盖"
+    ]
+   },
+   "WP-G7-06": {
+    "source_card": "Batch-03",
+    "main_count": 0,
+    "wp_closeout_status": "UNKNOWN",
+    "strategy_classes": []
+   }
+  }
+ },
+ "b3_18_6_five_conditions": [
+  {
+   "item": 1,
+   "requirement": "唯一 Host 真实接入 M5（真实输入、执行、结果回传和跨面续接为必要条件）",
+   "met": false,
+   "detail": "仅 Studio 内部分接通；五面 Host 在无本人 projectRef 时正确安全拒绝建任务，C-06/G-04/G-05 未过。"
+  },
+  {
+   "item": 2,
+   "requirement": "完成 STC-02—05 各自已交付能力的跨面连接回归；源端或目标端缺失由原批次负责",
+   "met": false,
+   "detail": "C-02 公开作品链通过；C-01 Live 源端、C-03 反向 Live 源端、C-04 同源新作品发布、C-05 正向、C-07 GL-013、C-08 A-only 均未闭合。"
+  },
+  {
+   "item": 3,
+   "requirement": "同一新建专用测试 Project/WorkRevision 完成跨面完整旅程",
+   "met": false,
+   "detail": "既有自然语言→发布→WATCH（b62fa88e…/b7334ac0…）与撤回重发证据跨批次存在；新建专用项目 run 7ce6a081… 作品 667253ab… 快照 publication_eligible=false 无法同源发布消费。卡明文禁止拼接不同作品/历史证据替代本次同一旅程。"
+  },
+  {
+   "item": 4,
+   "requirement": "完成 R-01—R-13 中归 STC-06 的跨面回归（含真实浏览器/响应式/辅助技术证据）",
+   "met": false,
+   "detail": "R-12 真实读屏 NOT_VERIFIED、真机触屏 NOT_VERIFIED、200% 缩放局部观察未闭合；R-09/R-10/R-11 部分正向受前置 HOLD 限制。"
+  },
+  {
+   "item": 5,
+   "requirement": "对所有 HOLD、PARTIAL、FAIL、NOT_VERIFIED 逐项确认责任人/原 STC/关闭证据/是否阻断最终签收；未通过不得提交 Owner 签收",
+   "met": true,
+   "detail": "本 JSON 与 progress/CURRENT 已逐项列明责任方、解除信号、复验入口与是否阻断签收；本卡不提交 Owner 签收。"
+  }
+ ],
+ "mapping_40": [
+  {
+   "mapping_id": "G-01",
+   "title": "根级统一父壳与一次性全局装配",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-16真实浏览器/辅助技术仍NOT_RUN。",
+   "b3_acceptance_line": "六工作面共享壳无重复Nav/Footer/Host；匿名/登录状态分离；R-01/R-13。",
+   "verified_facts_and_remaining_gaps": "根壳/导航/Footer/Host 单实例装配与六面 hostCount=1 已多批生产实证；H-16 真实读屏/辅助技术仍 NOT_VERIFIED。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "G-02",
+   "title": "HOME六视角、27项数据身份与L5/G5合法读模型",
+   "current_evidence_status": "HOLD_PARTIAL",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "HOME读模型/G5映射未证；D-02语义推荐DEFER。",
+   "b3_acceptance_line": "六视角topicKey映射与隔离；27项Demo Fixture完整性及Live隔离；Live逐卡真实TypedRef@revision、来源/证据、G5/rights与用途/范围/消费者；撤权/失效/错主题负测；R-02/R-03。不得要求27项Fixture与生产对象一一匹配。",
+   "verified_facts_and_remaining_gaps": "HOME 六视角/公开作品独立卡区与撤权实时清空已证；Live 知识卡逐卡 G5 visual_stage TypedRef 与读模型映射缺生产合格来源（无 visual_stage 当前 G5），保持空态；D-02 DEFER。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "G-03",
+   "title": "全局桌面/移动导航、账户入口与页尾",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "五项导航已由Owner批准，旧五/六入口HOLD快照被正式裁决取代；H-16未运行。",
+   "b3_acceptance_line": "五项移动导航顺序/状态、Admin不占普通用户底栏、Personal Space账户入口；多视口/键盘/读屏R-01/R-13。",
+   "verified_facts_and_remaining_gaps": "桌面4链接/平板紧凑/移动5项、Admin 不占普通底栏、多视口已生产实证；H-16 读屏未实测。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "G-04",
+   "title": "唯一全局MohenHost",
+   "current_evidence_status": "PARTIAL_VERIFIED_GATE_BLOCKED",
+   "full_mapping_verified": false,
+   "b3_hold_line": null,
+   "b3_acceptance_line": "六路由最多一个Host；切换不丢任务；匿名/跨Owner/撤权拒绝；R-01/R-02/R-05/R-13。",
+   "verified_facts_and_remaining_gaps": "唯一 Host 单实例、Studio 预览/确认/拒绝零写与恢复已生产实证；但五面（HOME/EXP/Admin/WATCH/Personal）Host 适配器在无本人项目 projectRef 时正确安全拒绝建任务，未接入 M5 执行链，按 Batch-20 卡『G-04 未过禁止提交最终验收』阻断。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "G-05",
+   "title": "ContextEnvelope、TaskReceipt、ExecutionReceipt与Checkpoint",
+   "current_evidence_status": "HOLD_PARTIAL",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": null,
+   "b3_acceptance_line": "层级/Owner唯一；幂等、精确Revision、撤权、恢复和Receipt可追溯；R-02/R-04/R-05/R-13。",
+   "verified_facts_and_remaining_gaps": "Studio 内 U0 回执/Receipt/Checkpoint 与部分跨面 Resume 已证；完整跨面 ContextEnvelope/TaskReceipt/ExecutionReceipt 账本与六面情境交接未闭合（G-05/C-06 未全过）。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "G-06",
+   "title": "Token、共享原语与可访问性",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-16 NOT_RUN。",
+   "b3_acceptance_line": "对比度、键盘、焦点、读屏、触屏命中、320—1440视口、reduced-motion；R-01—R-13。",
+   "verified_facts_and_remaining_gaps": "CSS Token/共享原语/对比度与 320px 无页面级横向溢出、Admin 表格包裹（含末表移除反例测试 stc06-g20-wave7-r4）PASS；H-16 真实读屏/触屏真机/reduced-motion 实测未闭合。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "G-07",
+   "title": "GlobalSearch与NotificationCenter（B-01）",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-17 PASS/CLOSED；证据只覆盖通知本人隔离与生命周期专项，不代表全平台UI/搜索回归已运行。",
+   "b3_acceptance_line": "H2报告§4—§6及`tests/e2e/h1-notifications-spatial.spec.ts`；主CI 47089622097、隔离PG17 47089622216、HTTP/Chromium 47089622117均有PASS证据。搜索结果对象/修订、键盘焦点和可访问性按原Mapping验收；不把H-17关闭扩大到其他通知类型或API-031权限。",
+   "verified_facts_and_remaining_gaps": "搜索超时/降级保留查询词、通知续页去重与跨主隔离已生产实证；GL-005 生产证据 HOLD 维持，搜索真实合格知识源仍 degraded。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "H-01",
+   "title": "HOME发现舞台与六视角策展Feed",
+   "current_evidence_status": "HOLD_PARTIAL",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "G-02数据/G5缺口未证；D-02推荐DEFER。",
+   "b3_acceptance_line": "六视角、策展内容、对象身份、来源/修订/资格可追溯；R-02/R-03。",
+   "verified_facts_and_remaining_gaps": "六视角与 Live 公开作品卡（复用 listWatchEligible）已证；HOME Live 知识卡无 G5 visual_stage 输入为空态、HOM-009 当下联系 G4-PL 未闭合、D-02 DEFER。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "H-02",
+   "title": "漫游控制、对象身份与EXP返回锚点",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "D-02语义推荐DEFER；G-05/H-11按§13.6.1补接后验证。",
+   "b3_acceptance_line": "暂停/恢复、键盘控制、焦点稳定、HOME→EXP→HOME对象/焦点恢复并重验权；R-02/R-04。",
+   "verified_facts_and_remaining_gaps": "漫游控制、Demo 对象/焦点/锚点往返恢复与失效卡不复活已证；Live 知识对象入口与 G-05/H-11 完整 Envelope 未闭合，D-02 DEFER。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "X-01",
+   "title": "EXP舞台与逐边证据/时空/关系表达",
+   "current_evidence_status": "HOLD_PARTIAL",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "PDW03-H13未验证；D-02 DEFER；423 fail-closed继续。",
+   "b3_acceptance_line": "逐边正反校验；错误端点、无Evidence、revision错配、撤权、跨Owner拒绝；R-04/R-05。",
+   "verified_facts_and_remaining_gaps": "裸字符串关系边降格 UNKNOWN、无资格检索失败关闭与空间零主张已证；PDW03-H13 逐边证据未过、423 详情 fail-closed 保持（真实检索命中 0、degraded:true）、D-02 DEFER。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "X-02",
+   "title": "Candidate/Focus/Claim/Source/Trail/Branch/Transition/Checkpoint",
+   "current_evidence_status": "HOLD_PARTIAL",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-12 HOLD；D-03复杂自动导演DEFER。",
+   "b3_acceptance_line": "候选确认/拒绝、UNKNOWN、分支回退、幂等、并发、Checkpoint恢复、PDW03-H13逐边负测；23项规格。",
+   "verified_facts_and_remaining_gaps": "Demo Candidate/Focus/Trail 局部行为已证；H-12 Live Candidate/Trail/Branch/Checkpoint 持久化与恢复保持 HOLD，D-03 DEFER，23 项规格 Live 正向未证。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "X-03",
+   "title": "EXP私有会话Owner-only与Operator Grant",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-10 HOLD。",
+   "b3_acceptance_line": "Owner允许；匿名/他人/无Grant/过期/撤回均拒绝；审计可追溯。",
+   "verified_facts_and_remaining_gaps": "应用层 Owner-only 元数据读取与异主 403/匿名 401/不存在 403 已生产实证；数据库层 public.explore_sessions RLS 0 policy 与 grants 含 anon/authenticated/service_role（H-10）保持 HOLD，Operator Grant 正向未证。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "X-04",
+   "title": "EXP历史空间证据S1—S5（B-02）",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-18保持`PARTIAL / BLOCKED_REAL_DATA`，但仅阻断依赖真实空间数据、几何/配准方法及生产正向证据的高级能力启用，不阻断上述安全基础体验施工图准出。解除H-18须具备真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/有效范围/控制依据/坐标参考/精度与不确定性，并完成生产数据正向验证；PostGIS/几何验证/地图投影另行专业评估。",
+   "b3_acceptance_line": "H2隔离Fixture历史验证了认证API空数据NO_SPATIAL_CLAIMS、supports/contradicts/contextualizes关系、缺版本/来源URI/空间适用性/权利/精度/时间/不确定性降级、文字位置不转坐标、几何不可渲染、topic无匹配统计归零及应用角色不能直接读取关联表。当前main Live UI接线代码存在，但本次未运行完整UI E2E；H2历史测试不构成生产空间正向PASS。生产真实数据正向验收仍BLOCKED，不得伪称通过。",
+   "verified_facts_and_remaining_gaps": "认证空数据 NO_SPATIAL_CLAIMS 安全基础行为已证；H-18 保持 PARTIAL / BLOCKED_REAL_DATA（真实空间数据与几何正向证据缺失）。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "S-01",
+   "title": "Studio五阶段用户旅程与U0—U4决策关口",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-08相关编辑/恢复链保持HOLD。",
+   "b3_acceptance_line": "五阶段入口/状态、U0—U4 Creator人工决定、HOLD/UNKNOWN保护；R-06/R-07。",
+   "verified_facts_and_remaining_gaps": "Studio 五阶段入口、U0 确认回执先于 research_started 与重开恢复已生产实证；H-08 部分编辑/恢复链与 reopened materialsPending 守卫限制保留。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH05_BROWSER_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "S-02",
+   "title": "Project/Owner/Membership",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-02/H-09 HOLD。",
+   "b3_acceptance_line": "无Membership拒绝；Owner/Project隔离、禁用/过期/撤权负测；R-06/R-11。",
+   "verified_facts_and_remaining_gaps": "Owner/Project 隔离与跨主拒绝已证；project_memberships=0、governance_grants=0，H-02/H-09 第 6 类生产证据 HOLD。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH01_PROD_VERIFY_20261222.json",
+    "tasks/results/MAB/STC06_G702_PROD_READONLY_VERIFY_20261222.json"
+   ]
+  },
+  {
+   "mapping_id": "S-03",
+   "title": "唯一D/L/G生产链、Runner/Registry与13类资产",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-01/H-06/H-09 HOLD。",
+   "b3_acceptance_line": "同一真实作品资格、资产Revision、CAS、Gate独立性、Owner/Project隔离；R-06—R-10。",
+   "verified_facts_and_remaining_gaps": "run 7ce6a081… D00—D05/G0—G5 六门全通与 13 类资产部分动作已证；H-01/H-06/H-09 及新作品 publication_eligible=false 限制保持。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH08_D05_G5_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "S-04",
+   "title": "DirectorPlan、研究Snapshot、WorkRevision、CAS与恢复",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-02/H-06/H-08/H-09 HOLD。",
+   "b3_acceptance_line": "保存/比较/fork/恢复/Revision一致性与权限负测；R-06—R-10。",
+   "verified_facts_and_remaining_gaps": "WorkRevision CAS/fork/beat-order 冲突恢复与重开回读已证；H-02/H-06/H-08/H-09 及 media-selection 503/HOLD 保留。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "A-01",
+   "title": "Admin八工作区/四队列导航组织",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-16 NOT_RUN；A-02/H-13治理对象未实现。",
+   "b3_acceptance_line": "八工作区/四队列对象覆盖；旧功能不丢；角色不匹配服务端拒绝；R-11/R-12。",
+   "verified_facts_and_remaining_gaps": "Admin 18 个只读区 200、比较 ADM-007 与退回/重批工作流已生产实证；H-16 读屏与 A-02/H-13 治理对象未实现保持。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "A-02",
+   "title": "GovernanceTask/QualityReport/ImpactAssessment/Audit索引",
+   "current_evidence_status": "HOLD_PARTIAL",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-13 NOT_IMPLEMENTED；H-09 HOLD。",
+   "b3_acceptance_line": "原始对象/Revision可追溯、报告过期识别、追加审计、幂等与角色负测；R-11/R-12。",
+   "verified_facts_and_remaining_gaps": "部分审核审计/比较可见；跨域 GovernanceTask/QualityReport/ImpactAssessment/Audit 完整索引 H-13 NOT_IMPLEMENTED、H-09 HOLD。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "A-03",
+   "title": "Owner责任、独立Reviewer与Gate分离",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-01/H-09 HOLD。",
+   "b3_acceptance_line": "Creator/Operator自审拒绝；独立Reviewer与Gate资格正反；Owner保留决定（仅适用时）单独记录。",
+   "verified_facts_and_remaining_gaps": "自审拒绝 operator_conflict_self_review、独立 peer 审核与 G5 分离已生产实证；Owner 保留决定仅在适用政策触发（当前无默认政策），H-01/H-09 HOLD 保留。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "A-04",
+   "title": "ProductLevel/Membership/GovernanceGrant/Invite与账户生命周期",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-14/H-09 HOLD。",
+   "b3_acceptance_line": "等级不授权；无ACTIVE Membership/Grant拒绝；Invite未接受无权限；U-006样例一致；R-11。",
+   "verified_facts_and_remaining_gaps": "账户状态/等级不授权边界与 Personal 门已证；Invite/Membership/GovernanceGrant 激活与 H-14/H-09 生产正向未闭合。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH10_PERSONAL_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "P-01",
+   "title": "Personal Space五区与路由",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-14/H-09/H-10 HOLD。",
+   "b3_acceptance_line": "匿名仅安全登录入口；本人数据隔离；五区空态真实；无虚构记录；R-11。",
+   "verified_facts_and_remaining_gaps": "Personal 五区、匿名跳转登录/401、本人数据隔离与真实空态已生产实证；H-14/H-09/H-10 相关底层授权/库层限制保留。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH10_PERSONAL_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "P-02",
+   "title": "PersonalDataGrant唯一真源、私有数据Owner与RLS",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-09/H-10/H-14 HOLD。",
+   "b3_acceptance_line": "匿名/跨Owner/跨Project/无Grant/范围外/过期/撤回拒绝；撤权阻断读取/推断/外传/缓存；R-11。",
+   "verified_facts_and_remaining_gaps": "Grant 默认 DENY、隔离库 8/8 生命周期与生产只读/激活 503 GRANT_ACTIVATION_HOLD 已证；生产注册表 0 行、H-09/H-10/H-14 未闭合。",
+   "evidence": [
+    "tasks/results/MAB/STC06_PERSONAL_GRANT_PROD_READONLY_VERIFY_20261222.json",
+    "tasks/results/MAB/STC06_PERSONAL_GRANT_LIFECYCLE_ISOLATED_VERIFY_20261222.json"
+   ]
+  },
+  {
+   "mapping_id": "P-03",
+   "title": "兴趣证据、Resume、Journey、收藏与札记",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-14/H-15 HOLD。",
+   "b3_acceptance_line": "用户确认后兴趣生效；自动停留不写兴趣；删除/撤权/Revision失效后不可读；跨面恢复重核；R-11。",
+   "verified_facts_and_remaining_gaps": "兴趣确认/关系、Journey 命令与分支、Studio Reference/Copy、导出/删除隔离与生产局部实证；H-14/H-15、候选生成关闭（AGENT_CANDIDATE_GENERATION_CLOSED）、账户注销未实现。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "W-01",
+   "title": "WATCH作品策展、PublishedPointer与沉浸消费",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "D-01复杂媒介、D-02语义推荐DEFER。",
+   "b3_acceptance_line": "目录资格、精确Revision、撤回/资格失效、逐请求rights；R-09/R-10。",
+   "verified_facts_and_remaining_gaps": "listWatchEligible 逐请求资格、精确修订、撤回/来源权利收紧拒读及公开字段白名单（含原文资格校验修复）已生产实证；D-01/D-02 DEFER，6 条无当前 watch 资格 legacy 指针拒读正确。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "W-02",
+   "title": "观看进度与API-081资格",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-03/H-04/H-05 HOLD。",
+   "b3_acceptance_line": "逐请求资格/主体/Revision；跨用户/撤权/旧Revision拒绝；单位/章节/幂等/恢复测试。",
+   "verified_facts_and_remaining_gaps": "API-081 本人/精确修订/CAS 并发恰1胜/慢恢复竞态保护/END_SESSION 不复活已 39/39 生产实证；H-03/H-05 部分授权语义与 C-05 主动行为未开放。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "W-03",
+   "title": "watch_sessions迁移、RLS与历史孤儿隔离",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-04/H-05 HOLD。",
+   "b3_acceptance_line": "迁移前后对账、旧行隔离、RLS/跨用户正反、单位/Revision恢复与回滚实测。",
+   "verified_facts_and_remaining_gaps": "watch_sessions 迁移、历史 2 行隔离与 RLS/跨用户正反已证；部分库层角色/授权 H-04/H-05 条款按策略表原范围保留。",
+   "evidence": [
+    "tasks/results/MAB/STC06_WATCH_SESSIONS_ISOLATED_VERIFY_20261222.json",
+    "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "W-04",
+   "title": "私有媒资代理与逐请求rights",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "云端Storage/HTTP撤权NOT_RUN。",
+   "b3_acceptance_line": "每请求重验资格/用途/rights/hash；撤权新请求拒绝；缓存不复活旧字节；R-09/R-10。",
+   "verified_facts_and_remaining_gaps": "私有媒资代理非法/不存在/异主/撤权/哈希失败 404 与云端缓存隔离已证；生产合法正向媒资字节 200 因原件/G5 限制未触发（NOT_VERIFIED）。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "W-05",
+   "title": "WATCH用户主动收藏、札记与继续体验",
+   "current_evidence_status": "DEFER_NOT_CONNECTED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "DEFER_NOT_CONNECTED",
+   "b3_hold_line": "H-14/H-15 HOLD。",
+   "b3_acceptance_line": "仅用户主动动作写入；取消/撤回回执；跨Owner/Revision/Grant重核；R-10/R-11。",
+   "verified_facts_and_remaining_gaps": "WAT-014/015/016/018 与 XWK-009 按策略表 DEFER/NOT_CONNECTED：WATCH 三按钮 disabled、无 /api/personal 调用、personal-behavior-contract 全 NOT_CONNECTED 已核；缺适用正向不得判连接通过或签收。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "C-01",
+   "title": "HOME→EXP",
+   "current_evidence_status": "HOLD_PARTIAL",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-11/H-12及G-02映射未证。",
+   "b3_acceptance_line": "同一对象焦点恢复、权限/Revision重核、撤权拒绝；R-02/R-04/R-08。",
+   "verified_facts_and_remaining_gaps": "HOME→EXP 目标端参数/锚点/Demo 往返已证；Live C-01 知识卡源端（无 G5 visual_stage 卡输入）与完整 ContextEnvelope（H-11/H-12/G-02）未闭合。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "C-02",
+   "title": "HOME→WATCH",
+   "current_evidence_status": "PARTIAL_VERIFIED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "G-02未证；D-02 DEFER。",
+   "b3_acceptance_line": "进入时Revision/资格/rights核验；返回集合锚点恢复但重验权；R-03/R-09。",
+   "verified_facts_and_remaining_gaps": "HOME Live 公开作品卡→WATCH 精确修订→撤回原卡不可绕过（Batch-13 权利收紧实测）→返回 HOME 恢复焦点已生产实证；完整 ContextEnvelope 与 G-02/D-02 知识对象映射未扩。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "C-03",
+   "title": "EXP↔WATCH",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "PDW03-H13、H-10/H-12保持。",
+   "b3_acceptance_line": "双向旅程、逐边证据、来源/权利/资格、撤权与返回恢复负测；R-04/R-09。",
+   "verified_facts_and_remaining_gaps": "WAT-012 局部准入 WATCH→EXP 显式交接、资格重核、幂等与 /return 精确版本返回已 16/16 生产实证；Live EXP→WATCH 源端（XWK-005）、EXP 423、H-10/H-12/H-13 未闭合，非全向无限制通过。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "C-04",
+   "title": "Studio→Admin→WATCH",
+   "current_evidence_status": "HOLD_PARTIAL",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-01/H-02/H-06/H-07/H-09 HOLD。",
+   "b3_acceptance_line": "同一Creator/Project/Root/WorkRevision全链、独立Reviewer、适用Owner保留决定、G5/rights/撤权；R-06—R-10。",
+   "verified_facts_and_remaining_gaps": "既有合格作品 b7334ac0…/98030499… 审核→发布→WATCH→撤回→重发已证；同一新建项目自然语言链产出的 667253ab… 快照 publication_eligible=false 无法同源发布消费，同源闭环未过。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "C-05",
+   "title": "WATCH↔Personal Space",
+   "current_evidence_status": "DEFER_NOT_CONNECTED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "DEFER_NOT_CONNECTED",
+   "b3_hold_line": "H-03—H-05/H-09/H-10/H-14/H-15保持。",
+   "b3_acceptance_line": "用户主动行为、精确Revision、Grant/撤权、跨面恢复；R-10/R-11。",
+   "verified_facts_and_remaining_gaps": "WATCH↔Personal 个人行为未解除 DEFER（WAT-014/015/016/018、XWK-009）；仅核安全禁用与跨面 Resume 既有 READY 行为。按卡规定：缺适用正向不得判连接通过或签收。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "C-06",
+   "title": "六工作面↔唯一墨痕",
+   "current_evidence_status": "NOT_PASSED",
+   "full_mapping_verified": false,
+   "batch20_verdict": "NOT_PASSED",
+   "b3_hold_line": null,
+   "b3_acceptance_line": "跨六面单Host、Envelope最小化、Task/Execution Receipt区分、撤权/恢复/静音状态；R-01/R-02/R-04/R-05/R-13。",
+   "verified_facts_and_remaining_gaps": "六面唯一 Host 与 Studio 内委托恢复已证；五面 Host getAllowedActions 空或缺本人 projectRef 安全拒绝建任务，真实输入→M5执行→事件/结果/回执→检查点恢复六面逐一未过。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json"
+   ]
+  },
+  {
+   "mapping_id": "M5-01",
+   "title": "唯一D/L/G→作品发布消费链",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-01/H-02/H-06/H-09 HOLD。",
+   "b3_acceptance_line": "同一真实作品八维、资格独立性、Revision/rights/撤权/恢复；R-06—R-10。",
+   "verified_facts_and_remaining_gaps": "b62fa88e…/b7334ac0… 自然语言→投稿→G5→审核→发布→WATCH 与 7ce6a081… 六门全通分别实证；八维完整资格与同一新修订发布消费全链（publication_eligible=false）未统一闭合。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH08_D05_G5_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "M5-02",
+   "title": "Agent+Provider双主体协作",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": null,
+   "b3_acceptance_line": "同一Root真实调用、贡献、费用、幂等、Receipt、Checkpoint恢复和用户控制；R-06/R-13。",
+   "verified_facts_and_remaining_gaps": "受控 Provider 派发/授权消费/防重放部分已证；同一 Root 跨面全链贡献/费用/Receipt/Checkpoint 与用户控制完整闭环未全证。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "M5-03",
+   "title": "H1/H2/H3与19个I组件",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-08/H-16相关验证未关闭。",
+   "b3_acceptance_line": "方法/组件与来源、作品Revision、H3验证结果可追溯；R-06/R-07/R-12。",
+   "verified_facts_and_remaining_gaps": "方法/组件部分读模型与 Studio 面板已证；H-08/H-16 与 H3 验证可追溯完整闭合未证。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json"
+   ]
+  },
+  {
+   "mapping_id": "AUTH-01",
+   "title": "Session/Principal/Account/Owner/Project/Membership",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-09/H-10/H-14 HOLD。",
+   "b3_acceptance_line": "匿名/禁用/过期/跨Owner/跨Project/无Membership/无Grant拒绝；会话撤权即时失效。",
+   "verified_facts_and_remaining_gaps": "Session/Principal/跨 Owner 拒绝已广泛实证；H-09/H-10/H-14 与 Membership/Grant 生产正向（0 行注册表、无岗位切换机制）未闭合。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH01_PROD_VERIFY_20261222.json",
+    "tasks/results/MAB/STC06_G702_PROD_READONLY_VERIFY_20261222.json"
+   ]
+  },
+  {
+   "mapping_id": "AUTH-02",
+   "title": "私有Schema/RLS/migration/API-081安全",
+   "current_evidence_status": "PARTIAL_VERIFIED_WITH_HOLD",
+   "full_mapping_verified": false,
+   "batch20_verdict": "PARTIAL_VERIFIED_WITH_HOLD_FULL_MAPPING_NOT_CLOSED",
+   "b3_hold_line": "H-02/H-04/H-09/H-10 HOLD。",
+   "b3_acceptance_line": "逐表角色/动作/Owner/Project矩阵；匿名/跨用户/跨Project/Operator/撤权正反PG/HTTP；迁移前后回滚。",
+   "verified_facts_and_remaining_gaps": "Studio 五表与 cloud_control/五函数权限收紧生产实测通过；explore_sessions 等 H-10 库层 RLS 策略缺口及 H-02/H-04 未全部关闭。",
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH02_STUDIO_POLICY_ISOLATED_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH02_PROD_VERIFY_20261223.json"
+   ]
+  }
+ ],
+ "connections_8": [
+  {
+   "connection_id": "C-01",
+   "name": "HOME→EXP",
+   "status": "PARTIAL_VERIFIED_LIVE_SOURCE_HOLD",
+   "applicable_positive_verified": true,
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json"
+   ],
+   "remaining_gaps": "Live 知识卡无 G5 visual_stage 逐卡输入保持空态（C-01 Live 真实知识卡正向 NOT_VERIFIED）；ContextEnvelope/Session 绑定 H-11/H-12/G-02 未闭合；EXP 详情 423。Demo 正向不计 Live 签收。",
+   "responsible": "G5/数据生产链（HOM-003/HOM-014）与 H-11/H-12/G-02 授权方",
+   "unblock_signal": "qualification_current 出现 visual_stage 当前 G5 且逐卡 TypedRef 映射接通；H-11/H-12 关闭并获 G-02 B 线授权",
+   "reverify_entry": "Batch-18 生产核验 L1/L2 与 Batch-13 同源脚本（.mohen/_b18_prod_verify.mjs）"
+  },
+  {
+   "connection_id": "C-02",
+   "name": "HOME→WATCH",
+   "status": "VERIFIED_WITHIN_PUBLISHED_WORK_SCOPE",
+   "applicable_positive_verified": true,
+   "blocks_final_signoff": false,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json"
+   ],
+   "remaining_gaps": "公开作品精确修订进入、来源权利收紧后原卡/目录/直达全部拒看且恢复后回读、返回焦点恢复已生产实证；仅知识对象 ContextEnvelope/G-02/D-02 范围外限制保留（不影响已验证公开作品链）。",
+   "responsible": "无（公开作品链范围内已闭合）",
+   "unblock_signal": "—",
+   "reverify_entry": "Batch-18 C02 探针与 Batch-20 生产核验 W5"
+  },
+  {
+   "connection_id": "C-03",
+   "name": "EXP↔WATCH",
+   "status": "PARTIAL_VERIFIED_ONE_DIRECTION_HOLD",
+   "applicable_positive_verified": true,
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json"
+   ],
+   "remaining_gaps": "WATCH→EXP 显式交接与 /return 精确返回已证；反向 Live EXP→WATCH 源端（XWK-005）无 G5 合格焦点→WorkRevision 映射、EXP 423、H-13 逐边证据、H-10 库层 RLS 与 H-12 完整 Session 未闭合。",
+   "responsible": "EXP/Knowledge 关系证据责任方（H-13/PDW03-H13）、H-10/H-12 授权方与策略表 XWK-005 授权方",
+   "unblock_signal": "策略表 XWK-005 解除 HOLD_DIRECT_CODE_PATH_LOCATION_REQUIRED、H-13 证据边闭合且存在合法 Live WorkRevision 映射来源、423/H-10/H-12 按授权关闭",
+   "reverify_entry": "Batch-19 WP-G3-05 交接回执与 Batch-18 XWK-005 限制条款"
+  },
+  {
+   "connection_id": "C-04",
+   "name": "Studio→Admin→WATCH",
+   "status": "PARTIAL_VERIFIED_SAME_ORIGIN_NEW_LINEAGE_NOT_CLOSED",
+   "applicable_positive_verified": true,
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH08_D05_G5_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json"
+   ],
+   "remaining_gaps": "既有作品 b7334ac0…/98030499… 审核/发布/消费/撤回/重发已证；同一新建项目自然语言旅程产出的 667253ab… 投稿快照 publication_eligible=false（media display/download/adapt/redistribute unknown、知识用途 m5-remediation）不能发布消费。",
+   "responsible": "来源/媒资权利授权方与知识用途/资格 Gate 责任链",
+   "unblock_signal": "新建测试项目所用原件与媒资取得合法 display（及适用动作）权利决定、知识用途满足发布资格，使新快照 publication_eligible=true（不得伪造或 SQL 强改）",
+   "reverify_entry": "Batch-08 投稿快照探针与 Batch-09 发布/撤回链"
+  },
+  {
+   "connection_id": "C-05",
+   "name": "WATCH↔Personal",
+   "status": "NOT_PASSED_DEFER_POSITIVE_MISSING",
+   "applicable_positive_verified": false,
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json"
+   ],
+   "remaining_gaps": "WAT-014 收藏 / WAT-015 稍后继续 / WAT-016 札记 / WAT-018 进入 Personal Space 及 XWK-009 适配全为 DEFER / NOT_CONNECTED，仅核三按钮 disabled 与零个人写入。Batch-20 卡明文『缺适用正向不得判连接通过或签收』。",
+   "responsible": "Personal Space / C-05 数据与权限授权方及策略表裁决方（H-09/H-10/H-14/H-15、W-02/H-03—05）",
+   "unblock_signal": "H-09/H-10/H-14/H-15 与 W-02 等前置闭合，且策略表对 WAT-014/015/016/018/XWK-009 给出正式解除 DEFER 依据",
+   "reverify_entry": "Batch-19 WP-G3-04、stc06-g19-watch-bidirectional-hold.test.ts 与 WatchGallery watch-personal-gap"
+  },
+  {
+   "connection_id": "C-06",
+   "name": "六工作面↔唯一墨痕",
+   "status": "NOT_PASSED",
+   "applicable_positive_verified": false,
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json"
+   ],
+   "remaining_gaps": "六面唯一 Host 已证；HOME/EXP/Admin/WATCH/Personal 五面 Host 未接本人项目 projectRef 时按安全设计拒绝创建任务，getAllowedActions 为空，未完成六面逐一『真实输入→M5执行→事件/结果与回执→检查点恢复』。G-04/G-05/C-06 未过，卡规定禁止宣告智能体接入或提交最终验收。",
+   "responsible": "各面业务 Owner（STC-02—05）与 Host/M5 接入授权方；安全拒绝本身为正确边界不得绕过",
+   "unblock_signal": "五面在具备可信本人项目上下文（用户显式确认项目绑定）与准入授权下完成真实委托执行、事件/回执回传与检查点恢复并通过负测，使 G-04/G-05 同步达标",
+   "reverify_entry": "Batch-04 WP-G4-04 Host 核验脚本与 REMEDIATION §2.1 五面安全边界"
+  },
+  {
+   "connection_id": "C-07",
+   "name": "HOME→Studio（补充连接）",
+   "status": "NOT_CONNECTED_GL013_HOLD",
+   "applicable_positive_verified": false,
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json"
+   ],
+   "remaining_gaps": "GL-013 ProductLevel Approver/权威来源未指定，C-07 局部 HOLD；HOME 无进入 Studio U0 的准入入口（REV-G4-03-02/03/04 未实施），链接计数实测 0。",
+   "responsible": "G7/GL-013 权威来源 Owner（Owner 决策事项）",
+   "unblock_signal": "GL-013 ProductLevel Approver 与权威来源由 Owner 正式指定并经服务端核验，C-07 按策略表获得准入",
+   "reverify_entry": "Batch-13/18 C-07 零入口断言与 stc06-g18-cross-workface-hold.test.ts"
+  },
+  {
+   "connection_id": "C-08",
+   "name": "EXP→Studio（补充连接）",
+   "status": "A_ONLY_NOT_CONNECTED",
+   "applicable_positive_verified": false,
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json"
+   ],
+   "remaining_gaps": "C-08 仅 A 线设计准入未释放 B 线代码（XWK-004 A-only），且 EXP Live 无合格焦点（423/degraded）；EXP 无『进入 Studio』入口，链接计数实测 0。",
+   "responsible": "MAB/STC 策略授权方与 EXP Live 源端/G5 链",
+   "unblock_signal": "策略表 XWK-004 升级为 B 线实施授权，且 EXP 端具备可核验焦点/证据输入后完成独立确认与拒绝锚点冒充权限测试",
+   "reverify_entry": "Batch-18 XWK-004 断言与 Batch-14 423 探针"
+  }
+ ],
+ "supplemental_connections_note": "C-07 与 C-08 仅列入 8 条连接验收，不加入 40 项 Mapping 分母（R-03 与卡面『C-07/08不重复计数』）。",
+ "regressions_13": [
+  {
+   "regression_id": "R-01",
+   "name": "根壳/导航/Host/页尾/移动导航唯一",
+   "status": "VERIFIED_WITH_R12_AUX_PENDING",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json"
+   ],
+   "verified_facts": "六面 hostCount=1、导航/Footer/MobileNav 单实例、桌面4/平板紧凑4/移动5 链接与视口矩阵已生产实证。",
+   "remaining_gaps": "读屏辅助验证归 R-12 仍未闭合。",
+   "responsible": "前端共享壳与辅助技术验证环境",
+   "unblock_signal": "R-12 真实读屏完成",
+   "reverify_entry": "Batch-04 多视口 Chromium 探针"
+  },
+  {
+   "regression_id": "R-02",
+   "name": "Host 控制、状态、任务回执和断连降级有效",
+   "status": "VERIFIED_IN_STUDIO_FIVE_SURFACES_HONEST_REFUSAL",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json"
+   ],
+   "verified_facts": "Studio Host 预览/确认/拒绝零写、重开恢复 WAITING_INPUT 与 return_anchor、断网重连仅 1 次只读 GET、user_state 映射已证。",
+   "remaining_gaps": "五面业务执行未接入（见 C-06/G-05）；PAUSED/STOPPED 未对生产真实任务执行 pause/stop 写入。",
+   "responsible": "五面业务 Owner 与 Host 接入授权方",
+   "unblock_signal": "五面项目上下文接入并完成真实任务执行回执闭环",
+   "reverify_entry": "Batch-04 Host 生产脚本"
+  },
+  {
+   "regression_id": "R-03",
+   "name": "六面职责和真源唯一 + 40 项 Mapping 逐项判定",
+   "status": "NOT_PASSED_40_MAPPING_OPEN_GAPS",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json"
+   ],
+   "verified_facts": "六面职责与真源边界已核；本回执对本 B3 §6.1 全部 40 个 Mapping ID 逐项给出判定与证据引用，C-07/C-08 作补充连接不重复计数。",
+   "remaining_gaps": "40 项 Mapping 全部 full_mapping_verified=false（含 G-02 读模型、X-02 H-12、X-03 H-10、A-02 H-13、P-02 Grant 激活、W-04 正向媒资字节、W-05 DEFER、C-05/C-06 未过等）。",
+   "responsible": "各 Mapping 对应原 STC/专业责任方（见 mapping_40）",
+   "unblock_signal": "各 Mapping B3 验收条款与 HOLD 前置逐项关闭",
+   "reverify_entry": "本 JSON mapping_40 逐项 evidence 与复验入口"
+  },
+  {
+   "regression_id": "R-04",
+   "name": "对象、修订、锚点和恢复闭环",
+   "status": "PARTIAL_VERIFIED_LIVE_ENVELOPE_GAPS",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json"
+   ],
+   "verified_facts": "Demo 与 WATCH 来源锚点/精确修订/章节往返、失效不静默切换已生产实证。",
+   "remaining_gaps": "Live 跨面完整 ContextEnvelope/EXP Session 焦点恢复（H-11/H-12）未闭合。",
+   "responsible": "H-11/H-12/G-02 与 API/Persistence 授权方",
+   "unblock_signal": "H-11/H-12 关闭并获准 B 线实现后做 Live Envelope 往返",
+   "reverify_entry": "Batch-18/19 跨面探针"
+  },
+  {
+   "regression_id": "R-05",
+   "name": "本人、成员、委托、撤权及跨 Owner 正反例",
+   "status": "VERIFIED_WITH_MEMBERSHIP_GRANT_CLASS6_GAPS",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH01_PROD_VERIFY_20261222.json",
+    "tasks/results/MAB/STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json"
+   ],
+   "verified_facts": "本人/匿名/跨主 peer 403/404、Owner 覆盖 403 PRINCIPAL_MISMATCH、自审拒绝、撤权拒读多面生产实证。",
+   "remaining_gaps": "Membership=0/Grant=0 下第 6 类『有效成员/有效 Grant』生产正向证据仍缺（不虚构第二自然人/第二账户，靠真实受控测试授权链补足或策略裁定）。",
+   "responsible": "AUTH/安全策略与 STC-00 授权方",
+   "unblock_signal": "在既有真实自然人兼任规则下建立受控测试 Membership/Grant 正例并完成撤权即时阻断验证（或正式裁决替代验法）",
+   "reverify_entry": "Batch-01/02/10/11 跨主探针"
+  },
+  {
+   "regression_id": "R-06",
+   "name": "真实原件、D/L/G、资产、导演计划、修订、冲突恢复",
+   "status": "PARTIAL_VERIFIED_RIGHTS_AND_MEDIA_HOLD",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH08_D05_G5_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json"
+   ],
+   "verified_facts": "原件 BOUND/UNBOUND、13 类资产、D00—D05/G0—G5（run 7ce6a081…）、WorkRevision CAS/fork 已证。",
+   "remaining_gaps": "2 条原件无可验证字节、无物理异盘；media-selection 503/HOLD；新作品媒资 display 权利 unknown 与知识用途 m5-remediation 致 publication_eligible=false。",
+   "responsible": "原件/媒资权利来源方与 Studio 媒资链责任方",
+   "unblock_signal": "合法 display/适用媒资权利决定补齐、media-selection 阻断解除且产物可合格发布",
+   "reverify_entry": "Batch-06/07/08 原生产核验脚本"
+  },
+  {
+   "regression_id": "R-07",
+   "name": "审核、独立 Reviewer/Gate、撤回与审计",
+   "status": "VERIFIED_CORE_WITH_AUDIT_OBJECT_GAPS",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json"
+   ],
+   "verified_facts": "CHANGES_REQUESTED 持久化理由、自审拒绝、退回后重批、幂等键修复、发布→WATCH 200→撤回 404→重发 200、比较 API 已生产实证。",
+   "remaining_gaps": "跨域 GovernanceTask/QualityReport/ImpactAssessment 未实现（A-02 H-13），ADM-018/021/030 第 6 类 HOLD。",
+   "responsible": "STC-03 / Admin 治理对象授权方",
+   "unblock_signal": "治理报告/影响评估对象获正式实现授权并闭合 H-13/H-09",
+   "reverify_entry": "Batch-09 生产核验脚本"
+  },
+  {
+   "regression_id": "R-08",
+   "name": "指针、G5、权利、消费者范围和媒资逐请求重验",
+   "status": "PARTIAL_VERIFIED_MEDIA_BYTES_NOT_RUN",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json"
+   ],
+   "verified_facts": "指针/G5/权利/scope 逐请求重验与原文 content 哈希校验修复已上线实证；非资格指针 404/分享 404/资格 false；公开投影零泄露。",
+   "remaining_gaps": "生产正向合法媒资字节 200（WAT-020）未触发（仅拒读负例与隔离测试）。",
+   "responsible": "私有媒资/原件权利与 G5 链责任方",
+   "unblock_signal": "存在具备合法 display 媒资权利且通过当前 G5 的作品媒资，使生产媒资代理返回正确哈希的正向字节 200",
+   "reverify_entry": "Batch-16 媒资探针与 Batch-20 生产脚本"
+  },
+  {
+   "regression_id": "R-09",
+   "name": "API-081 进度与个人行为隔离（HOLD 解除后）",
+   "status": "PARTIAL_VERIFIED_C05_NOT_UNBLOCKED",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json"
+   ],
+   "verified_facts": "进度 CAS/幂等/END_SESSION/隔离与 Resume WATCH/JOURNEY 重核 39/39 已证；C-05 个人行为按钮禁用与零写入已证。",
+   "remaining_gaps": "API-081 隔离已验，但『个人行为』（C-05 收藏/札记/继续）HOLD/DEFER 未解除，正向隔离无从实测。",
+   "responsible": "C-05 / Personal 授权方",
+   "unblock_signal": "C-05 DEFER 正式解除后做个人行为写入/重试去重/撤权拒绝实测",
+   "reverify_entry": "Batch-17 39 项脚本与 Batch-19 C-05 探针"
+  },
+  {
+   "regression_id": "R-10",
+   "name": "候选、路径、分支、未知状态及恢复",
+   "status": "NOT_VERIFIED_LIVE_HOLD",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json"
+   ],
+   "verified_facts": "EXP 未知状态诚实展示、失败关闭与匿名/跨主拒绝已证；Personal Journey 分支恢复已证。",
+   "remaining_gaps": "EXP Live Candidate/Trail/Branch/Checkpoint 持久化与恢复（H-12）保持 HOLD，Demo 不作 Live 证据。",
+   "responsible": "STC-02 / EXP Persistence 授权方（H-12）",
+   "unblock_signal": "H-12 关闭并获 EXP B 线持久化授权后完成 Live 分支/回退/Checkpoint 恢复",
+   "reverify_entry": "Batch-14/15 EXP 探针"
+  },
+  {
+   "regression_id": "R-11",
+   "name": "授权、隐私、导出、删除与保留例外",
+   "status": "PARTIAL_VERIFIED_PROD_POSITIVE_EXPORT_DELETE_LIMITED",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH10_PERSONAL_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+    "tasks/results/MAB/STC06_BATCH12_STUDIO_PERSONAL_ISOLATED_VERIFY_20261224.json"
+   ],
+   "verified_facts": "偏好/札记/收藏/副本/Grant 默认 DENY 生产已证；导出/删除在隔离库真实角色 15/15（含 LegalHold 等既有验证）与生产只读预览已证。",
+   "remaining_gaps": "生产正向导出下载/撤销/到期清理与真实删除未执行（仅隔离库验证，生产零副作用边界）；Grant 生产激活 HOLD；账户注销未实现。",
+   "responsible": "Personal 数据治理授权方（H-09/H-14/H-15）",
+   "unblock_signal": "获正式生产受控测试数据写入/删除授权并在新专用测试账户上完成端到端正向导出/删除及保留例外复验",
+   "reverify_entry": "Batch-10/12 生产与隔离脚本"
+  },
+  {
+   "regression_id": "R-12",
+   "name": "响应式、键盘、读屏、触屏及减少动态效果（对照 R4）",
+   "status": "PARTIAL_VERIFIED_SCREEN_READER_AND_DEVICE_NOT_VERIFIED",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+    "tests/unit/stc06-g20-wave7-r4.test.ts"
+   ],
+   "verified_facts": "320—1440 视口/无页面级横向溢出、键盘 Escape/焦点归还与 Tab 顺序局部、Admin 七表及以上 DOM 祖先包裹与『移除末表包裹必失败』反例测试 PASS（全量 CI=true 单测 1723 PASS 已含）；减少动态效果 CSS 规则存在。",
+   "remaining_gaps": "真实读屏（NVDA/VoiceOver 等）实测 NOT_VERIFIED；真机触屏实测 NOT_VERIFIED；200% 缩放下两个大容器停靠点非同时完整可见（Batch-04 已记录观察）；自动断言不替代真实读屏。",
+   "responsible": "前端共享壳/各工作面 Owner + 具备真实读屏/真机环境的执行环境",
+   "unblock_signal": "在具备真实屏幕阅读器与真机（或等效正式签认触屏环境）的环境完成 R4 逐场景实测并记录 URL/部署 ID/角色/视口",
+   "reverify_entry": "本机无法替代真实读屏；先在支持读屏环境跑 R4 七场景脚本"
+  },
+  {
+   "regression_id": "R-13",
+   "name": "持久环境、HTTP、浏览器、Agent、Provider、CI 真实运行证据",
+   "status": "PARTIAL_VERIFIED_AGENT_PROVIDER_GAPS",
+   "blocks_final_signoff": true,
+   "evidence": [
+    "tasks/results/MAB/STC06_BATCH02_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+    "tasks/results/MAB/STC06_BATCH20_DEPLOY_SOURCE_VERIFY_20261224.json"
+   ],
+   "verified_facts": "持久 PG/HTTP/Chromium 多批生产实证；受控 Provider 在 D02 与真实工作流中有运行证据；GitHub Actions 三条流水线已全部在对应提交全绿（ci #51526234448、isolated-http #51526234288、isolated-db #51524844310）；部署源包 DEPLOY_SOURCE_VERIFIED。",
+   "remaining_gaps": "六面 Agent 真实任务委托与 Provider 调用在跨面链路中未贯通（C-06/G-05 未过）；本地沙箱拦截 wmic.exe 与部分 .pem 测试、Commons 实网冒烟在非 CI 环境降级（已由无沙箱 GitHub Actions CI 全绿覆盖）。",
+   "responsible": "CI/工程链与五面 Agent/Provider 接入授权方",
+   "unblock_signal": "CI 持续全绿保持；五面 Agent 委托真实触发受控 Provider/Runner 并回传 Receipt",
+   "reverify_entry": "GitHub Actions run 51526234448 / 51526234288 / 51524844310"
+  }
+ ],
+ "r4_assessment": {
+  "status": "NOT_VERIFIED_COMPLETE",
+  "dom_ancestor_tables": {
+   "result": "PASS",
+   "test_file": "tests/unit/stc06-g20-wave7-r4.test.ts",
+   "mutation_negative_test": "PASS（移除末表 .admin__table-wrap 包裹必使判据失败）",
+   "note": "已包含在 CI=true 全量单测 1723 PASS 及 GitHub Actions ci run 51526234448 中"
+  },
+  "responsive_320px": "PASS（既有生产核验）",
+  "touch_target_44px_css": "PASS（单测与 CSS 核验）",
+  "keyboard": "PARTIAL_VERIFIED（Escape/焦点归还等已测，非全场景真机键盘）",
+  "real_screen_reader": "NOT_VERIFIED（自动断言不替代真实读屏，本机无读屏实测环境）",
+  "real_device_touch": "NOT_VERIFIED",
+  "reduced_motion": "CSS_RULES_PRESENT_NOT_FULLY_MEASURED",
+  "zoom_200_percent": "PARTIAL_LIMITATION（Batch-04 记录两个大容器停靠点非同时完整可见，未改 CSS）"
+ },
+ "overall_judgment": {
+  "batch20_card_closed": false,
+  "submit_owner_final_signoff": false,
+  "stage_c_closed": false,
+  "stage_status": "STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY",
+  "reason_summary": [
+   "C-05（WAT-014/015/016/018、XWK-009）适用正向 DEFER/NOT_CONNECTED，按 Batch-20 卡明文不得判连接通过或签收。",
+   "G-04/G-05/C-06 未过（五面 Host 缺可信本人项目上下文时安全拒绝建任务，M5 执行与回执跨面闭环未过），卡明文禁止宣告智能体接入或提交最终验收。",
+   "B3 §18.6 第 3 项同源新建专用 Project/WorkRevision 完整旅程未闭合：新作品 667253ab… publication_eligible=false，不得拼接既有作品替代。",
+   "C-01 Live 源端、C-03 反向 Live 源端、C-07 GL-013、C-08 A-only 未闭合。",
+   "R-12 真实读屏与真机触屏 NOT_VERIFIED，200% 缩放局部观察未闭合。",
+   "40 项 Mapping 全部仍存在未关闭的 B3 验收/HOLD 子项（0/40 full_mapping_verified）；R-05/R-08 媒资字节、R-09、R-10、R-11 生产正向受原授权/前置限制。"
+  ],
+  "next_action": "Batch-20 为最后一张卡，未整卡准出即停止后续 Batch（无后续卡可开始）。不提交 Owner 最终签收。各必验阻断须按对应解除信号由原责任链/Owner 正式授权解除后回到 Batch-20 定点复验；Batch-20 本批已完成 CI 三线解锁、WATCH 原文资格修复上线与逐项判定基线。"
+ }
+}

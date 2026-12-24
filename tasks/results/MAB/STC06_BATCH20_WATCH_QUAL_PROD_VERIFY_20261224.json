@@ -1,0 +1,191 @@
+{
+ "schema": "mohen.stc06.batch20-prod-verify.v1",
+ "card": "Batch-20",
+ "scope": "WATCH raw-content G5 qualification fix on production (read-only)",
+ "deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+ "deployment_url": "https://mohen-agent-2-0-bvpgu7ctf-napoles1.vercel.app",
+ "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "started_at": "2026-12-24T06:34:40.300Z",
+ "checks": {
+  "P0 迁移账 65 条且只读会话生效": {
+   "ok": true,
+   "detail": {
+    "mig0": 65
+   }
+  },
+  "P1 独立 PG 原文重核确认 1 件 Studio 合格、6 条 legacy 无当前 watch 资格（修复不误放行无资格指针）": {
+   "ok": true,
+   "detail": {
+    "expectedStudio": [
+     "b7334ac0-aa67-46f3-ad09-763bfc17ed66"
+    ],
+    "expectedLegacy": 0
+   }
+  },
+  "W1 /api/works/published 200 no-store 且集合与独立 PG 原文/Studio 重核真源完全一致": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "expectedIds": [
+     "b7334ac0-aa67-46f3-ad09-763bfc17ed66:98030499-0a89-4176-b0a2-091b815543a8"
+    ],
+    "gotIds": [
+     "b7334ac0-aa67-46f3-ad09-763bfc17ed66:98030499-0a89-4176-b0a2-091b815543a8"
+    ]
+   }
+  },
+  "W2 目录顶层字段白名单": {
+   "ok": true,
+   "detail": {
+    "badKeys": []
+   }
+  },
+  "W3 目录公开投影不含 rights_acknowledged / read_unit / 私有原件标识": {
+   "ok": true,
+   "detail": {
+    "leaked": []
+   }
+  },
+  "W4 /api/public/works 与目录一致且 no-store": {
+   "ok": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  "W5 全部合格作品详情/分享/资格探针正例一致且详情脱敏": {
+   "ok": true,
+   "detail": [
+    {
+     "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+     "source_schema": "studio",
+     "detailOk": true,
+     "shareOk": true,
+     "eligOk": true
+    }
+   ]
+  },
+  "W6 未通过当前资格重核的已发布指针详情 404 / 分享 404 / 资格 false": {
+   "ok": true,
+   "detail": [
+    {
+     "work_id": "01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+     "status": 404,
+     "share": 404,
+     "eligible": false
+    },
+    {
+     "work_id": "5b42577e-a4d6-4024-b1f9-99d0d788c9ec",
+     "status": 404,
+     "share": 404,
+     "eligible": false
+    },
+    {
+     "work_id": "4e519b72-0473-4d3e-b637-8097e24f0db0",
+     "status": 404,
+     "share": 404,
+     "eligible": false
+    },
+    {
+     "work_id": "20f1f373-81fb-490c-ba7c-ac72cc2537ba",
+     "status": 404,
+     "share": 404,
+     "eligible": false
+    },
+    {
+     "work_id": "7818d595-feee-4860-ad0a-25052df1c763",
+     "status": 404,
+     "share": 404,
+     "eligible": false
+    },
+    {
+     "work_id": "cdc6212b-1410-4c4b-b08e-db32da4edffa",
+     "status": 404,
+     "share": 404,
+     "eligible": false
+    }
+   ]
+  },
+  "B1 Chromium 打开恢复/在册合格作品精确修订可见标题且非拒看态": {
+   "ok": true,
+   "detail": {
+    "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。",
+    "url": "https://mohen-agent-2-0.vercel.app/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&chapter=0",
+    "c05DisabledButtons": 6,
+    "snippet": "墨痕\n历史文化 · 当下发现\n首页 HOME\n探索 EXP\n创作 Studio\n观看 WATCH\n搜索\n通知\n已发布 · 版本 2\n01 / 04\n画面\n\n航拍沪青平公路东侧的连绵屋脊，画面上先叠出“县境西南部·沪青平公路东侧·人民政府驻地”，再依次打出“约40公顷”“人口4000”“古名白苎里”。\n\n先把四条钉牢\n\n金泽镇位于县境西南部、沪青平公路东侧，是金泽镇人民政府驻地。镇域面积约40公顷，人口4000。古名白苎里。\n\n图文阅读 "
+   }
+  },
+  "Z 核验后迁移账与发布指针行数不变": {
+   "ok": true,
+   "detail": {
+    "mig1": 65,
+    "ptrCount1": 7
+   }
+  }
+ },
+ "summary": {
+  "published_source_rows": 7,
+  "legacy_source_rows": 6,
+  "studio_source_rows": 1,
+  "expected_legacy_eligible": 0,
+  "expected_studio_eligible": 1,
+  "legacy_diag": [
+   {
+    "work_id": "01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+    "revision_id": "71a73d24-7515-437c-87d8-12efe8ac528e",
+    "rawOk": false,
+    "has_rights_ack": false,
+    "has_media": true,
+    "bound_matches_raw": null,
+    "bound_matches_stripped": null
+   },
+   {
+    "work_id": "5b42577e-a4d6-4024-b1f9-99d0d788c9ec",
+    "revision_id": "825a56c9-ccb8-45fa-a0ba-c55df6b67f04",
+    "rawOk": false,
+    "has_rights_ack": false,
+    "has_media": true,
+    "bound_matches_raw": null,
+    "bound_matches_stripped": null
+   },
+   {
+    "work_id": "4e519b72-0473-4d3e-b637-8097e24f0db0",
+    "revision_id": "a9fd72bc-e757-4c3b-bde7-7de0df48c2ab",
+    "rawOk": false,
+    "has_rights_ack": false,
+    "has_media": false,
+    "bound_matches_raw": null,
+    "bound_matches_stripped": null
+   },
+   {
+    "work_id": "20f1f373-81fb-490c-ba7c-ac72cc2537ba",
+    "revision_id": "23c76f13-f69c-49fb-b147-ab1d426fa59c",
+    "rawOk": false,
+    "has_rights_ack": false,
+    "has_media": false,
+    "bound_matches_raw": null,
+    "bound_matches_stripped": null
+   },
+   {
+    "work_id": "7818d595-feee-4860-ad0a-25052df1c763",
+    "revision_id": "34c95ef1-5af4-4f78-9873-8c35dd351f3f",
+    "rawOk": false,
+    "has_rights_ack": false,
+    "has_media": false,
+    "bound_matches_raw": null,
+    "bound_matches_stripped": null
+   },
+   {
+    "work_id": "cdc6212b-1410-4c4b-b08e-db32da4edffa",
+    "revision_id": "2baa5211-a21d-498f-a87d-c7627359e15d",
+    "rawOk": false,
+    "has_rights_ack": false,
+    "has_media": false,
+    "bound_matches_raw": null,
+    "bound_matches_stripped": null
+   }
+  ]
+ },
+ "verdict": true,
+ "finished_at": "2026-12-24T06:35:35.009Z"
+}
