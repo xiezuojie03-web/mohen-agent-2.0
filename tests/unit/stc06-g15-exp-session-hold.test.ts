@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-// STC-06 Batch-15 / WP-G5-02 离线核证留证：本包全部 Live 能力 HOLD
-// （H-10 数据库隔离、H-12 Live 持久化、EXP-023 B线、EXP-032 完整恢复）。
+// STC-06 Batch-15 / WP-G5-02：EXP-032 仅 FE 只读元数据入口适配（EXP-032 ADAPT）；
+// H-10 数据库隔离、H-12 Live 持久化、EXP-023 B线、完整状态恢复继续 HOLD。
 // 锁定既有 fail-closed/Demo 隔离边界，防误接为 Live PASS。不连接生产、不改数据。
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -23,9 +23,13 @@ describe("STC-06 Batch-15 WP-G5-02 HOLD 留证", () => {
     expect(src).toMatch(/mohen:demo-session/);
   });
 
-  it("Explore page 未接收 session_id（EXP-032 FE 入口未接通）", () => {
-    const src = source("apps/web/app/explore/page.tsx");
-    expect(src).not.toMatch(/session_id/);
+  it("EXP-032 FE 仅接收 session_id 作为只读元数据入口，不扩大为完整恢复", () => {
+    const page = source("apps/web/app/explore/page.tsx");
+    expect(page).toMatch(/session_id/);
+    expect(page).toMatch(/sessionId/);
+    const workbench = source("apps/web/app/explore/ExploreWorkbench.tsx");
+    expect(workbench).toMatch(/\/api\/explore\/sessions\/\$\{encodeURIComponent\(sessionId\)\}/);
+    expect(workbench).not.toMatch(/owner_user_id/);
   });
 
   it("Owner 会话 return route 保留 guardRoute ownerOnly 守卫", () => {

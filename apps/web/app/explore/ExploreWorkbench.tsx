@@ -39,6 +39,13 @@ import {
   unregisterWorkfaceAdapter,
 } from "../lib/mohen/adapter-contract";
 import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
+import {
+  exploreSessionMetaHttpStatus,
+  exploreSessionMetaStatusText,
+  parseExploreSessionMeta,
+  type ExploreSessionMetaHttpStatus,
+  type ExploreSessionMetaView,
+} from "../../lib/explore-session-meta";
 
 /** 事件草稿：身份字段、版本、Actor 与时间由 commit() 统一派生。 */
 type EventSeed = { type: ExplorationEvent["type"] } & Record<string, unknown>;
@@ -56,6 +63,8 @@ export interface ExploreOrigin {
   trackPhase: number | null;
   /** WP-G5-01：入口主题键（typed ref），Live 空间/时间读取据此隔离，避免静默回退全局最新投影。 */
   topicKey?: string | null;
+  /** EXP-032（WP-G5-02）：可选探索会话引用，仅用于 Live 只读元数据入口，不是权限凭据。 */
+  sessionId?: string | null;
   /** C-03：来自 WATCH 时的返回来处（仅接受 /watch 站内路径）。 */
   returnPath?: string | null;
 }
@@ -249,6 +258,46 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
       cancelled = true;
     };
   }, [dataMode, liveSpatialNonce, origin.topicKey]);
+
+  // EXP-032（WP-G5-02）：Live 仅读取既有 Owner-only GET 会话元数据；不恢复任何未持久化状态，
+  // 不创建会话、不列出会话、不写 Trail/Branch/Checkpoint，也不以 Demo 数据兜底。
+  const [liveSessionMeta, setLiveSessionMeta] = useState<LiveSessionMetaState>({ kind: "idle" });
+  useEffect(() => {
+    if (dataMode !== "LIVE") return;
+    const sessionId = origin.sessionId?.trim();
+    if (!sessionId) {
+      setLiveSessionMeta({ kind: "idle" });
+      return;
+    }
+    let cancelled = false;
+    setLiveSessionMeta({ kind: "loading" });
+    (async () => {
+      try {
+        const response = await fetch(`/api/explore/sessions/${encodeURIComponent(sessionId)}`, {
+          headers: { accept: "application/json" },
+          cache: "no-store",
+        });
+        if (cancelled) return;
+        if (!response.ok) {
+          setLiveSessionMeta({ kind: "error", status: exploreSessionMetaHttpStatus(response.status) });
+          return;
+        }
+        const payload: unknown = await response.json();
+        if (cancelled) return;
+        const session = parseExploreSessionMeta(payload);
+        if (!session) {
+          setLiveSessionMeta({ kind: "error", status: "unavailable" });
+          return;
+        }
+        setLiveSessionMeta({ kind: "ready", session });
+      } catch {
+        if (!cancelled) setLiveSessionMeta({ kind: "error", status: "network" });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [dataMode, origin.sessionId]);
 
   const retryLiveSearch = useCallback(() => {
     void runLiveSearch(liveQuery);
@@ -632,6 +681,50 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
         pathControls={<span className="explore__path-note">Live 会话与路径持久化未获授权（H-12/H-13）</span>}
         narrative={
           <>
+            <section className="explore__session-meta" aria-label="探索会话元数据">
+              <p className="explore__section-title">
+                会话元数据 · GET /api/explore/sessions{origin.sessionId ? `/${origin.sessionId}` : "（未传入 session_id）"}
+              </p>
+              {!origin.sessionId && (
+                <p className="explore__note">未传入 session_id：本页不读取任何真实探索会话元数据，也不提供会话列表。</p>
+              )}
+              {origin.sessionId && liveSessionMeta.kind === "loading" && (
+                <p className="explore__note" role="status">正在读取会话元数据…</p>
+              )}
+              {origin.sessionId && liveSessionMeta.kind === "error" && (
+                <p className="explore__note" role="status">
+                  {liveSessionMeta.status === "network"
+                    ? "网络请求失败，未取得会话元数据；不恢复任何状态。"
+                    : exploreSessionMetaStatusText(liveSessionMeta.status)}
+                </p>
+              )}
+              {origin.sessionId && liveSessionMeta.kind === "idle" && (
+                <p className="explore__note">正在准备会话元数据读取…</p>
+              )}
+              {origin.sessionId && liveSessionMeta.kind === "ready" && (
+                <>
+                  <dl className="explore__evidence-facts">
+                    <div><dt>会话</dt><dd>{liveSessionMeta.session.sessionId}</dd></div>
+                    <div><dt>意图</dt><dd>{liveSessionMeta.session.intent ?? "未登记"}</dd></div>
+                    <div><dt>标题</dt><dd>{liveSessionMeta.session.title ?? "未命名"}</dd></div>
+                    <div><dt>归档</dt><dd>{liveSessionMeta.session.archived ? "已归档" : "未归档"}</dd></div>
+                    <div><dt>创建时间</dt><dd>{liveSessionMeta.session.createdAt ?? "未记录"}</dd></div>
+                    <div>
+                      <dt>来源快照键</dt>
+                      <dd>
+                        {liveSessionMeta.session.originKeys.length > 0
+                          ? liveSessionMeta.session.originKeys.join("、")
+                          : "无"}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="explore__note">
+                    仅展示已有会话元数据：不恢复焦点、轨迹、分支或检查点（H-12 未开放，完整状态恢复未获授权）；
+                    session_id 不是读取授权，目标对象仍须目标工作面重新核验。
+                  </p>
+                </>
+              )}
+            </section>
             <p className="explore__note">
               检索与空间证据都是只读请求，不写入任何会话、路径或焦点；因此 Live 下没有可回放的探索路径。
             </p>
@@ -862,6 +955,9 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
             路径只由你确认的焦点变化形成；观察、缩放、布局与证据开合不写入路径。演示路径保存在当前标签页，
             尚未写入真实业务（H-12 未开放）。回退只移动当前分支的位置，不删除历史，也不会跳入其他分支。
           </p>
+          {origin.sessionId && (
+            <p className="explore__note">演示模式不读取真实探索会话元数据；session_id 只在 Live 只读入口使用。</p>
+          )}
         </>
       }
       caption={
@@ -1057,6 +1153,12 @@ type LiveSpatialState =
   | { kind: "login_required" }
   | { kind: "error"; reason: "forbidden" | "unavailable" | "network" }
   | { kind: "ready"; panel: SpatialPanelState };
+
+type LiveSessionMetaState =
+  | { kind: "idle" }
+  | { kind: "loading" }
+  | { kind: "error"; status: ExploreSessionMetaHttpStatus | "network" }
+  | { kind: "ready"; session: ExploreSessionMetaView };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value)

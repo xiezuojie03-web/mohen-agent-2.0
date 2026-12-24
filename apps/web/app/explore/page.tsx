@@ -24,6 +24,8 @@ export default async function ExplorePage({
     phase?: string;
     evidence?: string;
     source?: string;
+    /** EXP-032（WP-G5-02）：可选会话引用，仅作 Live 只读元数据入口，不是权限凭据。 */
+    session_id?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -45,6 +47,8 @@ export default async function ExplorePage({
   const objectType = pick(params.objectType);
   const revision = pick(params.revision);
   const phaseRaw = pick(params.phase);
+  // EXP-032：只接收既有 Owner GET 的会话元数据入口；不据此恢复任何未持久化状态。
+  const sessionId = pick(params.session_id)?.slice(0, 120) ?? null;
 
   const perspective = topic
     ? perspectiveByTopicKey(topic)
@@ -84,6 +88,7 @@ export default async function ExplorePage({
           sourceRefs: pickList(params.source),
           trackPhase,
           topicKey: topicRef,
+          sessionId,
         }
       : params.from === "watch"
         ? {
@@ -101,6 +106,7 @@ export default async function ExplorePage({
             sourceRefs: null,
             trackPhase: null,
             topicKey: topicRef,
+            sessionId,
             returnPath: watchReturn,
           }
         : {
@@ -114,6 +120,7 @@ export default async function ExplorePage({
             sourceRefs: null,
             trackPhase: null,
             topicKey: topicRef,
+            sessionId,
           };
 
   return <ExploreWorkbench origin={origin} />;
