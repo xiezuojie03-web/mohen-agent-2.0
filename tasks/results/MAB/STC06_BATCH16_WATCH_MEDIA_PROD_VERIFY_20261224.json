@@ -1,0 +1,290 @@
+{
+ "schema": "mohen.stc06.batch16.prod-verify.v1",
+ "batch": "Batch-16",
+ "card_wps": [
+  "WP-G3-01",
+  "WP-G3-03"
+ ],
+ "capabilities": [
+  "WAT-001",
+  "WAT-002",
+  "WAT-003",
+  "WAT-004",
+  "WAT-005",
+  "WAT-006",
+  "WAT-007",
+  "WAT-008",
+  "WAT-009",
+  "WAT-011",
+  "WAT-020",
+  "WAT-021",
+  "XWK-006",
+  "XWK-017"
+ ],
+ "recorded_at": "2026-12-24T03:27:14.581Z",
+ "source_commit": "9f2048e9775b5f21f1d534d950ea37bf33c86808",
+ "deployment_id": "dpl_HELjNbgFtSN3rYqNNwkpy7DaazNS",
+ "deployment_url": "mohen-agent-2-0-2cipmkcme-napoles1.vercel.app",
+ "deployment_commit_meta": {
+  "githubCommitSha": "9f2048e9775b5f21f1d534d950ea37bf33c86808",
+  "githubCommitRef": "main"
+ },
+ "deploy_verdict": "DEPLOY_SOURCE_VERIFIED",
+ "host": "https://mohen-agent-2-0.vercel.app",
+ "probe_started_at": "2026-12-24T03:25:18.396Z",
+ "probe_finished_at": "2026-12-24T03:26:17.073Z",
+ "probe_verdict": true,
+ "check_count": 34,
+ "pass_count": 34,
+ "checks": {
+  "A1 /api/works/published 200 且 no-store": {
+   "ok": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  "A2 主作品 b7334ac0 精确 Studio 修订 98030499 在目录中": {
+   "ok": true,
+   "detail": {
+    "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+    "source_schema": "studio"
+   }
+  },
+  "A3 顶层字段显式 allowlist（无内部字段）": {
+   "ok": true,
+   "detail": {
+    "badKeys": []
+   }
+  },
+  "A4 目录正文/出处无内部 read_unit/原件文件名/UUID 出处泄露": {
+   "ok": true,
+   "detail": {
+    "leaked": []
+   }
+  },
+  "A5 6 条无当前 watch 资格的 legacy 指针全部不在公开目录（6/6 拒绝）": {
+   "ok": true,
+   "detail": {
+    "legacy_count": 6,
+    "leakedLegacy": []
+   }
+  },
+  "A6 /api/public/works 与合格目录一致且 no-store": {
+   "ok": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  "A7 作品详情 200 且精确修订": {
+   "ok": true,
+   "detail": {
+    "status": 200
+   }
+  },
+  "A8 无资格 legacy 作品详情 404 不透出正文": {
+   "ok": true,
+   "detail": {
+    "status": 404
+   }
+  },
+  "A9 节目单 API-028 200 且返回白名单节目章节": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "beats": 4
+   }
+  },
+  "A10 资格核验 API-027 正例 true、无资格 legacy false": {
+   "ok": true,
+   "detail": {
+    "e1": {
+     "ok": true,
+     "eligible": true,
+     "reason": "qualified_for_watch"
+    },
+    "e2": {
+     "ok": true,
+     "eligible": false,
+     "reason": "not_published_or_unqualified"
+    }
+   }
+  },
+  "A11 相关作品 API-029 不含自身且全部来自合格集": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "n": 0
+   }
+  },
+  "A12 分享链接含精确 work + revision 参数且不再用 work_id": {
+   "ok": true,
+   "detail": {
+    "shareUrl": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8"
+   }
+  },
+  "A13 无资格作品分享接口 404": {
+   "ok": true,
+   "detail": {
+    "status": 404
+   }
+  },
+  "M1 非法 assetId / 不存在 assetId 均 404 且 no-store": {
+   "ok": true,
+   "detail": {
+    "m1": 404,
+    "m2": 404
+   }
+  },
+  "M2 display=allowed 但引用作品无当前 watch 资格且 Bucket 无对象的资产 dd0ffa3b 拒绝 404": {
+   "ok": true,
+   "detail": {
+    "status": 404
+   }
+  },
+  "M3 媒资 404 响应不泄露 storage key/原因码/私有路径": {
+   "ok": true,
+   "detail": {}
+  },
+  "B1 精确 typed 入口选中作品并定位 chapter=2（第 3 章）": {
+   "ok": true,
+   "detail": {
+    "snippet": "墨痕\n历史文化 · 当下发现\n首页 HOME\n探索 EXP\n创作 Studio\n观看 WATCH\n搜索\n通知\n来自管理发布\n返回锚点\n已发布 · 版本 2\n03 / 04\n画面\n\n一张只有镇区范围轮廓的空白网格图，桥位与水道位置均以虚线圈出并标注“未列条目”。\n\n不写桥网关系的原因\n\n由于缺少桥与水的具体条目，桥网关系、市镇生成、遗存原真性都无法从这份材料中获得认识增量。本片因此不把“古桥与水网”当作结论来写。\n\n图文阅读 · 暂无可播放媒体\n\n⏮ 上一章\n自动翻页\n下一章 ⏭\n01\n先把四条钉牢\n导演时码 00:00\n02\n减法：材料到此为止\n导演时码 00:11\n03\n不写桥网关系的原因\n"
+   }
+  },
+  "B2 导演时码与历史时间分离标签存在、显示来自管理发布上下文": {
+   "ok": true,
+   "detail": {}
+  },
+  "B3 WATCH 页面唯一全局墨痕 Host": {
+   "ok": true,
+   "detail": {
+    "hostCount": 1
+   }
+  },
+  "B4 入口返回锚点仅同源相对路径": {
+   "ok": true,
+   "detail": {
+    "returnLinks": 1
+   }
+  },
+  "B5 浏览器正文与面板零内部出处标识": {
+   "ok": true,
+   "detail": {}
+  },
+  "B6 本章无来源时诚实提示未提供可读出处": {
+   "ok": true,
+   "detail": {}
+  },
+  "B7 修复后分享链接在浏览器真实选中主作品（章节 01/04）": {
+   "ok": true,
+   "detail": {
+    "hasStage": 1
+   }
+  },
+  "B8 错修订深链失败关闭：提示指定作品不可消费且不进入主作品正文": {
+   "ok": true,
+   "detail": {}
+  },
+  "B9 from=studio 来源参数被拒绝映射（不显示 Studio 来源交接标签）": {
+   "ok": true,
+   "detail": {}
+  },
+  "B10 匿名浏览 WATCH 零自动个人数据写入": {
+   "ok": true,
+   "detail": {
+    "personalWrites": []
+   }
+  },
+  "B11 浏览器无未捕获 JS 异常": {
+   "ok": true,
+   "detail": {
+    "consoleErrors": []
+   }
+  },
+  "D1 主作品来源 display 初始显式 allowed": {
+   "ok": true,
+   "detail": {
+    "srcId": "ecb7b3a3-1cb3-44f2-9530-f2243ad75c86"
+   }
+  },
+  "D2 权利收紧后当前指针仍在、当前 publication 零撤回记录（历史撤回属旧周期）": {
+   "ok": true,
+   "detail": {
+    "revNow": 0,
+    "ptrStill": 1
+   }
+  },
+  "D3 作品未撤回但来源 display 收紧 → 生产目录立即拒列该作品": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "count": 0
+   }
+  },
+  "D4 权利收紧期间详情接口立即 404": {
+   "ok": true,
+   "detail": {
+    "status": 404
+   }
+  },
+  "D5 恢复后来源 rights_by_action 与原始完全相等": {
+   "ok": true,
+   "detail": {
+    "match": true
+   }
+  },
+  "D6 恢复 display 后生产目录自动恢复该作品可读（无需重发/代签）": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "count": 1
+   }
+  },
+  "D7 发布后指针全程未被改动": {
+   "ok": true,
+   "detail": {}
+  }
+ },
+ "code_change": {
+  "commit": "9f2048e9775b5f21f1d534d950ea37bf33c86808",
+  "files": [
+   "apps/web/lib/publication-watch-sql.mjs（STUDIO_REVISION_WATCHABLE_SQL 对齐 publish_exact_revision + Owner 2026-12-10 内容绑定资格：independent_gate、qualification_allows（含 current_qualification_is_valid 与 P08 consumption_blocks）、ga.artifact_revision 绑定、PUBLIC 快照、private_work_rights_summary display 逐请求来源权利重验）",
+   "apps/web/lib/publication.ts（listPublished 顶层显式字段 allowlist，content/studio_beats 继续经白名单投影）",
+   "apps/web/app/api/public/works/[id]/share/route.ts（share_url 修正为 ?work=&revision= 精确修订链接，兼容 parseWatchEntry）",
+   "apps/web/app/watch/WatchGallery.tsx（修复 chapter=0 入口因 falsy 判断被忽略）",
+   "tests/unit/stc06-b16-studio-watch-sql.test.mjs（新增 8 项本地 PG 事务回滚真实 SQL 行为测试，零持久化残留）",
+   "tests/unit/stc06-g16-watch-consumption-hold.test.ts（更新为锁定已修复守卫）",
+   "tests/unit/mab-m5-public-consumers.test.ts（新增 share_url 精确入口 round-trip 测试）",
+   "tests/unit/mab-m5-publication-atomic.test.ts（mock 对齐公开字段形状）"
+  ],
+  "new_api_or_schema": false,
+  "new_migration": false,
+  "gate_or_rights_signing_or_relaxation": false
+ },
+ "isolated_tests": {
+  "full_unit": "206 files / 1672 tests PASS（修复前基线 205 files / 1662 PASS）",
+  "targeted": "11 files / 89 tests PASS（含本地 PG 事务回滚 SQL 行为 8 项：正向 A/B、legacy_untrusted 拒绝且 B 不受影响、qualification_current 缺失拒绝、P08 consumption_blocks 拒绝、withdrawal 拒读、来源 display unknown 仅拒 A 且回滚恢复、正文 artifact_revision 移动拒绝、事务回滚零残留）",
+  "web_typecheck": "PASS",
+  "deploy_tracing": "FUNCTION_TRACING_INCLUDES_CLEAN（277 entries，sensitive 0，unexpected 0）"
+ },
+ "inherited_evidence": {
+  "batch09_withdrawal_republish": "Batch-09 生产实证（STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json）：同一作品 b7334ac0/98030499 经 Admin 发布→WATCH 200→正式撤回→WATCH 404→重复撤回幂等→重发恢复 200；自审 400、未裁决发布拒绝。",
+  "batch03_media_proxy": "tests/unit/stc06-batch03-media-proxy.test.ts 6 项 PASS（同主可读安全头、撤权即时拒读、缺对象/错字节/哈希不符拒读、异主/异项目拒读、裁切/衍生哈希不符拒读、非法 ID 零访问）与提交 c96370cc 的 Owner/Project 绑定守卫。",
+  "anonymous_provenance_fix": "90f01ea8 公开投影清洗与 stc06-watch-public-projection.test.ts 9 项 PASS。"
+ },
+ "db_immutability_and_cleanup": {
+  "withdrawals_with_current_publication": 0,
+  "pointers_unchanged_end_to_end": true,
+  "source_rights_restored_exact": true,
+  "migrations_count": 65,
+  "provider_calls": 0
+ },
+ "limitations": [
+  "缺真实合法媒资样本只挂媒资：当前唯一合格作品 b7334ac0 media=[]；唯一 display=allowed 资产 dd0ffa3b 的 Bucket 对象不存在（仅本地登记）且引用它的两条 legacy 作品无当前 watch 资格；Batch-08 带 media 作品因 media display/download 等权利 unknown 不具备发布资格（publication_eligible=false）。因此生产未做 WATCH 正向真实字节 200 读取；错哈希/异主/异项目/撤权后 404 已由 Batch-03 隔离代理测试（stc06-batch03-media-proxy 6 项）与本卡生产拒绝路径（非法 ID、不存在 ID、display=allowed 但无 watch 资格作品引用 → 404）覆盖。",
+  "WAT-020（G303-A access_view 元数据分层、G303-C 图片 onError 安全降级 UI）与 WAT-011（完整公开证据链）、WAT-002/009（独立分类 ID/独立章节目录）在 308 策略表属第 4 类 A 线设计补充准入（No B-line code/API），按 README wp-use 仅有设计准入不直接变代码任务，保留为设计准入边界限制。",
+  "WAT-006（播放控制与位置回执生产证据）与 WAT-021（撤权生产证据）原策略为第 6 类仅核生产证据：WAT-006 位置回执主责在 Batch-17（本卡不代做，只核播放控制守卫）；WAT-021 正式撤回→WATCH 404→重发 200 继承 Batch-09 在同一作品 b7334ac0/98030499 上的生产实证，本卡新增来源 display 权利收紧（非撤回）即时拒列与恢复实证。",
+  "WAT-005 复杂音视频/流式/字幕轨道按 D-01 DEFER 保持不实现；WAT-003 第 7 类追溯不增项；D-02 语义推荐 DEFER（API-029 related 仅为合格目录排除自身，不冒充语义关系发现）。",
+  "已交付到用户设备的字节不可追溯撤回；WATCH 目录/媒资均 no-store 且每次请求重验，后续新请求拒绝。"
+ ],
+ "verdict": "BATCH16_PROD_VERIFY_PASS_WITH_LIMITATIONS"
+}

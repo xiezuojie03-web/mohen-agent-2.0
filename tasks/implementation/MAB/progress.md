@@ -2428,3 +2428,27 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 逐项结论：**EXP-032** FE 只读元数据入口（仅元数据、不恢复完整状态）已实现并生产核验 PASS；**EXP-016/017/019** 页面本地状态/唯一 Host SPA 行为核证，未新增跨刷新或跨设备偏好存储；**EXP-020/021/022** Demo 路径/分支/回退保持，Live 完整 Trail/Branch/Transition/Checkpoint 持久化 H-12 HOLD；**EXP-023** 仅 A 线设计，B 线工程 HOLD；**EXP-024** 追溯核证，沿获准焦点继续探索/分支归属与原路径返回的 Live 持久化同归 H-12 HOLD；D03 高级自动分支 DEFER；H-10 数据库隔离 HOLD；无 Checkpoint 不显示可续、Demo 分支不入 Live。
 - 限制（不阻断下一卡，如实保留，已写入证据 JSON）：H-10 数据库层 Owner 隔离/部署连接角色未证明；H-12 完整 Live Session/Trail/Branch/Transition/Checkpoint 持久化与重开、EXP-023 B 线 DiscoveryRecord 服务、D03、EXP→HOME/Studio/WATCH 跨面恢复（WP-G5-04 归 Batch-18）均未实现/未验证；不新增 API/Schema/Migration/服务；未调用 Provider、未产生费用、未改迁移账（65 条）；创建 2 条已归档 QA 测试会话行并已披露。
 - 判定：**Batch-15 限制性整卡准出**；按 `README.md` 唯一顺序，下一张唯一允许卡 = **Batch-16（WATCH 正式消费与私有媒资）**。阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`，不提交 Owner 最终签收。
+
+
+## 2026-12-24｜STC-06｜Batch-16 WATCH 正式消费与私有媒资（限制性整卡准出）
+
+- 范围：Batch-16 卡（14 主责能力 WAT-001—009/011/020/021、XWK-006/017；WP-G3-01 REV-G3-01-01—02、WP-G3-03）。起点 HEAD `848055ba`；代码提交 `9f2048e9`（已推送 origin/main）。
+- 动工前核查（承接旧证据与本轮新事实）：生产现有 7 条 PublishedPointer（6 条 legacy 无 consumer=watch 当前资格；**1 条 Studio 指针** `b7334ac0…/98030499…` 由 Batch-09 正式链发布，早期复核“无 Studio Pointer”前提已变化）。策略表/卡内分类核对：WAT-020/011/002/009 属第 4 类 A 线设计补充准入（No B-line code/API），按 README「仅有设计准入不得直接变代码任务」保留限制，不擅自扩 G303-A/C B 线代码；WAT-006/021 第 6 类仅核生产证据；WAT-003 第 7 类追溯；WAT-005 复杂媒介 D-01 DEFER。Owner 2026-12-10 内容绑定资格裁决明确不按墙钟 valid_until 过期，G5 的 consumer=producer 为发布链既定语义，本卡不代签资格、不改 consumer、不放宽权利。
+- 定点实施（只改消费及公开投影，无新 API/Schema/Migration）：
+  1) `apps/web/lib/publication-watch-sql.mjs` `STUDIO_REVISION_WATCHABLE_SQL` 对齐发布权威 `publish_exact_revision` 与 P08：补 `ga.decision_origin = 'independent_gate'`、`control.qualification_allows(...)`（含 `current_qualification_is_valid` 依赖/Reviewer/内容绑定与 `consumption_blocks` 阻断）、`ga.artifact_revision = s.artifact_revision`、`s.scope = 'PUBLIC'`，并经 `studio.private_work_rights_summary(r.revision_id, r.project_id, array['display'])` 逐请求重验来源 display 权利（EXECUTE 为 postgres 属主最小权限，服务端 queryRows 属主连接可调用；单件异常由 `listWatchEligible` catch 拒绝该件，不影响其他作品）。
+  2) `apps/web/lib/publication.ts`：`listPublished` 顶层显式字段 allowlist（REV-G3-01-02 收口），不展开 SQL 原始行，content/studio_beats 继续白名单清洗。
+  3) `apps/web/app/api/public/works/[id]/share/route.ts`：修复 `share_url` 旧 `?work_id=` 不被 `parseWatchEntry` 识别且缺修订的问题，改为 `?work=<work_id>&revision=<revision_id>`。
+  4) `apps/web/app/watch/WatchGallery.tsx`：修复 `chapter=0`（首章）因 `!entry?.chapter` falsy 判断被忽略的入口缺陷。
+- 测试与构建：新增 `tests/unit/stc06-b16-studio-watch-sql.test.mjs`（8 项本地 PG 真实 SQL 行为测试，单事务执行 + ROLLBACK，覆盖正向 A/B、legacy_untrusted 拒绝且 B 不受影响、qualification_current 缺失拒绝、P08 consumption_blocks 拒绝、withdrawal 拒读、来源 display 改 unknown 仅拒 A 且 B 可读且回滚恢复、正文 artifact_revision 移动拒绝、事务回滚后关键表行数零变化）；更新 `stc06-g16-watch-consumption-hold.test.ts` 与相关 mock/share 测试。全量单测 **206 文件 1672 项 PASS**，web typecheck PASS，`check-deploy-tracing` `FUNCTION_TRACING_INCLUDES_CLEAN`。
+- 部署：干净源包 `.mohen/deploy/staging_9f2048e9`（936 文件，digest `a3c3557548d7…`），Vercel 生产部署 `dpl_HELjNbgFtSN3rYqNNwkpy7DaazNS`（`mohen-agent-2-0-2cipmkcme-napoles1.vercel.app`，commit `9f2048e9`，936 源 + 407 构建精确一致，别名绑定，`DEPLOY_SOURCE_VERIFIED`，证据 `STC06_BATCH16_DEPLOY_SOURCE_VERIFY_20261224.json`）。
+- 生产 HTTP+浏览器核验 **34/34 PASS verdict true**（`STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json`）：
+  - 目录/详情/节目单/资格/相关：200 且 no-store，主作品精确修订 98030499 在列；顶层字段白名单零多余键；正文/出处零 read_unit/私有原件文件名/内部标识；6 条无 watch 资格 legacy 指针 6/6 不在公开目录、详情 404、分享 404、资格 false；分享链接含精确 work+revision 且浏览器真实打开选中主作品。
+  - 媒资代理生产拒绝：非法 assetId、随机不存在 UUID、`display=allowed` 但无 watch 资格作品引用且 Bucket 缺对象的 `dd0ffa3b` 全部 404，no-store，零 storage key/原因码泄露。
+  - 浏览器：typed 入口 `chapter=2` 定位第 3 章（03/04），「导演时码」与历史时间标签分离，「来自管理发布」入口上下文与 `/admin` 安全返回锚点正常，唯一 `.mohen-host` 1 个，正文零内部标识，无来源时诚实提示，错修订深链失败关闭「指定作品当前不可消费」，`from=studio` 不映射来源标签，匿名浏览零自动个人数据写入、零未捕获 JS 异常。
+  - 来源权利变化非撤回实测：在 QA 来源 `QA来源` 上将 `display` 收紧为 `unknown`（指针仍在、当前 publication 零撤回），生产 `/api/works/published` 立即不再列出主作品、详情立即 404；随后 `finally` 恢复原 `rights_by_action` 且前后哈希完全相等，生产目录自动恢复该作品可读（无需重发/代签），全部发布指针前后完全一致，迁移账仍 65、未调用 Provider。
+- 限制（如实保留，不包装为 PASS）：
+  1) 缺真实合法媒资只挂媒资：当前唯一合格作品 `media=[]`，唯一 `display=allowed` 资产不在 Bucket 且引用作品无 watch 资格，Batch-08 带媒体作品 `publication_eligible=false`（display 等 unknown）。生产未做 WATCH 正向真实字节 200 读取；错哈希/异主/异项目/撤权拒读继承 Batch-03 隔离测试，生产已证无资格/缺对象拒绝 404。解除信号：出现正式链发布且引用资产 Bucket 对象存在、SHA 核验通过、display=allowed 的真实合法媒资作品后补测正向字节与生产撤权。
+  2) WAT-020（G303-A access_view 来源元数据分层、G303-C 图片 onError 同修订降级 UI）、WAT-011 完整公开证据链、WAT-002 独立分类 ID、WAT-009 独立章节目录为策略表第 4 类 A 线设计准入，B 线未准入；D-01 复杂媒介与 D-02 语义推荐 DEFER；WAT-003 第 7 类不增项。
+  3) WAT-006 位置回执生产证据归 Batch-17（本卡未代做）；WAT-021 正式撤回→拒读→重发继承 Batch-09 同作品实证并叠加本卡非撤回来源权利收紧实测；已交付用户设备的字节不可追溯撤回。
+- 判定：**Batch-16 限制性整卡准出**；按 README 唯一顺序下一张唯一允许卡 = **Batch-13（HOME 发现、视图与附近）**（其后依次 17 → 18 → 19 → 20）。阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`，不提交 Owner 最终签收。
+
