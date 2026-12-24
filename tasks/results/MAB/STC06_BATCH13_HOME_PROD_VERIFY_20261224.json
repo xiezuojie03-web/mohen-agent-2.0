@@ -1,0 +1,248 @@
+{
+ "schema": "mohen.stc06.batch13-prod-verify.v1",
+ "card": "Batch-13",
+ "deployment": "dpl_CaVft8Gbnf9fqknu8AEAGEMhzmk5",
+ "source_commit": "50748803dbedd5462f5b6dadcb0a94867436c9cf",
+ "base": "https://mohen-agent-2-0.vercel.app",
+ "started_at": "2026-12-24T04:01:30.340Z",
+ "checks": {
+  "A1 WATCH 合格目录可读且含 Batch-16 实证的合格作品": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "count": 1
+   }
+  },
+  "A2 生产存在已发布但未通过当前 watch 资格的非空差集（天然混合失效基线）": {
+   "ok": true,
+   "detail": {
+    "pointers": 7,
+    "eligible": 1,
+    "nonEligibleWorkIds": [
+     "01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+     "20f1f373-81fb-490c-ba7c-ac72cc2537ba",
+     "4e519b72-0473-4d3e-b637-8097e24f0db0",
+     "5b42577e-a4d6-4024-b1f9-99d0d788c9ec",
+     "7818d595-feee-4860-ad0a-25052df1c763",
+     "cdc6212b-1410-4c4b-b08e-db32da4edffa"
+    ]
+   }
+  },
+  "A3 合格作品来源 display 权利初始无缺口（可支撑后续可逆收紧测试）": {
+   "ok": true,
+   "detail": {
+    "srcId": "ecb7b3a3-1cb3-44f2-9530-f2243ad75c86"
+   }
+  },
+  "B1 HOME Live 渲染真实合格公开作品卡，数量与身份集合和 listWatchEligible 目录完全一致": {
+   "ok": true,
+   "detail": {
+    "domWorks": [
+     [
+      "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+      "98030499-0a89-4176-b0a2-091b815543a8"
+     ]
+    ],
+    "eligibleCount": 1
+   }
+  },
+  "B2 混合失效差集：其余已发布但无当前 watch 资格的作品全部不在 HOME 出卡": {
+   "ok": true,
+   "detail": {
+    "absentCount": 6
+   }
+  },
+  "B3 卡片展示最小元数据（标题/简介匹配目录），卡片正文不含正文 content 片段、内部 read_unit 出处或完整 work_id": {
+   "ok": true,
+   "detail": {
+    "titleShown": true
+   }
+  },
+  "B4 HOME Server Action 响应载荷不含完整作品 content/studio_beats，仅含最小公开作品投影字段": {
+   "ok": true,
+   "detail": {
+    "actionResponses": 1,
+    "hasStudioBeats": false,
+    "hasContentSnippet": false
+   }
+  },
+  "B5 G5 知识对象 Live 卡保持诚实空态（无 G5 visual_stage 逐卡资格，不用 Demo 或摘要字符串冒充），HOME 无 Demo 横幅": {
+   "ok": true,
+   "detail": {
+    "knowledgeCards": 0,
+    "knowledgeEmptyVisible": true,
+    "demoBanner": 0
+   }
+  },
+  "C1 公开作品详情面板打开且不挂 C-01 知识探索链接或 C-07 Studio 入口（C-07 禁混用 PublishedWork）": {
+   "ok": true,
+   "detail": {
+    "detailHrefs": [
+     "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&from=home&return=%2F%3Freturn%3Droam-all%26focus%3Dpublished-work%253Ab7334ac0-aa67-46f3-ad09-763bfc17ed66%254098030499-0a89-4176-b0a2-091b815543a8%26phase%3D0.0000"
+    ]
+   }
+  },
+  "C2 HOME 墨痕适配器向唯一墨痕宿主交付精确合格焦点 Work TypedRef（work work_id@revision_id）": {
+   "ok": true,
+   "detail": {
+    "ctxText1": "当前页面情境 · 辅助上下文\n首页 HOME\n\n对象：work b7334ac0-aa67-46f3-ad09-763bfc17ed66@98030499-0a89-4176-b0a2-091b815543a8\n\n意图：auto_roaming\n\n当前页面只补充局部工作情境，不替代墨痕的全局视野。"
+   }
+  },
+  "C3 关闭详情后墨痕焦点引用同步清空（不残留失效/历史焦点），唯一墨痕 Host 数量为 1": {
+   "ok": true,
+   "detail": {
+    "ctxText2": "当前页面情境 · 辅助上下文\n首页 HOME\n\n意图：auto_roaming\n\n当前页面只补充局部工作情境，不替代墨痕的全局视野。"
+   }
+  },
+  "D1 卡片进入观看链接携带精确 work/revision/from=home 与同源站内返回锚点，无 content/正文泄露": {
+   "ok": true,
+   "detail": {
+    "href": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&from=home&return=%2F%3Freturn%3Droam-all%26focus%3Dpublished-work%253Ab7334ac0-aa67-46f3-ad09-763bfc17ed66%254098030499-0a89-4176-b0a2-091b815543"
+   }
+  },
+  "D2 HOME→WATCH 精确入口进入观看页且目标端重验通过、显示来自首页上下文与返回锚点": {
+   "ok": true,
+   "detail": {
+    "entryCtxText": "来自首页\n返回锚点"
+   }
+  },
+  "D3 从 WATCH 点击返回锚点回到 HOME，恢复原视角、原公开作品卡片焦点与详情、轨道位置": {
+   "ok": true,
+   "detail": {
+    "restoreState": {
+     "activeId": "discovery-card-published-work:b7334ac0-aa67-46f3-ad09-763bfc17ed66@98030499-0a89-4176-b0a2-091b815543a8",
+     "activePerspective": "漫游全部",
+     "phase": "0.0000"
+    },
+    "expectedReturn": "roam-all",
+    "expectedPhase": "0.0000"
+   }
+  },
+  "D4 返回锚点指向已失效/不存在卡片焦点时安全降级：不复活卡片、清空焦点面板、保留仍合格的其他作品": {
+   "ok": true,
+   "detail": {}
+  },
+  "E1 六知识视角逐一可切换、标题各异，公开作品卡集合与身份跨视角保持稳定，全程零设备定位调用": {
+   "ok": true,
+   "detail": {
+    "seenTitles": [
+     "河流经过，城市生长。",
+     "小小器物，藏着大世界。",
+     "走进文明留下的痕迹。",
+     "思想与文字，穿过时间。",
+     "在艺术里，与过去相遇。",
+     "世界从来不是孤岛。"
+    ],
+    "afterSwitchCards": [
+     "b7334ac0-aa67-46f3-ad09-763bfc17ed66"
+    ],
+    "geoCalls": 0
+   }
+  },
+  "E2 320px 窄屏无横向页面溢出，公开作品进入观看按钮完整落在视口宽度内": {
+   "ok": true,
+   "detail": {
+    "overflow": {
+     "sw": 320,
+     "cw": 320
+    },
+    "box": {
+     "x": 105.671875,
+     "y": 559.484375,
+     "width": 137.46875,
+     "height": 48
+    }
+   }
+  },
+  "F1 公开作品读取失败（Server Action 5xx）时呈现显式 ERROR/role=alert，不保留旧卡、不回退 Demo": {
+   "ok": true,
+   "detail": {
+    "errSectionText": "已发布作品 · 实时资格审查\n\n公开作品\n\n仅展示当前通过发布与观看资格审查的作品，按发布时间倒序排列；作品在观看页每次进入都会重新核验资格。\n\n读取公开作品失败，请稍后重试。不会用演示样例或未验证作品替代。"
+   }
+  },
+  "F2 撤除故障后重新读取自动恢复为 ready 与真实合格卡": {
+   "ok": true,
+   "detail": {}
+  },
+  "G1 收紧来源 display 权利（未撤回、未改指针）后当前 watch 目录立即拒列该作品": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "count": 0
+   }
+  },
+  "G2 权利失效后 HOME 公开作品区转为诚实空态（0 卡、role=status 明示原因，不用 Demo 补位）": {
+   "ok": true,
+   "detail": {
+    "emptyText": "当前暂无通过观看资格审查的公开作品；已发布但未通过当前资格或已撤回的作品不会出现在这里。"
+   }
+  },
+  "G3 失效期间从原 HOME 链接直达 WATCH 也被目标端拒看并提示「指定作品当前不可消费」（目标端独立重验）": {
+   "ok": true,
+   "detail": {
+    "failText": "指定作品当前不可消费\n\n该作品已被撤回、资格失效或尚未发布；系统已拒绝进入，你仍可浏览下方当前合格作品。\n\n浏览当前合格作品"
+   }
+  },
+  "G4 权利恢复后 rights_by_action 哈希与原始完全一致，全程零新增撤回、发布指针零改动": {
+   "ok": true,
+   "detail": {
+    "rightsMatch": true,
+    "wdBefore": 0,
+    "wdAfter": 0
+   }
+  },
+  "G5 权利恢复后 HOME 公开作品卡自动恢复出现（无需重发或代签资格）": {
+   "ok": true,
+   "detail": {
+    "restoredIds": [
+     "b7334ac0-aa67-46f3-ad09-763bfc17ed66"
+    ]
+   }
+  },
+  "H1 Demo 会话下渲染演示卡与显式模拟横幅、不渲染 Live 公开作品区、且不发起任何 Server Action 生产读取": {
+   "ok": true,
+   "detail": {
+    "demoCardCount": 27,
+    "demoActionPosts": 0
+   }
+  },
+  "Z1 全程浏览器零未捕获 pageerror": {
+   "ok": true,
+   "detail": {
+    "pageErrors": []
+   }
+  }
+ },
+ "summary": {
+  "baseline": {
+   "published_pointer_count": 7,
+   "eligible_count": 1,
+   "non_eligible_work_ids": [
+    "01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+    "20f1f373-81fb-490c-ba7c-ac72cc2537ba",
+    "4e519b72-0473-4d3e-b637-8097e24f0db0",
+    "5b42577e-a4d6-4024-b1f9-99d0d788c9ec",
+    "7818d595-feee-4860-ad0a-25052df1c763",
+    "cdc6212b-1410-4c4b-b08e-db32da4edffa"
+   ],
+   "eligible": [
+    {
+     "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+     "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+     "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。",
+     "published_at": "2026-12-23 13:46:20.825747+00",
+     "source_schema": "studio"
+    }
+   ]
+  }
+ },
+ "limitations": [
+  "HOM-003/HOM-004/HOM-009：生产 control.qualification_current 中 consumer='visual_stage' 的 G5 记录数为 0，且 readProductionRelationSummary 仅返回聚合摘要（无逐卡 TypedRef@artifact_revision、source/evidence typed refs、rights 与 FindingRevision/G4-PL 链）。按策略表 step1_4_hold_or_limit「若现有 read_model 无法提供必需字段则继续空态/待补证」「不删除安全空态保护」，countQualifiedCards 对摘要仍恒 0、Live 知识对象卡 setLiveCards([]) 保持 fail-closed，未由 HOME 补造身份或新增 Schema/API。卡面「接通合格投影与真实逐卡渲染」在现有合法输入范围内由 HOM-010 公开作品卡完成真实逐卡接通。",
+  "HOM-005/006/007/008：308 策略表均为 ADMIT_A_DESIGN_ONLY_LIMITED（第 4 类纯 A 线设计补充），README wp-use 规定仅有设计准入不得直接变 B 线代码任务。本卡未新增三视图切换代码、语义层级树、推荐算法/向量检索或附近/地理 API，D-02 语义推荐保持 DEFER，PersonalDataGrant 未读取，H-18 缺证不绘制。",
+  "HOM-001/002：第 6 类 HOLD_PRODUCTION_EVIDENCE_ONLY（85 触发 NOT_VERIFIED/TRIGGER_UNDETERMINED、79 RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD）。本卡未把本轮页面访问/浏览器测试包装成 85/79 原历史触发窗口的生产证据，也未发起补造历史事件的请求；原解锁条件不变。",
+  "C-02 完整交接边界：HOM-010 源端最小 WorkRef 链接与既有 watch-entry/WATCH 返回锚点已在生产实测往返可用；但 B3/策略表规定的完整 ContextEnvelopeV1、跨端信封持久化、完整目标端 ContextEnvelope 接收及 Batch-18 定义的完整 C-01/C-02/C-07 端到端交接收口仍归 Batch-18（本卡不修改 WatchGallery、不新增 Watch API）。",
+  "混合失效生产实证方式：①天然差集（7 条发布指针仅 1 件当前 watch 合格，6 件不出卡）；②可逆收紧唯一合格作品来源 display 权利为 unknown（未撤回、未动指针）→ HOME 空态 + WATCH 拒看 → 恢复后哈希一致、零新增撤回、卡自动恢复。其余不合格 legacy 作品未在 HOME 建卡。"
+ ],
+ "verdict": true,
+ "completed_at": "2026-12-24T04:02:46.868Z"
+}
