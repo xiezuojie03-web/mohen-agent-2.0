@@ -1,0 +1,736 @@
+{
+ "schema": "mohen.stc06.batch14.prod-verify.v1",
+ "batch": "Batch-14",
+ "card_wps": [
+  "WP-G5-01",
+  "WP-G5-03",
+  "WP-G5-05"
+ ],
+ "capabilities": [
+  "EXP-001",
+  "EXP-002",
+  "EXP-003",
+  "EXP-004",
+  "EXP-005",
+  "EXP-006",
+  "EXP-007",
+  "EXP-008",
+  "EXP-009",
+  "EXP-010",
+  "EXP-011",
+  "EXP-012",
+  "EXP-013",
+  "EXP-014",
+  "EXP-015",
+  "EXP-018",
+  "EXP-028",
+  "EXP-029",
+  "EXP-030",
+  "EXP-031"
+ ],
+ "recorded_at": "2026-12-24T02:34:40.901Z",
+ "source_commit": "302440cd0d0127bc1b6b254b712504d693487e26",
+ "deployed_code_commit": {
+  "githubCommitSha": "da021284fe5d32d0f06e1c513d742b560b153f6c",
+  "githubCommitRef": "main"
+ },
+ "deployment_id": "dpl_5jssUg9jJisL3owbW7WxRJTF4SNC",
+ "deployment_url": "mohen-agent-2-0-9o3ba88iv-napoles1.vercel.app",
+ "deploy_verdict": "DEPLOY_SOURCE_VERIFIED",
+ "host": "https://mohen-agent-2-0.vercel.app",
+ "probe_started_at": "2026-12-24T02:33:17.722Z",
+ "probe_finished_at": "2026-12-24T02:34:10.014Z",
+ "probe_verdict": true,
+ "probe_summary": {
+  "total": 20,
+  "passed": 20,
+  "failed": 0
+ },
+ "checks": {
+  "anonymous_explore_endpoints_401": {
+   "ok": true,
+   "detail": {
+    "/api/explore/search": {
+     "status": 401,
+     "body": "login_required"
+    },
+    "/api/explore/spatial": {
+     "status": 401,
+     "body": "login_required"
+    },
+    "/api/explore/spatial/compare": {
+     "status": 401,
+     "body": "login_required"
+    },
+    "/api/explore/entities/11111111-1111-4111-8111-111111111111": {
+     "status": 401,
+     "body": "login_required"
+    },
+    "/api/explore/relations/11111111-1111-4111-8111-111111111111": {
+     "status": 401,
+     "body": "login_required"
+    },
+    "/api/explore/events/11111111-1111-4111-8111-111111111111": {
+     "status": 401,
+     "body": "login_required"
+    },
+    "/api/explore/sessions/c2d5c9b5-fb97-45d1-8b05-1ccf2264010c": {
+     "status": 401,
+     "body": "login_required"
+    }
+   }
+  },
+  "qa_login_and_session": {
+   "ok": true,
+   "detail": {
+    "login": 200,
+    "me": true
+   }
+  },
+  "search_degraded_fail_closed_no_materials": {
+   "ok": true,
+   "detail": {
+    "s1": {
+     "status": 200,
+     "ok": true,
+     "materials": 0,
+     "degraded": true,
+     "cacheControl": "no-store"
+    },
+    "s2": {
+     "status": 200,
+     "ok": true,
+     "materials": 0,
+     "degraded": true
+    }
+   }
+  },
+  "search_forged_scope_params_ignored": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "ok": true,
+    "materials": 0,
+    "degraded": true
+   }
+  },
+  "search_missing_q_400_query_required": {
+   "ok": true,
+   "detail": {
+    "status": 400,
+    "cacheControl": "public, max-age=0, must-revalidate",
+    "body": {
+     "ok": false,
+     "reason": "query_required"
+    }
+   }
+  },
+  "search_no_store_header": {
+   "ok": true,
+   "detail": "no-store"
+  },
+  "spatial_no_topic_authenticated_honest_empty": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "ok": true,
+    "available": false,
+    "coverage": {
+     "entityCount": 0,
+     "relationCount": 0,
+     "storyCount": 0,
+     "timelineEventCount": 0,
+     "visualCount": 0,
+     "degraded": true
+    },
+    "spatial_status": "NO_SPATIAL_CLAIMS",
+    "gaps": [
+     "NO_HISTORICAL_SPACE_CLAIMS",
+     "NO_SPATIALLY_APPLICABLE_EVIDENCE",
+     "POSTGIS_NOT_INSTALLED",
+     "GEOMETRY_VALIDATION_AND_RECONSTRUCTION_NOT_IMPLEMENTED"
+    ],
+    "geometryRenderable_true_count": 0,
+    "cacheControl": "private, no-store, max-age=0"
+   }
+  },
+  "spatial_topic_isolated_honest_empty": {
+   "ok": true,
+   "detail": {
+    "spTopic": {
+     "status": 200,
+     "available": false,
+     "coverage": {
+      "entityCount": 0,
+      "relationCount": 0,
+      "storyCount": 0,
+      "timelineEventCount": 0,
+      "visualCount": 0,
+      "degraded": true
+     },
+     "spatial_status": "NO_SPATIAL_CLAIMS"
+    },
+    "spUnknown": {
+     "status": 200,
+     "available": false,
+     "coverage": {
+      "entityCount": 0,
+      "relationCount": 0,
+      "storyCount": 0,
+      "timelineEventCount": 0,
+      "visualCount": 0,
+      "degraded": true
+     },
+     "spatial_status": "NO_SPATIAL_CLAIMS"
+    }
+   }
+  },
+  "spatial_compare_readonly_no_qualified_projection": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "ok": true,
+    "available": false,
+    "timeline": null,
+    "coverage": {
+     "timelineEventCount": 0,
+     "entityCount": 0,
+     "relationCount": 0
+    }
+   }
+  },
+  "api014_details_423_qualified_projection_required": {
+   "ok": true,
+   "detail": {
+    "entities": {
+     "status": 423,
+     "reason": "qualified_projection_required"
+    },
+    "relations": {
+     "status": 423,
+     "reason": "qualified_projection_required"
+    },
+    "events": {
+     "status": 423,
+     "reason": "qualified_projection_required"
+    }
+   }
+  },
+  "explore_session_cross_owner_forbidden": {
+   "ok": true,
+   "detail": {
+    "status": 403,
+    "reason": "forbidden",
+    "owner_is_qa": false
+   }
+  },
+  "browser_live_home_topic_degraded_spatial_topic_passed": {
+   "ok": true,
+   "detail": {
+    "search_requests": [
+     "GET /api/explore/search?q=%E4%B8%87%E5%AE%89%E6%A1%A5"
+    ],
+    "spatial_requests": [
+     "GET /api/explore/spatial?topic=home-water-city"
+    ],
+    "degraded_text": true,
+    "origin_text": true,
+    "spatial_topic_label": true,
+    "gap_no_claims": true,
+    "gaps_listed": true,
+    "no_visual_rendered": true,
+    "canvases": 0
+   }
+  },
+  "browser_free_explore_no_topic_global_labeled": {
+   "ok": true,
+   "detail": {
+    "search_requests": [],
+    "spatial_requests": [
+     "GET /api/explore/spatial"
+    ],
+    "origin_text": true,
+    "global_label": true,
+    "gap_no_claims": true
+   }
+  },
+  "browser_watch_return_anchor_preserved": {
+   "ok": true,
+   "detail": {
+    "origin_text": true,
+    "back_href": "/watch?work_id=b7334ac0-aa67-46f3-ad09-763bfc17ed66&chapter=2",
+    "expected": "/watch?work_id=b7334ac0-aa67-46f3-ad09-763bfc17ed66&chapter=2"
+   }
+  },
+  "browser_no_unexpected_console_or_http_errors": {
+   "ok": true,
+   "detail": {
+    "consoleErrors": [],
+    "httpErrors": []
+   }
+  },
+  "explore_sessions_unchanged_after_probe": {
+   "ok": true,
+   "detail": {
+    "before_len": 226,
+    "after_len": 226
+   }
+  },
+  "production_has_no_current_agent_or_visual_stage_g5": {
+   "ok": true,
+   "detail": [
+    {
+     "gate_code": "G0",
+     "consumer": "producer",
+     "n": 11
+    },
+    {
+     "gate_code": "G1",
+     "consumer": "producer",
+     "n": 10
+    },
+    {
+     "gate_code": "G2",
+     "consumer": "producer",
+     "n": 8
+    },
+    {
+     "gate_code": "G3",
+     "consumer": "producer",
+     "n": 8
+    },
+    {
+     "gate_code": "G4",
+     "consumer": "producer",
+     "n": 8
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "n": 29
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "watch",
+     "n": 2
+    }
+   ]
+  },
+  "production_invalidation_events_all_blocked_no_applied": {
+   "ok": true,
+   "detail": [
+    {
+     "disposition": "BLOCKED",
+     "n": 22
+    }
+   ]
+  },
+  "production_space_claims_zero_and_postgis_absent": {
+   "ok": true,
+   "detail": {
+    "space": {
+     "claims": 0,
+     "claim_evidence": 0
+    },
+    "postgis": 0
+   }
+  },
+  "production_dependency_edges_no_revision_binding": {
+   "ok": true,
+   "detail": {
+    "total": 964,
+    "from_rev": 0,
+    "to_rev": 0,
+    "both_rev": 0
+   }
+  }
+ },
+ "api": {
+  "search_jinze": {
+   "status": 200,
+   "ok": true,
+   "materials": 0,
+   "degraded": true,
+   "cacheControl": "no-store"
+  },
+  "search_qiao": {
+   "status": 200,
+   "ok": true,
+   "materials": 0,
+   "degraded": true
+  },
+  "search_forged": {
+   "status": 200,
+   "ok": true,
+   "materials": 0,
+   "degraded": true
+  },
+  "spatial_no_topic": {
+   "status": 200,
+   "ok": true,
+   "available": false,
+   "coverage": {
+    "entityCount": 0,
+    "relationCount": 0,
+    "storyCount": 0,
+    "timelineEventCount": 0,
+    "visualCount": 0,
+    "degraded": true
+   },
+   "spatial_status": "NO_SPATIAL_CLAIMS",
+   "gaps": [
+    "NO_HISTORICAL_SPACE_CLAIMS",
+    "NO_SPATIALLY_APPLICABLE_EVIDENCE",
+    "POSTGIS_NOT_INSTALLED",
+    "GEOMETRY_VALIDATION_AND_RECONSTRUCTION_NOT_IMPLEMENTED"
+   ],
+   "geometryRenderable_true_count": 0,
+   "cacheControl": "private, no-store, max-age=0"
+  },
+  "spatial_topic": {
+   "status": 200,
+   "available": false,
+   "coverage": {
+    "entityCount": 0,
+    "relationCount": 0,
+    "storyCount": 0,
+    "timelineEventCount": 0,
+    "visualCount": 0,
+    "degraded": true
+   },
+   "spatial_status": "NO_SPATIAL_CLAIMS"
+  },
+  "spatial_unknown_topic": {
+   "status": 200,
+   "available": false,
+   "coverage": {
+    "entityCount": 0,
+    "relationCount": 0,
+    "storyCount": 0,
+    "timelineEventCount": 0,
+    "visualCount": 0,
+    "degraded": true
+   },
+   "spatial_status": "NO_SPATIAL_CLAIMS"
+  },
+  "compare": {
+   "status": 200,
+   "ok": true,
+   "available": false,
+   "timeline": null,
+   "coverage": {
+    "timelineEventCount": 0,
+    "entityCount": 0,
+    "relationCount": 0
+   }
+  },
+  "detail_423": {
+   "entities": {
+    "status": 423,
+    "reason": "qualified_projection_required"
+   },
+   "relations": {
+    "status": 423,
+    "reason": "qualified_projection_required"
+   },
+   "events": {
+    "status": 423,
+    "reason": "qualified_projection_required"
+   }
+  },
+  "cross_owner_session": {
+   "status": 403,
+   "reason": "forbidden",
+   "owner_is_qa": false
+  }
+ },
+ "browser": {
+  "pre_login_errors": {
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ],
+   "httpErrors": [
+    {
+     "status": 401,
+     "path": "/api/personal/preferences"
+    }
+   ]
+  },
+  "home_topic_live": {
+   "search_requests": [
+    "GET /api/explore/search?q=%E4%B8%87%E5%AE%89%E6%A1%A5"
+   ],
+   "spatial_requests": [
+    "GET /api/explore/spatial?topic=home-water-city"
+   ],
+   "degraded_text": true,
+   "origin_text": true,
+   "spatial_topic_label": true,
+   "gap_no_claims": true,
+   "gaps_listed": true,
+   "no_visual_rendered": true,
+   "canvases": 0
+  },
+  "free_explore": {
+   "search_requests": [],
+   "spatial_requests": [
+    "GET /api/explore/spatial"
+   ],
+   "origin_text": true,
+   "global_label": true,
+   "gap_no_claims": true
+  },
+  "watch_return_anchor": {
+   "origin_text": true,
+   "back_href": "/watch?work_id=b7334ac0-aa67-46f3-ad09-763bfc17ed66&chapter=2",
+   "expected": "/watch?work_id=b7334ac0-aa67-46f3-ad09-763bfc17ed66&chapter=2"
+  },
+  "console_errors": [],
+  "http_errors": []
+ },
+ "db": {
+  "state": {
+   "qualification_by_consumer": [
+    {
+     "gate_code": "G0",
+     "consumer": "producer",
+     "n": 11
+    },
+    {
+     "gate_code": "G1",
+     "consumer": "producer",
+     "n": 10
+    },
+    {
+     "gate_code": "G2",
+     "consumer": "producer",
+     "n": 8
+    },
+    {
+     "gate_code": "G3",
+     "consumer": "producer",
+     "n": 8
+    },
+    {
+     "gate_code": "G4",
+     "consumer": "producer",
+     "n": 8
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "n": 29
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "watch",
+     "n": 2
+    }
+   ],
+   "qualification_by_object": [
+    {
+     "gate_code": "G0",
+     "consumer": "producer",
+     "object_type": "source_version",
+     "n": 11
+    },
+    {
+     "gate_code": "G1",
+     "consumer": "producer",
+     "object_type": "read_unit",
+     "n": 10
+    },
+    {
+     "gate_code": "G2",
+     "consumer": "producer",
+     "object_type": "material_evidence",
+     "n": 8
+    },
+    {
+     "gate_code": "G3",
+     "consumer": "producer",
+     "object_type": "claim_revision",
+     "n": 8
+    },
+    {
+     "gate_code": "G4",
+     "consumer": "producer",
+     "object_type": "finding",
+     "n": 8
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "object_type": "agent_context",
+     "n": 3
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "object_type": "director_plan",
+     "n": 6
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "object_type": "story_seed",
+     "n": 3
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "object_type": "work_revision",
+     "n": 8
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "object_type": "world_projection",
+     "n": 9
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "watch",
+     "object_type": "story_seed",
+     "n": 1
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "watch",
+     "object_type": "world_projection",
+     "n": 1
+    }
+   ],
+   "gate_audits": {
+    "total": 832,
+    "independent": 121,
+    "legacy": 711
+   },
+   "invalidation_events": [
+    {
+     "disposition": "BLOCKED",
+     "n": 22
+    }
+   ],
+   "invalidation_by_producer": [
+    {
+     "producer_method_id": "independent-gate-control",
+     "disposition": "BLOCKED",
+     "n": 13
+    },
+    {
+     "producer_method_id": "mab-m5-artifact-content-revision",
+     "disposition": "BLOCKED",
+     "n": 7
+    },
+    {
+     "producer_method_id": "P08",
+     "disposition": "BLOCKED",
+     "n": 2
+    }
+   ],
+   "dependency_edges": {
+    "total": 964,
+    "from_rev": 0,
+    "to_rev": 0,
+    "both_rev": 0
+   },
+   "historical_space_claims": {
+    "claims": 0,
+    "claim_evidence": 0
+   },
+   "material_evidence": {
+    "total": 179,
+    "spatial_nonnull": 0
+   },
+   "entities_with_spatial_scope": {
+    "total": 106,
+    "scope_nonnull": 99
+   },
+   "postgis_extension_count": 0,
+   "explore_sessions": 1,
+   "migrations_count": 65,
+   "migrations_top": {
+    "version": "20261224120000",
+    "name": "stc06_batch12_studio_personal_connection"
+   },
+   "env_has_public_agent_qualification_context": false
+  },
+  "existing_session": {
+   "session_id": "c2d5c9b5-fb97-45d1-8b05-1ccf2264010c",
+   "owner_user_id": "270bcecf-9bfb-4865-9432-a0ac9db8df75"
+  },
+  "sessions_snapshot_unchanged": true,
+  "state_after": {
+   "qualification_by_consumer": [
+    {
+     "gate_code": "G0",
+     "consumer": "producer",
+     "n": 11
+    },
+    {
+     "gate_code": "G1",
+     "consumer": "producer",
+     "n": 10
+    },
+    {
+     "gate_code": "G2",
+     "consumer": "producer",
+     "n": 8
+    },
+    {
+     "gate_code": "G3",
+     "consumer": "producer",
+     "n": 8
+    },
+    {
+     "gate_code": "G4",
+     "consumer": "producer",
+     "n": 8
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "producer",
+     "n": 29
+    },
+    {
+     "gate_code": "G5",
+     "consumer": "watch",
+     "n": 2
+    }
+   ],
+   "explore_sessions_count": 1,
+   "invalidation_events": [
+    {
+     "disposition": "BLOCKED",
+     "n": 22
+    }
+   ]
+  }
+ },
+ "isolated_unit_tests": {
+  "command": "pnpm test:unit tests/unit/stc06-g14-explore-qualification.test.ts tests/unit/stc06-g14-relation-downgrade.test.ts tests/unit/stc02-relation-edge-evidence.test.ts tests/unit/stc02-spatial-evidence-view.test.ts tests/unit/stc02-exp-session-owner-only.test.ts tests/unit/stc02-exploration-model.test.ts tests/unit/stc02-demo-exp-fixture.test.ts tests/unit/stc02-home-perspectives.test.ts tests/unit/stc06-g13-home-feed-state.test.ts tests/unit/stc06-g15-exp-session-hold.test.ts tests/unit/stc06-g18-cross-workface-hold.test.ts",
+  "files": 11,
+  "tests": 87,
+  "passed": 87,
+  "failed": 0,
+  "ran_at": "2026-12-24T10:29:56+08:00"
+ },
+ "inherited_evidence": {
+  "wave5_prod_readonly_and_browser": "tasks/implementation/MAB/progress.md 2026-12-22/23 波次5回执（部署 a0b30c27 主题隔离修复、生产只读 HTTP + 浏览器实测；ExploreWorkbench 之后仅 0b38027b 3 行 subscribeTaskState 变更，不改变 Live 检索/空间读取路径）",
+  "batch14_unit_tests": "tests/unit/stc06-g14-explore-qualification.test.ts（4）、stc06-g14-relation-downgrade.test.ts（5）、stc02-relation-edge-evidence.test.ts（5）",
+  "deploy_source_verify": "tasks/results/MAB/STC06_BATCH12_DEPLOY_SOURCE_VERIFY_20261224.json（DEPLOY_SOURCE_VERIFIED，dpl_5jssUg9jJisL3owbW7WxRJTF4SNC，commit da021284）",
+  "migrations": "生产迁移账 65 条（最新 20261224120000_stc06_batch12_studio_personal_connection）；本卡无新增迁移"
+ },
+ "limitations": [
+  "生产 control.qualification_current 当前仅 producer 62 行（G0 11/G1 10/G2 8/G3 8/G4 8/G5 29）与 watch 2 行，无任何 consumer=agent 或 visual_stage 的 G5 资格投影；本地 .secrets/vercel-prod.env 无 MOHEN_PUBLIC_AGENT_QUALIFICATION_CONTEXT 且 HTTP 实测 degraded:true。API-015 生产只证 fail-closed 降级（200 ok:true materials:0 degraded:true），真实检索命中/时间轴/关系/通用比较的 Live 正向呈现仍 NOT_VERIFIED（对象级 HOLD）；解除条件：原数据生产/独立 Gate 责任方为公开知识对象签发当前 G5（agent/visual_stage）并配置服务端受信检索上下文后复验。",
+  "生产 world.historical_space_claims 0、world.historical_space_claim_evidence 0、evidence.material_evidence 179 中 spatial_applicability 非空 0、PostGIS 未安装；S1—S4 维持 BLOCKED_REAL_DATA（H-18）。本卡仅证 API-018 返回 NO_SPATIAL_CLAIMS、geometryRenderable 真值 0、4 条诚实缺口；不引入 PostGIS、不推算坐标/历史边界。",
+  "S5 原图叙事：ExploreWorkbench 向面板传 visuals=[]，无原图来源/版本/定位/权利呈现证据；不宣称 S5 通过。",
+  "生产 control.invalidation_events 22 条全部 disposition=BLOCKED（independent-gate-control 13 / mab-m5-artifact-content-revision 7 / P08 2），无 APPLIED；world.dependency_edges 964 条 from/to_claim_revision_id 绑定均 0（LEGACY_UNPINNED）。本次未触发真实单条失效，按卡面「未触发的失效不计实测」不记实测；结果级单条失效降级 NOT_VERIFIED，解除条件：出现合格公开投影对象并发生独立 Gate 撤销/内容修订失效事件后复验。",
+  "API-014 实体/关系/事件详情登录后 423 qualified_projection_required 实测保留；/api/explore/spatial/compare 仅返回既有时间投影（available:false, timeline:null），不是通用比较服务，Live 时间轴/比较 UI 未接通（REV-G5-01-05/06 受限），不伪造 INCOMPARABLE 正向。",
+  "唯一现存生产 explore_sessions 行属另一用户（270bcecf-...），QA 读取 403 forbidden、匿名 401、探针前后行快照一致；本人会话的可恢复对象正向核验归 Batch-15。",
+  "browser.pre_login_errors 记录登录前 /api/personal/preferences 401（登录页既有全局请求，非 explore 路径）；登录后 /explore 页面控制台与 HTTP 错误均为 0。",
+  "本卡未新增迁移、未改源码、未重新部署（生产仍 dpl_5jssUg9jJisL3owbW7WxRJTF4SNC / commit da021284）；Demo/Fixture/历史 H-18 隔离测试不冒充生产正向。"
+ ],
+ "verdict": "BATCH14_PROD_READONLY_PASS_WITH_LIMITATIONS"
+}
