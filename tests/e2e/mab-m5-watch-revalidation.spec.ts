@@ -64,7 +64,14 @@ test('WATCH shows only current chapter provenance text and closes back to the sa
  await page.goto('/watch');
  await page.getByRole('button',{name:/合成撤权作品/}).click();
  await expect(page.getByText('当前章阅读正文',{exact:true})).toBeVisible();
- await expect(page.getByRole('button',{name:'相关探索',exact:true})).toBeDisabled();
+ // Batch-19 WAT-012：C-03 相关探索 Tab 与显式交接入口开放；C-05 个人行为仍禁用。
+ await expect(page.getByRole('button',{name:'相关探索',exact:true})).toBeEnabled();
+ await page.getByRole('button',{name:'相关探索',exact:true}).click();
+ await expect(page.getByTestId('watch-start-explore-handoff')).toBeEnabled();
+ await expect(page.getByRole('button',{name:'收藏',exact:true})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'札记',exact:true})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'继续体验',exact:true})).toBeDisabled();
+ await page.getByRole('button',{name:'作品简介',exact:true}).click();
  await page.getByRole('button',{name:'参考资料',exact:true}).click();
  const panel=page.getByRole('region',{name:'当前章节出处'});await expect(panel).toBeVisible();
  await expect(panel.getByText('来源A，第3页',{exact:true})).toBeVisible();

@@ -6,6 +6,7 @@ import type { PublishedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import { WATCH_ENTRY_FROM_LABELS, type WatchEntry } from "../../lib/watch-entry";
 import { WATCH_PROGRESS_DEFAULT_SCOPE, buildWatchProgressPayload, buildWatchSessionEndPayload, decideWatchRestore, newWatchIdempotencyKey, resolveRestoredChapter } from "../../lib/watch-progress";
+import { countWorkBeats, startWatchExploreHandoff } from "../../lib/watch-explore-handoff";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent, unregisterWorkfaceAdapter } from "../lib/mohen/adapter-contract";
 import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import { isDemoMode, subscribeDemoSession } from "../lib/mohen/demo/demo-session";
@@ -99,7 +100,10 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [sidePanel, setSidePanel] = useState<"overview" | "references" | "evidence">("overview");
+  const [sidePanel, setSidePanel] = useState<"overview" | "explore" | "references" | "evidence">("overview");
+  // C-03 / WAT-012：仅用户显式点击发起 WATCH→EXP 最小交接；重取资格失败或撤权时留在原作品原章节。
+  const [handoffBusy, setHandoffBusy] = useState(false);
+  const [handoffError, setHandoffError] = useState<string | null>(null);
   // C-02/C-03 入口引用：URL 参数不是授权凭证。首次合格目录读取后按精确 work/revision 匹配，
   // 匹配不到即失败关闭；只展示经过安全检查的返回锚点。
   const [entryFailed, setEntryFailed] = useState(false);
@@ -381,7 +385,42 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
 
   async function selectWork(w: PublishedWork) {
     setPlaying(false);
+    setHandoffError(null);
     await revalidate(w);
+  }
+  async function startExploreHandoff() {
+    if (!selected || handoffBusy) return;
+    setHandoffError(null);
+    setHandoffBusy(true);
+    setPlaying(false);
+    try {
+      // 点击后重新拉取 /api/works/published 重核当前发布指针与精确修订，不信任页面缓存资格。
+      const fresh = await revalidate(selected);
+      if (!fresh || fresh.work_id !== selected.work_id || fresh.revision_id !== selected.revision_id) {
+        setHandoffError("作品已撤回或发布修订已推进，交接已取消；不会切换到其他修订。");
+        return;
+      }
+      const beatCount = countWorkBeats(fresh.content);
+      const chapter = currentRef.current;
+      const beat = parseBeats(fresh.content)[chapter] ?? null;
+      const result = await startWatchExploreHandoff({
+        workId: fresh.work_id,
+        revisionId: fresh.revision_id,
+        chapter,
+        beatCount,
+        directorTimecodeMs: typeof beat?.directorTimecodeMs === "number" ? beat.directorTimecodeMs : null,
+        intent: `继续探索《${fresh.title}》第 ${chapter + 1} 章`,
+      });
+      if (!result.ok) {
+        setHandoffError(result.message);
+        return;
+      }
+      window.location.assign(result.href);
+    } catch {
+      setHandoffError("交接请求异常；未离开当前作品与原章节。");
+    } finally {
+      setHandoffBusy(false);
+    }
   }
   async function goTo(i: number) {
     manualChapterRef.current = true;
@@ -687,7 +726,13 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
         <aside className="watch__side">
           <div className="watch__tabs">
             <button className={`watch__tab${sidePanel === "overview" ? " is-active" : ""}`} onClick={() => setSidePanel("overview")}>作品简介</button>
-            <button className="watch__tab" disabled aria-describedby="watch-explore-gap">相关探索</button>
+            <button
+              className={`watch__tab${sidePanel === "explore" ? " is-active" : ""}`}
+              onClick={() => { setSidePanel("explore"); setHandoffError(null); }}
+              aria-describedby="watch-explore-gap"
+            >
+              相关探索
+            </button>
             <button
               className={`watch__tab${sidePanel === "evidence" ? " is-active" : ""}`}
               disabled={!media.length}
@@ -699,7 +744,11 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
             <button className={`watch__tab${sidePanel === "references" ? " is-active" : ""}`} disabled={!provenance.length} onClick={openReferences} aria-describedby={!provenance.length ? "watch-reference-gap" : undefined}>参考资料</button>
           </div>
 
-          <p id="watch-explore-gap" className="watch__info">EXP↔WATCH 双向连接尚未接入（C-03）：EXP 暂无合格作品对象可交接；此处不冒充已连接。</p>
+          <p id="watch-explore-gap" className="watch__info" data-testid="watch-c03-boundary-note">
+            {sidePanel === "explore"
+              ? "C-03 局部准入范围：由你显式点击发起 WATCH→EXP 最小交接（精确 WorkRevision、章节、导演时码与安全返回锚点），复用既有 ExploreSession 来源快照；EXP 展示前与返回前服务端均重核当前发布资格。EXP 对象详情 423、完整会话焦点/轨迹恢复（H-12）与 PDW03-H13 证据边仍未开放。"
+              : "WATCH→EXP 显式交接入口位于「相关探索」面板（C-03 局部准入）；EXP 侧 423、H-12 完整恢复与 H-13 证据边保持原限制。"}
+          </p>
           {!media.length && <p id="watch-media-gap" className="watch__info">本作暂未绑定可展示的原件扫描页。</p>}
           {!provenance.length && <p id="watch-reference-gap" className="watch__info">本章未提供可读出处。</p>}
           {/* C-05 到门即停：收藏/札记/继续体验只经 Personal Space 个人关系体系记录，未接入前保持禁用。 */}
@@ -743,6 +792,29 @@ function WatchLiveGallery({ entry }: { entry?: WatchEntry }) {
               <p>以下为本章记录的出处文字；原件详情尚未开放。</p>
               <ul>{provenance.map(ref => <li key={ref}>{ref}</li>)}</ul>
               <button className="watch__ctrl" onClick={() => setSidePanel("overview")}>返回当前章节</button>
+            </section>
+          ) : sidePanel === "explore" ? (
+            <section className="watch__info" aria-label="WATCH 交接 EXP" data-testid="watch-explore-panel">
+              <strong>{selected?.title} · 第 {current + 1} 章</strong>
+              <p className="watch__note">
+                交接精确版本 {selected?.revision_id} · 章节序号 {current}（第 {current + 1} 章）
+                {beat && typeof beat.directorTimecodeMs === "number" ? ` · 导演时码 ${formatTimecode(beat.directorTimecodeMs)}` : ""}
+              </p>
+              <button
+                type="button"
+                className="watch__ctrl"
+                onClick={() => void startExploreHandoff()}
+                disabled={handoffBusy || beats.length === 0}
+                data-testid="watch-start-explore-handoff"
+              >
+                {handoffBusy ? "正在核验并交接…" : "在 EXP 中继续探索"}
+              </button>
+              {handoffError ? (
+                <p className="watch__info" role="alert" data-testid="watch-explore-handoff-error">{handoffError}</p>
+              ) : null}
+              <p className="watch__info">
+                需登录本人账号；服务端会再次核验当前发布指针与消费资格。作品撤回或修订变化时交接失败并留在本页，不切换到其他修订；不传递观看进度，也不写个人空间。
+              </p>
             </section>
           ) : <div className="watch__info"><strong>{selected?.title}</strong>{selected?.description || "该作品暂未提供简介。"}</div>}
 

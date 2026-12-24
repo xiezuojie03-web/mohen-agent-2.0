@@ -57,8 +57,9 @@ test("W-01 gallery renders curated world then immersive reader with honest HOLD 
   await expect(page.getByRole("button", { name: "札记", exact: true })).toBeDisabled();
   await expect(page.getByRole("button", { name: "继续体验", exact: true })).toBeDisabled();
   await expect(page.getByText(/观看与停留不会自动形成兴趣或收藏/)).toBeVisible();
-  // C-03 目标端缺口诚实说明。
-  await expect(page.getByText(/EXP↔WATCH 双向连接尚未接入（C-03）/)).toBeVisible();
+  // C-03 显式交接口径说明（Batch-19 WAT-012 局部准入）；EXP 侧 423/H-12/H-13 仍如实标注未开放。
+  await expect(page.getByTestId("watch-c03-boundary-note")).toContainText("WATCH→EXP 显式交接入口");
+  await expect(page.getByTestId("watch-c03-boundary-note")).toContainText("H-12");
 });
 
 test("C-02 typed entry selects the exact work and shows source context", async ({ page }) => {

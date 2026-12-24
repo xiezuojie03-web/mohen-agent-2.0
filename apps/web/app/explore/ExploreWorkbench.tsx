@@ -48,6 +48,11 @@ import {
   type ExploreSessionMetaHttpStatus,
   type ExploreSessionMetaView,
 } from "../../lib/explore-session-meta";
+import {
+  parseWatchOriginVerification,
+  requestWatchSessionReturn,
+  type WatchOriginVerification,
+} from "../../lib/watch-explore-handoff";
 
 /** 事件草稿：身份字段、版本、Actor 与时间由 commit() 统一派生。 */
 type EventSeed = { type: ExplorationEvent["type"] } & Record<string, unknown>;
@@ -269,16 +274,25 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
 
   // EXP-032（WP-G5-02）：Live 仅读取既有 Owner-only GET 会话元数据；不恢复任何未持久化状态，
   // 不创建会话、不列出会话、不写 Trail/Branch/Checkpoint，也不以 Demo 数据兜底。
+  // Batch-19 / WAT-012：同一响应中的 origin_verification 为服务端对 WATCH 来源快照的当前资格重核结果，
+  // 供 C-03 会话模式展示已核验来源边界与经 /return 回执的返回恢复；非会话深链仍走下方 URL 锚点分支。
   const [liveSessionMeta, setLiveSessionMeta] = useState<LiveSessionMetaState>({ kind: "idle" });
+  const [watchOriginVerification, setWatchOriginVerification] = useState<WatchOriginVerification | null>(null);
+  const [sessionReturnBusy, setSessionReturnBusy] = useState(false);
+  const [sessionReturnError, setSessionReturnError] = useState<string | null>(null);
   useEffect(() => {
     if (dataMode !== "LIVE") return;
     const sessionId = origin.sessionId?.trim();
     if (!sessionId) {
       setLiveSessionMeta({ kind: "idle" });
+      setWatchOriginVerification(null);
+      setSessionReturnError(null);
       return;
     }
     let cancelled = false;
     setLiveSessionMeta({ kind: "loading" });
+    setWatchOriginVerification(null);
+    setSessionReturnError(null);
     (async () => {
       try {
         const response = await fetch(`/api/explore/sessions/${encodeURIComponent(sessionId)}`, {
@@ -288,6 +302,7 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
         if (cancelled) return;
         if (!response.ok) {
           setLiveSessionMeta({ kind: "error", status: exploreSessionMetaHttpStatus(response.status) });
+          setWatchOriginVerification(null);
           return;
         }
         const payload: unknown = await response.json();
@@ -295,11 +310,16 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
         const session = parseExploreSessionMeta(payload);
         if (!session) {
           setLiveSessionMeta({ kind: "error", status: "unavailable" });
+          setWatchOriginVerification(null);
           return;
         }
         setLiveSessionMeta({ kind: "ready", session });
+        setWatchOriginVerification(parseWatchOriginVerification(payload));
       } catch {
-        if (!cancelled) setLiveSessionMeta({ kind: "error", status: "network" });
+        if (!cancelled) {
+          setLiveSessionMeta({ kind: "error", status: "network" });
+          setWatchOriginVerification(null);
+        }
       }
     })();
     return () => {
@@ -314,6 +334,26 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
   const retryLiveSpatial = useCallback(() => {
     setLiveSpatialNonce((nonce) => nonce + 1);
   }, []);
+
+  // WAT-012：会话模式返回须经 Owner-only /return 服务端重核（会话未归档 + 当前发布资格 + 精确 Revision + ReturnAnchor）。
+  const returnToWatchViaVerifiedSession = useCallback(async () => {
+    const sessionId = origin.sessionId?.trim();
+    if (!sessionId || sessionReturnBusy) return;
+    setSessionReturnBusy(true);
+    setSessionReturnError(null);
+    try {
+      const result = await requestWatchSessionReturn(sessionId);
+      if (result.ok) {
+        window.location.assign(result.watchHref);
+        return;
+      }
+      setSessionReturnError(result.message);
+    } catch {
+      setSessionReturnError("返回重核请求异常，未离开当前探索页面。");
+    } finally {
+      setSessionReturnBusy(false);
+    }
+  }, [origin.sessionId, sessionReturnBusy]);
 
   // C-06 适配器：EXP 只向唯一墨痕宿主提供最小情境（当前焦点对象 + 来源/证据引用）与返回锚点。
   useEffect(() => {
@@ -703,13 +743,34 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
               : "起点：自由探索"
         }
         originActions={
-          returnHref ? (
+          origin.from === "watch" && origin.sessionId ? (
+            <span className="explore__session-return-actions">
+              <button
+                type="button"
+                className="r4-exp-tool-btn"
+                onClick={() => void returnToWatchViaVerifiedSession()}
+                disabled={sessionReturnBusy}
+                data-testid="exp-return-watch-session"
+              >
+                {sessionReturnBusy ? "正在重核返回资格…" : "返回原作品（重核会话与资格）"}
+              </button>
+              {sessionReturnError ? (
+                <small className="explore__note" role="alert" data-testid="exp-return-watch-session-error">{sessionReturnError}</small>
+              ) : null}
+            </span>
+          ) : returnHref ? (
             <Link className="r4-exp-tool-btn" href={returnHref}>
               返回来处
             </Link>
           ) : null
         }
-        pathControls={<span className="explore__path-note">Live 会话与路径持久化未获授权（H-12/H-13）</span>}
+        pathControls={
+          origin.from === "watch" && origin.sessionId ? (
+            <span className="explore__path-note">Live C-03 最小来源快照已复用既有 ExploreSession；完整 EXP 焦点/轨迹持久化仍未开放（H-12/H-13）</span>
+          ) : (
+            <span className="explore__path-note">Live 会话与路径持久化未获授权（H-12/H-13）</span>
+          )
+        }
         narrative={
           <>
             <section className="explore__session-meta" aria-label="探索会话元数据">
@@ -844,6 +905,48 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
                 {origin.perspectiveLabel ? <>来自首页「{origin.perspectiveLabel}」视角</> : <>来自首页发现舞台</>}
                 {origin.cardId ? <> · 对象 {origin.cardId}</> : null}
               </div>
+            )}
+            {origin.from === "watch" && origin.sessionId && (
+              <section
+                className="explore__watch-origin-check"
+                aria-label="WATCH 来源会话核验"
+                data-testid="exp-watch-origin-check"
+                data-check-status={watchOriginVerification?.status ?? (liveSessionMeta.kind === "error" ? "SESSION_READ_FAILED" : "CHECKING")}
+                data-origin-eligible={watchOriginVerification?.eligible ? "true" : "false"}
+              >
+                {liveSessionMeta.kind === "error" ? (
+                  <p className="explore__note" role="status">
+                    无法读取本人交接会话（{liveSessionMeta.status === "network" ? "网络失败" : liveSessionMeta.status}）；不展示未经核验的来源作品恢复入口。
+                  </p>
+                ) : watchOriginVerification ? (
+                  watchOriginVerification.eligible && watchOriginVerification.watch_href ? (
+                    <>
+                      <p className="explore__section-title">WATCH 来源已重核（LIVE · {watchOriginVerification.receipt.status}）</p>
+                      <p className="explore__note">
+                        来源作品：{watchOriginVerification.title ?? "未命名"}（{watchOriginVerification.work_id} @ {watchOriginVerification.revision_id}）
+                      </p>
+                      <p className="explore__note">
+                        原章节：第 {(watchOriginVerification.chapter ?? 0) + 1} 章（chapter={watchOriginVerification.chapter}）
+                        {watchOriginVerification.receipt.verified_at ? ` · 重核时间 ${watchOriginVerification.receipt.verified_at}` : ""}
+                      </p>
+                      <p className="explore__note">
+                        来源快照只作导航上下文，不授予资格：EXP 未把该作品冒充为已通过 G5 agent/visual_stage 资格的 EXP 焦点对象，
+                        不自动请求 423 详情接口；返回时仍经服务端 /return 再次重核当前发布指针、精确修订与章节。
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="explore__section-title">WATCH 来源当前不可恢复（{watchOriginVerification.status}）</p>
+                      <p className="explore__note">
+                        {watchOriginVerification.reason ?? "来源资格重核未通过"} 不静默切换到其他修订或其他作品，也不恢复旧缓存权限。
+                      </p>
+                      <Link className="r4-exp-tool-btn" href="/watch">前往 WATCH 浏览当前合格作品</Link>
+                    </>
+                  )
+                ) : (
+                  <p className="explore__note" role="status">正在经服务端核验会话来源作品与精确修订的当前消费资格…</p>
+                )}
+              </section>
             )}
             {(origin.objectRef || (origin.sourceRefs && origin.sourceRefs.length > 0) || (origin.evidenceRefs && origin.evidenceRefs.length > 0) || origin.chapter != null) && (
               <section
