@@ -156,9 +156,9 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  await page.getByRole('tab').filter({hasText:'委托'}).first().click();
  // 委托全文同时出现在项目概览 dd 与委托回执 p；精确定位回执，断言恢复的委托内容。
  await expect(page.locator('.studio__receipt-brief').filter({hasText:prompt})).toBeVisible({timeout:15000});
- // 持久任务恢复后，委托回执显示「已恢复这份研究任务的原始问题。」
- // （StudioWorkbench.tsx:357 的 delegation.judgement），而非旧提示文案「已从受授权的持久任务恢复」。
- await expect(page.getByText('已恢复这份研究任务的原始问题',{exact:false})).toBeVisible();
+ // 持久任务恢复后，委托回执回读同一任务身份（研究任务编号=task）；judgement 在存在 decision.mohenLine 时
+ // 按契约显示 mohenLine，无 decision 时才显示「已恢复这份研究任务的原始问题」兜底句，故不锁死兜底文案。
+ await expect(page.locator('.studio__receipt').filter({hasText:'研究任务编号：'+task})).toBeVisible({timeout:15000});
  // 回到研究面板验证 HOLD：任务暂停时不得申请生产、状态如实呈现；
  // 行为语义由下方 production/resume 的 409 断言再次确认。
  await page.getByRole('tab').filter({hasText:'研究'}).first().click();
