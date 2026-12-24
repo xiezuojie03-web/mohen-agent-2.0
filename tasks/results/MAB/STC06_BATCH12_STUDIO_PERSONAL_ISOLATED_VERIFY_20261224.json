@@ -1,0 +1,159 @@
+{
+  "title": "STC-06 Batch-12 隔离库真实角色验证（Studio→Personal Reference/Copy、typed_ref_state 读时重验、personal_copies、导出/删除纳入）",
+  "ranAt": "2026-12-24T01:18:23.131Z",
+  "database": "mohen_dev_test (isolated local)",
+  "migration": "supabase/migrations/20261224120000_stc06_batch12_studio_personal_connection.sql",
+  "checks": [
+    {
+      "name": "应用迁移 20261224120000 到隔离库 mohen_dev_test（两次验证可重入）",
+      "pass": true,
+      "detail": {
+        "registry": [
+          {
+            "source_type": "studio_reading_note",
+            "enabled": true
+          },
+          {
+            "source_type": "studio_research_collection",
+            "enabled": true
+          },
+          {
+            "source_type": "work_revision",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "typed_ref_state：work_revision 回归有效；随机 UUID SOURCE_NOT_VISIBLE；Studio 当前修订 VALID",
+      "pass": true,
+      "detail": {
+        "workRevision": "VALID",
+        "missing": "SOURCE_NOT_VISIBLE",
+        "wrongKind": "SOURCE_NOT_VISIBLE",
+        "evidenceAsNote": "SOURCE_NOT_VISIBLE",
+        "peerAsQA": "SOURCE_NOT_VISIBLE"
+      }
+    },
+    {
+      "name": "Studio 源 Owner-only 读边界（RLS）：QA 运行时只见本人 Project 资产，PEER 只见本人",
+      "pass": true,
+      "detail": {
+        "qaVisible": 1,
+        "peerVisible": 1
+      }
+    },
+    {
+      "name": "Reference 默认：只保存精确 TypedRef@Revision 与最小标题摘要（不复制正文），幂等重放/同键异体拒绝",
+      "pass": true,
+      "detail": {
+        "noteSave": "ebf2749d-893f-4e12-b04b-9726c54a95ce",
+        "colSave": "3eece7e3-e4e0-4a56-b77d-c1ba43cb9a50",
+        "replayed": true,
+        "reusedKeyError": "IDEMPOTENCY_KEY_REUSED"
+      }
+    },
+    {
+      "name": "Copy 显式：retain=unknown 拒绝 SOURCE_RIGHTS_NOT_ALLOWED（不创建副本）；retain=allowed 创建独立副本含权利快照与谱系",
+      "pass": true,
+      "detail": {
+        "copyId": "1a770398-0bee-4ab2-9597-24afebf11fbd",
+        "copyState": "VALID",
+        "replayed": true
+      }
+    },
+    {
+      "name": "绕过服务直写：非 allowed 权利/非本人来源/异主 principal 均被数据库拒绝；Runtime 无 DELETE 权限",
+      "pass": true,
+      "detail": {
+        "badRights": "SOURCE_RIGHTS_NOT_ALLOWED",
+        "peerSource": "SOURCE_NOT_VISIBLE",
+        "wrongKind": "TYPED_REF_INVALID"
+      }
+    },
+    {
+      "name": "跨用户隔离：PEER 不能引用/复制 QA 来源；PEER 列表与 direct select 看不到 QA 副本；PEER 拒绝删除 QA 副本",
+      "pass": true,
+      "detail": {
+        "peerRef": "SOURCE_NOT_VISIBLE",
+        "peerCopies": 0,
+        "rlsRows": 0,
+        "peerDelete": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "读取重验：来源出现新修订 → 旧副本 SOURCE_REVISION_CHANGED（不自动更新、待重新评估）；新修订可引用/复制；旧修订拒绝",
+      "pass": true,
+      "detail": {
+        "oldRevisionState": "SOURCE_REVISION_CHANGED",
+        "copyKeptSourceRevision": "b2000000-0000-4000-8000-000000000011",
+        "newRefState": "VALID",
+        "stateBefore": null
+      }
+    },
+    {
+      "name": "撤权（源 Project 转属他人）：引用与副本读时 SOURCE_NOT_VISIBLE，不能新建引用/复制",
+      "pass": true,
+      "detail": {
+        "state": "SOURCE_NOT_VISIBLE",
+        "revokedCopyId": "3894d0e2-b242-479f-af4d-ef1dc239d8b6",
+        "revokedSaveId": "7bcde58f-612b-42d9-8849-355c43a4d24f"
+      }
+    },
+    {
+      "name": "PEER 自有来源可引用/复制（正向对照）；异主列表隔离仍成立",
+      "pass": true,
+      "detail": {
+        "peerCopyId": "b4c18198-bd89-426c-a16f-da838176e91c",
+        "qaCopyCount": 3
+      }
+    },
+    {
+      "name": "删除个人副本：错误版本 VERSION_CONFLICT；正确版本软删除；重复删除 RESOURCE_NOT_FOUND；源对象不变",
+      "pass": true,
+      "detail": {
+        "removedStatus": "DELETED",
+        "rowVersion": 2,
+        "afterDeleteListCount": 2
+      }
+    },
+    {
+      "name": "导出：personal_copies 类别预览/生成 ZIP+Manifest 仅含本人活动副本（软删除副本不计），源引用纳入",
+      "pass": true,
+      "detail": {
+        "activeCopies": 2,
+        "exportedCopies": 2,
+        "manifestCategory": "personal_copies"
+      }
+    },
+    {
+      "name": "删除预览：PERSONAL_SPACE estimatedDeletions.copies 统计本人活动/全部副本；PEER 副本不在 QA 范围",
+      "pass": true,
+      "detail": {
+        "copies": 3,
+        "active": 2,
+        "scope": "PERSONAL_SPACE"
+      }
+    },
+    {
+      "name": "PERSONAL_SPACE 删除：仅清理 QA 的 personal_copies（含软删除行），PEER 副本与 Studio 源对象完整保留",
+      "pass": true,
+      "detail": {
+        "deletedCopies": 3,
+        "peerCopiesRemain": 1
+      }
+    },
+    {
+      "name": "边界复核：Personal 全部操作后 Studio 源对象（heads/revisions 计数/哈希/权利/内容）完全不变",
+      "pass": true,
+      "detail": {
+        "heads": 7,
+        "revisions": 9,
+        "snapshotUnchanged": true
+      }
+    }
+  ],
+  "ok": true,
+  "passed": 15,
+  "total": 15
+}

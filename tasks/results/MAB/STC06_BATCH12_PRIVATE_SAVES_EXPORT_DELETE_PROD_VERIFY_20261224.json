@@ -1,0 +1,907 @@
+{
+ "schema": "mohen.stc06.batch12.prod-verify.v1",
+ "batch": "Batch-12",
+ "card_wps": [
+  "WP-G6-07",
+  "WP-G6-06"
+ ],
+ "capabilities": [
+  "PER-022",
+  "PER-023",
+  "XWK-007",
+  "XWK-018"
+ ],
+ "recorded_at": "2026-12-24T02:21:20.908Z",
+ "source_commit": "da021284fe5d32d0f06e1c513d742b560b153f6c",
+ "deployment_id": "dpl_5jssUg9jJisL3owbW7WxRJTF4SNC",
+ "deployment_url": "mohen-agent-2-0-9o3ba88iv-napoles1.vercel.app",
+ "deploy_verdict": "DEPLOY_SOURCE_VERIFIED",
+ "deployment_tree": {
+  "total_files": 1342,
+  "mapping": "src_prefix",
+  "source_file_count": 935,
+  "build_output_count": 407,
+  "missing": [],
+  "extra": [],
+  "missing_count": 0,
+  "extra_count": 0,
+  "sensitive_hits": []
+ },
+ "host": "https://mohen-agent-2-0.vercel.app",
+ "probe_verdict": true,
+ "probe_summary": {
+  "total": 31,
+  "passed": 31,
+  "failed": 0
+ },
+ "checks": {
+  "anonymous_studio_refs_and_copies_401": {
+   "ok": true,
+   "detail": {
+    "post": 401,
+    "copies_get": 401,
+    "copy_delete": 401
+   }
+  },
+  "qa_login_and_session": {
+   "ok": true,
+   "detail": {
+    "login": 200,
+    "me": true
+   }
+  },
+  "peer_login": {
+   "ok": true,
+   "detail": {
+    "login": 200
+   }
+  },
+  "studio_open_qa_project_as_owner": {
+   "ok": true,
+   "detail": {
+    "title": "STC-06 Live 六阶段 QA 项目（C01 文本）"
+   }
+  },
+  "studio_asset_browse_owner_projection": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "assetCount": 8,
+    "picked": {
+     "asset_id": "4ae9757b-c92d-4471-b135-8d71ec6688d4",
+     "revision_id": "8d154d9f-7e38-4c88-b404-4ccce104bfec",
+     "revision_no": 1,
+     "asset_kind": "reading_note",
+     "title": "Batch06 UI观察 1798011420443"
+    }
+   }
+  },
+  "studio_handoff_controls_visible": {
+   "ok": true,
+   "detail": "引用到个人空间（Reference）显式复制为个人副本（Copy）\n\n默认只引用该精确修订，不复制正文；复制是独立个人副本且需源权利显式允许 retain， 不转移项目资产；删除个人副本不影响本处源对象。"
+  },
+  "ui_reference_201_exact_ref_without_copy": {
+   "ok": true,
+   "detail": {
+    "status": 201,
+    "ok": true,
+    "mode": "REFERENCE",
+    "replayed": false,
+    "sourceState": "VALID",
+    "save": {
+     "id": "ddd37ab5-8e63-42b3-88d5-536aa92ea9c2",
+     "sourceType": "studio_reading_note",
+     "sourceRevision": "8d154d9f-7e38-4c88-b404-4ccce104bfec",
+     "relationType": "BOOKMARK",
+     "rowVersion": 1,
+     "labelSnapshot": "Batch06 UI观察 1798011420443"
+    },
+    "copyFieldPresent": false,
+    "notice": "已引用到个人空间（Reference）：只登记精确引用 4ae9757b@8d154d9f，不复制正文。"
+   }
+  },
+  "ui_reference_visible_notice": {
+   "ok": true,
+   "detail": "已引用到个人空间（Reference）：只登记精确引用 4ae9757b@8d154d9f，不复制正文。"
+  },
+  "ui_copy_prod_retain_unknown_fail_closed_403": {
+   "ok": true,
+   "detail": {
+    "status": 403,
+    "reason_code": "SOURCE_RIGHTS_NOT_ALLOWED",
+    "alert": "源权利未显式允许保留/复制，未创建副本（不推断放行）。"
+   }
+  },
+  "api_bad_action_and_source_type_422": {
+   "ok": true,
+   "detail": {
+    "badAction": {
+     "status": 422,
+     "code": "TYPED_REF_INVALID"
+    },
+    "badType": {
+     "status": 422,
+     "code": "TYPED_REF_INVALID"
+    },
+    "badUuid": {
+     "status": 422,
+     "code": "TYPED_REF_INVALID"
+    }
+   }
+  },
+  "api_kind_mismatch_and_missing_source_404_source_not_visible": {
+   "ok": true,
+   "detail": {
+    "kindMismatch": {
+     "status": 404,
+     "code": "SOURCE_NOT_VISIBLE"
+    },
+    "missingSource": {
+     "status": 404,
+     "code": "SOURCE_NOT_VISIBLE"
+    }
+   }
+  },
+  "api_owner_override_403_principal_mismatch": {
+   "ok": true,
+   "detail": {
+    "status": 403,
+    "code": "PRINCIPAL_MISMATCH"
+   }
+  },
+  "api_copy_prod_retain_unknown_403_source_rights_not_allowed": {
+   "ok": true,
+   "detail": {
+    "status": 403,
+    "code": "SOURCE_RIGHTS_NOT_ALLOWED"
+   }
+  },
+  "api_stale_revision_409_source_revision_changed": {
+   "ok": true,
+   "detail": {
+    "status": 409,
+    "code": "SOURCE_REVISION_CHANGED"
+   }
+  },
+  "api_peer_cross_owner_reference_and_copy_404": {
+   "ok": true,
+   "detail": {
+    "peerRef": {
+     "status": 404,
+     "code": "SOURCE_NOT_VISIBLE"
+    },
+    "peerCopy": {
+     "status": 404,
+     "code": "SOURCE_NOT_VISIBLE"
+    }
+   }
+  },
+  "api_duplicate_exact_reference_409_version_conflict": {
+   "ok": true,
+   "detail": {
+    "status": 409,
+    "code": "VERSION_CONFLICT"
+   }
+  },
+  "api_reference_idempotent_replay_same_row": {
+   "ok": true,
+   "detail": {
+    "api_asset": {
+     "asset_id": "f5ac2069-512e-407a-8485-3909d5fc0d31",
+     "revision_id": "c9bcaeea-f30d-4b68-8a07-33cce0a817fd",
+     "title": "Batch06 UI观察 1798010881803"
+    },
+    "first": {
+     "status": 201,
+     "replayed": false,
+     "mode": "REFERENCE",
+     "id": "e9daa090-6df3-4884-b397-5f5c228c0f6a",
+     "rowVersion": 1
+    },
+    "replay": {
+     "status": 200,
+     "replayed": true,
+     "mode": "REFERENCE",
+     "id": "e9daa090-6df3-4884-b397-5f5c228c0f6a",
+     "rowVersion": 1
+    },
+    "reused_different_body": {
+     "status": 409,
+     "code": "IDEMPOTENCY_KEY_REUSED"
+    }
+   }
+  },
+  "api_idempotency_key_reused_different_body_409": {
+   "ok": true,
+   "detail": {
+    "status": 409,
+    "code": "IDEMPOTENCY_KEY_REUSED"
+   }
+  },
+  "api_copies_list_empty_and_no_copy_written": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "count": 0
+   }
+  },
+  "api_export_preview_lists_personal_copies_category": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "default_has_personal_copies": true,
+    "category": {
+     "key": "personal_copies",
+     "label": "个人副本（Studio 显式复制）",
+     "itemCount": 0,
+     "detail": {
+      "copies": 0
+     },
+     "formats": [
+      "json"
+     ]
+    },
+    "unavailable": {
+     "key": "uploads_and_copies",
+     "label": "个人上传资料",
+     "detail": "当前 Personal 域没有已登记的个人上传资料存储，无可导出数据；Studio 显式复制形成的个人副本见「个人副本（Studio 显式复制）」类别。"
+    },
+    "sourceRevisions": 3
+   }
+  },
+  "api_deletion_preview_personal_space_counts_copies": {
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "scope": "PERSONAL_SPACE",
+    "estimated_copies": 0,
+    "will_process_copies": 0,
+    "estimated_saves": 13
+   }
+  },
+  "api_delete_copy_missing_version_409": {
+   "ok": true,
+   "detail": {
+    "status": 409,
+    "code": "VERSION_CONFLICT"
+   }
+  },
+  "api_delete_copy_missing_or_peer_404_and_override_403": {
+   "ok": true,
+   "detail": {
+    "no_version": {
+     "status": 409,
+     "code": "VERSION_CONFLICT"
+    },
+    "missing": {
+     "status": 404,
+     "code": "RESOURCE_NOT_FOUND"
+    },
+    "owner_override": {
+     "status": 403,
+     "code": "PRINCIPAL_MISMATCH"
+    },
+    "bad_id": {
+     "status": 404,
+     "code": "RESOURCE_NOT_FOUND"
+    },
+    "peer_missing": {
+     "status": 404,
+     "code": "RESOURCE_NOT_FOUND"
+    }
+   }
+  },
+  "personal_ui_lists_new_reference_and_copies_panel": {
+   "ok": true,
+   "detail": {
+    "copies_api_status": 200,
+    "copies_api_count": 0,
+    "saves_panel_has_new_reference": true,
+    "copies_panel_has_empty_note": true,
+    "saves_snippet": "最近收藏 引用精确源对象与修订，不复制正文 3 Batch06 UI观察 1798010881803 · 收藏 源对象 studio_reading_note@c9bcaeea · ACTIVE 2026/12/24 10:18:49 Batch06 UI观察 1798011420443 · 收藏 源对象 studio_reading_note@8d154d9f · ACTIVE 2026/12/24 10:18:21 STC-06 验收引用（生产真实作品修订） · 收藏 源对象 work_revision@71a73d24 · ACTIVE 2026/12/9 11:31:27",
+    "copies_snippet": "个人副本（Studio 显式复制） 你明确复制的独立个人副本；删除副本不删除 Studio 源对象 0 还没有个人副本。只有在 Studio 的研究专题集或研读笔记里由你明确选择「显式复制为个人副本（Copy）」时才会创建； 默认只做引用（Reference），不复制正文。",
+    "ui_error": null
+   }
+  },
+  "cleanup_reference_saves_soft_deleted": {
+   "ok": true,
+   "detail": {
+    "ui_save_delete": {
+     "status": 200,
+     "save_status": "REMOVED",
+     "code": null,
+     "attempts": [
+      {
+       "status": 200,
+       "code": null
+      }
+     ]
+    },
+    "ui_save_delete_again": {
+     "status": 404,
+     "code": "RESOURCE_NOT_FOUND"
+    },
+    "api_save_delete": {
+     "status": 200,
+     "save_status": "REMOVED",
+     "code": null,
+     "attempts": [
+      {
+       "status": 200,
+       "code": null
+      }
+     ]
+    },
+    "api_save_delete_again": {
+     "status": 404,
+     "code": "RESOURCE_NOT_FOUND"
+    },
+    "created_saves": [
+     "ddd37ab5-8e63-42b3-88d5-536aa92ea9c2",
+     "e9daa090-6df3-4884-b397-5f5c228c0f6a"
+    ]
+   }
+  },
+  "db_reference_rows_exact_ref_title_only_and_soft_deleted": {
+   "ok": true,
+   "detail": {
+    "labelOk": true,
+    "labelSnapshotOk": true,
+    "rows": [
+     {
+      "id": "ddd37ab5-8e63-42b3-88d5-536aa92ea9c2",
+      "source_type": "studio_reading_note",
+      "source_id": "4ae9757b-c92d-4471-b135-8d71ec6688d4",
+      "source_revision": "8d154d9f-7e38-4c88-b404-4ccce104bfec",
+      "relation_type": "BOOKMARK",
+      "label_snapshot": "Batch06 UI观察 1798011420443",
+      "status": "REMOVED",
+      "row_version": "2",
+      "deleted": true
+     },
+     {
+      "id": "e9daa090-6df3-4884-b397-5f5c228c0f6a",
+      "source_type": "studio_reading_note",
+      "source_id": "f5ac2069-512e-407a-8485-3909d5fc0d31",
+      "source_revision": "c9bcaeea-f30d-4b68-8a07-33cce0a817fd",
+      "relation_type": "BOOKMARK",
+      "label_snapshot": "Batch06 UI观察 1798010881803",
+      "status": "REMOVED",
+      "row_version": "2",
+      "deleted": true
+     }
+    ]
+   }
+  },
+  "db_write_receipts_recorded_for_references": {
+   "ok": true,
+   "detail": [
+    {
+     "endpoint": "POST /api/personal/studio-refs/REFERENCE",
+     "resource_type": "personal_save",
+     "resource_id": "ddd37ab5-8e63-42b3-88d5-536aa92ea9c2",
+     "principal_id": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff"
+    },
+    {
+     "endpoint": "POST /api/personal/studio-refs/REFERENCE",
+     "resource_type": "personal_save",
+     "resource_id": "e9daa090-6df3-4884-b397-5f5c228c0f6a",
+     "principal_id": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff"
+    }
+   ]
+  },
+  "db_no_copy_row_written_in_prod": {
+   "ok": true,
+   "detail": {
+    "before": {
+     "saves_all": 13,
+     "saves_active": 3,
+     "qa_saves_active": 1,
+     "copies_all": 0,
+     "copies_active": 0,
+     "receipts_studio_refs": 10
+    },
+    "after": {
+     "saves_all": 15,
+     "saves_active": 3,
+     "qa_saves_active": 1,
+     "copies_all": 0,
+     "copies_active": 0,
+     "receipts_studio_refs": 12
+    }
+   }
+  },
+  "db_qa_active_saves_restored_to_baseline": {
+   "ok": true,
+   "detail": {
+    "before": 1,
+    "after": 1
+   }
+  },
+  "db_studio_source_snapshot_unchanged_by_personal_ops": {
+   "ok": true,
+   "detail": {
+    "beforeHeads": 18,
+    "beforeRevisions": 21
+   }
+  },
+  "batch12_http_console_no_unexpected_errors": {
+   "ok": true,
+   "detail": {
+    "postLoginConsole": [
+     "Failed to load resource: the server responded with a status of 403 ()",
+     "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "b12HttpErrors": [
+     {
+      "status": 403,
+      "method": "POST",
+      "path": "/api/personal/studio-refs"
+     }
+    ],
+    "backgroundHttpErrors": [
+     {
+      "status": 401,
+      "method": "GET",
+      "path": "/api/personal/preferences"
+     },
+     {
+      "status": 401,
+      "method": "POST",
+      "path": "/api/studio/research-read"
+     },
+     {
+      "status": 404,
+      "method": "GET",
+      "path": "/api/studio/research-tasks/c43a9519-4f0f-45f3-ba53-9efa757a5598/source-selection"
+     },
+     {
+      "status": 401,
+      "method": "POST",
+      "path": "/api/studio/research-read"
+     }
+    ],
+    "expectedCopyDenials": 1,
+    "otherConsole": [],
+    "resourceConsole": 2
+   }
+  }
+ },
+ "api": {
+  "pre_cleanup": {
+   "found": 0,
+   "cleaned": []
+  },
+  "browse": {
+   "status": 200,
+   "assetCount": 8,
+   "picked": {
+    "asset_id": "4ae9757b-c92d-4471-b135-8d71ec6688d4",
+    "revision_id": "8d154d9f-7e38-4c88-b404-4ccce104bfec",
+    "revision_no": 1,
+    "asset_kind": "reading_note",
+    "title": "Batch06 UI观察 1798011420443"
+   }
+  },
+  "ui_reference": {
+   "status": 201,
+   "ok": true,
+   "mode": "REFERENCE",
+   "replayed": false,
+   "sourceState": "VALID",
+   "save": {
+    "id": "ddd37ab5-8e63-42b3-88d5-536aa92ea9c2",
+    "sourceType": "studio_reading_note",
+    "sourceRevision": "8d154d9f-7e38-4c88-b404-4ccce104bfec",
+    "relationType": "BOOKMARK",
+    "rowVersion": 1,
+    "labelSnapshot": "Batch06 UI观察 1798011420443"
+   },
+   "copyFieldPresent": false,
+   "notice": "已引用到个人空间（Reference）：只登记精确引用 4ae9757b@8d154d9f，不复制正文。"
+  },
+  "ui_copy": {
+   "status": 403,
+   "reason_code": "SOURCE_RIGHTS_NOT_ALLOWED",
+   "alert": "源权利未显式允许保留/复制，未创建副本（不推断放行）。"
+  },
+  "negative": {
+   "bad_action": {
+    "status": 422,
+    "code": "TYPED_REF_INVALID"
+   },
+   "bad_source_type": {
+    "status": 422,
+    "code": "TYPED_REF_INVALID"
+   },
+   "bad_uuid": {
+    "status": 422,
+    "code": "TYPED_REF_INVALID"
+   },
+   "kind_mismatch": {
+    "status": 404,
+    "code": "SOURCE_NOT_VISIBLE"
+   },
+   "owner_override": {
+    "status": 403,
+    "code": "PRINCIPAL_MISMATCH"
+   },
+   "missing_source": {
+    "status": 404,
+    "code": "SOURCE_NOT_VISIBLE"
+   },
+   "copy_denied": {
+    "status": 403,
+    "code": "SOURCE_RIGHTS_NOT_ALLOWED"
+   },
+   "old_revision": {
+    "status": 409,
+    "code": "SOURCE_REVISION_CHANGED"
+   },
+   "peer_reference": {
+    "status": 404,
+    "code": "SOURCE_NOT_VISIBLE"
+   },
+   "peer_copy": {
+    "status": 404,
+    "code": "SOURCE_NOT_VISIBLE"
+   }
+  },
+  "duplicate_reference": {
+   "status": 409,
+   "code": "VERSION_CONFLICT"
+  },
+  "reference_idempotency": {
+   "api_asset": {
+    "asset_id": "f5ac2069-512e-407a-8485-3909d5fc0d31",
+    "revision_id": "c9bcaeea-f30d-4b68-8a07-33cce0a817fd",
+    "title": "Batch06 UI观察 1798010881803"
+   },
+   "first": {
+    "status": 201,
+    "replayed": false,
+    "mode": "REFERENCE",
+    "id": "e9daa090-6df3-4884-b397-5f5c228c0f6a",
+    "rowVersion": 1
+   },
+   "replay": {
+    "status": 200,
+    "replayed": true,
+    "mode": "REFERENCE",
+    "id": "e9daa090-6df3-4884-b397-5f5c228c0f6a",
+    "rowVersion": 1
+   },
+   "reused_different_body": {
+    "status": 409,
+    "code": "IDEMPOTENCY_KEY_REUSED"
+   }
+  },
+  "read_models": {
+   "copies": {
+    "status": 200,
+    "count": 0
+   },
+   "peer_copies": {
+    "status": 200,
+    "count": 0
+   },
+   "exports_preview": {
+    "status": 200,
+    "default_has_personal_copies": true,
+    "category": {
+     "key": "personal_copies",
+     "label": "个人副本（Studio 显式复制）",
+     "itemCount": 0,
+     "detail": {
+      "copies": 0
+     },
+     "formats": [
+      "json"
+     ]
+    },
+    "unavailable": {
+     "key": "uploads_and_copies",
+     "label": "个人上传资料",
+     "detail": "当前 Personal 域没有已登记的个人上传资料存储，无可导出数据；Studio 显式复制形成的个人副本见「个人副本（Studio 显式复制）」类别。"
+    },
+    "sourceRevisions": 3
+   },
+   "deletion_preview": {
+    "status": 200,
+    "scope": "PERSONAL_SPACE",
+    "estimated_copies": 0,
+    "will_process_copies": 0,
+    "estimated_saves": 13
+   }
+  },
+  "delete_copy_negative": {
+   "no_version": {
+    "status": 409,
+    "code": "VERSION_CONFLICT"
+   },
+   "missing": {
+    "status": 404,
+    "code": "RESOURCE_NOT_FOUND"
+   },
+   "owner_override": {
+    "status": 403,
+    "code": "PRINCIPAL_MISMATCH"
+   },
+   "bad_id": {
+    "status": 404,
+    "code": "RESOURCE_NOT_FOUND"
+   },
+   "peer_missing": {
+    "status": 404,
+    "code": "RESOURCE_NOT_FOUND"
+   }
+  },
+  "cleanup": {
+   "ui_save_delete": {
+    "status": 200,
+    "save_status": "REMOVED",
+    "code": null,
+    "attempts": [
+     {
+      "status": 200,
+      "code": null
+     }
+    ]
+   },
+   "ui_save_delete_again": {
+    "status": 404,
+    "code": "RESOURCE_NOT_FOUND"
+   },
+   "api_save_delete": {
+    "status": 200,
+    "save_status": "REMOVED",
+    "code": null,
+    "attempts": [
+     {
+      "status": 200,
+      "code": null
+     }
+    ]
+   },
+   "api_save_delete_again": {
+    "status": 404,
+    "code": "RESOURCE_NOT_FOUND"
+   },
+   "created_saves": [
+    "ddd37ab5-8e63-42b3-88d5-536aa92ea9c2",
+    "e9daa090-6df3-4884-b397-5f5c228c0f6a"
+   ]
+  }
+ },
+ "browser": {
+  "personal_panels": {
+   "copies_api_status": 200,
+   "copies_api_count": 0,
+   "saves_panel_has_new_reference": true,
+   "copies_panel_has_empty_note": true,
+   "saves_snippet": "最近收藏 引用精确源对象与修订，不复制正文 3 Batch06 UI观察 1798010881803 · 收藏 源对象 studio_reading_note@c9bcaeea · ACTIVE 2026/12/24 10:18:49 Batch06 UI观察 1798011420443 · 收藏 源对象 studio_reading_note@8d154d9f · ACTIVE 2026/12/24 10:18:21 STC-06 验收引用（生产真实作品修订） · 收藏 源对象 work_revision@71a73d24 · ACTIVE 2026/12/9 11:31:27",
+   "copies_snippet": "个人副本（Studio 显式复制） 你明确复制的独立个人副本；删除副本不删除 Studio 源对象 0 还没有个人副本。只有在 Studio 的研究专题集或研读笔记里由你明确选择「显式复制为个人副本（Copy）」时才会创建； 默认只做引用（Reference），不复制正文。",
+   "ui_error": null
+  },
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 401 ()",
+   "Failed to load resource: the server responded with a status of 401 ()",
+   "Failed to load resource: the server responded with a status of 403 ()",
+   "Failed to load resource: the server responded with a status of 404 ()",
+   "Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "http_errors": [
+   {
+    "status": 401,
+    "method": "GET",
+    "path": "/api/personal/preferences"
+   },
+   {
+    "status": 401,
+    "method": "POST",
+    "path": "/api/studio/research-read"
+   },
+   {
+    "status": 403,
+    "method": "POST",
+    "path": "/api/personal/studio-refs"
+   },
+   {
+    "status": 404,
+    "method": "GET",
+    "path": "/api/studio/research-tasks/c43a9519-4f0f-45f3-ba53-9efa757a5598/source-selection"
+   },
+   {
+    "status": 401,
+    "method": "POST",
+    "path": "/api/studio/research-read"
+   }
+  ],
+  "console_errors_excluding_expected_prelogin_401": [
+   "Failed to load resource: the server responded with a status of 403 ()",
+   "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "http_errors_batch12": [
+   {
+    "status": 403,
+    "method": "POST",
+    "path": "/api/personal/studio-refs"
+   }
+  ],
+  "http_errors_background": [
+   {
+    "status": 401,
+    "method": "GET",
+    "path": "/api/personal/preferences"
+   },
+   {
+    "status": 401,
+    "method": "POST",
+    "path": "/api/studio/research-read"
+   },
+   {
+    "status": 404,
+    "method": "GET",
+    "path": "/api/studio/research-tasks/c43a9519-4f0f-45f3-ba53-9efa757a5598/source-selection"
+   },
+   {
+    "status": 401,
+    "method": "POST",
+    "path": "/api/studio/research-read"
+   }
+  ],
+  "http_errors_unexpected_batch12": [],
+  "after_login_writes": [
+   "POST /api/studio/research-read",
+   "POST /api/personal/studio-refs",
+   "POST /api/personal/studio-refs",
+   "POST /api/studio/research-read"
+  ]
+ },
+ "db": {
+  "before": {
+   "saves_all": 13,
+   "saves_active": 3,
+   "qa_saves_active": 1,
+   "copies_all": 0,
+   "copies_active": 0,
+   "receipts_studio_refs": 10
+  },
+  "studio_counts_before": {
+   "heads": 18,
+   "revisions": 21
+  },
+  "old_revision": {
+   "revision_id": "5b9a919d-ad73-4a8d-928e-884d40b7fbb2",
+   "asset_id": "f910dfc3-1a4f-4036-a8e9-517df3a3bad4",
+   "asset_kind": "reading_note"
+  },
+  "save_rows": [
+   {
+    "id": "ddd37ab5-8e63-42b3-88d5-536aa92ea9c2",
+    "source_type": "studio_reading_note",
+    "source_id": "4ae9757b-c92d-4471-b135-8d71ec6688d4",
+    "source_revision": "8d154d9f-7e38-4c88-b404-4ccce104bfec",
+    "relation_type": "BOOKMARK",
+    "label_snapshot": "Batch06 UI观察 1798011420443",
+    "status": "REMOVED",
+    "row_version": "2",
+    "deleted": true
+   },
+   {
+    "id": "e9daa090-6df3-4884-b397-5f5c228c0f6a",
+    "source_type": "studio_reading_note",
+    "source_id": "f5ac2069-512e-407a-8485-3909d5fc0d31",
+    "source_revision": "c9bcaeea-f30d-4b68-8a07-33cce0a817fd",
+    "relation_type": "BOOKMARK",
+    "label_snapshot": "Batch06 UI观察 1798010881803",
+    "status": "REMOVED",
+    "row_version": "2",
+    "deleted": true
+   }
+  ],
+  "receipt_rows": [
+   {
+    "endpoint": "POST /api/personal/studio-refs/REFERENCE",
+    "resource_type": "personal_save",
+    "resource_id": "ddd37ab5-8e63-42b3-88d5-536aa92ea9c2",
+    "principal_id": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff"
+   },
+   {
+    "endpoint": "POST /api/personal/studio-refs/REFERENCE",
+    "resource_type": "personal_save",
+    "resource_id": "e9daa090-6df3-4884-b397-5f5c228c0f6a",
+    "principal_id": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff"
+   }
+  ],
+  "after": {
+   "saves_all": 15,
+   "saves_active": 3,
+   "qa_saves_active": 1,
+   "copies_all": 0,
+   "copies_active": 0,
+   "receipts_studio_refs": 12
+  }
+ },
+ "isolated_verify": {
+  "file": "tasks/results/MAB/STC06_BATCH12_STUDIO_PERSONAL_ISOLATED_VERIFY_20261224.json",
+  "ok": true,
+  "passed": 15,
+  "total": 15,
+  "ran_at": "2026-12-24T01:18:23.131Z"
+ },
+ "pre_write_backup_drill": {
+  "file": "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261224_PRE_BATCH12.json",
+  "verdict": "BACKUP_RESTORE_DRILL_PASS",
+  "performed_at": "2026-12-24T01:18:40.003Z",
+  "scope": "生产自管 Schema 全量导出 → 本机临时库还原 → 逐表行数/内容摘要比对",
+  "export": {
+   "format": "pg_dump custom",
+   "file": ".mohen/backup/drill-20261224T01183/database.dump",
+   "bytes": 1907038,
+   "sha256": "dbd3f7cfb974060443f3b3f3a5bbf7eccda408fcc99aa9efc469b43d7135fe38",
+   "tables": 153
+  },
+  "compare": {
+   "tables_prod": 153,
+   "tables_restored": 153,
+   "missing": [],
+   "extra": [],
+   "mismatched": [],
+   "catalog": {
+    "prod": {
+     "columns": 1684,
+     "constraints": 772,
+     "functions": 123,
+     "indexes": 328,
+     "policies": 195,
+     "tables": 153,
+     "triggers": 59,
+     "views": 2
+    },
+    "drill": {
+     "columns": 1684,
+     "constraints": 772,
+     "functions": 123,
+     "indexes": 328,
+     "policies": 195,
+     "tables": 153,
+     "triggers": 59,
+     "views": 2
+    },
+    "diff": {}
+   },
+   "migration_ledger": {
+    "prod": {
+     "migrations": 64,
+     "latest": "20261223123000"
+    },
+    "drill": {
+     "migrations": 64,
+     "latest": "20261223123000"
+    },
+    "identical": true
+   }
+  },
+  "limits": [
+   "本演练证明：自管 Schema 结构+数据可从 dump 完整还原且逐表一致。",
+   "不证明：Supabase 托管备份/PITR 保留周期（无 Management API 凭据，NOT_VERIFIED）。",
+   "不证明：Storage 对象字节（mohen-private-originals）可还原；对象字节不在数据库 dump 内。",
+   "不证明：生产库可原地恢复或可用于灾难切换；生产恢复仍须 Owner 授权。"
+  ]
+ },
+ "production_migration": {
+  "file": "supabase/migrations/20261224120000_stc06_batch12_studio_personal_connection.sql",
+  "ledger_top": "20261224120000_stc06_batch12_studio_personal_connection",
+  "ledger_rows": 65,
+  "applied_before_deploy": true
+ },
+ "limitations": [
+  "生产权利基线：studio.asset_revisions.rights_by_action.retain 全库分布为 unknown 15 / null 2（无 allowed）。因此生产 Copy 正向路径（创建个人副本、副本列表读取、副本软删除、副本纳入导出 ZIP/删除清理）在真实数据下按 fail-closed 返回 403 SOURCE_RIGHTS_NOT_ALLOWED；未创建副本、未改动任何来源权利。Copy 正向、修订变更/所有权撤权后的 typed_ref_state=SOURCE_REVISION_CHANGED/SOURCE_NOT_VISIBLE、副本软删除 CAS 与导出 ZIP 包含 personal_copies/copies.json 等仅在隔离库 mohen_dev_test 15/15 验证（见 isolated_verify）。生产已证：Reference 正向（UI 201 + API 幂等）、Copy 403 拒绝、旧修订 409 SOURCE_REVISION_CHANGED、跨 Owner/缺失/类型不符 404 SOURCE_NOT_VISIBLE、副本列表空、导出/删除只读预览覆盖 personal_copies（计数 0）。",
+  "生产 Reference 重复新建：同一 Principal 对同一 source_type/source_id/source_revision 已存在活动 BOOKMARK 时，沿用既有 personal_saves 活动关系唯一索引 saves_relation_key，返回 409 VERSION_CONFLICT（不静默重复、不覆盖）；同幂等键同请求体回放 200 replayed=true 返回同一行；同幂等键不同请求体 409 IDEMPOTENCY_KEY_REUSED。UI 引用仅保存精确 TypedRef@Revision 与标题摘要，未复制正文（响应无 copy 字段，personal_copies 行数 0）。",
+  "仅使用 QA 测试账户与测试主体（Owner 2026-12-09 授权）；peer 账户仅用于跨 Owner 拒绝（404 SOURCE_NOT_VISIBLE / RESOURCE_NOT_FOUND）。未执行真实用户导出或删除（PD-02/PD-08 仅只读 preview）。探针创建的 2 条 personal_saves 引用夹具已通过 API 软删除（status=REMOVED、row_version=2、deleted_at 非空），写回执 personal.write_receipts 按审计设计保留（新增 2 条 studio-refs REFERENCE 回执）；QA 活跃收藏回到基线 1，Studio 源快照（asset_heads/asset_revisions 含 rights/payload）前后完全一致。",
+  "探针运行期生产页面背景既有接口出现瞬时 401/404（Studio 恢复流程 /api/studio/research-read、/api/studio/research-tasks/<id>/source-selection；个人页首轮 /api/personal/preferences），页面自身重试后成功；均为既有页面读取，不属于 Batch-12 新增端点，亦未影响本卡断言。Supabase session 模式池化器客户端上限 15 与 serverless 实例并发叠加时偶发 503，探针按真实响应重试并如实记录；非 Batch-12 逻辑。",
+  "Export ZIP 正向（personal_copies/copies.json，policy INDEPENDENT_PERSONAL_COPY，manifest.sourceRevisions referencedBy 含 copies；软删除副本被排除）与删除 PERSONAL_SPACE（deleted.copies 计数、仅删 QA 副本而 peer 副本保留、Studio 源对象不变）仅在隔离库验证；生产仅只读预览：exports/preview 列出 personal_copies 类别（itemCount=0、含 uploads_and_copies 说明），deletions/preview PERSONAL_SPACE estimatedDeletions.copies=0/willProcess.personalObjects.copies=0。",
+  "迁移与备份限制回指 Batch-02/03；本卡无新 Mapping。生产迁移 20261224120000 在部署与探针前应用，部署前备份还原演练 BACKUP_RESTORE_DRILL_PASS（tables 153, mismatched 0, missing 0, extra 0, catalog_diff 0）。"
+ ]
+}
