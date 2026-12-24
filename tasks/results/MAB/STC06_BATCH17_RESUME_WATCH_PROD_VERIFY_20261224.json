@@ -1,0 +1,554 @@
+{
+  "schema": "mohen.stc06.batch17-prod-verify.v1",
+  "card": "Batch-17",
+  "app_source_note": "应用代码与 Batch-13 部署源提交 50748803 完全一致（50748803..HEAD 仅文档/证据变更）；本回执记录实际线上 production 部署与提交。",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "started_at": "2026-12-24T04:25:47.414Z",
+  "deployment": {
+    "id": "dpl_CaVft8Gbnf9fqknu8AEAGEMhzmk5",
+    "url": "mohen-agent-2-0-o6x42otlr-napoles1.vercel.app",
+    "commit": "50748803dbedd5462f5b6dadcb0a94867436c9cf",
+    "state": "READY"
+  },
+  "scopes": {
+    "progress": "b17p_my126p3p",
+    "watch_resume": "b17w_my126p3p",
+    "peer": "b17x_my126p3p"
+  },
+  "checks": {
+    "O0 当前生产部署可查且 READY": {
+      "ok": true,
+      "detail": {
+        "id": "dpl_CaVft8Gbnf9fqknu8AEAGEMhzmk5",
+        "url": "mohen-agent-2-0-o6x42otlr-napoles1.vercel.app",
+        "commit": "50748803dbedd5462f5b6dadcb0a94867436c9cf",
+        "state": "READY"
+      }
+    },
+    "O0b 目标作品与精确修订当前在 WATCH 合格目录内": {
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    "O1 来源 display 权利基线无缺口且可逆测试前置就绪": {
+      "ok": true,
+      "detail": {
+        "srcId": "ecb7b3a3-1cb3-44f2-9530-f2243ad75c86"
+      }
+    },
+    "O2 匿名读取/写入观看进度与个人 Resume 一律 401": {
+      "ok": true,
+      "detail": {
+        "anonW": 401,
+        "anonResume": 401,
+        "anonPost": 401
+      }
+    },
+    "O3 QA 与 peer 两个独立账号登录成功": {
+      "ok": true,
+      "detail": {
+        "qa": 200,
+        "peer": 200
+      }
+    },
+    "A1 新专用作用域读取为空（不恢复旧行/他人行）且 Cache-Control no-store": {
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+          "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+          "playhead": null,
+          "chapter_ref": null,
+          "playhead_unit": null,
+          "device_scope": "b17p_my126p3p",
+          "row_version": null,
+          "session_state": null,
+          "ended_at": null,
+          "completion_state": null,
+          "exit_reason": null,
+          "updated_at": null
+        },
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    "A2 客户端夹带 owner_user_id 被拒绝（403 PRINCIPAL_MISMATCH）": {
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "body": {
+          "ok": false,
+          "reason": "PRINCIPAL_MISMATCH"
+        }
+      }
+    },
+    "A3 非当前合格精确修订读写均 404 not_published（切版不串修订）": {
+      "ok": true,
+      "detail": {
+        "save": 404,
+        "get": 404
+      }
+    },
+    "A4 显式新建 ACTIVE 进度成功": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 0,
+        "chapter_ref": "0",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "b17p_my126p3p",
+        "row_version": 1,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-24 04:26:20.529324+00"
+      }
+    },
+    "A5 同人同版切章推进到第 3 章（playhead=2, row_version=2）": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "action": "SAVE_POSITION",
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": 2,
+        "chapter_ref": "2",
+        "playhead_unit": "CHAPTER_INDEX",
+        "device_scope": "b17p_my126p3p",
+        "row_version": 2,
+        "session_state": "ACTIVE",
+        "ended_at": null,
+        "completion_state": "NOT_MARKED",
+        "exit_reason": null,
+        "already_ended": false,
+        "replayed": false,
+        "updated_at": "2026-12-24 04:26:24.660341+00"
+      }
+    },
+    "A6 并发 CAS：4 个同 expected_version=2 写入恰 1 个 200、3 个 409 VERSION_CONFLICT，胜出版本落库": {
+      "ok": true,
+      "detail": {
+        "statuses": [
+          200,
+          409,
+          409,
+          409
+        ],
+        "winnerPlayhead": 3,
+        "readBackPlayhead": 3
+      }
+    },
+    "A7 过期 CAS 409 VERSION_CONFLICT；幂等键异摘要 409 IDEMPOTENCY_KEY_REUSED；同键回放 200 且不含 playhead/chapter_ref 不改进度": {
+      "ok": true,
+      "detail": {
+        "stale": [
+          409,
+          "VERSION_CONFLICT"
+        ],
+        "reuse": [
+          409,
+          "IDEMPOTENCY_KEY_REUSED"
+        ],
+        "replay": [
+          200,
+          true,
+          null
+        ],
+        "afterRowVersion": 3
+      }
+    },
+    "A8 MARK_COMPLETE 拒绝（400 ACTION_NOT_ALLOWED）；保存末章也不自动标完成（completion_state=NOT_MARKED）": {
+      "ok": true,
+      "detail": {
+        "markComplete": [
+          400,
+          "ACTION_NOT_ALLOWED"
+        ],
+        "lastChapter": [
+          200,
+          "NOT_MARKED",
+          4
+        ]
+      }
+    },
+    "A9 END_SESSION 参数强制校验 + 原子结束 + 回放幂等 + ENDED 不被普通保存复活": {
+      "ok": true,
+      "detail": {
+        "endNoVer": [
+          400,
+          "VERSION_REQUIRED"
+        ],
+        "endNoKey": [
+          400,
+          "IDEMPOTENCY_KEY_REQUIRED"
+        ],
+        "end1": [
+          200,
+          "ENDED",
+          5
+        ],
+        "endReplay": [
+          200,
+          true
+        ],
+        "endRepeatNewKey": [
+          200,
+          true
+        ],
+        "saveOnEndedNoVer": [
+          409,
+          "SESSION_ENDED"
+        ],
+        "stillEnded": "ENDED"
+      }
+    },
+    "A10 用户显式继续（expected_version=0）新建 ACTIVE 行而不复活旧 ENDED 行；收尾再次结束不留 ACTIVE 探针": {
+      "ok": true,
+      "detail": {
+        "cont": [
+          200,
+          "ACTIVE"
+        ],
+        "rowsAfterCont": [
+          {
+            "session_state": "ACTIVE",
+            "n": 1
+          },
+          {
+            "session_state": "ENDED",
+            "n": 1
+          }
+        ],
+        "distinctRow": true,
+        "endAgain": 200,
+        "activeAfterEndAgain": [
+          {
+            "n": 0
+          }
+        ]
+      }
+    },
+    "A11 跨账号隔离：peer 读取 QA 用过的 device_scope 返回空（owner_user_id 严格本人）": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "playhead": null,
+        "chapter_ref": null,
+        "playhead_unit": null,
+        "device_scope": "b17p_my126p3p",
+        "row_version": null,
+        "session_state": null,
+        "ended_at": null,
+        "completion_state": null,
+        "exit_reason": null,
+        "updated_at": null
+      }
+    },
+    "B1 WAT-010 慢响应复验：延迟 3.5s 恢复响应返回前用户已手动切到第 4 章，迟到响应不覆盖并如实提示": {
+      "ok": true,
+      "detail": {
+        "countBeforeLate": "04 / 04",
+        "countAfterLate": "04 / 04",
+        "delayedGetCount": 1,
+        "noticeMatch": true
+      }
+    },
+    "B2 对照组：无手动选择时迟到 2s 的恢复响应正常恢复第 3 章并提示": {
+      "ok": true,
+      "detail": {
+        "restoredCount": "03 / 04"
+      }
+    },
+    "B3 UI 测试未改动 QA default 作用域真实进度（row_version/playhead/session_state 与基线一致）": {
+      "ok": true,
+      "detail": {
+        "before": {
+          "playhead": 2,
+          "row_version": 2,
+          "session_state": "ACTIVE"
+        },
+        "after": {
+          "playhead": 2,
+          "row_version": 2,
+          "session_state": "ACTIVE"
+        }
+      }
+    },
+    "C1 JOURNEY 测试旅程创建成功（DRAFT 版本可读）": {
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "jVer": 1
+      }
+    },
+    "C2 非站内/协议相对返回锚点拒绝（422 RETURN_ANCHOR_INVALID）": {
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "body": {
+          "ok": false,
+          "reason": "RETURN_ANCHOR_INVALID",
+          "reason_code": "RETURN_ANCHOR_INVALID",
+          "retryable": false
+        }
+      }
+    },
+    "C3 JOURNEY Resume 创建成功且 checkpoint_ref 仅含 journey_id/journey_revision（无 journey_state 复制）": {
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "itemKeys": [
+          "journey_id",
+          "journey_revision"
+        ]
+      }
+    },
+    "C4 JOURNEY Resume 首次恢复 READY：重核主体与 Revision，返回 adapter=JOURNEY 与返回锚点，不泄露 journey_state": {
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "bodyStatus": "READY",
+        "ctx": {
+          "source_surface": "JOURNEY",
+          "source_type": "journey",
+          "source_id": "5c468a0d-5309-439d-ae43-a7e5e7efc85e",
+          "source_revision": "1",
+          "checkpoint_ref": {
+            "journey_id": "5c468a0d-5309-439d-ae43-a7e5e7efc85e",
+            "journey_revision": 1
+          },
+          "focus_ref": null,
+          "recovery_summary": "Batch-17 Journey 恢复验证",
+          "next_step": "回到旅程",
+          "adapter": "JOURNEY"
+        }
+      }
+    },
+    "C5 JOURNEY 源版本推进后恢复阻断（BLOCKED SOURCE_REVISION_INVALID）且不置 SOURCE_INVALID，保留返回锚点": {
+      "ok": true,
+      "detail": {
+        "jPatch": 200,
+        "recover": [
+          200,
+          "BLOCKED",
+          "SOURCE_REVISION_INVALID"
+        ],
+        "itemStatus": "ACTIVE"
+      }
+    },
+    "C6 跨 Owner 隔离：peer 对 QA Resume 读/恢复/改/删均 404 或不可见，列表不含 QA 项与 QA 专属 scope 进度": {
+      "ok": true,
+      "detail": {
+        "get": 404,
+        "recover": 404,
+        "patch": 404,
+        "del": 404,
+        "inPeerList": false,
+        "peerSeesQaWatch": false
+      }
+    },
+    "C7 源 Journey 被删除后恢复返回 BLOCKED CHECKPOINT_INVALID 并将索引置 SOURCE_INVALID，后续恢复不静默复活": {
+      "ok": true,
+      "detail": {
+        "create": 201,
+        "jDel": 200,
+        "b1": [
+          "BLOCKED",
+          "CHECKPOINT_INVALID"
+        ],
+        "itemStatus": "SOURCE_INVALID",
+        "b2": [
+          "BLOCKED",
+          "RECOVERY_BLOCKED"
+        ]
+      }
+    },
+    "D1 WATCH 来源发现（经正式服务）列出 ACTIVE 探针进度及其精确行版本": {
+      "ok": true,
+      "detail": {
+        "saveStatus": 200,
+        "wVer": 1,
+        "found": true
+      }
+    },
+    "D2 WATCH Checkpoint 引用夹带 playhead 被拒绝（422 CHECKPOINT_INVALID，不复制播放进度）": {
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "body": {
+          "ok": false,
+          "reason": "CHECKPOINT_INVALID",
+          "reason_code": "CHECKPOINT_INVALID",
+          "retryable": false
+        }
+      }
+    },
+    "D3 WATCH Resume 正向恢复 READY（无 playhead 泄漏）+ 进度版本推进后 BLOCKED SOURCE_REVISION_INVALID": {
+      "ok": true,
+      "detail": {
+        "create": 201,
+        "ready": "READY",
+        "stale": [
+          "BLOCKED",
+          "SOURCE_REVISION_INVALID"
+        ],
+        "wVer2": 2
+      }
+    },
+    "D4 来源 display 权利收紧（可逆、未撤回未改指针）→ WATCH 拒读 404 + 来源列表拒列 + Resume 恢复 BLOCKED 并持久置 SOURCE_INVALID；权利恢复后哈希还原但旧失效索引不复活": {
+      "ok": true,
+      "detail": {
+        "watchDuringRevoke": 404,
+        "wsDuringRevoke": false,
+        "revokeRecover": [
+          "BLOCKED",
+          "SOURCE_REVISION_INVALID"
+        ],
+        "itemStatus": "SOURCE_INVALID",
+        "afterRestore": "BLOCKED",
+        "rightsHashMatch": true
+      }
+    },
+    "D5a 去重边界：重提与 SOURCE_INVALID 索引完全相同的 checkpoint_ref 返回去重回放且不复活旧失效索引": {
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "replayed": true,
+        "sameId": true,
+        "recover": "BLOCKED"
+      }
+    },
+    "D5b 权利恢复且进度推进到新版本后新绑定可 READY（replayed:false 新索引）；显式 END_SESSION 后来源列表排除 ENDED 且基于 ENDED 行版本的 Resume 创建被拒": {
+      "ok": true,
+      "detail": {
+        "wAdvance3": 200,
+        "rw3": [
+          201,
+          false,
+          true
+        ],
+        "rw3Ready": "READY",
+        "wEnd": "ENDED",
+        "endedInSources": false,
+        "endedAsResume": [
+          422,
+          "CHECKPOINT_INVALID"
+        ]
+      }
+    },
+    "E1 EXP 与 STUDIO Resume 创建均拒绝 409 SOURCE_NOT_READY": {
+      "ok": true,
+      "detail": {
+        "exp": [
+          409,
+          "SOURCE_NOT_READY"
+        ],
+        "studio": [
+          409,
+          "SOURCE_NOT_READY"
+        ]
+      }
+    },
+    "E2 存量 EXP / STUDIO 行（绕过创建直插 DB）经正式 recover 仍 BLOCKED SOURCE_NOT_READY（不把旧行/通用恢复权当检查点）": {
+      "ok": true,
+      "detail": {
+        "legacyExp": {
+          "id": "e03fbccc-f8c9-42b6-8a8c-65a2bd728b12",
+          "status": 200,
+          "bodyStatus": "BLOCKED",
+          "reason": "SOURCE_NOT_READY"
+        },
+        "legacyStudio": {
+          "id": "f48ca6d1-777c-4721-be0b-bc9ddd377a16",
+          "status": 200,
+          "bodyStatus": "BLOCKED",
+          "reason": "SOURCE_NOT_READY"
+        }
+      }
+    },
+    "E3 Studio 通用恢复路由 ownerOnly：匿名 401、peer 对他人真实任务或随机 UUID 均 403 forbidden（不跨 Owner 恢复）": {
+      "ok": true,
+      "detail": {
+        "anon": 401,
+        "peerRandom": [
+          403,
+          "forbidden"
+        ],
+        "peerReal": [
+          403,
+          "forbidden"
+        ]
+      }
+    },
+    "F1 UI 明示来源适配器状态：JOURNEY/WATCH 已启用，EXP/STUDIO 明示「来源暂不可恢复」与筛选「未就绪」": {
+      "ok": true,
+      "detail": {
+        "sourceSectionSnippet": "来源适配器状态\n\n只有已由源码与隔离测试证明具备 Checkpoint 读取/恢复服务的来源才启用\n\nP-03 · 真实服务\n个人旅程 · 已启用个人旅程来源已启用：恢复前重查主体与精确 Revision。\n探索 EXP · 来源暂不可恢复探索正式 Session/Checkpoint 服务未通过；来源暂不可恢复。\n观看 WATCH · 已启用观看来源已启用：恢复前经 WATCH 正式 Checkpoint 服务重核本人、精确作品修订、设备作用域与当前发布资格；不直连 watch_sessions。\n创作 Studio · 来源暂不可恢复M5 Checkpoint/TaskReceipt 尚不可授权解析；来源暂不可恢复。\n\n当前筛选：全部。全部来源（未就绪来源的条目恢复时会被阻断）。"
+      }
+    },
+    "F2 UI 表单真实建立 JOURNEY Resume 并点击恢复 → READY，且显示合法返回锚点链接（指向 /personal）": {
+      "ok": true,
+      "detail": {
+        "targetJOptFound": true,
+        "createStatus": 201,
+        "uiRecoverStatus": "READY",
+        "uiReadyShown": true,
+        "uiAnchorHref": "/personal?region=journey&journey=5c468a0d-5309-439d-ae43-a7e5e7efc85e"
+      }
+    },
+    "G1 PER-025 范围核证：Resume 创建拒绝夹带 origin_snapshot 等非白名单字段（TYPED_REF_INVALID）": {
+      "ok": true,
+      "detail": {
+        "status": 422,
+        "body": {
+          "ok": false,
+          "reason": "TYPED_REF_INVALID",
+          "reason_code": "TYPED_REF_INVALID",
+          "retryable": false
+        }
+      }
+    },
+    "Z1 清理与全局不变量：无残留 ACTIVE 探针进度、测试 Resume 全部软删移出列表、权利哈希还原、发布指针与撤回计数零变化": {
+      "ok": true,
+      "detail": {
+        "activeProbeWatchScopes": [],
+        "pointersUnchanged": true,
+        "pointerWUnchanged": true,
+        "withdrawalsUnchanged": true,
+        "rightsHashRestored": true,
+        "createdResumeCount": 8,
+        "activeResumeLeftInList": 0
+      }
+    }
+  },
+  "cleanup": {
+    "activeProbeWatchScopes": [],
+    "pointersUnchanged": true,
+    "pointerWUnchanged": true,
+    "withdrawalsUnchanged": true,
+    "rightsHashRestored": true,
+    "createdResumeCount": 8,
+    "activeResumeLeftInList": 0
+  },
+  "summary": {
+    "qa_default_baseline": {
+      "playhead": 2,
+      "row_version": 2,
+      "session_state": "ACTIVE"
+    },
+    "passed": 39,
+    "total": 39
+  },
+  "verdict": true,
+  "finished_at": "2026-12-24T04:33:04.535Z"
+}
