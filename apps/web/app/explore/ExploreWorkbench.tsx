@@ -712,32 +712,6 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
         pathControls={<span className="explore__path-note">Live 会话与路径持久化未获授权（H-12/H-13）</span>}
         narrative={
           <>
-            {(origin.objectRef || (origin.sourceRefs && origin.sourceRefs.length > 0) || (origin.evidenceRefs && origin.evidenceRefs.length > 0) || origin.chapter != null) && (
-              <section
-                className="explore__origin-refs"
-                aria-label="入口交入引用"
-                data-object-mode="LIVE"
-                data-entry-object={origin.objectRef?.id ?? ""}
-              >
-                <p className="explore__section-title">入口交入引用（LIVE · 未作为已核验焦点）</p>
-                {origin.objectRef && (
-                  <p className="explore__note">
-                    对象引用：{origin.objectRef.type}:{origin.objectRef.id} @ {origin.objectRef.revision ?? "未指定修订"}
-                  </p>
-                )}
-                {origin.chapter != null && <p className="explore__note">交入章节：{origin.chapter}</p>}
-                {origin.sourceRefs && origin.sourceRefs.length > 0 && (
-                  <p className="explore__note">来源引用：{origin.sourceRefs.join("、")}</p>
-                )}
-                {origin.evidenceRefs && origin.evidenceRefs.length > 0 && (
-                  <p className="explore__note">证据引用：{origin.evidenceRefs.join("、")}</p>
-                )}
-                <p className="explore__note">
-                  URL 引用不是权限凭证；Live 下未经资格/Revision/来源重核通过前不绑定为当前焦点、不推导 WATCH 作品入口，
-                  对象详情 423 与 H-12 会话持久化 HOLD 保持不变。
-                </p>
-              </section>
-            )}
             <section className="explore__session-meta" aria-label="探索会话元数据">
               <p className="explore__section-title">
                 会话元数据 · GET /api/explore/sessions{origin.sessionId ? `/${origin.sessionId}` : "（未传入 session_id）"}
@@ -870,6 +844,32 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
                 {origin.perspectiveLabel ? <>来自首页「{origin.perspectiveLabel}」视角</> : <>来自首页发现舞台</>}
                 {origin.cardId ? <> · 对象 {origin.cardId}</> : null}
               </div>
+            )}
+            {(origin.objectRef || (origin.sourceRefs && origin.sourceRefs.length > 0) || (origin.evidenceRefs && origin.evidenceRefs.length > 0) || origin.chapter != null) && (
+              <section
+                className="explore__origin-refs"
+                aria-label="入口交入引用"
+                data-object-mode="LIVE"
+                data-entry-object={origin.objectRef?.id ?? ""}
+              >
+                <p className="explore__section-title">入口交入引用（LIVE · 未作为已核验焦点）</p>
+                {origin.objectRef && (
+                  <p className="explore__note">
+                    对象引用：{origin.objectRef.type}:{origin.objectRef.id} @ {origin.objectRef.revision ?? "未指定修订"}
+                  </p>
+                )}
+                {origin.chapter != null && <p className="explore__note">交入章节：{origin.chapter}</p>}
+                {origin.sourceRefs && origin.sourceRefs.length > 0 && (
+                  <p className="explore__note">来源引用：{origin.sourceRefs.join("、")}</p>
+                )}
+                {origin.evidenceRefs && origin.evidenceRefs.length > 0 && (
+                  <p className="explore__note">证据引用：{origin.evidenceRefs.join("、")}</p>
+                )}
+                <p className="explore__note">
+                  URL 引用不是权限凭证；Live 下未经资格/Revision/来源重核通过前不绑定为当前焦点、不推导 WATCH 作品入口，
+                  对象详情 423 与 H-12 会话持久化 HOLD 保持不变。
+                </p>
+              </section>
             )}
             <p className="r4-exp-caption__note">
               真实只读检索 · 只呈现知识库中通过 G5 资格校验的已发布材料；未命中的部分如实留白，不用演示样例或未验证内容充数。
