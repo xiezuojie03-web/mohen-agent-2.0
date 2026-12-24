@@ -94,7 +94,7 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  expect(brief).toMatchObject({asset_id:briefRef.asset_id,revision_id:briefRef.revision_id,revision_no:1,
   origin_task_id:task,epistemic_class:'editorial',content_state:'WORKING',access_state:'RESTRICTED',
   freshness_state:'UNKNOWN_DEPENDENCY'});
- expect(brief.payload).toMatchObject({schema:'mohen.studio-research-brief.v1',question:prompt,
+ expect(brief.payload).toMatchObject({schema:'mohen.studio-research-brief.v2',question:prompt,
   topic:'generic',purpose:'research_and_creation',audience:null,audience_state:'not_specified'});
  expect(brief.origin_task_snapshot).toMatchObject({task_id:task,owner_user_id:expect.any(String),
   project_id:project.project_id,prompt,topic:'generic'});
@@ -122,7 +122,8 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  expect(replayBody.brief_asset_ref).toEqual(briefRef);expect(replayBody.production).toBeNull();
  const replayAssets=await owner.get('/api/studio/assets',{params:{project_id:project.project_id}});
  expect((await replayAssets.json()).assets.filter((a:{asset_kind:string})=>a.asset_kind==='research_brief')).toHaveLength(1);
- const conflict=await owner.post('/api/studio/research-tasks',{data:{...requestBody,prompt:prompt+' changed'}});
+ // 结构化 Brief v2 下服务端以 brief（而非顶层 prompt）计算 requestHash，冲突变更必须改 brief.question。
+ const conflict=await owner.post('/api/studio/research-tasks',{data:{...requestBody,brief:{...requestBody.brief,question:prompt+' changed'}}});
  expect(conflict.status()).toBe(409);expect((await conflict.json()).reason).toBe('STUDIO_RESEARCH_TASK_IDEMPOTENCY_CONFLICT');
  expect((await owner.post('/api/studio/research-tasks',{data:{...requestBody,project_id:undefined}})).status()).toBe(400);
  expect((await owner.post('/api/studio/research-tasks',{data:{...requestBody,idempotency_key:undefined}})).status()).toBe(400);
