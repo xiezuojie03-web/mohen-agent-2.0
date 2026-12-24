@@ -1,0 +1,242 @@
+{
+  "schema": "mohen.stc06.batch18-prod-verify.v1",
+  "card": "Batch-18",
+  "deployment": "dpl_KsNR3fed3PzQHjdAJV3vaXhkpVpq",
+  "deployment_url": "https://mohen-agent-2-0-9gtefw1vl-napoles1.vercel.app",
+  "source_commit": "5dc0654e0fe434810cd28a53081ef1dc16c0e74f",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "started_at": "2026-12-24T05:05:18.652Z",
+  "checks": {
+    "L0_api_423_and_anon_401_boundary_kept": {
+      "ok": true,
+      "detail": {
+        "detail": {
+          "status": 423,
+          "body": {
+            "ok": false,
+            "reason": "qualified_projection_required"
+          }
+        },
+        "anonSearch": {
+          "status": 401
+        }
+      }
+    },
+    "L1_live_c01_refs_preserved_mode_honest_no_423_calls": {
+      "ok": true,
+      "detail": {
+        "l1": {
+          "mode": "LIVE",
+          "entryObject": "demo:entity/wanan-bridge",
+          "refsText": "入口交入引用（LIVE · 未作为已核验焦点）对象引用：entity:demo:entity/wanan-bridge @ demo:revision/1来源引用：src-a证据引用：ev-a、ev-bURL 引用不是权限凭证；Live 下未经资格/Revision/来源重核通过前不绑定为当前焦点、不推导 WATCH 作品入口， 对象详情 423 与 H-12 会话持久化 HOLD 保持不变。",
+          "originCount": 1,
+          "originText": "来自首页「江河与城市」视角 · 对象 demo:home/vase",
+          "backHref": "/?return=water-city&card=demo%3Ahome%2Fvase&focus=demo%3Ahome%2Fvase&phase=0.4200&question=%E4%B8%87%E5%AE%89%E6%A1%A5",
+          "ownerKeyLeak": false
+        },
+        "detailFetches": [],
+        "searchFetches": [
+          "/api/explore/search?q=%E4%B8%87%E5%AE%89%E6%A1%A5"
+        ],
+        "spatialFetches": [
+          "/api/explore/spatial?topic=home-water-city"
+        ],
+        "expNonGet": []
+      }
+    },
+    "L2_live_c01_return_anchor_restores_perspective_degrades_card": {
+      "ok": true,
+      "detail": {
+        "url": "https://mohen-agent-2-0.vercel.app/?return=water-city&card=demo%3Ahome%2Fvase&focus=demo%3Ahome%2Fvase&phase=0.4200&question=%E4%B8%87%E5%AE%89%E6%A1%A5",
+        "activePerspective": "江河与城市",
+        "stageCount": 1,
+        "fakeCardOverlay": false
+      }
+    },
+    "L3a_live_from_watch_safe_return_preserves_work_revision_chapter": {
+      "ok": true,
+      "detail": {
+        "l3BackHref": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&chapter=2",
+        "landed": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&chapter=2"
+      }
+    },
+    "L3b_live_from_watch_rejects_external_backslash_oversize_wrong_surface": {
+      "ok": true,
+      "detail": [
+        {
+          "bad": "https://evil.example/watch",
+          "backCount": 0,
+          "evilLinks": 0
+        },
+        {
+          "bad": "//evil.example/watch",
+          "backCount": 0,
+          "evilLinks": 0
+        },
+        {
+          "bad": "/\\evil.example",
+          "backCount": 0,
+          "evilLinks": 0
+        },
+        {
+          "bad": "/studio?x=1",
+          "backCount": 0,
+          "evilLinks": 0
+        },
+        {
+          "bad": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "backCount": 0,
+          "evilLinks": 0
+        }
+      ]
+    },
+    "C02_live_home_watch_home_inherited_chain_holds": {
+      "ok": true,
+      "detail": {
+        "wid": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "rid": "98030499-0a89-4176-b0a2-091b815543a8",
+        "c02BackHref": "/?return=roam-all&focus=published-work%3Ab7334ac0-aa67-46f3-ad09-763bfc17ed66%4098030499-0a89-4176-b0a2-091b815543a8&phase=0.0000",
+        "c02Home": {
+          "url": "https://mohen-agent-2-0.vercel.app/?return=roam-all&focus=published-work%3Ab7334ac0-aa67-46f3-ad09-763bfc17ed66%4098030499-0a89-4176-b0a2-091b815543a8&phase=0.0000",
+          "activeId": "discovery-card-published-work:b7334ac0-aa67-46f3-ad09-763bfc17ed66@98030499-0a89-4176-b0a2-091b815543a8",
+          "focusedWorkCard": "discovery-card-published-work:b7334ac0-aa67-46f3-ad09-763bfc17ed66@98030499-0a89-4176-b0a2-091b815543a8"
+        }
+      }
+    },
+    "H1_live_c07_c08_zero_entry_links": {
+      "ok": true,
+      "detail": {
+        "liveStudioLinks": {
+          "fromStudio": 0
+        },
+        "expStudioLinks": {
+          "studioExp": 0
+        }
+      }
+    },
+    "D1_home_click_to_exp_same_object_identity_mode_and_source": {
+      "ok": true,
+      "detail": {
+        "homeTitle": "巴黎近郊的一天",
+        "expHref": "/explore?from=home&return=roam-all&card=demo%3Ahome%2Fgrande&focus=demo%3Ahome%2Fgrande&object=demo%3Ahome-item%2Fgrande&objectType=entity&revision=demo%3Arevision%2F1&evidence=demo%3Aevidence%2Fgrande&source=grande&question=%E7%94%BB%E9%9D%A2%E4%B8%AD%E7%9A%84%E4%BA%BA%E7%89%A9%E3%80%81%E7%A9%BA%E9%97%B4%E5%92%8C%E7%94%9F%E6%B4%BB%E6%96%B9%E5%BC%8F%E5%8F%AF%E4%BB%A5%E6%8F%90%E5%87%BA%E5%93%AA%E4%BA%9B%E5%8E%86%E5%8F%B2%E9%97%AE%E9%A2%98%EF%BC%9F&phase=0.2930",
+        "d1": {
+          "h1": "巴黎近郊的一天",
+          "originMode": "DEMO",
+          "entryStatus": "ORIGIN_RESOLVED",
+          "returnHref": "/?return=roam-all&card=demo%3Ahome%2Fgrande&focus=demo%3Ahome%2Fgrande&phase=0.2930&question=%E7%94%BB%E9%9D%A2%E4%B8%AD%E7%9A%84%E4%BA%BA%E7%89%A9%E3%80%81%E7%A9%BA%E9%97%B4%E5%92%8C%E7%94%9F%E6%B4%BB%E6%96%B9%E5%BC%8F%E5%8F%AF%E4%BB%A5%E6%8F%90%E5%87%BA%E5%93%AA%E4%BA%9B%E5%8E%86%E5%8F%B2%E9%97%AE%E9%A2%98%EF%BC%9F",
+          "originText": "来自首页发现舞台 · 卡片 demo:home/grande · 轨道位置 0.293",
+          "storedOrigin": {
+            "dataMode": "DEMO",
+            "type": "entity",
+            "id": "demo:home-item/grande",
+            "revision": "demo:revision/1",
+            "sourceSurface": "home"
+          }
+        }
+      }
+    },
+    "D2_exp_return_home_restores_perspective_card_overlay_and_phase": {
+      "ok": true,
+      "detail": {
+        "d1Phase": "0.2930",
+        "d2": {
+          "url": "https://mohen-agent-2-0.vercel.app/?return=roam-all&card=demo%3Ahome%2Fgrande&focus=demo%3Ahome%2Fgrande&phase=0.2930&question=%E7%94%BB%E9%9D%A2%E4%B8%AD%E7%9A%84%E4%BA%BA%E7%89%A9%E3%80%81%E7%A9%BA%E9%97%B4%E5%92%8C%E7%94%9F%E6%B4%BB%E6%96%B9%E5%BC%8F%E5%8F%AF%E4%BB%A5%E6%8F%90%E5%87%BA%E5%93%AA%E4%BA%9B%E5%8E%86%E5%8F%B2%E9%97%AE%E9%A2%98%EF%BC%9F",
+          "overlayTitle": "巴黎近郊的一天",
+          "trackPhase": 0.293
+        },
+        "demoExploreApi": []
+      }
+    },
+    "D3_current_url_anchor_not_overwritten_by_stale_session_anchor": {
+      "ok": true,
+      "detail": {
+        "stalePhase": 0.293,
+        "newPhase": "0.5300",
+        "d3": {
+          "returnHref": "/?return=roam-all&card=demo%3Ahome%2Fgrande&focus=demo%3Ahome%2Fgrande&phase=0.5300",
+          "h1": "巴黎近郊的一天"
+        }
+      }
+    },
+    "D4a_stale_revision_rejected_without_hiding_in_old_focus_and_returns_to_card": {
+      "ok": true,
+      "detail": {
+        "d4a": {
+          "noteText": "演示模式 · 对象为模拟夹具，不代表正式知识结论或 G5 资格 · 交入对象不可用，未静默替换为其他对象（交入对象的修订与当前演示 Fixture 不一致（revision 失效）；请回到首页重新选择。）",
+          "h1": "没有可核验的当前对象",
+          "storedFocus": "demo:home-item/grande",
+          "backHref": "/?return=art-people&card=demo%3Ahome%2Fgrande&focus=demo%3Ahome%2Fgrande&phase=0.2718"
+        },
+        "d4aReturnTitle": "巴黎近郊的一天"
+      }
+    },
+    "D4b_wrong_evidence_rejected_honestly_with_safe_return_anchor": {
+      "ok": true,
+      "detail": {
+        "noteText": "演示模式 · 对象为模拟夹具，不代表正式知识结论或 G5 资格 · 交入对象不可用，未静默替换为其他对象（交入的证据引用与当前对象身份不一致；不静默替换证据。）",
+        "h1": "没有可核验的当前对象",
+        "backHref": "/?return=art-people&card=demo%3Ahome%2Fgrande&focus=demo%3Ahome%2Fgrande"
+      }
+    },
+    "D5_c03_exp_watch_exp_home_full_chain_closes": {
+      "ok": true,
+      "detail": {
+        "c03Href": "/watch?work=demo%3Awork%2Fjinze-bridges-chronicle&revision=demo%3Arevision%2F3&from=explore&return=%2Fexplore%3Ffrom%3Dhome%26return%3Dwater-city%26topic%3Dhome-water-city%26object%3Ddemo%253Aentity%252Fwanan-bridge%26objectType%3Dentity%26revision%3Ddemo%253Arevision%252F1%26phase%3D0.2222%26evidence%3Ddemo%253Aevidence%252Fwanan-bridge%26question%3D%25E4%25B8%2587%25E5%25AE%2589%25E6%25A1%25A5%25E4%25B8%258E%25E6%25B0%25B4%25E9%2581%2593&chapter=0",
+        "selfReturn": "/explore?from=home&return=water-city&topic=home-water-city&object=demo%3Aentity%2Fwanan-bridge&objectType=entity&revision=demo%3Arevision%2F1&phase=0.2222&evidence=demo%3Aevidence%2Fwanan-bridge&question=%E4%B8%87%E5%AE%89%E6%A1%A5%E4%B8%8E%E6%B0%B4%E9%81%93",
+        "watchBackHref": "/explore?from=home&return=water-city&topic=home-water-city&object=demo%3Aentity%2Fwanan-bridge&objectType=entity&revision=demo%3Arevision%2F1&phase=0.2222&evidence=demo%3Aevidence%2Fwanan-bridge&question=%E4%B8%87%E5%AE%89%E6%A1%A5%E4%B8%8E%E6%B0%B4%E9%81%93",
+        "d5exp2": {
+          "url": "https://mohen-agent-2-0.vercel.app/explore?from=home&return=water-city&topic=home-water-city&object=demo%3Aentity%2Fwanan-bridge&objectType=entity&revision=demo%3Arevision%2F1&phase=0.2222&evidence=demo%3Aevidence%2Fwanan-bridge&question=%E4%B8%87%E5%AE%89%E6%A1%A5%E4%B8%8E%E6%B0%B4%E9%81%93",
+          "h1": "万安桥",
+          "originText": "来自首页「江河与城市」视角 · 轨道位置 0.222",
+          "backHref": "/?return=water-city&phase=0.2222&question=%E4%B8%87%E5%AE%89%E6%A1%A5%E4%B8%8E%E6%B0%B4%E9%81%93"
+        },
+        "d5homeActive": "江河与城市"
+      }
+    },
+    "D6_watch_to_exp_demo_source_surface_honest_and_safe_return": {
+      "ok": true,
+      "detail": {
+        "sourceSurface": "watch",
+        "dataMode": "DEMO",
+        "backHref": "/watch?work=demo%3Awork%2Fjinze-bridges-chronicle&revision=demo%3Arevision%2F3&chapter=2",
+        "h1": "万安桥",
+        "studioLinks": 0,
+        "expectedReturn": "/watch?work=demo%3Awork%2Fjinze-bridges-chronicle&revision=demo%3Arevision%2F3&chapter=2"
+      }
+    },
+    "Z_zero_project_research_task_created_by_handoffs": {
+      "ok": true,
+      "detail": {
+        "beforeCounts": {
+          "studio.projects": 42,
+          "public.research_tasks": 73
+        },
+        "afterCounts": {
+          "studio.projects": 42,
+          "public.research_tasks": 73
+        }
+      }
+    }
+  },
+  "notes": {
+    "qa_login_status": 200,
+    "c02_first_pass_snapshot": {
+      "url": "https://mohen-agent-2-0.vercel.app/",
+      "section": "error",
+      "text": "已发布作品 · 实时资格审查公开作品仅展示当前通过发布与观看资格审查的作品，按发布时间倒序排列；作品在观看页每次进入都会重新核验资格。读取公开作品失败，请稍后重试。不会用演示样例或未验证作品替代。"
+    },
+    "c02_reloaded": true
+  },
+  "cleanup": {
+    "taskCountsBefore": {
+      "studio.projects": 42,
+      "public.research_tasks": 73
+    },
+    "taskCountsAfter": {
+      "studio.projects": 42,
+      "public.research_tasks": 73
+    }
+  },
+  "verdict": true,
+  "finished_at": "2026-12-24T05:07:07.712Z"
+}
