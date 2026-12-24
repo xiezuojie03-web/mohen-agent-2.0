@@ -57,9 +57,14 @@ test('parallel narration edits have one immutable revision winner and explicit v
  const winner=await responses[statuses.indexOf(200)].json();expect(winner.revision_no).toBe(2);
  const preview=await request.post(`/api/studio/works/${work}/preview`);
  expect((await preview.json()).preview.beats).toEqual([{title:'first',narration:'writer-'+statuses.indexOf(200),provenanceRefs:['synthetic-source']},{title:'second',narration:'saved second',provenanceRefs:['synthetic-source-2']}]);
- const submitted=await request.post(`/api/studio/works/${work}/submissions`,{data:{revision_id:winner.revision_id}});
- expect(submitted.status()).toBe(200);expect((await submitted.json()).revision_id).toBe(winner.revision_id);
- expect((await request.post(`/api/studio/works/${work}/submissions`,{data:{revision_id:winner.revision_id}})).status()).toBe(200);
+ // 正式链安全契约（REV-G1-01-01 + ensureStudioWorkQualification）：绑定 project 但无 director_source
+ // 的裸草稿不得走 legacy 投稿绕过，必须 409 失败关闭且不改变修订 draft 状态；CAS 与 beat-order 继续验证。
+ for(let attempt=0;attempt<2;attempt++){
+  const submitted=await request.post(`/api/studio/works/${work}/submissions`,{data:{revision_id:winner.revision_id}});
+  expect(submitted.status()).toBe(409);
+  const rejected=await submitted.json();
+  expect(rejected.ok).toBe(false);expect(rejected.reason).toBe('qualification_unavailable');expect(rejected.detail).toBe('director_source_required');
+ }
  expect((await request.post(`/api/studio/works/${work}/beat-order`,{data:{expected_revision_no:1,order:[1,0]}})).status()).toBe(409);
  const ordered=await request.post(`/api/studio/works/${work}/beat-order`,{data:{expected_revision_no:2,order:[1,0]}});
  expect(ordered.status()).toBe(200);expect((await ordered.json()).revision_no).toBe(3);

@@ -462,9 +462,9 @@ import { studioContentForWatch } from "./watch-studio-content";
 import { projectWatchPublicContent, projectWatchPublicStudioBeats } from "./watch-public-projection";
 export { studioContentForWatch };
 
-/** 读已发布作品（WATCH 消费）。同一张公开指针表同时承载 legacy 作品与
- * MHKA Studio 精确修订；Studio 行经 studio.work_revisions 连接，撤回即失效。 */
-export async function listPublished(): Promise<PublishedWork[]> {
+/** 内部读取已发布来源行：legacy 保留持久化原文 content，studio 完成 beats 结构映射；
+ * 不做公开字段裁剪，供逐请求资格原文校验使用（绝不直接作为公开响应返回）。 */
+async function queryPublishedSourceRows(): Promise<PublishedWork[]> {
   // Some development databases have the legacy publication tables but not the
   // Studio publication migration. A missing Studio-only relation/column must
   // not make the entire WATCH list 500; never treat it as a Gate PASS.
@@ -475,28 +475,39 @@ export async function listPublished(): Promise<PublishedWork[]> {
     if (!isAbsentStudioPublicationSchema(error)) throw error;
     rows = (await queryRows(LEGACY_PUBLISHED_WORKS_SQL)) as unknown as PublishedWork[];
   }
-  return rows.map((row) => {
-    const content = row.source_schema === "studio"
+  return rows.map((row) => ({
+    ...row,
+    content: row.source_schema === "studio"
       ? studioContentForWatch(row.content, row.studio_beats)
-      : row.content;
-    // 公开 WATCH 投影：服务端白名单剔除内部标识（read_unit/evidence/原件文件名/UUID 等），
-    // 匿名目录、详情、节目单、分享、相关、搜索共用同一份投影。
-    // REV-G3-01-02：顶层字段显式 allowlist（不展开 SQL 行），content 与 studio_beats 同样经白名单。
-    const projected: PublishedWork = {
-      work_id: row.work_id,
-      revision_id: row.revision_id,
-      title: row.title,
-      description: row.description ?? '',
-      revision_no: row.revision_no,
-      published_at: row.published_at,
-      content: projectWatchPublicContent(content),
-      source_schema: row.source_schema ?? 'publication',
-    };
-    if (typeof row.studio_beats === 'string' && row.studio_beats.length > 0) {
-      projected.studio_beats = projectWatchPublicStudioBeats(row.studio_beats);
-    }
-    return projected;
-  });
+      : row.content,
+  }));
+}
+
+/** 公开 WATCH 输出投影：服务端白名单剔除内部标识（read_unit/evidence/原件文件名/UUID 等），
+ * 匿名目录、详情、节目单、分享、相关、搜索共用同一份投影。
+ * REV-G3-01-02：顶层字段显式 allowlist（不展开 SQL 行），content 与 studio_beats 同样经白名单。 */
+function toPublicWatchWork(row: PublishedWork): PublishedWork {
+  const content = row.content;
+  const projected: PublishedWork = {
+    work_id: row.work_id,
+    revision_id: row.revision_id,
+    title: row.title,
+    description: row.description ?? '',
+    revision_no: row.revision_no,
+    published_at: row.published_at,
+    content: projectWatchPublicContent(content),
+    source_schema: row.source_schema ?? 'publication',
+  };
+  if (typeof row.studio_beats === 'string' && row.studio_beats.length > 0) {
+    projected.studio_beats = projectWatchPublicStudioBeats(row.studio_beats);
+  }
+  return projected;
+}
+
+/** 读已发布作品（WATCH 消费）。同一张公开指针表同时承载 legacy 作品与
+ * MHKA Studio 精确修订；Studio 行经 studio.work_revisions 连接，撤回即失效。 */
+export async function listPublished(): Promise<PublishedWork[]> {
+  return (await queryPublishedSourceRows()).map(toPublicWatchWork);
 }
 
 /**
@@ -512,7 +523,9 @@ export async function listPublished(): Promise<PublishedWork[]> {
  * `publication.work_revisions`, so it can never qualify a Studio revision.
  */
 export async function listWatchEligible(): Promise<PublishedWork[]> {
-  const published = await listPublished();
+  // 资格校验必须基于持久化完整原文（G5 绑定 r.content 原文 JSONB 与完整内容 sha256），
+  // 不能用公开裁剪投影后的 content 去比对原文哈希；校验通过后再对返回体做公开投影脱敏。
+  const published = await queryPublishedSourceRows();
   const allowed: PublishedWork[] = [];
   // 体验发布层已于 2026-12-10 废止（Owner：不做假的发布，一切按真的来）。
   // 只走「逐件当前资格审查」，不存在任何旁路开关。
@@ -523,13 +536,13 @@ export async function listWatchEligible(): Promise<PublishedWork[]> {
     try {
       if (work.source_schema === "studio") {
         const rows = await queryRows(STUDIO_REVISION_WATCHABLE_SQL, { wid: work.work_id, rid: work.revision_id });
-        if (rows.length === 1) allowed.push(work);
+        if (rows.length === 1) allowed.push(toPublicWatchWork(work));
         continue;
       }
       const check = await requireCurrentWorkConsumerQualification(
         work.work_id, work.revision_id, "watch", content
       );
-      if (check.ok) allowed.push(work);
+      if (check.ok) allowed.push(toPublicWatchWork(work));
     } catch {
       // Unknown current qualification is a refusal, not eligibility.
     }

@@ -68,7 +68,9 @@ test('ST-01 creates one project-bound immutable brief before research; HOLD and 
  expect(response.status()).toBe(200);expect(body.status).toBe('hold');expect(body.hold_reason).toBe('research_prerequisites');
  expect(body.decision).toBeNull();expect(body.production).toBeNull();expect(body.replayed).toBe(false);
  expect(body.missing_requirements).toEqual(['REAL_PROVIDER_UNAVAILABLE']);
- expect(requestBody).toMatchObject({prompt,project_id:project.project_id});
+ // Batch-05 WP-G1-03 结构化 Brief v2 契约：客户端提交 brief 对象（question 为用户原委托），不再发顶层 prompt 字符串。
+ expect(requestBody).toMatchObject({project_id:project.project_id});
+ expect(requestBody.brief?.question).toBe(prompt);
  expect(requestBody.idempotency_key).toMatch(/^[a-f0-9-]{36}$/);
  // 定位器跟当前真实界面：提交委托后 UI 进入 stage 1 研究面板并显示 HOLD 状态
  // （旧 stage 0 回执文案「委托已保存，研究暂停，尚未完成。」已被产品行为替换）。

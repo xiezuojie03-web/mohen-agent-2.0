@@ -97,6 +97,35 @@ const UNCHAINED = new Map([
     "20261122230000_d05_resume_grant_journal.sql"].map(f => [f, M5_STUDIO_AXIS_DB_ONLY]),
   ...["20261209120000_d01_attestor_run_scope_original_read.sql",
     "20261209140000_d01_resume_journal_reissue_expired.sql"].map(f => [f, STC06_PRODUCTION_RLS_ONLY]),
+  // STC-06 2026-12-22—24 逐卡迁移显式对账（Batch-20 CI R-13 预跑补齐）。
+  // 这里只声明「未并入 k3 / mab-http 通用链」的事实与原因，不冒充通用链已覆盖；
+  // 各自专项隔离脚本 / mohen_dev_test 回执与生产迁移账（65 条）继续作为该迁移的验证证据。
+  ["20261222100000_stc06_h09_rls_remaining7_align.sql",
+    "H-09 七表 RLS/GRANT 收紧：k3 链未应用 ST09（无 mohen_editorial_operator 角色）且链尾收紧会改动既有套件 ACL 基线；已在生产对齐并 SET LOCAL ROLE 实测（progress 2026-12-22 H-09 回执）"],
+  ["20261222110000_stc06_personal_account_preferences.sql",
+    "Personal 账号偏好 RLS/ACL 与幂等 CAS 表：未并入通用链（避免改动链尾 personal ACL 基线，通用链无对应偏好套件）；已应用生产并实测 STC06_PERSONAL_PREFERENCES_HTTP_VERIFY_20261222.json"],
+  ["20261222130000_stc06_personal_data_rights_export_delete.sql",
+    "Personal 导出/删除受控函数与 Runtime 无 DELETE、append-only 回执触发器：专项隔离库 8/8（STC06_P03_EXPORT_DELETE_ISOLATED_VERIFY_20261222.json）并已应用生产；通用链未接入对应删除回执套件"],
+  ["20261222140000_stc06_personal_experience_p03.sql",
+    "Personal P-03 六表 RLS、append-only domain_events 与命令白名单约束：专项隔离证据 STC06_PERSONAL_EXPERIENCE_P03_ISOLATED_VERIFY_20261222.json 与 STC06_PERSONAL_RESUME_WATCH_ISOLATED_VERIFY_20261222.json（9/9），已应用生产；通用链未接入对应 P-03 套件"],
+  ["20261222150000_stc06_watch_sessions_owner_revision.sql",
+    "WATCH 进度表按 Owner/Revision/设备作用域隔离重建与 RLS（移动历史隔离行）：专项隔离 6/6 及 STC06_PERSONAL_RESUME_WATCH_ISOLATED_VERIFY_20261222.json、生产 27/27 只读与续看回执已覆盖，未并入通用链以免重建基线表"],
+  ["20261222160000_stc06_d00_execution_authorization.sql",
+    "硬前置断言 to_regrole('mohen_d00_authority_login') 与 control.d00_execution_grant_journal（后者属 D00 journal UNCHAINED 轴），纯净 k3_admin 隔离链必 STOP；生产已应用并完成 D00 动态授权正反例（progress 2026-12-22 D00 回执）"],
+  ["20261222170000_stc06_personal_p03_export_delete.sql",
+    "P-03 六表纳入导出/删除与 domain_events 受控清理例外：与 20261222130000 同组，专项隔离 8/8（STC06_P03_EXPORT_DELETE_ISOLATED_VERIFY_20261222.json）及生产只读预览已覆盖，未并入通用链"],
+  ["20261222180000_stc06_watch_session_end_state.sql",
+    "WATCH END_SESSION 列/部分唯一索引/append-only 回执表：专项隔离 10/10（STC06_WATCH_SESSION_END_ISOLATED_VERIFY_20261222.json）与生产真实点击 verdict true 已覆盖，未并入通用链"],
+  ["20261223120000_stc06_cloud_control_write_boundary.sql",
+    "mohen_cloud_control 专用写端口与 production_runs RLS：按生产 Web postgres 非超级用户成员关系形状断言，隔离专项 10/10（STC06_BATCH02_ISOLATED_VERIFY_20261223.json）；通用链以 k3_admin 运行，链尾启用 RLS 会改变既有 run 套件基线"],
+  ["20261223121000_stc06_studio_function_execute_least_privilege.sql",
+    "Studio 五函数 EXECUTE 收回属主/最小调用职责（Batch-02 WP-G7-03）：收紧 k3 链既有 Studio 执行套件 ACL 基线，专项隔离 4/4 与生产实测见 STC06_BATCH02_STUDIO_POLICY_ISOLATED_VERIFY_20261223.json"],
+  ["20261223122000_stc06_cloud_control_runtime_membership.sql",
+    "无条件 grant mohen_cloud_control to postgres ... set true 及 pg_has_role('postgres',...) 后置断言：纯净 docker PG17 以 POSTGRES_USER=k3_admin 初始化无 postgres 角色，进链必报 undefined_object；隔离证据 STC06_BATCH02_ISOLATED_VERIFY_20261223.json"],
+  ["20261223123000_stc06_studio_runtime_policy_least_privilege.sql",
+    "Studio 五表 app_runtime 策略替换与 execution_authority 策略/表权限撤销：同 Batch-02 WP-G7-03 专项隔离 4/4（STC06_BATCH02_STUDIO_POLICY_ISOLATED_VERIFY_20261223.json）与生产 ACL 回读覆盖，不进通用链"],
+  ["20261224120000_stc06_batch12_studio_personal_connection.sql",
+    "Batch-12 Studio→Personal Reference/Copy、personal_copies 与 typed_ref_state：隔离库 15/15（STC06_BATCH12_STUDIO_PERSONAL_ISOLATED_VERIFY_20261224.json）并已应用生产入账，通用链未接入对应 personal 副本套件"],
 ]);
 
 const chains = chainFiles.map(file => ({ file, source: fs.readFileSync(path.join(root, file), "utf8") }));

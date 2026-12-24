@@ -27,14 +27,15 @@ beforeEach(async()=>{
  await run("insert into public.research_tasks(task_id,owner_user_id,topic,prompt,status,checkpoint)values(:'id',:'owner','generic','synthetic','hold',:'cp'::jsonb)",{id:taskId,owner,cp:JSON.stringify(checkpoint)});
 });
 afterAll(async()=>{await getNodePgPool().end();});
+// REV-G1-04-01（Batch-01）：resumeResearchTask 第 5 参 actorUserId 为服务层可信主体，必须与任务 Owner 一致。
 it('does not grant client credit or execute tools from a numeric resume argument',async()=>{
- expect(await resumeResearchTask(taskId,1000)).toMatchObject({status:'hold',holdReason:'additional_budget_requires_authorization'});
+ expect(await resumeResearchTask(taskId,1000,undefined,undefined,owner)).toMatchObject({status:'hold',holdReason:'additional_budget_requires_authorization'});
  expect(model.run).not.toHaveBeenCalled();
  const [row]=await queryRows("select status,checkpoint from public.research_tasks where task_id=:'id'",{id:taskId});
  expect(row.status).toBe('hold');expect((row.checkpoint as unknown as {ceiling:number}).ceiling).toBe(8);
 });
 it('allows one atomic resume winner across independent PostgreSQL connections',async()=>{
- const results=await Promise.all([resumeResearchTask(taskId,undefined,mockResearchSession),resumeResearchTask(taskId,undefined,mockResearchSession)]);
+ const results=await Promise.all([resumeResearchTask(taskId,undefined,mockResearchSession,undefined,owner),resumeResearchTask(taskId,undefined,mockResearchSession,undefined,owner)]);
  expect(results.filter(r=>r.status==='done')).toHaveLength(1);
  expect(results.filter(r=>r.status==='hold')).toHaveLength(1);expect(model.run).toHaveBeenCalledTimes(1);
  expect(model.run.mock.calls[0][2].budget.ceiling).toBe(8);
@@ -46,7 +47,7 @@ it('preserves a durable prerequisite HOLD when a resumed research result is degr
   decision:{verdict:'partial',materials:[],gaps:['synthetic source unavailable'],confidence:0.5},
   degraded:true,researchLeads:[]
  }));
- const result=await resumeResearchTask(taskId,undefined,mockResearchSession);
+ const result=await resumeResearchTask(taskId,undefined,mockResearchSession,undefined,owner);
  expect(result).toMatchObject({status:'hold',holdReason:'research_prerequisites',
   missingRequirements:['SOURCE_OR_QUALIFICATION_UNAVAILABLE']});
  const [row]=await queryRows("select status,checkpoint from public.research_tasks where task_id=:'id'",{id:taskId});
@@ -62,12 +63,12 @@ it('leaves a non-replayable durable HOLD if the claimed task fails before tool e
  if new.event='resumed' then raise exception 'SYNTHETIC_EVENT_WRITE_FAILURE';end if;return new;end$$;
  create trigger test_resume_event_reject before insert on public.research_events for each row execute function control.test_resume_event_reject()`);
  try {
-  expect(await resumeResearchTask(taskId)).toMatchObject({status:'hold',holdReason:'research_failed_review_required'});
+  expect(await resumeResearchTask(taskId,undefined,undefined,undefined,owner)).toMatchObject({status:'hold',holdReason:'research_failed_review_required'});
   expect(model.run).not.toHaveBeenCalled();
   const [row]=await queryRows("select checkpoint from public.research_tasks where task_id=:'id'",{id:taskId});
   const cp=row.checkpoint as unknown as {retry_requires_reconciliation:boolean;resume_claim_ref:string};
   expect(cp.retry_requires_reconciliation).toBe(true);expect(cp.resume_claim_ref).toMatch(/^[a-f0-9-]{36}$/);
-  expect(await resumeResearchTask(taskId)).toMatchObject({status:'hold',holdReason:'reconciliation_required'});
+  expect(await resumeResearchTask(taskId,undefined,undefined,undefined,owner)).toMatchObject({status:'hold',holdReason:'reconciliation_required'});
   expect(model.run).not.toHaveBeenCalled();
  } finally {await run('drop trigger test_resume_event_reject on public.research_events; drop function control.test_resume_event_reject()');}
 });

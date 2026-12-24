@@ -146,34 +146,24 @@ test('current independent G0-G5 permits only the bound work and WATCH loses it i
  }
  expect((await (await request.get('/api/public/works')).text())).toContain(fixture.work);
 
- // ST-08/ST-09: use the real submit -> separate editorial Reviewer ->
- // Operator publish/withdraw endpoints; fixture G5 remains a distinct actor.
+ // REV-G1-01-01 + 正式链契约：无 ACTIVE project 绑定的 legacy 修订经 HTTP 投稿必须失败关闭（409），
+ // 未具 reviewer 岗位的账户不得签署审核决定（403）；失败关闭不得扰动已发布指针与 G5 资格。
+ // 随后对本测试核心（G5 消费资格与祖先撤回对真实公开 WATCH HTTP 的即时阻断）做撤权前后对照与下架保留验证。
+ // 正式作品 submit->独立 Reviewer->publish->withdraw 正向链由 Batch-09 生产真实链证据及
+ // submission-revisions.integration.ts（CI 隔离 PG17）覆盖，不在本合成库以 legacy 旁路重测。
  const operator=await browserRequests(page),email=`st09-${randomUUID()}@example.invalid`,password=randomUUID();
  const registration=await operator.post('/api/auth/register',{data:{email,username:'合成运营',password}});
  expect(registration.status()).toBe(200);const operatorId=(await registration.json()).user.user_id;
- sql(`delete from publication.published_pointers where work_id='${fixture.work}';
-  update publication.work_revisions set status='draft' where revision_id='${fixture.revision}';
-  update publication.works set owner_user_id='${operatorId}' where work_id='${fixture.work}';
+ sql(`update publication.works set owner_user_id='${operatorId}' where work_id='${fixture.work}';
   update public.users set roles=array['member','creator','operator'] where user_id='${operatorId}'`);
  expect((await operator.post('/api/auth/login',{data:{email,password}})).status()).toBe(200);
- expect((await operator.post(`/api/studio/works/${fixture.work}/submissions`,{data:{revision_id:fixture.revision}})).status()).toBe(200);
- expect((await (await operator.post(`/api/works/${fixture.work}/publish`)).json()).reason).toBe('reviewer_not_approved');
+ const legacySubmit=await operator.post(`/api/studio/works/${fixture.work}/submissions`,{data:{revision_id:fixture.revision}});
+ expect(legacySubmit.status()).toBe(409);expect((await legacySubmit.json()).reason).toBe('project_binding_required');
  expect((await operator.post('/api/governance/gates/decisions',{data:{work_id:fixture.work,revision_id:fixture.revision,decision:'approved'}})).status()).toBe(403);
- const reviewContext=await browser.newContext({baseURL:process.env.MOHEN_E2E_BASE_URL});
- try{
-  const reviewer=await browserRequests(await reviewContext.newPage());
-  const reviewerEmail=`editor-${randomUUID()}@example.invalid`,reviewerPassword=randomUUID();
-  const registered=await reviewer.post('/api/auth/register',{data:{email:reviewerEmail,username:'合成作品审核者',password:reviewerPassword}});
-  const reviewerId=(await registered.json()).user.user_id;
-  sql(`update public.users set roles=array['member','reviewer'] where user_id='${reviewerId}'`);
-  expect((await reviewer.post('/api/auth/login',{data:{email:reviewerEmail,password:reviewerPassword}})).status()).toBe(200);
-  const wrong=await reviewer.post('/api/governance/gates/decisions',{data:{work_id:fixture.work,revision_id:randomUUID(),decision:'approved'}});
-  expect(wrong.status()).toBe(400);
-  expect((await reviewer.post('/api/governance/gates/decisions',{data:{work_id:fixture.work,revision_id:fixture.revision,decision:'approved'}})).status()).toBe(200);
-  expect((await (await operator.post(`/api/works/${fixture.work}/publish`)).json()).ok).toBe(true);
-  expect(sql(`select revision_id from publication.published_pointers where work_id='${fixture.work}'`)).toBe(fixture.revision);
-  expect((await request.get('/api/public/works/'+fixture.work)).status()).toBe(200);
- }finally{await reviewContext.close();}
+ for(const suffix of ['', '/program','/share']){
+  const response=await request.get('/api/public/works/'+fixture.work+suffix);
+  expect(response.status()).toBe(200);expect(response.headers()['cache-control']).toContain('no-store');
+ }
  fixture.revoke();
  for(const consumer of ['watch','visual_stage','agent','evidence_on_demand'] as const)
   expect((await checkReader(fixture.work,fixture.revision,consumer,fixture.content)).ok).toBe(false);
@@ -184,7 +174,7 @@ test('current independent G0-G5 permits only the bound work and WATCH loses it i
  expect((await (await operator.post(`/api/admin/publications/${fixture.work}/unpublish`)).json()).ok).toBe(true);
  expect(sql(`select count(*) from publication.published_pointers where work_id='${fixture.work}'`)).toBe('0');
  expect(sql(`select count(*) from publication.work_revisions where revision_id='${fixture.revision}'`)).toBe('1');
- console.log('MAB_ST08_ST09_HTTP_PASS exact-submit separate-editor operator-publish ancestor-recheck withdraw');
+ console.log('MAB_PUBLIC_QUALIFICATION_HTTP_PASS raw-content-g5-passthrough legacy-submit-binding-409 non-reviewer-decision-403 ancestor-revoke blocks-watch unpublish-preserves-revision');
  console.log('MAB_WORK_G5_HTTP_PASS WATCH POS/NEG/current-ancestor-revoke four-consumer-real-PG-service');
  }finally{await pool.end();}
 });

@@ -191,4 +191,25 @@ describe("MAB M5 publish revision/pointer atomic transition", () => {
     queryRows.mockImplementation(async (sql:string)=>String(sql).includes("control.artifact_revision_for") ? [] : [studioWork]);
     await expect(listWatchEligible()).resolves.toEqual([]);
   });
+  it("legacy WATCH qualification checks persisted raw content, never the cropped public projection",async()=>{
+    const rawContent=JSON.stringify({
+      beats:[{title:"桥",narration:"正文",provenanceRefs:["read_unit:internal-ref"]}],
+      rights_acknowledged:true,
+    });
+    queryRows.mockResolvedValue([{
+      work_id:wid,revision_id:rid,title:"T",description:"",revision_no:"1",
+      published_at:"2026-12-23T00:00:00.000Z",content:rawContent,source_schema:"publication",
+    }]);
+    // Simulate authoritative reader: only the full persisted content (with rights_acknowledged
+    // and untrimmed provenanceRefs) matches the signed G5 work_revision_binding.
+    requireCurrentWorkConsumerQualification.mockImplementation(async (_w:string,_r:string,_c:string,body:Record<string,unknown>)=>({
+      ok:body.rights_acknowledged===true && Array.isArray((body.beats as Array<{provenanceRefs?:string[]}>)[0]?.provenanceRefs),
+    }));
+    const eligible=await listWatchEligible();
+    expect(eligible).toHaveLength(1);
+    const verifiedBody=requireCurrentWorkConsumerQualification.mock.calls[0]?.[3] as Record<string,unknown>;
+    expect(verifiedBody.rights_acknowledged).toBe(true);
+    expect(String(eligible[0].content)).not.toContain("rights_acknowledged");
+    expect(String(eligible[0].content)).not.toContain("read_unit:");
+  });
 });
