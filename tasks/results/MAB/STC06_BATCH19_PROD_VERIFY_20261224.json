@@ -1,0 +1,231 @@
+{
+  "schema": "mohen.stc06.batch19-prod-verify.v1",
+  "card": "Batch-19",
+  "deployment": "dpl_EBzcJ4Am3YSc3F7eUiRTcr63kdAv",
+  "deployment_url": "https://mohen-agent-2-0-ofcvqds66-napoles1.vercel.app",
+  "source_commit": "dca9f2bb1827ccbc13ad91998e24ed3dd0c53472",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "started_at": "2026-12-24T05:41:50.201Z",
+  "checks": {
+    "I1_qa_and_peer_real_login_distinct_owners": {
+      "ok": true,
+      "detail": {
+        "qa": 200,
+        "peer": 200,
+        "qaUser": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+        "peerUser": "8909fac2-62d1-4c93-a95b-586a95901b4a"
+      }
+    },
+    "H1_anonymous_create_return_get_rejected": {
+      "ok": true,
+      "detail": {
+        "create": 401,
+        "ret": 401,
+        "get": 401
+      }
+    },
+    "H3_positive_create_persists_whitelisted_origin": {
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "session_id": "dff6f35a-4f10-4f94-804f-340e041abe56",
+          "replayed": false,
+          "receipt": "WATCH_HANDOFF_RECORDED",
+          "origin": {
+            "schemaVersion": 1,
+            "sourceSurface": "WATCH",
+            "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+            "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+            "chapter": 2,
+            "chapterRef": "2",
+            "return_anchor": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&chapter=2",
+            "handoff_key": "WATCH:b7334ac0-aa67-46f3-ad09-763bfc17ed66:98030499-0a89-4176-b0a2-091b815543a8:2:/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&chapter=2"
+          }
+        }
+      }
+    },
+    "H3b_db_origin_snapshot_exact_owner_no_playhead_or_owner_in_body": {
+      "ok": true,
+      "detail": {
+        "extraKeys": [],
+        "snapKeys": [
+          "chapter",
+          "work_id",
+          "chapterRef",
+          "handoff_key",
+          "revision_id",
+          "return_anchor",
+          "schemaVersion",
+          "sourceSurface"
+        ],
+        "ownerMatch": true
+      }
+    },
+    "H4_idempotent_retry_returns_same_session_without_duplicate": {
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "replayed": true,
+        "sameId": true,
+        "dupCount": 1
+      }
+    },
+    "H5_cross_owner_get_return_patch_and_anon_return_denied": {
+      "ok": true,
+      "detail": {
+        "peerGet": 403,
+        "peerRet": 403,
+        "peerPatch": 403,
+        "anonRet": 401,
+        "archived": false
+      }
+    },
+    "H6_wrong_revision_fails_closed_409_no_insert": {
+      "ok": true,
+      "detail": {
+        "status": 409,
+        "reason": "REVISION_SUPERSEDED"
+      }
+    },
+    "H7_out_of_range_chapter_fails_closed_409_no_insert": {
+      "ok": true,
+      "detail": {
+        "status": 409,
+        "reason": "CHAPTER_INVALID"
+      }
+    },
+    "H8_malicious_return_anchor_and_non_watch_surface_422_no_insert": {
+      "ok": true,
+      "detail": {
+        "evilHost": 422,
+        "protoRel": 422,
+        "wrongPath": 422,
+        "badSurface": 422,
+        "before": 4,
+        "after": 4
+      }
+    },
+    "H11_exp_detail_423_boundary_unchanged": {
+      "ok": true,
+      "detail": {
+        "status": 423
+      }
+    },
+    "B1_watch_ui_handoff_lands_exp_and_verifies_exact_origin": {
+      "ok": true,
+      "detail": {
+        "browserSid": "dff6f35a-4f10-4f94-804f-340e041abe56",
+        "url": "https://mohen-agent-2-0.vercel.app/explore?from=watch&session_id=dff6f35a-4f10-4f94-804f-340e041abe56&object=b7334ac0-aa67-46f3-ad09-763bfc17ed66&objectType=work&revision=98030499-0a89-4176-b0a2-091b815543a8&chapter=2&return=%2Fwatch%3Fwork%3Db7334ac0-aa67-46f3-ad09-763bfc17ed66%26revision%3D98030499-0a89-4176-b0a2-091b815543a8%26chapter%3D2",
+        "expView": {
+          "status": "ORIGIN_VERIFIED",
+          "eligible": "true",
+          "text": "WATCH 来源已重核（LIVE · ORIGIN_VERIFIED）来源作品：先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。（b7334ac0-aa67-46f3-ad09-763bfc17ed66 @ 98030499-0a89-4176-b0a2-091b815543a8）原章节：第 3 章（chapter=2）来源快照只作导航上下文，不授予资格：EXP 未把该作品冒充为已通过 G5 agent/visual_stage 资格的 EXP 焦点对象， 不自动请求 423 详情接口；返回时仍经服务端 /return 再次重核当前发布指针、精确修订与章节。",
+          "html": false,
+          "boundaryText": "LIVE · 只读检索从具体问题出发，检索真实知识库WATCH 来源已重核（LIVE · ORIGIN_VERIFIED）来源作品：先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。（b7334ac0-aa67-46f3-ad09-763bfc17ed66 @ 98030499-0a89-4176-b0a2-091b815543a8）原章节：第 3 章（chapter=2）来源快照只作导航上下文，不授予资格：EXP 未把该作品冒充为已通过 G5 agent/visual_stage 资格的 EXP 焦点对象， 不自动请求 423 详情接口；返回时仍经服务端 /return 再次重核当前发布指针、精确修订与章节。入口交入引用（LIVE · 未作为已核验焦点）对象引用：work:b7334ac0-aa67-46f3-ad09-763bfc17ed66 @ 98030499-0a89-4176-b0a2-091b815543a8交入章节：2URL 引用不是权限凭证；Live 下未经资格/Revision/来源重核通过前不绑定为当前焦点、不推导 WATCH 作品入口， 对象详情 423 与 H-12 会话持久化 HOLD 保持不变。真实只读检索 · 只呈现知识库中通过 G5 资格校验的已发布材料；未命中的部分如实留白，不用演示样例或未验证内容充数。 推理与证据闭环（H-13）、会话持久化（H-12）仍保持专业 HOLD。起点：作品世界（WATCH）Live C-03 最小来源快照已复用既有 ExploreSession；完整 EXP 焦点/轨迹持久化仍未开放（H-12/H-13）"
+        }
+      }
+    },
+    "B2_return_via_verified_session_restores_exact_work_revision_chapter_and_c05_disabled": {
+      "ok": true,
+      "detail": {
+        "activeIdx": 2,
+        "chapterButtons": 4,
+        "personalDisabled": [
+          {
+            "text": "收藏",
+            "disabled": true,
+            "desc": "watch-personal-gap"
+          },
+          {
+            "text": "札记",
+            "disabled": true,
+            "desc": "watch-personal-gap"
+          },
+          {
+            "text": "继续体验",
+            "disabled": true,
+            "desc": "watch-personal-gap"
+          }
+        ],
+        "personalGap": "收藏、札记与继续体验尚未接入（C-05 DEFER：个人数据服务 H-09/H-10/H-14/H-15 未关闭）。 观看与停留不会自动形成兴趣或收藏；后续只记录你的明确动作。",
+        "forbiddenWriteReqs": [],
+        "personalReads": [
+          "https://mohen-agent-2-0.vercel.app/api/personal/preferences",
+          "https://mohen-agent-2-0.vercel.app/api/personal/preferences",
+          "https://mohen-agent-2-0.vercel.app/api/personal/preferences",
+          "https://mohen-agent-2-0.vercel.app/api/personal/preferences",
+          "https://mohen-agent-2-0.vercel.app/api/personal/preferences",
+          "https://mohen-agent-2-0.vercel.app/api/personal/preferences"
+        ],
+        "detail423Reqs": []
+      }
+    },
+    "B5_batch18_url_deeplink_without_session_still_safe_return": {
+      "ok": true,
+      "detail": {
+        "legacyHref": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&chapter=2",
+        "expected": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&chapter=2"
+      }
+    },
+    "H9_revision_mismatch_or_superseded_runtime_recheck_no_silent_switch": {
+      "ok": true,
+      "detail": {
+        "apiStatus": "REVISION_SUPERSEDED",
+        "browserSuper": {
+          "status": "REVISION_SUPERSEDED",
+          "eligible": "false",
+          "text": "WATCH 来源当前不可恢复（REVISION_SUPERSEDED）发布指针已指向其他修订；按合同不静默切换新 Revision，仅可恢复原精确修订或明确拒绝。 不静默切换到其他修订或其他作品，也不恢复旧缓存权限。前往 WATCH 浏览当前合格作品"
+        },
+        "retRestored": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8&chapter=2",
+        "getEligible": false
+      }
+    },
+    "H10_archived_session_blocks_restore_and_return_in_api_and_browser": {
+      "ok": true,
+      "detail": {
+        "patch": 200,
+        "apiStatus": "SESSION_ARCHIVED",
+        "newIdDifferent": true,
+        "archBrowser": {
+          "status": "SESSION_ARCHIVED",
+          "eligible": "false",
+          "text": "WATCH 来源当前不可恢复（SESSION_ARCHIVED）探索会话已归档，不再作为可返回恢复的活跃交接会话。 不静默切换到其他修订或其他作品，也不恢复旧缓存权限。前往 WATCH 浏览当前合格作品"
+        },
+        "stillOnExp": true,
+        "errVisible": true
+      }
+    },
+    "Z_cleanup_zero_residue_and_migration_ledger_unchanged": {
+      "ok": true,
+      "detail": {
+        "baselineExploreCount": 3,
+        "afterCount": 3,
+        "migrationCountBefore": null,
+        "migsAfter": null,
+        "deleted": 2,
+        "orphan": 0
+      }
+    }
+  },
+  "notes": {
+    "work": {
+      "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+      "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+      "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。",
+      "beatCount": 4,
+      "target_chapter": 2
+    },
+    "qa_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d"
+  },
+  "cleanup": {
+    "deletedIds": [
+      "dff6f35a-4f10-4f94-804f-340e041abe56",
+      "eb9798ad-78f3-47a1-98c5-16fd144c0694"
+    ],
+    "deletedOrphanIds": []
+  },
+  "verdict": true,
+  "finished_at": "2026-12-24T05:43:13.578Z"
+}
