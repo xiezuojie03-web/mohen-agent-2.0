@@ -1,0 +1,153 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-011",
+  "capability_name": "注册与登录入口",
+  "audited_at": "2026-12-25",
+  "source_head": "b91be4d23a64b30e6651cc8d1df744a72d544463",
+  "verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE; REGISTRATION_LOGIN_CODE_AND_UI_PRESENT_BUT_REAL_PRODUCTION_SUCCESS_PATH_NOT_VERIFIED",
+  "root_cause_type": "NO_CONFIRMED_CURRENT_ROOT_CAUSE_WITH_PRODUCTION_REGISTRATION_LOGIN_EVIDENCE_GAP",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_PRODUCTION_VERIFICATION_LIMITATIONS",
+  "user_behavior": "匿名用户可从全局账户入口进入注册或登录；注册遵循Owner批准的open/invite/closed模式，open保持开放默认，invite仅在API返回invalid_invite后显示邀请码并随原请求重试，closed明确提示关闭；登录以真实public.users账户为准，错误响应不泄露账号/密码差异，停用账户拒绝登录；成功后建立HttpOnly/SameSite=Lax/生产Secure Session。密码恢复通过既有forgot-password/reset-password/password-setup链路，不新增身份或角色。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+    "current_b3": "B3 V1.73 G-03; AUTH-01; WP-G4-05 §5.1/§5.2/§7",
+    "direct_mapping_edges": [
+      "AUTH-01"
+    ],
+    "context_edges": [
+      "G-03"
+    ],
+    "requirements": [
+      "open/invite/closed modes with open default per Owner decision",
+      "invite input only appears after invalid_invite; retry uses same registration API and invite_code",
+      "closed returns registration_disabled",
+      "login uses actual public.users identity; invalid credentials generic",
+      "inactive account cannot log in",
+      "session cookie HttpOnly/SameSite=Lax/Secure in production",
+      "roles[] not used to infer ProductLevel or grant authorization",
+      "password recovery remains existing path"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-05",
+    "unique_subresponsibility": "GL-011 account entry registration/login UI: registration mode behavior, invalid_invite conditional field and same-request retry, login/register links, current account entry presentation. Auth API/session security is AUTH-01 dependency; broader Owner/Project/Membership/GovernanceGrant authorization findings are not duplicated under GL-011.",
+    "evidence": "WP-G4-05 §5.1/§5.2/§7 directly lists GL-011; its ADAPT instructions preserve open default and only reveal invite input on API invalid_invite."
+  },
+  "engineering_evidence": {
+    "registration_ui": "apps/web/app/register/page.tsx includes email/username/password/inviteCode state; initially hides invite field; POSTs invite_code with the existing registration request; reveals field only when API reason=invalid_invite; preserves form values and retries same endpoint.",
+    "registration_api": "apps/web/app/api/auth/register/route.ts validates email/username/password, checks duplicate email, uses MOHEN_REGISTRATION_MODE with default open; closed returns registration_disabled; invite/non-open requires configured invite code; normal users receive member role; Owner setup token is separate and never placed in ordinary form.",
+    "login_ui": "apps/web/app/login/page.tsx posts email/password to /api/auth/login, displays generic mapped errors and links to registration and existing forgot-password flow.",
+    "login_api": "apps/web/app/api/auth/login/route.ts requires configured auth, normalizes email, returns generic invalid_credentials for unknown account or wrong password, rejects non-active status, verifies scrypt password hash with timingSafeEqual, then sets session cookie.",
+    "session": "apps/web/lib/auth.ts rereads current public.users roles/status rather than trusting stale cookie roles; sessionCookieOptions uses HttpOnly/SameSite=Lax and Secure for production HTTPS. Login/register share cookie policy.",
+    "recovery": "Current tree contains /account/forgot-password, /account/reset-password, /api/auth/forgot-password, /api/auth/password-setup and /api/auth/reset-password; the login page link is not a dead route.",
+    "result": "No code-level registration/login defect confirmed in current main. Normal open registration and invite fallback are implemented; API and session handling are present."
+  },
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+    "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599",
+    "result": "Production browser confirms anonymous account menu shows Login and Register, no Admin. The invite interaction is explicitly intercepted: first request receives a synthetic invalid_invite response; UI then displays invite field and sends a second request with invite_code=probe-code-xyz. This verifies UI behavior and request payload only; it does not prove real production invite validation, actual account creation or successful invite registration.",
+    "production_login": "No current production browser receipt found for entering real credentials into login form and receiving a new Session; existing QA session was used for other Batch-04 tests.",
+    "production_registration": "No actual production account creation was executed; no new user row was created as part of this audit. Production MOHEN_REGISTRATION_MODE and invite secret values were not read or inferred.",
+    "unit_tests": "tests/unit/auth-session.test.ts covers current roles, disabled/deleted accounts, fail-closed session and cookie flags. tests/unit/stc06-g4-account-session.test.ts covers session/auth account status and logout behavior, not registration/login successful HTTP roundtrip. No dedicated current unit/E2E test for register API invite redemption or successful login form roundtrip was found."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP; Owner open-default and invite/closed behavior are explicit.",
+    "engineering": "NO_CONFIRMED_CURRENT_CODE_OMISSION in registration/login UI/API; implementation exists and code paths align with design.",
+    "data": "public.users and password_hash/status provide current account records; no new registration entity required. No production write performed.",
+    "permission": "Login checks active status and password; normal registration grants member only; Owner setup requires separate email/token. AUTH-01 broader role/Grant authorization findings remain separate and are not reclassified as GL-011 registration/login defects.",
+    "test": "Production invite UI evidence is intercepted; real registration success, invite redemption, and login-to-new-session roundtrip remain NOT_VERIFIED. Unit tests cover session/cookie behavior but not end-to-end auth form/API lifecycle.",
+    "root_cause": "No confirmed current design or engineering root cause. Remaining limitation is lack of real production registration/login success evidence and dedicated end-to-end tests; the invite UI test must not be misrepresented as a real invitation redemption."
+  },
+  "findings": [
+    {
+      "id": "GL011-F01",
+      "type": "CURRENT_IMPLEMENTATION_PRESENT",
+      "detail": "Register/Login UI and API paths exist; open/invite/closed behavior, invalid_invite retry, generic credential failure, active-account check and secure session cookie code align with current design."
+    },
+    {
+      "id": "GL011-F02",
+      "type": "PRODUCTION_EVIDENCE_LIMITATION",
+      "detail": "Batch-04 invite interaction was intercepted; it proves UI field reveal and invite_code payload, not real backend invite validation or account creation."
+    },
+    {
+      "id": "GL011-F03",
+      "type": "PRODUCTION_EVIDENCE_GAP",
+      "detail": "No real production login form→new Session roundtrip or registration→created account→authenticated session receipt found."
+    },
+    {
+      "id": "GL011-F04",
+      "type": "TEST_COVERAGE_GAP",
+      "detail": "Existing unit tests cover session/cookie and account-state boundaries but no dedicated register API invite redemption or login form/API roundtrip test was found."
+    }
+  ],
+  "limitations": [
+    "本轮只读当前main注册/登录/密码恢复UI/API、Session实现、WP-G4-05、AUTH-01边界和Batch-04生产回执；未发起真实注册/登录、未创建用户、未读取生产邀请码/密钥。",
+    "生产邀请码交互使用拦截响应，不得宣称真实生产邀请码校验或注册成功。",
+    "未发现当前代码缺陷，不等于生产注册/登录旅程已通过；成功回执继续NOT_VERIFIED。",
+    "AUTH-01中Project/Owner/Operator/GovernanceGrant授权缺口独立归AUTH-01，不重复归入GL-011。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "G-03; AUTH-01; account registration/login boundary"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md",
+      "blob_sha": "3973d6b35fe99b6a3b89fd26b69e6ad724392361",
+      "locator": "§5.1/§5.2/§7; GL-011 ADAPT"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "GL-011 direct AUTH-01; context G-03"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-AUTH-01-20261225.json",
+      "blob_sha": "7a50c107c1b8c49acd920aac0740c63efb9d52cf",
+      "locator": "AUTH-01 session/principal/account; separate Owner/Membership/GovernanceGrant findings"
+    },
+    {
+      "path": "apps/web/app/register/page.tsx",
+      "blob_sha": "774b19462f83397455a75754cfa4f526936100a3",
+      "locator": "invalid_invite conditional invite field and retry"
+    },
+    {
+      "path": "apps/web/app/api/auth/register/route.ts",
+      "blob_sha": "db6357b20d3189bafbb3c9ed8915152c767f417c",
+      "locator": "open/invite/closed mode; normal and Owner setup roles"
+    },
+    {
+      "path": "apps/web/app/login/page.tsx",
+      "blob_sha": "8b26f1058bb9116f471e3dcdacbfdebd2433078f",
+      "locator": "login form and recovery/register links"
+    },
+    {
+      "path": "apps/web/app/api/auth/login/route.ts",
+      "blob_sha": "26028d85a86c432146136206c6c378d3e6727c1c",
+      "locator": "credential validation, active status and session cookie"
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8",
+      "locator": "scrypt password, current roles/status, session cookie policy"
+    },
+    {
+      "path": "tests/unit/auth-session.test.ts",
+      "blob_sha": "e20c6518226a871c594f3f4a618acd95096d0f8d",
+      "locator": "session current roles, inactive/deleted and cookie flags"
+    },
+    {
+      "path": "tests/unit/stc06-g4-account-session.test.ts",
+      "blob_sha": "d037149a6e611485bc62917cd78c4bafcf1a832b",
+      "locator": "account status/session tests; no registration roundtrip"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599",
+      "locator": "registerInvite intercepted=true; anonymous login/register links"
+    }
+  ]
+}

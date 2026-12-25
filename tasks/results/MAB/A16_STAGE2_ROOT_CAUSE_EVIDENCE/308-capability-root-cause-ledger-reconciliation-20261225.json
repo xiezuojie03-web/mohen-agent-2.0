@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 178,
+    "remaining_capabilities": 177,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -70,10 +70,10 @@
       "EXP-008"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 12,
-    "total_adjudicated_count_reported": 130,
-    "total_adjudicated_with_retrievable_detailed_decision": 121,
-    "next_capability_id": "GL-011"
+    "a16_new_root_cause_adjudications": 13,
+    "total_adjudicated_count_reported": 131,
+    "total_adjudicated_with_retrievable_detailed_decision": 122,
+    "next_capability_id": "GL-012"
   },
   "rows": [
     {
@@ -515,7 +515,29 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。GL域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_NO_CONFIRMED_CURRENT_ROOT_CAUSE_PRODUCTION_EVIDENCE_LIMITATIONS",
+        "verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE; REGISTRATION_LOGIN_CODE_AND_UI_PRESENT_BUT_REAL_PRODUCTION_SUCCESS_PATH_NOT_VERIFIED",
+        "root_cause_type": "NO_CONFIRMED_CURRENT_ROOT_CAUSE_WITH_PRODUCTION_REGISTRATION_LOGIN_EVIDENCE_GAP",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-011-20261225.json",
+        "wp_owner": "WP-G4-05",
+        "direct_mapping_edges": [
+          "AUTH-01"
+        ],
+        "context_edges": [
+          "G-03"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "AUTH-01"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646"
+      }
     },
     {
       "order": 16,
