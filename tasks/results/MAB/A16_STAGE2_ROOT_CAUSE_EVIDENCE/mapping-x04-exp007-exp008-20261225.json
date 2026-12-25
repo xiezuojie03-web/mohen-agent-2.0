@@ -1,0 +1,78 @@
+{
+  "schema": "mohen.a16.mapping-x04-exp007-exp008-crosswalk.v1",
+  "audit_date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "current_b3": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "content_version": "V1.73",
+    "section": "§6.1 / X-04",
+    "x04_occurrences": 25,
+    "exp007_occurrences": 0,
+    "exp008_occurrences": 0,
+    "conclusion": "B3 V1.73 defines X-04's S1-S5 spatial evidence responsibility but does not explicitly mention capability IDs EXP-007 or EXP-008 anywhere in the file."
+  },
+  "capability_rows": {
+    "source_path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+    "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+    "EXP_007": {
+      "name": "地图与空间线索",
+      "final_primary_classification": "7 证据不足，待核实",
+      "strategy_maturity": "EVIDENCE_GAP_PATH_DEFINED_KEEP_UNVERIFIED",
+      "current_professional_design_basis": "",
+      "design_coverage_and_gap": "未完成能力级B3审查",
+      "current_B3_stable_clause_id": "",
+      "code_path_locator_status": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED",
+      "final_disposition_strategy": "KEEP_UNVERIFIED_NO_NEW_TASK"
+    },
+    "EXP_008": {
+      "name": "历史地图与原图叙事",
+      "final_primary_classification": "7 证据不足，待核实",
+      "strategy_maturity": "EVIDENCE_GAP_PATH_DEFINED_KEEP_UNVERIFIED",
+      "current_professional_design_basis": "",
+      "design_coverage_and_gap": "未完成能力级B3审查",
+      "current_B3_stable_clause_id": "",
+      "code_path_locator_status": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED",
+      "final_disposition_strategy": "KEEP_UNVERIFIED_NO_NEW_TASK"
+    }
+  },
+  "historical_matrix_rows": {
+    "source_path": "tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv",
+    "blob_sha": "f082542c269de97489dd690a021865d866ec5b80",
+    "EXP_007": {
+      "current_B3_V1_42_explicit_mapping_reference": "X-04",
+      "mapping_relation_independent_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
+      "direct_edge": "not established"
+    },
+    "EXP_008": {
+      "current_B3_V1_42_explicit_mapping_reference": "",
+      "mapping_relation_independent_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
+      "direct_edge": "not established"
+    }
+  },
+  "design_reference": {
+    "path": "tasks/implementation/PDW/唯一设计初稿交付包/技术规范/EXP/EXP探索导演与探索对象状态技术规范_V1.1.md",
+    "blob_sha": "6b0e17bb08a08fdbe66cdd34f9056c93e8e33e6e",
+    "section": "§9.8",
+    "scope": "S1-S5 spatial evidence presentation and spatial source/evidence state"
+  },
+  "implementation_evidence": {
+    "workbench_path": "apps/web/app/explore/ExploreWorkbench.tsx",
+    "workbench_blob_sha": "5d5a06f8bd69f85974b8e6e3502bcb4a46d9b13d",
+    "lines": "8-12, 42-60",
+    "fact": "The panel explicitly states geometry validation and map projection are not implemented and does not render a map; it renders claim/evidence state and a visual grid only.",
+    "panel_path": "apps/web/app/explore/ExploreSpatialPanel.tsx",
+    "panel_blob_sha": "50b5ff8e79a948e87df7735fb3931af10a8293c3"
+  },
+  "conclusion": {
+    "mapping_edge_status": "NOT_VERIFIED_NO_DIRECT_EDGE",
+    "rationale": "B3 V1.73 contains a cross-cutting X-04 mapping definition for S1-S5 spatial evidence, but contains no explicit reference to EXP-007 or EXP-008 and no capability-level B3 clause for either capability. The current code confirms a read-only spatial evidence panel but no map geometry or visuals. Semantic overlap between 'spatial evidence', 'map clues' and 'historical map narrative' is not sufficient to create a direct Mapping edge.",
+    "no_false_pass": "Do not promote X-04→EXP-007 or X-04→EXP-008 to VERIFIED_EDGE_PRESENT on the basis of name similarity, API presence or placeholder surfaces.",
+    "limits": [
+      "This is a first-pass revalidation sample, not completion of all 40 mappings.",
+      "No code, database, Storage, RLS, permission, Runtime or deployment changes.",
+      "No browser was used; current UI rendering/production topic context remains subject to later real-browser verification if required."
+    ]
+  }
+}
