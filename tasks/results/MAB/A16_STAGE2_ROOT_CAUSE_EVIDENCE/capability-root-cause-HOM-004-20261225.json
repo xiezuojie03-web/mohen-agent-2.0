@@ -1,0 +1,140 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-004",
+  "capability_name": "主题/作品卡片浏览",
+  "audited_at": "2026-12-25",
+  "source_head": "c8b88a0f690eb920d7c9289f8b04224a55f36d16",
+  "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_KNOWLEDGE_CARD_BROWSING_AND_FOCUS_NOT_CONNECTED; LIMITED_PUBLISHED_WORK_CARD_PATH_PRODUCTION_VERIFIED",
+  "root_cause_type": "ENGINEERING_MISSING_LIVE_HOME_CARD_VIEWMODEL_AND_CARD_CONSUMER_WITH_UPSTREAM_G5_VISUAL_STAGE_ABSENT",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_ENGINEERING_AND_UPSTREAM_DATA_LIMITATIONS",
+  "user_behavior": "用户在HOME六个主题视角下应能浏览真实Live知识对象卡，卡片显示准确标题/摘要/时代/地区/类型、多尺度层级、来源与证据、权利/资格/更新时间；可聚焦、漫游、暂停/继续、键盘操作；点击后携带同一精确TypedRef@Revision与topicKey进入EXP，或对公开作品进入WATCH；返回时恢复原主题/焦点。Demo卡片只能在Demo模式显示。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_COMPLETE",
+    "current_b3": "B3 V1.73 H-01; G-02; §11.3.2—§11.3.7; §13.3",
+    "direct_mapping_edges": [
+      "H-01",
+      "G-02"
+    ],
+    "requirements": [
+      "Live knowledge HomeCardViewModel with stable cardId and exact TypedRef@Revision",
+      "sourceRefs/evidenceRefs typed and actionable",
+      "rightsStatus/qualificationStatus/purpose/scope/consumer/updatedAt",
+      "topicKey preserved through card browse and handoff",
+      "focus/track/roam/pause/keyboard behavior",
+      "Demo/Live isolation",
+      "PublishedWork cards remain separate minimal metadata model and use exact WorkRef@Revision",
+      "return anchor restores same topic/focus/object"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-01",
+    "unique_subresponsibility": "HOM-004 Live theme/work card browsing: consume complete HomeCardViewModel, render card identity/content/source/evidence/rights/qualification and focus/track behavior; preserve exact topicKey and typed reference through EXP/WATCH handoff. HOM-010 PublishedWorkCard is a separate limited path.",
+    "evidence": "WP-G4-01 report scope includes HOM-003/HOM-004/HOM-009/HOM-010/HOM-016; H-01 mapping audit records Live track empty and no Live HomeCardViewModel."
+  },
+  "engineering_evidence": {
+    "model": "apps/web/lib/home-card.ts defines HomeCardViewModel for Demo cards, with dataMode=DEMO refs, demoOnly and string[] source/evidence refs; no Live constructor produces a complete current typed reference/rights/qualification model.",
+    "collection": "HomeDiscoveryStage.tsx uses `cards = DEMO ? demoCards : liveCards`; in Live mode the `liveCards` state is always set to []; the continuous rail/focus/roam logic therefore has no Live knowledge cards to browse.",
+    "published_work_exception": "HOM-010 separately builds PublishedWorkCardViewModel from listWatchEligible and renders a distinct public-work section; it uses exact work_id/revision_id and minimal title/description metadata, not knowledge cards.",
+    "handoff": "Batch13 verifies PublishedWork exact WorkRef@Revision HOME→WATCH and return anchor; it does not verify Live knowledge object HOME→EXP or full card source/evidence browsing.",
+    "result": "Demo card browsing is implemented; Live knowledge card browsing/focus/source-evidence presentation is not connected. One separate PublishedWork card path is production verified."
+  },
+  "production_evidence": {
+    "batch13": {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "result": "26/26 production browser checks PASS for limited HOME scope; one eligible PublishedWork card rendered, six ineligible works excluded, knowledgeCards=0, honest empty state, no Demo banner in Live. Exact WorkRef/revision opening and return tested."
+    },
+    "batch14": {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea",
+      "result": "No G5 visual_stage/agent qualifications in production; no current legal Live knowledge cards can be presented."
+    },
+    "current_g5_read": "2026-12-25 current production qualification_current: G5 producer=29, watch=2, agent=0, visual_stage=0.",
+    "interpretation": "PublishedWork browsing is a valid narrow exception, but it cannot be counted as knowledge-card browsing or multi-topic focus/track behavior."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP: card model, visual/focus/track, source/evidence, rights/qualification and handoff requirements are explicit.",
+    "engineering": "CONFIRMED_E_GAP: no Live HomeCardViewModel constructor; liveCards remains empty; knowledge-card focus/track/source/evidence presentation is not connected.",
+    "data": "No G5 visual_stage qualification exists in production, so no eligible Live knowledge object can be consumed even if the client path were completed.",
+    "permission": "No bypass allowed; HOME may not infer rights/qualification from summary or Demo fixture. PublishedWork path independently rechecks current watch eligibility.",
+    "test": "Production evidence covers PublishedWork card and HOME→WATCH only; no positive Live knowledge card, focus/track, source/evidence, or HOME→EXP path test.",
+    "root_cause": "The Live card presentation layer still consumes only Demo HomeCardViewModel; no complete Live card model/projection is built, while upstream production has no G5 visual_stage inputs. The PublishedWork section is a distinct limited path."
+  },
+  "findings": [
+    {
+      "id": "HOM004-F01",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "Live knowledge card model and consumer are absent; HomeDiscoveryStage uses empty liveCards, so no Live card browsing/focus/track occurs."
+    },
+    {
+      "id": "HOM004-F02",
+      "type": "LIMITED_PRODUCTION_SUCCESS",
+      "detail": "One separate eligible PublishedWork card renders and opens the exact WorkRevision in WATCH; this is HOM-010 scope, not Live knowledge-card browsing."
+    },
+    {
+      "id": "HOM004-F03",
+      "type": "UPSTREAM_PRODUCTION_DATA_LIMITATION",
+      "detail": "G5 visual_stage qualification count is zero, so there are no legal Live knowledge cards to render."
+    },
+    {
+      "id": "HOM004-F04",
+      "type": "TEST_EVIDENCE_LIMITATION",
+      "detail": "Batch13 production checks do not cover Live knowledge card focus/track/source/evidence or HOME→EXP; Demo fixtures cannot be used as Live evidence."
+    }
+  ],
+  "limitations": [
+    "本轮复用当前Blob未变化的H-01/G-02、WP-G4-01、Batch13/14生产证据；没有重复执行浏览器或生产查询。",
+    "Batch13 26/26 PASS仅限一个PublishedWork卡片和空态，不代表HOM-004全量通过。",
+    "没有G5 visual_stage资格，禁止构造Live知识卡或以Demo补位。",
+    "多尺度语义层级、推荐与附近线索属于HOM-006/007/009等独立能力，不在本项混合裁定。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "H-01/G-02; §11.3.2—§11.3.7; §13.3"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "HOM-004 direct edges H-01/G-02"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+      "blob_sha": "9e697a1523b96c7139424dd74fd525d3dfa906b2",
+      "locator": "H01-SR04/SR05/SR06; Live track empty; no Live HomeCardViewModel"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-02-20261225.json",
+      "blob_sha": "8f98ebd41325d5420b3a8e68dc50a9b5a8450312",
+      "locator": "G02-SR02 typed reference projection not implemented"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+      "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+      "locator": "§2 HOM-004 scope; §4 current model; §5 ADAPT"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c",
+      "locator": "HomeCardViewModel Demo model; separate PublishedWorkCardViewModel"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+      "locator": "Live cards empty; focus/track consumes cards collection"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "locator": "one eligible PublishedWork card; zero knowledge cards; exact WorkRef/return"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea",
+      "locator": "no G5 visual_stage qualification"
+    }
+  ]
+}

@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 174,
+    "remaining_capabilities": 173,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -70,10 +70,10 @@
       "EXP-008"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 16,
-    "total_adjudicated_count_reported": 134,
-    "total_adjudicated_with_retrievable_detailed_decision": 125,
-    "next_capability_id": "HOM-004"
+    "a16_new_root_cause_adjudications": 17,
+    "total_adjudicated_count_reported": 135,
+    "total_adjudicated_with_retrievable_detailed_decision": 126,
+    "next_capability_id": "HOM-005"
   },
   "rows": [
     {
@@ -670,7 +670,28 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "主题/作品卡片字段、焦点、来源/证据与进入EXP/WATCH有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_WITH_CONFIRMED_ENGINEERING_AND_UPSTREAM_G5_DATA_GAPS",
+        "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_KNOWLEDGE_CARD_BROWSING_AND_FOCUS_NOT_CONNECTED; LIMITED_PUBLISHED_WORK_CARD_PATH_PRODUCTION_VERIFIED",
+        "root_cause_type": "ENGINEERING_MISSING_LIVE_HOME_CARD_VIEWMODEL_AND_CARD_CONSUMER_WITH_UPSTREAM_G5_VISUAL_STAGE_ABSENT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-004-20261225.json",
+        "wp_owner": "WP-G4-01",
+        "direct_mapping_edges": [
+          "H-01",
+          "G-02"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "H-01",
+          "G-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646"
+      }
     },
     {
       "order": 21,
@@ -5111,7 +5132,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "HOM-004",
     "HOM-005",
     "HOM-006",
     "HOM-009",
