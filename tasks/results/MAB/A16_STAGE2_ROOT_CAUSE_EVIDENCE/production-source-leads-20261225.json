@@ -224,6 +224,36 @@
       "blob_sha": "e16c6b35664626f75273d99aef99c9359ee2b57c",
       "lines": "209-229, 271-317",
       "fact": "D00 execution authorization is created as pending and approval binds registry digest and hold epoch; the inspected approval function does not independently evaluate a structured deployment-environment scope."
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "lines": "1199-1242, 1267-1269, 3282-3291, 4275-4298",
+      "fact": "Studio offers a manual private-original upload control that posts to /api/studio/attachments and returns rights_status=declared_unverified. The D00 selection list filters to BOUND originals only and the D00 button is disabled unless a BOUND original and valid page are selected. The manual-upload handler only refreshes the original list; it does not submit provider/title/catalog/source URI/rights metadata or invoke a source-registration action."
+    },
+    {
+      "path": "apps/web/app/api/studio/attachments/route.ts",
+      "blob_sha": "61b3f4f8f557c3f78e5bdea9e030f6d059c759bc",
+      "lines": "26-36, 63-105, 121-132",
+      "fact": "POST /api/studio/attachments requires the private-original feature flag, validates owner/session/origin/rights_declared/file bytes, stores a private original and returns rights_status=declared_unverified. GET checks the separate private-source-registration lookup to label originals BOUND/UNBOUND; POST does not create that source registration."
+    },
+    {
+      "path": "packages/data-access/src/private-source-registration-repository.mjs",
+      "blob_sha": "537a42a356d3756d5842aa0bd067f8ddf1b12a9e",
+      "lines": "72-90",
+      "fact": "The app-facing private source registration repository exposes lookup only; it has no manual register/bind write method."
+    },
+    {
+      "path": "pipelines/data-production/workers/private-evidence-stage.mjs",
+      "blob_sha": "e2ef35a2e713ba790a1079bf31fc92432dd7508a",
+      "lines": "139-203, 173-206",
+      "fact": "The private D00 worker verifySourceIntake requires an existing readRegistration, then derives and persists Y01 source need, Y02 catalog entry, Y03 candidate verification and subsequent Y04-Y08 intake records; it fails closed if these write/read dependencies are absent."
+    },
+    {
+      "path": "pipelines/data-production/adapters/private-evidence-adapters.mjs",
+      "blob_sha": "cf2a375cece64384c9418766e077ff891cc058be",
+      "lines": "54-117",
+      "fact": "The private D00 adapter requires a registered private original scope and a trusted privateEvidenceWorker.verifySourceIntake; it will HOLD if the private worker or registration binding is unavailable."
     }
   ],
   "conclusions": {
@@ -237,10 +267,12 @@
       "The visible source candidate list is not constrained to providers supported by the source-acquisition route; the selected LOC candidate therefore has no working acquisition adapter.",
       "For both A16 projects, project-scoped D00 source_needs/resource_catalog/acquisition_attempts/candidate_verifications/priority_assessments and source.sources/source_versions/raw_items all remain zero; no successful source acquisition or formal D00 intake is recorded.",
       "The runtime discovery adapter set includes LOC and zh-wikisource, but neither has a canonical entry in the machine-readable Provider Registry; therefore the candidates are outside the registered provider governance and have no approved provider-specific acquisition contract.",
-      "The source-selection endpoint accepts any RESEARCH_LEAD with a non-empty locator, while the acquisition route only supports Shanghai Library and Wikimedia Commons; selecting LOC or Wikisource cannot complete acquisition and is routed to the Commons adapter, which rejects the provider."
+      "The source-selection endpoint accepts any RESEARCH_LEAD with a non-empty locator, while the acquisition route only supports Shanghai Library and Wikimedia Commons; selecting LOC or Wikisource cannot complete acquisition and is routed to the Commons adapter, which rejects the provider.",
+      "Studio's manual upload UI/API stores a private original as declared_unverified but does not create a private source registration; the D00 flow only accepts BOUND originals and the D00 private worker requires an existing registration.",
+      "The app-facing private-source-registration repository exposes lookup only, and the Studio manual-upload flow has no subsequent metadata-binding/register action. Thus a manually uploaded original remains UNBOUND and cannot be selected for D00 from the current Studio UI."
     ],
     "separate_handoff_gap_for_follow_up": "The candidate selection endpoint persists sourceAcquisitionSelection only. A separate source-acquisition endpoint exists, but it only supports Shanghai Library and Commons, routes every non-SHL provider to Commons, and has no LOC/Wikisource adapter. The two A16 tasks have no project-scoped formal D00 or registered source rows. The end-to-end user-facing handoff and its design contract remain subject to further review.",
-    "design_question_not_yet_finalized": "The user-facing selection and source-acquisition path does not expose an explicit supported-provider matrix or an explanatory unavailable state. Whether this is a missing D2/D3 design contract or only an E3 integration/allowlist omission remains to be resolved by checking the complete Studio source-intake design and the registered provider policy. A separate safety question remains: the production-registry activation reason is explicitly local-isolated-only, but the inspected runtime policy loader checks status/enabled and does not parse a structured environment scope. The actual production deployment's cloud-execution configuration and whether a production authorization request can be created/approved were not verified; no production run or authorization exists for either A16 task. Treat this as NOT_VERIFIED/HOLD, not as evidence that production D00 is authorized.",
+    "design_question_not_yet_finalized": "The user-facing selection and source-acquisition path does not expose an explicit supported-provider matrix or an explanatory unavailable state. Whether this is a missing D2/D3 design contract or only an E3 integration/allowlist omission remains to be resolved by checking the complete Studio source-intake design and the registered provider policy. A separate safety question remains: the production-registry activation reason is explicitly local-isolated-only, but the inspected runtime policy loader checks status/enabled and does not parse a structured environment scope. The actual production deployment's cloud-execution configuration and whether a production authorization request can be created/approved were not verified; no production run or authorization exists for either A16 task. Treat this as NOT_VERIFIED/HOLD, not as evidence that production D00 is authorized. Whether the product design intentionally requires all manual uploads to be registered through a provider-specific acquisition adapter, or should provide a separate user-mediated source metadata/rights registration workflow, is a D2/D3 design question. The current Studio UI does not expose such a manual registration step; exact D00 design intent must be checked before final D/E assignment.",
     "limits": [
       "This is a read-only cloud audit; no browser was used.",
       "No product code, database, Storage, permissions, RLS or deployment was changed.",
@@ -340,6 +372,17 @@
       "control_d00_execution_authorizations": 0,
       "control_production_runs": 0,
       "interpretation": "Neither task has a D00 execution authorization or production run. This is consistent with no D00 execution having occurred; it does not by itself prove an engineering defect."
+    },
+    "private_originals": {
+      "operation": "SELECT only",
+      "target_project_ids": [
+        "6f1a8b89-d24a-49e5-b5a8-c5b98219a44d",
+        "2b90b9fd-7f0b-4c3d-8a00-4ba32bd6d933"
+      ],
+      "private_original_rows": 0,
+      "stored_verified_rows": 0,
+      "pending_rows": 0,
+      "interpretation": "Neither A16 project has a private original stored in studio.private_originals."
     }
   }
 }
