@@ -1,0 +1,205 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "64092bf660b98b3aa9a164851d6b88cbe229a056",
+  "mapping_id": "G-06",
+  "mapping_title": "Token、共享原语与可访问性",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "sections": [
+      "§6.1 G-06",
+      "§2.2",
+      "§2.3",
+      "§11.2",
+      "B3-CL-UX-001",
+      "B3-CL-PDW-001"
+    ]
+  },
+  "detailed_experience_contract": {
+    "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+    "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536",
+    "section": "§1.3 Shared Visual Tokens; §1.4 Shared Component Responsibilities"
+  },
+  "direct_capability_edges": [
+    "GL-018"
+  ],
+  "context_or_dependency_edges": [
+    "GL-002",
+    "EXP-019",
+    "MOH-003",
+    "MOH-004"
+  ],
+  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "sub_responsibilities": [
+    {
+      "id": "G06-SR01",
+      "responsibility": "13项正式色彩Token唯一来源及值一致性",
+      "status": "STATIC_AND_UNIT_TESTED",
+      "evidence": "five-ui.css :root declares paper-50/paper-100/surface/ink-900/ink-700/teal-700/teal-100/line/muted/warm-accent/success/warning/danger with values matching experience contract §1.3; stc01-global-tokens.test.ts checks all 13."
+    },
+    {
+      "id": "G06-SR02",
+      "responsibility": "Typography, font families, radii and spacing rules use consistent shared tokens/contract",
+      "status": "PARTIAL_STATIC",
+      "evidence": "five-ui.css declares --mo-font-ui, --mo-font-editorial and radius-control/card/panel; base spacing is defined as 4px multiples in experience contract and CSS uses direct spacing values. No named spacing token scale or full token-consumption audit was executed in this unit."
+    },
+    {
+      "id": "G06-SR03",
+      "responsibility": "Global token consumption and no workface duplication of global class names",
+      "status": "STATICALLY_RECONFIRMED",
+      "evidence": "RootLayout imports global five-ui.css; workface CSS files admin/auth/explore/personal/studio/watch and local styles do not redefine .mo-* global selectors. experience/jinze-water-net/experience.css uses distinct local moh(en)-prefixed component classes, not duplicate .mo-* globals."
+    },
+    {
+      "id": "G06-SR04",
+      "responsibility": "Shared Button/Input/Focus/Loading/Empty/Error/ReducedMotion primitives",
+      "status": "PARTIAL_IMPLEMENTATION",
+      "evidence": "five-ui.css contains .mo-btn and .mo-empty-related classes, global :focus-visible and prefers-reduced-motion baseline. No generic reusable shared Input/Loading/Error primitive or component was found in app/components; .mo-nav__search-input and .mohen-host__input are component-specific, not shared Input primitive. MohenShared exports Host-specific StatusBadge/Mark/Hint/Panel/ContextSummary, not general shared form/state primitives."
+    },
+    {
+      "id": "G06-SR05",
+      "responsibility": "Keyboard focus visible and focus return semantics",
+      "status": "STATIC_PARTIAL_BROWSER_NOT_RUN",
+      "evidence": "Global :focus-visible outline exists; GlobalNav/MohenHost implement Escape and focus return; MobilePrimaryNav uses aria-label/aria-current. No current keyboard traversal/return/focus order browser receipt."
+    },
+    {
+      "id": "G06-SR06",
+      "responsibility": "Semantic headings, screen-reader labels/live regions and touch target accessibility",
+      "status": "STATIC_PARTIAL_H16_NOT_RUN",
+      "evidence": "MohenMark aria-label/expanded/haspopup; MohenHint role=status aria-live=polite; MohenPanel role=dialog aria-label; MobilePrimaryNav aria-current. No cross-workface semantic heading/label/target-size or screen-reader execution evidence."
+    },
+    {
+      "id": "G06-SR07",
+      "responsibility": "Reduced-motion preference globally respected",
+      "status": "STATIC_AND_UNIT_TESTED",
+      "evidence": "five-ui.css @media(prefers-reduced-motion: reduce) disables scroll behavior and collapses animation/transition duration; stc01-global-tokens.test.ts asserts the rule exists. No browser/device preference test."
+    },
+    {
+      "id": "G06-SR08",
+      "responsibility": "Color contrast and state not communicated by color alone",
+      "status": "NOT_VERIFIED",
+      "evidence": "StatusBadge pairs text labels with tone classes; CSS defines success/warning/danger colors. No automated contrast-ratio test or browser visual inspection in this audit unit."
+    },
+    {
+      "id": "G06-SR09",
+      "responsibility": "Font enlargement control GL-018",
+      "status": "DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE",
+      "evidence": "GL-018 strategy row is ADMIT_A_DESIGN_ONLY_LIMITED; WP-G4-05/B3 specify A−/A+/reset and five scales 100/125/150/175/200%, session-only, 200% at 320px with keyboard/aria-live. No FE/BE/DATA code authorized. Current absence of control is not an engineering omission."
+    },
+    {
+      "id": "G06-SR10",
+      "responsibility": "320—1440px responsive and 200% font scale reflow",
+      "status": "PARTIAL_CSS_NOT_BROWSER_VERIFIED",
+      "evidence": "CSS has desktop/tablet/mobile breakpoints and G-03 tablet adaptation; no actual browser matrix for 320/768/900/1279/1280/1440 or 200% text zoom. H-16 remains NOT_RUN."
+    }
+  ],
+  "wp_traceability": {
+    "candidate_wps": [
+      "WP-G4-05",
+      "WP-G4-04",
+      "WP-G4-01",
+      "WP-G4-02"
+    ],
+    "wp_g4_05": {
+      "scope": [
+        "GL-001",
+        "GL-002 navigation presentation",
+        "GL-004",
+        "GL-010",
+        "GL-011",
+        "GL-012",
+        "GL-018"
+      ],
+      "historical_verdict": "READY_WITH_LIMITATIONS",
+      "independent_review": "PASS_WITH_LIMITATIONS",
+      "report_blob": "3973d6b35fe99b6a3b89fd26b69e6ad724392361",
+      "review_blob": "9806dadccbad8449b9368fd81118f2993e2054a2"
+    },
+    "finding": "WP-G4-05 owns GL-018 design-only font-scale specification and navigation/accessibility slice, but does not demonstrate all G-06 shared Button/Input/Loading/Empty/Error/ReducedMotion primitives across six workfaces. WP-G4-04/01/02 consume some shared Host/HOME/EXP primitives, but no exact G06 subresponsibility-to-WP acceptance mapping was established. WP historical readiness is not H-16 accessibility PASS.",
+    "status": "PARTIAL_NOT_FULLY_RECONCILED"
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+    },
+    {
+      "path": "apps/web/app/styles.css",
+      "blob_sha": "14003f7a2fa177a4edf0c0ec9b649d50962a1ff6"
+    },
+    {
+      "path": "tests/unit/stc01-global-tokens.test.ts",
+      "blob_sha": "303ce224534c4a0fef8192237a7c2a3463666bc2"
+    },
+    {
+      "path": "apps/web/app/components/mohen/MohenShared.tsx",
+      "blob_sha": "1cac894ca68056d4b28633a600dfd212a45b9925"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+      "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1"
+    }
+  ],
+  "other_css_scan": [
+    "apps/web/app/admin.css",
+    "apps/web/app/auth.css",
+    "apps/web/app/explore.css",
+    "apps/web/app/personal.css",
+    "apps/web/app/studio.css",
+    "apps/web/app/watch.css",
+    "apps/web/app/styles.css"
+  ],
+  "ci_evidence": {
+    "run_id": 51731205451,
+    "conclusion": "success",
+    "unit_tests_step": "success",
+    "playwright_step": "isolated specifications parse (no DB/browser)",
+    "meaning": "Static token unit tests are included in the successful unit-test job; no accessibility browser/assistive-technology execution."
+  },
+  "findings": [
+    {
+      "id": "G06-F01",
+      "type": "IMPLEMENTATION",
+      "finding": "Only Button and Empty-related CSS primitives are identifiable; no generic shared Input/Loading/Error primitives found. Existing Host/search-specific input styles are not shared primitives.",
+      "status": "CONFIRMED_PARTIAL"
+    },
+    {
+      "id": "G06-F02",
+      "type": "EVIDENCE",
+      "finding": "H-16 keyboard/screen-reader/touch/contrast/reduced-motion/multi-viewport real accessibility validation remains NOT_RUN; static CSS and unit assertions do not close it.",
+      "status": "CONFIRMED_NOT_RUN"
+    },
+    {
+      "id": "G06-F03",
+      "type": "DESIGN_ONLY",
+      "finding": "GL-018 font enlargement is an A-line design-only admission; no code authorization. Absence of font scale UI is not an E-class engineering failure.",
+      "status": "CONFIRMED_BOUNDARY"
+    },
+    {
+      "id": "G06-F04",
+      "type": "WP_TRACEABILITY",
+      "finding": "WP-G4-05 covers GL-018 design and navigation slice, but G-06's full shared primitives and six-workface consumption have no complete subresponsibility-to-WP acceptance map.",
+      "status": "PARTIAL_NOT_VERIFIED"
+    }
+  ],
+  "validation": {
+    "unit_test": "CI success; token value/focus/reduced-motion static assertions",
+    "browser": "NOT_RUN",
+    "screen_reader": "NOT_RUN",
+    "keyboard": "NOT_RUN",
+    "touch_target": "NOT_RUN",
+    "contrast": "NOT_RUN",
+    "responsive_viewports": "NOT_RUN"
+  },
+  "verdict": "COLOR_TOKENS_AND_BASIC_FOCUS_REDUCED_MOTION_STATIC_BASELINE_PRESENT; SHARED_INPUT_LOADING_ERROR_PRIMITIVES_PARTIAL; GL018_FONT_SCALE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE; H16_REAL_ACCESSIBILITY_VALIDATION_NOT_RUN",
+  "next": "Continue G-07; retain H-16 real accessibility and G-06 shared primitive/WP trace gaps."
+}
