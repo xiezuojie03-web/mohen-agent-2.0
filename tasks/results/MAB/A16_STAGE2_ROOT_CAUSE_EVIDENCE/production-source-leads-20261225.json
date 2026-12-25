@@ -1,0 +1,191 @@
+{
+  "schema": "mohen.a16.stage2-source-relevance-audit.v1",
+  "audit_date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "audited_head": "fc21936402851501e2cf7c448dba7452931e8ff8",
+  "evidence_kind": "read_only_production_database_snapshot_plus_current_main_source_review",
+  "production_database_project": "fwrhxddcpkibsnmddcfl",
+  "query_scope": {
+    "relation": "public.research_tasks",
+    "task_ids": [
+      "b7a1e17d-a039-455e-ac18-e1a9e80c185f",
+      "5124f72a-e266-44fe-b90d-ae9f6f70a533"
+    ],
+    "fields": [
+      "task_id",
+      "status",
+      "created_at",
+      "checkpoint.researchLeads",
+      "checkpoint.knowledgeRoute",
+      "checkpoint.gapProjection"
+    ],
+    "operation": "SELECT only; no writes"
+  },
+  "tasks": [
+    {
+      "task_id": "b7a1e17d-a039-455e-ac18-e1a9e80c185f",
+      "project_id": "6f1a8b89-d24a-49e5-b5a8-c5b98219a44d",
+      "sequence": "first-created-original-task",
+      "status": "done",
+      "research_lead_count": 5,
+      "leads": [
+        {
+          "provider": "wikimedia-commons",
+          "title": "苏州古城门 - panoramio",
+          "source_type": "image",
+          "content_availability": "image_scan",
+          "epistemic": "RESEARCH_LEAD",
+          "score": 0.4,
+          "match_score": 0
+        },
+        {
+          "provider": "wikimedia-commons",
+          "title": "Xiangmen 2016-02-10 143727",
+          "source_type": "image",
+          "content_availability": "image_scan",
+          "epistemic": "RESEARCH_LEAD",
+          "score": 0.4,
+          "match_score": 0
+        },
+        {
+          "provider": "wikimedia-commons",
+          "title": "Xiangmen 2016-02-10 141048",
+          "source_type": "image",
+          "content_availability": "image_scan",
+          "epistemic": "RESEARCH_LEAD",
+          "score": 0.4,
+          "match_score": 0
+        },
+        {
+          "provider": "zh-wikisource",
+          "title": "苏州启车宝网络科技有限公司、严宝林等股东出资纠纷民事一审民事判决书",
+          "source_type": "primary_text",
+          "content_availability": "catalog_only",
+          "epistemic": "RESEARCH_LEAD",
+          "score": 0.4,
+          "match_score": 0
+        },
+        {
+          "provider": "zh-wikisource",
+          "title": "苏州舞威文化娱乐发展有限公司、王亮合同纠纷民事一审民事判决书",
+          "source_type": "primary_text",
+          "content_availability": "catalog_only",
+          "epistemic": "RESEARCH_LEAD",
+          "score": 0.4,
+          "match_score": 0
+        }
+      ],
+      "assessment": "The three Commons records are modern Suzhou/Xiangmen image leads and may have limited present-day visual/context value, but do not establish historical water-network evolution. The two civil judgments are irrelevant to the commissioned research topic."
+    },
+    {
+      "task_id": "5124f72a-e266-44fe-b90d-ae9f6f70a533",
+      "project_id": "2b90b9fd-7f0b-4c3d-8a00-4ba32bd6d933",
+      "sequence": "second-created-duplicate-task-used-in-stage2-ui-observation",
+      "status": "done",
+      "research_lead_count": 3,
+      "leads": [
+        {
+          "provider": "loc",
+          "title": "Tracing pathways : interdisciplinary studies on modern and contemporary East Asia",
+          "source_type": "image",
+          "content_availability": "image_scan",
+          "epistemic": "RESEARCH_LEAD",
+          "score": 0.4,
+          "match_score": 0
+        },
+        {
+          "provider": "zh-wikisource",
+          "title": "苏州启车宝网络科技有限公司、严宝林等股东出资纠纷民事一审民事判决书",
+          "source_type": "primary_text",
+          "content_availability": "catalog_only",
+          "epistemic": "RESEARCH_LEAD",
+          "score": 0.4,
+          "match_score": 0
+        },
+        {
+          "provider": "zh-wikisource",
+          "title": "苏州舞威文化娱乐发展有限公司、王亮合同纠纷民事一审民事判决书",
+          "source_type": "primary_text",
+          "content_availability": "catalog_only",
+          "epistemic": "RESEARCH_LEAD",
+          "score": 0.4,
+          "match_score": 0
+        }
+      ],
+      "assessment": "All three records are non-responsive to the specific Suzhou ancient-city water-network evolution topic. The LOC item is a broad East Asia interdisciplinary publication and its metadata states the resource was not viewed; the two Wikisource items are unrelated civil judgments."
+    }
+  ],
+  "confirmed_code_evidence": [
+    {
+      "path": "apps/web/lib/mohen-agent/source-discovery.ts",
+      "blob_sha": "da6547e77e128eddcbd7f3295748bf7c4d531aa3",
+      "lines": "23-41, 113-115, 172-178",
+      "fact": "LOC is treated as a title-search provider and unconditionally receives title relevance; Wikisource uses substring matching against any query term; the top-level list is assembled from title hits plus limited body-only hits."
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve-loc.ts",
+      "blob_sha": "65ad20a44ddf3c149f7755094863c8762d465d24",
+      "lines": "83-89",
+      "fact": "LOC retrieval sends q=term to the general search endpoint and takes returned results; it does not establish that every result title matches the term."
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve-wikisource.ts",
+      "blob_sha": "027f438de43702338de2c0006da801bfbfb467b1",
+      "lines": "75-104",
+      "fact": "Wikisource sends broad srsearch terms and retains returned titles; query matching is not constrained to the commissioned subject."
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research.ts",
+      "blob_sha": "10e565c455a2ac57e1da5248909c33bdc7395678",
+      "lines": "351-359",
+      "fact": "Studio's external discovery calls discoverExternalSources and converts its results to RESEARCH_LEAD records."
+    },
+    {
+      "path": "data/fixtures/source-providers.json",
+      "blob_sha": "ffa885bb08d5c3ecb920cd3f24402b56988e02dc",
+      "lines": "145-149",
+      "fact": "The Wikimedia Commons provider record explicitly states Commons must not be used for discovery and may only be used for retrieval when an upstream authoritative identity declaration identifies the image."
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+      "lines": "517-565",
+      "fact": "Selecting a source candidate writes sourceAcquisitionSelection into the task checkpoint; it does not itself create a D00 source-catalog registration, Y03 verification, Y06 priority assessment, acquisition attempt, original asset, or G0 decision."
+    },
+    {
+      "path": "tests/unit/source-discovery.test.ts",
+      "blob_sha": "979bb790f820c857350b610e3b0d10dcdef163ab",
+      "lines": "37-114",
+      "fact": "Tests verify multi-channel merge and title-versus-body ranking, but do not test unrelated same-city title matches, broad LOC full-text false positives, or the explicit Commons discovery prohibition."
+    },
+    {
+      "path": "pipelines/data-production/workers/source-candidate-verification.mjs",
+      "blob_sha": "5f8ba9a056eed253615862139e8c417904972a1d",
+      "lines": "29-30, 86-91",
+      "fact": "Formal intake Y03 requires sourced place_name and era expansions; missing these dimensions leaves the candidate not admissible."
+    },
+    {
+      "path": "pipelines/data-production/workers/source-priority-assessment.mjs",
+      "blob_sha": "ef5e47d783696faaf66bb2e6a259004886f882d9",
+      "lines": "33-60",
+      "fact": "Formal intake Y06 derives selected/deferred/excluded from Y03 verdict and explicitly leaves relevance unknown if not assessed; it is separate from the discovery module's lexical rank label."
+    }
+  ],
+  "conclusions": {
+    "confirmed_engineering_root_causes": [
+      "LOC results are promoted to title matches without checking title or subject relevance.",
+      "Wikisource title matching accepts any query-term substring, so a generic place-name mention in a company/litigation title is sufficient to bypass body-only filtering.",
+      "Wikimedia Commons is called during discovery despite the provider registry's explicit retrieval-only restriction.",
+      "All converted leads are assigned score=0.4 and matchScore=0, so the persisted result does not express differentiated relevance.",
+      "The unit tests do not cover the observed false-positive classes."
+    ],
+    "separate_handoff_gap_for_follow_up": "The user-visible candidate selection currently persists a selection marker only; formal D00 intake and acquisition remain separate and are not evidenced as having started.",
+    "design_question_not_yet_finalized": "Whether the exact semantic relevance dimensions, negative filters, minimum thresholds and user-facing explanation are sufficiently specified in the normative D00/Y06 design needs a complete design-to-code comparison before assigning any D-class root cause.",
+    "limits": [
+      "This is a read-only cloud audit; no browser was used.",
+      "No product code, database, Storage, permissions, RLS or deployment was changed.",
+      "RESEARCH_LEAD is not a qualified source or historical fact."
+    ]
+  }
+}
