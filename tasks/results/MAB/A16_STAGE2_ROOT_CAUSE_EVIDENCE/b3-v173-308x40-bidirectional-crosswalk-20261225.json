@@ -1,9 +1,9 @@
 {
-  "schema": "mohen.a16.b3-v173-308x40-bidirectional-crosswalk.v2",
+  "schema": "mohen.a16.b3-v173-308x40-bidirectional-crosswalk.v3",
   "audit_date": "2026-12-25",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "audited_head_before_artifact": "b0aa038b53b4c57d84ac434e2163b6524b524146",
+  "audited_head_before_artifact": "47c1b1a4d43351a6fad7976bd7feb6d74a96b1c4",
   "authoritative_design": {
     "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
     "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
@@ -60,8 +60,8 @@
     },
     {
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308-capability-locator-scan-20261225.json",
-      "blob_sha": "11d879b9f4b78bd34c01837963ad0cf2d5f100a6",
-      "scope": "15 unchanged historical-reference capabilities plus current new relationship search."
+      "blob_sha": "f8bc297951ae3976da8d13511c511f74ceef3a91",
+      "scope": "15 unchanged historical-reference capabilities plus current new relationship search, including W-03 direct schema/RLS edges for WAT-010/WAT-019."
     }
   ],
   "method": "Sparse 308×40 crosswalk. Each capability row lists direct Mapping responsibility edges separately from context/dependency edges. If the same Mapping ID was previously listed in both sets, direct ownership takes precedence and the duplicate context edge is removed. Reverse lists are generated for each current B3 V1.73 Mapping ID from the same normalized capability-row set.",
@@ -73,8 +73,8 @@
     "confirmed_no_direct_edge": [
       "KNO-008",
       "KNO-009",
-      "KNO-011",
       "KNO-020",
+      "KNO-011",
       "KNO-023",
       "PER-022"
     ],
@@ -82,16 +82,16 @@
       "EXP-007",
       "EXP-008"
     ],
-    "direct_mapping_edges": 390,
-    "context_or_dependency_edges": 370,
+    "direct_mapping_edges": 392,
+    "context_or_dependency_edges": 368,
     "direct_edge_capability_distribution": {
       "0": 8,
-      "1": 224,
-      "2": 64,
+      "1": 222,
+      "2": 66,
       "3": 10,
       "4": 2
     },
-    "multi_direct_capability_rows": 76,
+    "multi_direct_capability_rows": 78,
     "mappings_in_current_b3": 40,
     "mappings_with_at_least_one_direct_capability": 40,
     "mappings_with_zero_direct_capability": [],
@@ -913,14 +913,13 @@
       "mapping_id": "W-03",
       "title": "watch_sessions迁移、RLS与历史孤儿隔离",
       "direct_capability_ids": [
+        "WAT-019",
+        "WAT-010",
         "XWK-015"
       ],
-      "context_or_dependency_capability_ids": [
-        "WAT-019",
-        "WAT-010"
-      ],
-      "direct_count": 1,
-      "context_or_dependency_count": 2,
+      "context_or_dependency_capability_ids": [],
+      "direct_count": 3,
+      "context_or_dependency_count": 0,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -2904,14 +2903,13 @@
       "capability_id": "WAT-019",
       "capability_name": "结束本次体验",
       "direct_edges": [
-        "W-02"
-      ],
-      "context_or_dependency_edges": [
+        "W-02",
         "W-03"
       ],
+      "context_or_dependency_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "W-02 owns WatchSession progress/completion lifecycle; W-03 is the physical session schema/RLS boundary. END_SESSION/END_EXPERIENCE event and ended_at/completion_state/exit_reason semantics remain a design gap.",
+      "basis": "W-02 owns WatchSession progress/completion lifecycle; W-03 is the physical session schema/RLS boundary. END_SESSION/END_EXPERIENCE event and ended_at/completion_state/exit_reason semantics remain a design gap. W-03 is also a direct technical schema/RLS edge because the capability's authoritative WatchSession state is physically stored in the W-03 session contract; W-02 remains the business lifecycle/progress owner. WAT-019's ended_at/completion_state/exit_reason fields remain an identified schema/design gap, not a reason to treat W-03 as unrelated.",
       "candidate_mapping_ids": [],
       "source": "current_v173_new_relationship_search"
     },
@@ -3021,14 +3019,13 @@
       "capability_id": "WAT-010",
       "capability_name": "阅读进度",
       "direct_edges": [
-        "W-02"
-      ],
-      "context_or_dependency_edges": [
+        "W-02",
         "W-03"
       ],
+      "context_or_dependency_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "W-02 owns WatchSession progress and CAS; W-03 is the physical session schema/RLS/migration boundary.",
+      "basis": "W-02 owns WatchSession progress and CAS; W-03 is the physical session schema/RLS/migration boundary. W-03 is also a direct technical schema/RLS edge because the capability's authoritative WatchSession state is physically stored in the W-03 session contract; W-02 remains the business lifecycle/progress owner. WAT-019's ended_at/completion_state/exit_reason fields remain an identified schema/design gap, not a reason to treat W-03 as unrelated.",
       "candidate_mapping_ids": [],
       "source": "current_v173_new_relationship_search"
     },
