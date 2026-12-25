@@ -65,7 +65,7 @@
     },
     {
       "path": "apps/web/app/explore/page.tsx",
-      "blob_sha": "not-captured-in-this-audit-response"
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707"
     },
     {
       "path": "apps/web/app/explore/ExploreWorkbench.tsx",
@@ -73,7 +73,7 @@
     },
     {
       "path": "apps/web/lib/explore-entry.ts",
-      "blob_sha": "not-captured-in-this-audit-response"
+      "blob_sha": "62dc41079ca9a3a28e068590a98fa174f8839060"
     },
     {
       "path": "tests/e2e/stc02-c01-home-exp-journey.spec.ts",
