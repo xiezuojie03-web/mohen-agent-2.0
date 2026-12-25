@@ -15,7 +15,8 @@ V1.0是A01—A15及A16/A17事实、证据、责任分类和遗留事项的唯一
 ## V0.8校准基线、V0.9首轮结果与V1.0当前A16执行状态
 
 - V0.8校准前main HEAD：`909b1e2a1f996f3248ab969f24765b0cd115d576`
-- A16启动核验main HEAD：`0399e16efdc98d5d77506693780fa92a651385cd`\n- V1.0方法校准前main HEAD：`1d5391459672cb9fc01c9958a0af9d3dbe215b11`
+- A16启动核验main HEAD：`0399e16efdc98d5d77506693780fa92a651385cd`
+- V1.0方法校准前main HEAD：`1d5391459672cb9fc01c9958a0af9d3dbe215b11`
 - V0.7报告Blob：`e44c8b284a83b92e72a97e6f1d0a016a9410b886`
 - V0.5原始事实Blob：`2e682a6e6d38ab7aeefa44f02ce472e08be2ae73`
 - V0.6责任分类Blob：`d514e528c2414811e8d2412758eacec672825173`
