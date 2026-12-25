@@ -1,0 +1,270 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "mapping": "C-06",
+  "title": "六工作面↔唯一墨痕（Global Host / Context / Session / Task continuity）",
+  "audited_at": "2026-12-25",
+  "source_head": "63ee6cd6689d59c9a93bb32c9c9a766cc3fdfa51",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "user_journey_question": "普通用户能否在HOME、EXP、Studio、WATCH、Personal、Admin六个工作面始终使用同一个全局墨痕；Host是否读取当前工作面真实情境，在用户明确确认后创建唯一M5任务，跨面持续回读同一Root/Task/Receipt/Checkpoint，刷新/断线恢复并在换账号、撤权、越权时安全清理？",
+  "findings": [
+    {
+      "id": "C06-01",
+      "user_behavior": "六个工作面始终看到唯一全局墨痕，而不是各自的聊天宿主",
+      "design": "B3 §3.7 C-06、§2.2、§13.6.1及B3-CL-HOST-001要求RootLayout唯一Host、六面只提供Adapter，不建立六套Agent/Host",
+      "engineering": "apps/web/app/layout.tsx只装配一个MohenHostProvider和一个MohenHost；2026-12-23 Batch-04生产Playwright在六面分别观测hostCount=1/navCount=1/mobileNavCount=1/sealCount=1，无第二聊天面",
+      "classification": [
+        "IMPLEMENTED",
+        "PRODUCTION_BROWSER_VERIFIED"
+      ],
+      "result": "PASS_LOCAL_SCOPE"
+    },
+    {
+      "id": "C06-02",
+      "user_behavior": "Host知道用户当前在哪个工作面及当前对象/项目/任务",
+      "design": "六个Adapter须提供最小真实TypedRef、Project/Task引用、intent/purpose/scope、ReturnAnchor；路由识别不是权限或业务上下文",
+      "engineering": "host-context按pathname识别工作面并读取activeAdapter.getContext；六面均注册Adapter，但HOME/EXP/WATCH/Personal/Admin没有合法projectRef，Personal typedObjectRefs为空，Studio提供projectRef/taskRef；Batch-04生产确认五面无本人projectRef时诚实拒绝，Studio可生成确认预览",
+      "classification": [
+        "PARTIAL_ADAPTER_CONTEXT",
+        "PROJECT_BINDING_GAP"
+      ],
+      "result": "PARTIAL"
+    },
+    {
+      "id": "C06-03",
+      "user_behavior": "用户输入委托后先看清影响并明确确认，拒绝不执行",
+      "design": "B3要求所有需确认动作明确确认；未确认/拒绝不创建任务",
+      "engineering": "Live Host previewSubmission先构造待确认proposal；confirmPending(false)清除待确认项不POST；Batch-04生产浏览器在Studio显示影响范围，拒绝后projects/research-tasks写请求为0；其他五面因缺项目绑定而拒绝且保留输入",
+      "classification": [
+        "IMPLEMENTED",
+        "PRODUCTION_BROWSER_VERIFIED"
+      ],
+      "result": "PASS_LOCAL_SCOPE"
+    },
+    {
+      "id": "C06-04",
+      "user_behavior": "确认后产生真实唯一研究任务，而不是模拟消息",
+      "design": "复用M5 ResearchTask/Brief/ResearchEvent/Checkpoint与Delegation/ExecutionReceipt；不得另建任务引擎或把Agent响应当任务完成",
+      "engineering": "live-task-store确认后复用POST /api/studio/projects及POST /api/studio/research-tasks；生产既有任务0b287f41…关联Project ca12b00c…，真实status/events/51条receipts/settled checkpoint均可读取；但该历史项目/任务只有Studio真实创建证据，不能证明六面均可发起",
+      "classification": [
+        "IMPLEMENTED_FOR_STUDIO",
+        "LIMITED_PRODUCTION_EVIDENCE"
+      ],
+      "result": "PARTIAL"
+    },
+    {
+      "id": "C06-05",
+      "user_behavior": "跨工作面继续看到同一个任务与真实状态",
+      "design": "六面引用同一Root/Task；TaskReceipt从真实任务状态/事件聚合，ExecutionReceipt与Checkpoint分别引用各自真源；目标端重新鉴权",
+      "engineering": "同一浏览器内LiveTaskStore为模块级singleton，Host订阅该store；各Adapter的subscribeTaskState也订阅同一store；host-task-sync仅window CustomEvent广播task created/settled，不持久化Envelope/Receipt。Studio订阅该事件并读取本地任务上下文；未取得HOME/EXP/WATCH/Personal/Admin跨面同一Project/Root/Task生产正向旅程",
+      "classification": [
+        "PARTIAL_SAME_BROWSER_SYNC",
+        "CROSS_SURFACE_ROOT_NOT_VERIFIED"
+      ],
+      "result": "PARTIAL"
+    },
+    {
+      "id": "C06-06",
+      "user_behavior": "刷新、重新进入或断网恢复后仍恢复同一任务",
+      "design": "按B3 §13.6.1重读既有M5状态/事件，不新建任务；Checkpoint引用必须来自真实持久化对象",
+      "engineering": "live-task-store自身仅内存singleton；刷新后只能由当前Adapter提供的精确taskRef调用adoptTask重读。当前仅Studio历史任务页面提供taskRef；Batch-04证明Studio历史任务重开/刷新可恢复该任务，未证明其他五面可恢复同一Root/Task。断网重连只触发GET status/events；生产证据中online后观察到sameTaskStillShown=false，随后Studio重新打开历史任务才恢复",
+      "classification": [
+        "STUDIO_RESTORE_IMPLEMENTED",
+        "OTHER_SURFACES_NOT_PERSISTED",
+        "RECOVERY_EDGE_FINDING"
+      ],
+      "result": "PARTIAL"
+    },
+    {
+      "id": "C06-07",
+      "user_behavior": "用户的对象、来源、证据和返回位置随任务正确传递",
+      "design": "ContextEnvelopeV1须包含actor/session、intent/purpose/scope、精确object/source/evidence TypedRefs@Revision及ReturnAnchor；目标端重新核验；Envelope不是权限凭证",
+      "engineering": "Live提交请求按现有测试构造仅包含prompt/topic/project_id/idempotency_key；没有将activeContext中的typedObjectRefs/sourceRefs/evidenceRefs/returnAnchor持久化进ResearchTask/Brief/checkpoint。ContextEnvelope在当前host-context中只从DemoSession handoffTrail取得；Live requestHandoff直接return，不生成Live Envelope。属于Live业务上下文谱系断点",
+      "classification": [
+        "ENGINEERING_INTEGRATION_GAP",
+        "PERSISTED_CONTEXT_LINEAGE_MISSING"
+      ],
+      "result": "NOT_CONNECTED"
+    },
+    {
+      "id": "C06-08",
+      "user_behavior": "用户看到准确的任务进展、错误、阻塞和可执行动作",
+      "design": "TaskReceipt按真实状态/事件/回执合成；不得将ResearchEvent伪装ExecutionReceipt；nextAllowedActions由服务端返回；通知中心不作为第二消息中心",
+      "engineering": "Live status/events被读取并映射为TaskReceipt/AgentMessage；Host错误状态可见，TaskReceipt含真实checkpoint/receipt references；但Adapter getAllowedActions六面均返回空列表，Host可执行动作与服务端next_allowed_actions/各面业务动作未形成完整通用映射；没有证明六面统一反馈链",
+      "classification": [
+        "PARTIAL_TASK_PROJECTION",
+        "ACTION_CONTRACT_NOT_CONNECTED"
+      ],
+      "result": "PARTIAL"
+    },
+    {
+      "id": "C06-09",
+      "user_behavior": "跨账号、越权或权限撤回时不再显示私有任务",
+      "design": "任务读取按Task Owner，跨Owner需具名动作范围Grant；身份由服务端可信Session派生；私有状态/事件必须private,no-store",
+      "engineering": "status Route直接按Owner检查并所有分支private,no-store；events Route调用guardRoute ownerOnly，成功/本地privateJson响应为private,no-store，但guardRoute自身401/403响应未附private,no-store。Batch-04生产peer events 403响应cache-control为public, max-age=0, must-revalidate；匿名events 401为private,no-store。越权正文被拒绝，但拒绝响应缓存头不满足B3合同",
+      "classification": [
+        "OWNER_CHECK_FAIL_CLOSED",
+        "ENGINEERING_CACHE_HEADER_DEFECT"
+      ],
+      "result": "PARTIAL_WITH_SECURITY_FINDING"
+    },
+    {
+      "id": "C06-10",
+      "user_behavior": "Live与Demo不会串数据或伪造真实完成",
+      "design": "DemoSession/模拟Receipt必须独立标记，不得调用Live Runtime或混同真实任务",
+      "engineering": "mode由DemoSession存在决定；Demo安装network guard并使用DemoMohenAdapter；Host Live分支复用M5 routes，Demo结果标记simulated；进入Demo时clear Live私有投影。生产Batch-04监测无/api/mohen/*请求，Studio拒绝探针未产生写入",
+      "classification": [
+        "IMPLEMENTED",
+        "PRODUCTION_BROWSER_VERIFIED"
+      ],
+      "result": "PASS_LOCAL_SCOPE"
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "D-C06-01",
+      "type": "DESIGN",
+      "status": "NOT_CONFIRMED",
+      "detail": "B3 §13.6.1定义了Envelope字段与服务端校验/持久化目标，但需要继续核对MHKA/EXPERIENCE/API/PERSISTENCE合同与M5 Task/Brief数据模型是否将Live Host上下文的具体落点、允许缺省的字段和每类工作面输入规则完全施工化；本轮不以当前未传递直接推断设计缺失。"
+    },
+    {
+      "id": "E-C06-01",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "detail": "Live Host创建任务请求没有传递或持久化ContextEnvelope的对象/来源/证据/ReturnAnchor谱系；Demo handoff与Live任务创建是两条不相连的路径。"
+    },
+    {
+      "id": "E-C06-02",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "detail": "仅Studio Adapter提供可用Project/Task绑定；其余五个工作面在Batch-04生产测试中无本人projectRef而被拒绝，未形成六面合法任务接线。"
+    },
+    {
+      "id": "E-C06-03",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "detail": "Host LiveTaskStore为浏览器内存singleton；跨刷新恢复依赖当前工作面重新提供taskRef，目前只证明Studio历史任务重开路径，非六面通用恢复。"
+    },
+    {
+      "id": "E-C06-04",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "detail": "research-tasks events Route的guardRoute拒绝分支不保证private,no-store；Batch-04生产Peer 403 events响应实际返回public, max-age=0, must-revalidate。"
+    },
+    {
+      "id": "E-C06-05",
+      "type": "ENGINEERING",
+      "status": "PARTIAL",
+      "detail": "Adapter getAllowedActions均为空；统一Host任务动作与各工作面合法动作/服务端next_allowed_actions尚未形成完整闭环。"
+    }
+  ],
+  "responsibility": {
+    "primary_mapping": "C-06",
+    "capability_edges": [
+      "GL-003",
+      "GL-017",
+      "XWK-012",
+      "MOH-001—MOH-020",
+      "AST-013",
+      "KNO-007"
+    ],
+    "work_packages": [
+      "WP-G4-04",
+      "WP-G4-05",
+      "WP-G4-06",
+      "WP-G1-04",
+      "WP-G1-05",
+      "WP-G3-01",
+      "WP-G5-02",
+      "WP-G6-04",
+      "WP-G7-05"
+    ],
+    "note": "上述为本轮可识别的跨包责任范围，不代表已完成全部308能力到唯一WP施工子责任的最终映射。C-06只拥有唯一Host与全局连接/状态投影责任；各业务面继续拥有自身对象真源、Project绑定、权限和专业动作。"
+  },
+  "evidence_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§3.7 C-06; §6.1 C-06; §13.6.1"
+    },
+    {
+      "path": "apps/web/app/layout.tsx",
+      "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-task-sync.ts",
+      "blob_sha": "6ff1ca08d7947d8c68b3d704cb59abba51be77fe"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/adapter-contract.ts",
+      "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/types.ts",
+      "blob_sha": "a1a3bd0c5f2a57a9dbb4dfe9f4a9d22c8b0d5c4a"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/status/route.ts",
+      "blob_sha": "5e600714231724d986e6c3aaffe1d5b615a2edd5"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/events/route.ts",
+      "blob_sha": "9e7422a529990fbc0c28f0b5aa6761ef4467f76c"
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "blob_sha": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d"
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    }
+  ],
+  "limitations": [
+    "未运行当前HEAD生产浏览器；Batch-04生产证据为2026-12-23历史快照，按原范围继承。",
+    "未对生产任务执行暂停/停止/恢复写操作；用户pause/stop仅有隔离单测与只读回读。",
+    "未完成六工作面同一Project/Root/Task生产正向旅程。",
+    "未取得Live ContextEnvelope在M5任务/Brief/Checkpoint中的持久化谱系证据。",
+    "未完成308能力—40Mapping—唯一WP施工子责任逐项归因。"
+  ]
+}
