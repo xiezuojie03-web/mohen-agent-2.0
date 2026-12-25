@@ -83,7 +83,7 @@
       "mapping_id": "S-02",
       "current_section": "##### S-02｜Project/Owner/Membership\n\n- **设计来源：** R4 Studio；Studio V1.1 §2/§9.1\n- **专业合同：** SECURITY、API、PERSISTENCE、KALC\n- **当前工程事实：** Project/Session/Owner部分存在；ACTIVE Membership及子对象作用域不完整，相关表RLS关闭。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`\n- **施工边界与数据/API/事件/权限：** 复用Project/Session；Membership/ProjectRole须服务端真源；不接受客户端project_id或roles自报。\n- **依赖与责任角色：** Studio/Identity/DB Owner；依赖AUTH-01/AUTH-02。\n- **验收与回归：** 无Membership拒绝；Owner/Project隔离、禁用/过期/撤权负测；R-06/R-11。\n- **失败、恢复与回滚：** Session/DB失败默认拒绝；恢复重新核成员；回滚仅回退适配层。\n- **HOLD/DEFER及解除条件：** H-02/H-09 HOLD。\n- **专业授权门：** 不新增字段/策略/权限；需Identity/DB授权。\n",
       "assessment": {
-        "review": "项目成员/角色不再是纯概念缺失：identity.project_memberships、governance_grants、invites、access_requests表和identity函数存在；/api/admin/access-governance与/api/personal/access及其领域服务存在。但生产表记录均0，project_memberships无真实成员行；Owner配置未验证，admin14迁移文件未出现在生产migration ledger，身份对象迁移谱系未对齐。旧RLS关闭事实已被当前154表全RLS开启快照取代。",
+        "review": "项目成员/角色不再是纯概念缺失：identity.project_memberships、governance_grants、invites、access_requests表和identity函数存在；/api/admin/access-governance与/api/personal/access及其领域服务存在。但生产表记录均0，project_memberships无真实成员行；Owner配置未验证，admin14迁移文件未出现在生产migration ledger，身份对象迁移谱系未对齐。旧RLS关闭事实已被当前154表全RLS开启快照取代。 Production identity Membership/GovernanceGrant objects exist but have no live rows; migration lineage remains unresolved.",
         "status": "PARTIAL; data/Owner/config/migration lineage not verified"
       }
     },
