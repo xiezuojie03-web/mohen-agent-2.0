@@ -1,0 +1,193 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "S-04",
+  "mapping_title": "DirectorPlan、研究Snapshot、WorkRevision、CAS与恢复",
+  "audited_main_head": "f2e9f4d61bdc452deac729fe385a63a24a208605",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "section": "S-04; §11.5.11.3—§11.5.11.4; §13.4—§13.5"
+  },
+  "mapping_relationship": {
+    "direct_count": 25,
+    "context_or_dependency_count": 7,
+    "direct_capability_ids": [
+      "STD-C02",
+      "STD-C03",
+      "STD-C05",
+      "STD-C08",
+      "STD-C10",
+      "STD-C12",
+      "STD-C14",
+      "STD-D02",
+      "STD-D03",
+      "STD-D05",
+      "STD-C01",
+      "STD-C04",
+      "STD-C07",
+      "STD-C11",
+      "STD-D01",
+      "STD-D04",
+      "STD-D06",
+      "STD-D07",
+      "STD-009",
+      "STD-C06",
+      "STD-C09",
+      "STD-C13",
+      "STD-D08",
+      "AST-009",
+      "AST-011"
+    ],
+    "context_or_dependency_capability_ids": [
+      "KNO-020",
+      "KNO-021",
+      "STD-B05",
+      "STD-R16",
+      "ADM-007",
+      "GAT-009",
+      "AST-015"
+    ]
+  },
+  "user_journey": {
+    "goal": "用户从已研究的同一Project/Root接受导演方向，开始创作；每次保存都产生可回溯的不可变WorkRevision；遇到冲突或恢复历史版本时，不丢失新内容、不覆盖历史，也不让他人代替Owner修改；提交前重新核验权利和资格。"
+  },
+  "code_facts": [
+    {
+      "path": "apps/web/app/api/studio/director-plans/route.ts",
+      "blob_sha": "45582f76de5b97a16d11161023d1c3ce7a9fcbb5",
+      "fact": "H1/H2调用要求Project与Delegation；读取同一Project的服务端研究材料；要求授权Grant、非空材料、research snapshot hash及private_material_ids；无条件不允许直接把只读Project输入当成可执行外发授权。"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843",
+      "fact": "createDirectorPlan验证绑定列存在、Project Owner与ACTIVE状态、Delegation属于同Project且有root_task_ref；保存Project、Delegation、Root ref、snapshot hash与source refs。"
+    },
+    {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c",
+      "fact": "研究snapshot stableSnapshot包含project_id、project_scope、asset/original/read/evidence refs、layer coverage、gaps和private_material_ids；没有root_task_id或research_task_id。该读取按Project聚合资产与原件，不是Root专属快照。"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66",
+      "fact": "createWorkDraft要求Project由服务端Owner持有且ACTIVE，创建publication.works与首个publication.work_revisions；Studio正式正文真源为publication.work_revisions。"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843",
+      "fact": "commitWorkRevision验证Plan与Work同Owner、同Project且均有Project绑定；把plan_id/selected/project_id/delegation_id/root_task_ref/research_snapshot_hash写入director_source；INSERT以当前revision_no条件和唯一键冲突作为CAS仲裁。"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/revisions/route.ts",
+      "blob_sha": "b46dd617f21d4af9ba22445b750313af14176693",
+      "fact": "GET从publication.work_revisions读取Owner私有不可变历史；POST保存时传入session.uid作为actorUserId，拒绝外部Owner/Project的Plan。expected_revision_no当前为可选字段。"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/restore/route.ts",
+      "blob_sha": "6e89f402b9bd97db463806a1b101b1938bffdd0a",
+      "fact": "恢复使用source_revision_id、expected_revision_no、operation_id调用既有forkWorkRevision；恢复创建新revision并保留历史，不覆盖源版本。Route使用guardRoute默认ownerOnly=false。"
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "blob_sha": "GUARD_CURRENT_MAIN",
+      "fact": "guardRoute默认ownerOnly=false时调用canAccess(table,id,uid,isOperatorSession)，而canAccess明确允许owner或operator。"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/rewrite-beat/route.ts",
+      "blob_sha": "809630bef4547f33f3764c0866e276870f141384",
+      "fact": "局部改稿路由同样使用默认ownerOnly=false；随后调用reviseBeat，未向函数传入actor身份。"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/media-selection/route.ts",
+      "blob_sha": "089e35df72526e89f3212539570cade242a31073",
+      "fact": "正式媒体选择接口明确返回HOLD，原因是当前权利与精确Revision绑定尚未具备。"
+    },
+    {
+      "path": "tests/unit/studio-director-project-binding.test.ts",
+      "blob_sha": "060cf894e623c389ca8cdc146395a45ba11f7194",
+      "fact": "Mock单测覆盖同Owner、ACTIVE Project、Delegation同Project、Root ref、研究snapshot hash/source refs、缺列/缺绑定拒绝。"
+    },
+    {
+      "path": "tests/unit/studio-work-project-binding.test.ts",
+      "blob_sha": "17683f63bb3f8fc20a5a81d492f99ba7be848de4",
+      "fact": "Mock单测覆盖Studio Work必须绑定Owner ACTIVE Project、缺Project或迁移时HOLD。"
+    },
+    {
+      "path": "tests/unit/studio-work-stages-boundary.test.ts",
+      "blob_sha": "6ed346bb94136913a8edd862ad3da9a6a6eb6283",
+      "fact": "Mock单测覆盖私有Plan按Owner与精确Revision绑定、研究状态需真实Receipt和当前材料权限。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "S04-F01",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E implementation",
+      "finding": "DirectorPlan、Work与Project/Owner绑定代码存在；Plan还保存Delegation与Root ref，WorkRevision保留Plan及Root/Snapshot来源引用。"
+    },
+    {
+      "id": "S04-F02",
+      "status": "CONFIRMED_GAP",
+      "class": "E binding completeness",
+      "finding": "服务端研究Snapshot仅按Project聚合，stableSnapshot没有root_task_id/research_task_id；createDirectorPlan虽从Delegation取root_task_ref并将其与snapshot_hash一并保存，却未证明该snapshot本身属于同一Root。故S-04要求的Project+Delegation+Root+ResearchSnapshot同谱系绑定未完整实现。"
+    },
+    {
+      "id": "S04-F03",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E CAS contract",
+      "finding": "WorkRevision INSERT具备原子head条件与冲突处理；但revision POST API将expected_revision_no设为可选，commitWorkRevision也允许缺省后采用读取到的当前head。服务端CAS防并发覆盖仍在，但调用方观察版本的强制前置条件未被接口合同强制。"
+    },
+    {
+      "id": "S04-F04",
+      "status": "CONFIRMED_ENGINEERING_DEFECT",
+      "class": "E authorization",
+      "finding": "restore与rewrite-beat两个写操作使用guardRoute默认ownerOnly=false；guard.ts默认路径将operator视为可访问者；forkWorkRevision/reviseBeat未另行接收并验证Owner actor。故Operator角色可通过这两个路径跨Owner恢复/改写作品。此为当前代码可证实的授权边界缺陷，未执行攻击或生产操作。"
+    },
+    {
+      "id": "S04-F05",
+      "status": "CONFIRMED_HOLD",
+      "class": "E feature completion",
+      "finding": "media-selection API当前固定返回HOLD(media_selection_requires_current_rights_and_revision_binding)，正式媒资选择未完成。"
+    },
+    {
+      "id": "S04-F06",
+      "status": "CONFIRMED",
+      "class": "E canonical source",
+      "finding": "当前WorkRevision历史GET、保存和恢复均以publication.work_revisions为正文真源；Studio generic asset repository拒绝work_revision，符合不建第二正文的现行合同。"
+    },
+    {
+      "id": "S04-F07",
+      "status": "HISTORICAL_CONFLICT_REQUIRES_SCHEMA_RECONCILIATION",
+      "class": "D/E migration lineage",
+      "finding": "2026-11-14历史迁移仍定义studio.work_revisions.content/beats等正文列与persist_private_work_revision；当前应用路径使用publication.work_revisions。现行WP-G1-08/B3要求publication正文真源、studio表仅作封套。当前main代码未显示此历史私有正文写入路径仍被调用，但本轮未核生产迁移状态、所有DB消费者与视图依赖；不得宣称物理Schema已消除双正文风险。"
+    },
+    {
+      "id": "S04-F08",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E restore",
+      "finding": "Studio UI当前已按source_revision_id/expected_revision_no/operation_id调用恢复，并读取snake_case响应；此前WP-G1-08报告记录的字段不匹配问题在当前main UI中已得到修正。forkWorkRevision通过operation_id幂等和expected head创建新修订，保留历史。"
+    },
+    {
+      "id": "S04-F09",
+      "status": "NOT_VERIFIED",
+      "class": "E5 production",
+      "finding": "DirectorPlan、WorkRevision、CAS竞争、断网重试、恢复、重新资格化和同一Project/Root用户旅程仍缺当前生产浏览器与生产回执证据；单测/MOCK不等于Live验收。"
+    },
+    {
+      "id": "S04-F10",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "S-04在V1.73 crosswalk中有25条直接能力边、7条上下文/依赖边；所有能力→WP→施工子责任→当前代码/生产回执的逐项追溯尚未完成。"
+    }
+  ],
+  "historical_wp": "WP-G1-02承担DirectorPlan/H1/H2链；WP-G1-08承担WorkRevision历史/差异/Fork恢复。其历史报告是研究输入，不代替当前main与生产证据。",
+  "disposition": "PARTIAL_WITH_FINDINGS; Mapping not passed.",
+  "restrictions": [
+    "No code, schema, migration, RLS, GRANT, production data or deployment changes.",
+    "No production work mutation, restore, media selection, submission, Provider spend or Gate signing.",
+    "No Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
