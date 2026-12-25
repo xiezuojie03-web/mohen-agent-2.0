@@ -1,0 +1,179 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-013",
+  "capability_name": "个人等级与申请",
+  "audited_at": "2026-12-25",
+  "source_head": "0c450bed7f16d6c154cda294e40d7113cedecb7f",
+  "verdict": "CONFIRMED_DESIGN_AND_ENGINEERING_GAP_PRODUCTLEVEL_APPLICATION_APPROVAL_AND_DECISION_LIFECYCLE_NOT_DEFINED_OR_IMPLEMENTED",
+  "root_cause_type": "DESIGN_GAP_INCOMPLETE_PRODUCTLEVEL_LIFECYCLE_CONTRACT_PLUS_ENGINEERING_NOT_IMPLEMENTED",
+  "final_adjudication": true,
+  "acceptance_status": "HOLD_DESIGN_AUTHORITY_AND_ENGINEERING_MISSING",
+  "user_behavior": "普通用户应能看到当前Reader/Explorer/Creator产品等级及其生效状态；在平台政策允许时申请目标等级，查看申请受理、资格校验、审批主体、决定理由与回执，且只有正式ProductLevelDecision写入并回读后才获得对应能力；等级暂停、降级、撤销和过期应有清晰状态及历史。ProductLevel不得被当作数据库角色、项目Membership、Grant、Owner或审核资格。",
+  "design_basis": {
+    "status": "PARTIALLY_COVERED_NOT_IMPLEMENTATION_GRADE_COMPLETE",
+    "current_b3": "B3 V1.73 §3.5 A-04; §11.6.4 P5; §11.6.5; §11.7; §3.7 C-07",
+    "direct_mapping_edges": [
+      "A-04"
+    ],
+    "context_edges": [
+      "AUTH-01",
+      "A-03"
+    ],
+    "security_contract": "SECURITY_ACCESS_CONTRACT §12.1/§12.3/§14.3",
+    "api_contract": "API_TOOL_CONTRACT §10.2",
+    "missing施工级_elements": [
+      "ProductLevel application resource and exact request fields",
+      "eligibility policy and rule evaluation contract",
+      "request/verification/approval/rejection/withdrawal/suspension/revocation/expiry state machine with transition guards",
+      "authoritative ProductLevel Approver identity/authority source and delegation limits",
+      "ProductLevelDecision schema, append-only history, actor/reason/policy-version/effective-time and readback receipt",
+      "request/decision API operations, response/error/idempotency/concurrency contract",
+      "user-facing status, notification and appeal/retry presentation",
+      "physical persistence binding, RLS/GRANT and negative acceptance matrix"
+    ],
+    "authority_gap": "SECURITY_ACCESS_CONTRACT requires a platform-policy-designated ProductLevel Approver; B3 records the approver/authority source as unresolved. No source reviewed names the authorized platform approver or establishes a usable authority reference.",
+    "design_gap_found": true,
+    "interpretation": "SECURITY §12.1 establishes ProductLevel meanings and broad lifecycle invariants; §14.3 distinguishes approval responsibilities and API §10.2 names possible response fields. These are semantic/target-level rules, not a complete construction-grade application/decision/receipt contract. PERSISTENCE_BINDING_CONTRACT has no ProductLevel persistence binding; B3 does not close the missing request state machine, approver source, API/persistence and UI acceptance details."
+  },
+  "mapping": {
+    "mapping_id": "A-04",
+    "relationship_status": "CURRENT_V173_DIRECT_EDGE_RECONFIRMED",
+    "direct_capability_ids": [
+      "GL-013",
+      "ADM-019",
+      "ADM-020",
+      "ADM-018",
+      "ADM-021",
+      "ADM-030"
+    ],
+    "unique_wp": "NOT_IDENTIFIED",
+    "wp_assignment_status": "MISSING_DIRECT_WP_RESPONSIBILITY",
+    "historical_wp_overlap": "WP-G7-02 covers only partial overlapping identity capabilities and does not include GL-013 as a direct capability edge; it cannot be inherited as GL-013's unique WP.",
+    "conclusion": "A-04 is the direct Mapping, but the available current WP evidence does not establish a unique WP/sub-responsibility for GL-013. Do not fabricate WP-G7-02 ownership or mark Mapping complete."
+  },
+  "engineering_evidence": {
+    "endpoints": "apps/web/app/api/auth/me/route.ts and apps/web/app/api/session/me/route.ts return user_id/email/username/roles/account_status; neither returns current_product_level nor level_status. apps/web/app/api/auth/register/route.ts creates public.users with roles only; ordinary accounts receive member role. ProductLevel is not inferred from roles[].",
+    "ui": "apps/web/app/register/page.tsx handles account registration and optional invite input only; no ProductLevel request or decision UI exists in current app paths. Historical R4 prototype UI is not a production service or persisted application.",
+    "schema": "Current production Supabase project fwrhxddcpkibsnmddcfl is ACTIVE_HEALTHY, PostgreSQL 17.11.0.002. Read-only information_schema inspection shows public.users columns are user_id,email,username,password_hash,roles,status,created_at,updated_at,session_not_before; no product_level/level_status fields. No ProductLevel-specific table/column was found in application schemas.",
+    "generic_access_request": "Production identity.access_requests exists but action_code CHECK allows only project.view, project.research, project.author, project.curate, platform.operator, platform.reviewer; ProductLevel application is not a supported action. Current production counts: access_requests=0, access_events=0, project_memberships=0, governance_grants=0, invites=0; user_accounts=11.",
+    "persistence": "PERSISTENCE_BINDING_CONTRACT contains no ProductLevel binding; current production schema has no ProductLevel-specific request, decision or history entity.",
+    "security": "No ProductLevel-specific endpoint, repository, service, event, policy, migration or current UI flow found. public.users.roles[] is a separate role list and cannot be used as ProductLevel.",
+    "result": "No production ProductLevel entitlement field, request record, approver decision, decision receipt or level history exists. The capability is not implemented."
+  },
+  "d_e_classification": {
+    "design": "CONFIRMED_DESIGN_GAP: semantic enum and broad approval principles exist, but the application/decision/receipt lifecycle and authoritative ProductLevel Approver source are not specified at implementation-grade.",
+    "engineering": "CONFIRMED_NOT_IMPLEMENTED: no production ProductLevel field, application entity, decision/history entity, API, repository/service or user-facing flow.",
+    "data": "CONFIRMED_SCHEMA_AND_PERSISTENCE_GAP: production public.users has no ProductLevel fields; no dedicated ProductLevel tables; generic access_requests excludes product_level action.",
+    "permission": "CONFIRMED_AUTHORITY_SOURCE_HOLD: platform ProductLevel Approver must be designated by policy; no authoritative approver/Grant reference identified. Must remain default-deny; do not infer Owner, Operator or Agent authority.",
+    "test": "No ProductLevel-specific E2E, API, unit or production lifecycle evidence identified; no valid production positive/negative approval path to test.",
+    "root_cause": "ProductLevel was specified only as a three-value account capability enum and identity boundary, while the construction-grade application/eligibility/approval/decision/history/receipt and approver-authority contract was never completed. Consequently no ProductLevel application service, persistence, API, permission or user journey was built. A-04→WP responsibility mapping also fails to assign GL-013 to a unique WP."
+  },
+  "findings": [
+    {
+      "id": "GL013-F01",
+      "type": "CONFIRMED_DESIGN_GAP",
+      "detail": "B3 and supporting contracts do not define an implementation-grade ProductLevel application/approval state machine, qualification rules, decision/receipt/history contract, or complete API/persistence/UI acceptance contract."
+    },
+    {
+      "id": "GL013-F02",
+      "type": "CONFIRMED_AUTHORITY_HOLD",
+      "detail": "No platform-policy-designated ProductLevel Approver/authority reference is established. Project Owner, Operator and Agent cannot be presumed to hold this authority."
+    },
+    {
+      "id": "GL013-F03",
+      "type": "CONFIRMED_ENGINEERING_NOT_IMPLEMENTED",
+      "detail": "Production schema, auth/session responses, registration route, UI, API and repository contain no ProductLevel lifecycle implementation; roles[] cannot substitute."
+    },
+    {
+      "id": "GL013-F04",
+      "type": "CONFIRMED_MAPPING_RESPONSIBILITY_GAP",
+      "detail": "A-04 direct edge includes GL-013, but WP-G7-02 only covers partial overlap and does not directly own GL-013; no unique WP/sub-responsibility is currently evidenced."
+    },
+    {
+      "id": "GL013-F05",
+      "type": "PRODUCTION_AND_TEST_EVIDENCE_GAP",
+      "detail": "No ProductLevel application/decision production records or positive/negative lifecycle tests exist; current production access_requests action allowlist excludes ProductLevel."
+    }
+  ],
+  "limitations": [
+    "本轮只读GitHub main与生产Supabase元数据/计数；未修改代码、Schema、Migration、RLS/GRANT、角色、生产数据或部署。",
+    "没有为缺失的ProductLevel Approver指定人或角色；保持PENDING_AUTHORITY/HOLD。",
+    "不把public.users.roles[]中的creator角色、R4静态原型或通用identity.access_requests误认成ProductLevel。",
+    "没有唯一WP可被证据确认；A-04直接Mapping关系已复核，但WP责任缺口保留，不冒认WP-G7-02。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§3.5 A-04; §11.6.4 P5; §11.6.5; §3.7 C-07; GL-013 HOLD"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+      "locator": "§12.1/§12.3/§14.3"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+      "locator": "§10.2 ProductLevel machine semantics"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae",
+      "locator": "No ProductLevel binding section or match"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "GL-013 direct edge A-04; dependencies AUTH-01/A-03"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-04-20261225.json",
+      "blob_sha": "3fbaffc9222d753c11aac6d653bcd44a30d3067b",
+      "locator": "mapping_relationship; A04-F02; production_snapshot.product_level; WP trace"
+    },
+    {
+      "path": "tasks/implementation/MAB/AUTHORITY_INDEX.md",
+      "blob_sha": "8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66",
+      "locator": "WP-G7-02 historical scope and partial overlap"
+    },
+    {
+      "path": "apps/web/app/api/auth/me/route.ts",
+      "blob_sha": "fa441966c3785603fdc9995ae0ec71231435b71b",
+      "locator": "GET response user fields"
+    },
+    {
+      "path": "apps/web/app/api/session/me/route.ts",
+      "blob_sha": "fa8f798101e3fcdfa6f14977888768fe9424c20c",
+      "locator": "GET response user fields"
+    },
+    {
+      "path": "apps/web/app/api/auth/register/route.ts",
+      "blob_sha": "db6357b20d3189bafbb3c9ed8915152c767f417c",
+      "locator": "public.users INSERT roles only"
+    },
+    {
+      "path": "apps/web/app/register/page.tsx",
+      "blob_sha": "774b19462f83397455a75754cfa4f526936100a3",
+      "locator": "registration UI only; no ProductLevel request"
+    }
+  ],
+  "production_sql_evidence": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "database_version": "PostgreSQL 17.11.0.002",
+    "project_status": "ACTIVE_HEALTHY",
+    "queried_at": "2026-12-25",
+    "schema_query": "information_schema.columns for public.users, identity schema, and application tables matching ProductLevel/level request patterns",
+    "schema_result": "public.users has user_id,email,username,password_hash,roles,status,created_at,updated_at,session_not_before; no ProductLevel column/field or dedicated ProductLevel application/decision/history table found.",
+    "action_constraint_query": "pg_constraint / pg_get_constraintdef for identity.access_requests",
+    "action_constraint_result": "action_code CHECK permits project.view, project.research, project.author, project.curate, platform.operator, platform.reviewer only; no ProductLevel request action.",
+    "row_counts": {
+      "access_requests": 0,
+      "access_events": 0,
+      "project_memberships": 0,
+      "governance_grants": 0,
+      "invites": 0,
+      "user_accounts": 11
+    }
+  }
+}

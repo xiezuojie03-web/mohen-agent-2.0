@@ -83,6 +83,7 @@
 - 上述事项按 `OWNER_WORKING_AGREEMENT.md` §6 与AGENTS §6执行。执行方禁止将本节事项再次提交Owner决策或询问。
 
 ## 3. 当前真实缺口（技术/数据状态，执行方按专业链处理，不提交 Owner）
+- **A16 GL-013个人等级与申请审计发现（2026-12-25，main `0c450bed`；生产Supabase只读复核）：** ProductLevel仅有reader/explorer/creator语义与原则级身份边界，缺申请实体/资格规则/审批状态机/决定回执/等级历史等施工级合同；平台ProductLevel Approver未指定。生产public.users无ProductLevel字段，identity.access_requests action_code不支持ProductLevel申请，/api/auth/me与/session/me不返回等级状态，当前无申请/决定/历史服务。A-04是直接Mapping，但无唯一WP覆盖GL-013；不得把WP-G7-02误认作其责任包。状态保持PENDING_AUTHORITY/HOLD与NOT_IMPLEMENTED。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-013-20261225.json`；综合报告V1.66 §10.6.92。
 - **A16 GL-009通知异常恢复审计发现（2026-12-25，main `330d3d78`）：** 首屏401会清空通知私有缓存；但续页401未清空notifications/unread_count/cursor/failedCursor，失败游标重试401被当作普通续页失败，可能继续显示旧通知而不是登录要求。归类为已确认前端工程缺陷，尚未整改；生产续页/重试Session失效行为NOT_VERIFIED。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-009-20261225.json`；综合报告V1.65 §10.6.91。
 - **A16 GL-008通知已读管理审计发现（2026-12-25，main `c974f72c`）：** 服务端API/Repository/RLS按当前Principal隔离；但GlobalNav单条及全部已读Mutation缺少请求发起Actor与响应落地时当前Actor一致性校验，账户切换期间旧请求迟到回执可能污染新账户当前UI未读数/已读呈现。归类为已确认前端工程缺陷，尚未整改；生产已读写入回读与并发竞态仍NOT_VERIFIED。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-008-20261225.json`；综合报告V1.64 §10.6.90。
 > 2026-12-22 对照 main（起点 eb0a1fdb，9bfb87bd 授权补明，含本地 STC-06 工程提交与回执，详见 progress）的独立检验。分项结果按其对象、提交及时点继承。
