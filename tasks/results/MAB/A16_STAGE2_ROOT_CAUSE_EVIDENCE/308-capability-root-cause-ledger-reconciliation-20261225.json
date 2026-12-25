@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 180,
+    "remaining_capabilities": 179,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -70,10 +70,10 @@
       "EXP-008"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 10,
-    "total_adjudicated_count_reported": 128,
-    "total_adjudicated_with_retrievable_detailed_decision": 119,
-    "next_capability_id": "GL-005"
+    "a16_new_root_cause_adjudications": 11,
+    "total_adjudicated_count_reported": 129,
+    "total_adjudicated_with_retrievable_detailed_decision": 120,
+    "next_capability_id": "GL-010"
   },
   "rows": [
     {
@@ -451,7 +451,26 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "6 生产证据HOLD，暂不能完成判定",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "PRODUCTION_EVIDENCE_HOLD; 触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。"
+      "current_strategy_code_locator": "PRODUCTION_EVIDENCE_HOLD; 触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_WITH_CONFIRMED_ENGINEERING_FINDINGS_AND_PARTIAL_PRODUCTION_EVIDENCE",
+        "verdict": "CONFIRMED_ENGINEERING_GAP_GLOBAL_SEARCH_OMITS_TRUSTED_QUALIFICATION_CONTEXT_AND_HAS_NO_RESULT_PAGINATION",
+        "root_cause_type": "ENGINEERING_DEFECT_PUBLIC_SEARCH_KNOWLEDGE_RETRIEVAL_FAILS_CLOSED_DUE_MISSING_CONTEXT_PLUS_MISSING_CURSOR_CONTRACT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-005-20261225.json",
+        "wp_owner": "WP-G4-06",
+        "direct_mapping_edges": [
+          "G-07"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-07"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646"
+      }
     },
     {
       "order": 14,

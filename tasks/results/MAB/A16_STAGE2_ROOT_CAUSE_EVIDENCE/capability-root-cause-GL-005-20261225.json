@@ -1,0 +1,156 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-005",
+  "capability_name": "全局搜索入口",
+  "audited_at": "2026-12-25",
+  "source_head": "eac4cdc5170e32bd03b1b84712cfd0ca1f11a2cd",
+  "verdict": "CONFIRMED_ENGINEERING_GAP_GLOBAL_SEARCH_OMITS_TRUSTED_QUALIFICATION_CONTEXT_AND_HAS_NO_RESULT_PAGINATION",
+  "root_cause_type": "ENGINEERING_DEFECT_PUBLIC_SEARCH_KNOWLEDGE_RETRIEVAL_FAILS_CLOSED_DUE_MISSING_CONTEXT_PLUS_MISSING_CURSOR_CONTRACT",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_ENGINEERING_FINDINGS_AND_PRODUCTION_DEGRADED_EVIDENCE",
+  "user_behavior": "用户从全局导航输入关键词，应获得当前可合法公开消费的PublishedWork及明确获准进入公共索引的知识结果；搜索必须按当前consumer/purpose/scope/rights/qualification重新核验，区分正常空结果与来源降级，提供可继续浏览的结果分页；打开结果重新核验精确WorkRevision和当前资格/权利，不暴露私有草稿、研究材料或撤权对象。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+    "current_b3": "B3 V1.73 G-07; SECURITY_ACCESS_CONTRACT §13.1; EXPERIENCE_CONTRACT §10.2; API_TOOL_CONTRACT §11.1; PERSISTENCE_BINDING_CONTRACT §7",
+    "direct_mapping_edges": [
+      "G-07"
+    ],
+    "context_edges": [
+      "G-03",
+      "G-05"
+    ],
+    "requirements": [
+      "only current legally public PublishedWork or explicitly public-indexed content",
+      "recheck consumer/purpose/scope/rights/qualification/revocation at query and open",
+      "distinguish EMPTY from ERROR/DEGRADED",
+      "retain successful source results when another source degrades",
+      "result list with public status summary and next cursor",
+      "no private or unqualified knowledge exposure"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-06",
+    "unique_subresponsibility": "GL-005 GlobalSearch entry/API: query current PublishedWork and qualified public knowledge, trusted qualification context, result pagination/cursor, exact revision link and target-side reauthorization.",
+    "evidence": "WP-G4-06 §2/§3.1/§3.2 identifies GL-005 under G-07; prior production HOLD is superseded in scope by later Batch-04 production queries, but full search source availability remains degraded."
+  },
+  "engineering_evidence": {
+    "api": "apps/web/app/api/search/route.ts accepts only q; it calls retrieveMaterials(terms,12) with no trusted qualification option and listWatchEligible(); work results are title.includes(q). It returns works/knowledge/degraded but no filters, cursor or next_cursor.",
+    "qualification": "apps/web/lib/mohen-agent/retrieve.ts defaults opts={} then calls assertQualificationContext(opts.qualification); on failure it catches and returns materials=[],degraded:true,coverage=UNAVAILABLE. packages/data-access/src/qualification-read-context.mjs requires an allowlisted consumer, non-empty purpose namespace/code/version and non-empty scope; missing context throws QUALIFICATION_CONTEXT_REQUIRED. The global route never injects publicAgentContext(), unlike /api/explore/search.",
+    "work_source": "listWatchEligible() filters to currently eligible published works and returns exact work/revision refs. GlobalNav links works through buildWatchHref with work/revision and return anchor; target Watch route performs its own current publication/rights checks. This is a valid narrow work-search path.",
+    "ui_knowledge": "GlobalNav renders knowledge results as plain divs containing snippets, without a typed result destination or open action. The UI therefore cannot continue from a knowledge snippet to its source object in the current implementation.",
+    "pagination": "API_TOOL_CONTRACT §11.1 specifies logical q/filters/cursor input and next-cursor output. Current /api/search route and GlobalNav do not accept/use a search cursor or expose a load-more action; work results are capped at 12 and knowledge at 12.",
+    "result": "Search has a working published-work path but the knowledge source is structurally forced into degraded fail-closed state due missing qualification context; search pagination is absent and knowledge snippets are non-actionable."
+  },
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json",
+    "blob_sha": "5004bd1d7e062c2b14890ba9278fe1cb2a6ad35c",
+    "actual_search_hit": "suite2_fixups.searchRealHit status 200; one published work link to exact work and revision; degradedNoticeShown=true; notEmptyNotice=true. Initial suite1 attempt timed out before opening the dialog; suite2 fixup succeeded and must be the cited positive result.",
+    "actual_search_zero": "suite2_fixups.searchRealZero status 200; zero result links; degradedNoticeShown=true; notShownAsEmpty=true. This is not a healthy all-source EMPTY result.",
+    "intercepted_only": "The 500/error retry, empty response, and 8-second timeout branches were explicitly intercepted; they prove UI classification/retry behavior, not real service failures.",
+    "interpretation": "The previous WP-G4-06 statement 'do not query production' predates Batch-04. Batch-04 did execute actual production read-only queries; therefore the blanket production-query HOLD is no longer accurate. Evidence supports partial production work search, while knowledge search remains degraded."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP: G-07 and API_TOOL_CONTRACT §11.1 specify public eligibility, trusted context, cursor and next_cursor semantics.",
+    "engineering": "CONFIRMED_CURRENT_ENGINEERING_OMISSION: global /api/search omits trusted qualification context; retrieval always fails closed to degraded knowledge results. No search cursor/next_cursor or load-more flow. Knowledge snippets are inert in GlobalNav.",
+    "data": "No evidence of unauthorized data leakage; retrieveMaterials fails closed. Public work list is eligibility-filtered. The knowledge branch is unavailable rather than permissively exposed.",
+    "permission": "Fail-closed behavior prevents unqualified knowledge exposure; the missing context is an integration omission, not an RLS bypass.",
+    "test": "Batch-04 real production read-only search proves one work hit and a degraded zero result. Intercepted branches do not prove real server behavior. No healthy production knowledge hit or pagination proof.",
+    "root_cause": "The GlobalSearch route was wired to the qualified retrieval service without passing the server-owned public consumer/purpose/scope context; its default empty context is rejected by requireQualifiedReadContext, causing all knowledge retrieval to return degraded. The route/UI also do not implement the contract's cursor pagination."
+  },
+  "findings": [
+    {
+      "id": "GL005-F01",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "GET /api/search calls retrieveMaterials without qualification context; requireQualifiedReadContext rejects missing consumer/purpose/scope, and retrieveMaterials converts the exception into degraded=true with zero knowledge results."
+    },
+    {
+      "id": "GL005-F02",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "Search API accepts only q and returns no cursor/next_cursor; GlobalNav exposes no load-more. API_TOOL_CONTRACT §11.1 requires cursor and next-cursor semantics; work results are capped at 12."
+    },
+    {
+      "id": "GL005-F03",
+      "type": "CONFIRMED_USER_PATH_LIMITATION",
+      "detail": "Knowledge snippets render as non-interactive divs without a typed destination/open action; user cannot continue from a knowledge hit to its source in GlobalNav."
+    },
+    {
+      "id": "GL005-F04",
+      "type": "PRODUCTION_PARTIAL_EVIDENCE",
+      "detail": "Batch-04 real production query returned one eligible published work but degraded=true; real zero query also degraded=true. No healthy all-source empty result or qualified knowledge result demonstrated."
+    },
+    {
+      "id": "GL005-F05",
+      "type": "HISTORICAL_HOLD_SUPERSEDED_IN_PART",
+      "detail": "WP-G4-06's no-production-query HOLD predates Batch-04 actual production search; retain limitation for knowledge availability and full search, but do not claim no production query was ever performed."
+    }
+  ],
+  "limitations": [
+    "本轮只读当前main、B3/专业合同、API/Repository/GlobalNav和Batch-04生产回执；未发起新的生产搜索请求。",
+    "Batch-04实际查询只证明一个已发布作品命中及degraded结果，不证明知识检索健康。",
+    "500/空结果/超时等拦截响应只能证明前端状态处理，不能作为真实服务故障回执。",
+    "本轮未验证跨多页搜索、知识结果打开后的完整同一对象谱系。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "G-07 GlobalSearch/NotificationCenter responsibilities"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+      "locator": "§13.1 GlobalSearch public result guard"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495",
+      "locator": "§10.2 GlobalSearch public discovery"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+      "locator": "§11.1 q/filters/cursor/results/next_cursor"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae",
+      "locator": "§7 search index as rebuildable public projection"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md",
+      "blob_sha": "bf0cbc01b9286a9e25439eb93717f8f68adece21",
+      "locator": "§2/§3/§4 GL-005 previous production HOLD"
+    },
+    {
+      "path": "apps/web/app/api/search/route.ts",
+      "blob_sha": "889350f839b7a98a459ead813aeb2c7274087c63",
+      "locator": "GET q; retrieveMaterials without qualification; no cursor"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve.ts",
+      "blob_sha": "07aace7410cba04d391516225a9119c7c8ad6fb2",
+      "locator": "retrieveMaterials default opts and assertQualificationContext failure→degraded"
+    },
+    {
+      "path": "packages/data-access/src/qualification-read-context.mjs",
+      "blob_sha": "5e66a539e7e8e9438740299e36c24a6c626033c9",
+      "locator": "requireQualifiedReadContext required consumer/purpose/scope"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+      "locator": "runSearch; works links; knowledge div"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66",
+      "locator": "listWatchEligible current publication/eligibility"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json",
+      "blob_sha": "5004bd1d7e062c2b14890ba9278fe1cb2a6ad35c",
+      "locator": "suite2_fixups.searchRealHit/searchRealZero"
+    }
+  ]
+}
