@@ -86,7 +86,7 @@
     "R4/B3 §11.7.1 describes six overview blocks (current thread plus five panels); the E2E comment also says six but assertion expects seven; current live code renders nine. Demo and Live composition and test expectation are mutually inconsistent.",
     "LiveControl explicitly states no independent PersonalProfile service is connected; it shows Account/Principal identity and account preferences, not a self-described editable PersonalProfile. It correctly avoids presenting username/email/roles as a PersonalProfile.",
     "MOH-005/PD-03 is OWNER_ACCEPTED. Current account-level preference editor writes audio_muted, proactive_hints_enabled and prompt_types through /api/personal/preferences, uses expected row version, records change events and supports restore.",
-    "Resume JOURNEY/WATCH are enabled through personal-resume-source-registry; WATCH uses createWatchResumeVerifier and the formal WatchSession repository to recheck exact work/revision/device scope/current eligibility, without direct public.watch_sessions reads. PersonalWorkbench's watchEndpointConnected=false refers to the separate WATCH personal-relationship endpoint (favorites/notes, STC-05 C-05), not the Resume adapter. Therefore the LiveOverview statement that WATCH Resume is enabled is accurate; the two endpoint types must be labelled distinctly.",
+    "Resume JOURNEY/WATCH are enabled through personal-resume-source-registry; WATCH uses createWatchResumeVerifier and the formal server-side WatchSession repository, which reads public.watch_sessions under owner/work/revision/device-scope checks. It does not depend on a public HTTP /api/watch/sessions endpoint. PersonalWorkbench's watchEndpointConnected=false refers to the separate WATCH personal-relationship endpoint (favorites/notes, STC-05 C-05), not the Resume adapter.",
     "The top-of-file Workbench comment still says only /api/auth/me is live and P-03 services are not connected; current code and production data show multiple P-03 live APIs. This comment is stale."
   ],
   "routing_gap": {
@@ -160,7 +160,7 @@
       "id": "P01-F04",
       "status": "CONFIRMED_POSITIVE_WITH_BOUNDARY",
       "class": "E Resume source integration",
-      "finding": "Resume adapters JOURNEY and WATCH are enabled. WATCH is verified through createWatchResumeVerifier and the formal WatchSession service; EXP/STUDIO remain SOURCE_NOT_READY. The false-looking watchEndpointConnected=false flag refers to the separate WATCH personal-relationship endpoint (favorites/notes) owned by STC-05 C-05, not the Resume source adapter. No defect exists in the WATCH Resume empty-state wording; UI/service labels must preserve this distinction."
+      "finding": "Resume adapters JOURNEY and WATCH are enabled. WATCH is verified through createWatchResumeVerifier and the formal server-side WatchSession repository, which reads public.watch_sessions with owner, exact work/revision and device-scope checks; it does not require a public HTTP /api/watch/sessions endpoint. The false-looking watchEndpointConnected=false flag refers to the separate WATCH personal-relationship endpoint (favorites/notes, STC-05 C-05), not the Resume source adapter."
     },
     {
       "id": "P01-F05",
