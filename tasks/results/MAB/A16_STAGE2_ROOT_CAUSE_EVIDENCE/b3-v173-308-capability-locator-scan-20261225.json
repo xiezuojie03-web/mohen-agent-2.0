@@ -40,10 +40,10 @@
     "overlap_with_54": 0,
     "total_unique_capability_rows_with_current_v173_relationship_decisions": 83,
     "remaining_capability_rows_for_step4": 225,
-    "extra_direct_edges": 40,
-    "extra_context_or_dependency_edges": 21,
-    "total_direct_or_cross_cutting_direct_edges": 122,
-    "total_context_or_dependency_edges": 48,
+    "extra_direct_edges": 41,
+    "extra_context_or_dependency_edges": 24,
+    "total_direct_or_cross_cutting_direct_edges": 123,
+    "total_context_or_dependency_edges": 51,
     "historical_mapping_ref_capabilities": 69,
     "historical_mapping_ref_capabilities_retraced": 69,
     "historical_unchanged_ref_rows_retraced": 15
@@ -6474,7 +6474,7 @@
       "reason": "KNO-018 owns spatial claim object model; X-04 owns EXP spatial presentation; current direct Mapping edge remains unestablished, context/dependency requires separate decision."
     }
   ],
-  "status": "83 unique capability rows now have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 14 additional current relationships found through new stable-clause/current-scope search. 225 capability rows remain for full 308×40 bidirectional reconstruction.",
+  "status": "83 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 14 additional current relationships found through new stable-clause/current-scope search. XWK-007 is now correctly classified as a C-06 cross-cutting technical direct edge with a remaining directional Studio→Personal business-contract gap. 225 capability rows remain for full 308×40 bidirectional reconstruction.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
