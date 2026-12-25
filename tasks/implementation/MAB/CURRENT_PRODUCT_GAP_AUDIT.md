@@ -555,3 +555,14 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - C-04证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-04-20261225.json`；综合报告V1.58 §10.6.77。
 - **下一项：按B3 V1.73正式Mapping顺序继续C-05。** C-04不通过，直至Studio最终状态回读设计/工程缺口闭合、Admin对象上下文闭合、D05专业合同目标应用完成、同一新Creator/Project/Root/WorkRevision合法具备公开资格并完成生产全旅程独立复验。
 - 本轮未运行新的浏览器或生产写入，未修改产品代码、API、Schema/Migration、RLS/GRANT、生产数据或部署。
+
+## A16当前Mapping子责任核验进度（C-05，2026-12-25）
+
+- 已完成C-05 WATCH↔Personal Space首轮用户行为/服务边界核验；累计34/40项进入首轮子责任核验，最终全量通过仍为0/40。
+- C-05结论：PARTIAL_WITH_FINDINGS，不通过。WATCH页面收藏/札记/继续体验三个按钮仍disabled；Personal Save/Note API真实存在，但WATCH未调用，personal-behavior-contract中的三个watchEndpoint仍NOT_CONNECTED。
+- 已纠正历史快照：Personal Resume WATCH来源发现Route、WATCH来源Adapter及Verifier当前main已实现；恢复前逐请求重核本人、精确Work/Revision、device scope、WatchSession版本及当前发布资格，ENDED/无进度/资格失效/版本变化失败关闭。该实现不等于WATCH页面继续体验入口或双向端到端旅程已通过。
+- PersonalDataGrant生产只读快照仍为Grant/Event/Purpose/Grantee 0行，激活接口503 GRANT_ACTIVATION_HOLD；默认DENY有效，但没有活跃Grant样本验证授权消费与撤权后失效。
+- Batch-17证明WATCH进度服务的生产局部持久化、同用户隔离、精确Revision/设备作用域、幂等、结束/显式继续语义；Batch-20确认当前合格作品可观看且C-05三个按钮仍关闭。未取得生产PersonalSave/Note正向写入、Personal→WATCH同一作品恢复、撤权/删除后同对象再进入的连续浏览器证据。
+- D/E初判：核心连接设计语义已有施工级定义；E类为WATCH Live Adapter/入口未接线与跨面回执/回读未验证；生产授权与跨面恢复证据受限。关联WP-G3-04、WP-G6-01/02/04/06/07及W-02等，能力→唯一WP施工子责任纵向映射尚未完成。
+- 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-05-20261225.json；综合报告V1.58 §10.6.78。
+- 本轮未修改产品代码、API、Schema/Migration、RLS/GRANT、生产数据、Storage或部署；C-05未取得Mapping PASS。下一项按B3 V1.73正式Mapping目录顺序继续，不跳项。
