@@ -958,7 +958,7 @@
     "AST-002 is a strong exact edge: current B3 §11.5.2 retains 13-class AssetTypeShelf and current studio-asset-repository.mjs includes source_anchor in its kinds Set. This confirms only the mapping edge; it does not change the capability's separate evidence-insufficient maturity classification.",
     "For S-03, M5-01, A-02, A-03 and C-04, current Mapping responsibility still exists, but their embedded RLS/production snapshots are stale and must not be used as current implementation evidence."
   ],
-  "status": "54/54 historical impact rows extracted and individually queued for V1.73 re-trace; current V1.73 edge decisions not inherited. First direct-edge corrections/validation continue in subsequent audit sections.",
+  "status": "54/54 historical impact capabilities now have current V1.73 mapping-level direct/context/dependency edge decisions. This is not a 308×40 final matrix PASS: capability-level design gaps and implementation verdicts remain separate, and all 308 capabilities must be searched for new/current edges.",
   "revalidated_samples": [
     {
       "capability_id": "GL-001",
@@ -1070,9 +1070,662 @@
   ],
   "progress": {
     "historical_impact_rows": 54,
-    "mapping_level_edges_reconfirmed_samples": 9,
-    "capability_rows_remaining_for_full_current_v173_retrace": 45,
+    "mapping_level_edges_revalidated": 54,
+    "previously_revalidated_samples": 9,
+    "additional_edges_revalidated": 45,
+    "capability_rows_remaining_for_current_mapping_edge_retrace": 0,
     "prior_v142_status_inherited": 0,
     "final_308x40_matrix_acceptance": false
-  }
+  },
+  "revalidated_remaining": [
+    {
+      "capability_id": "DLG-001",
+      "capability_name": "D00来源接收",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains D00 source intake, original/source registration, rights and G0 chain; private-evidence-stage implements source_need and registration/qualification steps. Capability-level receipt/failure/recovery mapping remains incomplete.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "D00来源身份、原件/版本、权利、Storage指针、G0用途级资格及D01交接字段已有专业合同；但未把DLG-001独立映射到D00接收输入/输出、阶段事件/Receipt、责任主体、失败回退、恢复重启及终态验收。P0.3已有handoff语义字段，必须优先复用并建立映射，不重复造字段。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "DLG-002",
+      "capability_name": "D01载体读取",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains D01 carrier reading and G1; private-evidence-stage implements acquisition/reading stages. Capability-level ReadRun/ReadUnit event/receipt/failure/recovery mapping remains incomplete.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "ReadRun/ReadUnit、方法计划、载体定位、完整性/准确性/可追溯性、G1及异常恢复已有专业设计；但未把DLG-002独立映射到D01能力输入/输出、事件/Receipt、责任、失败分类、恢复及终态验收。必须沿用P1对G0、资产版本、方法版本、操作范围和定位的重复核验。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "DLG-003",
+      "capability_name": "D02材料理解",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains D02 material understanding and G2; current pipeline stages preserve observations and candidate verification. Capability-level stage-specific receipt/recovery mapping remains incomplete.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "L1/L2区分、材料观察、来源锚点、话语声音/陈述类型/时间层次、证据候选和G2交接已有专业设计；但未把DLG-003独立映射到D02阶段输入/输出、事件/Receipt、责任、失败回退、恢复及终态验收。不得将材料观察提升为历史事实，也不得以D02产出替代G2独立资格。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "DLG-007",
+      "capability_name": "阶段责任与交接",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "G-04",
+        "G-05"
+      ],
+      "rationale": "Current S-03 retains single D00-D05 chain, same-Root stage receipts and no stage skipping. G04/G05 are Host/Envelope/Receipt/Checkpoint collaboration boundaries, not the D/L/G stage responsibility itself. Capability-level stage responsibility and failure recovery mapping remains incomplete.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3已规定唯一D00—D05链、同Root阶段绑定、阶段Receipt、不可越级、Producer/Reviewer/Gate边界；§13.6.1规定Host复用ResearchTask/Event/Delegation/ExecutionReceipt/Checkpoint并由服务端重验身份/权限。仍缺DLG-007能力级逐阶段责任、输入/输出、交接状态、Receipt、失败回退/恢复和终态的标准化映射。Owner已批准Position—Authority—Account分离、账户可兼任岗位及普通审批链去重规则，需在确有相关审批的责任字段中转译；独立Reviewer/Gate不得合并。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "DLG-004",
+      "capability_name": "D03历史世界建构",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains D03 world construction and G3 qualification responsibility; full D03 capability-specific fields/receipt/recovery mapping remains incomplete.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "W01—W10、L3候选/修订、来源与依赖、G3七用途独立资格、D04交接及精准失效/回退已有专业设计；但未把DLG-004独立映射到D03阶段字段/事件/Receipt/责任/恢复/终态及D03→D04交接验收。G3必须由独立专业Reviewer按用途/范围签发。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "DLG-005",
+      "capability_name": "D04人文发现",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains D04 humanistic discovery and G4 qualification responsibility; L4 candidate is not G4 qualification. Capability-specific D04 receipt/recovery mapping remains incomplete.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "A01—A12、L4解释候选/版本、理解增量、G4五用途独立资格及D05消费边界已有专业设计；但未把DLG-005独立映射到D04阶段输入/输出、事件/Receipt/责任/恢复/终态和D04→D05交接验收。L4解释候选不得视为已获G4资格。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "DLG-006",
+      "capability_name": "D05可信发布",
+      "direct_edges": [
+        "S-03",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains D05 and G5; C-04 retains Studio→Admin→Publication→WATCH; M5-01 retains the unique D00-D05/L0-L5/G0-G5 chain. D05 professional contract is still marked DESIGN_TARGET_NOT_APPLIED; direct Mapping edge does not mean D05 implementation PASS.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "来源核查确认：B3保留唯一D00-D05/L0-L5/G0-G5、Runner/Registry、WorkRevision与PublishedPointer链；M5-01/C-04明确Studio→Admin→Publication→WATCH及独立Gate边界。D05专业来源进一步定义P01-P08、六类L5修订、双消费者分面、G5独立资格键及P08精准失效。但D05主规/契约/方法规范均标记DESIGN_TARGET_NOT_APPLIED；B3当前稳定条款B3-CL-RUNTIME-001主要覆盖Host/Task/Event/Receipt接线，不能替代D05阶段合同。尚缺DLG-006能力级D05输入/输出、对象/字段、方法与六类L5映射、责任主体、阶段Receipt、失败回退/恢复及终态验收的统一逐项映射。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-020",
+      "capability_name": "版本化资产身份",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-04",
+        "M5-01"
+      ],
+      "rationale": "Current S-03 owns versioned Studio asset identity; S-04 is the adjacent WorkRevision boundary and M5-01 the downstream cross-domain consumer. Preserve the dependency distinction; do not create a second asset/dependency source.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第3.3节（原§11.5.4）、第5章（原§13.4）及第4章（原§19.15.2）已定义资产head/revision/hash/依赖模型和精确引用；当前外部payload匹配与dependency_refs覆盖不足属于工程/数据实现差异，不重复设计第二资产库或第二依赖真源。设计依据完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-001",
+      "capability_name": "L0来源与原始资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains L0 source identity/private original/source version/rights chain; current D00 production evidence and private-evidence-stage implementation align. Existing design coverage is complete; current target-project implementation remains separately blocked.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第4章（KNO-001原§19.1）已明确来源取得、私有原件、来源身份绑定、字节校验、权利快照与取得账的对象/字段/边界已在B3明确。设计合同；设计依据完整。当前工程实现和生产证据限制继续在既有状态/未决问题字段记录，不将第1类解释为实现PASS或新增施工准入。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-002",
+      "capability_name": "L1载体技术读取",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains L1 carrier reading/MethodPlan/G1 boundary; current D01 worker chain exists. Design coverage complete; per-project production state separate.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第4章（KNO-002原§19.5）已明确载体读取、MethodPlan、读取范围、C01文本/C02扫描页与G1资格边界已在B3明确。设计合同；设计依据完整。当前工程实现和生产证据限制继续在既有状态/未决问题字段记录，不将第1类解释为实现PASS或新增施工准入。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-003",
+      "capability_name": "L2材料理解与证据观察",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains L2 observation/Claim-Evidence/G2 boundary; current D02 pipeline exists. Design coverage complete; per-project production state separate.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第4章（KNO-003原§19.7）已明确观察生成、Claim/Evidence绑定、Receipt及G2独立资格边界已在B3明确。设计合同；设计依据完整。当前工程实现和生产证据限制继续在既有状态/未决问题字段记录，不将第1类解释为实现PASS或新增施工准入。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-006",
+      "capability_name": "L5可信发布分面",
+      "direct_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 owns Studio asset production; M5-01 owns D05/L5 publish-consumption chain. Full capability-level L5 matrix/G5 consumer qualification still has design gaps; direct edge is not design-completeness PASS.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第3.3节（原§11.5.11）及第5章（原§13.3—§13.9）已有D05发布、P01—P08和六类L5投影基础，但完整能力级矩阵、G5消费者资格/用途/范围、失效及局部重算边界仍缺，属于第2类设计依据缺项。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-007",
+      "capability_name": "L6运行体验记录",
+      "direct_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 and M5-01 retain production and cross-domain L6 experience/trace chain. Unified Agent trace/terminal-state/replay contract remains a capability-level design gap; edge existence does not close it.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第3.2节（原§11.4.4—§11.4.7）及第5章（原§13.3/§13.4/§13.6）已有分域Session/播放接口，但统一Agent运行Trace、事件、终态记录、重规划与回放合同仍缺，属于第2类设计依据缺项；既有生产HOLD独立保留。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-011",
+      "capability_name": "来源可回溯",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains source traceability, original/source/version/rights lineage. Current source registration and D00 chain preserve the direct responsibility; production coverage remains per-project.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第4章（KNO-011原§19.15、§19.18）已明确来源、读取、证据关联、字节验证及其来源/范围边界已在B3明确；生产证据关联率和Storage匹配不足属于工程/生产状态。设计合同；设计依据完整。当前工程实现和生产证据限制继续在既有状态/未决问题字段记录，不将第1类解释为实现PASS或新增施工准入。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-021",
+      "capability_name": "依赖关系追踪",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "rationale": "Current M5-01 owns cross-domain exact-revision dependency snapshots and consumer qualification; S-03/S-04 are upstream asset/work revision dependencies. Unknown dependencies must remain fail-closed.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第4章（原§19.15.2—§19.15.6、§19.18）已覆盖world.dependency_edges及部分依赖关系，但跨World/Studio/L5的精确Revision依赖映射、依赖快照、变更/撤权触发、未知依赖fail-closed与重审顺序仅部分覆盖，属于第4类有限设计覆盖；继续复用唯一依赖真源。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-022",
+      "capability_name": "精准失效与撤权",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "rationale": "Current M5-01 owns cross-domain precise invalidation/revocation; S-03 is the upstream source/asset state dependency. The unique dependency source remains.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "设计依据完整",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-025",
+      "capability_name": "双消费者用途区分",
+      "direct_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 and M5-01 retain Studio asset production and cross-domain dual-consumer purpose/scope qualification. Consumer/purpose/scope per-request binding remains a capability-level design gap.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第5章G5消费者合同及第6章Mapping M5-01已定义资格与消费边界，但独立consumer/purpose/scope绑定、逐次资格校验及Agent/Visual Stage隔离仍缺，属于第2类设计依据缺项。按Owner既有政策，有限valid_until不按日历自动失效；长期资格须具备合法basis与复审触发条件。当前缺口是独立消费者/用途资格模型，不是日历到期语义冲突。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "KNO-023",
+      "capability_name": "局部重算",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03 retains Studio production/asset dependency responsibility; capability-level recompute semantics are recorded as design-covered, but current runtime local recompute still needs separate evidence.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "设计依据完整",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "WAT-001",
+      "capability_name": "作品世界浏览",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current W-01 retains Gallery/PublishedPointer/G5 eligibility read; C-04 retains cross-domain publish chain; M5-01 retains exact WorkRevision/G5 consumer contract. Batch20 production verification supports W01 qualification behavior; it does not create a current PublishedPointer for every work.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第3.6节W-01、第3.7节C-04及第6章M5-01定义已发布作品浏览、精确WorkRevision、G5资格重验与WATCH跨面入口；当前Studio WATCH分支绕过共享资格函数且正式指针为0，属于工程接线/实现差异；不把未验证生产消费判为PASS。设计依据完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "WAT-004",
+      "capability_name": "正式作品进入",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current W-01/C-04/M5-01 retain PublishedPointer entry, exact revision, revocation and eligibility. Current work_revisions are drafts; direct edge exists but published production consumption is not globally PASS.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第3.6节W-01、第3.7节C-04及第6章M5-01定义PublishedPointer与WATCH精确修订入口、撤回阻断和资格复核；现有代码链存在但Studio正式指针为0，真实生产资格链未闭合，属于第5类工程差异。设计依据完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "WAT-005",
+      "capability_name": "沉浸式作品阅读/播放",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current W-01/C-04/M5-01 retain exact revision media and rights/G5 recheck. Batch16 36/36 covers revocation/restore; all media types and all user journeys remain separately scoped.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第3.6节W-01及媒体权利/G5合同定义精确Revision阅读、媒体权利与资格重验；当前有图文、扫描页及旁白舞台，但完整音视频沉浸式播放能力不足，属于工程实现差异；未观察到触发不等于生产通过。设计依据完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "STD-C01",
+      "capability_name": "导演方案生成",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02"
+      ],
+      "rationale": "Current S-03/S-04 retain DirectorPlan generation and exact WorkRevision boundaries; AUTH-02 is the security/function privilege dependency, not a business mapping edge. Current RLS is enabled, but policy and runtime-role tests remain open.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第3.3节S-03/S-04及第5章（原§13.5.1）已定义SECURITY DEFINER函数的调用身份、对象范围、Owner/Principal隔离及权限边界；设计依据完整。工程执行差异另按已定位的函数/权限路径处理。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "STD-D04",
+      "capability_name": "受控提交",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02"
+      ],
+      "rationale": "Current S-03/S-04 retain controlled submission snapshot and exact Owner/Revision boundary; AUTH-02 is a security dependency. RLS enabled does not itself prove route identity or least privilege.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第3.3节S-03/S-04及第5章（原§13.5.1）已定义studio.submission_snapshots的Owner、精确Revision、提交快照和受控读写边界；设计依据完整。工程执行差异另按已定位的数据/权限路径处理。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "STD-D06",
+      "capability_name": "交付结果回执",
+      "direct_edges": [
+        "S-04",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-03"
+      ],
+      "rationale": "Current S-04/C-04/M5-01 retain WorkRevision, Studio→Admin handoff and M5 publish chain; A-03 is the Owner/Reviewer decision boundary context. Studio readback of Admin decision/rejection/published state remains a capability-level design gap.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "来源核查确认：B3 Studio交付阶段E定义精确Revision预检、授权提交、SubmissionSnapshot/提交回执和交Admin；Admin侧定义ReviewerDecision、Owner Release Confirmation、Operator发布/撤回及审计，且审核通过不等于发布。Studio专业规范§6仅规定Studio向Admin单向交接精确修订，未定义Studio如何读取并呈现Admin审核结果、退回/拒绝理由、发布/撤回决定及对应精确Revision。Admin决策对象存在不等于Studio结果回执闭环已设计。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "STD-D07",
+      "capability_name": "发布状态与作品状态区分",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03/S-04/C-04/M5-01 retain the distinction between research asset, WorkRevision, submission, Admin decision and published state. UI read-model coverage remains separate.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "来源核查确认状态语义已在B3多处明确分离：Studio U4仅授权提交精确WorkRevision并产生SubmissionSnapshot，不等于Admin审核/G0-G5签发/PublishedPointer更新；Admin分别记录ReviewerDecision、Owner Release Confirmation与Operator发布/撤回；WATCH按WorkRevision状态、当前PublishedPointer、G5、rights分别判定可消费性，并明确Draft、Submitted/Pending Review、Published、Withdrawn/Revoked、Revision Stale、Unknown/Expired的行为。当前Studio FE未完整呈现作品修订状态、审核决定和公开指针之间的关系，属于状态读模型/界面接入差异。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "ADM-004",
+      "capability_name": "作品治理入口",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [
+        "A-01",
+        "A-04"
+      ],
+      "rationale": "Current V1.73 A-03 retains reviewer/Owner/Gate/Operator separation and C-04 retains Studio→Admin→Publication→WATCH. A-01 shell and A-04 identity are navigation/identity prerequisites, not direct work-governance behavior.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "来源核查确认：B3 §3.4及§11.6.2—§11.6.14已定义Admin八工作区/四队列、任务详情、作品治理P1/P2对象链、精确WorkRevision/SubmissionSnapshot、Owner Release Confirmation、ReviewerDecision、独立G0—G5、Operator发布/撤回、PublishedPointer和审计边界；Admin技术规范与屏幕级补充进一步定义作品治理工作区、决策身份、异常状态和验收。Owner Release Confirmation独立服务未证实、formalDecide编排缺口属于工程/服务接线差异，目标责任已在设计合同中定义；未发现明确的产品设计缺项。第三步86 PASS仅限原范围，79关系生产HOLD持续。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "ADM-006",
+      "capability_name": "作品审核",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current A-03 and C-04 still own independent Reviewer decision, Owner-reserved decision, Gate separation and cross-domain governance chain. C-04's conditional OwnerReleaseConfirmation does not remove review responsibility.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "来源核查确认：B3 §11.6.4 P2明确Reviewer退回/拒绝、精确原Revision、决定/理由、新Revision、CAS和重新提交；Admin规范定义Reviewer/Owner/Gate/Operator责任分离；API_TOOL §10.5定义decision、reason、evidence_refs、authority_ref、object@revision、policy_version和幂等记录；KALC §4定义CHANGES_REQUESTED作品状态。当前FE/Route仅接通approve/reject，formal-publication-chain与publication.decide_editorial已有CHANGES_REQUESTED支持但Admin调用链未完整接通，属于工程接线差异，不是设计定义缺失。第三步86 PASS仅限原范围，79关系生产HOLD持续。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "ADM-008",
+      "capability_name": "发布与撤回控制",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current A-03/C-04 retain precise WorkRevision submission, Owner decision where reserved, independent Reviewer/Gate, Operator publish/revoke and PublishedPointer governance. Current implementation/HOLD is separate.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "来源核查确认：B3 P1定义精确WorkRevision→SubmissionSnapshot→OwnerReleaseConfirmation→ReviewerDecision/Gate→Operator发布→PublishedPointer；§11.6.5规定复用既有publication真源，§11.6.8明确安全HOLD，C-04规定WATCH消费边界。Admin规范、KALC和G0—G5合同进一步定义发布/撤回、精确修订、作品审核与独立Gate分离、G5 visual_stage/agent双消费者、purpose/scope/rights/dependency动态复核及撤权先阻断。未发现需新增B3设计定义的明确缺项。第三步86项为HOLD（KEEP_HOLD_AUTHORIZATION_OR_OWNER_BOUNDARY_REQUIRED），79关系生产HOLD；真实Studio→Admin→PublishedPointer→WATCH端到端尚未获得证据。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "ADM-031",
+      "capability_name": "运营审核与知识Gate分离",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current A-03/C-04 retain operational review vs independent knowledge Gate separation. Owner/Reviewer/Gate/Operator are not collapsed.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3 V1.42第3.4节A-03、第3.7节C-04及Admin/API/SECURITY合同已明确运营审核与独立知识Gate分离；当前Reviewer/Gate真实独立签核与Studio发布链未闭合，属于工程/生产接线差异，不构成设计依据缺项。设计依据完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-003",
+      "capability_name": "阅读笔记资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 §11.5.2 AssetTypeShelf and current repository retain reading_note; direct asset-type match.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "reading_note具备L1 read_unit、页/图幅、识读方法/限制和来源锚点，资产身份/生命周期/合法引用/禁止事项完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-004",
+      "capability_name": "证据笔记资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 §11.5.2 AssetTypeShelf and current repository retain evidence_note; direct asset-type match. This confirms only the Mapping edge; the capability's evidence-insufficient maturity status remains.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "未完成能力级B3审查",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-005",
+      "capability_name": "时空候选资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 AssetTypeShelf and repository retain spacetime_candidate; direct asset-type match. Map geometry itself is not thereby verified.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "spacetime_candidate保存原纪年、精度、地名、替代定位与推断边界；地图几何不被当成事实，资产类型和生命周期完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-006",
+      "capability_name": "关系假设资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 AssetTypeShelf and repository retain relation_hypothesis; direct asset-type match; not promoted to fact before Gate.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "relation_hypothesis定义主客体、谓词/方向、时间、证据和反证；未过G3不得事实化，类型/生命周期完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-007",
+      "capability_name": "人文洞察资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 AssetTypeShelf and repository retain humanistic_insight; direct asset-type match; L4 insight is not G4-certified by asset existence.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "humanistic_insight定义L4比较口径、当下连接和竞争解释；编辑选择不等于G4认证，资产生命周期和引用边界完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-008",
+      "capability_name": "研究集合资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 AssetTypeShelf and repository retain research_collection; direct asset-type match; collection remains an index and does not confer child qualification.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "research_collection是带版本的跨L引用索引，不复制子项、不批量晋级资格，逐项验权/失效规则完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-010",
+      "capability_name": "媒体选择资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 AssetTypeShelf and repository retain media_selection; direct asset-type match; rights remain action-specific.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "media_selection按展示/下载/改编等动作级权利，保存期限/署名/来源及失效边界，资产类型与生命周期完整。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-012",
+      "capability_name": "引用快照资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 AssetTypeShelf and repository retain citation_snapshot; direct asset-type match. Capability-level evidence-insufficient disposition remains.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "未完成能力级B3审查",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-015",
+      "capability_name": "研究资产与作品修订分离",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-04"
+      ],
+      "rationale": "Current S-03 retains the single research-asset chain and S-04 retains separate DirectorPlan/WorkRevision truth; direct S-03 separation edge, S-04 is the adjacent work-revision boundary.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "设计依据完整；FE/BE/DATA至少一层仍有工程缺口，进入工程整改；第三步状态原样继承。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-001",
+      "capability_name": "研究委托资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 §11.5.2 AssetTypeShelf and current studio-asset-repository.mjs both retain research_brief in the 13-class Studio asset set.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3设计依据完整。AST域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-013",
+      "capability_name": "同意反馈资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 AssetTypeShelf and repository retain consented_feedback; direct asset-type match; consented feedback is not automatically a fact.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3设计依据完整。AST域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "AST-014",
+      "capability_name": "资产版本与复用",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current B3 §11.5.2 AssetTypeShelf defines Studio AssetRevision/UseEvent lifecycle; current studio-asset-repository implements asset_heads, asset_revisions and use_events; direct version/reuse responsibility.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "B3设计依据完整。AST域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "XWK-006",
+      "capability_name": "Studio→WATCH",
+      "direct_edges": [
+        "C-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-05"
+      ],
+      "rationale": "Current C-04 retains Studio→Admin→WATCH as the direct chain; G-05 is Host/Receipt/Checkpoint dependency. Current code/tests show local handoff fragments, but the complete Admin-mediated C04 journey remains open.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "设计依据完整：Studio提交后由Admin治理/正式发布；仅Admin发布结果可显式打开WATCH；目标端只消费当前PublishedPointer指向的精确WorkRevision并重验G5/rights；Studio草稿/SubmissionSnapshot不得直接观看；失败/撤回/资格失效回到Admin安全页。工程缺口为Studio通用/watch目录入口未形成C-04 Admin中介旅程，Admin入口追踪字段/ReturnAnchor及端到端衔接需按现有真源补齐。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "XWK-015",
+      "capability_name": "跨面状态不串用",
+      "direct_edges": [
+        "W-03"
+      ],
+      "context_or_dependency_edges": [
+        "C-04"
+      ],
+      "rationale": "Current W-03 retains WATCH session state isolation/owner+work+revision persistence; C-04 is the upstream cross-domain workflow context. Batch17/20 and current production schema confirm the session/receipt path; cross-domain state must not be conflated.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "设计依据完整：各域状态独立；WATCH会话按(owner_user_id,work_id,revision_id)隔离，逐请求重验PublishedPointer/G5/rights；playhead_value/playhead_unit与chapter_ref/segment_ref分离；游客仅本地或明确匿名会话；历史无Owner/Revision行必须隔离为LEGACY_UNATTRIBUTED，不得猜测回填。工程差异为当前Route要求Owner+Work+Revision，而生产迁移表只有work_id/playhead/updated_at且RLS无策略，需按W-03 ADAPT定点整改。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "XWK-017",
+      "capability_name": "作品发布与知识资格分离",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "rationale": "Current W-01/C-04/M5-01 retain the distinction between PublishedPointer and G5 qualification, with per-request consumer/purpose/scope/rights recheck. Batch20 verifies qualification; current PublishedPointer coverage remains separate.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "设计依据完整：PublishedPointer仅证明正式发布/当前修订指向，不代表WATCH消费资格；WATCH必须独立检查当前G5且精确绑定work/revision/content/title/description/purpose/scope/rights/consumer；内容变化使资格失效须重新签发；无当前有效G5必须拒绝消费。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    },
+    {
+      "capability_id": "XWK-020",
+      "capability_name": "统一版本与依赖连续性",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "C-04",
+        "S-03"
+      ],
+      "rationale": "Current M5-01 owns exact version/dependency continuity across consumers; C-04 and S-03 provide upstream publication/Studio asset context. Preserve separate source, world-dependency and Gate-qualification graphs.",
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
+      "design_gap": "设计依据完整：Source/Evidence谱系、world领域修订依赖、Gate资格依赖三类图分离；world.dependency_edges作为领域修订依赖真源，Studio asset_revisions与Publication WorkRevision保留各自版本真源，通过TypedRef和dependency_edges显式桥接；旧边无Revision须LEGACY_UNPINNED，不猜测补齐；未知依赖BLOCKED。",
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+    }
+  ],
+  "final_retrace_observations": [
+    "All 54 V1.42 historical impact capabilities have now been re-traced against current B3 V1.73 responsibility definitions. No V1.42 VERIFIED_EDGE_PRESENT status was inherited without re-reading current responsibilities.",
+    "Direct, context and dependency edges are kept separate. Examples include ADM-012 A02 direct/C04 context; EXP-031 X01/X02 direct/H01 context; XWK-005 C03 direct/G05 and W01 dependencies; DLG-008 S03 direct/M5-01 and M5-03 context; STD-C01/STD-D04 S03/S04 direct/AUTH-02 security dependency.",
+    "AST-001/002/003/004/005/006/007/008/010/012/013/014/015 have S03 direct mapping edges; current B3 §11.5.2 and current studio-asset-repository.mjs support the 13-class AssetTypeShelf. AST-004/012 evidence-insufficient maturity is not upgraded by the Mapping edge.",
+    "DLG-001/002/003/004/005/006/007 all have S03 direct responsibility; several still lack capability-level phase input/output, Receipt, failure/recovery and terminal acceptance mapping. DLG-006 D05 design remains DESIGN_TARGET_NOT_APPLIED.",
+    "KNO-006/007/025 retain S03/M5-01 direct edges while capability-level L5 consumer qualification, Agent trace and purpose/scope binding gaps remain. KNO-021/022/023 preserve dependency edges and do not create duplicate dependency sources.",
+    "WAT-001/004/005 retain W01/C04/M5-01 direct edges; Batch16/20 production tests support eligibility/revocation, but current Studio WorkRevisions are drafts and not every work has a PublishedPointer.",
+    "STD-C01/STD-D04 direct business edges are S03/S04; AUTH-02 is security dependency only. RLS enabled is not equivalent to permission/route PASS.",
+    "ADM-004/006/008/031 direct governance edges are A03/C04; OwnerReleaseConfirmation is conditional on Owner-reserved matters and must not be applied universally.",
+    "All 54 mapping-edge decisions are current V1.73 mapping-level verdicts only. The 308×40 matrix still needs full capability-wide search for additional edges and independent code/WP/production evidence."
+  ]
 }
