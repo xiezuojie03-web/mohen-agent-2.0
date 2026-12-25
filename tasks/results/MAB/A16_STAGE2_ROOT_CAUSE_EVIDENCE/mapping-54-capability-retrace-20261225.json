@@ -1385,10 +1385,8 @@
         "S-04",
         "AUTH-02"
       ],
-      "context_or_dependency_edges": [
-        "AUTH-02"
-      ],
-      "rationale": "Current S-03/S-04 retain DirectorPlan generation and exact WorkRevision boundaries; AUTH-02 is retained as a cross-cutting security/direct-coverage edge, separate from the S-03/S-04 business responsibility edges. Current RLS is enabled, but policy and runtime-role tests remain open.",
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03/S-04 retain DirectorPlan generation and exact WorkRevision boundaries; AUTH-02 is retained as a cross-cutting security/direct-coverage edge, separate from the S-03/S-04 business responsibility edges. Current RLS is enabled, but policy and runtime-role tests remain open. Duplicate direct/context classification of AUTH-02 was removed: AUTH-02 is a direct physical authorization edge for this capability and must not also be counted as a context/dependency edge.",
       "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
       "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
       "design_gap": "B3 V1.42第3.3节S-03/S-04及第5章（原§13.5.1）已定义SECURITY DEFINER函数的调用身份、对象范围、Owner/Principal隔离及权限边界；设计依据完整。工程执行差异另按已定位的函数/权限路径处理。",
@@ -1403,10 +1401,8 @@
         "S-04",
         "AUTH-02"
       ],
-      "context_or_dependency_edges": [
-        "AUTH-02"
-      ],
-      "rationale": "Current S-03/S-04 retain controlled submission snapshot and exact Owner/Revision boundary; AUTH-02 is a security dependency. RLS enabled does not itself prove route identity or least privilege.",
+      "context_or_dependency_edges": [],
+      "rationale": "Current S-03/S-04 retain controlled submission snapshot and exact Owner/Revision boundary; AUTH-02 is a security dependency. RLS enabled does not itself prove route identity or least privilege. Duplicate direct/context classification of AUTH-02 was removed: AUTH-02 is a direct physical authorization edge for this capability and must not also be counted as a context/dependency edge.",
       "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
       "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
       "design_gap": "B3 V1.42第3.3节S-03/S-04及第5章（原§13.5.1）已定义studio.submission_snapshots的Owner、精确Revision、提交快照和受控读写边界；设计依据完整。工程执行差异另按已定位的数据/权限路径处理。",
