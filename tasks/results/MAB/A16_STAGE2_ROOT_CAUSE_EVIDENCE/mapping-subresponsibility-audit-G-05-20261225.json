@@ -1,0 +1,306 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "0aa650642f43f332d5938f0f41719a3752f3c281",
+  "mapping_id": "G-05",
+  "mapping_title": "ContextEnvelope、Receipt与Checkpoint",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "sections": [
+      "§6.1 G-05",
+      "§2.4",
+      "§11.9",
+      "§13.1",
+      "§13.6.1"
+    ]
+  },
+  "direct_capability_edges": [
+    "GL-003",
+    "GL-016",
+    "GL-017",
+    "EXP-027",
+    "MOH-007",
+    "MOH-006",
+    "MOH-009",
+    "MOH-011",
+    "MOH-012",
+    "MOH-014",
+    "MOH-015",
+    "MOH-017",
+    "MOH-018",
+    "MOH-020",
+    "XWK-019",
+    "XWK-013"
+  ],
+  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "sub_responsibilities": [
+    {
+      "id": "G05-SR01",
+      "responsibility": "ContextEnvelopeV1完整字段与对象语义：Actor/Session、源/目标工作面、TypedRefs@Revision、intent、purpose/scope、rightsRefs、qualificationRefs、ReturnAnchor、过期/失效",
+      "status": "TYPE_INCOMPLETE",
+      "evidence": "B3 §13.1 ContextEnvelopeV1 explicitly includes rightsRefs and qualificationRefs. apps/web/app/lib/mohen/types.ts ContextEnvelopeV1 omits both fields; current Demo builder also omits them. No Live Envelope object exists."
+    },
+    {
+      "id": "G05-SR02",
+      "responsibility": "源工作面形成真实Live ContextEnvelope，保留用户明确选择的对象/来源/证据和精确Revision",
+      "status": "LIVE_NOT_CONNECTED",
+      "evidence": "host-context requestHandoff immediately returns when !isDemoMode. Only DemoSession builds ContextEnvelopeV1; its sourceRefs/evidenceRefs are empty. No Live builder/persistence path."
+    },
+    {
+      "id": "G05-SR03",
+      "responsibility": "服务端验证Envelope来源、Actor/Session、用户意图、purpose/scope及TypedRef有效性",
+      "status": "NOT_CONNECTED_FOR_LIVE_CROSSFACE",
+      "evidence": "Live Host request body from buildLiveResearchTaskBody contains prompt/topic/project_id/idempotency_key; no envelopeId, sourceSurface, targetSurface, TypedRefs, rightsRefs, qualificationRefs or ReturnAnchor. Server derives Session/Project Owner for Studio task creation but no cross-face envelope validation."
+    },
+    {
+      "id": "G05-SR04",
+      "responsibility": "目标工作面重新鉴权Owner/Membership/Grant/rights/qualification/Revision并明确接收或拒绝",
+      "status": "NOT_CONNECTED_FOR_LIVE_HANDOFF",
+      "evidence": "No Live requestHandoff or target-side Envelope receiver. Studio task route rechecks current session and project owner for its own task path; this is not target-side cross-face reauthorization."
+    },
+    {
+      "id": "G05-SR05",
+      "responsibility": "同一Project/Root/Task lineage and idempotent creation; no second task truth",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "evidence": "LiveTaskStore creates/reuses existing Studio Project and POST /api/studio/research-tasks with stable idempotency key; status/events read same ResearchTask. Current path is Studio-only and has no live RootRef/Envelope across workfaces."
+    },
+    {
+      "id": "G05-SR06",
+      "responsibility": "TaskReceipt product projection with origin surface, exact target/result refs, status/progress/blocked reason/next actions/ExecutionReceipt refs/Checkpoint ref",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "evidence": "deriveLiveTaskView builds real TaskReceipt from ResearchTask status, research_events and study_asset_receipts; maps status truthfully and does not mark done when materialHold. TaskReceipt type has taskId/surface/state/progress/blockedReason/nextAllowedActions/executionReceiptRefs/checkpointRef/resultRefs. It lacks explicit targetRefs; surface is the stored taskSurface/origin marker."
+    },
+    {
+      "id": "G05-SR07",
+      "responsibility": "DelegationEnvelope and ExecutionReceipt remain separate professional execution objects and TaskReceipt only references them",
+      "status": "PROFESSIONAL_EXECUTION_RECEIPT_NOT_CONNECTED_TO_CURRENT_RESEARCH_TASK",
+      "evidence": "AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT KAD6.1 distinguishes DelegationEnvelope/ExecutionReceipt/Checkpoint from TaskReceipt. studio-delegation-repository exists, but live-task.ts explicitly comments current research task does not produce studio.execution_receipts and sets executionReceiptRefs=[]. Do not treat study_asset_receipts/tool events or HTTP responses as ExecutionReceipt."
+    },
+    {
+      "id": "G05-SR08",
+      "responsibility": "Checkpoint reference and precise task restoration from persisted source truth",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "evidence": "TaskReceipt checkpointRef points to study_asset_receipts kind=checkpoint (kind m5_checkpoint); currentTask checkpoint is read from ResearchTask status. Production batch04 reloaded same task/Brief/Checkpoint. This is M5 ResearchTask checkpoint, not proof of full professional Checkpoint chain."
+    },
+    {
+      "id": "G05-SR09",
+      "responsibility": "ReturnAnchor exact origin surface/object/revision/view and restoration",
+      "status": "DEMO_ONLY_LIVE_NOT_CONNECTED",
+      "evidence": "ReturnAnchor exists on six adapters, but live Envelope is absent and returnToOrigin reads only envelope.returnAnchor; Demo handoff is the only builder. Live route refresh in Studio is not cross-workface ReturnAnchor recovery."
+    },
+    {
+      "id": "G05-SR10",
+      "responsibility": "Cross-workface continuity across six adapters using one task/context and no duplicate Host/Agent",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "evidence": "Six adapters subscribe to one LiveTaskStore; production batch04 verifies one Host per surface. Studio can create a task; HOME/EXP/WATCH/Personal/Admin refuse when no personal ProjectRef and preserve input. No Live cross-face handoff/target acceptance."
+    },
+    {
+      "id": "G05-SR11",
+      "responsibility": "Malformed/stale/expired/revoked/conflict/unauthenticated/forbidden/runtime-unavailable/partial result handling",
+      "status": "PARTIAL",
+      "evidence": "LiveTaskStore retains idempotency key for unknown commit reconciliation, polls status/events, maps hold/done without false success, clears private projection on 401/403 and preserves last true receipt on network uncertainty. No Envelope means stale/expired/revoked target context paths cannot be exercised end-to-end."
+    },
+    {
+      "id": "G05-SR12",
+      "responsibility": "Server-side owner/project isolation for Task, status, events and receipts",
+      "status": "CODE_AND_PRODUCTION_NEGATIVE_TESTS_PRESENT_WITH_CACHE_HEADER_GAP",
+      "evidence": "status/events/receipt repository reads are owner/project scoped; production batch04 QA 200, peer 403, anonymous 401. Events route returns raw guardRoute denial before privateJson; production peer 403 had Cache-Control public,max-age=0,must-revalidate, unlike private,no-store QA success. Fix/verify response headers under G05/API route owner."
+    },
+    {
+      "id": "G05-SR13",
+      "responsibility": "Persist task events, receipts, checkpoint and recoverable task state without parallel store",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "evidence": "Existing public.research_tasks, research_events, study_asset_receipts and checkpoint JSON are reused. No new Task store. ContextEnvelope is not persisted for Live; professional ExecutionReceipt is not emitted by current ResearchTask path."
+    },
+    {
+      "id": "G05-SR14",
+      "responsibility": "User pause/stop/cancel and service-side state transitions with real receipt",
+      "status": "UI_ACTIONS_NOT_CONNECTED",
+      "evidence": "LiveTaskStore interface exposes previewSubmission/confirmPending/refresh/adoptTask/clear/dismissError only; no pause/stop/cancel action. deriveLiveTaskView maps server paused/stopped states but cannot initiate them from Host."
+    },
+    {
+      "id": "G05-SR15",
+      "responsibility": "Agent Context Projection from ContextEnvelope and authorized minimal Agent input",
+      "status": "NOT_CONNECTED",
+      "evidence": "No live projection built from ContextEnvelope. Live task receives user prompt and ProjectId; no source/evidence/typed object refs or rights/qualification scope from current surface are projected to Agent."
+    },
+    {
+      "id": "G05-SR16",
+      "responsibility": "Explicit user confirmation before creating a new ResearchTask; reject/timeout creates no side effect",
+      "status": "PRODUCTION_BROWSER_VERIFIED_FOR_STUDIO",
+      "evidence": "Batch04 production browser confirms Studio preview then explicit confirm; rejection yields zero projects/research-tasks writes; five other surfaces reject without ProjectRef and preserve input."
+    },
+    {
+      "id": "G05-SR17",
+      "responsibility": "Server-authoritative nextAllowedActions; no client-created authorization",
+      "status": "PARTIAL_HOLD",
+      "evidence": "TaskReceipt reads next_allowed_actions from server; current production task returned limited actions. All workface adapters getAllowedActions remain empty pending P1-02/E-04. No generic action execution or cross-face authorized action contract."
+    },
+    {
+      "id": "G05-SR18",
+      "responsibility": "Personal Resume consumes source Checkpoint/ReturnAnchor and reauthorizes before restore",
+      "status": "NOT_CONNECTED",
+      "evidence": "WP-G6-04 states Personal Resume service and EXP/Studio/WATCH source adapters not connected; no live G05 ContextEnvelope/Checkpoint handoff into Personal."
+    }
+  ],
+  "wp_traceability": {
+    "candidates": [
+      {
+        "wp": "WP-G4-04",
+        "scope": "Global Host/GL-003/GL-017/XWK-012; old report's Live Host NOT_CONNECTED conclusion superseded by STC06-HOST and Batch04"
+      },
+      {
+        "wp": "WP-G5-04",
+        "scope": "EXP-027 and C-08 EXP→Studio U0 plus XWK-001/004/005/008; only EXP source-side design, Live handoff remains not connected"
+      },
+      {
+        "wp": "WP-G5-05",
+        "scope": "EXP-031 cross-cutting qualification invalidation; no single Mapping, remains cross-cutting; result-level propagation HOLD"
+      },
+      {
+        "wp": "WP-G1-03",
+        "scope": "STD-B01/B04/B06 U0 structured brief/explicit confirmation and Project/ResearchTask creation"
+      },
+      {
+        "wp": "WP-G1-04",
+        "scope": "STD-008/DLG-008 ResearchTask state, pause/stop and D-chain failure recovery"
+      },
+      {
+        "wp": "WP-G6-04",
+        "scope": "PER-008—011/XWK-010 Personal Resume and source Checkpoint adaptation; still NOT_CONNECTED"
+      },
+      {
+        "wp": "WP-G7-02/03",
+        "scope": "Principal/Project/Membership/Grant and RLS/GRANT/Policy enforcement"
+      }
+    ],
+    "finding": "G-05 is cross-cutting and its sub-responsibilities are distributed across multiple WPs; no single WP can be used as G-05 overall acceptance. Each G05-SR must be mapped to the exact WP item, contract clause, current code/API/DB/production evidence and owner. WP-G5-04/05 and WP-G6-04 are READY_WITH_LIMITATIONS design/remediation basis only, not current G-05 Live acceptance.",
+    "status": "PARTIAL_NOT_FULLY_RECONCILED"
+  },
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+    "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a",
+    "summary": "QA status/events 200, peer 403, anonymous 401; actual M5 ResearchTask with 51 study_asset_receipts and 8 events; Checkpoint and Brief restored after reload; other five surfaces reject without personal ProjectRef; no live ContextEnvelope or professional ExecutionReceipt shown."
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/app/lib/mohen/types.ts",
+      "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task.ts",
+      "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/route.ts",
+      "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/status/route.ts",
+      "blob_sha": "5e600714231724d986e6c3aaffe1d5b615a2edd5"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/events/route.ts",
+      "blob_sha": "9e7422a529990fbc0c28f0b5aa6761ef4467f76c"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+    },
+    {
+      "path": "packages/data-access/src/studio-delegation-repository.mjs",
+      "blob_sha": "bfeaf023a66b5cd8fa7a75ed4aaffdef371f4671"
+    },
+    {
+      "path": "tests/unit/stc06-live-host-integration.test.ts",
+      "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+    }
+  ],
+  "design_evidence": [
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md",
+      "blob_sha": "1d7a3fdb46302a3c6607bc47ced424a6c1f347e3"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+    }
+  ],
+  "findings": [
+    {
+      "id": "G05-F01",
+      "type": "ENGINEERING",
+      "finding": "ContextEnvelopeV1 TS type and Demo builder omit B3-required rightsRefs and qualificationRefs.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "G05-F02",
+      "type": "ENGINEERING",
+      "finding": "Live ContextEnvelope, source/target workface transfer, typed object/source/evidence refs, purpose/scope and ReturnAnchor are not connected; requestHandoff is Demo-only.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "G05-F03",
+      "type": "ENGINEERING",
+      "finding": "No Agent Context Projection is constructed from a Live ContextEnvelope; Live research request carries prompt/project only.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "G05-F04",
+      "type": "ENGINEERING",
+      "finding": "TaskReceipt/Checkpoint are derived from existing M5 ResearchTask and study_asset_receipts, but current path has no studio.execution_receipts and executionReceiptRefs is deliberately empty; preserve object distinction and retain H-07/H-11.",
+      "status": "CONFIRMED_LIMITATION"
+    },
+    {
+      "id": "G05-F05",
+      "type": "ENGINEERING",
+      "finding": "Host has no user pause/stop/cancel actions; it only maps server states. WP-G1-04 already identifies missing user controls and recovery path.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "G05-F06",
+      "type": "SECURITY_CACHE",
+      "finding": "Peer-denied events GET response in production returned public cache-control although QA success was private,no-store; current events route returns guardRoute denial before privateJson.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "G05-F07",
+      "type": "WP_TRACEABILITY",
+      "finding": "G-05 responsibilities span WP-G4-04/G5-04/G5-05/G1-03/G1-04/G6-04/G7-02/03; no single WP acceptance proves the full cross-workface chain. Detailed subresponsibility-to-WP assignment remains open.",
+      "status": "PARTIAL_NOT_VERIFIED"
+    },
+    {
+      "id": "G05-F08",
+      "type": "RECOVERY",
+      "finding": "Production reload restores same Studio Task/Brief/Checkpoint, but does not prove cross-workface ReturnAnchor recovery; offline-online sameTaskStillShown anomaly inherited from Batch04 remains open.",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "validation": {
+    "production_browser": "Existing 2026-12-23 Batch04 evidence only; no new browser run",
+    "production_api": "Existing read-only QA/peer/anonymous probes",
+    "production_database": "No new direct DB query in this audit unit",
+    "tests": "Existing unit tests; no new test run",
+    "live_crossface": "NOT_CONNECTED"
+  },
+  "verdict": "STUDIO_M5_TASKRECEIPT_AND_M5_CHECKPOINT_PARTIALLY_PRODUCTION_VERIFIED; LIVE_CONTEXTENVELOPE_AGENT_CONTEXT_PROJECTION_CROSSFACE_HANDOFF_AND_PROFESSIONAL_EXECUTION_RECEIPT_NOT_CONNECTED; USER_PAUSE_STOP_AND_EVENTS_DENIAL_CACHE_HEADER_GAPS_CONFIRMED",
+  "next": "Continue G-06; retain G-05 Live envelope/Agent projection/ExecutionReceipt/Handoff and events 403 cache header for WP longitudinal and production verification."
+}
