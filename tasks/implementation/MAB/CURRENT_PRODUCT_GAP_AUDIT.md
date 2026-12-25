@@ -656,3 +656,12 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - 308能力根因裁定记录现为119/308；其中110项有可回读详细裁定（前序109项+本轮GL-001），9项MOH-010/STD-006/STD-B01—B06/STD-R03仍待补逐项根因叙述；189项待裁定。下一项按308母表顺序为GL-004。
 - 唯一逐ID底表已同步GL-001：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json；独立证据：capability-root-cause-GL-001-20261225.json；综合报告V1.60 §10.6.86。
 - Mapping首轮40/40覆盖已完成，但最终PASS仍0/40；当前V1.73关系决定306/308，EXP-007/008仍NOT_VERIFIED；40个WP当前状态独立复核、跨组根因去重和真实用户旅程最终复核仍待完成。
+
+## A16 308能力根因裁定进度（GL-004，2026-12-25）
+
+- GL-004《响应式导航》已完成B3 V1.73 G-03、WP-G4-05责任、当前GlobalNav/MobilePrimaryNav/five-ui.css和Batch-04生产浏览器证据核验。
+- 最终裁定：HISTORICAL_ENGINEERING_DEFECT_CORRECTED；当前无已确认设计缺失或工程遗漏。历史Tablet断点缺失已由当前CSS的768—1279px平板媒体查询及<768px移动导航修复；Batch-04生产浏览器覆盖1440/1360/1280、1024/900/820/768、767/390/320，全部overflowX=0，200%缩放切换移动导航。
+- GL-004唯一直接WP为WP-G4-05；WP-G4-04为共享RootLayout/Global Host支撑。G-03 Mapping中的“浏览器未运行”已用Batch-04生产回执追加校正，但G-03整体仍PARTIAL_WITH_FINDINGS，GL-003/GL-015及账户/注册/撤销事项仍分开保留。
+- 308能力根因裁定记录现为120/308；其中111项有可回读详细裁定（前序109项+GL-001+GL-004），9项MOH-010/STD-006/STD-B01—B06/STD-R03待补叙述，188项待裁定。下一项按308母表顺序为GL-006。
+- 唯一逐ID底表：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json；独立证据：capability-root-cause-GL-004-20261225.json；综合报告V1.61 §10.6.87。
+- Batch-04生产回执未记录部署commit SHA，本轮未重新跑浏览器；保留部署字节级对齐限制。40项Mapping首轮覆盖40/40，最终PASS仍0/40；当前V1.73关系决定306/308，EXP-007/008仍NOT_VERIFIED。
