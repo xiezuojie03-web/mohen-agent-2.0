@@ -1,0 +1,176 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "P-02",
+  "mapping_title": "PersonalDataGrant唯一真源、私有数据Owner与RLS",
+  "audited_main_head": "67aa9ce1f5e22e4df78c06dd9937eda9929f1562",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "section": "§3.6 P-02; §11.7.3; §11.7.7; §11.7.9; §13.5",
+    "classification": "HOLD + ADD; H-09/H-10/H-14. SECURITY_ACCESS_CONTRACT §12.2 is the unique semantic Owner; API transports request/list/revoke; Persistence owns physical state/audit. No private Agent/Provider read until explicit Grant and authorization."
+  },
+  "mapping_relationship": {
+    "direct_count": 3,
+    "context_or_dependency_count": 11,
+    "direct_capability_ids": [
+      "PER-002",
+      "PER-024",
+      "XWK-018"
+    ],
+    "context_or_dependency_capability_ids": [
+      "KNO-008",
+      "WAT-014",
+      "PER-004",
+      "PER-005",
+      "PER-006",
+      "PER-007",
+      "PER-022",
+      "PER-003",
+      "PER-021",
+      "PER-023",
+      "XWK-007"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "wp_trace": "WP-G6-01 is the historical implementation responsibility for the PersonalDataGrant slice, but its READY_WITH_LIMITATIONS report does not close current consumer authorization, production activation, scope/grantee enforcement or expiry lifecycle."
+  },
+  "user_journey": {
+    "goal": "The data Owner requests a Grant for one exact grantee, purpose, data scope, allowed actions and requested term; the request is reviewed under explicit Owner policy; only an activated, unexpired, non-revoked Grant authorizes that exact grantee to perform the exact action on resources inside scope; every read/processing event is recorded; revocation immediately blocks further read/inference/export/cache reuse; expiry updates both effective access and auditable state."
+  },
+  "code_facts": [
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+      "fact": "§12.2 is the unique PersonalDataGrant semantic authority. Grant must bind principal_ref, grantee_ref, data_scope, purpose, allowed_actions, consent_basis, status, issuer, issue/expiry/revocation and audit. Default DENY; does not grant ProjectMembership, knowledge write, publication, Gate signing or external Provider export."
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/route.ts",
+      "blob_sha": "2d57976e3929be70a4979ea8d2e89e18166f2fed",
+      "fact": "GET lists own Grants; POST validates grantee type/ref, scope mode and nonempty typed scope, purpose, actions, consent basis, policy version and optional requested_expires_at; client cannot supply/override principal_id or owner_user_id. POST only creates REQUESTED; it does not activate."
+    },
+    {
+      "path": "packages/data-access/src/personal-grant-repository.mjs",
+      "blob_sha": "097fbd76c4820b97b46008f4e3c3cce9c57c7fab",
+      "fact": "Repository supports list, createRequest via personal.create_personal_data_grant, owner-initiated revoke with expectedVersion, and minimal event readback. It contains no consumer authorization method and no call to personal.current_grant_allows."
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/approve/route.ts",
+      "blob_sha": "e3fbfec4a90be319dc744ce317c8c6b4bdc903ab",
+      "fact": "Activation endpoint intentionally returns 503 GRANT_ACTIVATION_HOLD; it does not call personal.activate_personal_data_grant until Owner signs grant granularity/default-term semantics."
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/revoke/route.ts",
+      "blob_sha": "ce5149039899094bb961359a3dad87837288cfbc",
+      "fact": "Revoke requires authenticated Session, UUID, reason and expected_version; Owner/principal fields cannot be client-overridden; calls the controlled revoke repository and returns committed receipt."
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/events/route.ts",
+      "blob_sha": "918b2d1901919c5bb01c88fe47925087daf3e8e8",
+      "fact": "Returns only event type, purpose, action, request ref, time and policy version; does not expose personal content."
+    },
+    {
+      "path": "supabase/migrations/20261208121000_personal_02_grant_and_audit.sql",
+      "blob_sha": "9bdbe3e1852a30eae9b52eb571f066d5355a8eba",
+      "fact": "Defines personal_data_grants/events, grantee/purpose registries, REQUESTED/ACTIVE/SUSPENDED/REVOKED/EXPIRED/REJECTED state machine, 30-day maximum on activation, append-only event trigger, current_grant_allows and expire_due_personal_data_grants."
+    }
+  ],
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "grants": 0,
+    "grant_events": 0,
+    "enabled_grantee_registry_entries": 0,
+    "enabled_purpose_registry_entries": 0,
+    "rls_enabled": true,
+    "runtime_table_privileges": "mohen_app_runtime SELECT only; no direct INSERT/UPDATE/DELETE",
+    "function_acl": "create/activate/revoke/current_grant_allows EXECUTE granted to mohen_app_runtime; anon/authenticated denied",
+    "current_grant_function": {
+      "definition": "Checks grant status ACTIVE, expires_at > statement_timestamp(), purpose match, action in allowed_actions and grant principal_id equals current_app_principal_id().",
+      "missing_inputs": [
+        "grantee_type/ref",
+        "resource/object reference",
+        "requested data_scope"
+      ],
+      "callsites_in_current_main": 0,
+      "other_database_function_callers": 0,
+      "interpretation": "The function cannot itself verify the grantee identity or resource is within data_scope. No current-main consumer or other DB function calls it. An external consumer may exist outside this repository, but no such production path was demonstrated."
+    },
+    "expiry": {
+      "expire_function_exists": true,
+      "pg_cron_extension": false,
+      "cron_job_table": false,
+      "current_main_callsite": 0,
+      "interpretation": "current_grant_allows denies by expires_at timestamp even if status is not transitioned, but no scheduled/lazy call to expire_due_personal_data_grants was found. Thus an expired Grant could remain visibly ACTIVE and have no EXPIRED event while effective consumption is denied."
+    },
+    "migration_ledger": {
+      "version": "20261208121000",
+      "present": false,
+      "interpretation": "The PersonalDataGrant schema/functions exist in production but the corresponding repository migration version is absent from the production migration ledger; provenance/reproducibility remains unverified."
+    }
+  },
+  "findings": [
+    {
+      "id": "P02-F01",
+      "status": "CONFIRMED_INTENTIONAL_HOLD",
+      "class": "D/E activation",
+      "finding": "The only production Grant rows, events and enabled grantee/purpose registries are zero. create_personal_data_grant therefore defaults to DENY. Activation API is hard-HOLD pending Owner decision on grant granularity/default term. This is the intended safety boundary, not a completed user authorization journey."
+    },
+    {
+      "id": "P02-F02",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E request/revoke",
+      "finding": "Request/list/revoke/event APIs exist, use signed Session→Principal, reject client Owner overrides, create REQUESTED only, and require expected_version plus reason for revoke. No production Grant has exercised these paths."
+    },
+    {
+      "id": "P02-F03",
+      "status": "CONFIRMED_ENGINEERING_CONTRACT_GAP",
+      "class": "E consumer authorization",
+      "finding": "personal.current_grant_allows accepts only grant_id, purpose_code and action; it checks status/expiry/purpose/action and grantor principal, but cannot check grantee_ref or the requested resource against data_scope. No current-main code or other database function calls it. Therefore the required Agent/Provider consumer-side subject/scope enforcement is not demonstrated and the predicate is insufficient on its own."
+    },
+    {
+      "id": "P02-F04",
+      "status": "CONFIRMED_ENGINEERING_DEFECT",
+      "class": "E request persistence",
+      "finding": "POST accepts requested_expires_at and passes it to personal.create_personal_data_grant, but the production table has no requested_expires_at column and the DB function does not persist it; it only echoes the input in the immediate return. Subsequent GET/Owner review cannot recover the requested term. The actual expires_at is assigned only at activation."
+    },
+    {
+      "id": "P02-F05",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E expiry lifecycle",
+      "finding": "expire_due_personal_data_grants exists and current_grant_allows denies after expires_at, but production has no pg_cron extension/job and no current-main or database-function caller of the expiry transition. Effective access can be denied by timestamp while stored status remains ACTIVE and no EXPIRED event is recorded."
+    },
+    {
+      "id": "P02-F06",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E security boundary",
+      "finding": "Personal Grant tables have RLS, runtime has SELECT only, and controlled create/activate/revoke/current predicate functions are not executable by anon/authenticated. Append-only Grant events and minimal owner-visible event readback are implemented."
+    },
+    {
+      "id": "P02-F07",
+      "status": "CONFIRMED_PROVENANCE_GAP",
+      "class": "E migration governance",
+      "finding": "Production contains PersonalDataGrant schema/functions but migration ledger lacks 20261208121000. Do not replay migration without reconciling actual production schema/function definitions and history."
+    },
+    {
+      "id": "P02-F08",
+      "status": "NOT_VERIFIED",
+      "class": "E5 consumer journey",
+      "finding": "No production positive/negative test proves Agent/Provider can read only the exact grantee/scope/action under an active Grant, and immediately fails after revoke/expiry across reads, inference, export and caches. No consumer callsite was found in current main."
+    },
+    {
+      "id": "P02-F09",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "V1.73 crosswalk confirms 3 direct capabilities and 11 dependency edges; WP-G6-01 historical coverage does not close the current exact consumer/scope/expiry implementation and production receipts."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS; Mapping remains HOLD + ADD; no Mapping PASS.",
+  "restrictions": [
+    "Read-only source and production database audit only.",
+    "No Grant request, activation, revocation, expiry, registry seeding or consumer read was executed.",
+    "No code, schema, migration, RLS, GRANT, production data, policy or deployment changes.",
+    "No P-02 Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
