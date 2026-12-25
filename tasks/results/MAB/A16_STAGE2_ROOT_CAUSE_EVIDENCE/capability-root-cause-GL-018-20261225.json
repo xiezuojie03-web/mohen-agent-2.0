@@ -1,0 +1,132 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-018",
+  "capability_name": "无障碍与交互可达",
+  "audited_at": "2026-12-25",
+  "source_head": "630239ed52ac576418b08ce65c7be1ee252aa003",
+  "verdict": "PARTIAL_ACCESSIBILITY_IMPLEMENTATION_AND_H16_VALIDATION_NOT_RUN; FONT_SCALE_IS_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE",
+  "root_cause_type": "PARTIAL_SHARED_ACCESSIBILITY_PRIMITIVES_WITH_AUTHORIZATION_BOUNDARY_AND_MISSING_REAL_ACCESSIBILITY_VALIDATION",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_LIMITATIONS_NO_CONFIRMED_USER_FACING_ACCESSIBILITY_FAILURE",
+  "user_behavior": "用户应能通过键盘、触屏和辅助技术访问六个工作面与共享导航/Host；焦点可见、弹层可关闭并回焦、语义名称/状态可读、减少动态偏好生效、色彩不作为唯一状态表达；布局在窄屏及200%文字放大时仍可读可操作。字体放大控制按当前获准设计仅处于A线设计阶段，不得擅自实施代码。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT_FOR_ADMITTED_SCOPE",
+    "current_b3": "B3 V1.73 §2.3 G-03; §6.1 G-06; §11.10 screen-level accessibility; WP-G4-05 §5.3",
+    "direct_mapping_edges": [
+      "G-06"
+    ],
+    "context_edges": [
+      "G-01",
+      "G-03"
+    ],
+    "requirements": [
+      "global :focus-visible visible keyboard focus",
+      "Escape close and focus return",
+      "semantic headings/labels/live regions and aria-current/expanded",
+      "touch targets and responsive navigation",
+      "prefers-reduced-motion globally respected",
+      "state not communicated by color alone",
+      "320—1440 responsive layout",
+      "font enlargement design: A−/A+/reset; 100/125/150/175/200%; root-level session-only state; keyboard/aria-live; 200% at 320px reflow"
+    ],
+    "font_scale_authorization": "ADMIT_A_DESIGN_ONLY_LIMITED; WP-G4-05/B3 specify design but explicitly do not authorize FE/BE/DATA code. Absence of font-scale UI is not an engineering defect under current authorization.",
+    "design_gap_found": false,
+    "interpretation": "The GL-018 font enlargement design is sufficiently specified. Other G-06 accessibility requirements have design-level criteria; this audit found no specific missing construction-grade product decision that must be returned to Owner. H-16 execution evidence remains outstanding."
+  },
+  "wp_responsibility": {
+    "unique_wp_for_gl018_design_slice": "WP-G4-05",
+    "subresponsibility": "G06-SR09 Font enlargement control GL-018: five scales 100/125/150/175/200%, session-only state, anonymous/login availability, root-shell consistency, keyboard and aria-live, 200%+320px reflow; A-line design-only, no code authorization.",
+    "broader_mapping_limit": "G-06 shared Button/Input/Loading/Empty/Error/ReducedMotion primitives, cross-workface keyboard/reader/touch/contrast and H-16 validation span WP-G4-05/G4-04/G4-01/G4-02; no complete subresponsibility-to-WP acceptance map for the entire G-06 Mapping.",
+    "evidence": "G-06 Mapping subresponsibility audit §G06-SR04—SR10; WP-G4-05 report §5.3 and §10. WP-G4-05 owns the GL-018 font-scale design slice, not final six-workface accessibility PASS."
+  },
+  "engineering_evidence": {
+    "css": "apps/web/app/five-ui.css contains global :focus-visible outline and @media(prefers-reduced-motion: reduce); .mo-btn and .mo-empty-related styles exist. The CSS has many fixed px font sizes; no global font-scale variable/control is present. The latter remains intentionally unauthorized for code.",
+    "ui": "GlobalNav provides aria-label, aria-expanded, aria-haspopup and role=dialog labels; MobilePrimaryNav uses aria-label/aria-current; MohenHost shared components expose aria-live/status/dialog semantics and Escape/focus return in relevant interactions. Static existence does not prove complete traversal or screen-reader usability.",
+    "shared_primitives": "G06-SR04 confirms .mo-btn and .mo-empty-related CSS but no generic shared Input/Loading/Error primitive/component; current search and Host inputs are component-specific. This is a confirmed partial shared-primitive implementation, not proof of a particular runtime user-facing accessibility failure.",
+    "responsive": "five-ui.css has desktop/tablet/mobile breakpoints; no verified 320/768/900/1279/1280/1440 + 200% font-scale browser matrix in the current evidence set.",
+    "result": "Baseline implementation is partial. No current code authorization exists for the GL-018 font-scale control; other shared accessibility primitives and six-workface behavior remain partially evidenced."
+  },
+  "test_evidence": {
+    "unit": "tests/unit/stc01-global-tokens.test.ts statically asserts reduced-motion and focus-visible CSS rules. This is not browser, keyboard traversal, touch target or screen-reader testing.",
+    "browser": "G06 Mapping audit records H-16 as NOT_RUN for keyboard traversal/focus return, screen-reader labels/live regions, touch target sizes, contrast, reduced-motion device behavior and responsive/200% reflow.",
+    "production": "No current production browser/screen-reader/keyboard accessibility matrix receipt identified. Do not claim accessibility PASS from CSS or unit assertions."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP_FOR_CURRENT_ADMITTED_SCOPE; font enlargement requirements are specified in WP-G4-05/B3. Broader criteria exist in G-06 and H-16.",
+    "engineering": "CONFIRMED_PARTIAL_SHARED_PRIMITIVE_IMPLEMENTATION: shared generic Input/Loading/Error primitives are absent; focus-visible/reduced-motion/button/empty baseline exists. Font-scale UI absence is intentionally not an E-class omission because code was not authorized.",
+    "data": "No server persistence required for font scale; design explicitly says current application session only. No schema gap.",
+    "permission": "No access-control or authorization defect; implementation boundary is explicitly A-line design-only for font scale.",
+    "test": "H-16 real browser/keyboard/screen-reader/touch/contrast/reduced-motion/viewport validation NOT_RUN; current unit tests are static checks only.",
+    "root_cause": "Accessibility capability has a partial shared-primitives baseline and no independent H-16 real interaction validation. The requested font-scale control is intentionally held at design-only authorization, not an unapproved engineering omission."
+  },
+  "findings": [
+    {
+      "id": "GL018-F01",
+      "type": "CONFIRMED_PARTIAL_IMPLEMENTATION",
+      "detail": "G-06 shared primitive implementation includes button/empty/focus-visible/reduced-motion CSS but no generic reusable Input/Loading/Error primitives; shared capability remains partial."
+    },
+    {
+      "id": "GL018-F02",
+      "type": "AUTHORIZATION_BOUNDARY_NOT_ENGINEERING_DEFECT",
+      "detail": "Font enlargement control is fully specified as an A-line design-only admission by WP-G4-05; code authorization is explicitly absent. Do not classify missing UI as engineering failure."
+    },
+    {
+      "id": "GL018-F03",
+      "type": "VALIDATION_NOT_RUN",
+      "detail": "H-16 keyboard, focus order/return, screen-reader, touch target, contrast, reduced-motion device and multi-viewport/200% reflow tests are NOT_RUN."
+    },
+    {
+      "id": "GL018-F04",
+      "type": "WP_TRACEABILITY_GAP",
+      "detail": "WP-G4-05 owns GL-018 font-scale design slice; full G-06 shared primitive and six-workface accessibility acceptance is distributed across WP-G4-05/G4-04/G4-01/G4-02 without a complete subresponsibility-to-WP acceptance map."
+    }
+  ],
+  "limitations": [
+    "本轮只读main、B3、G-06子责任证据、WP-G4-05、CSS/组件及现有单测；未修改代码或样式。",
+    "没有运行浏览器、屏幕阅读器、键盘或触屏矩阵；H-16继续NOT_RUN。",
+    "不把缺少font-scale UI认定为工程缺陷；当前正式授权仅允许设计，不允许代码施工。",
+    "未发现可确认的用户可见无障碍失败；当前结论是部分实现与证据不足，不是PASS。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§2.3 G-03; §6.1 G-06; §11.10; accessibility acceptance"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "GL-018 direct edge G-06; context G-01"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-06-20261225.json",
+      "blob_sha": "962def5925a8cdf671fe4f70903f748e0cc00a8b",
+      "locator": "G06-SR04—SR10; G06-F01—F04; WP traceability"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md",
+      "blob_sha": "3973d6b35fe99b6a3b89fd26b69e6ad724392361",
+      "locator": "§5.3 font enlargement; §8 acceptance; §10 WP readiness and authorization boundary"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+      "locator": ":focus-visible; prefers-reduced-motion; .mo-btn/.mo-empty; fixed px typography"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+      "locator": "nav/panel aria labels and dialog semantics"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/types.ts",
+      "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3",
+      "locator": "shared interface definitions"
+    },
+    {
+      "path": "tests/unit/stc01-global-tokens.test.ts",
+      "blob_sha": "303ce224534c4a0fef8192237a7c2a3463666bc2",
+      "locator": "static focus-visible/reduced-motion assertions"
+    }
+  ]
+}
