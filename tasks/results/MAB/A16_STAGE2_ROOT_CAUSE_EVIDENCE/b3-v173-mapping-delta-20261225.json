@@ -1,0 +1,214 @@
+{
+  "schema": "mohen.a16.b3-v173-mapping-delta.v1",
+  "audit_date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "audited_head": "94f2e33b19bdea4b21827c38cb4c2eb621ac5759",
+  "current_authoritative_b3": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "content_version": "V1.73",
+    "section": "§6.1",
+    "mapping_count": 40,
+    "mapping_ids": [
+      "G-01",
+      "G-02",
+      "G-03",
+      "G-04",
+      "G-05",
+      "G-06",
+      "G-07",
+      "H-01",
+      "H-02",
+      "X-01",
+      "X-02",
+      "X-03",
+      "X-04",
+      "S-01",
+      "S-02",
+      "S-03",
+      "S-04",
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04",
+      "P-01",
+      "P-02",
+      "P-03",
+      "W-01",
+      "W-02",
+      "W-03",
+      "W-04",
+      "W-05",
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-06",
+      "M5-01",
+      "M5-02",
+      "M5-03",
+      "AUTH-01",
+      "AUTH-02"
+    ]
+  },
+  "historical_mapping_audit_basis": {
+    "report_path": "tasks/results/MAB/MAB_40项MappingV1.39至B3V1.42增量与308能力关系独立复核报告_20261219_V0.2.md",
+    "report_blob_sha": "0c5dac599343db08f721b97244728337ddd1cea1",
+    "matrix_path": "tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv",
+    "matrix_blob_sha": "f082542c269de97489dd690a021865d866ec5b80",
+    "strategy_table_path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+    "strategy_table_blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+    "basis_b3_version": "V1.42",
+    "current_matrix_rows": 308,
+    "note": "These are valid historical artifacts but they do not independently establish Mapping-to-capability relations against current B3 V1.73."
+  },
+  "direct_comparison": {
+    "compared_sections": "B3 V1.42 historical blob §6.1 versus current B3 V1.73 §6.1",
+    "historical_b3_blob_sha": "7a82f6410396a44193484311eafc095c3b4c95ee",
+    "current_b3_blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "historical_mapping_count": 40,
+    "current_mapping_count": 40,
+    "mapping_id_set_unchanged": true,
+    "changed_mapping_entries_count": 19,
+    "changed_mapping_ids": [
+      "G-01",
+      "G-02",
+      "G-04",
+      "G-05",
+      "G-06",
+      "H-01",
+      "H-02",
+      "X-03",
+      "X-04",
+      "S-03",
+      "A-02",
+      "A-03",
+      "P-02",
+      "C-04",
+      "C-06",
+      "M5-01",
+      "M5-02",
+      "AUTH-01",
+      "AUTH-02"
+    ],
+    "change_nature": "Changes include dependency/role boundaries, authorization and acceptance criteria, updated current engineering facts, X-04 implementation evidence, and safety/permission conditions. Not all 19 changes necessarily alter the Mapping-to-capability edge; each edge must be independently revalidated against V1.73."
+  },
+  "stale_matrix_impact_scan": {
+    "source_column": "当前B3 V1.42明确Mapping引用（从当前B3定位/设计依据提取）",
+    "unique_capabilities_referencing_changed_mapping_ids": 54,
+    "changed_mapping_ids_with_explicit_v142_refs": {
+      "G-01": [
+        "GL-001"
+      ],
+      "G-04": [
+        "GL-003"
+      ],
+      "G-05": [
+        "GL-003",
+        "XWK-005"
+      ],
+      "H-01": [
+        "EXP-031"
+      ],
+      "S-03": [
+        "DLG-001",
+        "DLG-002",
+        "DLG-003",
+        "DLG-007",
+        "DLG-008",
+        "DLG-004",
+        "DLG-005",
+        "KNO-020",
+        "KNO-001",
+        "KNO-002",
+        "KNO-003",
+        "KNO-011",
+        "KNO-021",
+        "KNO-022",
+        "KNO-023",
+        "STD-C01",
+        "STD-D04",
+        "AST-001",
+        "AST-002",
+        "AST-003",
+        "AST-004",
+        "AST-005",
+        "AST-006",
+        "AST-007",
+        "AST-008",
+        "AST-010",
+        "AST-012",
+        "AST-013",
+        "AST-014",
+        "AST-015"
+      ],
+      "A-02": [
+        "ADM-012"
+      ],
+      "A-03": [
+        "STD-D06",
+        "ADM-006",
+        "ADM-008",
+        "ADM-031"
+      ],
+      "C-04": [
+        "DLG-006",
+        "WAT-001",
+        "WAT-004",
+        "WAT-005",
+        "WAT-011",
+        "STD-D06",
+        "STD-D07",
+        "ADM-004",
+        "ADM-006",
+        "ADM-008",
+        "ADM-012",
+        "ADM-031",
+        "XWK-006",
+        "XWK-015",
+        "XWK-017",
+        "XWK-020"
+      ],
+      "C-06": [
+        "GL-003"
+      ],
+      "M5-01": [
+        "DLG-008",
+        "DLG-009",
+        "DLG-006",
+        "KNO-020",
+        "KNO-006",
+        "KNO-007",
+        "KNO-021",
+        "KNO-022",
+        "KNO-025",
+        "WAT-001",
+        "WAT-004",
+        "WAT-005",
+        "STD-D06",
+        "STD-D07"
+      ]
+    },
+    "note": "This is an impact shortlist from the historical V1.42 matrix, not a validated V1.73 relationship set. Changed mappings with no explicit V1.42 row may still have V1.73 scope changes that require a fresh capability search."
+  },
+  "version_traceability": {
+    "current_header_content_version": "V1.73",
+    "highest_explicit_increment_note_found": "V1.69",
+    "no_explicit_increment_notes_found": [
+      "V1.70",
+      "V1.71",
+      "V1.73"
+    ],
+    "note": "V1.72 string occurs in body references, but no dedicated version-increment note for V1.70-V1.73 was found in the embedded change log."
+  },
+  "audit_conclusion": {
+    "confirmed": "The existing 40-Mapping V0.2 report and 308 matrix V0.8 are explicitly based on B3 V1.42, not V1.73.",
+    "consequence": "The V1.42 Mapping audit results cannot be promoted as final independent acceptance of the V1.73 Mapping definitions. Re-audit all 40 IDs against V1.73; prioritize the 19 changed entries and at least 54 capability references from the historical V1.42 matrix, then search for new/changed V1.73 edges across all 308 capabilities.",
+    "limits": [
+      "No code, database, Storage, RLS, permissions, Runtime or deployment changes.",
+      "This is a read-only design/mapping baseline audit; no Mapping edge has been newly PASSed or removed."
+    ]
+  }
+}
