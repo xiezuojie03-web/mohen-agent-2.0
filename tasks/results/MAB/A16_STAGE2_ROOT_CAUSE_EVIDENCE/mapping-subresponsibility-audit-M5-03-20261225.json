@@ -1,0 +1,248 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "mapping": "M5-03",
+  "title": "H1/H2/H3专业方法与19个I组件",
+  "audited_at": "2026-12-25",
+  "source_head": "baa35762a4dcfceda1b5645caddaf6c7ba508918",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "user_journey_question": "普通用户能否在Studio基于同一Project/Root/研究快照与合法来源，获得可追溯的H1历史认识、H2 A/B导演判断、H3真实创作验证，再由19个I组件在Studio/EXP/WATCH中按权限、来源、Revision和状态完成表达、交互、修改、回退与复用？",
+  "findings": [
+    {
+      "id": "M503-01",
+      "user_behavior": "用户看到Agent形成明确的历史认识，而不是泛泛总结",
+      "design": "H1合同定义五母题M1—M5及每母题九项专业检查（共45项）；必须说明历史问题、认识增量、支持范围、反证/未知与限制，不能由导演改写史实",
+      "engineering": "H1Finding当前仅含motifCodes、historicalQuestion、understandingDelta、supportScope、limitations；没有45项专业检查的结构化执行结果/逐项证据状态。Batch-07 H1仅识别M4并返回4项limitations，证明一项真实H1输出，不证明45项检查被逐项执行",
+      "result": "PARTIAL"
+    },
+    {
+      "id": "M503-02",
+      "user_behavior": "用户比较两个真正不同的导演方向并理解取舍",
+      "design": "H2定义七项导演判断D1—D7；A/B须共享同一研究快照与事实集，不改变H1事实/证据/权利",
+      "engineering": "DirectorPlan含angle/points/cover，motif和directorDecisions均可选；validPlan只校验directorDecisions如存在为字符串数组，不强制七项或D1—D7完整性。Batch-07生产证明A/B两方案共享snapshot ce71bc…，差异分别为顺叙地名/得名与倒叙证据清单；未取回完整七项决策逐项读回证据",
+      "result": "PARTIAL"
+    },
+    {
+      "id": "M503-03",
+      "user_behavior": "H3验证生成的节拍/镜头是否严格来自真实材料",
+      "design": "H3四类验证：完整主作品、局部备选与真实修改/复现、来源与知识资产引用、异材料/异解释样例；必须可回查原来源/修订，不新增Gate",
+      "engineering": "Beat要求title/narration/visual/directorTimecodeMs/provenanceRefs；Batch-07首次因模型抄错长provenanceRef而拒绝，修复后通过事实编号别名精确映射，4章provenanceRefs逐项与输入facts原文相同；Panels截断JSON也失败关闭，修复后成功。证明局部H3严格回读，不证明四类H3验证全部完成",
+      "result": "PARTIAL_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "M503-04",
+      "user_behavior": "每段作品都能回查其来源/版本，而不是只保存一段文字",
+      "design": "H1/H2/H3输出须绑定同一研究快照、精确Source/SourceVersion/Evidence TypedRef@Revision；历史认识变化回D/L/G，纯表达修改走H2/H3和WorkRevision",
+      "engineering": "DirectorPlan有research_snapshot_hash和sourceRefs关联；Beat.provenanceRefs为string[]，Batch-07回读的是输入facts原文字符串，不是Source/SourceVersion TypedRef。项目级快照绑定存在，逐Beat稳定来源对象/版本绑定未证明",
+      "result": "PARTIAL_WITH_TRACEABILITY_GAP"
+    },
+    {
+      "id": "M503-05",
+      "user_behavior": "用户能在创作中真实预览、修改、保存并恢复版本",
+      "design": "I-C02—C04要求AI候选由用户选择、节拍镜头可编辑、预览/保存/恢复版本；CAS冲突保留草稿，不能将本地预览当持久化",
+      "engineering": "StudioWorkbench有A/B方案、Beat、WorkRevision列表/回读、CAS和恢复代码；Batch-08生产浏览器证明U2/U3修订15→17、保存和恢复局部链。该证据不证明全部C03/C04操作、全部组件状态和H3四类验证完成",
+      "result": "PARTIAL_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "M503-06",
+      "user_behavior": "WATCH按作品节拍阅读、返查原件和证据，并能继续观看",
+      "design": "W01—W11定义导航、视觉舞台、时间、空间、原件、对照、关系、字幕声音、墨痕在场、证据返查、镜头播放；必须按合法作品Revision和媒资权利运行",
+      "engineering": "WatchGallery已有章节/Beat导航、进度、References/Evidence面板、媒体权利筛选、播放/暂停/继续；C-05动作仍禁用，WatchGallery Adapter allowedActions为空。W03/W04/W06/W07等时空/关系表达主要在jinze-water-net的Experience Surface样例，不证明通用Live作品按19组件合同全部接线；真实音频/字幕和镜头调度组件逐项生产状态未完成",
+      "result": "PARTIAL"
+    },
+    {
+      "id": "M503-07",
+      "user_behavior": "EXP用户追问后真实改变探索焦点/路径，并可准确返回",
+      "design": "X01/X02要求意图→证据判断→Replan→Surface更新，保存焦点/Trail/Branch/Revision/ReturnAnchor；Demo不替代Live",
+      "engineering": "ExploreWorkbench Live明确只调用只读search/spatial API，不接推理、写入或会话持久化；EXP→WATCH Live入口未接通，WATCH→EXP仅最小来源快照，完整焦点/Trail/Branch/Checkpoint保持H-12/H-13 HOLD。jinze-water-net ExperienceEngine具备纯reducer/Replan/Surface Registry，但其冻结脚本运行样例不等于Live EXP服务",
+      "result": "PARTIAL_WITH_HOLD"
+    },
+    {
+      "id": "M503-08",
+      "user_behavior": "19个I组件按合同在三种模式复用，而不是变成19张独立页面",
+      "design": "合同列出W01—W11、X01—X02、C01—C05、F01共19项，分别定义method_intent、mode、inputs/outputs、资格/权利、状态、空/错/回退、return_path、mutation_scope、audit_ref；I组件不决定历史解释、不签Gate",
+      "engineering": "当前main没有发现以这19个W/X/C/F稳定ID为键的统一运行注册表/逐项状态映射；packages/experience-engine surfaceRegistry按map/evidence/narrative等SurfaceType注册，属于不同抽象层，不能当作19个I组件实现清单。实际UI分散于WatchGallery、ExploreWorkbench、StudioWorkbench与jinze-water-net样例，逐项代码/权限/生产证据映射尚未完成",
+      "result": "NOT_FULLY_MAPPED"
+    },
+    {
+      "id": "M503-09",
+      "user_behavior": "用户看到缺口时能提交补产并收到真实回流",
+      "design": "I-F01缺口工单需有gap type/source refs/requester/budget/status，回执/授权/工厂状态/合格资产回流；未接通不得伪造进度",
+      "engineering": "Studio checkpoint中存在gapProjection，D00/D01 source need/acquisition有既有真实服务，但本轮未证明F01具有独立工单生命周期、撤回/刷新/合格资产回流及与H1/H2/H3同一作品Revision绑定",
+      "result": "PARTIAL"
+    },
+    {
+      "id": "M503-10",
+      "user_behavior": "方法和组件不会越权改史实、知识资格或公开权利",
+      "design": "H1/H2/H3/I均不得写正式知识或签G；历史事实修改回D/L/G；预览≠保存≠发布；未合格材料只能私有候选",
+      "engineering": "studio-creation.ts明确结构校验不证明历史含义/G资格；director external processing必须持受控DispatchHandle/Grant；Batch-07错provenance和截断JSON均失败关闭。M5-01已发现的consumer=watch发布资格缺口仍影响C05组件的正式发布端，未由H3生成成功替代",
+      "result": "PARTIAL_WITH_GUARDRAILS"
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "E-M503-01",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "severity": "HIGH",
+      "detail": "H1Finding缺45项专业检查结构化执行/证据状态；DirectorPlan.directorDecisions可选且不强制D1—D7七项完整性，无法由持久对象证明专业检查完整完成。"
+    },
+    {
+      "id": "E-M503-02",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "severity": "HIGH",
+      "detail": "Beat.provenanceRefs为自由字符串，当前生产回执验证的是输入facts原文字符串匹配，不是稳定Source/SourceVersion/Evidence TypedRef@Revision；研究快照哈希只能证明项目级快照，不能独立定位每一Beat的来源版本。"
+    },
+    {
+      "id": "E-M503-03",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "severity": "HIGH",
+      "detail": "19个W/X/C/F组件未形成统一稳定ID注册/运行状态/权限/回退映射；ExperienceEngine Surface Registry是另一套SurfaceType注册，不能视为19组件全量实现。"
+    },
+    {
+      "id": "E-M503-04",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "severity": "HIGH",
+      "detail": "Live EXP仍只读检索/空间接口，完整Live Replan/Trail/Branch/Checkpoint未接通；样例ExperienceEngine的Demo/冻结脚本不能替代Live组件运行。"
+    },
+    {
+      "id": "E-M503-05",
+      "type": "ENGINEERING",
+      "status": "PARTIAL",
+      "severity": "MEDIUM",
+      "detail": "F01 gap ticket与D00 acquisition已有部分对象/接口，但独立工单状态、授权、回流及同作品修订链尚未证明。"
+    },
+    {
+      "id": "D-M503-01",
+      "type": "DESIGN",
+      "status": "NO_CONFIRMED_MISSING_RULE",
+      "detail": "H1/H2/H3及19组件合同对方法职责、交互、权限、回退和验收边界已有明确设计；本轮未确认专业定义缺失，发现的是结构化数据模型和运行接线未落实。"
+    }
+  ],
+  "production_evidence": {
+    "batch07": {
+      "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+      "root_task_id": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+      "run_id": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514",
+      "plan_id": "2ff83246-eb3c-4665-b1e8-6f8716a10fca",
+      "snapshot_hash": "ce71bc6953e8439b80e23e9ecdb22258e97a42f0945a31a9b269b51bc1686c5b",
+      "h1_motif": [
+        "M4"
+      ],
+      "limitations_count": 4,
+      "h2_ab_difference": "A顺叙地名/得名；B倒叙证据清单",
+      "h3": {
+        "beats": 4,
+        "provenance_exact_readback": true,
+        "first_invalid_provenance_rejected": true,
+        "panels_json_truncation_rejected": true
+      }
+    },
+    "batch08": {
+      "work_id": "667253ab-4a67-4c5e-b9e0-7c89c6fe8a77",
+      "revision_chain": "15→16→17",
+      "submission_snapshot_id": "98808e50-2b8f-4a7e-bb7a-74c95a0c3c6a",
+      "note": "同一项目修订与投稿快照有生产证据；publication_eligible=false，未证明公开作品消费。"
+    },
+    "batch20": {
+      "status": "PARTIAL_VERIFIED_WITH_HOLD",
+      "full_mapping_verified": false,
+      "hold": "H-08/H-16",
+      "acceptance": "方法/组件与来源、作品Revision、H3验证结果可追溯；R-06/R-07/R-12"
+    }
+  },
+  "responsibility": {
+    "owner": "STC-03 Studio/Humanistic Method Owner；STC-02 EXP；STC-05 WATCH；STC-06仅做最终跨面集成验收",
+    "dependencies": [
+      "R-06",
+      "R-07",
+      "R-12",
+      "H-08",
+      "H-12",
+      "H-13",
+      "H-16"
+    ],
+    "capability_edges": "本轮未完成M5-03对应308能力逐项与唯一WP施工子责任映射；需读取308原始底表，不以M5-03宽泛范围推定能力集合。"
+  },
+  "evidence_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "M5-03; §11.5.11; §11.8; §13.6.1"
+    },
+    {
+      "path": "specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md",
+      "blob_sha": "e3a64d198ff9d889ec38b94bbceccc31da84d7f7"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "apps/web/lib/studio-creation.ts",
+      "blob_sha": "5a8b61ff32ba4b68747d01b3935dc97a033a10f7"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/experience/jinze-water-net/ExperienceShell.tsx",
+      "blob_sha": "1721a181ffded664f64b6d534d35782113b13b84"
+    },
+    {
+      "path": "apps/web/app/experience/jinze-water-net/surfaceRegistry.tsx",
+      "blob_sha": "6972e2242d64f42390d354d451313c8eb65061b5"
+    },
+    {
+      "path": "packages/experience-engine/src/index.ts",
+      "blob_sha": "78951f63633d8ee1f1908a3362f1280272d91dd8"
+    },
+    {
+      "path": "packages/experience-engine/src/experience-runtime.ts",
+      "blob_sha": "09e22e10167c42399dcb8bbd78bc6b5af5130b42"
+    },
+    {
+      "path": "tests/experience/composition2.test.ts",
+      "blob_sha": "fa480819d11f8a42158cb3d4d932bf8d8df53b64"
+    },
+    {
+      "path": "tests/unit/stc06-g7-director-evidence.test.ts",
+      "blob_sha": "49ead16db0c705a943376f18d27178b0c667e7df"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+      "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH20_INTEGRATION_ACCEPTANCE_MATRIX_20261224.json",
+      "blob_sha": "4214b81936fc4208def076e0ce5976c00e6ebeb1"
+    }
+  ],
+  "limitations": [
+    "本轮未运行新的生产浏览器；Batch-07/08/20为既有生产证据，只继承其原始范围。",
+    "没有证明H1五母题45项检查和H2七项D1—D7在同一真实作品中逐项结构化完成。",
+    "没有证明19个I组件逐项在真实Studio/EXP/WATCH作品、权限、Revision和失败回退下全部运行。",
+    "没有证明H3四类验证成果在同一作品/Root中全部完成。",
+    "M5-03关联308能力与唯一WP施工子责任逐项映射未完成。"
+  ]
+}
