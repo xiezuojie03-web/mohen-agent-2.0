@@ -1,0 +1,227 @@
+{
+  "schema": "mohen.a16.current-db-security-d00-snapshot.v1",
+  "date": "2026-12-25",
+  "project_id": "fwrhxddcpkibsnmddcfl",
+  "query_role": "postgres",
+  "session_role": "postgres",
+  "rls": {
+    "application_schemas": [
+      "control",
+      "evidence",
+      "identity",
+      "mab_backup",
+      "meaning",
+      "personal",
+      "public",
+      "publication",
+      "read_model",
+      "source",
+      "studio",
+      "world"
+    ],
+    "total_tables": 154,
+    "rls_enabled": 154,
+    "rls_disabled": 0,
+    "rls_enabled_without_policy": 40,
+    "by_schema": [
+      {
+        "schema": "control",
+        "tables": 31,
+        "rls_disabled": 0,
+        "no_policy": 9,
+        "runtime_select": 6
+      },
+      {
+        "schema": "evidence",
+        "tables": 6,
+        "rls_disabled": 0,
+        "no_policy": 3,
+        "runtime_select": 0
+      },
+      {
+        "schema": "identity",
+        "tables": 7,
+        "rls_disabled": 0,
+        "no_policy": 0,
+        "runtime_select": 7
+      },
+      {
+        "schema": "mab_backup",
+        "tables": 5,
+        "rls_disabled": 0,
+        "no_policy": 5,
+        "runtime_select": 0
+      },
+      {
+        "schema": "meaning",
+        "tables": 4,
+        "rls_disabled": 0,
+        "no_policy": 1,
+        "runtime_select": 0
+      },
+      {
+        "schema": "personal",
+        "tables": 26,
+        "rls_disabled": 0,
+        "no_policy": 0,
+        "runtime_select": 23
+      },
+      {
+        "schema": "public",
+        "tables": 17,
+        "rls_disabled": 0,
+        "no_policy": 10,
+        "anon_select": 12,
+        "authenticated_select": 12,
+        "runtime_select": 5,
+        "service_role_select": 12
+      },
+      {
+        "schema": "publication",
+        "tables": 7,
+        "rls_disabled": 0,
+        "no_policy": 2,
+        "runtime_select": 3
+      },
+      {
+        "schema": "read_model",
+        "tables": 6,
+        "rls_disabled": 0,
+        "no_policy": 0,
+        "runtime_select": 0
+      },
+      {
+        "schema": "source",
+        "tables": 15,
+        "rls_disabled": 0,
+        "no_policy": 2,
+        "runtime_select": 0
+      },
+      {
+        "schema": "studio",
+        "tables": 14,
+        "rls_disabled": 0,
+        "no_policy": 0,
+        "runtime_select": 14
+      },
+      {
+        "schema": "world",
+        "tables": 16,
+        "rls_disabled": 0,
+        "no_policy": 8,
+        "runtime_select": 0
+      }
+    ],
+    "public_tables_with_anon_authenticated_select_but_no_policy": [
+      "app_settings",
+      "assets",
+      "explore_sessions",
+      "help_articles",
+      "policies",
+      "research_events",
+      "research_tasks",
+      "study_asset_receipts",
+      "work_engagement",
+      "(one additional table name omitted pending full exact-list reconciliation)"
+    ],
+    "specific": [
+      "public.explore_sessions: RLS enabled, 0 policies, anon/authenticated SELECT grants exist, mohen_app_runtime SELECT absent; fail-closed at RLS policy layer.",
+      "public.watch_sessions: RLS enabled, 2 policies, anon/authenticated SELECT absent, mohen_app_runtime SELECT present."
+    ],
+    "role_attributes": {
+      "anon": {
+        "super": false,
+        "bypassrls": false
+      },
+      "authenticated": {
+        "super": false,
+        "bypassrls": false
+      },
+      "mohen_app_runtime": {
+        "super": false,
+        "bypassrls": false,
+        "canlogin": false
+      },
+      "service_role": {
+        "super": false,
+        "bypassrls": true,
+        "canlogin": false
+      },
+      "postgres": {
+        "super": false,
+        "bypassrls": true,
+        "canlogin": true
+      },
+      "supabase_admin": {
+        "super": true,
+        "bypassrls": true,
+        "canlogin": true
+      }
+    },
+    "caveat": "RLS enabled and role/table grants are catalog facts, not a substitute for role-switched PG/HTTP positive and negative tests. DATABASE_URL deployment role was not identified. RLS-enabled tables without policies are default-deny for ordinary roles, but may indicate blocked product paths."
+  },
+  "d00": {
+    "global_private_originals": {
+      "total": 101,
+      "stored_verified": 95,
+      "pending": 6
+    },
+    "global_authorizations": {
+      "total": 5,
+      "status_counts": {
+        "consumed": 1,
+        "expired": 1,
+        "rejected": 1,
+        "revoked": 2
+      },
+      "currently_unrevoked_unexpired_active": 0
+    },
+    "authorization_events": {
+      "total": 14,
+      "status_counts": {
+        "approved": 4,
+        "expired": 1,
+        "issued": 1,
+        "rejected": 1,
+        "requested": 5,
+        "revoked": 2
+      }
+    },
+    "hold_policy": {
+      "singleton": true,
+      "hold_epoch": "d00-auth-20261121-b12",
+      "updated_at": "2026-12-22T09:47:12.085786Z",
+      "updated_by": "migration:stc06_d00_execution_authorization"
+    },
+    "two_a16_projects": [
+      {
+        "task_id": "5124f72a-e266-44fe-b90d-ae9f6f70a533",
+        "task_status": "done",
+        "source_needs": 0,
+        "catalog_entries": 0,
+        "candidate_verifications": 0,
+        "provider_traces": 0,
+        "priority_assessments": 0,
+        "acquisition_attempts": 0,
+        "acquisition_coverages": 0,
+        "private_originals": 0,
+        "d00_authorizations": 0
+      },
+      {
+        "task_id": "b7a1e17d-a039-455e-ac18-e1a9e80c185f",
+        "task_status": "done",
+        "source_needs": 0,
+        "catalog_entries": 0,
+        "candidate_verifications": 0,
+        "provider_traces": 0,
+        "priority_assessments": 0,
+        "acquisition_attempts": 0,
+        "acquisition_coverages": 0,
+        "private_originals": 0,
+        "d00_authorizations": 0
+      }
+    ],
+    "caveat": "No active authorization-like record exists in control.d00_execution_authorizations. The table status 'consumed' is historical consumption, not a currently reusable grant. The global HOLD policy remains active. 95 STORED_VERIFIED originals globally do not imply L0 source registration or D00 eligibility; registration is a separate read-only binding check."
+  },
+  "evidence_boundary": "Read-only catalog and aggregate queries only; no DDL, DML, Storage, RLS, grants, deployment or browser execution."
+}
