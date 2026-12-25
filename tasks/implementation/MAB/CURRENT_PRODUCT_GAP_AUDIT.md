@@ -356,3 +356,16 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - S-03证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json`；报告见V1.54 §10.6.60。64条直接能力边及41条依赖边已从V1.73 crosswalk确认，能力→WP→子责任→生产回执的逐项纵向追溯仍未完成。
 - 下一项按B3顺序进入S-04 DirectorPlan/研究Snapshot/WorkRevision/CAS/恢复，并继续阶段2合格来源阻断及308/40 WP追溯。
 - 本轮未修改代码、Schema、Migration、Storage、RLS、GRANT、生产数据或部署；S-03未取得Mapping PASS。
+
+
+## A16当前用户旅程子责任核验进度（S-04）
+
+- 已完成S-04 DirectorPlan/研究Snapshot/WorkRevision/CAS/恢复首轮核验；累计17/40项进入首轮核验，最终全量通过0/40。
+- DirectorPlan与Work已有Owner/ACTIVE Project、Delegation、Root ref、snapshot hash/source refs绑定；但服务端ResearchSnapshot按Project聚合且没有root_task_id/research_task_id，不能证明与Delegation Root同谱系。
+- WorkRevision正文当前使用publication.work_revisions；同Project Plan/Work绑定与原子CAS存在，expected_revision_no却可省略，接口未强制客户端观察版本。
+- restore与rewrite-beat使用默认guardRoute，Operator仍被canAccess放行；两条后续写服务未再校验Owner actor，确认存在跨Owner恢复/改写工程缺陷。
+- media-selection接口固定HOLD；历史UI/Route恢复字段不匹配已在当前main修正。2026-11-14历史迁移仍定义studio.work_revisions正文表，当前代码未见使用，物理Schema/旧消费者需另核。
+- S-04证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-04-20261225.json`；报告见V1.54 §10.6.61。V1.73 crosswalk为25条直接边、7条依赖边；全部能力→WP→子责任→生产证据追溯仍未完成。
+- 本轮没有真实生产浏览器和同一Project/Root的导演、创作、保存、恢复、媒资、提交全链证据；未执行任何生产写入或Provider消费。
+- S-04之后，B3 V1.73的S组Mapping首轮核验S-01—S-04已完成；下一项按正式Mapping目录进入A-01。继续阶段2合格来源阻断、308余190项根因、40 WP当前状态和全部Mapping独立复核。
+- 本轮未修改产品代码、Schema、Migration、RLS、GRANT、生产数据或部署；S-04未取得Mapping PASS。
