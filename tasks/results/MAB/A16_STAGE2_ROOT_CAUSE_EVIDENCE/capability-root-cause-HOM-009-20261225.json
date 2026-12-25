@@ -1,0 +1,150 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-009",
+  "capability_name": "当下生活切入",
+  "audited_at": "2026-12-25",
+  "source_head": "528b3fc5b344dd14ed6f2cebd6c0276197e45a12",
+  "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_PRESENT_CONNECTIONS_NOT_PROJECTED_OR_CONSUMED; G5_VISUAL_STAGE_PARENT_QUALIFICATION_ABSENT; G4_PL_ITEM_QUALIFICATION_NOT_PROVEN",
+  "root_cause_type": "ENGINEERING_MISSING_PRESENT_CONNECTIONS_PROJECTION_AND_PER_ITEM_L4_G4_PL_CONSUMER_WITH_UPSTREAM_G5_VISUAL_STAGE_ABSENT",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_ENGINEERING_AND_UPSTREAM_QUALIFICATION_LIMITATIONS",
+  "user_behavior": "用户从历史知识对象进入时，应看到与当下生活的明确联系，例如今天的地方环境、生活方式、器物使用、城市空间或公共议题；每条联系必须是独立PresentConnection对象，关联父对象精确TypedRef@Revision，并提供FindingRevision、G4 purpose=PL资格、source/evidence、rights、有效范围和更新时间。不能用主题口号、Demo connections、相似度或一张today_photo替代有证据的当下联系。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_COMPLETE",
+    "current_b3": "B3 V1.73 H-01; G-02; §11.3.4—§11.3.7; §19.20.6—§19.20.9",
+    "direct_mapping_edges": [
+      "H-01",
+      "G-02"
+    ],
+    "requirements": [
+      "present_connections are explicit per-parent-object data, not generic copy",
+      "each item binds exact parent TypedRef@artifact_revision",
+      "each item has FindingRevision and G4 purpose=PL qualification",
+      "parent object must also pass current G5 visual_stage qualification",
+      "source/evidence typed refs and rights/validity are required",
+      "no Demo connection, topic co-occurrence, similar text or today_photo substitutes",
+      "empty/hold/degraded state honest and separate"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-01",
+    "unique_subresponsibility": "HOM-009 present-life entry: project each L5 world_projection.payload.present_connections item with its own L4 FindingRevision and G4-PL purpose qualification, parent G5 visual_stage qualification, source/evidence/rights/validity, and render an explicit observation perspective with fail-closed empty/HOLD behavior.",
+    "evidence": "H-01 mapping audit assigns HOM-009 to WP-G4-01; G02-SR04 directly links HOM-009 and specifies parent G5 + per-item G4-PL dual gate."
+  },
+  "engineering_evidence": {
+    "feed": "apps/web/app/actions/home-feed.ts does not project L5 world_projections.payload.present_connections or per-item FindingRevision/G4-PL tuples; it returns topic summaries and separate PublishedWork cards.",
+    "bridge": "apps/web/lib/read-model-bridge.ts exposes world_projection/story/evidence/timeline/visual summaries but no per-item present_connections with exact FindingRevision and purpose=PL qualification. The separate today_photo query is a visual asset filter (visual_type=today_photo, rights_status=cleared), not a present-life relation object.",
+    "client": "HomeDiscoveryStage nearby cues read focused Demo card.connections and map back to Demo fixtures. No Live PresentConnection collection, typed relation item or observation view is rendered.",
+    "qualification": "G02-SR04 states parent G5 visual_stage and per-item L4 FindingRevision/G4 purpose=PL must both pass; current home feed has no consumer for this pair.",
+    "result": "The present-life design exists, but current Live data/API/UI path is Demo-only; no evidence-backed present_connections can be displayed."
+  },
+  "production_evidence": {
+    "batch13": {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "result": "Production HOME verifies one separate PublishedWork card and zero knowledge cards; no Live present_connections evidence."
+    },
+    "current_g5": {
+      "project_ref": "fwrhxddcpkibsnmddcfl",
+      "queried_at": "2026-12-25",
+      "query": "control.qualification_current grouped by gate_code/consumer for G5",
+      "result": {
+        "producer": 29,
+        "watch": 2,
+        "visual_stage": 0,
+        "agent": 0
+      }
+    },
+    "g4_pl": "No per-item FindingRevision/G4-PL purpose=PL qualification tuple is projected or consumed by the HOME feed; no production positive present_connections receipt identified.",
+    "interpretation": "No parent G5 visual_stage consumer qualification exists in production; no Live present-life object can pass the parent gate. This is a real upstream qualification limitation in addition to the missing feed integration."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP: present_connections and the G5-parent/G4-PL-item dual gate are explicit in B3/WP-G4-01/G-02.",
+    "engineering": "CONFIRMED_E_GAP: home-feed does not project present_connections; read-model-bridge omits per-item FindingRevision/G4-PL purpose tuple; HomeDiscoveryStage only consumes Demo connections.",
+    "data": "Production has zero G5 visual_stage qualifications; no parent knowledge object can be shown in HOME. G4-PL item qualification is not present in the feed contract.",
+    "permission": "Dual gate is required; no use of user location, personal interests, proximity or unqualified relation. Do not bypass G5/G4-PL.",
+    "test": "Batch13 proves only PublishedWork and empty knowledge; no Live present_connections positive evidence or source/rights/qualification verification.",
+    "root_cause": "The design is complete, but the Live HOME consumer never integrated L5 present_connections with per-item L4 FindingRevision/G4-PL qualification and parent G5 qualification. The only current nearby/present-life cue path is Demo fixture connections."
+  },
+  "findings": [
+    {
+      "id": "HOM009-F01",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "home-feed does not project present_connections from L5 world_projections.payload; no per-item FindingRevision/G4-PL purpose=PL tuple reaches HOME."
+    },
+    {
+      "id": "HOM009-F02",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "HomeDiscoveryStage present/nearby cues use Demo card.connections and fixture IDs; no Live typed PresentConnection object or evidence-aware renderer exists."
+    },
+    {
+      "id": "HOM009-F03",
+      "type": "UPSTREAM_QUALIFICATION_LIMITATION",
+      "detail": "Current production G5 visual_stage qualification is zero; parent knowledge objects cannot pass the required G5 gate."
+    },
+    {
+      "id": "HOM009-F04",
+      "type": "NOT_A_SUBSTITUTE",
+      "detail": "A rights-cleared today_photo visual asset is not a PresentConnection and cannot replace a per-item historical-to-present evidence relation."
+    },
+    {
+      "id": "HOM009-F05",
+      "type": "WP_AND_MAPPING_TRACE",
+      "detail": "HOM-009 is directly owned by WP-G4-01 and mapped to H-01/G-02; G02-SR04 specifies the dual qualification gate."
+    }
+  ],
+  "limitations": [
+    "本轮只读当前main、B3、H-01/G-02子责任、WP-G4-01、home-feed/read-model-bridge/HomeDiscoveryStage及生产G5资格计数；未修改代码、API、Schema、RLS/GRANT或生产数据。",
+    "没有G5 visual_stage parent qualification，不能展示或制造Live present_connections。",
+    "没有生产正向PresentConnection样本；不把today_photo、Demo connections、静态主题文案当作正向证据。",
+    "未使用设备定位、个人兴趣或用户位置；本项不授权任何位置读取。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "H-01/G-02; §11.3.4—§11.3.7; §19.20.6—§19.20.9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "HOM-009 direct H-01/G-02"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+      "blob_sha": "9e697a1523b96c7139424dd74fd525d3dfa906b2",
+      "locator": "H01-SR07 present_connections Demo-only; H01-F02 engineering dependency"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-02-20261225.json",
+      "blob_sha": "8f98ebd41325d5420b3a8e68dc50a9b5a8450312",
+      "locator": "G02-SR04 present_connections + FindingRevision/G4-PL + parent G5 dual gate; G02-F04"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+      "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+      "locator": "§2 HOM-009 scope; §4 present-life gap; §5 ADAPT"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3",
+      "locator": "readHomeDiscoveryFeedAction summary/topic/PublishedWork projection; no present_connections"
+    },
+    {
+      "path": "apps/web/lib/read-model-bridge.ts",
+      "blob_sha": "020b40af3123211432e81959641cc57f832bfc07",
+      "locator": "summary projections and today_photo; no per-item FindingRevision/G4-PL"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+      "locator": "nearby cues from Demo card.connections"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "locator": "one PublishedWork; no Live present_connections"
+    }
+  ]
+}

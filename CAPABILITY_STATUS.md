@@ -83,6 +83,7 @@
 - 上述事项按 `OWNER_WORKING_AGREEMENT.md` §6 与AGENTS §6执行。执行方禁止将本节事项再次提交Owner决策或询问。
 
 ## 3. 当前真实缺口（技术/数据状态，执行方按专业链处理，不提交 Owner）
+- **A16 HOM-009当下生活切入审计结论（2026-12-25，main `528b3fc5`；生产Supabase只读复核）：** B3设计完整；但home-feed未投影L5 present_connections，read-model-bridge未提供逐条L4 FindingRevision/G4 purpose=PL资格，HomeDiscoveryStage仅消费Demo connections。生产G5 qualification_current为producer 29、watch 2、visual_stage 0；无合格父对象，Live当下联系未验证。today_photo不等于present_connection。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-009-20261225.json`；综合报告V1.79 §10.6.105。
 - **A16 HOM-006多尺度内容组织审计结论（2026-12-25，main `d6d9fabb`）：** CARD_PATTERN大/中/小视觉尺寸和六个topicKey已存在，但不是语义层级；宏观主题→地方→对象→事件→具体线索、多父路径/交叉链接、关系谓词/方向/来源证据/有效范围、逐级导航/面包屑和同一对象跨路径焦点保持尚无施工级设计。H-01/WP-G4-02明确A线设计-only、未授权代码。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-006-20261225.json`；综合报告V1.78 §10.6.104。
 - **A16 HOM-005多视图浏览审计结论（2026-12-25，main `0a1d6d40`）：** 当前六个HOME topicKey是策展主题，不是空间/地图、时间/演变、关系/比较三类知识视图；缺viewType语义、对象适用边界、证据/不确定性表达及同一TypedRef@Revision跨视图状态合同。H-02/WP-G4-02明确A线设计-only、未授权代码；不能将Demo卡片/EXP画面当成实现。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-005-20261225.json`；综合报告V1.77 §10.6.103。
 - **A16 HOM-004主题/作品卡片浏览审计结论（2026-12-25，main `c8b88a0f`）：** 当前home-card仅有Demo知识卡模型，无完整Live HomeCardViewModel；HomeDiscoveryStage Live知识卡集合恒为空，焦点/轨道/来源证据无法用于Live知识卡。Batch13仅验证1张独立PublishedWorkCard进入WATCH并返回，知识卡0；生产G5 visual_stage资格0。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-004-20261225.json`；综合报告V1.76 §10.6.102。
