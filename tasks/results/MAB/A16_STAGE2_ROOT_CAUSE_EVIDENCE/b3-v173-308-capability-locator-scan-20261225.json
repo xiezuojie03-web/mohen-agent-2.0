@@ -34,12 +34,12 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 54,
-    "total_current_v173_relationships_reconfirmed_in_308_scan": 108,
-    "extra_relationship_rows_not_in_54": 54,
+    "additional_current_v173_capability_relationships_reconfirmed": 56,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 110,
+    "extra_relationship_rows_not_in_54": 56,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 108,
-    "remaining_capability_rows_for_step4": 200,
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 110,
+    "remaining_capability_rows_for_step4": 198,
     "extra_direct_edges": 68,
     "extra_context_or_dependency_edges": 55,
     "total_direct_or_cross_cutting_direct_edges": 150,
@@ -6755,26 +6755,35 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "H-01 owns HOME empty/sparse content state; G-05 provides shared error/empty/Receipt feedback semantics. Live empty state must remain honest."
-    }
-  ],
-  "pending_new_clause_candidates": [
+    },
     {
       "capability_id": "GL-015",
-      "candidate_edges": [
-        "AUTH-02",
+      "name": "授权状态可见",
+      "direct_edges": [
+        "G-03"
+      ],
+      "dependency_edges": [
         "AUTH-01"
       ],
-      "reason": "Authorization status visibility; likely security/identity read model, but no capability-level direct edge is yet established."
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current G-03 owns the global account menu/identity summary; B3 GlobalNav contract requires AccountStatus summary only for valid database accounts and forbids fabricating it for anonymous/env-admin. AUTH-01 supplies trusted Session/Principal/Account status. Current implementation still omits account_status from /api/session/me and is an engineering defect, not a missing mapping edge."
     },
     {
       "capability_id": "MOH-012",
-      "candidate_edges": [
-        "AUTH-02",
-        "G-04",
-        "G-05"
+      "name": "受授权动作执行",
+      "direct_edges": [
+        "G-05",
+        "AUTH-02"
       ],
-      "reason": "Authorized action execution; AUTH-02 security is candidate direct, G-04/G-05 Host/Envelope are context/dependencies; needs exact capability-level scope."
-    },
+      "dependency_edges": [
+        "AUTH-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current G-05 owns ContextEnvelope/Receipt/Checkpoint and requires per-tool-call authorization recheck against current Session-authorized objects; AUTH-02 owns physical private-schema/RLS/GRANT enforcement. AUTH-01 is trusted identity context; M5-02 is Agent/Provider execution dependency, not the generic action authorization owner."
+    }
+  ],
+  "pending_new_clause_candidates": [
     {
       "capability_id": "EXP-007",
       "candidate_edges": [
@@ -6801,7 +6810,7 @@
       "reason": "KNO-018 owns spatial claim object model; X-04 owns EXP spatial presentation; current direct Mapping edge remains unestablished, context/dependency requires separate decision."
     }
   ],
-  "status": "108 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 39 additional current relationships found by current responsibility/stable-clause search. 200 capability rows remain for full 308×40 bidirectional reconstruction.",
+  "status": "110 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 41 additional current relationships found by current responsibility/stable-clause search. 198 capability rows remain for full 308×40 bidirectional reconstruction.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
