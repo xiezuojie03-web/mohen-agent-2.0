@@ -1,0 +1,1132 @@
+{
+  "schema": "mohen.a16.b3-v173-multi-direct-edge-review.v1",
+  "audit_date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+  "source_crosswalk_blob_sha": "81d7808ffa23107ec102c006054a301e788850b0",
+  "review_scope": "All 76 capability rows with more than one direct Mapping edge in the normalized 308×40 current V1.73 crosswalk.",
+  "summary": {
+    "multi_direct_capability_rows": 76,
+    "two_direct_edges": 64,
+    "three_direct_edges": 10,
+    "four_direct_edges": 2,
+    "direct_context_duplicate_edges": 0,
+    "unknown_mapping_ids": 0,
+    "conclusion": "The 76 multi-direct rows have distinguishable responsibility combinations (business object, workface UI, read model, production chain, qualification, authorization, Host integration, Agent execution or professional method). No same Mapping ID is simultaneously direct and context for the same capability after normalization. This is a relationship-semantics review only."
+  },
+  "multi_direct_capabilities": [
+    {
+      "capability_id": "GL-001",
+      "capability_name": "全局品牌与产品入口",
+      "direct_edges": [
+        "G-01",
+        "G-03"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "ROOT_SHELL_AND_GLOBAL_NAVIGATION",
+      "rationale": "V1.42 independent basis identifies G-01 root shell + G-03 global navigation. Current V1.73 G-01 still owns one-time RootLayout/global shell and G-03 retains global navigation/account/footer; G-01's dependency correction does not remove the direct responsibility.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "GL-003",
+      "capability_name": "当前工作面识别",
+      "direct_edges": [
+        "G-03",
+        "G-04",
+        "G-05",
+        "C-06"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "GLOBAL_WORKFACE_IDENTITY_NAV_HOST_CONTEXT_AND_ADAPTER",
+      "rationale": "Historical basis identifies G-03/G-04/G-05 and C-06 for global workface context and unique Host/Envelope. Current V1.73 retains global navigation, unique Host, Envelope/Receipt/Checkpoint, and six-workface unique Host contracts. G-04/G-05 now explicitly form one joint implementation with no mutual completion prerequisite.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "HOM-003",
+      "capability_name": "多主题内容发现",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "HOME_PRESENTATION_AND_LEGAL_READ_MODEL",
+      "rationale": "H-01 owns six-view curated feed and theme discovery; G-02 owns the six-topic legal read model. Live Feed remains empty.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "HOM-004",
+      "capability_name": "主题/作品卡片浏览",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "HOME_PRESENTATION_AND_LEGAL_READ_MODEL",
+      "rationale": "H-01 owns theme/work card presentation; G-02 owns TypedRef/Revision/source/evidence/rights projection. Live cards remain incomplete.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "HOM-005",
+      "capability_name": "多视图浏览",
+      "direct_edges": [
+        "H-02",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [
+        "H-01"
+      ],
+      "responsibility_pattern": "HOME_VIEW_CONTROL_AND_LEGAL_READ_MODEL",
+      "rationale": "H-02 owns roaming/view controls; H-01 supplies discovery context and G-02 the read model. Current six topic filters are not map/time/relationship views; capability design gap remains.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "HOM-006",
+      "capability_name": "多尺度内容组织",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [
+        "H-02"
+      ],
+      "responsibility_pattern": "HOME_PRESENTATION_AND_LEGAL_READ_MODEL",
+      "rationale": "H-01 owns discovery organization; H-02 navigation/focus and G-02 read model are dependencies. Macro-theme→place→object→event semantic hierarchy remains a design gap.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "HOM-009",
+      "capability_name": "当下生活切入",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "HOME_PRESENTATION_AND_LEGAL_READ_MODEL",
+      "rationale": "H-01 owns HOME discovery/present-life entry; G-02 supplies legal topic/experience read model. Present_connections Live evidence remains partial.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "HOM-001",
+      "capability_name": "产品价值表达",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "HOME_PRESENTATION_AND_LEGAL_READ_MODEL",
+      "rationale": "H-01 owns HOME discovery-stage presentation; G-02 supplies legal six-view content/read model. Product value is not an independent data feed.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "HOM-002",
+      "capability_name": "策展式知识世界入口",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "HOME_PRESENTATION_AND_LEGAL_READ_MODEL",
+      "rationale": "H-01 owns curated HOME discovery entry; G-02 supplies six-view legal read model and topic data.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "HOM-007",
+      "capability_name": "推荐内容发现",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "HOME_PRESENTATION_AND_LEGAL_READ_MODEL",
+      "rationale": "H-01 owns HOME feed/discovery presentation and G-02 legal content read model; semantic/personalized recommendation algorithm remains DEFER under D-02 and is not implied by this edge.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "HOM-010",
+      "capability_name": "公开作品发现",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [
+        "W-01"
+      ],
+      "responsibility_pattern": "HOME_PRESENTATION_AND_LEGAL_READ_MODEL",
+      "rationale": "H-01 owns HOME public work discovery; W-01 provides PublishedPointer/G5 eligibility and exact revision qualification.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "EXP-020",
+      "capability_name": "探索轨迹",
+      "direct_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "EXP_SESSION_STATE_AND_PRIVATE_ACCESS",
+      "rationale": "X-02 directly owns Trail/Transition/Branch/Checkpoint; X-03 is the Owner-only/Operator Grant security boundary for private EXP sessions.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "EXP-021",
+      "capability_name": "返回起点与上一步",
+      "direct_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "EXP_SESSION_STATE_AND_PRIVATE_ACCESS",
+      "rationale": "X-02 owns root object, previous/next and branch-head semantics; X-03 supplies private session ownership/Operator Grant boundary.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "EXP-022",
+      "capability_name": "分支探索",
+      "direct_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "EXP_SESSION_STATE_AND_PRIVATE_ACCESS",
+      "rationale": "X-02 owns Branch/fork point/independent head/recovery; X-03 supplies private session ownership/Operator Grant boundary.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "EXP-023",
+      "capability_name": "发现记录",
+      "direct_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "responsibility_pattern": "EXP_SESSION_STATE_AND_PRIVATE_ACCESS",
+      "rationale": "X-02 owns Trail/Transition/Discovery path records; S-03/M5-01 are downstream D04/L4 asset and D/L/G production context. Explicit DiscoveryRecord↔D04/L4 asset/evidence/revision contract remains a design gap.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "EXP-024",
+      "capability_name": "以对象继续探索",
+      "direct_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "EXP_SESSION_STATE_AND_PRIVATE_ACCESS",
+      "rationale": "X-02 owns object-driven Candidate/Focus/Trail continuation; X-03 supplies Owner-only/Operator Grant boundary. Capability-level clause remains unverified.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "EXP-025",
+      "capability_name": "EXP与Studio交接",
+      "direct_edges": [
+        "C-06",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-01"
+      ],
+      "responsibility_pattern": "CROSS_WORKFACE_HOST_AND_PRIVATE_EXP_ACCESS",
+      "rationale": "C-06 owns cross-workface unique Host integration; S-01 is the Studio five-stage target and X-03 is EXP session permission context. Directional EXP→Studio object/intent/Receipt contract remains to be verified.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "EXP-031",
+      "capability_name": "资料或资格失效降级",
+      "direct_edges": [
+        "X-01",
+        "X-02"
+      ],
+      "context_or_dependency_edges": [
+        "H-01"
+      ],
+      "responsibility_pattern": "EXP_EVIDENCE_RELATION_AND_EXPLORATION_STATE",
+      "rationale": "V1.42 independent basis explicitly identifies X-01/X-02 as direct invalidation/degradation edges and H-01 as HOME entry context only. Current V1.73 X-01/X-02 responsibility definitions are unchanged; H-01's changed text updates HOME factual state, not EXP degradation responsibility.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "EXP-026",
+      "capability_name": "EXP与WATCH交接",
+      "direct_edges": [
+        "C-03",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "DISTINCT_DIRECT_RESPONSIBILITIES_REVIEWED",
+      "rationale": "C-03 directly owns EXP↔WATCH handoff with exact WorkRevision/ReturnAnchor; X-03 supplies private EXP session permission boundary.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "DLG-006",
+      "capability_name": "D05可信发布",
+      "direct_edges": [
+        "S-03",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "D05_RESEARCH_ASSET_GOVERNANCE_HANDOFF_AND_DLG_CHAIN",
+      "rationale": "Current S-03 retains D05 and G5; C-04 retains Studio→Admin→Publication→WATCH; M5-01 retains the unique D00-D05/L0-L5/G0-G5 chain. D05 professional contract is still marked DESIGN_TARGET_NOT_APPLIED; direct Mapping edge does not mean D05 implementation PASS.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "KNO-006",
+      "capability_name": "L5可信发布分面",
+      "direct_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "DLG_QUALIFICATION_CHAIN_AND_SOURCE_ASSET_EVIDENCE",
+      "rationale": "Current S-03 owns Studio asset production; M5-01 owns D05/L5 publish-consumption chain. Full capability-level L5 matrix/G5 consumer qualification still has design gaps; direct edge is not design-completeness PASS.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "KNO-007",
+      "capability_name": "L6运行体验记录",
+      "direct_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "DLG_QUALIFICATION_CHAIN_AND_SOURCE_ASSET_EVIDENCE",
+      "rationale": "Current S-03 and M5-01 retain production and cross-domain L6 experience/trace chain. Unified Agent trace/terminal-state/replay contract remains a capability-level design gap; edge existence does not close it.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "KNO-025",
+      "capability_name": "双消费者用途区分",
+      "direct_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "DLG_QUALIFICATION_CHAIN_AND_SOURCE_ASSET_EVIDENCE",
+      "rationale": "Current S-03 and M5-01 retain Studio asset production and cross-domain dual-consumer purpose/scope qualification. Consumer/purpose/scope per-request binding remains a capability-level design gap.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "KNO-004",
+      "capability_name": "L3历史世界建构",
+      "direct_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "responsibility_pattern": "KNOWLEDGE_CHAIN_AND_AGENT_EXECUTION",
+      "rationale": "M5-01 owns D00-D05/L0-L5/G0-G5 production chain; M5-02 owns Agent/Provider extraction and reasoning; S-03 is the Studio source/asset production context. Core extraction implementation remains an inherited engineering gap.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "KNO-005",
+      "capability_name": "L4人文发现与解释",
+      "direct_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "responsibility_pattern": "KNOWLEDGE_CHAIN_AND_AGENT_EXECUTION",
+      "rationale": "M5-01 owns the D/L/G chain and G4 qualification boundary; M5-02 owns Agent humanistic reasoning; S-03 is upstream research/source context. Core AI humanistic reasoning remains unimplemented.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "WAT-001",
+      "capability_name": "作品世界浏览",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "PUBLIC_WORK_GOVERNANCE_HANDOFF_AND_DLG_QUALIFICATION",
+      "rationale": "Current W-01 retains Gallery/PublishedPointer/G5 eligibility read; C-04 retains cross-domain publish chain; M5-01 retains exact WorkRevision/G5 consumer contract. Batch20 production verification supports W01 qualification behavior; it does not create a current PublishedPointer for every work.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "WAT-004",
+      "capability_name": "正式作品进入",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "PUBLIC_WORK_GOVERNANCE_HANDOFF_AND_DLG_QUALIFICATION",
+      "rationale": "Current W-01/C-04/M5-01 retain PublishedPointer entry, exact revision, revocation and eligibility. Current work_revisions are drafts; direct edge exists but published production consumption is not globally PASS.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "WAT-021",
+      "capability_name": "公开作品撤权处理",
+      "direct_edges": [
+        "W-01",
+        "W-04"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "PUBLISHED_POINTER_AND_MEDIA_RIGHTS",
+      "rationale": "W-01 owns PublishedPointer/G5 eligibility and withdrawal; W-04 owns per-request rights/media proxy and deny-after-revocation. Production HTTP revocation test remains NOT_RUN.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "WAT-005",
+      "capability_name": "沉浸式作品阅读/播放",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "PUBLIC_WORK_GOVERNANCE_HANDOFF_AND_DLG_QUALIFICATION",
+      "rationale": "Current W-01/C-04/M5-01 retain exact revision media and rights/G5 recheck. Batch16 36/36 covers revocation/restore; all media types and all user journeys remain separately scoped.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "PER-009",
+      "capability_name": "恢复EXP体验",
+      "direct_edges": [
+        "P-03",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [
+        "X-02"
+      ],
+      "responsibility_pattern": "PERSONAL_RESUME_AND_PRIVATE_EXP_SESSION",
+      "rationale": "P-03 owns Personal Resume/RecoveryAttempt; X-02 owns source EXP Checkpoint/Trail and X-03 private EXP session/permission boundary.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "PER-025",
+      "capability_name": "跨面体验恢复",
+      "direct_edges": [
+        "C-06",
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "X-02",
+        "W-02",
+        "S-01"
+      ],
+      "responsibility_pattern": "CROSS_WORKFACE_HOST_AND_PERSONAL_RESUME",
+      "rationale": "C-06 owns cross-workface unique Host integration and P-03 owns Personal Resume/Journey; X-02/W-02/S-01 are source-module Checkpoint/progress/Studio dependencies. Capability-level recovery evidence remains class-7.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "PER-024",
+      "capability_name": "个人隐私边界",
+      "direct_edges": [
+        "P-02",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "P-03"
+      ],
+      "responsibility_pattern": "PERSONAL_DATA_GRANT_AND_PHYSICAL_RLS",
+      "rationale": "P-02 is the sole PersonalDataGrant authority and AUTH-02 the private-schema/RLS physical enforcement; P-03 is the personal data object/service boundary.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-I01",
+      "capability_name": "当前认识总览",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-03 owns Studio research/understanding assets; M5-01 is the D/L/G knowledge chain and M5-02 the Agent reasoning dependency.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-I02",
+      "capability_name": "历史事实与解释区分",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-03 owns research observation/evidence asset workflow; M5-01 supplies knowledge truth/qualification chain; M5-02 supplies Agent interpretation.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-I03",
+      "capability_name": "关系与变化梳理",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-03 owns Studio research asset/analysis workflow; M5-01 owns canonical knowledge relations and X-01 is EXP relation/evidence presentation context.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-I04",
+      "capability_name": "时空演变分析",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "X-04"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-03 owns research analysis and evidence assets; M5-01 owns canonical D/L/G time-space objects; X-04 is EXP spatial presentation context.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-I05",
+      "capability_name": "多种解释比较",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-03 owns research comparison assets; M5-01 owns knowledge claim/evidence truth; M5-02 provides Agent reasoning.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-I06",
+      "capability_name": "五母题认知线索",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-03 owns Studio research/understanding assets; M5-01 supplies the D/L/G knowledge chain and evidence qualification.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-I07",
+      "capability_name": "当下生活联系",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-03 owns research synthesis/experience asset workflow; M5-01 supplies knowledge and public-use boundary; M5-02 provides Agent synthesis.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-I08",
+      "capability_name": "未决问题与不确定性",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-03 owns unresolved research gaps/notes; M5-01 owns knowledge maturity/claim state; X-01 is EXP-side UNKNOWN/DEFER presentation.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-I10",
+      "capability_name": "认识成果与证据回查",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-03 owns research results/evidence asset chain; M5-01 owns canonical evidence lineage; X-01 presents evidence/relation state in EXP.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-C03",
+      "capability_name": "H2导演判断",
+      "direct_edges": [
+        "S-04",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "WORK_REVISION_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-04 owns DirectorPlan decisions and WorkRevision; M5-03 supplies H1/H2/H3 method/19 I-component contracts.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-C05",
+      "capability_name": "视觉叙事舞台",
+      "direct_edges": [
+        "S-04",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "responsibility_pattern": "WORK_REVISION_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-04 owns the authored DirectorPlan/WorkRevision output; G-04 is Host presentation context and M5-03 is the professional method contract.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-C14",
+      "capability_name": "作品与研究资产分离",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_AND_AUTHORED_WORK_REVISION",
+      "rationale": "S-03 owns research Asset/AssetRevision; S-04 owns authored WorkRevision/DirectorPlan; M5-01 is the unique D/L/G-to-publication chain context.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-C01",
+      "capability_name": "导演方案生成",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "RESEARCH_ASSET_WORK_REVISION_AND_PHYSICAL_SECURITY",
+      "rationale": "Current S-03/S-04 retain DirectorPlan generation and exact WorkRevision boundaries; AUTH-02 is retained as a cross-cutting security/direct-coverage edge, separate from the S-03/S-04 business responsibility edges. Current RLS is enabled, but policy and runtime-role tests remain open. Duplicate direct/context classification of AUTH-02 was removed: AUTH-02 is a direct physical authorization edge for this capability and must not also be counted as a context/dependency edge.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-C04",
+      "capability_name": "H3联合节拍",
+      "direct_edges": [
+        "S-04",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "WORK_REVISION_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-04 owns DirectorPlan/WorkRevision collaboration; M5-03 owns H1/H2/H3 professional method contract.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-C11",
+      "capability_name": "版本保存",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "RESEARCH_ASSET_WORK_REVISION_AND_PHYSICAL_SECURITY",
+      "rationale": "S-03 owns AssetRevision; S-04 owns DirectorPlan/WorkRevision/CAS; AUTH-02 is cross-cutting private-schema/RLS security coverage. Keep AssetRevision and WorkRevision separate.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-D04",
+      "capability_name": "受控提交",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "RESEARCH_ASSET_WORK_REVISION_AND_PHYSICAL_SECURITY",
+      "rationale": "Current S-03/S-04 retain controlled submission snapshot and exact Owner/Revision boundary; AUTH-02 is a security dependency. RLS enabled does not itself prove route identity or least privilege. Duplicate direct/context classification of AUTH-02 was removed: AUTH-02 is a direct physical authorization edge for this capability and must not also be counted as a context/dependency edge.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-D06",
+      "capability_name": "交付结果回执",
+      "direct_edges": [
+        "S-04",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-03"
+      ],
+      "responsibility_pattern": "DISTINCT_DIRECT_RESPONSIBILITIES_REVIEWED",
+      "rationale": "Current S-04/C-04/M5-01 retain WorkRevision, Studio→Admin handoff and M5 publish chain; A-03 is the Owner/Reviewer decision boundary context. Studio readback of Admin decision/rejection/published state remains a capability-level design gap.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-D07",
+      "capability_name": "发布状态与作品状态区分",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "RESEARCH_ASSET_WORK_REVISION_GOVERNANCE_HANDOFF_AND_DLG_CHAIN",
+      "rationale": "Current S-03/S-04/C-04/M5-01 retain the distinction between research asset, WorkRevision, submission, Admin decision and published state. UI read-model coverage remains separate.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-009",
+      "capability_name": "研究与作品双输出",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_AND_AUTHORED_WORK_REVISION",
+      "rationale": "S-03 owns research assets, S-04 owns authored WorkRevision, and M5-01 is the single D/L/G-to-publication chain; two outputs must not create two projects.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-R02",
+      "capability_name": "项目授权研究读取",
+      "direct_edges": [
+        "S-02",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "DISTINCT_DIRECT_RESPONSIBILITIES_REVIEWED",
+      "rationale": "Current S-02 mapping owns Project/Owner/Membership and project child-object scope; AUTH-02 provides the cross-cutting private-schema/RLS/GRANT security boundary. Both are direct responsibility edges for project-authorized research read.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-I09",
+      "capability_name": "认识方向选择",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02",
+        "M5-01"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "S-03 owns Studio understanding-direction selection and research assets; M5-02 Agent proposal and M5-01 knowledge chain are dependencies.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-C06",
+      "capability_name": "素材选择与权利约束",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "RESEARCH_ASSET_WORK_REVISION_AND_PHYSICAL_SECURITY",
+      "rationale": "S-03 owns source/asset/rights lineage; S-04 owns plan and WorkRevision references; AUTH-02 is cross-cutting access enforcement. Selection does not itself grant rights.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "STD-D08",
+      "capability_name": "交付后继续研究",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "responsibility_pattern": "RESEARCH_ASSET_AND_AUTHORED_WORK_REVISION",
+      "rationale": "S-03 resumes research assets, S-04 retains WorkRevision/Delivery link, M5-01 is the unique D/L/G chain.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "ADM-004",
+      "capability_name": "作品治理入口",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [
+        "A-01",
+        "A-04"
+      ],
+      "responsibility_pattern": "INDEPENDENT_GOVERNANCE_DECISION_AND_HANDOFF",
+      "rationale": "Current V1.73 A-03 retains reviewer/Owner/Gate/Operator separation and C-04 retains Studio→Admin→Publication→WATCH. A-01 shell and A-04 identity are navigation/identity prerequisites, not direct work-governance behavior.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "ADM-006",
+      "capability_name": "作品审核",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "INDEPENDENT_GOVERNANCE_DECISION_AND_HANDOFF",
+      "rationale": "Current A-03 and C-04 still own independent Reviewer decision, Owner-reserved decision, Gate separation and cross-domain governance chain. C-04's conditional OwnerReleaseConfirmation does not remove review responsibility.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "ADM-008",
+      "capability_name": "发布与撤回控制",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "INDEPENDENT_GOVERNANCE_DECISION_AND_HANDOFF",
+      "rationale": "Current A-03/C-04 retain precise WorkRevision submission, Owner decision where reserved, independent Reviewer/Gate, Operator publish/revoke and PublishedPointer governance. Current implementation/HOLD is separate.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "ADM-018",
+      "capability_name": "用户与权限治理",
+      "direct_edges": [
+        "AUTH-01",
+        "A-04"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "responsibility_pattern": "DISTINCT_DIRECT_RESPONSIBILITIES_REVIEWED",
+      "rationale": "B3-CL-IDENTITY-001 plus AUTH-01/A-04 current responsibility covers identity, ProductLevel, Membership, GovernanceGrant and Invite governance; S-02 is the project membership dependency.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "ADM-021",
+      "capability_name": "角色与授权管理",
+      "direct_edges": [
+        "AUTH-01",
+        "A-04"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "responsibility_pattern": "DISTINCT_DIRECT_RESPONSIBILITIES_REVIEWED",
+      "rationale": "B3-CL-IDENTITY-001 plus AUTH-01/A-04 current responsibility covers identity/qualification context, Membership, GovernanceGrant and Invite lifecycle; S-02 is a project membership dependency.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "ADM-030",
+      "capability_name": "单人Owner多角色隔离",
+      "direct_edges": [
+        "A-03",
+        "A-04"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-01"
+      ],
+      "responsibility_pattern": "OWNER_ROLE_AND_ACCOUNT_GRANT",
+      "rationale": "B3-CL-IDENTITY-001's human responsibility chain plus A-03 Owner/Reviewer/Gate separation and A-04 account/Membership/GovernanceGrant lifecycle; AUTH-01 is the identity/session dependency.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "ADM-031",
+      "capability_name": "运营审核与知识Gate分离",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "INDEPENDENT_GOVERNANCE_DECISION_AND_HANDOFF",
+      "rationale": "Current A-03/C-04 retain operational review vs independent knowledge Gate separation. Owner/Reviewer/Gate/Operator are not collapsed.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "MOH-011",
+      "capability_name": "建议与用户确认",
+      "direct_edges": [
+        "M5-02",
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "responsibility_pattern": "AGENT_PROPOSAL_AND_USER_CONFIRMATION_RECEIPT",
+      "rationale": "M5-02 owns Agent proposal generation and G-05 owns explicit user-confirmation/Receipt boundary; G-04 is the Host UI. No silent execution.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "MOH-012",
+      "capability_name": "受授权动作执行",
+      "direct_edges": [
+        "G-05",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-01",
+        "M5-02"
+      ],
+      "responsibility_pattern": "ACTION_CONTEXT_RECEIPT_AND_PHYSICAL_SECURITY",
+      "rationale": "Current G-05 owns ContextEnvelope/Receipt/Checkpoint and requires per-tool-call authorization recheck against current Session-authorized objects; AUTH-02 owns physical private-schema/RLS/GRANT enforcement. AUTH-01 is trusted identity context; M5-02 is Agent/Provider execution dependency, not the generic action authorization owner.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "GAT-001",
+      "capability_name": "G0来源与权利资格",
+      "direct_edges": [
+        "M5-01",
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02"
+      ],
+      "responsibility_pattern": "DLG_QUALIFICATION_CHAIN_AND_SOURCE_ASSET_EVIDENCE",
+      "rationale": "M5-01 owns G0-G5 qualification in the D/L/G chain; S-03 owns source/original/rights evidence; AUTH-02 protects private evidence access.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "GAT-002",
+      "capability_name": "G1读取可靠性资格",
+      "direct_edges": [
+        "M5-01",
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02"
+      ],
+      "responsibility_pattern": "DLG_QUALIFICATION_CHAIN_AND_SOURCE_ASSET_EVIDENCE",
+      "rationale": "M5-01 owns G1 qualification; S-03 owns original/locator/checksum/reading-position evidence and AUTH-02 the private source boundary.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "GAT-005",
+      "capability_name": "G4人文解释资格",
+      "direct_edges": [
+        "M5-01",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02"
+      ],
+      "responsibility_pattern": "QUALIFICATION_CHAIN_AND_PROFESSIONAL_METHOD",
+      "rationale": "M5-01 owns G4 qualification; M5-02 Agent reasoning and M5-03 H1/H2/H3 professional method are dependencies.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "GAT-006",
+      "capability_name": "G5公开消费资格",
+      "direct_edges": [
+        "M5-01",
+        "W-01"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02"
+      ],
+      "responsibility_pattern": "G5_QUALIFICATION_AND_PUBLISHED_POINTER",
+      "rationale": "M5-01 owns G5 public consumption qualification; W-01 owns PublishedPointer/exact WorkRevision eligibility and AUTH-02 private/public data access enforcement.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "GAT-009",
+      "capability_name": "用途/对象/修订绑定",
+      "direct_edges": [
+        "M5-01",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-04",
+        "W-01"
+      ],
+      "responsibility_pattern": "QUALIFICATION_AND_PHYSICAL_ACCESS_ENFORCEMENT",
+      "rationale": "M5-01 owns purpose/object/revision qualification binding; AUTH-02 enforces private scope; S-04 supplies WorkRevision and W-01 PublishedPointer context.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "GAT-010",
+      "capability_name": "资格撤销与下游阻断",
+      "direct_edges": [
+        "M5-01",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "W-01",
+        "W-04"
+      ],
+      "responsibility_pattern": "QUALIFICATION_AND_PHYSICAL_ACCESS_ENFORCEMENT",
+      "rationale": "M5-01 owns qualification/revocation state, AUTH-02 enforces access denial, W-01/W-04 block publication and media delivery after revocation.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "XWK-004",
+      "capability_name": "EXP→Studio",
+      "direct_edges": [
+        "C-06",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-01",
+        "X-02"
+      ],
+      "responsibility_pattern": "CROSS_WORKFACE_HOST_AND_PRIVATE_EXP_ACCESS",
+      "rationale": "C-06 is the cross-workface technical Host edge; S-01 is the Studio target, X-02 the EXP Focus/Trail source and X-03 the private session permission boundary. Directional object/intent/Receipt contract remains a design gap.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "XWK-014",
+      "capability_name": "跨面权限再判断",
+      "direct_edges": [
+        "AUTH-01",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "responsibility_pattern": "TRUSTED_IDENTITY_AND_PHYSICAL_ACCESS",
+      "rationale": "B3-CL-IDENTITY-001 request-context revalidation and AUTH-01/AUTH-02 identity/security contracts directly cover cross-face authorization recheck; S-02 is project membership dependency.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "XWK-016",
+      "capability_name": "单人多角色权限隔离",
+      "direct_edges": [
+        "AUTH-01",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "responsibility_pattern": "TRUSTED_IDENTITY_AND_PHYSICAL_ACCESS",
+      "rationale": "B3-CL-IDENTITY-001 human responsibility/authorization recheck plus AUTH-01/AUTH-02 directly cover multi-role permission isolation; S-02 is project membership dependency.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "XWK-017",
+      "capability_name": "作品发布与知识资格分离",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "responsibility_pattern": "PUBLIC_WORK_GOVERNANCE_HANDOFF_AND_DLG_QUALIFICATION",
+      "rationale": "Current W-01/C-04/M5-01 retain the distinction between PublishedPointer and G5 qualification, with per-request consumer/purpose/scope/rights recheck. Batch20 verifies qualification; current PublishedPointer coverage remains separate.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "XWK-018",
+      "capability_name": "用户数据与知识真源分离",
+      "direct_edges": [
+        "P-02",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02",
+        "S-03"
+      ],
+      "responsibility_pattern": "DISTINCT_DIRECT_RESPONSIBILITIES_REVIEWED",
+      "rationale": "P-02 owns PersonalDataGrant and user-data consent; M5-01 owns canonical knowledge/source chain. AUTH-02 is physical access enforcement and S-03 source/asset lineage. Personal data must not be promoted into knowledge truth.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    },
+    {
+      "capability_id": "XWK-009",
+      "capability_name": "WATCH→Personal Space",
+      "direct_edges": [
+        "C-05",
+        "W-05"
+      ],
+      "context_or_dependency_edges": [
+        "W-02"
+      ],
+      "responsibility_pattern": "DISTINCT_DIRECT_RESPONSIBILITIES_REVIEWED",
+      "rationale": "C-05 owns WATCH↔Personal handoff; W-05 owns Personal-side bookmark/note/continue actions; W-02 supplies WatchSession progress context. Resume path is implemented and production-tested; bookmark/note integration remains partial.",
+      "review_status": "PASS_RELATIONSHIP_SEMANTICS_ONLY",
+      "note": "Direct edges represent distinct design/technical responsibilities; this does not certify implementation or user-journey acceptance."
+    }
+  ],
+  "audit_limits": [
+    "This review does not certify that every Mapping sub-responsibility has a corresponding capability row.",
+    "This review does not certify current code or production implementation.",
+    "Cross-cutting technical/security edges are retained as direct only where the Mapping owns a distinct enforceable responsibility, not merely because the Mapping is adjacent.",
+    "Final acceptance still requires 40 WP traceability, current code/production evidence, and independent completeness review."
+  ]
+}
