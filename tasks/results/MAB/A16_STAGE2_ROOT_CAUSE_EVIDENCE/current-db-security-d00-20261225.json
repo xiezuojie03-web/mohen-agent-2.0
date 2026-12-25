@@ -121,12 +121,12 @@
       "research_events",
       "research_tasks",
       "study_asset_receipts",
-      "work_engagement",
-      "(one additional table name omitted pending full exact-list reconciliation)"
+      "work_engagement"
     ],
     "specific": [
-      "public.explore_sessions: RLS enabled, 0 policies, anon/authenticated SELECT grants exist, mohen_app_runtime SELECT absent; fail-closed at RLS policy layer.",
-      "public.watch_sessions: RLS enabled, 2 policies, anon/authenticated SELECT absent, mohen_app_runtime SELECT present."
+      "public.explore_sessions: RLS enabled, 0 policies; anon/authenticated SELECT grants exist; mohen_app_runtime SELECT absent. Ordinary role access is blocked by RLS default-deny, but the route/deployment role still needs verification.",
+      "public.watch_sessions: RLS enabled, 2 policies (one RESTRICTIVE and one PERMISSIVE), both limited to mohen_app_runtime and owner_user_id=control.current_app_user_id(); anon/authenticated SELECT absent; mohen_app_runtime SELECT present.",
+      "public.watch_sessions_legacy_unattributed: RLS enabled, 0 policies, no anon/authenticated/runtime SELECT grant; isolated inaccessible legacy table."
     ],
     "role_attributes": {
       "anon": {
@@ -158,7 +158,19 @@
         "canlogin": true
       }
     },
-    "caveat": "RLS enabled and role/table grants are catalog facts, not a substitute for role-switched PG/HTTP positive and negative tests. DATABASE_URL deployment role was not identified. RLS-enabled tables without policies are default-deny for ordinary roles, but may indicate blocked product paths."
+    "caveat": "RLS enabled and role/table grants are catalog facts, not a substitute for role-switched PG/HTTP positive and negative tests. DATABASE_URL deployment role was not identified. RLS-enabled tables without policies are default-deny for ordinary roles, but may indicate blocked product paths.",
+    "public_tables_with_rls_enabled_no_policy": [
+      "app_settings",
+      "assets",
+      "explore_sessions",
+      "help_articles",
+      "policies",
+      "research_events",
+      "research_tasks",
+      "study_asset_receipts",
+      "watch_sessions_legacy_unattributed",
+      "work_engagement"
+    ]
   },
   "d00": {
     "global_private_originals": {
