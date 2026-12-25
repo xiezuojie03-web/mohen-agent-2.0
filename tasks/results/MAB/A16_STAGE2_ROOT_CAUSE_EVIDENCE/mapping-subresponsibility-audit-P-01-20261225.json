@@ -86,7 +86,7 @@
     "R4/B3 §11.7.1 describes six overview blocks (current thread plus five panels); the E2E comment also says six but assertion expects seven; current live code renders nine. Demo and Live composition and test expectation are mutually inconsistent.",
     "LiveControl explicitly states no independent PersonalProfile service is connected; it shows Account/Principal identity and account preferences, not a self-described editable PersonalProfile. It correctly avoids presenting username/email/roles as a PersonalProfile.",
     "MOH-005/PD-03 is OWNER_ACCEPTED. Current account-level preference editor writes audio_muted, proactive_hints_enabled and prompt_types through /api/personal/preferences, uses expected row version, records change events and supports restore.",
-    "The LiveOverview no-resume empty state says WATCH source is enabled, while PERSONAL_SERVICES marks WATCH source as HOLD/not connected and B3 §11.8 says /api/watch/sessions is not wired. This is a user-visible state contradiction.",
+    "Resume JOURNEY/WATCH are enabled through personal-resume-source-registry; WATCH uses createWatchResumeVerifier and the formal WatchSession repository to recheck exact work/revision/device scope/current eligibility, without direct public.watch_sessions reads. PersonalWorkbench's watchEndpointConnected=false refers to the separate WATCH personal-relationship endpoint (favorites/notes, STC-05 C-05), not the Resume adapter. Therefore the LiveOverview statement that WATCH Resume is enabled is accurate; the two endpoint types must be labelled distinctly.",
     "The top-of-file Workbench comment still says only /api/auth/me is live and P-03 services are not connected; current code and production data show multiple P-03 live APIs. This comment is stale."
   ],
   "routing_gap": {
@@ -117,7 +117,25 @@
       "domain_events": 199,
       "write_receipts": 178
     },
-    "interpretation": "Production contains real Personal domain records across Saves/Collections/Notes/Tags/Interest/Resume/Journey/Preferences. The E2E test's HOLD for its stc04 fixture user must not be generalized to all production accounts. Aggregate counts do not establish any individual user's data visibility; no personal content rows were read."
+    "interpretation": "Production contains real Personal domain records across Saves/Collections/Notes/Tags/Interest/Resume/Journey/Preferences. The E2E test's HOLD for its stc04 fixture user must not be generalized to all production accounts. Aggregate counts do not establish any individual user's data visibility; no personal content rows were read.",
+    "batch17_resume_watch_browser_verification": {
+      "date": "2026-12-24",
+      "source_commit": "50748803dbedd5462f5b6dadcb0a94867436c9cf",
+      "passed": 39,
+      "total": 39,
+      "verifies": [
+        "WATCH source listing and exact work/revision/device-scope checkpoint",
+        "WATCH Resume READY and stale/rights-revoked recovery BLOCKED",
+        "JOURNEY Resume create/recover and source revision invalidation",
+        "cross-account Resume isolation",
+        "EXP/STUDIO SOURCE_NOT_READY",
+        "return-anchor href emitted"
+      ],
+      "does_not_verify": [
+        "clicking the return-anchor and restoring the Journey tab from region=journey query",
+        "complete five-zone Personal Space browser journey"
+      ]
+    }
   },
   "findings": [
     {
@@ -140,9 +158,9 @@
     },
     {
       "id": "P01-F04",
-      "status": "CONFIRMED_ENGINEERING_DEFECT",
-      "class": "E state semantics",
-      "finding": "LiveOverview's empty Resume state claims personal journey and WATCH sources are enabled, but the service contract marks WATCH not connected/HOLD and B3 §11.8 says watch_sessions/API integration is not live. The user receives contradictory availability information."
+      "status": "CONFIRMED_POSITIVE_WITH_BOUNDARY",
+      "class": "E Resume source integration",
+      "finding": "Resume adapters JOURNEY and WATCH are enabled. WATCH is verified through createWatchResumeVerifier and the formal WatchSession service; EXP/STUDIO remain SOURCE_NOT_READY. The false-looking watchEndpointConnected=false flag refers to the separate WATCH personal-relationship endpoint (favorites/notes) owned by STC-05 C-05, not the Resume source adapter. No defect exists in the WATCH Resume empty-state wording; UI/service labels must preserve this distinction."
     },
     {
       "id": "P01-F05",
@@ -160,13 +178,13 @@
       "id": "P01-F07",
       "status": "CONFIRMED_PARTIAL",
       "class": "E cross-surface continue",
-      "finding": "Personal Resume and Journey are live, but Resume is PARTIAL: EXP/Studio source adapters are not enabled and WATCH session source is not connected. The five-zone page must not imply complete cross-surface continuation."
+      "finding": "Resume is PARTIAL because EXP and STUDIO source adapters remain disabled. JOURNEY and WATCH are enabled; WATCH recovery rechecks exact work/revision/device scope and current publication eligibility. The separate WATCH personal-relationship endpoint (favorite/note actions) remains unconnected under STC-05 C-05."
     },
     {
       "id": "P01-F08",
-      "status": "NOT_VERIFIED",
+      "status": "NOT_VERIFIED_WITH_PARTIAL_PRODUCTION_EVIDENCE",
       "class": "E5 browser/production",
-      "finding": "Current CI only lists Playwright tests; no fresh browser test on the current deployed main verifies five zones, live-vs-demo consistency, deep-link return and role/Principal data isolation."
+      "finding": "A real Batch-17 production browser verification on 2026-12-24 passed 39/39 checks for WATCH progress, Resume creation/recovery, JOURNEY, cross-account isolation, source-rights revocation, CAS/idempotency and return-anchor href. It did not click the return-anchor and verify that the Personal page opens the Journey tab; it also did not verify all five zones as one journey. Current CI still only lists Playwright tests."
     },
     {
       "id": "P01-F09",
