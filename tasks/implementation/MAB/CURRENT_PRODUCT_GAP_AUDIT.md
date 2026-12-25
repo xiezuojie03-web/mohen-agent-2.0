@@ -321,7 +321,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **阶段1直接证据摘要（V1.20 §10.6.20）**：真实UI提交原始委托→「确认执行」后，形成项目 `6f1a8b89…`/任务 `b7a1e17d…` 与重复项目 `2b90b9fd…`/任务 `5124f72a…`；两任务均 `done`、`verdict=partial`、各14回执/10事件（`u0_confirmed→research_started→retrieved→research_done→4×research_gap_opened`）、各预算4/16；真实LLM理解 `intent=temporal` 与澄清问题「先从「苏州古城」追起，还是换一个焦点？」持久化；3条外部线索仅 `RESEARCH_LEAD`；证据包 `tasks/results/MAB/A16_STAGE1_EVIDENCE/`。登记E类缺陷：F01澄清问题/理解结论未呈现、F02理解噪声与字段矛盾、F03默认预算16与外发allowed未明示、F04外部线索2/3无关、F05同委托重复项目/任务、F06 U0投影矛盾、F08长等待无进度/重载丢pending；F07为D+E继承的聚合角色身份限制。40/40 Mapping仍0项全量验收通过。
 - **阶段1未运行/未验证/HOLD**：阶段2—6、Studio协同创作、作品交付、公开发布/审核/撤回均NOT_RUN；生产DB/RLS/Grant未直查（对象/回执/事件来自UI触发只读响应）；R-12读屏/真机、member-only低权限身份、1次登录页404精确资源NOT_VERIFIED；C-05、visual_stage/agent G5资格、新项目媒资与知识用途、GL-013/H-10/H-12/H-13、Grant激活与STC-06 Batch-20保持HOLD。
 - **阶段2首轮直接证据摘要（V1.20 §10.6.21）**：真实UI观察发生于第二个重复任务，页面显示10条真实ResearchEvent与U1关口、3条候选（LOC东亚研究图像+2条民事判决）；选定LOC后 `research-read` 仍 `L0—L4` 全零、外发禁用、材料0、原件0、D00—D05未运行、逐项权利与独立G0—G5未接入、「接收原件（D00）」disabled。V1.21生产数据库只读对照纠正了证据范围：最初创建的任务实际有5条候选（3条苏州古城门/Xiangmen现代图像+2条无关民事判决），第二个重复任务才是LOC+2条民事判决；两任务候选不同，但均无合格L0来源。F06 U0投影矛盾在重开项目后稳定复现。阶段2仍判定 `BLOCKED_AT_QUALIFIED_SOURCE`（E类来源相关性 + 继承资格/权利HOLD），未伪造合格材料或绕过Gate。
-- **下一动作（V1.54，已完成S-01—S-04及A-01）**：按B3正式Mapping目录顺序进入A-02及后续Mapping，不存在X-05。同步推进S-01 U1 Live持久化、U2拒绝返回和同一Project/Root U0→U4完整浏览器证据缺口；继续阶段2合格来源阻断根因、阶段3—5用户旅程、308项余190根因裁定、40个WP当前状态重建。当前Mapping首轮子责任核验18/40（G-01—G-07、H-01—H-02、X-01—X-04、S-01—S-04、A-01），最终全量通过0/40。云端可完成的只读工作持续推进，不等待浏览器；A17仅按需定点补证，A18待A16最终准出后再启动。
+- **下一动作（V1.54，已完成S-01—S-04及A-01—A-02）**：按B3正式Mapping目录顺序进入A-03及后续Mapping，不存在X-05。同步推进S-01 U1 Live持久化、U2拒绝返回和同一Project/Root U0→U4完整浏览器证据缺口；继续阶段2合格来源阻断根因、阶段3—5用户旅程、308项余190根因裁定、40个WP当前状态重建。当前Mapping首轮子责任核验19/40（G-01—G-07、H-01—H-02、X-01—X-04、S-01—S-04、A-01—A-02），最终全量通过0/40。云端可完成的只读工作持续推进，不等待浏览器；A17仅按需定点补证，A18待A16最终准出后再启动。
 - **准出**：阶段任务完成度、协作质量、作品质量分别有证据；308项、40个WP、40项Mapping均有独立结论；D/E责任分离；全文回读及main验证完成后，方可宣布A16最终完成。
 
 
@@ -382,3 +382,16 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - A-01证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-01-20261225.json`；报告见V1.54 §10.6.62。V1.73 crosswalk确认9条直接能力边、2条依赖边；九项能力→WP→子责任→生产回执纵向追溯仍未完成。
 - 本轮只读；未派发任务、写入治理动作、作Owner/Reviewer/Gate决定、发布/撤回或修改生产数据/权限/代码/部署。A-01未取得Mapping PASS。
 - 下一项按B3正式顺序进入A-02 GovernanceTask/QualityReport/ImpactAssessment/Audit索引，继续按用户实际治理旅程核对任务对象、报告、影响分析、审计回查及唯一真源。
+
+
+## A16当前用户旅程子责任核验进度（A-02）
+
+- 已完成A-02 GovernanceTask/QualityReport/ImpactAssessment/Audit索引首轮核验；累计19/40项进入首轮子责任审计，最终全量通过0/40。
+- GovernanceTask与QualityReport当前均可作为只读重建投影，不应另建第二真源；但ImpactAssessment独立对象/服务缺失。
+- 生产只读快照：gate_audits 832、invalidation_events 22；access_events、governance_actions、owner_reviews均为0；check_runs、read_quality_checks、quality_rules、approved_machine_checks、escalation_rules均为0。
+- 生产record_governance_action函数存在幂等载荷不比较、expected_version不校验、task_ref不绑定source对象的缺陷；DISPATCH仅记账不实际路由。生产治理动作账本当前0行，未证明已触发。
+- 生产五张质控/治理动作表RLS已启用，但迁移账本缺少仓库中的20261211110000迁移记录；Schema来源/一致性尚待核实，严禁直接重放迁移。
+- Audit索引目前是四域时间线摘要，缺少证据/权限/前后状态与原始对象下钻；QualityReport仅按检查项与结果聚合，不能追到精确对象Revision和Evidence。
+- A-02证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json`；报告见V1.54 §10.6.63。V1.73 crosswalk为9条直接能力边、15条依赖边；能力→WP→子责任→生产回执纵向追溯未完成。
+- 本轮只读生产查询，无治理动作写入、规则签发、CheckRun写入、迁移、DDL、RLS/GRANT或部署变更。A-02未取得Mapping PASS。
+- 下一项按B3正式Mapping目录进入A-03 Owner责任、独立Reviewer与Gate分离，继续核验角色/资格/决策/实际签发与跨角色拒绝。
