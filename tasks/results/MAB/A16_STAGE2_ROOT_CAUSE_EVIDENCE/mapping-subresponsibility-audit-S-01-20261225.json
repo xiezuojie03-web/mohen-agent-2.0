@@ -238,7 +238,7 @@
       "apps/web/app/studio.css": "c7440d1a19ac6cc453781e4a992b30ad682462df",
       "apps/web/lib/studio-ugates.ts": "de9446ae0fbf045981122188c72015a0016f0131",
       "tests/e2e/stc03-studio-five-stages.spec.ts": "3f17de93c0bd3bcf40adc3d0cbfb548cde8ab674",
-      ".github/workflows/ci.yml": "RETRIEVED_CURRENT_CI_WORKFLOW"
+      ".github/workflows/ci.yml": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
     },
     "e2e_spec": "tests/e2e/stc03-studio-five-stages.spec.ts includes five-stage tabs/one stage panel/one global Host/U0-U3 gate progression/mobile overflow tests; U0/U1/U2/U3 fixture uses page.route mocks; S-10 uses DemoSession and asserts zero /api/**. These are test definitions, not proof the browser ran.",
     "current_ci": {
