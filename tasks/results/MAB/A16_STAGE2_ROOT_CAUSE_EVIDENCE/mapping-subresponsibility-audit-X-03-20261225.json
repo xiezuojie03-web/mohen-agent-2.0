@@ -1,0 +1,362 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "9d3a1240306e76d1d58c03dde80f116986dd962a",
+  "mapping_id": "X-03",
+  "mapping_title": "EXP私有会话Owner-only与Operator Grant授权边界",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "sections": [
+      "§6.1 X-03",
+      "§11.4.8",
+      "§14 X-03",
+      "§19.6.7"
+    ]
+  },
+  "direct_capability_edges": [
+    "EXP-020",
+    "EXP-021",
+    "EXP-022",
+    "EXP-023",
+    "EXP-024",
+    "EXP-025",
+    "EXP-026",
+    "PER-009",
+    "XWK-004"
+  ],
+  "capability_edge_review": [
+    {
+      "id": "EXP-020",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "SHARED_SECURITY_SLICE_NOT_FUNCTIONAL_OWNER",
+      "reason": "X-03 may enforce Owner-only access to Trail records, but X-02 owns Trail state and lifecycle. The edge is a horizontal security slice, not exclusive direct ownership."
+    },
+    {
+      "id": "EXP-021",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "SHARED_SECURITY_SLICE_NOT_FUNCTIONAL_OWNER",
+      "reason": "X-03 protects back/forward state access; X-02 owns trail cursor and transition semantics."
+    },
+    {
+      "id": "EXP-022",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "SHARED_SECURITY_SLICE_NOT_FUNCTIONAL_OWNER",
+      "reason": "X-03 protects branch access; X-02 owns branch object/lifecycle and D-03 defer."
+    },
+    {
+      "id": "EXP-023",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "SHARED_SECURITY_SLICE_A_LINE_ONLY",
+      "reason": "X-03 may protect DiscoveryRecord access; X-02 owns the DiscoveryRecord design and its A-line-only admission."
+    },
+    {
+      "id": "EXP-024",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "NOT_VERIFIED_NO_CAPABILITY_B3_OR_WP",
+      "reason": "Capability strategy holds capability-level B3 clause and Mapping relation; no WP child responsibility found. Direct X-03 edge cannot be accepted."
+    },
+    {
+      "id": "EXP-025",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "NOT_VERIFIED_NO_CAPABILITY_B3_OR_WP",
+      "reason": "No independent capability-level B3施工条款 or WP child responsibility found; X-03 security wrapper alone cannot create the capability."
+    },
+    {
+      "id": "EXP-026",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "NOT_VERIFIED_NO_CAPABILITY_B3_OR_WP",
+      "reason": "No independent capability-level B3施工条款 or WP child responsibility found; preserve as NOT_VERIFIED."
+    },
+    {
+      "id": "PER-009",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "DEPENDENCY_ONLY_PERSONAL_DATA_GRANT_SEPARATE",
+      "reason": "PER-009 belongs to Personal data access/continuation and must use PersonalDataGrant semantics. X-03 may consume a grant result but does not own personal-data permission or grant lifecycle."
+    },
+    {
+      "id": "XWK-004",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "DEPENDENCY_OR_SHARED_HANDOFF_SECURITY",
+      "reason": "XWK-004 is cross-workface handoff design; X-03 supplies Owner/Operator authorization checks only. Handoff object, destination, return and exact Revision belong to XWK-004/G5-04."
+    }
+  ],
+  "sub_responsibilities": [
+    {
+      "id": "X03-SR01",
+      "responsibility": "Default Owner-only access to ExploreSession",
+      "status": "APP_LAYER_OWNER_CHECK_PRESENT",
+      "evidence": "apps/web/lib/ownership.ts isOwnedBy checks exact table/id and owner_user_id. ExploreSession GET/PATCH/share/query/return routes use Owner checks; no Operator exception is currently granted."
+    },
+    {
+      "id": "X03-SR02",
+      "responsibility": "Scoped OperatorGrant exception",
+      "status": "NOT_INTEGRATED",
+      "evidence": "identity.governance_grants exists with action_code, purpose_code, scope, status, valid_until, revoked_at, revocation_reason, row_version and Owner-managed governance service; production row count is 0. ownership.ts canAccess only returns owner===uid || isOperator boolean and does not evaluate governance_grants scope/action/expiry/revocation. ExploreSession routes do not call canAccess."
+    },
+    {
+      "id": "X03-SR03",
+      "responsibility": "Separate Operator/Reviewer role from project membership and governance grant",
+      "status": "PARTIAL_DOMAIN_EXISTS_NOT_WIRED_TO_EXP",
+      "evidence": "auth.ts has current-account role loading and separate operator/reviewer roles; admin-access-governance.ts reads identity.project_memberships and identity.governance_grants through session token. No ExploreSession route consumes the scoped grant for cross-user access."
+    },
+    {
+      "id": "X03-SR04",
+      "responsibility": "PersonalDataGrant is not a generic OperatorGrant",
+      "status": "SEPARATE_OBJECT_CONFIRMED",
+      "evidence": "personal.personal_data_grants has distinct grantee_type/ref, scope_mode/data_scope, purpose_code, allowed_actions, consent_basis, status, expires_at, revoked_at, policy_version, grant_version and audit_ref. Current production row count is 0; RLS self-read policy applies to mohen_app_runtime. It must not authorize ExploreSession access."
+    },
+    {
+      "id": "X03-SR05",
+      "responsibility": "RLS and row-level policy for public.explore_sessions",
+      "status": "RLS_ON_NO_POLICY_FORCE_FALSE",
+      "evidence": "Live Supabase pg_class confirms relrowsecurity=true, relforcerowsecurity=false; pg_policies returns 0 policies for public.explore_sessions. Table currently has 3 rows."
+    },
+    {
+      "id": "X03-SR06",
+      "responsibility": "Least-privilege table GRANT",
+      "status": "CURRENT_GRANT_BOUNDARY_INCONSISTENT",
+      "evidence": "role_table_grants shows anon and authenticated each have DELETE/INSERT/SELECT/UPDATE plus other table privileges on public.explore_sessions; service_role and postgres also have full privileges. mohen_app_runtime has no SELECT/INSERT/UPDATE/DELETE privileges. With RLS on and no policies anon/authenticated currently see no rows, but broad table grants rely entirely on RLS and are not least privilege."
+    },
+    {
+      "id": "X03-SR07",
+      "responsibility": "Actual deployed database connection identity",
+      "status": "NOT_VERIFIED",
+      "evidence": "Supabase SQL connector session_user/current_user is postgres (administrative audit connection), not the Vercel application connection. mohen_app_runtime lacks explore_sessions grants; service_role/postgres have rolbypassrls=true. The actual production DATABASE_URL role is not visible in this read-only source and must not be inferred."
+    },
+    {
+      "id": "X03-SR08",
+      "responsibility": "Operator access decision must be named, scoped, time-bounded, revocable and audited",
+      "status": "DESIGN_REQUIREMENT_NOT_IMPLEMENTED_FOR_EXP",
+      "evidence": "governance_grants supports action/purpose/scope/valid_until/revoked_at/audit-style Owner governance, but no active rows and no integration into ExploreSession access checks. canAccess boolean operator shortcut does not meet this contract."
+    },
+    {
+      "id": "X03-SR09",
+      "responsibility": "No cross-user access via session_id/share URL",
+      "status": "OWNER_ONLY_FAIL_CLOSED_IN_APP",
+      "evidence": "ExploreSession routes use isOwnedBy; share URL carries session_id only and GET/PATCH/query still require same owner. This is a positive application-layer control, but DB bypass boundary remains unresolved."
+    },
+    {
+      "id": "X03-SR10",
+      "responsibility": "Audit and revocation event trail for OperatorGrant",
+      "status": "GOVERNANCE_OBJECT_EXISTS_NO_ACTIVE_EXP_GRANT",
+      "evidence": "identity.governance_grants and identity.access_events support governance records; current governance_grants count is 0; no evidence of ExploreSession-specific OperatorGrant issue/revoke/consume events."
+    },
+    {
+      "id": "X03-SR11",
+      "responsibility": "Cross-workface handoff authorization",
+      "status": "DEPENDENCY_XWK004_G5_04",
+      "evidence": "X-03 validates who may access a session; XWK-004/G5-04 owns handoff object and exact work/revision/chapter return. Do not merge."
+    },
+    {
+      "id": "X03-SR12",
+      "responsibility": "Personal space data export/continuation permissions",
+      "status": "DEPENDENCY_PER009_NOT_X03_DIRECT",
+      "evidence": "PersonalDataGrant repository uses separate personal identity transaction and explicit grant object; X-03 must not substitute OperatorGrant or role for user consent."
+    }
+  ],
+  "production_database_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "project_status": "ACTIVE_HEALTHY",
+    "audit_connection_role": "postgres (Supabase SQL connector only; not application role)",
+    "explore_sessions": {
+      "row_count": 3,
+      "rls_enabled": true,
+      "force_rls": false,
+      "policy_count": 0,
+      "columns": [
+        "session_id",
+        "intent",
+        "origin_snapshot",
+        "created_at",
+        "title",
+        "archived",
+        "owner_user_id"
+      ]
+    },
+    "grants": {
+      "anon": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE",
+        "REFERENCES",
+        "TRIGGER",
+        "TRUNCATE"
+      ],
+      "authenticated": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE",
+        "REFERENCES",
+        "TRIGGER",
+        "TRUNCATE"
+      ],
+      "mohen_app_runtime": [],
+      "service_role": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE",
+        "REFERENCES",
+        "TRIGGER",
+        "TRUNCATE"
+      ],
+      "postgres": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE",
+        "REFERENCES",
+        "TRIGGER",
+        "TRUNCATE"
+      ]
+    },
+    "role_flags": {
+      "mohen_app_runtime": {
+        "rolsuper": false,
+        "rolbypassrls": false
+      },
+      "service_role": {
+        "rolsuper": false,
+        "rolbypassrls": true
+      },
+      "postgres": {
+        "rolsuper": false,
+        "rolbypassrls": true
+      }
+    },
+    "governance_grants": {
+      "row_count": 0,
+      "rls_enabled": true,
+      "policies": [
+        "governance_grants_admin_read"
+      ]
+    },
+    "personal_data_grants": {
+      "row_count": 0,
+      "rls_enabled": true,
+      "policies": [
+        "grants_self_read"
+      ]
+    },
+    "personal_data_grant_events": {
+      "row_count": 0,
+      "rls_enabled": true,
+      "policies": [
+        "grant_events_self_read"
+      ]
+    },
+    "note": "No grant rows were read; only schema, policy, privilege and aggregate count metadata were queried. Actual app DATABASE_URL role remains NOT_VERIFIED."
+  },
+  "wp_traceability": {
+    "wps": [
+      {
+        "wp": "WP-G5-02",
+        "capabilities": [
+          "EXP-020",
+          "EXP-021",
+          "EXP-022",
+          "EXP-023"
+        ],
+        "role": "X-02 functional state; X-03 shared security slice",
+        "historical_verdict": "READY_WITH_LIMITATIONS"
+      },
+      {
+        "wp": "WP-G5-04",
+        "capabilities": [
+          "XWK-004"
+        ],
+        "role": "cross-workface handoff; X-03 authorization dependency",
+        "historical_verdict": "READY_WITH_LIMITATIONS"
+      },
+      {
+        "wp": "WP-G5-05",
+        "capabilities": [
+          "EXP-031"
+        ],
+        "role": "cross-cutting invalidation, not a single Mapping"
+      }
+    ],
+    "no_active_wp": [
+      "EXP-024",
+      "EXP-025",
+      "EXP-026",
+      "PER-009 (no direct X-03 WP)"
+    ],
+    "finding": "X-03 has no independent functional WP for its direct-edge list. EXP020-023 are shared security slices of WP-G5-02/X-02; EXP024-026 lack verified capability/WP support; PER-009 and XWK-004 are dependencies, not X-03 functional ownership."
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb"
+    },
+    {
+      "path": "apps/web/lib/admin-access-governance.ts",
+      "blob_sha": "69d654e71795ef93885436f5cdea6a91849554fe"
+    },
+    {
+      "path": "apps/web/lib/personal-access.ts",
+      "blob_sha": "68cf07a170b2a02a2bee2ebf3e038261352b1f8b"
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8"
+    },
+    {
+      "path": "packages/data-access/src/personal-grant-repository.mjs",
+      "blob_sha": "097fbd76c4820b97b46008f4e3c3cce9c57c7fab"
+    },
+    {
+      "path": "packages/data-access/src/personal-identity-repository.mjs",
+      "blob_sha": "04d03125626a5389bbb1fc3f69c4fcb6ee7d3040"
+    }
+  ],
+  "findings": [
+    {
+      "id": "X03-F01",
+      "type": "SECURITY",
+      "finding": "public.explore_sessions RLS enabled but no policies; FORCE RLS false; anon/authenticated have broad table privileges, while mohen_app_runtime has none. service_role/postgres bypass RLS. Actual Vercel DATABASE_URL role unknown.",
+      "status": "CONFIRMED_HOLD"
+    },
+    {
+      "id": "X03-F02",
+      "type": "AUTHORIZATION",
+      "finding": "ExploreSession routes use Owner-only isOwnedBy. Generic canAccess helper accepts a boolean isOperator and does not evaluate scoped governance_grants; it would be too broad if used as a cross-user access grant.",
+      "status": "CONFIRMED_DESIGN_GAP_NOT_CURRENT_EXP_ROUTE"
+    },
+    {
+      "id": "X03-F03",
+      "type": "GRANT_SEPARATION",
+      "finding": "identity.governance_grants and personal.personal_data_grants are distinct; both currently have zero rows. PersonalDataGrant cannot be used as a generic OperatorGrant.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "X03-F04",
+      "type": "MAPPING",
+      "finding": "EXP020-023 are shared security slices, not exclusive X-03 functional edges; EXP024-026 unsupported; PER009 dependency-only; XWK004 handoff dependency.",
+      "status": "CONFIRMED_TRACE_GAP"
+    },
+    {
+      "id": "X03-F05",
+      "type": "WP_TRACE",
+      "finding": "No independent WP owns X-03 direct-edge list; WP-G5-02 covers X-02 state, WP-G5-04 handoff, WP-G5-05 crosscutting invalidation. X-03 remains a horizontal security contract.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "X03-F06",
+      "type": "OWNER_ONLY_POSITIVE",
+      "finding": "Current ExploreSession routes enforce Owner-only access at application layer; no Operator bypass is enabled for Explore sessions.",
+      "status": "CONFIRMED"
+    }
+  ],
+  "validation": {
+    "database": "Read-only Supabase metadata/aggregate queries only; no grant rows read; no writes/migrations",
+    "browser": "No browser run required for current security/schema facts",
+    "owner_decision_required": false
+  },
+  "verdict": "OWNER_ONLY_APP_CHECK_PRESENT; EXPLORE_SESSIONS_RLS_POLICY_ABSENT_AND_GRANTS_INCONSISTENT; APP_RUNTIME_ROLE_HAS_NO_TABLE_PRIVILEGES; SERVICE_ROLE_AND_POSTGRES_BYPASS_RLS; ACTUAL_DEPLOYED_DATABASE_ROLE_NOT_VERIFIED; GENERIC_CANACCESS_OPERATOR_BOOLEAN_NOT_SCOPED; GOVERNANCE_GRANT_AND_PERSONALDATAGRANT_SEPARATE_ZERO_ROWS; X03_IS_SHARED_SECURITY_MAPPING_NOT_FUNCTIONAL_OWNER",
+  "next": "Continue X-04 Mapping sub-responsibility audit; keep H-10 HOLD until actual production app DB connection role, least-privilege grants, RLS policy or equivalent enforced boundary, and scoped OperatorGrant consumption are independently verified."
+}
