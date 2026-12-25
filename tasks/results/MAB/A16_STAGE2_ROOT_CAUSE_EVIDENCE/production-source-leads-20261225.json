@@ -194,6 +194,18 @@
       "blob_sha": "6da5e5414b278e865c9e00f5ce954071eb877705",
       "lines": "74-82, 278-286, 348-356, 379-387",
       "fact": "The formal D00 repository exposes distinct Y01 source-need, Y02 catalog-entry, Y03 candidate-verification and Y06 priority-assessment write paths; the project-scoped production counts below show none were recorded for either A16 task."
+    },
+    {
+      "path": "data/fixtures/source-providers.json",
+      "blob_sha": "ffa885bb08d5c3ecb920cd3f24402b56988e02dc",
+      "lines": "providers array",
+      "fact": "The machine-readable provider registry has entries for Shanghai Library and Wikimedia Commons but no canonical provider entry for LOC or zh-wikisource, despite the runtime discovery adapters returning those provider identifiers."
+    },
+    {
+      "path": "specs/SOURCE_REGISTRY.md",
+      "blob_sha": "4f40b00f749ae6b885f0769745714094de858aaf",
+      "lines": "entire document, especially machine-readable landing section",
+      "fact": "The registry design says each provider maintains access, rate limit, license, failure experience and last verification; the machine-readable registry is consumed by source-gate and unregistered providers are rejected before source writes."
     }
   ],
   "conclusions": {
@@ -205,10 +217,12 @@
       "The unit tests do not cover the observed false-positive classes.",
       "Studio source-acquisition dispatch supports only shanghai-library and wikimedia-commons; LOC and zh-wikisource candidates are selectable but route to the Commons adapter and are rejected there as COMMONS_LOCATOR_UNSUPPORTED.",
       "The visible source candidate list is not constrained to providers supported by the source-acquisition route; the selected LOC candidate therefore has no working acquisition adapter.",
-      "For both A16 projects, project-scoped D00 source_needs/resource_catalog/acquisition_attempts/candidate_verifications/priority_assessments and source.sources/source_versions/raw_items all remain zero; no successful source acquisition or formal D00 intake is recorded."
+      "For both A16 projects, project-scoped D00 source_needs/resource_catalog/acquisition_attempts/candidate_verifications/priority_assessments and source.sources/source_versions/raw_items all remain zero; no successful source acquisition or formal D00 intake is recorded.",
+      "The runtime discovery adapter set includes LOC and zh-wikisource, but neither has a canonical entry in the machine-readable Provider Registry; therefore the candidates are outside the registered provider governance and have no approved provider-specific acquisition contract.",
+      "The source-selection endpoint accepts any RESEARCH_LEAD with a non-empty locator, while the acquisition route only supports Shanghai Library and Wikimedia Commons; selecting LOC or Wikisource cannot complete acquisition and is routed to the Commons adapter, which rejects the provider."
     ],
     "separate_handoff_gap_for_follow_up": "The candidate selection endpoint persists sourceAcquisitionSelection only. A separate source-acquisition endpoint exists, but it only supports Shanghai Library and Commons, routes every non-SHL provider to Commons, and has no LOC/Wikisource adapter. The two A16 tasks have no project-scoped formal D00 or registered source rows. The end-to-end user-facing handoff and its design contract remain subject to further review.",
-    "design_question_not_yet_finalized": "Whether the exact semantic relevance dimensions, negative filters, minimum thresholds and user-facing explanation are sufficiently specified in the normative D00/Y06 design needs a complete design-to-code comparison before assigning any D-class root cause.",
+    "design_question_not_yet_finalized": "The user-facing selection and source-acquisition path does not expose an explicit supported-provider matrix or an explanatory unavailable state. Whether this is a missing D2/D3 design contract or only an E3 integration/allowlist omission remains to be resolved by checking the complete Studio source-intake design and the registered provider policy.",
     "limits": [
       "This is a read-only cloud audit; no browser was used.",
       "No product code, database, Storage, permissions, RLS or deployment was changed.",
@@ -272,6 +286,32 @@
         "D04"
       ]
     },
-    "interpretation": "No successful source acquisition or formal D00 registration is recorded for either project. The 28 task receipts are U0/D04 checkpoints and LLM/retrieval tool reservations/settlements, not D00 source acquisition receipts. Global formal D00 tables contain rows from other projects, so the absence is scoped to the two A16 projects."
+    "interpretation": "No successful source acquisition or formal D00 registration is recorded for either project. The 28 task receipts are U0/D04 checkpoints and LLM/retrieval tool reservations/settlements, not D00 source acquisition receipts. Global formal D00 tables contain rows from other projects, so the absence is scoped to the two A16 projects.",
+    "provider_registry": {
+      "canonical_provider_entries": [
+        "shanghai_library",
+        "wikimedia_commons",
+        "government_heritage",
+        "qingpu_government",
+        "shanghai_local_chronicles_office",
+        "shanghai_qingpu_museum",
+        "internet_archive",
+        "archive_catalog",
+        "jiangnan_ancient_bridge_research_association",
+        "historical_gazetteer",
+        "amap",
+        "wikidata",
+        "xinmin_evening_news",
+        "social_media",
+        "hushang_legacy",
+        "scc_legacy",
+        "mohen_pipeline"
+      ],
+      "absent_but_returned_by_runtime_discovery": [
+        "loc",
+        "zh-wikisource"
+      ],
+      "note": "The provider registry file contains no LOC or Wikisource canonical entries. The list above is derived from the current fixture's providers array; it is not an assertion that every listed provider is relevant to the Suzhou research task."
+    }
   }
 }
