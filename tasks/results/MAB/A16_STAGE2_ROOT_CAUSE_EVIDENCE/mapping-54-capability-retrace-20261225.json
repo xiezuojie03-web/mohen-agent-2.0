@@ -953,7 +953,126 @@
     "EXP-031's prior basis says X-01/X-02 are direct invalidation/degradation edges; H-01 is contextual only.",
     "DLG-008's prior basis says S-03 is direct; M5-01/M5-03 are broad context/dependency references, not direct failure-return edges.",
     "XWK-005's prior basis says C-03 is the direct EXP-WATCH handoff; W-01 and G-05 are source/receipt dependencies.",
-    "The strategy table contains capability-level design gaps for several DLG and AST capabilities despite historical mapping-edge presence. Mapping edge existence and capability design completeness remain separate verdicts."
+    "The strategy table contains capability-level design gaps for several DLG and AST capabilities despite historical mapping-edge presence. Mapping edge existence and capability design completeness remain separate verdicts.",
+    "Current V1.73 re-trace sample reconfirmed nine mapping-level relationships while preserving direct versus contextual/dependency distinctions: GL-001, GL-003, ADM-012, EXP-031, XWK-005, DLG-008, DLG-009, WAT-011 and AST-002.",
+    "AST-002 is a strong exact edge: current B3 §11.5.2 retains 13-class AssetTypeShelf and current studio-asset-repository.mjs includes source_anchor in its kinds Set. This confirms only the mapping edge; it does not change the capability's separate evidence-insufficient maturity classification.",
+    "For S-03, M5-01, A-02, A-03 and C-04, current Mapping responsibility still exists, but their embedded RLS/production snapshots are stale and must not be used as current implementation evidence."
   ],
-  "status": "54/54 historical impact rows extracted and individually queued for V1.73 re-trace; current V1.73 edge decisions not inherited. First direct-edge corrections/validation continue in subsequent audit sections."
+  "status": "54/54 historical impact rows extracted and individually queued for V1.73 re-trace; current V1.73 edge decisions not inherited. First direct-edge corrections/validation continue in subsequent audit sections.",
+  "revalidated_samples": [
+    {
+      "capability_id": "GL-001",
+      "name": "全局品牌/产品入口",
+      "direct_edges": [
+        "G-01",
+        "G-03"
+      ],
+      "context_edges": [],
+      "basis": "V1.42 independent basis identifies G-01 root shell + G-03 global navigation. Current V1.73 G-01 still owns one-time RootLayout/global shell and G-03 retains global navigation/account/footer; G-01's dependency correction does not remove the direct responsibility.",
+      "status": "MAPPING_EDGE_RECONFIRMED; implementation acceptance separate"
+    },
+    {
+      "capability_id": "GL-003",
+      "name": "全局工作面/墨痕入口",
+      "direct_edges": [
+        "G-03",
+        "G-04",
+        "G-05",
+        "C-06"
+      ],
+      "context_edges": [],
+      "basis": "Historical basis identifies G-03/G-04/G-05 and C-06 for global workface context and unique Host/Envelope. Current V1.73 retains global navigation, unique Host, Envelope/Receipt/Checkpoint, and six-workface unique Host contracts. G-04/G-05 now explicitly form one joint implementation with no mutual completion prerequisite.",
+      "status": "MAPPING_EDGE_RECONFIRMED; Host runtime acceptance remains NOT_VERIFIED"
+    },
+    {
+      "capability_id": "ADM-012",
+      "name": "知识资产详情",
+      "direct_edges": [
+        "A-02"
+      ],
+      "context_edges": [
+        "C-04"
+      ],
+      "basis": "V1.42 independent basis explicitly says A-02 is the direct GovernanceTask/QualityReport/ImpactAssessment/Audit-index/AssetReviewDecision edge; C-04 is adjacent Studio→Admin→WATCH flow, not direct. Current V1.73 A-02 retains these objects and changes OwnerReleaseConfirmation to conditional-on-reserved-matter only; this does not remove A-02 direct scope.",
+      "status": "MAPPING_EDGE_RECONFIRMED; governance implementation remains separately open"
+    },
+    {
+      "capability_id": "EXP-031",
+      "name": "EXP失败降级/证据资格失效",
+      "direct_edges": [
+        "X-01",
+        "X-02"
+      ],
+      "context_edges": [
+        "H-01"
+      ],
+      "basis": "V1.42 independent basis explicitly identifies X-01/X-02 as direct invalidation/degradation edges and H-01 as HOME entry context only. Current V1.73 X-01/X-02 responsibility definitions are unchanged; H-01's changed text updates HOME factual state, not EXP degradation responsibility.",
+      "status": "MAPPING_EDGE_RECONFIRMED; EXP route/runtime acceptance separate"
+    },
+    {
+      "capability_id": "XWK-005",
+      "name": "EXP↔WATCH交接",
+      "direct_edges": [
+        "C-03"
+      ],
+      "context_edges": [
+        "G-05",
+        "W-01"
+      ],
+      "basis": "V1.42 independent basis explicitly identifies C-03 as direct EXP↔WATCH handoff; W-01 and G-05 are source/receipt dependencies. Current V1.73 C-03 and W-01 definitions remain unchanged; G-05 clarifies joint Host/Receipt implementation but does not become direct business handoff responsibility.",
+      "status": "MAPPING_EDGE_RECONFIRMED; target-side live handoff acceptance separate"
+    },
+    {
+      "capability_id": "DLG-008",
+      "name": "D/L/G失败返回责任链",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "M5-03"
+      ],
+      "basis": "V1.42 independent basis explicitly identifies S-03 as direct D/L/G production chain, HOLD and recovery; M5-01/M5-03 are broad chain/method context, not capability-specific failure-return contract. Current V1.73 S-03 responsibility scope is unchanged; its engineering facts are now marked historical snapshot, so current implementation facts must be refreshed separately.",
+      "status": "MAPPING_EDGE_RECONFIRMED; D/L/G actual return path remains separately NOT_VERIFIED"
+    },
+    {
+      "capability_id": "DLG-009",
+      "name": "作品发布资格与版本消费",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [],
+      "basis": "Historical independent matrix identifies M5-01 as direct cross-domain coverage. Current V1.73 M5-01 retains the unique D00-D05/L0-L5/G0-G5, WorkRevision and PublishedPointer chain. The embedded engineering snapshot is stale and cannot serve as implementation PASS.",
+      "status": "MAPPING_EDGE_RECONFIRMED; current same-Root eight-dimension acceptance remains open"
+    },
+    {
+      "capability_id": "WAT-011",
+      "name": "WATCH发布作品读取",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_edges": [
+        "C-04"
+      ],
+      "basis": "Historical independent matrix identifies W-01 as the direct WATCH/PublishedPointer/G5 read contract; C-04 is the upstream Studio→Admin→WATCH chain context. Current W-01 remains unchanged; C-04's Owner reserved decision is conditional and does not change W-01's consumer responsibility.",
+      "status": "MAPPING_EDGE_RECONFIRMED; live rights/qualification/revocation acceptance separate"
+    },
+    {
+      "capability_id": "AST-002",
+      "name": "来源锚点资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [],
+      "basis": "Current B3 V1.73 §11.5.2 explicitly retains AssetTypeShelf as the 13-class Studio asset surface; current studio-asset-repository.mjs kinds Set explicitly includes source_anchor. S-03 retains the 13-class asset/Studio production responsibility. This confirms the Mapping edge but does not upgrade the capability's independent class-7 evidence-insufficient disposition.",
+      "status": "MAPPING_EDGE_RECONFIRMED_BY_CURRENT_B3_AND_CODE; capability maturity remains unchanged"
+    }
+  ],
+  "progress": {
+    "historical_impact_rows": 54,
+    "mapping_level_edges_reconfirmed_samples": 9,
+    "capability_rows_remaining_for_full_current_v173_retrace": 45,
+    "prior_v142_status_inherited": 0,
+    "final_308x40_matrix_acceptance": false
+  }
 }
