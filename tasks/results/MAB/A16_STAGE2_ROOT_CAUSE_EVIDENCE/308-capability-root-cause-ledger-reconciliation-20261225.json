@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 176,
+    "remaining_capabilities": 175,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -70,10 +70,10 @@
       "EXP-008"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 14,
-    "total_adjudicated_count_reported": 132,
-    "total_adjudicated_with_retrievable_detailed_decision": 123,
-    "next_capability_id": "GL-015"
+    "a16_new_root_cause_adjudications": 15,
+    "total_adjudicated_count_reported": 133,
+    "total_adjudicated_with_retrievable_detailed_decision": 124,
+    "next_capability_id": "HOM-003"
   },
   "rows": [
     {
@@ -604,7 +604,26 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。GL域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_NO_CONFIRMED_VISIBILITY_DEFECT_AUTHORITY_HOLD_AND_MAPPING_CONFLICT",
+        "verdict": "NO_CONFIRMED_STATUS_VISIBILITY_DESIGN_OR_ENGINEERING_DEFECT; PERSONALDATAGRANT_ACTIVATION_IS_EXPLICIT_AUTHORITY_HOLD_AND_PRODUCTION_REGISTRIES_ARE_EMPTY; MAPPING_EDGE_G03_SEMANTICALLY_DISPUTED",
+        "root_cause_type": "INTENTIONAL_DEFAULT_DENY_AUTHORITY_HOLD_WITH_EMPTY_PRODUCTION_AUTHORIZATION_DATA_AND_MAPPING_SEMANTIC_MISMATCH",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-015-20261225.json",
+        "wp_owner": "WP-G6-01",
+        "current_direct_mapping": "G-03",
+        "mapping_semantic_conflict": "G-03 audit identifies P-02 as stronger candidate; P-02 current crosswalk excludes GL-015",
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-03"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+        "semantic_conflict": "G-03 audit identifies P-02 candidate; P-02 audit has not accepted GL-015"
+      }
     },
     {
       "order": 19,
@@ -5071,17 +5090,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "GL-008",
-    "GL-009",
-    "GL-013",
-    "GL-016",
-    "GL-018",
-    "GL-002",
-    "GL-005",
-    "GL-010",
-    "GL-011",
-    "GL-012",
-    "GL-015",
     "HOM-003",
     "HOM-004",
     "HOM-005",

@@ -1,0 +1,188 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-015",
+  "capability_name": "授权状态可见",
+  "audited_at": "2026-12-25",
+  "source_head": "2cae9f5a20b4f46ec5c234f0a95f389fe62c5476",
+  "verdict": "NO_CONFIRMED_STATUS_VISIBILITY_DESIGN_OR_ENGINEERING_DEFECT; PERSONALDATAGRANT_ACTIVATION_IS_EXPLICIT_AUTHORITY_HOLD_AND_PRODUCTION_REGISTRIES_ARE_EMPTY; MAPPING_EDGE_G03_SEMANTICALLY_DISPUTED",
+  "root_cause_type": "INTENTIONAL_DEFAULT_DENY_AUTHORITY_HOLD_WITH_EMPTY_PRODUCTION_AUTHORIZATION_DATA_AND_MAPPING_SEMANTIC_MISMATCH",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_AUTHORITY_AND_MAPPING_LIMITATIONS",
+  "user_behavior": "用户在Personal个人控制区应能看到本人账户/Principal/Link状态、本人提交的项目与平台权限申请、已生效Membership/GovernanceGrant，以及PersonalDataGrant的受托方、用途、范围、动作、状态、期限、撤权、版本和审计引用。读取失败不得伪装为空；无授权时明确显示默认DENY；REQUESTED不得显示成ACTIVE；Owner未签认用途/受托方/期限前不得激活Grant。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT_FOR_STATUS_VISIBILITY; ACTIVATION_POLICY_REMAINS_HOLD",
+    "current_b3": "B3 V1.73 §11.7 Personal Control; §11.7.3 PersonalDataGrant; §11.7.9.2; G-03 account/identity boundary",
+    "crosswalk_current_direct": [
+      "G-03"
+    ],
+    "context_edges": [
+      "AUTH-01",
+      "P-02 candidate"
+    ],
+    "requirements": [
+      "AccountStatus separate from PrincipalStatus and LinkStatus",
+      "project access request status/decision reason/expiry visible",
+      "Membership role/status/granted/valid_until visible",
+      "platform GovernanceGrant action/status/issued/valid_until visible",
+      "PersonalDataGrant grantee/purpose/scope/allowed actions/status/consent/issued/expiry/revocation/version/auditRef visible",
+      "empty state is accurate and distinct from read error",
+      "default DENY; REQUESTED is not ACTIVE",
+      "grant activation held until purpose/grantee/default expiry authority is signed"
+    ],
+    "design_gap_found": false,
+    "authority_hold": "XWK-014 / B3 §11.7.9.2: purpose/grantee registries and grant granularity/default expiry remain unsigned; activation endpoint must return GRANT_ACTIVATION_HOLD 503 and default DENY. This is an intentional policy gate, not a missing status-view implementation."
+  },
+  "wp_responsibility": {
+    "primary_wp": "WP-G6-01",
+    "unique_wp": "WP-G6-01",
+    "subresponsibility": "Personal Control authorization-status visibility: current Principal/Link state; MyAccessPanel requests, Memberships and platform GovernanceGrant summaries; PersonalDataGrant list with grantee/purpose/scope/actions/status/consent/expiry/revocation/version/auditRef; default DENY and explicit HOLD semantics.",
+    "evidence": "WP-G6-01 report includes GL-015 in its five-capability scope and specifically owns PersonalDataGrant and authorization status visibility. WP-G4-05 owns GL-010 AccountStatus/GlobalNav only; it is not a substitute for Personal authorization state."
+  },
+  "engineering_evidence": {
+    "principal": "PersonalSpaceWorkbench reads /api/personal/principal and displays principal_status + link_status; production identity.principals=4 ACTIVE and principal_accounts=4 VERIFIED.",
+    "access_panel": "MyAccessPanel GET /api/personal/access displays own access requests (status, purpose, requested_until, verified_at, decided_at, decision_reason), project Membership (role/status/granted_at/valid_until), and platform GovernanceGrant (action/status/issued_at/valid_until). Read failures enter ERROR and explicitly do not masquerade as empty.",
+    "grant_api": "GET /api/personal/grants uses createPersonalGrantRepository.list(sessionToken); repository runs createAppTransaction and reads the full Grant summary. POST creates REQUESTED only through controlled function; approve endpoint deliberately returns 503 GRANT_ACTIVATION_HOLD. The UI renders grantee, purpose, status, allowed actions, scope mode/details, consent basis, issued/expiry, revocation time/reason, policy/grant version and auditRef. Empty list displays '当前没有任何授权记录' and adjacent copy explicitly states default DENY.",
+    "production_schema": "Production contains personal.personal_data_grants, personal.personal_data_grant_events, personal.grant_grantee_registry and personal.grant_purpose_registry. All have RLS enabled (not FORCE); personal_data_grants has grants_self_read for mohen_app_runtime requiring principal_id=identity.current_app_principal_id().",
+    "production_data": "Current read-only counts: personal_data_grants=0; personal_data_grant_events=0; grant_grantee_registry=0; grant_purpose_registry=0; principals=4 (all ACTIVE); principal_accounts=4 (all VERIFIED); identity.access_requests=0; identity.project_memberships=0; identity.governance_grants=0. Therefore no real active/requested grant or project access record exists to render; UI correctly shows empty/default-deny state.",
+    "gate": "Empty purpose/grantee registries cause new grant requests to fail closed with PURPOSE_NOT_ALLOWED; approve endpoint is hard-coded to GRANT_ACTIVATION_HOLD 503 until Owner signs scope/default expiry. No grant activation or positive access is inferred.",
+    "stale_comment": "PersonalSpaceWorkbench top-level comment still says PersonalDataGrant is not connected before H-09/H-10/H-14/H-15; current code actually fetches /api/personal/grants and renders full grant details. This comment is stale, not a runtime visibility defect.",
+    "result": "Current main implements the visibility surfaces and full grant detail projection; production authorization data is empty and Grant activation is intentionally held."
+  },
+  "mapping": {
+    "current_v173_direct_edge": "G-03",
+    "g03_audit_finding": "mapping-subresponsibility-audit-G-03-20261225.json states GL-015's semantics are not truly global navigation/account status and identifies P-02 as a stronger candidate direct Mapping.",
+    "p02_audit_finding": "mapping-subresponsibility-audit-P-02-20261225.json does not list GL-015 as a current direct capability; its current direct scope remains PER-002/PER-024/XWK-018.",
+    "adjudication": "Keep current v173 crosswalk G-03 edge as the present authoritative relationship for this A16 audit; mark semantic ownership disputed. Do not silently reassign GL-015 to P-02. The final 308×40 relationship review must reconcile G-03 vs P-02 with explicit WP responsibility.",
+    "status": "DIRECT_EDGE_PRESENT_BUT_SEMANTICALLY_DISPUTED; FINAL_MAPPING_PASS_NOT_GRANTED"
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP_FOR_VISIBILITY; activation policy remains intentionally unsigned and HOLD.",
+    "engineering": "NO_CONFIRMED_CURRENT_STATUS_VISIBILITY_OMISSION: current main exposes Principal/Link, access requests, Memberships, GovernanceGrants and full PersonalDataGrant summary. The stale comment is documentation drift only.",
+    "data": "Production status tables exist, but all request/membership/grant/registry records are zero; there are no real authorization records to show.",
+    "permission": "PersonalDataGrant default DENY; purpose/grantee registries empty; approve endpoint 503 GRANT_ACTIVATION_HOLD; no privilege is activated or inferred.",
+    "test": "Unit tests verify repository/function and route contracts with fake pools; E2E verifies default DENY/HOLD presentation. No positive production grant lifecycle exists because policy registries/approver are not signed.",
+    "mapping": "Current crosswalk says G-03, but G-03 audit says P-02 is semantically stronger; P-02 audit does not yet include GL-015. This remains a relationship responsibility conflict, not a proven UI failure.",
+    "root_cause": "No confirmed status-visibility design or engineering root cause. The lack of active PersonalDataGrant is caused by the deliberate default-DENY/Owner authority gate and empty production grantee/purpose registries. Mapping responsibility remains semantically disputed."
+  },
+  "findings": [
+    {
+      "id": "GL015-F01",
+      "type": "CURRENT_STATUS_VISIBILITY_IMPLEMENTED",
+      "detail": "PersonalSpaceWorkbench displays PrincipalStatus/LinkStatus and PersonalDataGrant summary details; MyAccessPanel displays own requests, Memberships and platform GovernanceGrant statuses, with ERROR distinct from empty."
+    },
+    {
+      "id": "GL015-F02",
+      "type": "INTENTIONAL_AUTHORITY_HOLD",
+      "detail": "Production grantee/purpose registries are empty; PersonalDataGrant requests fail closed and approve endpoint returns 503 GRANT_ACTIVATION_HOLD until Owner signs policy. This is not an engineering defect."
+    },
+    {
+      "id": "GL015-F03",
+      "type": "PRODUCTION_DATA_LIMITATION",
+      "detail": "Production currently has 4 ACTIVE principals/4 VERIFIED links but zero access requests, Memberships, GovernanceGrants, PersonalDataGrants, GrantEvents and purpose/grantee registry entries. No real positive authorization record exists to demonstrate."
+    },
+    {
+      "id": "GL015-F04",
+      "type": "MAPPING_SEMANTIC_CONFLICT",
+      "detail": "Current v173 crosswalk places GL-015 on G-03; G-03 mapping audit identifies P-02 as a stronger semantic candidate, while P-02 crosswalk has not yet accepted GL-015. Keep disputed until final 308×40 reconciliation."
+    },
+    {
+      "id": "GL015-F05",
+      "type": "DOCUMENTATION_DRIFT",
+      "detail": "PersonalSpaceWorkbench file header still says PersonalDataGrant is not connected, although current code fetches and displays it; stale comment should be corrected in later code maintenance, not mistaken for runtime absence."
+    }
+  ],
+  "limitations": [
+    "本轮只读当前main PersonalSpaceWorkbench/MyAccessPanel/API/Repository、G-03/P-02 Mapping审计、WP-G6-01及生产Supabase表/策略/计数；未创建申请、未审批或激活Grant，未修改Schema/RLS/GRANT/生产数据。",
+    "没有生产授权记录，不能声称真实Grant状态回执已生产验证；只能确认空态/default DENY行为及当前数据为空。",
+    "Owner对用途/受托方/默认期限的既有HOLD继续生效；没有向Owner重新提请，也未擅自开启授权。",
+    "GL-015当前Mapping G-03与P-02语义冲突未解决，不在本轮改写308×40权威交叉矩阵。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§11.7 Personal Control; PersonalDataGrant status/authority semantics"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "GL-015 current direct edge G-03"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-03-20261225.json",
+      "blob_sha": "632bda5046d973e5f56a884fe8499f64a79273d9",
+      "locator": "GL-015 semantic misallocation; P-02 candidate"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-02-20261225.json",
+      "blob_sha": "27539bf162bac9460b0aff895038fbf96142ba29",
+      "locator": "P-02 current direct scope excludes GL-015"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-01_PersonalDataGrant主体用途范围期限撤权与授权状态可见定点审查报告_20261220_V0.1.md",
+      "blob_sha": "7186c80062a194026325d6e7c38384928a5f2c6b",
+      "locator": "GL-015 in scope; PersonalDataGrant and status visibility; HOLD"
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945",
+      "locator": "Principal/Link status; PersonalDataGrant full detail view; default DENY; activation HOLD"
+    },
+    {
+      "path": "apps/web/app/personal/MyAccessPanel.tsx",
+      "blob_sha": "e14e15facc32a9fd159fbbc0444045756cb52a1a",
+      "locator": "request/Membership/GovernanceGrant status views and read-error handling"
+    },
+    {
+      "path": "apps/web/app/api/personal/access/route.ts",
+      "blob_sha": "8d9cdb301acbf2343f70362d1d8c293fd3dcf0c1",
+      "locator": "authenticated own-access GET and request/invite writes"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/route.ts",
+      "blob_sha": "2d57976e3929be70a4979ea8d2e89e18166f2fed",
+      "locator": "GET full Grant summary; POST REQUESTED-only controlled function"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/approve/route.ts",
+      "blob_sha": "e3fbfec4a90be319dc744ce317c8c6b4bdc903ab",
+      "locator": "hard 503 GRANT_ACTIVATION_HOLD"
+    },
+    {
+      "path": "packages/data-access/src/personal-grant-repository.mjs",
+      "blob_sha": "097fbd76c4820b97b46008f4e3c3cce9c57c7fab",
+      "locator": "createAppTransaction; list/create/revoke Grant repository"
+    },
+    {
+      "path": "supabase/migrations/20261208121000_personal_02_grant_and_audit.sql",
+      "blob_sha": "9bdbe3e1852a30eae9b52eb571f066d5355a8eba",
+      "locator": "Grant schema, registries, controlled functions and RLS"
+    },
+    {
+      "path": "tests/unit/stc04-personal-grant.test.mjs",
+      "blob_sha": "d98eae8b3f1880f69e697a8b389eb313cbf4f3eb",
+      "locator": "repository/function/route contract tests; not production grant proof"
+    }
+  ],
+  "production_sql_evidence": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried_at": "2026-12-25",
+    "counts": {
+      "personal_data_grants": 0,
+      "personal_data_grant_events": 0,
+      "grant_grantee_registry": 0,
+      "grant_purpose_registry": 0,
+      "principals": 4,
+      "principal_accounts": 4,
+      "access_requests": 0,
+      "project_memberships": 0,
+      "governance_grants": 0
+    },
+    "statuses": {
+      "principals": "4 ACTIVE",
+      "principal_accounts": "4 VERIFIED"
+    },
+    "rls": "personal_data_grants/personal_data_grant_events/grant_grantee_registry/grant_purpose_registry all relrowsecurity=true, relforcerowsecurity=false, owner=postgres; personal_data_grants policy grants_self_read applies to mohen_app_runtime with principal_id=identity.current_app_principal_id().",
+    "implication": "No active authorization data exists; the user-facing status panel can only show current Principal/Link and honest empty/default-DENY states."
+  }
+}
