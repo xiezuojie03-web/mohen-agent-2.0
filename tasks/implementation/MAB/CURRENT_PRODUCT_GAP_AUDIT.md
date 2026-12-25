@@ -613,3 +613,14 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - D/E初判：专业方法合同本身未确认缺失；E类为H1/H2结构化校验、Beat稳定TypedRef、19组件运行映射、Live EXP路径、F01回流未落实。H-08/H-12/H-13/H-16与R-06/R-07/R-12保持原责任。
 - 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-03-20261225.json；综合报告V1.58 §10.6.82。
 - 本轮只读当前main源码、专业合同、测试和Batch-07/08/20既有生产证据；未修改产品代码/API/Schema/Migration/RLS/GRANT/作品/Provider数据或部署。M5-03未取得Mapping PASS。下一项按B3 §6.1顺序继续AUTH-01。
+
+## A16当前Mapping子责任核验进度（AUTH-01，2026-12-25）
+
+- 已完成AUTH-01 Session/Principal/Account/Owner/Project/Membership首轮用户行为/权限代码/生产证据核验；累计39/40项Mapping进入首轮子责任核验，最终全量通过仍为0/40。
+- AUTH-01结论：PARTIAL_WITH_FINDINGS，不通过。Session签名/过期校验、每请求重读Account active状态、Personal Principal可信映射与非ACTIVE拒绝已有实现；Batch-10生产Principal endpoint 200 ACTIVE、匿名401。
+- Owner isOwnedBy严格按owner_user_id；Batch-01已收紧五类关键入口。但通用canAccess仍允许Owner或Operator，guardRoute默认ownerOnly=false时使用Operator角色数组跨Owner访问；当前DB roles[]仍参与授权，不等于具名GovernanceGrant。
+- Membership/GovernanceGrant治理服务有申请、验证、决定、邀请、接受、撤销、到期处理函数，但WP-G7-02生产快照（2026-12-21）Membership/Grant/Request/Invite/Event均0行；Batch-10 PersonalDataGrant也为0且激活503 HOLD。不能以隔离测试或API存在推定生产授权通过。
+- Account/Principal全量统计仅有2026-12-21历史快照：11 Account中4 VERIFIED Principal映射，7未映射；35 Project中4个Owner未映射。Batch-10只证明一个QA Principal ACTIVE，未更新全量计数。生产revocable session开关当前值未重查。
+- D/E初判：B3/SECURITY身份分离与默认DENY规则已明确；E类为通用Operator跨Owner旁路、普通业务请求未统一消费Membership/GovernanceGrant状态、生产授权样本缺失、Principal全量映射及会话撤销状态待复核。关联GL-014/ADM-018/ADM-021/ADM-030/XWK-014/XWK-016及WP-G7-02/G7-05/G6-01/04/STC-00。
+- 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-AUTH-01-20261225.json；综合报告V1.58 §10.6.83。
+- 本轮只读当前main代码、迁移、B3和既有生产证据；未修改身份/权限代码、Schema/Migration/RLS/GRANT/生产数据/Session/部署。AUTH-01未取得Mapping PASS。下一项按B3 §6.1顺序继续AUTH-02。
