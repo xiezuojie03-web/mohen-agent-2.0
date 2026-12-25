@@ -1,0 +1,378 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "1e02ceab6de005a9a159b231bed88bc5c1abbea2",
+  "mapping_id": "X-01",
+  "mapping_title": "Explore关系、时空与证据读取",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "sections": [
+      "§6.1 X-01",
+      "§11.4",
+      "§14 X-01",
+      "§19.6.7"
+    ]
+  },
+  "direct_capability_edges": [
+    "EXP-005",
+    "EXP-010",
+    "EXP-011",
+    "EXP-012",
+    "EXP-013",
+    "EXP-014",
+    "EXP-015",
+    "EXP-016",
+    "EXP-018",
+    "EXP-028",
+    "EXP-030",
+    "EXP-031"
+  ],
+  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "capability_edge_review": [
+    {
+      "id": "EXP-005",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "NOT_VERIFIED_AS_FINAL_DIRECT",
+      "reason": "Historical capability strategy says no capability-level B3 clause; current X-01 mapping-level scope may be related to Explore stage but no independent capability-specific施工条款 or active WP-G5 responsibility located."
+    },
+    {
+      "id": "EXP-010",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "NOT_VERIFIED_AS_FINAL_DIRECT",
+      "reason": "Person/event/place relation exploration is semantically close to X-01, but capability-level B3 clause and direct WP child responsibility are not established; preserve as candidate, do not count as accepted direct edge."
+    },
+    {
+      "id": "EXP-011",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "DIRECT_SUBRESPONSIBILITY_SUPPORTED",
+      "reason": "Comparison/read-only ExploreStage responsibility is explicitly within WP-G5-01 scope."
+    },
+    {
+      "id": "EXP-012",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "NOT_VERIFIED_AS_FINAL_DIRECT",
+      "reason": "Original/classical source clue capability lacks a current capability-level B3 clause and direct WP assignment; evidence reading alone is not sufficient to force this edge."
+    },
+    {
+      "id": "EXP-013",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "DIRECT_SUBRESPONSIBILITY_SUPPORTED",
+      "reason": "G5 read-only discovery/explanation is explicitly within WP-G5-01 scope."
+    },
+    {
+      "id": "EXP-014",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "NOT_VERIFIED_AS_FINAL_DIRECT",
+      "reason": "On-demand evidence panel capability has no independently verified capability-level B3 clause or direct WP assignment; X-01 relation evidence scope is a candidate association only."
+    },
+    {
+      "id": "EXP-015",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "NOT_VERIFIED_AS_FINAL_DIRECT",
+      "reason": "Evidence panel state-control capability has no independently verified capability-level B3 clause or direct WP assignment; do not infer from generic panel scope."
+    },
+    {
+      "id": "EXP-016",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "SHARED_WITH_X-02",
+      "reason": "Narrative panel transient state belongs to Explore presentation, while persisted session/trail/branch state is WP-G5-02/X-02 responsibility. Split UI-local and session-persistent subresponsibilities; do not assign all to X-01."
+    },
+    {
+      "id": "EXP-018",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "DIRECT_SUBRESPONSIBILITY_SUPPORTED",
+      "reason": "Explore visual-stage priority and auxiliary panel wake are within WP-G5-01 scope; current Live stage remains only search/spatial, not the complete object-centered stage."
+    },
+    {
+      "id": "EXP-028",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "NOT_VERIFIED_AS_FINAL_DIRECT",
+      "reason": "Honest insufficient-evidence expression is a cross-surface epistemic behavior; no capability-level B3 clause or direct WP ownership was established for an exclusive X-01 edge."
+    },
+    {
+      "id": "EXP-030",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "DIRECT_SUBRESPONSIBILITY_SUPPORTED_BUT_NOT_IMPLEMENTED",
+      "reason": "Relation uncertainty/unknown status is explicitly in WP-G5-01 and X-01 relation evidence scope; current per-edge evidence/detail is still blocked."
+    },
+    {
+      "id": "EXP-031",
+      "edge": "DIRECT_IN_308x40_MATRIX",
+      "review": "CROSS_CUTTING_SHARED_NOT_EXCLUSIVE",
+      "reason": "Capability strategy explicitly labels CROSS_CUTTING_NO_SINGLE_MAPPING; WP-G5-01, WP-G5-04 and WP-G5-05 touch different consumer/producer parts. X-01 can be an Explore consumer surface, not sole owner or exclusive direct Mapping."
+    }
+  ],
+  "sub_responsibilities": [
+    {
+      "id": "X01-SR01",
+      "responsibility": "G5-qualified relation/temporal/spatial summary read",
+      "status": "SUMMARY_ONLY",
+      "evidence": "read-model-bridge.ts checks the visual_stage consumer qualification for world_projection and returns entities/relations/story seeds/timeline/evidence/conflicts/openQuestions as aggregate payload. Qualification of the parent projection does not establish per-edge source/evidence identity."
+    },
+    {
+      "id": "X01-SR02",
+      "responsibility": "Per-edge stable identity and evidence",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "Relation strings are plain text; no stable relation_id, source_id, evidence_id or per-edge source/evidence binding."
+    },
+    {
+      "id": "X01-SR03",
+      "responsibility": "Typed endpoints and exact revisions",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "No from/to TypedRef@Revision endpoint validation or guarantee that endpoint revisions are current and eligible."
+    },
+    {
+      "id": "X01-SR04",
+      "responsibility": "Relation type, direction, temporal scope and provenance ownership",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "Summary strings do not carry normalized relation type/direction, valid time range, provenance owner or evidence attribution."
+    },
+    {
+      "id": "X01-SR05",
+      "responsibility": "Epistemic/conflict/unknown state",
+      "status": "HELPER_EXISTS_NOT_INTEGRATED",
+      "evidence": "relation-edge-evidence.ts requires stable IDs, typed endpoints/revisions, relation type, provenance ownership, epistemic/conflict status and rights/qualification snapshot; classifier marks string-only edges UNVERIFIED. It is only unit-tested and not called by ExploreWorkbench, ExploreSpatialPanel, API-X02 or generateInsightView."
+    },
+    {
+      "id": "X01-SR06",
+      "responsibility": "Rights and qualification snapshot per relation edge",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "G5 qualification is applied to world_projection parent; there is no per-edge source-use rights or qualification snapshot and no per-edge invalidation link."
+    },
+    {
+      "id": "X01-SR07",
+      "responsibility": "Relation detail endpoint fail-closed until complete projection",
+      "status": "FAIL_CLOSED_423",
+      "evidence": "GET /api/explore/relations/[id] returns 423 qualified_projection_required; entity/event detail routes likewise return 423. This prevents unqualified detail display but does not complete relation reading."
+    },
+    {
+      "id": "X01-SR08",
+      "responsibility": "Live Explore relation/time/space stage",
+      "status": "PARTIAL_LIVE_SEARCH_AND_SPATIAL_ONLY",
+      "evidence": "ExploreWorkbench Live path renders read-only search plus ExploreSpatialPanel. It does not invoke insight-views, does not render relation graph or timeline, and does not consume relation summary strings. ExplorePresentation relation/compare stage is Demo-only."
+    },
+    {
+      "id": "X01-SR09",
+      "responsibility": "API-018 summary relation/timeline consumption",
+      "status": "API_RETURNS_SUMMARY_UI_DISCARDS",
+      "evidence": "/api/explore/spatial returns readProductionRelationSummary fields including relations/timeline, but ExploreSpatialPanel accepts only spatialEvidence/visuals/coverage and ExploreWorkbench does not render relations/timeline. SpatialEvidence panel is X-04 responsibility and must not be counted as X-01 relation graph completion."
+    },
+    {
+      "id": "X01-SR10",
+      "responsibility": "Live source/material discovery with qualification context",
+      "status": "CURRENT_ROUTE_FAILS_CLOSED",
+      "evidence": "/api/explore/search calls retrieveMaterials without trusted RetrieveOptions.qualification; retrieveMaterials blocks absent dispatch/qualification context and returns degraded/no materials. WP-G5-05 records this as current defect. The Home search path is separate and does not prove Explore search."
+    },
+    {
+      "id": "X01-SR11",
+      "responsibility": "LLM insight relation graph H13 validation",
+      "status": "H13_OPEN_FAIL_CLOSED_ROUTE",
+      "evidence": "generateInsightView builds nodes/edges with edge.source plain text and no stable source/evidence IDs, endpoint existence/revision validation, provenance owner or rights/qualification snapshot. API /api/explore/sessions/[id]/insight-views calls generateInsightView without auth; directorExternalProcessingBlocker(undefined) returns external_processing_not_authorized, so current route returns no graph. ExploreWorkbench does not call this route. It is not a current displayed graph, but H13 is not closed and helper would be unsafe if later authorized without validator."
+    },
+    {
+      "id": "X01-SR12",
+      "responsibility": "H13 positive/negative closure tests",
+      "status": "NOT_COMPLETE",
+      "evidence": "stc02-relation-edge-evidence.test.ts tests only the pure classifier; no integration tests prove source/evidence binding, endpoint mismatch rejection, rights revocation, provenance owner or graph/API fail-closed behavior."
+    },
+    {
+      "id": "X01-SR13",
+      "responsibility": "Time/timeline/space claims remain distinct",
+      "status": "PARTIAL",
+      "evidence": "API-018 returns timeline/relations summary and spatial evidence separately; UI currently consumes spatialEvidence only. Historical spatial evidence/geometry is X-04/WP-G5-03 and H-18 scope, not an X-01 relation edge."
+    },
+    {
+      "id": "X01-SR14",
+      "responsibility": "Cross-face typed context and persistent focus/session",
+      "status": "DEPENDENCY_X-02_G-05",
+      "evidence": "ExploreWorkbench Live search/spatial requests are read-only and do not create session/path/focus; HOME origin object/source/evidence context is not applied as a Live object focus. Session/trail/branch and ContextEnvelope are X-02/G-05 responsibility."
+    },
+    {
+      "id": "X01-SR15",
+      "responsibility": "Qualification/rights invalidation propagation",
+      "status": "CROSS_CUTTING_NOT_CLOSED",
+      "evidence": "EXP-031 is explicitly CROSS_CUTTING_NO_SINGLE_MAPPING. WP-G5-05 defines producer/gate, projection, Explore/Watch consumer and invalidation responsibilities across several systems; X-01 only owns its consumer presentation slice."
+    },
+    {
+      "id": "X01-SR16",
+      "responsibility": "No unverified relation strings presented as historical fact",
+      "status": "CURRENT_UI_FAIL_CLOSED_BUT_API_SUMMARY_EXPOSED",
+      "evidence": "ExploreWorkbench does not render relation strings and relation detail endpoint is 423. API-018 nevertheless returns relation summary strings; any client must treat them as summary/unverified, not RelationClaim. H13 graph route currently returns no graph."
+    }
+  ],
+  "wp_traceability": {
+    "wps": [
+      {
+        "wp": "WP-G5-01",
+        "capabilities": [
+          "EXP-011",
+          "EXP-013",
+          "EXP-018",
+          "EXP-030",
+          "EXP-031"
+        ],
+        "historical_verdict": "READY_WITH_LIMITATIONS",
+        "report_blob": "c4bae722a664bcc2113045f670781f8e6e4394b6"
+      },
+      {
+        "wp": "WP-G5-02",
+        "capabilities": [
+          "EXP-016"
+        ],
+        "historical_verdict": "READY_WITH_LIMITATIONS",
+        "report_blob": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+      },
+      {
+        "wp": "WP-G5-04",
+        "capabilities": [
+          "EXP-031",
+          "EXP-027",
+          "EXP-025"
+        ],
+        "historical_verdict": "READY_WITH_LIMITATIONS",
+        "report_blob": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+      },
+      {
+        "wp": "WP-G5-05",
+        "capabilities": [
+          "EXP-031"
+        ],
+        "historical_verdict": "CROSS_CUTTING_NO_SINGLE_MAPPING",
+        "report_blob": "a9bdebfd25600069c3e290956507f80c8abb435c"
+      }
+    ],
+    "no_active_wp": [
+      "EXP-005",
+      "EXP-010",
+      "EXP-012",
+      "EXP-014",
+      "EXP-015",
+      "EXP-028"
+    ],
+    "x04_boundary": "WP-G5-03 owns EXP-029 historical spatial evidence S1-S5; it is X-04, not an X-01 direct capability.",
+    "finding": "Only four X-01 direct edges have a clean direct WP-G5-01 subresponsibility trace (EXP-011/013/018/030); EXP-016 splits with X-02/WP-G5-02; EXP-031 is shared/cross-cutting across WP-G5-01/04/05; six direct matrix edges have no direct WP child responsibility and no current capability-level B3 clause. WP READY_WITH_LIMITATIONS is not current X-01 acceptance.",
+    "status": "PARTIAL_WP_TRACE_WITH_UNVERIFIED_DIRECT_EDGES"
+  },
+  "h13_reference": {
+    "path": "tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md",
+    "blob_sha": "f0b6c6d9edaa2983e3257244eb1f897e18771b1d",
+    "status": "NOT_VERIFIED",
+    "closure_requirements": [
+      "stable source_id/evidence_id for every relation edge",
+      "validate from/to endpoint TypedRef@Revision exist and are current",
+      "relation type/direction/temporal scope",
+      "provenance owner and attribution",
+      "per-edge rights and qualification snapshot",
+      "epistemic/conflict status",
+      "positive and negative integration tests for missing/mismatched/revoked evidence"
+    ]
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/app/api/explore/search/route.ts",
+      "blob_sha": "cc0773ed718b5e20750ceba93ed397a57296da19"
+    },
+    {
+      "path": "apps/web/app/api/explore/spatial/route.ts",
+      "blob_sha": "19124b16f255e4f94f9e213fd6173afc74f8c378"
+    },
+    {
+      "path": "apps/web/app/api/explore/relations/[id]/route.ts",
+      "blob_sha": "21db75c8aa492735b655703634525693939e8cca"
+    },
+    {
+      "path": "apps/web/app/api/explore/entities/[id]/route.ts",
+      "blob_sha": "bcea83ab7982ecc2f18c02aca6996db25424143a"
+    },
+    {
+      "path": "apps/web/app/api/explore/events/[id]/route.ts",
+      "blob_sha": "bb0b00cd4b490bdfed13fa5caa117ebab953908d"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/insight-views/route.ts",
+      "blob_sha": "4943cd3f57e2b6bfb30a13480c248926409cb130"
+    },
+    {
+      "path": "apps/web/lib/studio-creation.ts",
+      "blob_sha": "5a8b61ff32ba4b68747d01b3935dc97a033a10f7"
+    },
+    {
+      "path": "apps/web/lib/read-model-bridge.ts",
+      "blob_sha": "020b40af3123211432e81959641cc57f832bfc07"
+    },
+    {
+      "path": "apps/web/lib/relation-edge-evidence.ts",
+      "blob_sha": "7ddb9164301ff8e2d09d37541d36c6bd51cd7620"
+    },
+    {
+      "path": "apps/web/lib/spatial-evidence-view.ts",
+      "blob_sha": "28f23d834ecf88392e6a533e2304115097713c8c"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreSpatialPanel.tsx",
+      "blob_sha": "50b5ff8e79a948e87df7735fb3931af10a8293c3"
+    },
+    {
+      "path": "tests/unit/stc02-relation-edge-evidence.test.ts",
+      "blob_sha": "218da3c438ce665785cbe25ea0de2c6502eb3882"
+    }
+  ],
+  "findings": [
+    {
+      "id": "X01-F01",
+      "type": "ENGINEERING",
+      "finding": "Live Explore is not a relation/time evidence stage: current Workbench only renders read-only search and spatial panel; relation/timeline summary returned by API-018 is not consumed by the UI.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "X01-F02",
+      "type": "ENGINEERING",
+      "finding": "API-015 calls retrieveMaterials without trusted qualification context, so the Live Explore search path fails closed/degrades instead of retrieving qualified materials.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "X01-F03",
+      "type": "ENGINEERING_AND_DESIGN",
+      "finding": "G5 world_projection is qualified as a parent object, but relation strings inside payload lack per-edge stable identity, source/evidence binding, endpoint revision, provenance and rights/qualification state.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "X01-F04",
+      "type": "H13",
+      "finding": "LLM insight graph has no edge validator; route currently supplies no auth and emits no graph, and Workbench does not call it. H13 is safely not exposed today but remains NOT_VERIFIED and cannot be closed.",
+      "status": "CONFIRMED_OPEN"
+    },
+    {
+      "id": "X01-F05",
+      "type": "FAIL_CLOSED",
+      "finding": "Entity/Relation/Event detail APIs return 423 qualified_projection_required. This prevents unverified detail exposure but leaves the Live relation detail workflow incomplete.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "X01-F06",
+      "type": "MAPPING_TO_WP",
+      "finding": "X-01 matrix has 12 direct capability edges, but six have no direct WP child responsibility/capability-level B3 clause; EXP-016 is split with X-02; EXP-031 is cross-cutting, not exclusive.",
+      "status": "CONFIRMED_TRACE_GAP"
+    },
+    {
+      "id": "X01-F07",
+      "type": "SCOPE_BOUNDARY",
+      "finding": "EXP-029 and WP-G5-03 historical spatial evidence S1-S5 belong to X-04; do not use them to mark X-01 relation edges complete.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "X01-F08",
+      "type": "HELPER_NOT_INTEGRATED",
+      "finding": "relation-edge-evidence classifier exists and tests string-only edges as unverified, but no route/UI integration consumes it.",
+      "status": "CONFIRMED"
+    }
+  ],
+  "verdict": "LIVE_EXPLORE_RELATION_AND_TIME_STAGE_NOT_CONNECTED; SEARCH_ROUTE_MISSING_TRUSTED_QUALIFICATION; RELATION_SUMMARY_IS_STRING_ONLY_NOT_PER_EDGE_EVIDENCE; DETAIL_APIS_FAIL_CLOSED_423; H13_OPEN; 6_OF_12_DIRECT_MATRIX_EDGES_HAVE_NO_WP_CHILD_TRACE; EXP031_SHARED_CROSS_CUTTING; X04_SPATIAL_EVIDENCE_SEPARATE",
+  "next": "Continue X-02 Mapping sub-responsibility audit; preserve H13 and relation-edge validation as open, and do not claim X-01 PASS."
+}
