@@ -34,16 +34,16 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 96,
-    "total_current_v173_relationships_reconfirmed_in_308_scan": 150,
-    "extra_relationship_rows_not_in_54": 96,
+    "additional_current_v173_capability_relationships_reconfirmed": 135,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 189,
+    "extra_relationship_rows_not_in_54": 135,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 150,
-    "remaining_capability_rows_for_step4": 158,
-    "extra_direct_edges": 108,
-    "extra_context_or_dependency_edges": 111,
-    "total_direct_or_cross_cutting_direct_edges": 190,
-    "total_context_or_dependency_edges": 138,
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 189,
+    "remaining_capability_rows_for_step4": 119,
+    "extra_direct_edges": 149,
+    "extra_context_or_dependency_edges": 173,
+    "total_direct_or_cross_cutting_direct_edges": 231,
+    "total_context_or_dependency_edges": 200,
     "historical_mapping_ref_capabilities": 69,
     "historical_mapping_ref_capabilities_retraced": 69,
     "historical_unchanged_ref_rows_retraced": 15
@@ -7275,6 +7275,496 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "M5-01 directly owns research-vs-public consumption separation in the D/L/G chain; W-01 owns public publication qualification and AUTH-02 private-schema/RLS enforcement."
+    },
+    {
+      "capability_id": "WAT-002",
+      "name": "作品分类发现",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_edges": [
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns the published work catalogue/PublishedPointer and classification discovery; G-02 is HOME's legal content read-model context."
+    },
+    {
+      "capability_id": "WAT-003",
+      "name": "作品详情",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns exact PublishedPointer/WorkRevision and public work detail; W-02 is viewing progress context."
+    },
+    {
+      "capability_id": "WAT-006",
+      "name": "播放控制",
+      "direct_edges": [
+        "W-04"
+      ],
+      "context_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-04 owns private media proxy, rights and per-request delivery; W-02 supplies session/playhead progress context."
+    },
+    {
+      "capability_id": "WAT-007",
+      "name": "章节与片段导航",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns WorkRevision/Chapter content and chapter/segment projection; W-02 supplies exact progress/timecode context."
+    },
+    {
+      "capability_id": "WAT-008",
+      "name": "节目时码与历史时间区分",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns authored work/program time versus historical time semantics; W-02 carries playback timecode/progress only and must not become historical time truth."
+    },
+    {
+      "capability_id": "WAT-009",
+      "name": "章节目录",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns chapter directory/index and exact WorkRevision; W-02 is current chapter/playhead context."
+    },
+    {
+      "capability_id": "WAT-010",
+      "name": "阅读进度",
+      "direct_edges": [
+        "W-02"
+      ],
+      "context_edges": [
+        "W-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-02 owns WatchSession progress and CAS; W-03 is the physical session schema/RLS/migration boundary."
+    },
+    {
+      "capability_id": "WAT-012",
+      "name": "作品与EXP连接",
+      "direct_edges": [
+        "C-03"
+      ],
+      "context_edges": [
+        "W-01",
+        "X-01",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-03 owns the WATCH↔EXP handoff with exact WorkRevision/ReturnAnchor; W-01 is the source work and X-01/X-02 are EXP relation/focus context."
+    },
+    {
+      "capability_id": "WAT-013",
+      "name": "带版本起源锚点",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns PublishedPointer and exact WorkRevision origin; W-02 is playback progress context. Capability-level evidence maturity remains class-7."
+    },
+    {
+      "capability_id": "WAT-014",
+      "name": "收藏作品",
+      "direct_edges": [
+        "W-05"
+      ],
+      "context_edges": [
+        "C-05",
+        "P-02",
+        "P-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-05 owns explicit user-initiated WATCH save/bookmark action; C-05 is WATCH↔Personal handoff, P-02/P-03 own Personal grant/data services."
+    },
+    {
+      "capability_id": "WAT-015",
+      "name": "稍后继续",
+      "direct_edges": [
+        "W-05"
+      ],
+      "context_edges": [
+        "W-02",
+        "P-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-05 owns user-initiated continue-later action; W-02 supplies WatchSession progress and P-03 stores Personal Resume reference."
+    },
+    {
+      "capability_id": "WAT-016",
+      "name": "个人札记",
+      "direct_edges": [
+        "W-05"
+      ],
+      "context_edges": [
+        "P-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-05 owns user-initiated WATCH note action; P-03 owns Personal note persistence. It must reference exact WorkRevision, not copy work content."
+    },
+    {
+      "capability_id": "WAT-018",
+      "name": "进入Personal Space",
+      "direct_edges": [
+        "C-05"
+      ],
+      "context_edges": [
+        "W-05",
+        "P-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-05 directly owns WATCH↔Personal handoff; W-05 is the WATCH action source and P-01 the Personal destination route."
+    },
+    {
+      "capability_id": "WAT-019",
+      "name": "结束本次体验",
+      "direct_edges": [
+        "W-02"
+      ],
+      "context_edges": [
+        "W-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-02 owns WatchSession progress/completion lifecycle; W-03 is the physical session schema/RLS boundary. END_SESSION/END_EXPERIENCE event and ended_at/completion_state/exit_reason semantics remain a design gap."
+    },
+    {
+      "capability_id": "WAT-020",
+      "name": "媒体缺失与权利降级",
+      "direct_edges": [
+        "W-04"
+      ],
+      "context_edges": [
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-04 owns rights-checked private media delivery and fail-closed behavior; W-01 supplies work eligibility/PublishedPointer. Alternative content degradation priority and recovery conditions remain a design gap."
+    },
+    {
+      "capability_id": "WAT-021",
+      "name": "公开作品撤权处理",
+      "direct_edges": [
+        "W-01",
+        "W-04"
+      ],
+      "context_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns PublishedPointer/G5 eligibility and withdrawal; W-04 owns per-request rights/media proxy and deny-after-revocation. Production HTTP revocation test remains NOT_RUN."
+    },
+    {
+      "capability_id": "PER-003",
+      "name": "个人概览",
+      "direct_edges": [
+        "P-01"
+      ],
+      "context_edges": [
+        "P-03",
+        "P-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-01 owns Personal Space overview/five-region route; P-03 owns personal data aggregation and P-02 the authorization gate."
+    },
+    {
+      "capability_id": "PER-004",
+      "name": "兴趣脉络",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "P-02",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns InterestTopic/Expression/EvidenceRef/Candidate/Relation/EvolutionEvent; P-02 controls personal-data access; M5-02 may propose but cannot auto-confirm interests."
+    },
+    {
+      "capability_id": "PER-005",
+      "name": "兴趣主题整理",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "P-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns personal interest topic/relationship organization and same-Owner rules; P-02 is the private data authorization boundary."
+    },
+    {
+      "capability_id": "PER-006",
+      "name": "候选兴趣联系",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "P-02",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns candidate-versus-formal-interest separation and provenance; M5-02 may generate proposals only, P-02 governs access."
+    },
+    {
+      "capability_id": "PER-007",
+      "name": "确认加入兴趣",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "P-02",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns user accept/reject/hide/withdraw, expected_version, idempotency and Receipt; M5-02 proposal generation is not confirmation, P-02 is the access gate."
+    },
+    {
+      "capability_id": "PER-008",
+      "name": "继续体验总览",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "W-02",
+        "W-05",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal Resume overview; W-02/W-05 and X-02 are source-module progress/action/trail dependencies."
+    },
+    {
+      "capability_id": "PER-009",
+      "name": "恢复EXP体验",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal Resume/RecoveryAttempt; X-02 owns source EXP Checkpoint/Trail and X-03 private EXP session/permission boundary."
+    },
+    {
+      "capability_id": "PER-010",
+      "name": "恢复WATCH体验",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "W-02",
+        "C-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal Resume target; W-02 supplies authoritative WatchSession progress and C-05 the WATCH↔Personal handoff."
+    },
+    {
+      "capability_id": "PER-011",
+      "name": "恢复Studio相关体验",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "S-01",
+        "S-02",
+        "S-03",
+        "C-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal Resume reference; S-01/S-02/S-03 are Studio stage/project/research dependencies and C-06 is cross-workface Host integration."
+    },
+    {
+      "capability_id": "PER-012",
+      "name": "我的旅程",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Journey/Goal/Node/Edge/Branch/Stage/UnresolvedQuestion; X-02 is source exploration trail context, not a second Journey truth."
+    },
+    {
+      "capability_id": "PER-013",
+      "name": "旅程阶段与Checkpoint",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Journey stage and CheckpointRef; source workface retains the authoritative source Checkpoint."
+    },
+    {
+      "capability_id": "PER-014",
+      "name": "旅程分叉",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns JourneyBranch parent/fork/head/status; X-02 provides source EXP branch context where applicable."
+    },
+    {
+      "capability_id": "PER-015",
+      "name": "旅程暂停与恢复",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns user-initiated Journey PAUSE/RESUME state/events/Receipt; source module retains its own Trail/Checkpoint."
+    },
+    {
+      "capability_id": "PER-016",
+      "name": "旅程归档",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Journey ARCHIVE/REOPEN, soft deletion and history retention."
+    },
+    {
+      "capability_id": "PER-017",
+      "name": "个人札记列表",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "W-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal note listing/Owner isolation; W-05 is a WATCH-originated note action context."
+    },
+    {
+      "capability_id": "PER-018",
+      "name": "新建与编辑札记",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "W-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal note create/edit lifecycle; W-05 supplies explicit WATCH-side action context where applicable."
+    },
+    {
+      "capability_id": "PER-019",
+      "name": "札记关联",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "S-03",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal note relations and typed source references; S-03 supplies source/asset lineage and X-01 evidence/relation context. Capability-level clause remains unverified."
+    },
+    {
+      "capability_id": "PER-020",
+      "name": "札记依据查看",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "S-03",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns personal note basis reference display; S-03 supplies source/asset provenance and X-01 evidence context. Capability-level clause remains unverified."
+    },
+    {
+      "capability_id": "PER-021",
+      "name": "个人资料与控制",
+      "direct_edges": [
+        "P-01"
+      ],
+      "context_edges": [
+        "P-02",
+        "P-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-01 owns Personal profile/settings route; P-02 governs privacy/Grant and P-03 owns the personal profile/control data service."
+    },
+    {
+      "capability_id": "PER-022",
+      "name": "个人数据导出",
+      "direct_edges": [],
+      "context_edges": [
+        "P-02",
+        "P-03",
+        "AUTH-02"
+      ],
+      "status": "NO_DIRECT_EDGE_RECONFIRMED",
+      "basis": "P-02 PersonalDataGrant is Agent/Provider read authorization, not user data export; P-03 personal data store and AUTH-02 security are context only. No direct Mapping currently owns ExportRequest/ExportJob, scope, file delivery, expiry/revocation/audit contract; retain as a design gap."
+    },
+    {
+      "capability_id": "PER-023",
+      "name": "个人数据删除/关系清理",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "P-02",
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns personal data lifecycle/relationship cleanup; P-02 Grant revocation and AUTH-02 physical private-data enforcement are dependencies. Exact deletion/cleanup contract remains partially covered."
+    },
+    {
+      "capability_id": "PER-024",
+      "name": "个人隐私边界",
+      "direct_edges": [
+        "P-02",
+        "AUTH-02"
+      ],
+      "context_edges": [
+        "P-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-02 is the sole PersonalDataGrant authority and AUTH-02 the private-schema/RLS physical enforcement; P-03 is the personal data object/service boundary."
+    },
+    {
+      "capability_id": "PER-025",
+      "name": "跨面体验恢复",
+      "direct_edges": [
+        "C-06",
+        "P-03"
+      ],
+      "context_edges": [
+        "X-02",
+        "W-02",
+        "S-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 owns cross-workface unique Host integration and P-03 owns Personal Resume/Journey; X-02/W-02/S-01 are source-module Checkpoint/progress/Studio dependencies. Capability-level recovery evidence remains class-7."
     }
   ],
   "pending_new_clause_candidates": [
@@ -7295,24 +7785,16 @@
       "reason": "HOME nearby clue and EXP spatial evidence do not prove historical-map/original-map narrative capability; keep no direct edge until capability-level evidence exists."
     },
     {
-      "capability_id": "KNO-008",
+      "capability_id": "PER-022",
       "candidate_edges": [
-        "S-03",
         "P-02",
+        "P-03",
         "AUTH-02"
       ],
-      "reason": "L7 participation records lie outside M5-01's explicit L0-L5 scope; no current Mapping directly owns consent/participation record lifecycle."
-    },
-    {
-      "capability_id": "KNO-009",
-      "candidate_edges": [
-        "S-03",
-        "M5-03"
-      ],
-      "reason": "L8 living culture traces lie outside M5-01's explicit L0-L5 scope; independent G0 admission/qualification contract needs a direct owner."
+      "reason": "User data export is not PersonalDataGrant read authorization; no current Mapping directly owns ExportRequest/ExportJob lifecycle and delivery contract."
     }
   ],
-  "status": "150 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 81 additional current relationships found by current responsibility/stable-clause search. 158 capability rows remain for full 308×40 bidirectional reconstruction. KNO-008/L7 and KNO-009/L8 have no direct Mapping owner in the current 40-entry register; this is a scope/contract gap, not a reason to stretch M5-01 beyond L0-L5.",
+  "status": "189 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 120 additional current relationships found by current responsibility/stable-clause search. 119 capability rows remain for full 308×40 bidirectional reconstruction. PER-022 has no direct Mapping owner for user data export; P-02/P-03/AUTH-02 are context only.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
