@@ -113,7 +113,34 @@
         "MOHEN_PRODUCER_DATABASE_URL",
         "MOHEN_PRIVATE_WORKER_DATABASE_URL"
       ],
-      "secret_values_read": false
+      "secret_values_read": false,
+      "authority_project_production_keys_present": [
+        "MOHEN_D00_AUTHORITY_ENABLED",
+        "MOHEN_D00_READINESS_ENABLED",
+        "MOHEN_D00_GATE_READER_ENABLED",
+        "MOHEN_D00_AUTHORITY_DATABASE_URL",
+        "MOHEN_D00_GATE_READER_DATABASE_URL",
+        "MOHEN_D00_AUTHORITY_APPROVAL",
+        "MOHEN_D00_GATE_APPROVED_RUN_ID"
+      ],
+      "cloud_execution_flag": {
+        "key": "MOHEN_CLOUD_EXECUTION_ENABLED",
+        "found_in_main_project_specific_env_list": false,
+        "shared_environment_inventory_checked": false,
+        "effective_runtime_value": "NOT_VERIFIED",
+        "code_requirement": "createCloudProductionServer returns cloud_executor_not_configured unless environment.MOHEN_CLOUD_EXECUTION_ENABLED === 'true'"
+      },
+      "static_approval": {
+        "key": "MOHEN_D00_AUTHORITY_APPROVAL",
+        "present_in_authority_project_production": true,
+        "value_decrypted": false,
+        "valid_run_scope_expiry_and_consumption": "NOT_VERIFIED",
+        "related_main_project_keys": [
+          "MOHEN_D00_APPROVED_RUN",
+          "MOHEN_D00_GATE_APPROVED_RUN_ID"
+        ],
+        "interpretation": "A deployment-pinned static approval path remains supported by d00-execution-authorizer. Since the approval value and its binding were not read, the current overall authorization state cannot be declared 'no reusable authorization'."
+      }
     },
     "deployments": {
       "main_project_latest_deployment": {
@@ -189,9 +216,11 @@
       ],
       "contains_explicit_environment_value": false,
       "endpoint_environment_guard": "authorityEndpoint/readiness/current accept both VERCEL_ENV=preview and production when corresponding feature flags are true.",
-      "conclusion": "The per-run grant is strongly bound to run/input/registry/hold and one-time consumption, but its persisted contract does not explicitly bind environment=production or preview. The generic M0_environment_and_bindings_verified boolean does not identify the environment. Environment-scope isolation remains a D3 design/E2 implementation gap requiring exact cross-environment negative tests and a machine-readable scope contract."
+      "conclusion": "The per-run grant is strongly bound to run/input/registry/hold and one-time consumption, but its persisted contract does not explicitly bind environment=production or preview. The generic M0_environment_and_bindings_verified boolean does not identify the environment. Environment-scope isolation remains a D3 design/E2 implementation gap requiring exact cross-environment negative tests and a machine-readable scope contract.",
+      "static_approval_also_omits_environment": true
     },
-    "status": "Production D00-D02 one-run path proven; new production execution not authorized by that consumed grant. Current readiness 200. Environment binding remains NOT_VERIFIED/HOLD."
+    "status": "Production D00-D02 one-run path proven; new production execution not authorized by that consumed grant. Current readiness 200. Environment binding remains NOT_VERIFIED/HOLD.",
+    "conclusion": "Both static and dynamic D00 authorization contracts omit an explicit environment field. Dynamic DB grants currently have no unconsumed active record, but a production static approval environment variable is present and was not decrypted; current overall authorization availability is therefore NOT_VERIFIED. Cloud executor activation is also NOT_VERIFIED because the project-specific env list did not contain MOHEN_CLOUD_EXECUTION_ENABLED and shared env inventory was not checked. No new production execution was attempted."
   },
   "current_database": {
     "total_d00_authorization_records": 5,
@@ -216,5 +245,6 @@
     }
   },
   "no_secret_values_or_new_authorizations": true,
-  "no_browser_ui_test_or_production_trigger": true
+  "no_browser_ui_test_or_production_trigger": true,
+  "status": "The 2026-12-23 production D00-D02 run is proven. Current Authority/Gate Reader readiness is 200. The dynamic DB grant for that run is consumed and there are no current unconsumed active DB grants; a static deployment-pinned approval key exists but its value/scope was not read. Effective Cloud Executor enablement and environment binding remain NOT_VERIFIED/HOLD. No new run is authorized by this audit."
 }
