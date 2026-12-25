@@ -1,0 +1,151 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-006",
+  "capability_name": "多尺度内容组织",
+  "audited_at": "2026-12-25",
+  "source_head": "d6d9fabb66da21be93f2fd1c4d6fea8e63518566",
+  "verdict": "CONFIRMED_DESIGN_GAP_SEMANTIC_HIERARCHY_PARENT_CHILD_MULTIPARENT_AND_STEPWISE_NAVIGATION_NOT_SPECIFIED; CODE_NOT_AUTHORIZED",
+  "root_cause_type": "DESIGN_BASIS_INCOMPLETE_VISUAL_SCALE_EXISTS_BUT_SEMANTIC_HIERARCHY_IS_A_LINE_DESIGN_ONLY",
+  "final_adjudication": true,
+  "acceptance_status": "HOLD_DESIGN_INCOMPLETE_NOT_AUTHORIZED_FOR_CODE",
+  "user_behavior": "用户应能从宏观主题逐级进入地方、对象、事件和具体线索；同一对象可通过多父路径/交叉链接被发现，但每条关系必须有明确谓词、方向、来源/证据和有效范围。界面应显示当前层级路径/面包屑，支持进入、返回、切换父路径和保留原主题/焦点；视觉卡片大小不得被解释为语义层级或关系强度。",
+  "design_basis": {
+    "status": "PARTIALLY_COVERED_DESIGN_GAP_CONFIRMED",
+    "current_b3": "B3 V1.73 H-01; G-02; H-02 context; §11.3.2—§11.3.7; §13.3",
+    "direct_mapping_edges": [
+      "H-01",
+      "G-02"
+    ],
+    "context_edges": [
+      "H-02"
+    ],
+    "existing_visual": "CARD_PATTERN large/medium/small visual card dimensions and six curated topicKey groups exist.",
+    "missing": [
+      "semantic scale taxonomy: macro topic→place→object→event→specific clue, with definitions and inclusion/exclusion",
+      "typed parent/child and multi-parent relationship model; relation predicate/direction/source/evidence/validity and cycle handling",
+      "cross-topic/cross-parent path semantics and canonical identity when same object appears under multiple parents",
+      "stepwise navigation, breadcrumb/current path, back/return, parent switching and focus/topic preservation",
+      "how scale levels map to Entity/Event/RelationClaim and G5-qualified Live objects",
+      "empty/ambiguous/multi-parent/conflicting-parent handling and acceptance criteria"
+    ],
+    "design_gap_found": true,
+    "authorization": "WP-G4-02 marks HOM-006 A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE. Do not build hierarchy tables, relation APIs, graph algorithms or navigation UI before construction-grade design and authorization."
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-02",
+    "unique_subresponsibility": "HOM-006 multi-scale content organization design: distinguish visual card scale from semantic hierarchy; define macro-topic→place→object→event→clue taxonomy, typed parent/child/multi-parent relationships, relation evidence/validity, cross-path navigation, breadcrumb, same-object identity and focus/return continuity. A-line design only; no code authorization.",
+    "evidence": "H-01 mapping audit assigns WP-G4-02 to HOM-006/HOM-007; WP-G4-02 report scope explicitly includes HOM-006 and identifies semantic hierarchy as an A-line design gap."
+  },
+  "engineering_evidence": {
+    "visual_scale": "HomeDiscoveryStage.tsx CARD_PATTERN and HomeCardViewModel derive large/medium/small visual dimensions; this is visual composition only.",
+    "demo_relations": "home-card.ts and home-demo-fixtures.ts use connections:string[]/fixture IDs; no typed relation predicate, direction, source/evidence, validity or parent-child semantics. These are Demo/curation hints, not Live hierarchy edges.",
+    "topics": "home-perspectives.ts contains six curated topicKey groups; a topicKey is a discovery grouping, not a semantic parent node or hierarchy path.",
+    "live": "No Live semantic hierarchy renderer, hierarchy path, multi-parent traversal or typed relationship projection exists. Live knowledge cards remain absent.",
+    "result": "Existing visual scale and typed object references do not implement semantic multi-scale organization. No engineering implementation is authorized until the design gap is closed."
+  },
+  "production_evidence": {
+    "batch13": {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "result": "Production verifies six topic navigation and one separate PublishedWork card only; no semantic hierarchy path, multi-parent navigation or Live knowledge cards."
+    },
+    "g5": "Current production G5 visual_stage qualification remains 0; no qualified Live knowledge objects are available to exercise semantic hierarchy."
+  },
+  "d_e_classification": {
+    "design": "CONFIRMED_D_CLASS_GAP: visual multi-scale is defined, but semantic hierarchy taxonomy, parent/child/multi-parent relation contracts, stepwise navigation and acceptance criteria are incomplete.",
+    "engineering": "NO_CONFIRMED_E_CLASS_FAILURE: no code authorized under A-line design-only boundary. Demo connections:string[] and visual card size must not be treated as an implementation attempt.",
+    "data": "No qualified Live G5 visual_stage objects to exercise hierarchy; upstream data availability is a separate limitation.",
+    "permission": "No authorization to create hierarchy APIs/tables or infer relation edges from Demo IDs, proximity or topic co-occurrence.",
+    "test": "Current tests cover visual cards/topics/Demo fixtures, not semantic hierarchy, multi-parent traversal, typed relations or Live hierarchy.",
+    "root_cause": "The product design conflated visual card scale with multi-scale content organization and never completed the semantic hierarchy/relationship/navigation contract. Engineering code absence is an intentional consequence of no code authorization."
+  },
+  "findings": [
+    {
+      "id": "HOM006-F01",
+      "type": "CONFIRMED_DESIGN_GAP",
+      "detail": "Macro-topic→place→object→event→specific clue semantic hierarchy is not fully defined."
+    },
+    {
+      "id": "HOM006-F02",
+      "type": "CONFIRMED_DESIGN_GAP",
+      "detail": "Typed parent/child, multi-parent, cross-topic path, relation evidence and stepwise navigation/breadcrumb contracts are missing."
+    },
+    {
+      "id": "HOM006-F03",
+      "type": "VISUAL_SEMANTIC_DISTINCTION",
+      "detail": "CARD_PATTERN large/medium/small visual dimensions and six topicKey groups are not semantic hierarchy."
+    },
+    {
+      "id": "HOM006-F04",
+      "type": "AUTHORIZATION_BOUNDARY",
+      "detail": "WP-G4-02 explicitly A-line design-only; no code implementation authorized."
+    },
+    {
+      "id": "HOM006-F05",
+      "type": "WP_TRACEABILITY",
+      "detail": "WP-G4-02 is direct WP for HOM-006/HOM-007; H-01/G-02 are direct Mapping edges, H-02 is context."
+    }
+  ],
+  "limitations": [
+    "本轮只读当前main、B3、H-01/G-02/H-02 Mapping审计、WP-G4-02、HomeDiscoveryStage及卡片/Fixture模型、Batch13生产回执；未修改代码、Schema、API或生产数据。",
+    "HOM-006确认设计缺口，不代表工程执行方可自行补设计或施工。",
+    "HOM-005多视图、HOM-007推荐和HOM-008附近线索保持独立能力，不合并为一个设计任务。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "H-01/G-02/H-02; §11.3.2—§11.3.7; §13.3"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "HOM-006 direct H-01/G-02; context H-02"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+      "blob_sha": "9e697a1523b96c7139424dd74fd525d3dfa906b2",
+      "locator": "H01-SR10; WP-G4-02 capabilities HOM-006/HOM-007; H01-F05"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-02-20261225.json",
+      "blob_sha": "5e38c5e947fd3d8a87bbd86fffd0b5c561feb1fe",
+      "locator": "HOM-006 context edge; H-02 visual/multi-view distinction"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-02-20261225.json",
+      "blob_sha": "8f98ebd41325d5420b3a8e68dc50a9b5a8450312",
+      "locator": "G02-SR01/SR02; six topics vs Live typed card identity"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+      "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868",
+      "locator": "§2.1 HOM-006 scope; §4.2 semantic hierarchy; §6 ADAPT; §9 A-line design-only"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+      "locator": "CARD_PATTERN and perspectiveKey visual composition"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c",
+      "locator": "visual card model and connections:string[]"
+    },
+    {
+      "path": "apps/web/lib/home-demo-fixtures.ts",
+      "blob_sha": "d5c63eb8e2d792868053a52635a10d09c765bd35",
+      "locator": "Demo connections fixture IDs"
+    },
+    {
+      "path": "apps/web/lib/home-perspectives.ts",
+      "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43",
+      "locator": "six topicKey curated groups"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "locator": "six topic nav; PublishedWork-only production scope"
+    }
+  ]
+}
