@@ -1,0 +1,373 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "mapping": {
+    "id": "C-04",
+    "title": "Studio→Admin→WATCH",
+    "b3_version": "V1.73",
+    "classification": "HOLD + ADAPT",
+    "direct_capability_ids": [
+      "DLG-006",
+      "WAT-001",
+      "WAT-004",
+      "WAT-005",
+      "STD-D06",
+      "STD-D07",
+      "ADM-004",
+      "ADM-006",
+      "ADM-008",
+      "ADM-031",
+      "XWK-006",
+      "XWK-017",
+      "XWK-011"
+    ],
+    "context_or_dependency_capability_ids": [
+      "WAT-011",
+      "ADM-012",
+      "XWK-015",
+      "XWK-020"
+    ],
+    "design_sources": [
+      "B3 §3.7 C-04",
+      "B3 §11.9.1",
+      "B3 §11.9.2",
+      "B3 §14 C-04",
+      "KALC",
+      "API",
+      "SECURITY",
+      "PERSISTENCE",
+      "AGENT_PRO",
+      "H1"
+    ],
+    "responsibility": "Studio/STC-02 owns U4 exact-revision submission and delivery state; Admin/STC-03 owns governance queue, independent Reviewer decision and Operator publication; M5 D05/G5 owns qualification and publication rights; STC-05 owns WATCH publication consumption and withdrawal response. Preserve one Work/WorkRevision/SubmissionSnapshot/EditorialDecision/PublishedPointer chain."
+  },
+  "audited_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "content_version": "V1.73",
+      "sections": [
+        "§3.7 C-04",
+        "§11.9.1",
+        "§11.9.2",
+        "§14 C-04"
+      ]
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "d1c6c81657dd66f1cd4a9e7ed68dcb83407dec7b",
+      "sections": [
+        "§1.3 independent Gate/qualification",
+        "same-work production evidence",
+        "new Project publication eligibility boundary"
+      ]
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/works/[id]/submit/route.ts",
+      "note": "route path inferred from StudioWorkbench call; not directly read in this pass"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/lib/formal-publication-chain.ts",
+      "blob_sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb"
+    },
+    {
+      "path": "apps/web/lib/gate-review.ts",
+      "blob_sha": "01f4afcc9dafdbef3ab59f58851a79c8ba5025e6"
+    },
+    {
+      "path": "apps/web/app/api/governance/gates/decisions/route.ts",
+      "blob_sha": "7f7a09f3a2d093610a462a9e5bae4df47d821b29"
+    },
+    {
+      "path": "apps/web/app/api/governance/gates/pending/route.ts",
+      "blob_sha": "689014135ec8bfa421d3d209a24007e82b57b9ad"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "apps/web/app/api/works/published/route.ts",
+      "blob_sha": "4c5414668941eb72b46f055442211ff4c46e1908"
+    },
+    {
+      "path": "supabase/migrations/20261114180000_mab_m5_st08_submission_snapshot.sql",
+      "blob_sha": "18bb2477bb0290c96b8940bf63455508d1328aea"
+    },
+    {
+      "path": "supabase/migrations/20261114190000_mab_m5_st09_editorial_publish_withdraw.sql",
+      "blob_sha": "713820ed6b845d60d668ac2adc359c397f4ce8df"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+      "blob_sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百一十八批XWK-006_Studio-Admin-WATCH发布链B线定点整改要求准入核验报告_20261218_V0.1.md",
+      "blob_sha": "f5f8b9eae31e8adb5a3331ee16979ed80f9d6576"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百三十批XWK-011_Admin业务对象导航B线定点整改准入核验报告_20261219_V0.1.md",
+      "blob_sha": "23057e2faab69b2035423a0c45e8bc2171a1324d"
+    }
+  ],
+  "capability_trace": [
+    {
+      "id": "DLG-006",
+      "name": "D05可信发布",
+      "direct": [
+        "S-03",
+        "C-04",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "note": "D05/G5 publication eligibility exists; new same-Root project remains publication_eligible=false due rights/purpose gaps."
+    },
+    {
+      "id": "WAT-001",
+      "name": "作品世界浏览",
+      "direct": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "WAT-004",
+      "name": "正式作品进入",
+      "direct": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "WAT-005",
+      "name": "沉浸式作品阅读/播放",
+      "direct": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "STD-D06",
+      "name": "交付结果回执",
+      "direct": [
+        "S-04",
+        "C-04",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "note": "Studio submission receipt exists; Admin decision/rejection/published-state readback remains uncovered."
+    },
+    {
+      "id": "STD-D07",
+      "name": "发布状态与作品状态区分",
+      "direct": [
+        "S-03",
+        "S-04",
+        "C-04",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "ADM-004",
+      "name": "作品治理入口",
+      "direct": [
+        "A-03",
+        "C-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "ADM-006",
+      "name": "作品审核",
+      "direct": [
+        "A-03",
+        "C-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "ADM-008",
+      "name": "发布与撤回控制",
+      "direct": [
+        "A-03",
+        "C-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "ADM-031",
+      "name": "运营审核与知识Gate分离",
+      "direct": [
+        "A-03",
+        "C-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "XWK-006",
+      "name": "Studio→WATCH",
+      "direct": [
+        "C-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "note": "Studio only exposes generic WATCH catalogue link; Admin published list supplies exact work+revision entry. Studio direct-to-specific-work bypass is not present."
+    },
+    {
+      "id": "XWK-017",
+      "name": "作品发布与知识资格分离",
+      "direct": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "XWK-011",
+      "name": "Admin→业务对象",
+      "direct": [
+        "C-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "note": "Admin UI has partial selected-work typed ref in Host adapter; queue/taskRef and broader object-context continuity remain incomplete."
+    }
+  ],
+  "subresponsibilities": [
+    {
+      "id": "C04-01",
+      "name": "Studio U4显式提交精确WorkRevision",
+      "status": "CODE_PRESENT",
+      "finding": "StudioWorkbench U4 requires versionConfirmed and savedWork, blocks deliveryPreflight HOLD items, POSTs exact workId+revisionId and checks returned work_id/revision_id/status= submitted. UI explicitly says submission is not Admin approval, G0-G5 or public release."
+    },
+    {
+      "id": "C04-02",
+      "name": "同Project精确修订冻结SubmissionSnapshot",
+      "status": "CODE_PRESENT_PRODUCTION_CHAIN_PARTIAL",
+      "finding": "submitOwnedWork verifies trusted Owner, same Owner ACTIVE Project and exact revision before submitWork; formal path calls persist_private_submission_snapshot. ST-08 DB function binds same Project, requires latest revision, current G5/artifact revision, verified originals and machine_read/retain rights; snapshots immutable content hash and records publication eligibility gaps."
+    },
+    {
+      "id": "C04-03",
+      "name": "Admin待审队列与精确修订接收",
+      "status": "CODE_PRESENT",
+      "finding": "Admin reviewer queue reads /api/governance/gates/pending; formal queue joins exact submission_snapshots.revision_id to studio.work_revisions. Admin route verifies Reviewer role. Work/revision identifiers are preserved."
+    },
+    {
+      "id": "C04-04",
+      "name": "独立Reviewer决定/自审拒绝/退回与重批",
+      "status": "CODE_PRESENT_PRODUCTION_VERIFIED_HISTORICAL",
+      "finding": "Reviewer API verifies reviewer identity; formalDecide calls publication.decide_editorial with exact work+revision. DB function requires frozen snapshot/content hash, prevents creator self-review, rechecks current G5/artifact revision, records rights gaps, appends editorial decision. Batch-09 production evidence records self-review rejection, changes_requested, reapproval cycle and persisted decision IDs."
+    },
+    {
+      "id": "C04-05",
+      "name": "条件性Owner保留决定与Reviewer/Gate分离",
+      "status": "PARTIAL_WITH_LIMITATION",
+      "finding": "OwnerReleaseConfirmation is conditional only when a reserved matter triggers; Batch-09 limitation says no trigger policy currently requires default Owner final sign-off. Independent Reviewer and G5 are distinct from Operator publication. Do not invent a mandatory second human."
+    },
+    {
+      "id": "C04-06",
+      "name": "Operator发布精确已批准修订并重新核验",
+      "status": "CODE_PRESENT_PRODUCTION_VERIFIED_HISTORICAL",
+      "finding": "publishWork formal path calls formalPublish on formal revision; DB publish_exact_revision requires exact frozen snapshot and latest APPROVED decision, non-creator operator, current G5/artifact revision and no display-rights gaps; publication snapshot plus PublishedPointer install is atomic."
+    },
+    {
+      "id": "C04-07",
+      "name": "Admin已发布结果显式进入WATCH",
+      "status": "CODE_PRESENT",
+      "finding": "AdminWorkbench shows entry only in published list and buildWatchHref passes exact work_id/revision_id, from=admin and safe return=/admin. Studio has only generic /watch catalogue link, not direct-to-work bypass."
+    },
+    {
+      "id": "C04-08",
+      "name": "WATCH目标端逐请求PublishedPointer/G5/rights核验",
+      "status": "CODE_PRESENT_PRODUCTION_VERIFIED_PARTIAL",
+      "finding": "/api/works/published calls listWatchEligible; formal Studio rows use STUDIO_REVISION_WATCHABLE_SQL and current pointer/revision/G5/rights; Batch-09 and Batch-20 evidence verify qualifying works visible and withdrawal/revocation not visible. This does not establish every media action or every consumer-purpose combination."
+    },
+    {
+      "id": "C04-09",
+      "name": "下架撤回、WATCH拒绝与重发恢复",
+      "status": "CODE_PRESENT_PRODUCTION_VERIFIED_HISTORICAL",
+      "finding": "formalWithdraw calls publication.withdraw_publication; DB function writes append-only withdrawal and removes only the exact active pointer in one transaction. Batch-09 production evidence records WATCH 404 after withdrawal, idempotent repeated withdrawal and republish restoration."
+    },
+    {
+      "id": "C04-10",
+      "name": "Studio回读Admin退回/审核/发布最终状态",
+      "status": "DESIGN_AND_ENGINEERING_GAP",
+      "finding": "Current StudioWorkbench stores local submitted boolean after submission response and restores submitted from work status. No evidence in the current Studio component of reading editorial decision, Admin rejection/changes_requested, publication snapshot or PublishedPointer status back into the user's Studio project. V1.73 capability crosswalk explicitly identifies this as a capability-level design gap; exact user-visible states, object bindings, API/read-model and return/notification semantics need施工级 design definition."
+    },
+    {
+      "id": "C04-11",
+      "name": "Admin→业务对象TypedRef/队列上下文与返回",
+      "status": "PARTIAL_WITH_FINDINGS",
+      "finding": "Admin Host adapter emits a selected work TypedRef only when adminTaskRef is set from selected Reviewer pending item; it omits taskRef/primary_queue and general object refs. getAllowedActions is intentionally empty. XWK-011 B-line report identifies no unified object handoff/Receipt or persisted queue/filter/selection restoration. This is distinct from C-04 published-result→WATCH link."
+    }
+  ],
+  "production_evidence": {
+    "batch09": {
+      "verdict": "BATCH09_LIMITED_CARD_PASS",
+      "http": "BATCH09_PROD_CHAIN_PASS",
+      "browser": "BATCH09_ADMIN_BROWSER_PASS",
+      "date": "2026-12-23",
+      "commit": "cc533e899988bc07019fe8cdd2e4a3302971bff0",
+      "deployment": "dpl_ABFWsZpA9jVW1r7DKjxyfTTNLwa5",
+      "tests": "201 files, 1632 passed, 2 skipped; typecheck PASS; lint no diagnostics",
+      "verified": "QA creator+reviewer self-review rejected; peer reviewer+operator changes_requested→rejected→approved→publish→WATCH 200→withdraw→WATCH 404→repeat withdrawal idempotency→republish restoration; 3 rights gaps retained."
+    },
+    "same_new_project": {
+      "project_id_prefix": "ca12b00c",
+      "run_id_prefix": "7ce6a081",
+      "work_id_prefix": "667253ab",
+      "submission_snapshot_id_prefix": "98808e50",
+      "g5_audit_id_prefix": "b33fa8e3",
+      "publication_eligible": false,
+      "blocking": "media display/download/adapt/redistribute unknown and knowledge purpose m5-remediation; cannot lawfully publish or consume."
+    },
+    "existing_qualified_work": {
+      "project_id_prefix": "b62fa88e",
+      "work_id_prefix": "b7334ac0",
+      "revision_id_prefix": "98030499",
+      "verified": "Natural language creation through G5/review/publish/WATCH plus Batch-09 changes_requested/resubmit/publish/withdraw/404/republish/200 on same work+revision; historic evidence, not the same newly created Project/Root test chain."
+    },
+    "current_production_inventory": "CAPABILITY_STATUS states only one current production-consumable public Studio work b7334ac0…/98030499…; six other legacy pointers have no current consumer=watch G5 and must not be treated as consumable.",
+    "this_audit_browser": "NOT_RUN",
+    "same_project_root_end_to_end": "NOT_VERIFIED"
+  },
+  "root_cause": {
+    "design": "C04 core Studio→Admin→Publication→WATCH chain, object identity, exact revision, Reviewer/Operator/G5 separation and withdrawal rules are specified. However STD-D06 crosswalk explicitly leaves Studio readback of Admin decision/rejection/published status as a capability-level design gap; missing施工级 definitions include state machine, authoritative read model/API, exact work/revision linkage, rejection/resubmission semantics, user feedback and return/resume behavior. No product-policy choice is inferred.",
+    "engineering": "E3: Studio does not read back Admin editorial decision/rejection/published state. E3: Admin Host adapter passes only selected work ref and generic /admin anchor; queue/taskRef/primary_queue and broader object context are not fully represented (XWK-011).",
+    "data_and_qualification": "New Project Root's WorkRevision is not publication-eligible because the actual source rights for public display and additional actions remain unknown and its G5 purpose is m5-remediation. This is a valid fail-closed qualification/data state, not permission to bypass or auto-fill rights.",
+    "validation": "Batch-09 is a real historical production slice but its card verdict is LIMITED_CARD_PASS; same new Project/Root full Studio→Admin→WATCH is not verified. This audit did not execute a new browser or production action."
+  },
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "browser_live_run": "NOT_RUN_IN_THIS_AUDIT",
+  "production_write": "NONE",
+  "product_code_change": "NONE",
+  "database_or_permission_change": "NONE",
+  "deployment_change": "NONE",
+  "next": "Continue C-05 in B3 V1.73 order. C-04 remains non-passing until the Studio Admin decision/readback design is completed and implemented, Admin→business-object context is closed, and one newly created same Creator/Project/Root/WorkRevision is legally publication-eligible and independently verified through Admin decision, exact PublishedPointer, WATCH consumption, withdrawal refusal and recovery."
+}
