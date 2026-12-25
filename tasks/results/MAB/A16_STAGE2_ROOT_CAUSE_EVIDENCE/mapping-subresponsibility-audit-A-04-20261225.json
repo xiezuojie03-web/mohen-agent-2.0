@@ -1,0 +1,281 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "A-04",
+  "mapping_title": "ProductLevel/Membership/GovernanceGrant/Invite与账户生命周期",
+  "audited_main_head": "f822f49de801379c1d46cdd5a961395355d2ac8b",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "section": "§3.5 A-04; §11.6.4 P5; §11.6.5; §11.7 Personal",
+    "classification": "NEW_ENGINEERING + ADD; H-13/H-14. Keep Account, Principal, ProductLevel, ProjectMembership, GovernanceGrant, PersonalDataGrant, Invite and Session as separate concepts; default deny."
+  },
+  "mapping_relationship": {
+    "direct_count": 6,
+    "context_or_dependency_count": 2,
+    "direct_capability_ids": [
+      "GL-013",
+      "ADM-019",
+      "ADM-020",
+      "ADM-018",
+      "ADM-021",
+      "ADM-030"
+    ],
+    "context_or_dependency_capability_ids": [
+      "ADM-016",
+      "ADM-004"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "wp_trace": "Historical WP-G7-02 covers partial overlapping identity capabilities ADM-018/021/030 and GL-014 (not an A-04 direct edge); it does not close all six A-04 direct capabilities. Exact A-04→WP→subresponsibility→current implementation→production receipt mapping remains incomplete."
+  },
+  "user_journey": {
+    "goal": "A person signs in as an Account, resolves one verified Principal, sees only projects they own or are authorized to discover, requests a specific Project/Platform action with purpose/scope/term, receives Operator verification and Owner decision, obtains a separate Membership and/or GovernanceGrant, accepts an invitation without gaining access before acceptance, can revoke/expire access immediately, and sees the resulting audit. ProductLevel is a separate product entitlement, not a role or project permission. PersonalDataGrant is a separate consent object with its own scope, purpose and activation rules."
+  },
+  "code_facts": [
+    {
+      "path": "apps/web/lib/personal-access.ts",
+      "blob_sha": "68cf07a170b2a02a2bee2ebf3e038261352b1f8b",
+      "fact": "Personal access snapshot correctly reads own requests/memberships/grants under signed Session context and has projectsReadable state. But its project picker query is a bare queryRows SELECT over all studio.projects, with no session token, owner predicate or Membership predicate."
+    },
+    {
+      "path": "apps/web/app/api/personal/access/route.ts",
+      "blob_sha": "8d9cdb301acbf2343f70362d1d8c293fd3dcf0c1",
+      "fact": "Any logged-in user can GET the personal access snapshot; POST supports access request and invite acceptance. It derives Principal from Session for request operations."
+    },
+    {
+      "path": "apps/web/app/api/personal/principal/route.ts",
+      "blob_sha": "317166220e8a17d2881d8101b204cdb3421602d8",
+      "fact": "Principal lookup/creation uses signed Session and controlled ensure_current_principal; client cannot override principal or owner identity."
+    },
+    {
+      "path": "apps/web/lib/admin-access-governance.ts",
+      "blob_sha": "69d654e71795ef93885436f5cdea6a91849554fe",
+      "fact": "Owner-controlled Membership/Grant/Request/Invite services exist. Operator verifies requests; Owner decision functions enforce Owner identity; Grant/Membership issuance and revocation are separate from public.users.roles[]; events are append-only."
+    },
+    {
+      "path": "apps/web/app/api/admin/access-governance/route.ts",
+      "blob_sha": "6554733091dda93908a6226344f96dd581950d22",
+      "fact": "Admin route separates Operator verification from Owner decision, requires expected_version for decide/revoke, supports invite creation/revocation and expiration handling."
+    },
+    {
+      "path": "apps/web/app/admin/AccessGovernance.tsx",
+      "blob_sha": "4bbb12ca157402149b35b4ffb5163ea9d5a04f18",
+      "fact": "Admin UI shows memberships, grants, requests, invites, access events and ownerConfigured status; distinguishes account status from project permissions; invite plaintext is one-time display."
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/route.ts",
+      "blob_sha": "2d57976e3929be70a4979ea8d2e89e18166f2fed",
+      "fact": "PersonalDataGrant POST creates REQUESTED only; owner/principal fields cannot be supplied by client; scope/action/purpose and grantee types are validated."
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/approve/route.ts",
+      "blob_sha": "e3fbfec4a90be319dc744ce317c8c6b4bdc903ab",
+      "fact": "Activation route is deliberately hard-HOLD (503) until Owner signs scope/default-expiry semantics; it does not activate a grant by assumption."
+    },
+    {
+      "path": "apps/web/app/api/studio/projects/route.ts",
+      "blob_sha": "fce4a26173e52de66e541057a7b6666435311e27",
+      "fact": "The normal Studio project list uses signed database Session token and studioAssetStore.listProjects, a contrasting correctly scoped project read path."
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb",
+      "fact": "canAccess returns true for owner_user_id match OR any isOperator=true; it does not consult ProjectMembership or GovernanceGrant."
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "blob_sha": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d",
+      "fact": "guardRoute defaults ownerOnly=false and therefore uses the broad canAccess operator bypass. Comment states named, scoped, auditable Grant is required and not implemented, yet the default path still grants all Operators cross-owner access."
+    },
+    {
+      "path": "supabase/migrations/20261211100000_admin_14_access_governance.sql",
+      "blob_sha": "0a4ab07f33e5a98df4e7402c0b182239c1939979",
+      "fact": "Defines project_memberships, governance_grants, access_requests, invites and access_events with RLS and definer functions. Migration header says local isolated environment only; production must be independently checked."
+    },
+    {
+      "path": "supabase/migrations/20261208120000_personal_01_identity_principal_mapping.sql",
+      "blob_sha": "713fe193bf68f0d8e97a6c0895ff4c3200d716f7",
+      "fact": "Defines Principal/Account mapping and signed-session principal resolution."
+    },
+    {
+      "path": "supabase/migrations/20261208121000_personal_02_grant_and_audit.sql",
+      "blob_sha": "9bdbe3e1852a30eae9b52eb571f066d5355a8eba",
+      "fact": "Defines personal data Grant and append-only audit semantics."
+    },
+    {
+      "path": "supabase/migrations/20261208122000_personal_03_personal_objects.sql",
+      "blob_sha": "726f47421163edf363959e5bc9df0ef78dc84fbc",
+      "fact": "Defines PersonalDataGrant state machine and fail-closed registry semantics."
+    },
+    {
+      "path": "tests/unit/stc04-personal-principal.test.mjs",
+      "blob_sha": "21c522e550f3e33e35a34cae167bd94291f2407d",
+      "fact": "Five unit tests cover signed-session Principal resolution, missing mapping fail-closed, identity mismatch, migration structure/RLS/runtime grants and client Owner override. Test comments state real RLS/GRANT behavior is not proven by this suite."
+    },
+    {
+      "path": "tests/unit/stc04-personal-grant.test.mjs",
+      "blob_sha": "d98eae8b3f1880f69e697a8b389eb313cbf4f3eb",
+      "fact": "Five unit tests cover controlled request creation, error mapping, expected_version revoke, migration structure and deliberate activation HOLD. No current production user journey test."
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md",
+      "blob_sha": "4fb1df3f090d3e60d5a22307b3c84c12f48292a9",
+      "fact": "Historical WP-G7-02 READY_WITH_LIMITATIONS covers partial overlapping GL-014/ADM-018/ADM-021/ADM-030/XWK-014/XWK-016. It explicitly does not close capability-level B3 design review or authorize remediation."
+    }
+  ],
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "accounts": {
+      "total": 11,
+      "active": 5,
+      "disabled": 6,
+      "active_with_verified_principal": 4,
+      "active_without_verified_principal": 1
+    },
+    "principals": {
+      "principals": 4,
+      "principal_accounts": 4,
+      "verified_links": 4,
+      "active_principals": 4
+    },
+    "projects": {
+      "total": 44,
+      "distinct_owner_accounts": 7,
+      "owner_accounts_with_verified_principal": 3,
+      "owner_accounts_without_verified_principal": 4,
+      "projects_owned_by_verified_principal": 40,
+      "projects_owned_by_unmapped_principal": 4
+    },
+    "access_lifecycle": {
+      "project_memberships": 0,
+      "governance_grants": 0,
+      "access_requests": 0,
+      "invites": 0,
+      "access_events": 0
+    },
+    "personal_data_grants": {
+      "requested": 0,
+      "active": 0,
+      "revoked": 0,
+      "events": 0,
+      "grantee_registry": 0,
+      "purpose_registry": 0
+    },
+    "product_level": {
+      "product_level_column_or_field_found": false,
+      "public_users_columns": [
+        "user_id",
+        "email",
+        "username",
+        "password_hash",
+        "roles",
+        "status",
+        "created_at",
+        "updated_at",
+        "session_not_before"
+      ]
+    },
+    "rls_and_privileges": {
+      "identity_and_personal_tables_rls_enabled": true,
+      "identity_runtime_table_privileges": "SELECT only",
+      "personal_runtime_table_privileges": "SELECT only",
+      "identity_and_personal_definer_functions": "EXECUTE granted to mohen_app_runtime; anon/authenticated denied"
+    },
+    "project_privacy": {
+      "studio_projects_rls_enabled": true,
+      "policy": "studio_project_owner: owner_user_id = control.current_app_user_id(), role mohen_app_runtime",
+      "postgres_role_bypassrls": true,
+      "server_connection_role_documented_as_postgres": true,
+      "personal_access_project_picker_query": "SELECT project_id/project_title from studio.projects with no Session token, owner filter or Membership filter",
+      "projects_returned_by_unscoped_query": 44
+    },
+    "migration_ledger": {
+      "missing_versions": [
+        "20261208120000",
+        "20261208121000",
+        "20261208122000",
+        "20261211100000"
+      ],
+      "present_later_versions": [
+        "20261222110000",
+        "20261222130000",
+        "20261222140000",
+        "20261222170000",
+        "20261224120000"
+      ],
+      "interpretation": "Production identity/personal schema objects and functions exist, but the corresponding repository migration versions are absent from the production migration ledger; provenance/reproducibility is not established. Do not replay migrations without reconciliation."
+    }
+  },
+  "findings": [
+    {
+      "id": "A04-F01",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E identity model",
+      "finding": "Principal and PrincipalAccount are implemented and RLS-protected; production has 4 Principals and 4 verified account links. Of 5 active Accounts, 1 has no verified Principal mapping. Of 7 distinct Project Owner accounts, 4 lack verified Principal mappings; 4 of 44 Projects are owned by unmapped Accounts."
+    },
+    {
+      "id": "A04-F02",
+      "status": "CONFIRMED_MISSING",
+      "class": "D/E ProductLevel",
+      "finding": "No ProductLevel column/field was found in the production schema. public.users.roles[] contains global roles and must not be treated as reader/explorer/creator ProductLevel. ProductLevel remains unimplemented."
+    },
+    {
+      "id": "A04-F03",
+      "status": "CONFIRMED_PRODUCTION_EMPTY",
+      "class": "E Membership/Grant lifecycle",
+      "finding": "Production has zero ProjectMembership, GovernanceGrant, AccessRequest, Invite and AccessEvent rows. The Owner/Operator request/verification/decision/invite/revoke services exist in code and DB functions, but no real production lifecycle has been exercised; no active Membership/Grant proves access."
+    },
+    {
+      "id": "A04-F04",
+      "status": "CONFIRMED_SECURITY_BOUNDARY_BYPASS",
+      "class": "E project privacy",
+      "finding": "GET /api/personal/access returns a project picker from a bare queryRows SELECT of all studio.projects. The query supplies no Session token or owner/Membership predicate. Production studio.projects has owner-only RLS, but the documented server DB role postgres has BYPASSRLS=true. The query therefore returns all 44 project IDs/titles to any logged-in user. Unless a public project directory is explicitly authorized, this is a cross-project metadata disclosure and violates the owner/Membership boundary."
+    },
+    {
+      "id": "A04-F05",
+      "status": "CONFIRMED_ENGINEERING_DEFECT",
+      "class": "E resource authorization",
+      "finding": "Current canAccess returns owner match OR global isOperator; guardRoute defaults ownerOnly=false and uses that path. It does not consult Membership or scoped GovernanceGrant. Three active accounts hold operator role, so cross-owner bypass remains exercisable despite production GovernanceGrant and Membership tables both being empty. This contradicts default-deny and the guard's own comment that scoped Grant is required."
+    },
+    {
+      "id": "A04-F06",
+      "status": "CONFIRMED_INTENTIONAL_HOLD",
+      "class": "D/E PersonalDataGrant",
+      "finding": "PersonalDataGrant request/consume/audit tables and functions exist but all production rows and both grantee/purpose registries are zero. create_personal_data_grant requires an enabled purpose and grantee registry entry, so it defaults to denial. Activation API explicitly remains 503 HOLD until Owner signs purpose/scope/default-expiry semantics. This is an intentional safety HOLD, not an authorization to activate."
+    },
+    {
+      "id": "A04-F07",
+      "status": "CONFIRMED_PROVENANCE_GAP",
+      "class": "E schema/migration governance",
+      "finding": "Production identity/personal tables, RLS and definer functions exist, but migration ledger lacks the four repository migration versions 20261208120000/121000/122000 and 20261211100000. The repository migration for H-14 says local-only. Exact production schema provenance is not traceable; do not replay or repair without migration reconciliation."
+    },
+    {
+      "id": "A04-F08",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E account lifecycle",
+      "finding": "Production has 5 active and 6 disabled Accounts; account status/Session invalidation code exists. One active account lacks verified Principal mapping; the specific account and whether it is an intentional system/Owner exception were not identified in this audit."
+    },
+    {
+      "id": "A04-F09",
+      "status": "NOT_VERIFIED",
+      "class": "E5 live journey",
+      "finding": "No current production browser evidence verifies Account→Principal→Project request→Operator verification→Owner decision→Membership/Grant→Invite acceptance→revocation/expiry and audit readback. Current tests are contract/unit checks and explicitly do not establish real production RLS/GRANT behavior."
+    },
+    {
+      "id": "A04-F10",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "V1.73 crosswalk confirms 6 direct capability edges and 2 dependency edges. Historical WP-G7-02 covers only partial overlapping identity capabilities; exact six direct A-04 capability→WP→subresponsibility→current code→production receipt tracing remains incomplete."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS; Mapping not passed.",
+  "restrictions": [
+    "Read-only production SQL and current-main source audit only.",
+    "No Owner decision, Membership/Grant/Invite creation, revocation, PersonalDataGrant activation or expiry action.",
+    "No role, Principal, ACL, RLS, GRANT, schema, migration, production data, code or deployment changes.",
+    "No A-04 Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
