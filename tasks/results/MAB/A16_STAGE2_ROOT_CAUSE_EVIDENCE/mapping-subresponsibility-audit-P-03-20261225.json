@@ -134,7 +134,7 @@
     },
     {
       "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
-      "blob_sha": "BATCH17_CURRENT_FILE",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed",
       "fact": "Production Batch-17 browser probe passed 39/39 for Journey/WATCH Resume, exact checkpoint/source revision, rights revocation, cross-account isolation, CAS/idempotency and return-anchor href. It did not test the full 14-command Journey lifecycle or click the anchor to restore the Journey tab."
     },
     {
