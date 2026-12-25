@@ -1,7 +1,7 @@
 {
   "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
   "audit_date": "2026-12-25",
-  "audited_main_head": "9d3a1240306e76d1d58c03dde80f116986dd962a",
+  "audited_main_head": "41da539b069babf8f043101c134da5ec051974b2",
   "mapping_id": "X-04",
   "mapping_title": "EXP历史空间证据S1—S5（B-02）",
   "authoritative_design": {
@@ -243,19 +243,19 @@
     },
     {
       "path": "supabase/migrations/20261203093956_h1_notifications_spatial_evidence.sql",
-      "blob_sha": "d2c2a0b1a2f6e3d5d4c0e0a5f6d8c2b1"
+      "blob_sha": "9012cbabb3491e89274df5ba88de198808306737"
     },
     {
       "path": "supabase/migrations/20261203104507_h2_spatial_evidence_coverage_scope.sql",
-      "blob_sha": "a5f7d8e3c9b2a1d4e6f0c8b7a3d5e9f1"
+      "blob_sha": "406fe973405be7ced1d90a798f80f0038a6118ac"
     },
     {
       "path": "tests/e2e/stc02-explore-spatial-evidence.spec.ts",
-      "blob_sha": "RETRIEVE_CURRENT_BLOB"
+      "blob_sha": "215e5f219afad8aac0c1694b93fdb26c53b656a6"
     },
     {
       "path": "tests/unit/stc02-spatial-evidence-view.test.ts",
-      "blob_sha": "RETRIEVE_CURRENT_BLOB"
+      "blob_sha": "414ae9a14bd7959567769d92b732e2e0dcf7a463"
     },
     {
       "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-03_历史空间证据S1-S5定点审查报告_20261220_V0.1.md",
