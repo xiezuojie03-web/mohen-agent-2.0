@@ -1,0 +1,174 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "A-01",
+  "mapping_title": "Admin八工作区/四队列导航组织",
+  "audited_main_head": "1314755f657b02f6a502303aa709addc950b5a49",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "section": "§3.5 A-01; §11.6.1—§11.6.13",
+    "classification": "UI_ONLY + REPLACE; only replace the nine-entry navigation organization; preserve business APIs and original sources."
+  },
+  "mapping_relationship": {
+    "direct_count": 9,
+    "context_or_dependency_count": 2,
+    "direct_capability_ids": [
+      "ADM-005",
+      "ADM-009",
+      "ADM-011",
+      "ADM-026",
+      "ADM-029",
+      "ADM-001",
+      "ADM-002",
+      "ADM-003",
+      "ADM-010"
+    ],
+    "context_or_dependency_capability_ids": [
+      "ADM-004",
+      "ADM-022"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "direct_edges": "All nine direct edges are reconfirmed in the V1.73 crosswalk. This establishes capability-to-Mapping relationship only, not capability acceptance or WP implementation.",
+    "wp_trace": "STC-03 Admin workface and the screen-level construction supplement are confirmed design/implementation responsibility. WP-G1G2-02 independently covers selected shared G2 capabilities such as ADM-005, but the complete nine-capability → WP → exact subresponsibility → current implementation/production evidence chain for A-01 has not been completed."
+  },
+  "user_journey": {
+    "goal": "An Admin operator enters one governance work surface, can understand eight distinct responsibility areas, find each task through one of four queues, identify the source object/version, responsible person, blocker, risk and next action, navigate to the original object/record, and execute only actions authorized to the current role without confusing Owner, Reviewer, Operator, professional Gate or Agent decisions."
+  },
+  "code_facts": [
+    {
+      "path": "apps/web/lib/admin-workspaces.ts",
+      "blob_sha": "c211cbb27c9228dec4991d83d45f87d4bd103f7f",
+      "fact": "Defines exactly eight workspaces in fixed order; all nine legacy entries map exactly once. Defines four queue categories, six governance paths, six decision identities and workspace reading-order/state steps."
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "fact": "Renders horizontal eight-workspace navigation, four queue tabs and four expanded queue panels; reads /api/admin/overview for operator sessions and loads the independent Reviewer pending list separately. Workspace modules render declared reading order and status labels."
+    },
+    {
+      "path": "apps/web/lib/admin-overview.ts",
+      "blob_sha": "d0ddf17b2e8a7331a00a34e36adb74e60e47c982",
+      "fact": "Builds real read-only overview from public.users, control.gate_audits, control.gate_candidates, control.invalidation_events, knowledge asset counts, work inventory, projectGovernanceTasks and weekly governance view."
+    },
+    {
+      "path": "apps/web/lib/admin-governance-tasks.ts",
+      "blob_sha": "CURRENT_MAIN_AUDITED",
+      "fact": "Four-queue projection is a read-only UNION over production_runs, studio.delegations, gate_candidates, owner_reviews, hold research_tasks and invalidation_events/failed runs; re-review projections are merged into independent/risk. It counts all source rows but displays only the newest eight per queue. The `studio.delegations` SELECT has no expiry filter and labels expired/unknown as EXPIRED_OR_UNKNOWN."
+    },
+    {
+      "path": "apps/web/app/admin/GovernanceTaskActions.tsx",
+      "blob_sha": "13d5087e5528d2c96d9492f3ae024fbbe244b56f",
+      "fact": "Task actions append to control.governance_actions only; they do not change source-object status. UI explicitly reports RECORDED_NOT_ROUTED when the business effect is not completed. No task-to-original-object detail navigation is implemented in this component."
+    },
+    {
+      "path": "apps/web/app/api/admin/overview/route.ts",
+      "blob_sha": "962403cee69a6fb076912659c95889106dfd4b13",
+      "fact": "GET requires Operator session and returns no-store overview."
+    },
+    {
+      "path": "apps/web/app/api/admin/governance/actions/route.ts",
+      "blob_sha": "5b743beb997aee8a69d5569e4101ff20ecc176e4",
+      "fact": "GET/POST requires Operator or Reviewer; POST validates action kind, source-table allowlist, UUID source ID and reason; delegates identity/source/version/idempotency checks to DB function. Response separates action recorded from effect state."
+    },
+    {
+      "path": "apps/web/app/api/governance/gates/pending/route.ts",
+      "blob_sha": "689014135ec8bfa421d3d209a24007e82b57b9ad",
+      "fact": "The connected pending-work reviewer route is a separate Reviewer publication-review path; it does not itself sign G0-G5 professional Gate decisions."
+    },
+    {
+      "path": "apps/web/app/api/admin/navigation/route.ts",
+      "blob_sha": "8f625a77125f4817ac509dee18117c52d4ca9a2d",
+      "fact": "Returns five global product navigation links under Operator authentication; this is distinct from the nine legacy Admin workspace entries."
+    },
+    {
+      "path": "tests/unit/stc03-admin-workspaces.test.ts",
+      "blob_sha": "17683f63bb3f8fc20a5a81d492f99ba7be848de4",
+      "fact": "Nine unit tests verify workspace order, one-to-one legacy mapping, four queues, one legacy live boolean for independent Reviewer path, six governance paths, six separate identities and truthful HOLD/source metadata. Structural assertions only."
+    },
+    {
+      "path": "tests/e2e/stc03-admin-workspaces.spec.ts",
+      "blob_sha": "1f5e071c8c8e160ebe691cf02c7b34adb701d653",
+      "fact": "Contains five A-01 E2E specifications. At least overview/risk/recent-decision test uses mocked /api/auth/me and /api/admin/overview data. Queue rendering test verifies four panels and only independent Reviewer list is connected. These specs are not executed by current CI."
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87",
+      "fact": "Playwright CI step runs `playwright test --list` only; no browser is launched. Unit tests, typecheck and build run, but they do not establish current Admin production journey."
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+      "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012",
+      "fact": "Screen contract requires task cards and task detail with source object, evidence, role/permissions, object version, history/migration and allowed actions; each task/queue should navigate to corresponding task/object/record details. It also explicitly separates EMPTY/NOT_CONNECTED/ERROR/UNKNOWN."
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2八项共享能力逐项收敛与正式准出报告_20261220_V0.1.md",
+      "blob_sha": "ef5d800bc5f86c237e39831bb4b4a5237a21a4a0",
+      "fact": "WP-G1G2-02 covers selected shared publication capabilities including ADM-005 and has READY_WITH_LIMITATIONS; it does not close all A-01 Admin workface capabilities or live journey."
+    }
+  ],
+  "findings": [
+    {
+      "id": "A01-F01",
+      "status": "CONFIRMED",
+      "class": "E UI implementation",
+      "finding": "Eight workspaces render in the required order; nine legacy Admin entries each map to exactly one workspace. The original global /api/admin/navigation is a separate five-link product navigation and is not the old nine-entry Admin navigation."
+    },
+    {
+      "id": "A01-F02",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E queue projection",
+      "finding": "Four queue panels and tabs exist; read-only projections are built from actual business tables and each source row type is assigned a primary queue. Counts are total source rows, task details show only newest eight per queue; this is a sample display, not full queue pagination."
+    },
+    {
+      "id": "A01-F03",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E actions",
+      "finding": "GovernanceTaskActions records dispatch/observe/receipt/re-review actions in a separate append-only governance action ledger. It does not mutate the source business object; its own text distinguishes RECORDED from ROUTED and RECORDED_NOT_ROUTED. This is an action receipt, not execution of the underlying Owner/Reviewer/Gate/Operator business decision."
+    },
+    {
+      "id": "A01-F04",
+      "status": "CONFIRMED_GAP",
+      "class": "E user navigation",
+      "finding": "The screen-level construction supplement requires a task to navigate into the corresponding task/object/record detail with source evidence, precise version, permissions and history. Current queue cards render metadata and a governance action panel, but no corresponding original-object/detail navigation is present in AdminWorkbench/GovernanceTaskActions. The user can record an action without being taken to the object-owning workface."
+    },
+    {
+      "id": "A01-F05",
+      "status": "CONFIRMED_ENGINEERING_DEFECT",
+      "class": "E projection semantics",
+      "finding": "projectGovernanceTasks selects every studio.delegations row without an expiry predicate, assigns EXPIRED_OR_UNKNOWN when expires_at is not future, but responsibility('agent', status) treats every non-RUNNING status as '委托在有效期内等待执行'. Therefore expired/unknown delegations are included in the Agent queue and rendered with a false active-waiting explanation. This is a source-code-proven projection semantic defect; production row counts were not queried in this audit."
+    },
+    {
+      "id": "A01-F06",
+      "status": "CONFIRMED_BOUNDARY",
+      "class": "D/E responsibility separation",
+      "finding": "The independent queue's additional actionable list is the publication Reviewer pending path (/api/governance/gates/pending); professional G0-G5 decisions remain separate in Gate audit/qualification services. The workspace also lists six decision identities, but the combined queue label '独立审核/专业Gate等待队列' risks implying one decision authority unless each task type and permitted actor remain explicit."
+    },
+    {
+      "id": "A01-F07",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "D/E workspace completion",
+      "finding": "The eight workspace skeletons and their reading-order/status zones exist. Several internal steps remain partial/not_connected (e.g. Works asset references and Finding/quality; Knowledge rights matrix/ImpactAssessment/AssetReview/Archive; quality human handling; unified AuditEvent truth source; platform service probes). Eight visible workspaces do not mean eight complete workflows."
+    },
+    {
+      "id": "A01-F08",
+      "status": "NOT_VERIFIED",
+      "class": "E5 browser/production",
+      "finding": "Current CI only lists Playwright specs; no browser execution. A-01 E2E specs include mocked overview data and no current deployment browser evidence is available in this audit. Historical STC-03 local E2E results are not current-main production proof. No fresh current production operator journey has verified navigation, queue data, object drill-through, action receipt and role rejection."
+    },
+    {
+      "id": "A01-F09",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "V1.73 crosswalk confirms nine direct capability edges and two dependency edges. STC-03 screen-level responsibility and WP-G1G2-02 selected shared capability responsibility are known, but full nine capabilities→WP→exact subresponsibility→current code→production evidence trace is incomplete."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS; Mapping not passed.",
+  "restrictions": [
+    "Read-only audit only; no Admin task dispatch, action-ledger write, Owner decision, Reviewer decision, Gate signing, Operator publish/withdraw, user or permission mutation.",
+    "No code, Schema, migration, RLS, GRANT, production data or deployment changes.",
+    "No A-01 Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
