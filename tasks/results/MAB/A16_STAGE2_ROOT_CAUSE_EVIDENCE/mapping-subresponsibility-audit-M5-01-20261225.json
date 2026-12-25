@@ -1,0 +1,195 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "mapping": "M5-01",
+  "title": "唯一D/L/G→作品发布消费链",
+  "audited_at": "2026-12-25",
+  "source_head": "4b633f81008e218b4a591ff43e44c6c04414d93d",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "user_journey_question": "同一Creator/Project/Root/真实原件/WorkRevision能否经唯一D00—D05、L0—L5、G0—G5、Runner/Registry、不可变作品修订、投稿快照、独立Reviewer、运营发布指针，最终被WATCH按当前consumer/purpose/scope/rights合法消费；撤权、失效、修订变化后是否立即拒绝并可恢复？",
+  "dimensions": [
+    {
+      "id": "M501-01",
+      "name": "D00—D05唯一生产执行链",
+      "result": "PARTIAL_PRODUCTION_VERIFIED",
+      "evidence": "Batch-06生产回执在Project ca12b00c…/RootTask 0b287f41…/Original 84f942a5…上验证动态D00授权、D00/G0、D01/G1、D02/G2独立Gate PASS；Batch-07在同一Run验证D03/G3、D04/G4 PASS；Batch-08在同一Run验证D05/G5 PASS。仅此Run可继承为该对象链的实证，不能把历史Run总量或68条旧RUNNING当作当前成功。"
+    },
+    {
+      "id": "M501-02",
+      "name": "L0—L5证据、解释与资格投影",
+      "result": "PARTIAL_WITH_FINDINGS",
+      "evidence": "Batch-07证明D03 claim revision/evidence link与D04 bounded interpretive finding可回读，缺证/反例保留；但同一Studio Project投影L3.project_candidates=0、L4.project_candidates=0，不能把协议层G3/G4 PASS等同Studio候选资产完整。Batch-08产生world_projection c8e355be…，仍需区分知识层对象与作品修订对象。"
+    },
+    {
+      "id": "M501-03",
+      "name": "G0—G5独立资格及依赖有效性",
+      "result": "PARTIAL_WITH_FINDINGS",
+      "evidence": "同一Run的G0—G5独立审计均PASS/current_valid；另有DirectorPlan与WorkRevision自己的G5资格。当前ensureStudioWorkQualification对DirectorPlan和WorkRevision签发consumer=producer、purpose=data-production/m5-remediation/v1，scope为Project。该资格并非WATCH consumer=watch的公开消费资格。"
+    },
+    {
+      "id": "M501-04",
+      "name": "原件、来源版本、权利及字节绑定",
+      "result": "PARTIAL_WITH_FINDINGS",
+      "evidence": "同一Project/Run/Original有真实上传、STORED_VERIFIED、SHA/byte readback和SourceVersion绑定证据；当前WorkRevision投稿快照仍记录display/download/adapt/redistribute权利unknown，publication_eligible=false。该状态必须失败关闭，不能以machine_read/retain或外部处理授权替代公开展示许可。"
+    },
+    {
+      "id": "M501-05",
+      "name": "不可变Work/WorkRevision/CAS/方案绑定",
+      "result": "PARTIAL_PRODUCTION_VERIFIED",
+      "evidence": "同一Project ca12…下Work 667253ab…绑定新方案2ff83246…及snapshot hash ce71bc…；Revision 15→16→17真实回读，重复操作幂等，陈旧expected_revision_no返回409，恢复历史以新Revision提交。Batch-08生产浏览器证明U2/U3/U4恢复，但旧任务的U0/U1回执限制仍保留。"
+    },
+    {
+      "id": "M501-06",
+      "name": "正式投稿快照与Admin独立Reviewer决策",
+      "result": "SPLIT_EVIDENCE_NOT_SAME_WORK",
+      "evidence": "新项目WorkRevision c2b1a0d4…生成正式SubmissionSnapshot 98808e50…，但publication_eligible=false，未形成同一新作品的Admin决策/发布。Batch-09在另一既有Project/Work b7334ac0…/Revision 98030499…验证自审拒绝、退回重批、批准和发布；不得将其拼接到ca12…项目。"
+    },
+    {
+      "id": "M501-07",
+      "name": "运营正式发布、PublishedPointer与撤回",
+      "result": "SPLIT_EVIDENCE_NOT_SAME_WORK",
+      "evidence": "ST-09数据库函数在同一事务内校验精确Revision、冻结快照、最新APPROVED决策、G5、display rights后写PUBLIC Snapshot和唯一PublishedPointer；withdraw_publication追加撤回记录并同事务删除指针。Batch-09证明另一既有Work的发布/撤回/重发路径，不是新项目667253ab…的发布证明。"
+    },
+    {
+      "id": "M501-08",
+      "name": "WATCH当前资格消费、修订/撤权/恢复",
+      "result": "PARTIAL_WITH_FINDINGS",
+      "evidence": "listWatchEligible逐件读取当前PublishedPointer、精确Revision、撤回、G5资格及display rights，Studio SQL验证公开Snapshot、artifact_revision和当前资格；Batch-13/16/20证明已有合格作品目录及撤权清空/拒绝恢复。但同一新Project/WorkRevision无PublishedPointer且publication_eligible=false，不能证明其WATCH消费。"
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "id": "E-M501-01",
+      "type": "ENGINEERING",
+      "severity": "HIGH",
+      "status": "CONFIRMED",
+      "detail": "正式Studio作品链的G5消费者/用途绑定与WATCH公开消费合同不一致。studio-formal-qualification.ts中的ensureG5Signed为DirectorPlan和WorkRevision写入consumer='producer'、purpose='data-production/m5-remediation/v1'。formal-publication-chain.ts的publish_exact_revision只核G5 PASS/current_valid与artifact_revision，没有要求consumer='watch'及公开消费purpose/scope；publication-watch-sql.mjs中的STUDIO_REVISION_WATCHABLE_SQL又把ga.consumer/ga.purpose原样传回qualification_allows，没有与consumer='watch'的目标上下文比较。B3 §11.8.4明确要求公开消费按consumer=watch、purpose、scope重核。当前ca12作品因display权利unknown仍被阻断，未发现已发生错误公开消费；但一旦display rights转为allowed，当前代码路径存在producer资格被当作WATCH资格接受的风险。"
+    },
+    {
+      "id": "E-M501-02",
+      "type": "ENGINEERING",
+      "severity": "HIGH",
+      "status": "CONFIRMED",
+      "detail": "Formal publish branch在publication.ts中直接调用formalPublish，绕过checkPublishEligibility中的requireIndependentWorkPublicationG5（后者明确要求watch consumer）。这使正式Studio作品链未继承旧发布路径的显式WATCH资格上下文。"
+    },
+    {
+      "id": "E-M501-03",
+      "type": "ENGINEERING",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "detail": "同一新项目投稿快照publication_eligible=false且无Admin决策/PublishedPointer/WATCH消费；Batch-09成功发布证据属于不同既有Project/Work/Revision。历史跨对象证据不可拼接为同一旅程。"
+    }
+  ],
+  "non_defects_and_constraints": [
+    {
+      "id": "M501-ND-01",
+      "type": "DATA_RIGHTS",
+      "detail": "新Project作品display/download/adapt/redistribute权利unknown导致publication_eligible=false，是系统正确的fail-closed结果，不是应绕过的发布工程故障。"
+    },
+    {
+      "id": "M501-ND-02",
+      "type": "PRODUCTION_SCOPE",
+      "detail": "Batch-09既有合格作品发布/撤回通过与新Project作品尚不具公开资格，是不同对象状态；不得要求系统绕过rights或把旧作品结果嫁接到新作品。"
+    },
+    {
+      "id": "M501-ND-03",
+      "type": "DESIGN",
+      "status": "NO_CONFIRMED_MISSING_RULE",
+      "detail": "B3已明确唯一D/L/G、独立资格、精确Revision、权利、独立Reviewer、PublishedPointer及WATCH consumer重核；本轮确认的是当前实现没有完整执行consumer/purpose目标上下文，不据此声称B3缺少该规则。"
+    }
+  ],
+  "capability_and_wp_trace": {
+    "mapping_matrix_status": "PARTIAL_VERIFIED_WITH_HOLD",
+    "capability_edges": "本轮尚未完成M5-01关联308能力逐项与唯一WP施工子责任的完整映射；待读取308能力矩阵及各WP当前施工责任表，不从M5-01宽泛标题反推完整能力集合。",
+    "wp_scope": [
+      "STC-03 M5生产/Gate/作品链",
+      "STC-05 WATCH消费端",
+      "STC-00 DB/Security专业责任",
+      "STC-06仅负责最终集成回归，不接管前序遗漏"
+    ],
+    "dependencies": [
+      "H-01",
+      "H-02",
+      "H-06",
+      "H-09",
+      "R-06",
+      "R-07",
+      "R-08",
+      "R-09",
+      "R-10"
+    ]
+  },
+  "evidence_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§3.8 M5-01; §11.8.4; §13.4/§13.6; §18.6"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+      "blob_sha": "f26d0ad4673eb2704212a6412592785500a5238f"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+      "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_D05_G5_PROD_VERIFY_20261223.json",
+      "blob_sha": "67bf36cc6db3dd1f73b7ff44c830b5d02e76cfb8"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+      "blob_sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH20_INTEGRATION_ACCEPTANCE_MATRIX_20261224.json",
+      "blob_sha": "4214b81936fc4208def076e0ce5976c00e6ebeb1"
+    },
+    {
+      "path": "apps/web/lib/studio-formal-qualification.ts",
+      "blob_sha": "c2b374de0d660ab01913f583cef159fb5879a8b9"
+    },
+    {
+      "path": "apps/web/lib/formal-publication-chain.ts",
+      "blob_sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/lib/work-publish-qualification.ts",
+      "blob_sha": "144fd429667c0b5a119623386b531054d8ba5ea8"
+    },
+    {
+      "path": "apps/web/lib/publication-watch-sql.mjs",
+      "blob_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+    },
+    {
+      "path": "supabase/migrations/20261114180000_mab_m5_st08_submission_snapshot.sql",
+      "blob_sha": "18bb2477bb0290c96b8940bf63455508d1328aea"
+    },
+    {
+      "path": "supabase/migrations/20261114190000_mab_m5_st09_editorial_publish_withdraw.sql",
+      "blob_sha": "713820ed6b845d60d668ac2adc359c397f4ce8df"
+    },
+    {
+      "path": "supabase/migrations/20261210120000_gate_qualification_content_bound_validity.sql",
+      "blob_sha": "eb874dd18f502c758284c3574a9917f3bcd0e7fa"
+    },
+    {
+      "path": "supabase/migrations/20261210160000_gate_long_term_qualification.sql",
+      "blob_sha": "9ca1cd117d082d482149e275c8a4724adffa34ef"
+    }
+  ],
+  "limitations": [
+    "本轮未运行新的生产浏览器、生产数据库写入或Gate签发；继承Batch-06—09、13、16、20既有生产证据原范围。",
+    "未在生产中将ca12…作品rights改为allowed，未尝试发布，不测试或绕过当前资格阻断。",
+    "尚未取得同一新Project/Root/WorkRevision的Admin审核、发布、WATCH消费和撤权恢复完整生产旅程。",
+    "M5-01关联308能力与唯一WP施工子责任尚未逐项核验。"
+  ]
+}
