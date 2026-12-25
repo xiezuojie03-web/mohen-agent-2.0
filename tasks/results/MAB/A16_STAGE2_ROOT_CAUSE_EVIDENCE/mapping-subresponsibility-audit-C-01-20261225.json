@@ -1,0 +1,147 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "mapping": {
+    "id": "C-01",
+    "title": "HOME→EXP",
+    "current_b3_version": "V1.73",
+    "classification": "NEW_ENGINEERING + ADD",
+    "direct_capability_ids": [
+      "HOM-011",
+      "HOM-014",
+      "XWK-001"
+    ],
+    "context_or_dependency_mapping_ids": [
+      "G-02",
+      "G-05",
+      "H-01",
+      "H-02",
+      "X-01",
+      "X-02"
+    ],
+    "design_contract": "B3 §3.7 C-01; §11.3 HOME→EXP handoff; §14 C-01",
+    "owner_boundary": "HOME source adapter belongs to STC-02/WP-G4-03; EXP/G5 target validation is inherited target-side responsibility and is not re-audited as if owned by WP-G4-03."
+  },
+  "audited_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "content_version": "V1.73",
+      "sections": [
+        "§3.7 C-01",
+        "§11.3",
+        "§14 C-01"
+      ]
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+      "blob_sha": "9e697a1523b96c7139424dd74fd525d3dfa906b2"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-02-20261225.json",
+      "blob_sha": "5e38c5e947fd3d8a87bbd86fffd0b5c561feb1fe"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md",
+      "blob_sha": "d3bcffb6f8d4d6d58a34143aee392d5ce0c3a2ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-03_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "936d23ff0320e1669f6e2efdcab383949db9cc35"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "not-captured-in-this-audit-response"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/lib/explore-entry.ts",
+      "blob_sha": "not-captured-in-this-audit-response"
+    },
+    {
+      "path": "tests/e2e/stc02-c01-home-exp-journey.spec.ts",
+      "blob_sha": "0acf9a7ec3576afa0f27031fbf8c3e0bfdf0617a"
+    }
+  ],
+  "subresponsibilities": [
+    {
+      "id": "C01-01",
+      "name": "HOME用户显式发起EXP入口",
+      "status": "DEMO_VERIFIED_LIVE_BLOCKED",
+      "finding": "HOME卡片聚焦与显式进入探索入口存在；但可执行的知识对象卡片只来自Demo fixtures。Live知识卡集合被显式置空，Live PublishedWork独立卡只路由WATCH，不得拿来冒充EXP知识对象。"
+    },
+    {
+      "id": "C01-02",
+      "name": "TypedRef@Revision与来源/证据引用传递",
+      "status": "DEMO_ONLY_LIVE_NOT_CONNECTED",
+      "finding": "exploreHref可将object/objectType/revision/source/evidence/question/topic/focus/phase写入URL；Demo HomeCard具有demo命名空间引用。Live HomeCardViewModel没有被构造，故没有真实HOME Live TypedRef@Revision/sourceRefs/evidenceRefs可交入。"
+    },
+    {
+      "id": "C01-03",
+      "name": "EXP目标端接收与对象/来源/证据重核",
+      "status": "PARTIAL_FAIL_CLOSED",
+      "finding": "ExplorePage解析HOME参数；Live ExploreWorkbench将入口引用标为未核验引用，不绑定为当前焦点、不推导WATCH入口。Live仅在question非空时发起通用只读检索；未发现针对交入objectRef/revision/source/evidence的逐对象权威重核和焦点绑定链。Demo分支通过本地Demo仓库解析对象并对失效/未绑定引用诚实HOLD。"
+    },
+    {
+      "id": "C01-04",
+      "name": "目标端失效、撤权与不替代行为",
+      "status": "DEMO_NEGATIVE_VERIFIED_LIVE_SCOPE_NOT_VERIFIED",
+      "finding": "Demo测试覆盖未绑定来源、对象不可用和跨模式/无命名空间引用拒绝，不静默替换对象；Live代码明确不将未核验URL引用当资格或焦点。当前没有HOME Live对象可用于验证真实撤权/Revision失效路径。"
+    },
+    {
+      "id": "C01-05",
+      "name": "EXP返回HOME原视角/卡片/轨道位置",
+      "status": "DEMO_VERIFIED_LIVE_NOT_VERIFIED",
+      "finding": "HOME/EXP有perspective/card/focus/phase/question返回参数与恢复函数；Demo E2E验证返回原卡片与轨道phase。Live缺少知识卡，无法验证原对象/来源/证据/修订焦点在返回时恢复或失效后安全降级。"
+    },
+    {
+      "id": "C01-06",
+      "name": "唯一ContextEnvelope与跨面上下文承接",
+      "status": "NOT_VERIFIED",
+      "finding": "B3要求复用G-05唯一Envelope；当前HOME→EXP主要由URL参数传递，HomeDiscoveryStage的全局Host context adapter不等同于EXP路由交接Envelope。没有找到同一次Live C-01操作产生/消费G-05 ContextEnvelope的Receipt或生产证据。"
+    },
+    {
+      "id": "C01-07",
+      "name": "WP/能力唯一责任落点",
+      "status": "PARTIAL_TRACE",
+      "finding": "当前308×40矩阵确认HOM-011、HOM-014、XWK-001均直接属于C-01。WP-G4-03明确覆盖XWK-001/HOM-011源端；HOM-014未出现在该WP的能力范围，尚未找到其独立施工子责任/WP精确承接。EXP/G5目标端不应错误塞入WP-G4-03。"
+    }
+  ],
+  "current_evidence": {
+    "home_live_feed": "readHomeDiscoveryFeedAction returns topic summaries/status and separate PublishedWork cards; it does not return Live knowledge HomeCardViewModels. HomeDiscoveryStage explicitly setLiveCards([]).",
+    "published_work": "HOM-010 PublishedWork cards are a separate WorkRef@revision projection and route to WATCH; they are not C-01 knowledge objects.",
+    "demo_e2e": "stc02-c01-home-exp-journey.spec.ts exercises DemoSession only, verifies same Demo object focus, user-confirmed candidate change, branch navigation, return to original card and phase, and zero API/provider requests. Negative tests cover unbound source, missing object and cross-mode reference rejection.",
+    "live_target": "ExplorePage parses from=home and object/source/evidence/revision/question parameters. ExploreWorkbench LIVE renders these only as unverified entry references; it explicitly says URL references are not credentials and does not bind them as current focus before authorization/revision/source recheck.",
+    "wp": "WP-G4-03 READY_WITH_LIMITATIONS / AI review PASS_WITH_LIMITATIONS is historical limited-scope readiness, not C-01 Live acceptance. Its own evidence says C-01/C-02 have Demo source only and Live source cards absent."
+  },
+  "root_cause": {
+    "design": "C-01 core contract exists: explicit user initiation, typed reference/revision, question, source/evidence, focus, return anchor; target reauthorization; stale object rejection; no privilege transfer. The main missing design/ownership detail is the exact C-01-07/HOM-014 WP-level allocation and auditable Live ContextEnvelope handoff/receipt linkage.",
+    "engineering": "E3 integration gap: HOME Live G5 read model currently supplies summaries and PublishedWork only, not eligible knowledge cards with per-card TypedRef@Revision/source/evidence/rights/qualification. Consequently the Live HOME source adapter cannot initiate a valid C-01. EXP target currently keeps incoming Live refs unverified and does not bind/resolve them as focus. Existing Demo source/target behavior does not close this gap.",
+    "validation": "E5: current C-01 E2E is Demo-only; no current production browser journey has exercised same Live knowledge object from HOME through EXP and back."
+  },
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "browser_live_run": "NOT_RUN_IN_THIS_AUDIT; prior Batch-13 production browser evidence verifies HOME rendering/Demo isolation and PublishedWork→WATCH only, not Live HOME→EXP.",
+  "production_write": "NONE",
+  "product_code_change": "NONE",
+  "database_or_permission_change": "NONE",
+  "deployment_change": "NONE",
+  "next": "Continue C-02 per B3 §6.1 after recording C-01; retain C-01 as non-passing until Live per-card knowledge TypedRef/source/evidence projection, target revalidation/focus, same-object return, Envelope/Receipt trace, and WP allocation are independently evidenced."
+}
