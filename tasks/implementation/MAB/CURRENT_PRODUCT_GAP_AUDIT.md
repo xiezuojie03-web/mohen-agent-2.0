@@ -321,7 +321,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **阶段1直接证据摘要（V1.20 §10.6.20）**：真实UI提交原始委托→「确认执行」后，形成项目 `6f1a8b89…`/任务 `b7a1e17d…` 与重复项目 `2b90b9fd…`/任务 `5124f72a…`；两任务均 `done`、`verdict=partial`、各14回执/10事件（`u0_confirmed→research_started→retrieved→research_done→4×research_gap_opened`）、各预算4/16；真实LLM理解 `intent=temporal` 与澄清问题「先从「苏州古城」追起，还是换一个焦点？」持久化；3条外部线索仅 `RESEARCH_LEAD`；证据包 `tasks/results/MAB/A16_STAGE1_EVIDENCE/`。登记E类缺陷：F01澄清问题/理解结论未呈现、F02理解噪声与字段矛盾、F03默认预算16与外发allowed未明示、F04外部线索2/3无关、F05同委托重复项目/任务、F06 U0投影矛盾、F08长等待无进度/重载丢pending；F07为D+E继承的聚合角色身份限制。40/40 Mapping仍0项全量验收通过。
 - **阶段1未运行/未验证/HOLD**：阶段2—6、Studio协同创作、作品交付、公开发布/审核/撤回均NOT_RUN；生产DB/RLS/Grant未直查（对象/回执/事件来自UI触发只读响应）；R-12读屏/真机、member-only低权限身份、1次登录页404精确资源NOT_VERIFIED；C-05、visual_stage/agent G5资格、新项目媒资与知识用途、GL-013/H-10/H-12/H-13、Grant激活与STC-06 Batch-20保持HOLD。
 - **阶段2首轮直接证据摘要（V1.20 §10.6.21）**：真实UI观察发生于第二个重复任务，页面显示10条真实ResearchEvent与U1关口、3条候选（LOC东亚研究图像+2条民事判决）；选定LOC后 `research-read` 仍 `L0—L4` 全零、外发禁用、材料0、原件0、D00—D05未运行、逐项权利与独立G0—G5未接入、「接收原件（D00）」disabled。V1.21生产数据库只读对照纠正了证据范围：最初创建的任务实际有5条候选（3条苏州古城门/Xiangmen现代图像+2条无关民事判决），第二个重复任务才是LOC+2条民事判决；两任务候选不同，但均无合格L0来源。F06 U0投影矛盾在重开项目后稳定复现。阶段2仍判定 `BLOCKED_AT_QUALIFIED_SOURCE`（E类来源相关性 + 继承资格/权利HOLD），未伪造合格材料或绕过Gate。
-- **下一动作（V1.54，已完成S-01—S-04、A-01—A-04及P-01—P-03）**：按B3正式Mapping目录顺序进入W-01及后续Mapping，不存在X-05。同步推进S-01 U1 Live持久化、U2拒绝返回和同一Project/Root U0→U4完整浏览器证据缺口；继续阶段2合格来源阻断根因、阶段3—5用户旅程、308项余190根因裁定、40个WP当前状态重建。当前Mapping首轮子责任核验24/40（G-01—G-07、H-01—H-02、X-01—X-04、S-01—S-04、A-01—A-04、P-01—P-03），最终全量通过0/40。云端可完成的只读工作持续推进，不等待浏览器；A17仅按需定点补证，A18待A16最终准出后再启动。
+- **下一动作（V1.54，已完成S-01—S-04、A-01—A-04、P-01—P-03及W-01）**：按B3正式Mapping目录顺序进入W-02及后续Mapping，不存在X-05。同步推进S-01 U1 Live持久化、U2拒绝返回和同一Project/Root U0→U4完整浏览器证据缺口；继续阶段2合格来源阻断根因、阶段3—5用户旅程、308项余190根因裁定、40个WP当前状态重建。当前Mapping首轮子责任核验25/40（G-01—G-07、H-01—H-02、X-01—X-04、S-01—S-04、A-01—A-04、P-01—P-03、W-01），最终全量通过0/40。云端可完成的只读工作持续推进，不等待浏览器；A17仅按需定点补证，A18待A16最终准出后再启动。
 - **准出**：阶段任务完成度、协作质量、作品质量分别有证据；308项、40个WP、40项Mapping均有独立结论；D/E责任分离；全文回读及main验证完成后，方可宣布A16最终完成。
 
 
@@ -458,3 +458,16 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - P-03证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-03-20261225.json`；报告见V1.54 §10.6.68。20条直接能力边、8条依赖边；WP-G6-02/03/04/05/06/07历史报告需按当前实现重建，全部能力→WP→子责任→生产回执尚未完成。
 - 本轮只读；未读取个人正文、未修改个人数据/偏好/Grant、未创建Copy、未执行导出/删除、未改代码/Schema/RLS/GRANT/部署。P-03未取得Mapping PASS。
 - 下一项按B3正式Mapping目录进入W-01，继续真实用户旅程与对应WP/代码/生产证据纵向核验。
+
+
+## A16当前用户旅程子责任核验进度（W-01）
+
+- 已完成W-01 WATCH作品策展、PublishedPointer与沉浸消费首轮核验；累计25/40项进入首轮子责任审计，最终全量通过0/40。
+- 生产7个PublishedPointer：6个legacy全部被拒，1个Studio PublishedPointer当前G5/rights合格；当前Live目录只有1件作品，4个Beat，无media、无可读出处。详情、章节、精确Revision和G5逐请求重验已有生产证据。
+- Live WatchWorld传入themes=[]，无主题筛选；只有静态EDITOR'S SELECTION标题，没有真实精选分组。Demo使用WATCH_DEMO_THEMES，Live/Demo策展体验不一致。
+- WAT-021正式撤回已由Batch-09生产验证：同一当前Studio pointer发布→WATCH200→撤回→404→幂等重复→重发200；Batch-16另验证来源display权利收紧/恢复。A16已纠正V1.73 crosswalk中WAT-021 NOT_RUN旧结论。
+- WAT-011完整公开依据链、WAT-002/009分类/章节ID、WAT-020 access_view属于A线设计补充；WAT-005复杂媒介D-01 DEFER、D-02语义推荐DEFER。当前页面仅有简单出处文字；媒资正向字节200未验证。
+- WatchSession API/Repository按Owner+精确WorkRevision+DeviceScope、RLS、CAS/幂等；生产13条（2 ACTIVE、11 ENDED），2条legacy unattributed隔离。Batch-17生产39/39覆盖进度/恢复/隔离；MARK_COMPLETE未授权。
+- W-01证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-01-20261225.json`；报告见V1.54 §10.6.69。13条直接能力边、13条依赖边；WP-G3-01/02历史报告需按当前生产证据重建。
+- 本轮只读；未执行发布/撤回、媒资下载、WatchSession写入、用户动作或部署变更。W-01未取得Mapping PASS。
+- 下一项按B3正式Mapping目录进入W-02，继续播放进度、章节位置、Session生命周期与用户真实观看旅程核验。
