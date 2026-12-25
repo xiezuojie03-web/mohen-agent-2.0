@@ -1,0 +1,180 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "mapping": "AUTH-02",
+  "title": "私有Schema/RLS/Migration/API-081安全",
+  "audited_at": "2026-12-25",
+  "source_head": "d80912c2084270136e6bb19b30a506f137f5ff34",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "user_journey_question": "普通用户每次读取/写入私有作品、观看进度、探索会话、个人数据和治理对象时，数据库表级GRANT、RLS策略、运行角色、Owner/Project边界、迁移版本和API字段是否一致；匿名、跨账号、错修订、撤权、历史孤儿和恢复路径是否在DB与HTTP两层都失败关闭？",
+  "findings": [
+    {
+      "id": "AUTH02-01",
+      "user_behavior": "用户的Studio/Publication等业务表不会因RLS未开启而被匿名或非授权角色直接读取",
+      "design": "SECURITY要求逐表RLS、最小表级GRANT、函数EXECUTE ACL、按真实业务主体/动作/范围授权；父表Owner策略不得推定子表继承",
+      "engineering": "历史11张/7张RLS关闭表已由2026-12-22 H-09迁移对齐；CAPABILITY_STATUS当前记录12个业务Schema关闭RLS表=0、迁移账53条。迁移启用7表RLS并按原迁移对齐角色GRANT，撤回PUBLIC/anon/auth/service_role及不需要的Runtime权限；control.consumption_blocks/publication.publication_schedules无允许性策略默认拒绝",
+      "result": "RESOLVED_WITH_PRODUCTION_STATUS_EVIDENCE"
+    },
+    {
+      "id": "AUTH02-02",
+      "user_behavior": "用户只能读取/写入本人精确WorkRevision的WATCH观看进度",
+      "design": "API-081要求Owner+精确Revision+device_scope；目标端逐请求listWatchEligible；Runtime无DELETE；匿名/跨用户/错误修订拒绝",
+      "engineering": "2026-12-22迁移重建public.watch_sessions，新增owner_user_id/revision_id/device_scope/CAS/idempotency字段；RLS有两条本人策略，Runtime仅SELECT/INSERT/UPDATE，无DELETE，anon/authenticated/service_role/PUBLIC零权限；Watch API使用新结构并逐请求核当前资格。Batch-17生产浏览器验证同人同版保存/恢复、跨账号隔离、并发CAS、幂等、END_SESSION和显式继续新ACTIVE",
+      "result": "RESOLVED_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "AUTH02-03",
+      "user_behavior": "旧WatchSession不能被错误归属给当前用户或作品",
+      "design": "无Owner/Revision历史行不得猜测归属；必须隔离保留审计，不能回填或复活",
+      "engineering": "迁移20261222150000将原public.watch_sessions两条历史行隔离到watch_sessions_legacy_unattributed，标记LEGACY_UNATTRIBUTED；不猜归属、不迁移为有效进度、不回填。Batch-17与CAPABILITY_STATUS记录隔离表保留2行、当前有效表按本人精确修订作用域",
+      "result": "RESOLVED_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "AUTH02-04",
+      "user_behavior": "API-081读写字段与真实生产Schema一致",
+      "design": "API、Repository、Schema/Migration必须同一字段合同；不存在字段时不得靠历史代码或Demo声称成功",
+      "engineering": "旧代码引用owner_user_id/revision_id但旧表只有work_id/playhead/updated_at的Schema mismatch已由20261222150000迁移重建修复；当前Watch API/Repository读写新字段，Batch-17生产保存/读取/恢复证明字段一致",
+      "result": "RESOLVED_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "AUTH02-05",
+      "user_behavior": "EXP私有会话只允许Owner读取/修改，异主不得通过API读到intent/origin",
+      "design": "explore_sessions须Owner-only、RLS与GRANT共同保护；无具名Operator Grant时默认拒绝",
+      "engineering": "当前public.explore_sessions RLS仍启用但无policy；CAPABILITY_STATUS仍将H-10标为HOLD，并记录部署DB角色未读取。CAPABILITY_STATUS历史状态同时记录anon/authenticated表级CRUD GRANT；无RLS policy时普通非BYPASS角色按RLS默认拒绝，但表级授权与实际部署角色未形成完整最小权限证据。API POST只从Session写owner_user_id，GET/PATCH通过isOwnedBy严格核本人；Batch-15/19生产HTTP/浏览器跨账号所有会话端点均403、匿名401",
+      "result": "PARTIAL_WITH_HOLD"
+    },
+    {
+      "id": "AUTH02-06",
+      "user_behavior": "explore_sessions创建、读取、修改、归档的DB角色与Owner策略一致",
+      "design": "RLS/Policy/GRANT和API Owner检查必须双层一致；不能仅靠应用层守卫替代数据库隔离",
+      "engineering": "explore_sessions初始迁移仅CREATE TABLE+ENABLE RLS；管理迁移仅加title/archived，没有创建RLS policy。当前API用getSession+isOwnedBy查询Owner后再读写；生产Batch-15/19证明HTTP拒绝，但没有生产PG角色矩阵证明匿名/authenticated/service_role/mohen_app_runtime在直接SQL下的有效权限",
+      "result": "HOLD_DATABASE_ROLE_MATRIX_MISSING"
+    },
+    {
+      "id": "AUTH02-07",
+      "user_behavior": "Personal/Identity私有数据由DB角色和RLS限制，不靠前端隐藏",
+      "design": "Personal Principal/Grant/Save/Note/Resume等对象必须逐表RLS、可信Session和最小Runtime权限；Grant默认DENY",
+      "engineering": "Identity/Personal迁移创建Principal、Grant、personal objects和P-03表；WP-G7-02生产只读快照记录19张Identity/Personal表RLS enabled且各有1条策略；Personal Grant生产只读证据显示Runtime对Grant/Event仅SELECT，Purpose/Grantee注册表及anon/auth/service_role零权限；但没有激活Grant生产样本，授权消费链仍HOLD",
+      "result": "PARTIAL_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "AUTH02-08",
+      "user_behavior": "所有生产迁移可追溯，危险变更先备份、验证、隔离和回滚",
+      "design": "Schema变更须有版本账、迁移前备份、隔离库演练、生产迁移后角色/数据/HTTP回读；历史记录不可丢失或猜测恢复",
+      "engineering": "H-09 migration ledger 53条；WatchSession迁移账57条；CAPABILITY_STATUS记录多轮PRE_RLS/PRE_WATCH备份与逐表哈希回读，Watch旧行隔离；本轮未重新执行备份/迁移或生产写操作",
+      "result": "PARTIAL_WITH_PRODUCTION_TRACE"
+    },
+    {
+      "id": "AUTH02-09",
+      "user_behavior": "生产部署使用的DB角色与本地/迁移预期一致",
+      "design": "生产必须核实实际连接角色、BYPASSRLS、schema USAGE、table GRANT、function EXECUTE ACL；不能用本地PG角色矩阵代替生产",
+      "engineering": "H-09迁移对齐和Watch生产回执证明若干角色/表权限；但H-10明确记录explore_sessions部署DB角色未读取。故AUTH-02不能因其他表RLS关闭已修复而整体PASS",
+      "result": "HOLD"
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "E-AUTH02-01",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "severity": "HIGH",
+      "detail": "public.explore_sessions仍RLS enabled但无policy，历史状态记录anon/authenticated有表级CRUD GRANT；API层Owner-only检查与Batch15/19跨Owner拒绝已通过，但部署DB角色/BYPASSRLS/schema/table/function权限矩阵未读取，未形成数据库双层最小权限闭环。"
+    },
+    {
+      "id": "E-AUTH02-02",
+      "type": "ENGINEERING",
+      "status": "RESOLVED",
+      "severity": "INFO",
+      "detail": "原H-09 RLS关闭表问题已由20261222100000迁移对齐；当前CAPABILITY_STATUS记录业务Schema RLS off=0，不再登记为当前缺陷。"
+    },
+    {
+      "id": "E-AUTH02-03",
+      "type": "ENGINEERING",
+      "status": "RESOLVED",
+      "severity": "INFO",
+      "detail": "原watch_sessions Schema/API-081字段不一致、0策略及2条无归属历史行已由20261222150000迁移解决；两条历史行隔离，当前表有两条本人策略和Runtime最小权限。"
+    },
+    {
+      "id": "D-AUTH02-01",
+      "type": "DESIGN",
+      "status": "NO_CONFIRMED_MISSING_RULE",
+      "detail": "SECURITY/PERSISTENCE/API合同已明确RLS/GRANT/Owner/历史行隔离与逐请求资格规则；本轮没有确认设计规则缺失，剩余HOLD是explore_sessions数据库角色/策略和生产证据未闭合。"
+    }
+  ],
+  "responsibility": {
+    "owner": "STC-00 Security/DB/Persistence；STC-02 EXP owns explore_sessions business semantics；STC-05 owns watch_sessions behavior; STC-06 only verifies integration",
+    "dependencies": [
+      "H-02",
+      "H-04",
+      "H-09",
+      "H-10"
+    ],
+    "note": "AUTH-02不能把已修复的H-09/H-04历史问题重新登记为当前缺陷，也不能将EXP H-10数据库策略HOLD转嫁给WATCH。308能力到唯一WP施工子责任仍待逐项核验。"
+  },
+  "evidence_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "AUTH-02; §11.8; §11.4; SECURITY/PERSISTENCE"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "d1c6c81657dd66f1cd4a9e7ed68dcb83407dec7b",
+      "locator": "H-04/H-09/H-10; current production constraints"
+    },
+    {
+      "path": "supabase/migrations/20261222100000_stc06_h09_rls_remaining7_align.sql",
+      "blob_sha": "f31daabf9b9cb4fe811aebcf82b7d4bb54ea2a14"
+    },
+    {
+      "path": "supabase/migrations/20261222150000_stc06_watch_sessions_owner_revision.sql",
+      "blob_sha": "ff7fd47c1e61fd21c68ae2a0b9d30f8a62445a77"
+    },
+    {
+      "path": "supabase/migrations/20261222180000_stc06_watch_session_end_state.sql",
+      "blob_sha": "b10641f852309af358af10b21d8ab38713847ea2"
+    },
+    {
+      "path": "supabase/migrations/202610281000_explore_sessions.sql",
+      "blob_sha": "b7bfe557f9a9fb7b8e62d8cf9d85bd1adc1bad7a"
+    },
+    {
+      "path": "supabase/migrations/202610291500_explore_session_manage.sql",
+      "blob_sha": "e0c1ef5c658f9a8f40c82b7e872c004edbb3a98f"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "blob_sha": "0bfcfc8260220c49145497a096be8fc6684538b6"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_GRANT_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "aace2740233e6e72a1f83ddf424045e507ef3b71"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md",
+      "blob_sha": "4fb1df3f090d3e60d5a22307b3c84c12f48292a9"
+    }
+  ],
+  "limitations": [
+    "本轮未运行生产PG直接角色/GRANT/BYPASSRLS查询；H-10仍以CAPABILITY_STATUS为当前权威限制。",
+    "Batch-15/19证明EXP会话HTTP Owner守卫，不证明数据库角色直连策略完整。",
+    "H-09/H-04修复依据当前CAPABILITY_STATUS和既有生产回执继承；本轮未重新执行生产迁移或角色写操作。",
+    "308能力到唯一WP施工子责任逐项映射未完成。"
+  ]
+}
