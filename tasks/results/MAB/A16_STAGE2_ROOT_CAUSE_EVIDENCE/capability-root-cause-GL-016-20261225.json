@@ -1,0 +1,208 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-016",
+  "capability_name": "全局回退与返回锚点",
+  "audited_at": "2026-12-25",
+  "source_head": "0e38ff8dc31e52055b5ff10721d684b925300130",
+  "verdict": "PARTIAL_ENGINEERING_IMPLEMENTATION_GENERIC_LIVE_RETURNANCHOR_NOT_CONNECTED_AND_STRUCTURED_DEMO_RETURN_DROPS_STATE",
+  "root_cause_type": "ENGINEERING_GAP_CROSSFACE_RETURNANCHOR_NOT_CONNECTED_PLUS_HOST_RESTORE_OMITS_STRUCTURED_FIELDS",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_ENGINEERING_FINDINGS",
+  "user_behavior": "用户从一个工作面进入另一个工作面后，应能安全返回原工作面、原对象及精确Revision，并恢复原视角、焦点/卡片、章节/时间位置、轨道位置及必要面板状态；失效/撤权/修订变化时应回到安全入口并明确原因，不得静默切换对象或恢复旧权限。ReturnAnchor只承担导航与体验恢复，不授予身份、权限或资格。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT_FOR_RETURNANCHOR_V1",
+    "current_b3": "B3 V1.73 §6.1 G-05; §13.1 ReturnAnchorV1; §11.3 HOME restoration; §11.9 cross-workface contracts",
+    "direct_mapping_edges": [
+      "G-05"
+    ],
+    "context_edges": [
+      "G-04",
+      "C-01",
+      "C-03",
+      "C-07",
+      "C-08"
+    ],
+    "return_anchor_fields": [
+      "surface",
+      "path",
+      "viewKey",
+      "cardId",
+      "cursor",
+      "scrollOffset",
+      "selectedRef (TypedRef@Revision)",
+      "panelState"
+    ],
+    "required_behavior": [
+      "same-origin safe path",
+      "restore original surface/view/object/revision and user position",
+      "target-side reauthentication and current Revision/rights/qualification check",
+      "invalid/expired/revoked references fall back to safe entry with explanation",
+      "URL/ReturnAnchor never acts as authorization"
+    ],
+    "design_gap_found": false,
+    "interpretation": "B3 ReturnAnchorV1 fields, HOME-specific focus/perspective/trackPhase restoration and cross-workface reauthorization/failure rules are sufficiently defined. The primary confirmed gap is incomplete Live engineering connection and incomplete generic Host restoration. A-04/G-05 cross-cutting responsibility does not resolve into one unique WP for this capability."
+  },
+  "mapping": {
+    "mapping_id": "G-05",
+    "mapping_title": "ContextEnvelope、Receipt与Checkpoint",
+    "relationship_status": "CURRENT_V173_DIRECT_EDGE_RECONFIRMED",
+    "direct_capability_ids": [
+      "GL-003",
+      "GL-016",
+      "GL-017",
+      "EXP-027",
+      "MOH-007",
+      "MOH-006",
+      "MOH-009",
+      "MOH-011",
+      "MOH-012",
+      "MOH-014",
+      "MOH-015",
+      "MOH-017",
+      "MOH-018",
+      "MOH-020",
+      "XWK-019",
+      "XWK-013"
+    ],
+    "unique_wp": "NOT_IDENTIFIED",
+    "wp_assignment_status": "CROSS_CUTTING_RESPONSIBILITY_NOT_RECONCILED_TO_UNIQUE_WP",
+    "subresponsibility": "G05-SR09 ReturnAnchor exact origin surface/object/revision/view and restoration; dependencies G05-SR02/SR03/SR04 Live Envelope source, server validation and target-side reauthorization.",
+    "wp_candidates": [
+      "WP-G4-04",
+      "WP-G5-04",
+      "WP-G5-05",
+      "WP-G1-03",
+      "WP-G1-04",
+      "WP-G6-04",
+      "WP-G7-02/03"
+    ],
+    "evidence": "mapping-subresponsibility-audit-G-05-20261225.json states G-05 is cross-cutting, no single WP can accept the whole Mapping, and SR09 is DEMO_ONLY_LIVE_NOT_CONNECTED in the mapping audit's snapshot. Its candidate WP list spans host, crossface handoff, Studio task, Personal Resume and security work. No one WP can be truthfully assigned as GL-016's unique complete owner."
+  },
+  "engineering_evidence": {
+    "type": "apps/web/app/lib/mohen/types.ts defines ReturnAnchorV1 with surface/path/viewKey/cardId/cursor/scrollOffset/selectedRef/panelState.",
+    "host": "apps/web/app/lib/mohen/host-context.tsx requestHandoff immediately returns in Live mode; only Demo mode creates ContextEnvelopeV1. returnToOrigin only calls router.push(anchor.path), ignoring structured viewKey/cardId/cursor/scrollOffset/selectedRef/panelState. HomeDiscoveryStage.getReturnAnchor currently supplies path='/' plus viewKey/cardId as separate fields, so generic Host return drops those fields rather than restoring the exact origin.",
+    "home": "HOME page and HomeDiscoveryStage parse perspective/card/focus/phase and can restore those URL fields. Batch-18 browser evidence confirms a production route round-trip for a Demo HOME/EXP fixture; it is not proof of a real Live knowledge object return.",
+    "explore": "apps/web/lib/explore-entry.ts validates same-origin safe return paths and restores WATCH exact path or HOME perspective/card/phase query. This is a route-specific return implementation, not the general six-surface ReturnAnchor/ContextEnvelope chain.",
+    "watch": "apps/web/lib/watch-entry.ts rejects external/protocol-relative/control-character/oversized return paths. apps/web/lib/watch-explore-handoff.ts binds WATCH return_anchor to exact WorkRevision/chapter and server verification; invalid/non-WATCH paths rejected.",
+    "live_exception": "WATCH→EXP→WATCH has a genuine Live route-specific implementation via explore_sessions origin_snapshot, owner-only verification and /return revalidation. Batch-19 production evidence verifies real authenticated user click, exact WorkRevision/chapter return, identity/ownership checks and malicious-anchor rejection. This narrow path supersedes the older blanket 'no Live ReturnAnchor' statement for WATCH→EXP only.",
+    "missing_crossface": "Generic Live ContextEnvelope/ReturnAnchor remains absent: host-context.requestHandoff is Demo-only; no common Live source builder/target receiver exists across six adapters. HOME Live feed currently empty; EXP→WATCH Live source path remains disabled/DEMO-only; EXP→Studio Live C-08 not connected; HOME→Studio C-07 held by GL-013 ProductLevel authority; Personal Resume source/return integration remains not connected. One WATCH→EXP path does not establish all-six-surface continuity.",
+    "result": "Partial implementation: safe route-specific URL anchors and exact Live WATCH→EXP return are verified; generic Live ReturnAnchor/ContextEnvelope across six workfaces is not connected; generic Host return loses structured anchor fields."
+  },
+  "production_evidence": {
+    "batch19": {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a",
+      "result": "Production browser and API/PG evidence verifies real WATCH chapter 3 → EXP origin verification → server /return → exact same WorkRevision/chapter 3; malicious host/protocol-relative/wrong-path return anchors rejected without insert; peer ownership denied; archive/revision drift fail closed."
+    },
+    "batch18": {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159",
+      "result": "Production browser restores HOME perspective/card/phase through the C-01 route using Demo fixture; do not treat this as Live real knowledge object evidence. It also exercises Demo EXP↔WATCH return chain."
+    },
+    "remaining": "No production evidence of one Live ContextEnvelope/ReturnAnchor round-trip across all six surfaces, or Live HOME→EXP, EXP→WATCH, EXP→Studio, HOME→Studio, WATCH↔Personal and Personal Resume restoration as one generic contract."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_RETURNANCHOR_SCHEMA_OR_SEMANTIC_DESIGN_GAP; B3 defines fields and safety/restore requirements.",
+    "engineering": "CONFIRMED_PARTIAL_ENGINEERING_IMPLEMENTATION: Live generic Envelope/handoff absent; Host returnToOrigin ignores structured anchor fields; only WATCH→EXP has production-verified route-specific return.",
+    "data": "G-05 ReturnAnchor is not a permission-bearing database entity; WATCH→EXP persists origin_snapshot in existing explore_sessions. Generic Live Envelope/anchor persistence across surfaces is absent/not connected.",
+    "permission": "WATCH→EXP server verifies owner and current exact publication/revision before return; other cross-workface destinations still need their own current-session/Owner/Membership/Grant/rights/qualification checks. URL/anchor is never authorization.",
+    "test": "Unit tests cover safe path validation and WATCH handoff anchor validation; Batch-19 production browser proves one real Live path; Batch-18 HOME restoration is Demo fixture. Generic six-surface and structured Host restore not proven.",
+    "responsibility": "G-05 is cross-cutting and the current mapping audit lists multiple WP candidates; no unique WP/subresponsibility owner for all GL-016 is established."
+  },
+  "findings": [
+    {
+      "id": "GL016-F01",
+      "type": "CONFIRMED_ENGINEERING_NOT_CONNECTED",
+      "detail": "Live Host requestHandoff returns immediately when not Demo; no generic Live ContextEnvelope/ReturnAnchor builder and target receiver across six workfaces."
+    },
+    {
+      "id": "GL016-F02",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "Generic returnToOrigin uses only anchor.path and drops separate viewKey/cardId/cursor/scrollOffset/selectedRef/panelState. Home adapter supplies path='/' with viewKey/cardId separately, so this generic return cannot restore the exact origin state."
+    },
+    {
+      "id": "GL016-F03",
+      "type": "PRODUCTION_VERIFIED_NARROW_SUCCESS",
+      "detail": "WATCH→EXP→WATCH is implemented and production verified for exact WorkRevision/chapter with server revalidation; this is a narrow exception and must not be generalized to other workfaces."
+    },
+    {
+      "id": "GL016-F04",
+      "type": "PRODUCTION_EVIDENCE_GAP",
+      "detail": "No same user/object lineage production proof exists for a generic six-workface ReturnAnchor/ContextEnvelope journey; HOME→EXP production return evidence uses Demo fixture."
+    },
+    {
+      "id": "GL016-F05",
+      "type": "WP_TRACEABILITY_GAP",
+      "detail": "G-05 subresponsibilities are distributed across multiple WPs; no unique WP is proven for GL-016 complete ownership."
+    }
+  ],
+  "limitations": [
+    "本轮只读当前main、B3 V1.73、G-05子责任证据、Batch-18/19生产回执和当前代码/单测；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据。",
+    "Batch-18 HOME回返证据为Demo fixture，不计Live知识对象成功。",
+    "Batch-19真实Live返回只覆盖WATCH→EXP→WATCH，不代表全局ReturnAnchor跨六工作面通过。",
+    "本轮未运行新浏览器测试；已有Batch-19生产证据可复用的范围仅限其精确路径/对象/版本/章节。",
+    "G-05为cross-cutting，未伪造唯一WP；责任映射缺口保留。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§6.1 G-05; §13.1 ReturnAnchorV1; §11.3 HOME restore; §11.9 cross-workface contracts"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "GL-016 direct edge G-05; context/dependency G-04"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+      "blob_sha": "528e87076c05ea2891629acecdcbcb46aed2a05e",
+      "locator": "G05-SR09; G05-SR02/SR03/SR04; wp_traceability; G05-F07/F08"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/types.ts",
+      "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3",
+      "locator": "ReturnAnchorV1 type"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa",
+      "locator": "requestHandoff Demo-only; returnToOrigin path-only"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+      "locator": "getReturnAnchor; HOME route return fields"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378",
+      "locator": "safeReturnAnchor; parseWatchEntry; buildWatchHref"
+    },
+    {
+      "path": "apps/web/lib/explore-entry.ts",
+      "blob_sha": "62dc41079ca9a3a28e068590a98fa174f8839060",
+      "locator": "safeExploreReturnAnchor; resolveExploreReturnHref"
+    },
+    {
+      "path": "apps/web/lib/watch-explore-handoff.ts",
+      "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb",
+      "locator": "safeWatchHandoffReturnAnchor; exact work/revision/chapter handoff"
+    },
+    {
+      "path": "tests/unit/stc06-b19-watch-handoff-personal-gates.test.ts",
+      "blob_sha": "77c6457073e45f8680210203118cb63edef8caf9",
+      "locator": "ReturnAnchor validation; exact return receipt"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a",
+      "locator": "real WATCH→EXP→WATCH exact WorkRevision/chapter and malicious-anchor rejection"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159",
+      "locator": "HOME Demo perspective/card/phase restoration only"
+    }
+  ]
+}
