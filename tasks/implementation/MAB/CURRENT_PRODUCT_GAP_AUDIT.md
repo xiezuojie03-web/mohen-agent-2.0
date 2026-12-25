@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.51
+状态版本：V1.52
 更新日期：2026-12-25（UTC+8）
 审计性质：A01—A15综合审计成果继承；A16已按Owner批准的方案C重构方法，真实用户端到端创作任务为唯一主要审计主线；阶段0已真实准出（PASS），阶段1审计执行已准出（PASS_WITH_FINDINGS，产品侧PARTIAL_WITH_HIGH_E_DEFECTS）；阶段2首轮真实UI观察为BLOCKED；已完成来源相关性、Provider Registry、获取适配器、Studio手动原件登记闭环、D00/Y01—Y08代码核查；完成B3 V1.73与40项Mapping/308能力关系证据基线核查、19项变化Mapping责任语义复核、54项历史受影响能力V1.73关系重追溯（54/54，82条直接/跨域安全直接关系、27条上下文/依赖关系），以及另外21项未变化Mapping当前事实复核（21/21，13项旧工程事实已过时或部分更新）；步骤4已完成308项全量V1.73定位扫描（308/308），发现历史稳定条款交叉索引漏掉HIST，V1.42后新增IDENTITY与HOME-NEARBY两个稳定条款；当前开始逐项建立308×40双向关系矩阵。另纠正V1.26对生产D00授权范围的过度结论：2026-12-23存在一次真实生产D00—D02/G0—G2动态授权Run，当前Authority/Gate Reader readiness 200；该次动态授权已消费，DB动态授权无未消费有效记录；静态审批键存在但未读取，整体当前审批状态NOT_VERIFIED；Cloud Executor启用状态也NOT_VERIFIED，环境绑定仍HOLD。生产DB 154张应用表RLS均开启、40张无policy，实际部署连接身份未核。两个A16项目仍无D00数据链。本状态入口不属于STC-06施工Batch，不改变STC-06断点。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,11 +8,11 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.51](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.51.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.52](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.52.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.51是A01—A15及A16事实、证据、责任分类和遗留事项的唯一持续更新入口。V1.40—V1.50保留为历史版本。已完成308项B3 V1.73定位首轮重建（198项有稳定ID锚点、2项有精确章节定位、108项待重建）、40个WP卡面状态重建（8整卡准出、32限制性整卡准出）、身份治理/唯一Host/ADM-008、DLG-001—009、KNO-001—026、STD-C01—C14、WAT-001—021及PER-008—016等共91项既有唯一ID裁定；新增GAT/STD-D/ADM三组18个新唯一ID并补充复核3个既有ID，累计109/308，并取得当前Supabase生产只读快照；阶段1新增MOH-010、STD-006、STD-B01—B06、STD-R03共9项独立根因裁定，累计118/308、余190项；40项Mapping当前0/40全量通过，其关系与验收复核仍未完成。V1.0保留为A16首次有限方法校准的历史版本；V0.9保留为首轮结构交叉核验历史版本；V0.7及更早版本保留为历史事实/规则/定位来源，不再作为并列当前有效成果。历史过程研究V1.1是A16正式输入，不重复启动全量历史研究。
+V1.52是A01—A15及A16事实、证据、责任分类和遗留事项的唯一持续更新入口。V1.40—V1.51保留为历史版本。已完成308项B3 V1.73定位首轮重建（198项有稳定ID锚点、2项有精确章节定位、108项待重建）、40个WP卡面状态重建（8整卡准出、32限制性整卡准出）、身份治理/唯一Host/ADM-008、DLG-001—009、KNO-001—026、STD-C01—C14、WAT-001—021及PER-008—016等共91项既有唯一ID裁定；新增GAT/STD-D/ADM三组18个新唯一ID并补充复核3个既有ID，累计109/308，并取得当前Supabase生产只读快照；阶段1新增MOH-010、STD-006、STD-B01—B06、STD-R03共9项独立根因裁定，累计118/308、余190项；40项Mapping当前0/40全量通过，其关系与验收复核仍未完成。V1.0保留为A16首次有限方法校准的历史版本；V0.9保留为首轮结构交叉核验历史版本；V0.7及更早版本保留为历史事实/规则/定位来源，不再作为并列当前有效成果。历史过程研究V1.1是A16正式输入，不重复启动全量历史研究。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -209,6 +209,26 @@ V1.51是A01—A15及A16事实、证据、责任分类和遗留事项的唯一持
 - 相关WP：WP-G5-01承接EXP-001/009及EXP-031消费部分；WP-G5-02承接EXP-020/021/022/023/032；WP-G5-04/05参与EXP-031跨面失效。EXP-024无可核实WP。
 - 下一项：按B3 §6.1继续X-03；同时保留X-01/X-02间EXP-009错位、EXP-024无依据边及EXP-031横切责任，在最终308×40矩阵复核中统一校准。
 - 本轮未修改Explore代码、数据库、RLS/GRANT、生产数据或部署。
+
+## A16当前Mapping子责任核验进度（V1.52）
+
+- 已完成G-01至G-07、H-01、H-02、X-01、X-02、X-03共十二项Mapping施工子责任拆分与当前证据核验（12/40进入子责任审计，0/40最终全量通过）。
+- G-01：RootLayout静态装配存在；六工作面浏览器证据与WP子责任承接仍NOT_VERIFIED，见V1.41 §10.6.45。
+- G-02：G5摘要/topic隔离及PublishedWork独立最小投影静态存在；Live知识卡逐卡身份/Revision/来源/证据/权利/资格链未接通，见V1.42 §10.6.46。
+- G-03：导航、AccountStatus、条件邀请码、登出反馈及平板CSS静态存在；GL-015与G-03直接边存在语义错配候选，P-02更可能是直接责任方，见V1.43 §10.6.47。
+- G-04：Live M5任务接线已由2026-12-23生产浏览器及只读API证据确认；六工作面Host唯一性与Studio确认/拒绝路径已验证。EXP-019布局偏好未持久化、MOH-016 Live提示未接通，见V1.44 §10.6.48。
+- G-05：Studio M5 TaskReceipt/Checkpoint局部生产验证成立；Live ContextEnvelope、Agent Context Projection和跨面Handoff未接通；ContextEnvelope类型缺rightsRefs/qualificationRefs，用户PAUSE/STOP/CANCEL缺少Host动作；异主Events 403响应缓存头有缺口，见V1.45 §10.6.49。
+- G-06：13项颜色Token与基础focus-visible/ReducedMotion静态基线及单测存在；通用共享Input/Loading/Error原语不完整；GL-018字体放大为A线设计准入、不授权代码；H-16真实键盘/读屏/触控/多视口验证仍NOT_RUN，见V1.46 §10.6.50。
+- G-07：Search错误/空态/降级、作品精确Revision链接、通知本人隔离与已读链有生产或H2真实测试证据；GL-005知识结果仍HOLD，通知真实cursor roundtrip仍NOT_VERIFIED，见V1.47 §10.6.51。
+- H-01：R4/27 Demo卡与Live PublishedWork独立卡已实现；HOM-010公开作品卡生产26/26验证通过。Live知识卡及present_connections未接通；feed.topics逐专题状态在UI层被丢弃，HOM-001/002保持生产证据HOLD，见V1.48 §10.6.52。
+- H-02：R4 Demo漫游、暂停/恢复、键盘和Demo对象返回锚点存在；Live PublishedWork精确Revision返回有限生产验证。HOM-005空间/时间/关系知识视图与HOM-008三种附近语义仍为A线设计准入，不授权代码；Live知识对象跨视图和附近关系未接通，见V1.49 §10.6.53。
+- X-01：Live Explore仅有只读搜索/空间证据面板；API-015缺可信qualification上下文；API-018关系/时间摘要未被UI消费；关系边只有字符串、详情API 423；H13 LLM关系图边验证未闭合。12条直接能力边中6条缺WP子责任/能力级设计证据，EXP-016须与X-02拆分，EXP-031为横切共享责任，见V1.50 §10.6.54。
+- X-02：WATCH→EXP Owner会话创建、精确Work/Revision/Chapter交接、幂等与session_id元数据续接已实现；完整Focus/Candidate/Trail/Branch/Transition/EvidenceContext状态仍受H-12限制。H-10数据库Owner隔离未验证；EXP-009时间线边疑似错配至X-02，EXP-024直接边无能力级设计/WP依据，EXP-031横切共享；EXP-032历史未接通结论已纠正，见V1.51 §10.6.55。
+- X-03：ExploreSession路由Owner-only检查存在；Supabase生产快照确认explore_sessions RLS=true但policy=0、FORCE RLS=false、anon/authenticated表级权限过宽、mohen_app_runtime无表权限、service_role/postgres绕过RLS；实际Vercel DATABASE_URL角色未知。governance_grants与PersonalDataGrant分离且均0行；canAccess的isOperator布尔分支不校验scoped Grant。EXP020-023为共享安全切片，EXP024-026无能力/WP依据，PER009与XWK004为依赖，见V1.52 §10.6.56。
+- X-03证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-03-20261225.json`。
+- 相关WP：WP-G5-02承接X-02状态功能，X-03提供横切Owner安全；WP-G5-04承接XWK-004交接；PersonalDataGrant保持Personal域独立。EXP024-026无可核实WP。
+- 下一项：按B3 §6.1继续X-04；H-10保持HOLD，不能以RLS开关开启或应用层Owner检查代替实际生产连接身份与最小权限验证。
+- 本轮仅执行Supabase只读元数据/聚合计数与GitHub只读代码核验；未读取Grant行内容，未修改数据库、RLS、GRANT、代码或部署。
 
 ## A16首轮核验结果（V0.9历史成果，继续继承）
 
