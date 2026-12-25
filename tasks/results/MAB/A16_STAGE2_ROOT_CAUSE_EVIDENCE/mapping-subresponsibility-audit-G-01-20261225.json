@@ -1,0 +1,127 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_head": "317443ae940353c81c1e533530fceb432d1295a5",
+  "mapping_id": "G-01",
+  "mapping_title": "根级统一父壳与一次性全局装配",
+  "source": {
+    "b3_path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "b3_blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "b3_version": "V1.73",
+    "section": "§6.1 G-01; §2.2; B3-CL-UX-001"
+  },
+  "sub_responsibilities": [
+    {
+      "id": "G01-SR01",
+      "responsibility": "RootLayout一次性装配共享根壳与主内容容器",
+      "evidence": "apps/web/app/layout.tsx imports and renders GlobalNav, GlobalFooter, MobilePrimaryNav, MohenHostProvider and MohenHost once",
+      "status": "CODE_PRESENT_STATICALLY"
+    },
+    {
+      "id": "G01-SR02",
+      "responsibility": "跨工作面共享根布局，不重复装配导航、页尾与Host",
+      "evidence": "RootLayout is the app root layout; tests/e2e/stc01-global-shell.spec.ts asserts one nav/footer/mobile-nav/Host seal on each listed route",
+      "status": "PARTIAL_TEST_COVERAGE"
+    },
+    {
+      "id": "G01-SR03",
+      "responsibility": "根入口品牌身份与产品入口",
+      "evidence": "apps/web/app/layout.tsx metadata; GlobalNav.tsx brand entry and label",
+      "status": "CODE_PRESENT_STATICALLY"
+    },
+    {
+      "id": "G01-SR04",
+      "responsibility": "根壳不承载业务Schema/API/权限决策；路由与Session仅用于呈现",
+      "evidence": "B3 §6.1 G-01 explicitly states no business Schema and route/Session are presentation only; actual permission semantics delegated to authoritative contracts",
+      "status": "DESIGN_BOUNDARY_DEFINED"
+    },
+    {
+      "id": "G01-SR05",
+      "responsibility": "匿名/登录壳分离、失败安全降级、恢复与局部回滚",
+      "evidence": "B3 §6.1 G-01 acceptance/failure/rollback clauses",
+      "status": "DESIGN_DEFINED_RUNTIME_NOT_VERIFIED"
+    }
+  ],
+  "capability_relationship": {
+    "direct": [
+      "GL-001"
+    ],
+    "context_or_dependency": [
+      "GL-018",
+      "GL-002"
+    ],
+    "crosswalk_blob_sha": "8f338c165d00e24016be68a9b366aa669a0a1741",
+    "note": "Relationship presence is not design, implementation, or production acceptance."
+  },
+  "engineering_evidence": [
+    {
+      "path": "apps/web/app/layout.tsx",
+      "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/components/GlobalFooter.tsx",
+      "blob_sha": "0b2b869cb17da2dad2e234d2c3850a69e7213d0e"
+    },
+    {
+      "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+      "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "tests/e2e/stc01-global-shell.spec.ts",
+      "blob_sha": "8107f3a2a913a419b837594f49aced4dbf662079"
+    }
+  ],
+  "validation": {
+    "ci_run_id": 51731205451,
+    "ci_conclusion": "success",
+    "relevant_step": "Playwright isolated specifications parse (no DB/browser)",
+    "browser_execution": "NOT_RUN",
+    "route_coverage_in_test": [
+      "/",
+      "/explore",
+      "/studio",
+      "/watch",
+      "/about"
+    ],
+    "required_workfaces": [
+      "HOME",
+      "EXP",
+      "Studio",
+      "Admin",
+      "WATCH",
+      "Personal"
+    ],
+    "gap": "The checked-in shell spec does not include /admin or /personal in SHELL_ROUTES; it includes /about, which is not one of the six workfaces. The root layout is statically shared, but six-workface runtime behavior is not demonstrated by this spec.",
+    "combined_commit_status": "No status contexts returned for audited HEAD."
+  },
+  "wp_traceability": {
+    "status": "NOT_VERIFIED",
+    "note": "The 308×40 crosswalk is Capability↔Mapping only; no direct WP ID for G-01 was established in this audit unit. WP-level sub-responsibility and production evidence trace remains open."
+  },
+  "findings": [
+    {
+      "id": "G01-F01",
+      "type": "EVIDENCE_COVERAGE",
+      "finding": "Current source statically mounts the shared root shell once, but the available Playwright spec does not cover all six workfaces and CI only parses the spec without browser execution.",
+      "responsibility": "EVIDENCE_GAP; do not infer missing runtime implementation.",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "G01-F02",
+      "type": "TRACEABILITY",
+      "finding": "The direct GL-001 edge is present; current WP-level ownership of each G-01 sub-responsibility has not yet been established.",
+      "responsibility": "MAPPING_TO_WP_TRACE_PENDING",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "verdict": "PARTIAL_DESIGN_AND_STATIC_CODE_PRESENT_RUNTIME_AND_WP_TRACE_NOT_VERIFIED",
+  "next": "Complete WP responsibility trace for G-01, then proceed to G-02 and remaining Mapping entries in B3 §6.1 order."
+}
