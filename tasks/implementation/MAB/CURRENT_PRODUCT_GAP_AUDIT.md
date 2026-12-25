@@ -579,3 +579,14 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - 关联能力：GL-003、GL-017、XWK-012及MOH-001—MOH-020、AST-013、KNO-007等；关联WP-G4-04/05/06、WP-G1-04/05、WP-G3-01、WP-G5-02、WP-G6-04、WP-G7-05。该列表是跨域责任范围，不是最终唯一WP子责任裁定。
 - 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json；综合报告V1.58 §10.6.79。Batch-04证据为2026-12-23历史生产浏览器回执，本轮未运行新的生产浏览器或生产写操作。
 - 本轮未修改产品代码、API、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署；C-06未取得Mapping PASS。下一项按B3 §6.1正式顺序继续M5-01，不重做C-01至C-06。
+
+## A16当前Mapping子责任核验进度（M5-01，2026-12-25）
+
+- 已完成M5-01唯一D/L/G→作品发布消费链首轮八维同对象核验；累计36/40项进入首轮子责任核验，最终全量通过仍为0/40。
+- M5-01结论：PARTIAL_WITH_FINDINGS，不通过。Batch-06/07/08在同一Project ca12b00c…、RootTask 0b287f41…、Original 84f942a5…上有D00—D05/G0—G5连续生产证据；同一Work 667253ab…绑定新DirectorPlan/研究快照，Revision 15→16→17、CAS/幂等/冲突及正式SubmissionSnapshot均有生产回执。
+- 新Project正式SubmissionSnapshot 98808e50…明确publication_eligible=false，原因包括display/download/adapt/redistribute rights unknown及知识用途m5-remediation。系统拒绝公开发布是正确的fail-closed结果，不是可绕过的工程故障。
+- Batch-09已在另一既有Work b7334ac0…/Revision 98030499…验证Reviewer退回重批、批准、发布、WATCH消费、撤回和恢复；不同Project/Work/Revision证据不得拼接成新Project同源旅程。
+- 新发现高优先级E类问题：ensureStudioWorkQualification为DirectorPlan/WorkRevision签发的G5为consumer=producer、purpose=data-production/m5-remediation/v1；正式Studio publish分支绕过显式requireIndependentWorkPublicationG5(watch)；publish_exact_revision及STUDIO_REVISION_WATCHABLE_SQL未强制目标consumer=watch与公开purpose/scope匹配。当前作品因display rights unknown仍被阻断，尚无证据证明该风险已导致错误公开消费。
+- B3 §11.8.4已明确WATCH消费按consumer=watch、purpose、scope及rights重核；本轮未确认设计规则缺失，确认当前工程落实不完整。关联H-01/H-02/H-06/H-09及STC-03作品/Gate、STC-05 WATCH、STC-00 DB/Security责任；308能力到唯一WP施工子责任仍待逐项核验。
+- 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-01-20261225.json；综合报告V1.58 §10.6.80。
+- 本轮只读当前main源码、迁移和Batch-06—09/20既有生产回执；未修改代码、API、Schema/Migration、RLS/GRANT、Gate资格、作品/权利数据、Runtime、Provider或部署。M5-01未取得Mapping PASS。下一项按B3 §6.1顺序继续M5-02。
