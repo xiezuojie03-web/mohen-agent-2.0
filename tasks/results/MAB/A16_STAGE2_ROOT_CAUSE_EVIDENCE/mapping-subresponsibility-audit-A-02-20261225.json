@@ -211,7 +211,7 @@
       "id": "A02-F06",
       "status": "CONFIRMED_PROVENANCE_GAP",
       "class": "E schema/migration governance",
-      "finding": "Production contains all five control quality/action tables with RLS enabled, but its migration ledger has no 20261211110000 entry while that is the only repository migration defining these tables/functions and its header says local-only. Table presence does not prove tracked/reproducible production migration lineage; schema provenance must be reconciled before any further migration."
+      "finding": "Production contains all five control quality/action tables with RLS enabled, but its migration ledger has no 20261211110000 entry while the repository migration file examined that defines these objects has a local-only header. Table presence does not prove tracked/reproducible production migration lineage; schema provenance must be reconciled before any further migration."
     },
     {
       "id": "A02-F07",
