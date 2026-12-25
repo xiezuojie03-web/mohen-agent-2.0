@@ -1,0 +1,186 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "P-01",
+  "mapping_title": "Personal Space五个体验区域与路由",
+  "audited_main_head": "2218cf6a29ea4aad4ab979f5efa45218eaa31618",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "section": "§3.6 P-01; §11.7.1—§11.7.14",
+    "classification": "NEW_ENGINEERING + ADD; H-14; preserve /personal route/login/Host adapter, implement R4 five-zone experience and truthful empty/HOLD states; P-02 controls private-data authorization."
+  },
+  "mapping_relationship": {
+    "direct_count": 3,
+    "context_or_dependency_count": 1,
+    "direct_capability_ids": [
+      "PER-001",
+      "PER-003",
+      "PER-021"
+    ],
+    "context_or_dependency_capability_ids": [
+      "WAT-018"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "wp_trace": "WP-G6-01 covers part of PER-001/PersonalDataGrant; WP-G6-02 covers PER-003/PER-021/Personal overview-profile-preference. Both historical reports are READY_WITH_LIMITATIONS, not final acceptance; detailed capability→subresponsibility→current UI/API/production evidence trace remains incomplete."
+  },
+  "user_journey": {
+    "goal": "A signed-in person enters Personal Space, understands five distinct zones, sees only their own live personal data or explicit demo fixtures, moves between zones and can return to an exact saved journey/resume context. Empty, unavailable, partial, unauthorized and true-zero states remain distinct. Preferences persist only on explicit user action; PersonalProfile, PersonalDataGrant and WATCH integration are not implied by Account identity or local state."
+  },
+  "code_facts": [
+    {
+      "path": "apps/web/app/personal/page.tsx",
+      "blob_sha": "24782d41d65d1335d31820953c793738731a348e",
+      "fact": "The /personal route exists behind the authenticated server page."
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945",
+      "fact": "Five tab regions are rendered from PERSONAL_REGIONS: overview, interest, continue, journey and control. Live mode fetches real Personal APIs; Demo mode uses separate fixtures. The active tab is local React state initialized to overview. No useSearchParams/window.location.search/route-state parser or URL update exists."
+    },
+    {
+      "path": "apps/web/app/personal/components/OverviewPanel.tsx",
+      "blob_sha": "7338427eef5ffffb421bb1a709efdd31dd131cc5",
+      "fact": "Demo overview follows R4: active thread plus five panel cards (continue, interest, candidate, journey, notes), with explicit Demo fixture separation."
+    },
+    {
+      "path": "apps/web/app/personal/components/LiveRegionPanels.tsx",
+      "blob_sha": "aea2663d9ff0594eb57f305cdef6f2ac01c88150",
+      "fact": "Live interest, resume and journey panels are wired to P-03 APIs. Resume recovery renders a return_anchor link, including /personal?region=journey&journey=<id> for journey-origin checkpoints."
+    },
+    {
+      "path": "apps/web/lib/personal-space.ts",
+      "blob_sha": "7679770240d60b596468c8abd111925b4c3ab9b8",
+      "fact": "Declares five regions and per-service CONNECTED/PARTIAL/HOLD states. Interest and Journey are connected; Resume is partial; PersonalDataGrant is partial; WATCH source remains HOLD/not connected."
+    },
+    {
+      "path": "apps/web/lib/personal-experience-api.ts",
+      "blob_sha": "f76bfbd21d803434efd6ddd4b143f15281952f69",
+      "fact": "Live Personal reads are API-backed and use authenticated session/principal handling; the UI distinguishes ERROR/PARTIAL from true empty data."
+    },
+    {
+      "path": "tests/e2e/stc04-personal-space.spec.ts",
+      "blob_sha": "289d9515c5b1047d8a5899f64f44e4edcb29e54c",
+      "fact": "E2E specifications cover five regions, Demo fixture isolation, honest HOLD states and overview panels. Live overview assertion expects 7 panel cards; its comment says R4 six items. Current LiveOverview renders 9 LiveData/Panel cards. The fixture user HOLD is not evidence that all production users are HOLD."
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87",
+      "fact": "Playwright CI step only runs `playwright test --list`; it does not execute the Personal Space browser journey."
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-01_PersonalDataGrant主体用途范围期限撤权与授权状态可见定点审查报告_20261220_V0.1.md",
+      "blob_sha": "7186c80062a194026325d6e7c38384928a5f2c6b",
+      "fact": "Historical WP-G6-01 READY_WITH_LIMITATIONS; PersonalDataGrant activation/registry/Owner semantic dependencies remain HOLD."
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-02_Personal概览个人档案札记偏好与现有个人对象定点审查报告_20261220_V0.1.md",
+      "blob_sha": "8e0688ef77f47d069138ecd99277938e1b10e1ee",
+      "fact": "Historical WP-G6-02 READY_WITH_LIMITATIONS; identifies PersonalProfile absent, preference persistence then incomplete, and Personal overview object presentation gaps. Current main has since implemented MOH-005 preferences; historical preference finding is superseded by current code and fresh production rows."
+    }
+  ],
+  "current_ui_facts": [
+    "Five tabs and internal click navigation exist.",
+    "LiveOverview is a separate implementation from Demo Overview. Demo follows R4 with five panel cards plus current-thread card; LiveOverview has additional LiveDataPanel cards for tags, notes, saves, copies and collections in addition to continue/interest/candidate/journey. This is nine panel cards plus current thread, not the same R4 composition.",
+    "R4/B3 §11.7.1 describes six overview blocks (current thread plus five panels); the E2E comment also says six but assertion expects seven; current live code renders nine. Demo and Live composition and test expectation are mutually inconsistent.",
+    "LiveControl explicitly states no independent PersonalProfile service is connected; it shows Account/Principal identity and account preferences, not a self-described editable PersonalProfile. It correctly avoids presenting username/email/roles as a PersonalProfile.",
+    "MOH-005/PD-03 is OWNER_ACCEPTED. Current account-level preference editor writes audio_muted, proactive_hints_enabled and prompt_types through /api/personal/preferences, uses expected row version, records change events and supports restore.",
+    "The LiveOverview no-resume empty state says WATCH source is enabled, while PERSONAL_SERVICES marks WATCH source as HOLD/not connected and B3 §11.8 says /api/watch/sessions is not wired. This is a user-visible state contradiction.",
+    "The top-of-file Workbench comment still says only /api/auth/me is live and P-03 services are not connected; current code and production data show multiple P-03 live APIs. This comment is stale."
+  ],
+  "routing_gap": {
+    "status": "CONFIRMED",
+    "evidence": "LiveResumePanel builds a clickable return_anchor path /personal?region=journey&journey=<id>. PersonalSpaceWorkbench initializes active='overview' and has no query parser or route-state restoration. Opening that anchor returns to /personal overview instead of the requested Journey region; selected tab also resets to overview on refresh."
+  },
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "counts_aggregate_only_no_personal_rows_read": {
+      "account_preferences": 2,
+      "preference_change_events": 11,
+      "saves": 15,
+      "copies": 0,
+      "collections": 8,
+      "collection_items": 1,
+      "action_notes": 9,
+      "tags": 8,
+      "tag_assignments": 1,
+      "interest_topics": 4,
+      "interest_relations": 2,
+      "interest_candidates": 2,
+      "resume_items": 17,
+      "journeys": 5,
+      "personal_data_grants": 0,
+      "export_requests": 0,
+      "deletion_requests": 0,
+      "domain_events": 199,
+      "write_receipts": 178
+    },
+    "interpretation": "Production contains real Personal domain records across Saves/Collections/Notes/Tags/Interest/Resume/Journey/Preferences. The E2E test's HOLD for its stc04 fixture user must not be generalized to all production accounts. Aggregate counts do not establish any individual user's data visibility; no personal content rows were read."
+  },
+  "findings": [
+    {
+      "id": "P01-F01",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E user experience",
+      "finding": "Five Personal Space regions and internal tab navigation exist; Live mode reads actual P-03 services and production has real Personal data. This is no longer a static-only five-tab prototype."
+    },
+    {
+      "id": "P01-F02",
+      "status": "CONFIRMED_ENGINEERING_DEFECT",
+      "class": "E routing",
+      "finding": "Resume return_anchor deep links include region=journey and journey ID, but PersonalSpaceWorkbench ignores query parameters and initializes overview. The user is returned to the wrong region; tab selection is not URL-persisted."
+    },
+    {
+      "id": "P01-F03",
+      "status": "CONFIRMED_DESIGN_IMPLEMENTATION_DRIFT",
+      "class": "D/E presentation",
+      "finding": "R4/B3 approved overview has six blocks (current thread plus five panels). Demo follows that composition; Live adds tags, saves, copies and collections as additional panels. The current E2E spec comment says six, assertion expects seven, while current Live code renders nine panels. No matching updated design baseline or passing browser test was found."
+    },
+    {
+      "id": "P01-F04",
+      "status": "CONFIRMED_ENGINEERING_DEFECT",
+      "class": "E state semantics",
+      "finding": "LiveOverview's empty Resume state claims personal journey and WATCH sources are enabled, but the service contract marks WATCH not connected/HOLD and B3 §11.8 says watch_sessions/API integration is not live. The user receives contradictory availability information."
+    },
+    {
+      "id": "P01-F05",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E PersonalProfile",
+      "finding": "The Personal Profile & Control region exists but explicitly shows Account/Principal identity and preferences only; no independent PersonalProfile service or user-editable basic profile is present. The UI correctly warns not to treat username/email/roles as a PersonalProfile."
+    },
+    {
+      "id": "P01-F06",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E preferences",
+      "finding": "MOH-005/PD-03 has Owner acceptance and is now persisted: production has 2 account_preferences and 11 preference_change_events; current UI supports explicit save, version conflict and restore. The historical WP-G6-02 claim that Preference was not persisted is superseded."
+    },
+    {
+      "id": "P01-F07",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E cross-surface continue",
+      "finding": "Personal Resume and Journey are live, but Resume is PARTIAL: EXP/Studio source adapters are not enabled and WATCH session source is not connected. The five-zone page must not imply complete cross-surface continuation."
+    },
+    {
+      "id": "P01-F08",
+      "status": "NOT_VERIFIED",
+      "class": "E5 browser/production",
+      "finding": "Current CI only lists Playwright tests; no fresh browser test on the current deployed main verifies five zones, live-vs-demo consistency, deep-link return and role/Principal data isolation."
+    },
+    {
+      "id": "P01-F09",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "V1.73 crosswalk confirms three direct capability edges and one dependency edge. WP-G6-01/02 cover overlapping work, but exact PER-001/PER-003/PER-021 subresponsibility→current screen/API/production receipt trace remains incomplete."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS; Mapping not passed.",
+  "restrictions": [
+    "Read-only source and aggregate production count audit; no individual personal content was read.",
+    "No PersonalDataGrant activation, export, deletion, user preference mutation or personal data write.",
+    "No code, schema, migration, RLS, GRANT, production data or deployment changes.",
+    "No P-01 Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
