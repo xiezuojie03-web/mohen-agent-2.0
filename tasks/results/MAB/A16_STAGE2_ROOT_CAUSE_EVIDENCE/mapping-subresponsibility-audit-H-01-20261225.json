@@ -1,0 +1,264 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "c0096800c8c2c7db50a419259306145502a62818",
+  "mapping_id": "H-01",
+  "mapping_title": "HOME策展式发现舞台与公开作品入口",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "sections": [
+      "§6.1 H-01",
+      "§11.3",
+      "§13.3",
+      "§13.6.1"
+    ]
+  },
+  "direct_capability_edges": [
+    "HOM-001",
+    "HOM-002",
+    "HOM-003",
+    "HOM-004",
+    "HOM-006",
+    "HOM-007",
+    "HOM-009",
+    "HOM-010",
+    "HOM-016"
+  ],
+  "context_or_dependency_edges": [
+    "HOM-005",
+    "HOM-008",
+    "HOM-011",
+    "HOM-012",
+    "HOM-015",
+    "EXP-031",
+    "XWK-003"
+  ],
+  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "sub_responsibilities": [
+    {
+      "id": "H01-SR01",
+      "responsibility": "HOME根入口与产品价值表达（HOM-001/002）",
+      "status": "HOLD_PRODUCTION_EVIDENCE_ONLY",
+      "evidence": "Current HOME page and discovery stage exist, but HOM-001/002 strategy rows remain HOLD_PRODUCTION_EVIDENCE_ONLY and KEEP_B3_DESIGN_REVIEW_UNASSESSED; no new B3 capability review or authorized design/engineering work. Batch13 HOME test is not a substitute for original historical trigger evidence."
+    },
+    {
+      "id": "H01-SR02",
+      "responsibility": "六个专题视角及roam-all入口",
+      "status": "STATIC_PRESENT_LIVE_CONTENT_PARTIAL",
+      "evidence": "HOME_PERSPECTIVES defines six topicKey perspectives and ROAM_ALL_PERSPECTIVE; HomeDiscoveryStage renders perspective navigation. In Live mode it reads per-topic summary status but does not receive per-card knowledge content."
+    },
+    {
+      "id": "H01-SR03",
+      "responsibility": "27项Demo策展卡及Demo/Live严格隔离",
+      "status": "STATIC_AND_PRODUCTION_BROWSER_VERIFIED",
+      "evidence": "home-demo-fixtures.ts defines 27 Demo cards; HomeDiscoveryStage renders them only when DemoSession is active and shows explicit Demo disclaimer. Batch13 production browser verified Demo mode has 27 cards, Live mode does not read/use Demo fixtures."
+    },
+    {
+      "id": "H01-SR04",
+      "responsibility": "R4连续横向策展轨道、自动漫游、暂停/继续、手动滚动和键盘控制",
+      "status": "DEMO_VISUAL_IMPLEMENTATION_PRESENT_LIVE_TRACK_EMPTY",
+      "evidence": "HomeDiscoveryStage implements continuous requestAnimationFrame track, manual pause/play, pointer/scroll temporary pause, ArrowLeft/Right, Space, Escape and focus return. In Live mode cards collection is liveCards, currently always set to []."
+    },
+    {
+      "id": "H01-SR05",
+      "responsibility": "Live G5逐卡知识内容发现（HOM-003/004）",
+      "status": "NOT_CONNECTED",
+      "evidence": "readHomeDiscoveryFeedAction returns six topic summaries, topic status objects and separate PublishedWork cards only; it returns no live knowledge card collection. HomeDiscoveryStage explicitly calls setLiveCards([]), so no Live knowledge card can render even if summaries exist."
+    },
+    {
+      "id": "H01-SR06",
+      "responsibility": "Live HomeCard TypedRef@Revision/sourceRefs/evidenceRefs/rightsStatus/qualificationStatus/updatedAt",
+      "status": "NOT_CONNECTED",
+      "evidence": "No Live HomeCardViewModel is constructed. Strategy HOM-003/004 requires complete per-card identity/source/evidence/rights/qualification fields; readProductionRelationSummary is summary-only and is not a per-card source. Fail-closed empty state is correct; do not fabricate from summary strings."
+    },
+    {
+      "id": "H01-SR07",
+      "responsibility": "当下生活切入present_connections及逐条证据",
+      "status": "DEMO_ONLY_LIVE_NOT_CONNECTED",
+      "evidence": "HomeDiscoveryStage nearby cues read focused Demo card.connections and map back to Demo fixtures. home-feed.ts does not project L5 world_projections.payload.present_connections or per-item L4 FindingRevision/G4 purpose=PL; no Live present-connections are shown."
+    },
+    {
+      "id": "H01-SR08",
+      "responsibility": "HOM-010独立公开作品最小元数据卡，不混入知识对象卡",
+      "status": "PRODUCTION_BROWSER_VERIFIED",
+      "evidence": "home-feed.ts uses listWatchEligible and projectPublishedWorkCards; PublishedWork cards are held in a separate collection and section, no content/studio_beats, sorted by published_at DESC. Batch13 production evidence confirms 7 published, 1 eligible, 6 ineligible; exactly 1 eligible card displayed."
+    },
+    {
+      "id": "H01-SR09",
+      "responsibility": "HOME→WATCH精确WorkRef@Revision及目标端重新核验",
+      "status": "PRODUCTION_BROWSER_VERIFIED_FOR_LINK_AND_RETURN; FULL_C02_HANDOFF_HOLD",
+      "evidence": "PublishedWork Adapter provides exact type=work, work_id, revision_id and HOME returnAnchor; buildWatchHref carries exact revision; Watch rechecks current eligibility on entry. Batch13 production test verified open/return and rights invalidation/restoration. It does not establish full C-02 ContextEnvelope/target acceptance/Live cross-face handoff; that remains STC-05/G-05 HOLD."
+    },
+    {
+      "id": "H01-SR10",
+      "responsibility": "HOM-006多尺度卡片视觉与语义层级",
+      "status": "VISUAL_DEMO_PRESENT_SEMANTIC_HIERARCHY_DESIGN_ONLY",
+      "evidence": "CARD_PATTERN implements large/medium/small visual dimensions in Demo R4 rail. Strategy HOM-006 explicitly distinguishes visual multi-scale from semantic hierarchy and admits A-line design only for macro-topic→place→object→event→clue, multi-parent relations and stepwise navigation; no code authorization."
+    },
+    {
+      "id": "H01-SR11",
+      "responsibility": "HOM-007推荐内容发现",
+      "status": "CURATED_DEMO_PRESENT_D02_DEFER",
+      "evidence": "Demo cards have curated relationships/connections; no Live user-context recommendation service or production recommendation reason/ordering. Strategy D-02 semantic recommendations remain DEFER; no algorithm/vector ranking code authorized."
+    },
+    {
+      "id": "H01-SR12",
+      "responsibility": "HOM-016 per-topic READY/SPARSE/EMPTY/HOLD/ERROR状态",
+      "status": "AGGREGATE_STATUS_PRESENT_TOPIC_DETAIL_DISCARDED",
+      "evidence": "home-feed.ts returns topics[] with topicKey/status/summaryAvailable/qualifiedCardCount/emptyReason; HomeDiscoveryStage only stores feed.status and never stores/renders feed.topics. User sees aggregate state text but cannot identify which topic is READY/SPARSE/HOLD/ERROR."
+    },
+    {
+      "id": "H01-SR13",
+      "responsibility": "roam-all聚合仅由六专题身份聚合，不冒充全域摘要",
+      "status": "SERVER_AGGREGATION_DEFINED_UI_ONLY_AGGREGATE_STATE",
+      "evidence": "home-feed.ts aggregates six topic states and also reads a roam-all summary only as compatibility metadata; aggregateHomeFeedStatus uses six topic states. No global topicless summary is used to create Live cards."
+    },
+    {
+      "id": "H01-SR14",
+      "responsibility": "空/稀疏/HOLD/错误状态不以Demo补位",
+      "status": "STATIC_AND_PRODUCTION_VERIFIED",
+      "evidence": "Live empty state distinguishes error, hold, sparse/ready-without-card and empty; code explicitly avoids Demo fallback. Batch13 verified Live knowledgeCards=0 with knowledgeEmptyVisible=true and demoBanner=0."
+    },
+    {
+      "id": "H01-SR15",
+      "responsibility": "HOME→EXP精确对象/来源/证据/ReturnAnchor交接",
+      "status": "DEMO_ONLY_LIVE_KNOWLEDGE_HANDOFF_NOT_AVAILABLE",
+      "evidence": "Demo card links and Adapter can supply typedObjectRefs/sourceRefs/evidenceRefs/returnAnchor; Live knowledge cards do not exist, so no Live HOME→EXP context transfer can be exercised. PublicWork cards route to WATCH, not EXP."
+    }
+  ],
+  "wp_traceability": {
+    "candidate_wps": [
+      {
+        "wp": "WP-G4-01",
+        "capabilities": [
+          "HOM-003",
+          "HOM-004",
+          "HOM-009",
+          "HOM-010",
+          "HOM-016"
+        ],
+        "historical_verdict": "READY_WITH_LIMITATIONS",
+        "report_blob": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+        "independent_review_blob": "f9f97f2e8c8915bdac1adecff884c7005011fb97"
+      },
+      {
+        "wp": "WP-G4-02",
+        "capabilities": [
+          "HOM-006",
+          "HOM-007"
+        ],
+        "historical_verdict": "READY_WITH_LIMITATIONS",
+        "report_blob": "71f689405023eba7f5e65965f84dfb390e20c868",
+        "independent_review_blob": "35c4caef358391c1ee42212f965495e99aec492e"
+      }
+    ],
+    "no_active_wp": [
+      "HOM-001",
+      "HOM-002"
+    ],
+    "finding": "WP-G4-01 directly covers five H-01 capabilities. WP-G4-02 covers HOM-006/HOM-007 for H-01 while its direct H-02 scope also covers HOM-005/HOM-008. HOM-001/002 are only HOLD production-evidence items and have no active design/engineering WP准入. WP-G4-01's old claim that no live public work card exists is superseded by Batch13; its live knowledge card limitation remains. WP-G4-02's A-only design scope does not authorize code.",
+    "status": "PARTIAL_DIRECT_WP_FOUND_WITH_TWO_HOLD_ONLY_CAPABILITIES"
+  },
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+    "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+    "result": "26/26 production browser checks PASS",
+    "key_facts": {
+      "published_works_total": 7,
+      "eligible": 1,
+      "ineligible": 6,
+      "rendered_live_work_cards": 1,
+      "knowledge_cards": 0,
+      "knowledge_empty_visible": true,
+      "demo_cards": 27,
+      "demo_banner_in_live": 0,
+      "live_reads_in_demo": 0
+    },
+    "covered": "HOME→WATCH exact WorkRef/revision, return anchor, rights revoke/restore, 320px no overflow, no page errors, Demo isolation, six knowledge view navigation.",
+    "limitation": "Does not prove live G5 knowledge card data, present_connections, per-topic status UI, semantic hierarchy, recommendation algorithm or full C-02 ContextEnvelope handoff."
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "apps/web/lib/home-perspectives.ts",
+      "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43"
+    },
+    {
+      "path": "apps/web/lib/home-demo-fixtures.ts",
+      "blob_sha": "d5c63eb8e2d792868053a52635a10d09c765bd35"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+    },
+    {
+      "path": "tests/e2e/stc02-home-discovery.spec.ts",
+      "blob_sha": "273a14eef0c594fae3be03cff116221b7492b12b"
+    }
+  ],
+  "findings": [
+    {
+      "id": "H01-F01",
+      "type": "ENGINEERING",
+      "finding": "Live HOME knowledge feed is not implemented as a per-card projection: server action returns summary-only topics and PublishedWork cards; client explicitly sets liveCards=[]; HOM-003/HOM-004 remain empty in Live.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "H01-F02",
+      "type": "ENGINEERING_DEPENDENCY",
+      "finding": "present_connections is not projected from L5 with per-item L4 FindingRevision/G4 purpose=PL; nearby/present-life cues are Demo-only. This is a dependency on G-02/G5 read model and H-01 consumer adapter.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "H01-F03",
+      "type": "ENGINEERING",
+      "finding": "Per-topic status objects are returned by server action but discarded by HomeDiscoveryStage; only aggregate liveStatus is rendered, so topic coverage/hold reasons are not visible.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "H01-F04",
+      "type": "POSITIVE_PRODUCTION",
+      "finding": "HOM-010 public works metadata cards are correctly separate from knowledge cards and production browser verified; only 1 of 7 published works currently passes eligibility.",
+      "status": "CONFIRMED_PASS_FOR_LIMITED_SCOPE"
+    },
+    {
+      "id": "H01-F05",
+      "type": "DESIGN_ONLY",
+      "finding": "HOM-006 semantic hierarchy and HOM-007 explainable/context recommendation are A-line design-only; D-02 recommendation algorithm remains DEFER. Existing visual scale/Demo relations are not proof of Live semantic hierarchy or recommendation.",
+      "status": "AUTHORIZED_BOUNDARY_NOT_ENGINEERING_FAILURE"
+    },
+    {
+      "id": "H01-F06",
+      "type": "PRODUCTION_EVIDENCE_HOLD",
+      "finding": "HOM-001/002 remain HOLD_PRODUCTION_EVIDENCE_ONLY and B3 capability review unassessed; Batch13 browser test does not replace historical trigger-window evidence.",
+      "status": "HOLD"
+    },
+    {
+      "id": "H01-F07",
+      "type": "STALE_HISTORICAL_EVIDENCE",
+      "finding": "WP-G4-01's 2026-12-20 statement that HOM-010 Live public work card does not exist is superseded by Batch13 2026-12-24 production verification; its knowledge-card limitation remains current.",
+      "status": "CONFIRMED_STALE_PARTIAL"
+    },
+    {
+      "id": "H01-F08",
+      "type": "SCOPE_BOUNDARY",
+      "finding": "R4 track, 27 Demo fixtures, focus/hover, nearby Demo clues, auto-roam and keyboard controls are implemented in Demo; they must not be reported as Live content discovery.",
+      "status": "CONFIRMED"
+    }
+  ],
+  "verdict": "R4_DEMO_STAGE_AND_27_FIXTURES_PRESENT; HOM010_PUBLIC_WORK_CARD_PRODUCTION_VERIFIED_AS_SEPARATE_MINIMAL_PROJECTION; LIVE_G5_KNOWLEDGE_CARDS_AND_PRESENT_CONNECTIONS_NOT_CONNECTED; HOM016_PER_TOPIC_STATUS_DETAIL_DISCARDED; HOM006_007_DESIGN_ONLY; HOM001_002_PRODUCTION_EVIDENCE_HOLD",
+  "next": "Continue H-02 sub-responsibility audit; keep H-01 live G5 card feed, present_connections, per-topic state and WP trace gaps open."
+}
