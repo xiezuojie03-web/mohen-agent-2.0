@@ -1,0 +1,212 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head_before_evidence": "e3feaa66cf1ca0ca606290648b0e273a0c20aa19",
+  "mapping_id": "G-02",
+  "mapping_title": "HOME六视角、27项数据身份与L5/G5合法读模型",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "section": "§6.1 G-02; §11.3.2—§11.3.7; §19.20.6—§19.20.9"
+  },
+  "direct_capability_edges": [
+    "HOM-003",
+    "HOM-004",
+    "HOM-005",
+    "HOM-006",
+    "HOM-009",
+    "HOM-001",
+    "HOM-002",
+    "HOM-007",
+    "HOM-010"
+  ],
+  "context_or_dependency_edges": [
+    "KNO-024",
+    "WAT-002"
+  ],
+  "crosswalk_blob_sha": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "sub_responsibilities": [
+    {
+      "id": "G02-SR01",
+      "responsibility": "六个HOME专题topicKey身份与主题隔离；roam-all必须聚合六专题并保留topic身份",
+      "capability_links": [
+        "HOM-003",
+        "HOM-001",
+        "HOM-002"
+      ],
+      "status": "PARTIALLY_IMPLEMENTED",
+      "evidence": "HOME_PERSPECTIVES contains six stable topicKey values; home-feed reads each separately; read-model-bridge filters projection_key prefix and scopes child rows to same run_id; roam-all is separately fetched as a legacy compatibility summary but aggregation status is based on six topic states. No per-topic card collection exists."
+    },
+    {
+      "id": "G02-SR02",
+      "responsibility": "每个Live知识卡具备稳定cardId、精确TypedRef@Revision、来源/证据、权利、当前资格及purpose/scope/consumer",
+      "capability_links": [
+        "HOM-003",
+        "HOM-004",
+        "HOM-006"
+      ],
+      "status": "NOT_IMPLEMENTED_OR_NOT_CONNECTED",
+      "evidence": "read-model-bridge returns summary entities/relations/storyCount, excerpts, story titles/statements, timeline/conflict/open-question/visual summaries; no per-card artifact_revision, typed object ref, source/evidence typed refs, rights or purpose/scope/consumer tuple. HomeDiscoveryStage explicitly sets liveCards=[] after Feed response."
+    },
+    {
+      "id": "G02-SR03",
+      "responsibility": "父world_projection及每个子对象均按G5 visual_stage当前资格、同一run与topic隔离读取",
+      "capability_links": [
+        "HOM-003",
+        "HOM-004"
+      ],
+      "status": "PARTIAL_STATIC_IMPLEMENTATION_PRODUCTION_NOT_VERIFIED",
+      "evidence": "read-model-bridge joins qualification_current and gate_audits, applies qualification_allows for visual_stage and same run_id to story_seed/evidence_pointer and related projections; current query does not return each child's stable identity/revision to HOME card consumer; no current production DB evidence queried in this unit."
+    },
+    {
+      "id": "G02-SR04",
+      "responsibility": "present_connections当下联系逐条通过FindingRevision/G4-PL资格并同时满足父对象G5 visual_stage及权利双门",
+      "capability_links": [
+        "HOM-009"
+      ],
+      "status": "NOT_CONNECTED",
+      "evidence": "Current bridge exposes visual/timeline/story/evidence summaries but no per-card present_connections with FindingRevision/G4-PL purpose PL qualification tuple. Existing B3 and WP-G4-01 require G4-PL plus parent G5; no live card path consumes it."
+    },
+    {
+      "id": "G02-SR05",
+      "responsibility": "公开作品发现独立于知识对象卡，复用listWatchEligible并投影精确WorkRef及最小公开元数据",
+      "capability_links": [
+        "HOM-010"
+      ],
+      "status": "STATIC_CODE_PRESENT_PRODUCTION_NOT_VERIFIED",
+      "evidence": "home-feed calls listWatchEligible and projectPublishedWorkCards; PublishedWorkCardViewModel uses exact work_id+revision_id and minimum fields; HomeDiscoveryStage stores and renders this separate section. No current production record/count or browser result queried in this unit."
+    },
+    {
+      "id": "G02-SR06",
+      "responsibility": "27项身份仅为Demo/研究夹具，不作为生产内容或生产覆盖分母",
+      "capability_links": [
+        "HOM-001",
+        "HOM-002",
+        "HOM-004"
+      ],
+      "status": "BOUNDARY_PRESENT_STATICALLY",
+      "evidence": "home-perspectives and home-card comments separate six topics from 27 Demo fixture identities; buildDemoHomeCards emits demo namespace; Live cards are separate and empty."
+    },
+    {
+      "id": "G02-SR07",
+      "responsibility": "READY/SPARSE/EMPTY/HOLD/ERROR按完整逐卡资格和逐专题读取结果准确表达",
+      "capability_links": [
+        "HOM-003",
+        "HOM-004"
+      ],
+      "status": "FAIL_CLOSED_PARTIAL",
+      "evidence": "countQualifiedCards currently returns 0 because summary lacks complete per-card identity/revision/source/evidence/rights qualification; classifyTopicStatus therefore returns EMPTY; topicEmptyReason distinguishes no G5 summary from summary without qualified card input; per-topic exceptions become ERROR; aggregate preserves topic identities. No READY/SPARSE/HOLD is currently achievable from this summary-only read path. This is honest fail-closed behavior, not a false positive."
+    },
+    {
+      "id": "G02-SR08",
+      "responsibility": "六视角之外的空间/时间/关系视图、语义层级、推荐与附近位置行为按独立专业边界处理，不由G-02 read model泛化吞并",
+      "capability_links": [
+        "HOM-005",
+        "HOM-006",
+        "HOM-007"
+      ],
+      "status": "BOUNDARY_DEFINED_SEPARATE_WP",
+      "evidence": "WP-G4-02 owns HOM-005—008; B3 and its independent review distinguish topic filters from spatial/time/relationship views, visual card size from semantic hierarchy, and editorial discovery from D-02 deferred semantic/personalized recommendation. G-02 supplies read-model dependency only; it does not authorize location or recommendation services."
+    }
+  ],
+  "wp_traceability": {
+    "candidate_wps": [
+      "WP-G4-01",
+      "WP-G4-02"
+    ],
+    "wp_g4_01": {
+      "scope": "HOM-003/004/009/010/016; HOM-001/002 only inherit production evidence limitations",
+      "historical_verdict": "READY_WITH_LIMITATIONS",
+      "report_blob": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+      "independent_review_blob": "f9f97f2e8c8915bdac1adecff884c7005011fb97"
+    },
+    "wp_g4_02": {
+      "scope": "HOM-005/006/007/008",
+      "historical_verdict": "READY_WITH_LIMITATIONS",
+      "report_blob": "71f689405023eba7f5e65965f84dfb390e20c868",
+      "independent_review_blob": "35c4caef358391c1ee42212f965495e99aec492e"
+    },
+    "finding": "The two WP reports cover adjacent capability slices but do not explicitly allocate G-02's cross-cutting read-model sub-responsibilities SR01-SR07 to WP-level work items and acceptance evidence. Historical READY_WITH_LIMITATIONS is design/remediation-basis readiness, not current G-02 sub-responsibility acceptance.",
+    "status": "NOT_VERIFIED"
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/lib/read-model-bridge.ts",
+      "blob_sha": "020b40af3123211432e81959641cc57f832bfc07"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/lib/home-perspectives.ts",
+      "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43"
+    },
+    {
+      "path": "tests/e2e/stc02-home-discovery.spec.ts",
+      "blob_sha": "273a14eef0c594fae3be03cff116221b7492b12b"
+    }
+  ],
+  "current_findings": [
+    {
+      "id": "G02-F01",
+      "type": "DESIGN_TO_WP_TRACE",
+      "finding": "G-02's cross-cutting read-model sub-responsibilities are not explicitly mapped to WP-level subtask/acceptance ownership by the two adjacent HOME WP reports.",
+      "status": "NOT_VERIFIED",
+      "responsibility": "D/E split pending exact WP responsibility review; do not infer design omission solely from report scope."
+    },
+    {
+      "id": "G02-F02",
+      "type": "ENGINEERING",
+      "finding": "Live knowledge card read path is not connected: summaries are available, but there is no full card-level TypedRef@Revision/source/evidence/rights/qualification projection; HomeDiscoveryStage keeps liveCards empty.",
+      "status": "CONFIRMED",
+      "responsibility": "E-class implementation gap against existing B3/WP requirements, subject to precise professional-owner allocation."
+    },
+    {
+      "id": "G02-F03",
+      "type": "ENGINEERING",
+      "finding": "G5 topic/run filtering exists statically, but the child objects are not exposed as qualified typed cards and current production DB behavior was not checked.",
+      "status": "PARTIAL_NOT_VERIFIED",
+      "responsibility": "Do not equate static SQL joins with production-qualified content."
+    },
+    {
+      "id": "G02-F04",
+      "type": "ENGINEERING",
+      "finding": "HOM-009 present_connections G4-PL dual gate is absent from the HOME card data path.",
+      "status": "CONFIRMED_STATIC_CODE_GAP",
+      "responsibility": "E-class implementation gap; G4/FindingRevision upstream qualification remains separate."
+    },
+    {
+      "id": "G02-F05",
+      "type": "ENGINEERING",
+      "finding": "HOM-010 independent published-work model, exact work/revision identity, listWatchEligible filtering and minimal card projection/rendering exist statically.",
+      "status": "CODE_PRESENT_PRODUCTION_NOT_VERIFIED",
+      "responsibility": "No production acceptance inferred."
+    },
+    {
+      "id": "G02-F06",
+      "type": "EVIDENCE",
+      "finding": "Current WP-G4-01/02 reports and independent reviews are historical design/readiness evidence; neither proves current production feed or G-02 end-to-end acceptance.",
+      "status": "CONFIRMED",
+      "responsibility": "Historical WP verdicts remain scoped and are not inherited as current PASS."
+    }
+  ],
+  "validation": {
+    "tests": "NOT_RUN_IN_THIS_AUDIT_UNIT",
+    "browser": "NOT_RUN",
+    "production_database": "NOT_QUERIED",
+    "production_runtime": "NOT_VERIFIED",
+    "source_test_spec": "Defines HOME view/Live empty-state behavior; definition alone is not execution evidence."
+  },
+  "verdict": "PARTIAL_STATIC_READ_MODEL_AND_PUBLISHED_WORK_PATH_PRESENT_LIVE_KNOWLEDGE_CARD_PATH_AND_WP_TRACE_NOT_VERIFIED",
+  "next": "Proceed to G-03 Mapping sub-responsibility audit; retain G-02 production G5/PublishedWork and WP trace for later longitudinal verification; do not wait for browser to continue cloud-readable work."
+}
