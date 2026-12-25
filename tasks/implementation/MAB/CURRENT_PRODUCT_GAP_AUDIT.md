@@ -428,7 +428,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - 五区与Live API已存在，生产个人数据有真实记录：偏好2、偏好事件11、收藏15、专题集8、札记9、标签8、兴趣4、Resume17、旅程5；PersonalDataGrant/导出/删除请求当前均为0。仅核聚合数，没有读取个人内容。
 - 已确认Resume返回锚点带region=journey，但Workbench不读取URL参数，点击后回到overview；当前Tab刷新也不保留。
 - Demo Overview按R4为5张面板卡，Live Overview扩展为9张；E2E注释写六项、断言七张，与当前Live代码不一致。没有对应设计基线更新或浏览器执行证据。
-- Continue空态称WATCH来源已启用，但PersonalService仍标WATCH HOLD、/api/watch/sessions未接入；PersonalProfile服务未接入，Control只展示Account/Principal身份与偏好。
+- Resume的JOURNEY/WATCH来源已启用：Batch-17 Production浏览器39/39通过，验证Watch精确Checkpoint/权利撤回阻断/跨账号隔离与Journey恢复；EXP/Studio仍SOURCE_NOT_READY。watchEndpointConnected=false指WATCH个人收藏/札记关系端点（STC-05 C-05），不是Resume WATCH适配器。PersonalProfile服务未接入。
 - MOH-005/PD-03已Owner接受且当前持久化，生产2条账号偏好、11条变更事件；不能沿用WP-G6-02历史“未持久化”结论。
 - P-01证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-01-20261225.json`；报告见V1.54 §10.6.66。V1.73 crosswalk为3条直接能力边、1条依赖边；WP-G6-01/02仅部分覆盖，纵向追溯未完成。
 - 本轮只读；未读取个人内容、未修改偏好/Grant/导出/删除/个人数据、未改代码/Schema/权限/部署。P-01未取得Mapping PASS。
