@@ -1,0 +1,158 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-012",
+  "capability_name": "账户退出",
+  "audited_at": "2026-12-25",
+  "source_head": "bd0b0df25b7a2ce8b8854610b27afb7d9969ada4",
+  "verdict": "COOKIE_ONLY_LOGOUT_PRODUCTION_VERIFIED_BUT_SERVER_REVOCATION_DISABLED; ENABLED_REVOCATION_PATH_HAS_UNRESOLVED_RUNTIME_ACTOR_CONTEXT_AND_RLS_INTEGRATION",
+  "root_cause_type": "PRODUCTION_FEATURE_FLAG_DISABLED_PLUS_CONFIRMED_REVOCATION_CODE_PATH_NOT_BOUND_TO_SIGNED_APP_TRANSACTION",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_REVOCATION_PATH_INTEGRATION_RISK",
+  "user_behavior": "用户点击退出后，当前浏览器Session必须被清除并停止认证；如果服务端token撤销已启用且生产Migration/权限链有效，应写入该token的撤销摘要并使同一token后续请求401。若未启用，只能明确告知“仅退出当前浏览器，其他设备会话不受影响”；若撤销失败，必须返回错误且保留cookie，不得谎称退出成功。不得承诺全设备/全Session登出。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+    "current_b3": "B3 V1.73 G-03; AUTH-01; WP-G4-05 §5.4/§8",
+    "direct_mapping_edges": [
+      "AUTH-01"
+    ],
+    "context_edges": [
+      "G-03"
+    ],
+    "requirements": [
+      "server_revoked=true only after persisted server token revocation",
+      "flag off means current browser cookie only and explicit other-device limitation",
+      "flag on + migration valid means current token revocation",
+      "revocation failure returns 503 and does not clear cookie",
+      "no full-device logout claim",
+      "Session authentication and AccountStatus remain separate"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-05",
+    "unique_subresponsibility": "GL-012 logout UX/API boundary: cookie clearing, optional current-token revocation, honest server_revoked receipt, 503 fail-closed behavior and no all-device logout claim. AUTH-01 owns identity/session semantics.",
+    "evidence": "WP-G4-05 §5.4/§8 explicitly defines flag-off cookie-only behavior, flag-on revocation, 503 on failure without clearing cookie and no all-device logout claim."
+  },
+  "engineering_evidence": {
+    "api": "apps/web/app/api/auth/logout/route.ts reads revocableSessionsEnabled(); if true calls revokeSessionToken(cookie), returns 503 without clearing cookie on failure; otherwise returns ok/server_revoked=false and clears current cookie. This matches the declared branch behavior.",
+    "ui": "GlobalNav.logout waits for API acknowledgement, then clears current user/private UI state. server_revoked=true displays '已退出当前浏览器，并撤销本设备会话令牌'; false displays '已退出当前浏览器（未启用服务端会话撤销）。其他设备会话不受影响。'; failure displays logout error and retains signed-in UI.",
+    "feature_flag": "apps/web/lib/auth.ts revocableSessionsEnabled() is true only when MOHEN_REVOCABLE_SESSIONS_ENABLED === 'true'.",
+    "revoke_code": "revokeSessionToken uses generic run() to INSERT control.web_session_revocations; getSessionUser uses generic queryRows() to SELECT/EXISTS revocation. Neither passes the signed token through createAppTransaction nor sets moh​​en.session_token.",
+    "rls_context": "Production control.current_app_user_id() derives the actor from current_setting('mohen.session_token',true), validates its signature and active public.users account. packages/data-access/src/app-transaction.mjs sets local role mohen_app_runtime and SET LOCAL moh​​en.session_token before querying current_app_user_id(). Generic index.mjs run/queryRows and node-pg-client pgRun/pgQueryRows execute directly without this transaction context.",
+    "conditional_failure": "If the auth.ts generic query path runs as mohen_app_runtime, current_app_user_id() is NULL because no moh​​en.session_token is set; the revocation INSERT policy WITH CHECK then denies the row, and the SELECT policy hides existing revocation rows. If it runs as table owner/postgres, current_app_user_id/RLS policy is bypassed because production table relforcerowsecurity=false. The deployed runtime database identity for this path was not established in the current evidence, so the actual branch is NOT_VERIFIED; neither branch constitutes a proven least-privilege actor-bound revocation path.",
+    "result": "Cookie-only logout works and is honestly reported. Server revocation remains disabled in the last production receipt; the code path intended for flag-on operation is not proven and has a concrete actor-context/RLS integration mismatch."
+  },
+  "production_evidence": {
+    "batch04": {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599",
+      "result": "Production POST /api/auth/logout returned 200, server_revoked=false; UI explicitly stated current-browser-only logout and other-device sessions unaffected; subsequent /api/session/me was unauthenticated; claimsFullLogout=false."
+    },
+    "database_readonly": {
+      "project_ref": "fwrhxddcpkibsnmddcfl",
+      "queried_at": "2026-12-25",
+      "table": "control.web_session_revocations",
+      "result": "Table exists; relrowsecurity=true; relforcerowsecurity=false; owner=postgres; RLS policy web_session_revocation_owner applies to mohen_app_runtime and requires user_id=control.current_app_user_id() in USING and WITH CHECK; mohen_app_runtime has SELECT/INSERT but not UPDATE and rolbypassrls=false; row count=0. Exact migration version 20261103095024 was not found in supabase_migrations.schema_migrations (count 0), so migration provenance for the present table is not established by that ledger query."
+    },
+    "feature_flag": "Batch-04 server_revoked=false proves flag-off behavior at the 2026-12-23 verification time. Current Vercel secret/flag value was not read; do not infer it remains unchanged.",
+    "production_limit": "No production server_revoked=true receipt, no actual revocation row, and no post-revocation same-token 401 proof. No flag toggle or production revocation write was performed."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP: cookie-only vs server-revoked distinction and failure behavior are explicitly defined.",
+    "engineering": "CONFIRMED_INTEGRATION_RISK_IN_FLAG_ON_PATH: revokeSessionToken/queryRows use generic direct DB helpers without setting moh​​en.session_token required by control.current_app_user_id and the table's RLS policy. Runtime DB role is unverified; app-role branch fails closed, owner branch bypasses RLS because FORCE RLS is off.",
+    "data": "Production revocation table exists, RLS enabled but not forced, no rows. Exact candidate migration provenance not found in queried schema_migrations ledger.",
+    "permission": "mohen_app_runtime is NOBYPASSRLS and policy binds user_id to current_app_user_id; generic auth.ts DB calls do not establish this actor context. Production DB connection identity unknown.",
+    "test": "Unit test stubs revokeSessionToken and tests flag true/false/503 branch; it does not exercise real DB RLS, signed session actor context or production token revocation. Production evidence covers only cookie-only branch.",
+    "root_cause": "Server-side revocation is not enabled in the last verified production behavior. More importantly, the flag-on code path does not use the signed-session app transaction required by the production RLS policy; without runtime identity proof, revocation cannot be certified safe or functional."
+  },
+  "findings": [
+    {
+      "id": "GL012-F01",
+      "type": "PRODUCTION_LIMITATION_CONFIRMED",
+      "detail": "Batch-04 production logout was cookie-only (server_revoked=false); UI accurately disclosed other-device sessions are unaffected. This is not a misleading-success defect."
+    },
+    {
+      "id": "GL012-F02",
+      "type": "CONFIRMED_ENGINEERING_INTEGRATION_RISK",
+      "detail": "revokeSessionToken and getSessionUser use generic run/queryRows without createAppTransaction or setting moh​​en.session_token, while production RLS policy requires current_app_user_id() derived from that token."
+    },
+    {
+      "id": "GL012-F03",
+      "type": "RUNTIME_IDENTITY_NOT_VERIFIED",
+      "detail": "If DATABASE_URL connects as mohen_app_runtime, actor-bound RLS denies revocation insert and hides revocation rows; if it connects as postgres/table owner, RLS is bypassed because FORCE RLS=false. Current deployment DB role for auth.ts was not established."
+    },
+    {
+      "id": "GL012-F04",
+      "type": "PRODUCTION_REVOCATION_EVIDENCE_GAP",
+      "detail": "Production revocation table is empty; no server_revoked=true receipt or same-token post-revoke 401 proof."
+    },
+    {
+      "id": "GL012-F05",
+      "type": "MIGRATION_PROVENANCE_GAP",
+      "detail": "Table exists in production but the queried Supabase schema_migrations ledger has no 20261103095024 entry; source migration is explicitly marked candidate-only, so provenance/authorization path must be reconciled."
+    }
+  ],
+  "limitations": [
+    "本轮只读main、WP-G4-05、Batch-04生产回执和Supabase schema/policy/grant/count/function元数据；未修改代码、Schema、Migration、RLS/GRANT或生产数据。",
+    "未读取或更改MOHEN_REVOCABLE_SESSIONS_ENABLED/Vercel secrets；仅Batch-04证明2026-12-23当时server_revoked=false。",
+    "未执行生产token撤销、未创建revocation row、未验证server_revoked=true；不得启用开关作为测试。",
+    "不能断言生产auth.ts当前连接具体使用postgres还是mohen_app_runtime；将两种可能的安全结果分别记录，实际runtime identity保持NOT_VERIFIED。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "G-03; AUTH-01; logout/session revocation"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md",
+      "blob_sha": "3973d6b35fe99b6a3b89fd26b69e6ad724392361",
+      "locator": "§5.4/§8; GL-012 flag-off/flag-on/503 semantics"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "GL-012 direct AUTH-01; context G-03"
+    },
+    {
+      "path": "apps/web/app/api/auth/logout/route.ts",
+      "blob_sha": "f811a9078ee1a4e915a3a373b45f442032161de8",
+      "locator": "feature flag; revoke; server_revoked response; cookie clear"
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8",
+      "locator": "revocableSessionsEnabled; revokeSessionToken; getSessionUser revocation query"
+    },
+    {
+      "path": "packages/data-access/src/index.mjs",
+      "blob_sha": "cb215700182904192f3e41e002e69fa572439976",
+      "locator": "run/queryRows direct pgRun/pgQueryRows without actor context"
+    },
+    {
+      "path": "packages/data-access/src/node-pg-client.mjs",
+      "blob_sha": "1327e0a14baebc95587fc059f936d313c288ef77",
+      "locator": "pgRun/pgQueryRows direct Pool query"
+    },
+    {
+      "path": "packages/data-access/src/app-transaction.mjs",
+      "blob_sha": "bd3b494ab58471d633a97f43a131475f8d3235b5",
+      "locator": "signed-session SET LOCAL ROLE and moh​​en.session_token context"
+    },
+    {
+      "path": "supabase/migrations/20261103095024_mab_web_session_revocation.sql",
+      "blob_sha": "2792387a4f86d1924df3f27393c941a354a3c8f6",
+      "locator": "candidate-only migration; RLS policy current_app_user_id"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599",
+      "locator": "logout.status=200; server_revoked=false; cookie-only message; afterLogoutAuthenticated=false"
+    },
+    {
+      "path": "tests/unit/stc06-g4-account-session.test.ts",
+      "blob_sha": "d037149a6e611485bc62917cd78c4bafcf1a832b",
+      "locator": "flag off/flag on/503 mocked branch tests"
+    }
+  ]
+}
