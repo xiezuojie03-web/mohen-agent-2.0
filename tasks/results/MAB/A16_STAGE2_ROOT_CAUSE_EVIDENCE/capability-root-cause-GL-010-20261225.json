@@ -1,0 +1,130 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-010",
+  "capability_name": "账户入口与身份摘要",
+  "audited_at": "2026-12-25",
+  "source_head": "737900f70e6075d74e051a8883674bd4627478bf",
+  "verdict": "NO_CURRENT_ROOT_CAUSE_CONFIRMED; HISTORICAL_ACCOUNT_STATUS_PROJECTION_DEFECT_CORRECTED_AND_PRODUCTION_VERIFIED",
+  "root_cause_type": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED; CURRENT_ACCOUNT_STATUS_ENTRY_MEETS_B3_WITH_LIMITATIONS",
+  "final_adjudication": true,
+  "acceptance_status": "PASS_WITH_LIMITATIONS_FOR_ACCOUNT_STATUS_PRESENTATION",
+  "user_behavior": "有效数据库账户打开账户入口时，应看到email/username、既有角色展示和真实AccountStatus；AccountStatus必须来自public.users.status，与Session authenticated状态分离。匿名、失效Session及env-admin虚拟身份不得伪造数据库账户状态。ProductLevel、ManagementRole/GovernanceGrant、ProjectRole、PrincipalStatus、LinkStatus必须保持独立，不得由roles[]推断。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_COMPLETE",
+    "current_b3": "B3 V1.73 G-03; §2.2 Account menu/identity summary; WP-G4-05 §5.1/§7",
+    "direct_mapping_edges": [
+      "G-03"
+    ],
+    "context_edges": [
+      "AUTH-01"
+    ],
+    "requirements": [
+      "account_status only from public.users.status",
+      "return status only for authenticated active DB account",
+      "env-admin virtual identity must not fabricate AccountStatus",
+      "Session authenticated distinct from AccountStatus",
+      "do not show ProductLevel while GL-013 authority HOLD remains",
+      "roles[] is presentation only, not authorization"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-05",
+    "unique_subresponsibility": "GL-010 AccountStatus projection and account menu presentation: session/me and auth/me expose same account_status sourced from public.users.status; GlobalNav shows it only for valid DB account; do not conflate ProductLevel or management authorization.",
+    "evidence": "WP-G4-05 §5.1 and §7 define exact source, response and display rules; historical READY_WITH_LIMITATIONS preceded Batch-04 implementation/production verification."
+  },
+  "engineering_evidence": {
+    "session_api": "apps/web/app/api/session/me/route.ts calls findUserById(s.uid), rejects missing/non-active DB user as unauthenticated, and returns user.account_status=user.status only for active DB accounts; env-admin path does not fabricate database status.",
+    "auth_api": "apps/web/app/api/auth/me/route.ts mirrors the same public.users.status projection for valid DB accounts; anonymous/inactive returns authenticated:false without private status; env-admin does not query or fabricate account status.",
+    "data_source": "apps/web/lib/auth.ts findUserById selects public.users.status with user_id/email/username/roles. The status value is not derived from roles[] or ProductLevel.",
+    "ui": "GlobalNav SessionUser includes account_status; account menu renders '账户状态' via labels active=正常, inactive=未激活, disabled=已停用, deleted=已删除 only when the field is present. Roles display separately; ProductLevel is not rendered.",
+    "boundary": "AccountStatus is a read-only identity summary. It does not grant Admin access, product level, management role, project membership or any GovernanceGrant.",
+    "result": "Current main has the intended API projection and UI display; no current GL-010 engineering omission found."
+  },
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+    "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599",
+    "deployed_commit": "1ed1e9b2",
+    "result": "Production Chromium QA account menu displays '账户状态：正常'; evidence hasAccountStatus=true, hasProductLevel=false, hasPersonalEntry=true. Anonymous menu shows login/register and no Admin/account status. Production API probe records /api/session/me and /api/auth/me account_status=active and no product_level. Escape closes account dialog and returns focus.",
+    "scope_limit": "This proves active QA account presentation and anonymous non-disclosure. It does not prove disabled/deleted account UI display because those accounts are rejected as unauthenticated by design; it does not re-audit Admin service authorization."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP",
+    "engineering": "HISTORICAL_MISSING_ACCOUNT_STATUS_PROJECTION_CORRECTED_IN_CURRENT_MAIN_AND_PRODUCTION_VERIFIED",
+    "data": "public.users.status is the authoritative source; no additional status table or field required.",
+    "permission": "Session validation remains separate from AccountStatus; roles are display/navigation projection only, not authorization.",
+    "test": "Production browser/API evidence confirms active account projection and anonymous absence; disabled/deleted private status is not exposed and was not separately tested as UI.",
+    "documentation": "WP-G4-05 historical source snapshot and some B3 implementation-fact cells still describe APIs without account_status; these are stale relative to current main and Batch-04 production evidence.",
+    "root_cause": "The earlier API/UI omission was addressed by adding the same account_status projection to both auth/me and session/me and rendering it from the authenticated database user. Current code and production evidence show the defect corrected."
+  },
+  "findings": [
+    {
+      "id": "GL010-F01",
+      "type": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED",
+      "detail": "Earlier auth/session APIs did not return account_status and GlobalNav did not display it; current main returns public.users.status through both endpoints and displays it for active DB users."
+    },
+    {
+      "id": "GL010-F02",
+      "type": "PRODUCTION_PRESENTATION_VERIFIED",
+      "detail": "Batch-04 production browser and API verify QA active account status, no ProductLevel, anonymous no private status, and account menu behavior."
+    },
+    {
+      "id": "GL010-F03",
+      "type": "DOCUMENTATION_DRIFT",
+      "detail": "WP-G4-05 historical engineering snapshot and B3 current-fact descriptions still mention missing account_status; current main/production evidence supersede those statements."
+    },
+    {
+      "id": "GL010-F04",
+      "type": "SCOPE_LIMIT",
+      "detail": "AccountStatus display is not Admin authorization and does not imply ProductLevel/ManagementRole/Grant; those remain separate capability boundaries."
+    }
+  ],
+  "limitations": [
+    "本轮只读当前main API/auth/UI、B3/WP与Batch-04生产回执；未修改代码或身份策略。",
+    "生产验证覆盖active QA账户与匿名，不宣称disabled/deleted账户可进入账户菜单。",
+    "Admin服务端授权不属于GL-010，不以导航角色标签推断权限。",
+    "历史报告中的旧代码事实不再作为当前状态依据；本轮未修改B3/WP历史报告。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "G-03; §2.2 account menu and identity summary"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md",
+      "blob_sha": "3973d6b35fe99b6a3b89fd26b69e6ad724392361",
+      "locator": "§5.1; §7; §8; historical implementation snapshot"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "GL-010 direct edge G-03; dependency AUTH-01"
+    },
+    {
+      "path": "apps/web/app/api/session/me/route.ts",
+      "blob_sha": "fa8f798101e3fcdfa6f14977888768fe9424c20c",
+      "locator": "active DB account and account_status response"
+    },
+    {
+      "path": "apps/web/app/api/auth/me/route.ts",
+      "blob_sha": "fa441966c3785603fdc9995ae0ec71231435b71b",
+      "locator": "same account_status projection"
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8",
+      "locator": "findUserById reads public.users.status; session validates active status"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+      "locator": "SessionUser account_status; account menu labels"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599",
+      "locator": "account.menuText; hasAccountStatus; hasProductLevel=false; API account_status probes"
+    }
+  ]
+}
