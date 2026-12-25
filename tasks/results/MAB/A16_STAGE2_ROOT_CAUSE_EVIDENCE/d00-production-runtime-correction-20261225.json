@@ -51,7 +51,25 @@
       "G4",
       "G5"
     ],
-    "limits": "This is one specific authorized production run; it does not authorize a new run or prove the full D00-D05 chain."
+    "limits": "This is one specific authorized production run; it does not authorize a new run or prove the full D00-D05 chain.",
+    "project_data_chain": {
+      "source_records": 1,
+      "source_version_records": 1,
+      "raw_items": 1,
+      "read_runs": 1,
+      "read_units": 1,
+      "y01_source_needs": 1,
+      "y02_catalog_entries": 1,
+      "y03_candidate_verifications": 1,
+      "y04_original_provider_traces": 0,
+      "y05_identity_stratification": "derived from the verified registration and original record and embedded in the validated asset receipt; no separate Y05 table by design",
+      "y06_priority_assessments": 1,
+      "y07_acquisition_attempts": 1,
+      "y08_acquisition_coverages": 1,
+      "private_originals": 1
+    },
+    "y04_note": "Y04 original-provider trace is conditional on supplied evidence; the worker records it only when input.origin_trace is provided. A zero Y04 trace row is not, by itself, a failed D00 stage.",
+    "y05_note": "Y05 identity stratification is derived by deriveSourceIdentityStratification and passed into deriveValidatedAssetReceipt; it is not stored in a separate table. Therefore do not interpret the absence of a Y05 table as missing execution."
   },
   "current_production_readiness": {
     "authority_project": "mohen-d00-authority",
