@@ -1,0 +1,136 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-002",
+  "capability_name": "六工作面全局导航",
+  "audited_at": "2026-12-25",
+  "source_head": "4248f7c1c513a5d1edaaef775490981633f8dfa1",
+  "verdict": "NO_CURRENT_ROOT_CAUSE_CONFIRMED; HISTORICAL_TABLET_NAV_ENGINEERING_DEFECT_CORRECTED_AND_PRODUCTION_PRESENTATION_VERIFIED",
+  "root_cause_type": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED; CURRENT_NAVIGATION_PRESENTATION_MEETS_B3_WITH_ROUTE_VERIFICATION_LIMIT",
+  "final_adjudication": true,
+  "acceptance_status": "PASS_WITH_LIMITATIONS_FOR_NAVIGATION_PRESENTATION_ONLY",
+  "user_behavior": "用户应能从全局导航进入HOME、EXP、Studio、WATCH；通过账户入口或移动五项底栏进入Personal；Admin只向具备相应工作身份的账户呈现入口。当前工作面状态清楚，桌面/平板/手机导航布局不重叠、不溢出，导航显隐仅负责呈现，不代替目标工作面服务端授权。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_COMPLETE",
+    "current_b3": "B3 V1.73 G-03; §2.2 screen-level navigation; WP-G4-05 §3.1/§5.2",
+    "direct_mapping_edges": [
+      "G-03"
+    ],
+    "context_edges": [
+      "G-01",
+      "G-06"
+    ],
+    "requirements": [
+      "Desktop >=1280: brand subtitle, four primary links, search/notification labels and account menu",
+      "Tablet 768-1279: compact 54px single-line top nav, four workface links, hide brand subtitle and tool labels, no mobile bottom nav",
+      "Mobile <768: fixed five-item HOME/EXP/Studio/WATCH/Personal bottom nav; Admin not in bottom bar",
+      "Admin presented conditionally from account/work identity entry; visibility is not authorization",
+      "Personal reachable from account menu and mobile nav",
+      "no Demo top-level link",
+      "active page state via aria-current",
+      "one root GlobalNav, one MobilePrimaryNav and one Host"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-05",
+    "unique_subresponsibility": "GL-002 global navigation presentation: four desktop workface links, conditional Admin entry, Personal account/mobile entry, five-item mobile nav, responsive breakpoints and active-route semantics. Admin server authorization remains outside this WP/capability and is owned by the existing Admin/security chain.",
+    "evidence": "WP-G4-05 scope explicitly includes GL-002 navigation presentation only; its report excludes Admin server authorization re-audit."
+  },
+  "engineering_evidence": {
+    "global_nav": "apps/web/app/components/GlobalNav.tsx NAV_ITEMS contains HOME/EXP/Studio/WATCH; isOperator is derived from session roles operator/reviewer only to present Admin link; account menu exposes Personal Space and conditional Admin entry. Desktop links carry aria-current. This is a presentation projection, not a permission check.",
+    "mobile_nav": "apps/web/app/components/MobilePrimaryNav.tsx contains fixed five items HOME/EXP/Studio/WATCH/Personal; Admin omitted; aria-label and aria-current provided.",
+    "root_shell": "Batch-04 production evidence records exactly one GlobalNav DOM, one MobilePrimaryNav DOM and one Host at all tested widths.",
+    "responsive_css": "Current main apps/web/app/five-ui.css contains explicit @media(min-width:768px) and (max-width:1279px) compact tablet rule; @media(max-width:767px) switches to mobile. The relevant tablet rule is also present in deployed commit 1ed1e9b2. Current CSS additionally retains an older max-width:900px rule, but it does not undo the explicit 768—1279 rule.",
+    "stale_b3_fact": "B3 §2.2 implementation-fact cell still says only max-width:900px adjusts nav and 901—1279 remains desktop. This is stale relative to current main CSS and the deployed Batch-04 browser evidence; the normative design row itself is correct.",
+    "result": "Current main nav presentation matches B3 breakpoints and six-workface entry arrangement. The older tablet CSS defect has been corrected. No current GL-002 engineering omission confirmed."
+  },
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+    "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599",
+    "deployed_commit": "1ed1e9b2",
+    "source_identity": {
+      "global_nav_blob": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+      "mobile_nav_blob": "b7676b78c5a982f0e42375d233cf0c9e49f343d1",
+      "deployed_global_nav_blob": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+      "deployed_mobile_nav_blob": "b7676b78c5a982f0e42375d233cf0c9e49f343d1",
+      "deployed_css_blob": "ad52c4972c1e43bc4f3b1b0cd40a0a4072c2e5b6",
+      "current_css_blob": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+      "relevant_tablet_rule_present_in_both": true
+    },
+    "result": "Production Chromium at 1440/1360/1280 showed four desktop links; 1024/900/820/768 showed four compact desktop links; 767/390/320 showed five mobile items; overflowX=0; one nav DOM, one mobile nav DOM, one Host. QA account saw conditional Admin and Personal; anonymous saw no Admin and retained login/register; Escape closed dialog and restored focus. The evidence is for navigation presentation, not route click-through or Admin service authorization."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP",
+    "engineering": "HISTORICAL_TABLET_NAV_DEFECT_CORRECTED_IN_CURRENT_MAIN_AND_PRODUCTION_VERIFIED; NO_CURRENT_NAV_PRESENTATION_DEFECT_FOUND",
+    "data": "No GL-002 data dependency; navigation reads server session role projection for display.",
+    "permission": "Admin link visibility based on operator/reviewer role is presentation only; Admin server authorization is separate and not adjudicated here.",
+    "test": "Production viewport/layout evidence verified; full six-route click-through and target service readiness are not proven by this navigation receipt.",
+    "documentation": "B3 §2.2 implementation-fact text is stale and should be refreshed; this does not alter its normative navigation design.",
+    "root_cause": "The historical tablet navigation mismatch was corrected by adding the explicit 768—1279 compact rule before Batch-04 production verification. Current code and deployed nav component blobs match. No current GL-002 root cause remains confirmed."
+  },
+  "findings": [
+    {
+      "id": "GL002-F01",
+      "type": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED",
+      "detail": "The prior tablet navigation mismatch (901—1279 using desktop layout) is corrected by the explicit 768—1279 compact rule and verified in Batch-04 production Chromium."
+    },
+    {
+      "id": "GL002-F02",
+      "type": "CURRENT_PRODUCTION_PRESENTATION_VERIFIED",
+      "detail": "Four desktop/tablet links, five mobile items, conditional Admin/Personal entry, single root nav/Host and zero horizontal overflow verified at 320—1440px sampled widths."
+    },
+    {
+      "id": "GL002-F03",
+      "type": "DOCUMENTATION_DRIFT",
+      "detail": "B3 §2.2 current implementation fact still reports only max-width:900px; it conflicts with current main and production evidence. Normative design remains correct."
+    },
+    {
+      "id": "GL002-F04",
+      "type": "SCOPE_LIMIT",
+      "detail": "Nav link visibility does not prove Admin server authorization or complete route/service readiness; those remain owned by separate WP/route journeys."
+    }
+  ],
+  "limitations": [
+    "本轮复用Batch-04生产浏览器证据；GlobalNav与MobilePrimaryNav源码Blob与当前main完全一致，CSS相关tablet规则在部署版本与当前main均存在。",
+    "本轮未重新运行浏览器；生产证据只覆盖导航呈现/视口布局/入口显隐/Escape焦点返回，不代表六个目标工作面的服务能力全部PASS。",
+    "Admin服务端权限不属于GL-002本项审计，不从roles标签推导真实授权。",
+    "B3当前实现事实陈旧，需后续文档事实刷新；未在本轮修改B3。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "G-03; §2.2 navigation breakpoints and six-workface entry design"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md",
+      "blob_sha": "3973d6b35fe99b6a3b89fd26b69e6ad724392361",
+      "locator": "§3.1; §4; §5.2; GL-002 scope"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "GL-002 direct edge G-03; dependencies G-01/G-06"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+      "locator": "NAV_ITEMS; visibleNav; account menu"
+    },
+    {
+      "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+      "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1",
+      "locator": "five fixed mobile items"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+      "locator": "tablet 768—1279 compact nav; mobile <768 switch"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599",
+      "locator": "viewport_summary; account; anonymous; Escape focus; zoom summary"
+    }
+  ]
+}
