@@ -28,7 +28,12 @@
     "capabilities_with_at_least_one_historical_stable_clause_id_still_found_in_v173": 152,
     "capabilities_without_any_historical_stable_clause_found_in_v173": 156,
     "capabilities_with_historical_mapping_refs": 69,
-    "capabilities_without_historical_mapping_refs": 239
+    "capabilities_without_historical_mapping_refs": 239,
+    "current_v173_stable_clause_ids": 13,
+    "historical_v142_b3_stable_clause_ids": 11,
+    "historical_308_matrix_stable_clause_ids": 10,
+    "current_stable_clause_ids_added_after_v142": 2,
+    "historical_stable_clause_ids_omitted_from_308_matrix": 1
   },
   "warning": "Exact capability-ID mentions and historical stable-clause IDs are locator evidence only. They do not create or remove Mapping edges. All current edges must be reconstructed from current B3 V1.73 responsibility, capability-level design, WP, code and production evidence.",
   "rows": [
@@ -6171,5 +6176,96 @@
       "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; HISTORICAL_TRIGGER_EVIDENCE_MISSING; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
       "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED"
     }
-  ]
+  ],
+  "stable_clause_delta": {
+    "current_v173_ids": [
+      "B3-CL-ACC-001",
+      "B3-CL-AGENT-001",
+      "B3-CL-API-001",
+      "B3-CL-ENV-001",
+      "B3-CL-HIST-001",
+      "B3-CL-HOME-NEARBY-001",
+      "B3-CL-HOST-001",
+      "B3-CL-IDENTITY-001",
+      "B3-CL-PDW-001",
+      "B3-CL-REG-001",
+      "B3-CL-RUNTIME-001",
+      "B3-CL-STUDIO-001",
+      "B3-CL-UX-001"
+    ],
+    "historical_v142_b3_ids": [
+      "B3-CL-ACC-001",
+      "B3-CL-AGENT-001",
+      "B3-CL-API-001",
+      "B3-CL-ENV-001",
+      "B3-CL-HIST-001",
+      "B3-CL-HOST-001",
+      "B3-CL-PDW-001",
+      "B3-CL-REG-001",
+      "B3-CL-RUNTIME-001",
+      "B3-CL-STUDIO-001",
+      "B3-CL-UX-001"
+    ],
+    "historical_308_matrix_ids": [
+      "B3-CL-ACC-001",
+      "B3-CL-AGENT-001",
+      "B3-CL-API-001",
+      "B3-CL-ENV-001",
+      "B3-CL-HOST-001",
+      "B3-CL-PDW-001",
+      "B3-CL-REG-001",
+      "B3-CL-RUNTIME-001",
+      "B3-CL-STUDIO-001",
+      "B3-CL-UX-001"
+    ],
+    "current_ids_added_after_v142": [
+      "B3-CL-IDENTITY-001",
+      "B3-CL-HOME-NEARBY-001"
+    ],
+    "historical_b3_id_not_in_308_matrix": [
+      "B3-CL-HIST-001"
+    ],
+    "matrix_ids_not_present_in_historical_v142_b3": [],
+    "interpretation": "Current B3 has 13 stable clauses. The V1.42 B3 had 11. The 308 strategy/matrix snapshot records only 10 of those 11 and omits HIST. Two further stable clauses were added after V1.42: IDENTITY and HOME-NEARBY. These are mapping crosswalk candidates requiring current 308-capability decisions; no direct edges are inferred solely from their existence."
+  },
+  "new_clause_candidate_sets": {
+    "B3-CL-HOME-NEARBY-001": {
+      "direct_candidate_capabilities": [
+        "HOM-008"
+      ],
+      "contextual_candidates": [
+        "EXP-007",
+        "EXP-008"
+      ],
+      "reason": "The clause explicitly defines HOME-08 nearby clue semantics, position source/authorization and SpatialEvidenceClaim; EXP map/historical-map capabilities may be related but no direct edge is established."
+    },
+    "B3-CL-IDENTITY-001": {
+      "candidate_capabilities": [
+        "GL-010",
+        "GL-014",
+        "GL-015",
+        "ADM-018",
+        "ADM-021",
+        "ADM-030",
+        "PER-001",
+        "PER-002",
+        "STD-R02",
+        "XWK-014",
+        "XWK-016",
+        "MOH-012"
+      ],
+      "reason": "The clause spans identity/request context, authorization recheck, human responsibility and Admin mapping. These capability IDs are candidates for capability-by-capability scope analysis, not asserted direct edges."
+    },
+    "B3-CL-HIST-001": {
+      "cross_cutting_candidate_capabilities": [
+        "KNO-001",
+        "KNO-011",
+        "KNO-018",
+        "EXP-007",
+        "EXP-008",
+        "EXP-029"
+      ],
+      "reason": "The clause governs current entry pointer, historical frozen input, engineering fact time and historical evidence validity. Treat initially as cross-cutting evidence provenance; do not assign direct business edges without an explicit capability contract."
+    }
+  }
 }
