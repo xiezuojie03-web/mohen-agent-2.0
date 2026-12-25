@@ -213,7 +213,7 @@
     },
     {
       "path": "apps/web/app/lib/mohen/types.ts",
-      "blob_sha": "a1a3bd0c5f2a57a9dbb4dfe9f4a9d22c8b0d5c4a"
+      "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
     },
     {
       "path": "apps/web/app/api/studio/research-tasks/[id]/status/route.ts",
@@ -258,6 +258,11 @@
     {
       "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
       "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md",
+      "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93",
+      "locator": "§4当前main历史基线；仅作历史研究边界，不继承为当前实现事实"
     }
   ],
   "limitations": [
