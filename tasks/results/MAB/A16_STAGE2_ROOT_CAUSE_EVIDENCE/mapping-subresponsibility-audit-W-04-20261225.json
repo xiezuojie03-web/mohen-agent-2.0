@@ -1,0 +1,126 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "W-04",
+  "mapping_title": "私有媒资代理与逐请求rights",
+  "audited_main_head": "266577a60a731333f33f709b1d155486cb24a8ba",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "section": "W-04; ADAPT_EXTEND + KEEP; WAT-020",
+    "rules": [
+      "同一WorkRevision内按display显式allowed和原件Hash校验媒资",
+      "逐请求重验PublishedPointer/WorkRevision/G5/rights/Owner/Project/Storage对象",
+      "access_view、display、quote三类权利不得互相推导",
+      "缺失、unknown、restricted、denied均不展示；同Revision合法媒资→合法文字/旁白→停止消费",
+      "不得跨Revision、跨作品、外部URL或旧缓存替代"
+    ]
+  },
+  "mapping_relationship": {
+    "direct_capability_ids": [
+      "WAT-021",
+      "WAT-006",
+      "WAT-020"
+    ],
+    "direct_count": 3,
+    "context_or_dependency_capability_ids": [
+      "KNO-019",
+      "GAT-010"
+    ],
+    "context_or_dependency_count": 2,
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+  },
+  "code_facts": [
+    {
+      "path": "apps/web/app/api/works/media/[assetId]/route.ts",
+      "blob_sha": "dc4898eab6b3ee42c268d18e8dbccfac9f4c38c1",
+      "fact": "Every request calls listWatchEligible; exact asset must be referenced by a currently eligible WorkRevision; asset verified and display=allowed; private original STORED_VERIFIED; asset/original SHA match; image content type allowlist; Owner/Project binding; storage.readVerified verifies bytes/hash/length; all failures return 404 no-store without revealing private key/reason."
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66",
+      "fact": "Published WorkRevision catalogue is built through current qualification and public projection; exact revision qualification is rechecked."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+      "fact": "Batch-16 production 34/34 verifies ineligible/missing media paths return 404, no-store and do not leak storage keys or internal reason; source display rights tightening makes catalogue zero/detail 404, restoring rights restores eligible work. No positive media byte 200 was verified."
+    },
+    {
+      "path": "tests/unit/stc06-batch03-media-proxy.test.ts",
+      "fact": "Six isolated proxy tests cover allowed same-owner media, rights revocation, missing object, wrong bytes/hash, cross-owner/project rejection and invalid IDs; isolated tests do not replace production positive-byte verification."
+    }
+  ],
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "private_bucket": {
+      "id": "mohen-private-originals",
+      "public": false
+    },
+    "published_eligible_studio_revisions": 1,
+    "eligible_revision_media_reference_count": 0,
+    "public_assets": {
+      "total": 7,
+      "verified": 7,
+      "display_allowed": 1,
+      "display_unknown_or_unset": 6
+    },
+    "asset_original_join": {
+      "verified_assets_with_private_original": 1,
+      "display_allowed_with_bucket_object": 0,
+      "display_allowed_missing_bucket_object": 1
+    },
+    "private_originals": {
+      "total": 101,
+      "stored_verified": 95,
+      "stored_verified_with_bucket_object": 12,
+      "stored_verified_missing_bucket_object": 83
+    },
+    "positive_media_http_200": "NOT_VERIFIED",
+    "storage_backend_environment_and_http_availability": "NOT_VERIFIED"
+  },
+  "findings": [
+    {
+      "id": "W04-F01",
+      "status": "CONFIRMED_POSITIVE_WITH_LIMIT",
+      "class": "E per-request qualification and rights",
+      "finding": "Media proxy is implemented with per-request eligible WorkRevision check, explicit display right, exact Owner/Project binding, STORED_VERIFIED original, SHA equality, allowlisted image type and verified storage read; all errors fail closed as 404/no-store."
+    },
+    {
+      "id": "W04-F02",
+      "status": "CONFIRMED_POSITIVE_WITH_LIMIT",
+      "class": "E negative production paths",
+      "finding": "Batch-16 production verified invalid/missing/unqualified assets and rights tightening return 404; restoring display rights restores catalogue. It did not verify a positive media-byte response."
+    },
+    {
+      "id": "W04-F03",
+      "status": "CONFIRMED_EXPERIENCE_BLOCKER",
+      "class": "E source media availability",
+      "finding": "The only currently eligible Studio WorkRevision has zero media references. Of 7 public.assets rows, all are status verified, but 6 display rights are unknown/unset and the single display=allowed asset has no matching private Bucket object. Among 95 STORED_VERIFIED private originals, only 12 have a matching object in the private bucket; 83 do not."
+    },
+    {
+      "id": "W04-F04",
+      "status": "NOT_VERIFIED",
+      "class": "E storage backend",
+      "finding": "Production storage adapter selects remote private storage unless MOHEN_PRIVATE_ORIGINAL_LOCAL_FS=true; available evidence does not establish current deployed environment selection or successful positive HTTP byte delivery."
+    },
+    {
+      "id": "W04-F05",
+      "status": "CONFIRMED_BOUNDARY",
+      "class": "D rights separation",
+      "finding": "access_view, display and quote remain independent action-specific rights; a general cleared status/license cannot substitute for display authorization. Public UI should not disclose private storage key or internal failure reason."
+    },
+    {
+      "id": "W04-F06",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "WAT-021/WAT-006/WAT-020 have direct W-04 edges and KNO-019/GAT-010 dependency edges, but each direct capability has not yet been independently mapped to one unique WP construction subresponsibility and a positive/negative production receipt."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS",
+  "restrictions": [
+    "Read-only source code, Batch-16 production evidence and current production aggregate storage/rights queries.",
+    "No object upload, download, storage configuration, public URL, rights change, publication change or deployment.",
+    "No W-04 Mapping PASS; no positive media byte 200 claimed."
+  ]
+}
