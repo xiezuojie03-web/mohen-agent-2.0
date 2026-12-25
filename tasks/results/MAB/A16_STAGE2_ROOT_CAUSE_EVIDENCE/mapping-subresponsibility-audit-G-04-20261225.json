@@ -1,0 +1,310 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "20dcc19337c07b9ec5749e9223490c718503eee9",
+  "mapping_id": "G-04",
+  "mapping_title": "唯一全局MohenHost、Mark/Hint/Panel",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "section": "§6.1 G-04; §11.2; §13.6.1; §2.2—§2.5"
+  },
+  "direct_capability_edges": [
+    "GL-003",
+    "EXP-017",
+    "EXP-019",
+    "STD-006",
+    "MOH-001",
+    "MOH-003",
+    "MOH-004",
+    "MOH-005",
+    "MOH-002",
+    "MOH-008",
+    "MOH-019",
+    "MOH-016"
+  ],
+  "context_or_dependency_edges": [
+    "GL-016",
+    "GL-017",
+    "EXP-015",
+    "EXP-016",
+    "EXP-018",
+    "EXP-014",
+    "EXP-005",
+    "DLG-007",
+    "STD-004",
+    "STD-C05",
+    "STD-C09",
+    "ADM-027",
+    "ADM-026",
+    "MOH-007",
+    "MOH-011",
+    "MOH-013",
+    "MOH-014",
+    "MOH-015",
+    "MOH-017",
+    "MOH-018",
+    "MOH-020",
+    "XWK-012",
+    "XWK-019"
+  ],
+  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "sub_responsibilities": [
+    {
+      "id": "G04-SR01",
+      "responsibility": "RootLayout唯一挂载MohenHostProvider/MohenHost，不随工作面切换产生第二Host",
+      "capability_links": [
+        "MOH-001",
+        "STD-006"
+      ],
+      "status": "PRODUCTION_BROWSER_VERIFIED_FOR_SIX_WORKFACES",
+      "evidence": "RootLayout statically mounts one provider and one Host; STC06_BATCH04_HOST_PROD_VERIFY 2026-12-23 records hostCount=1/navCount=1/mobileNavCount=1/sealCount=1 for HOME/EXP/Studio/WATCH/Personal/Admin, hasSecondChat=0."
+    },
+    {
+      "id": "G04-SR02",
+      "responsibility": "六工作面Adapter提供最小WorkfaceContext、TypedRefs、ReturnAnchor及同一LiveTask状态订阅",
+      "capability_links": [
+        "GL-003",
+        "MOH-008"
+      ],
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "evidence": "All six workface components register adapters and use subscribeLiveTaskState; stc06-live-host-integration test explicitly asserts all six subscribe to same Live task store and Studio adapter supplies real taskRef. Production browser sees context summary on all six; however only Studio has projectRef for task creation, other five correctly refuse and preserve input."
+    },
+    {
+      "id": "G04-SR03",
+      "responsibility": "Mark/Presence、Hint、Panel的呈现与控制；Presence、Panel、Task三轴分离",
+      "capability_links": [
+        "MOH-001",
+        "MOH-002",
+        "MOH-003"
+      ],
+      "status": "PARTIAL_DEMO_AND_LIVE_TASK_PRESENT",
+      "evidence": "MohenHost renders Mark and Panel; host-state computes QUIET/OPEN/COLLABORATING from open/presentation/real receipt; Live task receipt drives task state. Hint-generating effect is gated by isDemoMode, so proactive hint is Demo-only in current main."
+    },
+    {
+      "id": "G04-SR04",
+      "responsibility": "Docked/Overlay双呈现、DockWidth 320—520px、窄视口降级",
+      "capability_links": [
+        "MOH-003",
+        "MOH-004"
+      ],
+      "status": "STATIC_CODE_PRESENT_BROWSER_NOT_VERIFIED",
+      "evidence": "host-context default overlay/400px, supports docked on capable surfaces at >=1100px, width clamped 320—520, auto reverts to overlay when narrow. No current production viewport/interaction test in this evidence."
+    },
+    {
+      "id": "G04-SR05",
+      "responsibility": "用户布局偏好保持（EXP-019），包括presentation/dockWidth",
+      "capability_links": [
+        "EXP-019"
+      ],
+      "status": "NOT_IMPLEMENTED_IN_CURRENT_HOST",
+      "evidence": "presentation and dockWidth are React useState defaults; no persistence/localStorage/account preference binding in host-context. preferences.ts/account preferences only model audioMuted/proactiveHints/promptTypes, not layout. Remount resets layout choice and width."
+    },
+    {
+      "id": "G04-SR06",
+      "responsibility": "Live Host复用既有M5 ResearchTask/ResearchEvent/TaskReceipt/Checkpoint，不创建第二任务真源",
+      "capability_links": [
+        "GL-017",
+        "MOH-002",
+        "STD-006"
+      ],
+      "status": "PRODUCTION_BROWSER_AND_READONLY_API_VERIFIED_WITH_LIMITATIONS",
+      "evidence": "LiveTaskStore uses existing POST /api/studio/projects and /api/studio/research-tasks, GET status/events, same idempotency key on retry, derives TaskReceipt; production probe shows QA status/events 200, peer 403, anon 401; real task 0b287f41 had 51 receipts and 8 events. No new Host task database."
+    },
+    {
+      "id": "G04-SR07",
+      "responsibility": "真实用户确认前不发送；拒绝零写；任务状态/结果仅按真实回执派生",
+      "capability_links": [
+        "MOH-002",
+        "MOH-019"
+      ],
+      "status": "PRODUCTION_BROWSER_VERIFIED_FOR_PREVIEW_AND_REJECT",
+      "evidence": "Production batch04 Studio input creates confirmation proposal; rejecting results in no projects/research-tasks write requests. Other five workfaces refuse without a bound personal project and retain input. Unit tests cover confirm→existing routes, idempotency, unknown result reconciliation, 401/403 clearing and TaskReceipt mapping."
+    },
+    {
+      "id": "G04-SR08",
+      "responsibility": "Live task polling, single subscription, refresh/reconnect and failure recovery",
+      "capability_links": [
+        "MOH-019",
+        "GL-003"
+      ],
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "evidence": "LiveTaskStore singleton and tests verify one subscription, same task retention, polling, retry, no auto-restart on pause/stop. Batch04 reload restore shows same task/Checkpoint/Brief and status 200; however offline→online probe records sameTaskStillShown=false in one step, requiring targeted recheck."
+    },
+    {
+      "id": "G04-SR09",
+      "responsibility": "Demo/Live isolation; DemoSession uses deterministic DemoMohenAdapter and network guard; Demo cannot carry Live private task projection",
+      "capability_links": [
+        "MOH-001",
+        "STD-006"
+      ],
+      "status": "STATIC_AND_UNIT_TESTED",
+      "evidence": "Mode is DemoSession presence; entering Demo clears Live store, installs network guard, DemoMohenAdapter creates simulated receipt; exit disposes adapter. Existing STC-01 tests verify no /api calls in Demo."
+    },
+    {
+      "id": "G04-SR10",
+      "responsibility": "Live ContextEnvelope and cross-workface handoff remain G-05 responsibility, not G-04",
+      "capability_links": [
+        "MOH-008"
+      ],
+      "status": "NOT_IMPLEMENTED_IN_LIVE_G04_CONTEXT_EXPECTED_G05",
+      "evidence": "host-context envelope/handoffTrail are derived only from DemoSession; requestHandoff returns immediately in Live mode. B3 §6.1 explicitly assigns ContextEnvelope/Receipt/Checkpoint to G-05; do not misattribute to G-04."
+    },
+    {
+      "id": "G04-SR11",
+      "responsibility": "User mute/autoHint temporary overrides do not mutate account preferences; account-level preference source remains Personal API",
+      "capability_links": [
+        "MOH-005"
+      ],
+      "status": "STATIC_CODE_PRESENT",
+      "evidence": "Host controls create current-surface preferenceOverride; audio mute only affects audio and proactiveHints does not block user-initiated task; accountPreferences read from /api/personal/preferences. No account preference write occurs through Host controls."
+    },
+    {
+      "id": "G04-SR12",
+      "responsibility": "Live proactive Hint / automatic suggestions (MOH-016)",
+      "capability_links": [
+        "MOH-016"
+      ],
+      "status": "DEMO_ONLY_LIVE_NOT_CONNECTED",
+      "evidence": "host-context useEffect returns unless isDemoMode; DEMO_MOHEN_SUGGESTIONS supply hints only in Demo. Live branch does not derive or subscribe a proactive Hint source."
+    },
+    {
+      "id": "G04-SR13",
+      "responsibility": "AllowedActions and security authority remain server-side; Host does not infer roles or grant permission",
+      "capability_links": [
+        "MOH-008"
+      ],
+      "status": "HOLD_BY_DESIGN_BOUNDARY",
+      "evidence": "All six adapters return getAllowedActions=[]; this is explicitly documented as honest empty until P1-02/E-04 action authorization and does not itself prove missing code. Context/TypedRefs are not credentials."
+    }
+  ],
+  "wp_traceability": {
+    "candidate_wps": [
+      "WP-G4-04"
+    ],
+    "wp_g4_04": {
+      "scope": [
+        "GL-003",
+        "GL-017",
+        "XWK-012"
+      ],
+      "historical_verdict": "READY_WITH_LIMITATIONS",
+      "independent_review": "PASS_WITH_LIMITATIONS",
+      "report_blob": "78533583c44d6e65aa77964031e8ea8cf9fdcb93",
+      "review_blob": "394bda00086c9a9b7d9238958f76ef2394f1253a",
+      "baseline": "2026-12-20/21"
+    },
+    "finding": "WP-G4-04 report/review correctly describe then-current Live Host NOT_CONNECTED, but they predate STC06-HOST-20261222 integration and 2026-12-23 production verification. They are historical design/remediation evidence only. Current G-04 additional capabilities EXP-017/019, STD-006, MOH-001—020 need explicit mapping from each subresponsibility to WP-G4-04, other WP(s), and acceptance evidence. G-05 responsibilities are separate and not included as G-04 pass.",
+    "status": "PARTIAL_NOT_CURRENTLY_RECONCILED"
+  },
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+    "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a",
+    "captured_at": "2026-12-23T03:21:09.592Z",
+    "summary": "Six workfaces each one Host/Nav/MobileNav/Seal and no second chat. Studio preview/confirm prompt, rejection zero writes; HOME/EXP/WATCH/Personal/Admin correctly refuse without personal ProjectRef. QA status/events 200; peer 403; anonymous 401. Real task read shows done with 51 receipts and 8 events, but material rights/state leads Host to display WAITING_INPUT, not COMPLETED.",
+    "anomaly": "After offline→online probe, sameTaskStillShown=false despite subsequent reload restore showing same task/Checkpoint/Brief. Keep targeted reconnect validation open.",
+    "cache_finding": "Peer denial for events endpoint returned cache-control public,max-age=0,must-revalidate while QA 200 was private,no-store. This is an events Route/cache boundary finding for G-05/Route owner; not a Host UI permission grant."
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/app/layout.tsx",
+      "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/adapter-contract.ts",
+      "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-state.ts",
+      "blob_sha": "048c167eeab815a7aea884a4a2d3e48ce0caea3e"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task.ts",
+      "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/preferences.ts",
+      "blob_sha": "30e11039f1ca559f53049ef5efd67217556b3bf0"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-task-sync.ts",
+      "blob_sha": "6ff1ca08d7947d8c68b3d704cb59abba51be77fe"
+    },
+    {
+      "path": "tests/unit/stc06-live-host-integration.test.ts",
+      "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+    }
+  ],
+  "findings": [
+    {
+      "id": "G04-F01",
+      "type": "HISTORICAL_EVIDENCE_STALE",
+      "finding": "WP-G4-04 2026-12-20/21 claims Live Host NOT_CONNECTED, no Live messages/receipts, no task subscription. Current main after STC06-HOST-20261222 has Live M5 integration and six adapters subscribe to same Live store; Batch04 production browser/API evidence confirms it.",
+      "status": "CONFIRMED_HISTORICAL_BASELINE_SUPERSEDED"
+    },
+    {
+      "id": "G04-F02",
+      "type": "ENGINEERING",
+      "finding": "EXP-019 layout preference is not persisted: presentation/dockWidth are local React state and reset on Host remount; account preferences do not include layout fields.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "G04-F03",
+      "type": "ENGINEERING",
+      "finding": "MOH-016 automatic Hint/suggestion is Demo-only; Live path does not source or render proactive hints.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "G04-F04",
+      "type": "CROSS_WORKFACE_LIMITATION",
+      "finding": "Live task creation currently works only from Studio with a bound personal ProjectRef; other five workfaces correctly refuse and preserve input. This is not a false success, but end-to-end cross-workface task continuity remains incomplete and needs individual WP/G-05 integration.",
+      "status": "CONFIRMED_LIMITATION"
+    },
+    {
+      "id": "G04-F05",
+      "type": "RUNTIME_RECOVERY",
+      "finding": "Batch04 offline→online probe records sameTaskStillShown=false, while later reload restoration succeeds. Exact transition needs a targeted current browser retest.",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "G04-F06",
+      "type": "G05_BOUNDARY",
+      "finding": "Live ContextEnvelope/handoffTrail is not implemented in G-04 provider; Demo only. This is expected G-05 scope and must be audited there, not attributed to G-04.",
+      "status": "CONFIRMED_SCOPE_BOUNDARY"
+    },
+    {
+      "id": "G04-F07",
+      "type": "SECURITY_CACHE",
+      "finding": "Production peer-denied GET events response had public cache-control; QA success was private,no-store. Review current events Route and denial response headers under G-05/route ownership.",
+      "status": "CONFIRMED_PRODUCTION_EVIDENCE"
+    },
+    {
+      "id": "G04-F08",
+      "type": "EVIDENCE",
+      "finding": "Batch04 browser evidence covers six Host mounts, Studio preview/reject, five other workface refusals, task status/event read and reload restoration; it does not prove successful user task creation from all six workfaces or live hint/layout preference persistence.",
+      "status": "CONFIRMED_SCOPE_LIMIT"
+    }
+  ],
+  "validation": {
+    "production_browser": "RUN_AND_CAPTURED_2026-12-23",
+    "production_api_readonly": "QA 200; peer 403; anon 401",
+    "unit_tests": "22 in stc06-live-host-integration.test.ts; CI current code test result must be checked separately",
+    "current_browser_retest": "NOT_RUN_IN_THIS_AUDIT_UNIT",
+    "production_database": "No new direct DB query; uses stored production evidence."
+  },
+  "verdict": "LIVE_M5_HOST_TASK_INTEGRATION_PRODUCTION_VERIFIED_FOR_STUDIO_WITH_SIX_SURFACE_CONTEXT_AND_REFUSAL_BOUNDARIES; EXP019_LAYOUT_PERSISTENCE_AND_MOH016_LIVE_HINTS_MISSING; G05_ENVELOPE_HANDOFF_AND_CROSS_SURFACE_CREATION_NOT_YET_VERIFIED",
+  "next": "Continue G-05 sub-responsibility audit; recheck live reconnect anomaly and events denial cache header under G-05/route ownership; map G-04 capabilities and WP scope."
+}
