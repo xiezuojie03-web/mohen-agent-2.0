@@ -34,16 +34,16 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 56,
-    "total_current_v173_relationships_reconfirmed_in_308_scan": 110,
-    "extra_relationship_rows_not_in_54": 56,
+    "additional_current_v173_capability_relationships_reconfirmed": 81,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 135,
+    "extra_relationship_rows_not_in_54": 81,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 110,
-    "remaining_capability_rows_for_step4": 198,
-    "extra_direct_edges": 68,
-    "extra_context_or_dependency_edges": 55,
-    "total_direct_or_cross_cutting_direct_edges": 150,
-    "total_context_or_dependency_edges": 82,
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 135,
+    "remaining_capability_rows_for_step4": 173,
+    "extra_direct_edges": 93,
+    "extra_context_or_dependency_edges": 85,
+    "total_direct_or_cross_cutting_direct_edges": 175,
+    "total_context_or_dependency_edges": 112,
     "historical_mapping_ref_capabilities": 69,
     "historical_mapping_ref_capabilities_retraced": 69,
     "historical_unchanged_ref_rows_retraced": 15
@@ -6781,6 +6781,311 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "Current G-05 owns ContextEnvelope/Receipt/Checkpoint and requires per-tool-call authorization recheck against current Session-authorized objects; AUTH-02 owns physical private-schema/RLS/GRANT enforcement. AUTH-01 is trusted identity context; M5-02 is Agent/Provider execution dependency, not the generic action authorization owner."
+    },
+    {
+      "capability_id": "EXP-001",
+      "name": "多入口自主探索",
+      "direct_edges": [
+        "X-02"
+      ],
+      "context_edges": [
+        "C-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns Candidate/Focus/Trail/Branch/Transition/Checkpoint exploration state; C-03 is a specific EXP↔WATCH entry context."
+    },
+    {
+      "capability_id": "EXP-002",
+      "name": "自然语言追问",
+      "direct_edges": [
+        "M5-02"
+      ],
+      "context_edges": [
+        "G-05",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-02 owns Agent+Provider collaboration; G-05 owns ContextEnvelope/Receipt; X-02 preserves EXP Focus/Trail continuity."
+    },
+    {
+      "capability_id": "EXP-003",
+      "name": "情境识别",
+      "direct_edges": [
+        "M5-02"
+      ],
+      "context_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-02 is the Agent execution responsibility; G-05 supplies minimum task context/receipt. Capability-level design evidence remains class-7/unverified; edge does not close it."
+    },
+    {
+      "capability_id": "EXP-004",
+      "name": "墨痕叙事引导",
+      "direct_edges": [
+        "M5-02"
+      ],
+      "context_edges": [
+        "X-01",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-02 owns Agent narrative guidance/execution; X-01 provides evidence/relation boundaries and X-02 Focus/Claim/Source/Trail context."
+    },
+    {
+      "capability_id": "EXP-005",
+      "name": "视觉舞台呈现",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 explicitly owns EXP stage and evidence/time-space/relation presentation; G-04 supplies unique Host rendering. Visual stage production remains unverified."
+    },
+    {
+      "capability_id": "EXP-006",
+      "name": "时空连续表达",
+      "direct_edges": [
+        "X-04"
+      ],
+      "context_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-04 owns spatial evidence and S1-S5; X-02 owns Trail/Transition/Checkpoint continuity. Current spatial panel still lacks geometry/map rendering."
+    },
+    {
+      "capability_id": "EXP-009",
+      "name": "时间线与年代表达",
+      "direct_edges": [
+        "X-02"
+      ],
+      "context_edges": [
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns temporal exploration Trail/Transition/Checkpoint sequence; X-01 supplies evidence/time-precision and uncertainty boundary."
+    },
+    {
+      "capability_id": "EXP-010",
+      "name": "人物/事件/地点关系探索",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns relation/evidence/endpoint/provenance/uncertainty; X-02 supplies focus and exploration path."
+    },
+    {
+      "capability_id": "EXP-011",
+      "name": "对照与比较",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns comparable relation/evidence and uncertainty boundary; X-02 maintains the comparison focus and exploration state."
+    },
+    {
+      "capability_id": "EXP-012",
+      "name": "典籍与原件线索",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns EXP source/evidence presentation and provenance boundary; S-03 is the upstream source/original/rights production chain. No direct D00 acquisition is inferred."
+    },
+    {
+      "capability_id": "EXP-013",
+      "name": "发现与解释呈现",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_edges": [
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns EXP stage/evidence/relation presentation; M5-02 is the Agent interpretation/guidance dependency."
+    },
+    {
+      "capability_id": "EXP-014",
+      "name": "证据面板按需查看",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns evidence panel/source/claim state; G-04 provides the unique Host surface. Current relation detail remains 423/HOLD."
+    },
+    {
+      "capability_id": "EXP-015",
+      "name": "证据面板状态控制",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns evidence panel state and fail-closed UNKNOWN; G-04 provides the shared Host surface. Capability-level design maturity remains evidence-insufficient."
+    },
+    {
+      "capability_id": "EXP-016",
+      "name": "叙事面板状态控制",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns EXP stage/panel state; G-04 provides Host presentation. Server-side recovery state remains unimplemented."
+    },
+    {
+      "capability_id": "EXP-018",
+      "name": "视觉舞台优先",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns EXP stage priority; G-04 owns unique Host/panel composition. Main-stage/default-collapsed-panel design is complete."
+    },
+    {
+      "capability_id": "EXP-019",
+      "name": "用户布局偏好保持",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_edges": [
+        "G-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns unique Host Docked/Overlay layout and user layout preference; G-06 supplies shared tokens/accessibility primitives. uiPreferences remain distinct from EPHEMERAL ObservationState."
+    },
+    {
+      "capability_id": "EXP-020",
+      "name": "探索轨迹",
+      "direct_edges": [
+        "X-02"
+      ],
+      "context_edges": [
+        "X-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 directly owns Trail/Transition/Branch/Checkpoint; X-03 is the Owner-only/Operator Grant security boundary for private EXP sessions."
+    },
+    {
+      "capability_id": "EXP-021",
+      "name": "返回起点与上一步",
+      "direct_edges": [
+        "X-02"
+      ],
+      "context_edges": [
+        "X-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns root object, previous/next and branch-head semantics; X-03 supplies private session ownership/Operator Grant boundary."
+    },
+    {
+      "capability_id": "EXP-022",
+      "name": "分支探索",
+      "direct_edges": [
+        "X-02"
+      ],
+      "context_edges": [
+        "X-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns Branch/fork point/independent head/recovery; X-03 supplies private session ownership/Operator Grant boundary."
+    },
+    {
+      "capability_id": "EXP-023",
+      "name": "发现记录",
+      "direct_edges": [
+        "X-02"
+      ],
+      "context_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns Trail/Transition/Discovery path records; S-03/M5-01 are downstream D04/L4 asset and D/L/G production context. Explicit DiscoveryRecord↔D04/L4 asset/evidence/revision contract remains a design gap."
+    },
+    {
+      "capability_id": "EXP-024",
+      "name": "以对象继续探索",
+      "direct_edges": [
+        "X-02"
+      ],
+      "context_edges": [
+        "X-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns object-driven Candidate/Focus/Trail continuation; X-03 supplies Owner-only/Operator Grant boundary. Capability-level clause remains unverified."
+    },
+    {
+      "capability_id": "EXP-025",
+      "name": "EXP与Studio交接",
+      "direct_edges": [
+        "C-06"
+      ],
+      "context_edges": [
+        "S-01",
+        "X-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 owns cross-workface unique Host integration; S-01 is the Studio five-stage target and X-03 is EXP session permission context. Directional EXP→Studio object/intent/Receipt contract remains to be verified."
+    },
+    {
+      "capability_id": "EXP-026",
+      "name": "EXP与WATCH交接",
+      "direct_edges": [
+        "C-03"
+      ],
+      "context_edges": [
+        "X-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-03 directly owns EXP↔WATCH handoff with exact WorkRevision/ReturnAnchor; X-03 supplies private EXP session permission boundary."
+    },
+    {
+      "capability_id": "EXP-027",
+      "name": "跨面返回锚点",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_edges": [
+        "C-06",
+        "C-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns Checkpoint/ReturnAnchor/Receipt semantics; C-06 provides cross-workface Host and C-03 the specific EXP↔WATCH path."
+    },
+    {
+      "capability_id": "EXP-028",
+      "name": "证据不足的诚实表达",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns UNKNOWN/DEFER/uncertainty and evidence absence boundary; G-05 provides shared user-visible action/error feedback. Capability-level evidence maturity remains unverified."
     }
   ],
   "pending_new_clause_candidates": [
@@ -6810,7 +7115,7 @@
       "reason": "KNO-018 owns spatial claim object model; X-04 owns EXP spatial presentation; current direct Mapping edge remains unestablished, context/dependency requires separate decision."
     }
   ],
-  "status": "110 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 41 additional current relationships found by current responsibility/stable-clause search. 198 capability rows remain for full 308×40 bidirectional reconstruction.",
+  "status": "135 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 66 additional current relationships found by current responsibility/stable-clause search. 173 capability rows remain for full 308×40 bidirectional reconstruction.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
