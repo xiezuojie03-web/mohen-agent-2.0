@@ -1,0 +1,238 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "9932620e4c8ce0143944388f310446af6e11936e",
+  "mapping_id": "G-03",
+  "mapping_title": "全局桌面/移动导航、账户入口与页尾",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "section": "§6.1 G-03; §2.2; §2.3; §11.2"
+  },
+  "capability_edges": {
+    "direct": [
+      "GL-001",
+      "GL-003",
+      "GL-004",
+      "GL-002",
+      "GL-010",
+      "GL-015"
+    ],
+    "context_or_dependency": [
+      "GL-007",
+      "GL-005",
+      "GL-011",
+      "GL-012"
+    ],
+    "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+    "notes": [
+      "GL-011 and GL-012 lifecycle ownership remains AUTH-01; G-03 supplies only the shared UI entry and limited UI adaptation. Preserve contextual edges unless subresponsibility mapping rules require shared direct edges.",
+      "GL-015 strategy evidence describes Personal Space Control, PersonalDataGrant and project access panels, not GlobalNav AccountStatus. G-03 direct GL-015 edge is semantically misallocated on current evidence; P-02 is candidate direct owner, AUTH-01 context. Do not silently alter the matrix."
+    ]
+  },
+  "sub_responsibilities": [
+    {
+      "id": "G03-SR01",
+      "responsibility": "Desktop brand/product anchor and HOME/EXP/Studio/WATCH global navigation",
+      "capability_links": [
+        "GL-001",
+        "GL-002"
+      ],
+      "status": "CODE_PRESENT_STATICALLY",
+      "evidence": "GlobalNav renders brand anchor and four primary workface links; pathname determines active state/aria-current."
+    },
+    {
+      "id": "G03-SR02",
+      "responsibility": "Admin entry is visible only as a navigation affordance for operator/reviewer; visibility is not authorization",
+      "capability_links": [
+        "GL-002"
+      ],
+      "status": "CODE_PRESENT_STATICALLY",
+      "evidence": "GlobalNav appends /admin link when session roles include operator or reviewer; this is presentation only."
+    },
+    {
+      "id": "G03-SR03",
+      "responsibility": "Mobile fixed five-item navigation HOME/EXP/Studio/WATCH/Personal; Admin excluded",
+      "capability_links": [
+        "GL-002",
+        "GL-004"
+      ],
+      "status": "CODE_PRESENT_STATICALLY",
+      "evidence": "MobilePrimaryNav has exactly five fixed items and aria-current; no Admin item."
+    },
+    {
+      "id": "G03-SR04",
+      "responsibility": "Responsive desktop/tablet/mobile navigation layout",
+      "capability_links": [
+        "GL-004"
+      ],
+      "status": "CSS_PRESENT_RUNTIME_NOT_VERIFIED",
+      "evidence": "five-ui.css includes 768—1279px compact tablet header and <=900px height/padding adjustments; older WP claim that 901—1279px has no tablet adaptation is stale. No current browser multi-viewport run."
+    },
+    {
+      "id": "G03-SR05",
+      "responsibility": "Account entry and AccountStatus summary; separate Session authenticated, AccountStatus, ProductLevel and roles",
+      "capability_links": [
+        "GL-010"
+      ],
+      "status": "CODE_PRESENT_STATICALLY_RUNTIME_NOT_VERIFIED",
+      "evidence": "/api/session/me and /api/auth/me return account_status from public.users.status for valid active database accounts; env-admin omits it; GlobalNav reads /api/session/me and renders AccountStatus. Historical review claim that session/me omits account_status is stale. ProductLevel is not shown."
+    },
+    {
+      "id": "G03-SR06",
+      "responsibility": "Existing registration UI accepts optional invite_code only after API reports invalid_invite; does not change Owner's open default policy",
+      "capability_links": [
+        "GL-011"
+      ],
+      "status": "CODE_PRESENT_STATICALLY_RUNTIME_NOT_VERIFIED",
+      "evidence": "register/page.tsx stores inviteCode, submits invite_code and conditionally shows input when reason=invalid_invite; register API defaults mode to open and honors invite/closed via env. auth.ts has older invite-only comments conflicting with route's current open-default comment. AUTH-01 owns lifecycle; G-03 contribution is shared UI only."
+    },
+    {
+      "id": "G03-SR07",
+      "responsibility": "Logout UI distinguishes cookie-only logout from server token revocation; failed revocation does not claim success",
+      "capability_links": [
+        "GL-012"
+      ],
+      "status": "CODE_PRESENT_STATICALLY_PRODUCTION_FLAG_NOT_VERIFIED",
+      "evidence": "GlobalNav calls POST /api/auth/logout and distinguishes server_revoked from cookie_only; route calls revokeSessionToken only when MOHEN_REVOCABLE_SESSIONS_ENABLED=true and returns 503 on revocation failure. Production flag and migration activation not checked. AUTH-01 owns lifecycle; G-03 contribution is shared UI only."
+    },
+    {
+      "id": "G03-SR08",
+      "responsibility": "Global footer compact single-line presentation and public about/help/rights/privacy links",
+      "capability_links": [
+        "GL-001"
+      ],
+      "status": "CODE_PRESENT_STATICALLY",
+      "evidence": "GlobalFooter renders single-line meta and four real /about anchors; does not use /admin/sources as public source page."
+    },
+    {
+      "id": "G03-SR09",
+      "responsibility": "Current workface route indication without taking ownership of Host task context or Agent runtime",
+      "capability_links": [
+        "GL-003"
+      ],
+      "status": "PARTIAL_CODE_PRESENT_RUNTIME_NOT_VERIFIED",
+      "evidence": "GlobalNav and MobilePrimaryNav use pathname and aria-current; Host Adapter task/context/Envelope/Receipt responsibilities remain G-04/G-05/C-06."
+    },
+    {
+      "id": "G03-SR10",
+      "responsibility": "Keyboard/focus/aria/reduced-motion and font-scale design boundaries",
+      "capability_links": [
+        "GL-004"
+      ],
+      "status": "PARTIAL_STATIC_EVIDENCE_H16_NOT_RUN",
+      "evidence": "Semantic nav/dialog/buttons, aria-current, focus-visible and prefers-reduced-motion rules exist; global font-scale control is not present and B3 says design-only/no FE code authorization. No screen-reader, keyboard or multi-viewport browser execution."
+    }
+  ],
+  "wp_traceability": {
+    "candidate_wps": [
+      "WP-G4-05",
+      "WP-G4-04"
+    ],
+    "wp_g4_05": {
+      "scope": [
+        "GL-001",
+        "GL-002 navigation presentation",
+        "GL-004",
+        "GL-010",
+        "GL-011",
+        "GL-012",
+        "GL-018"
+      ],
+      "historical_verdict": "READY_WITH_LIMITATIONS",
+      "report_blob": "3973d6b35fe99b6a3b89fd26b69e6ad724392361",
+      "independent_review_blob": "35c4caef358391c1ee42212f965495e99aec492e"
+    },
+    "finding": "WP-G4-05 historical scope does not explicitly include GL-003 or GL-015. GL-003 may be split with WP-G4-04 (Host/context) and needs explicit mapping. GL-015 appears to be Personal Space access visibility, not G-03 global AccountStatus; P-02 is candidate direct mapping. Exact WP ownership and acceptance evidence remain NOT_VERIFIED.",
+    "status": "NOT_VERIFIED"
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+      "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1"
+    },
+    {
+      "path": "apps/web/app/components/GlobalFooter.tsx",
+      "blob_sha": "0b2b869cb17da2dad2e234d2c3850a69e7213d0e"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+    },
+    {
+      "path": "apps/web/app/api/session/me/route.ts",
+      "blob_sha": "fa8f798101e3fcdfa6f14977888768fe9424c20c"
+    },
+    {
+      "path": "apps/web/app/api/auth/me/route.ts",
+      "blob_sha": "fa441966c3785603fdc9995ae0ec71231435b71b"
+    },
+    {
+      "path": "apps/web/app/register/page.tsx",
+      "blob_sha": "774b19462f83397455a75754cfa4f526936100a3"
+    },
+    {
+      "path": "apps/web/app/api/auth/logout/route.ts",
+      "blob_sha": "f811a9078ee1a4e915a3a373b45f442032161de8"
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8"
+    },
+    {
+      "path": "tests/e2e/stc01-global-shell.spec.ts",
+      "blob_sha": "8107f3a2a913a419b837594f49aced4dbf662079"
+    }
+  ],
+  "findings": [
+    {
+      "id": "G03-F01",
+      "type": "STALE_HISTORICAL_ENGINEERING_EVIDENCE",
+      "finding": "WP-G4-05/2026-12-21 review says AccountStatus missing, invite_code field missing and tablet breakpoint missing. Current main has account_status in both identity APIs and GlobalNav display, conditional invite input, and 768—1279px tablet CSS. Historical review is no longer current implementation truth.",
+      "status": "CURRENT_CODE_UPDATED_RUNTIME_NOT_VERIFIED"
+    },
+    {
+      "id": "G03-F02",
+      "type": "MAPPING_SEMANTIC_MISALLOCATION",
+      "finding": "G-03 direct edge GL-015 conflicts with strategy evidence: GL-015 concerns Personal Space Principal/Grant/access status; G-03 owns global AccountStatus only. P-02 is candidate direct mapping; AUTH-01 remains context. Requires independent 308/40/40 reconciliation.",
+      "status": "STRONG_EVIDENCE_PENDING_FINAL_CAPABILITY_RULING"
+    },
+    {
+      "id": "G03-F03",
+      "type": "WP_TRACEABILITY",
+      "finding": "WP-G4-05 does not explicitly include GL-015; GL-003 G-03 portion needs explicit split/ownership check against WP-G4-04.",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "G03-F04",
+      "type": "POLICY_EVIDENCE",
+      "finding": "register route executable code defaults open per Owner policy, but apps/web/lib/auth.ts contains legacy invite-only comments. Documentation drift, not proof of invite-only runtime behavior.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "G03-F05",
+      "type": "PRODUCTION_EVIDENCE",
+      "finding": "Production registration mode/invite configuration, session revocation flag and revocation migration activation were not read.",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "G03-F06",
+      "type": "BROWSER_EVIDENCE",
+      "finding": "No current browser run for six-workface navigation, Admin visibility, responsive breakpoints, keyboard, screen reader, focus or reduced-motion behavior.",
+      "status": "NOT_RUN"
+    }
+  ],
+  "validation": {
+    "browser": "NOT_RUN",
+    "production_environment": "NOT_READ",
+    "production_database": "NOT_QUERIED",
+    "tests": "No execution receipt; CI at audited code baseline parsed isolated Playwright specs without DB/browser."
+  },
+  "verdict": "STATIC_NAVIGATION_ACCOUNT_REGISTRATION_AND_LOGOUT_UI_PRESENT; CURRENT_BROWSER_AND_PRODUCTION_VALIDATION_NOT_VERIFIED; GL015_MAPPING_EDGE_REQUIRES_RECONCILIATION",
+  "next": "Continue G-04 sub-responsibility audit; separately reconcile GL-015 direct mapping to G-03 versus P-02 and confirm G-03/GL-003 WP ownership."
+}
