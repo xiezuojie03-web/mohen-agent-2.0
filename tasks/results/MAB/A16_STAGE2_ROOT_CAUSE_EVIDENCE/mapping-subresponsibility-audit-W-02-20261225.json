@@ -1,0 +1,234 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "W-02",
+  "mapping_title": "观看进度与API-081资格",
+  "audited_main_head": "21e293f77805b6f961c283eeac7dc9ab1916c91c",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "section": "§3.6 W-02; §11.8.3—§11.8.6; WAT-010/WAT-017/WAT-019; §13.6",
+    "historical_status": "HOLD + ADAPT (current engineering facts in the section are stale and must be reconciled to main/production evidence)."
+  },
+  "mapping_relationship": {
+    "direct_count": 3,
+    "context_or_dependency_count": 11,
+    "direct_capability_ids": [
+      "WAT-019",
+      "WAT-017",
+      "WAT-010"
+    ],
+    "context_or_dependency_capability_ids": [
+      "WAT-007",
+      "WAT-008",
+      "WAT-009",
+      "WAT-013",
+      "WAT-003",
+      "WAT-006",
+      "WAT-015",
+      "PER-025",
+      "PER-008",
+      "PER-010",
+      "XWK-009"
+    ],
+    "wp_trace": "WP-G3-02 (W-02/W-03 WatchSession progress isolation and end receipt) is the historical responsibility anchor; its 2026-12-20 report predates the 2026-12-22 owner/revision and end-state migrations and current production probes. W-03 remains the physical schema/RLS owner for shared technical fields."
+  },
+  "user_journey": {
+    "goal": "用户打开一个当前合格的精确WorkRevision，先恢复本人已保存的阅读位置，再进行章节阅读；章节变化后自动保存本人进度；用户明确点击“结束本次体验”时，原子保存最终位置、结束状态和幂等回执；再次明确继续时创建新Session，不复活旧记录；撤回、G5失效、跨Owner或旧Revision不得读取/写入；结束本次体验不等于作品完成。"
+  },
+  "code_facts": [
+    {
+      "path": "apps/web/lib/watch-progress.ts",
+      "blob_sha": "87e143b8152d867fb24477025fd122855eb7503e",
+      "fact": "Only SAVE_POSITION and END_SESSION are allowed; MARK_COMPLETE and unknown actions return ACTION_NOT_ALLOWED. Payload requires exact work_id/revision_id, numeric playhead, playhead_unit, device_scope; END_SESSION requires expected_version and idempotency key. OWNER override fields are rejected. WATCH_PROGRESS_DEFAULT_SCOPE is the constant 'default'."
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c",
+      "fact": "Live UI restores session for exact work/revision/device scope before enabling writes; late restore cannot override a manual chapter choice. Chapter changes trigger debounced SAVE_POSITION with expectedVersion/idempotency. END_SESSION is called only from the explicit user-click '结束本次体验' button; no pagehide/beforeunload/visibilitychange auto-end. It displays that ending does not mean work completed. Explicit '继续观看' creates a new ACTIVE row with expected_version=0; old ENDED history remains."
+    },
+    {
+      "path": "apps/web/app/api/watch/sessions/route.ts",
+      "blob_sha": "0e1b7a55c396415610a8159e14b2e2c35f4b577c",
+      "fact": "GET/POST requires authenticated Session, rejects owner overrides, and calls listWatchEligible on every read/write; not published/withdrawn/qualification or rights failure returns 404. SAVE_POSITION only applies to ACTIVE; END_SESSION atomically saves final position, session_state=ENDED, ended_at, exit_reason=USER_END, completion_state=NOT_MARKED and idempotent receipt; ended rows cannot be revived by SAVE_POSITION; MARK_COMPLETE is not accepted."
+    },
+    {
+      "path": "packages/data-access/src/watch-session-repository.mjs",
+      "blob_sha": "b9c3e151ca886d499e2dfa10b338472a3db19e42",
+      "fact": "Repository scopes by authenticated Owner + exact work_id + revision_id + device_scope; expected_version CAS; idempotency digest; append-only mutation receipts. END_SESSION is atomic; replay does not duplicate; END_SESSION on stale version conflicts; explicit continue creates a new ACTIVE row."
+    },
+    {
+      "path": "supabase/migrations/20261222150000_stc06_watch_sessions_owner_revision.sql",
+      "blob_sha": "ff7fd47c1e61fd21c68ae2a0b9d30f8a62445a77",
+      "fact": "Production-applied migration adds Owner/Revision/Device scope, RLS policies and quarantines legacy unattributed sessions into a separate table with no Runtime access."
+    },
+    {
+      "path": "supabase/migrations/20261222180000_stc06_watch_session_end_state.sql",
+      "blob_sha": "b10641f852309af358af10b21d8ab38713847ea2",
+      "fact": "Production-applied migration adds session_state, ended_at, completion_state, exit_reason and mutation receipts with append-only boundary."
+    },
+    {
+      "path": "tests/unit/stc06-watch-sessions-api081.test.ts",
+      "blob_sha": "816cd6077b8c1648c4d608facc9b0013fa0118c9",
+      "fact": "Unit tests cover API-081 parsing, owner override rejection, exact revision eligibility, current qualification, read/write scope and status mapping."
+    },
+    {
+      "path": "tests/unit/stc06-17-watch-session-end.test.ts",
+      "blob_sha": "d286e335ee124f7715bd4dd78e06464f56e58f1e",
+      "fact": "Unit tests cover explicit END_SESSION, required version/key, atomic final position, ENDED, completion_state NOT_MARKED, idempotent replay, no resurrection and explicit continue."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_PROGRESS_PROD_POSITIVE_VERIFY_20261222.json",
+      "blob_sha": "d019399a67a4710a59fd8707c40001c8af545ba7",
+      "fact": "Production browser positive test opened exact work/revision, saved chapter 3 after navigation and restored chapter 3 after reload with private no-store response."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_17_WATCH_SESSION_END_PROD_VERIFY_20261222.json",
+      "blob_sha": "47d0ba440cd1bc4748f06d056f1379dc21b460ff",
+      "fact": "Production HTTP probe verified SAVE_POSITION, END_SESSION 200, exact ended_at/session_state=ENDED/exit_reason=USER_END/completion_state=NOT_MARKED, same-key replay, stale-version conflict, END_SESSION repeat behavior, ended-session save rejection and explicit new ACTIVE session."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_SESSIONS_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "554286765c2cb231b2119b6d927cb06edcafc297",
+      "fact": "Production read-only verification confirms schema, RLS, two owner policies, Runtime SELECT/INSERT/UPDATE without DELETE, legacy quarantine and current eligibility checks."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_SESSIONS_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "aa3350ec617608afaa161a7b7c5af4c7d3bc5252",
+      "fact": "Isolated PostgreSQL integration 6/6: legacy quarantine, exact work/revision/device scope, CAS/idempotency, invalid inputs, cross-user isolation and Runtime no DELETE."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_SESSION_END_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "8f8f82895774aff4572754606b925dd69de8faa1",
+      "fact": "Isolated PostgreSQL integration 10/10: atomic end, replay, stale conflict, ended-not-revived, explicit continue, cross-user isolation, append-only receipts and least privilege."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed",
+      "fact": "Production browser verification 39/39 for Resume/Watch/Journey slices, including exact checkpoint/revision, rights revocation, cross-account isolation, CAS/idempotency and return anchor."
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-02_W-02_W-03_WatchSession进度隔离与结束回执定点依据报告_20261220_V0.1.md",
+      "blob_sha": "d523e69e37cb040aa92cc08d169225838eb425b6",
+      "fact": "Historical WP report describes the pre-2026-12-22 schema/API state and is superseded for current schema/RLS/end-state by the migrations and production probes above."
+    }
+  ],
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "watch_sessions": {
+      "columns": [
+        "watch_session_id",
+        "owner_user_id",
+        "work_id",
+        "revision_id",
+        "chapter_ref",
+        "playhead",
+        "playhead_unit",
+        "device_scope",
+        "row_version",
+        "last_write_key",
+        "last_write_digest",
+        "created_at",
+        "updated_at",
+        "session_state",
+        "ended_at",
+        "completion_state",
+        "exit_reason"
+      ],
+      "rows": 13,
+      "active": 2,
+      "ended": 11,
+      "completion_state": "all NOT_MARKED",
+      "ended_exit_reason": "all USER_END",
+      "mutation_receipts": 44,
+      "end_session_receipts": 15,
+      "legacy_unattributed_rows": 2,
+      "rls_enabled": true,
+      "watch_sessions_policy_count": 2,
+      "legacy_table_rls": true,
+      "legacy_table_policy_count": 0,
+      "runtime_watch_sessions_privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "runtime_receipts_privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "runtime_legacy_privileges": [],
+      "anon_authenticated_direct_grants": 0,
+      "migrations_present": [
+        "20261222150000",
+        "20261222180000"
+      ]
+    },
+    "interpretation": "Production contains real session rows and receipts, but aggregate counts include QA/verification activity and do not establish broad user adoption. Two legacy rows remain quarantined; no completion is inferred."
+  },
+  "findings": [
+    {
+      "id": "W02-F01",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E progress persistence",
+      "finding": "WAT-017/WAT-010 are implemented: exact WorkRevision progress is read before writes, chapter position is restored on reload, manual chapter choice wins over late restore, and chapter changes save via CAS/idempotency. Production browser evidence verifies chapter 3 restoration after reload."
+    },
+    {
+      "id": "W02-F02",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E explicit session end",
+      "finding": "WAT-019 is implemented: explicit user click only; atomic final position + ENDED + ended_at + USER_END + NOT_MARKED + receipt; stale version conflict; idempotent replay; ended session cannot be revived; explicit continue creates new ACTIVE history. No pagehide/navigation/timeout auto-end and no completion inference."
+    },
+    {
+      "id": "W02-F03",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E schema/RLS",
+      "finding": "The old B3 facts (three-column table, no RLS policies, owner/revision absent, end-state absent) are no longer true. Production has 17-column schema, both 20261222150000 and 20261222180000 migrations applied, RLS and owner policies, Runtime no DELETE, mutation receipts append-only, legacy rows isolated."
+    },
+    {
+      "id": "W02-F04",
+      "status": "CONFIRMED_POSITIVE_WITH_LIMIT",
+      "class": "E legacy recovery",
+      "finding": "Two historical rows without trusted Owner/Revision remain in watch_sessions_legacy_unattributed with RLS and no Runtime policy/grants; they are not attributed or recovered. This is the correct quarantine, but they remain a known legacy data residue."
+    },
+    {
+      "id": "W02-F05",
+      "status": "CONTRACT_AMBIGUITY_NOT_VERIFIED",
+      "class": "D/E device scope",
+      "finding": "Service and isolated tests support distinct device_scope values and prove different scopes do not overwrite. However Live WatchGallery always sends WATCH_PROGRESS_DEFAULT_SCOPE='default' for all browsers; no device-specific scope is generated. Therefore physical-device isolation is not established at UI level. Clarify whether 'default' intentionally means shared cross-device web progress or whether a per-device scope is required; do not claim both."
+    },
+    {
+      "id": "W02-F06",
+      "status": "CONFIRMED_BOUNDARY",
+      "class": "D completion semantics",
+      "finding": "MARK_COMPLETE is intentionally not authorized; all 13 production rows remain NOT_MARKED, including 11 ENDED/USER_END. END_SESSION means ending this viewing session, not completing the work. This is correct fail-closed behavior, not a missing completion bug."
+    },
+    {
+      "id": "W02-F07",
+      "status": "CONFIRMED_HISTORICAL_WP_DRIFT",
+      "class": "D/E governance",
+      "finding": "B3 §W-02 and WP-G3-02 2026-12-20 still describe the pre-migration 3-column schema, missing Owner/Revision and missing ended_at/completion_state/exit_reason. Current main, production migrations and probes supersede those statements. The B3 current engineering fact/status needs controlled reconciliation; no design file changed in this audit."
+    },
+    {
+      "id": "W02-F08",
+      "status": "NOT_VERIFIED",
+      "class": "E5 full user journey",
+      "finding": "Production evidence consists of positive browser progress/restore, explicit end HTTP probe, read-only schema/RLS probe, isolated integration tests and Batch-17 slices. No single current production browser run verifies multiple real devices with distinct device_scope, full watch→save→reload→explicit end→new session→withdrawal/restore in one Owner journey."
+    },
+    {
+      "id": "W02-F09",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "W-02 has 3 direct and 11 context/dependency edges. W-02/W-03 responsibility is identifiable, but all 3 direct capability edges have not yet been independently mapped to unique construction subresponsibilities and one production receipt each in the final WP register."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS; core progress/end implementation and production evidence confirmed, Mapping not passed pending device-scope contract and full WP/user-journey reconciliation.",
+  "restrictions": [
+    "Read-only code, migration ledger, RLS/policy/grant and aggregate production state audit.",
+    "No WatchSession progress save/end/continue or production mutation was executed.",
+    "No code, schema, migration, RLS, GRANT, production data or deployment changes.",
+    "No W-02 Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
