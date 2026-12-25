@@ -1,0 +1,134 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-005",
+  "capability_name": "多视图浏览",
+  "audited_at": "2026-12-25",
+  "source_head": "0a1d6d40c724aaea64911dbcf9da90ba34cbd587",
+  "verdict": "CONFIRMED_DESIGN_GAP_SPATIAL_TEMPORAL_RELATIONAL_VIEW_TYPES_AND_SAME_OBJECT_CONTEXT_CONTRACT_NOT_DESIGNED; CODE_NOT_AUTHORIZED",
+  "root_cause_type": "DESIGN_BASIS_INCOMPLETE_A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_ENGINEERING",
+  "final_adjudication": true,
+  "acceptance_status": "HOLD_DESIGN_INCOMPLETE_NOT_AUTHORIZED_FOR_CODE",
+  "user_behavior": "用户应能围绕同一精确TypedRef@Revision在空间/地图、时间/演变、关系/比较三种知识组织视图间切换；切换时保持同一对象、修订、主题、问题、来源/证据、焦点和返回锚点，并明确各视图的证据语义、适用对象、空态/不确定性和不支持条件。六个HOME主题分组只是内容策展入口，不得冒充知识组织视图。",
+  "design_basis": {
+    "status": "PARTIALLY_COVERED_DESIGN_GAP_CONFIRMED",
+    "current_b3": "B3 V1.73 H-02; G-02; §11.3.2—§11.3.7; §13.3",
+    "direct_mapping_edges": [
+      "H-02",
+      "G-02"
+    ],
+    "context_edges": [
+      "H-01"
+    ],
+    "designed": "H-02已有漫游控制、对象身份与EXP返回锚点；六个HOME topicKey及roam-all定义；Demo对象卡有视角/焦点/轨道状态。",
+    "missing": [
+      "三种知识组织视图的正式viewType及各自语义边界：spatial/map、temporal/evolution、relation/comparison",
+      "每种视图适用的对象类型、数据源、Evidence/Claim结构、时间/空间/关系不确定性和无结果状态",
+      "同一TypedRef@Revision跨viewType切换的状态合同：topicKey、question、sourceRefs/evidenceRefs、focus、returnAnchor",
+      "视图切换、回退、跨面交入与目标端复核的状态机和验收条件",
+      "空间/时间/关系视图与六个策展topicKey、EXP五类视觉画面的边界"
+    ],
+    "design_gap_found": true,
+    "authorization": "WP-G4-02/H-02将HOM-005明确标为A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE；不得因已有Demo视图或EXP视觉画面而推定代码施工授权。"
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-02",
+    "unique_subresponsibility": "HOM-005多视图浏览设计补充：定义spatial/map、temporal/evolution、relation/comparison三类视图语义、对象适用边界、同一TypedRef@Revision跨视图状态连续性、证据/不确定性表达、异常/空态和可验证验收合同；当前仅A线设计，不授权代码施工。",
+    "evidence": "H-02 mapping audit §H02-SR03/SR04 identifies WP-G4-02 as direct WP for HOM-005/HOM-008; WP-G4-02 report READY_WITH_LIMITATIONS does not establish HOM-005 design completion."
+  },
+  "engineering_evidence": {
+    "current_topics": "apps/web/lib/home-perspectives.ts exposes six curated topicKey groups (江河与城市/器物与生活/文明与遗迹/文字与思想/艺术与人物/交流与远行) plus roam-all. These are topic groups, not viewType.",
+    "current_component": "HomeDiscoveryStage.tsx state is perspectiveKey, playing, focus and phase; no viewType, spatial/time/relation view components or same-object cross-view state. returnAnchor supports HOME→EXP/WATCH return, not cross-view identity continuity.",
+    "demo": "Demo cards and CARD_PATTERN have visual scale/track styling, not spatial/map, temporal/evolution or relation/comparison semantic views.",
+    "live": "Live knowledge cards remain absent; one separate PublishedWork card path exists. This does not supply multi-view knowledge organization.",
+    "result": "No implementation exists for the required three knowledge views; this absence is consistent with the explicit A-line design-only/no-code-authorization gate, not an E-class omission at this stage."
+  },
+  "production_evidence": {
+    "batch13": {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "result": "Production checks confirm six topic navigation and one eligible PublishedWork card; no spatial/time/relation view or Live nearby evidence. It does not validate HOM-005."
+    },
+    "mapping_h02": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-02-20261225.json",
+      "blob_sha": "5e38c5e947fd3d8a87bbd86fffd0b5c561feb1fe",
+      "result": "H02-SR03: six topic groups are not the three knowledge views; H02-SR04: no viewType/same-object context contract; status A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE."
+    }
+  },
+  "d_e_classification": {
+    "design": "CONFIRMED_D_CLASS_GAP: no formal viewType taxonomy, semantics, per-view data/claim contracts or same-object cross-view continuity contract.",
+    "engineering": "NO_CONFIRMED_E_CLASS_FAILURE: missing code is consistent with the explicit design-only/no-code-authorization boundary. Existing topic tabs and Demo track cannot substitute.",
+    "data": "No view-specific Live data projection or qualified visual_stage cards; upstream G5 absent, but the primary blocker is the missing design contract.",
+    "permission": "No authorization to add location access, map geometry, recommendations or new view services. Do not call location API or infer spatial data.",
+    "test": "Batch13 verifies six topic navigation and PublishedWork path only; no HOM-005 view type exists to test.",
+    "root_cause": "The capability was reduced to six curated topic filters and Demo visual track; the required spatial/map, temporal/evolution and relation/comparison knowledge views and same-object continuity were never fully specified. Code absence is not the root cause; design is not complete and code is not authorized."
+  },
+  "findings": [
+    {
+      "id": "HOM005-F01",
+      "type": "CONFIRMED_DESIGN_GAP",
+      "detail": "Six topicKey categories are curated subject groups, not the spatial/map, temporal/evolution and relation/comparison knowledge view types."
+    },
+    {
+      "id": "HOM005-F02",
+      "type": "CONFIRMED_DESIGN_GAP",
+      "detail": "No formal viewType/same-object TypedRef@Revision state continuity contract across topic, question, evidence, focus and return anchor."
+    },
+    {
+      "id": "HOM005-F03",
+      "type": "AUTHORIZATION_BOUNDARY",
+      "detail": "WP-G4-02/H-02 explicitly A-line design-only; no code implementation authorized. Existing Demo track and EXP visual scenes do not satisfy HOM-005."
+    },
+    {
+      "id": "HOM005-F04",
+      "type": "MAPPING_AND_WP_TRACE",
+      "detail": "H-02 is the direct Mapping and WP-G4-02 the direct WP; G-02 supplies the HOME legal read model and H-01 the discovery context."
+    }
+  ],
+  "limitations": [
+    "本轮只读当前main、B3、H-02/G-02 Mapping审计、WP-G4-02和Batch13生产回执；未修改代码、设计、API或数据。",
+    "本项确认设计缺口后，不授权工程执行方自行发明viewType、数据模型或切换状态机。",
+    "HOM-006多尺度语义层级、HOM-007推荐与HOM-008附近线索保持独立，不在本项扩大范围。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "H-02; G-02; §11.3.2—§11.3.7; §13.3"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "HOM-005 direct edges H-02/G-02; context H-01"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-02-20261225.json",
+      "blob_sha": "5e38c5e947fd3d8a87bbd86fffd0b5c561feb1fe",
+      "locator": "H02-SR03/SR04; H02-F01; WP-G4-02 trace"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-02-20261225.json",
+      "blob_sha": "8f98ebd41325d5420b3a8e68dc50a9b5a8450312",
+      "locator": "HOME six topicKey/legal read model; G02-SR01—SR03"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+      "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868",
+      "locator": "§3/§4 HOM-005 A-line design-only; §5 current differences"
+    },
+    {
+      "path": "apps/web/lib/home-perspectives.ts",
+      "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43",
+      "locator": "six topicKey curated groups"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+      "locator": "perspectiveKey/playing/focus/phase; no viewType"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "locator": "six topic navigation; no map/time/relation views"
+    }
+  ]
+}

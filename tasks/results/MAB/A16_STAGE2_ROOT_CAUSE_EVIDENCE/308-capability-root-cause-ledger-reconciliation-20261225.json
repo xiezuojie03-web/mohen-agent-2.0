@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 173,
+    "remaining_capabilities": 172,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -70,10 +70,10 @@
       "EXP-008"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 17,
-    "total_adjudicated_count_reported": 135,
-    "total_adjudicated_with_retrievable_detailed_decision": 126,
-    "next_capability_id": "HOM-005"
+    "a16_new_root_cause_adjudications": 18,
+    "total_adjudicated_count_reported": 136,
+    "total_adjudicated_with_retrievable_detailed_decision": 127,
+    "next_capability_id": "HOM-006"
   },
   "rows": [
     {
@@ -704,7 +704,31 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "4 设计依据部分覆盖",
       "current_strategy_design_gap": "现有六主题视角是策展分组/筛选，不等于能力要求的不同知识组织视图；缺少地图、时间、关系等视图类型及视图切换/同对象上下文保持合同。",
-      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE"
+      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_CONFIRMED_DESIGN_GAP_A_LINE_DESIGN_ONLY_NO_CODE_AUTHORIZATION",
+        "verdict": "CONFIRMED_DESIGN_GAP_SPATIAL_TEMPORAL_RELATIONAL_VIEW_TYPES_AND_SAME_OBJECT_CONTEXT_CONTRACT_NOT_DESIGNED; CODE_NOT_AUTHORIZED",
+        "root_cause_type": "DESIGN_BASIS_INCOMPLETE_A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_ENGINEERING",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-005-20261225.json",
+        "wp_owner": "WP-G4-02",
+        "direct_mapping_edges": [
+          "H-02",
+          "G-02"
+        ],
+        "context_edges": [
+          "H-01"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "H-02",
+          "G-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646"
+      }
     },
     {
       "order": 22,
@@ -5132,7 +5156,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "HOM-005",
     "HOM-006",
     "HOM-009",
     "HOM-011",
