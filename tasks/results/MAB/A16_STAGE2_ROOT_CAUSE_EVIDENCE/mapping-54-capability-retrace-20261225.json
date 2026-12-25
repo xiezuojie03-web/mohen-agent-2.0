@@ -958,7 +958,7 @@
     "AST-002 is a strong exact edge: current B3 §11.5.2 retains 13-class AssetTypeShelf and current studio-asset-repository.mjs includes source_anchor in its kinds Set. This confirms only the mapping edge; it does not change the capability's separate evidence-insufficient maturity classification.",
     "For S-03, M5-01, A-02, A-03 and C-04, current Mapping responsibility still exists, but their embedded RLS/production snapshots are stale and must not be used as current implementation evidence."
   ],
-  "status": "54/54 historical impact capabilities now have current V1.73 mapping-level direct/context/dependency edge decisions. This is not a 308×40 final matrix PASS: capability-level design gaps and implementation verdicts remain separate, and all 308 capabilities must be searched for new/current edges.",
+  "status": "54/54 historical impact capabilities now have current V1.73 mapping relationship decisions, with direct business edges, cross-cutting security edges, context references and dependency-only edges separated. This is not a 308×40 final matrix PASS: capability-level design gaps and implementation verdicts remain separate, and all 308 capabilities must be searched for new/current edges.",
   "revalidated_samples": [
     {
       "capability_id": "GL-001",
@@ -1070,10 +1070,12 @@
   ],
   "progress": {
     "historical_impact_rows": 54,
-    "mapping_level_edges_revalidated": 54,
-    "previously_revalidated_samples": 9,
-    "additional_edges_revalidated": 45,
-    "capability_rows_remaining_for_current_mapping_edge_retrace": 0,
+    "mapping_relationships_revalidated": 54,
+    "direct_or_cross_cutting_direct_edges": 82,
+    "context_or_dependency_edges": 27,
+    "previous_sample_rows": 9,
+    "additional_rows_revalidated": 45,
+    "capability_rows_remaining_for_historical_impact_retrace": 0,
     "prior_v142_status_inherited": 0,
     "final_308x40_matrix_acceptance": false
   },
