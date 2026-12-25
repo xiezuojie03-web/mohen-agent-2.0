@@ -1,0 +1,249 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "W-01",
+  "mapping_title": "WATCH作品策展、PublishedPointer与沉浸消费",
+  "audited_main_head": "d12e81848661beede1ca538acdce20205fcfa207",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "section": "§3.6 W-01; §11.8.1—§11.8.6; WAT-011; WAT-021; §13.6",
+    "classification": "ADAPT_EXTEND + ADAPT. Keep one PublishedPointer, exact WorkRevision and per-request G5/rights. Do not build a second work catalogue or copy Work body. D-01 complex media and D-02 semantic recommendations remain DEFER."
+  },
+  "mapping_relationship": {
+    "direct_count": 13,
+    "context_or_dependency_count": 13,
+    "direct_capability_ids": [
+      "WAT-002",
+      "WAT-007",
+      "WAT-008",
+      "WAT-009",
+      "WAT-013",
+      "WAT-001",
+      "WAT-004",
+      "WAT-021",
+      "WAT-003",
+      "WAT-005",
+      "WAT-011",
+      "GAT-006",
+      "XWK-017"
+    ],
+    "context_or_dependency_capability_ids": [
+      "HOM-010",
+      "KNO-026",
+      "KNO-024",
+      "WAT-012",
+      "WAT-020",
+      "STD-D03",
+      "STD-D01",
+      "ADM-005",
+      "ADM-009",
+      "GAT-009",
+      "GAT-010",
+      "XWK-005",
+      "XWK-008"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "81cb3a52ef4aae8b55ae40339506dbe48cc341b5"
+  },
+  "user_journey": {
+    "goal": "用户进入WATCH，浏览当前合格的正式作品，按真实主题/策展分组发现作品；打开指定PublishedPointer所指的精确WorkRevision，阅读章节/Beat与导演时码，查看公开依据与媒资；观看/停留只记录显式进度，不自动形成兴趣或收藏；来源撤回、G5资格或rights失效后，目录、详情、媒资和会话新请求即时拒绝；跨面入口只传安全ReturnAnchor，不传权限。"
+  },
+  "code_facts": [
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c",
+      "fact": "Live Watch uses /api/works/published, revalidates catalogue every 15 seconds and on focus/pageshow/visibility; typed entry matches exact work_id+revision_id only within the current eligible catalogue. Live WatchWorld is passed themes=[] and no active filter; there is no separate curated selection group. It exposes exact chapter navigation, separate director timecode and history time, evidence/references panels, explicit WATCH→EXP handoff and progress session integration."
+    },
+    {
+      "path": "apps/web/app/watch/components/WatchWorld.tsx",
+      "blob_sha": "3438d219bae7a75d31b6c757310c706f1310a200",
+      "fact": "R4 component contract describes editorial lead→resume→editor selection group→theme filters→cards; implementation renders a static EDITOR'S SELECTION heading and one all-works grid. It only renders theme filters if themes.length>0; it has no separate featured/curated-group prop."
+    },
+    {
+      "path": "apps/web/app/watch/WatchDemoGallery.tsx",
+      "blob_sha": "ff04b1f8dffb4850b6f1b78b64ac77de678a5f27",
+      "fact": "Demo mode uses a separate DemoSession and fixture catalogue and passes WATCH_DEMO_THEMES to WatchWorld; Demo has theme filters while Live passes an empty theme list. Demo does not call production APIs or Supabase."
+    },
+    {
+      "path": "apps/web/app/api/works/published/route.ts",
+      "blob_sha": "4c5414668941eb72b46f055442211ff4c46e1908",
+      "fact": "GET calls listWatchEligible and returns no-store published work catalogue."
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66",
+      "fact": "listWatchEligible merges legacy publication pointers and Studio pointers but filters each through current consumer qualification, exact revision and current rights; public projection uses explicit allowlist."
+    },
+    {
+      "path": "apps/web/lib/publication-watch-sql.mjs",
+      "blob_sha": "56fe79eff5a924039f53acb93bcab9efdfaea5",
+      "fact": "One PublishedPointer table supports legacy publication and Studio source_schema; Studio eligibility requires exact public snapshot, current independent G5 PASS, qualification_allows, matching artifact revision and current display rights gaps absent."
+    },
+    {
+      "path": "apps/web/lib/work-publish-qualification.ts",
+      "blob_sha": "144fd429667c0b5a119623386b531054d8ba5ea8",
+      "fact": "WATCH publication and legacy WorkRevision consumption require current independent G5 for consumer=watch; no default purpose/scope or legacy fallback."
+    },
+    {
+      "path": "packages/data-access/src/work-qualification-reader.mjs",
+      "blob_sha": "dd4e631208edcfdb624d11c7c8bde7949bc8449e",
+      "fact": "Legacy WorkRevision G5 bridge binds exact work/revision/content digest, media rights, consumer, purpose and scope to current independent gate audit; editable qualification_refs are not trusted."
+    },
+    {
+      "path": "apps/web/app/api/works/media/[assetId]/route.ts",
+      "blob_sha": "dc4898eab6b3ee42c268d18e8dbccfac9f4c38c1",
+      "fact": "Media bytes are returned only if the exact asset is referenced by a currently WATCH-eligible work; every request re-runs eligibility and checks exact owner/project/source rights/storage/hash. Unknown, absent, wrong-hash or revoked assets return 404/no-store."
+    },
+    {
+      "path": "apps/web/app/api/watch/sessions/route.ts",
+      "blob_sha": "0e1b7a55c396415610a8159e14b2e2c35f4b577c",
+      "fact": "GET/POST requires authenticated Session and exact work_id/revision_id/device_scope; Route calls listWatchEligible before every read/write. SAVE_POSITION only for ACTIVE, END_SESSION saves final position and receipt; MARK_COMPLETE is not authorized; legacy unattributed rows are excluded."
+    },
+    {
+      "path": "packages/data-access/src/watch-session-repository.mjs",
+      "blob_sha": "b9c3e151ca886d499e2dfa10b338472a3db19e42",
+      "fact": "RLS-scoped owner + exact work/revision/device scope; expected_version CAS; idempotency digest and mutation receipts; Runtime has no DELETE; no playhead is copied into a second progress source."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+      "blob_sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc",
+      "fact": "Production HTTP/browser evidence: independent peer review→publish→WATCH 200→formal withdrawal→WATCH 404→idempotent repeated withdrawal→republish→WATCH 200. Restored PublishedPointer publication_id b84d08d2-8097-47ad-b900-e9b5f40b50aa."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+      "blob_sha": "73aca05832c6181f92eaf739e1162c827cac02bc",
+      "fact": "Production 34/34. One Studio pointer exact WorkRevision visible; six legacy pointers all rejected; detail/program/qualification/share exact revision pass; source display-rights tightening while pointer remains yields catalogue 0/detail 404, restoration restores catalogue; 4 beats; no positive media bytes."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed",
+      "fact": "Production browser 39/39 for Watch/Journey Resume, exact checkpoint/revision, rights revocation, cross-account isolation, CAS/idempotency and return-anchor href; playback completion is not inferred from END_SESSION."
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-01_W-01正式作品消费公开依据查看与撤权资格重验定点依据报告_20261220_V0.1.md",
+      "blob_sha": "92277c4f90e0d6d40c96d2198e188a1fef824497",
+      "fact": "Historical WP-G3-01 snapshot dated 2026-12-20; must be reconciled against current PublishedPointer/Studio pointer and Batch09/16 production evidence."
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-02_W-02_W-03_WatchSession进度隔离与结束回执定点依据报告_20261220_V0.1.md",
+      "blob_sha": "d523e69e37cb040aa92cc08d169225838eb425b6",
+      "fact": "Historical WP-G3-02 snapshot dated 2026-12-20; current API-081/Repository and Batch17 production evidence supersede the historical absence claims for core session isolation and progress."
+    }
+  ],
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "publication": {
+      "published_pointer_rows": 7,
+      "legacy_publication_pointers": 6,
+      "studio_pointers": 1,
+      "current_watch_eligible_studio_pointers": 1,
+      "legacy_pointers_currently_eligible": 0,
+      "eligible_work": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+      "eligible_revision": "98030499-0a89-4176-b0a2-091b815543a8",
+      "publication_id": "b84d08d2-8097-47ad-b900-e9b5f40b50aa",
+      "program_beats": 4,
+      "media_refs": 0,
+      "readable_provenance_refs": 0,
+      "related_api_029_result": 0,
+      "interpretation": "Live catalogue has one eligible Studio work. Six legacy pointers are correctly excluded. The one work has no media and no readable provenance, so the reader sees a text-only experience with honest unavailable states."
+    },
+    "rights_and_revocation": {
+      "batch09": "Current Studio PublishedPointer same publication_id was published, withdrawn, WATCH 404, repeated withdrawal idempotent, republished and WATCH 200.",
+      "batch16": "Source display rights tightened while pointer remained: directory count 0/detail 404; restoration restored eligibility.",
+      "media_positive_bytes": "NOT_VERIFIED; eligible work media=[] and the only display-allowed asset tested had no Bucket object and was referenced only by ineligible legacy works."
+    },
+    "watch_sessions": {
+      "rows": 13,
+      "active": 2,
+      "ended": 11,
+      "completion_state": "all NOT_MARKED",
+      "legacy_unattributed_rows": 2,
+      "rls_enabled": true,
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": true,
+      "runtime_delete": false,
+      "anon_authenticated_direct_grants": 0,
+      "interpretation": "Sessions are owner-bound and revision/device scoped; two historical unattributed rows are quarantined. END_SESSION is not completion."
+    }
+  },
+  "findings": [
+    {
+      "id": "W01-F01",
+      "status": "CONFIRMED_POSITIVE_WITH_LIMIT",
+      "class": "E PublishedPointer/G5",
+      "finding": "Live catalogue uses one PublishedPointer table for legacy and Studio pointers and listWatchEligible rechecks exact revision, current G5, scope and rights. Production has 7 pointers: one Studio pointer currently eligible and six legacy pointers correctly excluded. Batch16 production 34/34 confirms exact Studio revision, detail, 4-beat program, share and 6/6 legacy rejection."
+    },
+    {
+      "id": "W01-F02",
+      "status": "CONFIRMED_EXPERIENCE_GAP",
+      "class": "D/E curation",
+      "finding": "WatchWorld's R4 comment promises an editor selection group and theme filters, but the component has only a static EDITOR'S SELECTION heading and one all-works grid; Live WatchGallery passes themes=[] so no filters render. Demo passes WATCH_DEMO_THEMES and looks more curated than Live. The user sees one eligible work without an actual curated grouping or thematic discovery."
+    },
+    {
+      "id": "W01-F03",
+      "status": "CONFIRMED_POSITIVE_WITH_LIMIT",
+      "class": "E detail/chapter",
+      "finding": "Exact work/revision entry, public detail, four Beat chapter program, director timecode/history time separation, typed entry and same-origin return anchor are implemented and production-tested. API-029 related returns zero and is not semantic recommendation; D-02 remains DEFER."
+    },
+    {
+      "id": "W01-F04",
+      "status": "CONFIRMED_LIMIT",
+      "class": "E media",
+      "finding": "The only current eligible Studio work has media=[]; one display-allowed asset lacks a Bucket object and is referenced only by ineligible legacy works. No production positive media-byte 200 path exists. Media proxy fails closed on every request; D-01 complex media remains DEFER."
+    },
+    {
+      "id": "W01-F05",
+      "status": "A_LINE_DESIGN_SUPPLEMENT_NOT_B_LINE_CODE",
+      "class": "D evidence view",
+      "finding": "Current UI shows sanitized provenance strings and media metadata only; WAT-011 full chain WorkRevision→Beat→Claim→EvidenceRef→SourceVersion→ReadUnit→RawItem/Original is explicitly an A-line design supplement (No B-line code/API). WAT-002/009 taxonomy/chapter IDs and WAT-020 access_view/onError are also A-line design supplements. Do not count them as ordinary code tasks, but W-01 experience remains limited until design supplement is completed."
+    },
+    {
+      "id": "W01-F06",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E withdrawal/rights",
+      "finding": "WAT-021 production withdrawal is VERIFIED, not NOT_RUN: Batch09 production tested publish→WATCH 200→withdraw→WATCH 404→idempotent repeat→republish→WATCH 200 on the same current Studio pointer publication_id b84d08d2. Batch16 adds source display-rights tightening and restoration. The V1.73 crosswalk basis was corrected in the A16 crosswalk artifact."
+    },
+    {
+      "id": "W01-F07",
+      "status": "CONFIRMED_POSITIVE_WITH_LIMIT",
+      "class": "E WatchSession dependency",
+      "finding": "API-081 and WatchSession Repository enforce authenticated Owner, exact work/revision/device scope, current listWatchEligible before read/write, CAS/idempotency and END_SESSION receipt. Production has 13 sessions (2 ACTIVE, 11 ENDED) and 2 legacy unattributed rows quarantined; RLS is enabled, Runtime has no DELETE, anon/authenticated have no direct grants. MARK_COMPLETE remains unauthorized and is not inferred from END_SESSION (W-02 responsibility)."
+    },
+    {
+      "id": "W01-F08",
+      "status": "NOT_VERIFIED",
+      "class": "E5 full experience",
+      "finding": "No single current production browser run verifies the complete W-01 journey from curated discovery through evidence drill-down, positive media bytes, withdrawal during an open player and safe return. Batch16/17 cover important slices only."
+    },
+    {
+      "id": "W01-F09",
+      "status": "CONFIRMED_HISTORICAL_WP_DRIFT",
+      "class": "D/E governance",
+      "finding": "WP-G3-01/02 reports dated 2026-12-20 predate Batch09/16/17 and current API/Repository changes. Their 'not connected' statements must be rebased; current facts are defined by main code and production receipts, not old report status."
+    },
+    {
+      "id": "W01-F10",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "V1.73 crosswalk has 13 direct and 13 context/dependency edges. Every direct capability has not yet been independently traced to its unique WP construction subresponsibility, current code and production receipt."
+    },
+    {
+      "id": "W01-F11",
+      "status": "EXCLUDED_OR_DEFERRED_BY_CLASSIFICATION",
+      "class": "D scope",
+      "finding": "WAT-013 is Class 7; WAT-005 complex media remains D-01 DEFER; D-02 semantic recommendations remain DEFER. WAT-011/002/009/020 are A-line design supplements, not unauthorized B-line code changes."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS; Mapping not passed.",
+  "restrictions": [
+    "Read-only source and aggregate production database audit.",
+    "No publication, withdrawal, media fetch, WatchSession write, progress update or user account mutation was executed.",
+    "No code, schema, migration, RLS, GRANT, production data or deployment changes.",
+    "No W-01 Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
