@@ -1,0 +1,235 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "mapping": "AUTH-01",
+  "title": "Session/Principal/Account/Owner/Project/Membership",
+  "audited_at": "2026-12-25",
+  "source_head": "373e78963530a5211ad4ddd3c9f31135e44fb382",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "user_journey_question": "普通用户登录后，系统是否始终以可信Session解析有效Account，并在需要时绑定正确Principal；对每个Project/Task/作品请求是否核实真实Owner、有效Project状态、Membership/具名GovernanceGrant和当前撤权状态，而不是用前端角色标签或通用Operator身份替代授权？",
+  "findings": [
+    {
+      "id": "AUTH01-01",
+      "user_behavior": "用户登录、刷新、账户停用或会话失效后，系统准确识别当前登录主体",
+      "design": "Session必须签名、短期、不可伪造；每请求重读当前Account状态；会话撤销/禁用后拒绝；Account与Principal分离",
+      "engineering": "auth.ts校验HMAC/exp，resolveSession重新查询public.users当前roles/status；status非active拒绝。revocableSessionsEnabled=true时额外检查jti/iat/session_not_before及token_hash撤销记录。Session仅uid+r，不携带Principal；是否开启revocableSessionsEnabled的当前生产环境值本轮未重新取得",
+      "result": "PARTIAL_IMPLEMENTED"
+    },
+    {
+      "id": "AUTH01-02",
+      "user_behavior": "个人域识别的Principal确实对应当前Account，而不是客户端自报",
+      "design": "Principal与Account分离；Owner只来自可信Session→Account→Principal；非ACTIVE主体拒绝；映射缺失不把Account ID降级为Principal",
+      "engineering": "GET /api/personal/principal从可信Session签DB token，PersonalIdentityRepository调用identity.ensure_current_principal()，比较account_user_id与事务内可信Account，不接受principal_id/owner_user_id参数；principalStatus非ACTIVE返回403。Batch-10生产QA principal endpoint 200 ACTIVE",
+      "result": "PARTIAL_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "AUTH01-03",
+      "user_behavior": "用户只管理本人拥有的Project/Work/Task；非本人不能借UI身份访问",
+      "design": "Project Owner是对象所有权，不等同Operator岗位；每请求核Owner、Project状态、精确Revision/Task；跨Owner必须有具名、限定动作、范围和期限的GovernanceGrant",
+      "engineering": "studio.projects以owner_user_id为Owner；isOwnedBy严格比较owner_user_id；Batch-01已将beat-order/submissions/status/events/resume等五类入口收紧为ownerOnly。当前通用canAccess仍允许owner===uid或isOperator，guardRoute默认ownerOnly=false时调用canAccess；Operator资格来自当前public.users.roles[]，没有核identity.governance_grants具名授权",
+      "result": "PARTIAL_WITH_AUTHORIZATION_BYPASS"
+    },
+    {
+      "id": "AUTH01-04",
+      "user_behavior": "项目协作者只有在Membership有效且角色/Grant范围匹配时才可执行对应动作",
+      "design": "ProjectMembership/ProjectRole、GovernanceGrant、PersonalDataGrant彼此独立；Membership ACTIVE/期限/撤销逐请求核验；岗位标签不是授权",
+      "engineering": "identity.project_memberships、identity.governance_grants及admin-access-governance领域服务/Owner授权函数存在；该服务有申请、验证、决定、邀请、接受、撤销与到期处理函数。但WP-G7-02生产快照（2026-12-21）membership=0、governance_grants=0、requests/invites/events=0；没有生产正向成员/治理Grant样本，且当前普通业务guard并未统一调用Membership/Grant决策",
+      "result": "NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "AUTH01-05",
+      "user_behavior": "Account角色标签、Owner、Reviewer、Gate、Machine/Agent身份不会混为一谈",
+      "design": "Owner、ManagementRole/Position、ContentUser、ProductLevel、ReviewerCredential、GateCredential、Machine/Agent身份分别建模；角色标签不能直接替代GovernanceGrant",
+      "engineering": "auth.ts的resolveSession不信任签名cookie里的旧roles，而是重读public.users.roles；但Session仍返回r[]，isOperatorSession/hasRole及canAccess把当前roles[]用于Operator/Reviewer授权。Admin-access-governance使用独立Membership/GovernanceGrant数据模型，但普通guard仍存在旧roles[]旁路",
+      "result": "PARTIAL_WITH_DESIGN_CONTRACT_MISMATCH"
+    },
+    {
+      "id": "AUTH01-06",
+      "user_behavior": "Account/Principal映射缺失或状态未知时，不能错认身份",
+      "design": "映射缺失/多重/非ACTIVE时DENY；Owner与个人数据主体不混淆",
+      "engineering": "personal principal endpoint fail-closed；WP-G7-02只读快照（2026-12-21）记录11 Accounts中4条VERIFIED Principal映射，7条无映射；35 Projects中4个Owner Account未映射。该计数是历史快照，本轮没有取得更新后的全量计数；Batch-10只证明一个QA Principal ACTIVE，不更新全量映射统计",
+      "result": "PARTIAL_DATA_GAP"
+    },
+    {
+      "id": "AUTH01-07",
+      "user_behavior": "账户停用、Membership/Grant撤回后，旧会话或缓存权限不继续生效",
+      "design": "每请求重新核主体/Account/Membership/Grant/Project；撤销即时失效；未知状态DENY",
+      "engineering": "Account active状态每次resolveSession重读；session revocation代码受MOHEN_REVOCABLE_SESSIONS_ENABLED开关控制；PersonalDataGrant消费端逐请求重验，Grant默认DENY。项目Membership/GovernanceGrant生产为空，无法验证撤回后跨工作面即时拒绝；生产revocable-session开关状态未本轮核实",
+      "result": "PARTIAL"
+    },
+    {
+      "id": "AUTH01-08",
+      "user_behavior": "Owner可以正式邀请、授予、调整、撤销项目协作权限并看到审计",
+      "design": "授权动作由Owner签发，Grant与Membership独立，具有主体、项目、动作、范围、期限、状态版本、原因和追加事件",
+      "engineering": "admin-access-governance.ts提供治理快照、request verify/decision、invite create/accept/revoke、membership/grant revoke及expiry操作；DB函数要求可信Session、OWNER_EMAIL和Owner四角色形态。生产表0 Membership/Grant/Request/Invite/Event，授权动作Owner配置及全流程生产正向证据未形成",
+      "result": "PARTIAL_PRODUCTION_HOLD"
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "E-AUTH01-01",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "severity": "HIGH",
+      "detail": "通用ownership.canAccess仍允许当前public.users.roles[]中operator跨Owner访问；guardRoute默认ownerOnly=false即使用该旁路，未逐请求检查具名GovernanceGrant。已收紧五个特定入口，不代表全平台旁路消失。"
+    },
+    {
+      "id": "E-AUTH01-02",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "severity": "HIGH",
+      "detail": "Membership/GovernanceGrant虽然有数据模型和部分治理服务，但普通Project/Task业务授权守卫没有统一使用其ACTIVE状态、项目范围、动作、期限及撤权版本；生产Membership/GovernanceGrant零行，缺真实正向/撤销链证据。"
+    },
+    {
+      "id": "E-AUTH01-03",
+      "type": "ENGINEERING",
+      "status": "PARTIAL",
+      "severity": "MEDIUM",
+      "detail": "Session只携Account uid和当前DB roles；Principal通过Personal专用endpoint独立解析。该分离本身符合Account/Principal边界，但跨工作面统一Principal/Account/Owner授权上下文及生产映射完整性未证。"
+    },
+    {
+      "id": "D-AUTH01-01",
+      "type": "DESIGN",
+      "status": "NO_CONFIRMED_MISSING_RULE",
+      "detail": "B3 AUTH-01和SECURITY合同已明确Owner/Membership/GovernanceGrant/PersonalDataGrant/Reviewer/Gate/Machine身份分离与失败关闭规则；本轮没有确认规则缺失，发现是工程守卫未全面执行及生产授权样本不足。"
+    }
+  ],
+  "production_evidence": {
+    "batch10": {
+      "recorded_at": "2026-12-23T23:40:04.689Z",
+      "principal_endpoint": 200,
+      "principal_status": "ACTIVE",
+      "grants_get": 200,
+      "grant_count": 0,
+      "approve": 503,
+      "reason": "GRANT_ACTIVATION_HOLD",
+      "owner_override": 403,
+      "anonymous_apis": 401
+    },
+    "personal_grant_readonly": {
+      "verified_at": "2026-12-22T05:58:39.730Z",
+      "grants": 0,
+      "events": 0,
+      "purpose_registry": 0,
+      "grantee_registry": 0,
+      "runtime_grant_permissions": "SELECT only; no INSERT/UPDATE/DELETE"
+    },
+    "wp_g7_02_snapshot": {
+      "as_of": "2026-12-21",
+      "accounts": 11,
+      "active_accounts": 5,
+      "disabled_accounts": 6,
+      "principals": 4,
+      "verified_principal_accounts": 4,
+      "projects": 35,
+      "project_owners_without_verified_principal": 4,
+      "project_memberships": 0,
+      "governance_grants": 0,
+      "access_requests": 0,
+      "invites": 0,
+      "access_events": 0,
+      "note": "历史只读快照，不能当作2026-12-25全量现况。"
+    }
+  },
+  "responsibility": {
+    "capability_edges": [
+      "GL-014",
+      "ADM-018",
+      "ADM-021",
+      "ADM-030",
+      "XWK-014",
+      "XWK-016"
+    ],
+    "work_packages": [
+      "WP-G7-02",
+      "WP-G7-05",
+      "WP-G6-01",
+      "WP-G6-04",
+      "STC-00 Security/DB"
+    ],
+    "dependencies": [
+      "H-09",
+      "H-10",
+      "H-14"
+    ],
+    "note": "本轮识别能力与WP责任范围；308能力到唯一WP施工子责任的最终双向映射仍需回到底表核验。"
+  },
+  "evidence_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "AUTH-01; SECURITY/API/PERSISTENCE"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "d1c6c81657dd66f1cd4a9e7ed68dcb83407dec7b"
+    },
+    {
+      "path": "apps/web/lib/session.ts",
+      "blob_sha": "abecfa1bef76245add5c7f6d3721de6f92a04e73"
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8"
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb"
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "blob_sha": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d"
+    },
+    {
+      "path": "apps/web/app/api/auth/me/route.ts",
+      "blob_sha": "fa441966c3785603fdc9995ae0ec71231435b71"
+    },
+    {
+      "path": "apps/web/app/api/personal/principal/route.ts",
+      "blob_sha": "317166220e8a17d2881d8101b204cdb3421602d8"
+    },
+    {
+      "path": "packages/data-access/src/personal-identity-repository.mjs",
+      "blob_sha": "04d03125626a5389bbb1fc3f69c4fcb6ee7d3040"
+    },
+    {
+      "path": "apps/web/lib/admin-access-governance.ts",
+      "blob_sha": "69d654e71795ef93885436f5cdea6a91849554fe"
+    },
+    {
+      "path": "supabase/migrations/20261208120000_personal_01_identity_principal_mapping.sql",
+      "blob_sha": "713fe193bf68f0d8e97a6c0895ff4c3200d716f7"
+    },
+    {
+      "path": "supabase/migrations/20261208121000_personal_02_grant_and_audit.sql",
+      "blob_sha": "9bdbe3e1852a30eae9b52eb571f066d5355a8eba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md",
+      "blob_sha": "4fb1df3f090d3e60d5a22307b3c84c12f48292a9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_GRANT_LIFECYCLE_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "4f8fb60d1d396b13758a50c97022a8e9d1ae18da"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_GRANT_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "aace2740233e6e72a1f83ddf424045e507ef3b71"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH10_PERSONAL_PROD_VERIFY_20261224.json",
+      "blob_sha": "f47c4be3c5740eba7624eadab2229beb234418ef"
+    }
+  ],
+  "limitations": [
+    "本轮未运行新的生产浏览器或生产数据库写操作；生产Membership/GovernanceGrant为0行，不制造样本。",
+    "WP-G7-02 Account/Principal/Project统计为2026-12-21历史快照，未取得2026-12-25全量聚合复查。",
+    "未逐一枚举全部使用guardRoute默认Operator旁路的API端点；本轮只确认通用helper/guard路径仍存在，五个已收紧入口不据此推断全部路由。",
+    "未核实生产MOHEN_REVOCABLE_SESSIONS_ENABLED当前值，故不将会话即时撤销判为全局生产通过。",
+    "308能力到唯一WP施工子责任逐项映射未完成。"
+  ]
+}
