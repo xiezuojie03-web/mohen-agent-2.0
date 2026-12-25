@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.30
+状态版本：V1.31
 更新日期：2026-12-25（UTC+8）
 审计性质：A01—A15综合审计成果继承；A16已按Owner批准的方案C重构方法，真实用户端到端创作任务为唯一主要审计主线；阶段0已真实准出（PASS），阶段1审计执行已准出（PASS_WITH_FINDINGS，产品侧PARTIAL_WITH_HIGH_E_DEFECTS）；阶段2首轮真实UI观察为BLOCKED；已完成来源相关性、Provider Registry、获取适配器、Studio手动原件登记闭环、D00/Y01—Y08代码核查；完成B3 V1.73与40项Mapping/308能力关系证据基线核查、19项变化Mapping责任语义复核、54项历史受影响能力V1.73关系重追溯（54/54，82条直接/跨域安全直接关系、27条上下文/依赖关系），以及另外21项未变化Mapping当前事实复核（21/21，13项旧工程事实已过时或部分更新）；步骤4已完成308项全量V1.73定位扫描（308/308），发现历史稳定条款交叉索引漏掉HIST，V1.42后新增IDENTITY与HOME-NEARBY两个稳定条款；当前开始逐项建立308×40双向关系矩阵。另纠正V1.26对生产D00授权范围的过度结论：2026-12-23存在一次真实生产D00—D02/G0—G2动态授权Run，当前Authority/Gate Reader readiness 200；该次动态授权已消费，DB动态授权无未消费有效记录；静态审批键存在但未读取，整体当前审批状态NOT_VERIFIED；Cloud Executor启用状态也NOT_VERIFIED，环境绑定仍HOLD。生产DB 154张应用表RLS均开启、40张无policy，实际部署连接身份未核。两个A16项目仍无D00数据链。本状态入口不属于STC-06施工Batch，不改变STC-06断点。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,11 +8,11 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.30](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.30.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.31](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.31.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.30是A01—A15及A16事实、证据、责任分类和遗留事项的唯一持续更新入口。已完成308项B3 V1.73定位首轮重建（198项有稳定ID锚点、2项有精确章节定位、108项待重建）、40个WP卡面状态重建（8整卡准出、32限制性整卡准出）、身份治理/唯一Host/ADM-008、DLG-001—009、KNO-001—026、STD-C01—C14、WAT-001—021及PER-008—016等共91项既有唯一ID裁定；新增GAT/STD-D/ADM三组18个新唯一ID并补充复核3个既有ID，累计109/308，并取得当前Supabase生产只读快照；阶段1新增MOH-010、STD-006、STD-B01—B06、STD-R03共9项独立根因裁定，累计118/308、余190项；40项Mapping当前0/40全量通过，其关系与验收复核仍未完成。V1.0保留为A16首次有限方法校准的历史版本；V0.9保留为首轮结构交叉核验历史版本；V0.7及更早版本保留为历史事实/规则/定位来源，不再作为并列当前有效成果。历史过程研究V1.1是A16正式输入，不重复启动全量历史研究。
+V1.31是A01—A15及A16事实、证据、责任分类和遗留事项的唯一持续更新入口。已完成308项B3 V1.73定位首轮重建（198项有稳定ID锚点、2项有精确章节定位、108项待重建）、40个WP卡面状态重建（8整卡准出、32限制性整卡准出）、身份治理/唯一Host/ADM-008、DLG-001—009、KNO-001—026、STD-C01—C14、WAT-001—021及PER-008—016等共91项既有唯一ID裁定；新增GAT/STD-D/ADM三组18个新唯一ID并补充复核3个既有ID，累计109/308，并取得当前Supabase生产只读快照；阶段1新增MOH-010、STD-006、STD-B01—B06、STD-R03共9项独立根因裁定，累计118/308、余190项；40项Mapping当前0/40全量通过，其关系与验收复核仍未完成。V1.0保留为A16首次有限方法校准的历史版本；V0.9保留为首轮结构交叉核验历史版本；V0.7及更早版本保留为历史事实/规则/定位来源，不再作为并列当前有效成果。历史过程研究V1.1是A16正式输入，不重复启动全量历史研究。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -86,7 +86,8 @@ V1.30是A01—A15及A16事实、证据、责任分类和遗留事项的唯一持
 - V1.27：历史版本，新增§10.6.28—§10.6.30，完成19项变化Mapping责任复核、54项历史影响能力首批重追溯，并纠正D00生产授权与RLS现状。
 - V1.28：历史版本，新增§10.6.31—§10.6.32，完成21项未变化Mapping当前事实复核及54项历史受影响能力V1.73关系重追溯。
 - V1.29：历史版本，新增§10.6.33，完成308项能力全量V1.73定位扫描并识别稳定条款交叉索引遗漏/新增候选。
-- V1.30：当前唯一有效报告，新增§10.6.34，完成308项能力关系重建首批9项，累计63/308项能力行形成当前关系裁定。
+- V1.30：历史版本，新增§10.6.34，完成308项能力关系重建首批9项，累计63/308项能力行形成当前关系裁定。
+- V1.31：当前唯一有效报告，新增§10.6.35，完成第二批3项当前关系重建，累计66/308项能力行形成当前关系裁定。
 
 STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 
@@ -99,7 +100,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **唯一主线**：从自然语言委托“我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活”开始，审计意图理解、研究、Studio协同创作、交付、发布和实际消费。
 - **重点专项**：Studio创作舞台与墨痕智能伙伴的协作、用户决策、创作连续性和作品质量。
 - **当前阶段**：阶段0已真实准出（PASS，详见V1.19 §10.6.19）；**阶段1审计执行已准出（PASS_WITH_FINDINGS，产品侧 PARTIAL_WITH_HIGH_E_DEFECTS，详见V1.20 §10.6.20）**；阶段2首轮真实UI观察已执行并判定 **BLOCKED_AT_QUALIFIED_SOURCE（详见V1.20 §10.6.21）**；阶段2来源相关性阻断已完成云端只读根因核查（V1.21 §10.6.22、V1.22 §10.6.23）：LOC/Wikisource无Provider Registry canonical登记且无获取适配器；Commons发现违反仅取回规则，且Studio仍为Commons搜索结果显示获取按钮、适配器未校验上游权威身份声明；两个项目均无正式D00项目级记录。阶段2余项及阶段3—6仍NOT_RUN。
-- **已核验运行基线**：V1.20核验main HEAD为 `fc21936402851501e2cf7c448dba7452931e8ff8`；V1.21审计起点main HEAD为 `0daab4cb363fbe82cce9ad206b564ae4b56937da`；V1.22审计起点main HEAD为 `ecab6424cdadc3af5cdcf885404802631e314f26`；V1.23审计起点main HEAD为 `f0518011db6a6a7f7b36cffcecf61670202b44a7`；V1.24审计起点main HEAD为 `4f1e84d3713e1412863987f8b408c7bb267ab453`；V1.25审计起点main HEAD为 `17d8f7c8b27403be71a233d79f8bdf4e1a4d04fd`；V1.26审计起点main HEAD为 `bb4850bca93b315e74f1f05609e4b4bb20d5eb10`；V1.27审计起点main HEAD为 `8a9cde342558ee32c534f6746b13b8bc54e61df5`；V1.28审计起点main HEAD为 `881ad2ccdb20ac2fd925ec9600281df320cbc85a`；V1.29审计起点main HEAD为 `f5cfb9b495606495f6fa42f5632682f4cc76442e`；V1.30审计起点main HEAD为 `a394efa9ad47a98d077d239a86c48cab452da8cf`；生产部署 dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB 状态 READY，域名 mohen-agent-2-0.vercel.app，部署代码提交 `016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2`。`git diff 016ff5a1..95105223 -- apps packages scripts supabase` 为空，当前生产应用代码与最新READY部署保持一致，main较新部分仅为审计/治理文档、状态记录与证据资料。
+- **已核验运行基线**：V1.20核验main HEAD为 `fc21936402851501e2cf7c448dba7452931e8ff8`；V1.21审计起点main HEAD为 `0daab4cb363fbe82cce9ad206b564ae4b56937da`；V1.22审计起点main HEAD为 `ecab6424cdadc3af5cdcf885404802631e314f26`；V1.23审计起点main HEAD为 `f0518011db6a6a7f7b36cffcecf61670202b44a7`；V1.24审计起点main HEAD为 `4f1e84d3713e1412863987f8b408c7bb267ab453`；V1.25审计起点main HEAD为 `17d8f7c8b27403be71a233d79f8bdf4e1a4d04fd`；V1.26审计起点main HEAD为 `bb4850bca93b315e74f1f05609e4b4bb20d5eb10`；V1.27审计起点main HEAD为 `8a9cde342558ee32c534f6746b13b8bc54e61df5`；V1.28审计起点main HEAD为 `881ad2ccdb20ac2fd925ec9600281df320cbc85a`；V1.29审计起点main HEAD为 `f5cfb9b495606495f6fa42f5632682f4cc76442e`；V1.30审计起点main HEAD为 `a394efa9ad47a98d077d239a86c48cab452da8cf`；V1.31审计起点main HEAD为 `62dca11ba60c688a3ba9dcbc13b635d03c13c2de`；生产部署 dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB 状态 READY，域名 mohen-agent-2-0.vercel.app，部署代码提交 `016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2`。`git diff 016ff5a1..95105223 -- apps packages scripts supabase` 为空，当前生产应用代码与最新READY部署保持一致，main较新部分仅为审计/治理文档、状态记录与证据资料。
 - **阶段0直接证据摘要**：IDE内置浏览器控制与已安装`playwright-cli`（Edge 159）完成生产六面真实操作；QA测试账户 `stc06.qa@mohen.test` 真实UI登录成功（角色 member/creator/operator/reviewer，active）；匿名 `/studio`、`/personal` 重定向登录；Studio U0—U4 与17个本人ACTIVE测试项目（档案显示8条）可回查；全局墨痕伙伴显示「已接入 · M5 研究任务」，对原始委托生成「需要你确认 · 墨痕不会自动执行」预览与影响范围，停在「确认执行」前；零 `POST /api/studio/research-tasks`、零Provider调用/费用、零公开发布或不可逆操作。
 - **阶段1直接证据摘要（V1.20 §10.6.20）**：真实UI提交原始委托→「确认执行」后，形成项目 `6f1a8b89…`/任务 `b7a1e17d…` 与重复项目 `2b90b9fd…`/任务 `5124f72a…`；两任务均 `done`、`verdict=partial`、各14回执/10事件（`u0_confirmed→research_started→retrieved→research_done→4×research_gap_opened`）、各预算4/16；真实LLM理解 `intent=temporal` 与澄清问题「先从「苏州古城」追起，还是换一个焦点？」持久化；3条外部线索仅 `RESEARCH_LEAD`；证据包 `tasks/results/MAB/A16_STAGE1_EVIDENCE/`。登记E类缺陷：F01澄清问题/理解结论未呈现、F02理解噪声与字段矛盾、F03默认预算16与外发allowed未明示、F04外部线索2/3无关、F05同委托重复项目/任务、F06 U0投影矛盾、F08长等待无进度/重载丢pending；F07为D+E继承的聚合角色身份限制。40/40 Mapping仍0项全量验收通过。
 - **阶段1未运行/未验证/HOLD**：阶段2—6、Studio协同创作、作品交付、公开发布/审核/撤回均NOT_RUN；生产DB/RLS/Grant未直查（对象/回执/事件来自UI触发只读响应）；R-12读屏/真机、member-only低权限身份、1次登录页404精确资源NOT_VERIFIED；C-05、visual_stage/agent G5资格、新项目媒资与知识用途、GL-013/H-10/H-12/H-13、Grant激活与STC-06 Batch-20保持HOLD。
