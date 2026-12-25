@@ -1,0 +1,143 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-011",
+  "capability_name": "EXP探索入口",
+  "audited_at": "2026-12-25",
+  "source_head": "6d495cb2727745118e2723e008cd6cd25ef82a75",
+  "verdict": "CONFIRMED_ENGINEERING_GAP_HOME_LIVE_SOURCE_ADAPTER_NOT_CONNECTED; EXP_TARGET_TREATS_LIVE_URL_REF_AS_UNVERIFIED; G5_LIVE_OBJECT_INPUT_ABSENT",
+  "root_cause_type": "ENGINEERING_MISSING_LIVE_HOME_TO_EXP_HANDOFF_AND_TARGET_OBJECT_REVALIDATION_CONTEXT_RECEIPT",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_SOURCE_AND_TARGET_INTEGRATION_LIMITATIONS",
+  "user_behavior": "用户在HOME对一个当前合格的Live知识对象明确选择“进入探索”后，应以同一精确TypedRef@artifact_revision、topicKey、用户问题/意图、source/evidence refs、focus和ReturnAnchor进入EXP；源端只传引用与最小情境，不传权限；EXP/G5目标端必须重新核验主体、对象修订、来源资格、rights、purpose/scope后才绑定焦点。用户返回HOME时恢复原主题、对象、卡片、焦点和轨道位置；失效/撤权不得静默替换。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_COMPLETE",
+    "current_b3": "B3 V1.73 C-01 §3.7/§11.3/§14; G-05 ContextEnvelopeV1/TypedRef/ReturnAnchor",
+    "direct_mapping_edges": [
+      "C-01"
+    ],
+    "context_edges": [
+      "H-01",
+      "H-02"
+    ],
+    "requirements": [
+      "explicit HOME action enters EXP",
+      "exact TypedRef@artifact_revision and topic/question/source/evidence/focus/ReturnAnchor passed",
+      "source does not pass authorization",
+      "EXP/G5 target revalidates subject/object revision/source qualification/rights/purpose/scope",
+      "same object/focus/track restored on return",
+      "revoked or superseded reference fails closed without silent replacement",
+      "reuse unique G-05 ContextEnvelope; no duplicate envelope/event ledger"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-03 for HOME source adapter only",
+    "subresponsibility": "HOM-011/C-01 source side: create the explicit HOME→EXP handoff from an eligible Live knowledge card; pass exact TypedRef@Revision, topic/question/source/evidence/focus and ReturnAnchor; preserve same-origin context; do not pass permission or treat URL as authorization.",
+    "target_side": "EXP/G5 target-side object/rights/qualification revalidation is inherited target-side responsibility and is not owned by WP-G4-03. C-01 audit does not identify a single target-side WP in this source report; retain as cross-WP dependency for the 40-WP final audit.",
+    "evidence": "WP-G4-03 report scope explicitly lists HOM-011 and states it only audits C-01 HOME source side; C-01 mapping audit records target side separately."
+  },
+  "engineering_evidence": {
+    "source": "HomeDiscoveryStage can build exploreHref with topic/objectRef/revision/question/source/evidence/focus/ReturnAnchor, but actual executable knowledge cards are Demo fixtures; Live knowledge card collection is explicitly set to []. Live PublishedWork cards route to WATCH and must not be repurposed as EXP knowledge objects.",
+    "url_builder": "apps/web/lib/explore-entry.ts can serialize object/type/revision/source/evidence/topic/question/focus/phase and safe return anchor; this helper is not proof that a Live source object exists or that the target has authorized it.",
+    "target": "apps/web/app/explore/page.tsx parses HOME parameters. Live ExploreWorkbench displays the incoming object/source/evidence as an unverified reference, does not bind it as current focus, does not derive WATCH eligibility, and only starts generic read-only search when question is non-empty. No object-specific authoritative revalidation of incoming objectRef/revision/source/evidence was found in this path.",
+    "context": "C-01 mapping audit records G-05 ContextEnvelope receipt NOT_VERIFIED; current HOME→EXP relies mainly on URL parameters, not the unique ContextEnvelopeV1 receipt/consumer chain.",
+    "return": "HOME/EXP URL and return-anchor helper can restore perspective/card/focus/phase for Demo. Live same-object/source/evidence/revision restoration and stale/revoked reference degradation cannot be verified without a real Live source card.",
+    "result": "The source URL builder and Demo handoff exist, but the Live HOME source adapter and target-side object binding/ContextEnvelope consumption are not connected."
+  },
+  "production_evidence": {
+    "batch18": {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159",
+      "result": "D1/D2/D4/D5 full HOME→EXP→HOME and EXP→WATCH→EXP→HOME chains are Demo mode. L1 labelled LIVE only verifies preservation/display of an unverified demo:entity reference with no detail fetch and no focus binding; no actual Live source object or G5 qualification is consumed. Live C-02 public WorkRef→WATCH roundtrip is separate."
+    },
+    "g5": "Current production G5 visual_stage qualification remains 0; no legal Live knowledge object can initiate C-01."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP: C-01 contract and G-05 ContextEnvelope/TypedRef/ReturnAnchor requirements are explicit.",
+    "engineering": "CONFIRMED_E_GAP: HOME Live source adapter is absent; EXP target does not revalidate/bind incoming Live object/revision/source/evidence; G-05 ContextEnvelope receipt is not consumed by this path.",
+    "data": "Production has no G5 visual_stage-qualified HOME knowledge object; no real Live source input exists to test the full path.",
+    "permission": "URL references are not permissions; target must revalidate rights/purpose/scope. Current fail-closed unverified state is correct and must not be bypassed.",
+    "test": "Batch18 full chain is Demo; LIVE test uses demo namespace refs as unverified URL references and performs no detail fetch. No same-user same-object Live C-01 receipt exists.",
+    "root_cause": "The HOME source adapter and EXP target-side object/context integration have not converged into a real Live handoff. URL serialization is implemented, but the Live knowledge source is absent and G-05 ContextEnvelope/object revalidation is not connected."
+  },
+  "findings": [
+    {
+      "id": "HOM011-F01",
+      "type": "CONFIRMED_ENGINEERING_GAP",
+      "detail": "No Live HOME knowledge card can initiate C-01 because liveCards is empty; only Demo cards can explicitly enter EXP."
+    },
+    {
+      "id": "HOM011-F02",
+      "type": "CONFIRMED_ENGINEERING_GAP",
+      "detail": "EXP Live mode displays incoming objectRef/revision/source/evidence as unverified and does not bind focus or perform object-specific revalidation."
+    },
+    {
+      "id": "HOM011-F03",
+      "type": "CONTEXT_INTEGRATION_GAP",
+      "detail": "C-01 path uses URL params; no G-05 ContextEnvelopeV1 receipt/consumer evidence found."
+    },
+    {
+      "id": "HOM011-F04",
+      "type": "PRODUCTION_EVIDENCE_LIMITATION",
+      "detail": "Batch18 Live test is a synthetic demo namespace reference deliberately left unverified; Demo full-chain PASS cannot be represented as Live C-01."
+    },
+    {
+      "id": "HOM011-F05",
+      "type": "WP_BOUNDARY",
+      "detail": "WP-G4-03 owns only HOME source adapter. EXP/G5 target validation remains target-side responsibility and needs explicit WP cross-trace."
+    }
+  ],
+  "limitations": [
+    "本轮复用已完成的C-01 Mapping子责任审计和WP-G4-03报告，不重做C-01完整审计；只对HOM-011能力语义、当前main和Batch18证据作根因裁定。",
+    "未构造Live对象、未调用G5绕过路径、未创建ContextEnvelope或生产Receipt。",
+    "未把Live模式下展示的demo:entity未核验引用解释为真实Live对象。",
+    "EXP/G5目标侧责任不错误归入WP-G4-03；在40个WP独立复核中继续追踪其唯一责任落点。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§3.7 C-01; §11.3 HOME→EXP; §14 C-01; G-05 ContextEnvelope"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "HOM-011 direct C-01; H-01/H-02 context"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-01-20261225.json",
+      "blob_sha": "ce71cb369d3921121c49b9f4c8c95a165db18ba1",
+      "locator": "C01-01—C01-07; Live blocked; G-05 envelope NOT_VERIFIED; WP-G4-03 source boundary"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md",
+      "blob_sha": "d3bcffb6f8d4d6d58a34143aee392d5ce0c3a2ba",
+      "locator": "§1/§4 C-01 source side only; target EXP/G5 inherited"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+      "locator": "Live cards empty; Demo explicit EXP handoff"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707",
+      "locator": "HOME query parsing"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93",
+      "locator": "Live unverified reference display and generic search behavior"
+    },
+    {
+      "path": "apps/web/lib/explore-entry.ts",
+      "blob_sha": "62dc41079ca9a3a28e068590a98fa174f8839060",
+      "locator": "URL serialization and return anchor"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159",
+      "locator": "D1/D2/D4/D5 Demo full chains; L1 Live unverified demo reference; no detail fetch"
+    }
+  ]
+}
