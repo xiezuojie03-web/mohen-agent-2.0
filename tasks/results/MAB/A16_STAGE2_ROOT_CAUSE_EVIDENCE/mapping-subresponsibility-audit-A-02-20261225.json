@@ -1,0 +1,255 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "A-02",
+  "mapping_title": "GovernanceTask、QualityReport、ImpactAssessment与Audit索引",
+  "audited_main_head": "d3d11e3133f17c52507d913f234cf138751be607",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "section": "§3.5 A-02; §11.6.3; §11.6.7; §11.6.11",
+    "classification": "NEW_ENGINEERING + ADD; H-13. Read-only aggregation/governance object index; preserve all domain truth sources; do not create second Gate, receipt or governance truth source."
+  },
+  "mapping_relationship": {
+    "direct_count": 9,
+    "context_or_dependency_count": 15,
+    "direct_capability_ids": [
+      "ADM-013",
+      "ADM-014",
+      "ADM-015",
+      "ADM-016",
+      "ADM-017",
+      "ADM-024",
+      "ADM-025",
+      "ADM-027",
+      "ADM-012"
+    ],
+    "context_or_dependency_capability_ids": [
+      "ADM-007",
+      "ADM-019",
+      "ADM-028",
+      "ADM-005",
+      "ADM-009",
+      "ADM-011",
+      "ADM-029",
+      "ADM-001",
+      "ADM-002",
+      "ADM-003",
+      "ADM-010",
+      "ADM-022",
+      "ADM-023",
+      "ADM-032",
+      "XWK-011"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "wp_trace": "No complete WP→exact A-02 subresponsibility mapping was verified for the nine direct capabilities. STC-03 Admin screen responsibility and H-13 governance work are evident, but must not be treated as proof of all nine capabilities being accepted by a single WP."
+  },
+  "user_journey": {
+    "goal": "An operator or reviewer opens a governance item and can trace the exact source object/revision, evidence, responsible identity and authority, machine findings versus human decisions, impact on downstream works, append-only audit events and actual business outcome; missing evidence, stale revisions, unknown impacts and failed reads must never appear as PASS or empty success."
+  },
+  "code_facts": [
+    {
+      "path": "apps/web/lib/admin-governance-tasks.ts",
+      "blob_sha": "2aa6f680d31f068c4d495a4101b1e071475d7633",
+      "fact": "GovernanceTask is rebuilt as a read-only projection from original source rows (production runs, delegations, Gate candidates, Owner reviews, hold research tasks, invalidation events and failed runs). It is not a persisted second truth source. Queue cards include source_table/source_id and optional object_revision; no ImpactAssessment graph is built here."
+    },
+    {
+      "path": "apps/web/lib/admin-governance-records.ts",
+      "blob_sha": "554d83eadebf986d21168e6e1309dd66389d067e",
+      "fact": "Cross-domain audit is a read-only time-ordered union of four append-only domains: gate_audits, invalidation_events, identity.access_events and governance_actions. QualityReport is an on-demand aggregate grouped only by kind/check code/result. Migration index separately reads supabase_migrations.schema_migrations and explicitly does not claim repo/schema equivalence."
+    },
+    {
+      "path": "apps/web/lib/admin-quality-governance.ts",
+      "blob_sha": "6cfdda943b385a3bfe738f0b4dc36234b5b100aa",
+      "fact": "Reads quality_rules, approved_machine_checks, escalation_rules, check_runs and source.read_quality_checks. Owner can issue/retire rules, approve/revoke machine-check scope and escalation rules; Admin has no machine CheckRun write API. Machine CheckRun is written only by a machine identity."
+    },
+    {
+      "path": "apps/web/app/admin/GovernanceRecordsIndex.tsx",
+      "blob_sha": "23e7206402eb7fbca46e6136cb018f634bb0c472",
+      "fact": "Shows action ledger, four-domain audit timeline, aggregate quality report and migration ledger. Audit rows show time/domain/event/actor/object/state only; no click-through detail or source evidence/permission/before-after state. Quality table shows code/result/count/last time, not per-object exact revision/evidence."
+    },
+    {
+      "path": "apps/web/app/api/admin/governance/records/route.ts",
+      "blob_sha": "ddc10d696c96b010320b275084406e970b4e806e",
+      "fact": "GET is Operator/Reviewer-gated and serves audit/quality/migration projections; it does not create a unified audit truth source."
+    },
+    {
+      "path": "apps/web/app/api/admin/quality-governance/route.ts",
+      "blob_sha": "33406bfbb880422560cf670eb37e95f3d1c3a9cb",
+      "fact": "GET/POST is Operator/Reviewer-gated at route level; Owner-specific DB functions enforce rule/approval/escalation issuance. Machine CheckRun rows remain machine-writer-only."
+    },
+    {
+      "path": "apps/web/app/api/admin/governance/actions/route.ts",
+      "blob_sha": "5b743beb997aee8a69d5569e4101ff20ecc176e4",
+      "fact": "Validates action kind, source-table allowlist, source UUID, task_ref and reason, then calls control.record_governance_action. It accepts expected_version but does not itself compare it."
+    },
+    {
+      "path": "apps/web/app/admin/GovernanceTaskActions.tsx",
+      "blob_sha": "13d5087e5528d2c96d9492f3ae024fbbe244b56f",
+      "fact": "UI only appends governance actions. It does not change source state; the displayed effect state explicitly distinguishes RECORDED/ROUTED/RECORDED_NOT_ROUTED. It creates a fresh random idempotency key for each submit attempt and does not send expected_version."
+    },
+    {
+      "path": "supabase/migrations/20261211110000_admin_13_quality_rules_and_actions.sql",
+      "blob_sha": "d3b42b0914013d2a0fdd012df256ca6f1a701963",
+      "fact": "Defines quality_rules, approved_machine_checks, escalation_rules, check_runs, governance_actions and security-definer rule/action functions. Header explicitly says local isolated environment (mohen_dev); production application must separately verify invariants."
+    }
+  ],
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "migration_ledger": "Supabase production migration ledger has no version 20261211110000 and no entries between 20261209140000 and 20261221170000; latest listed migration is 20261224120000 stc06_batch12_studio_personal_connection.",
+    "tables": {
+      "control.quality_rules": {
+        "exists": true,
+        "rls_enabled": true,
+        "rows": 0
+      },
+      "control.approved_machine_checks": {
+        "exists": true,
+        "rls_enabled": true,
+        "rows": 0
+      },
+      "control.escalation_rules": {
+        "exists": true,
+        "rls_enabled": true,
+        "rows": 0
+      },
+      "control.check_runs": {
+        "exists": true,
+        "rls_enabled": true,
+        "rows": 0
+      },
+      "control.governance_actions": {
+        "exists": true,
+        "rls_enabled": true,
+        "rows": 0
+      },
+      "source.read_quality_checks": {
+        "exists": true,
+        "rls_enabled": true,
+        "rows": 0
+      },
+      "control.gate_audits": {
+        "exists": true,
+        "rls_enabled": true,
+        "rows": 832
+      },
+      "control.invalidation_events": {
+        "exists": true,
+        "rls_enabled": true,
+        "rows": 22
+      },
+      "identity.access_events": {
+        "exists": true,
+        "rls_enabled": true,
+        "rows": 0
+      },
+      "control.owner_reviews": {
+        "exists": true,
+        "rls_enabled": true,
+        "rows": 0
+      }
+    },
+    "absent": {
+      "governance_tasks_table_or_routine": true,
+      "quality_reports_table_or_routine": true,
+      "impact_assessments_table_or_routine": true
+    },
+    "interpretation": "GovernanceTask and QualityReport may legitimately remain projections rather than persisted truth objects. ImpactAssessment is a distinct required semantic object and no table/routine or application service was found. The quality/action tables exist in production with RLS enabled, but the repository migration that defines them is absent from the production migration ledger; exact schema provenance is unverified."
+  },
+  "live_function_facts": {
+    "function": "control.record_governance_action",
+    "security_definer": true,
+    "confirmed": [
+      "validates current actor equals p_actor",
+      "allows operator/reviewer or configured Owner",
+      "checks source_table against seven-table allowlist and verifies source row exists",
+      "appends a governance_actions row",
+      "DISPATCH writes RECORDED with note 'source object state unchanged'",
+      "non-observe REREVIEW_DECISION writes RECORDED_NOT_ROUTED"
+    ],
+    "defects": [
+      "idempotency replay checks only whether key exists and returns ok; it does not compare the prior payload with the retry payload or return a conflict",
+      "p_expected_version is accepted and stored but never validated or compared against the source object's current version",
+      "p_task_ref is checked only for nonblank text and is not verified to match the source row/object ID",
+      "UI generates a new random idempotency key per submit and sends no expected_version"
+    ]
+  },
+  "findings": [
+    {
+      "id": "A02-F01",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E projection",
+      "finding": "GovernanceTask exists as a read-only rebuildable projection over source business rows, which respects the no-second-truth design. It is not a persisted GovernanceTask table."
+    },
+    {
+      "id": "A02-F02",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E quality aggregation",
+      "finding": "QualityReport exists only as an on-demand aggregate of machine check_runs and source.read_quality_checks grouped by check kind/code/result. It does not provide per-object/revision/evidence drill-through or stale-revision re-evaluation in the current index."
+    },
+    {
+      "id": "A02-F03",
+      "status": "CONFIRMED_MISSING",
+      "class": "D/E impact assessment",
+      "finding": "ImpactAssessment is a required distinct semantic object in A-02, but no table, routine or application service was found across current production schemas and current-main code. The risk UI only summarizes invalidation event counts/dispositions and does not show an ImpactAssessment with affected object/revision paths."
+    },
+    {
+      "id": "A02-F04",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E audit index",
+      "finding": "The audit index correctly merges four source domains without creating a second audit truth source. But each displayed entry lacks source evidence refs, precise object Revision, authority/permission basis, before/after state and a detail drill-through; current index is a timeline summary, not the full audit detail contract."
+    },
+    {
+      "id": "A02-F05",
+      "status": "CONFIRMED_PRODUCTION_EMPTY_WITH_NO_WRITER_EVIDENCE",
+      "class": "E production CheckRun",
+      "finding": "Production has zero check_runs, zero read_quality_checks, zero quality_rules, zero approved_machine_checks and zero escalation_rules. The machine-only record_machine_check_run function exists, but no application caller was found in current-main search. Therefore empty QualityReport means no recorded checks, not that quality has passed or that the check producer is operational."
+    },
+    {
+      "id": "A02-F06",
+      "status": "CONFIRMED_PROVENANCE_GAP",
+      "class": "E schema/migration governance",
+      "finding": "Production contains all five control quality/action tables with RLS enabled, but its migration ledger has no 20261211110000 entry while that is the only repository migration defining these tables/functions and its header says local-only. Table presence does not prove tracked/reproducible production migration lineage; schema provenance must be reconciled before any further migration."
+    },
+    {
+      "id": "A02-F07",
+      "status": "CONFIRMED_ENGINEERING_DEFECT",
+      "class": "E audit/idempotency",
+      "finding": "Live control.record_governance_action returns ok for any already-seen idempotency key without comparing the prior payload. It also accepts expected_version but never checks it, and does not verify task_ref corresponds to the source row. This permits a misbound audit record and silently acknowledges a mismatched retry; no production actions currently exist to show whether the defect has been exercised."
+    },
+    {
+      "id": "A02-F08",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E action semantics",
+      "finding": "DISPATCH is only recorded as RECORDED with source state unchanged; it does not actually route/assign a responsibility. Non-observe re-review decisions are explicitly RECORDED_NOT_ROUTED. The UI labels and notes disclose this, but a user clicking '派发责任' has not actually transferred the task."
+    },
+    {
+      "id": "A02-F09",
+      "status": "CONFIRMED_PRODUCTION_SNAPSHOT",
+      "class": "E source coverage",
+      "finding": "Production audit source snapshot: 832 gate_audits, 22 invalidation_events, 0 identity.access_events, 0 governance_actions. Thus the cross-domain index currently has only Gate and invalidation events to show; the access/action domains are real sources but empty."
+    },
+    {
+      "id": "A02-F10",
+      "status": "NOT_VERIFIED",
+      "class": "E5 end-to-end",
+      "finding": "No current production browser evidence verifies a user can move from a GovernanceTask to exact source details, review evidence/impact, record a correctly bound action, and read it back in the cross-domain audit index. CI does not execute Playwright."
+    },
+    {
+      "id": "A02-F11",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "V1.73 crosswalk confirms 9 direct capability edges and 15 dependency edges for A-02; all nine direct capabilities have not yet been traced to exact WP subresponsibilities, code and production receipts."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS; Mapping not passed.",
+  "restrictions": [
+    "Read-only production SQL only; no writes, migrations, DDL, policy, grants, or role changes.",
+    "No Owner issue-rule/approve-check actions, no machine CheckRun creation, no governance action ledger writes.",
+    "No code, schema, migration, RLS, GRANT, production data or deployment changes.",
+    "No A-02 Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
