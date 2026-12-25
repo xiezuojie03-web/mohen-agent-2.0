@@ -1,0 +1,176 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-003",
+  "capability_name": "多主题内容发现",
+  "audited_at": "2026-12-25",
+  "source_head": "6a180728dba213f85e809328f2e3cf70f75de019",
+  "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_PER_CARD_KNOWLEDGE_FEED_NOT_CONNECTED; PRODUCTION_G5_VISUAL_STAGE_QUALIFICATION_ABSENT; FAIL_CLOSED_EMPTY_STATE_IS_CORRECT",
+  "root_cause_type": "ENGINEERING_MISSING_LIVE_TYPED_CARD_PROJECTION_PLUS_UPSTREAM_G5_VISUAL_STAGE_DATA_AND_QUALIFICATION_ABSENT",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_ENGINEERING_AND_UPSTREAM_DATA_LIMITATIONS",
+  "user_behavior": "普通用户进入HOME后，应能在六个稳定主题视角间发现当前合法公开的知识对象；每张Live知识卡必须有稳定cardId、精确TypedRef@artifact_revision、topicKey、source/evidence refs、rightsStatus、qualificationStatus、purpose/scope/consumer与updatedAt；主题切换和roam-all保持同一对象/修订与主题身份。没有当前合格逐卡对象时诚实显示EMPTY/HOLD/ERROR，不得用Demo、标题、摘要或字符串关系伪造Live卡。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_COMPLETE",
+    "current_b3": "B3 V1.73 H-01; G-02; §11.3.4—§11.3.7; §19.20.6—§19.20.9",
+    "direct_mapping_edges": [
+      "H-01",
+      "G-02"
+    ],
+    "requirements": [
+      "six stable topicKey views and roam-all aggregates only six topics",
+      "per-topic qualified Live card collection",
+      "stable cardId and TypedRef@artifact_revision",
+      "source/evidence typed refs",
+      "rights/qualification/purpose/scope/consumer/updatedAt",
+      "G5 visual_stage current qualification and same-run isolation",
+      "no Demo/summary string fallback",
+      "published works remain separate minimal metadata cards"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-01",
+    "unique_subresponsibility": "HOM-003 Live HOME multi-topic feed: read six G5 visual_stage topics; project per-card typed identity/revision/source/evidence/rights/qualification and topic identity; preserve honest per-topic and aggregate status. WP-G4-02 covers separate HOM-005/006/007/008 design-only view/recommendation/nearby scope, not HOM-003 feed implementation.",
+    "evidence": "WP-G4-01 report lists HOM-003/004/009/010/016 and defines G5 summary→per-card typed reference/qualification projection; H-01 mapping audit maps HOM-003 to WP-G4-01."
+  },
+  "engineering_evidence": {
+    "feed_action": "apps/web/app/actions/home-feed.ts reads six topic summaries via readProductionRelationSummary(topicKey), adds roam-all compatibility summary, returns topics[] status and separate publishedWorks. It does not return any per-card knowledge collection.",
+    "read_model": "apps/web/lib/read-model-bridge.ts queries world_projection, story_seeds, evidence_pointers, map_timeline_projections and visuals under consumerContext('visual_stage')/qualification_allows/same run_id, but projects only summary entities/relations/storyCount, titles/statements/excerpts/timeline/visual summaries; it omits each child's stable ID, artifact_revision, TypedRef, source/evidence typed refs, rights and purpose/scope/consumer.",
+    "card_model": "apps/web/lib/home-card.ts defines HomeCardViewModel with demoOnly/dataMode Demo semantics and string[] sourceRefs/evidenceRefs; there is no Live HomeCardViewModel constructor with required exact revision/rights/qualification fields.",
+    "client": "HomeDiscoveryStage.tsx receives feed.status and publishedWorks but explicitly setLiveCards([]) for every Live feed response; the knowledge collection cannot render even if topic summaries are available. PublishedWork cards are held separately and do not count as knowledge cards.",
+    "published_work": "HOM-010 separate path uses listWatchEligible and projectPublishedWorkCards, preserving exact work_id/revision_id and minimal public metadata. This is a valid independent PublishedWork path, not a substitute for multi-topic knowledge discovery.",
+    "result": "Live HOME has six topic identities/status summaries and a separate PublishedWork section, but no per-card Live knowledge object projection or renderer. This is a confirmed engineering implementation gap against B3/WP-G4-01."
+  },
+  "production_evidence": {
+    "batch13": {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "result": "26/26 production browser checks PASS for the limited HOME scope; 7 published works total, 1 eligible and rendered as a separate PublishedWork card, 6 ineligible excluded; knowledgeCards=0 and honest knowledge empty visible; no Demo banner in Live."
+    },
+    "batch14": {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea",
+      "result": "Production qualification_current contained G5 producer/watch records but no consumer=agent or visual_stage records; public knowledge search was degraded and spatial claims absent. This confirms no current G5 visual_stage qualified knowledge inputs."
+    },
+    "current_readonly_db": {
+      "project_ref": "fwrhxddcpkibsnmddcfl",
+      "queried_at": "2026-12-25",
+      "query": "select consumer,count(*) from control.qualification_current where gate_code='G5' group by consumer",
+      "result": {
+        "producer": 29,
+        "watch": 2,
+        "agent": 0,
+        "visual_stage": 0
+      }
+    },
+    "interpretation": "The fail-closed empty state is correct because no visual_stage-qualified knowledge exists in production. But the per-card projection/consumer path is also structurally absent, so adding qualified source data alone would not make Live knowledge cards render."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP: B3/WP-G4-01 specify the complete per-card identity, source/evidence, rights/qualification and topic-isolation contract.",
+    "engineering": "CONFIRMED_E_GAP: home-feed returns summary only; read-model-bridge omits per-card identity/revision/rights/qualification projection; no Live HomeCardViewModel constructor; HomeDiscoveryStage hardcodes liveCards=[].",
+    "data": "CONFIRMED_UPSTREAM_PRODUCTION_LIMITATION: current production has 0 G5 visual_stage qualifications (29 producer, 2 watch only); no eligible knowledge cards can be shown.",
+    "permission": "Fail-closed filtering is correct; no bypass or Demo fallback permitted. HOME cannot issue G5 or widen consumer/purpose/scope.",
+    "test": "Batch13 production browser proves separate PublishedWork card and honest empty knowledge state, not Live knowledge-card success. Batch14 proves no current visual_stage G5. No positive per-card Live knowledge card production test exists.",
+    "root_cause": "The Live HOME feed never received a construction-grade per-card G5 projection and the client explicitly discards knowledge cards; additionally production has no G5 visual_stage-qualified inputs. This is an engineering connection gap compounded by upstream qualification/data absence, not a design ambiguity."
+  },
+  "findings": [
+    {
+      "id": "HOM003-F01",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "The server feed returns topic summaries and PublishedWork only; it does not return per-card knowledge TypedRef@artifact_revision/source/evidence/rights/qualification objects."
+    },
+    {
+      "id": "HOM003-F02",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "HomeDiscoveryStage unconditionally sets liveCards=[] for Live mode and no Live HomeCardViewModel constructor exists."
+    },
+    {
+      "id": "HOM003-F03",
+      "type": "UPSTREAM_PRODUCTION_DATA_LIMITATION",
+      "detail": "Current production G5 qualification_current has producer=29, watch=2, agent=0, visual_stage=0; no current knowledge card is legally qualified for HOME visual_stage."
+    },
+    {
+      "id": "HOM003-F04",
+      "type": "LIMITED_PRODUCTION_SUCCESS",
+      "detail": "Batch13 verifies 1/7 eligible PublishedWork card in a separate section and zero knowledge cards with honest empty state; it does not satisfy multi-topic knowledge discovery."
+    },
+    {
+      "id": "HOM003-F05",
+      "type": "WP_AND_MAPPING_TRACE",
+      "detail": "HOM-003 is directly owned by WP-G4-01 and mapped through H-01/G-02; both mapping audits confirm missing per-card Live projection. WP-G4-02's design-only view/recommendation scope is not a substitute."
+    }
+  ],
+  "limitations": [
+    "本轮只读当前main、B3、H-01/G-02 Mapping子责任、WP-G4-01/02、Batch13/14生产回执及生产G5资格计数；未修改代码、API、Schema、Migration、RLS/GRANT或生产数据。",
+    "Batch13 26/26 PASS仅限导航/PublishedWork/诚实空态等限定范围，不得包装成HOM-003完整通过。",
+    "生产无visual_stage资格；即使修复客户端也不能绕过G5或从摘要构造卡片。",
+    "HOM-016逐专题状态明细是否被HOME UI消费属于独立能力，不在本项替代裁定。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "H-01/G-02; §11.3.4—§11.3.7; §19.20.6—§19.20.9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "HOM-003 direct edges H-01/G-02"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+      "blob_sha": "9e697a1523b96c7139424dd74fd525d3dfa906b2",
+      "locator": "H01-SR02/SR04/SR05/SR06; WP-G4-01 scope; Batch13 production findings"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-02-20261225.json",
+      "blob_sha": "8f98ebd41325d5420b3a8e68dc50a9b5a8450312",
+      "locator": "G02-SR01—SR03/SR07; per-card typed ref and fail-closed status"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+      "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+      "locator": "§2 HOM-003 scope; §4 current code facts; §5 ADAPT"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+      "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868",
+      "locator": "§2.2 separate design-only scope; not HOM-003 Live feed"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3",
+      "locator": "readHomeDiscoveryFeedAction returns summaries/topics/publishedWorks only"
+    },
+    {
+      "path": "apps/web/lib/read-model-bridge.ts",
+      "blob_sha": "020b40af3123211432e81959641cc57f832bfc07",
+      "locator": "G5 visual_stage summary-only projection; no child stable identity/revision"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c",
+      "locator": "HomeCardViewModel Demo-only; PublishedWork separate"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+      "locator": "Live setLiveCards([]); PublishedWork separate"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "locator": "26/26; one eligible PublishedWork; zero knowledge cards"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea",
+      "locator": "G5 producer/watch only; no agent/visual_stage"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+      "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+      "locator": "WP-G4-01 direct responsibility"
+    }
+  ]
+}
