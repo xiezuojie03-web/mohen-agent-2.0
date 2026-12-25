@@ -34,16 +34,16 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 250,
-    "total_current_v173_relationships_reconfirmed_in_308_scan": 304,
-    "extra_relationship_rows_not_in_54": 250,
+    "additional_current_v173_capability_relationships_reconfirmed": 252,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 306,
+    "extra_relationship_rows_not_in_54": 252,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 304,
-    "remaining_capability_rows_for_step4": 4,
-    "extra_direct_edges": 274,
-    "extra_context_or_dependency_edges": 361,
-    "total_direct_or_cross_cutting_direct_edges": 356,
-    "total_context_or_dependency_edges": 388,
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 306,
+    "remaining_capability_rows_for_step4": 2,
+    "extra_direct_edges": 276,
+    "extra_context_or_dependency_edges": 365,
+    "total_direct_or_cross_cutting_direct_edges": 358,
+    "total_context_or_dependency_edges": 392,
     "historical_mapping_ref_capabilities": 69,
     "historical_mapping_ref_capabilities_retraced": 69,
     "historical_unchanged_ref_rows_retraced": 15
@@ -9225,6 +9225,32 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "G-05 owns typed failure/Receipt/Checkpoint and recovery semantics; G-04 presents honest Host state and C-06 routes cross-workface recovery."
+    },
+    {
+      "capability_id": "XWK-011",
+      "name": "Admin→业务对象",
+      "direct_edges": [
+        "C-04"
+      ],
+      "context_edges": [
+        "A-02",
+        "A-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-04 owns the Studio→Admin→WATCH governance handoff and exact business-object continuity; A-02 owns GovernanceTask/QualityReport/ImpactAssessment/Audit objects and A-03 the independent Owner/Reviewer/Gate decision roles."
+    },
+    {
+      "capability_id": "XWK-013",
+      "name": "来源锚点与返回锚点",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_edges": [
+        "C-03",
+        "C-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns Checkpoint/ReturnAnchor/Receipt semantics; C-03 and C-06 provide the specific EXP↔WATCH and cross-workface routes."
     }
   ],
   "pending_new_clause_candidates": [
@@ -9254,7 +9280,7 @@
       "reason": "User data export is not PersonalDataGrant read authorization; no current Mapping directly owns ExportRequest/ExportJob lifecycle and delivery contract."
     }
   ],
-  "status": "304 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 235 additional current relationships found by current responsibility/stable-clause search. 4 capability rows remain for full 308×40 bidirectional reconstruction. Only EXP-007/008 remain unresolved among the current 308 capability rows; their direct mapping edges are not established.",
+  "status": "306 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 237 additional current relationships found by current responsibility/stable-clause search. 2 capability rows remain for full 308×40 bidirectional reconstruction. Only EXP-007/008 remain unresolved among the current 308 capability rows; their direct mapping edges are not established.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
