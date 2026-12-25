@@ -254,6 +254,18 @@
       "blob_sha": "cf2a375cece64384c9418766e077ff891cc058be",
       "lines": "54-117",
       "fact": "The private D00 adapter requires a registered private original scope and a trusted privateEvidenceWorker.verifySourceIntake; it will HOLD if the private worker or registration binding is unavailable."
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "lines": "3218-3230, 4106-4118",
+      "fact": "The user-visible '核验并保存原件' action is rendered for selected wikimedia-commons and shanghai-library candidates only. LOC and Wikisource candidates have no acquisition button; the selected card only says '已选择，待核验获取条件'."
+    },
+    {
+      "path": "apps/web/lib/studio-commons-acquisition.ts",
+      "blob_sha": "755b7a2df885d80b387729ebef80d25ed15d1105",
+      "lines": "56-100, 115-124",
+      "fact": "The Commons acquisition adapter takes the selected RESEARCH_LEAD locator directly, fetches Commons metadata and original bytes, verifies CC BY-SA 3.0 attribution, size, MIME and SHA1, then can register/store the original. It does not require an upstream authoritative identity declaration proving the Commons item was identified by another provider."
     }
   ],
   "conclusions": {
@@ -269,10 +281,11 @@
       "The runtime discovery adapter set includes LOC and zh-wikisource, but neither has a canonical entry in the machine-readable Provider Registry; therefore the candidates are outside the registered provider governance and have no approved provider-specific acquisition contract.",
       "The source-selection endpoint accepts any RESEARCH_LEAD with a non-empty locator, while the acquisition route only supports Shanghai Library and Wikimedia Commons; selecting LOC or Wikisource cannot complete acquisition and is routed to the Commons adapter, which rejects the provider.",
       "Studio's manual upload UI/API stores a private original as declared_unverified but does not create a private source registration; the D00 flow only accepts BOUND originals and the D00 private worker requires an existing registration.",
-      "The app-facing private-source-registration repository exposes lookup only, and the Studio manual-upload flow has no subsequent metadata-binding/register action. Thus a manually uploaded original remains UNBOUND and cannot be selected for D00 from the current Studio UI."
+      "The app-facing private-source-registration repository exposes lookup only, and the Studio manual-upload flow has no subsequent metadata-binding/register action. Thus a manually uploaded original remains UNBOUND and cannot be selected for D00 from the current Studio UI.",
+      "Studio exposes a 'verify and save original' action for Commons search results even though the Provider Registry explicitly prohibits Commons discovery; the Commons adapter verifies the Commons license and bytes but does not require an upstream authoritative identity declaration before acquiring the searched result."
     ],
     "separate_handoff_gap_for_follow_up": "The candidate selection endpoint persists sourceAcquisitionSelection only. A separate source-acquisition endpoint exists, but it only supports Shanghai Library and Commons, routes every non-SHL provider to Commons, and has no LOC/Wikisource adapter. The two A16 tasks have no project-scoped formal D00 or registered source rows. The end-to-end user-facing handoff and its design contract remain subject to further review.",
-    "design_question_not_yet_finalized": "The user-facing selection and source-acquisition path does not expose an explicit supported-provider matrix or an explanatory unavailable state. Whether this is a missing D2/D3 design contract or only an E3 integration/allowlist omission remains to be resolved by checking the complete Studio source-intake design and the registered provider policy. A separate safety question remains: the production-registry activation reason is explicitly local-isolated-only, but the inspected runtime policy loader checks status/enabled and does not parse a structured environment scope. The actual production deployment's cloud-execution configuration and whether a production authorization request can be created/approved were not verified; no production run or authorization exists for either A16 task. Treat this as NOT_VERIFIED/HOLD, not as evidence that production D00 is authorized. Whether the product design intentionally requires all manual uploads to be registered through a provider-specific acquisition adapter, or should provide a separate user-mediated source metadata/rights registration workflow, is a D2/D3 design question. The current Studio UI does not expose such a manual registration step; exact D00 design intent must be checked before final D/E assignment.",
+    "design_question_not_yet_finalized": "The user-facing selection and source-acquisition path does not expose an explicit supported-provider matrix or an explanatory unavailable state. Whether this is a missing D2/D3 design contract or only an E3 integration/allowlist omission remains to be resolved by checking the complete Studio source-intake design and the registered provider policy. A separate safety question remains: the production-registry activation reason is explicitly local-isolated-only, but the inspected runtime policy loader checks status/enabled and does not parse a structured environment scope. The actual production deployment's cloud-execution configuration and whether a production authorization request can be created/approved were not verified; no production run or authorization exists for either A16 task. Treat this as NOT_VERIFIED/HOLD, not as evidence that production D00 is authorized. Whether the product design intentionally requires all manual uploads to be registered through a provider-specific acquisition adapter, or should provide a separate user-mediated source metadata/rights registration workflow, is a D2/D3 design question. The current Studio UI does not expose such a manual registration step; exact D00 design intent must be checked before final D/E assignment. The product/Provider Registry policy must decide whether Commons is strictly retrieval-only (as the current Registry says) or whether this user-facing Commons discovery/acquisition route is an authorized exception; until a formal change is approved, the Registry restriction governs and the current UI/adapter behavior is an E2/E3 policy-enforcement defect.",
     "limits": [
       "This is a read-only cloud audit; no browser was used.",
       "No product code, database, Storage, permissions, RLS or deployment was changed.",
@@ -383,6 +396,22 @@
       "stored_verified_rows": 0,
       "pending_rows": 0,
       "interpretation": "Neither A16 project has a private original stored in studio.private_originals."
+    },
+    "commons_acquisition_receipts": {
+      "operation": "SELECT only",
+      "tasks": [
+        {
+          "task_id": "b7a1e17d-a039-455e-ac18-e1a9e80c185f",
+          "commons_original_receipt_present": false,
+          "original_id": null
+        },
+        {
+          "task_id": "5124f72a-e266-44fe-b90d-ae9f6f70a533",
+          "commons_original_receipt_present": false,
+          "original_id": null
+        }
+      ],
+      "interpretation": "Neither task acquired a Commons original; the UI offered a Commons acquisition action for the first task's Commons leads, but no such action was completed."
     }
   }
 }
