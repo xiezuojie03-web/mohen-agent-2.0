@@ -1,0 +1,318 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "7d5e1c64deaadf3a6f9e67ef734b6d402376ec41",
+  "user_journey": {
+    "phase": "阶段3｜用户进入Studio，把研究成果转成作品",
+    "user_goal": "用户能在同一Project/Root中，从委托进入研究、认识、创作和交付；知道每一步要看什么、自己要决定什么、当前结果是否真实保存。",
+    "questions": [
+      "我能否看懂五个阶段，并在一个中心舞台中完成当前任务？",
+      "墨痕是否是唯一协作伙伴，而不是Studio另有一个聊天Agent？",
+      "每道U0—U4关口是否由我明确决定，并能看到真实对象、回执和后果？",
+      "我离开后再回来，项目、研究、认识、作品和确认状态是否仍然属于同一个Project/Root/Revision？"
+    ]
+  },
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "sections": [
+      "§3.3 S-01",
+      "§11.5.1—§11.5.11.7",
+      "§11.5.11.3 A—E",
+      "§11.5.11.4",
+      "§11.5.11.5"
+    ]
+  },
+  "mapping": {
+    "id": "S-01",
+    "title": "Studio五阶段用户旅程与U0—U4决策关口",
+    "classification": "UI_ONLY + REPLACE",
+    "direct_capability_ids": [
+      "STD-003",
+      "STD-004",
+      "STD-001",
+      "STD-B01",
+      "STD-B02",
+      "STD-B03",
+      "STD-B04",
+      "STD-B05",
+      "STD-B06"
+    ],
+    "context_or_dependency_capability_ids": [
+      "HOM-013",
+      "EXP-025",
+      "PER-025",
+      "PER-011",
+      "STD-002",
+      "STD-006",
+      "XWK-003",
+      "XWK-004"
+    ],
+    "important_boundary": "S-01负责五阶段旅程呈现、U0—U4用户决策和唯一双组件组织；不因此独占结构化委托、澄清、来源获取、Brief修订、导演、作品版本和投稿服务的全部后端责任。"
+  },
+  "sub_responsibilities": [
+    {
+      "id": "S01-SR01",
+      "user_action": "我能看懂委托、研究、认识、创作、交付五个阶段，并进入相应舞台。",
+      "required_behavior": "五个可操作阶段入口；当前只有一个可见舞台；阶段切换不自动确认任何U门；阶段进度与真实业务状态分开。",
+      "capabilities": [
+        "STD-003",
+        "STD-004"
+      ],
+      "code_status": "IMPLEMENTED_IN_CURRENT_MAIN",
+      "evidence": "StudioWorkbench有5个data-stage条件面板、一个role=tabpanel中心舞台和五个tab入口；Playwright规格断言五个tab、一个stage-panel、切换舞台不改变U门。",
+      "runtime_status": "NOT_VERIFIED_CURRENT_CI_NO_BROWSER",
+      "finding": "当前main的CI只执行Playwright --list规格解析，不运行浏览器。存在真实生产浏览器的U0、U2—U4局部证据，但不是一条同一Project/Root的五阶段完整旅程。"
+    },
+    {
+      "id": "S01-SR02",
+      "user_action": "我在一个工作舞台完成工作，同时向唯一的墨痕寻求帮助。",
+      "required_behavior": "单一中心舞台+唯一全局MoHen；Studio不得再创建第二常驻Agent或第二消息线程；桌面/移动端布局符合施工图。",
+      "capabilities": [
+        "STD-004"
+      ],
+      "code_status": "STATIC_IMPLEMENTATION_PRESENT",
+      "evidence": "StudioWorkbench使用useMohenHost；Playwright规格断言.mohen-host__seal数量为1；源码未发现Studio本地Agent/第二聊天线程实例。",
+      "runtime_status": "NOT_VERIFIED",
+      "finding": "代码和规格存在，当前CI未运行浏览器；真实部署布局/唯一Host交互与五阶段完整操作仍需真实浏览器证据。"
+    },
+    {
+      "id": "S01-SR03",
+      "user_action": "我提交委托，系统建立我的项目和研究任务。",
+      "required_behavior": "结构化Brief字段/约束持久化；服务端精确U0回执绑定Project、Task、BriefRevision；先保存Brief和U0回执，再启动研究；幂等重放同一回执。",
+      "capabilities": [
+        "STD-001",
+        "STD-B01",
+        "STD-B04",
+        "STD-B06"
+      ],
+      "code_status": "IMPLEMENTED_AND_PRODUCTION_VERIFIED_FOR_U0_SLICE",
+      "evidence": "CAPABILITY_STATUS.md §1确认Brief v2、U0回执先于research_started、精确Brief修订指纹和约束变更失效；STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json记录真实Owner写入、U0 receipt、brief_asset_revision、U0先于research_started、幂等重放同Task/Receipt、约束变更409；STC06_BATCH05_BROWSER_PROD_VERIFY_20261223.json记录登录浏览器重开回读U0 receipt和约束编辑失效。",
+      "runtime_status": "PASS_LIMITED_SLICE",
+      "finding": "U0链已真实生产验证，但该项目预算HOLD、无合格原件和后续研究材料；不能据此认定阶段2—5完成。"
+    },
+    {
+      "id": "S01-SR04",
+      "user_action": "委托不清楚时，我能向墨痕追问、补充，而不是被迫重新开一条任务。",
+      "required_behavior": "通过唯一全局Host围绕同一Task进行多轮澄清；保留对话/决策上下文和回执；不创建第二聊天系统。",
+      "capabilities": [
+        "STD-B02"
+      ],
+      "code_status": "PARTIAL_OR_NOT_CONNECTED",
+      "evidence": "当前Studio有“询问墨痕当前情境”入口，但该按钮只打开全局Host；现有WP-G1-02处理DirectorPlan/H1/H2，不等于委托澄清；策略表记载的appendResearchMessage API与Live Host澄清接线差距需按当前main进一步复核。",
+      "runtime_status": "NOT_VERIFIED",
+      "finding": "尚无本次证据证明普通用户能在同一Task中完成真实澄清往返；不能把打开Host面板算作澄清能力通过。"
+    },
+    {
+      "id": "S01-SR05",
+      "user_action": "我在研究阶段查看、选择和获取资料，并将资料带入认识。",
+      "required_behavior": "来源候选、选择、受限获取、原件登记、SourceVersion和权利/用途状态均能回查；不把上传成功当作资格通过。",
+      "capabilities": [
+        "STD-B03"
+      ],
+      "code_status": "PARTIAL_SEGMENTED_CHAIN",
+      "evidence": "WP-G1-05负责STD-B03/STD-R13并记录候选选择、获取、私有Original和Source登记分段实现；CAPABILITY_STATUS及阶段2审计保留合格来源/权利/资格阻断。",
+      "runtime_status": "BLOCKED_AT_QUALIFIED_SOURCE_FOR_A16_TASK",
+      "finding": "S-01的阶段入口不能替代研究资料链闭环；责任主要落在WP-G1-05，S-01只承担旅程/界面衔接，不应独占来源服务责任。"
+    },
+    {
+      "id": "S01-SR06",
+      "user_action": "我能修改已提交的委托，并知道修改后原来的确认是否仍有效。",
+      "required_behavior": "Brief修订形成新的不可变版本；任务明确绑定用户确认的精确BriefRevision；变更后U0确认失效并要求重新确认；历史版本可追溯。",
+      "capabilities": [
+        "STD-B05"
+      ],
+      "code_status": "PARTIAL_NOT_FULLY_VERIFIED",
+      "evidence": "当前U0指纹能识别Brief约束变化并使旧回执失效；但现有证据未证明用户可对已保存Brief进行完整版本编辑、比较、恢复并将新Revision重新绑定同一任务。策略表/历史WP资料对该能力仍标部分实现；已核阅的WP-G1-03范围为B01/B04/B06，不包含B05。",
+      "runtime_status": "NOT_VERIFIED",
+      "finding": "STD-B05的专属WP承接及完整修订生命周期仍未被当前证据证明；不得将一般AssetRevision/CAS能力等同委托修订体验完成。"
+    },
+    {
+      "id": "S01-SR07",
+      "user_action": "研究结束后，我判断现有证据是否足以进入认识。",
+      "required_behavior": "显示本次接受的证据/缺口摘要；用户明确接受或返回补证；该决定与来源权利和G0—G5专业资格分离；刷新后状态可解释、可恢复。",
+      "capabilities": [
+        "STD-B06"
+      ],
+      "code_status": "UI_ACTION_PRESENT_PERSISTENCE_NOT_FOUND",
+      "evidence": "StudioWorkbench中的evidenceAccepted由useState(false)初始化，Live点击只调用setEvidenceAccepted(true)；仅Demo模式调用setDemoStudioGateMarks；未发现Live U1确认API/ResearchEvent/持久化回执。",
+      "runtime_status": "NOT_VERIFIED",
+      "finding": "U1当前至少在所核代码中表现为前端会话状态；未证明决定被持久化。页面显示“已接受证据边界”可能在刷新/重开后丢失，须以服务端状态核验。"
+    },
+    {
+      "id": "S01-SR08",
+      "user_action": "我比较解释方向，选择一个方向，或拒绝并返回研究。",
+      "required_behavior": "A/B方案共享同一研究快照；选择须绑定Project/Task并有服务端回执；拒绝/返回应保留未选方案及用户决策。",
+      "capabilities": [
+        "STD-B02",
+        "STD-B03"
+      ],
+      "code_status": "PARTIAL_WITH_PRODUCTION_U2_ADOPTION_EVIDENCE",
+      "evidence": "STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json记录同一Project/Root/Run的D03/G3、D04/G4和真实DirectorPlan A/B、H3四章节拍、选择与回读；规格有U2拒绝返回的route-mock测试。",
+      "runtime_status": "PASS_LIMITED_ADOPTION_SLICE; REJECT_RETURN_NOT_VERIFIED",
+      "finding": "生产证据支持方向采纳切片；拒绝返回仅有mock规格证据，不能合并为U2双向路径完整通过。"
+    },
+    {
+      "id": "S01-SR09",
+      "user_action": "我确认作品的精确版本，并明确授权提交。",
+      "required_behavior": "U3必须绑定成功保存的精确不可变WorkRevision；U4必须对该精确Revision预检并由用户单独授权提交；U3不等于U4，U4不等于审核/发布。",
+      "capabilities": [
+        "STD-B05",
+        "STD-B06"
+      ],
+      "code_status": "PRODUCTION_VERIFIED_LIMITED",
+      "evidence": "STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json记录同一Project/Work/DirectorPlan/Run下rev15—17、CAS冲突、fork恢复、正式SubmissionSnapshot及浏览器重开U2→U3→U4；但publication_eligible=false，媒资选择503/HOLD，且该项目U0/U1尚待确认。",
+      "runtime_status": "PASS_LIMITED_U2_TO_U4_SLICE",
+      "finding": "U3/U4存在真实精确Revision链和提交回执，但不能与Batch05另一个Project的U0回执拼接为同一端到端成功。正式投稿不等于审核通过或公开发布。"
+    },
+    {
+      "id": "S01-SR10",
+      "user_action": "我离开Studio后再回来，能继续同一个项目和作品，而不是看到混合项目状态。",
+      "required_behavior": "Project/Root/Task/Plan/Work/Revision/U门状态从同一服务端对象谱系恢复；不同项目/作品/Revision不得拼接。",
+      "capabilities": [
+        "STD-001",
+        "STD-003",
+        "STD-004",
+        "STD-B05",
+        "STD-B06"
+      ],
+      "code_status": "PARTIAL_WITH_CROSS_PROJECT_EVIDENCE_SPLIT",
+      "evidence": "Batch05生产浏览器证明b62fa88e项目的U0 receipt重开回读；Batch07/08证明ca12b00c项目的U2—U4切片；Batch08明确该项目Task建立于U0持久化回执之前，U0/U1待确认。",
+      "runtime_status": "NO_SINGLE_PROJECT_U0_TO_U4_CHAIN_VERIFIED",
+      "finding": "已有不同Project的局部成功，尚无一条同一Project/Root从U0到U4的完整生产旅程。禁止拼接两项目宣布通过。"
+    }
+  ],
+  "wp_traceability": {
+    "confirmed": [
+      {
+        "wp": "WP-G1-03",
+        "capabilities": [
+          "STD-B01",
+          "STD-B04",
+          "STD-B06"
+        ],
+        "scope": "结构化Brief、约束快照、U0回执与启动顺序；历史READY_WITH_LIMITATIONS，当前U0切片已生产验证。"
+      },
+      {
+        "wp": "WP-G1-05",
+        "capabilities": [
+          "STD-B03",
+          "STD-R13"
+        ],
+        "scope": "来源/原件/获取/权利；阶段2阻断继续保留。"
+      },
+      {
+        "wp": "WP-G1-02",
+        "capabilities": [
+          "STD-C01",
+          "STD-C02",
+          "STD-C03"
+        ],
+        "scope": "DirectorPlan与H1/H2，不等于STD-B02委托澄清。"
+      },
+      {
+        "wp": "WP-G1-08",
+        "capabilities": [
+          "STD-C09",
+          "STD-C13"
+        ],
+        "scope": "WorkRevision历史/差异/Fork；不自动覆盖STD-B05委托Brief修订。"
+      }
+    ],
+    "inherited_or_no_new_task": [
+      "STD-001",
+      "STD-003",
+      "STD-004"
+    ],
+    "not_established": [
+      "STD-B02 dedicated WP",
+      "STD-B05 dedicated WP",
+      "S-01 all-child-responsibilities to WP exact mapping"
+    ],
+    "finding": "S-01九条直接能力边是Mapping级关系存在性，不代表九项能力都由S-01独占实现或已由单个WP承接。当前可确认WP-G1-03覆盖B01/B04/B06、WP-G1-05覆盖B03；B02/B05及S-01子责任到WP逐项落点未取得充分证据，保持NOT_VERIFIED，不推断不存在。"
+  },
+  "test_and_production_evidence": {
+    "code_blobs": {
+      "apps/web/app/studio/StudioWorkbench.tsx": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "apps/web/app/studio.css": "c7440d1a19ac6cc453781e4a992b30ad682462df",
+      "apps/web/lib/studio-ugates.ts": "de9446ae0fbf045981122188c72015a0016f0131",
+      "tests/e2e/stc03-studio-five-stages.spec.ts": "3f17de93c0bd3bcf40adc3d0cbfb548cde8ab674",
+      ".github/workflows/ci.yml": "RETRIEVED_CURRENT_CI_WORKFLOW"
+    },
+    "e2e_spec": "tests/e2e/stc03-studio-five-stages.spec.ts includes five-stage tabs/one stage panel/one global Host/U0-U3 gate progression/mobile overflow tests; U0/U1/U2/U3 fixture uses page.route mocks; S-10 uses DemoSession and asserts zero /api/**. These are test definitions, not proof the browser ran.",
+    "current_ci": {
+      "workflow": "ci",
+      "run_id": 51770999589,
+      "commit": "7d5e1c64deaadf3a6f9e67ef734b6d402376ec41",
+      "conclusion": "success",
+      "job": "build",
+      "playwright_step": "pnpm exec playwright test --config=playwright.mab.config.ts --list",
+      "meaning": "specification parse/list only; no Chromium/browser execution"
+    },
+    "production_evidence": [
+      {
+        "file": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+        "blob": "77cfc7d2a583a8273ee30b7c2ca51418106361ab",
+        "proves": "real structured Brief v2, exact U0 receipt, receipt-before-research_started, same idempotent replay, constraint-change 409"
+      },
+      {
+        "file": "tasks/results/MAB/STC06_BATCH05_BROWSER_PROD_VERIFY_20261223.json",
+        "blob": "e4ddf42f4a810c2d87a72ea344960e00cfd7f095",
+        "proves": "real logged-in browser readback of U0 receipt and invalidation on constraint edit"
+      },
+      {
+        "file": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+        "blob": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0",
+        "proves": "same Project/Root/Run D03/G3, D04/G4, real DirectorPlan A/B, H3 beat generation and selected-plan readback"
+      },
+      {
+        "file": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+        "blob": "76d0902b13c8ab54e42670f533ff32b65402db2f",
+        "proves": "same Project/Work/Plan/Run rev15-17, CAS conflict, fork restore, formal SubmissionSnapshot, browser reopen U2-U4; publication_eligible=false; media-selection 503/HOLD; U0/U1 pending"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "S01-F01",
+      "class": "D/E split",
+      "finding": "S-01 UI-only classification is too narrow if interpreted as only replacing tabs: B3 §11.5.11.3 defines five stage screens, user actions, gate states, exceptions and handoffs. Current code has five panels, but stage content and cross-stage business lifecycle have multiple separate incomplete responsibilities.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "S01-F02",
+      "class": "E",
+      "finding": "U1 evidence-boundary acceptance is represented by local React state; no Live persistence/event/receipt was found in current StudioWorkbench. Need verify whether any separate server-side state exists before final root-cause closure.",
+      "status": "CONFIRMED_CODE_GAP; SERVER_SIDE_SCOPE_FURTHER_CHECK"
+    },
+    {
+      "id": "S01-F03",
+      "class": "E",
+      "finding": "No single same-Project/Root U0→U4 production chain has been demonstrated. U0 production evidence belongs to Project b62fa88e; U2-U4 production evidence belongs to Project ca12b00c, whose U0/U1 remain pending.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "S01-F04",
+      "class": "E/NOT_RUN",
+      "finding": "CI current run only lists/parses Playwright specs; it does not execute browser. Five-stage E2E tests include route mocks and DemoSession. Static code and test definitions are not current browser acceptance.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "S01-F05",
+      "class": "Mapping/WP trace",
+      "finding": "S-01 has nine direct capability edges, but exact subresponsibility-to-WP allocation is not established for STD-B02 and STD-B05; do not treat S-01 as exclusive owner of source/clarification/revision backends.",
+      "status": "CONFIRMED_NOT_VERIFIED"
+    },
+    {
+      "id": "S01-F06",
+      "class": "E/Owner UX",
+      "finding": "U2 adoption and U3/U4 limited production slices exist, but U2 reject/return and U1 persistence are not production verified; publication eligibility is false, so no public release is proven.",
+      "status": "CONFIRMED"
+    }
+  ],
+  "verdict": "S01_STAGE_SHELL_AND_U0_SLICE_PRESENT; FIVE_STAGE_STATIC_UI_PRESENT; U0_PRODUCTION_VERIFIED_LIMITED; U2_ADOPTION_AND_U3_U4_PRODUCTION_SLICES_EXIST_ON_SEPARATE_PROJECT; U1_LIVE_PERSISTENCE_NOT_FOUND; NO_SINGLE_PROJECT_U0_TO_U4_CHAIN; CURRENT_CI_NO_BROWSER; S01_TO_WP_TRACE_PARTIAL",
+  "browser_required_next": "Yes. A real logged-in browser run is required for one test Project/Root from U0 through U4, including U1 persist/reopen and U2 reject/return, with the same exact Project/Task/Plan/Work/Revision lineage. This must not be simulated or stitched from prior QA projects.",
+  "owner_decision_required": false,
+  "next": "Continue user-journey audit at S-02/S-03/S-04 and continue stage-3 Studio collaboration root-cause work; separately complete S-01 server-side U1 persistence and same-project journey evidence when browser access is available. Do not stop other cloud read-only work."
+}
