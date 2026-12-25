@@ -34,16 +34,19 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 12,
+    "additional_current_v173_capability_relationships_reconfirmed": 27,
     "total_current_v173_relationships_reconfirmed_in_308_scan": 66,
     "extra_relationship_rows_not_in_54": 12,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 66,
-    "remaining_capability_rows_for_step4": 242,
-    "extra_direct_edges": 18,
-    "extra_context_or_dependency_edges": 11,
-    "total_direct_or_cross_cutting_direct_edges": 100,
-    "total_context_or_dependency_edges": 38
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 81,
+    "remaining_capability_rows_for_step4": 227,
+    "extra_direct_edges": 37,
+    "extra_context_or_dependency_edges": 18,
+    "total_direct_or_cross_cutting_direct_edges": 119,
+    "total_context_or_dependency_edges": 45,
+    "historical_mapping_ref_capabilities": 69,
+    "historical_mapping_ref_capabilities_retraced": 69,
+    "historical_unchanged_ref_rows_retraced": 15
   },
   "warning": "Exact capability-ID mentions and historical stable-clause IDs are locator evidence only. They do not create or remove Mapping edges. All current edges must be reconstructed from current B3 V1.73 responsibility, capability-level design, WP, code and production evidence.",
   "rows": [
@@ -6471,5 +6474,162 @@
       "reason": "KNO-018 owns spatial claim object model; X-04 owns EXP spatial presentation; current direct Mapping edge remains unestablished, context/dependency requires separate decision."
     }
   ],
-  "status": "66 unique capability rows (54 historical impact rows plus 12 additional current V1.73 crosswalk rows) now have current relationship decisions. 242 capability rows remain for full 308×40 bidirectional reconstruction. This is not a final PASS for every underlying capability's design or implementation."
+  "status": "All 69 capabilities with historical V1.42 explicit Mapping references (54 involving changed Mapping entries plus 15 involving unchanged Mapping entries) have now been re-evaluated against current B3 V1.73. Together with 12 additional current V1.73 relationships found by full locator search, 81/308 capability rows have current relationship decisions; 227 remain. One historical reference, XWK-007→C-05, is explicitly retained as no direct edge because C-05 is WATCH↔Personal, not Studio→Personal.",
+  "historical_unchanged_ref_relationship_decisions": [
+    {
+      "capability_id": "GL-004",
+      "name": "响应式导航",
+      "direct_edges": [
+        "G-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current G-03 explicitly owns global navigation/account entry across responsive breakpoints."
+    },
+    {
+      "capability_id": "EXP-017",
+      "name": "双组件独立布局",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-HOST-001 defines the unique Host and independently laid-out dual components; current G-04 owns the single Host/Workface adapter boundary. X-02 is EXP session/trail context, not the layout owner."
+    },
+    {
+      "capability_id": "EXP-030",
+      "name": "关系不确定性表达",
+      "direct_edges": [
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current X-01 explicitly owns relation/evidence/uncertainty and UNKNOWN/DEFER boundary."
+    },
+    {
+      "capability_id": "EXP-032",
+      "name": "EXP会话恢复",
+      "direct_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current X-02 explicitly owns Trail/Branch/Transition/Checkpoint and recovery semantics."
+    },
+    {
+      "capability_id": "WAT-017",
+      "name": "保存当前位置",
+      "direct_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current W-02 owns WatchSession progress persistence, exact Work/Revision, CAS and idempotency; current production table/migration and Batch17/20 evidence supersede old schema facts."
+    },
+    {
+      "capability_id": "STD-C11",
+      "name": "版本保存",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns AssetRevision; S-04 owns DirectorPlan/WorkRevision/CAS; AUTH-02 is cross-cutting private-schema/RLS security coverage. Keep AssetRevision and WorkRevision separate."
+    },
+    {
+      "capability_id": "STD-C06",
+      "name": "素材选择与权利约束",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns source/asset/rights lineage; S-04 owns plan and WorkRevision references; AUTH-02 is cross-cutting access enforcement. Selection does not itself grant rights."
+    },
+    {
+      "capability_id": "AST-009",
+      "name": "导演方案资产",
+      "direct_edges": [
+        "S-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current S-04 explicitly owns DirectorPlan, research Snapshot, source refs and CAS."
+    },
+    {
+      "capability_id": "AST-011",
+      "name": "作品修订资产",
+      "direct_edges": [
+        "S-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current S-04 explicitly owns WorkRevision, immutable revision, CAS and recovery; current work_revisions RLS is enabled with 3 policies."
+    },
+    {
+      "capability_id": "XWK-001",
+      "name": "HOME→EXP",
+      "direct_edges": [
+        "C-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current C-01 explicitly owns HOME→EXP handoff. The edge exists, but Live HOME source feed/typed context remains partial."
+    },
+    {
+      "capability_id": "XWK-002",
+      "name": "HOME→WATCH",
+      "direct_edges": [
+        "C-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current C-02 explicitly owns HOME→WATCH handoff. WATCH exact revision/qualification is verified, but Live HOME source feed/curation context remains incomplete."
+    },
+    {
+      "capability_id": "XWK-007",
+      "name": "Studio→Personal Space",
+      "direct_edges": [],
+      "context_edges": [
+        "C-05"
+      ],
+      "status": "NO_DIRECT_EDGE_RECONFIRMED",
+      "basis": "C-05 explicitly covers WATCH↔Personal, not Studio→Personal. P-02/P-03/W-05 and current Studio→Personal save APIs are target/authorization context, but no current Mapping ID directly owns the Studio→Personal journey. Preserve this as a cross-face design/mapping gap; do not mislabel C-05."
+    },
+    {
+      "capability_id": "XWK-010",
+      "name": "Personal Space→来源工作面",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_edges": [
+        "C-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current P-03 owns Personal Resume/Journey and source-workface Checkpoint return; C-05 is WATCH-specific context, not the general source-workface owner."
+    },
+    {
+      "capability_id": "XWK-008",
+      "name": "WATCH→EXP",
+      "direct_edges": [
+        "C-03"
+      ],
+      "context_or_dependency_edges": [
+        "C-02",
+        "C-05",
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-03 directly owns EXP↔WATCH handoff with exact WorkRevision/chapter/timecode/Focus/Source/ReturnAnchor. C-02 and C-05 are other directional handoffs; W-01 is shared PublishedPointer/qualification dependency."
+    },
+    {
+      "capability_id": "XWK-009",
+      "name": "WATCH→Personal Space",
+      "direct_edges": [
+        "C-05",
+        "W-05"
+      ],
+      "dependency_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-05 owns WATCH↔Personal handoff; W-05 owns Personal-side bookmark/note/continue actions; W-02 supplies WatchSession progress context. Resume path is implemented and production-tested; bookmark/note integration remains partial."
+    }
+  ]
 }
