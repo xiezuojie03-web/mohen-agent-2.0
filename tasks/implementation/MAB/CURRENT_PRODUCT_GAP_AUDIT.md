@@ -566,3 +566,16 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - D/E初判：核心连接设计语义已有施工级定义；E类为WATCH Live Adapter/入口未接线与跨面回执/回读未验证；生产授权与跨面恢复证据受限。关联WP-G3-04、WP-G6-01/02/04/06/07及W-02等，能力→唯一WP施工子责任纵向映射尚未完成。
 - 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-05-20261225.json；综合报告V1.58 §10.6.78。
 - 本轮未修改产品代码、API、Schema/Migration、RLS/GRANT、生产数据、Storage或部署；C-05未取得Mapping PASS。下一项按B3 V1.73正式Mapping目录顺序继续，不跳项。
+
+## A16当前Mapping子责任核验进度（C-06，2026-12-25）
+
+- 已完成C-06六工作面↔唯一墨痕首轮用户行为/Live Host/任务/权限核验；累计35/40项进入首轮子责任核验，最终全量通过仍为0/40。
+- C-06结论：PARTIAL_WITH_FINDINGS，不通过。RootLayout唯一Host已在六面生产浏览器逐面验证；Live Host已在Studio经明确确认复用M5 ResearchTask，并有真实Project/Task/状态/事件/Receipt/Checkpoint局部生产证据。
+- 六面接线并未完成：当前只有Studio Adapter提供有效Project/Task绑定；HOME、EXP、WATCH、Personal、Admin在Batch-04生产浏览器均因无本人Project绑定而诚实拒绝Live委托。该拒绝正确，但不构成六面接线通过。
+- Live任务创建请求目前只传prompt/topic/project_id/idempotency_key；未将当前工作面的TypedRefs、source/evidence refs、ReturnAnchor及ContextEnvelope持久化进M5 Task/Brief/Checkpoint。Live requestHandoff不生成Envelope，Demo handoff不能替代Live上下文谱系。
+- LiveTaskStore为模块级内存singleton，刷新恢复依赖当前Adapter重新提供精确taskRef；目前只证明Studio历史任务重开/刷新。其他五面同Root/Task恢复尚无证据。Adapter getAllowedActions仍全部为空。
+- 新发现明确工程问题：research-tasks events Route调用guardRoute的匿名/异主拒绝分支未附private,no-store；Batch-04生产Peer 403 events响应Cache-Control为public, max-age=0, must-revalidate，与B3 §13.6.1冲突。未发现事件正文泄露证据。
+- D/E初判：核心唯一Host/Envelope/Receipt语义设计已有定义；E类包括Live上下文谱系未持久化、五面Project/Task绑定缺失、非Studio恢复证据缺失、events拒绝响应缓存头缺陷、Adapter动作合同未闭合。设计是否还存在Live Envelope持久化字段/六面Project规则的具体缺项，待308/专业合同纵向复核。
+- 关联能力：GL-003、GL-017、XWK-012及MOH-001—MOH-020、AST-013、KNO-007等；关联WP-G4-04/05/06、WP-G1-04/05、WP-G3-01、WP-G5-02、WP-G6-04、WP-G7-05。该列表是跨域责任范围，不是最终唯一WP子责任裁定。
+- 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json；综合报告V1.58 §10.6.79。Batch-04证据为2026-12-23历史生产浏览器回执，本轮未运行新的生产浏览器或生产写操作。
+- 本轮未修改产品代码、API、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署；C-06未取得Mapping PASS。下一项按B3 §6.1正式顺序继续M5-01，不重做C-01至C-06。
