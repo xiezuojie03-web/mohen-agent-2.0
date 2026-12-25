@@ -321,7 +321,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **阶段1直接证据摘要（V1.20 §10.6.20）**：真实UI提交原始委托→「确认执行」后，形成项目 `6f1a8b89…`/任务 `b7a1e17d…` 与重复项目 `2b90b9fd…`/任务 `5124f72a…`；两任务均 `done`、`verdict=partial`、各14回执/10事件（`u0_confirmed→research_started→retrieved→research_done→4×research_gap_opened`）、各预算4/16；真实LLM理解 `intent=temporal` 与澄清问题「先从「苏州古城」追起，还是换一个焦点？」持久化；3条外部线索仅 `RESEARCH_LEAD`；证据包 `tasks/results/MAB/A16_STAGE1_EVIDENCE/`。登记E类缺陷：F01澄清问题/理解结论未呈现、F02理解噪声与字段矛盾、F03默认预算16与外发allowed未明示、F04外部线索2/3无关、F05同委托重复项目/任务、F06 U0投影矛盾、F08长等待无进度/重载丢pending；F07为D+E继承的聚合角色身份限制。40/40 Mapping仍0项全量验收通过。
 - **阶段1未运行/未验证/HOLD**：阶段2—6、Studio协同创作、作品交付、公开发布/审核/撤回均NOT_RUN；生产DB/RLS/Grant未直查（对象/回执/事件来自UI触发只读响应）；R-12读屏/真机、member-only低权限身份、1次登录页404精确资源NOT_VERIFIED；C-05、visual_stage/agent G5资格、新项目媒资与知识用途、GL-013/H-10/H-12/H-13、Grant激活与STC-06 Batch-20保持HOLD。
 - **阶段2首轮直接证据摘要（V1.20 §10.6.21）**：真实UI观察发生于第二个重复任务，页面显示10条真实ResearchEvent与U1关口、3条候选（LOC东亚研究图像+2条民事判决）；选定LOC后 `research-read` 仍 `L0—L4` 全零、外发禁用、材料0、原件0、D00—D05未运行、逐项权利与独立G0—G5未接入、「接收原件（D00）」disabled。V1.21生产数据库只读对照纠正了证据范围：最初创建的任务实际有5条候选（3条苏州古城门/Xiangmen现代图像+2条无关民事判决），第二个重复任务才是LOC+2条民事判决；两任务候选不同，但均无合格L0来源。F06 U0投影矛盾在重开项目后稳定复现。阶段2仍判定 `BLOCKED_AT_QUALIFIED_SOURCE`（E类来源相关性 + 继承资格/权利HOLD），未伪造合格材料或绕过Gate。
-- **下一动作（V1.54，已完成S-01—S-04、A-01—A-04及P-01）**：按B3正式Mapping目录顺序进入P-02及后续Mapping，不存在X-05。同步推进S-01 U1 Live持久化、U2拒绝返回和同一Project/Root U0→U4完整浏览器证据缺口；继续阶段2合格来源阻断根因、阶段3—5用户旅程、308项余190根因裁定、40个WP当前状态重建。当前Mapping首轮子责任核验22/40（G-01—G-07、H-01—H-02、X-01—X-04、S-01—S-04、A-01—A-04、P-01），最终全量通过0/40。云端可完成的只读工作持续推进，不等待浏览器；A17仅按需定点补证，A18待A16最终准出后再启动。
+- **下一动作（V1.54，已完成S-01—S-04、A-01—A-04及P-01—P-02）**：按B3正式Mapping目录顺序进入P-03及后续Mapping，不存在X-05。同步推进S-01 U1 Live持久化、U2拒绝返回和同一Project/Root U0→U4完整浏览器证据缺口；继续阶段2合格来源阻断根因、阶段3—5用户旅程、308项余190根因裁定、40个WP当前状态重建。当前Mapping首轮子责任核验23/40（G-01—G-07、H-01—H-02、X-01—X-04、S-01—S-04、A-01—A-04、P-01—P-02），最终全量通过0/40。云端可完成的只读工作持续推进，不等待浏览器；A17仅按需定点补证，A18待A16最终准出后再启动。
 - **准出**：阶段任务完成度、协作质量、作品质量分别有证据；308项、40个WP、40项Mapping均有独立结论；D/E责任分离；全文回读及main验证完成后，方可宣布A16最终完成。
 
 
@@ -433,3 +433,15 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - P-01证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-01-20261225.json`；报告见V1.54 §10.6.66。V1.73 crosswalk为3条直接能力边、1条依赖边；WP-G6-01/02仅部分覆盖，纵向追溯未完成。
 - 本轮只读；未读取个人内容、未修改偏好/Grant/导出/删除/个人数据、未改代码/Schema/权限/部署。P-01未取得Mapping PASS。
 - 下一项按B3正式Mapping目录进入P-02 PersonalDataGrant主体、受托方、用途、范围、动作、期限、撤回及授权读取边界，重点核验默认DENY和真实消费链。
+
+
+## A16当前用户旅程子责任核验进度（P-02）
+
+- 已完成P-02 PersonalDataGrant唯一真源/私有数据Owner/RLS首轮核验；累计23/40项进入首轮子责任审计，最终全量通过0/40。P-02继续保持HOLD + ADD。
+- 生产PersonalDataGrant、事件、启用Grantee Registry、启用Purpose Registry均为0；激活API保持503 HOLD，默认DENY没有被绕过。
+- 已确认current_grant_allows仅检查grantor Principal/状态/时间/用途/动作，不检查grantee_ref或资源是否属于data_scope；current main和生产DB函数均无消费者调用方证据。
+- POST接受requested_expires_at但数据库未持久化；expire_due_personal_data_grants虽存在但无pg_cron、无代码/数据库调用方，过期Grant可能被消费谓词拒绝但状态仍ACTIVE且无EXPIRED事件。
+- RLS与受控函数权限边界正确；生产迁移账本缺少20261208121000版本，Schema来源仍待对账。
+- P-02证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-02-20261225.json`；报告见V1.54 §10.6.67。V1.73 crosswalk为3条直接能力边、11条依赖边；WP-G6-01历史成果不替代当前消费授权验收。
+- 本轮只读；未创建/激活/撤回/消费Grant、未读取个人内容、未执行Provider调用或生产变更。P-02未取得Mapping PASS。
+- 下一项按B3正式Mapping目录进入P-03 PersonalProfile/兴趣/札记/偏好/收藏/旅程等个人对象与服务边界，逐项核对Owner隔离、API、持久化、Receipt与生产回执。
