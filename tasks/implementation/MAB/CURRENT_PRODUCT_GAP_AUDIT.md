@@ -332,3 +332,14 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - S-01结论：五阶段中心舞台静态实现；U0有真实生产切片；U2采纳、U3/U4有另一Project上的局部生产证据；U1 Live持久化未找到；当前无同一Project/Root U0→U4完整生产链；当前CI仅解析Playwright规格、不运行浏览器。WP-G1-03承接STD-B01/B04/B06，WP-G1-05承接STD-B03；STD-B02/B05专属WP及S-01全部子责任到WP逐项落点仍NOT_VERIFIED。
 - B3 V1.73 Mapping正式顺序为X-01—X-04后接S-01—S-04；不存在X-05。不得沿用V1.53 §10.6.57尾部的错误“下一项X-05”指引。
 - 本轮未修改产品代码、设计合同、数据库、Storage、RLS/GRANT、权限或部署；仅读取GitHub源码/测试/CI和既有生产证据，新增审计证据并更新唯一报告与状态入口。
+
+
+## A16当前用户旅程子责任核验进度（S-02）
+
+- 已完成S-02 Project/Owner/Membership首轮子责任核验；累计15/40项进入首轮子责任审计，0/40最终全量通过。
+- Owner路径：服务端Session/签名DB会话、事务actor归属、Owner过滤及Owner改名边界均有当前main代码；隔离数据库测试覆盖跨Owner读取/写入拒绝、幂等和CAS。
+- Membership：WP-G7-02 V0.2历史生产快照记录ProjectMembership/GovernanceGrant均0行，非本轮新鲜生产查询；B3规定未激活时保留最小Owner路径，不得自行新增Schema。
+- ACTIVE项目状态：DirectorPlan专用路径存在ACTIVE检查；通用Project/Task/Asset路径的统一守卫尚待逐入口追踪，不提前扩大为全局工程根因。
+- 数据库角色SET membership与用户ProjectMembership严格区分。S-02证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-02-20261225.json`；报告见V1.54 §10.6.59。
+- 下一项：按B3 V1.73顺序进入S-03，核验唯一D/L/G生产链、Runner/Registry与13类资产；并继续追踪S-02项目状态与WP子责任边界。
+- 本轮未修改产品代码、Schema、Migration、RLS、GRANT、生产数据或部署；S-02未取得Mapping PASS。
