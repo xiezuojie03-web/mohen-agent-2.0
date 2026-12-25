@@ -1,0 +1,129 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-004",
+  "capability_name": "响应式导航",
+  "audited_at": "2026-12-25",
+  "source_head": "3a94ba8dc330254a349a833e21b48cb8e7a0bc2a",
+  "verdict": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED",
+  "root_cause_type": "ENGINEERING_DEFECT_CORRECTED; NO_CURRENT_OMISSION_CONFIRMED",
+  "final_adjudication": true,
+  "user_behavior": "用户在桌面、平板、手机和浏览器缩放场景下都能使用全局导航；布局随视口变化保持关键入口可达，不横向溢出，不产生重复导航。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+    "current_b3": "B3 V1.73 G-03 / §2.2 / §2.3 / §11.10",
+    "direct_mapping_edges": [
+      "G-03"
+    ],
+    "responsive_contract": {
+      "desktop": "≥1280px",
+      "tablet": "768—1279px",
+      "mobile": "<768px",
+      "minimum_width": "320px"
+    },
+    "design_gap_found": false,
+    "note": "桌面/平板/手机断点、移动端五项底栏及键盘焦点等已有施工级设计。"
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-05",
+    "unique_subresponsibility": "GL-004 Responsive Navigation：桌面/平板/手机导航布局、断点和五项移动底栏的前端呈现。",
+    "supporting_wp": "WP-G4-04",
+    "supporting_scope": "共享RootLayout/Global Host壳层依赖，不承担GL-004响应式导航的直接施工责任。",
+    "evidence": "WP-G4-05定点审查报告范围明确包含GL-004；历史READY_WITH_LIMITATIONS不代表当时浏览器/生产通过，Batch-04后续生产浏览器证据补齐导航行为验证。"
+  },
+  "engineering_evidence": {
+    "prior_issue": "历史工程审查曾发现Tablet断点缺失/未落实，设计依据完整。",
+    "current_code": "apps/web/app/five-ui.css当前包含@media (min-width: 768px) and (max-width: 1279px)平板专用布局、@media (max-width: 900px)压缩顶栏、@media (max-width: 767px)移动导航；平板隐藏品牌副标题与工具文字、压缩链接间距；移动端隐藏桌面链接。",
+    "mobile_component": "MobilePrimaryNav固定五项HOME/EXP/Studio/WATCH/Personal，Admin不进入普通用户底栏。",
+    "result": "当前main已实现设计要求；原历史工程缺口在当前代码中已修复。"
+  },
+  "production_evidence": {
+    "nav_browser": {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "verified_at": "2026-12-23",
+      "viewports": [
+        1440,
+        1360,
+        1280,
+        1024,
+        900,
+        820,
+        768,
+        767,
+        390,
+        320
+      ],
+      "result": "≥1280桌面导航；768—1279平板压缩导航；<768五项移动导航；各视口overflowX=0。"
+    },
+    "zoom": {
+      "result": "100%/125%/150%/175%保持桌面导航；200%时CSS视口683px切换移动导航；导航键盘焦点有solid 2px outline。全局探针allFocusInViewport=false由发现舞台SECTION/DIV容器造成，不是导航焦点失效。"
+    },
+    "cross_surface": {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "verified_at": "2026-12-23",
+      "result": "六个工作面hostCount=1/navCount=1/mobileNavCount=1/sealCount=1。"
+    },
+    "limitation": "Batch-04生产记录没有携带明确部署commit SHA，本轮没有新跑浏览器；故生产验证继承其原始运行时间/环境范围，不宣称与当前main blob逐字节部署一致。"
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP",
+    "historical_engineering": "ENGINEERING_DEFECT_TABLET_BREAKPOINT_NOT_IMPLEMENTED",
+    "current_engineering": "CORRECTED_IN_CURRENT_MAIN",
+    "production": "BATCH04_PRODUCTION_BROWSER_VERIFIED_WITH_DEPLOYMENT_SHA_LIMITATION",
+    "data_permission": "NOT_APPLICABLE_TO_RESPONSIVE_LAYOUT",
+    "test": "RESPONSIVE_VIEWPORT_AND_KEYBOARD_NAV_FOCUS_PARTIALLY_VERIFIED; screen reader/reduced-motion belong to separate accessibility capability"
+  },
+  "findings": [],
+  "limitations": [
+    "Batch-04 production browser record did not capture deployed commit SHA; current-main CSS and 2026-12-23 runtime evidence are consistent but not byte-for-byte deployment-attested.",
+    "No new browser run in this audit turn.",
+    "Screen reader and reduced-motion verification are not part of GL-004; keep them under GL-018/accessibility.",
+    "G-03 mapping findings concerning GL-015 semantic misallocation, GL-003 WP split, registration mode and session revocation are separate capabilities and are not charged to GL-004."
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "G-03; §2.2; §2.3; §11.10"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308-capability-locator-scan-20261225.json",
+      "blob_sha": "f8bc297951ae3976da8d13511c511f74ceef3a91"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-03-20261225.json",
+      "blob_sha": "20b2c4b846fc46d727b23d7a7bbb6eb108f05651"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md",
+      "blob_sha": "3973d6b35fe99b6a3b89fd26b69e6ad724392361"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-05_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "9806dadccbad8449b9368fd81118f2993e2054a2"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+      "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    }
+  ]
+}
