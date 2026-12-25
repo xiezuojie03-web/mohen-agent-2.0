@@ -1,0 +1,121 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-006",
+  "capability_name": "搜索反馈与恢复",
+  "audited_at": "2026-12-25",
+  "source_head": "1f2b055fda129f1647279e47533617922a5bb88f",
+  "verdict": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED_WITH_PRODUCTION_EVIDENCE_LIMITATIONS",
+  "root_cause_type": "ENGINEERING_DEFECT_CORRECTED; NO_CURRENT_OMISSION_CONFIRMED",
+  "final_adjudication": true,
+  "user_behavior": "用户在全局搜索输入查询后，能明确区分加载、成功、有结果、无结果、部分来源降级、请求失败和超时；失败不伪装成空结果，保留查询并可重试。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+    "current_b3": "B3 V1.73 G-07; cross-surface error/recovery context G-05",
+    "direct_mapping_edges": [
+      "G-07"
+    ],
+    "context_edges": [
+      "G-05"
+    ],
+    "requirements": [
+      "loading反馈",
+      "success/real results",
+      "healthy empty state",
+      "degraded/partial source notice",
+      "HTTP/provider error",
+      "timeout",
+      "保留查询并重试",
+      "错误不得伪装为空结果"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-06",
+    "unique_subresponsibility": "Global Search UI：查询执行反馈、加载/成功/空结果/部分降级/失败/超时状态区分、查询保留与重试。",
+    "supporting_context": "G-05统一错误与回执/恢复上下文；不替代WP-G4-06对全局搜索反馈的直接责任。",
+    "evidence": "WP-G4-06定点审查报告明确覆盖GL-006搜索反馈与恢复。"
+  },
+  "engineering_evidence": {
+    "historical_issue": "早期实现未完整区分HTTP错误、来源降级、真实空结果和超时，重试/保留查询行为不完整。",
+    "current_ui": "GlobalNav.runSearch使用AbortController与8秒超时；检查HTTP response.ok及JSON ok；按works/knowledge/degraded区分结果状态；catch设置error而不是empty；finally复位loading；错误态保留查询并提供重试。",
+    "current_api": "GET /api/search返回works、knowledge、degraded；服务端检索公开合格作品及知识材料，部分来源不可用时通过degraded显式回执，不把来源降级当成健康空结果。",
+    "shared_classifier": "search-feedback.ts将EMPTY、RESULTS、DEGRADED、ERROR等状态独立分类。",
+    "result": "当前main实现已补齐历史工程缺口。"
+  },
+  "production_evidence": {
+    "batch04": {
+      "path": "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json",
+      "verified_at": "2026-12-23",
+      "details": {
+        "real_hit": "生产搜索query“可证实清单”最终返回1件已发布作品；结果进入精确Work/Revision的WATCH链接，UI显示部分来源不可用提示。",
+        "real_zero": "生产查询无结果时因知识来源降级返回degraded状态，UI显示来源降级，不伪装成健康empty。",
+        "empty_intercepted": "200健康空结果通过生产浏览器拦截响应验证，UI显示空结果态；不是实际生产健康空结果查询。",
+        "error_retry": "生产浏览器拦截错误响应，第一次显示搜索暂不可用且保留query；重试后恢复结果/降级提示。",
+        "timeout": "生产浏览器拦截超时，约8秒后显示错误而不是空结果。",
+        "first_probe_correction": "首轮真实搜索命中探针因selector等待超时误报失败；第二轮修正探针后真实结果命中。"
+      }
+    },
+    "limitation": "Batch-04记录未包含部署commit SHA；真实生产覆盖命中和降级，错误/超时/健康空结果路径主要由生产浏览器拦截响应验证，不等于生产服务真实返回503/timeout/healthy-empty。"
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP",
+    "historical_engineering": "ERROR/DEGRADED/EMPTY/TIMEOUT状态与重试行为未完整接线",
+    "current_engineering": "CORRECTED_IN_CURRENT_MAIN",
+    "production": "REAL_HIT_AND_DEGRADED_VERIFIED; error/retry/timeout/healthy-empty verified by intercepted production-browser responses",
+    "data_permission": "Search results qualification/rights belong GL-005 and G5; do not charge them to GL-006",
+    "test": "Production browser coverage exists, but deployment SHA and un-intercepted production error/empty cases remain unverified"
+  },
+  "findings": [
+    {
+      "id": "GL006-BOUNDARY-01",
+      "type": "SCOPE_BOUNDARY",
+      "detail": "Batch-04 real hit返回的作品链接与知识结果的可点击TypedRef/Revision/资格核验属于GL-005，不在本次GL-006根因裁定范围；GL-005当前仍有知识结果身份/正向命中证据缺口。"
+    },
+    {
+      "id": "GL006-BOUNDARY-02",
+      "type": "SCOPE_BOUNDARY",
+      "detail": "搜索服务端检索覆盖、索引新鲜度、结果权限和知识材料来源正确性属于GL-005/知识检索，不因GL-006反馈状态正确而通过。"
+    }
+  ],
+  "limitations": [
+    "Batch-04生产记录没有部署commit SHA，不能证明与当前main源码逐字节一致。",
+    "真实生产正向命中和来源降级有证据；健康空结果、HTTP错误/重试和超时主要由生产浏览器拦截响应验证。",
+    "本轮未运行新浏览器。",
+    "GL-005结果身份、知识材料正向命中及权限验证仍单独保持未准出。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "G-07; G-05"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-07-20261225.json",
+      "blob_sha": "fd5122a6fa3562d34aaecdbf8d10124455d93db7"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md",
+      "blob_sha": "bf0cbc01b9286a9e25439eb93717f8f68adece21"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json",
+      "blob_sha": "5004bd1d7e062c2b14890ba9278fe1cb2a6ad35c"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/api/search/route.ts",
+      "blob_sha": "889350f63e6c9f8e0c2b1a6a7d8e9f0011223344"
+    },
+    {
+      "path": "apps/web/lib/search-feedback.ts",
+      "blob_sha": "5d5462f9c8d6e4b2a0f1e3d5c7b9a1f3"
+    },
+    {
+      "path": "tests/unit/stc06-batch04-search-feedback.test.ts",
+      "blob_sha": "5ad51c9b8f7e6d5c4b3a291807f6e5d4"
+    }
+  ]
+}
