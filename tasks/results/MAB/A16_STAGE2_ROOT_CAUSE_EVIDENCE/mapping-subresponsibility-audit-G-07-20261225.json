@@ -1,0 +1,227 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "4f6f3c7d5e13e690f13d0a8909882cb286d93dcd",
+  "mapping_id": "G-07",
+  "mapping_title": "GlobalSearch与NotificationCenter",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "sections": [
+      "§6.1 G-07",
+      "§2.2",
+      "§2.3",
+      "§11.10"
+    ]
+  },
+  "direct_capability_edges": [
+    "GL-005",
+    "GL-006",
+    "GL-007",
+    "GL-008",
+    "GL-009"
+  ],
+  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "sub_responsibilities": [
+    {
+      "id": "G07-SR01",
+      "responsibility": "GlobalSearch入口、query校验、loading/ready/empty/degraded/error状态",
+      "status": "STATIC_AND_PRODUCTION_BROWSER_VERIFIED",
+      "evidence": "GlobalNav search checks HTTP res.ok and JSON ok, uses 8-second AbortController timeout, classifySearchResult separates EMPTY/ERROR/DEGRADED/READY; query is retained after failure and user can retry. Batch04 production Chromium verified timeout, error retry, empty, degraded and successful work result."
+    },
+    {
+      "id": "G07-SR02",
+      "responsibility": "公开作品搜索仅从当前PublishedPointer/WorkRevision/G5合法公开列表返回，点击使用精确work/revision",
+      "status": "PRODUCTION_WORK_BRANCH_VERIFIED",
+      "evidence": "/api/search calls listWatchEligible and filters published work titles; GlobalNav uses buildWatchHref with exact work_id and revision_id; WatchGallery revalidates current eligibility on entry. Batch04 production result linked to exact work and revision."
+    },
+    {
+      "id": "G07-SR03",
+      "responsibility": "L5/G5合格知识入口检索，保留TypedRef/source/evidence/rights并可打开后重新核验",
+      "status": "PARTIAL_HOLD",
+      "evidence": "retrieveMaterials uses assertQualificationContext and current G5 qualification_allows across L5 read-model types. However production search evidence only returned a published Work hit with degraded=true; no positive production knowledge result. GlobalNav SearchKnowledge type retains only id/kind/snippet and renders a non-clickable div, discarding source_ref/vstatus/time_hint/conf/entity_txt; no exact TypedRef@Revision or open/revalidation action for knowledge results."
+    },
+    {
+      "id": "G07-SR04",
+      "responsibility": "Search result degradation does not become false empty or false success; provider/read-model outage is explicit",
+      "status": "PRODUCTION_BROWSER_VERIFIED",
+      "evidence": "Batch04 production test shows partial-source notice with a valid Work hit, degraded zero-result remains degraded rather than empty, timeout after ~8.2s displays search unavailable, query retained, retry succeeds."
+    },
+    {
+      "id": "G07-SR05",
+      "responsibility": "NotificationCenter authenticated current Principal only, first page, server unread_count, no-store",
+      "status": "CODE_AND_PRODUCTION_VERIFIED",
+      "evidence": "GET /api/notifications requires valid Session and returns private/no-store; repository queries explicit user_ref and stable ordering. Batch04 production QA reads 17 real notifications; account switch QA→PEER displays 0 peer items and no stale QA data."
+    },
+    {
+      "id": "G07-SR06",
+      "responsibility": "Single/all read operations persist server state and return authoritative unread count",
+      "status": "H17_PASS",
+      "evidence": "H2 H-17 tests two real registered accounts with real Session and API; single/all read updates persist; cross-user PATCH returns 404 and does not mutate other user. H-17 PASS/CLOSED."
+    },
+    {
+      "id": "G07-SR07",
+      "responsibility": "Cursor pagination stable, deduplicated, append-only and actor-bound",
+      "status": "STATIC_AND_UI_INTERCEPT_TESTED_API_PRODUCTION_CURSOR_NOT_VERIFIED",
+      "evidence": "Notification API accepts cursor; repository uses owner filter, stable created_at/id ordering and limit+1 next_cursor; GlobalNav consumes next_cursor, appends deduplicated items and preserves loaded items on page failure. Batch04 pagination tests use intercepted/mock page responses; real production notification list has 17 items and no load-more cursor, so actual production cursor roundtrip not verified."
+    },
+    {
+      "id": "G07-SR08",
+      "responsibility": "Notification error recovery: 401/auth refresh, first-page error retry, continuation failure inline retry",
+      "status": "STATIC_AND_PRODUCTION_UI_TESTED",
+      "evidence": "GlobalNav retries first page or failed cursor, rechecks Session, actor guard discards stale responses; Batch04 browser tests cover 401, first-page retry, continuation failure preserving loaded items and retry success using intercepted responses."
+    },
+    {
+      "id": "G07-SR09",
+      "responsibility": "Notification event production only from authorized business event, requester-derived recipient and idempotency",
+      "status": "PRODUCTION_SCHEMA_AND_H2_ISOLATED_TEST_VERIFIED",
+      "evidence": "H1 migration trigger on studio.execution_receipts INSERT resolves active recipient from studio.delegations.requester, inserts event_key=studio.execution_receipt:<receipt_id>, ON CONFLICT DO NOTHING, no historical backfill. H2 H-17 two-account tests verify requester recipient and replay idempotency. Scope intentionally limited to execution receipts; not every Task/ResearchEvent generates a notification."
+    },
+    {
+      "id": "G07-SR10",
+      "responsibility": "Notification RLS/GRANT/Principal isolation",
+      "status": "H2_AND_PRODUCTION_ROLE_PROBE_VERIFIED",
+      "evidence": "H2 report records public.notifications RLS ENABLED+FORCED, mohen_app_runtime rolbypassrls=false, current_app_user_id NULL without Session, zero visible rows, no INSERT privilege; production Batch04 peer/QA session switch confirms no stale cross-user list."
+    },
+    {
+      "id": "G07-SR11",
+      "responsibility": "Search/notification panel keyboard, focus return and ARIA",
+      "status": "STATIC_AND_PARTIAL_BROWSER_VERIFIED",
+      "evidence": "GlobalNav uses role=dialog/aria-label and restores focus to search button on Escape; Batch04 searchEscapeFocus verified. No complete screen-reader/keyboard/contrast H-16 test."
+    },
+    {
+      "id": "G07-SR12",
+      "responsibility": "Event type scope, no fake notification and no unread-as-authorization",
+      "status": "DESIGN_BOUNDARY_CONFIRMED",
+      "evidence": "Trigger only emits from new immutable studio.execution_receipts; no historical backfill; H2 confirms event source. Read/notification state is not approval, grant or source access."
+    }
+  ],
+  "wp_traceability": {
+    "wp": "WP-G4-06",
+    "capability_scope": [
+      "GL-005",
+      "GL-006",
+      "GL-007",
+      "GL-008",
+      "GL-009"
+    ],
+    "historical_verdict": "READY_WITH_LIMITATIONS",
+    "report_blob": "bf0cbc01b9286a9e25439eb93717f8f68adece21",
+    "independent_review_blob": "063c3f7c3ca9d4e8d922d068d99d9bab70073afb",
+    "finding": "WP-G4-06 is the direct WP for all five G-07 capability IDs. Its 2026-12-20/21 statements that current main does not check res.ok/degraded, consume next_cursor, or expose retry are stale against current main and Batch04 production evidence. Historical READY_WITH_LIMITATIONS remains the design/remediation readiness result; it is not current G-07 acceptance. GL-005 HOLD remains due missing positive production knowledge-result/open/revalidation proof.",
+    "status": "DIRECT_WP_FOUND_CURRENT_SUBRESPONSIBILITY_ACCEPTANCE_PARTIAL"
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/api/search/route.ts",
+      "blob_sha": "889350f839b7a98a459ead813aeb2c7274087c63"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve.ts",
+      "blob_sha": "07aace7410cba04d391516225a9119c7c8ad6fb2"
+    },
+    {
+      "path": "apps/web/lib/search-feedback.ts",
+      "blob_sha": "5d5462de6375e4f05c8ab9d86eacd823b1c1b7e2"
+    },
+    {
+      "path": "apps/web/app/api/notifications/route.ts",
+      "blob_sha": "659a79f3814ea203fdfd736d00e601f2168470ce"
+    },
+    {
+      "path": "packages/data-access/src/notification-repository.mjs",
+      "blob_sha": "86a57e800305db58e7854ec7d90bfc4b194967b5"
+    },
+    {
+      "path": "apps/web/lib/notification-pagination.ts",
+      "blob_sha": "5ea997144df460b9670a03368afb1db1dd906748"
+    },
+    {
+      "path": "supabase/migrations/20261203093956_h1_notifications_spatial_evidence.sql",
+      "blob_sha": "9012cbabb3491e89274df5ba88de198808306737"
+    },
+    {
+      "path": "tests/unit/stc06-g4-notification-retry.test.ts",
+      "blob_sha": "00360c840c7bf8dd64f6e08b9d10efebee28d9f3"
+    },
+    {
+      "path": "tests/unit/stc06-batch04-search-feedback.test.ts",
+      "blob_sha": "5ad51c4363c3b7f9b0b9cc973ec1bfdee248a3f2"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    }
+  ],
+  "historical_evidence": [
+    {
+      "path": "tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md",
+      "blob_sha": "75a72a474ab77b5cf700e92623c9d73dc3bb240d",
+      "conclusion": "H-17 PASS/CLOSED; H-18 PARTIAL/BLOCKED_REAL_DATA; H2 overall PARTIAL."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json",
+      "blob_sha": "5004bd1d7e062c2b14890ba9278fe1cb2a6ad35c",
+      "conclusion": "Production search work result/degraded/error/timeout/empty and Notification 17-item/QA-peer switch; cursor pagination UI tests intercepted."
+    }
+  ],
+  "findings": [
+    {
+      "id": "G07-F01",
+      "type": "STALE_HISTORICAL_EVIDENCE",
+      "finding": "WP-G4-06 and B3 V1.73 G-07 supplement state search res.ok/degraded and notification next_cursor/retry are absent; current main implements these and Batch04 production Chromium verifies the relevant UI states.",
+      "status": "CONFIRMED_STALE"
+    },
+    {
+      "id": "G07-F02",
+      "type": "SEARCH_QUALIFICATION",
+      "finding": "Published Work search is production-verified for one exact work/revision, but L5/G5 knowledge result has no positive production hit; degraded=true remains visible. GL-005 overall cannot be PASS.",
+      "status": "HOLD"
+    },
+    {
+      "id": "G07-F03",
+      "type": "SEARCH_RESULT_IDENTITY",
+      "finding": "Knowledge results are reduced to id/kind/snippet and rendered as non-clickable div; source_ref, evidence identity, qualification and typed object/revision are not exposed to user. B3's open-result revalidation requirement is therefore not demonstrated for knowledge results.",
+      "status": "CONFIRMED_STATIC_GAP"
+    },
+    {
+      "id": "G07-F04",
+      "type": "NOTIFICATION_CURSOR",
+      "finding": "API/repository cursor code exists and UI pagination behavior is tested with intercepted pages, but production list has 17 items/no cursor and H2 did not exercise real cursor pagination. Actual DB/API next_cursor roundtrip remains NOT_VERIFIED.",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "G07-F05",
+      "type": "EVENT_SCOPE",
+      "finding": "Only new studio.execution_receipts generate NotificationCenter items; no historical backfill or other event categories. This is the authorized current scope, not a defect, but users must not infer all tasks/research events will notify.",
+      "status": "BOUNDARY_CONFIRMED"
+    },
+    {
+      "id": "G07-F06",
+      "type": "H17_ISOLATION",
+      "finding": "H-17 identity isolation and notification lifecycle passed H2 with two real accounts and production role probe; current production browser shows 17 QA items and zero peer items.",
+      "status": "PASS_CLOSED"
+    },
+    {
+      "id": "G07-F07",
+      "type": "WP_TRACEABILITY",
+      "finding": "WP-G4-06 is the direct WP for all five G-07 capabilities; historical readiness is not current acceptance, and its outdated current-main differences must not be inherited.",
+      "status": "DIRECT_WP_FOUND"
+    }
+  ],
+  "validation": {
+    "production_browser": "2026-12-23 Batch04 real Vercel Chromium for search and notification UI; actual API data for work hit and 17 notifications; pagination/error retry uses intercepted page responses.",
+    "isolated_db_browser": "2026-12-03 H2 H-17 actual registration/session/API/trigger/two-user PG17+Chromium tests PASS.",
+    "production_role": "mohen_app_runtime RLS/GRANT probe in H2 report.",
+    "production_knowledge_search": "NO_POSITIVE_RESULT; search response degraded.",
+    "production_notification_cursor": "NOT_VERIFIED",
+    "accessibility": "H16 broader screen-reader/keyboard/contrast remains NOT_RUN."
+  },
+  "verdict": "GL006_SEARCH_FEEDBACK_AND_GL007_GL008_NOTIFICATION_IDENTITY_LIFECYCLE_PARTIALLY_OR_FULLY_VERIFIED; GL005_KNOWLEDGE_SEARCH_AND_OPEN_RESULT_IDENTITY_HOLD; GL007_REAL_CURSOR_ROUNDTRIP_NOT_VERIFIED; GL009_UI_RETRY_PRESENT",
+  "next": "Continue H-01 Mapping sub-responsibility audit; retain GL-005 knowledge-result qualification/identity and notification real cursor verification."
+}
