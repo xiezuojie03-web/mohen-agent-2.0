@@ -1,0 +1,180 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "W-03",
+  "mapping_title": "watch_sessions迁移、RLS与历史孤儿隔离",
+  "audited_main_head": "5a00432d04bdfc93a422d9b3c6e2212fcf454f18",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "section": "W-03; HOLD + ADAPT; H-04/H-05",
+    "original_claim": "旧生产表仅work_id/playhead/updated_at三列，RLS 0策略，2条缺Owner/Revision历史行；目标迁移未应用。",
+    "current_reconciliation": "该描述已被2026-12-22两项迁移及2026-12-25生产只读核验 supersede。不能沿用旧快照声称迁移未应用，也不能再次执行迁移。"
+  },
+  "mapping_relationship": {
+    "direct_capability_ids": [
+      "WAT-019",
+      "WAT-010",
+      "XWK-015"
+    ],
+    "direct_count": 3,
+    "context_or_dependency_capability_ids": [],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "finding": "W-02与W-03在crosswalk中重复承接相同3条直接能力边。W-02应聚焦用户进度/结束状态机；W-03应聚焦生产迁移、RLS、权限、历史行隔离与迁移可追溯性。三项能力的唯一施工子责任拆分尚未独立证明。"
+  },
+  "code_facts": [
+    {
+      "path": "supabase/migrations/20261222150000_stc06_watch_sessions_owner_revision.sql",
+      "blob_sha": "ff7fd47c1e61fd21c68ae2a0b9d30f8a62445a77",
+      "fact": "迁移隔离旧表行至watch_sessions_legacy_unattributed，创建Owner+Work+Revision+device_scope结构，RLS本人策略，Runtime仅SELECT/INSERT/UPDATE且无DELETE；迁移注释要求先隔离验证、备份还原演练后再生产应用。"
+    },
+    {
+      "path": "supabase/migrations/20261222180000_stc06_watch_session_end_state.sql",
+      "blob_sha": "b10641f852309af358af10b21d8ab38713847ea2",
+      "fact": "增加Session结束/完成状态、ACTIVE部分唯一索引、append-only mutation receipts及其RLS/权限边界。"
+    },
+    {
+      "path": "packages/data-access/src/watch-session-repository.mjs",
+      "blob_sha": "b9c3e151ca886d499e2dfa10b338472a3db19e42",
+      "fact": "事务内SET LOCAL ROLE mohen_app_runtime；RLS再限制当前Owner；精确work/revision/device scope；CAS/幂等回执；Runtime无DELETE；旧行不进入Repository。"
+    },
+    {
+      "path": "apps/web/app/api/watch/sessions/route.ts",
+      "blob_sha": "0e1b7a55c396415610a8159e14b2e2c35f4b577",
+      "fact": "GET/POST均先检查Session，再调用listWatchEligible重验当前WATCH资格；Owner由可信Session确定；读写按精确WorkRevision/device_scope执行。"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_SESSIONS_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "554286765c2cb231b2119b6d927cb06edcafc297",
+      "fact": "2026-12-22生产只读验证记录迁移后13列Schema、RLS、策略、Runtime权限、legacy隔离表2行及匿名访问拒绝；该快照早于第二项结束状态迁移。"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_SESSIONS_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "aa3350ec617608afaa161a7b7c5af4c7d3bc5252",
+      "fact": "隔离数据库6/6通过：迁移、保存/恢复、幂等/CAS、Revision/设备scope隔离、跨用户RLS和权限矩阵。不是生产迁移回滚/备份演练证明。"
+    }
+  ],
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "migration_ledger": [
+      "20261222150000",
+      "20261222180000"
+    ],
+    "watch_sessions": {
+      "columns": 17,
+      "rows": 13,
+      "missing_owner_or_revision": 0,
+      "active_duplicate_scope_groups": 0,
+      "current_scope_values": [
+        "b17p_my11rvdy",
+        "b17p_my11vkhp",
+        "b17p_my126p3p",
+        "b17w_my11vkhp",
+        "b17w_my126p3p",
+        "default",
+        "end_probe"
+      ],
+      "state_facts": "Production aggregate: 13 rows; 2 ACTIVE, 11 ENDED; all completion_state NOT_MARKED; ended rows exit_reason USER_END."
+    },
+    "legacy": {
+      "table": "public.watch_sessions_legacy_unattributed",
+      "rows": 2,
+      "quarantined_rows": 2,
+      "runtime_policies": 0,
+      "runtime_grants": 0
+    },
+    "receipts": {
+      "rows": 44,
+      "rls_enabled": true,
+      "runtime_privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "append_only_triggers": [
+        "UPDATE",
+        "DELETE"
+      ]
+    },
+    "watch_sessions_rls": {
+      "enabled": true,
+      "policies": [
+        {
+          "name": "watch_sessions_owner",
+          "type": "PERMISSIVE",
+          "role": "mohen_app_runtime",
+          "cmd": "ALL",
+          "owner_predicate": "owner_user_id = control.current_app_user_id()"
+        },
+        {
+          "name": "watch_sessions_boundary",
+          "type": "RESTRICTIVE",
+          "role": "mohen_app_runtime",
+          "cmd": "ALL",
+          "owner_predicate": "owner_user_id = control.current_app_user_id()"
+        }
+      ],
+      "runtime_privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "runtime_delete": false,
+      "anon_authenticated_direct_grants": false
+    },
+    "indexes": [
+      "watch_sessions_active_owner_revision_device_key unique partial index on (owner_user_id, work_id, revision_id, device_scope) WHERE session_state='ACTIVE'",
+      "watch_session_receipts_owner_idempotency_key unique on (owner_user_id,idempotency_key)"
+    ]
+  },
+  "findings": [
+    {
+      "id": "W03-F01",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E production migration",
+      "finding": "Both target migrations are present in production migration ledger. Current table is 17 columns, not the historical 3-column schema."
+    },
+    {
+      "id": "W03-F02",
+      "status": "CONFIRMED_POSITIVE_WITH_LIMIT",
+      "class": "E Owner/Revision/RLS",
+      "finding": "Owner and Revision are NOT NULL; Owner FK exists; RLS has permissive and restrictive current-owner policies; Runtime has SELECT/INSERT/UPDATE only, no DELETE; no anon/authenticated direct table grants."
+    },
+    {
+      "id": "W03-F03",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E legacy quarantine",
+      "finding": "Two old rows remain in legacy_unattributed, quarantined and not exposed to Runtime. Current watch_sessions contains 13 rows, all with Owner and Revision."
+    },
+    {
+      "id": "W03-F04",
+      "status": "CONFIRMED_POSITIVE_WITH_LIMIT",
+      "class": "E uniqueness/idempotency",
+      "finding": "Production has ACTIVE partial unique index on owner/work/revision/device and owner+idempotency unique receipt key; 44 receipts exist; no duplicate active scope groups."
+    },
+    {
+      "id": "W03-F05",
+      "status": "HISTORICAL_DESIGN_DRIFT",
+      "class": "D/E governance",
+      "finding": "B3 W-03 and WP-G3-02 retain pre-migration state and instructions. Current production state supersedes their absence claims; design/implementation status must be reconciled, not re-migrated."
+    },
+    {
+      "id": "W03-F06",
+      "status": "NOT_VERIFIED",
+      "class": "E migration safety",
+      "finding": "Migration comments require backup/restore rehearsal before production application, but the inspected evidence does not include a verifiable backup/restore rehearsal receipt or rollback drill. Ledger presence proves applied version, not recovery rehearsal."
+    },
+    {
+      "id": "W03-F07",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "W-02 and W-03 share WAT-019/WAT-010/XWK-015 direct edges. The unique split of capability subresponsibilities between progress/session behavior and migration/RLS/legacy quarantine has not been proven in the WP register."
+    }
+  ],
+  "restrictions": [
+    "Read-only current production schema, migration ledger, policies, grants, indexes, constraints, triggers and aggregate counts.",
+    "No production WatchSession mutation, migration, backup, restore, DDL, RLS/GRANT change or deployment.",
+    "No W-03 Mapping PASS; no authorization to rerun either migration."
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS"
+}
