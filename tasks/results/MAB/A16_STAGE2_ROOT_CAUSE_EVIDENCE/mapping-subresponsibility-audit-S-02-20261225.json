@@ -1,0 +1,120 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "0836d6abd59bf024580165aaf91a77317d0533a1",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "section": "§3.3/§3.4 S-02; §11.5; §13.4—§13.5"
+  },
+  "mapping": {
+    "id": "S-02",
+    "title": "User、Project、Owner与ACTIVE Membership",
+    "classification": "ADAPT_EXTEND + ADAPT",
+    "direct_capability_ids": [
+      "STD-008",
+      "STD-002",
+      "STD-R02"
+    ],
+    "context_or_dependency_capability_ids": [
+      "GL-014",
+      "PER-011",
+      "STD-003",
+      "STD-001",
+      "STD-005",
+      "STD-007",
+      "STD-010",
+      "STD-B01",
+      "STD-B04",
+      "STD-B06",
+      "STD-R04",
+      "STD-R06",
+      "STD-R15",
+      "ADM-018",
+      "ADM-021",
+      "XWK-014",
+      "XWK-016"
+    ]
+  },
+  "user_journey": {
+    "goal": "我创建或进入一个项目时，墨痕明确告诉我项目归谁、我以什么身份访问、项目是否有效；切换项目后，研究任务和资料不会串到别的项目。"
+  },
+  "verified_code_facts": [
+    {
+      "path": "apps/web/app/api/studio/projects/route.ts",
+      "fact": "GET/POST/PATCH均要求服务端Session；POST/PATCH使用签名数据库会话；请求体不提供owner_user_id，项目Owner由transaction actor/session派生。"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "fact": "listProjects显式按control.current_app_user_id()过滤Owner；createProject由transaction actor写owner_user_id；updateProjectTitle同时按project_id和actor过滤。"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "fact": "项目资产查询以project_id作为范围；本次代码抽查未在通用Project/资产入口中找到统一的ACTIVE lifecycle guard。DirectorPlan专用创建路径另有ACTIVE检查，不能外推为所有操作均有检查。"
+    },
+    {
+      "path": "tests/data-production/studio-asset-repository.integration.mjs",
+      "fact": "隔离数据库集成规格覆盖Owner A可读、Owner B列表为空/不能读取对方Revision、跨Owner写入拒绝、幂等重放与CAS；这是隔离数据库测试规格，不是本轮生产浏览器验收。"
+    },
+    {
+      "path": "tests/unit/studio-director-project-binding.test.ts",
+      "fact": "DirectorPlan路径测试同Owner、ACTIVE Project、Delegation绑定及缺失绑定拒绝。"
+    },
+    {
+      "path": "supabase/migrations/20261223122000_stc06_cloud_control_runtime_membership.sql",
+      "fact": "该迁移是postgres到mohen_cloud_control的数据库角色SET成员资格，不是用户ProjectMembership，不能将名称中的membership误读为S-02用户成员授权。"
+    }
+  ],
+  "production_evidence": {
+    "prior_production_audit": "WP-G7-02 V0.2（2026-12-21）记录studio.projects 35行均有owner_user_id；identity.project_memberships与identity.governance_grants均为0行；账户/Principal映射不完整。该证据是历史时点快照，本轮未重新查询生产身份表。",
+    "current_project_rls": "当前代码注释引用生产只读核验：studio.projects RLS ON，owner policy对mohen_app_runtime有效；本轮未重新执行生产SQL。",
+    "status": "OWNER_PATH_CODE_AND_ISOLATED_TESTS_PRESENT; FULL_MEMBERSHIP_AND_CURRENT_PRODUCTION_NEGATIVE_CASES_NOT_VERIFIED"
+  },
+  "findings": [
+    {
+      "id": "S02-F01",
+      "status": "CONFIRMED",
+      "class": "E/partial implementation",
+      "finding": "Owner身份来自服务端Session/签名数据库会话，不信任请求体owner_id；Project创建、列表和改名存在Owner隔离路径。"
+    },
+    {
+      "id": "S02-F02",
+      "status": "NOT_VERIFIED",
+      "class": "E5/production evidence",
+      "finding": "本轮没有新鲜生产证据覆盖匿名、跨Owner、非ACTIVE成员、撤销成员、禁用Project五类负例及项目切换后的跨对象隔离；隔离库测试只覆盖Owner隔离等子集。"
+    },
+    {
+      "id": "S02-F03",
+      "status": "CONFIRMED_GAP_IN_SHARED_PATH",
+      "class": "D/E split pending scope audit",
+      "finding": "Project生命周期状态被列表返回，但本次抽查未找到所有Project/Task/Asset读写共用的ACTIVE状态守卫。DirectorPlan路径有单独ACTIVE检查，不能证明所有路径一致。需进一步枚举调用路径确认缺口边界。"
+    },
+    {
+      "id": "S02-F04",
+      "status": "CONFIRMED_NOT_IMPLEMENTED_IN_PRODUCTION_SNAPSHOT",
+      "class": "HOLD",
+      "finding": "WP-G7-02历史快照中ProjectMembership/GovernanceGrant均为0行；按S-02施工合同，完整Membership授权尚未证明。合同明确若Membership未激活，应继续使用已验证最小Owner路径，不得自行新增Schema。"
+    },
+    {
+      "id": "S02-F05",
+      "status": "CONFIRMED",
+      "class": "design boundary",
+      "finding": "2026-12-23 cloud_control role SET membership是数据库角色成员资格，不是用户ProjectMembership；两者不得混同。"
+    },
+    {
+      "id": "S02-F06",
+      "status": "NOT_VERIFIED",
+      "class": "Mapping/WP trace",
+      "finding": "S-02三个直接能力边已在V1.73 crosswalk中存在；当前未取得STD-008/STD-002/STD-R02每个子责任到WP逐项的完整责任映射，不能以G7-02身份治理报告替代能力级施工依据或授权。"
+    }
+  ],
+  "root_cause_disposition": "当前能确认的是Owner路径已实现并有隔离库证据；Membership正式链和当前生产负例尚未验证。对于缺失ACTIVE统一守卫，先继续逐入口枚举并区分专用路径与共享路径，不提前将局部观察扩大为全平台工程根因。",
+  "restrictions": [
+    "No code/schema/migration/RLS/GRANT/production-data changes.",
+    "No new ProjectMembership schema or membership writes authorized.",
+    "Historical production snapshots are not current production verification.",
+    "No Mapping PASS awarded."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS; 15/40 Mapping items have entered first-pass subresponsibility audit; 0/40 final full Mapping acceptance."
+}
