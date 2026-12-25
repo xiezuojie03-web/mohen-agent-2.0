@@ -1,0 +1,178 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "W-05",
+  "mapping_title": "WATCH用户主动收藏、札记与继续体验",
+  "audited_main_head": "5a436cf15469387d0d99060bf45d2f53f65e6120",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "section": "W-05; NEW_ENGINEERING + ADD only for STC-05 WATCH→Personal Adapter/C-05",
+    "rules": [
+      "STC-04 owns Personal Save/Note/Resume service, Grant, Principal/Owner/Revision and receipts",
+      "STC-05 owns only WATCH Adapter/C-05 connection",
+      "explicit user action only; exact TypedRef@Revision and chapter reference; safe ReturnAnchor",
+      "PersonalDataGrant default DENY; no direct Personal table writes from WATCH",
+      "no new Personal API/Repository/Schema/Grant; no implicit interest from viewing or dwell",
+      "W-02 gate must pass before playhead/WatchSession is used as Personal Resume"
+    ]
+  },
+  "mapping_relationship": {
+    "direct_capability_ids": [
+      "WAT-014",
+      "WAT-015",
+      "WAT-016",
+      "XWK-009"
+    ],
+    "direct_count": 4,
+    "context_or_dependency_capability_ids": [
+      "WAT-018",
+      "PER-017",
+      "PER-008",
+      "PER-018"
+    ],
+    "context_or_dependency_count": 4,
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "historical_wp": "WP-G3-04 W-05/C-05, 2026-12-20 V0.1 READY_WITH_LIMITATIONS"
+  },
+  "code_facts": [
+    {
+      "path": "apps/web/lib/personal-behavior-contract.ts",
+      "blob_sha": "675789bfacd21c338a8c6a5e435b5181da50893f",
+      "fact": "favorite, note and resume behavior contracts explicitly set watchEndpoint=NOT_CONNECTED; derivePersonalBehaviorWiring returns CONNECTED only if Personal service, Grant service and WATCH endpoint are all connected."
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c",
+      "fact": "Live WATCH renders 收藏/札记/继续体验 buttons with disabled attribute and explicit C-05/H-09/H-10/H-14/H-15 boundary text. Demo writes to demoPersonalRepository only; it is not a real Personal write path."
+    },
+    {
+      "path": "apps/web/app/api/personal/saves/route.ts",
+      "blob_sha": "4ef4208d9227bad5106061dbf11199247a14a8c0",
+      "fact": "Personal Save API exists under STC-04; authenticated Session, Owner override rejection, TypedRef source_type/source_id/source_revision validation, idempotency and committed receipt. This is not a WATCH Adapter call."
+    },
+    {
+      "path": "apps/web/app/api/personal/action-notes/route.ts",
+      "blob_sha": "1bf1edbda422e071bbbcda9b95e45d9e236e9d91",
+      "fact": "Personal Action Note API exists under STC-04; authenticated Session, Owner override rejection, exact TypedRef, private note body, idempotency and receipt. WATCH Live does not call it."
+    },
+    {
+      "path": "apps/web/app/api/personal/resume/watch-sources/route.ts",
+      "blob_sha": "7e3d0421863164fbd8969351eaea74259b483cf8",
+      "fact": "P-03 WATCH Resume source discovery is implemented through formal WatchSession repository and listWatchEligible, returning exact WorkRevision/device scope/version; excludes ended or ineligible sources. This does not connect the W-05 disabled button or imply Personal behavior wiring is connected."
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-04_W-05_C-05_WATCH至Personal适配边界定点依据报告_20261220_V0.1.md",
+      "blob_sha": "c08cc41168eded212a216fcfb6f5a2fce9ff70ab",
+      "fact": "Historical WP-G3-04 READY_WITH_LIMITATIONS explicitly says Personal API exists but Live WATCH does not call it; Demo is not Live; WAT-014/015/016/018 lack implementation task admission; H-09/H-10/H-14/H-15 remain HOLD."
+    },
+    {
+      "path": "tests/unit/stc06-b19-watch-handoff-personal-gates.test.ts",
+      "blob_sha": "77c6457073e45f8680210203118cb63edef8caf9",
+      "fact": "Batch-19 tests verify C-03 WATCH→EXP handoff and explicitly test C-05/WAT-014/015/016/018 safe disabled state with mocks/in-memory; does not prove real Personal writes from Live WATCH."
+    }
+  ],
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "personal_saves_by_source": [
+      {
+        "source_type": "studio_reading_note",
+        "relation_type": "BOOKMARK",
+        "status": "REMOVED",
+        "rows": 12
+      },
+      {
+        "source_type": "work_revision",
+        "relation_type": "BOOKMARK",
+        "status": "ACTIVE",
+        "rows": 2
+      },
+      {
+        "source_type": "work_revision",
+        "relation_type": "READ_LATER",
+        "status": "ACTIVE",
+        "rows": 1
+      }
+    ],
+    "personal_action_notes_by_target": [
+      {
+        "target_source_type": "work_revision",
+        "note_status": "SAVED",
+        "visibility": "PRIVATE",
+        "rows": 7
+      },
+      {
+        "target_source_type": "work_revision",
+        "note_status": "DELETED",
+        "visibility": "PRIVATE",
+        "rows": 2
+      }
+    ],
+    "resume_by_surface": [
+      {
+        "source_surface": "WATCH",
+        "source_type": "work_revision",
+        "resume_status": "ACTIVE",
+        "rows": 5
+      },
+      {
+        "source_surface": "WATCH",
+        "source_type": "work_revision",
+        "resume_status": "SOURCE_INVALID",
+        "rows": 2
+      }
+    ],
+    "caveat": "Production Personal rows prove Personal service activity but do not prove these writes originated from WATCH Live UI. No source-specific WATCH Adapter receipt or end-to-end browser evidence was found."
+  },
+  "findings": [
+    {
+      "id": "W05-F01",
+      "status": "CONFIRMED_NOT_CONNECTED",
+      "class": "E WATCH adapter",
+      "finding": "Live WATCH favorites/notes/continue buttons remain disabled; personal-behavior-contract explicitly says watchEndpoint NOT_CONNECTED. No Live call to STC-04 Save/ActionNote services."
+    },
+    {
+      "id": "W05-F02",
+      "status": "CONFIRMED_POSITIVE_WITH_LIMIT",
+      "class": "E Personal service",
+      "finding": "STC-04 Save and ActionNote APIs exist and enforce trusted Session, Owner override rejection, exact TypedRef and idempotency/receipt. Their existence cannot be attributed to WATCH adapter."
+    },
+    {
+      "id": "W05-F03",
+      "status": "CONFIRMED_POSITIVE_WITH_LIMIT",
+      "class": "E Resume source",
+      "finding": "P-03 WATCH Resume source discovery exists and rechecks formal WatchSession, exact WorkRevision/device scope and current eligibility; this is distinct from W-05 favorite/note adapter and the disabled WATCH button."
+    },
+    {
+      "id": "W05-F04",
+      "status": "CONFIRMED_SAFE_HOLD",
+      "class": "D/E authorization",
+      "finding": "PersonalDataGrant remains default DENY/HOLD; WAT-014/015/016/018 have no A/B/C implementation task admission. Disabled controls and Demo-only writes are correct fail-closed behavior, not a reason to open buttons or create parallel Personal services."
+    },
+    {
+      "id": "W05-F05",
+      "status": "NOT_VERIFIED",
+      "class": "E production journey",
+      "finding": "Production has 3 active work_revision saves, 7 saved private notes and 5 active WATCH Resume items, but aggregate data does not establish they were created by Live WATCH Adapter. No source-specific adapter receipt/browser journey was found."
+    },
+    {
+      "id": "W05-F06",
+      "status": "CONFIRMED_BOUNDARY",
+      "class": "D explicit action",
+      "finding": "Watching, dwell, scrolling or playback must not automatically create favorites, notes or interests. Only explicit user actions can write Personal objects; exact TypedRef@Revision and ReturnAnchor must be carried."
+    },
+    {
+      "id": "W05-F07",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "XWK-009 B-line admission and WP-G3-04 historical READY_WITH_LIMITATIONS define the Adapter boundary, but no current production adapter call/receipt proves C-05 connected. W-05 cannot be declared complete."
+    }
+  ],
+  "disposition": "HOLD_BY_DESIGN_GATE_WITH_FINDINGS",
+  "restrictions": [
+    "Read-only code, historical WP, test and production aggregate metadata review.",
+    "No Personal save/note/resume write; no Grant activation or rights change; no code/schema/permission/deployment change.",
+    "Do not enable Live controls or create a parallel Personal service; no W-05 Mapping PASS."
+  ]
+}
