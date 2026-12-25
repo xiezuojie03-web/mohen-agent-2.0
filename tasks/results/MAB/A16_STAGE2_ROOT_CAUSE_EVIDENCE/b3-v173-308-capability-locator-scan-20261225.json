@@ -34,16 +34,16 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 9,
-    "total_current_v173_relationships_reconfirmed_in_308_scan": 63,
-    "extra_relationship_rows_not_in_54": 9,
+    "additional_current_v173_capability_relationships_reconfirmed": 12,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 66,
+    "extra_relationship_rows_not_in_54": 12,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 63,
-    "remaining_capability_rows_for_step4": 245,
-    "extra_direct_edges": 14,
-    "extra_context_or_dependency_edges": 9,
-    "total_direct_or_cross_cutting_direct_edges": 96,
-    "total_context_or_dependency_edges": 36
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 66,
+    "remaining_capability_rows_for_step4": 242,
+    "extra_direct_edges": 18,
+    "extra_context_or_dependency_edges": 11,
+    "total_direct_or_cross_cutting_direct_edges": 100,
+    "total_context_or_dependency_edges": 38
   },
   "warning": "Exact capability-ID mentions and historical stable-clause IDs are locator evidence only. They do not create or remove Mapping edges. All current edges must be reconstructed from current B3 V1.73 responsibility, capability-level design, WP, code and production evidence.",
   "rows": [
@@ -6390,17 +6390,44 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "The V1.42 matrix already contains an explicit independent basis that P-02 is the direct PersonalDataGrant sole-authority edge; current P-02 responsibility is unchanged. AUTH-01/AUTH-02 are identity/session and physical security dependencies."
+    },
+    {
+      "capability_id": "GL-010",
+      "name": "账号入口与身份摘要",
+      "direct_edges": [
+        "G-03"
+      ],
+      "dependency_edges": [
+        "AUTH-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current G-03 mapping explicitly owns global navigation/account entry; AUTH-01 owns Session/Principal/Account identity context. Account-entry behavior is direct G-03; identity/session is the authorization dependency."
+    },
+    {
+      "capability_id": "PER-001",
+      "name": "个人空间入口",
+      "direct_edges": [
+        "P-01"
+      ],
+      "dependency_edges": [
+        "AUTH-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current P-01 mapping explicitly owns the /personal five-region Personal Space route and entry experience; AUTH-01 is the session/principal dependency. Personal Workbench data read/write acceptance remains separate."
+    },
+    {
+      "capability_id": "STD-R02",
+      "name": "项目授权研究读取",
+      "direct_edges": [
+        "S-02",
+        "AUTH-02"
+      ],
+      "dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current S-02 mapping owns Project/Owner/Membership and project child-object scope; AUTH-02 provides the cross-cutting private-schema/RLS/GRANT security boundary. Both are direct responsibility edges for project-authorized research read."
     }
   ],
   "pending_new_clause_candidates": [
-    {
-      "capability_id": "GL-010",
-      "candidate_edges": [
-        "G-03",
-        "AUTH-01"
-      ],
-      "reason": "Account entry and identity summary; current G-03 includes account entry, AUTH-01 identity/session. No current independent edge basis yet."
-    },
     {
       "capability_id": "GL-015",
       "candidate_edges": [
@@ -6408,21 +6435,6 @@
         "AUTH-01"
       ],
       "reason": "Authorization status visibility; likely security/identity read model, but no capability-level direct edge is yet established."
-    },
-    {
-      "capability_id": "PER-001",
-      "candidate_edges": [
-        "P-01"
-      ],
-      "reason": "Personal Space entry; P-01 owns five-region route. Needs current capability-level crosswalk."
-    },
-    {
-      "capability_id": "STD-R02",
-      "candidate_edges": [
-        "S-02",
-        "AUTH-02"
-      ],
-      "reason": "Project-authorized research read; S-02 membership and AUTH-02 security are candidate direct responsibilities, but capability-level direct edge needs confirmation."
     },
     {
       "capability_id": "MOH-012",
@@ -6459,5 +6471,5 @@
       "reason": "KNO-018 owns spatial claim object model; X-04 owns EXP spatial presentation; current direct Mapping edge remains unestablished, context/dependency requires separate decision."
     }
   ],
-  "status": "63 unique capability rows (54 historical impact rows plus 9 additional current V1.73 crosswalk rows) now have current relationship decisions. 245 capability rows remain for full 308×40 bidirectional reconstruction. These relationship decisions are not yet a final PASS for every underlying capability's design or implementation."
+  "status": "66 unique capability rows (54 historical impact rows plus 12 additional current V1.73 crosswalk rows) now have current relationship decisions. 242 capability rows remain for full 308×40 bidirectional reconstruction. This is not a final PASS for every underlying capability's design or implementation."
 }
