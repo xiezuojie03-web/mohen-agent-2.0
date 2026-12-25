@@ -1,5 +1,5 @@
 {
-  "schema": "mohen.a16.b3-v173-308-capability-locator-scan.v1",
+  "schema": "mohen.a16.b3-v173-308-capability-locator-scan.v2",
   "date": "2026-12-25",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
@@ -24,19 +24,27 @@
     "unique_capability_ids": 308,
     "capability_ids_exactly_mentioned_in_current_b3_v173": 59,
     "capability_ids_not_exactly_mentioned_in_current_b3_v173": 249,
-    "capabilities_with_at_least_one_historical_stable_clause_id_still_found_in_v173": 0,
-    "capabilities_without_any_historical_stable_clause_found_in_v173": 308,
+    "unique_historical_stable_clause_ids": 10,
+    "capabilities_with_at_least_one_historical_stable_clause_id_still_found_in_v173": 152,
+    "capabilities_without_any_historical_stable_clause_found_in_v173": 156,
     "capabilities_with_historical_mapping_refs": 69,
     "capabilities_without_historical_mapping_refs": 239
   },
-  "warning": "No current Mapping edge is inferred solely from exact capability-ID mention or from V1.42 references. This is a locator/impact scan only; every edge must be reconstructed from current B3 V1.73 responsibility, capability-level design, WP, code and production evidence.",
+  "warning": "Exact capability-ID mentions and historical stable-clause IDs are locator evidence only. They do not create or remove Mapping edges. All current edges must be reconstructed from current B3 V1.73 responsibility, capability-level design, WP, code and production evidence.",
   "rows": [
     {
       "capability_id": "GL-001",
       "capability_name": "全局品牌与产品入口",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "G-01; G-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "B3 V1.42 §3.1 G-01 root shell + §3.1 G-03 global navigation; capability is global brand/product entry.",
@@ -50,8 +58,25 @@
       "capability_id": "GL-003",
       "capability_name": "当前工作面识别",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-HOST-001",
+        "B3-CL-ENV-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-HOST-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "G-03; G-04; G-05; C-06",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "B3 V1.42 §3.1 G-03/G-04/G-05 and §3.7 C-06; current workface context and unique Host/Envelope.",
@@ -65,8 +90,15 @@
       "capability_id": "GL-004",
       "capability_name": "响应式导航",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "G-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "B3 V1.42 §3.1 G-03 explicitly covers desktop/mobile global navigation.",
@@ -80,8 +112,20 @@
       "capability_id": "GL-006",
       "capability_name": "搜索反馈与恢复",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-API-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -95,8 +139,20 @@
       "capability_id": "GL-007",
       "capability_name": "全局通知入口",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-API-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NEW_V1_42_MAPPING_REFERENCE_NOT_IN_V1_39_AUDIT",
       "historical_v142_relation_basis": "",
@@ -110,8 +166,20 @@
       "capability_id": "GL-008",
       "capability_name": "通知已读管理",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-API-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -125,8 +193,20 @@
       "capability_id": "GL-009",
       "capability_name": "通知异常恢复",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-PDW-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-PDW-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -140,7 +220,7 @@
       "capability_id": "GL-013",
       "capability_name": "个人等级与申请",
       "current_v173_capability_id_mentions": 7,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -155,7 +235,7 @@
       "capability_id": "GL-016",
       "capability_name": "全局回退与返回锚点",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
@@ -170,8 +250,20 @@
       "capability_id": "GL-017",
       "capability_name": "统一消息与操作反馈",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY_PLUS_OTHER_REFS",
       "historical_v142_relation_basis": "",
@@ -185,8 +277,20 @@
       "capability_id": "GL-018",
       "capability_name": "无障碍与交互可达",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-PDW-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-PDW-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -200,8 +304,25 @@
       "capability_id": "GL-002",
       "capability_name": "六工作面全局导航",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-API-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -215,7 +336,7 @@
       "capability_id": "GL-005",
       "capability_name": "全局搜索入口",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -230,8 +351,25 @@
       "capability_id": "GL-010",
       "capability_name": "账户入口与身份摘要",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-API-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -245,8 +383,25 @@
       "capability_id": "GL-011",
       "capability_name": "注册与登录入口",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-API-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY",
       "historical_v142_relation_basis": "",
@@ -260,8 +415,25 @@
       "capability_id": "GL-012",
       "capability_name": "账户退出",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-API-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -275,7 +447,7 @@
       "capability_id": "GL-014",
       "capability_name": "身份与角色上下文",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -290,8 +462,25 @@
       "capability_id": "GL-015",
       "capability_name": "授权状态可见",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-API-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -305,8 +494,15 @@
       "capability_id": "HOM-003",
       "capability_name": "多主题内容发现",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -320,7 +516,7 @@
       "capability_id": "HOM-004",
       "capability_name": "主题/作品卡片浏览",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
@@ -335,8 +531,15 @@
       "capability_id": "HOM-005",
       "capability_name": "多视图浏览",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -350,7 +553,7 @@
       "capability_id": "HOM-006",
       "capability_name": "多尺度内容组织",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -365,8 +568,15 @@
       "capability_id": "HOM-009",
       "capability_name": "当下生活切入",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -380,7 +590,7 @@
       "capability_id": "HOM-011",
       "capability_name": "EXP探索入口",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
@@ -395,8 +605,15 @@
       "capability_id": "HOM-016",
       "capability_name": "HOME内容稀疏状态",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-PDW-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-PDW-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -410,7 +627,7 @@
       "capability_id": "HOM-001",
       "capability_name": "产品价值表达",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -425,7 +642,7 @@
       "capability_id": "HOM-002",
       "capability_name": "策展式知识世界入口",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -440,8 +657,15 @@
       "capability_id": "HOM-007",
       "capability_name": "推荐内容发现",
       "current_v173_capability_id_mentions": 2,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY_PLUS_OTHER_REFS",
       "historical_v142_relation_basis": "",
@@ -455,8 +679,15 @@
       "capability_id": "HOM-008",
       "capability_name": "附近线索发现",
       "current_v173_capability_id_mentions": 2,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -470,8 +701,15 @@
       "capability_id": "HOM-010",
       "capability_name": "公开作品发现",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -485,8 +723,15 @@
       "capability_id": "HOM-012",
       "capability_name": "WATCH观看入口",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -500,8 +745,15 @@
       "capability_id": "HOM-013",
       "capability_name": "Studio创作入口",
       "current_v173_capability_id_mentions": 5,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -515,7 +767,7 @@
       "capability_id": "HOM-014",
       "capability_name": "HOME与EXP情境交接",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
@@ -530,8 +782,15 @@
       "capability_id": "HOM-015",
       "capability_name": "HOME与WATCH情境交接",
       "current_v173_capability_id_mentions": 4,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -545,7 +804,7 @@
       "capability_id": "EXP-001",
       "capability_name": "多入口自主探索",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -560,7 +819,7 @@
       "capability_id": "EXP-002",
       "capability_name": "自然语言追问",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -575,7 +834,7 @@
       "capability_id": "EXP-003",
       "capability_name": "情境识别",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -590,7 +849,7 @@
       "capability_id": "EXP-004",
       "capability_name": "墨痕叙事引导",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -605,7 +864,7 @@
       "capability_id": "EXP-015",
       "capability_name": "证据面板状态控制",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -620,7 +879,7 @@
       "capability_id": "EXP-016",
       "capability_name": "叙事面板状态控制",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -635,8 +894,15 @@
       "capability_id": "EXP-017",
       "capability_name": "双组件独立布局",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-HOST-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-HOST-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "X-02",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "X-02 covers Trail/Branch/Transition/Checkpoint and session recovery; this capability is dual-component independent layout, with B3-CL-HOST-001 defining host/layout behavior. No direct Mapping ID in the 40-ID set is proven for this capability; X-02 is only a broad EXP context reference, not a direct edge. Retain no verified Mapping edge.",
@@ -650,7 +916,7 @@
       "capability_id": "EXP-018",
       "capability_name": "视觉舞台优先",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -665,8 +931,15 @@
       "capability_id": "EXP-019",
       "capability_name": "用户布局偏好保持",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-HOST-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-HOST-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -680,7 +953,7 @@
       "capability_id": "EXP-020",
       "capability_name": "探索轨迹",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -695,7 +968,7 @@
       "capability_id": "EXP-021",
       "capability_name": "返回起点与上一步",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -710,7 +983,7 @@
       "capability_id": "EXP-022",
       "capability_name": "分支探索",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -725,7 +998,7 @@
       "capability_id": "EXP-023",
       "capability_name": "发现记录",
       "current_v173_capability_id_mentions": 4,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -740,7 +1013,7 @@
       "capability_id": "EXP-024",
       "capability_name": "以对象继续探索",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -755,7 +1028,7 @@
       "capability_id": "EXP-025",
       "capability_name": "EXP与Studio交接",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -770,7 +1043,7 @@
       "capability_id": "EXP-028",
       "capability_name": "证据不足的诚实表达",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -785,7 +1058,7 @@
       "capability_id": "EXP-029",
       "capability_name": "空间不确定性表达",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -800,7 +1073,7 @@
       "capability_id": "EXP-030",
       "capability_name": "关系不确定性表达",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "X-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -815,7 +1088,7 @@
       "capability_id": "EXP-032",
       "capability_name": "EXP会话恢复",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "X-02",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -830,7 +1103,7 @@
       "capability_id": "EXP-012",
       "capability_name": "典籍与原件线索",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -845,7 +1118,7 @@
       "capability_id": "EXP-014",
       "capability_name": "证据面板按需查看",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -860,7 +1133,7 @@
       "capability_id": "EXP-031",
       "capability_name": "资料或资格失效降级",
       "current_v173_capability_id_mentions": 4,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "X-01; X-02; H-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -875,7 +1148,7 @@
       "capability_id": "EXP-005",
       "capability_name": "视觉舞台呈现",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -890,8 +1163,15 @@
       "capability_id": "EXP-006",
       "capability_name": "时空连续表达",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-API-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -905,7 +1185,7 @@
       "capability_id": "EXP-007",
       "capability_name": "地图与空间线索",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
@@ -920,7 +1200,7 @@
       "capability_id": "EXP-008",
       "capability_name": "历史地图与原图叙事",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -935,7 +1215,7 @@
       "capability_id": "EXP-009",
       "capability_name": "时间线与年代表达",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -950,7 +1230,7 @@
       "capability_id": "EXP-010",
       "capability_name": "人物/事件/地点关系探索",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
@@ -965,7 +1245,7 @@
       "capability_id": "EXP-011",
       "capability_name": "对照与比较",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -980,7 +1260,7 @@
       "capability_id": "EXP-013",
       "capability_name": "发现与解释呈现",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -995,7 +1275,7 @@
       "capability_id": "EXP-026",
       "capability_name": "EXP与WATCH交接",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1010,7 +1290,7 @@
       "capability_id": "EXP-027",
       "capability_name": "跨面返回锚点",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1025,7 +1305,7 @@
       "capability_id": "DLG-001",
       "capability_name": "D00来源接收",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1040,7 +1320,7 @@
       "capability_id": "DLG-002",
       "capability_name": "D01载体读取",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1055,7 +1335,7 @@
       "capability_id": "DLG-003",
       "capability_name": "D02材料理解",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1070,8 +1350,20 @@
       "capability_id": "DLG-007",
       "capability_name": "阶段责任与交接",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001",
+        "B3-CL-HOST-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-HOST-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "",
@@ -1085,7 +1377,7 @@
       "capability_id": "DLG-008",
       "capability_name": "失败回到责任阶段",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03; M5-01; M5-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1100,7 +1392,7 @@
       "capability_id": "DLG-009",
       "capability_name": "生产候选与正式成果分离",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "M5-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1115,7 +1407,7 @@
       "capability_id": "DLG-004",
       "capability_name": "D03历史世界建构",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1130,7 +1422,7 @@
       "capability_id": "DLG-005",
       "capability_name": "D04人文发现",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1145,8 +1437,15 @@
       "capability_id": "DLG-006",
       "capability_name": "D05可信发布",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "C-04; M5-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "",
@@ -1160,7 +1459,7 @@
       "capability_id": "KNO-008",
       "capability_name": "L7参与记录",
       "current_v173_capability_id_mentions": 20,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1175,7 +1474,7 @@
       "capability_id": "KNO-009",
       "capability_name": "L8活态文化新痕迹",
       "current_v173_capability_id_mentions": 6,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1190,7 +1489,7 @@
       "capability_id": "KNO-012",
       "capability_name": "证据与反证并存",
       "current_v173_capability_id_mentions": 8,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1205,7 +1504,7 @@
       "capability_id": "KNO-013",
       "capability_name": "认识状态管理",
       "current_v173_capability_id_mentions": 11,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1220,7 +1519,7 @@
       "capability_id": "KNO-014",
       "capability_name": "文化实体管理",
       "current_v173_capability_id_mentions": 15,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1235,7 +1534,7 @@
       "capability_id": "KNO-015",
       "capability_name": "事件与变化管理",
       "current_v173_capability_id_mentions": 10,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1250,7 +1549,7 @@
       "capability_id": "KNO-016",
       "capability_name": "关系主张管理",
       "current_v173_capability_id_mentions": 5,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1265,7 +1564,7 @@
       "capability_id": "KNO-017",
       "capability_name": "时间主张管理",
       "current_v173_capability_id_mentions": 5,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1280,7 +1579,7 @@
       "capability_id": "KNO-018",
       "capability_name": "空间主张管理",
       "current_v173_capability_id_mentions": 6,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1295,7 +1594,7 @@
       "capability_id": "KNO-020",
       "capability_name": "版本化资产身份",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "M5-01; S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1310,8 +1609,20 @@
       "capability_id": "KNO-026",
       "capability_name": "研究读取与公开消费分离",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -1325,7 +1636,7 @@
       "capability_id": "KNO-001",
       "capability_name": "L0来源与原始资产",
       "current_v173_capability_id_mentions": 18,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1340,7 +1651,7 @@
       "capability_id": "KNO-002",
       "capability_name": "L1载体技术读取",
       "current_v173_capability_id_mentions": 8,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1355,7 +1666,7 @@
       "capability_id": "KNO-003",
       "capability_name": "L2材料理解与证据观察",
       "current_v173_capability_id_mentions": 8,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1370,7 +1681,7 @@
       "capability_id": "KNO-006",
       "capability_name": "L5可信发布分面",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "M5-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1385,7 +1696,7 @@
       "capability_id": "KNO-007",
       "capability_name": "L6运行体验记录",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "M5-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1400,8 +1711,20 @@
       "capability_id": "KNO-010",
       "capability_name": "历史事实与体验分离",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -1415,7 +1738,7 @@
       "capability_id": "KNO-011",
       "capability_name": "来源可回溯",
       "current_v173_capability_id_mentions": 16,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1430,7 +1753,7 @@
       "capability_id": "KNO-021",
       "capability_name": "依赖关系追踪",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "M5-01; S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1445,7 +1768,7 @@
       "capability_id": "KNO-022",
       "capability_name": "精准失效与撤权",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "M5-01; S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1460,8 +1783,15 @@
       "capability_id": "KNO-024",
       "capability_name": "六类L5消费表达",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -1475,7 +1805,7 @@
       "capability_id": "KNO-025",
       "capability_name": "双消费者用途区分",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "M5-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1490,8 +1820,20 @@
       "capability_id": "KNO-004",
       "capability_name": "L3历史世界建构",
       "current_v173_capability_id_mentions": 8,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-REG-001",
+        "B3-CL-AGENT-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-REG-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-AGENT-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "",
@@ -1505,8 +1847,20 @@
       "capability_id": "KNO-005",
       "capability_name": "L4人文发现与解释",
       "current_v173_capability_id_mentions": 4,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-AGENT-001",
+        "B3-CL-REG-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-AGENT-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-REG-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "",
@@ -1520,7 +1874,7 @@
       "capability_id": "KNO-019",
       "capability_name": "视觉材料身份管理",
       "current_v173_capability_id_mentions": 5,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1535,7 +1889,7 @@
       "capability_id": "KNO-023",
       "capability_name": "局部重算",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1550,7 +1904,7 @@
       "capability_id": "WAT-002",
       "capability_name": "作品分类发现",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1565,7 +1919,7 @@
       "capability_id": "WAT-007",
       "capability_name": "章节与片段导航",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1580,7 +1934,7 @@
       "capability_id": "WAT-008",
       "capability_name": "节目时码与历史时间区分",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY",
@@ -1595,7 +1949,7 @@
       "capability_id": "WAT-009",
       "capability_name": "章节目录",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1610,8 +1964,15 @@
       "capability_id": "WAT-012",
       "capability_name": "作品与EXP连接",
       "current_v173_capability_id_mentions": 4,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -1625,7 +1986,7 @@
       "capability_id": "WAT-013",
       "capability_name": "带版本起源锚点",
       "current_v173_capability_id_mentions": 3,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
@@ -1640,8 +2001,15 @@
       "capability_id": "WAT-018",
       "capability_name": "进入Personal Space",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY_PLUS_OTHER_REFS",
       "historical_v142_relation_basis": "",
@@ -1655,7 +2023,7 @@
       "capability_id": "WAT-019",
       "capability_name": "结束本次体验",
       "current_v173_capability_id_mentions": 2,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY",
@@ -1670,7 +2038,7 @@
       "capability_id": "WAT-001",
       "capability_name": "作品世界浏览",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "W-01; C-04; M5-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1685,7 +2053,7 @@
       "capability_id": "WAT-004",
       "capability_name": "正式作品进入",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "W-01; C-04; M5-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1700,7 +2068,7 @@
       "capability_id": "WAT-017",
       "capability_name": "保存当前位置",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "W-02",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1715,7 +2083,7 @@
       "capability_id": "WAT-021",
       "capability_name": "公开作品撤权处理",
       "current_v173_capability_id_mentions": 3,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1730,7 +2098,7 @@
       "capability_id": "WAT-003",
       "capability_name": "作品详情",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY_PLUS_OTHER_REFS",
@@ -1745,7 +2113,7 @@
       "capability_id": "WAT-005",
       "capability_name": "沉浸式作品阅读/播放",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "W-01; C-04; M5-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1760,7 +2128,7 @@
       "capability_id": "WAT-006",
       "capability_name": "播放控制",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1775,7 +2143,7 @@
       "capability_id": "WAT-010",
       "capability_name": "阅读进度",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1790,7 +2158,7 @@
       "capability_id": "WAT-011",
       "capability_name": "作品依据查看",
       "current_v173_capability_id_mentions": 3,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "W-01; C-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -1805,8 +2173,20 @@
       "capability_id": "WAT-014",
       "capability_name": "收藏作品",
       "current_v173_capability_id_mentions": 3,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -1820,8 +2200,20 @@
       "capability_id": "WAT-015",
       "capability_name": "稍后继续",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -1835,8 +2227,20 @@
       "capability_id": "WAT-016",
       "capability_name": "个人札记",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -1850,8 +2254,20 @@
       "capability_id": "WAT-020",
       "capability_name": "媒体缺失与权利降级",
       "current_v173_capability_id_mentions": 3,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "W-04 is the direct edge: B3 V1.42 W-04 defines private media proxy and per-request rights checks. WAT-020's capability-level design coverage explicitly references B3 §11.8.4/§11.8.7 private media proxy, per-request rights revalidation and fail-closed behavior; its scope is media missing and rights degradation. This is a direct capability contract, not a generic WATCH dependency. Add direct edge W-04→WAT-020.",
@@ -1865,8 +2281,15 @@
       "capability_id": "PER-004",
       "capability_name": "兴趣脉络",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -1880,8 +2303,15 @@
       "capability_id": "PER-005",
       "capability_name": "兴趣主题整理",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -1895,8 +2325,15 @@
       "capability_id": "PER-006",
       "capability_name": "候选兴趣联系",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -1910,8 +2347,15 @@
       "capability_id": "PER-007",
       "capability_name": "确认加入兴趣",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -1925,7 +2369,7 @@
       "capability_id": "PER-009",
       "capability_name": "恢复EXP体验",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1940,7 +2384,7 @@
       "capability_id": "PER-012",
       "capability_name": "我的旅程",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
@@ -1955,7 +2399,7 @@
       "capability_id": "PER-013",
       "capability_name": "旅程阶段与Checkpoint",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1970,7 +2414,7 @@
       "capability_id": "PER-014",
       "capability_name": "旅程分叉",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -1985,7 +2429,7 @@
       "capability_id": "PER-015",
       "capability_name": "旅程暂停与恢复",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2000,7 +2444,7 @@
       "capability_id": "PER-016",
       "capability_name": "旅程归档",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2015,8 +2459,15 @@
       "capability_id": "PER-022",
       "capability_name": "个人数据导出",
       "current_v173_capability_id_mentions": 3,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2030,7 +2481,7 @@
       "capability_id": "PER-025",
       "capability_name": "跨面体验恢复",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2045,8 +2496,15 @@
       "capability_id": "PER-001",
       "capability_name": "个人空间入口",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2060,8 +2518,15 @@
       "capability_id": "PER-002",
       "capability_name": "个人空间访问门",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "P-02 is the direct edge: B3 V1.42 §6.1 P-02 defines PersonalDataGrant as the sole personal-data authorization source, with Owner scope, RLS, revalidation and revocation. PER-002's capability-level design basis explicitly defines PersonalDataGrant identity/authorization object, state machine, revalidation and revocation boundary. This is a direct capability contract, not an adjacent dependency. Add direct edge P-02→PER-002.",
@@ -2075,8 +2540,15 @@
       "capability_id": "PER-003",
       "capability_name": "个人概览",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -2090,7 +2562,7 @@
       "capability_id": "PER-017",
       "capability_name": "个人札记列表",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2105,8 +2577,15 @@
       "capability_id": "PER-021",
       "capability_name": "个人资料与控制",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2120,8 +2599,15 @@
       "capability_id": "PER-023",
       "capability_name": "个人数据删除/关系清理",
       "current_v173_capability_id_mentions": 3,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2135,8 +2621,15 @@
       "capability_id": "PER-024",
       "capability_name": "个人隐私边界",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2150,8 +2643,15 @@
       "capability_id": "PER-008",
       "capability_name": "继续体验总览",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2165,8 +2665,15 @@
       "capability_id": "PER-010",
       "capability_name": "恢复WATCH体验",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2180,8 +2687,15 @@
       "capability_id": "PER-011",
       "capability_name": "恢复Studio相关体验",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2195,8 +2709,15 @@
       "capability_id": "PER-018",
       "capability_name": "新建与编辑札记",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2210,7 +2731,7 @@
       "capability_id": "PER-019",
       "capability_name": "札记关联",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2225,7 +2746,7 @@
       "capability_id": "PER-020",
       "capability_name": "札记依据查看",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2240,8 +2761,20 @@
       "capability_id": "STD-003",
       "capability_name": "五阶段旅程导航",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2255,8 +2788,20 @@
       "capability_id": "STD-004",
       "capability_name": "单一中心视觉舞台",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2270,8 +2815,15 @@
       "capability_id": "STD-008",
       "capability_name": "项目暂停/继续/停止",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2285,8 +2837,20 @@
       "capability_id": "STD-I01",
       "capability_name": "当前认识总览",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2300,8 +2864,15 @@
       "capability_id": "STD-I02",
       "capability_name": "历史事实与解释区分",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2315,8 +2886,15 @@
       "capability_id": "STD-I03",
       "capability_name": "关系与变化梳理",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2330,8 +2908,15 @@
       "capability_id": "STD-I04",
       "capability_name": "时空演变分析",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2345,8 +2930,15 @@
       "capability_id": "STD-I05",
       "capability_name": "多种解释比较",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2360,8 +2952,15 @@
       "capability_id": "STD-I06",
       "capability_name": "五母题认知线索",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2375,8 +2974,15 @@
       "capability_id": "STD-I07",
       "capability_name": "当下生活联系",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2390,8 +2996,15 @@
       "capability_id": "STD-I08",
       "capability_name": "未决问题与不确定性",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2405,8 +3018,15 @@
       "capability_id": "STD-I10",
       "capability_name": "认识成果与证据回查",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2420,8 +3040,15 @@
       "capability_id": "STD-C02",
       "capability_name": "导演方案比较",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2435,8 +3062,15 @@
       "capability_id": "STD-C03",
       "capability_name": "H2导演判断",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2450,8 +3084,15 @@
       "capability_id": "STD-C05",
       "capability_name": "视觉叙事舞台",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2465,7 +3106,7 @@
       "capability_id": "STD-C08",
       "capability_name": "局部定向修改",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2480,7 +3121,7 @@
       "capability_id": "STD-C10",
       "capability_name": "修改方案采纳或拒绝",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2495,7 +3136,7 @@
       "capability_id": "STD-C12",
       "capability_name": "版本比较",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2510,7 +3151,7 @@
       "capability_id": "STD-C14",
       "capability_name": "作品与研究资产分离",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2525,8 +3166,15 @@
       "capability_id": "STD-D02",
       "capability_name": "阻断原因说明",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-PDW-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-PDW-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2540,7 +3188,7 @@
       "capability_id": "STD-D03",
       "capability_name": "交付版本选择",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2555,7 +3203,7 @@
       "capability_id": "STD-D05",
       "capability_name": "返工与补改",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2570,8 +3218,15 @@
       "capability_id": "STD-R05",
       "capability_name": "内外Agent协作",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2585,7 +3240,7 @@
       "capability_id": "STD-C01",
       "capability_name": "导演方案生成",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03; S-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -2600,8 +3255,15 @@
       "capability_id": "STD-C04",
       "capability_name": "H3联合节拍",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2615,8 +3277,15 @@
       "capability_id": "STD-C07",
       "capability_name": "作品结构编辑",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "",
@@ -2630,7 +3299,7 @@
       "capability_id": "STD-C11",
       "capability_name": "版本保存",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -2645,8 +3314,15 @@
       "capability_id": "STD-D01",
       "capability_name": "交付预检",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "",
@@ -2660,7 +3336,7 @@
       "capability_id": "STD-D04",
       "capability_name": "受控提交",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03; S-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -2675,8 +3351,15 @@
       "capability_id": "STD-D06",
       "capability_name": "交付结果回执",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "A-03; C-04; M5-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "",
@@ -2690,8 +3373,15 @@
       "capability_id": "STD-D07",
       "capability_name": "发布状态与作品状态区分",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "C-04; M5-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "",
@@ -2705,8 +3395,20 @@
       "capability_id": "STD-001",
       "capability_name": "创作项目入口",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2720,8 +3422,20 @@
       "capability_id": "STD-002",
       "capability_name": "项目上下文保持",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2735,7 +3449,7 @@
       "capability_id": "STD-005",
       "capability_name": "项目资料抽屉",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -2750,8 +3464,25 @@
       "capability_id": "STD-006",
       "capability_name": "唯一全局墨痕对话",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2765,8 +3496,15 @@
       "capability_id": "STD-007",
       "capability_name": "研究进展与状态",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "S-04 is the direct edge for ResearchSnapshot/WorkRevision and research progress state. S-01 defines U0-U4 stage presentation and dual-component layout; it is a UI/flow dependency, not a direct edge for research progress/status. Keep S-01 contextual, not a Mapping edge.",
@@ -2780,8 +3518,15 @@
       "capability_id": "STD-009",
       "capability_name": "研究与作品双输出",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "S-04/C-04 are direct edges for research/works dual output and cross-workface handoff. S-01 defines U0-U4 stage presentation and dual-component layout; it is not a direct edge for the dual-output capability. Keep S-01 contextual.",
@@ -2795,7 +3540,7 @@
       "capability_id": "STD-010",
       "capability_name": "项目跨工作面交接",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY_PLUS_OTHER_REFS",
@@ -2810,8 +3555,20 @@
       "capability_id": "STD-B01",
       "capability_name": "结构化委托",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2825,8 +3582,20 @@
       "capability_id": "STD-B02",
       "capability_name": "委托澄清",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2840,8 +3609,20 @@
       "capability_id": "STD-B03",
       "capability_name": "来源与材料指定",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2855,8 +3636,20 @@
       "capability_id": "STD-B04",
       "capability_name": "成本与范围约束",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2870,8 +3663,20 @@
       "capability_id": "STD-B05",
       "capability_name": "委托保存与修订",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2885,8 +3690,20 @@
       "capability_id": "STD-B06",
       "capability_name": "委托确认与启动",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2900,8 +3717,20 @@
       "capability_id": "STD-R01",
       "capability_name": "既有知识检索",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2915,8 +3744,20 @@
       "capability_id": "STD-R02",
       "capability_name": "项目授权研究读取",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2930,8 +3771,20 @@
       "capability_id": "STD-R03",
       "capability_name": "外部来源发现",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2945,8 +3798,20 @@
       "capability_id": "STD-R04",
       "capability_name": "研究计划与任务拆解",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2960,8 +3825,20 @@
       "capability_id": "STD-R06",
       "capability_name": "研究任务状态管理",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2975,8 +3852,20 @@
       "capability_id": "STD-R07",
       "capability_name": "来源资料登记",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -2990,8 +3879,20 @@
       "capability_id": "STD-R08",
       "capability_name": "原件与读取定位",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3005,8 +3906,20 @@
       "capability_id": "STD-R09",
       "capability_name": "证据追溯",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3020,8 +3933,20 @@
       "capability_id": "STD-R10",
       "capability_name": "研究观察与笔记",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3035,8 +3960,20 @@
       "capability_id": "STD-R11",
       "capability_name": "证据与反证对照",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3050,8 +3987,20 @@
       "capability_id": "STD-R12",
       "capability_name": "研究资产分类查看",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3065,8 +4014,20 @@
       "capability_id": "STD-R13",
       "capability_name": "研究资料与权利查看",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3080,8 +4041,20 @@
       "capability_id": "STD-R14",
       "capability_name": "研究缺口识别",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3095,8 +4068,25 @@
       "capability_id": "STD-I09",
       "capability_name": "认识方向选择",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3110,7 +4100,7 @@
       "capability_id": "STD-C06",
       "capability_name": "素材选择与权利约束",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3125,8 +4115,20 @@
       "capability_id": "STD-C09",
       "capability_name": "修改差异呈现",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3140,8 +4142,20 @@
       "capability_id": "STD-C13",
       "capability_name": "历史版本恢复",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3155,8 +4169,20 @@
       "capability_id": "STD-D08",
       "capability_name": "交付后继续研究",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3170,8 +4196,20 @@
       "capability_id": "STD-R15",
       "capability_name": "研究暂停、继续和补证",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3185,8 +4223,20 @@
       "capability_id": "STD-R16",
       "capability_name": "研究成果保存",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3200,7 +4250,7 @@
       "capability_id": "ADM-007",
       "capability_name": "作品版本比较",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3215,7 +4265,7 @@
       "capability_id": "ADM-013",
       "capability_name": "知识资产检索",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3230,7 +4280,7 @@
       "capability_id": "ADM-014",
       "capability_name": "知识来源追溯",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3245,7 +4295,7 @@
       "capability_id": "ADM-015",
       "capability_name": "知识关系查看",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3260,7 +4310,7 @@
       "capability_id": "ADM-016",
       "capability_name": "权利与用途矩阵",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3275,7 +4325,7 @@
       "capability_id": "ADM-017",
       "capability_name": "失效与依赖影响查看",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3290,8 +4340,15 @@
       "capability_id": "ADM-019",
       "capability_name": "用户详情",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3305,8 +4362,15 @@
       "capability_id": "ADM-020",
       "capability_name": "等级申请处理",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3320,7 +4384,7 @@
       "capability_id": "ADM-024",
       "capability_name": "质量问题追踪",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3335,7 +4399,7 @@
       "capability_id": "ADM-025",
       "capability_name": "治理记录",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3350,7 +4414,7 @@
       "capability_id": "ADM-027",
       "capability_name": "异常诊断与恢复",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3365,7 +4429,7 @@
       "capability_id": "ADM-028",
       "capability_name": "治理动作确认",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3380,7 +4444,7 @@
       "capability_id": "ADM-004",
       "capability_name": "作品治理入口",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "A-01; A-04; C-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3395,7 +4459,7 @@
       "capability_id": "ADM-005",
       "capability_name": "作品列表",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3410,7 +4474,7 @@
       "capability_id": "ADM-006",
       "capability_name": "作品审核",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "A-03; C-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3425,7 +4489,7 @@
       "capability_id": "ADM-008",
       "capability_name": "发布与撤回控制",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "A-03; C-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3440,7 +4504,7 @@
       "capability_id": "ADM-009",
       "capability_name": "公开目录管理",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3455,7 +4519,7 @@
       "capability_id": "ADM-011",
       "capability_name": "知识资产列表",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3470,7 +4534,7 @@
       "capability_id": "ADM-012",
       "capability_name": "知识资产详情",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "A-02; C-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3485,7 +4549,7 @@
       "capability_id": "ADM-018",
       "capability_name": "用户与权限治理",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3500,7 +4564,7 @@
       "capability_id": "ADM-021",
       "capability_name": "角色与授权管理",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3515,7 +4579,7 @@
       "capability_id": "ADM-026",
       "capability_name": "平台运行观察",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3530,7 +4594,7 @@
       "capability_id": "ADM-029",
       "capability_name": "四类治理队列分流",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3545,7 +4609,7 @@
       "capability_id": "ADM-030",
       "capability_name": "单人Owner多角色隔离",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3560,7 +4624,7 @@
       "capability_id": "ADM-031",
       "capability_name": "运营审核与知识Gate分离",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "A-03; C-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -3575,8 +4639,15 @@
       "capability_id": "ADM-001",
       "capability_name": "治理总览",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3590,8 +4661,15 @@
       "capability_id": "ADM-002",
       "capability_name": "待治理工作队列",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3605,8 +4683,15 @@
       "capability_id": "ADM-003",
       "capability_name": "任务治理与迁移轨迹",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3620,8 +4705,15 @@
       "capability_id": "ADM-010",
       "capability_name": "知识资产治理入口",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3635,8 +4727,15 @@
       "capability_id": "ADM-022",
       "capability_name": "Owner决策事项",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3650,8 +4749,15 @@
       "capability_id": "ADM-023",
       "capability_name": "质控与治理规则",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3665,8 +4771,15 @@
       "capability_id": "ADM-032",
       "capability_name": "风险阻断与复核入口",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3680,8 +4793,20 @@
       "capability_id": "MOH-001",
       "capability_name": "全局在场",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-HOST-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-HOST-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -3695,8 +4820,15 @@
       "capability_id": "MOH-003",
       "capability_name": "对话面板形态控制",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -3710,8 +4842,15 @@
       "capability_id": "MOH-004",
       "capability_name": "面板尺寸调整",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -3725,8 +4864,15 @@
       "capability_id": "MOH-005",
       "capability_name": "静音与提示偏好",
       "current_v173_capability_id_mentions": 3,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -3740,8 +4886,20 @@
       "capability_id": "MOH-007",
       "capability_name": "情境摘要",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-ENV-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3755,8 +4913,20 @@
       "capability_id": "MOH-002",
       "capability_name": "全局对话面板",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-ENV-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3770,8 +4940,20 @@
       "capability_id": "MOH-006",
       "capability_name": "情境感知",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-ENV-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -3785,8 +4967,25 @@
       "capability_id": "MOH-008",
       "capability_name": "工作面Adapter",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-HOST-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-HOST-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -3800,7 +4999,7 @@
       "capability_id": "MOH-009",
       "capability_name": "焦点对象识别",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3815,8 +5014,20 @@
       "capability_id": "MOH-010",
       "capability_name": "用户意图理解",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-API-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3830,8 +5041,20 @@
       "capability_id": "MOH-011",
       "capability_name": "建议与用户确认",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-ENV-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3845,8 +5068,15 @@
       "capability_id": "MOH-012",
       "capability_name": "受授权动作执行",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3860,7 +5090,7 @@
       "capability_id": "MOH-013",
       "capability_name": "跨面上下文交接",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3875,8 +5105,15 @@
       "capability_id": "MOH-014",
       "capability_name": "上下文恢复",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3890,8 +5127,25 @@
       "capability_id": "MOH-015",
       "capability_name": "用户信号与Agent信号",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-HOST-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ENV-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-HOST-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3905,8 +5159,25 @@
       "capability_id": "MOH-017",
       "capability_name": "对话历史连续性",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-HOST-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ENV-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-HOST-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3920,8 +5191,25 @@
       "capability_id": "MOH-019",
       "capability_name": "Host与工作面状态协调",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-HOST-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ENV-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-HOST-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -3935,8 +5223,30 @@
       "capability_id": "MOH-016",
       "capability_name": "自动提示与轻提示",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-ENV-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3950,7 +5260,7 @@
       "capability_id": "MOH-018",
       "capability_name": "失败与不可执行说明",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3965,8 +5275,30 @@
       "capability_id": "MOH-020",
       "capability_name": "用户采纳/忽略建议",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-ENV-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -3980,7 +5312,7 @@
       "capability_id": "GAT-001",
       "capability_name": "G0来源与权利资格",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -3995,7 +5327,7 @@
       "capability_id": "GAT-002",
       "capability_name": "G1读取可靠性资格",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -4010,7 +5342,7 @@
       "capability_id": "GAT-003",
       "capability_name": "G2材料理解资格",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
@@ -4025,8 +5357,15 @@
       "capability_id": "GAT-004",
       "capability_name": "G3历史世界资格",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -4040,8 +5379,15 @@
       "capability_id": "GAT-005",
       "capability_name": "G4人文解释资格",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -4055,8 +5401,15 @@
       "capability_id": "GAT-006",
       "capability_name": "G5公开消费资格",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -4070,8 +5423,15 @@
       "capability_id": "GAT-007",
       "capability_name": "独立Reviewer决策",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -4085,8 +5445,15 @@
       "capability_id": "GAT-008",
       "capability_name": "资格状态管理",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -4100,8 +5467,15 @@
       "capability_id": "GAT-009",
       "capability_name": "用途/对象/修订绑定",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -4115,8 +5489,15 @@
       "capability_id": "GAT-010",
       "capability_name": "资格撤销与下游阻断",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -4130,7 +5511,7 @@
       "capability_id": "AST-002",
       "capability_name": "来源锚点资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4145,7 +5526,7 @@
       "capability_id": "AST-003",
       "capability_name": "阅读笔记资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4160,7 +5541,7 @@
       "capability_id": "AST-004",
       "capability_name": "证据笔记资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4175,7 +5556,7 @@
       "capability_id": "AST-005",
       "capability_name": "时空候选资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4190,7 +5571,7 @@
       "capability_id": "AST-006",
       "capability_name": "关系假设资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4205,7 +5586,7 @@
       "capability_id": "AST-007",
       "capability_name": "人文洞察资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4220,7 +5601,7 @@
       "capability_id": "AST-008",
       "capability_name": "研究集合资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4235,7 +5616,7 @@
       "capability_id": "AST-010",
       "capability_name": "媒体选择资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4250,7 +5631,7 @@
       "capability_id": "AST-012",
       "capability_name": "引用快照资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4265,7 +5646,7 @@
       "capability_id": "AST-009",
       "capability_name": "导演方案资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4280,7 +5661,7 @@
       "capability_id": "AST-011",
       "capability_name": "作品修订资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4295,7 +5676,7 @@
       "capability_id": "AST-015",
       "capability_name": "研究资产与作品修订分离",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "S-03; S-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4310,8 +5691,20 @@
       "capability_id": "AST-001",
       "capability_name": "研究委托资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举research_brief；能力名称“研究委托资产”与kind精确对应。",
@@ -4325,8 +5718,20 @@
       "capability_id": "AST-013",
       "capability_name": "同意反馈资产",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举consented_feedback；与能力名称精确对应。",
@@ -4340,8 +5745,20 @@
       "capability_id": "AST-014",
       "capability_name": "资产版本与复用",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-STUDIO-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-STUDIO-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "B3 V1.42 §3.3 S-03及§11.5.2定义Studio AssetRevision/UseEvent生命周期；studio-asset-repository.mjs L89-L140/L297-L331/L351-L398读写asset_heads、asset_revisions、use_events；对应资产版本与复用能力。",
@@ -4355,8 +5772,15 @@
       "capability_id": "XWK-001",
       "capability_name": "HOME→EXP",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ENV-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "C-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "B3 V1.42 §3.7 C-01 is the explicit HOME→EXP handoff.",
@@ -4370,8 +5794,15 @@
       "capability_id": "XWK-002",
       "capability_name": "HOME→WATCH",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "C-02",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "B3 V1.42 §3.7 C-02 is the explicit HOME→WATCH handoff.",
@@ -4385,7 +5816,7 @@
       "capability_id": "XWK-003",
       "capability_name": "HOME→Studio",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY_PLUS_OTHER_REFS",
@@ -4400,7 +5831,7 @@
       "capability_id": "XWK-004",
       "capability_name": "EXP→Studio",
       "current_v173_capability_id_mentions": 4,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY_PLUS_OTHER_REFS",
@@ -4415,7 +5846,7 @@
       "capability_id": "XWK-005",
       "capability_name": "EXP→WATCH",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "C-03; G-05; W-01",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4430,8 +5861,15 @@
       "capability_id": "XWK-006",
       "capability_name": "Studio→WATCH",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-RUNTIME-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "C-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "B3 V1.42 §3.7 C-04 explicitly defines Studio→Admin→WATCH; it covers the Studio-to-WATCH source-to-consumer chain.",
@@ -4445,7 +5883,7 @@
       "capability_id": "XWK-007",
       "capability_name": "Studio→Personal Space",
       "current_v173_capability_id_mentions": 4,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "C-05",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
@@ -4460,7 +5898,7 @@
       "capability_id": "XWK-010",
       "capability_name": "Personal Space→来源工作面",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "P-03; C-05",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4475,8 +5913,25 @@
       "capability_id": "XWK-012",
       "capability_name": "全局Host跨面接续",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-UX-001",
+        "B3-CL-ENV-001",
+        "B3-CL-HOST-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-UX-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-HOST-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -4490,7 +5945,7 @@
       "capability_id": "XWK-014",
       "capability_name": "跨面权限再判断",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4505,7 +5960,7 @@
       "capability_id": "XWK-015",
       "capability_name": "跨面状态不串用",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "W-03; C-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4520,7 +5975,7 @@
       "capability_id": "XWK-016",
       "capability_name": "单人多角色权限隔离",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4535,7 +5990,7 @@
       "capability_id": "XWK-017",
       "capability_name": "作品发布与知识资格分离",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "W-01; C-04",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4550,8 +6005,15 @@
       "capability_id": "XWK-018",
       "capability_name": "用户数据与知识真源分离",
       "current_v173_capability_id_mentions": 1,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
       "historical_v142_relation_basis": "",
@@ -4565,8 +6027,15 @@
       "capability_id": "XWK-019",
       "capability_name": "失败可解释与可恢复",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-ENV-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-ENV-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "UNVERIFIED_MAPPING_REFERENCE_ONLY",
       "historical_v142_relation_basis": "",
@@ -4580,7 +6049,7 @@
       "capability_id": "XWK-020",
       "capability_name": "统一版本与依赖连续性",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "C-04; S-03",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
@@ -4595,8 +6064,25 @@
       "capability_id": "XWK-008",
       "capability_name": "WATCH→EXP",
       "current_v173_capability_id_mentions": 5,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-API-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "C-03; C-02; C-05",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "C-03 is the direct edge: B3 V1.42 §3.7 C-03 explicitly defines EXP↔WATCH handoff with exact WorkRevision, chapter/timecode, Focus/Source and ReturnAnchor. C-02 is HOME→WATCH and C-05 is WATCH↔Personal; they are separate directional transitions, not additional WATCH→EXP edges. W-01 is the shared Work/PublishedPointer identity dependency used by C-03, not a separate cross-workface edge. No unverified direct edge remains.",
@@ -4610,8 +6096,25 @@
       "capability_id": "XWK-009",
       "capability_name": "WATCH→Personal Space",
       "current_v173_capability_id_mentions": 2,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-API-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "C-05; W-05",
       "historical_v142_relation_status": "VERIFIED_EDGE_PRESENT",
       "historical_v142_relation_basis": "C-05 directly defines WATCH↔Personal. W-05 directly defines the Personal-side user-initiated bookmark, note and continue-experience actions; W-02 defines the source WatchSession/progress contract required for a valid handoff. Together C-05/W-05/W-02 describe the source, target action and progress context of WATCH→Personal Space. The earlier W-05 scope question is resolved by B3 V1.42 §3.6 W-05 and §11.7.1; no unverified direct edge remains. This Mapping confirmation does not change W-02/W-05 HOLD or implementation status.",
@@ -4625,8 +6128,25 @@
       "capability_id": "XWK-011",
       "capability_name": "Admin→业务对象",
       "current_v173_capability_id_mentions": 0,
-      "historical_v142_stable_clause_ids": [],
-      "historical_stable_clause_mentions_in_v173": [],
+      "historical_strategy_stable_clause_ids": [
+        "B3-CL-API-001",
+        "B3-CL-RUNTIME-001",
+        "B3-CL-ACC-001"
+      ],
+      "historical_stable_clause_mentions_in_v173": [
+        {
+          "id": "B3-CL-API-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-RUNTIME-001",
+          "count": 1
+        },
+        {
+          "id": "B3-CL-ACC-001",
+          "count": 1
+        }
+      ],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY_PLUS_OTHER_REFS",
       "historical_v142_relation_basis": "",
@@ -4640,7 +6160,7 @@
       "capability_id": "XWK-013",
       "capability_name": "来源锚点与返回锚点",
       "current_v173_capability_id_mentions": 3,
-      "historical_v142_stable_clause_ids": [],
+      "historical_strategy_stable_clause_ids": [],
       "historical_stable_clause_mentions_in_v173": [],
       "historical_v142_mapping_refs": "",
       "historical_v142_relation_status": "NO_MAPPING_ID_REFERENCE_NO_VERIFIED_EDGE",
