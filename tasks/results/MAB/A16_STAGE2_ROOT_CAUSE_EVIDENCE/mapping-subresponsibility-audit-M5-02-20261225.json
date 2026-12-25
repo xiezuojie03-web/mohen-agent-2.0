@@ -1,0 +1,260 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "mapping": "M5-02",
+  "title": "Agent+Provider双主体协作",
+  "audited_at": "2026-12-25",
+  "source_head": "e3cdb2b5f19b3b81c62854d6b217880ac13fa9fc",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "acceptance": "同一Root真实调用、贡献、费用、幂等、Receipt、Checkpoint恢复和用户控制；R-06/R-13。",
+  "findings": [
+    {
+      "id": "M502-01",
+      "user_behavior": "用户委托后由墨痕Agent真实理解问题并读取本项目合格材料",
+      "design": "Agent承担任务编排/理解/检索/裁决，Provider承担受控外部生成；必须绑定Project/Root/用户约束、资格和真实工具回执",
+      "engineering": "studio-research.ts将runResearch绑定Project/Task/Brief/U0；runResearch调用@ m ohen/agent-runtime understand并用tool-ledger对llm-understand记账；research prerequisites要求Agent consumer context(requested_action=read)与持久Ledger",
+      "result": "PARTIAL"
+    },
+    {
+      "id": "M502-02",
+      "user_behavior": "用户选择local_only时不把用户数据交给外部处理",
+      "design": "Brief显式约束external_processing=allowed/local_only；用户确认约束必须约束后续Agent/Provider调用",
+      "engineering": "Studio将externalProcessing传给runResearch；但research.ts只在StudioResearchContext接口声明该字段，runResearch实际没有读取它；llmUnderstand在packages/agent-runtime/src/llm.ts直接fetch外部/chat/completions。Batch-05真实生产任务c43a9519…的Brief明确external_processing=local_only，StudyAssetReceipt仍记录llm-understand reserved+settled、成本1；该任务预算随后HOLD。该生产样本来自Project b62fa88e…，不是Batch-07 Root 0b287f41…，仅用于证明Agent路径的约束落实问题，不拼接同一Root",
+      "result": "CONFIRMED_ENGINEERING_MISMATCH"
+    },
+    {
+      "id": "M502-03",
+      "user_behavior": "Agent调用失败或超时后不虚报完成、不盲目重试并准确记账",
+      "design": "付费调用必须区分已执行、未执行和结果不确定；不确定状态保留预算并要求对账",
+      "engineering": "tool-ledger.useTool具备reserve→invoke→settle/HOLD；但llmUnderstand内部catch所有错误并返回null，useTool把null当成功输出并写settled固定成本，随后上层才判定PROVIDER_UNDERSTANDING_NOT_VERIFIED；无法区分Provider未响应、已计费但响应失败和正常响应，缺实际usage/provider/model/input/output hash",
+      "result": "PARTIAL_WITH_FINDINGS"
+    },
+    {
+      "id": "M502-04",
+      "user_behavior": "Agent与Provider在同一Project/Root协同生成方向、分镜和面板",
+      "design": "Provider调用必须绑定同一Project/Root/Delegation/ResearchSnapshot，结果精确引用输入证据；Agent与Provider输出不能形成第二事实真源",
+      "engineering": "Batch-07记录Run 7ce6a081…、Project ca12b00c…、RootTask 0b287f41…；DirectorPlan 2ff83246…使用研究快照ce71bc…；H1/H2/H3和四面板均有持久化Receipt，H3读回4章provenanceRefs与输入facts逐项一致。createDirectorPlan代码要求Delegation绑定同一Project和root_task_ref，并保存snapshot hash/source refs。该链证明Provider真实参与同一Root项目的导演协作切片，但没有完成整条Agent/Provider跨面旅程",
+      "result": "PARTIAL_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "M502-05",
+      "user_behavior": "外部Provider调用前核验授权、来源外发权利、动作、预算和模型",
+      "design": "无有效Delegation/用途/来源external_processing/预算/模型价格则不得调用；授权与实际输入绑定",
+      "engineering": "provider-dispatcher检查Delegation未过期、project匹配、allowed_actions、逐来源external_processing显式allowed、USD预算和模型版本价格；一次性句柄绑定action/model/sourceIds/input hash；不确定失败写HOLD且不重试。Batch-06 D02前两次因scope/transfer denied而0 provider calls；Batch-07真实H1/H2/H3调用DeepSeek deepseek-flash，Delegation预算USD1，记录spent USD0.007808",
+      "result": "PARTIAL_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "M502-06",
+      "user_behavior": "用户能够核对真实Provider贡献和费用",
+      "design": "ProviderReceipt应包含真实Provider/Engine、输入输出哈希、usage、价格版本、成本置信度和引用",
+      "engineering": "Batch-07记录DeepSeek/deepseek-flash、H1/H2/H3/Panel receipts、研究快照hash；provider-dispatcher从真实usage按版本价格计算USD并记录input/output hash，costConfidence=ESTIMATED。Repository明确拒绝ACTUAL，实际账单核对属于M4-C03独立流程；Agent llm-understand则只有固定$1工具成本，没有实际usage与Provider元数据",
+      "result": "PARTIAL"
+    },
+    {
+      "id": "M502-07",
+      "user_behavior": "重复提交/重放不重复调用Provider或重复扣费",
+      "design": "Delegation和Provider输入须有幂等身份；完全相同的已接受调用可重放，异内容不得复用同一Attempt",
+      "engineering": "Delegation以project_id+root_task_ref+idempotency_key唯一并比较request_hash；Provider dispatcher通过input_hash查找已接受回执，重放不发新请求；Receipt按delegation_id+attempt_no唯一并比较result_hash。但attemptNo来自当前receipt列表，授权/预算预占/attempt分配没有持久化原子锁，两个并发请求可能同时读到相同余额与attemptNo、各自发起Provider后才在回执写入阶段冲突；本轮未取得并发生产复验",
+      "result": "PARTIAL_WITH_CONCURRENCY_RISK"
+    },
+    {
+      "id": "M502-08",
+      "user_behavior": "长任务可恢复同一Checkpoint，不丢失已完成调用与费用",
+      "design": "Execution state/lease/checkpoint与Provider receipts独立持久化；恢复不得重发已收费调用",
+      "engineering": "studio-execution-repository提供GET/REVOKE/CLAIM/CHECKPOINT；tool-ledger为ResearchTask持久化StudyAssetReceipt和checkpoint；Provider delegation receipts持久化。但本轮未取得同一Root在生产中经历worker claim、checkpoint、故障恢复、继续执行且不重复收费的连续证据",
+      "result": "NOT_END_TO_END_VERIFIED"
+    },
+    {
+      "id": "M502-09",
+      "user_behavior": "用户可以暂停、撤销或停止外部执行并获得真实状态",
+      "design": "用户可执行控制必须有版本、request_id、原因和真实执行状态回执；撤权后未完成调用不得继续",
+      "engineering": "/api/studio/delegations/[id]/controls Route暴露GET和POST revoke；Repository另有claim/checkpoint供worker使用，未见用户可用pause/resume/stop控制面。Batch-20未证明同一Root完整用户控制闭环",
+      "result": "PARTIAL"
+    },
+    {
+      "id": "M502-10",
+      "user_behavior": "Agent与Provider失败时不污染事实、证据和正式作品",
+      "design": "Provider候选必须经校验、回读和用户/专业资格流程，失败/截断/错引用保持HOLD",
+      "engineering": "Batch-07 H3错误抄写provenanceRef时拒绝并保持空selected/beats；修复后用编号别名映射原始facts并逐章精确回读；Panels截断JSON拒绝，修复后成功。未把候选输出自动升格为事实",
+      "result": "PASS_LOCAL_SLICE"
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "E-M502-01",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "severity": "HIGH",
+      "detail": "Agent LLM Understand直连Provider，未经过统一Studio Provider Dispatcher；runResearch接收externalProcessing约束但不读取，Batch-05 production中local_only仍有llm-understand Provider工具结算。需核实并统一授权边界，不能默认所有用户问题可外发。"
+    },
+    {
+      "id": "E-M502-02",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "severity": "HIGH",
+      "detail": "llmUnderstand吞掉Provider异常并返回null，useTool将null作为正常返回settle固定$1；无法准确记录Provider不确定状态、实际模型/usage/费用和输入输出摘要。"
+    },
+    {
+      "id": "E-M502-03",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED_RISK_REQUIRES_CONCURRENCY_REPRO",
+      "severity": "HIGH",
+      "detail": "Provider预算检查与attemptNo分配依赖先读receipt列表，调用前没有持久化原子预占/attempt记录；并发授权可能重复通过预算检查并重复调用，随后在唯一Receipt写入冲突。"
+    },
+    {
+      "id": "E-M502-04",
+      "type": "ENGINEERING",
+      "status": "PARTIAL",
+      "severity": "MEDIUM",
+      "detail": "执行状态仓库具备revoke/claim/checkpoint，但面向用户的Route只开放GET/revoke；缺少同一Root生产暂停/停止/恢复与checkpoint连续验证。"
+    },
+    {
+      "id": "D-M502-01",
+      "type": "DESIGN",
+      "status": "NOT_CONFIRMED",
+      "detail": "需要继续核对B3/MHKA/Studio研究合同对local_only与Agent意图理解外发边界的定义是否明确；当前代码行为与Brief字段语义存在冲突，但本轮未确认施工级设计文件对该Provider调用是否存在遗漏。"
+    }
+  ],
+  "production_evidence": {
+    "batch05_agent_task": {
+      "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+      "task_id": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+      "brief_external_processing": "local_only",
+      "task_status": "HOLD",
+      "budget_spent": 1,
+      "receipts": [
+        "retrieve-local reserved/settled cost 0",
+        "llm-understand reserved/settled cost 1",
+        "retrieve-local reserved/settled cost 0"
+      ],
+      "scope_note": "Different project/root from Batch-07; not combined into same-root chain."
+    },
+    "batch07_provider_chain": {
+      "run_id": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514",
+      "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+      "root_task_id": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+      "delegation_id": "3d5e139d-7209-4f61-bf56-26d9e1fa08f6",
+      "plan_id": "2ff83246-eb3c-4665-b1e8-6f8716a10fca",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "budget_usd": 1,
+      "spent_usd": 0.007808,
+      "receipts": [
+        "c7f7796e-d0e5-4561-a7e5-839661a29e83",
+        "9b1fd864-e0f4-45ab-9dc8-f2fbc4b35cec",
+        "83c44068-8daf-4e0b-8b2a-79917aa3be3b",
+        "46fec584-37d2-47f3-9706-5dd66d9373a7"
+      ],
+      "cost_confidence": "ESTIMATED"
+    }
+  },
+  "responsibility": {
+    "capability_edges": "308能力到M5-02唯一WP施工子责任逐项关系本轮未完成；不能用Batch20 Mapping摘要替代308原始底表。",
+    "work_packages": [
+      "STC-03 M5 Agent/Provider/Delegation/Receipt/Checkpoint",
+      "STC-00 DB/Security",
+      "STC-06仅最终集成回归"
+    ],
+    "dependencies": [
+      "R-06",
+      "R-13",
+      "H-01",
+      "H-02",
+      "H-06",
+      "H-09"
+    ]
+  },
+  "evidence_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "M5-02; §11.5.11.3; §11.8.4; §13.6.1"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+      "blob_sha": "77cfc7d2a583a8273ee30b7c2ca51418106361ab"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_BROWSER_PROD_VERIFY_20261223.json",
+      "blob_sha": "e4ddf42f4a810c2d87a72ea344960e00cfd7f095"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_PROD_READONLY_VERIFY_20261223.json",
+      "blob_sha": "edc6a1ecd886cc403c12651c93caf0a9a7bb29a7"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+      "blob_sha": "f26d0ad4673eb2704212a6412592785500a5238f"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+      "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH20_INTEGRATION_ACCEPTANCE_MATRIX_20261224.json",
+      "blob_sha": "4214b81936fc4208def076e0ce5976c00e6ebeb1"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research.ts",
+      "blob_sha": "10e565c455a2ac57e1da5248909c33bdc7395678"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research-prerequisites.ts",
+      "blob_sha": "81dea908a21b5ba08af6e6fc1983fbc24238ad15"
+    },
+    {
+      "path": "packages/agent-runtime/src/llm.ts",
+      "blob_sha": "a23eca35b3a4372a8f8e2a53ff0babf7f6867441"
+    },
+    {
+      "path": "apps/web/lib/studio/tool-ledger.ts",
+      "blob_sha": "78ad4ea758ef6690de5afe0ae7dce04cb2ab3e05"
+    },
+    {
+      "path": "apps/web/lib/studio/provider-dispatcher.ts",
+      "blob_sha": "55246b5a56ffc2b748ec2c2099d92cf2a4044365"
+    },
+    {
+      "path": "apps/web/lib/studio/dispatch-grant.ts",
+      "blob_sha": "ec28fc3478167cf1e30aa19cf2a5a25032362617"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843"
+    },
+    {
+      "path": "packages/data-access/src/studio-delegation-repository.mjs",
+      "blob_sha": "bfeaf023a66b5cd8fa7a75ed4aaffdef371f4671"
+    },
+    {
+      "path": "packages/data-access/src/studio-execution-repository.mjs",
+      "blob_sha": "44be6b6cc54ad1d2a1b9b353bba934963926f001"
+    },
+    {
+      "path": "apps/web/app/api/studio/director-plans/route.ts",
+      "blob_sha": "45582f76de5b97a16d11161023d1c3ce7a9fcbb5"
+    },
+    {
+      "path": "apps/web/app/api/studio/director-plans/[id]/select/route.ts",
+      "blob_sha": "a3e239b041c51a6e2092355c9b728da6484f4293"
+    },
+    {
+      "path": "apps/web/app/api/studio/director-plans/[id]/panels/route.ts",
+      "blob_sha": "c77fcfeae83002404bc6ca65931867b7aa3984c5"
+    },
+    {
+      "path": "apps/web/app/api/studio/delegations/[id]/controls/route.ts",
+      "blob_sha": "b4802f30fa1a81a1b587718286a971bf922569ad"
+    }
+  ],
+  "limitations": [
+    "Batch-05的local_only Agent任务与Batch-07 Provider Root项目不同，未合并为同一Root成功链。",
+    "Batch-07成本为ESTIMATED，不是Provider账单ACTUAL。",
+    "未取得同一Root的Provider调用并发预算竞争、持久预占、故障恢复和用户revoke/checkpoint生产浏览器复验。",
+    "308能力与唯一WP施工子责任逐项追溯未完成。"
+  ]
+}
