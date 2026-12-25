@@ -1,0 +1,267 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "A-03",
+  "mapping_title": "Owner责任、独立Reviewer与Gate分离",
+  "audited_main_head": "949e3d943b8a2aa4738832bf5cbeb4089fd6bf59",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "section": "§3.5 A-03; §11.6.3; §11.6.7; §13.5",
+    "classification": "HOLD + KEEP; preserve Owner, independent Reviewer, professional Gate and Operator as separate decisions; do not merge roles or statuses."
+  },
+  "mapping_relationship": {
+    "direct_count": 11,
+    "context_or_dependency_count": 10,
+    "direct_capability_ids": [
+      "ADM-007",
+      "ADM-028",
+      "ADM-004",
+      "ADM-006",
+      "ADM-008",
+      "ADM-030",
+      "ADM-031",
+      "ADM-022",
+      "ADM-023",
+      "ADM-032",
+      "GAT-007"
+    ],
+    "context_or_dependency_capability_ids": [
+      "GL-013",
+      "STD-D06",
+      "ADM-020",
+      "ADM-024",
+      "ADM-025",
+      "ADM-029",
+      "ADM-001",
+      "ADM-002",
+      "GAT-008",
+      "XWK-011"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "wp_trace": "A-03 direct capabilities are present in the crosswalk; full 11 capability→WP→exact subresponsibility→current implementation→production receipt tracing remains open."
+  },
+  "user_journey": {
+    "goal": "A Creator submits an exact immutable WorkRevision; a different active Reviewer makes the editorial decision; a separate Operator publishes or withdraws that exact revision; professional Gate Authority independently signs G0-G5. The same person must not satisfy both Reviewer and Operator decisions on the same work, and no role may substitute for another."
+  },
+  "code_facts": [
+    {
+      "path": "apps/web/lib/gate-review.ts",
+      "blob_sha": "01f4afcc9dafdbef3ab59f58851a79c8ba5025e6",
+      "fact": "verifyReviewer checks logged-in user role reviewer. Formal Studio revisions use formalDecide; legacy revisions use control.work_publication_decisions. The module explicitly says publication Reviewer decision is not professional G5."
+    },
+    {
+      "path": "apps/web/app/api/governance/gates/decisions/route.ts",
+      "blob_sha": "7f7a09f3a2d093610a462a9e5bae4df47d821b29",
+      "fact": "POST requires reviewer role, derives reviewer identity from the current session (email or user ID), and then calls signWorkPublication."
+    },
+    {
+      "path": "apps/web/app/api/admin/submissions/[id]/decision/route.ts",
+      "blob_sha": "92990033134d2f11bf3a1c88493a103a41ee890d",
+      "fact": "POST requires operator role and invokes publishWork/rejectWork; formal Studio works use ST-09 formalPublish."
+    },
+    {
+      "path": "apps/web/lib/formal-publication-chain.ts",
+      "blob_sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb",
+      "fact": "formalDecide performs a creator self-review check and invokes publication.decide_editorial. formalPublish invokes publication.publish_exact_revision. The formal path does not compare publisher identity with the saved editorial Reviewer identity."
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66",
+      "fact": "Legacy checkPublishEligibility explicitly compares reviewer and publisher identities and rejects reviewer_is_publisher. Formal Studio works branch directly to formalPublish before the legacy two-key check, so the same-actor Reviewer/Operator guard is bypassed for formal works."
+    },
+    {
+      "path": "supabase/migrations/20261210120000_gate_qualification_content_bound_validity.sql",
+      "blob_sha": "eb874dd18f502c758284c3574a9917f3bcd0e7fa",
+      "fact": "Owner-approved validity semantics remove wall-clock expiry from existing qualifications; current validity is based on exact artifact revision, dependency fingerprints, active reviewer binding, active user and enabled policy."
+    },
+    {
+      "path": "supabase/migrations/20261210160000_gate_long_term_qualification.sql",
+      "blob_sha": "9ca1cd117d082d482149e275c8a4724adffa34ef",
+      "fact": "New Gate signing requires an exact active reviewer binding and now() within its signing window; long-term qualifications remain valid based on content/dependency/identity/policy checks, not calendar expiry."
+    },
+    {
+      "path": "apps/web/app/api/internal/gate-review/route.ts",
+      "blob_sha": "ce2626032433ad0b9def7c1b7e898dba7719da5b",
+      "fact": "This in-deployment machine review route is explicitly Preview-only and returns 404 in Production. It is not the production signing entry point."
+    },
+    {
+      "path": "tests/unit/gate-review-route.test.ts",
+      "blob_sha": "babe79073a7e675bf1df4a443bb0b698c99e0c5c",
+      "fact": "Tests confirm Preview-only gate-review route and HMAC/input fail-closed behavior; they do not establish a production Gate service journey."
+    },
+    {
+      "path": "tests/unit/mab-m5-publication-atomic.test.ts",
+      "blob_sha": "5282e9f7a956ff9c2ae13e9a966c4f58c8c5d6d5",
+      "fact": "Tests cover exact revision, current G5, pointer atomicity, and legacy reviewer revocation race; no test covers formal Reviewer and Operator being the same user."
+    }
+  ],
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "active_user_role_combinations": {
+      "member": 1,
+      "member,creator,operator,reviewer": 2,
+      "member,operator,reviewer": 1,
+      "reviewer": 1
+    },
+    "reviewer_operator_overlap_accounts": 3,
+    "formal_publication": {
+      "editorial_decisions": 11,
+      "decisions_by_result": {
+        "APPROVED": 9,
+        "CHANGES_REQUESTED": 2
+      },
+      "publication_snapshots": 10,
+      "same_reviewer_and_publisher": 7,
+      "same_actor_role_combination": "member,operator,reviewer",
+      "reviewer_identity_unresolved": 3,
+      "legacy_work_publication_decisions": 8,
+      "legacy_decision_rows_by_reviewer": {
+        "machine_reviewer": 7,
+        "uuid_identity": 1
+      }
+    },
+    "gate": {
+      "gate_audits_total": 832,
+      "independent_gate_rows": 121,
+      "legacy_untrusted_rows": 711,
+      "independent_gate_qualification_valid_now": 28,
+      "independent_gate_qualification_not_valid_now": 93,
+      "current_valid_flag_on_independent_rows": 121,
+      "current_qualification_valid_by_gate": {
+        "G0": 5,
+        "G1": 5,
+        "G2": 3,
+        "G3": 3,
+        "G4": 3,
+        "G5": 9
+      },
+      "gate_reviewer_bindings": {
+        "total": 56,
+        "active": 56,
+        "time_valid_for_new_signing_now": 36,
+        "expired_signing_window": 20
+      },
+      "binding_rows_with_missing_database_role": {
+        "db_identity": "mohen_gate_signer_m5_owner",
+        "rows": 13,
+        "time_valid_by_date": 7
+      },
+      "policy_versions": {
+        "G0": "enabled",
+        "G1": "enabled",
+        "G2": "enabled",
+        "G3": "enabled",
+        "G4": "enabled",
+        "G5": "enabled"
+      },
+      "db_role_separation": {
+        "mohen_app_runtime_superuser": false,
+        "bypassrls": false,
+        "member_of_gate_signer": false,
+        "mohen_editorial_operator_superuser": false,
+        "mohen_gate_signer_superuser": false,
+        "mohen_gate_authority_superuser": false
+      },
+      "acl": {
+        "publication_decide_editorial": "postgres,mohen_editorial_operator only; anon/authenticated EXECUTE false",
+        "publication_publish_exact_revision": "postgres,mohen_editorial_operator only; anon/authenticated EXECUTE false",
+        "control_sign_gate_candidate": "mohen_gate_signer/mohen_gate_authority only; anon/authenticated EXECUTE false"
+      }
+    },
+    "owner_review_rows": 0,
+    "interpretation": "The 93 independent_gate rows that fail current_qualification_is_valid are not classified as invalid merely because their audit valid_until is in the past; the Owner-approved content-bound validity policy deliberately removes calendar expiry for existing qualifications. New signing still checks the binding's valid_from/valid_until window."
+  },
+  "live_database_function_facts": {
+    "publication_decide_editorial": [
+      "requires exact submitted frozen revision snapshot",
+      "requires current G5 at decision time",
+      "rejects operator_id equal to creator_id",
+      "stores operator_role='editorial_operator' and operator_id"
+    ],
+    "publication_publish_exact_revision": [
+      "requires exact submitted snapshot and latest APPROVED editorial decision",
+      "rechecks current G5 and display rights",
+      "rejects publisher equal to Creator",
+      "does NOT compare p_operator_id with dec.operator_id, so it does not enforce Reviewer and Publisher being different humans"
+    ],
+    "control_sign_gate_candidate": [
+      "requires DB actor member of mohen_gate_signer and not superuser/bypassrls",
+      "rejects producer signing own candidate",
+      "requires exact active Gate reviewer binding, scope, purpose, consumer, policy and current artifact/dependencies",
+      "uses CAS and writes independent_gate audit"
+    ]
+  },
+  "findings": [
+    {
+      "id": "A03-F01",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "D/E role separation",
+      "finding": "The HTTP layer separates Reviewer and Operator endpoints; Reviewer route checks reviewer role and Operator publication route checks operator role. Gate signing uses separate database roles and ACLs, with app_runtime/editorial_operator not members of Gate signer/authority roles."
+    },
+    {
+      "id": "A03-F02",
+      "status": "CONFIRMED_PRODUCTION_SEPARATION_BREACH",
+      "class": "E formal publication",
+      "finding": "Formal Studio publication path does not enforce Reviewer != Publisher. Legacy checkPublishEligibility has reviewer_is_publisher protection, but formal publishWork branches to formalPublish before that guard. Production shows 3 active accounts hold both operator and reviewer roles; 7 of 10 publication snapshots were published by the same human who made the editorial decision (all seven mapped to the member,operator,reviewer role combination). This is an actual production breach, not merely a theoretical permission overlap."
+    },
+    {
+      "id": "A03-F03",
+      "status": "CONFIRMED_DATABASE_GUARD_GAP",
+      "class": "E formal publication",
+      "finding": "publication.publish_exact_revision checks publisher is not Creator but does not compare p_operator_id with the editorial_decisions.operator_id. A same-user Reviewer/Operator can therefore pass both role-guarded routes and publish their own editorial approval. No current unit test covers this formal two-key separation."
+    },
+    {
+      "id": "A03-F04",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E independent Reviewer",
+      "finding": "Reviewer API requires current session role reviewer; formal DB decision requires exact frozen submission and current G5, and rejects Creator self-review. Publication is a separate Operator route. Formal decision DB function ACL is restricted to mohen_editorial_operator, with anon/authenticated execution denied."
+    },
+    {
+      "id": "A03-F05",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E professional Gate",
+      "finding": "Production has 121 gate_audits labelled independent_gate and 711 legacy_untrusted. The authoritative current_qualification_is_valid function returns true for only 28/121 independent_gate rows; 93 fail current checks. The raw current_valid boolean is true on all 121, so consumers must use the full validity function rather than the flag alone. Current code publication and WATCH paths do call the full function."
+    },
+    {
+      "id": "A03-F06",
+      "status": "CONFIRMED_CONFIGURATION_DRIFT",
+      "class": "E Gate reviewer binding",
+      "finding": "Production has 56 active Gate reviewer bindings; 36 are within their new-signing time window and 20 have passed it. Thirteen binding rows reference db_identity mohen_gate_signer_m5_owner, a database role absent from pg_roles; seven of those rows are time-valid by date but cannot sign because sign_gate_candidate requires a real member of mohen_gate_signer. They must not be counted as usable signers. Existing qualification validity intentionally does not expire on the audit's calendar valid_until; this finding concerns new signing configuration only."
+    },
+    {
+      "id": "A03-F07",
+      "status": "CONFIRMED",
+      "class": "D/E decision semantics",
+      "finding": "The current formal publication path writes editorial_decisions.operator_role='editorial_operator' even though the HTTP actor is verified as reviewer. The operator_id preserves the user identity, but role vocabulary in the durable decision row should be checked against the ReviewerDecision contract; do not treat this field alone as proof of an Operator decision."
+    },
+    {
+      "id": "A03-F08",
+      "status": "CONFIRMED_BOUNDARY",
+      "class": "E Gate runtime",
+      "finding": "The current /api/internal/gate-review route is Preview-only; production independent_gate audit rows exist, but this route cannot be cited as the current production signer. Production signing records and DB signer roles exist; current service runtime/dispatch activation must be established separately."
+    },
+    {
+      "id": "A03-F09",
+      "status": "NOT_VERIFIED",
+      "class": "E5 user journey",
+      "finding": "No fresh current-production browser test in this turn verifies Creator→submission→different Reviewer→separate Operator→publication/withdrawal and Gate Authority decisions, including role overlap rejection and cross-role positive/negative cases."
+    },
+    {
+      "id": "A03-F10",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "V1.73 crosswalk confirms 11 direct capability edges and 10 dependency edges for A-03; full 11 capability→WP→exact subresponsibility→code→production receipt tracing remains open."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS; Mapping not passed.",
+  "restrictions": [
+    "Read-only production SQL and current-main source audit only.",
+    "No Gate signing, Reviewer decision, Owner decision, publish, withdrawal, or production data mutation.",
+    "No role, grant, binding, ACL, RLS, schema, code or deployment changes.",
+    "No A-03 Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
