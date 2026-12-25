@@ -6585,12 +6585,19 @@
     {
       "capability_id": "XWK-007",
       "name": "Studio→Personal Space",
-      "direct_edges": [],
+      "direct_edges": [
+        "C-06"
+      ],
       "context_edges": [
         "C-05"
       ],
-      "status": "NO_DIRECT_EDGE_RECONFIRMED",
-      "basis": "C-05 explicitly covers WATCH↔Personal, not Studio→Personal. P-02/P-03/W-05 and current Studio→Personal save APIs are target/authorization context, but no current Mapping ID directly owns the Studio→Personal journey. Preserve this as a cross-face design/mapping gap; do not mislabel C-05."
+      "status": "CROSS_CUTTING_TECHNICAL_DIRECT_WITH_DIRECTIONAL_CONTRACT_GAP",
+      "basis": "Current V1.73 C-06 explicitly owns the six-workface↔unique Host/ContextEnvelope/Receipt integration, so it is a cross-cutting technical direct edge for Studio→Personal. C-05 remains context only because it owns WATCH↔Personal, not Studio→Personal. S-03 is the Studio source/asset dependency; P-02/P-03 are Personal authorization and data-service dependencies. However, C-06 does not itself define the directional Studio→Personal business behavior, exact objects/Revision, user confirmation, Receipt and return contract; that directional design gap remains.",
+      "dependency_edges": [
+        "S-03",
+        "P-02",
+        "P-03"
+      ]
     },
     {
       "capability_id": "XWK-010",
