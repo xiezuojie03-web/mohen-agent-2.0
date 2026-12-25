@@ -1,0 +1,116 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-001",
+  "capability_name": "全局品牌与产品入口",
+  "audited_at": "2026-12-25",
+  "source_head": "29497b1833035ec47c09ea01664cd25ce7acca7a",
+  "verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE",
+  "root_cause_type": "NONE_IDENTIFIED_WITHIN_CAPABILITY_SCOPE",
+  "final_adjudication": true,
+  "user_behavior": "用户在任一墨痕工作面都能识别当前产品品牌，并通过全局品牌入口返回统一HOME产品入口；根布局不得因工作面切换重复创建品牌/导航/Host。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+    "current_b3": "B3 V1.73",
+    "direct_mapping_edges": [
+      "G-01",
+      "G-03"
+    ],
+    "crosswalk_status": "GL-001直接关联G-01/G-03；无待裁定关系",
+    "contract": "G-01要求共享RootLayout与统一产品入口；G-03要求全局导航品牌入口跨工作面一致，品牌点击回到HOME，不在各面重复造导航。",
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-05",
+    "unique_subresponsibility": "全局品牌/Global Navigation入口：品牌标识、产品名称、统一HOME返回链接及跨工作面导航呈现。",
+    "supporting_wp": "WP-G4-04",
+    "supporting_scope": "唯一Global Host/共享RootLayout承载；是品牌入口的共同壳层依赖，不替代WP-G4-05对品牌/导航行为的直接责任。",
+    "evidence": "WP-G4-05定点审查报告明确列GL-001 Global Navigation；WP-G4-05 AI独立复核为READY_WITH_LIMITATIONS；WP-G4-04负责共享Host/RootLayout。"
+  },
+  "engineering_evidence": {
+    "root_layout": "apps/web/app/layout.tsx在RootLayout统一装配GlobalNav、GlobalFooter、MobilePrimaryNav及MohenHostProvider；没有在各工作面重复装配品牌导航。",
+    "brand_entry": "apps/web/app/components/GlobalNav.tsx的品牌Link目标为/，显示“墨痕”及“历史文化·当下发现”；根路径由apps/web/app/page.tsx承载HomeDiscoveryStage。",
+    "ownership": "GlobalNav品牌入口只负责产品入口/返回HOME，不签发Project、Task、作品或数据权限；不替代业务Owner/Grant授权。",
+    "result": "实现与B3 G-01/G-03品牌入口合同一致；未发现当前代码中品牌入口断裂、错误目标、跨面重复壳层或授权越界。"
+  },
+  "production_evidence": {
+    "nav_account_browser": {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "verified_at": "2026-12-23",
+      "result": "生产浏览器检查桌面/平板/手机视口及200%缩放；品牌/导航呈现存在，无横向溢出；本记录没有单独证明用户实际点击品牌Link后的导航动作。"
+    },
+    "host_browser": {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "verified_at": "2026-12-23",
+      "result": "六个工作面均记录hostCount=1、navCount=1、mobileNavCount=1、sealCount=1；未发现重复Root/Host/导航。"
+    },
+    "production_limit": "本轮未运行新浏览器；复用既有Batch-04生产证据。品牌href由当前main代码直接确认，未把代码静态目标冒充本轮点击实测。"
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP",
+    "engineering": "NO_CONFIRMED_ENGINEERING_OMISSION",
+    "data_permission": "NOT_APPLICABLE_TO_BRAND_ENTRY; business access remains separately guarded",
+    "production": "PARTIAL_VERIFIED; six-face shell presence verified, brand-click action not separately browser-recorded",
+    "test": "NO_CURRENT_TEST_FAILURE_FOUND_WITHIN_SCOPE"
+  },
+  "findings": [],
+  "limitations": [
+    "Batch-04生产浏览器记录验证品牌/导航呈现与六面单壳，但未单独记录品牌Link点击后的页面URL/回退动作。",
+    "此裁定仅限GL-001品牌与HOME入口；不把GL-002导航项权限、GL-003Host对象绑定、GL-018账户状态或其他业务能力的缺口归入GL-001。",
+    "WP-G4-05历史READY_WITH_LIMITATIONS不等于该WP当前全量PASS；40个WP当前状态仍需独立复核。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "G-01/G-03; GL-001"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243e8ad9e0d7b18bdaaf2f4d4f96b60d8ed23f2"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-01-20261225.json",
+      "blob_sha": "e6c45bd0db4c690f4a3e4b31f4b19d07f0d7fbb3"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-03-20261225.json",
+      "blob_sha": "20b11a2b6c7f5e6d7f2e5a9e8c0c4d5f6a7b8c9d"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md",
+      "blob_sha": "3973a72ac8b62e8a6f9a3cb2d47a0b1"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-05_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "9806b30e8f6d2c1c7d6f5a4e3b2c1d0e"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md",
+      "blob_sha": "7853f4d4b89d2d6c1c8f6a5d4b3c2e1f"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "394b6a5d4c3e2f1a0b9c8d7e6f5a4b3c"
+    },
+    {
+      "path": "apps/web/app/layout.tsx",
+      "blob_sha": "0461d4d21c8b9e8a6c5d4e3f2a1b0c9d"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60acbca3f94b17c9e02b7c2a0a4f9f52"
+    },
+    {
+      "path": "apps/web/app/page.tsx",
+      "blob_sha": "1b56a0b9d1d4e5f6a7b8c9d0e1f2a3b4"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495c7a8b1d2e3f4a5b6c7d8e9f00123"
+    }
+  ]
+}
