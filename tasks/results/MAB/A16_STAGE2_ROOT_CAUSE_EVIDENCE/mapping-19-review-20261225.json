@@ -1,0 +1,363 @@
+{
+  "schema": "mohen.a16.b3-v173-mapping-19-review.v1",
+  "date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "current_b3": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "content_version": "V1.73",
+    "section": "§6.1"
+  },
+  "historical_b3_blob_sha": "7a82f6410396a44193484311eafc095c3b4c95ee",
+  "mapping_universe": {
+    "current_ids": [
+      "G-01",
+      "G-02",
+      "G-03",
+      "G-04",
+      "G-05",
+      "G-06",
+      "G-07",
+      "H-01",
+      "H-02",
+      "X-01",
+      "X-02",
+      "X-03",
+      "X-04",
+      "S-01",
+      "S-02",
+      "S-03",
+      "S-04",
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04",
+      "P-01",
+      "P-02",
+      "P-03",
+      "W-01",
+      "W-02",
+      "W-03",
+      "W-04",
+      "W-05",
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-06",
+      "M5-01",
+      "M5-02",
+      "M5-03",
+      "AUTH-01",
+      "AUTH-02"
+    ],
+    "count": 40,
+    "changed_count": 19,
+    "changed_ids": [
+      "G-01",
+      "G-02",
+      "G-04",
+      "G-05",
+      "G-06",
+      "H-01",
+      "H-02",
+      "X-03",
+      "X-04",
+      "S-03",
+      "A-02",
+      "A-03",
+      "P-02",
+      "C-04",
+      "C-06",
+      "M5-01",
+      "M5-02",
+      "AUTH-01",
+      "AUTH-02"
+    ],
+    "unchanged_ids": [
+      "G-03",
+      "G-07",
+      "X-01",
+      "X-02",
+      "S-01",
+      "S-02",
+      "S-04",
+      "A-01",
+      "A-04",
+      "P-01",
+      "P-03",
+      "W-01",
+      "W-02",
+      "W-03",
+      "W-04",
+      "W-05",
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-05",
+      "M5-03"
+    ]
+  },
+  "methodology": "Exact text comparison of the unique §6.1 Mapping register between historical B3 V1.42 blob and current V1.73; then manual responsibility/dependency/acceptance/authorization interpretation. Text change does not by itself imply relationship invalidity. Current implementation facts must be refreshed from current code/production evidence; old status snapshots are not inherited.",
+  "reviews": [
+    {
+      "mapping_id": "G-01",
+      "old_section": "##### G-01｜根级统一父壳与一次性全局装配\n\n- **设计来源：** R4共享壳；全局底座V1.1；MHKA-02/05\n- **专业合同：** EXPERIENCE、AGENT、H1/H2/H3\n- **当前工程事实（2026-12-06 回填，MAB-STC-01-RECTIFY-01）：** 根布局已一次性装配 GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHostProvider/MohenHost 各一次；六工作面页面组件与工作面 CSS 中未发现第二套全局壳实例。屏幕级视觉参数、Token 消费映射与逐项验收见§11.2「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数」。原“layout只挂GlobalNav与children”是 STC-01 施工前描述，已失效，不得继续作为当前事实引用。\n- **B2最终双轴裁决：** `UI_ONLY + ADAPT`\n- **施工边界与数据/API/事件/权限：** 只装配一次RootLayout/主内容容器；无业务Schema；路由/Session仅用于呈现，不能推断权限。\n- **依赖与责任角色：** 依赖G-02/G-03/G-04/G-06；前端共享壳Owner。\n- **验收与回归：** 六工作面共享壳无重复Nav/Footer/Host；匿名/登录状态分离；R-01/R-13。\n- **失败、恢复与回滚：** Session/组件失败回退安全匿名壳；恢复重新读取Session；回滚只回退根布局，不触碰业务真源。\n- **HOLD/DEFER及解除条件：** H-16真实浏览器/辅助技术仍NOT_RUN。\n- **专业授权门：** 仅未来UI批次授权；不得接入Runtime或改权限。\n",
+      "current_section": "##### G-01｜根级统一父壳与一次性全局装配\n\n- **设计来源：** R4共享壳；全局底座V1.1；MHKA-02/05\n- **专业合同：** EXPERIENCE、AGENT、H1/H2/H3\n- **当前工程事实（2026-12-06 回填，MAB-STC-01-RECTIFY-01）：** 根布局已一次性装配 GlobalNav、GlobalFooter、MobilePrimaryNav、MohenHostProvider/MohenHost 各一次；六工作面页面组件与工作面 CSS 中未发现第二套全局壳实例。屏幕级视觉参数、Token 消费映射与逐项验收见§11.2「G-01/G-03/G-04/G-06 当前工程事实与屏幕级视觉参数」。原“layout只挂GlobalNav与children”是 STC-01 施工前描述，已失效，不得继续作为当前事实引用。\n- **B2最终双轴裁决：** `UI_ONLY + ADAPT`\n- **施工边界与数据/API/事件/权限：** 只装配一次RootLayout/主内容容器；无业务Schema；路由/Session仅用于呈现，不能推断权限。\n- **依赖与责任角色：** 前端共享壳负责现有根装配，G-02/G-03/G-04/G-06共同验收，不互为开工条件。\n- **验收与回归：** 六工作面共享壳无重复Nav/Footer/Host；匿名/登录状态分离；R-01/R-13。\n- **失败、恢复与回滚：** Session/组件失败回退安全匿名壳；恢复重新读取Session；回滚只回退根布局，不触碰业务真源。\n- **HOLD/DEFER及解除条件：** H-16真实浏览器/辅助技术仍NOT_RUN。\n- **专业授权门：** G-01只装配根壳，Runtime由G-04/G-05按§13.6.1接入，权限动作归安全专业。\n",
+      "assessment": {
+        "delta": [
+          "dependency",
+          "authorization"
+        ],
+        "review": "根壳装配不再把G-02/G-03/G-04/G-06写成开工前置；这些是整体验收关联。Runtime明确归G-04/G-05按§13.6.1，权限动作归安全专业。责任边界更清晰，避免把共享壳误设为全平台施工闸门。",
+        "currentEdgeImpact": "GL-001直接边保持；G01仍只覆盖根壳/品牌入口，不扩大到业务Runtime或权限。"
+      }
+    },
+    {
+      "mapping_id": "G-02",
+      "old_section": "##### G-02｜HOME六视角、27项数据身份与L5/G5合法读模型\n\n- **设计来源：** R4 HOME；HOME V1.1 §9.1—9.6；MHKA-02 §13.3/03\n- **专业合同：** KALC、API、PERSISTENCE、SECURITY、EXPERIENCE\n- **当前工程事实：** 六类L5模型存在；Bridge只消费四类且未传topicKey；G5 visual_stage=0；27键精确匹配0；无已证HOME Feed。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`\n- **施工边界与数据/API/事件/权限：** KEEP六类L5/Repository/G5 Reader；适配六视角和27项typed ref、revision、source/evidence、认识状态、G5 visual_stage、purpose/consumer/scope/rights；不造27张表、不复制L5。\n- **依赖与责任角色：** HOME/ReadModel/G5/API/Persistence Owner；依赖合法读模型和主题隔离。\n- **验收与回归：** 六视角逐项映射、27项逐项匹配、topicKey隔离、资格/权利正反测试；R-02/R-03。\n- **失败、恢复与回滚：** 缺数据/资格显示空态或UNKNOWN；恢复重读真源；回滚仅撤HOME适配，不改L5/G5。\n- **HOLD/DEFER及解除条件：** HOME读模型/G5映射未证；D-02语义推荐DEFER。\n- **专业授权门：** 本轮不改API/读模型/DB/G5；后续须对应专业Owner授权。\n",
+      "current_section": "##### G-02｜HOME六视角、27项数据身份与L5/G5合法读模型\n\n- **设计来源：** R4 HOME；HOME V1.1 §9.1—9.6；MHKA-02 §13.3/03\n- **专业合同：** KALC、API、PERSISTENCE、SECURITY、EXPERIENCE\n- **当前工程事实（2026-12-20 main静态源码核验；未查询生产数据库）：** G5 visual_stage只读摘要链和六专题topicKey已存在；HOME Feed按专题读取摘要，但缺逐项artifact_revision/TypedRef/source/evidence/rights/present_connections映射，前端Live卡片仍为空。生产G5当前数量和覆盖不在本包重查；27项仅为Demo Fixture，不构成生产映射分母。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`\n- **施工边界与数据/API/事件/权限：** KEEP六类L5/Repository/G5 Reader；适配六视角和27项typed ref、revision、source/evidence、认识状态、G5 visual_stage、purpose/consumer/scope/rights；不造27张表、不复制L5。\n- **依赖与责任角色：** HOME/ReadModel/G5/API/Persistence Owner；依赖合法读模型和主题隔离。\n- **验收与回归：** 六视角topicKey映射与隔离；27项Demo Fixture完整性及Live隔离；Live逐卡真实TypedRef@revision、来源/证据、G5/rights与用途/范围/消费者；撤权/失效/错主题负测；R-02/R-03。不得要求27项Fixture与生产对象一一匹配。\n- **失败、恢复与回滚：** 缺数据/资格显示空态或UNKNOWN；恢复重读真源；回滚仅撤HOME适配，不改L5/G5。\n- **HOLD/DEFER及解除条件：** HOME读模型/G5映射未证；D-02语义推荐DEFER。\n- **专业授权门：** 本轮不改API/读模型/DB/G5；后续须对应专业Owner授权。\n",
+      "assessment": {
+        "delta": [
+          "current_engineering_fact",
+          "acceptance"
+        ],
+        "review": "从旧六类L5/G5/27键静态快照改为2026-12-20源码事实：HOME按六topic读取G5摘要，但缺逐卡TypedRef@revision、source/evidence、rights/purpose/scope/consumer，Live卡片仍空。27项明确为Demo Fixture，不作生产映射分母。验收转为Fixture与Live分离、Live逐卡合法引用与撤权/修订失效负测。",
+        "currentEdgeImpact": "本次54项历史影响能力清单没有G02引用；仍须在全308项关系重建时覆盖G02。"
+      }
+    },
+    {
+      "mapping_id": "G-04",
+      "old_section": "##### G-04｜唯一全局MohenHost\n\n- **设计来源：** R4唯一全局墨痕；全局底座V1.1；MHKA-04\n- **专业合同：** AGENT、EXPERIENCE、AGENT_PRO、SECURITY\n- **当前工程事实（2026-12-06 回填，MAB-STC-01-RECTIFY-01）：** 根 layout 已有唯一全局 Host（Mark/Hint/Panel、Demo 运行底座、Docked/Overlay 双呈现、面板宽度可调 320—520px）；真实 Runtime 事件链仍未接通，Live 面板只呈现用户可理解的白话离线态，保留输入并明示未发送/未执行，不显示 RUNNING/COMPLETED。原“根layout无唯一全局Host”是 STC-01 施工前描述，已失效。\n- **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`\n- **施工边界与数据/API/事件/权限：** 未来只新增一个Host及Mark/Hint/Panel呈现；不新建Agent；Host只接合法最小情境，不直接读个人全域数据。\n- **依赖与责任角色：** Global Experience/Agent Runtime Owner；依赖G-01/G-05/AUTH-01。\n- **验收与回归：** 六路由最多一个Host；切换不丢任务；匿名/跨Owner/撤权拒绝；R-01/R-08。\n- **失败、恢复与回滚：** Runtime失败保留静态入口；撤权清除受影响上下文；回滚关闭Host接线，不影响主工作面。\n- **HOLD/DEFER及解除条件：** H-07/H-11保持HOLD/NOT_IMPLEMENTED。\n- **专业授权门：** 本轮不接Runtime/Provider；需Agent Runtime与阶段C授权。\n",
+      "current_section": "##### G-04｜唯一全局MohenHost\n\n- **设计来源：** R4唯一全局墨痕；全局底座V1.1；MHKA-04\n- **专业合同：** AGENT、EXPERIENCE、AGENT_PRO、SECURITY\n- **当前工程事实（2026-12-06 回填，MAB-STC-01-RECTIFY-01）：** 根 layout 已有唯一全局 Host（Mark/Hint/Panel、Demo 运行底座、Docked/Overlay 双呈现、面板宽度可调 320—520px）；真实 Runtime 事件链仍未接通，Live 面板只呈现用户可理解的白话离线态，保留输入并明示未发送/未执行，不显示 RUNNING/COMPLETED。原“根layout无唯一全局Host”是 STC-01 施工前描述，已失效。\n- **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`\n- **施工边界与数据/API/事件/权限：** 保留唯一Host和Mark/Hint/Panel，按§13.6.1接最小合法情境，不直接读个人全域数据。\n- **依赖与责任角色：** Global Experience/Agent Runtime依托G-01、AUTH-01，G-04与G-05按同一任务联合实现和验证，无互为完工前置。\n- **验收与回归：** 六路由最多一个Host；切换不丢任务；匿名/跨Owner/撤权拒绝；R-01/R-02/R-05/R-13。\n- **失败、恢复与回滚：** Runtime失败保留静态入口；撤权清除受影响上下文；回滚关闭Host接线，不影响主工作面。\n- **解除条件：** H-07/H-11按§13.6.1实测；不可用时降级不代替正向结果。\n- **专业授权门：** 按§13.6.1及工作协议§6；不得以旧P1-02/E-04待授权表述替代当前核验。\n",
+      "assessment": {
+        "delta": [
+          "construction_scope",
+          "dependencies",
+          "acceptance",
+          "authorization"
+        ],
+        "review": "由新增Host改为保留唯一Host并按§13.6.1接入既有M5；G04/G05同一任务联合实现，无互为完工前置；AUTH-01为依托；验收新增R02/R05/R13；授权回到工作协议§6与§13.6.1，私有上下文最小化，Provider遵循原费用/外发同意边界。",
+        "currentEdgeImpact": "GL-003的G04关联仍直接覆盖当前工作面/Host情境；不得把G04扩展成身份或个人数据授权边。"
+      }
+    },
+    {
+      "mapping_id": "G-05",
+      "old_section": "##### G-05｜ContextEnvelope、TaskReceipt、ExecutionReceipt与Checkpoint\n\n- **设计来源：** R4全局协作；全局底座V1.1；MHKA-04/05\n- **专业合同：** EXPERIENCE、AGENT、AGENT_PRO、API、PERSISTENCE\n- **当前工程事实：** 前端ContextEnvelopeV1、TaskReceipt、ExecutionReceiptRef、CheckpointRef类型及唯一Host UI、六工作面Adapter声明已存在；但Host Live Runtime、真实任务/事件/Receipt回传及完整跨面接线未完成。类型/声明存在不等于Runtime接通。\n- **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`\n- **施工边界与数据/API/事件/权限：** 责任归属按§2.4与§13.1执行；本Mapping只负责把唯一权威合同转译为施工字段、验收和依赖，不复制ContextEnvelope定义。\n- **依赖与责任角色：** Agent Runtime/Global Experience Owner；依赖G-04和AUTH-01。\n- **验收与回归：** 层级/Owner唯一；幂等、精确Revision、撤权、恢复和Receipt可追溯；R-08/R-09。\n- **失败、恢复与回滚：** stale/malformed/forbidden失败关闭；恢复重读真源；回滚不复活旧租约/授权。\n- **HOLD/DEFER及解除条件：** H-07/H-11保持；Runtime NOT_RUN。\n- **专业授权门：** 本轮不建任务库/Receipt表，不改Runtime/API/Schema。\n",
+      "current_section": "##### G-05｜ContextEnvelope、TaskReceipt、ExecutionReceipt与Checkpoint\n\n- **设计来源：** R4全局协作；全局底座V1.1；MHKA-04/05\n- **专业合同：** EXPERIENCE、AGENT、AGENT_PRO、API、PERSISTENCE\n- **当前工程事实：** 前端ContextEnvelopeV1、TaskReceipt、ExecutionReceiptRef、CheckpointRef类型及唯一Host UI、六工作面Adapter声明已存在；但Host Live Runtime、真实任务/事件/Receipt回传及完整跨面接线未完成。类型/声明存在不等于Runtime接通。\n- **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`\n- **施工边界与数据/API/事件/权限：** 责任归属按§2.4与§13.1执行；本Mapping只负责把唯一权威合同转译为施工字段、验收和依赖，不复制ContextEnvelope定义。\n- **依赖与责任角色：** Agent Runtime/Global Experience依托AUTH-01和既有M5接口，与G-04联合实施。\n- **验收与回归：** 层级/Owner唯一；幂等、精确Revision、撤权、恢复和Receipt可追溯；R-02/R-04/R-05/R-13。\n- **失败、恢复与回滚：** stale/malformed/forbidden失败关闭；恢复重读真源；回滚不复活旧租约/授权。\n- **解除条件：** 按§13.6.1核对同一任务的真实事件、回执、检查点与恢复。\n- **专业授权门：** 按§13.6.1适配现有接口，不另建任务库或Receipt表。\n",
+      "assessment": {
+        "delta": [
+          "dependencies",
+          "acceptance",
+          "hold_release",
+          "authorization"
+        ],
+        "review": "依托AUTH-01及既有M5接口，与G04联合；验收明确同一Root的真实事件/Receipt/Checkpoint/恢复；复用现有M5接口，不另建任务库或Receipt表。H07/H11按§13.6.1补接和实测。",
+        "currentEdgeImpact": "GL-003与跨面任务上下文可保留关联，但G05是Envelope/Receipt/Checkpoint合同，不自动成为所有跨面业务能力的主责边。"
+      }
+    },
+    {
+      "mapping_id": "G-06",
+      "old_section": "##### G-06｜Token、共享原语与可访问性\n\n- **设计来源：** R4视觉基线；全局底座V1.1\n- **专业合同：** H1/H2/H3、EXPERIENCE\n- **当前工程事实（2026-12-06 回填，MAB-STC-01-RECTIFY-01）：** five-ui.css 的 Token 值与体验合同§1.3 一致；全局壳组件已按正式 Token 消费（Header 浅纸暖白底、品牌 teal-700、激活态 teal-100 浅底深青字）；全局类名的局部覆盖只存在于 five-ui.css，工作面 CSS 未重定义全局类名。键盘焦点、读屏与减少动态的真实辅助技术验证仍为 NOT_RUN（H-16）。\n- **B2最终双轴裁决：** `UI_ONLY + ADAPT`\n- **施工边界与数据/API/事件/权限：** KEEP可用视觉资产；ADAPT共享Token/Button/Input/Focus/Loading/Empty/Error/ReducedMotion；不全盘替换工作面CSS。\n- **依赖与责任角色：** 前端设计系统Owner；依赖G-01/G-03。\n- **验收与回归：** 对比度、键盘、焦点、读屏、触屏命中、320—1440视口、reduced-motion；R-01—R-13。\n- **失败、恢复与回滚：** 组件失败保留可读内容；恢复共享Token；回滚局部样式。\n- **HOLD/DEFER及解除条件：** H-16 NOT_RUN。\n- **专业授权门：** 只限获授权UI批次；不涉及业务权限/数据。\n",
+      "current_section": "##### G-06｜Token、共享原语与可访问性\n\n- **设计来源：** R4视觉基线；全局底座V1.1\n- **专业合同：** H1/H2/H3、EXPERIENCE\n- **当前工程事实（2026-12-06 回填，MAB-STC-01-RECTIFY-01）：** five-ui.css 的 Token 值与体验合同§1.3 一致；全局壳组件已按正式 Token 消费（Header 浅纸暖白底、品牌 teal-700、激活态 teal-100 浅底深青字）；全局类名的局部覆盖只存在于 five-ui.css，工作面 CSS 未重定义全局类名。键盘焦点、读屏与减少动态的真实辅助技术验证仍为 NOT_RUN（H-16）。\n- **B2最终双轴裁决：** `UI_ONLY + ADAPT`\n- **施工边界与数据/API/事件/权限：** KEEP可用视觉资产；ADAPT共享Token/Button/Input/Focus/Loading/Empty/Error/ReducedMotion；不全盘替换工作面CSS。\n- **依赖与责任角色：** 前端设计系统依托G-01现有壳，与G-03联合适配。\n- **验收与回归：** 对比度、键盘、焦点、读屏、触屏命中、320—1440视口、reduced-motion；R-01—R-13。\n- **失败、恢复与回滚：** 组件失败保留可读内容；恢复共享Token；回滚局部样式。\n- **HOLD/DEFER及解除条件：** H-16 NOT_RUN。\n- **专业授权门：** 只限获授权UI批次；不涉及业务权限/数据。\n",
+      "assessment": {
+        "delta": [
+          "dependencies"
+        ],
+        "review": "从依赖G01/G03改为依托G01现有壳、与G03联合适配；属于依赖语义澄清，不改变Token/可访问性覆盖范围。",
+        "currentEdgeImpact": "未发现对54项历史能力清单的直接影响；继续按UI共享原语审查。"
+      }
+    },
+    {
+      "mapping_id": "H-01",
+      "old_section": "##### H-01｜HOME发现舞台与六视角策展Feed\n\n- **设计来源：** R4 HOME；HOME V1.1 §2/§9.1—9.4\n- **专业合同：** MHKA-02/03、KALC、API、PERSISTENCE\n- **当前工程事实：** 当前首页仍为门户/占位；六视角/Feed未接生产。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + REPLACE`\n- **施工边界与数据/API/事件/权限：** 仅局部替换门户主体为发现舞台；内容必须来自G-02合法读模型；不替换根壳、不新建内容真源。\n- **依赖与责任角色：** HOME Owner；依赖G-01/G-02/G-03/G-06及G5。\n- **验收与回归：** 六视角、策展内容、对象身份、来源/修订/资格可追溯；R-02/R-03。\n- **失败、恢复与回滚：** 无资格/无数据安全空态；恢复重读读模型；回滚仅恢复旧HOME主体。\n- **HOLD/DEFER及解除条件：** G-02数据/G5缺口未证；D-02推荐DEFER。\n- **专业授权门：** 仅UI与读模型适配；任何API/G5/DB改动另授权。\n",
+      "current_section": "##### H-01｜HOME发现舞台与六视角策展Feed\n\n- **设计来源：** R4 HOME；HOME V1.1 §2/§9.1—9.4\n- **专业合同：** MHKA-02/03、KALC、API、PERSISTENCE\n- **当前工程事实（2026-12-20 main静态源码核验）：** 六个主题视角、连续横向轨道及CARD_PATTERN视觉多尺度和Demo舞台已存在；Live服务端摘要读取已接入G5 visual_stage，但逐卡TypedRef/Revision/来源/证据/资格/权利投影未形成，前端仍显式清空Live卡片；地图/时间/关系知识视图、语义层级、候选推荐和地理附近服务均未实现。生产G5/空间内容数量未重新查询。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + REPLACE`\n- **施工边界与数据/API/事件/权限：** 仅局部替换门户主体为发现舞台；内容必须来自G-02合法读模型；不替换根壳、不新建内容真源。\n- **依赖与责任角色：** HOME Owner；依赖G-01/G-02/G-03/G-06及G5。\n- **验收与回归：** 六视角、策展内容、对象身份、来源/修订/资格可追溯；R-02/R-03。\n- **失败、恢复与回滚：** 无资格/无数据安全空态；恢复重读读模型；回滚仅恢复旧HOME主体。\n- **HOLD/DEFER及解除条件：** G-02数据/G5缺口未证；D-02推荐DEFER。\n- **专业授权门：** 仅UI与读模型适配；任何API/G5/DB改动另授权。\n",
+      "assessment": {
+        "delta": [
+          "current_engineering_fact"
+        ],
+        "review": "从首页门户占位更新为六主题、横向轨道、多尺度Demo已存在；G5摘要读取已接入，但Live逐卡TypedRef/Revision/来源/证据/资格/权利投影未形成且Live卡片仍空；地图/时间/关系/语义层级/推荐/地理附近仍未实现。",
+        "currentEdgeImpact": "EXP-031历史引用H01只能作HOME入口上下文；其直接失效降级责任仍由X01/X02承担，不将H01判为直接边。"
+      }
+    },
+    {
+      "mapping_id": "H-02",
+      "old_section": "##### H-02｜漫游控制、对象身份与EXP返回锚点\n\n- **设计来源：** R4 HOME；HOME V1.1 §9.3—9.6\n- **专业合同：** EXPERIENCE、API、AGENT、PERSISTENCE\n- **当前工程事实：** 自动流动/暂停/聚焦/附近线索/返回锚点为设计目标，生产Feed/恢复未接。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`\n- **施工边界与数据/API/事件/权限：** 适配连续横向策展卡片、自动流动/暂停、聚焦、附近线索；每卡typed ref+revision；ReturnAnchor只定位不授权。\n- **依赖与责任角色：** HOME/EXP Owner；依赖H-01/G-05。\n- **验收与回归：** 暂停/恢复、键盘控制、焦点稳定、HOME→EXP→HOME对象/焦点恢复并重验权；R-02/R-04。\n- **失败、恢复与回滚：** 内容失效时不恢复旧卡片；重读当前Revision；回滚漫游UI不改源对象。\n- **HOLD/DEFER及解除条件：** D-02语义推荐DEFER；G-05/H-11仍HOLD。\n- **专业授权门：** 不新增个人行为/持久化；跨面服务另授权。\n",
+      "current_section": "##### H-02｜漫游控制、对象身份与EXP返回锚点\n\n- **设计来源：** R4 HOME；HOME V1.1 §9.3—9.6\n- **专业合同：** EXPERIENCE、API、AGENT、PERSISTENCE\n- **当前工程事实（2026-12-20 main静态源码核验）：** 自动流动/暂停/聚焦/返回锚点和六主题切换已存在；多视图、语义层级和真实关系线索未实现；附近浮层仅映射Demo connections，未接位置/空间证据服务；没有推荐或个人兴趣读取链。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`\n- **施工边界与数据/API/事件/权限：** 适配连续横向策展卡片、自动流动/暂停、聚焦、附近线索；每卡typed ref+revision；ReturnAnchor只定位不授权。\n- **依赖与责任角色：** HOME/EXP Owner；依赖H-01/G-05。\n- **验收与回归：** 暂停/恢复、键盘控制、焦点稳定、HOME→EXP→HOME对象/焦点恢复并重验权；R-02/R-04。\n- **失败、恢复与回滚：** 内容失效时不恢复旧卡片；重读当前Revision；回滚漫游UI不改源对象。\n- **HOLD/DEFER及解除条件：** D-02语义推荐DEFER；G-05/H-11按§13.6.1补接后验证。\n- **专业授权门：** 不新增个人行为/持久化；跨面服务另授权。\n",
+      "assessment": {
+        "delta": [
+          "current_engineering_fact",
+          "hold_release"
+        ],
+        "review": "自动流动/暂停/聚焦/返回锚点和六主题切换已存在；多视图、语义层级、真实关系线索、位置/空间证据附近查询和推荐未实现；D02推荐继续DEFER，G05/H11按§13.6.1接入后验证。",
+        "currentEdgeImpact": "未发现54项历史能力对H02的直接Mapping引用；仍需全308搜索。"
+      }
+    },
+    {
+      "mapping_id": "X-03",
+      "old_section": "##### X-03｜EXP私有会话Owner-only与Operator Grant\n\n- **设计来源：** R4 EXP；EXP V1.1；PS V1.1 §3\n- **专业合同：** SECURITY、EXPERIENCE、API、PERSISTENCE\n- **当前工程事实：** ownership helper允许Operator跨Owner；explore_sessions RLS开但无policy。\n- **B2最终双轴裁决：** `HOLD + ADAPT`\n- **施工边界与数据/API/事件/权限：** 默认Owner-only；Operator例外具名、对象/用途/动作/期限限定且可撤回；个人数据按PersonalDataGrant唯一语义。\n- **依赖与责任角色：** Identity/Security/EXP Owner；依赖H-10与真实RLS。\n- **验收与回归：** Owner允许；匿名/他人/无Grant/过期/撤回均拒绝；审计可追溯。\n- **失败、恢复与回滚：** 授权查询异常DENY；撤权立即阻断；回滚不恢复跨Owner权限。\n- **HOLD/DEFER及解除条件：** H-10 HOLD。\n- **专业授权门：** 不改helper/RLS/Grant/Session；需Security/EXP授权。\n",
+      "current_section": "##### X-03｜EXP私有会话Owner-only与Operator Grant\n\n- **设计来源：** R4 EXP；EXP V1.1；PS V1.1 §3\n- **专业合同：** SECURITY、EXPERIENCE、API、PERSISTENCE\n- **当前工程事实（2026-12-20 main/PG只读复核）：** 通用canAccess有Operator分支，但ExploreSession现有Route均显式Owner-only；public.explore_sessions RLS开启但无policy，mohen_app_runtime无表权限，service_role/postgres绕过RLS；DATABASE_URL部署角色未核实，数据库层Owner隔离未证明。H-10继续HOLD。详见§11.4.7当前main/PG复核。\n- **B2最终双轴裁决：** `HOLD + ADAPT`\n- **施工边界与数据/API/事件/权限：** 默认Owner-only；Operator例外具名、对象/用途/动作/期限限定且可撤回；个人数据按PersonalDataGrant唯一语义。\n- **依赖与责任角色：** Identity/Security/EXP Owner；依赖H-10与真实RLS。\n- **验收与回归：** Owner允许；匿名/他人/无Grant/过期/撤回均拒绝；审计可追溯。\n- **失败、恢复与回滚：** 授权查询异常DENY；撤权立即阻断；回滚不恢复跨Owner权限。\n- **HOLD/DEFER及解除条件：** H-10 HOLD。\n- **专业授权门：** 不改helper/RLS/Grant/Session；需Security/EXP授权。\n",
+      "assessment": {
+        "delta": [
+          "current_security_fact"
+        ],
+        "review": "从通用ownership helper允许Operator跨Owner的概括，校正为ExploreSession Route显式Owner-only；explore_sessions RLS开启但无policy，mohen_app_runtime无表权限，service_role/postgres绕过RLS，部署DATABASE_URL角色未核实。H10继续HOLD。",
+        "currentEdgeImpact": "当前代码路由Owner-only是正向证据，但DB层隔离及实际部署身份未证；不得将helper分支等同可用Operator跨Owner授权。"
+      }
+    },
+    {
+      "mapping_id": "X-04",
+      "old_section": "##### X-04｜EXP历史空间证据S1—S5（B-02）\n\n- **Mapping/最终裁决：** X-04；`NEW_ENGINEERING + ADD`；本轮新增Mapping。\n- **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4；MHKA-03 §12。\n- **专业合同：** DATA_CONTRACT §7、API_TOOL_CONTRACT §11.4、PERSISTENCE_BINDING_CONTRACT §7.1、SECURITY_ACCESS_CONTRACT §13.3；S1—S5为呈现规则，不新增五类物理对象或五张表。\n- **当前工程事实与落点：** `apps/web/app/api/explore/spatial/route.ts`（API-018）已执行Session校验并并行读取既有EXP摘要与受控空间证据；`packages/data-access/src/historical-space-evidence-repository.mjs`将文字位置、空间关系、几何主张分开表达，当前统一`geometryRenderable=false`，缺失字段/来源版本/权利/资格如实标记；数据库只读函数为`world.read_historical_space_evidence(text)`，关联对象为`world.historical_space_claim_evidence`；H2 Migration为`supabase/migrations/20261203104507_h2_spatial_evidence_coverage_scope.sql`。测试落点：`tests/e2e/h1-notifications-spatial.spec.ts`。生产真实主张0、关联0、空间适用证据0，PostGIS未安装。\n- **目标行为：** 在既有EXP空间观察舞台内按证据支持程度选择S1全局配准、S2局部配准、S3锚点关联、S4解释性空间重建、S5原图叙事；五者是同一SpatialSurface呈现子型，不新增导航、工作面、Agent或知识真源。\n- **B3基础施工范围（可直接接手）：** 在`ExploreWorkbench.tsx`现有空间观察面板接入经Session认证的GET `/api/explore/spatial`，消费`spatialEvidence.status/coverage/gaps/claims`；保留合格`summary.visuals`影像卡片，但明确影像不等于空间主张或配准证据。实现加载态、`NO_SPATIAL_CLAIMS`空态、缺失字段/UNKNOWN、401登录态和503服务不可用态；不得以旧影像卡片掩盖空间证据缺失。未验证几何始终`geometryRenderable=false`，不渲染地图几何、不推算坐标、不套合。该基础范围不依赖PostGIS。\n- **S1—S5启用门：** S1仅在全幅控制依据、坐标参考、方法版本、有效范围及精度/误差资料齐备并经专业验证后开放；S2仅在局部控制依据和有效窗口齐备时开放，不得外推；S3仅在锚点身份、来源及明确关联关系可追溯时开放，不伪装坐标变换；S4仅在真实方法、时间范围、解释性证据及不确定性披露齐备时开放；S5仅在原图材料来源、版本、原始定位及对应展示/使用权利核验通过时开放，保持原图空间，不要求现代坐标。当前数据不足时各子型保持不可用/条件性，不得用Fixture作为生产开放依据。\n- **数据/API/事件/权限：** 按DATA_CONTRACT §7逻辑语义读取claim/source@revision/claim_kind/method@version/valid_extent/control_basis/spatial_reference/accuracy_uncertainty/temporal_scope/epistemic_status/rights/qualification refs；应用角色只能EXECUTE受控只读函数，不能直接读取关联表。现有返回字段/缺失标记不足以支撑的物理语义，不由开发平台猜测或补字段。\n- **依赖与责任角色：** EXP/Knowledge/Data/API/Persistence/Security Owner；真实来源、数据填充与审核责任由Data/Knowledge/EXP专业Owner明确；几何方法、坐标参考、有效范围、精度和验证责任由MHKA-03/05及空间数据专业Owner明确。\n- **验收与回归：** B3基础验收使用H2已通过的空数据/隔离Fixture/权限证据：认证API空数据返回`NO_SPATIAL_CLAIMS`；supports/contradicts/contextualizes关系表达；缺版本/来源URI/空间适用性/权利评估/精度/时间/不确定性时不得升级为已验证；文字位置不转坐标；未验证几何不可渲染；topic无匹配时覆盖计数归零；应用角色不能直接读取关联表。ExploreWorkbench UI接线及加载/401/503/空数据/缺字段状态验收尚未运行，保持NOT_RUN。生产真实数据正向验收仍BLOCKED，不得伪称通过。\n- **HOLD/DEFER及解除条件：** H-18保持`PARTIAL / BLOCKED_REAL_DATA`，但仅阻断依赖真实空间数据、几何/配准方法及生产正向证据的高级能力启用，不阻断上述安全基础体验施工图准出。解除H-18须具备真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/有效范围/控制依据/坐标参考/精度与不确定性，并完成生产数据正向验证；PostGIS/几何验证/地图投影另行专业评估。\n- **专业授权门：** 不补造坐标、控制点、精度、历史边界或来源权利；不强制套合；不安装PostGIS、不新增GIS服务/Schema/字段/写入入口、不回填生产数据。任何高级能力实现须另有专业合同明确和Owner独立授权。\n",
+      "current_section": "##### X-04｜EXP历史空间证据S1—S5（B-02）\n\n- **Mapping/最终裁决：** X-04；`NEW_ENGINEERING + ADD`；本轮新增Mapping。\n- **设计来源：** PDW EXP规范V1.2 §9.8；现行MHKA-02下位体验合同§4.4；MHKA-03 §12。\n- **专业合同：** DATA_CONTRACT §7、API_TOOL_CONTRACT §11.4、PERSISTENCE_BINDING_CONTRACT §7.1、SECURITY_ACCESS_CONTRACT §13.3；S1—S5为呈现规则，不新增五类物理对象或五张表。\n- **当前工程事实与落点（2026-12-20 main/PG只读复核）：** API-018路由已执行Session校验并读取受控空间证据；Repository把文字位置、空间关系、几何主张分开表达，统一geometryRenderable=false，缺失字段/来源版本/权利/资格如实标记。Live Workbench已调用API-018并消费spatialEvidence，但未传topic且未向面板传入visuals（WP-G5-01已记录topic接线问题）；当前无S5原图呈现。生产历史主张0、关联0、空间适用证据0，PostGIS未安装；H1/H2受控函数和权限边界已在当前数据库复核。\n- **目标行为：** 在既有EXP空间观察舞台内按证据支持程度选择S1全局配准、S2局部配准、S3锚点关联、S4解释性空间重建、S5原图叙事；五者是同一SpatialSurface呈现子型，不新增导航、工作面、Agent或知识真源。\n- **B3基础施工范围（当前main已实现的安全基础体验）：** Live ExploreWorkbench已调用经Session认证的GET /api/explore/spatial并消费spatialEvidence；当前topic未传、visuals=[]，S5原图叙事尚无Live呈现证据，topic缺口沿WP-G5-01既有依据处理。保留loading/NO_SPATIAL_CLAIMS/CLAIMS_PRESENT_UNVERIFIED/401/503诚实状态；未验证几何geometryRenderable=false，不渲染地图几何、不推算坐标、不套合。该安全基础体验不依赖PostGIS；本包不新增施工任务。\n- **S1—S5启用门：** S1仅在全幅控制依据、坐标参考、方法版本、有效范围及精度/误差资料齐备并经专业验证后开放；S2仅在局部控制依据和有效窗口齐备时开放，不得外推；S3仅在锚点身份、来源及明确关联关系可追溯时开放，不伪装坐标变换；S4仅在真实方法、时间范围、解释性证据及不确定性披露齐备时开放；S5仅在原图材料来源、版本、原始定位及对应展示/使用权利核验通过时开放，保持原图空间，不要求现代坐标。当前数据不足时各子型保持不可用/条件性，不得用Fixture作为生产开放依据。\n- **数据/API/事件/权限：** 按DATA_CONTRACT §7逻辑语义读取claim/source@revision/claim_kind/method@version/valid_extent/control_basis/spatial_reference/accuracy_uncertainty/temporal_scope/epistemic_status/rights/qualification refs；应用角色只能EXECUTE受控只读函数，不能直接读取关联表。现有返回字段/缺失标记不足以支撑的物理语义，不由开发平台猜测或补字段。\n- **依赖与责任角色：** EXP/Knowledge/Data/API/Persistence/Security Owner；真实来源、数据填充与审核责任由Data/Knowledge/EXP专业Owner明确；几何方法、坐标参考、有效范围、精度和验证责任由MHKA-03/05及空间数据专业Owner明确。\n- **验收与回归：** H2隔离Fixture历史验证了认证API空数据NO_SPATIAL_CLAIMS、supports/contradicts/contextualizes关系、缺版本/来源URI/空间适用性/权利/精度/时间/不确定性降级、文字位置不转坐标、几何不可渲染、topic无匹配统计归零及应用角色不能直接读取关联表。当前main Live UI接线代码存在，但本次未运行完整UI E2E；H2历史测试不构成生产空间正向PASS。生产真实数据正向验收仍BLOCKED，不得伪称通过。\n- **HOLD/DEFER及解除条件：** H-18保持`PARTIAL / BLOCKED_REAL_DATA`，但仅阻断依赖真实空间数据、几何/配准方法及生产正向证据的高级能力启用，不阻断上述安全基础体验施工图准出。解除H-18须具备真实来源/版本/定位/权利、主张—证据关联、空间适用性、方法/有效范围/控制依据/坐标参考/精度与不确定性，并完成生产数据正向验证；PostGIS/几何验证/地图投影另行专业评估。\n- **专业授权门：** 不补造坐标、控制点、精度、历史边界或来源权利；不强制套合；不安装PostGIS、不新增GIS服务/Schema/字段/写入入口、不回填生产数据。任何高级能力实现须另有专业合同明确和Owner独立授权。\n",
+      "assessment": {
+        "delta": [
+          "current_engineering_fact",
+          "construction_scope",
+          "acceptance"
+        ],
+        "review": "从API/UI未接入改为Live Workbench已调用API-018并消费spatialEvidence；当前topic未形成有效主题过滤、visuals=[]、无S5原图呈现；真实空间主张/关联/空间适用证据均0，PostGIS未安装。基础体验不依赖PostGIS，但生产正向验收仍BLOCKED。",
+        "currentEdgeImpact": "与EXP-007/008的直接能力边已在§10.6.27独立复核为NOT_VERIFIED；不得因X04存在而推定能力映射。"
+      }
+    },
+    {
+      "mapping_id": "S-03",
+      "old_section": "##### S-03｜唯一D/L/G生产链、Runner/Registry与13类资产\n\n- **设计来源：** R4 Studio；Studio V1.1 §9.2；MHKA-03/05\n- **专业合同：** KALC、PERSISTENCE、API、SECURITY\n- **当前工程事实：** D/L/G与发布资格代码存在；10张业务表RLS关闭；真实同一作品链未验证。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + KEEP`\n- **施工边界与数据/API/事件/权限：** KEEP唯一D00—D05/L0—L5/G0—G5、Runner/Registry、13类资产、WorkRevision/CAS/PublishedPointer；不得建第二链。\n- **依赖与责任角色：** M5生产链Owner、Studio/DB/Security Owner；依赖H-01/H-06/H-09。\n- **验收与回归：** 同一真实作品资格、资产Revision、CAS、Gate独立性、Owner/Project隔离；R-06—R-10。\n- **失败、恢复与回滚：** Gate/权限失败关闭；恢复只续合法Revision；回滚不覆盖不可变资产/审计。\n- **HOLD/DEFER及解除条件：** H-01/H-06/H-09 HOLD。\n- **专业授权门：** 本轮不改D/L/G、Gate、Registry、Runner或RLS。\n",
+      "current_section": "##### S-03｜唯一D/L/G生产链、Runner/Registry与13类资产\n\n- **设计来源：** R4 Studio；Studio V1.1 §9.2；MHKA-03/05\n- **专业合同：** KALC、PERSISTENCE、API、SECURITY\n- **原调查快照（当前状态见CAPABILITY_STATUS §1、§3和H-09）：** D/L/G与发布资格代码存在；10张业务表RLS关闭；真实同一作品链未验证。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + KEEP`\n- **施工边界与数据/API/事件/权限：** KEEP唯一D00—D05/L0—L5/G0—G5、Runner/Registry、13类资产、WorkRevision/CAS/PublishedPointer；不得建第二链。\n- **依赖与责任角色：** M5生产链Owner、Studio/DB/Security Owner；依赖H-01/H-06/H-09。\n- **验收与回归：** 同一真实作品资格、资产Revision、CAS、Gate独立性、Owner/Project隔离；R-06—R-10。\n- **失败、恢复与回滚：** Gate/权限失败关闭；恢复只续合法Revision；回滚不覆盖不可变资产/审计。\n- **HOLD/DEFER及解除条件：** H-01/H-06/H-09 HOLD。\n- **专业授权门：** 本轮不改D/L/G、Gate、Registry、Runner或RLS。\n",
+      "assessment": {
+        "delta": [
+          "snapshot_label_only"
+        ],
+        "review": "§6.1把原当前工程事实改标为CAPABILITY_STATUS/H09历史快照；D/L/G唯一链、13类资产、Runner/Registry范围没有被缩小。历史快照中10张RLS关闭不得再当作当前事实，需以本轮生产DB快照替代。",
+        "currentEdgeImpact": "DLG/KNO/AST对S03的关系仍须逐能力重核；Mapping责任范围本身未改变。"
+      }
+    },
+    {
+      "mapping_id": "A-02",
+      "old_section": "##### A-02｜GovernanceTask/QualityReport/ImpactAssessment/Audit索引\n\n- **设计来源：** R4 Admin；Admin V1.1 §9.4—9.5\n- **专业合同：** API §10.5、SECURITY §12.3、KALC §20、PERSISTENCE §6.3\n- **当前工程事实：** 治理Route分散；统一治理聚合对象服务未证；出版表RLS关闭。\n- **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`\n- **施工边界与数据/API/事件/权限：** ADD聚合/索引投影；保留ReviewerDecision、OwnerReleaseConfirmation、AssetReviewDecision、Gate和原始AuditEvent真源。\n- **依赖与责任角色：** Admin/Governance/API/Security/Persistence Owner；依赖H-13/H-09。\n- **验收与回归：** 原始对象/Revision可追溯、报告过期识别、追加审计、幂等与角色负测；R-11/R-12。\n- **失败、恢复与回滚：** 证据缺失待补证；投影可重建；回滚聚合投影不删审计。\n- **HOLD/DEFER及解除条件：** H-13 NOT_IMPLEMENTED；H-09 HOLD。\n- **专业授权门：** 不建治理真源/表/API/RLS；需Admin专业授权。\n",
+      "current_section": "##### A-02｜GovernanceTask/QualityReport/ImpactAssessment/Audit索引\n\n- **设计来源：** R4 Admin；Admin V1.1 §9.4—9.5\n- **专业合同：** API §10.5、SECURITY §12.3、KALC §20、PERSISTENCE §6.3\n- **当前工程事实：** 治理Route分散；统一治理聚合对象服务未证；出版表RLS关闭。\n- **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`\n- **施工边界与数据/API/事件/权限：** ADD聚合/索引投影；保留ReviewerDecision、适用OwnerReleaseConfirmation、AssetReviewDecision、Gate和原始AuditEvent真源。\n- **依赖与责任角色：** Admin/Governance/API/Security/Persistence Owner；依赖H-13/H-09。\n- **验收与回归：** 原始对象/Revision可追溯、报告过期识别、追加审计、幂等与角色负测；R-11/R-12。\n- **失败、恢复与回滚：** 证据缺失待补证；投影可重建；回滚聚合投影不删审计。\n- **HOLD/DEFER及解除条件：** H-13 NOT_IMPLEMENTED；H-09 HOLD。\n- **专业授权门：** 不建治理真源/表/API/RLS；需Admin专业授权。\n",
+      "assessment": {
+        "delta": [
+          "owner_decision_boundary"
+        ],
+        "review": "OwnerReleaseConfirmation改为仅在Owner保留事项触发时记录；其他治理对象与原始Reviewer/Gate/Audit真源不变。避免把Owner终签错误扩大为每个治理对象的普遍前置。",
+        "currentEdgeImpact": "ADM-012以A02作为知识资产治理详情直接边的历史裁定可继续作为候选；C04/A04仅作相邻流程/身份依赖，需逐项复核。"
+      }
+    },
+    {
+      "mapping_id": "A-03",
+      "old_section": "##### A-03｜Owner责任、独立Reviewer与Gate分离\n\n- **设计来源：** R4 Admin；Admin V1.1 §3—6/9\n- **专业合同：** SECURITY、KALC、API、H1/H2/H3\n- **当前工程事实：** Operator/发布链部分存在；独立Reviewer/Gate实际闭环未证明；10表RLS关闭。\n- **B2最终双轴裁决：** `HOLD + KEEP`\n- **施工边界与数据/API/事件/权限：** KEEP三种责任分离；OwnerReleaseConfirmation、ReviewerDecision、专业Gate不可合并。\n- **依赖与责任角色：** M5 Gate/Reviewer、Security/DB、Admin Owner；依赖H-01/H-09。\n- **验收与回归：** Creator/Operator自审拒绝；独立Reviewer与Gate资格正反；Owner终签单独记录。\n- **失败、恢复与回滚：** 资格失败停止发布；恢复重验；回滚关闭入口不复活资格。\n- **HOLD/DEFER及解除条件：** H-01/H-09 HOLD。\n- **专业授权门：** 不启用Reviewer/Gate、不改RLS；需独立授权。\n",
+      "current_section": "##### A-03｜Owner责任、独立Reviewer与Gate分离\n\n- **设计来源：** R4 Admin；Admin V1.1 §3—6/9\n- **专业合同：** SECURITY、KALC、API、H1/H2/H3\n- **原调查快照（当前状态见CAPABILITY_STATUS §1、§3和H-09）：** Operator/发布链部分存在；独立Reviewer/Gate实际闭环未证明；10表RLS关闭。\n- **B2最终双轴裁决：** `HOLD + KEEP`\n- **施工边界与数据/API/事件/权限：** KEEP三种责任分离；仅适用时的OwnerReleaseConfirmation、ReviewerDecision、专业Gate不可合并。\n- **依赖与责任角色：** M5 Gate/Reviewer、Security/DB、Admin Owner；依赖H-01/H-09。\n- **验收与回归：** Creator/Operator自审拒绝；独立Reviewer与Gate资格正反；Owner保留决定（仅适用时）单独记录。\n- **失败、恢复与回滚：** 资格失败停止发布；恢复重验；回滚关闭入口不复活资格。\n- **HOLD/DEFER及解除条件：** H-01/H-09 HOLD。\n- **专业授权门：** 不启用Reviewer/Gate、不改RLS；需独立授权。\n",
+      "assessment": {
+        "delta": [
+          "current_snapshot",
+          "owner_decision_boundary",
+          "acceptance"
+        ],
+        "review": "Owner保留决定仅在适用时单独记录；Owner=Creator仍按Creator规则，不能自审，也不自动触发发布终签；独立Reviewer和G0-G5 Gate分离。",
+        "currentEdgeImpact": "ADM-004/006/008/031及Studio交付类能力须区分审核、Owner保留事项、Gate三类责任，不得把A03扩大为所有Owner终签的直接映射。"
+      }
+    },
+    {
+      "mapping_id": "P-02",
+      "old_section": "##### P-02｜PersonalDataGrant唯一真源、私有数据Owner与RLS\n\n- **设计来源：** R4 Personal Space；PS V1.1 §3/8.2—8.5\n- **专业合同：** SECURITY §12.2、API §10.1、PERSISTENCE §6.1\n- **当前工程事实：** 个人领域服务/Grant未发现；10表RLS关闭；EXP跨Owner风险未关闭。\n- **B2最终双轴裁决：** `HOLD + ADD`\n- **施工边界与数据/API/事件/权限：** Security唯一拥有PersonalDataGrant语义；API仅申请/查询/撤回；Persistence仅物理绑定；默认DENY。\n- **依赖与责任角色：** Identity/Security/DB/PS/API/Persistence Owner；依赖H-09/H-10/H-14。\n- **验收与回归：** 匿名/跨Owner/跨Project/无Grant/范围外/过期/撤回拒绝；撤权阻断读取/推断/外传/缓存；R-11。\n- **失败、恢复与回滚：** Grant/策略查询失败DENY；恢复重核；回滚关闭个人域入口。\n- **HOLD/DEFER及解除条件：** H-09/H-10/H-14 HOLD。\n- **专业授权门：** 不建Grant表、不改RLS/权限/API；需独立专业授权。\n",
+      "current_section": "##### P-02｜PersonalDataGrant唯一真源、私有数据Owner与RLS\n\n- **设计来源：** R4 Personal Space；PS V1.1 §3/8.2—8.5\n- **专业合同：** SECURITY §12.2、API §10.1、PERSISTENCE §6.1\n- **原调查快照（当前状态见CAPABILITY_STATUS §1、§3和H-09）：** 个人领域服务/Grant未发现；10表RLS关闭；EXP跨Owner风险未关闭。\n- **B2最终双轴裁决：** `HOLD + ADD`\n- **施工边界与数据/API/事件/权限：** Security唯一拥有PersonalDataGrant语义；API仅申请/查询/撤回；Persistence仅物理绑定；默认DENY。\n- **依赖与责任角色：** Identity/Security/DB/PS/API/Persistence Owner；依赖H-09/H-10/H-14。\n- **验收与回归：** 匿名/跨Owner/跨Project/无Grant/范围外/过期/撤回拒绝；撤权阻断读取/推断/外传/缓存；R-11。\n- **失败、恢复与回滚：** Grant/策略查询失败DENY；恢复重核；回滚关闭个人域入口。\n- **HOLD/DEFER及解除条件：** H-09/H-10/H-14 HOLD。\n- **专业授权门：** 不建Grant表、不改RLS/权限/API；需独立专业授权。\n",
+      "assessment": {
+        "delta": [
+          "snapshot_label_only"
+        ],
+        "review": "§6.1仅将当前工程事实改标为历史快照；PersonalDataGrant唯一语义、默认DENY、Owner/Project隔离和撤权责任不变。原10表RLS关闭为旧快照，当前权限必须以最新DB审计为准。",
+        "currentEdgeImpact": "本轮54项历史影响清单没有P02引用；仍需全308关系扫描。"
+      }
+    },
+    {
+      "mapping_id": "C-04",
+      "old_section": "##### C-04｜Studio→Admin→WATCH\n\n- **设计来源：** R4 Studio/Admin/WATCH；三份V1.1规范\n- **专业合同：** KALC、API、SECURITY、PERSISTENCE、AGENT_PRO、H1\n- **当前工程事实：** 局部发布链存在；10表RLS关闭；独立Reviewer/Gate与同一作品八维未验证。\n- **B2最终双轴裁决：** `HOLD + ADAPT`\n- **施工边界与数据/API/事件/权限：** KEEP唯一Studio→Admin→Publication→WATCH链；局部适配交接，不复制作品/发布/Gate真源。\n- **依赖与责任角色：** Studio/Admin/Publication/WATCH/M5 Gate/Security Owner；依赖H-01/H-02/H-06/H-07/H-09。\n- **验收与回归：** 同一Creator/Project/Root/WorkRevision全链、独立Reviewer、Owner终签、G5/rights/撤权；R-06—R-10。\n- **失败、恢复与回滚：** 任一安全/资格失败停止发布消费；恢复同一作品链；回滚关闭新交接，保留审计。\n- **HOLD/DEFER及解除条件：** H-01/H-02/H-06/H-07/H-09 HOLD。\n- **专业授权门：** 不改生产链、RLS、Gate、Runtime；需M5/阶段C授权。\n",
+      "current_section": "##### C-04｜Studio→Admin→WATCH\n\n- **设计来源：** R4 Studio/Admin/WATCH；三份V1.1规范\n- **专业合同：** KALC、API、SECURITY、PERSISTENCE、AGENT_PRO、H1\n- **原调查快照（当前状态见CAPABILITY_STATUS §1、§3和H-09）：** 局部发布链存在；10表RLS关闭；独立Reviewer/Gate与同一作品八维未验证。\n- **B2最终双轴裁决：** `HOLD + ADAPT`\n- **施工边界与数据/API/事件/权限：** KEEP唯一Studio→Admin→Publication→WATCH链；局部适配交接，不复制作品/发布/Gate真源。\n- **依赖与责任角色：** Studio/Admin/Publication/WATCH/M5 Gate/Security Owner；依赖H-01/H-02/H-06/H-07/H-09。\n- **验收与回归：** 同一Creator/Project/Root/WorkRevision全链、独立Reviewer、适用Owner保留决定、G5/rights/撤权；R-06—R-10。\n- **失败、恢复与回滚：** 任一安全/资格失败停止发布消费；恢复同一作品链；回滚关闭新交接，保留审计。\n- **HOLD/DEFER及解除条件：** H-01/H-02/H-06/H-07/H-09 HOLD。\n- **专业授权门：** 不改生产链、RLS、Gate、Runtime；需M5/阶段C授权。\n",
+      "assessment": {
+        "delta": [
+          "current_snapshot",
+          "owner_decision_boundary",
+          "acceptance"
+        ],
+        "review": "Studio→Admin→Publication→WATCH唯一链不变；Owner终签改为适用Owner保留决定，发布/撤回、精确Revision、独立Reviewer、Gate、G5/rights/撤权验收保持。",
+        "currentEdgeImpact": "WAT/ADM/STD/XWK关联需分清发布链主责与Reviewer/Owner/Gate边界；不得把C04作为所有跨域状态能力的直接主责。"
+      }
+    },
+    {
+      "mapping_id": "C-06",
+      "old_section": "##### C-06｜六工作面↔唯一墨痕\n\n- **设计来源：** R4全平台唯一Host；全局底座V1.1\n- **专业合同：** EXPERIENCE、AGENT、AGENT_PRO、API、PERSISTENCE、SECURITY\n- **当前工程事实：** 唯一Host UI、六工作面Adapter注册声明及ContextEnvelopeV1/TaskReceipt/ExecutionReceiptRef/CheckpointRef前端类型均已存在；Host Live Runtime、真实任务/事件/Receipt回传和跨面闭环未接通。不得把类型或Adapter声明计作Runtime能力。\n- **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`\n- **施工边界与数据/API/事件/权限：** 复用G-04/G-05唯一层级；工作面只供最小情境；不建页面专属Agent/第二任务真源。\n- **依赖与责任角色：** Global Experience/Agent Runtime Owner；依赖G-01/G-04/G-05及各面授权。\n- **验收与回归：** 跨六面单Host、Envelope最小化、Task/Execution Receipt区分、撤权/恢复/静音状态；R-08。\n- **失败、恢复与回滚：** Runtime失败静态降级；恢复重核；回滚Host接线不影响页面主流程。\n- **HOLD/DEFER及解除条件：** H-07/H-11保持。\n- **专业授权门：** 不接Runtime/Provider/个人数据；需Agent Runtime授权。\n",
+      "current_section": "##### C-06｜六工作面↔唯一墨痕\n\n- **设计来源：** R4全平台唯一Host；全局底座V1.1\n- **专业合同：** EXPERIENCE、AGENT、AGENT_PRO、API、PERSISTENCE、SECURITY\n- **当前工程事实：** 唯一Host UI、六工作面Adapter注册声明及ContextEnvelopeV1/TaskReceipt/ExecutionReceiptRef/CheckpointRef前端类型均已存在；Host Live Runtime、真实任务/事件/Receipt回传和跨面闭环未接通。不得把类型或Adapter声明计作Runtime能力。\n- **B2最终双轴裁决：** `NEW_ENGINEERING + ADD`\n- **施工边界与数据/API/事件/权限：** 复用G-04/G-05唯一层级；工作面只供最小情境；不建页面专属Agent/第二任务真源。\n- **依赖与责任角色：** Global Experience/Agent Runtime Owner；依赖G-01/G-04/G-05及各面授权。\n- **验收与回归：** 跨六面单Host、Envelope最小化、Task/Execution Receipt区分、撤权/恢复/静音状态；R-01/R-02/R-04/R-05/R-13。\n- **失败、恢复与回滚：** Runtime失败静态降级；恢复重核；回滚Host接线不影响页面主流程。\n- **解除条件：** 六面逐面验证真实合法情境和任务续接，异常及恢复均留可回读证据。\n- **专业授权门：** 适用§13.6.1与工作协议§6。接入不自动授权个人数据读取或外发。\n",
+      "assessment": {
+        "delta": [
+          "acceptance",
+          "hold_release",
+          "authorization"
+        ],
+        "review": "验收扩展R01/R02/R04/R05/R13；增加六面逐面真实合法情境和任务续接回执；按§13.6.1与工作协议§6接入，明确接入不自动授权个人数据读取或外发。",
+        "currentEdgeImpact": "GL003可保留C06上下文关联；C06是跨面唯一Host协作合同，不自动覆盖各面业务对象的主责边。"
+      }
+    },
+    {
+      "mapping_id": "M5-01",
+      "old_section": "##### M5-01｜唯一D/L/G→作品发布消费链\n\n- **设计来源：** R4 Studio/Admin/WATCH；MHKA-03/05\n- **专业合同：** KALC、PERSISTENCE、API、SECURITY\n- **当前工程事实：** D/L/G、发布链、资格Reader部分存在；10表RLS关闭；同一真实作品闭环未验证。\n- **B2最终双轴裁决：** `HOLD + KEEP`\n- **施工边界与数据/API/事件/权限：** 唯一D00—D05/L0—L5/G0—G5、Runner/Registry、13类资产、WorkRevision、PublishedPointer全部保留。\n- **依赖与责任角色：** M5工程/Gate/DB/Security Owner；依赖H-01/H-02/H-06/H-09。\n- **验收与回归：** 同一真实作品八维、资格独立性、Revision/rights/撤权/恢复；R-06—R-10。\n- **失败、恢复与回滚：** 资格失败关闭；回滚不覆盖不可变资产/审计。\n- **HOLD/DEFER及解除条件：** H-01/H-02/H-06/H-09 HOLD。\n- **专业授权门：** 不得改D/L/G/Gate/Registry/Runner/DB；需专业授权。\n",
+      "current_section": "##### M5-01｜唯一D/L/G→作品发布消费链\n\n- **设计来源：** R4 Studio/Admin/WATCH；MHKA-03/05\n- **专业合同：** KALC、PERSISTENCE、API、SECURITY\n- **原调查快照（当前状态见CAPABILITY_STATUS §1、§3和H-09）：** D/L/G、发布链、资格Reader部分存在；10表RLS关闭；同一真实作品闭环未验证。\n- **B2最终双轴裁决：** `HOLD + KEEP`\n- **施工边界与数据/API/事件/权限：** 唯一D00—D05/L0—L5/G0—G5、Runner/Registry、13类资产、WorkRevision、PublishedPointer全部保留。\n- **依赖与责任角色：** M5工程/Gate/DB/Security Owner；依赖H-01/H-02/H-06/H-09。\n- **验收与回归：** 同一真实作品八维、资格独立性、Revision/rights/撤权/恢复；R-06—R-10。\n- **失败、恢复与回滚：** 资格失败关闭；回滚不覆盖不可变资产/审计。\n- **HOLD/DEFER及解除条件：** H-01/H-02/H-06/H-09 HOLD。\n- **专业授权门：** 不得改D/L/G/Gate/Registry/Runner/DB；需专业授权。\n",
+      "assessment": {
+        "delta": [
+          "snapshot_label_only"
+        ],
+        "review": "当前事实改标为CAPABILITY_STATUS/H09历史快照；唯一D00-D05/L0-L5/G0-G5、13类资产、WorkRevision、PublishedPointer的设计范围不变。RLS旧数字不能当当前事实。",
+        "currentEdgeImpact": "DLG009/KNO006/007/021/022/025及WAT发布消费能力的M501关系仍需按当前资格/消费合同逐项验证。"
+      }
+    },
+    {
+      "mapping_id": "M5-02",
+      "old_section": "##### M5-02｜Agent+Provider双主体协作\n\n- **设计来源：** R4全局墨痕/Studio；MHKA-04\n- **专业合同：** AGENT、AGENT_PRO、EXPERIENCE、API、PERSISTENCE\n- **当前工程事实：** 63方法/19 Skill合同与局部派工API存在；真实双主体Receipt/费用/恢复未验证。\n- **B2最终双轴裁决：** `HOLD + KEEP`\n- **施工边界与数据/API/事件/权限：** 保留唯一Agent与Provider分工；TaskReceipt/ExecutionReceipt/Checkpoint按唯一Owner分层；不新增Provider或费用。\n- **依赖与责任角色：** Agent Runtime/Professional Owner；依赖G-04/G-05及M4/M5授权。\n- **验收与回归：** 同一Root真实调用、贡献、费用、幂等、Receipt、Checkpoint恢复和用户控制；R-08。\n- **失败、恢复与回滚：** Provider结果未知不得盲重试；恢复先查Receipt；回滚停用新增调用，不丢审计。\n- **HOLD/DEFER及解除条件：** H-07 HOLD；真实Runtime/Provider NOT_RUN。\n- **专业授权门：** 不切换模型/Provider/密钥/订阅/费用，不改Runtime。\n",
+      "current_section": "##### M5-02｜Agent+Provider双主体协作\n\n- **设计来源：** R4全局墨痕/Studio；MHKA-04\n- **专业合同：** AGENT、AGENT_PRO、EXPERIENCE、API、PERSISTENCE\n- **当前工程事实：** 63方法/19 Skill合同与局部派工API存在；真实双主体Receipt/费用/恢复未验证。\n- **B2最终双轴裁决：** `HOLD + KEEP`\n- **施工边界与数据/API/事件/权限：** 保留唯一Agent与Provider分工；TaskReceipt/ExecutionReceipt/Checkpoint按唯一Owner分层；不新增Provider或费用。\n- **依赖与责任角色：** Agent Runtime/Professional Owner；依赖G-04/G-05及M4/M5授权。\n- **验收与回归：** 同一Root真实调用、贡献、费用、幂等、Receipt、Checkpoint恢复和用户控制；R-06/R-13。\n- **失败、恢复与回滚：** Provider结果未知不得盲重试；恢复先查Receipt；回滚停用新增调用，不丢审计。\n- **解除条件：** 已有Provider调用证据按对象继承，Host协作按同一Root另验。\n- **专业授权门：** 按§13.6.1复用M5，不切换模型、Provider、密钥、订阅或扩费。\n",
+      "assessment": {
+        "delta": [
+          "acceptance",
+          "hold_release",
+          "authorization"
+        ],
+        "review": "验收从R08细化为R06/R13；已有Provider调用证据按对象继承，Host协作按同一Root另验；按§13.6.1复用M5，不切换模型/Provider/密钥/订阅或扩费。",
+        "currentEdgeImpact": "Provider调用能力与Host任务协作分开；不得把既有Provider调用记录等同跨面Host链PASS。"
+      }
+    },
+    {
+      "mapping_id": "AUTH-01",
+      "old_section": "##### AUTH-01｜Session/Principal/Account/Owner/Project/Membership\n\n- **设计来源：** R4账户/身份呈现；PS V1.1 §8.4\n- **专业合同：** SECURITY、API、PERSISTENCE\n- **当前工程事实：** Session/Owner部分存在；Membership/Grant未证；EXP Operator跨Owner；10表RLS关闭。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`\n- **施工边界与数据/API/事件/权限：** 复用认证真源；Principal/Account分离；ProductLevel、AccountStatus、Membership、GovernanceGrant、PersonalDataGrant独立。\n- **依赖与责任角色：** Identity/Security/DB Owner；依赖H-09/H-10/H-14。\n- **验收与回归：** 匿名/禁用/过期/跨Owner/跨Project/无Membership/无Grant拒绝；会话撤权即时失效。\n- **失败、恢复与回滚：** 授权状态未知DENY；恢复重新验证主体；回滚不恢复旧会话/Grant。\n- **HOLD/DEFER及解除条件：** H-09/H-10/H-14 HOLD。\n- **专业授权门：** 不改身份权限/Session/RLS；需Security/DB授权。\n",
+      "current_section": "##### AUTH-01｜Session/Principal/Account/Owner/Project/Membership\n\n- **设计来源：** R4账户/身份呈现；PS V1.1 §8.4\n- **专业合同：** SECURITY、API、PERSISTENCE\n- **原调查快照（当前状态见CAPABILITY_STATUS §1、§3和H-09）：** Session/Owner部分存在；Membership/Grant未证；EXP Operator跨Owner；10表RLS关闭。\n- **B2最终双轴裁决：** `ADAPT_EXTEND + ADAPT`\n- **施工边界与数据/API/事件/权限：** 复用认证真源；Principal/Account分离；ProductLevel、AccountStatus、Membership、GovernanceGrant、PersonalDataGrant独立。\n- **依赖与责任角色：** Identity/Security/DB Owner；依赖H-09/H-10/H-14。\n- **验收与回归：** 匿名/禁用/过期/跨Owner/跨Project/无Membership/无Grant拒绝；会话撤权即时失效。\n- **失败、恢复与回滚：** 授权状态未知DENY；恢复重新验证主体；回滚不恢复旧会话/Grant。\n- **HOLD/DEFER及解除条件：** H-09/H-10/H-14 HOLD。\n- **专业授权门：** 不改身份权限/Session/RLS；需Security/DB授权。\n",
+      "assessment": {
+        "delta": [
+          "snapshot_label_only"
+        ],
+        "review": "当前事实改标为历史快照；Session/Owner/Membership/Grant的设计边界不变。Operator跨Owner是否有Grant不能从通用helper分支推断；须按X03/权限数据库与部署身份重核。",
+        "currentEdgeImpact": "当前54项清单没有AUTH01引用；其跨域关系仍需全308反向搜索。"
+      }
+    },
+    {
+      "mapping_id": "AUTH-02",
+      "old_section": "##### AUTH-02｜私有Schema/RLS/migration/API-081安全\n\n- **设计来源：** R4个人空间/WATCH；SECURITY/PERSISTENCE V1.1合同\n- **专业合同：** SECURITY、PERSISTENCE、API\n- **当前工程事实：** 10表RLS关闭；watch_sessions RLS开但0策略；explore_sessions RLS开但无policy；API-081三列Schema与Route不一致；2条历史孤儿。\n- **B2最终双轴裁决：** `HOLD + ADAPT`\n- **施工边界与数据/API/事件/权限：** 仅形成最小Schema/RLS/迁移差异和依赖；不得把studio.projects Owner策略推定为子表策略。\n- **依赖与责任角色：** Security/DB/Persistence/WATCH/API Owner；依赖H-02/H-04/H-09/H-10。\n- **验收与回归：** 逐表角色/动作/Owner/Project矩阵；匿名/跨用户/跨Project/Operator/撤权正反PG/HTTP；迁移前后回滚。\n- **失败、恢复与回滚：** 预检/策略不明STOP；恢复按备份/回滚方案；历史Watch行不归属任何主体。\n- **HOLD/DEFER及解除条件：** H-02/H-04/H-09/H-10 HOLD。\n- **专业授权门：** 本轮不DDL/Schema/migration/RLS/data/permission写入。\n\n\n**原38项B2分类统计（历史）：** G-01—G-06、X-01—X-03等原38项的原分类统计保持历史记录。本轮增量：G-07为ADAPT_EXTEND+ADAPT；X-04为NEW_ENGINEERING+ADD。当前40项合计：实施性质UI_ONLY 5、ADAPT_EXTEND 14、NEW_ENGINEERING 11、HOLD 10、DEFER 0；工程动作KEEP 5、ADAPT 18、REPLACE 3、ADD 13、DEFER 1。\n\n",
+      "current_section": "##### AUTH-02｜私有Schema/RLS/migration/API-081安全\n\n- **设计来源：** R4个人空间/WATCH；SECURITY/PERSISTENCE V1.1合同\n- **专业合同：** SECURITY、PERSISTENCE、API\n- **原调查快照（当前状态见CAPABILITY_STATUS §1、§3和H-09）：** 10表RLS关闭；watch_sessions RLS开但0策略；explore_sessions RLS开但无policy；API-081三列Schema与Route不一致；2条历史孤儿。\n- **B2最终双轴裁决：** `HOLD + ADAPT`\n- **施工边界与数据/API/事件/权限：** 形成最小Schema/RLS/迁移差异，STC-00按专业门完成必要整改与隔离验证；不得把studio.projects Owner策略推定为子表策略。\n- **依赖与责任角色：** Security/DB/Persistence/WATCH/API Owner；依赖H-02/H-04/H-09/H-10。\n- **验收与回归：** 逐表角色/动作/Owner/Project矩阵；匿名/跨用户/跨Project/Operator/撤权正反PG/HTTP；迁移前后回滚。\n- **失败、恢复与回滚：** 预检/策略不明STOP；恢复按备份/回滚方案；历史Watch行不归属任何主体。\n- **HOLD/DEFER及解除条件：** H-02/H-04/H-09/H-10 HOLD。\n- **专业授权门：** 按工作协议§6、§13.5及§18.6对账、演练并过安全门后执行，未核清对象禁止盲目迁移。\n\n\n**原38项B2分类统计（历史）：** G-01—G-06、X-01—X-03等原38项的原分类统计保持历史记录。本轮增量：G-07为ADAPT_EXTEND+ADAPT；X-04为NEW_ENGINEERING+ADD。当前40项合计：实施性质UI_ONLY 5、ADAPT_EXTEND 14、NEW_ENGINEERING 11、HOLD 10、DEFER 0；工程动作KEEP 5、ADAPT 18、REPLACE 3、ADD 13、DEFER 1。\n\n",
+      "assessment": {
+        "delta": [
+          "current_snapshot",
+          "implementation_scope",
+          "authorization"
+        ],
+        "review": "§6.1旧快照记10表RLS关闭；当前DB只读核验已见154张应用表均启用RLS，40张RLS开启但无policy；其中public 10张无policy却仍有anon/auth SELECT GRANT。施工授权从本轮不改权限改为STC00按§6/§13.5/§18.6核对演练后执行，未核清对象禁止迁移。",
+        "currentEdgeImpact": "STD-C01/STD-D04与AUTH02的关系需区分身份/提交安全依赖与直接业务映射；当前不能把RLS开关视为策略验收通过。"
+      }
+    }
+  ],
+  "cross_cutting_findings": [
+    "Several entries (S-03, P-02, M5-01, AUTH-01) only relabel old engineering facts as historical snapshots; this does not refresh the underlying status. Current production evidence must supersede them.",
+    "AUTH-02's B3 §6.1 snapshot states 7 tables with RLS disabled at the 2026-12-22 point. Current direct DB query on 2026-12-25 finds 154 application tables across 12 schemas, all with RLS enabled; 40 have no policies. The old RLS-disabled count is stale, but RLS enabled alone is not a security PASS.",
+    "OwnerReleaseConfirmation is now conditional on Owner-reserved matters in A-02/A-03/C-04. Any capability mapping that assumes universal Owner final sign-off must be corrected.",
+    "Runtime/Host collaboration is now explicitly G-04/G-05 joint implementation, with no mutual completion precondition, while G-01/G-06 dependencies are acceptance/adapter relationships rather than blanket build blockers.",
+    "AUTH-02 authorization is clarified: STC-00 may act only after protocol §6, §13.5 and §18.6 reconciliation, rehearsal and security gate; no permission change is authorized by this audit."
+  ],
+  "status": "19/19 §6.1 text deltas reviewed at Mapping responsibility level; capability-level 308 edge revalidation remains separate and incomplete."
+}
