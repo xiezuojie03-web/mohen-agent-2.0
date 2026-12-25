@@ -647,3 +647,12 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - 54项历史Mapping能力已重建V1.73关系边，属于关系层复核，不是根因裁定；当前308×40关系决定306/308，EXP-007/008仍NOT_VERIFIED；40 Mapping首轮覆盖40/40，最终PASS仍0/40。三个计数维度不得混用。
 - 唯一逐ID底表：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json；报告V1.59 §10.6.85。
 - 后续按190项逐项核验当前B3施工级设计、唯一WP子责任、Mapping关系、当前代码/API、数据权限、生产证据、历史整改及D/E根因；已裁定109项只在证据失效/设计语义变化/前序证据不足时定点复核；9项优先恢复原裁定叙述，不重复完整研究。
+
+## A16 308能力根因裁定进度（GL-001，2026-12-25）
+
+- GL-001《全局品牌与产品入口》已完成当前B3 V1.73、G-01/G-03双向Mapping、WP-G4-05/WP-G4-04责任、当前RootLayout/GlobalNav代码及Batch-04生产浏览器证据核验。
+- 最终裁定：NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE。品牌入口在GlobalNav指向HOME `/`，六个工作面生产证据均为单一Host/导航；品牌点击动作没有单独的浏览器URL回执，作为证据限制保留，不虚报点击实测。
+- GL-001唯一直接WP为WP-G4-05（Global Navigation/品牌入口）；WP-G4-04为唯一Host/共享RootLayout支撑依赖。此前G-01 Mapping的WP trace未核实项已由G-03交叉Mapping和WP正式报告补齐，但不代表G-01/G-03最终Mapping PASS或WP最终PASS。
+- 308能力根因裁定记录现为119/308；其中110项有可回读详细裁定（前序109项+本轮GL-001），9项MOH-010/STD-006/STD-B01—B06/STD-R03仍待补逐项根因叙述；189项待裁定。下一项按308母表顺序为GL-004。
+- 唯一逐ID底表已同步GL-001：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json；独立证据：capability-root-cause-GL-001-20261225.json；综合报告V1.60 §10.6.86。
+- Mapping首轮40/40覆盖已完成，但最终PASS仍0/40；当前V1.73关系决定306/308，EXP-007/008仍NOT_VERIFIED；40个WP当前状态独立复核、跨组根因去重和真实用户旅程最终复核仍待完成。
