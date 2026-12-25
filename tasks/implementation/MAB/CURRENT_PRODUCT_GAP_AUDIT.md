@@ -551,7 +551,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 
 - 已完成G-01至G-07、H-01、H-02、X-01至X-04、S-01至S-04、W-01至W-05、C-01至C-04共33项Mapping施工子责任首轮核验（33/40进入子责任审计，0/40最终全量通过）。
 - **C-04｜Studio→Admin→WATCH：PARTIAL_WITH_FINDINGS，不通过。** Studio精确修订投稿、ST-08冻结快照、Admin Reviewer/Operator分离、ST-09精确发布/撤回、Admin精确WATCH入口及WATCH资格重核均有代码；Batch-09有既有作品的真实生产审核/发布/撤回/恢复切片。但新Project/Root的作品`publication_eligible=false`（display权利未知、G5用途m5-remediation），不能合法发布；Studio缺少Admin退回/决定/发布最终状态回读；Admin Host Adapter仅传选中work ref，taskRef/primary_queue及完整对象返回上下文不全。
-- C-04直接能力13项：DLG-006、WAT-001、WAT-004、WAT-005、STD-D06、STD-D07、ADM-004、ADM-006、ADM-008、ADM-031、XWK-006、XWK-017、XWK-011；上下文/依赖4项：WAT-011、ADM-012、XWK-015、XWK-020。WP-G1G2-02及WP-G3-01等有局部责任/证据，13项直接能力到唯一WP施工子责任尚未全部闭合。
+- C-04直接能力13项：DLG-006、WAT-001、WAT-004、WAT-005、STD-D06、STD-D07、ADM-004、ADM-006、ADM-008、ADM-031、XWK-006、XWK-017、XWK-011；上下文/依赖4项：WAT-011、ADM-012、XWK-015、XWK-020。WP-G1G2-02（G2治理/发布）与WP-G3-01（W-01消费端）有各自独立复核记录，但不等于C-04全链准出；13项直接能力到唯一WP施工子责任尚未全部闭合。DLG-006的能力依据另标记D05专业合同DESIGN_TARGET_NOT_APPLIED，须继续纵向拆解。
 - C-04证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-04-20261225.json`；综合报告V1.58 §10.6.77。
-- **下一项：按B3 V1.73正式Mapping顺序继续C-05。** C-04不通过，直至Studio最终状态回读设计/工程缺口闭合、Admin对象上下文闭合、同一新Creator/Project/Root/WorkRevision合法具备公开资格并完成生产全旅程独立复验。
+- **下一项：按B3 V1.73正式Mapping顺序继续C-05。** C-04不通过，直至Studio最终状态回读设计/工程缺口闭合、Admin对象上下文闭合、D05专业合同目标应用完成、同一新Creator/Project/Root/WorkRevision合法具备公开资格并完成生产全旅程独立复验。
 - 本轮未运行新的浏览器或生产写入，未修改产品代码、API、Schema/Migration、RLS/GRANT、生产数据或部署。
