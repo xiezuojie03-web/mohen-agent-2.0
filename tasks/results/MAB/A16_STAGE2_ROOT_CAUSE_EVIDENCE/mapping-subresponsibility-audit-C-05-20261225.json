@@ -1,0 +1,186 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "mapping": "C-05",
+  "title": "WATCH↔Personal Space",
+  "audited_at": "2026-12-25",
+  "source_head": "7cb131931c32a5c2612d6de045a58705f44d2a7d",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "scope": "当前main源码、B3 V1.73 C-05合同、WP-G3-04、G6工作包报告、Personal/WATCH生产证据与CAPABILITY_STATUS交叉核验；无新生产写入或浏览器复验。",
+  "findings": [
+    {
+      "id": "C05-01",
+      "user_behavior": "用户在WATCH对作品明确收藏",
+      "design": "B3 §11.9.1规定明确用户动作、精确WorkRevision TypedRef、目标端重新鉴权、Saved/Rejected回执；不以观看/停留推断",
+      "engineering": "WatchGallery.tsx仍将收藏按钮disabled；/api/personal/saves存在真实Session、TypedRef、幂等和COMMITTED回执，但WATCH未调用",
+      "classification": [
+        "ENGINEERING_NOT_CONNECTED",
+        "IMPLEMENTATION_SCOPE_HOLD"
+      ],
+      "result": "NOT_CONNECTED"
+    },
+    {
+      "id": "C05-02",
+      "user_behavior": "用户在WATCH对作品写札记",
+      "design": "B3规定显式动作、精确目标引用，札记正文归用户私有",
+      "engineering": "WatchGallery札记按钮disabled；/api/personal/action-notes存在可信Session与真实写入接口，但未见WATCH调用",
+      "classification": [
+        "ENGINEERING_NOT_CONNECTED",
+        "IMPLEMENTATION_SCOPE_HOLD"
+      ],
+      "result": "NOT_CONNECTED"
+    },
+    {
+      "id": "C05-03",
+      "user_behavior": "用户从WATCH或Personal继续同一作品",
+      "design": "必须使用workId+revisionId、设备作用域与WatchSession checkpoint；目标端重新核验资格，不静默切换Revision",
+      "engineering": "Personal WATCH Resume来源发现Route、WATCH adapter/verifier与Registry已实现；验证本人、精确Work/Revision、deviceScope、watchSessionVersion及当前listWatchEligible；ENDED/无进度/资格失效失败关闭",
+      "classification": [
+        "PARTIAL_IMPLEMENTATION",
+        "END_TO_END_UI_NOT_CONNECTED"
+      ],
+      "result": "PARTIAL"
+    },
+    {
+      "id": "C05-04",
+      "user_behavior": "同一用户恢复同一作品/修订/章节",
+      "design": "C-05要求同一对象和精确修订；WatchSession由WATCH拥有，Personal Resume只存checkpoint引用，不复制playhead/章节正文",
+      "engineering": "Batch-17生产证据证明WATCH进度行可持久化、同一账号读取隔离、显式END不复活旧行、显式继续创建新ACTIVE行；Personal adapter读取checkpoint引用并重核，但本轮无同一用户同一作品从Personal点击恢复到WATCH的浏览器复验",
+      "classification": [
+        "PARTIAL_PRODUCTION_EVIDENCE",
+        "E2E_NOT_VERIFIED"
+      ],
+      "result": "PARTIAL"
+    },
+    {
+      "id": "C05-05",
+      "user_behavior": "用户授权Agent/内部服务访问个人数据",
+      "design": "PersonalDataGrant按主体、用途、范围、动作、期限独立授权，默认DENY；撤权后后续消费失效",
+      "engineering": "Grant API支持申请/读取/撤回并拒绝客户端Owner覆盖；生产只读证据显示Grant/Event/Purpose/Grantee均0行，approve返回503 GRANT_ACTIVATION_HOLD；不存在已激活生产Grant可供消费链验证",
+      "classification": [
+        "PRODUCTION_AUTHORIZATION_HOLD",
+        "DATA_PERMISSION_NOT_VERIFIED_FOR_CONSUMER"
+      ],
+      "result": "HOLD"
+    },
+    {
+      "id": "C05-06",
+      "user_behavior": "收藏/札记/Resume真实持久化并可回读",
+      "design": "Personal真源由STC-04拥有；WATCH不得直接写Personal表",
+      "engineering": "Personal Save/Note API及Repository存在；WATCH进度迁移与生产验证存在；Batch-17证明WatchSession持久化，但本轮未取得生产Save/Note正向写入证据，也未完成跨面同对象读回",
+      "classification": [
+        "PERSONAL_OBJECT_STORAGE_EXISTS",
+        "CROSS_SURFACE_PERSISTENCE_NOT_VERIFIED"
+      ],
+      "result": "PARTIAL"
+    },
+    {
+      "id": "C05-07",
+      "user_behavior": "撤权、删除、失效后不再恢复或消费",
+      "design": "Grant撤回、Owner/Revision/资格变化必须目标端重核；失效不复活",
+      "engineering": "Watch Resume verifier每次重核当前资格、本人进度、精确Revision与版本；Personal Grant revoke API存在；但无活跃Grant生产样本，且未取得同一Resume项目的撤权/删除后生产复验",
+      "classification": [
+        "FAIL_CLOSED_CODE_PRESENT",
+        "PRODUCTION_NEGATIVE_PATH_NOT_VERIFIED"
+      ],
+      "result": "PARTIAL"
+    },
+    {
+      "id": "C05-08",
+      "user_behavior": "离开WATCH后从Personal重新进入并继续原位置",
+      "design": "通过Resume checkpoint恢复同一WorkRevision/章节，不将Personal变成观看进度真源",
+      "engineering": "WATCH→Personal来源发现Route已接通，Personal Resume WATCH adapter已启用；WatchGallery三个个人动作仍disabled，跨面入口/回程浏览器旅程未证明",
+      "classification": [
+        "PARTIAL_ADAPTER",
+        "UI_JOURNEY_GAP"
+      ],
+      "result": "PARTIAL"
+    }
+  ],
+  "responsibility": {
+    "source_owner": "STC-05/WATCH adapter and explicit action entry",
+    "target_owner": "STC-04/Personal objects, Resume, Grant and personal data",
+    "shared_dependencies": [
+      "WP-G3-04",
+      "WP-G6-01",
+      "WP-G6-02",
+      "WP-G6-04",
+      "WP-G6-06",
+      "WP-G6-07",
+      "W-02",
+      "H-09",
+      "H-10",
+      "H-14",
+      "H-15",
+      "XWK-009",
+      "XWK-010"
+    ],
+    "caveat": "本轮未完成308项能力与唯一WP施工子责任的逐项纵向映射，不能把工作包级设计准出或STC-06局部生产验证扩大为C-05全链PASS。"
+  },
+  "evidence_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "C-05、§11.9.1、§11.8.8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-04_W-05_C-05_WATCH至Personal适配边界定点依据报告_20261220_V0.1.md",
+      "blob_sha": "c08cc41168eded212a216fcfb6f5a2fce9ff70ab"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md",
+      "blob_sha": "edad6cae082fe8dc558342f677f8ffd94c02bb63"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/lib/personal-behavior-contract.ts",
+      "blob_sha": "675789bfacd21c338a8c6a5e435b5181da50893f"
+    },
+    {
+      "path": "apps/web/app/api/personal/saves/route.ts",
+      "blob_sha": "4ef4208d9227bad5106061dbf11199247a14a8c0"
+    },
+    {
+      "path": "apps/web/app/api/personal/action-notes/route.ts",
+      "blob_sha": "1bf1edbda422e071bbbcda9b95e45d9e236e9d91"
+    },
+    {
+      "path": "apps/web/app/api/personal/resume/watch-sources/route.ts",
+      "blob_sha": "7e3d0421863164fbd8969351eaea74259b483cf8"
+    },
+    {
+      "path": "apps/web/lib/watch-resume-source.ts",
+      "blob_sha": "12900cb0ab142220410d95710369f26a04571281"
+    },
+    {
+      "path": "apps/web/lib/personal-resume-source-registry.ts",
+      "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json",
+      "blob_sha": "d9c79156ca36fa4064c159d3c59eff9424a44440"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_GRANT_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "aace2740233e6e72a1f83ddf424045e507ef3b71"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_EXPERIENCE_P03_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "2d74ad0e72a15359ffe0f1c818fa31f8a4343cce"
+    }
+  ],
+  "limitations": [
+    "本轮没有运行生产浏览器；",
+    "未执行生产写入；",
+    "未取得生产PersonalSave/ActionNote正向写入与跨面回读证据；",
+    "未取得同一Resume项目撤权/删除/Revision失效后重新进入的生产负向旅程证据；",
+    "未完成308能力—40Mapping—WP施工子责任逐项归因。"
+  ]
+}
