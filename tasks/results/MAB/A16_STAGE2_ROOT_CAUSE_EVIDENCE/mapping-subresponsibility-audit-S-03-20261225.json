@@ -1,0 +1,354 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "S-03",
+  "mapping_title": "唯一D/L/G生产链、Runner/Registry与13类资产",
+  "audited_main_head": "6bc9bb2b2631901a93a722c986aba3bf996f9b18",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "section": "S-03; §11.5; §13.4—§13.5"
+  },
+  "mapping_relationship": {
+    "direct_count": 64,
+    "context_or_dependency_count": 41,
+    "direct_capability_ids": [
+      "DLG-001",
+      "DLG-002",
+      "DLG-003",
+      "DLG-007",
+      "DLG-008",
+      "DLG-004",
+      "DLG-005",
+      "DLG-006",
+      "KNO-001",
+      "KNO-002",
+      "KNO-003",
+      "KNO-006",
+      "KNO-007",
+      "KNO-025",
+      "KNO-019",
+      "STD-I01",
+      "STD-I02",
+      "STD-I03",
+      "STD-I04",
+      "STD-I05",
+      "STD-I06",
+      "STD-I07",
+      "STD-I08",
+      "STD-I10",
+      "STD-C14",
+      "STD-C01",
+      "STD-C11",
+      "STD-D04",
+      "STD-D07",
+      "STD-005",
+      "STD-007",
+      "STD-009",
+      "STD-R01",
+      "STD-R03",
+      "STD-R04",
+      "STD-R06",
+      "STD-R07",
+      "STD-R08",
+      "STD-R09",
+      "STD-R10",
+      "STD-R11",
+      "STD-R12",
+      "STD-R13",
+      "STD-R14",
+      "STD-I09",
+      "STD-C06",
+      "STD-D08",
+      "STD-R15",
+      "STD-R16",
+      "GAT-001",
+      "GAT-002",
+      "AST-002",
+      "AST-003",
+      "AST-004",
+      "AST-005",
+      "AST-006",
+      "AST-007",
+      "AST-008",
+      "AST-010",
+      "AST-012",
+      "AST-015",
+      "AST-001",
+      "AST-013",
+      "AST-014"
+    ],
+    "context_or_dependency_capability_ids": [
+      "EXP-023",
+      "EXP-012",
+      "KNO-008",
+      "KNO-009",
+      "KNO-012",
+      "KNO-013",
+      "KNO-014",
+      "KNO-015",
+      "KNO-016",
+      "KNO-017",
+      "KNO-018",
+      "KNO-020",
+      "KNO-010",
+      "KNO-011",
+      "KNO-021",
+      "KNO-022",
+      "KNO-004",
+      "KNO-005",
+      "KNO-023",
+      "PER-011",
+      "PER-019",
+      "PER-020",
+      "STD-008",
+      "STD-C02",
+      "STD-D05",
+      "STD-R05",
+      "STD-010",
+      "STD-B03",
+      "ADM-013",
+      "ADM-014",
+      "ADM-015",
+      "ADM-016",
+      "ADM-017",
+      "ADM-011",
+      "ADM-010",
+      "MOH-009",
+      "GAT-003",
+      "GAT-004",
+      "XWK-007",
+      "XWK-018",
+      "XWK-020"
+    ]
+  },
+  "user_journey": {
+    "goal": "用户提交研究委托后，能否从一个真实Project/Root启动研究，看到D00—D05阶段进度、来源和原件、各阶段结果与独立资格，并在中断后从同一运行安全恢复；是否不会把Runner成功误认为Gate通过，也不会把私有候选资产误认为正式知识。"
+  },
+  "registry": {
+    "path": "specs/data-production/production-registry.json",
+    "blob_sha": "eca1c511148a8bfbb5787c727e8b515a4c8cabf6",
+    "schema_version": "4.0-target",
+    "status": "ACTIVE_AUTHORIZED",
+    "activation": {
+      "enabled": true,
+      "reason": "M5 isolated local activation (MAB step 2 batch C): owner-authorized remediation scope on the local isolated database, D00-D05 enabled via the bound private-evidence adapters and the local execution authorizer; production deployment is not authorized by this status."
+    },
+    "jobs": [
+      {
+        "job_id": "d00.source-intake",
+        "stage": "D00",
+        "data_layer": "L0",
+        "exit_gate": "G0",
+        "executor": "pipelines/data-production/executors/d00-source-intake.mjs",
+        "enabled": true,
+        "qualification_write_owner": "independent-G0"
+      },
+      {
+        "job_id": "d01.carrier-reading",
+        "stage": "D01",
+        "data_layer": "L1",
+        "exit_gate": "G1",
+        "executor": "pipelines/data-production/executors/d01-carrier-reading.mjs",
+        "enabled": true,
+        "qualification_write_owner": "independent-G1"
+      },
+      {
+        "job_id": "d02.material-understanding",
+        "stage": "D02",
+        "data_layer": "L2",
+        "exit_gate": "G2",
+        "executor": "pipelines/data-production/executors/d02-material-understanding.mjs",
+        "enabled": true,
+        "qualification_write_owner": "independent-G2"
+      },
+      {
+        "job_id": "d03.world-construction",
+        "stage": "D03",
+        "data_layer": "L3",
+        "exit_gate": "G3",
+        "executor": "pipelines/data-production/executors/d03-world-construction.mjs",
+        "enabled": true,
+        "qualification_write_owner": "independent-G3"
+      },
+      {
+        "job_id": "d04.humanistic-discovery",
+        "stage": "D04",
+        "data_layer": "L4",
+        "exit_gate": "G4",
+        "executor": "pipelines/data-production/executors/d04-humanistic-discovery.mjs",
+        "enabled": true,
+        "qualification_write_owner": "independent-G4"
+      },
+      {
+        "job_id": "d05.read-model-publication",
+        "stage": "D05",
+        "data_layer": "L5",
+        "exit_gate": "G5",
+        "executor": "pipelines/data-production/executors/d05-read-model-publication.mjs",
+        "enabled": true,
+        "qualification_write_owner": "independent-G5"
+      }
+    ],
+    "load_registry_invariants": "registry loader validates schema; exactly six jobs; every D00-D05 stage present once; stage alignment; draft registry cannot enable jobs."
+  },
+  "production_route": {
+    "path": "apps/web/app/api/studio/research-tasks/[id]/production/route.ts",
+    "blob_sha": "cb60f34bab99aae016b338c2992c1290f75e3cd4",
+    "confirmed": [
+      "requires authenticated session and task Owner access (operator bypass disabled)",
+      "task must be done",
+      "task checkpoint must bind a Project",
+      "requires exact selected original_id and page_number",
+      "original must be STORED_VERIFIED and match project",
+      "source registration must match original_id/project/hash/content_type/asset_revision/byte_size",
+      "upload start and verified timestamps must form a valid acquisition receipt",
+      "uses latest D00 execution authorization; returns run_id/authorization state",
+      "one action advances at most one D stage; D01-D05 each require separate one-time stage authorization"
+    ],
+    "limitation": "This proves route-side guards in source code, not a current production execution or successful live stage."
+  },
+  "orchestrator": {
+    "path": "pipelines/data-production/orchestrator/orchestrator.mjs",
+    "blob_sha": "f8b1edd9738d368ec30b898e2055bfc4a44b5119",
+    "confirmed": [
+      "uses one Registry passed by the Runner; caller context.registry cannot replace authorized Registry",
+      "stage Producer PASS is rechecked against current independent qualification for exact stage/input/output",
+      "if independent qualification is missing/unavailable, result becomes HOLD and outputs are cleared",
+      "does not infer next-stage handoff from arbitrary first output",
+      "private original path creates typed D02 request only for byte-verifiable C01; C02 remains typed-request HOLD until independent transcription exists"
+    ]
+  },
+  "gate_service": {
+    "path": "pipelines/data-production/orchestrator/independent-gate-service.mjs",
+    "blob_sha": "cc2f63d4cfee92fd3ddd7605a50f89b23d4040e3",
+    "contract_path": "specs/data-production/gates/gate-contracts.v3.json",
+    "contract_status": "DESIGN_TARGET_NOT_APPLIED",
+    "confirmed": [
+      "independent process exposes /decide, /revoke, /current",
+      "review requires signerPool distinct from readerPool and independent credential",
+      "reviewer identity/binding/job/scope/purpose are authenticated server-side",
+      "target allowance is checked before signing",
+      "raw bearer token is hashed before DB lookup; DB transaction commit required"
+    ],
+    "runtime_test": "tests/data-production/independent-gate-service-runtime.test.mjs explicitly asserts service disabled when not enabled; HTTPS runtime requires TLS and dedicated runtime config.",
+    "limitation": "Code and isolated tests establish implementation shape only; contract says DESIGN_TARGET_NOT_APPLIED and no fresh evidence proves the independent Gate service is enabled/active in current production."
+  },
+  "assets": {
+    "path": "packages/data-access/src/studio-asset-repository.mjs",
+    "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823",
+    "all_13_kinds": [
+      "research_brief",
+      "source_anchor",
+      "reading_note",
+      "evidence_note",
+      "spacetime_candidate",
+      "relation_hypothesis",
+      "humanistic_insight",
+      "research_collection",
+      "director_plan",
+      "media_selection",
+      "work_revision",
+      "citation_snapshot",
+      "consented_feedback"
+    ],
+    "private_candidate_kinds": [
+      "research_brief",
+      "source_anchor",
+      "reading_note",
+      "evidence_note",
+      "spacetime_candidate",
+      "relation_hypothesis",
+      "humanistic_insight",
+      "research_collection",
+      "citation_snapshot",
+      "consented_feedback"
+    ],
+    "canonical_kinds": [
+      "director_plan",
+      "media_selection",
+      "work_revision"
+    ],
+    "semantics": "10 private candidate asset kinds are persisted through this repository; director_plan, media_selection and work_revision are explicitly refused here and must remain on canonical dedicated services. Stored candidates default WORKING/RESTRICTED/UNASSESSED with UNKNOWN rights/dependencies; persistence is not formal L qualification or publication.",
+    "test_path": "tests/data-production/studio-asset-repository.integration.mjs",
+    "test_blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301",
+    "test_scope": "isolated synthetic PostgreSQL test database; validates owner isolation, immutable revisions, idempotency, CAS, source/dependency resolution, use-event traceability, 10 private kinds and refusal of 3 canonical kinds; not production evidence."
+  },
+  "historical_live_evidence": {
+    "source": "V1.54 §10.6.21 and prior Stage-2 evidence",
+    "status": "BLOCKED_AT_QUALIFIED_SOURCE",
+    "details": "Observed live task events but L0-L4 remained zero, no materials/originals, D00-D05 did not run, and source candidates were not qualified. This is a prior real production snapshot, not a fresh query in this turn.",
+    "full_journey": "No same-Project/Root production evidence currently establishes D00→D05 plus current G0→G5 and 13 asset lifecycle."
+  },
+  "findings": [
+    {
+      "id": "S03-F01",
+      "status": "CONFIRMED",
+      "class": "D design + E implementation",
+      "finding": "One six-stage Registry/Runner exists and enforces one unique stage owner for each D00-D05; each stage is aligned to L0-L5 and G0-G5. This confirms a single architectural chain, not production activation."
+    },
+    {
+      "id": "S03-F02",
+      "status": "CONFIRMED_WITH_BOUNDARY",
+      "class": "E deployment/activation",
+      "finding": "production-registry.json status ACTIVE_AUTHORIZED and enabled=true refer explicitly to M5 isolated local database activation; the activation reason explicitly says production deployment is not authorized. Treating the enabled flag as production readiness would be a false positive."
+    },
+    {
+      "id": "S03-F03",
+      "status": "CONFIRMED",
+      "class": "E implementation",
+      "finding": "Studio production route enforces verified original bytes metadata, same-Project binding, source registration integrity and acquisition timestamps before requestProduction; D00 authorization is separately read and checked."
+    },
+    {
+      "id": "S03-F04",
+      "status": "CONFIRMED",
+      "class": "E implementation",
+      "finding": "Each D stage advances separately; every D01-D05 transition requires its own one-time authorization; cross-stage skip is rejected."
+    },
+    {
+      "id": "S03-F05",
+      "status": "CONFIRMED_WITH_HOLD",
+      "class": "D/E qualification",
+      "finding": "Orchestrator independently rechecks exact stage/input/output Gate qualification after Producer PASS and converts unavailable/mismatched qualification to HOLD with outputs removed. The independent Gate runtime exists in code but current production activation is not proven; contract remains DESIGN_TARGET_NOT_APPLIED."
+    },
+    {
+      "id": "S03-F06",
+      "status": "CONFIRMED_LIMITED",
+      "class": "E method/typed handoff",
+      "finding": "For private original reading, the D01→D02 typed bridge currently only constructs a byte-verifiable C01 request; C02 requires an independently supported transcription and remains HOLD. A generic claim that all professional methods flow through D/L/G is not supported."
+    },
+    {
+      "id": "S03-F07",
+      "status": "CONFIRMED",
+      "class": "D/E asset boundary",
+      "finding": "13 asset kinds are defined. Ten private candidate types persist in the generic Studio repository; three canonical types (director_plan/media_selection/work_revision) are intentionally refused there and belong to canonical dedicated services. The isolated DB integration test exercises the ten private types and confirms unqualified/unknown-rights status; it is not production proof."
+    },
+    {
+      "id": "S03-F08",
+      "status": "NOT_VERIFIED",
+      "class": "E5 production",
+      "finding": "No fresh same-Project/Root production evidence in this turn verifies an original entering D00 and completing D05 with six current Gate decisions, all intended asset lineage, interruption/recovery and downstream consumers."
+    },
+    {
+      "id": "S03-F09",
+      "status": "CONFIRMED_HISTORICAL_BLOCK",
+      "class": "E production journey",
+      "finding": "Prior Stage-2 live evidence shows BLOCKED_AT_QUALIFIED_SOURCE: no qualified L0 source, no materials/originals, L0-L4 zero and D00-D05 not run. This is historical evidence and must not be presented as a fresh current DB check."
+    },
+    {
+      "id": "S03-F10",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "The 64 direct and 41 context/dependency capability edges are established in the V1.73 crosswalk; the full capability→WP→specific subresponsibility→production evidence mapping for all S-03 responsibilities has not yet been independently completed. Do not infer WP acceptance from Registry/code presence."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS; S-03 first-pass subresponsibility audit entered; Mapping not passed.",
+  "restrictions": [
+    "No code, schema, migration, Storage, RLS, GRANT, permission, runtime or deployment changes.",
+    "No live production dispatch, Provider spend, D00 authorization, Gate signing or production data mutation.",
+    "Local isolated activation is not production authorization.",
+    "No Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
