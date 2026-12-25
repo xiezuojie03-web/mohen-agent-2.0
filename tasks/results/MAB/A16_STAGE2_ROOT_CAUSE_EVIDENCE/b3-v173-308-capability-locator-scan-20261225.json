@@ -34,12 +34,12 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 41,
-    "total_current_v173_relationships_reconfirmed_in_308_scan": 95,
-    "extra_relationship_rows_not_in_54": 41,
+    "additional_current_v173_capability_relationships_reconfirmed": 54,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 108,
+    "extra_relationship_rows_not_in_54": 54,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 95,
-    "remaining_capability_rows_for_step4": 213,
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 108,
+    "remaining_capability_rows_for_step4": 200,
     "extra_direct_edges": 68,
     "extra_context_or_dependency_edges": 55,
     "total_direct_or_cross_cutting_direct_edges": 150,
@@ -6801,7 +6801,7 @@
       "reason": "KNO-018 owns spatial claim object model; X-04 owns EXP spatial presentation; current direct Mapping edge remains unestablished, context/dependency requires separate decision."
     }
   ],
-  "status": "95 unique capability rows have current V1.73 relationship decisions, including all 69 historical explicit Mapping-reference rows plus 41 additional current relationships found by current responsibility/stable-clause search. 213 capability rows remain for full 308×40 bidirectional reconstruction.",
+  "status": "108 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 39 additional current relationships found by current responsibility/stable-clause search. 200 capability rows remain for full 308×40 bidirectional reconstruction.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
