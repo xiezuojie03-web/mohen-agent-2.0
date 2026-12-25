@@ -83,6 +83,7 @@
 - 上述事项按 `OWNER_WORKING_AGREEMENT.md` §6 与AGENTS §6执行。执行方禁止将本节事项再次提交Owner决策或询问。
 
 ## 3. 当前真实缺口（技术/数据状态，执行方按专业链处理，不提交 Owner）
+- **A16 GL-008通知已读管理审计发现（2026-12-25，main `c974f72c`）：** 服务端API/Repository/RLS按当前Principal隔离；但GlobalNav单条及全部已读Mutation缺少请求发起Actor与响应落地时当前Actor一致性校验，账户切换期间旧请求迟到回执可能污染新账户当前UI未读数/已读呈现。归类为已确认前端工程缺陷，尚未整改；生产已读写入回读与并发竞态仍NOT_VERIFIED。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-008-20261225.json`；综合报告V1.64 §10.6.90。
 > 2026-12-22 对照 main（起点 eb0a1fdb，9bfb87bd 授权补明，含本地 STC-06 工程提交与回执，详见 progress）的独立检验。分项结果按其对象、提交及时点继承。
 
 - 四处代码缺陷：已在源码层修复并有隔离行为证据；其中投稿资格链的机器签发与 RLS 读取缺陷已在真实生产 HTTP 投稿路径修复并走通到 ST-08 提交快照（见§1.5）。自然语言入口→审核/发布/WATCH 连续链已在测试作品 `b7334ac0…` 走通（见§1.5），仍不等于线上真人验收。

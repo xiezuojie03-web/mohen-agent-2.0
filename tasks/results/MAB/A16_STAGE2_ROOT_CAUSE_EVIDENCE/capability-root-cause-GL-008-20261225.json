@@ -1,0 +1,142 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-008",
+  "capability_name": "通知已读管理",
+  "audited_at": "2026-12-25",
+  "source_head": "c974f72c662f510aea4ce8bb2639ed44d0eec712",
+  "verdict": "CONFIRMED_ENGINEERING_DEFECT_STALE_ACTOR_MUTATION_RESPONSE_CAN_CORRUPT_CURRENT_ACCOUNT_UI_STATE",
+  "root_cause_type": "ENGINEERING_DEFECT_FRONTEND_MUTATION_RESPONSE_MISSING_ACTOR_GUARD",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_ENGINEERING_FINDING",
+  "user_behavior": "单条/全部已读只更新发起操作时的本人通知列表与服务端未读数；操作期间切换账户时，旧账户请求回执不得覆盖新账户界面状态。跨账户更新必须被服务端拒绝，已读状态必须持久化并可重新读取。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+    "current_b3": "B3 V1.73 §6.1 G-07; WP-G4-06 §6.3",
+    "direct_mapping_edges": [
+      "G-07"
+    ],
+    "context_edges": [
+      "G-03",
+      "AUTH-01"
+    ],
+    "requirements": [
+      "本人Principal限定的单条/全部已读",
+      "PATCH成功后按服务端回执同步状态与unread_count",
+      "跨用户notification_id返回404",
+      "Session失效返回401",
+      "账户身份变化清理旧身份缓存",
+      "已读状态重新GET后保持持久化"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-06",
+    "unique_subresponsibility": "单条及全部已读动作、本人限定、服务端回执与未读数同步、跨用户拒绝、Session失效和账户切换状态隔离。",
+    "evidence": "WP-G4-06 §2/§6.3要求单条只更新当前用户指定通知、全部已读只作用当前用户、成功后按服务端回执同步状态与unread_count、跨用户ID 404、Session失效401。"
+  },
+  "engineering_evidence": {
+    "api": "PATCH使用authenticatedSession并以auth.token调用Repository；跨用户/不存在通知返回404；服务端操作按请求认证Principal执行。",
+    "repository": "markRead同时限制通知ID与actorId；markAllRead限制user_ref=actorId且read=false；signed-session事务内执行并回读unreadCount。",
+    "database": "H1 Migration启用并FORCE RLS；SELECT/UPDATE policy绑定control.current_app_user_id()；撤销PUBLIC/anon/authenticated/service_role权限；mohen_app_runtime仅SELECT/UPDATE且rolbypassrls=false。未发现当前Schema/RLS/GRANT缺陷。",
+    "ui_single": "GlobalNav.markNotificationRead在await PATCH后直接更新当前列表和notificationUnreadCount；未捕获请求发起actor，未在响应落地前比较当前actor。A账户旧PATCH迟到时，A的unread_count可能写入B当前界面。",
+    "ui_all": "GlobalNav.markAllNotificationsRead在await PATCH后无条件把当前列表全部标记read并将未读数置零；未校验请求发起actor与当前actor一致。A账户旧PATCH迟到时，可能错误改写B当前列表的本地已读状态及未读数。",
+    "affected_behavior": "客户端跨身份异步回执竞态，污染当前账户UI状态；服务端Repository/RLS仍阻止跨账户实际数据更新。未发现旧账户通知正文被插入新账户列表的证据，不将其夸大为数据库越权或内容泄露。"
+  },
+  "production_evidence": {
+    "h2_isolated": {
+      "path": "tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md",
+      "environment": "隔离PG17 + 实际Next.js/API + 两个真实注册应用账户与Session + Chromium",
+      "result": "双向跨账户PATCH均404；A单条已读、B全部已读后重新GET持久化；顺序A→B→A切换清缓存；禁用账户401。顺序测试没有覆盖PATCH未返回时切换账户的竞态。"
+    },
+    "current_e2e": "tests/e2e/h1-notifications-spatial.spec.ts覆盖跨用户PATCH、单条/全部已读和顺序切换，未覆盖mutation in-flight时切换身份且旧响应迟到。",
+    "production_limit": "Batch-04生产浏览器证明通知GET及QA/Peer换号读取隔离；未找到生产单条/全部已读写入后重新GET回执，生产写入保持NOT_VERIFIED。"
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP",
+    "engineering": "CONFIRMED_CURRENT_FRONTEND_ENGINEERING_OMISSION",
+    "data": "read字段及user_ref模型存在，未发现Schema缺失或数据损坏证据。",
+    "permission": "API/Repository/RLS本人隔离有效，未发现服务端跨用户写入绕过。",
+    "test": "H2顺序生命周期通过；缺少mutation并发身份切换回归；生产已读写入回读未验证。",
+    "root_cause": "两种已读Mutation未绑定请求发起ActorRef，响应落地时未核验当前身份，旧账户回执可污染新账户UI。"
+  },
+  "findings": [
+    {
+      "id": "GL008-F01",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "单条已读Mutation缺少请求Actor快照及响应落地前Actor一致性检查，旧账户迟到响应可更新当前未读数。"
+    },
+    {
+      "id": "GL008-F02",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "全部已读Mutation缺少Actor一致性检查，旧账户迟到响应可将当前账户列表错误标记已读并将未读数置零。"
+    },
+    {
+      "id": "GL008-F03",
+      "type": "TEST_COVERAGE_GAP",
+      "detail": "H2/E2E只验证顺序切换，未验证单条/全部PATCH in-flight期间切换账户且旧响应迟到。"
+    },
+    {
+      "id": "GL008-F04",
+      "type": "PRODUCTION_EVIDENCE_GAP",
+      "detail": "生产已读写入后重新GET持久化回读及并发竞态均未验证。"
+    }
+  ],
+  "limitations": [
+    "本轮只读审计，未修改代码、API、Repository、Schema、RLS/GRANT或生产数据。",
+    "H2顺序A→B→A测试不能覆盖异步PATCH响应竞态。",
+    "没有真实生产已读写入回执，不以隔离库测试冒充生产PASS。",
+    "未运行真实浏览器竞态测试；当前代码已足以确认缺少Actor保护，复现测试待后续授权整改。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§6.1 G-07; §11.10 G-07"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "G-07 reverse coverage; GL-008 direct_edges=[G-07]"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md",
+      "blob_sha": "bf0cbc01b9286a9e25439eb93717f8f68adece21",
+      "locator": "§2; §5; §6.3; §9"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+      "locator": "markNotificationRead; markAllNotificationsRead"
+    },
+    {
+      "path": "apps/web/app/api/notifications/route.ts",
+      "blob_sha": "659a79f3814ea203fdfd736d00e601f2168470ce",
+      "locator": "PATCH"
+    },
+    {
+      "path": "packages/data-access/src/notification-repository.mjs",
+      "blob_sha": "86a57e800305db58e7854ec7d90bfc4b194967b5",
+      "locator": "markRead; markAllRead; readUnreadCount"
+    },
+    {
+      "path": "supabase/migrations/20261203093956_h1_notifications_spatial_evidence.sql",
+      "blob_sha": "9012cbabb3491e89274df5ba88de198808306737",
+      "locator": "notifications RLS, policies and GRANT"
+    },
+    {
+      "path": "tests/e2e/h1-notifications-spatial.spec.ts",
+      "blob_sha": "72077917aea8fd44d34c12107f0a6702db7bb60a",
+      "locator": "H2 two-user sequential lifecycle tests"
+    },
+    {
+      "path": "tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md",
+      "blob_sha": "75a72a474ab77b5cf700e92623c9d73dc3bb240d",
+      "locator": "H2-H17-02/04/05/06/07"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json",
+      "blob_sha": "5004bd1d7e062c2b14890ba9278fe1cb2a6ad35c",
+      "locator": "production notification GET and QA/Peer read isolation; no PATCH write proof"
+    }
+  ]
+}
