@@ -665,3 +665,12 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - 308能力根因裁定记录现为120/308；其中111项有可回读详细裁定（前序109项+GL-001+GL-004），9项MOH-010/STD-006/STD-B01—B06/STD-R03待补叙述，188项待裁定。下一项按308母表顺序为GL-006。
 - 唯一逐ID底表：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json；独立证据：capability-root-cause-GL-004-20261225.json；综合报告V1.61 §10.6.87。
 - Batch-04生产回执未记录部署commit SHA，本轮未重新跑浏览器；保留部署字节级对齐限制。40项Mapping首轮覆盖40/40，最终PASS仍0/40；当前V1.73关系决定306/308，EXP-007/008仍NOT_VERIFIED。
+
+## A16 308能力根因裁定进度（GL-006，2026-12-25）
+
+- GL-006《搜索反馈与恢复》已完成B3 V1.73 G-07、WP-G4-06责任、当前GlobalNav/API/search/search-feedback代码及Batch-04生产浏览器证据核验。
+- 最终裁定：HISTORICAL_ENGINEERING_DEFECT_CORRECTED_WITH_PRODUCTION_EVIDENCE_LIMITATIONS。设计依据完整；历史错误/降级/空结果/超时状态与重试接线缺陷已在当前main修复。真实生产查询命中1件作品、真实无结果但来源降级时明确显示degraded已有证据；健康空结果、错误重试、8秒超时主要由生产浏览器拦截响应验证，不等于真实生产服务故障演练。
+- GL-006唯一直接WP为WP-G4-06；G-05仅提供统一错误/回执/恢复上下文。GL-005结果身份/知识材料正向命中/资格核验不归入GL-006，仍单独保留。
+- 308能力根因裁定记录现为121/308；其中112项有可回读详细裁定（前序109项+GL-001/GL-004/GL-006），9项MOH-010/STD-006/STD-B01—B06/STD-R03待补叙述，187项待裁定。下一项按308母表顺序为GL-007。
+- 唯一逐ID底表：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json；独立证据：capability-root-cause-GL-006-20261225.json；综合报告V1.62 §10.6.88。
+- Batch-04生产回执未记录部署commit SHA，本轮未重新运行浏览器。40项Mapping首轮覆盖40/40、最终PASS仍0/40；当前V1.73关系决定306/308，EXP-007/008仍NOT_VERIFIED。
