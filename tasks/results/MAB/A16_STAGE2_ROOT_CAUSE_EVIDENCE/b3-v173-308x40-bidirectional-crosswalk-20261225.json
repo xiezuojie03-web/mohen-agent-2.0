@@ -3,7 +3,7 @@
   "audit_date": "2026-12-25",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "audited_head_before_artifact": "3f7c49990021a56cdb4e81804329a882136926ad",
+  "audited_head_before_artifact": "b0aa038b53b4c57d84ac434e2163b6524b524146",
   "authoritative_design": {
     "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
     "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
@@ -60,7 +60,7 @@
     },
     {
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308-capability-locator-scan-20261225.json",
-      "blob_sha": "9af4d0d40960970f52cc863c5434adcad9d81166",
+      "blob_sha": "11d879b9f4b78bd34c01837963ad0cf2d5f100a6",
       "scope": "15 unchanged historical-reference capabilities plus current new relationship search."
     }
   ],
@@ -73,8 +73,8 @@
     "confirmed_no_direct_edge": [
       "KNO-008",
       "KNO-009",
-      "KNO-020",
       "KNO-011",
+      "KNO-020",
       "KNO-023",
       "PER-022"
     ],
