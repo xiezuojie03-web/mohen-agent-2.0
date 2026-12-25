@@ -2966,7 +2966,7 @@
       "context_or_dependency_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "W-01 owns PublishedPointer/G5 eligibility and withdrawal; W-04 owns per-request rights/media proxy and deny-after-revocation. Production HTTP revocation test remains NOT_RUN.",
+      "basis": "W-01 owns PublishedPointer/G5 eligibility and formal withdrawal; W-04 owns per-request rights/media proxy and deny-after-revocation. Production HTTP withdrawal is VERIFIED: Batch-09 BATCH09_PROD_CHAIN_PASS tested publish→WATCH 200→formal withdrawal→WATCH 404→idempotent repeated withdrawal→republish→WATCH 200. The restored publication_id b84d08d2-8097-47ad-b900-e9b5f40b50aa is the current production Studio pointer for work b7334ac0-aa67-46f3-ad09-763bfc17ed66 / studio_revision 98030499-0a89-4176-b0a2-091b815543a8 (source_schema=studio). Batch-16 additionally production-tested source display-rights tightening: pointer retained but catalogue count 0/detail 404; rights restoration restored eligibility. No positive media-byte 200 path is claimed because the only current eligible work has media=[].",
       "candidate_mapping_ids": [],
       "source": "current_v173_new_relationship_search"
     },
