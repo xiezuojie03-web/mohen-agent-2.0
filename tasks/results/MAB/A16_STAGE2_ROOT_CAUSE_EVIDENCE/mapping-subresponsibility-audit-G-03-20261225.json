@@ -234,5 +234,74 @@
     "tests": "No execution receipt; CI at audited code baseline parsed isolated Playwright specs without DB/browser."
   },
   "verdict": "STATIC_NAVIGATION_ACCOUNT_REGISTRATION_AND_LOGOUT_UI_PRESENT; CURRENT_BROWSER_AND_PRODUCTION_VALIDATION_NOT_VERIFIED; GL015_MAPPING_EDGE_REQUIRES_RECONCILIATION",
-  "next": "Continue G-04 sub-responsibility audit; separately reconcile GL-015 direct mapping to G-03 versus P-02 and confirm G-03/GL-003 WP ownership."
+  "next": "Continue G-04 sub-responsibility audit; separately reconcile GL-015 direct mapping to G-03 versus P-02 and confirm G-03/GL-003 WP ownership.",
+  "post_audit_evidence_correction": {
+    "corrected_at": "2026-12-25",
+    "source": "A16 GL-004 capability root-cause audit; Batch-04 production browser evidence dated 2026-12-23",
+    "corrections": [
+      {
+        "finding_id": "G03-F01",
+        "capability_id": "GL-004",
+        "previous_status": "CURRENT_CODE_UPDATED_RUNTIME_NOT_VERIFIED",
+        "updated_status": "CURRENT_CODE_AND_BATCH04_PRODUCTION_RESPONSIVE_NAV_VERIFIED",
+        "evidence": [
+          "apps/web/app/five-ui.css current 768—1279 tablet media query",
+          "Batch-04 viewport checks 1440/1360/1280/1024/900/820/768/767/390/320",
+          "Batch-04 100%-200% zoom and keyboard focus evidence"
+        ],
+        "boundary": "只关闭GL-004响应式导航旧断点缺口；不将GL-010 AccountStatus运行验证或其他G03能力一并判通过。"
+      },
+      {
+        "finding_id": "G03-F06",
+        "updated_status": "PARTIAL_PRODUCTION_BROWSER_VALIDATION",
+        "evidence": [
+          "Batch-04 verifies six-workface navigation shell, responsive breakpoints, no horizontal overflow, keyboard focus outline and zoom switching"
+        ],
+        "remaining": [
+          "screen-reader tests",
+          "reduced-motion tests",
+          "production deployment commit SHA alignment",
+          "GL-010/GL-011/GL-012 account/registration/logout-specific runtime evidence"
+        ],
+        "boundary": "原NOT_RUN结论对GL-004已被后续Batch-04证据部分取代；对其余辅助技术和账户能力仍保留。"
+      },
+      {
+        "finding_id": "G03-F03",
+        "updated_status": "PARTIALLY_RESOLVED_BY_CAPABILITY_SPLIT",
+        "evidence": [
+          "WP-G4-05 formal scope explicitly includes GL-001 and GL-004",
+          "WP-G4-04 remains supporting Host/RootLayout dependency"
+        ],
+        "remaining": [
+          "GL-003 G03 Host/context split requires exact unique WP child responsibility",
+          "GL-015 direct edge remains semantically misallocated; P-02 candidate requires 308/40/40 final reconciliation"
+        ]
+      }
+    ],
+    "wp_traceability_addendum": {
+      "GL_001": {
+        "direct_wp": "WP-G4-05",
+        "status": "VERIFIED"
+      },
+      "GL_004": {
+        "direct_wp": "WP-G4-05",
+        "status": "VERIFIED",
+        "subresponsibility": "responsive navigation desktop/tablet/mobile breakpoints and five-item mobile nav"
+      },
+      "GL_003": {
+        "direct_wp_candidates": [
+          "WP-G4-04",
+          "WP-G4-05"
+        ],
+        "status": "NOT_FINAL",
+        "note": "Host/context split still requires exact child responsibility"
+      },
+      "GL_015": {
+        "direct_wp_candidate": "P-02",
+        "status": "NOT_FINAL",
+        "note": "Current G-03 direct edge conflicts with capability meaning; preserve as mapping reconciliation finding"
+      },
+      "overall_mapping_verdict": "PARTIAL_WITH_FINDINGS; do not grant G-03 Mapping PASS"
+    }
+  }
 }
