@@ -1,0 +1,325 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "mapping_id": "P-03",
+  "mapping_title": "兴趣证据、Resume、Journey、收藏与札记",
+  "audited_main_head": "8a572f22b2e378c23f9db65b6f74b5394d3e005b",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "version": "V1.73",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aecc38a49ba",
+    "section": "§3.6 P-03; §11.7.4—§11.7.14; §13.5",
+    "classification": "NEW_ENGINEERING + ADD; P-03 owns personal interest evidence, resume, journey, notes and personal-object flows; P-02 Grant remains separate; typed references must revalidate exact source revision/visibility; no source-domain object may be mutated/deleted by Personal."
+  },
+  "mapping_relationship": {
+    "direct_count": 20,
+    "context_or_dependency_count": 8,
+    "direct_capability_ids": [
+      "PER-004",
+      "PER-005",
+      "PER-006",
+      "PER-007",
+      "PER-008",
+      "PER-009",
+      "PER-010",
+      "PER-011",
+      "PER-012",
+      "PER-013",
+      "PER-014",
+      "PER-015",
+      "PER-016",
+      "PER-025",
+      "PER-017",
+      "PER-023",
+      "PER-018",
+      "PER-019",
+      "PER-020",
+      "XWK-010"
+    ],
+    "context_or_dependency_capability_ids": [
+      "KNO-008",
+      "KNO-013",
+      "WAT-018",
+      "PER-001",
+      "PER-002",
+      "PER-003",
+      "PER-021",
+      "XWK-007"
+    ],
+    "wp_trace": "Historical responsibility anchors: WP-G6-02 (Personal overview/notes/preferences), WP-G6-03 (interest/candidate), WP-G6-04 (Resume), WP-G6-05 (Journey), WP-G6-06 (data rights/export/delete), WP-G6-07 (Studio→Personal Reference/Copy). WP-G6-02/03/04/05 reports dated 2026-12-20 are stale for several areas; Batch-12/17 production evidence from 2026-12-24 supersedes some historical absence claims. Exact capability→WP→subresponsibility→current code→production receipt trace remains incomplete."
+  },
+  "user_journey": {
+    "goal": "A user records and organizes interests, receives only evidence-backed candidates and explicitly accepts/rejects them; creates/branches/pauses/resumes/archives journeys; saves exact typed source references or explicitly copies only when retain rights allow; creates and links action notes; resumes from valid JOURNEY/WATCH checkpoints; exports a complete personal package and deletes personal data without deleting source-domain objects. Every action must be owner-scoped, versioned/idempotent and auditable."
+  },
+  "code_facts": [
+    {
+      "path": "packages/data-access/src/personal-experience-repository.mjs",
+      "blob_sha": "c5304592a4adb67b6d7d6743f63db78eda30b311",
+      "fact": "P-03 repository implements interest topic list/create/update/archive, candidate list and user decision, relation create/remove, Resume list/create/update/recover, Journey create/list/commands/archive and append-only domain events/write receipts. Candidate generation is explicitly closed until G2 consumer chain is verified. Resume create supports JOURNEY/WATCH only; EXP/STUDIO are SOURCE_NOT_READY. Journey uses fixed 14-command whitelist, expected row version and idempotency."
+    },
+    {
+      "path": "apps/web/lib/personal-resume-source-registry.ts",
+      "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743",
+      "fact": "Resume source registry enables JOURNEY and WATCH, requires exact source verifier for WATCH, and keeps EXP/STUDIO disabled."
+    },
+    {
+      "path": "apps/web/lib/watch-resume-source.ts",
+      "blob_sha": "12900cb0ab142220410d95710369f26a04571281",
+      "fact": "WATCH checkpoint verifier resolves the formal WatchSession repository and rechecks exact owner/work/revision/device scope and current eligibility; it does not bypass the WatchSession service."
+    },
+    {
+      "path": "packages/data-access/src/watch-session-repository.mjs",
+      "blob_sha": "b9c3e151ca886d499e2dfa10b338472a3db19e42",
+      "fact": "Server-side WatchSession repository queries public.watch_sessions with owner_user_id, work_id, revision_id and device_scope constraints; production table has RLS and runtime SELECT/INSERT/UPDATE but no DELETE."
+    },
+    {
+      "path": "packages/data-access/src/personal-objects-repository.mjs",
+      "blob_sha": "0abff32320c8b5d938e30397f68f5608316226db",
+      "fact": "Personal saves, collections, collection items, action notes, tags and tag assignments use authenticated current Principal, idempotency receipts and expected-version CAS. Exact TypedRef@Revision is validated and rechecked through personal.typed_ref_state on reads; unavailable or changed sources are not presented as current content."
+    },
+    {
+      "path": "packages/data-access/src/studio-personal-repository.mjs",
+      "blob_sha": "e14373aeef2fb2e510f015b36f19969e3993f691",
+      "fact": "Studio→Personal Reference stores exact TypedRef@Revision and minimal label; explicit Copy creates an independent Personal-owned snapshot only when source rights_snapshot.retain='allowed'; owner/project/revision and source rights are rechecked; deleting a copy does not delete Studio source."
+    },
+    {
+      "path": "packages/data-access/src/personal-preferences-repository.mjs",
+      "blob_sha": "d0c1077f38004738905acfdf75771546b5d770e8",
+      "fact": "MOH-005 account preferences are persisted with expected version, explicit save, change events and restore; no client principal override."
+    },
+    {
+      "path": "packages/data-access/src/personal-export-repository.mjs",
+      "blob_sha": "4eb79a574b235e949fb4033e39715e8c0e9b7edc",
+      "fact": "Personal export creates ZIP+Manifest with selected categories, source revisions and exclusions; authenticated same-principal download uses hashed token, 7-day validity, revocation and expiry cleanup; includes personal_copies."
+    },
+    {
+      "path": "packages/data-access/src/personal-deletion-repository.mjs",
+      "blob_sha": "4fad4a1a5da0917fd31eb0952e2d093232296d63",
+      "fact": "Deletion uses preview digest, explicit confirmation, expected version, idempotency, Grant revocation, hold handling, controlled SECURITY DEFINER cleanup and append-only receipts; PERSONAL_SPACE deletion includes copies after Batch-12; source-domain objects are never deleted."
+    },
+    {
+      "path": "apps/web/app/personal/components/LiveRegionPanels.tsx",
+      "blob_sha": "aea2663d9ff0594eb57f305cdef6f2ac01c88150",
+      "fact": "Live Resume UI exposes JOURNEY/WATCH source adapters and explicit EXP/STUDIO not-ready filters; recovery actions call the server and display BLOCKED reasons. However item cards retain the stored ACTIVE status and the recovery button remains enabled for unsupported EXP/STUDIO rows."
+    },
+    {
+      "path": "apps/web/lib/personal-space.ts",
+      "blob_sha": "7679770240d60b596468c8abd111925b4c3ab9b8",
+      "fact": "Personal live service statuses distinguish connected, partial and hold; Resume is PARTIAL because EXP/STUDIO adapters are not ready, while JOURNEY/WATCH are ready. watchEndpointConnected=false in PersonalWorkbench is the separate WATCH personal-relationship endpoint (favorites/notes), not the Resume adapter."
+    },
+    {
+      "path": "tests/unit/stc06-personal-experience-p03.test.ts",
+      "blob_sha": "af050ade95d368cf266541090c5a11c2ac8bfdb6",
+      "fact": "Unit tests cover typed return anchors, interest field whitelist, expected_version, relation constraints, candidate generation HOLD, JOURNEY/WATCH source readiness, EXP/STUDIO SOURCE_NOT_READY, 14-command Journey whitelist and migration/RLS boundaries."
+    },
+    {
+      "path": "tests/unit/stc04-personal-objects.test.mjs",
+      "blob_sha": "f92548a1b8bb79f2e9d4ef31f43e91256e6e6a5e",
+      "fact": "Unit tests cover exact typed ref/revision, idempotent replay, same-key-different-body rejection, CAS conflict, soft delete and cross-Owner 404 isolation."
+    },
+    {
+      "path": "tests/unit/stc06-g12-personal-export-delete.test.ts",
+      "blob_sha": "32c9474a33d7bfa3def19dc4ba15849c81082110",
+      "fact": "Unit tests cover ZIP/Manifest, private download, revocation/expiry, export idempotency, deletion preview/confirmation, legal holds, partial retention, retries and source-object non-deletion."
+    },
+    {
+      "path": "supabase/migrations/20261224120000_stc06_batch12_studio_personal_connection.sql",
+      "blob_sha": "97a6486150b3fe884421749d471eb9e8ec094e78",
+      "fact": "Batch-12 adds Studio typed-ref source types, read-time exact Revision/Owner checks, independent Personal Copy with retain=allowed, and PERSONAL_SPACE deletion of personal_copies without touching Studio source."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+      "blob_sha": "a47d4357b516ef209d2db1614f0cb3fb7686ba47",
+      "fact": "Production Batch-12 probe passed 31/31. Reference UI/API works with exact TypedRef@Revision and idempotency; Copy correctly returns 403 SOURCE_RIGHTS_NOT_ALLOWED because all current Studio retain rights are null/unknown; export/delete were read-only previews, no real user export/deletion."
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "BATCH17_CURRENT_FILE",
+      "fact": "Production Batch-17 browser probe passed 39/39 for Journey/WATCH Resume, exact checkpoint/source revision, rights revocation, cross-account isolation, CAS/idempotency and return-anchor href. It did not test the full 14-command Journey lifecycle or click the anchor to restore the Journey tab."
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87",
+      "fact": "CI runs pnpm test:unit and pnpm test:data-production; Playwright step only runs --list (does not launch browser). DB integration tests are not in CI."
+    }
+  ],
+  "production_snapshot": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "queried": "2026-12-25",
+    "counts_aggregate_only_no_personal_content_read": {
+      "account_preferences": 2,
+      "preference_change_events": 11,
+      "saves": 15,
+      "copies": 0,
+      "collections": 8,
+      "collection_items": 1,
+      "action_notes": 9,
+      "tags": 8,
+      "tag_assignments": 1,
+      "interest_topics": 4,
+      "interest_relations": 2,
+      "interest_candidates": 2,
+      "resume_items": 17,
+      "journeys": 5,
+      "personal_data_grants": 0,
+      "export_requests": 0,
+      "deletion_requests": 0,
+      "active_holds": 0,
+      "domain_events": 199,
+      "write_receipts": 178
+    },
+    "status_breakdown": {
+      "interest_topics": "4/4 ARCHIVED; 0 active",
+      "interest_candidates": "1 AGENT_SUGGESTION ACCEPTED; 1 QUALIFIED_EVIDENCE REJECTED; 0 PENDING",
+      "journeys": "5/5 ARCHIVED; 0 active",
+      "resume_items": [
+        "EXP ACTIVE 2",
+        "STUDIO ACTIVE 2",
+        "JOURNEY ACTIVE 4",
+        "JOURNEY SOURCE_INVALID 2",
+        "WATCH ACTIVE 5",
+        "WATCH SOURCE_INVALID 2"
+      ],
+      "saves": [
+        "studio_reading_note REMOVED 12",
+        "work_revision ACTIVE 3"
+      ],
+      "action_notes": [
+        "work_revision SAVED 7",
+        "work_revision DELETED 2"
+      ],
+      "typed_ref_registry": [
+        "work_revision enabled",
+        "studio_reading_note enabled",
+        "studio_research_collection enabled"
+      ],
+      "typed_ref_state": [
+        "saves: studio_reading_note SOURCE_NOT_VISIBLE 12",
+        "saves: work_revision VALID 3",
+        "notes: work_revision VALID 7",
+        "collection items: work_revision VALID 1"
+      ]
+    },
+    "source_rights": {
+      "studio_asset_revisions": 169,
+      "retain_null": 106,
+      "retain_unknown": 63,
+      "retain_allowed": 0,
+      "interpretation": "No current Studio source Revision permits Personal Copy; Copy creation must remain 403 fail-closed."
+    },
+    "isolation": {
+      "personal_tables": 26,
+      "rls_enabled": 26,
+      "rls_disabled": 0,
+      "anon_or_authenticated_direct_table_grants": 0,
+      "personal_object_rows_with_null_principal": 0
+    },
+    "watch_sessions": {
+      "rls_enabled": true,
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": true,
+      "runtime_delete": false,
+      "columns": [
+        "owner_user_id",
+        "work_id",
+        "revision_id",
+        "device_scope",
+        "row_version",
+        "session_state",
+        "playhead_ms"
+      ],
+      "evidence": "current production schema + Batch-17 39/39"
+    },
+    "migrations_present": [
+      "20261222110000",
+      "20261222130000",
+      "20261222140000",
+      "20261222170000",
+      "20261224120000"
+    ],
+    "interpretation": "Production has real schema and rows, but these are aggregate across accounts and include known QA/verification artifacts. All interest topics and journeys are currently archived; no pending candidates, no active Journey. Counts do not establish broad organic user adoption."
+  },
+  "findings": [
+    {
+      "id": "P03-F01",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E implementation/security",
+      "finding": "P-03 is no longer a static prototype: interest, relation, candidate-decision, Resume, Journey, Personal object, preference, export/delete APIs and repositories exist. All 26 Personal tables have RLS, no anon/authenticated direct grants, and all checked personal object rows have non-null principal_id."
+    },
+    {
+      "id": "P03-F02",
+      "status": "CONFIRMED_INTENTIONAL_HOLD",
+      "class": "D/E candidate production",
+      "finding": "Current repository exposes candidate listing and user decisions but deliberately closes Agent candidate generation until G2 consumption is verified. Production has two historical candidate rows (accepted/rejected) and zero pending; all four interest topics are archived. PER-006 generation is therefore not complete, but the HOLD is intentional and must not be bypassed."
+    },
+    {
+      "id": "P03-F03",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E Journey",
+      "finding": "Journey creation and a fixed 14-command state machine use expected_version/CAS, idempotency and domain events. Production has five archived journeys and zero active. Batch-17 production test verifies Journey Resume/recovery and stale source behavior, but no single production browser journey covers branch, pause, reopen, archive and all command transitions."
+    },
+    {
+      "id": "P03-F04",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E Resume readiness UX",
+      "finding": "Only JOURNEY and WATCH Resume source adapters are ready; EXP and STUDIO remain SOURCE_NOT_READY. Production still contains two EXP and two STUDIO resume_items persisted as ACTIVE. listResumeItems returns stored status; LiveResumePanel displays an active card and leaves recovery enabled, while the API blocks SOURCE_NOT_READY and preserves the row for future adapters. The source filter warns not-ready, but the per-item status/action does not clearly surface effective readiness before click."
+    },
+    {
+      "id": "P03-F05",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E typed reference",
+      "finding": "Reference is exact TypedRef@Revision, Owner/Project bound and revalidated on every read. Twelve old studio_reading_note saves are REMOVED/SOURCE_NOT_VISIBLE and not exposed as current content; three work_revision saves, seven notes and one collection item currently resolve VALID. No Reference operation copies source body."
+    },
+    {
+      "id": "P03-F06",
+      "status": "CONFIRMED_INTENTIONAL_HOLD",
+      "class": "E Copy rights",
+      "finding": "Explicit Copy creates an independent Personal-owned snapshot only when source rights retain=allowed. Current production has 169 Studio asset revisions, 106 retain=null and 63 retain=unknown, zero allowed; Copy correctly returns 403 SOURCE_RIGHTS_NOT_ALLOWED and creates no copy. The positive Copy path, exact revision changes, revocation, soft-delete CAS and export/delete inclusion pass isolated 15/15, not production."
+    },
+    {
+      "id": "P03-F07",
+      "status": "CONFIRMED_POSITIVE",
+      "class": "E preferences",
+      "finding": "MOH-005/PD-03 is Owner accepted and persisted; production has two account_preferences and eleven preference_change_events. UI supports explicit save, expected-version conflict and restore. Historical WP-G6-02 'not persisted' claim is superseded."
+    },
+    {
+      "id": "P03-F08",
+      "status": "CONFIRMED_PARTIAL",
+      "class": "E data rights",
+      "finding": "Export ZIP/Manifest, private hashed download token, seven-day validity, revoke/expiry cleanup and deletion preview/confirmation/expected_version/holds/controlled cleanup are implemented. PERSONAL_SPACE deletion includes Personal Copies after Batch-12 and never deletes Studio source. Production Batch-12 passed 31/31 for Reference/Copy-denial/preview, but no real user export or deletion has been executed; production request counts remain zero. Isolated tests cover full export/delete positive paths."
+    },
+    {
+      "id": "P03-F09",
+      "status": "CONFIRMED_HISTORICAL_WP_DRIFT",
+      "class": "D/E governance",
+      "finding": "WP-G6-03/04/05 reports from 2026-12-20 say Interest/Resume/Journey services absent. Current main now contains the APIs and repositories; production contains data and Batch-17 verifies Journey/WATCH Resume 39/39. Those old absence conclusions cannot be inherited as current facts; the WP reports have not been reconciled to the current implementation."
+    },
+    {
+      "id": "P03-F10",
+      "status": "NOT_VERIFIED",
+      "class": "E5 full production journey",
+      "finding": "No single current production browser test verifies interest creation→evidence candidate generation→Owner decision, full Journey command lifecycle, notes/collections/tags, Copy positive path under allowed rights, export and full Personal Space deletion in one user-owned lifecycle. Batch-12 and Batch-17 verify important separate slices only."
+    },
+    {
+      "id": "P03-F11",
+      "status": "EXCLUDED_BY_CLASSIFICATION",
+      "class": "D scope",
+      "finding": "PER-025 is Class 7 and is not eligible for implementation in this Mapping; do not count it as a missing engineering feature or grant it a pass."
+    },
+    {
+      "id": "P03-F12",
+      "status": "NOT_VERIFIED",
+      "class": "WP responsibility",
+      "finding": "V1.73 crosswalk has 20 direct and 8 dependency edges. WP-G6-02/03/04/05/06/07 are historical responsibility anchors, but all 20 direct capability edges have not yet been independently mapped to a unique WP construction subresponsibility, current code path and production receipt."
+    }
+  ],
+  "disposition": "PARTIAL_WITH_FINDINGS; Mapping not passed.",
+  "restrictions": [
+    "Read-only source and aggregate production state audit; no personal content rows read.",
+    "No interest candidate generated/decided, no Journey/Resume/Note/Save/Copy mutation, no export or deletion request, no Grant activation.",
+    "No code, schema, migration, RLS, GRANT, production data or deployment changes.",
+    "No P-03 Mapping PASS."
+  ],
+  "result": "PARTIAL_WITH_FINDINGS"
+}
