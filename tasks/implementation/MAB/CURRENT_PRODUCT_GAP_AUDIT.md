@@ -603,3 +603,13 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - D/E初判：E类为Agent直连Provider与受控Dispatcher分裂、externalProcessing未执行、异常/成本记账不足、Provider并发预算预占风险、用户控制/Checkpoint未闭合；local_only对Agent理解模型调用的设计语义仍待核准。关联R-06/R-13、H-01/H-02/H-06/H-09及STC-03/STC-00/STC-06责任。
 - 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-02-20261225.json；综合报告V1.58 §10.6.81。
 - 本轮只读当前main源码和Batch-05/06/07/20既有生产证据；未发起Provider调用、未修改代码/API/Schema/Migration/RLS/GRANT/Delegation/Receipt/生产数据/部署。M5-02未取得Mapping PASS。下一项按B3 §6.1顺序继续M5-03。
+
+## A16当前Mapping子责任核验进度（M5-03，2026-12-25）
+
+- 已完成M5-03 H1/H2/H3专业方法与19个I组件首轮用户行为/合同/代码/生产证据核验；累计38/40项Mapping进入首轮子责任核验，最终全量通过仍为0/40。
+- M5-03结论：PARTIAL_WITH_FINDINGS，不通过。Batch-07同一Project/Root真实H1 M4判断、A/B H2导演方案、H3四章/面板Provider输出、精确provenance字符串回读和错误来源/截断JSON失败关闭已有生产证据；Batch-08同项目WorkRevision 15→17有U2/U3保存/恢复局部证据。
+- H1Finding没有45项专业检查逐项结构化结果；DirectorPlan.directorDecisions为可选且不强制D1—D7完整。Beat.provenanceRefs仍是string[]，项目级research_snapshot_hash存在，但逐Beat Source/SourceVersion/Evidence TypedRef@Revision未证。
+- 19个I组件合同已定义W01—W11/X01—X02/C01—C05/F01；当前ExperienceEngine Surface Registry属于另一SurfaceType抽象，未发现19个稳定UI ID统一运行注册/状态映射。实际UI分散于Studio/EXP/WATCH；EXP Live仍只读，完整Replan/Trail/Branch/Checkpoint未接通；F01缺口工单完整回流未证。
+- D/E初判：专业方法合同本身未确认缺失；E类为H1/H2结构化校验、Beat稳定TypedRef、19组件运行映射、Live EXP路径、F01回流未落实。H-08/H-12/H-13/H-16与R-06/R-07/R-12保持原责任。
+- 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-03-20261225.json；综合报告V1.58 §10.6.82。
+- 本轮只读当前main源码、专业合同、测试和Batch-07/08/20既有生产证据；未修改产品代码/API/Schema/Migration/RLS/GRANT/作品/Provider数据或部署。M5-03未取得Mapping PASS。下一项按B3 §6.1顺序继续AUTH-01。
