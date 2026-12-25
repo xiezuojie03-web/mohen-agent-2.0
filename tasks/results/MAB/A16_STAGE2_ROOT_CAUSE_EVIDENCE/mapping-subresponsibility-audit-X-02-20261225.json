@@ -1,0 +1,389 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "9d3a1240306e76d1d58c03dde80f116986dd962a",
+  "mapping_id": "X-02",
+  "mapping_title": "ExploreSession、Focus、Candidate、Trail、Branch、Transition与Owner会话状态",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "sections": [
+      "§6.1 X-02",
+      "§11.4.4",
+      "§11.4.5",
+      "§11.4.6",
+      "§11.4.7",
+      "§14 X-02"
+    ]
+  },
+  "direct_capability_edges": [
+    "EXP-001",
+    "EXP-020",
+    "EXP-021",
+    "EXP-022",
+    "EXP-023",
+    "EXP-024",
+    "EXP-032",
+    "EXP-031",
+    "EXP-009"
+  ],
+  "context_or_dependency_edges": [
+    "EXP-016",
+    "EXP-017",
+    "EXP-019",
+    "EXP-030",
+    "EXP-027",
+    "XWK-003",
+    "G05 ContextEnvelope"
+  ],
+  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "capability_edge_review": [
+    {
+      "id": "EXP-001",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "DIRECT_SESSION_RESPONSIBILITY_PARTIAL",
+      "reason": "Owner-scoped ExploreSession creation/metadata is X-02 responsibility. Current confirmed live creation path is WATCH→EXP; HOME currently supplies Demo/URL context only and Personal live entry is not verified. WP-G5-01 covers the Live ExploreStage entry side; X-02 owns the session object."
+    },
+    {
+      "id": "EXP-020",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "DIRECT_BUT_DEMO_ONLY_AND_H12_HOLD",
+      "reason": "Trail is a direct X-02 state object in the B3 model, but current reducer is in-memory Demo only; no persistent append-only Trail service."
+    },
+    {
+      "id": "EXP-021",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "DIRECT_BUT_DEMO_ONLY_AND_H12_HOLD",
+      "reason": "Back/forward trail navigation is modeled in Demo state only; no persisted transition cursor or Live restoration."
+    },
+    {
+      "id": "EXP-022",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "DIRECT_BUT_DEMO_ONLY_AND_D03_DEFER",
+      "reason": "Branch model is Demo/in-memory; advanced branching and multi-agent branch behavior remain D-03 DEFER; no persistent Branch object."
+    },
+    {
+      "id": "EXP-023",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "DIRECT_A_LINE_DESIGN_COMPLETE_B_ENGINEERING_HOLD",
+      "reason": "DiscoveryRecord design supplement is integrated in B3 V1.60 §11.4.6 and inherited by V1.73; engineering implementation remains held pending design review/stage authorization."
+    },
+    {
+      "id": "EXP-024",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "NOT_VERIFIED_NO_CAPABILITY_B3_OR_WP",
+      "reason": "Capability strategy explicitly holds capability-level B3 clause and mapping; no direct WP child responsibility or distinct X-02 subresponsibility found. Do not accept the matrix edge as direct."
+    },
+    {
+      "id": "EXP-032",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "DIRECT_PARTIAL_METADATA_RESTORE_VERIFIED",
+      "reason": "Historical strategy statement that ExplorePage did not consume session_id is stale. Current ExplorePage parses session_id; ExploreWorkbench calls Owner-only GET and explore-session-meta adapter renders metadata. It deliberately does not restore Focus/Trail/Branch/Transition/Checkpoint."
+    },
+    {
+      "id": "EXP-031",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "CROSS_CUTTING_SHARED_NOT_EXCLUSIVE",
+      "reason": "Capability is CROSS_CUTTING_NO_SINGLE_MAPPING; X-02 may consume invalidation to protect session state, but producer/gate/projection/Explore/Watch consumers span WP-G5-01/04/05."
+    },
+    {
+      "id": "EXP-009",
+      "edge": "DIRECT_IN_MATRIX",
+      "review": "MAPPING_SCOPE_MISMATCH_CANDIDATE",
+      "reason": "EXP-009 is timeline/chronology presentation, and WP-G5-01 owns the Explore timeline/read surface; X-01 is the relation/time/evidence read Mapping but lacks the direct edge. X-02 owns persistence of a timeline cursor only if needed, not timeline presentation. Reclassify X-02 edge as context/shared and review X-01 direct omission."
+    }
+  ],
+  "sub_responsibilities": [
+    {
+      "id": "X02-SR01",
+      "responsibility": "Owner-scoped session creation and origin snapshot",
+      "status": "PARTIAL_LIVE_WATCH_PATH_VERIFIED",
+      "evidence": "POST /api/explore/sessions creates an Owner-bound row with intent/origin_snapshot. WatchGallery calls startWatchExploreHandoff, which sends exact work_id/revision_id/chapter/return_anchor/handoff_key; server revalidates listWatchEligible and deduplicates handoff. No generic HOME/Personal Live creation path was verified."
+    },
+    {
+      "id": "X02-SR02",
+      "responsibility": "Session ownership and access isolation",
+      "status": "APP_OWNER_CHECK_PRESENT_DB_BOUNDARY_HOLD",
+      "evidence": "Routes check current user and owner_user_id via isOwnedBy. public.explore_sessions has RLS enabled; migrations inspected add owner_user_id but no CREATE POLICY is present. Actual DATABASE_URL role and production runtime grant/bypass identity are not verified; app-level owner check alone does not prove DB boundary."
+    },
+    {
+      "id": "X02-SR03",
+      "responsibility": "Persistent ExploreSession metadata",
+      "status": "LIMITED_METADATA_ONLY",
+      "evidence": "Current table stores session_id, owner_user_id, intent, origin_snapshot, title, archived, created_at. No persisted Focus, Candidate, Trail, Branch, Transition, ObservationState, EvidenceContext or Explore Checkpoint records."
+    },
+    {
+      "id": "X02-SR04",
+      "responsibility": "Multi-entry Explore launch",
+      "status": "WATCH_ONLY_LIVE_ENTRY_VERIFIED_HOME_PERSONAL_INCOMPLETE",
+      "evidence": "WatchGallery starts a session and navigates with session_id. HOME currently creates Demo/URL context only and has no Live knowledge cards; Personal live session creation/restore is not connected. ExploreWorkbench itself does not POST session creation."
+    },
+    {
+      "id": "X02-SR05",
+      "responsibility": "session_id continuation and metadata restore",
+      "status": "IMPLEMENTED_LIMITED",
+      "evidence": "ExplorePage parses session_id from query. ExploreWorkbench GETs /api/explore/sessions/:id and uses explore-session-meta adapter to show intent/title/archived/createdAt/originKeys. This corrects the historical strategy statement that session_id was not consumed."
+    },
+    {
+      "id": "X02-SR06",
+      "responsibility": "Focus object and current exploration focus",
+      "status": "DEMO_MEMORY_ONLY",
+      "evidence": "Focus exists in exploration-model.ts reducer state; Live Workbench does not restore or persist Focus. Demo state is in-memory and committed=false."
+    },
+    {
+      "id": "X02-SR07",
+      "responsibility": "Candidate and user accept/reject decisions",
+      "status": "DEMO_MEMORY_ONLY",
+      "evidence": "Candidate state and candidate transitions exist in the pure exploration model; no Live candidate API/table/append-only transition store."
+    },
+    {
+      "id": "X02-SR08",
+      "responsibility": "Append-only Trail and back/forward",
+      "status": "DEMO_MEMORY_ONLY_H12_HOLD",
+      "evidence": "Trail and cursor/back-forward behavior exist in the pure model; no persistent Trail table or Live state restoration; H-12 prevents treating metadata row as full session."
+    },
+    {
+      "id": "X02-SR09",
+      "responsibility": "Branch/branch comparison/return",
+      "status": "DEMO_MEMORY_ONLY_D03_DEFER",
+      "evidence": "Branch objects exist in Demo model only. D-03 advanced branch/multi-agent orchestration is DEFER; no persistent Branch schema/API."
+    },
+    {
+      "id": "X02-SR10",
+      "responsibility": "Append-only Transition with idempotency and expected version",
+      "status": "MODEL_ONLY_NOT_PERSISTED",
+      "evidence": "Pure reducer creates transitions in memory; no Live append-only event endpoint with event_id/idempotency_key/expected_session_version/CAS."
+    },
+    {
+      "id": "X02-SR11",
+      "responsibility": "DiscoveryRecord and ObservationState",
+      "status": "A_LINE_DESIGN_ONLY",
+      "evidence": "EXP-023 DiscoveryRecord design supplement is present in B3 §11.4.6; no B-line implementation. ObservationState remains model-level and not persisted."
+    },
+    {
+      "id": "X02-SR12",
+      "responsibility": "EvidenceContext source/evidence/revision and rights/qualification",
+      "status": "MODEL_ONLY_DEPENDENCY_H13_G05",
+      "evidence": "Model can hold EvidenceContext references, but no persistent or per-object validated source/evidence/rights/qualification snapshot; depends on X-01 H13 and G-05 ContextEnvelope."
+    },
+    {
+      "id": "X02-SR13",
+      "responsibility": "Explore Checkpoint and restore boundary",
+      "status": "NOT_IMPLEMENTED_NO_SECOND_CHECKPOINT",
+      "evidence": "No Explore-specific Checkpoint schema/API in current model. B3 requires reuse of authoritative G05 Checkpoint where applicable; do not create a second Receipt/Checkpoint truth. H-12 remains hold."
+    },
+    {
+      "id": "X02-SR14",
+      "responsibility": "Query/research result persistence into session",
+      "status": "NOT_PERSISTED",
+      "evidence": "POST /api/explore/sessions/:id/query calls runResearch and returns a result but does not append a Trail/Transition or persist research result/receipts into the same ExploreSession."
+    },
+    {
+      "id": "X02-SR15",
+      "responsibility": "EXP→WATCH return and exact revision revalidation",
+      "status": "LIMITED_PRODUCTION_PATH_PRESENT",
+      "evidence": "Owner-only /return uses origin_snapshot and revalidates current work/revision/chapter/eligibility before returning to exact Watch anchor. It is not a general back/forward Trail."
+    },
+    {
+      "id": "X02-SR16",
+      "responsibility": "Session link/share semantics",
+      "status": "OWNER_ONLY_CONTINUATION_NOT_PUBLIC_SHARE",
+      "evidence": "/share returns /explore?session_id; target page consumes it, but GET checks owner_user_id. This is an Owner continuation link, not public or cross-user sharing."
+    },
+    {
+      "id": "X02-SR17",
+      "responsibility": "Timeline/chronology state",
+      "status": "MAPPING_EDGE_MISMATCH_WITH_X01",
+      "evidence": "API-018 returns timeline summary but Live UI does not render it; WP-G5-01 covers timeline/read surface. X-02 may persist a cursor but should not own timeline presentation; X-01 direct capability edge for EXP-009 is missing."
+    },
+    {
+      "id": "X02-SR18",
+      "responsibility": "EXP-031 invalidation and rights/qualification changes",
+      "status": "CROSS_CUTTING_SHARED",
+      "evidence": "No single Mapping owns this capability. X-02 may invalidate session references, while G5 producer/projection, Explore and Watch consumers are separately owned by WP-G5-01/04/05."
+    }
+  ],
+  "wp_traceability": {
+    "wps": [
+      {
+        "wp": "WP-G5-01",
+        "capabilities": [
+          "EXP-001",
+          "EXP-009",
+          "EXP-031"
+        ],
+        "historical_verdict": "READY_WITH_LIMITATIONS",
+        "report_blob": "c4bae722a664bcc2113045f670781f8e6e4394b6"
+      },
+      {
+        "wp": "WP-G5-02",
+        "capabilities": [
+          "EXP-020",
+          "EXP-021",
+          "EXP-022",
+          "EXP-023",
+          "EXP-032"
+        ],
+        "historical_verdict": "READY_WITH_LIMITATIONS",
+        "report_blob": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+      },
+      {
+        "wp": "WP-G5-04",
+        "capabilities": [
+          "EXP-031",
+          "EXP-027",
+          "EXP-025"
+        ],
+        "historical_verdict": "READY_WITH_LIMITATIONS",
+        "report_blob": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+      },
+      {
+        "wp": "WP-G5-05",
+        "capabilities": [
+          "EXP-031"
+        ],
+        "historical_verdict": "CROSS_CUTTING_NO_SINGLE_MAPPING",
+        "report_blob": "a9bdebfd25600069c3e290956507f80c8abb435c"
+      }
+    ],
+    "no_active_wp": [
+      "EXP-024"
+    ],
+    "finding": "WP-G5-02 covers the persistent Trail/Branch/Transition design slice and metadata adapter; WP-G5-01 covers Explore entry/timeline presentation. EXP-009 is currently attached directly to X-02 in the matrix despite its timeline UI responsibility being WP-G5-01/X-01; EXP-024 has no verifiable WP. EXP-031 remains shared across WPs.",
+    "status": "PARTIAL_WP_TRACE_WITH_EDGE_MISMATCH_AND_ONE_UNVERIFIED_CAPABILITY"
+  },
+  "security_and_persistence": {
+    "table": "public.explore_sessions",
+    "fields": [
+      "session_id",
+      "owner_user_id",
+      "intent",
+      "origin_snapshot",
+      "title",
+      "archived",
+      "created_at"
+    ],
+    "rls": "Enabled; no table policy found in the inspected migration history. Current production policy/role snapshot still requires H-10 revalidation.",
+    "runtime_role": "NOT_VERIFIED; do not assume DATABASE_URL uses moh​en_app_runtime or service_role.",
+    "hold": "H-10 Owner-only security; H-12 full Explore state persistence."
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/lib/exploration-model.ts",
+      "blob_sha": "d3c00e405cb34fd1f2bf9b3c89eac5713c9b2ffe"
+    },
+    {
+      "path": "apps/web/lib/explore-session-meta.ts",
+      "blob_sha": "dc47fdb7dfca132576f37231b5d1a90110742ec5"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/lib/watch-explore-handoff.ts",
+      "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+      "blob_sha": "37b88bfd99fb4034b1d21d6234920f1adc7081e6"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+      "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/share/route.ts",
+      "blob_sha": "789ba0d03907e4969039714553e5e81b2064fc9c"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/surfaces/route.ts",
+      "blob_sha": "0772ad27a181bc0e2c3b01b086f97f5d5f7fa7a2"
+    },
+    {
+      "path": "supabase/migrations/202610281000_explore_sessions.sql",
+      "blob_sha": "b7bfe557f9a9fb7b8e62d8cf9d85bd1adc1bad7a"
+    },
+    {
+      "path": "supabase/migrations/202610291500_explore_session_manage.sql",
+      "blob_sha": "e0c1ef5c658f9a8f40c82b7e872c004edbb3a98f"
+    },
+    {
+      "path": "supabase/migrations/202610292000_content_ownership.sql",
+      "blob_sha": "a35f50c2ba64bf8e3d3006689284cdbb7e57c86f"
+    }
+  ],
+  "findings": [
+    {
+      "id": "X02-F01",
+      "type": "PERSISTENCE_HOLD",
+      "finding": "Live Explore has no persistent Focus/Candidate/Trail/Branch/Transition/ObservationState/EvidenceContext; only Owner-scoped session metadata exists. H-12 is an explicit gate; do not call Demo reducer state persistent.",
+      "status": "CONFIRMED_HOLD"
+    },
+    {
+      "id": "X02-F02",
+      "type": "POSITIVE_LIMITED_IMPLEMENTATION",
+      "finding": "WATCH→EXP creates an Owner session with exact Work/Revision/chapter/return anchor and idempotent handoff; ExplorePage consumes session_id and Workbench restores metadata only. This corrects the historical claim that session_id is not consumed.",
+      "status": "CONFIRMED_PARTIAL"
+    },
+    {
+      "id": "X02-F03",
+      "type": "ENTRY_COVERAGE",
+      "finding": "Only WATCH live entry is verified; HOME currently has Demo/URL context but no Live knowledge object/session; Personal live session entry not connected.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "X02-F04",
+      "type": "SECURITY_HOLD",
+      "finding": "Application Owner check exists, but explore_sessions RLS is enabled with no inspected policy; actual production connection role/GRANT must be independently revalidated under H-10.",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "X02-F05",
+      "type": "MAPPING_EDGE_MISMATCH",
+      "finding": "EXP-009 timeline capability is directly mapped to X-02 in the 308×40 matrix, but timeline presentation belongs X-01/WP-G5-01; X-01 matrix has no direct edge. Reclassify X-02 as persistence context and review X-01 direct omission.",
+      "status": "CONFIRMED_CANDIDATE"
+    },
+    {
+      "id": "X02-F06",
+      "type": "MAPPING_EDGE_UNSUPPORTED",
+      "finding": "EXP-024 direct X-02 edge conflicts with its capability strategy HOLD for capability-level B3 and mapping; no WP child responsibility exists.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "X02-F07",
+      "type": "CROSS_CUTTING",
+      "finding": "EXP-031 remains CROSS_CUTTING_NO_SINGLE_MAPPING; X-02 only owns session invalidation response, not the full capability.",
+      "status": "CONFIRMED"
+    },
+    {
+      "id": "X02-F08",
+      "type": "STALE_HISTORICAL_CONCLUSION",
+      "finding": "EXP-032 strategy row says ExplorePage does not consume session_id and Workbench does not call sessions API; current code does both for Owner-only metadata restore. The stale statement must not be reused as current fact.",
+      "status": "CONFIRMED"
+    }
+  ],
+  "validation": {
+    "browser": "No new browser run; current code/route wiring and existing Batch19 Watch→EXP production evidence inherited; actual H-10 DB role/policy needs current read-only confirmation",
+    "owner_decision_required": false
+  },
+  "verdict": "WATCH_TO_EXP_OWNER_SESSION_AND_METADATA_CONTINUATION_PARTIALLY_IMPLEMENTED; FULL_EXPLORE_SESSION_STATE_NOT_PERSISTED_H12_HOLD; H10_DB_SECURITY_NOT_VERIFIED; EXP009_MISASSIGNED_X02_VS_X01; EXP024_DIRECT_EDGE_UNSUPPORTED; EXP031_SHARED_CROSS_CUTTING; EXP032_HISTORICAL_NOT_CONNECTED_CLAIM_STALE",
+  "next": "Continue X-03 Mapping sub-responsibility audit; preserve H-10/H-12 gates and the EXP-009/EXP-024/EXP-031 edge corrections for global matrix reconciliation."
+}
