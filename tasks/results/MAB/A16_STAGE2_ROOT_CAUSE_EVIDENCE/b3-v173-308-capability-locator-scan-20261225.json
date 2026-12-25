@@ -41,7 +41,7 @@
     "total_unique_capability_rows_with_current_v173_relationship_decisions": 306,
     "remaining_capability_rows_for_step4": 2,
     "extra_direct_edges": 308,
-    "extra_context_or_dependency_edges": 343,
+    "extra_context_or_dependency_edges": 345,
     "total_direct_or_cross_cutting_direct_edges": 390,
     "total_context_or_dependency_edges": 370,
     "historical_mapping_ref_capabilities": 69,
