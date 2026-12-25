@@ -624,3 +624,17 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - D/E初判：B3/SECURITY身份分离与默认DENY规则已明确；E类为通用Operator跨Owner旁路、普通业务请求未统一消费Membership/GovernanceGrant状态、生产授权样本缺失、Principal全量映射及会话撤销状态待复核。关联GL-014/ADM-018/ADM-021/ADM-030/XWK-014/XWK-016及WP-G7-02/G7-05/G6-01/04/STC-00。
 - 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-AUTH-01-20261225.json；综合报告V1.58 §10.6.83。
 - 本轮只读当前main代码、迁移、B3和既有生产证据；未修改身份/权限代码、Schema/Migration/RLS/GRANT/生产数据/Session/部署。AUTH-01未取得Mapping PASS。下一项按B3 §6.1顺序继续AUTH-02。
+
+## A16 Mapping首轮子责任核验阶段收口（2026-12-25）
+
+- B3 V1.73正式40项Mapping的首轮用户行为/设计依据/工程实现/生产证据核验已完成40/40：原先33项加C-05、C-06、M5-01、M5-02、M5-03、AUTH-01、AUTH-02。
+- **首轮核验40/40不等于最终Mapping通过。最终全量通过仍为0/40。** 所有PARTIAL_WITH_FINDINGS、HOLD、NOT_VERIFIED及待补证项必须保留，不因首轮覆盖率完成而降级或清除。
+- 当前唯一综合审计报告正文已更新至V1.59（文件历史路径仍含V1.54），新增§10.6.78—§10.6.84；本轮新增7份独立Mapping JSON证据C-05、C-06、M5-01、M5-02、M5-03、AUTH-01、AUTH-02。
+- AUTH-02纠正历史状态：H-09原RLS关闭表已通过2026-12-22迁移修复；watch_sessions RLS/Schema/API-081与两条孤儿行已通过2026-12-22迁移及生产回执修复；当前HOLD集中于explore_sessions RLS无Owner policy、表级授权与部署DB角色/BYPASSRLS矩阵未核实。
+- AUTH-01当前主要E类缺口：通用canAccess/guardRoute仍存在roles[] Operator跨Owner授权旁路；普通业务守卫未统一消费具名GovernanceGrant/Membership；生产Membership/GovernanceGrant无正向样本；全量Principal映射与生产Session撤销开关状态需更新证据。
+- M5-01发现正式Studio发布路径未强制G5 consumer=watch及公开purpose/scope；当前新作品因display权利未知仍正确失败关闭，未证明该风险已造成错误公开消费。
+- M5-02发现Agent llmUnderstand直连Provider且Brief externalProcessing未在执行路径读取、异常/成本回执不准确、Provider并发预算/Attempt缺少持久原子预占；Checkpoint与用户控制闭环未证。
+- M5-03发现H1 45项检查、H2 D1—D7完整性未结构化强制，Beat来源仍为字符串而非TypedRef@Revision，19个I组件没有统一运行映射，Live EXP与F01回流未闭合。
+- C-05/C-06已分别核清WATCH↔Personal与唯一Global Host：Personal Resume WATCH Adapter已实现但WATCH动作入口禁用；六面唯一Host成立但Live M5项目绑定仅Studio有效、Live Envelope谱系和跨面恢复未闭合。
+- **A16下一阶段不再重复Mapping首轮核验；转入308项能力根因最终裁定（当前118/308，剩余190项）、40个WP当前状态独立复核、308↔40双向关系核验、跨组根因去重及同一Project/Root/WorkRevision真实用户旅程最终复核。**
+- 40项Mapping最终PASS必须在上述能力/WP/旅程纵向证据全部闭合后独立裁定；首轮核验覆盖率不得用作准出条件。
