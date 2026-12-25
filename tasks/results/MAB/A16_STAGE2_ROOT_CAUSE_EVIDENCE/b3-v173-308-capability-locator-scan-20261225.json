@@ -34,16 +34,16 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 135,
-    "total_current_v173_relationships_reconfirmed_in_308_scan": 189,
-    "extra_relationship_rows_not_in_54": 135,
+    "additional_current_v173_capability_relationships_reconfirmed": 192,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 246,
+    "extra_relationship_rows_not_in_54": 192,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 189,
-    "remaining_capability_rows_for_step4": 119,
-    "extra_direct_edges": 149,
-    "extra_context_or_dependency_edges": 173,
-    "total_direct_or_cross_cutting_direct_edges": 231,
-    "total_context_or_dependency_edges": 200,
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 246,
+    "remaining_capability_rows_for_step4": 62,
+    "extra_direct_edges": 209,
+    "extra_context_or_dependency_edges": 256,
+    "total_direct_or_cross_cutting_direct_edges": 291,
+    "total_context_or_dependency_edges": 283,
     "historical_mapping_ref_capabilities": 69,
     "historical_mapping_ref_capabilities_retraced": 69,
     "historical_unchanged_ref_rows_retraced": 15
@@ -7765,6 +7765,716 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "C-06 owns cross-workface unique Host integration and P-03 owns Personal Resume/Journey; X-02/W-02/S-01 are source-module Checkpoint/progress/Studio dependencies. Capability-level recovery evidence remains class-7."
+    },
+    {
+      "capability_id": "STD-003",
+      "name": "五阶段旅程导航",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns the five-stage Studio user journey/U0-U4 presentation; S-02 supplies Project/Owner context."
+    },
+    {
+      "capability_id": "STD-004",
+      "name": "单一中心视觉舞台",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns the Studio central-stage journey; G-04 supplies the unique global Host/panel composition."
+    },
+    {
+      "capability_id": "STD-008",
+      "name": "项目暂停/继续/停止",
+      "direct_edges": [
+        "S-02"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-02 owns Project/Owner/Membership lifecycle; S-03 owns research task state and pause/continue execution context."
+    },
+    {
+      "capability_id": "STD-I01",
+      "name": "当前认识总览",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Studio research/understanding assets; M5-01 is the D/L/G knowledge chain and M5-02 the Agent reasoning dependency."
+    },
+    {
+      "capability_id": "STD-I02",
+      "name": "历史事实与解释区分",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research observation/evidence asset workflow; M5-01 supplies knowledge truth/qualification chain; M5-02 supplies Agent interpretation."
+    },
+    {
+      "capability_id": "STD-I03",
+      "name": "关系与变化梳理",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Studio research asset/analysis workflow; M5-01 owns canonical knowledge relations and X-01 is EXP relation/evidence presentation context."
+    },
+    {
+      "capability_id": "STD-I04",
+      "name": "时空演变分析",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "X-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research analysis and evidence assets; M5-01 owns canonical D/L/G time-space objects; X-04 is EXP spatial presentation context."
+    },
+    {
+      "capability_id": "STD-I05",
+      "name": "多种解释比较",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research comparison assets; M5-01 owns knowledge claim/evidence truth; M5-02 provides Agent reasoning."
+    },
+    {
+      "capability_id": "STD-I06",
+      "name": "五母题认知线索",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Studio research/understanding assets; M5-01 supplies the D/L/G knowledge chain and evidence qualification."
+    },
+    {
+      "capability_id": "STD-I07",
+      "name": "当下生活联系",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research synthesis/experience asset workflow; M5-01 supplies knowledge and public-use boundary; M5-02 provides Agent synthesis."
+    },
+    {
+      "capability_id": "STD-I08",
+      "name": "未决问题与不确定性",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns unresolved research gaps/notes; M5-01 owns knowledge maturity/claim state; X-01 is EXP-side UNKNOWN/DEFER presentation."
+    },
+    {
+      "capability_id": "STD-I10",
+      "name": "认识成果与证据回查",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research results/evidence asset chain; M5-01 owns canonical evidence lineage; X-01 presents evidence/relation state in EXP."
+    },
+    {
+      "capability_id": "STD-C02",
+      "name": "导演方案比较",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns DirectorPlan comparison/fork/Revision; S-03 supplies research Snapshot and evidence inputs."
+    },
+    {
+      "capability_id": "STD-C03",
+      "name": "H2导演判断",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "M5-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns DirectorPlan decisions and WorkRevision; M5-03 supplies H1/H2/H3 method/19 I-component contracts."
+    },
+    {
+      "capability_id": "STD-C05",
+      "name": "视觉叙事舞台",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "G-04",
+        "M5-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns the authored DirectorPlan/WorkRevision output; G-04 is Host presentation context and M5-03 is the professional method contract."
+    },
+    {
+      "capability_id": "STD-C08",
+      "name": "局部定向修改",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns targeted WorkRevision modifications/CAS; M5-02 is the Agent execution dependency, never the revision authority."
+    },
+    {
+      "capability_id": "STD-C10",
+      "name": "修改方案采纳或拒绝",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns Creator accept/reject and resulting WorkRevision; M5-02 may propose but cannot decide for the user."
+    },
+    {
+      "capability_id": "STD-C12",
+      "name": "版本比较",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns immutable WorkRevision comparison and source/asset lineage."
+    },
+    {
+      "capability_id": "STD-C14",
+      "name": "作品与研究资产分离",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research Asset/AssetRevision; S-04 owns authored WorkRevision/DirectorPlan; M5-01 is the unique D/L/G-to-publication chain context."
+    },
+    {
+      "capability_id": "STD-D02",
+      "name": "阻断原因说明",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "M5-01",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns delivery preflight and WorkRevision selection; M5-01 owns G0-G5 qualification; G-05 provides user-visible blocked-state/Receipt semantics."
+    },
+    {
+      "capability_id": "STD-D03",
+      "name": "交付版本选择",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns exact WorkRevision and delivery selection; W-01 owns PublishedPointer/publication eligibility."
+    },
+    {
+      "capability_id": "STD-D05",
+      "name": "返工与补改",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns WorkRevision rework/fork/CAS; S-03 supplies research asset/evidence updates."
+    },
+    {
+      "capability_id": "STD-R05",
+      "name": "内外Agent协作",
+      "direct_edges": [
+        "M5-02"
+      ],
+      "context_edges": [
+        "S-03",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-02 owns the single Agent+Provider dual-subject collaboration; S-03 owns the research task context and G-05 the ContextEnvelope/Receipt contract."
+    },
+    {
+      "capability_id": "STD-C04",
+      "name": "H3联合节拍",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "M5-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns DirectorPlan/WorkRevision collaboration; M5-03 owns H1/H2/H3 professional method contract."
+    },
+    {
+      "capability_id": "STD-C07",
+      "name": "作品结构编辑",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns DirectorPlan structure and immutable WorkRevision/CAS."
+    },
+    {
+      "capability_id": "STD-D01",
+      "name": "交付预检",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "M5-01",
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns delivery preflight/selected WorkRevision; M5-01 owns G0-G5 qualification and W-01 PublishedPointer eligibility."
+    },
+    {
+      "capability_id": "STD-001",
+      "name": "创作项目入口",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns Studio project-entry journey; S-02 owns Project/Owner/Membership identity and scope."
+    },
+    {
+      "capability_id": "STD-002",
+      "name": "项目上下文保持",
+      "direct_edges": [
+        "S-02"
+      ],
+      "context_edges": [
+        "S-01",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-02 owns Project/Root/Membership context; S-01 presents it in the Studio journey and G-05 carries minimal authorized ContextEnvelope."
+    },
+    {
+      "capability_id": "STD-005",
+      "name": "项目资料抽屉",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns source/material/asset shelf and 13 asset types; S-02 provides Project/Owner scope."
+    },
+    {
+      "capability_id": "STD-006",
+      "name": "唯一全局墨痕对话",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_edges": [
+        "G-05",
+        "M5-02",
+        "S-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns the one global Host; G-05 owns ContextEnvelope/Receipt and M5-02 Agent+Provider; S-01 is the Studio stage context. No second Studio Agent/dialogue truth."
+    },
+    {
+      "capability_id": "STD-007",
+      "name": "研究进展与状态",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "S-02",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research task/asset progress; S-02 scopes Project/Owner; G-05 supplies shared status/Receipt presentation."
+    },
+    {
+      "capability_id": "STD-009",
+      "name": "研究与作品双输出",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research assets, S-04 owns authored WorkRevision, and M5-01 is the single D/L/G-to-publication chain; two outputs must not create two projects."
+    },
+    {
+      "capability_id": "STD-010",
+      "name": "项目跨工作面交接",
+      "direct_edges": [
+        "C-06"
+      ],
+      "context_edges": [
+        "S-02",
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 owns cross-workface unique Host/ContextEnvelope integration; S-02 supplies Project/Root/Membership and S-03 the research object/source context. Directional per-workface journeys remain separate."
+    },
+    {
+      "capability_id": "STD-B01",
+      "name": "结构化委托",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns the Studio commission stage and U0 entry; S-02 supplies Project/Owner scope."
+    },
+    {
+      "capability_id": "STD-B02",
+      "name": "委托澄清",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_edges": [
+        "M5-02",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns the commission clarification stage; M5-02 provides Agent proposal and G-05 carries context/confirmation Receipt. Creator remains decision owner."
+    },
+    {
+      "capability_id": "STD-B03",
+      "name": "来源与材料指定",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns commission source/material constraints; S-03 owns formal source/original/rights intake and asset registration."
+    },
+    {
+      "capability_id": "STD-B04",
+      "name": "成本与范围约束",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns commission scope/cost constraints; S-02 owns Project/Owner context. No budget approval authority is inferred."
+    },
+    {
+      "capability_id": "STD-B05",
+      "name": "委托保存与修订",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_edges": [
+        "S-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns commission-stage save/continue; S-04 provides immutable DirectorPlan/WorkRevision version semantics where applicable."
+    },
+    {
+      "capability_id": "STD-B06",
+      "name": "委托确认与启动",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_edges": [
+        "S-02",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns Creator confirmation/start in the five-stage journey; S-02 validates Project/Owner scope and G-05 records action Receipt."
+    },
+    {
+      "capability_id": "STD-R01",
+      "name": "既有知识检索",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Studio research retrieval and Asset/SourceRef workflow; M5-01 supplies D/L/G knowledge chain and M5-02 Agent retrieval."
+    },
+    {
+      "capability_id": "STD-R03",
+      "name": "外部来源发现",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns source discovery/acquisition/registration workflow; M5-01 is the D00-D05 chain and M5-02 Agent research assistance. Provider registry policy remains separate."
+    },
+    {
+      "capability_id": "STD-R04",
+      "name": "研究计划与任务拆解",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-02",
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns ResearchTask/plan decomposition and execution; M5-02 Agent planning and S-02 Project scope are dependencies."
+    },
+    {
+      "capability_id": "STD-R06",
+      "name": "研究任务状态管理",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "G-05",
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns ResearchTask state/checkpoint; G-05 provides Receipt/Checkpoint transport and S-02 Project/Owner scope."
+    },
+    {
+      "capability_id": "STD-R07",
+      "name": "来源资料登记",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Source/Original/Asset registration and lineage; M5-01 is the downstream D/L/G production chain."
+    },
+    {
+      "capability_id": "STD-R08",
+      "name": "原件与读取定位",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns private original, locator, checksum and reading-position asset lifecycle; M5-01 consumes the legal D00-D05 chain."
+    },
+    {
+      "capability_id": "STD-R09",
+      "name": "证据追溯",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns SourceRef/EvidenceRef/AssetRevision lineage; M5-01 owns downstream canonical claim/qualification chain."
+    },
+    {
+      "capability_id": "STD-R10",
+      "name": "研究观察与笔记",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns observation/note research assets and revision; M5-01 supplies knowledge claim/evidence context."
+    },
+    {
+      "capability_id": "STD-R11",
+      "name": "证据与反证对照",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research evidence/counterevidence assets; M5-01 owns canonical evidence chain and X-01 presents relation/uncertainty in EXP."
+    },
+    {
+      "capability_id": "STD-R12",
+      "name": "研究资产分类查看",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns 13 AssetTypeShelf and classification; M5-01 owns downstream D/L/G lineage."
+    },
+    {
+      "capability_id": "STD-R13",
+      "name": "研究资料与权利查看",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "AUTH-02",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns source/asset rights and provenance; AUTH-02 enforces private access and M5-01 consumes only qualified evidence."
+    },
+    {
+      "capability_id": "STD-R14",
+      "name": "研究缺口识别",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research gap/observation assets; M5-01 owns claim maturity and X-01 is EXP uncertainty presentation context."
+    },
+    {
+      "capability_id": "STD-I09",
+      "name": "认识方向选择",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-02",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Studio understanding-direction selection and research assets; M5-02 Agent proposal and M5-01 knowledge chain are dependencies."
+    },
+    {
+      "capability_id": "STD-C09",
+      "name": "修改差异呈现",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns WorkRevision diff/version compare; G-04 is the unique Host presentation context."
+    },
+    {
+      "capability_id": "STD-C13",
+      "name": "历史版本恢复",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns immutable WorkRevision restore/fork/CAS and recovery."
+    },
+    {
+      "capability_id": "STD-D08",
+      "name": "交付后继续研究",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 resumes research assets, S-04 retains WorkRevision/Delivery link, M5-01 is the unique D/L/G chain."
+    },
+    {
+      "capability_id": "STD-R15",
+      "name": "研究暂停、继续和补证",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "S-02",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns ResearchTask pause/continue/evidence supplementation; S-02 scopes Project/Owner and G-05 transports Checkpoint/Receipt."
+    },
+    {
+      "capability_id": "STD-R16",
+      "name": "研究成果保存",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "S-04",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research Asset/AssetRevision save; S-04 owns any authored WorkRevision reference and M5-01 the downstream D/L/G chain."
     }
   ],
   "pending_new_clause_candidates": [
@@ -7794,7 +8504,7 @@
       "reason": "User data export is not PersonalDataGrant read authorization; no current Mapping directly owns ExportRequest/ExportJob lifecycle and delivery contract."
     }
   ],
-  "status": "189 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 120 additional current relationships found by current responsibility/stable-clause search. 119 capability rows remain for full 308×40 bidirectional reconstruction. PER-022 has no direct Mapping owner for user data export; P-02/P-03/AUTH-02 are context only.",
+  "status": "246 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 177 additional current relationships found by current responsibility/stable-clause search. 62 capability rows remain for full 308×40 bidirectional reconstruction.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
