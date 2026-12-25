@@ -1,0 +1,195 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "audited_main_head": "fc96471635778c6d8401eb32205513641ba621b7",
+  "mapping_id": "H-02",
+  "mapping_title": "漫游控制、对象身份与EXP返回锚点",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "version": "V1.73",
+    "sections": [
+      "§6.1 H-02",
+      "§11.3",
+      "§11.3.1",
+      "§11.3.3",
+      "§13.3",
+      "§14 H-02"
+    ]
+  },
+  "direct_capability_edges": [
+    "HOM-005",
+    "HOM-008"
+  ],
+  "context_or_dependency_edges": [
+    "HOM-006",
+    "HOM-007",
+    "HOM-011",
+    "HOM-014"
+  ],
+  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "sub_responsibilities": [
+    {
+      "id": "H02-SR01",
+      "responsibility": "连续横向漫游与R4轨道控制",
+      "status": "DEMO_IMPLEMENTED_LIVE_KNOWLEDGE_TRACK_EMPTY",
+      "evidence": "HomeDiscoveryStage implements continuous animation-frame track, loop, pause/play, temporary pause on hover/focus/scroll/drag, manual scroll and keyboard ArrowLeft/Right. Live knowledge card collection is empty, so the same track shows an honest empty state in Live."
+    },
+    {
+      "id": "H02-SR02",
+      "responsibility": "用户手动暂停、恢复及减少动态偏好优先",
+      "status": "STATIC_AND_PARTIAL_PRODUCTION_BROWSER_VERIFIED",
+      "evidence": "Manual play toggle persists until user resumes; prefers-reduced-motion disables automatic flow; Batch13 production browser verifies HOME UI and responsive behavior but does not include full keyboard/reduced-motion assistive test."
+    },
+    {
+      "id": "H02-SR03",
+      "responsibility": "六个知识组织视图类型及其语义边界（HOM-005）",
+      "status": "A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE",
+      "evidence": "Current HOME_PERSPECTIVES are six curated subject groups (江河与城市/器物与生活/文明与遗迹/文字与思想/艺术与人物/交流与远行) each with topicKey. They are not the three knowledge organization view types required by HOM-005: spatial/map, temporal/evolution, relation/comparison. Strategy HOM-005 explicitly admits A-line design only."
+    },
+    {
+      "id": "H02-SR04",
+      "responsibility": "同一TypedRef@Revision在空间/时间/关系视图间切换并保持焦点/主题/问题/来源证据",
+      "status": "NOT_DESIGNED_NOT_AUTHORIZED_FOR_CODE",
+      "evidence": "HomeDiscoveryStage has perspectiveKey and returnAnchor, but no viewType or same-object cross-view state contract. Six topicKey tabs switch curated group; they do not preserve one object across distinct spatial/temporal/relational views. A-line HOM-005 design supplement remains incomplete."
+    },
+    {
+      "id": "H02-SR05",
+      "responsibility": "对象身份、sourceRefs/evidenceRefs与focus状态传递",
+      "status": "DEMO_PRESENT_LIVE_KNOWLEDGE_NOT_CONNECTED",
+      "evidence": "Demo HomeCardViewModel carries TypedRef-like objectRef, source/evidence refs and focus. Live PublishedWork card carries exact WorkRef@revision and Home returnAnchor. Live knowledge cards do not exist, so no Live knowledge object identity/source/evidence context is transferred."
+    },
+    {
+      "id": "H02-SR06",
+      "responsibility": "HOME→EXP精确对象与ReturnAnchor恢复",
+      "status": "DEMO_ONLY_FOR_KNOWLEDGE_CARDS",
+      "evidence": "Demo card adapter can supply typedObjectRefs/sourceRefs/evidenceRefs and returnAnchor (perspectiveKey/cardId/trackPhase). Live knowledge cards are absent; no Live HOME→EXP context handoff. G-05 Live Envelope remains unconnected."
+    },
+    {
+      "id": "H02-SR07",
+      "responsibility": "HOME→WATCH精确WorkRevision及返回",
+      "status": "PRODUCTION_VERIFIED_LIMITED_SCOPE",
+      "evidence": "HOM-010 PublishedWork adapter sends exact work_id/revision_id; buildWatchHref uses exact revision; Watch rechecks current qualification. Batch13 production browser verifies open/return and rights revoke/restore. Full C-02 ContextEnvelope/target acceptance remains HOLD."
+    },
+    {
+      "id": "H02-SR08",
+      "responsibility": "附近线索的对象/策展关联类型（HOM-008）",
+      "status": "DEMO_ONLY_NOT_LIVE",
+      "evidence": "nearby is computed from focused Demo card.connections and maps to Demo fixtures, max four. It does not use current production relation records or exact RelationClaim/evidence TypedRefs."
+    },
+    {
+      "id": "H02-SR09",
+      "responsibility": "地理邻近候选：位置来源、主动授权、精度、范围、有效期与退出",
+      "status": "A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE",
+      "evidence": "Strategy HOM-008 explicitly admits A-line design only. Current code does not call browser geolocation or create nearby API/query; no location permission or background tracking. This absence is not an engineering failure."
+    },
+    {
+      "id": "H02-SR10",
+      "responsibility": "历史/文化空间关系与地理距离语义分离，使用SpatialEvidenceClaim",
+      "status": "A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE",
+      "evidence": "No SpatialEvidenceClaim-based Live nearby relationship is implemented. HOM-008 design supplement must distinguish curated relation, current geographic proximity and historical/cultural spatial relation; GIS distance or Demo connections cannot stand in for historical relation."
+    },
+    {
+      "id": "H02-SR11",
+      "responsibility": "附近线索来源/证据/资格/权利可追溯及无结果安全降级",
+      "status": "DEMO_ONLY_LIVE_NOT_CONNECTED",
+      "evidence": "Demo cards display source/evidence/status labels; no Live nearby result has a typed relation, source/evidence, qualification and rights projection. Live empty state remains fail-closed."
+    },
+    {
+      "id": "H02-SR12",
+      "responsibility": "对象撤权/删除/Revision变化后的安全返回与焦点恢复",
+      "status": "LIMITED_PRODUCTION_VERIFIED",
+      "evidence": "Demo closeFocus restores focus to trigger; Live PublishedWork opens exact revision and Watch rechecks eligibility; Batch13 verifies rights invalidation/restoration. Cross-view Live knowledge object fallback cannot be tested because no Live cards/view types."
+    },
+    {
+      "id": "H02-SR13",
+      "responsibility": "键盘/触控/hover/focus操作与焦点不被自动漫游抢夺",
+      "status": "STATIC_PRESENT_BROWSER_PARTIAL",
+      "evidence": "ArrowLeft/Right scroll, Space toggles play, Enter/Space opens card, Escape closes focus and restores trigger; hover/focus pauses temporarily. Batch13 production evidence verifies 320px no overflow, but no full keyboard/screen-reader test; H-16 remains NOT_RUN."
+    }
+  ],
+  "wp_traceability": {
+    "wp": "WP-G4-02",
+    "direct_capabilities": [
+      "HOM-005",
+      "HOM-008"
+    ],
+    "historical_verdict": "READY_WITH_LIMITATIONS",
+    "report_blob": "71f689405023eba7f5e65965f84dfb390e20c868",
+    "independent_review_blob": "35c4caef358391c1ee42212f965495e99aec492e",
+    "finding": "WP-G4-02 is the direct WP for H-02's two capabilities. Its historical design/remediation readiness is not current HOM-005/008 design completion or Live production acceptance. HOM-006/007 are H-02 context dependencies but are direct H-01 capabilities; their A-line design-only boundaries remain separate.",
+    "status": "DIRECT_WP_FOUND_DESIGN_ONLY_NOT_FINAL_ACCEPTANCE"
+  },
+  "code_evidence": [
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/lib/home-perspectives.ts",
+      "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43"
+    },
+    {
+      "path": "apps/web/lib/home-demo-fixtures.ts",
+      "blob_sha": "d5c63eb8e2d792868053a52635a10d09c765bd35"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+    },
+    {
+      "path": "tests/e2e/stc02-home-discovery.spec.ts",
+      "blob_sha": "273a14eef0c594fae3be03cff116221b7492b12b"
+    }
+  ],
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+    "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+    "summary": "26/26 production browser checks PASS for HOM-010 and Demo isolation; 1 eligible PublishedWork card; knowledge cards 0; no spatial/time/relation view or Live nearby evidence. Responsive 320px check passed; full H-16 keyboard/reader test not covered."
+  },
+  "findings": [
+    {
+      "id": "H02-F01",
+      "type": "DESIGN_ONLY",
+      "finding": "HOM-005 multi-view design is not completed: six curated topic groups are not spatial/map, temporal/evolution and relation/comparison knowledge views; no viewType/same-object context preservation contract.",
+      "status": "A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE"
+    },
+    {
+      "id": "H02-F02",
+      "type": "DESIGN_ONLY",
+      "finding": "HOM-008 nearby design is not completed: object relation, current geographic proximity and historical/cultural spatial relation are not separated; location source/consent/precision/expiry and SpatialEvidenceClaim contracts remain to be defined.",
+      "status": "A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE"
+    },
+    {
+      "id": "H02-F03",
+      "type": "ENGINEERING_BOUNDARY",
+      "finding": "Current nearby clues use only Demo connections and Demo card IDs; no Live relation/nearby result is emitted. This is consistent with current A-line design-only admission and no location API authorization.",
+      "status": "CONFIRMED_BOUNDARY"
+    },
+    {
+      "id": "H02-F04",
+      "type": "LIVE_CONTEXT",
+      "finding": "Demo object identity and return anchor exist; Live PublishedWork identity/return exists; Live knowledge object cross-view and HOME→EXP context transfer cannot run because no Live knowledge cards/ContextEnvelope.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "H02-F05",
+      "type": "WP_TRACEABILITY",
+      "finding": "WP-G4-02 is direct WP for HOM-005/HOM-008, but its READY_WITH_LIMITATIONS status does not mean A-line design supplements are completed or code authorized.",
+      "status": "CONFIRMED"
+    }
+  ],
+  "validation": {
+    "browser": "No new browser run; uses Batch13 production browser evidence",
+    "keyboard": "Static handlers only; full H-16 NOT_RUN",
+    "location": "No location access/API called",
+    "live_relation": "No Live nearby relation sample",
+    "design": "HOM-005/HOM-008 A-line design only"
+  },
+  "verdict": "R4_DEMO_ROAM_CONTROLS_AND_DEMO_OBJECT_RETURN_ANCHOR_PRESENT; LIVE_PUBLISHED_WORK_RETURN_VERIFIED_LIMITED; HOM005_KNOWLEDGE_VIEW_TYPES_AND_HOM008_NEARBY_SEMANTICS_DESIGN_ONLY; LIVE_CROSS_VIEW_OBJECT_CONTEXT_AND_NEARBY_RELATIONS_NOT_CONNECTED",
+  "next": "Continue H-03 Mapping sub-responsibility audit; retain H-02 design-only gates and Live identity/return limitations."
+}
