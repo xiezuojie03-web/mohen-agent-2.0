@@ -343,3 +343,16 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - 数据库角色SET membership与用户ProjectMembership严格区分。S-02证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-02-20261225.json`；报告见V1.54 §10.6.59。
 - 下一项：按B3 V1.73顺序进入S-03，核验唯一D/L/G生产链、Runner/Registry与13类资产；并继续追踪S-02项目状态与WP子责任边界。
 - 本轮未修改产品代码、Schema、Migration、RLS、GRANT、生产数据或部署；S-02未取得Mapping PASS。
+
+
+## A16当前用户旅程子责任核验进度（S-03）
+
+- 已完成S-03唯一D/L/G生产链、Runner/Registry与13类资产首轮子责任核验；累计16/40项进入首轮核验，最终全量通过0/40。
+- Registry/Runner代码有六阶段唯一Stage Owner与独立Gate资格复核；Registry的ACTIVE_AUTHORIZED/enabled仅指M5隔离本地数据库授权，明确不授权生产部署。
+- Studio生产入口要求同Project的STORED_VERIFIED原件、SourceRegistration哈希/版本/大小一致及取得回执，并核验D00授权；每次只推进一个D阶段，后续阶段须独立一次性授权。
+- Gate Service代码具备独立Signer/Reader、服务凭证、Reviewer身份/范围与事务边界；但gate-contracts.v3.json仍为DESIGN_TARGET_NOT_APPLIED，运行时可关闭，本轮无当前生产激活证据。
+- 私有D01→D02 typed bridge仅证实C01字节范围读取；C02仍HOLD。13类资产中10类由私有候选仓储承载，director_plan/media_selection/work_revision三类走专用规范服务；隔离DB测试不是生产证明。
+- 既有真实生产快照仍为BLOCKED_AT_QUALIFIED_SOURCE，L0-L4零、原件/材料零、D00-D05未运行；本轮未进行生产派发或Provider消费。
+- S-03证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json`；报告见V1.54 §10.6.60。64条直接能力边及41条依赖边已从V1.73 crosswalk确认，能力→WP→子责任→生产回执的逐项纵向追溯仍未完成。
+- 下一项按B3顺序进入S-04 DirectorPlan/研究Snapshot/WorkRevision/CAS/恢复，并继续阶段2合格来源阻断及308/40 WP追溯。
+- 本轮未修改代码、Schema、Migration、Storage、RLS、GRANT、生产数据或部署；S-03未取得Mapping PASS。
