@@ -34,16 +34,16 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 81,
-    "total_current_v173_relationships_reconfirmed_in_308_scan": 135,
-    "extra_relationship_rows_not_in_54": 81,
+    "additional_current_v173_capability_relationships_reconfirmed": 96,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 150,
+    "extra_relationship_rows_not_in_54": 96,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 135,
-    "remaining_capability_rows_for_step4": 173,
-    "extra_direct_edges": 93,
-    "extra_context_or_dependency_edges": 85,
-    "total_direct_or_cross_cutting_direct_edges": 175,
-    "total_context_or_dependency_edges": 112,
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 150,
+    "remaining_capability_rows_for_step4": 158,
+    "extra_direct_edges": 108,
+    "extra_context_or_dependency_edges": 111,
+    "total_direct_or_cross_cutting_direct_edges": 190,
+    "total_context_or_dependency_edges": 138,
     "historical_mapping_ref_capabilities": 69,
     "historical_mapping_ref_capabilities_retraced": 69,
     "historical_unchanged_ref_rows_retraced": 15
@@ -7086,6 +7086,195 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "X-01 owns UNKNOWN/DEFER/uncertainty and evidence absence boundary; G-05 provides shared user-visible action/error feedback. Capability-level evidence maturity remains unverified."
+    },
+    {
+      "capability_id": "KNO-004",
+      "name": "L3历史世界建构",
+      "direct_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns D00-D05/L0-L5/G0-G5 production chain; M5-02 owns Agent/Provider extraction and reasoning; S-03 is the Studio source/asset production context. Core extraction implementation remains an inherited engineering gap."
+    },
+    {
+      "capability_id": "KNO-005",
+      "name": "L4人文发现与解释",
+      "direct_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns the D/L/G chain and G4 qualification boundary; M5-02 owns Agent humanistic reasoning; S-03 is upstream research/source context. Core AI humanistic reasoning remains unimplemented."
+    },
+    {
+      "capability_id": "KNO-008",
+      "name": "L7参与记录",
+      "direct_edges": [],
+      "context_edges": [
+        "S-03",
+        "P-02",
+        "AUTH-02"
+      ],
+      "status": "NO_DIRECT_EDGE_RECONFIRMED",
+      "basis": "L7 participation records require consent/identity/withdrawal; S-03/P-02/AUTH-02 are only asset, personal authorization and security context. M5-01 is explicitly L0-L5/G0-G5 and does not directly own L7. No direct Mapping edge; likely mapping/design scope gap requiring explicit Owner decision."
+    },
+    {
+      "capability_id": "KNO-009",
+      "name": "L8活态文化新痕迹",
+      "direct_edges": [],
+      "context_edges": [
+        "S-03",
+        "M5-01",
+        "M5-03"
+      ],
+      "status": "NO_DIRECT_EDGE_RECONFIRMED",
+      "basis": "L8 living cultural traces are outside M5-01's L0-L5 scope; S-03 source/asset and M5-03 independent review are contextual only. No direct Mapping edge; L8 qualification and admission into L0 need a specific responsibility contract."
+    },
+    {
+      "capability_id": "KNO-010",
+      "name": "历史事实与体验分离",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns D/L/G chain and separation of research truth from public consumption; S-03 is source/asset production context."
+    },
+    {
+      "capability_id": "KNO-012",
+      "name": "证据与反证并存",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [
+        "S-03",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns knowledge claim/evidence chain; S-03 supplies source/evidence asset lineage; X-01 is EXP-side evidence/relation presentation context."
+    },
+    {
+      "capability_id": "KNO-013",
+      "name": "认识状态管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns candidate maturity, discovery/uncertainty and claim revision within the D/L/G chain; S-03 is upstream asset production context."
+    },
+    {
+      "capability_id": "KNO-014",
+      "name": "文化实体管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns D03 knowledge entity identity/lifecycle and G3 qualification; S-03 supplies source/asset references."
+    },
+    {
+      "capability_id": "KNO-015",
+      "name": "事件与变化管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns event/change/time-space object chain and qualification; S-03 supplies source/asset evidence lineage."
+    },
+    {
+      "capability_id": "KNO-016",
+      "name": "关系主张管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [
+        "S-03",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns canonical relation claims, endpoints, scope, conflicts and evidence; S-03 supplies source/asset lineage; X-01 is EXP relation/evidence presentation context."
+    },
+    {
+      "capability_id": "KNO-017",
+      "name": "时间主张管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [
+        "S-03",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns temporal projections and six time semantics in the knowledge chain; S-03 supplies evidence lineage; X-02 is exploration timeline/transition context."
+    },
+    {
+      "capability_id": "KNO-018",
+      "name": "空间主张管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [
+        "S-03",
+        "X-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns the canonical D/L/G spatial claim model, location/geometry/verification and qualification; S-03 is source/asset lineage, X-04 is EXP spatial evidence presentation. Do not confuse this with X-04 directly owning the Knowledge object."
+    },
+    {
+      "capability_id": "KNO-019",
+      "name": "视觉材料身份管理",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_edges": [
+        "M5-01",
+        "W-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 directly owns asset identity, source/time metadata, rights and spatial applicability in the research asset chain; M5-01 is the knowledge production chain and W-04 the public media rights/delivery context."
+    },
+    {
+      "capability_id": "KNO-024",
+      "name": "六类L5消费表达",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [
+        "W-01",
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns L5 six-form public consumption expression and G5 qualification; W-01 owns PublishedPointer/eligibility and G-02 HOME legal read-model context."
+    },
+    {
+      "capability_id": "KNO-026",
+      "name": "研究读取与公开消费分离",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_edges": [
+        "W-01",
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 directly owns research-vs-public consumption separation in the D/L/G chain; W-01 owns public publication qualification and AUTH-02 private-schema/RLS enforcement."
     }
   ],
   "pending_new_clause_candidates": [
@@ -7106,16 +7295,24 @@
       "reason": "HOME nearby clue and EXP spatial evidence do not prove historical-map/original-map narrative capability; keep no direct edge until capability-level evidence exists."
     },
     {
-      "capability_id": "KNO-018",
+      "capability_id": "KNO-008",
       "candidate_edges": [
-        "X-04",
         "S-03",
-        "M5-01"
+        "P-02",
+        "AUTH-02"
       ],
-      "reason": "KNO-018 owns spatial claim object model; X-04 owns EXP spatial presentation; current direct Mapping edge remains unestablished, context/dependency requires separate decision."
+      "reason": "L7 participation records lie outside M5-01's explicit L0-L5 scope; no current Mapping directly owns consent/participation record lifecycle."
+    },
+    {
+      "capability_id": "KNO-009",
+      "candidate_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "reason": "L8 living culture traces lie outside M5-01's explicit L0-L5 scope; independent G0 admission/qualification contract needs a direct owner."
     }
   ],
-  "status": "135 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 66 additional current relationships found by current responsibility/stable-clause search. 173 capability rows remain for full 308×40 bidirectional reconstruction.",
+  "status": "150 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 81 additional current relationships found by current responsibility/stable-clause search. 158 capability rows remain for full 308×40 bidirectional reconstruction. KNO-008/L7 and KNO-009/L8 have no direct Mapping owner in the current 40-entry register; this is a scope/contract gap, not a reason to stretch M5-01 beyond L0-L5.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
