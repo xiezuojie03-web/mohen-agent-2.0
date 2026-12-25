@@ -1177,10 +1177,9 @@
     {
       "capability_id": "KNO-020",
       "capability_name": "版本化资产身份",
-      "direct_edges": [
-        "S-03"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
+        "S-03",
         "S-04",
         "M5-01"
       ],
@@ -1188,7 +1187,8 @@
       "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
       "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
       "design_gap": "B3 V1.42第3.3节（原§11.5.4）、第5章（原§13.4）及第4章（原§19.15.2）已定义资产head/revision/hash/依赖模型和精确引用；当前外部payload匹配与dependency_refs覆盖不足属于工程/数据实现差异，不重复设计第二资产库或第二依赖真源。设计依据完整。",
-      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "edge_kind": "DEPENDENCY_ONLY"
     },
     {
       "capability_id": "KNO-001",
@@ -1260,15 +1260,16 @@
     {
       "capability_id": "KNO-011",
       "capability_name": "来源可回溯",
-      "direct_edges": [
+      "direct_edges": [],
+      "context_or_dependency_edges": [
         "S-03"
       ],
-      "context_or_dependency_edges": [],
       "rationale": "Current S-03 retains source traceability, original/source/version/rights lineage. Current source registration and D00 chain preserve the direct responsibility; production coverage remains per-project.",
       "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
       "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
       "design_gap": "B3 V1.42第4章（KNO-011原§19.15、§19.18）已明确来源、读取、证据关联、字节验证及其来源/范围边界已在B3明确；生产证据关联率和Storage匹配不足属于工程/生产状态。设计合同；设计依据完整。当前工程实现和生产证据限制继续在既有状态/未决问题字段记录，不将第1类解释为实现PASS或新增施工准入。",
-      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "edge_kind": "DEPENDENCY_ONLY"
     },
     {
       "capability_id": "KNO-021",
@@ -1318,15 +1319,16 @@
     {
       "capability_id": "KNO-023",
       "capability_name": "局部重算",
-      "direct_edges": [
+      "direct_edges": [],
+      "context_or_dependency_edges": [
         "S-03"
       ],
-      "context_or_dependency_edges": [],
       "rationale": "Current S-03 retains Studio production/asset dependency responsibility; capability-level recompute semantics are recorded as design-covered, but current runtime local recompute still needs separate evidence.",
       "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
       "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
       "design_gap": "设计依据完整",
-      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "edge_kind": "DEPENDENCY_ONLY"
     },
     {
       "capability_id": "WAT-001",
@@ -1378,23 +1380,26 @@
       "capability_name": "导演方案生成",
       "direct_edges": [
         "S-03",
-        "S-04"
+        "S-04",
+        "AUTH-02"
       ],
       "context_or_dependency_edges": [
         "AUTH-02"
       ],
-      "rationale": "Current S-03/S-04 retain DirectorPlan generation and exact WorkRevision boundaries; AUTH-02 is the security/function privilege dependency, not a business mapping edge. Current RLS is enabled, but policy and runtime-role tests remain open.",
+      "rationale": "Current S-03/S-04 retain DirectorPlan generation and exact WorkRevision boundaries; AUTH-02 is retained as a cross-cutting security/direct-coverage edge, separate from the S-03/S-04 business responsibility edges. Current RLS is enabled, but policy and runtime-role tests remain open.",
       "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
       "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
       "design_gap": "B3 V1.42第3.3节S-03/S-04及第5章（原§13.5.1）已定义SECURITY DEFINER函数的调用身份、对象范围、Owner/Principal隔离及权限边界；设计依据完整。工程执行差异另按已定位的函数/权限路径处理。",
-      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "edge_kind": "BUSINESS_DIRECT_PLUS_CROSS_CUTTING_SECURITY_DIRECT"
     },
     {
       "capability_id": "STD-D04",
       "capability_name": "受控提交",
       "direct_edges": [
         "S-03",
-        "S-04"
+        "S-04",
+        "AUTH-02"
       ],
       "context_or_dependency_edges": [
         "AUTH-02"
@@ -1403,7 +1408,8 @@
       "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
       "implementation_verdict": "SEPARATE_NOT_AUTOMATICALLY_PASS",
       "design_gap": "B3 V1.42第3.3节S-03/S-04及第5章（原§13.5.1）已定义studio.submission_snapshots的Owner、精确Revision、提交快照和受控读写边界；设计依据完整。工程执行差异另按已定位的数据/权限路径处理。",
-      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT"
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "edge_kind": "BUSINESS_DIRECT_PLUS_CROSS_CUTTING_SECURITY_DIRECT"
     },
     {
       "capability_id": "STD-D06",
@@ -1722,10 +1728,11 @@
     "Direct, context and dependency edges are kept separate. Examples include ADM-012 A02 direct/C04 context; EXP-031 X01/X02 direct/H01 context; XWK-005 C03 direct/G05 and W01 dependencies; DLG-008 S03 direct/M5-01 and M5-03 context; STD-C01/STD-D04 S03/S04 direct/AUTH-02 security dependency.",
     "AST-001/002/003/004/005/006/007/008/010/012/013/014/015 have S03 direct mapping edges; current B3 §11.5.2 and current studio-asset-repository.mjs support the 13-class AssetTypeShelf. AST-004/012 evidence-insufficient maturity is not upgraded by the Mapping edge.",
     "DLG-001/002/003/004/005/006/007 all have S03 direct responsibility; several still lack capability-level phase input/output, Receipt, failure/recovery and terminal acceptance mapping. DLG-006 D05 design remains DESIGN_TARGET_NOT_APPLIED.",
-    "KNO-006/007/025 retain S03/M5-01 direct edges while capability-level L5 consumer qualification, Agent trace and purpose/scope binding gaps remain. KNO-021/022/023 preserve dependency edges and do not create duplicate dependency sources.",
+    "KNO-006/007/025 retain S03/M5-01 direct edges while capability-level L5 consumer qualification, Agent trace and purpose/scope binding gaps remain. KNO-011/020/023 preserve dependency-only edges; KNO-021/022 preserve M5-01 direct coverage with S03/S04 dependency edges and do not create duplicate dependency sources.",
     "WAT-001/004/005 retain W01/C04/M5-01 direct edges; Batch16/20 production tests support eligibility/revocation, but current Studio WorkRevisions are drafts and not every work has a PublishedPointer.",
     "STD-C01/STD-D04 direct business edges are S03/S04; AUTH-02 is security dependency only. RLS enabled is not equivalent to permission/route PASS.",
     "ADM-004/006/008/031 direct governance edges are A03/C04; OwnerReleaseConfirmation is conditional on Owner-reserved matters and must not be applied universally.",
-    "All 54 mapping-edge decisions are current V1.73 mapping-level verdicts only. The 308×40 matrix still needs full capability-wide search for additional edges and independent code/WP/production evidence."
+    "All 54 mapping-edge decisions are current V1.73 mapping-level verdicts only. The 308×40 matrix still needs full capability-wide search for additional edges and independent code/WP/production evidence.",
+    "For STD-C01 and STD-D04, AUTH-02 is retained as a cross-cutting security/direct-coverage edge, while S-03/S-04 remain the business responsibility edges. It is not collapsed into a generic prerequisite."
   ]
 }
