@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.57
+状态版本：V1.58
 更新日期：2026-12-25（UTC+8）
 审计性质：A01—A15综合审计成果继承；A16已按Owner批准的方案C重构方法，真实用户端到端创作任务为唯一主要审计主线；阶段0已真实准出（PASS），阶段1审计执行已准出（PASS_WITH_FINDINGS，产品侧PARTIAL_WITH_HIGH_E_DEFECTS）；阶段2首轮真实UI观察为BLOCKED；已完成来源相关性、Provider Registry、获取适配器、Studio手动原件登记闭环、D00/Y01—Y08代码核查；完成B3 V1.73与40项Mapping/308能力关系证据基线核查、19项变化Mapping责任语义复核、54项历史受影响能力V1.73关系重追溯（54/54，82条直接/跨域安全直接关系、27条上下文/依赖关系），以及另外21项未变化Mapping当前事实复核（21/21，13项旧工程事实已过时或部分更新）；步骤4已完成308项全量V1.73定位扫描（308/308），发现历史稳定条款交叉索引漏掉HIST，V1.42后新增IDENTITY与HOME-NEARBY两个稳定条款；当前开始逐项建立308×40双向关系矩阵。另纠正V1.26对生产D00授权范围的过度结论：2026-12-23存在一次真实生产D00—D02/G0—G2动态授权Run，当前Authority/Gate Reader readiness 200；该次动态授权已消费，DB动态授权无未消费有效记录；静态审批键存在但未读取，整体当前审批状态NOT_VERIFIED；Cloud Executor启用状态也NOT_VERIFIED，环境绑定仍HOLD。生产DB 154张应用表RLS均开启、40张无policy，实际部署连接身份未核。两个A16项目仍无D00数据链。本状态入口不属于STC-06施工Batch，不改变STC-06断点。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,11 +8,11 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.57](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.58](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.57是A01—A15及A16事实、证据、责任分类和遗留事项的唯一持续更新入口。V1.40—V1.53保留为历史版本。已完成308项B3 V1.73定位首轮重建（198项有稳定ID锚点、2项有精确章节定位、108项待重建）、40个WP卡面状态重建（8整卡准出、32限制性整卡准出）、身份治理/唯一Host/ADM-008、DLG-001—009、KNO-001—026、STD-C01—C14、WAT-001—021及PER-008—016等共91项既有唯一ID裁定；新增GAT/STD-D/ADM三组18个新唯一ID并补充复核3个既有ID，累计109/308，并取得当前Supabase生产只读快照；阶段1新增MOH-010、STD-006、STD-B01—B06、STD-R03共9项独立根因裁定，累计118/308、余190项；40项Mapping当前0/40全量通过，其关系与验收复核仍未完成。已完成32/40项Mapping首轮子责任核验，C-01/C-02/C-03均为PARTIAL_WITH_FINDINGS；C-03存在WATCH→EXP有限Live实现，但EXP→WATCH仅Demo，完整Focus/Source/evidence与G-05 Envelope/Receipt未证，且缺Revision入口可按work_id匹配。V1.0保留为A16首次有限方法校准的历史版本；V0.9保留为首轮结构交叉核验历史版本；V0.7及更早版本保留为历史事实/规则/定位来源，不再作为并列当前有效成果。历史过程研究V1.1是A16正式输入，不重复启动全量历史研究。
+V1.58是A01—A15及A16事实、证据、责任分类和遗留事项的唯一持续更新入口。V1.40—V1.53保留为历史版本。已完成308项B3 V1.73定位首轮重建（198项有稳定ID锚点、2项有精确章节定位、108项待重建）、40个WP卡面状态重建（8整卡准出、32限制性整卡准出）、身份治理/唯一Host/ADM-008、DLG-001—009、KNO-001—026、STD-C01—C14、WAT-001—021及PER-008—016等共91项既有唯一ID裁定；新增GAT/STD-D/ADM三组18个新唯一ID并补充复核3个既有ID，累计109/308，并取得当前Supabase生产只读快照；阶段1新增MOH-010、STD-006、STD-B01—B06、STD-R03共9项独立根因裁定，累计118/308、余190项；40项Mapping当前0/40全量通过，其关系与验收复核仍未完成。已完成33/40项Mapping首轮子责任核验，C-01/C-02/C-03/C-04均为PARTIAL_WITH_FINDINGS；C-03存在WATCH→EXP有限Live实现，但EXP→WATCH仅Demo，完整Focus/Source/evidence与G-05 Envelope/Receipt未证，且缺Revision入口可按work_id匹配。V1.0保留为A16首次有限方法校准的历史版本；V0.9保留为首轮结构交叉核验历史版本；V0.7及更早版本保留为历史事实/规则/定位来源，不再作为并列当前有效成果。历史过程研究V1.1是A16正式输入，不重复启动全量历史研究。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -537,11 +537,21 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - 本轮未修改产品代码、API、Schema/Migration、RLS/GRANT、生产数据或部署；仅引用既有Batch-13生产浏览器证据。
 
 
-## A16当前Mapping子责任核验进度（V1.57）
+## A16当前Mapping子责任核验进度（V1.58）
 
 - 已完成G-01至G-07、H-01、H-02、X-01至X-04、S-01至S-04、W-01至W-05、C-01至C-03共32项Mapping施工子责任首轮核验（32/40进入子责任审计，0/40最终全量通过）。
 - **C-03｜EXP↔WATCH：PARTIAL_WITH_FINDINGS，不通过。** WATCH→EXP存在显式Live入口、服务端精确Revision/资格重核、ExploreSession来源快照与Owner-only返回重核；EXP→WATCH Live入口仍未接通，仅Demo有关系链接。当前来源快照未包含Focus/Source/evidence，未证明复用G-05唯一ContextEnvelope/Receipt；缺Revision仍可能按work_id匹配当前修订。
 - C-03直接能力：EXP-026、WAT-012、XWK-005、XWK-008；上下文/依赖：EXP-001、EXP-027、XWK-013。Batch-19记录WP-G3-05/WP-G3-04实施WAT-012，但四条直接能力到唯一WP子责任的逐项追溯仍未完成。
-- C-03证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-03-20261225.json`；综合报告V1.57 §10.6.76。
+- C-03证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-03-20261225.json`；综合报告V1.58 §10.6.76。
 - **下一项：按B3 V1.73 §6.1继续C-04。** C-03保持不通过，直至双向Live旅程、完整上下文/回执、精确Revision与WP责任链得到独立验证。
+- 本轮未运行新的浏览器或生产写入，未修改产品代码、API、Schema/Migration、RLS/GRANT、生产数据或部署。
+
+
+## A16当前Mapping子责任核验进度（V1.58）
+
+- 已完成G-01至G-07、H-01、H-02、X-01至X-04、S-01至S-04、W-01至W-05、C-01至C-04共33项Mapping施工子责任首轮核验（33/40进入子责任审计，0/40最终全量通过）。
+- **C-04｜Studio→Admin→WATCH：PARTIAL_WITH_FINDINGS，不通过。** Studio精确修订投稿、ST-08冻结快照、Admin Reviewer/Operator分离、ST-09精确发布/撤回、Admin精确WATCH入口及WATCH资格重核均有代码；Batch-09有既有作品的真实生产审核/发布/撤回/恢复切片。但新Project/Root的作品`publication_eligible=false`（display权利未知、G5用途m5-remediation），不能合法发布；Studio缺少Admin退回/决定/发布最终状态回读；Admin Host Adapter仅传选中work ref，taskRef/primary_queue及完整对象返回上下文不全。
+- C-04直接能力13项：DLG-006、WAT-001、WAT-004、WAT-005、STD-D06、STD-D07、ADM-004、ADM-006、ADM-008、ADM-031、XWK-006、XWK-017、XWK-011；上下文/依赖4项：WAT-011、ADM-012、XWK-015、XWK-020。WP-G1G2-02及WP-G3-01等有局部责任/证据，13项直接能力到唯一WP施工子责任尚未全部闭合。
+- C-04证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-04-20261225.json`；综合报告V1.58 §10.6.77。
+- **下一项：按B3 V1.73正式Mapping顺序继续C-05。** C-04不通过，直至Studio最终状态回读设计/工程缺口闭合、Admin对象上下文闭合、同一新Creator/Project/Root/WorkRevision合法具备公开资格并完成生产全旅程独立复验。
 - 本轮未运行新的浏览器或生产写入，未修改产品代码、API、Schema/Migration、RLS/GRANT、生产数据或部署。
