@@ -73,10 +73,6 @@
       "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
     },
     {
-      "path": "apps/web/app/api/works/[id]/submit/route.ts",
-      "note": "route path inferred from StudioWorkbench call; not directly read in this pass"
-    },
-    {
       "path": "apps/web/lib/publication.ts",
       "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
     },
@@ -127,6 +123,18 @@
     {
       "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百三十批XWK-011_Admin业务对象导航B线定点整改准入核验报告_20261219_V0.1.md",
       "blob_sha": "23057e2faab69b2035423a0c45e8bc2171a1324d"
+    },
+    {
+      "path": "apps/web/app/api/works/[id]/submit/route.ts",
+      "blob_sha": "09b70e8d4bc0418a1f58e5a6133f4b96125ac3d0"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1G2-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "41411c6f41b28df397adb062be3800f481b99ea5"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G3-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "5c3e6d69cb96eaf233dc11697986bb72c2735990"
     }
   ],
   "capability_trace": [
@@ -139,7 +147,7 @@
         "M5-01"
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
-      "note": "D05/G5 publication eligibility exists; new same-Root project remains publication_eligible=false due rights/purpose gaps."
+      "note": "308×40 capability basis explicitly flags the D05 professional contract as DESIGN_TARGET_NOT_APPLIED. Current code and one same-new-project run demonstrate portions of D05/G5, but this does not establish full professional-contract application or D05 PASS; its exact design/engineering decomposition remains open."
     },
     {
       "id": "WAT-001",
@@ -324,6 +332,12 @@
       "name": "Admin→业务对象TypedRef/队列上下文与返回",
       "status": "PARTIAL_WITH_FINDINGS",
       "finding": "Admin Host adapter emits a selected work TypedRef only when adminTaskRef is set from selected Reviewer pending item; it omits taskRef/primary_queue and general object refs. getAllowedActions is intentionally empty. XWK-011 B-line report identifies no unified object handoff/Receipt or persisted queue/filter/selection restoration. This is distinct from C-04 published-result→WATCH link."
+    },
+    {
+      "id": "C04-12",
+      "name": "D05专业合同及可信发布能力完整应用",
+      "status": "DESIGN_TARGET_NOT_APPLIED",
+      "finding": "The current 308×40 capability row for DLG-006 explicitly records 'D05 professional contract is still marked DESIGN_TARGET_NOT_APPLIED'. The code has D05/G5 qualification and ST-08/ST-09 publication gates, and the new Project run completed recorded D00-D05/G0-G5 stage receipts, but its WorkRevision submission snapshot remains publication_eligible=false because public display rights are unknown and the G5 purpose is m5-remediation. These fragments do not prove the full D05 professional contract has been applied. Exact contract clauses and remaining implementation responsibility require a separate vertical trace before final DLG-006 root-cause disposition."
     }
   ],
   "production_evidence": {
@@ -357,8 +371,8 @@
     "same_project_root_end_to_end": "NOT_VERIFIED"
   },
   "root_cause": {
-    "design": "C04 core Studio→Admin→Publication→WATCH chain, object identity, exact revision, Reviewer/Operator/G5 separation and withdrawal rules are specified. However STD-D06 crosswalk explicitly leaves Studio readback of Admin decision/rejection/published status as a capability-level design gap; missing施工级 definitions include state machine, authoritative read model/API, exact work/revision linkage, rejection/resubmission semantics, user feedback and return/resume behavior. No product-policy choice is inferred.",
-    "engineering": "E3: Studio does not read back Admin editorial decision/rejection/published state. E3: Admin Host adapter passes only selected work ref and generic /admin anchor; queue/taskRef/primary_queue and broader object context are not fully represented (XWK-011).",
+    "design": "C04 core Studio→Admin→Publication→WATCH chain, object identity, exact revision, Reviewer/Operator/G5 separation and withdrawal rules are specified. However STD-D06 crosswalk explicitly leaves Studio readback of Admin decision/rejection/published status as a capability-level design gap; missing施工级 definitions include state machine, authoritative read model/API, exact work/revision linkage, rejection/resubmission semantics, user feedback and return/resume behavior. No product-policy choice is inferred. The DLG-006 capability basis also explicitly marks the D05 professional contract DESIGN_TARGET_NOT_APPLIED; this is an additional unresolved design-application issue, not a PASS inferred from G0-G5 run receipts.",
+    "engineering": "E3: Studio does not read back Admin editorial decision/rejection/published state. E3: Admin Host adapter passes only selected work ref and generic /admin anchor; queue/taskRef/primary_queue and broader object context are not fully represented (XWK-011). D05 code-path presence and G0-G5 run receipts are only partial implementation evidence; no complete proof of the D05 professional contract's end-to-end application is available.",
     "data_and_qualification": "New Project Root's WorkRevision is not publication-eligible because the actual source rights for public display and additional actions remain unknown and its G5 purpose is m5-remediation. This is a valid fail-closed qualification/data state, not permission to bypass or auto-fill rights.",
     "validation": "Batch-09 is a real historical production slice but its card verdict is LIMITED_CARD_PASS; same new Project/Root full Studio→Admin→WATCH is not verified. This audit did not execute a new browser or production action."
   },
@@ -369,5 +383,5 @@
   "product_code_change": "NONE",
   "database_or_permission_change": "NONE",
   "deployment_change": "NONE",
-  "next": "Continue C-05 in B3 V1.73 order. C-04 remains non-passing until the Studio Admin decision/readback design is completed and implemented, Admin→business-object context is closed, and one newly created same Creator/Project/Root/WorkRevision is legally publication-eligible and independently verified through Admin decision, exact PublishedPointer, WATCH consumption, withdrawal refusal and recovery."
+  "next": "Continue C-05 in B3 V1.73 order. Keep C-04 non-passing until Studio decision/readback design and engineering are closed, Admin object context is complete, the D05 professional contract target is fully traced/applied, and one newly created same Creator/Project/Root/WorkRevision is legally publication-eligible and independently verified through Admin decision, exact PublishedPointer, WATCH consumption, withdrawal refusal and recovery."
 }
