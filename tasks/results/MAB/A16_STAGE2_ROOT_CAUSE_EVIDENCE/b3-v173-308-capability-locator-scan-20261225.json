@@ -34,16 +34,16 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 27,
-    "total_current_v173_relationships_reconfirmed_in_308_scan": 81,
-    "extra_relationship_rows_not_in_54": 27,
+    "additional_current_v173_capability_relationships_reconfirmed": 29,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 83,
+    "extra_relationship_rows_not_in_54": 29,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 81,
-    "remaining_capability_rows_for_step4": 227,
-    "extra_direct_edges": 37,
-    "extra_context_or_dependency_edges": 18,
-    "total_direct_or_cross_cutting_direct_edges": 119,
-    "total_context_or_dependency_edges": 45,
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 83,
+    "remaining_capability_rows_for_step4": 225,
+    "extra_direct_edges": 40,
+    "extra_context_or_dependency_edges": 21,
+    "total_direct_or_cross_cutting_direct_edges": 122,
+    "total_context_or_dependency_edges": 48,
     "historical_mapping_ref_capabilities": 69,
     "historical_mapping_ref_capabilities_retraced": 69,
     "historical_unchanged_ref_rows_retraced": 15
@@ -6474,7 +6474,7 @@
       "reason": "KNO-018 owns spatial claim object model; X-04 owns EXP spatial presentation; current direct Mapping edge remains unestablished, context/dependency requires separate decision."
     }
   ],
-  "status": "All 69 capabilities with historical V1.42 explicit Mapping references (54 involving changed Mapping entries plus 15 involving unchanged Mapping entries) have now been re-evaluated against current B3 V1.73. Together with 12 additional current V1.73 relationships found by full locator search, 81/308 capability rows have current relationship decisions; 227 remain. One historical reference, XWK-007→C-05, is explicitly retained as no direct edge because C-05 is WATCH↔Personal, not Studio→Personal.",
+  "status": "83 unique capability rows now have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 14 additional current relationships found through new stable-clause/current-scope search. 225 capability rows remain for full 308×40 bidirectional reconstruction.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
