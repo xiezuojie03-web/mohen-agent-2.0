@@ -1,0 +1,5692 @@
+{
+  "schema": "mohen.a16.b3-v173-308x40-bidirectional-crosswalk.v1",
+  "audit_date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "audited_head_before_artifact": "ed147011485215c387724dbed5bd0c2073d4b6f2",
+  "authoritative_design": {
+    "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+    "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "content_version": "V1.73",
+    "mapping_section": "§6.1",
+    "mapping_ids": [
+      "G-01",
+      "G-02",
+      "G-03",
+      "G-04",
+      "G-05",
+      "G-06",
+      "G-07",
+      "H-01",
+      "H-02",
+      "X-01",
+      "X-02",
+      "X-03",
+      "X-04",
+      "S-01",
+      "S-02",
+      "S-03",
+      "S-04",
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04",
+      "P-01",
+      "P-02",
+      "P-03",
+      "W-01",
+      "W-02",
+      "W-03",
+      "W-04",
+      "W-05",
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-06",
+      "M5-01",
+      "M5-02",
+      "M5-03",
+      "AUTH-01",
+      "AUTH-02"
+    ]
+  },
+  "input_evidence": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-54-capability-retrace-20261225.json",
+      "blob_sha": "7f018ff30fcc3041067a0bec940cd2f110d93314",
+      "scope": "54 changed-Mapping historical-reference capabilities re-traced against current V1.73"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308-capability-locator-scan-20261225.json",
+      "blob_sha": "a4238b6c9e19baea8b2388699a629c007f796117",
+      "scope": "15 unchanged historical-reference capabilities plus current new relationship search"
+    }
+  ],
+  "method": "Sparse 308×40 crosswalk. Each capability row lists direct Mapping responsibility edges separately from context/dependency edges. Reverse lists are then generated for each of the 40 current Mapping IDs from the same normalized row set. No edge is created solely from name similarity; direct vs context is based on current B3 §6.1 responsibility ownership.",
+  "summary": {
+    "capability_rows": 308,
+    "unique_capability_ids": 308,
+    "current_relationship_decisions": 306,
+    "not_verified_no_direct_edge": [
+      "EXP-007",
+      "EXP-008"
+    ],
+    "confirmed_no_direct_edge": [
+      "KNO-008",
+      "KNO-009",
+      "PER-022"
+    ],
+    "direct_mapping_edges": 390,
+    "context_or_dependency_edges": 372,
+    "mappings_in_current_b3": 40,
+    "mappings_with_at_least_one_direct_capability": 40,
+    "mappings_with_zero_direct_capability": [],
+    "duplicate_capability_rows": [],
+    "unknown_mapping_ids_in_edges": []
+  },
+  "mapping_reverse_coverage": [
+    {
+      "mapping_id": "G-01",
+      "title": "根级统一父壳与一次性全局装配",
+      "direct_capability_ids": [
+        "GL-001"
+      ],
+      "context_or_dependency_capability_ids": [
+        "GL-018",
+        "GL-002"
+      ],
+      "direct_count": 1,
+      "context_or_dependency_count": 2,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "G-02",
+      "title": "HOME六视角、27项数据身份与L5/G5合法读模型",
+      "direct_capability_ids": [
+        "HOM-003",
+        "HOM-004",
+        "HOM-005",
+        "HOM-006",
+        "HOM-009",
+        "HOM-001",
+        "HOM-002",
+        "HOM-007",
+        "HOM-010"
+      ],
+      "context_or_dependency_capability_ids": [
+        "KNO-024",
+        "WAT-002"
+      ],
+      "direct_count": 9,
+      "context_or_dependency_count": 2,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "G-03",
+      "title": "全局桌面/移动导航、账户入口与页尾",
+      "direct_capability_ids": [
+        "GL-001",
+        "GL-003",
+        "GL-004",
+        "GL-002",
+        "GL-010",
+        "GL-015"
+      ],
+      "context_or_dependency_capability_ids": [
+        "GL-007",
+        "GL-005",
+        "GL-011",
+        "GL-012"
+      ],
+      "direct_count": 6,
+      "context_or_dependency_count": 4,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "G-04",
+      "title": "唯一全局MohenHost",
+      "direct_capability_ids": [
+        "GL-003",
+        "EXP-017",
+        "EXP-019",
+        "STD-006",
+        "MOH-001",
+        "MOH-003",
+        "MOH-004",
+        "MOH-005",
+        "MOH-002",
+        "MOH-008",
+        "MOH-019",
+        "MOH-016"
+      ],
+      "context_or_dependency_capability_ids": [
+        "GL-016",
+        "GL-017",
+        "EXP-015",
+        "EXP-016",
+        "EXP-018",
+        "EXP-014",
+        "EXP-005",
+        "DLG-007",
+        "STD-004",
+        "STD-C05",
+        "STD-C09",
+        "ADM-027",
+        "ADM-026",
+        "MOH-007",
+        "MOH-011",
+        "MOH-013",
+        "MOH-014",
+        "MOH-015",
+        "MOH-017",
+        "MOH-018",
+        "MOH-020",
+        "XWK-012",
+        "XWK-019"
+      ],
+      "direct_count": 12,
+      "context_or_dependency_count": 23,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "G-05",
+      "title": "ContextEnvelope、TaskReceipt、ExecutionReceipt与Checkpoint",
+      "direct_capability_ids": [
+        "GL-003",
+        "GL-016",
+        "GL-017",
+        "EXP-027",
+        "MOH-007",
+        "MOH-006",
+        "MOH-009",
+        "MOH-011",
+        "MOH-012",
+        "MOH-014",
+        "MOH-015",
+        "MOH-017",
+        "MOH-018",
+        "MOH-020",
+        "XWK-019",
+        "XWK-013"
+      ],
+      "context_or_dependency_capability_ids": [
+        "GL-006",
+        "GL-009",
+        "HOM-016",
+        "EXP-002",
+        "EXP-003",
+        "EXP-028",
+        "DLG-007",
+        "STD-D02",
+        "STD-R05",
+        "STD-002",
+        "STD-006",
+        "STD-007",
+        "STD-B02",
+        "STD-B06",
+        "STD-R06",
+        "STD-R15",
+        "ADM-025",
+        "ADM-027",
+        "ADM-028",
+        "ADM-026",
+        "MOH-001",
+        "MOH-002",
+        "MOH-008",
+        "MOH-010",
+        "MOH-013",
+        "MOH-019",
+        "MOH-016",
+        "XWK-005",
+        "XWK-006",
+        "XWK-012"
+      ],
+      "direct_count": 16,
+      "context_or_dependency_count": 30,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "G-06",
+      "title": "Token、共享原语与可访问性",
+      "direct_capability_ids": [
+        "GL-018"
+      ],
+      "context_or_dependency_capability_ids": [
+        "GL-002",
+        "EXP-019",
+        "MOH-003",
+        "MOH-004"
+      ],
+      "direct_count": 1,
+      "context_or_dependency_count": 4,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "G-07",
+      "title": "GlobalSearch与NotificationCenter（B-01）",
+      "direct_capability_ids": [
+        "GL-006",
+        "GL-007",
+        "GL-008",
+        "GL-009",
+        "GL-005"
+      ],
+      "context_or_dependency_capability_ids": [
+        "MOH-005"
+      ],
+      "direct_count": 5,
+      "context_or_dependency_count": 1,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "H-01",
+      "title": "HOME发现舞台与六视角策展Feed",
+      "direct_capability_ids": [
+        "HOM-003",
+        "HOM-004",
+        "HOM-006",
+        "HOM-009",
+        "HOM-016",
+        "HOM-001",
+        "HOM-002",
+        "HOM-007",
+        "HOM-010"
+      ],
+      "context_or_dependency_capability_ids": [
+        "HOM-005",
+        "HOM-011",
+        "HOM-008",
+        "HOM-012",
+        "HOM-015",
+        "EXP-031",
+        "XWK-003"
+      ],
+      "direct_count": 9,
+      "context_or_dependency_count": 7,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "H-02",
+      "title": "漫游控制、对象身份与EXP返回锚点",
+      "direct_capability_ids": [
+        "HOM-005",
+        "HOM-008"
+      ],
+      "context_or_dependency_capability_ids": [
+        "HOM-006",
+        "HOM-011",
+        "HOM-014"
+      ],
+      "direct_count": 2,
+      "context_or_dependency_count": 3,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "X-01",
+      "title": "EXP舞台与逐边证据/时空/关系表达",
+      "direct_capability_ids": [
+        "EXP-015",
+        "EXP-016",
+        "EXP-018",
+        "EXP-028",
+        "EXP-030",
+        "EXP-012",
+        "EXP-014",
+        "EXP-031",
+        "EXP-005",
+        "EXP-010",
+        "EXP-011",
+        "EXP-013"
+      ],
+      "context_or_dependency_capability_ids": [
+        "EXP-004",
+        "EXP-009",
+        "KNO-012",
+        "KNO-016",
+        "WAT-012",
+        "PER-019",
+        "PER-020",
+        "STD-I03",
+        "STD-I08",
+        "STD-I10",
+        "STD-R11",
+        "STD-R14"
+      ],
+      "direct_count": 12,
+      "context_or_dependency_count": 12,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "X-02",
+      "title": "Candidate/Focus/Claim/Source/Trail/Branch/Transition/Checkpoint",
+      "direct_capability_ids": [
+        "EXP-001",
+        "EXP-020",
+        "EXP-021",
+        "EXP-022",
+        "EXP-023",
+        "EXP-024",
+        "EXP-032",
+        "EXP-031",
+        "EXP-009"
+      ],
+      "context_or_dependency_capability_ids": [
+        "EXP-002",
+        "EXP-004",
+        "EXP-017",
+        "EXP-006",
+        "EXP-010",
+        "EXP-011",
+        "KNO-017",
+        "WAT-012",
+        "PER-009",
+        "PER-012",
+        "PER-013",
+        "PER-014",
+        "PER-015",
+        "PER-025",
+        "PER-008",
+        "MOH-009",
+        "XWK-004"
+      ],
+      "direct_count": 9,
+      "context_or_dependency_count": 17,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "X-03",
+      "title": "EXP私有会话Owner-only与Operator Grant",
+      "direct_capability_ids": [
+        "EXP-020",
+        "EXP-021",
+        "EXP-022",
+        "EXP-023",
+        "EXP-024",
+        "EXP-025",
+        "EXP-026",
+        "PER-009",
+        "XWK-004"
+      ],
+      "context_or_dependency_capability_ids": [],
+      "direct_count": 9,
+      "context_or_dependency_count": 0,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "X-04",
+      "title": "EXP历史空间证据S1—S5（B-02）",
+      "direct_capability_ids": [
+        "EXP-029",
+        "EXP-006"
+      ],
+      "context_or_dependency_capability_ids": [
+        "KNO-018",
+        "STD-I04"
+      ],
+      "direct_count": 2,
+      "context_or_dependency_count": 2,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "S-01",
+      "title": "Studio五阶段用户旅程与U0—U4决策关口",
+      "direct_capability_ids": [
+        "STD-003",
+        "STD-004",
+        "STD-001",
+        "STD-B01",
+        "STD-B02",
+        "STD-B03",
+        "STD-B04",
+        "STD-B05",
+        "STD-B06"
+      ],
+      "context_or_dependency_capability_ids": [
+        "HOM-013",
+        "EXP-025",
+        "PER-025",
+        "PER-011",
+        "STD-002",
+        "STD-006",
+        "XWK-003",
+        "XWK-004"
+      ],
+      "direct_count": 9,
+      "context_or_dependency_count": 8,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "S-02",
+      "title": "Project/Owner/Membership",
+      "direct_capability_ids": [
+        "STD-008",
+        "STD-002",
+        "STD-R02"
+      ],
+      "context_or_dependency_capability_ids": [
+        "GL-014",
+        "PER-011",
+        "STD-003",
+        "STD-001",
+        "STD-005",
+        "STD-007",
+        "STD-010",
+        "STD-B01",
+        "STD-B04",
+        "STD-B06",
+        "STD-R04",
+        "STD-R06",
+        "STD-R15",
+        "ADM-018",
+        "ADM-021",
+        "XWK-014",
+        "XWK-016"
+      ],
+      "direct_count": 3,
+      "context_or_dependency_count": 17,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "S-03",
+      "title": "唯一D/L/G生产链、Runner/Registry与13类资产",
+      "direct_capability_ids": [
+        "DLG-001",
+        "DLG-002",
+        "DLG-003",
+        "DLG-007",
+        "DLG-008",
+        "DLG-004",
+        "DLG-005",
+        "DLG-006",
+        "KNO-001",
+        "KNO-002",
+        "KNO-003",
+        "KNO-006",
+        "KNO-007",
+        "KNO-025",
+        "KNO-019",
+        "STD-I01",
+        "STD-I02",
+        "STD-I03",
+        "STD-I04",
+        "STD-I05",
+        "STD-I06",
+        "STD-I07",
+        "STD-I08",
+        "STD-I10",
+        "STD-C14",
+        "STD-C01",
+        "STD-C11",
+        "STD-D04",
+        "STD-D07",
+        "STD-005",
+        "STD-007",
+        "STD-009",
+        "STD-R01",
+        "STD-R03",
+        "STD-R04",
+        "STD-R06",
+        "STD-R07",
+        "STD-R08",
+        "STD-R09",
+        "STD-R10",
+        "STD-R11",
+        "STD-R12",
+        "STD-R13",
+        "STD-R14",
+        "STD-I09",
+        "STD-C06",
+        "STD-D08",
+        "STD-R15",
+        "STD-R16",
+        "GAT-001",
+        "GAT-002",
+        "AST-002",
+        "AST-003",
+        "AST-004",
+        "AST-005",
+        "AST-006",
+        "AST-007",
+        "AST-008",
+        "AST-010",
+        "AST-012",
+        "AST-015",
+        "AST-001",
+        "AST-013",
+        "AST-014"
+      ],
+      "context_or_dependency_capability_ids": [
+        "EXP-023",
+        "EXP-012",
+        "KNO-008",
+        "KNO-009",
+        "KNO-012",
+        "KNO-013",
+        "KNO-014",
+        "KNO-015",
+        "KNO-016",
+        "KNO-017",
+        "KNO-018",
+        "KNO-020",
+        "KNO-010",
+        "KNO-011",
+        "KNO-021",
+        "KNO-022",
+        "KNO-004",
+        "KNO-005",
+        "KNO-023",
+        "PER-011",
+        "PER-019",
+        "PER-020",
+        "STD-008",
+        "STD-C02",
+        "STD-D05",
+        "STD-R05",
+        "STD-010",
+        "STD-B03",
+        "ADM-013",
+        "ADM-014",
+        "ADM-015",
+        "ADM-016",
+        "ADM-017",
+        "ADM-011",
+        "ADM-010",
+        "MOH-009",
+        "GAT-003",
+        "GAT-004",
+        "XWK-007",
+        "XWK-018",
+        "XWK-020"
+      ],
+      "direct_count": 64,
+      "context_or_dependency_count": 41,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "S-04",
+      "title": "DirectorPlan、研究Snapshot、WorkRevision、CAS与恢复",
+      "direct_capability_ids": [
+        "STD-C02",
+        "STD-C03",
+        "STD-C05",
+        "STD-C08",
+        "STD-C10",
+        "STD-C12",
+        "STD-C14",
+        "STD-D02",
+        "STD-D03",
+        "STD-D05",
+        "STD-C01",
+        "STD-C04",
+        "STD-C07",
+        "STD-C11",
+        "STD-D01",
+        "STD-D04",
+        "STD-D06",
+        "STD-D07",
+        "STD-009",
+        "STD-C06",
+        "STD-C09",
+        "STD-C13",
+        "STD-D08",
+        "AST-009",
+        "AST-011"
+      ],
+      "context_or_dependency_capability_ids": [
+        "KNO-020",
+        "KNO-021",
+        "STD-B05",
+        "STD-R16",
+        "ADM-007",
+        "GAT-009",
+        "AST-015"
+      ],
+      "direct_count": 25,
+      "context_or_dependency_count": 7,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "A-01",
+      "title": "Admin八工作区/四队列导航组织",
+      "direct_capability_ids": [
+        "ADM-005",
+        "ADM-009",
+        "ADM-011",
+        "ADM-026",
+        "ADM-029",
+        "ADM-001",
+        "ADM-002",
+        "ADM-003",
+        "ADM-010"
+      ],
+      "context_or_dependency_capability_ids": [
+        "ADM-004",
+        "ADM-022"
+      ],
+      "direct_count": 9,
+      "context_or_dependency_count": 2,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "A-02",
+      "title": "GovernanceTask/QualityReport/ImpactAssessment/Audit索引",
+      "direct_capability_ids": [
+        "ADM-013",
+        "ADM-014",
+        "ADM-015",
+        "ADM-016",
+        "ADM-017",
+        "ADM-024",
+        "ADM-025",
+        "ADM-027",
+        "ADM-012"
+      ],
+      "context_or_dependency_capability_ids": [
+        "ADM-007",
+        "ADM-019",
+        "ADM-028",
+        "ADM-005",
+        "ADM-009",
+        "ADM-011",
+        "ADM-029",
+        "ADM-001",
+        "ADM-002",
+        "ADM-003",
+        "ADM-010",
+        "ADM-022",
+        "ADM-023",
+        "ADM-032",
+        "XWK-011"
+      ],
+      "direct_count": 9,
+      "context_or_dependency_count": 15,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "A-03",
+      "title": "Owner责任、独立Reviewer与Gate分离",
+      "direct_capability_ids": [
+        "ADM-007",
+        "ADM-028",
+        "ADM-004",
+        "ADM-006",
+        "ADM-008",
+        "ADM-030",
+        "ADM-031",
+        "ADM-022",
+        "ADM-023",
+        "ADM-032",
+        "GAT-007"
+      ],
+      "context_or_dependency_capability_ids": [
+        "GL-013",
+        "STD-D06",
+        "ADM-020",
+        "ADM-024",
+        "ADM-025",
+        "ADM-029",
+        "ADM-001",
+        "ADM-002",
+        "GAT-008",
+        "XWK-011"
+      ],
+      "direct_count": 11,
+      "context_or_dependency_count": 10,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "A-04",
+      "title": "ProductLevel/Membership/GovernanceGrant/Invite与账户生命周期",
+      "direct_capability_ids": [
+        "GL-013",
+        "ADM-019",
+        "ADM-020",
+        "ADM-018",
+        "ADM-021",
+        "ADM-030"
+      ],
+      "context_or_dependency_capability_ids": [
+        "ADM-016",
+        "ADM-004"
+      ],
+      "direct_count": 6,
+      "context_or_dependency_count": 2,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "P-01",
+      "title": "Personal Space五区与路由",
+      "direct_capability_ids": [
+        "PER-001",
+        "PER-003",
+        "PER-021"
+      ],
+      "context_or_dependency_capability_ids": [
+        "WAT-018"
+      ],
+      "direct_count": 3,
+      "context_or_dependency_count": 1,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "P-02",
+      "title": "PersonalDataGrant唯一真源、私有数据Owner与RLS",
+      "direct_capability_ids": [
+        "PER-002",
+        "PER-024",
+        "XWK-018"
+      ],
+      "context_or_dependency_capability_ids": [
+        "KNO-008",
+        "WAT-014",
+        "PER-004",
+        "PER-005",
+        "PER-006",
+        "PER-007",
+        "PER-022",
+        "PER-003",
+        "PER-021",
+        "PER-023",
+        "XWK-007"
+      ],
+      "direct_count": 3,
+      "context_or_dependency_count": 11,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "P-03",
+      "title": "兴趣证据、Resume、Journey、收藏与札记",
+      "direct_capability_ids": [
+        "PER-004",
+        "PER-005",
+        "PER-006",
+        "PER-007",
+        "PER-009",
+        "PER-012",
+        "PER-013",
+        "PER-014",
+        "PER-015",
+        "PER-016",
+        "PER-025",
+        "PER-017",
+        "PER-023",
+        "PER-008",
+        "PER-010",
+        "PER-011",
+        "PER-018",
+        "PER-019",
+        "PER-020",
+        "XWK-010"
+      ],
+      "context_or_dependency_capability_ids": [
+        "WAT-014",
+        "WAT-015",
+        "WAT-016",
+        "PER-022",
+        "PER-003",
+        "PER-021",
+        "PER-024",
+        "XWK-007"
+      ],
+      "direct_count": 20,
+      "context_or_dependency_count": 8,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "W-01",
+      "title": "WATCH作品策展、PublishedPointer与沉浸消费",
+      "direct_capability_ids": [
+        "WAT-002",
+        "WAT-007",
+        "WAT-008",
+        "WAT-009",
+        "WAT-013",
+        "WAT-001",
+        "WAT-004",
+        "WAT-021",
+        "WAT-003",
+        "WAT-005",
+        "WAT-011",
+        "GAT-006",
+        "XWK-017"
+      ],
+      "context_or_dependency_capability_ids": [
+        "HOM-010",
+        "KNO-026",
+        "KNO-024",
+        "WAT-012",
+        "WAT-020",
+        "STD-D03",
+        "STD-D01",
+        "ADM-005",
+        "ADM-009",
+        "GAT-009",
+        "GAT-010",
+        "XWK-005",
+        "XWK-008"
+      ],
+      "direct_count": 13,
+      "context_or_dependency_count": 13,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "W-02",
+      "title": "观看进度与API-081资格",
+      "direct_capability_ids": [
+        "WAT-019",
+        "WAT-017",
+        "WAT-010"
+      ],
+      "context_or_dependency_capability_ids": [
+        "WAT-007",
+        "WAT-008",
+        "WAT-009",
+        "WAT-013",
+        "WAT-003",
+        "WAT-006",
+        "WAT-015",
+        "PER-025",
+        "PER-008",
+        "PER-010",
+        "XWK-009"
+      ],
+      "direct_count": 3,
+      "context_or_dependency_count": 11,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "W-03",
+      "title": "watch_sessions迁移、RLS与历史孤儿隔离",
+      "direct_capability_ids": [
+        "XWK-015"
+      ],
+      "context_or_dependency_capability_ids": [
+        "WAT-019",
+        "WAT-010"
+      ],
+      "direct_count": 1,
+      "context_or_dependency_count": 2,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "W-04",
+      "title": "私有媒资代理与逐请求rights",
+      "direct_capability_ids": [
+        "WAT-021",
+        "WAT-006",
+        "WAT-020"
+      ],
+      "context_or_dependency_capability_ids": [
+        "KNO-019",
+        "GAT-010"
+      ],
+      "direct_count": 3,
+      "context_or_dependency_count": 2,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "W-05",
+      "title": "WATCH用户主动收藏、札记与继续体验",
+      "direct_capability_ids": [
+        "WAT-014",
+        "WAT-015",
+        "WAT-016",
+        "XWK-009"
+      ],
+      "context_or_dependency_capability_ids": [
+        "WAT-018",
+        "PER-017",
+        "PER-008",
+        "PER-018"
+      ],
+      "direct_count": 4,
+      "context_or_dependency_count": 4,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "C-01",
+      "title": "HOME→EXP",
+      "direct_capability_ids": [
+        "HOM-011",
+        "HOM-014",
+        "XWK-001"
+      ],
+      "context_or_dependency_capability_ids": [],
+      "direct_count": 3,
+      "context_or_dependency_count": 0,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "C-02",
+      "title": "HOME→WATCH",
+      "direct_capability_ids": [
+        "HOM-012",
+        "HOM-015",
+        "XWK-002"
+      ],
+      "context_or_dependency_capability_ids": [
+        "XWK-008"
+      ],
+      "direct_count": 3,
+      "context_or_dependency_count": 1,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "C-03",
+      "title": "EXP↔WATCH",
+      "direct_capability_ids": [
+        "EXP-026",
+        "WAT-012",
+        "XWK-005",
+        "XWK-008"
+      ],
+      "context_or_dependency_capability_ids": [
+        "EXP-001",
+        "EXP-027",
+        "XWK-013"
+      ],
+      "direct_count": 4,
+      "context_or_dependency_count": 3,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "C-04",
+      "title": "Studio→Admin→WATCH",
+      "direct_capability_ids": [
+        "DLG-006",
+        "WAT-001",
+        "WAT-004",
+        "WAT-005",
+        "STD-D06",
+        "STD-D07",
+        "ADM-004",
+        "ADM-006",
+        "ADM-008",
+        "ADM-031",
+        "XWK-006",
+        "XWK-017",
+        "XWK-011"
+      ],
+      "context_or_dependency_capability_ids": [
+        "WAT-011",
+        "ADM-012",
+        "XWK-015",
+        "XWK-020"
+      ],
+      "direct_count": 13,
+      "context_or_dependency_count": 4,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "C-05",
+      "title": "WATCH↔Personal Space",
+      "direct_capability_ids": [
+        "WAT-018",
+        "XWK-009"
+      ],
+      "context_or_dependency_capability_ids": [
+        "WAT-014",
+        "PER-010",
+        "XWK-007",
+        "XWK-010",
+        "XWK-008"
+      ],
+      "direct_count": 2,
+      "context_or_dependency_count": 5,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "C-06",
+      "title": "六工作面↔唯一墨痕",
+      "direct_capability_ids": [
+        "GL-003",
+        "HOM-013",
+        "EXP-025",
+        "PER-025",
+        "STD-010",
+        "MOH-013",
+        "XWK-003",
+        "XWK-004",
+        "XWK-007",
+        "XWK-012"
+      ],
+      "context_or_dependency_capability_ids": [
+        "EXP-027",
+        "PER-011",
+        "MOH-008",
+        "MOH-014",
+        "MOH-019",
+        "XWK-019",
+        "XWK-013"
+      ],
+      "direct_count": 10,
+      "context_or_dependency_count": 7,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "M5-01",
+      "title": "唯一D/L/G→作品发布消费链",
+      "direct_capability_ids": [
+        "DLG-009",
+        "DLG-006",
+        "KNO-012",
+        "KNO-013",
+        "KNO-014",
+        "KNO-015",
+        "KNO-016",
+        "KNO-017",
+        "KNO-018",
+        "KNO-026",
+        "KNO-006",
+        "KNO-007",
+        "KNO-010",
+        "KNO-021",
+        "KNO-022",
+        "KNO-024",
+        "KNO-025",
+        "KNO-004",
+        "KNO-005",
+        "WAT-001",
+        "WAT-004",
+        "WAT-005",
+        "STD-D06",
+        "STD-D07",
+        "GAT-001",
+        "GAT-002",
+        "GAT-003",
+        "GAT-004",
+        "GAT-005",
+        "GAT-006",
+        "GAT-008",
+        "GAT-009",
+        "GAT-010",
+        "XWK-017",
+        "XWK-018",
+        "XWK-020"
+      ],
+      "context_or_dependency_capability_ids": [
+        "EXP-023",
+        "DLG-008",
+        "KNO-009",
+        "KNO-020",
+        "KNO-019",
+        "STD-I01",
+        "STD-I02",
+        "STD-I03",
+        "STD-I04",
+        "STD-I05",
+        "STD-I06",
+        "STD-I07",
+        "STD-I08",
+        "STD-I10",
+        "STD-C14",
+        "STD-D02",
+        "STD-D01",
+        "STD-009",
+        "STD-R01",
+        "STD-R03",
+        "STD-R07",
+        "STD-R08",
+        "STD-R09",
+        "STD-R10",
+        "STD-R11",
+        "STD-R12",
+        "STD-R13",
+        "STD-R14",
+        "STD-I09",
+        "STD-D08",
+        "STD-R16",
+        "ADM-013",
+        "ADM-014",
+        "ADM-015",
+        "ADM-017",
+        "ADM-003"
+      ],
+      "direct_count": 36,
+      "context_or_dependency_count": 36,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "M5-02",
+      "title": "Agent+Provider双主体协作",
+      "direct_capability_ids": [
+        "EXP-002",
+        "EXP-003",
+        "EXP-004",
+        "KNO-004",
+        "KNO-005",
+        "STD-R05",
+        "MOH-010",
+        "MOH-011"
+      ],
+      "context_or_dependency_capability_ids": [
+        "EXP-013",
+        "PER-004",
+        "PER-006",
+        "PER-007",
+        "STD-I01",
+        "STD-I02",
+        "STD-I05",
+        "STD-I07",
+        "STD-C08",
+        "STD-C10",
+        "STD-006",
+        "STD-B02",
+        "STD-R01",
+        "STD-R03",
+        "STD-R04",
+        "STD-I09",
+        "MOH-007",
+        "MOH-002",
+        "MOH-006",
+        "MOH-012",
+        "MOH-015",
+        "MOH-017",
+        "MOH-016",
+        "MOH-020",
+        "GAT-003",
+        "GAT-005"
+      ],
+      "direct_count": 8,
+      "context_or_dependency_count": 26,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "M5-03",
+      "title": "H1/H2/H3与19个I组件",
+      "direct_capability_ids": [
+        "STD-I01",
+        "STD-I02",
+        "STD-I03",
+        "STD-I04",
+        "STD-I05",
+        "STD-I06",
+        "STD-I07",
+        "STD-I08",
+        "STD-I10",
+        "STD-C03",
+        "STD-C05",
+        "STD-C04",
+        "STD-I09",
+        "GAT-005"
+      ],
+      "context_or_dependency_capability_ids": [
+        "DLG-008",
+        "KNO-009",
+        "ADM-024",
+        "ADM-023",
+        "GAT-007",
+        "GAT-008"
+      ],
+      "direct_count": 14,
+      "context_or_dependency_count": 6,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "AUTH-01",
+      "title": "Session/Principal/Account/Owner/Project/Membership",
+      "direct_capability_ids": [
+        "GL-011",
+        "GL-012",
+        "GL-014",
+        "ADM-018",
+        "ADM-021",
+        "XWK-014",
+        "XWK-016"
+      ],
+      "context_or_dependency_capability_ids": [
+        "GL-013",
+        "GL-010",
+        "GL-015",
+        "PER-001",
+        "PER-002",
+        "ADM-019",
+        "ADM-020",
+        "ADM-030",
+        "MOH-012"
+      ],
+      "direct_count": 7,
+      "context_or_dependency_count": 9,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    },
+    {
+      "mapping_id": "AUTH-02",
+      "title": "私有Schema/RLS/migration/API-081安全",
+      "direct_capability_ids": [
+        "PER-024",
+        "STD-C01",
+        "STD-C11",
+        "STD-D04",
+        "STD-R02",
+        "STD-C06",
+        "MOH-012",
+        "GAT-009",
+        "GAT-010",
+        "XWK-014",
+        "XWK-016"
+      ],
+      "context_or_dependency_capability_ids": [
+        "KNO-008",
+        "KNO-026",
+        "PER-022",
+        "PER-002",
+        "PER-023",
+        "STD-C01",
+        "STD-D04",
+        "STD-R13",
+        "ADM-016",
+        "ADM-032",
+        "GAT-001",
+        "GAT-002",
+        "GAT-006",
+        "XWK-018"
+      ],
+      "direct_count": 11,
+      "context_or_dependency_count": 14,
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+    }
+  ],
+  "capability_rows": [
+    {
+      "capability_id": "GL-001",
+      "capability_name": "全局品牌与产品入口",
+      "direct_edges": [
+        "G-01",
+        "G-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "MAPPING_EDGE_RECONFIRMED; implementation acceptance separate",
+      "basis": "V1.42 independent basis identifies G-01 root shell + G-03 global navigation. Current V1.73 G-01 still owns one-time RootLayout/global shell and G-03 retains global navigation/account/footer; G-01's dependency correction does not remove the direct responsibility.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "GL-003",
+      "capability_name": "当前工作面识别",
+      "direct_edges": [
+        "G-03",
+        "G-04",
+        "G-05",
+        "C-06"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "MAPPING_EDGE_RECONFIRMED; Host runtime acceptance remains NOT_VERIFIED",
+      "basis": "Historical basis identifies G-03/G-04/G-05 and C-06 for global workface context and unique Host/Envelope. Current V1.73 retains global navigation, unique Host, Envelope/Receipt/Checkpoint, and six-workface unique Host contracts. G-04/G-05 now explicitly form one joint implementation with no mutual completion prerequisite.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "GL-004",
+      "capability_name": "响应式导航",
+      "direct_edges": [
+        "G-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current G-03 explicitly owns global navigation/account entry across responsive breakpoints.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "GL-006",
+      "capability_name": "搜索反馈与恢复",
+      "direct_edges": [
+        "G-07"
+      ],
+      "context_or_dependency_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-07 owns GlobalSearch; G-05 supplies cross-workface Receipt/error recovery context. Search result/empty/error implementation remains separate.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-007",
+      "capability_name": "全局通知入口",
+      "direct_edges": [
+        "G-07"
+      ],
+      "context_or_dependency_edges": [
+        "G-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-07 owns GlobalSearch/NotificationCenter and notification API; G-03 is the global navigation placement/context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-008",
+      "capability_name": "通知已读管理",
+      "direct_edges": [
+        "G-07"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-07 directly owns notification read state, owner isolation and idempotent PATCH/Receipt behavior; H2 notification tests are scoped evidence.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-009",
+      "capability_name": "通知异常恢复",
+      "direct_edges": [
+        "G-07"
+      ],
+      "context_or_dependency_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-07 owns notification error/401/service recovery; G-05 provides shared action feedback/Receipt semantics.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-013",
+      "capability_name": "个人等级与申请",
+      "direct_edges": [
+        "A-04"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-01",
+        "A-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-04 owns ProductLevel/Membership/GovernanceGrant/Invite boundary; AUTH-01 identity context and A-03 Owner/Reviewer decision roles are dependencies. Formal application entity/state machine/qualification rules remain a design gap.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-016",
+      "capability_name": "全局回退与返回锚点",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns Checkpoint/ReturnAnchor/Receipt and recovery; G-04 is the unique Host presentation context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-017",
+      "capability_name": "统一消息与操作反馈",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns task/action feedback, Receipt and Checkpoint; G-04 presents it through the unique Host. Cross-workface aggregation remains partial.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-018",
+      "capability_name": "无障碍与交互可达",
+      "direct_edges": [
+        "G-06"
+      ],
+      "context_or_dependency_edges": [
+        "G-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-06 owns shared tokens/primitives/accessibility requirements; G-01 is the root shell context. Keyboard/screen-reader/reduced-motion testing remains NOT_RUN and font scaling design is incomplete.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-002",
+      "capability_name": "六工作面全局导航",
+      "direct_edges": [
+        "G-03"
+      ],
+      "context_or_dependency_edges": [
+        "G-01",
+        "G-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-03 owns desktop/mobile workface navigation; G-01 root shell and G-06 responsive/accessibility primitives are context/dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-005",
+      "capability_name": "全局搜索入口",
+      "direct_edges": [
+        "G-07"
+      ],
+      "context_or_dependency_edges": [
+        "G-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-07 directly owns GlobalSearch entry and search API responsibility; G-03 provides global navigation placement. Search feedback/recovery remains an implementation issue.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-010",
+      "capability_name": "账户入口与身份摘要",
+      "direct_edges": [
+        "G-03"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current G-03 mapping explicitly owns global navigation/account entry; AUTH-01 owns Session/Principal/Account identity context. Account-entry behavior is direct G-03; identity/session is the authorization dependency.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-011",
+      "capability_name": "注册与登录入口",
+      "direct_edges": [
+        "AUTH-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "AUTH-01 owns Session/Principal/Account registration/login identity lifecycle; G-03 owns the visible global account entry.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-012",
+      "capability_name": "账户退出",
+      "direct_edges": [
+        "AUTH-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "AUTH-01 owns Session invalidation/logout identity lifecycle; G-03 is the visible account entry point.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-014",
+      "capability_name": "身份与角色上下文",
+      "direct_edges": [
+        "AUTH-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001 defines request identity/qualification context and human responsibility; AUTH-01 directly owns Session/Principal/Account/Owner/Project/Membership, S-02 is project membership dependency.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GL-015",
+      "capability_name": "授权状态可见",
+      "direct_edges": [
+        "G-03"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current G-03 owns the global account menu/identity summary; B3 GlobalNav contract requires AccountStatus summary only for valid database accounts and forbids fabricating it for anonymous/env-admin. AUTH-01 supplies trusted Session/Principal/Account status. Current implementation still omits account_status from /api/session/me and is an engineering defect, not a missing mapping edge.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-003",
+      "capability_name": "多主题内容发现",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns six-view curated feed and theme discovery; G-02 owns the six-topic legal read model. Live Feed remains empty.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-004",
+      "capability_name": "主题/作品卡片浏览",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns theme/work card presentation; G-02 owns TypedRef/Revision/source/evidence/rights projection. Live cards remain incomplete.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-005",
+      "capability_name": "多视图浏览",
+      "direct_edges": [
+        "H-02",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [
+        "H-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-02 owns roaming/view controls; H-01 supplies discovery context and G-02 the read model. Current six topic filters are not map/time/relationship views; capability design gap remains.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-006",
+      "capability_name": "多尺度内容组织",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [
+        "H-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns discovery organization; H-02 navigation/focus and G-02 read model are dependencies. Macro-theme→place→object→event semantic hierarchy remains a design gap.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-009",
+      "capability_name": "当下生活切入",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns HOME discovery/present-life entry; G-02 supplies legal topic/experience read model. Present_connections Live evidence remains partial.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-011",
+      "capability_name": "EXP探索入口",
+      "direct_edges": [
+        "C-01"
+      ],
+      "context_or_dependency_edges": [
+        "H-01",
+        "H-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-01 directly owns HOME→EXP handoff; H-01/H-02 own source discovery and object/focus/ReturnAnchor context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-016",
+      "capability_name": "HOME内容稀疏状态",
+      "direct_edges": [
+        "H-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns HOME empty/sparse content state; G-05 provides shared error/empty/Receipt feedback semantics. Live empty state must remain honest.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-001",
+      "capability_name": "产品价值表达",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns HOME discovery-stage presentation; G-02 supplies legal six-view content/read model. Product value is not an independent data feed.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-002",
+      "capability_name": "策展式知识世界入口",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns curated HOME discovery entry; G-02 supplies six-view legal read model and topic data.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-007",
+      "capability_name": "推荐内容发现",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns HOME feed/discovery presentation and G-02 legal content read model; semantic/personalized recommendation algorithm remains DEFER under D-02 and is not implied by this edge.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-008",
+      "capability_name": "附近线索发现",
+      "direct_edges": [
+        "H-02"
+      ],
+      "context_or_dependency_edges": [
+        "H-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-HOME-NEARBY-001 defines HOME nearby clue semantics and H-02 mapping explicitly includes nearby clues in its construction scope; H-01 is the parent HOME feed context. This is a current V1.73 edge not represented in the V1.42 historical mapping-ref column.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-010",
+      "capability_name": "公开作品发现",
+      "direct_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "context_or_dependency_edges": [
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns HOME public work discovery; W-01 provides PublishedPointer/G5 eligibility and exact revision qualification.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-012",
+      "capability_name": "WATCH观看入口",
+      "direct_edges": [
+        "C-02"
+      ],
+      "context_or_dependency_edges": [
+        "H-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-02 directly owns HOME→WATCH handoff; H-01 provides HOME source discovery. WATCH exact revision/qualification is separate.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-013",
+      "capability_name": "Studio创作入口",
+      "direct_edges": [
+        "C-06"
+      ],
+      "context_or_dependency_edges": [
+        "S-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 owns six-workface unique Host integration; S-01 owns Studio Workbench five-stage target. Directional HOME→Studio business handoff still requires exact object/intent/receipt validation.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-014",
+      "capability_name": "HOME与EXP情境交接",
+      "direct_edges": [
+        "C-01"
+      ],
+      "context_or_dependency_edges": [
+        "H-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-01 is the direct HOME→EXP handoff; H-02 provides object/focus/ReturnAnchor context. The capability row remains historically unverified but current B3 Mapping scope establishes the edge.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "HOM-015",
+      "capability_name": "HOME与WATCH情境交接",
+      "direct_edges": [
+        "C-02"
+      ],
+      "context_or_dependency_edges": [
+        "H-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-02 is the direct HOME→WATCH handoff; H-01 provides source-feed context. Live HOME Feed remains incomplete.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-001",
+      "capability_name": "多入口自主探索",
+      "direct_edges": [
+        "X-02"
+      ],
+      "context_or_dependency_edges": [
+        "C-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns Candidate/Focus/Trail/Branch/Transition/Checkpoint exploration state; C-03 is a specific EXP↔WATCH entry context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-002",
+      "capability_name": "自然语言追问",
+      "direct_edges": [
+        "M5-02"
+      ],
+      "context_or_dependency_edges": [
+        "G-05",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-02 owns Agent+Provider collaboration; G-05 owns ContextEnvelope/Receipt; X-02 preserves EXP Focus/Trail continuity.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-003",
+      "capability_name": "情境识别",
+      "direct_edges": [
+        "M5-02"
+      ],
+      "context_or_dependency_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-02 is the Agent execution responsibility; G-05 supplies minimum task context/receipt. Capability-level design evidence remains class-7/unverified; edge does not close it.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-004",
+      "capability_name": "墨痕叙事引导",
+      "direct_edges": [
+        "M5-02"
+      ],
+      "context_or_dependency_edges": [
+        "X-01",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-02 owns Agent narrative guidance/execution; X-01 provides evidence/relation boundaries and X-02 Focus/Claim/Source/Trail context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-015",
+      "capability_name": "证据面板状态控制",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns evidence panel state and fail-closed UNKNOWN; G-04 provides the shared Host surface. Capability-level design maturity remains evidence-insufficient.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-016",
+      "capability_name": "叙事面板状态控制",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns EXP stage/panel state; G-04 provides Host presentation. Server-side recovery state remains unimplemented.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-017",
+      "capability_name": "双组件独立布局",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-HOST-001 defines the unique Host and independently laid-out dual components; current G-04 owns the single Host/Workface adapter boundary. X-02 is EXP session/trail context, not the layout owner.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "EXP-018",
+      "capability_name": "视觉舞台优先",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns EXP stage priority; G-04 owns unique Host/panel composition. Main-stage/default-collapsed-panel design is complete.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-019",
+      "capability_name": "用户布局偏好保持",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns unique Host Docked/Overlay layout and user layout preference; G-06 supplies shared tokens/accessibility primitives. uiPreferences remain distinct from EPHEMERAL ObservationState.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-020",
+      "capability_name": "探索轨迹",
+      "direct_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 directly owns Trail/Transition/Branch/Checkpoint; X-03 is the Owner-only/Operator Grant security boundary for private EXP sessions.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-021",
+      "capability_name": "返回起点与上一步",
+      "direct_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns root object, previous/next and branch-head semantics; X-03 supplies private session ownership/Operator Grant boundary.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-022",
+      "capability_name": "分支探索",
+      "direct_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns Branch/fork point/independent head/recovery; X-03 supplies private session ownership/Operator Grant boundary.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-023",
+      "capability_name": "发现记录",
+      "direct_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns Trail/Transition/Discovery path records; S-03/M5-01 are downstream D04/L4 asset and D/L/G production context. Explicit DiscoveryRecord↔D04/L4 asset/evidence/revision contract remains a design gap.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-024",
+      "capability_name": "以对象继续探索",
+      "direct_edges": [
+        "X-02",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns object-driven Candidate/Focus/Trail continuation; X-03 supplies Owner-only/Operator Grant boundary. Capability-level clause remains unverified.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-025",
+      "capability_name": "EXP与Studio交接",
+      "direct_edges": [
+        "C-06",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 owns cross-workface unique Host integration; S-01 is the Studio five-stage target and X-03 is EXP session permission context. Directional EXP→Studio object/intent/Receipt contract remains to be verified.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-028",
+      "capability_name": "证据不足的诚实表达",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns UNKNOWN/DEFER/uncertainty and evidence absence boundary; G-05 provides shared user-visible action/error feedback. Capability-level evidence maturity remains unverified.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-029",
+      "capability_name": "空间不确定性表达",
+      "direct_edges": [
+        "X-04"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3 V1.73 X-04 directly owns EXP S1-S5 spatial evidence presentation; EXP-029's capability contract covers geometry status, location accuracy/uncertainty, rights/qualification and fail-closed expression. X-04 is a post-V1.42 Mapping and the edge is not present in the V1.42 matrix.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-030",
+      "capability_name": "关系不确定性表达",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current X-01 explicitly owns relation/evidence/uncertainty and UNKNOWN/DEFER boundary.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "EXP-032",
+      "capability_name": "EXP会话恢复",
+      "direct_edges": [
+        "X-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current X-02 explicitly owns Trail/Branch/Transition/Checkpoint and recovery semantics.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "EXP-012",
+      "capability_name": "典籍与原件线索",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns EXP source/evidence presentation and provenance boundary; S-03 is the upstream source/original/rights production chain. No direct D00 acquisition is inferred.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-014",
+      "capability_name": "证据面板按需查看",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns evidence panel/source/claim state; G-04 provides the unique Host surface. Current relation detail remains 423/HOLD.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-031",
+      "capability_name": "资料或资格失效降级",
+      "direct_edges": [
+        "X-01",
+        "X-02"
+      ],
+      "context_or_dependency_edges": [
+        "H-01"
+      ],
+      "status": "MAPPING_EDGE_RECONFIRMED; EXP route/runtime acceptance separate",
+      "basis": "V1.42 independent basis explicitly identifies X-01/X-02 as direct invalidation/degradation edges and H-01 as HOME entry context only. Current V1.73 X-01/X-02 responsibility definitions are unchanged; H-01's changed text updates HOME factual state, not EXP degradation responsibility.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "EXP-005",
+      "capability_name": "视觉舞台呈现",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 explicitly owns EXP stage and evidence/time-space/relation presentation; G-04 supplies unique Host rendering. Visual stage production remains unverified.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-006",
+      "capability_name": "时空连续表达",
+      "direct_edges": [
+        "X-04"
+      ],
+      "context_or_dependency_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-04 owns spatial evidence and S1-S5; X-02 owns Trail/Transition/Checkpoint continuity. Current spatial panel still lacks geometry/map rendering.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-007",
+      "capability_name": "地图与空间线索",
+      "direct_edges": [],
+      "context_or_dependency_edges": [],
+      "status": "NOT_VERIFIED_NO_DIRECT_EDGE_ESTABLISHED",
+      "basis": "B3-CL-HOME-NEARBY defines nearby clue semantics but expressly separates proximity from historical relations; no direct edge to map/spatial clue capability is established.",
+      "candidate_mapping_ids": [
+        "H-02",
+        "X-04"
+      ],
+      "source": "pending_unverified"
+    },
+    {
+      "capability_id": "EXP-008",
+      "capability_name": "历史地图与原图叙事",
+      "direct_edges": [],
+      "context_or_dependency_edges": [],
+      "status": "NOT_VERIFIED_NO_DIRECT_EDGE_ESTABLISHED",
+      "basis": "HOME nearby clue and EXP spatial evidence do not prove historical-map/original-map narrative capability; keep no direct edge until capability-level evidence exists.",
+      "candidate_mapping_ids": [
+        "H-02",
+        "X-04"
+      ],
+      "source": "pending_unverified"
+    },
+    {
+      "capability_id": "EXP-009",
+      "capability_name": "时间线与年代表达",
+      "direct_edges": [
+        "X-02"
+      ],
+      "context_or_dependency_edges": [
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-02 owns temporal exploration Trail/Transition/Checkpoint sequence; X-01 supplies evidence/time-precision and uncertainty boundary.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-010",
+      "capability_name": "人物/事件/地点关系探索",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns relation/evidence/endpoint/provenance/uncertainty; X-02 supplies focus and exploration path.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-011",
+      "capability_name": "对照与比较",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns comparable relation/evidence and uncertainty boundary; X-02 maintains the comparison focus and exploration state.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-013",
+      "capability_name": "发现与解释呈现",
+      "direct_edges": [
+        "X-01"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "X-01 owns EXP stage/evidence/relation presentation; M5-02 is the Agent interpretation/guidance dependency.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-026",
+      "capability_name": "EXP与WATCH交接",
+      "direct_edges": [
+        "C-03",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-03 directly owns EXP↔WATCH handoff with exact WorkRevision/ReturnAnchor; X-03 supplies private EXP session permission boundary.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "EXP-027",
+      "capability_name": "跨面返回锚点",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "C-06",
+        "C-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns Checkpoint/ReturnAnchor/Receipt semantics; C-06 provides cross-workface Host and C-03 the specific EXP↔WATCH path.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "DLG-001",
+      "capability_name": "D00来源接收",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains D00 source intake, original/source registration, rights and G0 chain; private-evidence-stage implements source_need and registration/qualification steps. Capability-level receipt/failure/recovery mapping remains incomplete.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "DLG-002",
+      "capability_name": "D01载体读取",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains D01 carrier reading and G1; private-evidence-stage implements acquisition/reading stages. Capability-level ReadRun/ReadUnit event/receipt/failure/recovery mapping remains incomplete.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "DLG-003",
+      "capability_name": "D02材料理解",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains D02 material understanding and G2; current pipeline stages preserve observations and candidate verification. Capability-level stage-specific receipt/recovery mapping remains incomplete.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "DLG-007",
+      "capability_name": "阶段责任与交接",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "G-04",
+        "G-05"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains single D00-D05 chain, same-Root stage receipts and no stage skipping. G04/G05 are Host/Envelope/Receipt/Checkpoint collaboration boundaries, not the D/L/G stage responsibility itself. Capability-level stage responsibility and failure recovery mapping remains incomplete.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "DLG-008",
+      "capability_name": "失败回到责任阶段",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-03"
+      ],
+      "status": "MAPPING_EDGE_RECONFIRMED; D/L/G actual return path remains separately NOT_VERIFIED",
+      "basis": "V1.42 independent basis explicitly identifies S-03 as direct D/L/G production chain, HOLD and recovery; M5-01/M5-03 are broad chain/method context, not capability-specific failure-return contract. Current V1.73 S-03 responsibility scope is unchanged; its engineering facts are now marked historical snapshot, so current implementation facts must be refreshed separately.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "DLG-009",
+      "capability_name": "生产候选与正式成果分离",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "MAPPING_EDGE_RECONFIRMED; current same-Root eight-dimension acceptance remains open",
+      "basis": "Historical independent matrix identifies M5-01 as direct cross-domain coverage. Current V1.73 M5-01 retains the unique D00-D05/L0-L5/G0-G5, WorkRevision and PublishedPointer chain. The embedded engineering snapshot is stale and cannot serve as implementation PASS.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "DLG-004",
+      "capability_name": "D03历史世界建构",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains D03 world construction and G3 qualification responsibility; full D03 capability-specific fields/receipt/recovery mapping remains incomplete.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "DLG-005",
+      "capability_name": "D04人文发现",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains D04 humanistic discovery and G4 qualification responsibility; L4 candidate is not G4 qualification. Capability-specific D04 receipt/recovery mapping remains incomplete.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "DLG-006",
+      "capability_name": "D05可信发布",
+      "direct_edges": [
+        "S-03",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains D05 and G5; C-04 retains Studio→Admin→Publication→WATCH; M5-01 retains the unique D00-D05/L0-L5/G0-G5 chain. D05 professional contract is still marked DESIGN_TARGET_NOT_APPLIED; direct Mapping edge does not mean D05 implementation PASS.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-008",
+      "capability_name": "L7参与记录",
+      "direct_edges": [],
+      "context_or_dependency_edges": [
+        "S-03",
+        "P-02",
+        "AUTH-02"
+      ],
+      "status": "NO_DIRECT_EDGE_RECONFIRMED",
+      "basis": "L7 participation records require consent/identity/withdrawal; S-03/P-02/AUTH-02 are only asset, personal authorization and security context. M5-01 is explicitly L0-L5/G0-G5 and does not directly own L7. No direct Mapping edge; likely mapping/design scope gap requiring explicit Owner decision.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-009",
+      "capability_name": "L8活态文化新痕迹",
+      "direct_edges": [],
+      "context_or_dependency_edges": [
+        "S-03",
+        "M5-01",
+        "M5-03"
+      ],
+      "status": "NO_DIRECT_EDGE_RECONFIRMED",
+      "basis": "L8 living cultural traces are outside M5-01's L0-L5 scope; S-03 source/asset and M5-03 independent review are contextual only. No direct Mapping edge; L8 qualification and admission into L0 need a specific responsibility contract.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-012",
+      "capability_name": "证据与反证并存",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns knowledge claim/evidence chain; S-03 supplies source/evidence asset lineage; X-01 is EXP-side evidence/relation presentation context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-013",
+      "capability_name": "认识状态管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns candidate maturity, discovery/uncertainty and claim revision within the D/L/G chain; S-03 is upstream asset production context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-014",
+      "capability_name": "文化实体管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns D03 knowledge entity identity/lifecycle and G3 qualification; S-03 supplies source/asset references.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-015",
+      "capability_name": "事件与变化管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns event/change/time-space object chain and qualification; S-03 supplies source/asset evidence lineage.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-016",
+      "capability_name": "关系主张管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns canonical relation claims, endpoints, scope, conflicts and evidence; S-03 supplies source/asset lineage; X-01 is EXP relation/evidence presentation context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-017",
+      "capability_name": "时间主张管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns temporal projections and six time semantics in the knowledge chain; S-03 supplies evidence lineage; X-02 is exploration timeline/transition context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-018",
+      "capability_name": "空间主张管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "X-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns the canonical D/L/G spatial claim model, location/geometry/verification and qualification; S-03 is source/asset lineage, X-04 is EXP spatial evidence presentation. Do not confuse this with X-04 directly owning the Knowledge object.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-020",
+      "capability_name": "版本化资产身份",
+      "direct_edges": [],
+      "context_or_dependency_edges": [
+        "S-03",
+        "S-04",
+        "M5-01"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 owns versioned Studio asset identity; S-04 is the adjacent WorkRevision boundary and M5-01 the downstream cross-domain consumer. Preserve the dependency distinction; do not create a second asset/dependency source.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-026",
+      "capability_name": "研究读取与公开消费分离",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "W-01",
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 directly owns research-vs-public consumption separation in the D/L/G chain; W-01 owns public publication qualification and AUTH-02 private-schema/RLS enforcement.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-001",
+      "capability_name": "L0来源与原始资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains L0 source identity/private original/source version/rights chain; current D00 production evidence and private-evidence-stage implementation align. Existing design coverage is complete; current target-project implementation remains separately blocked.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-002",
+      "capability_name": "L1载体技术读取",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains L1 carrier reading/MethodPlan/G1 boundary; current D01 worker chain exists. Design coverage complete; per-project production state separate.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-003",
+      "capability_name": "L2材料理解与证据观察",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains L2 observation/Claim-Evidence/G2 boundary; current D02 pipeline exists. Design coverage complete; per-project production state separate.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-006",
+      "capability_name": "L5可信发布分面",
+      "direct_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 owns Studio asset production; M5-01 owns D05/L5 publish-consumption chain. Full capability-level L5 matrix/G5 consumer qualification still has design gaps; direct edge is not design-completeness PASS.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-007",
+      "capability_name": "L6运行体验记录",
+      "direct_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 and M5-01 retain production and cross-domain L6 experience/trace chain. Unified Agent trace/terminal-state/replay contract remains a capability-level design gap; edge existence does not close it.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-010",
+      "capability_name": "历史事实与体验分离",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns D/L/G chain and separation of research truth from public consumption; S-03 is source/asset production context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-011",
+      "capability_name": "来源可回溯",
+      "direct_edges": [],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains source traceability, original/source/version/rights lineage. Current source registration and D00 chain preserve the direct responsibility; production coverage remains per-project.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-021",
+      "capability_name": "依赖关系追踪",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current M5-01 owns cross-domain exact-revision dependency snapshots and consumer qualification; S-03/S-04 are upstream asset/work revision dependencies. Unknown dependencies must remain fail-closed.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-022",
+      "capability_name": "精准失效与撤权",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current M5-01 owns cross-domain precise invalidation/revocation; S-03 is the upstream source/asset state dependency. The unique dependency source remains.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-024",
+      "capability_name": "六类L5消费表达",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "W-01",
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns L5 six-form public consumption expression and G5 qualification; W-01 owns PublishedPointer/eligibility and G-02 HOME legal read-model context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-025",
+      "capability_name": "双消费者用途区分",
+      "direct_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 and M5-01 retain Studio asset production and cross-domain dual-consumer purpose/scope qualification. Consumer/purpose/scope per-request binding remains a capability-level design gap.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "KNO-004",
+      "capability_name": "L3历史世界建构",
+      "direct_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns D00-D05/L0-L5/G0-G5 production chain; M5-02 owns Agent/Provider extraction and reasoning; S-03 is the Studio source/asset production context. Core extraction implementation remains an inherited engineering gap.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-005",
+      "capability_name": "L4人文发现与解释",
+      "direct_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns the D/L/G chain and G4 qualification boundary; M5-02 owns Agent humanistic reasoning; S-03 is upstream research/source context. Core AI humanistic reasoning remains unimplemented.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-019",
+      "capability_name": "视觉材料身份管理",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "W-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 directly owns asset identity, source/time metadata, rights and spatial applicability in the research asset chain; M5-01 is the knowledge production chain and W-04 the public media rights/delivery context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "KNO-023",
+      "capability_name": "局部重算",
+      "direct_edges": [],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains Studio production/asset dependency responsibility; capability-level recompute semantics are recorded as design-covered, but current runtime local recompute still needs separate evidence.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "WAT-002",
+      "capability_name": "作品分类发现",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns the published work catalogue/PublishedPointer and classification discovery; G-02 is HOME's legal content read-model context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-007",
+      "capability_name": "章节与片段导航",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_or_dependency_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns WorkRevision/Chapter content and chapter/segment projection; W-02 supplies exact progress/timecode context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-008",
+      "capability_name": "节目时码与历史时间区分",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_or_dependency_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns authored work/program time versus historical time semantics; W-02 carries playback timecode/progress only and must not become historical time truth.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-009",
+      "capability_name": "章节目录",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_or_dependency_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns chapter directory/index and exact WorkRevision; W-02 is current chapter/playhead context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-012",
+      "capability_name": "作品与EXP连接",
+      "direct_edges": [
+        "C-03"
+      ],
+      "context_or_dependency_edges": [
+        "W-01",
+        "X-01",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-03 owns the WATCH↔EXP handoff with exact WorkRevision/ReturnAnchor; W-01 is the source work and X-01/X-02 are EXP relation/focus context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-013",
+      "capability_name": "带版本起源锚点",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_or_dependency_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns PublishedPointer and exact WorkRevision origin; W-02 is playback progress context. Capability-level evidence maturity remains class-7.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-018",
+      "capability_name": "进入Personal Space",
+      "direct_edges": [
+        "C-05"
+      ],
+      "context_or_dependency_edges": [
+        "W-05",
+        "P-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-05 directly owns WATCH↔Personal handoff; W-05 is the WATCH action source and P-01 the Personal destination route.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-019",
+      "capability_name": "结束本次体验",
+      "direct_edges": [
+        "W-02"
+      ],
+      "context_or_dependency_edges": [
+        "W-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-02 owns WatchSession progress/completion lifecycle; W-03 is the physical session schema/RLS boundary. END_SESSION/END_EXPERIENCE event and ended_at/completion_state/exit_reason semantics remain a design gap.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-001",
+      "capability_name": "作品世界浏览",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current W-01 retains Gallery/PublishedPointer/G5 eligibility read; C-04 retains cross-domain publish chain; M5-01 retains exact WorkRevision/G5 consumer contract. Batch20 production verification supports W01 qualification behavior; it does not create a current PublishedPointer for every work.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "WAT-004",
+      "capability_name": "正式作品进入",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current W-01/C-04/M5-01 retain PublishedPointer entry, exact revision, revocation and eligibility. Current work_revisions are drafts; direct edge exists but published production consumption is not globally PASS.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "WAT-017",
+      "capability_name": "保存当前位置",
+      "direct_edges": [
+        "W-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current W-02 owns WatchSession progress persistence, exact Work/Revision, CAS and idempotency; current production table/migration and Batch17/20 evidence supersede old schema facts.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "WAT-021",
+      "capability_name": "公开作品撤权处理",
+      "direct_edges": [
+        "W-01",
+        "W-04"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns PublishedPointer/G5 eligibility and withdrawal; W-04 owns per-request rights/media proxy and deny-after-revocation. Production HTTP revocation test remains NOT_RUN.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-003",
+      "capability_name": "作品详情",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_or_dependency_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-01 owns exact PublishedPointer/WorkRevision and public work detail; W-02 is viewing progress context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-005",
+      "capability_name": "沉浸式作品阅读/播放",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current W-01/C-04/M5-01 retain exact revision media and rights/G5 recheck. Batch16 36/36 covers revocation/restore; all media types and all user journeys remain separately scoped.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "WAT-006",
+      "capability_name": "播放控制",
+      "direct_edges": [
+        "W-04"
+      ],
+      "context_or_dependency_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-04 owns private media proxy, rights and per-request delivery; W-02 supplies session/playhead progress context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-010",
+      "capability_name": "阅读进度",
+      "direct_edges": [
+        "W-02"
+      ],
+      "context_or_dependency_edges": [
+        "W-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-02 owns WatchSession progress and CAS; W-03 is the physical session schema/RLS/migration boundary.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-011",
+      "capability_name": "作品依据查看",
+      "direct_edges": [
+        "W-01"
+      ],
+      "context_or_dependency_edges": [
+        "C-04"
+      ],
+      "status": "MAPPING_EDGE_RECONFIRMED; live rights/qualification/revocation acceptance separate",
+      "basis": "Historical independent matrix identifies W-01 as the direct WATCH/PublishedPointer/G5 read contract; C-04 is the upstream Studio→Admin→WATCH chain context. Current W-01 remains unchanged; C-04's Owner reserved decision is conditional and does not change W-01's consumer responsibility.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "WAT-014",
+      "capability_name": "收藏作品",
+      "direct_edges": [
+        "W-05"
+      ],
+      "context_or_dependency_edges": [
+        "C-05",
+        "P-02",
+        "P-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-05 owns explicit user-initiated WATCH save/bookmark action; C-05 is WATCH↔Personal handoff, P-02/P-03 own Personal grant/data services.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-015",
+      "capability_name": "稍后继续",
+      "direct_edges": [
+        "W-05"
+      ],
+      "context_or_dependency_edges": [
+        "W-02",
+        "P-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-05 owns user-initiated continue-later action; W-02 supplies WatchSession progress and P-03 stores Personal Resume reference.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-016",
+      "capability_name": "个人札记",
+      "direct_edges": [
+        "W-05"
+      ],
+      "context_or_dependency_edges": [
+        "P-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-05 owns user-initiated WATCH note action; P-03 owns Personal note persistence. It must reference exact WorkRevision, not copy work content.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "WAT-020",
+      "capability_name": "媒体缺失与权利降级",
+      "direct_edges": [
+        "W-04"
+      ],
+      "context_or_dependency_edges": [
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "W-04 owns rights-checked private media delivery and fail-closed behavior; W-01 supplies work eligibility/PublishedPointer. Alternative content degradation priority and recovery conditions remain a design gap.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-004",
+      "capability_name": "兴趣脉络",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "P-02",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns InterestTopic/Expression/EvidenceRef/Candidate/Relation/EvolutionEvent; P-02 controls personal-data access; M5-02 may propose but cannot auto-confirm interests.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-005",
+      "capability_name": "兴趣主题整理",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "P-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns personal interest topic/relationship organization and same-Owner rules; P-02 is the private data authorization boundary.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-006",
+      "capability_name": "候选兴趣联系",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "P-02",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns candidate-versus-formal-interest separation and provenance; M5-02 may generate proposals only, P-02 governs access.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-007",
+      "capability_name": "确认加入兴趣",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "P-02",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns user accept/reject/hide/withdraw, expected_version, idempotency and Receipt; M5-02 proposal generation is not confirmation, P-02 is the access gate.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-009",
+      "capability_name": "恢复EXP体验",
+      "direct_edges": [
+        "P-03",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal Resume/RecoveryAttempt; X-02 owns source EXP Checkpoint/Trail and X-03 private EXP session/permission boundary.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-012",
+      "capability_name": "我的旅程",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Journey/Goal/Node/Edge/Branch/Stage/UnresolvedQuestion; X-02 is source exploration trail context, not a second Journey truth.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-013",
+      "capability_name": "旅程阶段与Checkpoint",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Journey stage and CheckpointRef; source workface retains the authoritative source Checkpoint.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-014",
+      "capability_name": "旅程分叉",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns JourneyBranch parent/fork/head/status; X-02 provides source EXP branch context where applicable.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-015",
+      "capability_name": "旅程暂停与恢复",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns user-initiated Journey PAUSE/RESUME state/events/Receipt; source module retains its own Trail/Checkpoint.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-016",
+      "capability_name": "旅程归档",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Journey ARCHIVE/REOPEN, soft deletion and history retention.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-022",
+      "capability_name": "个人数据导出",
+      "direct_edges": [],
+      "context_or_dependency_edges": [
+        "P-02",
+        "P-03",
+        "AUTH-02"
+      ],
+      "status": "NO_DIRECT_EDGE_RECONFIRMED",
+      "basis": "P-02 PersonalDataGrant is Agent/Provider read authorization, not user data export; P-03 personal data store and AUTH-02 security are context only. No direct Mapping currently owns ExportRequest/ExportJob, scope, file delivery, expiry/revocation/audit contract; retain as a design gap.",
+      "candidate_mapping_ids": [
+        "P-02",
+        "P-03",
+        "AUTH-02"
+      ],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-025",
+      "capability_name": "跨面体验恢复",
+      "direct_edges": [
+        "C-06",
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "X-02",
+        "W-02",
+        "S-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 owns cross-workface unique Host integration and P-03 owns Personal Resume/Journey; X-02/W-02/S-01 are source-module Checkpoint/progress/Studio dependencies. Capability-level recovery evidence remains class-7.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-001",
+      "capability_name": "个人空间入口",
+      "direct_edges": [
+        "P-01"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current P-01 mapping explicitly owns the /personal five-region Personal Space route and entry experience; AUTH-01 is the session/principal dependency. Personal Workbench data read/write acceptance remains separate.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-002",
+      "capability_name": "个人空间访问门",
+      "direct_edges": [
+        "P-02"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-01",
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "The V1.42 matrix already contains an explicit independent basis that P-02 is the direct PersonalDataGrant sole-authority edge; current P-02 responsibility is unchanged. AUTH-01/AUTH-02 are identity/session and physical security dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-003",
+      "capability_name": "个人概览",
+      "direct_edges": [
+        "P-01"
+      ],
+      "context_or_dependency_edges": [
+        "P-03",
+        "P-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-01 owns Personal Space overview/five-region route; P-03 owns personal data aggregation and P-02 the authorization gate.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-017",
+      "capability_name": "个人札记列表",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "W-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal note listing/Owner isolation; W-05 is a WATCH-originated note action context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-021",
+      "capability_name": "个人资料与控制",
+      "direct_edges": [
+        "P-01"
+      ],
+      "context_or_dependency_edges": [
+        "P-02",
+        "P-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-01 owns Personal profile/settings route; P-02 governs privacy/Grant and P-03 owns the personal profile/control data service.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-023",
+      "capability_name": "个人数据删除/关系清理",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "P-02",
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns personal data lifecycle/relationship cleanup; P-02 Grant revocation and AUTH-02 physical private-data enforcement are dependencies. Exact deletion/cleanup contract remains partially covered.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-024",
+      "capability_name": "个人隐私边界",
+      "direct_edges": [
+        "P-02",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "P-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-02 is the sole PersonalDataGrant authority and AUTH-02 the private-schema/RLS physical enforcement; P-03 is the personal data object/service boundary.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-008",
+      "capability_name": "继续体验总览",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "W-02",
+        "W-05",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal Resume overview; W-02/W-05 and X-02 are source-module progress/action/trail dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-010",
+      "capability_name": "恢复WATCH体验",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "W-02",
+        "C-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal Resume target; W-02 supplies authoritative WatchSession progress and C-05 the WATCH↔Personal handoff.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-011",
+      "capability_name": "恢复Studio相关体验",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-01",
+        "S-02",
+        "S-03",
+        "C-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal Resume reference; S-01/S-02/S-03 are Studio stage/project/research dependencies and C-06 is cross-workface Host integration.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-018",
+      "capability_name": "新建与编辑札记",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "W-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal note create/edit lifecycle; W-05 supplies explicit WATCH-side action context where applicable.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-019",
+      "capability_name": "札记关联",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns Personal note relations and typed source references; S-03 supplies source/asset lineage and X-01 evidence/relation context. Capability-level clause remains unverified.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "PER-020",
+      "capability_name": "札记依据查看",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-03 owns personal note basis reference display; S-03 supplies source/asset provenance and X-01 evidence context. Capability-level clause remains unverified.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-003",
+      "capability_name": "五阶段旅程导航",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns the five-stage Studio user journey/U0-U4 presentation; S-02 supplies Project/Owner context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-004",
+      "capability_name": "单一中心视觉舞台",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns the Studio central-stage journey; G-04 supplies the unique global Host/panel composition.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-008",
+      "capability_name": "项目暂停/继续/停止",
+      "direct_edges": [
+        "S-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-02 owns Project/Owner/Membership lifecycle; S-03 owns research task state and pause/continue execution context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-I01",
+      "capability_name": "当前认识总览",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Studio research/understanding assets; M5-01 is the D/L/G knowledge chain and M5-02 the Agent reasoning dependency.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-I02",
+      "capability_name": "历史事实与解释区分",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research observation/evidence asset workflow; M5-01 supplies knowledge truth/qualification chain; M5-02 supplies Agent interpretation.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-I03",
+      "capability_name": "关系与变化梳理",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Studio research asset/analysis workflow; M5-01 owns canonical knowledge relations and X-01 is EXP relation/evidence presentation context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-I04",
+      "capability_name": "时空演变分析",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "X-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research analysis and evidence assets; M5-01 owns canonical D/L/G time-space objects; X-04 is EXP spatial presentation context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-I05",
+      "capability_name": "多种解释比较",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research comparison assets; M5-01 owns knowledge claim/evidence truth; M5-02 provides Agent reasoning.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-I06",
+      "capability_name": "五母题认知线索",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Studio research/understanding assets; M5-01 supplies the D/L/G knowledge chain and evidence qualification.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-I07",
+      "capability_name": "当下生活联系",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research synthesis/experience asset workflow; M5-01 supplies knowledge and public-use boundary; M5-02 provides Agent synthesis.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-I08",
+      "capability_name": "未决问题与不确定性",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns unresolved research gaps/notes; M5-01 owns knowledge maturity/claim state; X-01 is EXP-side UNKNOWN/DEFER presentation.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-I10",
+      "capability_name": "认识成果与证据回查",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research results/evidence asset chain; M5-01 owns canonical evidence lineage; X-01 presents evidence/relation state in EXP.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C02",
+      "capability_name": "导演方案比较",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns DirectorPlan comparison/fork/Revision; S-03 supplies research Snapshot and evidence inputs.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C03",
+      "capability_name": "H2导演判断",
+      "direct_edges": [
+        "S-04",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns DirectorPlan decisions and WorkRevision; M5-03 supplies H1/H2/H3 method/19 I-component contracts.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C05",
+      "capability_name": "视觉叙事舞台",
+      "direct_edges": [
+        "S-04",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns the authored DirectorPlan/WorkRevision output; G-04 is Host presentation context and M5-03 is the professional method contract.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C08",
+      "capability_name": "局部定向修改",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns targeted WorkRevision modifications/CAS; M5-02 is the Agent execution dependency, never the revision authority.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C10",
+      "capability_name": "修改方案采纳或拒绝",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns Creator accept/reject and resulting WorkRevision; M5-02 may propose but cannot decide for the user.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C12",
+      "capability_name": "版本比较",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns immutable WorkRevision comparison and source/asset lineage.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C14",
+      "capability_name": "作品与研究资产分离",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research Asset/AssetRevision; S-04 owns authored WorkRevision/DirectorPlan; M5-01 is the unique D/L/G-to-publication chain context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-D02",
+      "capability_name": "阻断原因说明",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns delivery preflight and WorkRevision selection; M5-01 owns G0-G5 qualification; G-05 provides user-visible blocked-state/Receipt semantics.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-D03",
+      "capability_name": "交付版本选择",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns exact WorkRevision and delivery selection; W-01 owns PublishedPointer/publication eligibility.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-D05",
+      "capability_name": "返工与补改",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns WorkRevision rework/fork/CAS; S-03 supplies research asset/evidence updates.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R05",
+      "capability_name": "内外Agent协作",
+      "direct_edges": [
+        "M5-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-02 owns the single Agent+Provider dual-subject collaboration; S-03 owns the research task context and G-05 the ContextEnvelope/Receipt contract.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C01",
+      "capability_name": "导演方案生成",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03/S-04 retain DirectorPlan generation and exact WorkRevision boundaries; AUTH-02 is retained as a cross-cutting security/direct-coverage edge, separate from the S-03/S-04 business responsibility edges. Current RLS is enabled, but policy and runtime-role tests remain open.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "STD-C04",
+      "capability_name": "H3联合节拍",
+      "direct_edges": [
+        "S-04",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns DirectorPlan/WorkRevision collaboration; M5-03 owns H1/H2/H3 professional method contract.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C07",
+      "capability_name": "作品结构编辑",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns DirectorPlan structure and immutable WorkRevision/CAS.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C11",
+      "capability_name": "版本保存",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns AssetRevision; S-04 owns DirectorPlan/WorkRevision/CAS; AUTH-02 is cross-cutting private-schema/RLS security coverage. Keep AssetRevision and WorkRevision separate.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "STD-D01",
+      "capability_name": "交付预检",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns delivery preflight/selected WorkRevision; M5-01 owns G0-G5 qualification and W-01 PublishedPointer eligibility.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-D04",
+      "capability_name": "受控提交",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03/S-04 retain controlled submission snapshot and exact Owner/Revision boundary; AUTH-02 is a security dependency. RLS enabled does not itself prove route identity or least privilege.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "STD-D06",
+      "capability_name": "交付结果回执",
+      "direct_edges": [
+        "S-04",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-03"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-04/C-04/M5-01 retain WorkRevision, Studio→Admin handoff and M5 publish chain; A-03 is the Owner/Reviewer decision boundary context. Studio readback of Admin decision/rejection/published state remains a capability-level design gap.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "STD-D07",
+      "capability_name": "发布状态与作品状态区分",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03/S-04/C-04/M5-01 retain the distinction between research asset, WorkRevision, submission, Admin decision and published state. UI read-model coverage remains separate.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "STD-001",
+      "capability_name": "创作项目入口",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns Studio project-entry journey; S-02 owns Project/Owner/Membership identity and scope.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-002",
+      "capability_name": "项目上下文保持",
+      "direct_edges": [
+        "S-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-01",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-02 owns Project/Root/Membership context; S-01 presents it in the Studio journey and G-05 carries minimal authorized ContextEnvelope.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-005",
+      "capability_name": "项目资料抽屉",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns source/material/asset shelf and 13 asset types; S-02 provides Project/Owner scope.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-006",
+      "capability_name": "唯一全局墨痕对话",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-05",
+        "M5-02",
+        "S-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns the one global Host; G-05 owns ContextEnvelope/Receipt and M5-02 Agent+Provider; S-01 is the Studio stage context. No second Studio Agent/dialogue truth.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-007",
+      "capability_name": "研究进展与状态",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-02",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research task/asset progress; S-02 scopes Project/Owner; G-05 supplies shared status/Receipt presentation.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-009",
+      "capability_name": "研究与作品双输出",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research assets, S-04 owns authored WorkRevision, and M5-01 is the single D/L/G-to-publication chain; two outputs must not create two projects.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-010",
+      "capability_name": "项目跨工作面交接",
+      "direct_edges": [
+        "C-06"
+      ],
+      "context_or_dependency_edges": [
+        "S-02",
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 owns cross-workface unique Host/ContextEnvelope integration; S-02 supplies Project/Root/Membership and S-03 the research object/source context. Directional per-workface journeys remain separate.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-B01",
+      "capability_name": "结构化委托",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns the Studio commission stage and U0 entry; S-02 supplies Project/Owner scope.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-B02",
+      "capability_name": "委托澄清",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns the commission clarification stage; M5-02 provides Agent proposal and G-05 carries context/confirmation Receipt. Creator remains decision owner.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-B03",
+      "capability_name": "来源与材料指定",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns commission source/material constraints; S-03 owns formal source/original/rights intake and asset registration.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-B04",
+      "capability_name": "成本与范围约束",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns commission scope/cost constraints; S-02 owns Project/Owner context. No budget approval authority is inferred.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-B05",
+      "capability_name": "委托保存与修订",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns commission-stage save/continue; S-04 provides immutable DirectorPlan/WorkRevision version semantics where applicable.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-B06",
+      "capability_name": "委托确认与启动",
+      "direct_edges": [
+        "S-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-02",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-01 owns Creator confirmation/start in the five-stage journey; S-02 validates Project/Owner scope and G-05 records action Receipt.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R01",
+      "capability_name": "既有知识检索",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Studio research retrieval and Asset/SourceRef workflow; M5-01 supplies D/L/G knowledge chain and M5-02 Agent retrieval.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R02",
+      "capability_name": "项目授权研究读取",
+      "direct_edges": [
+        "S-02",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current S-02 mapping owns Project/Owner/Membership and project child-object scope; AUTH-02 provides the cross-cutting private-schema/RLS/GRANT security boundary. Both are direct responsibility edges for project-authorized research read.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R03",
+      "capability_name": "外部来源发现",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns source discovery/acquisition/registration workflow; M5-01 is the D00-D05 chain and M5-02 Agent research assistance. Provider registry policy remains separate.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R04",
+      "capability_name": "研究计划与任务拆解",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02",
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns ResearchTask/plan decomposition and execution; M5-02 Agent planning and S-02 Project scope are dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R06",
+      "capability_name": "研究任务状态管理",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "G-05",
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns ResearchTask state/checkpoint; G-05 provides Receipt/Checkpoint transport and S-02 Project/Owner scope.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R07",
+      "capability_name": "来源资料登记",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Source/Original/Asset registration and lineage; M5-01 is the downstream D/L/G production chain.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R08",
+      "capability_name": "原件与读取定位",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns private original, locator, checksum and reading-position asset lifecycle; M5-01 consumes the legal D00-D05 chain.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R09",
+      "capability_name": "证据追溯",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns SourceRef/EvidenceRef/AssetRevision lineage; M5-01 owns downstream canonical claim/qualification chain.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R10",
+      "capability_name": "研究观察与笔记",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns observation/note research assets and revision; M5-01 supplies knowledge claim/evidence context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R11",
+      "capability_name": "证据与反证对照",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research evidence/counterevidence assets; M5-01 owns canonical evidence chain and X-01 presents relation/uncertainty in EXP.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R12",
+      "capability_name": "研究资产分类查看",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns 13 AssetTypeShelf and classification; M5-01 owns downstream D/L/G lineage.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R13",
+      "capability_name": "研究资料与权利查看",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns source/asset rights and provenance; AUTH-02 enforces private access and M5-01 consumes only qualified evidence.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R14",
+      "capability_name": "研究缺口识别",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "X-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research gap/observation assets; M5-01 owns claim maturity and X-01 is EXP uncertainty presentation context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-I09",
+      "capability_name": "认识方向选择",
+      "direct_edges": [
+        "S-03",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns Studio understanding-direction selection and research assets; M5-02 Agent proposal and M5-01 knowledge chain are dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C06",
+      "capability_name": "素材选择与权利约束",
+      "direct_edges": [
+        "S-03",
+        "S-04",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns source/asset/rights lineage; S-04 owns plan and WorkRevision references; AUTH-02 is cross-cutting access enforcement. Selection does not itself grant rights.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "STD-C09",
+      "capability_name": "修改差异呈现",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns WorkRevision diff/version compare; G-04 is the unique Host presentation context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-C13",
+      "capability_name": "历史版本恢复",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-04 owns immutable WorkRevision restore/fork/CAS and recovery.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-D08",
+      "capability_name": "交付后继续研究",
+      "direct_edges": [
+        "S-03",
+        "S-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 resumes research assets, S-04 retains WorkRevision/Delivery link, M5-01 is the unique D/L/G chain.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R15",
+      "capability_name": "研究暂停、继续和补证",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-02",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns ResearchTask pause/continue/evidence supplementation; S-02 scopes Project/Owner and G-05 transports Checkpoint/Receipt.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "STD-R16",
+      "capability_name": "研究成果保存",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-04",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "S-03 owns research Asset/AssetRevision save; S-04 owns any authored WorkRevision reference and M5-01 the downstream D/L/G chain.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-007",
+      "capability_name": "作品版本比较",
+      "direct_edges": [
+        "A-03"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "S-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-03 owns independent Reviewer comparison/decision; A-02 owns GovernanceTask/QualityReport/Audit aggregation and S-04 supplies immutable WorkRevision source.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-013",
+      "capability_name": "知识资产检索",
+      "direct_edges": [
+        "A-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-02 owns Admin knowledge-asset governance/search view; S-03 owns asset/source lineage and M5-01 the D/L/G chain.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-014",
+      "capability_name": "知识来源追溯",
+      "direct_edges": [
+        "A-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-03",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-02 owns governance trace view; S-03 is authoritative SourceRef/Original/Asset lineage and M5-01 downstream knowledge chain.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-015",
+      "capability_name": "知识关系查看",
+      "direct_edges": [
+        "A-02"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-02 owns governance relation view and impact aggregation; M5-01 canonical relation claims and S-03 evidence lineage are dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-016",
+      "capability_name": "权利与用途矩阵",
+      "direct_edges": [
+        "A-02"
+      ],
+      "context_or_dependency_edges": [
+        "A-04",
+        "AUTH-02",
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-02 owns governance matrix/report projection; A-04 account/grant lifecycle, AUTH-02 physical security and S-03 source rights are dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-017",
+      "capability_name": "失效与依赖影响查看",
+      "direct_edges": [
+        "A-02"
+      ],
+      "context_or_dependency_edges": [
+        "M5-01",
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-02 owns ImpactAssessment/Audit governance view; M5-01 owns downstream D/L/G dependencies and S-03 source/asset lineage.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-019",
+      "capability_name": "用户详情",
+      "direct_edges": [
+        "A-04"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-01",
+        "A-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-04 owns ProductLevel/Membership/GovernanceGrant/Invite and user lifecycle; AUTH-01 supplies Session/Principal and A-02 the governance view.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-020",
+      "capability_name": "等级申请处理",
+      "direct_edges": [
+        "A-04"
+      ],
+      "context_or_dependency_edges": [
+        "A-03",
+        "AUTH-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-04 owns ProductLevel/application lifecycle; A-03 provides applicable Owner/Reviewer decision separation and AUTH-01 trusted account identity. Formal application state machine remains a design gap.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-024",
+      "capability_name": "质量问题追踪",
+      "direct_edges": [
+        "A-02"
+      ],
+      "context_or_dependency_edges": [
+        "A-03",
+        "M5-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-02 owns QualityReport/GovernanceTask/ImpactAssessment aggregation; A-03 owns independent Reviewer/Gate decision and M5-03 supplies professional method context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-025",
+      "capability_name": "治理记录",
+      "direct_edges": [
+        "A-02"
+      ],
+      "context_or_dependency_edges": [
+        "A-03",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-02 owns Audit/GovernanceTask record index; A-03 supplies decision responsibility and G-05 action Receipt/Checkpoint context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-027",
+      "capability_name": "异常诊断与恢复",
+      "direct_edges": [
+        "A-02"
+      ],
+      "context_or_dependency_edges": [
+        "G-05",
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-02 owns Admin exception diagnosis/recovery workbench; G-05 supplies failure Receipt/Checkpoint and G-04 the unique Host presentation.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-028",
+      "capability_name": "治理动作确认",
+      "direct_edges": [
+        "A-03"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-03 owns Owner/Reviewer/Gate separation and confirmation responsibility; A-02 stores governance object and G-05 supplies action Receipt.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-004",
+      "capability_name": "作品治理入口",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [
+        "A-01",
+        "A-04"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current V1.73 A-03 retains reviewer/Owner/Gate/Operator separation and C-04 retains Studio→Admin→Publication→WATCH. A-01 shell and A-04 identity are navigation/identity prerequisites, not direct work-governance behavior.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "ADM-005",
+      "capability_name": "作品列表",
+      "direct_edges": [
+        "A-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-01 owns Admin eight-workspace/four-queue navigation; A-02 owns governance object projection and W-01 authoritative public work/Revision state.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-006",
+      "capability_name": "作品审核",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current A-03 and C-04 still own independent Reviewer decision, Owner-reserved decision, Gate separation and cross-domain governance chain. C-04's conditional OwnerReleaseConfirmation does not remove review responsibility.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "ADM-008",
+      "capability_name": "发布与撤回控制",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current A-03/C-04 retain precise WorkRevision submission, Owner decision where reserved, independent Reviewer/Gate, Operator publish/revoke and PublishedPointer governance. Current implementation/HOLD is separate.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "ADM-009",
+      "capability_name": "公开目录管理",
+      "direct_edges": [
+        "A-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-01 owns Admin public-catalog workspace; A-02 owns governance actions and W-01 PublishedPointer/G5 eligibility.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-011",
+      "capability_name": "知识资产列表",
+      "direct_edges": [
+        "A-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-01 owns Admin knowledge-asset workspace; A-02 governs records and S-03 owns canonical asset/source lineage.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-012",
+      "capability_name": "知识资产详情",
+      "direct_edges": [
+        "A-02"
+      ],
+      "context_or_dependency_edges": [
+        "C-04"
+      ],
+      "status": "MAPPING_EDGE_RECONFIRMED; governance implementation remains separately open",
+      "basis": "V1.42 independent basis explicitly says A-02 is the direct GovernanceTask/QualityReport/ImpactAssessment/Audit-index/AssetReviewDecision edge; C-04 is adjacent Studio→Admin→WATCH flow, not direct. Current V1.73 A-02 retains these objects and changes OwnerReleaseConfirmation to conditional-on-reserved-matter only; this does not remove A-02 direct scope.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "ADM-018",
+      "capability_name": "用户与权限治理",
+      "direct_edges": [
+        "AUTH-01",
+        "A-04"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001 plus AUTH-01/A-04 current responsibility covers identity, ProductLevel, Membership, GovernanceGrant and Invite governance; S-02 is the project membership dependency.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-021",
+      "capability_name": "角色与授权管理",
+      "direct_edges": [
+        "AUTH-01",
+        "A-04"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001 plus AUTH-01/A-04 current responsibility covers identity/qualification context, Membership, GovernanceGrant and Invite lifecycle; S-02 is a project membership dependency.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-026",
+      "capability_name": "平台运行观察",
+      "direct_edges": [
+        "A-01"
+      ],
+      "context_or_dependency_edges": [
+        "G-04",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-01 owns Admin operations workspace; G-04/G-05 supply unique Host/runtime status and Receipt/Checkpoint context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-029",
+      "capability_name": "四类治理队列分流",
+      "direct_edges": [
+        "A-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "A-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-01 owns four-queue workspace navigation; A-02 defines governance object projections and A-03 the responsibility/decision routing.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-030",
+      "capability_name": "单人Owner多角色隔离",
+      "direct_edges": [
+        "A-03",
+        "A-04"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001's human responsibility chain plus A-03 Owner/Reviewer/Gate separation and A-04 account/Membership/GovernanceGrant lifecycle; AUTH-01 is the identity/session dependency.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-031",
+      "capability_name": "运营审核与知识Gate分离",
+      "direct_edges": [
+        "A-03",
+        "C-04"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current A-03/C-04 retain operational review vs independent knowledge Gate separation. Owner/Reviewer/Gate/Operator are not collapsed.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "ADM-001",
+      "capability_name": "治理总览",
+      "direct_edges": [
+        "A-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "A-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-01 owns Admin governance overview workspace; A-02 supplies GovernanceTask/QualityReport/ImpactAssessment and A-03 decision-role separation.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-002",
+      "capability_name": "待治理工作队列",
+      "direct_edges": [
+        "A-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "A-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-01 owns four governance queues; A-02 owns underlying governance objects and A-03 routes Owner/Reviewer responsibilities.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-003",
+      "capability_name": "任务治理与迁移轨迹",
+      "direct_edges": [
+        "A-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "M5-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-01 owns Admin governance workspace; A-02 owns task/audit projection and M5-01 supplies source work/Revision/qualification lineage.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-010",
+      "capability_name": "知识资产治理入口",
+      "direct_edges": [
+        "A-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-01 owns the Admin knowledge-asset governance workspace; A-02 governance object aggregation and S-03 asset/source lineage are dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-022",
+      "capability_name": "Owner决策事项",
+      "direct_edges": [
+        "A-03"
+      ],
+      "context_or_dependency_edges": [
+        "A-01",
+        "A-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-03 owns applicable Owner decision and Reviewer/Gate separation; A-01 is the Admin workspace and A-02 the governance item projection.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-023",
+      "capability_name": "质控与治理规则",
+      "direct_edges": [
+        "A-03"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "M5-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-03 owns independent Reviewer/Gate and quality responsibility; A-02 stores governance records and M5-03 supplies professional method criteria.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "ADM-032",
+      "capability_name": "风险阻断与复核入口",
+      "direct_edges": [
+        "A-03"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-03 owns risk blocking/independent review responsibility; A-02 records governance state and AUTH-02 enforces physical access denial.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-001",
+      "capability_name": "全局在场",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns the one global MohenHost presence/entry; G-05 supplies minimal ContextEnvelope/Receipt.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-003",
+      "capability_name": "对话面板形态控制",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns the single Host Panel/Docked/Overlay presentation; G-06 supplies shared responsive tokens/primitives.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-004",
+      "capability_name": "面板尺寸调整",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns adjustable panel width and layout preference; G-06 supplies shared sizing tokens/accessibility primitives.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-005",
+      "capability_name": "静音与提示偏好",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-07"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns global Host user preferences; G-07 is notification delivery context. Mute must not imply suppressing security/authorization feedback.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-007",
+      "capability_name": "情境摘要",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02",
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns the minimal authorized ContextEnvelope and Receipt; M5-02 Agent consumes it and G-04 presents it.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-002",
+      "capability_name": "全局对话面板",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-05",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns the unique global dialogue panel; G-05 owns ContextEnvelope/Receipt and M5-02 Agent+Provider execution.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-006",
+      "capability_name": "情境感知",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 defines the minimum authorized context envelope and object scope; M5-02 Agent interpretation is a dependency.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-008",
+      "capability_name": "工作面Adapter",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "C-06",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns the single Host and six workface adapters; C-06 owns cross-workface integration and G-05 the context/receipt contract.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-009",
+      "capability_name": "焦点对象识别",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "X-02",
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns ContextEnvelope focus-object binding; X-02 provides EXP Focus/Claim/Source and S-03 supplies Studio project/research asset context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-010",
+      "capability_name": "用户意图理解",
+      "direct_edges": [
+        "M5-02"
+      ],
+      "context_or_dependency_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-02 owns Agent intent understanding; G-05 supplies minimal authorized context and task Receipt. Agent proposal is not user confirmation.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-011",
+      "capability_name": "建议与用户确认",
+      "direct_edges": [
+        "M5-02",
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-02 owns Agent proposal generation and G-05 owns explicit user-confirmation/Receipt boundary; G-04 is the Host UI. No silent execution.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-012",
+      "capability_name": "受授权动作执行",
+      "direct_edges": [
+        "G-05",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-01",
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current G-05 owns ContextEnvelope/Receipt/Checkpoint and requires per-tool-call authorization recheck against current Session-authorized objects; AUTH-02 owns physical private-schema/RLS/GRANT enforcement. AUTH-01 is trusted identity context; M5-02 is Agent/Provider execution dependency, not the generic action authorization owner.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-013",
+      "capability_name": "跨面上下文交接",
+      "direct_edges": [
+        "C-06"
+      ],
+      "context_or_dependency_edges": [
+        "G-05",
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 owns six-workface unique Host integration; G-05 carries minimal ContextEnvelope/Receipt and G-04 the unique Host.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-014",
+      "capability_name": "上下文恢复",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "C-06",
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns Checkpoint/Receipt-based context recovery; C-06 cross-workface routing and G-04 Host are dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-015",
+      "capability_name": "用户信号与Agent信号",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02",
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns typed ContextEnvelope/event-source distinction; M5-02 is the Agent signal producer and G-04 the Host presenter.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-017",
+      "capability_name": "对话历史连续性",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02",
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns TaskReceipt/Checkpoint continuity; M5-02 owns Agent conversation execution and G-04 the single Host.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-019",
+      "capability_name": "Host与工作面状态协调",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-05",
+        "C-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns unique Host/workface state coordination; G-05 carries task context and C-06 the cross-workface adapters.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-016",
+      "capability_name": "自动提示与轻提示",
+      "direct_edges": [
+        "G-04"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-04 owns Host Hint/notification presentation and suppression preferences; M5-02 supplies suggestions and G-05 carries authorized context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-018",
+      "capability_name": "失败与不可执行说明",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns typed failure/Receipt/Checkpoint and non-executable reason; G-04 presents the honest offline/blocked state.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "MOH-020",
+      "capability_name": "用户采纳/忽略建议",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02",
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns explicit accept/ignore event and Receipt; M5-02 generated proposal is context and G-04 is the Host UI.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GAT-001",
+      "capability_name": "G0来源与权利资格",
+      "direct_edges": [
+        "M5-01",
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns G0-G5 qualification in the D/L/G chain; S-03 owns source/original/rights evidence; AUTH-02 protects private evidence access.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GAT-002",
+      "capability_name": "G1读取可靠性资格",
+      "direct_edges": [
+        "M5-01",
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns G1 qualification; S-03 owns original/locator/checksum/reading-position evidence and AUTH-02 the private source boundary.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GAT-003",
+      "capability_name": "G2材料理解资格",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02",
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns G2 qualification; M5-02 Agent material understanding and S-03 source/asset evidence are dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GAT-004",
+      "capability_name": "G3历史世界资格",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns G3 historical-world qualification and canonical D/L/G chain; S-03 supplies research assets/evidence.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GAT-005",
+      "capability_name": "G4人文解释资格",
+      "direct_edges": [
+        "M5-01",
+        "M5-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns G4 qualification; M5-02 Agent reasoning and M5-03 H1/H2/H3 professional method are dependencies.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GAT-006",
+      "capability_name": "G5公开消费资格",
+      "direct_edges": [
+        "M5-01",
+        "W-01"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns G5 public consumption qualification; W-01 owns PublishedPointer/exact WorkRevision eligibility and AUTH-02 private/public data access enforcement.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GAT-007",
+      "capability_name": "独立Reviewer决策",
+      "direct_edges": [
+        "A-03"
+      ],
+      "context_or_dependency_edges": [
+        "M5-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-03 owns independent Reviewer decision distinct from Creator/Operator/Owner/Gate; M5-03 supplies professional method context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GAT-008",
+      "capability_name": "资格状态管理",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "A-03",
+        "M5-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns qualification state in the D/L/G chain; A-03 owns independent Reviewer/Gate responsibility and M5-03 method evidence.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GAT-009",
+      "capability_name": "用途/对象/修订绑定",
+      "direct_edges": [
+        "M5-01",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-04",
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns purpose/object/revision qualification binding; AUTH-02 enforces private scope; S-04 supplies WorkRevision and W-01 PublishedPointer context.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "GAT-010",
+      "capability_name": "资格撤销与下游阻断",
+      "direct_edges": [
+        "M5-01",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "W-01",
+        "W-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "M5-01 owns qualification/revocation state, AUTH-02 enforces access denial, W-01/W-04 block publication and media delivery after revocation.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "AST-002",
+      "capability_name": "来源锚点资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "MAPPING_EDGE_RECONFIRMED_BY_CURRENT_B3_AND_CODE; capability maturity remains unchanged",
+      "basis": "Current B3 V1.73 §11.5.2 explicitly retains AssetTypeShelf as the 13-class Studio asset surface; current studio-asset-repository.mjs kinds Set explicitly includes source_anchor. S-03 retains the 13-class asset/Studio production responsibility. This confirms the Mapping edge but does not upgrade the capability's independent class-7 evidence-insufficient disposition.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-003",
+      "capability_name": "阅读笔记资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 §11.5.2 AssetTypeShelf and current repository retain reading_note; direct asset-type match.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-004",
+      "capability_name": "证据笔记资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 §11.5.2 AssetTypeShelf and current repository retain evidence_note; direct asset-type match. This confirms only the Mapping edge; the capability's evidence-insufficient maturity status remains.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-005",
+      "capability_name": "时空候选资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 AssetTypeShelf and repository retain spacetime_candidate; direct asset-type match. Map geometry itself is not thereby verified.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-006",
+      "capability_name": "关系假设资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 AssetTypeShelf and repository retain relation_hypothesis; direct asset-type match; not promoted to fact before Gate.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-007",
+      "capability_name": "人文洞察资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 AssetTypeShelf and repository retain humanistic_insight; direct asset-type match; L4 insight is not G4-certified by asset existence.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-008",
+      "capability_name": "研究集合资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 AssetTypeShelf and repository retain research_collection; direct asset-type match; collection remains an index and does not confer child qualification.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-010",
+      "capability_name": "媒体选择资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 AssetTypeShelf and repository retain media_selection; direct asset-type match; rights remain action-specific.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-012",
+      "capability_name": "引用快照资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 AssetTypeShelf and repository retain citation_snapshot; direct asset-type match. Capability-level evidence-insufficient disposition remains.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-009",
+      "capability_name": "导演方案资产",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current S-04 explicitly owns DirectorPlan, research Snapshot, source refs and CAS.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "AST-011",
+      "capability_name": "作品修订资产",
+      "direct_edges": [
+        "S-04"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current S-04 explicitly owns WorkRevision, immutable revision, CAS and recovery; current work_revisions RLS is enabled with 3 policies.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "AST-015",
+      "capability_name": "研究资产与作品修订分离",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-04"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current S-03 retains the single research-asset chain and S-04 retains separate DirectorPlan/WorkRevision truth; direct S-03 separation edge, S-04 is the adjacent work-revision boundary.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-001",
+      "capability_name": "研究委托资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 §11.5.2 AssetTypeShelf and current studio-asset-repository.mjs both retain research_brief in the 13-class Studio asset set.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-013",
+      "capability_name": "同意反馈资产",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 AssetTypeShelf and repository retain consented_feedback; direct asset-type match; consented feedback is not automatically a fact.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "AST-014",
+      "capability_name": "资产版本与复用",
+      "direct_edges": [
+        "S-03"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current B3 §11.5.2 AssetTypeShelf defines Studio AssetRevision/UseEvent lifecycle; current studio-asset-repository implements asset_heads, asset_revisions and use_events; direct version/reuse responsibility.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "XWK-001",
+      "capability_name": "HOME→EXP",
+      "direct_edges": [
+        "C-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current C-01 explicitly owns HOME→EXP handoff. The edge exists, but Live HOME source feed/typed context remains partial.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "XWK-002",
+      "capability_name": "HOME→WATCH",
+      "direct_edges": [
+        "C-02"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current C-02 explicitly owns HOME→WATCH handoff. WATCH exact revision/qualification is verified, but Live HOME source feed/curation context remains incomplete.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "XWK-003",
+      "capability_name": "HOME→Studio",
+      "direct_edges": [
+        "C-06"
+      ],
+      "context_or_dependency_edges": [
+        "S-01",
+        "H-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 is the cross-workface technical Host edge; S-01 is the Studio target and H-01 the HOME source. No dedicated directional HOME→Studio business contract is present; exact object/intent/Receipt remains a design gap.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "XWK-004",
+      "capability_name": "EXP→Studio",
+      "direct_edges": [
+        "C-06",
+        "X-03"
+      ],
+      "context_or_dependency_edges": [
+        "S-01",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 is the cross-workface technical Host edge; S-01 is the Studio target, X-02 the EXP Focus/Trail source and X-03 the private session permission boundary. Directional object/intent/Receipt contract remains a design gap.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "XWK-005",
+      "capability_name": "EXP→WATCH",
+      "direct_edges": [
+        "C-03"
+      ],
+      "context_or_dependency_edges": [
+        "G-05",
+        "W-01"
+      ],
+      "status": "MAPPING_EDGE_RECONFIRMED; target-side live handoff acceptance separate",
+      "basis": "V1.42 independent basis explicitly identifies C-03 as direct EXP↔WATCH handoff; W-01 and G-05 are source/receipt dependencies. Current V1.73 C-03 and W-01 definitions remain unchanged; G-05 clarifies joint Host/Receipt implementation but does not become direct business handoff responsibility.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "XWK-006",
+      "capability_name": "Studio→WATCH",
+      "direct_edges": [
+        "C-04"
+      ],
+      "context_or_dependency_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current C-04 retains Studio→Admin→WATCH as the direct chain; G-05 is Host/Receipt/Checkpoint dependency. Current code/tests show local handoff fragments, but the complete Admin-mediated C04 journey remains open.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "XWK-007",
+      "capability_name": "Studio→Personal Space",
+      "direct_edges": [
+        "C-06"
+      ],
+      "context_or_dependency_edges": [
+        "C-05",
+        "S-03",
+        "P-02",
+        "P-03"
+      ],
+      "status": "CROSS_CUTTING_TECHNICAL_DIRECT_WITH_DIRECTIONAL_CONTRACT_GAP",
+      "basis": "Current V1.73 C-06 explicitly owns the six-workface↔unique Host/ContextEnvelope/Receipt integration, so it is a cross-cutting technical direct edge for Studio→Personal. C-05 remains context only because it owns WATCH↔Personal, not Studio→Personal. S-03 is the Studio source/asset dependency; P-02/P-03 are Personal authorization and data-service dependencies. However, C-06 does not itself define the directional Studio→Personal business behavior, exact objects/Revision, user confirmation, Receipt and return contract; that directional design gap remains.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "XWK-010",
+      "capability_name": "Personal Space→来源工作面",
+      "direct_edges": [
+        "P-03"
+      ],
+      "context_or_dependency_edges": [
+        "C-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "Current P-03 owns Personal Resume/Journey and source-workface Checkpoint return; C-05 is WATCH-specific context, not the general source-workface owner.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "XWK-012",
+      "capability_name": "全局Host跨面接续",
+      "direct_edges": [
+        "C-06"
+      ],
+      "context_or_dependency_edges": [
+        "G-04",
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 owns six-workface continuation on one Host; G-04 is the unique Host and G-05 the ContextEnvelope/Receipt/Checkpoint contract.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "XWK-014",
+      "capability_name": "跨面权限再判断",
+      "direct_edges": [
+        "AUTH-01",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001 request-context revalidation and AUTH-01/AUTH-02 identity/security contracts directly cover cross-face authorization recheck; S-02 is project membership dependency.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "XWK-015",
+      "capability_name": "跨面状态不串用",
+      "direct_edges": [
+        "W-03"
+      ],
+      "context_or_dependency_edges": [
+        "C-04"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current W-03 retains WATCH session state isolation/owner+work+revision persistence; C-04 is the upstream cross-domain workflow context. Batch17/20 and current production schema confirm the session/receipt path; cross-domain state must not be conflated.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "XWK-016",
+      "capability_name": "单人多角色权限隔离",
+      "direct_edges": [
+        "AUTH-01",
+        "AUTH-02"
+      ],
+      "context_or_dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001 human responsibility/authorization recheck plus AUTH-01/AUTH-02 directly cover multi-role permission isolation; S-02 is project membership dependency.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "XWK-017",
+      "capability_name": "作品发布与知识资格分离",
+      "direct_edges": [
+        "W-01",
+        "C-04",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current W-01/C-04/M5-01 retain the distinction between PublishedPointer and G5 qualification, with per-request consumer/purpose/scope/rights recheck. Batch20 verifies qualification; current PublishedPointer coverage remains separate.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "XWK-018",
+      "capability_name": "用户数据与知识真源分离",
+      "direct_edges": [
+        "P-02",
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "AUTH-02",
+        "S-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "P-02 owns PersonalDataGrant and user-data consent; M5-01 owns canonical knowledge/source chain. AUTH-02 is physical access enforcement and S-03 source/asset lineage. Personal data must not be promoted into knowledge truth.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "XWK-019",
+      "capability_name": "失败可解释与可恢复",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "G-04",
+        "C-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns typed failure/Receipt/Checkpoint and recovery semantics; G-04 presents honest Host state and C-06 routes cross-workface recovery.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "XWK-020",
+      "capability_name": "统一版本与依赖连续性",
+      "direct_edges": [
+        "M5-01"
+      ],
+      "context_or_dependency_edges": [
+        "C-04",
+        "S-03"
+      ],
+      "status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
+      "basis": "Current M5-01 owns exact version/dependency continuity across consumers; C-04 and S-03 provide upstream publication/Studio asset context. Preserve separate source, world-dependency and Gate-qualification graphs.",
+      "candidate_mapping_ids": [],
+      "source": "54_changed_mapping_impact_retrace"
+    },
+    {
+      "capability_id": "XWK-008",
+      "capability_name": "WATCH→EXP",
+      "direct_edges": [
+        "C-03"
+      ],
+      "context_or_dependency_edges": [
+        "C-02",
+        "C-05",
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-03 directly owns EXP↔WATCH handoff with exact WorkRevision/chapter/timecode/Focus/Source/ReturnAnchor. C-02 and C-05 are other directional handoffs; W-01 is shared PublishedPointer/qualification dependency.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "XWK-009",
+      "capability_name": "WATCH→Personal Space",
+      "direct_edges": [
+        "C-05",
+        "W-05"
+      ],
+      "context_or_dependency_edges": [
+        "W-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-05 owns WATCH↔Personal handoff; W-05 owns Personal-side bookmark/note/continue actions; W-02 supplies WatchSession progress context. Resume path is implemented and production-tested; bookmark/note integration remains partial.",
+      "candidate_mapping_ids": [],
+      "source": "15_unchanged_historical_mapping_refs"
+    },
+    {
+      "capability_id": "XWK-011",
+      "capability_name": "Admin→业务对象",
+      "direct_edges": [
+        "C-04"
+      ],
+      "context_or_dependency_edges": [
+        "A-02",
+        "A-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-04 owns the Studio→Admin→WATCH governance handoff and exact business-object continuity; A-02 owns GovernanceTask/QualityReport/ImpactAssessment/Audit objects and A-03 the independent Owner/Reviewer/Gate decision roles.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    },
+    {
+      "capability_id": "XWK-013",
+      "capability_name": "来源锚点与返回锚点",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_or_dependency_edges": [
+        "C-03",
+        "C-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns Checkpoint/ReturnAnchor/Receipt semantics; C-03 and C-06 provide the specific EXP↔WATCH and cross-workface routes.",
+      "candidate_mapping_ids": [],
+      "source": "current_v173_new_relationship_search"
+    }
+  ],
+  "audit_limits": [
+    "This is a current-version relationship reconstruction and reverse-presence audit, not a PASS for all 308 capabilities or all 40 Mapping implementations.",
+    "Two capabilities EXP-007/EXP-008 remain NOT_VERIFIED with no direct edge established.",
+    "Three capabilities KNO-008, KNO-009 and PER-022 have an explicit no-direct-edge decision because the current 40-Mapping register has no direct owner for L7 participation, L8 living traces or user data export.",
+    "Every Mapping currently has at least one direct capability edge, but reverse coverage completeness still requires reading each Mapping responsibility in full and checking whether all its sub-responsibilities, dependencies, failure paths and acceptance conditions are represented by the capability set.",
+    "The crosswalk still requires duplicate/overlap/conflict analysis, multi-to-many edge validation, 40 WP traceability and current code/production evidence verification."
+  ]
+}
