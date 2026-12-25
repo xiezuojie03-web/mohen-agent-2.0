@@ -1,0 +1,215 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "mapping": {
+    "id": "C-03",
+    "title": "EXP↔WATCH",
+    "current_b3_version": "V1.73",
+    "classification": "ADAPT_EXTEND + ADAPT",
+    "direct_capability_ids": [
+      "EXP-026",
+      "WAT-012",
+      "XWK-005",
+      "XWK-008"
+    ],
+    "context_or_dependency_capability_ids": [
+      "EXP-001",
+      "EXP-027",
+      "XWK-013"
+    ],
+    "design_contract": "B3 §3.7 C-03; §11.9 EXP↔WATCH; §11.8.1 WATCH施工合同; §14 C-03",
+    "responsibility": "STC-02负责EXP来源/Focus/Source/返回；STC-05负责WATCH端Adapter与目标端重新鉴权；G1/G2提供WorkRevision/PublishedPointer；G5提供资格与rights。Batch-19记录WP-G3-05/WP-G3-04实施WAT-012，但当前可见材料尚未将四条直接能力边逐项落实到唯一WP施工子责任。"
+  },
+  "audited_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "content_version": "V1.73",
+      "sections": [
+        "§3.7 C-03",
+        "§11.9",
+        "§11.8.1",
+        "§14 C-03"
+      ]
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/watch/page.tsx",
+      "blob_sha": "67a080089679d09e0ab78fcb378103b77810528a"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707"
+    },
+    {
+      "path": "apps/web/lib/explore-entry.ts",
+      "blob_sha": "62dc41079ca9a3a28e068590a98fa174f8839060"
+    },
+    {
+      "path": "apps/web/lib/watch-explore-handoff.ts",
+      "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+      "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+    }
+  ],
+  "capability_trace": [
+    {
+      "id": "EXP-026",
+      "name": "EXP与WATCH交接",
+      "direct": [
+        "C-03",
+        "X-03"
+      ],
+      "context": [],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "WAT-012",
+      "name": "作品与EXP连接",
+      "direct": [
+        "C-03"
+      ],
+      "context": [
+        "W-01",
+        "X-01",
+        "X-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "XWK-005",
+      "name": "EXP→WATCH",
+      "direct": [
+        "C-03"
+      ],
+      "context": [
+        "G-05",
+        "W-01"
+      ],
+      "status": "MAPPING_EDGE_RECONFIRMED"
+    },
+    {
+      "id": "XWK-008",
+      "name": "WATCH→EXP",
+      "direct": [
+        "C-03"
+      ],
+      "context": [
+        "C-02",
+        "C-05",
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED"
+    }
+  ],
+  "subresponsibilities": [
+    {
+      "id": "C03-01",
+      "name": "EXP用户显式进入WATCH（Live源端）",
+      "status": "DEMO_ONLY_LIVE_NOT_CONNECTED",
+      "finding": "ExploreWorkbench的watchLink在dataMode不是DEMO时直接返回null；Live EXP分支不渲染该入口。当前可见的EXP→WATCH对象关系由Demo fixture映射，再经buildWatchHref生成导航。普通用户不能从Live EXP发起C-03正向交接。",
+      "root_cause": "E1/E3：B3已要求双向交接及精确WorkRevision，当前Live源端动作未接通；Demo交互不能替代Live实现。"
+    },
+    {
+      "id": "C03-02",
+      "name": "WATCH用户显式进入EXP（Live源端）",
+      "status": "CODE_PRESENT_EXISTING_PRODUCTION_EVIDENCE_RECORDED_NOT_REVALIDATED",
+      "finding": "WatchGallery提供显式在EXP中继续探索按钮；点击前重新读取合格作品目录并比较同一work_id/revision_id，携带chapter与可选directorTimecodeMs，调用POST /api/explore/sessions。服务端要求登录，校验精确UUID Work/Revision、章节范围和安全WATCH返回锚点，调用listWatchEligible精确重核；按本人未归档会话与handoff_key幂等复用，并写入既有public.explore_sessions.origin_snapshot。CURRENT.md记载Batch-19曾有生产HTTP+PG+Chromium 16/16，但本轮未取回原始生产回执JSON，故只作为已记录历史证据。"
+    },
+    {
+      "id": "C03-03",
+      "name": "EXP目标端接收WATCH来源与重新核验",
+      "status": "PARTIAL_WITH_FINDINGS",
+      "finding": "EXP读取Owner-only会话元数据GET；服务端通过listWatchEligible核验当前PublishedPointer/精确Revision/章节和来源状态，返回origin_verification；页面展示已核验作品、修订与章节。但代码明确不恢复EXP焦点、Trail、Branch或Checkpoint；Live检索仍是独立只读搜索，交入WorkRevision没有绑定为当前Live焦点。"
+    },
+    {
+      "id": "C03-04",
+      "name": "EXP返回WATCH原作品/章节",
+      "status": "CODE_PRESENT_EXISTING_PRODUCTION_EVIDENCE_RECORDED_NOT_REVALIDATED",
+      "finding": "EXP显式返回按钮调用Owner-only POST /return；服务端检查会话归档、OriginSnapshot形状、当前listWatchEligible精确Revision及章节边界，成功返回canonical WATCH链接；失败不提供恢复链接。CURRENT.md记载Batch-19生产浏览器16/16覆盖按钮返回与错版/归档拒绝，本轮未重新执行浏览器。"
+    },
+    {
+      "id": "C03-05",
+      "name": "Focus/Source/evidence/章节/时码上下文完整传递",
+      "status": "PARTIAL_WITH_FINDINGS",
+      "finding": "当前持久化WatchHandoffOrigin包含work_id、revision_id、chapter/chapterRef、return_anchor、handoff_key和可选director_timecode_ms；未包含B3要求的explorationSessionId、focusRef、evidenceRefs，也没有EXP当前Focus/Trail位置的持久化恢复。章节/时码有有限承接，完整探索上下文未承接。"
+    },
+    {
+      "id": "C03-06",
+      "name": "复用唯一G-05 ContextEnvelope与Receipt",
+      "status": "NOT_VERIFIED_WITH_IMPLEMENTATION_GAP",
+      "finding": "运行时交接直接写入public.explore_sessions.origin_snapshot中的专用WatchHandoffOrigin对象；未发现与G-05 ContextEnvelopeV1的envelopeId/correlationId/contextVersion/expiresAt/invalidatedAt及统一Receipt持久化链的关联。API响应中的WATCH_HANDOFF_RECORDED/REPLAYED及C03_ORIGIN_CHECK是交接响应/重核回执，不足以证明唯一G-05 Envelope/Receipt链已接通。"
+    },
+    {
+      "id": "C03-07",
+      "name": "撤权、Revision推进、会话归档与异常失败关闭",
+      "status": "CODE_PRESENT_PRODUCTION_REVALIDATION_NOT_REPEATED",
+      "finding": "创建、目标端GET和返回均重新读取listWatchEligible；精确Revision不匹配时返回REVISION_SUPERSEDED，撤回/资格失效返回SOURCE_REVOKED_OR_UNQUALIFIED，章节越界与归档拒绝；网络/服务失败不跳转、不静默切换。Batch-19历史测试摘要记载错版/归档拒绝，本轮未重新执行撤权生产反例。"
+    },
+    {
+      "id": "C03-08",
+      "name": "EXP→WATCH目标端精确Revision强制性",
+      "status": "PARTIAL_WITH_FINDING",
+      "finding": "WatchEntry.revisionId允许为空；WatchGallery入口匹配条件为work_id相同且revision为空或精确相同。因此from=explore缺Revision入口仍可能打开当前合格目录中的其他修订，违反C-03精确WorkRevision合同。Live EXP当前未提供正向入口，故这是目标端可达路径的静态缺陷，尚无本轮Live C-03运行证据。"
+    },
+    {
+      "id": "C03-09",
+      "name": "308能力—WP—Mapping唯一责任与生产证据链",
+      "status": "PARTIAL_TRACE",
+      "finding": "308×40矩阵四条C-03直接能力边均重新确认，3条上下文/依赖边保持分离；B3职责明确STC-02负责EXP源端/Focus/Source/返回，STC-05负责WATCH Adapter/目标端重核，G1/G2负责WorkRevision/PublishedPointer，G5负责资格/rights。Batch-19历史记录表明WP-G3-05/WP-G3-04实施WAT-012，但四条直接能力到唯一WP施工子责任、当前代码与生产证据尚未逐项闭合。"
+    }
+  ],
+  "current_evidence": {
+    "live_reverse": "WATCH→EXP存在显式Live入口、服务端资格重核、ExploreSession origin_snapshot持久化、Owner-only GET与POST /return。",
+    "live_forward": "EXP→WATCH的watchLink仅在DEMO模式生成；LIVE模式不提供交接入口。",
+    "target_verification": "EXP端读取会话时重核PublishedPointer/WorkRevision/章节/资格；WATCH入口也重读合格目录，但缺revision时仍允许按work_id匹配。",
+    "context": "origin_snapshot为C-03专用快照，不等于已证明G-05唯一ContextEnvelope/Receipt。",
+    "user_state": "EXP当前焦点、evidence/source refs、trail/branch/checkpoint没有作为同一C-03交接状态完整持久化/恢复。",
+    "prior_production": "CURRENT.md在2026-12-25的Batch-19历史摘要记载生产HTTP+PG+Chromium 16/16 verdict true；本轮未找到并重新读取该原始JSON，因此不将其表述为本轮复验。",
+    "browser_live_run": "NOT_RUN_IN_THIS_AUDIT",
+    "production_write": "NONE",
+    "code_change": "NONE",
+    "schema_or_permission_change": "NONE",
+    "deployment_change": "NONE"
+  },
+  "root_cause": {
+    "design": "B3 V1.73已明确C-03双向交接、精确WorkRevision、chapterRef/timecode、Focus/Source/evidenceRefs、ReturnAnchor、目标端重核和G-05复用原则，暂未确认核心产品设计规则缺失；WP级逐项唯一施工子责任映射仍需补证。",
+    "engineering": "E1/E3：EXP→WATCH Live入口缺失；E3：WATCH→EXP仅持久化最小来源快照，未完成Focus/Source/evidence与G-05统一Envelope/Receipt集成；E2：WATCH入口缺Revision时允许按work_id匹配。",
+    "validation": "E5：本轮未执行真实浏览器；Batch-19 16/16只在CURRENT历史摘要中可见，原始回执未重新读取。"
+  },
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "browser_live_run": "NOT_RUN_IN_THIS_AUDIT",
+  "production_write": "NONE",
+  "product_code_change": "NONE",
+  "database_or_permission_change": "NONE",
+  "deployment_change": "NONE",
+  "next": "Continue C-04 in B3 §6.1 order. Keep C-03 non-passing until Live EXP→WATCH is available, exact WorkRevision/Focus/Source/evidence and ReturnAnchor survive the roundtrip, G-05 ContextEnvelope/Receipt is proven, target-side stale/revoked/archived paths are independently tested, and each direct capability has a unique WP child-responsibility trace."
+}
