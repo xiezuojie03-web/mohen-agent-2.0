@@ -140,6 +140,22 @@ V1.48是A01—A15及A16事实、证据、责任分类和遗留事项的唯一持
 - 下一项：按B3 §6.1继续H-02；同时保留G-01—G-07及H-01的WP纵向承接、未验证生产/浏览器行为及对应解除条件。
 - 本轮未修改HOME代码、G5读模型、API/Schema/Migration/RLS/GRANT、生产数据或部署。
 
+## A16当前Mapping子责任核验进度（V1.48）
+
+- 已完成G-01至G-07及H-01八项Mapping施工子责任拆分与当前证据核验（8/40进入子责任审计，0/40最终全量通过）。
+- G-01：RootLayout静态装配存在；六工作面浏览器证据与WP子责任承接仍NOT_VERIFIED，见V1.41 §10.6.45。
+- G-02：G5摘要/topic隔离及PublishedWork独立最小投影静态存在；Live知识卡逐卡身份/Revision/来源/证据/权利/资格链未接通，见V1.42 §10.6.46。
+- G-03：导航、AccountStatus、条件邀请码、登出反馈及平板CSS静态存在；GL-015与G-03直接边存在语义错配候选，P-02更可能是直接责任方，见V1.43 §10.6.47。
+- G-04：Live M5任务接线已由2026-12-23生产浏览器及只读API证据确认；六工作面Host唯一性与Studio确认/拒绝路径已验证。EXP-019布局偏好未持久化、MOH-016 Live提示未接通，见V1.44 §10.6.48。
+- G-05：Studio M5 TaskReceipt/Checkpoint局部生产验证成立；Live ContextEnvelope、Agent Context Projection和跨面Handoff未接通；ContextEnvelope类型缺rightsRefs/qualificationRefs，用户PAUSE/STOP/CANCEL缺少Host动作；异主Events 403响应缓存头有缺口，见V1.45 §10.6.49。
+- G-06：13项颜色Token与基础focus-visible/ReducedMotion静态基线及单测存在；通用共享Input/Loading/Error原语不完整；GL-018字体放大为A线设计准入、不授权代码；H-16真实键盘/读屏/触控/多视口验证仍NOT_RUN，见V1.46 §10.6.50。
+- G-07：Search错误/空态/降级、作品精确Revision链接、通知本人隔离与已读链有生产或H2真实测试证据；GL-005知识结果仍HOLD，通知真实cursor roundtrip仍NOT_VERIFIED，见V1.47 §10.6.51。
+- H-01：R4/27 Demo卡与Live PublishedWork独立卡已实现；HOM-010公开作品卡生产26/26验证通过。Live知识卡与present_connections未接通；feed.topics逐专题状态在UI层被丢弃；HOM-006/007为A线设计准入，HOM-001/002仍C线生产证据HOLD，见V1.48 §10.6.52。
+- H-01证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json`。
+- 相关WP：WP-G4-01承接HOM-003/004/009/010/016；WP-G4-02承接HOM-006/007；HOM-001/002没有当前主动WP准入。
+- 下一项：按B3 §6.1继续H-02；同时保留G-01—G-07及H-01的WP纵向承接、未验证生产/浏览器行为及对应解除条件。
+- 本轮未修改HOME代码、G5读模型、API/Schema/Migration/RLS/GRANT、生产数据或部署。
+
 ## A16首轮核验结果（V0.9历史成果，继续继承）
 
 - 308项主核能力ID：308/308覆盖，无遗漏/重复；36个主核WP承接308项，另4个共享保障WP无主核ID。
