@@ -41,9 +41,9 @@
     "total_unique_capability_rows_with_current_v173_relationship_decisions": 306,
     "remaining_capability_rows_for_step4": 2,
     "extra_direct_edges": 308,
-    "extra_context_or_dependency_edges": 345,
+    "extra_context_or_dependency_edges": 343,
     "total_direct_or_cross_cutting_direct_edges": 390,
-    "total_context_or_dependency_edges": 372,
+    "total_context_or_dependency_edges": 370,
     "historical_mapping_ref_capabilities": 69,
     "historical_mapping_ref_capabilities_retraced": 69,
     "historical_unchanged_ref_rows_retraced": 15
@@ -9279,7 +9279,7 @@
       "reason": "User data export is not PersonalDataGrant read authorization; no current Mapping directly owns ExportRequest/ExportJob lifecycle and delivery contract."
     }
   ],
-  "status": "306/308 capability rows now have current V1.73 relationship decisions. The reverse-coverage audit has identified direct responsibility edges for all 40 Mapping IDs: G-02 is direct to HOME legal read-model capabilities; X-03 is direct to EXP private-session capabilities and their cross-face recovery; M5-03 is direct to the H1/H2/H3 and I-component capability slice. EXP-007/008 remain NOT_VERIFIED with no direct Mapping edge established. This is still not final matrix PASS; reverse coverage, edge duplicates/omissions/conflicts and 40-WP/production evidence cross-check remain.",
+  "status": "306/308 capability rows have current V1.73 relationship decisions. Reverse-presence audit confirms all 40 Mapping IDs have at least one direct capability edge. The 308×40 crosswalk has 390 direct edges and 370 context/dependency edges after removing duplicate direct/context classifications for AUTH-02 in STD-C01 and STD-D04. EXP-007/008 remain NOT_VERIFIED with no direct edge established; six capabilities have explicit dependency-only/no-direct decisions.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
