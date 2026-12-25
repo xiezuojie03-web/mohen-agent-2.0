@@ -1,0 +1,959 @@
+{
+  "schema": "mohen.a16.b3-v173-54-capability-retrace.v1",
+  "date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "current_b3_blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+  "historical_matrix_blob_sha": "f082542c269de97489dd690a021865d866ec5b80",
+  "historical_strategy_blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+  "source_column": "308 matrix V0.8 column '当前B3 V1.42明确Mapping引用（从当前B3定位/设计依据提取）'",
+  "historical_impact_count": 54,
+  "affected_capabilities": [
+    {
+      "capability_id": "GL-001",
+      "capability_name": "全局品牌与产品入口",
+      "historical_v142_mapping_refs": [
+        "G-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.1 G-01 root shell + §3.1 G-03 global navigation; capability is global brand/product entry.",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "B3-CL-UX-001",
+      "current_strategy_design_gap": "品牌与产品入口有全局根布局、品牌入口和导航基线；无设计缺项。",
+      "prior_classification": "1 设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "GL-003",
+      "capability_name": "当前工作面识别",
+      "historical_v142_mapping_refs": [
+        "G-04",
+        "G-05",
+        "C-06"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.1 G-03/G-04/G-05 and §3.7 C-06; current workface context and unique Host/Envelope.",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "B3-CL-UX-001；B3-CL-HOST-001；B3-CL-ENV-001",
+      "current_strategy_design_gap": "当前工作面识别与Host情境适配有明确设计；工程只完成路由级/局部Host识别。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "EXP-031",
+      "capability_name": "资料或资格失效降级",
+      "historical_v142_mapping_refs": [
+        "H-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "X-01/X-02 are direct edges for evidence/qualification invalidation and safe degradation. H-01 is a HOME entry/hero mapping and is not a direct EXP failure-degradation capability edge; treat H-01 as contextual reference only.",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "CROSS_CUTTING_NO_SINGLE_MAPPING",
+      "current_strategy_design_gap": "设计依据完整；FE/BE/DATA至少一层仍有工程缺口，进入工程整改；第三步状态原样继承。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 4,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "DLG-001",
+      "capability_name": "D00来源接收",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "NONE_DIRECT_STABLE_ID",
+      "current_strategy_design_gap": "D00来源身份、原件/版本、权利、Storage指针、G0用途级资格及D01交接字段已有专业合同；但未把DLG-001独立映射到D00接收输入/输出、阶段事件/Receipt、责任主体、失败回退、恢复重启及终态验收。P0.3已有handoff语义字段，必须优先复用并建立映射，不重复造字段。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "DLG-002",
+      "capability_name": "D01载体读取",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "NONE_DIRECT_STABLE_ID",
+      "current_strategy_design_gap": "ReadRun/ReadUnit、方法计划、载体定位、完整性/准确性/可追溯性、G1及异常恢复已有专业设计；但未把DLG-002独立映射到D01能力输入/输出、事件/Receipt、责任、失败分类、恢复及终态验收。必须沿用P1对G0、资产版本、方法版本、操作范围和定位的重复核验。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "DLG-003",
+      "capability_name": "D02材料理解",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "NONE_DIRECT_STABLE_ID",
+      "current_strategy_design_gap": "L1/L2区分、材料观察、来源锚点、话语声音/陈述类型/时间层次、证据候选和G2交接已有专业设计；但未把DLG-003独立映射到D02阶段输入/输出、事件/Receipt、责任、失败回退、恢复及终态验收。不得将材料观察提升为历史事实，也不得以D02产出替代G2独立资格。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "DLG-007",
+      "capability_name": "阶段责任与交接",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "B3-CL-RUNTIME-001; B3-CL-HOST-001 (仅Runtime/Host边界补充)",
+      "current_strategy_design_gap": "B3已规定唯一D00—D05链、同Root阶段绑定、阶段Receipt、不可越级、Producer/Reviewer/Gate边界；§13.6.1规定Host复用ResearchTask/Event/Delegation/ExecutionReceipt/Checkpoint并由服务端重验身份/权限。仍缺DLG-007能力级逐阶段责任、输入/输出、交接状态、Receipt、失败回退/恢复和终态的标准化映射。Owner已批准Position—Authority—Account分离、账户可兼任岗位及普通审批链去重规则，需在确有相关审批的责任字段中转译；独立Reviewer/Gate不得合并。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "DLG-008",
+      "capability_name": "失败回到责任阶段",
+      "historical_v142_mapping_refs": [
+        "S-03",
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "S-03 is the direct edge: B3 V1.42 §3.3 defines the D/L/G production chain, HOLD and recovery. M5-01 is a broad D/L/G-to-publication chain reference; M5-03 defines H1/H2/H3 and 19 method components. Neither provides a capability-specific failure-to-responsible-stage return contract. Treat M5-01/M5-03 as contextual/dependency references, not direct Mapping edges. Capability-level direct relation is verified through S-03 only.",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03",
+      "current_strategy_design_gap": "B3 V1.42第6章Mapping S-03及第5章（原§13.6.1）已定义失败回到责任阶段、异常回退与恢复责任；当前差异位于工程/运行接线和真实回执。领域01/02无本项直接生产证据，本项仅记录既有依赖/交叉影响，不据此扩张第五步范围或解除证据限制。设计依据完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "DLG-009",
+      "capability_name": "生产候选与正式成果分离",
+      "historical_v142_mapping_refs": [
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "M5-01",
+      "prior_relation_type": "跨域直接覆盖/影响",
+      "current_strategy_b3_clause_ids": "Mapping:M5-01",
+      "current_strategy_design_gap": "B3 V1.42第6章Mapping M5-01及第5章（原§13.6—§13.9）已定义生产候选与正式成果分离、发布资格和消费边界；当前差异位于实现/运行接线与证据闭环。领域01/02无本项直接生产证据，本项仅记录既有依赖/交叉影响，不自动新增施工范围。设计依据完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "DLG-004",
+      "capability_name": "D03历史世界建构",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "NONE_DIRECT_STABLE_ID",
+      "current_strategy_design_gap": "W01—W10、L3候选/修订、来源与依赖、G3七用途独立资格、D04交接及精准失效/回退已有专业设计；但未把DLG-004独立映射到D03阶段字段/事件/Receipt/责任/恢复/终态及D03→D04交接验收。G3必须由独立专业Reviewer按用途/范围签发。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "DLG-005",
+      "capability_name": "D04人文发现",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "NONE_DIRECT_STABLE_ID",
+      "current_strategy_design_gap": "A01—A12、L4解释候选/版本、理解增量、G4五用途独立资格及D05消费边界已有专业设计；但未把DLG-005独立映射到D04阶段输入/输出、事件/Receipt/责任/恢复/终态和D04→D05交接验收。L4解释候选不得视为已获G4资格。第四步分类保持：4 设计依据部分覆盖。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "DLG-006",
+      "capability_name": "D05可信发布",
+      "historical_v142_mapping_refs": [
+        "C-04",
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03;C-04;M5-01",
+      "prior_relation_type": "主责/直接覆盖；交叉影响；跨域直接覆盖/影响",
+      "current_strategy_b3_clause_ids": "B3-CL-RUNTIME-001 (Runtime/Receipt边界补充，不替代D05阶段合同)",
+      "current_strategy_design_gap": "来源核查确认：B3保留唯一D00-D05/L0-L5/G0-G5、Runner/Registry、WorkRevision与PublishedPointer链；M5-01/C-04明确Studio→Admin→Publication→WATCH及独立Gate边界。D05专业来源进一步定义P01-P08、六类L5修订、双消费者分面、G5独立资格键及P08精准失效。但D05主规/契约/方法规范均标记DESIGN_TARGET_NOT_APPLIED；B3当前稳定条款B3-CL-RUNTIME-001主要覆盖Host/Task/Event/Receipt接线，不能替代D05阶段合同。尚缺DLG-006能力级D05输入/输出、对象/字段、方法与六类L5映射、责任主体、阶段Receipt、失败回退/恢复及终态验收的统一逐项映射。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-020",
+      "capability_name": "版本化资产身份",
+      "historical_v142_mapping_refs": [
+        "M5-01",
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03;S-04",
+      "prior_relation_type": "依赖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03",
+      "current_strategy_design_gap": "B3 V1.42第3.3节（原§11.5.4）、第5章（原§13.4）及第4章（原§19.15.2）已定义资产head/revision/hash/依赖模型和精确引用；当前外部payload匹配与dependency_refs覆盖不足属于工程/数据实现差异，不重复设计第二资产库或第二依赖真源。设计依据完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-001",
+      "capability_name": "L0来源与原始资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03",
+      "current_strategy_design_gap": "B3 V1.42第4章（KNO-001原§19.1）已明确来源取得、私有原件、来源身份绑定、字节校验、权利快照与取得账的对象/字段/边界已在B3明确。设计合同；设计依据完整。当前工程实现和生产证据限制继续在既有状态/未决问题字段记录，不将第1类解释为实现PASS或新增施工准入。",
+      "prior_classification": "1 设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 18,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-002",
+      "capability_name": "L1载体技术读取",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03",
+      "current_strategy_design_gap": "B3 V1.42第4章（KNO-002原§19.5）已明确载体读取、MethodPlan、读取范围、C01文本/C02扫描页与G1资格边界已在B3明确。设计合同；设计依据完整。当前工程实现和生产证据限制继续在既有状态/未决问题字段记录，不将第1类解释为实现PASS或新增施工准入。",
+      "prior_classification": "1 设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 8,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-003",
+      "capability_name": "L2材料理解与证据观察",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03",
+      "current_strategy_design_gap": "B3 V1.42第4章（KNO-003原§19.7）已明确观察生成、Claim/Evidence绑定、Receipt及G2独立资格边界已在B3明确。设计合同；设计依据完整。当前工程实现和生产证据限制继续在既有状态/未决问题字段记录，不将第1类解释为实现PASS或新增施工准入。",
+      "prior_classification": "1 设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 8,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-006",
+      "capability_name": "L5可信发布分面",
+      "historical_v142_mapping_refs": [
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03;M5-01",
+      "prior_relation_type": "主责/直接覆盖；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:M5-01",
+      "current_strategy_design_gap": "B3 V1.42第3.3节（原§11.5.11）及第5章（原§13.3—§13.9）已有D05发布、P01—P08和六类L5投影基础，但完整能力级矩阵、G5消费者资格/用途/范围、失效及局部重算边界仍缺，属于第2类设计依据缺项。",
+      "prior_classification": "2 设计依据缺项",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-007",
+      "capability_name": "L6运行体验记录",
+      "historical_v142_mapping_refs": [
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03;M5-01",
+      "prior_relation_type": "主责/直接覆盖；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:M5-01",
+      "current_strategy_design_gap": "B3 V1.42第3.2节（原§11.4.4—§11.4.7）及第5章（原§13.3/§13.4/§13.6）已有分域Session/播放接口，但统一Agent运行Trace、事件、终态记录、重规划与回放合同仍缺，属于第2类设计依据缺项；既有生产HOLD独立保留。",
+      "prior_classification": "2 设计依据缺项",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-011",
+      "capability_name": "来源可回溯",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "依赖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03",
+      "current_strategy_design_gap": "B3 V1.42第4章（KNO-011原§19.15、§19.18）已明确来源、读取、证据关联、字节验证及其来源/范围边界已在B3明确；生产证据关联率和Storage匹配不足属于工程/生产状态。设计合同；设计依据完整。当前工程实现和生产证据限制继续在既有状态/未决问题字段记录，不将第1类解释为实现PASS或新增施工准入。",
+      "prior_classification": "1 设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 16,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-021",
+      "capability_name": "依赖关系追踪",
+      "historical_v142_mapping_refs": [
+        "M5-01",
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03;S-04;M5-01",
+      "prior_relation_type": "依赖；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03; Mapping:M5-01",
+      "current_strategy_design_gap": "B3 V1.42第4章（原§19.15.2—§19.15.6、§19.18）已覆盖world.dependency_edges及部分依赖关系，但跨World/Studio/L5的精确Revision依赖映射、依赖快照、变更/撤权触发、未知依赖fail-closed与重审顺序仅部分覆盖，属于第4类有限设计覆盖；继续复用唯一依赖真源。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 1,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-022",
+      "capability_name": "精准失效与撤权",
+      "historical_v142_mapping_refs": [
+        "M5-01",
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03;M5-01",
+      "prior_relation_type": "依赖；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03; Mapping:M5-01",
+      "current_strategy_design_gap": "设计依据完整",
+      "prior_classification": "1 设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-025",
+      "capability_name": "双消费者用途区分",
+      "historical_v142_mapping_refs": [
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03;M5-01",
+      "prior_relation_type": "主责/直接覆盖；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:M5-01",
+      "current_strategy_design_gap": "B3 V1.42第5章G5消费者合同及第6章Mapping M5-01已定义资格与消费边界，但独立consumer/purpose/scope绑定、逐次资格校验及Agent/Visual Stage隔离仍缺，属于第2类设计依据缺项。按Owner既有政策，有限valid_until不按日历自动失效；长期资格须具备合法basis与复审触发条件。当前缺口是独立消费者/用途资格模型，不是日历到期语义冲突。",
+      "prior_classification": "2 设计依据缺项",
+      "exact_capability_id_mentions_in_b3_v173": 1,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "KNO-023",
+      "capability_name": "局部重算",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03",
+      "prior_relation_type": "依赖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03",
+      "current_strategy_design_gap": "设计依据完整",
+      "prior_classification": "1 设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "WAT-001",
+      "capability_name": "作品世界浏览",
+      "historical_v142_mapping_refs": [
+        "C-04",
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "W-01;C-04;M5-01",
+      "prior_relation_type": "主责；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:W-01; Mapping:C-04; Mapping:M5-01",
+      "current_strategy_design_gap": "B3 V1.42第3.6节W-01、第3.7节C-04及第6章M5-01定义已发布作品浏览、精确WorkRevision、G5资格重验与WATCH跨面入口；当前Studio WATCH分支绕过共享资格函数且正式指针为0，属于工程接线/实现差异；不把未验证生产消费判为PASS。设计依据完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "WAT-004",
+      "capability_name": "正式作品进入",
+      "historical_v142_mapping_refs": [
+        "C-04",
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "W-01;C-04;M5-01",
+      "prior_relation_type": "主责；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:W-01; Mapping:C-04; Mapping:M5-01",
+      "current_strategy_design_gap": "B3 V1.42第3.6节W-01、第3.7节C-04及第6章M5-01定义PublishedPointer与WATCH精确修订入口、撤回阻断和资格复核；现有代码链存在但Studio正式指针为0，真实生产资格链未闭合，属于第5类工程差异。设计依据完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "WAT-005",
+      "capability_name": "沉浸式作品阅读/播放",
+      "historical_v142_mapping_refs": [
+        "C-04",
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "W-01;C-04;M5-01",
+      "prior_relation_type": "主责；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:W-01; Mapping:C-04; Mapping:M5-01",
+      "current_strategy_design_gap": "B3 V1.42第3.6节W-01及媒体权利/G5合同定义精确Revision阅读、媒体权利与资格重验；当前有图文、扫描页及旁白舞台，但完整音视频沉浸式播放能力不足，属于工程实现差异；未观察到触发不等于生产通过。设计依据完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 1,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "WAT-011",
+      "capability_name": "作品依据查看",
+      "historical_v142_mapping_refs": [
+        "C-04"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "W-01",
+      "prior_relation_type": "主责",
+      "current_strategy_b3_clause_ids": "Mapping:W-01; Mapping:C-04",
+      "current_strategy_design_gap": "B3 V1.42第3.6节W-01（原§11.8.6）已定义章节/出处和EvidenceDrawer；但公开原件、ReadUnit、Claim/Evidence聚合回查及精确来源返回尚未完整定义，属于第4类部分设计覆盖；WATCH资格HOLD不变。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 3,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "STD-C01",
+      "capability_name": "导演方案生成",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "AUTH-02;S-03;S-04",
+      "prior_relation_type": "主责；直接覆盖；直接覆盖/依赖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03; Mapping:S-04",
+      "current_strategy_design_gap": "B3 V1.42第3.3节S-03/S-04及第5章（原§13.5.1）已定义SECURITY DEFINER函数的调用身份、对象范围、Owner/Principal隔离及权限边界；设计依据完整。工程执行差异另按已定位的函数/权限路径处理。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "STD-D04",
+      "capability_name": "受控提交",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "AUTH-02;S-03;S-04",
+      "prior_relation_type": "主责；直接覆盖；直接覆盖/依赖；主责/直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:S-03; Mapping:S-04",
+      "current_strategy_design_gap": "B3 V1.42第3.3节S-03/S-04及第5章（原§13.5.1）已定义studio.submission_snapshots的Owner、精确Revision、提交快照和受控读写边界；设计依据完整。工程执行差异另按已定位的数据/权限路径处理。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "STD-D06",
+      "capability_name": "交付结果回执",
+      "historical_v142_mapping_refs": [
+        "A-03",
+        "C-04",
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-04;C-04;M5-01",
+      "prior_relation_type": "主责；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "B3-CL-STUDIO-001",
+      "current_strategy_design_gap": "来源核查确认：B3 Studio交付阶段E定义精确Revision预检、授权提交、SubmissionSnapshot/提交回执和交Admin；Admin侧定义ReviewerDecision、Owner Release Confirmation、Operator发布/撤回及审计，且审核通过不等于发布。Studio专业规范§6仅规定Studio向Admin单向交接精确修订，未定义Studio如何读取并呈现Admin审核结果、退回/拒绝理由、发布/撤回决定及对应精确Revision。Admin决策对象存在不等于Studio结果回执闭环已设计。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "STD-D07",
+      "capability_name": "发布状态与作品状态区分",
+      "historical_v142_mapping_refs": [
+        "C-04",
+        "M5-01"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "S-03;S-04;C-04;M5-01",
+      "prior_relation_type": "主责/直接覆盖；主责；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "B3-CL-STUDIO-001",
+      "current_strategy_design_gap": "来源核查确认状态语义已在B3多处明确分离：Studio U4仅授权提交精确WorkRevision并产生SubmissionSnapshot，不等于Admin审核/G0-G5签发/PublishedPointer更新；Admin分别记录ReviewerDecision、Owner Release Confirmation与Operator发布/撤回；WATCH按WorkRevision状态、当前PublishedPointer、G5、rights分别判定可消费性，并明确Draft、Submitted/Pending Review、Published、Withdrawn/Revoked、Revision Stale、Unknown/Expired的行为。当前Studio FE未完整呈现作品修订状态、审核决定和公开指针之间的关系，属于状态读模型/界面接入差异。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "ADM-004",
+      "capability_name": "作品治理入口",
+      "historical_v142_mapping_refs": [
+        "C-04"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "A-03/C-04 are the direct verified edges. A-01 defines Admin shell/workspace/queue navigation; A-04 defines UserLevel/Membership/Grant/Invite. These are navigation/identity prerequisites for the work-governance entry but do not define its capability-level governance behavior; classify them as context/dependency, not direct edges. Keep A-03/C-04 as the direct relation.",
+      "prior_direct_edges": "A-03;C-04",
+      "prior_relation_type": "主责；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "按能力ID/专业Mapping稳定身份定位",
+      "current_strategy_design_gap": "来源核查确认：B3 §3.4及§11.6.2—§11.6.14已定义Admin八工作区/四队列、任务详情、作品治理P1/P2对象链、精确WorkRevision/SubmissionSnapshot、Owner Release Confirmation、ReviewerDecision、独立G0—G5、Operator发布/撤回、PublishedPointer和审计边界；Admin技术规范与屏幕级补充进一步定义作品治理工作区、决策身份、异常状态和验收。Owner Release Confirmation独立服务未证实、formalDecide编排缺口属于工程/服务接线差异，目标责任已在设计合同中定义；未发现明确的产品设计缺项。第三步86 PASS仅限原范围，79关系生产HOLD持续。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "ADM-006",
+      "capability_name": "作品审核",
+      "historical_v142_mapping_refs": [
+        "A-03",
+        "C-04"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "A-03;C-04",
+      "prior_relation_type": "主责；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:A-03; Mapping:C-04",
+      "current_strategy_design_gap": "来源核查确认：B3 §11.6.4 P2明确Reviewer退回/拒绝、精确原Revision、决定/理由、新Revision、CAS和重新提交；Admin规范定义Reviewer/Owner/Gate/Operator责任分离；API_TOOL §10.5定义decision、reason、evidence_refs、authority_ref、object@revision、policy_version和幂等记录；KALC §4定义CHANGES_REQUESTED作品状态。当前FE/Route仅接通approve/reject，formal-publication-chain与publication.decide_editorial已有CHANGES_REQUESTED支持但Admin调用链未完整接通，属于工程接线差异，不是设计定义缺失。第三步86 PASS仅限原范围，79关系生产HOLD持续。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "ADM-008",
+      "capability_name": "发布与撤回控制",
+      "historical_v142_mapping_refs": [
+        "A-03",
+        "C-04"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "A-03;C-04",
+      "prior_relation_type": "主责；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:A-03; Mapping:C-04",
+      "current_strategy_design_gap": "来源核查确认：B3 P1定义精确WorkRevision→SubmissionSnapshot→OwnerReleaseConfirmation→ReviewerDecision/Gate→Operator发布→PublishedPointer；§11.6.5规定复用既有publication真源，§11.6.8明确安全HOLD，C-04规定WATCH消费边界。Admin规范、KALC和G0—G5合同进一步定义发布/撤回、精确修订、作品审核与独立Gate分离、G5 visual_stage/agent双消费者、purpose/scope/rights/dependency动态复核及撤权先阻断。未发现需新增B3设计定义的明确缺项。第三步86项为HOLD（KEEP_HOLD_AUTHORIZATION_OR_OWNER_BOUNDARY_REQUIRED），79关系生产HOLD；真实Studio→Admin→PublishedPointer→WATCH端到端尚未获得证据。",
+      "prior_classification": "6 生产证据HOLD，暂不能完成判定",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "ADM-012",
+      "capability_name": "知识资产详情",
+      "historical_v142_mapping_refs": [
+        "A-02",
+        "C-04"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "A-02 is the direct current B3 edge for knowledge-asset governance detail (GovernanceTask, QualityReport, ImpactAssessment, Audit index, AssetReviewDecision). A-04 identity/membership/grant and C-04 Studio→Admin→WATCH publication chain are adjacent authorization/flow dependencies, not direct knowledge-asset-detail edges. Keep A-02 as the direct edge only.",
+      "prior_direct_edges": "A-04",
+      "prior_relation_type": "主责",
+      "current_strategy_b3_clause_ids": "Mapping:A-02",
+      "current_strategy_design_gap": "B3 V1.42第3.4节A-02（原§11.6.6）及第3.7节C-04已定义知识资产详情的基本对象/权限/来源边界；仍缺公开原件、ReadUnit、Claim/Evidence聚合、权利与依赖影响等可验收字段和交互，属于第4类部分设计覆盖，G5/权限HOLD保留。",
+      "prior_classification": "4 设计依据部分覆盖",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "ADM-031",
+      "capability_name": "运营审核与知识Gate分离",
+      "historical_v142_mapping_refs": [
+        "A-03",
+        "C-04"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "A-03;C-04",
+      "prior_relation_type": "主责；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:A-03",
+      "current_strategy_design_gap": "B3 V1.42第3.4节A-03、第3.7节C-04及Admin/API/SECURITY合同已明确运营审核与独立知识Gate分离；当前Reviewer/Gate真实独立签核与Studio发布链未闭合，属于工程/生产接线差异，不构成设计依据缺项。设计依据完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-002",
+      "capability_name": "来源锚点资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举source_anchor；能力名称“来源锚点资产”与kind精确对应。此边确认不改变第7类证据不足状态。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "NONE_DIRECT_STABLE_ID",
+      "current_strategy_design_gap": "未完成能力级B3审查",
+      "prior_classification": "7 证据不足，待核实",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-003",
+      "capability_name": "阅读笔记资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举reading_note；与能力名称精确对应。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "按能力ID/专业Mapping稳定身份定位",
+      "current_strategy_design_gap": "reading_note具备L1 read_unit、页/图幅、识读方法/限制和来源锚点，资产身份/生命周期/合法引用/禁止事项完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-004",
+      "capability_name": "证据笔记资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举evidence_note；与能力名称精确对应。此边确认不改变第7类证据不足状态。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "",
+      "current_strategy_design_gap": "未完成能力级B3审查",
+      "prior_classification": "7 证据不足，待核实",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-005",
+      "capability_name": "时空候选资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举spacetime_candidate；与能力名称精确对应。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "按能力ID/专业Mapping稳定身份定位",
+      "current_strategy_design_gap": "spacetime_candidate保存原纪年、精度、地名、替代定位与推断边界；地图几何不被当成事实，资产类型和生命周期完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-006",
+      "capability_name": "关系假设资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举relation_hypothesis；与能力名称精确对应。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "按能力ID/专业Mapping稳定身份定位",
+      "current_strategy_design_gap": "relation_hypothesis定义主客体、谓词/方向、时间、证据和反证；未过G3不得事实化，类型/生命周期完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-007",
+      "capability_name": "人文洞察资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举humanistic_insight；与能力名称精确对应。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "按能力ID/专业Mapping稳定身份定位",
+      "current_strategy_design_gap": "humanistic_insight定义L4比较口径、当下连接和竞争解释；编辑选择不等于G4认证，资产生命周期和引用边界完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-008",
+      "capability_name": "研究集合资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举research_collection；与能力名称精确对应。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "按能力ID/专业Mapping稳定身份定位",
+      "current_strategy_design_gap": "research_collection是带版本的跨L引用索引，不复制子项、不批量晋级资格，逐项验权/失效规则完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-010",
+      "capability_name": "媒体选择资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举media_selection；与能力名称精确对应。此边确认不改变当前API HOLD。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "按能力ID/专业Mapping稳定身份定位",
+      "current_strategy_design_gap": "media_selection按展示/下载/改编等动作级权利，保存期限/署名/来源及失效边界，资产类型与生命周期完整。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-012",
+      "capability_name": "引用快照资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举citation_snapshot；与能力名称精确对应。此边确认不改变第7类证据不足状态。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "",
+      "current_strategy_design_gap": "未完成能力级B3审查",
+      "prior_classification": "7 证据不足，待核实",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-015",
+      "capability_name": "研究资产与作品修订分离",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03/S-04 define the single research production chain and separate DirectorPlan/WorkRevision source-of-truth boundaries.",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "按能力ID/专业Mapping稳定身份定位",
+      "current_strategy_design_gap": "设计依据完整；FE/BE/DATA至少一层仍有工程缺口，进入工程整改；第三步状态原样继承。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-001",
+      "capability_name": "研究委托资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举research_brief；能力名称“研究委托资产”与kind精确对应。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "B3-CL-STUDIO-001；B3-CL-ACC-001",
+      "current_strategy_design_gap": "B3设计依据完整。AST域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-013",
+      "capability_name": "同意反馈资产",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03（13类Studio资产）+ §11.5.2 AssetTypeShelf；studio-asset-repository.mjs L5-L6枚举consented_feedback；与能力名称精确对应。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "B3-CL-STUDIO-001；B3-CL-ACC-001",
+      "current_strategy_design_gap": "B3设计依据完整。AST域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "AST-014",
+      "capability_name": "资产版本与复用",
+      "historical_v142_mapping_refs": [
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.3 S-03及§11.5.2定义Studio AssetRevision/UseEvent生命周期；studio-asset-repository.mjs L89-L140/L297-L331/L351-L398读写asset_heads、asset_revisions、use_events；对应资产版本与复用能力。",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "B3-CL-STUDIO-001；B3-CL-ACC-001",
+      "current_strategy_design_gap": "B3设计依据完整。AST域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "XWK-005",
+      "capability_name": "EXP→WATCH",
+      "historical_v142_mapping_refs": [
+        "G-05"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.7 C-03 is the explicit EXP↔WATCH handoff; §3.6 W-01 and G-05 are its source/receipt dependencies.",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "",
+      "current_strategy_design_gap": "设计依据完整：C-03明确EXP↔WATCH双向用户触发、session/focus/evidence/work/revision/chapter/timecode输入、目标端资格核验、双方接收回执、ReturnAnchor、失败恢复、责任分工、依赖与验收；当前缺口是Live实现接线和精确对象→Published WorkRevision映射/交接记录，不是设计缺项。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 1,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "XWK-006",
+      "capability_name": "Studio→WATCH",
+      "historical_v142_mapping_refs": [
+        "C-04"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "B3 V1.42 §3.7 C-04 explicitly defines Studio→Admin→WATCH; it covers the Studio-to-WATCH source-to-consumer chain.",
+      "prior_direct_edges": "",
+      "prior_relation_type": "",
+      "current_strategy_b3_clause_ids": "B3-CL-RUNTIME-001",
+      "current_strategy_design_gap": "设计依据完整：Studio提交后由Admin治理/正式发布；仅Admin发布结果可显式打开WATCH；目标端只消费当前PublishedPointer指向的精确WorkRevision并重验G5/rights；Studio草稿/SubmissionSnapshot不得直接观看；失败/撤回/资格失效回到Admin安全页。工程缺口为Studio通用/watch目录入口未形成C-04 Admin中介旅程，Admin入口追踪字段/ReturnAnchor及端到端衔接需按现有真源补齐。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "XWK-015",
+      "capability_name": "跨面状态不串用",
+      "historical_v142_mapping_refs": [
+        "C-04"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "W-03",
+      "prior_relation_type": "主责",
+      "current_strategy_b3_clause_ids": "Mapping:W-03; Mapping:C-04",
+      "current_strategy_design_gap": "设计依据完整：各域状态独立；WATCH会话按(owner_user_id,work_id,revision_id)隔离，逐请求重验PublishedPointer/G5/rights；playhead_value/playhead_unit与chapter_ref/segment_ref分离；游客仅本地或明确匿名会话；历史无Owner/Revision行必须隔离为LEGACY_UNATTRIBUTED，不得猜测回填。工程差异为当前Route要求Owner+Work+Revision，而生产迁移表只有work_id/playhead/updated_at且RLS无策略，需按W-03 ADAPT定点整改。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "XWK-017",
+      "capability_name": "作品发布与知识资格分离",
+      "historical_v142_mapping_refs": [
+        "C-04"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "W-01;C-04;M5-01",
+      "prior_relation_type": "主责；跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:W-01; Mapping:C-04",
+      "current_strategy_design_gap": "设计依据完整：PublishedPointer仅证明正式发布/当前修订指向，不代表WATCH消费资格；WATCH必须独立检查当前G5且精确绑定work/revision/content/title/description/purpose/scope/rights/consumer；内容变化使资格失效须重新签发；无当前有效G5必须拒绝消费。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    },
+    {
+      "capability_id": "XWK-020",
+      "capability_name": "统一版本与依赖连续性",
+      "historical_v142_mapping_refs": [
+        "C-04",
+        "S-03"
+      ],
+      "prior_v142_relation_status": "VERIFIED_EDGE_PRESENT",
+      "prior_v142_relation_basis": "",
+      "prior_direct_edges": "M5-01",
+      "prior_relation_type": "跨域直接覆盖",
+      "current_strategy_b3_clause_ids": "Mapping:C-04; Mapping:S-03",
+      "current_strategy_design_gap": "设计依据完整：Source/Evidence谱系、world领域修订依赖、Gate资格依赖三类图分离；world.dependency_edges作为领域修订依赖真源，Studio asset_revisions与Publication WorkRevision保留各自版本真源，通过TypedRef和dependency_edges显式桥接；旧边无Revision须LEGACY_UNPINNED，不猜测补齐；未知依赖BLOCKED。",
+      "prior_classification": "5 工程实现缺陷，但设计依据完整",
+      "exact_capability_id_mentions_in_b3_v173": 0,
+      "current_v173_edge_status": "NOT_YET_REVALIDATED",
+      "note": "V1.42 edge/status/basis retained only as historical input; current direct/context/dependency edges must be re-established against V1.73 clause responsibility and current professional contracts. No PASS inherited."
+    }
+  ],
+  "initial_retrace_observations": [
+    "All 54 rows previously carry VERIFIED_EDGE_PRESENT in the V1.42 matrix; that status is not inherited as V1.73 status.",
+    "Several rows explicitly distinguish direct Mapping edges from contextual/dependency references in Mapping_relation_independent_basis; those distinctions must be preserved rather than promoting every listed Mapping reference to a direct edge.",
+    "ADM-012's prior basis says A-02 is the direct knowledge-asset governance edge; A-04 and C-04 are identity/flow context, not direct edges.",
+    "EXP-031's prior basis says X-01/X-02 are direct invalidation/degradation edges; H-01 is contextual only.",
+    "DLG-008's prior basis says S-03 is direct; M5-01/M5-03 are broad context/dependency references, not direct failure-return edges.",
+    "XWK-005's prior basis says C-03 is the direct EXP-WATCH handoff; W-01 and G-05 are source/receipt dependencies.",
+    "The strategy table contains capability-level design gaps for several DLG and AST capabilities despite historical mapping-edge presence. Mapping edge existence and capability design completeness remain separate verdicts."
+  ],
+  "status": "54/54 historical impact rows extracted and individually queued for V1.73 re-trace; current V1.73 edge decisions not inherited. First direct-edge corrections/validation continue in subsequent audit sections."
+}
