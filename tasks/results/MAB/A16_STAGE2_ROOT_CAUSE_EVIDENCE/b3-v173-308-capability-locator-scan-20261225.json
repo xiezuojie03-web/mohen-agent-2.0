@@ -33,7 +33,9 @@
     "historical_v142_b3_stable_clause_ids": 11,
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
-    "historical_stable_clause_ids_omitted_from_308_matrix": 1
+    "historical_stable_clause_ids_omitted_from_308_matrix": 1,
+    "additional_current_v173_capability_relationships_reconfirmed": 9,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 63
   },
   "warning": "Exact capability-ID mentions and historical stable-clause IDs are locator evidence only. They do not create or remove Mapping edges. All current edges must be reconstructed from current B3 V1.73 responsibility, capability-level design, WP, code and production evidence.",
   "rows": [
@@ -6267,5 +6269,187 @@
       ],
       "reason": "The clause governs current entry pointer, historical frozen input, engineering fact time and historical evidence validity. Treat initially as cross-cutting evidence provenance; do not assign direct business edges without an explicit capability contract."
     }
-  }
+  },
+  "current_v173_relationship_decisions": [
+    {
+      "capability_id": "HOM-008",
+      "name": "附近线索发现",
+      "direct_edges": [
+        "H-02"
+      ],
+      "context_edges": [
+        "H-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-HOME-NEARBY-001 defines HOME nearby clue semantics and H-02 mapping explicitly includes nearby clues in its construction scope; H-01 is the parent HOME feed context. This is a current V1.73 edge not represented in the V1.42 historical mapping-ref column."
+    },
+    {
+      "capability_id": "EXP-029",
+      "name": "空间不确定性表达",
+      "direct_edges": [
+        "X-04"
+      ],
+      "context_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3 V1.73 X-04 directly owns EXP S1-S5 spatial evidence presentation; EXP-029's capability contract covers geometry status, location accuracy/uncertainty, rights/qualification and fail-closed expression. X-04 is a post-V1.42 Mapping and the edge is not present in the V1.42 matrix."
+    },
+    {
+      "capability_id": "GL-014",
+      "name": "身份与角色上下文",
+      "direct_edges": [
+        "AUTH-01"
+      ],
+      "dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001 defines request identity/qualification context and human responsibility; AUTH-01 directly owns Session/Principal/Account/Owner/Project/Membership, S-02 is project membership dependency."
+    },
+    {
+      "capability_id": "ADM-018",
+      "name": "用户与权限治理",
+      "direct_edges": [
+        "AUTH-01",
+        "A-04"
+      ],
+      "dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001 plus AUTH-01/A-04 current responsibility covers identity, ProductLevel, Membership, GovernanceGrant and Invite governance; S-02 is the project membership dependency."
+    },
+    {
+      "capability_id": "ADM-021",
+      "name": "角色与授权管理",
+      "direct_edges": [
+        "AUTH-01",
+        "A-04"
+      ],
+      "dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001 plus AUTH-01/A-04 current responsibility covers identity/qualification context, Membership, GovernanceGrant and Invite lifecycle; S-02 is a project membership dependency."
+    },
+    {
+      "capability_id": "ADM-030",
+      "name": "单人Owner多角色隔离",
+      "direct_edges": [
+        "A-03",
+        "A-04"
+      ],
+      "dependency_edges": [
+        "AUTH-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001's human responsibility chain plus A-03 Owner/Reviewer/Gate separation and A-04 account/Membership/GovernanceGrant lifecycle; AUTH-01 is the identity/session dependency."
+    },
+    {
+      "capability_id": "XWK-014",
+      "name": "跨面权限再判断",
+      "direct_edges": [
+        "AUTH-01",
+        "AUTH-02"
+      ],
+      "dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001 request-context revalidation and AUTH-01/AUTH-02 identity/security contracts directly cover cross-face authorization recheck; S-02 is project membership dependency."
+    },
+    {
+      "capability_id": "XWK-016",
+      "name": "单人多角色权限隔离",
+      "direct_edges": [
+        "AUTH-01",
+        "AUTH-02"
+      ],
+      "dependency_edges": [
+        "S-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "B3-CL-IDENTITY-001 human responsibility/authorization recheck plus AUTH-01/AUTH-02 directly cover multi-role permission isolation; S-02 is project membership dependency."
+    },
+    {
+      "capability_id": "PER-002",
+      "name": "个人空间访问门",
+      "direct_edges": [
+        "P-02"
+      ],
+      "dependency_edges": [
+        "AUTH-01",
+        "AUTH-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "The V1.42 matrix already contains an explicit independent basis that P-02 is the direct PersonalDataGrant sole-authority edge; current P-02 responsibility is unchanged. AUTH-01/AUTH-02 are identity/session and physical security dependencies."
+    }
+  ],
+  "pending_new_clause_candidates": [
+    {
+      "capability_id": "GL-010",
+      "candidate_edges": [
+        "G-03",
+        "AUTH-01"
+      ],
+      "reason": "Account entry and identity summary; current G-03 includes account entry, AUTH-01 identity/session. No current independent edge basis yet."
+    },
+    {
+      "capability_id": "GL-015",
+      "candidate_edges": [
+        "AUTH-02",
+        "AUTH-01"
+      ],
+      "reason": "Authorization status visibility; likely security/identity read model, but no capability-level direct edge is yet established."
+    },
+    {
+      "capability_id": "PER-001",
+      "candidate_edges": [
+        "P-01"
+      ],
+      "reason": "Personal Space entry; P-01 owns five-region route. Needs current capability-level crosswalk."
+    },
+    {
+      "capability_id": "STD-R02",
+      "candidate_edges": [
+        "S-02",
+        "AUTH-02"
+      ],
+      "reason": "Project-authorized research read; S-02 membership and AUTH-02 security are candidate direct responsibilities, but capability-level direct edge needs confirmation."
+    },
+    {
+      "capability_id": "MOH-012",
+      "candidate_edges": [
+        "AUTH-02",
+        "G-04",
+        "G-05"
+      ],
+      "reason": "Authorized action execution; AUTH-02 security is candidate direct, G-04/G-05 Host/Envelope are context/dependencies; needs exact capability-level scope."
+    },
+    {
+      "capability_id": "EXP-007",
+      "candidate_edges": [
+        "H-02",
+        "X-04"
+      ],
+      "reason": "B3-CL-HOME-NEARBY defines nearby clue semantics but expressly separates proximity from historical relations; no direct edge to map/spatial clue capability is established."
+    },
+    {
+      "capability_id": "EXP-008",
+      "candidate_edges": [
+        "H-02",
+        "X-04"
+      ],
+      "reason": "HOME nearby clue and EXP spatial evidence do not prove historical-map/original-map narrative capability; keep no direct edge until capability-level evidence exists."
+    },
+    {
+      "capability_id": "KNO-018",
+      "candidate_edges": [
+        "X-04",
+        "S-03",
+        "M5-01"
+      ],
+      "reason": "KNO-018 owns spatial claim object model; X-04 owns EXP spatial presentation; current direct Mapping edge remains unestablished, context/dependency requires separate decision."
+    }
+  ],
+  "status": "Initial 308×40 reconstruction has begun. In addition to the 54 historical impact capabilities fully re-traced, nine further capability-level relationships were re-confirmed from post-V1.42 stable clauses/current Mapping responsibilities, including new H-02→HOM-008 and X-04→EXP-029 edges. Eight additional candidate capability sets remain pending. This is not the final 308×40 matrix."
 }
