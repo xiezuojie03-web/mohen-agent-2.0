@@ -1,0 +1,251 @@
+{
+  "schema": "mohen.a16.stage1.evidence-chain.v1",
+  "audit": "A16 V2.0 阶段1｜自然语言委托、意图理解与任务组织",
+  "date": "2026-12-25 (UTC+8)",
+  "baseline": {
+    "repo": "xiezuojie03-web/mohen-agent-2.0",
+    "branch": "main",
+    "head": "951052238fd3d06de742885e22441fc443b2daee",
+    "origin_main": "951052238fd3d06de742885e22441fc443b2daee",
+    "stage0_report": "V1.19 §10.6.19 (PASS)",
+    "production_url": "https://mohen-agent-2-0.vercel.app",
+    "production_deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "production_code_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "browser": "playwright-cli 0.1.22 + playwright-core, Microsoft Edge 159 headless, 1360x900, zh-CN"
+  },
+  "identity": {
+    "account": "stc06.qa@mohen.test (QA测试账户，非Owner)",
+    "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "roles": ["member", "creator", "operator", "reviewer"],
+    "ordinary_user_path": "Studio委托入口/全局墨痕伙伴「唤起全局墨痕→输入原始委托→发送→确认执行」；全程未使用Admin治理、审核或operator越权入口",
+    "limitation": "无member-only低权限账户；QA与peer测试账户均为聚合角色，按CAPABILITY_STATUS §1.1无请求级ActiveRole/岗位切换机制。记录为身份限制，未伪造普通用户身份，不据此判定普通用户权限通过。"
+  },
+  "original_commission": "我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活",
+  "commissions_sent_from_ui": 2,
+  "created_objects": [
+    {
+      "kind": "project",
+      "id": "6f1a8b89-d24a-49e5-b5a8-c5b98219a44d",
+      "title": "我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活",
+      "scope": {"auto_created": true},
+      "created_at": "2026-12-25T03:21:30.180585Z"
+    },
+    {
+      "kind": "project",
+      "id": "2b90b9fd-7f0b-4c3d-8a00-4ba32bd6d933",
+      "title": "我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活",
+      "scope": {"auto_created": true},
+      "created_at": "2026-12-25T03:23:14.293948Z"
+    },
+    {
+      "kind": "research_task",
+      "id": "b7a1e17d-a039-455e-ac18-e1a9e80c185f",
+      "project_id": "6f1a8b89-d24a-49e5-b5a8-c5b98219a44d",
+      "status": "done",
+      "verdict": "partial",
+      "budget_spent": 4,
+      "budget_ceiling": 16,
+      "u0_receipt_id": "e9d0246a-4887-506c-871f-c348f7c3d520",
+      "brief_asset_ref": "2c822327-c079-5eee-814f-31aed7c7baa3@a61bdec7-6148-4d99-9b78-c49b9a2d0635",
+      "receipt_count": 14,
+      "event_count": 10,
+      "created_at": "2026-12-25T03:21:31.7Z"
+    },
+    {
+      "kind": "research_task",
+      "id": "5124f72a-e266-44fe-b90d-ae9f6f70a533",
+      "project_id": "2b90b9fd-7f0b-4c3d-8a00-4ba32bd6d933",
+      "status": "done",
+      "verdict": "partial",
+      "budget_spent": 4,
+      "budget_ceiling": 16,
+      "u0_receipt_id": "bc791a12-4f61-51b6-8d7b-1babfac1872a",
+      "brief_asset_ref": "471032f2-69e6-5603-aa33-049251d4ab8f@d8b981a0-9774-4d7e-88ac-df63cf6e3eac",
+      "receipt_count": 14,
+      "event_count": 10,
+      "created_at": "2026-12-25T03:23:20.483213Z"
+    }
+  ],
+  "evidence_files": {
+    "pass1_json": "a16-stage1-ui-evidence.json",
+    "pass2_json": "a16-stage1-recover-evidence.json",
+    "verify_json": "a16-stage1-verify.json",
+    "screenshots": [
+      "a16-stage1-01-host-preview-before-confirm.png",
+      "a16-stage1-02-after-confirm-4s.png",
+      "a16-stage1-r-01-resumed-project.png",
+      "a16-stage1-r-02-host-preview-bound.png",
+      "a16-stage1-r-03-wait-post-3.png",
+      "a16-stage1-r-03-wait-post-8.png",
+      "a16-stage1-r-04-execution-6.png",
+      "a16-stage1-v-01-archive-duplicate.png",
+      "a16-stage1-v-02-second-project-settled.png",
+      "a16-stage1-v-03-asset-drawer.png"
+    ]
+  },
+  "chain": [
+    {
+      "id": "C01",
+      "link": "用户委托输入",
+      "user_action": "QA账户真实UI登录；进入/studio；点击「唤起全局墨痕」，在「墨痕输入」逐字填入原始委托并点击「发送」",
+      "ui_feedback": "伙伴显示「已接入 · M5 研究任务」「写下想研究的问题：提交前会先请你确认，未经确认不会发送、执行或计费」「当前页面情境 · 创作 Studio 意图：creation」；未替用户补齐范围/形式/章节/结论",
+      "agent_behavior": "未调用真实研究；仅生成待确认预览，逐字复述委托并列出影响范围",
+      "system_state": "确认前零 POST /api/studio/research-tasks、零Provider调用、零费用（pass1 S4）",
+      "design_basis": "V1.19 §10.6.18第3节；§10.6.19 S08；MHKA-02/全局墨痕确认闸门",
+      "verdict": "PASS",
+      "evidence_refs": ["pass1:S3_HOST_INPUT_FILLED", "pass1:S4_HOST_PREVIEW_BEFORE_CONFIRM", "a16-stage1-01-host-preview-before-confirm.png"]
+    },
+    {
+      "id": "C02",
+      "link": "用户确认与任务创建（首次）",
+      "user_action": "点击「确认执行」",
+      "ui_feedback": "按钮转为「发送中…」并禁用；22秒内无完成反馈（observer在第22秒重载，客户端中止等待）",
+      "agent_behavior": "服务端继续完成：POST /api/studio/projects 200 建项目6f1a8b89；任务b7a1e17d 在服务端完成U0回执→brief持久化→research_started→工具调用→research_done(partial)，budgetSpent=4",
+      "system_state": "status=done、14回执(U0 settled/6组tool reserved+settled/D04 settled)、10事件(task_created,brief_asset_saved,u0_confirmed,research_started,retrieved,research_done,4×research_gap_opened)、checkpoint含gapProjection",
+      "design_basis": "STD-B06 U0持久化回执先于研究启动；CAPABILITY_STATUS §1.1 STC-06 Batch-05；apps/web/lib/studio-research.ts:259-451",
+      "verdict": "PASS_WITH_FINDING(F05:客户端长等待无进度解释；重载后pending内存态丢失)",
+      "evidence_refs": ["pass1:S5_CLICKED_CONFIRM_EXECUTE", "pass1:POST /api/studio/projects", "pass2:GET /api/studio/research-tasks/b7a1e17d.../status|events"]
+    },
+    {
+      "id": "C03",
+      "link": "意图理解（模型输出）",
+      "user_action": "第二次经真实UI输入同一原始委托并点击「确认执行」（项目2b90b9fd）",
+      "ui_feedback": "POST /api/studio/research-tasks 200 于约35秒后返回；页面显示「委托已受理并保存」「研究底稿已保存为不可变资产」「事件：u0_confirmed / research_started / retrieved / research_done / research_gap_opened」与 WAITING_INPUT",
+      "agent_behavior": "真实LLM理解：understanding.intent=temporal、objects=[]、terms含「做」「件」「重」「清」等噪声、timeHint=「清」、confidence=1、source=hybrid、needsClarification=false、clarifyQuestion=null、llmResponded=true；decision.verdict=partial、focus=[苏州古城,平江图,山塘河,平江河,盘门]、clarifyQuestion=「先从「苏州古城」追起，还是换一个焦点？」、mohenLine=「这是研究委托。库里还不能直接回答，但我找到 3 条外部线索可以核验。」",
+      "system_state": "理解与裁决写入任务checkpoint与POST响应；needsClarification=false与decision.clarifyQuestion非空并存",
+      "design_basis": "MOH-010理解层输出字段（第一百八十九批补证报告§2-§4）；STD-B02；DECISION_GAP「这是研究委托而非具体问句」",
+      "verdict": "PARTIAL（真实理解已发生且诚实承认委托非问句，但理解噪声/字段矛盾且澄清问题未在UI呈现 → F01/F02）",
+      "evidence_refs": ["pass2:POST /api/studio/research-tasks", "pass2:R6_WAIT_POST_3"]
+    },
+    {
+      "id": "C04",
+      "link": "任务组织与约束",
+      "user_action": "用户仅提交原始委托，未填写任何结构化字段",
+      "ui_feedback": "Studio结构化Brief字段保持「未记录」；Host确认预览仅说明「调用既有M5研究任务与受控研究模型/检索（受预算与既有外发同意边界约束）」，未展示预算上限16、外部处理allowed或研究计划",
+      "agent_behavior": "Brief v2将8字段（objects/temporal_scope/spatial_scope/comparison_dimensions/output_form/audience/expression_goal/acceptance_criteria）与4约束记not_specified/system_default；knowledgeRoute=PROJECT_SOURCE_GAP_CONFIRMED、next_action=DISCOVER_D00_SOURCE_CANDIDATES、external_processing_allowed=false、production_started=false；gapProjection 4条(1 SOURCE_GAP + 3 DECISION_GAP)",
+      "system_state": "checkpoint有效预算ceiling=16、budgetSpent=4、外部处理默认allowed；3条RESEARCH_LEAD（LOC东亚研究图像1条 + 维基文库苏州公司民事判决2条）",
+      "design_basis": "STD-B01/B04/B05/B06（B3设计依据反向审查报告§124-129）；STD-B04明确「默认预算不能替代用户约束」",
+      "verdict": "PARTIAL（未擅自补设计字段，真实缺口如实登记；但默认预算与外发约束未在确认前对用户明示，研究目标/计划/资料需求/预期成果未以可读计划呈现，外部线索相关性差 → F03/F04）",
+      "evidence_refs": ["pass2:POST /api/studio/research-tasks", "pass2:R4_HOST_PREVIEW_BOUND", "a16-stage1-r-02-host-preview-bound.png"]
+    },
+    {
+      "id": "C05",
+      "link": "重复项目/重复任务与关联",
+      "user_action": "首次确认后客户端重载；第二次通过档案「继续」并在约3.5秒后对同一委托再次确认执行",
+      "ui_feedback": "档案中出现两条标题完全相同的项目；Studio项目概览与U0关口在任务已完成后仍显示「尚未提交委托」「U0 待确认」「已提交，但尚未取得有效的服务端 U0 回执：未确认」，同时同页「当前委托回执」显示持久化U0回执",
+      "agent_behavior": "第二次预览再次声明「在 Studio 建立本次研究底稿（项目）」，未识别同一用户已有同标题项目/已执行同文本任务，使用新幂等键新建项目2b90b9fd与任务5124f72a",
+      "system_state": "/api/studio/tasks同页返回两条done任务（b7a1e17d→6f1a8b89，5124f72a→2b90b9fd），两任务各消耗预算4（合计8）、各14回执/10事件；UI一次只绑定其中一条",
+      "design_basis": "STD-B05/B06；CAPABILITY_STATUS §1.1（U0服务端回执先于研究启动）；B3唯一Host与M5既有任务复用条款",
+      "verdict": "FAIL（同一委托重复建项目与重复研究任务、真实费用翻倍、U0投影自相矛盾 → F05/F06）",
+      "evidence_refs": ["pass1:POST /api/studio/projects", "pass2:POST /api/studio/projects", "pass2:R6_WAIT_POST_3", "pass2:R6_WAIT_POST_8", "verify:V1_ARCHIVE_DUPLICATE_TITLES", "a16-stage1-v-01-archive-duplicate.png", "a16-stage1-r-03-wait-post-3.png"]
+    },
+    {
+      "id": "C06",
+      "link": "Agent真实执行与用户反馈",
+      "user_action": "保持页面等待并观察全局墨痕伙伴与Studio同步状态；随后刷新页面",
+      "ui_feedback": "伙伴显示「已接入 · M5 研究任务」「等待输入」→ WAITING_INPUT、任务ID、「原委托已完成查找，但材料仍待核验：任务已暂停，等待前提条件满足」「可执行动作：return_anchor」，并列出研究任务、结果与回执、检查点回执",
+      "agent_behavior": "6组工具调用真实执行（retrieve-local×2、llm-understand、llm-extract-entities、retrieve-external、llm-polish），各reserved/settled回执；研究verdict=partial；不伪造完成；4条研究缺口事件追加",
+      "system_state": "status=done(checkpoint WAITING_INPUT投影)、14回执、10事件、材料来源均RESEARCH_LEAD非合格事实；刷新后回读同一任务未重复创建",
+      "design_basis": "V1.19 §10.6.18第4节阶段1准出；CAPABILITY_STATUS §1.1重开恢复与真实事件时间线；apps/web/app/lib/mohen/live-task-store.ts",
+      "verdict": "PASS（真实研究执行取得直接证据；反馈未呈现理解结论与澄清问题，见F01）",
+      "evidence_refs": ["pass2:R6_WAIT_POST_3", "pass2:R7_EXECUTION_1..16", "pass2:R8_RELOAD_FINAL", "a16-stage1-r-04-execution-6.png"]
+    },
+    {
+      "id": "C07",
+      "link": "资料准备边界",
+      "user_action": "点击「项目资料与知识资产」抽屉",
+      "ui_feedback": "显示「来源资料 / 证据追溯 / 13类知识资产 / 导演方案」及「这次委托还没有可回查的来源资料」",
+      "agent_behavior": "未引入未经授权原件或媒资；3条外部线索仅作RESEARCH_LEAD",
+      "system_state": "项目无已登记合法原件；knowledgeRoute未触发D00正式生产",
+      "design_basis": "STD-B03/STD-R03；阶段2研究与资料准备边界；安全边界（不擅自使用未经授权原件）",
+      "verdict": "PASS（阶段1边界内诚实空态，资料获取归阶段2）",
+      "evidence_refs": ["verify:V3_ASSET_DRAWER", "a16-stage1-v-03-asset-drawer.png"]
+    }
+  ],
+  "findings": [
+    {
+      "id": "A16-S1-F01",
+      "class": "E",
+      "title": "澄清问题与理解结论未在工作台/全局墨痕呈现，用户无法回答或纠正意图",
+      "evidence": "POST响应与checkpoint含clarifyQuestion=「先从「苏州古城」追起，还是换一个焦点？」、focus、mohenLine；pass2全部界面文本对「先从」「平江图」「山塘河」命中0；伙伴仅显示WAITING_INPUT与通用缺口文案",
+      "design_basis": "STD-B02（B3设计依据反向审查报告§125）：已有澄清问题展示和后端追加追问能力，但工作台/全局Host未接通追问API；MOH-010补证报告§四.5要求为意图结果、澄清问题、用户确认/纠正建立可追溯版本与事件",
+      "capabilities": ["MOH-010", "STD-B02", "STD-006"],
+      "wp_mapping_hint": ["WP-G1-03", "WP-G4-04", "G-04/G-05/C-06"],
+      "severity": "HIGH"
+    },
+    {
+      "id": "A16-S1-F02",
+      "class": "E",
+      "title": "意图理解输出存在噪声与内部矛盾",
+      "evidence": "terms含「做」「件」「重」「清」单字噪声，objects=[]，timeHint=「清」；understanding.needsClarification=false/clarifyQuestion=null，但decision.clarifyQuestion非空；decision.focus列出平江图/山塘河/平江河/盘门而materials无任何匹配证据",
+      "design_basis": "MOH-010补证报告§2-§4意图理解与澄清字段定义；DECISION_GAP「这是研究委托而非具体问句」",
+      "capabilities": ["MOH-010", "STD-B02"],
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "A16-S1-F03",
+      "class": "E",
+      "title": "默认预算与外部处理约束未在用户确认前明示，研究计划/资料需求/预期成果未形成可读组织说明",
+      "evidence": "Host预览仅写「受预算与既有外发同意边界约束」；checkpoint显示effective_constraints.budget_ceiling=16(source=system_default)、external_processing=allowed；8字段4约束均not_specified/system_default；页面无研究目标/计划/预期成果说明",
+      "design_basis": "STD-B04「默认预算不能替代用户约束」；STD-B01/B05/B06结构化Brief与确认版本绑定；§10.6.18阶段1「说明研究范围、资料需求及预期成果；用户能否理解并控制执行过程」",
+      "capabilities": ["STD-B01", "STD-B04", "STD-B05", "STD-B06"],
+      "severity": "HIGH"
+    },
+    {
+      "id": "A16-S1-F04",
+      "class": "E",
+      "title": "外部来源发现相关性低，2/3线索为苏州公司民事判决书，与古城水系演变无关",
+      "evidence": "POST响应research_leads：LOC「Tracing pathways...East Asia」图像1条、维基文库「苏州启车宝网络科技有限公司…民事判决书」「苏州舞威文化娱乐发展有限公司…民事判决书」2条；decision.mohenLine仍称「找到 3 条外部线索可以核验」",
+      "design_basis": "STD-R03/STD-B03「不把线索当来源身份」已按RESEARCH_LEAD标记（未伪造事实），但来源发现相关性/过滤准则未达到可核验线索质量；§10.6.18协作质量与作品质量要求",
+      "capabilities": ["STD-R03", "STD-B03"],
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "A16-S1-F05",
+      "class": "E",
+      "title": "同一委托经确认后可重复创建项目与重复研究任务，预算与事件双份写入",
+      "evidence": "项目6f1a8b89/任务b7a1e17d与项目2b90b9fd/任务5124f72a标题与prompt逐字相同；两任务各done、各budgetSpent=4、各14回执/10事件；档案列两条相同标题；首次长等待客户端中止后服务端仍完成，第二次无委托指纹去重",
+      "design_basis": "§10.6.18阶段1「是否存在重复任务、错误关联或状态不一致」；CAPABILITY_STATUS §1.1幂等键仅绑定单次请求，不绑定委托文本/项目范围；MOH-010补证报告§四.6「重复提交和回执写入失败；按ToolLedger纪律HOLD，不盲目重试」",
+      "capabilities": ["STD-B06", "MOH-010", "G-04/G-05/C-06"],
+      "severity": "HIGH"
+    },
+    {
+      "id": "A16-S1-F06",
+      "class": "E",
+      "title": "Studio对全局墨痕创建的U0回执投影自相矛盾",
+      "evidence": "同页「U0 委托确认（待确认）」「已提交，但尚未取得有效的服务端 U0 回执：未确认」与「当前委托回执 U0 确认回执 e9d0246a…（服务端已持久化，先于研究启动）」并存；项目概览仍「尚未提交委托 / 研究任务 未记录」，而status接口返回done+U0_CONFIRMED",
+      "design_basis": "STD-B06与CAPABILITY_STATUS §1.1「U0只由服务端持久化回执派生」；StudioWorkbench.ask()本地confirmedDraftKey仅覆盖本组件提交，未消费外部创建的u0_receipt",
+      "capabilities": ["STD-B06", "STD-B01", "G-04/G-05/C-06"],
+      "severity": "HIGH"
+    },
+    {
+      "id": "A16-S1-F07",
+      "class": "D+E",
+      "title": "普通用户身份与权限验证受聚合角色限制（继承限制，非本阶段新缺口）",
+      "D_part": "按MHKA-00 §1.1单人运作与岗位/Grant/账户分离原则，生产尚无请求级ActiveRole/岗位切换；无member-only测试账户用于证明低权限普通用户路径",
+      "E_part": "本阶段未做任何operator/reviewer特权动作，全程普通UI路径；无新增工程偏差",
+      "design_basis": "CAPABILITY_STATUS §1.1「users.roles仍为聚合标签、无请求级ActiveRole/岗位切换机制」；MHKA-00 §1.1",
+      "capabilities": ["GL-014", "ADM-018/021/030 (继承HOLD)"],
+      "severity": "LIMITATION"
+    },
+    {
+      "id": "A16-S1-F08",
+      "class": "E(观察)",
+      "title": "长耗时研究提交期间仅显示「发送中…」，无阶段进度与恢复指引；客户端重载丢失pending",
+      "evidence": "首次确认22秒无反馈；第二次POST约35秒返回（createTimeoutMs=150000）；首次重载后pending内存态丢失，重新发送使用新项目/新幂等键",
+      "design_basis": "live-task-store.ts「提交结果未知…再次点击确认执行会用同一委托标识核对」仅对未重载会话有效；§10.6.18「是否能向用户反馈当前状态；正确处理失败、等待和恢复」",
+      "capabilities": ["STD-006", "MOH-010"],
+      "severity": "MEDIUM"
+    }
+  ],
+  "safety_boundary": {
+    "gate_bypassed": false,
+    "qualification_forged": false,
+    "unauthorized_media_used": false,
+    "publication_executed": false,
+    "irreversible_delete_export": false,
+    "owner_work_polluted": false,
+    "provider_cost": "仅由真实UI确认后触发既有预算账本内4+4工具结算额度（ceiling 16/任务）；未绕过预算；无未经授权额外Provider费用",
+    "credentials_exposed": false
+  }
+}

@@ -1,0 +1,539 @@
+{
+  "startedAt": "2026-12-25T03:27:45.191Z",
+  "steps": [
+    {
+      "label": "V1_ARCHIVE_DUPLICATE_TITLES",
+      "at": "2026-12-25T03:28:00.907Z",
+      "url": "https://mohen-agent-2-0.vercel.app/studio",
+      "text": "墨痕 历史文化 · 当下发现 首页 HOME 探索 EXP 创作 Studio 观看 WATCH 运营管理 Admin 搜索 通知 S MOHEN · RESEARCH & CREATION STUDIO 让研究逐渐成为一件有依据的作品。 研 当前研究底稿 尚未开始 收起底稿 项目资料与知识资产 01 委托 目标与范围 U0 待确认 02 研究 过程与证据 U1 待确认 03 认识 解释与方向 U2 待确认 04 创作 结构与修订 U3 待确认 05 交付 预检与交接 U4 待确认 U0—U4 是你亲自确认的五道关口，打开页面不等于确认；正式知识生产走 D00—D05、逐门 G0—G5 独立资格，与本条关口互不代替。 下一步关口 U0 委托确认（待确认）：委托提交并收到真实 Project／研究任务回执后确认；打开页面或未提交的输入不算确认。 ① 创作委托 想做什么，直接说 询问墨痕当前情境 U0 · 委托确认（待确认） 先说明你想创作什么历史作品 U0 只由服务端持久化的确认回执派生；提交前的输入、打开页面或切换阶段都不算确认。 进入研究 项目概览 真实为空 尚无已建立的创作底稿。 项目编号 未记录 项目标题 未记录 当前状态 尚未提交委托 研究任务 未记录 打开项目资料抽屉 研究范围 范围由委托内容界定；未填写的维度按未记录处理，不由系统代填。只有取得服务端 U0 回执后的字段才显示为已确认。 研究问题 未记录 对象／主题 未记录 时间范围 未记录 空间范围 未记录 比较维度 未记录 研究范围约束 未记录 成果形式与验收预期 字段来自服务端保存的结构化 Brief；未填写的保持未记录，用户确认值与系统默认值分开标注。 成果形式 未记录 目标受众 未记录 表达目标 未记录 验收预期 未记录 预算上限 未记录 时间限制 未记录 外部处理限制 未记录 已绑定资料 未记录 以往研究档案 一次创作一份底稿；改名只改显示名称，不会合并已有记录。 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 继续 改名 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 继续 改名 请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。 继续 改名 STC-06 修订闭环测试 2026-12-22T06:50:29 继续 改名 请讲一讲金泽古镇的桥梁与水网，并注明哪些有材料可证、哪些仍待查证。 继续 改名 请根据可核验材料，讲一讲金泽古镇的水网与古桥，并说明哪些仍待查证。 继续 改名 STC-06 W3 真实生产项目 2026-12-21T10:58:51.393Z 继续 改名 寺和桥真的有关系吗？ 继续 改名 打开完整研究记录 用一句话说明你想创作什么历史作品，或先了解一个历史主题。 （知识库目前只有金泽、绿之丘两个专题，其它题材墨痕会如实说“还没有”。） 寺和桥真的有关系吗？ 万安桥和普济桥是什么关系？ 我想做一部关于金泽古桥与寺院的作品 结构化委托字段与约束（未填写的保持“未记录”，不会由系统代填） 提交委托 研究底稿独立 · 每个阶段只显示该阶段的主任务 回查证据 向墨痕询问当前情境 墨痕 MoHen 2.0 · 历史文化与当下生活的连接 · 来源透明 · 权利清晰 · 用户可控 关于 帮助 来源与权利 隐私说明 墨",
+      "textLength": 1404,
+      "buttons": [
+        {
+          "text": "搜索",
+          "disabled": false
+        },
+        {
+          "text": "通知",
+          "disabled": false
+        },
+        {
+          "text": "用户",
+          "disabled": false
+        },
+        {
+          "text": "收起底稿",
+          "disabled": false
+        },
+        {
+          "text": "项目资料与知识资产",
+          "disabled": false
+        },
+        {
+          "text": "01\n委托\n目标与范围\nU0 待确认",
+          "disabled": false
+        },
+        {
+          "text": "02\n研究\n过程与证据\nU1 待确认",
+          "disabled": false
+        },
+        {
+          "text": "03\n认识\n解释与方向\nU2 待确认",
+          "disabled": false
+        },
+        {
+          "text": "04\n创作\n结构与修订\nU3 待确认",
+          "disabled": false
+        },
+        {
+          "text": "05\n交付\n预检与交接\nU4 待确认",
+          "disabled": false
+        },
+        {
+          "text": "询问墨痕当前情境",
+          "disabled": false
+        },
+        {
+          "text": "进入研究",
+          "disabled": true
+        },
+        {
+          "text": "打开项目资料抽屉",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": false
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": false
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": false
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": false
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": false
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": false
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": false
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": false
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "寺和桥真的有关系吗？",
+          "disabled": false
+        },
+        {
+          "text": "万安桥和普济桥是什么关系？",
+          "disabled": false
+        },
+        {
+          "text": "我想做一部关于金泽古桥与寺院的作品",
+          "disabled": false
+        },
+        {
+          "text": "提交委托",
+          "disabled": true
+        },
+        {
+          "text": "回查证据",
+          "disabled": false
+        },
+        {
+          "text": "向墨痕询问当前情境",
+          "disabled": false
+        },
+        {
+          "text": "唤起全局墨痕",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "label": "V2_SECOND_PROJECT_SETTLED",
+      "at": "2026-12-25T03:28:10.062Z",
+      "url": "https://mohen-agent-2-0.vercel.app/studio",
+      "text": "墨痕 历史文化 · 当下发现 首页 HOME 探索 EXP 创作 Studio 观看 WATCH 运营管理 Admin 搜索 通知 S MOHEN · RESEARCH & CREATION STUDIO 让研究逐渐成为一件有依据的作品。 研 当前研究底稿 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 收起底稿 项目资料与知识资产 01 委托 目标与范围 U0 待确认 02 研究 过程与证据 U1 待确认 03 认识 解释与方向 U2 待确认 04 创作 结构与修订 U3 待确认 05 交付 预检与交接 U4 待确认 U0—U4 是你亲自确认的五道关口，打开页面不等于确认；正式知识生产走 D00—D05、逐门 G0—G5 独立资格，与本条关口互不代替。 下一步关口 U0 委托确认（待确认）：委托提交并收到真实 Project／研究任务回执后确认；打开页面或未提交的输入不算确认。 ① 创作委托 想做什么，直接说 询问墨痕当前情境 U0 · 委托确认（待确认） 先说明你想创作什么历史作品 U0 只由服务端持久化的确认回执派生；提交前的输入、打开页面或切换阶段都不算确认。 进入研究 项目概览 项目编号 6f1a8b89-d24a-49e5-b5a8-c5b98219a44d 项目标题 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 当前状态 尚未提交委托 研究任务 未记录 打开项目资料抽屉 研究范围 范围由委托内容界定；未填写的维度按未记录处理，不由系统代填。只有取得服务端 U0 回执后的字段才显示为已确认。 研究问题 未记录 对象／主题 未记录 时间范围 未记录 空间范围 未记录 比较维度 未记录 研究范围约束 未记录 成果形式与验收预期 字段来自服务端保存的结构化 Brief；未填写的保持未记录，用户确认值与系统默认值分开标注。 成果形式 未记录 目标受众 未记录 表达目标 未记录 验收预期 未记录 预算上限 未记录 时间限制 未记录 外部处理限制 未记录 已绑定资料 未记录 以往研究档案 一次创作一份底稿；改名只改显示名称，不会合并已有记录。 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 继续 改名 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 核验中… 改名 请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。 继续 改名 STC-06 修订闭环测试 2026-12-22T06:50:29 继续 改名 请讲一讲金泽古镇的桥梁与水网，并注明哪些有材料可证、哪些仍待查证。 继续 改名 请根据可核验材料，讲一讲金泽古镇的水网与古桥，并说明哪些仍待查证。 继续 改名 STC-06 W3 真实生产项目 2026-12-21T10:58:51.393Z 继续 改名 寺和桥真的有关系吗？ 继续 改名 打开完整研究记录 用一句话说明你想创作什么历史作品，或先了解一个历史主题。 （知识库目前只有金泽、绿之丘两个专题，其它题材墨痕会如实说“还没有”。） 寺和桥真的有关系吗？ 万安桥和普济桥是什么关系？ 我想做一部关于金泽古桥与寺院的作品 结构化委托字段与约束（未填写的保持“未记录”，不会由系统代填） 提交委托 研究底稿独立 · 每个阶段只显示该阶段的主任务 回查证据 向墨痕询问当前情境 墨痕 MoHen 2.0 · 历史文化与当下生活的连接 · 来源透明 · 权利清晰 · 用户可控 关于 帮助 来源与权利 隐私说明 墨",
+      "textLength": 1493,
+      "buttons": [
+        {
+          "text": "搜索",
+          "disabled": false
+        },
+        {
+          "text": "通知",
+          "disabled": false
+        },
+        {
+          "text": "用户",
+          "disabled": false
+        },
+        {
+          "text": "收起底稿",
+          "disabled": false
+        },
+        {
+          "text": "项目资料与知识资产",
+          "disabled": false
+        },
+        {
+          "text": "01\n委托\n目标与范围\nU0 待确认",
+          "disabled": false
+        },
+        {
+          "text": "02\n研究\n过程与证据\nU1 待确认",
+          "disabled": false
+        },
+        {
+          "text": "03\n认识\n解释与方向\nU2 待确认",
+          "disabled": false
+        },
+        {
+          "text": "04\n创作\n结构与修订\nU3 待确认",
+          "disabled": false
+        },
+        {
+          "text": "05\n交付\n预检与交接\nU4 待确认",
+          "disabled": false
+        },
+        {
+          "text": "询问墨痕当前情境",
+          "disabled": false
+        },
+        {
+          "text": "进入研究",
+          "disabled": true
+        },
+        {
+          "text": "打开项目资料抽屉",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "核验中…",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "寺和桥真的有关系吗？",
+          "disabled": false
+        },
+        {
+          "text": "万安桥和普济桥是什么关系？",
+          "disabled": false
+        },
+        {
+          "text": "我想做一部关于金泽古桥与寺院的作品",
+          "disabled": false
+        },
+        {
+          "text": "提交委托",
+          "disabled": true
+        },
+        {
+          "text": "回查证据",
+          "disabled": false
+        },
+        {
+          "text": "向墨痕询问当前情境",
+          "disabled": false
+        },
+        {
+          "text": "唤起全局墨痕",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "label": "V3_ASSET_DRAWER",
+      "at": "2026-12-25T03:28:12.213Z",
+      "url": "https://mohen-agent-2-0.vercel.app/studio",
+      "text": "墨痕 历史文化 · 当下发现 首页 HOME 探索 EXP 创作 Studio 观看 WATCH 运营管理 Admin 搜索 通知 S MOHEN · RESEARCH & CREATION STUDIO 让研究逐渐成为一件有依据的作品。 研 当前研究底稿 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 收起底稿 项目资料与知识资产 01 委托 目标与范围 U0 待确认 02 研究 过程与证据 U1 待确认 03 认识 解释与方向 U2 待确认 04 创作 结构与修订 U3 待确认 05 交付 预检与交接 U4 待确认 U0—U4 是你亲自确认的五道关口，打开页面不等于确认；正式知识生产走 D00—D05、逐门 G0—G5 独立资格，与本条关口互不代替。 下一步关口 U0 委托确认（待确认）：委托提交并收到真实 Project／研究任务回执后确认；打开页面或未提交的输入不算确认。 ① 创作委托 想做什么，直接说 询问墨痕当前情境 U0 · 委托确认（待确认） 先说明你想创作什么历史作品 U0 只由服务端持久化的确认回执派生；提交前的输入、打开页面或切换阶段都不算确认。 进入研究 项目概览 项目编号 6f1a8b89-d24a-49e5-b5a8-c5b98219a44d 项目标题 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 当前状态 尚未提交委托 研究任务 未记录 打开项目资料抽屉 研究范围 范围由委托内容界定；未填写的维度按未记录处理，不由系统代填。只有取得服务端 U0 回执后的字段才显示为已确认。 研究问题 未记录 对象／主题 未记录 时间范围 未记录 空间范围 未记录 比较维度 未记录 研究范围约束 未记录 成果形式与验收预期 字段来自服务端保存的结构化 Brief；未填写的保持未记录，用户确认值与系统默认值分开标注。 成果形式 未记录 目标受众 未记录 表达目标 未记录 验收预期 未记录 预算上限 未记录 时间限制 未记录 外部处理限制 未记录 已绑定资料 未记录 以往研究档案 一次创作一份底稿；改名只改显示名称，不会合并已有记录。 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 继续 改名 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 核验中… 改名 请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。 继续 改名 STC-06 修订闭环测试 2026-12-22T06:50:29 继续 改名 请讲一讲金泽古镇的桥梁与水网，并注明哪些有材料可证、哪些仍待查证。 继续 改名 请根据可核验材料，讲一讲金泽古镇的水网与古桥，并说明哪些仍待查证。 继续 改名 STC-06 W3 真实生产项目 2026-12-21T10:58:51.393Z 继续 改名 寺和桥真的有关系吗？ 继续 改名 打开完整研究记录 用一句话说明你想创作什么历史作品，或先了解一个历史主题。 （知识库目前只有金泽、绿之丘两个专题，其它题材墨痕会如实说“还没有”。） 寺和桥真的有关系吗？ 万安桥和普济桥是什么关系？ 我想做一部关于金泽古桥与寺院的作品 结构化委托字段与约束（未填写的保持“未记录”，不会由系统代填） 提交委托 研究底稿独立 · 每个阶段只显示该阶段的主任务 回查证据 向墨痕询问当前情境 PROJECT MATERIALS 项目资料与知识资产 × 来源资料 证据追溯 13类知识资产 导演方案 这次委托还没有可回查的来源资料。 墨痕 MoHen 2.0 · 历史文化与当下生活的连接 · 来源透明 · 权利清晰 · 用户可控 关于 帮助 来源与权利 隐私说明 墨",
+      "textLength": 1563,
+      "buttons": [
+        {
+          "text": "搜索",
+          "disabled": false
+        },
+        {
+          "text": "通知",
+          "disabled": false
+        },
+        {
+          "text": "用户",
+          "disabled": false
+        },
+        {
+          "text": "收起底稿",
+          "disabled": false
+        },
+        {
+          "text": "项目资料与知识资产",
+          "disabled": false
+        },
+        {
+          "text": "01\n委托\n目标与范围\nU0 待确认",
+          "disabled": false
+        },
+        {
+          "text": "02\n研究\n过程与证据\nU1 待确认",
+          "disabled": false
+        },
+        {
+          "text": "03\n认识\n解释与方向\nU2 待确认",
+          "disabled": false
+        },
+        {
+          "text": "04\n创作\n结构与修订\nU3 待确认",
+          "disabled": false
+        },
+        {
+          "text": "05\n交付\n预检与交接\nU4 待确认",
+          "disabled": false
+        },
+        {
+          "text": "询问墨痕当前情境",
+          "disabled": false
+        },
+        {
+          "text": "进入研究",
+          "disabled": true
+        },
+        {
+          "text": "打开项目资料抽屉",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "核验中…",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "继续",
+          "disabled": true
+        },
+        {
+          "text": "改名",
+          "disabled": false
+        },
+        {
+          "text": "寺和桥真的有关系吗？",
+          "disabled": false
+        },
+        {
+          "text": "万安桥和普济桥是什么关系？",
+          "disabled": false
+        },
+        {
+          "text": "我想做一部关于金泽古桥与寺院的作品",
+          "disabled": false
+        },
+        {
+          "text": "提交委托",
+          "disabled": true
+        },
+        {
+          "text": "回查证据",
+          "disabled": false
+        },
+        {
+          "text": "向墨痕询问当前情境",
+          "disabled": false
+        },
+        {
+          "text": "关闭项目资料抽屉",
+          "disabled": false
+        },
+        {
+          "text": "来源资料",
+          "disabled": false
+        },
+        {
+          "text": "证据追溯",
+          "disabled": false
+        },
+        {
+          "text": "13类知识资产",
+          "disabled": false
+        },
+        {
+          "text": "导演方案",
+          "disabled": false
+        },
+        {
+          "text": "唤起全局墨痕",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "network": [
+    {
+      "at": "2026-12-25T03:27:59.457Z",
+      "method": "GET",
+      "url": "/api/studio/projects",
+      "status": 200,
+      "body": "{\"ok\":true,\"projects\":[{\"project_id\":\"2b90b9fd-7f0b-4c3d-8a00-4ba32bd6d933\",\"project_title\":\"我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活\",\"research_scope\":{\"auto_created\":true},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-25 03:23:14.293948+00\"},{\"project_id\":\"6f1a8b89-d24a-49e5-b5a8-c5b98219a44d\",\"project_title\":\"我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活\",\"research_scope\":{\"auto_created\":true},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-25 03:21:30.180585+00\"},{\"project_id\":\"ca12b00c-34df-4b15-a650-7876d3af69fe\",\"project_title\":\"请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。\",\"research_scope\":{\"auto_created\":true},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-22 07:09:30.569224+00\"},{\"project_id\":\"10fa476e-1300-4665-aa87-3e9eb6a2c322\",\"project_title\":\"STC-06 修订闭环测试 2026-12-22T06:50:29\",\"research_scope\":{\"purpose\":\"stc06-revision-e2e\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-22 06:50:31.034249+00\"},{\"project_id\":\"9a8ab23e-8ab5-4586-853c-d1d6c6226cdc\",\"project_title\":\"请讲一讲金泽古镇的桥梁与水网，并注明哪些有材料可证、哪些仍待查证。\",\"research_scope\":{\"auto_created\":true},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-22 06:41:18.100019+00\"},{\"project_id\":\"201e4b61-4fee-4f23-9624-3fb078967ab7\",\"project_title\":\"请根据可核验材料，讲一讲金泽古镇的水网与古桥，并说明哪些仍待查证。\",\"research_scope\":{\"auto_created\":true},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-22 06:28:00.557846+00\"},{\"project_id\":\"bf4b8096-3ba8-4f44-a972-ed366081001a\",\"project_title\":\"STC-06 W3 真实生产项目 2026-12-21T10:58:51.393Z\",\"research_scope\":{\"purpose\":\"stc06-wave3-studio-production\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-21 10:58:53.157047+00\"},{\"project_id\":\"bfbb034d-e5bc-4df3-aa2f-4927f22527a4\",\"project_title\":\"寺和桥真的有关系吗？\",\"research_scope\":{\"auto_created\":true},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 20:46:50.083083+00\"},{\"project_id\":\"b62fa88e-50ba-4fb2-adb0-e72ef6173fe4\",\"project_title\":\"STC-06 Live 六阶段 QA 项目（C01 文本）\",\"research_scope\":{},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 13:51:36.964813+00\"},{\"project_id\":\"10007de4-ba96-46d6-9f67-beb603399ea1\",\"project_title\":\"STC-06 Live 文本链 QA 项目\",\"research_scope\":{},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 13:27:23.681084+00\"},{\"project_id\":\"a09e2686-83ba-4a51-9ff1-d4d906bc0be5\",\"project_title\":\"STC-06 生产链路验收项目 20261209T09372\",\"research_scope\":{\"purpose\":\"stc06-production-chain\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 09:37:25.366629+00\"},{\"project_id\":\"3b96938a-3f01-44f8-940a-60797fef9cf4\",\"project_title\":\"STC-06 D00 验收项目 2026-12-09T06:47:13.486Z\",\"research_scope\":{\"purpose\":\"stc06-d00\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 06:47:15.14622+00\"},{\"project_id\":\"71afae0f-3c30-4724-8d1e-4659299f3adb\",\"project_title\":\"STC-06 验收测试项目 20261209T04354\",\"research_scope\":{\"purpose\":\"stc06-acceptance\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 04:36:02.867285+00\"},{\"project_id\":\"447f98d4-2df5-422f-b28b-d6ae5f780846\",\"project_title\":\"STC-06 验收测试项目 20261209T04282\",\"research_scope\":{\"purpose\":\"stc06-acceptance\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 04:28:36.054591+00\"},{\"project_id\":\"e050bf5c-595b-4317-978d-481006ad2543\",\"project_title\":\"STC-06 验收测试项目 20261209T04041\",\"research_scope\":{\"purpose\":\"stc06-acceptance\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 04:04:24.623632+00\"},{\"project_id\":\"b2d11fd1-a613-474b-bcdf-c2b7cb63efd6\",\"project_title\":\"STC-06 验收测试项目 20261209T03511\",\"research_scope\":{\"purpose\":\"stc06-acceptance\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 03:51:25.15437+00\"},{\"project_id\":\"f1748c26-db29-4b14-8e0c-500305b305c1\",\"project_title\":\"STC-06 验收测试项目 20261209T03501\",\"research_scope\":{\"purpose\":\"stc06-acceptance\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 03:50:24.725312+00\"},{\"project_id\":\"858b92f1-ccb9-4339-9ef8-830e22bd6b2b\",\"project_title\":\"STC-06 验收测试项目 20261209T03305\",\"research_scope\":{\"purpose\":\"stc06-acceptance\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 03:31:08.891756+00\"},{\"project_id\":\"6a0d20bd-d649-4b25-b62a-447ed4cb672b\",\"project_title\":\"STC-06 验收测试项目 20261209T03261\",\"research_scope\":{\"purpose\":\"stc06-acceptance\"},\"lifecycle_status\":\"ACTIVE\",\"created_at\":\"2026-12-09 03:26:24.111328+00\"}]}"
+    },
+    {
+      "at": "2026-12-25T03:28:02.264Z",
+      "method": "GET",
+      "url": "/api/studio/tasks",
+      "status": 200,
+      "body": "{\"ok\":true,\"tasks\":[{\"task_id\":\"5124f72a-e266-44fe-b90d-ae9f6f70a533\",\"work_id\":null,\"topic\":\"generic\",\"prompt\":\"我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活\",\"status\":\"done\",\"project_id\":\"2b90b9fd-7f0b-4c3d-8a00-4ba32bd6d933\",\"created_at\":\"2026-12-25 03:23:20.483213+00\",\"updated_at\":\"2026-12-25 03:23:59.571436+00\"},{\"task_id\":\"b7a1e17d-a039-455e-ac18-e1a9e80c185f\",\"work_id\":null,\"topic\":\"generic\",\"prompt\":\"我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活\",\"status\":\"done\",\"project_id\":\"6f1a8b89-d24a-49e5-b5a8-c5b98219a44d\",\"created_at\":\"2026-12-25 03:21:34.101183+00\",\"updated_at\":\"2026-12-25 03:22:02.037841+00\"},{\"task_id\":\"c43a9519-4f0f-45f3-ba53-9efa757a5598\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"请仅依据本项目已保存的材料，说明金泽古桥与水网的关系，并标明哪些可证实、哪些仍待查证。\",\"status\":\"hold\",\"project_id\":\"b62fa88e-50ba-4fb2-adb0-e72ef6173fe4\",\"created_at\":\"2026-12-23 04:12:30.189315+00\",\"updated_at\":\"2026-12-23 04:12:47.440874+00\"},{\"task_id\":\"0b287f41-7d06-4702-9b52-4e896ad88ce6\",\"work_id\":null,\"topic\":\"generic\",\"prompt\":\"请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。\",\"status\":\"done\",\"project_id\":\"ca12b00c-34df-4b15-a650-7876d3af69fe\",\"created_at\":\"2026-12-22 07:09:34.389172+00\",\"updated_at\":\"2026-12-23 12:05:04.187729+00\"},{\"task_id\":\"ce2648dc-7a54-4dd6-973d-467e64b079a3\",\"work_id\":null,\"topic\":\"generic\",\"prompt\":\"请讲一讲金泽古镇的桥梁与水网，并注明哪些有材料可证、哪些仍待查证。\",\"status\":\"done\",\"project_id\":\"9a8ab23e-8ab5-4586-853c-d1d6c6226cdc\",\"created_at\":\"2026-12-22 06:41:22.000788+00\",\"updated_at\":\"2026-12-22 06:41:51.626305+00\"},{\"task_id\":\"3a6d3d6c-bac5-46f8-ab40-fdf68009d963\",\"work_id\":null,\"topic\":\"generic\",\"prompt\":\"请根据可核验材料，讲一讲金泽古镇的水网与古桥，并说明哪些仍待查证。\",\"status\":\"done\",\"project_id\":\"201e4b61-4fee-4f23-9624-3fb078967ab7\",\"created_at\":\"2026-12-22 06:28:04.40869+00\",\"updated_at\":\"2026-12-22 06:28:52.609533+00\"},{\"task_id\":\"6dcc223c-88a9-4d8d-9ebd-48bd6b91217f\",\"work_id\":null,\"topic\":\"generic\",\"prompt\":\"请根据本项目已保存的真实材料，讲一讲金泽古镇的古桥与市镇水网：哪些有材料能证实，哪些只能作为待查证的方向？\",\"status\":\"done\",\"project_id\":\"b62fa88e-50ba-4fb2-adb0-e72ef6173fe4\",\"created_at\":\"2026-12-21 14:05:16.830498+00\",\"updated_at\":\"2026-12-21 14:05:34.64463+00\"},{\"task_id\":\"2437fbb0-fa3e-4c75-8f2f-95c167027411\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽的万安桥是什么来历？\",\"status\":\"done\",\"project_id\":\"bf4b8096-3ba8-4f44-a972-ed366081001a\",\"created_at\":\"2026-12-21 11:00:12.845942+00\",\"updated_at\":\"2026-12-21 11:00:41.209991+00\"},{\"task_id\":\"e25243c2-3d26-4e96-9035-1aabfaea8e5e\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水网与古桥（如万安桥、普济桥）之间的关系，需要可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"bf4b8096-3ba8-4f44-a972-ed366081001a\",\"created_at\":\"2026-12-21 10:58:57.188925+00\",\"updated_at\":\"2026-12-21 10:59:10.599842+00\"},{\"task_id\":\"54fac059-b672-456e-aa68-cb7750b54caf\",\"work_id\":null,\"topic\":\"generic\",\"prompt\":\"寺和桥真的有关系吗？\",\"status\":\"done\",\"project_id\":\"bfbb034d-e5bc-4df3-aa2f-4927f22527a4\",\"created_at\":\"2026-12-09 20:46:53.971786+00\",\"updated_at\":\"2026-12-09 20:47:05.109505+00\"},{\"task_id\":\"4f3d9849-0ec7-455a-ac2e-bb323d3d2626\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"b62fa88e-50ba-4fb2-adb0-e72ef6173fe4\",\"created_at\":\"2026-12-09 13:51:40.733978+00\",\"updated_at\":\"2026-12-09 20:02:51.276327+00\"},{\"task_id\":\"d04a1e8f-16e2-41a2-a03b-0f47b9ef3096\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"10007de4-ba96-46d6-9f67-beb603399ea1\",\"created_at\":\"2026-12-09 13:27:27.413119+00\",\"updated_at\":\"2026-12-09 13:34:57.832924+00\"},{\"task_id\":\"2be35b7e-0bdf-4b07-8611-1c3d6b54889d\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"a09e2686-83ba-4a51-9ff1-d4d906bc0be5\",\"created_at\":\"2026-12-09 13:26:32.19082+00\",\"updated_at\":\"2026-12-09 13:26:49.513132+00\"},{\"task_id\":\"091cdc43-0370-4d74-b0a6-fe433e6aa390\",\"work_id\":null,\"topic\":\"generic\",\"prompt\":\"金泽镇的地名沿革与聚落记载：查阅上海地名志与古籍全文中的相关条目，给出可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"a09e2686-83ba-4a51-9ff1-d4d906bc0be5\",\"created_at\":\"2026-12-09 13:25:13.547051+00\",\"updated_at\":\"2026-12-09 13:25:30.944123+00\"},{\"task_id\":\"e0175b47-fedf-40f2-ac67-6dfb17cb8beb\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"a09e2686-83ba-4a51-9ff1-d4d906bc0be5\",\"created_at\":\"2026-12-09 09:37:29.361991+00\",\"updated_at\":\"2026-12-09 13:12:00.739287+00\"},{\"task_id\":\"d1c4ba67-1569-4708-a2c4-5c9b1c633070\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"3b96938a-3f01-44f8-940a-60797fef9cf4\",\"created_at\":\"2026-12-09 06:47:19.076132+00\",\"updated_at\":\"2026-12-09 06:48:06.064324+00\"},{\"task_id\":\"031145fd-cac5-4761-a0c5-6055358e6ee5\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"71afae0f-3c30-4724-8d1e-4659299f3adb\",\"created_at\":\"2026-12-09 04:36:08.991935+00\",\"updated_at\":\"2026-12-09 04:37:12.377362+00\"},{\"task_id\":\"162d2d41-92a1-4a12-864a-09b9854e9b79\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"447f98d4-2df5-422f-b28b-d6ae5f780846\",\"created_at\":\"2026-12-09 04:28:41.92008+00\",\"updated_at\":\"2026-12-09 04:29:15.554557+00\"},{\"task_id\":\"dc71b539-c0d1-4923-b464-2ec2b9b0ef09\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"hold\",\"project_id\":\"e050bf5c-595b-4317-978d-481006ad2543\",\"created_at\":\"2026-12-09 04:04:30.763804+00\",\"updated_at\":\"2026-12-09 04:04:41.970835+00\"},{\"task_id\":\"692de8e5-80f5-4243-86ad-72bba8154ad4\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"hold\",\"project_id\":\"b2d11fd1-a613-474b-bcdf-c2b7cb63efd6\",\"created_at\":\"2026-12-09 03:51:30.892181+00\",\"updated_at\":\"2026-12-22 15:57:27.391289+00\"},{\"task_id\":\"3e4a3b37-e52e-4aef-8d5b-2d70672f1a36\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"f1748c26-db29-4b14-8e0c-500305b305c1\",\"created_at\":\"2026-12-09 03:50:30.653531+00\",\"updated_at\":\"2026-12-22 15:59:53.713332+00\"},{\"task_id\":\"aae7d89c-5988-4a57-aaab-6d997c131e0f\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"done\",\"project_id\":\"858b92f1-ccb9-4339-9ef8-830e22bd6b2b\",\"created_at\":\"2026-12-09 03:31:14.659301+00\",\"updated_at\":\"2026-12-22 15:57:17.851649+00\"},{\"task_id\":\"264f3b0f-a060-4b3e-b758-cfb232674ba0\",\"work_id\":null,\"topic\":\"jinze\",\"prompt\":\"金泽古镇水系与市镇形态的关系，需要可核验的来源线索。\",\"status\":\"hold\",\"project_id\":\"6a0d20bd-d649-4b25-b62a-447ed4cb672b\",\"created_at\":\"2026-12-09 03:26:29.84954+00\",\"updated_at\":\"2026-12-09 03:26:33.549186+00\"}]}"
+    },
+    {
+      "at": "2026-12-25T03:28:04.599Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/b7a1e17d-a039-455e-ac18-e1a9e80c185f/status",
+      "status": 200,
+      "body": "{\"ok\":true,\"task\":{\"task_id\":\"b7a1e17d-a039-455e-ac18-e1a9e80c185f\",\"topic\":\"generic\",\"prompt\":\"我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活\",\"status\":\"done\",\"checkpoint\":{\"topic\":\"generic\",\"prompt\":\"我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活\",\"studio\":{\"state\":\"U0_CONFIRMED\",\"schema\":\"mohen.studio-workflow-request.v1\",\"project_id\":\"6f1a8b89-d24a-49e5-b5a8-c5b98219a44d\",\"request_id\":\"b7a1e17d-a039-455e-ac18-e1a9e80c185f\",\"u0_receipt\":{\"schema\":\"mohen.studio-u0-confirmation.v1\",\"task_id\":\"b7a1e17d-a039-455e-ac18-e1a9e80c185f\",\"project_id\":\"6f1a8b89-d24a-49e5-b5a8-c5b98219a44d\",\"receipt_id\":\"e9d0246a-4887-506c-871f-c348f7c3d520\",\"request_id\":\"b7a1e17d-a039-455e-ac18-e1a9e80c185f\",\"brief_schema\":\"mohen.studio-research-brief.v2\",\"confirmed_at\":\"2026-12-25T03:21:37.407Z\",\"request_hash\":\"95cb7ee423cb01559dfc32361f0bf2642fd84f2c5dc56420e62efa0b3063acfe\",\"actor_user_id\":\"2029d87a-8222-468e-94a2-dced6d5ed81d\",\"owner_user_id\":\"2029d87a-8222-468e-94a2-dced6d5ed81d\",\"brief_asset_id\":\"2c822327-c079-5eee-814f-31aed7c7baa3\",\"idempotency_key\":\"b7a1e17d-a039-455e-ac18-e1a9e80c185f\",\"brief_asset_revision_id\":\"a61bdec7-6148-4d99-9b78-c49b9a2d0635\",\"brief_asset_revision_no\":1},\"brief_schema\":\"mohen.studio-research-brief.v2\",\"request_hash\":\"95cb7ee423cb01559dfc32361f0bf2642fd84f2c5dc56420e62efa0b3063acfe\",\"brief_asset_id\":\"2c822327-c079-5eee-814f-31aed7c7baa3\",\"brief_question\":\"我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活\",\"brief_snapshot\":{\"topic\":{\"state\":\"user_specified\",\"value\":\"generic\"},\"fields\":{\"objects\":{\"state\":\"not_specified\",\"value\":null},\"audience\":{\"state\":\"not_specified\",\"value\":null},\"output_form\":{\"state\":\"not_specified\",\"value\":null},\"spatial_scope\":{\"state\":\"not_specified\",\"value\":null},\"temporal_scope\":{\"state\":\"not_specified\",\"value\":null},\"expression_goal\":{\"state\":\"not_specified\",\"value\":null},\"acceptance_criteria\":{\"state\":\"not_specified\",\"value\":null},\"comparison_dimensions\":{\"state\":\"not_specified\",\"value\":null}},\"schema\":\"mohen.studio-research-brief.v2\",\"question\":{\"state\":\"user_specified\",\"value\":\"我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活\"},\"constraints\":{\"time_limit\":{\"value\":null,\"source\":\"system_default\"},\"budget_ceiling\":{\"value\":null,\"source\":\"system_default\"},\"research_scope\":{\"value\":null,\"source\":\"system_default\"},\"external_processing\":{\"value\":\"allowed\",\"source\":\"system_default\"}},\"missing_fields\":[\"objects\",\"temporal_scope\",\"spatial_scope\",\"comparison_dimensions\",\"output_form\",\"audience\",\"expression_goal\",\"acceptance_criteria\"],\"missing_constraints\":[\"constraints.budget_ceiling\",\"constraints.time_limit\",\"constraints.research_scope\",\"constraints.external_processing\"]},\"brief_asset_ref\":{\"asset_id\":\"2c822327-c079-5eee-814f-31aed7c7baa3\",\"revision_id\":\"a61bdec7-6148-4d99-9b78-c49b9a2d0635\",\"revision_no\":1},\"effective_constraints\":{\"budget_ceiling\":16,\"external_processing\":\"allowed\"}},\"ceiling\":16,\"decision\":null,\"degraded\":false,\"reserved\":0,\"budgetSpent\":4,\"gapProjection\":{\"gaps\":[{\"kind\":\"SOURCE_GAP\",\"gap_id\":\"rg_16b3e76566463b09\",\"status\":\"OPEN\",\"blocking\":false,\"opened_at\":\"2026-12-25T03:22:01.706Z\",\"statement\":\"当前Project的Owner/Project授权正式知识检索已完整、未截断且没有合格来源；仅确认项目范围缺口，可以启动受控D00来源发现，不代表跨Project共享库已完整检索。\",\"next_action\":\"DISCOVER_D00_SOURCE_CANDIDATES\",\"affected_refs\":[],\"close_evidence\":[],\"responsibility\":\"source_discovery\",\"missing_condition\":\"知识路由未达到可复用状态（PROJECT_SOURCE_GAP_CONFIRMED：NO_ELIGIBLE_ASSET_IN_COMPLETE_PROJECT_SCOPED_FORMAL_SCAN）\"},{\"kind\":\"DECISION_GAP\",\"gap_id\":\"rg_f905cc9c520aeee2\",\"status\":\"OPEN\",\"blocking\":false,\"opened_at\":\"2026-12-25T03:22:01.706Z\",\"statement\":\"这是研究委托而非具体问句：需要先收敛到一个可回答的研究问题\",\"next_action\":\"ADDRESS_WITH_QUALIFIED_EVIDENCE\",\"affected_refs\":[],\"close_evidence\":[],\"responsibility\":\"research\",\"missing_condition\":\"这是研究委托而非具体问句：需要先收敛到一个可回答的研究问题\"},{\"kind\":\"DECISION_GAP\",\"gap_id\":\"rg_82523d0556fe96f5\",\"status\":\"OPEN\",\"blocking\":false,\"opened_at\":\"2026-12-25T03:22:01.706Z\",\"statement\":\"库内已审核材料还不能直接回答这个问题；下面 5 条是待核验的外部线索，不是答案\",\"next_action\":\"ADDRESS_WITH_QUALIFIED_EVIDENCE\",\"affected_refs\":[],\"close_evidence\":[],\"responsibility\":\"research\",\"missing_condition\":\"库内已审核材料还不能直接回答这个问题；下面 5 条是待核验的外部线索，不是答案\"},{\"kind\":\"DECISION_GAP\",\"gap_id\":\"rg_9199beb6fdafd1eb\",\"status\":\"OPEN\",\"blocking\":false,\"opened_at\":\"2026-12-25T03:22:01.706Z\",\"statement\":\"已审核材料里没有能回答这个问题的条目\",\"next_action\":\"ADDRESS_WITH_QUALIFIED_EVIDENCE\",\"affected_refs\":[],\"close_evidence\":[],\"responsibility\":\"research\",\"missing_condition\":\"已审核材料里没有能回答这个问题的条目\"}],\"schema\":\"mohen.studio-research-gaps.v1\",\"history\":[{\"at\":\"2026-12-25T03:22:01.706Z\",\"actor\":\"research_d04\",\"basis\":\"OBSERVED_IN_CURRENT_RESEARCH_RESULT\",\"event\":\"opened\",\"gap_id\":\"rg_16b3e76566463b09\",\"affected_refs\":[]},{\"at\":\"2026-12-25T03:22:01.706Z\",\"actor\":\"research_d04\",\"basis\":\"OBSERVED_IN_CURRENT_RESEARCH_RESULT\",\"event\":\"opened\",\"gap_id\":\"rg_f905cc9c520aeee2\",\"affected_refs\":[]},{\"at\":\"2026-12-25T03:22:01.706Z\",\"actor\":\"research_d04\",\"basis\":\"OBSERVED_IN_CURRENT_RESEARCH_RESULT\",\"event\":\"opened\",\"gap_id\":\"rg_82523d0556fe96f5\",\"affected_refs\":[]},{\"at\":\"2026-12-25T03:22:01.706Z\",\"actor\":\"research_d04\",\"basis\":\"OBSERVED_IN_CURRENT_RESEARCH_RESULT\",\"event\":\"opened\",\"gap_id\":\"rg_9199beb6fdafd1eb\",\"affected_refs\":[]}]},\"researchLeads\":[],\"knowledgeRoute\":{\"reason\":\"NO_ELIGIBLE_ASSET_IN_COMPLETE_PROJECT_SCOPED_FORMAL_SCAN\",\"schema\":\"mohen.studio-knowledge-routing.v1\",\"coverage\":{\"project_l0\":0,\"l5_coverage\":\"COMPLETE\",\"qualified_l5\":0,\"project_l2_links\":0,\"project_l1_read_units\":0,\"shared_l0_l4_coverage\":\"NOT_VERIFIED\",\"blocked_asset_candidates\":0,\"project_asset_candidates\":0,\"current_formal_l0_l4_refs\":0,\"project_formal_l0_l4_coverage\":\"VERIFIED_COMPLETE\"},\"disposition\":\"PROJECT_SOURCE_GAP_CONFIRMED\",\"gate_signed\":false,\"next_action\":\"DISCOVER_D00_SOURCE_CANDIDATES\",\"may_reuse_l5\":false,\"may_reuse_formal\":false,\"production_started\":false,\"should_discover_sources\":true,\"external_processing_allowed\":false,\"may_use_project_candidates_as_facts\":false},\"partial_result\":null,\"materialRead\":{\"state\":\"HOLD\",\"reason\":\"MATERIAL_REVOKED_OR_CHANGED\"}},\"created_at\":\"2026-12-25 03:21:34.101183+00\",\"updated_at\":\"2026-12-25 03:22:02.037841+00\"},\"receipts\":[{\"receipt_id\":\"6e256e2f-0ea9-4929-9a65-175eb3acf557\",\"kind\":\"checkpoint\",\"stage\":\"U0\",\"tool_id\":null,\"cost\":\"0\",\"output_locator\":null,\"status\":\"settled\",\"created_at\":\"2026-12-25 03:21:37.514286+00\"},{\"receipt_id\":\"80b1475c-86a5-4028-86d8-c778a2fc760a\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"retrieve-local\",\"cost\":\"0\",\"output_locator\":null,\"status\":\"reserved\",\"created_at\":\"2026-12-25 03:21:38.41477+00\"},{\"receipt_id\":\"a0eeb177-6b40-4621-8c05-6dda9d84cad1\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"retrieve-local\",\"cost\":\"0\",\"output_locator\":null,\"status\":\"settled\",\"created_at\":\"2026-12-25 03:21:42.754563+00\"},{\"receipt_id\":\"07bfdc77-b622-4815-bad1-bcebe0a27672\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"llm-understand\",\"cost\":\"1\",\"output_locator\":null,\"status\":\"reserved\",\"created_at\":\"2026-12-25 03:21:42.985408+00\"},{\"receipt_id\":\"ebdf02b8-de5e-4e78-8749-90290f567389\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"llm-understand\",\"cost\":\"1\",\"output_locator\":null,\"status\":\"settled\",\"created_at\":\"2026-12-25 03:21:43.852278+00\"},{\"receipt_id\":\"2909811d-07f3-4fa6-8146-d7b14adb3aee\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"retrieve-local\",\"cost\":\"0\",\"output_locator\":null,\"status\":\"reserved\",\"created_at\":\"2026-12-25 03:21:44.692127+00\"},{\"receipt_id\":\"8137b34d-91b9-4096-b48f-fdf59a2e1b63\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"retrieve-local\",\"cost\":\"0\",\"output_locator\":null,\"status\":\"settled\",\"created_at\":\"2026-12-25 03:21:46.659324+00\"},{\"receipt_id\":\"9975a711-a8d7-4931-a6eb-fdf5764245e1\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"llm-extract-entities\",\"cost\":\"1\",\"output_locator\":null,\"status\":\"reserved\",\"created_at\":\"2026-12-25 03:21:46.890003+00\"},{\"receipt_id\":\"1b019314-9e87-4c6f-816e-390d33bf6b84\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"llm-extract-entities\",\"cost\":\"1\",\"output_locator\":null,\"status\":\"settled\",\"created_at\":\"2026-12-25 03:21:47.834659+00\"},{\"receipt_id\":\"e544deb8-33b9-4dc1-bce6-49a9956a2fa1\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"retrieve-external\",\"cost\":\"1\",\"output_locator\":null,\"status\":\"reserved\",\"created_at\":\"2026-12-25 03:21:48.064722+00\"},{\"receipt_id\":\"5a1ed3df-20de-43e1-aa58-2c9339972687\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"retrieve-external\",\"cost\":\"1\",\"output_locator\":null,\"status\":\"settled\",\"created_at\":\"2026-12-25 03:22:00.396676+00\"},{\"receipt_id\":\"92cbd873-291a-42a9-b913-2119b85282f1\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"llm-polish\",\"cost\":\"1\",\"output_locator\":null,\"status\":\"reserved\",\"created_at\":\"2026-12-25 03:22:00.622309+00\"},{\"receipt_id\":\"216195ef-c42b-41cb-9477-55a54e8c7e76\",\"kind\":\"tool\",\"stage\":\"tool\",\"tool_id\":\"llm-polish\",\"cost\":\"1\",\"output_locator\":null,\"status\":\"settled\",\"created_at\":\"2026-12-25 03:22:01.366734+00\"},{\"receipt_id\":\"9804eb0d-f9de-4db4-9e30-41773254fcae\",\"kind\":\"checkpoint\",\"stage\":\"D04\",\"tool_id\":null,\"cost\":\"0\",\"output_locator\":null,\"status\":\"settled\",\"created_at\":\"2026-12-25 03:22:02.273379+00\"}],\"next_allowed_actions\":[\"return_anchor\"],\"user_state\":null}"
+    },
+    {
+      "at": "2026-12-25T03:28:08.317Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/b7a1e17d-a039-455e-ac18-e1a9e80c185f/production",
+      "status": 200,
+      "body": "{\"ok\":true,\"production\":null,\"reason\":\"no_production\",\"d00_authorization\":null}"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "at": "2026-12-25T03:27:48.876Z",
+      "text": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "at": "2026-12-25T03:27:48.877Z",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-archive-duplicate",
+      "path": "d:\\work Buddy\\2026-08-23-23-12-38\\mohen-agent-2.0\\.playwright-cli\\a16-stage1-v-01-archive-duplicate.png"
+    },
+    {
+      "name": "02-second-project-settled",
+      "path": "d:\\work Buddy\\2026-08-23-23-12-38\\mohen-agent-2.0\\.playwright-cli\\a16-stage1-v-02-second-project-settled.png"
+    },
+    {
+      "name": "03-asset-drawer",
+      "path": "d:\\work Buddy\\2026-08-23-23-12-38\\mohen-agent-2.0\\.playwright-cli\\a16-stage1-v-03-asset-drawer.png"
+    }
+  ],
+  "finishedAt": "2026-12-25T03:28:12.750Z"
+}
