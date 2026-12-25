@@ -170,6 +170,30 @@
       "blob_sha": "ef5e47d783696faaf66bb2e6a259004886f882d9",
       "lines": "33-60",
       "fact": "Formal intake Y06 derives selected/deferred/excluded from Y03 verdict and explicitly leaves relevance unknown if not assessed; it is separate from the discovery module's lexical rank label."
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/source-acquisition/route.ts",
+      "blob_sha": "90e94d2fd76f710405320df3777cde20e2d91e6c",
+      "lines": "25-43, 58-61, 82-85",
+      "fact": "The route dispatches shanghai-library to the SHL adapter and every other provider to the Commons adapter; it has no explicit supported-provider allowlist or LOC/Wikisource adapter."
+    },
+    {
+      "path": "apps/web/lib/studio-commons-acquisition.ts",
+      "blob_sha": "755b7a2df885d80b387729ebef80d25ed15d1105",
+      "lines": "9-16, 115-124, 127-157, 184-201",
+      "fact": "The Commons adapter accepts only provider wikimedia-commons and otherwise throws COMMONS_LOCATOR_UNSUPPORTED; successful acquisition writes source.sources/source_versions/raw_items and a task checkpoint receipt."
+    },
+    {
+      "path": "apps/web/lib/studio-shl-acquisition.ts",
+      "blob_sha": "732acbc38599a82a6f5c72973cf1888d55d15863",
+      "lines": "17-24, 183-203",
+      "fact": "The SHL adapter is specifically bound to shanghai-library's gazetteer endpoint and records its own private original and source/source_version/raw_item records; it is not a generic LOC or Wikisource adapter."
+    },
+    {
+      "path": "packages/data-access/src/source-discovery-repository.mjs",
+      "blob_sha": "6da5e5414b278e865c9e00f5ce954071eb877705",
+      "lines": "74-82, 278-286, 348-356, 379-387",
+      "fact": "The formal D00 repository exposes distinct Y01 source-need, Y02 catalog-entry, Y03 candidate-verification and Y06 priority-assessment write paths; the project-scoped production counts below show none were recorded for either A16 task."
     }
   ],
   "conclusions": {
@@ -178,14 +202,76 @@
       "Wikisource title matching accepts any query-term substring, so a generic place-name mention in a company/litigation title is sufficient to bypass body-only filtering.",
       "Wikimedia Commons is called during discovery despite the provider registry's explicit retrieval-only restriction.",
       "All converted leads are assigned score=0.4 and matchScore=0, so the persisted result does not express differentiated relevance.",
-      "The unit tests do not cover the observed false-positive classes."
+      "The unit tests do not cover the observed false-positive classes.",
+      "Studio source-acquisition dispatch supports only shanghai-library and wikimedia-commons; LOC and zh-wikisource candidates are selectable but route to the Commons adapter and are rejected there as COMMONS_LOCATOR_UNSUPPORTED.",
+      "The visible source candidate list is not constrained to providers supported by the source-acquisition route; the selected LOC candidate therefore has no working acquisition adapter.",
+      "For both A16 projects, project-scoped D00 source_needs/resource_catalog/acquisition_attempts/candidate_verifications/priority_assessments and source.sources/source_versions/raw_items all remain zero; no successful source acquisition or formal D00 intake is recorded."
     ],
-    "separate_handoff_gap_for_follow_up": "The user-visible candidate selection currently persists a selection marker only; formal D00 intake and acquisition remain separate and are not evidenced as having started.",
+    "separate_handoff_gap_for_follow_up": "The candidate selection endpoint persists sourceAcquisitionSelection only. A separate source-acquisition endpoint exists, but it only supports Shanghai Library and Commons, routes every non-SHL provider to Commons, and has no LOC/Wikisource adapter. The two A16 tasks have no project-scoped formal D00 or registered source rows. The end-to-end user-facing handoff and its design contract remain subject to further review.",
     "design_question_not_yet_finalized": "Whether the exact semantic relevance dimensions, negative filters, minimum thresholds and user-facing explanation are sufficiently specified in the normative D00/Y06 design needs a complete design-to-code comparison before assigning any D-class root cause.",
     "limits": [
       "This is a read-only cloud audit; no browser was used.",
       "No product code, database, Storage, permissions, RLS or deployment was changed.",
       "RESEARCH_LEAD is not a qualified source or historical fact."
     ]
+  },
+  "production_d00_database_snapshot": {
+    "operation": "SELECT only",
+    "project_ids": [
+      "6f1a8b89-d24a-49e5-b5a8-c5b98219a44d",
+      "2b90b9fd-7f0b-4c3d-8a00-4ba32bd6d933"
+    ],
+    "formal_d00_tables": {
+      "source.source_needs": {
+        "total_rows": 23,
+        "target_project_rows": 0
+      },
+      "source.resource_catalog": {
+        "total_rows": 29,
+        "target_project_rows": 0
+      },
+      "source.acquisition_attempts": {
+        "total_rows": 33,
+        "target_project_rows": 0
+      },
+      "source.candidate_verifications": {
+        "total_rows": 20,
+        "target_project_rows": 0
+      },
+      "source.priority_assessments": {
+        "total_rows": 20,
+        "target_project_rows": 0
+      }
+    },
+    "registered_source_tables": {
+      "source.sources": {
+        "total_rows": 58,
+        "target_project_rows": 0
+      },
+      "source.source_versions": {
+        "total_rows": 135,
+        "target_project_rows": 0
+      },
+      "source.raw_items": {
+        "total_rows": 195,
+        "target_project_rows": 0
+      }
+    },
+    "target_task_receipts": {
+      "public.study_asset_receipts": 28,
+      "public.research_events_matching_D00": 0,
+      "receipt_tool_ids": [
+        "llm-extract-entities",
+        "llm-polish",
+        "llm-understand",
+        "retrieve-external",
+        "retrieve-local"
+      ],
+      "checkpoint_stages": [
+        "U0",
+        "D04"
+      ]
+    },
+    "interpretation": "No successful source acquisition or formal D00 registration is recorded for either project. The 28 task receipts are U0/D04 checkpoints and LLM/retrieval tool reservations/settlements, not D00 source acquisition receipts. Global formal D00 tables contain rows from other projects, so the absence is scoped to the two A16 projects."
   }
 }
