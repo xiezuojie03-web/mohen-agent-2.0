@@ -40,10 +40,10 @@
     "overlap_with_54": 0,
     "total_unique_capability_rows_with_current_v173_relationship_decisions": 306,
     "remaining_capability_rows_for_step4": 2,
-    "extra_direct_edges": 276,
-    "extra_context_or_dependency_edges": 365,
-    "total_direct_or_cross_cutting_direct_edges": 358,
-    "total_context_or_dependency_edges": 392,
+    "extra_direct_edges": 308,
+    "extra_context_or_dependency_edges": 345,
+    "total_direct_or_cross_cutting_direct_edges": 390,
+    "total_context_or_dependency_edges": 372,
     "historical_mapping_ref_capabilities": 69,
     "historical_mapping_ref_capabilities_retraced": 69,
     "historical_unchanged_ref_rows_retraced": 15
@@ -6577,11 +6577,10 @@
       "capability_id": "HOM-001",
       "name": "产品价值表达",
       "direct_edges": [
-        "H-01"
-      ],
-      "context_edges": [
+        "H-01",
         "G-02"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "H-01 owns HOME discovery-stage presentation; G-02 supplies legal six-view content/read model. Product value is not an independent data feed."
     },
@@ -6589,11 +6588,10 @@
       "capability_id": "HOM-002",
       "name": "策展式知识世界入口",
       "direct_edges": [
-        "H-01"
-      ],
-      "context_edges": [
+        "H-01",
         "G-02"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "H-01 owns curated HOME discovery entry; G-02 supplies six-view legal read model and topic data."
     },
@@ -6601,11 +6599,10 @@
       "capability_id": "HOM-003",
       "name": "多主题内容发现",
       "direct_edges": [
-        "H-01"
-      ],
-      "context_edges": [
+        "H-01",
         "G-02"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "H-01 owns six-view curated feed and theme discovery; G-02 owns the six-topic legal read model. Live Feed remains empty."
     },
@@ -6613,11 +6610,10 @@
       "capability_id": "HOM-004",
       "name": "主题/作品卡片浏览",
       "direct_edges": [
-        "H-01"
-      ],
-      "context_edges": [
+        "H-01",
         "G-02"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "H-01 owns theme/work card presentation; G-02 owns TypedRef/Revision/source/evidence/rights projection. Live cards remain incomplete."
     },
@@ -6625,11 +6621,11 @@
       "capability_id": "HOM-005",
       "name": "多视图浏览",
       "direct_edges": [
-        "H-02"
+        "H-02",
+        "G-02"
       ],
       "context_edges": [
-        "H-01",
-        "G-02"
+        "H-01"
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "H-02 owns roaming/view controls; H-01 supplies discovery context and G-02 the read model. Current six topic filters are not map/time/relationship views; capability design gap remains."
@@ -6638,11 +6634,11 @@
       "capability_id": "HOM-006",
       "name": "多尺度内容组织",
       "direct_edges": [
-        "H-01"
+        "H-01",
+        "G-02"
       ],
       "context_edges": [
-        "H-02",
-        "G-02"
+        "H-02"
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "H-01 owns discovery organization; H-02 navigation/focus and G-02 read model are dependencies. Macro-theme→place→object→event semantic hierarchy remains a design gap."
@@ -6651,11 +6647,10 @@
       "capability_id": "HOM-007",
       "name": "推荐内容发现",
       "direct_edges": [
-        "H-01"
-      ],
-      "context_edges": [
+        "H-01",
         "G-02"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "H-01 owns HOME feed/discovery presentation and G-02 legal content read model; semantic/personalized recommendation algorithm remains DEFER under D-02 and is not implied by this edge."
     },
@@ -6663,11 +6658,10 @@
       "capability_id": "HOM-009",
       "name": "当下生活切入",
       "direct_edges": [
-        "H-01"
-      ],
-      "context_edges": [
+        "H-01",
         "G-02"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "H-01 owns HOME discovery/present-life entry; G-02 supplies legal topic/experience read model. Present_connections Live evidence remains partial."
     },
@@ -6675,7 +6669,8 @@
       "capability_id": "HOM-010",
       "name": "公开作品发现",
       "direct_edges": [
-        "H-01"
+        "H-01",
+        "G-02"
       ],
       "context_edges": [
         "W-01"
@@ -6980,11 +6975,10 @@
       "capability_id": "EXP-020",
       "name": "探索轨迹",
       "direct_edges": [
-        "X-02"
-      ],
-      "context_edges": [
+        "X-02",
         "X-03"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "X-02 directly owns Trail/Transition/Branch/Checkpoint; X-03 is the Owner-only/Operator Grant security boundary for private EXP sessions."
     },
@@ -6992,11 +6986,10 @@
       "capability_id": "EXP-021",
       "name": "返回起点与上一步",
       "direct_edges": [
-        "X-02"
-      ],
-      "context_edges": [
+        "X-02",
         "X-03"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "X-02 owns root object, previous/next and branch-head semantics; X-03 supplies private session ownership/Operator Grant boundary."
     },
@@ -7004,11 +6997,10 @@
       "capability_id": "EXP-022",
       "name": "分支探索",
       "direct_edges": [
-        "X-02"
-      ],
-      "context_edges": [
+        "X-02",
         "X-03"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "X-02 owns Branch/fork point/independent head/recovery; X-03 supplies private session ownership/Operator Grant boundary."
     },
@@ -7016,7 +7008,8 @@
       "capability_id": "EXP-023",
       "name": "发现记录",
       "direct_edges": [
-        "X-02"
+        "X-02",
+        "X-03"
       ],
       "context_edges": [
         "S-03",
@@ -7029,11 +7022,10 @@
       "capability_id": "EXP-024",
       "name": "以对象继续探索",
       "direct_edges": [
-        "X-02"
-      ],
-      "context_edges": [
+        "X-02",
         "X-03"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "X-02 owns object-driven Candidate/Focus/Trail continuation; X-03 supplies Owner-only/Operator Grant boundary. Capability-level clause remains unverified."
     },
@@ -7041,11 +7033,11 @@
       "capability_id": "EXP-025",
       "name": "EXP与Studio交接",
       "direct_edges": [
-        "C-06"
+        "C-06",
+        "X-03"
       ],
       "context_edges": [
-        "S-01",
-        "X-03"
+        "S-01"
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "C-06 owns cross-workface unique Host integration; S-01 is the Studio five-stage target and X-03 is EXP session permission context. Directional EXP→Studio object/intent/Receipt contract remains to be verified."
@@ -7054,11 +7046,10 @@
       "capability_id": "EXP-026",
       "name": "EXP与WATCH交接",
       "direct_edges": [
-        "C-03"
-      ],
-      "context_edges": [
+        "C-03",
         "X-03"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "C-03 directly owns EXP↔WATCH handoff with exact WorkRevision/ReturnAnchor; X-03 supplies private EXP session permission boundary."
     },
@@ -7555,11 +7546,11 @@
       "capability_id": "PER-009",
       "name": "恢复EXP体验",
       "direct_edges": [
-        "P-03"
+        "P-03",
+        "X-03"
       ],
       "context_edges": [
-        "X-02",
-        "X-03"
+        "X-02"
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "P-03 owns Personal Resume/RecoveryAttempt; X-02 owns source EXP Checkpoint/Trail and X-03 private EXP session/permission boundary."
@@ -7806,7 +7797,8 @@
       "capability_id": "STD-I01",
       "name": "当前认识总览",
       "direct_edges": [
-        "S-03"
+        "S-03",
+        "M5-03"
       ],
       "context_edges": [
         "M5-01",
@@ -7819,7 +7811,8 @@
       "capability_id": "STD-I02",
       "name": "历史事实与解释区分",
       "direct_edges": [
-        "S-03"
+        "S-03",
+        "M5-03"
       ],
       "context_edges": [
         "M5-01",
@@ -7832,7 +7825,8 @@
       "capability_id": "STD-I03",
       "name": "关系与变化梳理",
       "direct_edges": [
-        "S-03"
+        "S-03",
+        "M5-03"
       ],
       "context_edges": [
         "M5-01",
@@ -7845,7 +7839,8 @@
       "capability_id": "STD-I04",
       "name": "时空演变分析",
       "direct_edges": [
-        "S-03"
+        "S-03",
+        "M5-03"
       ],
       "context_edges": [
         "M5-01",
@@ -7858,7 +7853,8 @@
       "capability_id": "STD-I05",
       "name": "多种解释比较",
       "direct_edges": [
-        "S-03"
+        "S-03",
+        "M5-03"
       ],
       "context_edges": [
         "M5-01",
@@ -7871,7 +7867,8 @@
       "capability_id": "STD-I06",
       "name": "五母题认知线索",
       "direct_edges": [
-        "S-03"
+        "S-03",
+        "M5-03"
       ],
       "context_edges": [
         "M5-01"
@@ -7883,7 +7880,8 @@
       "capability_id": "STD-I07",
       "name": "当下生活联系",
       "direct_edges": [
-        "S-03"
+        "S-03",
+        "M5-03"
       ],
       "context_edges": [
         "M5-01",
@@ -7896,7 +7894,8 @@
       "capability_id": "STD-I08",
       "name": "未决问题与不确定性",
       "direct_edges": [
-        "S-03"
+        "S-03",
+        "M5-03"
       ],
       "context_edges": [
         "M5-01",
@@ -7909,7 +7908,8 @@
       "capability_id": "STD-I10",
       "name": "认识成果与证据回查",
       "direct_edges": [
-        "S-03"
+        "S-03",
+        "M5-03"
       ],
       "context_edges": [
         "M5-01",
@@ -7934,11 +7934,10 @@
       "capability_id": "STD-C03",
       "name": "H2导演判断",
       "direct_edges": [
-        "S-04"
-      ],
-      "context_edges": [
+        "S-04",
         "M5-03"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "S-04 owns DirectorPlan decisions and WorkRevision; M5-03 supplies H1/H2/H3 method/19 I-component contracts."
     },
@@ -7946,11 +7945,11 @@
       "capability_id": "STD-C05",
       "name": "视觉叙事舞台",
       "direct_edges": [
-        "S-04"
+        "S-04",
+        "M5-03"
       ],
       "context_edges": [
-        "G-04",
-        "M5-03"
+        "G-04"
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "S-04 owns the authored DirectorPlan/WorkRevision output; G-04 is Host presentation context and M5-03 is the professional method contract."
@@ -8056,11 +8055,10 @@
       "capability_id": "STD-C04",
       "name": "H3联合节拍",
       "direct_edges": [
-        "S-04"
-      ],
-      "context_edges": [
+        "S-04",
         "M5-03"
       ],
+      "context_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "S-04 owns DirectorPlan/WorkRevision collaboration; M5-03 owns H1/H2/H3 professional method contract."
     },
@@ -8406,7 +8404,8 @@
       "capability_id": "STD-I09",
       "name": "认识方向选择",
       "direct_edges": [
-        "S-03"
+        "S-03",
+        "M5-03"
       ],
       "context_edges": [
         "M5-02",
@@ -9084,11 +9083,11 @@
       "capability_id": "GAT-005",
       "name": "G4人文解释资格",
       "direct_edges": [
-        "M5-01"
+        "M5-01",
+        "M5-03"
       ],
       "context_edges": [
-        "M5-02",
-        "M5-03"
+        "M5-02"
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "M5-01 owns G4 qualification; M5-02 Agent reasoning and M5-03 H1/H2/H3 professional method are dependencies."
@@ -9176,12 +9175,12 @@
       "capability_id": "XWK-004",
       "name": "EXP→Studio",
       "direct_edges": [
-        "C-06"
+        "C-06",
+        "X-03"
       ],
       "context_edges": [
         "S-01",
-        "X-02",
-        "X-03"
+        "X-02"
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "C-06 is the cross-workface technical Host edge; S-01 is the Studio target, X-02 the EXP Focus/Trail source and X-03 the private session permission boundary. Directional object/intent/Receipt contract remains a design gap."
@@ -9280,7 +9279,7 @@
       "reason": "User data export is not PersonalDataGrant read authorization; no current Mapping directly owns ExportRequest/ExportJob lifecycle and delivery contract."
     }
   ],
-  "status": "306 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 237 additional current relationships found by current responsibility/stable-clause search. 2 capability rows remain for full 308×40 bidirectional reconstruction. Only EXP-007/008 remain unresolved among the current 308 capability rows; their direct mapping edges are not established.",
+  "status": "306/308 capability rows now have current V1.73 relationship decisions. The reverse-coverage audit has identified direct responsibility edges for all 40 Mapping IDs: G-02 is direct to HOME legal read-model capabilities; X-03 is direct to EXP private-session capabilities and their cross-face recovery; M5-03 is direct to the H1/H2/H3 and I-component capability slice. EXP-007/008 remain NOT_VERIFIED with no direct Mapping edge established. This is still not final matrix PASS; reverse coverage, edge duplicates/omissions/conflicts and 40-WP/production evidence cross-check remain.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
