@@ -1,0 +1,202 @@
+{
+  "schema": "mohen.a16.d00-production-runtime-correction.v1",
+  "audit_at": "2026-12-25T04:30:00Z",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "correction_to_prior_audit": {
+    "prior_section": "V1.26 §10.6.24",
+    "prior_conclusion": "Production D00 was not authorized / the current activation scope was local isolated only.",
+    "correction": "That conclusion overgeneralized the local-only activation.reason and missed the separate one-run dynamic production authorization path plus the formal 2026-12-23 production receipt. The two A16 target projects still have no D00 records, but production D00-D02 was successfully run once on a different project under a consumed, run-bound dynamic authorization.",
+    "retained_truth": "The production-registry activation.reason says local isolated activation and cannot alone be read as a blanket production grant. A separate per-run production authorization was issued and consumed for the 2026-12-23 run; it is not reusable or general authorization."
+  },
+  "formal_production_run": {
+    "evidence_path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+    "blob_sha": "f26d0ad4673eb2704212a6412592785500a5238f",
+    "recorded_at": "2026-12-23T10:59:00Z",
+    "main_head_at_run": "ac2fdef2344913ea4c0841a23ba110becc9785ad",
+    "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+    "root_task_id": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+    "run_id": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514",
+    "authorization": {
+      "status": "consumed",
+      "consumed_at": "2026-12-23T10:48:20.356998Z",
+      "valid_minutes": 120,
+      "authorized_conditions": {
+        "user_engineering_authorization": true,
+        "M0_environment_and_bindings_verified": true,
+        "isolation_and_contract_tests_pass": true,
+        "no_formal_hold_bypass": true
+      },
+      "hold_epoch": "d00-auth-20261121-b12",
+      "negative_without_renew": {
+        "status": 409,
+        "reason": "production_d00_execution_authorization_revoked"
+      },
+      "negative_retrigger_after_consumption": {
+        "status": 400,
+        "reason": "production_reservation_reconciliation_required",
+        "duplicate_run_created": false
+      }
+    },
+    "stages": {
+      "D00_G0": "PASS",
+      "D01_G1": "PASS",
+      "D02_G2": "PASS"
+    },
+    "not_claimed": [
+      "D03",
+      "D04",
+      "D05",
+      "G3",
+      "G4",
+      "G5"
+    ],
+    "limits": "This is one specific authorized production run; it does not authorize a new run or prove the full D00-D05 chain."
+  },
+  "current_production_readiness": {
+    "authority_project": "mohen-d00-authority",
+    "project_id": "prj_fYjzuIzb8ysObnNDgkeRxiXGZxjJ",
+    "readiness_get": {
+      "url": "https://mohen-d00-authority.vercel.app/api/readiness",
+      "status": 200,
+      "at": "2026-12-25T04:28:15Z",
+      "body": {
+        "ok": true,
+        "journal": "ready",
+        "gateReader": "ready"
+      }
+    },
+    "gate_reader_route_get": {
+      "url": "https://mohen-d00-authority.vercel.app/api/current",
+      "status": 405,
+      "body": {
+        "ok": false,
+        "reason": "method_not_allowed"
+      },
+      "interpretation": "The endpoint passed its environment/feature-flag guard and rejected GET because it requires POST; this is a safe method probe, not a Gate consume."
+    },
+    "no_gate_post_invoked": true,
+    "env_metadata_only": {
+      "inspected_with_decryption": false,
+      "production_keys_present": [
+        "MOHEN_D00_AUTHORITY_ENABLED",
+        "MOHEN_D00_READINESS_ENABLED",
+        "MOHEN_D00_GATE_READER_ENABLED",
+        "MOHEN_D00_AUTHORITY_DATABASE_URL",
+        "MOHEN_D00_GATE_READER_DATABASE_URL",
+        "MOHEN_D00_AUTHORITY_APPROVAL",
+        "MOHEN_D00_GATE_APPROVED_RUN_ID"
+      ],
+      "main_project_production_keys_present": [
+        "MOHEN_D00_APPROVED_RUN",
+        "MOHEN_D00_GATE_APPROVED_RUN_ID",
+        "MOHEN_CLOUD_EXECUTOR_URL",
+        "MOHEN_CLOUD_EXECUTOR_CREDENTIAL",
+        "MOHEN_PRODUCER_DATABASE_URL",
+        "MOHEN_PRIVATE_WORKER_DATABASE_URL"
+      ],
+      "secret_values_read": false
+    },
+    "deployments": {
+      "main_project_latest_deployment": {
+        "id": "dpl_D5oSckgghHXww8RzPU2GCCibeymv",
+        "state": "CANCELED",
+        "commit": "94f2e33b19bdea4b21827c38cb4c2eb621ac5759"
+      },
+      "main_project_latest_ready": {
+        "id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+        "state": "READY",
+        "commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+      },
+      "authority_project_latest_deployment": {
+        "id": "dpl_dstkYcCWr53BW5d1kYQQtEkJtrrb",
+        "state": "CANCELED",
+        "commit": "94f2e33b19bdea4b21827c38cb4c2eb621ac5759"
+      },
+      "authority_project_latest_ready": {
+        "id": "dpl_9kTwBbw3tivgunnReSMa4wpG8URn",
+        "state": "READY",
+        "alias_list_empty": true
+      },
+      "interpretation": "The public production readiness endpoint is currently serving successfully. Recent new deployments were canceled; current readiness proves the existing production service is live, not that the newest main documentation commit is deployed."
+    }
+  },
+  "authorization_model_gap": {
+    "production_registry": "specs/data-production/production-registry.json activation.reason states M5 isolated local activation / local isolated database and says production deployment is not authorized by that registry status.",
+    "dynamic_authorizer_path": "pipelines/data-production/orchestrator/d00-execution-authorizer.mjs",
+    "verified_checks": [
+      "registry.status=ACTIVE_AUTHORIZED",
+      "registry.activation.enabled=true",
+      "exact run_id",
+      "exact input_digest",
+      "exact registry_digest",
+      "exact hold_epoch",
+      "all required authorized_conditions true",
+      "one-time consumeAuthorization journal"
+    ],
+    "missing_environment_binding": {
+      "authorization_table_columns": [
+        "authorization_id",
+        "run_id",
+        "project_id",
+        "root_task_id",
+        "original_id",
+        "page_number",
+        "source_version_id",
+        "asset_revision_id",
+        "raw_sha256",
+        "input_digest",
+        "registry_digest",
+        "hold_epoch",
+        "status",
+        "requested_by",
+        "requested_at",
+        "decided_by",
+        "decided_at",
+        "decision_reason",
+        "authorized_conditions",
+        "expires_at",
+        "revoked_at",
+        "revoked_by",
+        "revocation_reason",
+        "consumed_at",
+        "consumed_jti"
+      ],
+      "has_environment_column": false,
+      "authorized_conditions_keys": [
+        "user_engineering_authorization",
+        "M0_environment_and_bindings_verified",
+        "isolation_and_contract_tests_pass",
+        "no_formal_hold_bypass"
+      ],
+      "contains_explicit_environment_value": false,
+      "endpoint_environment_guard": "authorityEndpoint/readiness/current accept both VERCEL_ENV=preview and production when corresponding feature flags are true.",
+      "conclusion": "The per-run grant is strongly bound to run/input/registry/hold and one-time consumption, but its persisted contract does not explicitly bind environment=production or preview. The generic M0_environment_and_bindings_verified boolean does not identify the environment. Environment-scope isolation remains a D3 design/E2 implementation gap requiring exact cross-environment negative tests and a machine-readable scope contract."
+    },
+    "status": "Production D00-D02 one-run path proven; new production execution not authorized by that consumed grant. Current readiness 200. Environment binding remains NOT_VERIFIED/HOLD."
+  },
+  "current_database": {
+    "total_d00_authorization_records": 5,
+    "statuses": {
+      "consumed": 1,
+      "expired": 1,
+      "rejected": 1,
+      "revoked": 2
+    },
+    "currently_active_unrevoked_unexpired_records": 0,
+    "global_hold_epoch": "d00-auth-20261121-b12",
+    "two_a16_projects_each": {
+      "source_needs": 0,
+      "catalog_entries": 0,
+      "candidate_verifications": 0,
+      "provider_traces": 0,
+      "priority_assessments": 0,
+      "acquisition_attempts": 0,
+      "acquisition_coverages": 0,
+      "private_originals": 0,
+      "d00_authorizations": 0
+    }
+  },
+  "no_secret_values_or_new_authorizations": true,
+  "no_browser_ui_test_or_production_trigger": true
+}
