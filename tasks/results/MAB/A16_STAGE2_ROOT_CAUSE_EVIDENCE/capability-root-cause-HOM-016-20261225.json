@@ -1,0 +1,128 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-016",
+  "capability_name": "HOME内容稀疏状态",
+  "audited_at": "2026-12-25",
+  "source_head": "c538e7e7b25fe7345dddf29a94258a8a372989b2",
+  "verdict": "CONFIRMED_ENGINEERING_GAP_PER_TOPIC_STATUS_RETURNED_BY_SERVER_BUT_DISCARDED_BY_HOME_UI; AGGREGATE_STATE_AND_HONEST_EMPTY_ALREADY_IMPLEMENTED",
+  "root_cause_type": "ENGINEERING_MISSING_PER_TOPIC_STATUS_STATE_AND_RENDERING",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_PER_TOPIC_VISIBILITY_GAP",
+  "user_behavior": "用户在HOME每个主题视角及roam-all中，应能分辨READY、SPARSE、EMPTY、HOLD（内部候选不展示）和ERROR；看到该主题是否有可用摘要、当前合格卡数量及准确emptyReason；单专题失败不得把其他专题错误折叠成全局ERROR；公开作品分区状态必须独立，不得混入知识专题统计；Live空态不得用Demo补位。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_COMPLETE",
+    "current_b3": "B3 V1.73 H-01; G-05 shared error/empty/receipt semantics; WP-G4-01 §5.1/§5.2/§6",
+    "direct_mapping_edges": [
+      "H-01"
+    ],
+    "context_edges": [
+      "G-05"
+    ],
+    "requirements": [
+      "per-topic topicKey/status/summaryAvailable/qualifiedCardCount/emptyReason",
+      "READY/SPARSE/EMPTY/HOLD/ERROR semantics exact",
+      "single-topic ERROR does not erase other successful topics",
+      "roam-all aggregates only six topic states and preserves topic identity",
+      "PublishedWork status separate from six-topic knowledge status",
+      "no Demo fallback; error distinct from empty; HOLD not exposed as ordinary empty"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-01",
+    "unique_subresponsibility": "HOM-016 per-topic HOME content state: preserve and render each feed.topics entry (topicKey/status/summaryAvailable/qualifiedCardCount/emptyReason), show accurate per-topic READY/SPARSE/EMPTY/ERROR and internal HOLD handling, retain roam-all six-topic aggregation and separate PublishedWork status.",
+    "evidence": "WP-G4-01 report includes HOM-016 and defines per-topic READY/SPARSE/EMPTY/ERROR coverage; H01-SR12 directly identifies the current client omission."
+  },
+  "engineering_evidence": {
+    "server": "apps/web/app/actions/home-feed.ts returns topics[] with topicKey, classifyTopicStatus(summary), summaryAvailable, qualifiedCardCount and emptyReason. Each topic read failure adds only that topic with status=ERROR while retaining other topics. aggregateHomeFeedStatus(topics) computes the global state. PublishedWork status is returned separately.",
+    "client": "HomeDiscoveryStage.tsx stores only liveStatus from feed.status; it never declares liveTopics state or stores/renders feed.topics. The source comment says per-topic details are preserved in feed.topics, but that only means the server response retains them; the component discards them after the action response.",
+    "aggregate": "The UI correctly preserves aggregate READY/SPARSE/EMPTY/HOLD/ERROR and no-Demo fallback; Batch13 verifies honest Live knowledge empty state, no Demo banner, and separate PublishedWork. This does not satisfy per-topic visibility.",
+    "scope": "HOM-003 is the per-card Live knowledge collection; HOM-016 is only coverage/status and must not generate cards. HOM-010 PublishedWork remains separate."
+  },
+  "production_evidence": {
+    "batch13": {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "result": "Production verified knowledgeCards=0, knowledgeEmptyVisible=true, demoBanner=0; one eligible PublishedWork card separate. Limitations explicitly say per-topic status UI not verified."
+    },
+    "current_g5": "Production G5 visual_stage qualification is 0; this explains no Live knowledge cards, but does not remove the need to show each topic's own status/emptyReason."
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP: B3/WP-G4-01 define per-topic status, emptyReason, aggregate semantics, error isolation and separate PublishedWork state.",
+    "engineering": "CONFIRMED_E_GAP: server returns topics[] correctly, but HomeDiscoveryStage only stores feed.status and discards topic-level entries; no per-topic status panel/indicator is rendered.",
+    "data": "Current production has no G5 visual_stage cards; per-topic statuses may be EMPTY/HOLD/ERROR depending on each summary and must be read, not inferred from global status.",
+    "permission": "HOLD remains internal and no candidate is displayed; no Demo fallback or summary-to-card fabrication.",
+    "test": "Batch13 verifies global empty/error/no-Demo behavior but explicitly does not verify per-topic status UI. No production evidence of per-topic detail rendering.",
+    "root_cause": "The server-side per-topic status contract exists, but the client consumes only the aggregate status. Users cannot tell which topic is READY/SPARSE/EMPTY/HOLD/ERROR or why."
+  },
+  "findings": [
+    {
+      "id": "HOM016-F01",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "home-feed returns per-topic status/summaryAvailable/qualifiedCardCount/emptyReason, but HomeDiscoveryStage stores only aggregate feed.status and discards feed.topics."
+    },
+    {
+      "id": "HOM016-F02",
+      "type": "PARTIAL_IMPLEMENTATION_PRESENT",
+      "detail": "Global READY/SPARSE/EMPTY/HOLD/ERROR semantics and honest empty state are implemented; no-Demo fallback is production verified."
+    },
+    {
+      "id": "HOM016-F03",
+      "type": "PRODUCTION_EVIDENCE_LIMITATION",
+      "detail": "Batch13 did not verify per-topic status rendering; current G5 visual_stage count zero does not prove all topics have identical status."
+    },
+    {
+      "id": "HOM016-F04",
+      "type": "WP_AND_MAPPING_TRACE",
+      "detail": "HOM-016 is directly owned by WP-G4-01 and H-01; G-05 supplies shared status semantics."
+    }
+  ],
+  "limitations": [
+    "本轮复用当前main未变化的H-01/G-05 Mapping子责任、WP-G4-01、home-feed/HomeDiscoveryStage及Batch13生产证据；未重复运行浏览器。",
+    "不将全局聚合状态误认为逐专题状态；不推断六专题当前状态相同。",
+    "HOM-003逐卡知识对象集合和HOM-010公开作品分区保持独立；本项只裁定状态可见性。",
+    "本轮未修改代码/API/Schema或生产数据。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "H-01 sparse state; G-05 status semantics"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "HOM-016 direct H-01; context G-05"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+      "blob_sha": "9e697a1523b96c7139424dd74fd525d3dfa906b2",
+      "locator": "H01-SR12 per-topic statuses discarded; H01-SR14 global empty states verified"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+      "blob_sha": "528e87076c05ea2891629acecdcbcb46aed2a05e",
+      "locator": "shared ContextEnvelope/error/empty status semantics; context only"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+      "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+      "locator": "§2 HOM-016; §5.2/§5.3; §6 per-topic READY/SPARSE/EMPTY/HOLD/ERROR"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3",
+      "locator": "topics[] fields and aggregateHomeFeedStatus"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+      "locator": "setLiveStatus(feed.status); no liveTopics state/render"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "locator": "honest empty, no Demo, no per-topic status UI proof"
+    }
+  ]
+}
