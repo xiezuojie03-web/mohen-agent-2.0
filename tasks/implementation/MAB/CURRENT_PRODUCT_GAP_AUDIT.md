@@ -590,3 +590,16 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - B3 §11.8.4已明确WATCH消费按consumer=watch、purpose、scope及rights重核；本轮未确认设计规则缺失，确认当前工程落实不完整。关联H-01/H-02/H-06/H-09及STC-03作品/Gate、STC-05 WATCH、STC-00 DB/Security责任；308能力到唯一WP施工子责任仍待逐项核验。
 - 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-01-20261225.json；综合报告V1.58 §10.6.80。
 - 本轮只读当前main源码、迁移和Batch-06—09/20既有生产回执；未修改代码、API、Schema/Migration、RLS/GRANT、Gate资格、作品/权利数据、Runtime、Provider或部署。M5-01未取得Mapping PASS。下一项按B3 §6.1顺序继续M5-02。
+
+## A16当前Mapping子责任核验进度（M5-02，2026-12-25）
+
+- 已完成M5-02 Agent+Provider双主体协作首轮同Root/费用/Receipt/Checkpoint/控制核验；累计37/40项Mapping进入首轮子责任核验，最终全量通过仍为0/40。
+- M5-02结论：PARTIAL_WITH_FINDINGS，不通过。Batch-07在Run 7ce6a081…/Project ca12b00c…/RootTask 0b287f41…上证明真实DeepSeek deepseek-flash参与H1/H2/H3及面板生成，Delegation预算USD1、估算支出USD0.007808，Receipt和研究快照/章级provenance回读存在。
+- Agent ResearchTask/Brief/U0/Task checkpoint/tool-ledger真实存在；但Agent Runtime的llmUnderstand直接fetch外部Provider，未走Studio Provider Dispatcher；Brief externalProcessing被传入runResearch但该函数不读取。Batch-05另一Project的真实生产任务明确local_only，仍记录llm-understand reserved+settled cost 1。该Batch-05对象与Batch-07 Root不同，不拼接为同Root成功链。
+- Agent llmUnderstand吞掉异常返回null，tool-ledger仍按固定成本settle，缺Provider/Engine/usage/hash/真实成本及uncertain reconciliation；与Provider Dispatcher的HOLD/ESTIMATED回执不一致。
+- Provider Dispatcher已具备Delegation/动作/来源外发权利/预算/模型价格校验、单次输入绑定、真实usage与哈希回执、失败HOLD不重试；Batch-06 D02授权/传输拒绝时0 Provider calls，Batch-07真实调用通过。
+- 新发现高优先级工程风险：Provider预算与attemptNo基于已存在Receipt读取，调用前没有持久化原子预占；并发请求可能同时通过预算检查、重复调用后才在唯一Receipt写入冲突。尚无生产并发复验，保留为待重现风险。
+- Delegation Repository支持GET/REVOKE/CLAIM/CHECKPOINT，但用户Route只暴露GET/revoke；同一Root的Checkpoint恢复、故障后不重复收费、用户撤权停止执行尚无连续生产证据。Provider费用为ESTIMATED，不是账单ACTUAL（M4-C03另行对账）。
+- D/E初判：E类为Agent直连Provider与受控Dispatcher分裂、externalProcessing未执行、异常/成本记账不足、Provider并发预算预占风险、用户控制/Checkpoint未闭合；local_only对Agent理解模型调用的设计语义仍待核准。关联R-06/R-13、H-01/H-02/H-06/H-09及STC-03/STC-00/STC-06责任。
+- 证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-02-20261225.json；综合报告V1.58 §10.6.81。
+- 本轮只读当前main源码和Batch-05/06/07/20既有生产证据；未发起Provider调用、未修改代码/API/Schema/Migration/RLS/GRANT/Delegation/Receipt/生产数据/部署。M5-02未取得Mapping PASS。下一项按B3 §6.1顺序继续M5-03。
