@@ -1,0 +1,469 @@
+{
+  "startedAt": "2026-12-25T03:35:03.961Z",
+  "steps": [
+    {
+      "label": "D1_STAGE_02_RESEARCH",
+      "at": "2026-12-25T03:35:41.325Z",
+      "url": "https://mohen-agent-2-0.vercel.app/studio",
+      "text": "墨痕 历史文化 · 当下发现 首页 HOME 探索 EXP 创作 Studio 观看 WATCH 运营管理 Admin 搜索 通知 S MOHEN · RESEARCH & CREATION STUDIO 让研究逐渐成为一件有依据的作品。 研 当前研究底稿 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 以往研究档案 项目资料与知识资产 01 委托 目标与范围 U0 待确认 02 研究 过程与证据 U1 待确认 03 认识 解释与方向 U2 待确认 04 创作 结构与修订 U3 待确认 05 交付 预检与交接 U4 待确认 U0—U4 是你亲自确认的五道关口，打开页面不等于确认；正式知识生产走 D00—D05、逐门 G0—G5 独立资格，与本条关口互不代替。 下一步关口 U0 委托确认（待确认）：委托提交并收到真实 Project／研究任务回执后确认；打开页面或未提交的输入不算确认。 已从受授权的持久任务恢复；材料按当前资格重新核验，未自动启动或重发任何模型请求。 ② 墨痕在研究什么 查到什么、缺什么、能不能往下走 U1 · 研究充分性（待确认） 材料仍待核验；接受当前证据边界或补充真实原件 接受证据边界只记录你的判断，不等于来源资格或权利 PASS，也不代表事实已被证明； 「生成方案」不在本关口内。 接受当前证据边界，进入认识 返回委托补充研究范围 独立只读检索：不创建研究任务、不调用模型、不写库、不触发 D00；G5 L5 与当前项目 G0—G4 分开呈现，共享 L0—L4 覆盖保持 NOT_VERIFIED。 只读检索 研究已结束（服务端 done），无需暂停或停止。 资料检索 未查到 筛选 — 核验 ? UNKNOWN 编导 未生成 分镜 未生成 研究事件轨迹（真实 ResearchEvent） 来自服务端的真实 ResearchEvent（按时间升序）；五节点只是进度摘要，不冒充事件历史；用户暂停/停止与系统 HOLD 分开标注。 2026-12-25 03:23:20.705543+00 · [studio] 已建立研究任务 2026-12-25 03:23:24.220708+00 · [studio] 研究委托已保存为不可变底稿 2026-12-25 03:23:24.908875+00 · [U0] u0_confirmed 2026-12-25 03:23:25.401161+00 · [D04] 开始研究 2026-12-25 03:23:59.130479+00 · [D04] 完成资料检索 · 材料 3 条 2026-12-25 03:24:00.017913+00 · [D04] 研究结束 2026-12-25 03:24:00.239445+00 · [research] research_gap_opened 2026-12-25 03:24:00.461093+00 · [research] research_gap_opened 2026-12-25 03:24:00.682583+00 · [research] research_gap_opened 2026-12-25 03:24:00.903791+00 · [research] research_gap_opened 本工作面收到的真实回执摘要 已确认 此处只汇总本页实际收到的回执，不能替代上方事件时间线。 委托回执：研究任务 5124f72a-e266-44fe-b90d-ae9f6f70a533 已受理 研究状态：材料待核验 来源选择：尚未选定来源候选 原件获取：尚未申请原件核验 受控生产：UNKNOWN（阶段未确认） 证据覆盖与缺口 真实为空 覆盖按本次研究回执的材料与缺口如实呈现；未接入逐项权利与独立资格，不代表已合格。 可回查引用 0 条（未形成） 已报缺口 1 项 来源候选 3 条 · 已选 否 逐项权利 未接入（服务端核验） 独立资格 G0—G5 未接入（独立 Gate 签发） D00—D05 阶段 未运行 这次查到的 还没有材料。你提问后，查到的来源与可信度会留在这里。 缺口 还缺：需要重新核对来源、权利和独立知识资格 待验证候选 Tracing pathways : interdisciplinary studies on modern and contemporary East Asia · loc 选择来源候选 苏州启车宝网络科技有限公司、严宝林等股东出资纠纷民事一审民事判决书 · zh-wikisource 选择来源候选 苏州舞威文化娱乐发展有限公司、王亮合同纠纷民事一审民事判决书 · zh-wikisource 选择来源候选 正式知识生产 · D00—D05 研究委托与研究线索不会自动变为合格史实。申请后须按来源、独立 G0—G5 资格及项目授权逐门核验；本步不发布作品。 项目内已核验并绑定正式来源的原件 选择一份已绑定原件 原件真实页码 当前项目尚无可选择的已登记私有原件。请先从受控上传与来源登记入口完成原件入账。 接收原件（D00） 本运行已无可续跑阶段：或已到 D05，或前置门当前不是 CURRENT。阶段不可跳过。 暂时无法复核真实生产状态；不能将其记作成功，请在任务记录中核查回执。 本次受控生产未通过（阶段未确认 / 独立资格未确认）；具体原因未持久核实。未取得独立知识资格，不得作为合格材料使用。 研究底稿独立 · 每个阶段只显示该阶段的主任务 回查证据 向墨痕询问当前情境 墨痕 MoHen 2.0 · 历史文化与当下生活的连接 · 来源透明 · 权利清晰 · 用户可控 关于 帮助 来源与权利 隐私说明 墨",
+      "textLength": 2378,
+      "buttons": [
+        {
+          "text": "搜索",
+          "disabled": false
+        },
+        {
+          "text": "通知",
+          "disabled": false
+        },
+        {
+          "text": "用户",
+          "disabled": false
+        },
+        {
+          "text": "以往研究档案",
+          "disabled": false
+        },
+        {
+          "text": "项目资料与知识资产",
+          "disabled": false
+        },
+        {
+          "text": "01\n委托\n目标与范围\nU0 待确认",
+          "disabled": false
+        },
+        {
+          "text": "02\n研究\n过程与证据\nU1 待确认",
+          "disabled": false
+        },
+        {
+          "text": "03\n认识\n解释与方向\nU2 待确认",
+          "disabled": false
+        },
+        {
+          "text": "04\n创作\n结构与修订\nU3 待确认",
+          "disabled": false
+        },
+        {
+          "text": "05\n交付\n预检与交接\nU4 待确认",
+          "disabled": false
+        },
+        {
+          "text": "接受当前证据边界，进入认识",
+          "disabled": false
+        },
+        {
+          "text": "返回委托补充研究范围",
+          "disabled": false
+        },
+        {
+          "text": "只读检索",
+          "disabled": true
+        },
+        {
+          "text": "资料检索\n未查到",
+          "disabled": false
+        },
+        {
+          "text": "筛选\n—",
+          "disabled": false
+        },
+        {
+          "text": "核验\n? UNKNOWN",
+          "disabled": false
+        },
+        {
+          "text": "编导\n未生成",
+          "disabled": false
+        },
+        {
+          "text": "分镜\n未生成",
+          "disabled": false
+        },
+        {
+          "text": "选择来源候选",
+          "disabled": false
+        },
+        {
+          "text": "选择来源候选",
+          "disabled": false
+        },
+        {
+          "text": "选择来源候选",
+          "disabled": false
+        },
+        {
+          "text": "接收原件（D00）",
+          "disabled": true
+        },
+        {
+          "text": "回查证据",
+          "disabled": false
+        },
+        {
+          "text": "向墨痕询问当前情境",
+          "disabled": false
+        },
+        {
+          "text": "唤起全局墨痕",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "label": "D2_SOURCE_CANDIDATES",
+      "at": "2026-12-25T03:35:43.479Z",
+      "url": "https://mohen-agent-2-0.vercel.app/studio",
+      "text": "墨痕 历史文化 · 当下发现 首页 HOME 探索 EXP 创作 Studio 观看 WATCH 运营管理 Admin 搜索 通知 S MOHEN · RESEARCH & CREATION STUDIO 让研究逐渐成为一件有依据的作品。 研 当前研究底稿 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 以往研究档案 项目资料与知识资产 01 委托 目标与范围 U0 待确认 02 研究 过程与证据 U1 待确认 03 认识 解释与方向 U2 待确认 04 创作 结构与修订 U3 待确认 05 交付 预检与交接 U4 待确认 U0—U4 是你亲自确认的五道关口，打开页面不等于确认；正式知识生产走 D00—D05、逐门 G0—G5 独立资格，与本条关口互不代替。 下一步关口 U0 委托确认（待确认）：委托提交并收到真实 Project／研究任务回执后确认；打开页面或未提交的输入不算确认。 已从全局墨痕回读同一研究任务与回执；未重复创建任务或发起新请求。 ② 墨痕在研究什么 查到什么、缺什么、能不能往下走 U1 · 研究充分性（待确认） 材料仍待核验；接受当前证据边界或补充真实原件 接受证据边界只记录你的判断，不等于来源资格或权利 PASS，也不代表事实已被证明； 「生成方案」不在本关口内。 接受当前证据边界，进入认识 返回委托补充研究范围 独立只读检索：不创建研究任务、不调用模型、不写库、不触发 D00；G5 L5 与当前项目 G0—G4 分开呈现，共享 L0—L4 覆盖保持 NOT_VERIFIED。 只读检索 研究已结束（服务端 done），无需暂停或停止。 资料检索 未查到 筛选 — 核验 ? UNKNOWN 编导 未生成 分镜 未生成 研究事件轨迹（真实 ResearchEvent） 来自服务端的真实 ResearchEvent（按时间升序）；五节点只是进度摘要，不冒充事件历史；用户暂停/停止与系统 HOLD 分开标注。 2026-12-25 03:23:20.705543+00 · [studio] 已建立研究任务 2026-12-25 03:23:24.220708+00 · [studio] 研究委托已保存为不可变底稿 2026-12-25 03:23:24.908875+00 · [U0] u0_confirmed 2026-12-25 03:23:25.401161+00 · [D04] 开始研究 2026-12-25 03:23:59.130479+00 · [D04] 完成资料检索 · 材料 3 条 2026-12-25 03:24:00.017913+00 · [D04] 研究结束 2026-12-25 03:24:00.239445+00 · [research] research_gap_opened 2026-12-25 03:24:00.461093+00 · [research] research_gap_opened 2026-12-25 03:24:00.682583+00 · [research] research_gap_opened 2026-12-25 03:24:00.903791+00 · [research] research_gap_opened 本工作面收到的真实回执摘要 已确认 此处只汇总本页实际收到的回执，不能替代上方事件时间线。 委托回执：研究任务 5124f72a-e266-44fe-b90d-ae9f6f70a533 已受理 研究状态：材料待核验 来源选择：已选定候选 loc:https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/78/28/2020717828/2020717828.gif 原件获取：尚未申请原件核验 受控生产：UNKNOWN（阶段未确认） 证据覆盖与缺口 真实为空 覆盖按本次研究回执的材料与缺口如实呈现；未接入逐项权利与独立资格，不代表已合格。 可回查引用 0 条（未形成） 已报缺口 1 项 来源候选 3 条 · 已选 是 逐项权利 未接入（服务端核验） 独立资格 G0—G5 未接入（独立 Gate 签发） D00—D05 阶段 未运行 这次查到的 还没有材料。你提问后，查到的来源与可信度会留在这里。 缺口 还缺：材料仍待当前资格核验：外部线索不是已签发事实；请选择并保存真实原件，再接受证据边界并生成方案。 待验证候选 本次委托已选定一条来源。其余候选保留供查看。 Tracing pathways : interdisciplinary studies on modern and contemporary East Asia · loc 已选择，待核验获取条件 苏州启车宝网络科技有限公司、严宝林等股东出资纠纷民事一审民事判决书 · zh-wikisource 改选这条来源 苏州舞威文化娱乐发展有限公司、王亮合同纠纷民事一审民事判决书 · zh-wikisource 改选这条来源 正式知识生产 · D00—D05 研究委托与研究线索不会自动变为合格史实。申请后须按来源、独立 G0—G5 资格及项目授权逐门核验；本步不发布作品。 项目内已核验并绑定正式来源的原件 选择一份已绑定原件 原件真实页码 当前项目尚无可选择的已登记私有原件。请先从受控上传与来源登记入口完成原件入账。 接收原件（D00） 本运行已无可续跑阶段：或已到 D05，或前置门当前不是 CURRENT。阶段不可跳过。 暂时无法复核真实生产状态；不能将其记作成功，请在任务记录中核查回执。 本次受控生产未通过（阶段未确认 / 独立资格未确认）；具体原因未持久核实。未取得独立知识资格，不得作为合格材料使用。 研究底稿独立 · 每个阶段只显示该阶段的主任务 回查证据 向墨痕询问当前情境 墨痕 MoHen 2.0 · 历史文化与当下生活的连接 · 来源透明 · 权利清晰 · 用户可控 关于 帮助 来源与权利 隐私说明 墨",
+      "textLength": 2534,
+      "buttons": [
+        {
+          "text": "搜索",
+          "disabled": false
+        },
+        {
+          "text": "通知",
+          "disabled": false
+        },
+        {
+          "text": "用户",
+          "disabled": false
+        },
+        {
+          "text": "以往研究档案",
+          "disabled": false
+        },
+        {
+          "text": "项目资料与知识资产",
+          "disabled": false
+        },
+        {
+          "text": "01\n委托\n目标与范围\nU0 待确认",
+          "disabled": false
+        },
+        {
+          "text": "02\n研究\n过程与证据\nU1 待确认",
+          "disabled": false
+        },
+        {
+          "text": "03\n认识\n解释与方向\nU2 待确认",
+          "disabled": false
+        },
+        {
+          "text": "04\n创作\n结构与修订\nU3 待确认",
+          "disabled": false
+        },
+        {
+          "text": "05\n交付\n预检与交接\nU4 待确认",
+          "disabled": false
+        },
+        {
+          "text": "接受当前证据边界，进入认识",
+          "disabled": false
+        },
+        {
+          "text": "返回委托补充研究范围",
+          "disabled": false
+        },
+        {
+          "text": "只读检索",
+          "disabled": true
+        },
+        {
+          "text": "资料检索\n未查到",
+          "disabled": false
+        },
+        {
+          "text": "筛选\n—",
+          "disabled": false
+        },
+        {
+          "text": "核验\n? UNKNOWN",
+          "disabled": false
+        },
+        {
+          "text": "编导\n未生成",
+          "disabled": false
+        },
+        {
+          "text": "分镜\n未生成",
+          "disabled": false
+        },
+        {
+          "text": "改选这条来源",
+          "disabled": false
+        },
+        {
+          "text": "改选这条来源",
+          "disabled": false
+        },
+        {
+          "text": "接收原件（D00）",
+          "disabled": true
+        },
+        {
+          "text": "回查证据",
+          "disabled": false
+        },
+        {
+          "text": "向墨痕询问当前情境",
+          "disabled": false
+        },
+        {
+          "text": "唤起全局墨痕",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "label": "D3_EVIDENCE_REVIEW",
+      "at": "2026-12-25T03:35:45.623Z",
+      "url": "https://mohen-agent-2-0.vercel.app/studio",
+      "text": "墨痕 历史文化 · 当下发现 首页 HOME 探索 EXP 创作 Studio 观看 WATCH 运营管理 Admin 搜索 通知 S MOHEN · RESEARCH & CREATION STUDIO 让研究逐渐成为一件有依据的作品。 研 当前研究底稿 我想做一件关于苏州古城水系演变的作品，重点讲清楚历史水网如何塑造今天的城市生活 以往研究档案 项目资料与知识资产 01 委托 目标与范围 U0 待确认 02 研究 过程与证据 U1 待确认 03 认识 解释与方向 U2 待确认 04 创作 结构与修订 U3 待确认 05 交付 预检与交接 U4 待确认 U0—U4 是你亲自确认的五道关口，打开页面不等于确认；正式知识生产走 D00—D05、逐门 G0—G5 独立资格，与本条关口互不代替。 下一步关口 U0 委托确认（待确认）：委托提交并收到真实 Project／研究任务回执后确认；打开页面或未提交的输入不算确认。 已从全局墨痕回读同一研究任务与回执；未重复创建任务或发起新请求。 ② 墨痕在研究什么 查到什么、缺什么、能不能往下走 U1 · 研究充分性（待确认） 材料仍待核验；接受当前证据边界或补充真实原件 接受证据边界只记录你的判断，不等于来源资格或权利 PASS，也不代表事实已被证明； 「生成方案」不在本关口内。 接受当前证据边界，进入认识 返回委托补充研究范围 独立只读检索：不创建研究任务、不调用模型、不写库、不触发 D00；G5 L5 与当前项目 G0—G4 分开呈现，共享 L0—L4 覆盖保持 NOT_VERIFIED。 只读检索 研究已结束（服务端 done），无需暂停或停止。 资料检索 未查到 筛选 — 核验 ? UNKNOWN 编导 未生成 分镜 未生成 研究事件轨迹（真实 ResearchEvent） 来自服务端的真实 ResearchEvent（按时间升序）；五节点只是进度摘要，不冒充事件历史；用户暂停/停止与系统 HOLD 分开标注。 2026-12-25 03:23:20.705543+00 · [studio] 已建立研究任务 2026-12-25 03:23:24.220708+00 · [studio] 研究委托已保存为不可变底稿 2026-12-25 03:23:24.908875+00 · [U0] u0_confirmed 2026-12-25 03:23:25.401161+00 · [D04] 开始研究 2026-12-25 03:23:59.130479+00 · [D04] 完成资料检索 · 材料 3 条 2026-12-25 03:24:00.017913+00 · [D04] 研究结束 2026-12-25 03:24:00.239445+00 · [research] research_gap_opened 2026-12-25 03:24:00.461093+00 · [research] research_gap_opened 2026-12-25 03:24:00.682583+00 · [research] research_gap_opened 2026-12-25 03:24:00.903791+00 · [research] research_gap_opened 本工作面收到的真实回执摘要 已确认 此处只汇总本页实际收到的回执，不能替代上方事件时间线。 委托回执：研究任务 5124f72a-e266-44fe-b90d-ae9f6f70a533 已受理 研究状态：材料待核验 来源选择：已选定候选 loc:https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/78/28/2020717828/2020717828.gif 原件获取：尚未申请原件核验 受控生产：UNKNOWN（阶段未确认） 证据覆盖与缺口 真实为空 覆盖按本次研究回执的材料与缺口如实呈现；未接入逐项权利与独立资格，不代表已合格。 可回查引用 0 条（未形成） 已报缺口 1 项 来源候选 3 条 · 已选 是 逐项权利 未接入（服务端核验） 独立资格 G0—G5 未接入（独立 Gate 签发） D00—D05 阶段 未运行 这次查到的 还没有材料。你提问后，查到的来源与可信度会留在这里。 缺口 还缺：材料仍待当前资格核验：外部线索不是已签发事实；请选择并保存真实原件，再接受证据边界并生成方案。 待验证候选 本次委托已选定一条来源。其余候选保留供查看。 Tracing pathways : interdisciplinary studies on modern and contemporary East Asia · loc 已选择，待核验获取条件 苏州启车宝网络科技有限公司、严宝林等股东出资纠纷民事一审民事判决书 · zh-wikisource 改选这条来源 苏州舞威文化娱乐发展有限公司、王亮合同纠纷民事一审民事判决书 · zh-wikisource 改选这条来源 正式知识生产 · D00—D05 研究委托与研究线索不会自动变为合格史实。申请后须按来源、独立 G0—G5 资格及项目授权逐门核验；本步不发布作品。 项目内已核验并绑定正式来源的原件 选择一份已绑定原件 原件真实页码 当前项目尚无可选择的已登记私有原件。请先从受控上传与来源登记入口完成原件入账。 接收原件（D00） 本运行已无可续跑阶段：或已到 D05，或前置门当前不是 CURRENT。阶段不可跳过。 暂时无法复核真实生产状态；不能将其记作成功，请在任务记录中核查回执。 本次受控生产未通过（阶段未确认 / 独立资格未确认）；具体原因未持久核实。未取得独立知识资格，不得作为合格材料使用。 研究底稿独立 · 每个阶段只显示该阶段的主任务 回查证据 向墨痕询问当前情境 PROJECT MATERIALS 项目资料与知识资产 × 来源资料 证据追溯 13类知识资产 导演方案 矛盾、未知与缺口 还缺：材料仍待当前资格核验：外部线索不是已签发事实；请选择并保存真实原件，再接受证据边界并生成方案。 待验证来源候选 本次委托已选定一条来源。其余候选保留供查看。 Tracing pathways : interdisciplinary studies on modern and contemporary East Asia · loc 已选择，待核验获取条件 苏州启车宝网络科技有限公司、严宝林等股东出资纠纷民事一审民事判决书 · zh-wikisource 改选这条来源 苏州舞威文化娱乐发展有限公司、王亮合同纠纷民事一审民事判决书 · zh-wikisource 改选这条来源 墨痕 MoHen 2.0 · 历史文化与当下生活的连接 · 来源透明 · 权利清晰 · 用户可控 关于 帮助 来源与权利 隐私说明 墨",
+      "textLength": 2889,
+      "buttons": [
+        {
+          "text": "搜索",
+          "disabled": false
+        },
+        {
+          "text": "通知",
+          "disabled": false
+        },
+        {
+          "text": "用户",
+          "disabled": false
+        },
+        {
+          "text": "以往研究档案",
+          "disabled": false
+        },
+        {
+          "text": "项目资料与知识资产",
+          "disabled": false
+        },
+        {
+          "text": "01\n委托\n目标与范围\nU0 待确认",
+          "disabled": false
+        },
+        {
+          "text": "02\n研究\n过程与证据\nU1 待确认",
+          "disabled": false
+        },
+        {
+          "text": "03\n认识\n解释与方向\nU2 待确认",
+          "disabled": false
+        },
+        {
+          "text": "04\n创作\n结构与修订\nU3 待确认",
+          "disabled": false
+        },
+        {
+          "text": "05\n交付\n预检与交接\nU4 待确认",
+          "disabled": false
+        },
+        {
+          "text": "接受当前证据边界，进入认识",
+          "disabled": false
+        },
+        {
+          "text": "返回委托补充研究范围",
+          "disabled": false
+        },
+        {
+          "text": "只读检索",
+          "disabled": true
+        },
+        {
+          "text": "资料检索\n未查到",
+          "disabled": false
+        },
+        {
+          "text": "筛选\n—",
+          "disabled": false
+        },
+        {
+          "text": "核验\n? UNKNOWN",
+          "disabled": false
+        },
+        {
+          "text": "编导\n未生成",
+          "disabled": false
+        },
+        {
+          "text": "分镜\n未生成",
+          "disabled": false
+        },
+        {
+          "text": "改选这条来源",
+          "disabled": false
+        },
+        {
+          "text": "改选这条来源",
+          "disabled": false
+        },
+        {
+          "text": "接收原件（D00）",
+          "disabled": true
+        },
+        {
+          "text": "回查证据",
+          "disabled": false
+        },
+        {
+          "text": "向墨痕询问当前情境",
+          "disabled": false
+        },
+        {
+          "text": "关闭项目资料抽屉",
+          "disabled": false
+        },
+        {
+          "text": "来源资料",
+          "disabled": false
+        },
+        {
+          "text": "证据追溯",
+          "disabled": false
+        },
+        {
+          "text": "13类知识资产",
+          "disabled": false
+        },
+        {
+          "text": "导演方案",
+          "disabled": false
+        },
+        {
+          "text": "改选这条来源",
+          "disabled": false
+        },
+        {
+          "text": "改选这条来源",
+          "disabled": false
+        },
+        {
+          "text": "唤起全局墨痕",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "network": [
+    {
+      "at": "2026-12-25T03:35:19.549Z",
+      "method": "GET",
+      "url": "/api/studio/projects",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:20.935Z",
+      "method": "GET",
+      "url": "/api/studio/tasks",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:23.134Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/5124f72a-e266-44fe-b90d-ae9f6f70a533/status",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:26.654Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/5124f72a-e266-44fe-b90d-ae9f6f70a533/production",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:31.513Z",
+      "method": "POST",
+      "url": "/api/studio/research-read",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:32.476Z",
+      "method": "GET",
+      "url": "/api/studio/works?project_id=2b90b9fd-7f0b-4c3d-8a00-4ba32bd6d933",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:33.899Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/5124f72a-e266-44fe-b90d-ae9f6f70a533/source-selection",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:35.726Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/5124f72a-e266-44fe-b90d-ae9f6f70a533/events",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:36.996Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/5124f72a-e266-44fe-b90d-ae9f6f70a533/status",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:37.784Z",
+      "method": "GET",
+      "url": "/api/studio/attachments?project_id=2b90b9fd-7f0b-4c3d-8a00-4ba32bd6d933",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:38.048Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/5124f72a-e266-44fe-b90d-ae9f6f70a533/production",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:40.082Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/5124f72a-e266-44fe-b90d-ae9f6f70a533/production",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:40.796Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/5124f72a-e266-44fe-b90d-ae9f6f70a533/events",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:42.893Z",
+      "method": "GET",
+      "url": "/api/studio/research-tasks/5124f72a-e266-44fe-b90d-ae9f6f70a533/status",
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T03:35:43.280Z",
+      "method": "POST",
+      "url": "/api/studio/research-tasks/5124f72a-e266-44fe-b90d-ae9f6f70a533/source-selection",
+      "status": 200
+    }
+  ],
+  "consoleErrors": [
+    {
+      "at": "2026-12-25T03:35:08.105Z",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "at": "2026-12-25T03:35:08.111Z",
+      "text": "Failed to load resource: the server responded with a status of 404 ()"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-stage02",
+      "path": "d:\\work Buddy\\2026-08-23-23-12-38\\mohen-agent-2.0\\.playwright-cli\\a16-stage2-d-01-stage02.png"
+    },
+    {
+      "name": "02-candidates",
+      "path": "d:\\work Buddy\\2026-08-23-23-12-38\\mohen-agent-2.0\\.playwright-cli\\a16-stage2-d-02-candidates.png"
+    },
+    {
+      "name": "03-evidence",
+      "path": "d:\\work Buddy\\2026-08-23-23-12-38\\mohen-agent-2.0\\.playwright-cli\\a16-stage2-d-03-evidence.png"
+    }
+  ],
+  "finishedAt": "2026-12-25T03:35:46.283Z"
+}
