@@ -1,0 +1,158 @@
+{
+  "schema": "mohen.a16.mapping-subresponsibility-audit.v1",
+  "audit_date": "2026-12-25",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "mapping": {
+    "id": "C-02",
+    "title": "HOME→WATCH",
+    "current_b3_version": "V1.73",
+    "classification": "ADAPT_EXTEND + ADAPT",
+    "direct_capability_ids": [
+      "HOM-012",
+      "HOM-015",
+      "XWK-002"
+    ],
+    "context_or_dependency_capability_ids": [
+      "XWK-008",
+      "H-01",
+      "G-02",
+      "W-01"
+    ],
+    "design_contract": "B3 §3.7 C-02; §11.9.1 C-02; §14 C-02",
+    "responsibility": "STC-02/WP-G4-03 owns HOME source adapter; STC-05/W-01 owns WATCH target eligibility/consumption; C-02 reuses PublishedWork and exact WorkRevision rather than creating another work source."
+  },
+  "audited_sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "content_version": "V1.73"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+      "blob_sha": "9e697a1523b96c7139424dd74fd525d3dfa906b2"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-02-20261225.json",
+      "blob_sha": "5e38c5e947fd3d8a87bbd86fffd0b5c561feb1fe"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md",
+      "blob_sha": "d3bcffb6f8d4d6d58a34143aee392d5ce0c3a2ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G3-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "5c3e6d69cb96eaf233dc11697986bb72c2735990"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/watch/page.tsx",
+      "blob_sha": "67a080089679d09e0ab78fcb378103b77810528a"
+    },
+    {
+      "path": "tests/unit/stc06-b13-home-public-work-cards.test.ts",
+      "blob_sha": "8c0847a1b859c9f808858fed70afd2c1bc2bd983"
+    },
+    {
+      "path": "tests/unit/stc05-watch-entry.test.ts",
+      "blob_sha": "31ddfb23bac4f5d172bdd37a9c2d4e171aeed2c4"
+    }
+  ],
+  "subresponsibilities": [
+    {
+      "id": "C02-01",
+      "name": "HOME Live公开作品卡源端",
+      "status": "PRODUCTION_VERIFIED_LIMITED",
+      "finding": "HOME通过listWatchEligible获得独立PublishedWorkCard集合；Batch-13生产证据验证7条PublishedPointer中1条当前合格、6条不出卡。知识HomeCard与PublishedWorkCard保持分离。"
+    },
+    {
+      "id": "C02-02",
+      "name": "精确WorkRef@Revision及HOME返回锚点",
+      "status": "PRODUCTION_VERIFIED_LIMITED",
+      "finding": "publishedWorkWatchHref传递work_id、revision_id、from=home及returnAnchor（return/focus/phase）；Batch-13生产浏览器验证精确入口、WATCH上下文及返回HOME原卡片/焦点/轨道位置。"
+    },
+    {
+      "id": "C02-03",
+      "name": "WATCH目标端当前资格重核",
+      "status": "PRODUCTION_VERIFIED_LIMITED",
+      "finding": "WatchGallery首次读取合格目录后按work_id+revision_id精确匹配；后续再次读取/继续也重核当前目录。参数不授予资格，未匹配时不选中指定作品并显示拒绝。Batch-13验证目标端重新核验。"
+    },
+    {
+      "id": "C02-04",
+      "name": "撤权/失效拒绝与恢复",
+      "status": "PRODUCTION_VERIFIED_LIMITED",
+      "finding": "Batch-13对唯一合格作品临时收紧display权利后，HOME卡片消失、原链接直达WATCH被拒绝；恢复权利后哈希一致、发布指针未变、卡片恢复。"
+    },
+    {
+      "id": "C02-05",
+      "name": "目标端精确Revision强制性",
+      "status": "PARTIAL_WITH_FINDING",
+      "finding": "HOME生成的URL始终包含精确revision_id；但parseWatchEntry允许revision缺省，WatchGallery在entry.revisionId为空时仅按work_id匹配当前合格目录，可能接受不同修订。导航引用不授予权限，但B3要求C-02精确WorkRevision；应将HOME来源缺Revision作为拒绝条件，不能静默选取其他修订。"
+    },
+    {
+      "id": "C02-06",
+      "name": "安全ReturnAnchor与来源绑定",
+      "status": "PARTIAL_WITH_FINDING",
+      "finding": "safeReturnAnchor拒绝外域、协议相对、反斜杠、控制字符及超长路径；但它未按from=home进一步限制返回路径必须为HOME。生成器只产生HOME站内路径，手工构造的同源其他路径仍可通过通用安全检查。需确认B3对同源安全锚点的最小要求并保留无开放重定向边界。"
+    },
+    {
+      "id": "C02-07",
+      "name": "G-05 Envelope/Receipt及跨面追踪",
+      "status": "NOT_VERIFIED",
+      "finding": "生产往返证据证明URL参数和目标端资格重核可用；Batch-13明确完整ContextEnvelopeV1、跨端Envelope持久化和完整目标端Envelope接收仍归Batch-18，当前没有C-02 Live Envelope/Receipt链证据。"
+    },
+    {
+      "id": "C02-08",
+      "name": "WP/能力唯一责任落点",
+      "status": "PARTIAL_TRACE",
+      "finding": "C-02直接能力边HOM-012/HOM-015/XWK-002均纳入WP-G4-03源端范围；WATCH目标端由W-01/WP-G3-01承接。HOM-015复用HOM-012同一WorkRef/ReturnAnchor，不新增连接。"
+    }
+  ],
+  "production_evidence": {
+    "batch13": "26/26 production browser checks PASS for HOME public-work card and Demo isolation.",
+    "publication": "7 published pointers; 1 currently watch-eligible card; 6 ineligible pointers excluded.",
+    "positive": "Exact /watch?work=<work_id>&revision=<revision_id>&from=home&return=<same-origin HOME anchor> opened the selected revision; WATCH showed HOME origin and returned to the original HOME card/focus/phase.",
+    "negative": "Changing the only eligible work's display right to unknown removed it from HOME and caused direct old-link WATCH access to be rejected; restoring rights restored the card without changing PublishedPointer or creating a new publication/withdrawal.",
+    "boundary": "This production evidence proves the limited PublishedWork→WATCH path, not all HOME knowledge discovery, not C-01, and not full ContextEnvelope/Receipt integration."
+  },
+  "root_cause": {
+    "design": "C-02 design and responsibility split is explicit: source side STC-02/WP-G4-03; target side STC-05/W-01; exact WorkRef, current PublishedPointer/WorkRevision, G5/rights recheck and HOME return anchor.",
+    "engineering": "The core Live PublishedWork path is implemented and production-verified in a limited slice. Remaining E2 finding: target parser permits a missing revision and WatchGallery can match by work_id alone; C-02 contract requires exact WorkRevision. Envelope/Receipt cross-face trace remains unverified by design/Batch-18 boundary.",
+    "validation": "Batch-13 production browser provides meaningful positive, return, revocation and recovery evidence. It is limited to one currently eligible work and does not prove full HOME→WATCH experience across all eligible/ineligible cases or full Envelope integration."
+  },
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "browser_live_evidence": "EXISTING_BATCH13_PRODUCTION_BROWSER_EVIDENCE_REUSED; no new browser run in this audit.",
+  "production_write": "NONE_IN_THIS_AUDIT; historical Batch-13 rights toggle is cited as prior evidence, not repeated.",
+  "product_code_change": "NONE",
+  "database_or_permission_change": "NONE",
+  "deployment_change": "NONE",
+  "next": "Continue C-03 per B3 §6.1. Keep C-02 non-passing until missing-revision entry is rejected for from=home, return-anchor source binding is settled, and full Envelope/Receipt acceptance is independently evidenced."
+}
