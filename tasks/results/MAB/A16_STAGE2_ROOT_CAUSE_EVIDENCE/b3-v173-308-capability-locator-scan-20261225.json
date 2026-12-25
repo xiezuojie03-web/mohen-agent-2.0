@@ -34,16 +34,16 @@
     "historical_308_matrix_stable_clause_ids": 10,
     "current_stable_clause_ids_added_after_v142": 2,
     "historical_stable_clause_ids_omitted_from_308_matrix": 1,
-    "additional_current_v173_capability_relationships_reconfirmed": 29,
-    "total_current_v173_relationships_reconfirmed_in_308_scan": 83,
-    "extra_relationship_rows_not_in_54": 29,
+    "additional_current_v173_capability_relationships_reconfirmed": 41,
+    "total_current_v173_relationships_reconfirmed_in_308_scan": 95,
+    "extra_relationship_rows_not_in_54": 41,
     "overlap_with_54": 0,
-    "total_unique_capability_rows_with_current_v173_relationship_decisions": 83,
-    "remaining_capability_rows_for_step4": 225,
-    "extra_direct_edges": 41,
-    "extra_context_or_dependency_edges": 24,
-    "total_direct_or_cross_cutting_direct_edges": 123,
-    "total_context_or_dependency_edges": 51,
+    "total_unique_capability_rows_with_current_v173_relationship_decisions": 95,
+    "remaining_capability_rows_for_step4": 213,
+    "extra_direct_edges": 68,
+    "extra_context_or_dependency_edges": 55,
+    "total_direct_or_cross_cutting_direct_edges": 150,
+    "total_context_or_dependency_edges": 82,
     "historical_mapping_ref_capabilities": 69,
     "historical_mapping_ref_capabilities_retraced": 69,
     "historical_unchanged_ref_rows_retraced": 15
@@ -6428,6 +6428,333 @@
       "dependency_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "basis": "Current S-02 mapping owns Project/Owner/Membership and project child-object scope; AUTH-02 provides the cross-cutting private-schema/RLS/GRANT security boundary. Both are direct responsibility edges for project-authorized research read."
+    },
+    {
+      "capability_id": "GL-006",
+      "name": "搜索反馈与恢复",
+      "direct_edges": [
+        "G-07"
+      ],
+      "context_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-07 owns GlobalSearch; G-05 supplies cross-workface Receipt/error recovery context. Search result/empty/error implementation remains separate."
+    },
+    {
+      "capability_id": "GL-007",
+      "name": "全局通知入口",
+      "direct_edges": [
+        "G-07"
+      ],
+      "context_edges": [
+        "G-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-07 owns GlobalSearch/NotificationCenter and notification API; G-03 is the global navigation placement/context."
+    },
+    {
+      "capability_id": "GL-008",
+      "name": "通知已读管理",
+      "direct_edges": [
+        "G-07"
+      ],
+      "context_edges": [],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-07 directly owns notification read state, owner isolation and idempotent PATCH/Receipt behavior; H2 notification tests are scoped evidence."
+    },
+    {
+      "capability_id": "GL-009",
+      "name": "通知异常恢复",
+      "direct_edges": [
+        "G-07"
+      ],
+      "context_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-07 owns notification error/401/service recovery; G-05 provides shared action feedback/Receipt semantics."
+    },
+    {
+      "capability_id": "GL-013",
+      "name": "个人等级与申请",
+      "direct_edges": [
+        "A-04"
+      ],
+      "context_edges": [
+        "AUTH-01",
+        "A-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "A-04 owns ProductLevel/Membership/GovernanceGrant/Invite boundary; AUTH-01 identity context and A-03 Owner/Reviewer decision roles are dependencies. Formal application entity/state machine/qualification rules remain a design gap."
+    },
+    {
+      "capability_id": "GL-016",
+      "name": "全局回退与返回锚点",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns Checkpoint/ReturnAnchor/Receipt and recovery; G-04 is the unique Host presentation context."
+    },
+    {
+      "capability_id": "GL-017",
+      "name": "统一消息与操作反馈",
+      "direct_edges": [
+        "G-05"
+      ],
+      "context_edges": [
+        "G-04"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-05 owns task/action feedback, Receipt and Checkpoint; G-04 presents it through the unique Host. Cross-workface aggregation remains partial."
+    },
+    {
+      "capability_id": "GL-018",
+      "name": "无障碍与交互可达",
+      "direct_edges": [
+        "G-06"
+      ],
+      "context_edges": [
+        "G-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-06 owns shared tokens/primitives/accessibility requirements; G-01 is the root shell context. Keyboard/screen-reader/reduced-motion testing remains NOT_RUN and font scaling design is incomplete."
+    },
+    {
+      "capability_id": "GL-002",
+      "name": "六工作面全局导航",
+      "direct_edges": [
+        "G-03"
+      ],
+      "context_edges": [
+        "G-01",
+        "G-06"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-03 owns desktop/mobile workface navigation; G-01 root shell and G-06 responsive/accessibility primitives are context/dependencies."
+    },
+    {
+      "capability_id": "GL-005",
+      "name": "全局搜索入口",
+      "direct_edges": [
+        "G-07"
+      ],
+      "context_edges": [
+        "G-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "G-07 directly owns GlobalSearch entry and search API responsibility; G-03 provides global navigation placement. Search feedback/recovery remains an implementation issue."
+    },
+    {
+      "capability_id": "GL-011",
+      "name": "注册与登录入口",
+      "direct_edges": [
+        "AUTH-01"
+      ],
+      "context_edges": [
+        "G-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "AUTH-01 owns Session/Principal/Account registration/login identity lifecycle; G-03 owns the visible global account entry."
+    },
+    {
+      "capability_id": "GL-012",
+      "name": "账户退出",
+      "direct_edges": [
+        "AUTH-01"
+      ],
+      "context_edges": [
+        "G-03"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "AUTH-01 owns Session invalidation/logout identity lifecycle; G-03 is the visible account entry point."
+    },
+    {
+      "capability_id": "HOM-001",
+      "name": "产品价值表达",
+      "direct_edges": [
+        "H-01"
+      ],
+      "context_edges": [
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns HOME discovery-stage presentation; G-02 supplies legal six-view content/read model. Product value is not an independent data feed."
+    },
+    {
+      "capability_id": "HOM-002",
+      "name": "策展式知识世界入口",
+      "direct_edges": [
+        "H-01"
+      ],
+      "context_edges": [
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns curated HOME discovery entry; G-02 supplies six-view legal read model and topic data."
+    },
+    {
+      "capability_id": "HOM-003",
+      "name": "多主题内容发现",
+      "direct_edges": [
+        "H-01"
+      ],
+      "context_edges": [
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns six-view curated feed and theme discovery; G-02 owns the six-topic legal read model. Live Feed remains empty."
+    },
+    {
+      "capability_id": "HOM-004",
+      "name": "主题/作品卡片浏览",
+      "direct_edges": [
+        "H-01"
+      ],
+      "context_edges": [
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns theme/work card presentation; G-02 owns TypedRef/Revision/source/evidence/rights projection. Live cards remain incomplete."
+    },
+    {
+      "capability_id": "HOM-005",
+      "name": "多视图浏览",
+      "direct_edges": [
+        "H-02"
+      ],
+      "context_edges": [
+        "H-01",
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-02 owns roaming/view controls; H-01 supplies discovery context and G-02 the read model. Current six topic filters are not map/time/relationship views; capability design gap remains."
+    },
+    {
+      "capability_id": "HOM-006",
+      "name": "多尺度内容组织",
+      "direct_edges": [
+        "H-01"
+      ],
+      "context_edges": [
+        "H-02",
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns discovery organization; H-02 navigation/focus and G-02 read model are dependencies. Macro-theme→place→object→event semantic hierarchy remains a design gap."
+    },
+    {
+      "capability_id": "HOM-007",
+      "name": "推荐内容发现",
+      "direct_edges": [
+        "H-01"
+      ],
+      "context_edges": [
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns HOME feed/discovery presentation and G-02 legal content read model; semantic/personalized recommendation algorithm remains DEFER under D-02 and is not implied by this edge."
+    },
+    {
+      "capability_id": "HOM-009",
+      "name": "当下生活切入",
+      "direct_edges": [
+        "H-01"
+      ],
+      "context_edges": [
+        "G-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns HOME discovery/present-life entry; G-02 supplies legal topic/experience read model. Present_connections Live evidence remains partial."
+    },
+    {
+      "capability_id": "HOM-010",
+      "name": "公开作品发现",
+      "direct_edges": [
+        "H-01"
+      ],
+      "context_edges": [
+        "W-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns HOME public work discovery; W-01 provides PublishedPointer/G5 eligibility and exact revision qualification."
+    },
+    {
+      "capability_id": "HOM-011",
+      "name": "EXP探索入口",
+      "direct_edges": [
+        "C-01"
+      ],
+      "context_edges": [
+        "H-01",
+        "H-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-01 directly owns HOME→EXP handoff; H-01/H-02 own source discovery and object/focus/ReturnAnchor context."
+    },
+    {
+      "capability_id": "HOM-012",
+      "name": "WATCH观看入口",
+      "direct_edges": [
+        "C-02"
+      ],
+      "context_edges": [
+        "H-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-02 directly owns HOME→WATCH handoff; H-01 provides HOME source discovery. WATCH exact revision/qualification is separate."
+    },
+    {
+      "capability_id": "HOM-013",
+      "name": "Studio创作入口",
+      "direct_edges": [
+        "C-06"
+      ],
+      "context_edges": [
+        "S-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-06 owns six-workface unique Host integration; S-01 owns Studio Workbench five-stage target. Directional HOME→Studio business handoff still requires exact object/intent/receipt validation."
+    },
+    {
+      "capability_id": "HOM-014",
+      "name": "HOME与EXP情境交接",
+      "direct_edges": [
+        "C-01"
+      ],
+      "context_edges": [
+        "H-02"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-01 is the direct HOME→EXP handoff; H-02 provides object/focus/ReturnAnchor context. The capability row remains historically unverified but current B3 Mapping scope establishes the edge."
+    },
+    {
+      "capability_id": "HOM-015",
+      "name": "HOME与WATCH情境交接",
+      "direct_edges": [
+        "C-02"
+      ],
+      "context_edges": [
+        "H-01"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "C-02 is the direct HOME→WATCH handoff; H-01 provides source-feed context. Live HOME Feed remains incomplete."
+    },
+    {
+      "capability_id": "HOM-016",
+      "name": "HOME内容稀疏状态",
+      "direct_edges": [
+        "H-01"
+      ],
+      "context_edges": [
+        "G-05"
+      ],
+      "status": "CURRENT_EDGE_RECONFIRMED",
+      "basis": "H-01 owns HOME empty/sparse content state; G-05 provides shared error/empty/Receipt feedback semantics. Live empty state must remain honest."
     }
   ],
   "pending_new_clause_candidates": [
@@ -6474,7 +6801,7 @@
       "reason": "KNO-018 owns spatial claim object model; X-04 owns EXP spatial presentation; current direct Mapping edge remains unestablished, context/dependency requires separate decision."
     }
   ],
-  "status": "83 unique capability rows have current V1.73 relationship decisions: all 69 historical explicit Mapping-reference rows plus 14 additional current relationships found through new stable-clause/current-scope search. XWK-007 is now correctly classified as a C-06 cross-cutting technical direct edge with a remaining directional Studio→Personal business-contract gap. 225 capability rows remain for full 308×40 bidirectional reconstruction.",
+  "status": "95 unique capability rows have current V1.73 relationship decisions, including all 69 historical explicit Mapping-reference rows plus 41 additional current relationships found by current responsibility/stable-clause search. 213 capability rows remain for full 308×40 bidirectional reconstruction.",
   "historical_unchanged_ref_relationship_decisions": [
     {
       "capability_id": "GL-004",
