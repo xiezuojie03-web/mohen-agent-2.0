@@ -1,0 +1,133 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-009",
+  "capability_name": "通知异常恢复",
+  "audited_at": "2026-12-25",
+  "source_head": "330d3d786b8888cc016238d4dacf5a5511f26c0f",
+  "verdict": "CONFIRMED_ENGINEERING_DEFECT_AUTHENTICATION_FAILURE_DURING_NOTIFICATION_RETRY_DOES_NOT_CLEAR_PRIVATE_CACHE_OR_ENTER_AUTH_REQUIRED",
+  "root_cause_type": "ENGINEERING_DEFECT_INCOMPLETE_401_HANDLING_IN_PAGINATION_AND_RETRY_FLOWS",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_ENGINEERING_FINDING",
+  "user_behavior": "通知首屏、续页或重试遇到401时，用户必须明确看到登录要求，所有旧身份通知列表、未读数、cursor和失败游标必须清空；503、网络超时、无效响应或解析失败不得显示为暂无通知；可恢复失败应保留已加载通知并提供显式重试，重试仅刷新Session并重新GET，不触发写操作。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+    "current_b3": "B3 V1.73 §6.1 G-07; WP-G4-06 §6.4",
+    "direct_mapping_edges": [
+      "G-07"
+    ],
+    "context_edges": [
+      "G-03",
+      "AUTH-01"
+    ],
+    "requirements": [
+      "401显示登录要求并清空私有缓存",
+      "503及其他可恢复服务失败显示错误而非空态",
+      "续页失败保留已加载通知并显示原位重试",
+      "重试先刷新当前Session后重新GET",
+      "重试失败仍明确显示错误",
+      "重试不得触发PATCH或其他写操作"
+    ],
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-06",
+    "unique_subresponsibility": "GlobalNav通知面板401/503异常状态、私有缓存清理、首屏与续页失败恢复、失败游标重试及重试只读边界。",
+    "evidence": "WP-G4-06 §2/§6.4明确401显示登录要求并清空私有缓存；503/其他可恢复失败显示错误原因类别和显式重试；重试刷新Session后重新GET；不得将503、超时、无效cursor或解析错误显示为暂无通知；重试失败保留明确错误且不得触发PATCH。"
+  },
+  "engineering_evidence": {
+    "api": "GET /api/notifications：无Session返回401 authentication_required；Repository/其他异常返回503 notification_service_unavailable；无效limit/cursor返回400。响应设置private,no-store。API错误分类本身完整。",
+    "initial_load": "GlobalNav.openNotify：401时清空user、notifications、unread_count、cursor、pageError和failedCursor并进入auth_required；503等非401进入error，不伪装空态。首屏路径符合合同。",
+    "load_more": "GlobalNav.loadMoreNotifications：401分支调用refreshSession并设置auth_required，但没有清空notifications、unread_count、notificationCursor及notificationFailedCursor，违反401清空私有缓存要求。页面虽然转为auth_required提示，但旧私有数据仍留在组件状态。",
+    "retry": "GlobalNav.retryNotifications：刷新Session后重新GET；但对GET响应没有单独处理401，统一走!res.ok异常。若这是续页重试（retry.append=true），catch将状态恢复为ready并设置pageError，保留已加载通知；用户会继续看到旧缓存而不是登录要求，且旧私有缓存未清空。首屏重试401也被显示为通用error而不是auth_required。",
+    "write_boundary": "retryNotifications仅发起GET；当前实现没有在重试流程中调用PATCH。该边界符合设计。",
+    "result": "确认当前main的续页401和失败游标重试401处理不完整；首屏401清理正确，503/一般可恢复错误的基本错误态与重试入口存在。"
+  },
+  "production_evidence": {
+    "existing_tests": "tests/unit/stc06-g4-notification-retry.test.ts覆盖失败游标续页、首屏重试、追加去重、已加载页保留及页面重试入口；未覆盖401在loadMore与retry分支的缓存清理和auth_required转换。",
+    "current_e2e": "tests/e2e/h1-notifications-spatial.spec.ts覆盖匿名首屏401和禁用账户API 401；未覆盖已登录后通知续页/重试过程中Session失效并观察GlobalNav清缓存。",
+    "production_limit": "未找到生产真实Session失效后在通知续页/重试中的浏览器回执。历史测试/单测不能替代当前生产401交互验证。"
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP",
+    "engineering": "CONFIRMED_CURRENT_FRONTEND_ENGINEERING_OMISSION",
+    "data": "无通知数据Schema缺口证据；问题发生在客户端错误状态与缓存生命周期。",
+    "permission": "API按Session返回401，未发现服务端越权；问题是客户端收到401后的处理不完整。",
+    "test": "单测覆盖503/分页重试状态但缺少续页401与重试401回归；生产浏览器该路径NOT_VERIFIED。",
+    "root_cause": "loadMoreNotifications的401分支未清空私有通知状态；retryNotifications未区分401，续页重试401被当作可恢复分页错误，导致旧通知继续显示。"
+  },
+  "findings": [
+    {
+      "id": "GL009-F01",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "loadMoreNotifications收到401后只设置auth_required，不清空notifications、unread_count、cursor及failedCursor，未满足私有缓存清理合同。"
+    },
+    {
+      "id": "GL009-F02",
+      "type": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "retryNotifications未单独处理401；续页重试401进入append失败分支，恢复ready并保留已加载通知，未显示登录要求，可能在Session失效后继续展示旧私有通知。"
+    },
+    {
+      "id": "GL009-F03",
+      "type": "TEST_COVERAGE_GAP",
+      "detail": "当前单测与E2E未覆盖续页401及失败游标重试401的UI状态、缓存清理和只读重试边界。"
+    },
+    {
+      "id": "GL009-F04",
+      "type": "PRODUCTION_EVIDENCE_GAP",
+      "detail": "没有生产真实Session失效发生在续页/重试期间的浏览器回执。"
+    }
+  ],
+  "limitations": [
+    "本轮只读审计，未修改代码/API/Repository/Schema/RLS/GRANT/生产数据。",
+    "当前main代码足以确认401分支遗漏；未运行浏览器复现。",
+    "503重试及续页失败保留已加载内容已有单元测试，但不等于生产真实503演练。",
+    "生产Session失效后的通知续页/重试行为保持NOT_VERIFIED。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§6.1 G-07; GL-009 failure and recovery rules"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "locator": "G-07 reverse coverage; GL-009 direct edge"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md",
+      "blob_sha": "bf0cbc01b9286a9e25439eb93717f8f68adece21",
+      "locator": "§2; §6.4; §9"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+      "locator": "openNotify; loadMoreNotifications; retryNotifications; notification status rendering"
+    },
+    {
+      "path": "apps/web/app/api/notifications/route.ts",
+      "blob_sha": "659a79f3814ea203fdfd736d00e601f2168470ce",
+      "locator": "GET 401/400/503 responses"
+    },
+    {
+      "path": "apps/web/lib/notification-pagination.ts",
+      "blob_sha": "5ea997144df460b9670a03368afb1db1dd906748",
+      "locator": "resolveRetryRequest; resolveNotificationFailureState"
+    },
+    {
+      "path": "tests/unit/stc06-g4-notification-retry.test.ts",
+      "blob_sha": "00360c840c7bf8dd64f6e08b9d10efebee28d9f3",
+      "locator": "GL-009 retry tests; missing 401 cases"
+    },
+    {
+      "path": "tests/e2e/h1-notifications-spatial.spec.ts",
+      "blob_sha": "72077917aea8fd44d34c12107f0a6702db7bb60a",
+      "locator": "unauthenticated GET/PATCH; disabled-account API 401"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md",
+      "blob_sha": "bf0cbc01b9286a9e25439eb93717f8f68adece21",
+      "locator": "§6.4 GL-009 acceptance"
+    }
+  ]
+}
