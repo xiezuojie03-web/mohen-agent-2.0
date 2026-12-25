@@ -1,0 +1,146 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "GL-007",
+  "capability_name": "全局通知入口",
+  "audited_at": "2026-12-25",
+  "source_head": "dedded21d5eab89bdf89edfbb973fe2a85ce5ddc",
+  "verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE; PRODUCTION_CURSOR_ROUNDTRIP_NOT_VERIFIED",
+  "root_cause_type": "EVIDENCE_GAP_PRODUCTION_CURSOR_ROUNDTRIP",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_FINDINGS",
+  "user_behavior": "用户从全局导航进入本人通知中心，看到本人通知列表和服务端未读数；可分页读取、标记单条/全部已读；身份切换后不串读旧账户通知；续页失败保留已加载内容并可从失败游标重试。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+    "current_b3": "B3 V1.73 G-07; global navigation context G-03",
+    "direct_mapping_edges": [
+      "G-07"
+    ],
+    "context_edges": [
+      "G-03"
+    ],
+    "requirements": [
+      "本人Principal通知投影",
+      "可信Session与RLS双层隔离",
+      "未读数由服务端返回",
+      "单条/全部已读",
+      "稳定(created_at,id)倒序游标",
+      "续页去重",
+      "失败游标重试并保留已加载页",
+      "账户切换清空旧身份缓存",
+      "通知事件来源与范围明示"
+    ],
+    "event_scope": "当前仅studio.execution_receipts真实AFTER INSERT事件产生通知；不承诺历史回填或其他业务事件类别。",
+    "design_gap_found": false
+  },
+  "wp_responsibility": {
+    "unique_wp": "WP-G4-06",
+    "unique_subresponsibility": "Global Notification Center：通知入口、本人列表、未读数、cursor续页、单条/全部已读、身份切换和错误恢复。",
+    "evidence": "G-07 Mapping与WP-G4-06定点审查报告明确WP-G4-06直接承接GL-007。"
+  },
+  "engineering_evidence": {
+    "api": "GET /api/notifications使用authenticatedSession、limit/cursor校验，返回notifications/unread_count/next_cursor；PATCH支持本人单条或全部已读，不接受客户端user_ref/owner_user_id/principal_id。",
+    "repository": "notification-repository.mjs在signed-session app transaction内SET LOCAL ROLE mohen_app_runtime，显式user_ref=当前actor并由RLS再次限制；游标条件(created_at,id)<cursor，按created_at DESC,id DESC稳定排序，读取limit+1计算hasMore和nextCursor；未读数按本人统计。",
+    "database": "H1通知Migration启用并FORCE RLS；SELECT/UPDATE policy绑定control.current_app_user_id；PUBLIC/anon/authenticated/service_role权限撤销；mohen_app_runtime仅SELECT/UPDATE、无INSERT、rolbypassrls=false；studio.execution_receipts AFTER INSERT trigger按delegations.requester产生通知，event_key唯一约束保证幂等。",
+    "ui": "GlobalNav有通知入口、列表、未读计数、单条/全部已读、cursor续页、续页失败保留已加载项并内联重试；Session刷新失败、账户切换和身份刷新失败时清空旧缓存。",
+    "result": "通知入口、首屏、未读数、已读生命周期、隔离与cursor代码均存在；未发现当前代码缺少分页能力。"
+  },
+  "production_evidence": {
+    "h2_isolated": {
+      "path": "tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md",
+      "date": "2026-12-03",
+      "environment": "隔离PG17 + 实际Next.js/API + 两个真实注册应用账户与Session",
+      "result": "A/B分别只见本人通知；跨账户PATCH均404且对方未读状态不变；真实studio.execution_receipts触发通知并按requester归属；重复event_key幂等；单条/全部已读持久化；账户切换清除旧缓存；禁用账户401；应用运行角色无Session时Principal NULL、通知可见0、无INSERT、BYPASSRLS=false。"
+    },
+    "batch04_real": {
+      "path": "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json",
+      "date": "2026-12-23",
+      "result": "生产浏览器GET 200，当前QA账户17条通知并有未读头；账户切换后QA仍见17条、Peer见0条，未复用旧账户缓存；真实列表hasLoadMore=false（无next_cursor）。"
+    },
+    "batch04_cursor": {
+      "result": "生产浏览器拦截响应模拟多页cursor，验证续页失败保留第一页、内联重试、从失败游标继续、追加去重、最后一页移除加载更多；这些是UI受控响应验证，不是实际生产数据库/API next_cursor roundtrip。"
+    },
+    "current_limit": "G07-F04明确真实生产列表仅17条且无cursor，H2也未执行真实生产cursor分页；当前仍无真实DB/API next_cursor roundtrip证据。"
+  },
+  "d_e_classification": {
+    "design": "NO_CONFIRMED_DESIGN_GAP",
+    "engineering": "NO_CONFIRMED_CURRENT_IMPLEMENTATION_OMISSION",
+    "data": "当前生产QA通知17条，少于默认50条，真实next_cursor未产生；未为制造分页而向生产写入合成通知。",
+    "permission": "H2双用户/角色探针与Batch04生产账户切换均有本人隔离证据。",
+    "test": "cursor逻辑/失败恢复有单元与生产浏览器拦截响应测试；真实生产游标往返NOT_VERIFIED。",
+    "root_cause": "证据缺口来自生产数据量/未执行真实cursor roundtrip，不是已确认设计或代码缺陷。"
+  },
+  "findings": [
+    {
+      "id": "GL007-F01",
+      "type": "ACCEPTANCE_EVIDENCE_GAP",
+      "detail": "生产通知列表只有17条，默认首屏50条，未产生next_cursor；未验证真实DB/API游标从第一页到第二页再到终页的完整往返。"
+    },
+    {
+      "id": "GL007-F02",
+      "type": "AUTHORIZED_EVENT_SCOPE",
+      "detail": "当前只有studio.execution_receipts触发通知；没有历史回填和其他业务事件类别。这是B3/工作包确认的当前范围，不作为工程缺陷，但产品不能暗示所有研究/项目事件都会通知。"
+    }
+  ],
+  "limitations": [
+    "未执行生产写入以制造超过50条的通知样本。",
+    "H2双用户真实注册账户测试运行于隔离PG17，不是生产通知数据；生产数据库角色探针证明无Session fail-closed。",
+    "Batch04生产浏览器验证17条本人通知和换号隔离，但没有真实next_cursor。",
+    "分页、续页失败、重试、去重使用生产浏览器拦截响应和单元测试验证。",
+    "当前生产部署commit SHA未由Batch04通知回执单独记录；本轮未新跑浏览器。"
+  ],
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "G-07; §2.2; §2.3; §11.10"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-07-20261225.json",
+      "blob_sha": "fd5122a6fa3562d34aaecdbf8d10124455d93db7"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md",
+      "blob_sha": "bf0cbc01b9286a9e25439eb93717f8f68adece21"
+    },
+    {
+      "path": "tasks/results/MAB/H1_H17_H18工程实施报告_V1.0.md",
+      "blob_sha": "6c00b298fc45f39c272690346d527076e32a3041"
+    },
+    {
+      "path": "tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md",
+      "blob_sha": "75a72a474ab77b5cf700e92623c9d73dc3bb240d"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json",
+      "blob_sha": "5004bd1d7e062c2b14890ba9278fe1cb2a6ad35c"
+    },
+    {
+      "path": "apps/web/app/api/notifications/route.ts",
+      "blob_sha": "659a79f3814ea203fdfd736d00e601f2168470ce"
+    },
+    {
+      "path": "packages/data-access/src/notification-repository.mjs",
+      "blob_sha": "86a57e800305db58e7854ec7d90bfc4b194967b5"
+    },
+    {
+      "path": "apps/web/lib/notification-pagination.ts",
+      "blob_sha": "5ea997144df460b9670a03368afb1db1dd906748"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "supabase/migrations/20261203093956_h1_notifications_spatial_evidence.sql",
+      "blob_sha": "9012cbabb3491e89274df5ba88de198808306737"
+    },
+    {
+      "path": "tests/e2e/h1-notifications-spatial.spec.ts",
+      "blob_sha": "72077917aea8fd44d34c12107f0a6702db7bb60a"
+    },
+    {
+      "path": "tests/unit/stc06-g4-notification-retry.test.ts",
+      "blob_sha": "00360c840c7bf8dd64f6e08b9d10efebee28d9f3"
+    }
+  ]
+}
