@@ -1,0 +1,132 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-020",
+  "capability_name": "用户采纳/忽略建议",
+  "master_order": 263,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "4898589d4580d5b720d678d37b5c573b22bf7a91",
+  "classification": "4 设计依据部分覆盖",
+  "verdict": "GLOBAL_SUGGESTION_DECISION_LIFECYCLE_CONTRACT_PARTIAL; DEMO_ADOPTION_ONLY_WITH_EXP_PENDING_CANDIDATE; LIVE_TASK_CONFIRMATION_NOT_SUGGESTION_DECISION",
+  "root_cause_type": [
+    "D2_GLOBAL_SUGGESTION_ACCEPT_DEFER_IGNORE_WITHDRAW_EXPIRY_STATE_SEMANTICS_INCOMPLETE",
+    "D3_SUGGESTION_DECISION_AUDIT_AND_DELIVERY_CORRELATION_CONTRACT_INCOMPLETE",
+    "E5_LIVE_ADOPTION_IGNORE_AND_HISTORICAL_TRIGGER_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "PARTIAL",
+    "conclusion": "B3 §11.2/Studio §11.5.6、Experience §9.1/9.2给出用户确认和EXP候选/Focus分离；产品体验§2.4给出有效期/去重；缺全局Suggestion ID/版本/Actor/来源与采纳、忽略、暂缓、过期、撤回状态/决策事件、再提示和副作用隔离合同。与MOH-015/011关联但不可把执行确认与建议采纳混同。"
+  },
+  "implementation": {
+    "FE": "MohenHost L77—100仅Demo选择固定suggestion，采纳启动模拟任务并notifySuggestionAdopted；EXP L426—433仅生成待目标确认候选；忽略Hint仅内存Ref。Live委托预览确认不是采纳Agent建议。",
+    "BE": "adapter-contract L94—96只是本地回调；未见Live通用建议服务或采纳/忽略事件接口；不把已有Studio U0专业确认为建议决定。",
+    "DATA": "DemoSession模拟候选/任务，内存忽略，无Live建议决定来源/版本/授权与可回读审计证明；不推断专业域决策不存在。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_GLOBAL_E2E_NOT_VERIFIED",
+    "facts": "Demo规格未运行，Batch-04真实拒绝零写和Batch-05 U0仅用户委托，不能外推真实建议；85历史触发未知保留。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "G-05"
+    ],
+    "context_or_dependency": [
+      "M5-02",
+      "G-04"
+    ],
+    "primary_wp": "NOT_VERIFIED",
+    "basis": "V1.73已核crosswalk；WP-G4-04仅共享Host、GL-003/GL-017/XWK-012，不据共享职责推定唯一能力级WP。"
+  },
+  "disposition": "全局建议版本、事件来源/用户明确采纳、忽略/暂缓/撤回/过期、再提示去重；采纳只生成合法候选或受控下一步，不修改事实/版本/授权；目标面重新确认及同源回执；真实正反例验收。",
+  "holds": "A_LINE_DESIGN_SUPPLEMENT_ONLY; B_NOT_ADMITTED; 85 TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED; G229 G_HOLD; A_G UNRESOLVED",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "specs/AGENT_CONTRACT.md",
+      "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+      "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task.ts",
+      "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/types.ts",
+      "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+    },
+    {
+      "path": "tests/unit/stc06-live-host-integration.test.ts",
+      "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十六批MOH-016_MOH-018_MOH-020提示_失败说明与建议采纳忽略三项施工准入核验报告_20261218_V0.1.md",
+      "blob_sha": "269f65e29ddd717fb4f4191102d8c97db15bdaf7"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-011-20261226.json",
+      "blob_sha": "b2e75848566548232c6fc2dbf9bf348c2753b33c"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/adapter-contract.ts",
+      "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/demo/demo-session.ts",
+      "blob_sha": "0730af876ba2d6e7d666694ca06daa2433444b1a"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/demo/DemoMohenAdapter.ts",
+      "blob_sha": "6daa1dfb98761c15721b5d10ba6fc3bbf8242787"
+    }
+  ],
+  "limitations": [
+    "仅只读证据审核；未新增运行、生产Schema查询、浏览器、CI、代码/设计/数据库/权限/部署操作。",
+    "当前根因裁定不代替历史触发准出、不自动准入施工。"
+  ],
+  "next_capability": "GAT-010"
+}

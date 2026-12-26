@@ -1,0 +1,136 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-017",
+  "capability_name": "对话历史连续性",
+  "master_order": 259,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "4898589d4580d5b720d678d37b5c573b22bf7a91",
+  "classification": "4 设计依据部分覆盖",
+  "verdict": "PD07_ACCEPTED_HISTORY_LIFECYCLE_CONTRACT_INCOMPLETE; LIVE_TASK_MESSAGE_PROJECTION_NOT_CONVERSATION_HISTORY; LOCAL_STUDIO_CONVERSATION_SCHEMA_VERIFIED_BUT_NO_ATTRIBUTED_ROWS",
+  "root_cause_type": [
+    "D2_CONVERSATION_HISTORY_SCOPE_SESSION_LIFECYCLE_NOT_TRANSLATED",
+    "D3_LIST_PAGINATION_CROSS_DEVICE_RECOVERY_RETENTION_DELETE_AND_AUTHORIZED_REFERENCE_CONTRACT_INCOMPLETE",
+    "E5_REAL_MULTI_TURN_HISTORY_RECOVERY_AND_PERMISSION_E2E_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "PARTIAL",
+    "conclusion": "PD-07已接受一个Agent身份、独立会话、合法授权摘要/引用、保留删除、历史不自动变授权。B3 §11.2/G-05、Experience §9.3明确ContextEnvelope不是完整历史；仍缺会话与消息生命周期、唯一持久化、列表/分页/追加、跨设备恢复、删除传播、审计分离及验收。与MOH-002共享同一D2/D3根因，不重复新增平行设计任务。"
+  },
+  "implementation": {
+    "FE": "Live Host real prompt + ResearchEvent 最近12条投影；Demo同Tab sessionStorage，不具备账号级完整历史列表、恢复或删除。",
+    "BE": "Studio conversations POST/GET及fine-capabilities owner过滤和append helper存在，不能外推全局；Host不调用会话API，只有研究Task status/events。",
+    "DATA": "继承MOH-002当时生产只读Schema：public.conversations有owner_user_id，RLS两策略、Runtime无DELETE；1条NULL Owner孤儿、0条归属，未读内容，不猜测归属。旧迁移缺列与生产已核事实区分；此次未刷新DB。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_GLOBAL_E2E_NOT_VERIFIED",
+    "facts": "Batch-04历史任务本人读回、跨面Host同一；Demo刷新规格不等于账号/跨设备连续；MOH-002核得旧Live E2E假定未接通，未重新执行。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "G-05"
+    ],
+    "context_or_dependency": [
+      "M5-02",
+      "G-04"
+    ],
+    "primary_wp": "NOT_VERIFIED",
+    "basis": "V1.73已核crosswalk；WP-G4-04仅共享Host、GL-003/GL-017/XWK-012，不据共享职责推定唯一能力级WP。"
+  },
+  "disposition": "按PD-07完成可执行会话/消息历史合同，真实同一用户多轮、刷新/重登录/设备切换、跨Project拒绝和授权摘要引用、分页/删除/审计回执；不复制ResearchTask及旧孤儿、不重做MOH-002共同根因。",
+  "holds": "A_LINE_DESIGN_SUPPLEMENT_ONLY; B_NOT_ADMITTED; 86 NOT_VERIFIED; G229 G_HOLD; A_G UNRESOLVED",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "specs/AGENT_CONTRACT.md",
+      "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+      "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task.ts",
+      "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/types.ts",
+      "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+    },
+    {
+      "path": "tests/unit/stc06-live-host-integration.test.ts",
+      "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十五批MOH-017_MOH-019全局会话与Host状态协调双项施工准入核验报告_20261218_V0.1.md",
+      "blob_sha": "d66e79937acb73a78d5bb58b3a989fe3ad75b512"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-002-20261226.json",
+      "blob_sha": "93a3e5865b9fcc7a10c2efccd9e00f394e890faa"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+    },
+    {
+      "path": "apps/web/app/api/studio/conversations/route.ts",
+      "blob_sha": "255966e73d04cd665fcd0cf0f7fc6f5e2c37f8f7"
+    },
+    {
+      "path": "apps/web/app/api/studio/conversations/[id]/route.ts",
+      "blob_sha": "e8c0fa2eaec0346ae7364ab392120629e4dd5e18"
+    },
+    {
+      "path": "apps/web/lib/fine-capabilities.ts",
+      "blob_sha": "ab5a52d6ea9d8cb7f185edcbdc1df64fa7b21620"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/demo/demo-session.ts",
+      "blob_sha": "0730af876ba2d6e7d666694ca06daa2433444b1a"
+    }
+  ],
+  "limitations": [
+    "仅只读证据审核；未新增运行、生产Schema查询、浏览器、CI、代码/设计/数据库/权限/部署操作。",
+    "当前根因裁定不代替历史触发准出、不自动准入施工。"
+  ],
+  "next_capability": "MOH-019"
+}

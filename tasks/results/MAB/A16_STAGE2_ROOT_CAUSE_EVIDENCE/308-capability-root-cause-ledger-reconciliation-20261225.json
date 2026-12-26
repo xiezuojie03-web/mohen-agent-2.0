@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "6cf91c84ba4ccd4fa1fb38448493c93beb9fb550",
+  "source_head": "4898589d4580d5b720d678d37b5c573b22bf7a91",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 42,
+    "remaining_capabilities": 37,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 148,
-    "total_adjudicated_count_reported": 266,
-    "total_adjudicated_with_retrievable_detailed_decision": 257,
-    "next_capability_id": "MOH-017",
+    "a16_new_root_cause_adjudications": 153,
+    "total_adjudicated_count_reported": 271,
+    "total_adjudicated_with_retrievable_detailed_decision": 262,
+    "next_capability_id": "GAT-010",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -8080,66 +8080,214 @@
       "order": 259,
       "capability_id": "MOH-017",
       "capability_name": "对话历史连续性",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "4 设计依据部分覆盖",
-      "current_strategy_design_gap": "设计依据部分覆盖；存在可定位的合同缺口；先补设计，不将第三步状态作为设计分类依据。",
-      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE"
+      "current_strategy_design_gap": "PD-07已接受一个Agent身份、独立会话、合法授权摘要/引用、保留删除、历史不自动变授权。B3 §11.2/G-05、Experience §9.3明确ContextEnvelope不是完整历史；仍缺会话与消息生命周期、唯一持久化、列表/分页/追加、跨设备恢复、删除传播、审计分离及验收。与MOH-002共享同一D2/D3根因，不重复新增平行设计任务。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; PD07_ACCEPTED_HISTORY_LIFECYCLE_CONTRACT_INCOMPLETE; LIVE_TASK_MESSAGE_PROJECTION_NOT_CONVERSATION_HISTORY; LOCAL_STUDIO_CONVERSATION_SCHEMA_VERIFIED_BUT_NO_ATTRIBUTED_ROWS",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "PD07_ACCEPTED_HISTORY_LIFECYCLE_CONTRACT_INCOMPLETE; LIVE_TASK_MESSAGE_PROJECTION_NOT_CONVERSATION_HISTORY; LOCAL_STUDIO_CONVERSATION_SCHEMA_VERIFIED_BUT_NO_ATTRIBUTED_ROWS",
+        "root_cause_type": [
+          "D2_CONVERSATION_HISTORY_SCOPE_SESSION_LIFECYCLE_NOT_TRANSLATED",
+          "D3_LIST_PAGINATION_CROSS_DEVICE_RECOVERY_RETENTION_DELETE_AND_AUTHORIZED_REFERENCE_CONTRACT_INCOMPLETE",
+          "E5_REAL_MULTI_TURN_HISTORY_RECOVERY_AND_PERMISSION_E2E_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-017-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "G-05"
+        ],
+        "supporting_mapping_edges": [
+          "M5-02",
+          "G-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-05"
+        ],
+        "context_or_dependency_ids": [
+          "M5-02",
+          "G-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 260,
       "capability_id": "MOH-019",
       "capability_name": "Host与工作面状态协调",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "设计依据完整；FE/BE/DATA至少一层仍有工程缺口，进入工程整改；第三步状态原样继承。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "B3 G-04/G-05 §11.2/13.6.1、Experience §10.1/10.3规定唯一Host、三轴独立、当前Adapter、唯一任务真源、目标重验；现有设计足以施工。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; SHARED_LIVE_HOST_TASK_SUBSCRIPTION_PRESENT; STUDIO_ADMIN_ADAPTER_STALE_REENTRY_AND_ACTIVE_TASK_SWITCH_COORDINATION_GAP",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "SHARED_LIVE_HOST_TASK_SUBSCRIPTION_PRESENT; STUDIO_ADMIN_ADAPTER_STALE_REENTRY_AND_ACTIVE_TASK_SWITCH_COORDINATION_GAP",
+        "root_cause_type": [
+          "E3_STALE_ADAPTER_REGISTRATION_AND_TASK_PROJECTION_CONTEXT_MISMATCH",
+          "E5_MULTI_TASK_SWITCH_AND_SIX_WORKFACE_COORDINATION_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-019-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "G-04"
+        ],
+        "supporting_mapping_edges": [
+          "G-05",
+          "C-06"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-04"
+        ],
+        "context_or_dependency_ids": [
+          "G-05",
+          "C-06"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 261,
       "capability_id": "MOH-016",
       "capability_name": "自动提示与轻提示",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "4 设计依据部分覆盖",
-      "current_strategy_design_gap": "B3 §11.2定义HINT/轻提示、事件依据、用户忽略/关闭等交互；产品体验合同§2.4定义提示内容和有效期，但未明确静音/频率/类型偏好是否持久化、账户/设备/工作面作用范围、同步/恢复和重置规则。",
-      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE"
+      "current_strategy_design_gap": "B3 §11.7.12已补PD-03账号默认/工作面临时覆盖/类型/必送达；Experience UI §2.4规定可核事件/证据/原因/有效期/去重键/可选动作。历史偏好缺口已解决，不重复。全局候选触发/频率和相关性约束、去重作用域、已忽略后再次提示条件及提示投递/回执生命周期仍未施工级闭合。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; PD03_PREFERENCE_POLICY_COMPLETE_AND_ACCOUNT_READ_WRITE_VERIFIED; LIVE_HINT_GENERATION_ABSENT_IN_REVIEWED_HOST; HINT_LIFECYCLE_DEDUP_AND_FREQUENCY_CONTRACT_PARTIAL",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "PD03_PREFERENCE_POLICY_COMPLETE_AND_ACCOUNT_READ_WRITE_VERIFIED; LIVE_HINT_GENERATION_ABSENT_IN_REVIEWED_HOST; HINT_LIFECYCLE_DEDUP_AND_FREQUENCY_CONTRACT_PARTIAL",
+        "root_cause_type": [
+          "D2_HINT_CANDIDATE_TRIGGER_DEDUP_SUPPRESSION_LIFECYCLE_DESIGN_PARTIAL",
+          "D3_HINT_DELIVERY_EVENT_AND_PERSISTENCE_CONTRACT_INCOMPLETE",
+          "E3_LIVE_PROACTIVE_HINT_GENERATION_AND_PROMPT_TYPES_NOT_CONNECTED",
+          "E5_HISTORICAL_TRIGGER_AND_LIVE_E2E_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-016-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "G-04"
+        ],
+        "supporting_mapping_edges": [
+          "M5-02",
+          "G-05"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-04"
+        ],
+        "context_or_dependency_ids": [
+          "M5-02",
+          "G-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 262,
       "capability_id": "MOH-018",
       "capability_name": "失败与不可执行说明",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
-      "current_strategy_classification": "7 证据不足，待核实",
-      "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; HISTORICAL_TRIGGER_EVIDENCE_MISSING; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
+      "current_strategy_design_gap": "旧第7类仅因旧触发证据未知。B3 §2.5/11.2/13.6.1/G-05、Experience §9.3、API §10.7与产品体验§2.4已明示状态区分、失败关闭、责任原因和恢复/未知提交对账条件，G-05直接边现已确认；当前设计足以核现有实现，不更改85历史触发裁定。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; CURRENT_B3_TYPED_FAILURE_AND_RECOVERY_CONTRACT_COMPLETE; EXISTING_SPECIALIST_FAILURE_GUARDS_VERIFIED; LIVE_EVENTS_FETCH_FAILURE_SILENTLY_DISCARDED; HISTORICAL_TRIGGER_REMAINS_UNVERIFIED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "CURRENT_B3_TYPED_FAILURE_AND_RECOVERY_CONTRACT_COMPLETE; EXISTING_SPECIALIST_FAILURE_GUARDS_VERIFIED; LIVE_EVENTS_FETCH_FAILURE_SILENTLY_DISCARDED; HISTORICAL_TRIGGER_REMAINS_UNVERIFIED",
+        "root_cause_type": [
+          "E3_LIVE_EVENT_READ_FAILURE_SILENTLY_DISCARDED_WITH_FALSE_FRESH_PROJECTION",
+          "E3_HOLD_PROJECTION_DOES_NOT_RELIABLY_EXPOSE_RESPONSIBILITY_AND_RECOVERY_ACTION",
+          "E5_REAL_LIVE_FAILURE_JOURNEY_AND_HISTORICAL_TRIGGER_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-018-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "G-05"
+        ],
+        "supporting_mapping_edges": [
+          "G-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-05"
+        ],
+        "context_or_dependency_ids": [
+          "G-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 263,
       "capability_id": "MOH-020",
       "capability_name": "用户采纳/忽略建议",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "4 设计依据部分覆盖",
-      "current_strategy_design_gap": "B3 §11.2/§11.5.11.6定义用户可忽略建议、Agent不得自动采纳事实/计划/保存/授权；但未形成全局建议的接受/暂缓/忽略状态机、决策事件/审计记录、重复建议抑制及“接受建议”与“执行其副作用”分离的完整合同。",
-      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE"
+      "current_strategy_design_gap": "B3 §11.2/Studio §11.5.6、Experience §9.1/9.2给出用户确认和EXP候选/Focus分离；产品体验§2.4给出有效期/去重；缺全局Suggestion ID/版本/Actor/来源与采纳、忽略、暂缓、过期、撤回状态/决策事件、再提示和副作用隔离合同。与MOH-015/011关联但不可把执行确认与建议采纳混同。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; GLOBAL_SUGGESTION_DECISION_LIFECYCLE_CONTRACT_PARTIAL; DEMO_ADOPTION_ONLY_WITH_EXP_PENDING_CANDIDATE; LIVE_TASK_CONFIRMATION_NOT_SUGGESTION_DECISION",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "GLOBAL_SUGGESTION_DECISION_LIFECYCLE_CONTRACT_PARTIAL; DEMO_ADOPTION_ONLY_WITH_EXP_PENDING_CANDIDATE; LIVE_TASK_CONFIRMATION_NOT_SUGGESTION_DECISION",
+        "root_cause_type": [
+          "D2_GLOBAL_SUGGESTION_ACCEPT_DEFER_IGNORE_WITHDRAW_EXPIRY_STATE_SEMANTICS_INCOMPLETE",
+          "D3_SUGGESTION_DECISION_AUDIT_AND_DELIVERY_CORRELATION_CONTRACT_INCOMPLETE",
+          "E5_LIVE_ADOPTION_IGNORE_AND_HISTORICAL_TRIGGER_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-020-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "G-05"
+        ],
+        "supporting_mapping_edges": [
+          "M5-02",
+          "G-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-05"
+        ],
+        "context_or_dependency_ids": [
+          "M5-02",
+          "G-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 264,
@@ -8815,11 +8963,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "MOH-017",
-    "MOH-019",
-    "MOH-016",
-    "MOH-018",
-    "MOH-020",
     "GAT-010",
     "AST-002",
     "AST-003",

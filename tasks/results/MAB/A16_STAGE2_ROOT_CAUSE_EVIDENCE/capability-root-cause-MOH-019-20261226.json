@@ -1,0 +1,131 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-019",
+  "capability_name": "Host与工作面状态协调",
+  "master_order": 260,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "4898589d4580d5b720d678d37b5c573b22bf7a91",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "SHARED_LIVE_HOST_TASK_SUBSCRIPTION_PRESENT; STUDIO_ADMIN_ADAPTER_STALE_REENTRY_AND_ACTIVE_TASK_SWITCH_COORDINATION_GAP",
+  "root_cause_type": [
+    "E3_STALE_ADAPTER_REGISTRATION_AND_TASK_PROJECTION_CONTEXT_MISMATCH",
+    "E5_MULTI_TASK_SWITCH_AND_SIX_WORKFACE_COORDINATION_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "B3 G-04/G-05 §11.2/13.6.1、Experience §10.1/10.3规定唯一Host、三轴独立、当前Adapter、唯一任务真源、目标重验；现有设计足以施工。"
+  },
+  "implementation": {
+    "FE": "host-context L293—328按pathname读取Adapter并换面退订；Studio/Admin IfAbsent无卸载, 重入可能复用旧Ref（MOH-001共同根因）；Studio L415—423同步只在无当前Project时选择新Project；live-task-store L456—478只在无任何taskId时adopt，新本人历史任务不能覆盖仍跟踪终态的旧任务，未见显式任务切换协调。保留旧任务身份的安全意图，不能直接用新情境替换旧回执。",
+    "BE": "同一真实M5 status/events已有Owner隔离与轮询；不新建第二Task真源。空getAllowedActions为安全降级，不作为缺陷；六面订阅并非旧no-op。",
+    "DATA": "共享Host内存投影/任务事件源与工作面Project/Revision不是同一对象；未见精确协调任务选择和消费确认回执；本轮不改数据，不要求新增平行存储。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_GLOBAL_E2E_NOT_VERIFIED",
+    "facts": "Batch-04六面Host计数1及真实Studio委托与任务读取已证，非多任务或卸载重入测试；CI仅Playwright --list。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "G-04"
+    ],
+    "context_or_dependency": [
+      "G-05",
+      "C-06"
+    ],
+    "primary_wp": "NOT_VERIFIED",
+    "basis": "V1.73已核crosswalk；WP-G4-04仅共享Host、GL-003/GL-017/XWK-012，不据共享职责推定唯一能力级WP。"
+  },
+  "disposition": "在同一用户A/B两个Project/Task切换、终态/运行态/返回重入时，明确面板是所选任务或后台任务，精确Ref和回执不混；真实浏览器验证六面切换/撤权/刷新且不重建任务。先去重MOH-001 Adapter残留。",
+  "holds": "86 NOT_VERIFIED; G229 G_HOLD; A_G UNRESOLVED; B admission unchanged",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "specs/AGENT_CONTRACT.md",
+      "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+      "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task.ts",
+      "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/types.ts",
+      "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+    },
+    {
+      "path": "tests/unit/stc06-live-host-integration.test.ts",
+      "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十五批MOH-017_MOH-019全局会话与Host状态协调双项施工准入核验报告_20261218_V0.1.md",
+      "blob_sha": "d66e79937acb73a78d5bb58b3a989fe3ad75b512"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-008-20261226.json",
+      "blob_sha": "951b4933112476d2c94a5b401003cde7d377f152"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/adapter-contract.ts",
+      "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-task-sync.ts",
+      "blob_sha": "6ff1ca08d7947d8c68b3d704cb59abba51be77fe"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+    }
+  ],
+  "limitations": [
+    "仅只读证据审核；未新增运行、生产Schema查询、浏览器、CI、代码/设计/数据库/权限/部署操作。",
+    "当前根因裁定不代替历史触发准出、不自动准入施工。"
+  ],
+  "next_capability": "MOH-016"
+}

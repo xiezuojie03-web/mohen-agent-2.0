@@ -1,0 +1,119 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-018",
+  "capability_name": "失败与不可执行说明",
+  "master_order": 262,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "4898589d4580d5b720d678d37b5c573b22bf7a91",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "CURRENT_B3_TYPED_FAILURE_AND_RECOVERY_CONTRACT_COMPLETE; EXISTING_SPECIALIST_FAILURE_GUARDS_VERIFIED; LIVE_EVENTS_FETCH_FAILURE_SILENTLY_DISCARDED; HISTORICAL_TRIGGER_REMAINS_UNVERIFIED",
+  "root_cause_type": [
+    "E3_LIVE_EVENT_READ_FAILURE_SILENTLY_DISCARDED_WITH_FALSE_FRESH_PROJECTION",
+    "E3_HOLD_PROJECTION_DOES_NOT_RELIABLY_EXPOSE_RESPONSIBILITY_AND_RECOVERY_ACTION",
+    "E5_REAL_LIVE_FAILURE_JOURNEY_AND_HISTORICAL_TRIGGER_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "旧第7类仅因旧触发证据未知。B3 §2.5/11.2/13.6.1/G-05、Experience §9.3、API §10.7与产品体验§2.4已明示状态区分、失败关闭、责任原因和恢复/未知提交对账条件，G-05直接边现已确认；当前设计足以核现有实现，不更改85历史触发裁定。"
+  },
+  "implementation": {
+    "FE": "live-task-store L202—264 status失败/401/403/404有清晰提示和清理；events请求未知或非OK时eventsBody=null，流程继续派生messages并emit error:null；终态停止轮询，事件不可用被投影为仅prompt且无明确不完整提醒。live-task.ts L235—258普通hold映射可解释原因，但未知hold、missingRequirements、settlement直接呈现内部码且无统一责任/解除动作保证。",
+    "BE": "真实专业Owner-only状态和事件、未知提交同幂等对账、reconciliation_required控制存在，不能把它们当全局错误降级PASS；TaskReceipt next_allowed_actions仍按服务端返回。",
+    "DATA": "已有任务/Checkpoint/事件与对账回执；事件读取失败不等于数据不存在；仅证明现有消费者未表达失败，不重建持久化真源。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_GLOBAL_E2E_NOT_VERIFIED",
+    "facts": "Batch-04生产五面缺Project的拒绝、本人事件200/异主403/匿名401；Batch-01 production resume 409 reconciliation_required零副作用已证；Batch-05预算hold回执已证。无新浏览器/网络故障注入；历史85触发未恢复，仍NOT_VERIFIED。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "G-05"
+    ],
+    "context_or_dependency": [
+      "G-04"
+    ],
+    "primary_wp": "NOT_VERIFIED",
+    "basis": "V1.73已核crosswalk；WP-G4-04仅共享Host、GL-003/GL-017/XWK-012，不据共享职责推定唯一能力级WP。"
+  },
+  "disposition": "现有status成功/events失败、无效响应、超时、权限撤回、未知提交、预算/HOLD、缺源等分开验证，保留最后合法历史或清理越权缓存，标记部分/未知及真实原因责任/下一允许动作，恢复可核对且不多计费；历史触发不制造。",
+  "holds": "85 TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED; G229 G_HOLD; A_G UNRESOLVED; old C no A/B admission retained; do not auto-admit engineering",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "specs/AGENT_CONTRACT.md",
+      "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+      "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task.ts",
+      "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/types.ts",
+      "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+    },
+    {
+      "path": "tests/unit/stc06-live-host-integration.test.ts",
+      "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十六批MOH-016_MOH-018_MOH-020提示_失败说明与建议采纳忽略三项施工准入核验报告_20261218_V0.1.md",
+      "blob_sha": "269f65e29ddd717fb4f4191102d8c97db15bdaf7"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH01_RECONCILE_PROD_VERIFY_20261222.json",
+      "blob_sha": "f9b992500f9c66f9a950929d1aed4eed3cf207a3"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+      "blob_sha": "77cfc7d2a583a8273ee30b7c2ca51418106361ab"
+    }
+  ],
+  "limitations": [
+    "仅只读证据审核；未新增运行、生产Schema查询、浏览器、CI、代码/设计/数据库/权限/部署操作。",
+    "当前根因裁定不代替历史触发准出、不自动准入施工。"
+  ],
+  "next_capability": "MOH-020"
+}
