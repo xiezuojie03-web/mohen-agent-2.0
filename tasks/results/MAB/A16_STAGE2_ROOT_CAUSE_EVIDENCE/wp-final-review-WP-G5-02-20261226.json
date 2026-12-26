@@ -1,0 +1,200 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "fa1a39fd54946d356c4652bda697904a6ecd39bc",
+  "scope": {
+    "wp": "WP-G5-02",
+    "batch": "Batch-15",
+    "capabilities": [
+      "EXP-016",
+      "EXP-017",
+      "EXP-019",
+      "EXP-020",
+      "EXP-021",
+      "EXP-022",
+      "EXP-023",
+      "EXP-024",
+      "EXP-032"
+    ],
+    "user_journey": "A user starts an Explore session, asks questions, changes focus, accepts/rejects candidates, creates branches, follows a Trail, saves private discoveries, refreshes/reopens and continues from a valid checkpoint; owner-only isolation holds at API and database layers."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-15.md",
+      "blob_sha": "d4d8ea24d26df02d98f22cb7158800ed25d9dff0"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md",
+      "blob_sha": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G5-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "c234e1f1eb65411046e30eec92d9c6ec79a8ac75"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "blob_sha": "0bfcfc8260220c49145497a096be8fc6684538b6"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+      "blob_sha": "37b88bfd99fb4034b1d21d6234920f1adc7081e6"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/surfaces/route.ts",
+      "blob_sha": "0772ad27a181bc0e2c3b01b086f97f5d5f7fa7a2"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+      "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/insight-views/route.ts",
+      "blob_sha": "4943cd3f57e2b6bfb30a13480c248926409cb130"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/share/route.ts",
+      "blob_sha": "789ba0d03907e4969039714553e5e81b2064fc9c"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/lib/exploration-model.ts",
+      "blob_sha": "d3c00e405cb34fd1f2bf9b3c89eac5713c9b2ffe"
+    },
+    {
+      "path": "apps/web/app/lib/exploration/demo-exploration-repository.ts",
+      "blob_sha": "0443465326a9690b941338d281a4aaa3a156a3ca"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/demo/demo-session.ts",
+      "blob_sha": "0730af876ba2d6e7d666694ca06daa2433444b1a"
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "blob_sha": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d"
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb"
+    },
+    {
+      "path": "supabase/migrations/202610281000_explore_sessions.sql",
+      "blob_sha": "b7bfe557f9a9fb7b8e62d8cf9d85bd1adc1bad7a"
+    },
+    {
+      "path": "supabase/migrations/202610291500_explore_session_manage.sql",
+      "blob_sha": "e0c1ef5c658f9a8f40c82b7e872c004edbb3a98f"
+    },
+    {
+      "path": "supabase/migrations/202610292000_content_ownership.sql",
+      "blob_sha": "a35f50c2ba64bf8e3d3006689284cdbb7e57c86f"
+    },
+    {
+      "path": "tests/unit/stc02-exp-session-owner-only.test.ts",
+      "blob_sha": "804739a40a039d9eafda903ee30ac2549c1ea765"
+    },
+    {
+      "path": "tests/unit/stc02-exploration-model.test.ts",
+      "blob_sha": "f3b959b1f3bffe50ccb06fd1f28fcc1df9cc8a37"
+    },
+    {
+      "path": "tests/e2e/stc02-exp-session-owner-only.spec.ts",
+      "blob_sha": "80fdfd45182a06123550b68c8e0ca51156fc179e"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production Blob match for ExploreWorkbench and session POST/GET/return routes. The Live metadata-only behavior and WATCH-origin source snapshot/return behavior are the deployed behavior.",
+  "verified_positive": [
+    "EXP-032 metadata GET is now integrated in ExploreWorkbench: when session_id is supplied in LIVE mode, the UI performs one Owner-only GET and displays only session_id/intent/title/archived/created_at/origin keys; it does not expose owner_user_id.",
+    "Batch-15 production QA passed 18/18: anonymous session endpoints 401, owner metadata GET 200, cross-owner and peer access 403, missing session fail closed, QA session archived, existing sessions unchanged, browser owner entry had only GET requests and no unexpected errors.",
+    "Batch-19 production QA passed the WATCH→EXP source snapshot path: POST creates/reuses an Owner session with exact work/revision/chapter and handoff_key idempotency; GET rechecks current source eligibility; /return restores only the exact current Watch anchor and rejects superseded/archived/invalid origins.",
+    "All session API paths use server-side session/Owner checks; Demo state is namespaced and separate from Live."
+  ],
+  "findings": [
+    {
+      "id": "G5-02-E1",
+      "capability": "EXP-016/020/021/022",
+      "type": "No Live session creation or persistence of the eight Experience state objects",
+      "severity": "material",
+      "finding": "ExploreWorkbench explicitly does not create sessions, list sessions, write Trail/Branch/Checkpoint or restore state; it only reads metadata when session_id is already supplied. Direct /explore entry creates no Live session. exploration-model contains Session/Focus/Candidate/Transition/Trail/Branch/ObservationState/EvidenceContext but is pure in-memory; TransitionRecord.committed is always false. Demo repository/sessionStorage persistence is Demo-only. The explore_sessions table stores only intent/title/archived/origin_snapshot/owner/created_at metadata, not Focus/Candidate/Trail/Branch/Transition/Checkpoint/EvidenceContext state.",
+      "responsibility": "H-12 Live persistence implementation gap; do not present Demo memory/sessionStorage as Live persistence. Use the existing Experience Contract and approved Host/runtime only."
+    },
+    {
+      "id": "G5-02-E2",
+      "capability": "EXP-020/021/022",
+      "type": "Existing session query/surfaces/insight routes are not a persisted user journey",
+      "severity": "material",
+      "finding": "POST /sessions/:id/query calls runResearch and returns a response but does not append a session event or persist answer/Focus/Trail. GET /surfaces returns a global read-model summary, not session-specific state. POST /insight-views returns a generated graph but does not save a private DiscoveryRecord. ExploreWorkbench does not call query/surfaces/insight-views/share routes; Batch-15 browser owner entry issued only GET metadata. The UI's actual Live search uses the global search route, not the session query route.",
+      "responsibility": "Engineering integration/persistence gap; no new API or parallel event store. Use the existing Experience/Host contracts when H-12 prerequisites are authorized."
+    },
+    {
+      "id": "G5-02-E3",
+      "capability": "EXP-023",
+      "type": "Private DiscoveryRecord is design-only; no B-line save",
+      "severity": "material",
+      "finding": "B3 V1.60 §11.4.6 defines DiscoveryRecord identity/revision/owner/source/evidence/rights/lifecycle as A-line design supplement only. Current insight-views endpoint returns a transient generated graph; it is not a user-confirmed SAVE_INSIGHT, does not persist record_id/revision/source/evidence/rights and does not create DiscoveryRecord. No private discovery write path is connected; Batch-15 card explicitly keeps B-line DEFER/HOLD.",
+      "responsibility": "B-line remains unauthorized/deferred; preserve D03/EXP-023 boundaries and do not create private records or claim saving without an explicit authorized write path."
+    },
+    {
+      "id": "G5-02-E4",
+      "capability": "EXP-024",
+      "type": "No checkpoint-backed continuation across focus/branch paths",
+      "severity": "material",
+      "finding": "Batch-19 adds a verified WATCH-origin source snapshot and exact return anchor, but this is only navigation context. It does not restore Explore Focus/Candidate/Trail/Branch/Transition/EvidenceContext. No Checkpoint object or endpoint exists; user cannot continue an EXP research path after refresh or resume an authorized branch from a saved checkpoint.",
+      "responsibility": "H-12/Experience checkpoint prerequisite; do not infer focus from origin_snapshot or URL anchors."
+    },
+    {
+      "id": "G5-02-E5",
+      "capability": "H-10",
+      "type": "Database-level Owner isolation remains unverified",
+      "severity": "limited",
+      "finding": "Batch-15 proves application-level 401/403 Owner checks, but the prior WP report found DATABASE_URL uses a direct pool without request-scoped mohen_app_runtime identity; deployment connection role was not read, and RLS/GRANT behavior is not proven. RLS enabled on explore_sessions is not by itself proof of Owner isolation. Do not overstate API-level checks as database RLS PASS.",
+      "responsibility": "Keep H-10 HOLD until connection identity and DB-level RLS/GRANT are independently verified; no production secret or role query was performed in this review."
+    },
+    {
+      "id": "G5-02-E6",
+      "capability": "EXP-017/019",
+      "type": "Live Host preference persistence not demonstrated",
+      "severity": "limited",
+      "finding": "Current ExploreWorkbench contains no personal/preferences or preference persistence call; Live session metadata is the only session-bound state. Prior G4-04 already identified EXP-019 layout preference not persisted. The shared Host contract is not evidence that EXP-specific preference state is saved and restored.",
+      "responsibility": "Reuse the existing Host preference path; do not create a second preference store. Inherit the existing G4-04 finding rather than duplicating implementation work."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH15_METADATA_18_OF_18_AND_BATCH19_WATCH_EXP_HANDOFF"
+  },
+  "user_experience_judgment": "In LIVE mode, a user arriving from WATCH can see a verified source snapshot, read basic session metadata and return to the exact source chapter if it remains eligible. The user cannot resume the Explore research path: no Focus, Candidate, Trail, Branch, Transition, Checkpoint or private DiscoveryRecord is restored or persisted. A direct Explore entry does not create a session. Demo has rich in-memory paths but is explicitly not Live.",
+  "verified_limits": [
+    "Batch-15 browser owner entry performed only GET /api/explore/sessions/:id; no POST/query/surfaces/insight-views/share requests were made by the UI.",
+    "Batch-15 18/18 is Owner metadata/privacy verification, not full session persistence verification.",
+    "Batch-19 16/16 is WATCH-origin handoff/return verification, not EXP Focus/Trail/Branch restoration.",
+    "No production DB role, RLS/GRANT or session content was queried in this review."
+  ],
+  "next": "Proceed to WP-G3-01, the first WP in Batch-16. Preserve H-10 HOLD and H-12 Live persistence HOLD."
+}

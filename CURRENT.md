@@ -1,9 +1,9 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-A01—A15原审计已完成；A16持续执行。V1.178 §10.6.305：308能力已核验（306有可回读裁定、2明确保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核32/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。WP-G5-05 PARTIAL_WITH_FINDINGS：纯计算与消费端逐请求重核存在，但无APPLIED事件处理器；生产22条事件全BLOCKED、964条依赖边无Revision绑定；Batch16/19不是事件传播PASS。下一WP-G5-02。
+A01—A15原审计已完成；A16持续执行。V1.179 §10.6.306：308能力已核验（306有可回读裁定、2明确保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核33/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。WP-G5-02 PARTIAL_WITH_FINDINGS：EXP-032 Owner元数据GET及Batch19来源交接/返回有正向证据；Live Focus/Candidate/Trail/Branch/Checkpoint/DiscoveryRecord未持久化；H-10数据库隔离未验证、H-12继续HOLD。下一WP-G3-01。
 
 
-- **唯一当前有效综合审计报告：[V1.178](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+- **唯一当前有效综合审计报告：[V1.179](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 - 审计状态与唯一续接入口：[CURRENT_PRODUCT_GAP_AUDIT.md](tasks/implementation/MAB/CURRENT_PRODUCT_GAP_AUDIT.md)
 - V0.5、V0.6、V0.7、V0.8、V0.9及V1.0—V1.49均保留为历史事实/规则/定位来源，不再作为并列当前有效成果。
 - 当前判断：A01高层设计主干具备；A02存在系统设计总承接缺口；A03/A04/A06/A08/A13按具体合同区分设计与工程责任；A05/A09/A10/A11/A12/A14/A15保留各自定点设计补齐和/或工程验证事项。A01—A15完整问题登记统一见V1.0第9章；A16既有事实与证据见V1.18继承的V1.17历史成果：308项当前B3 V1.73定位首轮重建完成，198项稳定ID锚点、2项精确章节定位、108项待重建；40个WP卡面状态40/40重建完成（8整卡准出、32限制性整卡准出）；109/308个唯一能力ID根因已裁定，并取得当时Supabase生产只读快照；阶段1新增9项独立裁定（MOH-010、STD-006、STD-B01—B06、STD-R03），累计118/308、余190项；40项Mapping当时0/40全量通过。上述已完成成果全部继承、不重做。余190项能力根因、40项Mapping关系/验收及跨组复核仍须完成，但不再按旧线性顺序推进；新审计主线及执行规则见V1.18第10.6.18节。
@@ -16,7 +16,7 @@ A01—A15原审计已完成；A16持续执行。V1.178 §10.6.305：308能力已
 
 ## 当前断点
 
-**A16当前审计断点（2026-12-26；main HEAD 9088c767afde56f699eed4f0ed441f83515ca61e）：** 唯一综合审计报告V1.178 §10.6.305；308能力已核验（306有可回读裁定、2明确保留）；308×40结构双向一致（289证实关系、19明确保留）；WP独立终核32/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。WP-G5-05独立终核PARTIAL_WITH_FINDINGS：computePreciseInvalidation只计算并返回BLOCKED请求；gate-revoke当前返回INDEPENDENT_GATE_REVOCATION_REQUIRED/503；生产22条事件全BLOCKED，20条Gate事件无affected revisions/dependency paths，2条为P08样本；964条world.dependency_edges均无ClaimRevision绑定。Batch16/19仅证明消费端逐请求重核。下一项唯一任务：WP-G5-02（Batch-15第一张卡）。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G5-05-20261226.json。
+**A16当前审计断点（2026-12-26；main HEAD fa1a39fd54946d356c4652bda697904a6ecd39bc）：** 唯一综合审计报告V1.179 §10.6.306；308能力已核验（306有可回读裁定、2明确保留）；308×40结构双向一致（289证实关系、19明确保留）；WP独立终核33/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。WP-G5-02独立终核PARTIAL_WITH_FINDINGS：Live只读取Owner元数据，不创建/持久化/恢复Focus、Candidate、Trail、Branch、Transition、Checkpoint或DiscoveryRecord；Batch15 18/18证明元数据与API层Owner隔离，Batch19 16/16证明WATCH来源快照和精确返回；两者不证明研究状态恢复。H-10数据库RLS/连接角色未验证，H-12继续HOLD。下一项唯一任务：WP-G3-01（Batch-16第一张卡）。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G5-02-20261226.json。
 
 **A16历史审计断点（2026-12-25；main HEAD核验起点 `6d495cb2727745118e2723e008cd6cd25ef82a75`）：** 唯一综合报告V1.80 §10.6.106。308项能力根因裁定139/308（130项详细裁定、9项历史叙述待补、169项待裁定）；40项Mapping首轮子责任核验40/40、最终PASS 0/40；40个WP独立状态复核未完成。HOM-011确认HOME Live源端与EXP目标对象重核/ContextEnvelope未汇合；WP-G4-03仅拥有源端，目标端WP责任待最终追溯。下一项唯一能力断点：**HOM-016**。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-011-20261225.json`；逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`。A16只读审计不绕过G5或制造Live对象；继续按308母表顺序执行。
 
