@@ -1,0 +1,134 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audited_at": "2026-12-26",
+  "source_head": "e908324cedf683441f76cf8a2c25e15a1a2c4357",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS; prior holds retained",
+  "capability_id": "EXP-025",
+  "capability_name": "EXP与Studio交接",
+  "verdict": "C08_DIRECTIONAL_CONTRACT_PRESENT_UNDER_XWK004; EXP025_CLASS7_UNASSIGNED; LIVE_HANDOFF_NOT_CONNECTED",
+  "root_cause_type": "D_E_CAPABILITY_LEVEL_SCOPE_UNVERIFIED; RELATED_C08_ENGINEERING_GAP",
+  "user_behavior": "用户探索时确认将具体发现或有据问题交给Studio形成可编辑研究Brief，用户确认后才启动真实任务，并可返回原探索。",
+  "design_basis": "B3 §11.4.10/§11.9 C-08源端专属合同已由WP-G5-04完成：用户明确确认→G-05 Envelope、精确引用→U0草稿→再确认后真Task；目标端重新鉴权。C-08是连接ID，不是第41 Mapping；WP-G5-04明确排除EXP-025/026，XWK-004 A线及EXP-027相关，不能把该合同推作第7类EXP-025直接主责。",
+  "engineering": [
+    "当前Workbench仅HOME/WATCH来源和只读Live检索，无Studio明确交接按钮或C08持久Envelope。WP-G5-04明确C08 Live未接。Batch18/19仅HOME/EXP/WATCH窄路径不替代Studio U0；C06唯一Host也不是有效本人项目及C08回执。明确记录相关C08工程缺口，而EXP025独立责任待证。"
+  ],
+  "wp_mapping": {
+    "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+    "direct_formal40_mapping_ids": [],
+    "context_dependency_ids": [
+      "C-06",
+      "X-03",
+      "S-01",
+      "G-05"
+    ]
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md",
+      "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c4bae722a664bcc2113045f670781f8e6e4394b6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-03_历史空间证据S1-S5定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c7648ec7144cd73c10035e2c235b8b0bef58d267"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-01-20261225.json",
+      "blob_sha": "a388425f9223229ab57800778ce03dadf664cd1a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-04-20261225.json",
+      "blob_sha": "d280acb2a16aca543088187ab7be8e964197cd2a"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreSpatialPanel.tsx",
+      "blob_sha": "50b5ff8e79a948e87df7735fb3931af10a8293c3"
+    },
+    {
+      "path": "apps/web/app/api/explore/spatial/route.ts",
+      "blob_sha": "19124b16f255e4f94f9e213fd6173afc74f8c378"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreSurface.tsx",
+      "blob_sha": "73ee1fa1b7b62ac35445ffc4e1c9abd9b5906f62"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve.ts",
+      "blob_sha": "07aace7410cba04d391516225a9119c7c8ad6fb2"
+    },
+    {
+      "path": "apps/web/lib/relation-edge-evidence.ts",
+      "blob_sha": "7ddb9164301ff8e2d09d37541d36c6bd51cd7620"
+    },
+    {
+      "path": "packages/data-access/src/historical-space-evidence-repository.mjs",
+      "blob_sha": "ac6a24c522a231838e02b7d6fce70d7095c6ddbb"
+    },
+    {
+      "path": "apps/web/lib/spatial-evidence-view.ts",
+      "blob_sha": "28f23d834ecf88392e6a533e2304115097713c8c"
+    },
+    {
+      "path": "apps/web/app/api/explore/search/route.ts",
+      "blob_sha": "cc0773ed718b5e20750ceba93ed397a57296da19"
+    },
+    {
+      "path": "apps/web/app/studio/page.tsx",
+      "blob_sha": "2f6e4a0365518cb4661d5fb46aec7f83648f329b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-03-20261225.json",
+      "blob_sha": "272a7bd7cecdc2cdbe9134e32393d0252170b9fe"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md",
+      "blob_sha": "eb6a99a603553397b13686176b39f2360f0e1b74"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md",
+      "blob_sha": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-02-20261225.json",
+      "blob_sha": "49696500371c08473e07f5aa25b52e02d47eac58"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "74f41fc4c9038973331c192052d480e37c185228"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/lib/exploration-model.ts",
+      "blob_sha": "d3c00e405cb34fd1f2bf9b3c89eac5713c9b2ffe"
+    }
+  ],
+  "production": {
+    "history": "Batch14 20/20 real production fail-closed and honest degradation, topic isolation, no geometry, 423 detail, G5 agent/visual_stage 0; Batch19 precise WATCH return only. No new browser, SQL, test or write."
+  },
+  "D_E": {
+    "design": "B3 §11.4.10/§11.9 C-08源端专属合同已由WP-G5-04完成：用户明确确认→G-05 Envelope、精确引用→U0草稿→再确认后真Task；目标端重新鉴权。C-08是连接ID，不是第41 Mapping；WP-G5-04明确排除EXP-025/026，XWK-004 A线及EXP-027相关，不能把该合同推作第7类EXP-025直接主责。",
+    "engineering": [
+      "当前Workbench仅HOME/WATCH来源和只读Live检索，无Studio明确交接按钮或C08持久Envelope。WP-G5-04明确C08 Live未接。Batch18/19仅HOME/EXP/WATCH窄路径不替代Studio U0；C06唯一Host也不是有效本人项目及C08回执。明确记录相关C08工程缺口，而EXP025独立责任待证。"
+    ],
+    "disposition": "No engineering change; preserve class7/HOLD, refer A18 as applicable."
+  }
+}

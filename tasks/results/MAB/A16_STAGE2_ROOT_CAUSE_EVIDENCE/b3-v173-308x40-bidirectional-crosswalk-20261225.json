@@ -68,8 +68,8 @@
   "summary": {
     "capability_rows": 308,
     "unique_capability_ids": 308,
-    "current_relationship_decisions": 304,
-    "capabilities_with_at_least_one_direct_edge": 296,
+    "current_relationship_decisions": 301,
+    "capabilities_with_at_least_one_direct_edge": 293,
     "confirmed_no_direct_edge": [
       "KNO-008",
       "KNO-009",
@@ -84,18 +84,21 @@
       "EXP-007",
       "EXP-008",
       "EXP-003",
-      "EXP-015"
+      "EXP-015",
+      "EXP-024",
+      "EXP-025",
+      "EXP-028"
     ],
-    "direct_mapping_edges": 384,
-    "context_or_dependency_edges": 391,
+    "direct_mapping_edges": 379,
+    "context_or_dependency_edges": 402,
     "direct_edge_capability_distribution": {
-      "0": 12,
-      "1": 222,
-      "2": 62,
+      "0": 15,
+      "1": 221,
+      "2": 60,
       "3": 10,
       "4": 2
     },
-    "multi_direct_capability_rows": 74,
+    "multi_direct_capability_rows": 72,
     "mappings_in_current_b3": 40,
     "mappings_with_at_least_one_direct_capability": 40,
     "mappings_with_zero_direct_capability": [],
@@ -238,6 +241,7 @@
         "EXP-020",
         "EXP-021",
         "EXP-022",
+        "EXP-025",
         "EXP-028",
         "DLG-007",
         "STD-D02",
@@ -266,7 +270,7 @@
         "XWK-012"
       ],
       "direct_count": 16,
-      "context_or_dependency_count": 35,
+      "context_or_dependency_count": 36,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -323,11 +327,12 @@
         "HOM-012",
         "HOM-013",
         "HOM-015",
+        "EXP-030",
         "EXP-031",
         "XWK-003"
       ],
       "direct_count": 9,
-      "context_or_dependency_count": 8,
+      "context_or_dependency_count": 9,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -354,7 +359,6 @@
         "EXP-002",
         "EXP-004",
         "EXP-018",
-        "EXP-028",
         "EXP-030",
         "EXP-012",
         "EXP-014",
@@ -371,6 +375,9 @@
         "EXP-020",
         "EXP-021",
         "EXP-022",
+        "EXP-024",
+        "EXP-028",
+        "EXP-029",
         "EXP-009",
         "KNO-012",
         "KNO-016",
@@ -383,8 +390,8 @@
         "STD-R11",
         "STD-R14"
       ],
-      "direct_count": 13,
-      "context_or_dependency_count": 17,
+      "direct_count": 12,
+      "context_or_dependency_count": 20,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -396,7 +403,6 @@
         "EXP-021",
         "EXP-022",
         "EXP-023",
-        "EXP-024",
         "EXP-032",
         "EXP-031",
         "EXP-009"
@@ -408,6 +414,8 @@
         "EXP-004",
         "EXP-015",
         "EXP-017",
+        "EXP-024",
+        "EXP-030",
         "EXP-006",
         "EXP-010",
         "EXP-011",
@@ -423,16 +431,14 @@
         "MOH-009",
         "XWK-004"
       ],
-      "direct_count": 9,
-      "context_or_dependency_count": 20,
+      "direct_count": 8,
+      "context_or_dependency_count": 22,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
       "mapping_id": "X-03",
       "title": "EXP私有会话Owner-only与Operator Grant",
       "direct_capability_ids": [
-        "EXP-024",
-        "EXP-025",
         "EXP-026",
         "PER-009",
         "XWK-004"
@@ -441,10 +447,12 @@
         "EXP-020",
         "EXP-021",
         "EXP-022",
-        "EXP-023"
+        "EXP-023",
+        "EXP-024",
+        "EXP-025"
       ],
-      "direct_count": 5,
-      "context_or_dependency_count": 4,
+      "direct_count": 3,
+      "context_or_dependency_count": 6,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -455,11 +463,12 @@
         "EXP-006"
       ],
       "context_or_dependency_capability_ids": [
+        "EXP-028",
         "KNO-018",
         "STD-I04"
       ],
       "direct_count": 2,
-      "context_or_dependency_count": 2,
+      "context_or_dependency_count": 3,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -1074,7 +1083,6 @@
       "title": "六工作面↔唯一墨痕",
       "direct_capability_ids": [
         "GL-003",
-        "EXP-025",
         "PER-025",
         "STD-010",
         "MOH-013",
@@ -1084,6 +1092,7 @@
       ],
       "context_or_dependency_capability_ids": [
         "HOM-013",
+        "EXP-025",
         "EXP-027",
         "PER-011",
         "MOH-008",
@@ -1093,8 +1102,8 @@
         "XWK-019",
         "XWK-013"
       ],
-      "direct_count": 8,
-      "context_or_dependency_count": 9,
+      "direct_count": 7,
+      "context_or_dependency_count": 10,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -2113,47 +2122,48 @@
     {
       "capability_id": "EXP-024",
       "capability_name": "以对象继续探索",
-      "direct_edges": [
+      "direct_edges": [],
+      "context_or_dependency_edges": [
         "X-02",
-        "X-03"
+        "X-03",
+        "X-01"
       ],
-      "context_or_dependency_edges": [],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "X-02 owns object-driven Candidate/Focus/Trail continuation; X-03 supplies Owner-only/Operator Grant boundary. Capability-level clause remains unverified.",
+      "status": "NOT_VERIFIED_NO_DIRECT_EDGE",
+      "edge_kind": "UNVERIFIED_DIRECT_RELATION",
+      "basis": "B3 §11.4.3—5通用对象驱动动作和Focus/Transition规则存在，但G5正式范围§3.2将EXP-024列为第7类无能力级直接Mapping、WP及新任务准入；X-02与X-03首轮均明确不能接受语义推定直接边。不能将一般合同或EXP-020的共享缺口当作本ID完备D/E裁定。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "A16_V1.90_formal_G5_scope_and_current_B3"
     },
     {
       "capability_id": "EXP-025",
       "capability_name": "EXP与Studio交接",
-      "direct_edges": [
-        "C-06",
-        "X-03"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
-        "S-01"
+        "C-06",
+        "X-03",
+        "S-01",
+        "G-05"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "C-06 owns cross-workface unique Host integration; S-01 is the Studio five-stage target and X-03 is EXP session permission context. Directional EXP→Studio object/intent/Receipt contract remains to be verified.",
+      "status": "NOT_VERIFIED_NO_DIRECT_EDGE",
+      "edge_kind": "UNVERIFIED_DIRECT_RELATION",
+      "basis": "B3 §11.4.10/§11.9 C-08源端专属合同已由WP-G5-04完成：用户明确确认→G-05 Envelope、精确引用→U0草稿→再确认后真Task；目标端重新鉴权。C-08是连接ID，不是第41 Mapping；WP-G5-04明确排除EXP-025/026，XWK-004 A线及EXP-027相关，不能把该合同推作第7类EXP-025直接主责。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "A16_V1.90_formal_G5_scope_and_current_B3"
     },
     {
       "capability_id": "EXP-028",
       "capability_name": "证据不足的诚实表达",
-      "direct_edges": [
-        "X-01"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
+        "X-01",
+        "X-04",
         "G-05"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "X-01 owns UNKNOWN/DEFER/uncertainty and evidence absence boundary; G-05 provides shared user-visible action/error feedback. Capability-level evidence maturity remains unverified.",
+      "status": "NOT_VERIFIED_NO_DIRECT_EDGE",
+      "edge_kind": "UNVERIFIED_DIRECT_RELATION",
+      "basis": "B3 X-01、§11.4.3/9/11规定UNKNOWN/DEFER、禁止假造关系，X04管空间缺失，G5正式范围§3.2及X01首轮仍将EXP028列第7类；一般原则不能补造独立Mapping或WP。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "A16_V1.90_formal_G5_scope_and_current_B3"
     },
     {
       "capability_id": "EXP-029",
@@ -2161,12 +2171,14 @@
       "direct_edges": [
         "X-04"
       ],
-      "context_or_dependency_edges": [],
+      "context_or_dependency_edges": [
+        "X-01"
+      ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "B3 V1.73 X-04 directly owns EXP S1-S5 spatial evidence presentation; EXP-029's capability contract covers geometry status, location accuracy/uncertainty, rights/qualification and fail-closed expression. X-04 is a post-V1.42 Mapping and the edge is not present in the V1.42 matrix.",
+      "basis": "B3 X-04、S1—S5及WP-G5-03唯一1项EXP029明确证据等级、geometry/权利/资格及缺失的降级规则。H18高级空间真实数据限制与本能力的诚实表达不等价。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "A16_V1.90_formal_G5_scope_and_current_B3"
     },
     {
       "capability_id": "EXP-030",
@@ -2174,12 +2186,15 @@
       "direct_edges": [
         "X-01"
       ],
-      "context_or_dependency_edges": [],
+      "context_or_dependency_edges": [
+        "X-02",
+        "H-01"
+      ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "Current X-01 explicitly owns relation/evidence/uncertainty and UNKNOWN/DEFER boundary.",
+      "basis": "B3 X-01、§11.4.4/9与WP-G5-01明确谓词、端点TypedRef@Revision、Claim/Source/Evidence、出处、认识/冲突、rights/qualification。已有施工级语义和失败关闭规则，未新增D类行为缺口。",
       "candidate_mapping_ids": [],
-      "source": "15_unchanged_historical_mapping_refs"
+      "source": "A16_V1.90_formal_G5_scope_and_current_B3"
     },
     {
       "capability_id": "EXP-032",
@@ -6125,15 +6140,16 @@
     "2026-12-26 EXP-015 class7 formal G5 §3.2 excludes verified direct Mapping/WP; prior X-01 inferred direct withdrawn. EXP-016 direct X-02/WP-G5-02 under formal eight-capability scope, X-01/G-04 dependency. EXP-017/019 G-04 shared Host stable clause and WP-G5-02 explicit EXP-side capability scope retained; no new Mapping. 304/308 relation decisions, pending EXP-003/007/008/015."
   ],
   "current_correction": {
-    "version": "V1.89",
-    "head": "359cf86a8229aa15aee405873c1eb6d02b9ced11",
+    "version": "V1.90",
+    "head": "e908324cedf683441f76cf8a2c25e15a1a2c4357",
     "ids": [
-      "EXP-020",
-      "EXP-021",
-      "EXP-022",
-      "EXP-023"
+      "EXP-024",
+      "EXP-025",
+      "EXP-028",
+      "EXP-029",
+      "EXP-030"
     ],
-    "reason": "X-03横向安全约束而非功能主责；X-02/WP-G5-02逐ID确认。"
+    "reason": "Class7三项原直接边语义推定撤回，C08连接独立；EXP029/030明确主责与历史整改事实。"
   },
   "previous_current_correction": {
     "audited_head": "340ab61ee26e3fcc88100eb13efff4aea9061c1d",
@@ -6168,6 +6184,17 @@
       "wp": "WP-G5-02; EXP-015 none",
       "previous_crosswalk_blob": "e41c1826a3d7a014e3e205d80979fb4bffc698ee",
       "reason": "Preserve explicit class7 and formal WP scope."
+    },
+    {
+      "version": "V1.89",
+      "head": "359cf86a8229aa15aee405873c1eb6d02b9ced11",
+      "ids": [
+        "EXP-020",
+        "EXP-021",
+        "EXP-022",
+        "EXP-023"
+      ],
+      "reason": "X-03横向安全约束而非功能主责；X-02/WP-G5-02逐ID确认。"
     }
   ]
 }

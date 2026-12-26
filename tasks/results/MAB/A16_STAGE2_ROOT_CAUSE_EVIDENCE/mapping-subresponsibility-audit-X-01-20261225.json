@@ -397,5 +397,53 @@
       "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-019-20261226.json"
     ],
     "crosswalk_blob": "74f41fc4c9038973331c192052d480e37c185228"
+  },
+  "a16_v190_capability_followon": {
+    "source_head": "e908324cedf683441f76cf8a2c25e15a1a2c4357",
+    "crosswalk_blob_sha": "67cc6aebd9540d1db1948def91c129669ec973bb",
+    "capabilities": [
+      {
+        "id": "EXP-024",
+        "verdict": "DEMO_OBJECT_TRANSITION_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED; LIVE_FOCUS_HOLD",
+        "direct": [],
+        "context": [
+          "X-02",
+          "X-03",
+          "X-01"
+        ]
+      },
+      {
+        "id": "EXP-028",
+        "verdict": "RELATED_SAFE_DEGRADED_AND_UNKNOWN_UI_VERIFIED; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED",
+        "direct": [],
+        "context": [
+          "X-01",
+          "X-04",
+          "G-05"
+        ]
+      },
+      {
+        "id": "EXP-029",
+        "verdict": "SAFE_EMPTY_AND_UNVERIFIED_SPACE_EXPRESSION_IMPLEMENTED; H18_DATA_AND_S5_LIMITS_RETAINED",
+        "direct": [
+          "X-04"
+        ],
+        "context": [
+          "X-01"
+        ]
+      },
+      {
+        "id": "EXP-030",
+        "verdict": "HISTORICAL_STRING_EDGE_OVERPROMOTION_CORRECTED; LIVE_QUALIFIED_PER_EDGE_RELATION_STILL_ABSENT",
+        "direct": [
+          "X-01"
+        ],
+        "context": [
+          "X-02",
+          "H-01"
+        ]
+      }
+    ],
+    "prior_mapping_verdict_retained": true
   }
 }

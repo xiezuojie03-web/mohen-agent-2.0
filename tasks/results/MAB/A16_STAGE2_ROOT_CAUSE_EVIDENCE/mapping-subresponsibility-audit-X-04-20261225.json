@@ -311,5 +311,32 @@
     "owner_decision_required": false
   },
   "verdict": "X04_BASE_SAFE_SPATIAL_EVIDENCE_PANEL_CONNECTED; PRODUCTION_CLAIMS_AND_LINKS_ZERO; POSTGIS_NOT_INSTALLED; S1-S4_BLOCKED_REAL_DATA; S5_ORIGINAL_IMAGE_NOT_CONNECTED; EXP007_EXP008_KEEP_UNVERIFIED_NO_MAPPING; EXP006_SHARED_X01_X04; EXP029_DIRECT_X04_WP_G5_03",
-  "next": "Continue X-05 Mapping sub-responsibility audit; retain H-18 and S5 source/version/original-location/rights gates. Do not add EXP-007/008 edges or claim spatial reconstruction."
+  "next": "Continue X-05 Mapping sub-responsibility audit; retain H-18 and S5 source/version/original-location/rights gates. Do not add EXP-007/008 edges or claim spatial reconstruction.",
+  "a16_v190_capability_followon": {
+    "source_head": "e908324cedf683441f76cf8a2c25e15a1a2c4357",
+    "crosswalk_blob_sha": "67cc6aebd9540d1db1948def91c129669ec973bb",
+    "capabilities": [
+      {
+        "id": "EXP-028",
+        "verdict": "RELATED_SAFE_DEGRADED_AND_UNKNOWN_UI_VERIFIED; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED",
+        "direct": [],
+        "context": [
+          "X-01",
+          "X-04",
+          "G-05"
+        ]
+      },
+      {
+        "id": "EXP-029",
+        "verdict": "SAFE_EMPTY_AND_UNVERIFIED_SPACE_EXPRESSION_IMPLEMENTED; H18_DATA_AND_S5_LIMITS_RETAINED",
+        "direct": [
+          "X-04"
+        ],
+        "context": [
+          "X-01"
+        ]
+      }
+    ],
+    "prior_mapping_verdict_retained": true
+  }
 }

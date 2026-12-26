@@ -395,5 +395,33 @@
     ],
     "crosswalk_blob_sha": "6032b4c4eb121a2bc5dca76498425dd376c38acb",
     "limitations": "H12/H10/H13 retained; no new test/SQL; no final mapping PASS"
+  },
+  "a16_v190_capability_followon": {
+    "source_head": "e908324cedf683441f76cf8a2c25e15a1a2c4357",
+    "crosswalk_blob_sha": "67cc6aebd9540d1db1948def91c129669ec973bb",
+    "capabilities": [
+      {
+        "id": "EXP-024",
+        "verdict": "DEMO_OBJECT_TRANSITION_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED; LIVE_FOCUS_HOLD",
+        "direct": [],
+        "context": [
+          "X-02",
+          "X-03",
+          "X-01"
+        ]
+      },
+      {
+        "id": "EXP-025",
+        "verdict": "C08_DIRECTIONAL_CONTRACT_PRESENT_UNDER_XWK004; EXP025_CLASS7_UNASSIGNED; LIVE_HANDOFF_NOT_CONNECTED",
+        "direct": [],
+        "context": [
+          "C-06",
+          "X-03",
+          "S-01",
+          "G-05"
+        ]
+      }
+    ],
+    "prior_mapping_verdict_retained": true
   }
 }
