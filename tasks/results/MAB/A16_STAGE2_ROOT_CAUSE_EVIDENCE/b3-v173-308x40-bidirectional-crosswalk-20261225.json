@@ -68,8 +68,8 @@
   "summary": {
     "capability_rows": 308,
     "unique_capability_ids": 308,
-    "current_relationship_decisions": 295,
-    "capabilities_with_at_least_one_direct_edge": 287,
+    "current_relationship_decisions": 293,
+    "capabilities_with_at_least_one_direct_edge": 285,
     "confirmed_no_direct_edge": [
       "KNO-008",
       "KNO-009",
@@ -93,13 +93,15 @@
       "EXP-005",
       "EXP-010",
       "EXP-026",
-      "PER-025"
+      "PER-025",
+      "PER-019",
+      "PER-020"
     ],
-    "direct_mapping_edges": 371,
-    "context_or_dependency_edges": 421,
+    "direct_mapping_edges": 369,
+    "context_or_dependency_edges": 423,
     "direct_edge_capability_distribution": {
-      "0": 21,
-      "1": 217,
+      "0": 23,
+      "1": 215,
       "2": 58,
       "3": 10,
       "4": 2
@@ -873,8 +875,6 @@
         "PER-010",
         "PER-011",
         "PER-018",
-        "PER-019",
-        "PER-020",
         "XWK-010"
       ],
       "context_or_dependency_capability_ids": [
@@ -886,10 +886,12 @@
         "PER-003",
         "PER-021",
         "PER-024",
+        "PER-019",
+        "PER-020",
         "XWK-007"
       ],
-      "direct_count": 19,
-      "context_or_dependency_count": 9,
+      "direct_count": 17,
+      "context_or_dependency_count": 11,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -3471,9 +3473,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "Current P-01 mapping explicitly owns the /personal five-region Personal Space route and entry experience; AUTH-01 is the session/principal dependency. Personal Workbench data read/write acceptance remains separate.",
+      "basis": "B3 §11.7.1/2，P-01；WP-G6-01正式分母，WP-G6-02协作概览；不是授权激活。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-002",
@@ -3487,9 +3489,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "The V1.42 matrix already contains an explicit independent basis that P-02 is the direct PersonalDataGrant sole-authority edge; current P-02 responsibility is unchanged. AUTH-01/AUTH-02 are identity/session and physical security dependencies.",
+      "basis": "B3 §11.7.2/3/6/7，SECURITY §12，P-02直接；WP-G6-01。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-003",
@@ -3503,9 +3505,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-01 owns Personal Space overview/five-region route; P-03 owns personal data aggregation and P-02 the authorization gate.",
+      "basis": "B3 §11.7.1/2及R4六块概览，P-01直接，WP-G6-02。标签应可见但不能推断兴趣。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-017",
@@ -3518,9 +3520,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-03 owns Personal note listing/Owner isolation; W-05 is a WATCH-originated note action context.",
+      "basis": "B3 §11.7.4.5、§11.7.7，P-03直接，WP-G6-02；不等价多对象关联或依据读取。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-021",
@@ -3534,9 +3536,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-01 owns Personal profile/settings route; P-02 governs privacy/Grant and P-03 owns the personal profile/control data service.",
+      "basis": "B3 §11.7.1/2/12、PD-03已接受，WP-G6-02正式责任、P-01。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-023",
@@ -3550,9 +3552,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-03 owns personal data lifecycle/relationship cleanup; P-02 Grant revocation and AUTH-02 physical private-data enforcement are dependencies. Exact deletion/cleanup contract remains partially covered.",
+      "basis": "B3 V1.73 §11.7.13 PD-08 Owner已接受，法律保留/技术清理期限属于专业核验；WP-G6-06直接责任，P-03对象清理，P-02/AUTH-02依赖。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-024",
@@ -3566,9 +3568,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-02 is the sole PersonalDataGrant authority and AUTH-02 the private-schema/RLS physical enforcement; P-03 is the personal data object/service boundary.",
+      "basis": "B3 §11.7.3/8/13、SECURITY §12；WP-G6-01，P-02授权/AUTH-02安全双切片。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-008",
@@ -3632,41 +3634,47 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-03 owns Personal note create/edit lifecycle; W-05 supplies explicit WATCH-side action context where applicable.",
+      "basis": "B3 §11.7.4.5/7，P-03直接、WP-G6-02，W-05仅来源协作且C05保留。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-019",
       "capability_name": "札记关联",
-      "direct_edges": [
-        "P-03"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
+        "P-03",
         "S-03",
         "X-01"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-03 owns Personal note relations and typed source references; S-03 supplies source/asset lineage and X-01 evidence/relation context. Capability-level clause remains unverified.",
-      "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "status": "NOT_VERIFIED_DIRECT_EDGE_CLASS7_SCOPE",
+      "edge_kind": "NOT_VERIFIED",
+      "basis": "WP-G6-02含分类7核证行但明确不准入任务，G6整体§2不产生Mapping；P-03/S-03/X-01为上下文，不将语义边赋为直接责任。",
+      "candidate_mapping_ids": [
+        "P-03",
+        "S-03",
+        "X-01"
+      ],
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-020",
       "capability_name": "札记依据查看",
-      "direct_edges": [
-        "P-03"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
+        "P-03",
         "S-03",
         "X-01"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-03 owns personal note basis reference display; S-03 supplies source/asset provenance and X-01 evidence context. Capability-level clause remains unverified.",
-      "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "status": "NOT_VERIFIED_DIRECT_EDGE_CLASS7_SCOPE",
+      "edge_kind": "NOT_VERIFIED",
+      "basis": "WP-G6-02含分类7核证行但不准入；G6§2第7类不产生Mapping；P-03/S-03/X-01只作上下文。",
+      "candidate_mapping_ids": [
+        "P-03",
+        "S-03",
+        "X-01"
+      ],
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-003",
@@ -6180,6 +6188,23 @@
     "2026-12-26 EXP-015 class7 formal G5 §3.2 excludes verified direct Mapping/WP; prior X-01 inferred direct withdrawn. EXP-016 direct X-02/WP-G5-02 under formal eight-capability scope, X-01/G-04 dependency. EXP-017/019 G-04 shared Host stable clause and WP-G5-02 explicit EXP-side capability scope retained; no new Mapping. 304/308 relation decisions, pending EXP-003/007/008/015."
   ],
   "current_correction": {
+    "version": "V1.94",
+    "source_head": "78a2f65133781fe7f46f25fa718948257589863f",
+    "scope": [
+      "PER-001",
+      "PER-002",
+      "PER-003",
+      "PER-017",
+      "PER-021",
+      "PER-023",
+      "PER-024",
+      "PER-018",
+      "PER-019",
+      "PER-020"
+    ],
+    "reason": "PER019/020分类7不产生Mapping，撤回P03推定直接边。"
+  },
+  "previous_current_correction": {
     "version": "V1.93",
     "source_head": "201c39e2f7faaa950a4bea7357da5d043330ba37",
     "scope": [
@@ -6191,22 +6216,6 @@
       "PER-025"
     ],
     "reason": "PER025正式第7类不产生新Mapping，撤回直接边；PER022无直接Mapping但有WP-G6-06且设计已OWNER_ACCEPTED。"
-  },
-  "previous_current_correction": {
-    "version": "V1.92",
-    "source_head": "e53e5d09f88eb281838beea4c1f6bebba8d9cdd3",
-    "scope": [
-      "EXP-006",
-      "EXP-007",
-      "EXP-008",
-      "EXP-009",
-      "EXP-010",
-      "EXP-011",
-      "EXP-013",
-      "EXP-026",
-      "EXP-027"
-    ],
-    "reason": "正式G5分母校准；EXP006/009主责改X01，EXP010/026撤回推定直接边，EXP007/008继续未核。"
   },
   "prior_corrections": [
     {
@@ -6276,6 +6285,22 @@
         "EXP-005"
       ],
       "reason": "Class7三项直接边撤回；EXP032元数据恢复历史FE修复；EXP031保持跨切X01/X02共享切片及真实传播HOLD。"
+    },
+    {
+      "version": "V1.92",
+      "source_head": "e53e5d09f88eb281838beea4c1f6bebba8d9cdd3",
+      "scope": [
+        "EXP-006",
+        "EXP-007",
+        "EXP-008",
+        "EXP-009",
+        "EXP-010",
+        "EXP-011",
+        "EXP-013",
+        "EXP-026",
+        "EXP-027"
+      ],
+      "reason": "正式G5分母校准；EXP006/009主责改X01，EXP010/026撤回推定直接边，EXP007/008继续未核。"
     }
   ]
 }

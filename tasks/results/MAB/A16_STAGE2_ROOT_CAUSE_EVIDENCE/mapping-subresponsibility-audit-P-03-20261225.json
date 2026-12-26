@@ -12,8 +12,8 @@
     "classification": "NEW_ENGINEERING + ADD; P-03 owns personal interest evidence, resume, journey, notes and personal-object flows; P-02 Grant remains separate; typed references must revalidate exact source revision/visibility; no source-domain object may be mutated/deleted by Personal."
   },
   "mapping_relationship": {
-    "direct_count": 19,
-    "context_or_dependency_count": 9,
+    "direct_count": 17,
+    "context_or_dependency_count": 11,
     "direct_capability_ids": [
       "PER-004",
       "PER-005",
@@ -31,8 +31,6 @@
       "PER-010",
       "PER-011",
       "PER-018",
-      "PER-019",
-      "PER-020",
       "XWK-010"
     ],
     "context_or_dependency_capability_ids": [
@@ -44,6 +42,8 @@
       "PER-003",
       "PER-021",
       "PER-024",
+      "PER-019",
+      "PER-020",
       "XWK-007"
     ],
     "wp_trace": "Historical responsibility anchors: WP-G6-02 (Personal overview/notes/preferences), WP-G6-03 (interest/candidate), WP-G6-04 (Resume), WP-G6-05 (Journey), WP-G6-06 (data rights/export/delete), WP-G6-07 (Studio→Personal Reference/Copy). WP-G6-02/03/04/05 reports dated 2026-12-20 are stale for several areas; Batch-12/17 production evidence from 2026-12-24 supersedes some historical absence claims. Exact capability→WP→subresponsibility→current code→production receipt trace remains incomplete."
@@ -344,5 +344,34 @@
     ],
     "crosswalk_blob": "59702271f19a3ddd3559ac1c42c8f4069f285548",
     "verdict": "prior Mapping acceptance unchanged; PER025 no verified direct edge; PER022 formal WP without direct Mapping"
+  },
+  "a16_v194_capability_followon": {
+    "source_head": "78a2f65133781fe7f46f25fa718948257589863f",
+    "scope": [
+      "PER-001",
+      "PER-002",
+      "PER-003",
+      "PER-017",
+      "PER-021",
+      "PER-023",
+      "PER-024",
+      "PER-018",
+      "PER-019",
+      "PER-020"
+    ],
+    "direct_current": [
+      "PER-017",
+      "PER-023",
+      "PER-018"
+    ],
+    "context_current": [
+      "PER-003",
+      "PER-021",
+      "PER-024",
+      "PER-019",
+      "PER-020"
+    ],
+    "crosswalk_blob": "6c052cf90976befb8e461bf777378149567f6278",
+    "verdict": "prior acceptance unchanged; narrow facts and class7 scope corrections"
   }
 }

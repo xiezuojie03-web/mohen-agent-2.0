@@ -172,5 +172,31 @@
     "No code, schema, migration, RLS, GRANT, production data, policy or deployment changes.",
     "No P-02 Mapping PASS."
   ],
-  "result": "PARTIAL_WITH_FINDINGS"
+  "result": "PARTIAL_WITH_FINDINGS",
+  "a16_v194_capability_followon": {
+    "source_head": "78a2f65133781fe7f46f25fa718948257589863f",
+    "scope": [
+      "PER-001",
+      "PER-002",
+      "PER-003",
+      "PER-017",
+      "PER-021",
+      "PER-023",
+      "PER-024",
+      "PER-018",
+      "PER-019",
+      "PER-020"
+    ],
+    "direct_current": [
+      "PER-002",
+      "PER-024"
+    ],
+    "context_current": [
+      "PER-003",
+      "PER-021",
+      "PER-023"
+    ],
+    "crosswalk_blob": "6c052cf90976befb8e461bf777378149567f6278",
+    "verdict": "prior acceptance unchanged; narrow facts and class7 scope corrections"
+  }
 }
