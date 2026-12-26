@@ -1,0 +1,245 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "a1b17069d0cbdd3fe433280f8952ab5240bae7ad",
+  "mapping_id": "AUTH-01",
+  "title": "Session/Principal/Account/Owner/Project/Membership",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "AUTH-01",
+    "title": "Session/Principal/Account/Owner/Project/Membership",
+    "direct_capability_ids": [
+      "GL-011",
+      "GL-012",
+      "GL-014",
+      "ADM-018",
+      "ADM-021",
+      "XWK-014",
+      "XWK-016"
+    ],
+    "context_or_dependency_capability_ids": [
+      "GL-013",
+      "GL-010",
+      "GL-015",
+      "PER-001",
+      "PER-002",
+      "ADM-019",
+      "ADM-020",
+      "ADM-030",
+      "MOH-012"
+    ],
+    "direct_count": 7,
+    "context_or_dependency_count": 9,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "GL-011",
+      "wp": "WP-G4-05",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "sha": "054b60d2d15e267f40944e0fa9438afc2380252b",
+      "root_cause": {
+        "status": "ADJUDICATED_NO_CONFIRMED_CURRENT_ROOT_CAUSE_PRODUCTION_EVIDENCE_LIMITATIONS",
+        "verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE; REGISTRATION_LOGIN_CODE_AND_UI_PRESENT_BUT_REAL_PRODUCTION_SUCCESS_PATH_NOT_VERIFIED",
+        "root_cause_type": "NO_CONFIRMED_CURRENT_ROOT_CAUSE_WITH_PRODUCTION_REGISTRATION_LOGIN_EVIDENCE_GAP",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-011-20261225.json",
+        "wp_owner": "WP-G4-05",
+        "direct_mapping_edges": [
+          "AUTH-01"
+        ],
+        "context_edges": [
+          "G-03"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "GL-012",
+      "wp": "WP-G4-05",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "sha": "054b60d2d15e267f40944e0fa9438afc2380252b",
+      "root_cause": {
+        "status": "ADJUDICATED_WITH_FLAG_OFF_PRODUCTION_LIMITATION_AND_FLAG_ON_INTEGRATION_RISK",
+        "verdict": "COOKIE_ONLY_LOGOUT_PRODUCTION_VERIFIED_BUT_SERVER_REVOCATION_DISABLED; ENABLED_REVOCATION_PATH_HAS_UNRESOLVED_RUNTIME_ACTOR_CONTEXT_AND_RLS_INTEGRATION",
+        "root_cause_type": "PRODUCTION_FEATURE_FLAG_DISABLED_PLUS_CONFIRMED_REVOCATION_CODE_PATH_NOT_BOUND_TO_SIGNED_APP_TRANSACTION",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-012-20261225.json",
+        "wp_owner": "WP-G4-05",
+        "direct_mapping_edges": [
+          "AUTH-01"
+        ],
+        "context_edges": [
+          "G-03"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "GL-014",
+      "wp": "WP-G7-02",
+      "classification": "仅核生产证据",
+      "path": "tasks/results/MAB/STC-06/Batch-01.md",
+      "sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e",
+      "current_strategy": "6 生产证据HOLD，暂不能完成判定"
+    },
+    {
+      "id": "ADM-018",
+      "wp": "WP-G1G2-02",
+      "classification": "仅核生产证据",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54",
+      "current_strategy": "6 生产证据HOLD，暂不能完成判定"
+    },
+    {
+      "id": "ADM-021",
+      "wp": "WP-G1G2-02",
+      "classification": "仅核生产证据",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54",
+      "current_strategy": "6 生产证据HOLD，暂不能完成判定"
+    },
+    {
+      "id": "XWK-014",
+      "wp": "WP-G7-02",
+      "classification": "仅核生产证据",
+      "path": "tasks/results/MAB/STC-06/Batch-01.md",
+      "sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e",
+      "current_strategy": "6 生产证据HOLD，暂不能完成判定"
+    },
+    {
+      "id": "XWK-016",
+      "wp": "WP-G7-02",
+      "classification": "仅核生产证据",
+      "path": "tasks/results/MAB/STC-06/Batch-01.md",
+      "sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e",
+      "current_strategy": "6 生产证据HOLD，暂不能完成判定"
+    }
+  ],
+  "unique_wp_count": 3,
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-AUTH-01-20261225.json",
+      "blob_sha": "7a50c107c1b8c49acd920aac0740c63efb9d52cf"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+      "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-01.md",
+      "blob_sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "cc6f493d406d730b0a0187a0986c2b132774a6e5"
+    },
+    {
+      "path": "apps/web/lib/session.ts",
+      "blob_sha": "abecfa1bef76245add5c7f6d3721de6f92a04e73"
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8"
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb"
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "blob_sha": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d"
+    },
+    {
+      "path": "apps/web/app/api/auth/me/route.ts",
+      "blob_sha": "fa441966c3785603fdc9995ae0ec71231435b71b"
+    },
+    {
+      "path": "apps/web/app/api/personal/principal/route.ts",
+      "blob_sha": "317166220e8a17d2881d8101b204cdb3421602d8"
+    },
+    {
+      "path": "packages/data-access/src/personal-identity-repository.mjs",
+      "blob_sha": "04d03125626a5389bbb1fc3f69c4fcb6ee7d3040"
+    },
+    {
+      "path": "apps/web/lib/admin-access-governance.ts",
+      "blob_sha": "69d654e71795ef93885436f5cdea6a91849554fe"
+    },
+    {
+      "path": "supabase/migrations/20261208120000_personal_01_identity_principal_mapping.sql",
+      "blob_sha": "713fe193bf68f0d8e97a6c0895ff4c3200d716f7"
+    },
+    {
+      "path": "supabase/migrations/20261208121000_personal_02_grant_and_audit.sql",
+      "blob_sha": "9bdbe3e1852a30eae9b52eb571f066d5355a8eba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md",
+      "blob_sha": "4fb1df3f090d3e60d5a22307b3c84c12f48292a9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_GRANT_LIFECYCLE_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "4f8fb60d1d396b13758a50c97022a8e9d1ae18da"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_GRANT_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "aace2740233e6e72a1f83ddf424045e507ef3b71"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH10_PERSONAL_PROD_VERIFY_20261224.json",
+      "blob_sha": "f47c4be3c5740eba7624eadab2229beb234418ef"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+      "blob_sha": "18f1393db6d2da82e144a05aa916015c305efeef"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+      "blob_sha": "1b8699b583db78aae1663b81cdd9342e71832a40"
+    }
+  ],
+  "findings": [
+    {
+      "type": "E2",
+      "detail": "ownership.ts L37—40 owner===uid||isOperator；guard.ts L18默认false，L36—38默认走该逻辑。五Owner-only入口已修且生产负例通过；不外推到所有路由或认定已泄露。通用跨Owner旁路与A-03/A-04/G-05共享。"
+    },
+    {
+      "type": "E2/E5",
+      "detail": "可信Session重读账户状态、Personal Principal独立服务、停用/匿名、局部QA Principal均有证；CAPABILITY_STATUS及§10.6.333既有4 verified links/零Membership/GovernanceGrant（历史只读范围）不得当作授权运行PASS；Project/Grant/roles分离与具名范围未在普通guard一律落实。治理服务存在不等于生产可签发。"
+    },
+    {
+      "type": "限制/解除",
+      "detail": "GL-014/ADM-018/021/XWK-014/016仅核生产证据，保持第6类；真实账户/Principal/Owner/Project与具名Grant/Membership逐动作正反、撤销/停用/会话开关/期限即时失效，按实际适用政策；不发明第二人或擅建Grant。"
+    }
+  ],
+  "scope": "只读GitHub现行源码Blob、正式能力/卡/已登记根因、原始历史证据和既有终核聚合复核；未新查生产SQL、未执行HTTP/浏览器、未运行测试、未修改任何产品或授权；现行根因不改变原施工准入。"
+}

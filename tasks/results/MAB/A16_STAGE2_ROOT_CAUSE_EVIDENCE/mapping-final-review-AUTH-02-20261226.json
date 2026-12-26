@@ -1,0 +1,336 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "a1b17069d0cbdd3fe433280f8952ab5240bae7ad",
+  "mapping_id": "AUTH-02",
+  "title": "私有Schema/RLS/migration/API-081安全",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "AUTH-02",
+    "title": "私有Schema/RLS/migration/API-081安全",
+    "direct_capability_ids": [
+      "PER-024",
+      "STD-C01",
+      "STD-C11",
+      "STD-D04",
+      "STD-R02",
+      "STD-C06",
+      "MOH-012",
+      "GAT-009",
+      "GAT-010",
+      "XWK-014",
+      "XWK-016"
+    ],
+    "context_or_dependency_capability_ids": [
+      "KNO-008",
+      "KNO-026",
+      "PER-022",
+      "PER-002",
+      "PER-023",
+      "STD-R13",
+      "ADM-016",
+      "ADM-032",
+      "GAT-001",
+      "GAT-002",
+      "GAT-006",
+      "XWK-018"
+    ],
+    "direct_count": 11,
+    "context_or_dependency_count": 12,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "PER-024",
+      "wp": "WP-G6-01",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6",
+      "root_cause": {
+        "status": "ADJUDICATED",
+        "verdict": "PRIVACY_TRANSPARENCY_AND_FAIL_CLOSED_VERIFIED_ACTIVE_GRANT_HOLD",
+        "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-024-20261226.json",
+        "wp_owner": "WP-G6-01",
+        "direct_mapping_edges": [
+          "P-02",
+          "AUTH-02"
+        ],
+        "context_edges": [
+          "P-03"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C01",
+      "wp": "WP-G1-02",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329",
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C11",
+      "wp": "WP-G1-08",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-D04",
+      "wp": "WP-G1-08",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-R02",
+      "wp": "WP-G1-05",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-06.md",
+      "sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b",
+      "root_cause": {
+        "status": "ADJUDICATED",
+        "verdict": "PROJECT_SCOPED_RESEARCH_READ_PRESENT_BUT_FULL_ACTIVE_MEMBERSHIP_AND_COVERAGE_HOLD",
+        "root_cause_type": "D_IMPLEMENTATION_SCOPE_TRACE_UNVERIFIED; E_RELATED_IMPLEMENTATION_FINDINGS",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R02-20261226.json",
+        "wp_owner": "UNVERIFIED_CLASS5_WP_SCOPE",
+        "direct_mapping_edges": [
+          "S-02",
+          "AUTH-02"
+        ],
+        "context_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C06",
+      "wp": "WP-G1-10",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "MOH-012",
+      "wp": "WP-G4-04",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "sha": "054b60d2d15e267f40944e0fa9438afc2380252b",
+      "root_cause": {
+        "status": "ADJUDICATED",
+        "verdict": "SPECIALIST_OWNER_SCOPED_RESEARCH_CONTROLS_AND_RECEIPTS_VERIFIED; LIVE_HOST_CREATION_AND_READS_CONNECTED; SERVER_ALLOWED_ACTION_PROJECTION_EXCLUDES_EXISTING_MUTATIONS_AND_HOST_HAS_NO_AUTHORIZED_ACTION_DISPATCH",
+        "root_cause_type": [
+          "E3_EXISTING_DOMAIN_ACTIONS_NOT_PROJECTED_OR_DISPATCHED_THROUGH_SINGLE_LIVE_HOST",
+          "E3_LIVE_ACTION_SCOPE_AND_RECEIPT_CHAIN_NOT_CONNECTED",
+          "E5_HOST_INITIATED_AUTHORIZED_ACTION_JOURNEY_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-012-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "G-05",
+          "AUTH-02"
+        ],
+        "supporting_mapping_edges": [
+          "AUTH-01",
+          "M5-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "GAT-009",
+      "wp": "WP-G1G2-02",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54",
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "GAT-010",
+      "wp": "WP-G1G2-02",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54",
+      "root_cause": {
+        "status": "ADJUDICATED",
+        "verdict": "INDEPENDENT_REVOKE_HANDLER_AND_VALIDITY_GUARDS_EXIST; LEGACY_WEB_DENIES_CORRECTLY; DOWNSTREAM_REVISION_PROPAGATION_AND_REVIEWER_PRODUCT_PATH_NOT_VERIFIED",
+        "root_cause_type": [
+          "E3_REVIEWER_EXACT_REVOCATION_PRODUCT_PATH_NOT_CONNECTED",
+          "E1_LEGACY_UNPINNED_DOMAIN_DEPENDENCY_EDGES_LIMIT_PRECISE_PROPAGATION",
+          "E5_PRODUCTION_EXACT_REVOKE_AND_DOWNSTREAM_RECHECK_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GAT-010-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "M5-01",
+          "AUTH-02"
+        ],
+        "supporting_mapping_edges": [
+          "W-01",
+          "W-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "XWK-014",
+      "wp": "WP-G7-02",
+      "classification": "仅核生产证据",
+      "path": "tasks/results/MAB/STC-06/Batch-01.md",
+      "sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e",
+      "current_strategy": "6 生产证据HOLD，暂不能完成判定"
+    },
+    {
+      "id": "XWK-016",
+      "wp": "WP-G7-02",
+      "classification": "仅核生产证据",
+      "path": "tasks/results/MAB/STC-06/Batch-01.md",
+      "sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e",
+      "current_strategy": "6 生产证据HOLD，暂不能完成判定"
+    }
+  ],
+  "unique_wp_count": 8,
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-AUTH-02-20261225.json",
+      "blob_sha": "86236428688685f6b8811920859131a61d7ece06"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+      "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "blob_sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-06.md",
+      "blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-01.md",
+      "blob_sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "cc6f493d406d730b0a0187a0986c2b132774a6e5"
+    },
+    {
+      "path": "supabase/migrations/20261222100000_stc06_h09_rls_remaining7_align.sql",
+      "blob_sha": "f31daabf9b9cb4fe811aebcf82b7d4bb54ea2a14"
+    },
+    {
+      "path": "supabase/migrations/20261222150000_stc06_watch_sessions_owner_revision.sql",
+      "blob_sha": "ff7fd47c1e61fd21c68ae2a0b9d30f8a62445a77"
+    },
+    {
+      "path": "supabase/migrations/20261222180000_stc06_watch_session_end_state.sql",
+      "blob_sha": "b10641f852309af358af10b21d8ab38713847ea2"
+    },
+    {
+      "path": "supabase/migrations/202610281000_explore_sessions.sql",
+      "blob_sha": "b7bfe557f9a9fb7b8e62d8cf9d85bd1adc1bad7a"
+    },
+    {
+      "path": "supabase/migrations/202610291500_explore_session_manage.sql",
+      "blob_sha": "e0c1ef5c658f9a8f40c82b7e872c004edbb3a98f"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "blob_sha": "0bfcfc8260220c49145497a096be8fc6684538b6"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_GRANT_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "aace2740233e6e72a1f83ddf424045e507ef3b71"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md",
+      "blob_sha": "4fb1df3f090d3e60d5a22307b3c84c12f48292a9"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
+      "blob_sha": "a431f52243577e6c72d486bdc4b7481b80e79eba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+      "blob_sha": "ebd173b9e32712b44b58e9ecc3ce93fc64d32668"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+      "blob_sha": "e61e4d1ce5fef3adb3687fdb59962bbb9f69a98d"
+    }
+  ],
+  "findings": [
+    {
+      "type": "已解/E5",
+      "detail": "20261222100000 H-09剩余7表RLS对齐、20261222150000/180000 WATCH结构/历史两行隔离、真实Owner/API-081及生产备份隔离还原148/152表已证，不重复登记RLS关闭/三列错配/无备份演练；§10.6.339—340仍有Principal及服务端scope结构偏差。"
+    },
+    {
+      "type": "E2/E5",
+      "detail": "explore_sessions初始迁移仅启RLS，无policy，历史表级anon/authenticated CRUD、部署角色矩阵未证；Batch15/19 HTTP Owner-only正负证据继承，无法以HTTP或RLS enabled推论真实PG隔离或已经泄露。H-10未解，与X-03共享。"
+    },
+    {
+      "type": "E2/E5",
+      "detail": "Studio五表/五SECURITY DEFINER与受控Control Runtime最小权限生产证据继承，不将旧关闭数列为缺陷；W-04 public.assets无policy、实际连接角色/Storage字节未证，按已登记边界。安全相关WP支持关系与能力主责不同，H-02/H-04/H-09/H-10及专业门不越权。"
+    },
+    {
+      "type": "解除",
+      "detail": "仅真实使用连接角色的schema/table/function/行权限矩阵、匿名/异主/错版/撤权PG+HTTP双层、版本账/回滚和隔离恢复；无生产写入，不恢复历史孤儿。"
+    }
+  ],
+  "scope": "只读GitHub现行源码Blob、正式能力/卡/已登记根因、原始历史证据和既有终核聚合复核；未新查生产SQL、未执行HTTP/浏览器、未运行测试、未修改任何产品或授权；现行根因不改变原施工准入。"
+}

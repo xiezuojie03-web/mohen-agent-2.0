@@ -1,0 +1,300 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "a1b17069d0cbdd3fe433280f8952ab5240bae7ad",
+  "mapping_id": "G-02",
+  "title": "HOME六视角、27项数据身份与L5/G5合法读模型",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "G-02",
+    "title": "HOME六视角、27项数据身份与L5/G5合法读模型",
+    "direct_capability_ids": [
+      "HOM-003",
+      "HOM-004",
+      "HOM-005",
+      "HOM-006",
+      "HOM-009",
+      "HOM-001",
+      "HOM-002",
+      "HOM-007",
+      "HOM-010"
+    ],
+    "context_or_dependency_capability_ids": [
+      "KNO-024",
+      "WAT-002"
+    ],
+    "direct_count": 9,
+    "context_or_dependency_count": 2,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "HOM-003",
+      "wp": "WP-G4-01",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "sha": "f21364e052aed3f7971a1e9aac5d5771117ce481",
+      "root_cause": {
+        "status": "ADJUDICATED_WITH_CONFIRMED_ENGINEERING_AND_UPSTREAM_G5_DATA_GAPS",
+        "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_PER_CARD_KNOWLEDGE_FEED_NOT_CONNECTED; PRODUCTION_G5_VISUAL_STAGE_QUALIFICATION_ABSENT; FAIL_CLOSED_EMPTY_STATE_IS_CORRECT",
+        "root_cause_type": "ENGINEERING_MISSING_LIVE_TYPED_CARD_PROJECTION_PLUS_UPSTREAM_G5_VISUAL_STAGE_DATA_AND_QUALIFICATION_ABSENT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-003-20261225.json",
+        "wp_owner": "WP-G4-01",
+        "direct_mapping_edges": [
+          "H-01",
+          "G-02"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "HOM-004",
+      "wp": "WP-G4-01",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "sha": "f21364e052aed3f7971a1e9aac5d5771117ce481",
+      "root_cause": {
+        "status": "ADJUDICATED_WITH_CONFIRMED_ENGINEERING_AND_UPSTREAM_G5_DATA_GAPS",
+        "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_KNOWLEDGE_CARD_BROWSING_AND_FOCUS_NOT_CONNECTED; LIMITED_PUBLISHED_WORK_CARD_PATH_PRODUCTION_VERIFIED",
+        "root_cause_type": "ENGINEERING_MISSING_LIVE_HOME_CARD_VIEWMODEL_AND_CARD_CONSUMER_WITH_UPSTREAM_G5_VISUAL_STAGE_ABSENT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-004-20261225.json",
+        "wp_owner": "WP-G4-01",
+        "direct_mapping_edges": [
+          "H-01",
+          "G-02"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "HOM-005",
+      "wp": "WP-G4-02",
+      "classification": "核补充范围",
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "sha": "f21364e052aed3f7971a1e9aac5d5771117ce481",
+      "root_cause": {
+        "status": "ADJUDICATED_CONFIRMED_DESIGN_GAP_A_LINE_DESIGN_ONLY_NO_CODE_AUTHORIZATION",
+        "verdict": "CONFIRMED_DESIGN_GAP_SPATIAL_TEMPORAL_RELATIONAL_VIEW_TYPES_AND_SAME_OBJECT_CONTEXT_CONTRACT_NOT_DESIGNED; CODE_NOT_AUTHORIZED",
+        "root_cause_type": "DESIGN_BASIS_INCOMPLETE_A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_ENGINEERING",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-005-20261225.json",
+        "wp_owner": "WP-G4-02",
+        "direct_mapping_edges": [
+          "H-02",
+          "G-02"
+        ],
+        "context_edges": [
+          "H-01"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_strategy": "4 设计依据部分覆盖"
+    },
+    {
+      "id": "HOM-006",
+      "wp": "WP-G4-02",
+      "classification": "核补充范围",
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "sha": "f21364e052aed3f7971a1e9aac5d5771117ce481",
+      "root_cause": {
+        "status": "ADJUDICATED_CONFIRMED_DESIGN_GAP_A_LINE_DESIGN_ONLY_NO_CODE_AUTHORIZATION",
+        "verdict": "CONFIRMED_DESIGN_GAP_SEMANTIC_HIERARCHY_PARENT_CHILD_MULTIPARENT_AND_STEPWISE_NAVIGATION_NOT_SPECIFIED; CODE_NOT_AUTHORIZED",
+        "root_cause_type": "DESIGN_BASIS_INCOMPLETE_VISUAL_SCALE_EXISTS_BUT_SEMANTIC_HIERARCHY_IS_A_LINE_DESIGN_ONLY",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-006-20261225.json",
+        "wp_owner": "WP-G4-02",
+        "direct_mapping_edges": [
+          "H-01",
+          "G-02"
+        ],
+        "context_edges": [
+          "H-02"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_strategy": "4 设计依据部分覆盖"
+    },
+    {
+      "id": "HOM-009",
+      "wp": "WP-G4-01",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "sha": "f21364e052aed3f7971a1e9aac5d5771117ce481",
+      "root_cause": {
+        "status": "ADJUDICATED_WITH_CONFIRMED_ENGINEERING_AND_UPSTREAM_QUALIFICATION_GAPS",
+        "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_PRESENT_CONNECTIONS_NOT_PROJECTED_OR_CONSUMED; G5_VISUAL_STAGE_PARENT_QUALIFICATION_ABSENT; G4_PL_ITEM_QUALIFICATION_NOT_PROVEN",
+        "root_cause_type": "ENGINEERING_MISSING_PRESENT_CONNECTIONS_PROJECTION_AND_PER_ITEM_L4_G4_PL_CONSUMER_WITH_UPSTREAM_G5_VISUAL_STAGE_ABSENT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-009-20261225.json",
+        "wp_owner": "WP-G4-01",
+        "direct_mapping_edges": [
+          "H-01",
+          "G-02"
+        ],
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "HOM-001",
+      "wp": "WP-G4-01",
+      "classification": "仅核生产证据",
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "sha": "f21364e052aed3f7971a1e9aac5d5771117ce481",
+      "root_cause": {
+        "status": "ADJUDICATED_WITH_HISTORICAL_PRODUCTION_HOLD_RETAINED",
+        "verdict": "VALUE_EXPRESSION_STATIC_BASELINE_IMPLEMENTED_REAL_KNOWLEDGE_EXPERIENCE_PARTIAL_SHARED_ENGINEERING_AND_DATA_GAP_HISTORICAL_PRODUCTION_HOLD_RETAINED",
+        "root_cause_type": "SHARED_ENGINEERING_LIVE_KNOWLEDGE_PROJECTION_AND_QUALIFIED_DATA_NOT_CONNECTED; HISTORICAL_TRIGGER_EVIDENCE_UNAVAILABLE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-001-20261226.json",
+        "wp_owner": null,
+        "hold_carrier": "WP-G4-01",
+        "direct_mapping_edges": [
+          "H-01",
+          "G-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_strategy": "6 生产证据HOLD，暂不能完成判定"
+    },
+    {
+      "id": "HOM-002",
+      "wp": "WP-G4-01",
+      "classification": "仅核生产证据",
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "sha": "f21364e052aed3f7971a1e9aac5d5771117ce481",
+      "root_cause": {
+        "status": "ADJUDICATED_WITH_CONFIRMED_ENGINEERING_GAPS_AND_HISTORICAL_HOLD_RETAINED",
+        "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_CURATED_ENTRY_WITHOUT_KNOWLEDGE_CARDS_AND_EXPLICIT_DEMO_ENTRY; LOADING_MISREPRESENTED_AS_EMPTY; HISTORICAL_HOLD_RETAINED",
+        "root_cause_type": "ENGINEERING_MISSING_CONTEXTUAL_EXPLICIT_DEMO_ENTRY_AND_LOADING_STATE; SHARED_LIVE_FEED_PROJECTION_GAP; HISTORICAL_TRIGGER_EVIDENCE_UNAVAILABLE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-002-20261226.json",
+        "wp_owner": null,
+        "hold_carrier": "WP-G4-01",
+        "direct_mapping_edges": [
+          "H-01",
+          "G-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_strategy": "6 生产证据HOLD，暂不能完成判定"
+    },
+    {
+      "id": "HOM-007",
+      "wp": "WP-G4-02",
+      "classification": "核补充范围",
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "sha": "f21364e052aed3f7971a1e9aac5d5771117ce481",
+      "root_cause": {
+        "status": "ADJUDICATED_WITH_A_LINE_DESIGN_CORRECTED_AND_HOLD_RETAINED",
+        "verdict": "HISTORICAL_DESIGN_GAP_CORRECTED; EDITORIAL_DISCOVERY_DEMO_PRESENT_LIVE_SHARED_PROJECTION_GAP; RECOMMENDATION_DEFER_NO_UNAUTHORIZED_ENGINEERING_FAILURE",
+        "root_cause_type": "HISTORICAL_DESIGN_GAP_CORRECTED; D02_AUTHORIZED_DEFER_AND_SHARED_LIVE_CONTENT_LIMIT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-007-20261226.json",
+        "wp_owner": "WP-G4-02",
+        "direct_mapping_edges": [
+          "H-01",
+          "G-02"
+        ],
+        "context_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_strategy": "4 设计依据部分覆盖"
+    },
+    {
+      "id": "HOM-010",
+      "wp": "WP-G4-01",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "sha": "f21364e052aed3f7971a1e9aac5d5771117ce481",
+      "root_cause": {
+        "status": "ADJUDICATED_HISTORICAL_HOME_DEFECT_CORRECTED_SHARED_G5_GAP_RETAINED",
+        "verdict": "HISTORICAL_HOME_METADATA_CARD_ENGINEERING_GAP_CORRECTED_WITH_PRODUCTION_EVIDENCE; SHARED_WATCH_CONSUMER_QUALIFICATION_GAP_RETAINED",
+        "root_cause_type": "HISTORICAL_HOME_FEED_ENGINEERING_OMISSION_CORRECTED; SHARED_WATCH_G5_CONSUMER_BINDING_GAP; HISTORICAL_HOLD",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-010-20261226.json",
+        "wp_owner": "WP-G4-01",
+        "direct_mapping_edges": [
+          "H-01",
+          "G-02"
+        ],
+        "context_edges": [
+          "W-01"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    }
+  ],
+  "unique_wp_count": 2,
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-02-20261225.json",
+      "blob_sha": "8f98ebd41325d5420b3a8e68dc50a9b5a8450312"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+      "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "blob_sha": "f21364e052aed3f7971a1e9aac5d5771117ce481"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/lib/read-model-bridge.ts",
+      "blob_sha": "020b40af3123211432e81959641cc57f832bfc07"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/lib/home-perspectives.ts",
+      "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43"
+    },
+    {
+      "path": "tests/e2e/stc02-home-discovery.spec.ts",
+      "blob_sha": "273a14eef0c594fae3be03cff116221b7492b12b"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
+      "blob_sha": "641a72ea82611c6545824c3771926c9978cb2981"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
+      "blob_sha": "4220e86f3cedca4d0df2d12a2d4d25af8e57a4b3"
+    }
+  ],
+  "findings": [
+    {
+      "type": "E3",
+      "detail": "home-feed.ts L45—82六topicKey来源与摘要/聚合存在，HomeDiscoveryStage.tsx L200硬置liveCards=[]；未形成逐条TypedRef@Revision/source/evidence/rights/visual_stage资格与HOM-009 G4-PL双门，生产既有聚合agent/visual_stage G5=0，非本轮重查。27 Demo Fixture不作为生产卡数量分母。"
+    },
+    {
+      "type": "已证/E5",
+      "detail": "Batch13真实26/26公开作品最小卡→WATCH精确版/返回、撤权空态与恢复；PublishedWork与六主题知识卡独立，旧G02-F05纯静态判断应纠正为已有真实切片；C-02目标缺省版问题及M5-01消费用途仍独立保留。"
+    },
+    {
+      "type": "责任/准入",
+      "detail": "WP-G4-01承接6直接边（HOM-001/002仅证据），WP-G4-02承接3直接边；HOM-008处于其他关系范围不强行加直接边。主题层级/多视图/推荐/附近原A线与D-02 DEFER不释放；主责卡已定位，跨读模型Gate专业依赖并非新主责。"
+    },
+    {
+      "type": "解除",
+      "detail": "真实合格知识逐卡输入、六主题隔离、G4-PL/G5目标上下文、权利/撤权/错版/空态与返回；不伪造卡或新建L5真源，不将旧PublishedWork冒充知识卡。"
+    }
+  ],
+  "scope": "只读GitHub现行源码Blob、正式能力/卡/已登记根因、原始历史证据和既有终核聚合复核；未新查生产SQL、未执行HTTP/浏览器、未运行测试、未修改任何产品或授权；现行根因不改变原施工准入。"
+}

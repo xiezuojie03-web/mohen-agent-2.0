@@ -1,0 +1,270 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "a1b17069d0cbdd3fe433280f8952ab5240bae7ad",
+  "mapping_id": "M5-02",
+  "title": "Agent+Provider双主体协作",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "M5-02",
+    "title": "Agent+Provider双主体协作",
+    "direct_capability_ids": [
+      "KNO-004",
+      "KNO-005",
+      "STD-R05",
+      "MOH-010",
+      "MOH-011"
+    ],
+    "context_or_dependency_capability_ids": [
+      "EXP-002",
+      "EXP-003",
+      "EXP-004",
+      "EXP-013",
+      "PER-004",
+      "PER-006",
+      "PER-007",
+      "STD-I01",
+      "STD-I02",
+      "STD-I05",
+      "STD-I07",
+      "STD-C08",
+      "STD-C10",
+      "STD-006",
+      "STD-B02",
+      "STD-R01",
+      "STD-R03",
+      "STD-R04",
+      "STD-I09",
+      "MOH-007",
+      "MOH-002",
+      "MOH-006",
+      "MOH-012",
+      "MOH-015",
+      "MOH-017",
+      "MOH-016",
+      "MOH-020",
+      "GAT-003",
+      "GAT-005"
+    ],
+    "direct_count": 5,
+    "context_or_dependency_count": 29,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "KNO-004",
+      "wp": "WP-G1-09",
+      "classification": "继承核差",
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329",
+      "current_strategy": "1 设计依据完整"
+    },
+    {
+      "id": "KNO-005",
+      "wp": "WP-G1-09",
+      "classification": "继承核差",
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329",
+      "current_strategy": "1 设计依据完整"
+    },
+    {
+      "id": "STD-R05",
+      "wp": "WP-G1-06",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-05.md",
+      "sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7",
+      "root_cause": {
+        "status": "ADJUDICATED",
+        "verdict": "E_LOCAL_ONLY_CONSTRAINT_NOT_ENFORCED_ALL_CALLS_AND_PROVIDER_CONTROL_PARTIAL",
+        "root_cause_type": "D_IMPLEMENTATION_SCOPE_TRACE_UNVERIFIED; E_RELATED_IMPLEMENTATION_FINDINGS",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R05-20261226.json",
+        "wp_owner": "UNVERIFIED_CLASS5_WP_SCOPE",
+        "direct_mapping_edges": [
+          "M5-02"
+        ],
+        "context_edges": [
+          "S-03",
+          "G-05"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "MOH-010",
+      "wp": "WP-G4-04",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "sha": "054b60d2d15e267f40944e0fa9438afc2380252b",
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "MOH-011",
+      "wp": "WP-G4-04",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "sha": "054b60d2d15e267f40944e0fa9438afc2380252b",
+      "root_cause": {
+        "status": "ADJUDICATED",
+        "verdict": "AGENT_PROPOSAL_AND_EXPLICIT_USER_CONFIRMATION_CONTRACTS_ARE_DEFINED; DEMO_ONLY_AGENT_PROPOSAL_STATE_MACHINE_EXISTS; LIVE_HOST_CONFIRMATION_IS_ONLY_A_USER_TASK_SUBMISSION_PREVIEW_NOT_AN_AGENT_PROPOSAL; NO_LIVE_AGENT_PROPOSAL_GENERATION_ACCEPT_REJECT_AUDIT_OR_ACTION_DISPATCH",
+        "root_cause_type": [
+          "E1_LIVE_AGENT_PROPOSAL_AND_CONFIRMATION_DECISION_NOT_PERSISTED_AS_DOMAIN_RECORDS",
+          "E3_M5_AGENT_PROPOSAL_OUTPUT_AND_G05_CONFIRMATION_ACTION_CHAIN_NOT_CONNECTED_TO_LIVE_HOST",
+          "E4_NO_SERVER_SIDE_ACTION_SCOPE_AUTHORIZATION_AND_CONFIRMATION_EXECUTION_BOUNDARY_FOR_AGENT_PROPOSALS",
+          "E5_NO_REAL_BROWSER_LIVE_PROPOSAL_ACCEPT_REJECT_AND_NEGATIVE_ACTION_JOURNEY_RUN"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-011-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "M5-02",
+          "G-05"
+        ],
+        "supporting_mapping_edges": [
+          "G-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_strategy": "5 工程实现缺陷，但设计依据完整"
+    }
+  ],
+  "unique_wp_count": 3,
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-02-20261225.json",
+      "blob_sha": "d265621b778049de987b9ddb0d80fa5b3cc1f69c"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+      "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-05.md",
+      "blob_sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+      "blob_sha": "77cfc7d2a583a8273ee30b7c2ca51418106361ab"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_BROWSER_PROD_VERIFY_20261223.json",
+      "blob_sha": "e4ddf42f4a810c2d87a72ea344960e00cfd7f095"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_PROD_READONLY_VERIFY_20261223.json",
+      "blob_sha": "edc6a1ecd886cc403c12651c93caf0a9a7bb29a7"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+      "blob_sha": "f26d0ad4673eb2704212a6412592785500a5238f"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+      "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH20_INTEGRATION_ACCEPTANCE_MATRIX_20261224.json",
+      "blob_sha": "4214b81936fc4208def076e0ce5976c00e6ebeb1"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research.ts",
+      "blob_sha": "10e565c455a2ac57e1da5248909c33bdc7395678"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research-prerequisites.ts",
+      "blob_sha": "81dea908a21b5ba08af6e6fc1983fbc24238ad15"
+    },
+    {
+      "path": "packages/agent-runtime/src/llm.ts",
+      "blob_sha": "a23eca35b3a4372a8f8e2a53ff0babf7f6867441"
+    },
+    {
+      "path": "apps/web/lib/studio/tool-ledger.ts",
+      "blob_sha": "78ad4ea758ef6690de5afe0ae7dce04cb2ab3e05"
+    },
+    {
+      "path": "apps/web/lib/studio/provider-dispatcher.ts",
+      "blob_sha": "55246b5a56ffc2b748ec2c2099d92cf2a4044365"
+    },
+    {
+      "path": "apps/web/lib/studio/dispatch-grant.ts",
+      "blob_sha": "ec28fc3478167cf1e30aa19cf2a5a25032362617"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843"
+    },
+    {
+      "path": "packages/data-access/src/studio-delegation-repository.mjs",
+      "blob_sha": "bfeaf023a66b5cd8fa7a75ed4aaffdef371f4671"
+    },
+    {
+      "path": "packages/data-access/src/studio-execution-repository.mjs",
+      "blob_sha": "44be6b6cc54ad1d2a1b9b353bba934963926f001"
+    },
+    {
+      "path": "apps/web/app/api/studio/director-plans/route.ts",
+      "blob_sha": "45582f76de5b97a16d11161023d1c3ce7a9fcbb5"
+    },
+    {
+      "path": "apps/web/app/api/studio/director-plans/[id]/select/route.ts",
+      "blob_sha": "a3e239b041c51a6e2092355c9b728da6484f4293"
+    },
+    {
+      "path": "apps/web/app/api/studio/director-plans/[id]/panels/route.ts",
+      "blob_sha": "c77fcfeae83002404bc6ca65931867b7aa3984c5"
+    },
+    {
+      "path": "apps/web/app/api/studio/delegations/[id]/controls/route.ts",
+      "blob_sha": "b4802f30fa1a81a1b587718286a971bf922569ad"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+      "blob_sha": "abc914f0ae374eb65706fd43bfa946c58801d1d4"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json",
+      "blob_sha": "b11fd9a00106d831ff5baa67f6c4355e991ec6e4"
+    }
+  ],
+  "findings": [
+    {
+      "type": "E2",
+      "detail": "research.ts L284 understand 与L369 polish未读取local_only；L348来源发现已明确拦外部，不能泛称全部不识别。agent-runtime llm.ts L70/L129直接fetch，L83/L97等吞错返回null；tool-ledger L199—241将正常返回settle固定credit，不能以工具账本credit=1说成实际USD1或已确认个人内容外泄；Batch05 local_only有reserved/settled历史记录，外发具体字节/计费仍待证。STD-R05主责WP-G1-06。"
+    },
+    {
+      "type": "E2/E5",
+      "detail": "provider-dispatcher L281—328先读receipt预算/attemptNo再调用，无原子持久预占竞争防护证据；相同accepted输入重放已存在，线上并发收费事故未实证。真实Batch07同Root按授权生成，预估USD0.007808非ACTUAL；受控来源/授权/错引用拒绝切片继承。"
+    },
+    {
+      "type": "E3/E5",
+      "detail": "专业ResearchTask PAUSE/STOP与ExecutionControl revoke/claim/checkpoint分别存在，不把缺用户全局Proposal/Pause写成专业任务从未实现。MOH-010/011归WP-G4-04，五面/Live任务情境和跨端Receipt共G-04/G-05/C-06；EXP-002/004已移X-01，非直接边。"
+    },
+    {
+      "type": "解除",
+      "detail": "同一Root记录local_only零外发、明确授权输入范围；失败不误settle、真实usage/估算区别、并发原子预算及收据、断连恢复无重复调用、用户有效控制及真实Receipt。设计边界已明，具体Agent外部理解用途合同若未覆盖须按STD-R05裁定核实，不能先绕过。"
+    }
+  ],
+  "scope": "只读GitHub现行源码Blob、正式能力/卡/已登记根因、原始历史证据和既有终核聚合复核；未新查生产SQL、未执行HTTP/浏览器、未运行测试、未修改任何产品或授权；现行根因不改变原施工准入。"
+}

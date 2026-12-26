@@ -2995,3 +2995,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.214（2026-12-26，C-06独立终核）：** 起点main `c8e4933e78deb87e1c7ee9c54dc371ab9f940960`；5直接/12依赖，5/5唯一WP定位；MOH-013 Batch04追溯不增项、XWK-004 Batch18 A线、XWK-007 Batch12 Reference/Copy原边界，六面单Host已证但五面合法情境、Live Envelope及同Root恢复未闭合；events拒绝缓存与断连证据按G-05共享根因。报告§10.6.348；证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json`；Mapping终核33/40，下一M5-01。无新生产查询/HTTP/浏览器/测试、无业务修改，不启动Batch-20。
+
+
+- **A16 V1.215（2026-12-26，M5-01/02/03、AUTH-01/02、G-01/02独立终核）：** 起点main `a1b17069d0cbdd3fe433280f8952ab5240bae7ad`；83条直接边均定位唯一主责卡。报告§10.6.349—355，七份独立JSON证据；Mapping终核40/40（均PARTIAL_WITH_FINDINGS），最终PASS 0/40；下一跨组根因去重，再审计完整普通用户旅程。继承生产历史切片、未新查生产SQL、运行HTTP/浏览器/测试；无产品修改或授权变化、不启动Batch-20。入口基线AGENTS.md 881132dbbb325204f9ea74f115a16fc1e1757fe3；CAPABILITY_STATUS.md cc6f493d406d730b0a0187a0986c2b132774a6e5；tasks/implementation/MAB/PLAN.md 53dc039b490f81c27bf9efc83575bff392551bf2；tasks/implementation/MAB/AUTHORITY_INDEX.md 8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66；tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md 3c7844fe6aaba37ac99fe835ba01c72e9ae7a726；CURRENT.md b21d69ae3fa9d93a8c6cb8557cc4024eb17443a3。

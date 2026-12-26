@@ -1,0 +1,113 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "a1b17069d0cbdd3fe433280f8952ab5240bae7ad",
+  "mapping_id": "G-01",
+  "title": "根级统一父壳与一次性全局装配",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "G-01",
+    "title": "根级统一父壳与一次性全局装配",
+    "direct_capability_ids": [
+      "GL-001"
+    ],
+    "context_or_dependency_capability_ids": [
+      "GL-018",
+      "GL-002"
+    ],
+    "direct_count": 1,
+    "context_or_dependency_count": 2,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "GL-001",
+      "wp": "WP-G4-05",
+      "classification": "继承核差",
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "sha": "054b60d2d15e267f40944e0fa9438afc2380252b",
+      "root_cause": {
+        "status": "ADJUDICATED",
+        "verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE",
+        "root_cause_type": "NONE_IDENTIFIED_WITHIN_CAPABILITY_SCOPE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-001-20261225.json",
+        "wp_owner": "WP-G4-05",
+        "direct_mapping_edges": [
+          "G-01",
+          "G-03"
+        ],
+        "supporting_wp": "WP-G4-04",
+        "adjudicated_at": "2026-12-25"
+      },
+      "current_strategy": "1 设计依据完整"
+    }
+  ],
+  "unique_wp_count": 1,
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-01-20261225.json",
+      "blob_sha": "e6c9f47960947672e92ad24f8b0fff8019baca5b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+      "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "path": "apps/web/app/layout.tsx",
+      "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/components/GlobalFooter.tsx",
+      "blob_sha": "0b2b869cb17da2dad2e234d2c3850a69e7213d0e"
+    },
+    {
+      "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+      "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "tests/e2e/stc01-global-shell.spec.ts",
+      "blob_sha": "8107f3a2a913a419b837594f49aced4dbf662079"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json",
+      "blob_sha": "b11fd9a00106d831ff5baa67f6c4355e991ec6e4"
+    }
+  ],
+  "findings": [
+    {
+      "type": "已证/E5",
+      "detail": "layout.tsx L29—36唯一MohenHostProvider/GlobalNav/Footer/MobilePrimaryNav/Host装配；GL-001 Batch04 WP-G4-05继承核差，WP-G4-04供Host证据。Batch04生产六面各一Host/Nav/MobileNav/Seal（详C-06及原件），纠正早期仅凭stc01-global-shell规格漏Admin/Personal得出六面完全未验证的过时范围；不把Seal计作Footer的独立回执。"
+    },
+    {
+      "type": "E5",
+      "detail": "stc01-global-shell仍只有五测试路由（包含about，缺Admin/Personal），CI --list不执行浏览器；既有真实浏览器切片非全路由刷新/深链/匿名/多角色/小屏/键盘/溢出联合回归。G-04/06相关缺口不是G-01重复实现。"
+    },
+    {
+      "type": "解除",
+      "detail": "六工作面真实DOM装配/刷新/深链/匿名及登录多视口、异常和无重复壳/页脚；R-01/H-16继续核真机/读屏。设计与根装配存在，不新增Shell。"
+    }
+  ],
+  "scope": "只读GitHub现行源码Blob、正式能力/卡/已登记根因、原始历史证据和既有终核聚合复核；未新查生产SQL、未执行HTTP/浏览器、未运行测试、未修改任何产品或授权；现行根因不改变原施工准入。"
+}
