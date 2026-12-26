@@ -1,0 +1,150 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "4fdb9faae53930092f3303a8db551b1906fff405",
+  "scope": {
+    "wp": "WP-G4-02",
+    "batch": "Batch-13 second WP",
+    "capabilities": [
+      "HOM-005",
+      "HOM-006",
+      "HOM-007",
+      "HOM-008"
+    ],
+    "user_journey": "From a HOME knowledge card, the user can switch between spatial, temporal and relationship views; distinguish visual card size from actual scale/hierarchy; understand recommendation reasons and evidence; explore curated, geographic and historical-spatial nearby clues without forced location personalization."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "blob_sha": "f21364e052aed3f7971a1e9aac5d5771117ce481"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+      "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "35c4caef358391c1ee42212f965495e99aec492e"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/lib/home-perspectives.ts",
+      "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "apps/web/lib/read-model-bridge.ts",
+      "blob_sha": "020b40af3123211432e81959641cc57f832bfc07"
+    },
+    {
+      "path": "tests/unit/stc02-home-perspectives.test.ts",
+      "blob_sha": "71870da94c114825045ea7341e9a7d8099beb6f2"
+    },
+    {
+      "path": "tests/e2e/stc02-home-discovery.spec.ts",
+      "blob_sha": "273a14eef0c594fae3be03cff116221b7492b12b"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "246a41fb64665aea881fef2bd494aab0cdc757fa"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "5763a4f5a8631257ca6df2dd7c57e149820b9251"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "verified_positive": [
+    "The six perspective topics are explicitly represented and selectable; Demo mode has 27 curated sample cards and remains separate from LIVE.",
+    "The current UI deliberately does not request geolocation; D-02 remains DEFER and no user location is collected or used for personalization.",
+    "The current UI does not draw geometry; H-18 remains BLOCKED_REAL_DATA and no unsupported spatial geometry is fabricated.",
+    "Source references are visible in the Demo card focus panel; PublishedWork is separately represented and not conflated with knowledge cards.",
+    "The previous independent review already identified the core limitations; this review rechecked current main and confirms they remain. No duplicate implementation task was created."
+  ],
+  "findings": [
+    {
+      "id": "G4-02-E1",
+      "capability": "HOM-005/HOM-006/HOM-007",
+      "type": "Spatial/temporal/relationship views absent",
+      "severity": "material",
+      "finding": "HomeDiscoveryStage has no viewMode/viewType state or spatial/temporal/relationship view controls. home-perspectives models six themes only; derivePerspectiveFeed maps story/visual/entity summaries but does not expose timeline or relation views. HomeDiscoveryStage remains a horizontal card track with focus panel; no actual spatial, temporal or relationship view is available to the ordinary user. The 27 Demo cards do not prove a Live capability.",
+      "responsibility": "Known engineering/product implementation gap already recorded in WP-G4-02; implement only when real qualified Live card objects and the existing G5/G4-PL contracts can supply evidence."
+    },
+    {
+      "id": "G4-02-E2",
+      "capability": "HOM-005/HOM-006/HOM-007",
+      "type": "No semantic scale/hierarchy or recommendation rationale",
+      "severity": "material",
+      "finding": "CARD_PATTERN assigns large/medium/small visual size and offsets by card index. HomeCardViewModel has no semantic scale/hierarchy, viewType, recommendationReason or typed relation evidence model. The visual pattern is decorative only and cannot explain real spatial/time hierarchy or why a Live card is recommended.",
+      "responsibility": "Known design/engineering gap; keep visual layout separate from semantic scale and require evidence-backed hierarchy/recommendation fields before presenting them."
+    },
+    {
+      "id": "G4-02-E3",
+      "capability": "HOM-007",
+      "type": "Evidence and recommendation explanation not surfaced",
+      "severity": "material",
+      "finding": "HomeCardViewModel contains evidenceRefs but the HomeDiscoveryStage focus panel renders sourceRefs only; evidenceRefs are passed to the EXP link but are not shown in HOME. No recommendationReason field or explanation is present. Thus the user can see a source label but cannot understand why this item was recommended or inspect its evidence at the HOME discovery point.",
+      "responsibility": "Known user-facing evidence/recommendation gap; render only verified evidence and explicit reason fields when supplied by the qualified card contract."
+    },
+    {
+      "id": "G4-02-E4",
+      "capability": "HOM-008",
+      "type": "Nearby clue categories not implemented in LIVE",
+      "severity": "material",
+      "finding": "The nearby list is derived from focused.connections and resolves IDs against demoCards; it is a Demo-only related-card list, not three separately typed clue sources (curated clue, geographic proximity, historical spatial relation). There is no location access or real historical spatial relation evidence in LIVE. No navigator.geolocation use is present, correctly respecting D-02 DEFER.",
+      "responsibility": "Known upstream data/engineering gap; preserve curated clue path as possible without location, but do not personalize by location until D-02 authorization and do not invent spatial relations."
+    },
+    {
+      "id": "G4-02-E5",
+      "capability": "HOM-008",
+      "type": "H-18 geometry evidence absent",
+      "severity": "limited",
+      "finding": "No real geometry or map drawing path is active in HOME; H-18 remains BLOCKED_REAL_DATA. This is correct fail-closed behavior, not an implementation defect to bypass.",
+      "responsibility": "Evidence limitation; do not draw S5/geometry until real spatial evidence and precision are supplied."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "NO_MULTI_VIEW_OR_NEARBY_LIVE_TEST_EXISTS"
+  },
+  "user_experience_judgment": "LIVE HOME remains a six-topic horizontal discovery track with no spatial/temporal/relationship view modes, no evidence/recommendation explanation and no LIVE nearby clues. Demo's related-card list is not a substitute for the requested three nearby clue types. D-02 and H-18 restrictions are correctly respected, but the remaining experience is incomplete.",
+  "verified_limits": [
+    "The historical WP-G4-02 report and AI review were PASS_WITH_LIMITATIONS/READY_WITH_LIMITATIONS only for design and remediation-basis scope; neither is a runtime/product PASS.",
+    "Batch-13 production 26/26 and Batch-18 C-02 HOME→WATCH→HOME tests cover perspective switching, PublishedWork and return focus, not the spatial/temporal/relationship/nearby features in this WP.",
+    "No new production data, geolocation, geometry, content request, code or schema change was made in this review."
+  ],
+  "next": "Proceed to WP-G5-01, the first WP in Batch-14. Preserve D-02 DEFER and H-18 BLOCKED_REAL_DATA."
+}
