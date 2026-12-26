@@ -6842,7 +6842,7 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "6 生产证据HOLD，暂不能完成判定",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "ADMIN_PUBLIC_CATALOG_FE_BЕ_AND_DATA_PATH_LOCATED; WATCH_CONSUMER_QUALIFICATION_BOUNDARY_DEFECT_VERIFIED; OPERATOR_PRODUCTION_E2E_NOT_VERIFIED",
+      "current_strategy_code_locator": "ADMIN_PUBLIC_CATALOG_FE_BE_AND_DATA_PATH_LOCATED; WATCH_CONSUMER_QUALIFICATION_BOUNDARY_DEFECT_VERIFIED; OPERATOR_PRODUCTION_E2E_NOT_VERIFIED",
       "a16_root_cause_adjudication": {
         "status": "ADJUDICATED",
         "verdict": "PARTIAL_IMPLEMENTATION_WITH_WATCH_CONSUMER_QUALIFICATION_BOUNDARY_GAP_AND_PRODUCTION_E2E_HOLD",
