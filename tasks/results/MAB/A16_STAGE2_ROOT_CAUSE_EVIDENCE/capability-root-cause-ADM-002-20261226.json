@@ -3,19 +3,44 @@
   "audit_id": "A16",
   "capability_id": "ADM-002",
   "capability_name": "待治理工作队列",
-  "source_head_before_artifact": "519db8a8d5c7a1e3634e719a12a4436e2c5b53b5",
-  "status": "PARTIAL_EVIDENCE_PENDING_FINAL_ADJUDICATION",
+  "adjudication_status": "ROOT_CAUSE_ADJUDICATED_WITH_VALIDATION_LIMITATIONS",
+  "source_head": "f096100c884a513fde09c2e2b2ae6f7526aebe30",
+  "strategy": {
+    "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+    "blob": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+    "classification": "5 工程实现缺陷，但设计依据完整",
+    "admission": "PARTIAL_ADMIT_B_FOUR_QUEUE_WORKBENCH_INTEGRATION_REUSE_ADM029; HOLD_AGENT_TASK_BOUND_LEDGER"
+  },
   "design": {
     "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
     "blob": "adf2b93171b418bdfec640851cbcc23637a21012",
-    "lines": "88–96,171,188–191",
-    "requirement": "任务详情保留筛选和返回锚点；决策包含expectedVersion及证据；提交结果未知须先按幂等键/回执对账。"
+    "lines": "80, 88-96, 166-171, 188-191",
+    "verdict": "DESIGN_COMPLETE_NO_DESIGN_GAP"
   },
-  "engineering": {
-    "path": "apps/web/app/admin/GovernanceTaskActions.tsx",
-    "blob": "13d5087e5528d2c96d9492f3ae024fbbe244b56f",
-    "finding": "submit每次生成crypto.randomUUID()，catch只显示请求失败，未保留原键或提供对账路径；未发送expected_version和evidence_refs。账本记录明确不改变源对象状态。"
-  },
+  "implementation": [
+    {
+      "path": "apps/web/app/admin/GovernanceTaskActions.tsx",
+      "blob": "13d5087e5528d2c96d9492f3ae024fbbe244b56f",
+      "finding": "每次提交重新生成randomUUID；请求体遗漏expected_version与evidence_refs；catch只展示请求失败，不保留幂等键或提供UNKNOWN_PENDING_RECONCILIATION/Receipt对账。"
+    },
+    {
+      "path": "apps/web/app/api/admin/governance/actions/route.ts",
+      "blob": "5b743beb997aee8a69d5569e4101ff20ecc176e4",
+      "finding": "API已解析expected_version、evidence_refs、idempotency_key并传给recordGovernanceAction；说明当前缺口直接落在前端请求构造与未知结果恢复。"
+    },
+    {
+      "path": "apps/web/lib/admin-governance-tasks.ts",
+      "blob": "2aa6f680d31f068c4d495a4101b1e071475d7633",
+      "finding": "四类队列投影每类仅呈现最近8项，total为真实总数；该问题需与ADM-029既有队列根因及WP筛选/分页合同区分，暂不扩张为独立裁定。"
+    }
+  ],
   "root_cause": "E_ENGINEERING_UNKNOWN_RESULT_RECONCILIATION_GAP",
-  "boundary": "不重复ADM-029队列投影和版本校验根因；不将账本写入视为业务闭环。WP、Mapping、当前生产及完整用户旅程待核验。此为阶段证据，不计入完成数。"
+  "boundaries": [
+    "不重复ADM-029四队列投影/版本校验裁定",
+    "不将治理动作账本写入视为源业务状态迁移",
+    "Agent task-bound ledger及Owner/Agent事件账本仍为HOLD，不擅自施工",
+    "生产E2E、WP子责任、Mapping双向关系及完整用户旅程保持NOT_VERIFIED"
+  ],
+  "result": "CAPABILITY_ROOT_CAUSE_ADJUDICATED; WP_MAPPING_PRODUCTION_JOURNEY_NOT_PASSED",
+  "next": "ADM-003｜任务治理与迁移轨迹"
 }
