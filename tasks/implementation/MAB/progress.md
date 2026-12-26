@@ -2885,3 +2885,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.164多文件同步状态：SYNC_PENDING（2026-12-26，起始main bd86579b75d3a411321375486fccb1a8efb71e6a）：** WP-G1G2-02独立终核已形成证据；正在同步唯一报告、CURRENT与唯一状态入口。中间状态不得作为最终同步完成。
+
+
+- **A16 V1.164（2026-12-26，main同步完成）：** DLG-009范围确认并入WP-G1G2-02；该WP独立终核PARTIAL_WITH_FINDINGS。新增/确认E类根因：Operator仅全局角色无GovernanceGrant、formal Studio发布绕过Watch专属G5且Watch SQL使用Gate自身consumer、Admin Owner自创文案与ADM-004条件性规则冲突；正文双源问题继承WP-G1-08。生产对象链有1条当前Studio指针，但无Watch绑定G5；当前Watch SQL仍返回1条。相关发布链表RLS已启用。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1G2-02-20261226.json`；唯一报告§10.6.291；WP独立终核20/40，产品完整PASS 0/40；下一WP-G6-01。状态文件已回读，SYNC_PENDING已解除；未修改代码、DB、权限或部署。
