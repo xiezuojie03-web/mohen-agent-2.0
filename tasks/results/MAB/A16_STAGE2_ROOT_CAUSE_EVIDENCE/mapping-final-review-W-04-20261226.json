@@ -1,0 +1,179 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "2558a3d6f69f939d1c3de17f6d1522685d477f08",
+  "mapping_id": "W-04",
+  "title": "私有媒资代理与逐请求rights",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "W-04",
+    "title": "私有媒资代理与逐请求rights",
+    "direct_capability_ids": [
+      "WAT-021",
+      "WAT-006",
+      "WAT-020"
+    ],
+    "context_or_dependency_capability_ids": [
+      "KNO-019",
+      "GAT-010"
+    ],
+    "direct_count": 3,
+    "context_or_dependency_count": 2,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "WAT-021",
+      "wp": "WP-G3-01",
+      "classification": "仅核生产证据；复用W-01撤权",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-006",
+      "wp": "WP-G3-01",
+      "classification": "仅核生产证据；17供进度证据",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-020",
+      "wp": "WP-G3-03",
+      "classification": "核补充范围；A线设计补充不扩大B线",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-04-20261225.json",
+      "blob_sha": "a537c1af7085169a5c7b077bc0d100d10f0b8949"
+    },
+    {
+      "path": "apps/web/app/api/works/media/[assetId]/route.ts",
+      "blob_sha": "dc4898eab6b3ee42c268d18e8dbccfac9f4c38c1"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+      "blob_sha": "73aca05832c6181f92eaf739e1162c827cac02bc"
+    },
+    {
+      "path": "tests/unit/stc06-batch03-media-proxy.test.ts",
+      "blob_sha": "8a9e41cbaba2b405718f8f247738fa4b4fe4acd2"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-03-20261226.json",
+      "blob_sha": "299a8cafaac380e6c5eaf32b7b89a2f8160c6d2a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+      "blob_sha": "b148156a906fa3ff16679206a651a8acb843396a"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "packages/data-access/src/rights-actions.mjs",
+      "blob_sha": "2b83bb95632da5decb016542dfe9dfb032e58eb2"
+    },
+    {
+      "path": "packages/data-access/src/private-original-storage.mjs",
+      "blob_sha": "27fd5a177484768dc7bef9e0dd4366b7385604b5"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "blob_sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "43f11913770147b9eb2523e2c114a32f68774a7f"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    }
+  ],
+  "findings": [
+    {
+      "id": "W-04-FR1",
+      "type": "E2/E5",
+      "finding": "代理逐请求列当前合格作品、按asset_id、display、Owner/Project、STORED_VERIFIED、SHA/长度、图片类型、404/no-store守卫，Batch16负例有效；但路由仅assetId，不绑定请求WorkRevision；只要另一个当前合格作品引用同asset就可能仍提供合法公开字节，不能证明旧Revision上下文拒绝；未发生利用或泄露。需要核同资产混合集合、精确修订及撤权回归。"
+    },
+    {
+      "id": "W-04-FR2",
+      "type": "E2",
+      "finding": "G3-03-E1/E2：UI mediaEvidence有source_url/来源元数据而无独立access_view证据；parseMedia依据cleared/license，图片无onError同版安全回退。B3明确定义各权利独立及同版降级，A线WAT-020保持设计补充不释放B线；记录已明确合同未满足的工程差异。"
+    },
+    {
+      "id": "W-04-FR3",
+      "type": "E3/E5",
+      "finding": "本轮生产7 verified assets：display allowed 1、其余6 unset，access_view/quote全7未设；唯一allowed无Bucket对象匹配。95 STORED_VERIFIED中仅12对象元数据匹配、83不匹配；6 PENDING。对象元数据不等于字节、后端配置/正向200未验，不读取私有内容。"
+    },
+    {
+      "id": "W-04-FR4",
+      "type": "E3/E5",
+      "finding": "public.assets RLS启用无policy，anon/authenticated SELECT有表GRANT、runtime无SELECT；不能推断匿名成功读取，实际应用DB连接身份及Storage后端仍未证。复杂D-01媒介DEFER。WAT-021/006只核既有生产证据，W-01/02复用不另增施工。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "facts": {
+      "assets": [
+        {
+          "n": 1,
+          "quote": null,
+          "status": "verified",
+          "display": "allowed",
+          "access_view": null,
+          "object_metadata_match": 0
+        },
+        {
+          "n": 6,
+          "quote": null,
+          "status": "verified",
+          "display": null,
+          "access_view": null,
+          "object_metadata_match": 0
+        }
+      ],
+      "originals": [
+        {
+          "n": 95,
+          "state": "STORED_VERIFIED",
+          "object_metadata_match": 12
+        },
+        {
+          "n": 6,
+          "state": "PENDING",
+          "object_metadata_match": 0
+        }
+      ],
+      "table_security": [
+        {
+          "relname": "assets",
+          "anon_select": true,
+          "relrowsecurity": true,
+          "runtime_delete": false,
+          "runtime_insert": false,
+          "runtime_select": false,
+          "runtime_update": false,
+          "relforcerowsecurity": false,
+          "authenticated_select": true
+        }
+      ],
+      "policies": []
+    }
+  },
+  "limits": "No new HTTP/browser, actual device isolation test, original bytes, permission changes, database writes or implementation. Historical QA and backup receipts preserve dated scope."
+}

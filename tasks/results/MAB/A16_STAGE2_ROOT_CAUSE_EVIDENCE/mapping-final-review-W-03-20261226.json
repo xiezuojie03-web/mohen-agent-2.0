@@ -1,0 +1,396 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "2558a3d6f69f939d1c3de17f6d1522685d477f08",
+  "mapping_id": "W-03",
+  "title": "watch_sessions迁移、RLS与历史孤儿隔离",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "W-03",
+    "title": "watch_sessions迁移、RLS与历史孤儿隔离",
+    "direct_capability_ids": [
+      "WAT-019",
+      "WAT-010",
+      "XWK-015"
+    ],
+    "context_or_dependency_capability_ids": [],
+    "direct_count": 3,
+    "context_or_dependency_count": 0,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "WAT-019",
+      "wp": "WP-G3-02",
+      "classification": "核补充范围；W-03结构/回执，W-02行为",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "id": "WAT-010",
+      "wp": "WP-G3-02",
+      "classification": "仅核生产证据；W-03迁移/隔离，W-02恢复",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "id": "XWK-015",
+      "wp": "WP-G3-02",
+      "classification": "定点整改；仅已准入WATCH会话隔离",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-03-20261225.json",
+      "blob_sha": "573c572f49c54266c706f593c372971b8ec46e3c"
+    },
+    {
+      "path": "supabase/migrations/20261222150000_stc06_watch_sessions_owner_revision.sql",
+      "blob_sha": "ff7fd47c1e61fd21c68ae2a0b9d30f8a62445a77"
+    },
+    {
+      "path": "supabase/migrations/20261222180000_stc06_watch_session_end_state.sql",
+      "blob_sha": "b10641f852309af358af10b21d8ab38713847ea2"
+    },
+    {
+      "path": "packages/data-access/src/watch-session-repository.mjs",
+      "blob_sha": "b9c3e151ca886d499e2dfa10b338472a3db19e42"
+    },
+    {
+      "path": "apps/web/app/api/watch/sessions/route.ts",
+      "blob_sha": "0e1b7a55c396415610a8159e14b2e2c35f4b577c"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_SESSIONS_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "554286765c2cb231b2119b6d927cb06edcafc297"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_SESSIONS_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "aa3350ec617608afaa161a7b7c5af4c7d3bc5252"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-02-20261226.json",
+      "blob_sha": "6f36f198d6096bbca985a1d9c801fe352cd2d39d"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-015-20261226.json",
+      "blob_sha": "9ac3623c5cb71b518d0a87706c89fc9b912f2e73"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261222_PRE_WATCH.json",
+      "blob_sha": "961cf320ebe4a669490195b4e5b761942924074e"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261222_PRE_WATCH_END.json",
+      "blob_sha": "1579264a05e7c27585539ad107e78bf08f263a00"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "blob_sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "43f11913770147b9eb2523e2c114a32f68774a7f"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    }
+  ],
+  "findings": [
+    {
+      "id": "W-03-FR1",
+      "type": "E2/E5",
+      "finding": "两项新迁移20261222150000/180000已入账；17列、2旧行隔离，13行无缺Owner或Revision、0重复ACTIVE范围，回执44。RLS本人+限制性两策略；Runtime S/I/U无DELETE、旧表0权限、回执S/I无UPDATE/DELETE；不是旧三列表，不重放202611020900。实际应用runtime角色归WP-G7-05，不以ACL证明生产连接。"
+    },
+    {
+      "id": "W-03-FR2",
+      "type": "E2",
+      "finding": "B3 §11.7.5正常表要求Principal[与Owner映射]及服务端scope_type/ref，当前表无三字段、唯一键Owner/work/revision/device_scope；回执Owner唯一键非Principal唯一键，章节定位用chapter_ref文本而非typed ref/segment_ref。与W-02同一根因G3-02-E1，数据层与行为层分别验收，不重复立问题。当前13会话和44回执有已验链接，未模拟非法身份。"
+    },
+    {
+      "id": "W-03-FR3",
+      "type": "E5（纠偏）",
+      "finding": "W03-F06及XWK-015旧结论“未有可验证生产备份恢复演练”错误。PRE_WATCH 148表/目录与56条迁移账一致；PRE_WATCH_END 152表内容一致，均有dump SHA及恢复回执。该证据是生产自管Schema导出→本地隔离还原，并非生产原地、PITR、Storage字节或全部权限恢复；END演练明确no-owner/no-privileges。保留原地回滚及生产灾难切换未证，不重复要求已完成导出还原。"
+    },
+    {
+      "id": "W-03-FR4",
+      "type": "E5",
+      "finding": "XWK-015跨面完整模式/主体/来源/版本恢复未全验；W-02行为与W-03迁移权限现在定位同WP-G3-02不同子责任，非两套系统。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "facts": {
+      "sessions": [
+        {
+          "n": 2,
+          "exit_reason": null,
+          "session_state": "ACTIVE",
+          "completion_state": "NOT_MARKED"
+        },
+        {
+          "n": 11,
+          "exit_reason": "USER_END",
+          "session_state": "ENDED",
+          "completion_state": "NOT_MARKED"
+        }
+      ],
+      "receipts": [
+        {
+          "n": 29,
+          "action": "SAVE_POSITION",
+          "without_principal": 0
+        },
+        {
+          "n": 15,
+          "action": "END_SESSION",
+          "without_principal": 0
+        }
+      ],
+      "missing_owner_revision": 0,
+      "duplicate_active_scopes": 0,
+      "legacy": 2,
+      "migrations": [
+        "20261222150000",
+        "20261222180000"
+      ],
+      "policies": [
+        {
+          "cmd": "ALL",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "tablename": "watch_session_mutation_receipts",
+          "permissive": "RESTRICTIVE",
+          "policyname": "watch_session_receipts_boundary",
+          "schemaname": "public"
+        },
+        {
+          "cmd": "INSERT",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "tablename": "watch_session_mutation_receipts",
+          "permissive": "PERMISSIVE",
+          "policyname": "watch_session_receipts_owner_insert",
+          "schemaname": "public"
+        },
+        {
+          "cmd": "SELECT",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "tablename": "watch_session_mutation_receipts",
+          "permissive": "PERMISSIVE",
+          "policyname": "watch_session_receipts_owner_select",
+          "schemaname": "public"
+        },
+        {
+          "cmd": "ALL",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "tablename": "watch_sessions",
+          "permissive": "RESTRICTIVE",
+          "policyname": "watch_sessions_boundary",
+          "schemaname": "public"
+        },
+        {
+          "cmd": "ALL",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "tablename": "watch_sessions",
+          "permissive": "PERMISSIVE",
+          "policyname": "watch_sessions_owner",
+          "schemaname": "public"
+        }
+      ],
+      "table_security": [
+        {
+          "relname": "assets",
+          "anon_select": true,
+          "relrowsecurity": true,
+          "runtime_delete": false,
+          "runtime_insert": false,
+          "runtime_select": false,
+          "runtime_update": false,
+          "relforcerowsecurity": false,
+          "authenticated_select": true
+        },
+        {
+          "relname": "watch_session_mutation_receipts",
+          "anon_select": false,
+          "relrowsecurity": true,
+          "runtime_delete": false,
+          "runtime_insert": true,
+          "runtime_select": true,
+          "runtime_update": false,
+          "relforcerowsecurity": false,
+          "authenticated_select": false
+        },
+        {
+          "relname": "watch_sessions",
+          "anon_select": false,
+          "relrowsecurity": true,
+          "runtime_delete": false,
+          "runtime_insert": true,
+          "runtime_select": true,
+          "runtime_update": true,
+          "relforcerowsecurity": false,
+          "authenticated_select": false
+        },
+        {
+          "relname": "watch_sessions_legacy_unattributed",
+          "anon_select": false,
+          "relrowsecurity": true,
+          "runtime_delete": false,
+          "runtime_insert": false,
+          "runtime_select": false,
+          "runtime_update": false,
+          "relforcerowsecurity": false,
+          "authenticated_select": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX watch_session_mutation_receipts_pkey ON public.watch_session_mutation_receipts USING btree (receipt_id)",
+        "CREATE UNIQUE INDEX watch_session_receipts_owner_idempotency_key ON public.watch_session_mutation_receipts USING btree (owner_user_id, idempotency_key)",
+        "CREATE INDEX watch_session_receipts_owner_recent_idx ON public.watch_session_mutation_receipts USING btree (owner_user_id, created_at DESC)",
+        "CREATE INDEX watch_session_receipts_session_idx ON public.watch_session_mutation_receipts USING btree (watch_session_id)",
+        "CREATE UNIQUE INDEX watch_sessions_pkey ON public.watch_sessions USING btree (watch_session_id)",
+        "CREATE INDEX watch_sessions_owner_recent_idx ON public.watch_sessions USING btree (owner_user_id, updated_at DESC)",
+        "CREATE UNIQUE INDEX watch_sessions_active_owner_revision_device_key ON public.watch_sessions USING btree (owner_user_id, work_id, revision_id, device_scope) WHERE (session_state = 'ACTIVE'::text)",
+        "CREATE INDEX watch_sessions_owner_state_recent_idx ON public.watch_sessions USING btree (owner_user_id, session_state, updated_at DESC)"
+      ],
+      "verified_link_counts": {
+        "links": [
+          {
+            "n": 4,
+            "verified": 4,
+            "link_status": "VERIFIED"
+          }
+        ],
+        "watch_rows_without_verified_link": 0,
+        "receipts_without_verified_link": 0
+      },
+      "backup": [
+        {
+          "path": "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261222_PRE_WATCH.json",
+          "sha": "961cf320ebe4a669490195b4e5b761942924074e",
+          "verdict": "BACKUP_RESTORE_DRILL_PASS",
+          "export": {
+            "format": "pg_dump custom",
+            "file": ".mohen/backup/drill-20261222T05424/database.dump",
+            "bytes": 1754592,
+            "sha256": "99f5ce3fa39d824afbd2bcd8a0f611db6a0d14d6aef0b94ba451b47acae2cd5d",
+            "tables": 148
+          },
+          "compare": {
+            "tables_prod": 148,
+            "tables_restored": 148,
+            "missing": [],
+            "extra": [],
+            "mismatched": [],
+            "catalog": {
+              "prod": {
+                "columns": 1617,
+                "constraints": 735,
+                "functions": 118,
+                "indexes": 311,
+                "policies": 190,
+                "tables": 148,
+                "triggers": 56,
+                "views": 2
+              },
+              "drill": {
+                "columns": 1617,
+                "constraints": 735,
+                "functions": 118,
+                "indexes": 311,
+                "policies": 190,
+                "tables": 148,
+                "triggers": 56,
+                "views": 2
+              },
+              "diff": {}
+            },
+            "migration_ledger": {
+              "prod": {
+                "migrations": 56,
+                "latest": "20261222140000"
+              },
+              "drill": {
+                "migrations": 56,
+                "latest": "20261222140000"
+              },
+              "identical": true
+            }
+          },
+          "restore": {
+            "target": "本机 PostgreSQL 18 临时库（演练后删除）",
+            "database": "dropped_after_drill",
+            "role_stubs": [
+              "mohen_app_runtime",
+              "mohen_d00_grant_journal",
+              "mohen_d01_attestor_login",
+              "mohen_editorial_operator",
+              "mohen_execution_authority",
+              "mohen_gate_authority",
+              "mohen_gate_signer",
+              "mohen_gate_signer_m5_machine",
+              "mohen_private_worker",
+              "mohen_producer"
+            ],
+            "note": "dump 不含集群级角色；策略定义引用角色以 NOLOGIN 空角色占位，仅用于还原策略定义，不赋予数据访问。"
+          },
+          "limits": [
+            "本演练证明：自管 Schema 结构+数据可从 dump 完整还原且逐表一致。",
+            "不证明：Supabase 托管备份/PITR 保留周期（无 Management API 凭据，NOT_VERIFIED）。",
+            "不证明：Storage 对象字节（mohen-private-originals）可还原；对象字节不在数据库 dump 内。",
+            "不证明：生产库可原地恢复或可用于灾难切换；生产恢复仍须 Owner 授权。"
+          ]
+        },
+        {
+          "path": "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261222_PRE_WATCH_END.json",
+          "sha": "1579264a05e7c27585539ad107e78bf08f263a00",
+          "verdict": "BACKUP_RESTORE_DRILL_PASS",
+          "export": {
+            "format": "pg_dump custom",
+            "file": ".mohen/backup/drill-mxys6xvk/database.dump",
+            "bytes": 1746867,
+            "sha256": "495fb532ac5e4194da40a0ecc8c58ed5d933c2662efc2559745aa3f5b6fb80ea",
+            "tables": 152
+          },
+          "compare": {
+            "tables_prod": 152,
+            "tables_restored": 152,
+            "missing": [],
+            "extra": [],
+            "mismatched": []
+          },
+          "restore": {
+            "target": "本机 PostgreSQL 临时库（演练后删除）",
+            "database": "dropped_after_drill",
+            "note": "还原以 --no-owner --no-privileges 进行，仅比对表集合/行数/内容摘要；不比对属主与 GRANT。",
+            "exit": 0
+          },
+          "limits": []
+        }
+      ]
+    }
+  },
+  "limits": "No new HTTP/browser, actual device isolation test, original bytes, permission changes, database writes or implementation. Historical QA and backup receipts preserve dated scope."
+}

@@ -9,11 +9,11 @@
   "branch": "main",
   "baseline_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
   "classification": "5 工程实现缺陷，但设计依据完整",
-  "verdict": "WATCH_OWNER_REVISION_DEVICE_ISOLATION_PROVEN_CROSS_SURFACE_RESTORE_AND_MIGRATION_RECOVERY_UNVERIFIED",
+  "verdict": "WATCH_OWNER_REVISION_AND_CALLER_SCOPE_PARTITION_PROVEN_DEVICE_IDENTITY_AND_FULL_CROSS_SURFACE_RESTORE_UNVERIFIED",
   "root_cause_type": [
+    "E2_SERVER_VERIFIED_SCOPE_AND_PRINCIPAL_BINDING_SCHEMA_GAP_SHARED_W02_W03",
     "E5_CROSS_SURFACE_OWNER_REVISION_AND_MODE_STATE_ISOLATION_NOT_FULLY_VERIFIED",
-    "E5_PRODUCTION_BACKUP_RECOVERY_REHEARSAL_NOT_VERIFIED",
-    "E3_SHARED_W02_W03_SUBRESPONSIBILITY_SPLIT_NOT_CLOSED"
+    "E5_PRODUCTION_IN_PLACE_ROLLBACK_STORAGE_AND_ROLE_RESTORE_NOT_VERIFIED"
   ],
   "design_review": {
     "status": "COMPLETE",
@@ -26,7 +26,7 @@
   },
   "production_and_test": {
     "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
-    "facts": "Batch17实际进度、异主/错版/END；未有可验证生产备份恢复演练与完整跨面隔离回归。",
+    "facts": "Batch17真实同人同版进度、异主/错版/END已验证；设备字符串分区非可信设备隔离。PRE_WATCH 148表、PRE_WATCH_END 152表隔离导出还原成功，已有生产自管Schema的备份恢复演练；原地恢复、PITR、Storage字节及完整权限恢复仍未证。",
     "new_runtime_test": "NOT_RUN"
   },
   "mapping": {
@@ -36,10 +36,10 @@
     "context_or_dependency": [
       "C-04"
     ],
-    "wp_responsibility": "W-03/W-02相邻，唯一WP子责任待独立拆分",
+    "wp_responsibility": "WP-G3-02 Batch-17同一主责；W-02行为、W-03数据迁移与隔离，非两个WP。",
     "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
   },
-  "disposition": "保留已证迁移及隔离；补源端/目标切换、账号/版本/设备/模式、跨面缓存隔离和备份恢复演练；明确W02行为与W03迁移责任。",
+  "disposition": "保留已证迁移、隔离及两次导出还原；补服务端scope/Principal合同差额、完整跨面恢复与未证灾难恢复范围，不重做已证事实；原准入不变。",
   "holds": "BLINE_ADMIT_WATCH_SESSION_OWNER_REVISION_ISOLATION_REQUIREMENTS_ONLY；历史第三步：86=PASS(KEEP_EXISTING_PASS_NO_RETEST)；79=RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD(RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD)；HOLD=第三步所需能力级生产证据未完成前保持HOLD；当前第三步AUDIT_COMPLETE_WITH_HOLDS不等于该能力PASS。；A_G=E:能力依赖关系明确，但生产身份、真实HTTP/Runtime或完整业务回执仍HOLD。；原准入不改变，不执行施工。",
   "source_blobs": [
     {
@@ -63,5 +63,39 @@
       "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
     }
   ],
-  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+  "prior_classification": "5 工程实现缺陷，但设计依据完整",
+  "superseded_prior_audit_facts": {
+    "verdict": "WATCH_OWNER_REVISION_DEVICE_ISOLATION_PROVEN_CROSS_SURFACE_RESTORE_AND_MIGRATION_RECOVERY_UNVERIFIED",
+    "root_cause_type": [
+      "E5_CROSS_SURFACE_OWNER_REVISION_AND_MODE_STATE_ISOLATION_NOT_FULLY_VERIFIED",
+      "E5_PRODUCTION_BACKUP_RECOVERY_REHEARSAL_NOT_VERIFIED",
+      "E3_SHARED_W02_W03_SUBRESPONSIBILITY_SPLIT_NOT_CLOSED"
+    ],
+    "production_and_test": {
+      "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+      "facts": "Batch17实际进度、异主/错版/END；未有可验证生产备份恢复演练与完整跨面隔离回归。",
+      "new_runtime_test": "NOT_RUN"
+    },
+    "mapping": {
+      "direct": [
+        "W-03"
+      ],
+      "context_or_dependency": [
+        "C-04"
+      ],
+      "wp_responsibility": "WP-G3-02 Batch-17同一主责；W-02行为、W-03数据迁移与隔离，非两个WP。",
+      "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+    },
+    "disposition": "保留已证迁移及隔离；补源端/目标切换、账号/版本/设备/模式、跨面缓存隔离和备份恢复演练；明确W02行为与W03迁移责任。"
+  },
+  "current_correction": {
+    "source_head": "2558a3d6f69f939d1c3de17f6d1522685d477f08",
+    "report_section": "§10.6.340",
+    "evidence": [
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+      "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261222_PRE_WATCH.json",
+      "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261222_PRE_WATCH_END.json"
+    ],
+    "note": "纠正旧漏证，不改变原分类和准入。"
+  }
 }

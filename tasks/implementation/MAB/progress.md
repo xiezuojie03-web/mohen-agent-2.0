@@ -2983,3 +2983,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.210（2026-12-26，W-01独立终核）：** 起点main `5a38a554529484a1e987de3cc80f3736d40d6b3c`；13直接13依赖、13/13主责卡；7指针，现行Studio资格SQL重算1合格；历史撤回/权利复验、四Beat、同版分享证据继承；策展/证据A线及合法媒体字节未证。无新浏览器/写入。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json`；报告§10.6.338；Mapping终核23/40；下一W-02，禁止提前Batch-20。
+
+
+- **A16 V1.211（2026-12-26，W-02—W-05独立终核）：** 起点main `2558a3d6f69f939d1c3de17f6d1522685d477f08`；13直接边主责卡定位；W-02/03确认迁移/RLS/回执及真实记录，Principal/设备scope结构差额，补回PRE_WATCH/PRE_WATCH_END隔离还原148/152表证据；W-04 recheck七资产access_view/quote全空、83 STORED_VERIFIED无Bucket元数据匹配，media请求缺精确WorkRevision上下文及UI安全回退；W-05 C-05仍DEFER/NOT_CONNECTED。只读生产聚合和源码，未新跑浏览器/HTTP或业务写入；报告§10.6.339—342，Mapping终核27/40，下一C-01。XWK-015能力底稿及权威快照/策略表仅纠正审计证据，不改变准入、能力分类或施工范围。禁止提前Batch-20。

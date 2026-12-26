@@ -1,0 +1,157 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "2558a3d6f69f939d1c3de17f6d1522685d477f08",
+  "mapping_id": "W-05",
+  "title": "WATCH用户主动收藏、札记与继续体验",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "W-05",
+    "title": "WATCH用户主动收藏、札记与继续体验",
+    "direct_capability_ids": [
+      "WAT-014",
+      "WAT-015",
+      "WAT-016",
+      "XWK-009"
+    ],
+    "context_or_dependency_capability_ids": [
+      "WAT-018",
+      "PER-017",
+      "PER-008",
+      "PER-018"
+    ],
+    "direct_count": 4,
+    "context_or_dependency_count": 4,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "WAT-014",
+      "wp": "WP-G3-04",
+      "classification": "卡列定点整改；原DEFER仅核禁用，不开工",
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "id": "WAT-015",
+      "wp": "WP-G3-04",
+      "classification": "卡列定点整改；原DEFER仅核禁用，不开工",
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "id": "WAT-016",
+      "wp": "WP-G3-04",
+      "classification": "卡列定点整改；原DEFER仅核禁用，不开工",
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "id": "XWK-009",
+      "wp": "WP-G3-04",
+      "classification": "定点整改；仅B线最小适配要求，未接通",
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-05-20261225.json",
+      "blob_sha": "2b16bb4d55322f4ef6f080547a753c95d631e3a3"
+    },
+    {
+      "path": "apps/web/lib/personal-behavior-contract.ts",
+      "blob_sha": "675789bfacd21c338a8c6a5e435b5181da50893f"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/api/personal/saves/route.ts",
+      "blob_sha": "4ef4208d9227bad5106061dbf11199247a14a8c0"
+    },
+    {
+      "path": "apps/web/app/api/personal/action-notes/route.ts",
+      "blob_sha": "1bf1edbda422e071bbbcda9b95e45d9e236e9d91"
+    },
+    {
+      "path": "apps/web/app/api/personal/resume/watch-sources/route.ts",
+      "blob_sha": "7e3d0421863164fbd8969351eaea74259b483cf8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-04_W-05_C-05_WATCH至Personal适配边界定点依据报告_20261220_V0.1.md",
+      "blob_sha": "c08cc41168eded212a216fcfb6f5a2fce9ff70ab"
+    },
+    {
+      "path": "tests/unit/stc06-b19-watch-handoff-personal-gates.test.ts",
+      "blob_sha": "77c6457073e45f8680210203118cb63edef8caf9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-04-20261226.json",
+      "blob_sha": "65e1e71b36e153b910b3114b2b3daffdb05fc520"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "blob_sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "43f11913770147b9eb2523e2c114a32f68774a7f"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    }
+  ],
+  "findings": [
+    {
+      "id": "W-05-FR1",
+      "type": "E1/E5",
+      "finding": "三个Live按钮disabled，合同5项watchEndpoint均NOT_CONNECTED、无Personal API调用；已有Personal Save/Note服务不等于接入。WAT-014/015/016/018即便Batch19分类行列定点整改，原DEFER明确只核禁用；XWK-009只B线最小引用适配要求，未实接。"
+    },
+    {
+      "id": "W-05-FR2",
+      "type": "E5",
+      "finding": "Batch19 16/16同作品第3章WATCH→EXP→WATCH并验证C-05禁用，六个GET preferences不等于六次WATCH动作，零禁止写入不等于零读取。当前3 active work_revision saves、7 saved notes、5 active/2 invalid WATCH Resume；0 PersonalDataGrant，不能证明来自WATCH显式动作或用户已授权。"
+    },
+    {
+      "id": "W-05-FR3",
+      "type": "D/E HOLD",
+      "finding": "STC-04独立Personal真源，STC-05只Adapter；遵守P-02/P-03及H-09/10/14/15现有效门、精确TypedRef和Receipt，不能从观看推断兴趣、不能绕过Grant或新增Personal API。JOURNEY/WATCH来源适配非W-05按钮，不重做；同一用户实际收藏/札记/继续动作待合规接通和复验。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "facts": {
+      "personal_saves": 3,
+      "watch_resume": [
+        {
+          "n": 2,
+          "resume_status": "SOURCE_INVALID"
+        },
+        {
+          "n": 5,
+          "resume_status": "ACTIVE"
+        }
+      ],
+      "saved_notes": 7,
+      "personal_grants": 0
+    }
+  },
+  "limits": "No new HTTP/browser, actual device isolation test, original bytes, permission changes, database writes or implementation. Historical QA and backup receipts preserve dated scope."
+}

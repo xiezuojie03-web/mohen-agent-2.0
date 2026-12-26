@@ -1,0 +1,336 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "2558a3d6f69f939d1c3de17f6d1522685d477f08",
+  "mapping_id": "W-02",
+  "title": "观看进度与API-081资格",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "W-02",
+    "title": "观看进度与API-081资格",
+    "direct_capability_ids": [
+      "WAT-019",
+      "WAT-017",
+      "WAT-010"
+    ],
+    "context_or_dependency_capability_ids": [
+      "WAT-007",
+      "WAT-008",
+      "WAT-009",
+      "WAT-013",
+      "WAT-003",
+      "WAT-006",
+      "WAT-015",
+      "PER-025",
+      "PER-008",
+      "PER-010",
+      "XWK-009"
+    ],
+    "direct_count": 3,
+    "context_or_dependency_count": 11,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "WAT-019",
+      "wp": "WP-G3-02",
+      "classification": "核补充范围",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "id": "WAT-017",
+      "wp": "WP-G3-02",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "id": "WAT-010",
+      "wp": "WP-G3-02",
+      "classification": "仅核生产证据（第6类）",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-02-20261225.json",
+      "blob_sha": "e1771feb9ea74016d2eb34eeae7aec30da0b600e"
+    },
+    {
+      "path": "apps/web/lib/watch-progress.ts",
+      "blob_sha": "87e143b8152d867fb24477025fd122855eb7503e"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/api/watch/sessions/route.ts",
+      "blob_sha": "0e1b7a55c396415610a8159e14b2e2c35f4b577c"
+    },
+    {
+      "path": "packages/data-access/src/watch-session-repository.mjs",
+      "blob_sha": "b9c3e151ca886d499e2dfa10b338472a3db19e42"
+    },
+    {
+      "path": "supabase/migrations/20261222150000_stc06_watch_sessions_owner_revision.sql",
+      "blob_sha": "ff7fd47c1e61fd21c68ae2a0b9d30f8a62445a77"
+    },
+    {
+      "path": "supabase/migrations/20261222180000_stc06_watch_session_end_state.sql",
+      "blob_sha": "b10641f852309af358af10b21d8ab38713847ea2"
+    },
+    {
+      "path": "tests/unit/stc06-watch-sessions-api081.test.ts",
+      "blob_sha": "816cd6077b8c1648c4d608facc9b0013fa0118c9"
+    },
+    {
+      "path": "tests/unit/stc06-17-watch-session-end.test.ts",
+      "blob_sha": "d286e335ee124f7715bd4dd78e06464f56e58f1e"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_PROGRESS_PROD_POSITIVE_VERIFY_20261222.json",
+      "blob_sha": "d019399a67a4710a59fd8707c40001c8af545ba7"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_17_WATCH_SESSION_END_PROD_VERIFY_20261222.json",
+      "blob_sha": "47d0ba440cd1bc4748f06d056f1379dc21b460ff"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_SESSIONS_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "554286765c2cb231b2119b6d927cb06edcafc297"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_SESSIONS_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "aa3350ec617608afaa161a7b7c5af4c7d3bc5252"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_WATCH_SESSION_END_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "8f8f82895774aff4572754606b925dd69de8faa1"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-02_W-02_W-03_WatchSession进度隔离与结束回执定点依据报告_20261220_V0.1.md",
+      "blob_sha": "d523e69e37cb040aa92cc08d169225838eb425b6"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-02-20261226.json",
+      "blob_sha": "6f36f198d6096bbca985a1d9c801fe352cd2d39d"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "blob_sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "43f11913770147b9eb2523e2c114a32f68774a7f"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    }
+  ],
+  "findings": [
+    {
+      "id": "W-02-FR1",
+      "type": "E2/E5",
+      "finding": "API-081现用listWatchEligible逐请求，登录Owner、精确Work/Revision、CAS/幂等、no-store；Batch17 39/39及12月22日正向证据继承，慢恢复不覆盖手动切章、END_SESSION原子末位置/回执、ENDED不复活、明确继续新ACTIVE。当前13会话2 ACTIVE/11 ENDED，44回执29 SAVE/15 END，全部NOT_MARKED；MARK_COMPLETE未授权，非工程漏项。"
+    },
+    {
+      "id": "W-02-FR2",
+      "type": "E2",
+      "finding": "B3 §11.7.5.1/.2明确服务端生成/验证scope_type/scope_ref；现UI固定default，API接受正则校验客户端任意字符串，隔离测试仅验证不同字符串分区，不能证明物理设备隔离。PERSISTENCE §6.4允许明确合并策略，但未找到本路径对B3更具体服务端scope合同的批准替代；原W02-F05仅称设计歧义应收窄为明确B3工程偏差（G3-02-E1），不因第6类开工。"
+    },
+    {
+      "id": "W-02-FR3",
+      "type": "E2/E5",
+      "finding": "正常会话物理表仅Owner，无principal_id/scope_type/scope_ref；回执有principal_id但唯一键Owner+idempotency。当前13会话Owner与44回执Owner/Principal皆有已验证身份链接；不能以现存记录推导所有请求强制Principal映射或跨账户同Principal作用域。W-03承接数据结构责任，不重复计数。"
+    },
+    {
+      "id": "W-02-FR4",
+      "type": "E5",
+      "finding": "旧B3三列表/0 policy/listPublished状态已过时；完整两真实设备、暂停/恢复/撤权与同一用户连贯轨迹仍未实测。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "facts": {
+      "sessions": [
+        {
+          "n": 2,
+          "exit_reason": null,
+          "session_state": "ACTIVE",
+          "completion_state": "NOT_MARKED"
+        },
+        {
+          "n": 11,
+          "exit_reason": "USER_END",
+          "session_state": "ENDED",
+          "completion_state": "NOT_MARKED"
+        }
+      ],
+      "receipts": [
+        {
+          "n": 29,
+          "action": "SAVE_POSITION",
+          "without_principal": 0
+        },
+        {
+          "n": 15,
+          "action": "END_SESSION",
+          "without_principal": 0
+        }
+      ],
+      "missing_owner_revision": 0,
+      "duplicate_active_scopes": 0,
+      "legacy": 2,
+      "migrations": [
+        "20261222150000",
+        "20261222180000"
+      ],
+      "policies": [
+        {
+          "cmd": "ALL",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "tablename": "watch_session_mutation_receipts",
+          "permissive": "RESTRICTIVE",
+          "policyname": "watch_session_receipts_boundary",
+          "schemaname": "public"
+        },
+        {
+          "cmd": "INSERT",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "tablename": "watch_session_mutation_receipts",
+          "permissive": "PERMISSIVE",
+          "policyname": "watch_session_receipts_owner_insert",
+          "schemaname": "public"
+        },
+        {
+          "cmd": "SELECT",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "tablename": "watch_session_mutation_receipts",
+          "permissive": "PERMISSIVE",
+          "policyname": "watch_session_receipts_owner_select",
+          "schemaname": "public"
+        },
+        {
+          "cmd": "ALL",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "tablename": "watch_sessions",
+          "permissive": "RESTRICTIVE",
+          "policyname": "watch_sessions_boundary",
+          "schemaname": "public"
+        },
+        {
+          "cmd": "ALL",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "tablename": "watch_sessions",
+          "permissive": "PERMISSIVE",
+          "policyname": "watch_sessions_owner",
+          "schemaname": "public"
+        }
+      ],
+      "table_security": [
+        {
+          "relname": "assets",
+          "anon_select": true,
+          "relrowsecurity": true,
+          "runtime_delete": false,
+          "runtime_insert": false,
+          "runtime_select": false,
+          "runtime_update": false,
+          "relforcerowsecurity": false,
+          "authenticated_select": true
+        },
+        {
+          "relname": "watch_session_mutation_receipts",
+          "anon_select": false,
+          "relrowsecurity": true,
+          "runtime_delete": false,
+          "runtime_insert": true,
+          "runtime_select": true,
+          "runtime_update": false,
+          "relforcerowsecurity": false,
+          "authenticated_select": false
+        },
+        {
+          "relname": "watch_sessions",
+          "anon_select": false,
+          "relrowsecurity": true,
+          "runtime_delete": false,
+          "runtime_insert": true,
+          "runtime_select": true,
+          "runtime_update": true,
+          "relforcerowsecurity": false,
+          "authenticated_select": false
+        },
+        {
+          "relname": "watch_sessions_legacy_unattributed",
+          "anon_select": false,
+          "relrowsecurity": true,
+          "runtime_delete": false,
+          "runtime_insert": false,
+          "runtime_select": false,
+          "runtime_update": false,
+          "relforcerowsecurity": false,
+          "authenticated_select": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX watch_session_mutation_receipts_pkey ON public.watch_session_mutation_receipts USING btree (receipt_id)",
+        "CREATE UNIQUE INDEX watch_session_receipts_owner_idempotency_key ON public.watch_session_mutation_receipts USING btree (owner_user_id, idempotency_key)",
+        "CREATE INDEX watch_session_receipts_owner_recent_idx ON public.watch_session_mutation_receipts USING btree (owner_user_id, created_at DESC)",
+        "CREATE INDEX watch_session_receipts_session_idx ON public.watch_session_mutation_receipts USING btree (watch_session_id)",
+        "CREATE UNIQUE INDEX watch_sessions_pkey ON public.watch_sessions USING btree (watch_session_id)",
+        "CREATE INDEX watch_sessions_owner_recent_idx ON public.watch_sessions USING btree (owner_user_id, updated_at DESC)",
+        "CREATE UNIQUE INDEX watch_sessions_active_owner_revision_device_key ON public.watch_sessions USING btree (owner_user_id, work_id, revision_id, device_scope) WHERE (session_state = 'ACTIVE'::text)",
+        "CREATE INDEX watch_sessions_owner_state_recent_idx ON public.watch_sessions USING btree (owner_user_id, session_state, updated_at DESC)"
+      ],
+      "verified_link_counts": {
+        "links": [
+          {
+            "n": 4,
+            "verified": 4,
+            "link_status": "VERIFIED"
+          }
+        ],
+        "watch_rows_without_verified_link": 0,
+        "receipts_without_verified_link": 0
+      }
+    }
+  },
+  "limits": "No new HTTP/browser, actual device isolation test, original bytes, permission changes, database writes or implementation. Historical QA and backup receipts preserve dated scope."
+}
