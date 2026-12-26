@@ -104,5 +104,95 @@
       "blob_sha": "9b8628dccacb9683536dbe220ba1a6bebe6cc7bf",
       "locator": "ADM-014 direct A-02/context S-03/M5-01"
     }
-  ]
+  ],
+  "a16_v1152_re_review": {
+    "source_head": "d39cdcb3f651ea545f02a562556b3c15268765a8",
+    "prior_evidence_blob": "a96b2c3b6377e8cf2947b28e48aeaf321beb39a7",
+    "date": "2026-12-26",
+    "status": "ADJUDICATED",
+    "classification": "4 设计依据部分覆盖",
+    "verdict": "MINIMUM_SOURCE_LINEAGE_VIEW_DESIGN_EXPLICIT_FULL_CONTRACT_PARTIAL",
+    "root_cause_type": [
+      "D2_MINIMUM_ADMIN_VIEW_EXPLICIT_BUT_IMPLEMENTABLE_FULL_CONTRACT_INCOMPLETE",
+      "E3_MINIMUM_VIEW_REQUIRED_BUT_ONLY_PARTIAL_PROJECTION_PRESENT",
+      "E5_OPERATOR_REAL_USER_JOURNEY_NOT_VERIFIED"
+    ],
+    "design": "新增定点核对屏幕级施工补充§3.4（来源链、证据链、主张与解释，各自身份和关系）及§4 Evidence/SourcePanel（定位、资格、权利、原始来源可回查、UNKNOWN不隐藏），ADM-V06明确验收；B3 §11.6.11 STC03-A05 Source/AssetRevision/Rights可回查。故最小来源追溯正式目标已证，不再等同无设计依据；但未定义全链节点边/locator、分页、断链、逐对象权限及完整验收，不能要求工程自译。",
+    "FE": "Inspector显示保存来源/依赖、backlink、使用及revision历史；目录按kind看source/version/raw/read_unit/evidence/claim，但未连成从资产点击原始定位到证据关系的可回查链。",
+    "BE": "单对象detail和references只读存在；没有可验证的统一逐级Source/Evidence/Claim lineage读模型；不新建真源。",
+    "DATA": "20类真实底表及Studio引用存在；原始字段/摘要或已保存refs不等于当前精确源对象资格，不能用目录计数代替追溯。",
+    "production_and_test": "当前A-02直接已有证据；生产继承ADM-010只读存量，真实Operator逐对象原件追溯、断链/异主/撤权负例未证。",
+    "new_runtime_test": "NOT_RUN",
+    "mapping": {
+      "direct": [
+        "A-02"
+      ],
+      "context": [
+        "S-03",
+        "M5-01"
+      ],
+      "candidate": []
+    },
+    "wp": "NOT_VERIFIED；STC-03 Admin专业责任与现有源域职责保留",
+    "accept": "A18补施工级最小trace合同（从精确资产修订逐级回查合法来源、定位与证据；断链/无权/未知显式），再接真实受控只读链；完整高级图不作为已批准功能。",
+    "scope": "KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK；历史准入及85/G229/E00/79限制不变，不自动准入。",
+    "source_blobs": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+      },
+      {
+        "path": "tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md",
+        "blob_sha": "841610e20373b23a7762ec84bdbd3e26e6ea4a0e"
+      },
+      {
+        "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+        "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+        "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012"
+      },
+      {
+        "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+        "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e"
+      },
+      {
+        "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+        "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464"
+      },
+      {
+        "path": "apps/web/lib/admin-knowledge-assets.ts",
+        "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569"
+      },
+      {
+        "path": "apps/web/app/admin/knowledge-asset-view.ts",
+        "blob_sha": "8d0ecf69224b05ad21247a753c5a185bf2c89200"
+      },
+      {
+        "path": "apps/web/app/admin/AdminWorkbench.tsx",
+        "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+      },
+      {
+        "path": "apps/web/app/api/admin/knowledge/route.ts",
+        "blob_sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604"
+      },
+      {
+        "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+        "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json",
+        "blob_sha": "707132bcff0a10f8eb1446081a064f3cc8254094"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+        "blob_sha": "1f1f2063055af18c1d8ae55e51bcb129d5a2bfc8"
+      }
+    ]
+  }
 }

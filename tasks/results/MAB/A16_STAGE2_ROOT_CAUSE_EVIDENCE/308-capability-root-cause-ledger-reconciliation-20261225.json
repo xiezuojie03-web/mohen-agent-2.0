@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
+  "source_head": "d39cdcb3f651ea545f02a562556b3c15268765a8",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 4,
+    "remaining_capabilities": 2,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,11 +87,13 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 186,
-    "total_adjudicated_count_reported": 304,
-    "total_adjudicated_with_retrievable_detailed_decision": 295,
+    "a16_new_root_cause_adjudications": 188,
+    "total_adjudicated_count_reported": 306,
+    "total_adjudicated_with_retrievable_detailed_decision": 297,
     "next_capability_id": "ADM-013",
-    "deferred_unresolved_capabilities": 4
+    "deferred_unresolved_capabilities": 2,
+    "all_308_capability_ids_reviewed": true,
+    "next_executable_work": "Reconcile 9 historical missing root-cause narratives; then 19 relation scope/40 WPs/40 Mapping final trace and cross-group dedup; ADM-013/015 evidence explicitly retained; do not replay same search without new authority."
   },
   "rows": [
     {
@@ -6302,41 +6304,55 @@
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "9b8628dccacb9683536dbe220ba1a6bebe6cc7bf",
         "reason": "A-02 B3 scope is GovernanceTask/QualityReport/ImpactAssessment/Audit index; no exact clause maps knowledge-asset search."
+      },
+      "a16_v1152_re_review": {
+        "status": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+        "verdict": "RETAIN_CLASS7_SCOPE_UNVERIFIED_SEARCH_IMPLEMENTATION_EXISTS",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-013-20261226.json",
+        "scope": "No forced D/E; no direct edge; no new task."
       }
     },
     {
       "order": 214,
       "capability_id": "ADM-014",
       "capability_name": "知识来源追溯",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
-      "current_strategy_classification": "7 证据不足，待核实",
-      "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
+      "current_strategy_classification": "4 设计依据部分覆盖",
+      "current_strategy_design_gap": "新增定点核对屏幕级施工补充§3.4（来源链、证据链、主张与解释，各自身份和关系）及§4 Evidence/SourcePanel（定位、资格、权利、原始来源可回查、UNKNOWN不隐藏），ADM-V06明确验收；B3 §11.6.11 STC03-A05 Source/AssetRevision/Rights可回查。故最小来源追溯正式目标已证，不再等同无设计依据；但未定义全链节点边/locator、分页、断链、逐对象权限及完整验收，不能要求工程自译。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; MINIMUM_SOURCE_LINEAGE_VIEW_DESIGN_EXPLICIT_FULL_CONTRACT_PARTIAL",
       "a16_root_cause_adjudication": {
-        "status": "UNRESOLVED_EVIDENCE_GAP",
-        "verdict": null,
-        "root_cause_counted": false,
-        "formal_disposition": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+        "status": "ADJUDICATED",
+        "verdict": "MINIMUM_SOURCE_LINEAGE_VIEW_DESIGN_EXPLICIT_FULL_CONTRACT_PARTIAL",
+        "root_cause_type": [
+          "D2_MINIMUM_ADMIN_VIEW_EXPLICIT_BUT_IMPLEMENTABLE_FULL_CONTRACT_INCOMPLETE",
+          "E3_MINIMUM_VIEW_REQUIRED_BUT_ONLY_PARTIAL_PROJECTION_PRESENT",
+          "E5_OPERATOR_REAL_USER_JOURNEY_NOT_VERIFIED"
+        ],
         "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-014-20261226.json",
-        "reason": "B3 A-02/STC03-A05 specifies Source/AssetRevision/Rights traceability but not full source-to-Claim lineage depth; current Inspector implements history/use_events/references. No basis to classify full-chain absence as D/E root cause.",
-        "reviewed_at": "2026-12-26"
+        "primary_wp": "NOT_VERIFIED；STC-03 Admin专业责任与现有源域职责保留",
+        "direct_mapping_edges": [
+          "A-02"
+        ],
+        "supporting_mapping_edges": [
+          "S-03",
+          "M5-01"
+        ],
+        "adjudicated_at": "2026-12-26"
       },
       "current_relation_reconciled_by_crosswalk": {
         "verified": true,
         "direct_mapping_ids": [
           "A-02"
         ],
-        "candidate_mapping_ids": [],
-        "context_dependency_ids": [
+        "context_or_dependency_ids": [
           "S-03",
           "M5-01"
         ],
-        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
-        "crosswalk_blob_sha": "9b8628dccacb9683536dbe220ba1a6bebe6cc7bf"
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
       }
     },
     {
@@ -6373,42 +6389,57 @@
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
         "reason": "A-02 broad Admin asset governance/impact scope does not define the required typed knowledge relation graph."
+      },
+      "a16_v1152_re_review": {
+        "status": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+        "verdict": "RETAIN_CLASS7_SCOPE_UNVERIFIED_RELATION_VIEW_PARTIAL",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-015-20261226.json",
+        "scope": "No forced D/E; no direct edge; no new task."
       }
     },
     {
       "order": 216,
       "capability_id": "ADM-016",
       "capability_name": "权利与用途矩阵",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
-      "current_strategy_classification": "7 证据不足，待核实",
-      "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
+      "current_strategy_classification": "4 设计依据部分覆盖",
+      "current_strategy_design_gap": "屏幕级施工补充§3.4明确权利矩阵按动作、purpose、范围呈现，UNKNOWN不能显示允许，ADM-V06列权利/依赖；B3 §11.6.11 STC03-A05及§19.1九动作/权利证据。最小矩阵明确是施工目标，不是占位推断；缺跨对象聚合粒度、行列/筛选、有效期与撤权/资格重核、失败及验收具体合同。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; MINIMUM_RIGHTS_MATRIX_SCREEN_CONTRACT_EXPLICIT_FULL_MATRIX_CONTRACT_PARTIAL",
       "a16_root_cause_adjudication": {
-        "status": "UNRESOLVED_EVIDENCE_GAP",
-        "verdict": null,
-        "root_cause_counted": false,
-        "formal_disposition": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+        "status": "ADJUDICATED",
+        "verdict": "MINIMUM_RIGHTS_MATRIX_SCREEN_CONTRACT_EXPLICIT_FULL_MATRIX_CONTRACT_PARTIAL",
+        "root_cause_type": [
+          "D2_MINIMUM_ADMIN_VIEW_EXPLICIT_BUT_IMPLEMENTABLE_FULL_CONTRACT_INCOMPLETE",
+          "E3_MINIMUM_VIEW_REQUIRED_BUT_ONLY_PARTIAL_PROJECTION_PRESENT",
+          "E5_OPERATOR_REAL_USER_JOURNEY_NOT_VERIFIED"
+        ],
         "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-016-20261226.json",
-        "reason": "Per-asset rights model/decision/UseEvent and A-02 STC03-A05 rights governance exist; Admin global matrix panel is not connected, but exact matrix query/aggregation/filters/expiry/revocation acceptance is not defined at capability level.",
-        "reviewed_at": "2026-12-26"
+        "primary_wp": "NOT_VERIFIED；STC-03 Admin专业责任与现有源域职责保留",
+        "direct_mapping_edges": [
+          "A-02"
+        ],
+        "supporting_mapping_edges": [
+          "A-04",
+          "AUTH-02",
+          "S-03"
+        ],
+        "adjudicated_at": "2026-12-26"
       },
       "current_relation_reconciled_by_crosswalk": {
         "verified": true,
         "direct_mapping_ids": [
           "A-02"
         ],
-        "candidate_mapping_ids": [],
-        "context_dependency_ids": [
+        "context_or_dependency_ids": [
           "A-04",
           "AUTH-02",
           "S-03"
         ],
-        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
-        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
       }
     },
     {
@@ -9832,14 +9863,10 @@
   ],
   "remaining_capability_ids": [
     "ADM-013",
-    "ADM-014",
-    "ADM-015",
-    "ADM-016"
+    "ADM-015"
   ],
   "deferred_unresolved_capability_ids": [
     "ADM-013",
-    "ADM-014",
-    "ADM-015",
-    "ADM-016"
+    "ADM-015"
   ]
 }

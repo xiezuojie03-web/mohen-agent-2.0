@@ -104,5 +104,93 @@
       "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
       "locator": "V1.98 correction: ADM-015 direct edge withdrawn pending exact scope"
     }
-  ]
+  ],
+  "a16_v1152_re_review": {
+    "source_head": "d39cdcb3f651ea545f02a562556b3c15268765a8",
+    "prior_evidence_blob": "9f5a8d375164270f2cee952c3dc3035882e28b55",
+    "date": "2026-12-26",
+    "status": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+    "classification": "7 证据不足，待核实",
+    "verdict": "RETAIN_CLASS7_SCOPE_UNVERIFIED_RELATION_VIEW_PARTIAL",
+    "root_cause_type": [
+      "UNRESOLVED_CAPABILITY_SCOPE_AND_DIRECT_MAPPING_EVIDENCE"
+    ],
+    "design": "屏幕级施工补充§3.4确实要求Source/Evidence/Claim/Finding/解释各自身份与关系；但没有明确ADM-015作为独立图形关系能力的节点/边/交互/范围/验收，也不等于EXP关系图合同适用于Admin。A-02影响分析不能从相似语义扩展。",
+    "FE": "Inspector来源与依赖摘要，知识目录独立关系主张条目；Admin明确完整关系词表/Claim解释图未接。",
+    "BE": "现有单对象detail与Gate、refs摘要，非跨层关系图读模型；不据此判工程遗漏。",
+    "DATA": "继承ADM-010实际world.relation_claims 89、Claim revisions 98、finding59，非关系图真实性或完整证据。",
+    "production_and_test": "缺独立能力级范围与直接Mapping，保留A-02候选、M5-01/S-03上下文；真实运营关系图未证，不定D/E。",
+    "new_runtime_test": "NOT_RUN",
+    "mapping": {
+      "direct": [],
+      "context": [
+        "M5-01",
+        "S-03"
+      ],
+      "candidate": [
+        "A-02"
+      ]
+    },
+    "wp": "NOT_VERIFIED；STC-03 Admin专业责任与现有源域职责保留",
+    "accept": "A18记录待确认的范围及直接边；必须保留已实现目录/refs，后续只依据正式关系表达范围裁定。",
+    "scope": "KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK；历史准入及85/G229/E00/79限制不变，不自动准入。",
+    "source_blobs": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+      },
+      {
+        "path": "tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md",
+        "blob_sha": "841610e20373b23a7762ec84bdbd3e26e6ea4a0e"
+      },
+      {
+        "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+        "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+        "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012"
+      },
+      {
+        "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+        "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e"
+      },
+      {
+        "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+        "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464"
+      },
+      {
+        "path": "apps/web/lib/admin-knowledge-assets.ts",
+        "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569"
+      },
+      {
+        "path": "apps/web/app/admin/knowledge-asset-view.ts",
+        "blob_sha": "8d0ecf69224b05ad21247a753c5a185bf2c89200"
+      },
+      {
+        "path": "apps/web/app/admin/AdminWorkbench.tsx",
+        "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+      },
+      {
+        "path": "apps/web/app/api/admin/knowledge/route.ts",
+        "blob_sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604"
+      },
+      {
+        "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+        "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json",
+        "blob_sha": "707132bcff0a10f8eb1446081a064f3cc8254094"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+        "blob_sha": "1f1f2063055af18c1d8ae55e51bcb129d5a2bfc8"
+      }
+    ]
+  }
 }

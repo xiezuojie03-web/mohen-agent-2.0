@@ -77,5 +77,93 @@
     "owner_browser": "NOT_RUN",
     "scope": "Read-only; no code, schema, permissions or production data changed."
   },
-  "next_recheck_trigger": "仅当出现ADM-013能力ID级B3施工条款、Owner批准的具体检索维度/授权边界、或可验证Mapping范围时重新裁定；否则继续第7类KEEP_UNVERIFIED，不新建WP或整改任务。"
+  "next_recheck_trigger": "仅当出现ADM-013能力ID级B3施工条款、Owner批准的具体检索维度/授权边界、或可验证Mapping范围时重新裁定；否则继续第7类KEEP_UNVERIFIED，不新建WP或整改任务。",
+  "a16_v1152_re_review": {
+    "source_head": "d39cdcb3f651ea545f02a562556b3c15268765a8",
+    "prior_evidence_blob": "e05a861fc14532265adcee7309d5cc2557c3d26e",
+    "date": "2026-12-26",
+    "status": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+    "classification": "7 证据不足，待核实",
+    "verdict": "RETAIN_CLASS7_SCOPE_UNVERIFIED_SEARCH_IMPLEMENTATION_EXISTS",
+    "root_cause_type": [
+      "UNRESOLVED_CAPABILITY_SCOPE_AND_DIRECT_MAPPING_EVIDENCE"
+    ],
+    "design": "PDW-04 §3.3确实历史描述项目内资产列表/分页/检索；现行屏幕级施工补充§3.4只定义资产身份、内容/原件、来源证据等分区，未规定跨类复合检索必须包含来源、关系、consumer/action的字段、权限与验收。A-02所管任务/影响/审计不因此自动取得直接检索职责。",
+    "FE": "KnowledgeChainAssets支持按kind、关键词、分页、详情；Inspector支持当前有权Project q与cursor，不是全平台跨Owner复合搜索。",
+    "BE": "/api/admin/knowledge只读Operator门控，admin-knowledge-assets按固定kind描述与关键词查；/api/studio/assets browse按Owner Project查询，不能合并权限。",
+    "DATA": "继承ADM-010已读生产20类1664行、Studio heads 165与revisions169；存在数据不等于检索覆盖全平台；未重读私有正文。",
+    "production_and_test": "目前无能力级新增权威证据。维持A-02候选、S-03/M5-01上下文；第7类，不强判D/E或新WP，不把额外筛选设成既定需求。",
+    "new_runtime_test": "NOT_RUN",
+    "mapping": {
+      "direct": [],
+      "context": [
+        "S-03",
+        "M5-01"
+      ],
+      "candidate": [
+        "A-02"
+      ]
+    },
+    "wp": "NOT_VERIFIED；STC-03 Admin专业责任与现有源域职责保留",
+    "accept": "后续如有产品正式范围或独立WP责任原文再定，现有基础搜索保留；A18登记范围证据空白而非实施任务。",
+    "scope": "KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK；历史准入及85/G229/E00/79限制不变，不自动准入。",
+    "source_blobs": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+      },
+      {
+        "path": "tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md",
+        "blob_sha": "841610e20373b23a7762ec84bdbd3e26e6ea4a0e"
+      },
+      {
+        "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+        "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+        "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012"
+      },
+      {
+        "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+        "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e"
+      },
+      {
+        "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+        "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464"
+      },
+      {
+        "path": "apps/web/lib/admin-knowledge-assets.ts",
+        "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569"
+      },
+      {
+        "path": "apps/web/app/admin/knowledge-asset-view.ts",
+        "blob_sha": "8d0ecf69224b05ad21247a753c5a185bf2c89200"
+      },
+      {
+        "path": "apps/web/app/admin/AdminWorkbench.tsx",
+        "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+      },
+      {
+        "path": "apps/web/app/api/admin/knowledge/route.ts",
+        "blob_sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604"
+      },
+      {
+        "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+        "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json",
+        "blob_sha": "707132bcff0a10f8eb1446081a064f3cc8254094"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+        "blob_sha": "1f1f2063055af18c1d8ae55e51bcb129d5a2bfc8"
+      }
+    ]
+  }
 }
